@@ -13,45 +13,49 @@ import Mathlib.RingTheory.Finiteness.Cardinality
 import Mathlib.RingTheory.Finiteness.Projective
 import TauCeti.Topology.Algebra.IsUniformGroup.Quotient
 import TauCeti.Topology.Algebra.Nonarchimedean.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The module topology on a finite module
 
-Let `M` be a finite module over a topological ring `A`. Choosing a finite spanning family of `M`
-presents it as an open quotient of `Aⁿ`, by Mathlib's
-`IsModuleTopology.isOpenQuotientMap_of_surjective`, and so three properties of `A` descend to
-`moduleTopology A M`: first countability, nonarchimedeanness, and — for the canonical right
-uniformity, by `IsOpenQuotientMap.completeSpace` — completeness.
+Let $`M` be a finite module over a topological ring $`A`. Choosing a finite spanning family of $`M`
+presents it as an open quotient of $`A^n`, by Mathlib's
+{name}`IsModuleTopology.isOpenQuotientMap_of_surjective`, and so three properties of $`A` descend to
+$`\operatorname{moduleTopology}(A, M)`: first countability, nonarchimedeanness, and — for the
+canonical right uniformity, by {name}`IsOpenQuotientMap.completeSpace` — completeness.
 
-Each theorem asks of `A` exactly what its proof consumes, and none of them needs `A` to be a
-Huber or a Tate ring. Separatedness is different: it is equivalent to closedness of the kernel of
-the presentation (`TauCeti.t2Space_moduleTopology_iff_isClosed_ker` in
-`TauCeti.Topology.Algebra.Module.ModuleTopology`), which is a genuinely arithmetic condition,
-and it is proved for a complete noetherian Tate ring in
-`TauCeti.RingTheory.Huber.FiniteModuleTopology`. For a finite *projective* module no arithmetic
-is needed: `M` is a direct summand of some `Aⁿ`, the section `M → Aⁿ` is a continuous injection,
-and so `M` is Hausdorff as soon as `A` is (compare
-Kedlaya–Liu, Lemma 2.2.12(a), where the module topology of a finite projective module is
-identified with the subspace topology from such a summand embedding).
+Each theorem asks of $`A` exactly what its proof consumes, and none of them needs $`A` to be a Huber
+or a Tate ring. Separatedness is different: it is equivalent to closedness of the kernel of the
+presentation
+({name (scope := "TauCeti.Topology.Algebra.Module.ModuleTopology")}`TauCeti.t2Space_moduleTopology_iff_isClosed_ker`
+in {module -checked}`TauCeti.Topology.Algebra.Module.ModuleTopology`), which is a genuinely
+arithmetic condition, and it is proved for a complete noetherian Tate ring in
+{module -checked}`TauCeti.RingTheory.Huber.FiniteModuleTopology`. For a finite _projective_ module
+no arithmetic is needed: $`M` is a direct summand of some $`A^n`, the section $`M \to A^n` is a
+continuous injection, and so $`M` is Hausdorff as soon as $`A` is (compare Kedlaya–Liu, Lemma
+2.2.12(a), where the module topology of a finite projective module is identified with the subspace
+topology from such a summand embedding).
 
-The topology is kept as the explicit expression `moduleTopology A M` in the statements: these are
-theorem constructors for local instances, rather than global instances whose heads would hide the
-topology on `M` from typeclass search.
+The topology is kept as the explicit expression $`\operatorname{moduleTopology}(A, M)` in the
+statements: these are theorem constructors for local instances, rather than global instances whose
+heads would hide the topology on $`M` from typeclass search.
 
 ## Main results
 
-* `TauCeti.firstCountableTopology_moduleTopology`: the module topology on a finite module over a
-  first-countable topological ring is first countable.
-* `TauCeti.nonarchimedeanAddGroup_moduleTopology`: over a nonarchimedean topological ring it makes
-  the additive group of the module nonarchimedean.
-* `TauCeti.completeSpace_moduleTopology`: over a complete first-countable ring its canonical right
-  uniformity is complete.
-* `TauCeti.t2Space_moduleTopology_of_projective`: over a Hausdorff topological ring the module
-  topology on a finite projective module is Hausdorff.
+* {forward}`TauCeti.firstCountableTopology_moduleTopology`: the module topology on a finite module
+  over a first-countable topological ring is first countable.
+* {forward}`TauCeti.nonarchimedeanAddGroup_moduleTopology`: over a nonarchimedean topological ring
+  it makes the additive group of the module nonarchimedean.
+* {forward}`TauCeti.completeSpace_moduleTopology`: over a complete first-countable ring its
+  canonical right uniformity is complete.
+* {forward}`TauCeti.t2Space_moduleTopology_of_projective`: over a Hausdorff topological ring the
+  module topology on a finite projective module is Hausdorff.
 
 ## References
 
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   §2.2, Lemma 2.2.12.
 -/
 
@@ -64,8 +68,8 @@ namespace TauCeti
 variable {A : Type*} [Ring A]
   {M : Type*} [AddCommGroup M] [Module A M] [Module.Finite A M]
 
-/-- **The module topology on a finite module over a first-countable topological ring is first
-countable.** -/
+/-- *The module topology on a finite module over a first-countable topological ring is first
+countable.* -/
 theorem firstCountableTopology_moduleTopology [TopologicalSpace A]
     [IsTopologicalRing A] [FirstCountableTopology A] :
     @FirstCountableTopology M (moduleTopology A M) := by
@@ -78,8 +82,8 @@ theorem firstCountableTopology_moduleTopology [TopologicalSpace A]
   rw [← hquot.map_nhds_eq x]
   infer_instance
 
-/-- **The additive group of a finite module over a nonarchimedean topological ring, with its
-module topology, is nonarchimedean.** -/
+/-- *The additive group of a finite module over a nonarchimedean topological ring, with its
+module topology, is nonarchimedean.* -/
 theorem nonarchimedeanAddGroup_moduleTopology [TopologicalSpace A]
     [IsTopologicalRing A] [NonarchimedeanAddGroup A] :
     @NonarchimedeanAddGroup M _ (moduleTopology A M) := by
@@ -91,8 +95,8 @@ theorem nonarchimedeanAddGroup_moduleTopology [TopologicalSpace A]
     (IsModuleTopology.continuous_of_linearMap f).continuousAt
     (IsModuleTopology.isOpenQuotientMap_of_surjective hf).isOpenMap
 
-/-- **The canonical right uniformity of the module topology on a finite module over a complete
-first-countable ring is complete.** -/
+/-- *The canonical right uniformity of the module topology on a finite module over a complete
+first-countable ring is complete.* -/
 theorem completeSpace_moduleTopology [UniformSpace A] [IsTopologicalRing A]
     [IsUniformAddGroup A] [CompleteSpace A] [FirstCountableTopology A] :
     letI : TopologicalSpace M := moduleTopology A M
@@ -107,8 +111,8 @@ theorem completeSpace_moduleTopology [UniformSpace A] [IsTopologicalRing A]
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' A M
   exact (IsModuleTopology.isOpenQuotientMap_of_surjective hf).completeSpace
 
-/-- **The module topology on a finite projective module over a Hausdorff topological ring is
-Hausdorff.** -/
+/-- *The module topology on a finite projective module over a Hausdorff topological ring is
+Hausdorff.* -/
 theorem t2Space_moduleTopology_of_projective [TopologicalSpace A] [IsTopologicalRing A]
     [T2Space A] [Module.Projective A M] : @T2Space M (moduleTopology A M) := by
   let _ : TopologicalSpace M := moduleTopology A M

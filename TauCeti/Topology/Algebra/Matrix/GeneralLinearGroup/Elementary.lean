@@ -8,46 +8,50 @@ module
 public import Mathlib.Topology.Algebra.Group.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.Topology.Homotopy.HomotopyClassGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary matrices of continuous functions are nullhomotopic
 
-Let `R` be a topological ring and `X` a topological space. An invertible matrix `g` over the ring
-`C(X, R)` of continuous functions is a family of invertible matrices over `R` depending
-continuously on a point of `X`: evaluating its entries at `x` gives the continuous map
-`ContinuousMap.evalGL g : C(X, GL n R)`, and `ContinuousMap.evalGL` is a group homomorphism.
+Let $`R` be a topological ring and $`X` a topological space. An invertible matrix $`g` over the ring
+$`C(X, R)` of continuous functions is a family of invertible matrices over $`R` depending
+continuously on a point of $`X`: evaluating its entries at $`x` gives the continuous map
+{forward}`ContinuousMap.evalGL` applied to $`g`, an element of $`C(X, \operatorname{GL}(n, R))`, and
+{forward}`ContinuousMap.evalGL` is a group homomorphism.
 
-When `R` is a topological real vector space, as for `ℝ` or `ℂ`, scaling the coefficient of an
-elementary matrix `1 + a Eᵢⱼ` gives the homotopy `(t, x) ↦ 1 + (1 - t) a(x) Eᵢⱼ` from its
-evaluation to the constant map `1`. Since pointwise products and inverses of nullhomotopic maps
-into the topological group `GL n R` are nullhomotopic, the evaluation of every matrix in the
-elementary subgroup `E n C(X, R)` is nullhomotopic. Since ring maps carry elementary matrices to
-elementary matrices, the same holds for elementary matrices over any ring mapping to `C(X, R)`.
-If moreover the evaluation equals `1` at a basepoint `x₀`, the nullhomotopy can be chosen
-relative to `x₀`.
+When $`R` is a topological real vector space, as for $`\mathbb{R}` or $`\mathbb{C}`, scaling the
+coefficient of an elementary matrix $`1 + a E_{ij}` gives the homotopy
+$`(t, x) \mapsto 1 + (1 - t) a(x) E_{ij}` from its evaluation to the constant map $`1`. Since
+pointwise products and inverses of nullhomotopic maps into the topological group
+$`\operatorname{GL}(n, R)` are nullhomotopic, the evaluation of every matrix in the elementary
+subgroup $`E(n, C(X, R))` is nullhomotopic. Since ring maps carry elementary matrices to elementary
+matrices, the same holds for elementary matrices over any ring mapping to $`C(X, R)`. If moreover
+the evaluation equals $`1` at a basepoint $`x_0`, the nullhomotopy can be chosen relative to $`x_0`.
 
 Contrapositively, an invertible matrix over a ring of continuous functions whose evaluation is not
-nullhomotopic is not elementary. For `X` the circle this is how loops of matrices detect
-nontrivial classes in algebraic `K₁`, as for the rotation matrix over the coordinate ring of the
+nullhomotopic is not elementary. For $`X` the circle this is how loops of matrices detect
+nontrivial classes in algebraic $`K_1`, as for the rotation matrix over the coordinate ring of the
 real circle.
 
 ## Main definitions
 
-* `ContinuousMap.evalGL`: the homomorphism `GL n C(X, R) →* C(X, GL n R)` evaluating the entries
-  pointwise.
+* {forward}`ContinuousMap.evalGL`: the homomorphism from $`\operatorname{GL}(n, C(X, R))` to
+  $`C(X, \operatorname{GL}(n, R))` evaluating the entries pointwise.
 
 ## Main results
 
-* `TauCeti.continuous_transvectionUnit`: the elementary matrix `1 + a Eᵢⱼ` depends continuously
-  on `a`.
-* `ContinuousMap.evalGL_homotopic_one_of_mem_elementarySubgroup`: the evaluation of an elementary
-  matrix over `C(X, R)` is homotopic to the constant map `1`.
-* `ContinuousMap.evalGL_homotopicRel_one_of_mem_elementarySubgroup`: if moreover it equals `1`
-  at `x₀`, it is homotopic to `1` relative to `x₀`.
+* {forward}`TauCeti.continuous_transvectionUnit`: the elementary matrix $`1 + a E_{ij}` depends
+  continuously on $`a`.
+* {forward}`ContinuousMap.evalGL_homotopic_one_of_mem_elementarySubgroup`: the evaluation of an
+  elementary matrix over $`C(X, R)` is homotopic to the constant map $`1`.
+* {forward}`ContinuousMap.evalGL_homotopicRel_one_of_mem_elementarySubgroup`: if moreover it equals
+  $`1` at $`x_0`, it is homotopic to $`1` relative to $`x_0`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Example 1.5.4.
 -/
 
@@ -59,7 +63,7 @@ namespace TauCeti
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [Ring R] [TopologicalSpace R] [ContinuousNeg R]
 
-/-- The elementary matrix `1 + a Eᵢⱼ` depends continuously on its coefficient `a`. -/
+/-- The elementary matrix $`1 + a E_{ij}` depends continuously on its coefficient $`a`. -/
 @[fun_prop]
 theorem continuous_transvectionUnit {i j : n} (hij : i ≠ j) :
     Continuous (transvectionUnit hij : R → GL n R) := by
@@ -84,9 +88,9 @@ open TauCeti
 variable {X R n : Type*} [Fintype n] [DecidableEq n] [TopologicalSpace X] [Ring R]
   [TopologicalSpace R] [IsTopologicalRing R]
 
-/-- An invertible matrix of continuous functions on `X` evaluates to a continuous map from `X` to
-invertible matrices: its value at `x` is obtained by evaluating every entry at `x`. This is a
-homomorphism for pointwise multiplication of maps into `GL n R`. -/
+/-- An invertible matrix of continuous functions on {lean}`X` evaluates to a continuous map from
+{lean}`X` to invertible matrices: its value at $`x` is obtained by evaluating every entry at $`x`.
+This is a homomorphism for pointwise multiplication of maps into {lean}`GL n R`. -/
 def evalGL : GL n C(X, R) →* C(X, GL n R) where
   toFun g :=
     { toFun x :=
@@ -123,9 +127,9 @@ theorem evalGL_transvectionUnit_apply {i j : n} (hij : i ≠ j) (a : C(X, R)) (x
     Matrix.one_apply, Matrix.single_apply]
   split_ifs <;> simp
 
-/-- **Elementary matrices of continuous functions are nullhomotopic.** If `R` is a topological
-real vector space, the evaluation of a matrix in the elementary subgroup of `GL n C(X, R)` is
-homotopic to the constant map `1`. -/
+/-- *Elementary matrices of continuous functions are nullhomotopic.* If {lean}`R` is a topological
+real vector space, the evaluation of a matrix in the elementary subgroup of {lean}`GL n C(X, R)` is
+homotopic to the constant map $`1`. -/
 theorem evalGL_homotopic_one_of_mem_elementarySubgroup [Module ℝ R] [ContinuousSMul ℝ R]
     {g : GL n C(X, R)} (hg : g ∈ elementarySubgroup n C(X, R)) : (evalGL g).Homotopic 1 := by
   rw [elementarySubgroup_def] at hg
@@ -141,9 +145,10 @@ theorem evalGL_homotopic_one_of_mem_elementarySubgroup [Module ℝ R] [Continuou
   | mul g h _ _ hg hh => simpa using hg.mul hh
   | inv g _ hg => simpa using hg.inv
 
-/-- **Elementary loops of continuous functions are based nullhomotopic.** If `R` is a topological
-real vector space and the evaluation of a matrix in the elementary subgroup of `GL n C(X, R)` is
-`1` at `x₀`, then it is homotopic to the constant map `1` relative to `x₀`. -/
+/-- *Elementary loops of continuous functions are based nullhomotopic.* If {lean}`R` is a
+topological real vector space and the evaluation of a matrix in the elementary subgroup of
+{lean}`GL n C(X, R)` is $`1` at {lean}`x₀`, then it is homotopic to the constant map $`1` relative
+to {lean}`x₀`. -/
 theorem evalGL_homotopicRel_one_of_mem_elementarySubgroup [Module ℝ R] [ContinuousSMul ℝ R]
     {g : GL n C(X, R)} (hg : g ∈ elementarySubgroup n C(X, R)) {x₀ : X}
     (hx₀ : evalGL g x₀ = 1) : (evalGL g).HomotopicRel 1 {x₀} :=

@@ -12,34 +12,41 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Projective
 public import TauCeti.Topology.Algebra.Group.Subgroup
 
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology on projective special linear groups
 
-The quotient topology on a projective special linear group over a `T0` topological ring is
+The quotient topology on a projective special linear group over a $`T_0` topological ring is
 Hausdorff because the center of the special linear group is closed. The natural injection
-`PSL(2, ℤ) → PSL(2, ℝ)` is a topological embedding, so its range is discrete. More generally,
-the image of `SL(2, ℤ)` in `PSL(2, R)` is discrete when the integer cast is a topological
-embedding. In a discrete subgroup, convergent lifts eventually lift their limit. Finally, the
-translations `Matrix.ProjectiveSpecialLinearGroup.upperRightHom x` and the lower transvections
-`Matrix.ProjectiveSpecialLinearGroup.lowerLeftHom c` depend continuously on their parameter for any
-topology on the coefficient ring.
+$`\operatorname{PSL}(2, \mathbb{Z}) \to \operatorname{PSL}(2, \mathbb{R})` is a topological
+embedding, so its range is discrete. More generally, the image of
+$`\operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{PSL}(2, R)` is discrete when the integer cast
+is a topological embedding. In a discrete subgroup, convergent lifts eventually lift their limit.
+Finally, the translations {name}`Matrix.ProjectiveSpecialLinearGroup.upperRightHom` $`x` and the
+lower transvections {name}`Matrix.ProjectiveSpecialLinearGroup.lowerLeftHom` $`c` depend
+continuously on their parameter for any topology on the coefficient ring.
 
 ## Main results
 
-* `discreteTopology_range_projectiveMap_intCast`: the image of `SL(2, ℤ)` in `PSL(2, R)`
-  is discrete when the integer cast is a topological embedding.
-* `isEmbedding_psl2zToPSL2R`: the natural injection from the integral projective special linear
-  group to the real one is a topological embedding.
-* `Subgroup.discreteTopology_map_sl2zToPSL2R`: the image in `PSL(2, ℝ)` of any subgroup of
-  `SL(2, ℤ)` is discrete.
-* `Subgroup.eventually_mk_eq_of_tendsto`: in a discrete subgroup, lifts converging in the special
-  linear group to a lift of an element of the subgroup eventually lift that element.
-* `Matrix.ProjectiveSpecialLinearGroup.continuous_mk_transvection`: the class of a transvection
-  in a projective special linear group depends continuously on its parameter.
-* `Matrix.ProjectiveSpecialLinearGroup.continuous_upperRightHom`: in particular, projective
+* {forward (full := TauCeti.discreteTopology_range_projectiveMap_intCast)}`discreteTopology_range_projectiveMap_intCast`:
+  the image of $`\operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{PSL}(2, R)` is discrete when
+  the integer cast is a topological embedding.
+* {forward (full := TauCeti.isEmbedding_psl2zToPSL2R)}`isEmbedding_psl2zToPSL2R`: the natural
+  injection from the integral projective special linear group to the real one is a topological
+  embedding.
+* {forward}`Subgroup.discreteTopology_map_sl2zToPSL2R`: the image in
+  $`\operatorname{PSL}(2, \mathbb{R})` of any subgroup of $`\operatorname{SL}(2, \mathbb{Z})` is
+  discrete.
+* {forward}`Subgroup.eventually_mk_eq_of_tendsto`: in a discrete subgroup, lifts converging in the
+  special linear group to a lift of an element of the subgroup eventually lift that element.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.continuous_mk_transvection`: the class of a
+  transvection in a projective special linear group depends continuously on its parameter.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.continuous_upperRightHom`: in particular, projective
   translations depend continuously on their parameter.
-* `Matrix.ProjectiveSpecialLinearGroup.continuous_lowerLeftHom`: so do the projective lower
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.continuous_lowerLeftHom`: so do the projective lower
   transvections.
 -/
 
@@ -52,8 +59,8 @@ open Matrix.SpecialLinearGroup
 
 namespace TauCeti
 
-/-- The image of `SL(2, ℤ)` in `PSL(2, R)` is discrete when the integer cast
-is a topological embedding. -/
+/-- The image of $`\operatorname{SL}(2, \mathbb{Z})` in $`\operatorname{PSL}(2, R)` is discrete when
+the integer cast is a topological embedding. -/
 theorem discreteTopology_range_projectiveMap_intCast {R : Type*} [CommRing R]
     [TopologicalSpace R] [IsTopologicalRing R] (hR : IsEmbedding ((↑) : ℤ → R)) :
     DiscreteTopology (SpecialLinear.projectiveMap 2 (Int.castRingHom R)).range := by
@@ -90,10 +97,12 @@ theorem discreteTopology_range_projectiveMap_intCast {R : Type*} [CommRing R]
       hpre.symm ▸ Set.mem_singleton _
     exact ⟨1, by simpa [v] using Set.mem_preimage.mp h₁, map_one q⟩
 
-/-- The natural injection `PSL(2, ℤ) → PSL(2, ℝ)` is a topological embedding.
+/-- The natural injection $`\operatorname{PSL}(2, \mathbb{Z}) \to \operatorname{PSL}(2, \mathbb{R})`
+is a topological embedding.
 
-Thus `PSL(2, ℤ)` has the topology induced from `PSL(2, ℝ)` on its image; in particular, the
-projective integral image is a discrete subgroup. -/
+Thus $`\operatorname{PSL}(2, \mathbb{Z})` has the topology induced from
+$`\operatorname{PSL}(2, \mathbb{R})` on its image; in particular, the projective integral image is a
+discrete subgroup. -/
 theorem isEmbedding_psl2zToPSL2R :
     Topology.IsEmbedding (psl2zToPSL2R : PSL(2, ℤ) → PSL(2, ℝ)) := by
   let f : SL(2, ℤ) → SL(2, ℝ) :=
@@ -123,7 +132,8 @@ theorem isEmbedding_psl2zToPSL2R :
     · exact Subgroup.one_mem _
     · exact ⟨-1, by simp⟩
 
-/-- The image of `PSL(2, ℤ)` in `PSL(2, ℝ)` is a discrete subgroup. -/
+/-- The image of $`\operatorname{PSL}(2, \mathbb{Z})` in $`\operatorname{PSL}(2, \mathbb{R})` is a
+discrete subgroup. -/
 instance : DiscreteTopology psl2zToPSL2R.range := by
   let _ : DiscreteTopology PSL(2, ℤ) :=
     QuotientGroup.discreteTopology (by simp)
@@ -131,16 +141,17 @@ instance : DiscreteTopology psl2zToPSL2R.range := by
 
 end TauCeti
 
-/-- The image in `PSL(2, ℝ)` of a subgroup of `SL(2, ℤ)` is discrete, as a subgroup of the
-discrete image of `PSL(2, ℤ)`. -/
+/-- The image in $`\operatorname{PSL}(2, \mathbb{R})` of a subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})` is discrete, as a subgroup of the discrete image of
+$`\operatorname{PSL}(2, \mathbb{Z})`. -/
 instance Subgroup.discreteTopology_map_sl2zToPSL2R (H : Subgroup SL(2, ℤ)) :
     DiscreteTopology (H.map sl2zToPSL2R) :=
   .of_subset (inferInstance : DiscreteTopology psl2zToPSL2R.range)
     H.map_sl2zToPSL2R_le_range_psl2zToPSL2R
 
-/-- In a discrete subgroup `Γ` of a projective special linear group, lifts of elements of `Γ`
-converging in the special linear group to a lift of an element of `Γ` eventually lift that
-element: `Γ` has no other points near it. -/
+/-- In a discrete subgroup {lean}`Γ` of a projective special linear group, lifts of elements of
+{lean}`Γ` converging in the special linear group to a lift of an element of {lean}`Γ` eventually
+lift that element: {lean}`Γ` has no other points near it. -/
 theorem Subgroup.eventually_mk_eq_of_tendsto {n R α : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] [TopologicalSpace R] {Γ : Subgroup (Matrix.ProjectiveSpecialLinearGroup n R)}
     [DiscreteTopology Γ] {l : Filter α} {M : α → Matrix.SpecialLinearGroup n R}
@@ -156,7 +167,8 @@ theorem Subgroup.eventually_mk_eq_of_tendsto {n R α : Type*} [Fintype n] [Decid
 namespace Matrix.ProjectiveSpecialLinearGroup
 
 /-- The class in a projective special linear group of the transvection
-`SpecialLinearGroup.transvection h c` depends continuously on `c` for any topology on `R`. -/
+{lean}`fun c : R => SpecialLinearGroup.transvection h c` depends continuously on $`c` for any
+topology on {lean}`R`. -/
 theorem continuous_mk_transvection {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     [TopologicalSpace R] {i j : n} (h : i ≠ j) :
     Continuous fun c : R ↦
@@ -170,15 +182,15 @@ theorem continuous_mk_transvection {n R : Type*} [Fintype n] [DecidableEq n] [Co
     · simpa [hkl] using continuous_const
   exact continuous_quot_mk.comp (Topology.IsEmbedding.subtypeVal.isInducing.continuous_iff.mpr hc)
 
-/-- The translation `upperRightHom x ∈ PSL(2, R)` depends continuously on `x` for any topology
-on `R`. -/
+/-- The translation $`\operatorname{upperRightHom}(x) \in \operatorname{PSL}(2, R)` depends
+continuously on $`x` for any topology on {lean}`R`. -/
 @[fun_prop]
 theorem continuous_upperRightHom {R : Type*} [CommRing R] [TopologicalSpace R] :
     Continuous (upperRightHom : R → PSL(2, R)) :=
   (continuous_mk_transvection _).congr fun x ↦ (upperRightHom_apply x).symm
 
-/-- The lower transvection `lowerLeftHom c ∈ PSL(2, R)` depends continuously on `c` for any
-topology on `R`. -/
+/-- The lower transvection $`\operatorname{lowerLeftHom}(c) \in \operatorname{PSL}(2, R)` depends
+continuously on $`c` for any topology on {lean}`R`. -/
 @[fun_prop]
 theorem continuous_lowerLeftHom {R : Type*} [CommRing R] [TopologicalSpace R] :
     Continuous (lowerLeftHom : R → PSL(2, R)) :=

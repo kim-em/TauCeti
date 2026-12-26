@@ -10,13 +10,15 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting surjections after comparing generating extension classes
 
 A continuous equivariant surjection between the kernels of two profinite extensions need
 not carry the source extension class to the target class. If its image class and the target
-class both generate the same finite cyclic `p`-group, a prime-to-`p` power of the coefficient
-map does carry one class to the other. For a pro-`p` target kernel this power is an
+class both generate the same finite cyclic $`p`-group, a prime-to-$`p` power of the coefficient
+map does carry one class to the other. For a pro-$`p` target kernel this power is an
 automorphism, so the corrected coefficient map remains surjective and lifts to a continuous
 surjection of extensions.
 
@@ -25,7 +27,7 @@ the correction changes the coefficient map, but not its image or its kernel.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   I §5 Exercise 4 and the proof of (7.4.1).
 -/
 
@@ -44,12 +46,12 @@ variable {p : ℕ} [Fact p.Prime]
   [MulDistribMulAction G N] [ContinuousSMul G N] [CompactSpace N]
   [TotallyDisconnectedSpace N]
 
-/-- A continuous equivariant surjection to a pro-`p` kernel lifts to a continuous surjection
-of extensions after a prime-to-`p` power correction, provided its image extension class and
-the target class generate the same finite `p`-power-order cohomology group.
+/-- A continuous equivariant surjection to a pro-{lean}`p` kernel lifts to a continuous surjection
+of extensions after a prime-to-{lean}`p` power correction, provided its image extension class and
+the target class generate the same finite {lean}`p`-power-order cohomology group.
 
-The lifted homomorphism covers the identity on the quotient and restricts to `m ↦ (f m)^n`
-on the kernels. In particular, the correction retains the kernel of `f`. -/
+The lifted homomorphism covers the identity on the quotient and restricts to $`m \mapsto (f m)^n`
+on the kernels. In particular, the correction retains the kernel of {lean}`f`. -/
 theorem exists_surjective_continuousMonoidHom_of_generating_classes
     (X : ProfiniteGroupExtension G M) (Y : ProfiniteGroupExtension G N)
     (hN : IsProP p N) (f : M →*[G] N) (hf : Continuous f) (hs : Function.Surjective f)

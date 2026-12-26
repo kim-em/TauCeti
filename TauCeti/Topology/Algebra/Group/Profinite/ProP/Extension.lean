@@ -7,35 +7,38 @@ module
 
 public import Mathlib.GroupTheory.GroupExtension.Defs
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pro-`p` groups are closed under extensions
+# Pro-$`p` groups are closed under extensions
 
-Let `f : E →* G` be an open surjection between groups with topologies. If `G` is pro-`p`
-and the kernel of `f` is pro-`p` in the subspace topology, then `E` is pro-`p`
-(`TauCeti.IsProP.of_ker_isProP`). The algebraic input is that an extension of a `p`-group by a
-`p`-group is a `p`-group, `IsPGroup.comap_of_ker_isPGroup`. The topological input is that the
-image of an open normal subgroup `U ≤ E` under an open surjection is an
-open normal subgroup `f(U) ≤ G`; this exhibits `E ⧸ U` as an extension of the `p`-group
-`G ⧸ f(U)` by a quotient of the kernel.
+Let $`f`, a group homomorphism from $`E` to $`G`, be an open surjection between groups with
+topologies. If $`G` is pro-$`p` and the kernel of $`f` is pro-$`p` in the subspace topology, then
+$`E` is pro-$`p` ({forward}`TauCeti.IsProP.of_ker_isProP`). The algebraic input is that an extension
+of a $`p`-group by a $`p`-group is a $`p`-group, {name}`IsPGroup.comap_of_ker_isPGroup`. The
+topological input is that the image of an open normal subgroup $`U \le E` under an open surjection
+is an open normal subgroup $`f(U) \le G`; this exhibits $`E / U` as an extension of the $`p`-group
+$`G / f(U)` by a quotient of the kernel.
 
-For an extension `1 → M → E → G → 1` whose inclusion is continuous and whose projection is a
-open map, this says that `E` is pro-`p` as soon as `M` and `G` are (`GroupExtension.isProP`).
-Quotient group homomorphisms from groups with continuous multiplication are open; in particular,
-continuous surjections from compact topological groups onto Hausdorff groups satisfy the
-hypothesis. This makes the universal property of a free pro-`p` group available for lifting
-generators through such an extension.
+For an extension $`1 \to M \to E \to G \to 1` whose inclusion is continuous and whose projection is
+a open map, this says that $`E` is pro-$`p` as soon as $`M` and $`G` are
+({forward}`GroupExtension.isProP`). Quotient group homomorphisms from groups with continuous
+multiplication are open; in particular, continuous surjections from compact topological groups onto
+Hausdorff groups satisfy the hypothesis. This makes the universal property of a free pro-$`p` group
+available for lifting generators through such an extension.
 
 ## Main results
 
-* `TauCeti.IsProP.of_ker_isProP`: a group mapping onto a pro-`p` group by an open surjection with
-  pro-`p` kernel is pro-`p`.
-* `GroupExtension.isProP`: the total group of an extension of a pro-`p` group by a pro-`p` group is
-  pro-`p`.
+* {forward}`TauCeti.IsProP.of_ker_isProP`: a group mapping onto a pro-$`p` group by an open
+  surjection with pro-$`p` kernel is pro-$`p`.
+* {forward}`GroupExtension.isProP`: the total group of an extension of a pro-$`p` group by a
+  pro-$`p` group is pro-$`p`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Section 2.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Section 2.2.
 -/
 
 public section
@@ -49,9 +52,9 @@ namespace IsProP
 variable {E : Type*} [Group E] [TopologicalSpace E]
   {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- **Pro-`p` is closed under extensions.** A group `E` is pro-`p`
-when it maps onto a pro-`p` group by an open surjection whose kernel is pro-`p` in the subspace
-topology. -/
+/-- *Pro-{lean}`p` is closed under extensions.* A group {lean}`E` is pro-{lean}`p` when it maps onto
+a pro-{lean}`p` group by an open surjection whose kernel is pro-{lean}`p` in the subspace topology.
+-/
 theorem of_ker_isProP (hG : IsProP p G) {f : E →* G} (hopen : IsOpenMap f)
     (hsurj : Function.Surjective f) (hker : IsProP p f.ker) : IsProP p E := by
   rw [isProP_iff]
@@ -82,8 +85,8 @@ variable {M : Type*} [Group M] [TopologicalSpace M]
   {E : Type*} [Group E] [TopologicalSpace E]
   {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- The total group of an extension `1 → M → E → G → 1` with continuous inclusion
-and open projection is pro-`p` when `M` and `G` are. -/
+/-- The total group of an extension $`1 \to M \to E \to G \to 1` with continuous inclusion
+and open projection is pro-{lean}`p` when {lean}`M` and {lean}`G` are. -/
 theorem _root_.GroupExtension.isProP (S : GroupExtension M E G) (hinl : Continuous S.inl)
     (hrh : IsOpenMap S.rightHom) (hM : IsProP p M) (hG : IsProP p G) : IsProP p E := by
   refine hG.of_ker_isProP hrh S.rightHom_surjective ?_

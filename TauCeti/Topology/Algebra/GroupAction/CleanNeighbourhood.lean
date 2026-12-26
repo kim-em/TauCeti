@@ -12,64 +12,74 @@ public import Mathlib.Topology.Separation.Hausdorff
 
 import Mathlib.Tactic.Group
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `G`-clean neighbourhoods
+# $`G`-clean neighbourhoods
 
-Let a group `G` act on a topological space `X`, and let `x ∈ X` have stabiliser `H_x`. An open
-neighbourhood `U` of `x` is **`G`-clean** at `x` (`TauCeti.MulAction.IsGClean`) if `h • U = U` for
-every `h ∈ H_x` and `U` is disjoint from `g • U` for every `g ∉ H_x`. Equivalently, an element of
-`G` carries a point of `U` back into `U` exactly when it fixes `x`
-(`TauCeti.MulAction.IsGClean.smul_mem_iff`). Such neighbourhoods are the local charts of the
-quotient `X/G` by a finite group: near the orbit of `x`, the quotient by `G` is the quotient of `U`
-by the finite group `H_x`.
+Let a group $`G` act on a topological space $`X`, and let $`x \in X` have stabiliser $`H_x`. An open
+neighbourhood $`U` of $`x` is *$`G`-clean* at $`x` ({forward}`TauCeti.MulAction.IsGClean`) if
+$`h \cdot U = U` for every $`h \in H_x` and $`U` is disjoint from $`g \cdot U` for every
+$`g \notin H_x`. Equivalently, an element of $`G` carries a point of $`U` back into $`U` exactly
+when it fixes $`x` ({forward}`TauCeti.MulAction.IsGClean.smul_mem_iff`). Such neighbourhoods are the
+local charts of the quotient $`X/G` by a finite group: near the orbit of $`x`, the quotient by $`G`
+is the quotient of $`U` by the finite group $`H_x`.
 
 For a finite group acting by continuous maps on a Hausdorff space, every neighbourhood of every
-point contains a `G`-clean one (`TauCeti.MulAction.exists_isGClean`). Hausdorffness cannot be
-dropped: on the line with a doubled origin, with `ℤ/2` swapping the two origins, every
+point contains a $`G`-clean one ({forward}`TauCeti.MulAction.exists_isGClean`). Hausdorffness cannot
+be dropped: on the line with a doubled origin, with $`\mathbb{Z}/2` swapping the two origins, every
 neighbourhood of one origin meets its translate. No local compactness is needed, in contrast with
-`ProperlyDiscontinuousSMul.exists_nhds_disjoint_image`, which makes the translates by non-stabiliser
-elements disjoint but not the neighbourhood stable under the stabiliser.
+{name}`ProperlyDiscontinuousSMul.exists_nhds_disjoint_image`, which makes the translates by
+non-stabiliser elements disjoint but not the neighbourhood stable under the stabiliser.
 
-The **contracted product** `G ×^{H_x} U` (`TauCeti.MulAction.CleanContracted`) is the quotient of
-`G × U` identifying `(g, u)` with `(g * h⁻¹, h • u)` for `h ∈ H_x`; it maps to `X` by
-`[g, u] ↦ g • u` (`TauCeti.MulAction.cleanContractedMap`), with image `⋃ g, g • U`. An open
-neighbourhood of `x` is `G`-clean exactly when it is `H_x`-stable and this map is injective
-(`TauCeti.MulAction.isGClean_iff_injective`), so that `[g, u] ↦ g • u` is a bijection from
-`G ×^{H_x} U` onto the union of the translates of a clean neighbourhood. Injectivity alone, for any
-set `U`, means that `U` is disjoint from its translates by the elements not fixing `x`
-(`TauCeti.MulAction.injective_cleanContractedMap_iff`).
+The *contracted product* $`G \times^{H_x} U` ({forward}`TauCeti.MulAction.CleanContracted`) is the
+quotient of $`G \times U` identifying $`(g, u)` with $`(g \cdot h^{-1}, h \cdot u)` for
+$`h \in H_x`; it maps to $`X` by $`[g, u] \mapsto g \cdot u`
+({forward}`TauCeti.MulAction.cleanContractedMap`), with image $`\bigcup g, g \cdot U`. An open
+neighbourhood of $`x` is $`G`-clean exactly when it is $`H_x`-stable and this map is injective
+({forward}`TauCeti.MulAction.isGClean_iff_injective`), so that $`[g, u] \mapsto g \cdot u` is a
+bijection from $`G \times^{H_x} U` onto the union of the translates of a clean neighbourhood.
+Injectivity alone, for any set $`U`, means that $`U` is disjoint from its translates by the elements
+not fixing $`x` ({forward}`TauCeti.MulAction.injective_cleanContractedMap_iff`).
 
 ## Main definitions
 
-* `TauCeti.MulAction.IsGClean G x U`: `U` is a `G`-clean open neighbourhood of `x`.
-* `TauCeti.MulAction.CleanContracted G x U`: the contracted product `G ×^{H_x} U`.
-* `TauCeti.MulAction.CleanContracted.lift`, `TauCeti.MulAction.CleanContracted.ind`: maps out of
-  the contracted product and induction on it, through the classes `[g, u]`.
-* `TauCeti.MulAction.cleanContractedMap G x U`: the map `[g, u] ↦ g • u` from it to `X`.
+* {forward}`TauCeti.MulAction.IsGClean` applied to $`G`, $`x`, $`U`: $`U` is a $`G`-clean open
+  neighbourhood of $`x`.
+* {forward}`TauCeti.MulAction.CleanContracted` applied to $`G`, $`x`, $`U`: the contracted product
+  $`G \times^{H_x} U`.
+* {forward}`TauCeti.MulAction.CleanContracted.lift`,
+  {forward}`TauCeti.MulAction.CleanContracted.ind`: maps out of the contracted product and induction
+  on it, through the classes $`[g, u]`.
+* {forward}`TauCeti.MulAction.cleanContractedMap` applied to $`G`, $`x`, $`U`: the map
+  $`[g, u] \mapsto g \cdot u` from it to $`X`.
 
 ## Main results
 
-* `TauCeti.MulAction.exists_isGClean`: for a finite group acting by continuous maps on a Hausdorff
-  space, every neighbourhood of a point contains a `G`-clean neighbourhood of it.
-* `TauCeti.MulAction.IsGClean.smul_mem_iff`: for `y ∈ U`, `g • y ∈ U` exactly when `g • x = x`.
-* `TauCeti.MulAction.IsGClean.inter`, `TauCeti.MulAction.IsGClean.smul`: clean neighbourhoods of
-  `x` are closed under intersection, and translating one by `g` gives a clean neighbourhood of
-  `g • x`. More generally, intersecting a clean neighbourhood with an open neighbourhood stable
-  under the stabiliser keeps it clean (`TauCeti.MulAction.IsGClean.inter_of_isOpen`).
-* `TauCeti.MulAction.IsGClean.preimage`: clean neighbourhoods pull back along continuous
-  equivariant maps that do not enlarge the stabiliser of `x`.
-* `TauCeti.MulAction.IsGClean.preimage_inter`: the intersection of such a preimage with an open
-  neighbourhood stable under the stabiliser of `x` is a clean neighbourhood of `x`.
-* `TauCeti.MulAction.injective_cleanContractedMap_iff`: `[g, u] ↦ g • u` is injective exactly when
-  `U` is disjoint from its translates by the elements not fixing `x`.
-* `TauCeti.MulAction.isGClean_iff_injective`: the injectivity criterion through the contracted
-  product.
+* {forward}`TauCeti.MulAction.exists_isGClean`: for a finite group acting by continuous maps on a
+  Hausdorff space, every neighbourhood of a point contains a $`G`-clean neighbourhood of it.
+* {forward}`TauCeti.MulAction.IsGClean.smul_mem_iff`: for $`y \in U`, $`g \cdot y \in U` exactly
+  when $`g \cdot x = x`.
+* {forward}`TauCeti.MulAction.IsGClean.inter`, {forward}`TauCeti.MulAction.IsGClean.smul`: clean
+  neighbourhoods of $`x` are closed under intersection, and translating one by $`g` gives a clean
+  neighbourhood of $`g \cdot x`. More generally, intersecting a clean neighbourhood with an open
+  neighbourhood stable under the stabiliser keeps it clean
+  ({forward}`TauCeti.MulAction.IsGClean.inter_of_isOpen`).
+* {forward}`TauCeti.MulAction.IsGClean.preimage`: clean neighbourhoods pull back along continuous
+  equivariant maps that do not enlarge the stabiliser of $`x`.
+* {forward}`TauCeti.MulAction.IsGClean.preimage_inter`: the intersection of such a preimage with an
+  open neighbourhood stable under the stabiliser of $`x` is a clean neighbourhood of $`x`.
+* {forward}`TauCeti.MulAction.injective_cleanContractedMap_iff`: $`[g, u] \mapsto g \cdot u` is
+  injective exactly when $`U` is disjoint from its translates by the elements not fixing $`x`.
+* {forward}`TauCeti.MulAction.isGClean_iff_injective`: the injectivity criterion through the
+  contracted product.
 
 ## References
 
-* D. Hansen and C. Johansson, *Perfectoid Shimura varieties and the Calegari–Emerton conjectures*,
-  arXiv:2011.03951v2, §5.1: the definition of a `G`-clean neighbourhood before Lemma 5.2, and
+* D. Hansen and C. Johansson, _Perfectoid Shimura varieties and the Calegari–Emerton conjectures_,
+  arXiv:2011.03951v2, §5.1: the definition of a $`G`-clean neighbourhood before Lemma 5.2, and
   Lemma 5.2, pp. 27–28.
 -/
 
@@ -87,35 +97,36 @@ section Clean
 
 variable [TopologicalSpace X]
 
-/-- An open neighbourhood `U` of `x` is *`G`-clean* if it is stable under the stabiliser of `x`
-and disjoint from its translates by the other elements of `G` (Hansen–Johansson, the definition
-before Lemma 5.2). For a right action, apply it to the left action of the opposite group. -/
+/-- An open neighbourhood {lean}`U` of {lean}`x` is _{lean}`G`-clean_ if it is stable under the
+stabiliser of {lean}`x` and disjoint from its translates by the other elements of {lean}`G`
+(Hansen–Johansson, the definition before Lemma 5.2). For a right action, apply it to the left action
+of the opposite group. -/
 structure IsGClean (G : Type*) {X : Type*} [Group G] [MulAction G X] [TopologicalSpace X]
     (x : X) (U : Set X) : Prop where
-  /-- `U` is open. -/
+  /-- {lean}`U` is open. -/
   isOpen : IsOpen U
-  /-- `U` contains `x`. -/
+  /-- {lean}`U` contains {lean}`x`. -/
   mem : x ∈ U
-  /-- `U` is stable under the stabiliser of `x`. -/
+  /-- {lean}`U` is stable under the stabiliser of {lean}`x`. -/
   smul_eq : ∀ g : G, g • x = x → g • U = U
-  /-- `U` is disjoint from its translates by the elements not fixing `x`. -/
+  /-- {lean}`U` is disjoint from its translates by the elements not fixing {lean}`x`. -/
   disjoint_smul : ∀ g : G, g • x ≠ x → Disjoint U (g • U)
 
 namespace IsGClean
 
-/-- A `G`-clean neighbourhood of `x` is a neighbourhood of `x`. -/
+/-- A {lean}`G`-clean neighbourhood of {lean}`x` is a neighbourhood of {lean}`x`. -/
 theorem mem_nhds (hU : IsGClean G x U) : U ∈ 𝓝 x :=
   hU.isOpen.mem_nhds hU.mem
 
-/-- In a `G`-clean neighbourhood of `x`, an element of `G` carries a point of `U` into `U` exactly
-when it fixes `x`. -/
+/-- In a {lean}`G`-clean neighbourhood of {lean}`x`, an element of {lean}`G` carries a point of
+{lean}`U` into {lean}`U` exactly when it fixes {lean}`x`. -/
 theorem smul_mem_iff (hU : IsGClean G x U) (hy : y ∈ U) {g : G} : g • y ∈ U ↔ g • x = x := by
   refine ⟨fun hgy ↦ ?_, fun hg ↦ hU.smul_eq g hg ▸ smul_mem_smul_set hy⟩
   by_contra hg
   exact Set.disjoint_left.mp (hU.disjoint_smul g hg) hgy (smul_mem_smul_set hy)
 
-/-- The intersection of a `G`-clean neighbourhood of `x` with an open neighbourhood of `x` that is
-stable under the stabiliser of `x` is `G`-clean. -/
+/-- The intersection of a {lean}`G`-clean neighbourhood of {lean}`x` with an open neighbourhood of
+{lean}`x` that is stable under the stabiliser of {lean}`x` is {lean}`G`-clean. -/
 theorem inter_of_isOpen (hU : IsGClean G x U) (hV : IsOpen V) (hxV : x ∈ V)
     (hVs : ∀ g : G, g • x = x → g • V = V) : IsGClean G x (U ∩ V) where
   isOpen := hU.isOpen.inter hV
@@ -124,14 +135,15 @@ theorem inter_of_isOpen (hU : IsGClean G x U) (hV : IsOpen V) (hxV : x ∈ V)
   disjoint_smul g hg :=
     (hU.disjoint_smul g hg).mono inter_subset_left (smul_set_mono inter_subset_left)
 
-/-- The intersection of two `G`-clean neighbourhoods of `x` is `G`-clean. -/
+/-- The intersection of two {lean}`G`-clean neighbourhoods of {lean}`x` is {lean}`G`-clean. -/
 theorem inter (hU : IsGClean G x U) (hV : IsGClean G x V) : IsGClean G x (U ∩ V) :=
   hU.inter_of_isOpen hV.isOpen hV.mem hV.smul_eq
 
-/-- Let `f : X → Y` be a continuous equivariant map such that every element of `G` fixing `f x`
-fixes `x`, so that `x` and `f x` have the same stabiliser. Then the preimage of a `G`-clean
-neighbourhood of `f x` is a `G`-clean neighbourhood of `x`. Without the hypothesis on stabilisers
-the preimage can be stable under elements moving `x`, and then it is not clean at `x`. -/
+/-- Let $`f : X \to Y` be a continuous equivariant map such that every element of {lean}`G` fixing
+{lean}`f x` fixes {lean}`x`, so that {lean}`x` and {lean}`f x` have the same stabiliser. Then the
+preimage of a {lean}`G`-clean neighbourhood of {lean}`f x` is a {lean}`G`-clean neighbourhood of
+{lean}`x`. Without the hypothesis on stabilisers the preimage can be stable under elements moving
+{lean}`x`, and then it is not clean at {lean}`x`. -/
 theorem preimage {Y : Type*} [TopologicalSpace Y] [MulAction G Y] {W : Set Y} (f : X →[G] Y)
     (hf : Continuous f) (hstab : ∀ g : G, g • f x = f x → g • x = x)
     (hW : IsGClean G (f x) W) : IsGClean G x (f ⁻¹' W) where
@@ -143,19 +155,19 @@ theorem preimage {Y : Type*} [TopologicalSpace Y] [MulAction G Y] {W : Set Y} (f
     rw [← Group.preimage_smul_set]
     exact (hW.disjoint_smul g (mt (hstab g) hg)).preimage f
 
-/-- Let `f : X → Y` be a continuous equivariant map such that every element of `G` fixing `f x`
-fixes `x`, let `W` be a `G`-clean neighbourhood of `f x`, and let `V` be an open neighbourhood of
-`x` stable under the stabiliser of `x`. Then `f ⁻¹' W ∩ V` is a `G`-clean neighbourhood of `x`
-(Hansen–Johansson, proof of Theorem 5.3, where `f` is the projection to a maximal Hausdorff
-quotient). -/
+/-- Let $`f : X \to Y` be a continuous equivariant map such that every element of {lean}`G` fixing
+{lean}`f x` fixes {lean}`x`, let {lean}`W` be a {lean}`G`-clean neighbourhood of {lean}`f x`, and
+let {lean}`V` be an open neighbourhood of {lean}`x` stable under the stabiliser of {lean}`x`. Then
+{lean}`f ⁻¹' W ∩ V` is a {lean}`G`-clean neighbourhood of {lean}`x` (Hansen–Johansson, proof of
+Theorem 5.3, where {lean}`f` is the projection to a maximal Hausdorff quotient). -/
 theorem preimage_inter {Y : Type*} [TopologicalSpace Y] [MulAction G Y] {W : Set Y}
     (f : X →[G] Y) (hf : Continuous f) (hstab : ∀ g : G, g • f x = f x → g • x = x)
     (hW : IsGClean G (f x) W) (hV : IsOpen V) (hxV : x ∈ V)
     (hVs : ∀ g : G, g • x = x → g • V = V) : IsGClean G x (f ⁻¹' W ∩ V) :=
   (hW.preimage f hf hstab).inter_of_isOpen hV hxV hVs
 
-/-- Translating a `G`-clean neighbourhood of `x` by `g` gives a `G`-clean neighbourhood of
-`g • x`: the stabiliser of `g • x` is the conjugate `g H_x g⁻¹`. -/
+/-- Translating a {lean}`G`-clean neighbourhood of {lean}`x` by {lean}`g` gives a {lean}`G`-clean
+neighbourhood of $`g \cdot x`: the stabiliser of $`g \cdot x` is the conjugate $`g H_x g^{-1}`. -/
 theorem smul [ContinuousConstSMul G X] (hU : IsGClean G x U) (g : G) :
     IsGClean G (g • x) (g • U) := by
   have key (k : G) : g • (g⁻¹ * k * g) • U = k • g • U := by
@@ -174,8 +186,8 @@ theorem smul [ContinuousConstSMul G X] (hU : IsGClean G x U) (g : G) :
 
 end IsGClean
 
-/-- For an action fixing every point, for instance an action of the trivial group, the `G`-clean
-neighbourhoods of `x` are exactly its open neighbourhoods. -/
+/-- For an action fixing every point, for instance an action of the trivial group, the
+{lean}`G`-clean neighbourhoods of {lean}`x` are exactly its open neighbourhoods. -/
 theorem isGClean_iff_of_forall_smul_eq (h : ∀ (g : G) (y : X), g • y = y) :
     IsGClean G x U ↔ IsOpen U ∧ x ∈ U :=
   ⟨fun hU ↦ ⟨hU.isOpen, hU.mem⟩, fun ⟨hUo, hxU⟩ ↦
@@ -184,7 +196,7 @@ theorem isGClean_iff_of_forall_smul_eq (h : ∀ (g : G) (y : X), g • y = y) :
       smul_eq g _ := by ext y; rw [mem_smul_set_iff_inv_smul_mem, h]
       disjoint_smul g hg := absurd (h g x) hg }⟩
 
-/-- The singleton `{x}` is `G`-clean at `x` exactly when it is open. -/
+/-- The singleton {lean}`({x} : Set X)` is {lean}`G`-clean at {lean}`x` exactly when it is open. -/
 theorem isGClean_singleton_iff : IsGClean G x {x} ↔ IsOpen ({x} : Set X) :=
   ⟨fun h ↦ h.isOpen, fun h ↦
     { isOpen := h
@@ -192,8 +204,8 @@ theorem isGClean_singleton_iff : IsGClean G x {x} ↔ IsOpen ({x} : Set X) :=
       smul_eq g hg := by rw [smul_set_singleton, hg]
       disjoint_smul g hg := by rw [smul_set_singleton, disjoint_singleton]; exact hg.symm }⟩
 
-/-- **Clean neighbourhoods exist.** For a finite group acting by continuous maps on a Hausdorff
-space, every neighbourhood of a point `x` contains a `G`-clean neighbourhood of `x`
+/-- *Clean neighbourhoods exist.* For a finite group acting by continuous maps on a Hausdorff space,
+every neighbourhood of a point {lean}`x` contains a {lean}`G`-clean neighbourhood of {lean}`x`
 (Hansen–Johansson, Lemma 5.2). -/
 theorem exists_isGClean [Finite G] [ContinuousConstSMul G X] [T2Space X] (x : X) (V : Set X)
     (hV : V ∈ 𝓝 x) : ∃ U ⊆ V, IsGClean G x U := by
@@ -231,8 +243,9 @@ end Clean
 /-! ### The contracted product -/
 
 variable (G) in
-/-- The relation on `G × U` identifying `(g, u)` with `(g * h⁻¹, h • u)` for every `h` fixing
-`x`; it does not require `U` to be stable under the stabiliser of `x`. -/
+/-- The relation on $`G \times U` identifying $`(g, u)` with $`(g \cdot h^{-1}, h \cdot u)` for
+every $`h` fixing {lean}`x`; it does not require {lean}`U` to be stable under the stabiliser of
+{lean}`x`. -/
 def cleanContractedRel (x : X) (U : Set X) : Setoid (G × U) where
   r p q := ∃ h : G, h • x = x ∧ q.1 = p.1 * h⁻¹ ∧ (q.2 : X) = h • (p.2 : X)
   iseqv :=
@@ -246,35 +259,38 @@ def cleanContractedRel (x : X) (U : Set X) : Setoid (G × U) where
           by rw [k₂, h₂, mul_smul]⟩ }
 
 variable (G) in
-/-- The contracted product `G ×^{H_x} U`: the quotient of `G × U` by the relation identifying
-`(g, u)` with `(g * h⁻¹, h • u)` for every `h` in the stabiliser `H_x` of `x`. -/
+/-- The contracted product $`G \times^{H_x} U`: the quotient of $`G \times U` by the relation
+identifying $`(g, u)` with $`(g \cdot h^{-1}, h \cdot u)` for every $`h` in the stabiliser $`H_x` of
+{lean}`x`.
+-/
 def CleanContracted (x : X) (U : Set X) : Type _ :=
   Quotient (cleanContractedRel G x U)
 
 namespace CleanContracted
 
-/-- The class `[g, u]` of `(g, u)` in the contracted product. -/
+/-- The class $`[g, u]` of $`(g, u)` in the contracted product. -/
 def mk (g : G) (u : U) : CleanContracted G x U :=
   Quotient.mk _ (g, u)
 
 theorem mk_surjective : Surjective fun p : G × U ↦ (mk p.1 p.2 : CleanContracted G x U) :=
   Quotient.mk_surjective
 
-/-- Two classes `[g, u]` and `[g', u']` agree exactly when `g' = g * h⁻¹` and `u' = h • u` for some
-`h` fixing `x`. -/
+/-- Two classes $`[g, u]` and $`[g', u']` agree exactly when $`g' = g \cdot h^{-1}` and
+$`u' = h \cdot u` for some $`h` fixing {lean}`x`. -/
 theorem mk_eq_mk_iff {g g' : G} {u u' : U} :
     (mk g u : CleanContracted G x U) = mk g' u' ↔
       ∃ h : G, h • x = x ∧ g' = g * h⁻¹ ∧ (u' : X) = h • (u : X) :=
   Quotient.eq
 
-/-- Induction on the contracted product: a property of all classes `[g, u]` holds everywhere. -/
+/-- Induction on the contracted product: a property of all classes $`[g, u]` holds everywhere. -/
 @[elab_as_elim]
 theorem ind {motive : CleanContracted G x U → Prop} (mk : ∀ (g : G) (u : U), motive (mk g u))
     (c : CleanContracted G x U) : motive c :=
   Quotient.ind (fun p ↦ mk p.1 p.2) c
 
-/-- The universal property of the contracted product: a function `f g u` that is unchanged when
-`(g, u)` is replaced by `(g * h⁻¹, h • u)` for `h` fixing `x` descends to `G ×^{H_x} U`. -/
+/-- The universal property of the contracted product: a function {lean}`f` applied to $`g` and $`u`
+that is unchanged when $`(g, u)` is replaced by $`(g \cdot h^{-1}, h \cdot u)` for $`h` fixing
+{lean}`x` descends to $`G \times^{H_x} U`. -/
 def lift {α : Sort*} (f : G → U → α)
     (hf : ∀ (g : G) (u : U) (h : G), h • x = x → ∀ u' : U, (u' : X) = h • (u : X) →
       f (g * h⁻¹) u' = f g u) :
@@ -293,7 +309,7 @@ theorem lift_mk {α : Sort*} (f : G → U → α)
 end CleanContracted
 
 variable (G) in
-/-- The map `G ×^{H_x} U → X`, `[g, u] ↦ g • u`. -/
+/-- The map $`G \times^{H_x} U \to X`, $`[g, u] \mapsto g \cdot u`. -/
 def cleanContractedMap (x : X) (U : Set X) : CleanContracted G x U → X :=
   CleanContracted.lift (fun g u ↦ g • (u : X)) fun g u h _ u' hu' ↦ by
     rw [hu', mul_smul, inv_smul_smul]
@@ -303,7 +319,7 @@ theorem cleanContractedMap_mk (g : G) (u : U) :
     cleanContractedMap G x U (CleanContracted.mk g u) = g • (u : X) :=
   (rfl)
 
-/-- The image of the contracted product in `X` is the union of the translates of `U`. -/
+/-- The image of the contracted product in {lean}`X` is the union of the translates of {lean}`U`. -/
 theorem range_cleanContractedMap : range (cleanContractedMap G x U) = ⋃ g : G, g • U := by
   ext y
   simp only [mem_range, mem_iUnion, mem_smul_set]
@@ -314,8 +330,9 @@ theorem range_cleanContractedMap : range (cleanContractedMap G x U) = ⋃ g : G,
   · rintro ⟨g, u, hu, rfl⟩
     exact ⟨CleanContracted.mk g ⟨u, hu⟩, rfl⟩
 
-/-- The map `[g, u] ↦ g • u` is injective on the contracted product `G ×^{H_x} U` exactly when `U`
-is disjoint from its translates by the elements of `G` not fixing `x`. -/
+/-- The map $`[g, u] \mapsto g \cdot u` is injective on the contracted product $`G \times^{H_x} U`
+exactly when {lean}`U` is disjoint from its translates by the elements of {lean}`G` not fixing
+{lean}`x`. -/
 theorem injective_cleanContractedMap_iff :
     Injective (cleanContractedMap G x U) ↔ ∀ g : G, g • x ≠ x → Disjoint U (g • U) := by
   refine ⟨fun hinj g hg ↦ Set.disjoint_left.mpr ?_, fun hd c c' hcc' ↦ ?_⟩
@@ -336,9 +353,9 @@ theorem injective_cleanContractedMap_iff :
 
 variable [TopologicalSpace X]
 
-/-- **The injectivity criterion.** An open neighbourhood `U` of `x` is `G`-clean at `x` exactly
-when it is stable under the stabiliser of `x` and `[g, u] ↦ g • u` is injective on the contracted
-product `G ×^{H_x} U`. -/
+/-- *The injectivity criterion.* An open neighbourhood {lean}`U` of {lean}`x` is {lean}`G`-clean at
+{lean}`x` exactly when it is stable under the stabiliser of {lean}`x` and
+$`[g, u] \mapsto g \cdot u` is injective on the contracted product $`G \times^{H_x} U`. -/
 theorem isGClean_iff_injective (hU : IsOpen U) (hx : x ∈ U) :
     IsGClean G x U ↔
       (∀ h : G, h • x = x → h • U = U) ∧ Injective (cleanContractedMap G x U) := by

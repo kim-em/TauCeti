@@ -10,50 +10,54 @@ public import Mathlib.Topology.Algebra.IsOpenUnits
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 public import Mathlib.Topology.Connected.LocallyPathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rings with open units: the inverse and embeddings
 
-A topological monoid `M` has open units (`IsOpenUnits M`) when `Units.val : Mˣ → M` is an open
-embedding: the units are open and inversion is continuous on them for the subspace topology.
-In a monoid with zero with open units, `Ring.inverse` is therefore continuous at every unit, but
-it jumps to `0` at the boundary of the open set of units. When the nonunits also form an open set,
-as in a complete discretely valued ring such as `ℤ_p`, there is no such boundary and
-`Ring.inverse` is continuous everywhere.
-The property passes along embeddings: a monoid embedded in one with open units has open units as
-soon as its own units form an open subset.
+A topological monoid $`M` has open units ({name}`IsOpenUnits` for $`M`) when the coercion
+{name}`Units.val` from $`M^\times` to $`M` is an open embedding: the units are open and inversion is
+continuous on them for the subspace topology.
+In a monoid with zero with open units, {name}`Ring.inverse` is therefore continuous at every unit,
+but it jumps to $`0` at the boundary of the open set of units. When the nonunits also form an open
+set, as in a complete discretely valued ring such as $`\mathbb{Z}_p`, there is no such boundary and
+{name}`Ring.inverse` is continuous everywhere. The property passes along embeddings: a monoid
+embedded in one with open units has open units as soon as its own units form an open subset.
 
-In a topological ring with open units, a topologically nilpotent element `x`, one whose powers
-tend to zero, has `1 - x` invertible, and the partial geometric sums `1 + x + ⋯ + x ^ (n - 1)`
-tend to the inverse of `1 - x`. No norm is assumed. For square
-matrices over `ℝ` or `ℂ` this is the Neumann series of a matrix whose powers tend to zero, which
-governs the limit of a stationary iteration `x ↦ G x + c`.
+In a topological ring with open units, a topologically nilpotent element $`x`, one whose powers tend
+to zero, has $`1 - x` invertible, and the partial geometric sums $`1 + x + \cdots + x^{n - 1}` tend
+to the inverse of $`1 - x`. No norm is assumed. For square matrices over $`\mathbb{R}` or
+$`\mathbb{C}` this is the Neumann series of a matrix whose powers tend to zero, which governs the
+limit of a stationary iteration $`x \mapsto G x + c`.
 
 ## Main declarations
 
-* `IsOpenUnits.continuousAt_ringInverse`: `Ring.inverse` is continuous at every unit of a ring
-  with open units.
-* `IsOpenUnits.continuous_ringInverse_of_isOpen_nonunits`: `Ring.inverse` is continuous when
-  moreover the nonunits form an open set.
-* `IsOpenUnits.of_isEmbedding`: a monoid embedding into a monoid with open units whose units
-  form an open subset has open units.
-* `DenseRange.units_map`: a dense homomorphism from a group with zero to a monoid with zero
+* {forward}`IsOpenUnits.continuousAt_ringInverse`: {name}`Ring.inverse` is continuous at every unit
+  of a ring with open units.
+* {forward}`IsOpenUnits.continuous_ringInverse_of_isOpen_nonunits`: {name}`Ring.inverse` is
+  continuous when moreover the nonunits form an open set.
+* {forward}`IsOpenUnits.of_isEmbedding`: a monoid embedding into a monoid with open units whose
+  units form an open subset has open units.
+* {forward}`DenseRange.units_map`: a dense homomorphism from a group with zero to a monoid with zero
   and open units has dense image on units.
-* `Units.instLocallyPathConnectedSpace`: the units of a locally path-connected monoid with open
-  units are locally path connected; for instance the units of a real Banach algebra.
-* `IsTopologicallyNilpotent.isUnit_one_sub_of_isOpenUnits`: if `x ^ n → 0`, then `1 - x` is a
-  unit.
-* `IsTopologicallyNilpotent.tendsto_geom_sum_of_isOpenUnits`: if `x ^ n → 0`, then the partial
-  geometric sums of `x` tend to `Ring.inverse (1 - x)`.
+* {forward}`Units.instLocallyPathConnectedSpace`: the units of a locally path-connected monoid with
+  open units are locally path connected; for instance the units of a real Banach algebra.
+* {forward}`IsTopologicallyNilpotent.isUnit_one_sub_of_isOpenUnits`: if $`x^n \to 0`, then $`1 - x`
+  is a unit.
+* {forward}`IsTopologicallyNilpotent.tendsto_geom_sum_of_isOpenUnits`: if $`x^n \to 0`, then the
+  partial geometric sums of $`x` tend to {forward_lean}`Ring.inverse (1 - x)`.
 -/
 
 public section
 
 open Filter Finset Topology
 
-/-- A topological monoid `M` has open units if it embeds, by a monoid homomorphism that is a
-topological embedding, into a monoid with open units, and its units form an open subset of `M`.
-For instance, the valuation ring of a field whose topology is defined by its valuation. -/
+/-- A topological monoid {lean}`M` has open units if it embeds, by a monoid homomorphism that is a
+topological embedding, into a monoid with open units, and its units form an open subset of
+{lean}`M`. For instance, the valuation ring of a field whose topology is defined by its valuation.
+-/
 theorem IsOpenUnits.of_isEmbedding {M N : Type*} [Monoid M] [TopologicalSpace M] [Monoid N]
     [TopologicalSpace N] [IsOpenUnits N] {f : M →* N} (hf : IsEmbedding f)
     (h : IsOpen {x : M | IsUnit x}) : IsOpenUnits M where
@@ -97,7 +101,7 @@ instance Units.instLocallyPathConnectedSpace {M : Type*} [Monoid M] [Topological
 
 variable {R : Type*} [MonoidWithZero R] [TopologicalSpace R] [IsOpenUnits R]
 
-/-- In a monoid with zero whose units are open with continuous inversion, `Ring.inverse` is
+/-- In a monoid with zero whose units are open with continuous inversion, {name}`Ring.inverse` is
 continuous at every unit. -/
 theorem IsOpenUnits.continuousAt_ringInverse (u : Rˣ) : ContinuousAt Ring.inverse (u : R) := by
   rw [← IsOpenUnits.isOpenEmbedding_unitsVal.continuousAt_iff]
@@ -107,8 +111,9 @@ theorem IsOpenUnits.continuousAt_ringInverse (u : Rˣ) : ContinuousAt Ring.inver
   rw [this]
   exact Units.continuous_coe_inv.continuousAt
 
-/-- If the nonunits of a monoid with zero with open units form an open set, then `Ring.inverse` is
-continuous: it is continuous at every unit, and locally zero at every nonunit. -/
+/-- If the nonunits of a monoid with zero with open units form an open set, then
+{name}`Ring.inverse` is continuous: it is continuous at every unit, and locally zero at every
+nonunit. -/
 theorem IsOpenUnits.continuous_ringInverse_of_isOpen_nonunits (h : IsOpen {x : R | ¬IsUnit x}) :
     Continuous (Ring.inverse : R → R) := by
   refine continuous_iff_continuousAt.mpr fun x ↦ ?_
@@ -123,8 +128,8 @@ section Ring
 
 variable {R : Type*} [Ring R] [TopologicalSpace R] [IsTopologicalRing R] [IsOpenUnits R] {x : R}
 
-/-- In a topological ring with open units, if `x` is topologically nilpotent, then `1 - x` is a
-unit. -/
+/-- In a topological ring with open units, if {lean}`x` is topologically nilpotent, then $`1 - x` is
+a unit. -/
 theorem IsTopologicallyNilpotent.isUnit_one_sub_of_isOpenUnits
     (hx : IsTopologicallyNilpotent x) : IsUnit (1 - x) := by
   have h1 : Tendsto (fun n ↦ 1 - x ^ n) atTop (𝓝 (1 : R)) := by
@@ -137,8 +142,8 @@ theorem IsTopologicallyNilpotent.isUnit_one_sub_of_isOpenUnits
   obtain ⟨u, hu⟩ := hm
   exact (hcomm.isUnit_mul_iff.1 ⟨u, hu⟩).1
 
-/-- In a topological ring with open units, if `x` is topologically nilpotent, then the partial
-geometric sums `∑ i ∈ range n, x ^ i` tend to the inverse of `1 - x`. -/
+/-- In a topological ring with open units, if {lean}`x` is topologically nilpotent, then the partial
+geometric sums $`\sum_{i \in \operatorname{range}(n)} x^i` tend to the inverse of $`1 - x`. -/
 theorem IsTopologicallyNilpotent.tendsto_geom_sum_of_isOpenUnits
     (hx : IsTopologicallyNilpotent x) :
     Tendsto (fun n ↦ ∑ i ∈ range n, x ^ i) atTop (𝓝 (Ring.inverse (1 - x))) := by

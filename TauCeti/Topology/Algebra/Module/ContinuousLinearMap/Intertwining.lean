@@ -11,43 +11,49 @@ public import TauCeti.LinearAlgebra.End.Aeval
 public import TauCeti.LinearAlgebra.End.Split
 import Mathlib.Algebra.Polynomial.Div
 import TauCeti.LinearAlgebra.LinearMap.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intertwining linear maps
 
-A linear map `T : E →ₗ[R] F` between topological modules, possibly discontinuous, is
-intertwined by continuous linear maps `Q` on `F` and `P` on `E` up to a continuous error when
-`Q ∘ T - T ∘ P` is continuous. This file shows that such intertwining pairs are closed under
-taking products. Exact intertwiners also intertwine the spectral operators `1 - a • u`, their
-powers, and polynomials in the intertwined operators (`Function.Semiconj.aeval`). Polynomial
-evaluation with zero constant coefficient commutes with extending an endomorphism along a
-continuous linear retract, polynomial evaluation with constant coefficient `1` agrees with
-`LinearMap.splitEnd`, and for any polynomial with invertible constant coefficient the
-retraction and inclusion identify the kernels of the extended and original evaluations; no
-complement is needed. Along a splitting `i r + j s = id` for which an operator is upper
-triangular, the inclusion `i` intertwines its diagonal block with the operator. Maps
-intertwining two operators and their perturbations intertwine the segments between them.
+A linear map $`T` from $`E` to $`F` (linear over $`R`) between topological modules, possibly
+discontinuous, is intertwined by continuous linear maps $`Q` on $`F` and $`P` on $`E` up to a
+continuous error when $`Q \circ T - T \circ P` is continuous. This file shows that such intertwining
+pairs are closed under taking products. Exact intertwiners also intertwine the spectral operators
+$`1 - a \cdot u`, their powers, and polynomials in the intertwined operators
+({forward}`Function.Semiconj.aeval`). Polynomial evaluation with zero constant coefficient commutes
+with extending an endomorphism along a continuous linear retract, polynomial evaluation with
+constant coefficient $`1` agrees with {name}`LinearMap.splitEnd`, and for any polynomial with
+invertible constant coefficient the retraction and inclusion identify the kernels of the extended
+and original evaluations; no complement is needed. Along a splitting
+$`i r + j s = \operatorname{id}` for which an operator is upper triangular, the inclusion $`i`
+intertwines its diagonal block with the operator. Maps intertwining two operators and their
+perturbations intertwine the segments between them.
 
 ## Main results
 
-* `LinearMap.continuous_comp_sub_comp_of_continuous_sub`: products of maps intertwining `T`
-  up to continuous errors again intertwine `T` up to a continuous error.
-* `Function.Semiconj.aeval`: a linear intertwiner intertwines every polynomial in the intertwined
-  continuous endomorphisms; `ContinuousLinearMap.comp_aeval_eq_aeval_comp` is its composition
-  form for continuous intertwiners.
-* `ContinuousLinearMap.semiconj_of_split`: along a splitting, the inclusion of the first summand
-  intertwines the diagonal block of an upper triangular operator with the operator.
-* `ContinuousLinearMap.semiconj_left_of_retract`, `ContinuousLinearMap.semiconj_right_of_retract`:
-  along a retract, the retraction and inclusion intertwine `i ∘ u ∘ r` and `u`.
-* `ContinuousLinearMap.add_smul_comp_eq_comp_add_smul`: maps intertwining `A` with `A'` and
-  `A + K` with `A' + K'` intertwine the segment `A + t K` with the segment `A' + t K'`.
-* `ContinuousLinearMap.aeval_comp_comp_of_retract`: polynomial evaluation with zero constant
-  coefficient commutes with extension along a retract.
-* `ContinuousLinearMap.toLinearMap_aeval_comp_comp_eq_splitEnd`: along a retract, polynomial
-  evaluation with constant coefficient `1` at `i ∘ u ∘ r` agrees as a linear map with
-  `LinearMap.splitEnd` of its evaluation at `u`.
-* `ContinuousLinearMap.kerAevalEquivOfRetract`: along a retract, the retraction and inclusion
-  identify `ker P(i ∘ u ∘ r)` with `ker P(u)` whenever `P.coeff 0` is a unit.
+* {forward}`LinearMap.continuous_comp_sub_comp_of_continuous_sub`: products of maps intertwining
+  $`T` up to continuous errors again intertwine $`T` up to a continuous error.
+* {forward}`Function.Semiconj.aeval`: a linear intertwiner intertwines every polynomial in the
+  intertwined continuous endomorphisms; {forward}`ContinuousLinearMap.comp_aeval_eq_aeval_comp` is
+  its composition form for continuous intertwiners.
+* {forward}`ContinuousLinearMap.semiconj_of_split`: along a splitting, the inclusion of the first
+  summand intertwines the diagonal block of an upper triangular operator with the operator.
+* {forward}`ContinuousLinearMap.semiconj_left_of_retract`,
+  {forward}`ContinuousLinearMap.semiconj_right_of_retract`: along a retract, the retraction and
+  inclusion intertwine $`i \circ u \circ r` and $`u`.
+* {forward}`ContinuousLinearMap.add_smul_comp_eq_comp_add_smul`: maps intertwining $`A` with $`A'`
+  and $`A + K` with $`A' + K'` intertwine the segment $`A + t K` with the segment $`A' + t K'`.
+* {forward}`ContinuousLinearMap.aeval_comp_comp_of_retract`: polynomial evaluation with zero
+  constant coefficient commutes with extension along a retract.
+* {forward}`ContinuousLinearMap.toLinearMap_aeval_comp_comp_eq_splitEnd`: along a retract,
+  polynomial evaluation with constant coefficient $`1` at $`i \circ u \circ r` agrees as a linear
+  map with {name}`LinearMap.splitEnd` of its evaluation at $`u`.
+* {forward}`ContinuousLinearMap.kerAevalEquivOfRetract`: along a retract, the retraction and
+  inclusion identify $`\ker P(i \circ u \circ r)` with $`\ker P(u)` whenever the constant
+  coefficient of $`P` is a unit.
 -/
 
 public section
@@ -80,9 +86,10 @@ namespace LinearMap
 variable {R E F : Type*} [Ring R] [AddCommGroup E] [Module R E] [TopologicalSpace E]
   [AddCommGroup F] [Module R F] [TopologicalSpace F] [IsTopologicalAddGroup F]
 
-/-- If continuous linear maps `Q n` on `F` intertwine `T` with continuous linear maps `P n` on
-`E` up to continuous errors `Q n ∘ T - T ∘ P n`, then so do the products
-`V n = Q 0 ∘ ⋯ ∘ Q (n - 1)` and `U n = P 0 ∘ ⋯ ∘ P (n - 1)`. -/
+/-- If continuous linear maps {lean}`Q n` on {lean}`F` intertwine {lean}`T` with continuous linear
+maps {lean}`P n` on {lean}`E` up to continuous errors {lean}`Q n ∘ T - T ∘ P n`, then so do the
+products $`V(n) = Q(0) \circ \cdots \circ Q(n - 1)` and
+$`U(n) = P(0) \circ \cdots \circ P(n - 1)`. -/
 theorem continuous_comp_sub_comp_of_continuous_sub (T : E →ₗ[R] F) (P : ℕ → E →L[R] E)
     (Q : ℕ → F →L[R] F)
     (hPQ : ∀ n, Continuous ((Q n : F →ₗ[R] F) ∘ₗ T - T ∘ₗ (P n : E →ₗ[R] E)))
@@ -116,8 +123,8 @@ end LinearMap
 
 namespace ContinuousLinearMap
 
-/-- If `u` is upper triangular for a splitting `i r + j s = id`, that is `s u i = 0`, then `i`
-intertwines the diagonal block `r u i` with `u`. -/
+/-- If {lean}`u` is upper triangular for a splitting $`i r + j s = \operatorname{id}`, that is
+$`s u i = 0`, then {lean}`i` intertwines the diagonal block $`r u i` with {lean}`u`. -/
 theorem semiconj_of_split {K M F N : Type*} [Semiring K] [AddCommMonoid M]
     [TopologicalSpace M] [ContinuousAdd M] [Module K M] [AddCommMonoid F] [TopologicalSpace F]
     [Module K F] [AddCommMonoid N] [TopologicalSpace N] [Module K N] {u : M →L[K] M}
@@ -126,8 +133,8 @@ theorem semiconj_of_split {K M F N : Type*} [Semiring K] [AddCommMonoid M]
     Function.Semiconj (i : F →ₗ[K] M) (r.comp (u.comp i)) u := fun x ↦ by
   simpa [show s (u (i x)) = 0 from congr($htri x)] using congr($hsplit (u (i x)))
 
-/-- Along a continuous linear retract `r ∘ i = id`, the retraction `r` intertwines the
-extended endomorphism `i ∘ u ∘ r` with `u`. -/
+/-- Along a continuous linear retract $`r \circ i = id`, the retraction {lean}`r` intertwines the
+extended endomorphism $`i \circ u \circ r` with {lean}`u`. -/
 theorem semiconj_left_of_retract {R M N : Type*} [Semiring R]
     [AddCommMonoid M] [TopologicalSpace M] [Module R M]
     [AddCommMonoid N] [TopologicalSpace N] [Module R N]
@@ -136,8 +143,8 @@ theorem semiconj_left_of_retract {R M N : Type*} [Semiring R]
   have hri' : r (i (u (r y))) = u (r y) := DFunLike.congr_fun hri (u (r y))
   simpa only [coe_coe, comp_apply] using hri'
 
-/-- Along a continuous linear retract `r ∘ i = id`, the inclusion `i` intertwines `u` with the
-extended endomorphism `i ∘ u ∘ r`. -/
+/-- Along a continuous linear retract $`r \circ i = id`, the inclusion {lean}`i` intertwines
+{lean}`u` with the extended endomorphism $`i \circ u \circ r`. -/
 theorem semiconj_right_of_retract {R M N : Type*} [Semiring R]
     [AddCommMonoid M] [TopologicalSpace M] [Module R M]
     [AddCommMonoid N] [TopologicalSpace N] [Module R N]
@@ -198,8 +205,8 @@ variable {R M N : Type*} [CommSemiring R]
   [TopologicalSpace N] [AddCommGroup N] [Module R N] [IsTopologicalAddGroup N]
   [ContinuousConstSMul R N]
 
-/-- **Polynomials in intertwined operators**, in composition form: if `A ∘ u = v ∘ A`, then
-`A ∘ P(u) = P(v) ∘ A` for every polynomial `P` (`Function.Semiconj.aeval`). -/
+/-- *Polynomials in intertwined operators*, in composition form: if $`A \circ u = v \circ A`, then
+$`A \circ P(u) = P(v) \circ A` for every polynomial {lean}`P` ({name}`Function.Semiconj.aeval`). -/
 theorem comp_aeval_eq_aeval_comp {A : M →L[R] N} {u : M →L[R] M} {v : N →L[R] N}
     (h : A.comp u = v.comp A) (P : Polynomial R) :
     A.comp (Polynomial.aeval u P) = (Polynomial.aeval v P).comp A :=
@@ -229,9 +236,9 @@ theorem aeval_comp_comp_of_retract {i : M →L[R] N} {r : N →L[R] M}
   simp only [map_mul, Polynomial.aeval_X, mul_def, comp_assoc]
   rw [← hQ]
 
-/-- Along a continuous linear retract `r ∘ i = id`, evaluating a polynomial with constant
-coefficient `1` at the extended endomorphism `i ∘ u ∘ r` agrees as a linear map with
-`LinearMap.splitEnd` of its evaluation at `u`. -/
+/-- Along a continuous linear retract $`r \circ i = id`, evaluating a polynomial with constant
+coefficient $`1` at the extended endomorphism $`i \circ u \circ r` agrees as a linear map with
+{name}`LinearMap.splitEnd` of its evaluation at {lean}`u`. -/
 theorem toLinearMap_aeval_comp_comp_eq_splitEnd {i : M →L[R] N} {r : N →L[R] M}
     (hri : r.comp i = .id R M) (u : M →L[R] M) {Q : Polynomial R} (hQ0 : Q.coeff 0 = 1) :
     (Polynomial.aeval (i.comp (u.comp r)) Q).toLinearMap =
@@ -256,9 +263,9 @@ theorem toLinearMap_aeval_comp_comp_eq_splitEnd {i : M →L[R] N} {r : N →L[R]
     rw [map_add, map_one, toLinearMap_add, toLinearMap_one, hB, hu, add_comm]
   rw [hN, LinearMap.splitEnd_eq_one_add]
 
-/-- Along a continuous linear retract `r ∘ i = id`, if a polynomial `P` has invertible constant
-coefficient, then `r` and `i` identify `ker P(i ∘ u ∘ r)` with `ker P(u)` as topological
-modules. -/
+/-- Along a continuous linear retract $`r \circ i = id`, if a polynomial {lean}`P` has invertible
+constant coefficient, then {lean}`r` and {lean}`i` identify $`\ker P(i \circ u \circ r)` with
+$`\ker P(u)` as topological modules. -/
 noncomputable def kerAevalEquivOfRetract {i : M →L[R] N} {r : N →L[R] M}
     (hri : r.comp i = .id R M) (u : M →L[R] M) {P : Polynomial R} (hP : IsUnit (P.coeff 0)) :
     LinearMap.ker ((Polynomial.aeval (i.comp (u.comp r)) P : N →L[R] N) : N →ₗ[R] N) ≃L[R]
@@ -288,7 +295,7 @@ noncomputable def kerAevalEquivOfRetract {i : M →L[R] N} {r : N →L[R] M}
       have hx := congrArg Subtype.val (e.symm_apply_apply x)
       rwa [he_symm, he] at hx)
 
-/-- The forward map of `kerAevalEquivOfRetract` applies the retraction `r`. -/
+/-- The forward map of {name}`kerAevalEquivOfRetract` applies the retraction {lean}`r`. -/
 @[simp]
 theorem coe_kerAevalEquivOfRetract_apply {i : M →L[R] N} {r : N →L[R] M}
     (hri : r.comp i = .id R M) (u : M →L[R] M) {P : Polynomial R} (hP : IsUnit (P.coeff 0))
@@ -296,7 +303,7 @@ theorem coe_kerAevalEquivOfRetract_apply {i : M →L[R] N} {r : N →L[R] M}
     (kerAevalEquivOfRetract hri u hP x : M) = r x := by
   simp [kerAevalEquivOfRetract]
 
-/-- The inverse map of `kerAevalEquivOfRetract` applies the inclusion `i`. -/
+/-- The inverse map of {name}`kerAevalEquivOfRetract` applies the inclusion {lean}`i`. -/
 @[simp]
 theorem coe_kerAevalEquivOfRetract_symm_apply {i : M →L[R] N} {r : N →L[R] M}
     (hri : r.comp i = .id R M) (u : M →L[R] M) {P : Polynomial R} (hP : IsUnit (P.coeff 0))
@@ -316,8 +323,8 @@ variable {R G H G' H' : Type*} [CommRing R]
   [AddCommGroup H'] [Module R H'] [TopologicalSpace H'] [IsTopologicalAddGroup H']
   [ContinuousConstSMul R H']
 
-/-- If `e₁` and `e₂` intertwine `A` with `A'` and `A + K` with `A' + K'`, they intertwine the
-segment `A + t K` with the segment `A' + t K'` at every time `t`. -/
+/-- If {lean}`e₁` and {lean}`e₂` intertwine {lean}`A` with {lean}`A'` and $`A + K` with $`A' + K'`,
+they intertwine the segment $`A + t K` with the segment $`A' + t K'` at every time {lean}`t`. -/
 theorem add_smul_comp_eq_comp_add_smul {A K : G →L[R] H} {A' K' : G' →L[R] H'}
     (e₁ : G →L[R] G') (e₂ : H →L[R] H') (hAe : A' ∘L e₁ = e₂ ∘L A)
     (hBe : (A' + K') ∘L e₁ = e₂ ∘L (A + K)) (t : R) :

@@ -13,20 +13,25 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.ContinuousMap.Algebra
 import TauCeti.RingTheory.MvPolynomial.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the two-sided action on rectangular matrix forms
 
-The matrix coefficients `g ↦ f (g • P)` of the action `P(Z) ↦ P(gᵀ * Z * h)` of
-`GL ι ℂ × GL κ ℂ` on forms of degree `d` in the entries of an `ι × κ` matrix
-(`TauCeti.rectangularHomogeneousMatrixRep`) are continuous. Restricting along continuous
-homomorphisms, for instance the inclusions of the unitary groups, gives continuous
-representations of compact groups, to which Haar averaging applies.
+The matrix coefficients $`g \mapsto f (g \cdot P)` of the action
+$`P(Z) \mapsto P(g^T \cdot Z \cdot h)` of
+$`\operatorname{GL} \iota \mathbb{C} \times \operatorname{GL} \kappa \mathbb{C}` on forms of degree
+$`d` in the entries of an $`\iota \times \kappa` matrix
+({name}`TauCeti.rectangularHomogeneousMatrixRep`) are continuous. Restricting along continuous
+homomorphisms, for instance the inclusions of the unitary groups, gives continuous representations
+of compact groups, to which Haar averaging applies.
 
 ## Main results
 
-* `TauCeti.continuous_dual_apply_rectangularHomogeneousMatrixRep`: the matrix coefficients of
-  the rectangular action are continuous.
+* {forward}`TauCeti.continuous_dual_apply_rectangularHomogeneousMatrixRep`: the matrix coefficients
+  of the rectangular action are continuous.
 -/
 
 public section
@@ -37,10 +42,10 @@ namespace TauCeti
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- **The matrix coefficients of the rectangular action are continuous.** Evaluations at
-matrices separate forms (`MvPolynomial.funext`), so they span the dual of the finite-dimensional
-space of forms; along an evaluation the coefficient is a polynomial in the entries of
-`gᵀ * Z * h`. -/
+/-- *The matrix coefficients of the rectangular action are continuous.* Evaluations at matrices
+separate forms ({name}`MvPolynomial.funext`), so they span the dual of the finite-dimensional space
+of forms; along an evaluation the coefficient is a polynomial in the entries of
+$`g^T \cdot Z \cdot h`. -/
 theorem continuous_dual_apply_rectangularHomogeneousMatrixRep (d : ℕ)
     (f : Module.Dual ℂ (homogeneousSubmodule (ι × κ) ℂ d))
     (P : homogeneousSubmodule (ι × κ) ℂ d) :

@@ -9,23 +9,27 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.Algebra.MulAction
 import Mathlib.Basic.Real.Pointwise
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The largest norm along an orbit
 
-For a group `K` acting on a seminormed group `E`, the largest norm along the orbit of `v` is
-`‖v‖_K = sup_k ‖k • v‖` (`MulAction.orbitSupNorm`). It is constant on orbits
-(`MulAction.orbitSupNorm_smul`) and, when `E` is a real normed space and `K` commutes with the
-real scalars, positively homogeneous (`MulAction.orbitSupNorm_real_smul`). For a compact group
-acting continuously it is a genuine supremum: it bounds every `‖k • v‖`
-(`MulAction.norm_smul_le_orbitSupNorm`), in particular the norm (`MulAction.norm_le_orbitSupNorm`),
-it is the least such bound (`MulAction.orbitSupNorm_le`), and it is continuous
-(`MulAction.continuous_orbitSupNorm`). It is thus a continuous `K`-invariant function bounded below
-by the norm.
+For a group $`K` acting on a seminormed group $`E`, the largest norm along the orbit of $`v` is
+$`\|v\|_K = \sup_k \|k \cdot v\|` ({forward}`MulAction.orbitSupNorm`). It is constant on orbits
+({forward}`MulAction.orbitSupNorm_smul`) and, when $`E` is a real normed space and $`K` commutes
+with the real scalars, positively homogeneous ({forward}`MulAction.orbitSupNorm_real_smul`). For a
+compact group acting continuously it is a genuine supremum: it bounds every $`\|k \cdot v\|`
+({forward}`MulAction.norm_smul_le_orbitSupNorm`), in particular the norm
+({forward}`MulAction.norm_le_orbitSupNorm`), it is the least such bound
+({forward}`MulAction.orbitSupNorm_le`), and it is continuous
+({forward}`MulAction.continuous_orbitSupNorm`). It is thus a continuous $`K`-invariant function
+bounded below by the norm.
 
 ## Main definitions
 
-* `MulAction.orbitSupNorm`: the largest norm `sup_k ‖k • v‖` along an orbit.
+* {forward}`MulAction.orbitSupNorm`: the largest norm $`\sup_k \|k \cdot v\|` along an orbit.
 -/
 
 public section
@@ -36,10 +40,10 @@ namespace MulAction
 
 variable (K : Type*) {E : Type*} [Group K] [SeminormedAddCommGroup E] [MulAction K E]
 
-/-- The largest norm `‖v‖_K = sup_k ‖k • v‖` along the orbit of `v`. For a compact group acting
-continuously it is a continuous `K`-invariant function bounded below by the norm
-(`MulAction.continuous_orbitSupNorm`, `MulAction.orbitSupNorm_smul`,
-`MulAction.norm_le_orbitSupNorm`). -/
+/-- The largest norm $`\|v\|_K = \sup_k \|k \cdot v\|` along the orbit of {lean}`v`. For a compact
+group acting continuously it is a continuous {lean}`K`-invariant function bounded below by the norm
+({forward}`MulAction.continuous_orbitSupNorm`, {forward}`MulAction.orbitSupNorm_smul`,
+{forward}`MulAction.norm_le_orbitSupNorm`). -/
 def orbitSupNorm (v : E) : ℝ :=
   ⨆ k : K, ‖k • v‖
 

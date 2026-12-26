@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summability of products over a finite power
 
-If `f i : κ i → ℝ` is nonnegative and summable for every `i` in a finite type `ι`, then so is
-`k ↦ ∏ i, f i (k i)` on `∀ i, κ i`. For instance a weight `∏ᵢ (1 + |kᵢ|)⁻²` on the lattice `ℤⁿ`
-is summable because `(1 + |m|)⁻²` is summable on `ℤ`.
+If $`f i : \kappa i \to \mathbb{R}` is nonnegative and summable for every $`i` in a finite type
+$`\iota`, then so is $`k \mapsto \prod_i f(i)(k(i))` on $`\forall i, \kappa(i)`. For instance a
+weight $`\prod_i (1 + |k_i|)^{-2}` on the lattice $`\mathbb{Z}^n` is summable because
+$`(1 + |m|)^{-2}` is summable on $`\mathbb{Z}`.
 
 ## Main results
 
-* `Summable.prod_pi_of_nonneg`: the summability of `k ↦ ∏ i, f i (k i)`.
+* {forward}`Summable.prod_pi_of_nonneg`: the summability of $`k \mapsto \prod_i f(i)(k(i))`.
 -/
 
 public section
 
 open Finset
 
-/-- If `f i : κ i → ℝ` is nonnegative and summable for every `i` in a finite type `ι`, then so is
-`k ↦ ∏ i, f i (k i)` on `∀ i, κ i`. -/
+/-- If $`f i : \kappa i \to \mathbb{R}` is nonnegative and summable for every $`i` in a finite type
+{lean}`ι`, then so is $`k \mapsto \prod_i f(i)(k(i))` on {lean}`∀ i, κ i`. -/
 protected theorem Summable.prod_pi_of_nonneg {ι : Type*} {κ : ι → Type*} [Fintype ι]
     {f : ∀ i, κ i → ℝ} (hf : ∀ i, Summable (f i)) (h0 : ∀ i, 0 ≤ f i) :
     Summable fun k : ∀ i, κ i ↦ ∏ i, f i (k i) := by

@@ -10,44 +10,47 @@ public import TauCeti.Topology.Algebra.ContinuousZModDual
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous characters and the pro-`p` Frattini subgroup
+# Continuous characters and the pro-$`p` Frattini subgroup
 
-A continuous homomorphism to a discrete group of cardinality `p` is either trivial or has kernel
-of index `p`. Thus every continuous character into the multiplicative encoding
-`Multiplicative (ZMod p)` of `𝔽_p` factors through the pro-`p` Frattini quotient. This is the
-character-theoretic input to describing the generator rank of a pro-`p` group by its continuous
-`𝔽_p`-valued characters. The lift uses the quotient topology.
+A continuous homomorphism to a discrete group of cardinality $`p` is either trivial or has kernel of
+index $`p`. Thus every continuous character into the multiplicative encoding
+{forward_lean}`Multiplicative (ZMod p)` of $`\mathbb{F}_p` factors through the pro-$`p` Frattini
+quotient. This is the character-theoretic input to describing the generator rank of a pro-$`p` group
+by its continuous $`\mathbb{F}_p`-valued characters. The lift uses the quotient topology.
 
-Conversely an open normal subgroup of index `p` has cyclic quotient of order `p` and is therefore
-the kernel of such a character, so the pro-`p` Frattini subgroup is exactly the intersection of the
-kernels of the continuous `𝔽_p`-valued characters. Precomposition with the projection to the
-Frattini quotient is an isomorphism of `𝔽_p`-vector spaces from the continuous `𝔽_p`-dual
-`TauCeti.continuousZModDual p` of the quotient onto that of `G`.
+Conversely an open normal subgroup of index $`p` has cyclic quotient of order $`p` and is therefore
+the kernel of such a character, so the pro-$`p` Frattini subgroup is exactly the intersection of the
+kernels of the continuous $`\mathbb{F}_p`-valued characters. Precomposition with the projection to
+the Frattini quotient is an isomorphism of $`\mathbb{F}_p`-vector spaces from the continuous
+$`\mathbb{F}_p`-dual {forward_lean}`TauCeti.continuousZModDual p` of the quotient onto that of $`G`.
 
 ## Main results
 
-* `TauCeti.proPFrattini_le_ker`: the pro-`p` Frattini subgroup is killed by every continuous
-  character into a discrete group of cardinality `p`.
-* `TauCeti.exists_continuousMonoidHom_ker_eq`: an open normal subgroup of index `p` is the kernel
-  of a continuous `𝔽_p`-valued character.
-* `TauCeti.proPFrattini_eq_iInf_ker`: the pro-`p` Frattini subgroup is the intersection of the
-  kernels of the continuous `𝔽_p`-valued characters.
-* `ContinuousMonoidHom.ker_le_proPFrattini_of_forall_exists_comp_eq`: a continuous homomorphism
-  through which every continuous `𝔽_p`-valued character factors has kernel inside the pro-`p`
-  Frattini subgroup.
-* `TauCeti.frattiniQuotientDualEquiv`: the continuous `𝔽_p`-dual of the Frattini quotient is the
-  continuous `𝔽_p`-dual of `G`.
-* `TauCeti.continuousZModDualMap_quotientMk_bijective`: for a normal subgroup `N ≤ Φ(G)`, the
-  continuous `𝔽_p`-dual of `G ⧸ N` is the continuous `𝔽_p`-dual of `G`, by precomposition with the
-  quotient map.
-* `TauCeti.maximalProPQuotient.continuousZModDualMap_bijective`: pullback identifies the
-  continuous `ZMod p`-valued characters of `G(p)` and `G`.
+* {forward}`TauCeti.proPFrattini_le_ker`: the pro-$`p` Frattini subgroup is killed by every
+  continuous character into a discrete group of cardinality $`p`.
+* {forward}`TauCeti.exists_continuousMonoidHom_ker_eq`: an open normal subgroup of index $`p` is the
+  kernel of a continuous $`\mathbb{F}_p`-valued character.
+* {forward}`TauCeti.proPFrattini_eq_iInf_ker`: the pro-$`p` Frattini subgroup is the intersection of
+  the kernels of the continuous $`\mathbb{F}_p`-valued characters.
+* {forward}`ContinuousMonoidHom.ker_le_proPFrattini_of_forall_exists_comp_eq`: a continuous
+  homomorphism through which every continuous $`\mathbb{F}_p`-valued character factors has kernel
+  inside the pro-$`p` Frattini subgroup.
+* {forward}`TauCeti.frattiniQuotientDualEquiv`: the continuous $`\mathbb{F}_p`-dual of the Frattini
+  quotient is the continuous $`\mathbb{F}_p`-dual of $`G`.
+* {forward}`TauCeti.continuousZModDualMap_quotientMk_bijective`: for a normal subgroup
+  $`N \le \Phi(G)`, the continuous $`\mathbb{F}_p`-dual of $`G / N` is the continuous
+  $`\mathbb{F}_p`-dual of $`G`, by precomposition with the quotient map.
+* {forward}`TauCeti.maximalProPQuotient.continuousZModDualMap_bijective`: pullback identifies the
+  continuous {forward_lean}`ZMod p`-valued characters of $`G(p)` and $`G`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
 -/
 
 public section
@@ -59,8 +62,8 @@ universe u
 variable {p : ℕ} [Fact p.Prime]
 variable {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- The pro-`p` Frattini subgroup lies in the kernel of every continuous homomorphism to a
-discrete group of cardinality `p`. -/
+/-- The pro-{lean}`p` Frattini subgroup lies in the kernel of every continuous homomorphism to a
+discrete group of cardinality {lean}`p`. -/
 theorem proPFrattini_le_ker {H : Type*} [Group H]
     [TopologicalSpace H] [DiscreteTopology H] (hH : Nat.card H = p) (f : G →ₜ* H) :
     proPFrattini p G ≤ f.ker := by
@@ -81,9 +84,9 @@ theorem proPFrattini_le_ker {H : Type*} [Group H]
       simp [hH]
     exact proPFrattini_le (U := ⟨⟨f.ker, hopen⟩, inferInstance⟩) hindex
 
-/-- **An open normal subgroup of index `p` is the kernel of a continuous `𝔽_p`-valued
-character.** Its quotient has prime order `p`, hence is cyclic of order `p`, and a homomorphism
-with open kernel is continuous. -/
+/-- *An open normal subgroup of index {lean}`p` is the kernel of a continuous $`\mathbb{F}_p`-valued
+character.* Its quotient has prime order {lean}`p`, hence is cyclic of order {lean}`p`, and a
+homomorphism with open kernel is continuous. -/
 theorem exists_continuousMonoidHom_ker_eq [ContinuousMul G] {U : OpenNormalSubgroup G}
     (hU : U.toSubgroup.index = p) :
     ∃ φ : G →ₜ* Multiplicative (ZMod p), φ.ker = U.toSubgroup := by
@@ -96,9 +99,9 @@ theorem exists_continuousMonoidHom_ker_eq [ContinuousMul G] {U : OpenNormalSubgr
     simp [f]
   exact ⟨⟨f, f.continuous_of_isOpen_ker (hker ▸ U.isOpen)⟩, hker⟩
 
-/-- **The pro-`p` Frattini subgroup is the intersection of the kernels of the continuous
-`𝔽_p`-valued characters.** One inclusion is `TauCeti.proPFrattini_le_ker`; the other realises each
-open normal subgroup of index `p` as such a kernel. -/
+/-- *The pro-{lean}`p` Frattini subgroup is the intersection of the kernels of the continuous
+$`\mathbb{F}_p`-valued characters.* One inclusion is {name}`TauCeti.proPFrattini_le_ker`; the other
+realises each open normal subgroup of index {lean}`p` as such a kernel. -/
 theorem proPFrattini_eq_iInf_ker [ContinuousMul G] :
     proPFrattini p G = ⨅ φ : G →ₜ* Multiplicative (ZMod p), φ.ker := by
   refine le_antisymm (le_iInf fun φ ↦ proPFrattini_le_ker (by simp) φ) fun x hx ↦ ?_
@@ -106,9 +109,9 @@ theorem proPFrattini_eq_iInf_ker [ContinuousMul G] :
   obtain ⟨φ, hφ⟩ := exists_continuousMonoidHom_ker_eq hU
   exact hφ ▸ Subgroup.mem_iInf.mp hx φ
 
-/-- **The Frattini criterion for a kernel.** If every continuous `𝔽_p`-valued character of `G`
-factors through a continuous homomorphism `φ : G → H`, then the kernel of `φ` lies in the pro-`p`
-Frattini subgroup of `G`. -/
+/-- *The Frattini criterion for a kernel.* If every continuous $`\mathbb{F}_p`-valued character of
+{lean}`G` factors through a continuous homomorphism $`\varphi : G \to H`, then the kernel of
+{lean}`φ` lies in the pro-{lean}`p` Frattini subgroup of {lean}`G`. -/
 theorem _root_.ContinuousMonoidHom.ker_le_proPFrattini_of_forall_exists_comp_eq [ContinuousMul G]
     {H : Type*} [Group H] [TopologicalSpace H] (φ : G →ₜ* H)
     (h : ∀ ψ : G →ₜ* Multiplicative (ZMod p),
@@ -121,8 +124,8 @@ theorem _root_.ContinuousMonoidHom.ker_le_proPFrattini_of_forall_exists_comp_eq 
   rw [ContinuousMonoidHom.coe_comp, Function.comp_apply, hx, map_one]
 
 /-- Precomposition with the Frattini quotient projection identifies continuous homomorphisms
-from the quotient with continuous homomorphisms from `G` for a discrete target of cardinality
-`p`. -/
+from the quotient with continuous homomorphisms from {lean}`G` for a discrete target of cardinality
+{lean}`p`. -/
 def frattiniQuotientHomEquiv {H : Type*} [Group H]
     [TopologicalSpace H] [DiscreteTopology H] (hH : Nat.card H = p) :
     ((G ⧸ proPFrattini p G) →ₜ* H) ≃ (G →ₜ* H) :=
@@ -150,8 +153,8 @@ theorem frattiniQuotientHomEquiv_symm_apply {H : Type*} [Group H]
   dsimp [frattiniQuotientHomEquiv]
   exact _root_.Subgroup.quotientContinuousMonoidHomEquiv_symm_apply _ _
 
-/-- Continuous homomorphisms to a discrete group of cardinality `p` factor uniquely through the
-pro-`p` Frattini quotient. -/
+/-- Continuous homomorphisms to a discrete group of cardinality {lean}`p` factor uniquely through
+the pro-{lean}`p` Frattini quotient. -/
 theorem existsUnique_frattiniQuotient_lift {H : Type*} [Group H]
     [TopologicalSpace H] [DiscreteTopology H] (hH : Nat.card H = p) (f : G →ₜ* H) :
     ∃! g : (G ⧸ proPFrattini p G) →ₜ* H,
@@ -159,9 +162,10 @@ theorem existsUnique_frattiniQuotient_lift {H : Type*} [Group H]
   simpa only [frattiniQuotientHomEquiv_apply] using
     (frattiniQuotientHomEquiv hH).bijective.existsUnique f
 
-/-- **Precomposition with the projection to the Frattini quotient is an isomorphism of
-`𝔽_p`-vector spaces** from the continuous `𝔽_p`-dual of `G ⧸ proPFrattini p G` onto that of `G`:
-every continuous `𝔽_p`-valued character of `G` kills the pro-`p` Frattini subgroup. -/
+/-- *Precomposition with the projection to the Frattini quotient is an isomorphism of
+$`\mathbb{F}_p`-vector spaces* from the continuous $`\mathbb{F}_p`-dual of
+{lean}`G ⧸ proPFrattini p G` onto that of {lean}`G`: every continuous $`\mathbb{F}_p`-valued
+character of {lean}`G` kills the pro-{lean}`p` Frattini subgroup. -/
 def frattiniQuotientDualEquiv :
     continuousZModDual p (G ⧸ proPFrattini p G) ≃ₗ[ZMod p] continuousZModDual p G :=
   let e : continuousZModDual p (G ⧸ proPFrattini p G) ≃+ continuousZModDual p G :=
@@ -179,18 +183,20 @@ theorem frattiniQuotientDualEquiv_apply (x : continuousZModDual p (G ⧸ proPFra
     Additive.toMul (frattiniQuotientDualEquiv x) g = Additive.toMul x g := by
   simp [frattiniQuotientDualEquiv, frattiniQuotientHomEquiv_apply]
 
-/-- A continuous `𝔽_p`-valued character of `G`, viewed on the Frattini quotient through the inverse
-of the identification, evaluates on the class of an element as the character itself. -/
+/-- A continuous $`\mathbb{F}_p`-valued character of {lean}`G`, viewed on the Frattini quotient
+through the inverse of the identification, evaluates on the class of an element as the character
+itself. -/
 @[simp]
 theorem frattiniQuotientDualEquiv_symm_apply_mk (x : continuousZModDual p G) (g : G) :
     Additive.toMul ((frattiniQuotientDualEquiv (p := p) (G := G)).symm x)
       (g : G ⧸ proPFrattini p G) = Additive.toMul x g := by
   rw [← frattiniQuotientDualEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- **The characters of a quotient by a subgroup of the Frattini subgroup.** For a normal subgroup
-`N ≤ proPFrattini p G`, precomposition with the quotient map `G → G ⧸ N` is a bijection from the
-continuous `𝔽_p`-dual of `G ⧸ N` onto that of `G`: every continuous `𝔽_p`-valued character of `G`
-kills the pro-`p` Frattini subgroup, hence `N`, and so descends to the quotient. -/
+/-- *The characters of a quotient by a subgroup of the Frattini subgroup.* For a normal subgroup
+{lean}`N ≤ proPFrattini p G`, precomposition with the quotient map $`G \to G / N` is a bijection
+from the continuous $`\mathbb{F}_p`-dual of $`G / N` onto that of {lean}`G`: every continuous
+$`\mathbb{F}_p`-valued character of {lean}`G` kills the pro-{lean}`p` Frattini subgroup, hence
+{lean}`N`, and so descends to the quotient. -/
 theorem continuousZModDualMap_quotientMk_bijective {N : Subgroup G} [N.Normal]
     (hN : N ≤ proPFrattini p G) :
     Function.Bijective
@@ -206,8 +212,8 @@ theorem continuousZModDualMap_quotientMk_bijective {N : Subgroup G} [N.Normal]
     rw [ContinuousMonoidHom.toMul_continuousZModDualMap, toMul_ofMul,
       ContinuousMonoidHom.quotientLift_comp_quotientMk]
 
-/-- Pullback along the maximal pro-`p` quotient identifies the continuous `ZMod p`-valued
-characters of the quotient with those of the original topological group. -/
+/-- Pullback along the maximal pro-{lean}`p` quotient identifies the continuous
+{lean}`ZMod p`-valued characters of the quotient with those of the original topological group. -/
 theorem maximalProPQuotient.continuousZModDualMap_bijective :
     Function.Bijective
       ((⟨maximalProPQuotient.mk p G, maximalProPQuotient.continuous_mk p G⟩ :

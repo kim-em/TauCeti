@@ -7,49 +7,58 @@ module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Algebra.Order.Group.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums of extended nonnegative reals bounded along a walk
 
-Let `f : X → ℝ≥0∞` and let `x₀ ∈ X` be a root. Suppose that every point `x ≠ x₀` has a *step*
-`σ`, taken from a family of injective maps `step σ : X → X`, which lowers a height
-`height : X → ℕ` and satisfies `f x ≤ c σ * f (step σ x)`. Following the steps from any point
-gives a walk down to `x₀` along which `f` changes by at most the factors `c σ`, and each point
-is reached by a given step from at most one point. The result is that `∑' x, f x` is at most
-`f x₀` times the geometric series of ratio `ρ = ∑' σ, c σ`:
-`∑' x, f x ≤ f x₀ / (1 - ρ)` (`ENNReal.tsum_le_div_of_walk`), and the points other than `x₀`
-contribute at most `ρ * (f x₀ / (1 - ρ))` (`ENNReal.tsum_compl_le_mul_div_of_walk`). Both hold
-for every `ρ`: when `ρ ≥ 1` the right-hand side is `∞` unless `f x₀ = 0`, and then `f` vanishes.
+Let $`f : X \to \mathbb{R}\ge0\infty` and let $`x_0 \in X` be a root. Suppose that every point
+$`x \ne x_0` has a _step_ $`\sigma`, taken from a family of injective maps
+$`\operatorname{step}(\sigma) : X \to X`, which lowers a height
+$`\operatorname{height} : X \to \mathbb{N}` and satisfies
+$`f(x) \le c(\sigma) \cdot f(\operatorname{step}(\sigma, x))`. Following the steps from any point
+gives a walk down to $`x_0` along which $`f` changes by at most the factors $`c \sigma`, and each
+point is reached by a given step from at most one point. The result is that $`\sum_{x} f(x)` is at
+most $`f x_0` times the geometric series of ratio $`\rho = \sum_{\sigma} c(\sigma)`:
+$`\sum_{x} f(x) \le f(x_0) / (1 - \rho)` ({forward}`ENNReal.tsum_le_div_of_walk`), and the points
+other than $`x_0` contribute at most $`\rho \cdot (f(x_0) / (1 - \rho))`
+({forward}`ENNReal.tsum_compl_le_mul_div_of_walk`). Both hold for every $`\rho`: when $`\rho \ge 1`
+the right-hand side is $`\infty` unless $`f x_0 = 0`, and then $`f` vanishes.
 
 This is how one bounds a sum over the lattices of a genus, or over the cosets of a compact open
 subgroup, by walking through neighbouring lattices in Kneser's sense: each step to a neighbour
-lowers the index of the lattice in a fixed one, and changes the summand by a factor that is
-summable over all the steps. For instance, when the steps at a set of places have total weight
-`ρ ≤ 1 / 3`, the moduli of the coefficients of the vacuum of the Weil representation, summed over
-the cosets of a level at those places, are at most `1 / (1 - ρ) ≤ 3 / 2` times their value at the
-trivial coset.
+lowers the index of the lattice in a fixed one, and changes the summand by a factor that is summable
+over all the steps. For instance, when the steps at a set of places have total weight
+$`\rho \le 1 / 3`, the moduli of the coefficients of the vacuum of the Weil representation, summed
+over the cosets of a level at those places, are at most $`1 / (1 - \rho) \le 3 / 2` times their
+value at the trivial coset.
 
 ## Main results
 
-* `ENNReal.tsum_le_tsum_mul_tsum_of_injective`: if each `f x` is at most `c σ * g (step σ x)` for
-  some `σ`, with every `step σ` injective, then `∑' x, f x ≤ (∑' σ, c σ) * ∑' y, g y`.
-* `ENNReal.tsum_le_of_walk`: summation along a walk, `∑' x, f x ≤ B` for every `B` with
-  `f x₀ + (∑' σ, c σ) * B ≤ B`.
-* `ENNReal.tsum_le_div_of_walk`, `ENNReal.tsum_compl_le_mul_div_of_walk`: the geometric bounds.
+* {forward}`ENNReal.tsum_le_tsum_mul_tsum_of_injective`: if each $`f(x)` is at most
+  $`c(\sigma) \cdot g(\operatorname{step}(\sigma, x))` for some $`\sigma`, with every
+  $`\operatorname{step}(\sigma)` injective, then
+  $`\sum_{x} f(x) \le \left(\sum_{\sigma} c(\sigma)\right) \cdot \sum_{y} g(y)`.
+* {forward}`ENNReal.tsum_le_of_walk`: summation along a walk, $`\sum_{x} f(x) \le B` for every $`B`
+  with $`f(x_0) + \left(\sum_{\sigma} c(\sigma)\right) \cdot B \le B`.
+* {forward}`ENNReal.tsum_le_div_of_walk`, {forward}`ENNReal.tsum_compl_le_mul_div_of_walk`: the
+  geometric bounds.
 
 ## Attribution
 
-`ENNReal.tsum_le_of_walk` and its proof (truncate by the height and induct on the truncation
-level, using the injectivity of the steps at each stage) follow `New.tsum_le_of_walk` and
-`New.tsum_ite_lt_succ_le_of_walk` in the file
-`src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean` of grh-lean
+{forward}`ENNReal.tsum_le_of_walk` and its proof (truncate by the height and induct on the
+truncation level, using the injectivity of the steps at each stage) follow the source's
+walk-summation lemma and its auxiliary truncation lemma in the file
+src/Lib/SiegelWeil/UnramifiedSeries/VacuumCoefficients.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 ## References
 
-* M. Kneser, *Klassenzahlen definiter quadratischer Formen*, Arch. Math. 8 (1957), 241–250.
-* M. Greenberg, J. Voight, *Lattice methods for algebraic modular forms on classical groups*,
-  in *Computations with modular forms*, Contrib. Math. Comput. Sci. 6, Springer (2014), §5.
+* M. Kneser, _Klassenzahlen definiter quadratischer Formen_, Arch. Math. 8 (1957), 241–250.
+* M. Greenberg, J. Voight, _Lattice methods for algebraic modular forms on classical groups_,
+  in _Computations with modular forms_, Contrib. Math. Comput. Sci. 6, Springer (2014), §5.
 -/
 
 public section
@@ -61,8 +70,9 @@ namespace ENNReal
 
 variable {X Y S : Type*}
 
-/-- **Domination along injective maps.** If every `f x` is at most `c σ * g (step σ x)` for some
-`σ`, and every `step σ` is injective, then `∑' x, f x ≤ (∑' σ, c σ) * ∑' y, g y`. -/
+/-- *Domination along injective maps.* If every $`f(x)` is at most
+$`c(\sigma) \cdot g(\operatorname{step}(\sigma, x))` for some $`\sigma`, and every
+$`\operatorname{step}(\sigma)` is injective, then {lean}`∑' x, f x ≤ (∑' σ, c σ) * ∑' y, g y`. -/
 theorem tsum_le_tsum_mul_tsum_of_injective {f : X → ℝ≥0∞} {g : Y → ℝ≥0∞} {c : S → ℝ≥0∞}
     {step : S → X → Y} (h_inj : ∀ σ, Injective (step σ))
     (h_le : ∀ x, ∃ σ, f x ≤ c σ * g (step σ x)) :
@@ -83,8 +93,9 @@ theorem tsum_le_tsum_mul_tsum_of_injective {f : X → ℝ≥0∞} {g : Y → ℝ
 
 variable {f : X → ℝ≥0∞} {c : S → ℝ≥0∞} {height : X → ℕ} {step : S → X → X} {x₀ : X}
 
-/-- One stage of summation along a walk: the sum of `f` over the points of height below `N + 1`
-is at most `f x₀` plus `∑' σ, c σ` times the sum over the points of height below `N`. -/
+/-- One stage of summation along a walk: the sum of {lean}`f` over the points of height below
+$`N + 1` is at most {lean}`f x₀` plus {lean}`∑' σ, c σ` times the sum over the points of height
+below {lean}`N`. -/
 private theorem tsum_indicator_height_lt_succ_le (h_inj : ∀ σ, Injective (step σ))
     (h_step : ∀ x ≠ x₀, ∃ σ, height (step σ x) < height x ∧ f x ≤ c σ * f (step σ x))
     (N : ℕ) :
@@ -109,9 +120,10 @@ private theorem tsum_indicator_height_lt_succ_le (h_inj : ∀ σ, Injective (ste
     tsum_singleton]
   exact add_le_add h_root h_compl
 
-/-- **Summation along a walk.** Suppose that every point `x ≠ x₀` has a step `σ` that lowers the
-height and satisfies `f x ≤ c σ * f (step σ x)`, and that every `step σ` is injective. Then
-`∑' x, f x ≤ B` for every `B` with `f x₀ + (∑' σ, c σ) * B ≤ B`. -/
+/-- *Summation along a walk.* Suppose that every point $`x \ne x_0` has a step $`\sigma` that lowers
+the height and satisfies $`f(x) \le c(\sigma) \cdot f(\operatorname{step}(\sigma, x))`, and that
+every $`\operatorname{step}(\sigma)` is injective. Then {lean}`∑' x, f x ≤ B` for every {lean}`B`
+with {lean}`f x₀ + (∑' σ, c σ) * B ≤ B`. -/
 theorem tsum_le_of_walk {B : ℝ≥0∞} (h_inj : ∀ σ, Injective (step σ))
     (h_step : ∀ x ≠ x₀, ∃ σ, height (step σ x) < height x ∧ f x ≤ c σ * f (step σ x))
     (hB : f x₀ + (∑' σ, c σ) * B ≤ B) :
@@ -135,9 +147,10 @@ theorem tsum_le_of_walk {B : ℝ≥0∞} (h_inj : ∀ σ, Injective (step σ))
           exact Set.mem_ofPred.2 (Nat.lt_succ_of_le (Finset.le_sup hx))
     _ ≤ B := (_root_.sum_le_tsum t).trans (h_trunc _)
 
-/-- **The geometric bound along a walk.** Suppose that every point `x ≠ x₀` has a step `σ` that
-lowers the height and satisfies `f x ≤ c σ * f (step σ x)`, and that every `step σ` is injective.
-Then `∑' x, f x ≤ f x₀ / (1 - ∑' σ, c σ)`. -/
+/-- *The geometric bound along a walk.* Suppose that every point $`x \ne x_0` has a step $`\sigma`
+that lowers the height and satisfies $`f(x) \le c(\sigma) \cdot f(\operatorname{step}(\sigma, x))`,
+and that every $`\operatorname{step}(\sigma)` is injective. Then
+{lean}`∑' x, f x ≤ f x₀ / (1 - ∑' σ, c σ)`. -/
 theorem tsum_le_div_of_walk (h_inj : ∀ σ, Injective (step σ))
     (h_step : ∀ x ≠ x₀, ∃ σ, height (step σ x) < height x ∧ f x ≤ c σ * f (step σ x)) :
     ∑' x, f x ≤ f x₀ / (1 - ∑' σ, c σ) := by
@@ -156,10 +169,12 @@ theorem tsum_le_div_of_walk (h_inj : ∀ σ, Injective (step σ))
     · simp [h_zero]
     · simp [ENNReal.div_zero h_ne, ENNReal.mul_top (zero_lt_one.trans_le hρ).ne']
 
-/-- **The points off the root, along a walk.** Suppose that every point `x ≠ x₀` has a step `σ`
-that lowers the height and satisfies `f x ≤ c σ * f (step σ x)`, and that every `step σ` is
-injective. Then, with `ρ = ∑' σ, c σ`, the sum of `f` over the points other than `x₀` is at most
-`ρ * (f x₀ / (1 - ρ))`. -/
+/-- *The points off the root, along a walk.* Suppose that every point $`x \ne x_0` has a step
+$`\sigma` that lowers the height and satisfies
+$`f(x) \le c(\sigma) \cdot f(\operatorname{step}(\sigma, x))`, and that every
+$`\operatorname{step}(\sigma)` is injective. Then, with $`\rho = \sum_{\sigma} c(\sigma)`, the sum
+of {lean}`f` over the points other than {lean}`x₀` is at most $`\rho \cdot (f(x_0) / (1 - \rho))`.
+-/
 theorem tsum_compl_le_mul_div_of_walk (h_inj : ∀ σ, Injective (step σ))
     (h_step : ∀ x ≠ x₀, ∃ σ, height (step σ x) < height x ∧ f x ≤ c σ * f (step σ x)) :
     ∑' x : ({x₀}ᶜ : Set X), f x ≤ (∑' σ, c σ) * (f x₀ / (1 - ∑' σ, c σ)) := by

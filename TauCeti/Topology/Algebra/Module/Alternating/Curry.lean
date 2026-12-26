@@ -8,28 +8,32 @@ module
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
 public import Mathlib.LinearAlgebra.Alternating.Curry
 public import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Currying continuous alternating maps without domain norms
 
 This file provides the pointwise interior product for continuous alternating maps on topological
 modules. It keeps the domain norm-free while retaining the algebraic linearity in the inserted
-vector from `AlternatingMap.curryLeft`.
+vector from {name}`AlternatingMap.curryLeft`.
 
 ## Main declarations
 
-* `ContinuousAlternatingMap.map_insertNth'`: the alternating insertion-sign formula.
-* `ContinuousAlternatingMap.curryLeftTopological`: the norm-free interior product.
-* `ContinuousAlternatingMap.curryLeftTopologicalLinear`: the interior product with a fixed
+* {forward}`ContinuousAlternatingMap.map_insertNth'`: the alternating insertion-sign formula.
+* {forward}`ContinuousAlternatingMap.curryLeftTopological`: the norm-free interior product.
+* {forward}`ContinuousAlternatingMap.curryLeftTopologicalLinear`: the interior product with a fixed
   vector, as a linear map of alternating maps over any scalars acting on the codomain.
-* `ContinuousAlternatingMap.curryLeftTopological_curryLeftTopological`: inserting the same vector
-  twice gives zero.
+* {forward}`ContinuousAlternatingMap.curryLeftTopological_curryLeftTopological`: inserting the same
+  vector twice gives zero.
 
-The construction follows Mathlib's `AlternatingMap.curryLeft` and `map_insertNth`.
+The construction follows Mathlib's {name}`AlternatingMap.curryLeft` and
+{name (full := AlternatingMap.map_insertNth)}`map_insertNth`.
 
 ## References
 
-* Yury Kudryashov's `DeRhamCohomology` project, whose alternating-map design informs the
+* Yury Kudryashov's the DeRhamCohomology project, whose alternating-map design informs the
   surrounding differential-form API.
 -/
 
@@ -55,9 +59,10 @@ variable {R M N : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M] [Topolo
 
 /-- The pointwise interior product obtained by fixing the first vector argument.
 
-This is the norm-free companion to Mathlib's normed `ContinuousAlternatingMap.curryLeft`: it is
-linear in the inserted vector because it is bundled as a linear map, while continuity is required
-only in the remaining alternating arguments. -/
+This is the norm-free companion to Mathlib's normed
+{name (scope := "Mathlib.Analysis.Normed.Module.Alternating.Curry")}`ContinuousAlternatingMap.curryLeft`
+It is linear in the inserted vector because it is bundled as a linear map, while continuity is
+required only in the remaining alternating arguments. -/
 noncomputable def curryLeftTopological {n : ℕ}
     (f : M [⋀^Fin (n + 1)]→L[R] N) : M →ₗ[R] M [⋀^Fin n]→L[R] N where
   toFun x :=
@@ -115,7 +120,7 @@ section Linear
 
 variable (S : Type*) [Semiring S] [Module S N] [ContinuousConstSMul S N] [SMulCommClass R S N]
 
-/-- The interior product with a fixed vector `x`, as a linear map of alternating maps over any
+/-- The interior product with a fixed vector {lean}`x`, as a linear map of alternating maps over any
 scalars acting on the codomain. -/
 noncomputable def curryLeftTopologicalLinear {n : ℕ} (x : M) :
     (M [⋀^Fin (n + 1)]→L[R] N) →ₗ[S] M [⋀^Fin n]→L[R] N where
@@ -150,7 +155,7 @@ variable {R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M] [Topological
   [IsTopologicalAddGroup N] [ContinuousConstSMul R N]
   (S : Type*) [Semiring S] [Module S N] [ContinuousConstSMul S N] [SMulCommClass R S N]
 
-/-- The interior product with `-x` is the negative of the interior product with `x`. -/
+/-- The interior product with $`-x` is the negative of the interior product with {lean}`x`. -/
 theorem curryLeftTopologicalLinear_neg {n : ℕ} (x : M) :
     (curryLeftTopologicalLinear S (-x) :
         (M [⋀^Fin (n + 1)]→L[R] N) →ₗ[S] M [⋀^Fin n]→L[R] N) =

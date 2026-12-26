@@ -12,41 +12,45 @@ import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.Topology.Algebra.Group.Profinite.Free.Empty
 import TauCeti.Topology.Algebra.Group.Profinite.Free.ResiduallyP
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting peripheral product identities
 
-For a family `x` in a pro-`p` group and an exponent `u ∈ ℤ_p`, the peripheral defect is the ordered
-product of chosen conjugates of the `u`-th powers of the entries of `x` and of its cusp.  Its
-`n`-th level consists of the conjugators for which this product lies in the `n`-th term of the
-closed lower central series.
+For a family $`x` in a pro-$`p` group and an exponent $`u \in \mathbb{Z}_p`, the peripheral defect
+is the ordered product of chosen conjugates of the $`u`-th powers of the entries of $`x` and of its
+cusp. Its $`n`-th level consists of the conjugators for which this product lies in the $`n`-th term
+of the closed lower central series.
 
-For the basis of a finite-rank free pro-`p` group, every pair of conjugators lies at level one.
+For the basis of a finite-rank free pro-$`p` group, every pair of conjugators lies at level one.
 More importantly, a pair at any positive level can be corrected into one at the next level by
 multiplying its conjugators by elements one step lower in the central series.  The correction at
 the first basis element is kept trivial.  Iterating this result gives compatible approximate
 solutions to the peripheral product identity.
 
-In rank at least two no term of the closed lower central series of a free pro-`p` group is
-trivial, so no single level reduces to the exact peripheral product identity merely because its
-term `γ_n` vanishes. Passing from these approximate solutions to an exact one uses all the levels
+In rank at least two no term of the closed lower central series of a free pro-$`p` group is trivial,
+so no single level reduces to the exact peripheral product identity merely because its term
+$`\gamma_n` vanishes. Passing from these approximate solutions to an exact one uses all the levels
 at once, through compactness.
 
 ## Main definitions
 
-* `TauCeti.Peripheral.defect`: the ordered peripheral product for chosen conjugators.
-* `TauCeti.Peripheral.level`: the conjugators whose defect lies in a specified closed
+* {forward}`TauCeti.Peripheral.defect`: the ordered peripheral product for chosen conjugators.
+* {forward}`TauCeti.Peripheral.level`: the conjugators whose defect lies in a specified closed
   lower-central-series term.
 
 ## Main results
 
-* `TauCeti.Peripheral.forall_mem_level_iff`: conjugators lie in every peripheral level exactly
-  when their defect is trivial.
-* `TauCeti.Peripheral.level_one_eq_univ`: every choice of conjugators has defect in `γ₁`.
-* `TauCeti.Peripheral.exists_mem_level_succ`: a solution at any level can be corrected to the
-  next level while keeping the correction at the first basis element trivial.
-* `TauCeti.Peripheral.closedLowerCentralSeries_ne_bot`: in rank at least two, no term of the
-  closed lower central series is trivial.
+* {forward}`TauCeti.Peripheral.forall_mem_level_iff`: conjugators lie in every peripheral level
+  exactly when their defect is trivial.
+* {forward}`TauCeti.Peripheral.level_one_eq_univ`: every choice of conjugators has defect in
+  $`\gamma_1`.
+* {forward}`TauCeti.Peripheral.exists_mem_level_succ`: a solution at any level can be corrected to
+  the next level while keeping the correction at the first basis element trivial.
+* {forward}`TauCeti.Peripheral.closedLowerCentralSeries_ne_bot`: in rank at least two, no term of
+  the closed lower central series is trivial.
 -/
 
 public section
@@ -61,8 +65,8 @@ open scoped commutatorElement
 variable {p r : ℕ} [Fact p.Prime] {F : Type*} [Group F] [TopologicalSpace F]
   [IsTopologicalGroup F] [CompactSpace F] [TotallyDisconnectedSpace F]
 
-/-- The defect of conjugators `c` on a family `x` and `d` on its cusp: the ordered product of
-the corresponding conjugates of their `u`-th powers. -/
+/-- The defect of conjugators {lean}`c` on a family {lean}`x` and {lean}`d` on its cusp: the ordered
+product of the corresponding conjugates of their {lean}`u`-th powers. -/
 noncomputable def defect (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p])
     (c : Fin r → F) (d : F) : F :=
   (List.ofFn fun i ↦ (c i)⁻¹ * hF.padicPow (x i) u * c i).prod *
@@ -86,8 +90,8 @@ theorem continuous_defect (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p]) :
       continuous_list_prod (List.finRange r) fun i _ ↦ by fun_prop
   · fun_prop
 
-/-- The `n`-th peripheral level is the set of conjugators whose defect lies in the `n`-th term
-of the closed lower central series. -/
+/-- The {lean}`n`-th peripheral level is the set of conjugators whose defect lies in the
+{lean}`n`-th term of the closed lower central series. -/
 def level (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p]) (n : ℕ) :
     Set ((Fin r → F) × F) :=
   {cd | defect hF x u cd.1 cd.2 ∈ closedLowerCentralSeries F n}
@@ -112,7 +116,7 @@ theorem level_antitone (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p]) :
   exact closedLowerCentralSeries_antitone hmn hcd
 
 /-- A pair of conjugators lies in every peripheral level exactly when its defect is trivial: in
-a pro-`p` group the terms of the closed lower central series have trivial intersection. -/
+a pro-{lean}`p` group the terms of the closed lower central series have trivial intersection. -/
 theorem forall_mem_level_iff (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p])
     (cd : (Fin r → F) × F) :
     (∀ n, cd ∈ level hF x u n) ↔ defect hF x u cd.1 cd.2 = 1 := by
@@ -120,7 +124,7 @@ theorem forall_mem_level_iff (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p])
   simp only [mem_level_iff]
 
 /-- Every choice of conjugators is in the first peripheral level.  In the topological
-abelianization, conjugation disappears, `p`-adic powers become scalar multiplication, and the
+abelianization, conjugation disappears, {lean}`p`-adic powers become scalar multiplication, and the
 classes of the family and its cusp sum to zero. -/
 @[simp]
 theorem level_one_eq_univ (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p]) :
@@ -131,12 +135,13 @@ theorem level_one_eq_univ (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p]) :
   let _ := hF.gradedPieceModule 0 0
   simp [defect_def, cusp_def, List.sum_ofFn, ← Finset.smul_sum]
 
-/-- Modulo `γ_{m+2}`, correcting the conjugators `c i` and `d` of the defect by `c' i` and `d'`
-multiplies the defect by the product `(∏ i, b' i) * bz'` of the correction commutators
-`b' i = ⁅(w i)⁻¹, (c' i)⁻¹⁆`, where `w i` is the conjugated power of the `i`-th entry, and the
-cusp commutator `bz' = ⁅wz⁻¹, d'⁻¹⁆`, where `wz` is the conjugated power of the cusp. The
-correction commutators `b' i` and `bz'` are assumed to lie in `γ_{m+1}`, which makes them central
-modulo `γ_{m+2}`. -/
+/-- Modulo $`\gamma_{m+2}`, correcting the conjugators $`c(i)` and {lean}`d` of the defect by
+$`c'(i)` and {lean}`d'` multiplies the defect by the product
+$`\left(\prod_i b'(i)\right) \cdot \mathit{bz}'` of the correction commutators
+$`b'(i) = [w(i)^{-1}, c'(i)^{-1}]`, where $`w(i)` is the conjugated power of the $`i`-th entry, and
+the cusp commutator $`\mathit{bz}' = [\mathit{wz}^{-1}, d'^{-1}]`, where $`\mathit{wz}` is the
+conjugated power of the cusp. The correction commutators $`b'(i)` and {lean}`bz'` are assumed to
+lie in $`\gamma_{m+1}`, which makes them central modulo $`\gamma_{m+2}`. -/
 private theorem mk_defect_mul_correction (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p]) (m : ℕ)
     (c c' : Fin r → F) (d d' : F)
     (b' : Fin r → pLowerCentralSeries 0 F (0 + m + 1))
@@ -195,7 +200,7 @@ private theorem mk_defect_mul_correction (hF : IsProP p F) (x : Fin r → F) (u 
   simp only [QuotientGroup.mk_mul, hsplit]
   exact (commute_mk_of_mem_pLowerCentralSeries hbprod wz).symm.mul_mul_mul_comm _ _
 
-/-- The graded classes of the correction commutators sum to `u` times the sum of the graded
+/-- The graded classes of the correction commutators sum to {lean}`u` times the sum of the graded
 brackets of the classes of the peripheral tuple with the classes of the corrections. -/
 private theorem sum_gradedMk_correction_eq {k : ℕ} (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin (k + 1))) (u : ℤ_[p]ˣ) (m : ℕ)
@@ -241,8 +246,8 @@ private theorem sum_gradedMk_correction_eq {k : ℕ} (hF : IsProP p F)
   simp only [Fin.succ_castSucc, peripheralTuple_castSucc, Fin.succ_last,
     peripheralTuple_last]
 
-/-- If the graded corrections solve the bracket equation in `gr_{m+1}`, then multiplying the defect
-by the product of the correction commutators lands in `γ_{m+2}`. -/
+/-- If the graded corrections solve the bracket equation in $`gr_{m+1}`, then multiplying the defect
+by the product of the correction commutators lands in $`\gamma_{m+2}`. -/
 private theorem defect_mul_correction_prod_mem {k : ℕ} (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin (k + 1))) (u : ℤ_[p]ˣ) (m : ℕ)
     (c : Fin (k + 1) → F) (d : F) (q : Fin (k + 1) → pLowerCentralSeries 0 F m)
@@ -277,9 +282,9 @@ private theorem defect_mul_correction_prod_mem {k : ℕ} (hF : IsProP p F)
     rw [gradedMk_mul, hB, add_neg_cancel]
   exact gradedMk_eq_zero_iff.mp hDB
 
-/-- The correction step of `exists_mem_level_succ` in positive rank: in rank `k + 1`, a pair of
-conjugators at level `m + 1` can be corrected to a pair at level `m + 2` by corrections in `γ_m`,
-the first correction being trivial. -/
+/-- The correction step of {forward}`exists_mem_level_succ` in positive rank: in rank $`k + 1`, a
+pair of conjugators at level $`m + 1` can be corrected to a pair at level $`m + 2` by corrections in
+$`\gamma_m`, the first correction being trivial. -/
 private theorem exists_mem_level_succ_of_succ {k : ℕ} (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin (k + 1))) (u : ℤ_[p]ˣ) (m : ℕ)
     (c : Fin (k + 1) → F) (d : F) (h : (c, d) ∈ level hF (basis e) (u : ℤ_[p]) (m + 1)) :
@@ -336,10 +341,10 @@ private theorem exists_mem_level_succ_of_succ {k : ℕ} (hF : IsProP p F)
     have hmem := (QuotientGroup.eq_one_iff _).mp hqone
     simpa only [Nat.zero_add] using hmem
 
-/-- A pair of conjugators whose defect lies in `γ_n` can be corrected so that
-its defect lies in `γ_{n+1}`. The corrections lie in `γ_{n-1}` (truncated subtraction), and the
-correction at the first basis element is trivial. The unit hypothesis on `u` is used to rescale the
-required graded correction. -/
+/-- A pair of conjugators whose defect lies in $`\gamma_n` can be corrected so that its defect lies
+in $`\gamma_{n+1}`. The corrections lie in $`\gamma_{n-1}` (truncated subtraction), and the
+correction at the first basis element is trivial. The unit hypothesis on {lean}`u` is used to
+rescale the required graded correction. -/
 theorem exists_mem_level_succ (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin r)) (u : ℤ_[p]ˣ) (n : ℕ)
     (c : Fin r → F) (d : F) (h : (c, d) ∈ level hF (basis e) (u : ℤ_[p]) n) :
@@ -369,12 +374,12 @@ theorem exists_mem_level_succ (hF : IsProP p F)
     | succ k => exact exists_mem_level_succ_of_succ hF e u m c d h
 
 omit [CompactSpace F] [TotallyDisconnectedSpace F] in
-/-- **The closed lower central series of a free pro-`p` group of rank at least two never
-vanishes.** For a group `F` presented as free pro-`p` on `r ≥ 2` generators, no term `γ_n` of its
-closed lower central series is trivial. So no level `TauCeti.Peripheral.level` reduces to the
-exact peripheral product identity merely because its term `γ_n` vanishes: the corrections of
-`TauCeti.Peripheral.exists_mem_level_succ` control the defect at each finite stage only modulo a
-nontrivial subgroup. -/
+/-- *The closed lower central series of a free pro-{lean}`p` group of rank at least two never
+vanishes.* For a group {lean}`F` presented as free pro-{lean}`p` on $`r \ge 2` generators, no term
+$`\gamma_n` of its closed lower central series is trivial. So no level
+{name}`TauCeti.Peripheral.level` reduces to the exact peripheral product identity merely because its
+term $`\gamma_n` vanishes: the corrections of {name}`TauCeti.Peripheral.exists_mem_level_succ`
+control the defect at each finite stage only modulo a nontrivial subgroup. -/
 theorem closedLowerCentralSeries_ne_bot (e : F ≃ₜ* freeProP p (Fin r)) (hr : 2 ≤ r) (n : ℕ) :
     closedLowerCentralSeries F n ≠ ⊥ := by
   have : Nontrivial (Fin r) := Fin.nontrivial_iff_two_le.2 hr

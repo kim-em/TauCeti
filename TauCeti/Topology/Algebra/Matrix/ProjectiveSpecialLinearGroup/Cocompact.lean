@@ -12,23 +12,28 @@ public import Mathlib.Topology.MetricSpace.ProperSpace
 public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Basic
 
 import TauCeti.Analysis.Matrix.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Escaping sequences in projective special linear groups
 
-A sequence leaving every compact subset of `PSL(n, R)`, with its quotient topology, has lifts to
-`SL(n, R)` leaving every compact set of matrices: the closed embedding `SL(n, R) → Matrix n n R`
-and the continuous quotient map `SL(n, R) → PSL(n, R)` both pull compact sets back to compact
-sets. Over a proper normed field the norms of the lifts therefore tend to infinity, so dividing
-each lift by an entry of largest norm gives matrices of norm one with determinants tending to
-zero. A subsequence of them converges to a nonzero singular matrix.
+A sequence leaving every compact subset of $`\operatorname{PSL}(n, R)`, with its quotient topology,
+has lifts to $`\operatorname{SL}(n, R)` leaving every compact set of matrices: the closed embedding
+$`\operatorname{SL}(n, R) \to \operatorname{Matrix}(n, n, R)` and the continuous quotient map
+$`\operatorname{SL}(n, R) \to \operatorname{PSL}(n, R)` both pull compact sets back to compact sets.
+Over a proper normed field the norms of the lifts therefore tend to infinity, so dividing each lift
+by an entry of largest norm gives matrices of norm one with determinants tending to zero. A
+subsequence of them converges to a nonzero singular matrix.
 
 ## Main results
 
-* `Matrix.ProjectiveSpecialLinearGroup.tendsto_coe_cocompact_of_tendsto_cocompact`: lifts of an
-  escaping sequence in `PSL(n, R)` escape every compact set of matrices.
-* `Matrix.ProjectiveSpecialLinearGroup.exists_tendsto_inv_smul_of_tendsto_cocompact`: rescaled
-  lifts of an escaping sequence in `PSL(n, 𝕜)` subconverge to a nonzero singular matrix.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.tendsto_coe_cocompact_of_tendsto_cocompact`: lifts
+  of an escaping sequence in $`\operatorname{PSL}(n, R)` escape every compact set of matrices.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.exists_tendsto_inv_smul_of_tendsto_cocompact`:
+  rescaled lifts of an escaping sequence in $`\operatorname{PSL}(n, \mathbb{k})` subconverge to a
+  nonzero singular matrix.
 -/
 
 public section
@@ -37,8 +42,8 @@ open Filter Topology
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- Lifts to `SL(n, R)` of elements of `PSL(n, R)` escaping to infinity escape to infinity in
-`Matrix n n R`. -/
+/-- Lifts to $`\operatorname{SL}(n, R)` of elements of $`\operatorname{PSL}(n, R)` escaping to
+infinity escape to infinity in {lean}`Matrix n n R`. -/
 theorem tendsto_coe_cocompact_of_tendsto_cocompact {n R α : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [T1Space R] {l : Filter α}
     {g : α → ProjectiveSpecialLinearGroup n R}
@@ -52,9 +57,10 @@ theorem tendsto_coe_cocompact_of_tendsto_cocompact {n R α : Type*} [Fintype n] 
   exact SpecialLinearGroup.isClosedEmbedding_val.tendsto_cocompact.comp hA'
 
 open scoped Matrix.Norms.Elementwise in
-/-- **Escaping sequences converge projectively to singular matrices.** Lifts `A k` to `SL(n, 𝕜)`
-of a sequence of elements of `PSL(n, 𝕜)` escaping to infinity, divided by suitable scalars `m k`,
-have a subsequence converging to a nonzero singular matrix. -/
+/-- *Escaping sequences converge projectively to singular matrices.* Lifts $`A(k)` to
+$`\operatorname{SL}(n, \mathbb{k})` of a sequence of elements of
+$`\operatorname{PSL}(n, \mathbb{k})` escaping to infinity, divided by suitable scalars $`m(k)`, have
+a subsequence converging to a nonzero singular matrix. -/
 theorem exists_tendsto_inv_smul_of_tendsto_cocompact {n 𝕜 : Type*} [Fintype n] [DecidableEq n]
     [Nonempty n] [NormedField 𝕜] [ProperSpace 𝕜] {g : ℕ → ProjectiveSpecialLinearGroup n 𝕜}
     (hg : Tendsto g atTop (cocompact (ProjectiveSpecialLinearGroup n 𝕜)))

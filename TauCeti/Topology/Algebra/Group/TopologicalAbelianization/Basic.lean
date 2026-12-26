@@ -14,81 +14,92 @@ public import TauCeti.GroupTheory.GroupAction.ConjAct
 public import TauCeti.GroupTheory.GroupAction.Quotient.Basic
 public import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 public import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functoriality of the topological abelianization, and the conjugation action on `N^{ab}`
+# Functoriality of the topological abelianization, and the conjugation action on $`N^{ab}`
 
-The topological abelianization `G^{ab} = G ⧸ closure [G, G]` of a topological group `G` is
-Mathlib's `TopologicalAbelianization G`. This file adds two pieces of API to it.
+The topological abelianization $`G^{ab} = G / \operatorname{closure}([G, G])` of a topological group
+$`G` is Mathlib's {name}`TopologicalAbelianization` $`G`. This file adds two pieces of API to it.
 
-**Functoriality.** A continuous homomorphism `f : G →* H` carries the topological closure of the
-commutator subgroup of `G` into that of `H`, so it induces a continuous homomorphism
-`TopologicalAbelianization.map f hf : G^{ab} →* H^{ab}`, compatible with identities and
-composition. When `f` has dense range and is inducing on a subgroup containing both the
-commutators of `G` and everything `f` sends into the closed commutators of `H`, the induced map
-is injective; this is how the abelianized Weil group of a local field embeds into the abelianized
-absolute Galois group.
+*Functoriality.* A continuous homomorphism $`f` from $`G` to $`H` carries the topological closure of
+the commutator subgroup of $`G` into that of $`H`, so it induces a continuous homomorphism
+{forward}`TopologicalAbelianization.map` $`f` $`\mathit{hf}` from $`G^{ab}` to $`H^{ab}`, compatible
+with identities and composition. When $`f` has dense range and is inducing on a subgroup containing
+both the commutators of $`G` and everything $`f` sends into the closed commutators of $`H`, the
+induced map is injective; this is how the abelianized Weil group of a local field embeds into the
+abelianized absolute Galois group.
 
-**The conjugation action.** Let `N` be a normal subgroup of `G`. Conjugation by `G` preserves
-`N`, hence its commutator subgroup, hence the topological closure of the latter, so it descends
-to an action of `G` on `N^{ab}` by continuous group automorphisms; and an element of `N` acts on
-`N^{ab}` trivially, because conjugation by it is an inner automorphism of `N`, so the action
-factors through `G ⧸ N`. Both actions are recorded as `MulDistribMulAction` instances, the first
-for Mathlib's conjugation type synonym `ConjAct G`, the second for the quotient `G ⧸ N`, and the
-action of `G ⧸ N` is jointly continuous. On classes it is `(g : G ⧸ N) • (n : N^{ab}) = g n g⁻¹`,
-the convention of `MulAut.conjNormal`.
+*The conjugation action.* Let $`N` be a normal subgroup of $`G`. Conjugation by $`G` preserves $`N`,
+hence its commutator subgroup, hence the topological closure of the latter, so it descends to an
+action of $`G` on $`N^{ab}` by continuous group automorphisms; and an element of $`N` acts on
+$`N^{ab}` trivially, because conjugation by it is an inner automorphism of $`N`, so the action
+factors through $`G / N`. Both actions are recorded as {name}`MulDistribMulAction` instances, the
+first for Mathlib's conjugation type synonym {forward_lean}`ConjAct G`, the second for the quotient
+$`G / N`, and the action of $`G / N` is jointly continuous. On classes it is
+$`(g : G / N) \cdot (n : N^{ab}) = g n g^{-1}`, the convention of {name}`MulAut.conjNormal`.
 
-This is the structure of Labute's relation module in the classification of Demushkin groups: for
-a continuous character `χ` of a free pro-`p` group `F`, its kernel `X` is normal, and Labute's
-`E = X ⧸ (X, X)` is `TopologicalAbelianization X` with `Γ = F ⧸ X` acting by conjugation
-(Labute, §4, p. 121). Labute writes the action as `[y] · [x] = y⁻¹ x y`, which is the *inverse*
-of the convention above: his `[y] · [x]` is `[y]⁻¹ • [x]` here (`mk_inv_smul_mk`). His formula
-defines a left action when `Γ` is abelian, as it is in his setting (`Γ ≅ Im χ ≤ ℤ_pˣ`); for a
-general normal subgroup it is a right action, which is why the instance uses Mathlib's convention
-and Labute's action is recovered by precomposing with the inversion of the acting group.
+This is the structure of Labute's relation module in the classification of Demushkin groups: for a
+continuous character $`\chi` of a free pro-$`p` group $`F`, its kernel $`X` is normal, and Labute's
+$`E = X / (X, X)` is {name}`TopologicalAbelianization` $`X` with $`\Gamma = F / X` acting by
+conjugation (Labute, §4, p. 121). Labute writes the action as $`[y] \cdot [x] = y^{-1} x y`, which
+is the _inverse_ of the convention above: his $`[y] \cdot [x]` is $`[y]^{-1} \cdot [x]` here
+({forward (full := TopologicalAbelianization.mk_inv_smul_mk)}`mk_inv_smul_mk`). His formula defines
+a left action when $`\Gamma` is abelian, as it is in his setting
+($`\Gamma \cong \operatorname{Im} \chi \le \mathbb{Z}_p^x`); for a general normal subgroup it is a
+right action, which is why the instance uses Mathlib's convention and Labute's action is recovered
+by precomposing with the inversion of the acting group.
 
 ## Main definitions
 
-* `TopologicalAbelianization.map`: the homomorphism `G^{ab} →* H^{ab}` induced by a continuous
-  homomorphism `G →* H`.
-* `ContinuousMulEquiv.topologicalAbelianizationCongr`: the topological isomorphism
-  `G^{ab} ≃ₜ* H^{ab}` induced by a topological group isomorphism `G ≃ₜ* H`.
-* The instances `MulDistribMulAction (ConjAct G) (TopologicalAbelianization N)` and
-  `MulDistribMulAction (G ⧸ N) (TopologicalAbelianization N)`: conjugation on the topological
-  abelianization of a normal subgroup, and its factorization through `G ⧸ N`.
+* {forward}`TopologicalAbelianization.map`: the homomorphism from $`G^{ab}` to $`H^{ab}` induced by
+  a continuous homomorphism from $`G` to $`H`.
+* {forward}`ContinuousMulEquiv.topologicalAbelianizationCongr`: the topological isomorphism
+  from $`G^{ab}` to $`H^{ab}` induced by a topological group isomorphism between $`G` and $`H`.
+* The instances {name}`MulDistribMulAction` of {name}`ConjAct` $`G` on
+  {name}`TopologicalAbelianization` $`N` and {name}`MulDistribMulAction` of $`G / N` on
+  {name}`TopologicalAbelianization` $`N`: conjugation on the topological abelianization of a normal
+  subgroup, and its factorization through $`G / N`.
 
 ## Main results
 
-* `TopologicalAbelianization.map_mk`, `TopologicalAbelianization.continuous_map`,
-  `TopologicalAbelianization.map_id`, `TopologicalAbelianization.map_comp`: the characteristic
-  properties of `map`.
-* `ContinuousMulEquiv.map_topologicalClosure_commutator`: a topological group isomorphism carries
-  the closed commutator subgroup onto the closed commutator subgroup.
-* `TopologicalAbelianization.map_surjective`, `TopologicalAbelianization.ker_map_of_surjective`:
-  a continuous surjection `f : G →* H` of a compact group onto a Hausdorff group induces a
-  surjection `G^{ab} →* H^{ab}` whose kernel is the image of `ker f`, so that `H^{ab}` is the
-  quotient of `G^{ab}` by the image of `ker f`.
-* `TopologicalAbelianization.map_injective_of_isInducing`: a criterion for `map f hf` to be
-  injective when `f` has dense range.
-* `TopologicalAbelianization.mk_smul_mk`: the class of `g : G` acts on the class of `n : N` by
-  the class of `g * n * g⁻¹`; `TopologicalAbelianization.mk_inv_smul_mk` is Labute's form of
-  the same action, the inverse of the class of `g` acting by the class of `g⁻¹ * n * g`.
-* `TopologicalAbelianization.toConjAct_smul_eq_self_of_mem`: elements of `N` act trivially on
-  `N^{ab}`.
-* The instances `ContinuousConstSMul (ConjAct G) (TopologicalAbelianization N)` and
-  `ContinuousSMul (G ⧸ N) (TopologicalAbelianization N)`.
-* `TopologicalAbelianization.map_inclusion_smul`,
-  `TopologicalAbelianization.map_inclusion_quotient_smul`,
-  `TopologicalAbelianization.map_inclusion_mk_smul`: for normal `R ≤ N`, the map
-  `R^{ab} →* N^{ab}` induced by the inclusion is equivariant for conjugation by `G`, and
-  intertwines the actions of `G ⧸ R` and `G ⧸ N` along the canonical map `G ⧸ R →* G ⧸ N`.
-* `TopologicalAbelianization.topologicalClosure_closure_univ_smul_image_mk_eq_top`: if `N` is
-  the closed normal closure of a set `S`, the `(G ⧸ N)`-orbit of the classes of the elements of
-  `S` topologically generates `N^{ab}`.
+* {forward}`TopologicalAbelianization.map_mk`, {forward}`TopologicalAbelianization.continuous_map`,
+  {forward}`TopologicalAbelianization.map_id`, {forward}`TopologicalAbelianization.map_comp`: the
+  characteristic properties of {forward (full := TopologicalAbelianization.map)}`map`.
+* {forward}`ContinuousMulEquiv.map_topologicalClosure_commutator`: a topological group isomorphism
+  carries the closed commutator subgroup onto the closed commutator subgroup.
+* {forward}`TopologicalAbelianization.map_surjective`,
+  {forward}`TopologicalAbelianization.ker_map_of_surjective`: a continuous surjection $`f` from $`G`
+  to $`H` of a compact group onto a Hausdorff group induces a surjection from $`G^{ab}` to $`H^{ab}`
+  whose kernel is the image of $`\ker f`, so that $`H^{ab}` is the quotient of $`G^{ab}` by the
+  image of $`\ker f`.
+* {forward}`TopologicalAbelianization.map_injective_of_isInducing`: a criterion for
+  {forward (full := TopologicalAbelianization.map)}`map` $`f` $`\mathit{hf}` to be injective when
+  $`f` has dense range.
+* {forward}`TopologicalAbelianization.mk_smul_mk`: the class of $`g : G` acts on the class of
+  $`n : N` by the class of $`g \cdot n \cdot g^{-1}`;
+  {forward}`TopologicalAbelianization.mk_inv_smul_mk` is Labute's form of the same action, the
+  inverse of the class of $`g` acting by the class of $`g^{-1} \cdot n \cdot g`.
+* {forward}`TopologicalAbelianization.toConjAct_smul_eq_self_of_mem`: elements of $`N` act trivially
+  on $`N^{ab}`.
+* The instances {name}`ContinuousConstSMul` of {name}`ConjAct` $`G` on
+  {name}`TopologicalAbelianization` $`N` and {name}`ContinuousSMul` of $`G / N` on
+  {name}`TopologicalAbelianization` $`N`.
+* {forward}`TopologicalAbelianization.map_inclusion_smul`,
+  {forward}`TopologicalAbelianization.map_inclusion_quotient_smul`,
+  {forward}`TopologicalAbelianization.map_inclusion_mk_smul`: for normal $`R \le N`, the map from
+  $`R^{ab}` to $`N^{ab}` induced by the inclusion is equivariant for conjugation by $`G`, and
+  intertwines the actions of $`G / R` and $`G / N` along the canonical map from $`G / R` to
+  $`G / N`.
+* {forward}`TopologicalAbelianization.topologicalClosure_closure_univ_smul_image_mk_eq_top`: if $`N`
+  is the closed normal closure of a set $`S`, the $`(G / N)`-orbit of the classes of the elements of
+  $`S` topologically generates $`N^{ab}`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4.
 -/
 
 public section
@@ -112,19 +123,20 @@ theorem topologicalClosure_commutator_le_comap (f : G →* H) (hf : Continuous f
   rw [map_commutator_eq]
   exact Subgroup.commutator_mono le_top le_top
 
-/-- The homomorphism `G^{ab} →* H^{ab}` between topological abelianizations induced by a
-continuous homomorphism `f : G →* H`. -/
+/-- The homomorphism from $`G^{ab}` to $`H^{ab}` between topological abelianizations induced by a
+continuous homomorphism {lean}`f : G →* H`. -/
 def map (f : G →* H) (hf : Continuous f) :
     TopologicalAbelianization G →* TopologicalAbelianization H :=
   QuotientGroup.map _ _ f (topologicalClosure_commutator_le_comap f hf)
 
-/-- `map f hf` sends the class of `x : G` to the class of `f x`. -/
+/-- {lean}`map f hf` sends the class of $`x : G` to the class of {lean}`f x`. -/
 @[simp]
 theorem map_mk (f : G →* H) (hf : Continuous f) (x : G) :
     map f hf (x : TopologicalAbelianization G) = (f x : TopologicalAbelianization H) :=
   QuotientGroup.map_mk _ _ _ _ x
 
-/-- `map f hf` after the projection `G → G^{ab}` is the projection `H → H^{ab}` after `f`. -/
+/-- {lean}`map f hf` after the projection $`G \to G^{ab}` is the projection $`H \to H^{ab}` after
+{lean}`f`. -/
 @[simp]
 theorem map_comp_mk' (f : G →* H) (hf : Continuous f) :
     (map f hf).comp
@@ -133,7 +145,8 @@ theorem map_comp_mk' (f : G →* H) (hf : Continuous f) :
         H →* TopologicalAbelianization H).comp f :=
   MonoidHom.ext (map_mk f hf)
 
-/-- The homomorphism `G^{ab} →* H^{ab}` induced by a continuous homomorphism is continuous. -/
+/-- The homomorphism from $`G^{ab}` to $`H^{ab}` induced by a continuous homomorphism is continuous.
+-/
 theorem continuous_map (f : G →* H) (hf : Continuous f) : Continuous (map f hf) := by
   refine (QuotientGroup.isQuotientMap_mk _).continuous_iff.2 ?_
   have h : map f hf ∘ (QuotientGroup.mk : G → TopologicalAbelianization G) =
@@ -141,7 +154,7 @@ theorem continuous_map (f : G →* H) (hf : Continuous f) : Continuous (map f hf
   rw [h]
   exact QuotientGroup.continuous_mk.comp hf
 
-/-- The identity of `G` induces the identity of `G^{ab}`. -/
+/-- The identity of {lean}`G` induces the identity of $`G^{ab}`. -/
 @[simp]
 theorem map_id : map (MonoidHom.id G) continuous_id = MonoidHom.id (TopologicalAbelianization G) :=
   QuotientGroup.monoidHom_ext _ (MonoidHom.ext fun x => map_mk (MonoidHom.id G) continuous_id x)
@@ -159,14 +172,15 @@ theorem map_surjective (f : G →* H) (hf : Continuous f) (hsurj : Function.Surj
   QuotientGroup.map_surjective_of_surjective _ _ f
     ((QuotientGroup.mk'_surjective (commutator H).topologicalClosure).comp hsurj) _
 
-/-- **A criterion for injectivity on topological abelianizations.** Let `f : G →* H` be a
-continuous homomorphism with dense range, and let `i : J →* G` be a continuous homomorphism such
-that `f ∘ i` is inducing. Suppose that the range of `i` contains every element that `f` sends
-into the closed commutator subgroup of `H`. Then the map `G^{ab} → H^{ab}` induced by `f` is
-injective.
+/-- *A criterion for injectivity on topological abelianizations.* Let {lean}`f : G →* H` be a
+continuous homomorphism with dense range, and let {lean}`i : J →* G` be a continuous homomorphism
+such that $`f \circ i` is inducing. Suppose that the range of {lean}`i` contains every element that
+{lean}`f` sends into the closed commutator subgroup of {lean}`H`. Then the map $`G^{ab} \to H^{ab}`
+induced by {lean}`f` is injective.
 
-For example, `G` can be a group carrying a topology finer than the one induced from a dense
-embedding into `H`, where `i` is the inclusion of a subgroup on which the two topologies agree. -/
+For example, {lean}`G` can be a group carrying a topology finer than the one induced from a dense
+embedding into {lean}`H`, where {lean}`i` is the inclusion of a subgroup on which the two topologies
+agree. -/
 theorem map_injective_of_isInducing {J : Type*} [Group J] [TopologicalSpace J] (f : G →* H)
     (hf : Continuous f) (hd : DenseRange f) (i : J →* G) (hi : Continuous i)
     (hfi : Topology.IsInducing (f ∘ i))
@@ -199,8 +213,8 @@ theorem map_injective_of_isInducing {J : Type*} [Group J] [TopologicalSpace J] (
   rw [← SetLike.mem_coe, Subgroup.topologicalClosure_coe]
   exact map_mem_closure hi hj fun _ hy ↦ hy
 
-/-- A topological group isomorphism `G ≃ₜ* H` carries the closed commutator subgroup of `G` onto
-the closed commutator subgroup of `H`. -/
+/-- A topological group isomorphism {lean}`G ≃ₜ* H` carries the closed commutator subgroup of
+{lean}`G` onto the closed commutator subgroup of {lean}`H`. -/
 theorem _root_.ContinuousMulEquiv.map_topologicalClosure_commutator (e : G ≃ₜ* H) :
     (commutator G).topologicalClosure.map e.toMulEquiv.toMonoidHom =
       (commutator H).topologicalClosure := by
@@ -211,32 +225,35 @@ theorem _root_.ContinuousMulEquiv.map_topologicalClosure_commutator (e : G ≃�
     Subgroup.coe_map]
   exact e.toHomeomorph.image_closure _
 
-/-- A topological group isomorphism `G ≃ₜ* H` induces a topological isomorphism
-`G^{ab} ≃ₜ* H^{ab}` between the topological abelianizations. This is the topological analogue of
-`MulEquiv.abelianizationCongr`, and the specialisation of `ContinuousMulEquiv.quotientCongr` to
-the closed commutator subgroups. -/
+/-- A topological group isomorphism {lean}`G ≃ₜ* H` induces a topological isomorphism from $`G^{ab}`
+to $`H^{ab}` between the topological abelianizations. This is the topological analogue of
+{name}`MulEquiv.abelianizationCongr`, and the specialisation of
+{name}`ContinuousMulEquiv.quotientCongr` to the closed commutator subgroups. -/
 def _root_.ContinuousMulEquiv.topologicalAbelianizationCongr (e : G ≃ₜ* H) :
     TopologicalAbelianization G ≃ₜ* TopologicalAbelianization H :=
   e.quotientCongr _ _ e.map_topologicalClosure_commutator
 
-/-- `e.topologicalAbelianizationCongr` sends the class of `x : G` to the class of `e x`. -/
+/-- {lean}`e.topologicalAbelianizationCongr` sends the class of $`x : G` to the class of
+{lean}`e x`. -/
 @[simp]
 theorem _root_.ContinuousMulEquiv.topologicalAbelianizationCongr_mk (e : G ≃ₜ* H) (x : G) :
     e.topologicalAbelianizationCongr (x : TopologicalAbelianization G) =
       (e x : TopologicalAbelianization H) :=
   e.quotientCongr_mk _ _ _ x
 
-/-- The inverse of `e.topologicalAbelianizationCongr` is `e.symm.topologicalAbelianizationCongr`. -/
+/-- The inverse of {lean}`e.topologicalAbelianizationCongr` is
+{lean}`e.symm.topologicalAbelianizationCongr`. -/
 @[simp]
 theorem _root_.ContinuousMulEquiv.topologicalAbelianizationCongr_symm (e : G ≃ₜ* H) :
     e.topologicalAbelianizationCongr.symm = e.symm.topologicalAbelianizationCongr :=
   ContinuousMulEquiv.ext fun x ↦ QuotientGroup.induction_on x fun h ↦
     e.topologicalAbelianizationCongr.symm_apply_eq.mpr (by simp)
 
-/-- **The kernel of the map induced on abelianizations by a surjection.** For a continuous
-surjection `f : G →* H` from a compact group onto a Hausdorff group, the kernel of
-`G^{ab} →* H^{ab}` is the image of `ker f` in `G^{ab}`. Compactness is what makes the image of the
-closed commutator subgroup of `G` closed, so that it is the closed commutator subgroup of `H`. -/
+/-- *The kernel of the map induced on abelianizations by a surjection.* For a continuous surjection
+{lean}`f : G →* H` from a compact group onto a Hausdorff group, the kernel of from $`G^{ab}` to
+$`H^{ab}` is the image of $`\ker f` in $`G^{ab}`. Compactness is what makes the image of the closed
+commutator subgroup of {lean}`G` closed, so that it is the closed commutator subgroup of {lean}`H`.
+-/
 theorem ker_map_of_surjective [CompactSpace G] [T2Space H] (f : G →* H) (hf : Continuous f)
     (hsurj : Function.Surjective f) :
     (map f hf).ker = f.ker.map (QuotientGroup.mk' (commutator G).topologicalClosure) := by
@@ -257,7 +274,7 @@ section Conjugation
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- Conjugation by a fixed element of `G` is continuous on a normal subgroup. -/
+/-- Conjugation by a fixed element of {lean}`G` is continuous on a normal subgroup. -/
 instance [SeparatelyContinuousMul G] (N : Subgroup G) [N.Normal] :
     ContinuousConstSMul (ConjAct G) N where
   continuous_const_smul g :=
@@ -265,8 +282,8 @@ instance [SeparatelyContinuousMul G] (N : Subgroup G) [N.Normal] :
 
 variable [IsTopologicalGroup G] (N : Subgroup G) [N.Normal]
 
-/-- The topological closure of the commutator subgroup of a normal subgroup `N` is stable under
-conjugation by `G`. -/
+/-- The topological closure of the commutator subgroup of a normal subgroup {lean}`N` is stable
+under conjugation by {lean}`G`. -/
 theorem conjAct_smul_mem_topologicalClosure_commutator (g : ConjAct G) {n : N}
     (hn : n ∈ (commutator N).topologicalClosure) :
     g • n ∈ (commutator N).topologicalClosure := by
@@ -277,15 +294,15 @@ theorem conjAct_smul_mem_topologicalClosure_commutator (g : ConjAct G) {n : N}
   rw [map_commutator_eq]
   exact Subgroup.commutator_mono le_top le_top
 
-/-- Conjugation by `G` on a normal subgroup `N` descends to the topological abelianization of
-`N`. -/
+/-- Conjugation by {lean}`G` on a normal subgroup {lean}`N` descends to the topological
+abelianization of {lean}`N`. -/
 instance : MulAction.QuotientAction (ConjAct G) (commutator N).topologicalClosure :=
   MulAction.quotientAction_of_smul_mem fun g _ ↦
     conjAct_smul_mem_topologicalClosure_commutator N g
 
-/-- **Conjugation on the topological abelianization of a normal subgroup.** The group `G`, as
-`ConjAct G`, acts on `N^{ab}` by group automorphisms, with `g • (n : N^{ab}) = (g • n : N)`
-(`MulAction.Quotient.smul_mk`). -/
+/-- *Conjugation on the topological abelianization of a normal subgroup.* The group {lean}`G`, as
+{lean}`ConjAct G`, acts on $`N^{ab}` by group automorphisms, with
+$`g \cdot (n : N^{ab}) = (g \cdot n : N)` ({name}`MulAction.Quotient.smul_mk`). -/
 instance instMulDistribMulActionConjAct :
     MulDistribMulAction (ConjAct G) (TopologicalAbelianization N) where
   toMulAction := inferInstance
@@ -296,8 +313,8 @@ instance instMulDistribMulActionConjAct :
       MulAction.Quotient.smul_mk, smul_mul', QuotientGroup.mk_mul]
   smul_one _ := by rw [← QuotientGroup.mk_one, MulAction.Quotient.smul_mk, smul_one]
 
-/-- Conjugation by `g : G` on `N^{ab}`, on the class of `n : N`: it is the class of the conjugate
-`MulAut.conjNormal g n = g * n * g⁻¹`. -/
+/-- Conjugation by $`g : G` on $`N^{ab}`, on the class of $`n : N`: it is the class of the conjugate
+{lean}`MulAut.conjNormal g n = g * n * g⁻¹`. -/
 -- Not `@[simp]`: Mathlib's `@[simp] MulAction.Quotient.smul_mk` already rewrites the left-hand
 -- side to `↑(ConjAct.toConjAct g • n)`, so simpNF rejects this lemma as a simp lemma.
 theorem toConjAct_smul_mk (g : G) (n : N) :
@@ -305,7 +322,7 @@ theorem toConjAct_smul_mk (g : G) (n : N) :
       (MulAut.conjNormal g n : TopologicalAbelianization N) :=
   MulAction.Quotient.smul_mk _ (ConjAct.toConjAct g) n
 
-/-- Each conjugation is continuous on the topological abelianization of `N`. -/
+/-- Each conjugation is continuous on the topological abelianization of {lean}`N`. -/
 instance : ContinuousConstSMul (ConjAct G) (TopologicalAbelianization N) where
   continuous_const_smul g := by
     refine (QuotientGroup.isQuotientMap_mk _).continuous_iff.2 ?_
@@ -314,35 +331,35 @@ instance : ContinuousConstSMul (ConjAct G) (TopologicalAbelianization N) where
     rw [h]
     exact QuotientGroup.continuous_mk.comp (continuous_const_smul g)
 
-/-- **Elements of `N` act trivially on `N^{ab}`**: conjugation by an element of `N` is an inner
-automorphism of `N`, which is invisible in a commutative quotient. -/
+/-- *Elements of {lean}`N` act trivially on $`N^{ab}`*: conjugation by an element of {lean}`N` is an
+inner automorphism of {lean}`N`, which is invisible in a commutative quotient. -/
 theorem toConjAct_smul_eq_self_of_mem {g : G} (hg : g ∈ N) (x : TopologicalAbelianization N) :
     ConjAct.toConjAct g • x = x := by
   induction x using QuotientGroup.induction_on with | H x => ?_
   exact (QuotientGroup.mk' (commutator N).topologicalClosure).map_conjNormal_val ⟨g, hg⟩ x
 
-/-- Conjugation by `G ⧸ N` on `N^{ab}`, as a homomorphism to the automorphism group: the
-conjugation action of `G` factored through `G ⧸ N`. It is the homomorphism underlying the
-`MulDistribMulAction (G ⧸ N) (TopologicalAbelianization N)` instance below (`conjAut_apply`),
-whose defining equation is `mk_smul`. -/
+/-- Conjugation by $`G / N` on $`N^{ab}`, as a homomorphism to the automorphism group: the
+conjugation action of {lean}`G` factored through $`G / N`. It is the homomorphism underlying the
+{lean}`MulDistribMulAction (G ⧸ N) (TopologicalAbelianization N)` instance below
+({forward}`conjAut_apply`), whose defining equation is {forward}`mk_smul`. -/
 def conjAut : G ⧸ N →* MulAut (TopologicalAbelianization N) :=
   QuotientGroup.lift N
     ((MulDistribMulAction.toMulAut (ConjAct G) (TopologicalAbelianization N)).comp
       ConjAct.toConjAct.toMonoidHom)
     fun _ hg => MonoidHom.mem_ker.2 (MulEquiv.ext (toConjAct_smul_eq_self_of_mem N hg))
 
-/-- `conjAut N` sends the class of `g : G` to conjugation by `g` on `N^{ab}`, as an element of
-`MulAut (TopologicalAbelianization N)`. -/
+/-- {lean}`conjAut N` sends the class of $`g : G` to conjugation by {lean}`g` on $`N^{ab}`, as an
+element of {lean}`MulAut (TopologicalAbelianization N)`. -/
 theorem conjAut_mk (g : G) :
     conjAut N (g : G ⧸ N) =
       MulDistribMulAction.toMulAut (ConjAct G) (TopologicalAbelianization N)
         (ConjAct.toConjAct g) :=
   QuotientGroup.lift_mk _ _ g
 
-/-- **The conjugation action of `G ⧸ N` on the topological abelianization of `N`.** It is the
-action of `G` by conjugation, which factors through `G ⧸ N` because `N` acts trivially
-(`toConjAct_smul_eq_self_of_mem`); on classes, `(g : G ⧸ N) • (n : N^{ab}) = g * n * g⁻¹`
-(`mk_smul_mk`). -/
+/-- *The conjugation action of $`G / N` on the topological abelianization of {lean}`N`.* It is the
+action of {lean}`G` by conjugation, which factors through $`G / N` because {lean}`N` acts trivially
+({name}`toConjAct_smul_eq_self_of_mem`); on classes,
+$`(g : G / N) \cdot (n : N^{ab}) = g \cdot n \cdot g^{-1}` ({forward}`mk_smul_mk`). -/
 instance instMulDistribMulActionQuotient :
     MulDistribMulAction (G ⧸ N) (TopologicalAbelianization N) where
   smul γ x := conjAut N γ x
@@ -352,12 +369,13 @@ instance instMulDistribMulActionQuotient :
   smul_mul _ _ _ := map_mul _ _ _
   smul_one _ := map_one _
 
-/-- Applying the automorphism `conjAut N γ` is the action of `γ : G ⧸ N` on `N^{ab}`. -/
+/-- Applying the automorphism {lean}`conjAut N γ` is the action of $`\gamma : G / N` on $`N^{ab}`.
+-/
 @[simp]
 theorem conjAut_apply (γ : G ⧸ N) (x : TopologicalAbelianization N) : conjAut N γ x = γ • x :=
   rfl
 
-/-- The class of `g : G` in `G ⧸ N` acts on `N^{ab}` as conjugation by `g`. -/
+/-- The class of $`g : G` in $`G / N` acts on $`N^{ab}` as conjugation by {lean}`g`. -/
 -- Not `@[simp]`: the class-level equations `mk_smul_mk` and `mk_inv_smul_mk` are the simp normal
 -- form of the action; with this lemma in the simp set they would fail simpNF.
 theorem mk_smul (g : G) (x : TopologicalAbelianization N) :
@@ -366,18 +384,19 @@ theorem mk_smul (g : G) (x : TopologicalAbelianization N) :
   -- `MulDistribMulAction.toMulAut` applies an element as the automorphism `x ↦ g • x`.
   rfl
 
-/-- **The defining equation of the action of `G ⧸ N` on `N^{ab}`**: the class of `g` sends the
-class of `n` to the class of `g * n * g⁻¹`. -/
+/-- *The defining equation of the action of $`G / N` on $`N^{ab}`*: the class of {lean}`g` sends the
+class of {lean}`n` to the class of $`g \cdot n \cdot g^{-1}`. -/
 @[simp]
 theorem mk_smul_mk (g : G) (n : N) :
     (g : G ⧸ N) • (n : TopologicalAbelianization N) =
       (MulAut.conjNormal g n : TopologicalAbelianization N) := by
   rw [mk_smul, toConjAct_smul_mk]
 
-/-- **Labute's form of the action** (§4 Definition, p. 121): the inverse of the class of `y`
-sends the class of `x` to the class of `y⁻¹ * x * y`. Labute's `[y] · [x] = y⁻¹ x y` is thus
-`(y : G ⧸ N)⁻¹ • [x]` in the convention of `mk_smul_mk`; the two agree up to the inversion of
-the acting group, and Labute's formula is itself a left action when `G ⧸ N` is abelian. -/
+/-- *Labute's form of the action* (§4 Definition, p. 121): the inverse of the class of $`y` sends
+the class of $`x` to the class of $`y^{-1} \cdot x \cdot y`. Labute's $`[y] \cdot [x] = y^{-1} x y`
+is thus $`(y : G / N)^{-1} \cdot [x]` in the convention of {name}`mk_smul_mk`; the two agree up to
+the inversion of the acting group, and Labute's formula is itself a left action when $`G / N` is
+abelian. -/
 @[simp]
 theorem mk_inv_smul_mk (g : G) (n : N) :
     (g : G ⧸ N)⁻¹ • (n : TopologicalAbelianization N) =
@@ -385,7 +404,7 @@ theorem mk_inv_smul_mk (g : G) (n : N) :
   rw [← QuotientGroup.mk_inv, mk_smul_mk]
   exact congrArg _ (Subtype.ext (by simp))
 
-/-- The conjugation action of `G ⧸ N` on `N^{ab}` is jointly continuous. -/
+/-- The conjugation action of $`G / N` on $`N^{ab}` is jointly continuous. -/
 instance : ContinuousSMul (G ⧸ N) (TopologicalAbelianization N) where
   continuous_smul := by
     rw [← (QuotientGroup.isOpenQuotientMap_mk.prodMap
@@ -403,8 +422,8 @@ instance : ContinuousSMul (G ⧸ N) (TopologicalAbelianization N) where
 variable {R : Subgroup G} [R.Normal] {N}
 
 omit [N.Normal] in
-/-- **An element of `⁅N, N⁆` has trivial class in `N^{ab}`**: `⁅N, N⁆` is the image of the
-commutator subgroup of `N`, which the topological abelianization kills. -/
+/-- *An element of {lean}`⁅N, N⁆` has trivial class in $`N^{ab}`*: {lean}`⁅N, N⁆` is the image of
+the commutator subgroup of {lean}`N`, which the topological abelianization kills. -/
 @[simp]
 theorem mk_eq_one_of_mem_commutator {r : G} (hrN : r ∈ N) (hr : r ∈ ⁅N, N⁆) :
     ((⟨r, hrN⟩ : N) : TopologicalAbelianization N) = 1 := by
@@ -413,14 +432,15 @@ theorem mk_eq_one_of_mem_commutator {r : G} (hrN : r ∈ N) (hr : r ∈ ⁅N, N�
   exact (QuotientGroup.eq_one_iff _).mpr (Subgroup.le_topologicalClosure _ hs)
 
 omit [N.Normal] in
-/-- An element of `⁅N, N⁆` has zero class in `N^{ab}`, written additively. Not a simp lemma:
-simp derives it from `TopologicalAbelianization.mk_eq_one_of_mem_commutator` and `ofMul_one`. -/
+/-- An element of {lean}`⁅N, N⁆` has zero class in $`N^{ab}`, written additively. Not a simp lemma:
+simp derives it from {name}`TopologicalAbelianization.mk_eq_one_of_mem_commutator` and
+{name}`ofMul_one`. -/
 theorem ofMul_mk_eq_zero_of_mem_commutator {r : G} (hrN : r ∈ N) (hr : r ∈ ⁅N, N⁆) :
     Additive.ofMul ((⟨r, hrN⟩ : N) : TopologicalAbelianization N) = 0 :=
   ofMul_eq_zero.mpr (mk_eq_one_of_mem_commutator hrN hr)
 
-/-- For normal subgroups `R ≤ N`, the map `R^{ab} →* N^{ab}` induced by the inclusion is
-equivariant for conjugation by `G`. -/
+/-- For normal subgroups $`R \le N`, the map from $`R^{ab}` to $`N^{ab}` induced by the inclusion is
+equivariant for conjugation by {lean}`G`. -/
 theorem map_inclusion_smul (h : R ≤ N) (g : ConjAct G) (x : TopologicalAbelianization R) :
     map (Subgroup.inclusion h) (Subgroup.continuous_inclusion h) (g • x) =
       g • map (Subgroup.inclusion h) (Subgroup.continuous_inclusion h) x := by
@@ -428,8 +448,8 @@ theorem map_inclusion_smul (h : R ≤ N) (g : ConjAct G) (x : TopologicalAbelian
   rw [MulAction.Quotient.smul_mk, map_mk, map_mk, MulAction.Quotient.smul_mk,
     Subgroup.inclusion_conj_smul]
 
-/-- For normal subgroups `R ≤ N`, the map `R^{ab} →* N^{ab}` induced by the inclusion
-intertwines the actions of `G ⧸ R` and `G ⧸ N` along the canonical map `G ⧸ R →* G ⧸ N`. -/
+/-- For normal subgroups $`R \le N`, the map from $`R^{ab}` to $`N^{ab}` induced by the inclusion
+intertwines the actions of $`G / R` and $`G / N` along the canonical map {lean}`G ⧸ R →* G ⧸ N`. -/
 theorem map_inclusion_quotient_smul (h : R ≤ N) (γ : G ⧸ R) (x : TopologicalAbelianization R) :
     map (Subgroup.inclusion h) (Subgroup.continuous_inclusion h) (γ • x) =
       QuotientGroup.map R N (MonoidHom.id G) (h.trans (Subgroup.comap_id N).ge) γ •
@@ -437,8 +457,8 @@ theorem map_inclusion_quotient_smul (h : R ≤ N) (γ : G ⧸ R) (x : Topologica
   induction γ using QuotientGroup.induction_on with | H g => ?_
   rw [QuotientGroup.map_mk, MonoidHom.id_apply, mk_smul, mk_smul, map_inclusion_smul]
 
-/-- For normal subgroups `R ≤ N`, the map `R^{ab} →* N^{ab}` induced by the inclusion
-intertwines the actions of `G ⧸ R` and `G ⧸ N`, on the class of `g : G`. -/
+/-- For normal subgroups $`R \le N`, the map from $`R^{ab}` to $`N^{ab}` induced by the inclusion
+intertwines the actions of $`G / R` and $`G / N`, on the class of $`g : G`. -/
 theorem map_inclusion_mk_smul (h : R ≤ N) (g : G) (x : TopologicalAbelianization R) :
     map (Subgroup.inclusion h) (Subgroup.continuous_inclusion h) ((g : G ⧸ R) • x) =
       (g : G ⧸ N) • map (Subgroup.inclusion h) (Subgroup.continuous_inclusion h) x := by
@@ -453,10 +473,10 @@ open scoped Pointwise
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {N : Subgroup G}
   [N.Normal]
 
-/-- **Generators of a closed normal closure generate its abelianization as a module.** If `N` is
-the closed normal closure of `S`, then the `(G ⧸ N)`-orbit of the classes of the elements of `S`
-topologically generates `N^{ab}`: the conjugates of `S` generate a dense subgroup of `N`, and
-conjugation by `g` on a class is the action of the class of `g` in `G ⧸ N`. -/
+/-- *Generators of a closed normal closure generate its abelianization as a module.* If {lean}`N` is
+the closed normal closure of {lean}`S`, then the $`(G / N)`-orbit of the classes of the elements of
+{lean}`S` topologically generates $`N^{ab}`: the conjugates of {lean}`S` generate a dense subgroup
+of {lean}`N`, and conjugation by $`g` on a class is the action of the class of $`g` in $`G / N`. -/
 theorem topologicalClosure_closure_univ_smul_image_mk_eq_top {S : Set G}
     (hS : (Subgroup.normalClosure S).topologicalClosure = N) :
     Subgroup.topologicalClosure (Subgroup.closure ((Set.univ : Set (G ⧸ N)) •

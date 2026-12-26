@@ -8,20 +8,24 @@ module
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The upper triangular subgroup of `GL ι R` is closed
+# The upper triangular subgroup of $`\operatorname{GL} \iota R` is closed
 
-For a commutative topological ring `R` whose points are closed, the upper triangular subgroup
-`TauCeti.upperTriangularGroup ι R` is a closed subset of `GL ι R`, which carries the topology of
-`Units`: it is the preimage, under the continuous coercion to matrices, of the vanishing locus of
-the entries below the diagonal. So the quotient `GL ι R ⧸ upperTriangularGroup ι R` is Hausdorff
-whenever `GL ι R` is a topological group.
+For a commutative topological ring $`R` whose points are closed, the upper triangular subgroup
+$`\operatorname{upperTriangularGroup}(\iota, R)` is a closed subset of $`\operatorname{GL} \iota R`,
+which carries the topology of {name}`Units`: it is the preimage, under the continuous coercion to
+matrices, of the vanishing locus of the entries below the diagonal. So the quotient
+$`\operatorname{GL}(\iota, R) / \operatorname{upperTriangularGroup}(\iota, R)` is Hausdorff whenever
+$`\operatorname{GL} \iota R` is a topological group.
 
 ## Main results
 
-* `TauCeti.isClosed_upperTriangularGroup`: the instance that the upper triangular subgroup is
-  closed.
+* {forward}`TauCeti.isClosed_upperTriangularGroup`: the instance that the upper triangular subgroup
+  is closed.
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace TauCeti
 
 variable (ι R : Type*) [Fintype ι] [LinearOrder ι] [CommRing R] [TopologicalSpace R] [T1Space R]
 
-/-- **The upper triangular subgroup of `GL ι R` is closed**: it is cut out by the vanishing of the
-entries below the diagonal. -/
+/-- *The upper triangular subgroup of {lean}`GL ι R` is closed*: it is cut out by the vanishing of
+the entries below the diagonal. -/
 instance isClosed_upperTriangularGroup :
     IsClosed (upperTriangularGroup ι R : Set (GL ι R)) := by
   have h : (upperTriangularGroup ι R : Set (GL ι R)) =

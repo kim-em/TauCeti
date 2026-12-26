@@ -19,63 +19,72 @@ import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Extension
 import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
 import TauCeti.Topology.Algebra.GroupAction.TypeTags
 import TauCeti.Topology.Algebra.GroupExtension.FactorSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First cohomology of the profinite integers with profinite and rational coefficients
 
-Let `M` be a topological abelian group with a continuous action of the profinite integers `zHat`.
-Evaluation of continuous `1`-cocycles at the topological generator `zHat.gen` is the homomorphism
-`TauCeti.zHat.evalGen M : H¹(zHat, M) →+ M ⧸ (zHat.gen - 1) M`. It is injective whenever `M` is
-`T₁` (`TauCeti.zHat.evalGen_injective`), and it is surjective for discrete torsion `M`
-(`TauCeti.zHat.evalGen_surjective`). This file proves surjectivity, and hence
+Let $`M` be a topological abelian group with a continuous action of the profinite integers
+{forward_lean (ns := TauCeti.zHat)}`zHat`. Evaluation of continuous $`1`-cocycles at the topological
+generator {name (full := TauCeti.zHat.gen)}`zHat.gen` is the additive homomorphism
+{name}`TauCeti.zHat.evalGen` from $`H^1(\operatorname{zHat}, M)` to
+$`M / (\operatorname{gen} - 1) M`. It is injective whenever $`M` is $`T_1`
+({name}`TauCeti.zHat.evalGen_injective`), and it is surjective for discrete torsion $`M`
+({name}`TauCeti.zHat.evalGen_surjective`). This file proves surjectivity, and hence
 
-`H¹(zHat, M) ≃+ M ⧸ (zHat.gen - 1) M`
+$`H^1(\operatorname{zHat}, M) \simeq_{+} M / (\operatorname{gen} - 1) M`
 
-through `TauCeti.zHat.h1AddEquivCoinvariantsOfSurjective`, for three further classes of
+through {name}`TauCeti.zHat.h1AddEquivCoinvariantsOfSurjective`, for three further classes of
 coefficients:
 
-* **profinite coefficients**: `M` compact and totally disconnected;
-* **integral coefficients**: `M` a finitely generated Hausdorff topological module over a compact
-  totally disconnected ring, for instance a finitely generated `ℤ_p`-module with a continuous
-  action, which is a compact module by `TauCeti.IsCompactModule.of_finite`;
-* **rational coefficients**: `M` a finite-dimensional Hausdorff topological vector space over a
+* *profinite coefficients*: $`M` compact and totally disconnected;
+* *integral coefficients*: $`M` a finitely generated Hausdorff topological module over a compact
+  totally disconnected ring, for instance a finitely generated $`\mathbb{Z}_p`-module with a
+  continuous action, which is a compact module by {name}`TauCeti.IsCompactModule.of_finite`;
+* *rational coefficients*: $`M` a finite-dimensional Hausdorff topological vector space over a
   locally compact field with an ultrametric norm, for instance a finite-dimensional
-  `ℚ_p`-representation of `zHat`.
+  $`\mathbb{Q}_p`-representation of {forward_lean (ns := TauCeti.zHat)}`zHat`.
 
-The action is a continuous (`ContinuousSMul`) action by additive maps; it need not be linear over
-the coefficient ring or field.
+The action is a continuous ({name}`ContinuousSMul`) action by additive maps; it need not be linear
+over the coefficient ring or field.
 
-For profinite `M`, a continuous `1`-cocycle `f` is the same as a continuous homomorphic section
-`g ↦ (f g, g)` of the semidirect product `M ⋊ zHat`, which is a profinite group. Such a section
-may be prescribed at `zHat.gen` (`GroupExtension.exists_splitting_continuous_zHat_apply_gen_eq`),
-so every `m ∈ M` is the value at `zHat.gen` of a continuous cocycle
-(`TauCeti.FactorSet.mem_Z1_of_splitting`). This is the argument of
-`TauCeti.freeProP.exists_mem_Z1_forall_apply_of_eq` for free pro-`p` groups.
+For profinite $`M`, a continuous $`1`-cocycle $`f` is the same as a continuous homomorphic section
+$`g \mapsto (f g, g)` of the semidirect product $`M \rtimes \operatorname{zHat}`, which is a
+profinite group. Such a section may be prescribed at {name (full := TauCeti.zHat.gen)}`zHat.gen`
+({name}`GroupExtension.exists_splitting_continuous_zHat_apply_gen_eq`), so every $`m \in M` is the
+value at {name (full := TauCeti.zHat.gen)}`zHat.gen` of a continuous cocycle
+({name}`TauCeti.FactorSet.mem_Z1_of_splitting`). This is the argument of
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Cocycle")}`TauCeti.freeProP.exists_mem_Z1_forall_apply_of_eq`
+for free pro-$`p` groups.
 
-For rational coefficients the orbit of `c ∈ V` under `zHat` is compact, hence bounded in
-coordinates. The elements all of whose translates have coordinates bounded by the same constant
-form a compact `zHat`-stable subgroup of `V` containing `c`, because the norm of the field is
-ultrametric. It is totally disconnected, as `V` is, so the profinite case applies to it.
+For rational coefficients the orbit of $`c \in V` under {forward_lean (ns := TauCeti.zHat)}`zHat` is
+compact, hence bounded in coordinates. The elements all of whose translates have coordinates bounded
+by the same constant form a compact {forward_lean (ns := TauCeti.zHat)}`zHat`-stable subgroup of
+$`V` containing $`c`, because the norm of the field is ultrametric. It is totally disconnected, as
+$`V` is, so the profinite case applies to it.
 
-Some hypothesis of this kind is needed. For the trivial action on the circle `ℝ ⧸ ℤ` or on the
-real line, `H¹(zHat, M)` is the group of continuous homomorphisms `zHat → M`. Their images are
-profinite subgroups of `M`, hence finite, so evaluation at `zHat.gen` only reaches the torsion
-elements of `M ⧸ (zHat.gen - 1) M = M`.
+Some hypothesis of this kind is needed. For the trivial action on the circle
+$`\mathbb{R} / \mathbb{Z}` or on the real line, $`H^1(\operatorname{zHat}, M)` is the group of
+continuous homomorphisms {forward_lean (ns := TauCeti.zHat)}`zHat → M`. Their images are profinite
+subgroups of $`M`, hence finite, so evaluation at {name (full := TauCeti.zHat.gen)}`zHat.gen` only
+reaches the torsion elements of $`M / (\operatorname{gen} - 1) M = M`.
 
 ## Main results
 
-* `TauCeti.zHat.exists_apply_gen_eq_of_profinite`,
-  `TauCeti.zHat.evalGen_surjective_of_profinite`: profinite coefficients.
-* `TauCeti.zHat.evalGen_surjective_of_moduleFinite`: finitely generated modules over a compact
-  totally disconnected ring.
-* `TauCeti.zHat.exists_apply_gen_eq_of_finiteDimensional`,
-  `TauCeti.zHat.evalGen_surjective_of_finiteDimensional`: finite-dimensional vector spaces over a
-  locally compact ultrametric field.
+* {forward}`TauCeti.zHat.exists_apply_gen_eq_of_profinite`,
+  {forward}`TauCeti.zHat.evalGen_surjective_of_profinite`: profinite coefficients.
+* {forward}`TauCeti.zHat.evalGen_surjective_of_moduleFinite`: finitely generated modules over a
+  compact totally disconnected ring.
+* {forward}`TauCeti.zHat.exists_apply_gen_eq_of_finiteDimensional`,
+  {forward}`TauCeti.zHat.evalGen_surjective_of_finiteDimensional`: finite-dimensional vector spaces
+  over a locally compact ultrametric field.
 
 ## References
 
-* K. Rubin, *Euler Systems*, 1999 draft, Appendix B, Lemma 2.8.
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1, Proposition 1, for finite coefficients.
+* K. Rubin, _Euler Systems_, 1999 draft, Appendix B, Lemma 2.8.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1, Proposition 1, for finite coefficients.
 -/
 
 public noncomputable section
@@ -93,8 +102,8 @@ variable (M : Type v) [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGro
   [ContinuousSMul zHat.{u} M]
 
 variable {M} in
-/-- **Every element of a profinite continuous `zHat`-module is the value at `zHat.gen` of a
-continuous `1`-cocycle.** -/
+/-- *Every element of a profinite continuous {name}`zHat`-module is the value at {name}`zHat.gen` of
+a continuous $`1`-cocycle.* -/
 theorem exists_apply_gen_eq_of_profinite (m : M) : ∃ f : Z1 zHat.{u} M, f.val gen = m := by
   -- The cocycle is the `M`-component of a continuous homomorphic section of the semidirect
   -- product `M ⋊ zHat` sending `zHat.gen` to `(m, zHat.gen)`. The argument is that of
@@ -111,8 +120,8 @@ theorem exists_apply_gen_eq_of_profinite (m : M) : ∃ f : Z1 zHat.{u} M, f.val 
   exact ⟨⟨_, FactorSet.mem_Z1_of_splitting s hs⟩,
     congrArg (fun z ↦ Multiplicative.toAdd z.left) hsg⟩
 
-/-- **Evaluation at `zHat.gen` is surjective on `H¹(zHat, M)`** for every profinite continuous
-`zHat`-module `M`. -/
+/-- *Evaluation at {name}`zHat.gen` is surjective on $`H^1(\operatorname{zHat}, M)`* for every
+profinite continuous {name}`zHat`-module {lean}`M`. -/
 theorem evalGen_surjective_of_profinite : Function.Surjective (evalGen.{u} M) :=
   evalGen_surjective_of_forall_exists exists_apply_gen_eq_of_profinite.{u}
 
@@ -127,9 +136,10 @@ variable (R : Type*) [Ring R] [TopologicalSpace R] [IsTopologicalRing R] [Compac
   [DistribMulAction zHat.{u} M] [ContinuousSMul zHat.{u} M]
 
 include R in
-/-- **Evaluation at `zHat.gen` is surjective on `H¹(zHat, M)`** for every finitely generated
-Hausdorff topological module `M` over a compact totally disconnected ring, for instance a finitely
-generated `ℤ_p`-module, with a continuous action of `zHat`. -/
+/-- *Evaluation at {name}`zHat.gen` is surjective on $`H^1(\operatorname{zHat}, M)`* for every
+finitely generated Hausdorff topological module {lean}`M` over a compact totally disconnected ring,
+for instance a finitely generated $`\mathbb{Z}_p`-module, with a continuous action of {name}`zHat`.
+-/
 theorem evalGen_surjective_of_moduleFinite : Function.Surjective (evalGen.{u} M) :=
   have hM := IsCompactModule.of_finite (R := R) (M := M)
   have := hM.compactSpace
@@ -146,9 +156,9 @@ variable (K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K] [ProperSp
   [DistribMulAction zHat.{u} V] [ContinuousSMul zHat.{u} V]
 
 include K in
-/-- Every element `c` of a finite-dimensional Hausdorff vector space over a locally compact
-ultrametric field with a continuous `zHat`-action lies in a compact totally disconnected
-`zHat`-stable additive subgroup. -/
+/-- Every element {lean}`c` of a finite-dimensional Hausdorff vector space over a locally compact
+ultrametric field with a continuous {name}`zHat`-action lies in a compact totally disconnected
+{name}`zHat`-stable additive subgroup. -/
 private theorem exists_isCompact_addSubgroup (c : V) :
     ∃ N : AddSubgroup V, c ∈ N ∧ (∀ g : zHat.{u}, ∀ x ∈ N, g • x ∈ N) ∧ IsCompact (N : Set V) ∧
       TotallyDisconnectedSpace N := by
@@ -187,9 +197,9 @@ private theorem exists_isCompact_addSubgroup (c : V) :
 
 include K in
 variable {V} in
-/-- **Every element of a finite-dimensional Hausdorff vector space over a locally compact
-ultrametric field with a continuous `zHat`-action is the value at `zHat.gen` of a continuous
-`1`-cocycle.** The action need not be linear. -/
+/-- *Every element of a finite-dimensional Hausdorff vector space over a locally compact ultrametric
+field with a continuous {name}`zHat`-action is the value at {name}`zHat.gen` of a continuous
+$`1`-cocycle.* The action need not be linear. -/
 theorem exists_apply_gen_eq_of_finiteDimensional (c : V) : ∃ f : Z1 zHat.{u} V, f.val gen = c := by
   obtain ⟨N, hcN, hN, hNc, _⟩ := exists_isCompact_addSubgroup.{u} K V c
   let := N.restrictDistribMulAction hN
@@ -202,9 +212,10 @@ theorem exists_apply_gen_eq_of_finiteDimensional (c : V) : ∃ f : Z1 zHat.{u} V
     (ContCohomology.cocyclesMap1_apply _ _ _ _ _ _ _ _ f gen).trans (congrArg Subtype.val hf)⟩
 
 include K in
-/-- **Evaluation at `zHat.gen` is surjective on `H¹(zHat, V)`** for every finite-dimensional
-Hausdorff vector space `V` over a locally compact ultrametric field, for instance a
-finite-dimensional `ℚ_p`-vector space, with a continuous action of `zHat`. -/
+/-- *Evaluation at {name}`zHat.gen` is surjective on $`H^1(\operatorname{zHat}, V)`* for every
+finite-dimensional Hausdorff vector space {lean}`V` over a locally compact ultrametric field, for
+instance a finite-dimensional $`\mathbb{Q}_p`-vector space, with a continuous action of
+{name}`zHat`. -/
 theorem evalGen_surjective_of_finiteDimensional : Function.Surjective (evalGen.{u} V) :=
   evalGen_surjective_of_forall_exists (exists_apply_gen_eq_of_finiteDimensional.{u} K)
 

@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Algebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Real split coordinates for an automorphism of a linear group
 
@@ -73,7 +75,7 @@ namespace SplitCoordinates
 
 variable (C : SplitCoordinates D E ι)
 
-/-- The coordinate vector of the displacement `ρ g - 1` from the identity. -/
+/-- The coordinate vector of the displacement $`\rho g - 1` from the identity. -/
 noncomputable def coord (g : G) : ι → ℝ := C.e (C.ρ g - 1)
 
 theorem coord_apply (g : G) : C.coord g = C.e (C.ρ g - 1) := (rfl)

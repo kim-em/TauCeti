@@ -7,60 +7,67 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.ProC
 public import TauCeti.Topology.Algebra.Group.Profinite.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Free pro-`p` groups on a type
+# Free pro-$`p` groups on a type
 
-The free pro-`p` group on `X` is defined directly as the maximal pro-`p` quotient of the free
-profinite group on `X`. A map from `X` to a pro-`p` profinite group in the same universe extends
-uniquely to a continuous homomorphism. Extensionality for homomorphisms out of the free pro-`p`
+The free pro-$`p` group on $`X` is defined directly as the maximal pro-$`p` quotient of the free
+profinite group on $`X`. A map from $`X` to a pro-$`p` profinite group in the same universe extends
+uniquely to a continuous homomorphism. Extensionality for homomorphisms out of the free pro-$`p`
 group only requires a Hausdorff group target, which may live in any universe.
 
-The canonical comparison with the free pro-`C` group for the class of finite `p`-groups is used
+The canonical comparison with the free pro-$`C` group for the class of finite $`p`-groups is used
 to derive the universal property and functoriality, and to see that the generators generate the
-free pro-`p` group topologically. The file also records that a surjection of generating types
-induces a surjection of free pro-`p` groups, and that a topologically finitely generated pro-`p`
-group is a continuous image of the free pro-`p` group on any finite type with at least
-`topologicalGeneratorRankNat` elements.
+free pro-$`p` group topologically. The file also records that a surjection of generating types
+induces a surjection of free pro-$`p` groups, and that a topologically finitely generated pro-$`p`
+group is a continuous image of the free pro-$`p` group on any finite type with at least
+{forward_lean (ns := TauCeti.freeProP)}`topologicalGeneratorRankNat` elements.
 
 ## Main definitions
 
-* `TauCeti.freeProP`: the free pro-`p` group on a type.
-* `TauCeti.freeProP.of`: its canonical generators.
-* `TauCeti.freeProPGen`: the generators of `freeProP p (Fin n)` indexed by `ℕ`, with value `1` out
-  of range.
-* `TauCeti.freeProP.fromFreeGroup`: the canonical homomorphism from the discrete free group.
-* `TauCeti.freeProP.lift`: extension from the generators.
-* `TauCeti.freeProP.map`: functoriality in the generating type.
-* `TauCeti.freeProP.congr`: the topological isomorphism induced by a bijection of generating types.
-* `TauCeti.freeProP.finSuccRetract`: the retraction of the free pro-`p` group on `Fin (n + 1)` onto
-  the free pro-`p` group on `Fin n` killing the first generator, a left inverse of
-  `freeProP.map Fin.succ`.
-* `TauCeti.freeProC.equivFreeProP`: comparison with the finite-`p` specialization of `freeProC`.
+* {forward}`TauCeti.freeProP`: the free pro-$`p` group on a type.
+* {forward}`TauCeti.freeProP.of`: its canonical generators.
+* {forward}`TauCeti.freeProPGen`: the generators of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP p (Fin n)` indexed by $`\mathbb{N}`, with value
+  $`1` out of range.
+* {forward}`TauCeti.freeProP.fromFreeGroup`: the canonical homomorphism from the discrete free
+  group.
+* {forward}`TauCeti.freeProP.lift`: extension from the generators.
+* {forward}`TauCeti.freeProP.map`: functoriality in the generating type.
+* {forward}`TauCeti.freeProP.congr`: the topological isomorphism induced by a bijection of
+  generating types.
+* {forward}`TauCeti.freeProP.finSuccRetract`: the retraction of the free pro-$`p` group on
+  {forward_lean}`Fin (n + 1)` onto the free pro-$`p` group on {forward_lean}`Fin n` killing the
+  first generator, a left inverse of {forward_lean (ns := TauCeti.freeProP)}`freeProP.map Fin.succ`.
+* {forward}`TauCeti.freeProC.equivFreeProP`: comparison with the finite-$`p` specialization of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProC`.
 
 ## Main results
 
-* `TauCeti.isProP_freeProP`: a free pro-`p` group is pro-`p`.
-* `TauCeti.freeProP.topologicalClosure_closure_range_of_eq_top`: the generators generate the
-  free pro-`p` group topologically.
-* `TauCeti.freeProP.isMulCommutative_of_subsingleton`: the free pro-`p` group on at most one
-  generator is commutative.
-* `TauCeti.isTopologicallyFinitelyGenerated_freeProP`: for finite `X`, the free pro-`p` group on
-  `X` is topologically finitely generated.
-* `TauCeti.freeProP.hom_ext`: homomorphisms agreeing on the generators are equal.
-* `TauCeti.freeProP.existsUnique_lift`: the universal property.
-* `TauCeti.freeProP.lift_surjective`: a topologically generating map lifts to a surjection.
-* `TauCeti.freeProP.map_surjective`: a surjection of generating types induces a surjection.
-* `TauCeti.freeProP.existsUnique_continuousMulEquiv`: the free pro-`p` group is unique up to a
-  unique topological isomorphism matching the generators.
-* `TauCeti.IsProP.exists_surjective_freeProP`: a topologically finitely generated pro-`p` group is
-  a continuous image of the free pro-`p` group on any finite type with at least
-  `topologicalGeneratorRankNat` elements.
-* `TauCeti.freeProC.equivFreeProP_of`: the comparison preserves the generators.
+* {forward}`TauCeti.isProP_freeProP`: a free pro-$`p` group is pro-$`p`.
+* {forward}`TauCeti.freeProP.topologicalClosure_closure_range_of_eq_top`: the generators generate
+  the free pro-$`p` group topologically.
+* {forward}`TauCeti.freeProP.isMulCommutative_of_subsingleton`: the free pro-$`p` group on at most
+  one generator is commutative.
+* {forward}`TauCeti.isTopologicallyFinitelyGenerated_freeProP`: for finite $`X`, the free pro-$`p`
+  group on $`X` is topologically finitely generated.
+* {forward}`TauCeti.freeProP.hom_ext`: homomorphisms agreeing on the generators are equal.
+* {forward}`TauCeti.freeProP.existsUnique_lift`: the universal property.
+* {forward}`TauCeti.freeProP.lift_surjective`: a topologically generating map lifts to a surjection.
+* {forward}`TauCeti.freeProP.map_surjective`: a surjection of generating types induces a surjection.
+* {forward}`TauCeti.freeProP.existsUnique_continuousMulEquiv`: the free pro-$`p` group is unique up
+  to a unique topological isomorphism matching the generators.
+* {forward}`TauCeti.IsProP.exists_surjective_freeProP`: a topologically finitely generated pro-$`p`
+  group is a continuous image of the free pro-$`p` group on any finite type with at least
+  {forward_lean (ns := TauCeti.freeProP)}`topologicalGeneratorRankNat` elements.
+* {forward}`TauCeti.freeProC.equivFreeProP_of`: the comparison preserves the generators.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Chapter 3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Chapter 3.
 -/
 
 public section
@@ -69,12 +76,12 @@ namespace TauCeti
 
 universe u v
 
-/-- The **free pro-`p` group** on `X`, obtained directly as the maximal pro-`p` quotient of the
-free profinite group on `X`. -/
+/-- The *free pro-{lean}`p` group* on {lean}`X`, obtained directly as the maximal pro-{lean}`p`
+quotient of the free profinite group on {lean}`X`. -/
 noncomputable abbrev freeProP (p : ℕ) (X : Type u) : Type u :=
   maximalProPQuotient p (freeProfiniteGroup X)
 
-/-- A free pro-`p` group is pro-`p`. -/
+/-- A free pro-{lean}`p` group is pro-{lean}`p`. -/
 theorem isProP_freeProP (p : ℕ) (X : Type u) : IsProP p (freeProP p X) :=
   isProP_maximalProPQuotient
 
@@ -82,7 +89,7 @@ namespace freeProP
 
 variable {p : ℕ} {X Y Z : Type u}
 
-/-- The canonical continuous quotient map from the free profinite group to the free pro-`p`
+/-- The canonical continuous quotient map from the free profinite group to the free pro-{lean}`p`
 group. -/
 noncomputable def fromFreeProfiniteGroup : (p : ℕ) → (X : Type u) →
     freeProfiniteGroup X →ₜ* freeProP p X
@@ -96,47 +103,50 @@ theorem fromFreeProfiniteGroup_apply (p : ℕ) (X : Type u) (x : freeProfiniteGr
   rw [fromFreeProfiniteGroup]
   rfl
 
-/-- The canonical map from the generating type into the free pro-`p` group. -/
+/-- The canonical map from the generating type into the free pro-{lean}`p` group. -/
 noncomputable def of (x : X) : freeProP p X :=
   fromFreeProfiniteGroup p X (freeProfiniteGroup.of x)
 
 /-- The canonical quotient map sends a free profinite generator to the corresponding free
-pro-`p` generator. -/
+pro-{lean}`p` generator. -/
 @[simp]
 theorem fromFreeProfiniteGroup_of (x : X) :
     fromFreeProfiniteGroup p X (freeProfiniteGroup.of x) = of x :=
   (rfl)
 
-/-- The canonical map from the free profinite group to the free pro-`p` group is surjective. -/
+/-- The canonical map from the free profinite group to the free pro-{lean}`p` group is surjective.
+-/
 theorem fromFreeProfiniteGroup_surjective :
     Function.Surjective (fromFreeProfiniteGroup p X) :=
   maximalProPQuotient.mk_surjective p (freeProfiniteGroup X)
 
-/-- The canonical homomorphism from the discrete free group on `X` to the free pro-`p` group on
-`X`: the unit of the profinite completion followed by the maximal pro-`p` quotient map. -/
+/-- The canonical homomorphism from the discrete free group on {lean}`X` to the free pro-{lean}`p`
+group on {lean}`X`: the unit of the profinite completion followed by the maximal pro-{lean}`p`
+quotient map. -/
 noncomputable def fromFreeGroup (p : ℕ) (X : Type u) : FreeGroup X →* freeProP p X :=
   (fromFreeProfiniteGroup p X).toMonoidHom.comp (freeProfiniteGroup.fromFreeGroup X)
 
-/-- `fromFreeGroup` carries the free-group generator at `x` to the generator `of x`. -/
+/-- {name}`fromFreeGroup` carries the free-group generator at {lean}`x` to the generator
+{lean}`of x`. -/
 @[simp]
 theorem fromFreeGroup_of (x : X) : fromFreeGroup p X (FreeGroup.of x) = of x := by
   simp [fromFreeGroup]
 
 end freeProP
 
-/-! ## Comparison with free pro-`C` groups -/
+/-! ## Comparison with free pro-$`C` groups -/
 
 namespace freeProC
 
 variable {p : ℕ} {X Y Z : Type u}
 
-/-- For the class of finite `p`-groups, the free pro-`C` group is canonically isomorphic to the
-free pro-`p` group. -/
+/-- For the class of finite {lean}`p`-groups, the free pro-$`C` group is canonically isomorphic to
+the free pro-{lean}`p` group. -/
 noncomputable def equivFreeProP (p : ℕ) (X : Type u) :
     freeProC (finiteGroupClassP.{u} p) X ≃ₜ* freeProP p X :=
   proCCompletion.equivMaximalProPQuotient p (freeProfiniteGroup X)
 
-/-- The comparison with the free pro-`p` group commutes with the canonical quotient maps. -/
+/-- The comparison with the free pro-{lean}`p` group commutes with the canonical quotient maps. -/
 @[simp]
 theorem equivFreeProP_fromFreeProfiniteGroup (p : ℕ) (X : Type u)
     (x : freeProfiniteGroup X) :
@@ -146,7 +156,7 @@ theorem equivFreeProP_fromFreeProfiniteGroup (p : ℕ) (X : Type u)
   exact proCCompletion.equivMaximalProPQuotient_mk (p := p)
     (G := freeProfiniteGroup X) x
 
-/-- The comparison with the free pro-`p` group preserves each canonical generator. -/
+/-- The comparison with the free pro-{lean}`p` group preserves each canonical generator. -/
 @[simp]
 theorem equivFreeProP_of (p : ℕ) (x : X) :
     equivFreeProP p X (of x) = freeProP.of x := by
@@ -162,7 +172,7 @@ theorem equivFreeProP_of (p : ℕ) (x : X) :
       equivFreeProP_fromFreeProfiniteGroup p X (freeProfiniteGroup.of x)
     _ = freeProP.of x := freeProP.fromFreeProfiniteGroup_of x
 
-/-- The inverse comparison with the free pro-`p` group preserves each canonical generator. -/
+/-- The inverse comparison with the free pro-{lean}`p` group preserves each canonical generator. -/
 @[simp]
 theorem equivFreeProP_symm_of (p : ℕ) (x : X) :
     (equivFreeProP p X).symm (freeProP.of x) = of x := by
@@ -184,7 +194,7 @@ namespace freeProP
 
 variable {p : ℕ} {X Y Z : Type u}
 
-/-- The canonical generators of a free pro-`p` group generate it topologically. -/
+/-- The canonical generators of a free pro-{lean}`p` group generate it topologically. -/
 theorem topologicalClosure_closure_range_of_eq_top (p : ℕ) (X : Type u) :
     (Subgroup.closure (Set.range (of : X → freeProP p X))).topologicalClosure = ⊤ := by
   have h := topologicalClosure_closure_image_eq_top
@@ -196,8 +206,8 @@ theorem topologicalClosure_closure_range_of_eq_top (p : ℕ) (X : Type u) :
     funext fun x ↦ freeProC.equivFreeProP_of p x
   rwa [← Set.range_comp, hof] at h
 
-/-- The free pro-`p` group on at most one generator is commutative, being topologically generated
-by pairwise commuting elements. -/
+/-- The free pro-{lean}`p` group on at most one generator is commutative, being topologically
+generated by pairwise commuting elements. -/
 instance isMulCommutative_of_subsingleton [Subsingleton X] : IsMulCommutative (freeProP p X) := by
   have : IsMulCommutative (Subgroup.closure (Set.range (of : X → freeProP p X))) :=
     Subgroup.isMulCommutative_closure ((Set.subsingleton_range _).pairwise _)
@@ -207,7 +217,7 @@ instance isMulCommutative_of_subsingleton [Subsingleton X] : IsMulCommutative (f
 
 end freeProP
 
-/-- The free pro-`p` group on a finite type is topologically finitely generated. -/
+/-- The free pro-{lean}`p` group on a finite type is topologically finitely generated. -/
 theorem isTopologicallyFinitelyGenerated_freeProP (p : ℕ) (X : Type u) [Finite X] :
     IsTopologicallyFinitelyGenerated (freeProP p X) :=
   (Set.finite_range _).isTopologicallyFinitelyGenerated
@@ -221,7 +231,7 @@ section HomExt
 
 variable {Q : Type v} [Group Q] [TopologicalSpace Q] [T2Space Q]
 
-/-- Two continuous homomorphisms out of a free pro-`p` group that agree on the generators are
+/-- Two continuous homomorphisms out of a free pro-{lean}`p` group that agree on the generators are
 equal. -/
 @[ext]
 theorem hom_ext {f g : freeProP p X →ₜ* Q} (h : ∀ x : X, f (of x) = g (of x)) : f = g := by
@@ -233,8 +243,8 @@ theorem hom_ext {f g : freeProP p X →ₜ* Q} (h : ∀ x : X, f (of x) = g (of 
   intro y
   simpa [e] using DFunLike.congr_fun hcomp (e.symm y)
 
-/-- **A continuous homomorphism is unchanged by an endomorphism moving each generator inside its
-kernel.** -/
+/-- *A continuous homomorphism is unchanged by an endomorphism moving each generator inside its
+kernel.* -/
 theorem _root_.ContinuousMonoidHom.comp_eq_of_forall_inv_mul_apply_mem_ker (χ : freeProP p X →ₜ* Q)
     (φ : freeProP p X →ₜ* freeProP p X) (hφ : ∀ j, (of j)⁻¹ * φ (of j) ∈ χ.toMonoidHom.ker) :
     χ.comp φ = χ :=
@@ -250,12 +260,13 @@ section Lift
 variable {P : Type u} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
   [TotallyDisconnectedSpace P]
 
-/-- The continuous homomorphism from a free pro-`p` group extending a map on its generators. -/
+/-- The continuous homomorphism from a free pro-{lean}`p` group extending a map on its generators.
+-/
 noncomputable def lift (hP : IsProP p P) (f : X → P) : freeProP p X →ₜ* P :=
   (freeProC.lift (isProC_finiteGroupClassP_iff.mpr hP) f).comp
     (freeProC.equivFreeProP p X).symm.toContinuousMonoidHom
 
-/-- The free pro-`p` lift recovers the free profinite lift along the quotient map. -/
+/-- The free pro-{lean}`p` lift recovers the free profinite lift along the quotient map. -/
 @[simp]
 theorem lift_comp_fromFreeProfiniteGroup (hP : IsProP p P) (f : X → P) :
     (lift hP f).comp (fromFreeProfiniteGroup p X) = freeProfiniteGroup.lift f := by
@@ -263,7 +274,7 @@ theorem lift_comp_fromFreeProfiniteGroup (hP : IsProP p P) (f : X → P) :
   intro x
   simp [lift]
 
-/-- The free pro-`p` lift evaluates on the image of the free profinite group as the free
+/-- The free pro-{lean}`p` lift evaluates on the image of the free profinite group as the free
 profinite lift. -/
 @[simp]
 theorem lift_fromFreeProfiniteGroup (hP : IsProP p P) (f : X → P)
@@ -273,25 +284,26 @@ theorem lift_fromFreeProfiniteGroup (hP : IsProP p P) (f : X → P)
     fromFreeProfiniteGroup_apply, maximalProPQuotient.mk_apply] using
     DFunLike.congr_fun (lift_comp_fromFreeProfiniteGroup hP f) x
 
-/-- The lift of `f` agrees with `f` on every canonical generator. -/
+/-- The lift of {lean}`f` agrees with {lean}`f` on every canonical generator. -/
 @[simp]
 theorem lift_of (hP : IsProP p P) (f : X → P) (x : X) : lift hP f (of x) = f x := by
   simp [lift]
 
-/-- A continuous homomorphism restricting to `f` on the generators is the canonical lift of
-`f`. -/
+/-- A continuous homomorphism restricting to {lean}`f` on the generators is the canonical lift of
+{lean}`f`. -/
 theorem lift_unique (hP : IsProP p P) (f : X → P) (g : freeProP p X →ₜ* P)
     (hg : ∀ x : X, g (of x) = f x) : g = lift hP f :=
   hom_ext fun x ↦ by rw [hg, lift_of]
 
-/-- **The universal property of the free pro-`p` group.** Every map from `X` to a profinite
-pro-`p` group extends uniquely to a continuous homomorphism from `freeProP p X`. -/
+/-- *The universal property of the free pro-{lean}`p` group.* Every map from {lean}`X` to a
+profinite pro-{lean}`p` group extends uniquely to a continuous homomorphism from
+{lean}`freeProP p X`. -/
 theorem existsUnique_lift (hP : IsProP p P) (f : X → P) :
     ∃! g : freeProP p X →ₜ* P, ∀ x : X, g (of x) = f x :=
   ⟨lift hP f, lift_of hP f,
     fun g hg ↦ lift_unique (p := p) (X := X) (P := P) hP f g hg⟩
 
-/-- The free pro-`p` lift is natural in its target. -/
+/-- The free pro-{lean}`p` lift is natural in its target. -/
 @[simp]
 theorem comp_lift {Q : Type u} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q]
     [CompactSpace Q] [TotallyDisconnectedSpace Q] (hP : IsProP p P) (hQ : IsProP p Q)
@@ -313,7 +325,7 @@ namespace freeProC
 
 variable {p : ℕ} {X Y Z : Type u}
 
-/-- Lifting from either construction of a free pro-`p` group gives the same homomorphism. -/
+/-- Lifting from either construction of a free pro-{lean}`p` group gives the same homomorphism. -/
 @[simp]
 theorem freeProP_lift_comp_equivFreeProP {P : Type u} [Group P] [TopologicalSpace P]
     [IsTopologicalGroup P] [CompactSpace P] [TotallyDisconnectedSpace P] (hP : IsProP p P)
@@ -331,18 +343,19 @@ variable {p : ℕ} {X Y Z : Type u}
 
 section Map
 
-/-- The continuous homomorphism of free pro-`p` groups induced by a map of generating types. -/
+/-- The continuous homomorphism of free pro-{lean}`p` groups induced by a map of generating types.
+-/
 noncomputable def map (f : X → Y) : freeProP p X →ₜ* freeProP p Y :=
   (freeProC.equivFreeProP p Y).toContinuousMonoidHom.comp
     ((freeProC.map (C := finiteGroupClassP.{u} p) f).comp
       (freeProC.equivFreeProP p X).symm.toContinuousMonoidHom)
 
-/-- `map f` carries the generator at `x` to the generator at `f x`. -/
+/-- {lean}`map f` carries the generator at {lean}`x` to the generator at {lean}`f x`. -/
 @[simp]
 theorem map_of (f : X → Y) (x : X) : map (p := p) f (of x) = of (f x) :=
   by simp [map]
 
-/-- The free pro-`p` lift is natural in the generating type. -/
+/-- The free pro-{lean}`p` lift is natural in the generating type. -/
 @[simp]
 theorem lift_comp_map {P : Type u} [Group P] [TopologicalSpace P] [IsTopologicalGroup P]
     [CompactSpace P] [TotallyDisconnectedSpace P] (hP : IsProP p P) (f : Y → P)
@@ -360,7 +373,7 @@ theorem map_comp (f : X → Y) (g : Y → Z) :
     map (p := p) (g ∘ f) = (map g).comp (map f) :=
   (hom_ext fun x ↦ by simp).symm
 
-/-- The map induced on free pro-`p` groups commutes with the canonical maps from the free
+/-- The map induced on free pro-{lean}`p` groups commutes with the canonical maps from the free
 profinite groups. -/
 @[simp]
 theorem map_comp_fromFreeProfiniteGroup (f : X → Y) :
@@ -369,7 +382,7 @@ theorem map_comp_fromFreeProfiniteGroup (f : X → Y) :
   ext x
   simp [map]
 
-/-- The map induced on free pro-`p` groups evaluates compatibly with the map induced on free
+/-- The map induced on free pro-{lean}`p` groups evaluates compatibly with the map induced on free
 profinite groups. -/
 @[simp]
 theorem map_fromFreeProfiniteGroup (f : X → Y) (x : freeProfiniteGroup X) :
@@ -377,7 +390,7 @@ theorem map_fromFreeProfiniteGroup (f : X → Y) (x : freeProfiniteGroup X) :
       fromFreeProfiniteGroup p Y (freeProfiniteGroup.map f x) :=
   DFunLike.congr_fun (map_comp_fromFreeProfiniteGroup (p := p) f) x
 
-/-- A surjection of generating types induces a surjection of free pro-`p` groups. -/
+/-- A surjection of generating types induces a surjection of free pro-{lean}`p` groups. -/
 theorem map_surjective {f : X → Y} (hf : Function.Surjective f) :
     Function.Surjective (map (p := p) f) := by
   intro y
@@ -386,8 +399,9 @@ theorem map_surjective {f : X → Y} (hf : Function.Surjective f) :
   obtain ⟨x, rfl⟩ := (freeProC.equivFreeProP p X).symm.surjective cx
   exact ⟨x, rfl⟩
 
-/-- **The isomorphism of free pro-`p` groups induced by a bijection of the generating types.** It
-sends the generator at `x` to the generator at `σ x`; its inverse is induced by `σ⁻¹`. -/
+/-- *The isomorphism of free pro-{lean}`p` groups induced by a bijection of the generating types.*
+It sends the generator at $`x` to the generator at $`\sigma x`; its inverse is induced by
+$`\sigma^{-1}`. -/
 noncomputable def congr (σ : X ≃ Y) : freeProP p X ≃ₜ* freeProP p Y where
   toFun := map σ
   invFun := map σ.symm
@@ -404,7 +418,7 @@ noncomputable def congr (σ : X ≃ Y) : freeProP p X ≃ₜ* freeProP p Y where
   continuous_invFun := (map σ.symm).continuous
 
 /-- The isomorphism induced by a bijection of generating types is the induced homomorphism
-`TauCeti.freeProP.map`. -/
+{name}`TauCeti.freeProP.map`. -/
 theorem coe_congr (σ : X ≃ Y) : ⇑(congr (p := p) σ) = ⇑(map (p := p) σ) := (rfl)
 
 /-- The inverse of the isomorphism induced by a bijection is induced by the inverse bijection. -/
@@ -427,8 +441,8 @@ theorem congr_trans (σ : X ≃ Y) (τ : Y ≃ Z) :
     rw [ContinuousMulEquiv.trans_apply, coe_congr, coe_congr, coe_congr, Equiv.coe_trans, map_comp]
     rfl
 
-/-- The isomorphism induced by a bijection of generating types sends the generator at `x` to the
-generator at `σ x`. -/
+/-- The isomorphism induced by a bijection of generating types sends the generator at {lean}`x` to
+the generator at {lean}`σ x`. -/
 @[simp]
 theorem congr_of (σ : X ≃ Y) (x : X) : congr (p := p) σ (of x) = of (σ x) := by
   rw [coe_congr, map_of]
@@ -441,7 +455,7 @@ namespace freeProC
 
 variable {p : ℕ} {X Y Z : Type u}
 
-/-- The comparison between the two free pro-`p` constructions is natural in the generators. -/
+/-- The comparison between the two free pro-{lean}`p` constructions is natural in the generators. -/
 @[simp]
 theorem equivFreeProP_comp_map (p : ℕ) (f : X → Y) :
     (equivFreeProP p Y).toContinuousMonoidHom.comp
@@ -450,7 +464,7 @@ theorem equivFreeProP_comp_map (p : ℕ) (f : X → Y) :
         (equivFreeProP p X).toContinuousMonoidHom :=
   hom_ext fun x ↦ by simp
 
-/-- The comparison between the two free pro-`p` constructions evaluates naturally on maps of
+/-- The comparison between the two free pro-{lean}`p` constructions evaluates naturally on maps of
 generators. -/
 @[simp]
 theorem equivFreeProP_map (p : ℕ) (f : X → Y) (x : freeProC (finiteGroupClassP.{u} p) X) :
@@ -469,10 +483,10 @@ section Uniqueness
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- **The free pro-`p` group is unique up to a unique isomorphism.** A pro-`p` group `G` with
-a map `ι : X → G` through which every map from `X` to a pro-`p` profinite group factors
-uniquely is topologically isomorphic to `freeProP p X` by a unique isomorphism matching the
-two families of generators. -/
+/-- *The free pro-{lean}`p` group is unique up to a unique isomorphism.* A pro-{lean}`p` group
+{lean}`G` with a map $`\iota : X \to G` through which every map from {lean}`X` to a pro-{lean}`p`
+profinite group factors uniquely is topologically isomorphic to {lean}`freeProP p X` by a unique
+isomorphism matching the two families of generators. -/
 theorem existsUnique_continuousMulEquiv (hG : IsProP p G) (ι : X → G)
     (h : ∀ (P : Type u) [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
       [TotallyDisconnectedSpace P] (_hP : IsProP p P) (f : X → P),
@@ -500,15 +514,16 @@ end Uniqueness
 
 end freeProP
 
-/-! ## Topologically finitely generated pro-`p` groups as images of free pro-`p` groups -/
+/-! ## Topologically finitely generated pro-$`p` groups as images of free pro-$`p` groups -/
 
 section Rank
 
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- A topologically finitely generated pro-`p` group is a continuous image of the free pro-`p`
-group on any finite type with at least `topologicalGeneratorRankNat G` elements. -/
+/-- A topologically finitely generated pro-{lean}`p` group is a continuous image of the free
+pro-{lean}`p` group on any finite type with at least {lean}`topologicalGeneratorRankNat G` elements.
+-/
 theorem IsProP.exists_surjective_freeProP (hG : IsProP p G) (h : IsTopologicallyFinitelyGenerated G)
     (X : Type u) [Finite X] (hX : topologicalGeneratorRankNat G h ≤ Nat.card X) :
     ∃ φ : freeProP p X →ₜ* G, Function.Surjective φ := by
@@ -529,35 +544,36 @@ theorem IsProP.exists_surjective_freeProP (hG : IsProP p G) (h : IsTopologically
 
 end Rank
 
-/-! ## The generators of a free pro-`p` group on `Fin n`, indexed by `ℕ` -/
+/-! ## The generators of a free pro-$`p` group on {forward_lean}`Fin n`, indexed by $`\mathbb{N}` -/
 
 section NatIndexed
 
 variable (p : ℕ) {n : ℕ}
 
 variable (n) in
-/-- The generators of the free pro-`p` group on `Fin n`, indexed by `ℕ`, with value `1` out of
-range. A word in the generators written on such a tuple, such as a relator of a presentation on
-`Fin n`, carries no index-bound side conditions. -/
+/-- The generators of the free pro-{lean}`p` group on {lean}`Fin n`, indexed by $`\mathbb{N}`, with
+value $`1` out of range. A word in the generators written on such a tuple, such as a relator of a
+presentation on {lean}`Fin n`, carries no index-bound side conditions. -/
 noncomputable def freeProPGen (i : ℕ) : freeProP p (Fin n) :=
   if h : i < n then freeProP.of ⟨i, h⟩ else 1
 
-/-- In range, `freeProPGen p n i` is the `i`-th free generator. -/
+/-- In range, {lean}`freeProPGen p n i` is the {lean}`i`-th free generator. -/
 @[simp]
 theorem freeProPGen_of_lt {i : ℕ} (h : i < n) : freeProPGen p n i = freeProP.of ⟨i, h⟩ := by
   simp [freeProPGen, h]
 
-/-- Out of range, `freeProPGen p n i` is `1`. -/
+/-- Out of range, {lean}`freeProPGen p n i` is $`1`. -/
 @[simp]
 theorem freeProPGen_eq_one_of_le {i : ℕ} (h : n ≤ i) : freeProPGen p n i = 1 := by
   simp [freeProPGen, not_lt.mpr h]
 
-/-- On the values of `Fin n`, `freeProPGen p n` is the canonical generator. -/
+/-- On the values of {lean}`Fin n`, {lean}`freeProPGen p n` is the canonical generator. -/
 theorem freeProPGen_val (i : Fin n) : freeProPGen p n i = freeProP.of i :=
   freeProPGen_of_lt p i.isLt
 
 variable (n) in
-/-- The `ℕ`-indexed generators take finitely many values: the canonical generators and `1`. -/
+/-- The $`\mathbb{N}`-indexed generators take finitely many values: the canonical generators and
+$`1`. -/
 theorem finite_range_freeProPGen : (Set.range (freeProPGen p n)).Finite := by
   refine ((Set.finite_range (freeProP.of : Fin n → freeProP p (Fin n))).insert 1).subset ?_
   rintro _ ⟨i, rfl⟩
@@ -565,7 +581,8 @@ theorem finite_range_freeProPGen : (Set.range (freeProPGen p n)).Finite := by
   · exact Or.inr ⟨⟨i, h⟩, (freeProPGen_of_lt p h).symm⟩
   · exact Or.inl (freeProPGen_eq_one_of_le p (not_lt.mp h))
 
-/-- A set containing every `ℕ`-indexed generator generates the free pro-`p` group topologically. -/
+/-- A set containing every $`\mathbb{N}`-indexed generator generates the free pro-{lean}`p` group
+topologically. -/
 theorem topologicalClosure_closure_eq_top_of_range_freeProPGen_subset {s : Set (freeProP p (Fin n))}
     (hs : Set.range (freeProPGen p n) ⊆ s) : (Subgroup.closure s).topologicalClosure = ⊤ := by
   refine top_le_iff.1 ?_
@@ -574,8 +591,8 @@ theorem topologicalClosure_closure_eq_top_of_range_freeProPGen_subset {s : Set (
   rintro _ ⟨i, rfl⟩
   exact hs ⟨i, freeProPGen_val p i⟩
 
-/-- Two marked generators `x_j`, `x_k` together with the remaining generators `x_i`, `i ≠ j, k`,
-generate the free pro-`p` group topologically. -/
+/-- Two marked generators $`x_j`, $`x_k` together with the remaining generators $`x_i`,
+$`i \ne j, k`, generate the free pro-{lean}`p` group topologically. -/
 theorem topologicalClosure_closure_insert_insert_image_freeProPGen_eq_top (j k : ℕ) :
     (Subgroup.closure (insert (freeProPGen p n j) (insert (freeProPGen p n k)
       (freeProPGen p n '' {i | i ≠ j ∧ i ≠ k})))).topologicalClosure = ⊤ := by
@@ -587,7 +604,7 @@ theorem topologicalClosure_closure_insert_insert_image_freeProPGen_eq_top (j k :
   · exact Or.inr (Or.inl (by rw [hik]))
   exact Or.inr (Or.inr ⟨i, ⟨hij, hik⟩, rfl⟩)
 
-/-- The value of a homomorphism on the `ℕ`-indexed generators. -/
+/-- The value of a homomorphism on the $`\mathbb{N}`-indexed generators. -/
 theorem map_freeProPGen {K F : Type*} [MulOneClass K] [FunLike F (freeProP p (Fin n)) K]
     [MonoidHomClass F (freeProP p (Fin n)) K] (φ : F) (i : ℕ) :
     φ (freeProPGen p n i) = if h : i < n then φ (freeProP.of ⟨i, h⟩) else 1 := by
@@ -595,8 +612,8 @@ theorem map_freeProPGen {K F : Type*} [MulOneClass K] [FunLike F (freeProP p (Fi
   · rw [freeProPGen_of_lt p h]
   · rw [freeProPGen_eq_one_of_le p (not_lt.mp h), map_one]
 
-/-- The value of the universal map on the `ℕ`-indexed generators: the prescribed value in range,
-`1` out of range. -/
+/-- The value of the universal map on the $`\mathbb{N}`-indexed generators: the prescribed value in
+range, $`1` out of range. -/
 theorem freeProP.lift_freeProPGen {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P]
     [CompactSpace P] [TotallyDisconnectedSpace P] (hP : IsProP p P) (g : Fin n → P) (i : ℕ) :
     freeProP.lift hP g (freeProPGen p n i) = if h : i < n then g ⟨i, h⟩ else 1 := by
@@ -607,7 +624,7 @@ theorem freeProP.lift_freeProPGen {P : Type} [Group P] [TopologicalSpace P] [IsT
 
 end NatIndexed
 
-/-! ## The first generator of a free pro-`p` group on `Fin (n + 1)` and the others -/
+/-! ## The first generator of a free pro-$`p` group on {forward_lean}`Fin (n + 1)` and the others -/
 
 namespace freeProP
 
@@ -615,37 +632,40 @@ section FinSucc
 
 variable {p n : ℕ}
 
-/-- **The retraction onto the last `n` generators.** The continuous homomorphism from the free
-pro-`p` group on `Fin (n + 1)` to the free pro-`p` group on `Fin n` killing the first generator
-and sending the generator at `j.succ` to the generator at `j`. It is a left inverse of
-`freeProP.map Fin.succ` (`TauCeti.freeProP.finSuccRetract_map_succ`). -/
+/-- *The retraction onto the last {lean}`n` generators.* The continuous homomorphism from the free
+pro-{lean}`p` group on {lean}`Fin (n + 1)` to the free pro-{lean}`p` group on {lean}`Fin n` killing
+the first generator and sending the generator at {name}`Fin.succ` $`j` to the generator at $`j`. It
+is a left inverse of {lean}`freeProP.map Fin.succ`
+({forward}`TauCeti.freeProP.finSuccRetract_map_succ`). -/
 noncomputable def finSuccRetract : freeProP p (Fin (n + 1)) →ₜ* freeProP p (Fin n) :=
   lift (isProP_freeProP p (Fin n)) (Fin.cons 1 of)
 
-/-- The retraction onto the last `n` generators kills the first generator. -/
+/-- The retraction onto the last {lean}`n` generators kills the first generator. -/
 @[simp]
 theorem finSuccRetract_of_zero : finSuccRetract (p := p) (n := n) (of 0) = 1 := by
   rw [finSuccRetract, lift_of, Fin.cons_zero]
 
-/-- The retraction onto the last `n` generators sends the generator at `j.succ` to the generator
-at `j`. -/
+/-- The retraction onto the last {lean}`n` generators sends the generator at {lean}`j.succ` to the
+generator at {lean}`j`. -/
 @[simp]
 theorem finSuccRetract_of_succ (j : Fin n) : finSuccRetract (p := p) (of j.succ) = of j := by
   rw [finSuccRetract, lift_of, Fin.cons_succ]
 
-/-- The retraction onto the last `n` generators is a left inverse of `freeProP.map Fin.succ`. -/
+/-- The retraction onto the last {lean}`n` generators is a left inverse of
+{lean}`freeProP.map Fin.succ`. -/
 theorem finSuccRetract_comp_map_succ :
     (finSuccRetract (p := p) (n := n)).comp (map Fin.succ) =
       ContinuousMonoidHom.id (freeProP p (Fin n)) :=
   hom_ext fun j ↦ by simp
 
-/-- The retraction onto the last `n` generators is a left inverse of `freeProP.map Fin.succ`. -/
+/-- The retraction onto the last {lean}`n` generators is a left inverse of
+{lean}`freeProP.map Fin.succ`. -/
 @[simp]
 theorem finSuccRetract_map_succ (y : freeProP p (Fin n)) :
     finSuccRetract (map (Fin.succ : Fin n → Fin (n + 1)) y) = y :=
   DFunLike.congr_fun finSuccRetract_comp_map_succ y
 
-/-- The map induced by `Fin.succ` shifts the `ℕ`-indexed generators by one. -/
+/-- The map induced by {name}`Fin.succ` shifts the $`\mathbb{N}`-indexed generators by one. -/
 @[simp]
 theorem map_succ_freeProPGen (i : ℕ) :
     map (p := p) (Fin.succ : Fin n → Fin (n + 1)) (freeProPGen p n i) =
@@ -656,9 +676,9 @@ theorem map_succ_freeProPGen (i : ℕ) :
     rfl
   · rw [freeProPGen_eq_one_of_le p (by omega)]
 
-/-- An element of the closed subgroup generated by the last `n` generators `x_{j+1}` is recovered
-from its retraction onto them: `map Fin.succ ∘ finSuccRetract` is the identity on each `x_{j+1}`,
-hence on the closed subgroup they generate. -/
+/-- An element of the closed subgroup generated by the last {lean}`n` generators $`x_{j+1}` is
+recovered from its retraction onto them: {lean}`map Fin.succ ∘ finSuccRetract` is the identity on
+each $`x_{j+1}`, hence on the closed subgroup they generate. -/
 theorem map_succ_finSuccRetract_of_mem_topologicalClosure_closure {y : freeProP p (Fin (n + 1))}
     (hy : y ∈ (Subgroup.closure (Set.range fun j : Fin n ↦ of j.succ)).topologicalClosure) :
     map (Fin.succ : Fin n → Fin (n + 1)) (finSuccRetract y) = y := by

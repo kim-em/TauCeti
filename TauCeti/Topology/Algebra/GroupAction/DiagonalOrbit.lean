@@ -12,12 +12,14 @@ import TauCeti.Algebra.GroupAction.DiagonalOrbits
 import TauCeti.Topology.Algebra.GroupAction.LocallyClosedOrbit
 import TauCeti.Topology.DiscreteSubset
 
+set_option doc.verso true
+
 /-!
 # Closed diagonal orbits and their stabilizer quotients
 
-Suppose a topological group acts transitively on `X` and also acts on `Y`.
-The fiber of the orbit of `(x, y)` over `x` is the orbit of `y` under the
-stabilizer of `x`. Pulling the diagonal orbit back to `G × Y` lets us test
+Suppose a topological group acts transitively on $`X` and also acts on $`Y`.
+The fiber of the orbit of $`(x, y)` over $`x` is the orbit of $`y` under the
+stabilizer of $`x`. Pulling the diagonal orbit back to $`G \times Y` lets us test
 closedness on this one fiber.
 
 For a homogeneous space and an exterior power representation, this gives
@@ -26,7 +28,7 @@ The proof uses the open mapping theorem for the closed diagonal orbit.
 
 ## References
 
-N. A. Shah, *Unipotent flows on homogeneous spaces* (1994), Theorem 2.23,
+N. A. Shah, _Unipotent flows on homogeneous spaces_ (1994), Theorem 2.23,
 pp. 25–26. Shah proves properness by lifting compact sets.
 -/
 
@@ -41,8 +43,8 @@ variable {G X Y : Type*} [Group G] [MulAction G X] [MulAction G Y]
 variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace X]
   [TopologicalSpace Y] [ContinuousSMul G Y]
 
-/-- If the orbit map at `x` is an open quotient map, closedness of the
-diagonal orbit is equivalent to closedness of its fiber at `x`. -/
+/-- If the orbit map at {lean}`x` is an open quotient map, closedness of the
+diagonal orbit is equivalent to closedness of its fiber at {lean}`x`. -/
 theorem isClosed_orbit_prod_iff (x : X) (y : Y)
     (hq : IsOpenQuotientMap fun g : G ↦ g • x) :
     IsClosed (orbit G (x, y)) ↔ IsClosed (orbit (stabilizer G x) y) := by
@@ -112,8 +114,8 @@ theorem isDiscrete_and_isProperMap_of_finite_inter_orbit_stabilizer (x : X) (y :
   obtain ⟨K, hc, hK⟩ := exists_compact_mem_nhds z
   exact ⟨K, hK, hf K hc⟩
 
-/-- For a closed subgroup `Γ`, local finiteness of `Γ • y` gives
-properness of the map induced by `g ↦ (gΓ, g • y)`. -/
+/-- For a closed subgroup {lean}`Γ`, local finiteness of $`\Gamma \cdot y` gives
+properness of the map induced by $`g \mapsto (g\Gamma, g \cdot y)`. -/
 theorem isClosed_and_isDiscrete_and_isProperMap_ofQuotientStabilizer_mk_one_prod
     [LocallyCompactSpace G]
     (Γ : Subgroup G) [IsClosed (Γ : Set G)] (y : Y)

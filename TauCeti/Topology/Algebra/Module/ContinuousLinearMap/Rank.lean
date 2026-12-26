@@ -8,22 +8,25 @@ module
 public import Mathlib.Algebra.Module.LinearMap.FiniteRange
 public import Mathlib.LinearAlgebra.Dimension.LinearMap
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank bounds for continuous linear maps
 
-The rank of a continuous linear map `R` is the rank of its underlying linear map, the dimension of
+The rank of a continuous linear map $`R` is the rank of its underlying linear map, the dimension of
 its range. This file records facts used to work with maps of bounded rank, for instance in the
 infimum defining approximation numbers.
 
-* `ContinuousLinearMap.instNonemptyRankLE`: over a nontrivial semiring, for every cardinal `c`,
-  some continuous linear map has rank at most `c`, namely the zero map.
-* `ContinuousLinearMap.rank_comp_le_of_rank_le`: postcomposition preserves a rank bound by a
-  natural number. The bound is a natural number so that the three spaces may lie in different
+* {forward}`ContinuousLinearMap.instNonemptyRankLE`: over a nontrivial semiring, for every cardinal
+  $`c`, some continuous linear map has rank at most $`c`, namely the zero map.
+* {forward}`ContinuousLinearMap.rank_comp_le_of_rank_le`: postcomposition preserves a rank bound by
+  a natural number. The bound is a natural number so that the three spaces may lie in different
   universes.
-* `ContinuousLinearMap.rank_eq_zero_iff`: over a domain, among maps with torsion-free range, only
-  the zero map has rank `0`.
-* `ContinuousLinearMap.rank_add_le_of_le`: rank bounds add along a sum of maps.
+* {forward}`ContinuousLinearMap.rank_eq_zero_iff`: over a domain, among maps with torsion-free
+  range, only the zero map has rank $`0`.
+* {forward}`ContinuousLinearMap.rank_add_le_of_le`: rank bounds add along a sum of maps.
 -/
 
 public section
@@ -37,14 +40,14 @@ variable {K E F G : Type*} [Semiring K]
   [TopologicalSpace F] [AddCommMonoid F] [Module K F]
   [TopologicalSpace G] [AddCommMonoid G] [Module K G]
 
-/-- Over a nontrivial semiring, the continuous linear maps of rank at most `c` form a nonempty
-type: the zero map has rank `0`. -/
+/-- Over a nontrivial semiring, the continuous linear maps of rank at most {lean}`c` form a nonempty
+type: the zero map has rank $`0`. -/
 instance instNonemptyRankLE [Nontrivial K] (c : Cardinal) :
     Nonempty {R : E →L[K] F // R.rank ≤ c} :=
   ⟨⟨0, by simp⟩⟩
 
-/-- **Postcomposition preserves a finite rank bound.** If `R` has rank at most `n`, so does
-`A ∘ R`, whatever the universes of the three spaces. -/
+/-- *Postcomposition preserves a finite rank bound.* If {lean}`R` has rank at most {lean}`n`, so
+does $`A \circ R`, whatever the universes of the three spaces. -/
 theorem rank_comp_le_of_rank_le (A : F →L[K] G) {R : E →L[K] F} {n : ℕ} (hR : R.rank ≤ n) :
     (A.comp R).rank ≤ n := by
   rw [toLinearMap_comp]
@@ -59,8 +62,8 @@ variable {K E F : Type*} [Ring K]
   [TopologicalSpace E] [AddCommMonoid E] [Module K E]
   [TopologicalSpace F] [AddCommMonoid F] [Module K F]
 
-/-- Over a domain, a continuous linear map with torsion-free range has rank `0` exactly when it is
-the zero map. The range is torsion-free in particular when the target `F` is. -/
+/-- Over a domain, a continuous linear map with torsion-free range has rank $`0` exactly when it is
+the zero map. The range is torsion-free in particular when the target {lean}`F` is. -/
 @[simp]
 theorem rank_eq_zero_iff [IsDomain K] {R : E →L[K] F}
     [Module.IsTorsionFree K (R : E →ₗ[K] F).range] : R.rank = 0 ↔ R = 0 := by
@@ -75,8 +78,8 @@ variable {K E : Type*} {F : Type v} [Ring K] [HasRankNullity.{v} K]
   [TopologicalSpace E] [AddCommMonoid E] [Module K E]
   [TopologicalSpace F] [AddCommMonoid F] [Module K F] [ContinuousAdd F]
 
-/-- **Subadditivity of rank bounds.** If `R₁` has rank at most `a` and `R₂` rank at most `b`, then
-`R₁ + R₂` has rank at most `a + b`. -/
+/-- *Subadditivity of rank bounds.* If {lean}`R₁` has rank at most {lean}`a` and {lean}`R₂` rank at
+most {lean}`b`, then $`R_1 + R_2` has rank at most $`a + b`. -/
 theorem rank_add_le_of_le {R₁ R₂ : E →L[K] F} {a b : Cardinal} (h₁ : R₁.rank ≤ a)
     (h₂ : R₂.rank ≤ b) : (R₁ + R₂).rank ≤ a + b := by
   let := Module.addCommMonoidToAddCommGroup K (M := E)
@@ -92,7 +95,7 @@ variable (R E F : Type*) [CommRing R]
   [TopologicalSpace E] [AddCommGroup E] [Module R E]
   [TopologicalSpace F] [AddCommGroup F] [Module R F] [ContinuousAdd F] [ContinuousConstSMul R F]
 
-/-- The pullback of Mathlib's `LinearMap.finiteRange` to continuous linear maps.
+/-- The pullback of Mathlib's {name}`LinearMap.finiteRange` to continuous linear maps.
 Its elements have Noetherian range. Over a Noetherian ring these are exactly the continuous
 linear maps with finitely generated range. -/
 def finiteRange : Submodule R (E →L[R] F) :=

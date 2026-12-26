@@ -15,6 +15,9 @@ public import TauCeti.Topology.Algebra.Module.ModuleTopology
 public import TauCeti.Algebra.Module.Equiv.AutCongr
 
 import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of linear automorphisms
@@ -22,30 +25,30 @@ import TauCeti.Algebra.Module.Equiv.Basic
 The endomorphism algebra of a module over a topological commutative semiring has its canonical
 module topology; it is finite and well behaved for finite free modules over a topological
 commutative ring, such as finite-dimensional vector spaces or free modules over the adeles.
-Mathlib's `IsModuleTopology.isTopologicalRing` supplies continuous composition. The unit
-topology on that algebra records both an automorphism and its inverse. Transporting it
-along Mathlib's `LinearMap.GeneralLinearGroup.generalLinearEquiv` equips linear automorphisms with
-a topological group structure. In particular, continuity into this group is equivalent to
-continuity of both the forward and inverse endomorphisms.
-Conjugation by a linear equivalence `V ≃ₗ[K] W` acts on both the forward and the inverse
-endomorphism by the linear map `LinearEquiv.conj`, so it is continuous between these groups
-(`LinearEquiv.continuous_autCongr`).
+Mathlib's {name}`IsModuleTopology.isTopologicalRing` supplies continuous composition. The unit
+topology on that algebra records both an automorphism and its inverse. Transporting it along
+Mathlib's {name}`LinearMap.GeneralLinearGroup.generalLinearEquiv` equips linear automorphisms with a
+topological group structure. In particular, continuity into this group is equivalent to continuity
+of both the forward and inverse endomorphisms. Conjugation by a linear equivalence from $`V` to $`W`
+that is $`K`-linear acts on both the forward and the inverse endomorphism by the linear map
+{name}`LinearEquiv.conj`, so it is continuous between these groups
+({forward}`LinearEquiv.continuous_autCongr`).
 
-Over a commutative ring, the endomorphism algebra of a finite free module is itself finite free,
-so its module topology is Hausdorff when the ring is Hausdorff and locally compact when the ring
-is locally compact. The unit topology inherits both properties, so the linear automorphisms of a
-finite free module over a Hausdorff locally compact ring form a locally compact group. This is the
-local-compactness input for the orthogonal point group over `ℝ` and `ℚ_p`, and it applies equally
-to free modules over the adeles of a number field. Evaluation of an automorphism and of its inverse
-is jointly continuous (`TauCeti.continuous_linearEquiv_apply`,
-`TauCeti.continuous_linearEquiv_symm_apply`), and so is multiplication by a unit of the scalar ring
-(`TauCeti.continuous_linearEquiv_smulOfUnit`). Over a field
-with the indiscrete topology, on the other hand, both the endomorphism algebra and the linear
-automorphisms are indiscrete, so no proper nonempty subset of them is open or closed.
+Over a commutative ring, the endomorphism algebra of a finite free module is itself finite free, so
+its module topology is Hausdorff when the ring is Hausdorff and locally compact when the ring is
+locally compact. The unit topology inherits both properties, so the linear automorphisms of a finite
+free module over a Hausdorff locally compact ring form a locally compact group. This is the
+local-compactness input for the orthogonal point group over $`\mathbb{R}` and $`\mathbb{Q}_p`, and
+it applies equally to free modules over the adeles of a number field. Evaluation of an automorphism
+and of its inverse is jointly continuous ({forward}`TauCeti.continuous_linearEquiv_apply`,
+{forward}`TauCeti.continuous_linearEquiv_symm_apply`), and so is multiplication by a unit of the
+scalar ring ({forward}`TauCeti.continuous_linearEquiv_smulOfUnit`). Over a field with the indiscrete
+topology, on the other hand, both the endomorphism algebra and the linear automorphisms are
+indiscrete, so no proper nonempty subset of them is open or closed.
 
 Over a commutative topological ring the determinant is continuous on endomorphisms, being a
-polynomial in the matrix entries in any finite basis, and hence `LinearEquiv.det` is a continuous
-homomorphism from linear automorphisms to the units of the ring.
+polynomial in the matrix entries in any finite basis, and hence {name}`LinearEquiv.det` is a
+continuous homomorphism from linear automorphisms to the units of the ring.
 -/
 
 public section
@@ -222,7 +225,7 @@ variable {W : Type*} [AddCommMonoid W] [Module K W]
 
 /-- Conjugation by a linear equivalence is continuous for the forward-and-inverse topologies on
 linear automorphisms: on both the forward and the inverse endomorphism it is the linear map
-`LinearEquiv.conj e`, which is continuous for the module topologies. -/
+{lean}`LinearEquiv.conj e`, which is continuous for the module topologies. -/
 @[fun_prop]
 theorem _root_.LinearEquiv.continuous_autCongr (e : V ≃ₗ[K] W) :
     Continuous (LinearEquiv.autCongr e) := by
@@ -325,7 +328,7 @@ variable {K V : Type*} [CommRing K] [TopologicalSpace K] [IsTopologicalRing K]
   [AddCommGroup V] [Module K V]
 
 /-- The determinant of an endomorphism is continuous in the module topology: in a finite basis it
-is a polynomial in the matrix entries, and without a finite basis it is the constant `1`. -/
+is a polynomial in the matrix entries, and without a finite basis it is the constant $`1`. -/
 @[fun_prop]
 theorem continuous_linearMap_det : Continuous (LinearMap.det : Module.End K V → K) := by
   classical

@@ -9,57 +9,64 @@ public import Mathlib.GroupTheory.PresentedGroup
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Macbeath's presentation of a group acting on a simply connected space
 
-Let a group `G` act by homeomorphisms on a space `X`, and let `U ⊆ X` be an open set whose
-translates cover `X`. The elements `g` for which `g • U` meets `U` are the *Macbeath generators*
-of `U`. For two such generators `s` and `t`, the product `s * t` is again one whenever the
-three sets `U`, `s • U` and `(s * t) • U` have a common point, and the *Macbeath relations* are
-the words `s t (s t)⁻¹` for all such triples.
+Let a group $`G` act by homeomorphisms on a space $`X`, and let $`U \subseteq X` be an open set
+whose translates cover $`X`. The elements $`g` for which $`g \cdot U` meets $`U` are the _Macbeath
+generators_ of $`U`. For two such generators $`s` and $`t`, the product $`s \cdot t` is again one
+whenever the three sets $`U`, $`s \cdot U` and $`(s \cdot t) \cdot U` have a common point, and the
+_Macbeath relations_ are the words $`s t (s t)^{-1}` for all such triples.
 
-Macbeath's theorem says that these generators and relations present `G` as soon as `X` is
-simply connected and `U` is path-connected:
+Macbeath's theorem says that these generators and relations present $`G` as soon as $`X` is
+simply connected and $`U` is path-connected:
 
-* if `X` is connected, the Macbeath generators generate `G`: the translates of `U` by the
-  generated subgroup and by its complement are disjoint open sets covering `X`;
-* if `X` is simply connected and `U` is path-connected, every relation among the generators is
+* if $`X` is connected, the Macbeath generators generate $`G`: the translates of $`U` by the
+  generated subgroup and by its complement are disjoint open sets covering $`X`;
+* if $`X` is simply connected and $`U` is path-connected, every relation among the generators is
   a consequence of the Macbeath relations.
 
-For the second statement, let `Γ` be the presented group. Glue copies `{a} × U`, for `a : Γ`,
-by identifying `(a * s, v)` with `(a, s • v)` whenever both points of `U` are defined. The
-resulting space maps to `X` by `(a, v) ↦ a • v`. Over a translate `g • U`, it is the disjoint
-union of the copies indexed by the preimages of `g` in `Γ`, so the map is a covering map. The
-glued space is path-connected because `U` is path-connected and consecutive copies along a
-generator overlap. A covering map from a path-connected space onto a simply connected space is
-injective, and hence so is `Γ → G`.
+For the second statement, let $`\Gamma` be the presented group. Glue copies $`\{a\} \times U`, for
+$`a : \Gamma`, by identifying $`(a \cdot s, v)` with $`(a, s \cdot v)` whenever both points of $`U`
+are defined. The resulting space maps to $`X` by $`(a, v) \mapsto a \cdot v`. Over a translate
+$`g \cdot U`, it is the disjoint union of the copies indexed by the preimages of $`g` in $`\Gamma`,
+so the map is a covering map. The glued space is path-connected because $`U` is path-connected and
+consecutive copies along a generator overlap. A covering map from a path-connected space onto a
+simply connected space is injective, and hence so is $`\Gamma \to G`.
 
-The intended application is to a Fuchsian group acting on the upper half-plane, with `U` a
+The intended application is to a Fuchsian group acting on the upper half-plane, with $`U` a
 neighbourhood of a fundamental polygon: it turns the tiling by the polygon into a presentation of
 the group.
 
 ## Main definitions
 
-* `TauCeti.macbeathGenerators G U`: the elements `g : G` with `U ∩ g • U` nonempty.
-* `TauCeti.macbeathRels G U`: the Macbeath relations, words in the free group on the generators.
-* `TauCeti.macbeathHom G U`: the evaluation homomorphism from the presented group to `G`.
-* `TauCeti.macbeathEquiv`: **Macbeath's theorem**, the presentation of `G`, as an isomorphism.
+* {forward}`TauCeti.macbeathGenerators` of $`G` and $`U`: the elements $`g : G` with
+  $`U \cap g \cdot U` nonempty.
+* {forward}`TauCeti.macbeathRels` of $`G` and $`U`: the Macbeath relations, words in the free group
+  on the generators.
+* {forward}`TauCeti.macbeathHom` of $`G` and $`U`: the evaluation homomorphism from the presented
+  group to $`G`.
+* {forward}`TauCeti.macbeathEquiv`: *Macbeath's theorem*, the presentation of $`G`, as an
+  isomorphism.
 
 ## Main results
 
-* `TauCeti.macbeathHom_surjective`: the Macbeath generators of an open set whose translates
-  cover a connected space generate the group; `TauCeti.closure_macbeathGenerators_eq_top` states
-  this as an equality of subgroups.
-* `TauCeti.macbeathHom_injective`: if moreover the space is simply connected and the set is
+* {forward}`TauCeti.macbeathHom_surjective`: the Macbeath generators of an open set whose translates
+  cover a connected space generate the group; {forward}`TauCeti.closure_macbeathGenerators_eq_top`
+  states this as an equality of subgroups.
+* {forward}`TauCeti.macbeathHom_injective`: if moreover the space is simply connected and the set is
   path-connected, the Macbeath relations are a complete set of relations.
-* `TauCeti.ker_lift_eq_normalClosure_macbeathRels`: the same statement as an equality of
+* {forward}`TauCeti.ker_lift_eq_normalClosure_macbeathRels`: the same statement as an equality of
   subgroups of the free group: the kernel of evaluation is the normal closure of the Macbeath
   relations.
 
 ## References
 
-* A. M. Macbeath, *Groups of homeomorphisms of a simply connected space*, Ann. of Math. (2) 79
+* A. M. Macbeath, _Groups of homeomorphisms of a simply connected space_, Ann. of Math. (2) 79
   (1964), 473–488.
 -/
 
@@ -72,19 +79,20 @@ open scoped Pointwise
 
 variable (G : Type*) {X : Type*} [Group G] [MulAction G X]
 
-/-- The **Macbeath generators** of a set `U`: the elements `g` whose translate `g • U` meets
-`U`. -/
+/-- The *Macbeath generators* of a set {lean}`U`: the elements $`g` whose translate $`g \cdot U`
+meets {lean}`U`. -/
 def macbeathGenerators (U : Set X) : Set G :=
   {g | (U ∩ g • U).Nonempty}
 
-/-- The **Macbeath relations** of a set `U`: the words `s t u⁻¹` in its Macbeath generators for
-which `u = s * t` and the three sets `U`, `s • U` and `u • U` have a common point. -/
+/-- The *Macbeath relations* of a set {lean}`U`: the words $`s t u^{-1}` in its Macbeath generators
+for which $`u = s \cdot t` and the three sets {lean}`U`, $`s \cdot U` and $`u \cdot U` have a common
+point. -/
 def macbeathRels (U : Set X) : Set (FreeGroup (macbeathGenerators G U)) :=
   {r | ∃ s t u : macbeathGenerators G U, (u : G) = s * t ∧
     (U ∩ (s : G) • U ∩ (u : G) • U).Nonempty ∧
     r = FreeGroup.of s * FreeGroup.of t * (FreeGroup.of u)⁻¹}
 
-/-- The evaluation of the group presented by the Macbeath generators and relations of `U`,
+/-- The evaluation of the group presented by the Macbeath generators and relations of {lean}`U`,
 sending each generator to itself. -/
 def macbeathHom (U : Set X) : PresentedGroup (macbeathRels G U) →* G :=
   PresentedGroup.toGroup (f := Subtype.val) <| by
@@ -140,8 +148,8 @@ theorem inv_mem_macbeathGenerators {g : G} (hg : g ∈ macbeathGenerators G U) :
   obtain ⟨y, hyU, rfl⟩ := mem_smul_set.1 hxg
   exact ⟨y, hyU, mem_inv_smul_set_iff.2 hxU⟩
 
-/-- The defining relation of the presented group: `s * t = u` for Macbeath generators with
-`u = s * t` as soon as `U`, `s • U` and `u • U` have a common point. -/
+/-- The defining relation of the presented group: $`s \cdot t = u` for Macbeath generators with
+$`u = s \cdot t` as soon as {lean}`U`, $`s \cdot U` and $`u \cdot U` have a common point. -/
 theorem macbeath_of_mul_of {s t u : macbeathGenerators G U} (hu : (u : G) = s * t)
     (h : (U ∩ (s : G) • U ∩ (u : G) • U).Nonempty) :
     (PresentedGroup.of s * PresentedGroup.of t : PresentedGroup (macbeathRels G U)) =
@@ -150,14 +158,15 @@ theorem macbeath_of_mul_of {s t u : macbeathGenerators G U} (hu : (u : G) = s * 
     (x := FreeGroup.of s * FreeGroup.of t * (FreeGroup.of u)⁻¹) ⟨s, t, u, hu, h, rfl⟩
   rwa [map_mul, map_inv, mul_inv_eq_one] at this
 
-/-- The Macbeath generator `1` is the identity of the presented group. -/
+/-- The Macbeath generator $`1` is the identity of the presented group. -/
 theorem macbeath_of_eq_one {s : macbeathGenerators G U} (hs : (s : G) = 1) :
     (PresentedGroup.of s : PresentedGroup (macbeathRels G U)) = 1 := by
   have h := macbeath_of_mul_of (s := s) (t := s) (u := s) (by rw [hs, mul_one])
     (by simpa [hs] using s.property)
   simpa using h
 
-/-- The Macbeath generator `s⁻¹` is the inverse of the generator `s` in the presented group. -/
+/-- The Macbeath generator $`s^{-1}` is the inverse of the generator {lean}`s` in the presented
+group. -/
 @[simp]
 theorem macbeath_of_inv (s : macbeathGenerators G U) :
     (PresentedGroup.of ⟨(s : G)⁻¹, inv_mem_macbeathGenerators s.property⟩ :
@@ -168,8 +177,8 @@ theorem macbeath_of_inv (s : macbeathGenerators G U) :
   · obtain ⟨x, hx⟩ := inv_mem_macbeathGenerators s.property
     exact ⟨x, hx, by simpa using hx.1⟩
 
-/-- If a translate of `U` by an element of the image of `macbeathHom` meets the translate by
-`g`, then `g` also lies in that image. -/
+/-- If a translate of {lean}`U` by an element of the image of {name}`macbeathHom` meets the
+translate by {lean}`g`, then {lean}`g` also lies in that image. -/
 theorem mem_range_macbeathHom_of_nonempty {h g : G} (hh : h ∈ (macbeathHom G U).range)
     (hg : (h • U ∩ g • U).Nonempty) : g ∈ (macbeathHom G U).range := by
   obtain ⟨x, hxh, hxg⟩ := hg
@@ -178,10 +187,10 @@ theorem mem_range_macbeathHom_of_nonempty {h g : G} (hh : h ∈ (macbeathHom G U
       rw [mul_smul]; exact smul_mem_smul_set hxg⟩
   simpa using (macbeathHom G U).range.mul_mem hh ⟨PresentedGroup.of ⟨_, hs⟩, macbeathHom_of _ _⟩
 
-/-! ### The space glued from copies of `U` -/
+/-! ### The space glued from copies of $`U` -/
 
 variable (G U) in
-/-- The gluing relation on `Σ a, U` identifying `(a, s • v)` with `(a * s, v)`. -/
+/-- The gluing relation on {lean}`Σ a, U` identifying $`(a, s \cdot v)` with $`(a \cdot s, v)`. -/
 private def macbeathSetoid : Setoid (Σ _ : PresentedGroup (macbeathRels G U), U) where
   r y z := ∃ s : macbeathGenerators G U,
     z.1 = y.1 * PresentedGroup.of s ∧ (y.2 : X) = (s : G) • (z.2 : X)
@@ -203,7 +212,7 @@ private def macbeathSetoid : Setoid (Σ _ : PresentedGroup (macbeathRels G U), U
         refine ⟨⟨_, hmem⟩, ?_, by simp [h₂, h₄, mul_smul]⟩
         rw [h₃, h₁, mul_assoc, macbeath_of_mul_of (u := ⟨_, hmem⟩) rfl hst] }
 
-/-- The copy of `U` indexed by `a` in the glued space. -/
+/-- The copy of {lean}`U` indexed by {lean}`a` in the glued space. -/
 private def macbeathSheet (a : PresentedGroup (macbeathRels G U)) (v : U) :
     Quotient (macbeathSetoid G U) :=
   Quotient.mk _ ⟨a, v⟩
@@ -214,7 +223,7 @@ private theorem macbeathSheet_eq_iff {a b : PresentedGroup (macbeathRels G U)} {
   Quotient.eq
 
 variable (G U) in
-/-- The projection of the glued space to `X`, sending `(a, v)` to `a • v`. -/
+/-- The projection of the glued space to {lean}`X`, sending $`(a, v)` to $`a \cdot v`. -/
 private def macbeathProj : Quotient (macbeathSetoid G U) → X :=
   Quotient.lift (fun y ↦ macbeathHom G U y.1 • (y.2 : X)) <| by
     rintro y z ⟨s, h₁, h₂⟩
@@ -230,8 +239,8 @@ private theorem continuous_macbeathSheet (a : PresentedGroup (macbeathRels G U))
     Continuous (macbeathSheet a) :=
   continuous_quotient_mk'.comp continuous_sigmaMk
 
-/-- The glued space is path-connected: each copy of `U` is, and the copies indexed by `a` and
-`a * s` overlap for every Macbeath generator `s`. -/
+/-- The glued space is path-connected: each copy of {lean}`U` is, and the copies indexed by $`a` and
+$`a \cdot s` overlap for every Macbeath generator $`s`. -/
 private theorem pathConnectedSpace_macbeath (hUc : IsPathConnected U) :
     PathConnectedSpace (Quotient (macbeathSetoid G U)) := by
   obtain ⟨u₀, hu₀⟩ := hUc.nonempty
@@ -272,8 +281,8 @@ private theorem pathConnectedSpace_macbeath (hUc : IsPathConnected U) :
 
 variable [ContinuousConstSMul G X]
 
-/-- **The Macbeath generators generate the group.** If the translates of an open set `U` cover a
-connected space, then the elements `g` with `g • U` meeting `U` generate `G`. -/
+/-- *The Macbeath generators generate the group.* If the translates of an open set {lean}`U` cover a
+connected space, then the elements $`g` with $`g \cdot U` meeting {lean}`U` generate {lean}`G`. -/
 theorem macbeathHom_surjective [ConnectedSpace X] (hUo : IsOpen U)
     (hcover : ⋃ g : G, g • U = univ) : Surjective (macbeathHom G U) := by
   obtain ⟨g₀, hg₀⟩ := mem_iUnion.1 (hcover ▸ mem_univ (Classical.arbitrary X))
@@ -293,7 +302,7 @@ theorem macbeathHom_surjective [ConnectedSpace X] (hUo : IsOpen U)
   obtain ⟨h, hh, hxh⟩ := mem_iUnion₂.1 (hA ▸ mem_univ x)
   exact mem_range_macbeathHom_of_nonempty hh ⟨x, hxh, hx⟩
 
-/-- **The Macbeath generators generate the group**, as a statement about subgroups. -/
+/-- *The Macbeath generators generate the group*, as a statement about subgroups. -/
 theorem closure_macbeathGenerators_eq_top [ConnectedSpace X] (hUo : IsOpen U)
     (hcover : ⋃ g : G, g • U = univ) : Subgroup.closure (macbeathGenerators G U) = ⊤ := by
   rw [← range_macbeathHom, MonoidHom.range_eq_top]
@@ -324,8 +333,8 @@ private theorem isOpen_range_macbeathSheet (hUo : IsOpen U)
   rw [this]
   exact isOpen_iUnion fun _ ↦ hUo.preimage ((continuous_const_smul _).comp continuous_subtypeVal)
 
-/-- A subset of `g • U` is open as soon as its preimage under the sheet indexed by `c`, where `c`
-maps to `g`, is open in `U`. -/
+/-- A subset of $`g \cdot U` is open as soon as its preimage under the sheet indexed by {lean}`c`,
+where {lean}`c` maps to {lean}`g`, is open in {lean}`U`. -/
 private theorem isOpen_of_preimage_macbeathSheet (hUo : IsOpen U)
     {g : G} {c : PresentedGroup (macbeathRels G U)} (hc : macbeathHom G U c = g) {W : Set X}
     (hW : W ⊆ g • U)
@@ -346,8 +355,8 @@ private theorem isOpen_of_preimage_macbeathSheet (hUo : IsOpen U)
   exact (hUo.isOpenMap_subtypeVal _ hO).smul g
 
 omit [TopologicalSpace X] [ContinuousConstSMul G X] in
-/-- Every point over `g • U` of the glued space lies in one of the sheets indexed by the preimages
-of `g`. -/
+/-- Every point over $`g \cdot U` of the glued space lies in one of the sheets indexed by the
+preimages of {lean}`g`. -/
 private theorem mem_iUnion_range_macbeathSheet {g : G} {y : Quotient (macbeathSetoid G U)}
     (hy : y ∈ macbeathProj G U ⁻¹' (g • U)) :
     y ∈ ⋃ c : macbeathHom G U ⁻¹' {g}, range (macbeathSheet (c : PresentedGroup _)) := by
@@ -359,8 +368,8 @@ private theorem mem_iUnion_range_macbeathSheet {g : G} {y : Quotient (macbeathSe
   refine mem_iUnion.2 ⟨⟨_, hc⟩, ⟨_, hv⟩, ((macbeathSheet_eq_iff (a := b)).2
     ⟨⟨_, ht⟩, rfl, by simp [mul_smul]⟩).symm⟩
 
-/-- Over each translate `g • U`, the glued space is the disjoint union of the copies of `U`
-indexed by the preimages of `g`; hence its projection to `X` is a covering map. -/
+/-- Over each translate $`g \cdot U`, the glued space is the disjoint union of the copies of
+{lean}`U` indexed by the preimages of $`g`; hence its projection to {lean}`X` is a covering map. -/
 private theorem isCoveringMap_macbeathProj (hUo : IsOpen U)
     (hsurj : Surjective (macbeathHom G U)) (hcover : ⋃ g : G, g • U = univ) :
     IsCoveringMap (macbeathProj G U) := by
@@ -404,8 +413,8 @@ private theorem isCoveringMap_macbeathProj (hUo : IsOpen U)
   · -- the sheets exhaust the preimage of `g • U`
     exact fun y hy ↦ mem_iUnion_range_macbeathSheet hy
 
-/-- **The Macbeath relations are complete.** If the translates of a path-connected open set `U`
-cover a simply connected space, then every relation among the Macbeath generators of `U` is a
+/-- *The Macbeath relations are complete.* If the translates of a path-connected open set {lean}`U`
+cover a simply connected space, then every relation among the Macbeath generators of {lean}`U` is a
 consequence of the Macbeath relations. -/
 theorem macbeathHom_injective [SimplyConnectedSpace X] (hUo : IsOpen U)
     (hUc : IsPathConnected U) (hcover : ⋃ g : G, g • U = univ) :
@@ -420,8 +429,9 @@ theorem macbeathHom_injective [SimplyConnectedSpace X] (hUo : IsOpen U)
   rw [macbeath_of_eq_one hs, mul_one] at h₁
   exact h₁.symm
 
-/-- **Macbeath's theorem.** If the translates of a path-connected open set `U` cover a simply
-connected space `X`, then `G` is presented by the Macbeath generators and relations of `U`. -/
+/-- *Macbeath's theorem.* If the translates of a path-connected open set {lean}`U` cover a simply
+connected space {lean}`X`, then {lean}`G` is presented by the Macbeath generators and relations of
+{lean}`U`. -/
 noncomputable def macbeathEquiv [SimplyConnectedSpace X] (hUo : IsOpen U)
     (hUc : IsPathConnected U) (hcover : ⋃ g : G, g • U = univ) :
     PresentedGroup (macbeathRels G U) ≃* G :=
@@ -442,9 +452,9 @@ theorem macbeathEquiv_symm_apply_of [SimplyConnectedSpace X] (hUo : IsOpen U)
     (macbeathEquiv hUo hUc hcover).symm g = PresentedGroup.of ⟨g, hg⟩ :=
   (MulEquiv.symm_apply_eq _).2 (by simp)
 
-/-- **Macbeath's theorem**, as a description of the relations: if the translates of a
-path-connected open set `U` cover a simply connected space, then the kernel of the evaluation of
-words in the Macbeath generators of `U` is the normal closure of the Macbeath relations. -/
+/-- *Macbeath's theorem*, as a description of the relations: if the translates of a path-connected
+open set {lean}`U` cover a simply connected space, then the kernel of the evaluation of words in the
+Macbeath generators of {lean}`U` is the normal closure of the Macbeath relations. -/
 theorem ker_lift_eq_normalClosure_macbeathRels [SimplyConnectedSpace X] (hUo : IsOpen U)
     (hUc : IsPathConnected U) (hcover : ⋃ g : G, g • U = univ) :
     (FreeGroup.lift (Subtype.val : macbeathGenerators G U → G)).ker =

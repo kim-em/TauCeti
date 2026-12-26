@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import Mathlib.Algebra.Group.Units.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite sums in semirings
 
-`IsUnit.hasSum_mul_right_iff` extends Mathlib's `hasSum_mul_right_iff` to units in a semiring
-with continuous right multiplication. It works for any summation filter.
+{forward}`IsUnit.hasSum_mul_right_iff` extends Mathlib's {name}`hasSum_mul_right_iff` to units in a
+semiring with continuous right multiplication. It works for any summation filter.
 -/
 
 public section

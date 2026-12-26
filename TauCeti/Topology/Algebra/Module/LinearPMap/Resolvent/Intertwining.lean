@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Intertwining
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 
+set_option doc.verso true
+
 /-!
 # Intertwining partial operators through their resolvents
 
@@ -16,15 +18,15 @@ resolvents at every common resolvent point. Conversely, intertwining at just one
 resolvent point recovers both domain transport and the operator identity. Thus bounded
 resolvents characterize an intertwining relation between possibly unbounded operators.
 
-The statements first use arbitrary inverse witnesses `LinearPMap.IsResolventAt` and
+The statements first use arbitrary inverse witnesses {name}`LinearPMap.IsResolventAt` and
 then specialize to the chosen resolvents. They apply between different topological
 modules over a ring, without completeness, closedness, or self-adjointness assumptions.
 
 ## References
 
-K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Sections 1.1 and 2.2;
-K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
-Section IV.1. The inverse identities are those of `LinearPMap.IsResolventAt`.
+K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Sections 1.1 and 2.2;
+K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
+Section IV.1. The inverse identities are those of {name}`LinearPMap.IsResolventAt`.
 -/
 
 public section

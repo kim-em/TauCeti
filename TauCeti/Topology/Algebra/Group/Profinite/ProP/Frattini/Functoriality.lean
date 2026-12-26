@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Basic
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functoriality of the pro-`p` Frattini quotient
+# Functoriality of the pro-$`p` Frattini quotient
 
-For a prime `p`, every continuous homomorphism of groups equipped with topologies carries the
-pro-`p` Frattini subgroup into the pro-`p` Frattini subgroup. It therefore induces a continuous
-homomorphism on the Frattini quotients. Since these quotients are elementary abelian `p`-groups,
-the induced map is also canonically `ZMod p`-linear after switching to additive notation.
+For a prime $`p`, every continuous homomorphism of groups equipped with topologies carries the
+pro-$`p` Frattini subgroup into the pro-$`p` Frattini subgroup. It therefore induces a continuous
+homomorphism on the Frattini quotients. Since these quotients are elementary abelian $`p`-groups,
+the induced map is also canonically {forward_lean}`ZMod p`-linear after switching to additive
+notation.
 
 The induced maps preserve identities and composition. A continuous surjection induces a
 surjection on Frattini quotients, expressing that the Frattini quotient construction commutes
@@ -22,22 +26,23 @@ with continuous quotients.
 
 ## Main definitions
 
-* `TauCeti.frattiniQuotientMap`: the continuous map on Frattini quotients induced by a continuous
-  homomorphism of groups equipped with topologies.
-* `TauCeti.frattiniQuotientLinearMap`: the same map as a `ZMod p`-linear map.
+* {forward}`TauCeti.frattiniQuotientMap`: the continuous map on Frattini quotients induced by a
+  continuous homomorphism of groups equipped with topologies.
+* {forward}`TauCeti.frattiniQuotientLinearMap`: the same map as a {forward_lean}`ZMod p`-linear map.
 
 ## Main results
 
-* `TauCeti.frattiniQuotientMap_id`, `TauCeti.frattiniQuotientMap_comp`: the Frattini quotient is
-  functorial.
-* `TauCeti.frattiniQuotientMap_surjective`: a continuous surjection remains surjective on
+* {forward}`TauCeti.frattiniQuotientMap_id`, {forward}`TauCeti.frattiniQuotientMap_comp`: the
+  Frattini quotient is functorial.
+* {forward}`TauCeti.frattiniQuotientMap_surjective`: a continuous surjection remains surjective on
   Frattini quotients.
-* `TauCeti.frattiniQuotientLinearMap_id`, `TauCeti.frattiniQuotientLinearMap_comp`: the same
-  functoriality in the category of `ZMod p`-modules.
+* {forward}`TauCeti.frattiniQuotientLinearMap_id`,
+  {forward}`TauCeti.frattiniQuotientLinearMap_comp`: the same functoriality in the category of
+  {forward_lean}`ZMod p`-modules.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
 -/
 
 public section
@@ -51,9 +56,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G]
 variable {H : Type v} [Group H] [TopologicalSpace H]
 variable {K : Type w} [Group K] [TopologicalSpace K]
 
-/-- The continuous homomorphism on pro-`p` Frattini quotients induced by a continuous
+/-- The continuous homomorphism on pro-{lean}`p` Frattini quotients induced by a continuous
 homomorphism of groups equipped with topologies. Its value on a class is given by
-`TauCeti.frattiniQuotientMap_mk`. -/
+{forward}`TauCeti.frattiniQuotientMap_mk`. -/
 def frattiniQuotientMap (hp : p.Prime) (f : G →ₜ* H) :
     (G ⧸ proPFrattini p G) →ₜ* (H ⧸ proPFrattini p H) :=
   ContinuousMonoidHom.quotientLift
@@ -67,7 +72,7 @@ def frattiniQuotientMap (hp : p.Prime) (f : G →ₜ* H) :
         (QuotientGroup.eq_one_iff (f g)).mpr
           (f.toMonoidHom.proPFrattini_le_comap_of_prime hp f.continuous hg))
 
-/-- The map induced on Frattini quotients sends the class of `g` to the class of its image. -/
+/-- The map induced on Frattini quotients sends the class of {lean}`g` to the class of its image. -/
 @[simp]
 theorem frattiniQuotientMap_mk (hp : p.Prime) (f : G →ₜ* H) (g : G) :
     frattiniQuotientMap hp f (g : G ⧸ proPFrattini p G) =
@@ -76,7 +81,7 @@ theorem frattiniQuotientMap_mk (hp : p.Prime) (f : G →ₜ* H) (g : G) :
     ContinuousMonoidHom.coe_comp, Function.comp_apply,
     Subgroup.quotientMkContinuousMonoidHom_apply]
 
-/-- The identity homomorphism induces the identity on the pro-`p` Frattini quotient. -/
+/-- The identity homomorphism induces the identity on the pro-{lean}`p` Frattini quotient. -/
 @[simp]
 theorem frattiniQuotientMap_id (hp : p.Prime) :
     frattiniQuotientMap hp (ContinuousMonoidHom.id G) =
@@ -85,8 +90,8 @@ theorem frattiniQuotientMap_id (hp : p.Prime) :
   induction x using QuotientGroup.induction_on with
   | H g => simp
 
-/-- The map on pro-`p` Frattini quotients induced by a composite is the composite of the induced
-maps. -/
+/-- The map on pro-{lean}`p` Frattini quotients induced by a composite is the composite of the
+induced maps. -/
 @[simp]
 theorem frattiniQuotientMap_comp
     (hp : p.Prime) (g : H →ₜ* K) (f : G →ₜ* H) :
@@ -96,7 +101,7 @@ theorem frattiniQuotientMap_comp
   induction x using QuotientGroup.induction_on with
   | H x => simp
 
-/-- A continuous surjective homomorphism induces a surjection on pro-`p` Frattini
+/-- A continuous surjective homomorphism induces a surjection on pro-{lean}`p` Frattini
 quotients. -/
 theorem frattiniQuotientMap_surjective (hp : p.Prime) (f : G →ₜ* H)
     (hf : Function.Surjective f) :
@@ -110,15 +115,15 @@ section Linear
 
 variable [Fact p.Prime]
 
-/-- The `ZMod p`-linear map on additive pro-`p` Frattini quotients induced by a continuous
-homomorphism of groups equipped with topologies. -/
+/-- The {lean}`ZMod p`-linear map on additive pro-{lean}`p` Frattini quotients induced by a
+continuous homomorphism of groups equipped with topologies. -/
 def frattiniQuotientLinearMap (f : G →ₜ* H) :
     Additive (G ⧸ proPFrattini p G) →ₗ[ZMod p]
       Additive (H ⧸ proPFrattini p H) :=
   (MonoidHom.toAdditive (frattiniQuotientMap Fact.out f).toMonoidHom).toZModLinearMap p
 
-/-- The linear map induced on additive Frattini quotients sends the class of `g` to the class of
-its image. -/
+/-- The linear map induced on additive Frattini quotients sends the class of {lean}`g` to the class
+of its image. -/
 @[simp]
 theorem frattiniQuotientLinearMap_mk (f : G →ₜ* H) (g : G) :
     frattiniQuotientLinearMap (p := p) f
@@ -126,7 +131,7 @@ theorem frattiniQuotientLinearMap_mk (f : G →ₜ* H) (g : G) :
       Additive.ofMul (f g : H ⧸ proPFrattini p H) := by
   exact congrArg Additive.ofMul (frattiniQuotientMap_mk Fact.out f g)
 
-/-- The identity homomorphism induces the identity linear map on the additive pro-`p` Frattini
+/-- The identity homomorphism induces the identity linear map on the additive pro-{lean}`p` Frattini
 quotient. -/
 @[simp]
 theorem frattiniQuotientLinearMap_id :
@@ -138,8 +143,8 @@ theorem frattiniQuotientLinearMap_id :
     induction x using QuotientGroup.induction_on with
     | H g => simp
 
-/-- The linear map on additive pro-`p` Frattini quotients induced by a composite is the composite
-of the induced linear maps. -/
+/-- The linear map on additive pro-{lean}`p` Frattini quotients induced by a composite is the
+composite of the induced linear maps. -/
 @[simp]
 theorem frattiniQuotientLinearMap_comp
     (g : H →ₜ* K) (f : G →ₜ* H) :
@@ -153,7 +158,7 @@ theorem frattiniQuotientLinearMap_comp
     | H x => simp
 
 /-- A continuous surjective homomorphism induces a surjective linear map on the
-additive pro-`p` Frattini quotients. -/
+additive pro-{lean}`p` Frattini quotients. -/
 theorem frattiniQuotientLinearMap_surjective (f : G →ₜ* H) (hf : Function.Surjective f) :
     Function.Surjective (frattiniQuotientLinearMap (p := p) f) := by
   intro y

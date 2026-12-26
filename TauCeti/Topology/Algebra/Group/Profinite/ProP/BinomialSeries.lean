@@ -9,38 +9,44 @@ public import TauCeti.NumberTheory.Padics.BinomialSeries
 public import TauCeti.NumberTheory.Padics.PowerSeries.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The binomial series evaluated along a character of a pro-`p` group
+# The binomial series evaluated along a character of a pro-$`p` group
 
-Let `A` be a pro-`p` group and `χ : A →ₜ* ℤ_pˣ` a continuous character. Every value `χ a` is a
-principal unit, `χ a ≡ 1 mod p` (`TauCeti.IsProP.mem_unitsPrincipal_one`), so a power series over
-`ℤ_[p]` can be evaluated at `χ a - 1` (`PowerSeries.aeval`). This file identifies the value of the
-binomial series `(1 + X) ^ u`, `u ∈ ℤ_[p]`, at `χ a - 1` with the image under `χ` of the `p`-adic
-power `a ^ u` of `TauCeti.IsProP.padicPow`:
+Let $`A` be a pro-$`p` group and $`\chi \colon A \to \mathbb{Z}_p^\times` a continuous character.
+Every value $`\chi a` is a principal unit, $`\chi(a) \equiv 1 \bmod p`
+({name}`TauCeti.IsProP.mem_unitsPrincipal_one`), so a power series over $`\mathbb{Z}_p` can be
+evaluated at $`\chi a - 1` ({name}`PowerSeries.aeval`). This file identifies the value of the
+binomial series $`(1 + X)^u`, $`u \in \mathbb{Z}_p`, at $`\chi a - 1` with the image under $`\chi`
+of the $`p`-adic power $`a^u` of {name}`TauCeti.IsProP.padicPow`:
 
-```text
+```
 (1 + (χ a - 1)) ^ u = χ (a ^ u)   in ℤ_[p].
 ```
 
-Both sides are continuous in `u` and agree on the natural numbers, where the binomial series is
-`(1 + X) ^ k` and the `p`-adic power is the `k`-th power, so they agree everywhere by density of
-`ℕ` in `ℤ_[p]`. This is the scalar counterpart of
-`TauCeti.completedGroupAlgebra.aeval_binomialSeries`, which evaluates the same series at `γ - 1` in
-the completed group algebra `ℤ_p[[Γ]]`; the two together turn a divisibility question in `ℤ_p[[Γ]]`
-about group elements and their `p`-adic powers into an equation between `p`-adic numbers, which is
-how the basis corrections of Labute's classification of Demushkin groups are found.
+Both sides are continuous in $`u` and agree on the natural numbers, where the binomial series is
+$`(1 + X)^k` and the $`p`-adic power is the $`k`-th power, so they agree everywhere by density of
+$`\mathbb{N}` in $`\mathbb{Z}_p`. This is the scalar counterpart of
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.CompletedGroupAlgebra.PowerSeries")}`TauCeti.completedGroupAlgebra.aeval_binomialSeries`,
+which evaluates the same series at $`\gamma - 1` in the completed group algebra
+$`\mathbb{Z}_p[[\Gamma]]`; the two together turn a divisibility question in
+$`\mathbb{Z}_p[[\Gamma]]` about group elements and their $`p`-adic powers into an equation between
+$`p`-adic numbers, which is how the basis corrections of Labute's classification of Demushkin groups
+are found.
 
 ## Main results
 
-* `TauCeti.IsProP.hasEval_coe_apply_sub_one`: power series over `ℤ_[p]` can be evaluated at
-  `χ a - 1`.
-* `TauCeti.IsProP.aeval_binomialSeries`: the binomial series `(1 + X) ^ u` evaluated at `χ a - 1`
-  is `χ (a ^ u)`, for the `p`-adic power `a ^ u`.
+* {forward}`TauCeti.IsProP.hasEval_coe_apply_sub_one`: power series over $`\mathbb{Z}_p` can be
+  evaluated at $`\chi a - 1`.
+* {forward}`TauCeti.IsProP.aeval_binomialSeries`: the binomial series $`(1 + X)^u` evaluated at
+  $`\chi a - 1` is $`\chi (a^u)`, for the $`p`-adic power $`a^u`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §4, p. 122.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §4, p. 122.
 -/
 
 public section
@@ -53,17 +59,17 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [Group A] [TopologicalSpace A] (hA
   (χ : A →ₜ* ℤ_[p]ˣ)
 include hA
 
-/-- The values of a continuous character of a pro-`p` group into `ℤ_pˣ` are principal units, so
-power series over `ℤ_[p]` can be evaluated at `χ a - 1`. -/
+/-- The values of a continuous character of a pro-{lean}`p` group into $`\mathbb{Z}_p^x` are
+principal units, so power series over $`\mathbb{Z}_p` can be evaluated at $`\chi a - 1`. -/
 theorem hasEval_coe_apply_sub_one (a : A) : PowerSeries.HasEval ((χ a : ℤ_[p]) - 1) :=
   TauCeti.Huber.PadicInt.isTopologicallyNilpotent_iff_dvd.mpr
     (by simpa using mem_unitsPrincipal_iff.mp (hA.mem_unitsPrincipal_one χ a))
 
 variable [IsTopologicalGroup A] [CompactSpace A] [TotallyDisconnectedSpace A]
 
-/-- **The binomial series `(1 + X) ^ u` evaluated at `χ a - 1` is `χ (a ^ u)`**, for a continuous
-character `χ` of a pro-`p` group into `ℤ_pˣ` and the `p`-adic power `a ^ u` of
-`TauCeti.IsProP.padicPow`. -/
+/-- *The binomial series $`(1 + X)^u` evaluated at $`\chi a - 1` is $`\chi (a^u)`*, for a continuous
+character {lean}`χ` of a pro-{lean}`p` group into $`\mathbb{Z}_p^x` and the {lean}`p`-adic power
+$`a^u` of {name}`TauCeti.IsProP.padicPow`. -/
 @[simp]
 theorem aeval_binomialSeries (a : A) (u : ℤ_[p]) :
     PowerSeries.aeval (hA.hasEval_coe_apply_sub_one χ a) (PowerSeries.binomialSeries ℤ_[p] u) =

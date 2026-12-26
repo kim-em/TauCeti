@@ -7,44 +7,50 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Heisenberg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The peripheral conjugators cannot all coincide
 
-Let `F` be a free pro-`p` group of rank `r ≥ 2` with basis `x_0, …, x_{r-1}` and cusp
-`z = (x_0 ⋯ x_{r-1})⁻¹`. The peripheral-power theorem
-(`TauCeti.Peripheral.exists_peripheralAut`) produces, for every unit `u ∈ ℤ_pˣ`, an automorphism
-`φ` with `φ (x i) = (c i)⁻¹ * x i ^ u * c i` and `φ z = d⁻¹ * z ^ u * d`, where `^ u` is the
-`p`-adic power. This file shows that for every `u ∈ ℤ_p` other than `0` and `1`, in particular
-for every unit `u ≠ 1`, no endomorphism `φ` of `F` satisfies these equations with the `r + 1`
-conjugators `c 0, …, c (r-1), d` all equal.
+Let $`F` be a free pro-$`p` group of rank $`r \ge 2` with basis $`x_0, \ldots, x_{r-1}` and cusp
+$`z = (x_0 \cdots x_{r-1})^{-1}`. The peripheral-power theorem
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Automorphism")}`TauCeti.Peripheral.exists_peripheralAut`)
+produces, for every unit $`u \in \mathbb{Z}_p^x`, an automorphism $`\varphi` with
+$`\varphi(x_i) = c_i^{-1} \cdot x_i^u \cdot c_i` and $`\varphi(z) = d^{-1} \cdot z^u \cdot d`, where
+$`(\cdot)^u` is the $`p`-adic power. This file shows that for every $`u \in \mathbb{Z}_p` other than
+$`0` and $`1`, in particular for every unit $`u \ne 1`, no endomorphism $`\varphi` of $`F` satisfies
+these equations with the $`r + 1` conjugators $`c 0, \ldots, c (r-1), d` all equal.
 
-A common conjugator `g` would make `ψ := g * φ (·) * g⁻¹` carry every `x_i` to `x_i ^ u` and the
-cusp to `z ^ u` on the nose, so `x_0 ^ u ⋯ x_{r-1} ^ u = (x_0 ⋯ x_{r-1}) ^ u`. That identity
-fails: map `F` to the Heisenberg group over `ℤ_p` by `x_0 ↦ a = (1, 0, 0)`, `x_1 ↦ b = (0, 1, 0)`
-and `x_i ↦ 1` for `i ≥ 2`. By the power formula `TauCeti.HeisenbergGroup.padicPow_eq` the
-central coordinates of `a ^ u * b ^ u` and `(a * b) ^ u` are `u ^ 2` and `u + (u choose 2)`, which
-differ by `u choose 2 = u (u - 1) / 2 ≠ 0`. The same Heisenberg detection argument shows, in
+A common conjugator $`g` would make $`\psi := g \cdot \varphi(\cdot) \cdot g^{-1}` carry every
+$`x_i` to $`x_i^u` and the cusp to $`z^u` on the nose, so
+$`x_0^u \cdots x_{r-1}^u = (x_0 \cdots x_{r-1})^u`. That identity fails: map $`F` to the Heisenberg
+group over $`\mathbb{Z}_p` by $`x_0 \mapsto a = (1, 0, 0)`, $`x_1 \mapsto b = (0, 1, 0)` and
+$`x_i \mapsto 1` for $`i \ge 2`. By the power formula {name}`TauCeti.HeisenbergGroup.padicPow_eq`
+the central coordinates of $`a^u \cdot b^u` and $`(a \cdot b)^u` are $`u^2` and $`u + \binom{u}{2}`,
+which differ by $`\binom{u}{2} = u(u - 1)/2 \ne 0`. The same Heisenberg detection argument shows, in
 rank at least three, that the diagonal power map is not peripheral
-(`TauCeti.Peripheral.not_isConj_diagonalPow`).
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Diagonal")}`TauCeti.Peripheral.not_isConj_diagonalPow`).
 
 In rank at least two the conjugators of a peripheral automorphism are therefore genuinely
 independent data, and the existence theorem cannot be strengthened to a single conjugator.
 
 ## Main results
 
-* `TauCeti.Peripheral.padicPow_prod_basis_ne`: for `r ≥ 2` and `u ≠ 0, 1`,
-  `(x_0 ⋯ x_{r-1}) ^ u ≠ x_0 ^ u ⋯ x_{r-1} ^ u`.
-* `TauCeti.Peripheral.apply_cusp_ne_padicPow_of_apply_basis_eq_padicPow`: an endomorphism
-  sending every `x_i` to `x_i ^ u` does not send the cusp to `z ^ u`.
-* `TauCeti.Peripheral.exists_ne_of_apply_eq_conj`: the conjugators of an endomorphism carrying
-  each element of the peripheral tuple to a conjugate of its `u`-th power are not all equal.
+* {forward}`TauCeti.Peripheral.padicPow_prod_basis_ne`: for $`r \ge 2` and $`u \ne 0, 1`,
+  $`(x_0 \cdots x_{r-1})^u \ne x_0^u \cdots x_{r-1}^u`.
+* {forward}`TauCeti.Peripheral.apply_cusp_ne_padicPow_of_apply_basis_eq_padicPow`: an endomorphism
+  sending every $`x_i` to $`x_i^u` does not send the cusp to $`z^u`.
+* {forward}`TauCeti.Peripheral.exists_ne_of_apply_eq_conj`: the conjugators of an endomorphism
+  carrying each element of the peripheral tuple to a conjugate of its $`u`-th power are not all
+  equal.
 
 ## References
 
-* Y. Ihara, "Braids, Galois groups, and some arithmetic functions", Proc. ICM Kyoto 1990,
-  99–120, for the normalization `x ↦ x ^ λ`, `y ↦ f⁻¹ y ^ λ f` of a peripheral automorphism of a
-  free pro-`p` group of rank two, in which the conjugator `f` cannot be removed.
+* Y. Ihara, "Braids, Galois groups, and some arithmetic functions", Proc. ICM Kyoto 1990, 99–120,
+  for the normalization $`x \mapsto x^\lambda`, $`y \mapsto f^{-1} y^\lambda f` of a peripheral
+  automorphism of a free pro-$`p` group of rank two, in which the conjugator $`f` cannot be removed.
 -/
 
 public section
@@ -56,10 +62,10 @@ namespace Peripheral
 variable {p : ℕ} [Fact p.Prime] {F : Type*} [Group F] [TopologicalSpace F]
   [IsTopologicalGroup F] [CompactSpace F] [TotallyDisconnectedSpace F]
 
-/-- **The power of the product is not the product of the powers.** For a free pro-`p` group of
-rank at least two and `u ∈ ℤ_p` other than `0` and `1`, the `p`-adic power
-`(x_0 ⋯ x_{r-1}) ^ u` of the ordered product of the basis differs from the ordered product
-`x_0 ^ u ⋯ x_{r-1} ^ u` of the powers. -/
+/-- *The power of the product is not the product of the powers.* For a free pro-{lean}`p` group of
+rank at least two and $`u \in \mathbb{Z}_p` other than $`0` and $`1`, the {lean}`p`-adic power
+$`(x_0 \cdots x_{r-1})^u` of the ordered product of the basis differs from the ordered product
+$`x_0^u \cdots x_{r-1}^u` of the powers. -/
 theorem padicPow_prod_basis_ne {n : ℕ} (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin (n + 2)))
     {u : ℤ_[p]} (hu₀ : u ≠ 0) (hu₁ : u ≠ 1) :
     hF.padicPow (List.ofFn (basis e)).prod u ≠
@@ -96,9 +102,10 @@ theorem padicPow_prod_basis_ne {n : ℕ} (hF : IsProP p F) (e : F ≃ₜ* freePr
 
 variable {M : Type*} [FunLike M F F] [MonoidHomClass M F F]
 
-/-- **No endomorphism is the `u`-th power on the whole peripheral tuple.** For a free pro-`p`
-group of rank at least two and `u ∈ ℤ_p` other than `0` and `1`, an endomorphism `φ` sending every
-basis element `x_i` to `x_i ^ u` does not send the cusp `z` to `z ^ u`. -/
+/-- *No endomorphism is the {lean}`u`-th power on the whole peripheral tuple.* For a free
+pro-{lean}`p` group of rank at least two and $`u \in \mathbb{Z}_p` other than $`0` and $`1`, an
+endomorphism {lean}`φ` sending every basis element $`x_i` to $`x_i^u` does not send the cusp $`z` to
+$`z^u`. -/
 theorem apply_cusp_ne_padicPow_of_apply_basis_eq_padicPow {n : ℕ} (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin (n + 2))) {u : ℤ_[p]} (hu₀ : u ≠ 0) (hu₁ : u ≠ 1) (φ : M)
     (hφ : ∀ i, φ (basis e i) = hF.padicPow (basis e i) u) :
@@ -108,10 +115,10 @@ theorem apply_cusp_ne_padicPow_of_apply_basis_eq_padicPow {n : ℕ} (hF : IsProP
   simp only [Function.comp_def, hφ] at hcusp
   exact padicPow_prod_basis_ne hF e hu₀ hu₁ hcusp.symm
 
-/-- **The peripheral conjugators are not all equal.** For a free pro-`p` group of rank at least
-two and `u ∈ ℤ_p` other than `0` and `1`, if an endomorphism `φ` satisfies
-`φ (x i) = (c i)⁻¹ * x i ^ u * c i` for every basis element and `φ z = d⁻¹ * z ^ u * d` on the
-cusp, then some `c i` differs from `d`. -/
+/-- *The peripheral conjugators are not all equal.* For a free pro-{lean}`p` group of rank at least
+two and $`u \in \mathbb{Z}_p` other than $`0` and $`1`, if an endomorphism {lean}`φ` satisfies
+$`\varphi(x_i) = c_i^{-1} \cdot x_i^u \cdot c_i` for every basis element and
+$`\varphi(z) = d^{-1} \cdot z^u \cdot d` on the cusp, then some $`c_i` differs from {lean}`d`. -/
 theorem exists_ne_of_apply_eq_conj {n : ℕ} (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin (n + 2))) {u : ℤ_[p]} (hu₀ : u ≠ 0) (hu₁ : u ≠ 1) (φ : M)
     {c : Fin (n + 2) → F} {d : F}

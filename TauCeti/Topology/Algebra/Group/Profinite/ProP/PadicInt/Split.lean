@@ -8,40 +8,49 @@ module
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.KerProdEquiv
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous surjections of abelian profinite groups onto `ℤ_p ^ X` split
+# Continuous surjections of abelian profinite groups onto $`\mathbb{Z}_p^X` split
 
-Let `A` be a commutative profinite group and `X` a finite type. Every continuous surjective
-homomorphism `f : A → ℤ_p ^ X` has a continuous homomorphic section
-(`ContinuousMonoidHom.exists_continuousMonoidHom_comp_eq_id_pi_padicInt`). Consequently every
-quotient `A ⧸ T ≃ₜ* ℤ_p ^ X` splits: `A` is topologically isomorphic to `T × ℤ_p ^ X`, by an
-isomorphism that is the inclusion on `T` and the quotient map on the second coordinate
-(`ContinuousMulEquiv.exists_continuousMulEquiv_prod_pi_padicInt_of_quotient`, through the
-splitting `ContinuousMulEquiv.kerProdOfRightInverse` along the section). Applied to the
-torsion subgroup `T` of `A`, it chooses a complement `Γ ≅ ℤ_p ^ X` of the torsion. When moreover
-`T` is finite and `O` is a commutative `ℤ_p`-algebra that is finite and free over `ℤ_p`, this is how
-the Iwasawa algebra `O[[A]]` acquires a presentation `O[T]⟦X₁, …, X_r⟧` once `A ⧸ T` is known to be
-`ℤ_p ^ r`.
+Let $`A` be a commutative profinite group and $`X` a finite type. Every continuous surjective
+homomorphism $`f : A \to \mathbb{Z}_p^X` has a continuous homomorphic section
+({forward}`ContinuousMonoidHom.exists_continuousMonoidHom_comp_eq_id_pi_padicInt`). Consequently
+every quotient $`A / T \simeq_{\mathrm{t}*} \mathbb{Z}_p^X` (a topological group isomorphism)
+splits: $`A` is topologically isomorphic to $`T \times \mathbb{Z}_p^X`, by an isomorphism that is
+the inclusion on $`T` and the quotient map on the second coordinate
+({forward}`ContinuousMulEquiv.exists_continuousMulEquiv_prod_pi_padicInt_of_quotient`, through the
+splitting {name}`ContinuousMulEquiv.kerProdOfRightInverse` along the section). Applied to the
+torsion subgroup $`T` of $`A`, it chooses a complement $`\Gamma \cong \mathbb{Z}_p^X` of the
+torsion. When moreover $`T` is finite and $`O` is a commutative $`\mathbb{Z}_p`-algebra that is
+finite and free over $`\mathbb{Z}_p`, this is how the Iwasawa algebra $`O[[A]]` acquires a
+presentation $`O[T][\![X_1, \ldots, X_r]\!]` once $`A / T` is known to be $`\mathbb{Z}_p^r`.
 
-The group `A` need not be pro-`p`, so the `p`-adic powers of `A` are not available. They are
-replaced by the powers `a ^ z` with exponents `z` in the profinite integers `ℤ̂`
-(`TauCeti.zHat.lift`), restricted to the `p`-adic factor of `ℤ̂ = ∏_ℓ ℤ_ℓ`
-(`TauCeti.zHat.ringEquivPiPadicInt`). If `f aₓ` is the coordinate vector `eₓ`, then
-`f (aₓ ^ z) = z_p • eₓ` for the `p`-adic component `z_p` of `z`, so `t ↦ ∏ₓ aₓ ^ ι(tₓ)`, for the
-inclusion `ι : ℤ_p → ℤ̂` of the `p`-adic factor (`TauCeti.zHat.ofPadicInt`), is the section.
+The group $`A` need not be pro-$`p`, so the $`p`-adic powers of $`A` are not available. They are
+replaced by the powers $`a^z` with exponents $`z` in the profinite integers $`\hat{\mathbb{Z}}`
+({name}`TauCeti.zHat.lift`), restricted to the $`p`-adic factor of
+$`\hat{\mathbb{Z}} = \prod_{\mathcal{l}} \mathbb{Z}_{\mathcal{l}}`
+({name}`TauCeti.zHat.ringEquivPiPadicInt`). If $`f a_x` is the coordinate vector $`e_x`, then
+$`f (a_x^z) = z_p \cdot e_x` for the $`p`-adic component $`z_p` of $`z`, so
+$`t \mapsto \prod_x a_x^{\iota(t_x)}`, for the inclusion
+$`\iota : \mathbb{Z}_p \to \hat{\mathbb{Z}}` of the $`p`-adic factor
+({name}`TauCeti.zHat.ofPadicInt`), is the section.
 
 ## Main results
 
-* `ContinuousMonoidHom.exists_continuousMonoidHom_comp_eq_id_pi_padicInt`: a continuous
-  surjection from a commutative profinite group onto `ℤ_p ^ X` has a continuous homomorphic section.
-* `ContinuousMulEquiv.exists_continuousMulEquiv_prod_pi_padicInt_of_quotient`: if
-  `A ⧸ T ≃ₜ* ℤ_p ^ X`, then `A ≃ₜ* T × ℤ_p ^ X`, compatibly with the inclusion of `T` and the
-  quotient map.
+* {forward}`ContinuousMonoidHom.exists_continuousMonoidHom_comp_eq_id_pi_padicInt`: a continuous
+  surjection from a commutative profinite group onto $`\mathbb{Z}_p^X` has a continuous homomorphic
+  section.
+* {forward}`ContinuousMulEquiv.exists_continuousMulEquiv_prod_pi_padicInt_of_quotient`: if
+  $`A / T \simeq_{\mathrm{t}*} \mathbb{Z}_p^X` (a topological group isomorphism), then
+  $`A \simeq_{\mathrm{t}*} T \times \mathbb{Z}_p^X` (a topological group isomorphism), compatibly
+  with the inclusion of $`T` and the quotient map.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Sections 2.3 and 7.6.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Sections 2.3 and 7.6.
 -/
 
 public section
@@ -55,9 +64,9 @@ variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommGroup A] [TopologicalSpa
 
 namespace ContinuousMonoidHom
 
-/-- **Continuous surjections onto `ℤ_p ^ X` split.** Let `A` be a commutative compact totally
-disconnected group and `X` a finite type. Every continuous surjective homomorphism
-`f : A → ℤ_p ^ X` has a continuous homomorphic section. -/
+/-- *Continuous surjections onto $`\mathbb{Z}_p^X` split.* Let {lean}`A` be a commutative compact
+totally disconnected group and {lean}`X` a finite type. Every continuous surjective homomorphism
+$`f : A \to \mathbb{Z}_p^X` has a continuous homomorphic section. -/
 theorem exists_continuousMonoidHom_comp_eq_id_pi_padicInt (f : A →ₜ* Multiplicative (X → ℤ_[p]))
     (hf : Function.Surjective f) :
     ∃ s : Multiplicative (X → ℤ_[p]) →ₜ* A, f.comp s = ContinuousMonoidHom.id _ := by
@@ -93,11 +102,11 @@ end ContinuousMonoidHom
 
 namespace ContinuousMulEquiv
 
-/-- **A quotient `A ⧸ T ≅ ℤ_p ^ X` splits off.** Let `A` be a commutative compact totally
-disconnected group, and `T` a subgroup with
-`e : A ⧸ T ≃ₜ* ℤ_p ^ X` for a finite type `X`. Then `A` is topologically isomorphic to
-`T × ℤ_p ^ X`, by an isomorphism that is the inclusion on `T` and `e` composed with the quotient
-map on the second coordinate. -/
+/-- *A quotient $`A / T \cong \mathbb{Z}_p^X` splits off.* Let {lean}`A` be a commutative compact
+totally disconnected group, and {lean}`T` a subgroup with
+$`e : A / T \simeq_{\mathrm{t}*} \mathbb{Z}_p^X` for a finite type {lean}`X`. Then {lean}`A` is
+topologically isomorphic to $`T \times \mathbb{Z}_p^X`, by an isomorphism that is the inclusion on
+{lean}`T` and {lean}`e` composed with the quotient map on the second coordinate. -/
 theorem exists_continuousMulEquiv_prod_pi_padicInt_of_quotient {T : Subgroup A}
     (e : A ⧸ T ≃ₜ* Multiplicative (X → ℤ_[p])) :
     ∃ g : A ≃ₜ* T × Multiplicative (X → ℤ_[p]),

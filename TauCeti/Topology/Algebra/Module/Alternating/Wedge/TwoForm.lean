@@ -6,40 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge products of two real two-forms
 
-For real two-forms `ω` and `β`, the four-form `ω ∧ β` (the real wedge
-`ContinuousAlternatingMap.pairedWedge` along multiplication) takes on `(a, b, c, d)` the value
+For real two-forms $`\omega` and $`\beta`, the four-form $`\omega \land \beta` (the real wedge
+{name}`ContinuousAlternatingMap.pairedWedge` along multiplication) takes on $`(a, b, c, d)` the
+value
 
-`ω(a, b) β(c, d) - ω(a, c) β(b, d) + ω(a, d) β(b, c)`
-`  + ω(b, c) β(a, d) - ω(b, d) β(a, c) + ω(c, d) β(a, b)`,
+$`\omega(a, b) \beta(c, d) - \omega(a, c) \beta(b, d) + \omega(a, d) \beta(b, c)`
+$`+ \omega(b, c) \beta(a, d) - \omega(b, d) \beta(a, c) + \omega(c, d) \beta(a, b)`,
 
-one term for each of the six ways to choose two of the four vectors for `ω`, leaving the other
-two for `β`, with both pairs kept in their original order
-(`ContinuousAlternatingMap.pairedWedge_mul_apply_two_two`). The determinant normalization of the
-wedge divides the sum over the `24` permutations by `2! 2! = 4`, which is the number of
+one term for each of the six ways to choose two of the four vectors for $`\omega`, leaving the other
+two for $`\beta`, with both pairs kept in their original order
+({forward}`ContinuousAlternatingMap.pairedWedge_mul_apply_two_two`). The determinant normalization
+of the wedge divides the sum over the $`24` permutations by $`2!\,2! = 4`, which is the number of
 permutations producing each such choice.
 
-Taking `β = ω` shows that the square `ω²` is twice the Pfaffian expression
-`ω(a, b) ω(c, d) - ω(a, c) ω(b, d) + ω(a, d) ω(b, c)`
-(`ContinuousAlternatingMap.wedgePow_two_apply`). Since two-forms commute under the wedge, the
-square of a sum of two-forms expands by the binomial formula `(ω + β)² = ω² + 2 ω ∧ β + β²`
-(`ContinuousAlternatingMap.wedgePow_two_add`). With `ContinuousAlternatingMap.wedgePow_smul` these
-identities decide whether a linear combination of two-forms on a four-dimensional space is
-nondegenerate, through the volume criterion `ContinuousAlternatingMap.wedgePow_ne_zero_iff`.
+Taking $`\beta = \omega` shows that the square $`\omega^2` is twice the Pfaffian expression
+$`\omega(a, b) \omega(c, d) - \omega(a, c) \omega(b, d) + \omega(a, d) \omega(b, c)`
+({forward}`ContinuousAlternatingMap.wedgePow_two_apply`). Since two-forms commute under the wedge,
+the square of a sum of two-forms expands by the binomial formula
+$`(\omega + \beta)^2 = \omega^2 + 2 \omega \land \beta + \beta^2`
+({forward}`ContinuousAlternatingMap.wedgePow_two_add`). With
+{name}`ContinuousAlternatingMap.wedgePow_smul` these identities decide whether a linear combination
+of two-forms on a four-dimensional space is nondegenerate, through the volume criterion
+{name (scope := "TauCeti.Geometry.Symplectic.Volume")}`ContinuousAlternatingMap.wedgePow_ne_zero_iff`.
 
 ## Main results
 
-* `ContinuousAlternatingMap.pairedWedge_mul_apply_two_two`: the six-term formula for `ω ∧ β`.
-* `ContinuousAlternatingMap.wedgePow_two_eq`: the square of a two-form is its wedge with itself.
-* `ContinuousAlternatingMap.wedgePow_two_apply`: the Pfaffian formula for `ω²`.
-* `ContinuousAlternatingMap.wedgePow_two_add`: `(ω + β)² = ω² + 2 ω ∧ β + β²`.
+* {forward}`ContinuousAlternatingMap.pairedWedge_mul_apply_two_two`: the six-term formula for
+  $`\omega \land \beta`.
+* {forward}`ContinuousAlternatingMap.wedgePow_two_eq`: the square of a two-form is its wedge with
+  itself.
+* {forward}`ContinuousAlternatingMap.wedgePow_two_apply`: the Pfaffian formula for $`\omega^2`.
+* {forward}`ContinuousAlternatingMap.wedgePow_two_add`:
+  $`(\omega + \beta)^2 = \omega^2 + 2 \omega \land \beta + \beta^2`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 14 (the wedge product in the determinant normalization).
 -/
 
@@ -65,9 +74,9 @@ private theorem apply_comp_natAdd (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (g : Fin 4 �
   ext i
   fin_cases i <;> rfl
 
-/-- **The wedge of two two-forms on four vectors**: `ω ∧ β` takes on `(a, b, c, d)` the sum,
-over the six ways to choose two of the four vectors for `ω` and leave the other two for `β`, both
-pairs kept in their original order, of the signed products of the two values. -/
+/-- *The wedge of two two-forms on four vectors*: $`\omega \land \beta` takes on $`(a, b, c, d)` the
+sum, over the six ways to choose two of the four vectors for {lean}`ω` and leave the other two for
+{lean}`β`, both pairs kept in their original order, of the signed products of the two values. -/
 theorem pairedWedge_mul_apply_two_two (ω β : E [⋀^Fin 2]→L[ℝ] ℝ) (a b c d : E) :
     pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂ ω β
         ![a, b, c, d] =
@@ -109,16 +118,17 @@ theorem wedgePow_two_eq (ω : E [⋀^Fin 2]→L[ℝ] ℝ) :
   ext v
   simp only [wedgePow_one_apply, Fin.cast_refl, Function.comp_id]
 
-/-- **The Pfaffian formula**: the square of a two-form `ω` takes on `(a, b, c, d)` twice the
-value `ω(a, b) ω(c, d) - ω(a, c) ω(b, d) + ω(a, d) ω(b, c)`. -/
+/-- *The Pfaffian formula*: the square of a two-form {lean}`ω` takes on $`(a, b, c, d)` twice the
+value $`\omega(a, b) \omega(c, d) - \omega(a, c) \omega(b, d) + \omega(a, d) \omega(b, c)`. -/
 theorem wedgePow_two_apply (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (a b c d : E) :
     wedgePow ω 2 ![a, b, c, d] =
       2 * (ω ![a, b] * ω ![c, d] - ω ![a, c] * ω ![b, d] + ω ![a, d] * ω ![b, c]) := by
   rw [wedgePow_two_eq, pairedWedge_mul_apply_two_two]
   ring
 
-/-- **The binomial formula for two-forms**: `(ω + β)² = ω² + 2 ω ∧ β + β²`. The cross terms
-`ω ∧ β` and `β ∧ ω` agree because two-forms have even degree. -/
+/-- *The binomial formula for two-forms*:
+$`(\omega + \beta)^2 = \omega^2 + 2 \omega \land \beta + \beta^2`. The cross terms
+$`\omega \land \beta` and $`\beta \land \omega` agree because two-forms have even degree. -/
 theorem wedgePow_two_add (ω β : E [⋀^Fin 2]→L[ℝ] ℝ) :
     wedgePow (ω + β) 2 = wedgePow ω 2 +
       (2 : ℝ) • pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂

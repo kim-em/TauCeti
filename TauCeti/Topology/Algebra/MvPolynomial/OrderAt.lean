@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.MvPolynomial.OrderAt
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import TauCeti.Topology.LocallyConstant.Preconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant ambient order passes to polynomial factors
@@ -31,9 +34,9 @@ fiber.
 
 ## References
 
-* S. McCallum, *An improved projection operation for cylindrical algebraic decomposition*,
-  in *Quantifier Elimination and Cylindrical Algebraic Decomposition*, Springer (1998),
-  pp. 242–268, the product order-invariance lemma. `IsPreconnected.orderAt_eq_of_prod`
+* S. McCallum, _An improved projection operation for cylindrical algebraic decomposition_,
+  in _Quantifier Elimination and Cylindrical Algebraic Decomposition_, Springer (1998),
+  pp. 242–268, the product order-invariance lemma. {forward}`IsPreconnected.orderAt_eq_of_prod`
   generalizes its product-to-factors implication to continuous parametrizations over
   topological domains.
 -/
@@ -75,7 +78,7 @@ variable [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R] [NoZero
   [T1Space R]
   {Y : Type*} {l : Filter Y} {f : Y → σ → R} {a : σ → R}
 
-/-- Along a parametrization tending to `a`, a divisor of a nonzero polynomial has eventually
+/-- Along a parametrization tending to {lean}`a`, a divisor of a nonzero polynomial has eventually
 constant ambient order whenever the ambient order of the polynomial is eventually constant. -/
 theorem eventually_orderAt_eq_of_dvd (p : MvPolynomial σ R) {q : MvPolynomial σ R}
     (hq : q ≠ 0) (hpq : p ∣ q)

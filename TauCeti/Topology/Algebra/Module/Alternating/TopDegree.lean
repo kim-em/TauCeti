@@ -10,25 +10,25 @@ public import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Determinant.Basic
 
+set_option doc.verso true
+
 /-!
 # Top-degree continuous alternating forms
 
-Top-degree scalar-valued continuous alternating forms over a commutative ring are determined
-by their basis coefficient, which vanishes only for the zero form. Pullback by a continuous
-linear endomorphism multiplies that coefficient, and so the form itself, by its determinant.
-Pullback along a continuous linear map `A : E → F` multiplies the coefficient by the determinant
-of `C⁻¹ ∘ A` for any continuous linear equivalence `C : E ≃ F`, the target coefficient being taken
-in the transported basis. Above the
-top degree, continuous alternating maps on a finite-dimensional space over a division ring vanish,
-and so do their pullbacks along continuous linear maps of rank less than the degree.
-A top-degree form on a product `V × W` that agrees with a product of top-degree forms on `V` and
-`W` on one block basis `((B₁, 0), (0, B₂))` agrees with it on every block family
-`((u, 0), (0, w))`.
-On a plane, a linear map intertwining two rotations `J`, `J'` tamed by two-forms `ω`, `ω'` pulls
-`ω'` back to a nonnegative multiple of `ω`.
-No compatibility between the topology and the module structure is required for those statements,
-except that writing the pullback as a scalar multiple of the form needs continuous scalar
-multiplication on the ring.
+Top-degree scalar-valued continuous alternating forms over a commutative ring are determined by
+their basis coefficient, which vanishes only for the zero form. Pullback by a continuous linear
+endomorphism multiplies that coefficient, and so the form itself, by its determinant. Pullback along
+a continuous linear map $`A : E \to F` multiplies the coefficient by the determinant of
+$`C^{-1} \circ A` for any continuous linear equivalence $`C : E \simeq F`, the target coefficient
+being taken in the transported basis. Above the top degree, continuous alternating maps on a
+finite-dimensional space over a division ring vanish, and so do their pullbacks along continuous
+linear maps of rank less than the degree. A top-degree form on a product $`V \times W` that agrees
+with a product of top-degree forms on $`V` and $`W` on one block basis $`((B_1, 0), (0, B_2))`
+agrees with it on every block family $`((u, 0), (0, w))`. On a plane, a linear map intertwining two
+rotations $`J`, $`J'` tamed by two-forms $`\omega`, $`\omega'` pulls $`\omega'` back to a
+nonnegative multiple of $`\omega`. No compatibility between the topology and the module structure is
+required for those statements, except that writing the pullback as a scalar multiple of the form
+needs continuous scalar multiplication on the ring.
 -/
 
 public section
@@ -68,9 +68,9 @@ theorem compContinuousLinearMap_apply_basis [Finite ι] (ω : E [⋀^ι]→L[R] 
   simp only [← ContinuousLinearMap.coe_coe A, b.det_comp, b.det_self, mul_one]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- **An endomorphism scales a top-degree continuous alternating form by its determinant.** Here
-`ω` is of top degree in the sense that its index type indexes a basis `b` of `E`; the basis does
-not occur in the conclusion. -/
+/-- *An endomorphism scales a top-degree continuous alternating form by its determinant.* Here
+{lean}`ω` is of top degree in the sense that its index type indexes a basis {lean}`b` of {lean}`E`;
+the basis does not occur in the conclusion. -/
 theorem compContinuousLinearMap_eq_det_smul [Finite ι] [ContinuousConstSMul R R]
     (b : Module.Basis ι R E) (ω : E [⋀^ι]→L[R] R) (A : E →L[R] E) :
     ω.compContinuousLinearMap A = A.toLinearMap.det • ω :=
@@ -78,10 +78,12 @@ theorem compContinuousLinearMap_eq_det_smul [Finite ι] [ContinuousConstSMul R R
     A.toLinearMap
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- Pullback along a continuous linear map `A : E → F` multiplies the coefficient of a
-top-degree form by the determinant of `A` read in `E` through a continuous linear equivalence
-`C : E ≃ F`: the coefficient of `A^* ω` in a basis `b` of `E` is `det (C⁻¹ ∘ A)` times the
-coefficient of `ω` in the basis `C ∘ b` of `F`. -/
+/-- Pullback along a continuous linear map $`A : E \to F` multiplies the coefficient of a top-degree
+form by the determinant of {lean}`A` read in {lean}`E` through a continuous linear equivalence
+$`C : E \simeq F`: the coefficient of {lean}`ω.compContinuousLinearMap A` in a basis {lean}`b` of
+{lean}`E` is $`\det (C^{-1} \circ A)` times the coefficient of {lean}`ω` in the basis $`C \circ b`
+of {lean}`F`.
+-/
 theorem compContinuousLinearMap_apply_basis_map [Finite ι] {F : Type*} [AddCommGroup F]
     [Module R F] [TopologicalSpace F] (ω : F [⋀^ι]→L[R] R) (b : Module.Basis ι R E)
     (A : E →L[R] F) (C : E ≃L[R] F) :
@@ -143,11 +145,12 @@ variable {K V W : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Topo
   [AddCommGroup V] [Module K V] [TopologicalSpace V] [AddCommGroup W] [Module K W]
   [TopologicalSpace W]
 
-/-- **Maps intertwining tamed rotations in dimension two.** Let `ω` be a two-form on a plane `V`
-with `ω(u, J u) > 0` for every nonzero `u`, and `ω'` a two-form on `W` with `ω'(w, J' w) ≥ 0` for
-every `w`. A linear map `T : V → W` with `T ∘ J = J' ∘ T` pulls `ω'` back to a nonnegative
-multiple of `ω`. Here `J` and `J'` are arbitrary maps, for instance complex structures tamed by
-`ω` and `ω'`. -/
+/-- *Maps intertwining tamed rotations in dimension two.* Let {lean}`ω` be a two-form on a plane
+{lean}`V` with $`\omega(u, J u) > 0` for every nonzero $`u`, and {lean}`ω'` a two-form on {lean}`W`
+with $`\omega'(w, J' w) \ge 0` for every $`w`. A linear map $`T : V \to W` with
+$`T \circ J = J' \circ T` pulls {lean}`ω'` back to a nonnegative multiple of {lean}`ω`. Here
+{lean}`J` and {lean}`J'` are arbitrary maps, for instance complex structures tamed by {lean}`ω` and
+{lean}`ω'`. -/
 theorem exists_nonneg_apply_map_eq_mul (hV : Module.finrank K V = 2)
     (ω : V [⋀^Fin 2]→L[K] K) (ω' : W [⋀^Fin 2]→L[K] K) {J : V → V} {J' : W → W}
     (hω : ∀ u, u ≠ 0 → 0 < ω ![u, J u]) (hω' : ∀ w, 0 ≤ ω' ![w, J' w]) (T : V →L[K] W)
@@ -183,12 +186,13 @@ section Prod
 variable {V W : Type*} [AddCommGroup V] [Module R V] [TopologicalSpace V] [AddCommGroup W]
   [Module R W] [TopologicalSpace W] {k l K : ℕ}
 
-/-- **Top-degree forms on a product are multiplicative on block families once they are on one
-block basis.** Let `Φ`, `Φ₁` and `Φ₂` be top-degree forms on `V × W`, `V` and `W`. If
-`Φ((B₁, 0), (0, B₂)) = Φ₁(B₁) · Φ₂(B₂)` for bases `B₁` of `V` and `B₂` of `W`, then
-`Φ((u, 0), (0, w)) = Φ₁(u) · Φ₂(w)` for all families `u` in `V` and `w` in `W`: these are the
-images of the bases under linear maps `f₁` and `f₂`, and the block family is their image under
-`f₁ × f₂`, of determinant `det f₁ · det f₂`. -/
+/-- *Top-degree forms on a product are multiplicative on block families once they are on one block
+basis.* Let {lean}`Φ`, {lean}`Φ₁` and {lean}`Φ₂` be top-degree forms on $`V \times W`, {lean}`V` and
+{lean}`W`. If $`\Phi((B_1, 0), (0, B_2)) = \Phi_1(B_1) \cdot \Phi_2(B_2)` for bases {lean}`B₁` of
+{lean}`V` and {lean}`B₂` of {lean}`W`, then $`\Phi((u, 0), (0, w)) = \Phi_1(u) \cdot \Phi_2(w)` for
+all families {lean}`u` in {lean}`V` and {lean}`w` in {lean}`W`: these are the images of the bases
+under linear maps $`f_1` and $`f_2`, and the block family is their image under $`f_1 \times f_2`, of
+determinant $`\det f_1 \cdot \det f_2`. -/
 theorem apply_append_eq_mul_of_apply_basis (hK : K = k + l) (Φ : (V × W) [⋀^Fin K]→L[R] R)
     (Φ₁ : V [⋀^Fin k]→L[R] R) (Φ₂ : W [⋀^Fin l]→L[R] R) (B₁ : Module.Basis (Fin k) R V)
     (B₂ : Module.Basis (Fin l) R W) (B : Module.Basis (Fin K) R (V × W))

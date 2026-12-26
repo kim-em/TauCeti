@@ -7,58 +7,69 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Subgroup
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GLPos.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient topology on the projective general linear group
 
-Mathlib defines `PGL(n, R)` as the quotient of `GL n R` by its centre, as a `def` carrying no
-topology. For a commutative ring `R` with a topology we give it the quotient topology of `GL n R`,
-the topology Mathlib puts on the quotient group `GL n R ⧸ Subgroup.center (GL n R)`, so that the
-projection `GL n R → PGL(n, R)` is a continuous quotient map. When `R` is moreover a topological
-ring, `PGL(n, R)` is a topological group, the projection is an open quotient map, and the map
-`PSL(n, R) → PGL(n, R)`, induced by the inclusion of `SL n R` in `GL n R`, is continuous. If in
-addition `R` is Hausdorff, the centre of `GL n R` is closed, so `PGL(n, R)` is a regular Hausdorff
-space.
+Mathlib defines $`\operatorname{PGL}(n, R)` as the quotient of $`\operatorname{GL}(n, R)` by its
+centre, as a {lit}`def` carrying no topology. For a commutative ring $`R` with a topology we give it
+the quotient topology of $`\operatorname{GL}(n, R)`, the topology Mathlib puts on the quotient group
+$`\operatorname{GL}(n, R) / \operatorname{center}(\operatorname{GL}(n, R))`, so that the projection
+$`\operatorname{GL} n R \to \operatorname{PGL}(n, R)` is a continuous quotient map. When $`R` is
+moreover a topological ring, $`\operatorname{PGL}(n, R)` is a topological group, the projection is
+an open quotient map, and the map $`\operatorname{PSL}(n, R) \to \operatorname{PGL}(n, R)`, induced
+by the inclusion of $`\operatorname{SL}(n, R)` in $`\operatorname{GL}(n, R)`, is continuous. If in
+addition $`R` is Hausdorff, the centre of $`\operatorname{GL}(n, R)` is closed, so
+$`\operatorname{PGL}(n, R)` is a regular Hausdorff space.
 
-Over `ℝ` the map `PSL(n, ℝ) → PGL(n, ℝ)` is an open embedding. Its inverse on the image is induced
-by the determinant-one rescaling `Matrix.GLPos.toPSL`, by `(det g) ^ (-1 / n)` in positive
-dimension `n`, of the open subgroup `GLPos n ℝ` of matrices of positive determinant, which is
-continuous (`Matrix.GLPos.continuous_toPSL`, in
-`TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GLPos.Basic`). In even dimension the image is
-the subgroup of classes of positive determinant (`Matrix.ProjGenLinGroup.ker_signDet`), which is
-open because the sign of the determinant is continuous; for `n` nonempty it has index two
-(`Matrix.ProjectiveSpecialLinearGroup.index_range_toPGL_eq_two`). Both results are in the algebraic
-module `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet`. In odd dimension
-the map is a homeomorphism. In dimension two this compares discrete subgroups of the
-orientation-preserving isometry group `PSL(2, ℝ)` of the hyperbolic plane with discrete subgroups
-of the full isometry group `PGL(2, ℝ)`.
+Over $`\mathbb{R}` the map
+$`\operatorname{PSL}(n, \mathbb{R}) \to \operatorname{PGL}(n, \mathbb{R})` is an open embedding. Its
+inverse on the image is induced by the determinant-one rescaling {name}`Matrix.GLPos.toPSL`, by
+$`(\det g)^{-1 / n}` in positive dimension $`n`, of the open subgroup
+{name (full := Matrix.GLPos)}`GLPos` n ℝ of matrices of positive determinant, which is continuous
+({name}`Matrix.GLPos.continuous_toPSL`, in
+{module}`TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GLPos.Basic`). In even dimension the
+image is the subgroup of classes of positive determinant
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet")}`Matrix.ProjGenLinGroup.ker_signDet`),
+which is open because the sign of the determinant is continuous; for $`n` nonempty it has index two
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet")}`Matrix.ProjectiveSpecialLinearGroup.index_range_toPGL_eq_two`).
+Both results are in the algebraic module
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet`. In odd
+dimension the map is a homeomorphism. In dimension two this compares discrete subgroups of the
+orientation-preserving isometry group $`\operatorname{PSL}(2, \mathbb{R})` of the hyperbolic plane
+with discrete subgroups of the full isometry group $`\operatorname{PGL}(2, \mathbb{R})`.
 
 ## Main definitions
 
-* `Matrix.ProjGenLinGroup.instTopologicalSpacePGL`: the quotient topology on `PGL(n, R)`.
+* {forward}`Matrix.ProjGenLinGroup.instTopologicalSpacePGL`: the quotient topology on
+  $`\operatorname{PGL}(n, R)`.
 
 ## Main results
 
-* `Matrix.ProjGenLinGroup.isQuotientMap_mk`: for any topology on `R`, the projection
-  `GL n R → PGL(n, R)` is a quotient map.
-* `Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`: for a topological commutative ring `R`, the
-  projection is an open quotient map.
-* For a topological commutative ring `R`, `PGL(n, R)` is a topological group (an
-  `IsTopologicalGroup` instance), and a `T3Space` when `R` is moreover Hausdorff.
-* `Matrix.ProjectiveSpecialLinearGroup.continuous_toPGL`: for a topological commutative ring `R`,
-  the map `PSL(n, R) → PGL(n, R)` is continuous.
-* `Matrix.ProjGenLinGroup.continuous_signDet`: in even dimension, over a linearly ordered
+* {forward}`Matrix.ProjGenLinGroup.isQuotientMap_mk`: for any topology on $`R`, the projection
+  $`\operatorname{GL} n R \to \operatorname{PGL}(n, R)` is a quotient map.
+* {forward}`Matrix.ProjGenLinGroup.isOpenQuotientMap_mk`: for a topological commutative ring $`R`,
+  the projection is an open quotient map.
+* For a topological commutative ring $`R`, $`\operatorname{PGL}(n, R)` is a topological group (an
+  {name}`IsTopologicalGroup` instance), and a {name}`T3Space` when $`R` is moreover Hausdorff.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.continuous_toPGL`: for a topological commutative
+  ring $`R`, the map $`\operatorname{PSL}(n, R) \to \operatorname{PGL}(n, R)` is continuous.
+* {forward}`Matrix.ProjGenLinGroup.continuous_signDet`: in even dimension, over a linearly ordered
   topological commutative ring whose open half-lines are open, the sign of the determinant is
   continuous.
-* `Matrix.ProjectiveSpecialLinearGroup.isOpenEmbedding_toPGL`: over `ℝ`, the map
-  `PSL(n, ℝ) → PGL(n, ℝ)` is an open embedding.
-* `Matrix.ProjectiveSpecialLinearGroup.discreteTopology_map_toPGL`: the image of a discrete
-  subgroup under `toPGL` is discrete over `ℝ`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.isOpenEmbedding_toPGL`: over $`\mathbb{R}`, the map
+  $`\operatorname{PSL}(n, \mathbb{R}) \to \operatorname{PGL}(n, \mathbb{R})` is an open embedding.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.discreteTopology_map_toPGL`: the image of a discrete
+  subgroup under {name (full := Matrix.ProjectiveSpecialLinearGroup.toPGL)}`toPGL` is discrete over
+  $`\mathbb{R}`.
 
 ## References
 
-* S. Katok, *Fuchsian Groups*, University of Chicago Press, 1992, Chapter 1.
-* J. Voight, *Quaternion Algebras*, Graduate Texts in Mathematics 288, Springer, 2021, §33.
+* S. Katok, _Fuchsian Groups_, University of Chicago Press, 1992, Chapter 1.
+* J. Voight, _Quaternion Algebras_, Graduate Texts in Mathematics 288, Springer, 2021, §33.
 -/
 
 public section
@@ -70,34 +81,34 @@ namespace Matrix.ProjGenLinGroup
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] [TopologicalSpace R]
 
-/-- The quotient topology of `GL n R` on `PGL(n, R)`, the topology of the quotient group
-`GL n R ⧸ Subgroup.center (GL n R)`. -/
+/-- The quotient topology of {lean}`GL n R` on $`\operatorname{PGL}(n, R)`, the topology of the
+quotient group {lean}`GL n R ⧸ Subgroup.center (GL n R)`. -/
 instance instTopologicalSpacePGL : TopologicalSpace PGL(n, R) :=
   inferInstanceAs (TopologicalSpace (GL n R ⧸ Subgroup.center (GL n R)))
 
-/-- The projection `GL n R → PGL(n, R)` is a quotient map. -/
+/-- The projection {lean}`GL n R → PGL(n, R)` is a quotient map. -/
 theorem isQuotientMap_mk : IsQuotientMap (mk : GL n R → PGL(n, R)) :=
   QuotientGroup.isQuotientMap_mk _
 
-/-- The projection `GL n R → PGL(n, R)` is continuous. -/
+/-- The projection {lean}`GL n R → PGL(n, R)` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_mk : Continuous (mk : GL n R → PGL(n, R)) :=
   QuotientGroup.continuous_mk
 
 variable [IsTopologicalRing R]
 
-/-- For a topological commutative ring `R`, the projection `GL n R → PGL(n, R)` is an open quotient
-map. -/
+/-- For a topological commutative ring {lean}`R`, the projection {lean}`GL n R → PGL(n, R)` is an
+open quotient map. -/
 theorem isOpenQuotientMap_mk : IsOpenQuotientMap (mk : GL n R → PGL(n, R)) :=
   QuotientGroup.isOpenQuotientMap_mk
 
-/-- For a topological commutative ring `R`, `PGL(n, R)` is a topological group, as the quotient of
-the topological group `GL n R` by a normal subgroup. -/
+/-- For a topological commutative ring {lean}`R`, $`\operatorname{PGL}(n, R)` is a topological
+group, as the quotient of the topological group {lean}`GL n R` by a normal subgroup. -/
 instance : IsTopologicalGroup PGL(n, R) :=
   inferInstanceAs (IsTopologicalGroup (GL n R ⧸ Subgroup.center (GL n R)))
 
-/-- For a Hausdorff topological commutative ring `R`, the centre of `GL n R` is closed, so the
-quotient `PGL(n, R)` is regular Hausdorff. -/
+/-- For a Hausdorff topological commutative ring {lean}`R`, the centre of {lean}`GL n R` is closed,
+so the quotient $`\operatorname{PGL}(n, R)` is regular Hausdorff. -/
 instance [T2Space R] : T3Space PGL(n, R) :=
   inferInstanceAs (T3Space (GL n R ⧸ Subgroup.center (GL n R)))
 
@@ -107,9 +118,9 @@ variable [Fact (Even (Fintype.card n))] [LinearOrder R] [IsStrictOrderedRing R]
   [ClosedIicTopology R] [ClosedIciTopology R]
 
 /-- In even dimension, over a linearly ordered topological commutative ring whose open half-lines
-are open, the sign of the determinant is continuous on `PGL(n, R)`: the determinant of an invertible
-matrix is nonzero, and the sign is locally constant on the open half-lines `(0, ∞)` and
-`(-∞, 0)`. -/
+are open, the sign of the determinant is continuous on $`\operatorname{PGL}(n, R)`: the determinant
+of an invertible matrix is nonzero, and the sign is locally constant on the open half-lines
+$`(0, \infty)` and $`(-\infty, 0)`. -/
 @[continuity, fun_prop]
 theorem continuous_signDet : Continuous (signDet : PGL(n, R) → SignTypeˣ) := by
   have hdet : Continuous fun g : GL n R ↦ (g.det : R) :=
@@ -138,8 +149,9 @@ section Continuous
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R] [TopologicalSpace R]
   [IsTopologicalRing R]
 
-/-- For a topological commutative ring `R`, the map `PSL(n, R) → PGL(n, R)` induced by the
-inclusion of `SL n R` in `GL n R` is continuous. -/
+/-- For a topological commutative ring {lean}`R`, the map
+$`\operatorname{PSL}(n, R) \to \operatorname{PGL}(n, R)` induced by the inclusion of
+$`\operatorname{SL}(n, R)` in {lean}`GL n R` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_toPGL : Continuous (toPGL : ProjectiveSpecialLinearGroup n R → PGL(n, R)) :=
   (QuotientGroup.isQuotientMap_mk _).continuous_iff.mpr <| by
@@ -152,9 +164,10 @@ section Real
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Over `ℝ`, the map `PSL(n, ℝ) → PGL(n, ℝ)` is open: composed with the continuous surjective
-rescaling `Matrix.GLPos.toPSL`, it is the projection `mk` restricted to the open subgroup
-`GLPos n ℝ`. -/
+/-- Over $`\mathbb{R}`, the map
+$`\operatorname{PSL}(n, \mathbb{R}) \to \operatorname{PGL}(n, \mathbb{R})` is open: composed with
+the continuous surjective rescaling {name}`Matrix.GLPos.toPSL`, it is the projection {name}`mk`
+restricted to the open subgroup {lean}`GLPos n ℝ`. -/
 theorem isOpenMap_toPGL : IsOpenMap (toPGL : ProjectiveSpecialLinearGroup n ℝ → PGL(n, ℝ)) := by
   refine .of_comp GLPos.continuous_toPSL GLPos.toPSL_surjective ?_
   have h : toPGL ∘ GLPos.toPSL = mk ∘ ((↑) : GLPos n ℝ → GL n ℝ) :=
@@ -162,14 +175,19 @@ theorem isOpenMap_toPGL : IsOpenMap (toPGL : ProjectiveSpecialLinearGroup n ℝ 
   rw [h]
   exact isOpenQuotientMap_mk.isOpenMap.comp GLPos.isOpen.isOpenMap_subtypeVal
 
-/-- Over `ℝ`, the map `PSL(n, ℝ) → PGL(n, ℝ)` is an open embedding. In even dimension its image is
-the open subgroup of classes of positive determinant (`Matrix.ProjGenLinGroup.ker_signDet`, in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet`). -/
+/-- Over $`\mathbb{R}`, the map
+$`\operatorname{PSL}(n, \mathbb{R}) \to \operatorname{PGL}(n, \mathbb{R})` is an open embedding. In
+even dimension its image is the open subgroup of classes of positive determinant
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet")}`Matrix.ProjGenLinGroup.ker_signDet`,
+in module
+{Lean.Doc.module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.SignDet`
+). -/
 theorem isOpenEmbedding_toPGL :
     IsOpenEmbedding (toPGL : ProjectiveSpecialLinearGroup n ℝ → PGL(n, ℝ)) :=
   .of_continuous_injective_isOpenMap continuous_toPGL toPGL_injective isOpenMap_toPGL
 
-/-- A discrete subgroup of `PSL(n, ℝ)` has discrete image in `PGL(n, ℝ)`. -/
+/-- A discrete subgroup of $`\operatorname{PSL}(n, \mathbb{R})` has discrete image in
+$`\operatorname{PGL}(n, \mathbb{R})`. -/
 instance discreteTopology_map_toPGL (Γ : Subgroup (ProjectiveSpecialLinearGroup n ℝ))
     [DiscreteTopology Γ] : DiscreteTopology (Γ.map toPGL) :=
   (isOpenEmbedding_toPGL.isEmbedding.homeomorphImage

@@ -11,61 +11,69 @@ public import TauCeti.LinearAlgebra.LinearEquiv.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 import TauCeti.LinearAlgebra.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Involutions and the doubling of kernels, cokernels and indices
 
-Let `σ_X` and `σ_Y` be continuous linear involutions of topological vector spaces `X` and `Y`
-over a field in which `2 ≠ 0`, and let `J_X`, `J_Y` be continuous linear maps with `J² = -1` that
-anticommute with them. A continuous linear operator `T : X →L Y` commuting with `σ` maps each
-eigenspace `ker (σ_X - μ)` into `ker (σ_Y - μ)`. Splitting `X` and `Y` into their `±1`-eigenspaces
-conjugates `T` to the product of its two restrictions, and `J` exchanges the two eigenspaces. If `T`
-also commutes with `J`, this conjugates the restriction to the `1`-eigenspaces to the restriction to
-the `-1`-eigenspaces. Hence the kernel and the cokernel of `T` have twice the dimension of those of
-its restriction to the `1`-eigenspaces, and the index doubles. None of this needs any Fredholm
-hypothesis; the corresponding statement about Fredholmness is
-`TauCeti.Analysis.Fredholm.Involution`.
+Let $`\sigma_X` and $`\sigma_Y` be continuous linear involutions of topological vector spaces $`X`
+and $`Y` over a field in which $`2 \ne 0`, and let $`J_X`, $`J_Y` be continuous linear maps with
+$`J^2 = -1` that anticommute with them. A continuous linear operator $`T : X \to L Y` commuting with
+$`\sigma` maps each eigenspace $`\ker (\sigma_X - \mu)` into $`\ker (\sigma_Y - \mu)`. Splitting
+$`X` and $`Y` into their $`\pm1`-eigenspaces conjugates $`T` to the product of its two restrictions,
+and $`J` exchanges the two eigenspaces. If $`T` also commutes with $`J`, this conjugates the
+restriction to the $`1`-eigenspaces to the restriction to the $`-1`-eigenspaces. Hence the kernel
+and the cokernel of $`T` have twice the dimension of those of its restriction to the
+$`1`-eigenspaces, and the index doubles. None of this needs any Fredholm hypothesis; the
+corresponding statement about Fredholmness is
+{module -checked}`TauCeti.Analysis.Fredholm.Involution`.
 
 This is the abstract form of the doubling step for real Cauchy–Riemann operators with totally real
-boundary conditions, McDuff–Salamon, *J-holomorphic Curves and Symplectic Topology*, proof of
-Theorem C.1.10: the operator on the doubled bundle commutes with the lifted reflection `τ` and
-with multiplication by `i`, which anticommutes with `τ`, and the `τ`-invariant part is the operator
-with the boundary condition.
+boundary conditions, McDuff–Salamon, _J-holomorphic Curves and Symplectic Topology_, proof of
+Theorem C.1.10: the operator on the doubled bundle commutes with the lifted reflection $`\tau` and
+with multiplication by $`i`, which anticommutes with $`\tau`, and the $`\tau`-invariant part is the
+operator with the boundary condition.
 
 ## Main declarations
 
-* `ContinuousLinearMap.restrictEigenspace`: the restriction of an intertwining operator to
+* {forward}`ContinuousLinearMap.restrictEigenspace`: the restriction of an intertwining operator to
   eigenspaces with the same eigenvalue, bijective when the operator is
-  (`ContinuousLinearMap.restrictEigenspace_bijective`).
-* `ContinuousLinearMap.restrictEigenspace_comp_ofInjective`: injective operators onto the
-  `μ`-eigenspaces which conjugate an operator `T₀` to `T` conjugate `T₀` to the restriction of `T`,
-  so they identify its kernel and cokernel with those of `T₀`
-  (`ContinuousLinearMap.finrank_ker_restrictEigenspace_eq_of_comp_eq`,
-  `ContinuousLinearMap.finrank_coker_restrictEigenspace_eq_of_comp_eq`).
-* `ContinuousLinearMap.equivEigenspaceProd`: the splitting `X ≃L ker (σ - 1) × ker (σ + 1)` of a
-  space by a continuous linear involution, and `ContinuousLinearMap.equivEigenspaceProd_comp`,
-  which conjugates an intertwining operator to the product of its restrictions, with its
-  linear-map form `ContinuousLinearMap.prodMap_comp_equivEigenspaceProd`; so the operator is
-  bijective exactly when both restrictions are
-  (`ContinuousLinearMap.bijective_iff_bijective_restrictEigenspace_one_and_neg_one`), and both
-  restrictions have finite-dimensional kernels and cokernels when the operator does
-  (`ContinuousLinearMap.finiteDimensional_restrictEigenspace`), whose dimensions add up to those
-  of the operator (`ContinuousLinearMap.finrank_ker_eq_finrank_ker_restrictEigenspace_add`,
-  `ContinuousLinearMap.finrank_coker_eq_finrank_coker_restrictEigenspace_add`). If injective maps
-  onto the `1`-eigenspaces conjugate an operator `T₀` with the kernel and cokernel dimensions of
-  `T` to `T`, the restriction of `T` to the `-1`-eigenspaces is bijective
-  (`ContinuousLinearMap.bijective_restrictEigenspace_neg_one_of_comp_eq`).
-* `ContinuousLinearMap.eigenspaceNegEquiv`: a map `J` with `J² = -1` anticommuting with `σ`
-  identifies the `μ`- and `-μ`-eigenspaces of `σ`, and
-  `ContinuousLinearMap.restrictEigenspace_comp_eigenspaceNegEquiv` intertwines the restrictions.
-* `ContinuousLinearEquiv.restrictEigenspaceNeg`: more generally, an isomorphism `g : X ≃L Y` with
-  `σ_Y ∘ g = -(g ∘ σ_X)` maps the `μ`-eigenspace of `σ_X` onto the `-μ`-eigenspace of `σ_Y`, and
-  `ContinuousLinearMap.restrictEigenspace_comp_restrictEigenspaceNeg` intertwines the restrictions
-  of operators conjugated by such isomorphisms.
-* `ContinuousLinearMap.finrank_ker_eq_two_mul_finrank_ker_restrictEigenspace`,
-  `ContinuousLinearMap.finrank_coker_eq_two_mul_finrank_coker_restrictEigenspace` and
-  `ContinuousLinearMap.index_eq_two_mul_index_restrictEigenspace`: the kernel, cokernel and index
-  double.
+  ({forward}`ContinuousLinearMap.restrictEigenspace_bijective`).
+* {forward}`ContinuousLinearMap.restrictEigenspace_comp_ofInjective`: injective operators onto the
+  $`\mu`-eigenspaces which conjugate an operator $`T_0` to $`T` conjugate $`T_0` to the restriction
+  of $`T`, so they identify its kernel and cokernel with those of $`T_0`
+  ({forward}`ContinuousLinearMap.finrank_ker_restrictEigenspace_eq_of_comp_eq`,
+  {forward}`ContinuousLinearMap.finrank_coker_restrictEigenspace_eq_of_comp_eq`).
+* {forward}`ContinuousLinearMap.equivEigenspaceProd`: the splitting
+  $`X \simeq L \ker (\sigma - 1) \times \ker (\sigma + 1)` of a space by a continuous linear
+  involution, and {forward}`ContinuousLinearMap.equivEigenspaceProd_comp`, which conjugates an
+  intertwining operator to the product of its restrictions, with its linear-map form
+  {forward}`ContinuousLinearMap.prodMap_comp_equivEigenspaceProd`; so the operator is bijective
+  exactly when both restrictions are
+  ({forward}`ContinuousLinearMap.bijective_iff_bijective_restrictEigenspace_one_and_neg_one`), and
+  both restrictions have finite-dimensional kernels and cokernels when the operator does
+  ({forward}`ContinuousLinearMap.finiteDimensional_restrictEigenspace`), whose dimensions add up to
+  those of the operator
+  ({forward}`ContinuousLinearMap.finrank_ker_eq_finrank_ker_restrictEigenspace_add`,
+  {forward}`ContinuousLinearMap.finrank_coker_eq_finrank_coker_restrictEigenspace_add`). If
+  injective maps onto the $`1`-eigenspaces conjugate an operator $`T_0` with the kernel and cokernel
+  dimensions of $`T` to $`T`, the restriction of $`T` to the $`-1`-eigenspaces is bijective
+  ({forward}`ContinuousLinearMap.bijective_restrictEigenspace_neg_one_of_comp_eq`).
+* {forward}`ContinuousLinearMap.eigenspaceNegEquiv`: a map $`J` with $`J^2 = -1` anticommuting with
+  $`\sigma` identifies the $`\mu`- and $`-\mu`-eigenspaces of $`\sigma`, and
+  {forward}`ContinuousLinearMap.restrictEigenspace_comp_eigenspaceNegEquiv` intertwines the
+  restrictions.
+* {forward}`ContinuousLinearEquiv.restrictEigenspaceNeg`: more generally, an isomorphism
+  $`g : X \simeq L Y` with $`\sigma_Y \circ g = -(g \circ \sigma_X)` maps the $`\mu`-eigenspace of
+  $`\sigma_X` onto the $`-\mu`-eigenspace of $`\sigma_Y`, and
+  {forward}`ContinuousLinearMap.restrictEigenspace_comp_restrictEigenspaceNeg` intertwines the
+  restrictions of operators conjugated by such isomorphisms.
+* {forward}`ContinuousLinearMap.finrank_ker_eq_two_mul_finrank_ker_restrictEigenspace`,
+  {forward}`ContinuousLinearMap.finrank_coker_eq_two_mul_finrank_coker_restrictEigenspace` and
+  {forward}`ContinuousLinearMap.index_eq_two_mul_index_restrictEigenspace`: the kernel, cokernel and
+  index double.
 -/
 
 public section
@@ -80,8 +88,8 @@ variable {𝕜 X Y : Type*} [CommRing 𝕜]
 variable [AddCommGroup X] [Module 𝕜 X] [TopologicalSpace X]
 variable [AddCommGroup Y] [Module 𝕜 Y] [TopologicalSpace Y]
 
-/-- An operator `T` intertwining `σX` and `σY` maps the `μ`-eigenspace of `σX` into the
-`μ`-eigenspace of `σY`; this is the restricted operator. -/
+/-- An operator {lean}`T` intertwining {lean}`σX` and {lean}`σY` maps the {lean}`μ`-eigenspace of
+{lean}`σX` into the {lean}`μ`-eigenspace of {lean}`σY`; this is the restricted operator. -/
 def restrictEigenspace (T : X →L[𝕜] Y) {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y}
     (hT : T.comp σX = σY.comp T) (μ : 𝕜) :
     eigenspace (σX : End 𝕜 X) μ →L[𝕜] eigenspace (σY : End 𝕜 Y) μ :=
@@ -94,8 +102,9 @@ lemma coe_restrictEigenspace_apply (T : X →L[𝕜] Y) {σX : X →L[𝕜] X} {
     (T.restrictEigenspace hT μ x : Y) = T x := by
   rfl
 
-/-- The restriction to `μ`-eigenspaces of a bijective operator intertwining `σX` and `σY` is
-bijective: the preimage `x` of a `μ`-eigenvector `y` satisfies `T (σX x) = σY y = T (μ • x)`. -/
+/-- The restriction to {lean}`μ`-eigenspaces of a bijective operator intertwining {lean}`σX` and
+{lean}`σY` is bijective: the preimage $`x` of a {lean}`μ`-eigenvector $`y` satisfies
+$`T(\sigma X(x)) = \sigma Y(y) = T(\mu \cdot x)`. -/
 theorem restrictEigenspace_bijective {T : X →L[𝕜] Y} (hb : Function.Bijective T)
     {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y} (hT : T.comp σX = σY.comp T) (μ : 𝕜) :
     Function.Bijective (T.restrictEigenspace hT μ) := by
@@ -109,10 +118,10 @@ variable {X₀ Y₀ : Type*}
 variable [AddCommGroup X₀] [Module 𝕜 X₀] [TopologicalSpace X₀]
 variable [AddCommGroup Y₀] [Module 𝕜 Y₀] [TopologicalSpace Y₀]
 
-/-- Let `T` intertwine `σX` and `σY`, and let `P` and `Q` be injective operators onto the
-`μ`-eigenspaces of `σX` and `σY` which conjugate an operator `T₀` to `T`. Then the linear
-isomorphisms onto the eigenspaces given by `P` and `Q` conjugate `T₀` to the restriction of `T` to
-the `μ`-eigenspaces. -/
+/-- Let {lean}`T` intertwine {lean}`σX` and {lean}`σY`, and let {lean}`P` and {lean}`Q` be injective
+operators onto the {lean}`μ`-eigenspaces of {lean}`σX` and {lean}`σY` which conjugate an operator
+{lean}`T₀` to {lean}`T`. Then the linear isomorphisms onto the eigenspaces given by {lean}`P` and
+{lean}`Q` conjugate {lean}`T₀` to the restriction of {lean}`T` to the {lean}`μ`-eigenspaces. -/
 theorem restrictEigenspace_comp_ofInjective {T : X →L[𝕜] Y} {σX : X →L[𝕜] X}
     {σY : Y →L[𝕜] Y} (hT : T.comp σX = σY.comp T) {μ : 𝕜} {T₀ : X₀ →L[𝕜] Y₀}
     {P : X₀ →L[𝕜] X} {Q : Y₀ →L[𝕜] Y} (hP : Function.Injective P) (hQ : Function.Injective Q)
@@ -126,10 +135,11 @@ theorem restrictEigenspace_comp_ofInjective {T : X →L[𝕜] Y} {σX : X →L[�
           Y₀ →ₗ[𝕜] eigenspace (σY : End 𝕜 Y) μ) ∘ₗ (T₀ : X₀ →ₗ[𝕜] Y₀) :=
   LinearMap.ext fun x ↦ Subtype.ext congr($hTP x)
 
-/-- **Kernels on eigenspaces through a conjugate operator.** Let `T` intertwine `σX` and `σY`, and
-let `P` and `Q` be injective operators onto the `μ`-eigenspaces of `σX` and `σY` which conjugate
-an operator `T₀` to `T`. Then the kernel of the restriction of `T` to the `μ`-eigenspaces has the
-dimension of the kernel of `T₀`. -/
+/-- *Kernels on eigenspaces through a conjugate operator.* Let {lean}`T` intertwine {lean}`σX` and
+{lean}`σY`, and let {lean}`P` and {lean}`Q` be injective operators onto the {lean}`μ`-eigenspaces of
+{lean}`σX` and {lean}`σY` which conjugate an operator {lean}`T₀` to {lean}`T`. Then the kernel of
+the restriction of {lean}`T` to the {lean}`μ`-eigenspaces has the dimension of the kernel of
+{lean}`T₀`. -/
 theorem finrank_ker_restrictEigenspace_eq_of_comp_eq {T : X →L[𝕜] Y} {σX : X →L[𝕜] X}
     {σY : Y →L[𝕜] Y} (hT : T.comp σX = σY.comp T) {μ : 𝕜} {T₀ : X₀ →L[𝕜] Y₀}
     {P : X₀ →L[𝕜] X} {Q : Y₀ →L[𝕜] Y} (hP : Function.Injective P) (hQ : Function.Injective Q)
@@ -140,10 +150,11 @@ theorem finrank_ker_restrictEigenspace_eq_of_comp_eq {T : X →L[𝕜] Y} {σX :
   (LinearMap.kerEquivOfComp _ _ (restrictEigenspace_comp_ofInjective hT hP hQ hPr hQr
     hTP).symm).finrank_eq.symm
 
-/-- **Cokernels on eigenspaces through a conjugate operator.** Let `T` intertwine `σX` and `σY`,
-and let `P` and `Q` be injective operators onto the `μ`-eigenspaces of `σX` and `σY` which
-conjugate an operator `T₀` to `T`. Then the cokernel of the restriction of `T` to the
-`μ`-eigenspaces has the dimension of the cokernel of `T₀`. -/
+/-- *Cokernels on eigenspaces through a conjugate operator.* Let {lean}`T` intertwine {lean}`σX` and
+{lean}`σY`, and let {lean}`P` and {lean}`Q` be injective operators onto the {lean}`μ`-eigenspaces of
+{lean}`σX` and {lean}`σY` which conjugate an operator {lean}`T₀` to {lean}`T`. Then the cokernel of
+the restriction of {lean}`T` to the {lean}`μ`-eigenspaces has the dimension of the cokernel of
+{lean}`T₀`. -/
 theorem finrank_coker_restrictEigenspace_eq_of_comp_eq {T : X →L[𝕜] Y} {σX : X →L[𝕜] X}
     {σY : Y →L[𝕜] Y} (hT : T.comp σX = σY.comp T) {μ : 𝕜} {T₀ : X₀ →L[𝕜] Y₀}
     {P : X₀ →L[𝕜] X} {Q : Y₀ →L[𝕜] Y} (hP : Function.Injective P) (hQ : Function.Injective Q)
@@ -163,8 +174,9 @@ variable {𝕜 X : Type*} [Field 𝕜] [NeZero (2 : 𝕜)]
 variable [AddCommGroup X] [Module 𝕜 X] [TopologicalSpace X] [IsTopologicalAddGroup X]
 variable [ContinuousConstSMul 𝕜 X]
 
-/-- A continuous linear involution `σ` splits `X` as the product of its `1`- and
-`-1`-eigenspaces, through `x ↦ (2⁻¹ • (x + σ x), 2⁻¹ • (x - σ x))`. -/
+/-- A continuous linear involution {lean}`σ` splits {lean}`X` as the product of its $`1`- and
+$`-1`-eigenspaces, through $`x \mapsto (2^{-1} \cdot (x + \sigma x), 2^{-1} \cdot (x - \sigma x))`.
+-/
 noncomputable def equivEigenspaceProd (σ : X →L[𝕜] X) (hσ : Function.Involutive σ) :
     X ≃L[𝕜] eigenspace (σ : End 𝕜 X) 1 × eigenspace (σ : End 𝕜 X) (-1) :=
   ContinuousLinearEquiv.ofContinuousLinearMap
@@ -208,7 +220,7 @@ variable {Y : Type*} [AddCommGroup Y] [Module 𝕜 Y] [TopologicalSpace Y] [IsTo
 variable [ContinuousConstSMul 𝕜 Y]
 
 /-- Splitting by the involutions conjugates an intertwining operator to the product of its
-restrictions to the `1`- and `-1`-eigenspaces. -/
+restrictions to the $`1`- and $`-1`-eigenspaces. -/
 lemma equivEigenspaceProd_comp (T : X →L[𝕜] Y) {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y}
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY) (hT : T.comp σX = σY.comp T) :
     (equivEigenspaceProd σY hσY : Y →L[𝕜] _).comp T =
@@ -219,8 +231,8 @@ lemma equivEigenspaceProd_comp (T : X →L[𝕜] Y) {σX : X →L[𝕜] X} {σY 
   · simp [hTx]
   · simp [hTx]
 
-/-- `ContinuousLinearMap.equivEigenspaceProd_comp` as a commuting square of linear maps: the form
-along which linear-algebraic constructions such as determinant lines are transported. -/
+/-- {name}`ContinuousLinearMap.equivEigenspaceProd_comp` as a commuting square of linear maps: the
+form along which linear-algebraic constructions such as determinant lines are transported. -/
 theorem prodMap_comp_equivEigenspaceProd (T : X →L[𝕜] Y) {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y}
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY) (hT : T.comp σX = σY.comp T) :
     (T.restrictEigenspace hT 1 : eigenspace (σX : End 𝕜 X) 1 →ₗ[𝕜]
@@ -232,7 +244,7 @@ theorem prodMap_comp_equivEigenspaceProd (T : X →L[𝕜] Y) {σX : X →L[𝕜
   congr(toLinearMap $(equivEigenspaceProd_comp T hσX hσY hT)).symm
 
 /-- An operator intertwining the involutions is bijective if and only if its restrictions to the
-`1`- and `-1`-eigenspaces are, since splitting conjugates it to their product. -/
+$`1`- and $`-1`-eigenspaces are, since splitting conjugates it to their product. -/
 theorem bijective_iff_bijective_restrictEigenspace_one_and_neg_one (T : X →L[𝕜] Y)
     {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y} (hσX : Function.Involutive σX)
     (hσY : Function.Involutive σY) (hT : T.comp σX = σY.comp T) :
@@ -244,7 +256,7 @@ theorem bijective_iff_bijective_restrictEigenspace_one_and_neg_one (T : X →L[�
     Function.Bijective.of_comp_iff _ (equivEigenspaceProd σX hσX).bijective, Prod.map_bijective]
 
 /-- The kernel of an operator intertwining the involutions has the total dimension of the kernels
-of its restrictions to the `1`- and `-1`-eigenspaces, when these are finite-dimensional, since
+of its restrictions to the $`1`- and $`-1`-eigenspaces, when these are finite-dimensional, since
 splitting conjugates it to their product. -/
 theorem finrank_ker_eq_finrank_ker_restrictEigenspace_add (T : X →L[𝕜] Y) {σX : X →L[𝕜] X}
     {σY : Y →L[𝕜] Y} (hσX : Function.Involutive σX) (hσY : Function.Involutive σY)
@@ -258,7 +270,7 @@ theorem finrank_ker_eq_finrank_ker_restrictEigenspace_add (T : X →L[𝕜] Y) {
     (LinearMap.kerProdMapEquiv _ _).finrank_eq, finrank_prod]
 
 /-- The cokernel of an operator intertwining the involutions has the total dimension of the
-cokernels of its restrictions to the `1`- and `-1`-eigenspaces, when these are finite-dimensional,
+cokernels of its restrictions to the $`1`- and $`-1`-eigenspaces, when these are finite-dimensional,
 since splitting conjugates it to their product. -/
 theorem finrank_coker_eq_finrank_coker_restrictEigenspace_add (T : X →L[𝕜] Y) {σX : X →L[𝕜] X}
     {σY : Y →L[𝕜] Y} (hσX : Function.Involutive σX) (hσY : Function.Involutive σY)
@@ -273,7 +285,7 @@ theorem finrank_coker_eq_finrank_coker_restrictEigenspace_add (T : X →L[𝕜] 
   rw [(LinearMap.cokerEquivOfComp _ _ hconj).finrank_eq, coe_prodMap,
     (LinearMap.cokerProdMapEquiv _ _).finrank_eq, finrank_prod]
 
-/-- The restrictions to the `1`- and `-1`-eigenspaces of an operator intertwining the involutions
+/-- The restrictions to the $`1`- and $`-1`-eigenspaces of an operator intertwining the involutions
 have finite-dimensional kernels and cokernels when the operator does, since splitting conjugates
 it to their product. -/
 theorem finiteDimensional_restrictEigenspace (T : X →L[𝕜] Y) {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y}
@@ -294,15 +306,16 @@ theorem finiteDimensional_restrictEigenspace (T : X →L[𝕜] Y) {σX : X →L[
     Module.Finite.of_surjective (hM := hcoker) _ LinearMap.fst_surjective,
     Module.Finite.of_surjective (hM := hcoker) _ LinearMap.snd_surjective⟩
 
-/-- **The anti-invariant part of an operator with the kernel and cokernel of its invariant part.**
-Let `T` intertwine the involutions `σX` and `σY`, with finite-dimensional kernel and cokernel, and
-let `P` and `Q` be injective operators onto the `1`-eigenspaces which conjugate an operator `T₀` to
-`T`. If the kernels of `T` and `T₀` have the same dimension, and so do their cokernels, then the
-restriction of `T` to the `-1`-eigenspaces is bijective: its kernel and cokernel account for the
-difference between those of `T` and of its restriction to the `1`-eigenspaces, which are those of
-`T₀`. On a cover whose deck transformations determine the involution, with `P` and `Q` the
-pullbacks, this says that an operator with the kernel and cokernel dimensions of the operator
-downstairs is bijective on the sections that are not pulled back. -/
+/-- *The anti-invariant part of an operator with the kernel and cokernel of its invariant part.* Let
+{lean}`T` intertwine the involutions {lean}`σX` and {lean}`σY`, with finite-dimensional kernel and
+cokernel, and let {lean}`P` and {lean}`Q` be injective operators onto the $`1`-eigenspaces which
+conjugate an operator {lean}`T₀` to {lean}`T`. If the kernels of {lean}`T` and {lean}`T₀` have the
+same dimension, and so do their cokernels, then the restriction of {lean}`T` to the
+$`-1`-eigenspaces is bijective: its kernel and cokernel account for the difference between those of
+{lean}`T` and of its restriction to the $`1`-eigenspaces, which are those of {lean}`T₀`. On a cover
+whose deck transformations determine the involution, with {lean}`P` and {lean}`Q` the pullbacks,
+this says that an operator with the kernel and cokernel dimensions of the operator downstairs is
+bijective on the sections that are not pulled back. -/
 theorem bijective_restrictEigenspace_neg_one_of_comp_eq (T : X →L[𝕜] Y) {σX : X →L[𝕜] X}
     {σY : Y →L[𝕜] Y} (hσX : Function.Involutive σX) (hσY : Function.Involutive σY)
     (hT : T.comp σX = σY.comp T) [FiniteDimensional 𝕜 T.ker] [FiniteDimensional 𝕜 (Y ⧸ T.range)]
@@ -339,9 +352,9 @@ variable {𝕜 X Y : Type*} [CommRing 𝕜]
 variable [AddCommGroup X] [Module 𝕜 X] [TopologicalSpace X]
 variable [AddCommGroup Y] [Module 𝕜 Y] [TopologicalSpace Y] [IsTopologicalAddGroup Y]
 
-/-- An isomorphism `g : X ≃L Y` anticommuting with `σX` and `σY`, that is `σY ∘ g = -(g ∘ σX)`,
-maps the `μ`-eigenspace of `σX` isomorphically onto the `-μ`-eigenspace of `σY`, with inverse the
-restriction of `g⁻¹`. -/
+/-- An isomorphism $`g : X \simeq L Y` anticommuting with {lean}`σX` and {lean}`σY`, that is
+{lean}`σY ∘ g = -(g ∘ σX)`, maps the {lean}`μ`-eigenspace of {lean}`σX` isomorphically onto the
+$`-\mu`-eigenspace of {lean}`σY`, with inverse the restriction of $`g^{-1}`. -/
 def restrictEigenspaceNeg (g : X ≃L[𝕜] Y) {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y}
     (hg : σY.comp (g : X →L[𝕜] Y) = -(g : X →L[𝕜] Y).comp σX) (μ : 𝕜) :
     eigenspace (σX : End 𝕜 X) μ ≃L[𝕜] eigenspace (σY : End 𝕜 Y) (-μ) :=
@@ -387,9 +400,9 @@ section Anticommute
 variable {𝕜 X : Type*} [CommRing 𝕜]
 variable [AddCommGroup X] [Module 𝕜 X] [TopologicalSpace X] [IsTopologicalAddGroup X]
 
-/-- A continuous linear map `J` with `J² = -1` anticommuting with `σ` maps the `μ`-eigenspace of
-`σ` isomorphically onto its `-μ`-eigenspace, with inverse `-J`
-(`ContinuousLinearEquiv.restrictEigenspaceNeg` for the isomorphism `J`). -/
+/-- A continuous linear map {lean}`J` with $`J^2 = -1` anticommuting with {lean}`σ` maps the
+{lean}`μ`-eigenspace of {lean}`σ` isomorphically onto its $`-\mu`-eigenspace, with inverse $`-J`
+({name}`ContinuousLinearEquiv.restrictEigenspaceNeg` for the isomorphism {lean}`J`). -/
 def eigenspaceNegEquiv {σ J : X →L[𝕜] X} (hJ : J.comp J = -ContinuousLinearMap.id 𝕜 X)
     (hJσ : σ.comp J = -J.comp σ) (μ : 𝕜) :
     eigenspace (σ : End 𝕜 X) μ ≃L[𝕜] eigenspace (σ : End 𝕜 X) (-μ) :=
@@ -417,10 +430,10 @@ variable [AddCommGroup X'] [Module 𝕜 X'] [TopologicalSpace X'] [IsTopological
 variable [AddCommGroup Y'] [Module 𝕜 Y'] [TopologicalSpace Y'] [IsTopologicalAddGroup Y']
 
 omit [IsTopologicalAddGroup X] [IsTopologicalAddGroup Y] in
-/-- If isomorphisms `g` and `g'` anticommuting with the involutions conjugate an operator `T`
-commuting with them to an operator `T'`, `T' ∘ g = g' ∘ T`, then they conjugate the restriction of
-`T` to the `μ`-eigenspaces to the restriction of `T'` to the `-μ`-eigenspaces
-(`ContinuousLinearEquiv.restrictEigenspaceNeg`). -/
+/-- If isomorphisms {lean}`g` and {lean}`g'` anticommuting with the involutions conjugate an
+operator {lean}`T` commuting with them to an operator {lean}`T'`, $`T' \circ g = g' \circ T`, then
+they conjugate the restriction of {lean}`T` to the {lean}`μ`-eigenspaces to the restriction of
+{lean}`T'` to the $`-\mu`-eigenspaces ({name}`ContinuousLinearEquiv.restrictEigenspaceNeg`). -/
 lemma restrictEigenspace_comp_restrictEigenspaceNeg {T : X →L[𝕜] Y} {T' : X' →L[𝕜] Y'}
     {σX : X →L[𝕜] X} {σY : Y →L[𝕜] Y} {σX' : X' →L[𝕜] X'} {σY' : Y' →L[𝕜] Y'}
     (hT : T.comp σX = σY.comp T) (hT' : T'.comp σX' = σY'.comp T') {g : X ≃L[𝕜] X'}
@@ -432,9 +445,9 @@ lemma restrictEigenspace_comp_restrictEigenspaceNeg {T : X →L[𝕜] Y} {T' : X
   ext x
   simpa using congr($hTg x)
 
-/-- An operator commuting with `σ` and `J` intertwines its restrictions to the `μ`- and
-`-μ`-eigenspaces through `eigenspaceNegEquiv` (the case `g = J` of
-`ContinuousLinearMap.restrictEigenspace_comp_restrictEigenspaceNeg`). -/
+/-- An operator commuting with $`\sigma` and $`J` intertwines its restrictions to the {lean}`μ`- and
+$`-\mu`-eigenspaces through {name}`eigenspaceNegEquiv` (the case $`g = J` of
+{name}`ContinuousLinearMap.restrictEigenspace_comp_restrictEigenspaceNeg`). -/
 lemma restrictEigenspace_comp_eigenspaceNegEquiv (T : X →L[𝕜] Y) {σX JX : X →L[𝕜] X}
     {σY JY : Y →L[𝕜] Y} (hJX : JX.comp JX = -ContinuousLinearMap.id 𝕜 X)
     (hJσX : σX.comp JX = -JX.comp σX) (hJY : JY.comp JY = -ContinuousLinearMap.id 𝕜 Y)
@@ -456,9 +469,9 @@ variable [AddCommGroup Y] [Module 𝕜 Y] [TopologicalSpace Y] [IsTopologicalAdd
 variable [ContinuousConstSMul 𝕜 Y]
 variable {σX JX : X →L[𝕜] X} {σY JY : Y →L[𝕜] Y}
 
-/-- The kernel of an operator commuting with the involutions `σ` and the anticommuting maps `J`
-has twice the dimension of the kernel of its restriction to the `1`-eigenspaces. If the kernel is
-infinite-dimensional, both sides vanish. -/
+/-- The kernel of an operator commuting with the involutions $`\sigma` and the anticommuting maps
+$`J` has twice the dimension of the kernel of its restriction to the $`1`-eigenspaces. If the kernel
+is infinite-dimensional, both sides vanish. -/
 theorem finrank_ker_eq_two_mul_finrank_ker_restrictEigenspace (T : X →L[𝕜] Y)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY)
     (hJX : JX.comp JX = -ContinuousLinearMap.id 𝕜 X) (hJσX : σX.comp JX = -JX.comp σX)
@@ -475,9 +488,9 @@ theorem finrank_ker_eq_two_mul_finrank_ker_restrictEigenspace (T : X →L[𝕜] 
     ((LinearEquiv.refl 𝕜 _).prodCongr (LinearMap.kerEquivOfComp _ _ hswap.symm).symm).finrank_eq,
     finrank_prod_self]
 
-/-- The cokernel of an operator commuting with the involutions `σ` and the anticommuting maps `J`
-has twice the dimension of the cokernel of its restriction to the `1`-eigenspaces. If the cokernel
-is infinite-dimensional, both sides vanish. -/
+/-- The cokernel of an operator commuting with the involutions $`\sigma` and the anticommuting maps
+$`J` has twice the dimension of the cokernel of its restriction to the $`1`-eigenspaces. If the
+cokernel is infinite-dimensional, both sides vanish. -/
 theorem finrank_coker_eq_two_mul_finrank_coker_restrictEigenspace (T : X →L[𝕜] Y)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY)
     (hJX : JX.comp JX = -ContinuousLinearMap.id 𝕜 X) (hJσX : σX.comp JX = -JX.comp σX)
@@ -496,8 +509,8 @@ theorem finrank_coker_eq_two_mul_finrank_coker_restrictEigenspace (T : X →L[�
       (LinearMap.cokerEquivOfComp _ _ hswap.symm).symm).finrank_eq,
     finrank_prod_self]
 
-/-- The index of an operator commuting with the involutions `σ` and the anticommuting maps `J` is
-twice the index of its restriction to the `1`-eigenspaces. -/
+/-- The index of an operator commuting with the involutions $`\sigma` and the anticommuting maps
+$`J` is twice the index of its restriction to the $`1`-eigenspaces. -/
 theorem index_eq_two_mul_index_restrictEigenspace (T : X →L[𝕜] Y)
     (hσX : Function.Involutive σX) (hσY : Function.Involutive σY)
     (hJX : JX.comp JX = -ContinuousLinearMap.id 𝕜 X) (hJσX : σX.comp JX = -JX.comp σX)

@@ -6,37 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail restriction and splitting off the zero term of infinite products and sums
 
 In a complete commutative uniform group, a family that is multipliable (or summable) outside a
-finite index set `S` remains multipliable (or summable) outside any larger finite set `T ⊇ S`.
+finite index set $`S` remains multipliable (or summable) outside any larger finite set
+$`T \supseteq S`.
 
-For a family indexed by a group with zero `G₀`, the product (or sum) over the units `G₀ˣ` is the
-product over `G₀` with the factor at `0` replaced by `1` (or the term at `0` by `0`), and in a
-Hausdorff commutative group with continuous multiplication a multipliable (or summable) family
-over `G₀` is its value at `0` times (or plus) its product (or sum) over `G₀ˣ`.
+For a family indexed by a group with zero $`G_0`, the product (or sum) over the units $`G_0^x` is
+the product over $`G_0` with the factor at $`0` replaced by $`1` (or the term at $`0` by $`0`), and
+in a Hausdorff commutative group with continuous multiplication a multipliable (or summable) family
+over $`G_0` is its value at $`0` times (or plus) its product (or sum) over $`G_0^x`.
 
 ## Main results
 
-* `TauCeti.multipliable_notMem_of_subset`, `TauCeti.summable_notMem_of_subset`: restricting a
-  multipliable or summable family from `{i // i ∉ S}` to `{i // i ∉ T}` for `S ⊆ T`.
-* `TauCeti.tprod_units_eq_tprod_update_zero`, `TauCeti.tsum_units_eq_tsum_update_zero`: the
-  product or sum over the units of a group with zero, with no convergence hypothesis.
-* `Multipliable.tprod_eq_mul_tprod_units`, `Summable.tsum_eq_add_tsum_units` (in the root
-  namespace, for dot notation on `hf : Multipliable f` / `hf : Summable f`):
-  `∏' x, f x = f 0 * ∏' u : G₀ˣ, f u` and `∑' x, f x = f 0 + ∑' u : G₀ˣ, f u`.
+* {forward}`TauCeti.multipliable_notMem_of_subset`, {forward}`TauCeti.summable_notMem_of_subset`:
+  restricting a multipliable or summable family from $`\{i \mid i \notin S\}` to
+  $`\{i \mid i \notin T\}` for $`S \subseteq T`.
+* {forward}`TauCeti.tprod_units_eq_tprod_update_zero`,
+  {forward}`TauCeti.tsum_units_eq_tsum_update_zero`: the product or sum over the units of a group
+  with zero, with no convergence hypothesis.
+* {forward}`Multipliable.tprod_eq_mul_tprod_units`, {forward}`Summable.tsum_eq_add_tsum_units` (in
+  the root namespace, for dot notation on a hypothesis hf stating that $`f` is {name}`Multipliable`
+  / a hypothesis hf stating that $`f` is {name}`Summable`):
+  $`\prod_{x} f(x) = f(0) \cdot \prod_{u \in G_0^\times} f(u)` and
+  $`\sum_{x} f(x) = f(0) + \sum_{u \in G_0^\times} f(u)`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Multipliability outside a finite set `S` implies multipliability outside any larger finite set
-`T ⊇ S`. -/
-@[to_additive /-- Summability outside a finite set `S` implies summability outside any larger
-finite set `T ⊇ S`. -/]
+/-- Multipliability outside a finite set {lean}`S` implies multipliability outside any larger finite
+set $`T \supseteq S`. -/
+@[to_additive /-- Summability outside a finite set {lean}`S` implies summability outside any larger
+finite set $`T \supseteq S`. -/]
 theorem multipliable_notMem_of_subset {ι α : Type*} [CommGroup α] [UniformSpace α]
     [IsUniformGroup α] [CompleteSpace α] {S T : Finset ι} (hST : S ⊆ T) (g : ι → α)
     (hconv : Multipliable fun i : {i // i ∉ S} ↦ g i.val) :
@@ -48,10 +56,10 @@ section Units
 
 variable {G₀ α : Type*} [GroupWithZero G₀]
 
-/-- The product over the units of a group with zero `G₀` is the product over `G₀` with the factor
-at `0` replaced by `1`. No convergence hypothesis is needed. -/
-@[to_additive (dont_translate := G₀) tsum_units_eq_tsum_update_zero /-- The sum over the units
-of a group with zero `G₀` is the sum over `G₀` with the term at `0` replaced by `0`. No
+/-- The product over the units of a group with zero {lean}`G₀` is the product over {lean}`G₀` with
+the factor at $`0` replaced by $`1`. No convergence hypothesis is needed. -/
+@[to_additive (dont_translate := G₀) tsum_units_eq_tsum_update_zero /-- The sum over the units of a
+group with zero {lean}`G₀` is the sum over {lean}`G₀` with the term at $`0` replaced by $`0`. No
 convergence hypothesis is needed. -/]
 theorem tprod_units_eq_tprod_update_zero [DecidableEq G₀] [CommMonoid α] [TopologicalSpace α]
     (f : G₀ → α) :
@@ -71,10 +79,10 @@ section Units
 variable {G₀ α : Type*} [GroupWithZero G₀]
 
 /-- In a Hausdorff commutative group with continuous multiplication, a multipliable family indexed
-by a group with zero `G₀` is its value at `0` times its product over the units `G₀ˣ`. -/
+by a group with zero {lean}`G₀` is its value at $`0` times its product over the units $`G_0^x`. -/
 @[to_additive (dont_translate := G₀) Summable.tsum_eq_add_tsum_units /-- In a Hausdorff
 commutative additive group with continuous addition, a summable family indexed by a group with
-zero `G₀` is its value at `0` plus its sum over the units `G₀ˣ`. -/]
+zero {lean}`G₀` is its value at $`0` plus its sum over the units $`G_0^x`. -/]
 protected theorem Multipliable.tprod_eq_mul_tprod_units [CommGroup α] [TopologicalSpace α]
     [ContinuousMul α] [T2Space α] {f : G₀ → α} (hf : Multipliable f) :
     ∏' x, f x = f 0 * ∏' u : G₀ˣ, f u := by

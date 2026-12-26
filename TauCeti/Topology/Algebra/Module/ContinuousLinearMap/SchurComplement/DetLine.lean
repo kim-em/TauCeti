@@ -9,48 +9,52 @@ public import TauCeti.LinearAlgebra.Determinant.Line
 public import TauCeti.LinearAlgebra.Prod
 public import TauCeti.LinearAlgebra.Quotient.Prod
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant lines of block operators and of their Schur complements
 
-Let `M = (A B; C D) : E₁ × E₂ → F₁ × F₂` be a block operator whose upper left block
-`A : E₁ ≃L F₁` is invertible, with Schur complement `S = D - C A⁻¹ B`. The kernel of `M` is the
-kernel of `S`, through `x ↦ x₂` (`ContinuousLinearEquiv.kerCoprodProdCoprodEquiv`), and the
-cokernel of `M` is the cokernel of `S`, through `[y] ↦ [y₂ - C A⁻¹ y₁]`
-(`ContinuousLinearEquiv.cokerCoprodProdCoprodEquiv`). These induce the isomorphism of determinant
-lines
+Let $`M = \begin{pmatrix} A & B \\ C & D \end{pmatrix} : E_1 \times E_2 \to F_1 \times F_2` be a
+block operator whose upper left block $`A : E_1 \simeq L F_1` is invertible, with Schur complement
+$`S = D - C A^{-1} B`. The kernel of $`M` is the kernel of $`S`, through $`x \mapsto x_2`
+({name}`ContinuousLinearEquiv.kerCoprodProdCoprodEquiv`), and the cokernel of $`M` is the cokernel
+of $`S`, through $`[y] \mapsto [y_2 - C A^{-1} y_1]`
+({name}`ContinuousLinearEquiv.cokerCoprodProdCoprodEquiv`). These induce the isomorphism of
+determinant lines
 
-`det M = det (ker M) ⊗ (det (coker M))^* ≃ det (ker S) ⊗ (det (coker S))^* = det S`
+$`\det M = \det(\ker M) \otimes (\det(\operatorname{coker} M))^* \simeq \det(\ker S) \otimes (\det(\operatorname{coker} S))^* = \det S`
 
-(`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv`). When `S`, hence `M`, is bijective, it
-respects the trivializations given by bijectivity
-(`ContinuousLinearEquiv.detLineEquivOfBijective_detLineCoprodProdCoprodEquiv`).
+({forward}`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv`). When $`S`, hence $`M`, is
+bijective, it respects the trivializations given by bijectivity
+({forward}`ContinuousLinearEquiv.detLineEquivOfBijective_detLineCoprodProdCoprodEquiv`).
 
-Through the LDU factorization `M ∘ U⁻¹ = L ∘ (A ⊕ S)`
-(`ContinuousLinearEquiv.coprod_prod_coprod_comp_shearEquiv_symm`), the inverse isomorphism is the
-transport of determinant lines along this square, after the identification of `det S` with
-`det (A ⊕ S)` through the kernel and cokernel of `S`
-(`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_symm_eq_detLineCongr`).
+Through the LDU factorization $`M \circ U^{-1} = L \circ (A \oplus S)`
+({name}`ContinuousLinearEquiv.coprod_prod_coprod_comp_shearEquiv_symm`), the inverse isomorphism is
+the transport of determinant lines along this square, after the identification of $`\det S` with
+$`\det (A \oplus S)` through the kernel and cokernel of $`S`
+({forward}`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_symm_eq_detLineCongr`).
 
 That this isomorphism carries continuous orientations of families of Schur complements to
 continuous orientations of the block operators is proved in
-`TauCeti.Analysis.Fredholm.DeterminantLine.SchurComplement`.
+{module -checked}`TauCeti.Analysis.Fredholm.DeterminantLine.SchurComplement`.
 
 ## Main definitions and results
 
-* `ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv`: `det M ≃ det S`, with its value
-  `ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_tmul`.
-* `ContinuousLinearEquiv.detLineEquivOfBijective_detLineCoprodProdCoprodEquiv`,
-  `ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_detLineEquivOfBijective_symm_one`: for
-  bijective `S` the isomorphism respects the trivializations given by bijectivity.
-* `ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_symm_eq_detLineCongr`: the inverse
+* {forward}`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv`: $`\det M \simeq \det S`, with its
+  value {forward}`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_tmul`.
+* {forward}`ContinuousLinearEquiv.detLineEquivOfBijective_detLineCoprodProdCoprodEquiv`,
+  {forward}`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_detLineEquivOfBijective_symm_one`:
+  for bijective $`S` the isomorphism respects the trivializations given by bijectivity.
+* {forward}`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv_symm_eq_detLineCongr`: the inverse
   isomorphism through the LDU factorization.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant line bundles).
-* F. Zhang (ed.), *The Schur Complement and Its Applications*, Numerical Methods and
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant line bundles).
+* F. Zhang (ed.), _The Schur Complement and Its Applications_, Numerical Methods and
   Algorithms 4, Springer, 2005, Chapter 1.
 -/
 
@@ -68,10 +72,11 @@ variable {R E₁ E₂ F₁ F₂ : Type*} [CommRing R]
 
 variable (A : E₁ ≃L[R] F₁) (B : E₂ →L[R] F₁) (C : E₁ →L[R] F₂) (D : E₂ →L[R] F₂)
 
-/-- The **determinant line of a block operator** `M = (A B; C D)` whose upper left block `A` is
-invertible **is the determinant line of its Schur complement** `S = D - C A⁻¹ B`. The isomorphism
-is induced by the identifications `ker M ≃ ker S`, `x ↦ x₂`, and `coker M ≃ coker S`,
-`[y] ↦ [y₂ - C A⁻¹ y₁]`. -/
+/-- The *determinant line of a block operator* $`M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}`
+whose upper left block {lean}`A` is invertible *is the determinant line of its Schur complement*
+$`S = D - C A^{-1} B`. The isomorphism is induced by the identifications $`\ker M \simeq \ker S`,
+$`x \mapsto x_2`, and $`\operatorname{coker}(M) \simeq \operatorname{coker}(S)`,
+$`[y] \mapsto [y_2 - C A^{-1} y_1]`. -/
 noncomputable def detLineCoprodProdCoprodEquiv :
     ((((A : E₁ →L[R] F₁).coprod B).prod (C.coprod D) : E₁ × E₂ →L[R] F₁ × F₂) :
         E₁ × E₂ →ₗ[R] F₁ × F₂).detLine ≃ₗ[R]
@@ -84,9 +89,9 @@ theorem detLineCoprodProdCoprodEquiv_def :
       (A.kerCoprodProdCoprodEquiv B C D) (A.cokerCoprodProdCoprodEquiv B C D) :=
   (rfl)
 
-/-- `ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv` on pure tensors: the kernel factor is
-transported along `x ↦ x₂`, and the functional on the cokernel line along the inverse of
-`[y] ↦ [y₂ - C A⁻¹ y₁]`. -/
+/-- {name}`ContinuousLinearEquiv.detLineCoprodProdCoprodEquiv` on pure tensors: the kernel factor is
+transported along $`x \mapsto x_2`, and the functional on the cokernel line along the inverse of
+$`[y] \mapsto [y_2 - C A^{-1} y_1]`. -/
 theorem detLineCoprodProdCoprodEquiv_tmul
     (x : TauCeti.detLine R (((A : E₁ →L[R] F₁).coprod B).prod (C.coprod D)).ker)
     (φ : Dual R (TauCeti.detLine R
@@ -96,8 +101,8 @@ theorem detLineCoprodProdCoprodEquiv_tmul
         (φ ∘ₗ (A.cokerCoprodProdCoprodEquiv B C D).detLineCongr.symm.toLinearMap) :=
   LinearMap.detLineCongrKerCoker_tmul _ _ x φ
 
-/-- **Bijective trivializations.** When the Schur complement `S`, and so the block operator `M`,
-is bijective, the isomorphism `det M ≃ det S` commutes with the identifications of both
+/-- *Bijective trivializations.* When the Schur complement $`S`, and so the block operator $`M`,
+is bijective, the isomorphism $`\det M \simeq \det S` commutes with the identifications of both
 determinant lines with the scalars given by bijectivity. -/
 theorem detLineEquivOfBijective_detLineCoprodProdCoprodEquiv [Nontrivial R]
     (hS : Function.Bijective (A.schurComplement B C D))
@@ -110,8 +115,9 @@ theorem detLineEquivOfBijective_detLineCoprodProdCoprodEquiv [Nontrivial R]
         ((A.bijective_coprod_prod_coprod_iff B C D).2 hS) x :=
   LinearMap.detLineEquivOfBijective_detLineCongrKerCoker _ hS _ _ x
 
-/-- When the Schur complement `S`, and so the block operator `M`, is bijective, the isomorphism
-`det M ≃ det S` sends the generator of `det M` given by bijectivity to that of `det S`. -/
+/-- When the Schur complement $`S`, and so the block operator $`M`, is bijective, the isomorphism
+$`\det M \simeq \det S` sends the generator of $`\det M` given by bijectivity to that of $`\det S`.
+-/
 theorem detLineCoprodProdCoprodEquiv_detLineEquivOfBijective_symm_one [Nontrivial R]
     (hS : Function.Bijective (A.schurComplement B C D)) :
     A.detLineCoprodProdCoprodEquiv B C D ((LinearMap.detLineEquivOfBijective
@@ -126,10 +132,10 @@ section LDU
 
 variable [IsTopologicalAddGroup E₁] [ContinuousAdd E₂]
 
-/-- **The isomorphism through the LDU factorization.** The inverse of `det M ≃ det S` is the
-transport of determinant lines along the square `M ∘ U⁻¹ = L ∘ (A ⊕ S)` of
-`ContinuousLinearEquiv.coprod_prod_coprod_comp_shearEquiv_symm`, after the identification of
-`det S` with `det (A ⊕ S)` through the kernel and cokernel of `S`. -/
+/-- *The isomorphism through the LDU factorization.* The inverse of $`\det M \simeq \det S` is the
+transport of determinant lines along the square $`M \circ U^{-1} = L \circ (A \oplus S)` of
+{name}`ContinuousLinearEquiv.coprod_prod_coprod_comp_shearEquiv_symm`, after the identification of
+$`\det S` with $`\det (A \oplus S)` through the kernel and cokernel of $`S`. -/
 theorem detLineCoprodProdCoprodEquiv_symm_eq_detLineCongr
     (y : ((A.schurComplement B C D : E₂ →L[R] F₂) : E₂ →ₗ[R] F₂).detLine) :
     (A.detLineCoprodProdCoprodEquiv B C D).symm y =

@@ -11,24 +11,28 @@ public import TauCeti.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Order.SuccPred.IntervalSucc
 import Mathlib.Tactic.NormNum.Inv
 import TauCeti.Data.Finset.PairwiseDisjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subseries and signed-series criteria for unconditional summability
 
-In a uniform additive commutative group, finite partial sums are Cauchy exactly when every
-subseries has Cauchy partial sums in its original order
-(`TauCeti.cauchySeq_finset_iff_forall_cauchySeq_subseries`). With completeness, this gives the
-corresponding summability criterion (`TauCeti.summable_iff_forall_summable_conditional_subseries`).
-The converse selects finite blocks outside a fixed neighbourhood of zero, in successive intervals;
-their union is a subseries with non-Cauchy partial sums.
+In a uniform additive commutative group, finite partial sums are Cauchy exactly when every subseries
+has Cauchy partial sums in its original order
+({forward}`TauCeti.cauchySeq_finset_iff_forall_cauchySeq_subseries`). With completeness, this gives
+the corresponding summability criterion
+({forward}`TauCeti.summable_iff_forall_summable_conditional_subseries`). The converse selects finite
+blocks outside a fixed neighbourhood of zero, in successive intervals; their union is a subseries
+with non-Cauchy partial sums.
 
 With a real module structure and continuous scalar multiplication by constants, unconditional
 summability is also equivalent to conditional summability of every signed series
-(`TauCeti.summable_iff_forall_summable_conditional_signed`). Averaging a signed series with the
-original series recovers the corresponding subseries. Complex spaces use restriction of scalars.
+({forward}`TauCeti.summable_iff_forall_summable_conditional_signed`). Averaging a signed series with
+the original series recovers the corresponding subseries. Complex spaces use restriction of scalars.
 
 These are the subseries and signed-series tests in Hytönen, van Neerven, Veraar and Weis,
-*Analysis in Banach Spaces I*, §4.1, pp. 269–272.
+_Analysis in Banach Spaces I_, §4.1, pp. 269–272.
 -/
 
 public section

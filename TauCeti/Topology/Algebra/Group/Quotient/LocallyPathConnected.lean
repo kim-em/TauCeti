@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Connected.LocallyPathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of locally path-connected groups are locally path-connected
 
-The quotient `G ⧸ S` of a locally path-connected topological group by a subgroup carries the
+The quotient $`G / S` of a locally path-connected topological group by a subgroup carries the
 quotient topology, so it is locally path-connected by Mathlib's
-`Quotient.locallyPathConnectedSpace` (`QuotientGroup.instLocallyPathConnectedSpace`, and
-`QuotientAddGroup.instLocallyPathConnectedSpace` for additive groups). Instance search does not
-find that instance on `G ⧸ S` by itself, because the quotient setoid is not syntactically visible.
+{name}`Quotient.locallyPathConnectedSpace` ({forward}`QuotientGroup.instLocallyPathConnectedSpace`,
+and {forward}`QuotientAddGroup.instLocallyPathConnectedSpace` for additive groups). Instance search
+does not find that instance on $`G / S` by itself, because the quotient setoid is not syntactically
+visible.
 -/
 
 public section

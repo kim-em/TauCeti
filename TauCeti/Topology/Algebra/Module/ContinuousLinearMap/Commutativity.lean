@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.LocallyConvex.SeparatingDual
 public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 
+set_option doc.verso true
+
 /-!
 # Commutativity of the continuous endomorphism algebra
 
@@ -24,8 +26,8 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
   [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [ContinuousSMul 𝕜 E] [SeparatingDual 𝕜 E]
 
-/-- In dimension greater than one there are noncommuting rank-one endomorphisms
-of the form `z ↦ f z • x` and `z ↦ f z • y` for the same continuous functional `f`. -/
+/-- In dimension greater than one there are noncommuting rank-one endomorphisms of the form
+$`z \mapsto f z \cdot x` and $`z \mapsto f z \cdot y` for the same continuous functional $`f`. -/
 theorem exists_not_commute_smulRight (h : 1 < Module.rank 𝕜 E) :
     ∃ (f : StrongDual 𝕜 E) (x y : E), ¬ Commute (f.smulRight x) (f.smulRight y) := by
   have := rank_pos_iff_nontrivial.mp (zero_lt_one.trans h)

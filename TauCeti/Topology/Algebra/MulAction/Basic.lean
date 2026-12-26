@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.MulAction
 
+set_option doc.verso true
+
 /-!
 # Continuous actions on individual orbits
 

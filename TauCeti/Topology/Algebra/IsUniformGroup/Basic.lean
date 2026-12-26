@@ -7,14 +7,18 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of locally uniformly convergent families
 
-In a commutative uniform group, a finite product of families converging locally uniformly on a
-set converges locally uniformly to the product of the limits
-(`TendstoLocallyUniformlyOn.finsetProd`, additively `TendstoLocallyUniformlyOn.finsetSum`). This
-iterates Mathlib's `TendstoLocallyUniformlyOn.mul`.
+In a commutative uniform group, a finite product of families converging locally uniformly on a set
+converges locally uniformly to the product of the limits
+({forward}`TendstoLocallyUniformlyOn.finsetProd`, additively
+{forward}`TendstoLocallyUniformlyOn.finsetSum`). This iterates Mathlib's
+{name}`TendstoLocallyUniformlyOn.mul`.
 -/
 
 public section
@@ -24,10 +28,10 @@ open Filter
 variable {α ι κ X : Type*} [UniformSpace α] [CommGroup α] [IsUniformGroup α] [TopologicalSpace X]
   {l : Filter ι} {s : Set X}
 
-/-- A finite product of families converging locally uniformly on `s` converges locally uniformly on
-`s` to the product of the limits. -/
-@[to_additive /-- A finite sum of families converging locally uniformly on `s` converges locally
-uniformly on `s` to the sum of the limits. -/]
+/-- A finite product of families converging locally uniformly on {lean}`s` converges locally
+uniformly on {lean}`s` to the product of the limits. -/
+@[to_additive /-- A finite sum of families converging locally uniformly on {lean}`s` converges
+locally uniformly on {lean}`s` to the sum of the limits. -/]
 theorem TendstoLocallyUniformlyOn.finsetProd {F : κ → ι → X → α} {f : κ → X → α} (t : Finset κ)
     (h : ∀ k ∈ t, TendstoLocallyUniformlyOn (F k) (f k) l s) :
     TendstoLocallyUniformlyOn (fun i x => ∏ k ∈ t, F k i x) (fun x => ∏ k ∈ t, f k x) l s := by

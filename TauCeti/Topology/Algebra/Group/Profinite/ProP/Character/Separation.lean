@@ -9,22 +9,25 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 
 import TauCeti.Algebra.Module.ZMod.Dual
 import TauCeti.Topology.Algebra.Group.Profinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating closed subgroups by finite characters
 
-A closed subgroup of a profinite abelian pro-`p` group is cut out by its continuous characters
-with values in the finite cyclic groups `ZMod (p ^ k)`. Given a point outside the subgroup, first
-enlarge the subgroup by an open normal subgroup while still missing the point. The resulting
-finite quotient is killed by a power of `p`; the `ZMod` dual separates its nonzero elements.
+A closed subgroup of a profinite abelian pro-$`p` group is cut out by its continuous characters with
+values in the finite cyclic groups {forward_lean}`ZMod (p ^ k)`. Given a point outside the subgroup,
+first enlarge the subgroup by an open normal subgroup while still missing the point. The resulting
+finite quotient is killed by a power of $`p`; the {name}`ZMod` dual separates its nonzero elements.
 
 This is the finite duality input used in the class-module argument for a profinite group of strict
 cohomological dimension two.
 
 ## Main result
 
-* `TauCeti.exists_continuous_zmodChar_of_notMem`: a continuous finite `p`-power character is
-  trivial on a prescribed closed subgroup but nontrivial on a prescribed point outside it.
+* {forward}`TauCeti.exists_continuous_zmodChar_of_notMem`: a continuous finite $`p`-power character
+  is trivial on a prescribed closed subgroup but nontrivial on a prescribed point outside it.
 -/
 
 public section
@@ -33,10 +36,10 @@ namespace TauCeti
 
 variable {p : ℕ} [NeZero p]
 
-/-- **Continuous finite `p`-power characters separate points from closed subgroups.** If `I` is a
-closed subgroup of a profinite abelian pro-`p` group and `y ∉ I`, there is a continuous
-character to some `ZMod (p ^ k)` which is trivial on `I` and nontrivial on `y`. The base `p` need
-only be nonzero. -/
+/-- *Continuous finite {lean}`p`-power characters separate points from closed subgroups.* If
+{lean}`I` is a closed subgroup of a profinite abelian pro-{lean}`p` group and $`y \notin I`, there
+is a continuous character to some {forward_lean}`ZMod (p ^ k)` which is trivial on {lean}`I` and
+nontrivial on {lean}`y`. The base {lean}`p` need only be nonzero. -/
 theorem exists_continuous_zmodChar_of_notMem {Y : Type*} [CommGroup Y] [TopologicalSpace Y]
     [IsTopologicalGroup Y] [CompactSpace Y] [TotallyDisconnectedSpace Y]
     (hY : IsProP p Y) (I : Subgroup Y) (hI : IsClosed (I : Set Y)) (y : Y) (hy : y ∉ I) :

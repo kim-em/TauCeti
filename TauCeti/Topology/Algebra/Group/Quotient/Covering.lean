@@ -12,41 +12,44 @@ public import Mathlib.Topology.IsLocalHomeomorph
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.Basic
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.Topology.Homotopy.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coset spaces of a subgroup open in a larger subgroup
 
-Let `G` be a topological group and `H ≤ K` subgroups of `G` such that `H` is open in `K`, for
-instance the identity component of a closed subgroup `K` of a Lie group, or any subgroup of a
-discrete `K`. This file shows that the projection `p : G ⧸ H → G ⧸ K`, `[g] ↦ [g]`, is a local
-homeomorphism (`Subgroup.isLocalHomeomorph_quotientMapOfLE`). Choose a neighbourhood `V` of `1`
-with `V⁻¹ V ∩ K ⊆ H`; then `p` is injective on the open image of `g V` in `G ⧸ H`, since two of its
-points `[g v]` and `[g v']` with the same image in `G ⧸ K` differ by `v⁻¹ v' ∈ K ∩ V⁻¹ V ⊆ H`. As
-`p` is moreover open and continuous, it is a local homeomorphism. Its fibres are the cosets of
-`H` in `K`, which are discrete.
+Let $`G` be a topological group and $`H \le K` subgroups of $`G` such that $`H` is open in $`K`, for
+instance the identity component of a closed subgroup $`K` of a Lie group, or any subgroup of a
+discrete $`K`. This file shows that the projection $`p : G / H \to G / K`, $`[g] \mapsto [g]`, is a
+local homeomorphism ({forward}`Subgroup.isLocalHomeomorph_quotientMapOfLE`). Choose a neighbourhood
+$`V` of $`1` with $`V^{-1} V \cap K \subseteq H`; then $`p` is injective on the open image of $`g V`
+in $`G / H`, since two of its points $`[g v]` and $`[g v']` with the same image in $`G / K` differ
+by $`v^{-1} v' \in K \cap V^{-1} V \subseteq H`. As $`p` is moreover open and continuous, it is a
+local homeomorphism. Its fibres are the cosets of $`H` in $`K`, which are discrete.
 
-When `G ⧸ H` is compact and `K` is closed, both coset spaces are Hausdorff, and a local
+When $`G / H` is compact and $`K` is closed, both coset spaces are Hausdorff, and a local
 homeomorphism from a compact Hausdorff space to a Hausdorff space is a covering map (Mathlib's
-`isLocalHomeomorph_iff_isCoveringMap`), so `p` is a covering map
-(`Subgroup.isCoveringMap_quotientMapOfLE`). Its typical use is the comparison of coset spaces: if
-moreover `G ⧸ H` is path-connected and `G ⧸ K` is simply connected, then the covering `p` is
-injective (`IsCoveringMap.injective`), so `H = K`
-(`Subgroup.eq_of_isOpen_subgroupOf_of_simplyConnectedSpace`). For instance, a maximal torus `T`
-of a compact connected Lie group `G` is open in its centralizer `C`, as both have the Lie algebra of
-`T`, and `G ⧸ C` is a simply connected coadjoint orbit, so `T = C`.
+{name}`isLocalHomeomorph_iff_isCoveringMap`), so $`p` is a covering map
+({forward}`Subgroup.isCoveringMap_quotientMapOfLE`). Its typical use is the comparison of coset
+spaces: if moreover $`G / H` is path-connected and $`G / K` is simply connected, then the covering
+$`p` is injective ({name}`IsCoveringMap.injective`), so $`H = K`
+({forward}`Subgroup.eq_of_isOpen_subgroupOf_of_simplyConnectedSpace`). For instance, a maximal torus
+$`T` of a compact connected Lie group $`G` is open in its centralizer $`C`, as both have the Lie
+algebra of $`T`, and $`G / C` is a simply connected coadjoint orbit, so $`T = C`.
 
 ## Main results
 
-* `Subgroup.isLocalHomeomorph_quotientMapOfLE`: for `H ≤ K` with `H` open in `K`, the projection
-  `G ⧸ H → G ⧸ K` is a local homeomorphism.
-* `Subgroup.isCoveringMap_quotientMapOfLE`: if moreover `K` is closed and `G ⧸ H` is compact, it is
-  a covering map.
-* `Subgroup.eq_of_isOpen_subgroupOf_of_simplyConnectedSpace`: if moreover `G ⧸ H` is
-  path-connected and `G ⧸ K` is simply connected, then `H = K`.
+* {forward}`Subgroup.isLocalHomeomorph_quotientMapOfLE`: for $`H \le K` with $`H` open in $`K`, the
+  projection $`G / H \to G / K` is a local homeomorphism.
+* {forward}`Subgroup.isCoveringMap_quotientMapOfLE`: if moreover $`K` is closed and $`G / H` is
+  compact, it is a covering map.
+* {forward}`Subgroup.eq_of_isOpen_subgroupOf_of_simplyConnectedSpace`: if moreover $`G / H` is
+  path-connected and $`G / K` is simply connected, then $`H = K`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press 2002, Section 1.3 (covering spaces
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press 2002, Section 1.3 (covering spaces
   and the lifting criterion).
 -/
 
@@ -58,11 +61,11 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {H K : Subgroup G}
 
-/-- **The projection to the coset space of a larger subgroup is a local homeomorphism** when the
-smaller subgroup is open in the larger one: for `H ≤ K` with `H` open in `K`, the projection
-`G ⧸ H → G ⧸ K`, `[g] ↦ [g]`, is a local homeomorphism. -/
-@[to_additive /-- **The projection to the coset space of a larger additive subgroup is a local
-homeomorphism** when the smaller subgroup is open in the larger one. -/]
+/-- *The projection to the coset space of a larger subgroup is a local homeomorphism* when the
+smaller subgroup is open in the larger one: for $`H \le K` with {lean}`H` open in {lean}`K`, the
+projection $`G / H \to G / K`, $`[g] \mapsto [g]`, is a local homeomorphism. -/
+@[to_additive /-- *The projection to the coset space of a larger additive subgroup is a local
+homeomorphism* when the smaller subgroup is open in the larger one. -/]
 theorem isLocalHomeomorph_quotientMapOfLE (h : H ≤ K)
     (hH : IsOpen (H.subgroupOf K : Set K)) : IsLocalHomeomorph (quotientMapOfLE h) := by
   -- A neighbourhood `U` of `1` meets `K` only inside `H`, and `V⁻¹ V ⊆ U`.
@@ -99,12 +102,12 @@ theorem isLocalHomeomorph_quotientMapOfLE (h : H ≤ K)
     exact (IsOpenMap.of_comp QuotientGroup.continuous_mk QuotientGroup.mk_surjective
       (QuotientGroup.isOpenMap_coe (N := K))).domRestrict hWo
 
-/-- **The projection to the coset space of a larger subgroup is a covering map** when the smaller
-subgroup is open in the larger one, the larger one is closed and the smaller coset space is
-compact: for `H ≤ K` with `H` open in the closed subgroup `K` and `G ⧸ H` compact, the projection
-`G ⧸ H → G ⧸ K`, `[g] ↦ [g]`, is a covering map. -/
-@[to_additive /-- **The projection to the coset space of a larger additive subgroup is a covering
-map** when the smaller subgroup is open in the larger one, the larger one is closed and the smaller
+/-- *The projection to the coset space of a larger subgroup is a covering map* when the smaller
+subgroup is open in the larger one, the larger one is closed and the smaller coset space is compact:
+for $`H \le K` with {lean}`H` open in the closed subgroup {lean}`K` and $`G / H` compact, the
+projection $`G / H \to G / K`, $`[g] \mapsto [g]`, is a covering map. -/
+@[to_additive /-- *The projection to the coset space of a larger additive subgroup is a covering
+map* when the smaller subgroup is open in the larger one, the larger one is closed and the smaller
 coset space is compact. -/]
 theorem isCoveringMap_quotientMapOfLE [CompactSpace (G ⧸ H)] (h : H ≤ K)
     (hK : IsClosed (K : Set G)) (hH : IsOpen (H.subgroupOf K : Set K)) :
@@ -113,12 +116,12 @@ theorem isCoveringMap_quotientMapOfLE [CompactSpace (G ⧸ H)] (h : H ≤ K)
   have : IsClosed (H : Set G) := isClosed_of_isOpen_subgroupOf h hK hH
   exact isLocalHomeomorph_iff_isCoveringMap.mp (isLocalHomeomorph_quotientMapOfLE h hH)
 
-/-- **A subgroup open in a larger subgroup with simply connected coset space is equal to it**,
-when its own coset space is compact and path-connected: if `H ≤ K` with `H` open in the closed
-subgroup `K`, `G ⧸ H` compact and path-connected and `G ⧸ K` simply connected, then `H = K`. The
-covering map `G ⧸ H → G ⧸ K` then has a single sheet. -/
-@[to_additive /-- **An additive subgroup open in a larger additive subgroup with simply connected
-coset space is equal to it**, when its own coset space is compact and path-connected. -/]
+/-- *A subgroup open in a larger subgroup with simply connected coset space is equal to it*, when
+its own coset space is compact and path-connected: if $`H \le K` with {lean}`H` open in the closed
+subgroup {lean}`K`, $`G / H` compact and path-connected and $`G / K` simply connected, then
+$`H = K`. The covering map $`G / H \to G / K` then has a single sheet. -/
+@[to_additive /-- *An additive subgroup open in a larger additive subgroup with simply connected
+coset space is equal to it*, when its own coset space is compact and path-connected. -/]
 theorem eq_of_isOpen_subgroupOf_of_simplyConnectedSpace [CompactSpace (G ⧸ H)]
     [PathConnectedSpace (G ⧸ H)] [SimplyConnectedSpace (G ⧸ K)] (h : H ≤ K)
     (hK : IsClosed (K : Set G)) (hH : IsOpen (H.subgroupOf K : Set K)) : H = K := by

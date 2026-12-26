@@ -8,36 +8,42 @@ module
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Projective
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Pointed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The free pro-`p` group on a pointed space is projective
+# The free pro-$`p` group on a pointed space is projective
 
-Let `F = F_p(X, x₀)` be the free pro-`p` group on a pointed topological space, that is the free
-pro-`C` group `TauCeti.freeProCPointed C x₀` for `C` the class of finite `p`-groups. A finite
-embedding problem for `F` with `p`-group kernel is a continuous surjection `π : F ↠ Q` onto a
-finite group together with a surjection `α : E ↠ Q` of finite groups whose kernel is a `p`-group.
-Since `Q` is a continuous finite quotient of the pro-`p` group `F`, it is a `p`-group, and then so
-is `E`. A set-theoretic section of `α` normalised at `1`, composed with `π ∘ of`, is a continuous
-map `X → E` killing `x₀`, because `Q` and `E` are discrete; the universal property of `F` extends
-it to a continuous homomorphism `F → E`, which solves the problem because both composites agree on
-the generators. So `F` solves every finite embedding problem with `p`-group kernel, and the
-inverse-limit assembly of compatible finite solutions makes it projective: every continuous
-homomorphism from `F` into a quotient of a profinite pro-`p` group lifts continuously.
+Let $`F = F_p(X, x_0)` be the free pro-$`p` group on a pointed topological space, that is the free
+pro-$`C` group {name}`TauCeti.freeProCPointed` at $`C` and $`x_0`, for $`C` the class of finite
+$`p`-groups. A finite embedding problem for $`F` with $`p`-group kernel is a continuous surjection
+$`\pi : F \twoheadrightarrow Q` onto a finite group together with a surjection
+$`\alpha : E \twoheadrightarrow Q` of finite groups whose kernel is a $`p`-group. Since $`Q` is a
+continuous finite quotient of the pro-$`p` group $`F`, it is a $`p`-group, and then so is $`E`. A
+set-theoretic section of $`\alpha` normalised at $`1`, composed with $`\pi \circ of`, is a
+continuous map $`X \to E` killing $`x_0`, because $`Q` and $`E` are discrete; the universal property
+of $`F` extends it to a continuous homomorphism $`F \to E`, which solves the problem because both
+composites agree on the generators. So $`F` solves every finite embedding problem with $`p`-group
+kernel, and the inverse-limit assembly of compatible finite solutions makes it projective: every
+continuous homomorphism from $`F` into a quotient of a profinite pro-$`p` group lifts continuously.
 
-Neither compactness of `X` nor any bound on its size is used: the universal property of
-`freeProCPointed` holds for every pointed topological space. For the free pro-`p` group on a
-discrete type the same statements are `TauCeti.hasPGroupSolutions_freeProP` and its corollary.
+Neither compactness of $`X` nor any bound on its size is used: the universal property of
+{forward_lean (ns := TauCeti)}`freeProCPointed` holds for every pointed topological space. For the
+free pro-$`p` group on a discrete type the same statements are
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.EmbeddingProblem")}`TauCeti.hasPGroupSolutions_freeProP`
+and its corollary.
 
 ## Main results
 
-* `TauCeti.hasPGroupSolutions_freeProCPointed`: `F_p(X, x₀)` solves every finite embedding problem
-  with `p`-group kernel.
-* `TauCeti.isProjective_freeProCPointed`: `F_p(X, x₀)` is projective.
+* {forward}`TauCeti.hasPGroupSolutions_freeProCPointed`: $`F_p(X, x_0)` solves every finite
+  embedding problem with $`p`-group kernel.
+* {forward}`TauCeti.isProjective_freeProCPointed`: $`F_p(X, x_0)` is projective.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §5.9.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Chapter 7.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §5.9.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Chapter 7.
 -/
 
 public section
@@ -50,10 +56,11 @@ open freeProCPointed
 
 variable (p : ℕ) {X : Type u} [TopologicalSpace X] (x₀ : X)
 
-/-- **The free pro-`p` group on a pointed space solves the finite embedding problems with
-`p`-group kernel**: for every continuous surjection `π : F_p(X, x₀) ↠ Q` onto a finite group and
-every surjection `α : E ↠ Q` of finite groups with `ker α` a `p`-group, some continuous
-homomorphism `β : F_p(X, x₀) → E` satisfies `α ∘ β = π`. -/
+/-- *The free pro-{lean}`p` group on a pointed space solves the finite embedding problems with
+{lean}`p`-group kernel*: for every continuous surjection $`\pi : F_p(X, x_0) \twoheadrightarrow Q`
+onto a finite group and every surjection $`\alpha : E \twoheadrightarrow Q` of finite groups with
+$`\ker \alpha` a {lean}`p`-group, some continuous homomorphism $`\beta : F_p(X, x_0) \to E`
+satisfies $`\alpha \circ \beta = \pi`. -/
 theorem hasPGroupSolutions_freeProCPointed :
     HasPGroupSolutions p (freeProCPointed (finiteGroupClassP.{u} p) x₀) := by
   classical
@@ -87,8 +94,8 @@ theorem hasPGroupSolutions_freeProCPointed :
     ⟨(lift hE' t ht ht₀).toMonoidHom.continuous_iff_isOpen_ker.mp (lift hE' t ht ht₀).continuous,
       MonoidHom.ext fun g ↦ DFunLike.congr_fun hcomp g⟩⟩
 
-/-- **The free pro-`p` group on a pointed space is projective**: every continuous homomorphism
-from `F_p(X, x₀)` into a quotient of a profinite pro-`p` group lifts continuously, with the
+/-- *The free pro-{lean}`p` group on a pointed space is projective*: every continuous homomorphism
+from $`F_p(X, x_0)` into a quotient of a profinite pro-{lean}`p` group lifts continuously, with the
 covering group and the quotient in arbitrary universes. -/
 theorem isProjective_freeProCPointed :
     IsProjective.{u, v, w} p (freeProCPointed (finiteGroupClassP.{u} p) x₀) :=

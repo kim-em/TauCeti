@@ -9,79 +9,92 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.Abelianization
 import TauCeti.RingTheory.Valuation.FinsetDvd
 import TauCeti.LinearAlgebra.Quotient.Pi.SpanSingleton
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.ScaleCoord
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elementary automorphisms of a free pro-`p` group and the exponent vector of a relator
+# Elementary automorphisms of a free pro-$`p` group and the exponent vector of a relator
 
-Let `F = freeProP p X` be the free pro-`p` group on a type `X`. This file studies the two kinds of
-elementary automorphisms of `F` that act on the exponent vector `TauCeti.freeProP.exponentSum` in
-`ℤ_p^X` through elementary matrices, computes that action, and uses them, for `X` finite, to
-normalise the exponent vector of an arbitrary element of `F`:
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a type
+$`X`. This file studies the two kinds of elementary automorphisms of $`F` that act on the exponent
+vector {name}`TauCeti.freeProP.exponentSum` in $`\mathbb{Z}_p^X` through elementary matrices,
+computes that action, and uses them, for $`X` finite, to normalise the exponent vector of an
+arbitrary element of $`F`:
 
-* `TauCeti.freeProP.congr σ`, for a bijection `σ` of the generating type, permutes the generators;
-  it permutes the coordinates of the exponent vector.
-* `TauCeti.freeProP.transvection x₀ x hx a`, for `x ≠ x₀` and a `p`-adic exponent `a`, sends the
-  generator at `x₀` to `x₀ · x ^ a` and fixes the other generators; its inverse is the transvection
-  with exponent `-a`, and it adds `a` times the coordinate at `x₀` to the coordinate at `x` of the
-  exponent vector.
-* `TauCeti.freeProP.dilation x₀ u`, for a unit `u` of `ℤ_p`, raises the generator at `x₀` to its
-  `p`-adic power `u` and fixes the other generators; its inverse is the dilation by `u⁻¹`, and it
-  multiplies the coordinate at `x₀` of the exponent vector by `u`.
+* {forward_lean}`TauCeti.freeProP.congr σ`, for a bijection $`\sigma` of the generating type,
+  permutes the generators; it permutes the coordinates of the exponent vector.
+* {forward}`TauCeti.freeProP.transvection` applied to x₀, x, hx and a, for $`x \ne x_0` and a
+  $`p`-adic exponent $`a`, sends the generator at $`x_0` to $`x_0 \cdot x^a` and fixes the other
+  generators; its inverse is the transvection with exponent $`-a`, and it adds $`a` times the
+  coordinate at $`x_0` to the coordinate at $`x` of the exponent vector.
+* {forward}`TauCeti.freeProP.dilation` applied to x₀ and u, for a unit $`u` of $`\mathbb{Z}_p`,
+  raises the generator at $`x_0` to its $`p`-adic power $`u` and fixes the other generators; its
+  inverse is the dilation by $`u^{-1}`, and it multiplies the coordinate at $`x_0` of the exponent
+  vector by $`u`.
 
-It also defines the composite `TauCeti.freeProP.symplecticTransvection hn3 c` of two transvections
-of the free pro-`p` group on `n ≥ 4` generators, `x₂ ↦ x₂ x₄^c` and `x₃ ↦ x₃ x₁^{-c}`, which fixes
-the other generators; this is the change of basis of Labute's classification of the dyadic
-Demushkin groups of even rank, where it preserves the class of the relator modulo `λ_2`.
+It also defines the composite {forward}`TauCeti.freeProP.symplecticTransvection` applied to hn3 and
+c of two transvections of the free pro-$`p` group on $`n \ge 4` generators, $`x_2 \mapsto x_2 x_4^c`
+and $`x_3 \mapsto x_3 x_1^{-c}`, which fixes the other generators; this is the change of basis of
+Labute's classification of the dyadic Demushkin groups of even rank, where it preserves the class of
+the relator modulo $`\lambda_2`.
 
 The normalisation is the elimination step of Labute's classification of Demushkin groups: if the
-exponent vector of `r ∈ F` is `q • w` with `w x₀ = 1`, then some automorphism `e` of `F` has
-`exponentSum (e r) = q e_{x₀}`, that is `e r ∈ x₀ ^ q · [F, F]` by
-`TauCeti.freeProP.toAdd_exponentSum_eq_single_iff`
-(`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_eq_smul`). Since `ℤ_p`
-is a valuation ring, some coordinate of the exponent vector divides all the others, so every `r`
-admits such a normalisation, with the pivot coordinate placed at any prescribed generator
-(`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_forall_dvd`,
-`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single`). For a one-relator
-pro-`p` group `⟨X ∣ r⟩` this is the statement that, after a change of basis of `F`, the relator is
-`x₀ ^ q` times an element of the closed commutator subgroup, where `q` generates the ideal of
-`ℤ_p` spanned by the exponent sums of `r`; the abelianization of the group is then
-`ℤ_p^{X ∖ {x₀}} × ℤ_p ⧸ q ℤ_p`, so `q` is the coordinate whose `p`-adic valuation the one-relator
-abelianization structure theorem reads off.
+exponent vector of $`r \in F` is $`q \cdot w` with $`w x_0 = 1`, then some automorphism $`e` of $`F`
+has $`\operatorname{exponentSum}(e(r)) = q(e_{x_0})`, that is $`e r \in x_0^q \cdot [F, F]` by
+{name}`TauCeti.freeProP.toAdd_exponentSum_eq_single_iff`
+({forward}`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_eq_smul`).
+Since $`\mathbb{Z}_p` is a valuation ring, some coordinate of the exponent vector divides all the
+others, so every $`r` admits such a normalisation, with the pivot coordinate placed at any
+prescribed generator
+({forward}`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_forall_dvd`,
+{forward}`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single`). For a
+one-relator pro-$`p` group $`\langle X \mid r\rangle` this is the statement that, after a change of
+basis of $`F`, the relator is $`x_0^q` times an element of the closed commutator subgroup, where
+$`q` generates the ideal of $`\mathbb{Z}_p` spanned by the exponent sums of $`r`; the abelianization
+of the group is then $`\mathbb{Z}_p^{X \setminus \{x_0\}} \times \mathbb{Z}_p / q \mathbb{Z}_p`, so
+$`q` is the coordinate whose $`p`-adic valuation the one-relator abelianization structure theorem
+reads off.
 
 ## Main definitions
 
-* `TauCeti.freeProP.transvection`: the automorphism `x₀ ↦ x₀ · x ^ a` of `freeProP p X`.
-* `TauCeti.freeProP.dilation`: the automorphism `x₀ ↦ x₀ ^ u` of `freeProP p X`, for a unit `u`.
-* `TauCeti.freeProP.symplecticTransvection`: the automorphism `x₂ ↦ x₂ x₄^c`, `x₃ ↦ x₃ x₁^{-c}` of
-  `freeProP p (Fin n)`, for `n ≥ 4`.
+* {forward}`TauCeti.freeProP.transvection`: the automorphism $`x_0 \mapsto x_0 \cdot x^a` of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP p X`.
+* {forward}`TauCeti.freeProP.dilation`: the automorphism $`x_0 \mapsto x_0^u` of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP p X`, for a unit $`u`.
+* {forward}`TauCeti.freeProP.symplecticTransvection`: the automorphism $`x_2 \mapsto x_2 x_4^c`,
+  $`x_3 \mapsto x_3 x_1^{-c}` of {forward_lean (ns := TauCeti.freeProP)}`freeProP p (Fin n)`, for
+  $`n \ge 4`.
 
 ## Main results
 
-* `TauCeti.freeProP.transvection_symm`, `TauCeti.freeProP.transvection_zero`,
-  `TauCeti.freeProP.transvection_add`: the transvections at fixed `x₀, x` form a one-parameter
-  group of automorphisms.
-* `TauCeti.freeProP.dilation_symm`, `TauCeti.freeProP.dilation_one`,
-  `TauCeti.freeProP.dilation_mul`: the dilations at a fixed generator form a group of
-  automorphisms indexed by `ℤ_pˣ`.
-* `TauCeti.freeProP.toAdd_exponentSum_congr`, `TauCeti.freeProP.toAdd_exponentSum_transvection`,
-  `TauCeti.freeProP.toAdd_exponentSum_dilation`: the exponent vectors of the images under the
-  three elementary automorphisms.
-* `TauCeti.freeProP.symplecticTransvection_freeProPGen_one`,
-  `TauCeti.freeProP.symplecticTransvection_freeProPGen_two`,
-  `TauCeti.freeProP.symplecticTransvection_freeProPGen_of_ne`: the values of the symplectic
+* {forward}`TauCeti.freeProP.transvection_symm`, {forward}`TauCeti.freeProP.transvection_zero`,
+  {forward}`TauCeti.freeProP.transvection_add`: the transvections at fixed $`x_0, x` form a
+  one-parameter group of automorphisms.
+* {forward}`TauCeti.freeProP.dilation_symm`, {forward}`TauCeti.freeProP.dilation_one`,
+  {forward}`TauCeti.freeProP.dilation_mul`: the dilations at a fixed generator form a group of
+  automorphisms indexed by $`\mathbb{Z}_p^x`.
+* {forward}`TauCeti.freeProP.toAdd_exponentSum_congr`,
+  {forward}`TauCeti.freeProP.toAdd_exponentSum_transvection`,
+  {forward}`TauCeti.freeProP.toAdd_exponentSum_dilation`: the exponent vectors of the images under
+  the three elementary automorphisms.
+* {forward}`TauCeti.freeProP.symplecticTransvection_freeProPGen_one`,
+  {forward}`TauCeti.freeProP.symplecticTransvection_freeProPGen_two`,
+  {forward}`TauCeti.freeProP.symplecticTransvection_freeProPGen_of_ne`: the values of the symplectic
   transvection pair on the generators.
-* `TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_eq_smul`: if the
-  exponent vector of `r` is `q • w` with `w x₀ = 1`, an automorphism of `freeProP p X` carries `r`
-  to an element with exponent vector `q e_{x₀}`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single`: every element of
-  `freeProP p X`, for `X` finite, is carried by an automorphism to an element whose exponent
-  vector is supported at a prescribed generator, with value a coordinate of the original exponent
-  vector dividing all the others.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_eq_smul`: if
+  the exponent vector of $`r` is $`q \cdot w` with $`w x_0 = 1`, an automorphism of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` carries $`r` to an element with exponent
+  vector $`q e_{x_0}`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_toAdd_exponentSum_eq_single`: every element
+  of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X`, for $`X` finite, is carried by an
+  automorphism to an element whose exponent vector is supported at a prescribed generator, with
+  value a coordinate of the original exponent vector dividing all the others.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 3.3.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 3.3.
 -/
 
 public section
@@ -98,8 +111,8 @@ namespace freeProP
 
 /-! ### Permuting the generators -/
 
-/-- **Permuting the generators permutes the exponent vector**: the exponent vector of `congr σ y`
-is the exponent vector of `y` composed with `σ⁻¹`. -/
+/-- *Permuting the generators permutes the exponent vector*: the exponent vector of
+{lean}`congr σ y` is the exponent vector of {lean}`y` composed with $`\sigma^{-1}`. -/
 @[simp]
 theorem toAdd_exponentSum_congr (σ : X ≃ Y) (y : freeProP p X) :
     (exponentSum p Y (congr σ y)).toAdd = (exponentSum p X y).toAdd ∘ σ.symm := by
@@ -128,8 +141,8 @@ theorem toAdd_exponentSum_congr (σ : X ≃ Y) (y : freeProP p X) :
 section Transvection
 
 open scoped Classical in
-/-- The lifts of the families `x₀ ↦ x₀ · x ^ a` compose by adding the exponents: the composition
-law behind `TauCeti.freeProP.transvection`. -/
+/-- The lifts of the families $`x_0 \mapsto x_0 \cdot x^a` compose by adding the exponents: the
+composition law behind {forward}`TauCeti.freeProP.transvection`. -/
 private theorem lift_update_mul_padicPow_comp {x₀ x : X} (hx : x ≠ x₀) (a b : ℤ_[p]) :
     (lift (isProP_freeProP p X)
         (Function.update of x₀ (of x₀ * (isProP_freeProP p X).padicPow (of x) b))).comp
@@ -153,7 +166,7 @@ private theorem lift_update_mul_padicPow_comp {x₀ x : X} (hx : x ≠ x₀) (a 
     · rw [Function.update_of_ne hx', Function.update_of_ne hx', lift_of, Function.update_of_ne hx']
 
 open scoped Classical in
-/-- The lift of the family `x₀ ↦ x₀ · x ^ 0` is the identity. -/
+/-- The lift of the family $`x_0 \mapsto x_0 \cdot x^0` is the identity. -/
 private theorem lift_update_mul_padicPow_zero (x₀ x : X) :
     lift (isProP_freeProP p X)
         (Function.update of x₀ (of x₀ * (isProP_freeProP p X).padicPow (of x) 0)) =
@@ -163,12 +176,13 @@ private theorem lift_update_mul_padicPow_zero (x₀ x : X) :
     rfl
 
 open scoped Classical in
-/-- **The transvection `x₀ ↦ x₀ · x ^ a`** of the free pro-`p` group on `X`, for generators
-`x ≠ x₀` and a `p`-adic exponent `a`: the continuous automorphism sending the generator at `x₀` to
-`x₀ · x ^ a` and fixing every other generator. Its inverse is the transvection with exponent `-a`
-(`TauCeti.freeProP.transvection_symm`). On the exponent vectors in `ℤ_p^X` it is the elementary
-matrix adding `a` times the coordinate at `x₀` to the coordinate at `x`
-(`TauCeti.freeProP.toAdd_exponentSum_transvection`). -/
+/-- *The transvection $`x_0 \mapsto x_0 \cdot x^a`* of the free pro-{lean}`p` group on {lean}`X`,
+for generators $`x \ne x_0` and a {lean}`p`-adic exponent {lean}`a`: the continuous automorphism
+sending the generator at {lean}`x₀` to $`x_0 \cdot x^a` and fixing every other generator. Its
+inverse is the transvection with exponent $`-a` ({forward}`TauCeti.freeProP.transvection_symm`). On
+the exponent vectors in $`\mathbb{Z}_p^X` it is the elementary matrix adding {lean}`a` times the
+coordinate at {lean}`x₀` to the coordinate at {lean}`x`
+({forward}`TauCeti.freeProP.toAdd_exponentSum_transvection`). -/
 noncomputable def transvection (x₀ x : X) (hx : x ≠ x₀) (a : ℤ_[p]) :
     freeProP p X ≃ₜ* freeProP p X where
   toFun := lift (isProP_freeProP p X)
@@ -189,8 +203,8 @@ noncomputable def transvection (x₀ x : X) (hx : x ≠ x₀) (a : ℤ_[p]) :
 
 variable {x₀ x : X} (hx : x ≠ x₀) (a : ℤ_[p])
 
-/-- The transvection `x₀ ↦ x₀ · x ^ a` is the lift of the family sending `x₀` to `x₀ · x ^ a` and
-every other generator to itself. -/
+/-- The transvection $`x_0 \mapsto x_0 \cdot x^a` is the lift of the family sending {lean}`x₀` to
+$`x_0 \cdot x^a` and every other generator to itself. -/
 theorem coe_transvection [DecidableEq X] :
     ⇑(transvection x₀ x hx a) = ⇑(lift (isProP_freeProP p X)
       (Function.update of x₀ (of x₀ * (isProP_freeProP p X).padicPow (of x) a))) := by
@@ -198,38 +212,40 @@ theorem coe_transvection [DecidableEq X] :
   obtain rfl := Subsingleton.elim ‹DecidableEq X› (Classical.decEq X)
   rfl
 
-/-- The transvection `x₀ ↦ x₀ · x ^ a` sends the generator at `x₀` to `x₀ · x ^ a`. -/
+/-- The transvection $`x_0 \mapsto x_0 \cdot x^a` sends the generator at {lean}`x₀` to
+$`x_0 \cdot x^a`. -/
 @[simp]
 theorem transvection_of_self :
     transvection x₀ x hx a (of x₀) = of x₀ * (isProP_freeProP p X).padicPow (of x) a := by
   classical
   rw [coe_transvection, lift_of, Function.update_self]
 
-/-- The transvection `x₀ ↦ x₀ · x ^ a` fixes the generators other than `x₀`. -/
+/-- The transvection $`x_0 \mapsto x_0 \cdot x^a` fixes the generators other than {lean}`x₀`. -/
 @[simp]
 theorem transvection_of_of_ne {x' : X} (hx' : x' ≠ x₀) :
     transvection x₀ x hx a (of x') = of x' := by
   classical
   rw [coe_transvection, lift_of, Function.update_of_ne hx']
 
-/-- The inverse of the transvection `x₀ ↦ x₀ · x ^ a` is the transvection `x₀ ↦ x₀ · x ^ (-a)`. -/
+/-- The inverse of the transvection $`x_0 \mapsto x_0 \cdot x^a` is the transvection
+$`x_0 \mapsto x_0 \cdot x^{-a}`. -/
 @[simp]
 theorem transvection_symm : (transvection x₀ x hx a).symm = transvection x₀ x hx (-a) :=
   ContinuousMulEquiv.ext fun _ ↦ rfl
 
-/-- The transvection with exponent `0` is the identity. -/
+/-- The transvection with exponent $`0` is the identity. -/
 @[simp]
 theorem transvection_zero : transvection x₀ x hx 0 = ContinuousMulEquiv.refl (freeProP p X) :=
   ContinuousMulEquiv.ext fun y ↦ DFunLike.congr_fun (lift_update_mul_padicPow_zero x₀ x) y
 
-/-- **Transvections at fixed `x₀, x` compose by adding the exponents.** -/
+/-- *Transvections at fixed $`x_0, x` compose by adding the exponents.* -/
 theorem transvection_add (b : ℤ_[p]) :
     transvection x₀ x hx (a + b) = (transvection x₀ x hx a).trans (transvection x₀ x hx b) :=
   ContinuousMulEquiv.ext fun y ↦ (DFunLike.congr_fun (lift_update_mul_padicPow_comp hx a b) y).symm
 
-/-- **The exponent vector under a transvection.** The transvection `x₀ ↦ x₀ · x ^ a` adds `a`
-times the coordinate at `x₀` to the coordinate at `x` of the exponent vector, and leaves the other
-coordinates unchanged. -/
+/-- *The exponent vector under a transvection.* The transvection $`x_0 \mapsto x_0 \cdot x^a` adds
+{lean}`a` times the coordinate at {lean}`x₀` to the coordinate at {lean}`x` of the exponent vector,
+and leaves the other coordinates unchanged. -/
 @[simp]
 theorem toAdd_exponentSum_transvection [DecidableEq X] (y : freeProP p X) :
     (exponentSum p X (transvection x₀ x hx a y)).toAdd =
@@ -273,8 +289,8 @@ end Transvection
 section Dilation
 
 open scoped Classical in
-/-- The lifts of the families `x₀ ↦ x₀ ^ a` compose by multiplying the exponents: the composition
-law behind `TauCeti.freeProP.dilation`. -/
+/-- The lifts of the families $`x_0 \mapsto x_0^a` compose by multiplying the exponents: the
+composition law behind {forward}`TauCeti.freeProP.dilation`. -/
 private theorem lift_update_padicPow_comp (x₀ : X) (a b : ℤ_[p]) :
     (lift (isProP_freeProP p X)
         (Function.update of x₀ ((isProP_freeProP p X).padicPow (of x₀) b))).comp
@@ -297,7 +313,7 @@ private theorem lift_update_padicPow_comp (x₀ : X) (a b : ℤ_[p]) :
     · rw [Function.update_of_ne hx', Function.update_of_ne hx', lift_of, Function.update_of_ne hx']
 
 open scoped Classical in
-/-- The lift of the family `x₀ ↦ x₀ ^ 1` is the identity. -/
+/-- The lift of the family $`x_0 \mapsto x_0^1` is the identity. -/
 private theorem lift_update_padicPow_one (x₀ : X) :
     lift (isProP_freeProP p X)
         (Function.update of x₀ ((isProP_freeProP p X).padicPow (of x₀) 1)) =
@@ -307,11 +323,12 @@ private theorem lift_update_padicPow_one (x₀ : X) :
     rfl
 
 open scoped Classical in
-/-- **The dilation `x₀ ↦ x₀ ^ u`** of the free pro-`p` group on `X`, for a generator `x₀` and a
-unit `u` of `ℤ_p`: the continuous automorphism raising the generator at `x₀` to its `p`-adic power
-`u` and fixing every other generator. Its inverse is the dilation by `u⁻¹`
-(`TauCeti.freeProP.dilation_symm`). On the exponent vectors in `ℤ_p^X` it is the diagonal matrix
-multiplying the coordinate at `x₀` by `u` (`TauCeti.freeProP.toAdd_exponentSum_dilation`). -/
+/-- *The dilation $`x_0 \mapsto x_0^u`* of the free pro-{lean}`p` group on {lean}`X`, for a
+generator {lean}`x₀` and a unit {lean}`u` of $`\mathbb{Z}_p`: the continuous automorphism raising
+the generator at {lean}`x₀` to its {lean}`p`-adic power {lean}`u` and fixing every other generator.
+Its inverse is the dilation by $`u^{-1}` ({forward}`TauCeti.freeProP.dilation_symm`). On the
+exponent vectors in $`\mathbb{Z}_p^X` it is the diagonal matrix multiplying the coordinate at
+{lean}`x₀` by {lean}`u` ({forward}`TauCeti.freeProP.toAdd_exponentSum_dilation`). -/
 noncomputable def dilation (x₀ : X) (u : ℤ_[p]ˣ) : freeProP p X ≃ₜ* freeProP p X where
   toFun := lift (isProP_freeProP p X)
     (Function.update of x₀ ((isProP_freeProP p X).padicPow (of x₀) u))
@@ -331,8 +348,8 @@ noncomputable def dilation (x₀ : X) (u : ℤ_[p]ˣ) : freeProP p X ≃ₜ* fre
 
 variable (x₀ : X) (u : ℤ_[p]ˣ)
 
-/-- The dilation `x₀ ↦ x₀ ^ u` is the lift of the family sending `x₀` to `x₀ ^ u` and every other
-generator to itself. -/
+/-- The dilation $`x_0 \mapsto x_0^u` is the lift of the family sending {lean}`x₀` to $`x_0^u` and
+every other generator to itself. -/
 private theorem coe_dilation [DecidableEq X] :
     ⇑(dilation x₀ u) = ⇑(lift (isProP_freeProP p X)
       (Function.update of x₀ ((isProP_freeProP p X).padicPow (of x₀) u))) := by
@@ -340,30 +357,30 @@ private theorem coe_dilation [DecidableEq X] :
   obtain rfl := Subsingleton.elim ‹DecidableEq X› (Classical.decEq X)
   rfl
 
-/-- The dilation `x₀ ↦ x₀ ^ u` sends the generator at `x₀` to `x₀ ^ u`. -/
+/-- The dilation $`x_0 \mapsto x_0^u` sends the generator at {lean}`x₀` to $`x_0^u`. -/
 @[simp]
 theorem dilation_of_self :
     dilation x₀ u (of x₀) = (isProP_freeProP p X).padicPow (of x₀) u := by
   classical
   rw [coe_dilation, lift_of, Function.update_self]
 
-/-- The dilation `x₀ ↦ x₀ ^ u` fixes the generators other than `x₀`. -/
+/-- The dilation $`x_0 \mapsto x_0^u` fixes the generators other than {lean}`x₀`. -/
 @[simp]
 theorem dilation_of_of_ne {x' : X} (hx' : x' ≠ x₀) : dilation x₀ u (of x') = of x' := by
   classical
   rw [coe_dilation, lift_of, Function.update_of_ne hx']
 
-/-- The inverse of the dilation `x₀ ↦ x₀ ^ u` is the dilation `x₀ ↦ x₀ ^ u⁻¹`. -/
+/-- The inverse of the dilation $`x_0 \mapsto x_0^u` is the dilation $`x_0 \mapsto x_0^{u^{-1}}`. -/
 @[simp]
 theorem dilation_symm : (dilation x₀ u).symm = dilation x₀ u⁻¹ :=
   ContinuousMulEquiv.ext fun _ ↦ rfl
 
-/-- The dilation by the unit `1` is the identity. -/
+/-- The dilation by the unit $`1` is the identity. -/
 @[simp]
 theorem dilation_one : dilation x₀ 1 = ContinuousMulEquiv.refl (freeProP p X) :=
   ContinuousMulEquiv.ext fun y ↦ DFunLike.congr_fun (lift_update_padicPow_one x₀) y
 
-/-- **Dilations at a fixed generator compose by multiplying the units.** -/
+/-- *Dilations at a fixed generator compose by multiplying the units.* -/
 theorem dilation_mul (v : ℤ_[p]ˣ) :
     dilation x₀ (u * v) = (dilation x₀ u).trans (dilation x₀ v) :=
   ContinuousMulEquiv.ext fun y ↦ by
@@ -371,8 +388,9 @@ theorem dilation_mul (v : ℤ_[p]ˣ) :
     rw [← Units.val_mul] at h
     exact h.symm
 
-/-- **The exponent vector under a dilation.** The dilation `x₀ ↦ x₀ ^ u` multiplies the coordinate
-at `x₀` of the exponent vector by `u` and leaves the other coordinates unchanged. -/
+/-- *The exponent vector under a dilation.* The dilation $`x_0 \mapsto x_0^u` multiplies the
+coordinate at {lean}`x₀` of the exponent vector by {lean}`u` and leaves the other coordinates
+unchanged. -/
 @[simp]
 theorem toAdd_exponentSum_dilation [DecidableEq X] (y : freeProP p X) :
     (exponentSum p X (dilation x₀ u y)).toAdd =
@@ -407,18 +425,20 @@ section SymplecticTransvection
 
 variable {n : ℕ} (hn3 : 3 < n) (c : ℤ_[p])
 
-/-- **The symplectic transvection pair** `x₂ ↦ x₂ x₄^c`, `x₃ ↦ x₃ x₁^{-c}` of the free pro-`p`
-group on `n ≥ 4` generators, for a `p`-adic exponent `c`: the composite of the transvection at `x₂`
-along `x₄` with exponent `c` and the transvection at `x₃` along `x₁` with exponent `-c`
-(`TauCeti.freeProP.transvection`); it fixes the other generators. It is the change of basis of
-Labute's classification of the dyadic Demushkin groups of even rank: it preserves the class in
-`gr_1(F)` of the normal-form words `x₁^q (x₁, x₂)(x₃, x₄) ⋯ (x_{n-1}, x_n)`
-(`TauCeti.freeProP.gradedMap_symplecticTransvection_gradedMk_demushkinWordNeTwo`). -/
+/-- *The symplectic transvection pair* $`x_2 \mapsto x_2 x_4^c`, $`x_3 \mapsto x_3 x_1^{-c}` of the
+free pro-{lean}`p` group on $`n \ge 4` generators, for a {lean}`p`-adic exponent {lean}`c`: the
+composite of the transvection at $`x_2` along $`x_4` with exponent {lean}`c` and the transvection at
+$`x_3` along $`x_1` with exponent $`-c` ({name}`TauCeti.freeProP.transvection`); it fixes the other
+generators. It is the change of basis of Labute's classification of the dyadic Demushkin groups of
+even rank: it preserves the class in $`gr_1(F)` of the normal-form words
+$`x_1^q (x_1, x_2)(x_3, x_4) \cdots (x_{n-1}, x_n)`
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.UnitsPlusMinus")}`TauCeti.freeProP.gradedMap_symplecticTransvection_gradedMk_demushkinWordNeTwo`).
+-/
 noncomputable def symplecticTransvection : freeProP p (Fin n) ≃ₜ* freeProP p (Fin n) :=
   (transvection (⟨1, by omega⟩ : Fin n) ⟨3, hn3⟩ (Fin.ne_of_val_ne (by norm_num)) c).trans
     (transvection (⟨2, by omega⟩ : Fin n) ⟨0, by omega⟩ (Fin.ne_of_val_ne (by norm_num)) (-c))
 
-/-- The defining equation of `TauCeti.freeProP.symplecticTransvection`. -/
+/-- The defining equation of {name}`TauCeti.freeProP.symplecticTransvection`. -/
 theorem symplecticTransvection_def :
     symplecticTransvection hn3 c =
       (transvection (⟨1, by omega⟩ : Fin n) ⟨3, hn3⟩ (Fin.ne_of_val_ne (by norm_num)) c).trans
@@ -426,7 +446,7 @@ theorem symplecticTransvection_def :
           (-c)) :=
   (rfl)
 
-/-- The symplectic transvection pair fixes the generators other than `x₂` and `x₃`. -/
+/-- The symplectic transvection pair fixes the generators other than $`x_2` and $`x_3`. -/
 theorem symplecticTransvection_freeProPGen_of_ne (m : ℕ) (hm₁ : m ≠ 1) (hm₂ : m ≠ 2) :
     symplecticTransvection hn3 c (freeProPGen p n m) = freeProPGen p n m := by
   by_cases hm : m < n
@@ -435,7 +455,7 @@ theorem symplecticTransvection_freeProPGen_of_ne (m : ℕ) (hm₁ : m ≠ 1) (hm
       transvection_of_of_ne _ _ (Fin.ne_of_val_ne hm₂)]
   · rw [freeProPGen_eq_one_of_le p (not_lt.1 hm), map_one]
 
-/-- The symplectic transvection pair sends `x₂` to `x₂ x₄^c`. -/
+/-- The symplectic transvection pair sends $`x_2` to $`x_2 x_4^c`. -/
 theorem symplecticTransvection_freeProPGen_one :
     symplecticTransvection hn3 c (freeProPGen p n 1) =
       freeProPGen p n 1 * (isProP_freeProP p (Fin n)).padicPow (freeProPGen p n 3) c := by
@@ -452,7 +472,7 @@ theorem symplecticTransvection_freeProPGen_one :
       (by exact T₂.toContinuousMonoidHom.continuous) (of ⟨3, hn3⟩) c
   rw [e, hT₂, transvection_of_of_ne _ _ (Fin.ne_of_val_ne (by norm_num))]
 
-/-- The symplectic transvection pair sends `x₃` to `x₃ x₁^{-c}`. -/
+/-- The symplectic transvection pair sends $`x_3` to $`x_3 x_1^{-c}`. -/
 theorem symplecticTransvection_freeProPGen_two :
     symplecticTransvection hn3 c (freeProPGen p n 2) =
       freeProPGen p n 2 * (isProP_freeProP p (Fin n)).padicPow (freeProPGen p n 0) (-c) := by
@@ -468,10 +488,11 @@ section Normalisation
 
 variable [Finite X] [DecidableEq X]
 
-/-- **Normalising the exponent vector of a relator.** If the exponent vector of `r ∈ freeProP p X`
-is `q • w` with `w x₀ = 1`, then an automorphism of `freeProP p X` carries `r` to an element with
-exponent vector `q e_{x₀}`, that is to `x₀ ^ q` times an element of the closed commutator subgroup
-(`TauCeti.freeProP.toAdd_exponentSum_eq_single_iff`). -/
+/-- *Normalising the exponent vector of a relator.* If the exponent vector of
+$`r \in \operatorname{freeProP}(p, X)` is $`q \cdot w` with {lean}`w x₀ = 1`, then an automorphism
+of {lean}`freeProP p X` carries {lean}`r` to an element with exponent vector $`q e_{x_0}`, that is
+to $`x_0^q` times an element of the closed commutator subgroup
+({name}`TauCeti.freeProP.toAdd_exponentSum_eq_single_iff`). -/
 theorem exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_eq_smul {r : freeProP p X} {x₀ : X}
     {w : X → ℤ_[p]} {q : ℤ_[p]} (hw : w x₀ = 1) (hr : (exponentSum p X r).toAdd = q • w) :
     ∃ e : freeProP p X ≃ₜ* freeProP p X, (exponentSum p X (e r)).toAdd = Pi.single x₀ q := by
@@ -504,9 +525,10 @@ theorem exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_eq_smul {r : fr
       simp [hxs, mul_comm]
     · simp [hx', Finset.mem_insert]
 
-/-- **Normalising the exponent vector, pivot form.** If the coordinate at `x₁` of the exponent
-vector `v` of `r ∈ freeProP p X` divides every coordinate, then for every generator `x₀` an
-automorphism of `freeProP p X` carries `r` to an element with exponent vector `v x₁ • e_{x₀}`. -/
+/-- *Normalising the exponent vector, pivot form.* If the coordinate at {lean}`x₁` of the exponent
+vector $`v` of $`r \in \operatorname{freeProP}(p, X)` divides every coordinate, then for every
+generator {lean}`x₀` an automorphism of {lean}`freeProP p X` carries {lean}`r` to an element with
+exponent vector $`v x_1 \cdot e_{x_0}`. -/
 theorem exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_forall_dvd {r : freeProP p X}
     {x₁ : X} (hx₁ : ∀ x, (exponentSum p X r).toAdd x₁ ∣ (exponentSum p X r).toAdd x) (x₀ : X) :
     ∃ e : freeProP p X ≃ₜ* freeProP p X,
@@ -519,12 +541,13 @@ theorem exists_continuousMulEquiv_toAdd_exponentSum_eq_single_of_forall_dvd {r :
     Equiv.symm_swap]
   simp only [Pi.single_apply, Equiv.swap_apply_eq_iff, Equiv.swap_apply_left]
 
-/-- **Every element of a free pro-`p` group of finite rank has a normalisable exponent vector.**
-For `r ∈ freeProP p X` and a generator `x₀`, some coordinate `v x₁` of the exponent vector `v` of
-`r` divides all the others, and an automorphism of `freeProP p X` carries `r` to an element with
-exponent vector `v x₁ • e_{x₀}`, that is to `x₀ ^ (v x₁)` times an element of the closed
-commutator subgroup. The coordinate `v x₁` generates the ideal of `ℤ_p` spanned by the exponent
-sums of `r`, so it is determined up to a unit of `ℤ_p`. -/
+/-- *Every element of a free pro-{lean}`p` group of finite rank has a normalisable exponent vector.*
+For $`r \in \operatorname{freeProP}(p, X)` and a generator {lean}`x₀`, some coordinate $`v x_1` of
+the exponent vector $`v` of {lean}`r` divides all the others, and an automorphism of
+{lean}`freeProP p X` carries {lean}`r` to an element with exponent vector $`v x_1 \cdot e_{x_0}`,
+that is to $`x_0^{v x_1}` times an element of the closed commutator subgroup. The coordinate
+$`v x_1` generates the ideal of $`\mathbb{Z}_p` spanned by the exponent sums of {lean}`r`, so it is
+determined up to a unit of $`\mathbb{Z}_p`. -/
 theorem exists_continuousMulEquiv_toAdd_exponentSum_eq_single (r : freeProP p X) (x₀ : X) :
     ∃ (x₁ : X) (e : freeProP p X ≃ₜ* freeProP p X),
       (∀ x, (exponentSum p X r).toAdd x₁ ∣ (exponentSum p X r).toAdd x) ∧

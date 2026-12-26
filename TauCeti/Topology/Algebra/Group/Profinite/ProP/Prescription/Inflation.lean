@@ -8,58 +8,64 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Inflation.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation with twisted coefficients and the prescription property
 
-Let `N` be a normal subgroup of a topological group `G`, let `π : G → G ⧸ N` be the quotient map
-and let `χ : G ⧸ N →ₜ* ℤ_pˣ` be a continuous character. The subgroup `N` acts trivially on the
-twisted module `I(χ ∘ π)/pⁱ`, so its `N`-invariants are all of it, and they are `I(χ)/pⁱ` as a
-`G ⧸ N`-module. Reading the degree-one inflation `H¹(G ⧸ N, M ^ N) → H¹(G, M)` through this
+Let $`N` be a normal subgroup of a topological group $`G`, let $`\pi : G \to G / N` be the quotient
+map and let $`\chi`, a continuous homomorphism from $`G / N` to $`\mathbb{Z}_p^\times`, be a
+continuous character. The subgroup $`N` acts trivially on the twisted module
+$`I(\chi \circ \pi)/p^i`, so its $`N`-invariants are all of it, and they are $`I(\chi)/p^i` as a
+$`G / N`-module. Reading the degree-one inflation $`H^1(G / N, M^N) \to H^1(G, M)` through this
 identification gives the twisted inflation
 
-```text
+```
 H¹(G ⧸ N, I(χ)/pⁱ) → H¹(G, I(χ ∘ π)/pⁱ),
 ```
 
-which is injective and commutes with the reductions `I(χ)/pⁱ → I(χ)/pʲ`.
+which is injective and commutes with the reductions $`I(\chi)/p^i \to I(\chi)/p^j`.
 
-If moreover `N` has no nontrivial continuous `p`-group quotient, the twisted inflation is
-bijective: by the inflation-restriction sequence its image is the kernel of restriction to `N`,
-and `H¹(N, I(χ ∘ π)/pⁱ)` vanishes, because `N` acts trivially, so that its classes are the
-continuous homomorphisms from `N` to the finite `p`-group `ℤ/pⁱ`, and there are none but `0`.
-Consequently `χ` has the prescription property exactly when `χ ∘ π` has it. This applies to the
-maximal pro-`p` quotient `G(p) = G ⧸ proPKernel p G` of a profinite group `G`, whose pro-`p`
-kernel has no `p`-quotient (`TauCeti.proPKernel_proPKernel_eq_top`): a character of `G(p)` has the
-prescription property if and only if its pullback to `G` does. For `G` an absolute Galois group,
-this reduces the prescription property of a character of the maximal pro-`p` Galois group, such
-as a descended cyclotomic character, to the corresponding statement about the absolute Galois
-group itself, where Kummer theory is available.
+If moreover $`N` has no nontrivial continuous $`p`-group quotient, the twisted inflation is
+bijective: by the inflation-restriction sequence its image is the kernel of restriction to $`N`, and
+$`H^1(N, I(\chi \circ \pi)/p^i)` vanishes, because $`N` acts trivially, so that its classes are the
+continuous homomorphisms from $`N` to the finite $`p`-group $`\mathbb{Z}/p^i`, and there are none
+but $`0`. Consequently $`\chi` has the prescription property exactly when $`\chi \circ \pi` has it.
+This applies to the maximal pro-$`p` quotient $`G(p) = G / \operatorname{proPKernel}(p, G)` of a
+profinite group $`G`, whose pro-$`p` kernel has no $`p`-quotient
+({name}`TauCeti.proPKernel_proPKernel_eq_top`): a character of $`G(p)` has the prescription property
+if and only if its pullback to $`G` does. For $`G` an absolute Galois group, this reduces the
+prescription property of a character of the maximal pro-$`p` Galois group, such as a descended
+cyclotomic character, to the corresponding statement about the absolute Galois group itself, where
+Kummer theory is available.
 
 ## Main definitions
 
-* `TauCeti.ZModTwist.fixedPointsEquiv`: the identification of the `N`-invariants of
-  `I(χ ∘ π)/pⁱ` with `I(χ)/pⁱ`, equivariant for `G ⧸ N`.
-* `TauCeti.explicitInfl1ZModTwist`: twisted inflation `H¹(G ⧸ N, I(χ)/pⁱ) → H¹(G, I(χ ∘ π)/pⁱ)`.
+* {forward}`TauCeti.ZModTwist.fixedPointsEquiv`: the identification of the $`N`-invariants of
+  $`I(\chi \circ \pi)/p^i` with $`I(\chi)/p^i`, equivariant for $`G / N`.
+* {forward}`TauCeti.explicitInfl1ZModTwist`: twisted inflation
+  $`H^1(G / N, I(\chi)/p^i) \to H^1(G, I(\chi \circ \pi)/p^i)`.
 
 ## Main results
 
-* `TauCeti.explicitInfl1ZModTwist_eq_explicitMap1`: twisted inflation is the pullback along
-  `G → G ⧸ N`, with the identity on residue classes as coefficient map.
-* `TauCeti.explicitInfl1ZModTwist_injective`: twisted inflation is injective.
-* `TauCeti.explicitCoeff1_reduce_comp_explicitInfl1ZModTwist`: twisted inflation commutes with
-  the reductions between levels.
-* `TauCeti.explicitInfl1ZModTwist_bijective`: twisted inflation is bijective when `N` has no
-  nontrivial continuous `p`-group quotient.
-* `TauCeti.hasPrescriptionProperty_comp_quotientMk_iff`: `χ ∘ π` has the prescription property
-  exactly when `χ` does, under the same hypothesis on `N`.
-* `TauCeti.hasPrescriptionProperty_comp_quotientMk_proPKernel_iff`: the case of the maximal
-  pro-`p` quotient of a profinite group.
+* {forward}`TauCeti.explicitInfl1ZModTwist_eq_explicitMap1`: twisted inflation is the pullback along
+  $`G \to G / N`, with the identity on residue classes as coefficient map.
+* {forward}`TauCeti.explicitInfl1ZModTwist_injective`: twisted inflation is injective.
+* {forward}`TauCeti.explicitCoeff1_reduce_comp_explicitInfl1ZModTwist`: twisted inflation commutes
+  with the reductions between levels.
+* {forward}`TauCeti.explicitInfl1ZModTwist_bijective`: twisted inflation is bijective when $`N` has
+  no nontrivial continuous $`p`-group quotient.
+* {forward}`TauCeti.hasPrescriptionProperty_comp_quotientMk_iff`: $`\chi \circ \pi` has the
+  prescription property exactly when $`\chi` does, under the same hypothesis on $`N`.
+* {forward}`TauCeti.hasPrescriptionProperty_comp_quotientMk_proPKernel_iff`: the case of the maximal
+  pro-$`p` quotient of a profinite group.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.6.7).
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.6.7).
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2.
 -/
 
 public section
@@ -75,8 +81,8 @@ variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
 
 namespace ZModTwist
 
-/-- The normal subgroup `N` acts trivially on the twisted module of a character pulled back from
-`G ⧸ N`, because the pulled-back character is `1` on `N`. -/
+/-- The normal subgroup {lean}`N` acts trivially on the twisted module of a character pulled back
+from $`G / N`, because the pulled-back character is $`1` on {lean}`N`. -/
 theorem smul_eq_self_of_mem {n : G} (hn : n ∈ N)
     (x : ZModTwist (χ.comp (Subgroup.quotientMkContinuousMonoidHom N)) i) : n • x = x := by
   have h1 : Subgroup.quotientMkContinuousMonoidHom N n = 1 := by
@@ -85,9 +91,9 @@ theorem smul_eq_self_of_mem {n : G} (hn : n ∈ N)
   ext
   simp [val_smul, h1]
 
-/-- The `N`-invariants of `I(χ ∘ π)/pⁱ`, which are all of it (`smul_eq_self_of_mem`), are
-`I(χ)/pⁱ`. On residue classes this is the identity; it is `G ⧸ N`-equivariant
-(`fixedPointsEquiv_smul`). -/
+/-- The {lean}`N`-invariants of $`I(\chi \circ \pi)/p^i`, which are all of it
+({name}`smul_eq_self_of_mem`), are $`I(\chi)/p^i`. On residue classes this is the identity; it is
+$`G / N`-equivariant ({forward}`fixedPointsEquiv_smul`). -/
 def fixedPointsEquiv :
     FixedPoints.addSubgroup N (ZModTwist (χ.comp (Subgroup.quotientMkContinuousMonoidHom N)) i) ≃+
       ZModTwist χ i where
@@ -114,7 +120,7 @@ theorem val_coe_fixedPointsEquiv_symm (y : ZModTwist χ i) :
       ZModTwist (χ.comp (Subgroup.quotientMkContinuousMonoidHom N)) i)).val = y.val :=
   (rfl)
 
-/-- The identification of the invariants is equivariant for the quotient action of `G ⧸ N`. -/
+/-- The identification of the invariants is equivariant for the quotient action of $`G / N`. -/
 theorem fixedPointsEquiv_smul (q : G ⧸ N)
     (x : FixedPoints.addSubgroup N (ZModTwist (χ.comp (Subgroup.quotientMkContinuousMonoidHom N))
       i)) :
@@ -127,9 +133,10 @@ theorem fixedPointsEquiv_smul (q : G ⧸ N)
 
 end ZModTwist
 
-/-- **Twisted inflation** `H¹(G ⧸ N, I(χ)/pⁱ) → H¹(G, I(χ ∘ π)/pⁱ)`: degree-one inflation
-`TauCeti.ContCohomology.explicitInfl1`, read through the identification
-`TauCeti.ZModTwist.fixedPointsEquiv` of the `N`-invariants of `I(χ ∘ π)/pⁱ` with `I(χ)/pⁱ`. -/
+/-- *Twisted inflation* $`H^1(G / N, I(\chi)/p^i) \to H^1(G, I(\chi \circ \pi)/p^i)`: degree-one
+inflation {name}`TauCeti.ContCohomology.explicitInfl1`, read through the identification
+{name}`TauCeti.ZModTwist.fixedPointsEquiv` of the {lean}`N`-invariants of $`I(\chi \circ \pi)/p^i`
+with $`I(\chi)/p^i`. -/
 noncomputable def explicitInfl1ZModTwist :
     H1 (G ⧸ N) (ZModTwist χ i) →+
       H1 G (ZModTwist (χ.comp (Subgroup.quotientMkContinuousMonoidHom N)) i) :=
@@ -139,9 +146,9 @@ noncomputable def explicitInfl1ZModTwist :
       (fun q y => AddEquiv.symm_map_smul_of_map_smul _
         (ZModTwist.fixedPointsEquiv_smul N χ i) q y)).toAddMonoidHom
 
-/-- Twisted inflation is the pullback along the quotient map `G → G ⧸ N`, paired with the
-identification `TauCeti.ZModTwist.compEquiv` of `I(χ)/pⁱ` with `I(χ ∘ π)/pⁱ`, which is the identity
-on residue classes. -/
+/-- Twisted inflation is the pullback along the quotient map $`G \to G / N`, paired with the
+identification {name}`TauCeti.ZModTwist.compEquiv` of $`I(\chi)/p^i` with $`I(\chi \circ \pi)/p^i`,
+which is the identity on residue classes. -/
 theorem explicitInfl1ZModTwist_eq_explicitMap1 :
     explicitInfl1ZModTwist N χ i =
       explicitMap1 (G ⧸ N) (ZModTwist χ i) G
@@ -169,8 +176,8 @@ theorem explicitInfl1ZModTwist_eq_explicitMap1 :
 theorem explicitInfl1ZModTwist_injective : Function.Injective (explicitInfl1ZModTwist N χ i) :=
   (explicitInfl1_injective _ _ _).comp (AddEquiv.injective _)
 
-/-- **Twisted inflation commutes with the reductions** `I(χ)/pⁱ → I(χ)/pʲ`: on cocycles both
-composites send a cocycle on `G ⧸ N` to the same cocycle on `G`. -/
+/-- *Twisted inflation commutes with the reductions* $`I(\chi)/p^i \to I(\chi)/p^j`: on cocycles
+both composites send a cocycle on $`G / N` to the same cocycle on {lean}`G`. -/
 theorem explicitCoeff1_reduce_comp_explicitInfl1ZModTwist {j : ℕ} (hij : j ≤ i) :
     (explicitCoeff1 G (ZModTwist (χ.comp (Subgroup.quotientMkContinuousMonoidHom N)) i)
         (ZModTwist.reduce (χ.comp (Subgroup.quotientMkContinuousMonoidHom N)) hij)
@@ -193,11 +200,12 @@ theorem explicitCoeff1_reduce_comp_explicitInfl1ZModTwist {j : ℕ} (hij : j ≤
     ⟨((c : G ⧸ N → ZModTwist χ i) g).val⟩).trans
       (ZModTwist.val_reduce χ hij ((c : G ⧸ N → ZModTwist χ i) g)).symm
 
-/-- **Twisted inflation is bijective** when `N` has no nontrivial continuous `p`-group quotient.
-Its image is the kernel of restriction to `N` (`TauCeti.ContCohomology.explicitInfRes_exact`), and
-`H¹(N, I(χ ∘ π)/pⁱ)` vanishes: `N` acts trivially, so its classes are continuous homomorphisms
-from `N` to the finite `p`-group `ℤ/pⁱ` (`TauCeti.ContCohomology.H1EquivOfSmulEqSelf`), and these
-are trivial (`TauCeti.eq_one_of_proPKernel_eq_top`). -/
+/-- *Twisted inflation is bijective* when {lean}`N` has no nontrivial continuous {lean}`p`-group
+quotient. Its image is the kernel of restriction to {lean}`N`
+({name}`TauCeti.ContCohomology.explicitInfRes_exact`), and $`H^1(N, I(\chi \circ \pi)/p^i)`
+vanishes: {lean}`N` acts trivially, so its classes are continuous homomorphisms from {lean}`N` to
+the finite {lean}`p`-group $`\mathbb{Z}/p^i` ({name}`TauCeti.ContCohomology.H1EquivOfSmulEqSelf`),
+and these are trivial ({name}`TauCeti.eq_one_of_proPKernel_eq_top`). -/
 theorem explicitInfl1ZModTwist_bijective (hN : proPKernel p N = ⊤) :
     Function.Bijective (explicitInfl1ZModTwist N χ i) := by
   refine ⟨explicitInfl1ZModTwist_injective N χ i, fun x => ?_⟩
@@ -220,10 +228,10 @@ theorem explicitInfl1ZModTwist_bijective (hN : proPKernel p N = ⊤) :
       (ZModTwist.fixedPointsEquiv_smul N χ i) q y)).surjective y
   exact ⟨z, rfl⟩
 
-/-- **The prescription property descends along a quotient with no `p`-quotient kernel.** If `N`
-has no nontrivial continuous `p`-group quotient, a character `χ` of `G ⧸ N` has the prescription
-property exactly when its pullback `χ ∘ π` to `G` does: twisted inflation identifies the
-reductions `H¹(-, I(-)/pⁱ) → H¹(-, I(-)/p)` of the two groups. -/
+/-- *The prescription property descends along a quotient with no {lean}`p`-quotient kernel.* If
+{lean}`N` has no nontrivial continuous {lean}`p`-group quotient, a character {lean}`χ` of $`G / N`
+has the prescription property exactly when its pullback $`\chi \circ \pi` to {lean}`G` does: twisted
+inflation identifies the reductions $`H^1(-, I(-)/p^i) \to H^1(-, I(-)/p)` of the two groups. -/
 theorem hasPrescriptionProperty_comp_quotientMk_iff (hN : proPKernel p N = ⊤) :
     HasPrescriptionProperty (χ.comp (Subgroup.quotientMkContinuousMonoidHom N)) ↔
       HasPrescriptionProperty χ := by
@@ -239,9 +247,9 @@ theorem hasPrescriptionProperty_comp_quotientMk_iff (hN : proPKernel p N = ⊤) 
     exact ⟨explicitInfl1ZModTwist N χ k w,
       DFunLike.congr_fun (explicitCoeff1_reduce_comp_explicitInfl1ZModTwist N χ k hk) w⟩
 
-/-- **The prescription property on the maximal pro-`p` quotient.** For a profinite group `G`, a
-character of its maximal pro-`p` quotient `G(p)` has the prescription property exactly when its
-pullback to `G` does. -/
+/-- *The prescription property on the maximal pro-{lean}`p` quotient.* For a profinite group
+{lean}`G`, a character of its maximal pro-{lean}`p` quotient $`G(p)` has the prescription property
+exactly when its pullback to {lean}`G` does. -/
 theorem hasPrescriptionProperty_comp_quotientMk_proPKernel_iff [IsTopologicalGroup G]
     [CompactSpace G] [TotallyDisconnectedSpace G] (χ : maximalProPQuotient p G →ₜ* ℤ_[p]ˣ) :
     HasPrescriptionProperty (χ.comp (Subgroup.quotientMkContinuousMonoidHom (proPKernel p G))) ↔

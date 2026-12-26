@@ -18,82 +18,87 @@ import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Single-point families, associativity, summability and group reindexing of discrete convolution
 
-Mathlib's `DiscreteConvolution.single_convolution` says that `Pi.single 1 e` is a unit for
-convolution when `e` acts as one. More generally, the convolution of two families supported at one
-point each is supported at the product of the points, with the bilinear map applied to the values.
+Mathlib's {name}`DiscreteConvolution.single_convolution` says that {name}`Pi.single` at $`1` with
+value $`e` is a unit for convolution when $`e` acts as one. More generally, the convolution of two
+families supported at one point each is supported at the product of the points, with the bilinear
+map applied to the values.
 
-Mathlib has no associativity for `DiscreteConvolution.ringConvolution`. Both bracketings of
-`f ⋆ᵣ g ⋆ᵣ h` are sums of `f a * g b * h c` over the triples with `a * b * c = x`, grouped in two
-ways; when that triple family is summable and each inner convolution sum converges, the two
-groupings agree.
+Mathlib has no associativity for {name}`DiscreteConvolution.ringConvolution`. Both bracketings of
+$`f \star_r g \star_r h` are sums of $`f(a) \cdot g(b) \cdot h(c)` over the triples with
+$`a \cdot b \cdot c = x`, grouped in two ways; when that triple family is summable and each inner
+convolution sum converges, the two groupings agree.
 
 For absolutely summable families in a complete normed ring, the convolution exists, sums to the
-product of the sums, and is associative: the fibres of multiplication partition `M × M`, and the
-triple family injects into `M × M × M`, where the product family is summable.
-The product of the monoid algebra is convolution of coefficient functions.
+product of the sums, and is associative: the fibres of multiplication partition $`M \times M`, and
+the triple family injects into $`M \times M \times M`, where the product family is summable. The
+product of the monoid algebra is convolution of coefficient functions.
 
-On a group, the fibre of multiplication at `x` is parametrised by either coordinate, which turns
-convolution into the familiar sums `∑' y, L (f (x / y)) (g y)` and `∑' y, L (f y) (g (y⁻¹ * x))`.
+On a group, the fibre of multiplication at $`x` is parametrised by either coordinate, which turns
+convolution into the familiar sums $`\sum_y L(f(x / y), g(y))` and
+$`\sum_y L(f(y), g(y^{-1} \cdot x))`.
 
 ## Main results
 
-* `DiscreteConvolution.single_convolution_single` and its additive version
-  `DiscreteConvolution.single_addConvolution_single`:
-  `Pi.single m a ⋆[L] Pi.single n b = Pi.single (m * n) (L a b)`.
-* `DiscreteConvolution.single_ringConvolution_single` and its additive version
-  `DiscreteConvolution.single_addRingConvolution_single`:
-  `Pi.single m a ⋆ᵣ Pi.single n b = Pi.single (m * n) (a * b)`.
-* `DiscreteConvolution.ringConvolution_mul_of_map_mul` and its additive version: multiplying both
-  factors by a character multiplies their convolution by that character.
-* `DiscreteConvolution.ringConvolution_assoc` and its additive version
-  `DiscreteConvolution.addRingConvolution_assoc`: ring convolution is associative when the triple
-  family and the inner convolutions are summable.
-* `DiscreteConvolution.convolutionExists_mul_of_summable_norm`,
-  `DiscreteConvolution.hasSum_ringConvolution` and
-  `DiscreteConvolution.ringConvolution_assoc_of_summable_norm`, with their additive versions: for
-  absolutely summable families in a complete normed ring the ring convolution exists, sums to
-  `(∑ f) (∑ g)`, and is associative.
-* `DiscreteConvolution.ringConvolution_nonneg` and its additive version: the convolution of
+* {forward}`DiscreteConvolution.single_convolution_single` and its additive version
+  {forward}`DiscreteConvolution.single_addConvolution_single`:
+  $`\operatorname{single}_m(a) \star_L \operatorname{single}_n(b) = \operatorname{single}_{m \cdot n}(L(a, b))`.
+* {forward}`DiscreteConvolution.single_ringConvolution_single` and its additive version
+  {forward}`DiscreteConvolution.single_addRingConvolution_single`:
+  $`\operatorname{single}_m(a) \star_r \operatorname{single}_n(b) = \operatorname{single}_{m \cdot n}(a \cdot b)`.
+* {forward}`DiscreteConvolution.ringConvolution_mul_of_map_mul` and its additive version:
+  multiplying both factors by a character multiplies their convolution by that character.
+* {forward}`DiscreteConvolution.ringConvolution_assoc` and its additive version
+  {forward}`DiscreteConvolution.addRingConvolution_assoc`: ring convolution is associative when the
+  triple family and the inner convolutions are summable.
+* {forward}`DiscreteConvolution.convolutionExists_mul_of_summable_norm`,
+  {forward}`DiscreteConvolution.hasSum_ringConvolution` and
+  {forward}`DiscreteConvolution.ringConvolution_assoc_of_summable_norm`, with their additive
+  versions: for absolutely summable families in a complete normed ring the ring convolution exists,
+  sums to $`\left(\sum f\right) \left(\sum g\right)`, and is associative.
+* {forward}`DiscreteConvolution.ringConvolution_nonneg` and its additive version: the convolution of
   nonnegative families is nonnegative.
-* `MonoidAlgebra.ringConvolution_coeff` and its additive version: the coefficient function of
-  `x * y` is the ring convolution of those of `x` and `y`.
-* `DiscreteConvolution.mulFiberEquivDiv` and its additive version
-  `DiscreteConvolution.addFiberEquivSub`: on a group, `y ↦ (x / y, y)` identifies `M` with the
-  fibre `mulFiber x` of multiplication at `x`.
-* `DiscreteConvolution.convolution_eq_tsum_div` and its ring version
-  `DiscreteConvolution.ringConvolution_eq_tsum_div`: on a group,
-  `(f ⋆[L] g) x = ∑' y, L (f (x / y)) (g y)`; additively
-  `DiscreteConvolution.addConvolution_eq_tsum_sub` and
-  `DiscreteConvolution.addRingConvolution_eq_tsum_sub`.
-* `Matrix.circulant_mulVec_eq_addRingConvolution`: on a finite additive group, a circulant
+* {forward}`MonoidAlgebra.ringConvolution_coeff` and its additive version: the coefficient function
+  of $`x \cdot y` is the ring convolution of those of $`x` and $`y`.
+* {forward}`DiscreteConvolution.mulFiberEquivDiv` and its additive version
+  {forward}`DiscreteConvolution.addFiberEquivSub`: on a group, $`y \mapsto (x / y, y)` identifies
+  $`M` with the fibre $`\operatorname{mulFiber}(x)` of multiplication at $`x`.
+* {forward}`DiscreteConvolution.convolution_eq_tsum_div` and its ring version
+  {forward}`DiscreteConvolution.ringConvolution_eq_tsum_div`: on a group,
+  $`(f \star_L g)(x) = \sum_y L(f(x / y), g(y))`; additively
+  {forward}`DiscreteConvolution.addConvolution_eq_tsum_sub` and
+  {forward}`DiscreteConvolution.addRingConvolution_eq_tsum_sub`.
+* {forward}`Matrix.circulant_mulVec_eq_addRingConvolution`: on a finite additive group, a circulant
   matrix acts by additive convolution with its first column.
-* `DiscreteConvolution.ConvolutionExistsAt.hasSum_div` and its additive version
-  `DiscreteConvolution.AddConvolutionExistsAt.hasSum_sub`: when the convolution exists at `x`,
-  the series `∑' y, L (f (x / y)) (g y)` converges to `(f ⋆[L] g) x`.
-* `DiscreteConvolution.convolution_eq_tsum_inv_mul` and its ring version
-  `DiscreteConvolution.ringConvolution_eq_tsum_inv_mul`: on a group,
-  `(f ⋆[L] g) x = ∑' y, L (f y) (g (y⁻¹ * x))`; additively
-  `DiscreteConvolution.addConvolution_eq_tsum_neg_add` and
-  `DiscreteConvolution.addRingConvolution_eq_tsum_neg_add`.
-* `DiscreteConvolution.ringConvolution_apply_inv` and its additive version
-  `DiscreteConvolution.addRingConvolution_apply_neg`: on a group, with commutative values,
-  `(f ⋆ᵣ g) x⁻¹ = ((g ·⁻¹) ⋆ᵣ (f ·⁻¹)) x`.
-* `DiscreteConvolution.norm_ringConvolution_apply_le` and its additive version
-  `DiscreteConvolution.norm_addRingConvolution_apply_le`: on a group, over an ultrametric ring, if
-  the coefficient norms of `f` and `g` are bounded by `A` and `B`, those of `f ⋆ᵣ g` are bounded by
-  `A B`.
-* `DiscreteConvolution.hasSum_tsum_mul_div` and its additive version
-  `DiscreteConvolution.hasSum_tsum_mul_sub`: on a group, for two absolutely summable families
-  in a complete normed ring, `x ↦ ∑' y, f y * g (x / y)` (their convolution when the group is
-  commutative) sums to `(∑ f) (∑ g)`.
-* `DiscreteConvolution.tsum_mul_sub_eq_sum_antidiagonal`,
-  `DiscreteConvolution.tsum_mul_sub_eq_zero_of_neg`: the convolution `∑' i, f i * g (m - i)` of
-  two families on `ℤ` supported in nonnegative degrees is the finite antidiagonal sum at a
-  natural number `m`, and vanishes at negative `m`.
+* {forward}`DiscreteConvolution.ConvolutionExistsAt.hasSum_div` and its additive version
+  {forward}`DiscreteConvolution.AddConvolutionExistsAt.hasSum_sub`: when the convolution exists at
+  $`x`, the series $`\sum_y L(f(x / y), g(y))` converges to $`(f \star_L g)(x)`.
+* {forward}`DiscreteConvolution.convolution_eq_tsum_inv_mul` and its ring version
+  {forward}`DiscreteConvolution.ringConvolution_eq_tsum_inv_mul`: on a group,
+  $`(f \star_L g)(x) = \sum_y L(f(y), g(y^{-1} \cdot x))`; additively
+  {forward}`DiscreteConvolution.addConvolution_eq_tsum_neg_add` and
+  {forward}`DiscreteConvolution.addRingConvolution_eq_tsum_neg_add`.
+* {forward}`DiscreteConvolution.ringConvolution_apply_inv` and its additive version
+  {forward}`DiscreteConvolution.addRingConvolution_apply_neg`: on a group, with commutative values,
+  $`(f \star_r g)(x^{-1}) = ((y \mapsto g(y^{-1})) \star_r (y \mapsto f(y^{-1})))(x)`.
+* {forward}`DiscreteConvolution.norm_ringConvolution_apply_le` and its additive version
+  {forward}`DiscreteConvolution.norm_addRingConvolution_apply_le`: on a group, over an ultrametric
+  ring, if the coefficient norms of $`f` and $`g` are bounded by $`A` and $`B`, those of
+  $`f \star_r g` are bounded by $`A B`.
+* {forward}`DiscreteConvolution.hasSum_tsum_mul_div` and its additive version
+  {forward}`DiscreteConvolution.hasSum_tsum_mul_sub`: on a group, for two absolutely summable
+  families in a complete normed ring, $`x \mapsto \sum_y f(y) \cdot g(x / y)` (their convolution
+  when the group is commutative) sums to $`\left(\sum f\right) \left(\sum g\right)`.
+* {forward}`DiscreteConvolution.tsum_mul_sub_eq_sum_antidiagonal`,
+  {forward}`DiscreteConvolution.tsum_mul_sub_eq_zero_of_neg`: the convolution
+  $`\sum_i f(i) \cdot g(m - i)` of two families on $`\mathbb{Z}` supported in nonnegative degrees is
+  the finite antidiagonal sum at a natural number $`m`, and vanishes at negative $`m`.
 -/
 
 public section
@@ -106,7 +111,7 @@ section Single
 
 variable {M S E E' F R : Type*} [Monoid M] [DecidableEq M]
 
-/-- **The convolution of two single-point families is a single-point family**, at the product of
+/-- *The convolution of two single-point families is a single-point family*, at the product of
 the points and with the bilinear map applied to the values. -/
 @[to_additive (dont_translate := S E E' F) (attr := simp) single_addConvolution_single]
 theorem single_convolution_single [CommSemiring S] [AddCommMonoid E] [AddCommMonoid E']
@@ -121,7 +126,7 @@ theorem single_convolution_single [CommSemiring S] [AddCommMonoid E] [AddCommMon
     simp
   · exact (tsum_congr fun _ ↦ by grind [LinearMap.zero_apply]).trans tsum_zero
 
-/-- **The ring convolution of two single-point families is a single-point family**, at the product
+/-- *The ring convolution of two single-point families is a single-point family*, at the product
 of the points and with the product of the values. -/
 @[to_additive (dont_translate := R) (attr := simp) single_addRingConvolution_single]
 theorem single_ringConvolution_single [NonUnitalNonAssocSemiring R] [TopologicalSpace R]
@@ -171,11 +176,12 @@ private def mulFiberSigmaAssoc (x : M) :
 
 variable [NonUnitalSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R] [T3Space R]
 
-/-- **Ring convolution is associative** when the family `f a * g b * h c` over the triples with
-`a * b * c = x` is summable for every `x`, and so are the convolution sums of `f` with `g` and of
-`g` with `h`. The triples are indexed as pairs `((a, b), c)` with `a * b = m` and `m * c = x`. -/
+/-- *Ring convolution is associative* when the family $`f(a) \cdot g(b) \cdot h(c)` over the triples
+with $`a \cdot b \cdot c = x` is summable for every $`x`, and so are the convolution sums of
+{lean}`f` with {lean}`g` and of {lean}`g` with {lean}`h`. The triples are indexed as pairs
+$`((a, b), c)` with $`a \cdot b = m` and $`m \cdot c = x`. -/
 @[to_additive (dont_translate := R) addRingConvolution_assoc
-  /-- **Additive ring convolution is associative** when the family `f a * g b * h c` over the
+  /-- *Additive ring convolution is associative* when the family `f a * g b * h c` over the
   triples with `a + b + c = x` is summable for every `x`, and so are the convolution sums of `f`
   with `g` and of `g` with `h`. The triples are indexed as pairs `((a, b), c)` with `a + b = m`
   and `m + c = x`. -/]
@@ -200,8 +206,9 @@ section Summable
 
 variable {M R : Type*} [Monoid M]
 
-/-- The fibre of multiplication at `x` is the preimage of `x` under multiplication. -/
-@[to_additive /-- The fibre of addition at `x` is the preimage of `x` under addition. -/]
+/-- The fibre of multiplication at {lean}`x` is the preimage of {lean}`x` under multiplication. -/
+@[to_additive /-- The fibre of addition at {lean}`x` is the preimage of {lean}`x` under addition.
+-/]
 theorem mulFiber_eq_preimage (x : M) : mulFiber x = (fun p : M × M ↦ p.1 * p.2) ⁻¹' {x} := by
   ext p
   simp [mem_mulFiber]
@@ -229,9 +236,9 @@ theorem hasSum_ringConvolution (hf : Summable fun x ↦ ‖f x‖) (hg : Summabl
   convert h using 2 with x
   rw [ringConvolution_apply, mulFiber_eq_preimage]
 
-/-- **Ring convolution of absolutely summable families is associative.** -/
+/-- *Ring convolution of absolutely summable families is associative.* -/
 @[to_additive (dont_translate := R) addRingConvolution_assoc_of_summable_norm
-  /-- **Additive ring convolution of absolutely summable families is associative.** -/]
+  /-- *Additive ring convolution of absolutely summable families is associative.* -/]
 theorem ringConvolution_assoc_of_summable_norm (hf : Summable fun x ↦ ‖f x‖)
     (hg : Summable fun x ↦ ‖g x‖) (hh : Summable fun x ↦ ‖h x‖) :
     (f ⋆ᵣ g) ⋆ᵣ h = f ⋆ᵣ (g ⋆ᵣ h) := by
@@ -295,7 +302,8 @@ section Group
 
 variable {M S E E' F R : Type*} [Group M]
 
-/-- On a group, the fibre of multiplication at `x` is parametrised by its second coordinate. -/
+/-- On a group, the fibre of multiplication at {lean}`x` is parametrised by its second coordinate.
+-/
 @[to_additive
   /-- On an additive group, the fibre of addition at `x` is parametrised by its second
   coordinate. -/]
@@ -319,8 +327,8 @@ section Bilinear
 variable [CommSemiring S] [AddCommMonoid E] [AddCommMonoid E'] [AddCommMonoid F] [Module S E]
   [Module S E'] [Module S F] [TopologicalSpace F]
 
-/-- On a group, the fibre of multiplication at `x` is parametrised by its second coordinate, so
-convolution is the sum `(f ⋆[L] g) x = ∑' y, L (f (x / y)) (g y)`. -/
+/-- On a group, the fibre of multiplication at {lean}`x` is parametrised by its second coordinate,
+so convolution is the sum {lean}`(f ⋆[L] g) x = ∑' y, L (f (x / y)) (g y)`. -/
 @[to_additive (dont_translate := S E E' F) (attr := simp) addConvolution_eq_tsum_sub
   /-- On an additive group, the fibre of addition at `x` is parametrised by its second
   coordinate, so additive convolution is the familiar sum
@@ -330,8 +338,8 @@ theorem convolution_eq_tsum_div (L : E →ₗ[S] E' →ₗ[S] F) (f : M → E) (
   rw [convolution]
   exact ((mulFiberEquivDiv x).tsum_eq fun ab ↦ L (f ab.val.1) (g ab.val.2)).symm
 
-/-- On a group, when the convolution of `f` and `g` exists at `x`, the series
-`∑' y, L (f (x / y)) (g y)` converges to `(f ⋆[L] g) x`. -/
+/-- On a group, when the convolution of {lean}`f` and {lean}`g` exists at {lean}`x`, the series
+{lean}`∑' y, L (f (x / y)) (g y)` converges to {lean}`(f ⋆[L] g) x`. -/
 @[to_additive (dont_translate := S E E' F)
   /-- On an additive group, when the convolution of `f` and `g` exists at `x`, the series
   `∑' y, L (f (x - y)) (g y)` converges to `(f ⋆₊[L] g) x`. -/]
@@ -341,8 +349,8 @@ theorem ConvolutionExistsAt.hasSum_div {L : E →ₗ[S] E' →ₗ[S] F} {f : M �
   rw [convolution_eq_tsum_div]
   exact ((mulFiberEquivDiv x).summable_iff.2 hfg).hasSum
 
-/-- On a group, the fibre of multiplication at `x` is also parametrised by its first coordinate,
-so `(f ⋆[L] g) x = ∑' y, L (f y) (g (y⁻¹ * x))`. -/
+/-- On a group, the fibre of multiplication at {lean}`x` is also parametrised by its first
+coordinate, so {lean}`(f ⋆[L] g) x = ∑' y, L (f y) (g (y⁻¹ * x))`. -/
 @[to_additive (dont_translate := S E E' F) addConvolution_eq_tsum_neg_add
   /-- On an additive group, the fibre of addition at `x` is also parametrised by its first
   coordinate, so `(f ⋆₊[L] g) x = ∑' y, L (f y) (g (-y + x))`. -/]
@@ -359,7 +367,7 @@ theorem convolution_eq_tsum_inv_mul (L : E →ₗ[S] E' →ₗ[S] F) (f : M → 
 
 end Bilinear
 
-/-- On a group, `(f ⋆ᵣ g) x = ∑' y, f (x / y) * g y`. -/
+/-- On a group, {lean}`(f ⋆ᵣ g) x = ∑' y, f (x / y) * g y`. -/
 @[to_additive (dont_translate := R) addRingConvolution_eq_tsum_sub
   /-- On an additive group, `(f ⋆ᵣ₊ g) x = ∑' y, f (x - y) * g y`. -/]
 theorem ringConvolution_eq_tsum_div [NonUnitalNonAssocSemiring R] [TopologicalSpace R]
@@ -377,7 +385,7 @@ theorem _root_.Matrix.circulant_mulVec_eq_addRingConvolution
   simp only [addRingConvolution_eq_tsum_sub, tsum_fintype, Matrix.mulVec, dotProduct,
     Matrix.circulant_apply]
 
-/-- On a group, `(f ⋆ᵣ g) x = ∑' y, f y * g (y⁻¹ * x)`. -/
+/-- On a group, {lean}`(f ⋆ᵣ g) x = ∑' y, f y * g (y⁻¹ * x)`. -/
 @[to_additive (dont_translate := R) addRingConvolution_eq_tsum_neg_add
   /-- On an additive group, `(f ⋆ᵣ₊ g) x = ∑' y, f y * g (-y + x)`. -/]
 theorem ringConvolution_eq_tsum_inv_mul [NonUnitalNonAssocSemiring R] [TopologicalSpace R]
@@ -385,8 +393,8 @@ theorem ringConvolution_eq_tsum_inv_mul [NonUnitalNonAssocSemiring R] [Topologic
     (f ⋆ᵣ g) x = ∑' y, f y * g (y⁻¹ * x) :=
   convolution_eq_tsum_inv_mul _ f g x
 
-/-- On a group, over an ultrametric ring, if the coefficient norms of `f` and `g` are bounded by
-`A` and `B`, those of `f ⋆ᵣ g` are bounded by `A B`. -/
+/-- On a group, over an ultrametric ring, if the coefficient norms of {lean}`f` and {lean}`g` are
+bounded by {lean}`A` and {lean}`B`, those of {lean}`f ⋆ᵣ g` are bounded by $`A B`. -/
 @[to_additive (dont_translate := R) norm_addRingConvolution_apply_le
   /-- On an additive group, over an ultrametric ring, if the coefficient norms of `f` and `g` are
   bounded by `A` and `B`, those of `f ⋆ᵣ₊ g` are bounded by `A B`. -/]
@@ -398,9 +406,9 @@ theorem norm_ringConvolution_apply_le [SeminormedRing R] [IsUltrametricDist R] {
     (mul_nonneg hA ((norm_nonneg _).trans (hg 1))) fun y ↦
       (norm_mul_le _ _).trans (mul_le_mul (hf _) (hg _) (norm_nonneg _) hA)
 
-/-- On a group, for two absolutely summable families `f`, `g` in a complete normed ring, the
-family `x ↦ ∑' y, f y * g (x / y)` (the convolution of `f` and `g` when `M` is commutative) sums
-to `(∑ f) (∑ g)`. -/
+/-- On a group, for two absolutely summable families {lean}`f`, {lean}`g` in a complete normed ring,
+the family $`x \mapsto \sum_y f(y) \cdot g(x / y)` (the convolution of {lean}`f` and {lean}`g` when
+{lean}`M` is commutative) sums to $`\left(\sum f\right) \left(\sum g\right)`. -/
 @[to_additive (dont_translate := R) hasSum_tsum_mul_sub
   /-- On an additive group, for two absolutely summable families `f`, `g` in a complete normed
   ring, the family `x ↦ ∑' y, f y * g (x - y)` (the convolution of `f` and `g` when `M` is
@@ -422,7 +430,7 @@ theorem hasSum_tsum_mul_div [NormedRing R] [CompleteSpace R] {f g : M → R}
   exact hF.prod_fiberwise fun x ↦ (hF.summable.prod_factor x).hasSum
 
 /-- On a group, inversion reverses ring convolution with commutative values:
-`(f ⋆ᵣ g) x⁻¹ = ((g ·⁻¹) ⋆ᵣ (f ·⁻¹)) x`. -/
+{lean}`(f ⋆ᵣ g) x⁻¹ = ((g ·⁻¹) ⋆ᵣ (f ·⁻¹)) x`. -/
 @[to_additive (dont_translate := R) addRingConvolution_apply_neg
   /-- On an additive group, negation reverses additive ring convolution with commutative values:
   `(f ⋆ᵣ₊ g) (-x) = ((fun y ↦ g (-y)) ⋆ᵣ₊ fun y ↦ f (-y)) x`. -/]
@@ -439,8 +447,9 @@ section Int
 
 variable {R : Type*} [NonUnitalNonAssocSemiring R] [TopologicalSpace R]
 
-/-- The convolution `∑' i, f i * g (n - i)` of two families on `ℤ` supported in nonnegative
-degrees is, at a natural number `n`, the finite sum over the antidiagonal of `n`. -/
+/-- The convolution {lean}`∑' i, f i * g (n - i)` of two families on $`\mathbb{Z}` supported in
+nonnegative degrees is, at a natural number {lean}`n`, the finite sum over the antidiagonal of
+{lean}`n`. -/
 theorem tsum_mul_sub_eq_sum_antidiagonal {f g : ℤ → R} (hf : ∀ i < 0, f i = 0)
     (hg : ∀ i < 0, g i = 0) (n : ℕ) :
     ∑' i, f i * g (n - i) = ∑ ij ∈ Finset.antidiagonal n, f ij.1 * g ij.2 := by
@@ -455,8 +464,8 @@ theorem tsum_mul_sub_eq_sum_antidiagonal {f g : ℤ → R} (hf : ∀ i < 0, f i 
     · lift i to ℕ using h
       rw [hg _ (by have := hi i; omega), mul_zero]
 
-/-- The convolution `∑' i, f i * g (m - i)` of two families on `ℤ` supported in nonnegative
-degrees vanishes in negative degrees. -/
+/-- The convolution {lean}`∑' i, f i * g (m - i)` of two families on $`\mathbb{Z}` supported in
+nonnegative degrees vanishes in negative degrees. -/
 theorem tsum_mul_sub_eq_zero_of_neg {f g : ℤ → R} (hf : ∀ i < 0, f i = 0)
     (hg : ∀ i < 0, g i = 0) {m : ℤ} (hm : m < 0) : ∑' i, f i * g (m - i) = 0 := by
   refine (tsum_congr fun i ↦ ?_).trans tsum_zero

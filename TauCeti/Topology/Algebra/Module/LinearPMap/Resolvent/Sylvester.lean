@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Sylvester
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvent identities for domain-aware Sylvester equations
 
-For partial linear maps `A` and `B` and continuous linear maps `X, C : F →L[𝕜] E` satisfying
-the domain-aware Sylvester equation `A X - X B = C` (`LinearPMap.SylvesterEquation A B X C`),
-every common resolvent point `z` of `A` and `B` satisfies the bounded commutator identity
+For partial linear maps $`A` and $`B` and continuous linear maps $`X, C` from $`F` to $`E` (over
+$`\Bbbk`) satisfying the domain-aware Sylvester equation $`A X - X B = C`
+({forward}`LinearPMap.SylvesterEquation` applied to $`A`, $`B`, $`X` and $`C`), every common
+resolvent point $`z` of $`A` and $`B` satisfies the bounded commutator identity
 
-`R_A(z) ∘L X - X ∘L R_B(z) = R_A(z) ∘L C ∘L R_B(z)`
+$`R_A(z) \circ X - X \circ R_B(z) = R_A(z) \circ C \circ R_B(z)`
 
-(`LinearPMap.SylvesterEquation.resolvent_comp_sub_comp_resolvent`). When `A = B`, this takes the
-algebraic form `A.resolvent z * X - X * A.resolvent z = A.resolvent z * C * A.resolvent z`
-(`LinearPMap.SylvesterEquation.resolvent_mul_sub_mul_resolvent`).
+({forward}`LinearPMap.SylvesterEquation.resolvent_comp_sub_comp_resolvent`). When $`A = B`, this
+takes the algebraic form $`R_A(z) X - X R_A(z) = R_A(z) C R_A(z)`
+({forward}`LinearPMap.SylvesterEquation.resolvent_mul_sub_mul_resolvent`).
 -/
 
 public section
@@ -30,9 +34,9 @@ variable {𝕜 E F : Type*} [Ring 𝕜]
   [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [IsTopologicalAddGroup E]
   [AddCommGroup F] [TopologicalSpace F] [Module 𝕜 F]
 
-/-- **Resolvent identity for a domain-aware Sylvester equation.** If `A X - X B = C` on the
-domain of `B` and `z` lies in the resolvent sets of both `A` and `B`, then
-`R_A(z) X - X R_B(z) = R_A(z) C R_B(z)`. -/
+/-- *Resolvent identity for a domain-aware Sylvester equation.* If $`A X - X B = C` on the
+domain of {lean}`B` and {lean}`z` lies in the resolvent sets of both {lean}`A` and {lean}`B`, then
+$`R_A(z) X - X R_B(z) = R_A(z) C R_B(z)`. -/
 theorem SylvesterEquation.resolvent_comp_sub_comp_resolvent
     {A : E →ₗ.[𝕜] E} {B : F →ₗ.[𝕜] F} {X C : F →L[𝕜] E}
     (hXC : SylvesterEquation A B X C) {z : 𝕜}
@@ -54,9 +58,9 @@ theorem SylvesterEquation.resolvent_comp_sub_comp_resolvent
   rw [resolvent_smul_sub_apply hzA ⟨X (B.resolvent z y), hXmem⟩, (A.resolvent z).map_sub] at happ
   exact sub_eq_iff_eq_add'.2 (eq_add_of_sub_eq happ.symm)
 
-/-- **Endomorphism form of the Sylvester resolvent identity.** If `A X - X A = C` on the domain
-of `A` and `z ∈ A.continuousResolventSet`, then
-`A.resolvent z * X - X * A.resolvent z = A.resolvent z * C * A.resolvent z`. -/
+/-- *Endomorphism form of the Sylvester resolvent identity.* If $`A X - X A = C` on the domain
+of {lean}`A` and {lean}`z ∈ A.continuousResolventSet`, then
+{lean}`A.resolvent z * X - X * A.resolvent z = A.resolvent z * C * A.resolvent z`. -/
 theorem SylvesterEquation.resolvent_mul_sub_mul_resolvent
     {A : E →ₗ.[𝕜] E} {X C : E →L[𝕜] E}
     (hXC : SylvesterEquation A A X C) {z : 𝕜} (hz : z ∈ A.continuousResolventSet) :

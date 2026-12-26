@@ -7,17 +7,22 @@ module
 
 public import Mathlib.Basic.PEquiv
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over the matched pairs of a partial equivalence
 
-For a partial equivalence `f : α ≃. β` and a family `g a b` in `ℝ≥0∞`, the sum of `g a b` over
-the pairs `(a, b)` with `f a = some b` can be read from either side: summing over `a` the value
-at its image, or over `b` the value at its preimage.
+For a partial equivalence $`f` from $`\alpha` to $`\beta` and a family $`g(a, b)` in
+$`\mathbb{R}\ge0\infty`, the sum of $`g(a, b)` over the pairs $`(a, b)` with
+$`f(a) = \operatorname{some}(b)` can be read from either side: summing over $`a` the value at its
+image, or over $`b` the value at its preimage.
 
 ## Main results
 
-* `PEquiv.tsum_elim_zero_comm`: `∑' a, (f a).elim 0 (g a) = ∑' b, (f.symm b).elim 0 (g · b)`.
+* {forward}`PEquiv.tsum_elim_zero_comm`:
+  $`\sum'_{a} \operatorname{elim}(f(a), 0, g(a)) = \sum'_{b} \operatorname{elim}(\operatorname{symm}(f)(b), 0, g(\cdot, b))`.
 -/
 
 public section
@@ -28,8 +33,8 @@ namespace PEquiv
 
 variable {α β : Type*}
 
-/-- The sum of `g a b` over the matched pairs `(a, b)` of a partial equivalence `f`, read from
-either side. -/
+/-- The sum of $`g(a, b)` over the matched pairs $`(a, b)` of a partial equivalence {lean}`f`, read
+from either side. -/
 theorem tsum_elim_zero_comm (f : α ≃. β) (g : α → β → ℝ≥0∞) :
     ∑' a, (f a).elim 0 (g a) = ∑' b, (f.symm b).elim 0 fun a ↦ g a b := by
   classical

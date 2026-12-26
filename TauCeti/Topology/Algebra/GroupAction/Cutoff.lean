@@ -11,48 +11,54 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.Compactness.LocallyFinite
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoff functions for group actions
 
-A cutoff function for an action of a group `G` on a space `X` is a nonnegative function
-`c : X → ℝ` whose translates sum to one, `∑ᶠ g, c (g • x) = 1`, and whose topological support
-meets the translates `g • K` of each compact set `K` for only finitely many `g`
-(`TauCeti.MulAction.IsCutoff`). The second condition makes every such sum finite
-(`TauCeti.MulAction.IsCutoff.hasFiniteSupport`), and locally finite in `x`
-(`TauCeti.MulAction.IsCutoff.locallyFinite_support`), so cutoff functions can be used to average
-data along the orbits of a proper action of a discrete group whose orbit space is not compact.
+A cutoff function for an action of a group $`G` on a space $`X` is a nonnegative function
+$`c : X \to \mathbb{R}` whose translates sum to one, $`\sum^{f}_{g} c(g \cdot x) = 1`, and whose
+topological support meets the translates $`g \cdot K` of each compact set $`K` for only finitely
+many $`g` ({forward}`TauCeti.MulAction.IsCutoff`). The second condition makes every such sum finite
+({forward}`TauCeti.MulAction.IsCutoff.hasFiniteSupport`), and locally finite in $`x`
+({forward}`TauCeti.MulAction.IsCutoff.locallyFinite_support`), so cutoff functions can be used to
+average data along the orbits of a proper action of a discrete group whose orbit space is not
+compact.
 
-For the action presentation `G ⋉ X` of a discrete group, whose space of arrows is `G × X`
-(`TauCeti.ActionGroupoid.arrowHomeomorph`) with source `(g, x) ↦ x` and target `(g, x) ↦ g • x`,
-the sum `∑ᶠ g, c (g • x)` is the sum of `c` over the targets of the arrows with source `x`. The
-finiteness condition is then the properness of the source map on the support of `c` composed with
-the target (`TauCeti.MulAction.IsCutoff.isProperMap_snd`).
+For the action presentation $`G \ltimes X` of a discrete group, whose space of arrows is
+$`G \times X`
+({name (scope := "TauCeti.Topology.CategoryTheory.ActionGroupoid.Basic")}`TauCeti.ActionGroupoid.arrowHomeomorph`)
+with source $`(g, x) \mapsto x` and target $`(g, x) \mapsto g \cdot x`, the sum
+$`\sum^{f}_{g} c(g \cdot x)` is the sum of $`c` over the targets of the arrows with source $`x`. The
+finiteness condition is then the properness of the source map on the support of $`c` composed with
+the target ({forward}`TauCeti.MulAction.IsCutoff.isProperMap_snd`).
 
-Each sum ranges over the whole group, so elements acting trivially are counted. In particular, for
-a finite group the constant `|G|⁻¹` is a cutoff function (`TauCeti.MulAction.isCutoff_inv_card`),
-whatever the kernel of the action.
+Each sum ranges over the whole group, so elements acting trivially are counted. In particular, for a
+finite group the constant $`|G|^{-1}` is a cutoff function
+({forward}`TauCeti.MulAction.isCutoff_inv_card`), whatever the kernel of the action.
 
 ## Main results
 
-* `TauCeti.MulAction.isCutoff_div_finsum`: dividing a nonnegative function by the sum of its
-  translates gives a cutoff function, as soon as each orbit meets its support and each compact set
-  has finitely many translates meeting its support.
-* `TauCeti.MulAction.locallyFinite_preimage_smul_tsupport`,
-  `TauCeti.MulAction.locallyFinite_support_apply_smul`: under this finiteness condition the
+* {forward}`TauCeti.MulAction.isCutoff_div_finsum`: dividing a nonnegative function by the sum of
+  its translates gives a cutoff function, as soon as each orbit meets its support and each compact
+  set has finitely many translates meeting its support.
+* {forward}`TauCeti.MulAction.locallyFinite_preimage_smul_tsupport`,
+  {forward}`TauCeti.MulAction.locallyFinite_support_apply_smul`: under this finiteness condition the
   translates of a function have locally finite topological supports, and so locally finite
   supports.
-* `TauCeti.MulAction.IsCutoff.isProperMap_snd`: the source map of the action presentation is
-  proper on the support of a cutoff function composed with the target.
+* {forward}`TauCeti.MulAction.IsCutoff.isProperMap_snd`: the source map of the action presentation
+  is proper on the support of a cutoff function composed with the target.
 
 The smooth cutoff functions of proper actions on manifolds are constructed in
-`TauCeti.Geometry.Manifold.GroupAction.Cutoff`.
+{module -checked}`TauCeti.Geometry.Manifold.GroupAction.Cutoff`.
 
 ## References
 
-* N. Bourbaki, *Integration II*, Chapter VII, §2, for Bruhat functions of proper actions.
+* N. Bourbaki, _Integration II_, Chapter VII, §2, for Bruhat functions of proper actions.
 * M. Crainic, *Differentiable and algebroid cohomology, van Est isomorphisms, and characteristic
-  classes*, Comment. Math. Helv. **78** (2003), Section 2, for cutoff functions on proper
+  classes*, Comment. Math. Helv. *78* (2003), Section 2, for cutoff functions on proper
   groupoids.
 -/
 
@@ -69,9 +75,9 @@ section SMul
 
 variable [SMul G X]
 
-/-- A cutoff function for an action of `G` on `X`: a nonnegative function whose translates sum to
-one at every point, and whose topological support meets the translates of each compact set by only
-finitely many group elements. -/
+/-- A cutoff function for an action of {lean}`G` on {lean}`X`: a nonnegative function whose
+translates sum to one at every point, and whose topological support meets the translates of each
+compact set by only finitely many group elements. -/
 structure IsCutoff (c : X → ℝ) : Prop where
   /-- A cutoff function is nonnegative. -/
   nonneg (x : X) : 0 ≤ c x
@@ -87,25 +93,25 @@ section Finite
 
 variable {R : Type*} [Zero R] {f : X → R}
 
-/-- If only finitely many translates of each compact set meet the support of `f`, then each point
-has only finitely many translates at which `f` is nonzero. -/
+/-- If only finitely many translates of each compact set meet the support of {lean}`f`, then each
+point has only finitely many translates at which {lean}`f` is nonzero. -/
 theorem hasFiniteSupport_apply_smul
     (hf : ∀ ⦃K : Set X⦄, IsCompact K → {g : G | (g • K ∩ tsupport f).Nonempty}.Finite) (x : X) :
     HasFiniteSupport fun g : G ↦ f (g • x) :=
   (hf isCompact_singleton).subset fun g hg ↦
     ⟨g • x, smul_mem_smul_set (mem_singleton x), subset_tsupport f hg⟩
 
-/-- If only finitely many translates of each compact set meet the support of `f`, then the
-preimages of the topological support of `f` under the maps `x ↦ g • x` form a locally finite
-family. -/
+/-- If only finitely many translates of each compact set meet the support of {lean}`f`, then the
+preimages of the topological support of {lean}`f` under the maps $`x \mapsto g \cdot x` form a
+locally finite family. -/
 theorem locallyFinite_preimage_smul_tsupport [WeaklyLocallyCompactSpace X]
     (hf : ∀ ⦃K : Set X⦄, IsCompact K → {g : G | (g • K ∩ tsupport f).Nonempty}.Finite) :
     LocallyFinite fun g : G ↦ (g • ·) ⁻¹' tsupport f := fun x ↦ by
   obtain ⟨K, hK, hKx⟩ := exists_compact_mem_nhds x
   exact ⟨K, hKx, (hf hK).subset fun g ⟨y, hy, hyK⟩ ↦ ⟨g • y, smul_mem_smul_set hyK, hy⟩⟩
 
-/-- If only finitely many translates of each compact set meet the support of `f`, then the
-supports of the translates `x ↦ f (g • x)` form a locally finite family. -/
+/-- If only finitely many translates of each compact set meet the support of {lean}`f`, then the
+supports of the translates $`x \mapsto f (g \cdot x)` form a locally finite family. -/
 theorem locallyFinite_support_apply_smul [WeaklyLocallyCompactSpace X]
     (hf : ∀ ⦃K : Set X⦄, IsCompact K → {g : G | (g • K ∩ tsupport f).Nonempty}.Finite) :
     LocallyFinite fun g : G ↦ support fun x ↦ f (g • x) :=
@@ -113,8 +119,9 @@ theorem locallyFinite_support_apply_smul [WeaklyLocallyCompactSpace X]
 
 end Finite
 
-/-- If `f` is nonnegative, nonzero somewhere on the orbit of `x`, and only finitely many translates
-of each compact set meet its support, then the sum of the translates of `f` at `x` is positive. -/
+/-- If {lean}`f` is nonnegative, nonzero somewhere on the orbit of {lean}`x`, and only finitely many
+translates of each compact set meet its support, then the sum of the translates of {lean}`f` at
+{lean}`x` is positive. -/
 theorem finsum_apply_smul_pos {R : Type*} [AddCommMonoid R] [PartialOrder R]
     [IsOrderedCancelAddMonoid R] {f : X → R} (hf0 : ∀ x, 0 ≤ f x)
     (hf : ∀ ⦃K : Set X⦄, IsCompact K → {g : G | (g • K ∩ tsupport f).Nonempty}.Finite) {x : X}
@@ -122,8 +129,8 @@ theorem finsum_apply_smul_pos {R : Type*} [AddCommMonoid R] [PartialOrder R]
   obtain ⟨g, hg⟩ := hx
   exact finsum_pos (fun _ ↦ hf0 _) ⟨g, (hf0 _).lt_of_ne' hg⟩ (hasFiniteSupport_apply_smul hf x)
 
-/-- For a finite nonempty `G`, such as a finite group, the constant function `|G|⁻¹` is a cutoff
-function. Every element is counted, including those acting trivially. -/
+/-- For a finite nonempty {lean}`G`, such as a finite group, the constant function $`|G|^{-1}` is a
+cutoff function. Every element is counted, including those acting trivially. -/
 theorem isCutoff_inv_card [Fintype G] [Nonempty G] :
     IsCutoff G fun _ : X ↦ (Fintype.card G : ℝ)⁻¹ where
   nonneg _ := inv_nonneg.2 (Nat.cast_nonneg _)
@@ -140,14 +147,14 @@ elements. -/
 theorem hasFiniteSupport (hc : IsCutoff G c) (x : X) : HasFiniteSupport fun g : G ↦ c (g • x) :=
   hasFiniteSupport_apply_smul hc.finite_smul_inter_tsupport x
 
-/-- The supports of the translates `x ↦ c (g • x)` of a cutoff function form a locally finite
-family. -/
+/-- The supports of the translates $`x \mapsto c (g \cdot x)` of a cutoff function form a locally
+finite family. -/
 theorem locallyFinite_support [WeaklyLocallyCompactSpace X] (hc : IsCutoff G c) :
     LocallyFinite fun g : G ↦ support fun x ↦ c (g • x) :=
   locallyFinite_support_apply_smul hc.finite_smul_inter_tsupport
 
-/-- The source map `(g, x) ↦ x` of the action presentation of a discrete group is proper on the
-support of a cutoff function composed with the target map `(g, x) ↦ g • x`. -/
+/-- The source map $`(g, x) \mapsto x` of the action presentation of a discrete group is proper on
+the support of a cutoff function composed with the target map $`(g, x) \mapsto g \cdot x`. -/
 theorem isProperMap_snd [TopologicalSpace G] [DiscreteTopology G] [ContinuousConstSMul G X]
     [T2Space X] [CompactlyCoherentSpace X] (hc : IsCutoff G c) :
     IsProperMap fun p : tsupport (fun p : G × X ↦ c (p.1 • p.2)) ↦ (p : G × X).2 := by

@@ -8,29 +8,33 @@ module
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.MulAction
 public import TauCeti.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the actions on a stable additive subgroup and on its quotient
 
-Let a monoid `G` act continuously and distributively on a topological additive group `M`, and
-let `N` be a `G`-stable additive subgroup of `M`. The restricted action
-`AddSubgroup.restrictDistribMulAction` of `G` on `N` is continuous for the subspace topology,
-because the inclusion of `N` in `M` is an equivariant topological embedding. Mathlib records this
-as the instance `SMulMemClass.continuousSMul` when the stability is part of a `SMulMemClass`
-structure; here the stability is a hypothesis, so the continuity is a theorem about the restricted
-action.
+Let a monoid $`G` act continuously and distributively on a topological additive group $`M`, and let
+$`N` be a $`G`-stable additive subgroup of $`M`. The restricted action
+{name}`AddSubgroup.restrictDistribMulAction` of $`G` on $`N` is continuous for the subspace
+topology, because the inclusion of $`N` in $`M` is an equivariant topological embedding. Mathlib
+records this as the instance {name}`SMulMemClass.continuousSMul` when the stability is part of a
+{name}`SMulMemClass` structure; here the stability is a hypothesis, so the continuity is a theorem
+about the restricted action.
 
-When `M` is commutative with separately continuous addition, the quotient action
-`AddSubgroup.quotientDistribMulAction` of `G` on `M ⧸ N` is continuous for the quotient topology
-as well, because the quotient map `M → M ⧸ N` is an open quotient map and the action on `M ⧸ N` is
-the descent of the continuous map `(g, x) ↦ ↑(g • x)` along `G × M → G × (M ⧸ N)`.
+When $`M` is commutative with separately continuous addition, the quotient action
+{name}`AddSubgroup.quotientDistribMulAction` of $`G` on $`M / N` is continuous for the quotient
+topology as well, because the quotient map $`M \to M / N` is an open quotient map and the action on
+$`M / N` is the descent of the continuous map $`(g, x) \mapsto \uparrow(g \bullet x)` along
+$`G \times M \to G \times (M / N)`.
 
 ## Main results
 
-* `AddSubgroup.restrictDistribMulAction_continuousSMul`: the restricted action of `G` on a
-  `G`-stable additive subgroup is continuous.
-* `AddSubgroup.quotientDistribMulAction_continuousSMul`: the quotient action of `G` on the
-  quotient by a `G`-stable additive subgroup is continuous.
+* {forward}`AddSubgroup.restrictDistribMulAction_continuousSMul`: the restricted action of $`G` on a
+  $`G`-stable additive subgroup is continuous.
+* {forward}`AddSubgroup.quotientDistribMulAction_continuousSMul`: the quotient action of $`G` on the
+  quotient by a $`G`-stable additive subgroup is continuous.
 -/
 
 public section
@@ -43,8 +47,9 @@ section AddGroup
 
 variable [AddGroup M] [TopologicalSpace M] [DistribMulAction G M] [ContinuousSMul G M]
 
-/-- The restricted action `AddSubgroup.restrictDistribMulAction` of `G` on a `G`-stable additive
-subgroup `N` of `M` is continuous for the subspace topology on `N`. -/
+/-- The restricted action {name}`AddSubgroup.restrictDistribMulAction` of {lean}`G` on a
+{lean}`G`-stable additive subgroup {lean}`N` of {lean}`M` is continuous for the subspace topology on
+{lean}`N`. -/
 theorem restrictDistribMulAction_continuousSMul (N : AddSubgroup M)
     (hN : ∀ g : G, ∀ x ∈ N, g • x ∈ N) :
     letI := N.restrictDistribMulAction hN
@@ -59,8 +64,9 @@ section AddCommGroup
 variable [AddCommGroup M] [TopologicalSpace M] [SeparatelyContinuousAdd M] [DistribMulAction G M]
   [ContinuousSMul G M]
 
-/-- The quotient action `AddSubgroup.quotientDistribMulAction` of `G` on the quotient `M ⧸ N` by
-a `G`-stable additive subgroup `N` is continuous for the quotient topology on `M ⧸ N`. -/
+/-- The quotient action {name}`AddSubgroup.quotientDistribMulAction` of {lean}`G` on the quotient
+$`M / N` by a {lean}`G`-stable additive subgroup {lean}`N` is continuous for the quotient topology
+on $`M / N`. -/
 theorem quotientDistribMulAction_continuousSMul (N : AddSubgroup M)
     (hN : ∀ g : G, ∀ x ∈ N, g • x ∈ N) :
     letI := N.quotientDistribMulAction hN

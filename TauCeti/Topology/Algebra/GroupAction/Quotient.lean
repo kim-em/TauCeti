@@ -13,6 +13,9 @@ public import TauCeti.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.GroupTheory.QuotientGroup.Basic
 import TauCeti.Topology.Compactness.LocallyCompact
 import TauCeti.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps from group quotients and compact orbit spaces
@@ -30,68 +33,76 @@ quotient manifold is read off from a compact fundamental domain upstairs.
 
 ## Main results
 
-* `Topology.IsQuotientMap.orbitRelQuotientHomeomorph`: a quotient map whose fibres are the
+* {forward}`Topology.IsQuotientMap.orbitRelQuotientHomeomorph`: a quotient map whose fibres are the
   orbits identifies the orbit space with its target.
-* `TauCeti.continuous_ofQuotientStabilizer` proves continuity of the orbit map descended to a
-  stabilizer quotient when the corresponding orbit map is continuous.
-* `TauCeti.continuous_orbitRelQuotientLift_iff`: the descent of a `G`-invariant map to the orbit
-  space is continuous exactly when the map is.
-* `TauCeti.continuous_section_orbitRelQuotientRec_iff`: the descent of a `G`-invariant section of
-  the pullback of a family `V` over the orbit space is continuous, as a map into the total space,
-  exactly when the section upstairs is.
-* `MulActionHom.continuous_orbitRelQuotientMap` and `AddActionHom.continuous_orbitRelQuotientMap`:
-  a continuous equivariant map descends to a continuous map of orbit spaces.
-* `SubMulAction.continuous_orbitRelQuotientMap` and `SubAddAction.continuous_orbitRelQuotientMap`:
-  the map `S / H → X / G` of orbit spaces induced by an `H`-invariant subset is continuous.
-* `MulActionHom.isEmbedding_orbitRelQuotientMap`: an equivariant embedding descends to an
+* {forward}`TauCeti.continuous_ofQuotientStabilizer` proves continuity of the orbit map descended to
+  a stabilizer quotient when the corresponding orbit map is continuous.
+* {forward}`TauCeti.continuous_orbitRelQuotientLift_iff`: the descent of a $`G`-invariant map to the
+  orbit space is continuous exactly when the map is.
+* {forward}`TauCeti.continuous_section_orbitRelQuotientRec_iff`: the descent of a $`G`-invariant
+  section of the pullback of a family $`V` over the orbit space is continuous, as a map into the
+  total space, exactly when the section upstairs is.
+* {forward}`MulActionHom.continuous_orbitRelQuotientMap` and
+  {forward}`AddActionHom.continuous_orbitRelQuotientMap`: a continuous equivariant map descends to a
+  continuous map of orbit spaces.
+* {forward}`SubMulAction.continuous_orbitRelQuotientMap` and
+  {forward}`SubAddAction.continuous_orbitRelQuotientMap`: the map $`S / H \to X / G` of orbit spaces
+  induced by an $`H`-invariant subset is continuous.
+* {forward}`MulActionHom.isEmbedding_orbitRelQuotientMap`: an equivariant embedding descends to an
   embedding of orbit spaces when the acting-group map is surjective and the target action is by
   homeomorphisms.
-* `SubMulAction.isOpenEmbedding_orbitRelQuotientMap`: for an open slice `S` for a subgroup `H`, an
-  `H`-invariant open set moved into itself only by elements of `H`, the map `S / H → X / G` of
-  orbit spaces is an open embedding. For `H = ⊥` this recovers
-  `TauCeti.isOpenEmbedding_quotientMk_domRestrict_of_disjoint_smul`.
-* `MulActionHom.isOpenEmbedding_orbitRelQuotientMap`: an equivariant open embedding descends to an
-  open embedding of orbit spaces when the acting-group map is surjective. For instance, an
-  inclusion `p ≤ q` of invariant subsets with `p` open induces an open embedding `p / G → q / G`
-  (`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`). More generally, for
-  invariant subsets `Z` and `U` with `U` open, the orbits of `Z ∩ U` form an open subset of the
-  orbit space of `Z` (`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE_inf`).
-* `SubMulAction.orbitRelQuotientHomeomorphClosure`: for an open slice `S` for a subgroup `H`, the
-  orbit space `S / H` is homeomorphic to the orbit space under `G` of the union of the translates
-  of `S`, by sending the `H`-orbit of a point to its `G`-orbit; it is the map of orbit spaces
-  induced by `SubMulAction.toClosure` (`SubMulAction.coe_orbitRelQuotientHomeomorphClosure`), an
-  open embedding (`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_toClosure`).
-* `SubMulAction.isEmbedding_orbitRelQuotientMap`: for a slice `S` for `H` that need not be open,
-  the map `S / H → X / G` is a topological embedding as soon as a point near `s ∈ S` whose orbit
-  meets `S` has a translate in `S` near `s`. The orbit-type pieces of the orbit space of a proper
-  action are of this kind.
-* `Subgroup.orbitRelQuotientContinuousMap`: for a subgroup `K` of `G`, the projection
-  `M ⧸ K → M ⧸ G` of orbit spaces as a continuous map.
-* `Subgroup.orbitRelQuotientHomeomorphMap`: for `f : G →* K` compatible with actions on `M`, the
-  homeomorphism `M ⧸ Γ ≃ₜ M ⧸ Γ.map f` of orbit spaces of a subgroup `Γ` and its image.
-* `TauCeti.MulAction.compactSpace_orbitRelQuotient_of_isCompact`: if a compact set meets every
-  orbit, the orbit space is compact.
-* `TauCeti.MulAction.compactSpace_orbitRelQuotient_iff_exists_isCompact`: for an action by
+* {forward}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap`: for an open slice $`S` for a subgroup
+  $`H`, an $`H`-invariant open set moved into itself only by elements of $`H`, the map
+  $`S / H \to X / G` of orbit spaces is an open embedding. For $`H = \bot` this recovers
+  {name (scope := "TauCeti.Topology.Algebra.ConstMulAction")}`TauCeti.isOpenEmbedding_quotientMk_domRestrict_of_disjoint_smul`.
+* {forward}`MulActionHom.isOpenEmbedding_orbitRelQuotientMap`: an equivariant open embedding
+  descends to an open embedding of orbit spaces when the acting-group map is surjective. For
+  instance, an inclusion $`p \le q` of invariant subsets with $`p` open induces an open embedding
+  $`p / G \to q / G` ({forward}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`).
+  More generally, for invariant subsets $`Z` and $`U` with $`U` open, the orbits of $`Z \cap U` form
+  an open subset of the orbit space of $`Z`
+  ({forward}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE_inf`).
+* {forward}`SubMulAction.orbitRelQuotientHomeomorphClosure`: for an open slice $`S` for a subgroup
+  $`H`, the orbit space $`S / H` is homeomorphic to the orbit space under $`G` of the union of the
+  translates of $`S`, by sending the $`H`-orbit of a point to its $`G`-orbit; it is the map of orbit
+  spaces induced by {name}`SubMulAction.toClosure`
+  ({forward}`SubMulAction.coe_orbitRelQuotientHomeomorphClosure`), an open embedding
+  ({forward}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_toClosure`).
+* {forward}`SubMulAction.isEmbedding_orbitRelQuotientMap`: for a slice $`S` for $`H` that need not
+  be open, the map $`S / H \to X / G` is a topological embedding as soon as a point near $`s \in S`
+  whose orbit meets $`S` has a translate in $`S` near $`s`. The orbit-type pieces of the orbit space
+  of a proper action are of this kind.
+* {forward}`Subgroup.orbitRelQuotientContinuousMap`: for a subgroup $`K` of $`G`, the projection
+  $`M / K \to M / G` of orbit spaces as a continuous map.
+* {forward}`Subgroup.orbitRelQuotientHomeomorphMap`: for a monoid homomorphism $`f : G \to K`
+  compatible with actions on $`M`, the homeomorphism $`M / \Gamma \simeq_{t} M / f(\Gamma)` of orbit
+  spaces of a subgroup $`\Gamma` and its image.
+* {forward}`TauCeti.MulAction.compactSpace_orbitRelQuotient_of_isCompact`: if a compact set meets
+  every orbit, the orbit space is compact.
+* {forward}`TauCeti.MulAction.compactSpace_orbitRelQuotient_iff_exists_isCompact`: for an action by
   homeomorphisms of a weakly locally compact space, the orbit space is compact exactly when some
   compact set meets every orbit.
-* `QuotientGroup.compactSpace_of_isCompact_mul_eq_univ`: the specialization of
-  `TauCeti.MulAction.compactSpace_orbitRelQuotient_of_isCompact` to the right action of a subgroup
-  `Γ`: if `K * Γ = G` for a compact set `K`, then `G ⧸ Γ` is compact, for any topology on the
-  group `G`.
-* `QuotientGroup.compactSpace_iff_exists_isCompact_mul_eq_univ`: the specialization of
-  `TauCeti.MulAction.compactSpace_orbitRelQuotient_iff_exists_isCompact` to the right action of a
-  subgroup `Γ`: in a weakly locally compact group with separately continuous multiplication,
-  `G ⧸ Γ` is compact exactly when `K * Γ = G` for a compact set `K`.
-* `MulAction.orbitRel.Quotient.continuousSMul_quotientGroup`: if `G` acts continuously on `X` and
-  `N` is a normal subgroup, the residual action of `G ⧸ N` on `X ⧸ N`, `[g] • [x] = [g • x]`, is
-  continuous: both projections are open quotient maps, so their product is a quotient map, and on
-  representatives the residual action is the action of `G` followed by the projection.
-* `TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative` and
-  `TauCeti.MulAction.orbitRelQuotientHomeomorphAdditive`: canonical homeomorphisms identifying the
-  orbit space of an action of `G` with that of `Multiplicative G` or `Additive G`.
+* {forward}`QuotientGroup.compactSpace_of_isCompact_mul_eq_univ`: the specialization of
+  {forward}`TauCeti.MulAction.compactSpace_orbitRelQuotient_of_isCompact` to the right action of a
+  subgroup $`\Gamma`: if $`K \cdot \Gamma = G` for a compact set $`K`, then $`G / \Gamma` is
+  compact, for any topology on the group $`G`.
+* {forward}`QuotientGroup.compactSpace_iff_exists_isCompact_mul_eq_univ`: the specialization of
+  {forward}`TauCeti.MulAction.compactSpace_orbitRelQuotient_iff_exists_isCompact` to the right
+  action of a subgroup $`\Gamma`: in a weakly locally compact group with separately continuous
+  multiplication, $`G / \Gamma` is compact exactly when $`K \cdot \Gamma = G` for a compact set
+  $`K`.
+* {forward}`MulAction.orbitRel.Quotient.continuousSMul_quotientGroup`: if $`G` acts continuously on
+  $`X` and $`N` is a normal subgroup, the residual action of $`G / N` on $`X / N`,
+  $`[g] \cdot [x] = [g \cdot x]`, is continuous: both projections are open quotient maps, so their
+  product is a quotient map, and on representatives the residual action is the action of $`G`
+  followed by the projection.
+* {forward}`TauCeti.AddAction.orbitRelQuotientHomeomorphMultiplicative` and
+  {forward}`TauCeti.MulAction.orbitRelQuotientHomeomorphAdditive`: canonical homeomorphisms
+  identifying the orbit space of an action of $`G` with that of {forward_lean}`Multiplicative G` or
+  {forward_lean}`Additive G`.
 
-The compactness statements have additive versions, for `AddAction.orbitRel.Quotient` and for
-`G ⧸ Γ` with `K + Γ = G`.
+The compactness statements have additive versions, for {name}`AddAction.orbitRel.Quotient` and for
+$`G / \Gamma` with $`K + \Gamma = G`.
 -/
 
 public section
@@ -105,7 +116,8 @@ section Lift
 variable {G X Y : Type*} [Group G] [MulAction G X] [TopologicalSpace X] [TopologicalSpace Y]
   {f : X → Y} {hf : ∀ (g : G) (x : X), f (g • x) = f x}
 
-/-- The descent of a `G`-invariant map to the orbit space is continuous exactly when the map is. -/
+/-- The descent of a {lean}`G`-invariant map to the orbit space is continuous exactly when the map
+is. -/
 theorem continuous_orbitRelQuotientLift_iff :
     Continuous (MulAction.orbitRelQuotientLift f hf) ↔ Continuous f := by
   have hq : Topology.IsQuotientMap (Quotient.mk (MulAction.orbitRel G X)) := isQuotientMap_quot_mk
@@ -135,10 +147,10 @@ theorem _root_.MulActionHom.continuous_orbitRelQuotientMap
   isQuotientMap_quotient_mk'.continuous_iff.2 <|
     φ.orbitRelQuotientMap_comp_mk ▸ continuous_quot_mk.comp hφ
 
-/-- The map `S / H → X / G` of orbit spaces induced by an `H`-invariant subset `S` of `X` is
-continuous. -/
-@[to_additive /-- The map `S / H → X / G` of orbit spaces induced by an `H`-invariant subset `S` of
-`X` is continuous. -/]
+/-- The map $`S / H \to X / G` of orbit spaces induced by an {lean}`H`-invariant subset {lean}`S` of
+{lean}`X` is continuous. -/
+@[to_additive /-- The map $`S / H \to X / G` of orbit spaces induced by an {lean}`H`-invariant
+subset {lean}`S` of {lean}`X` is continuous. -/]
 theorem _root_.SubMulAction.continuous_orbitRelQuotientMap {G X : Type*} [Group G] [MulAction G X]
     [TopologicalSpace X] {H : Subgroup G} (S : SubMulAction H X) :
     Continuous S.orbitRelQuotientMap :=
@@ -151,9 +163,10 @@ open Set Topology
 
 variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace X] [ContinuousConstSMul G X]
 
-/-- **Orbit spaces of open slices.** Let `S` be an open `H`-invariant subset of `X` such that every
-element of `G` carrying a point of `S` into `S` lies in `H`. Then the map `S / H → X / G` sending
-an `H`-orbit to its `G`-orbit is an open embedding of orbit spaces. -/
+/-- *Orbit spaces of open slices.* Let {lean}`S` be an open {lean}`H`-invariant subset of {lean}`X`
+such that every element of {lean}`G` carrying a point of {lean}`S` into {lean}`S` lies in {lean}`H`.
+Then the map $`S / H \to X / G` sending an {lean}`H`-orbit to its {lean}`G`-orbit is an open
+embedding of orbit spaces. -/
 theorem _root_.SubMulAction.isOpenEmbedding_orbitRelQuotientMap {H : Subgroup G}
     (S : SubMulAction H X) (hS_open : IsOpen (S : Set X))
     (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H) :
@@ -166,12 +179,13 @@ theorem _root_.SubMulAction.isOpenEmbedding_orbitRelQuotientMap {H : Subgroup G}
   exact isOpenMap_quotient_mk'_mul _
     (hS_open.isOpenMap_subtypeVal _ (hU.preimage continuous_quot_mk))
 
-/-- **Orbit spaces of slices returning near themselves.** Let `S` be an `H`-invariant subset of
-`X` such that every element of `G` carrying a point of `S` into `S` lies in `H`. Suppose that near
-every point `s` of `S`, every point whose `G`-orbit meets `S` has a translate in `S` arbitrarily
-close to `s`: for every neighbourhood `O` of `s`, every `y` near `s` with `g • y ∈ S` for some `g`
-has a translate in `S ∩ O`. Then the map `S / H → X / G` sending an `H`-orbit to its `G`-orbit is a
-topological embedding of orbit spaces. -/
+/-- *Orbit spaces of slices returning near themselves.* Let {lean}`S` be an {lean}`H`-invariant
+subset of {lean}`X` such that every element of {lean}`G` carrying a point of {lean}`S` into
+{lean}`S` lies in {lean}`H`. Suppose that near every point $`s` of {lean}`S`, every point whose
+{lean}`G`-orbit meets {lean}`S` has a translate in {lean}`S` arbitrarily close to $`s`: for every
+neighbourhood $`O` of $`s`, every $`y` near $`s` with $`g \cdot y \in S` for some $`g` has a
+translate in $`S \cap O`. Then the map $`S / H \to X / G` sending an {lean}`H`-orbit to its
+{lean}`G`-orbit is a topological embedding of orbit spaces. -/
 theorem _root_.SubMulAction.isEmbedding_orbitRelQuotientMap {H : Subgroup G}
     (S : SubMulAction H X) (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H)
     (hloc : ∀ s ∈ S, ∀ O ∈ 𝓝 s, ∀ᶠ y in 𝓝 s, (∃ g : G, g • y ∈ S) →
@@ -243,8 +257,8 @@ open Set Topology
 
 variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace X] [ContinuousConstSMul G X]
 
-/-- For invariant subsets `p ≤ q` of `X` with `p` open, the map `p / G → q / G` of orbit spaces
-induced by the inclusion is an open embedding. -/
+/-- For invariant subsets $`p \le q` of {lean}`X` with {lean}`p` open, the map $`p / G \to q / G` of
+orbit spaces induced by the inclusion is an open embedding. -/
 theorem _root_.SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE
     {p q : SubMulAction G X} (h : p ≤ q) (hp : IsOpen (p : Set X)) :
     IsOpenEmbedding (SubMulAction.inclusionOfLE h).orbitRelQuotientMap :=
@@ -252,11 +266,11 @@ theorem _root_.SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE
     (by simpa using IsOpenEmbedding.inclusion h (hp.preimage continuous_subtypeVal))
     Function.surjective_id
 
-/-- **Orbits of the part of an invariant set in an open invariant set.** For invariant subsets `Z`
-and `U` of `X` with `U` open, the map `(Z ∩ U) / G → Z / G` of orbit spaces induced by the
-inclusion is an open embedding. This is
-`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE` for a set that is only open
-relative to `Z`. -/
+/-- *Orbits of the part of an invariant set in an open invariant set.* For invariant subsets
+{lean}`Z` and {lean}`U` of {lean}`X` with {lean}`U` open, the map $`(Z \cap U) / G \to Z / G` of
+orbit spaces induced by the inclusion is an open embedding. This is
+{name}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE` for a set that is only open
+relative to {lean}`Z`. -/
 theorem _root_.SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE_inf
     (Z : SubMulAction G X) {U : SubMulAction G X} (hU : IsOpen (U : Set X)) :
     IsOpenEmbedding (SubMulAction.inclusionOfLE (inf_le_left : Z ⊓ U ≤ Z)).orbitRelQuotientMap := by
@@ -276,9 +290,9 @@ theorem _root_.SubMulAction.isOpen_closure {s : Set X} (hs : IsOpen s) :
 
 variable {H : Subgroup G} (S : SubMulAction H X)
 
-/-- The map from the orbit space of an open slice `S` for `H` to the orbit space of the union of
-its translates is an open embedding: composed with the open embedding of the latter into `X / G`,
-it is the open embedding `S / H → X / G`. -/
+/-- The map from the orbit space of an open slice {lean}`S` for {lean}`H` to the orbit space of the
+union of its translates is an open embedding: composed with the open embedding of the latter into
+$`X / G`, it is the open embedding $`S / H \to X / G`. -/
 theorem _root_.SubMulAction.isOpenEmbedding_orbitRelQuotientMap_toClosure
     (hS_open : IsOpen (S : Set X)) (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H) :
     IsOpenEmbedding S.toClosure.orbitRelQuotientMap := by
@@ -288,25 +302,28 @@ theorem _root_.SubMulAction.isOpenEmbedding_orbitRelQuotientMap_toClosure
   rw [S.orbitRelQuotientMap_inclusion_comp_orbitRelQuotientMap_toClosure]
   exact S.isOpenEmbedding_orbitRelQuotientMap hS_open hS
 
-/-- **Orbit spaces of open slices.** Let `S` be an open `H`-invariant subset of `X` such that every
-element of `G` carrying a point of `S` into `S` lies in `H`. Then sending the `H`-orbit of a point
-of `S` to its `G`-orbit in the union `⋃ g, g • S` of the translates of `S`, the `G`-invariant
-subset generated by `S`, is a homeomorphism of orbit spaces `S / H ≃ₜ (⋃ g, g • S) / G`. -/
+/-- *Orbit spaces of open slices.* Let {lean}`S` be an open {lean}`H`-invariant subset of {lean}`X`
+such that every element of {lean}`G` carrying a point of {lean}`S` into {lean}`S` lies in {lean}`H`.
+Then sending the {lean}`H`-orbit of a point of {lean}`S` to its {lean}`G`-orbit in the union
+$`\bigcup g, g \cdot S` of the translates of {lean}`S`, the {lean}`G`-invariant subset generated by
+{lean}`S`, is a homeomorphism of orbit spaces
+$`S / H \simeq_{t} \left(\bigcup_g g \cdot S\right) / G`. -/
 noncomputable def _root_.SubMulAction.orbitRelQuotientHomeomorphClosure
     (hS_open : IsOpen (S : Set X)) (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H) :
     orbitRel.Quotient H S ≃ₜ orbitRel.Quotient G (SubMulAction.closure G (S : Set X)) :=
   (S.isOpenEmbedding_orbitRelQuotientMap_toClosure hS_open hS).isEmbedding.toHomeomorphOfSurjective
     S.orbitRelQuotientMap_toClosure_surjective
 
-/-- The homeomorphism `S / H ≃ₜ (⋃ g, g • S) / G` is the map of orbit spaces induced by the
-inclusion `SubMulAction.toClosure` of `S` into the union of its translates. -/
+/-- The homeomorphism $`S / H \simeq_{t} \left(\bigcup_g g \cdot S\right) / G` is the map of orbit
+spaces induced by the inclusion {name}`SubMulAction.toClosure` of {lean}`S` into the union of its
+translates. -/
 theorem _root_.SubMulAction.coe_orbitRelQuotientHomeomorphClosure (hS_open : IsOpen (S : Set X))
     (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H) :
     ⇑(S.orbitRelQuotientHomeomorphClosure hS_open hS) = S.toClosure.orbitRelQuotientMap :=
   (rfl)
 
-/-- The homeomorphism `S / H ≃ₜ (⋃ g, g • S) / G` sends the `H`-orbit of `s` to the `G`-orbit of
-`s`. -/
+/-- The homeomorphism $`S / H \simeq_{t} \left(\bigcup_g g \cdot S\right) / G` sends the
+{lean}`H`-orbit of {lean}`s` to the {lean}`G`-orbit of {lean}`s`. -/
 @[simp]
 theorem _root_.SubMulAction.orbitRelQuotientHomeomorphClosure_mk (hS_open : IsOpen (S : Set X))
     (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H) (s : S) :
@@ -314,8 +331,9 @@ theorem _root_.SubMulAction.orbitRelQuotientHomeomorphClosure_mk (hS_open : IsOp
       Quotient.mk _ ⟨s, SubMulAction.subset_closure s.property⟩ := by
   simp [SubMulAction.coe_orbitRelQuotientHomeomorphClosure]
 
-/-- The inverse of the homeomorphism `S / H ≃ₜ (⋃ g, g • S) / G` sends the `G`-orbit of `t` to the
-`H`-orbit of any translate `g • t` lying in `S`. -/
+/-- The inverse of the homeomorphism $`S / H \simeq_{t} \left(\bigcup_g g \cdot S\right) / G` sends
+the {lean}`G`-orbit of {lean}`t` to the {lean}`H`-orbit of any translate $`g \cdot t` lying in
+{lean}`S`. -/
 theorem _root_.SubMulAction.orbitRelQuotientHomeomorphClosure_symm_mk
     (hS_open : IsOpen (S : Set X)) (hS : ∀ (g : G) (y : X), y ∈ S → g • y ∈ S → g ∈ H)
     (t : SubMulAction.closure G (S : Set X)) {g : G} (hg : g • (t : X) ∈ S) :
@@ -332,11 +350,11 @@ open Set
 
 variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace X]
 
-/-- **Compact fundamental domain.** If a compact set `K` meets every orbit, the orbit space is
-compact: it is the image of `K` under the continuous orbit projection. -/
-@[to_additive AddAction.compactSpace_orbitRelQuotient_of_isCompact /-- **Compact fundamental
-domain.** If a compact set `K` meets every orbit of an additive action, the orbit space is compact:
-it is the image of `K` under the continuous orbit projection. -/]
+/-- *Compact fundamental domain.* If a compact set {lean}`K` meets every orbit, the orbit space is
+compact: it is the image of {lean}`K` under the continuous orbit projection. -/
+@[to_additive AddAction.compactSpace_orbitRelQuotient_of_isCompact /-- *Compact fundamental domain.*
+If a compact set {lean}`K` meets every orbit of an additive action, the orbit space is compact: it
+is the image of {lean}`K` under the continuous orbit projection. -/]
 theorem MulAction.compactSpace_orbitRelQuotient_of_isCompact {K : Set X} (hK : IsCompact K)
     (hKG : ∀ x : X, ∃ g : G, g • x ∈ K) : CompactSpace (MulAction.orbitRel.Quotient G X) := by
   have himage : Quotient.mk (MulAction.orbitRel G X) '' K = univ := by
@@ -376,13 +394,15 @@ open scoped Pointwise
 
 variable {G : Type*} [Group G] {Γ : Subgroup G}
 
-/-- If the right `Γ`-translates of a compact set `K` cover `G`, then `G ⧸ Γ` is compact. This is
-`TauCeti.MulAction.compactSpace_orbitRelQuotient_of_isCompact` for the right action of `Γ` on `G`,
-whose orbit space is `G ⧸ Γ`; no continuity of the group operations is needed. -/
-@[to_additive /-- If the `Γ`-translates of a compact set `K` cover `G`, then `G ⧸ Γ` is compact.
-This is `TauCeti.AddAction.compactSpace_orbitRelQuotient_of_isCompact` for the action of `Γ` on
-`G` by right addition, whose orbit space is `G ⧸ Γ`; no continuity of the group operations is
-needed. -/]
+/-- If the right {lean}`Γ`-translates of a compact set {lean}`K` cover {lean}`G`, then $`G / \Gamma`
+is compact. This is {name}`TauCeti.MulAction.compactSpace_orbitRelQuotient_of_isCompact` for the
+right action of {lean}`Γ` on {lean}`G`, whose orbit space is $`G / \Gamma`; no continuity of the
+group operations is needed. -/
+@[to_additive /-- If the {lean}`Γ`-translates of a compact set {lean}`K` cover {lean}`G`, then
+$`G / \Gamma` is compact. This is
+{name}`TauCeti.AddAction.compactSpace_orbitRelQuotient_of_isCompact` for the action of {lean}`Γ` on
+{lean}`G` by right addition, whose orbit space is $`G / \Gamma`; no continuity of the group
+operations is needed. -/]
 theorem compactSpace_of_isCompact_mul_eq_univ [TopologicalSpace G] {K : Set G} (hK : IsCompact K)
     (hKΓ : K * (Γ : Set G) = univ) : CompactSpace (G ⧸ Γ) := by
   -- `G ⧸ Γ` is by definition the orbit space of the right action of `Γ`, that is of `Γ.op`.
@@ -391,14 +411,14 @@ theorem compactSpace_of_isCompact_mul_eq_univ [TopologicalSpace G] {K : Set G} (
   refine ⟨⟨MulOpposite.op γ⁻¹, Subgroup.mem_op.2 (Γ.inv_mem hγ)⟩, ?_⟩
   rwa [Subgroup.mk_smul, op_smul_eq_mul, mul_inv_cancel_right]
 
-/-- In a weakly locally compact group with separately continuous multiplication, `G ⧸ Γ` is
-compact exactly when `K * Γ = G` for some compact set `K`. This is
-`TauCeti.MulAction.compactSpace_orbitRelQuotient_iff_exists_isCompact` for the right action of `Γ`
-on `G`, whose orbit space is `G ⧸ Γ`. -/
+/-- In a weakly locally compact group with separately continuous multiplication, $`G / \Gamma` is
+compact exactly when $`K \cdot \Gamma = G` for some compact set $`K`. This is
+{name}`TauCeti.MulAction.compactSpace_orbitRelQuotient_iff_exists_isCompact` for the right action of
+{lean}`Γ` on {lean}`G`, whose orbit space is $`G / \Gamma`. -/
 @[to_additive /-- In a weakly locally compact additive group with separately continuous addition,
-`G ⧸ Γ` is compact exactly when `K + Γ = G` for some compact set `K`. This is
-`TauCeti.AddAction.compactSpace_orbitRelQuotient_iff_exists_isCompact` for the action of `Γ` on `G`
-by right addition, whose orbit space is `G ⧸ Γ`. -/]
+$`G / \Gamma` is compact exactly when $`K + \Gamma = G` for some compact set $`K`. This is
+{name}`TauCeti.AddAction.compactSpace_orbitRelQuotient_iff_exists_isCompact` for the action of
+{lean}`Γ` on {lean}`G` by right addition, whose orbit space is $`G / \Gamma`. -/]
 theorem compactSpace_iff_exists_isCompact_mul_eq_univ [TopologicalSpace G]
     [SeparatelyContinuousMul G] [WeaklyLocallyCompactSpace G] :
     CompactSpace (G ⧸ Γ) ↔ ∃ K : Set G, IsCompact K ∧ K * (Γ : Set G) = univ := by
@@ -420,15 +440,16 @@ namespace TauCeti
 
 section TypeTags
 
-/-- Canonical homeomorphism identifying the orbit space of an additive action of `G` on `X` with
-the orbit space of the corresponding multiplicative action of `Multiplicative G` on `X`. -/
+/-- Canonical homeomorphism identifying the orbit space of an additive action of {lean}`G` on
+{lean}`X` with the orbit space of the corresponding multiplicative action of
+{lean}`Multiplicative G` on {lean}`X`. -/
 def AddAction.orbitRelQuotientHomeomorphMultiplicative {G X : Type*} [AddGroup G] [AddAction G X]
     [TopologicalSpace X] :
     _root_.AddAction.orbitRel.Quotient G X ≃ₜ MulAction.orbitRel.Quotient (Multiplicative G) X :=
   Homeomorph.Quotient.congrRight fun _ _ ↦ by
     simp [_root_.AddAction.orbitRel_apply, MulAction.orbitRel_apply]
 
-/-- `AddAction.orbitRelQuotientHomeomorphMultiplicative` preserves orbit representatives. -/
+/-- {name}`AddAction.orbitRelQuotientHomeomorphMultiplicative` preserves orbit representatives. -/
 @[simp]
 theorem AddAction.orbitRelQuotientHomeomorphMultiplicative_mk {G X : Type*} [AddGroup G]
     [AddAction G X] [TopologicalSpace X] (x : X) :
@@ -437,7 +458,7 @@ theorem AddAction.orbitRelQuotientHomeomorphMultiplicative_mk {G X : Type*} [Add
       Quotient.mk (MulAction.orbitRel (Multiplicative G) X) x :=
   (rfl)
 
-/-- The inverse of `AddAction.orbitRelQuotientHomeomorphMultiplicative` preserves orbit
+/-- The inverse of {name}`AddAction.orbitRelQuotientHomeomorphMultiplicative` preserves orbit
 representatives. -/
 @[simp]
 theorem AddAction.orbitRelQuotientHomeomorphMultiplicative_symm_mk {G X : Type*} [AddGroup G]
@@ -447,8 +468,8 @@ theorem AddAction.orbitRelQuotientHomeomorphMultiplicative_symm_mk {G X : Type*}
       Quotient.mk (_root_.AddAction.orbitRel G X) x :=
   (rfl)
 
-/-- The underlying equivalence of `AddAction.orbitRelQuotientHomeomorphMultiplicative` is
-`AddAction.orbitRelQuotientEquivMultiplicative`. -/
+/-- The underlying equivalence of {name}`AddAction.orbitRelQuotientHomeomorphMultiplicative` is
+{name}`AddAction.orbitRelQuotientEquivMultiplicative`. -/
 @[simp]
 theorem AddAction.orbitRelQuotientHomeomorphMultiplicative_toEquiv {G X : Type*} [AddGroup G]
     [AddAction G X] [TopologicalSpace X] :
@@ -459,15 +480,16 @@ theorem AddAction.orbitRelQuotientHomeomorphMultiplicative_toEquiv {G X : Type*}
   induction q using Quotient.inductionOn with
   | h x => simp
 
-/-- Canonical homeomorphism identifying the orbit space of a multiplicative action of `G` on `X`
-with the orbit space of the corresponding additive action of `Additive G` on `X`. -/
+/-- Canonical homeomorphism identifying the orbit space of a multiplicative action of {lean}`G` on
+{lean}`X` with the orbit space of the corresponding additive action of {lean}`Additive G` on
+{lean}`X`. -/
 def MulAction.orbitRelQuotientHomeomorphAdditive {G X : Type*} [Group G] [MulAction G X]
     [TopologicalSpace X] :
     MulAction.orbitRel.Quotient G X ≃ₜ _root_.AddAction.orbitRel.Quotient (Additive G) X :=
   Homeomorph.Quotient.congrRight fun _ _ ↦ by
     simp [MulAction.orbitRel_apply, _root_.AddAction.orbitRel_apply]
 
-/-- `MulAction.orbitRelQuotientHomeomorphAdditive` preserves orbit representatives. -/
+/-- {name}`MulAction.orbitRelQuotientHomeomorphAdditive` preserves orbit representatives. -/
 @[simp]
 theorem MulAction.orbitRelQuotientHomeomorphAdditive_mk {G X : Type*} [Group G] [MulAction G X]
     [TopologicalSpace X] (x : X) :
@@ -475,7 +497,7 @@ theorem MulAction.orbitRelQuotientHomeomorphAdditive_mk {G X : Type*} [Group G] 
       Quotient.mk (_root_.AddAction.orbitRel (Additive G) X) x :=
   (rfl)
 
-/-- The inverse of `MulAction.orbitRelQuotientHomeomorphAdditive` preserves orbit
+/-- The inverse of {name}`MulAction.orbitRelQuotientHomeomorphAdditive` preserves orbit
 representatives. -/
 @[simp]
 theorem MulAction.orbitRelQuotientHomeomorphAdditive_symm_mk {G X : Type*} [Group G]
@@ -485,8 +507,8 @@ theorem MulAction.orbitRelQuotientHomeomorphAdditive_symm_mk {G X : Type*} [Grou
       Quotient.mk (MulAction.orbitRel G X) x :=
   (rfl)
 
-/-- The underlying equivalence of `MulAction.orbitRelQuotientHomeomorphAdditive` is
-`MulAction.orbitRelQuotientEquivAdditive`. -/
+/-- The underlying equivalence of {name}`MulAction.orbitRelQuotientHomeomorphAdditive` is
+{name}`MulAction.orbitRelQuotientEquivAdditive`. -/
 @[simp]
 theorem MulAction.orbitRelQuotientHomeomorphAdditive_toEquiv {G X : Type*} [Group G]
     [MulAction G X] [TopologicalSpace X] :
@@ -555,12 +577,13 @@ namespace MulAction.orbitRel.Quotient
 variable {G X : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace X] [MulAction G X]
   (N : Subgroup G) [N.Normal]
 
-/-- **The residual action is continuous.** If a group `G` with separately continuous
-multiplication acts continuously on `X`, then for a normal subgroup `N` the quotient group `G ⧸ N`
-acts continuously on the orbit space `X ⧸ N` by `[g] • [x] = [g • x]`. -/
-@[to_additive /-- **The residual action is continuous.** If an additive group `G` with separately
-continuous addition acts continuously on `X`, then for a normal subgroup `N` the quotient group
-`G ⧸ N` acts continuously on the orbit space `X ⧸ N` by `[g] +ᵥ [x] = [g +ᵥ x]`. -/]
+/-- *The residual action is continuous.* If a group {lean}`G` with separately continuous
+multiplication acts continuously on {lean}`X`, then for a normal subgroup {lean}`N` the quotient
+group $`G / N` acts continuously on the orbit space $`X / N` by $`[g] \cdot [x] = [g \cdot x]`. -/
+@[to_additive /-- *The residual action is continuous.* If an additive group {lean}`G` with
+separately continuous addition acts continuously on {lean}`X`, then for a normal subgroup {lean}`N`
+the quotient group $`G / N` acts continuously on the orbit space $`X / N` by
+$`[g] \mathbin{+_{v}} [x] = [g \mathbin{+_{v}} x]`. -/]
 instance continuousSMul_quotientGroup [SeparatelyContinuousMul G] [ContinuousSMul G X] :
     ContinuousSMul (G ⧸ N) (orbitRel.Quotient N X) where
   continuous_smul := by
@@ -580,24 +603,25 @@ namespace Subgroup
 variable {G M : Type*} [Group G] [TopologicalSpace M] [MulAction G M]
 
 variable (M) in
-/-- The projection `M ⧸ K → M ⧸ G`, `[x] ↦ [x]`, of orbit spaces for a subgroup `K` of `G`, as a
-continuous map: the map `MulActionHom.orbitRelQuotientMap` induced by the identity of `M`, which is
-the quotient map `Setoid.map_of_le` of the inequality of orbit relations
-(`Setoid.map_of_le_orbitRel_subgroup_le`). As a continuous map it is the base map along which
-bundles over `M ⧸ G` pull back to `M ⧸ K`. -/
+/-- The projection $`M / K \to M / G`, $`[x] \mapsto [x]`, of orbit spaces for a subgroup {lean}`K`
+of {lean}`G`, as a continuous map: the map {name}`MulActionHom.orbitRelQuotientMap` induced by the
+identity of {lean}`M`, which is the quotient map {name}`Setoid.map_of_le` of the inequality of orbit
+relations ({name}`Setoid.map_of_le_orbitRel_subgroup_le`). As a continuous map it is the base map
+along which bundles over $`M / G` pull back to $`M / K`. -/
 def orbitRelQuotientContinuousMap (K : Subgroup G) :
     C(MulAction.orbitRel.Quotient K M, MulAction.orbitRel.Quotient G M) :=
   ⟨MulActionHom.orbitRelQuotientMap (σ := K.subtype) (X := M) (Y := M) ⟨id, fun _ _ ↦ rfl⟩,
     Setoid.map_of_le_orbitRel_subgroup_le (X := M) K ▸ continuous_map_of_le _⟩
 
-/-- The projection `M ⧸ K → M ⧸ G` sends the `K`-orbit of `x` to its `G`-orbit. -/
+/-- The projection $`M / K \to M / G` sends the {lean}`K`-orbit of {lean}`x` to its {lean}`G`-orbit.
+-/
 @[simp]
 theorem orbitRelQuotientContinuousMap_mk (K : Subgroup G) (x : M) :
     K.orbitRelQuotientContinuousMap M (Quotient.mk _ x) = Quotient.mk _ x :=
   MulActionHom.orbitRelQuotientMap_mk _ x
 
-/-- As a function, the continuous projection `M ⧸ K → M ⧸ G` is the map of orbit spaces induced
-by the identity of `M`. -/
+/-- As a function, the continuous projection $`M / K \to M / G` is the map of orbit spaces induced
+by the identity of {lean}`M`. -/
 theorem coe_orbitRelQuotientContinuousMap (K : Subgroup G) :
     ⇑(K.orbitRelQuotientContinuousMap M) =
       MulActionHom.orbitRelQuotientMap (σ := K.subtype) (X := M) (Y := M) ⟨id, fun _ _ ↦ rfl⟩ :=
@@ -605,11 +629,13 @@ theorem coe_orbitRelQuotientContinuousMap (K : Subgroup G) :
 
 variable {K : Type*} [Group K] [MulAction K M]
 
-/-- **A subgroup and its image have the same orbit space.** If `f : G →* K` is compatible with
-actions of `G` and `K` on `M`, in that `f g • x = g • x`, then a subgroup `Γ` of `G` and its image
-`Γ.map f` have the same orbits, so the identity of `M` descends to a homeomorphism
-`M ⧸ Γ ≃ₜ M ⧸ Γ.map f` of orbit spaces. For `Γ ≤ SL(2, ℤ)` acting on the upper half-plane through
-`PSL(2, ℝ)`, this identifies the orbit space of `Γ` with that of its image in `PSL(2, ℝ)`. -/
+/-- *A subgroup and its image have the same orbit space.* If {lean}`f : G →* K` is compatible with
+actions of {lean}`G` and {lean}`K` on {lean}`M`, in that $`f g \cdot x = g \cdot x`, then a subgroup
+{lean}`Γ` of {lean}`G` and its image {lean}`Γ.map f` have the same orbits, so the identity of
+{lean}`M` descends to a homeomorphism $`M / \Gamma \simeq_{t} M / f(\Gamma)` of orbit spaces. For
+$`\Gamma \le \operatorname{SL}(2, \mathbb{Z})` acting on the upper half-plane through
+$`\operatorname{PSL}(2, \mathbb{R})`, this identifies the orbit space of {lean}`Γ` with that of its
+image in $`\operatorname{PSL}(2, \mathbb{R})`. -/
 def orbitRelQuotientHomeomorphMap (Γ : Subgroup G) {f : G →* K}
     (hf : ∀ (g : G) (x : M), f g • x = g • x) :
     MulAction.orbitRel.Quotient Γ M ≃ₜ MulAction.orbitRel.Quotient (Γ.map f) M :=
@@ -622,15 +648,16 @@ def orbitRelQuotientHomeomorphMap (Γ : Subgroup G) {f : G →* K}
     · rintro ⟨⟨_, g, hg, rfl⟩, hk⟩
       exact ⟨⟨g, hg⟩, by simpa only [smul_def, hf] using hk⟩
 
-/-- `Subgroup.orbitRelQuotientHomeomorphMap` sends the `Γ`-orbit of `x` to its `Γ.map f`-orbit. -/
+/-- {name}`Subgroup.orbitRelQuotientHomeomorphMap` sends the {lean}`Γ`-orbit of {lean}`x` to its
+{lean}`Γ.map f`-orbit. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphMap_mk (Γ : Subgroup G) {f : G →* K}
     (hf : ∀ (g : G) (x : M), f g • x = g • x) (x : M) :
     Γ.orbitRelQuotientHomeomorphMap hf (Quotient.mk _ x) = Quotient.mk _ x :=
   Homeomorph.Quotient.congrRight_mk _ x
 
-/-- The inverse of `Subgroup.orbitRelQuotientHomeomorphMap` sends the `Γ.map f`-orbit of `x` to
-its `Γ`-orbit. -/
+/-- The inverse of {name}`Subgroup.orbitRelQuotientHomeomorphMap` sends the {lean}`Γ.map f`-orbit of
+{lean}`x` to its {lean}`Γ`-orbit. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphMap_symm_mk (Γ : Subgroup G) {f : G →* K}
     (hf : ∀ (g : G) (x : M), f g • x = g • x) (x : M) :

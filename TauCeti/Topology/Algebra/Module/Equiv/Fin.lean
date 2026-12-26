@@ -9,27 +9,34 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Pi
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 public import TauCeti.LinearAlgebra.Pi
 public import TauCeti.Topology.Algebra.Module.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting and regrouping finite coordinates
 
-Continuous linear equivalences split vectors indexed by `Fin (n + m)` into two blocks,
-split `Fin n` at an index `d ≤ n`, and regroup the initial blocks of a pair of vectors
-before the remaining blocks. Reindexing lemmas (`splitCoords_cast`, `splitCoords_cast_fst`,
-`splitCoords_cast_snd`, `splitCoords_symm_cast`) describe how `splitCoords` and its inverse
-interact with `Fin.cast` when block sizes are transported along equalities, and
-`ContinuousLinearEquiv.piCongrLeft_finCongr_apply` reads the coordinates of a vector reindexed
-along an equality of lengths. The vanishing
-characterizations identify products of coordinate subspaces with a single coordinate subspace,
-as needed for product charts.
+Continuous linear equivalences split vectors indexed by {forward_lean}`Fin (n + m)` into two blocks,
+split {forward_lean}`Fin n` at an index $`d \le n`, and regroup the initial blocks of a pair of
+vectors before the remaining blocks. Reindexing lemmas
+({forward (full := TauCeti.splitCoords_cast)}`splitCoords_cast`,
+{forward (full := TauCeti.splitCoords_cast_fst)}`splitCoords_cast_fst`,
+{forward (full := TauCeti.splitCoords_cast_snd)}`splitCoords_cast_snd`,
+{forward (full := TauCeti.splitCoords_symm_cast)}`splitCoords_symm_cast`) describe how
+{forward (full := TauCeti.splitCoords)}`splitCoords` and its inverse interact with {name}`Fin.cast`
+when block sizes are transported along equalities, and
+{forward}`ContinuousLinearEquiv.piCongrLeft_finCongr_apply` reads the coordinates of a vector
+reindexed along an equality of lengths. The vanishing characterizations identify products of
+coordinate subspaces with a single coordinate subspace, as needed for product charts.
 
-For a family of operators over `Fin (n + 1)`, splitting off the first coordinate with
-`Fin.consEquivL` turns the product operator `ContinuousLinearMap.piMap T` into the binary product
-of its first factor with the product of the remaining ones
-(`ContinuousLinearMap.consEquivL_symm_comp_piMap`).
+For a family of operators over {forward_lean}`Fin (n + 1)`, splitting off the first coordinate with
+{name}`Fin.consEquivL` turns the product operator {name}`ContinuousLinearMap.piMap` applied to $`T`
+into the binary product of its first factor with the product of the remaining ones
+({forward}`ContinuousLinearMap.consEquivL_symm_comp_piMap`).
 
-The constructions combine Mathlib's `ContinuousLinearEquiv.piCongrLeft`,
-`sumPiEquivProdPi`, and `prodProdProdComm` with finite-index equivalences.
+The constructions combine Mathlib's {name}`ContinuousLinearEquiv.piCongrLeft`,
+{forward_lean (ns := ContinuousLinearEquiv)}`sumPiEquivProdPi`, and
+{forward_lean (ns := ContinuousLinearEquiv)}`prodProdProdComm` with finite-index equivalences.
 -/
 
 public section
@@ -53,12 +60,12 @@ theorem splitCoords_apply (x : Fin (n + m) → M) :
       (fun i ↦ x (Fin.castAdd m i), fun i ↦ x (Fin.natAdd n i)) :=
   (rfl)
 
-/-- Splitting a vector into blocks commutes with coordinatewise `star`. -/
+/-- Splitting a vector into blocks commutes with coordinatewise {name}`star`. -/
 theorem splitCoords_star [Star M] (x : Fin (n + m) → M) :
     splitCoords (𝕜 := 𝕜) n m (star x) = star (splitCoords (𝕜 := 𝕜) n m x) := by
   simp only [splitCoords_apply, Prod.star_def, Pi.star_def]
 
-/-- Rejoining two coordinate blocks commutes with coordinatewise `star`. -/
+/-- Rejoining two coordinate blocks commutes with coordinatewise {name}`star`. -/
 theorem splitCoords_symm_star [Star M] (x : (Fin n → M) × (Fin m → M)) :
     (splitCoords (𝕜 := 𝕜) n m).symm (star x) = star ((splitCoords (𝕜 := 𝕜) n m).symm x) :=
   (splitCoords (𝕜 := 𝕜) n m).injective <| by
@@ -71,15 +78,16 @@ theorem splitCoords_symm_apply (x : (Fin n → M) × (Fin m → M)) :
     (splitCoords (𝕜 := 𝕜) n m).symm x = Fin.append x.1 x.2 := by
   simp [ContinuousLinearEquiv.symm_apply_eq]
 
-/-- Splitting an appended vector recovers its two blocks. The high priority lets `simp` use
-this before `splitCoords_apply`: with equal block sizes, `simp` would otherwise rewrite
-`Fin.natAdd` to `Fin.addNat`, where `Fin.append_right` no longer applies. -/
+/-- Splitting an appended vector recovers its two blocks. The high priority lets {tactic}`simp` use
+this before {name}`splitCoords_apply`: with equal block sizes, {tactic}`simp` would otherwise
+rewrite {name}`Fin.natAdd` to {name}`Fin.addNat`, where {name}`Fin.append_right` no longer applies.
+-/
 @[simp high]
 theorem splitCoords_append (a : Fin n → M) (b : Fin m → M) :
     splitCoords (𝕜 := 𝕜) n m (Fin.append a b) = (a, b) :=
   Prod.ext (funext <| Fin.append_left a b) (funext <| Fin.append_right a b)
 
-/-- Splitting a vector reindexed along `Fin.cast` reindexes both coordinate blocks. -/
+/-- Splitting a vector reindexed along {name}`Fin.cast` reindexes both coordinate blocks. -/
 theorem splitCoords_cast {n' m' : ℕ} (hn : n' = n) (hm : m' = m)
     (x : Fin (n + m) → M) :
     splitCoords (𝕜 := 𝕜) n' m' (fun k ↦ x (Fin.cast (by rw [hn, hm]) k)) =
@@ -102,7 +110,7 @@ theorem splitCoords_cast_snd {n' m' : ℕ} (hm : m' = m) (h : n' + m' = n + m)
       fun j ↦ (splitCoords (𝕜 := 𝕜) n m x).2 (Fin.cast hm j) :=
   congrArg Prod.snd (splitCoords_cast (𝕜 := 𝕜) (by omega) hm x)
 
-/-- Rejoining two coordinate blocks reindexed along `Fin.cast` reindexes the concatenated
+/-- Rejoining two coordinate blocks reindexed along {name}`Fin.cast` reindexes the concatenated
 vector. -/
 theorem splitCoords_symm_cast {n' m' : ℕ} (hn : n' = n) (hm : m' = m)
     (a : Fin n → M) (b : Fin m → M) :
@@ -112,46 +120,49 @@ theorem splitCoords_symm_cast {n' m' : ℕ} (hn : n' = n) (hm : m' = m)
   subst hn hm
   rfl
 
-/-- Split a vector into its first `d` coordinates and its remaining coordinates. -/
+/-- Split a vector into its first {lean}`d` coordinates and its remaining coordinates. -/
 def splitAt (h : d ≤ n) :
     (Fin n → M) ≃L[𝕜] (Fin d → M) × (Fin (n - d) → M) :=
   (ContinuousLinearEquiv.piCongrLeft 𝕜 (fun _ : Fin n ↦ M)
     (finCongr (Nat.add_sub_of_le h))).symm.trans (splitCoords d (n - d))
 
-/-- The initial block of a vector split at `d` consists of its first `d` coordinates. -/
+/-- The initial block of a vector split at {lean}`d` consists of its first {lean}`d` coordinates. -/
 @[simp]
 theorem splitAt_fst_apply (h : d ≤ n) (x : Fin n → M) (i : Fin d) :
     (splitAt (𝕜 := 𝕜) h x).1 i = x (Fin.castLE h i) :=
   (rfl)
 
-/-- The final block of a vector split at `d` consists of its coordinates starting at `d`. -/
+/-- The final block of a vector split at {lean}`d` consists of its coordinates starting at
+{lean}`d`. -/
 @[simp]
 theorem splitAt_snd_apply (h : d ≤ n) (x : Fin n → M) (i : Fin (n - d)) :
     (splitAt (𝕜 := 𝕜) h x).2 i = x ⟨d + i.val, by omega⟩ :=
   (rfl)
 
-/-- The final block vanishes exactly when all coordinates at or beyond `d` vanish. -/
+/-- The final block vanishes exactly when all coordinates at or beyond {lean}`d` vanish. -/
 @[simp]
 theorem splitAt_snd_eq_zero_iff (h : d ≤ n) (x : Fin n → M) :
     (splitAt (𝕜 := 𝕜) h x).2 = 0 ↔ ∀ i : Fin n, d ≤ i.val → x i = 0 := by
   refine ⟨fun hx i hi ↦ ?_, fun hx ↦ funext fun i ↦ hx _ (Nat.le_add_right _ _)⟩
   simpa [Nat.add_sub_cancel' hi] using congrFun hx ⟨i - d, by omega⟩
 
-/-- Rejoining blocks split at `d` places the initial block in the first `d` coordinates. -/
+/-- Rejoining blocks split at {lean}`d` places the initial block in the first {lean}`d` coordinates.
+-/
 @[simp]
 theorem splitAt_symm_apply_castLE (h : d ≤ n) (p : (Fin d → M) × (Fin (n - d) → M))
     (i : Fin d) : (splitAt (𝕜 := 𝕜) h).symm p (Fin.castLE h i) = p.1 i :=
   congrFun (congrArg Prod.fst ((splitAt (𝕜 := 𝕜) h).apply_symm_apply p)) i
 
-/-- Rejoining blocks split at `d` places the final block in the coordinates starting at `d`. -/
+/-- Rejoining blocks split at {lean}`d` places the final block in the coordinates starting at
+{lean}`d`. -/
 @[simp]
 theorem splitAt_symm_apply_mk_add (h : d ≤ n) (p : (Fin d → M) × (Fin (n - d) → M))
     (i : Fin (n - d)) : (splitAt (𝕜 := 𝕜) h).symm p ⟨d + i.val, by omega⟩ = p.2 i :=
   congrFun (congrArg Prod.snd ((splitAt (𝕜 := 𝕜) h).apply_symm_apply p)) i
 
-/-- Regroup two vectors so their initial blocks of sizes `d` and `e` come first,
+/-- Regroup two vectors so their initial blocks of sizes {lean}`d` and {lean}`e` come first,
 followed by both remaining blocks. This identifies products of coordinate subspaces with
-the coordinate subspace of dimension `d + e`. -/
+the coordinate subspace of dimension $`d + e`. -/
 def productCoords (hd : d ≤ n) (he : e ≤ m) :
     ((Fin n → M) × (Fin m → M)) ≃L[𝕜] (Fin (n + m) → M) :=
   ((splitAt hd).prodCongr (splitAt he)).trans
@@ -162,7 +173,7 @@ def productCoords (hd : d ≤ n) (he : e ≤ m) :
             (fun _ : Fin (n + m - (d + e)) ↦ M) (finCongr (by omega))))).trans
         (splitAt (by omega : d + e ≤ n + m)).symm))
 
-/-- Regrouping rejoins, at `d + e`, the appended initial blocks and the reindexed appended
+/-- Regrouping rejoins, at $`d + e`, the appended initial blocks and the reindexed appended
 final blocks. -/
 private theorem productCoords_apply_eq (hd : d ≤ n) (he : e ≤ m)
     (x : (Fin n → M) × (Fin m → M)) :
@@ -214,7 +225,7 @@ theorem productCoords_apply_snd_final (hd : d ≤ n) (he : e ≤ m)
   exact (splitAt_symm_apply_mk_add _ _ (Fin.cast (by omega) (Fin.natAdd (n - d) i))).trans
     (by simp)
 
-/-- Regrouped coordinates vanish at or beyond `d + e` exactly when each original
+/-- Regrouped coordinates vanish at or beyond $`d + e` exactly when each original
 vector vanishes beyond its initial block. -/
 theorem productCoords_vanishing_iff (hd : d ≤ n) (he : e ≤ m)
     (x : (Fin n → M) × (Fin m → M)) :
@@ -237,8 +248,8 @@ variable {R : Type*} [Semiring R] {n : ℕ} {E F : Fin (n + 1) → Type*}
 variable [∀ i, AddCommMonoid (E i)] [∀ i, TopologicalSpace (E i)] [∀ i, Module R (E i)]
 variable [∀ i, AddCommMonoid (F i)] [∀ i, TopologicalSpace (F i)] [∀ i, Module R (F i)]
 
-/-- Splitting off the first coordinate turns a product over `Fin (n + 1)` into the binary product
-of its first factor with the product of the remaining ones. -/
+/-- Splitting off the first coordinate turns a product over {lean}`Fin (n + 1)` into the binary
+product of its first factor with the product of the remaining ones. -/
 theorem consEquivL_symm_comp_piMap (T : ∀ i, E i →L[R] F i) :
     ((Fin.consEquivL R F).symm : (∀ i, F i) →L[R] F 0 × ∀ i : Fin n, F i.succ) ∘L piMap T =
       ((T 0).prodMap (piMap fun i : Fin n ↦ T i.succ)) ∘L
@@ -252,13 +263,14 @@ namespace ContinuousLinearEquiv
 variable {𝕜 M : Type*} [Semiring 𝕜] [AddCommMonoid M] [Module 𝕜 M] [TopologicalSpace M]
   {a b : ℕ}
 
-/-- Reindexing coordinates along an equality of lengths reads each coordinate at the cast index.
-Not `@[simp]`: `simp` proves it from `ContinuousLinearEquiv.piCongrLeft_const_apply`. -/
+/-- Reindexing coordinates along an equality of lengths reads each coordinate at the cast index. Not
+{attr}`@[simp]`: {tactic}`simp` proves it from
+{name}`ContinuousLinearEquiv.piCongrLeft_const_apply`. -/
 theorem piCongrLeft_finCongr_apply (h : a = b) (x : Fin a → M) (i : Fin b) :
     piCongrLeft 𝕜 (fun _ : Fin b ↦ M) (finCongr h) x i = x (Fin.cast h.symm i) :=
   piCongrLeft_const_apply 𝕜 M (finCongr h) x i
 
-/-- The inverse of reindexing coordinates along `h` is reindexing along `h.symm`. -/
+/-- The inverse of reindexing coordinates along {lean}`h` is reindexing along {lean}`h.symm`. -/
 @[simp]
 theorem piCongrLeft_finCongr_symm (h : a = b) :
     (piCongrLeft 𝕜 (fun _ : Fin b ↦ M) (finCongr h)).symm =
@@ -266,7 +278,8 @@ theorem piCongrLeft_finCongr_symm (h : a = b) :
   subst h
   rfl
 
-/-- Reindexing coordinates along `h` and then along `h'` is reindexing along `h.trans h'`. -/
+/-- Reindexing coordinates along {lean}`h` and then along {lean}`h'` is reindexing along
+{lean}`h.trans h'`. -/
 @[simp]
 theorem piCongrLeft_finCongr_piCongrLeft_finCongr {c : ℕ} (h : a = b) (h' : b = c)
     (x : Fin a → M) :

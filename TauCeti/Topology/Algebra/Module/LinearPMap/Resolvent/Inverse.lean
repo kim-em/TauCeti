@@ -7,34 +7,40 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of the inverse of an injective bounded operator
 
-Let `T : X →L[𝕜] X` be an injective continuous linear operator. Its inverse
-`A = ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse` is a partial linear map with domain the range of `T`,
-characterized by `T (A x) = x`. Unbounded operators often arise this way: the Dirichlet
+Let $`T`, a continuous $`\Bbbk`-linear map from $`X` to $`X`, be an injective continuous linear
+operator. Its inverse $`A`, the {name}`LinearPMap.inverse` of the partial map
+{name}`LinearMap.toPMap` of $`T` with domain $`\top`, is a partial linear map with domain the range
+of $`T`, characterized by $`T(A(x)) = x`. Unbounded operators often arise this way: the Dirichlet
 realization of an elliptic operator is the inverse of the solution operator of its Dirichlet
 problem.
 
-This file computes the resolvent of such an inverse. For `x = T z` in the domain,
-`lambda • x - A x = -(1 - lambda • T) z`, so `lambda • I - A` factors through `1 - lambda • T`:
+This file computes the resolvent of such an inverse. For $`x = T(z)` in the domain,
+$`\lambda \cdot x - A(x) = -(1 - \lambda \cdot T)(z)`, so $`\lambda \cdot I - A` factors through
+$`1 - \lambda \cdot T`:
 
-* `lambda` lies in the resolvent set of `A` exactly when `1 - lambda • T` is invertible
-  (`ContinuousLinearMap.mem_continuousResolventSet_inverse_toPMap_top_iff`), and then
-  `R(lambda, A) = -T (1 - lambda • T)⁻¹`
-  (`ContinuousLinearMap.resolvent_inverse_toPMap_top`). In particular `0` is a resolvent point
-  and `R(0, A) = -T`.
-* Over a field, a nonzero `lambda` lies in the spectrum of `A` exactly when `lambda⁻¹` lies in
-  the spectrum of `T` (`ContinuousLinearMap.mem_spectrum_inverse_toPMap_top_iff`).
-* If `T` is compact, `A` has compact resolvent, and on a Banach space the spectrum of `A`
-  consists of the inverses of the nonzero eigenvalues of `T`, by the Fredholm alternative for
-  compact operators (`ContinuousLinearMap.mem_spectrum_inverse_toPMap_top_iff_hasEigenvalue`).
+* $`\lambda` lies in the resolvent set of $`A` exactly when $`1 - \lambda \cdot T` is invertible
+  ({forward}`ContinuousLinearMap.mem_continuousResolventSet_inverse_toPMap_top_iff`), and then
+  $`R(\lambda, A) = -T(1 - \lambda \cdot T)^{-1}`
+  ({forward}`ContinuousLinearMap.resolvent_inverse_toPMap_top`). In particular $`0` is a resolvent
+  point and $`R(0, A) = -T`.
+* Over a field, a nonzero $`\lambda` lies in the spectrum of $`A` exactly when $`\lambda^{-1}` lies
+  in the spectrum of $`T` ({forward}`ContinuousLinearMap.mem_spectrum_inverse_toPMap_top_iff`).
+* If $`T` is compact, $`A` has compact resolvent, and on a Banach space the spectrum of $`A`
+  consists of the inverses of the nonzero eigenvalues of $`T`, by the Fredholm alternative for
+  compact operators
+  ({forward}`ContinuousLinearMap.mem_spectrum_inverse_toPMap_top_iff_hasEigenvalue`).
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Chapter III, §6.1 and §6.8.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* T. Kato, _Perturbation Theory for Linear Operators_, Chapter III, §6.1 and §6.8.
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14.
 -/
 
@@ -54,13 +60,13 @@ section Domain
 
 omit [IsTopologicalAddGroup X] [ContinuousConstSMul 𝕜 X]
 
-/-- The domain of the inverse of `T` is the range of `T`. -/
+/-- The domain of the inverse of {lean}`T` is the range of {lean}`T`. -/
 theorem mem_domain_inverse_toPMap_top_iff (T : X →L[𝕜] X) {x : X} :
     x ∈ ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.domain ↔ ∃ y, T y = x := by
   rw [LinearPMap.inverse_domain, LinearMap.mem_range]
   exact ⟨fun ⟨y, hy⟩ => ⟨y, hy⟩, fun ⟨y, hy⟩ => ⟨⟨y, Submodule.mem_top⟩, hy⟩⟩
 
-/-- `T y` lies in the domain of the inverse of `T`. -/
+/-- {lean}`T y` lies in the domain of the inverse of {lean}`T`. -/
 @[simp]
 theorem apply_mem_domain_inverse_toPMap_top (T : X →L[𝕜] X) (y : X) :
     T y ∈ ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.domain :=
@@ -70,13 +76,14 @@ private theorem ker_toPMap_top_eq_bot (hT : Function.Injective T) :
     ((T : X →ₗ[𝕜] X).toPMap ⊤).ker = ⊥ := by
   rw [LinearMap.toPMap_ker, LinearMap.ker_eq_bot.2 hT, inf_bot_eq]
 
-/-- The inverse of an injective `T` sends `T y` back to `y`. -/
+/-- The inverse of an injective {lean}`T` sends {lean}`T y` back to {lean}`y`. -/
 @[simp]
 theorem inverse_toPMap_top_apply (T : X →L[𝕜] X) (hT : Function.Injective T) (y : X) :
     ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse ⟨T y, apply_mem_domain_inverse_toPMap_top T y⟩ = y :=
   LinearPMap.inverse_apply_eq (ker_toPMap_top_eq_bot hT) _ Submodule.mem_top rfl
 
-/-- `T` is a left inverse of the inverse of `T`: `T (A x) = x` on the domain of `A`. -/
+/-- {lean}`T` is a left inverse of the inverse of {lean}`T`: $`T(A(x)) = x` on the domain of $`A`.
+-/
 @[simp]
 theorem apply_inverse_toPMap_top (T : X →L[𝕜] X) (hT : Function.Injective T)
     (x : ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.domain) :
@@ -85,7 +92,7 @@ theorem apply_inverse_toPMap_top (T : X →L[𝕜] X) (hT : Function.Injective T
   obtain ⟨y, rfl⟩ := (mem_domain_inverse_toPMap_top_iff T).1 hx
   rw [inverse_toPMap_top_apply T hT]
 
-/-- The graph of the inverse of an injective `T` consists of the pairs `(T z, z)`. -/
+/-- The graph of the inverse of an injective {lean}`T` consists of the pairs $`(T(z), z)`. -/
 theorem mem_graph_inverse_toPMap_top_iff (T : X →L[𝕜] X) (hT : Function.Injective T)
     {x : X × X} : x ∈ ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.graph ↔ T x.2 = x.1 := by
   rw [LinearPMap.inverse_graph (ker_toPMap_top_eq_bot hT), Submodule.mem_map]
@@ -101,8 +108,8 @@ theorem mem_graph_inverse_toPMap_top_iff (T : X →L[𝕜] X) (hT : Function.Inj
 
 end Domain
 
-/-- **The resolvent of the inverse.** If `U` is a two-sided inverse of `1 - lambda • T`, then
-`-T U` inverts `lambda • I - A` for the inverse `A` of `T`. -/
+/-- *The resolvent of the inverse.* If {lean}`U` is a two-sided inverse of {lean}`1 - lambda • T`,
+then {lean}`-(T * U)` inverts $`\lambda \cdot I - A` for the inverse $`A` of {lean}`T`. -/
 theorem isResolventAt_inverse_toPMap_top (T : X →L[𝕜] X) (hT : Function.Injective T)
     {U : X →L[𝕜] X} (hU₁ : (1 - lambda • T) * U = 1) (hU₂ : U * (1 - lambda • T) = 1) :
     LinearPMap.IsResolventAt ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse lambda (-(T * U)) := by
@@ -124,8 +131,8 @@ theorem isResolventAt_inverse_toPMap_top (T : X →L[𝕜] X) (hT : Function.Inj
       neg_neg]
     exact congr(T $hz)
 
-/-- An inverse of `lambda • I - A` for the inverse `A` of `T` gives the inverse `1 - lambda R` of
-`1 - lambda • T`. -/
+/-- An inverse of $`\lambda \cdot I - A` for the inverse $`A` of {lean}`T` gives the inverse
+$`1 - \operatorname{lambda}(R)` of {lean}`1 - lambda • T`. -/
 private theorem isUnit_one_sub_smul_of_isResolventAt (hT : Function.Injective T)
     {R : X →L[𝕜] X}
     (hR : LinearPMap.IsResolventAt ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse lambda R) :
@@ -147,8 +154,8 @@ private theorem isUnit_one_sub_smul_of_isResolventAt (hT : Function.Injective T)
     rw [hR₂, smul_neg]
     abel
 
-/-- **The resolvent set of the inverse.** `lambda` lies in the resolvent set of the inverse of an
-injective `T` exactly when `1 - lambda • T` is invertible. -/
+/-- *The resolvent set of the inverse.* {lean}`lambda` lies in the resolvent set of the inverse of
+an injective {lean}`T` exactly when {lean}`1 - lambda • T` is invertible. -/
 theorem mem_continuousResolventSet_inverse_toPMap_top_iff (T : X →L[𝕜] X)
     (hT : Function.Injective T) (lambda : 𝕜) :
     lambda ∈ ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.continuousResolventSet ↔
@@ -159,20 +166,20 @@ theorem mem_continuousResolventSet_inverse_toPMap_top_iff (T : X →L[𝕜] X)
   exact
     (isResolventAt_inverse_toPMap_top T hT hU.mul_val_inv hU.val_inv_mul).mem_continuousResolventSet
 
-/-- **The resolvent of the inverse** is `R(lambda) = -T (1 - lambda • T)⁻¹`. -/
+/-- *The resolvent of the inverse* is $`R(\lambda) = -T(1 - \lambda \cdot T)^{-1}`. -/
 theorem resolvent_inverse_toPMap_top (T : X →L[𝕜] X) (hT : Function.Injective T)
     (hU : IsUnit (1 - lambda • T)) :
     ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.resolvent lambda = -(T * ↑hU.unit⁻¹) :=
   LinearPMap.resolvent_eq_of_isResolventAt
     (isResolventAt_inverse_toPMap_top T hT hU.mul_val_inv hU.val_inv_mul)
 
-/-- `0` is a resolvent point of the inverse of an injective `T`. -/
+/-- $`0` is a resolvent point of the inverse of an injective {lean}`T`. -/
 theorem zero_mem_continuousResolventSet_inverse_toPMap_top (T : X →L[𝕜] X)
     (hT : Function.Injective T) :
     (0 : 𝕜) ∈ ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.continuousResolventSet :=
   (mem_continuousResolventSet_inverse_toPMap_top_iff T hT 0).2 (by simp)
 
-/-- The resolvent of the inverse of `T` at `0` is `-T`. -/
+/-- The resolvent of the inverse of {lean}`T` at $`0` is $`-T`. -/
 @[simp]
 theorem resolvent_inverse_toPMap_top_zero (T : X →L[𝕜] X) (hT : Function.Injective T) :
     ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.resolvent 0 = -T :=
@@ -180,7 +187,7 @@ theorem resolvent_inverse_toPMap_top_zero (T : X →L[𝕜] X) (hT : Function.In
     simpa using isResolventAt_inverse_toPMap_top (lambda := (0 : 𝕜)) (U := 1) T hT (by simp)
       (by simp)
 
-/-- **The inverse of an injective compact operator has compact resolvent.** -/
+/-- *The inverse of an injective compact operator has compact resolvent.* -/
 theorem hasCompactResolvent_inverse_toPMap_top (T : X →L[𝕜] X) (hT : Function.Injective T)
     (hc : IsCompactOperator T) : ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.HasCompactResolvent := by
   refine LinearPMap.HasCompactResolvent.of_isCompactOperator_resolvent
@@ -195,8 +202,8 @@ section Field
 variable {𝕜 X : Type*} [Field 𝕜] [AddCommGroup X] [TopologicalSpace X] [Module 𝕜 X]
   [IsTopologicalAddGroup X] [ContinuousConstSMul 𝕜 X]
 
-/-- **The spectrum of the inverse.** A nonzero `lambda` lies in the spectrum of the inverse of an
-injective `T` exactly when `lambda⁻¹` lies in the spectrum of `T`. -/
+/-- *The spectrum of the inverse.* A nonzero {lean}`lambda` lies in the spectrum of the inverse of
+an injective {lean}`T` exactly when {lean}`lambda⁻¹` lies in the spectrum of {lean}`T`. -/
 theorem mem_spectrum_inverse_toPMap_top_iff (T : X →L[𝕜] X) (hT : Function.Injective T)
     {lambda : 𝕜} (hlambda : lambda ≠ 0) :
     lambda ∈ ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.spectrum ↔ lambda⁻¹ ∈ spectrum 𝕜 T := by
@@ -213,9 +220,9 @@ section Compact
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [CompleteSpace X]
 
-/-- **The spectrum of the inverse of a compact operator.** On a Banach space, a nonzero
-`lambda` lies in the spectrum of the inverse of an injective compact operator `T` exactly when
-`lambda⁻¹` is an eigenvalue of `T`. -/
+/-- *The spectrum of the inverse of a compact operator.* On a Banach space, a nonzero {lean}`lambda`
+lies in the spectrum of the inverse of an injective compact operator {lean}`T` exactly when
+{lean}`lambda⁻¹` is an eigenvalue of {lean}`T`. -/
 theorem mem_spectrum_inverse_toPMap_top_iff_hasEigenvalue (T : X →L[𝕜] X)
     (hT : Function.Injective T) (hc : IsCompactOperator T) {lambda : 𝕜} (hlambda : lambda ≠ 0) :
     lambda ∈ ((T : X →ₗ[𝕜] X).toPMap ⊤).inverse.spectrum ↔

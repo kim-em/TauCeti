@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit peripheral correction at odd exponents
 
-For a pair `x₀, x₁` in a pro-`p` group and an odd exponent `u = 2k + 1`, the uncorrected
-peripheral defect at exponent `u` has class `(u choose 2) · [x₀, x₁] = ku · [x₀, x₁]` in the first
-graded piece of the closed lower central series. Conjugating `x₁ ^ u` by `x₀ ^ k` contributes the
-opposite class. Thus the explicit conjugators `(1, x₀ ^ k)` on the pair and `1` on the cusp move
-the defect into the second term of the series. The underlying class-two identity is
-`Commute.mul_pow_two_mul_add_one_eq_pow_mul_inv_pow_mul_pow_mul_pow`.
+For a pair $`x_0, x_1` in a pro-$`p` group and an odd exponent $`u = 2k + 1`, the uncorrected
+peripheral defect at exponent $`u` has class $`\binom{u}{2} \cdot [x_0, x_1] = ku \cdot [x_0, x_1]`
+in the first graded piece of the closed lower central series. Conjugating $`x_1^u` by $`x_0^k`
+contributes the opposite class. Thus the explicit conjugators $`(1, x_0^k)` on the pair and $`1` on
+the cusp move the defect into the second term of the series. The underlying class-two identity is
+{name}`Commute.mul_pow_two_mul_add_one_eq_pow_mul_inv_pow_mul_pow_mul_pow`.
 
-The case `k = 1`, at exponent `3`, is the first nontrivial finite-level instance of the correction
-process used to construct peripheral power automorphisms. In the dyadic case, `3` is a unit; by
-contrast, for the basis of a rank-two free pro-`2` group no choice of conjugators reaches the
-second level at exponent `2` (`TauCeti.Peripheral.level_two_eq_empty`).
+The case $`k = 1`, at exponent $`3`, is the first nontrivial finite-level instance of the correction
+process used to construct peripheral power automorphisms. In the dyadic case, $`3` is a unit; by
+contrast, for the basis of a rank-two free pro-$`2` group no choice of conjugators reaches the
+second level at exponent $`2`
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Nonunit")}`TauCeti.Peripheral.level_two_eq_empty`).
 
 ## Main result
 
-* `TauCeti.Peripheral.odd_correction_mem_level_two`: the conjugators `(1, x₀ ^ k)` and `1` solve
-  the peripheral product identity at exponent `2k + 1` modulo the second closed lower central
-  series term. In particular, at `k = 1` this gives the explicit correction at exponent `3` for a
-  rank-two free pro-`2` group.
+* {forward}`TauCeti.Peripheral.odd_correction_mem_level_two`: the conjugators $`(1, x_0^k)` and $`1`
+  solve the peripheral product identity at exponent $`2k + 1` modulo the second closed lower central
+  series term. In particular, at $`k = 1` this gives the explicit correction at exponent $`3` for a
+  rank-two free pro-$`2` group.
 -/
 
 public section
@@ -40,10 +44,10 @@ open scoped commutatorElement
 variable {p : ℕ} [Fact p.Prime] {F : Type*} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
   [CompactSpace F] [TotallyDisconnectedSpace F]
 
-/-- At an odd exponent `2k + 1`, conjugating the second power in a pair by the `k`-th power of
-the first element cancels the first graded defect. Explicitly, the conjugators `(1, x₀ ^ k)` on
-the pair and the trivial cusp conjugator have peripheral defect in `γ₂`. For `k = 1` and `p = 2`,
-this is a correction at the unit exponent `3`. -/
+/-- At an odd exponent $`2k + 1`, conjugating the second power in a pair by the {lean}`k`-th power
+of the first element cancels the first graded defect. Explicitly, the conjugators $`(1, x_0^k)` on
+the pair and the trivial cusp conjugator have peripheral defect in $`\gamma_2`. For $`k = 1` and
+$`p = 2`, this is a correction at the unit exponent $`3`. -/
 theorem odd_correction_mem_level_two (hF : IsProP p F) (x : Fin 2 → F) (k : ℕ) :
     (![1, x 0 ^ k], 1) ∈ level hF x ((2 * k + 1 : ℕ) : ℤ_[p]) 2 := by
   rw [mem_level_iff, closedLowerCentralSeries_def, ← QuotientGroup.eq_one_iff]

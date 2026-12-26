@@ -11,73 +11,86 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable.BlockSum
 public import TauCeti.Topology.Algebra.Group.Connected
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Scalar
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Stable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stable component group and the comparison with algebraic `K₁`
+# The stable component group and the comparison with algebraic $`K_1`
 
-Let `A` be a topological ring, for instance a unital complex Banach algebra. Each
-`GL (Fin n) A` is a topological group, and its identity component `GLₙ(A)₀` is a closed normal
-subgroup. Stabilization `u ↦ u ⊕ 1` is continuous, so it maps `GLₘ(A)₀` into `GLₙ(A)₀`. The
-**stable identity component** `GL_∞(A)₀` is the union of the images of the `GLₙ(A)₀` in the
-stable general linear group `GL_∞(A)`; it is a normal subgroup. The **stable component group**
-`π₀GL_∞(A) = GL_∞(A) / GL_∞(A)₀` is the quotient by it. Its universal property
-(`TauCeti.StableComponentGroup.lift`, `TauCeti.StableComponentGroup.hom_ext`) is that of the
-colimit of the groups `GLₙ(A) / GLₙ(A)₀` along stabilization. It is functorial for continuous ring
-homomorphisms; continuity is needed, since the construction depends on the topology.
+Let $`A` be a topological ring, for instance a unital complex Banach algebra. Each
+$`\operatorname{GL}(\operatorname{Fin}(n), A)` is a topological group, and its identity component
+$`\operatorname{GL}_n(A)_0` is a closed normal subgroup. Stabilization $`u \mapsto u \oplus 1` is
+continuous, so it maps $`\operatorname{GL}_m(A)_0` into $`\operatorname{GL}_n(A)_0`. The *stable
+identity component* $`\operatorname{GL}_{\infty}(A)_0` is the union of the images of the
+$`\operatorname{GL}_n(A)_0` in the stable general linear group $`\operatorname{GL}_{\infty}(A)`; it
+is a normal subgroup. The *stable component group*
+$`\pi_0\operatorname{GL}_{\infty}(A) = \operatorname{GL}_{\infty}(A) / \operatorname{GL}_{\infty}(A)_0`
+is the quotient by it. Its universal property ({forward}`TauCeti.StableComponentGroup.lift`,
+{forward}`TauCeti.StableComponentGroup.hom_ext`) is that of the colimit of the groups
+$`\operatorname{GL}_n(A) / \operatorname{GL}_n(A)_0` along stabilization. It is functorial for
+continuous ring homomorphisms; continuity is needed, since the construction depends on the topology.
 
-When `A` is moreover connected, for instance a real or complex topological vector space, the
-continuous map `c ↦ 1 + c Eᵢⱼ` sends `A` to a connected subset of `GLₙ(A)` containing `1` and the
-elementary matrix `1 + a Eᵢⱼ`, so every elementary matrix lies in the identity component. Hence
-the stable elementary subgroup `E_∞(A)`, which is the commutator subgroup of `GL_∞(A)`, lies in
-`GL_∞(A)₀`: the stable component group is abelian, and the
-projection `GL_∞(A) → π₀GL_∞(A)` factors through algebraic `K₁(A) = GL_∞(A) / E_∞(A)`. The
-resulting comparison `K₁(A) → π₀GL_∞(A)` is a natural surjection whose kernel is the image of the
-stable identity component. It is not injective in general: every `GLₙ(ℂ)` is connected, so the
-stable component group of `ℂ` is trivial, while algebraic `K₁(ℂ) = ℂˣ`. That example is in
-`TauCeti.Analysis.Matrix.GeneralLinearGroup.StableComponent`, which keeps the polar decomposition
-of complex matrices out of this file.
+When $`A` is moreover connected, for instance a real or complex topological vector space, the
+continuous map $`c \mapsto 1 + c E_{ij}` sends $`A` to a connected subset of
+$`\operatorname{GL}_n(A)` containing $`1` and the elementary matrix $`1 + a E_{ij}`, so every
+elementary matrix lies in the identity component. Hence the stable elementary subgroup
+$`E_{\infty}(A)`, which is the commutator subgroup of $`\operatorname{GL}_{\infty}(A)`, lies in
+$`\operatorname{GL}_{\infty}(A)_0`: the stable component group is abelian, and the projection
+$`\operatorname{GL}_{\infty}(A) \to \pi_0\operatorname{GL}_{\infty}(A)` factors through algebraic
+$`K_1(A) = \operatorname{GL}_{\infty}(A) / E_{\infty}(A)`. The resulting comparison
+$`K_1(A) \to \pi_0\operatorname{GL}_{\infty}(A)` is a natural surjection whose kernel is the image
+of the stable identity component. It is not injective in general: every
+$`\operatorname{GL}_n(\mathbb{C})` is connected, so the stable component group of $`\mathbb{C}` is
+trivial, while algebraic $`K_1(\mathbb{C}) = \mathbb{C}^x`. That example is in
+{module -checked}`TauCeti.Analysis.Matrix.GeneralLinearGroup.StableComponent`, which keeps the polar
+decomposition of complex matrices out of this file.
 
 ## Main definitions
 
-* `TauCeti.StableGeneralLinearGroup.identityComponent`: the stable identity component
-  `GL_∞(A)₀`, the union of the images of the identity components of the `GL (Fin n) A`.
-* `TauCeti.StableComponentGroup`: the stable component group `GL_∞(A) / GL_∞(A)₀`.
-* `TauCeti.StableComponentGroup.mk`: the class of an invertible matrix.
-* `TauCeti.StableComponentGroup.lift`: the universal property of the stable component group, for
-  families of homomorphisms compatible with stabilization and trivial on identity components.
-* `TauCeti.StableComponentGroup.map`: the homomorphism induced by a continuous ring
+* {forward}`TauCeti.StableGeneralLinearGroup.identityComponent`: the stable identity component
+  $`\operatorname{GL}_{\infty}(A)_0`, the union of the images of the identity components of the
+  $`\operatorname{GL}(\operatorname{Fin}(n), A)`.
+* {forward}`TauCeti.StableComponentGroup`: the stable component group
+  $`\operatorname{GL}_{\infty}(A) / \operatorname{GL}_{\infty}(A)_0`.
+* {forward}`TauCeti.StableComponentGroup.mk`: the class of an invertible matrix.
+* {forward}`TauCeti.StableComponentGroup.lift`: the universal property of the stable component
+  group, for families of homomorphisms compatible with stabilization and trivial on identity
+  components.
+* {forward}`TauCeti.StableComponentGroup.map`: the homomorphism induced by a continuous ring
   homomorphism.
-* `TauCeti.StableComponentGroup.mapEquiv`: the isomorphism induced by a ring isomorphism that is
-  a homeomorphism.
-* `TauCeti.AlgebraicK1.toStableComponentGroup`: the comparison `K₁(A) → GL_∞(A) / GL_∞(A)₀`.
+* {forward}`TauCeti.StableComponentGroup.mapEquiv`: the isomorphism induced by a ring isomorphism
+  that is a homeomorphism.
+* {forward}`TauCeti.AlgebraicK1.toStableComponentGroup`: the comparison
+  $`K_1(A) \to \operatorname{GL}_{\infty}(A) / \operatorname{GL}_{\infty}(A)_0`.
 
 ## Main results
 
-* `TauCeti.elementarySubgroup_le_connectedComponentOfOne`: over a connected topological ring,
-  elementary matrices lie in the identity component of `GLₙ`.
-* `TauCeti.StableGeneralLinearGroup.identityComponent_normal`: the stable identity component is
-  normal.
-* `TauCeti.StableComponentGroup.mk_eq_one_iff`: an invertible matrix has trivial class exactly
-  when some stabilization of it lies in the identity component.
-* `TauCeti.StableComponentGroup.mk_toUnits_star`: the class of the adjoint of a unitary matrix is
-  the inverse of its class.
-* `TauCeti.StableComponentGroup.mk_blockSumGL`: over a connected topological ring, block sum is
-  the group law, `[diag(u, v)] = [u] [v]`.
-* `TauCeti.StableComponentGroup.map_id`, `TauCeti.StableComponentGroup.map_comp`,
-  `TauCeti.StableComponentGroup.map_map`: functoriality.
-* `TauCeti.AlgebraicK1.toStableComponentGroup_surjective`,
-  `TauCeti.AlgebraicK1.ker_toStableComponentGroup`: the comparison is surjective, with kernel the
-  image of the stable identity component.
-* `TauCeti.AlgebraicK1.toStableComponentGroup_ofUnits_eq_one_of_mem_connectedComponentOfOne`: a
-  unit in the identity component of `Aˣ` has trivial class in the stable component group.
-* `TauCeti.AlgebraicK1.toStableComponentGroup_map`: naturality of the comparison.
+* {forward}`TauCeti.elementarySubgroup_le_connectedComponentOfOne`: over a connected topological
+  ring, elementary matrices lie in the identity component of $`\operatorname{GL}_n`.
+* {forward}`TauCeti.StableGeneralLinearGroup.identityComponent_normal`: the stable identity
+  component is normal.
+* {forward}`TauCeti.StableComponentGroup.mk_eq_one_iff`: an invertible matrix has trivial class
+  exactly when some stabilization of it lies in the identity component.
+* {forward}`TauCeti.StableComponentGroup.mk_toUnits_star`: the class of the adjoint of a unitary
+  matrix is the inverse of its class.
+* {forward}`TauCeti.StableComponentGroup.mk_blockSumGL`: over a connected topological ring, block
+  sum is the group law, $`[\operatorname{diag}(u, v)] = [u]\,[v]`.
+* {forward}`TauCeti.StableComponentGroup.map_id`, {forward}`TauCeti.StableComponentGroup.map_comp`,
+  {forward}`TauCeti.StableComponentGroup.map_map`: functoriality.
+* {forward}`TauCeti.AlgebraicK1.toStableComponentGroup_surjective`,
+  {forward}`TauCeti.AlgebraicK1.ker_toStableComponentGroup`: the comparison is surjective, with
+  kernel the image of the stable identity component.
+* {forward}`TauCeti.AlgebraicK1.toStableComponentGroup_ofUnits_eq_one_of_mem_connectedComponentOfOne`:
+  a unit in the identity component of $`A^x` has trivial class in the stable component group.
+* {forward}`TauCeti.AlgebraicK1.toStableComponentGroup_map`: naturality of the comparison.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Corollary 1.5.1 and Example 1.5.2 (the comparison of
-  algebraic `K₁` of a Banach algebra with the group of components of `GL(A)`).
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, GTM 147 (1994), §2.2.
+  algebraic $`K_1` of a Banach algebra with the group of components of $`\operatorname{GL}(A)`).
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, GTM 147 (1994), §2.2.
 -/
 
 public section
@@ -101,8 +114,8 @@ section Elementary
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Over a connected topological ring, every elementary matrix lies in the identity component of
-`GLₙ`: the continuous map `c ↦ 1 + c Eᵢⱼ` sends the connected space `A` to a connected set
-containing `1` and `1 + a Eᵢⱼ`. -/
+$`\operatorname{GL}_n`: the continuous map $`c \mapsto 1 + c E_{ij}` sends the connected space
+{lean}`A` to a connected set containing $`1` and $`1 + a E_{ij}`. -/
 theorem transvectionUnit_mem_connectedComponentOfOne [PreconnectedSpace A] {i j : n}
     (hij : i ≠ j) (a : A) :
     transvectionUnit hij a ∈ Subgroup.connectedComponentOfOne (GL n A) := by
@@ -119,8 +132,8 @@ theorem transvectionUnit_mem_connectedComponentOfOne [PreconnectedSpace A] {i j 
   exact (isPreconnected_range hcont).subset_connectedComponent ⟨0, transvectionUnit_zero hij⟩
     ⟨a, rfl⟩
 
-/-- Over a connected topological ring, the elementary subgroup `Eₙ(A)` is contained in the
-identity component of `GLₙ(A)`. -/
+/-- Over a connected topological ring, the elementary subgroup $`E_n(A)` is contained in the
+identity component of $`\operatorname{GL}_n(A)`. -/
 theorem elementarySubgroup_le_connectedComponentOfOne [PreconnectedSpace A] :
     elementarySubgroup n A ≤ Subgroup.connectedComponentOfOne (GL n A) :=
   elementarySubgroup_le_iff.2 fun _ _ hij a ↦ transvectionUnit_mem_connectedComponentOfOne hij a
@@ -132,9 +145,9 @@ end Elementary
 namespace StableGeneralLinearGroup
 
 variable (A) in
-/-- The **stable identity component** `GL_∞(A)₀` of the stable general linear group of a
-topological ring: the union of the images of the identity components of the groups
-`GL (Fin n) A`. -/
+/-- The *stable identity component* $`\operatorname{GL}_{\infty}(A)_0` of the stable general linear
+group of a topological ring: the union of the images of the identity components of the groups
+$`\operatorname{GL}(\operatorname{Fin}(n), A)`. -/
 def identityComponent : Subgroup (StableGeneralLinearGroup A) :=
   ⨆ n, (Subgroup.connectedComponentOfOne (GL (Fin n) A)).map (of A n)
 
@@ -146,8 +159,9 @@ private theorem monotone_map_connectedComponentOfOne :
   rw [← of_comp_stabilizeGL h, ← Subgroup.map_map]
   exact Subgroup.map_mono (Subgroup.map_connectedComponentOfOne_le (continuous_stabilizeGL h))
 
-/-- An element of `GL_∞(A)` lies in the stable identity component exactly when it comes from
-an element of the identity component of `GL (Fin n) A` for some `n`. -/
+/-- An element of $`\operatorname{GL}_{\infty}(A)` lies in the stable identity component exactly
+when it comes from an element of the identity component of
+$`\operatorname{GL}(\operatorname{Fin}(n), A)` for some $`n`. -/
 theorem mem_identityComponent_iff {x : StableGeneralLinearGroup A} :
     x ∈ identityComponent A ↔
       ∃ n, ∃ u ∈ Subgroup.connectedComponentOfOne (GL (Fin n) A), of A n u = x := by
@@ -174,8 +188,9 @@ theorem of_mem_identityComponent_iff {n : ℕ} {u : GL (Fin n) A} :
   exact ⟨k, hnk, of_injective k hvu ▸
     Subgroup.map_connectedComponentOfOne_le (continuous_stabilizeGL hmk) ⟨v, hv, rfl⟩⟩
 
-/-- **The stable identity component is normal**, since each identity component is normal and
-two elements of `GL_∞(A)` come from a common `GL (Fin k) A`. -/
+/-- *The stable identity component is normal*, since each identity component is normal and two
+elements of $`\operatorname{GL}_{\infty}(A)` come from a common
+$`\operatorname{GL}(\operatorname{Fin}(k), A)`. -/
 instance identityComponent_normal : (identityComponent A).Normal where
   conj_mem x hx g := by
     obtain ⟨m, e, he, rfl⟩ := mem_identityComponent_iff.1 hx
@@ -194,8 +209,8 @@ theorem elementarySubgroup_le_identityComponent [PreconnectedSpace A] :
   obtain ⟨n, u, hu, rfl⟩ := mem_elementarySubgroup_iff.1 hx
   exact of_mem_identityComponent (elementarySubgroup_le_connectedComponentOfOne hu)
 
-/-- Over a connected topological ring, the commutator subgroup of `GL_∞(A)` is contained in the
-stable identity component. -/
+/-- Over a connected topological ring, the commutator subgroup of $`\operatorname{GL}_{\infty}(A)`
+is contained in the stable identity component. -/
 theorem commutator_le_identityComponent [PreconnectedSpace A] :
     commutator (StableGeneralLinearGroup A) ≤ identityComponent A :=
   elementarySubgroup_eq_commutator (A := A) ▸ elementarySubgroup_le_identityComponent
@@ -205,10 +220,11 @@ end StableGeneralLinearGroup
 /-! ## The stable component group -/
 
 variable (A) in
-/-- The **stable component group** `GL_∞(A) / GL_∞(A)₀` of a topological ring `A`: the quotient
-of the stable general linear group by its stable identity component. It is the colimit of the
-groups `GLₙ(A) / GLₙ(A)₀` along stabilization, in the sense of
-`TauCeti.StableComponentGroup.lift`. -/
+/-- The *stable component group* $`\operatorname{GL}_{\infty}(A) / \operatorname{GL}_{\infty}(A)_0`
+of a topological ring {lean}`A`: the quotient of the stable general linear group by its stable
+identity component. It is the colimit of the groups
+$`\operatorname{GL}_n(A) / \operatorname{GL}_n(A)_0` along stabilization, in the sense of
+{forward}`TauCeti.StableComponentGroup.lift`. -/
 abbrev StableComponentGroup : Type _ :=
   StableGeneralLinearGroup A ⧸ StableGeneralLinearGroup.identityComponent A
 
@@ -219,7 +235,8 @@ variable (A) in
 def mk (n : ℕ) : GL (Fin n) A →* StableComponentGroup A :=
   (QuotientGroup.mk' _).comp (StableGeneralLinearGroup.of A n)
 
-/-- The class of an invertible matrix is its image in the quotient of `GL_∞(A)`. -/
+/-- The class of an invertible matrix is its image in the quotient of
+$`\operatorname{GL}_{\infty}(A)`. -/
 theorem mk_apply (n : ℕ) (u : GL (Fin n) A) :
     mk A n u = (StableGeneralLinearGroup.of A n u : StableComponentGroup A) :=
   (rfl)
@@ -265,9 +282,9 @@ theorem hom_ext {G : Type*} [Monoid G] {f g : StableComponentGroup A →* G}
     (h : ∀ n, f.comp (mk A n) = g.comp (mk A n)) : f = g :=
   QuotientGroup.monoidHom_ext _ (StableGeneralLinearGroup.hom_ext h)
 
-/-- The **universal property of the stable component group**: a family of homomorphisms out of
-the groups `GL (Fin n) A` which is compatible with stabilization and trivial on each identity
-component induces a homomorphism out of the stable component group. -/
+/-- The *universal property of the stable component group*: a family of homomorphisms out of the
+groups $`\operatorname{GL}(\operatorname{Fin}(n), A)` which is compatible with stabilization and
+trivial on each identity component induces a homomorphism out of the stable component group. -/
 def lift {G : Type*} [Monoid G] (f : ∀ n, GL (Fin n) A →* G)
     (hf : ∀ m n (h : m ≤ n) u, f n (stabilizeGL A h u) = f m u)
     (hf₀ : ∀ n, Subgroup.connectedComponentOfOne (GL (Fin n) A) ≤ (f n).ker) :
@@ -313,7 +330,7 @@ variable {B C : Type*} [Ring B] [TopologicalSpace B] [IsTopologicalRing B] [Ring
   [TopologicalSpace C] [IsTopologicalRing C]
 
 /-- The homomorphism of stable component groups induced by a continuous ring homomorphism
-`f : A →+* B`, applying `f` to the entries of invertible matrices. -/
+{lean}`f : A →+* B`, applying {lean}`f` to the entries of invertible matrices. -/
 def map (f : A →+* B) (hf : Continuous f) : StableComponentGroup A →* StableComponentGroup B :=
   lift (fun n ↦ (mk B n).comp (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom))
     (fun m n h u ↦ by simp only [MonoidHom.comp_apply, ← stabilizeGL_map, mk_stabilizeGL])
@@ -342,15 +359,15 @@ theorem map_comp (f : A →+* B) (hf : Continuous f) (g : B →+* C) (hg : Conti
   refine congrArg _ (Units.ext ?_)
   simp [Matrix.map_map]
 
-/-- Applying the homomorphisms of stable component groups induced by `f` and then `g` is applying
-the one induced by `g.comp f`. -/
+/-- Applying the homomorphisms of stable component groups induced by {lean}`f` and then {lean}`g` is
+applying the one induced by {lean}`g.comp f`. -/
 @[simp]
 theorem map_map (f : A →+* B) (hf : Continuous f) (g : B →+* C) (hg : Continuous g)
     (x : StableComponentGroup A) : map g hg (map f hf x) = map (g.comp f) (hg.comp hf) x := by
   rw [map_comp, MonoidHom.comp_apply]
 
-/-- The isomorphism of stable component groups induced by a ring isomorphism `e : A ≃+* B` which
-is a homeomorphism, applying `e` to the entries of invertible matrices. -/
+/-- The isomorphism of stable component groups induced by a ring isomorphism {lean}`e : A ≃+* B`
+which is a homeomorphism, applying {lean}`e` to the entries of invertible matrices. -/
 def mapEquiv (e : A ≃+* B) (he : Continuous (e : A →+* B))
     (he' : Continuous (e.symm : B →+* A)) :
     StableComponentGroup A ≃* StableComponentGroup B where
@@ -369,7 +386,8 @@ theorem mapEquiv_apply (e : A ≃+* B) (he : Continuous (e : A →+* B))
     mapEquiv e he he' x = map e he x :=
   (rfl)
 
-/-- The inverse of the isomorphism induced by `e` is the homomorphism induced by `e.symm`. -/
+/-- The inverse of the isomorphism induced by {lean}`e` is the homomorphism induced by
+{lean}`e.symm`. -/
 @[simp]
 theorem mapEquiv_symm_apply (e : A ≃+* B) (he : Continuous (e : A →+* B))
     (he' : Continuous (e.symm : B →+* A)) (x : StableComponentGroup B) :
@@ -380,46 +398,50 @@ end Map
 
 end StableComponentGroup
 
-/-! ## The comparison with algebraic `K₁` -/
+/-! ## The comparison with algebraic $`K_1` -/
 
 namespace AlgebraicK1
 
 variable [PreconnectedSpace A]
 
 variable (A) in
-/-- The **comparison of algebraic `K₁` with the stable component group** of a connected topological
-ring: the projection `GL_∞(A) → GL_∞(A) / GL_∞(A)₀` factors through `K₁(A) = GL_∞(A) / E_∞(A)`
-since `E_∞(A) ≤ GL_∞(A)₀`. -/
+/-- The *comparison of algebraic $`K_1` with the stable component group* of a connected topological
+ring: the projection
+$`\operatorname{GL}_{\infty}(A) \to \operatorname{GL}_{\infty}(A) / \operatorname{GL}_{\infty}(A)_0`
+factors through $`K_1(A) = \operatorname{GL}_{\infty}(A) / E_{\infty}(A)` since
+$`E_{\infty}(A) \le \operatorname{GL}_{\infty}(A)_0`. -/
 def toStableComponentGroup : AlgebraicK1 A →* StableComponentGroup A :=
   Group.Abelianization.lift (QuotientGroup.mk' _)
 
-/-- The comparison sends the class in `K₁(A)` of an element of `GL_∞(A)` to its class in the
-stable component group. -/
+/-- The comparison sends the class in $`K_1(A)` of an element of $`\operatorname{GL}_{\infty}(A)` to
+its class in the stable component group. -/
 @[simp]
 theorem toStableComponentGroup_of (x : StableGeneralLinearGroup A) :
     toStableComponentGroup A (Group.Abelianization.of x) = (x : StableComponentGroup A) :=
   Group.Abelianization.lift_apply_of _ _
 
-/-- The comparison composed with the abelianization map `GL_∞(A) → K₁(A)` is the quotient map
-`GL_∞(A) → GL_∞(A) / GL_∞(A)₀`. -/
+/-- The comparison composed with the abelianization map $`\operatorname{GL}_{\infty}(A) \to K_1(A)`
+is the quotient map
+$`\operatorname{GL}_{\infty}(A) \to \operatorname{GL}_{\infty}(A) / \operatorname{GL}_{\infty}(A)_0`.
+-/
 theorem toStableComponentGroup_comp_of :
     (toStableComponentGroup A).comp Group.Abelianization.of = QuotientGroup.mk' _ :=
   MonoidHom.ext toStableComponentGroup_of
 
-/-- The comparison sends the class in `K₁(A)` of an invertible matrix to its class in the stable
+/-- The comparison sends the class in $`K_1(A)` of an invertible matrix to its class in the stable
 component group. -/
 @[simp]
 theorem toStableComponentGroup_mk (n : ℕ) (u : GL (Fin n) A) :
     toStableComponentGroup A (mk A n u) = StableComponentGroup.mk A n u := by
   rw [mk_apply, toStableComponentGroup_of, StableComponentGroup.mk_apply]
 
-/-- The comparison of algebraic `K₁` with the stable component group is surjective. -/
+/-- The comparison of algebraic $`K_1` with the stable component group is surjective. -/
 theorem toStableComponentGroup_surjective : Function.Surjective (toStableComponentGroup A) := by
   intro x
   obtain ⟨n, u, rfl⟩ := StableComponentGroup.exists_mk x
   exact ⟨mk A n u, toStableComponentGroup_mk n u⟩
 
-/-- The kernel of the comparison of algebraic `K₁` with the stable component group is the image
+/-- The kernel of the comparison of algebraic $`K_1` with the stable component group is the image
 of the stable identity component. -/
 theorem ker_toStableComponentGroup :
     (toStableComponentGroup A).ker =
@@ -429,9 +451,9 @@ theorem ker_toStableComponentGroup :
       (toStableComponentGroup A).ker,
     MonoidHom.comap_ker, toStableComponentGroup_comp_of, QuotientGroup.ker_mk']
 
-/-- A unit in the identity component of `Aˣ` has trivial class in the stable component group: the
-`1 × 1` scalar matrix `(u)` depends continuously on `u`, so it lies in the identity component of
-`GL₁(A)`. -/
+/-- A unit in the identity component of $`A^x` has trivial class in the stable component group: the
+$`1 \times 1` scalar matrix $`(u)` depends continuously on {lean}`u`, so it lies in the identity
+component of $`\operatorname{GL}_1(A)`. -/
 theorem toStableComponentGroup_ofUnits_eq_one_of_mem_connectedComponentOfOne {u : Aˣ}
     (hu : u ∈ Subgroup.connectedComponentOfOne Aˣ) :
     toStableComponentGroup A (ofUnits A u) = 1 := by
@@ -440,7 +462,7 @@ theorem toStableComponentGroup_ofUnits_eq_one_of_mem_connectedComponentOfOne {u 
     (Subgroup.map_connectedComponentOfOne_le GeneralLinearGroup.continuous_scalar
       (Subgroup.mem_map_of_mem _ hu))
 
-/-- The comparison of algebraic `K₁` with the stable component group is natural for continuous
+/-- The comparison of algebraic $`K_1` with the stable component group is natural for continuous
 ring homomorphisms. -/
 theorem toStableComponentGroup_map {B : Type*} [Ring B] [TopologicalSpace B]
     [IsTopologicalRing B] [PreconnectedSpace B] (f : A →+* B) (hf : Continuous f)
@@ -452,8 +474,8 @@ theorem toStableComponentGroup_map {B : Type*} [Ring B] [TopologicalSpace B]
 
 end AlgebraicK1
 
-/-- **Block sum is the group law of the stable component group**: over a connected topological
-ring, `[diag(u, v)] = [u] [v]`. -/
+/-- *Block sum is the group law of the stable component group*: over a connected topological
+ring, $`[\operatorname{diag}(u, v)] = [u]\,[v]`. -/
 @[simp]
 theorem StableComponentGroup.mk_blockSumGL [PreconnectedSpace A] {m n : ℕ}
     (u : GL (Fin m) A × GL (Fin n) A) :

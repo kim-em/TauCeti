@@ -9,49 +9,56 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Compact
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.DomainPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The bounded inverse of `1 + A²`
+# The bounded inverse of $`1 + A^2`
 
-For a partial linear map `A` on a complex topological vector space whose resolvent set contains
-`i` and `-i`, the factorization `1 + A² = (-i - A)(i - A)` shows that the composite of
+For a partial linear map $`A` on a complex topological vector space whose resolvent set contains
+$`i` and $`-i`, the factorization $`1 + A^2 = (-i - A)(i - A)` shows that the composite of
 resolvents
 
-`(1 + A²)⁻¹ = R(-i) R(i)`
+$`(1 + A^2)^{-1} = R(-i) R(i)`
 
-is a continuous linear inverse of `1 + A²`, defined on the iterated domain `D(A²)`. This is the
-operator `LinearPMap.invOneAddSq`. It maps every vector into `D(A²)`, inverts `1 + A²` on both
-sides, is injective and commutes with `A`. When `A` has compact resolvent it is a compact
+is a continuous linear inverse of $`1 + A^2`, defined on the iterated domain $`D(A^2)`. This is the
+operator {forward}`LinearPMap.invOneAddSq`. It maps every vector into $`D(A^2)`, inverts $`1 + A^2`
+on both sides, is injective and commutes with $`A`. When $`A` has compact resolvent it is a compact
 operator.
 
-For a self-adjoint operator on a Hilbert space, `±i` always lie in the resolvent set and
-`(1 + A²)⁻¹` is the positive operator `R(i)* R(i)`; the spectral consequences are developed in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.CompactResolvent`. Here we also record the
-algebraic facts behind them: an eigenvector of `(1 + A²)⁻¹` for a nonzero eigenvalue lies in
-every iterated domain `D(Aⁿ)`, `A` preserves each eigenspace of `(1 + A²)⁻¹`, and an eigenvector
-of `A` for the eigenvalue `c` is an eigenvector of `(1 + A²)⁻¹` for `(1 + c²)⁻¹`.
+For a self-adjoint operator on a Hilbert space, $`\pm i` always lie in the resolvent set and
+$`(1 + A^2)^{-1}` is the positive operator $`R(i)^* R(i)`; the spectral consequences are developed
+in {module -checked}`TauCeti.Analysis.InnerProductSpace.LinearPMap.CompactResolvent`. Here we also
+record the algebraic facts behind them: an eigenvector of $`(1 + A^2)^{-1}` for a nonzero eigenvalue
+lies in every iterated domain $`D(A^n)`, $`A` preserves each eigenspace of $`(1 + A^2)^{-1}`, and an
+eigenvector of $`A` for the eigenvalue $`c` is an eigenvector of $`(1 + A^2)^{-1}` for
+$`(1 + c^2)^{-1}`.
 
 ## Main definitions
 
-* `LinearPMap.invOneAddSq`: the operator `(1 + A²)⁻¹ = R(-i) R(i)`.
+* {forward}`LinearPMap.invOneAddSq`: the operator $`(1 + A^2)^{-1} = R(-i) R(i)`.
 
 ## Main results
 
-* `LinearPMap.invOneAddSq_add_apply_apply`, `LinearPMap.invOneAddSq_apply_add_apply`:
-  `(1 + A²)⁻¹` is a two-sided inverse of `1 + A²`.
-* `LinearPMap.HasCompactResolvent.isCompactOperator_invOneAddSq`: for an operator with compact
-  resolvent, `(1 + A²)⁻¹` is compact.
-* `LinearPMap.eigenspace_invOneAddSq_le_domainPow`: eigenvectors of `(1 + A²)⁻¹` for nonzero
-  eigenvalues lie in every `D(Aⁿ)`.
-* `LinearPMap.apply_mem_eigenspace_invOneAddSq`: `A` preserves the eigenspaces of `(1 + A²)⁻¹`.
-* `LinearPMap.eigenspace_invOneAddSq_zero_eq_bot`: `(1 + A²)⁻¹` has trivial kernel.
-* `LinearPMap.invOneAddSq_apply_of_apply_eq_smul`: `(1 + A²)⁻¹ x = (1 + c²)⁻¹ x` when `A x = c x`.
+* {forward}`LinearPMap.invOneAddSq_add_apply_apply`,
+  {forward}`LinearPMap.invOneAddSq_apply_add_apply`: $`(1 + A^2)^{-1}` is a two-sided inverse of
+  $`1 + A^2`.
+* {forward}`LinearPMap.HasCompactResolvent.isCompactOperator_invOneAddSq`: for an operator with
+  compact resolvent, $`(1 + A^2)^{-1}` is compact.
+* {forward}`LinearPMap.eigenspace_invOneAddSq_le_domainPow`: eigenvectors of $`(1 + A^2)^{-1}` for
+  nonzero eigenvalues lie in every $`D(A^n)`.
+* {forward}`LinearPMap.apply_mem_eigenspace_invOneAddSq`: $`A` preserves the eigenspaces of
+  $`(1 + A^2)^{-1}`.
+* {forward}`LinearPMap.eigenspace_invOneAddSq_zero_eq_bot`: $`(1 + A^2)^{-1}` has trivial kernel.
+* {forward}`LinearPMap.invOneAddSq_apply_of_apply_eq_smul`: $`(1 + A^2)^{-1} x = (1 + c^2)^{-1} x`
+  when $`A x = c x`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14.
-* A. Connes, *Noncommutative Geometry*, Chapter IV, §2.
+* A. Connes, _Noncommutative Geometry_, Chapter IV, §2.
 -/
 
 public section
@@ -65,9 +72,9 @@ namespace LinearPMap
 variable {X : Type*} [AddCommGroup X] [TopologicalSpace X] [Module ℂ X] {A : X →ₗ.[ℂ] X}
 
 variable (A) in
-/-- The bounded inverse `(1 + A²)⁻¹ = R(-i) R(i)` of `1 + A²`, for a partial linear map `A`
-whose resolvent set contains `±i`; this holds for every self-adjoint operator on a Hilbert space.
-Outside that case the value is the composite of the resolvents' junk values. -/
+/-- The bounded inverse $`(1 + A^2)^{-1} = R(-i) R(i)` of $`1 + A^2`, for a partial linear map
+{lean}`A` whose resolvent set contains $`\pm i`; this holds for every self-adjoint operator on a
+Hilbert space. Outside that case the value is the composite of the resolvents' junk values. -/
 def invOneAddSq : X →L[ℂ] X :=
   A.resolvent (-I) ∘L A.resolvent I
 
@@ -78,25 +85,26 @@ theorem invOneAddSq_apply (y : X) : A.invOneAddSq y = A.resolvent (-I) (A.resolv
 variable (hp : I ∈ A.continuousResolventSet) (hm : -I ∈ A.continuousResolventSet)
 include hp hm
 
-/-- The two resolvents defining `(1 + A²)⁻¹` commute: `(1 + A²)⁻¹ = R(i) R(-i)`. -/
+/-- The two resolvents defining $`(1 + A^2)^{-1}` commute: $`(1 + A^2)^{-1} = R(i) R(-i)`. -/
 theorem invOneAddSq_eq_resolvent_I_comp : A.invOneAddSq = A.resolvent I ∘L A.resolvent (-I) :=
   resolvent_comm hm hp
 
-/-- `(1 + A²)⁻¹` maps the iterated domain `D(Aⁿ)` into `D(Aⁿ⁺²)`. -/
+/-- $`(1 + A^2)^{-1}` maps the iterated domain $`D(A^n)` into $`D(A^{n+2})`. -/
 theorem invOneAddSq_mem_domainPow_add_two {n : ℕ} {x : X} (hx : x ∈ A.domainPow n) :
     A.invOneAddSq x ∈ A.domainPow (n + 2) :=
   TauCeti.resolvent_mem_domainPow_succ hm (TauCeti.resolvent_mem_domainPow_succ hp hx)
 
-/-- `(1 + A²)⁻¹` maps every vector into the iterated domain `D(A²)`. -/
+/-- $`(1 + A^2)^{-1}` maps every vector into the iterated domain $`D(A^2)`. -/
 theorem invOneAddSq_mem_domainPow_two (y : X) : A.invOneAddSq y ∈ A.domainPow 2 :=
   invOneAddSq_mem_domainPow_add_two hp hm (n := 0) (by simp)
 
 omit hp in
-/-- `(1 + A²)⁻¹` maps every vector into the domain of `A`. -/
+/-- $`(1 + A^2)^{-1}` maps every vector into the domain of {lean}`A`. -/
 theorem invOneAddSq_mem_domain (y : X) : A.invOneAddSq y ∈ A.domain :=
   resolvent_mem_domain hm _
 
-/-- `(1 + A²)⁻¹` is a right inverse of `1 + A²`: `(1 + A²)⁻¹ y + A (A ((1 + A²)⁻¹ y)) = y`. -/
+/-- $`(1 + A^2)^{-1}` is a right inverse of $`1 + A^2`:
+$`(1 + A^2)^{-1} y + A (A ((1 + A^2)^{-1} y)) = y`. -/
 theorem invOneAddSq_add_apply_apply (y : X) (h₁ : A.invOneAddSq y ∈ A.domain)
     (h₂ : A ⟨A.invOneAddSq y, h₁⟩ ∈ A.domain) :
     A.invOneAddSq y + A ⟨A ⟨A.invOneAddSq y, h₁⟩, h₂⟩ = y := by
@@ -109,7 +117,8 @@ theorem invOneAddSq_add_apply_apply (y : X) (h₁ : A.invOneAddSq y ∈ A.domain
   simp only [smul_sub, neg_smul, smul_neg, smul_smul, neg_mul, I_mul_I, neg_neg, one_smul]
   abel
 
-/-- `(1 + A²)⁻¹` is a left inverse of `1 + A²` on `D(A²)`: `(1 + A²)⁻¹ (x + A (A x)) = x`. -/
+/-- $`(1 + A^2)^{-1}` is a left inverse of $`1 + A^2` on $`D(A^2)`:
+$`(1 + A^2)^{-1} (x + A (A x)) = x`. -/
 theorem invOneAddSq_apply_add_apply (x : A.domain) (hx : A x ∈ A.domain) :
     A.invOneAddSq (x + A ⟨A x, hx⟩) = x := by
   set w : A.domain := I • x - ⟨A x, hx⟩
@@ -121,7 +130,7 @@ theorem invOneAddSq_apply_add_apply (x : A.domain) (hx : A x ∈ A.domain) :
     resolvent_smul_sub_apply hm w]
   exact resolvent_smul_sub_apply hp x
 
-/-- `(1 + A²)⁻¹` is injective. -/
+/-- $`(1 + A^2)^{-1}` is injective. -/
 theorem invOneAddSq_injective : Function.Injective A.invOneAddSq := by
   refine (injective_iff_map_eq_zero _).mpr fun y hy => ?_
   have hd := invOneAddSq_mem_domainPow_two hp hm y
@@ -131,21 +140,21 @@ theorem invOneAddSq_injective : Function.Injective A.invOneAddSq := by
   have h0' : (⟨A ⟨A.invOneAddSq y, h₁⟩, h₂.1⟩ : A.domain) = 0 := Subtype.ext (by simp [h0])
   rw [← invOneAddSq_add_apply_apply hp hm y h₁ h₂.1, h0', map_zero, hy, add_zero]
 
-/-- The eigenspace of `(1 + A²)⁻¹` for the eigenvalue `0`, its kernel, is trivial. -/
+/-- The eigenspace of $`(1 + A^2)^{-1}` for the eigenvalue $`0`, its kernel, is trivial. -/
 theorem eigenspace_invOneAddSq_zero_eq_bot : eigenspace (A.invOneAddSq : End ℂ X) 0 = ⊥ := by
   rw [eigenspace_zero, LinearMap.ker_eq_bot, ContinuousLinearMap.coe_coe]
   exact invOneAddSq_injective hp hm
 
-/-- `(1 + A²)⁻¹` commutes with `A` on its domain. -/
+/-- $`(1 + A^2)^{-1}` commutes with {lean}`A` on its domain. -/
 theorem invOneAddSq_apply_comm (x : A.domain) :
     A.invOneAddSq (A x) = A ⟨A.invOneAddSq x, invOneAddSq_mem_domain hm x⟩ := by
   rw [invOneAddSq_apply, resolvent_apply_comm hp x,
     resolvent_apply_comm hm ⟨A.resolvent I x, resolvent_mem_domain hp x⟩]
   exact congrArg A (Subtype.ext (invOneAddSq_apply (A := A) (x : X)).symm)
 
-/-- An eigenvector of `(1 + A²)⁻¹` for a nonzero eigenvalue lies in every iterated domain
-`D(Aⁿ)`: it is a multiple of its image under `(1 + A²)⁻¹`, which raises the order of regularity
-by two. -/
+/-- An eigenvector of $`(1 + A^2)^{-1}` for a nonzero eigenvalue lies in every iterated domain
+$`D(A^n)`: it is a multiple of its image under $`(1 + A^2)^{-1}`, which raises the order of
+regularity by two. -/
 theorem eigenspace_invOneAddSq_le_domainPow {μ : ℂ} (hμ : μ ≠ 0) (n : ℕ) :
     eigenspace (A.invOneAddSq : End ℂ X) μ ≤ A.domainPow n := by
   induction n with
@@ -158,7 +167,7 @@ theorem eigenspace_invOneAddSq_le_domainPow {μ : ℂ} (hμ : μ ≠ 0) (n : ℕ
     exact Submodule.smul_mem _ _
       (domainPow_succ_le A _ (invOneAddSq_mem_domainPow_add_two hp hm (ih hx)))
 
-/-- `A` preserves each eigenspace of `(1 + A²)⁻¹`. -/
+/-- {lean}`A` preserves each eigenspace of $`(1 + A^2)^{-1}`. -/
 theorem apply_mem_eigenspace_invOneAddSq {μ : ℂ} (x : A.domain)
     (hx : (x : X) ∈ eigenspace (A.invOneAddSq : End ℂ X) μ) :
     A x ∈ eigenspace (A.invOneAddSq : End ℂ X) μ := by
@@ -168,9 +177,9 @@ theorem apply_mem_eigenspace_invOneAddSq {μ : ℂ} (x : A.domain)
   rw [mem_eigenspace_iff, ContinuousLinearMap.coe_coe, invOneAddSq_apply_comm hp hm, hK,
     map_smul]
 
-/-- `(1 + A²)⁻¹` acts on an eigenvector of `A` for the eigenvalue `c` as multiplication by
-`(1 + c²)⁻¹`. For `c = ±i` both sides vanish: `±i` lies in the resolvent set, so `A` has no
-nonzero eigenvector for it. -/
+/-- $`(1 + A^2)^{-1}` acts on an eigenvector of {lean}`A` for the eigenvalue {lean}`c` as
+multiplication by $`(1 + c^2)^{-1}`. For $`c = \pm i` both sides vanish: $`\pm i` lies in the
+resolvent set, so {lean}`A` has no nonzero eigenvector for it. -/
 theorem invOneAddSq_apply_of_apply_eq_smul {c : ℂ} (x : A.domain) (h : A x = c • (x : X)) :
     A.invOneAddSq x = (1 + c ^ 2)⁻¹ • (x : X) := by
   have hAx : A x ∈ A.domain := h ▸ A.domain.smul_mem c x.property
@@ -187,7 +196,7 @@ theorem invOneAddSq_apply_of_apply_eq_smul {c : ℂ} (x : A.domain) (h : A x = c
   · exact (eq_inv_smul_iff₀ hc).2 key
 
 omit hm in
-/-- For an operator with compact resolvent, `(1 + A²)⁻¹ = R(-i) R(i)` is a compact operator. -/
+/-- For an operator with compact resolvent, $`(1 + A^2)^{-1} = R(-i) R(i)` is a compact operator. -/
 theorem HasCompactResolvent.isCompactOperator_invOneAddSq [IsTopologicalAddGroup X]
     [ContinuousConstSMul ℂ X] (h : A.HasCompactResolvent) :
     IsCompactOperator A.invOneAddSq := by

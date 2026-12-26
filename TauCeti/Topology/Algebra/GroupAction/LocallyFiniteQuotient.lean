@@ -7,32 +7,35 @@ module
 
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.LocallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit spaces modelled on a closed set with locally finite translates
 
-Let a group act by homeomorphisms on a topological space `X`, and let `F ⊆ X` be closed with
-locally finite translates `g • F`. The orbit projection restricted to `F` is then a closed map:
-the saturation of a closed subset of `F` is the union of its translates, a locally finite union
-of closed sets. If moreover the translates cover `X`, the restricted projection is surjective,
-hence a quotient map. The orbit space is therefore homeomorphic to `F` with the points of `F` in
-a common orbit identified.
+Let a group act by homeomorphisms on a topological space $`X`, and let $`F \subseteq X` be closed
+with locally finite translates $`g \cdot F`. The orbit projection restricted to $`F` is then a
+closed map: the saturation of a closed subset of $`F` is the union of its translates, a locally
+finite union of closed sets. If moreover the translates cover $`X`, the restricted projection is
+surjective, hence a quotient map. The orbit space is therefore homeomorphic to $`F` with the points
+of $`F` in a common orbit identified.
 
 This is the topological input for describing the quotient of the upper half-plane by a Fuchsian
 group as a fundamental polygon with its sides glued in pairs.
 
 ## Main results
 
-* `TauCeti.isClosedMap_quotientMk_domRestrict_of_locallyFinite_smul`: the orbit projection
+* {forward}`TauCeti.isClosedMap_quotientMk_domRestrict_of_locallyFinite_smul`: the orbit projection
   restricted to a closed set with locally finite translates is a closed map.
-* `TauCeti.isQuotientMap_quotientMk_domRestrict_of_locallyFinite_smul`: if those translates also
-  cover the space, it is a quotient map onto the orbit space.
+* {forward}`TauCeti.isQuotientMap_quotientMk_domRestrict_of_locallyFinite_smul`: if those translates
+  also cover the space, it is a quotient map onto the orbit space.
 
-Both results have additive versions on `AddAction.orbitRel.Quotient`.
+Both results have additive versions on {name}`AddAction.orbitRel.Quotient`.
 
 ## References
 
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, §9.2 (locally finite fundamental domains and the quotient topology).
 -/
 
@@ -46,11 +49,11 @@ namespace TauCeti
 variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace X] [ContinuousConstSMul G X]
   {F : Set X}
 
-/-- **The orbit projection is closed on a closed set with locally finite translates.** If the
-translates of a closed set `F` form a locally finite family, the orbit projection restricted to
-`F` is a closed map. -/
+/-- *The orbit projection is closed on a closed set with locally finite translates.* If the
+translates of a closed set {lean}`F` form a locally finite family, the orbit projection restricted
+to {lean}`F` is a closed map. -/
 @[to_additive
-/-- **The additive orbit projection is closed on a closed set with locally finite translates.**
+/-- *The additive orbit projection is closed on a closed set with locally finite translates.*
 If the translates of a closed set `F` form a locally finite family, the additive orbit projection
 restricted to `F` is a closed map. -/]
 theorem isClosedMap_quotientMk_domRestrict_of_locallyFinite_smul (hF : IsClosed F)
@@ -65,11 +68,11 @@ theorem isClosedMap_quotientMk_domRestrict_of_locallyFinite_smul (hF : IsClosed 
   -- `Quotient.mk'` and `Quotient.mk''` agree, and `g • U` is the image of `U` under `g • ·`.
   exact MulAction.quotient_preimage_image_eq_union_mul (G := G) _
 
-/-- **A closed set with locally finite covering translates models the orbit space.** If the
-translates of a closed set `F` cover `X` and form a locally finite family, the orbit projection
-restricted to `F` is a quotient map onto the orbit space. -/
+/-- *A closed set with locally finite covering translates models the orbit space.* If the translates
+of a closed set {lean}`F` cover {lean}`X` and form a locally finite family, the orbit projection
+restricted to {lean}`F` is a quotient map onto the orbit space. -/
 @[to_additive
-/-- **A closed set with locally finite covering translates models the additive orbit space.** If
+/-- *A closed set with locally finite covering translates models the additive orbit space.* If
 the translates of a closed set `F` cover `X` and form a locally finite family, the additive orbit
 projection restricted to `F` is a quotient map onto the orbit space. -/]
 theorem isQuotientMap_quotientMk_domRestrict_of_locallyFinite_smul (hF : IsClosed F)

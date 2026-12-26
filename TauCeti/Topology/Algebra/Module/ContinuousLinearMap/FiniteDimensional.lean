@@ -8,35 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous endomorphisms of a finite-dimensional topological vector space
 
 A continuous linear map on a finite-dimensional topological vector space is invertible once it is
 invertible as a linear map. Neither a norm nor completeness of the scalars is needed. Hence the
-spectrum of such a map over the scalar field `𝕜` is the spectrum of its underlying linear map,
-which is the finite set of its eigenvalues. Consequently its spectrum over any field `S` of scalars
-acting compatibly, for instance over `ℝ` for a map on a complex space, is finite.
+spectrum of such a map over the scalar field $`\mathbb{k}` is the spectrum of its underlying linear
+map, which is the finite set of its eigenvalues. Consequently its spectrum over any field $`S` of
+scalars acting compatibly, for instance over $`\mathbb{R}` for a map on a complex space, is finite.
 
-Mathlib's `ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap` and
-`ContinuousLinearMap.spectrum_eq` are the corresponding statements on a Banach space.
+Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap`
+and {name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.spectrum_eq` are
+the corresponding statements on a Banach space.
 
 ## Main results
 
-* `ContinuousLinearMap.isUnit_of_isUnit_toLinearMap_of_finiteDimensional`: a continuous linear
-  map invertible as a linear map is invertible as a continuous linear map.
-* `ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap_of_finiteDimensional` and
-  `ContinuousLinearMap.spectrum_eq_of_finiteDimensional`: the corresponding equivalence and the
-  equality of the spectra of `T` and of its underlying linear map.
-* `ContinuousLinearMap.finite_spectrum`: a continuous linear map has finite spectrum, also over
-  subfields of the scalars such as `ℝ ⊆ ℂ`.
-* `ContinuousLinearMap.mem_spectrum_iff_mem_roots_charpoly`: the spectrum of a continuous linear
-  map is the set of roots of the characteristic polynomial of its underlying linear map.
-* `ContinuousLinearMap.isUnit_smul_one_sub`: `c • 1 - T` is invertible when `T` has no
-  eigenvector of eigenvalue `c`.
-* `LinearMap.toContinuousLinearMap_restrict_pow_apply`: over a complete field, the powers of the
-  continuous linear map induced by the restriction of `T` to an invariant subspace act as the
-  powers of `T`.
+* {forward}`ContinuousLinearMap.isUnit_of_isUnit_toLinearMap_of_finiteDimensional`: a continuous
+  linear map invertible as a linear map is invertible as a continuous linear map.
+* {forward}`ContinuousLinearMap.isUnit_iff_isUnit_toLinearMap_of_finiteDimensional` and
+  {forward}`ContinuousLinearMap.spectrum_eq_of_finiteDimensional`: the corresponding equivalence and
+  the equality of the spectra of $`T` and of its underlying linear map.
+* {forward}`ContinuousLinearMap.finite_spectrum`: a continuous linear map has finite spectrum, also
+  over subfields of the scalars such as $`\mathbb{R} \subseteq \mathbb{C}`.
+* {forward}`ContinuousLinearMap.mem_spectrum_iff_mem_roots_charpoly`: the spectrum of a continuous
+  linear map is the set of roots of the characteristic polynomial of its underlying linear map.
+* {forward}`ContinuousLinearMap.isUnit_smul_one_sub`: $`c \cdot 1 - T` is invertible when $`T` has
+  no eigenvector of eigenvalue $`c`.
+* {forward}`LinearMap.toContinuousLinearMap_restrict_pow_apply`: over a complete field, the powers
+  of the continuous linear map induced by the restriction of $`T` to an invariant subspace act as
+  the powers of $`T`.
 -/
 
 public section
@@ -72,8 +77,8 @@ theorem spectrum_eq_of_finiteDimensional {T : V →L[𝕜] V} :
   rfl
 
 /-- A continuous linear map on a finite-dimensional topological vector space has finite spectrum
-over any field `S` of scalars acting compatibly, for instance over `ℝ` for a map on a complex
-space. -/
+over any field {lean}`S` of scalars acting compatibly, for instance over $`\mathbb{R}` for a map on
+a complex space. -/
 theorem finite_spectrum (S : Type*) [Field S] [Algebra S 𝕜] [Algebra S (V →L[𝕜] V)]
     [IsScalarTower S 𝕜 (V →L[𝕜] V)] (T : V →L[𝕜] V) : (spectrum S T).Finite := by
   rw [← spectrum.preimage_algebraMap 𝕜, spectrum_eq_of_finiteDimensional]
@@ -86,8 +91,8 @@ theorem mem_spectrum_iff_mem_roots_charpoly (T : V →L[𝕜] V) {z : 𝕜} :
   rw [spectrum_eq_of_finiteDimensional, Module.End.mem_spectrum_iff_isRoot_charpoly,
     Polynomial.mem_roots (LinearMap.charpoly_monic _).ne_zero]
 
-/-- On a finite-dimensional topological vector space, `c • 1 - T` is invertible as soon as `T` has
-no eigenvector of eigenvalue `c`. -/
+/-- On a finite-dimensional topological vector space, $`c \cdot 1 - T` is invertible as soon as
+{lean}`T` has no eigenvector of eigenvalue {lean}`c`. -/
 theorem isUnit_smul_one_sub {T : V →L[𝕜] V} {c : 𝕜} (h : ∀ v, T v = c • v → v = 0) :
     IsUnit (c • 1 - T) := by
   refine isUnit_of_isUnit_toLinearMap_of_finiteDimensional
@@ -103,8 +108,8 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [A
   [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [T2Space E]
   [FiniteDimensional 𝕜 E]
 
-/-- The powers of the continuous linear map induced by the restriction of `T` to an invariant
-subspace act as the powers of `T`. -/
+/-- The powers of the continuous linear map induced by the restriction of {lean}`T` to an invariant
+subspace act as the powers of {lean}`T`. -/
 @[simp]
 theorem toContinuousLinearMap_restrict_pow_apply (T : E →ₗ[𝕜] E) {W : Submodule 𝕜 E}
     (hW : ∀ x ∈ W, T x ∈ W) (m : ℕ) (y : W) :

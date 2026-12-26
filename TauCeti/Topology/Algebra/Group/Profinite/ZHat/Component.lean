@@ -8,47 +8,62 @@ module
 public import TauCeti.NumberTheory.Padics.RingHoms
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `ℓ`-adic components of the profinite integers
+# The $`\mathcal{l}`-adic components of the profinite integers
 
-For a prime `ℓ`, the ring of profinite integers `Additive zHat` maps onto the ring of `ℓ`-adic
-integers: the projections `zHat.toZMod (ℓ ^ k)` onto the finite levels `ZMod (ℓ ^ k)` are
-compatible along the reduction maps, so Mathlib's inverse-limit universal property of `ℤ_[ℓ]`
-(`PadicInt.lift`) assembles them into a ring homomorphism
+For a prime $`\mathcal{l}`, the ring of profinite integers
+{forward_lean (ns := TauCeti.zHat)}`Additive zHat` maps onto the ring of $`\mathcal{l}`-adic
+integers: the projections {forward_lean (ns := TauCeti.zHat)}`zHat.toZMod (ℓ ^ k)` onto the finite
+levels {forward_lean}`ZMod (ℓ ^ k)` are compatible along the reduction maps, so Mathlib's
+inverse-limit universal property of $`\mathbb{Z}_{\mathcal{l}}` ({name}`PadicInt.lift`) assembles
+them into a ring homomorphism
 
-`zHat.component ℓ : Additive zHat →+* ℤ_[ℓ]`,
+the ring homomorphism {forward}`TauCeti.zHat.component` $`\mathcal{l}` from
+{forward_lean (ns := TauCeti.zHat)}`Additive zHat` to $`\mathbb{Z}_{\mathcal{l}}`,
 
-characterized by `PadicInt.toZModPow k (zHat.component ℓ a) = zHat.toZMod (ℓ ^ k) a`
-(`zHat.toZModPow_component`, uniquely by `zHat.component_unique`).
+characterized by
+$`\operatorname{toZModPow}_k(\operatorname{component}_{\mathcal{l}}(a)) = \operatorname{toZMod}_{\mathcal{l}^k}(a)`
+({forward (full := TauCeti.zHat.toZModPow_component)}`zHat.toZModPow_component`, uniquely by
+{forward (full := TauCeti.zHat.component_unique)}`zHat.component_unique`).
 
 The same map has a group-theoretic description: read multiplicatively, it is the continuous
-homomorphism `zHat.lift (ofAdd 1)` from `zHat` to the pro-`ℓ` group `Multiplicative ℤ_[ℓ]`
-(`zHat.component_apply`). Hence the component is continuous and surjective, and Tau Ceti's
-identification `zHat.maximalProPQuotientEquivPadicInt` of the maximal pro-`ℓ` quotient of `zHat`
-with `ℤ_[ℓ]` sends the class of `a` to `zHat.component ℓ a`
-(`zHat.maximalProPQuotientEquivPadicInt_mk_eq_component`): the `ℓ`-adic part of the profinite
-integers has one description, not two.
+homomorphism $`\operatorname{lift}(\operatorname{ofAdd}(1))` from
+{forward_lean (ns := TauCeti.zHat)}`zHat` to the pro-$`\mathcal{l}` group
+$`\operatorname{Multiplicative}(\mathbb{Z}_{\mathcal{l}})`
+({forward (full := TauCeti.zHat.component_apply)}`zHat.component_apply`). Hence the component is
+continuous and surjective, and Tau Ceti's identification
+{name (full := TauCeti.zHat.maximalProPQuotientEquivPadicInt)}`zHat.maximalProPQuotientEquivPadicInt`
+of the maximal pro-$`\mathcal{l}` quotient of {forward_lean (ns := TauCeti.zHat)}`zHat` with
+$`\mathbb{Z}_{\mathcal{l}}` sends the class of $`a` to $`\operatorname{component}_{\mathcal{l}}(a)`
+({forward (full := TauCeti.zHat.maximalProPQuotientEquivPadicInt_mk_eq_component)}`zHat.maximalProPQuotientEquivPadicInt_mk_eq_component`):
+the $`\mathcal{l}`-adic part of the profinite integers has one description, not two.
 
 ## Main definitions
 
-* `TauCeti.zHat.component`: the `ℓ`-adic component `Additive zHat →+* ℤ_[ℓ]` of a profinite
+* {forward}`TauCeti.zHat.component`: the $`\mathcal{l}`-adic component (a ring homomorphism from
+  {forward_lean (ns := TauCeti.zHat)}`Additive zHat` to $`\mathbb{Z}_{\mathcal{l}}`) of a profinite
   integer.
 
 ## Main results
 
-* `TauCeti.zHat.toZModPow_component`, `TauCeti.zHat.component_unique`: reducing the component
-  modulo `ℓ ^ k` is reducing modulo `ℓ ^ k`, and this characterizes the component.
-* `TauCeti.zHat.component_apply`, `TauCeti.zHat.lift_ofAdd_one_padicInt_apply`: the component is
-  the lift of `1 ∈ ℤ_[ℓ]`, read additively.
-* `TauCeti.zHat.continuous_component`, `TauCeti.zHat.component_surjective`: the component is
-  continuous and surjective.
-* `TauCeti.zHat.maximalProPQuotientEquivPadicInt_mk_eq_component`: the identification of the
-  maximal pro-`ℓ` quotient of `zHat` with `ℤ_[ℓ]` is the component.
+* {forward}`TauCeti.zHat.toZModPow_component`, {forward}`TauCeti.zHat.component_unique`: reducing
+  the component modulo $`\mathcal{l}^k` is reducing modulo $`\mathcal{l}^k`, and this characterizes
+  the component.
+* {forward}`TauCeti.zHat.component_apply`, {forward}`TauCeti.zHat.lift_ofAdd_one_padicInt_apply`:
+  the component is the lift of $`1 \in \mathbb{Z}_{\mathcal{l}}`, read additively.
+* {forward}`TauCeti.zHat.continuous_component`, {forward}`TauCeti.zHat.component_surjective`: the
+  component is continuous and surjective.
+* {forward}`TauCeti.zHat.maximalProPQuotientEquivPadicInt_mk_eq_component`: the identification of
+  the maximal pro-$`\mathcal{l}` quotient of {forward_lean (ns := TauCeti.zHat)}`zHat` with
+  $`\mathbb{Z}_{\mathcal{l}}` is the component.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.3 and 4.1.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.3 and 4.1.
 -/
 
 public section
@@ -63,17 +78,18 @@ open Additive Multiplicative
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 
-/-- **The `ℓ`-adic component of a profinite integer.** The projections of `Additive zHat` onto
-the levels `ZMod (ℓ ^ k)` are compatible along the reduction maps, so the inverse-limit
-universal property of `ℤ_[ℓ]` (`PadicInt.lift`) assembles them into a ring homomorphism
-`Additive zHat →+* ℤ_[ℓ]`. It is characterized by `zHat.toZModPow_component`. -/
+/-- *The {lean}`ℓ`-adic component of a profinite integer.* The projections of {lean}`Additive zHat`
+onto the levels {forward_lean}`ZMod (ℓ ^ k)` are compatible along the reduction maps, so the
+inverse-limit universal property of {lean}`ℤ_[ℓ]` ({name}`PadicInt.lift`) assembles them into a ring
+homomorphism {lean}`Additive zHat →+* ℤ_[ℓ]`. It is characterized by
+{forward}`zHat.toZModPow_component`. -/
 noncomputable def component : Additive zHat.{u} →+* ℤ_[ℓ] :=
   PadicInt.lift (f := fun k ↦ toZMod ⟨ℓ ^ k, pow_pos (Fact.out : ℓ.Prime).pos k⟩)
     fun k₁ k₂ hk ↦ castHom_comp_toZMod (m := ⟨ℓ ^ k₁, pow_pos (Fact.out : ℓ.Prime).pos k₁⟩)
       (n := ⟨ℓ ^ k₂, pow_pos (Fact.out : ℓ.Prime).pos k₂⟩) (pow_dvd_pow ℓ hk)
 
-/-- **The characterizing equation of the component.** Reducing the `ℓ`-adic component of `a`
-modulo `ℓ ^ k` is reducing `a` modulo `ℓ ^ k`. -/
+/-- *The characterizing equation of the component.* Reducing the {lean}`ℓ`-adic component of
+{lean}`a` modulo $`\mathcal{l}^k` is reducing {lean}`a` modulo $`\mathcal{l}^k`. -/
 @[simp]
 theorem toZModPow_component (k : ℕ) (a : Additive zHat.{u}) :
     PadicInt.toZModPow k (component ℓ a) =
@@ -86,16 +102,16 @@ theorem toZModPow_comp_component (k : ℕ) :
       toZMod ⟨ℓ ^ k, pow_pos (Fact.out : ℓ.Prime).pos k⟩ :=
   PadicInt.lift_spec _ k
 
-/-- **Uniqueness of the component.** A ring homomorphism `Additive zHat →+* ℤ_[ℓ]` whose
-reduction modulo every `ℓ ^ k` is reduction modulo `ℓ ^ k` is the component. -/
+/-- *Uniqueness of the component.* A ring homomorphism {lean}`Additive zHat →+* ℤ_[ℓ]` whose
+reduction modulo every $`\mathcal{l}^k` is reduction modulo $`\mathcal{l}^k` is the component. -/
 theorem component_unique (g : Additive zHat.{u} →+* ℤ_[ℓ])
     (hg : ∀ k, (PadicInt.toZModPow k).comp g = toZMod ⟨ℓ ^ k, pow_pos (Fact.out : ℓ.Prime).pos k⟩) :
     g = component ℓ :=
   (PadicInt.lift_unique _ g hg).symm
 
-/-- **The component is the lift of `1 ∈ ℤ_[ℓ]`.** Read multiplicatively, the `ℓ`-adic component
-is the continuous homomorphism from `zHat` to `Multiplicative ℤ_[ℓ]` sending the generator to
-`ofAdd 1`. -/
+/-- *The component is the lift of $`1 \in \mathbb{Z}_{\mathcal{l}}`.* Read multiplicatively, the
+{lean}`ℓ`-adic component is the continuous homomorphism from {name}`zHat` to
+{lean}`Multiplicative ℤ_[ℓ]` sending the generator to {lean}`ofAdd 1`. -/
 theorem component_apply (a : Additive zHat.{u}) :
     component ℓ a = (lift (ofAdd (1 : ℤ_[ℓ])) a.toMul).toAdd := by
   refine (PadicInt.ext_of_toZModPow.mp fun k ↦ ?_).symm
@@ -110,29 +126,29 @@ theorem component_apply (a : Additive zHat.{u}) :
   have hf1 : f (ofAdd 1) = ofAdd 1 := toAdd.injective ((hf _).trans (map_one _))
   rw [toZModPow_component, ← hf, map_lift, hf1, lift_ofAdd_one_apply, ofMul_toMul, toAdd_ofAdd]
 
-/-- The lift of `1 ∈ ℤ_[ℓ]` from `zHat` to `Multiplicative ℤ_[ℓ]` is the `ℓ`-adic component,
-read multiplicatively. -/
+/-- The lift of $`1 \in \mathbb{Z}_{\mathcal{l}}` from {name}`zHat` to {lean}`Multiplicative ℤ_[ℓ]`
+is the {lean}`ℓ`-adic component, read multiplicatively. -/
 @[simp]
 theorem lift_ofAdd_one_padicInt_apply (x : zHat.{u}) :
     lift (ofAdd (1 : ℤ_[ℓ])) x = ofAdd (component ℓ (ofMul x)) := by
   rw [component_apply, toMul_ofMul, ofAdd_toAdd]
 
-/-- The `ℓ`-adic component is continuous. -/
+/-- The {lean}`ℓ`-adic component is continuous. -/
 theorem continuous_component : Continuous (component.{u} ℓ) :=
   (continuous_toAdd.comp ((lift _).continuous.comp continuous_toMul)).congr fun a ↦
     (component_apply ℓ a).symm
 
-/-- **Agreement with the maximal pro-`ℓ` quotient.** Tau Ceti's identification of the maximal
-pro-`ℓ` quotient of `zHat` with `ℤ_[ℓ]` sends the class of a profinite integer to its `ℓ`-adic
-component. -/
+/-- *Agreement with the maximal pro-{lean}`ℓ` quotient.* Tau Ceti's identification of the maximal
+pro-{lean}`ℓ` quotient of {name}`zHat` with {lean}`ℤ_[ℓ]` sends the class of a profinite integer to
+its {lean}`ℓ`-adic component. -/
 theorem maximalProPQuotientEquivPadicInt_mk_eq_component (a : Additive zHat.{u}) :
     maximalProPQuotientEquivPadicInt ℓ (maximalProPQuotient.mk ℓ zHat a.toMul) =
       ofAdd (component ℓ a) := by
   rw [maximalProPQuotient.mk_apply, maximalProPQuotientEquivPadicInt_mk,
     lift_ofAdd_one_padicInt_apply, ofMul_toMul]
 
-/-- The `ℓ`-adic component is surjective: it is the identification of the maximal pro-`ℓ`
-quotient of `zHat` with `ℤ_[ℓ]`, after the quotient map. -/
+/-- The {lean}`ℓ`-adic component is surjective: it is the identification of the maximal
+pro-{lean}`ℓ` quotient of {name}`zHat` with {lean}`ℤ_[ℓ]`, after the quotient map. -/
 theorem component_surjective : Function.Surjective (component.{u} ℓ) := fun u ↦ by
   obtain ⟨x, hx⟩ := maximalProPQuotient.mk_surjective ℓ zHat.{u}
     ((maximalProPQuotientEquivPadicInt ℓ).symm (ofAdd u))

@@ -10,98 +10,112 @@ public import Mathlib.Analysis.Normed.Operator.Mul
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Assoc
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge powers of real alternating forms
 
-For a real continuous alternating form `φ` of degree `k`, the wedge power
-`ContinuousAlternatingMap.wedgePow φ m` is the form `φ ∧ ⋯ ∧ φ` of degree `k * m`, with `m`
-factors, for the real wedge `ContinuousAlternatingMap.pairedWedge` along multiplication. The empty
-power is the constant `0`-form `1`.
+For a real continuous alternating form $`\varphi` of degree $`k`, the wedge power
+{forward}`ContinuousAlternatingMap.wedgePow` of $`\varphi` with exponent $`m` is the form
+$`\varphi \land \cdots \land \varphi` of degree $`k \cdot m`, with $`m` factors, for the real
+wedge {name}`ContinuousAlternatingMap.pairedWedge` along multiplication. The empty power is the
+constant $`0`-form $`1`.
 
-For a two-form `ω`, inserting a vector into a wedge power obeys the power rule
+For a two-form $`\omega`, inserting a vector into a wedge power obeys the power rule
 
-`ι_v (ω ^ (m + 1)) = (m + 1) • (ι_v ω ∧ ω ^ m)`
+$`\iota_v (\omega^{m + 1}) = (m + 1) \cdot (\iota_v \omega \land \omega^m)`
 
-(`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`), which follows from the antiderivation
-rule of the interior product together with associativity and graded commutativity of the wedge. It
-computes the top power of `ω` on a standard family: if vectors `qᵢ, pᵢ` satisfy
-`ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = δᵢⱼ`, then `ω ^ m` takes the value `m!` on
-`(q₀, p₀, q₁, p₁, …)` (`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`). Applied to a
-Darboux basis this is the classical normalization of the symplectic volume form `ωⁿ / n!`. More
-generally, if `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ`, the value is `m! ∏ᵢ cᵢ`
-(`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`). Both are the case of no
-further vectors of the splitting rule: if the `m` pairs are followed by `2 n` further vectors
-`w` with `ω(qᵢ, wₖ) = 0`, then
-`ω ^ (n + m) (q₀, p₀, …, q_{m-1}, p_{m-1}, w) = ((n + m)! / n!) (∏ᵢ cᵢ) ω ^ n (w)`
-(`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv_eq_mul_prod`). For standard pairs
-(`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv`), dividing by `(n + m)!`, the
-symplectic volume form `ω ^ (n + m) / (n + m)!` takes the value `ω ^ n (w) / n!`
-(`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv`).
+({forward}`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`), which follows from the
+antiderivation rule of the interior product together with associativity and graded commutativity of
+the wedge. It computes the top power of $`\omega` on a standard family: if vectors $`q_i, p_i`
+satisfy $`\omega(q_i, q_j) = 0` and $`\omega(q_i, p_j) = \delta_{ij}`, then $`\omega^m` takes the
+value $`m!` on $`(q_0, p_0, q_1, p_1, \ldots)`
+({forward}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`). Applied to a Darboux basis
+this is the classical normalization of the symplectic volume form $`\omega^n / n!`. More generally,
+if $`\omega(q_i, p_j) = c_i \delta_{ij}`, the value is $`m! \prod_i c_i`
+({forward}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`). Both are the case
+of no further vectors of the splitting rule: if the $`m` pairs are followed by $`2 n` further
+vectors $`w` with $`\omega(q_i, w_k) = 0`, then
+$`\omega^{n + m}(q_0, p_0, \ldots, q_{m-1}, p_{m-1}, w) = \frac{(n + m)!}{n!} \left(\prod_i c_i\right) \omega^n(w)`
+({forward}`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv_eq_mul_prod`). For standard
+pairs ({forward}`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv`), dividing by
+$`(n + m)!`, the symplectic volume form $`\omega^{n + m} / (n + m)!` takes the value
+$`\omega^n (w) / n!`
+({forward}`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv`).
 
-The same identity is also stated for `m` pairs followed by an arbitrary block of vectors
-`k₁, …, k_{2r}` with `ω(qᵢ, kₗ) = 0`, glued by `Fin.append` rather than read as further pairs,
+The same identity is also stated for $`m` pairs followed by an arbitrary block of vectors
+$`k_1, \ldots, k_{2r}` with $`\omega(q_i, k_l) = 0`, glued by {name}`Fin.append` rather than read as
+further pairs,
 
-`ω ^ (r + m) (q₀, p₀, …, k₁, …, k_{2r}) = ((r + m)! / r!) (∏ᵢ cᵢ) ω ^ r (k₁, …, k_{2r})`
+$`\omega^{r + m}(q_0, p_0, \ldots, k_1, \ldots, k_{2r}) = \frac{(r + m)!}{r!} \left(\prod_i c_i\right) \omega^r(k_1, \ldots, k_{2r})`
 
-(`ContinuousAlternatingMap.wedgePow_add_apply_append_eq_mul_prod`), proved by induction on `m`,
-splitting off the first pair (`TauCeti.comp_finProdFinEquiv_symm_succ`) with
-`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons_vecCons`. For standard pairs, `cᵢ = 1`, the
-factor is `(r + m)! / r!` (`ContinuousAlternatingMap.wedgePow_add_apply_append`), so the
-normalized powers `ω ^ (r + m) / (r + m)!` and `ω ^ r / r!` agree
-(`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_append`). Nothing is assumed about
-the pairings `ω(pᵢ, pⱼ)` and `ω(pᵢ, kₗ)`. This is the pointwise content of the symplectic volume
-in coordinates adapted to a Hamiltonian torus action: the orbit directions `qᵢ` are isotropic, pair
-with the directions `pᵢ` of a section of the moment map by `δᵢⱼ`, and vanish against the
-directions `kₗ` along a level, so the symplectic volume factors as the volume of the angle–action
-pairs times the reduced volume of the `kₗ`.
+({forward}`ContinuousAlternatingMap.wedgePow_add_apply_append_eq_mul_prod`), proved by induction on
+$`m`, splitting off the first pair ({name}`TauCeti.comp_finProdFinEquiv_symm_succ`) with
+{forward}`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons_vecCons`. For standard pairs,
+$`c_i = 1`, the factor is $`(r + m)! / r!`
+({forward}`ContinuousAlternatingMap.wedgePow_add_apply_append`), so the normalized powers
+$`\omega^{r + m} / (r + m)!` and $`\omega^r / r!` agree
+({forward}`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_append`). Nothing is
+assumed about the pairings $`\omega(p_i, p_j)` and $`\omega(p_i, k_l)`. This is the pointwise
+content of the symplectic volume in coordinates adapted to a Hamiltonian torus action: the orbit
+directions $`q_i` are isotropic, pair with the directions $`p_i` of a section of the moment map by
+$`\delta_{ij}`, and vanish against the directions $`k_l` along a level, so the symplectic volume
+factors as the volume of the angle–action pairs times the reduced volume of the $`k_l`.
 
 ## Main definitions
 
-* `ContinuousAlternatingMap.wedgePow φ m`: the `m`-th wedge power of a real alternating form.
+* {forward}`ContinuousAlternatingMap.wedgePow`: the $`m`-th wedge power of a real alternating
+  form $`\varphi`.
 
 ## Main results
 
-* `ContinuousAlternatingMap.wedgePow_one_apply`: the first power of a form is the form itself.
-* `ContinuousAlternatingMap.wedgePow_compContinuousLinearMap`: wedge powers commute with
+* {forward}`ContinuousAlternatingMap.wedgePow_one_apply`: the first power of a form is the form
+  itself.
+* {forward}`ContinuousAlternatingMap.wedgePow_compContinuousLinearMap`: wedge powers commute with
   pullback along continuous linear maps.
-* `ContinuousAlternatingMap.wedgePow_smul`: `(c φ) ^ m = c ^ m φ ^ m`.
-* `ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`: the power rule for inserting a vector
-  into a wedge power of a two-form.
-* `ContinuousAlternatingMap.wedgePow_succ_apply_vecCons_vecCons`: splitting off a pair `(x, y)`
-  with `ω(x, ·)` vanishing on the remaining vectors.
-* `ContinuousAlternatingMap.pairedWedge_curryLeftTopological_wedgePow_succ_apply`: inserting a
-  vector `q` into `φ ^ (k + 1)` and wedging with `ψ` gives `(k + 1) φ(q, p) (φ ^ k ∧ ψ)(R)` on
-  `(p, R)` when `φ(q, ·)` kills `R`.
-* `ContinuousAlternatingMap.curryLeftTopological_wedgePow_succ_eq_zero`: a vector in the kernel
-  of a two-form lies in the kernel of each of its positive powers.
-* `ContinuousAlternatingMap.pairedWedge_wedgePow_apply_vecCons_of_forall`: for a vector `v` in
-  the kernel of a two-form `ω` and a covector `a`, `ι_v (a ∧ ωᵐ) = a(v) ωᵐ`.
-* `ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv_eq_mul_prod`: the value of
-  `ω ^ (n + m)` on `m` diagonal pairs followed by `n` further pairs of vectors.
-* `ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv`: the value of `ω ^ (n + m)` on
-  `m` standard pairs followed by `n` further pairs of vectors.
-* `ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv`: the same for the
-  normalized powers `ω ^ k / k!`.
-* `ContinuousAlternatingMap.wedgePow_add_apply_append_eq_mul_prod`: the `(r + m)`-th power of a
-  two-form on `m` pairs with `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ` followed by `2r` vectors on which the `qᵢ`
-  vanish takes the value `((r + m)! / r!) (∏ᵢ cᵢ) ω ^ r (k)`.
-* `ContinuousAlternatingMap.wedgePow_add_apply_append`: the value of `ω ^ (r + m)` on `m`
-  standard pairs followed by `2r` vectors on which the `qᵢ` vanish.
-* `ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_append`: the same for the
+* {forward}`ContinuousAlternatingMap.wedgePow_smul`: $`(c \varphi)^m = c^m \varphi^m`.
+* {forward}`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`: the power rule for inserting a
+  vector into a wedge power of a two-form.
+* {forward}`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons_vecCons`: splitting off a pair
+  $`(x, y)` with $`\omega(x, \cdot)` vanishing on the remaining vectors.
+* {forward}`ContinuousAlternatingMap.pairedWedge_curryLeftTopological_wedgePow_succ_apply`:
+  inserting a vector $`q` into $`\varphi^{k + 1}` and wedging with $`\psi` gives
+  $`(k + 1) \varphi(q, p) (\varphi^k \land \psi)(R)` on $`(p, R)` when $`\varphi(q, \cdot)` kills
+  $`R`.
+* {forward}`ContinuousAlternatingMap.curryLeftTopological_wedgePow_succ_eq_zero`: a vector in the
+  kernel of a two-form lies in the kernel of each of its positive powers.
+* {forward}`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_vecCons_of_forall`: for a vector
+  $`v` in the kernel of a two-form $`\omega` and a covector $`a`,
+  $`\iota_v (a \land \omega^m) = a(v) \omega^m`.
+* {forward}`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv_eq_mul_prod`: the value of
+  $`\omega^{n + m}` on $`m` diagonal pairs followed by $`n` further pairs of vectors.
+* {forward}`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv`: the value of
+  $`\omega^{n + m}` on $`m` standard pairs followed by $`n` further pairs of vectors.
+* {forward}`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv`: the same
+  for the normalized powers $`\omega^k / k!`.
+* {forward}`ContinuousAlternatingMap.wedgePow_add_apply_append_eq_mul_prod`: the $`(r + m)`-th power
+  of a two-form on $`m` pairs with $`\omega(q_i, p_j) = c_i \delta_{ij}` followed by $`2r` vectors
+  on which the $`q_i` vanish takes the value
+  $`\frac{(r + m)!}{r!} \left(\prod_i c_i\right) \omega^r(k)`.
+* {forward}`ContinuousAlternatingMap.wedgePow_add_apply_append`: the value of $`\omega^{r + m}` on
+  $`m` standard pairs followed by $`2r` vectors on which the $`q_i` vanish.
+* {forward}`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_append`: the same for the
   normalized powers.
-* `ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`: the `m`-th power of a
-  two-form takes the value `m! ∏ᵢ cᵢ` on a family of `m` pairs with `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ`.
-* `ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`: the `m`-th power of a two-form takes
-  the value `m!` on a family of `m` standard pairs.
+* {forward}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`: the $`m`-th power
+  of a two-form takes the value $`m! \prod_i c_i` on a family of $`m` pairs with
+  $`\omega(q_i, p_j) = c_i \delta_{ij}`.
+* {forward}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`: the $`m`-th power of a
+  two-form takes the value $`m!` on a family of $`m` standard pairs.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 14 (the wedge product and Lemma 14.13 on interior products).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
-  Press, 2017, Chapter 3 (the volume form `ωⁿ / n!`).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
+  Press, 2017, Chapter 3 (the volume form $`\omega^n / n!`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30 (the symplectic volume near a regular level of a torus moment map).
 -/
 
@@ -117,8 +131,9 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
 /-! ### Wedge powers -/
 
-/-- The `m`-th wedge power `φ ∧ ⋯ ∧ φ` of a real alternating form `φ` of degree `k`, a form of
-degree `k * m`. The empty power is the constant `0`-form `1`, and `φ ^ (m + 1) = φ ^ m ∧ φ`. -/
+/-- The {lean}`m`-th wedge power $`\varphi \land \cdots \land \varphi` of a real alternating form
+{lean}`φ` of degree {lean}`k`, a form of degree $`k \cdot m`. The empty power is the constant
+$`0`-form $`1`, and $`\varphi^{m + 1} = \varphi^m \land \varphi`. -/
 def wedgePow {k : ℕ} (φ : E [⋀^Fin k]→L[ℝ] ℝ) : (m : ℕ) → E [⋀^Fin (k * m)]→L[ℝ] ℝ
   | 0 => constOfIsEmpty ℝ E (Fin 0) 1
   | m + 1 => pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂
@@ -126,7 +141,7 @@ def wedgePow {k : ℕ} (φ : E [⋀^Fin k]→L[ℝ] ℝ) : (m : ℕ) → E [⋀^
 
 variable {k : ℕ}
 
-/-- The empty wedge power is the constant `0`-form `1`. -/
+/-- The empty wedge power is the constant $`0`-form $`1`. -/
 @[simp]
 theorem wedgePow_zero_apply (φ : E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin 0 → E) :
     DFunLike.coe (F := E [⋀^Fin 0]→L[ℝ] ℝ) (wedgePow φ 0) v = 1 := (rfl)
@@ -136,8 +151,8 @@ theorem wedgePow_succ (φ : E [⋀^Fin k]→L[ℝ] ℝ) (m : ℕ) :
     wedgePow φ (m + 1) = pairedWedge (ContinuousLinearMap.mul ℝ ℝ)
       (ContinuousLinearMap.mul ℝ ℝ).continuous₂ (wedgePow φ m) φ := (rfl)
 
-/-- The first wedge power of a form `φ` of degree `k` evaluates as `φ` itself, once the input
-family is reindexed along `k * 1 = k`. -/
+/-- The first wedge power of a form {lean}`φ` of degree {lean}`k` evaluates as {lean}`φ` itself,
+once the input family is reindexed along $`k \cdot 1 = k`. -/
 @[simp]
 theorem wedgePow_one_apply (φ : E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin (k * 1) → E) :
     wedgePow φ 1 v = φ (v ∘ Fin.cast (Nat.mul_one k).symm) := by
@@ -153,7 +168,8 @@ theorem wedgePow_compContinuousLinearMap {E' : Type*} [AddCommGroup E'] [Module 
   | zero => ext v; rfl
   | succ m ih => rw [wedgePow_succ, wedgePow_succ, pairedWedge_compContinuousLinearMap, ih]
 
-/-- Scalars come out of a wedge power raised to the number of factors: `(c φ) ^ m = c ^ m φ ^ m`. -/
+/-- Scalars come out of a wedge power raised to the number of factors:
+$`(c \varphi)^m = c^m \varphi^m`. -/
 @[simp]
 theorem wedgePow_smul (c : ℝ) (φ : E [⋀^Fin k]→L[ℝ] ℝ) (m : ℕ) :
     wedgePow (c • φ) m = (c ^ m) • wedgePow φ m := by
@@ -165,9 +181,9 @@ theorem wedgePow_smul (c : ℝ) (φ : E [⋀^Fin k]→L[ℝ] ℝ) (m : ℕ) :
 
 /-! ### The power rule for two-forms -/
 
-/-- **The power rule for interior products.** Inserting a vector `v` into the `(m + 1)`-th wedge
-power of a two-form `ω` gives `(m + 1) • (ι_v ω ∧ ω ^ m)`:
-`ω ^ (m + 1) (v, w) = (m + 1) * (ι_v ω ∧ ω ^ m) (w)`. -/
+/-- *The power rule for interior products.* Inserting a vector {lean}`v` into the $`(m + 1)`-th
+wedge power of a two-form {lean}`ω` gives $`(m + 1) \cdot (\iota_v \omega \land \omega^m)`:
+$`\omega^{m + 1}(v, w) = (m + 1) (\iota_v \omega \land \omega^m)(w)`. -/
 theorem wedgePow_succ_apply_vecCons (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) (v : E)
     (w : Fin (2 * m + 1) → E) :
     wedgePow ω (m + 1) (Matrix.vecCons v w) =
@@ -199,8 +215,9 @@ theorem wedgePow_succ_apply_vecCons (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) 
       ring
     exact key _ _ rfl
 
-/-- **Splitting off a pair.** If `ω(x, qᵢ) = 0` for every `i`, then the `(m + 1)`-th wedge power
-of a two-form `ω` takes the value `(m + 1) ω(x, y) ω ^ m (q)` on `(x, y, q₀, q₁, …)`. -/
+/-- *Splitting off a pair.* If $`\omega(x, q_i) = 0` for every $`i`, then the $`(m + 1)`-th wedge
+power of a two-form {lean}`ω` takes the value $`(m + 1) \omega(x, y) \omega^m (q)` on
+$`(x, y, q_0, q_1, \ldots)`. -/
 theorem wedgePow_succ_apply_vecCons_vecCons (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) {x : E} (y : E)
     {q : Fin (2 * m) → E} (hq : ∀ i, ω ![x, q i] = 0) :
     wedgePow ω (m + 1) (Matrix.vecCons x (Matrix.vecCons y q)) =
@@ -209,10 +226,11 @@ theorem wedgePow_succ_apply_vecCons_vecCons (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m
       rw [curryLeftTopological_apply_apply, hq], curryLeftTopological_apply_apply,
     ContinuousLinearMap.mul_apply']
 
-/-- **Inserting a vector into a power and wedging.** For a two-form `φ`, a form `ψ` of degree `d`
-and vectors `q`, `p`, `R` such that `φ(q, Rᵢ) = 0` for every `i`, the interior product of `q` with
-`φ ^ (k + 1)`, wedged with `ψ`, takes the value `(k + 1) φ(q, p) (φ ^ k ∧ ψ)(R)` on `(p, R)`.
-The tuple `R` may be indexed by any `Fin n` with `n = 2 k + d`. -/
+/-- *Inserting a vector into a power and wedging.* For a two-form {lean}`φ`, a form {lean}`ψ` of
+degree {lean}`d` and vectors {lean}`q`, {lean}`p`, {lean}`R` such that $`\varphi(q, R_i) = 0` for
+every $`i`, the interior product of {lean}`q` with $`\varphi^{k + 1}`, wedged with {lean}`ψ`, takes
+the value $`(k + 1) \varphi(q, p) (\varphi^k \land \psi)(R)` on $`(p, R)`. The tuple {lean}`R` may
+be indexed by any {lean}`Fin n` with {lean}`n = 2 * k + d`. -/
 theorem pairedWedge_curryLeftTopological_wedgePow_succ_apply (φ : E [⋀^Fin 2]→L[ℝ] ℝ) (k : ℕ)
     {d n : ℕ} (ψ : E [⋀^Fin d]→L[ℝ] ℝ) (q p : E) (R : Fin n → E) (h : 2 * k + 1 + d = n + 1)
     (hqR : ∀ i, φ ![q, R i] = 0) :
@@ -232,8 +250,8 @@ theorem pairedWedge_curryLeftTopological_wedgePow_succ_apply (φ : E [⋀^Fin 2]
       simpa using hqR i,
     curryLeftTopological_apply_apply, ContinuousLinearMap.mul_apply']
 
-/-- If `ω(v, w) = 0` for every `w`, then the interior product of `v` with every positive power of
-`ω` vanishes. -/
+/-- If $`\omega(v, w) = 0` for every $`w`, then the interior product of {lean}`v` with every
+positive power of {lean}`ω` vanishes. -/
 theorem curryLeftTopological_wedgePow_succ_eq_zero (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) {v : E}
     (hv : ∀ w, ω ![v, w] = 0) :
     curryLeftTopological (n := 2 * m + 1) (ω.wedgePow (m + 1)) v = 0 := by
@@ -248,10 +266,11 @@ theorem curryLeftTopological_wedgePow_succ_eq_zero (ω : E [⋀^Fin 2]→L[ℝ] 
   refine (wedgePow_succ_apply_vecCons ω m v w).trans ?_
   rw [h₀, pairedWedge_zero_left, FunLike.coe_zero, Pi.zero_apply, mul_zero]
 
-/-- **Inserting a kernel vector into `a ∧ ωᵐ`.** If `ω(v, w) = 0` for every `w`, then for every
-covector `a` the interior product of `v` with `a ∧ ωᵐ` is `a(v) ωᵐ`:
-`(a ∧ ωᵐ)(v, w) = a(v) ωᵐ(w)`. For a contact form `α` and its Reeb field `v`, this says that
-`ι_v (α ∧ (dα)ᵐ) = (dα)ᵐ`. -/
+/-- *Inserting a kernel vector into $`a \land \omega^m`.* If $`\omega(v, w) = 0` for every
+{lean}`w`, then for every covector {lean}`a` the interior product of {lean}`v` with
+$`a \land \omega^m` is $`a(v) \omega^m`: $`(a \land \omega^m)(v, w) = a(v) \omega^m(w)`. For a
+contact form $`\alpha` and its Reeb field {lean}`v`, this says that
+$`\iota_v (\alpha \land (d\alpha)^m) = (d\alpha)^m`. -/
 theorem pairedWedge_wedgePow_apply_vecCons_of_forall (a : E [⋀^Fin 1]→L[ℝ] ℝ)
     (ω : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ) {v : E} (hv : ∀ w, ω ![v, w] = 0) (w : Fin (2 * m) → E) :
     pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂ a
@@ -289,9 +308,9 @@ theorem pairedWedge_wedgePow_apply_vecCons_of_forall (a : E [⋀^Fin 1]→L[ℝ]
 
 /-! ### The value on standard pairs -/
 
-/-- **The first one-form kills the later pairs.** If the vectors `qᵢ = b (i, 0)` and
-`pᵢ = b (i, 1)` satisfy `φ(qᵢ, qⱼ) = 0` and `φ(qᵢ, pⱼ) = cᵢ δᵢⱼ`, then `φ(q₀, ·)` vanishes on the
-pairs with index `i ≥ 1`. -/
+/-- *The first one-form kills the later pairs.* If the vectors $`q_i = b (i, 0)` and
+$`p_i = b (i, 1)` satisfy $`\varphi(q_i, q_j) = 0` and $`\varphi(q_i, p_j) = c_i \delta_{ij}`, then
+$`\varphi(q_0, \cdot)` vanishes on the pairs with index $`i \ge 1`. -/
 theorem apply_zero_comp_succ_eq_zero (φ : E [⋀^Fin 2]→L[ℝ] ℝ) {m : ℕ}
     (b : Fin (m + 1) × Fin 2 → E) (c : Fin (m + 1) → ℝ) (h₀₀ : ∀ i j, φ ![b (i, 0), b (j, 0)] = 0)
     (h₀₁ : ∀ i j, φ ![b (i, 0), b (j, 1)] = if i = j then c i else 0) (ij : Fin m × Fin 2) :
@@ -301,11 +320,12 @@ theorem apply_zero_comp_succ_eq_zero (φ : E [⋀^Fin 2]→L[ℝ] ℝ) {m : ℕ}
   · exact h₀₀ 0 j.succ
   · simpa [(Fin.succ_ne_zero j).symm] using h₀₁ 0 j.succ
 
-/-- **Splitting diagonal pairs off a wedge power.** Let `b` be a family of `n + m` pairs of vectors
-`qᵢ = b (i, 0)`, `pᵢ = b (i, 1)` whose first `m` pairs are diagonal against all pairs:
-`ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ` for `i < m`. Then the `(n + m)`-th power of `ω` takes on
-`(q₀, p₀, q₁, p₁, …)` the value `((n + m)! / n!) ∏ᵢ cᵢ` times the value of `ω ^ n` on the last `n`
-pairs. The case `n = 0` is `ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`. -/
+/-- *Splitting diagonal pairs off a wedge power.* Let {lean}`b` be a family of $`n + m` pairs of
+vectors $`q_i = b (i, 0)`, $`p_i = b (i, 1)` whose first {lean}`m` pairs are diagonal against all
+pairs: $`\omega(q_i, q_j) = 0` and $`\omega(q_i, p_j) = c_i \delta_{ij}` for $`i < m`. Then the
+$`(n + m)`-th power of {lean}`ω` takes on $`(q_0, p_0, q_1, p_1, \ldots)` the value
+$`\frac{(n + m)!}{n!} \prod_i c_i` times the value of $`\omega^n` on the last {lean}`n` pairs. The
+case $`n = 0` is {forward}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`. -/
 theorem wedgePow_add_apply_finProdFinEquiv_eq_mul_prod (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {n m : ℕ}
     (b : Fin (n + m) × Fin 2 → E) (c : Fin m → ℝ)
     (h₀₀ : ∀ i j : Fin (n + m), (i : ℕ) < m → ω ![b (i, 0), b (j, 0)] = 0)
@@ -354,10 +374,11 @@ theorem wedgePow_add_apply_finProdFinEquiv_eq_mul_prod (ω : E [⋀^Fin 2]→L[�
     simp only [Function.comp_apply]
     ring
 
-/-- **Splitting standard pairs off a wedge power.** Let `b` be a family of `n + m` pairs of vectors
-`qᵢ = b (i, 0)`, `pᵢ = b (i, 1)` whose first `m` pairs are standard against all pairs:
-`ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = δᵢⱼ` for `i < m`. Then the `(n + m)`-th power of `ω` takes on
-`(q₀, p₀, q₁, p₁, …)` the value `(n + m)! / n!` times the value of `ω ^ n` on the last `n` pairs. -/
+/-- *Splitting standard pairs off a wedge power.* Let {lean}`b` be a family of $`n + m` pairs of
+vectors $`q_i = b (i, 0)`, $`p_i = b (i, 1)` whose first {lean}`m` pairs are standard against all
+pairs: $`\omega(q_i, q_j) = 0` and $`\omega(q_i, p_j) = \delta_{ij}` for $`i < m`. Then the
+$`(n + m)`-th power of {lean}`ω` takes on $`(q_0, p_0, q_1, p_1, \ldots)` the value $`(n + m)! / n!`
+times the value of $`\omega^n` on the last {lean}`n` pairs. -/
 theorem wedgePow_add_apply_finProdFinEquiv (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {n m : ℕ}
     (b : Fin (n + m) × Fin 2 → E)
     (h₀₀ : ∀ i j : Fin (n + m), (i : ℕ) < m → ω ![b (i, 0), b (j, 0)] = 0)
@@ -369,9 +390,10 @@ theorem wedgePow_add_apply_finProdFinEquiv (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {n 
         (finProdFinEquiv.symm (Fin.cast (Nat.mul_comm 2 n) r)))) := by
   simpa using wedgePow_add_apply_finProdFinEquiv_eq_mul_prod ω b 1 h₀₀ (by simpa using h₀₁)
 
-/-- **The normalized power on standard pairs followed by further pairs.** Under the hypotheses of
-`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv`, the volume form
-`ω ^ (n + m) / (n + m)!` takes on all the pairs the value of `ω ^ n / n!` on the last `n` pairs. -/
+/-- *The normalized power on standard pairs followed by further pairs.* Under the hypotheses of
+{name}`ContinuousAlternatingMap.wedgePow_add_apply_finProdFinEquiv`, the volume form
+$`\omega^{n + m} / (n + m)!` takes on all the pairs the value of $`\omega^n / n!` on the last
+{lean}`n` pairs. -/
 theorem inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {n m : ℕ}
     (b : Fin (n + m) × Fin 2 → E)
     (h₀₀ : ∀ i j : Fin (n + m), (i : ℕ) < m → ω ![b (i, 0), b (j, 0)] = 0)
@@ -392,10 +414,11 @@ theorem inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv (ω : E [⋀^Fin 2]
   push_cast
   field_simp
 
-/-- **The power of a two-form on diagonal pairs followed by a block.** If vectors
-`qᵢ = b (i, 0)` and `pᵢ = b (i, 1)` satisfy `ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ`, and
-`ω(qᵢ, kₗ) = 0` for vectors `k₁, …, k_{2r}`, then the `(r + m)`-th wedge power of `ω` takes the
-value `((r + m)! / r!) (∏ᵢ cᵢ) ω ^ r (k)` on `(q₀, p₀, …, q_{m-1}, p_{m-1}, k₁, …, k_{2r})`. -/
+/-- *The power of a two-form on diagonal pairs followed by a block.* If vectors $`q_i = b (i, 0)`
+and $`p_i = b (i, 1)` satisfy $`\omega(q_i, q_j) = 0` and $`\omega(q_i, p_j) = c_i \delta_{ij}`, and
+$`\omega(q_i, k_l) = 0` for vectors $`k_1, \ldots, k_{2r}`, then the $`(r + m)`-th wedge power of
+{lean}`ω` takes the value $`\frac{(r + m)!}{r!} \left(\prod_i c_i\right) \omega^r(k)` on
+$`(q_0, p_0, \ldots, q_{m-1}, p_{m-1}, k_1, \ldots, k_{2r})`. -/
 theorem wedgePow_add_apply_append_eq_mul_prod (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {m r : ℕ}
     (b : Fin m × Fin 2 → E) (c : Fin m → ℝ) (k : Fin (2 * r) → E)
     (h₀₀ : ∀ i j, ω ![b (i, 0), b (j, 0)] = 0)
@@ -451,10 +474,11 @@ theorem wedgePow_add_apply_append_eq_mul_prod (ω : E [⋀^Fin 2]→L[ℝ] ℝ) 
       push_cast
       ring
 
-/-- **The power of a two-form on standard pairs followed by a block.** If vectors
-`qᵢ = b (i, 0)` and `pᵢ = b (i, 1)` satisfy `ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = δᵢⱼ`, and
-`ω(qᵢ, kₗ) = 0` for vectors `k₁, …, k_{2r}`, then the `(r + m)`-th wedge power of `ω` takes the
-value `((r + m)! / r!) ω ^ r (k)` on `(q₀, p₀, …, q_{m-1}, p_{m-1}, k₁, …, k_{2r})`. -/
+/-- *The power of a two-form on standard pairs followed by a block.* If vectors $`q_i = b (i, 0)`
+and $`p_i = b (i, 1)` satisfy $`\omega(q_i, q_j) = 0` and $`\omega(q_i, p_j) = \delta_{ij}`, and
+$`\omega(q_i, k_l) = 0` for vectors $`k_1, \ldots, k_{2r}`, then the $`(r + m)`-th wedge power of
+{lean}`ω` takes the value $`((r + m)! / r!) \omega^r (k)` on
+$`(q_0, p_0, \ldots, q_{m-1}, p_{m-1}, k_1, \ldots, k_{2r})`. -/
 theorem wedgePow_add_apply_append (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {m r : ℕ}
     (b : Fin m × Fin 2 → E) (k : Fin (2 * r) → E) (h₀₀ : ∀ i j, ω ![b (i, 0), b (j, 0)] = 0)
     (h₀₁ : ∀ i j, ω ![b (i, 0), b (j, 1)] = if i = j then 1 else 0)
@@ -464,10 +488,10 @@ theorem wedgePow_add_apply_append (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {m r : ℕ}
       (Fin.cast (by omega) t)) = (r + m).descFactorial m * wedgePow ω r k := by
   simpa using wedgePow_add_apply_append_eq_mul_prod ω b 1 k h₀₀ (by simpa using h₀₁) hk
 
-/-- **The normalized power of a two-form on standard pairs followed by a block.** Under the
-hypotheses of `ContinuousAlternatingMap.wedgePow_add_apply_append`, the normalized power
-`ω ^ (r + m) / (r + m)!` takes the value `ω ^ r (k) / r!` on
-`(q₀, p₀, …, q_{m-1}, p_{m-1}, k₁, …, k_{2r})`. -/
+/-- *The normalized power of a two-form on standard pairs followed by a block.* Under the
+hypotheses of {name}`ContinuousAlternatingMap.wedgePow_add_apply_append`, the normalized power
+$`\omega^{r + m} / (r + m)!` takes the value $`\omega^r (k) / r!` on
+$`(q_0, p_0, \ldots, q_{m-1}, p_{m-1}, k_1, \ldots, k_{2r})`. -/
 theorem inv_factorial_mul_wedgePow_add_apply_append (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {m r : ℕ}
     (b : Fin m × Fin 2 → E) (k : Fin (2 * r) → E) (h₀₀ : ∀ i j, ω ![b (i, 0), b (j, 0)] = 0)
     (h₀₁ : ∀ i j, ω ![b (i, 0), b (j, 1)] = if i = j then 1 else 0)
@@ -486,9 +510,10 @@ theorem inv_factorial_mul_wedgePow_add_apply_append (ω : E [⋀^Fin 2]→L[ℝ]
     Nat.cast_ne_zero.2 fun h ↦ by simp [Nat.descFactorial_eq_zero_iff_lt] at h
   rw [hfac, mul_inv, mul_assoc, inv_mul_cancel₀ hD, mul_one]
 
-/-- **The value of the top power on diagonal pairs.** If vectors `qᵢ = b (i, 0)` and
-`pᵢ = b (i, 1)` satisfy `ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = cᵢ δᵢⱼ`, then the `m`-th wedge power of
-`ω` takes the value `m! ∏ᵢ cᵢ` on `(q₀, p₀, q₁, p₁, …)`. -/
+/-- *The value of the top power on diagonal pairs.* If vectors $`q_i = b (i, 0)` and
+$`p_i = b (i, 1)` satisfy $`\omega(q_i, q_j) = 0` and $`\omega(q_i, p_j) = c_i \delta_{ij}`, then
+the {lean}`m`-th wedge power of {lean}`ω` takes the value $`m! \prod_i c_i` on
+$`(q_0, p_0, q_1, p_1, \ldots)`. -/
 theorem wedgePow_apply_finProdFinEquiv_eq_mul_prod (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {m : ℕ}
     (b : Fin m × Fin 2 → E) (c : Fin m → ℝ) (h₀₀ : ∀ i j, ω ![b (i, 0), b (j, 0)] = 0)
     (h₀₁ : ∀ i j, ω ![b (i, 0), b (j, 1)] = if i = j then c i else 0) :
@@ -503,9 +528,9 @@ theorem wedgePow_apply_finProdFinEquiv_eq_mul_prod (ω : E [⋀^Fin 2]→L[ℝ] 
   rw [hd]
   exact congrArg _ (Fintype.prod_equiv (finCongr (zero_add k).symm) _ _ fun _ ↦ rfl)
 
-/-- **The value of the top power on standard pairs.** If vectors `qᵢ = b (i, 0)` and
-`pᵢ = b (i, 1)` satisfy `ω(qᵢ, qⱼ) = 0` and `ω(qᵢ, pⱼ) = δᵢⱼ`, then the `m`-th wedge
-power of `ω` takes the value `m!` on `(q₀, p₀, q₁, p₁, …)`. -/
+/-- *The value of the top power on standard pairs.* If vectors $`q_i = b (i, 0)` and
+$`p_i = b (i, 1)` satisfy $`\omega(q_i, q_j) = 0` and $`\omega(q_i, p_j) = \delta_{ij}`, then the
+{lean}`m`-th wedge power of {lean}`ω` takes the value $`m!` on $`(q_0, p_0, q_1, p_1, \ldots)`. -/
 theorem wedgePow_apply_finProdFinEquiv (ω : E [⋀^Fin 2]→L[ℝ] ℝ) {m : ℕ}
     (b : Fin m × Fin 2 → E) (h₀₀ : ∀ i j, ω ![b (i, 0), b (j, 0)] = 0)
     (h₀₁ : ∀ i j, ω ![b (i, 0), b (j, 1)] = if i = j then 1 else 0) :

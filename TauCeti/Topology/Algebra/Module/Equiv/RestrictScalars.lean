@@ -8,16 +8,19 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of scalars for continuous linear equivalences
 
-Mathlib's `ContinuousLinearEquiv.restrictScalars` restricts scalars for an automorphism.
-Here `ContinuousLinearEquiv.restrictScalars'` allows distinct source and target modules,
-using `LinearEquiv.restrictScalars` and preserving the original continuous maps. Consequently an
+Mathlib's {name}`ContinuousLinearEquiv.restrictScalars` restricts scalars for an automorphism. Here
+{forward}`ContinuousLinearEquiv.restrictScalars'` allows distinct source and target modules, using
+{name}`LinearEquiv.restrictScalars` and preserving the original continuous maps. Consequently an
 invertible continuous linear map stays invertible after restricting scalars
-(`ContinuousLinearMap.IsInvertible.restrictScalars`), and so does a unit of continuous linear
-endomorphisms (`ContinuousLinearMap.isUnit_restrictScalars`).
+({forward}`ContinuousLinearMap.IsInvertible.restrictScalars`), and so does a unit of continuous
+linear endomorphisms ({forward}`ContinuousLinearMap.isUnit_restrictScalars`).
 -/
 
 public section
@@ -50,7 +53,8 @@ theorem coe_restrictScalars'_symm (e : M ≃L[S] N) :
     ⇑(e.restrictScalars' R).symm = e.symm :=
   (rfl)
 
-/-- As a continuous linear map, `e.restrictScalars' R` is `e` with scalars restricted. -/
+/-- As a continuous linear map, {lean}`e.restrictScalars' R` is {lean}`e` with scalars restricted.
+-/
 @[simp]
 theorem toContinuousLinearMap_restrictScalars' (e : M ≃L[S] N) :
     (e.restrictScalars' R : M →L[R] N) = (e : M →L[S] N).restrictScalars R :=

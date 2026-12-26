@@ -10,36 +10,40 @@ public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.RingTheory.IsTensorProduct
 public import Mathlib.RingTheory.TensorProduct.Free
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of modules in their scalar extensions
 
-Let `R` be a commutative semiring and `(A i)` a family of topological `R`-algebras, not
-necessarily commutative, such that the diagonal image of `R` is dense in `∏ i, A i`. Then for
-every finite `R`-module `M`, the diagonal image of `M` is dense in `∏ i, A i ⊗[R] M`, where each
-`A i ⊗[R] M` carries its `A i`-module topology (`DenseRange.pi_one_tmul`).
+Let $`R` be a commutative semiring and $`(A(i))` a family of topological $`R`-algebras, not
+necessarily commutative, such that the diagonal image of $`R` is dense in $`\prod_i A(i)`. Then for
+every finite $`R`-module $`M`, the diagonal image of $`M` is dense in $`\prod_i A(i) \otimes_{R} M`,
+where each $`A i \otimes_{R} M` carries its $`A(i)`-module topology
+({forward}`DenseRange.pi_one_tmul`).
 
 This is how approximation statements pass from a ring to its finite modules: in strong
-approximation, the `S`-integers of a global field are dense in the product of the completions at a
+approximation, the $`S`-integers of a global field are dense in the product of the completions at a
 set of places that, together with the places where they are integral, omits at least one place,
 and the same then holds for every finite projective module over them, as needed to approximate
 global sections of a vector bundle on an affine curve.
 
-The proof chooses a surjection `Rⁿ → M`. The free module `Rⁿ` is dense in `∏ i, (A i)ⁿ`
+The proof chooses a surjection $`R^n \to M`. The free module $`R^n` is dense in $`\prod_i A(i)^n`
 coordinatewise, and the base change of the surjection is a continuous surjection
-`(A i)ⁿ → A i ⊗[R] M` for the module topologies. No projectivity of `M` is needed.
+$`(A i)^n \to A i \otimes_{R} M` for the module topologies. No projectivity of $`M` is needed.
 
 ## Main results
 
-* `DenseRange.pi_one_tmul`: if `R` is dense in `∏ i, A i`, a finite `R`-module `M` is dense in
-  `∏ i, A i ⊗[R] M`.
-* `IsBaseChange.denseRange`: a scalar extension along a dense algebra map has dense range
+* {forward}`DenseRange.pi_one_tmul`: if $`R` is dense in $`\prod_i A(i)`, a finite $`R`-module $`M`
+  is dense in $`\prod_i A(i) \otimes_{R} M`.
+* {forward}`IsBaseChange.denseRange`: a scalar extension along a dense algebra map has dense range
   when translations and scalar orbit maps are continuous on the target.
 
 ## References
 
-* J. W. S. Cassels and A. Fröhlich, eds., *Algebraic Number Theory*, Chapter II, §15.
-* L. Moret-Bailly, *Groupes de Picard et problèmes de Skolem II*, Ann. Sci. ÉNS 22 (1989),
+* J. W. S. Cassels and A. Fröhlich, eds., _Algebraic Number Theory_, Chapter II, §15.
+* L. Moret-Bailly, _Groupes de Picard et problèmes de Skolem II_, Ann. Sci. ÉNS 22 (1989),
   proof of Lemme 3.8, where approximation in a finite projective module is reduced to the free
   case.
 -/
@@ -54,9 +58,9 @@ variable {R : Type*} [CommSemiring R] {ι : Type*} {A : ι → Type*}
   [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] [∀ i, TopologicalSpace (A i)]
   [∀ i, IsTopologicalSemiring (A i)]
 
-/-- **Density of a finite module in its scalar extensions.** If `R` is dense in the product of
-topological `R`-algebras `A i`, then a finite `R`-module `M` is dense in the product of its scalar
-extensions `A i ⊗[R] M`, each with its `A i`-module topology. -/
+/-- *Density of a finite module in its scalar extensions.* If {lean}`R` is dense in the product of
+topological {lean}`R`-algebras $`A(i)`, then a finite {lean}`R`-module {lean}`M` is dense in the
+product of its scalar extensions $`A i \otimes_{R} M`, each with its $`A(i)`-module topology. -/
 theorem DenseRange.pi_one_tmul (h : DenseRange fun r : R ↦ fun i ↦ algebraMap R (A i) r)
     (M : Type*) [AddCommMonoid M] [Module R M] [Module.Finite R M]
     [∀ i, TopologicalSpace (A i ⊗[R] M)] [∀ i, IsModuleTopology (A i) (A i ⊗[R] M)] :

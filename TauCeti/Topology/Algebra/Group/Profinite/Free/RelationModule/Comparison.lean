@@ -8,12 +8,16 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologicalDimension.ClassModule.Map
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Basic
 
+set_option doc.verso true
+
 /-!
 # A weak comparison of free and arithmetic class-module extensions
 
-Let `g : ι → G/W` be a family in a quotient of a profinite group. The homomorphism
-`lift g` induced from the free profinite group has kernel `R`. Choosing lifts of the family
-to `G` gives a continuous map `F / ker(R → Rᵃᵇ(p)) → G / ker(W → Wᵃᵇ(p))` covering `lift g`.
+Let $`g : \iota \to G/W` be a family in a quotient of a profinite group. The homomorphism
+$`\operatorname{lift}(g)` induced from the free profinite group has kernel $`R`. Choosing lifts of
+the family to $`G` gives a continuous map
+$`F / \ker(R \to R^{\mathrm{ab}}(p)) \to G / \ker(W \to W^{\mathrm{ab}}(p))` covering
+$`\operatorname{lift}(g)`.
 
 This map is not asserted to be surjective. For a finite Galois quotient, it is the weak
 comparison used to detect a generating source extension class before correcting and lifting
@@ -21,7 +25,7 @@ a separate relation-module surjection. Its existence uses no cohomological-dimen
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   proof of (7.4.1).
 -/
 
@@ -35,9 +39,9 @@ variable (p : ℕ) {ι G : Type u} [Group G] [TopologicalSpace G] [IsTopological
   [CompactSpace G] [TotallyDisconnectedSpace G]
   (W : Subgroup G) [W.Normal] [IsClosed (W : Set G)] (g : ι → G ⧸ W)
 
-/-- The homomorphism `lift g` induced by a family in `G/W` admits a continuous comparison of
-its pro-`p` class-module extension with that of `G`. The comparison covers `lift g`,
-without any surjectivity assumption or conclusion. -/
+/-- The homomorphism {lean}`lift g` induced by a family in $`G/W` admits a continuous comparison of
+its pro-{lean}`p` class-module extension with that of {lean}`G`. The comparison covers
+{lean}`lift g`, without any surjectivity assumption or conclusion. -/
 theorem exists_abelianizationProPExtension_comparison :
     ∃ ψ : abelianizationProPExtensionGroup p (freeProfiniteGroup ι)
         (lift g : freeProfiniteGroup ι →* G ⧸ W).ker →ₜ*

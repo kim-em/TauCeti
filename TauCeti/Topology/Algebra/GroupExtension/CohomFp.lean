@@ -7,40 +7,45 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Explicit
 public import TauCeti.Topology.Algebra.GroupExtension.Cohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class of a profinite extension by `𝔽_p` in `H²(G, 𝔽_p)`
+# The class of a profinite extension by $`\mathbb{F}_p` in $`H^2(G, \mathbb{F}_p)`
 
-The extension dictionary of `TauCeti/Topology/Algebra/GroupExtension/Cohomology.lean` classifies the
-profinite extensions of a topological group `G` by a compact module `M` through the explicit
-continuous cohomology group `H²(G, M)` of `TauCeti.ContCohomology`. The cohomology every dimension
-count of the pro-`p` theory is stated on is instead Mathlib's `continuousCohomology` of the trivial
-`𝔽_p`-representation, `TauCeti.cohomFp p G 2`, and the two are identified by
-`TauCeti.cohomFpAddEquivH2Additive` for any trivial action of `G` on the multiplicatively written
-`𝔽_p`. This file reads the class of a profinite extension of `G` by `𝔽_p`, on which `G` acts
-trivially, in `cohomFp p G 2`, so that the extensions by `𝔽_p` and the cup products of classes of
-`H¹(G, 𝔽_p)` live in one group. The class vanishes exactly when the extension has a continuous
-homomorphic section, and two extensions have the same class exactly when they are continuously
-equivalent, and for profinite `G` every class is the class of an extension, so that the class is a
-bijection from the extensions modulo continuous equivalence onto `cohomFp p G 2`; these are the
-theorems of the dictionary transported along the identification.
+The extension dictionary of {module}`TauCeti.Topology.Algebra.GroupExtension.Cohomology` classifies
+the profinite extensions of a topological group $`G` by a compact module $`M` through the explicit
+continuous cohomology group $`H^2(G, M)` of {name}`TauCeti.ContCohomology.H2`. The cohomology
+every dimension count of the pro-$`p` theory is stated on is instead Mathlib's
+{name}`continuousCohomology` of the trivial $`\mathbb{F}_p`-representation,
+$`\operatorname{cohomFp}(p, G, 2)`, and the two are
+identified by {name}`TauCeti.cohomFpAddEquivH2Additive` for any trivial action of $`G` on the
+multiplicatively written $`\mathbb{F}_p`. This file reads the class of a profinite extension of $`G`
+by $`\mathbb{F}_p`, on which $`G` acts trivially, in $`\operatorname{cohomFp}(p, G, 2)`, so that the
+extensions by $`\mathbb{F}_p` and the cup products of classes of $`H^1(G, \mathbb{F}_p)` live in one
+group. The class vanishes exactly when the extension has a continuous homomorphic section, and two
+extensions have the same class exactly when they are continuously equivalent, and for profinite $`G`
+every class is the class of an extension, so that the class is a bijection from the extensions
+modulo continuous equivalence onto $`\operatorname{cohomFp}(p, G, 2)`; these are the theorems of the
+dictionary transported along the identification.
 
 ## Main declarations
 
-* `TauCeti.ProfiniteGroupExtension.cohomFpClass`: **the class in `H²(G, 𝔽_p)` of a profinite
-  extension of `G` by `𝔽_p`.**
-* `TauCeti.ProfiniteGroupExtension.cohomFpClass_eq_zero_iff`: the class vanishes exactly when the
-  extension has a continuous homomorphic section.
-* `TauCeti.ProfiniteGroupExtension.exists_equiv_continuous_iff_cohomFpClass_eq`: two extensions are
-  continuously equivalent exactly when their classes agree.
-* `TauCeti.ProfiniteGroupExtension.exists_cohomFpClass_eq` and
-  `TauCeti.ProfiniteGroupExtension.cohomFpClassEquiv`: for profinite `G`, every class is the class
-  of an extension, and the class is a bijection from the extensions modulo continuous equivalence
-  onto `cohomFp p G 2`.
+* {forward}`TauCeti.ProfiniteGroupExtension.cohomFpClass`: *the class in $`H^2(G, \mathbb{F}_p)` of
+  a profinite extension of $`G` by $`\mathbb{F}_p`.*
+* {forward}`TauCeti.ProfiniteGroupExtension.cohomFpClass_eq_zero_iff`: the class vanishes exactly
+  when the extension has a continuous homomorphic section.
+* {forward}`TauCeti.ProfiniteGroupExtension.exists_equiv_continuous_iff_cohomFpClass_eq`: two
+  extensions are continuously equivalent exactly when their classes agree.
+* {forward}`TauCeti.ProfiniteGroupExtension.exists_cohomFpClass_eq` and
+  {forward}`TauCeti.ProfiniteGroupExtension.cohomFpClassEquiv`: for profinite $`G`, every class is
+  the class of an extension, and the class is a bijection from the extensions modulo continuous
+  equivalence onto $`\operatorname{cohomFp}(p, G, 2)`.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Ch. I, §2.
 -/
 
@@ -63,10 +68,10 @@ namespace ProfiniteGroupExtension
 
 variable [NeZero p] [T2Space G] (X Y : ProfiniteGroupExtension G (Multiplicative (ZMod p)))
 
-/-- **The class in `H²(G, 𝔽_p)` of a profinite extension of `G` by `𝔽_p`** with trivial action:
-its class in the explicit continuous cohomology,
-`TauCeti.ProfiniteGroupExtension.contCohomologyClass`, read in Mathlib's continuous cohomology of
-the trivial `𝔽_p`-representation. -/
+/-- *The class in $`H^2(G, \mathbb{F}_p)` of a profinite extension of {lean}`G` by $`\mathbb{F}_p`*
+with trivial action: its class in the explicit continuous cohomology,
+{name}`TauCeti.ProfiniteGroupExtension.contCohomologyClass`, read in Mathlib's continuous cohomology
+of the trivial $`\mathbb{F}_p`-representation. -/
 noncomputable def cohomFpClass : cohomFp p G 2 :=
   (cohomFpAddEquivH2Additive p G htriv).symm X.contCohomologyClass
 
@@ -74,23 +79,24 @@ theorem cohomFpClass_def :
     X.cohomFpClass htriv = (cohomFpAddEquivH2Additive p G htriv).symm X.contCohomologyClass :=
   (rfl)
 
-/-- The class of a profinite extension by `𝔽_p` in `H²(G, 𝔽_p)` is its class in the explicit
-continuous cohomology, under the identification `TauCeti.cohomFpAddEquivH2Additive`. -/
+/-- The class of a profinite extension by $`\mathbb{F}_p` in $`H^2(G, \mathbb{F}_p)` is its class in
+the explicit continuous cohomology, under the identification
+{name}`TauCeti.cohomFpAddEquivH2Additive`. -/
 @[simp]
 theorem cohomFpAddEquivH2Additive_cohomFpClass :
     cohomFpAddEquivH2Additive p G htriv (X.cohomFpClass htriv) = X.contCohomologyClass :=
   (cohomFpAddEquivH2Additive p G htriv).apply_symm_apply _
 
-/-- **A profinite extension by `𝔽_p` has a continuous homomorphic section exactly when its class in
-`H²(G, 𝔽_p)` vanishes.** -/
+/-- *A profinite extension by $`\mathbb{F}_p` has a continuous homomorphic section exactly when its
+class in $`H^2(G, \mathbb{F}_p)` vanishes.* -/
 theorem cohomFpClass_eq_zero_iff :
     X.cohomFpClass htriv = 0 ↔ ∃ s : X.toGroupExtension.Splitting, Continuous ⇑s := by
   rw [cohomFpClass_def, map_eq_zero_iff _ (cohomFpAddEquivH2Additive p G htriv).symm.injective,
     contCohomologyClass_def,
     ← X.toGroupExtension.exists_splitting_continuous_iff_contCohomologyClass_eq_zero]
 
-/-- **Two profinite extensions by `𝔽_p` are continuously equivalent exactly when their classes in
-`H²(G, 𝔽_p)` agree.** -/
+/-- *Two profinite extensions by $`\mathbb{F}_p` are continuously equivalent exactly when their
+classes in $`H^2(G, \mathbb{F}_p)` agree.* -/
 theorem exists_equiv_continuous_iff_cohomFpClass_eq :
     (∃ e : X.toGroupExtension.Equiv Y.toGroupExtension, Continuous ⇑e) ↔
       X.cohomFpClass htriv = Y.cohomFpClass htriv := by
@@ -102,18 +108,19 @@ section Realization
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **Every class of `H²(G, 𝔽_p)` is the class of a profinite extension of `G` by `𝔽_p`** with
-trivial action: `TauCeti.ProfiniteGroupExtension.exists_contCohomologyClass_eq` read on
-`cohomFp p G 2`. -/
+/-- *Every class of $`H^2(G, \mathbb{F}_p)` is the class of a profinite extension of {lean}`G` by
+$`\mathbb{F}_p`* with trivial action:
+{name}`TauCeti.ProfiniteGroupExtension.exists_contCohomologyClass_eq` read on {lean}`cohomFp p G 2`.
+-/
 theorem exists_cohomFpClass_eq (c : cohomFp p G 2) :
     ∃ X : ProfiniteGroupExtension G (Multiplicative (ZMod p)), X.cohomFpClass htriv = c := by
   obtain ⟨X, hX⟩ := exists_contCohomologyClass_eq (cohomFpAddEquivH2Additive p G htriv c)
   exact ⟨X, by rw [cohomFpClass_def, hX, AddEquiv.symm_apply_apply]⟩
 
-/-- **`H²(G, 𝔽_p)` classifies the profinite extensions of `G` by `𝔽_p`** with trivial action: the
-class descends to a bijection from those extensions modulo continuous equivalence onto
-`cohomFp p G 2`, the bijection `TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv` read on
-`cohomFp p G 2`. -/
+/-- *$`H^2(G, \mathbb{F}_p)` classifies the profinite extensions of {lean}`G` by $`\mathbb{F}_p`*
+with trivial action: the class descends to a bijection from those extensions modulo continuous
+equivalence onto {lean}`cohomFp p G 2`, the bijection
+{name}`TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv` read on {lean}`cohomFp p G 2`. -/
 noncomputable def cohomFpClassEquiv :
     Quotient (continuousEquivSetoid G (Multiplicative (ZMod p))) ≃ cohomFp p G 2 :=
   (contCohomologyClassEquiv G (Multiplicative (ZMod p))).trans

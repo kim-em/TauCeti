@@ -8,29 +8,34 @@ module
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A subgroup with compact quotient spans a finite-dimensional space
 
-Let `𝕜` be a complete nontrivially normed field (such as `ℝ`, `ℂ` or `ℚ_[p]`). An additive
-subgroup `L` of a finite-dimensional Hausdorff topological vector space `V` over `𝕜` whose quotient
-`V ⧸ L` is compact spans `V` over `𝕜`. Otherwise a nonzero linear functional vanishes on the span
-of `L`; it is continuous because `V` is finite-dimensional, so it descends to a continuous
-surjection `V ⧸ L → 𝕜`, whose range would be compact, and `𝕜` is not.
+Let $`\mathbb{k}` be a complete nontrivially normed field (such as $`\mathbb{R}`, $`\mathbb{C}` or
+$`\mathbb{Q}_p`). An additive subgroup $`L` of a finite-dimensional Hausdorff topological vector
+space $`V` over $`\mathbb{k}` whose quotient $`V / L` is compact spans $`V` over $`\mathbb{k}`.
+Otherwise a nonzero linear functional vanishes on the span of $`L`; it is continuous because $`V` is
+finite-dimensional, so it descends to a continuous surjection $`V / L \to \mathbb{k}`, whose range
+would be compact, and $`\mathbb{k}` is not.
 
-Over `ℝ`, this is the half of the characterisation of lattices that produces the spanning
-condition of `IsZLattice` from compactness of the quotient; the other half, that a discrete
-subgroup is closed and that a lattice has compact quotient, is Mathlib's.
+Over $`\mathbb{R}`, this is the half of the characterisation of lattices that produces the spanning
+condition of {name (scope := "Mathlib.Algebra.Module.ZLattice.Basic")}`IsZLattice` from compactness
+of the quotient; the other half, that a discrete subgroup is closed and that a lattice has compact
+quotient, is Mathlib's.
 
 ## Main results
 
-* `AddSubgroup.span_eq_top_of_compactSpace_quotient`: an additive subgroup with compact quotient
-  spans the space.
+* {forward}`AddSubgroup.span_eq_top_of_compactSpace_quotient`: an additive subgroup with compact
+  quotient spans the space.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapters 5–10, Springer (1989), Chapter VII (The additive
-  groups `ℝⁿ`), § 1 (Subgroups and quotient groups of `ℝⁿ`).
+* N. Bourbaki, _General Topology_, Chapters 5–10, Springer (1989), Chapter VII (The additive
+  groups $`\mathbb{R}^n`), § 1 (Subgroups and quotient groups of $`\mathbb{R}^n`).
 -/
 
 public section
@@ -41,8 +46,8 @@ variable {𝕜 V : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [A
   [Module 𝕜 V] [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul 𝕜 V] [T2Space V]
   [FiniteDimensional 𝕜 V]
 
-/-- **An additive subgroup of a finite-dimensional Hausdorff vector space over a complete
-nontrivially normed field with compact quotient spans the space.** -/
+/-- *An additive subgroup of a finite-dimensional Hausdorff vector space over a complete
+nontrivially normed field with compact quotient spans the space.* -/
 theorem span_eq_top_of_compactSpace_quotient (L : AddSubgroup V) [CompactSpace (V ⧸ L)] :
     Submodule.span 𝕜 (L : Set V) = ⊤ := by
   -- A functional vanishing on the span descends to the compact quotient, so its range in `𝕜`

@@ -13,27 +13,28 @@ import Mathlib.Topology.Algebra.Module.Equiv.Submodule
 import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.Tactic.Abel
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.ProjKerAlong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complemented submodules and continuous linear sections
 
-Topological complementedness is preserved by continuous semilinear equivalences, allowing
-continuous projections to be transported between different presentations of a module. It is also
-preserved by restriction of scalars.
-A continuous linear map is unchanged by the projection along its kernel onto a topological
-complement of that kernel.
-A continuous linear quotient map admits a continuous linear section exactly when its kernel is
-continuously complemented; the section is obtained by descending the complementary projection
-through the quotient. An affine combination of continuous linear right inverses is again a
-right inverse (`ContinuousLinearMap.rightInverse_smul_add_smul`).
-A continuous linear functional taking a nonzero value on a vector `u` splits the space as the
-product of the scalars and the kernel (`TauCeti.exists_homeomorph_prod_ker`).
-For a `u`-invariant submodule `p` with topological complement `q`, the restriction of `u` to `p`
-is inclusion into the ambient module, followed by `u`, then projection onto `p` along `q`
-(`ContinuousLinearMap.restrict_eq_projectionOntoL_comp`). More generally, a continuous linear map
-preserving both summands of a topological direct sum commutes with the projection onto one summand
-along the other (`Submodule.projectionL_apply_of_mapsTo`, and
-`Submodule.projectionOntoL_apply_of_mapsTo` for the projection valued in the summand).
+Topological complementedness is preserved by continuous semilinear equivalences, allowing continuous
+projections to be transported between different presentations of a module. It is also preserved by
+restriction of scalars. A continuous linear map is unchanged by the projection along its kernel onto
+a topological complement of that kernel. A continuous linear quotient map admits a continuous linear
+section exactly when its kernel is continuously complemented; the section is obtained by descending
+the complementary projection through the quotient. An affine combination of continuous linear right
+inverses is again a right inverse ({forward}`ContinuousLinearMap.rightInverse_smul_add_smul`). A
+continuous linear functional taking a nonzero value on a vector $`u` splits the space as the product
+of the scalars and the kernel ({forward}`TauCeti.exists_homeomorph_prod_ker`). For a $`u`-invariant
+submodule $`p` with topological complement $`q`, the restriction of $`u` to $`p` is inclusion into
+the ambient module, followed by $`u`, then projection onto $`p` along $`q`
+({forward}`ContinuousLinearMap.restrict_eq_projectionOntoL_comp`). More generally, a continuous
+linear map preserving both summands of a topological direct sum commutes with the projection onto
+one summand along the other ({forward}`Submodule.projectionL_apply_of_mapsTo`, and
+{forward}`Submodule.projectionOntoL_apply_of_mapsTo` for the projection valued in the summand).
 -/
 
 public section
@@ -74,7 +75,7 @@ variable (R : Type*) {A M : Type*} [Ring R] [Ring A] [AddCommGroup M] [Topologic
   [Module R M] [Module A M] [SMul R A] [IsScalarTower R A M]
 
 /-- A complemented submodule stays complemented after restricting scalars: a continuous
-`A`-linear projection onto `p` is in particular a continuous `R`-linear one. -/
+{lean}`A`-linear projection onto {lean}`p` is in particular a continuous {lean}`R`-linear one. -/
 theorem ClosedComplemented.restrictScalars {p : Submodule A M} (hp : p.ClosedComplemented) :
     (p.restrictScalars R).ClosedComplemented := by
   obtain ⟨P, hP⟩ := hp
@@ -89,8 +90,8 @@ section Projection
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] [TopologicalSpace M]
   {p q : Submodule R M}
 
-/-- A continuous linear map preserving both summands of a topological direct sum `M = p ⊕ q`
-commutes with the projection onto `p` along `q`. -/
+/-- A continuous linear map preserving both summands of a topological direct sum $`M = p \oplus q`
+commutes with the projection onto {lean}`p` along {lean}`q`. -/
 theorem projectionL_apply_of_mapsTo (h : IsTopCompl p q) {f : M →L[R] M}
     (hp : Set.MapsTo f p p) (hq : Set.MapsTo f q q) (x : M) :
     p.projectionL q h (f x) = f (p.projectionL q h x) := by
@@ -100,9 +101,10 @@ theorem projectionL_apply_of_mapsTo (h : IsTopCompl p q) {f : M →L[R] M}
     exact ⟨hp, hq⟩
   simpa only [mul_apply_eq_comp] using congr($hc.eq x)
 
-/-- `Submodule.projectionL_apply_of_mapsTo` for the projection `projectionOntoL` valued in `p`: a
-continuous linear map preserving both summands of a topological direct sum `M = p ⊕ q` commutes
-with the projection onto `p` along `q`, acting on `p` by its restriction. -/
+/-- {name}`Submodule.projectionL_apply_of_mapsTo` for the projection {name}`projectionOntoL` valued
+in {lean}`p`: a continuous linear map preserving both summands of a topological direct sum
+$`M = p \oplus q` commutes with the projection onto {lean}`p` along {lean}`q`, acting on {lean}`p`
+by its restriction. -/
 theorem projectionOntoL_apply_of_mapsTo (h : IsTopCompl p q) {f : M →L[R] M}
     (hp : Set.MapsTo f p p) (hq : Set.MapsTo f q q) (x : M) :
     p.projectionOntoL q h (f x) = f.restrict (fun _ hy ↦ hp hy) (p.projectionOntoL q h x) :=
@@ -119,8 +121,8 @@ namespace ContinuousLinearMap
 
 open Topology
 
-/-- The restriction of an invariant endomorphism `u` to a topologically complemented submodule `p`
-factors as the projection onto `p` composed with `u` on `p.subtypeL`. -/
+/-- The restriction of an invariant endomorphism {lean}`u` to a topologically complemented submodule
+{lean}`p` factors as the projection onto {lean}`p` composed with {lean}`u` on {lean}`p.subtypeL`. -/
 theorem restrict_eq_projectionOntoL_comp {R M : Type*} [Ring R] [TopologicalSpace M]
     [AddCommGroup M] [Module R M] (u : M →L[R] M) {p q : Submodule R M} (h : p.IsTopCompl q)
     (hu_maps : ∀ x ∈ p, u x ∈ p) :
@@ -159,8 +161,8 @@ theorem exists_rightInverse_iff_closedComplemented_ker (f : E →L[R] F) (hf : I
   obtain ⟨x, rfl⟩ := hf.surjective y
   exact (congrArg f (hs x)).trans (f.apply_projectionL_ker hq.symm x)
 
-/-- An affine combination `a • s + b • s'`, `a + b = 1`, of continuous linear right inverses of
-`f` is again a right inverse of `f`. -/
+/-- An affine combination $`a \cdot s + b \cdot s'`, $`a + b = 1`, of continuous linear right
+inverses of {lean}`f` is again a right inverse of {lean}`f`. -/
 theorem rightInverse_smul_add_smul {R E F : Type*} [CommSemiring R] [AddCommMonoid E]
     [Module R E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousConstSMul R E]
     [AddCommMonoid F] [Module R F] [TopologicalSpace F] {f : E →L[R] F} {s s' : F →L[R] E}
@@ -177,9 +179,11 @@ section KerProd
 variable {𝕜 E : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [AddCommGroup E] [TopologicalSpace E]
   [IsTopologicalAddGroup E] [Module 𝕜 E] [ContinuousSMul 𝕜 E]
 
-/-- **Coordinates along a vector** `u` on which a continuous linear functional `φ` takes the value
-`L ≠ 0`, based at `p`: a homeomorphism `E ≃ₜ 𝕜 × ker φ` sending `x` to
-`(φ (x - p), (x - p) - (φ (x - p) / L) • u)`, with inverse `y ↦ p + (y.1 / L) • u + y.2`. -/
+/-- *Coordinates along a vector* {lean}`u` on which a continuous linear functional {lean}`φ` takes
+the value $`L \ne 0`, based at {lean}`p`: a homeomorphism
+{lean}`E ≃ₜ 𝕜 × LinearMap.ker (φ : E →ₗ[𝕜] 𝕜)` sending $`x` to
+$`(\varphi (x - p), (x - p) - (\varphi (x - p) / L) \cdot u)`, with inverse
+{lean}`fun (y : 𝕜 × LinearMap.ker (φ : E →ₗ[𝕜] 𝕜)) ↦ p + (y.1 / L) • u + (y.2 : E)`. -/
 theorem exists_homeomorph_prod_ker {φ : StrongDual 𝕜 E} {u : E} {L : 𝕜} (hu : φ u = L)
     (hL : L ≠ 0) (p : E) :
     ∃ e : E ≃ₜ 𝕜 × LinearMap.ker (φ : E →ₗ[𝕜] 𝕜), (∀ x, (e x).1 = φ (x - p)) ∧

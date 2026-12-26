@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+
 /-!
 # Pointwise operations on the weak dual
 
-The zero, the addition and the scalar actions on `WeakDual 𝕜 E` are those of `E →L[𝕜] 𝕜`, so
-they are computed pointwise. Registering `IsZeroApply` and `IsAddApply` (Mathlib registers
-`IsSMulApply`) makes the
-generic simp lemmas `zero_apply`, `add_apply` and `smul_apply`, and the lemma `sum_apply`,
-available on `WeakDual 𝕜 E`, so that pointwise computations, such as convex combinations of
-functionals, need not pass through `WeakDual.toStrongDual` or unfold the type synonym. Likewise,
-`WeakDual.instIsScalarTower` transfers a scalar tower `R`, `S` of actions on `𝕜` to
-`WeakDual 𝕜 E`; over `RCLike 𝕜` it makes the real action on the weak dual
-compatible with the `𝕜`-action.
+The zero, the addition and the scalar actions on the weak dual {name}`WeakDual` of $`E` over
+$`\Bbbk` are those of the continuous $`\Bbbk`-linear maps $`E \to \Bbbk`
+({name}`ContinuousLinearMap`), so they are computed pointwise. Registering {name}`IsZeroApply`
+and {name}`IsAddApply` (Mathlib registers {name}`IsSMulApply`) makes the generic simp lemmas
+{name}`zero_apply`, {name}`add_apply` and {name}`smul_apply`, and the lemma {name}`sum_apply`,
+available on the weak dual, so that pointwise computations, such as convex combinations of
+functionals, need not pass through {name}`WeakDual.toStrongDual` or unfold the type synonym.
+Likewise, {forward}`WeakDual.instIsScalarTower` transfers a scalar tower $`R`, $`S` of actions on
+$`\Bbbk` to the weak dual; when $`\Bbbk` is
+{name (scope := "Mathlib.Analysis.RCLike.Basic")}`RCLike`
+it makes the real action on the weak dual compatible with the $`\Bbbk`-action.
 
-It also records that, for ordered `E` and `𝕜`, the functionals that are nonnegative on
-nonnegative elements form a weak-* closed set, `WeakDual.isClosed_setOf_map_nonneg`.
+It also records that, for ordered $`E` and $`\Bbbk`, the functionals that are nonnegative on
+nonnegative elements form a weak-\* closed set,
+{forward}`WeakDual.isClosed_setOf_map_nonneg`.
 -/
 
 public section
@@ -35,15 +40,18 @@ instance instIsZeroApply : IsZeroApply (WeakDual 𝕜 E) where
 
 instance instIsAddApply : IsAddApply (WeakDual 𝕜 E) where
 
-/-- Scalar actions on `𝕜` that form a scalar tower induce a scalar tower on `WeakDual 𝕜 E`. For
-`RCLike 𝕜` this makes the real action on `WeakDual 𝕜 E` compatible with the `𝕜`-action. -/
+/-- Scalar actions on {lean}`𝕜` that form a scalar tower induce a scalar tower on
+{lean}`WeakDual 𝕜 E`. When {lean}`𝕜` is
+{name (scope := "Mathlib.Analysis.RCLike.Basic")}`RCLike`
+this makes the real action on {lean}`WeakDual 𝕜 E` compatible
+with the {lean}`𝕜`-action. -/
 instance instIsScalarTower {R S : Type*} [Monoid R] [Monoid S] [SMul R S]
     [DistribMulAction R 𝕜] [SMulCommClass 𝕜 R 𝕜] [ContinuousConstSMul R 𝕜]
     [DistribMulAction S 𝕜] [SMulCommClass 𝕜 S 𝕜] [ContinuousConstSMul S 𝕜]
     [IsScalarTower R S 𝕜] : IsScalarTower R S (WeakDual 𝕜 E) :=
   inferInstanceAs (IsScalarTower R S (StrongDual 𝕜 E))
 
-/-- The functionals that are nonnegative on nonnegative elements form a weak-* closed set. -/
+/-- The functionals that are nonnegative on nonnegative elements form a weak-\* closed set. -/
 theorem isClosed_setOf_map_nonneg [Preorder 𝕜] [ClosedIciTopology 𝕜] [LE E] :
     IsClosed {φ : WeakDual 𝕜 E | ∀ a, 0 ≤ a → 0 ≤ φ a} := by
   simp only [Set.ofPred_forall]

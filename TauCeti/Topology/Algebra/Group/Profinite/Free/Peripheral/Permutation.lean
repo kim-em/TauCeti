@@ -7,60 +7,71 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Automorphism
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peripheral automorphisms up to a permutation of the peripheral classes
 
-Let `F` be a pro-`p` group and `x : Fin r → F` a family, with peripheral tuple
-`t = (x_0, …, x_{r-1}, z)`, where `z = (x_0 ⋯ x_{r-1})⁻¹` is the cusp. A continuous automorphism
-`φ` of `F` is *peripheral for the permutation `σ` of `Fin (r + 1)` with exponent `u ∈ ℤ_pˣ`* when
-it carries every `t_i` to a conjugate of the `p`-adic power `t_{σ i} ^ u`. For `σ = 1` this is
-`TauCeti.Peripheral.IsPeripheralAut`. The automorphisms admitting such data form a subgroup
-`peripheralPermAut`: if `φ` has data `(σ, u)` and `ψ` has data `(τ, v)`, then `φ * ψ` has data
-`(σ * τ, u * v)` and `φ⁻¹` has data `(σ⁻¹, u⁻¹)`.
+Let $`F` be a pro-$`p` group and $`x \colon \operatorname{Fin}(r) \to F` a family, with peripheral
+tuple $`t = (x_0, \ldots, x_{r-1}, z)`, where $`z = (x_0 \cdots x_{r-1})^{-1}` is the cusp. A
+continuous automorphism $`\varphi` of $`F` is _peripheral for the permutation $`\sigma` of
+{forward_lean}`Fin (r + 1)` with exponent $`u \in \mathbb{Z}_p^x`_ when it carries every $`t_i` to a
+conjugate of the $`p`-adic power $`t_{\sigma i}^u`. For $`\sigma = 1` this is
+{name}`TauCeti.Peripheral.IsPeripheralAut`. The automorphisms admitting such data form a subgroup
+{forward (full := TauCeti.Peripheral.peripheralPermAut)}`peripheralPermAut`: if $`\varphi` has data
+$`(\sigma, u)` and $`\psi` has data $`(\tau, v)`, then $`\varphi \cdot \psi` has data
+$`(\sigma \cdot \tau, u \cdot v)` and $`\varphi^{-1}` has data $`(\sigma^{-1}, u^{-1})`.
 
-For the basis of a free pro-`p` group of rank `r ≥ 2` the data are determined by the
-automorphism. In the abelianization `ℤ_p ^ r` the classes of the peripheral tuple are the
-coordinate vectors `e_0, …, e_{r-1}` and `-(e_0 + ⋯ + e_{r-1})`, and when `r ≥ 2` no unit multiple
-of one of them is a unit multiple of another. So the data define a homomorphism `permData` from
-`peripheralPermAut` to `Equiv.Perm (Fin (r + 1)) × ℤ_pˣ`, whose kernel consists of the
-automorphisms that are peripheral of exponent one. In rank one the data are not determined: the
-peripheral tuple is `(x, x⁻¹)`, and the automorphism `x ↦ x ^ u` has both data `(1, u)` and
-`(swap 0 1, -u)`.
+For the basis of a free pro-$`p` group of rank $`r \ge 2` the data are determined by the
+automorphism. In the abelianization $`\mathbb{Z}_p^r` the classes of the peripheral tuple are the
+coordinate vectors $`e_0, \ldots, e_{r-1}` and $`-(e_0 + \cdots + e_{r-1})`, and when $`r \ge 2` no
+unit multiple of one of them is a unit multiple of another. So the data define a homomorphism
+{forward (full := TauCeti.Peripheral.permData)}`permData` from
+{forward (full := TauCeti.Peripheral.peripheralPermAut)}`peripheralPermAut` to
+$`\operatorname{Perm}(\operatorname{Fin}(r + 1)) \times \mathbb{Z}_p^\times`, whose kernel consists
+of the automorphisms that are peripheral of exponent one. In rank one the data are not determined:
+the peripheral tuple is $`(x, x^{-1})`, and the automorphism $`x \mapsto x^u` has both data
+$`(1, u)` and $`(\operatorname{swap}(0, 1), -u)`.
 
-Two automorphisms realise nontrivial permutations. In every rank the *rotation* `x_i ↦ t_{i+1}`
-sends the cusp to `x_0`, so it permutes the peripheral tuple cyclically, on the nose. In rank two
-the *swap* `x_0 ↦ x_1`, `x_1 ↦ x_0` sends the cusp `(x_0 x_1)⁻¹` to `(x_1 x_0)⁻¹ = x_0⁻¹ z x_0`,
-so it is peripheral for the transposition of the first two classes, with exponent one.
+Two automorphisms realise nontrivial permutations. In every rank the _rotation_
+$`x_i \mapsto t_{i+1}` sends the cusp to $`x_0`, so it permutes the peripheral tuple cyclically, on
+the nose. In rank two the _swap_ $`x_0 \mapsto x_1`, $`x_1 \mapsto x_0` sends the cusp
+$`(x_0 x_1)^{-1}` to $`(x_1 x_0)^{-1} = x_0^{-1} z x_0`, so it is peripheral for the transposition
+of the first two classes, with exponent one.
 
 ## Main definitions
 
-* `TauCeti.Peripheral.IsPeripheralPermAut`: a continuous automorphism carries each `t_i` to a
-  conjugate of `t_{σ i} ^ u`.
-* `TauCeti.Peripheral.peripheralPermAut`: the subgroup of continuous automorphisms that are
+* {forward}`TauCeti.Peripheral.IsPeripheralPermAut`: a continuous automorphism carries each $`t_i`
+  to a conjugate of $`t_{\sigma i}^u`.
+* {forward}`TauCeti.Peripheral.peripheralPermAut`: the subgroup of continuous automorphisms that are
   peripheral for some permutation and some unit exponent.
-* `TauCeti.Peripheral.permData`: for the basis of a free pro-`p` group of rank at least two, the
-  homomorphism recording the permutation and the exponent.
+* {forward}`TauCeti.Peripheral.permData`: for the basis of a free pro-$`p` group of rank at least
+  two, the homomorphism recording the permutation and the exponent.
 
 ## Main results
 
-* `TauCeti.Peripheral.isPeripheralPermAut_iff`: the predicate on the basis elements and the cusp.
-* `TauCeti.Peripheral.IsPeripheralPermAut.mul`, `TauCeti.Peripheral.IsPeripheralPermAut.inv`: the
-  data of a composite and of an inverse.
-* `TauCeti.Peripheral.IsPeripheralPermAut.unique`: in rank at least two the permutation and the
-  exponent are determined by the automorphism.
-* `TauCeti.Peripheral.permData_eq_iff`, `TauCeti.Peripheral.mem_ker_permData_iff`: `permData` is
-  characterized by the predicate, and its kernel is the exponent-one peripheral part.
-* `TauCeti.Peripheral.exists_isPeripheralPermAut_swap_rank_one`: the data are not determined in
-  rank one.
-* `TauCeti.Peripheral.exists_rotation`, `TauCeti.Peripheral.exists_rotation_two`: the rotation of
-  the peripheral tuple, and its rank-two case `x_0 ↦ x_1 ↦ z ↦ x_0`.
-* `TauCeti.Peripheral.exists_swap_two`: the rank-two swap.
+* {forward}`TauCeti.Peripheral.isPeripheralPermAut_iff`: the predicate on the basis elements and the
+  cusp.
+* {forward}`TauCeti.Peripheral.IsPeripheralPermAut.mul`,
+  {forward}`TauCeti.Peripheral.IsPeripheralPermAut.inv`: the data of a composite and of an inverse.
+* {forward}`TauCeti.Peripheral.IsPeripheralPermAut.unique`: in rank at least two the permutation and
+  the exponent are determined by the automorphism.
+* {forward}`TauCeti.Peripheral.permData_eq_iff`, {forward}`TauCeti.Peripheral.mem_ker_permData_iff`:
+  {forward (full := TauCeti.Peripheral.permData)}`permData` is characterized by the predicate, and
+  its kernel is the exponent-one peripheral part.
+* {forward}`TauCeti.Peripheral.exists_isPeripheralPermAut_swap_rank_one`: the data are not
+  determined in rank one.
+* {forward}`TauCeti.Peripheral.exists_rotation`, {forward}`TauCeti.Peripheral.exists_rotation_two`:
+  the rotation of the peripheral tuple, and its rank-two case
+  $`x_0 \mapsto x_1 \mapsto z \mapsto x_0`.
+* {forward}`TauCeti.Peripheral.exists_swap_two`: the rank-two swap.
 
 ## References
 
 * Y. Ihara, "Braids, Galois groups, and some arithmetic functions", Proc. ICM Kyoto 1990,
-  99–120, for automorphisms of free pro-`p` groups of rank two permuting the three peripheral
+  99–120, for automorphisms of free pro-$`p` groups of rank two permuting the three peripheral
   conjugacy classes.
 -/
 
@@ -77,15 +88,16 @@ variable {p r : ℕ} [Fact p.Prime] {F : Type*} [Group F] [TopologicalSpace F]
 
 section Predicate
 
-/-- A continuous automorphism `φ` of a pro-`p` group is **peripheral for the permutation `σ` with
-exponent `u`** for a family `x` when it carries every element `t_i` of the peripheral tuple
-`x_0, …, x_{r-1}, cusp x` to a conjugate of the `p`-adic power `t_{σ i} ^ u`. -/
+/-- A continuous automorphism {lean}`φ` of a pro-{lean}`p` group is *peripheral for the permutation
+{lean}`σ` with exponent {lean}`u`* for a family {lean}`x` when it carries every element $`t_i` of
+the peripheral tuple $`x_0, \ldots, x_{r-1}, \operatorname{cusp}(x)` to a conjugate of the
+{lean}`p`-adic power $`t_{\sigma i}^u`. -/
 def IsPeripheralPermAut (hF : IsProP p F) (x : Fin r → F) (σ : Equiv.Perm (Fin (r + 1)))
     (u : ℤ_[p]ˣ) (φ : ContinuousAut F) : Prop :=
   ∀ i : Fin (r + 1), IsConj (hF.padicPow (peripheralTuple x (σ i)) u) (φ (peripheralTuple x i))
 
-/-- An automorphism is peripheral for `σ` with exponent `u` exactly when it carries each `x_i`
-to a conjugate of `t_{σ i} ^ u` and the cusp to a conjugate of `t_{σ r} ^ u`. -/
+/-- An automorphism is peripheral for {lean}`σ` with exponent {lean}`u` exactly when it carries each
+$`x_i` to a conjugate of $`t_{\sigma i}^u` and the cusp to a conjugate of $`t_{\sigma r}^u`. -/
 theorem isPeripheralPermAut_iff (hF : IsProP p F) (x : Fin r → F) (σ : Equiv.Perm (Fin (r + 1)))
     (u : ℤ_[p]ˣ) (φ : ContinuousAut F) :
     IsPeripheralPermAut hF x σ u φ ↔
@@ -94,15 +106,15 @@ theorem isPeripheralPermAut_iff (hF : IsProP p F) (x : Fin r → F) (σ : Equiv.
   rw [IsPeripheralPermAut, Fin.forall_fin_succ']
   simp only [peripheralTuple_castSucc, peripheralTuple_last]
 
-/-- For the trivial permutation, the predicate is peripherality of exponent `u`. -/
+/-- For the trivial permutation, the predicate is peripherality of exponent {lean}`u`. -/
 @[simp]
 theorem isPeripheralPermAut_one_iff (hF : IsProP p F) (x : Fin r → F) (u : ℤ_[p]ˣ)
     (φ : ContinuousAut F) : IsPeripheralPermAut hF x 1 u φ ↔ IsPeripheralAut hF x u φ := by
   rw [isPeripheralAut_iff, isPeripheralPermAut_iff]
   simp only [Equiv.Perm.one_apply, peripheralTuple_castSucc, peripheralTuple_last]
 
-/-- An automorphism permuting the peripheral tuple exactly, `t_i ↦ t_{σ i}`, is peripheral for
-`σ` with exponent one. -/
+/-- An automorphism permuting the peripheral tuple exactly, $`t_i \mapsto t_{\sigma i}`, is
+peripheral for {lean}`σ` with exponent one. -/
 theorem isPeripheralPermAut_of_apply_eq (hF : IsProP p F) {x : Fin r → F}
     {σ : Equiv.Perm (Fin (r + 1))} {φ : ContinuousAut F}
     (h : ∀ i, φ (peripheralTuple x i) = peripheralTuple x (σ i)) :
@@ -150,8 +162,8 @@ end Predicate
 
 section Subgroup
 
-/-- The continuous automorphisms peripheral for `x` up to some permutation of the peripheral tuple,
-with some common unit exponent. -/
+/-- The continuous automorphisms peripheral for {lean}`x` up to some permutation of the peripheral
+tuple, with some common unit exponent. -/
 def peripheralPermAut (hF : IsProP p F) (x : Fin r → F) : Subgroup (ContinuousAut F) where
   carrier := {φ | ∃ (σ : Equiv.Perm (Fin (r + 1))) (u : ℤ_[p]ˣ), IsPeripheralPermAut hF x σ u φ}
   one_mem' := ⟨1, 1, (isPeripheralPermAut_one_iff hF x 1 1).mpr (isPeripheralAut_one hF x)⟩
@@ -162,7 +174,7 @@ def peripheralPermAut (hF : IsProP p F) (x : Fin r → F) : Subgroup (Continuous
     rintro φ ⟨σ, u, hφ⟩
     exact ⟨σ⁻¹, u⁻¹, hφ.inv⟩
 
-/-- Membership in `peripheralPermAut` means admitting a permutation and a unit exponent. -/
+/-- Membership in {name}`peripheralPermAut` means admitting a permutation and a unit exponent. -/
 @[simp]
 theorem mem_peripheralPermAut_iff (hF : IsProP p F) (x : Fin r → F) (φ : ContinuousAut F) :
     φ ∈ peripheralPermAut hF x ↔
@@ -175,8 +187,8 @@ section Unique
 
 variable {hF : IsProP p F} {e : F ≃ₜ* freeProP p (Fin r)}
 
-/-- **Unit multiples of distinct peripheral classes differ in rank at least two.** If a unit
-multiple of the exponent vector of `t_a` is a unit multiple of that of `t_b`, then `a = b` and
+/-- *Unit multiples of distinct peripheral classes differ in rank at least two.* If a unit
+multiple of the exponent vector of $`t_a` is a unit multiple of that of $`t_b`, then $`a = b` and
 the units agree. -/
 private theorem eq_and_eq_of_smul_eq_smul (hr : 2 ≤ r) {a b : Fin (r + 1)} {u u' : ℤ_[p]ˣ}
     (h : (u : ℤ_[p]) • Fin.lastCases (motive := fun _ ↦ Fin r → ℤ_[p]) (-1)
@@ -212,9 +224,9 @@ private theorem eq_and_eq_of_smul_eq_smul (hr : 2 ≤ r) {a b : Fin (r + 1)} {u 
         exact ⟨rfl, Units.ext h0⟩
       · simp [hjk] at h0
 
-/-- **The permutation and the exponent are determined in rank at least two.** For the basis of a
-free pro-`p` group of rank `r ≥ 2`, an automorphism peripheral for `(σ, u)` and for `(σ', u')`
-has `σ = σ'` and `u = u'`. -/
+/-- *The permutation and the exponent are determined in rank at least two.* For the basis of a free
+pro-{lean}`p` group of rank $`r \ge 2`, an automorphism peripheral for $`(\sigma, u)` and for
+$`(\sigma', u')` has $`\sigma = \sigma'` and $`u = u'`. -/
 theorem IsPeripheralPermAut.unique (hr : 2 ≤ r) {σ σ' : Equiv.Perm (Fin (r + 1))}
     {u u' : ℤ_[p]ˣ} {φ : ContinuousAut F} (h : IsPeripheralPermAut hF (basis e) σ u φ)
     (h' : IsPeripheralPermAut hF (basis e) σ' u' φ) : σ = σ' ∧ u = u' := by
@@ -240,8 +252,8 @@ section PermData
 
 variable (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (hr : 2 ≤ r)
 
-/-- **The permutation and the exponent of a permutation-peripheral automorphism**, for the basis
-of a free pro-`p` group of rank at least two, as a homomorphism. -/
+/-- *The permutation and the exponent of a permutation-peripheral automorphism*, for the basis
+of a free pro-{lean}`p` group of rank at least two, as a homomorphism. -/
 noncomputable def permData :
     peripheralPermAut hF (basis e) →* Equiv.Perm (Fin (r + 1)) × ℤ_[p]ˣ where
   toFun φ := (φ.property.choose, φ.property.choose_spec.choose)
@@ -254,13 +266,13 @@ noncomputable def permData :
     exact Prod.ext_iff.mpr <| h.unique hr <|
       φ.property.choose_spec.choose_spec.mul ψ.property.choose_spec.choose_spec
 
-/-- `permData` supplies a permutation and an exponent for its argument. -/
+/-- {name}`permData` supplies a permutation and an exponent for its argument. -/
 theorem isPeripheralPermAut_permData (φ : peripheralPermAut hF (basis e)) :
     IsPeripheralPermAut hF (basis e) (permData hF e hr φ).1 (permData hF e hr φ).2 φ :=
   φ.property.choose_spec.choose_spec
 
-/-- `permData` of an automorphism is `(σ, u)` exactly when the automorphism is peripheral for
-`σ` with exponent `u`. -/
+/-- {name}`permData` of an automorphism is $`(\sigma, u)` exactly when the automorphism is
+peripheral for {lean}`σ` with exponent {lean}`u`. -/
 @[simp]
 theorem permData_eq_iff (φ : peripheralPermAut hF (basis e)) (σ : Equiv.Perm (Fin (r + 1)))
     (u : ℤ_[p]ˣ) : permData hF e hr φ = (σ, u) ↔ IsPeripheralPermAut hF (basis e) σ u φ := by
@@ -269,7 +281,8 @@ theorem permData_eq_iff (φ : peripheralPermAut hF (basis e)) (σ : Equiv.Perm (
   have hφ := isPeripheralPermAut_permData hF e hr φ
   rwa [h] at hφ
 
-/-- The kernel of `permData` consists of the automorphisms that are peripheral of exponent one. -/
+/-- The kernel of {name}`permData` consists of the automorphisms that are peripheral of exponent
+one. -/
 theorem mem_ker_permData_iff (φ : peripheralPermAut hF (basis e)) :
     φ ∈ (permData hF e hr).ker ↔ IsPeripheralAut hF (basis e) 1 φ := by
   rw [MonoidHom.mem_ker, Prod.one_eq_mk, permData_eq_iff, isPeripheralPermAut_one_iff]
@@ -278,9 +291,9 @@ end PermData
 
 section Examples
 
-/-- **The data are not determined in rank one.** In rank one the peripheral tuple is `(x, x⁻¹)`,
-and an automorphism with `x ↦ x ^ u` is peripheral both for the trivial permutation with
-exponent `u` and for the transposition with exponent `-u`. -/
+/-- *The data are not determined in rank one.* In rank one the peripheral tuple is $`(x, x^{-1})`,
+and an automorphism with $`x \mapsto x^u` is peripheral both for the trivial permutation with
+exponent {lean}`u` and for the transposition with exponent $`-u`. -/
 theorem exists_isPeripheralPermAut_swap_rank_one (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin 1)) (u : ℤ_[p]ˣ) :
     ∃ φ : ContinuousAut F, IsPeripheralPermAut hF (basis e) 1 u φ ∧
@@ -302,10 +315,10 @@ theorem exists_isPeripheralPermAut_swap_rank_one (hF : IsProP p F)
         map_inv, hx, hF.inv_padicPow, hF.padicPow_neg, Units.val_neg, inv_inv]
       exact IsConj.refl _
 
-/-- **The rotation.** In every rank some continuous automorphism sends `x_i` to `t_{i+1}`, the
-next element of the peripheral tuple; it then sends the cusp to `x_0`, so it permutes the
-peripheral tuple cyclically, `t_i ↦ t_{i+1}` with indices modulo `r + 1`, and it is peripheral for
-this cyclic permutation with exponent one. -/
+/-- *The rotation.* In every rank some continuous automorphism sends $`x_i` to $`t_{i+1}`, the next
+element of the peripheral tuple; it then sends the cusp to $`x_0`, so it permutes the peripheral
+tuple cyclically, $`t_i \mapsto t_{i+1}` with indices modulo $`r + 1`, and it is peripheral for this
+cyclic permutation with exponent one. -/
 theorem exists_rotation (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) :
     ∃ φ : ContinuousAut F,
       (∀ i, φ (peripheralTuple (basis e) i) = peripheralTuple (basis e) (finRotate (r + 1) i)) ∧
@@ -329,9 +342,9 @@ theorem exists_rotation (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) :
     rw [peripheralTuple_castSucc, ← Function.comp_apply (f := φ), hx, finRotate_apply,
       Fin.coeSucc_eq_succ]
 
-/-- **The rank-two rotation.** In rank two some continuous automorphism cycles the peripheral
-tuple `x_0 ↦ x_1 ↦ z ↦ x_0`, where `z = (x_0 x_1)⁻¹` is the cusp, so it is peripheral for the
-three-cycle `finRotate 3` with exponent one. -/
+/-- *The rank-two rotation.* In rank two some continuous automorphism cycles the peripheral tuple
+$`x_0 \mapsto x_1 \mapsto z \mapsto x_0`, where $`z = (x_0 x_1)^{-1}` is the cusp, so it is
+peripheral for the three-cycle {lean}`finRotate 3` with exponent one. -/
 theorem exists_rotation_two (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin 2)) :
     ∃ φ : ContinuousAut F, φ (basis e 0) = basis e 1 ∧ φ (basis e 1) = cusp (basis e) ∧
       φ (cusp (basis e)) = basis e 0 ∧ IsPeripheralPermAut hF (basis e) (finRotate 3) 1 φ := by
@@ -344,8 +357,8 @@ theorem exists_rotation_two (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin 2))
   · simpa only [ht1, ht2, finRotate_apply, Fin.reduceAdd] using h 1
   · simpa only [ht0, ht2, finRotate_apply, Fin.reduceAdd] using h 2
 
-/-- **The rank-two swap.** In rank two some continuous automorphism exchanges the two basis
-elements. It sends the cusp `z = (x_0 x_1)⁻¹` to `(x_1 x_0)⁻¹ = x_0⁻¹ * z * x_0`, so it is
+/-- *The rank-two swap.* In rank two some continuous automorphism exchanges the two basis elements.
+It sends the cusp $`z = (x_0 x_1)^{-1}` to $`(x_1 x_0)^{-1} = x_0^{-1} \cdot z \cdot x_0`, so it is
 peripheral for the transposition of the first two peripheral classes, with exponent one. -/
 theorem exists_swap_two (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin 2)) :
     ∃ φ : ContinuousAut F, φ (basis e 0) = basis e 1 ∧ φ (basis e 1) = basis e 0 ∧

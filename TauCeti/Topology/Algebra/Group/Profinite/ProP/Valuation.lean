@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Topology.Algebra.Group.PValuation
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The canonical valuation of a uniform pro-`p` group
+# The canonical valuation of a uniform pro-$`p` group
 
-Give the layer `λ_n \ λ_{n+1}` of the lower `p`-series weight `n + 1` at odd primes
-and `n + 2` at `2`. The finite superlevel subgroups recover the lower `p`-series,
-so this construction needs no choice of ordered generators. The valuation is
-saturated, using `TauCeti.IsUniform.powHomeomorph` from
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.Uniform`.
+Give the layer $`\lambda_n \setminus \lambda_{n+1}` of the lower $`p`-series weight $`n + 1` at odd
+primes and $`n + 2` at $`2`. The finite superlevel subgroups recover the lower $`p`-series, so this
+construction needs no choice of ordered generators. The valuation is saturated, using
+{name}`TauCeti.IsUniform.powHomeomorph` from
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.Uniform`.
 
 ## References
 
-* P. Schneider, *p-Adic Lie Groups*, §26.
+* P. Schneider, _p-Adic Lie Groups_, §26.
 * P. Schneider and J. Teitelbaum, *Algebras of p-adic distributions and admissible
   representations*, §4, the remark following condition (HYP).
 -/
@@ -33,8 +36,8 @@ namespace TauCeti
 
 variable {p : ℕ} {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The smallest allowed integer weight of a `p`-valuation, namely `1` at odd
-primes and `2` at `p = 2`. -/
+/-- The smallest allowed integer weight of a {lean}`p`-valuation, namely $`1` at odd
+primes and $`2` at $`p = 2`. -/
 def uniformValuationOffset (p : ℕ) : ℕ :=
   if p = 2 then 2 else 1
 
@@ -46,7 +49,7 @@ theorem uniformValuationOffset_two : uniformValuationOffset 2 = 2 :=
 theorem uniformValuationOffset_of_ne_two (hp : p ≠ 2) : uniformValuationOffset p = 1 := by
   simp [uniformValuationOffset, hp]
 
-/-- The canonical integer offset is above the strict lower bound for a `p`-valuation. -/
+/-- The canonical integer offset is above the strict lower bound for a {lean}`p`-valuation. -/
 theorem inv_lt_uniformValuationOffset (hp : 2 ≤ p) :
     (↑(p - 1 : ℕ) : ℝ≥0∞)⁻¹ < uniformValuationOffset p := by
   unfold uniformValuationOffset
@@ -83,7 +86,7 @@ theorem div_lt_uniformValuationOffset_add (hp : 2 ≤ p) :
       uniformValuationOffset_of_ne_two h, ← Nat.cast_add, ← Nat.cast_mul, Nat.cast_lt]
     omega
 
-/-- The weight attached to the lower `p`-series before checking the valuation axioms. -/
+/-- The weight attached to the lower {lean}`p`-series before checking the valuation axioms. -/
 private noncomputable def uniformWeight (p : ℕ) (x : G) : ℝ≥0∞ := by
   classical
   exact ⨆ n : ℕ, if x ∈ pLowerCentralSeries p G n then ↑(n + uniformValuationOffset p) else 0
@@ -223,8 +226,8 @@ private theorem hasBasis_uniformWeight (hG : IsUniform p G) :
     refine ⟨n, trivial, fun x hx ↦ hn.le.trans ?_⟩
     exact (Nat.cast_le.mpr (Nat.le_add_right n _)).trans (cast_add_offset_le_uniformWeight hx)
 
-/-- The canonical `p`-valuation on a uniform group. An element in the `n`-th layer
-of the lower `p`-series has weight `n + uniformValuationOffset p`. -/
+/-- The canonical {lean}`p`-valuation on a uniform group. An element in the $`n`-th layer
+of the lower {lean}`p`-series has weight {forward_lean}`n + uniformValuationOffset p`. -/
 noncomputable def IsUniform.pValuation (hG : IsUniform p G) : PValuation p G where
   toFun := uniformWeight p
   eq_top_iff' := uniformWeight_eq_top_iff hG
@@ -238,7 +241,7 @@ noncomputable def IsUniform.pValuation (hG : IsUniform p G) : PValuation p G whe
     exact completeSpace_of_isComplete_univ isCompact_univ.isComplete
 
 /-- The superlevel subgroups at the canonical thresholds are the terms of the lower
-`p`-series. -/
+{lean}`p`-series. -/
 @[simp]
 theorem IsUniform.filtration_pValuation (hG : IsUniform p G) (n : ℕ) :
     hG.pValuation.filtration (↑n + ↑(uniformValuationOffset p)) = pLowerCentralSeries p G n := by
@@ -246,7 +249,7 @@ theorem IsUniform.filtration_pValuation (hG : IsUniform p G) (n : ℕ) :
   rw [PValuation.mem_filtration, ← Nat.cast_add]
   exact cast_add_offset_le_uniformWeight_iff hG n x
 
-/-- The exact weight of an element in a layer of the lower `p`-series. -/
+/-- The exact weight of an element in a layer of the lower {lean}`p`-series. -/
 theorem IsUniform.pValuation_apply_eq (hG : IsUniform p G) {n : ℕ} {x : G}
     (hx : x ∈ pLowerCentralSeries p G n) (hx' : x ∉ pLowerCentralSeries p G (n + 1)) :
     hG.pValuation x = ↑(n + uniformValuationOffset p) :=

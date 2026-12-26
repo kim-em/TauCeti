@@ -7,19 +7,23 @@ module
 
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of conjugation by invertible matrices
 
-Over a topological commutative semiring `R`, the inner automorphism `X ↦ g X g⁻¹` of the matrix
-algebra (`Matrix.GeneralLinearGroup.innerAut`) depends continuously on `g ∈ GL n R`, as a map to
-the space of maps of the matrix algebra with the topology of pointwise convergence: each value
-`g X g⁻¹` is a product of continuous functions of `g` and `g⁻¹`, and the topology of `GL n R` is
-that of the pair `(g, g⁻¹)`.
+Over a topological commutative semiring $`R`, the inner automorphism $`X \mapsto g X g^{-1}` of the
+matrix algebra ({name}`Matrix.GeneralLinearGroup.innerAut`) depends continuously on
+$`g \in \operatorname{GL} n R`, as a map to the space of maps of the matrix algebra with the
+topology of pointwise convergence: each value $`g X g^{-1}` is a product of continuous functions of
+$`g` and $`g^{-1}`, and the topology of $`\operatorname{GL}(n, R)` is that of the pair
+$`(g, g^{-1})`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.continuous_innerAut`: conjugation by invertible matrices is
+* {forward}`Matrix.GeneralLinearGroup.continuous_innerAut`: conjugation by invertible matrices is
   continuous.
 -/
 

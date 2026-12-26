@@ -9,41 +9,46 @@ public import Mathlib.Topology.Algebra.Monoid
 public import TauCeti.LinearAlgebra.Dual.FiniteProjective
 
 import Mathlib.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity through linear forms
 
-Let `W` be a finite projective module over a semiring `K` with a topology, `W` carrying no
-topology. A map `v : X → W` from a topological space can still be called continuous through its
-linear forms: every composite `x ↦ f (v x)` with `f : Module.Dual K W` is continuous. Then every
-`K`-linear map `μ : W → L` into a `K`-module with a topology in which addition is continuous and
-every map `a ↦ a • b` (`b : L`) is continuous on `K` gives a continuous composite
-`x ↦ μ (v x)`. Indeed, by the dual basis lemma (`TauCeti.exists_sum_dual_smul_eq`), `μ (v x)` is
-a finite sum `∑ j, φⱼ (v x) • μ (bⱼ)` with linear forms `φⱼ` and constants `μ (bⱼ) ∈ L`.
+Let $`W` be a finite projective module over a semiring $`K` with a topology, $`W` carrying no
+topology. A map $`v : X \to W` from a topological space can still be called continuous through its
+linear forms: every composite $`x \mapsto f(v(x))` with $`f` in {name}`Module.Dual` of $`W` over
+$`K` is continuous. Then every $`K`-linear map $`\mu : W \to L` into a $`K`-module with a topology
+in which addition is continuous and every map $`a \mapsto a \cdot b` ($`b : L`) is continuous on
+$`K` gives a continuous composite $`x \mapsto \mu(v(x))`. Indeed, by the dual basis lemma
+({name}`TauCeti.exists_sum_dual_smul_eq`), $`\mu(v(x))` is a finite sum
+$`\sum_j \varphi_j(v(x)) \cdot \mu(b_j)` with linear forms $`\varphi_j` and constants
+$`\mu (b_j) \in L`.
 
-For a representation `π` of a monoid with a topology on `W`, applied to the orbit `g ↦ π g w`, this
-says that continuity of the matrix coefficients `g ↦ f (π g w)` gives continuity of the
-`L`-valued coefficients `g ↦ μ (π g w)`.
+For a representation $`\pi` of a monoid with a topology on $`W`, applied to the orbit
+$`g \mapsto \pi g w`, this says that continuity of the matrix coefficients $`g \mapsto f(\pi(g, w))`
+gives continuity of the $`L`-valued coefficients $`g \mapsto \mu(\pi(g, w))`.
 
-Over a field whose points are closed, the preimage of every subspace under a map `v : X → W`
-that is continuous through its linear forms is closed, for `W` of any dimension: it is cut out by
-the equations `f (v x) = 0` for the linear forms `f` annihilating the subspace.
+Over a field whose points are closed, the preimage of every subspace under a map $`v : X \to W`
+that is continuous through its linear forms is closed, for $`W` of any dimension: it is cut out by
+the equations $`f(v(x)) = 0` for the linear forms $`f` annihilating the subspace.
 
 ## Main results
 
-* `LinearMap.continuous_comp_of_forall_dual`: a map into a finite projective module that is
+* {forward}`LinearMap.continuous_comp_of_forall_dual`: a map into a finite projective module that is
   continuous through every linear form stays continuous after any linear map into a module with
   continuous addition and continuous scalar multiplication in the scalar.
-* `Submodule.isClosed_preimage_of_forall_dual`: the preimage of a subspace under a map that is
-  continuous through every linear form is closed.
+* {forward}`Submodule.isClosed_preimage_of_forall_dual`: the preimage of a subspace under a map that
+  is continuous through every linear form is closed.
 -/
 
 public section
 
-/-- On a finite projective `K`-module `W`, if every composite `x ↦ f (v x)` of `v : X → W` with a
-linear form `f : Module.Dual K W` is continuous, then so is `x ↦ μ (v x)` for every `K`-linear map
-`μ : W → L` into a `K`-module with continuous addition in which every map `a ↦ a • b` is
-continuous. -/
+/-- On a finite projective {lean}`K`-module {lean}`W`, if every composite $`x \mapsto f(v(x))` of
+$`v : X \to W` with a linear form $`f` in {name}`Module.Dual` of $`W` over $`K` is continuous, then
+so is $`x \mapsto \mu(v(x))` for every {lean}`K`-linear map $`\mu : W \to L` into a {lean}`K`-module
+with continuous addition in which every map $`a \mapsto a \cdot b` is continuous. -/
 theorem LinearMap.continuous_comp_of_forall_dual {K W L X : Type*} [Semiring K]
     [TopologicalSpace K] [AddCommMonoid W] [Module K W] [Module.Projective K W]
     [Module.Finite K W] [AddCommMonoid L] [Module K L] [TopologicalSpace L] [ContinuousAdd L]
@@ -57,10 +62,11 @@ theorem LinearMap.continuous_comp_of_forall_dual {K W L X : Type*} [Semiring K]
   simp only [h]
   exact continuous_finsetSum _ fun j _ => (hsmul (μ (b j))).comp (hv (φ j))
 
-/-- Over a field `K` with a topology in which points are closed, if every composite
-`x ↦ f (v x)` of `v : X → W` with a linear form `f : Module.Dual K W` is continuous, then the
-preimage under `v` of every subspace `U` of `W` is closed: it is cut out by the equations
-`f (v x) = 0` for the linear forms `f` annihilating `U`. -/
+/-- Over a field {lean}`K` with a topology in which points are closed, if every composite
+$`x \mapsto f(v(x))` of $`v : X \to W` with a linear form $`f` in {name}`Module.Dual` of $`W` over
+$`K` is continuous, then the preimage under {lean}`v` of every subspace {lean}`U` of {lean}`W` is
+closed: it is cut out by the equations $`f(v(x)) = 0` for the linear forms $`f` annihilating
+{lean}`U`. -/
 theorem Submodule.isClosed_preimage_of_forall_dual {K W X : Type*} [Field K] [TopologicalSpace K]
     [T1Space K] [AddCommGroup W] [Module K W] [TopologicalSpace X] (U : Submodule K W)
     {v : X → W} (hv : ∀ f : Module.Dual K W, Continuous fun x => f (v x)) :

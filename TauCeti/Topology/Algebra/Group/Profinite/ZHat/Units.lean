@@ -7,41 +7,47 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Decomposition
 import TauCeti.NumberTheory.Padics.PadicInt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of the profinite integers
 
-An element of the profinite integers `Additive zHat` is a unit exactly when all of its finite
-reductions are units, equivalently when all of its `ℓ`-adic components are units. The product
-decomposition of the profinite integers therefore restricts to a topological group isomorphism
-between their unit group and the product of the groups `ℤ_[ℓ]ˣ`.
+An element of the profinite integers {forward_lean (ns := TauCeti.zHat)}`Additive zHat` is a unit
+exactly when all of its finite reductions are units, equivalently when all of its
+$`\mathcal{l}`-adic components are units. The product decomposition of the profinite integers
+therefore restricts to a topological group isomorphism between their unit group and the product of
+the groups $`\mathbb{Z}_\ell^\times`.
 
-A compatible family of characters `G →* (ZMod n)ˣ` consequently assembles uniquely into a
-character `G →* (Additive zHat)ˣ`. The assembled character is continuous whenever all of its
-finite-level characters are continuous.
+A compatible family of characters monoid homomorphisms from $`G` to
+$`(\mathbb{Z}/n\mathbb{Z})^\times` consequently assembles uniquely into a character
+from $`G` to {forward_lean (ns := TauCeti.zHat)}`(Additive zHat)ˣ`. The assembled character is
+continuous whenever all of its finite-level characters are continuous.
 
 ## Main definitions
 
-* `TauCeti.zHat.unitsEquivPiPadicInt`: the topological group isomorphism
-  `(Additive zHat)ˣ ≃ₜ* ∀ ℓ : Nat.Primes, ℤ_[ℓ]ˣ`.
-* `TauCeti.zHat.unitsLift`: the character into the profinite units assembled from compatible
-  characters at every finite level.
+* {forward}`TauCeti.zHat.unitsEquivPiPadicInt`: the topological group isomorphism
+  {forward_lean (ns := TauCeti.zHat)}`(Additive zHat)ˣ ≃ₜ* ∀ ℓ : Nat.Primes, ℤ_[ℓ]ˣ`.
+* {forward}`TauCeti.zHat.unitsLift`: the character into the profinite units assembled from
+  compatible characters at every finite level.
 
 ## Main results
 
-* `TauCeti.zHat.isUnit_iff_toZMod`, `TauCeti.zHat.isUnit_iff_component`: the finite-level and
-  `ℓ`-adic unit criteria.
-* `TauCeti.zHat.map_toZMod_unitsLift`, `TauCeti.zHat.unitsLift_unique`: the characterizing
-  property of the assembled character.
-* `TauCeti.zHat.continuous_unitsLift`: continuity is detected at the finite levels.
-* `TauCeti.zHat.unitsMap_toZMod_surjective`: reduction of profinite units modulo every positive
-  integer `n` is surjective onto `(ZMod n)ˣ`.
-* `TauCeti.zHat.surjective_of_forall_surjective_unitsMap_toZMod`: a continuous map from a compact
-  space into `(Additive zHat)ˣ` is surjective when it is surjective at every finite level.
+* {forward}`TauCeti.zHat.isUnit_iff_toZMod`, {forward}`TauCeti.zHat.isUnit_iff_component`: the
+  finite-level and $`\mathcal{l}`-adic unit criteria.
+* {forward}`TauCeti.zHat.map_toZMod_unitsLift`, {forward}`TauCeti.zHat.unitsLift_unique`: the
+  characterizing property of the assembled character.
+* {forward}`TauCeti.zHat.continuous_unitsLift`: continuity is detected at the finite levels.
+* {forward}`TauCeti.zHat.unitsMap_toZMod_surjective`: reduction of profinite units modulo every
+  positive integer $`n` is surjective onto {forward_lean}`(ZMod n)ˣ`.
+* {forward}`TauCeti.zHat.surjective_of_forall_surjective_unitsMap_toZMod`: a continuous map from a
+  compact space into {forward_lean (ns := TauCeti.zHat)}`(Additive zHat)ˣ` is surjective when it is
+  surjective at every finite level.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.3 and 4.1.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.3 and 4.1.
 -/
 
 public section
@@ -52,7 +58,8 @@ namespace zHat
 
 universe u v
 
-/-- A profinite integer is a unit exactly when each of its `ℓ`-adic components is a unit. -/
+/-- A profinite integer is a unit exactly when each of its $`\mathcal{l}`-adic components is a unit.
+-/
 theorem isUnit_iff_component (a : Additive zHat.{u}) :
     IsUnit a ↔ ∀ (ℓ : ℕ) (_ : Fact ℓ.Prime), IsUnit (component ℓ a) := by
   constructor
@@ -79,8 +86,9 @@ theorem isUnit_iff_toZMod (a : Additive zHat.{u}) :
   rw [hz] at hlevel
   exact not_isUnit_zero hlevel
 
-/-- **The unit-group decomposition of the profinite integers.** The product decomposition
-`Additive zHat ≃+* ∀ ℓ, ℤ_[ℓ]` restricts to an isomorphism of topological groups on units. -/
+/-- *The unit-group decomposition of the profinite integers.* The product decomposition
+{lean}`Additive zHat ≃+* ∀ ℓ : Nat.Primes, ℤ_[ℓ]` restricts to an isomorphism of topological groups
+on units. -/
 noncomputable def unitsEquivPiPadicInt :
     (Additive zHat.{u})ˣ ≃ₜ* ∀ ℓ : Nat.Primes, ℤ_[ℓ]ˣ :=
   let e : Additive zHat.{u} ≃ₜ* (∀ ℓ : Nat.Primes, ℤ_[ℓ]) :=
@@ -89,7 +97,8 @@ noncomputable def unitsEquivPiPadicInt :
       continuous_invFun := continuous_ringEquivPiPadicInt_symm }
   (Units.mapContinuousMulEquiv e).trans ContinuousMulEquiv.piUnits
 
-/-- The `ℓ`-adic coordinate of the unit-group decomposition is induced by `zHat.component ℓ`. -/
+/-- The {lean}`ℓ`-adic coordinate of the unit-group decomposition is induced by
+{lean}`zHat.component ℓ`. -/
 @[simp]
 theorem unitsEquivPiPadicInt_apply (a : (Additive zHat.{u})ˣ) (ℓ : Nat.Primes) :
     unitsEquivPiPadicInt a ℓ = Units.map (component ℓ) a := by
@@ -99,7 +108,7 @@ theorem unitsEquivPiPadicInt_apply (a : (Additive zHat.{u})ˣ) (ℓ : Nat.Primes
   rw [Units.mapContinuousMulEquiv_apply, Units.coe_map, Units.coe_map]
   exact ringEquivPiPadicInt_apply (a : Additive zHat.{u}) ℓ
 
-/-- The `ℓ`-adic component of the inverse unit-group decomposition is the prescribed unit. -/
+/-- The {lean}`ℓ`-adic component of the inverse unit-group decomposition is the prescribed unit. -/
 @[simp]
 theorem component_unitsEquivPiPadicInt_symm (a : ∀ ℓ : Nat.Primes, ℤ_[ℓ]ˣ)
     (ℓ : Nat.Primes) :
@@ -145,21 +154,22 @@ private theorem isUnit_unitsLiftMonoid (g : G) : IsUnit (unitsLiftMonoid χ hχ 
   (isUnit_iff_toZMod _).2 fun n ↦ by
     simpa only [unitsLiftMonoid_apply, toZMod_unitsLiftValue] using Units.isUnit (χ n g)
 
-/-- **Assembly of compatible finite-level characters.** A family of characters
-`χ n : G →* (ZMod n)ˣ` compatible with reduction along divisibility assembles into a character
-`G →* (Additive zHat)ˣ`, characterized by `zHat.map_toZMod_unitsLift`. -/
+/-- *Assembly of compatible finite-level characters.* A family of characters $`\chi(n)` from $`G` to
+$`(\mathbb{Z}/n\mathbb{Z})^\times` compatible with reduction along divisibility assembles into a
+character {lean}`G →* (Additive zHat)ˣ`, characterized by {forward}`zHat.map_toZMod_unitsLift`. -/
 noncomputable def unitsLift : G →* (Additive zHat.{u})ˣ :=
   IsUnit.liftRight (unitsLiftMonoid χ hχ) (isUnit_unitsLiftMonoid χ hχ)
 
 /-- The underlying profinite integer of the assembled character has the prescribed reduction
-modulo `n`. -/
+modulo {lean}`n`. -/
 @[simp]
 theorem toZMod_coe_unitsLift (n : ℕ+) (g : G) :
     toZMod n (unitsLift.{u, v} χ hχ g : Additive zHat.{u}) = (χ n g : ZMod n) := by
   rw [unitsLift, IsUnit.coe_liftRight]
   exact toZMod_unitsLiftValue χ hχ g n
 
-/-- The reduction modulo `n` of the assembled character is its prescribed level-`n` character. -/
+/-- The reduction modulo {lean}`n` of the assembled character is its prescribed level-{lean}`n`
+character. -/
 @[simp]
 theorem map_toZMod_unitsLift (n : ℕ+) (g : G) :
     Units.map (toZMod.{u} n) (unitsLift.{u, v} χ hχ g) = χ n g := by
@@ -199,9 +209,10 @@ theorem continuous_unitsLift [TopologicalSpace G]
 
 end UnitsLift
 
-/-- **Reduction of profinite units modulo `n` is surjective.** Every unit of `ℤ/nℤ` lifts to a
-unit of `ℤ̂`: lifting the residue representative `a ∈ ℕ` coprime to `n` to `a` in each `ℓ`-adic
-factor with `ℓ ∣ n` and to `1` in all other factors produces a profinite unit reducing to it. -/
+/-- *Reduction of profinite units modulo {lean}`n` is surjective.* Every unit of
+$`\mathbb{Z}/n\mathbb{Z}` lifts to a unit of $`\hat{\mathbb{Z}}`: lifting the residue representative
+$`a \in \mathbb{N}` coprime to {lean}`n` to $`a` in each $`\mathcal{l}`-adic factor with
+$`\mathcal{l} \mid n` and to $`1` in all other factors produces a profinite unit reducing to it. -/
 theorem unitsMap_toZMod_surjective (n : ℕ+) :
     Function.Surjective (Units.map (toZMod.{u} n).toMonoidHom) := fun v ↦ by
   classical
@@ -222,9 +233,9 @@ theorem unitsMap_toZMod_surjective (n : ℕ+) :
   simp only [f, hpn, ↓reduceDIte, IsUnit.unit_spec, map_natCast, a]
   rw [← ZMod.cast_natCast hpk, ZMod.natCast_zmod_val]
 
-/-- **Surjectivity onto the profinite units is detected at the finite levels.** A continuous map
-from a compact space into `(Additive zHat)ˣ` is surjective once each of its reductions onto
-`(ZMod n)ˣ` is surjective. -/
+/-- *Surjectivity onto the profinite units is detected at the finite levels.* A continuous map
+from a compact space into {lean}`(Additive zHat)ˣ` is surjective once each of its reductions onto
+{forward_lean}`(ZMod n)ˣ` is surjective. -/
 theorem surjective_of_forall_surjective_unitsMap_toZMod {X : Type*} [TopologicalSpace X]
     [CompactSpace X] {f : X → (Additive zHat.{u})ˣ} (hf : Continuous f)
     (h : ∀ n : ℕ+, Function.Surjective fun x ↦ (Units.map (toZMod.{u} n) (f x) : (ZMod n)ˣ)) :

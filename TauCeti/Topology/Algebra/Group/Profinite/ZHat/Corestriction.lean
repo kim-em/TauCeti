@@ -7,17 +7,18 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Corestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Computing corestriction on the profinite integers
 
-Reduction modulo a positive integer `n` defines an open subgroup of `ℤ̂` of index `n`.
-Its cosets have the transversal `1, gen, …, gen ^ (n - 1)`. For a continuous one-cocycle
-`c` the transversal corestriction of its restriction is
+Reduction modulo a positive integer $`n` defines an open subgroup of $`\hat{\mathbb{Z}}` of index
+$`n`. Its cosets have the transversal $`1, \operatorname{gen}, \dots, \operatorname{gen}^{n - 1}`.
+For a continuous one-cocycle $`c` the transversal corestriction of its restriction is
 
-```text
-cor (res c) γ = n • c γ + γ • (∑ i < n, c (gen ^ i)) - ∑ i < n, c (gen ^ i).
-```
+$$`\operatorname{cor}(\operatorname{res}(c))(\gamma) = n \cdot c(\gamma) + \gamma \cdot \Big(\sum_{i < n} c(\operatorname{gen}^i)\Big) - \sum_{i < n} c(\operatorname{gen}^i).`
 
 For trivial coefficients the correction vanishes already on cochains. For general actions
 it is a coboundary, so the normalization holds on cohomology. The final sign-action example
@@ -25,9 +26,9 @@ exhibits a nonzero correction, testing the action factor in the transversal form
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, second edition,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, second edition,
   (1.5.7).
-* J.-P. Serre, *Local Fields*, Chapter VII, §7, Proposition 6.
+* J.-P. Serre, _Local Fields_, Chapter VII, §7, Proposition 6.
 -/
 
 public noncomputable section
@@ -56,7 +57,7 @@ theorem cochainsCor1_modTransversal_res {c : zHat.{u} → M}
   simpa only [Pi.add_apply, Pi.smul_apply, d0_apply, sub_eq_add_neg, add_assoc] using h
 
 /-- With trivial coefficients, cyclic-transversal corestriction after restriction is
-multiplication by `n` already on cocycles, without a correction. -/
+multiplication by {lean}`n` already on cocycles, without a correction. -/
 theorem cochainsCor1_modTransversal_res_of_trivial {c : zHat.{u} → M}
     (hc : groupCohomology.IsCocycle₁ c) (htriv : ∀ (g : zHat.{u}) (m : M), g • m = m)
     (γ : zHat.{u}) :
@@ -67,7 +68,7 @@ theorem cochainsCor1_modTransversal_res_of_trivial {c : zHat.{u} → M}
 
 /-- At the generator, cyclic-transversal corestriction of a restricted cocycle is the
 geometric action sum on its value at the generator. For a nontrivial action this sum need
-not equal `n • c gen`. -/
+not equal {lean}`(n : ℕ) • c gen`. -/
 theorem cochainsCor1_modTransversal_res_gen {c : zHat.{u} → M}
     (hc : groupCohomology.IsCocycle₁ c) :
     cochainsCor1 zHat M (modSubgroup n).toSubgroup (modTransversal n)
@@ -83,9 +84,9 @@ theorem cochainsCor1_modTransversal_res_gen {c : zHat.{u} → M}
   rw [Finset.sum_congr rfl (fun i _ ↦ hcomm i), Finset.sum_sub_distrib]
   simp
 
-/-- For trivial `ℤ/m` coefficients, the residue character with value `a` at the generator
-is carried by corestriction after restriction to the character with value `n • a`. This
-computes the transfer on actual continuous characters, including modulus one. -/
+/-- For trivial $`\mathbb{Z}/m` coefficients, the residue character with value {lean}`a` at the
+generator is carried by corestriction after restriction to the character with value $`n \cdot a`.
+This computes the transfer on actual continuous characters, including modulus one. -/
 theorem cochainsCor1_modTransversal_character (m : ℕ+) [DistribMulAction zHat.{u} (ZMod m)]
     (htriv : ∀ (g : zHat.{u}) (a : ZMod m), g • a = a) (a : ZMod m) (γ : zHat.{u}) :
     cochainsCor1 zHat (ZMod m) (modSubgroup n).toSubgroup (modTransversal n)
@@ -111,8 +112,9 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 /-! ## A nontrivial action: the sign module modulo four -/
 
-/-- The sign action of `ℤ̂` on `ℤ/4`: the generator acts by negation. Install this named
-instance locally when using `signCocycle`, to keep the action explicit. -/
+/-- The sign action of $`\hat{\mathbb{Z}}` on $`\mathbb{Z}/4`: the generator acts by negation.
+Install this named instance locally when using {forward}`signCocycle`, to keep the action explicit.
+-/
 @[instance_reducible] def signDistribMulAction : DistribMulAction zHat.{u} (ZMod 4) :=
   DistribMulAction.compHom (ZMod 4)
     (lift (-1 : (ZMod 4)ˣ) : zHat.{u} →ₜ* (ZMod 4)ˣ).toMonoidHom
@@ -135,7 +137,7 @@ theorem sign_smul_gen (m : ZMod 4) : (gen : zHat.{u}) • m = -m := by
   rw [sign_smul, lift_gen]
   simp
 
-/-- The sign cocycle modulo four: `0` on even profinite integers and `1` on odd ones. -/
+/-- The sign cocycle modulo four: $`0` on even profinite integers and $`1` on odd ones. -/
 def signCocycle : Z1 zHat.{u} (ZMod 4) :=
   ⟨fun g ↦ if (lift (-1 : (ZMod 4)ˣ) : zHat.{u} →ₜ* _) g = 1 then 0 else 1,
     mem_Z1_iff.2 ⟨(continuous_of_discreteTopology (f := fun a : (ZMod 4)ˣ ↦
@@ -151,7 +153,7 @@ def signCocycle : Z1 zHat.{u} (ZMod 4) :=
           ((lift (-1 : (ZMod 4)ˣ) : zHat.{u} →ₜ* _) h)⟩⟩
 
 /-- Evaluation of the sign cocycle by its finite sign character. This is an explicit rewrite:
-the simp normal form keeps `signCocycle` so that its generator evaluations can apply. -/
+the simp normal form keeps {name}`signCocycle` so that its generator evaluations can apply. -/
 theorem signCocycle_apply (g : zHat.{u}) :
     (signCocycle : zHat.{u} → ZMod 4) g =
       if (lift (-1 : (ZMod 4)ˣ) : zHat.{u} →ₜ* _) g = 1 then 0 else 1 := (rfl)
@@ -168,7 +170,7 @@ theorem signCocycle_gen_sq : (signCocycle : zHat.{u} → ZMod 4) (gen ^ 2) = 0 :
   rw [signCocycle_apply, map_pow, lift_gen]
   decide
 
-/-- Doubling the sign cocycle is the coboundary of `-1`. This is an equality of cochains. -/
+/-- Doubling the sign cocycle is the coboundary of $`-1`. This is an equality of cochains. -/
 theorem two_smul_signCocycle :
     (2 : ℕ) • (signCocycle : zHat.{u} → ZMod 4) = d0 zHat (ZMod 4) (-1) := by
   funext g
@@ -202,7 +204,7 @@ theorem two_smul_signCocycle_class_eq_zero :
   simpa only [two_nsmul, ← QuotientAddGroup.mk_add] using hclass
 
 /-- On the sign cocycle, index-two corestriction after restriction is zero at the generator,
-whereas twice the cocycle is `2`. Thus the normalization fails on cochains. -/
+whereas twice the cocycle is $`2`. Thus the normalization fails on cochains. -/
 theorem cochainsCor1_signCocycle_gen :
     cochainsCor1 zHat (ZMod 4) (modSubgroup (2 : ℕ+)).toSubgroup
       (modTransversal 2) (mk_modTransversal 2)

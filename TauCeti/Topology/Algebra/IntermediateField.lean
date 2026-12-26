@@ -7,24 +7,30 @@ module
 
 public import Mathlib.FieldTheory.IntermediateField.Basic
 public import Mathlib.Topology.Algebra.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological closure of an intermediate field
 
-For a field extension `L / K` where `L` is a topological field, the closure of an intermediate
-field `F` is again an intermediate field, `IntermediateField.topologicalClosure F`. This is the
-intermediate-field version of Mathlib's `Subfield.topologicalClosure`. Closures of finitely
-generated intermediate fields such as `K(t)` inside a complete valued field are the completed
+For a field extension $`L / K` where $`L` is a topological field, the closure of an intermediate
+field $`F` is again an intermediate field,
+{forward}`IntermediateField.topologicalClosure` of $`F`. This is the intermediate-field version
+of Mathlib's {name}`Subfield.topologicalClosure`. Closures of finitely
+generated intermediate fields such as $`K(t)` inside a complete valued field are the completed
 fields on which perturbation results for valued field extensions act.
 
 ## Main declarations
 
-* `IntermediateField.topologicalClosure F`: the closure of `F`, as an intermediate field.
-* `IntermediateField.topologicalClosure_minimal`: it is the least closed intermediate field
-  containing `F`.
-* `IntermediateField.denseRange_inclusion_topologicalClosure`: `F` is dense in its closure.
-* `AlgHom.ext_topologicalClosure`: continuous `K`-algebra maps out of the closure are determined
-  by their restrictions to `F`.
+* {forward}`IntermediateField.topologicalClosure` of $`F`: the closure of $`F`, as an
+  intermediate field.
+* {forward}`IntermediateField.topologicalClosure_minimal`: it is the least closed intermediate field
+  containing $`F`.
+* {forward}`IntermediateField.denseRange_inclusion_topologicalClosure`: $`F` is dense in its
+  closure.
+* {forward}`AlgHom.ext_topologicalClosure`: continuous $`K`-algebra maps out of the closure are
+  determined by their restrictions to $`F`.
 -/
 
 public section
@@ -34,7 +40,8 @@ namespace IntermediateField
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [TopologicalSpace L]
   [IsTopologicalDivisionRing L] (F : IntermediateField K L) {E : IntermediateField K L}
 
-/-- The topological closure of an intermediate field `F` of `L / K`, as an intermediate field. -/
+/-- The topological closure of an intermediate field {lean}`F` of $`L / K`, as an intermediate
+field. -/
 def topologicalClosure : IntermediateField K L :=
   { F.toSubfield.topologicalClosure with
     algebraMap_mem' := fun r ↦ subset_closure (F.algebraMap_mem r) }
@@ -58,7 +65,8 @@ theorem le_topologicalClosure : F ≤ F.topologicalClosure :=
 theorem isClosed_topologicalClosure : IsClosed (F.topologicalClosure : Set L) :=
   isClosed_closure
 
-/-- The topological closure of `F` is the least closed intermediate field containing `F`. -/
+/-- The topological closure of {lean}`F` is the least closed intermediate field containing
+{lean}`F`. -/
 theorem topologicalClosure_minimal (h : F ≤ E) (hE : IsClosed (E : Set L)) :
     F.topologicalClosure ≤ E :=
   closure_minimal h hE
@@ -74,8 +82,8 @@ theorem denseRange_inclusion_topologicalClosure :
 end IntermediateField
 
 open IntermediateField in
-/-- Two continuous `K`-algebra maps out of the topological closure of an intermediate field `F`,
-into a Hausdorff space, are equal as soon as they agree on `F`. -/
+/-- Two continuous {lean}`K`-algebra maps out of the topological closure of an intermediate field
+{lean}`F`, into a Hausdorff space, are equal as soon as they agree on {lean}`F`. -/
 theorem AlgHom.ext_topologicalClosure {K L B : Type*} [Field K] [Field L] [Algebra K L]
     [TopologicalSpace L] [IsTopologicalDivisionRing L] [Semiring B] [Algebra K B]
     [TopologicalSpace B] [T2Space B] {F : IntermediateField K L}

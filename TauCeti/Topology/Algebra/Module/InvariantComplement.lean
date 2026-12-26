@@ -7,18 +7,24 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant topological complements
 
-Let a finite group `G` act on a topological module `M` by continuous linear maps,
-`ρ : G →* M →L[R] M`, and suppose that the order of `G` is invertible in `R`. This file proves the
-topological form of the averaging step in Maschke's theorem (`LinearMap.equivariantProjection`, for
-modules over the group algebra, which does not track continuity): a `G`-invariant submodule `p`
-with a topological complement has a `G`-invariant topological complement
-(`Submodule.ClosedComplemented.exists_isTopCompl_forall_mapsTo`). Starting from any continuous
-projection `P` onto `p`, the average `(1 / |G|) ∑_g ρ g ∘ P ∘ ρ g⁻¹` is again a continuous
-projection onto `p`, and it commutes with the action, so its kernel is invariant.
+Let a finite group $`G` act on a topological module $`M` by continuous linear maps, a monoid
+homomorphism $`\rho` from $`G` to the continuous $`R`-linear endomorphisms of $`M`, and suppose that
+the order of $`G` is invertible in $`R`. This file proves the topological form of the averaging step
+in Maschke's theorem
+({name (scope := "Mathlib.RepresentationTheory.Maschke")}`LinearMap.equivariantProjection`, for
+modules over the group algebra, which does not track continuity): a $`G`-invariant submodule $`p`
+with a topological complement has a $`G`-invariant topological complement
+({forward}`Submodule.ClosedComplemented.exists_isTopCompl_forall_mapsTo`). Starting from any
+continuous projection $`P` onto $`p`, the average
+$`(1 / |G|) \sum_g \rho g \circ P \circ \rho g^{-1}` is again a continuous projection onto $`p`, and
+it commutes with the action, so its kernel is invariant.
 
 This is a linear input of an equivariant Lyapunov–Schmidt reduction: for a Fredholm operator
 intertwining two such actions, it gives splittings of the domain and the codomain into invariant
@@ -26,12 +32,12 @@ summands.
 
 ## Main results
 
-* `Submodule.ClosedComplemented.exists_isTopCompl_forall_mapsTo`: an invariant complemented
+* {forward}`Submodule.ClosedComplemented.exists_isTopCompl_forall_mapsTo`: an invariant complemented
   submodule has an invariant topological complement.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in Mathematics 42,
+* J.-P. Serre, _Linear Representations of Finite Groups_, Graduate Texts in Mathematics 42,
   Springer, 1977, §1.3 (the averaged projection).
 -/
 
@@ -46,9 +52,9 @@ section Average
 variable {R M G : Type*} [CommRing R] [AddCommGroup M] [Module R M] [TopologicalSpace M]
   [IsTopologicalAddGroup M] [ContinuousConstSMul R M] [Group G] [Finite G]
 
-/-- **Invariant topological complements.** Let a finite group `G`, whose order is invertible in
-`R`, act on `M` by continuous linear maps. A `G`-invariant submodule with a topological complement
-has a `G`-invariant topological complement. -/
+/-- *Invariant topological complements.* Let a finite group {lean}`G`, whose order is invertible in
+{lean}`R`, act on {lean}`M` by continuous linear maps. A {lean}`G`-invariant submodule with a
+topological complement has a {lean}`G`-invariant topological complement. -/
 theorem ClosedComplemented.exists_isTopCompl_forall_mapsTo (hG : IsUnit (Nat.card G : R))
     {p : Submodule R M} (ρ : G →* M →L[R] M) (hp : p.ClosedComplemented)
     (hρ : ∀ g, MapsTo (ρ g) p p) : ∃ q, IsTopCompl p q ∧ ∀ g, MapsTo (ρ g) q q := by

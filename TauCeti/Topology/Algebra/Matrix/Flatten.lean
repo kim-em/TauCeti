@@ -8,16 +8,20 @@ module
 public import Mathlib.Logic.Equiv.Fintype
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flattening square matrices
 
-Listing the entries of an `n × n` matrix along an enumeration of `n × n`
-(`Matrix.entryEquiv`) identifies `Matrix n n R` with the coordinate space `Fin N → R`, where
-`N = card n * card n`, as a continuous linear equivalence for the entrywise product topology
-(`Matrix.flattenEquiv`). The number of entries is written `card n * card n - 1 + 1`, so that the
-projective space of the matrices is the standard projective space of dimension
-`card n * card n - 1`.
+Listing the entries of an $`n \times n` matrix along an enumeration of $`n \times n`
+({forward}`Matrix.entryEquiv`) identifies {forward_lean}`Matrix n n R` with the coordinate space
+{forward_lean}`Fin N → R`, where $`N = \operatorname{card} n \cdot \operatorname{card} n`, as a
+continuous linear equivalence for the entrywise product topology ({forward}`Matrix.flattenEquiv`).
+The number of entries is written $`\operatorname{card} n \cdot \operatorname{card} n - 1 + 1`, so
+that the projective space of the matrices is the standard projective space of dimension
+$`\operatorname{card} n \cdot \operatorname{card} n - 1`.
 -/
 
 public noncomputable section
@@ -26,7 +30,8 @@ namespace Matrix
 
 variable (n : Type*) [Fintype n] [Nonempty n] (R : Type*)
 
-/-- An enumeration of the entries of `n × n` matrices by `Fin (card n * card n - 1 + 1)`. -/
+/-- An enumeration of the entries of $`n \times n` matrices by
+$`\operatorname{Fin}(\operatorname{card}(n) \cdot \operatorname{card}(n) - 1 + 1)`. -/
 def entryEquiv : n × n ≃ Fin (Fintype.card n * Fintype.card n - 1 + 1) :=
   Fintype.equivFinOfCardEq <| by
     have : 0 < Fintype.card n * Fintype.card n := Nat.mul_pos Fintype.card_pos Fintype.card_pos
@@ -35,8 +40,8 @@ def entryEquiv : n × n ≃ Fin (Fintype.card n * Fintype.card n - 1 + 1) :=
 
 variable [Semiring R] [TopologicalSpace R]
 
-/-- The entries of an `n × n` matrix, listed along `Matrix.entryEquiv n`, as a continuous linear
-equivalence. -/
+/-- The entries of an $`n \times n` matrix, listed along {lean}`Matrix.entryEquiv n`, as a
+continuous linear equivalence. -/
 def flattenEquiv : Matrix n n R ≃L[R] Fin (Fintype.card n * Fintype.card n - 1 + 1) → R where
   toFun A k := A ((entryEquiv n).symm k).1 ((entryEquiv n).symm k).2
   invFun v := Matrix.of fun i j ↦ v (entryEquiv n (i, j))

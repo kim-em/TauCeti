@@ -8,25 +8,30 @@ module
 public import TauCeti.Topology.Algebra.Group.FrattiniSeries
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Basic
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# One step of the Frattini series is a pro-`p` Frattini subgroup
+# One step of the Frattini series is a pro-$`p` Frattini subgroup
 
-One step `TauCeti.proPFrattiniStep p H = closure (Hᵖ [H, H])` of the Frattini series, defined for
-arbitrary topological groups in `TauCeti.Topology.Algebra.Group.FrattiniSeries`, is for a prime
-`p` and a closed subgroup `H` of a profinite group the pro-`p` Frattini subgroup
-`TauCeti.proPFrattini p H` of `H`, transported to the ambient group along the inclusion. This is
-the verbal description `TauCeti.proPFrattini_eq_topologicalClosure` applied inside `H`.
+One step $`\operatorname{proPFrattiniStep}(p, H) = \operatorname{closure}(H^p [H, H])` of the
+Frattini series, defined for arbitrary topological groups in
+{module}`TauCeti.Topology.Algebra.Group.FrattiniSeries`, is for a prime $`p` and a closed subgroup
+$`H` of a profinite group the pro-$`p` Frattini subgroup {name}`TauCeti.proPFrattini` $`p` $`H` of
+$`H`, transported to the ambient group along the inclusion. This is the verbal description
+{name}`TauCeti.proPFrattini_eq_topologicalClosure` applied inside $`H`.
 
 This bridge is kept apart from the rest of the Frattini series so that the relative Frattini
-argument in `TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside` can use it: the Frattini
-series module itself lies above `Burnside` in the import graph.
+argument in {module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside` can use it:
+the Frattini series module itself lies above
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside` in the import graph.
 
 ## Main results
 
-* `TauCeti.proPFrattiniStep_eq_map_proPFrattini`: for a prime `p` and a closed subgroup `H` of a
-  profinite group, `proPFrattiniStep p H` is the pro-`p` Frattini subgroup of `H`, viewed inside
-  the ambient group.
+* {forward}`TauCeti.proPFrattiniStep_eq_map_proPFrattini`: for a prime $`p` and a closed subgroup
+  $`H` of a profinite group, $`\operatorname{proPFrattiniStep}(p, H)` is the pro-$`p` Frattini
+  subgroup of $`H`, viewed inside the ambient group.
 -/
 
 public section
@@ -38,9 +43,10 @@ open Subgroup
 variable {p : ℕ} {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **One step of the Frattini series is the pro-`p` Frattini subgroup.** For a prime `p` and a
-closed subgroup `H` of a profinite group, `proPFrattiniStep p H` is the pro-`p` Frattini subgroup
-of `H`, viewed inside the ambient group along the inclusion. -/
+/-- *One step of the Frattini series is the pro-{lean}`p` Frattini subgroup.* For a prime {lean}`p`
+and a closed subgroup {lean}`H` of a profinite group, {lean}`proPFrattiniStep p H` is the
+pro-{lean}`p` Frattini subgroup of {lean}`H`, viewed inside the ambient group along the inclusion.
+-/
 theorem proPFrattiniStep_eq_map_proPFrattini (hp : p.Prime) {H : Subgroup G}
     (hH : IsClosed (H : Set G)) :
     proPFrattiniStep p H = (proPFrattini p H).map H.subtype := by

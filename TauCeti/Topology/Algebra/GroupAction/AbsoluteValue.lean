@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Topology.Algebra.MulAction
 public import TauCeti.Analysis.AbsoluteValue.Inertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closedness of the decomposition and inertia groups of an absolute value
 
-Let a topological group `G` act continuously on a ring `L` that carries the discrete topology
-(`[DiscreteTopology L] [ContinuousSMul G L]`), as `Gal(L/K)` does with its Krull topology. Then for
-every absolute value `w` of `L` the decomposition group `MulAction.stabilizer G w` and the inertia
-group `AbsoluteValue.inertia G w` are closed in `G`. Each defining condition, `w (σ • x) = w x` or
-`w (σ • x - x) < 1` for one `x`, depends on `σ` only through `σ • x`, and `σ ↦ σ • x` is a
-continuous map to a discrete space, so each condition cuts out a closed subset of `G`.
+Let a topological group $`G` act continuously on a ring $`L` that carries the discrete topology
+({name}`DiscreteTopology` on $`L` and {name}`ContinuousSMul` for $`G` acting on $`L`), as
+$`\operatorname{Gal}(L/K)` does with its Krull topology. Then for every absolute value $`w` of $`L`
+the decomposition group {name}`MulAction.stabilizer` of $`w` in $`G` and the inertia group
+{name}`AbsoluteValue.inertia` of $`w` in $`G` are closed in $`G`. Each defining condition,
+$`w (\sigma \cdot x) = w x` or $`w (\sigma \cdot x - x) < 1` for one $`x`, depends on $`\sigma` only
+through $`\sigma \cdot x`, and $`\sigma \mapsto \sigma \cdot x` is a continuous map to a discrete
+space, so each condition cuts out a closed subset of $`G`.
 
-No compactness, normalisation or hypothesis relating `G` to a fixed field is needed, so this
-applies to every absolute value of `L`, archimedean or not, and in particular to every place.
+No compactness, normalisation or hypothesis relating $`G` to a fixed field is needed, so this
+applies to every absolute value of $`L`, archimedean or not, and in particular to every place.
 
 ## Main results
 
-* `AbsoluteValue.isClosed_stabilizer`: the decomposition group of `w` is closed.
-* `AbsoluteValue.isClosed_inertia`: the inertia group of `w` is closed.
+* {forward}`AbsoluteValue.isClosed_stabilizer`: the decomposition group of $`w` is closed.
+* {forward}`AbsoluteValue.isClosed_inertia`: the inertia group of $`w` is closed.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Ch. IV, §1.
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Ch. IV, §1.
 -/
 
 public section
@@ -37,8 +42,9 @@ namespace AbsoluteValue
 
 variable {G L S : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace L] [DiscreteTopology L]
 
-/-- **The decomposition group of an absolute value is closed.** If `G` acts continuously on a ring
-`L` with the discrete topology, the stabilizer of every absolute value of `L` is closed. -/
+/-- *The decomposition group of an absolute value is closed.* If {lean}`G` acts continuously on a
+ring {lean}`L` with the discrete topology, the stabilizer of every absolute value of {lean}`L` is
+closed. -/
 theorem isClosed_stabilizer [Semiring L] [MulSemiringAction G L] [ContinuousSMul G L] [Semiring S]
     [PartialOrder S] (w : AbsoluteValue L S) :
     IsClosed (MulAction.stabilizer G w : Set G) := by
@@ -49,8 +55,9 @@ theorem isClosed_stabilizer [Semiring L] [MulSemiringAction G L] [ContinuousSMul
   exact isClosed_iInter fun x ↦
     (isClosed_discrete {y | w y = w x}).preimage (continuous_id.smul continuous_const)
 
-/-- **The inertia group of an absolute value is closed.** If `G` acts continuously on a ring `L`
-with the discrete topology, the inertia group of every absolute value of `L` is closed. -/
+/-- *The inertia group of an absolute value is closed.* If {lean}`G` acts continuously on a ring
+{lean}`L` with the discrete topology, the inertia group of every absolute value of {lean}`L` is
+closed. -/
 theorem isClosed_inertia [Ring L] [MulSemiringAction G L] [ContinuousSMul G L] [CommRing S]
     [LinearOrder S] [IsStrictOrderedRing S] (w : AbsoluteValue L S) :
     IsClosed (w.inertia G : Set G) := by

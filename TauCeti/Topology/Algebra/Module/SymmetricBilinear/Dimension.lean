@@ -9,13 +9,16 @@ public import TauCeti.Topology.Algebra.Module.SymmetricBilinear.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 public import Mathlib.Data.Sym.Card
 
+set_option doc.verso true
+
 /-!
 # Dimension of symmetric continuous bilinear maps
 
-A basis identifies a symmetric bilinear map with its values on unordered pairs of basis
-vectors. These coordinates show that the space of scalar-valued symmetric bilinear forms on
-an `n`-dimensional space has dimension `n * (n + 1) / 2`. More generally, for values in a
-finite-dimensional space `G`, this dimension is multiplied by `finrank 𝕜 G`.
+A basis identifies a symmetric bilinear map with its values on unordered pairs of basis vectors.
+These coordinates show that the space of scalar-valued symmetric bilinear forms on an
+$`n`-dimensional space has dimension $`n \cdot (n + 1) / 2`. More generally, for values in a
+finite-dimensional space $`G`, this dimension is multiplied by
+$`\operatorname{finrank}(\mathbb{k}, G)`.
 
 When two is nonzero, symmetrization is surjective onto this space, so its range has the same
 dimension. In particular, symmetric covariant two-tensors have the expected fibre dimension.
@@ -104,7 +107,7 @@ theorem finrank_symmetricBilinearMaps :
     Module.finrank_pi_fintype]
   simp [Sym2.card, Nat.choose_two_right, Nat.mul_comm]
 
-/-- The symmetric scalar-valued bilinear forms have dimension `n * (n + 1) / 2`. -/
+/-- The symmetric scalar-valued bilinear forms have dimension $`n \cdot (n + 1) / 2`. -/
 theorem finrank_symmetricBilinearMaps_self :
     finrank 𝕜 (symmetricBilinearMaps 𝕜 V 𝕜) =
       finrank 𝕜 V * (finrank 𝕜 V + 1) / 2 := by
@@ -118,7 +121,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NeZ
   {V : Type*} [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- Symmetrization has rank `n * (n + 1) / 2` times the codomain dimension. -/
+/-- Symmetrization has rank $`n \cdot (n + 1) / 2` times the codomain dimension. -/
 theorem finrank_range_symmetrizeBilinear [FiniteDimensional 𝕜 V] [FiniteDimensional 𝕜 G] :
     finrank 𝕜 (LinearMap.range
       (symmetrizeBilinear (𝕜 := 𝕜) (V := V) (G := G)).toLinearMap) =

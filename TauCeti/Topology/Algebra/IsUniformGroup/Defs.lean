@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 
+set_option doc.verso true
+
 /-!
 # Right uniformities and homomorphisms
 
@@ -16,8 +18,9 @@ is a uniform embedding. These facts let topological group isomorphisms transport
 without requiring two-sided uniformities.
 
 The inducing and embedding lemmas generalize Mathlib's
-`MonoidHom.isUniformInducing_of_isInducing` and `MonoidHom.isUniformEmbedding_of_isEmbedding`
-from uniform groups to right-uniform groups. All results also have additive forms.
+{name}`MonoidHom.isUniformInducing_of_isInducing` and
+{name}`MonoidHom.isUniformEmbedding_of_isEmbedding` from uniform groups to right-uniform groups. All
+results also have additive forms.
 -/
 
 public section

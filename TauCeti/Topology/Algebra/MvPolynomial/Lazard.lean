@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Lazard.Valuation
 public import TauCeti.Topology.Algebra.MvPolynomial.OrderAt
 
+set_option doc.verso true
+
 /-!
 # Constant Lazard valuation passes to polynomial factors
 
@@ -26,7 +28,7 @@ nullified. Nonzeroness of the product is essential: a zero product supplies no i
   construction*, Journal of Symbolic Computation 92 (2019), Propositions 3.2 and 3.4.
 
 The argument follows the ambient-order factor argument in
-`MvPolynomial.eventually_orderAt_eq_of_dvd`, with the lexicographic valuation in place of
+{name}`MvPolynomial.eventually_orderAt_eq_of_dvd`, with the lexicographic valuation in place of
 total Taylor order.
 -/
 

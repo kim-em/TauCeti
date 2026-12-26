@@ -7,14 +7,19 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Baire.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Avoiding closed submodules
 
-Let `A` be a ring with a topology in which zero is a limit of units, for instance a nontrivially
-normed field (`NormedField.nhdsWithin_isUnit_neBot`). A topological module over `A` has no proper
-submodule with nonempty interior (Mathlib's `Submodule.eq_top_of_nonempty_interior'`), so the
-complement of a proper closed submodule is a dense open set.
+Let $`A` be a ring with a topology in which zero is a limit of units, for instance a nontrivially
+normed field, by
+{name (scope := "Mathlib.Analysis.Normed.Field.Basic")}`NormedField.nhdsWithin_isUnit_neBot`.
+A topological module over $`A` has no proper submodule with nonempty interior (Mathlib's
+{name}`Submodule.eq_top_of_nonempty_interior'`), so the complement of a proper closed
+submodule is a dense open set.
 
 Finitely many such complements still meet in a dense open set. In particular the points at which
 finitely many nonzero continuous linear maps all take nonzero values form a dense open set. This is
@@ -30,14 +35,14 @@ generic elements approximating a degenerate one.
 
 ## Main results
 
-* `Submodule.dense_iInter_compl`: the complement of finitely many proper closed submodules is
-  dense.
-* `ContinuousLinearMap.dense_setOf_forall_apply_ne_zero`: finitely many nonzero continuous linear
-  maps are simultaneously nonzero on a dense set.
-* `Submodule.exists_forall_notMem_of_isClosed`: a Baire topological module is not the union of
-  countably many proper closed submodules.
-* `Submodule.dense_setOf_forall_notMem_of_isClosed`: the vectors outside countably many proper
-  closed submodules are dense.
+* {forward}`Submodule.dense_iInter_compl`: the complement of finitely many proper closed submodules
+  is dense.
+* {forward}`ContinuousLinearMap.dense_setOf_forall_apply_ne_zero`: finitely many nonzero continuous
+  linear maps are simultaneously nonzero on a dense set.
+* {forward}`Submodule.exists_forall_notMem_of_isClosed`: a Baire topological module is not the union
+  of countably many proper closed submodules.
+* {forward}`Submodule.dense_setOf_forall_notMem_of_isClosed`: the vectors outside countably many
+  proper closed submodules are dense.
 -/
 
 public section
@@ -49,8 +54,8 @@ variable {A M ι : Type*} [Ring A] [TopologicalSpace A] [NeBot (𝓝[{x : A | Is
 
 namespace Submodule
 
-/-- **The complement of finitely many proper closed submodules is dense.** In a topological module
-over a ring in which `0` is a limit of units, the points outside finitely many proper closed
+/-- *The complement of finitely many proper closed submodules is dense.* In a topological module
+over a ring in which $`0` is a limit of units, the points outside finitely many proper closed
 submodules form a dense set; it is open, as a finite intersection of open sets. -/
 theorem dense_iInter_compl [Finite ι] {p : ι → Submodule A M}
     (hcl : ∀ i, IsClosed (p i : Set M)) (hp : ∀ i, p i ≠ ⊤) :
@@ -62,7 +67,7 @@ theorem dense_iInter_compl [Finite ι] {p : ι → Submodule A M}
     refine interior_eq_empty_iff_dense_compl.1 (not_nonempty_iff_eq_empty.1 fun h ↦ ?_)
     exact hp i ((p i).eq_top_of_nonempty_interior' h)
 
-/-- **Vectors avoiding countably many proper closed submodules are dense.** Over a ring in which
+/-- *Vectors avoiding countably many proper closed submodules are dense.* Over a ring in which
 zero is a limit of units, the vectors of a Baire topological module lying outside each member of
 a countable family of proper closed submodules form a dense set. -/
 theorem dense_setOf_forall_notMem_of_isClosed [BaireSpace M] [Countable ι] (p : ι → Submodule A M)
@@ -73,7 +78,7 @@ theorem dense_setOf_forall_notMem_of_isClosed [BaireSpace M] [Countable ι] (p :
     interior_eq_empty_iff_dense_compl.1 (Set.not_nonempty_iff_eq_empty.1 fun hi ↦ ?_)
   exact hp i ((p i).eq_top_of_nonempty_interior' hi)
 
-/-- **A Baire module is not a countable union of proper closed submodules.** Over a ring in
+/-- *A Baire module is not a countable union of proper closed submodules.* Over a ring in
 which zero is a limit of units, some vector of a Baire topological module lies outside each
 member of a countable family of proper closed submodules. -/
 theorem exists_forall_notMem_of_isClosed [BaireSpace M] [Countable ι] (p : ι → Submodule A M)
@@ -84,10 +89,10 @@ end Submodule
 
 namespace ContinuousLinearMap
 
-/-- **Finitely many nonzero continuous linear maps are simultaneously nonzero on a dense set.** For
-finitely many nonzero continuous linear maps `fᵢ` on a topological module over a ring in which `0`
-is a limit of units, with values in T1 spaces, the points at which every `fᵢ` is nonzero form a
-dense set; it is open, as the complement of finitely many closed kernels. -/
+/-- *Finitely many nonzero continuous linear maps are simultaneously nonzero on a dense set.* For
+finitely many nonzero continuous linear maps $`f_i` on a topological module over a ring in which
+$`0` is a limit of units, with values in T1 spaces, the points at which every $`f_i` is nonzero form
+a dense set; it is open, as the complement of finitely many closed kernels. -/
 theorem dense_setOf_forall_apply_ne_zero [Finite ι] {F : ι → Type*} [∀ i, AddCommGroup (F i)]
     [∀ i, Module A (F i)] [∀ i, TopologicalSpace (F i)] [∀ i, T1Space (F i)]
     {f : (i : ι) → M →L[A] F i} (hf : ∀ i, f i ≠ 0) :

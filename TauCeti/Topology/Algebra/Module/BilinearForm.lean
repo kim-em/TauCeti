@@ -17,24 +17,28 @@ import TauCeti.Topology.Algebra.Module.FiniteDimension
 -- Private: `TauCeti.ModuleTopology.t2Space` is used only inside a proof.
 import TauCeti.Topology.Algebra.Module.ModuleTopology
 import TauCeti.Topology.Semicontinuity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegeneracy of the bilinear form of a continuous linear map into the dual
 
-A continuous linear map `L : E →L[𝕜] E →L[𝕜] 𝕜` carries a bilinear form
-`ContinuousLinearMap.toBilinForm L`, and that form is left-separating exactly when `L` is
-injective: both say that no nonzero vector is annihilated by `L`. Reading nondegeneracy of the
-form off injectivity of the map is the step that connects the two ways a Hessian is presented —
-as a map into the dual space and as a bilinear form — and it has nothing to do with the analysis
-that produces the Hessian, so it is recorded here, next to `ContinuousLinearMap.toBilinForm`
-itself, rather than with any of its users.
+A continuous linear map $`L` from $`E` to the continuous $`\Bbbk`-linear functionals on $`E` (itself
+continuous and $`\Bbbk`-linear) carries a bilinear form {name}`ContinuousLinearMap.toBilinForm` of
+$`L`, and that form is left-separating exactly when $`L` is injective: both say that no nonzero
+vector is annihilated by $`L`. Reading nondegeneracy of the form off injectivity of the map is the
+step that connects the two ways a Hessian is presented — as a map into the dual space and as a
+bilinear form — and it has nothing to do with the analysis that produces the Hessian, so it is
+recorded here, next to {name}`ContinuousLinearMap.toBilinForm` itself, rather than with any of its
+users.
 
 The file also records that the continuous bilinear forms which are symmetric, positive definite
 and have a von Neumann bounded unit set form a convex set. These are the fibrewise conditions of a
 Riemannian metric, and convexity is what lets local metrics be glued by partitions of unity; the
 statement itself involves no manifolds, so it is recorded here with the other facts about
 continuous bilinear forms. In finite dimensions, strict diagonal positivity is open, by
-transporting `TauCeti.isOpen_setOfPred_re_dotProduct_pos` from matrices through a basis, and
+transporting {name}`TauCeti.isOpen_setOfPred_re_dotProduct_pos` from matrices through a basis, and
 strict diagonal positivity along a compact family is uniform: one constant bounds the whole family
 below by a multiple of the squared norm. This gives the uniform coercivity constants of tamed
 almost complex structures over compact windows that energy estimates for pseudoholomorphic maps
@@ -42,98 +46,103 @@ use.
 
 ## Main results
 
-* `Module.Basis.tendsto_bilinForm_apply`: convergence on pairs of basis vectors
+* {forward}`Module.Basis.tendsto_bilinForm_apply`: convergence on pairs of basis vectors
   gives convergence on any pair of vectors.
-* `LinearMap.BilinForm.toBilinForm_toContinuousBilinearMap`: making a finite-dimensional
+* {forward}`LinearMap.BilinForm.toBilinForm_toContinuousBilinearMap`: making a finite-dimensional
   bilinear form continuous and then forgetting continuity returns the original form.
-* `ContinuousLinearMap.separatingLeft_toBilinForm_iff_injective`: the bilinear form of a
+* {forward}`ContinuousLinearMap.separatingLeft_toBilinForm_iff_injective`: the bilinear form of a
   continuous linear map into the dual is left-separating if and only if the map is injective.
-* `ContinuousLinearMap.isSymm_toBilinForm_iff`: the bilinear form of a continuous linear map into
-  the dual is symmetric if and only if the map takes symmetric values.
-* `ContinuousLinearMap.ker_toBilinForm`: the kernel of the bilinear form of a continuous linear
-  map into the dual is the kernel of the map.
-* `ContinuousLinearMap.apply_eq_zero_of_ker_eq_span_singleton`: a vector spanning the kernel of a
-  continuous linear map is killed by it; and
-  `ContinuousLinearMap.eq_zero_of_forall_apply_eq_zero_of_ker_eq_span_singleton`: a symmetric form
-  with kernel `𝕜 ∙ v` is nondegenerate on the kernel of a functional `ℓ` with `ℓ v = 1`.
-* `ContinuousLinearMap.exists_apply_self_eq_sum_mul_sq`: a weighted sum of squares of finitely
-  many continuous linear functionals is the diagonal `x ↦ Q x x` of a continuous bilinear form.
-* `ContinuousLinearMap.isInvertible_of_injective` and
-  `ContinuousLinearMap.isInvertible_of_surjective`: in finite dimensions an injective, equivalently
-  a surjective, map into the dual is already invertible, the dual having the same dimension as the
-  space (`ContinuousLinearMap.dual_finrank_eq`).
-* `ContinuousLinearMap.isInvertible_of_separatingLeft`: in finite dimensions, a map into the dual
-  with left-separating bilinear form is invertible.
-* `TauCeti.isOpen_setOf_nondegenerate`: nondegeneracy is open for a family of bilinear forms
-  on a finite free module over a `T₁` topological domain with continuous scalar evaluations.
-* `ContinuousLinearMap.isOpen_setOf_nondegenerate_toBilinForm`: in finite dimensions,
+* {forward}`ContinuousLinearMap.isSymm_toBilinForm_iff`: the bilinear form of a continuous linear
+  map into the dual is symmetric if and only if the map takes symmetric values.
+* {forward}`ContinuousLinearMap.ker_toBilinForm`: the kernel of the bilinear form of a continuous
+  linear map into the dual is the kernel of the map.
+* {forward}`ContinuousLinearMap.apply_eq_zero_of_ker_eq_span_singleton`: a vector spanning the
+  kernel of a continuous linear map is killed by it; and
+  {forward}`ContinuousLinearMap.eq_zero_of_forall_apply_eq_zero_of_ker_eq_span_singleton`: a
+  symmetric form with kernel $`\mathbb{k} \cdot v` is nondegenerate on the kernel of a functional
+  $`\mathcal{l}` with $`\mathcal{l} v = 1`.
+* {forward}`ContinuousLinearMap.exists_apply_self_eq_sum_mul_sq`: a weighted sum of squares of
+  finitely many continuous linear functionals is the diagonal $`x \mapsto Q x x` of a continuous
+  bilinear form.
+* {forward}`ContinuousLinearMap.isInvertible_of_injective` and
+  {forward}`ContinuousLinearMap.isInvertible_of_surjective`: in finite dimensions an injective,
+  equivalently a surjective, map into the dual is already invertible, the dual having the same
+  dimension as the space ({name}`ContinuousLinearMap.dual_finrank_eq`).
+* {forward}`ContinuousLinearMap.isInvertible_of_separatingLeft`: in finite dimensions, a map into
+  the dual with left-separating bilinear form is invertible.
+* {forward}`TauCeti.isOpen_setOf_nondegenerate`: nondegeneracy is open for a family of bilinear
+  forms on a finite free module over a $`T_1` topological domain with continuous scalar evaluations.
+* {forward}`ContinuousLinearMap.isOpen_setOf_nondegenerate_toBilinForm`: in finite dimensions,
   the continuous bilinear forms with nondegenerate bilinear form are an open set.
-* `ContinuousAt.eventually_toBilinForm_nondegenerate`: in finite dimensions, nondegeneracy of a
-  continuous family of bilinear forms at a point holds on a neighbourhood of the point.
-* `ContinuousLinearMap.isInvertible_of_pos`: in finite dimensions, a map into the dual that is
-  positive on nonzero diagonal vectors is invertible.
-* `ContinuousLinearMap.surjective_of_pullback_pos`: a continuous linear map between real
+* {forward}`ContinuousAt.eventually_toBilinForm_nondegenerate`: in finite dimensions, nondegeneracy
+  of a continuous family of bilinear forms at a point holds on a neighbourhood of the point.
+* {forward}`ContinuousLinearMap.isInvertible_of_pos`: in finite dimensions, a map into the dual that
+  is positive on nonzero diagonal vectors is invertible.
+* {forward}`ContinuousLinearMap.surjective_of_pullback_pos`: a continuous linear map between real
   spaces of equal finite dimension is surjective if the pulled-back form has strictly positive
   diagonal values on all nonzero vectors.
-* `ContinuousLinearMap.exists_pos_forall_le_neg_mul_sq`: a continuous bilinear form negative on
-  the nonzero vectors of a finite-dimensional subspace is bounded there by a negative multiple of
-  the squared norm.
-* `TauCeti.isInvertible_toContinuousBilinearMap_iff_separatingLeft`:
+* {forward}`ContinuousLinearMap.exists_pos_forall_le_neg_mul_sq`: a continuous bilinear form
+  negative on the nonzero vectors of a finite-dimensional subspace is bounded there by a negative
+  multiple of the squared norm.
+* {forward}`TauCeti.isInvertible_toContinuousBilinearMap_iff_separatingLeft`:
   contraction with a bilinear form is invertible exactly when it is left-separating in
   finite dimensions, identifying covectors with vectors for local contraction equations.
-* `LinearMap.SeparatingLeft.isClosedEmbedding`: in finite dimensions, a left-separating form is a
-  closed embedding into the algebraic dual with its module topology.
-* `ContinuousLinearMap.isInvertible_iff_separatingLeft` and
-  `ContinuousLinearMap.isInvertible_iff_nondegenerate_toBilinForm`: in finite dimensions, a map
-  into the dual is invertible exactly when its bilinear form is left-separating, respectively
+* {forward}`LinearMap.SeparatingLeft.isClosedEmbedding`: in finite dimensions, a left-separating
+  form is a closed embedding into the algebraic dual with its module topology.
+* {forward}`ContinuousLinearMap.isInvertible_iff_separatingLeft` and
+  {forward}`ContinuousLinearMap.isInvertible_iff_nondegenerate_toBilinForm`: in finite dimensions, a
+  map into the dual is invertible exactly when its bilinear form is left-separating, respectively
   nondegenerate.
-* `ContinuousLinearMap.isVonNBounded_setOf_lt_one_of_pos`: in finite dimensions, positivity on
-  nonzero diagonal vectors already implies the bounded-unit-set condition.
-* `TauCeti.isOpen_setOf_forall_bilinear_apply_self_pos`: strict diagonal positivity is open
+* {forward}`ContinuousLinearMap.isVonNBounded_setOf_lt_one_of_pos`: in finite dimensions, positivity
+  on nonzero diagonal vectors already implies the bounded-unit-set condition.
+* {forward}`TauCeti.isOpen_setOf_forall_bilinear_apply_self_pos`: strict diagonal positivity is open
   among all continuous bilinear forms in finite dimensions, without imposing symmetry.
-* `TauCeti.isOpen_setOf_forall_bilinear_apply_endomorphism_pos`: the pairs `(B, A)` of a
-  continuous bilinear form and an endomorphism with `B(u, A u) > 0` for `u ≠ 0` form an open set;
-  `TauCeti.isOpen_setOf_forall_endomorphism_pos` is its case of a fixed form, the openness of
-  taming in the endomorphism.
-* `IsCompact.exists_forall_le_mul_norm_sq`: a family of continuous bilinear forms continuous on a
-  compact set is bounded by a uniform multiple of `‖v‖²`.
-* `ContinuousLinearMap.apply_self_eq_norm_sq_mul_apply_inv_norm_smul`: the diagonal of a
-  continuous bilinear form at `v` is `‖v‖²` times its value at the unit vector `‖v‖⁻¹ • v`.
-* `TauCeti.mul_norm_sq_le_of_forall_mem_sphere`: a lower bound `c` for the diagonal of a
-  continuous bilinear form on the unit sphere gives `c ‖v‖² ≤ b v v` for every `v`;
-  `LinearMap.BilinForm.mul_norm_sq_le_of_forall_mem_sphere` is the same for a bilinear form on a
-  finite-dimensional space.
-* `IsCompact.exists_pos_forall_mul_norm_sq_le`: in finite dimensions, a family of continuous
-  bilinear forms, continuous on a compact set and positive on nonzero diagonal vectors, is bounded
-  below on the diagonal by one positive multiple of the squared norm.
-* `IsCompact.eventually_forall_mul_norm_sq_le`: coercivity of such a family at a point persists,
-  with any smaller constant, on a neighbourhood of the point, uniformly over a compact family.
-* `IsCompact.exists_pos_cthickening_subset_forall_mul_norm_sq_le`: over a proper metric space, a
-  family continuous on an open set and positive on nonzero diagonal vectors at the points of a
-  compact subset is bounded below by one positive multiple of the squared norm on a closed
+* {forward}`TauCeti.isOpen_setOf_forall_bilinear_apply_endomorphism_pos`: the pairs $`(B, A)` of a
+  continuous bilinear form and an endomorphism with $`B(u, A u) > 0` for $`u \ne 0` form an open
+  set; {forward}`TauCeti.isOpen_setOf_forall_endomorphism_pos` is its case of a fixed form, the
+  openness of taming in the endomorphism.
+* {forward}`IsCompact.exists_forall_le_mul_norm_sq`: a family of continuous bilinear forms
+  continuous on a compact set is bounded by a uniform multiple of $`\|v\|^2`.
+* {forward}`ContinuousLinearMap.apply_self_eq_norm_sq_mul_apply_inv_norm_smul`: the diagonal of a
+  continuous bilinear form at $`v` is $`\|v\|^2` times its value at the unit vector
+  $`\|v\|^{-1} \cdot v`.
+* {forward}`TauCeti.mul_norm_sq_le_of_forall_mem_sphere`: a lower bound $`c` for the diagonal of a
+  continuous bilinear form on the unit sphere gives $`c \|v\|^2 \le b(v, v)` for every $`v`;
+  {forward}`LinearMap.BilinForm.mul_norm_sq_le_of_forall_mem_sphere` is the same for a bilinear form
+  on a finite-dimensional space.
+* {forward}`IsCompact.exists_pos_forall_mul_norm_sq_le`: in finite dimensions, a family of
+  continuous bilinear forms, continuous on a compact set and positive on nonzero diagonal vectors,
+  is bounded below on the diagonal by one positive multiple of the squared norm.
+* {forward}`IsCompact.eventually_forall_mul_norm_sq_le`: coercivity of such a family at a point
+  persists, with any smaller constant, on a neighbourhood of the point, uniformly over a compact
+  family.
+* {forward}`IsCompact.exists_pos_cthickening_subset_forall_mul_norm_sq_le`: over a proper metric
+  space, a family continuous on an open set and positive on nonzero diagonal vectors at the points
+  of a compact subset is bounded below by one positive multiple of the squared norm on a closed
   thickening of that subset.
-* `TauCeti.exists_eventually_forall_pos_and_le_mul`: the same persistence for two families of
-  functions on `ι → ℝ` that are homogeneous of degree two and jointly continuous in the parameter:
-  if the first is positive away from `0` at `x₀`, then near `x₀` it stays positive and bounds the
-  second, nonnegative one, up to one constant factor.
-* `IsCompact.exists_pos_forall_mul_norm_sq_le_compRight`: the same for the forms `b(·, B ·)` with
-  `B` in a compact set of endomorphisms, which gives uniform tameness constants.
-* `IsCompact.eventually_exists_pos_forall_mul_norm_sq_le_mul_add`: the case of Finsler's
+* {forward}`TauCeti.exists_eventually_forall_pos_and_le_mul`: the same persistence for two families
+  of functions on $`\iota \to \mathbb{R}` that are homogeneous of degree two and jointly continuous
+  in the parameter: if the first is positive away from $`0` at $`x_0`, then near $`x_0` it stays
+  positive and bounds the second, nonnegative one, up to one constant factor.
+* {forward}`IsCompact.exists_pos_forall_mul_norm_sq_le_compRight`: the same for the forms
+  $`b(\cdot, B \cdot)` with $`B` in a compact set of endomorphisms, which gives uniform tameness
+  constants.
+* {forward}`IsCompact.eventually_exists_pos_forall_mul_norm_sq_le_mul_add`: the case of Finsler's
   lemma where the first form is positive semidefinite, over a compact family. If the diagonal of
-  `a x` is nonnegative and that of `b x` is positive at the nonzero zeros of the diagonal of
-  `a x`, then `t a x + b x` is uniformly coercive for every large `t`.
-* `TauCeti.convex_setOfPred_symm_pos`: the symmetric, positive definite continuous bilinear forms
-  on a real topological vector space form a convex set.
-* `TauCeti.convex_setOfPred_symm_pos_isVonNBounded`: the continuous bilinear forms on a real
-  topological vector space that are symmetric, positive definite and have a von Neumann bounded
+  $`a(x)` is nonnegative and that of $`b(x)` is positive at the nonzero zeros of the diagonal of
+  $`a(x)`, then $`t \, a(x) + b(x)` is uniformly coercive for every large $`t`.
+* {forward}`TauCeti.convex_setOfPred_symm_pos`: the symmetric, positive definite continuous bilinear
+  forms on a real topological vector space form a convex set.
+* {forward}`TauCeti.convex_setOfPred_symm_pos_isVonNBounded`: the continuous bilinear forms on a
+  real topological vector space that are symmetric, positive definite and have a von Neumann bounded
   unit set form a convex set; these are the fibrewise conditions of a Riemannian metric.
-* `ContinuousLinearEquiv.mem_setOfPred_symm_pos_isVonNBounded_of_inner`: a form reading as an inner
-  product through a continuous linear equivalence satisfies these conditions; this supplies the
-  local metrics that are glued.
-* `LinearMap.continuous_apply_self`: the diagonal `v ↦ B v v` of a bilinear map on a
+* {forward}`ContinuousLinearEquiv.mem_setOfPred_symm_pos_isVonNBounded_of_inner`: a form reading as
+  an inner product through a continuous linear equivalence satisfies these conditions; this supplies
+  the local metrics that are glued.
+* {forward}`LinearMap.continuous_apply_self`: the diagonal $`v \mapsto B v v` of a bilinear map on a
   finite-dimensional Hausdorff topological vector space over a complete field is continuous.
-* `ContinuousLinearMap.map_nsmul_nsmul`: scaling both arguments of a continuous bilinear map by
-  natural numbers `m` and `n` multiplies its value by `m * n`.
+* {forward}`ContinuousLinearMap.map_nsmul_nsmul`: scaling both arguments of a continuous bilinear
+  map by natural numbers $`m` and $`n` multiplies its value by $`m \cdot n`.
 -/
 
 public section
@@ -207,9 +216,9 @@ theorem _root_.ContinuousLinearMap.apply_eq_zero_of_ker_eq_span_singleton {F : T
     (hker : H.ker = 𝕜 ∙ v) : H v = 0 :=
   LinearMap.mem_ker.1 (hker.ge (Submodule.mem_span_singleton_self v))
 
-/-- A symmetric continuous bilinear form `H` whose kernel is the line `𝕜 ∙ v` is nondegenerate on
-the kernel of a functional `ℓ` with `ℓ v = 1`: a vector `w` with `ℓ w = 0` that is `H`-orthogonal
-to the kernel of `ℓ` is `0`. -/
+/-- A symmetric continuous bilinear form {lean}`H` whose kernel is the line $`\mathbb{k} \cdot v` is
+nondegenerate on the kernel of a functional {lean}`ℓ` with {lean}`ℓ v = 1`: a vector {lean}`w` with
+{lean}`ℓ w = 0` that is {lean}`H`-orthogonal to the kernel of {lean}`ℓ` is $`0`. -/
 theorem _root_.ContinuousLinearMap.eq_zero_of_forall_apply_eq_zero_of_ker_eq_span_singleton
     {H : E →L[𝕜] E →L[𝕜] 𝕜} {v : E} {ℓ : E →L[𝕜] 𝕜} (hsymm : ∀ u w, H u w = H w u)
     (hker : H.ker = 𝕜 ∙ v) (hℓ : ℓ v = 1) {w : E} (hw : ℓ w = 0)
@@ -224,9 +233,9 @@ theorem _root_.ContinuousLinearMap.eq_zero_of_forall_apply_eq_zero_of_ker_eq_spa
   rw [map_smul, hℓ, smul_eq_mul, mul_one] at hw
   simp [hw]
 
-/-- A weighted sum of squares `∑ⱼ c j (ℓ j x)²` of finitely many continuous linear functionals
-`ℓ j` is the diagonal `x ↦ Q x x` of a continuous bilinear form `Q`, namely
-`Q x y = ∑ⱼ c j * ℓ j x * ℓ j y`. -/
+/-- A weighted sum of squares $`\sum_j c(j) \, \ell(j)(x)^2` of finitely many continuous linear
+functionals $`\mathcal{l} j` is the diagonal $`x \mapsto Q x x` of a continuous bilinear form $`Q`,
+namely $`Q(x, y) = \sum_j c(j) \, \ell(j)(x) \, \ell(j)(y)`. -/
 theorem _root_.ContinuousLinearMap.exists_apply_self_eq_sum_mul_sq {ι : Type*} [Fintype ι]
     (ℓ : ι → E →L[𝕜] 𝕜) (c : ι → 𝕜) :
     ∃ Q : E →L[𝕜] E →L[𝕜] 𝕜, ∀ x, Q x x = ∑ j, c j * ℓ j x ^ 2 :=
@@ -292,11 +301,12 @@ theorem isInvertible_toContinuousBilinearMap_iff_separatingLeft
   rw [ContinuousLinearMap.isInvertible_iff_separatingLeft,
     LinearMap.BilinForm.toBilinForm_toContinuousBilinearMap]
 
-/-- **A left-separating form is a closed embedding into the dual.** For a form `B` with trivial
+/-- *A left-separating form is a closed embedding into the dual.* For a form {lean}`B` with trivial
 left radical on a finite-dimensional Hausdorff topological vector space over a complete field, the
-covector map `E → Dual 𝕜 E`, `v ↦ B v`, is a closed embedding for the module topology on the
-algebraic dual: it is an injective linear map out of a finite-dimensional space. Composing with
-the inclusion of a subspace, which is closed, gives the same for the restriction to a subspace. -/
+covector map {lean}`E → Module.Dual 𝕜 E`, $`v \mapsto B v`, is a closed embedding for the module
+topology on the algebraic dual: it is an injective linear map out of a finite-dimensional space.
+Composing with the inclusion of a subspace, which is closed, gives the same for the restriction to a
+subspace. -/
 theorem _root_.LinearMap.SeparatingLeft.isClosedEmbedding [TopologicalSpace (Module.Dual 𝕜 E)]
     [IsModuleTopology 𝕜 (Module.Dual 𝕜 E)] {B : LinearMap.BilinForm 𝕜 E}
     (hsep : B.SeparatingLeft) : Topology.IsClosedEmbedding B :=
@@ -306,7 +316,7 @@ theorem _root_.LinearMap.SeparatingLeft.isClosedEmbedding [TopologicalSpace (Mod
 
 end FiniteDimensional
 
-/-- Nondegeneracy is open for a family of bilinear forms on a finite free module over a `T₁`
+/-- Nondegeneracy is open for a family of bilinear forms on a finite free module over a $`T_1`
 topological domain. Only continuity of each scalar evaluation is required. -/
 theorem isOpen_setOf_nondegenerate
     {𝕜 V X : Type*} [CommRing 𝕜] [IsDomain 𝕜] [TopologicalSpace 𝕜] [IsTopologicalRing 𝕜]
@@ -409,8 +419,9 @@ open Bornology Set
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [ContinuousConstSMul ℝ V]
 
-/-- If `c • g ≤ h` on the diagonal for some `c > 0`, then the unit set `{v | h v v < 1}` of `h` is
-von Neumann bounded as soon as the unit set of `g` is. -/
+/-- If $`c \cdot g \le h` on the diagonal for some $`c > 0`, then the unit set
+{lean}`{v | h v v < 1}` of {lean}`h` is von Neumann bounded as soon as the unit set of {lean}`g` is.
+-/
 theorem isVonNBounded_setOfPred_lt_one_of_le {g h : V →L[ℝ] V →L[ℝ] ℝ} {c : ℝ} (hc : 0 < c)
     (hle : ∀ v, c * g v v ≤ h v v) (hg : IsVonNBounded ℝ {v | g v v < 1}) :
     IsVonNBounded ℝ {v | h v v < 1} := by
@@ -460,8 +471,8 @@ theorem convex_setOfPred_symm_pos_isVonNBounded :
     rw [hab']; exact le_add_of_nonneg_right (mul_nonneg hb.le (nonneg hgp' v))) hgb⟩
 
 omit [ContinuousConstSMul ℝ V] in
-/-- A continuous bilinear form that reads as the inner product of a real inner product space
-through a continuous linear equivalence `L` is symmetric and positive definite, with von Neumann
+/-- A continuous bilinear form that reads as the inner product of a real inner product space through
+a continuous linear equivalence {lean}`L` is symmetric and positive definite, with von Neumann
 bounded unit set: these are the fibrewise conditions on a Riemannian metric. -/
 theorem _root_.ContinuousLinearEquiv.mem_setOfPred_symm_pos_isVonNBounded_of_inner
     {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G] (L : V ≃L[ℝ] G)
@@ -511,8 +522,8 @@ theorem isOpen_setOf_forall_bilinear_apply_self_pos
   simpa only [star_trivial, RCLike.re_to_real] using
     (isOpen_setOfPred_re_dotProduct_pos (𝕜 := ℝ)).preimage hA
 
-/-- The pairs `(B, A)` of a continuous bilinear form and a continuous linear endomorphism of a
-finite-dimensional space with `B(u, A u) > 0` for every `u ≠ 0` form an open set. -/
+/-- The pairs $`(B, A)` of a continuous bilinear form and a continuous linear endomorphism of a
+finite-dimensional space with $`B(u, A u) > 0` for every $`u \ne 0` form an open set. -/
 theorem isOpen_setOf_forall_bilinear_apply_endomorphism_pos
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] :
     IsOpen {p : (E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E) | ∀ u, u ≠ 0 → 0 < p.1 u (p.2 u)} := by
@@ -521,8 +532,9 @@ theorem isOpen_setOf_forall_bilinear_apply_endomorphism_pos
       ((ContinuousLinearMap.compL ℝ E E ℝ).flip p.2).comp p.1 := by fun_prop
   exact isOpen_setOf_forall_bilinear_apply_self_pos.preimage hc
 
-/-- The continuous linear endomorphisms `A` of a finite-dimensional space tamed by a fixed
-continuous bilinear form `B`, that is with `B(u, A u) > 0` for every `u ≠ 0`, form an open set. -/
+/-- The continuous linear endomorphisms $`A` of a finite-dimensional space tamed by a fixed
+continuous bilinear form {lean}`B`, that is with $`B(u, A u) > 0` for every $`u \ne 0`, form an open
+set. -/
 theorem isOpen_setOf_forall_endomorphism_pos
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (B : E →L[ℝ] E →L[ℝ] ℝ) :
@@ -530,8 +542,8 @@ theorem isOpen_setOf_forall_endomorphism_pos
   isOpen_setOf_forall_bilinear_apply_endomorphism_pos.preimage
     (continuous_const.prodMk continuous_id)
 
-/-- The diagonal of a continuous bilinear form at `v` is `‖v‖²` times its value at the unit
-vector `‖v‖⁻¹ • v` (both sides vanish at `v = 0`). -/
+/-- The diagonal of a continuous bilinear form at {lean}`v` is $`\|v\|^2` times its value at the
+unit vector {lean}`‖v‖⁻¹ • v` (both sides vanish at $`v = 0`). -/
 theorem _root_.ContinuousLinearMap.apply_self_eq_norm_sq_mul_apply_inv_norm_smul {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] (b : E →L[ℝ] E →L[ℝ] ℝ) (v : E) :
     b v v = ‖v‖ ^ 2 * b (‖v‖⁻¹ • v) (‖v‖⁻¹ • v) := by
@@ -540,8 +552,8 @@ theorem _root_.ContinuousLinearMap.apply_self_eq_norm_sq_mul_apply_inv_norm_smul
   simp only [map_smul, _root_.smul_apply, smul_eq_mul]
   field_simp [norm_ne_zero_iff.2 hv]
 
-/-- On a real normed space, a continuous bilinear form `b` with `c ≤ b u u` on the unit sphere
-satisfies `c ‖v‖² ≤ b v v` for every `v`. -/
+/-- On a real normed space, a continuous bilinear form {lean}`b` with $`c \le b u u` on the unit
+sphere satisfies $`c \|v\|^2 \le b(v, v)` for every {lean}`v`. -/
 theorem mul_norm_sq_le_of_forall_mem_sphere {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {b : E →L[ℝ] E →L[ℝ] ℝ} {c : ℝ}
     (h : ∀ u ∈ Metric.sphere (0 : E) 1, c ≤ b u u) (v : E) : c * ‖v‖ ^ 2 ≤ b v v := by
@@ -550,8 +562,8 @@ theorem mul_norm_sq_le_of_forall_mem_sphere {E : Type*} [NormedAddCommGroup E]
   rw [ContinuousLinearMap.apply_self_eq_norm_sq_mul_apply_inv_norm_smul, mul_comm]
   exact mul_le_mul_of_nonneg_left (h _ (by simp [norm_smul, hv])) (by positivity)
 
-/-- On a finite-dimensional real normed space, a bilinear form `B` with `c ≤ B u u` on the unit
-sphere satisfies `c ‖v‖² ≤ B v v` for every `v`. -/
+/-- On a finite-dimensional real normed space, a bilinear form {lean}`B` with $`c \le B u u` on the
+unit sphere satisfies $`c \|v\|^2 \le B(v, v)` for every {lean}`v`. -/
 theorem _root_.LinearMap.BilinForm.mul_norm_sq_le_of_forall_mem_sphere {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     (B : LinearMap.BilinForm ℝ E) {c : ℝ} (h : ∀ u ∈ Metric.sphere (0 : E) 1, c ≤ B u u)
@@ -559,10 +571,11 @@ theorem _root_.LinearMap.BilinForm.mul_norm_sq_le_of_forall_mem_sphere {E : Type
   simpa using TauCeti.mul_norm_sq_le_of_forall_mem_sphere (b := B.toContinuousBilinearMap)
     (fun u hu ↦ by simpa using h u hu) v
 
-/-- **Uniform coercivity over a compact family.** On a finite-dimensional real normed space, let
-`b x` be a family of continuous bilinear forms, continuous on a compact set `K`, such that
-`b x v v` is positive for every `x ∈ K` and every nonzero `v`. Then one positive constant `c`
-gives `c ‖v‖² ≤ b x v v` for every `x ∈ K` and every `v`. Symmetry of the forms is not needed. -/
+/-- *Uniform coercivity over a compact family.* On a finite-dimensional real normed space, let
+$`b(x)` be a family of continuous bilinear forms, continuous on a compact set {lean}`K`, such that
+$`b(x, v, v)` is positive for every $`x \in K` and every nonzero $`v`. Then one positive constant
+$`c` gives $`c \|v\|^2 \le b(x, v, v)` for every $`x \in K` and every $`v`. Symmetry of the forms is
+not needed. -/
 theorem _root_.IsCompact.exists_pos_forall_mul_norm_sq_le
     {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {K : Set X} (hK : IsCompact K) {b : X → E →L[ℝ] E →L[ℝ] ℝ}
@@ -576,11 +589,11 @@ theorem _root_.IsCompact.exists_pos_forall_mul_norm_sq_le
     fun p hp ↦ hpos p.1 hp.1 p.2 (ne_zero_of_mem_sphere one_ne_zero ⟨p.2, hp.2⟩)
   exact ⟨c, hc, fun x hx ↦ mul_norm_sq_le_of_forall_mem_sphere fun u hu ↦ hle (x, u) ⟨hx, hu⟩⟩
 
-/-- **Uniform coercivity on a thickening of a compact set.** On a finite-dimensional real normed
-space, let `b x` be a family of continuous bilinear forms, continuous on an open subset `U` of a
-proper metric space, such that `b x v v` is positive for every nonzero `v` at every point `x` of a
-compact set `K ⊆ U`. Then some closed thickening of `K` lies in `U`, and on it one positive constant
-`c` gives `c ‖v‖² ≤ b x v v`. -/
+/-- *Uniform coercivity on a thickening of a compact set.* On a finite-dimensional real normed
+space, let $`b(x)` be a family of continuous bilinear forms, continuous on an open subset {lean}`U`
+of a proper metric space, such that $`b(x, v, v)` is positive for every nonzero $`v` at every point
+$`x` of a compact set $`K \subseteq U`. Then some closed thickening of {lean}`K` lies in {lean}`U`,
+and on it one positive constant $`c` gives $`c \|v\|^2 \le b(x, v, v)`. -/
 theorem _root_.IsCompact.exists_pos_cthickening_subset_forall_mul_norm_sq_le
     {X E : Type*} [PseudoMetricSpace X] [ProperSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {K U : Set X} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
@@ -596,10 +609,11 @@ theorem _root_.IsCompact.exists_pos_cthickening_subset_forall_mul_norm_sq_le
     (hb.mono fun x hx ↦ (hsub hx).1) fun x hx ↦ (hsub hx).2
   exact ⟨δ, hδ, fun x hx ↦ (hsub hx).1, c, hc, hle⟩
 
-/-- **Coercivity persists near a point, uniformly over a compact family.** On a finite-dimensional
-real normed space, let `b (x, y)` be continuous bilinear forms, continuous on `D × L` for a compact
-set `D`, and let `y₀ ∈ L` with `c ‖v‖² ≤ b (x, y₀) v v` for every `x ∈ D`. Then for every `c' < c`,
-every `y ∈ L` near `y₀` satisfies `c' ‖v‖² ≤ b (x, y) v v` for every `x ∈ D`. -/
+/-- *Coercivity persists near a point, uniformly over a compact family.* On a finite-dimensional
+real normed space, let $`b(x, y)` be continuous bilinear forms, continuous on $`D \times L` for a
+compact set {lean}`D`, and let $`y_0 \in L` with $`c \|v\|^2 \le b((x, y_0), v, v)` for every
+$`x \in D`. Then for every $`c' < c`, every $`y \in L` near {lean}`y₀` satisfies
+$`c' \|v\|^2 \le b((x, y), v, v)` for every $`x \in D`. -/
 theorem _root_.IsCompact.eventually_forall_mul_norm_sq_le
     {X Y E : Type*} [TopologicalSpace X] [TopologicalSpace Y] [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] {D : Set X} {L : Set Y} (hD : IsCompact D)
@@ -621,10 +635,10 @@ theorem _root_.IsCompact.eventually_forall_mul_norm_sq_le
   exact eventually_nhdsWithin_iff.2 (hunit.mono fun y hy hyL x hx ↦
     mul_norm_sq_le_of_forall_mem_sphere fun u hu ↦ (hy (x, u) ⟨hx, hu⟩ ⟨hyL, hx, hu⟩).le)
 
-/-- **Comparison of two quadratic forms with continuous coefficients.** Let `g x` and `h x` be
-homogeneous of degree two in `c`, jointly continuous in `(x, c)`, with `h ≥ 0` and `g x₀` positive
-away from `0`. Then near `x₀`, `g x` stays positive away from `0` and `h x ≤ C g x` for one
-constant `C`. -/
+/-- *Comparison of two quadratic forms with continuous coefficients.* Let $`g(x)` and $`h(x)` be
+homogeneous of degree two in $`c`, jointly continuous in $`(x, c)`, with $`h \ge 0` and {lean}`g x₀`
+positive away from $`0`. Then near {lean}`x₀`, $`g(x)` stays positive away from $`0` and
+$`h x \le C g x` for one constant $`C`. -/
 theorem exists_eventually_forall_pos_and_le_mul {X ι : Type*} [TopologicalSpace X] [Finite ι]
     {g h : X → (ι → ℝ) → ℝ} (hg : Continuous (Function.uncurry g))
     (hh : Continuous (Function.uncurry h))
@@ -688,9 +702,9 @@ theorem _root_.ContinuousLinearMap.exists_pos_forall_le_neg_mul_sq
     fun _ _ v hv ↦ by simpa using hN v v.property (by simpa using hv)
   exact ⟨c, hc, fun x hx ↦ by have := h () rfl ⟨x, hx⟩; simp at this; linarith⟩
 
-/-- **Uniform bound over a compact family.** On a real normed space, let `b x` be a family of
-continuous bilinear forms, continuous on a compact set `K`. Then one constant `C` gives
-`b x v v ≤ C ‖v‖²` for every `x ∈ K` and every `v`. -/
+/-- *Uniform bound over a compact family.* On a real normed space, let $`b(x)` be a family of
+continuous bilinear forms, continuous on a compact set {lean}`K`. Then one constant $`C` gives
+$`b(x, v, v) \le C \|v\|^2` for every $`x \in K` and every $`v`. -/
 theorem _root_.IsCompact.exists_forall_le_mul_norm_sq
     {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
     {K : Set X} (hK : IsCompact K) {b : X → E →L[ℝ] E →L[ℝ] ℝ}
@@ -703,11 +717,12 @@ theorem _root_.IsCompact.exists_forall_le_mul_norm_sq
     _ = ‖b x‖ * ‖v‖ ^ 2 := by ring
     _ ≤ C * ‖v‖ ^ 2 := mul_le_mul_of_nonneg_right (hC x hx) (sq_nonneg _)
 
-/-- **Uniform coercivity over a compact set of operators.** On a finite-dimensional real normed
-space, let `b` be a continuous bilinear form and `T` a compact set of continuous endomorphisms
-such that `b v (B v)` is positive for every `B ∈ T` and every nonzero `v`. Then one positive
-constant `c` gives `c ‖v‖² ≤ b v (B v)` for every `B ∈ T` and every `v`. For a symplectic form
-`b`, these are uniform tameness constants over a compact set of tamed structures. -/
+/-- *Uniform coercivity over a compact set of operators.* On a finite-dimensional real normed space,
+let {lean}`b` be a continuous bilinear form and {lean}`T` a compact set of continuous endomorphisms
+such that $`b(v, B(v))` is positive for every $`B \in T` and every nonzero $`v`. Then one positive
+constant $`c` gives $`c \|v\|^2 \le b(v, B(v))` for every $`B \in T` and every $`v`. For a
+symplectic form {lean}`b`, these are uniform tameness constants over a compact set of tamed
+structures. -/
 theorem _root_.IsCompact.exists_pos_forall_mul_norm_sq_le_compRight
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {T : Set (E →L[ℝ] E)} (hT : IsCompact T) (b : E →L[ℝ] E →L[ℝ] ℝ)
@@ -719,14 +734,14 @@ theorem _root_.IsCompact.exists_pos_forall_mul_norm_sq_le_compRight
     ((ContinuousLinearMap.compL ℝ E E ℝ).flip.continuous.clm_comp continuous_const).continuousOn
     hpos
 
-/-- **Finsler's lemma for a positive semidefinite form, over a compact family.** On a
-finite-dimensional real normed space, let `a x` and `b x` be families of continuous bilinear
-forms, continuous on a compact set `K`. Suppose that for every `x ∈ K` the diagonal of `a x` is
-nonnegative, and the diagonal of `b x` is positive at every nonzero vector where that of `a x`
-vanishes. Then for every sufficiently large `t` one positive constant `c` gives
-`c ‖v‖² ≤ t a x v v + b x v v` for every `x ∈ K` and every `v`. Symmetry of the forms is not
-needed. For a single pair of forms this is the case of Finsler's lemma where `a` is positive
-semidefinite (P. Finsler, Comment. Math. Helv. 9 (1937)). -/
+/-- *Finsler's lemma for a positive semidefinite form, over a compact family.* On a
+finite-dimensional real normed space, let $`a(x)` and $`b(x)` be families of continuous bilinear
+forms, continuous on a compact set {lean}`K`. Suppose that for every $`x \in K` the diagonal of
+$`a(x)` is nonnegative, and the diagonal of $`b(x)` is positive at every nonzero vector where that
+of $`a(x)` vanishes. Then for every sufficiently large $`t` one positive constant $`c` gives
+$`c \|v\|^2 \le t \, a(x, v, v) + b(x, v, v)` for every $`x \in K` and every $`v`. Symmetry of the
+forms is not needed. For a single pair of forms this is the case of Finsler's lemma where {lean}`a`
+is positive semidefinite (P. Finsler, Comment. Math. Helv. 9 (1937)). -/
 theorem _root_.IsCompact.eventually_exists_pos_forall_mul_norm_sq_le_mul_add
     {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] {K : Set X} (hK : IsCompact K) {a b : X → E →L[ℝ] E →L[ℝ] ℝ}
@@ -771,7 +786,8 @@ theorem _root_.ContinuousLinearMap.isVonNBounded_setOf_lt_one_of_pos
   linarith [hbound () rfl v, show b v v < 1 from hv]
 
 /-- On a finite-dimensional Hausdorff topological vector space over a complete nontrivially normed
-field `𝕜`, the diagonal `v ↦ B v v` of a bilinear map `B : E →ₗ[𝕜] E →ₗ[𝕜] F` is continuous. -/
+field {lean}`𝕜`, the diagonal $`v \mapsto B v v` of a bilinear map {lean}`B : E →ₗ[𝕜] E →ₗ[𝕜] F` is
+continuous. -/
 theorem _root_.LinearMap.continuous_apply_self {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
     [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [FiniteDimensional 𝕜 E] [T2Space E]
@@ -788,8 +804,8 @@ theorem _root_.LinearMap.continuous_apply_self {𝕜 : Type*} [NontriviallyNorme
   exact continuous_finsetSum _ fun i _ ↦ ((continuous_apply i).comp
     (continuous_equivFun_basis b)).smul (B (b i)).continuous_of_finiteDimensional
 
-/-- Scaling the two arguments of a continuous bilinear map `B : M →L[R] N →L[S] P` by natural
-numbers `m` and `n` multiplies its value by `m * n`. -/
+/-- Scaling the two arguments of a continuous bilinear map {lean}`B : M →L[R] N →L[S] P` by natural
+numbers {lean}`m` and {lean}`n` multiplies its value by $`m \cdot n`. -/
 theorem _root_.ContinuousLinearMap.map_nsmul_nsmul {R S M N P : Type*}
     [Semiring R] [Semiring S] [AddCommMonoid M] [AddCommMonoid N] [AddCommMonoid P]
     [Module R M] [Module S N] [Module R P] [Module S P] [SMulCommClass S R P]

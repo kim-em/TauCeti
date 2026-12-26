@@ -13,33 +13,40 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded-convergence continuity, surjectivity and inversion on finite coordinate spaces
 
-On a finite coordinate space `ι → 𝕜` over a nontrivially normed field `𝕜`, neither
-bounded-convergence continuity nor continuous inversion of linear equivalences requires
-`CompleteSpace 𝕜`:
-* `TauCeti.piRingContinuousLinearEquiv` packages the bounded-convergence continuous linear
-  equivalence `((ι → 𝕜) →L[𝕜] G) ≃L[𝕜] (ι → G)` for a finite index type `ι` and a topological
-  `𝕜`-module `G`, yielding `TauCeti.continuousWithinAt_pi_clm_iff_apply_single_one`,
-  `TauCeti.continuousAt_pi_clm_iff_apply_single_one`,
-  `TauCeti.continuousOn_pi_clm_iff_apply_single_one`, and
-  `TauCeti.continuous_pi_clm_iff_apply_single_one`;
-* `ContinuousLinearMap.coe_eq_sum_mul_apply_single` writes a continuous linear functional `L` on
-  `ι → R`, over any topological semiring `R`, in coordinates: `L v = ∑ i, v i * L (Pi.single i 1)`;
-* `LinearIndependent.continuousLinearMap_pi_surjective` shows that finitely many linearly
-  independent continuous linear functionals `ℓ i` assemble into a surjective map
-  `ContinuousLinearMap.pi ℓ` onto the coordinate space, and conversely
-  `ContinuousLinearMap.linearIndependent_proj_comp_of_surjective` shows that the coordinate
-  functionals of a surjective continuous linear map `M →L[R] S → R` are linearly independent;
-* `ContinuousLinearMap.isInvertible_of_bijective_pi` equips any bijective continuous linear map
-  `M →L[R] (κ → R)` from a topological `R`-module `M` into a finite coordinate space `κ → R`
-  with a continuous inverse;
-* `ContinuousAt.pi_clm_inverse`, `ContinuousWithinAt.pi_clm_inverse`, and
-  `ContinuousOn.pi_clm_inverse` prove that for a continuous family
-  `T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)` of continuous linear maps between finite coordinate spaces,
-  `y ↦ (T y).inverse` is continuous wherever `T` is bijective.
+On a finite coordinate space $`\iota \to \mathbb{k}` over a nontrivially normed field $`\mathbb{k}`,
+neither bounded-convergence continuity nor continuous inversion of linear equivalences requires
+completeness of $`\mathbb{k}` ({name}`CompleteSpace`):
+* {forward}`TauCeti.piRingContinuousLinearEquiv` packages the bounded-convergence continuous linear
+  equivalence between continuous $`\mathbb{k}`-linear maps from $`\iota \to \mathbb{k}` to $`G` and
+  $`\iota \to G` for a finite index type $`\iota` and a topological $`\mathbb{k}`-module $`G`,
+  yielding {forward}`TauCeti.continuousWithinAt_pi_clm_iff_apply_single_one`,
+  {forward}`TauCeti.continuousAt_pi_clm_iff_apply_single_one`,
+  {forward}`TauCeti.continuousOn_pi_clm_iff_apply_single_one`, and
+  {forward}`TauCeti.continuous_pi_clm_iff_apply_single_one`;
+* {forward}`ContinuousLinearMap.coe_eq_sum_mul_apply_single` writes a continuous linear functional
+  $`L` on $`\iota \to R`, over any topological semiring $`R`, in coordinates:
+  $`L(v) = \sum_i v_i \, L(\operatorname{Pi.single}(i, 1))`;
+* {forward}`LinearIndependent.continuousLinearMap_pi_surjective` shows that finitely many linearly
+  independent continuous linear functionals $`\mathcal{l} i` assemble into a surjective map
+  {name}`ContinuousLinearMap.pi` of $`\ell` onto the coordinate space, and conversely
+  {forward}`ContinuousLinearMap.linearIndependent_proj_comp_of_surjective` shows that the coordinate
+  functionals of a surjective continuous linear map from $`M` to $`S \to R` are linearly
+  independent;
+* {forward}`ContinuousLinearMap.isInvertible_of_bijective_pi` equips any bijective continuous linear
+  map $`M \to_{L[R]} (\kappa \to R)` from a topological $`R`-module $`M` into a finite
+  coordinate space $`\kappa \to R` with a continuous inverse;
+* {forward}`ContinuousAt.pi_clm_inverse`, {forward}`ContinuousWithinAt.pi_clm_inverse`, and
+  {forward}`ContinuousOn.pi_clm_inverse` prove that for a continuous family $`T`, from $`Y` to the
+  continuous $`\mathbb{k}`-linear maps from $`\iota \to \mathbb{k}` to $`\kappa \to \mathbb{k}`, of
+  continuous linear maps between finite coordinate spaces, $`y \mapsto (T(y))^{-1}` is continuous
+  wherever $`T` is bijective.
 -/
 
 public section
@@ -50,10 +57,11 @@ section EvalBasis
 
 namespace TauCeti
 
-/-- For a finite index type `ι` over a nontrivially normed field `𝕜` and a topological `𝕜`-module
-`G`, evaluating at the standard basis vectors `Pi.single i 1` gives a continuous linear equivalence
-between `(ι → 𝕜) →L[𝕜] G` (with the bounded-convergence topology) and `ι → G` without requiring
-`CompleteSpace 𝕜`. -/
+/-- For a finite index type {lean}`ι` over a nontrivially normed field {lean}`𝕜` and a topological
+{lean}`𝕜`-module {lean}`G`, evaluating at the standard basis vectors
+$`\operatorname{Pi.single}(i, 1)` gives a continuous linear equivalence between
+{lean}`(ι → 𝕜) →L[𝕜] G` (with the bounded-convergence topology) and $`\iota \to G`
+without requiring {lean}`CompleteSpace 𝕜`. -/
 noncomputable def piRingContinuousLinearEquiv (𝕜 ι G : Type*) [NontriviallyNormedField 𝕜]
     [Finite ι] [DecidableEq ι] [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G]
     [Module 𝕜 G] [ContinuousSMul 𝕜 G] : ((ι → 𝕜) →L[𝕜] G) ≃L[𝕜] (ι → G) :=
@@ -80,14 +88,16 @@ section
 variable {𝕜 ι Y G : Type*} [NontriviallyNormedField 𝕜] [Finite ι] [TopologicalSpace Y]
   [AddCommGroup G] [TopologicalSpace G] [IsTopologicalAddGroup G] [Module 𝕜 G] [ContinuousSMul 𝕜 G]
 
-/-- `TauCeti.piRingContinuousLinearEquiv` evaluates a continuous linear map on `Pi.single i 1`. -/
+/-- {name}`TauCeti.piRingContinuousLinearEquiv` evaluates a continuous linear map on
+{lean}`(Pi.single i 1 : ι → 𝕜)`. -/
 @[simp] theorem piRingContinuousLinearEquiv_apply [DecidableEq ι]
     (L : (ι → 𝕜) →L[𝕜] G) (i : ι) :
     piRingContinuousLinearEquiv 𝕜 ι G L i = L (Pi.single i 1) :=
   letI := Fintype.ofFinite ι
   LinearEquiv.piRing_apply (S := 𝕜) L.toLinearMap i
 
-/-- The inverse of `TauCeti.piRingContinuousLinearEquiv` expands a vector in the standard basis. -/
+/-- The inverse of {name}`TauCeti.piRingContinuousLinearEquiv` expands a vector in the standard
+basis. -/
 @[simp] theorem piRingContinuousLinearEquiv_symm_apply {κ : Type*} [Fintype κ] [DecidableEq κ]
     (g : κ → G) (v : κ → 𝕜) :
     (piRingContinuousLinearEquiv 𝕜 κ G).symm g v = ∑ i : κ, v i • g i := by
@@ -97,9 +107,10 @@ variable {𝕜 ι Y G : Type*} [NontriviallyNormedField 𝕜] [Finite ι] [Topol
   refine (LinearEquiv.piRing_symm_apply (S := 𝕜) g v).trans ?_
   congr!
 
-/-- Over a nontrivially normed field `𝕜` and a finite index type `ι`, a family
-`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological `𝕜`-module `G` is continuous within `s` at `y₀` if
-and only if each basis evaluation `y ↦ T y (Pi.single i 1)` is continuous within `s` at `y₀`. -/
+/-- Over a nontrivially normed field {lean}`𝕜` and a finite index type {lean}`ι`, a family
+{lean}`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological {lean}`𝕜`-module {lean}`G` is continuous within
+{lean}`s` at {lean}`y₀` if and only if each basis evaluation
+$`y \mapsto T(y)(\operatorname{Pi.single}(i, 1))` is continuous within {lean}`s` at {lean}`y₀`. -/
 theorem continuousWithinAt_pi_clm_iff_apply_single_one [DecidableEq ι]
     {T : Y → (ι → 𝕜) →L[𝕜] G} {s : Set Y} {y₀ : Y} :
     ContinuousWithinAt T s y₀ ↔
@@ -107,25 +118,29 @@ theorem continuousWithinAt_pi_clm_iff_apply_single_one [DecidableEq ι]
   (piRingContinuousLinearEquiv 𝕜 ι G).toHomeomorph.isInducing.continuousWithinAt_iff.trans
     continuousWithinAt_pi
 
-/-- Over a nontrivially normed field `𝕜` and a finite index type `ι`, a family
-`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological `𝕜`-module `G` is continuous at `y₀` if and only if
-each basis evaluation `y ↦ T y (Pi.single i 1)` is continuous at `y₀`. -/
+/-- Over a nontrivially normed field {lean}`𝕜` and a finite index type {lean}`ι`, a family
+{lean}`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological {lean}`𝕜`-module {lean}`G` is continuous at
+{lean}`y₀` if and only if each basis evaluation
+$`y \mapsto T(y)(\operatorname{Pi.single}(i, 1))` is continuous at
+{lean}`y₀`. -/
 theorem continuousAt_pi_clm_iff_apply_single_one [DecidableEq ι]
     {T : Y → (ι → 𝕜) →L[𝕜] G} {y₀ : Y} :
     ContinuousAt T y₀ ↔ ∀ i : ι, ContinuousAt (fun y ↦ T y (Pi.single i 1)) y₀ :=
   (piRingContinuousLinearEquiv 𝕜 ι G).toHomeomorph.isInducing.continuousAt_iff.trans continuousAt_pi
 
-/-- Over a nontrivially normed field `𝕜` and a finite index type `ι`, a family
-`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological `𝕜`-module `G` is continuous on `s` if and only if
-each basis evaluation `y ↦ T y (Pi.single i 1)` is continuous on `s`. -/
+/-- Over a nontrivially normed field {lean}`𝕜` and a finite index type {lean}`ι`, a family
+{lean}`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological {lean}`𝕜`-module {lean}`G` is continuous on
+{lean}`s` if and only if each basis evaluation
+$`y \mapsto T(y)(\operatorname{Pi.single}(i, 1))` is continuous on {lean}`s`.
+-/
 theorem continuousOn_pi_clm_iff_apply_single_one [DecidableEq ι]
     {T : Y → (ι → 𝕜) →L[𝕜] G} {s : Set Y} :
     ContinuousOn T s ↔ ∀ i : ι, ContinuousOn (fun y ↦ T y (Pi.single i 1)) s :=
   (piRingContinuousLinearEquiv 𝕜 ι G).toHomeomorph.isInducing.continuousOn_iff.trans continuousOn_pi
 
-/-- Over a nontrivially normed field `𝕜` and a finite index type `ι`, a family
-`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological `𝕜`-module `G` is continuous if and only if each
-basis evaluation `y ↦ T y (Pi.single i 1)` is continuous. -/
+/-- Over a nontrivially normed field {lean}`𝕜` and a finite index type {lean}`ι`, a family
+{lean}`T : Y → (ι → 𝕜) →L[𝕜] G` into a topological {lean}`𝕜`-module {lean}`G` is continuous if and
+only if each basis evaluation $`y \mapsto T(y)(\operatorname{Pi.single}(i, 1))` is continuous. -/
 theorem continuous_pi_clm_iff_apply_single_one [DecidableEq ι] {T : Y → (ι → 𝕜) →L[𝕜] G} :
     Continuous T ↔ ∀ i : ι, Continuous fun y ↦ T y (Pi.single i 1) :=
   (piRingContinuousLinearEquiv 𝕜 ι G).toHomeomorph.isInducing.continuous_iff.trans continuous_pi_iff
@@ -140,8 +155,8 @@ section CoordinateFunctional
 
 variable {R ι : Type*} [Semiring R] [TopologicalSpace R] [Fintype ι] [DecidableEq ι]
 
-/-- **Covectors in coordinates, pointwise.** A continuous linear functional `L` on `ι → R` maps
-`v` to `∑ⱼ vⱼ L(eⱼ)`. -/
+/-- *Covectors in coordinates, pointwise.* A continuous linear functional {lean}`L` on
+$`\iota \to R` maps $`v` to $`\sum_j v_j L(e_j)`. -/
 theorem ContinuousLinearMap.coe_eq_sum_mul_apply_single (L : (ι → R) →L[R] R) :
     ⇑L = fun v ↦ ∑ j, v j * L (Pi.single j 1) := by
   ext v
@@ -155,8 +170,8 @@ end CoordinateFunctional
 section Surjective
 
 /-- Finitely many linearly independent continuous linear functionals assemble into a surjective
-continuous linear map `ContinuousLinearMap.pi ℓ : M →L[K] ι → K`: their values can be prescribed
-independently. This is the continuous form of `LinearIndependent.pi_surjective`. -/
+continuous linear map {lean}`ContinuousLinearMap.pi ℓ : M →L[K] ι → K`: their values can be
+prescribed independently. This is the continuous form of {name}`LinearIndependent.pi_surjective`. -/
 theorem LinearIndependent.continuousLinearMap_pi_surjective {K M ι : Type*} [Field K]
     [TopologicalSpace K] [IsTopologicalRing K] [AddCommGroup M] [Module K M]
     [TopologicalSpace M] [Finite ι] {ℓ : ι → M →L[K] K} (hℓ : LinearIndependent K ℓ) :
@@ -168,8 +183,8 @@ theorem LinearIndependent.continuousLinearMap_pi_surjective {K M ι : Type*} [Fi
   obtain ⟨u, hu⟩ := hℓ'.pi_surjective w
   exact ⟨u, by simpa only [← ContinuousLinearMap.coe_pi, ContinuousLinearMap.coe_coe] using hu⟩
 
-/-- Conversely, the coordinate functionals `v ↦ L v s` of a surjective continuous linear map
-`L : M →L[R] S → R` are linearly independent. -/
+/-- Conversely, the coordinate functionals $`v \mapsto L v s` of a surjective continuous linear map
+{lean}`L : M →L[R] S → R` are linearly independent. -/
 theorem ContinuousLinearMap.linearIndependent_proj_comp_of_surjective {R M S : Type*}
     [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R] [AddCommMonoid M] [Module R M]
     [TopologicalSpace M] {L : M →L[R] S → R} (hL : Function.Surjective L) :
@@ -184,8 +199,9 @@ end Surjective
 
 section Inverse
 
-/-- Any bijective continuous linear map from a topological `R`-module `M` (with continuous addition
-and scalar multiplication) into a finite coordinate space `κ → R` has a continuous inverse. -/
+/-- Any bijective continuous linear map from a topological {lean}`R`-module {lean}`M` (with
+continuous addition and scalar multiplication) into a finite coordinate space $`\kappa \to R` has a
+continuous inverse. -/
 theorem ContinuousLinearMap.isInvertible_of_bijective_pi {R M κ : Type*}
     [Semiring R] [TopologicalSpace R] [AddCommMonoid M] [Module R M]
     [TopologicalSpace M] [ContinuousAdd M] [ContinuousSMul R M] [Finite κ]
@@ -237,9 +253,10 @@ section Pointwise
 variable {𝕜 ι κ Y : Type*} [NontriviallyNormedField 𝕜] [Finite ι] [Finite κ] [TopologicalSpace Y]
   {T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)} {s : Set Y} {y₀ : Y}
 
-/-- If `T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)` between finite coordinate spaces over a nontrivially normed
-field `𝕜` is continuous within `s` at `y₀` and `T y₀` is bijective, then `y ↦ (T y).inverse` is
-continuous within `s` at `y₀` without requiring `CompleteSpace 𝕜`. -/
+/-- If {lean}`T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)` between finite coordinate spaces over a nontrivially
+normed field {lean}`𝕜` is continuous within {lean}`s` at {lean}`y₀` and {lean}`T y₀` is bijective,
+then {lean}`fun y ↦ (T y).inverse` is continuous within {lean}`s` at {lean}`y₀` without requiring
+{lean}`CompleteSpace 𝕜`. -/
 theorem ContinuousWithinAt.pi_clm_inverse (hT : ContinuousWithinAt T s y₀)
     (hbij : Function.Bijective (T y₀)) :
     ContinuousWithinAt (fun y ↦ (T y).inverse) s y₀ := by
@@ -248,9 +265,10 @@ theorem ContinuousWithinAt.pi_clm_inverse (hT : ContinuousWithinAt T s y₀)
   exact hT.clm_inverse_of_eventually_isInvertible ((T y₀).isInvertible_of_bijective_pi hbij)
     (eventually_isInvertible_pi_clm_within hT hbij)
 
-/-- If `T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)` between finite coordinate spaces over a nontrivially normed
-field `𝕜` is continuous at `y₀` and `T y₀` is bijective, then `y ↦ (T y).inverse` is continuous at
-`y₀` without requiring `CompleteSpace 𝕜`. -/
+/-- If {lean}`T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)` between finite coordinate spaces over a nontrivially
+normed field {lean}`𝕜` is continuous at {lean}`y₀` and {lean}`T y₀` is bijective, then
+{lean}`fun y ↦ (T y).inverse` is continuous at {lean}`y₀` without requiring {lean}`CompleteSpace 𝕜`.
+-/
 theorem ContinuousAt.pi_clm_inverse (hT : ContinuousAt T y₀) (hbij : Function.Bijective (T y₀)) :
     ContinuousAt (fun y ↦ (T y).inverse) y₀ := by
   have := Fintype.ofFinite ι
@@ -259,9 +277,9 @@ theorem ContinuousAt.pi_clm_inverse (hT : ContinuousAt T y₀) (hbij : Function.
     (nhdsWithin_univ (a := y₀) ▸
       eventually_isInvertible_pi_clm_within ((continuousWithinAt_univ T y₀).2 hT) hbij)
 
-/-- Along a family `T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)` between finite coordinate spaces over a
-nontrivially normed field `𝕜` that is continuous on `s` and bijective at every point of `s`,
-`y ↦ (T y).inverse` is continuous on `s`. -/
+/-- Along a family {lean}`T : Y → (ι → 𝕜) →L[𝕜] (κ → 𝕜)` between finite coordinate spaces over a
+nontrivially normed field {lean}`𝕜` that is continuous on {lean}`s` and bijective at every point of
+{lean}`s`, {lean}`fun y ↦ (T y).inverse` is continuous on {lean}`s`. -/
 theorem ContinuousOn.pi_clm_inverse (hT : ContinuousOn T s)
     (hbij : ∀ y ∈ s, Function.Bijective (T y)) :
     ContinuousOn (fun y ↦ (T y).inverse) s :=

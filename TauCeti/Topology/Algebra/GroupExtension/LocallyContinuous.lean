@@ -8,50 +8,55 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LocallyContinuous
 public import TauCeti.Topology.Algebra.GroupExtension.Cohomology
 public import TauCeti.Topology.Constructions.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally continuous factor sets and their classes
 
-Let `G` be a topological group acting on a commutative topological group `M`, written
-multiplicatively. A factor set `α : FactorSet G M` is a normalized multiplicative `2`-cocycle; for
-`M` the circle group it is the multiplier of a projective unitary representation, with
-`U g * U h = α (g, h) • U (g * h)`, and with the circle acted on through a grading `G → ℤ/2` it is
-the multiplier of a representation by unitary and antiunitary operators. Such multipliers can in
-general only be chosen continuous near the identity. This file reads a factor set into the locally
-continuous cohomology of `TauCeti/RepresentationTheory/Homological/ContCohomology/
-LocallyContinuous.lean`.
+Let $`G` be a topological group acting on a commutative topological group $`M`, written
+multiplicatively. A factor set $`\alpha` of type {name}`TauCeti.FactorSet` on $`G` and $`M` is a
+normalized multiplicative $`2`-cocycle; for $`M` the circle group it is the multiplier of a
+projective unitary representation, with $`U(g) \cdot U(h) = \alpha(g, h) \cdot U(g \cdot h)`, and
+with the circle acted on through a grading $`G \to \mathbb{Z}/2` it is the multiplier of a
+representation by unitary and antiunitary operators. Such multipliers can in general only be chosen
+continuous near the identity. This file reads a factor set into the locally continuous cohomology of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.LocallyContinuous`.
 
-A factor set is *locally continuous* (`TauCeti.FactorSet.IsLocallyContinuous`) when it is
-continuous at every point of a neighbourhood of `(1, 1)` and, for every `g`, the function
-`h ↦ α (g, h) / α (g * h * g⁻¹, g)` is continuous at every point of a neighbourhood of `1`. Read
-additively it is then a locally continuous `2`-cocycle
-(`TauCeti.FactorSet.isLocallyContinuous_iff_ofMul_mem_LCZ2`) and has a class in
-`H²_lc(G, M)` (`TauCeti.FactorSet.locContCohomologyClass`). Two locally continuous factor sets have
-the same class exactly when their quotient is the coboundary `(g, h) ↦ g • x h / x (g * h) * x g`
-of a function `x` continuous near `1` (`TauCeti.FactorSet.locContCohomologyClass_eq_iff`); in
-particular the class vanishes exactly when the factor set itself is such a coboundary
-(`TauCeti.FactorSet.locContCohomologyClass_eq_zero_iff`), as it is for the trivial factor set
-(`TauCeti.FactorSet.locContCohomologyClass_trivial`). Every class is the class of a locally
-continuous factor set (`TauCeti.FactorSet.exists_locContCohomologyClass_eq`), and the comparison
-map from continuous cohomology sends the continuous class of a continuous factor set to its locally
-continuous class (`TauCeti.FactorSet.H2ToLCH2_contCohomologyClass`). Over a connected group the
-second condition is automatic (`TauCeti.FactorSet.isLocallyContinuous_iff_of_preconnected`).
+A factor set is _locally continuous_ ({forward}`TauCeti.FactorSet.IsLocallyContinuous`) when it is
+continuous at every point of a neighbourhood of $`(1, 1)` and, for every $`g`, the function
+$`h \mapsto \alpha(g, h) / \alpha(g \cdot h \cdot g^{-1}, g)` is continuous at every point of a
+neighbourhood of $`1`. Read additively it is then a locally continuous $`2`-cocycle
+({forward}`TauCeti.FactorSet.isLocallyContinuous_iff_ofMul_mem_LCZ2`) and has a class in
+$`H^2_{\mathrm{lc}}(G, M)` ({forward}`TauCeti.FactorSet.locContCohomologyClass`). Two locally
+continuous factor sets have the same class exactly when their quotient is the coboundary
+$`(g, h) \mapsto g \cdot x(h) / x(g \cdot h) \cdot x(g)` of a function $`x` continuous near $`1`
+({forward}`TauCeti.FactorSet.locContCohomologyClass_eq_iff`); in particular the class vanishes
+exactly when the factor set itself is such a coboundary
+({forward}`TauCeti.FactorSet.locContCohomologyClass_eq_zero_iff`), as it is for the trivial factor
+set ({forward}`TauCeti.FactorSet.locContCohomologyClass_trivial`). Every class is the class of a
+locally continuous factor set ({forward}`TauCeti.FactorSet.exists_locContCohomologyClass_eq`), and
+the comparison map from continuous cohomology sends the continuous class of a continuous factor set
+to its locally continuous class ({forward}`TauCeti.FactorSet.H2ToLCH2_contCohomologyClass`). Over a
+connected group the second condition is automatic
+({forward}`TauCeti.FactorSet.isLocallyContinuous_iff_of_preconnected`).
 
-For an extension of topological groups `1 → M → E → G → 1` with `M` embedded, the factor set of a
-normalized section continuous at every point of a neighbourhood of `1` is locally continuous
-(`TauCeti.GroupExtension.isLocallyContinuous_factorSet`), by the pointwise statements
-`TauCeti.GroupExtension.continuousAt_factorSet` and
-`TauCeti.GroupExtension.continuousAt_factorSet_conj`.
+For an extension of topological groups $`1 \to M \to E \to G \to 1` with $`M` embedded, the factor
+set of a normalized section continuous at every point of a neighbourhood of $`1` is locally
+continuous ({forward}`TauCeti.GroupExtension.isLocallyContinuous_factorSet`), by the pointwise
+statements {name}`TauCeti.GroupExtension.continuousAt_factorSet` and
+{forward}`TauCeti.GroupExtension.continuousAt_factorSet_conj`.
 
 ## Main definitions
 
-* `TauCeti.FactorSet.IsLocallyContinuous`: local continuity of a factor set.
-* `TauCeti.FactorSet.locContCohomologyClass`: the class of a locally continuous factor set in
-  `H²_lc(G, M)`.
+* {forward}`TauCeti.FactorSet.IsLocallyContinuous`: local continuity of a factor set.
+* {forward}`TauCeti.FactorSet.locContCohomologyClass`: the class of a locally continuous factor set
+  in $`H^2_{\mathrm{lc}}(G, M)`.
 
 ## References
 
-* K.-H. Neeb, *Abelian extensions of infinite-dimensional Lie groups*, Travaux mathématiques 15
+* K.-H. Neeb, _Abelian extensions of infinite-dimensional Lie groups_, Travaux mathématiques 15
   (2004), 69–194, Section II.
 -/
 
@@ -68,34 +73,35 @@ variable {G : Type u} {M : Type v} [Group G] [TopologicalSpace G] [CommGroup M]
 
 namespace FactorSet
 
-/-- A factor set is **locally continuous** when it is continuous at every point of a neighbourhood
-of `(1, 1)` and, for every `g`, its conjugation function `h ↦ α (g, h) / α (g * h * g⁻¹, g)` is
-continuous at every point of a neighbourhood of `1`. -/
+/-- A factor set is *locally continuous* when it is continuous at every point of a neighbourhood of
+$`(1, 1)` and, for every $`g`, its conjugation function
+$`h \mapsto \alpha(g, h) / \alpha(g \cdot h \cdot g^{-1}, g)` is continuous at every point of a
+neighbourhood of $`1`. -/
 def IsLocallyContinuous (α : FactorSet G M) : Prop :=
   (∀ᶠ p in 𝓝 1, ContinuousAt α p) ∧
     ∀ g : G, ∀ᶠ h in 𝓝 1, ContinuousAt (fun k => α (g, k) / α (g * k * g⁻¹, g)) h
 
-/-- The two conditions defining `TauCeti.FactorSet.IsLocallyContinuous`, unfolded. -/
+/-- The two conditions defining {name}`TauCeti.FactorSet.IsLocallyContinuous`, unfolded. -/
 theorem isLocallyContinuous_iff (α : FactorSet G M) :
     α.IsLocallyContinuous ↔ (∀ᶠ p in 𝓝 1, ContinuousAt α p) ∧
       ∀ g : G, ∀ᶠ h in 𝓝 1, ContinuousAt (fun k => α (g, k) / α (g * k * g⁻¹, g)) h :=
   Iff.rfl
 
-/-- A locally continuous factor set is continuous at `(1, 1)`. -/
+/-- A locally continuous factor set is continuous at $`(1, 1)`. -/
 theorem IsLocallyContinuous.continuousAt_one {α : FactorSet G M} (hα : α.IsLocallyContinuous) :
     ContinuousAt α 1 :=
   hα.1.self_of_nhds
 
-/-- The conjugation functions of a locally continuous factor set are continuous at `1`. -/
+/-- The conjugation functions of a locally continuous factor set are continuous at $`1`. -/
 theorem IsLocallyContinuous.continuousAt_conj {α : FactorSet G M} (hα : α.IsLocallyContinuous)
     (g : G) : ContinuousAt (fun h => α (g, h) / α (g * h * g⁻¹, g)) 1 :=
   (hα.2 g).self_of_nhds
 
 variable [IsTopologicalGroup M]
 
-/-- **Local continuity of a factor set is membership of the locally continuous complex.** Read
-additively, a factor set is a locally continuous `2`-cocycle in the sense of
-`TauCeti.ContCohomology.LCZ2` exactly when it is locally continuous. -/
+/-- *Local continuity of a factor set is membership of the locally continuous complex.* Read
+additively, a factor set is a locally continuous $`2`-cocycle in the sense of
+{name}`TauCeti.ContCohomology.LCZ2` exactly when it is locally continuous. -/
 theorem isLocallyContinuous_iff_ofMul_mem_LCZ2 (α : FactorSet G M) :
     α.IsLocallyContinuous ↔
       (fun p : G × G => Additive.ofMul (α p)) ∈ LCZ2 G (Additive M) := by
@@ -103,7 +109,7 @@ theorem isLocallyContinuous_iff_ofMul_mem_LCZ2 (α : FactorSet G M) :
     continuousAt_ofMul_iff]
   exact ⟨fun h => ⟨h, α.isCocycle₂_ofMul⟩, And.left⟩
 
-/-- A locally continuous factor set, read additively, as a locally continuous `2`-cocycle. -/
+/-- A locally continuous factor set, read additively, as a locally continuous $`2`-cocycle. -/
 def toLCZ2 (α : FactorSet G M) (hα : α.IsLocallyContinuous) : LCZ2 G (Additive M) :=
   ⟨fun p => Additive.ofMul (α p), (isLocallyContinuous_iff_ofMul_mem_LCZ2 α).1 hα⟩
 
@@ -118,9 +124,9 @@ theorem IsLocallyContinuous.of_continuous [IsTopologicalGroup G] {α : FactorSet
   (isLocallyContinuous_iff_ofMul_mem_LCZ2 α).2
     (Z2_le_LCZ2 G (Additive M) ((ofMul_mem_Z2_iff α).2 hα))
 
-/-- **Over a connected group a factor set is locally continuous as soon as it is continuous near
-`(1, 1)`**: the conjugation condition is automatic, by
-`TauCeti.ContCohomology.conjugationCochain_mem_LC1_of_preconnected`. -/
+/-- *Over a connected group a factor set is locally continuous as soon as it is continuous near
+$`(1, 1)`*: the conjugation condition is automatic, by
+{name}`TauCeti.ContCohomology.conjugationCochain_mem_LC1_of_preconnected`. -/
 theorem isLocallyContinuous_iff_of_preconnected [IsTopologicalGroup G] [ContinuousSMul G M]
     [PreconnectedSpace G] (α : FactorSet G M) :
     α.IsLocallyContinuous ↔ ∀ᶠ p in 𝓝 1, ContinuousAt α p := by
@@ -129,8 +135,8 @@ theorem isLocallyContinuous_iff_of_preconnected [IsTopologicalGroup G] [Continuo
 
 variable [IsTopologicalGroup G] [ContinuousSMul G M]
 
-/-- **The class of a locally continuous factor set** in the locally continuous cohomology group
-`H²_lc(G, M)`. -/
+/-- *The class of a locally continuous factor set* in the locally continuous cohomology group
+$`H^2_{\mathrm{lc}}(G, M)`. -/
 def locContCohomologyClass (α : FactorSet G M) (hα : α.IsLocallyContinuous) :
     LCH2 G (Additive M) :=
   LCH2pi G (Additive M) (α.toLCZ2 hα)
@@ -139,8 +145,8 @@ theorem locContCohomologyClass_def (α : FactorSet G M) (hα : α.IsLocallyConti
     α.locContCohomologyClass hα = LCH2pi G (Additive M) (α.toLCZ2 hα) :=
   (rfl)
 
-/-- **Two locally continuous factor sets have the same class exactly when their quotient is the
-coboundary of a function continuous near `1`.** -/
+/-- *Two locally continuous factor sets have the same class exactly when their quotient is the
+coboundary of a function continuous near $`1`.* -/
 theorem locContCohomologyClass_eq_iff (α β : FactorSet G M) (hα : α.IsLocallyContinuous)
     (hβ : β.IsLocallyContinuous) :
     α.locContCohomologyClass hα = β.locContCohomologyClass hβ ↔
@@ -165,8 +171,8 @@ theorem locContCohomologyClass_trivial (h : (trivial G M).IsLocallyContinuous) :
   have hz : (trivial G M).toLCZ2 h = 0 := Subtype.ext (funext fun _ => by simp)
   rw [locContCohomologyClass_def, hz, map_zero]
 
-/-- **The class of a locally continuous factor set vanishes exactly when it is the coboundary of a
-function continuous near `1`.** -/
+/-- *The class of a locally continuous factor set vanishes exactly when it is the coboundary of a
+function continuous near $`1`.* -/
 theorem locContCohomologyClass_eq_zero_iff (α : FactorSet G M) (hα : α.IsLocallyContinuous) :
     α.locContCohomologyClass hα = 0 ↔
       ∃ x : G → M, (∀ᶠ g in 𝓝 1, ContinuousAt x g) ∧
@@ -175,8 +181,8 @@ theorem locContCohomologyClass_eq_zero_iff (α : FactorSet G M) (hα : α.IsLoca
     locContCohomologyClass_eq_iff]
   simp
 
-/-- The comparison map `H²(G, M) → H²_lc(G, M)` sends the continuous class of a continuous factor
-set to its locally continuous class. -/
+/-- The comparison map $`H^2(G, M) \to H^2_{\mathrm{lc}}(G, M)` sends the continuous class of a
+continuous factor set to its locally continuous class. -/
 @[simp]
 theorem H2ToLCH2_contCohomologyClass (α : FactorSet G M) (hα : Continuous ⇑α) :
     H2ToLCH2 G (Additive M) (α.contCohomologyClass hα) =
@@ -185,7 +191,7 @@ theorem H2ToLCH2_contCohomologyClass (α : FactorSet G M) (hα : Continuous ⇑�
     locContCohomologyClass_def, LCH2pi, QuotientAddGroup.mk'_apply]
   exact congrArg _ (Subtype.ext (by simp))
 
-/-- **Every class in `H²_lc(G, M)` is the class of a locally continuous factor set.** -/
+/-- *Every class in $`H^2_{\mathrm{lc}}(G, M)` is the class of a locally continuous factor set.* -/
 theorem exists_locContCohomologyClass_eq (c : LCH2 G (Additive M)) :
     ∃ (α : FactorSet G M) (hα : α.IsLocallyContinuous), α.locContCohomologyClass hα = c := by
   obtain ⟨z, rfl⟩ := QuotientAddGroup.mk'_surjective _ c
@@ -213,9 +219,10 @@ variable {E : Type*} [Group E] [TopologicalSpace E] [ContinuousMul G] [Continuou
   [ContinuousInv E]
   {S : _root_.GroupExtension M E G} (σ : S.Section) (hσ : σ 1 = 1) (hact : S.InducesAction)
 
-/-- When the copy of `M` is embedded, the conjugation function
-`k ↦ α (g, k) / α (g * k * g⁻¹, g)` of the factor set `α` of a section is continuous at `k` as soon
-as the section is continuous at `k` and at `g * k * g⁻¹`. -/
+/-- When the copy of {lean}`M` is embedded, the conjugation function
+$`k \mapsto \alpha(g, k) / \alpha(g \cdot k \cdot g^{-1}, g)` of the factor set $`\alpha` of a
+section is continuous at {lean}`k` as soon as the section is continuous at {lean}`k` and at
+$`g \cdot k \cdot g^{-1}`. -/
 theorem continuousAt_factorSet_conj (hinl : IsInducing S.inl) (g : G) {k : G}
     (h₁ : ContinuousAt σ k) (h₂ : ContinuousAt σ (g * k * g⁻¹)) :
     ContinuousAt (fun k => factorSet σ hσ hact (g, k) / factorSet σ hσ hact (g * k * g⁻¹, g))
@@ -231,9 +238,10 @@ theorem continuousAt_factorSet_conj (hinl : IsInducing S.inl) (g : G) {k : G}
   exact ((continuousAt_const.mul h₁).mul continuousAt_const).mul
     (h₂.comp (f := fun k => g * k * g⁻¹) (IsTopologicalGroup.continuous_conj g).continuousAt).inv
 
-/-- **The factor set of a section continuous near the identity is locally continuous.** If the copy
-of `M` is embedded and `σ` is a normalized section, continuous at every point of a neighbourhood of
-`1`, inducing the given action of `G` on `M`, then the factor set of `σ` is locally continuous. -/
+/-- *The factor set of a section continuous near the identity is locally continuous.* If the copy of
+{lean}`M` is embedded and {lean}`σ` is a normalized section, continuous at every point of a
+neighbourhood of $`1`, inducing the given action of {lean}`G` on {lean}`M`, then the factor set of
+{lean}`σ` is locally continuous. -/
 theorem isLocallyContinuous_factorSet (hinl : IsInducing S.inl)
     (hσc : ∀ᶠ g in 𝓝 1, ContinuousAt σ g) : (factorSet σ hσ hact).IsLocallyContinuous := by
   rw [FactorSet.isLocallyContinuous_iff]

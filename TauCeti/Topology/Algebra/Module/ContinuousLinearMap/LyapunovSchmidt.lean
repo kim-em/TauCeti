@@ -7,58 +7,66 @@ module
 
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Lyapunov–Schmidt reduction
 
-Let `L : E →L[R] F` be an operator and `P : F →L[R] Y` an auxiliary operator with `P ∘ L`
-invertible. Then `W = ker P` is a topological complement of the range of `L`
-(`ContinuousLinearMap.isTopCompl_range_ker_of_isInvertible_comp`), with the projection
-`Π : F →L[R] W` onto `W` along the range of `L`, and `K = (P ∘ L)⁻¹ P` is the left inverse of `L`
-along `W` (`ContinuousLinearMap.leftInverseAlong`). Every vector splits as `y = L (K y) + Π y`
-(`ContinuousLinearMap.apply_leftInverseAlong_add_projectionOntoL`), so the continuous linear
-equivalence `y ↦ (P y, Π y) : F ≃L[R] Y × W` is Mathlib's
-`ContinuousLinearEquiv.equivOfRightInverse` for `P` and its right inverse `L ∘ (P ∘ L)⁻¹`
-(`ContinuousLinearMap.snd_equivOfRightInverse_eq_projectionOntoL`). These facts about `L` and `P`
-alone are in `TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse`.
+Let $`L`, a continuous $`R`-linear map from $`E` to $`F`, be an operator and $`P`, a continuous
+$`R`-linear map from $`F` to $`Y`, an auxiliary operator with $`P \circ L` invertible. Then
+$`W = \ker P` is a topological complement of the range of $`L`
+({name}`ContinuousLinearMap.isTopCompl_range_ker_of_isInvertible_comp`), with the projection $`\Pi`,
+a continuous $`R`-linear map from $`F` to $`W`, onto $`W` along the range of $`L`, and
+$`K = (P \circ L)^{-1} P` is the left inverse of $`L` along $`W`
+({name}`ContinuousLinearMap.leftInverseAlong`). Every vector splits as $`y = L(K(y)) + \Pi(y)`
+({name}`ContinuousLinearMap.apply_leftInverseAlong_add_projectionOntoL`), so the continuous linear
+equivalence $`y \mapsto (P(y), \Pi(y))` from $`F` to $`Y \times W` is Mathlib's
+{name}`ContinuousLinearEquiv.equivOfRightInverse` for $`P` and its right inverse
+$`L \circ (P \circ L)^{-1}`
+({name}`ContinuousLinearMap.snd_equivOfRightInverse_eq_projectionOntoL`). These facts about $`L` and
+$`P` alone are in {module}`TauCeti.Topology.Algebra.Module.ContinuousLinearMap.LeftInverse`.
 
-This file studies an operator `[L B] : E × G → F`, `(x, σ) ↦ L x + B σ`, obtained by adding to `L`
-a second block `B : G →L[R] F`, in which `L` acts on fast variables `x` and `B` on slow variables
-`σ`. Solving for the fast variables reduces `[L B]` to the **reduced operator**
-`Π ∘ B : G →L[R] W`, the slow block followed by the projection onto the complement of the range
-of `L`. The reduction loses nothing. The map `i : σ ↦ (-K (B σ), σ)` and the inclusion `j` of
-`ker P` satisfy `[L B] (i σ) = j (Π (B σ))`, and this commutative square has the regularity
-property of Tau Ceti's API `LinearMap.kerEquivOfRegularity`, `LinearMap.cokerEquivOfRegularity`:
+This file studies an operator $`[L B] : E \times G \to F`, $`(x, \sigma) \mapsto L x + B \sigma`,
+obtained by adding to $`L` a second block $`B`, a continuous $`R`-linear map from $`G` to $`F`,, in
+which $`L` acts on fast variables $`x` and $`B` on slow variables $`\sigma`. Solving for the fast
+variables reduces $`[L \; B]` to the *reduced operator* $`\Pi \circ B`, a continuous $`R`-linear map
+from $`G` to $`W`,, the slow block followed by the projection onto the complement of the range of
+$`L`. The reduction loses nothing. The map $`i : \sigma \mapsto (-K(B(\sigma)), \sigma)` and the
+inclusion $`j` of $`\ker P` satisfy $`[L \; B](i(\sigma)) = j(\Pi(B(\sigma)))`, and this commutative
+square has the regularity property of Tau Ceti's API {name}`LinearMap.kerEquivOfRegularity`,
+{name}`LinearMap.cokerEquivOfRegularity`:
 
-* `L x + B σ = 0` exactly when `x = -K (B σ)` and `Π (B σ) = 0`
-  (`ContinuousLinearMap.coprod_apply_eq_zero_iff_of_isInvertible_comp`), so `i` identifies the
-  kernel of the reduced operator with that of `[L B]`;
-* `y` lies in the range of `[L B]` exactly when `Π y` lies in the range of the reduced operator
-  (`ContinuousLinearMap.mem_range_coprod_iff_of_isInvertible_comp`), and `j` identifies the
-  cokernels;
-* consequently `[L B]` and the reduced operator have the same index
-  (`ContinuousLinearMap.index_coprod_of_isInvertible_comp`);
-* hence `[L B]` is injective, respectively surjective, exactly when the reduced operator is
-  (`ContinuousLinearMap.injective_coprod_iff_of_isInvertible_comp`,
-  `ContinuousLinearMap.surjective_coprod_iff_of_isInvertible_comp`), and a right inverse `Q` of
-  the reduced operator gives the right inverse
-  `y ↦ (K (y - B (Q (Π y))), Q (Π y))` of `[L B]`
-  (`ContinuousLinearMap.coprod_comp_prod_eq_id_of_isInvertible_comp`).
+* $`L x + B \sigma = 0` exactly when $`x = -K(B(\sigma))` and $`\Pi(B(\sigma)) = 0`
+  ({forward}`ContinuousLinearMap.coprod_apply_eq_zero_iff_of_isInvertible_comp`), so $`i` identifies
+  the kernel of the reduced operator with that of $`[L \; B]`;
+* $`y` lies in the range of $`[L \; B]` exactly when $`\Pi y` lies in the range of the reduced
+  operator ({forward}`ContinuousLinearMap.mem_range_coprod_iff_of_isInvertible_comp`), and $`j`
+  identifies the cokernels;
+* consequently $`[L \; B]` and the reduced operator have the same index
+  ({forward}`ContinuousLinearMap.index_coprod_of_isInvertible_comp`);
+* hence $`[L \; B]` is injective, respectively surjective, exactly when the reduced operator is
+  ({forward}`ContinuousLinearMap.injective_coprod_iff_of_isInvertible_comp`,
+  {forward}`ContinuousLinearMap.surjective_coprod_iff_of_isInvertible_comp`), and a right inverse
+  $`Q` of the reduced operator gives the right inverse $`y \mapsto (K(y - B(Q(\Pi(y)))), Q(\Pi(y)))`
+  of $`[L \; B]` ({forward}`ContinuousLinearMap.coprod_comp_prod_eq_id_of_isInvertible_comp`).
 
 This is the linear algebra behind a Lyapunov–Schmidt reduction of a nonlinear equation
-`S(x, σ) = 0` whose derivative in the fast variables is injective with complemented range: the
-linearization `[L B]` of the full problem and the linearization `Π ∘ B` of the reduced problem
-have the same kernel and cokernel, so the reduced problem is Fredholm with the same index exactly
-when the full one is (`ContinuousLinearMap.isFredholm_coprod_iff_of_isInvertible_comp`, in
-`TauCeti.Analysis.Fredholm.SchurComplement`), and surjectivity, together with an explicit right
-inverse, passes from the reduced problem back to the full one. The reduced operator depends on
-`P` only through its kernel `W`.
+$`S(x, \sigma) = 0` whose derivative in the fast variables is injective with complemented range: the
+linearization $`[L \; B]` of the full problem and the linearization $`\Pi \circ B` of the reduced
+problem have the same kernel and cokernel, so the reduced problem is Fredholm with the same index
+exactly when the full one is
+({name (scope := "TauCeti.Analysis.Fredholm.SchurComplement")}`ContinuousLinearMap.isFredholm_coprod_iff_of_isInvertible_comp`,
+in {module -checked}`TauCeti.Analysis.Fredholm.SchurComplement`), and surjectivity, together with an
+explicit right inverse, passes from the reduced problem back to the full one. The reduced operator
+depends on $`P` only through its kernel $`W`.
 
 ## References
 
-* M. Golubitsky and D. G. Schaeffer, *Singularities and Groups in Bifurcation Theory*, Vol. I,
+* M. Golubitsky and D. G. Schaeffer, _Singularities and Groups in Bifurcation Theory_, Vol. I,
   Springer, 1985 (the Liapunov–Schmidt reduction).
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -75,13 +83,13 @@ variable {R E F G Y : Type*} [Ring R]
   [AddCommGroup Y] [TopologicalSpace Y] [Module R Y]
   {L : E →L[R] F} {P : F →L[R] Y}
 
-/-! ### Kernel, range, cokernel and index of `[L B]` -/
+/-! ### Kernel, range, cokernel and index of $`[L \; B]` -/
 
 variable {B : G →L[R] F}
 
-/-- **The Lyapunov–Schmidt reduction of `[L B]`.** If `P ∘ L` is invertible, then
-`L x + B σ = 0` exactly when `x = -(P ∘ L)⁻¹ P (B σ)` and the projection of `B σ` onto `ker P`
-along the range of `L` vanishes. -/
+/-- *The Lyapunov–Schmidt reduction of $`[L \; B]`.* If $`P \circ L` is invertible, then
+{lean}`L x + B σ = 0` exactly when $`x = -(P \circ L)^{-1} P (B \sigma)` and the projection of
+{lean}`B σ` onto $`\ker P` along the range of {lean}`L` vanishes. -/
 theorem coprod_apply_eq_zero_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible) {x : E}
     {σ : G} :
     L.coprod B (x, σ) = 0 ↔ x = -leftInverseAlong L P (B σ) ∧
@@ -90,10 +98,11 @@ theorem coprod_apply_eq_zero_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertib
   rw [coprod_apply, apply_add_eq_zero_iff h, ← Submodule.coe_projectionOntoL_apply,
     ZeroMemClass.coe_eq_zero]
 
-/-- The commutative square `[L B] (i σ) = j (Π (B σ))`, with `i σ = (-(P ∘ L)⁻¹ P (B σ), σ)` and
-`j` the inclusion of `ker P`, fed to Tau Ceti's regularity API (`LinearMap.kerEquivOfRegularity`,
-`LinearMap.cokerEquivOfRegularity`): it commutes, `i` is injective, it has the regularity
-property, and the ranges of `[L B]` and `j` span `F`. -/
+/-- The commutative square $`[L \; B](i(\sigma)) = j(\Pi(B(\sigma)))`, with
+$`i \sigma = (-(P \circ L)^{-1} P (B \sigma), \sigma)` and $`j` the inclusion of $`\ker P`, fed to
+Tau Ceti's regularity API ({name}`LinearMap.kerEquivOfRegularity`,
+{name}`LinearMap.cokerEquivOfRegularity`): it commutes, $`i` is injective, it has the regularity
+property, and the ranges of $`[L \; B]` and $`j` span {lean}`F`. -/
 private theorem regularity_coprod_of_isInvertible_comp (h : (P ∘L L).IsInvertible) :
     (∀ σ, (L.coprod B : E × G →ₗ[R] F)
         ((leftInverseAlong L P ∘L (-B)).prod (.id R G) σ) =
@@ -114,9 +123,9 @@ private theorem regularity_coprod_of_isInvertible_comp (h : (P ∘L L).IsInverti
     rintro _ ⟨x, rfl⟩
     exact ⟨(x, 0), by simp⟩
 
-/-- **The range of `[L B]`.** If `P ∘ L` is invertible, `y` lies in the range of
-`(x, σ) ↦ L x + B σ` exactly when its projection onto `ker P` along the range of `L` lies in the
-range of the reduced operator `Π ∘ B`. -/
+/-- *The range of $`[L \; B]`.* If $`P \circ L` is invertible, {lean}`y` lies in the range of
+$`(x, \sigma) \mapsto L x + B \sigma` exactly when its projection onto $`\ker P` along the range of
+{lean}`L` lies in the range of the reduced operator $`\Pi \circ B`. -/
 theorem mem_range_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible) {y : F} :
     y ∈ (L.coprod B).range ↔
       P.ker.projectionOntoL L.range (isTopCompl_range_ker_of_isInvertible_comp h).symm y ∈
@@ -130,11 +139,11 @@ theorem mem_range_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible) 
   conv_lhs => rw [← apply_leftInverseAlong_add_projectionOntoL h y]
   exact Submodule.add_mem_iff_right _ hL
 
-/-- **The index of `[L B]` is that of the reduced operator.** If `P ∘ L` is invertible, the
-operator `(x, σ) ↦ L x + B σ` and the reduced operator `Π ∘ B` have isomorphic kernels and
-cokernels (`LinearMap.kerEquivOfRegularity`, `LinearMap.cokerEquivOfRegularity`), so they have
-the same index. No finiteness is assumed: when a kernel or cokernel is infinite-dimensional,
-both indices take the same junk value. -/
+/-- *The index of $`[L \; B]` is that of the reduced operator.* If $`P \circ L` is invertible, the
+operator $`(x, \sigma) \mapsto L x + B \sigma` and the reduced operator $`\Pi \circ B` have
+isomorphic kernels and cokernels ({name}`LinearMap.kerEquivOfRegularity`,
+{name}`LinearMap.cokerEquivOfRegularity`), so they have the same index. No finiteness is assumed:
+when a kernel or cokernel is infinite-dimensional, both indices take the same junk value. -/
 theorem index_coprod_of_isInvertible_comp (h : (P ∘L L).IsInvertible) :
     (L.coprod B).index =
       (P.ker.projectionOntoL L.range (isTopCompl_range_ker_of_isInvertible_comp h).symm ∘L
@@ -143,7 +152,7 @@ theorem index_coprod_of_isInvertible_comp (h : (P ∘L L).IsInvertible) :
   rw [index_def, index_def]
   exact (LinearMap.index_eq_of_regularity hcomm hi P.ker.injective_subtype hreg hsup).symm
 
-/-- `[L B]` is injective exactly when the reduced operator `Π ∘ B` is. -/
+/-- $`[L \; B]` is injective exactly when the reduced operator $`\Pi \circ B` is. -/
 theorem injective_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible) :
     Injective (L.coprod B) ↔
       Injective (P.ker.projectionOntoL L.range
@@ -153,7 +162,7 @@ theorem injective_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible) 
   exact (LinearMap.kerEquivOfRegularity hcomm hi P.ker.injective_subtype
     hreg).toEquiv.subsingleton_congr.symm
 
-/-- `[L B]` is surjective exactly when the reduced operator `Π ∘ B` is. -/
+/-- $`[L \; B]` is surjective exactly when the reduced operator $`\Pi \circ B` is. -/
 theorem surjective_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible) :
     Surjective (L.coprod B) ↔
       Surjective (P.ker.projectionOntoL L.range
@@ -163,9 +172,10 @@ theorem surjective_coprod_iff_of_isInvertible_comp (h : (P ∘L L).IsInvertible)
     exact ⟨σ, hσ.trans (Submodule.projectionOntoL_apply_left _ w)⟩
   · exact (mem_range_coprod_iff_of_isInvertible_comp h).2 (hs _)
 
-/-- **A right inverse of `[L B]` from one of the reduced operator.** If `P ∘ L` is invertible and
-`Q` is a right inverse of the reduced operator `Π ∘ B`, then
-`y ↦ ((P ∘ L)⁻¹ P (y - B (Q (Π y))), Q (Π y))` is a right inverse of `(x, σ) ↦ L x + B σ`. -/
+/-- *A right inverse of $`[L \; B]` from one of the reduced operator.* If $`P \circ L` is invertible
+and {lean}`Q` is a right inverse of the reduced operator $`\Pi \circ B`, then
+$`y \mapsto ((P \circ L)^{-1} P(y - B(Q(\Pi(y)))), Q(\Pi(y)))` is a right inverse of
+$`(x, \sigma) \mapsto L x + B \sigma`. -/
 theorem coprod_comp_prod_eq_id_of_isInvertible_comp (h : (P ∘L L).IsInvertible)
     {Q : P.ker →L[R] G}
     (hQ : (P.ker.projectionOntoL L.range (isTopCompl_range_ker_of_isInvertible_comp h).symm ∘L
@@ -185,9 +195,9 @@ theorem coprod_comp_prod_eq_id_of_isInvertible_comp (h : (P ∘L L).IsInvertible
   simp only [comp_apply, prod_apply, coprod_apply, sub_apply, id_apply]
   rw [apply_leftInverseAlong_eq_self_of_projectionOntoL_eq_zero h hy, sub_add_cancel]
 
-/-- **A right inverse of the reduced operator from one of `[L B]`.** If `P ∘ L` is invertible and
-`Q` is a right inverse of `(x, σ) ↦ L x + B σ`, then `w ↦ (Q w).2` is a right inverse of the
-reduced operator `Π ∘ B`. -/
+/-- *A right inverse of the reduced operator from one of $`[L \; B]`.* If $`P \circ L` is invertible
+and {lean}`Q` is a right inverse of $`(x, \sigma) \mapsto L x + B \sigma`, then
+{lean}`fun w ↦ (Q w).2` is a right inverse of the reduced operator $`\Pi \circ B`. -/
 theorem comp_snd_comp_eq_id_of_isInvertible_comp (h : (P ∘L L).IsInvertible) {Q : F →L[R] E × G}
     (hQ : L.coprod B ∘L Q = .id R F) :
     (P.ker.projectionOntoL L.range (isTopCompl_range_ker_of_isInvertible_comp h).symm ∘L B) ∘L

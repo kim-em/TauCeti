@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import TauCeti.Topology.Algebra.Module.Equiv.SMul
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertibility of continuous linear maps: persistence, products, and completeness
@@ -22,67 +25,71 @@ without completeness or continuity of the original family, and are useful when d
 inverse families. The difference of two inverses satisfies the resolvent identity, which
 controls variation of inverse operators by variation of the original operators.
 
-Over a semifield, multiplying a map by a nonzero scalar `c` preserves invertibility, and the inverse
-of `c • f` is `c⁻¹ • f.inverse`, also for `c` from a subfield of the scalars; this is how the
-inverse of a positively homogeneous family of maps is seen to be homogeneous of the opposite
-degree. For such a nonzero scalar `c` with `c - A` invertible, `1 - A / c` is a unit
-(`ContinuousLinearMap.isUnit_one_add_neg_inv_smul`). Scaling the identity by a nonzero scalar `c`
-from a group with zero acting on the space, such as complex multiplication on `ℂ` viewed as a
-real-linear map, is invertible (`ContinuousLinearMap.isUnit_smul_id_of_ne_zero`). On a
-topological division semiring, `a ↦ a • c` is invertible exactly when `c ≠ 0`
-(`ContinuousLinearMap.isInvertible_toSpanSingleton_iff`).
+Over a semifield, multiplying a map by a nonzero scalar $`c` preserves invertibility, and the
+inverse of $`c \cdot f` is $`c^{-1} \cdot \operatorname{inverse}(f)`, also for $`c` from a subfield
+of the scalars; this is how the inverse of a positively homogeneous family of maps is seen to be
+homogeneous of the opposite degree. For such a nonzero scalar $`c` with $`c - A` invertible,
+$`1 - A / c` is a unit ({forward}`ContinuousLinearMap.isUnit_one_add_neg_inv_smul`). Scaling the
+identity by a nonzero scalar $`c` from a group with zero acting on the space, such as complex
+multiplication on $`\mathbb{C}` viewed as a real-linear map, is invertible
+({forward}`ContinuousLinearMap.isUnit_smul_id_of_ne_zero`). On a topological division semiring,
+$`a \mapsto a \cdot c` is invertible exactly when $`c \ne 0`
+({forward}`ContinuousLinearMap.isInvertible_toSpanSingleton_iff`).
 
 A one-sided inverse of an invertible map is its inverse
-(`ContinuousLinearMap.IsInvertible.eq_inverse_of_comp_eq_id_left` and `_right`). A composite
-`g ∘L f` with `g` injective is invertible exactly when both factors are
-(`ContinuousLinearMap.isInvertible_comp_iff_of_injective_left`), without any dimension or
-completeness assumption; this is how invertibility of a derivative of a composite passes to
-the factors.
+({forward}`ContinuousLinearMap.IsInvertible.eq_inverse_of_comp_eq_id_left` and
+{forward}`ContinuousLinearMap.IsInvertible.eq_inverse_of_comp_eq_id_right`). A
+composite $`g \circ f` with $`g` injective is invertible exactly when both factors are
+({forward}`ContinuousLinearMap.isInvertible_comp_iff_of_injective_left`), without any dimension or
+completeness assumption; this is how invertibility of a derivative of a composite passes to the
+factors.
 
-An invertible map is a continuous linear equivalence whose inverse is `ContinuousLinearMap.inverse`
-(`ContinuousLinearMap.IsInvertible.toContinuousLinearEquiv`), so it can be used with API stated for
-continuous linear equivalences, such as Schur complements of block operators.
+An invertible map is a continuous linear equivalence whose inverse is
+{name}`ContinuousLinearMap.inverse`
+({forward}`ContinuousLinearMap.IsInvertible.toContinuousLinearEquiv`), so it can be used with API
+stated for continuous linear equivalences, such as Schur complements of block operators.
 
 An endomorphism is invertible exactly when it is a unit of the endomorphism ring
-(`ContinuousLinearMap.isInvertible_iff_isUnit`), and two invertible maps determine a transition
-unit (`ContinuousLinearMap.IsInvertible.transitionUnit`). A map is invertible exactly when its
-negation is (`ContinuousLinearMap.isInvertible_neg_iff`), so a difference `f - g` is invertible
-exactly when `g - f` is (`ContinuousLinearMap.isInvertible_sub_comm`).
+({forward}`ContinuousLinearMap.isInvertible_iff_isUnit`), and two invertible maps determine a
+transition unit ({forward}`ContinuousLinearMap.IsInvertible.transitionUnit`). A map is invertible
+exactly when its negation is ({forward}`ContinuousLinearMap.isInvertible_neg_iff`), so a difference
+$`f - g` is invertible exactly when $`g - f` is
+({forward}`ContinuousLinearMap.isInvertible_sub_comm`).
 
-The identity map is invertible (`ContinuousLinearMap.isInvertible_id`), and so is a map agreeing
-pointwise with an equality cast (`ContinuousLinearMap.isInvertible_of_eq_cast`), including zero
-modules.
+The identity map is invertible ({forward}`ContinuousLinearMap.isInvertible_id`), and so is a map
+agreeing pointwise with an equality cast ({forward}`ContinuousLinearMap.isInvertible_of_eq_cast`),
+including zero modules.
 
-The file also records that the product `f.prodMap g` of two continuous linear maps is invertible
-exactly when both factors are, which is how block-diagonal second derivatives on a product space
-are shown to be invertible. More generally, a map `M₁ × M₂ → M₁ × M₃` which preserves the first
-coordinate is block lower triangular, and it is invertible exactly when its diagonal block
-`M₂ → M₃` is. This is the shape of the differential of a fibre-preserving map between vector
-bundles over the same base, read in bundle charts. Symmetrically, a map `M₁ × M₂ → M₃ × M₂` which
-preserves the second coordinate is invertible exactly when its diagonal block `M₁ → M₃` is
-(`ContinuousLinearMap.isInvertible_iff_of_snd_comp_eq`). Two invertible maps on `M₁ × M₂` which
-agree on `M₁` have mutually inverse diagonal blocks `M₂ → M₂`
-(`ContinuousLinearMap.IsInvertible.snd_comp_inverse_comp_inr_comp_snd_comp_inverse_comp_inr`).
+The file also records that the product $`\operatorname{prodMap}(f, g)` of two continuous linear maps
+is invertible exactly when both factors are, which is how block-diagonal second derivatives on a
+product space are shown to be invertible. More generally, a map $`M_1 \times M_2 \to M_1 \times M_3`
+which preserves the first coordinate is block lower triangular, and it is invertible exactly when
+its diagonal block $`M_2 \to M_3` is. This is the shape of the differential of a fibre-preserving
+map between vector bundles over the same base, read in bundle charts. Symmetrically, a map
+$`M_1 \times M_2 \to M_3 \times M_2` which preserves the second coordinate is invertible exactly
+when its diagonal block $`M_1 \to M_3` is
+({forward}`ContinuousLinearMap.isInvertible_iff_of_snd_comp_eq`). Two invertible maps on
+$`M_1 \times M_2` which agree on $`M_1` have mutually inverse diagonal blocks $`M_2 \to M_2`
+({forward}`ContinuousLinearMap.IsInvertible.snd_comp_inverse_comp_inr_comp_snd_comp_inverse_comp_inr`).
 Pairing a map with the zero map into a one-point module does not change its invertibility
-(`ContinuousLinearMap.isInvertible_zero_prod_iff`).
-For a continuous linear map `B : M → N`, the map `(u, l) ↦ (B u + l, u)` from `M × N` to `N × M`
-is invertible
-(`ContinuousLinearMap.isInvertible_coprod_id_prod_fst`).
+({forward}`ContinuousLinearMap.isInvertible_zero_prod_iff`). For a continuous linear map
+$`B : M \to N`, the map $`(u, l) \mapsto (B u + l, u)` from $`M \times N` to $`N \times M` is
+invertible ({forward}`ContinuousLinearMap.isInvertible_coprod_id_prod_fst`).
 
 Between uniformly topologized modules an invertible continuous linear map transfers
 completeness from the codomain to the domain, because its inverse is a uniform homeomorphism.
 
-An invertible map restricts to an invertible map between submodules `p` and `q` as soon as its
-inverse maps `q` into `p` (`ContinuousLinearMap.IsInvertible.restrictOfTower`), and the inverse of
-the restriction is the restriction of the inverse
-(`ContinuousLinearMap.IsInvertible.coe_inverse_restrictOfTower_apply`). The same holds for a map
-`f` defined only on a larger submodule `P ⊇ p`, composed with the inclusion of `p` and corestricted
-to `q` (`ContinuousLinearMap.IsInvertible.codRestrictOfTower_comp`,
-`ContinuousLinearMap.IsInvertible.coe_inverse_codRestrictOfTower_comp_apply`).
+An invertible map restricts to an invertible map between submodules $`p` and $`q` as soon as its
+inverse maps $`q` into $`p` ({forward}`ContinuousLinearMap.IsInvertible.restrictOfTower`), and the
+inverse of the restriction is the restriction of the inverse
+({forward}`ContinuousLinearMap.IsInvertible.coe_inverse_restrictOfTower_apply`). The same holds for
+a map $`f` defined only on a larger submodule $`P \supseteq p`, composed with the inclusion of $`p`
+and corestricted to $`q` ({forward}`ContinuousLinearMap.IsInvertible.codRestrictOfTower_comp`,
+{forward}`ContinuousLinearMap.IsInvertible.coe_inverse_codRestrictOfTower_comp_apply`).
 
-The rectangular Jacobson identity says that `1 - u ∘ v` and `1 - v ∘ u` are invertible together,
-even for maps between different modules. It transports invertibility from an operator to its
-extension through a continuous linear retract, without any choice of complementary submodule.
+The rectangular Jacobson identity says that $`1 - u \circ v` and $`1 - v \circ u` are invertible
+together, even for maps between different modules. It transports invertibility from an operator to
+its extension through a continuous linear retract, without any choice of complementary submodule.
 -/
 
 public section
@@ -93,7 +100,7 @@ open scoped Topology
 namespace ContinuousLinearMap
 
 /-- The identity map is invertible: it is the coercion of the identity equivalence
-`ContinuousLinearEquiv.refl`. -/
+{name}`ContinuousLinearEquiv.refl`. -/
 @[simp]
 theorem isInvertible_id {R M : Type*} [Semiring R] [TopologicalSpace M] [AddCommMonoid M]
     [Module R M] : (ContinuousLinearMap.id R M).IsInvertible := by
@@ -127,13 +134,13 @@ variable {R E F : Type*} [Semiring R]
   [TopologicalSpace E] [AddCommMonoid E] [Module R E]
   [TopologicalSpace F] [AddCommMonoid F] [Module R F]
 
-/-- The transition automorphism `S.inverse ∘L T` in `(E →L[R] E)ˣ` between two invertible
-continuous linear maps `S, T : E →L[R] F`. -/
+/-- The transition automorphism {lean}`S.inverse ∘L T` in {lean}`(E →L[R] E)ˣ` between two
+invertible continuous linear maps {lean}`S`, {lean}`T` : {lean}`E →L[R] F`. -/
 noncomputable def IsInvertible.transitionUnit {S T : E →L[R] F}
     (hS : S.IsInvertible) (hT : T.IsInvertible) : (E →L[R] E)ˣ :=
   (isInvertible_iff_isUnit.1 (hS.inverse.comp hT)).unit
 
-/-- Coercing `hS.transitionUnit hT` to `E →L[R] E` gives `S.inverse ∘L T`. -/
+/-- Coercing {lean}`hS.transitionUnit hT` to {lean}`E →L[R] E` gives {lean}`S.inverse ∘L T`. -/
 @[simp]
 theorem IsInvertible.val_transitionUnit {S T : E →L[R] F}
     (hS : S.IsInvertible) (hT : T.IsInvertible) :
@@ -169,7 +176,7 @@ theorem isInvertible_neg_iff {f : E →L[R] F} : (-f).IsInvertible ↔ f.IsInver
   have h : -f = (ContinuousLinearEquiv.neg R : F ≃L[R] F) ∘L f := by ext; simp
   rw [h, isInvertible_equiv_comp]
 
-/-- A difference `f - g` is invertible exactly when `g - f` is. -/
+/-- A difference $`f - g` is invertible exactly when $`g - f` is. -/
 theorem isInvertible_sub_comm {f g : E →L[R] F} : (f - g).IsInvertible ↔ (g - f).IsInvertible := by
   rw [← isInvertible_neg_iff, neg_sub]
 
@@ -181,10 +188,11 @@ variable {R S M N : Type*} [Semiring R] [Semiring S] [SMul R S]
   [TopologicalSpace M] [AddCommMonoid M] [Module R M] [Module S M] [IsScalarTower R S M]
   [TopologicalSpace N] [AddCommMonoid N] [Module R N] [Module S N] [IsScalarTower R S N]
 
-/-- Let `f` be invertible, mapping the submodule `p` into the submodule `q`, and suppose that `x`
-lies in `p` whenever `f x` lies in `q`. Then the restriction `p →L[R] q` of `f` is invertible:
-the inverse of `f` maps `q` into `p`. The submodules may be over a larger ring `S` of scalars, for
-example complex subspaces for a real-linear `f`. -/
+/-- Let {lean}`f` be invertible, mapping the submodule {lean}`p` into the submodule {lean}`q`, and
+suppose that $`x` lies in {lean}`p` whenever $`f(x)` lies in {lean}`q`. Then the restriction
+{lean}`p →L[R] q` of {lean}`f` is invertible: the inverse of {lean}`f` maps {lean}`q` into
+{lean}`p`. The submodules may be over a larger ring {lean}`S` of scalars, for example complex
+subspaces for a real-linear {lean}`f`. -/
 theorem IsInvertible.restrictOfTower {f : M →L[R] N} (hf : f.IsInvertible) {p : Submodule S M}
     {q : Submodule S N} (h : ∀ x ∈ p, f x ∈ q) (hq : ∀ x, f x ∈ q → x ∈ p) :
     (f.restrictOfTower h).IsInvertible := by
@@ -193,8 +201,8 @@ theorem IsInvertible.restrictOfTower {f : M →L[R] N} (hf : f.IsInvertible) {p 
   · simpa using hf.self_apply_inverse (y : N)
   · simpa using hf.inverse_apply_self (y : M)
 
-/-- The inverse of the restriction of an invertible map `f` to submodules `p` and `q` is the
-restriction of the inverse of `f`. -/
+/-- The inverse of the restriction of an invertible map {lean}`f` to submodules {lean}`p` and
+{lean}`q` is the restriction of the inverse of {lean}`f`. -/
 @[simp]
 theorem IsInvertible.coe_inverse_restrictOfTower_apply {f : M →L[R] N} (hf : f.IsInvertible)
     {p : Submodule S M} {q : Submodule S N} (h : ∀ x ∈ p, f x ∈ q)
@@ -206,11 +214,12 @@ theorem IsInvertible.coe_inverse_restrictOfTower_apply {f : M →L[R] N} (hf : f
 variable {X : Type*} [TopologicalSpace X] [AddCommMonoid X] [Module R X] [Module S X]
   [IsScalarTower R S X]
 
-/-- Let `p ≤ P` be submodules, `f : P →L[R] N` invertible and `ι : p →L[R] P` the inclusion.
-Suppose that `f` maps `p` into the submodule `q`, and that `x` lies in `p` whenever `f x` lies in
-`q`. Then the corestriction `p →L[R] q` of `f ∘L ι` is invertible: the inverse of `f` maps `q`
-into `p`. This is `ContinuousLinearMap.IsInvertible.restrictOfTower` for a map defined only on the
-larger submodule `P`. -/
+/-- Let $`p \le P` be submodules, {lean}`f : P →L[R] N` invertible and {lean}`ι : p →L[R] P` the
+inclusion. Suppose that {lean}`f` maps {lean}`p` into the submodule {lean}`q`, and that $`x` lies in
+{lean}`p` whenever $`f(x)` lies in {lean}`q`. Then the corestriction {lean}`p →L[R] q` of
+{lean}`f ∘L ι` is invertible: the inverse of {lean}`f` maps {lean}`q` into {lean}`p`. This is
+{name}`ContinuousLinearMap.IsInvertible.restrictOfTower` for a map defined only on the larger
+submodule {lean}`P`. -/
 theorem IsInvertible.codRestrictOfTower_comp {P p : Submodule S X} {f : P →L[R] N}
     (hf : f.IsInvertible) {ι : p →L[R] P} (hι : ∀ x, (ι x : X) = x) {q : Submodule S N}
     (h : ∀ x, f (ι x) ∈ q) (hq : ∀ x, f x ∈ q → (x : X) ∈ p) :
@@ -227,8 +236,8 @@ theorem IsInvertible.codRestrictOfTower_comp {P p : Submodule S X} {f : P →L[R
   · exact Subtype.ext <| by simp [hg, hf.self_apply_inverse]
   · exact hinj <| by simp [hg, hf.inverse_apply_self]
 
-/-- The inverse of the corestriction of `f ∘L ι`, for `f` invertible on `P` and `ι` the inclusion
-of `p ≤ P`, is the inverse of `f`. -/
+/-- The inverse of the corestriction of {lean}`f ∘L ι`, for {lean}`f` invertible on {lean}`P` and
+{lean}`ι` the inclusion of $`p \le P`, is the inverse of {lean}`f`. -/
 @[simp]
 theorem IsInvertible.coe_inverse_codRestrictOfTower_comp_apply {P p : Submodule S X}
     {f : P →L[R] N} (hf : f.IsInvertible) {ι : p →L[R] P} (hι : ∀ x, (ι x : X) = x)
@@ -265,8 +274,8 @@ section ToContinuousLinearEquiv
 variable {R M M₂ : Type*} [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Module R M]
   [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂] {f : M →L[R] M₂}
 
-/-- An invertible continuous linear map `f` as a continuous linear equivalence, with inverse
-`ContinuousLinearMap.inverse f`. -/
+/-- An invertible continuous linear map {lean}`f` as a continuous linear equivalence, with inverse
+{lean}`ContinuousLinearMap.inverse f`. -/
 noncomputable def IsInvertible.toContinuousLinearEquiv (hf : f.IsInvertible) : M ≃L[R] M₂ :=
   .ofContinuousLinearMap f f.inverse hf.self_comp_inverse hf.inverse_comp_self
 
@@ -299,12 +308,13 @@ variable {R M₁ M₂ M₃ : Type*} [Semiring R]
   [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂]
   [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R M₃]
 
-/-- A composite `g ∘L f` whose outer factor `g` is injective is invertible exactly when both
-factors are. Neither finite-dimensionality nor completeness is required.
+/-- A composite {lean}`g ∘L f` whose outer factor {lean}`g` is injective is invertible exactly when
+both factors are. Neither finite-dimensionality nor completeness is required.
 
-The forward implication rests on Mathlib's `Topology.IsQuotientMap.of_comp`, which makes `g` a
-quotient map when `g ∘L f` is invertible, and `isHomeomorph_iff_isQuotientMap_injective`, which
-makes the injective quotient map `g` a homeomorphism. -/
+The forward implication rests on Mathlib's {name}`Topology.IsQuotientMap.of_comp`, which makes
+{lean}`g` a quotient map when {lean}`g ∘L f` is invertible, and
+{name}`isHomeomorph_iff_isQuotientMap_injective`, which makes the injective quotient map {lean}`g` a
+homeomorphism. -/
 @[simp]
 theorem isInvertible_comp_iff_of_injective_left {f : M₁ →L[R] M₂} {g : M₂ →L[R] M₃}
     (hg : Function.Injective g) : (g ∘L f).IsInvertible ↔ f.IsInvertible ∧ g.IsInvertible := by
@@ -374,8 +384,8 @@ theorem isInvertible_smul_iff {c : 𝕜} (hc : c ≠ 0) {f : M →L[𝕜] M₂} 
     (c • f).IsInvertible ↔ f.IsInvertible := by
   rw [smul_eq_smulLeft_comp hc, isInvertible_equiv_comp]
 
-/-- The inverse of `c • f` is `c⁻¹ • f.inverse`. This holds for every scalar: both sides vanish
-when `c = 0` or when `f` is not invertible. -/
+/-- The inverse of $`c \cdot f` is {lean}`c⁻¹ • f.inverse`. This holds for every scalar: both sides
+vanish when $`c = 0` or when {lean}`f` is not invertible. -/
 theorem inverse_smul (c : 𝕜) (f : M →L[𝕜] M₂) : (c • f).inverse = c⁻¹ • f.inverse := by
   rcases eq_or_ne c 0 with rfl | hc
   · -- `zero_smul` is unavailable here: `M →L[𝕜] M₂` is a `𝕜`-module only under
@@ -389,8 +399,8 @@ theorem inverse_smul (c : 𝕜) (f : M →L[𝕜] M₂) : (c • f).inverse = c�
     (ContinuousLinearEquiv.symm_apply_eq _ (y := c⁻¹ • y)).2 (by simp [smul_smul, hc]),
     map_smul, smul_apply]
 
-/-- The inverse of `c • f` is `c⁻¹ • f.inverse` also for a scalar `c` from a subfield `S` of the
-scalars of `f`, such as a real multiple of a complex-linear map. -/
+/-- The inverse of $`c \cdot f` is {lean}`c⁻¹ • f.inverse` also for a scalar {lean}`c` from a
+subfield {lean}`S` of the scalars of {lean}`f`, such as a real multiple of a complex-linear map. -/
 theorem inverse_smul_of_isScalarTower {S : Type*} [Semifield S] [Algebra S 𝕜]
     [Module S M] [IsScalarTower S 𝕜 M] [ContinuousConstSMul S M]
     [Module S M₂] [IsScalarTower S 𝕜 M₂] [ContinuousConstSMul S M₂]
@@ -401,8 +411,8 @@ theorem inverse_smul_of_isScalarTower {S : Type*} [Semifield S] [Algebra S 𝕜]
     map_inv₀]
 
 omit [ContinuousConstSMul 𝕜 M] in
-/-- Multiplying a continuous linear map by a nonzero scalar `c` from a subfield `S` of its scalars,
-such as a real multiple of a complex-linear map, does not change its invertibility. -/
+/-- Multiplying a continuous linear map by a nonzero scalar {lean}`c` from a subfield {lean}`S` of
+its scalars, such as a real multiple of a complex-linear map, does not change its invertibility. -/
 @[simp]
 theorem isInvertible_smul_iff_of_isScalarTower {S : Type*} [Semifield S] [Algebra S 𝕜]
     [Module S M₂] [IsScalarTower S 𝕜 M₂] [ContinuousConstSMul S M₂] {c : S} (hc : c ≠ 0)
@@ -418,15 +428,15 @@ variable {𝕜 S M : Type*} [Field 𝕜] [Field S] [Algebra S 𝕜]
   [TopologicalSpace M] [AddCommGroup M] [Module 𝕜 M] [IsTopologicalAddGroup M]
   [ContinuousConstSMul 𝕜 M] [Module S (M →L[𝕜] M)] [IsScalarTower S 𝕜 (M →L[𝕜] M)]
 
-/-- For a nonzero scalar `c` from a subfield `S` of the scalars, such as a real shift of a
-complex-linear map, `1 - A / c = c⁻¹ (c - A)`. -/
+/-- For a nonzero scalar {lean}`c` from a subfield {lean}`S` of the scalars, such as a real shift of
+a complex-linear map, $`1 - A / c = c^{-1} (c - A)`. -/
 theorem one_add_neg_inv_smul_eq {c : S} (hc : c ≠ 0) (A : M →L[𝕜] M) :
     1 + (-c⁻¹) • A = (algebraMap S 𝕜 c)⁻¹ • (algebraMap S 𝕜 c • (1 : M →L[𝕜] M) - A) := by
   rw [← map_inv₀, algebraMap_smul, algebraMap_smul, smul_sub, smul_smul, inv_mul_cancel₀ hc,
     one_smul, neg_smul, ← sub_eq_add_neg]
 
-/-- For a nonzero scalar `c` from a subfield `S` of the scalars with `c - A` invertible,
-`1 - A / c` is a unit. -/
+/-- For a nonzero scalar {lean}`c` from a subfield {lean}`S` of the scalars with $`c - A`
+invertible, $`1 - A / c` is a unit. -/
 theorem isUnit_one_add_neg_inv_smul {c : S} (hc : c ≠ 0) {A : M →L[𝕜] M}
     (h : (algebraMap S 𝕜 c • (1 : M →L[𝕜] M) - A).IsInvertible) :
     IsUnit (1 + (-c⁻¹) • A) := by
@@ -441,9 +451,9 @@ section SMulId
 variable {R S M : Type*} [Semiring R] [GroupWithZero S] [TopologicalSpace M] [AddCommMonoid M]
   [Module R M] [DistribMulAction S M] [SMulCommClass R S M] [ContinuousConstSMul S M]
 
-/-- Scaling the identity by a nonzero scalar `c` is invertible, with inverse scaling by `c⁻¹`. The
-scalars need not commute with operators: for example, multiplication by a nonzero complex number
-is an invertible real-linear map of `ℂ`. -/
+/-- Scaling the identity by a nonzero scalar {lean}`c` is invertible, with inverse scaling by
+$`c^{-1}`. The scalars need not commute with operators: for example, multiplication by a nonzero
+complex number is an invertible real-linear map of $`\mathbb{C}`. -/
 theorem isUnit_smul_id_of_ne_zero {c : S} (hc : c ≠ 0) :
     IsUnit (c • ContinuousLinearMap.id R M) := by
   have := SMulCommClass.symm R S M
@@ -456,8 +466,8 @@ section ToSpanSingleton
 
 variable {𝕜 : Type*} [DivisionSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousMul 𝕜]
 
-/-- On a topological division semiring, the continuous linear map `a ↦ a • c` is invertible
-exactly when `c ≠ 0`. -/
+/-- On a topological division semiring, the continuous linear map $`a \mapsto a \cdot c` is
+invertible exactly when $`c \ne 0`. -/
 @[simp]
 theorem isInvertible_toSpanSingleton_iff {c : 𝕜} :
     (toSpanSingleton 𝕜 c).IsInvertible ↔ c ≠ 0 := by
@@ -467,8 +477,8 @@ theorem isInvertible_toSpanSingleton_iff {c : 𝕜} :
     exact not_subsingleton 𝕜 h.1
   all_goals ext; simp [hc]
 
-/-- On a topological division semiring, a continuous linear map `𝕜 → 𝕜` is invertible exactly
-when it is nonzero, since it is `a ↦ a • f 1`. -/
+/-- On a topological division semiring, a continuous linear map $`\mathbb{k} \to \mathbb{k}` is
+invertible exactly when it is nonzero, since it is $`a \mapsto a \cdot f 1`. -/
 theorem isInvertible_iff_ne_zero {f : 𝕜 →L[𝕜] 𝕜} : f.IsInvertible ↔ f ≠ 0 := by
   have hf : f = toSpanSingleton 𝕜 (f 1) := ext_ring (by simp)
   rw [hf, isInvertible_toSpanSingleton_iff, ← hf]
@@ -480,7 +490,7 @@ section SMulIdSemifield
 
 variable {𝕜 : Type*} [Semifield 𝕜] [TopologicalSpace 𝕜] [ContinuousMul 𝕜]
 
-/-- On a topological semifield, `c • id` is invertible exactly when `c ≠ 0`. -/
+/-- On a topological semifield, $`c \cdot id` is invertible exactly when $`c \ne 0`. -/
 @[simp]
 theorem isInvertible_smul_id_iff {c : 𝕜} :
     (c • ContinuousLinearMap.id 𝕜 𝕜).IsInvertible ↔ c ≠ 0 := by
@@ -497,7 +507,7 @@ variable {R M₁ M₂ M₃ M₄ : Type*} [Semiring R]
   [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R M₃]
   [TopologicalSpace M₄] [AddCommMonoid M₄] [Module R M₄]
 
-/-- The product `f.prodMap g` of two continuous linear maps is invertible exactly when both
+/-- The product {lean}`f.prodMap g` of two continuous linear maps is invertible exactly when both
 factors are. -/
 @[simp]
 theorem isInvertible_prodMap_iff {f : M₁ →L[R] M₂} {g : M₃ →L[R] M₄} :
@@ -541,9 +551,10 @@ variable {R M₁ M₂ M₃ : Type*} [Semiring R]
   [TopologicalSpace M₂] [AddCommGroup M₂] [Module R M₂]
   [TopologicalSpace M₃] [AddCommGroup M₃] [Module R M₃] [IsTopologicalAddGroup M₃]
 
-/-- A continuous linear map `T : M₁ × M₂ → M₁ × M₃` which preserves the first coordinate is block
-lower triangular, `T (a, b) = (a, C a + K b)`, so it is invertible exactly when its diagonal block
-`K = snd ∘ T ∘ inr : M₂ → M₃` is. -/
+/-- A continuous linear map $`T : M_1 \times M_2 \to M_1 \times M_3` which preserves the first
+coordinate is block lower triangular, $`T(a, b) = (a, C(a) + K(b))`, so it is invertible exactly
+when its diagonal block $`K = \operatorname{snd} \circ T \circ \operatorname{inr} : M_2 \to M_3` is.
+-/
 theorem isInvertible_iff_of_fst_comp_eq {T : M₁ × M₂ →L[R] M₁ × M₃}
     (hT : fst R M₁ M₃ ∘L T = fst R M₁ M₂) :
     T.IsInvertible ↔ (snd R M₁ M₃ ∘L T ∘L inr R M₁ M₂).IsInvertible := by
@@ -574,10 +585,10 @@ theorem isInvertible_iff_of_fst_comp_eq {T : M₁ × M₂ →L[R] M₁ × M₃}
       conv_rhs => rw [hp, map_add]
       simp [hKp, add_comm]
 
-/-- A continuous linear map `T : M₁ × M₂ → M₃ × M₂` which preserves the second coordinate is block
-upper triangular, `T (a, b) = (K a + C b, b)`, so it is invertible exactly when its diagonal block
-`K = fst ∘ T ∘ inl : M₁ → M₃` is. Swapping the factors reduces this to
-`ContinuousLinearMap.isInvertible_iff_of_fst_comp_eq`. -/
+/-- A continuous linear map $`T : M_1 \times M_2 \to M_3 \times M_2` which preserves the second
+coordinate is block upper triangular, $`T(a, b) = (K(a) + C(b), b)`, so it is invertible exactly
+when its diagonal block $`K = \operatorname{fst} \circ T \circ \operatorname{inl} : M_1 \to M_3` is.
+Swapping the factors reduces this to {name}`ContinuousLinearMap.isInvertible_iff_of_fst_comp_eq`. -/
 theorem isInvertible_iff_of_snd_comp_eq {T : M₁ × M₂ →L[R] M₃ × M₂}
     (hT : snd R M₃ M₂ ∘L T = snd R M₁ M₂) :
     T.IsInvertible ↔ (fst R M₃ M₂ ∘L T ∘L inl R M₁ M₂).IsInvertible := by
@@ -591,10 +602,12 @@ theorem isInvertible_iff_of_snd_comp_eq {T : M₁ × M₂ →L[R] M₃ × M₂}
   -- Both diagonal blocks are `a ↦ (T (a, 0)).1`.
   exact Iff.of_eq (congrArg _ (ContinuousLinearMap.ext fun a ↦ by simp))
 
-/-- Two invertible maps `d₀, d₁ : M₁ × M₂ → N` which agree on the first factor have mutually
-inverse diagonal blocks `snd ∘ d₀⁻¹ ∘ d₁ ∘ inr` and `snd ∘ d₁⁻¹ ∘ d₀ ∘ inr : M₂ → M₂`, since
-`d₀⁻¹ ∘ d₁` restricts to the identity on `M₁`. This is how the normal parts of the differentials of
-two tubes around the same map are compared. -/
+/-- Two invertible maps $`d_0, d_1 : M_1 \times M_2 \to N` which agree on the first factor have
+mutually inverse diagonal blocks
+$`\operatorname{snd} \circ d_0^{-1} \circ d_1 \circ \operatorname{inr}` and
+$`\operatorname{snd} \circ d_1^{-1} \circ d_0 \circ \operatorname{inr} : M_2 \to M_2`, since
+$`d_0^{-1} \circ d_1` restricts to the identity on {lean}`M₁`. This is how the normal parts of the
+differentials of two tubes around the same map are compared. -/
 theorem IsInvertible.snd_comp_inverse_comp_inr_comp_snd_comp_inverse_comp_inr {N : Type*}
     [TopologicalSpace N] [AddCommGroup N] [Module R N] {d₀ d₁ : M₁ × M₂ →L[R] N}
     (h₀ : d₀.IsInvertible) (h₁ : d₁.IsInvertible) (h : d₀ ∘L inl R M₁ M₂ = d₁ ∘L inl R M₁ M₂) :
@@ -616,8 +629,8 @@ section CoprodId
 variable {R M N : Type*} [Ring R] [TopologicalSpace M] [AddCommGroup M] [Module R M]
   [TopologicalSpace N] [AddCommGroup N] [Module R N] [IsTopologicalAddGroup N]
 
-/-- For a continuous linear map `B : M → N`, the map `(u, l) ↦ (B u + l, u)` from `M × N` to
-`N × M` is invertible, with inverse `(f, g) ↦ (g, f - B g)`. -/
+/-- For a continuous linear map $`B : M \to N`, the map $`(u, l) \mapsto (B u + l, u)` from
+$`M \times N` to $`N \times M` is invertible, with inverse $`(f, g) \mapsto (g, f - B g)`. -/
 theorem isInvertible_coprod_id_prod_fst (B : M →L[R] N) :
     ((B.coprod (ContinuousLinearMap.id R N)).prod (fst R M N)).IsInvertible :=
   ⟨ContinuousLinearEquiv.ofContinuousLinearMap ((B.coprod (ContinuousLinearMap.id R N)).prod
@@ -647,7 +660,7 @@ private theorem isUnit_one_sub_comp_of (u : N →L[R] M) (v : M →L[R] N)
     exact sub_eq_zero.mp (.trans (by abel) this)
 
 /-- The rectangular Jacobson identity: for maps between two topological modules,
-`1 - u ∘ v` is invertible exactly when `1 - v ∘ u` is invertible. -/
+$`1 - u \circ v` is invertible exactly when $`1 - v \circ u` is invertible. -/
 theorem isUnit_one_sub_comp_comm (u : N →L[R] M) (v : M →L[R] N) :
     IsUnit (1 - u.comp v) ↔ IsUnit (1 - v.comp u) :=
   ⟨isUnit_one_sub_comp_of v u, isUnit_one_sub_comp_of u v⟩

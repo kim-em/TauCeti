@@ -9,32 +9,38 @@ public import TauCeti.GroupTheory.FreeGroup.ResiduallyP
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Closed
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.ProP
 import TauCeti.GroupTheory.FreeGroup.LowerCentralSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The discrete free group embeds in the free pro-`p` group
+# The discrete free group embeds in the free pro-$`p` group
 
-For a prime `p`, the canonical homomorphism `FreeGroup X →* freeProP p X` is injective. This is
-the residual `p`-finiteness of free groups, `FreeGroup.exists_normal_isPGroup_quotient_notMem`,
-read through the universal property of `freeProP p X`: a finite `p`-group quotient of
-`FreeGroup X` is a discrete pro-`p` group, so the quotient map factors through `freeProP p X`.
-In particular the generators of the free pro-`p` group satisfy no relation of the discrete free
-group.
+For a prime $`p`, the canonical homomorphism
+{forward_lean (ns := TauCeti.freeProP)}`FreeGroup X →* freeProP p X` is injective. This is the
+residual $`p`-finiteness of free groups, {name}`FreeGroup.exists_normal_isPGroup_quotient_notMem`,
+read through the universal property of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X`: a
+finite $`p`-group quotient of {forward_lean}`FreeGroup X` is a discrete pro-$`p` group, so the
+quotient map factors through {forward_lean (ns := TauCeti.freeProP)}`freeProP p X`. In particular
+the generators of the free pro-$`p` group satisfy no relation of the discrete free group.
 
-Through this embedding, the free pro-`p` group inherits the non-nilpotency of free groups of rank
-at least two (`FreeGroup.lowerCentralSeries_ne_bot`): in rank at least two no term `γ_n` of the
-lower central series of `freeProP p X` is trivial, and neither is any term of its closed lower
-central series, which contains it. So although the closed lower central series of a pro-`p` group
-has trivial intersection (`TauCeti.IsProP.iInf_closedLowerCentralSeries_eq_bot`), for a free
-pro-`p` group of rank at least two it never reaches `⊥` at a finite stage.
+Through this embedding, the free pro-$`p` group inherits the non-nilpotency of free groups of rank
+at least two ({name}`FreeGroup.lowerCentralSeries_ne_bot`): in rank at least two no term $`\gamma_n`
+of the lower central series of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` is trivial, and
+neither is any term of its closed lower central series, which contains it. So although the closed
+lower central series of a pro-$`p` group has trivial intersection
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries")}`TauCeti.IsProP.iInf_closedLowerCentralSeries_eq_bot`),
+for a free pro-$`p` group of rank at least two it never reaches $`\bot` at a finite stage.
 
 ## Main results
 
-* `TauCeti.freeProP.fromFreeGroup_injective`: the discrete free group injects into the free
-  pro-`p` group.
-* `TauCeti.freeProP.lowerCentralSeries_ne_bot`, `TauCeti.freeProP.closedLowerCentralSeries_ne_bot`:
-  in rank at least two, no term of the lower central series or of the closed lower central series
-  of the free pro-`p` group is trivial.
-* `TauCeti.freeProP.not_isNilpotent`: a free pro-`p` group of rank at least two is not nilpotent.
+* {forward}`TauCeti.freeProP.fromFreeGroup_injective`: the discrete free group injects into the free
+  pro-$`p` group.
+* {forward}`TauCeti.freeProP.lowerCentralSeries_ne_bot`,
+  {forward}`TauCeti.freeProP.closedLowerCentralSeries_ne_bot`: in rank at least two, no term of the
+  lower central series or of the closed lower central series of the free pro-$`p` group is trivial.
+* {forward}`TauCeti.freeProP.not_isNilpotent`: a free pro-$`p` group of rank at least two is not
+  nilpotent.
 -/
 
 public section
@@ -47,8 +53,8 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
-/-- **Free groups are residually `p`.** The canonical homomorphism from the discrete free group
-on `X` to the free pro-`p` group on `X` is injective. -/
+/-- *Free groups are residually {lean}`p`.* The canonical homomorphism from the discrete free group
+on {lean}`X` to the free pro-{lean}`p` group on {lean}`X` is injective. -/
 theorem fromFreeGroup_injective : Function.Injective (fromFreeGroup p X) := by
   refine (injective_iff_map_eq_one _).2 fun w hw ↦ ?_
   by_contra hne
@@ -63,9 +69,9 @@ theorem fromFreeGroup_injective : Function.Injective (fromFreeGroup p X) := by
   rw [← QuotientGroup.eq_one_iff (N := N), ← QuotientGroup.mk'_apply, ← hφ, MonoidHom.comp_apply,
     hw, map_one]
 
-/-- **The lower central series of a free pro-`p` group of rank at least two never vanishes.** The
-discrete free group embeds in `freeProP p X`, and the image of each term of its lower central
-series, which is never trivial, lies in the corresponding term for `freeProP p X`. -/
+/-- *The lower central series of a free pro-{lean}`p` group of rank at least two never vanishes.*
+The discrete free group embeds in {lean}`freeProP p X`, and the image of each term of its lower
+central series, which is never trivial, lies in the corresponding term for {lean}`freeProP p X`. -/
 theorem lowerCentralSeries_ne_bot [Nontrivial X] (n : ℕ) :
     (⊤ : Subgroup (freeProP p X)).lowerCentralSeries n ≠ ⊥ := by
   intro h
@@ -74,15 +80,16 @@ theorem lowerCentralSeries_ne_bot [Nontrivial X] (n : ℕ) :
     ← h, Subgroup.map_lowerCentralSeries]
   exact Subgroup.lowerCentralSeries_mono n le_top
 
-/-- **Free pro-`p` groups of rank at least two are not nilpotent.** -/
+/-- *Free pro-{lean}`p` groups of rank at least two are not nilpotent.* -/
 theorem not_isNilpotent [Nontrivial X] : ¬ Group.IsNilpotent (freeProP p X) := by
   rw [Subgroup.nilpotent_iff_lowerCentralSeries]
   rintro ⟨n, hn⟩
   exact lowerCentralSeries_ne_bot (p := p) n hn
 
-/-- **The closed lower central series of a free pro-`p` group of rank at least two never
-vanishes.** Each term `γ_n` contains the corresponding term of the lower central series of the
-underlying abstract group, which is nontrivial by `TauCeti.freeProP.lowerCentralSeries_ne_bot`. -/
+/-- *The closed lower central series of a free pro-{lean}`p` group of rank at least two never
+vanishes.* Each term $`\gamma_n` contains the corresponding term of the lower central series of the
+underlying abstract group, which is nontrivial by
+{name}`TauCeti.freeProP.lowerCentralSeries_ne_bot`. -/
 theorem closedLowerCentralSeries_ne_bot [Nontrivial X] (n : ℕ) :
     closedLowerCentralSeries (freeProP p X) n ≠ ⊥ := by
   intro h

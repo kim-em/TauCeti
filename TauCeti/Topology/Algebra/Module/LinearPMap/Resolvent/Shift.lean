@@ -8,21 +8,24 @@ module
 public import TauCeti.LinearAlgebra.LinearPMap.Shift
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negation and scalar shifts of unbounded operators
 
-For an unbounded operator `A`, subtracting the scalar operator `omega I` leaves its domain
-unchanged and translates its resolvent:
+For an unbounded operator $`A`, subtracting the scalar operator $`\operatorname{omega}(I)` leaves
+its domain unchanged and translates its resolvent:
 
-`R(lambda, A - omega I) = R(lambda + omega, A)`.
+$`R(\lambda, A - \omega I) = R(\lambda + \omega, A)`.
 
 Negating an operator reflects its resolvent parameter and negates its resolvent.
 This requires a topological additive group so that the negative of a continuous linear map
 is continuous. The negation results hold over any ring.
 
 This file also develops the characteristic resolvent API of the generic scalar shift from
-`TauCeti.LinearAlgebra.LinearPMap.Shift`. The scalar-shift results apply to modules over a
+{module}`TauCeti.LinearAlgebra.LinearPMap.Shift`. The scalar-shift results apply to modules over a
 commutative ring with only a topology on the module; no norm or continuity assumptions on
 addition or scalar multiplication are needed.
 The construction is independent of semigroups; in particular, it can be used for an operator
@@ -30,11 +33,13 @@ not yet known to generate one.
 
 ## Main results
 
-* `LinearPMap.isResolventAt_neg_iff`: reflection of continuous inverses under negation.
-* `LinearPMap.mem_continuousResolventSet_neg_iff`: reflection of the resolvent set under negation.
-* `LinearPMap.resolvent_neg`: reflection of the resolvent under negation.
-* `TauCeti.LinearPMap.mem_continuousResolventSet_subScalar_iff`: translation of the resolvent set.
-* `TauCeti.LinearPMap.resolvent_subScalar`: translation of the resolvent itself.
+* {forward}`LinearPMap.isResolventAt_neg_iff`: reflection of continuous inverses under negation.
+* {forward}`LinearPMap.mem_continuousResolventSet_neg_iff`: reflection of the resolvent set under
+  negation.
+* {forward}`LinearPMap.resolvent_neg`: reflection of the resolvent under negation.
+* {forward}`TauCeti.LinearPMap.mem_continuousResolventSet_subScalar_iff`: translation of the
+  resolvent set.
+* {forward}`TauCeti.LinearPMap.resolvent_subScalar`: translation of the resolvent itself.
 -/
 
 public section
@@ -93,8 +98,8 @@ open _root_.LinearPMap (
 
 variable {𝕜 X : Type*} [CommRing 𝕜] [AddCommGroup X] [TopologicalSpace X] [Module 𝕜 X]
 
-/-- An inverse for `lambda I - (A - omega I)` is the same as an inverse for
-`(lambda + omega) I - A`. -/
+/-- An inverse for $`\operatorname{lambda}(I) - (A - \operatorname{omega}(I))` is the same as an
+inverse for $`(\lambda + \omega) I - A`. -/
 @[simp]
 theorem isResolventAt_subScalar_iff {A : X →ₗ.[𝕜] X} {omega lambda : 𝕜}
     {R : X →L[𝕜] X} :
@@ -115,14 +120,14 @@ theorem isResolventAt_subScalar_iff {A : X →ₗ.[𝕜] X} {omega lambda : 𝕜
     · simpa only [hshift] using h.smul_sub_apply y
     · simpa only [hshift] using h.apply_smul_sub ⟨x, by simpa using x.property⟩
 
-/-- Translation of the resolvent set under the scalar shift `A ↦ A - omega I`. -/
+/-- Translation of the resolvent set under the scalar shift $`A \mapsto A - \omega I`. -/
 @[simp]
 theorem mem_continuousResolventSet_subScalar_iff {A : X →ₗ.[𝕜] X} {omega lambda : 𝕜} :
     lambda ∈ (subScalar A omega).continuousResolventSet ↔
       lambda + omega ∈ A.continuousResolventSet := by
   simp only [mem_continuousResolventSet_iff, isResolventAt_subScalar_iff]
 
-/-- Exact translation of the resolvent under the scalar shift `A ↦ A - omega I`. -/
+/-- Exact translation of the resolvent under the scalar shift $`A \mapsto A - \omega I`. -/
 @[simp]
 theorem resolvent_subScalar {A : X →ₗ.[𝕜] X} {omega lambda : 𝕜}
     (hlambda : lambda + omega ∈ A.continuousResolventSet) :

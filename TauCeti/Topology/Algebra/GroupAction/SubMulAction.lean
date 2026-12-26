@@ -8,15 +8,18 @@ module
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup
 import TauCeti.GroupTheory.GroupAction.SubMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete stabilizers on invariant subsets
 
-Let a topological group `G` act on `X`, let `H` be a subgroup of `G` and `S` an `H`-invariant
-subset of `X`. If the stabilizer in `G` of a point `s` of `S` lies in `H`, then the stabilizer of
-`s` in `H` is homeomorphic to its stabilizer in `G`, so one is discrete exactly when the other is
-(`SubMulAction.discreteTopology_stabilizer_iff`). This is the locally free counterpart of
-`SubMulAction.stabilizer_eq_bot_iff`.
+Let a topological group $`G` act on $`X`, let $`H` be a subgroup of $`G` and $`S` an $`H`-invariant
+subset of $`X`. If the stabilizer in $`G` of a point $`s` of $`S` lies in $`H`, then the stabilizer
+of $`s` in $`H` is homeomorphic to its stabilizer in $`G`, so one is discrete exactly when the other
+is ({forward}`SubMulAction.discreteTopology_stabilizer_iff`). This is the locally free counterpart
+of {name}`SubMulAction.stabilizer_eq_bot_iff`.
 -/
 
 public section
@@ -28,8 +31,9 @@ open MulAction
 variable {G X : Type*} [Group G] [TopologicalSpace G] [MulAction G X] {H : Subgroup G}
   (S : SubMulAction H X)
 
-/-- **Local freeness on an invariant subset.** If the stabilizer in `G` of a point `s` of `S` lies
-in `H`, then `s` has discrete stabilizer in `H` exactly when it has discrete stabilizer in `G`. -/
+/-- *Local freeness on an invariant subset.* If the stabilizer in {lean}`G` of a point {lean}`s` of
+{lean}`S` lies in {lean}`H`, then {lean}`s` has discrete stabilizer in {lean}`H` exactly when it has
+discrete stabilizer in {lean}`G`. -/
 theorem discreteTopology_stabilizer_iff {s : S} (hle : stabilizer G (s : X) ≤ H) :
     DiscreteTopology (stabilizer H s) ↔ DiscreteTopology (stabilizer G (s : X)) := by
   rw [S.stabilizer_eq_subgroupOf]

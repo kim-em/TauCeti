@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Module.ClosedSubmodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed submodules are closed under negation
 
-Mathlib registers a closed submodule as an `AddSubmonoidClass` and an `SMulMemClass`, but not as
-an `AddSubgroupClass`, even when the scalars form a ring. This file adds that instance, so that the
-generic subgroup membership lemmas (`neg_mem`, `sub_mem`, `sub_mem_comm_iff`, …) apply to closed
-submodules directly, without passing through the underlying `Submodule`.
+Mathlib registers a closed submodule as an {name}`AddSubmonoidClass` and an {name}`SMulMemClass`,
+but not as an {name}`AddSubgroupClass`, even when the scalars form a ring. This file adds that
+instance, so that the generic subgroup membership lemmas ({name}`neg_mem`, {name}`sub_mem`,
+{name}`sub_mem_comm_iff`, …) apply to closed submodules directly, without passing through the
+underlying {name}`Submodule`.
 
 ## Main declarations
 
-* `ClosedSubmodule.instAddSubgroupClass`: a closed submodule over a ring is closed under
+* {forward}`ClosedSubmodule.instAddSubgroupClass`: a closed submodule over a ring is closed under
   negation, hence an additive subgroup class.
-* `ClosedSubmodule.instCompleteSpaceToSubmodule`,
-  `ClosedSubmodule.instCompleteSpaceInfToSubmodule`: the underlying submodule of a closed
+* {forward}`ClosedSubmodule.instCompleteSpaceToSubmodule`,
+  {forward}`ClosedSubmodule.instCompleteSpaceInfToSubmodule`: the underlying submodule of a closed
   submodule (and the intersection of two) in a complete space is complete.
-* `Submodule.toSubmodule_closure`: the underlying submodule of `s.closure` is
-  `s.topologicalClosure`.
-* `Submodule.closure_iSup`: taking the topological closure of submodules commutes with
+* {forward}`Submodule.toSubmodule_closure`: the underlying submodule of
+  {name}`Submodule.closure` of $`s` is {name}`Submodule.topologicalClosure` of $`s`.
+* {forward}`Submodule.closure_iSup`: taking the topological closure of submodules commutes with
   arbitrary suprema.
 -/
 
@@ -65,7 +69,8 @@ namespace Submodule
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [TopologicalSpace M] [Module R M]
   [ContinuousAdd M] [ContinuousConstSMul R M]
 
-/-- The underlying submodule of `s.closure : ClosedSubmodule R M` is `s.topologicalClosure`. -/
+/-- The underlying submodule of {lean}`s.closure : ClosedSubmodule R M` is
+{lean}`s.topologicalClosure`. -/
 @[simp]
 theorem toSubmodule_closure (s : Submodule R M) :
     s.closure.toSubmodule = s.topologicalClosure :=

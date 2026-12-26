@@ -7,21 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.UnipotentRadical
 public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The subgroup `Matrix.unipotentRadical J A` is closed
+# The subgroup {name}`Matrix.unipotentRadical` of $`J` and $`A` is closed
 
-Over a Hausdorff topological star ring, `Matrix.unipotentRadical J A` is closed in `GL_n(R)`
-(`Matrix.isClosed_unipotentRadical`): it is the closed group `Matrix.unitaryGroupOf J` cut out by
-equations between continuous functions of the matrix.
+Over a Hausdorff topological star ring, {name}`Matrix.unipotentRadical` of $`J` and $`A` is closed
+in $`\operatorname{GL}_n(R)` ({forward}`Matrix.isClosed_unipotentRadical`): it is the closed group
+{name}`Matrix.unitaryGroupOf` of $`J` cut out by equations between continuous functions of the
+matrix.
 
 ## Attribution
 
-Adapted from `New.isClosed_unipotentRadical` in
-`src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean` of [lsernau/grh-lean][grh] at `72fead1`
-(Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma proving that the unipotent radical is closed in
+[src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean][UnipotentRadical] of [lsernau/grh-lean][grh]
+at [72fead1][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic, PBC).
 
 [grh]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean
+
+[UnipotentRadical]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/UnipotentRadical.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,7 +38,8 @@ namespace Matrix
 variable {n m R : Type*} [Fintype n] [DecidableEq n] [Semiring R] [StarRing R]
   {J : Matrix n n R} {A : Matrix n m R}
 
-/-- Over a Hausdorff topological star ring `unipotentRadical J A` is closed in `GL_n(R)`. -/
+/-- Over a Hausdorff topological star ring {lean}`unipotentRadical J A` is closed in
+$`\operatorname{GL}_n(R)`. -/
 theorem isClosed_unipotentRadical [TopologicalSpace R] [IsTopologicalSemiring R]
     [ContinuousStar R] [T2Space R] : IsClosed (unipotentRadical J A : Set (GL n R)) := by
   -- It is the closed unitary group cut out by equations between continuous functions.

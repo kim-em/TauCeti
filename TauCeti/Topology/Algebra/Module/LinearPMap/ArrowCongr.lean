@@ -8,24 +8,31 @@ module
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 public import TauCeti.LinearAlgebra.LinearPMap.ArrowCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting a partial linear map along continuous linear equivalences
 
-For a partial linear map `T : E →ₗ.[R] F` and continuous linear equivalences `a : E ≃L[R] E'` and
-`c : F ≃L[R] F'`, the graph of the transport `c T a⁻¹` (`LinearPMap.arrowCongr`) is the preimage
-of the graph of `T` under the homeomorphism `a⁻¹ × c⁻¹`. Every notion defined through the closure
-of the graph therefore passes through transport: closedness, closability, the closure and graph
-cores. The domain of the transport is the image of the domain of `T` under the homeomorphism `a`,
-so it is dense exactly when the domain of `T` is; for this `c` may be any linear equivalence.
-Conjugation is the case `a = c` (`TauCeti.Topology.Algebra.Module.LinearPMap.Conj`).
+For a partial linear map
+{lean}`fun {R E F : Type*} [Ring R] [AddCommGroup E] [Module R E] [AddCommGroup F] [Module R F] (T : E →ₗ.[R] F) => T`
+and continuous linear equivalences $`a` from $`E` to $`E'` and $`c` from $`F` to $`F'` over $`R`
+({name}`ContinuousLinearEquiv`), the graph of the transport $`c T a^{-1}`
+({name}`LinearPMap.arrowCongr`) is the preimage of the graph of $`T` under the homeomorphism
+$`a^{-1} \times c^{-1}`. Every notion defined through the closure of the graph therefore passes
+through transport: closedness, closability, the closure and graph cores. The domain of the transport
+is the image of the domain of $`T` under the homeomorphism $`a`, so it is dense exactly when the
+domain of $`T` is; for this $`c` may be any linear equivalence. Conjugation is the case $`a = c`
+({module -checked}`TauCeti.Topology.Algebra.Module.LinearPMap.Conj`).
 
 ## Main results
 
-* `LinearPMap.dense_arrowCongr_domain_iff`: the transport is densely defined exactly when `T` is.
-* `LinearPMap.isClosed_arrowCongr_iff`, `LinearPMap.isClosable_arrowCongr_iff` and
-  `LinearPMap.closure_arrowCongr`: closedness, closability and closures.
-* `LinearPMap.HasCore.arrowCongr`: transport carries cores to cores.
+* {forward}`LinearPMap.dense_arrowCongr_domain_iff`: the transport is densely defined exactly when
+  $`T` is.
+* {forward}`LinearPMap.isClosed_arrowCongr_iff`, {forward}`LinearPMap.isClosable_arrowCongr_iff` and
+  {forward}`LinearPMap.closure_arrowCongr`: closedness, closability and closures.
+* {forward}`LinearPMap.HasCore.arrowCongr`: transport carries cores to cores.
 -/
 
 public section
@@ -38,8 +45,8 @@ variable {R E F E' F' : Type*} [Ring R] [AddCommGroup E] [Module R E] [Topologic
   [AddCommGroup F] [Module R F] [AddCommGroup E'] [Module R E'] [TopologicalSpace E']
   [AddCommGroup F'] [Module R F']
 
-/-- The domain of the transport of `T` along a continuous linear equivalence `a` is dense exactly
-when the domain of `T` is. -/
+/-- The domain of the transport of {lean}`T` along a continuous linear equivalence {lean}`a` is
+dense exactly when the domain of {lean}`T` is. -/
 @[simp]
 theorem dense_arrowCongr_domain_iff {T : E →ₗ.[R] F} (a : E ≃L[R] E') (c : F ≃ₗ[R] F') :
     Dense ((T.arrowCongr (a : E ≃ₗ[R] E') c).domain : Set E') ↔ Dense (T.domain : Set E) := by
@@ -49,7 +56,8 @@ theorem dense_arrowCongr_domain_iff {T : E →ₗ.[R] F} (a : E ≃L[R] E') (c :
 
 variable [TopologicalSpace F] [TopologicalSpace F']
 
-/-- The graph of `c T a⁻¹` is, as a set, the preimage of the graph of `T` under `a⁻¹ × c⁻¹`. -/
+/-- The graph of $`c T a^{-1}` is, as a set, the preimage of the graph of {lean}`T` under
+$`a^{-1} \times c^{-1}`. -/
 theorem coe_graph_arrowCongr (T : E →ₗ.[R] F) (a : E ≃L[R] E') (c : F ≃L[R] F') :
     ((T.arrowCongr (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F')).graph : Set (E' × F')) =
       Prod.map a.symm c.symm ⁻¹' T.graph := by
@@ -85,7 +93,8 @@ variable [ContinuousAdd E] [ContinuousAdd F] [ContinuousAdd E'] [ContinuousAdd F
   [TopologicalSpace R] [ContinuousSMul R E] [ContinuousSMul R F] [ContinuousSMul R E']
   [ContinuousSMul R F']
 
-/-- The closure of the graph of `c T a⁻¹` is the preimage of the closure of the graph of `T`. -/
+/-- The closure of the graph of $`c T a^{-1}` is the preimage of the closure of the graph of
+{lean}`T`. -/
 private theorem coe_topologicalClosure_graph_arrowCongr (T : E →ₗ.[R] F) :
     ((T.arrowCongr (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F')).graph.topologicalClosure :
         Set (E' × F')) =
@@ -107,7 +116,7 @@ theorem isClosable_arrowCongr_iff :
     (T.arrowCongr (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F')).IsClosable ↔ T.IsClosable :=
   ⟨fun h ↦ by simpa using h.arrowCongr a.symm c.symm, (·.arrowCongr a c)⟩
 
-/-- The closure of `c T a⁻¹` is the transport of the closure of `T`. -/
+/-- The closure of $`c T a^{-1}` is the transport of the closure of {lean}`T`. -/
 @[simp]
 theorem closure_arrowCongr (T : E →ₗ.[R] F) :
     (T.arrowCongr (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F')).closure = T.closure.arrowCongr a c := by
@@ -118,8 +127,8 @@ theorem closure_arrowCongr (T : E →ₗ.[R] F) :
       coe_graph_arrowCongr]
   · rw [closure_def' hT, closure_def' (mt (isClosable_arrowCongr_iff a c).1 hT)]
 
-/-- Transport along continuous linear equivalences carries a core of `T` to a core of
-`c T a⁻¹`. -/
+/-- Transport along continuous linear equivalences carries a core of {lean}`T` to a core of
+$`c T a^{-1}`. -/
 theorem HasCore.arrowCongr {S : Submodule R E} (hS : T.HasCore S) :
     (T.arrowCongr (a : E ≃ₗ[R] E') (c : F ≃ₗ[R] F')).HasCore
       (S.map ((a : E ≃ₗ[R] E') : E →ₗ[R] E')) where

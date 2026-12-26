@@ -8,27 +8,30 @@ module
 public import TauCeti.Topology.Algebra.GroupAction.InternalHom.Basic
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Topology.Algebra.Group.CompactOpen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise homomorphisms with the conjugation action
 
-`TauCeti.PointwiseHom G M N` consists of additive homomorphisms from `M` to `N`,
-with the topology of pointwise convergence and the conjugation action. For discrete `M`,
-evaluation is jointly continuous, and jointly continuous actions on `M` and `N` give a
-jointly continuous conjugation action. No finiteness assumption on `M` is required.
+{forward}`TauCeti.PointwiseHom` applied to $`G`, $`M` and $`N` consists of additive homomorphisms
+from $`M` to $`N`, with the topology of pointwise convergence and the conjugation action. For
+discrete $`M`, evaluation is jointly continuous, and jointly continuous actions on $`M` and $`N`
+give a jointly continuous conjugation action. No finiteness assumption on $`M` is required.
 
-For finitely generated `M` and discrete `N` the pointwise topology is discrete. The
-comparison with `TauCeti.InternalHom` is then a homeomorphism as well as an equivariant
-additive equivalence. For general discrete `M`, comparison with Mathlib's compact-open
-`ContinuousAddMonoidHom` identifies the pointwise topology with the compact-open topology.
-Postcomposition with an additive map out of a discrete target is a continuous `ℤ`-linear map
-(`TauCeti.PointwiseHom.postcompCLM`), functorial in the map (`TauCeti.PointwiseHom.postcompCLM_id`,
-`TauCeti.PointwiseHom.postcompCLM_comp`).
-This supplies the coefficient topology for cocycles measuring the failure of an additive
-section to be equivariant.
+For finitely generated $`M` and discrete $`N` the pointwise topology is discrete. The comparison
+with {name}`TauCeti.InternalHom` is then a homeomorphism as well as an equivariant additive
+equivalence. For general discrete $`M`, comparison with Mathlib's compact-open
+{name}`ContinuousAddMonoidHom` identifies the pointwise topology with the compact-open topology.
+Postcomposition with an additive map out of a discrete target is a continuous $`\mathbb{Z}`-linear
+map ({forward}`TauCeti.PointwiseHom.postcompCLM`), functorial in the map
+({forward}`TauCeti.PointwiseHom.postcompCLM_id`, {forward}`TauCeti.PointwiseHom.postcompCLM_comp`).
+This supplies the coefficient topology for cocycles measuring the failure of an additive section to
+be equivariant.
 
-The algebra and conjugation action are those of `TauCeti.InternalHom`; only the topology
-changes. See Harpaz–Wittenberg, *The Massey vanishing conjecture for number fields*,
+The algebra and conjugation action are those of {name}`TauCeti.InternalHom`; only the topology
+changes. See Harpaz–Wittenberg, _The Massey vanishing conjecture for number fields_,
 §5, Lemma 5.5, for the splitting construction. For an infinitely generated source its
 Hom coefficient must carry the pointwise topology, rather than the discrete topology.
 -/
@@ -39,8 +42,8 @@ open Topology
 
 namespace TauCeti
 
-/-- Additive homomorphisms with pointwise convergence and the conjugation action of `G`.
-The type synonym separates this topology from the discrete topology on `InternalHom`.
+/-- Additive homomorphisms with pointwise convergence and the conjugation action of {lean}`G`.
+The type synonym separates this topology from the discrete topology on {name}`InternalHom`.
 Its body is exposed so the inherited algebraic instances compile across module boundaries. -/
 @[expose] def PointwiseHom (G M N : Type*) [AddMonoid M] [AddMonoid N] := InternalHom G M N
 
@@ -115,7 +118,7 @@ theorem zsmul_apply (z : ℤ) (f : PointwiseHom G M N) (m : M) : (z • f) m = z
 
 end AddCommGroup
 
-/-- Evaluation agrees with the underlying homomorphism of `InternalHom`. -/
+/-- Evaluation agrees with the underlying homomorphism of {name}`InternalHom`. -/
 @[simp]
 theorem toInternalHom_apply (f : PointwiseHom G M N) (m : M) :
     (toInternalHom f).toAddMonoidHom m = f m := (rfl)
@@ -131,8 +134,8 @@ theorem evalPairing_apply (f : PointwiseHom G M N) (m : M) : evalPairing f m = f
 
 variable [TopologicalSpace N]
 
-/-- The topology of pointwise convergence, induced by the coercion into the product `M → N`.
-Unlike `InternalHom`, this type need not have the discrete topology. -/
+/-- The topology of pointwise convergence, induced by the coercion into the product $`M \to N`.
+Unlike {name}`InternalHom`, this type need not have the discrete topology. -/
 instance : TopologicalSpace (PointwiseHom G M N) :=
   TopologicalSpace.induced (fun f : PointwiseHom G M N => (f : M → N)) inferInstance
 
@@ -256,8 +259,9 @@ theorem evalPairing_equivariant (g : G) (f : PointwiseHom G M N) (m : M) :
     evalPairing (g • f) (g • m) = g • evalPairing f m := by
   simp
 
-/-- For discrete `M`, continuous actions on `M` and `N` make the conjugation action on the
-pointwise Hom jointly continuous. The group `G` only needs continuous inversion. -/
+/-- For discrete {lean}`M`, continuous actions on {lean}`M` and {lean}`N` make the conjugation
+action on the pointwise Hom jointly continuous. The group {lean}`G` only needs continuous inversion.
+-/
 instance [TopologicalSpace G] [ContinuousInv G] [TopologicalSpace M] [DiscreteTopology M]
     [ContinuousSMul G M] [ContinuousSMul G N] : ContinuousSMul G (PointwiseHom G M N) where
   continuous_smul := continuous_iff.mpr fun m => by
@@ -315,10 +319,11 @@ section Postcomp
 variable {G M N N' : Type*} [AddMonoid M] [AddCommGroup N] [TopologicalSpace N]
   [DiscreteTopology N] [AddCommGroup N'] [TopologicalSpace N']
 
-/-- Postcomposition `φ ↦ f ∘ φ` with an additive map `f : N → N'`, as a continuous `ℤ`-linear map
-`Hom_pt(M, N) → Hom_pt(M, N')`. It is continuous for the pointwise topologies because `N` is
-discrete. This is `TauCeti.InternalHom.postcomp` with the pointwise topology, without its
-equivariance hypothesis on `f`. -/
+/-- Postcomposition $`\varphi \mapsto f \circ \varphi` with an additive map $`f : N \to N'`, as a
+continuous $`\mathbb{Z}`-linear map
+$`\operatorname{Hom}_{pt}(M, N) \to \operatorname{Hom}_{pt}(M, N')`. It is continuous for the
+pointwise topologies because {lean}`N` is discrete. This is {name}`TauCeti.InternalHom.postcomp`
+with the pointwise topology, without its equivariance hypothesis on {lean}`f`. -/
 def postcompCLM (f : N →+ N') : PointwiseHom G M N →L[ℤ] PointwiseHom G M N' :=
   ⟨(AddMonoidHom.mk' (fun φ : PointwiseHom G M N => of G (f.comp (evalPairing φ)))
       fun φ ψ => by ext; simp [evalPairing_apply]).toIntLinearMap,
@@ -327,7 +332,7 @@ def postcompCLM (f : N →+ N') : PointwiseHom G M N →L[ℤ] PointwiseHom G M 
         (continuous_of_discreteTopology (f := f)).comp
           (continuous_eval_const (F := PointwiseHom G M N) m)⟩
 
-/-- Postcomposition evaluates as `(f ∘ φ)(m) = f (φ m)`. -/
+/-- Postcomposition evaluates as $`(f \circ \varphi)(m) = f(\varphi(m))`. -/
 @[simp]
 theorem postcompCLM_apply (f : N →+ N') (φ : PointwiseHom G M N) (m : M) :
     postcompCLM f φ m = f (φ m) := by

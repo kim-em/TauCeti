@@ -9,6 +9,8 @@ public import TauCeti.Topology.Algebra.Group.SplitCoordinates.Basic
 public import TauCeti.Topology.Algebra.GroupAction.LocalBox.Basic
 import TauCeti.Analysis.Normed.Algebra.NoSmallSubgroups
 
+set_option doc.verso true
+
 /-!
 # Local boxes with small split coordinates
 

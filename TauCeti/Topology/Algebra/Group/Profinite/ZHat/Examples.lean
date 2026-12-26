@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Decomposition
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of profinite powers
 
-This file computes profinite powering in the cyclic group `Multiplicative (ZMod 6)`. A profinite
-power only depends on the exponent modulo six. The idempotent `zHat.idem 2`, which selects the
-`2`-adic component of a profinite integer, reduces to `3` modulo six: it is `1` modulo two and
-`0` modulo three. Consequently, powering by this idempotent sends `x` to `x ^ 3`, the `2`-primary
-part of `x`.
+This file computes profinite powering in the cyclic group {lean}`Multiplicative (ZMod 6)`. A
+profinite power only depends on the exponent modulo six. The idempotent $`\operatorname{idem}(2)`,
+which selects the $`2`-adic component of a profinite integer, reduces to $`3` modulo six: it is $`1`
+modulo two and $`0` modulo three. Consequently, powering by this idempotent sends $`x` to $`x^3`,
+the $`2`-primary part of $`x`.
 
 The computation illustrates simultaneously the finite-level projections of the profinite
 integers and extraction of prime parts by their idempotents.
 
 ## Main results
 
-* `Multiplicative.zpowHat_eq_pow_val_toZMod_six`: profinite powers in `Multiplicative (ZMod 6)` are
-  ordinary powers by the residue modulo six.
-* `Multiplicative.zpowHat_idem_two_eq_cube_zmod_six`: the `2`-primary part of `x` is `x ^ 3`.
+* {forward}`Multiplicative.zpowHat_eq_pow_val_toZMod_six`: profinite powers in
+  {lean}`Multiplicative (ZMod 6)` are ordinary powers by the residue modulo six.
+* {forward}`Multiplicative.zpowHat_idem_two_eq_cube_zmod_six`: the $`2`-primary part of $`x` is
+  $`x^3`.
 -/
 
 public section
@@ -34,7 +38,7 @@ open scoped TauCeti.zHat
 
 namespace Multiplicative
 
-/-- In the cyclic group `Multiplicative (ZMod 6)`, a profinite power is the ordinary power by
+/-- In the cyclic group {lean}`Multiplicative (ZMod 6)`, a profinite power is the ordinary power by
 the exponent's residue modulo six. -/
 theorem zpowHat_eq_pow_val_toZMod_six (x : Multiplicative (ZMod 6))
     (a : Additive zHat.{u}) :
@@ -47,8 +51,8 @@ theorem zpowHat_eq_pow_val_toZMod_six (x : Multiplicative (ZMod 6))
   convert zpowHat_eq_pow_val_toZMod_natCard x a using 1
   rw [hn]
 
-/-- In `Multiplicative (ZMod 6)`, profinite powering by the `2`-adic idempotent extracts the
-`2`-primary component: it is the ordinary cube. -/
+/-- In {lean}`Multiplicative (ZMod 6)`, profinite powering by the $`2`-adic idempotent extracts the
+$`2`-primary component: it is the ordinary cube. -/
 @[simp]
 theorem zpowHat_idem_two_eq_cube_zmod_six (x : Multiplicative (ZMod 6)) :
     x ^ᶻ zHat.idem.{u} 2 = x ^ 3 := by

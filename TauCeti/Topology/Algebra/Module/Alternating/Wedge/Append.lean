@@ -7,17 +7,20 @@ module
 
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Basic
 import Mathlib.GroupTheory.Perm.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paired wedges on concatenated tuples
 
-The paired wedge `φ ∧ ψ` of a `k`-form and an `l`-form, evaluated on a concatenated tuple
-`(a₁, …, a_k, b₁, …, b_l)`, is a normalized sum over all permutations of `k + l` letters. When
-`ψ` vanishes on every tuple having one of the `aᵢ` as an entry, only the permutations preserving
-the two blocks contribute, each of them the value `μ (φ a) (ψ b)`, so
-`(φ ∧ ψ)(a, b) = μ (φ a) (ψ b)`
-(`ContinuousAlternatingMap.pairedWedge_apply_append_of_forall`). This is how a wedge of forms
-pulled back from the two factors of a product is evaluated on a frame adapted to the product.
+The paired wedge $`\varphi \land \psi` of a $`k`-form and an $`l`-form, evaluated on a concatenated
+tuple $`(a_1, \ldots, a_k, b_1, \ldots, b_l)`, is a normalized sum over all permutations of $`k + l`
+letters. When $`\psi` vanishes on every tuple having one of the $`a_i` as an entry, only the
+permutations preserving the two blocks contribute, each of them the value
+$`\mu(\varphi(a), \psi(b))`, so $`(\varphi \land \psi)(a, b) = \mu(\varphi(a), \psi(b))`
+({forward}`ContinuousAlternatingMap.pairedWedge_apply_append_of_forall`). This is how a wedge of
+forms pulled back from the two factors of a product is evaluated on a frame adapted to the product.
 -/
 
 public section
@@ -34,8 +37,9 @@ variable {E F₁ F₂ F₃ : Type*}
   [IsTopologicalAddGroup F₃] [ContinuousConstSMul ℝ F₃]
   {k l : ℕ}
 
-/-- **The paired wedge on a concatenated tuple.** If `ψ` vanishes on every tuple one of whose
-entries is a vector `a i`, then `(φ ∧ ψ)(a₁, …, a_k, b₁, …, b_l) = μ (φ a) (ψ b)`: only the
+/-- *The paired wedge on a concatenated tuple.* If {lean}`ψ` vanishes on every tuple one of whose
+entries is a vector $`a(i)`, then
+$`(\varphi \land \psi)(a_1, \ldots, a_k, b_1, \ldots, b_l) = \mu(\varphi(a), \psi(b))`: only the
 permutations preserving the two blocks contribute to the shuffle sum. -/
 theorem pairedWedge_apply_append_of_forall (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y))

@@ -19,9 +19,10 @@ set_option doc.verso true
 Let $`F` be a topological group with a topological isomorphism
 $`e : F \simeq_{t*} \operatorname{freeProP}(p, X)` to the free pro-$`p` group on a finite type $`X`,
 so that $`x(i) := e^{-1}(\operatorname{freeProP.of}(i))` is a basis of $`F`. A continuous
-automorphism of $`F` is prescribed by its values on the basis, and any family of values that topologically generates $`F` is
-attained: the endomorphism $`x i \mapsto y i` given by the universal property is surjective, hence
-bijective by the Hopf property of topologically finitely generated profinite groups.
+automorphism of $`F` is prescribed by its values on the basis, and any family of values that
+topologically generates $`F` is attained: the endomorphism $`x i \mapsto y i` given by the
+universal property is surjective, hence bijective by
+the Hopf property of topologically finitely generated profinite groups.
 
 The main source of such families is the following: if each $`y(i)` is a conjugate of the $`p`-adic
 power of $`x(i)` by a unit $`u(i)`, then the $`y(i)` generate by Burnside's basis theorem, since
@@ -266,9 +267,10 @@ namespace IsProP
 variable [Fact p.Prime] [Finite X]
 
 /-- *The automorphism criterion for conjugated unit powers.* If {lean}`F` is a free pro-{lean}`p`
-group on the finite type {lean}`X`, with basis $`x(i) := e^{-1}(\operatorname{freeProP.of}(i))`, then for every
-family of units $`u : X \to \mathbb{Z}_p^x` and every family of conjugators $`c : X \to F` there is
-a continuous automorphism of {lean}`F` sending each $`x(i)` to
+group on the finite type {lean}`X`, with basis
+$`x(i) := e^{-1}(\operatorname{freeProP.of}(i))`, then for every family of units
+$`u : X \to \mathbb{Z}_p^x` and every family of conjugators $`c : X \to F` there is a continuous
+automorphism of {lean}`F` sending each $`x(i)` to
 $`c(i)^{-1} \cdot x(i)^{u(i)} \cdot c(i)`. -/
 theorem exists_continuousAut_apply_eq_conj_padicPow {F : Type v} [Group F] [TopologicalSpace F]
     [IsTopologicalGroup F] [CompactSpace F] [TotallyDisconnectedSpace F] (hF : IsProP p F)

@@ -8,18 +8,23 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Topology.Algebra.Group.Units
 public import TauCeti.Topology.Algebra.Matrix.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `GL₁` as the units
+# $`\operatorname{GL}_1` as the units
 
-For a singleton index type `m`, passing to units in `Matrix.uniqueContinuousMulEquiv` identifies
-`GL m A` with `Aˣ` as topological groups, each with its native units topology
-(`Matrix.GeneralLinearGroup.uniqueContinuousMulEquiv`). For the adele ring of a number field, this
-says that the topology of `GL₁(𝔸_F)` is that of the ideles.
+For a singleton index type $`m`, passing to units in {name}`Matrix.uniqueContinuousMulEquiv`
+identifies $`\operatorname{GL}(m, A)` with $`A^x` as topological groups, each with its native units
+topology ({forward}`Matrix.GeneralLinearGroup.uniqueContinuousMulEquiv`). For the adele ring of a
+number field, this says that the topology of $`\operatorname{GL}_1(\mathbb{A}_F)` is that of the
+ideles.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.uniqueContinuousMulEquiv`: `GL m A ≃ₜ* Aˣ` for `[Unique m]`.
+* {forward}`Matrix.GeneralLinearGroup.uniqueContinuousMulEquiv`:
+  $`\operatorname{GL}(m, A) \simeq_{t*} A^\times` for {forward_lean}`[Unique m]`.
 -/
 
 public section
@@ -30,8 +35,9 @@ namespace GeneralLinearGroup
 
 variable (m A : Type*) [Fintype m] [DecidableEq m] [Unique m] [Semiring A] [TopologicalSpace A]
 
-/-- **`GL₁` is the group of units**: reading off the unique entry identifies `GL m A` with `Aˣ` as
-topological groups, for a singleton index type `m`, each with its units topology. -/
+/-- *$`\operatorname{GL}_1` is the group of units*: reading off the unique entry identifies
+{lean}`GL m A` with $`A^x` as topological groups, for a singleton index type {lean}`m`, each with
+its units topology. -/
 def uniqueContinuousMulEquiv : GL m A ≃ₜ* Aˣ :=
   Units.mapContinuousMulEquiv (Matrix.uniqueContinuousMulEquiv m A)
 

@@ -8,26 +8,29 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Extension
 public import TauCeti.Topology.Algebra.GroupExtension.Comparison
 
+set_option doc.verso true
+
 /-!
 # Lifting a free presentation onto a class-module extension
 
-Let `g : ι → H/W` generate the quotient of a profinite group. A continuous equivariant
-surjection from the pro-`p` relation group of `g` to `Wᵃᵇ(p)`, bijective on second
-cohomology, gives a surjection from the free profinite group onto the class-module
-extension of `H` at `W`, provided the target extension class generates a finite
-`p`-power-order cohomology group. The surjection covers the original presentation `lift g`.
+Let $`g : \iota \to H/W` generate the quotient of a profinite group. A continuous equivariant
+surjection from the pro-$`p` relation group of $`g` to $`W^{\mathrm{ab}}(p)`, bijective on second
+cohomology, gives a surjection from the free profinite group onto the class-module extension of $`H`
+at $`W`, provided the target extension class generates a finite $`p`-power-order cohomology group.
+The surjection covers the original presentation $`\operatorname{lift}(g)`.
 
-No compatibility of the given coefficient map with the extension classes is assumed.
-The weak comparison `exists_presentationProfiniteExtension_comparison` detects a
-generating source class. The extension comparison theorem
-`ProfiniteGroupExtension.exists_surjective_continuousMonoidHom_of_comparison` corrects
-the coefficient map by a prime-to-`p` power. Composing the resulting
-extension map with the canonical quotient of the free group gives the desired surjection.
-This lets a relation-module calculation supply generators for quotients of `H`.
+No compatibility of the given coefficient map with the extension classes is assumed. The weak
+comparison
+{name (full := TauCeti.freeProfiniteGroup.exists_presentationProfiniteExtension_comparison)}`exists_presentationProfiniteExtension_comparison`
+detects a generating source class. The extension comparison theorem
+{name (full := TauCeti.ProfiniteGroupExtension.exists_surjective_continuousMonoidHom_of_comparison)}`ProfiniteGroupExtension.exists_surjective_continuousMonoidHom_of_comparison`
+corrects the coefficient map by a prime-to-$`p` power. Composing the resulting extension map with
+the canonical quotient of the free group gives the desired surjection. This lets a relation-module
+calculation supply generators for quotients of $`H`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   I §5 Exercise 4 and the proof of (7.4.1).
 -/
 
@@ -45,7 +48,7 @@ variable {p : ℕ} [Fact p.Prime] {ι H : Type u}
   {W : Subgroup H} [W.Normal] [IsClosed (W : Set H)]
   {g : ι → H ⧸ W} (hg : Dense (Subgroup.closure (Set.range g) : Set (H ⧸ W)))
 
-/-- A cohomologically bijective surjection from the relation group onto `Wᵃᵇ(p)`
+/-- A cohomologically bijective surjection from the relation group onto $`W^{\mathrm{ab}}(p)`
 lifts, after a power correction, to a surjection onto the class-module extension.
 The projection of the lifted map is the original free presentation. -/
 theorem exists_surjective_presentationClassModuleHom :

@@ -9,36 +9,49 @@ public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.SpecialU
 public import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup
 public import TauCeti.Topology.Algebra.UnitaryGroup
 import Mathlib.Topology.Maps.Strict.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The projective special unitary group as a compact subgroup of `PSL(n, 𝕜)`
+# The projective special unitary group as a compact subgroup of $`\operatorname{PSL}(n, \mathbb{k})`
 
-The inclusion `Matrix.specialUnitaryGroup.toSL` of the special unitary group into the special
-linear group is continuous, and so is its composite `Matrix.specialUnitaryGroup.toPSL` with the
-quotient map onto `PSL(n, α)`, for the subspace topologies of the matrix groups and the quotient
-topology of `PSL(n, α)`.
+The inclusion {name}`Matrix.specialUnitaryGroup.toSL` of the special unitary group into the special
+linear group is continuous, and so is its composite {name}`Matrix.specialUnitaryGroup.toPSL` with
+the quotient map onto $`\operatorname{PSL}(n, \alpha)`, for the subspace topologies of the matrix
+groups and the quotient topology of $`\operatorname{PSL}(n, \alpha)`.
 
-Over `𝕜 = ℝ` or `ℂ` the special unitary group is compact
-(`TauCeti.Matrix.isCompact_specialUnitaryGroup`) and `PSL(n, 𝕜)` is Hausdorff, since the center of
-`SL(n, 𝕜)` is closed. Hence the projective special unitary group `PSU(n)`, the range of `toPSL`, is
-a compact and closed subgroup of `PSL(n, 𝕜)`, and the continuous bijection from `SU(n)` modulo the
-kernel of `toPSL` onto `PSU(n)` is a homeomorphism
-(`Matrix.specialUnitaryGroup.quotientKerToPSLContinuousMulEquiv`). For `n = 2` that kernel is
-`{1, -1}` (`Matrix.specialUnitaryGroup.mem_ker_toPSL_iff`), so `PSU(2) ≃ₜ* SU(2) ⧸ {±1}`; for
-`𝕜 = ℂ` this is classically the group of rotations of the Riemann sphere, which is not proved here.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` the special unitary group is compact
+({name}`TauCeti.Matrix.isCompact_specialUnitaryGroup`) and $`\operatorname{PSL}(n, \mathbb{k})` is
+Hausdorff, since the center of $`\operatorname{SL}(n, \mathbb{k})` is closed. Hence the projective
+special unitary group $`\operatorname{PSU}(n)`, the range of
+{name (full := Matrix.specialUnitaryGroup.toPSL)}`toPSL`, is a compact and closed subgroup of
+$`\operatorname{PSL}(n, \mathbb{k})`, and the continuous bijection from $`\operatorname{SU}(n)`
+modulo the kernel of {name (full := Matrix.specialUnitaryGroup.toPSL)}`toPSL` onto
+$`\operatorname{PSU}(n)` is a homeomorphism
+({forward}`Matrix.specialUnitaryGroup.quotientKerToPSLContinuousMulEquiv`). For $`n = 2` that kernel
+is $`\{1, -1\}` ({name}`Matrix.specialUnitaryGroup.mem_ker_toPSL_iff`), so
+$`\operatorname{PSU}(2) \simeq_{t*} \operatorname{SU}(2) / \{\pm 1\}`; for
+$`\mathbb{k} = \mathbb{C}` this is classically the group of rotations of the Riemann sphere, which
+is not proved here.
 
 ## Main declarations
 
-* `Matrix.specialUnitaryGroup.continuous_toSL`, `Matrix.specialUnitaryGroup.continuous_toPSL`:
-  the maps `SU(n) → SL(n)` and `SU(n) → PSL(n)` are continuous.
-* `Matrix.specialUnitaryGroup.isCompact_range_toPSL`,
-  `Matrix.specialUnitaryGroup.isClosed_range_toPSL`: `PSU(n)` is compact and closed in `PSL(n, 𝕜)`.
-* `Matrix.specialUnitaryGroup.quotientKerToPSLContinuousMulEquiv`: the isomorphism of topological
-  groups `SU(n) ⧸ ker toPSL ≃ₜ* PSU(n)`.
-* `Matrix.specialUnitaryGroup.isOpenQuotientMap_toPSL_rangeRestrict`: `toPSL.rangeRestrict` is an
-  open quotient map from `SU(n)` onto `PSU(n)`.
-* `Matrix.specialUnitaryGroup.instContinuousSMulRangeToPSL`: the projective conjugation action of
-  `PSU(n)` on `SU(n)` is jointly continuous.
+* {forward}`Matrix.specialUnitaryGroup.continuous_toSL`,
+  {forward}`Matrix.specialUnitaryGroup.continuous_toPSL`: the maps
+  $`\operatorname{SU}(n) \to \operatorname{SL}(n)` and
+  $`\operatorname{SU}(n) \to \operatorname{PSL}(n)` are continuous.
+* {forward}`Matrix.specialUnitaryGroup.isCompact_range_toPSL`,
+  {forward}`Matrix.specialUnitaryGroup.isClosed_range_toPSL`: $`\operatorname{PSU}(n)` is compact
+  and closed in $`\operatorname{PSL}(n, \mathbb{k})`.
+* {forward}`Matrix.specialUnitaryGroup.quotientKerToPSLContinuousMulEquiv`: the isomorphism of
+  topological groups
+  $`\operatorname{SU}(n) / \ker(\operatorname{toPSL}) \simeq_{t*} \operatorname{PSU}(n)`.
+* {forward}`Matrix.specialUnitaryGroup.isOpenQuotientMap_toPSL_rangeRestrict`:
+  {name}`MonoidHom.rangeRestrict` of {name (full := Matrix.specialUnitaryGroup.toPSL)}`toPSL` is an
+  open quotient map from $`\operatorname{SU}(n)` onto $`\operatorname{PSU}(n)`.
+* {forward}`Matrix.specialUnitaryGroup.instContinuousSMulRangeToPSL`: the projective conjugation
+  action of $`\operatorname{PSU}(n)` on $`\operatorname{SU}(n)` is jointly continuous.
 -/
 
 public section
@@ -53,15 +66,16 @@ section TopologicalRing
 
 variable {α : Type*} [CommRing α] [StarRing α] [TopologicalSpace α]
 
-/-- The inclusion `SU(n) → SL(n)` is continuous: both carry the topology induced from the
-matrices. -/
+/-- The inclusion $`\operatorname{SU}(n) \to \operatorname{SL}(n)` is continuous: both carry the
+topology induced from the matrices. -/
 @[fun_prop]
 theorem continuous_toSL : Continuous (toSL : specialUnitaryGroup n α →* SpecialLinearGroup n α) :=
   (Topology.IsInducing.subtypeVal (t := {A : Matrix n n α | A.det = 1})).continuous_iff.mpr <| by
     exact (continuous_subtypeVal (p := (· ∈ specialUnitaryGroup n α))).congr fun A =>
       (coe_toSL A).symm
 
-/-- The map `SU(n) → PSL(n)` is continuous for the quotient topology on `PSL(n)`. -/
+/-- The map $`\operatorname{SU}(n) \to \operatorname{PSL}(n)` is continuous for the quotient
+topology on $`\operatorname{PSL}(n)`. -/
 @[fun_prop]
 theorem continuous_toPSL :
     Continuous (toPSL : specialUnitaryGroup n α →* ProjectiveSpecialLinearGroup n α) :=
@@ -73,31 +87,34 @@ section RCLike
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- Over `ℝ` or `ℂ`, the projective special unitary group `PSU(n)` is a compact subset of
-`PSL(n, 𝕜)`, as the continuous image of the compact group `SU(n)`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the projective special unitary group
+$`\operatorname{PSU}(n)` is a compact subset of $`\operatorname{PSL}(n, \mathbb{k})`, as the
+continuous image of the compact group $`\operatorname{SU}(n)`. -/
 theorem isCompact_range_toPSL :
     IsCompact ((toPSL : specialUnitaryGroup n 𝕜 →* _).range :
       Set (ProjectiveSpecialLinearGroup n 𝕜)) := by
   rw [MonoidHom.coe_range]
   exact isCompact_range continuous_toPSL
 
-/-- Over `ℝ` or `ℂ`, the projective special unitary group `PSU(n)` is a compact space. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the projective special unitary group
+$`\operatorname{PSU}(n)` is a compact space. -/
 instance :
     CompactSpace (toPSL : specialUnitaryGroup n 𝕜 →* ProjectiveSpecialLinearGroup n 𝕜).range :=
   isCompact_iff_compactSpace.mp isCompact_range_toPSL
 
-/-- Over `ℝ` or `ℂ`, the projective special unitary group `PSU(n)` is closed in the Hausdorff
-group `PSL(n, 𝕜)`. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the projective special unitary group
+$`\operatorname{PSU}(n)` is closed in the Hausdorff group $`\operatorname{PSL}(n, \mathbb{k})`. -/
 theorem isClosed_range_toPSL :
     IsClosed ((toPSL : specialUnitaryGroup n 𝕜 →* _).range :
       Set (ProjectiveSpecialLinearGroup n 𝕜)) :=
   isCompact_range_toPSL.isClosed
 
-/-- **`PSU(n)` as a quotient of `SU(n)`.** Over `ℝ` or `ℂ`, `SU(n)` modulo the kernel of
-`toPSL` is isomorphic as a topological group to the projective special unitary group `PSU(n)`,
-the range of `toPSL` with the topology induced from `PSL(n, 𝕜)`: a continuous map from a
-compact space to a Hausdorff space is closed, hence strict. For `n = 2` the kernel is `{1, -1}`
-(`Matrix.specialUnitaryGroup.mem_ker_toPSL_iff`). -/
+/-- *$`\operatorname{PSU}(n)` as a quotient of $`\operatorname{SU}(n)`.* Over $`\mathbb{R}` or
+$`\mathbb{C}`, $`\operatorname{SU}(n)` modulo the kernel of {name}`toPSL` is isomorphic as a
+topological group to the projective special unitary group $`\operatorname{PSU}(n)`, the range of
+{name}`toPSL` with the topology induced from $`\operatorname{PSL}(n, \mathbb{k})`: a continuous map
+from a compact space to a Hausdorff space is closed, hence strict. For $`n = 2` the kernel is
+$`\{1, -1\}` ({name}`Matrix.specialUnitaryGroup.mem_ker_toPSL_iff`). -/
 noncomputable def quotientKerToPSLContinuousMulEquiv :
     specialUnitaryGroup n 𝕜 ⧸ (toPSL : specialUnitaryGroup n 𝕜 →* _).ker ≃ₜ*
       (toPSL : specialUnitaryGroup n 𝕜 →* ProjectiveSpecialLinearGroup n 𝕜).range :=
@@ -110,8 +127,9 @@ theorem coe_quotientKerToPSLContinuousMulEquiv_mk (A : specialUnitaryGroup n �
       ProjectiveSpecialLinearGroup n 𝕜) = toPSL A := by
   rfl
 
-/-- Over `ℝ` or `ℂ`, the surjection `toPSL.rangeRestrict : SU(n) → PSU(n)` is an open quotient
-map. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the surjection {name}`MonoidHom.rangeRestrict` of
+{name}`toPSL`, from $`\operatorname{SU}(n)` onto $`\operatorname{PSU}(n)`, is an open quotient map.
+-/
 theorem isOpenQuotientMap_toPSL_rangeRestrict :
     IsOpenQuotientMap
       ((toPSL : specialUnitaryGroup n 𝕜 →* ProjectiveSpecialLinearGroup n 𝕜).rangeRestrict :
@@ -126,8 +144,8 @@ theorem isOpenQuotientMap_toPSL_rangeRestrict :
   exact quotientKerToPSLContinuousMulEquiv.toHomeomorph.isOpenQuotientMap.comp
     QuotientGroup.isOpenQuotientMap_mk
 
-/-- Over `ℝ` or `ℂ`, the projective conjugation action of `PSU(n)` on `SU(n)` is jointly
-continuous. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the projective conjugation action of
+$`\operatorname{PSU}(n)` on $`\operatorname{SU}(n)` is jointly continuous. -/
 instance instContinuousSMulRangeToPSL :
     ContinuousSMul
       (toPSL : specialUnitaryGroup n 𝕜 →* ProjectiveSpecialLinearGroup n 𝕜).range

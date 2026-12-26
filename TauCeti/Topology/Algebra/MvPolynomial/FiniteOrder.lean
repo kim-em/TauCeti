@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPolynomial.FiniteOrder
 public import Mathlib.Topology.Perfect
 public import Mathlib.Topology.LocallyConstant.Basic
 
+set_option doc.verso true
+
 /-!
 # Choosing finite order detectors in an open set
 
@@ -23,8 +25,9 @@ constant along a family of points, then the ambient order is locally constant as
 finitely many restrictions are needed on a neighborhood of each point, even though the
 hypothesis is stated on the whole open set of analytically admissible directions.
 
-The scalar field need only be a perfect T1 topological space; no compatibility between the
-field operations and the topology is used. In particular the result applies over `ℝ` and `ℂ`.
+The scalar field need only be a perfect T1 topological space; no compatibility between the field
+operations and the topology is used. In particular the result applies over $`\mathbb{R}` and
+$`\mathbb{C}`.
 -/
 
 public section

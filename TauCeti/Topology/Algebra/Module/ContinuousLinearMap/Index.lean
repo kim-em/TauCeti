@@ -10,48 +10,59 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index of continuous linear maps
 
-The index of a continuous linear map is the integer `dim ker T − dim coker T`. Mathlib
-already develops the purely algebraic `LinearMap.index`; this file transfers its elementary API to
-continuous linear maps. The value is junk when the kernel or cokernel is infinite-dimensional,
-following Mathlib's convention for `LinearMap.index`. The definition and its elementary formulas
-need only algebraic module structures and topologies; continuity hypotheses are confined to the
-operations that need them.
+The index of a continuous linear map is the integer $`\dim \ker T - \dim \operatorname{coker} T`.
+Mathlib already develops the purely algebraic {name}`LinearMap.index`; this file transfers its
+elementary API to continuous linear maps. The value is junk when the kernel or cokernel is
+infinite-dimensional, following Mathlib's convention for {name}`LinearMap.index`. The definition and
+its elementary formulas need only algebraic module structures and topologies; continuity hypotheses
+are confined to the operations that need them.
 
 ## Main declarations
 
-* `ContinuousLinearMap.index`: the index of a continuous linear map.
-* `ContinuousLinearMap.index_eq_finrank_sub`: the defining dimension formula.
-* `ContinuousLinearMap.index_eq_of_finiteDimensional`: between finite-dimensional spaces,
+* {forward}`ContinuousLinearMap.index`: the index of a continuous linear map.
+* {forward}`ContinuousLinearMap.index_eq_finrank_sub`: the defining dimension formula.
+* {forward}`ContinuousLinearMap.index_eq_of_finiteDimensional`: between finite-dimensional spaces,
   the index is the dimension of the domain minus the dimension of the codomain.
-* `ContinuousLinearMap.index_zero`: the index of the zero map is the difference of the dimensions.
-* `ContinuousLinearMap.index_id`, `ContinuousLinearEquiv.index_eq_zero`, and
-  `index_eq_zero_of_bijective`: identities, continuous linear equivalences, and bijective maps have
-  index zero.
-* `ContinuousLinearMap.index_smul` and `index_neg`: nonzero rescaling and negation preserve
-  the index.
-* `ContinuousLinearMap.index_equiv_comp` and `index_comp_equiv`: composition with a
+* {forward}`ContinuousLinearMap.index_zero`: the index of the zero map is the difference of the
+  dimensions.
+* {forward}`ContinuousLinearMap.index_id`, {forward}`ContinuousLinearEquiv.index_eq_zero`, and
+  {forward (full := ContinuousLinearMap.index_eq_zero_of_bijective)}`index_eq_zero_of_bijective`:
+  identities, continuous linear equivalences, and bijective maps have index zero.
+* {forward}`ContinuousLinearMap.index_smul` and
+  {forward (full := ContinuousLinearMap.index_neg)}`index_neg`: nonzero rescaling and negation
+  preserve the index.
+* {forward}`ContinuousLinearMap.index_equiv_comp` and
+  {forward (full := ContinuousLinearMap.index_comp_equiv)}`index_comp_equiv`: composition with a
   continuous linear equivalence preserves the index.
-* `ContinuousLinearMap.index_prodMap` and `index_piMap`: the index is additive under binary and
-  finite products with finite free kernels and cokernels.
-* `ContinuousLinearMap.finiteDimensional_ker_prodMap`: a product of operators with
+* {forward}`ContinuousLinearMap.index_prodMap` and
+  {forward (full := ContinuousLinearMap.index_piMap)}`index_piMap`: the index is additive under
+  binary and finite products with finite free kernels and cokernels.
+* {forward}`ContinuousLinearMap.finiteDimensional_ker_prodMap`: a product of operators with
   finite-dimensional kernels has finite-dimensional kernel.
-* `ContinuousLinearMap.index_of_surjective` and `index_of_injective`: the index in the one-sided
-  cases.
-* `ContinuousLinearMap.index_restrictScalars`: restricting scalars along a tower of division rings
-  `K → L` multiplies the index by `finrank K L`; `index_restrictScalars_real` specializes this
-  to the realification of a complex-linear map, whose index is twice the complex index.
-* `ContinuousLinearMap.finrank_ker_eq_iff_index_eq` and
-  `bijective_of_surjective_of_index_eq_zero`: index zero detects bijectivity for a surjective map
-  with finite-dimensional kernel; `bijective_of_injective_of_index_eq_zero` does the same for an
-  injective map with finite-dimensional cokernel.
-* `ContinuousLinearMap.surjective_of_index_eq_finrank_ker`: a map with finite-dimensional cokernel
-  whose index is the dimension of its kernel is surjective.
+* {forward}`ContinuousLinearMap.index_of_surjective` and
+  {forward (full := ContinuousLinearMap.index_of_injective)}`index_of_injective`: the index in the
+  one-sided cases.
+* {forward}`ContinuousLinearMap.index_restrictScalars`: restricting scalars along a tower of
+  division rings $`K \to L` multiplies the index by $`\operatorname{finrank}(K, L)`;
+  {forward (full := ContinuousLinearMap.index_restrictScalars_real)}`index_restrictScalars_real`
+  specializes this to the realification of a complex-linear map, whose index is twice the complex
+  index.
+* {forward}`ContinuousLinearMap.finrank_ker_eq_iff_index_eq` and
+  {forward (full := ContinuousLinearMap.bijective_of_surjective_of_index_eq_zero)}`bijective_of_surjective_of_index_eq_zero`:
+  index zero detects bijectivity for a surjective map with finite-dimensional kernel;
+  {forward (full := ContinuousLinearMap.bijective_of_injective_of_index_eq_zero)}`bijective_of_injective_of_index_eq_zero`
+  does the same for an injective map with finite-dimensional cokernel.
+* {forward}`ContinuousLinearMap.surjective_of_index_eq_finrank_ker`: a map with finite-dimensional
+  cokernel whose index is the dimension of its kernel is surjective.
 
-The sign convention follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The sign convention follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Appendix A.1.
 -/
 
@@ -69,15 +80,15 @@ variable [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
 variable [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
 variable [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G]
 
-/-- The **index** of a continuous linear map, `dim ker T − dim coker T`, defined as the index of
-the underlying linear map. -/
+/-- The *index* of a continuous linear map, $`\dim \ker T - \dim \operatorname{coker} T`, defined as
+the index of the underlying linear map. -/
 noncomputable def index (T : E →L[𝕜] F) : ℤ := (T : E →ₗ[𝕜] F).index
 
 /-- The index as the algebraic index of the underlying linear map. -/
 lemma index_def (T : E →L[𝕜] F) : index T =
     (T : E →ₗ[𝕜] F).index := (rfl)
 
-/-- The index is `dim ker T − dim coker T`. -/
+/-- The index is $`\dim \ker T - \dim \operatorname{coker} T`. -/
 lemma index_eq_finrank_sub (T : E →L[𝕜] F) :
     index T = (finrank 𝕜 (LinearMap.ker (T : E →ₗ[𝕜] F)) : ℤ) -
       finrank 𝕜 (F ⧸ LinearMap.range (T : E →ₗ[𝕜] F)) := by
@@ -98,8 +109,8 @@ lemma index_of_surjective [Nontrivial 𝕜] (T : E →L[𝕜] F) (hT : Function.
   rw [index_eq_finrank_sub, LinearMap.range_eq_top.mpr hT]
   simp [Module.finrank_zero_of_subsingleton]
 
-/-- For a surjective continuous linear map, having index `n` and having a kernel of dimension `n`
-are the same statement. -/
+/-- For a surjective continuous linear map, having index {lean}`n` and having a kernel of dimension
+{lean}`n` are the same statement. -/
 lemma finrank_ker_eq_iff_index_eq [Nontrivial 𝕜] {n : ℕ} (T : E →L[𝕜] F)
     (hT : Function.Surjective T) :
     finrank 𝕜 T.ker = n ↔ T.index = n := by
@@ -118,12 +129,12 @@ lemma index_eq_zero_of_bijective (T : E →L[𝕜] F)
   rw [LinearMap.index_of_injective hT.injective, LinearMap.range_eq_top.mpr hT.surjective]
   simp [Module.finrank_zero_of_subsingleton]
 
-/-- The identity operator has index `0`. -/
+/-- The identity operator has index $`0`. -/
 @[simp] lemma index_id : index
     (ContinuousLinearMap.id 𝕜 E) = 0 :=
   index_eq_zero_of_bijective _ Function.bijective_id
 
-/-- A continuous linear equivalence has index `0`. -/
+/-- A continuous linear equivalence has index $`0`. -/
 @[simp] lemma _root_.ContinuousLinearEquiv.index_eq_zero (e : E ≃L[𝕜] F) :
     index (e : E →L[𝕜] F) = 0 :=
   index_eq_zero_of_bijective _ e.bijective
@@ -211,7 +222,7 @@ instance finiteDimensional_ker_prodMap {E' F' : Type*} [AddCommGroup E'] [Module
   ((LinearEquiv.ofEq _ _ (LinearMap.ker_prodMap (T : E →ₗ[𝕜] F) (T' : E' →ₗ[𝕜] F'))).trans
     (Submodule.prodEquiv _ _)).symm.finiteDimensional
 
-/-- Between finite-dimensional spaces the index is `dim E − dim F`, for any operator. -/
+/-- Between finite-dimensional spaces the index is $`\dim E - \dim F`, for any operator. -/
 lemma index_eq_of_finiteDimensional [FiniteDimensional 𝕜 E]
     [FiniteDimensional 𝕜 F]
     (T : E →L[𝕜] F) : index T = (finrank 𝕜 E : ℤ) - finrank 𝕜 F := by
@@ -219,7 +230,7 @@ lemma index_eq_of_finiteDimensional [FiniteDimensional 𝕜 E]
 
 /-- A surjective operator of index zero with finite-dimensional kernel is bijective. Only
 finiteness of the kernel is used, not the full Fredholm property. This is the converse of
-`ContinuousLinearMap.index_eq_zero_of_bijective` for a surjective operator. -/
+{name}`ContinuousLinearMap.index_eq_zero_of_bijective` for a surjective operator. -/
 lemma bijective_of_surjective_of_index_eq_zero (T : E →L[𝕜] F)
     (hfin : FiniteDimensional 𝕜 T.ker) (hT : Function.Surjective T)
     (hindex : T.index = 0) : Function.Bijective T := by
@@ -231,7 +242,7 @@ lemma bijective_of_surjective_of_index_eq_zero (T : E →L[𝕜] F)
 
 /-- An injective operator of index zero with finite-dimensional cokernel is bijective. Only
 finiteness of the cokernel is used, not the full Fredholm property. This is the converse of
-`ContinuousLinearMap.index_eq_zero_of_bijective` for an injective operator. -/
+{name}`ContinuousLinearMap.index_eq_zero_of_bijective` for an injective operator. -/
 lemma bijective_of_injective_of_index_eq_zero (T : E →L[𝕜] F)
     [FiniteDimensional 𝕜 (F ⧸ T.range)] (hT : Function.Injective T)
     (hindex : T.index = 0) : Function.Bijective T := by
@@ -243,9 +254,9 @@ lemma bijective_of_injective_of_index_eq_zero (T : E →L[𝕜] F)
   exact ⟨hT, LinearMap.range_eq_top.1 hrange⟩
 
 /-- An operator with finite-dimensional cokernel whose index is the dimension of its kernel is
-surjective: the dimension of the cokernel is then `0`. This is the converse of
-`ContinuousLinearMap.index_of_surjective`, and the case of
-`LinearMap.surjective_of_index_eq_finrank_ker` for the underlying linear map. -/
+surjective: the dimension of the cokernel is then $`0`. This is the converse of
+{name}`ContinuousLinearMap.index_of_surjective`, and the case of
+{name}`LinearMap.surjective_of_index_eq_finrank_ker` for the underlying linear map. -/
 lemma surjective_of_index_eq_finrank_ker (T : E →L[𝕜] F) [FiniteDimensional 𝕜 (F ⧸ T.range)]
     (hindex : T.index = finrank 𝕜 T.ker) : Function.Surjective T :=
   (T : E →ₗ[𝕜] F).surjective_of_index_eq_finrank_ker hindex
@@ -273,8 +284,8 @@ variable (K : Type*) {L E F : Type*} [DivisionRing K] [DivisionRing L] [Module K
   [AddCommGroup E] [Module K E] [Module L E] [IsScalarTower K L E] [TopologicalSpace E]
   [AddCommGroup F] [Module K F] [Module L F] [IsScalarTower K L F] [TopologicalSpace F]
 
-/-- Restricting scalars along a tower of division rings `K → L` multiplies the index by
-`finrank K L`. -/
+/-- Restricting scalars along a tower of division rings $`K \to L` multiplies the index by
+{lean}`finrank K L`. -/
 @[simp]
 lemma index_restrictScalars (T : E →L[L] F) :
     (T.restrictScalars K).index = finrank K L * T.index := by

@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Group.Matrix
 public import Mathlib.GroupTheory.Coset.Defs
 import Mathlib.Topology.Algebra.Group.Quotient
 
+set_option doc.verso true
+
 /-!
 # Compact subsets of the orbit of a split frame
 

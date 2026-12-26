@@ -8,55 +8,63 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basis
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Basic
 import TauCeti.NumberTheory.Padics.InverseLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prescription property as prescribed values of crossed homomorphisms
 
-Let `G` be a pro-`p` group, `χ : G →ₜ* ℤ_pˣ` a continuous character and `I(χ)/pⁱ = ZModTwist χ i`
-the twisted coefficients `ℤ/pⁱ` with `g` acting by `χ(g)`. Labute's prescription property of `χ`
-(`TauCeti.HasPrescriptionProperty`) asks that every reduction `H¹(G, I(χ)/pⁱ) → H¹(G, I(χ)/p)` be
-surjective. This file proves its third formulation (Labute, Prop. 6, condition (iii)): for a
-topologically finitely generated pro-`p` group and a minimal generating tuple `g₁, …, gₙ`, the
-property holds exactly when every tuple `c₁, …, cₙ` of `p`-adic integers is the tuple of values of
-a compatible system of continuous crossed homomorphisms `fᵢ : G → I(χ)/pⁱ`, `fᵢ(gⱼ) = cⱼ mod pⁱ`.
-Such a compatible system is the same thing as a continuous crossed homomorphism `F : G → ℤ_p`,
-`F(xy) = χ(x) F(y) + F(x)`, with values `F(gⱼ) = cⱼ`, since `ℤ_p` is the inverse limit of the
-`ℤ/pⁱ`; both forms are proved, and the second is the one downstream applications read: it converts
-Kummer-compatible finite-level data into prescribed values `F(gⱼ)` of a continuous crossed
-homomorphism `F : G → ℤ_p` for `χ`.
+Let $`G` be a pro-$`p` group, $`\chi : G \to \mathbb{Z}_p^\times` a continuous character and
+$`I(\chi)/p^i = \operatorname{ZModTwist}(\chi, i)` the twisted coefficients $`\mathbb{Z}/p^i` with
+$`g` acting by $`\chi(g)`. Labute's prescription property of $`\chi`
+({name}`TauCeti.HasPrescriptionProperty`) asks that every reduction
+$`H^1(G, I(\chi)/p^i) \to H^1(G, I(\chi)/p)` be surjective. This file proves its third formulation
+(Labute, Prop. 6, condition (iii)): for a topologically finitely generated pro-$`p` group and a
+minimal generating tuple $`g_1, \ldots, g_n`, the property holds exactly when every tuple
+$`c_1, \ldots, c_n` of $`p`-adic integers is the tuple of values of a compatible system of
+continuous crossed homomorphisms $`f_i : G \to I(\chi)/p^i`, $`f_i(g_j) = c_j \bmod p^i`. Such a
+compatible system is the same thing as a continuous crossed homomorphism $`F : G \to \mathbb{Z}_p`,
+$`F(xy) = \chi(x) F(y) + F(x)`, with values $`F(g_j) = c_j`, since $`\mathbb{Z}_p` is the inverse
+limit of the $`\mathbb{Z}/p^i`; both forms are proved, and the second is the one downstream
+applications read: it converts Kummer-compatible finite-level data into prescribed values $`F(g_j)`
+of a continuous crossed homomorphism $`F : G \to \mathbb{Z}_p` for $`\chi`.
 
-The bottom level `I(χ)/p` is special: a pro-`p` group acts trivially on it, because a continuous
-character of a pro-`p` group takes values in the principal units `1 + pℤ_p`
-(`TauCeti.IsProP.charScalar_one_eq_one`), so the continuous `1`-cocycles with values in `I(χ)/p` are
-the continuous homomorphisms `G → 𝔽_p`. These are determined by their values on a topological
-generating set, and take any prescribed values on a family that is linearly independent in the
-Frattini quotient (`TauCeti.IsTopologicallyFinitelyGenerated.exists_continuousMonoidHom_apply_eq`).
-This is why the hypotheses of the two directions differ: the construction of a compatible system
-with prescribed values needs linear independence of the Frattini classes of `g`, while the converse
-needs only that `g` generates `G` topologically.
+The bottom level $`I(\chi)/p` is special: a pro-$`p` group acts trivially on it, because a
+continuous character of a pro-$`p` group takes values in the principal units $`1 + p\mathbb{Z}_p`
+({name}`TauCeti.IsProP.charScalar_one_eq_one`), so the continuous $`1`-cocycles with values in
+$`I(\chi)/p` are the continuous homomorphisms $`G \to \mathbb{F}_p`. These are determined by their
+values on a topological generating set, and take any prescribed values on a family that is linearly
+independent in the Frattini quotient
+({name}`TauCeti.IsTopologicallyFinitelyGenerated.exists_continuousMonoidHom_apply_eq`). This is why
+the hypotheses of the two directions differ: the construction of a compatible system with prescribed
+values needs linear independence of the Frattini classes of $`g`, while the converse needs only that
+$`g` generates $`G` topologically.
 
 ## Main results
 
-* `TauCeti.HasPrescriptionProperty.exists_forall_reduce_eq_and_val_eq`: under the prescription
-  property, every tuple `c : ι → ℤ_p` is realized on a family `g` with linearly independent
-  Frattini classes by a compatible system of continuous `1`-cocycles `fᵢ : G → I(χ)/pⁱ`.
-* `TauCeti.hasPrescriptionProperty_of_forall_exists_forall_reduce_eq_and_val_eq`: conversely, if
-  every tuple is so realized on a topological generating family, the character has the
-  prescription property.
-* `TauCeti.IsProP.hasPrescriptionProperty_iff_forall_exists_forall_reduce_eq_and_val_eq`: the
-  equivalence, for the lifts of a basis of the Frattini quotient, that is for a minimal generating
+* {forward}`TauCeti.HasPrescriptionProperty.exists_forall_reduce_eq_and_val_eq`: under the
+  prescription property, every tuple $`c : \iota \to \mathbb{Z}_p` is realized on a family $`g` with
+  linearly independent Frattini classes by a compatible system of continuous $`1`-cocycles
+  $`f_i : G \to I(\chi)/p^i`.
+* {forward}`TauCeti.hasPrescriptionProperty_of_forall_exists_forall_reduce_eq_and_val_eq`:
+  conversely, if every tuple is so realized on a topological generating family, the character has
+  the prescription property.
+* {forward}`TauCeti.IsProP.hasPrescriptionProperty_iff_forall_exists_forall_reduce_eq_and_val_eq`:
+  the equivalence, for the lifts of a basis of the Frattini quotient, that is for a minimal
+  generating tuple.
+* {forward}`TauCeti.exists_continuous_forall_mul_eq_and_forall_toZModPow_eq_val` and
+  {forward}`TauCeti.exists_forall_reduce_eq_and_forall_val_eq_toZModPow`: a compatible system of
+  continuous $`1`-cocycles with values in the $`I(\chi)/p^i` is the family of reductions of a
+  continuous crossed homomorphism $`G \to \mathbb{Z}_p`, and conversely.
+* {forward}`TauCeti.IsProP.hasPrescriptionProperty_iff_forall_exists_continuous_forall_mul_eq_and_apply_eq`:
+  the prescription property is the existence, for every tuple $`c`, of a continuous crossed
+  homomorphism $`F : G \to \mathbb{Z}_p` for $`\chi` with $`F(g_j) = c_j` on a minimal generating
   tuple.
-* `TauCeti.exists_continuous_forall_mul_eq_and_forall_toZModPow_eq_val` and
-  `TauCeti.exists_forall_reduce_eq_and_forall_val_eq_toZModPow`: a compatible system of continuous
-  `1`-cocycles with values in the `I(χ)/pⁱ` is the family of reductions of a continuous crossed
-  homomorphism `G → ℤ_p`, and conversely.
-* `TauCeti.IsProP.hasPrescriptionProperty_iff_forall_exists_continuous_forall_mul_eq_and_apply_eq`:
-  the prescription property is the existence, for every tuple `c`, of a continuous crossed
-  homomorphism `F : G → ℤ_p` for `χ` with `F(gⱼ) = cⱼ` on a minimal generating tuple.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2,
   Proposition 6.
 -/
 
@@ -83,10 +91,10 @@ variable (hχ : HasPrescriptionProperty χ) (hG : IsProP p G)
   (c : ι → ℤ_[p])
 include hχ hG hfg hg
 
-/-- **One step of the compatible system.** Under the prescription property, a continuous
-`1`-cocycle `f : G → I(χ)/pⁱ` with values `c k mod pⁱ` on a family `g` with linearly independent
-Frattini classes is the reduction of a continuous `1`-cocycle `G → I(χ)/pⁱ⁺¹` with values
-`c k mod pⁱ⁺¹`. -/
+/-- *One step of the compatible system.* Under the prescription property, a continuous $`1`-cocycle
+$`f : G \to I(\chi)/p^i` with values $`c(k) \bmod p^i` on a family {lean}`g` with linearly
+independent Frattini classes is the reduction of a continuous $`1`-cocycle $`G \to I(\chi)/p^{i+1}`
+with values $`c(k) \bmod p^{i+1}`. -/
 theorem HasPrescriptionProperty.exists_succ_forall_reduce_eq_and_val_eq {i : ℕ}
     (f : Z1 G (ZModTwist χ i))
     (hf : ∀ k, ((f : G → ZModTwist χ i) (g k)).val = PadicInt.toZModPow i (c k)) :
@@ -128,12 +136,13 @@ theorem HasPrescriptionProperty.exists_succ_forall_reduce_eq_and_val_eq {i : ℕ
   · rw [AddSubgroup.coe_add, Pi.add_apply, map_add, hf₀, hh', ZModTwist.reduce_mulPow, add_zero]
   · rw [AddSubgroup.coe_add, Pi.add_apply, hh', hh₁, hψ, toAdd_ofAdd, hε, add_sub_cancel]
 
-/-- **The prescription property gives compatible systems of crossed homomorphisms with
-prescribed values** (Labute, Prop. 6, (i) ⇒ (iii)). Let `G` be a topologically finitely generated
-pro-`p` group, `χ` a continuous character with the prescription property and `g : ι → G` a family
-whose classes in the Frattini quotient are linearly independent over `𝔽_p`. Then for every
-`c : ι → ℤ_p` there are continuous `1`-cocycles `fᵢ : G → I(χ)/pⁱ`, compatible under the reductions
-`I(χ)/pⁱ → I(χ)/pʲ`, with `fᵢ (g k) = c k mod pⁱ` for every `i` and `k`. -/
+/-- *The prescription property gives compatible systems of crossed homomorphisms with prescribed
+values* (Labute, Prop. 6, (i) ⇒ (iii)). Let {lean}`G` be a topologically finitely generated
+pro-{lean}`p` group, {lean}`χ` a continuous character with the prescription property and
+$`g : \iota \to G` a family whose classes in the Frattini quotient are linearly independent over
+$`\mathbb{F}_p`. Then for every $`c : \iota \to \mathbb{Z}_p` there are continuous $`1`-cocycles
+$`f_i : G \to I(\chi)/p^i`, compatible under the reductions $`I(\chi)/p^i \to I(\chi)/p^j`, with
+$`f_i(g(k)) = c(k) \bmod p^i` for every $`i` and $`k`. -/
 theorem HasPrescriptionProperty.exists_forall_reduce_eq_and_val_eq :
     ∃ f : ∀ i : ℕ, Z1 G (ZModTwist χ i),
       (∀ ⦃i j : ℕ⦄ (h : j ≤ i) (x : G),
@@ -175,10 +184,11 @@ variable [IsTopologicalGroup G] {χ : G →ₜ* ℤ_[p]ˣ} {ι : Type*} {g : ι 
   (hg : (Subgroup.closure (Set.range g)).topologicalClosure = ⊤)
 include hg
 
-/-- **Compatible systems with prescribed values give the prescription property** (Labute,
-Prop. 6, (iii) ⇒ (i)). If `g` generates `G` topologically and every `c : ι → ℤ_p` is the tuple of
-values on `g` of a compatible system of continuous `1`-cocycles `fᵢ : G → I(χ)/pⁱ`, then `χ` has the
-prescription property. No pro-`p` or finite-generation hypothesis on `G` is needed. -/
+/-- *Compatible systems with prescribed values give the prescription property* (Labute, Prop. 6,
+(iii) ⇒ (i)). If {lean}`g` generates {lean}`G` topologically and every $`c : \iota \to \mathbb{Z}_p`
+is the tuple of values on {lean}`g` of a compatible system of continuous $`1`-cocycles
+$`f_i : G \to I(\chi)/p^i`, then {lean}`χ` has the prescription property. No pro-{lean}`p` or
+finite-generation hypothesis on {lean}`G` is needed. -/
 theorem hasPrescriptionProperty_of_forall_exists_forall_reduce_eq_and_val_eq
     (h : ∀ c : ι → ℤ_[p], ∃ f : ∀ i : ℕ, Z1 G (ZModTwist χ i),
       (∀ ⦃i j : ℕ⦄ (h : j ≤ i) (x : G),
@@ -204,11 +214,12 @@ theorem hasPrescriptionProperty_of_forall_exists_forall_reduce_eq_and_val_eq
 
 end Converse
 
-/-- **Labute's third formulation of the prescription property** (Labute, Prop. 6, (i) ⇔ (iii)).
-Let `G` be a topologically finitely generated pro-`p` group and `g : ι → G` a minimal generating
-tuple, that is a family of lifts of a basis `b` of the Frattini quotient over `𝔽_p`. A continuous
-character `χ` has the prescription property exactly when every `c : ι → ℤ_p` is the tuple of values
-on `g` of a compatible system of continuous `1`-cocycles `fᵢ : G → I(χ)/pⁱ`. -/
+/-- *Labute's third formulation of the prescription property* (Labute, Prop. 6, (i) ⇔ (iii)). Let
+{lean}`G` be a topologically finitely generated pro-{lean}`p` group and $`g : \iota \to G` a minimal
+generating tuple, that is a family of lifts of a basis {lean}`b` of the Frattini quotient over
+$`\mathbb{F}_p`. A continuous character {lean}`χ` has the prescription property exactly when every
+$`c : \iota \to \mathbb{Z}_p` is the tuple of values on {lean}`g` of a compatible system of
+continuous $`1`-cocycles $`f_i : G \to I(\chi)/p^i`. -/
 theorem IsProP.hasPrescriptionProperty_iff_forall_exists_forall_reduce_eq_and_val_eq
     [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) {ι : Type*}
@@ -224,21 +235,22 @@ theorem IsProP.hasPrescriptionProperty_iff_forall_exists_forall_reduce_eq_and_va
     hasPrescriptionProperty_of_forall_exists_forall_reduce_eq_and_val_eq
       (topologicallyGenerates_of_basis_frattiniQuotient hG b g hgb)⟩
 
-/-! ### Crossed homomorphisms with values in `ℤ_p`
+/-! ### Crossed homomorphisms with values in $`\mathbb{Z}_p`
 
-A compatible system of continuous `1`-cocycles `fᵢ : G → I(χ)/pⁱ` is the family of reductions of a
-single continuous map `F : G → ℤ_p` satisfying the crossed-homomorphism identity
-`F (x * y) = χ x * F y + F x` for the action of `G` on `ℤ_p` through `χ`, and conversely. The
-identity is written out rather than expressed through a module structure on `ℤ_p`, which would
-install a second action on a Mathlib type. -/
+A compatible system of continuous $`1`-cocycles $`f_i : G \to I(\chi)/p^i` is the family of
+reductions of a single continuous map $`F : G \to \mathbb{Z}_p` satisfying the crossed-homomorphism
+identity $`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)` for the action of $`G` on $`\mathbb{Z}_p`
+through $`\chi`, and conversely. The identity is written out rather than expressed through a module
+structure on $`\mathbb{Z}_p`, which would install a second action on a Mathlib type. -/
 
 section PadicInt
 
 variable {χ : G →ₜ* ℤ_[p]ˣ}
 
-/-- **A compatible system of crossed homomorphisms assembles into a `p`-adic one.** Continuous
-`1`-cocycles `fᵢ : G → I(χ)/pⁱ` compatible under the reductions are the reductions modulo `pⁱ` of a
-continuous map `F : G → ℤ_p` with `F (x * y) = χ x * F y + F x`. -/
+/-- *A compatible system of crossed homomorphisms assembles into a {lean}`p`-adic one.* Continuous
+$`1`-cocycles $`f_i : G \to I(\chi)/p^i` compatible under the reductions are the reductions modulo
+$`p^i` of a continuous map $`F : G \to \mathbb{Z}_p` with
+$`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)`. -/
 theorem exists_continuous_forall_mul_eq_and_forall_toZModPow_eq_val
     (f : ∀ i : ℕ, Z1 G (ZModTwist χ i))
     (hf : ∀ ⦃i j : ℕ⦄ (h : j ≤ i) (x : G),
@@ -270,9 +282,10 @@ theorem exists_continuous_forall_mul_eq_and_forall_toZModPow_eq_val
     rw [ZModTwist.val_add, ZModTwist.val_smul, charScalar_apply] at h
     rw [map_add, map_mul, hr, hr, hr, h]
 
-/-- **A `p`-adic crossed homomorphism reduces to a compatible system.** A continuous `F : G → ℤ_p`
-with `F (x * y) = χ x * F y + F x` reduces modulo the `pⁱ` to continuous `1`-cocycles
-`fᵢ : G → I(χ)/pⁱ`, compatible under the reductions, with `fᵢ x = F x mod pⁱ`. -/
+/-- *A {lean}`p`-adic crossed homomorphism reduces to a compatible system.* A continuous
+$`F : G \to \mathbb{Z}_p` with $`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)` reduces modulo the $`p^i`
+to continuous $`1`-cocycles $`f_i : G \to I(\chi)/p^i`, compatible under the reductions, with
+$`f_i(x) = F(x) \bmod p^i`. -/
 theorem exists_forall_reduce_eq_and_forall_val_eq_toZModPow (F : G → ℤ_[p]) (hFc : Continuous F)
     (hF : ∀ x y, F (x * y) = (χ x : ℤ_[p]) * F y + F x) :
     ∃ f : ∀ i : ℕ, Z1 G (ZModTwist χ i),
@@ -290,11 +303,12 @@ theorem exists_forall_reduce_eq_and_forall_val_eq_toZModPow (F : G → ℤ_[p]) 
 
 variable [IsTopologicalGroup G] [CompactSpace G] {ι : Type*} {g : ι → G}
 
-/-- **The prescription property gives `p`-adic crossed homomorphisms with prescribed values.**
-Let `G` be a topologically finitely generated pro-`p` group, `χ` a continuous character with the
-prescription property and `g : ι → G` a family whose classes in the Frattini quotient are linearly
-independent over `𝔽_p`. Then for every `c : ι → ℤ_p` there is a continuous `F : G → ℤ_p` with
-`F (x * y) = χ x * F y + F x` and `F (g k) = c k`. -/
+/-- *The prescription property gives {lean}`p`-adic crossed homomorphisms with prescribed values.*
+Let {lean}`G` be a topologically finitely generated pro-{lean}`p` group, {lean}`χ` a continuous
+character with the prescription property and $`g : \iota \to G` a family whose classes in the
+Frattini quotient are linearly independent over $`\mathbb{F}_p`. Then for every
+$`c : \iota \to \mathbb{Z}_p` there is a continuous $`F : G \to \mathbb{Z}_p` with
+$`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)` and $`F(g(k)) = c(k)`. -/
 theorem HasPrescriptionProperty.exists_continuous_forall_mul_eq_and_apply_eq
     (hχ : HasPrescriptionProperty χ) (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     (hg : LinearIndependent (ZMod p) fun k ↦
@@ -307,10 +321,11 @@ theorem HasPrescriptionProperty.exists_continuous_forall_mul_eq_and_apply_eq
   exact ⟨F, hFc, hFmul, fun k ↦ PadicInt.ext_of_toZModPow.1 fun i ↦ (hF i (g k)).trans (hfc i k)⟩
 
 omit [CompactSpace G] in
-/-- **`p`-adic crossed homomorphisms with prescribed values give the prescription property.** If `g`
-generates `G` topologically and every `c : ι → ℤ_p` is the tuple of values on `g` of a continuous
-`F : G → ℤ_p` with `F (x * y) = χ x * F y + F x`, then `χ` has the prescription property. No pro-`p`
-or finite-generation hypothesis on `G` is needed. -/
+/-- *{lean}`p`-adic crossed homomorphisms with prescribed values give the prescription property.* If
+{lean}`g` generates {lean}`G` topologically and every $`c : \iota \to \mathbb{Z}_p` is the tuple of
+values on {lean}`g` of a continuous $`F : G \to \mathbb{Z}_p` with
+$`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)`, then {lean}`χ` has the prescription property. No
+pro-{lean}`p` or finite-generation hypothesis on {lean}`G` is needed. -/
 theorem hasPrescriptionProperty_of_forall_exists_continuous_forall_mul_eq_and_apply_eq
     (hg : (Subgroup.closure (Set.range g)).topologicalClosure = ⊤)
     (h : ∀ c : ι → ℤ_[p], ∃ F : G → ℤ_[p], Continuous F ∧
@@ -321,12 +336,13 @@ theorem hasPrescriptionProperty_of_forall_exists_continuous_forall_mul_eq_and_ap
   obtain ⟨f, hf, hfF⟩ := exists_forall_reduce_eq_and_forall_val_eq_toZModPow F hFc hFmul
   exact ⟨f, hf, fun i k ↦ (hfF i (g k)).trans (congrArg (PadicInt.toZModPow i) (hF k))⟩
 
-/-- **Labute's third formulation of the prescription property, `p`-adic form** (Labute, Prop. 6,
-(i) ⇔ (iii)). Let `G` be a topologically finitely generated pro-`p` group and `g : ι → G` a minimal
-generating tuple, that is a family of lifts of a basis `b` of the Frattini quotient over `𝔽_p`. A
-continuous character `χ` has the prescription property exactly when every `c : ι → ℤ_p` is the tuple
-of values on `g` of a continuous crossed homomorphism `F : G → ℤ_p` for `χ`, that is a continuous
-`F` with `F (x * y) = χ x * F y + F x`. -/
+/-- *Labute's third formulation of the prescription property, {lean}`p`-adic form* (Labute, Prop. 6,
+(i) ⇔ (iii)). Let {lean}`G` be a topologically finitely generated pro-{lean}`p` group and
+$`g : \iota \to G` a minimal generating tuple, that is a family of lifts of a basis {lean}`b` of the
+Frattini quotient over $`\mathbb{F}_p`. A continuous character {lean}`χ` has the prescription
+property exactly when every $`c : \iota \to \mathbb{Z}_p` is the tuple of values on {lean}`g` of a
+continuous crossed homomorphism $`F : G \to \mathbb{Z}_p` for {lean}`χ`, that is a continuous $`F`
+with $`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)`. -/
 theorem IsProP.hasPrescriptionProperty_iff_forall_exists_continuous_forall_mul_eq_and_apply_eq
     [TotallyDisconnectedSpace G] (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     (b : Module.Basis ι (ZMod p) (Additive (G ⧸ proPFrattini p G)))

@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.GCDMonoid.Finset
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer approximation at finitely many levels
@@ -16,14 +19,14 @@ finite set of positive levels. The representative can be chosen below the least 
 of the levels. Thus finite observations of a profinite integer can always be realized by an
 ordinary integer, even when the levels are not pairwise coprime.
 
-`TauCeti.zHat.exists_nat_lt_lcm_forall_toZMod_eq` is the finite-level form of integer density.
-It uses the existing projections on `Additive zHat`, without introducing another presentation
-of the profinite integers. For the empty set the least common multiple is `1`, so `0` is an
-admissible representative; level `1` imposes no restriction.
+{forward}`TauCeti.zHat.exists_nat_lt_lcm_forall_toZMod_eq` is the finite-level form of integer
+density. It uses the existing projections on {forward_lean (ns := TauCeti.zHat)}`Additive zHat`,
+without introducing another presentation of the profinite integers. For the empty set the least
+common multiple is $`1`, so $`0` is an admissible representative; level $`1` imposes no restriction.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.3 and 4.1.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.3 and 4.1.
 -/
 
 public section

@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Basic
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A two-form wedged with a power of a two-form on standard pairs
 
-Let `ω` and `α` be real two-forms on a real vector space, and let `qᵢ = b (i, 0)` and
-`pᵢ = b (i, 1)`, for `i ≤ m`, be vectors with `ω(qᵢ, qⱼ) = 0`, `ω(qᵢ, pⱼ) = δᵢⱼ` and
-`ω(pᵢ, pⱼ) = 0`: a symplectic basis of their span. Then
+Let $`\omega` and $`\alpha` be real two-forms on a real vector space, and let $`q_i = b (i, 0)` and
+$`p_i = b (i, 1)`, for $`i \le m`, be vectors with $`\omega(q_i, q_j) = 0`,
+$`\omega(q_i, p_j) = \delta_{ij}` and $`\omega(p_i, p_j) = 0`: a symplectic basis of their span.
+Then
 
-`(ω ^ m ∧ α)(q₀, p₀, …, qₘ, pₘ) = m! · ∑ᵢ α(qᵢ, pᵢ)`
+$`(\omega^m \wedge \alpha)(q_0, p_0, \ldots, q_m, p_m) = m! \cdot \sum_i \alpha(q_i, p_i)`
 
-(`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_finProdFinEquiv`). For `α = ω` it is the
-value `(m + 1)!` of the top power (`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`). It
-is the pointwise content of the trace identity `n α ∧ ω ^ (n - 1) = (tr_ω α) ω ^ n` of Kähler
+({forward}`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_finProdFinEquiv`). For
+$`\alpha = \omega` it is the value $`(m + 1)!` of the top power
+({name}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`). It is the pointwise content of
+the trace identity $`n \alpha \land \omega^{n - 1} = (tr_{\omega} \alpha) \omega^n` of Kähler
 geometry.
 
-The proof is by induction on `m`, expanding along `q₀` and then `p₀` with the interior-product
-rule for the wedge (`ContinuousAlternatingMap.curryLeftTopological_pairedWedge`) and the power
-rule `ι_v ω ^ (m + 1) = (m + 1) ι_v ω ∧ ω ^ m`
-(`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`). Inserting `q₀` into `ω ^ (m + 1)`
-leaves the one-form `ω(q₀, ·)`, which kills the later pairs and pairs with `p₀` to one, so that
-term reduces to the induction hypothesis. Inserting `q₀` into `α` and then `p₀` leaves
-`α(q₀, p₀) ω ^ (m + 1)` on the later pairs, plus a term with `ω(p₀, ·)`, which kills them.
+The proof is by induction on $`m`, expanding along $`q_0` and then $`p_0` with the interior-product
+rule for the wedge ({name}`ContinuousAlternatingMap.curryLeftTopological_pairedWedge`) and the power
+rule $`\iota_v \omega^{m + 1} = (m + 1) \iota_v \omega \land \omega^m`
+({name}`ContinuousAlternatingMap.wedgePow_succ_apply_vecCons`). Inserting $`q_0` into
+$`\omega^{m + 1}` leaves the one-form $`\omega(q_0, \cdot)`, which kills the later pairs and pairs
+with $`p_0` to one, so that term reduces to the induction hypothesis. Inserting $`q_0` into
+$`\alpha` and then $`p_0` leaves $`\alpha(q_0, p_0) \omega^{m + 1}` on the later pairs, plus a term
+with $`\omega(p_0, \cdot)`, which kills them.
 -/
 
 public section
@@ -39,8 +45,8 @@ namespace ContinuousAlternatingMap
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
-/-- Inserting `q` into `α` and wedging with `ω ^ (m + 1)`: when `ω(p, ·)` kills the vectors of
-`R`, the value on `(p, R)` is `α(q, p) ω ^ (m + 1)(R)`. -/
+/-- Inserting {lean}`q` into {lean}`α` and wedging with $`\omega^{m + 1}`: when $`\omega(p, \cdot)`
+kills the vectors of {lean}`R`, the value on $`(p, R)` is $`\alpha(q, p) \omega^{m + 1}(R)`. -/
 private theorem pairedWedge_wedgePow_succ_curry_apply (ω α : E [⋀^Fin 2]→L[ℝ] ℝ) (m : ℕ)
     (q p : E) (R : Fin (2 * (m + 1)) → E) (hpR : ∀ i, ω ![p, R i] = 0) :
     pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂
@@ -66,9 +72,10 @@ private theorem pairedWedge_wedgePow_succ_curry_apply (ω α : E [⋀^Fin 2]→L
   rw [hzero (R ∘ Fin.cast (by omega)) fun i ↦ hpR _, zero_add, pairedWedge_apply_zero_right]
   simp [curryLeftTopological_apply_apply, Even.neg_one_pow (n := 2 * m + 1 + 1) ⟨m + 1, by ring⟩]
 
-/-- **A two-form wedged with a power of a two-form on standard pairs.** If the vectors
-`qᵢ = b (i, 0)` and `pᵢ = b (i, 1)`, `i ≤ m`, satisfy `ω(qᵢ, qⱼ) = 0`, `ω(qᵢ, pⱼ) = δᵢⱼ` and
-`ω(pᵢ, pⱼ) = 0`, then `(ω ^ m ∧ α)(q₀, p₀, …, qₘ, pₘ) = m! · ∑ᵢ α(qᵢ, pᵢ)`. -/
+/-- *A two-form wedged with a power of a two-form on standard pairs.* If the vectors
+$`q_i = b (i, 0)` and $`p_i = b (i, 1)`, $`i \le m`, satisfy $`\omega(q_i, q_j) = 0`,
+$`\omega(q_i, p_j) = \delta_{ij}` and $`\omega(p_i, p_j) = 0`, then
+$`(\omega^m \wedge \alpha)(q_0, p_0, \ldots, q_m, p_m) = m! \cdot \sum_i \alpha(q_i, p_i)`. -/
 theorem pairedWedge_wedgePow_apply_finProdFinEquiv (ω α : E [⋀^Fin 2]→L[ℝ] ℝ) {m : ℕ}
     (b : Fin (m + 1) × Fin 2 → E) (h₀₀ : ∀ i j, ω ![b (i, 0), b (j, 0)] = 0)
     (h₀₁ : ∀ i j, ω ![b (i, 0), b (j, 1)] = if i = j then 1 else 0)

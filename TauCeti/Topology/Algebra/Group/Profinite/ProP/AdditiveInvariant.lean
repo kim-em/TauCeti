@@ -8,24 +8,28 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Filtration
 public import TauCeti.Topology.Algebra.GroupAction.AdditiveInvariant
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive invariants of finite primary modules
 
-An invariant of finite discrete `p`-primary `G`-modules with values in a left-cancellative
-additive monoid that is additive on short exact sequences is determined, for pro-`p` groups,
-by its value on the trivial module of order `p`. The coefficient group need not be killed
-by `p`, and the value monoid need not be commutative or carry a topology.
+An invariant of finite discrete $`p`-primary $`G`-modules with values in a left-cancellative
+additive monoid that is additive on short exact sequences is determined, for pro-$`p` groups,
+by its value on the trivial module of order $`p`. The coefficient group need not be killed
+by $`p`, and the value monoid need not be commutative or carry a topology.
 
-The trivial module is supplied in the same universe as the coefficient groups, together with
-an additive equivalence to `ZMod p`. In particular, it can be `ULift (ZMod p)`.
+The trivial module is supplied in the same universe as the coefficient groups, together with an
+additive equivalence to {forward_lean}`ZMod p`. In particular, it can be
+{forward_lean}`ULift (ZMod p)`.
 
 ## Main results
 
-* `TauCeti.invariant_eq_padicValNat_nsmul_of_isProP`: for a pro-`p` group, an additive invariant
-  of a finite `p`-primary module is the natural multiple `padicValNat p (Nat.card M)` of its
-  value on the trivial module of order `p`. This applies to natural-number-valued lengths
-  and integer-valued Euler characteristics.
+* {forward}`TauCeti.invariant_eq_padicValNat_nsmul_of_isProP`: for a pro-$`p` group, an additive
+  invariant of a finite $`p`-primary module is the natural multiple
+  {forward_lean}`padicValNat p (Nat.card M)` of its value on the trivial module of order $`p`. This
+  applies to natural-number-valued lengths and integer-valued Euler characteristics.
 -/
 
 public section
@@ -64,12 +68,12 @@ variable [Fact p.Prime]
   [AddCommGroup P] [TopologicalSpace P] [DiscreteTopology P] [DistribMulAction G P]
 
 include hExact in
-/-- An invariant with values in a left-cancellative additive monoid that is additive on
-equivariant short exact sequences of finite discrete `p`-primary modules is the natural
-multiple of its value on a trivial module of order `p` by the `p`-adic valuation of the
-cardinality. The trivial model `P` lies in the same universe as `M`; it is finite and `p`-primary
-because it is additively equivalent to `ZMod p`, and its trivial action is continuous, so neither
-is assumed. No exponent-`p` assumption on `M` is needed. -/
+/-- An invariant with values in a left-cancellative additive monoid that is additive on equivariant
+short exact sequences of finite discrete {lean}`p`-primary modules is the natural multiple of its
+value on a trivial module of order {lean}`p` by the {lean}`p`-adic valuation of the cardinality. The
+trivial model {lean}`P` lies in the same universe as {lean}`M`; it is finite and {lean}`p`-primary
+because it is additively equivalent to {lean}`ZMod p`, and its trivial action is continuous, so
+neither is assumed. No exponent-{lean}`p` assumption on {lean}`M` is needed. -/
 theorem invariant_eq_padicValNat_nsmul_of_isProP
     (hG : IsProP p G)
     (hM : IsAddPGroup p M)

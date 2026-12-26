@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Constructible.Jacobson
 public import Mathlib.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Constructible orbits are locally closed
 
@@ -24,11 +26,11 @@ This is the topological step in realizing homogeneous spaces as locally closed o
 constructibility of an orbit has been established, the orbit is open in its closure. Only
 continuity of each translation is required; the acting group need not carry a topology.
 
-The constructible-set argument reuses `Topology.IsConstructible.dense_interior`.
+The constructible-set argument reuses {name}`Topology.IsConstructible.dense_interior`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Proposition 1.65(b) and §7.c.
+* J. S. Milne, _Algebraic Groups_ (2017), Proposition 1.65(b) and §7.c.
 -/
 
 public section

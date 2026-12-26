@@ -14,46 +14,49 @@ import Mathlib.GroupTheory.Nilpotent
 import Mathlib.Topology.Algebra.ClopenNhdofOne
 import TauCeti.GroupTheory.Index.Basic
 import TauCeti.GroupTheory.PGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maximal open subgroups of pro-`p` groups
+# Maximal open subgroups of pro-$`p` groups
 
-In a compact pro-`p` group every maximal subgroup that is open is normal of index `p`. Such a
-subgroup `M` contains an open normal subgroup `U`, and it is the preimage of a maximal subgroup
-of the finite `p`-group `G ⧸ U`; a maximal subgroup of a finite `p`-group is normal of index `p`
+In a compact pro-$`p` group every maximal subgroup that is open is normal of index $`p`. Such a
+subgroup $`M` contains an open normal subgroup $`U`, and it is the preimage of a maximal subgroup
+of the finite $`p`-group $`G / U`; a maximal subgroup of a finite $`p`-group is normal of index $`p`
 (it is nilpotent, so satisfies the normalizer condition). Conversely a subgroup of prime index
-is maximal in any group. So for a pro-`p` group the open normal subgroups of index `p`, whose
-intersection defines `TauCeti.proPFrattini`, are exactly the maximal open subgroups, and the
-pro-`p` Frattini subgroup is the intersection of the maximal open subgroups: the Frattini
-subgroup `TauCeti.profiniteFrattini` in the usual sense.
+is maximal in any group. So for a pro-$`p` group the open normal subgroups of index $`p`, whose
+intersection defines {name}`TauCeti.proPFrattini`, are exactly the maximal open subgroups, and the
+pro-$`p` Frattini subgroup is the intersection of the maximal open subgroups: the Frattini
+subgroup {name}`TauCeti.profiniteFrattini` in the usual sense.
 
 A subgroup containing an open subgroup is itself open, so a subgroup which is open and maximal
 among all subgroups is the same thing as a maximal element of the lattice of open subgroups; the
 statements below use the former reading.
 
-Two consequences are recorded. For a nontrivial profinite pro-`p` group the pro-`p` Frattini
+Two consequences are recorded. For a nontrivial profinite pro-$`p` group the pro-$`p` Frattini
 subgroup is proper, which is the non-generator property of the Frattini subgroup applied to the
-trivial subgroup. For a finite `p`-group with the discrete topology, where every subgroup is open,
-the pro-`p` Frattini subgroup agrees with Mathlib's abstract `frattini`.
+trivial subgroup. For a finite $`p`-group with the discrete topology, where every subgroup is open,
+the pro-$`p` Frattini subgroup agrees with Mathlib's abstract {name}`frattini`.
 
 ## Main results
 
-* `TauCeti.IsProP.normal_of_isCoatom`, `TauCeti.IsProP.index_eq_of_isCoatom`: a maximal open
-  subgroup of a compact pro-`p` group is normal of index `p`.
-* `TauCeti.IsProP.isCoatom_iff_index_eq`: an open subgroup of a compact pro-`p` group is maximal
-  exactly when it has index `p`.
-* `TauCeti.profiniteFrattini_le_proPFrattini`: in any topological group, the intersection of the
-  maximal open subgroups lies in the pro-`p` Frattini subgroup.
-* `TauCeti.IsProP.proPFrattini_eq_profiniteFrattini`: for a compact pro-`p` group the pro-`p`
-  Frattini subgroup is the intersection of the maximal open subgroups.
-* `TauCeti.IsProP.proPFrattini_ne_top`: the pro-`p` Frattini subgroup of a nontrivial profinite
-  pro-`p` group is proper.
-* `IsPGroup.proPFrattini_eq_frattini`: for a finite discrete `p`-group, the pro-`p` Frattini
-  subgroup is Mathlib's `frattini`.
+* {forward}`TauCeti.IsProP.normal_of_isCoatom`, {forward}`TauCeti.IsProP.index_eq_of_isCoatom`: a
+  maximal open subgroup of a compact pro-$`p` group is normal of index $`p`.
+* {forward}`TauCeti.IsProP.isCoatom_iff_index_eq`: an open subgroup of a compact pro-$`p` group is
+  maximal exactly when it has index $`p`.
+* {forward}`TauCeti.profiniteFrattini_le_proPFrattini`: in any topological group, the intersection
+  of the maximal open subgroups lies in the pro-$`p` Frattini subgroup.
+* {forward}`TauCeti.IsProP.proPFrattini_eq_profiniteFrattini`: for a compact pro-$`p` group the
+  pro-$`p` Frattini subgroup is the intersection of the maximal open subgroups.
+* {forward}`TauCeti.IsProP.proPFrattini_ne_top`: the pro-$`p` Frattini subgroup of a nontrivial
+  profinite pro-$`p` group is proper.
+* {forward}`IsPGroup.proPFrattini_eq_frattini`: for a finite discrete $`p`-group, the pro-$`p`
+  Frattini subgroup is Mathlib's {name}`frattini`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
 -/
 
 public section
@@ -64,8 +67,9 @@ universe u
 
 variable {p : ℕ} [hp : Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- In any topological group, the intersection of the maximal open subgroups lies in the pro-`p`
-Frattini subgroup: an open normal subgroup of prime index `p` is a maximal open subgroup. -/
+/-- In any topological group, the intersection of the maximal open subgroups lies in the
+pro-{lean}`p` Frattini subgroup: an open normal subgroup of prime index {lean}`p` is a maximal open
+subgroup. -/
 theorem profiniteFrattini_le_proPFrattini : profiniteFrattini G ≤ proPFrattini p G := by
   rw [proPFrattini_def]
   exact le_iInf fun U ↦ profiniteFrattini_le U.val.isOpen
@@ -75,8 +79,8 @@ namespace IsProP
 
 variable [IsTopologicalGroup G] [CompactSpace G]
 
-/-- A maximal open subgroup of a compact pro-`p` group is normal of index `p`. It is the
-preimage of a maximal subgroup of a finite `p`-group quotient. -/
+/-- A maximal open subgroup of a compact pro-{lean}`p` group is normal of index {lean}`p`. It is the
+preimage of a maximal subgroup of a finite {lean}`p`-group quotient. -/
 private theorem normal_and_index_eq_of_isCoatom (hG : IsProP p G) {M : Subgroup G}
     (hMo : IsOpen (M : Set G)) (hM : IsCoatom M) : M.Normal ∧ M.index = p := by
   obtain ⟨U, hU⟩ := IsTopologicalGroup.exist_openNormalSubgroup_sub_clopen_nhds_of_one
@@ -100,24 +104,25 @@ private theorem normal_and_index_eq_of_isCoatom (hG : IsProP p G) {M : Subgroup 
   rw [← hMK, Subgroup.index_comap_of_surjective _ hq]
   exact hQ.isCoatom_iff_index_eq_prime.mp hK
 
-/-- **A maximal open subgroup of a pro-`p` group is normal.** -/
+/-- *A maximal open subgroup of a pro-{lean}`p` group is normal.* -/
 theorem normal_of_isCoatom (hG : IsProP p G) {M : Subgroup G} (hMo : IsOpen (M : Set G))
     (hM : IsCoatom M) : M.Normal :=
   (hG.normal_and_index_eq_of_isCoatom hMo hM).1
 
-/-- **A maximal open subgroup of a pro-`p` group has index `p`.** -/
+/-- *A maximal open subgroup of a pro-{lean}`p` group has index {lean}`p`.* -/
 theorem index_eq_of_isCoatom (hG : IsProP p G) {M : Subgroup G} (hMo : IsOpen (M : Set G))
     (hM : IsCoatom M) : M.index = p :=
   (hG.normal_and_index_eq_of_isCoatom hMo hM).2
 
-/-- An open subgroup of a compact pro-`p` group is maximal exactly when it has index `p`. -/
+/-- An open subgroup of a compact pro-{lean}`p` group is maximal exactly when it has index
+{lean}`p`. -/
 theorem isCoatom_iff_index_eq (hG : IsProP p G) {M : Subgroup G} (hMo : IsOpen (M : Set G)) :
     IsCoatom M ↔ M.index = p :=
   ⟨hG.index_eq_of_isCoatom hMo, fun h ↦ Subgroup.isCoatom_of_index_prime (h ▸ hp.out)⟩
 
-/-- **The pro-`p` Frattini subgroup is the intersection of the maximal open subgroups.** For a
-compact pro-`p` group, the open normal subgroups of index `p` are exactly the maximal open
-subgroups, so `proPFrattini p G` is the Frattini subgroup in the usual sense. -/
+/-- *The pro-{lean}`p` Frattini subgroup is the intersection of the maximal open subgroups.* For a
+compact pro-{lean}`p` group, the open normal subgroups of index {lean}`p` are exactly the maximal
+open subgroups, so {lean}`proPFrattini p G` is the Frattini subgroup in the usual sense. -/
 theorem proPFrattini_eq_profiniteFrattini (hG : IsProP p G) :
     proPFrattini p G = profiniteFrattini G := by
   refine le_antisymm (fun x hx ↦ mem_profiniteFrattini_iff.mpr fun M hMo hM ↦ ?_)
@@ -125,16 +130,17 @@ theorem proPFrattini_eq_profiniteFrattini (hG : IsProP p G) :
   exact proPFrattini_le (U := ⟨⟨M, hMo⟩, hG.normal_of_isCoatom hMo hM⟩)
     (hG.index_eq_of_isCoatom hMo hM) hx
 
-/-- **The Frattini subgroup of a nontrivial pro-`p` group is proper.** It is the Frattini
-subgroup `TauCeti.profiniteFrattini`, which is proper by `TauCeti.profiniteFrattini_ne_top`. -/
+/-- *The Frattini subgroup of a nontrivial pro-{lean}`p` group is proper.* It is the Frattini
+subgroup {name}`TauCeti.profiniteFrattini`, which is proper by
+{name}`TauCeti.profiniteFrattini_ne_top`. -/
 theorem proPFrattini_ne_top [TotallyDisconnectedSpace G] [Nontrivial G] (hG : IsProP p G) :
     proPFrattini p G ≠ ⊤ :=
   hG.proPFrattini_eq_profiniteFrattini ▸ profiniteFrattini_ne_top
 
 end IsProP
 
-/-- **The pro-`p` Frattini subgroup of a finite `p`-group is its Frattini subgroup.** With the
-discrete topology every subgroup is open, so the maximal open subgroups are all the maximal
+/-- *The pro-{lean}`p` Frattini subgroup of a finite {lean}`p`-group is its Frattini subgroup.* With
+the discrete topology every subgroup is open, so the maximal open subgroups are all the maximal
 subgroups. -/
 theorem _root_.IsPGroup.proPFrattini_eq_frattini [DiscreteTopology G] [Finite G]
     (hG : IsPGroup p G) : proPFrattini p G = frattini G := by

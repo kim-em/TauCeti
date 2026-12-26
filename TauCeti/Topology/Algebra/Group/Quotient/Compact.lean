@@ -7,16 +7,19 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Quotient
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact lifts along subgroup quotient maps
 
-The open-map lifting lemmas give `QuotientGroup.exists_isCompact_subset_image_mk` for compact
-subsets of coset spaces, and `QuotientGroup.exists_isCompact_image_mk_eq` gives exact compact
-lifts when the coset space is Hausdorff. Both results have additive versions.
+The open-map lifting lemmas give {forward}`QuotientGroup.exists_isCompact_subset_image_mk` for
+compact subsets of coset spaces, and {forward}`QuotientGroup.exists_isCompact_image_mk_eq` gives
+exact compact lifts when the coset space is Hausdorff. Both results have additive versions.
 
 In a compact group the projection to the quotient by a closed normal subgroup is a closed map, so
-the image of a closed subgroup is closed (`QuotientGroup.isClosed_map_mk'`).
+the image of a closed subgroup is closed ({forward}`QuotientGroup.isClosed_map_mk'`).
 -/
 
 public section

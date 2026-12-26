@@ -8,29 +8,32 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity detected by the Frattini quotient
 
-A homomorphism into a profinite pro-`p` group has dense range exactly when its composites
-with all index-`p` quotient maps are surjective. Equivalently, its composite with the
+A homomorphism into a profinite pro-$`p` group has dense range exactly when its composites
+with all index-$`p` quotient maps are surjective. Equivalently, its composite with the
 Frattini quotient map has dense range. For continuous homomorphisms from compact groups,
 the images are closed, so these criteria detect surjectivity itself.
 
 These are the homomorphism forms of Burnside's basis theorem: they check surjectivity of a
 map given on generators by checking its values modulo the Frattini subgroup. The source
-need not be pro-`p`, and the density criteria need no topology on the source.
+need not be pro-$`p`, and the density criteria need no topology on the source.
 
-The same reduction shows that a topological generating family stays one when each member is
-replaced by a conjugate of a `p`-adic power of it by a unit
-(`IsProP.topologicalClosure_closure_range_eq_top_of_isConj_padicPow`): modulo the Frattini
-subgroup conjugation is trivial, and a unit power generates the same closed subgroup as its base.
-This is what makes a continuous endomorphism of a free pro-`p` group of finite rank that sends each
-generator to a conjugate of a unit power of itself an automorphism.
+The same reduction shows that a topological generating family stays one when each member is replaced
+by a conjugate of a $`p`-adic power of it by a unit
+({forward (full := TauCeti.IsProP.topologicalClosure_closure_range_eq_top_of_isConj_padicPow)}`IsProP.topologicalClosure_closure_range_eq_top_of_isConj_padicPow`):
+modulo the Frattini subgroup conjugation is trivial, and a unit power generates the same closed
+subgroup as its base. This is what makes a continuous endomorphism of a free pro-$`p` group of
+finite rank that sends each generator to a conjugate of a unit power of itself an automorphism.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
 -/
 
 public section
@@ -44,8 +47,8 @@ variable {G : Type*} [Group G]
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
   [CompactSpace H] [TotallyDisconnectedSpace H]
 
-/-- A homomorphism into a profinite pro-`p` group has dense range exactly when it surjects
-onto every quotient of index `p`. No topology or continuity on the source is needed. -/
+/-- A homomorphism into a profinite pro-{lean}`p` group has dense range exactly when it surjects
+onto every quotient of index {lean}`p`. No topology or continuity on the source is needed. -/
 theorem denseRange_iff_surjective_quotient_index_eq (hH : IsProP p H) (f : G →* H) :
     DenseRange f ↔ ∀ U : OpenNormalSubgroup H, U.toSubgroup.index = p →
       Function.Surjective ((QuotientGroup.mk' U.toSubgroup).comp f) := by
@@ -71,7 +74,7 @@ theorem denseRange_iff_surjective_quotient_index_eq (hH : IsProP p H) (f : G →
     rw [denseRange_iff_closure_range, ← MonoidHom.coe_range,
       ← Subgroup.topologicalClosure_coe, htop, Subgroup.coe_top]
 
-/-- A homomorphism into a profinite pro-`p` group has dense range exactly when its composite
+/-- A homomorphism into a profinite pro-{lean}`p` group has dense range exactly when its composite
 with the Frattini quotient map has dense range. -/
 theorem denseRange_iff_denseRange_frattiniQuotient (hH : IsProP p H) (f : G →* H) :
     DenseRange f ↔ DenseRange ((QuotientGroup.mk' (proPFrattini p H)).comp f) := by
@@ -83,8 +86,8 @@ theorem denseRange_iff_denseRange_frattiniQuotient (hH : IsProP p H) (f : G →*
 
 variable [TopologicalSpace G] [CompactSpace G]
 
-/-- **Burnside's surjectivity criterion.** A continuous homomorphism from a compact group
-to a profinite pro-`p` group is surjective exactly when its composites with all index-`p`
+/-- *Burnside's surjectivity criterion.* A continuous homomorphism from a compact group to a
+profinite pro-{lean}`p` group is surjective exactly when its composites with all index-{lean}`p`
 quotient maps are surjective. -/
 theorem surjective_iff_surjective_quotient_index_eq (hH : IsProP p H) (f : G →* H)
     (hf : Continuous f) :
@@ -93,7 +96,7 @@ theorem surjective_iff_surjective_quotient_index_eq (hH : IsProP p H) (f : G →
   rw [← hH.denseRange_iff_surjective_quotient_index_eq f, denseRange_iff_closure_range,
     hf.isClosedMap.isClosed_range.closure_eq, Set.range_eq_univ]
 
-/-- A continuous homomorphism from a compact group to a profinite pro-`p` group is
+/-- A continuous homomorphism from a compact group to a profinite pro-{lean}`p` group is
 surjective exactly when its composite with the Frattini quotient map is surjective. -/
 theorem surjective_iff_surjective_frattiniQuotient (hH : IsProP p H) (f : G →* H)
     (hf : Continuous f) :
@@ -106,9 +109,10 @@ theorem surjective_iff_surjective_frattiniQuotient (hH : IsProP p H) (f : G →*
     hfq.isClosedMap.isClosed_range.closure_eq,
     Set.range_eq_univ] using h
 
-/-- **Conjugates of unit powers of topological generators generate.** If `x` topologically
-generates a profinite pro-`p` group `H` and each `y i` is conjugate to the `p`-adic power of `x i`
-by a unit `u i`, then `y` topologically generates `H`. -/
+/-- *Conjugates of unit powers of topological generators generate.* If {lean}`x` topologically
+generates a profinite pro-{lean}`p` group {lean}`H` and each $`y(i)` is conjugate to the
+{lean}`p`-adic power of $`x(i)` by a unit $`u(i)`, then {lean}`y` topologically generates {lean}`H`.
+-/
 theorem topologicalClosure_closure_range_eq_top_of_isConj_padicPow (hH : IsProP p H)
     {ι : Type*} {x y : ι → H} (hx : (Subgroup.closure (Set.range x)).topologicalClosure = ⊤)
     (u : ι → ℤ_[p]ˣ) (h : ∀ i, IsConj (hH.padicPow (x i) (u i)) (y i)) :

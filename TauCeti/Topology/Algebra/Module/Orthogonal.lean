@@ -8,22 +8,28 @@ module
 public import Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological properties of orthogonal complements for sesquilinear pairings
 
-For any sesquilinear pairing `B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M` into a `T₁` topological module `M`,
-the orthogonal complement `S.orthogonalBilin B` of a submodule `S : Submodule R₁ M₁` is closed
-whenever `B x` is continuous for every `x ∈ S`.
+For any sesquilinear pairing $`B`, a map from $`M_1` to the maps from $`M_2` to $`M`, semilinear
+with respect to $`I_1` in the first argument and $`I_2` in the second, into a $`T_1` topological
+module $`M`, the orthogonal complement {name}`Submodule.orthogonalBilin` with respect to $`B` of
+a submodule $`S` of $`M_1` over $`R_1` is closed whenever $`B(x)` is continuous for every
+$`x \in S`.
 
-For the continuous dual pairing `topDualPairing` over `T1` scalars, taking the closure of
+For the continuous dual pairing {name}`topDualPairing` over $`T_1` scalars, taking the closure of
 a submodule does not change its continuous annihilator.
 
 ## Main results
 
-* `Submodule.isClosed_orthogonalBilin`: the orthogonal complement `S.orthogonalBilin B` is closed
-  when `B x` is continuous for all `x ∈ S` and `M` is `T₁`.
-* `Submodule.orthogonalBilin_topologicalClosure_topDualPairing_flip`: a submodule and its
+* {forward}`Submodule.isClosed_orthogonalBilin`: the orthogonal complement
+  {name}`Submodule.orthogonalBilin` of $`S` with respect to $`B` is closed when $`B(x)` is
+  continuous for all $`x \in S` and $`M` is $`T_1`.
+* {forward}`Submodule.orthogonalBilin_topologicalClosure_topDualPairing_flip`: a submodule and its
   closure have the same continuous annihilator.
 -/
 
@@ -31,7 +37,7 @@ public section
 
 namespace Submodule
 
-/-- Closing a submodule does not change its continuous annihilator over `T1` scalars. -/
+/-- Closing a submodule does not change its continuous annihilator over $`T_1` scalars. -/
 @[simp]
 theorem orthogonalBilin_topologicalClosure_topDualPairing_flip
     {𝕜 V : Type*} [CommSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
@@ -57,7 +63,7 @@ variable {R R₁ R₂ M M₁ M₂ : Type*}
 
 /-- The orthogonal complement of a submodule with respect to a sesquilinear pairing that is
 continuous in the second variable on each element of the submodule is closed, provided the codomain
-is `T₁`. -/
+is $`T_1`. -/
 theorem isClosed_orthogonalBilin (B : M₁ →ₛₗ[I₁] M₂ →ₛₗ[I₂] M) (S : Submodule R₁ M₁)
     (hB : ∀ x ∈ S, Continuous (B x)) :
     IsClosed (S.orthogonalBilin B : Set M₂) := by

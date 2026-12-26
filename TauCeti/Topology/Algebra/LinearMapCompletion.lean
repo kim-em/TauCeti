@@ -8,24 +8,31 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Topology.Algebra.LinearMapCompletion
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions of continuous semilinear maps and equivalences
 
-A continuous semilinear map between uniform additive groups extends to completions (`completion`
-and `fromCompletion`), preserving equivariance for any auxiliary uniformly continuous scalar
-actions (`ContinuousLinearMap.completion_smul` and `ContinuousLinearMap.fromCompletion_smul`),
-and reflecting it (`completion_smul_iff`, `fromCompletion_smul_iff`). `fromCompletion` is
-characterized by `ContinuousLinearMap.comp_toComplL_eq_iff`.
-Subtraction of continuous semilinear maps between uniform modules commutes with extension to the
-separated completions (`ContinuousLinearMap.completion_sub`). Extending a compact operator into a
-complete Hausdorff space to the completion of its domain preserves compactness
-(`IsCompactOperator.fromCompletion`).
+A continuous semilinear map between uniform additive groups extends to completions
+({forward (full := ContinuousLinearEquiv.completion)}`completion` and
+{forward (full := IsCompactOperator.fromCompletion)}`fromCompletion`), preserving equivariance for
+any auxiliary uniformly continuous scalar actions ({forward}`ContinuousLinearMap.completion_smul`
+and {forward}`ContinuousLinearMap.fromCompletion_smul`), and reflecting it
+({forward (full := ContinuousLinearMap.completion_smul_iff)}`completion_smul_iff`,
+{forward (full := ContinuousLinearMap.fromCompletion_smul_iff)}`fromCompletion_smul_iff`).
+{forward (full := IsCompactOperator.fromCompletion)}`fromCompletion` is characterized by
+{forward}`ContinuousLinearMap.comp_toComplL_eq_iff`. Subtraction of continuous semilinear maps
+between uniform modules commutes with extension to the separated completions
+({forward}`ContinuousLinearMap.completion_sub`). Extending a compact operator into a complete
+Hausdorff space to the completion of its domain preserves compactness
+({forward}`IsCompactOperator.fromCompletion`).
 
 A continuous semilinear equivalence of uniform additive groups extends to their separated
-completions (`ContinuousLinearEquiv.completion`) by completing its forward and inverse continuous
-semilinear maps using Mathlib's `ContinuousLinearMap.completion`. No separation or completeness
-assumption on the original spaces is needed.
+completions ({forward}`ContinuousLinearEquiv.completion`) by completing its forward and inverse
+continuous semilinear maps using Mathlib's {name}`ContinuousLinearMap.completion`. No separation or
+completeness assumption on the original spaces is needed.
 -/
 
 public section
@@ -84,8 +91,8 @@ theorem fromCompletion_smul [T0Space β] [CompleteSpace β]
       ((continuous_const_smul b).comp f.fromCompletion.continuous))
     fun x ↦ by rw [← Completion.coe_smul, fromCompletion_apply_coe, hf, fromCompletion_apply_coe]
 
-/-- For a separated codomain `β`, `f.completion` intertwines an `A`-action with a `B`-action along
-`ψ : A → B` if and only if `f` does. -/
+/-- For a separated codomain {lean}`β`, {lean}`f.completion` intertwines an {lean}`A`-action with a
+{lean}`B`-action along $`\psi : A \to B` if and only if {lean}`f` does. -/
 theorem completion_smul_iff [T0Space β] [SMul A α] [UniformContinuousConstSMul A α]
     [SMul B β] [UniformContinuousConstSMul B β] (ψ : A → B) (f : α →SL[σ] β) :
     (∀ (a : A) (z : Completion α), f.completion (a • z) = ψ a • f.completion z) ↔
@@ -95,8 +102,8 @@ theorem completion_smul_iff [T0Space β] [SMul A α] [UniformContinuousConstSMul
         Completion.coe_smul],
     fun h a ↦ f.completion_smul (h a)⟩
 
-/-- `f.fromCompletion` intertwines an `A`-action with a `B`-action along `ψ : A → B` if and only if
-`f` does. -/
+/-- {lean}`f.fromCompletion` intertwines an {lean}`A`-action with a {lean}`B`-action along
+$`\psi : A \to B` if and only if {lean}`f` does. -/
 theorem fromCompletion_smul_iff [T0Space β] [CompleteSpace β]
     [SMul A α] [UniformContinuousConstSMul A α] [SMul B β] [ContinuousConstSMul B β]
     (ψ : A → B) (f : α →SL[σ] β) :
@@ -105,8 +112,9 @@ theorem fromCompletion_smul_iff [T0Space β] [CompleteSpace β]
   ⟨fun h a x ↦ by simpa only [← Completion.coe_smul, fromCompletion_apply_coe] using h a x,
     fun h a ↦ f.fromCompletion_smul (h a)⟩
 
-/-- Universal property of `Completion α` for continuous semilinear maps into a complete separated
-module `β`: `g ∘ toComplL = f` if and only if `g = f.fromCompletion`. -/
+/-- Universal property of {lean}`Completion α` for continuous semilinear maps into a complete
+separated module {lean}`β`: {lean}`g.comp (Completion.toComplL (S := S)) = f` if and only if
+{lean}`g = f.fromCompletion`. -/
 theorem comp_toComplL_eq_iff [T0Space β] [CompleteSpace β]
     (f : α →SL[σ] β) (g : Completion α →SL[σ] β) :
     g.comp (Completion.toComplL (S := S)) = f ↔ g = f.fromCompletion :=

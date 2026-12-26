@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import TauCeti.Algebra.MvPolynomial.SignSets
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of the sign sets and zero sets of multivariate polynomials
 
-Over a linearly ordered topological ring whose order is closed (`OrderClosedTopology`), the sign
-sets `MvPolynomial.posSet f` and `MvPolynomial.negSet f` of a multivariate polynomial `f` are open
-(`MvPolynomial.isOpen_posSet`, `MvPolynomial.isOpen_negSet`), and over any topological ring in
-which points are closed its zero set `MvPolynomial.zeroSet f` is closed
-(`MvPolynomial.isClosed_zeroSet`).
+Over a linearly ordered topological ring whose order is closed ({name}`OrderClosedTopology`), the
+sign sets {name}`MvPolynomial.posSet` of $`f` and `MvPolynomial.negSet f` of a multivariate polynomial $`f` are
+open ({forward}`MvPolynomial.isOpen_posSet`, {forward}`MvPolynomial.isOpen_negSet`), and over any
+topological ring in which points are closed its zero set {name}`MvPolynomial.zeroSet` of $`f` is closed
+({forward}`MvPolynomial.isClosed_zeroSet`).
 -/
 
 public section

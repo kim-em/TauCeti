@@ -10,40 +10,47 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Rank
 import Mathlib.LinearAlgebra.FreeModule.PID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rank of an abelian pro-`p` group as a `ℤ_p`-module
+# The rank of an abelian pro-$`p` group as a $`\mathbb{Z}_p`-module
 
-An abelian pro-`p` group `A` is a compact `ℤ_[p]`-module through `p`-adic exponentiation,
-`TauCeti.IsProP.module`, and a finite subset topologically generates `A` exactly when it spans
-that module (`TauCeti.IsProP.topologicalClosure_closure_eq_top_iff_span_eq_top`). This file draws
-the numerical consequence: when `A` is topologically finitely generated, its topological generator
-rank `d(A)` is the least number of generators of the `ℤ_[p]`-module, `Submodule.spanFinrank`. When
-`A` is moreover torsion-free the module is free, and `d(A)` is its `ℤ_[p]`-rank.
+An abelian pro-$`p` group $`A` is a compact $`\mathbb{Z}_p`-module through $`p`-adic exponentiation,
+{name}`TauCeti.IsProP.module`, and a finite subset topologically generates $`A` exactly when it
+spans that module ({name}`TauCeti.IsProP.topologicalClosure_closure_eq_top_iff_span_eq_top`). This
+file draws the numerical consequence: when $`A` is topologically finitely generated, its topological
+generator rank $`d(A)` is the least number of generators of the $`\mathbb{Z}_p`-module,
+{name}`Submodule.spanFinrank`. When $`A` is moreover torsion-free the module is free, and $`d(A)` is
+its $`\mathbb{Z}_p`-rank.
 
-The basic example is `ℤ_p` itself: its canonical module structure is that of the ring `ℤ_[p]`, so
-it is the free `ℤ_[p]`-module of rank one. Together with the identification of `ℤ_p` with the free
-pro-`p` group on one generator, `TauCeti.freeProP.equivPadicInt`, this is the module-theoretic form
-of the statement that `ℤ_p` is the pro-`p` completion of `ℤ`.
+The basic example is $`\mathbb{Z}_p` itself: its canonical module structure is that of the ring
+$`\mathbb{Z}_p`, so it is the free $`\mathbb{Z}_p`-module of rank one. Together with the
+identification of $`\mathbb{Z}_p` with the free pro-$`p` group on one generator,
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.PadicInt")}`TauCeti.freeProP.equivPadicInt`,
+this is the module-theoretic form of the statement that $`\mathbb{Z}_p` is the pro-$`p` completion
+of $`\mathbb{Z}`.
 
 ## Main results
 
-* `TauCeti.IsProP.topologicalGeneratorRankNat_eq_spanFinrank`: for a topologically finitely
-  generated abelian pro-`p` group, the topological generator rank is the span rank of the
-  canonical `ℤ_[p]`-module.
-* `TauCeti.IsProP.topologicalGeneratorRankNat_eq_finrank`: if the group is moreover
-  torsion-free, the topological generator rank is the `ℤ_[p]`-rank.
-* `TauCeti.additiveMultiplicativePadicIntEquiv`: the canonical `ℤ_[p]`-module structure on `ℤ_p`
-  is that of the ring `ℤ_[p]`.
-* `TauCeti.free_module_multiplicative_padicInt`,
-  `TauCeti.finrank_module_multiplicative_padicInt`: `ℤ_p` is the free `ℤ_[p]`-module of rank one.
+* {forward}`TauCeti.IsProP.topologicalGeneratorRankNat_eq_spanFinrank`: for a topologically finitely
+  generated abelian pro-$`p` group, the topological generator rank is the span rank of the
+  canonical $`\mathbb{Z}_p`-module.
+* {forward}`TauCeti.IsProP.topologicalGeneratorRankNat_eq_finrank`: if the group is moreover
+  torsion-free, the topological generator rank is the $`\mathbb{Z}_p`-rank.
+* {forward}`TauCeti.additiveMultiplicativePadicIntEquiv`: the canonical $`\mathbb{Z}_p`-module
+  structure on $`\mathbb{Z}_p` is that of the ring $`\mathbb{Z}_p`.
+* {forward}`TauCeti.free_module_multiplicative_padicInt`,
+  {forward}`TauCeti.finrank_module_multiplicative_padicInt`: $`\mathbb{Z}_p` is the free
+  $`\mathbb{Z}_p`-module of rank one.
 
-* `TauCeti.IsProP.finrank_quotient_add_finrank_subgroup`: free ranks add for a closed
-  subgroup of a topologically finitely generated abelian pro-`p` group and its quotient.
+* {forward}`TauCeti.IsProP.finrank_quotient_add_finrank_subgroup`: free ranks add for a closed
+  subgroup of a topologically finitely generated abelian pro-$`p` group and its quotient.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 4.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 4.3.
 -/
 
 public section
@@ -55,9 +62,9 @@ namespace IsProP
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommGroup A] [TopologicalSpace A]
   [IsTopologicalGroup A] [CompactSpace A] [TotallyDisconnectedSpace A]
 
-/-- **The two notions of rank of an abelian pro-`p` group agree.** For a topologically finitely
-generated abelian pro-`p` group, the least number of topological generators is the least number
-of generators of the canonical `ℤ_[p]`-module `TauCeti.IsProP.module`. -/
+/-- *The two notions of rank of an abelian pro-{lean}`p` group agree.* For a topologically finitely
+generated abelian pro-{lean}`p` group, the least number of topological generators is the least
+number of generators of the canonical $`\mathbb{Z}_p`-module {name}`TauCeti.IsProP.module`. -/
 theorem topologicalGeneratorRankNat_eq_spanFinrank (hA : IsProP p A)
     (hfg : IsTopologicallyFinitelyGenerated A) :
     letI := hA.module
@@ -79,10 +86,10 @@ theorem topologicalGeneratorRankNat_eq_spanFinrank (hA : IsProP p A)
     exact Submodule.spanFinrank_span_le_ncard_of_finite
       (s.finite_toSet.preimage Additive.toMul.injective.injOn)
 
-/-- **The topological generator rank of a torsion-free abelian pro-`p` group is its `ℤ_p`-rank.**
-A topologically finitely generated torsion-free abelian pro-`p` group is a free module over
-`ℤ_[p]`, for the canonical structure `TauCeti.IsProP.module`, and the least number of its
-topological generators is the rank of that free module. -/
+/-- *The topological generator rank of a torsion-free abelian pro-{lean}`p` group is its
+$`\mathbb{Z}_p`-rank.* A topologically finitely generated torsion-free abelian pro-{lean}`p` group
+is a free module over $`\mathbb{Z}_p`, for the canonical structure {name}`TauCeti.IsProP.module`,
+and the least number of its topological generators is the rank of that free module. -/
 theorem topologicalGeneratorRankNat_eq_finrank [IsMulTorsionFree A] (hA : IsProP p A)
     (hfg : IsTopologicallyFinitelyGenerated A) :
     letI := hA.module
@@ -92,10 +99,10 @@ theorem topologicalGeneratorRankNat_eq_finrank [IsMulTorsionFree A] (hA : IsProP
   have := hA.isTorsionFree_module_iff.mpr ‹_›
   rw [Module.finrank_eq_spanFinrank_of_free, hA.topologicalGeneratorRankNat_eq_spanFinrank hfg]
 
-/-- **Additivity of free ranks for a closed subgroup and its quotient.** In a topologically
-finitely generated abelian pro-`p` group the `ℤ_[p]`-ranks of the canonical modules of a
-closed subgroup and its quotient sum to that of the ambient group. These ranks count the
-free factors in the structure theorem, whether or not any of the groups has torsion. -/
+/-- *Additivity of free ranks for a closed subgroup and its quotient.* In a topologically finitely
+generated abelian pro-{lean}`p` group the $`\mathbb{Z}_p`-ranks of the canonical modules of a closed
+subgroup and its quotient sum to that of the ambient group. These ranks count the free factors in
+the structure theorem, whether or not any of the groups has torsion. -/
 theorem finrank_quotient_add_finrank_subgroup (hA : IsProP p A)
     (hfg : IsTopologicallyFinitelyGenerated A) (H : ClosedSubgroup A) :
     letI := hA.module
@@ -123,10 +130,10 @@ open Multiplicative
 
 variable (p : ℕ) [Fact p.Prime]
 
-/-- **The canonical `ℤ_[p]`-module structure on `ℤ_p` is that of the ring `ℤ_[p]`.** The additive
-group `ℤ_[p]`, written multiplicatively, is pro-`p`, and for its canonical module structure
-`TauCeti.IsProP.module` the identity of the underlying additive groups is a continuous
-`ℤ_[p]`-linear equivalence with `ℤ_[p]`. -/
+/-- *The canonical $`\mathbb{Z}_p`-module structure on $`\mathbb{Z}_p` is that of the ring
+$`\mathbb{Z}_p`.* The additive group $`\mathbb{Z}_p`, written multiplicatively, is pro-{lean}`p`,
+and for its canonical module structure {name}`TauCeti.IsProP.module` the identity of the underlying
+additive groups is a continuous $`\mathbb{Z}_p`-linear equivalence with $`\mathbb{Z}_p`. -/
 noncomputable def additiveMultiplicativePadicIntEquiv :
     letI := (isProP_multiplicative_padicInt p).module
     Additive (Multiplicative ℤ_[p]) ≃L[ℤ_[p]] ℤ_[p] :=
@@ -150,16 +157,16 @@ theorem additiveMultiplicativePadicIntEquiv_symm_apply (l : ℤ_[p]) :
   haveI := (isProP_multiplicative_padicInt p).continuousSMul_module
   congrFun (AddEquiv.coe_toPadicIntLinearEquiv_symm p _ _ _) l
 
-/-- **`ℤ_p` is a free `ℤ_[p]`-module** for its canonical module structure
-`TauCeti.IsProP.module`. -/
+/-- *$`\mathbb{Z}_p` is a free $`\mathbb{Z}_p`-module* for its canonical module structure
+{name}`TauCeti.IsProP.module`. -/
 theorem free_module_multiplicative_padicInt :
     letI := (isProP_multiplicative_padicInt p).module
     Module.Free ℤ_[p] (Additive (Multiplicative ℤ_[p])) :=
   letI := (isProP_multiplicative_padicInt p).module
   Module.Free.of_equiv (additiveMultiplicativePadicIntEquiv p).symm.toLinearEquiv
 
-/-- **`ℤ_p` has rank one as a `ℤ_[p]`-module** for its canonical module structure
-`TauCeti.IsProP.module`. -/
+/-- *$`\mathbb{Z}_p` has rank one as a $`\mathbb{Z}_p`-module* for its canonical module structure
+{name}`TauCeti.IsProP.module`. -/
 theorem finrank_module_multiplicative_padicInt :
     letI := (isProP_multiplicative_padicInt p).module
     Module.finrank ℤ_[p] (Additive (Multiplicative ℤ_[p])) = 1 :=

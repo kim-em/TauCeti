@@ -12,27 +12,30 @@ import Mathlib.GroupTheory.GroupAction.Blocks
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import TauCeti.GroupTheory.GroupAction.Orbit.Quotient
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed orbits and subgroups of finite index
 
-Let a group `G` act on a topological space `X` by homeomorphisms, and let `K` be a subgroup of
-finite index, not necessarily normal. The orbit `G • x` is the finite union of the translates of
-the orbit `K • x`. This file compares the closedness of the two orbits, for instance for
+Let a group $`G` act on a topological space $`X` by homeomorphisms, and let $`K` be a subgroup of
+finite index, not necessarily normal. The orbit $`G \cdot x` is the finite union of the translates
+of the orbit $`K \cdot x`. This file compares the closedness of the two orbits, for instance for
 simultaneous conjugation of tuples by a group and by a subgroup of finite index.
 
 ## Main results
 
-* `Subgroup.isClosed_orbit_of_isClosed_orbit_subgroup`: if `K • x` is closed, then `G • x` is
-  closed.
-* `Subgroup.isClosed_orbit_subgroup_of_isLocallyClosed_of_isClosed_orbit`: if `K • x` is locally
-  closed, then closedness of `G • x` implies closedness of `K • x`.
-* `Subgroup.isClosed_orbit_subgroup_iff_of_isLocallyClosed`: the equivalence of the two
+* {forward}`Subgroup.isClosed_orbit_of_isClosed_orbit_subgroup`: if $`K \cdot x` is closed, then
+  $`G \cdot x` is closed.
+* {forward}`Subgroup.isClosed_orbit_subgroup_of_isLocallyClosed_of_isClosed_orbit`: if $`K \cdot x`
+  is locally closed, then closedness of $`G \cdot x` implies closedness of $`K \cdot x`.
+* {forward}`Subgroup.isClosed_orbit_subgroup_iff_of_isLocallyClosed`: the equivalence of the two
   statements.
 
 ## References
 
-* G. Böckle, M. Harris, C. Khare, J. Thorne, *$\hat{G}$-local systems on smooth projective
+* G. Böckle, M. Harris, C. Khare, J. Thorne, *$`\hat{G}`-local systems on smooth projective
   curves are potentially automorphic*, Acta Math. 223 (2019), §3.1 (closed orbits of
   simultaneous conjugation).
 -/
@@ -54,8 +57,9 @@ theorem isClosed_orbit_of_isClosed_orbit_subgroup [K.FiniteIndex] (x : X)
   rw [orbit_eq_iUnion_out_smul_orbit_subgroup K x]
   exact isClosed_iUnion_of_finite fun q ↦ h.smul q.out
 
-/-- For a normal subgroup `N` of finite index and two points `z`, `y` of one `G`-orbit, if `y` lies
-in the closure of `N • z`, then `z` lies in the closure of `N • y`. -/
+/-- For a normal subgroup {lean}`N` of finite index and two points {lean}`z`, {lean}`y` of one
+{lean}`G`-orbit, if {lean}`y` lies in the closure of $`N \cdot z`, then {lean}`z` lies in the
+closure of $`N \cdot y`. -/
 private theorem mem_closure_orbit_comm_of_normal (N : Subgroup G) [N.Normal] [N.FiniteIndex]
     {y z : X} (hyz : y ∈ orbit G z) (hy : y ∈ _root_.closure (orbit N z)) :
     z ∈ _root_.closure (orbit N y) := by
@@ -85,8 +89,8 @@ private theorem mem_closure_orbit_comm_of_normal (N : Subgroup G) [N.Normal] [N.
   rw [hC]
   simpa only [← hz'] using Set.smul_mem_smul_set (a := g) (hpow m (Set.smul_mem_smul_set hz))
 
-/-- Let `K` be a subgroup of finite index, and let the orbit `K • x` be locally closed. If the
-orbit `G • x` is closed, then `K • x` is closed. -/
+/-- Let {lean}`K` be a subgroup of finite index, and let the orbit $`K \cdot x` be locally closed.
+If the orbit $`G \cdot x` is closed, then $`K \cdot x` is closed. -/
 theorem isClosed_orbit_subgroup_of_isLocallyClosed_of_isClosed_orbit [K.FiniteIndex] (x : X)
     (hK : IsLocallyClosed (orbit K x)) (hG : IsClosed (orbit G x)) : IsClosed (orbit K x) := by
   refine TauCeti.isClosed_orbit_of_isLocallyClosed_of_forall_mem_closure hK fun y hy ↦ ?_
@@ -106,8 +110,8 @@ theorem isClosed_orbit_subgroup_of_isLocallyClosed_of_isClosed_orbit [K.FiniteIn
   simpa only [← Subgroup.smul_def, inv_smul_smul] using
     smul_closure_orbit_subset q.out⁻¹ y (Set.smul_mem_smul_set hkx)
 
-/-- For a subgroup `K` of finite index with locally closed orbit `K • x`, the orbit `K • x` is
-closed exactly when the orbit `G • x` is closed. -/
+/-- For a subgroup {lean}`K` of finite index with locally closed orbit $`K \cdot x`, the orbit
+$`K \cdot x` is closed exactly when the orbit $`G \cdot x` is closed. -/
 theorem isClosed_orbit_subgroup_iff_of_isLocallyClosed [K.FiniteIndex] (x : X)
     (hK : IsLocallyClosed (orbit K x)) : IsClosed (orbit K x) ↔ IsClosed (orbit G x) :=
   ⟨K.isClosed_orbit_of_isClosed_orbit_subgroup x,

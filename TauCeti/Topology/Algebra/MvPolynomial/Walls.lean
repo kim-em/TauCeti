@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Walls
 public import TauCeti.Topology.Algebra.MvPolynomial.Nonvanishing
 
+set_option doc.verso true
+
 /-!
 # Antisymmetric polynomials vanishing on relatively open wall pieces
 
 Over a domain with a perfect T1 topology, vanishing on a nonempty relatively open piece of the
-wall `x i = x j` implies divisibility by `X i - X j`. In particular, an antisymmetric homogeneous
+wall $`x_i = x_j` implies divisibility by $`X_i - X_j`. In particular, an antisymmetric homogeneous
 polynomial of the required degree factors as the labelwise Vandermonde product times a Levi block
 form if it vanishes on such a piece of one non-compact wall per label whenever both blocks are
 nonempty. The factorization also implies vanishing on every within-label wall.
@@ -25,8 +27,8 @@ namespace TauCeti
 open Equiv MvPolynomial
 
 open scoped Classical in
-/-- A homogeneous polynomial of degree `|Φ| · N (N - 1) / 2 + 1`, antisymmetric under the Levi
-Weyl group, is a Vandermonde product times a block form if, whenever both blocks are nonempty,
+/-- A homogeneous polynomial of degree $`|\Phi| \cdot N (N - 1) / 2 + 1`, antisymmetric under the
+Levi Weyl group, is a Vandermonde product times a block form if, whenever both blocks are nonempty,
 it vanishes on a nonempty relatively open piece of a non-compact wall for each label. -/
 theorem exists_eq_prodVandermonde_mul_leviBlockForm_of_vanishesOn {R Φ : Type*}
     [CommRing R] [IsDomain R] [TopologicalSpace R] [T1Space R] [PerfectSpace R]
@@ -44,7 +46,7 @@ theorem exists_eq_prodVandermonde_mul_leviBlockForm_of_vanishesOn {R Φ : Type*}
   exact ⟨a, b, ha, hb, P.X_sub_X_dvd_of_vanishesOn hU hne hzero⟩
 
 open scoped Classical in
-/-- Among antisymmetric homogeneous polynomials of degree `|Φ| · N (N - 1) / 2 + 1`, the
+/-- Among antisymmetric homogeneous polynomials of degree $`|\Phi| \cdot N (N - 1) / 2 + 1`, the
 polynomials vanishing on the prescribed nonempty relatively open pieces of one non-compact wall
 per label are exactly the labelwise Vandermonde product times a Levi block form. -/
 theorem vanishesOn_iff_exists_eq_prodVandermonde_mul_leviBlockForm {R Φ : Type*}

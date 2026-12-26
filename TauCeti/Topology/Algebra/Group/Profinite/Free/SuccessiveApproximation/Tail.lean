@@ -8,67 +8,77 @@ module
 public import TauCeti.Algebra.BigOperators.Group.List
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.SuccessiveApproximation.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Successive approximation of a relator carrying the `p`-power tails
+# Successive approximation of a relator carrying the $`p`-power tails
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite linearly ordered type `X`, with lower
-`p`-series `λ_k = λ_k(F)`, and let `r, w ∈ λ_1(F)` be relators with the same class `ρ ∈ gr_1(F)`.
-When the basis-modification map `δ_ρ` is not onto `gr_{m+1}(F)`, the successive-approximation
-argument of `TauCeti.Topology.Algebra.Group.Profinite.Free.SuccessiveApproximation.Basic` still
-runs as soon as the span statement holds up to the **tail** of a set `S` of generators, the span
-`TauCeti.freeProP.gradedPowIterSpan` of the iterated `p`-powers `π^{m+1} ξ_i` of the generators
-`x_i` with `i ∈ S`:
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a finite
+linearly ordered type $`X`, with lower $`p`-series $`\lambda_k = \lambda_k(F)`, and let
+$`r, w \in \lambda_1(F)` be relators with the same class $`\rho \in gr_1(F)`. When the
+basis-modification map $`\delta_{\rho}` is not onto $`gr_{m+1}(F)`, the successive-approximation
+argument of {module}`TauCeti.Topology.Algebra.Group.Profinite.Free.SuccessiveApproximation.Basic`
+still runs as soon as the span statement holds up to the *tail* of a set $`S` of generators, the
+span {name}`TauCeti.freeProP.gradedPowIterSpan` of the iterated $`p`-powers $`\pi^{m+1} \xi_i` of
+the generators $`x_i` with $`i \in S`:
 
-  `gr_{m+1}(F) = Im δ_ρ + ⟨π^{m+1} ξ_i : i ∈ S⟩`   for every `m ≥ 1`.
+  $`gr_{m+1}(F) = \operatorname{Im} \delta_{\rho} + \langle\pi^{m+1} \xi_i : i \in S\rangle` for
+  every $`m \ge 1`.
 
-The set `S` is a parameter: for the odd-rank dyadic relators it is the set of generators whose
-coefficient `c_i` in `ρ` vanishes, so that the span is the tail `T_{m+1}(ρ)` of
-`TauCeti.freeProP.basisModificationTail`, while for the even-rank dyadic relators it also contains
-the generator carrying the square.
-At each level the discrepancy between the moved relator and the target is the class of a basis
-modification up to a tail class `Σ_{i ∈ S} c_i π^{m+1} ξ_i`, which is the class of the product of
-the powers `x_i^{p^{m+1} c_i}`. The basis modification is applied and the powers are absorbed into
-per-generator **tail elements** `t_i`, which are carried along instead of being killed: the
-approximation at level `m` is a congruence `φ r ≡ t_{i₁} ⋯ t_{i_a} * w * t_{j₁} ⋯ t_{j_b}`
-modulo `λ_{m+2}(F)`, where the two lists of indices fix where the tail of each generator is placed,
-and the tail elements lie in the closed procyclic subgroups `⟨x_i⟩` and in `λ_2(F)`. The tail of
-each generator is placed at a single position, so the lists are required to be disjoint and
-duplicate-free and to cover the set `S`.
+The set $`S` is a parameter: for the odd-rank dyadic relators it is the set of generators whose
+coefficient $`c_i` in $`\rho` vanishes, so that the span is the tail $`T_{m+1}(\rho)` of
+{name}`TauCeti.freeProP.basisModificationTail`, while for the even-rank dyadic relators it also
+contains the generator carrying the square. At each level the discrepancy between the moved relator
+and the target is the class of a basis modification up to a tail class
+$`\Sigma_{i \in S} c_i \pi^{m+1} \xi_i`, which is the class of the product of the powers
+$`x_i^{p^{m+1} c_i}`. The basis modification is applied and the powers are absorbed into
+per-generator *tail elements* $`t_i`, which are carried along instead of being killed: the
+approximation at level $`m` is a congruence
+$`\varphi(r) \equiv t_{i_1} \cdots t_{i_a} \cdot w \cdot t_{j_1} \cdots t_{j_b}` modulo
+$`\lambda_{m+2}(F)`, where the two lists of indices fix where the tail of each generator is placed,
+and the tail elements lie in the closed procyclic subgroups $`\langle x_i\rangle` and in
+$`\lambda_2(F)`. The tail of each generator is placed at a single position, so the lists are
+required to be disjoint and duplicate-free and to cover the set $`S`.
 
-The limit is taken through the levelwise comparison schema `TauCeti.PLowerCentralSeriesComparison`
-with the finite tail data carried in the comparison data, and the tail elements are recovered from
-the compatible sequence of their classes by the inverse-limit description of `F`. Since the closed
-subgroups `⟨x_i⟩ ∩ λ_2(F)` are detected on the finite quotients
-(`TauCeti.IsProP.mem_of_forall_mk_mem_map_pLowerCentralSeries`), the limits stay in them. The
-conclusion is an exact equation `e r = t_{i₁} ⋯ t_{i_a} * w * t_{j₁} ⋯ t_{j_b}` for a continuous
-automorphism `e` of `F`.
+The limit is taken through the levelwise comparison schema
+{name}`TauCeti.PLowerCentralSeriesComparison` with the finite tail data carried in the comparison
+data, and the tail elements are recovered from the compatible sequence of their classes by the
+inverse-limit description of $`F`. Since the closed subgroups
+$`\langle x_i\rangle \cap \lambda_2(F)` are detected on the finite quotients
+({name}`TauCeti.IsProP.mem_of_forall_mk_mem_map_pLowerCentralSeries`), the limits stay in them. The
+conclusion is an exact equation
+$`e(r) = t_{i_1} \cdots t_{i_a} \cdot w \cdot t_{j_1} \cdots t_{j_b}` for a continuous automorphism
+$`e` of $`F`.
 
-This is the first half of Labute's treatment of the relators with `q = 2`. For the odd-rank
-dyadic normal-form word `x₁² (x₂, x₃) ⋯ (x_{n-1}, x_n)` the tails are the `2`-powers
-`x_i^{2^{m+1}}` of the generators `x₂, …, x_n` other than the one carrying the square, and the
-argument yields the relator in the intermediate form `x₁² r₀(x) x₂^{α₂} ⋯ x_n^{α_n}` with `2`-adic
-exponents `α₂, …, α_n` divisible by `4`
-(`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Odd.Approximation`), before the
-tail relator `r₀(x) x₂^{α₂} ⋯ x_n^{α_n}` is normalised in its own right. For the even-rank word
-`x₁² (x₁, x₂) (x₃, x₄) ⋯ (x_{n-1}, x_n)` the tails are the `2`-powers of every generator but `x₂`,
-and the tail of `x₁` is placed in front of the word, which is why the theorem takes two lists of
-tail positions; the intermediate form is `x₁^{2+α} (x₁, x₂) r₀(x) x₃^{α₃} ⋯ x_n^{α_n}`
-(`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Approximation`).
+This is the first half of Labute's treatment of the relators with $`q = 2`. For the odd-rank dyadic
+normal-form word $`x_1^2 (x_2, x_3) \cdots (x_{n-1}, x_n)` the tails are the $`2`-powers
+$`x_i^{2^{m+1}}` of the generators $`x_2, \ldots, x_n` other than the one carrying the square, and
+the argument yields the relator in the intermediate form
+$`x_1^2 r_0(x) x_2^{\alpha_2} \cdots x_n^{\alpha_n}` with $`2`-adic exponents
+$`\alpha_2, \ldots, \alpha_n` divisible by $`4`
+({module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Odd.Approximation`),
+before the tail relator $`r_0(x) x_2^{\alpha_2} \cdots x_n^{\alpha_n}` is normalised in its own
+right. For the even-rank word $`x_1^2 (x_1, x_2) (x_3, x_4) \cdots (x_{n-1}, x_n)` the tails are the
+$`2`-powers of every generator but $`x_2`, and the tail of $`x_1` is placed in front of the word,
+which is why the theorem takes two lists of tail positions; the intermediate form is
+$`x_1^{2+\alpha} (x_1, x_2) r_0(x) x_3^{\alpha_3} \cdots x_n^{\alpha_n}`
+({module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.Two.Even.Approximation`).
 
 ## Main results
 
-* `exists_continuousMonoidHom_inv_mul_apply_mem_of_range_sup_gradedPowIterSpan_eq_top`, in
-  the namespace `TauCeti.freeProP`: the finite approximations, one basis modification and one
-  tail correction per level.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_sup_gradedPowIterSpan_eq_top`
-  is **the successive-approximation theorem with tails**: a continuous automorphism of `F` carries
-  `r` to `w` up to tail elements of the closed procyclic subgroups `⟨x_i⟩ ∩ λ_2(F)`, `i ∈ S`,
-  placed at the prescribed positions.
+* {forward (full := TauCeti.freeProP.exists_continuousMonoidHom_inv_mul_apply_mem_of_range_sup_gradedPowIterSpan_eq_top)}`exists_continuousMonoidHom_inv_mul_apply_mem_of_range_sup_gradedPowIterSpan_eq_top`,
+  in the namespace {name}`TauCeti.freeProP`: the finite approximations, one basis modification and
+  one tail correction per level.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_sup_gradedPowIterSpan_eq_top`
+  is *the successive-approximation theorem with tails*: a continuous automorphism of $`F` carries
+  $`r` to $`w` up to tail elements of the closed procyclic subgroups
+  $`\langle x_i\rangle \cap \lambda_2(F)`, $`i \in S`, placed at the prescribed positions.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §3,
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §3,
   Proposition 5 and the proof of Theorem 3, cases (2) and (3).
 -/
 
@@ -83,10 +93,10 @@ universe u
 variable {p : ℕ} [Fact p.Prime] {X : Type u} [Finite X] [LinearOrder X]
 
 omit [Finite X] [LinearOrder X] in
-/-- **Tail corrections.** For coefficients `c_i` vanishing outside a duplicate-free list `l`, there
-are corrections `u_i` (one may take the powers `x_i^{p^n c_i}`) in the cyclic subgroups
-`Subgroup.closure {x_i}` and in `λ_n(F)`, such that the class in `gr_n(F)` of the product
-`∏_{i ∈ l} u_i` is `Σ_i c_i π^n ξ_i`. -/
+/-- *Tail corrections.* For coefficients $`c_i` vanishing outside a duplicate-free list {lean}`l`,
+there are corrections $`u_i` (one may take the powers $`x_i^{p^n c_i}`) in the cyclic subgroups
+{name}`Subgroup.closure` of $`\{x_i\}` and in $`\lambda_n(F)`, such that the class in $`gr_n(F)` of
+the product $`\prod_{i \in l} u_i` is $`\Sigma_i c_i \pi^n \xi_i`. -/
 private theorem exists_prod_gradedMk_eq_sum [Fintype X] (c : X → ZMod p) {l : List X}
     (hnd : l.Nodup) (hc : ∀ i, c i ≠ 0 → i ∈ l) (n : ℕ) :
     ∃ u : X → freeProP p X, (∀ i, u i ∈ pLowerCentralSeries p (freeProP p X) n) ∧
@@ -129,10 +139,11 @@ private theorem exists_prod_gradedMk_eq_sum [Fintype X] (c : X → ZMod p) {l : 
   exact Finset.sum_subset (Finset.subset_univ _) fun i _ hi ↦ by
     rw [of_not_not fun h ↦ hi (List.mem_toFinset.mpr (hc i h)), zero_smul]
 
-/-- **A basis modification realizing a prescribed deviation class.** For every vector
-`v ∈ gr_{k+1}(F)^X` there are modifications `ω_i ∈ λ_{k+1}(F)` such that the basis modification
-`θ_ω` moves a relator `a ∈ λ_1(F)` by an element of `λ_{k+2}(F)` whose class is `δ_ρ(v)`, where
-`ρ ∈ gr_1(F)` is the class of `a`. -/
+/-- *A basis modification realizing a prescribed deviation class.* For every vector
+$`v \in gr_{k+1}(F)^X` there are modifications $`\omega_i \in \lambda_{k+1}(F)` such that the basis
+modification $`\theta_{\omega}` moves a relator $`a \in \lambda_1(F)` by an element of
+$`\lambda_{k+2}(F)` whose class is $`\delta_{\rho}(v)`, where $`\rho \in gr_1(F)` is the class of
+{lean}`a`. -/
 private theorem exists_gradedMk_inv_mul_basisModification_eq_basisModificationDelta {k : ℕ}
     (a : pLowerCentralSeries p (freeProP p X) 1)
     (v : X → gradedPiece p (freeProP p X) (k + 1)) :
@@ -149,9 +160,9 @@ private theorem exists_gradedMk_inv_mul_basisModification_eq_basisModificationDe
   congr 1
   exact funext hω
 
-/-- **One step of the finite successive approximation with tails.** From an approximation modulo
-`λ_{k+2}(F)` and the span statement at level `k+1`, one basis modification and one tail correction
-give an approximation modulo `λ_{k+3}(F)`. -/
+/-- *One step of the finite successive approximation with tails.* From an approximation modulo
+$`\lambda_{k+2}(F)` and the span statement at level $`k+1`, one basis modification and one tail
+correction give an approximation modulo $`\lambda_{k+3}(F)`. -/
 private theorem exists_continuousMonoidHom_inv_mul_apply_mem_succ
     (r w : pLowerCentralSeries p (freeProP p X) 1) (S : Set X) (l₁ l₂ : List X)
     (hnd : (l₁ ++ l₂).Nodup) (hl : ∀ i ∈ S, i ∈ l₁ ++ l₂) (k : ℕ)
@@ -222,12 +233,15 @@ private theorem exists_continuousMonoidHom_inv_mul_apply_mem_succ
     simp only [mul_assoc, ContinuousMonoidHom.coe_comp, Function.comp_apply] at hk ⊢
     exact hk
 
-/-- **Finite successive approximation with tails.** Let `r, w ∈ λ_1(F)` have the same class
-`ρ ∈ gr_1(F)`, let `S` be a set of generators and `l₁, l₂` disjoint duplicate-free lists of
-generators containing `S`, and suppose `gr_{m+1}(F) = Im δ_ρ + ⟨π^{m+1} ξ_i : i ∈ S⟩` for
-`1 ≤ m ≤ k`. Then there are a continuous endomorphism `φ` of `F`, congruent to the identity modulo
-`λ_1(F)`, and tail elements `t_i ∈ ⟨x_i⟩ ∩ λ_2(F)` with
-`φ r ≡ (∏_{i ∈ l₁} t_i) * w * (∏_{i ∈ l₂} t_i) mod λ_{k+2}(F)`. -/
+/-- *Finite successive approximation with tails.* Let $`r, w \in \lambda_1(F)` have the same class
+$`\rho \in gr_1(F)`, let {lean}`S` be a set of generators and $`l_1, l_2` disjoint duplicate-free
+lists of generators containing {lean}`S`, and suppose
+$`gr_{m+1}(F) = \operatorname{Im} \delta_{\rho} + \langle\pi^{m+1} \xi_i : i \in S\rangle` for
+$`1 \le m \le k`. Then there are a continuous endomorphism $`\varphi` of $`F`, congruent to the
+identity modulo $`\lambda_1(F)`, and tail elements $`t_i \in \langle x_i\rangle \cap \lambda_2(F)`
+with
+$`\varphi(r) \equiv (\prod_{i \in l_1} t_i) \cdot w \cdot (\prod_{i \in l_2} t_i) \bmod \lambda_{k+2}(F)`.
+-/
 theorem exists_continuousMonoidHom_inv_mul_apply_mem_of_range_sup_gradedPowIterSpan_eq_top
     (r w : pLowerCentralSeries p (freeProP p X) 1)
     (h : gradedMk p (freeProP p X) 1 r = gradedMk p (freeProP p X) 1 w) (S : Set X)
@@ -256,10 +270,11 @@ theorem exists_continuousMonoidHom_inv_mul_apply_mem_of_range_sup_gradedPowIterS
     exact exists_continuousMonoidHom_inv_mul_apply_mem_succ r w S l₁ l₂ hnd hl k
       (hspan (k + 1) le_add_self le_rfl) φ t hφ ht ht2 hr
 
-/-- **Level data of the comparison with tails.** At every level `k` there is a surjective
-endomorphism `s` of `F ⧸ λ_k` together with classes of tail elements `t_i ∈ ⟨x_i⟩ ∩ λ_2(F)` such
-that `s` carries the class of `r` to the class of the tail word. This is the finite approximation
-with tails of this file read modulo `λ_k`. -/
+/-- *Level data of the comparison with tails.* At every level {lean}`k` there is a surjective
+endomorphism $`s` of $`F / \lambda_k` together with classes of tail elements
+$`t_i \in \langle x_i\rangle \cap \lambda_2(F)` such that $`s` carries the class of {lean}`r` to the
+class of the tail word. This is the finite approximation with tails of this file read modulo
+$`\lambda_k`. -/
 private theorem exists_surjective_apply_eq_tailWord
     (r w : pLowerCentralSeries p (freeProP p X) 1)
     (h : gradedMk p (freeProP p X) 1 r = gradedMk p (freeProP p X) 1 w) (S : Set X)
@@ -295,12 +310,14 @@ private theorem exists_surjective_apply_eq_tailWord
   simp only [QuotientGroup.mk_mul, QuotientGroup.mk_list_prod, List.map_map] at hmk
   exact hmk
 
-/-- **The successive-approximation theorem with tails.** Let `r, w ∈ λ_1(F)` be relators of the
-free pro-`p` group `F` on a finite linearly ordered type with the same class `ρ ∈ gr_1(F)`, let
-`S` be a set of generators and `l₁, l₂` disjoint duplicate-free lists of generators containing
-`S`, and suppose `gr_{m+1}(F) = Im δ_ρ + ⟨π^{m+1} ξ_i : i ∈ S⟩` for every `m ≥ 1`. Then a
-continuous automorphism `e` of `F` carries `r` to `(∏_{i ∈ l₁} t_i) * w * (∏_{i ∈ l₂} t_i)` for
-tail elements `t_i` of the closed procyclic subgroups `⟨x_i⟩`, all lying in `λ_2(F)`. -/
+/-- *The successive-approximation theorem with tails.* Let $`r, w \in \lambda_1(F)` be relators of
+the free pro-{lean}`p` group $`F` on a finite linearly ordered type with the same class
+$`\rho \in gr_1(F)`, let {lean}`S` be a set of generators and $`l_1, l_2` disjoint duplicate-free
+lists of generators containing {lean}`S`, and suppose
+$`gr_{m+1}(F) = \operatorname{Im} \delta_{\rho} + \langle\pi^{m+1} \xi_i : i \in S\rangle` for every
+$`m \ge 1`. Then a continuous automorphism $`e` of $`F` carries {lean}`r` to
+$`(\prod_{i \in l_1} t_i) \cdot w \cdot (\prod_{i \in l_2} t_i)` for tail elements $`t_i` of the
+closed procyclic subgroups $`\langle x_i\rangle`, all lying in $`\lambda_2(F)`. -/
 theorem exists_continuousMulEquiv_apply_eq_of_range_sup_gradedPowIterSpan_eq_top
     (r w : pLowerCentralSeries p (freeProP p X) 1)
     (h : gradedMk p (freeProP p X) 1 r = gradedMk p (freeProP p X) 1 w) (S : Set X)

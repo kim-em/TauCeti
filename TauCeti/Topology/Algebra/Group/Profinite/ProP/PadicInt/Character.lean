@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 
+set_option doc.verso true
+
 /-!
 # Kernels of finite characters of the additive group of the p-adic integers
 
-For a continuous character of `ℤ_p` with finite image, the order and the kernel
-determine the same level. If the order is `p ^ r`, the kernel is precisely
-`p ^ r ℤ_p`. This identifies the subgroup on which the character is trivial in a
+For a continuous character of $`\mathbb{Z}_p` with finite image, the order and the kernel
+determine the same level. If the order is $`p^r`, the kernel is precisely
+$`p^r \mathbb{Z}_p`. This identifies the subgroup on which the character is trivial in a
 choice of coordinate on a procyclic tower.
 -/
 
@@ -22,8 +24,8 @@ open TauCeti Multiplicative
 
 namespace ContinuousMonoidHom
 
-/-- A continuous character of the additive group of `ℤ_p` with finite image has order
-`p ^ r` and kernel `p ^ r ℤ_p` for the same `r`. -/
+/-- A continuous character of the additive group of $`\mathbb{Z}_p` with finite image has order
+$`p^r` and kernel $`p^r \mathbb{Z}_p` for the same $`r`. -/
 theorem exists_orderOf_eq_pow_and_ker_eq_padicIntLevel
     {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommGroup A] [TopologicalSpace A]
     [ContinuousMul A] [T2Space A] (χ : Multiplicative ℤ_[p] →ₜ* A)

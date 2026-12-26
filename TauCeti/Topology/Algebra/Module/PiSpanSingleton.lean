@@ -9,34 +9,39 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import TauCeti.LinearAlgebra.Quotient.Pi.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of the reduction of `X → R` modulo one vector with a unit coordinate
+# Continuity of the reduction of $`X \to R` modulo one vector with a unit coordinate
 
-Over a topological ring `R`, the reduction
+Over a topological ring $`R`, the reduction
 
-`LinearMap.piSplitAtQuot x₀ w hw q : (X → R) →ₗ[R] ({x // x ≠ x₀} → R) × R ⧸ (q)`
+{forward_lean (ns := TauCeti)}`LinearMap.piSplitAtQuot x₀ w hw q : (X → R) →ₗ[R] ({x // x ≠ x₀} → R) × R ⧸ Ideal.span {q}`
 
-of `TauCeti.LinearAlgebra.Quotient.Pi.SpanSingleton`, which sends `u` to the coordinates
-`u x - u x₀ * w x` for `x ≠ x₀` together with the class of `u x₀` modulo `q`, is continuous for
-the product topology on `X → R` and the quotient topology on `R ⧸ (q)`. Since the coordinate
-formula involves only subtraction and multiplication by the constants `w x`, continuity of these
-two operations on `R` suffices.
+of {module}`TauCeti.LinearAlgebra.Quotient.Pi.SpanSingleton`, which sends $`u` to the coordinates
+$`u(x) - u(x_0) \cdot w(x)` for $`x \ne x_0` together with the class of $`u x_0` modulo $`q`, is
+continuous for the product topology on $`X \to R` and the quotient topology on $`R / (q)`. Since the
+coordinate formula involves only subtraction and multiplication by the constants $`w(x)`, continuity
+of these two operations on $`R` suffices.
 
 The reduction is also packaged as a continuous homomorphism between the multiplicative type tags
-of the two additive groups, which is the form in which it is applied to abelian pro-`p` groups
+of the two additive groups, which is the form in which it is applied to abelian pro-$`p` groups
 written multiplicatively.
 
 ## Main definitions
 
-* `TauCeti.ContinuousMonoidHom.piSplitAtQuotMultiplicative`: the reduction as a continuous
-  homomorphism `Multiplicative (X → R) →ₜ* Multiplicative (({x // x ≠ x₀} → R) × R ⧸ (q))`.
+* {forward}`TauCeti.ContinuousMonoidHom.piSplitAtQuotMultiplicative`: the reduction as a continuous
+  homomorphism from $`\operatorname{Multiplicative}(X \to R)` to
+  $`\operatorname{Multiplicative}((\{x \mid x \ne x_0\} \to R) \times R / (q))`.
 
 ## Main results
 
-* `TauCeti.LinearMap.continuous_piSplitAtQuot`: the reduction is continuous.
-* `TauCeti.ContinuousMonoidHom.piSplitAtQuotMultiplicative_ofAdd`: the value of the
-  multiplicative form on `ofAdd u` is `ofAdd` of the reduction of `u`.
+* {forward}`TauCeti.LinearMap.continuous_piSplitAtQuot`: the reduction is continuous.
+* {forward}`TauCeti.ContinuousMonoidHom.piSplitAtQuotMultiplicative_ofAdd`: the value of the
+  multiplicative form on $`\operatorname{ofAdd}(u)` is {name}`Multiplicative.ofAdd` of the reduction
+  of $`u`.
 -/
 
 public section
@@ -48,8 +53,9 @@ open Multiplicative
 variable {R : Type*} [Ring R] [TopologicalSpace R] [ContinuousSub R] [ContinuousMul R]
   {X : Type*} (x₀ : X) (w : X → R) (hw : w x₀ = 1) (q : R)
 
-/-- The reduction `(X → R) → ({x // x ≠ x₀} → R) × R ⧸ (q)` of `TauCeti.LinearMap.piSplitAtQuot`
-is continuous, for the product topology on `X → R` and the quotient topology on `R ⧸ (q)`. -/
+/-- The reduction $`(X \to R) \to (\{x \mid x \ne x_0\} \to R) \times R / (q)` of
+{name}`TauCeti.LinearMap.piSplitAtQuot` is continuous, for the product topology on $`X \to R` and
+the quotient topology on $`R / (q)`. -/
 theorem LinearMap.continuous_piSplitAtQuot : Continuous (LinearMap.piSplitAtQuot x₀ w hw q) := by
   have h : ⇑(LinearMap.piSplitAtQuot x₀ w hw q) = fun u : X → R ↦
       (fun x : {x // x ≠ x₀} ↦ u x - u x₀ * w x,
@@ -60,8 +66,9 @@ theorem LinearMap.continuous_piSplitAtQuot : Continuous (LinearMap.piSplitAtQuot
     (continuous_quot_mk.comp (continuous_apply x₀))
   exact (continuous_apply (x : X)).sub ((continuous_apply x₀).mul continuous_const)
 
-/-- The reduction `TauCeti.LinearMap.piSplitAtQuot` as a continuous homomorphism
-`Multiplicative (X → R) →ₜ* Multiplicative (({x // x ≠ x₀} → R) × R ⧸ (q))` between the
+/-- The reduction {name}`TauCeti.LinearMap.piSplitAtQuot` as a continuous homomorphism from
+$`\operatorname{Multiplicative}(X \to R)` to
+$`\operatorname{Multiplicative}((\{x \mid x \ne x_0\} \to R) \times R / (q))` between the
 multiplicative type tags. -/
 noncomputable def ContinuousMonoidHom.piSplitAtQuotMultiplicative :
     Multiplicative (X → R) →ₜ* Multiplicative (({x // x ≠ x₀} → R) × (R ⧸ Ideal.span {q})) where

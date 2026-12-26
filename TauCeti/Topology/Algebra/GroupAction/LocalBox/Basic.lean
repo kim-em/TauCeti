@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.GroupAction.Covering
 
+set_option doc.verso true
+
 /-!
 # A local box for a group action
 
@@ -57,7 +59,7 @@ namespace LocalBox
 variable (L : LocalBox G X)
 
 /-- The orbit image of the compact set of representatives.
-It is closed when the action is continuous and `X` is Hausdorff. -/
+It is closed when the action is continuous and {lean}`X` is Hausdorff. -/
 def domain : Set X := (fun g : G ↦ g • L.center) '' L.K
 
 @[simp] theorem mem_domain {x : X} : x ∈ L.domain ↔ ∃ g ∈ L.K, g • L.center = x :=
@@ -124,8 +126,9 @@ theorem eq_one_of_mapsTo {s : Set X} (hs : s ⊆ L.domain) (hne : s.Nonempty)
 
 variable [IsTopologicalGroup G] [LocallyCompactSpace G]
 
-/-- Suppose the stabilizer of `z` is discrete and only the identity has all its powers in
-the identity neighborhood `O`. Then some local box centered at `z` has `K ∈ 𝓝 1` and `U ⊆ O`. -/
+/-- Suppose the stabilizer of {lean}`z` is discrete and only the identity has all its powers in the
+identity neighborhood {lean}`O`. Then some local box centered at {lean}`z` has
+$`K \in \mathcal{N} 1` and $`U \subseteq O`. -/
 theorem exists_of_discrete (z : X) [DiscreteTopology (MulAction.stabilizer G z)]
     {O : Set G} (hO : O ∈ 𝓝 1) (hnss : ∀ g : G, (∀ n : ℕ, g ^ n ∈ O) → g = 1) :
     ∃ L : LocalBox G X, L.center = z ∧ L.K ∈ 𝓝 1 ∧ L.U ⊆ O := by

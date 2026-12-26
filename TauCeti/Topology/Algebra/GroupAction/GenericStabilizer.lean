@@ -10,12 +10,16 @@ public import Mathlib.Topology.GDelta.Basic
 public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
 
 import Mathlib.Algebra.Module.Submodule.EqLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generic stabilizer of a finite linear action
 
 Every point stabilizer of a group action contains the kernel of the action, the subgroup
-`(MulAction.toPermHom G X).ker` of elements acting trivially. This file shows that for a finite
+{name}`MonoidHom.ker` of {name}`MulAction.toPermHom` for $`G` acting on $`X`, made of the
+elements acting trivially. This file shows that for a finite
 group acting linearly on a topological vector space, the stabilizer is exactly that kernel on a
 dense open set of points. No faithfulness is assumed: elements of the kernel are kept as genuine
 isotropy, and the statement is that on a dense open set they are the only isotropy. For a
@@ -23,11 +27,12 @@ faithful action the kernel is trivial, so the free locus is dense.
 
 The proof is the fixed-subspace calculation. A point fails to have the kernel as its stabilizer
 exactly when it is fixed by some element outside the kernel, so the set in question is the
-complement of the union of the fixed sets `MulAction.fixedBy X g` over `g` outside the kernel.
-For a finite group acting by continuous maps on a Hausdorff space, this is a finite union of
-closed sets, which gives openness. For a linear action, the fixed set of `g` is a submodule, and
-it is a proper submodule when `g` is outside the kernel; over a ring such as a nontrivially normed
-field a proper submodule has empty interior, so the finite union is nowhere dense.
+complement of the union of the fixed sets {name}`MulAction.fixedBy` of $`g` in $`X` over $`g`
+outside the kernel. For a finite group acting by continuous maps on a Hausdorff space, this is a
+finite union of closed sets, which gives openness. For a linear action, the fixed set of $`g` is a
+submodule, and it is a proper submodule when $`g` is outside the kernel; over a ring such as a
+nontrivially normed field a proper submodule has empty interior, so the finite union is nowhere
+dense.
 
 The density statement is also recorded for an arbitrary finite action whose nontrivially acting
 elements have fixed sets with empty interior; the linear case is the instance of it obtained from
@@ -35,23 +40,23 @@ the fixed-subspace calculation.
 
 ## Main results
 
-* `TauCeti.setOf_stabilizer_eq_ker`: the points whose stabilizer is the action kernel are the
-  complement of the fixed sets of the elements outside the kernel.
-* `TauCeti.stabilizer_smul_eq_ker_iff`: this set of points is invariant under the action.
-* `TauCeti.isOpen_setOf_stabilizer_eq_ker`: for a finite group acting continuously on a
+* {forward}`TauCeti.setOf_stabilizer_eq_ker`: the points whose stabilizer is the action kernel are
+  the complement of the fixed sets of the elements outside the kernel.
+* {forward}`TauCeti.stabilizer_smul_eq_ker_iff`: this set of points is invariant under the action.
+* {forward}`TauCeti.isOpen_setOf_stabilizer_eq_ker`: for a finite group acting continuously on a
   Hausdorff space, this set is open.
-* `TauCeti.dense_setOf_stabilizer_eq_ker_of_interior_fixedBy`: it is dense when the fixed set of
-  every element outside the kernel has empty interior.
-* `TauCeti.interior_fixedBy_eq_empty_of_notMem_ker`: for a linear action, the fixed set of an
-  element outside the kernel has empty interior.
-* `TauCeti.dense_setOf_stabilizer_eq_ker`: for a finite linear action, the stabilizer is the
-  action kernel on a dense set of points.
-* `TauCeti.dense_freeLocus`: for a faithful finite linear action, the free locus is dense.
+* {forward}`TauCeti.dense_setOf_stabilizer_eq_ker_of_interior_fixedBy`: it is dense when the fixed
+  set of every element outside the kernel has empty interior.
+* {forward}`TauCeti.interior_fixedBy_eq_empty_of_notMem_ker`: for a linear action, the fixed set of
+  an element outside the kernel has empty interior.
+* {forward}`TauCeti.dense_setOf_stabilizer_eq_ker`: for a finite linear action, the stabilizer is
+  the action kernel on a dense set of points.
+* {forward}`TauCeti.dense_freeLocus`: for a faithful finite linear action, the free locus is dense.
 
 ## References
 
-* G. E. Bredon, *Introduction to Compact Transformation Groups*, Chapter IV, §3.
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* G. E. Bredon, _Introduction to Compact Transformation Groups_, Chapter IV, §3.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section
@@ -119,7 +124,7 @@ variable (R : Type*) {V : Type*} [Ring R] [TopologicalSpace R]
 
 include R
 
-/-- For a linear action on a topological module over a ring in which `0` is a limit of units, for
+/-- For a linear action on a topological module over a ring in which $`0` is a limit of units, for
 instance a nontrivially normed field, the fixed set of an element outside the action kernel has
 empty interior: it is a proper submodule. -/
 theorem interior_fixedBy_eq_empty_of_notMem_ker {g : G} (hg : g ∉ (toPermHom G V).ker) :
@@ -133,18 +138,18 @@ theorem interior_fixedBy_eq_empty_of_notMem_ker {g : G} (hg : g ∉ (toPermHom G
 
 variable [T2Space V] [ContinuousConstSMul G V] [Finite G]
 
-/-- **Generic stabilizer of a finite linear action.** For a finite group acting linearly and
-continuously on a Hausdorff topological module over a ring in which `0` is a limit of units, for
+/-- *Generic stabilizer of a finite linear action.* For a finite group acting linearly and
+continuously on a Hausdorff topological module over a ring in which $`0` is a limit of units, for
 instance a finite-dimensional real vector space, the points whose stabilizer is the kernel of the
 action form a dense set. The action need not be faithful. The set is also open, by
-`TauCeti.isOpen_setOf_stabilizer_eq_ker`. -/
+{name}`TauCeti.isOpen_setOf_stabilizer_eq_ker`. -/
 theorem dense_setOf_stabilizer_eq_ker :
     Dense {v : V | stabilizer G v = (toPermHom G V).ker} :=
   dense_setOf_stabilizer_eq_ker_of_interior_fixedBy fun _ hg ↦
     interior_fixedBy_eq_empty_of_notMem_ker R hg
 
 /-- For a faithful finite group action, linear and continuous on a Hausdorff topological module
-over a ring in which `0` is a limit of units, the points with trivial stabilizer form a dense
+over a ring in which $`0` is a limit of units, the points with trivial stabilizer form a dense
 set. -/
 theorem dense_freeLocus [FaithfulSMul G V] : Dense (freeLocus G V : Set V) := by
   have hker : (toPermHom G V).ker = ⊥ := (MonoidHom.ker_eq_bot_iff _).mpr toPerm_injective

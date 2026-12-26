@@ -8,27 +8,30 @@ module
 public import TauCeti.Algebra.Group.Tower
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the limit of a tower of groups
 
-For a tower of groups `G₀ ← G₁ ← G₂ ← ⋯` whose groups are topological spaces, the limit
-`TauCeti.GroupTower.lim` is a subgroup of the product `∏ₙ Gₙ`, and carries the subspace topology of
-the product topology. This file records the basic topological properties of this limit: the
-coordinate projections are continuous, a map into the limit is continuous exactly when its
-coordinates are, so the lift of continuous homomorphisms is continuous, and for Hausdorff groups
-and continuous transition maps the limit is closed in the product, hence compact when every group
-is compact.
+For a tower of groups $`G_0 \leftarrow G_1 \leftarrow G_2 \leftarrow \cdots` whose groups are
+topological spaces, the limit {name}`TauCeti.GroupTower.lim` is a subgroup of the product
+$`\prod_n G_n`, and carries the subspace topology of the product topology. This file records the
+basic topological properties of this limit: the coordinate projections are continuous, a map into
+the limit is continuous exactly when its coordinates are, so the lift of continuous homomorphisms is
+continuous, and for Hausdorff groups and continuous transition maps the limit is closed in the
+product, hence compact when every group is compact.
 
 ## Main statements
 
-* `TauCeti.GroupTower.continuous_iff`: a map into the limit is continuous exactly when each of its
-  coordinates is.
-* `TauCeti.GroupTower.continuous_lift`: the lift of continuous homomorphisms is continuous.
-* `TauCeti.GroupTower.isClosed_lim`: for Hausdorff groups and continuous transitions, the limit is
-  closed in the product.
-* `TauCeti.GroupTower.compactSpace_lim`: for compact Hausdorff groups and continuous transitions,
-  the limit is compact.
+* {forward}`TauCeti.GroupTower.continuous_iff`: a map into the limit is continuous exactly when each
+  of its coordinates is.
+* {forward}`TauCeti.GroupTower.continuous_lift`: the lift of continuous homomorphisms is continuous.
+* {forward}`TauCeti.GroupTower.isClosed_lim`: for Hausdorff groups and continuous transitions, the
+  limit is closed in the product.
+* {forward}`TauCeti.GroupTower.compactSpace_lim`: for compact Hausdorff groups and continuous
+  transitions, the limit is compact.
 -/
 
 public section

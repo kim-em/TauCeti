@@ -12,22 +12,25 @@ import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Topology.Algebra.InfiniteSum.Real
 import TauCeti.GroupTheory.DoubleCoset.Fiber
 import TauCeti.Topology.Algebra.InfiniteSum.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over the orbits of a subgroup of finite index
 
-Let a group `G` act on `X` with trivial stabilizers (`IsCancelSMul G X`), and let `H ≤ K` be
-subgroups of `G`. Every `K`-orbit is then the disjoint union of exactly `[K : H]` orbits of `H`
-(`TauCeti.natCard_preimage_map_of_le_orbitRel`).
-So if `f : X → E` is invariant under `K`, its sum over representatives of the `H`-orbits is
-`[K : H]` times its sum over representatives of the `K`-orbits. This is how a lattice sum over the
+Let a group $`G` act on $`X` with trivial stabilizers ({name}`IsCancelSMul`), and let $`H \le K` be
+subgroups of $`G`. Every $`K`-orbit is then the disjoint union of exactly $`[K : H]` orbits of $`H`
+({name}`TauCeti.natCard_preimage_map_of_le_orbitRel`).
+So if $`f : X \to E` is invariant under $`K`, its sum over representatives of the $`H`-orbits is
+$`[K : H]` times its sum over representatives of the $`K`-orbits. This is how a lattice sum over the
 orbits of a group of units changes when the group is replaced by a subgroup of finite index.
 
 ## Main results
 
-* `TauCeti.MulAction.hasSum_orbitRelQuotient_of_le`: if `f` is `K`-invariant and absolutely
-  summable over the `K`-orbits, then over the `H`-orbits it sums to `[K : H]` times its sum over the
-  `K`-orbits.
+* {forward}`TauCeti.MulAction.hasSum_orbitRelQuotient_of_le`: if $`f` is $`K`-invariant and
+  absolutely summable over the $`K`-orbits, then over the $`H`-orbits it sums to $`[K : H]` times
+  its sum over the $`K`-orbits.
 -/
 
 public section
@@ -40,10 +43,10 @@ variable {G X : Type*} [Group G] [MulAction G X] [IsCancelSMul G X] {H K : Subgr
 
 variable {E : Type*} [NormedAddCommGroup E] [CompleteSpace E]
 
-/-- **Sums over the orbits of a subgroup of finite index.** Let `G` act with trivial stabilizers,
-`H ≤ K` with `[K : H]` finite, and `f` a `K`-invariant function that is absolutely summable over
-representatives of the `K`-orbits. Then over representatives of the `H`-orbits `f` sums to
-`[K : H]` times its sum over the `K`-orbits. -/
+/-- *Sums over the orbits of a subgroup of finite index.* Let {lean}`G` act with trivial
+stabilizers, $`H \le K` with $`[K : H]` finite, and {lean}`f` a {lean}`K`-invariant function that is
+absolutely summable over representatives of the {lean}`K`-orbits. Then over representatives of the
+{lean}`H`-orbits {lean}`f` sums to $`[K : H]` times its sum over the {lean}`K`-orbits. -/
 theorem hasSum_orbitRelQuotient_of_le (hHK : H ≤ K) [H.IsFiniteRelIndex K] {f : X → E}
     (hf : ∀ k ∈ K, ∀ x, f (k • x) = f x)
     (hs : Summable fun ω : orbitRel.Quotient K X ↦ ‖f ω.out‖) :

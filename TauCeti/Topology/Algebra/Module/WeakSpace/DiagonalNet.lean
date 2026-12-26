@@ -8,22 +8,24 @@ module
 public import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # A diagonal net from a weakly null sequence
 
-If `u m ⇀ 0`, then for each fixed `m` the vectors `u m + c m • u n` converge weakly to
-`u m` as `n` tends to infinity. Selecting two indices for each finite family of tests and
-each required accuracy gives a single weakly null net of these vectors. The coefficients
-`c m` can grow arbitrarily fast.
+If $`u(m) \rightharpoonup 0`, then for each fixed $`m` the vectors $`u m + c m \cdot u n` converge
+weakly to $`u(m)` as $`n` tends to infinity. Selecting two indices for each finite family of tests
+and each required accuracy gives a single weakly null net of these vectors. The coefficients $`c(m)`
+can grow arbitrarily fast.
 -/
 
 public section
 
 open Filter Topology
 
-/-- Given a weakly null sequence `u` and any coefficients `c`, there is a weakly null net
-of vectors `u m + c m • u n`. At index `(F, k)` the chosen indices satisfy `k < m < n`,
-and every functional in `F` takes a value of norm less than `1 / (k + 1)`. -/
+/-- Given a weakly null sequence {lean}`u` and any coefficients {lean}`c`, there is a weakly null
+net of vectors $`u m + c m \cdot u n`. At index $`(F, k)` the chosen indices satisfy $`k < m < n`,
+and every functional in $`F` takes a value of norm less than $`1 / (k + 1)`. -/
 theorem Filter.Tendsto.exists_tendsto_toWeakSpace_add_smul
     {𝕜 E : Type*} [SeminormedCommRing 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E]
     {u : ℕ → E} (hu : Tendsto (fun n ↦ toWeakSpace 𝕜 E (u n)) atTop (𝓝 (toWeakSpace 𝕜 E 0)))

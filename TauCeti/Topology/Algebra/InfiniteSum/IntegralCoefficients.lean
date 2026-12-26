@@ -16,28 +16,33 @@ import TauCeti.RingTheory.PowerSeries.EvalAt
 import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating integral coefficient series in non-archimedean normed rings
 
-Every integer has norm at most `‖1‖` in a non-archimedean seminormed ring. Thus a series with
+Every integer has norm at most $`\|1\|` in a non-archimedean seminormed ring. Thus a series with
 arbitrary integer coefficients converges at any parameter of norm below one, provided the ring is
 complete. This includes complete valued fields with nondiscrete valuations or positive
-characteristic. More generally, `TauCeti.summable_norm_mul_pow_of_norm_le` applies to any bounded
-sequence of coefficients, without requiring a normalized norm.
+characteristic. More generally, {name}`TauCeti.summable_norm_mul_pow_of_norm_le` applies to any
+bounded sequence of coefficients, without requiring a normalized norm.
 
-In a complete normed commutative ring, `RingHom.evalBoundedSeries` evaluates a power series after
-applying a coefficient ring homomorphism whose image is uniformly bounded in norm. The resulting
-evaluation is a ring homomorphism, and in a non-archimedean target it satisfies the same uniform
-bound. For a non-archimedean target, `evalIntSeries` specializes this to integer coefficients
+In a complete normed commutative ring, {forward}`RingHom.evalBoundedSeries` evaluates a power series
+after applying a coefficient ring homomorphism whose image is uniformly bounded in norm. The
+resulting evaluation is a ring homomorphism, and in a non-archimedean target it satisfies the same
+uniform bound. For a non-archimedean target,
+{forward (full := TauCeti.evalIntSeries)}`evalIntSeries` specializes this to integer coefficients
 without requiring a normalized norm. Multiplication by an evaluated integral series is contractive,
 so evaluation of a series without constant term has norm at most that of the parameter, and
 multiplication by an evaluated integral formal unit preserves norms. These results do not require
-`NormOneClass`. The estimates bounding evaluation by one or giving formal units norm one retain
-`NormOneClass` (`‖1‖ = 1`).
+{name}`NormOneClass`. The estimates bounding evaluation by one or giving formal units norm one
+retain {name}`NormOneClass` ($`\|1\| = 1`).
 
-Iterating these evaluations, `evalIntBivariateSeries` evaluates an integral power series in two
-variables at a pair of parameters in the open unit ball.
+Iterating these evaluations,
+{forward (full := TauCeti.evalIntBivariateSeries)}`evalIntBivariateSeries` evaluates an integral
+power series in two variables at a pair of parameters in the open unit ball.
 -/
 
 public section
@@ -280,7 +285,7 @@ in a complete non-archimedean normed commutative ring, without requiring a norma
   simpa only [one_mul, norm_one] using norm_mul_evalIntSeries_of_isUnit 1 q hq hf
 
 /-- Iterated evaluation of an integral bivariate power series at two parameters in the open unit
-ball. The inner variable is evaluated at `u`, and the outer variable at `v`. -/
+ball. The inner variable is evaluated at {lean}`u`, and the outer variable at {lean}`v`. -/
 noncomputable def evalIntBivariateSeries {K : Type*} [NormedCommRing K]
     [CompleteSpace K] [IsUltrametricDist K]
     (u : K) (hu : ‖u‖ < 1) (v : K) (hv : ‖v‖ < 1) : ℤ⟦X⟧⟦X⟧ →+* K :=

@@ -9,6 +9,8 @@ public import Mathlib.Algebra.MvPolynomial.Funext
 public import Mathlib.Topology.Perfect
 import TauCeti.RingTheory.MvPolynomial.Prime
 
+set_option doc.verso true
+
 /-!
 # Density of polynomial nonvanishing
 
@@ -17,11 +19,11 @@ a dense set of assignments. This includes infinitely many variables: every nonem
 set contains a box restricting only finitely many coordinates, with infinite sides.
 No continuity of the ring operations is needed for density.
 
-Applied to the first nonzero homogeneous Taylor component, this lets one choose directions
-detecting ambient polynomial order inside any nonempty open set. Applied to `p - C c`, it shows
-that a polynomial whose evaluation is constant near a point is a constant polynomial.
-The algebraic input is Mathlib's `MvPolynomial.funext_set`. In particular, vanishing on a nonempty
-relatively open piece of the diagonal `x i = x j` implies divisibility by `X i - X j`.
+Applied to the first nonzero homogeneous Taylor component, this lets one choose directions detecting
+ambient polynomial order inside any nonempty open set. Applied to `p - C c`, it shows that a
+polynomial whose evaluation is constant near a point is a constant polynomial. The algebraic input
+is Mathlib's {name}`MvPolynomial.funext_set`. In particular, vanishing on a nonempty relatively open
+piece of the diagonal `x i = x j` implies divisibility by `X i - X j`.
 -/
 
 public section
@@ -57,8 +59,8 @@ theorem dense_setOf_eval_ne_zero (p : MvPolynomial σ R) (hp : p ≠ 0) :
     exact h ⟨x, hbox hx, hne⟩
   simpa using hzero
 
-/-- A polynomial whose evaluation equals `c` on a neighbourhood of some assignment is the constant
-polynomial `C c`, even with infinitely many variables. -/
+/-- A polynomial whose evaluation equals {lean}`c` on a neighbourhood of some assignment is the
+constant polynomial {lean}`C c`, even with infinitely many variables. -/
 theorem eq_C_of_eventually_eval_eq {p : MvPolynomial σ R} {a : σ → R} {c : R}
     (h : ∀ᶠ x in 𝓝 a, eval x p = c) : p = C c := by
   by_contra hp

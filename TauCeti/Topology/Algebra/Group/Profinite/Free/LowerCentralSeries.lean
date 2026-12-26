@@ -13,65 +13,74 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Heisenberg
 public import TauCeti.LinearAlgebra.ExteriorPower.Square
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import TauCeti.Topology.Connected.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The closed lower central series of a free pro-`p` group in degrees zero and one
+# The closed lower central series of a free pro-$`p` group in degrees zero and one
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite type `X`, with generators
-`x_i = freeProP.of i`, and let `gr_n(F) = γ_n(F) ⧸ γ_{n+1}(F)` be the graded pieces of its closed
-lower central series, the lower `p`-series at `p = 0`. Each `gr_n(F)` is an abelian pro-`p` group,
-hence a `ℤ_p`-module, and the bracket `gr_j(F) × gr_k(F) → gr_{j+k+1}(F)` is `ℤ_p`-bilinear. This
-file computes the first two pieces:
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a finite
+type $`X`, with generators $`x_i` = {forward_lean (ns := TauCeti.freeProP)}`freeProP.of i`, and let
+$`gr_n(F) = \gamma_n(F) / \gamma_{n+1}(F)` be the graded pieces of its closed lower central series,
+the lower $`p`-series at $`p = 0`. Each $`gr_n(F)` is an abelian pro-$`p` group, hence a
+$`\mathbb{Z}_p`-module, and the bracket $`gr_j(F) \times gr_k(F) \to gr_{j+k+1}(F)` is
+$`\mathbb{Z}_p`-bilinear. This file computes the first two pieces:
 
-* `gr_0(F)` is free over `ℤ_p` on the classes `x_i` of the generators: the map
-  `a ↦ Σ_i [x_i ^ a_i]`, `(X → ℤ_p) → gr_0(F)`, is a bijection;
-* for `X` linearly ordered, `gr_1(F)` is free over `ℤ_p` on the brackets `[x_i, x_j]` for
-  `i < j`: the map `c ↦ Σ_{i<j} [⁅x_i, x_j⁆ ^ c_ij]` is a bijection. So the bracket identifies
-  `gr_1(F)` with the exterior square of `gr_0(F)`, of rank `#X (#X - 1) / 2`;
-* in particular `[x_i, x_j] ≠ 0` for `i ≠ j`.
+* $`gr_0(F)` is free over $`\mathbb{Z}_p` on the classes $`x_i` of the generators: the map
+  $`a \mapsto \sum_i [x_i^{a_i}]`, $`(X \to \mathbb{Z}_p) \to gr_0(F)`, is a bijection;
+* for $`X` linearly ordered, $`gr_1(F)` is free over $`\mathbb{Z}_p` on the brackets $`[x_i, x_j]`
+  for $`i < j`: the map $`c \mapsto \sum_{i<j} [[x_i, x_j]^{c_{ij}}]` is a bijection. So the bracket
+  identifies $`gr_1(F)` with the exterior square of $`gr_0(F)`, of rank $`\#X (\#X - 1) / 2`;
+* in particular $`[x_i, x_j] \ne 0` for $`i \ne j`.
 
-Here `g ^ a` is the `p`-adic power `TauCeti.IsProP.padicPow`. Both maps are `ℤ_p`-linear, because
-the class of `g ^ a` is `a` times the class of `g` (`TauCeti.IsProP.gradedMk_padicPow`), so they
-exhibit `ℤ_p`-bases. In contrast to the lower `p`-series,
-whose graded pieces are `𝔽_p`-vector spaces (`TauCeti.freeProP.degreeOneBasis`), the `p`-th powers
-are not divided out, so the bases are over `ℤ_p` and `gr_1(F)` has no `p`-power part.
+Here $`g^a` is the $`p`-adic power {name}`TauCeti.IsProP.padicPow`. Both maps are
+$`\mathbb{Z}_p`-linear, because the class of $`g^a` is $`a` times the class of $`g`
+({name}`TauCeti.IsProP.gradedMk_padicPow`), so they exhibit $`\mathbb{Z}_p`-bases. In contrast to
+the lower $`p`-series, whose graded pieces are $`\mathbb{F}_p`-vector spaces
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Graded")}`TauCeti.freeProP.degreeOneBasis`),
+the $`p`-th powers are not divided out, so the bases are over $`\mathbb{Z}_p` and $`gr_1(F)` has no
+$`p`-power part.
 
-Both degrees are proved by detecting homomorphisms supplied by the universal property of `F`. In
-degree zero the detector is the exponent-sum map `F → ℤ_p^X`, through the identification of
-`gr_0(F)` with the topological abelianization. In degree one, spanning is the one-term spanning
-theorem `TauCeti.exists_sum_gradedBracket_eq_of_range` together with bilinearity and alternation,
-and the coefficient of `[x_i, x_j]` is read off by the continuous homomorphism to the Heisenberg
-group over `ℤ_p` sending `x_i ↦ (1, 0, 0)`, `x_j ↦ (0, 1, 0)` and the other generators to `1`
-(`TauCeti.freeProP.exists_heisenberg_detect`): its closed lower central series stops at `γ_2 = 1`,
-and the commutator of the two images is `(0, 0, 1)`. The exterior square is then recognized by
-`LinearMap.IsAlt.exteriorSquareEquiv`, since the alternating bracket carries the ordered pairs of
-the degree-zero basis to the degree-one basis.
+Both degrees are proved by detecting homomorphisms supplied by the universal property of $`F`. In
+degree zero the detector is the exponent-sum map $`F \to \mathbb{Z}_p^X`, through the identification
+of $`gr_0(F)` with the topological abelianization. In degree one, spanning is the one-term spanning
+theorem {name}`TauCeti.exists_sum_gradedBracket_eq_of_range` together with bilinearity and
+alternation, and the coefficient of $`[x_i, x_j]` is read off by the continuous homomorphism to the
+Heisenberg group over $`\mathbb{Z}_p` sending $`x_i \mapsto (1, 0, 0)`, $`x_j \mapsto (0, 1, 0)` and
+the other generators to $`1` ({forward}`TauCeti.freeProP.exists_heisenberg_detect`): its closed
+lower central series stops at $`\gamma_2 = 1`, and the commutator of the two images is $`(0, 0, 1)`.
+The exterior square is then recognized by {name}`LinearMap.IsAlt.exteriorSquareEquiv`, since the
+alternating bracket carries the ordered pairs of the degree-zero basis to the degree-one basis.
 
 ## Main definitions
 
-* `TauCeti.freeProP.lcsDegreeZeroBasis`, `TauCeti.freeProP.lcsDegreeOneBasis`: the `ℤ_p`-bases
-  `x_i` of `gr_0(F)` and `[x_i, x_j]`, `i < j`, of `gr_1(F)` (classes of the generators and their
-  brackets), for the `ℤ_p`-module structure
-  `TauCeti.freeProP.instModulePadicIntLcsGradedPiece`.
-* `TauCeti.freeProP.exteriorSquareEquivLcsGradedPieceOne`: the isomorphism `⋀²gr_0(F) ≃ gr_1(F)`,
-  `x ∧ y ↦ [x, y]`.
+* {forward}`TauCeti.freeProP.lcsDegreeZeroBasis`, {forward}`TauCeti.freeProP.lcsDegreeOneBasis`: the
+  $`\mathbb{Z}_p`-bases $`x_i` of $`gr_0(F)` and $`[x_i, x_j]`, $`i < j`, of $`gr_1(F)` (classes of
+  the generators and their brackets), for the $`\mathbb{Z}_p`-module structure
+  {forward}`TauCeti.freeProP.instModulePadicIntLcsGradedPiece`.
+* {forward}`TauCeti.freeProP.exteriorSquareEquivLcsGradedPieceOne`: the isomorphism
+  $`\bigwedge^2 gr_0(F) \simeq gr_1(F)`, $`x \land y \mapsto [x, y]`.
 
 ## Main results
 
-* `TauCeti.lcsGradedPiece_zero_freeProP_bijective`: the classes of the generators form a
-  `ℤ_p`-basis of `gr_0(F)`.
-* `TauCeti.freeProP.exists_heisenberg_detect`: the detecting homomorphisms to the Heisenberg group.
-* `TauCeti.lcsGradedPiece_one_freeProP_bijective`: the brackets `[x_i, x_j]`, `i < j`, form a
-  `ℤ_p`-basis of `gr_1(F)`.
-* `TauCeti.lcsBracket_freeProP_ne_zero`: the bracket of two distinct generator classes is nonzero.
-* `TauCeti.freeProP.finrank_lcsGradedPiece_zero`, `TauCeti.freeProP.finrank_lcsGradedPiece_one`:
-  `gr_0(F)` and `gr_1(F)` are free of ranks `#X` and `#X choose 2`.
+* {forward}`TauCeti.lcsGradedPiece_zero_freeProP_bijective`: the classes of the generators form a
+  $`\mathbb{Z}_p`-basis of $`gr_0(F)`.
+* {forward}`TauCeti.freeProP.exists_heisenberg_detect`: the detecting homomorphisms to the
+  Heisenberg group.
+* {forward}`TauCeti.lcsGradedPiece_one_freeProP_bijective`: the brackets $`[x_i, x_j]`, $`i < j`,
+  form a $`\mathbb{Z}_p`-basis of $`gr_1(F)`.
+* {forward}`TauCeti.lcsBracket_freeProP_ne_zero`: the bracket of two distinct generator classes is
+  nonzero.
+* {forward}`TauCeti.freeProP.finrank_lcsGradedPiece_zero`,
+  {forward}`TauCeti.freeProP.finrank_lcsGradedPiece_one`: $`gr_0(F)` and $`gr_1(F)` are free of
+  ranks $`\#X` and $`\binom{\#X}{2}`.
 
 ## References
 
-* J. Labute, *Algèbres de Lie et pro-p-groupes définis par une seule relation*, Invent. Math. 4
+* J. Labute, _Algèbres de Lie et pro-p-groupes définis par une seule relation_, Invent. Math. 4
   (1967), 142–158.
-* J.-P. Serre, *Lie Algebras and Lie Groups*, Part I, Chapter IV, for discrete free groups.
+* J.-P. Serre, _Lie Algebras and Lie Groups_, Part I, Chapter IV, for discrete free groups.
 -/
 
 public section
@@ -87,9 +96,10 @@ variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
 namespace freeProP
 
-/-- **The Heisenberg detecting homomorphisms.** For distinct `i` and `j` there is a continuous
-homomorphism from the free pro-`p` group to the Heisenberg group over `ℤ_p` sending `x_i` to
-`(1, 0, 0)`, `x_j` to `(0, 1, 0)` and every other generator to `1`. -/
+/-- *The Heisenberg detecting homomorphisms.* For distinct {lean}`i` and {lean}`j` there is a
+continuous homomorphism from the free pro-{lean}`p` group to the Heisenberg group over
+$`\mathbb{Z}_p` sending $`x_i` to $`(1, 0, 0)`, $`x_j` to $`(0, 1, 0)` and every other generator to
+$`1`. -/
 theorem exists_heisenberg_detect {i j : X} (hij : i ≠ j) :
     ∃ f : freeProP p X →* HeisenbergGroup ℤ_[p], Continuous f ∧
       f (of i) = ⟨1, 0, 0⟩ ∧ f (of j) = ⟨0, 1, 0⟩ ∧ ∀ k, k ≠ i → k ≠ j → f (of k) = 1 := by
@@ -109,18 +119,18 @@ theorem exists_heisenberg_detect {i j : X} (hij : i ≠ j) :
 
 end freeProP
 
-/-- A degree-one class of the closed lower central series of the Heisenberg group over a
-Hausdorff topological ring vanishes exactly when its representative is trivial, because `γ_2 = 1`
-there. This is how the Heisenberg detecting homomorphisms read off brackets. -/
+/-- A degree-one class of the closed lower central series of the Heisenberg group over a Hausdorff
+topological ring vanishes exactly when its representative is trivial, because $`\gamma_2 = 1` there.
+This is how the Heisenberg detecting homomorphisms read off brackets. -/
 private theorem heisenberg_gradedMk_one_eq_zero_iff {R : Type*} [Ring R] [TopologicalSpace R]
     [IsTopologicalRing R] [T2Space R] {g : pLowerCentralSeries 0 (HeisenbergGroup R) 1} :
     gradedMk 0 (HeisenbergGroup R) 1 g = 0 ↔ (g : HeisenbergGroup R) = 1 := by
   rw [gradedMk_eq_zero_iff, ← closedLowerCentralSeries_def,
     HeisenbergGroup.closedLowerCentralSeries_two_eq_bot, Subgroup.mem_bot]
 
-/-- **Nonvanishing of the brackets of generators.** In the degree-one piece of the closed lower
-central series of a free pro-`p` group, the bracket of the classes of two distinct generators is
-nonzero. -/
+/-- *Nonvanishing of the brackets of generators.* In the degree-one piece of the closed lower
+central series of a free pro-{lean}`p` group, the bracket of the classes of two distinct generators
+is nonzero. -/
 theorem lcsBracket_freeProP_ne_zero {i j : X} (hij : i ≠ j) :
     lcsBracket (freeProP p X) 0 0 (gradedMkZero 0 _ (freeProP.of i))
       (gradedMkZero 0 _ (freeProP.of j)) ≠ 0 := by
@@ -135,11 +145,11 @@ theorem lcsBracket_freeProP_ne_zero {i j : X} (hij : i ≠ j) :
 
 variable (p X) [Fintype X]
 
-/-- **The degree-zero basis of a free pro-`p` group.** For the free pro-`p` group `F` on a finite
-type `X`, the classes of the generators form a `ℤ_p`-basis of the degree-zero piece of the closed
-lower central series: `a ↦ Σ_i [x_i ^ a_i]` is a bijection `(X → ℤ_p) → gr_0(F)`. Through
-`TauCeti.lcsGradedPieceZeroEquiv` this is the identification of the topological abelianization of
-`F` with `ℤ_p^X`. -/
+/-- *The degree-zero basis of a free pro-{lean}`p` group.* For the free pro-{lean}`p` group $`F` on
+a finite type {lean}`X`, the classes of the generators form a $`\mathbb{Z}_p`-basis of the
+degree-zero piece of the closed lower central series: $`a \mapsto \sum_i [x_i^{a_i}]` is a bijection
+$`(X \to \mathbb{Z}_p) \to gr_0(F)`. Through {name}`TauCeti.lcsGradedPieceZeroEquiv` this is the
+identification of the topological abelianization of $`F` with $`\mathbb{Z}_p^X`. -/
 theorem lcsGradedPiece_zero_freeProP_bijective :
     Function.Bijective fun a : X → ℤ_[p] ↦
       ∑ i, gradedMkZero 0 (freeProP p X)
@@ -166,8 +176,10 @@ section DegreeOne
 
 variable [LinearOrder X]
 
-/-- The class `Σ_{i<j} [⁅x_i, x_j⁆ ^ c_ij]` in `gr_1(F)` of a family of `p`-adic exponents indexed
-by the pairs `i < j`: the map of `TauCeti.lcsGradedPiece_one_freeProP_bijective`. -/
+/-- The class $`\sum_{i<j} [[x_i, x_j]^{c_{ij}}]` in $`gr_1(F)` of a family of {lean}`p`-adic
+exponents indexed by the pairs $`i < j`: the map of
+{forward}`TauCeti.lcsGradedPiece_one_freeProP_bijective`.
+-/
 private noncomputable def degreeOneSum (c : {ij : X × X // ij.1 < ij.2} → ℤ_[p]) :
     gradedPiece 0 (freeProP p X) 1 :=
   ∑ ij, gradedMk 0 (freeProP p X) 1
@@ -177,8 +189,8 @@ private noncomputable def degreeOneSum (c : {ij : X × X // ij.1 < ij.2} → ℤ
         (commutator_mem_pLowerCentralSeries (mem_pLowerCentralSeries_zero 0 _)
           (mem_pLowerCentralSeries_zero 0 _)) (c ij)⟩
 
-/-- The degree-one sum is the `ℤ_p`-linear combination with coefficients `c_ij` of the brackets
-`[x_i, x_j]` of the generator classes. -/
+/-- The degree-one sum is the $`\mathbb{Z}_p`-linear combination with coefficients $`c_{ij}` of the
+brackets $`[x_i, x_j]` of the generator classes. -/
 private theorem degreeOneSum_eq_linearCombination (c : {ij : X × X // ij.1 < ij.2} → ℤ_[p]) :
     letI := (isProP_freeProP p X).gradedPieceModule 0 (0 + 0 + 1)
     degreeOneSum p X c = Fintype.linearCombination ℤ_[p] (fun ij : {ij : X × X // ij.1 < ij.2} ↦
@@ -192,10 +204,10 @@ private theorem degreeOneSum_eq_linearCombination (c : {ij : X × X // ij.1 < ij
     (mem_pLowerCentralSeries_zero 0 (freeProP.of ij.val.2 : freeProP p X))⟩ (c ij),
     gradedBracket_gradedMkZero]
 
-/-- **Reading off the coefficients of a degree-one sum.** If `Σ_{i<j} [⁅x_i, x_j⁆ ^ c_ij] = 0`
-then every `c_ab` vanishes: the Heisenberg detecting homomorphism of `(a, b)` kills every term but
-the one of `(a, b)`, which it sends to the class of `(0, 0, c_ab)` in `gr_1` of the Heisenberg
-group, where `γ_2 = 1`. -/
+/-- *Reading off the coefficients of a degree-one sum.* If $`\sum_{i<j} [[x_i, x_j]^{c_{ij}}] = 0`
+then every $`c_{ab}` vanishes: the Heisenberg detecting homomorphism of $`(a, b)` kills every term
+but the one of $`(a, b)`, which it sends to the class of $`(0, 0, c_{ab})` in $`gr_1` of the
+Heisenberg group, where $`\gamma_2 = 1`. -/
 private theorem eq_zero_of_degreeOneSum_eq_zero {c : {ij : X × X // ij.1 < ij.2} → ℤ_[p]}
     (h : degreeOneSum p X c = 0) : c = 0 := by
   have hF := isProP_freeProP p X
@@ -226,10 +238,10 @@ private theorem eq_zero_of_degreeOneSum_eq_zero {c : {ij : X × X // ij.1 < ij.2
       simp only [h0, commutatorElement_one_left, commutatorElement_one_right,
         IsProP.one_padicPow]
 
-/-- **Spanning in degree one.** Every class in `gr_1(F)` is a degree-one sum: by the spanning
-theorem it is a sum of brackets `[x_i, y_i]`, and expanding each `y_i` in the degree-zero basis
-makes it a `ℤ_p`-combination of the brackets `[x_i, x_k]`, which are `0` for `i = k` and
-`-[x_k, x_i]` for `k < i`. -/
+/-- *Spanning in degree one.* Every class in $`gr_1(F)` is a degree-one sum: by the spanning theorem
+it is a sum of brackets $`[x_i, y_i]`, and expanding each $`y_i` in the degree-zero basis makes it a
+$`\mathbb{Z}_p`-combination of the brackets $`[x_i, x_k]`, which are $`0` for $`i = k` and
+$`-[x_k, x_i]` for $`k < i`. -/
 private theorem degreeOneSum_surjective : Function.Surjective (degreeOneSum p X) := by
   classical
   have hF := isProP_freeProP p X
@@ -264,13 +276,13 @@ private theorem degreeOneSum_surjective : Function.Surjective (degreeOneSum p X)
   rw [hF.gradedBracket_smul_right]
   exact Submodule.smul_mem _ _ (hB i k)
 
-/-- **The degree-one basis of a free pro-`p` group.** For the free pro-`p` group `F` on a finite
-linearly ordered type `X`, the brackets `[x_i, x_j]` of the generator classes for `i < j` form a
-`ℤ_p`-basis of the degree-one piece of the closed lower central series: the map
-`c ↦ Σ_{i<j} [⁅x_i, x_j⁆ ^ c_ij]` is a bijection `({(i, j) | i < j} → ℤ_p) → gr_1(F)`. It is
-`ℤ_p`-linear, because the class of `g ^ u` is `u` times the class of `g`
-(`TauCeti.IsProP.gradedMk_padicPow`), so `gr_1(F)` is the exterior square of `gr_0(F)`, with
-`x_i ∧ x_j ↦ [x_i, x_j]`. -/
+/-- *The degree-one basis of a free pro-{lean}`p` group.* For the free pro-{lean}`p` group $`F` on a
+finite linearly ordered type {lean}`X`, the brackets $`[x_i, x_j]` of the generator classes for
+$`i < j` form a $`\mathbb{Z}_p`-basis of the degree-one piece of the closed lower central series:
+the map $`c \mapsto \sum_{i<j} [[x_i, x_j]^{c_{ij}}]` is a bijection
+$`(\{(i, j) \mid i < j\} \to \mathbb{Z}_p) \to gr_1(F)`. It is $`\mathbb{Z}_p`-linear, because the
+class of $`g^u` is $`u` times the class of $`g` ({name}`TauCeti.IsProP.gradedMk_padicPow`), so
+$`gr_1(F)` is the exterior square of $`gr_0(F)`, with $`x_i \land x_j \mapsto [x_i, x_j]`. -/
 theorem lcsGradedPiece_one_freeProP_bijective :
     Function.Bijective fun c : {ij : X × X // ij.1 < ij.2} → ℤ_[p] ↦
       ∑ ij, gradedMk 0 (freeProP p X) 1
@@ -294,16 +306,16 @@ end DegreeOne
 namespace freeProP
 
 variable {p X} in
-/-- The graded pieces of the closed lower central series of a free pro-`p` group are
-`ℤ_p`-modules, because the free pro-`p` group is pro-`p` (`TauCeti.isProP_freeProP`). This is
-`TauCeti.IsProP.gradedPieceModule`, the module structure of the abelian pro-`p` group
-`γ_n(F) / γ_{n+1}(F)`. -/
+/-- The graded pieces of the closed lower central series of a free pro-{lean}`p` group are
+$`\mathbb{Z}_p`-modules, because the free pro-{lean}`p` group is pro-{lean}`p`
+({name}`TauCeti.isProP_freeProP`). This is {name}`TauCeti.IsProP.gradedPieceModule`, the module
+structure of the abelian pro-{lean}`p` group $`\gamma_n(F) / \gamma_{n+1}(F)`. -/
 noncomputable instance instModulePadicIntLcsGradedPiece (n : ℕ) :
     Module ℤ_[p] (lcsGradedPiece (freeProP p X) n) :=
   (isProP_freeProP p X).gradedPieceModule 0 n
 
-/-- **The `ℤ_p`-basis of `gr_0` of a free pro-`p` group of finite rank**, formed by the classes
-of the generators `x_i` (`TauCeti.lcsGradedPiece_zero_freeProP_bijective`). -/
+/-- *The $`\mathbb{Z}_p`-basis of $`gr_0` of a free pro-{lean}`p` group of finite rank*, formed by
+the classes of the generators $`x_i` ({name}`TauCeti.lcsGradedPiece_zero_freeProP_bijective`). -/
 noncomputable def lcsDegreeZeroBasis : Module.Basis X ℤ_[p] (lcsGradedPiece (freeProP p X) 0) :=
   have h : Function.Bijective (Fintype.linearCombination ℤ_[p]
       fun i ↦ gradedMkZero 0 (freeProP p X) (of i)) := by
@@ -328,14 +340,14 @@ instance [Finite X] : Module.Finite ℤ_[p] (lcsGradedPiece (freeProP p X) 0) :=
   have := Fintype.ofFinite X
   .of_basis (lcsDegreeZeroBasis p X)
 
-/-- `gr_0` of the free pro-`p` group on `X` has rank `#X` over `ℤ_p`. -/
+/-- $`gr_0` of the free pro-{lean}`p` group on {lean}`X` has rank $`\#X` over $`\mathbb{Z}_p`. -/
 theorem finrank_lcsGradedPiece_zero :
     Module.finrank ℤ_[p] (lcsGradedPiece (freeProP p X) 0) = Fintype.card X :=
   Module.finrank_eq_card_basis (lcsDegreeZeroBasis p X)
 
-/-- **The `ℤ_p`-basis of `gr_1` of a free pro-`p` group of finite rank**, formed by the brackets
-`[x_i, x_j]` of the generator classes for `i < j`
-(`TauCeti.lcsGradedPiece_one_freeProP_bijective`). -/
+/-- *The $`\mathbb{Z}_p`-basis of $`gr_1` of a free pro-{lean}`p` group of finite rank*, formed by
+the brackets $`[x_i, x_j]` of the generator classes for $`i < j`
+({name}`TauCeti.lcsGradedPiece_one_freeProP_bijective`). -/
 noncomputable def lcsDegreeOneBasis [LinearOrder X] :
     Module.Basis {ij : X × X // ij.1 < ij.2} ℤ_[p] (lcsGradedPiece (freeProP p X) 1) :=
   have h : Function.Bijective (Fintype.linearCombination ℤ_[p]
@@ -356,8 +368,9 @@ theorem lcsDegreeOneBasis_apply [LinearOrder X] (ij : {ij : X × X // ij.1 < ij.
   simp [lcsDegreeOneBasis]
 
 omit [Fintype X] in
-/-- The bracket `gr_0(F) × gr_0(F) → gr_1(F)` of a free pro-`p` group, as a `ℤ_p`-bilinear map
-(`TauCeti.IsProP.gradedBracket_smul_left`, `TauCeti.IsProP.gradedBracket_smul_right`). -/
+/-- The bracket $`gr_0(F) \times gr_0(F) \to gr_1(F)` of a free pro-{lean}`p` group, as a
+$`\mathbb{Z}_p`-bilinear map ({name}`TauCeti.IsProP.gradedBracket_smul_left`,
+{name}`TauCeti.IsProP.gradedBracket_smul_right`). -/
 private noncomputable def lcsBracketLinear :
     lcsGradedPiece (freeProP p X) 0 →ₗ[ℤ_[p]] lcsGradedPiece (freeProP p X) 0 →ₗ[ℤ_[p]]
       lcsGradedPiece (freeProP p X) 1 :=
@@ -377,9 +390,10 @@ private theorem isAlt_lcsBracketLinear : (lcsBracketLinear p X).IsAlt := fun x �
   rw [lcsBracketLinear_apply]
   exact gradedBracket_self x
 
-/-- **`gr_1` of a free pro-`p` group is the exterior square of `gr_0`.** For the free pro-`p` group
-`F` on a finite type, the graded bracket induces an isomorphism of `ℤ_p`-modules
-`⋀²gr_0(F) ≃ gr_1(F)`, `x ∧ y ↦ [x, y]` (`exteriorSquareEquivLcsGradedPieceOne_ιMulti`). -/
+/-- *$`gr_1` of a free pro-{lean}`p` group is the exterior square of $`gr_0`.* For the free
+pro-{lean}`p` group $`F` on a finite type, the graded bracket induces an isomorphism of
+$`\mathbb{Z}_p`-modules $`\bigwedge^2 gr_0(F) \simeq gr_1(F)`, $`x \land y \mapsto [x, y]`
+({forward}`exteriorSquareEquivLcsGradedPieceOne_ιMulti`). -/
 noncomputable def exteriorSquareEquivLcsGradedPieceOne :
     ⋀[ℤ_[p]]^2 (lcsGradedPiece (freeProP p X) 0) ≃ₗ[ℤ_[p]] lcsGradedPiece (freeProP p X) 1 :=
   -- Any linear order on `X` indexes the basis of `gr_1`; the map does not depend on it.
@@ -406,7 +420,8 @@ instance [Finite X] : Module.Finite ℤ_[p] (lcsGradedPiece (freeProP p X) 1) :=
   have := Fintype.ofFinite X
   .equiv (exteriorSquareEquivLcsGradedPieceOne p X)
 
-/-- `gr_1` of the free pro-`p` group on `X` has rank `#X choose 2` over `ℤ_p`. -/
+/-- $`gr_1` of the free pro-{lean}`p` group on {lean}`X` has rank $`\binom{\#X}{2}` over
+$`\mathbb{Z}_p`. -/
 theorem finrank_lcsGradedPiece_one :
     Module.finrank ℤ_[p] (lcsGradedPiece (freeProP p X) 1) = (Fintype.card X).choose 2 := by
   rw [← (exteriorSquareEquivLcsGradedPieceOne p X).finrank_eq, exteriorPower.finrank_eq,

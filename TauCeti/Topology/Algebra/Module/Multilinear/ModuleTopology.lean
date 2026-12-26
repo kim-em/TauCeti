@@ -8,22 +8,27 @@ module
 public import Mathlib.RingTheory.Finiteness.Cardinality
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import TauCeti.LinearAlgebra.Multilinear.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear maps out of finite modules with the module topology
 
-A multilinear map `f` out of finitely many finite modules `M i` over a topological commutative
-ring `R`, each with its module topology, into any topological `R`-module is continuous
-(`IsModuleTopology.continuous_multilinearMap`). Choose linear surjections `φ i : Rⁿⁱ → M i`; their
-product `Pi.map φ` is an open quotient map, so it suffices that `f ∘ Pi.map φ` is continuous. In
-the standard bases this is the finite sum `∑ s, (∏ i, x i (s i)) • f (fun i ↦ φ i (single (s i)))`
-of products of coordinates. This is a multilinear analogue of Mathlib's continuity of bilinear
-maps out of finite modules (`IsModuleTopology.continuous_bilinear_of_finite_left`).
+A multilinear map $`f` out of finitely many finite modules $`M(i)` over a topological commutative
+ring $`R`, each with its module topology, into any topological $`R`-module is continuous
+({forward}`IsModuleTopology.continuous_multilinearMap`). Choose linear surjections
+$`\varphi i : R^{ni} \to M i`; their product {forward_lean}`Pi.map φ` is an open quotient map, so it
+suffices that {forward_lean}`f ∘ Pi.map φ` is continuous. In the standard bases this is the finite
+sum
+$`\sum_{s} \left(\prod_{i} x(i, s(i))\right) \cdot f\left(i \mapsto \varphi(i, \operatorname{single}(s(i)))\right)`
+of products of coordinates. This is a multilinear analogue of Mathlib's continuity of bilinear maps
+out of finite modules ({name}`IsModuleTopology.continuous_bilinear_of_finite_left`).
 
 ## Main results
 
-* `IsModuleTopology.continuous_multilinearMap`: a multilinear map out of finitely many finite
-  modules with their module topologies is continuous.
+* {forward}`IsModuleTopology.continuous_multilinearMap`: a multilinear map out of finitely many
+  finite modules with their module topologies is continuous.
 -/
 
 public section
@@ -38,7 +43,7 @@ variable {R ι N : Type*} {M : ι → Type*} [CommRing R] [TopologicalSpace R] [
   [TopologicalSpace N] [ContinuousAdd N] [ContinuousSMul R N]
 
 /-- A multilinear map out of finitely many finite modules, each with its module topology, into a
-topological `R`-module with continuous addition and scalar multiplication is continuous. -/
+topological {lean}`R`-module with continuous addition and scalar multiplication is continuous. -/
 theorem continuous_multilinearMap (f : MultilinearMap (RingHom.id R) M N) : Continuous f := by
   classical
   have := Fintype.ofFinite ι

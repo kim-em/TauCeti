@@ -9,37 +9,45 @@ public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 import Mathlib.LinearAlgebra.Transvection.Basic
 import TauCeti.LinearAlgebra.Pi.Coordinates
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Replacing one coordinate by a continuous linear functional
 
-Over a ring `R` with a topology, replacing the coordinate `i` of `v : ι → R` by the value `α v` of
-a continuous linear functional `α` is the continuous linear map
-`pi (Function.update (fun m ↦ proj m) i α)`, the derivative computed by
-`HasFDerivAt.update_self`. It is a continuous linear equivalence when the coefficient
-`c = α (Pi.single i 1)` is a unit and right multiplication by `-c⁻¹` is continuous on `R`.
+Over a ring $`R` with a topology, replacing the coordinate $`i` of $`v : \iota \to R` by the value
+$`\alpha v` of a continuous linear functional $`\alpha` is the continuous linear map
+{name}`ContinuousLinearMap.pi` of the coordinate projections with the $`i`-th one replaced by
+$`\alpha` (via {name}`Function.update`), the derivative computed by
+{name (scope := "TauCeti.Analysis.Calculus.FDeriv.Pi.Basic")}`HasFDerivAt.update_self`. It is a
+continuous linear equivalence when the coefficient $`c = \alpha(e_i)` of $`\alpha` at the basis
+vector $`e_i` ({name}`Pi.single`) is a unit and right multiplication by $`-c^{-1}` is continuous on
+$`R`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_pi_update_equiv`: over a ring `R` with a topology, replacing one
-  coordinate of `ι → R` by a continuous linear functional whose coefficient `c` at that coordinate
-  is a unit is a continuous linear equivalence, provided right multiplication by `-c⁻¹` is
-  continuous on `R`.
+* {forward}`ContinuousLinearMap.exists_pi_update_equiv`: over a ring $`R` with a topology, replacing
+  one coordinate of $`\iota \to R` by a continuous linear functional whose coefficient $`c` at that
+  coordinate is a unit is a continuous linear equivalence, provided right multiplication by
+  $`-c^{-1}` is continuous on $`R`.
 
-The coordinate replacement is adapted from
-[KLS](https://github.com/human-ai-mathematics/kls-lean), commit
-`65810c73f9dd7945fc646ab484cb19d673f5291d`,
-`formalization/FunctionalInequalities/Analysis/Sard/CoordinateChange.lean`. Its algebraic part is
-Mathlib's `LinearEquiv.dilatransvection`.
+The coordinate replacement is adapted from [KLS](https://github.com/human-ai-mathematics/kls-lean),
+commit [65810c73f9dd7945fc646ab484cb19d673f5291d][klslean-65810c7],
+[formalization/FunctionalInequalities/Analysis/Sard/CoordinateChange.lean][CoordinateChange]. Its
+algebraic part is Mathlib's {name}`LinearEquiv.dilatransvection`.
+
+[klslean-65810c7]: https://github.com/human-ai-mathematics/kls-lean/tree/65810c73f9dd7945fc646ab484cb19d673f5291d
+[CoordinateChange]: https://github.com/human-ai-mathematics/kls-lean/blob/65810c73f9dd7945fc646ab484cb19d673f5291d/formalization/FunctionalInequalities/Analysis/Sard/CoordinateChange.lean
 -/
 
 public section
 
 namespace ContinuousLinearMap
 
-/-- Replacing one coordinate by a continuous linear functional whose coefficient `c` at that
-coordinate is a unit is a continuous linear equivalence, provided right multiplication by `-c⁻¹`
-is continuous on `R`. No other continuity on `R` is needed. -/
+/-- Replacing one coordinate by a continuous linear functional whose coefficient $`c` at that
+coordinate is a unit is a continuous linear equivalence, provided right multiplication by $`-c^{-1}`
+is continuous on {lean}`R`. No other continuity on {lean}`R` is needed. -/
 theorem exists_pi_update_equiv {ι R : Type*} [DecidableEq ι] [Ring R] [TopologicalSpace R]
     (α : (ι → R) →L[R] R) (i : ι) (hα : IsUnit (α (Pi.single i 1)))
     (hcont : Continuous fun x : R ↦ x * -↑hα.unit⁻¹) :

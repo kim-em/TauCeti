@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Even
 public import Mathlib.Topology.Algebra.IsOpenUnits
 
+set_option doc.verso true
+
 /-!
 # Convergence and squares near one
 

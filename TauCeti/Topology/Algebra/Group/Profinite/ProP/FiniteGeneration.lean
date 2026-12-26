@@ -8,29 +8,32 @@ module
 public import TauCeti.Topology.Algebra.Group.Generation.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.TopologicallyFinitelyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite generation and the Frattini quotient
 
-A profinite pro-`p` group is topologically finitely generated if and only if its Frattini
+A profinite pro-$`p` group is topologically finitely generated if and only if its Frattini
 quotient is finite, equivalently if and only if its Frattini subgroup is open. This turns
 topological finite generation into a finiteness condition on the maximal elementary abelian
 quotient, as needed for the finite-dimensional form of the Burnside basis theorem.
 
 Openness of the Frattini subgroup passes to open subgroups: an open subgroup of a compact
 topologically finitely generated group is itself compact and topologically finitely generated, so
-`TauCeti.IsTopologicallyFinitelyGenerated.isOpen_map_subtype_proPFrattini` sees its Frattini
-subgroup as an open subgroup of the ambient group. This is the inductive step that makes the lower
-`p`-series and the Frattini series of such a group consist of open subgroups.
+{forward}`TauCeti.IsTopologicallyFinitelyGenerated.isOpen_map_subtype_proPFrattini` sees its
+Frattini subgroup as an open subgroup of the ambient group. This is the inductive step that makes
+the lower $`p`-series and the Frattini series of such a group consist of open subgroups.
 
 The forward implication holds for any compact topologically finitely generated group:
-there are only finitely many open normal subgroups of index `p`, so their intersection is
+there are only finitely many open normal subgroups of index $`p`, so their intersection is
 open. For the converse, lift the finite set of all elements of the quotient and apply the
-topological Burnside theorem. In particular, the converse uses the pro-`p` hypothesis.
+topological Burnside theorem. In particular, the converse uses the pro-$`p` hypothesis.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
 -/
 
 public section
@@ -40,7 +43,7 @@ namespace TauCeti
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
 
 /-- In a compact topologically finitely generated group, the intersection of the open normal
-subgroups of any fixed index is open. In particular, its pro-`p` Frattini subgroup is open. -/
+subgroups of any fixed index is open. In particular, its pro-{lean}`p` Frattini subgroup is open. -/
 theorem IsTopologicallyFinitelyGenerated.isOpen_proPFrattini
     (hG : IsTopologicallyFinitelyGenerated G) (p : ℕ) :
     IsOpen (proPFrattini p G : Set G) := by
@@ -58,8 +61,8 @@ theorem IsTopologicallyFinitelyGenerated.isOpen_proPFrattini
   exact isOpen_iInter_of_finite fun U ↦ U.val.isOpen
 
 /-- In a topologically finitely generated compact group, the topologically characteristic open
-normal subgroups contained in the pro-`p` Frattini subgroup are cofinal among the open subgroups:
-the pro-`p` Frattini subgroup is itself open. -/
+normal subgroups contained in the pro-{lean}`p` Frattini subgroup are cofinal among the open
+subgroups: the pro-{lean}`p` Frattini subgroup is itself open. -/
 theorem IsTopologicallyFinitelyGenerated.exists_isTopCharacteristic_le_proPFrattini
     (hG : IsTopologicallyFinitelyGenerated G) (p : ℕ) (U : OpenSubgroup G) :
     ∃ N : OpenNormalSubgroup G, IsTopCharacteristic G N ∧ (N : Subgroup G) ≤ proPFrattini p G ∧
@@ -78,9 +81,10 @@ theorem IsTopologicallyFinitelyGenerated.exists_subtype_isTopCharacteristic_le_p
   obtain ⟨N, hN, hΦ, hle⟩ := hG.exists_isTopCharacteristic_le_proPFrattini p M.toOpenSubgroup
   exact ⟨⟨N, hN, hΦ⟩, fun _ hx ↦ hle hx⟩
 
-/-- The pro-`p` Frattini subgroup of an open subgroup `U` of a compact topologically finitely
-generated group is open in the ambient group: `U` is again topologically finitely generated and
-compact, so its Frattini subgroup is open in `U`, and `U` is open in the ambient group. -/
+/-- The pro-{lean}`p` Frattini subgroup of an open subgroup {lean}`U` of a compact topologically
+finitely generated group is open in the ambient group: {lean}`U` is again topologically finitely
+generated and compact, so its Frattini subgroup is open in {lean}`U`, and {lean}`U` is open in the
+ambient group. -/
 theorem IsTopologicallyFinitelyGenerated.isOpen_map_subtype_proPFrattini
     (hG : IsTopologicallyFinitelyGenerated G) (p : ℕ) (U : OpenSubgroup G) :
     IsOpen ((proPFrattini p U.toSubgroup).map U.toSubgroup.subtype : Set G) := by
@@ -88,8 +92,9 @@ theorem IsTopologicallyFinitelyGenerated.isOpen_map_subtype_proPFrattini
   rw [Subgroup.coe_map, Subgroup.coe_subtype]
   exact U.isOpen.isOpenMap_subtypeVal _ ((hG.of_openSubgroup U).isOpen_proPFrattini p)
 
-/-- The pro-`p` Frattini quotient of a compact topologically finitely generated group is finite.
-Neither primality of `p` nor the pro-`p` condition on the group is needed in this direction. -/
+/-- The pro-{lean}`p` Frattini quotient of a compact topologically finitely generated group is
+finite. Neither primality of {lean}`p` nor the pro-{lean}`p` condition on the group is needed in
+this direction. -/
 theorem IsTopologicallyFinitelyGenerated.finite_quotient_proPFrattini
     (hG : IsTopologicallyFinitelyGenerated G) (p : ℕ) :
     Finite (G ⧸ proPFrattini p G) :=
@@ -97,7 +102,7 @@ theorem IsTopologicallyFinitelyGenerated.finite_quotient_proPFrattini
 
 variable {p : ℕ} [Fact p.Prime] [TotallyDisconnectedSpace G]
 
-/-- **Finite generation detected by the Frattini quotient.** A profinite pro-`p` group is
+/-- *Finite generation detected by the Frattini quotient.* A profinite pro-{lean}`p` group is
 topologically finitely generated exactly when its Frattini quotient is finite. -/
 theorem IsProP.isTopologicallyFinitelyGenerated_iff_finite_quotient_proPFrattini
     (hG : IsProP p G) :
@@ -112,7 +117,7 @@ theorem IsProP.isTopologicallyFinitelyGenerated_iff_finite_quotient_proPFrattini
   rw [topologicallyGenerates_iff_frattiniQuotient hG s, hqs, Subgroup.closure_univ]
   exact top_unique (Subgroup.le_topologicalClosure _)
 
-/-- **The open Frattini criterion.** A profinite pro-`p` group is topologically finitely
+/-- *The open Frattini criterion.* A profinite pro-{lean}`p` group is topologically finitely
 generated exactly when its Frattini subgroup is open. -/
 theorem IsProP.isTopologicallyFinitelyGenerated_iff_isOpen_proPFrattini
     (hG : IsProP p G) :

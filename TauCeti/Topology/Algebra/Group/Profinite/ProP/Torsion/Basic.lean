@@ -19,67 +19,75 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.TypeTags
 import TauCeti.Algebra.Module.DiscreteValuationRing.Basic
 import Mathlib.Algebra.GroupWithZero.Action.Regular
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.CohomFp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The torsion subgroup of a topologically finitely generated abelian pro-`p` group
+# The torsion subgroup of a topologically finitely generated abelian pro-$`p` group
 
-The structure theorem identifies a topologically finitely generated abelian pro-`p` group `A`
-with `ℤ_p ^ r × T` for a finite abelian `p`-group `T`. This file describes the two factors of
-that decomposition and proves uniqueness of the rank and elementary divisors. It also
-characterizes saturation of closed subgroups and establishes sections of torsion-free
-topologically finitely generated quotients by closed subgroups.
+The structure theorem identifies a topologically finitely generated abelian pro-$`p` group $`A` with
+$`\mathbb{Z}_p^r \times T` for a finite abelian $`p`-group $`T`. This file describes the two factors
+of that decomposition and proves uniqueness of the rank and elementary divisors. It also
+characterizes saturation of closed subgroups and establishes sections of torsion-free topologically
+finitely generated quotients by closed subgroups.
 
-* The finite factor `T` is the torsion subgroup of `A`. Consequently the torsion subgroup is
-  finite and closed, and it is open exactly when `A` is finite.
-* The quotient `A ⧸ torsion A` is topologically isomorphic to `ℤ_p ^ r`; in particular a
-  torsion-free topologically finitely generated abelian pro-`p` group is `ℤ_p ^ r`.
-* The rank is unique: in any two decompositions `A ≅ ℤ_p ^ r × T ≅ ℤ_p ^ r' × T'` with `T` and
-  `T'` torsion, `r = r'`, because both `ℤ_p ^ r` and `ℤ_p ^ r'` are the quotient by the torsion
-  subgroup and a continuous additive isomorphism `ℤ_p ^ r ≃ ℤ_p ^ r'` is `ℤ_p`-linear. The
-  uniqueness of the torsion factor, `T ≅ T'`, needs no pro-`p` hypothesis and is
-  `TauCeti.torsionFactorAddEquiv` in `TauCeti.GroupTheory.Torsion.Basic`.
-* When the finite factors are products of `ZMod (p ^ e i)` with positive exponents, that
+* The finite factor $`T` is the torsion subgroup of $`A`. Consequently the torsion subgroup is
+  finite and closed, and it is open exactly when $`A` is finite.
+* The quotient $`A / \operatorname{torsion}(A)` is topologically isomorphic to $`\mathbb{Z}_p^r`; in
+  particular a torsion-free topologically finitely generated abelian pro-$`p` group is
+  $`\mathbb{Z}_p^r`.
+* The rank is unique: in any two decompositions
+  $`A \cong \mathbb{Z}_p^r \times T \cong \mathbb{Z}_p^{r'} \times T'` with $`T` and $`T'` torsion,
+  $`r = r'`, because both $`\mathbb{Z}_p^r` and $`\mathbb{Z}_p^{r'}` are the quotient by the torsion
+  subgroup and a continuous additive isomorphism $`\mathbb{Z}_p^r \simeq \mathbb{Z}_p^{r'}` is
+  $`\mathbb{Z}_p`-linear. The uniqueness of the torsion factor, $`T \cong T'`, needs no pro-$`p`
+  hypothesis and is {name}`TauCeti.torsionFactorAddEquiv` in
+  {module}`TauCeti.GroupTheory.Torsion.Basic`.
+* When the finite factors are products of {name}`ZMod` $`(p^{e(i)})` with positive exponents, that
   torsion-factor equivalence determines the exponents up to a bijection of the index types.
-* For the canonical `ℤ_[p]`-module `TauCeti.IsProP.module`, the torsion submodule is the torsion
-  subgroup, and the decomposition holds as topological `ℤ_[p]`-modules: the module is continuously
-  linearly isomorphic to `ℤ_p ^ r` times its torsion submodule. This is the form of the structure
-  theorem in which `T` is literally the torsion subgroup and the splitting respects the
-  `ℤ_[p]`-action and the topology.
+* For the canonical $`\mathbb{Z}_p`-module {name}`TauCeti.IsProP.module`, the torsion submodule is
+  the torsion subgroup, and the decomposition holds as topological $`\mathbb{Z}_p`-modules: the
+  module is continuously linearly isomorphic to $`\mathbb{Z}_p^r` times its torsion submodule. This
+  is the form of the structure theorem in which $`T` is literally the torsion subgroup and the
+  splitting respects the $`\mathbb{Z}_p`-action and the topology.
 
 Finiteness of the torsion subgroup is what makes the torsion subgroup of the abelianisation of a
-topologically finitely generated pro-`p` group a finite invariant; the `q`-invariant of a Demushkin
-group is read off from it.
+topologically finitely generated pro-$`p` group a finite invariant; the $`q`-invariant of a
+Demushkin group is read off from it.
 
 ## Main results
 
-* `TauCeti.IsProP.finite_torsion`, `TauCeti.IsProP.isClosed_torsion`,
-  `TauCeti.IsProP.isOpen_torsion_iff_finite`: the torsion subgroup is finite, closed, and open
-  exactly when the group is finite.
-* `TauCeti.IsProP.exists_continuousMulEquiv_pi_padicInt`: a torsion-free topologically finitely
-  generated abelian pro-`p` group is topologically isomorphic to `ℤ_p ^ r`.
-* `TauCeti.IsProP.nonempty_continuousMulEquiv_pi_padicInt`: the same, with `r` the topological
-  generator rank of the group.
-* `TauCeti.IsProP.exists_continuousMulEquiv_quotient_torsion_pi_padicInt`: the quotient by the
-  torsion subgroup is topologically isomorphic to `ℤ_p ^ r`.
-* `TauCeti.eq_of_continuousMulEquiv_pi_padicInt_prod`: uniqueness of the rank `r`.
-* `TauCeti.exists_equiv_exponents_of_continuousMulEquiv_pi_padicInt_prod_pi_zmod`:
+* {forward}`TauCeti.IsProP.finite_torsion`, {forward}`TauCeti.IsProP.isClosed_torsion`,
+  {forward}`TauCeti.IsProP.isOpen_torsion_iff_finite`: the torsion subgroup is finite, closed, and
+  open exactly when the group is finite.
+* {forward}`TauCeti.IsProP.exists_continuousMulEquiv_pi_padicInt`: a torsion-free topologically
+  finitely generated abelian pro-$`p` group is topologically isomorphic to $`\mathbb{Z}_p^r`.
+* {forward}`TauCeti.IsProP.nonempty_continuousMulEquiv_pi_padicInt`: the same, with $`r` the
+  topological generator rank of the group.
+* {forward}`TauCeti.IsProP.exists_continuousMulEquiv_quotient_torsion_pi_padicInt`: the quotient by
+  the torsion subgroup is topologically isomorphic to $`\mathbb{Z}_p^r`.
+* {forward}`TauCeti.eq_of_continuousMulEquiv_pi_padicInt_prod`: uniqueness of the rank $`r`.
+* {forward}`TauCeti.exists_equiv_exponents_of_continuousMulEquiv_pi_padicInt_prod_pi_zmod`:
   uniqueness of the positive elementary-divisor exponents up to reindexing.
-* `TauCeti.IsProP.mem_torsion_module_iff`, `TauCeti.IsProP.finite_torsion_module`: the torsion
-  submodule of the canonical `ℤ_[p]`-module is the torsion subgroup, and is finite.
-* `TauCeti.IsProP.isTorsionFree_module_iff`: the canonical `ℤ_[p]`-module is torsion-free
-  exactly when the group is.
-* `TauCeti.IsProP.exists_continuousLinearEquiv_pi_padicInt_prod_torsion`: the structure theorem as
-  a continuous `ℤ_[p]`-linear equivalence `A ≃ ℤ_p ^ r × T`, with `T` the torsion submodule.
+* {forward}`TauCeti.IsProP.mem_torsion_module_iff`, {forward}`TauCeti.IsProP.finite_torsion_module`:
+  the torsion submodule of the canonical $`\mathbb{Z}_p`-module is the torsion subgroup, and is
+  finite.
+* {forward}`TauCeti.IsProP.isTorsionFree_module_iff`: the canonical $`\mathbb{Z}_p`-module is
+  torsion-free exactly when the group is.
+* {forward}`TauCeti.IsProP.exists_continuousLinearEquiv_pi_padicInt_prod_torsion`: the structure
+  theorem as a continuous $`\mathbb{Z}_p`-linear equivalence $`A \simeq \mathbb{Z}_p^r \times T`,
+  with $`T` the torsion submodule.
 
-* `TauCeti.IsProP.isMulTorsionFree_quotient_iff_pow_mem`: saturation of a closed subgroup
-  is equivalent to closure under taking `p`-th roots in the ambient group.
-* `TauCeti.IsProP.exists_continuousMonoidHom_rightInverse_quotientMk`: a topologically finitely
-  generated torsion-free quotient by a closed subgroup admits a continuous group homomorphism
-  section.
+* {forward}`TauCeti.IsProP.isMulTorsionFree_quotient_iff_pow_mem`: saturation of a closed subgroup
+  is equivalent to closure under taking $`p`-th roots in the ambient group.
+* {forward}`TauCeti.IsProP.exists_continuousMonoidHom_rightInverse_quotientMk`: a topologically
+  finitely generated torsion-free quotient by a closed subgroup admits a continuous group
+  homomorphism section.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 4.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 4.3.
 -/
 
 public section
@@ -95,9 +103,10 @@ section Uniqueness
 
 variable {A : Type*} [CommGroup A] [TopologicalSpace A]
 
-/-- **Uniqueness of the rank in the structure theorem.** Two decompositions of a topological
-abelian group as `ℤ_p ^ r × T` and `ℤ_p ^ r' × T'`, with `T` and `T'` torsion, have `r = r'`:
-both `ℤ_p ^ r` and `ℤ_p ^ r'` are the quotient by the torsion subgroup. -/
+/-- *Uniqueness of the rank in the structure theorem.* Two decompositions of a topological abelian
+group as $`\mathbb{Z}_p^r \times T` and $`\mathbb{Z}_p^{r'} \times T'`, with {lean}`T` and
+{lean}`T'` torsion, have $`r = r'`: both $`\mathbb{Z}_p^r` and $`\mathbb{Z}_p^{r'}` are the quotient
+by the torsion subgroup. -/
 theorem eq_of_continuousMulEquiv_pi_padicInt_prod {r r' : ℕ} {T T' : Type*} [AddCommGroup T]
     [TopologicalSpace T] [AddCommGroup T'] [TopologicalSpace T'] (hT : IsAddTorsion T)
     (hT' : IsAddTorsion T') (e : A ≃ₜ* Multiplicative ((Fin r → ℤ_[p]) × T))
@@ -107,9 +116,10 @@ theorem eq_of_continuousMulEquiv_pi_padicInt_prod {r r' : ℕ} {T T' : Type*} [A
   obtain ⟨σ⟩ := Cardinal.lift_mk_eq'.mp h
   simpa only [Nat.card_fin] using Nat.card_congr σ
 
-/-- Two decompositions into a finite power of `ℤ_p` and a finite product of nontrivial cyclic
-`p`-groups have the same elementary-divisor exponents up to reindexing. The decompositions
-themselves suffice; no compactness, finite-generation, or pro-`p` assumption on `A` is needed. -/
+/-- Two decompositions into a finite power of $`\mathbb{Z}_p` and a finite product of nontrivial
+cyclic {lean}`p`-groups have the same elementary-divisor exponents up to reindexing. The
+decompositions themselves suffice; no compactness, finite-generation, or pro-{lean}`p` assumption on
+{lean}`A` is needed. -/
 theorem exists_equiv_exponents_of_continuousMulEquiv_pi_padicInt_prod_pi_zmod
     {r r' : ℕ} {ι κ : Type*} [Finite ι] [Finite κ] (e : ι → ℕ) (e' : κ → ℕ)
     (he : ∀ i, 0 < e i) (he' : ∀ j, 0 < e' j)
@@ -128,22 +138,23 @@ namespace IsProP
 variable {A : Type*} [CommGroup A] [TopologicalSpace A] [IsTopologicalGroup A] [CompactSpace A]
   [TotallyDisconnectedSpace A]
 
-/-- **The torsion subgroup of a topologically finitely generated abelian pro-`p` group is
-finite**: it is the finite factor of the structure theorem. -/
+/-- *The torsion subgroup of a topologically finitely generated abelian pro-{lean}`p` group is
+finite*: it is the finite factor of the structure theorem. -/
 theorem finite_torsion (hA : IsProP p A) (hfg : IsTopologicallyFinitelyGenerated A) :
     Finite (torsion A) := by
   obtain ⟨r, m, e, -, ⟨f⟩⟩ := hA.exists_continuousMulEquiv_pi_padicInt_prod_pi_zmod hfg
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   exact finite_torsion_of_mulEquiv f.toMulEquiv
 
-/-- The torsion subgroup of a topologically finitely generated abelian pro-`p` group is closed. -/
+/-- The torsion subgroup of a topologically finitely generated abelian pro-{lean}`p` group is
+closed. -/
 theorem isClosed_torsion (hA : IsProP p A) (hfg : IsTopologicallyFinitelyGenerated A) :
     IsClosed ((torsion A : Subgroup A) : Set A) :=
   haveI := hA.finite_torsion hfg
   (Set.toFinite _).isClosed
 
-/-- The torsion subgroup of a topologically finitely generated abelian pro-`p` group is open
-exactly when the group is finite, that is when the free rank of the structure theorem is `0`. -/
+/-- The torsion subgroup of a topologically finitely generated abelian pro-{lean}`p` group is open
+exactly when the group is finite, that is when the free rank of the structure theorem is $`0`. -/
 theorem isOpen_torsion_iff_finite (hA : IsProP p A) (hfg : IsTopologicallyFinitelyGenerated A) :
     IsOpen ((torsion A : Subgroup A) : Set A) ↔ Finite A := by
   refine ⟨fun h ↦ ?_, fun _ ↦ isOpen_discrete _⟩
@@ -151,8 +162,8 @@ theorem isOpen_torsion_iff_finite (hA : IsProP p A) (hfg : IsTopologicallyFinite
   have := (torsion A).quotient_finite_of_isOpen h
   exact Finite.of_subgroup_quotient (torsion A)
 
-/-- **Structure theorem for torsion-free topologically finitely generated abelian pro-`p`
-groups.** Such a group is topologically isomorphic to `ℤ_p ^ r`. -/
+/-- *Structure theorem for torsion-free topologically finitely generated abelian pro-{lean}`p`
+groups.* Such a group is topologically isomorphic to $`\mathbb{Z}_p^r`. -/
 theorem exists_continuousMulEquiv_pi_padicInt [IsMulTorsionFree A] (hA : IsProP p A)
     (hfg : IsTopologicallyFinitelyGenerated A) :
     ∃ r : ℕ, Nonempty (A ≃ₜ* Multiplicative (Fin r → ℤ_[p])) := by
@@ -163,9 +174,10 @@ theorem exists_continuousMulEquiv_pi_padicInt [IsMulTorsionFree A] (hA : IsProP 
   let _ : Unique ((i : Fin m) → ZMod (p ^ e i)) := uniqueOfSubsingleton 0
   exact ⟨r, ⟨f.trans (ContinuousMulEquiv.multiplicativeProdUnique _ _)⟩⟩
 
-/-- **A torsion-free finitely generated abelian pro-`p` group is `ℤ_p ^ d(A)`**, where `d(A)` is
-its topological generator rank. This is `TauCeti.IsProP.exists_continuousMulEquiv_pi_padicInt`
-with the rank identified: `d(ℤ_p ^ r) = r`. -/
+/-- *A torsion-free finitely generated abelian pro-{lean}`p` group is $`\mathbb{Z}_p^d(A)`*, where
+$`d(A)` is its topological generator rank. This is
+{name}`TauCeti.IsProP.exists_continuousMulEquiv_pi_padicInt` with the rank identified:
+$`d(\mathbb{Z}_p^r) = r`. -/
 theorem nonempty_continuousMulEquiv_pi_padicInt [IsMulTorsionFree A] (hA : IsProP p A)
     (hfg : IsTopologicallyFinitelyGenerated A) :
     Nonempty (A ≃ₜ* Multiplicative (Fin (topologicalGeneratorRankNat A hfg) → ℤ_[p])) := by
@@ -175,9 +187,9 @@ theorem nonempty_continuousMulEquiv_pi_padicInt [IsMulTorsionFree A] (hA : IsPro
       topologicalGeneratorRankNat_multiplicative_pi_padicInt, Nat.card_fin]
   exact ⟨hr ▸ e⟩
 
-/-- **The torsion-free quotient of a topologically finitely generated abelian pro-`p` group is
-`ℤ_p ^ r`.** The quotient by the torsion subgroup is topologically isomorphic to the free factor of
-the structure theorem. -/
+/-- *The torsion-free quotient of a topologically finitely generated abelian pro-{lean}`p` group is
+$`\mathbb{Z}_p^r`.* The quotient by the torsion subgroup is topologically isomorphic to the free
+factor of the structure theorem. -/
 theorem exists_continuousMulEquiv_quotient_torsion_pi_padicInt (hA : IsProP p A)
     (hfg : IsTopologicallyFinitelyGenerated A) :
     ∃ r : ℕ, Nonempty (A ⧸ torsion A ≃ₜ* Multiplicative (Fin r → ℤ_[p])) := by
@@ -185,8 +197,8 @@ theorem exists_continuousMulEquiv_quotient_torsion_pi_padicInt (hA : IsProP p A)
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   exact ⟨r, ⟨quotientTorsionContinuousMulEquiv isAddTorsion_of_finite f⟩⟩
 
-/-- For the canonical `ℤ_[p]`-module `TauCeti.IsProP.module` of an abelian pro-`p` group, the
-torsion submodule is the torsion subgroup. -/
+/-- For the canonical $`\mathbb{Z}_p`-module {name}`TauCeti.IsProP.module` of an abelian
+pro-{lean}`p` group, the torsion submodule is the torsion subgroup. -/
 theorem mem_torsion_module_iff (hA : IsProP p A) (x : Additive A) :
     letI := hA.module
     x ∈ Submodule.torsion ℤ_[p] (Additive A) ↔ x.toMul ∈ torsion A := by
@@ -194,8 +206,8 @@ theorem mem_torsion_module_iff (hA : IsProP p A) (x : Additive A) :
   rw [← Submodule.mem_toAddSubgroup, Submodule.torsion_padicInt, AddCommGroup.mem_torsion,
     CommGroup.mem_torsion, ← isOfFinAddOrder_ofMul_iff, ofMul_toMul]
 
-/-- The canonical `ℤ_[p]`-module of an abelian pro-`p` group is torsion-free exactly when the
-group is. -/
+/-- The canonical $`\mathbb{Z}_p`-module of an abelian pro-{lean}`p` group is torsion-free exactly
+when the group is. -/
 theorem isTorsionFree_module_iff (hA : IsProP p A) :
     letI := hA.module
     Module.IsTorsionFree ℤ_[p] (Additive A) ↔ IsMulTorsionFree A := by
@@ -205,8 +217,8 @@ theorem isTorsionFree_module_iff (hA : IsProP p A) :
   exact ⟨fun h x hx ↦ by simpa using h (Additive.ofMul x) ((hA.mem_torsion_module_iff _).2 hx),
     fun h x hx ↦ by simpa using h x.toMul ((hA.mem_torsion_module_iff x).1 hx)⟩
 
-/-- An abelian pro-`p` group is torsion-free if and only if the identity is its only element
-whose `p`-th power is trivial. -/
+/-- An abelian pro-{lean}`p` group is torsion-free if and only if the identity is its only element
+whose {lean}`p`-th power is trivial. -/
 theorem isMulTorsionFree_iff_pow_eq_one (hA : IsProP p A) :
     IsMulTorsionFree A ↔ ∀ x : A, x ^ p = 1 → x = 1 := by
   let _ := hA.module
@@ -224,8 +236,8 @@ theorem isMulTorsionFree_iff_pow_eq_one (hA : IsProP p A) :
     rw [hA.module_smul, hA.padicPow_natCast] at hx
     exact congrArg Additive.toMul hx
 
-/-- A closed subgroup of an abelian pro-`p` group is saturated if and only if it contains
-every element whose `p`-th power belongs to it. Here saturation means that the quotient
+/-- A closed subgroup of an abelian pro-{lean}`p` group is saturated if and only if it contains
+every element whose {lean}`p`-th power belongs to it. Here saturation means that the quotient
 group is torsion-free. -/
 theorem isMulTorsionFree_quotient_iff_pow_mem (hA : IsProP p A) (H : ClosedSubgroup A) :
     IsMulTorsionFree (A ⧸ H.toSubgroup) ↔ ∀ x : A, x ^ p ∈ H.toSubgroup → x ∈ H.toSubgroup := by
@@ -233,7 +245,7 @@ theorem isMulTorsionFree_quotient_iff_pow_mem (hA : IsProP p A) (H : ClosedSubgr
   rw [(hA.quotient H.toSubgroup).isMulTorsionFree_iff_pow_eq_one]
   simp only [QuotientGroup.forall_mk, ← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff]
 
-/-- A topologically finitely generated torsion-free quotient of an abelian pro-`p` group
+/-- A topologically finitely generated torsion-free quotient of an abelian pro-{lean}`p` group
 by a closed subgroup admits a continuous group homomorphism section of the quotient
 projection. -/
 theorem exists_continuousMonoidHom_rightInverse_quotientMk (hA : IsProP p A)
@@ -261,8 +273,8 @@ theorem exists_continuousMonoidHom_rightInverse_quotientMk (hA : IsProP p A)
   simpa [q, g, ContinuousMonoidHom.toAdditive_symm_apply_apply] using
     congrArg Additive.toMul hx
 
-/-- The torsion submodule of the canonical `ℤ_[p]`-module of a topologically finitely generated
-abelian pro-`p` group is finite. -/
+/-- The torsion submodule of the canonical $`\mathbb{Z}_p`-module of a topologically finitely
+generated abelian pro-{lean}`p` group is finite. -/
 theorem finite_torsion_module (hA : IsProP p A) (hfg : IsTopologicallyFinitelyGenerated A) :
     letI := hA.module
     Finite (Submodule.torsion ℤ_[p] (Additive A)) := by
@@ -272,10 +284,11 @@ theorem finite_torsion_module (hA : IsProP p A) (hfg : IsTopologicallyFinitelyGe
       torsion A))
     fun _ _ h ↦ Subtype.ext (Additive.toMul.injective (congrArg (Subtype.val : torsion A → A) h))
 
-/-- **Structure theorem for topologically finitely generated abelian pro-`p` groups, as
-topological `ℤ_[p]`-modules.** The canonical `ℤ_[p]`-module `TauCeti.IsProP.module` of such a
-group is continuously linearly isomorphic to `ℤ_p ^ r × T`, where `T` is its torsion submodule,
-which is finite by `TauCeti.IsProP.finite_torsion_module`. -/
+/-- *Structure theorem for topologically finitely generated abelian pro-{lean}`p` groups, as
+topological $`\mathbb{Z}_p`-modules.* The canonical $`\mathbb{Z}_p`-module
+{name}`TauCeti.IsProP.module` of such a group is continuously linearly isomorphic to
+$`\mathbb{Z}_p^r \times T`, where $`T` is its torsion submodule, which is finite by
+{name}`TauCeti.IsProP.finite_torsion_module`. -/
 theorem exists_continuousLinearEquiv_pi_padicInt_prod_torsion (hA : IsProP p A)
     (hfg : IsTopologicallyFinitelyGenerated A) :
     letI := hA.module

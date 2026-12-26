@@ -10,24 +10,28 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion and continuous maps in topological groups
 
-Let `A` be a topological abelian group topologically isomorphic to `Multiplicative (M × T)`, where
-`M` is a torsion-free additive group and `T` is a torsion additive group. The algebraic
-identification of `A ⧸ torsion A` with `M` from `TauCeti.GroupTheory.Torsion.Basic` is then a
-topological isomorphism for the quotient topology.
+Let $`A` be a topological abelian group topologically isomorphic to
+{forward_lean}`Multiplicative (M × T)`, where $`M` is a torsion-free additive group and $`T` is a
+torsion additive group. The algebraic identification of $`A / \operatorname{torsion}(A)` with $`M`
+from {module}`TauCeti.GroupTheory.Torsion.Basic` is then a topological isomorphism for the quotient
+topology.
 
-Continuous maps from a compact space into a discrete `p`-primary torsion group also form a
-`p`-primary torsion group, since each map has finite image.
+Continuous maps from a compact space into a discrete $`p`-primary torsion group also form a
+$`p`-primary torsion group, since each map has finite image.
 
 ## Main definitions
 
-* `TauCeti.quotientTorsionContinuousMulEquiv`: the quotient of `A` by its torsion subgroup is
-  topologically isomorphic to `M`.
-* `IsAddPGroup.continuousMap`: compact-to-discrete continuous maps preserve
-  `p`-primary torsion.
+* {forward}`TauCeti.quotientTorsionContinuousMulEquiv`: the quotient of $`A` by its torsion subgroup
+  is topologically isomorphic to $`M`.
+* {forward}`IsAddPGroup.continuousMap`: compact-to-discrete continuous maps preserve
+  $`p`-primary torsion.
 -/
 
 public section
@@ -40,8 +44,9 @@ open Multiplicative
 variable {A M T : Type*} [CommGroup A] [AddGroup M] [IsAddTorsionFree M] [AddMonoid T]
   [TopologicalSpace A] [TopologicalSpace M] [TopologicalSpace T]
 
-/-- Under a topological isomorphism `A ≃ₜ* Multiplicative (M × T)` with `M` torsion-free and `T`
-torsion, the quotient of `A` by its torsion subgroup is topologically isomorphic to `M`. -/
+/-- Under a topological isomorphism {lean}`A ≃ₜ* Multiplicative (M × T)` with {lean}`M` torsion-free
+and {lean}`T` torsion, the quotient of {lean}`A` by its torsion subgroup is topologically isomorphic
+to {lean}`M`. -/
 noncomputable def quotientTorsionContinuousMulEquiv (hT : IsAddTorsion T)
     (e : A ≃ₜ* Multiplicative (M × T)) : A ⧸ torsion A ≃ₜ* Multiplicative M where
   toMulEquiv := quotientTorsionMulEquiv hT e.toMulEquiv
@@ -68,9 +73,9 @@ theorem quotientTorsionContinuousMulEquiv_symm_apply (hT : IsAddTorsion T)
 
 variable {p : ℕ}
 
-/-- The continuous maps from a compact space into a discrete `p`-primary torsion group form a
-`p`-primary torsion group: such a map has finite image, so one power of `p` kills all its values
-at once. -/
+/-- The continuous maps from a compact space into a discrete {lean}`p`-primary torsion group form a
+{lean}`p`-primary torsion group: such a map has finite image, so one power of {lean}`p` kills all
+its values at once. -/
 theorem _root_.IsAddPGroup.continuousMap {V : Type*} [AddGroup V] [TopologicalSpace V]
     [DiscreteTopology V] (h : IsAddPGroup p V) (X : Type*)
     [TopologicalSpace X] [CompactSpace X] : IsAddPGroup p C(X, V) := by

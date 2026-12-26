@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.Index
 public import TauCeti.GroupTheory.QuotientGroup.Index
 public import TauCeti.NumberTheory.Supernatural
 public import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The supernatural order of a profinite group
@@ -27,26 +30,30 @@ order exactly.
 
 ## Main results
 
-* `profiniteOrder`: the supernatural order, defined from the `Nat.card` of quotients by open
-  normal subgroups.
-* `profiniteOrder_eq_iSup_ofNat`: its description as the supremum of the embedded quotient
-  orders.
-* `profiniteOrder_eq_bot_iff`: a profinite group has order `⊥ = 1` exactly when it is trivial.
-* `profiniteOrder_apply_eq_top_iff`: a prime has infinite exponent exactly when its powers divide
-  the orders of finite continuous quotients without bound.
-* `profiniteOrder_apply_eq_zero_iff`: a prime has exponent zero exactly when it divides the order
-  of no finite continuous quotient.
-* `Subgroup.profiniteOrder_eq_iSup_image`: a subgroup's order as the supremum of its
+* {forward (full := TauCeti.profiniteOrder)}`profiniteOrder`: the supernatural order, defined from
+  the {name}`Nat.card` of quotients by open normal subgroups.
+* {forward (full := TauCeti.profiniteOrder_eq_iSup_ofNat)}`profiniteOrder_eq_iSup_ofNat`: its
+  description as the supremum of the embedded quotient orders.
+* {forward (full := TauCeti.profiniteOrder_eq_bot_iff)}`profiniteOrder_eq_bot_iff`: a profinite
+  group has order $`\bot = 1` exactly when it is trivial.
+* {forward (full := TauCeti.profiniteOrder_apply_eq_top_iff)}`profiniteOrder_apply_eq_top_iff`: a
+  prime has infinite exponent exactly when its powers divide the orders of finite continuous
+  quotients without bound.
+* {forward (full := TauCeti.profiniteOrder_apply_eq_zero_iff)}`profiniteOrder_apply_eq_zero_iff`: a
+  prime has exponent zero exactly when it divides the order of no finite continuous quotient.
+* {forward}`Subgroup.profiniteOrder_eq_iSup_image`: a subgroup's order as the supremum of its
   images in the ambient finite quotients.
-* `Subgroup.profiniteOrder_apply_eq_iSup_image`: the primewise form of this description.
-* `profiniteOrder_le_of_surjective`: continuous surjections do not increase supernatural
-  order.
-* `profiniteOrder_congr`: topological group isomorphisms preserve supernatural order.
-* `profiniteOrder_eq_of_finite`: agreement with `Nat.card` for a finite discrete group.
+* {forward}`Subgroup.profiniteOrder_apply_eq_iSup_image`: the primewise form of this description.
+* {forward (full := TauCeti.profiniteOrder_le_of_surjective)}`profiniteOrder_le_of_surjective`:
+  continuous surjections do not increase supernatural order.
+* {forward (full := TauCeti.profiniteOrder_congr)}`profiniteOrder_congr`: topological group
+  isomorphisms preserve supernatural order.
+* {forward (full := TauCeti.profiniteOrder_eq_of_finite)}`profiniteOrder_eq_of_finite`: agreement
+  with {name}`Nat.card` for a finite discrete group.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -56,14 +63,14 @@ namespace TauCeti
 universe u v
 
 /-- The supernatural number whose exponent at a prime is the supremum of the corresponding
-valuations of the `Nat.card` of all quotients by open normal subgroups.  For a profinite group,
+valuations of the {name}`Nat.card` of all quotients by open normal subgroups. For a profinite group,
 this is its order. -/
 noncomputable def profiniteOrder (G : Type u) [Group G] [TopologicalSpace G] : Supernatural :=
   Supernatural.ofFun fun p ↦
     ⨆ U : OpenNormalSubgroup G, (padicValNat p (Nat.card (G ⧸ U.toSubgroup)) : ℕ∞)
 
-/-- The exponent of a prime in `profiniteOrder` is the supremum of the valuations of the
-`Nat.card` of the quotients by open normal subgroups. -/
+/-- The exponent of a prime in {name}`profiniteOrder` is the supremum of the valuations of the
+{name}`Nat.card` of the quotients by open normal subgroups. -/
 @[simp]
 theorem profiniteOrder_apply (G : Type u) [Group G] [TopologicalSpace G] (p : Nat.Primes) :
     profiniteOrder G p =
@@ -75,7 +82,7 @@ section Functoriality
 variable {G : Type u} {H : Type v} [Group G] [TopologicalSpace G] [Group H]
   [TopologicalSpace H]
 
-/-- A continuous surjective homomorphism cannot increase `profiniteOrder`. -/
+/-- A continuous surjective homomorphism cannot increase {name}`profiniteOrder`. -/
 theorem profiniteOrder_le_of_surjective (f : G →* H) (hf : Continuous f)
     (hsurj : Function.Surjective f) : profiniteOrder H ≤ profiniteOrder G := by
   refine Supernatural.le_iff.mpr fun p ↦ ?_
@@ -106,7 +113,7 @@ theorem profiniteOrder_congr (e : G ≃ₜ* H) : profiniteOrder G = profiniteOrd
   · exact profiniteOrder_le_of_surjective e.toMulEquiv.toMonoidHom
       e.continuous e.surjective
 
-/-- Passing to a quotient cannot increase `profiniteOrder`. -/
+/-- Passing to a quotient cannot increase {name}`profiniteOrder`. -/
 theorem profiniteOrder_quotient_le (N : Subgroup G) [N.Normal] :
     profiniteOrder (G ⧸ N) ≤ profiniteOrder G :=
   profiniteOrder_le_of_surjective (QuotientGroup.mk' N) QuotientGroup.continuous_mk
@@ -134,8 +141,8 @@ theorem profiniteOrder_eq_iSup_ofNat :
     (Supernatural.ofNat_apply
       (⟨Nat.card (G ⧸ U.toSubgroup), Nat.card_pos⟩ : ℕ+) p).symm
 
-/-- The supernatural order is bounded by `n` exactly when the order of every finite continuous
-quotient is bounded by `n`. -/
+/-- The supernatural order is bounded by {lean}`n` exactly when the order of every finite continuous
+quotient is bounded by {lean}`n`. -/
 @[simp]
 theorem profiniteOrder_le_iff {n : Supernatural} :
     profiniteOrder G ≤ n ↔
@@ -145,7 +152,7 @@ theorem profiniteOrder_le_iff {n : Supernatural} :
   rw [profiniteOrder_eq_iSup_ofNat]
   exact iSup_le_iff
 
-/-- The ordinary order of each finite continuous quotient divides `profiniteOrder G`. -/
+/-- The ordinary order of each finite continuous quotient divides {lean}`profiniteOrder G`. -/
 theorem ofNat_card_quotient_le_profiniteOrder (U : OpenNormalSubgroup G) :
     Supernatural.ofNat (⟨Nat.card (G ⧸ U.toSubgroup), Nat.card_pos⟩ : ℕ+) ≤
       profiniteOrder G := by
@@ -155,7 +162,7 @@ theorem ofNat_card_quotient_le_profiniteOrder (U : OpenNormalSubgroup G) :
       Supernatural.ofNat (⟨Nat.card (G ⧸ V.toSubgroup), Nat.card_pos⟩ : ℕ+)) U
 
 omit [SeparatelyContinuousMul G] in
-/-- A profinite group has supernatural order `⊥ = 1` exactly when it is trivial. -/
+/-- A profinite group has supernatural order $`\bot = 1` exactly when it is trivial. -/
 @[simp]
 theorem profiniteOrder_eq_bot_iff [IsTopologicalGroup G] [TotallyDisconnectedSpace G] :
     profiniteOrder G = ⊥ ↔ Subsingleton G := by
@@ -176,8 +183,8 @@ theorem profiniteOrder_eq_bot_iff [IsTopologicalGroup G] [TotallyDisconnectedSpa
     rw [Nat.card_eq_one_iff_unique.mpr ⟨QuotientGroup.mk_surjective.subsingleton, inferInstance⟩,
       Nat.padicValNat_def, multiplicity_one_right, Nat.cast_zero]
 
-/-- The exponent of a prime `p` in `profiniteOrder G` is infinite exactly when every power of `p`
-divides the order of some finite continuous quotient. -/
+/-- The exponent of a prime {lean}`p` in {lean}`profiniteOrder G` is infinite exactly when every
+power of {lean}`p` divides the order of some finite continuous quotient. -/
 theorem profiniteOrder_apply_eq_top_iff (p : Nat.Primes) :
     profiniteOrder G p = ⊤ ↔
       ∀ n : ℕ, ∃ U : OpenNormalSubgroup G, (p : ℕ) ^ n ∣ Nat.card (G ⧸ U.toSubgroup) := by
@@ -190,8 +197,8 @@ theorem profiniteOrder_apply_eq_top_iff (p : Nat.Primes) :
     Set.mem_range, exists_exists_eq_and]
   exact ⟨fun h n ↦ (h n).imp fun _ ↦ le_of_lt, fun h n ↦ (h (n + 1)).imp fun _ ↦ id⟩
 
-/-- The exponent of a prime `p` in `profiniteOrder G` is zero exactly when `p` divides the order
-of no finite continuous quotient. -/
+/-- The exponent of a prime {lean}`p` in {lean}`profiniteOrder G` is zero exactly when {lean}`p`
+divides the order of no finite continuous quotient. -/
 theorem profiniteOrder_apply_eq_zero_iff (p : Nat.Primes) :
     profiniteOrder G p = 0 ↔
       ∀ U : OpenNormalSubgroup G, ¬ (p : ℕ) ∣ Nat.card (G ⧸ U.toSubgroup) := by
@@ -269,8 +276,8 @@ theorem profiniteOrder_eq_of_finite :
       simpa [U] using Nat.card_congr QuotientGroup.quotientBot.toEquiv
     exact le_of_eq <| congrArg Supernatural.ofNat <| Subtype.ext hcard.symm
 
-/-- Pointwise form of `profiniteOrder_eq_of_finite`.  Its `simp` priority is above that of
-`profiniteOrder_apply`, so that a finite discrete group simplifies to the valuation of its
+/-- Pointwise form of {name}`profiniteOrder_eq_of_finite`. Its {tactic}`simp` priority is above that
+of {name}`profiniteOrder_apply`, so that a finite discrete group simplifies to the valuation of its
 order rather than to the defining supremum. -/
 @[simp high]
 theorem profiniteOrder_apply_of_finite (p : Nat.Primes) :

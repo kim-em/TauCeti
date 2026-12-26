@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums over sets of words split by their first letter
 
-A set of words that is a finite disjoint union of sets `j :: t j`, one for each first letter `j`,
-carries an `ℝ≥0∞`-valued sum that splits as a finite sum over the letters. This is the step that
-splits sums over the vertices of a plane tree at the children of its root.
+A set of words that is a finite disjoint union of sets $`j :: t(j)`, one for each first letter $`j`,
+carries an $`\mathbb{R}\ge0\infty`-valued sum that splits as a finite sum over the letters. This is
+the step that splits sums over the vertices of a plane tree at the children of its root.
 
 ## Main results
 
-* `TauCeti.tsum_biUnion_image_cons`: a sum over `⋃ j ∈ s, (j :: ·) '' t j` is the sum over
-  `j ∈ s` of the sums over `t j`.
+* {forward}`TauCeti.tsum_biUnion_image_cons`: a sum over $`\bigcup j \in s, (j :: \cdot) '' t j` is
+  the sum over $`j \in s` of the sums over $`t(j)`.
 -/
 
 public section
@@ -27,8 +30,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- A sum over a finite union of sets of words, the `j`-th prefixed by the letter `j`, splits as a
-sum over the letters `j`. -/
+/-- A sum over a finite union of sets of words, the $`j`-th prefixed by the letter $`j`, splits as a
+sum over the letters $`j`. -/
 theorem tsum_biUnion_image_cons {α : Type*} (f : List α → ℝ≥0∞) (s : Finset α)
     (t : α → Set (List α)) :
     ∑' x : ⋃ j ∈ s, (j :: ·) '' t j, f x = ∑ j ∈ s, ∑' u : t j, f (j :: u) := by

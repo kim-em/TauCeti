@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group of continuous linear automorphisms
 
-Mathlib's `ContinuousLinearEquiv.automorphismGroup` makes `M ≃L[R] M` a group whose unit is the
-identity, whose product is composition and whose inverse is the inverse equivalence. This file
-states these three laws (`ContinuousLinearEquiv.one_eq_refl`, `ContinuousLinearEquiv.mul_eq_trans`,
-`ContinuousLinearEquiv.inv_eq_symm`), following Mathlib's `LinearEquiv.one_eq_refl` and
-`LinearEquiv.mul_eq_trans`. As for `LinearEquiv`, the group operations act on points as the
-identity and composition (`ContinuousLinearEquiv.coe_inv` and the `IsOneApplyEqSelf` and
-`IsMulApplyEqComp` instances).
+Mathlib's {name}`ContinuousLinearEquiv.automorphismGroup` makes the type of continuous $`R`-linear
+equivalences from $`M` to itself, a group whose unit is the identity, whose product is composition
+and whose inverse is the inverse equivalence. This file states these three laws
+({forward}`ContinuousLinearEquiv.one_eq_refl`, {forward}`ContinuousLinearEquiv.mul_eq_trans`,
+{forward}`ContinuousLinearEquiv.inv_eq_symm`), following Mathlib's {name}`LinearEquiv.one_eq_refl`
+and {name}`LinearEquiv.mul_eq_trans`. As for {name}`LinearEquiv`, the group operations act on points
+as the identity and composition ({forward}`ContinuousLinearEquiv.coe_inv` and the
+{name}`IsOneApplyEqSelf` and {name}`IsMulApplyEqComp` instances).
 
-For a representation `π : G →* (M ≃L[𝕜] M)` of a topological group that is continuous in the
-topology of bounded convergence, the inverse action `g ↦ (π g)⁻¹` is continuous as well
-(`Continuous.continuous_symm_of_monoidHom`), since it is the action of `g⁻¹`.
+For a representation $`\pi` of a topological group $`G` on $`M` (a {name}`MonoidHom` from $`G` to
+the group of continuous $`\Bbbk`-linear automorphisms of $`M`) that is continuous in the topology of
+bounded convergence, the inverse action $`g \mapsto (\pi g)^{-1}` is continuous as well
+({forward}`Continuous.continuous_symm_of_monoidHom`), since it is the action of $`g^{-1}`.
 -/
 
 public section
@@ -53,8 +58,8 @@ instance : IsMulApplyEqComp (M ≃L[R] M) where
 
 end ContinuousLinearEquiv
 
-/-- If a representation `π` of a topological group by continuous linear automorphisms is
-continuous in the topology of bounded convergence, so is its inverse `g ↦ (π g)⁻¹`. -/
+/-- If a representation {lean}`π` of a topological group by continuous linear automorphisms is
+continuous in the topology of bounded convergence, so is its inverse $`g \mapsto (\pi g)^{-1}`. -/
 theorem Continuous.continuous_symm_of_monoidHom {G 𝕜 M : Type*} [Group G] [TopologicalSpace G]
     [ContinuousInv G] [NormedField 𝕜] [AddCommGroup M] [Module 𝕜 M] [TopologicalSpace M]
     [IsTopologicalAddGroup M] {π : G →* (M ≃L[𝕜] M)} (hπ : Continuous fun g ↦ (π g : M →L[𝕜] M)) :

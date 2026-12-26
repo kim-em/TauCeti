@@ -7,28 +7,33 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flips of continuous pairings
 
 This file defines the continuous pairing obtained by exchanging the arguments of a jointly
-continuous pairing `μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃`, together with its evaluation and
-joint-continuity lemmas. The pairing `μ` is semilinear in both arguments, possibly with different
-scalar homomorphisms, as for a sesquilinear complex pairing. Each slice `μ x` is bundled as a
-continuous semilinear map, but the curried map `x ↦ μ x` is only semilinear: it need not be
-continuous for the topology of bounded convergence, and only joint continuity of `μ` is assumed.
-The scalar field of `G₁` is nontrivially normed, the scalar homomorphism `σ₂₃` of the second
-argument is surjective, and scalar multiplication is only assumed continuous for each fixed
-scalar. Forgetting continuity, the flip is Mathlib's algebraic flip `LinearMap.flip`
-(`LinearMap.toLinearMap₁₂_pairingFlip`). The flip sends zero, sums and scalar multiples of
+continuous pairing $`\mu`, a $`\sigma_{13}`-semilinear map from $`G_1` to the continuous
+$`\sigma_{23}`-semilinear maps from $`G_2` to $`G_3`, together with its evaluation and
+joint-continuity lemmas. The pairing $`\mu` is semilinear in both arguments, possibly with different
+scalar homomorphisms, as for a sesquilinear complex pairing. Each slice $`\mu x` is bundled as a
+continuous semilinear map, but the curried map $`x \mapsto \mu x` is only semilinear: it need not be
+continuous for the topology of bounded convergence, and only joint continuity of $`\mu` is assumed.
+The scalar field of $`G_1` is nontrivially normed, the scalar homomorphism $`\sigma_{23}` of the
+second argument is surjective, and scalar multiplication is only assumed continuous for each fixed
+scalar. Forgetting continuity, the flip is Mathlib's algebraic flip {name}`LinearMap.flip`
+({forward}`LinearMap.toLinearMap₁₂_pairingFlip`). The flip sends zero, sums and scalar multiples of
 jointly continuous pairings to the corresponding combinations of their flips
-(`LinearMap.pairingFlip_zero`, `LinearMap.pairingFlip_add`, `LinearMap.pairingFlip_smul`). These
-combinations are again jointly continuous (`LinearMap.continuous_uncurry_zero`,
-`LinearMap.continuous_uncurry_add`, `LinearMap.continuous_uncurry_smul`).
+({forward}`LinearMap.pairingFlip_zero`, {forward}`LinearMap.pairingFlip_add`,
+{forward}`LinearMap.pairingFlip_smul`). These combinations are again jointly continuous
+({forward}`LinearMap.continuous_uncurry_zero`, {forward}`LinearMap.continuous_uncurry_add`,
+{forward}`LinearMap.continuous_uncurry_smul`).
 
 When the hypotheses hold in both orientations, flipping twice gives the pairing back: forgetting
-continuity of the curried map in general (`LinearMap.toLinearMap_pairingFlip_pairingFlip`), and
-exactly for a continuous pairing (`ContinuousLinearMap.pairingFlip_pairingFlip`).
+continuity of the curried map in general ({forward}`LinearMap.toLinearMap_pairingFlip_pairingFlip`),
+and exactly for a continuous pairing ({forward}`ContinuousLinearMap.pairingFlip_pairingFlip`).
 -/
 
 public section
@@ -74,9 +79,10 @@ variable {𝕜₁ 𝕜₂ 𝕜₃ G₁ G₂ G₃ : Type*} [NontriviallyNormedFie
   [IsTopologicalAddGroup G₃] [ContinuousConstSMul 𝕜₃ G₃]
 
 omit [RingHomSurjective σ₂₃] in
-/-- The semilinear curried map underlying `pairingFlip`: the algebraic flip of `μ`, lifted along
-the injective coercion `ContinuousLinearMap.coeLMₛₗ σ₁₃` by `LinearMap.codLift`, since each slice
-`x ↦ μ x y` is continuous by joint continuity. -/
+/-- The semilinear curried map underlying {forward}`pairingFlip`: the algebraic flip of {lean}`μ`,
+lifted along the injective coercion {name}`ContinuousLinearMap.coeLMₛₗ` at $`\sigma_{13}` by
+{name}`LinearMap.codLift`, since each slice $`x \mapsto \mu x y` is continuous by joint
+continuity. -/
 private noncomputable def pairingFlipAux (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) : G₂ →ₛₗ[σ₂₃] G₁ →SL[σ₁₃] G₃ :=
   ((ContinuousLinearMap.coeLMₛₗ σ₂₃).comp μ).flip.codLift (ContinuousLinearMap.coeLMₛₗ σ₁₃)
@@ -88,7 +94,8 @@ private noncomputable def pairingFlipAux (μ : G₁ →ₛₗ[σ₁₃] G₂ →
         rw [ContinuousLinearMap.coeLMₛₗ_apply, ContinuousLinearMap.coe_mk]⟩
 
 omit [RingHomSurjective σ₂₃] [IsTopologicalAddGroup G₂] [ContinuousConstSMul 𝕜₂ G₂] in
-/-- Forgetting continuity of its slices, `pairingFlipAux` is the algebraic flip of `μ`. -/
+/-- Forgetting continuity of its slices, {name}`pairingFlipAux` is the algebraic flip of {lean}`μ`.
+-/
 private theorem coeLMₛₗ_comp_pairingFlipAux (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) :
     (ContinuousLinearMap.coeLMₛₗ σ₁₃).comp (pairingFlipAux μ hμ) =
@@ -109,20 +116,22 @@ private theorem continuous_uncurry_pairingFlipAux (μ : G₁ →ₛₗ[σ₁₃]
   simpa only [pairingFlipAux_apply, Function.uncurry_def, Function.comp_def, Prod.swap]
     using hμ.comp continuous_swap
 
-/-- The flipped continuous pairing `y ↦ (x ↦ μ x y)` of a jointly continuous pairing `μ`.
+/-- The flipped continuous pairing $`y \mapsto (x \mapsto \mu x y)` of a jointly continuous pairing
+{lean}`μ`.
 
-Only joint continuity `hμ` of `μ` is used: the curried map `μ` need not be continuous.
-Outside the normed setting, continuity of a curried pairing does not in general imply joint
-continuity, so continuous pairings `μ : G₁ →SL[σ₁₃] G₂ →SL[σ₂₃] G₃` enter as `μ.toLinearMap`
-with `hμ` supplied separately. Joint continuity makes the flipped curried map continuous for the
-topology of bounded convergence, by `ContinuousLinearMap.continuous_of_continuous_uncurry`. -/
+Only joint continuity {lean}`hμ` of {lean}`μ` is used: the curried map {lean}`μ` need not be
+continuous. Outside the normed setting, continuity of a curried pairing does not in general imply
+joint continuity, so continuous pairings {lean}`μ : G₁ →SL[σ₁₃] G₂ →SL[σ₂₃] G₃` enter
+through {name}`ContinuousLinearMap.toLinearMap` with {lean}`hμ` supplied separately. Joint
+continuity makes the flipped curried map continuous for the topology of bounded convergence, by
+{name}`ContinuousLinearMap.continuous_of_continuous_uncurry`. -/
 noncomputable def pairingFlip (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) : G₂ →SL[σ₂₃] G₁ →SL[σ₁₃] G₃ :=
   ContinuousLinearMap.mk (pairingFlipAux μ hμ) <|
     ContinuousLinearMap.continuous_of_continuous_uncurry (pairingFlipAux μ hμ) <|
       continuous_uncurry_pairingFlipAux μ hμ
 
-/-- Evaluating the flipped pairing at `x` and then at `y` gives `μ y x`. -/
+/-- Evaluating the flipped pairing at {lean}`x` and then at {lean}`y` gives {lean}`μ y x`. -/
 @[simp]
 theorem pairingFlip_apply (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) (x : G₂) (y : G₁) :
@@ -137,7 +146,7 @@ theorem continuous_uncurry_pairingFlip (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL
     continuous_uncurry_pairingFlipAux μ hμ
 
 /-- Forgetting continuity, the flip of a jointly continuous pairing is the algebraic flip
-`LinearMap.flip` of `μ` with its slices viewed as semilinear maps. -/
+{name}`LinearMap.flip` of {lean}`μ` with its slices viewed as semilinear maps. -/
 @[simp]
 theorem toLinearMap₁₂_pairingFlip (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) :
@@ -145,7 +154,8 @@ theorem toLinearMap₁₂_pairingFlip (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[
   rw [ContinuousLinearMap.toLinearMap₁₂_apply, pairingFlip, ContinuousLinearMap.coe_mk,
     coeLMₛₗ_comp_pairingFlipAux]
 
-/-- The flip of the zero pairing is zero. Its joint continuity is `continuous_uncurry_zero`. -/
+/-- The flip of the zero pairing is zero. Its joint continuity is {name}`continuous_uncurry_zero`.
+-/
 @[simp]
 theorem pairingFlip_zero
     (h : Continuous (Function.uncurry fun x y ↦ (0 : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃) x y)) :
@@ -154,8 +164,8 @@ theorem pairingFlip_zero
   simp only [pairingFlip_apply, LinearMap.zero_apply, _root_.zero_apply]
 
 /-- The flip of a sum of jointly continuous pairings is the sum of their flips. Joint continuity
-`h` of the sum follows from `hμ` and `hν` (`continuous_uncurry_add`), but any proof of it is
-accepted, so that the lemma rewrites every flip of `μ + ν`. -/
+{lean}`h` of the sum follows from {lean}`hμ` and {lean}`hν` ({name}`continuous_uncurry_add`), but
+any proof of it is accepted, so that the lemma rewrites every flip of $`\mu + \nu`. -/
 theorem pairingFlip_add (μ ν : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y))
     (hν : Continuous (Function.uncurry fun x y ↦ ν x y))
@@ -165,8 +175,9 @@ theorem pairingFlip_add (μ ν : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G
   simp only [pairingFlip_apply, LinearMap.add_apply, _root_.add_apply]
 
 /-- The flip of a scalar multiple of a jointly continuous pairing is the scalar multiple of its
-flip. Joint continuity `h` of `c • μ` follows from `hμ` (`continuous_uncurry_smul`), but any proof
-of it is accepted, so that the lemma rewrites every flip of `c • μ`. -/
+flip. Joint continuity {lean}`h` of $`c \cdot \mu` follows from {lean}`hμ`
+({name}`continuous_uncurry_smul`), but any proof of it is accepted, so that the lemma rewrites every
+flip of $`c \cdot \mu`. -/
 theorem pairingFlip_smul {S : Type*} [Monoid S] [DistribMulAction S G₃] [SMulCommClass 𝕜₃ S G₃]
     [ContinuousConstSMul S G₃] (c : S) (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y))
@@ -189,8 +200,8 @@ variable {𝕜₁ 𝕜₂ 𝕜₃ G₁ G₂ G₃ : Type*} [NontriviallyNormedFie
   [AddCommGroup G₃] [Module 𝕜₃ G₃] [TopologicalSpace G₃]
   [IsTopologicalAddGroup G₃] [ContinuousConstSMul 𝕜₃ G₃]
 
-/-- Flipping a jointly continuous pairing `μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃` twice gives it back,
-after forgetting continuity of the resulting curried map. -/
+/-- Flipping a jointly continuous pairing {lean}`μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃` twice gives it
+back, after forgetting continuity of the resulting curried map. -/
 @[simp]
 theorem LinearMap.toLinearMap_pairingFlip_pairingFlip (μ : G₁ →ₛₗ[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) :
@@ -199,7 +210,8 @@ theorem LinearMap.toLinearMap_pairingFlip_pairingFlip (μ : G₁ →ₛₗ[σ₁
   ext x y
   simp only [ContinuousLinearMap.coe_coe, pairingFlip_apply]
 
-/-- Flipping a jointly continuous pairing `μ : G₁ →SL[σ₁₃] G₂ →SL[σ₂₃] G₃` twice gives it back. -/
+/-- Flipping a jointly continuous pairing {lean}`μ : G₁ →SL[σ₁₃] G₂ →SL[σ₂₃] G₃` twice gives it
+back. -/
 @[simp]
 theorem ContinuousLinearMap.pairingFlip_pairingFlip (μ : G₁ →SL[σ₁₃] G₂ →SL[σ₂₃] G₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) :

@@ -9,29 +9,34 @@ import Mathlib.Algebra.Group.Submonoid.Finite
 public import TauCeti.GroupTheory.PGroup.Basic
 public import TauCeti.GroupTheory.QuotientGroup.Map
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of pro-p groups
 
-The class of pro-`p` groups is stable under products: if each factor is pro-`p`, then so is
-their product with the product topology. Together with stability under continuous surjective
-images from `ProP.Basic`, this is part of the basic closure API for `IsProP`, and lets new pro-`p`
-groups be assembled from known factors without re-examining their open normal subgroups. The
-result is stated both for binary products `G × H` and for indexed products `∀ i, G i`, the two
-product forms used in practice.
+The class of pro-$`p` groups is stable under products: if each factor is pro-$`p`, then so is their
+product with the product topology. Together with stability under continuous surjective images from
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic`, this is part of the basic closure API
+for {forward_lean (ns := TauCeti.IsProP)}`IsProP`, and lets new pro-$`p` groups be assembled from
+known factors without re-examining their open normal subgroups. The result is stated both for binary
+products $`G \times H` and for indexed products $`\prod_i G_i`, the two product forms used in
+practice.
 
-The index type of `IsProP.pi` is arbitrary, so the closure covers infinite products as well as
-finite ones. That generality is what makes it applicable to inverse limits, which are carved out
-of a product over an index category that need not be finite.
+The index type of {forward (full := TauCeti.IsProP.pi)}`IsProP.pi` is arbitrary, so the closure
+covers infinite products as well as finite ones. That generality is what makes it applicable to
+inverse limits, which are carved out of a product over an index category that need not be finite.
 
 ## Main results
 
-* `IsProP.prod`: a product of two pro-`p` groups is pro-`p`.
-* `IsProP.pi`: a product of pro-`p` groups is pro-`p`.
+* {forward (full := TauCeti.IsProP.prod)}`IsProP.prod`: a product of two pro-$`p` groups is
+  pro-$`p`.
+* {forward (full := TauCeti.IsProP.pi)}`IsProP.pi`: a product of pro-$`p` groups is pro-$`p`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.2.
 -/
 
 public section
@@ -46,7 +51,7 @@ variable {p : ℕ}
 variable {G : Type u} [Group G] [TopologicalSpace G]
 variable {H : Type v} [Group H] [TopologicalSpace H]
 
-/-- A product of two pro-`p` groups, with the product topology, is pro-`p`. -/
+/-- A product of two pro-{lean}`p` groups, with the product topology, is pro-{lean}`p`. -/
 theorem prod (hG : IsProP p G) (hH : IsProP p H) : IsProP p (G × H) := by
   -- Pull `U` back along the coordinate inclusions to open normal subgroups `V` and `W`. Then
   -- `V × W ≤ U`, so `(G × H) ⧸ U` is a quotient of the `p`-group `(G × H) ⧸ (V × W)`.
@@ -66,8 +71,8 @@ theorem prod (hG : IsProP p G) (hH : IsProP p H) : IsProP p (G × H) := by
       (QuotientGroup.prodMulEquiv V.toSubgroup W.toSubgroup).symm
   exact hProd.of_surjective (QuotientGroup.mapOfLE hVW) (QuotientGroup.mapOfLE_surjective hVW)
 
-/-- A product of pro-`p` groups, with the product topology, is pro-`p`. Specialising to a finite
-index type gives stability under finite products. -/
+/-- A product of pro-{lean}`p` groups, with the product topology, is pro-{lean}`p`. Specialising to
+a finite index type gives stability under finite products. -/
 theorem pi {ι : Type*} {G : ι → Type*} [∀ i, Group (G i)]
     [∀ i, TopologicalSpace (G i)] (hG : ∀ i, IsProP p (G i)) : IsProP p (∀ i, G i) := by
   -- Pull `U` back along each coordinate inclusion to `V i`, and take a basic box inside `U`

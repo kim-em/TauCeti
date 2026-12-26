@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Cohomology
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Transgression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transgression for a minimal free pro-`p` presentation
+# Transgression for a minimal free pro-$`p` presentation
 
-Let `F = freeProP p X` and let `R` be a closed normal subgroup contained in its pro-`p`
-Frattini subgroup. For finite abelian coefficients `M` of exponent dividing `p` with trivial
-action, the restriction `H¹(F, M) → H¹(R, M)` is zero, while `H²(F, M)` vanishes. The five-term
-sequence therefore makes the transgression `H¹(R, M) ^ (F ⧸ R) → H²(F ⧸ R, M ^ R)` bijective.
-For a finite generating type, `R ≤ Φ(F)` characterizes minimal presentations
-(`TauCeti.presentedProP.subset_proPFrattini_iff_card_eq`). This is the first step toward
-interpreting `dim H²(G, 𝔽_p)` as the number of relations of `G`.
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` and let $`R` be a closed normal
+subgroup contained in its pro-$`p` Frattini subgroup. For finite abelian coefficients $`M` of
+exponent dividing $`p` with trivial action, the restriction $`H^1(F, M) \to H^1(R, M)` is zero,
+while $`H^2(F, M)` vanishes. The five-term sequence therefore makes the transgression
+$`H^1(R, M)^{F / R} \to H^2(F / R, M^R)` bijective. For a finite generating type, $`R \le \Phi(F)`
+characterizes minimal presentations
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.MinimalPresentation")}`TauCeti.presentedProP.subset_proPFrattini_iff_card_eq`).
+This is the first step toward interpreting $`\dim H^2(G, \mathbb{F}_p)` as the number of relations
+of $`G`.
 
 ## Main result
 
-* `TauCeti.freeProP.transgression_bijective`: transgression is bijective for a closed normal
-  subgroup `R ≤ Φ(F)` and finite abelian coefficients of exponent dividing `p` with trivial
-  action.
+* {forward}`TauCeti.freeProP.transgression_bijective`: transgression is bijective for a closed
+  normal subgroup $`R \le \Phi(F)` and finite abelian coefficients of exponent dividing $`p` with
+  trivial action.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.9.5).
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §1.4.
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §4.3.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.9.5).
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §1.4.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §4.3.
 -/
 
 public section
@@ -47,11 +52,11 @@ namespace freeProP
 variable {X : Type u} {M : Type v} [CommGroup M] [TopologicalSpace M] [DiscreteTopology M]
   [Finite M] [MulDistribMulAction (freeProP p X) M] [ContinuousSMul (freeProP p X) M]
 
-/-- **The transgression of a minimal presentation is an isomorphism.** Let `F = freeProP p X`
-and let `R` be a closed normal subgroup of `F` contained in its pro-`p` Frattini subgroup, as for
-the relation subgroup of a minimal presentation. For a finite abelian group `M` of exponent
-dividing `p` with trivial `F`-action, for instance `𝔽_p`, the transgression
-`H¹(R, M) ^ (F ⧸ R) → H²(F ⧸ R, M ^ R)` is bijective. -/
+/-- *The transgression of a minimal presentation is an isomorphism.* Let
+{forward_lean}`F = freeProP p X` and let {lean}`R` be a closed normal subgroup of $`F` contained in
+its pro-{lean}`p` Frattini subgroup, as for the relation subgroup of a minimal presentation. For a
+finite abelian group {lean}`M` of exponent dividing {lean}`p` with trivial $`F`-action, for instance
+$`\mathbb{F}_p`, the transgression $`H^1(R, M)^{F / R} \to H^2(F / R, M^R)` is bijective. -/
 theorem transgression_bijective (R : Subgroup (freeProP p X)) [R.Normal]
     (hRc : IsClosed (R : Set (freeProP p X))) (hR : R ≤ proPFrattini p (freeProP p X))
     (htriv : ∀ (g : freeProP p X) (m : M), g • m = m) (hexp : ∀ m : M, m ^ p = 1) :

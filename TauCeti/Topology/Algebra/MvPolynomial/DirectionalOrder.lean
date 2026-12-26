@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.DirectionalOrder
 public import Mathlib.Topology.Algebra.Ring.Basic
 
+set_option doc.verso true
+
 /-!
 # Local persistence of a direction detecting polynomial order
 

@@ -8,19 +8,23 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of identity stabilization
 
-For `m ≤ n`, identity stabilization `TauCeti.stabilizeGL` sends an invertible `m × m` matrix `u`
-to the invertible `n × n` matrix `diag (u, 1)`. Over a topological ring it is continuous for the
-topology of the unit group: every entry of `diag (u, 1)`, and of its inverse `diag (u⁻¹, 1)`, is
-either an entry of `u`, respectively `u⁻¹`, or constant. This lets loops of invertible matrices be
+For $`m \le n`, identity stabilization {name}`TauCeti.stabilizeGL` sends an invertible $`m \times m`
+matrix $`u` to the invertible $`n \times n` matrix $`\operatorname{diag}(u, 1)`. Over a topological
+ring it is continuous for the topology of the unit group: every entry of
+$`\operatorname{diag}(u, 1)`, and of its inverse $`\operatorname{diag}(u^{-1}, 1)`, is either an
+entry of $`u`, respectively $`u^{-1}`, or constant. This lets loops of invertible matrices be
 stabilized, for instance to compare a loop of size two with its images in all larger sizes.
 
 ## Main results
 
-* `TauCeti.continuous_stabilizeGL`: identity stabilization is continuous.
+* {forward}`TauCeti.continuous_stabilizeGL`: identity stabilization is continuous.
 -/
 
 public section
@@ -29,8 +33,8 @@ open Matrix
 
 namespace TauCeti
 
-/-- **Identity stabilization is continuous**: `u ↦ diag (u, 1)` from `GL (Fin m) A` to
-`GL (Fin n) A`. -/
+/-- *Identity stabilization is continuous*: $`u \mapsto \operatorname{diag}(u, 1)` from
+{lean}`GL (Fin m) A` to {lean}`GL (Fin n) A`. -/
 @[fun_prop]
 theorem continuous_stabilizeGL {A : Type*} [Ring A] [TopologicalSpace A] {m n : ℕ}
     (h : m ≤ n) : Continuous (stabilizeGL A h) := by

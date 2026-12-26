@@ -13,35 +13,42 @@ import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import Mathlib.Topology.Order.Compact
 import TauCeti.Algebra.GroupWithZero.Action.Basic
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit spaces of invariant cones are open cones
 
-Let a group `K` act on a finite-dimensional real normed space `E`, commuting with the real
-scalars, and let `Z ⊆ E` be a closed `K`-invariant cone. A *cone gauge* on `Z`
-(`SubMulAction.IsConeGauge`) is a function `ρ : E → ℝ` that is continuous and `K`-invariant on
-`Z`, positively homogeneous, `ρ (t • v) = t ρ(v)` for `t > 0`, and positive away from `0`; the
-cone `Z` itself contains `0` and is preserved by the dilations `v ↦ t • v`, `t > 0`. Its *link*
-`L = {v ∈ Z | ρ v = 1}` (`SubMulAction.IsConeGauge.link`) is compact
-(`SubMulAction.IsConeGauge.isCompact_link`), and every nonzero `v ∈ Z` is `t • x` for a unique
-`t > 0` and `x ∈ L`. This file proves that the orbit space is the open cone over the orbit space
-of the link:
+Let a group $`K` act on a finite-dimensional real normed space $`E`, commuting with the real
+scalars, and let $`Z \subseteq E` be a closed $`K`-invariant cone. A _cone gauge_ on $`Z`
+({forward}`SubMulAction.IsConeGauge`) is a function $`\rho : E \to \mathbb{R}` that is continuous
+and $`K`-invariant on $`Z`, positively homogeneous, $`\rho (t \cdot v) = t \rho(v)` for $`t > 0`,
+and positive away from $`0`; the cone $`Z` itself contains $`0` and is preserved by the dilations
+$`v \mapsto t \cdot v`, $`t > 0`. Its _link_ $`L = \{v \in Z \mid \rho(v) = 1\}`
+({forward}`SubMulAction.IsConeGauge.link`) is compact
+({forward}`SubMulAction.IsConeGauge.isCompact_link`), and every nonzero $`v \in Z` is $`t \cdot x`
+for a unique $`t > 0` and $`x \in L`. This file proves that the orbit space is the open cone over
+the orbit space of the link:
 
-`Z / K ≃ₜ C(L / K)`, `[t • x] ↦ (t, [x])`
+$`Z / K \simeq_{t} C(L / K)`, $`[t \cdot x] \mapsto (t, [x])`
 
-(`SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone`), with `[0]` going to the apex,
-and that `L / K` is compact (`SubMulAction.IsConeGauge.compactSpace_orbitRelQuotient_link`). The
-group need not be compact and need not carry a topology: each element acts continuously, and the
-gauge carries the invariance. For a compact group acting continuously and commuting with the real
-scalars, the largest norm along an orbit, `‖v‖_K = sup_k ‖k • v‖` (`MulAction.orbitSupNorm`), is a
-cone gauge on every invariant cone, that is, on every invariant subset containing `0` and stable
-under the positive dilations (`SubMulAction.isConeGauge_orbitSupNorm`).
+({forward}`SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone`), with $`[0]` going to the
+apex, and that $`L / K` is compact
+({forward}`SubMulAction.IsConeGauge.compactSpace_orbitRelQuotient_link`). The group need not be
+compact and need not carry a topology: each element acts continuously, and the gauge carries the
+invariance. For a compact group acting continuously and commuting with the real scalars, the largest
+norm along an orbit, $`\|v\|_K = \sup_k \|k \cdot v\|` ({name}`MulAction.orbitSupNorm`), is a cone
+gauge on every invariant cone, that is, on every invariant subset containing $`0` and stable under
+the positive dilations ({forward}`SubMulAction.isConeGauge_orbitSupNorm`).
 
-The proof presents both sides as quotients of `(L × ℝ≥0) ⊕ Unit` with the same fibres. The map
-`(x, t) ↦ t • x`, `() ↦ 0` onto `Z` is proper, because the gauge bounds the height `t` on the
-preimage of a compact set and the link is compact, hence it is a quotient map. Composing with the
-open orbit projection of `Z` and factoring through the open quotient map
-`(L × ℝ≥0) ⊕ Unit → (L / K × ℝ≥0) ⊕ Unit` presents `Z / K`, with the fibres of the open cone.
+The proof presents both sides as quotients of
+$`(L \times \mathbb{R}_{\ge 0}) \oplus \operatorname{Unit}` with the same fibres. The map
+$`(x, t) \mapsto t \cdot x`, $`() \mapsto 0` onto $`Z` is proper, because the gauge bounds the
+height $`t` on the preimage of a compact set and the link is compact, hence it is a quotient map.
+Composing with the open orbit projection of $`Z` and factoring through the open quotient map
+$`(L \times \mathbb{R}_{\ge 0}) \oplus \operatorname{Unit} \to (L / K \times \mathbb{R}_{\ge 0}) \oplus \operatorname{Unit}`
+presents $`Z / K`, with the fibres of the open cone.
 
 This is the conical structure of the local models of singular symplectic reduction: for a
 linear symplectic representation of a compact group, the zero level of its quadratic moment map
@@ -49,14 +56,14 @@ is such a cone, and its orbit space is the open cone over the orbit space of its
 
 ## Main definitions
 
-* `SubMulAction.IsConeGauge`: a cone gauge on an invariant cone.
-* `SubMulAction.IsConeGauge.link`: the link `{v ∈ Z | ρ v = 1}`.
-* `SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone`: the homeomorphism
-  `Z / K ≃ₜ C(L / K)`.
+* {forward}`SubMulAction.IsConeGauge`: a cone gauge on an invariant cone.
+* {forward}`SubMulAction.IsConeGauge.link`: the link $`\{v \in Z \mid \rho(v) = 1\}`.
+* {forward}`SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone`: the homeomorphism
+  $`Z / K \simeq_{t} C(L / K)`.
 
 ## References
 
-* R. Sjamaar and E. Lerman, *Stratified symplectic spaces and reduction*, Ann. of Math. 134
+* R. Sjamaar and E. Lerman, _Stratified symplectic spaces and reduction_, Ann. of Math. 134
   (1991), 375–422, Sections 1–2.
 -/
 
@@ -71,11 +78,11 @@ namespace SubMulAction
 
 variable {K E : Type*} [Group K] [NormedAddCommGroup E] [NormedSpace ℝ E] [MulAction K E]
 
-/-- A **cone gauge** on a `K`-invariant cone `Z`: the cone contains `0` and is preserved by the
-positive dilations, and `ρ` is continuous, `K`-invariant, positively homogeneous and positive away
-from `0` on `Z`. The orbit space of a closed cone with a cone gauge is the open cone over the
-orbit space of its link `{v ∈ Z | ρ v = 1}`
-(`SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone`). -/
+/-- A *cone gauge* on a {lean}`K`-invariant cone {lean}`Z`: the cone contains $`0` and is preserved
+by the positive dilations, and {lean}`ρ` is continuous, {lean}`K`-invariant, positively homogeneous
+and positive away from $`0` on {lean}`Z`. The orbit space of a closed cone with a cone gauge is the
+open cone over the orbit space of its link {lean}`{v ∈ Z | ρ v = 1}`
+({forward}`SubMulAction.IsConeGauge.orbitRelQuotientHomeomorphOpenCone`). -/
 structure IsConeGauge (Z : SubMulAction K E) (ρ : E → ℝ) : Prop where
   zero_mem : (0 : E) ∈ Z
   real_smul_mem {t : ℝ} (ht : 0 < t) {v : E} (hv : v ∈ Z) : t • v ∈ Z
@@ -88,7 +95,8 @@ namespace IsConeGauge
 
 variable {Z : SubMulAction K E} {ρ : E → ℝ} (h : Z.IsConeGauge ρ)
 
-/-- The **link** `{v ∈ Z | ρ v = 1}` of a cone with a cone gauge, as a `K`-invariant subset. -/
+/-- The *link* {lean}`{v ∈ Z | ρ v = 1}` of a cone with a cone gauge, as a {lean}`K`-invariant
+subset. -/
 def link : SubMulAction K E where
   carrier := {v | v ∈ Z ∧ ρ v = 1}
   smul_mem' k _ hv := ⟨Z.smul_mem k hv.1, (h.apply_smul k hv.1).trans hv.2⟩
@@ -131,7 +139,8 @@ theorem inv_smul_mem_link {v : E} (hv : v ∈ Z) (hv0 : v ≠ 0) : (ρ v)⁻¹ �
   ⟨h.real_smul_mem (inv_pos.2 (h.pos hv hv0)) hv,
     by rw [h.apply_real_smul (inv_pos.2 (h.pos hv hv0)) hv, inv_mul_cancel₀ (h.pos hv hv0).ne']⟩
 
-/-- The map `(x, t) ↦ t • x`, `() ↦ 0` from `(L × ℝ≥0) ⊕ Unit` onto the cone. -/
+/-- The map $`(x, t) \mapsto t \cdot x`, $`() \mapsto 0` from {forward_lean}`(L × ℝ≥0) ⊕ Unit` onto
+the cone. -/
 private def coneMap : (h.link × ℝ≥0) ⊕ Unit → Z
   | .inl p => ⟨(p.2 : ℝ) • (p.1 : E), h.nnreal_smul_mem p.2 p.1.property.1⟩
   | .inr _ => ⟨0, h.zero_mem⟩
@@ -152,7 +161,7 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E]
 
-/-- **The link is compact.** The link of a cone gauge on a closed cone in a finite-dimensional
+/-- *The link is compact.* The link of a cone gauge on a closed cone in a finite-dimensional
 real normed space is compact. -/
 theorem isCompact_link (hZc : IsClosed (Z : Set E)) : IsCompact (h.link : Set E) := by
   -- The link is closed, and bounded because the gauge is bounded below by a positive multiple of
@@ -180,8 +189,8 @@ theorem isCompact_link (hZc : IsClosed (Z : Set E)) : IsCompact (h.link : Set E)
     exact h1
   · exact Bornology.isBounded_empty.subset fun x hx ↦ hSne ⟨_, hmemS hx⟩
 
-/-- The map `(x, t) ↦ t • x` onto the cone is a quotient map: it is proper, since the gauge bounds
-the height on the preimage of a compact set and the link is compact. -/
+/-- The map $`(x, t) \mapsto t \cdot x` onto the cone is a quotient map: it is proper, since the
+gauge bounds the height on the preimage of a compact set and the link is compact. -/
 private theorem isQuotientMap_coneMap (hZc : IsClosed (Z : Set E)) :
     IsQuotientMap h.coneMap := by
   have hprop : IsProperMap h.coneMap := by
@@ -208,8 +217,8 @@ section Homeomorph
 
 variable [SMulCommClass K ℝ E]
 
-/-- Two dilations `t • x` and `s • y` of points of the link lie in one orbit exactly when `t = s`
-and either `t = 0` or `x` and `y` lie in one orbit. -/
+/-- Two dilations $`t \cdot x` and $`s \cdot y` of points of the link lie in one orbit exactly when
+$`t = s` and either $`t = 0` or {lean}`x` and {lean}`y` lie in one orbit. -/
 private theorem exists_smul_nnreal_smul_eq_iff (t s : ℝ≥0) {x y : E} (hx : x ∈ h.link)
     (hy : y ∈ h.link) :
     (∃ k : K, k • ((t : ℝ) • x) = (s : ℝ) • y) ↔ t = s ∧ (t = 0 ∨ ∃ k : K, k • x = y) := by
@@ -228,7 +237,7 @@ private theorem exists_smul_nnreal_smul_eq_iff (t s : ℝ≥0) {x y : E} (hx : x
     · exact ⟨1, by simp⟩
     · exact ⟨k, smul_comm k (t : ℝ) x⟩
 
-/-- The map `([x], t) ↦ [t • x]`, `() ↦ [0]` onto the orbit space of the cone. -/
+/-- The map $`([x], t) \mapsto [t \cdot x]`, $`() \mapsto [0]` onto the orbit space of the cone. -/
 private def coneOrbitMap : (orbitRel.Quotient K h.link × ℝ≥0) ⊕ Unit → orbitRel.Quotient K Z
   | .inl p => Quotient.liftOn p.1 (fun x ↦ Quotient.mk _ (h.coneMap (.inl (x, p.2))))
       (fun x y hxy ↦ by
@@ -238,7 +247,9 @@ private def coneOrbitMap : (orbitRel.Quotient K h.link × ℝ≥0) ⊕ Unit → 
         exact smul_comm k (p.2 : ℝ) (y : E))
   | .inr _ => Quotient.mk _ ⟨0, h.zero_mem⟩
 
-/-- The projection `(L × ℝ≥0) ⊕ Unit → (L / K × ℝ≥0) ⊕ Unit`. -/
+/-- The projection
+$`(L \times \mathbb{R}_{\ge 0}) \oplus \operatorname{Unit} \to (L / K \times \mathbb{R}_{\ge 0}) \oplus \operatorname{Unit}`.
+-/
 private def linkProj : (h.link × ℝ≥0) ⊕ Unit → (orbitRel.Quotient K h.link × ℝ≥0) ⊕ Unit :=
   Sum.map (Prod.map (Quotient.mk _) id) id
 
@@ -296,17 +307,18 @@ private theorem isQuotientMap_coneOrbitMap (hZc : IsClosed (Z : Set E)) :
   rw [h.isOpenQuotientMap_linkProj.isQuotientMap.continuous_iff]
   exact hcomp.continuous
 
-/-- **The orbit space of a closed invariant cone is the open cone over the orbit space of its
-link.** If `Z` is a closed cone in a finite-dimensional real normed space, invariant under a group
-`K` acting by homeomorphisms that commute with the real scalars, and `ρ` is a cone gauge on `Z`
-with link `L = {v ∈ Z | ρ v = 1}`, then `Z / K ≃ₜ C(L / K)`, by `[t • x] ↦ (t, [x])` for `x ∈ L`
-and `t ≥ 0`; the orbit of `0` goes to the apex. -/
+/-- *The orbit space of a closed invariant cone is the open cone over the orbit space of its link.*
+If {lean}`Z` is a closed cone in a finite-dimensional real normed space, invariant under a group
+{lean}`K` acting by homeomorphisms that commute with the real scalars, and {lean}`ρ` is a cone gauge
+on {lean}`Z` with link $`L = \{v \in Z \mid \rho(v) = 1\}`, then $`Z / K \simeq_{t} C(L / K)`, by
+$`[t \cdot x] \mapsto (t, [x])` for $`x \in L` and $`t \ge 0`; the orbit of $`0` goes to the apex.
+-/
 def orbitRelQuotientHomeomorphOpenCone (hZc : IsClosed (Z : Set E)) :
     orbitRel.Quotient K Z ≃ₜ OpenCone (orbitRel.Quotient K h.link) :=
   (OpenCone.homeomorphOfIsQuotientMap (h.isQuotientMap_coneOrbitMap hZc)
     h.coneOrbitMap_eq_iff).symm
 
-/-- The inverse homeomorphism sends `(t, [x])` to `[t • x]`. -/
+/-- The inverse homeomorphism sends $`(t, [x])` to $`[t \cdot x]`. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphOpenCone_symm_mk (hZc : IsClosed (Z : Set E)) (x : h.link)
     (t : ℝ≥0) :
@@ -317,7 +329,7 @@ theorem orbitRelQuotientHomeomorphOpenCone_symm_mk (hZc : IsClosed (Z : Set E)) 
   -- `coneOrbitMap` sends `([x], t)` to the orbit of `t • x` by its defining equation.
   rfl
 
-/-- The inverse homeomorphism sends the apex to the orbit of `0`. -/
+/-- The inverse homeomorphism sends the apex to the orbit of $`0`. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphOpenCone_symm_apex (hZc : IsClosed (Z : Set E)) :
     (h.orbitRelQuotientHomeomorphOpenCone hZc).symm (OpenCone.apex _) =
@@ -327,7 +339,7 @@ theorem orbitRelQuotientHomeomorphOpenCone_symm_apex (hZc : IsClosed (Z : Set E)
   -- `coneOrbitMap` sends the extra point to the orbit of `0` by its defining equation.
   rfl
 
-/-- The homeomorphism sends `[t • x]` to `(t, [x])`. -/
+/-- The homeomorphism sends $`[t \cdot x]` to $`(t, [x])`. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphOpenCone_mk_smul (hZc : IsClosed (Z : Set E)) (x : h.link)
     (t : ℝ≥0) (hx : (t : ℝ) • (x : E) ∈ Z) :
@@ -335,7 +347,7 @@ theorem orbitRelQuotientHomeomorphOpenCone_mk_smul (hZc : IsClosed (Z : Set E)) 
       OpenCone.mk (Quotient.mk _ x) t := by
   rw [← h.orbitRelQuotientHomeomorphOpenCone_symm_mk hZc x t, Homeomorph.apply_symm_apply]
 
-/-- The homeomorphism sends the orbit of `0` to the apex. -/
+/-- The homeomorphism sends the orbit of $`0` to the apex. -/
 @[simp]
 theorem orbitRelQuotientHomeomorphOpenCone_mk_zero (hZc : IsClosed (Z : Set E)) :
     h.orbitRelQuotientHomeomorphOpenCone hZc (Quotient.mk _ ⟨0, h.zero_mem⟩) =
@@ -344,7 +356,7 @@ theorem orbitRelQuotientHomeomorphOpenCone_mk_zero (hZc : IsClosed (Z : Set E)) 
 
 end Homeomorph
 
-/-- **The orbit space of the link is compact**, as the image of the compact link. -/
+/-- *The orbit space of the link is compact*, as the image of the compact link. -/
 theorem compactSpace_orbitRelQuotient_link [FiniteDimensional ℝ E] (hZc : IsClosed (Z : Set E)) :
     CompactSpace (orbitRel.Quotient K h.link) :=
   have := isCompact_iff_compactSpace.1 (h.isCompact_link hZc)
@@ -361,7 +373,7 @@ variable {K E : Type*} [Group K] [TopologicalSpace K] [CompactSpace K] [NormedAd
 
 /-- For a compact group acting continuously and commuting with the real scalars, the largest norm
 along an orbit is a cone gauge on every invariant cone, that is, on every invariant subset
-containing `0` and stable under the positive dilations. -/
+containing $`0` and stable under the positive dilations. -/
 theorem isConeGauge_orbitSupNorm {Z : SubMulAction K E} (hZ0 : (0 : E) ∈ Z)
     (hZt : ∀ ⦃t : ℝ⦄, 0 < t → ∀ ⦃v : E⦄, v ∈ Z → t • v ∈ Z) :
     Z.IsConeGauge (orbitSupNorm K) where

@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling continuous linear equivalences
 
-A continuous linear equivalence `T : E ≃L[𝕜] F` over a semifield can be multiplied by a nonzero
-scalar `d`; the result is again a continuous linear equivalence, whose inverse is `d⁻¹ • T⁻¹`.
-The construction uses Mathlib's `ContinuousLinearEquiv.ofContinuousLinearMap`.
+A continuous linear equivalence $`T \colon E \simeq F` over a semifield can be multiplied by
+a nonzero scalar $`d`; the result is again a continuous linear equivalence, whose inverse is
+$`d^{-1} \cdot T^{-1}`. The construction uses Mathlib's
+{name}`ContinuousLinearEquiv.ofContinuousLinearMap`.
 
-Dually, multiplying a continuous linear map by a nonzero scalar `c` is composing it with the
-scalar equivalence `ContinuousLinearEquiv.smulLeft (Units.mk0 c hc)`, so results about
-composition with equivalences apply to scalar multiples. As a continuous linear map, the scalar
-equivalence of a group element `g` is `g • id`, and its inverse is `g⁻¹ • id`
-(`ContinuousLinearEquiv.coe_smulLeft`, `ContinuousLinearEquiv.coe_smulLeft_symm`), for any group
-acting as `smulLeft` requires; pointwise, the inverse acts as `g⁻¹`
-(`ContinuousLinearEquiv.smulLeft_symm_apply`).
+Dually, multiplying a continuous linear map by a nonzero scalar $`c` is composing it with the scalar
+equivalence {name}`ContinuousLinearEquiv.smulLeft` applied to the unit {name}`Units.mk0` $`c` $`hc`,
+so results about composition with equivalences apply to scalar multiples. As a continuous linear
+map, the scalar equivalence of a group element $`g` is $`g \cdot id`, and its inverse is
+$`g^{-1} \cdot id` ({forward}`ContinuousLinearEquiv.coe_smulLeft`,
+{forward}`ContinuousLinearEquiv.coe_smulLeft_symm`), for any group acting as
+{name (full := ContinuousLinearEquiv.smulLeft)}`smulLeft` requires; pointwise, the inverse acts as
+$`g^{-1}` ({forward}`ContinuousLinearEquiv.smulLeft_symm_apply`).
 
-For the plain linear equivalence `LinearEquiv.smulOfUnit a` of a unit `a` of a topological ring
-acting continuously on `M`, the inverse evaluated at a fixed vector depends continuously on `a`
-in the topology of the units (`LinearEquiv.continuous_smulOfUnit_symm_apply`).
+For the plain linear equivalence {name}`LinearEquiv.smulOfUnit` $`a` of a unit $`a` of a topological
+ring acting continuously on $`M`, the inverse evaluated at a fixed vector depends continuously on
+$`a` in the topology of the units ({forward}`LinearEquiv.continuous_smulOfUnit_symm_apply`).
 -/
 
 public section
@@ -36,8 +41,8 @@ variable {𝕜 E F : Type*} [Semifield 𝕜] [AddCommMonoid E] [Module 𝕜 E] [
   [AddCommMonoid F] [Module 𝕜 F] [TopologicalSpace F] [ContinuousConstSMul 𝕜 E]
   [ContinuousConstSMul 𝕜 F]
 
-/-- Rescaling a continuous linear equivalence by a nonzero scalar `d` gives a continuous linear
-equivalence, whose inverse is the inverse rescaled by `d⁻¹`. -/
+/-- Rescaling a continuous linear equivalence by a nonzero scalar {lean}`d` gives a continuous
+linear equivalence, whose inverse is the inverse rescaled by $`d^{-1}`. -/
 theorem exists_coe_eq_smul (T : E ≃L[𝕜] F) {d : 𝕜} (hd : d ≠ 0) :
     ∃ U : E ≃L[𝕜] F, (U : E →L[𝕜] F) = d • (T : E →L[𝕜] F) ∧
       (U.symm : F →L[𝕜] E) = d⁻¹ • (T.symm : F →L[𝕜] E) :=
@@ -64,20 +69,22 @@ namespace ContinuousLinearEquiv
 variable {R M G : Type*} [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Module R M]
   [Group G] [DistribMulAction G M] [ContinuousConstSMul G M] [SMulCommClass G R M]
 
-/-- The scalar equivalence `smulLeft g` of a group element `g` is `g • id` as a continuous linear
-map. The action of `G` on continuous linear maps uses `SMulCommClass.symm`. -/
+/-- The scalar equivalence $`\operatorname{smulLeft}(g)` of a group element {lean}`g` is
+$`g \cdot id` as a continuous linear map. The action of {lean}`G` on continuous linear maps uses
+{name}`SMulCommClass.symm`. -/
 theorem coe_smulLeft (g : G) :
     haveI := SMulCommClass.symm G R M
     ((smulLeft g : M ≃L[R] M) : M →L[R] M) = g • ContinuousLinearMap.id R M := by
   ext v
   rw [coe_coe, smulLeft_apply_apply, _root_.smul_apply, ContinuousLinearMap.id_apply]
 
-/-- The inverse of the scalar equivalence `smulLeft g` acts as `g⁻¹`. -/
+/-- The inverse of the scalar equivalence $`\operatorname{smulLeft}(g)` acts as $`g^{-1}`. -/
 @[simp]
 theorem smulLeft_symm_apply (g : G) (v : M) : (smulLeft g : M ≃L[R] M).symm v = g⁻¹ • v := by
   rw [symm_apply_eq, smulLeft_apply_apply, smul_inv_smul]
 
-/-- The inverse of the scalar equivalence `smulLeft g` is `g⁻¹ • id` as a continuous linear map. -/
+/-- The inverse of the scalar equivalence $`\operatorname{smulLeft}(g)` is $`g^{-1} \cdot id` as a
+continuous linear map. -/
 theorem coe_smulLeft_symm (g : G) :
     haveI := SMulCommClass.symm G R M
     (((smulLeft g : M ≃L[R] M).symm : M ≃L[R] M) : M →L[R] M) =
@@ -92,8 +99,8 @@ namespace LinearEquiv
 variable {R M : Type*} [CommSemiring R] [TopologicalSpace R] [AddCommMonoid M] [Module R M]
   [TopologicalSpace M] [ContinuousSMul R M]
 
-/-- The inverse of multiplication by a unit `a`, evaluated at a fixed vector `y`, depends
-continuously on `a`: it is `a⁻¹ • y`, and inversion is continuous on the units. -/
+/-- The inverse of multiplication by a unit $`a`, evaluated at a fixed vector {lean}`y`, depends
+continuously on $`a`: it is $`a^{-1} \cdot y`, and inversion is continuous on the units. -/
 theorem continuous_smulOfUnit_symm_apply (y : M) :
     Continuous fun a : Rˣ ↦ (smulOfUnit a : M ≃ₗ[R] M).symm y := by
   simp_rw [smulOfUnit_symm_apply]

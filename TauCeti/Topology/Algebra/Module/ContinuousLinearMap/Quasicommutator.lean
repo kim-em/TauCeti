@@ -9,49 +9,56 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.RingTheory.Idempotents.Combination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial quasicommutators and their divided-difference expansion
 
-Let `A` and `B` be continuous linear endomorphisms of `F` and `E`, and let `q = ∑ₙ cₙ Xⁿ` be a
-polynomial. The *quasicommutator expansion* of `q` at `(A, B)` is the linear map
-`T ↦ ∑ₙ cₙ ∑_{k < n} Aᵏ T Bⁿ⁻¹⁻ᵏ` on `E →L F`; its coefficient of `Aⁱ T Bʲ` is `c_{i+j+1}`, the
-coefficient of `aⁱ bʲ` in the divided difference of `q`. Applied to `A V - V B` it telescopes to
-the polynomial quasicommutator `q(A) V - V q(B)`. If `A = ∑ᵢ aᵢ Pᵢ` and `B = ∑ⱼ bⱼ Qⱼ` for complete
-orthogonal families of idempotents, the expansion is the Schur multiplier
-`T ↦ ∑ᵢⱼ Dq(aᵢ, bⱼ) Pᵢ T Qⱼ` with the divided difference `Dq` as symbol
-(`Polynomial.dslope_eval_eq_sum` identifies `Dq` with `dslope` over a normed field).
+Let $`A` and $`B` be continuous linear endomorphisms of $`F` and $`E`, and let $`q = \sum_n c_n X^n`
+be a polynomial. The _quasicommutator expansion_ of $`q` at $`(A, B)` is the linear map
+$`T \mapsto \sum_n c_n \sum_{k < n} A^k T B^{n-1-k}` on $`E \to L F`; its coefficient of
+$`A^i T B^j` is $`c_{i+j+1}`, the coefficient of $`a^i b^j` in the divided difference of $`q`.
+Applied to $`A V - V B` it telescopes to the polynomial quasicommutator $`q(A) V - V q(B)`. If
+$`A = \sum_i a_i P_i` and $`B = \sum_j b_j Q_j` for complete orthogonal families of idempotents, the
+expansion is the Schur multiplier $`T \mapsto \sum_{i,j} Dq(a_i, b_j) P_i T Q_j` with the divided
+difference $`Dq` as symbol
+({name (scope := "TauCeti.Analysis.Calculus.DSlope.Polynomial")}`Polynomial.dslope_eval_eq_sum`
+identifies $`Dq` with the divided slope over a normed field).
 
 These are the algebraic steps of the polynomial case of the operator-Lipschitz estimate in
 Schatten classes: on finite spectra the Schur estimate bounds the expansion, and its value at
-`A V - V B` is the quasicommutator to be estimated.
+$`A V - V B` is the quasicommutator to be estimated.
 
 ## Main definitions
 
-* `Polynomial.quasicommutatorExpansion q A B`: the linear map
-  `T ↦ ∑ₙ cₙ ∑_{k < n} Aᵏ T Bⁿ⁻¹⁻ᵏ`, linear in `q`
-  (`Polynomial.quasicommutatorExpansion_add`, `Polynomial.quasicommutatorExpansion_smul`), with
-  `Polynomial.quasicommutatorExpansion_monomial`, `Polynomial.quasicommutatorExpansion_C`,
-  `Polynomial.quasicommutatorExpansion_X` and `Polynomial.quasicommutatorExpansion_X_pow` on the
-  generators, and the Leibniz rule `Polynomial.quasicommutatorExpansion_mul`.
+* {forward}`Polynomial.quasicommutatorExpansion` applied to $`q`, $`A` and $`B`: the linear map
+  $`T \mapsto \sum_n c_n \sum_{k < n} A^k T B^{n-1-k}`, linear in $`q`
+  ({forward}`Polynomial.quasicommutatorExpansion_add`,
+  {forward}`Polynomial.quasicommutatorExpansion_smul`), with
+  {forward}`Polynomial.quasicommutatorExpansion_monomial`,
+  {forward}`Polynomial.quasicommutatorExpansion_C`, {forward}`Polynomial.quasicommutatorExpansion_X`
+  and {forward}`Polynomial.quasicommutatorExpansion_X_pow` on the generators, and the Leibniz rule
+  {forward}`Polynomial.quasicommutatorExpansion_mul`.
 
 ## Main results
 
-* `ContinuousLinearMap.sum_range_pow_comp_sub_comp_pow`: the telescoping identity
-  `∑_{k < n} Aᵏ (A V - V B) Bⁿ⁻¹⁻ᵏ = Aⁿ V - V Bⁿ`.
-* `Polynomial.quasicommutatorExpansion_mul`: the Leibniz rule
-  `D(qr)(A, B) T = q(A) Dr(A, B) T + Dq(A, B) T r(B)`.
-* `Polynomial.quasicommutatorExpansion_comp_sub_comp`: the expansion of `q` sends `A V - V B` to
-  `q(A) V - V q(B)`.
-* `Polynomial.quasicommutatorExpansion_sum_smul_sum_smul`: on combinations of complete orthogonal
-  families of idempotents the expansion is the Schur multiplier with the divided difference of `q`
-  as symbol.
+* {forward}`ContinuousLinearMap.sum_range_pow_comp_sub_comp_pow`: the telescoping identity
+  $`\sum_{k < n} A^k (A V - V B) B^{n-1-k} = A^n V - V B^n`.
+* {forward}`Polynomial.quasicommutatorExpansion_mul`: the Leibniz rule
+  $`D(qr)(A, B) T = q(A) Dr(A, B) T + Dq(A, B) T r(B)`.
+* {forward}`Polynomial.quasicommutatorExpansion_comp_sub_comp`: the expansion of $`q` sends
+  $`A V - V B` to $`q(A) V - V q(B)`.
+* {forward}`Polynomial.quasicommutatorExpansion_sum_smul_sum_smul`: on combinations of complete
+  orthogonal families of idempotents the expansion is the Schur multiplier with the divided
+  difference of $`q` as symbol.
 
 ## References
 
-* D. Potapov, F. Sukochev, *Operator-Lipschitz functions in Schatten–von Neumann classes*,
-  Acta Math. **207** (2011), 375–389.
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces, Volume I*,
+* D. Potapov, F. Sukochev, _Operator-Lipschitz functions in Schatten–von Neumann classes_,
+  Acta Math. *207* (2011), 375–389.
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, §5.4.
 -/
 
@@ -64,8 +71,8 @@ namespace ContinuousLinearMap
 variable {R E F : Type*} [Ring R] [AddCommGroup E] [Module R E] [TopologicalSpace E]
   [AddCommGroup F] [Module R F] [TopologicalSpace F] [IsTopologicalAddGroup F]
 
-/-- **Telescoping of power quasicommutators.**
-`∑_{k < n} Aᵏ (A V - V B) Bⁿ⁻¹⁻ᵏ = Aⁿ V - V Bⁿ`. -/
+/-- *Telescoping of power quasicommutators.*
+$`\sum_{k < n} A^k (A V - V B) B^{n-1-k} = A^n V - V B^n`. -/
 theorem sum_range_pow_comp_sub_comp_pow (A : F →L[R] F) (B : E →L[R] E) (V : E →L[R] F)
     (n : ℕ) :
     ∑ k ∈ range n, (A ^ k) ∘L (A ∘L V - V ∘L B) ∘L (B ^ (n - 1 - k)) =
@@ -88,9 +95,10 @@ variable {𝕜 E F : Type*} [CommRing 𝕜] [AddCommGroup E] [Module 𝕜 E] [To
   [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F]
   [ContinuousConstSMul 𝕜 F]
 
-/-- The **quasicommutator expansion** of `q = ∑ₙ cₙ Xⁿ` at `(A, B)`: the linear map
-`T ↦ ∑ₙ cₙ ∑_{k < n} Aᵏ T Bⁿ⁻¹⁻ᵏ`, whose coefficient of `Aⁱ T Bʲ` is `c_{i+j+1}`. It sends
-`A V - V B` to `q(A) V - V q(B)` (`Polynomial.quasicommutatorExpansion_comp_sub_comp`). -/
+/-- The *quasicommutator expansion* of $`q = \sum_n c_n X^n` at $`(A, B)`: the linear map
+$`T \mapsto \sum_n c_n \sum_{k < n} A^k T B^{n-1-k}`, whose coefficient of $`A^i T B^j` is
+$`c_{i+j+1}`. It sends $`A V - V B` to $`q(A) V - V q(B)`
+({forward}`Polynomial.quasicommutatorExpansion_comp_sub_comp`). -/
 def quasicommutatorExpansion (q : 𝕜[X]) (A : F →L[𝕜] F) (B : E →L[𝕜] E) :
     (E →L[𝕜] F) →ₗ[𝕜] E →L[𝕜] F where
   toFun T := q.sum fun n c ↦ c • ∑ k ∈ range n, (A ^ k) ∘L T ∘L (B ^ (n - 1 - k))
@@ -109,7 +117,7 @@ theorem quasicommutatorExpansion_apply (q : 𝕜[X]) (A : F →L[𝕜] F) (B : E
   rw [quasicommutatorExpansion]
   rfl
 
-/-- The expansion of the monomial `c Xⁿ` is `T ↦ c ∑_{k < n} Aᵏ T Bⁿ⁻¹⁻ᵏ`. -/
+/-- The expansion of the monomial $`c X^n` is $`T \mapsto c \sum_{k < n} A^k T B^{n-1-k}`. -/
 @[simp]
 theorem quasicommutatorExpansion_monomial (n : ℕ) (c : 𝕜) (A : F →L[𝕜] F) (B : E →L[𝕜] E)
     (T : E →L[𝕜] F) :
@@ -131,7 +139,7 @@ theorem quasicommutatorExpansion_zero (A : F →L[𝕜] F) (B : E →L[𝕜] E) 
     (0 : 𝕜[X]).quasicommutatorExpansion A B = 0 := by
   simpa using quasicommutatorExpansion_C (0 : 𝕜) A B
 
-/-- The expansion of `X` is the identity. -/
+/-- The expansion of {name}`X` is the identity. -/
 @[simp]
 theorem quasicommutatorExpansion_X (A : F →L[𝕜] F) (B : E →L[𝕜] E) :
     (X : 𝕜[X]).quasicommutatorExpansion A B = LinearMap.id := by
@@ -172,13 +180,13 @@ theorem quasicommutatorExpansion_sub (q r : 𝕜[X]) (A : F →L[𝕜] F) (B : E
       q.quasicommutatorExpansion A B - r.quasicommutatorExpansion A B := by
   simp [sub_eq_add_neg]
 
-/-- The expansion of the constant polynomial `1` vanishes. -/
+/-- The expansion of the constant polynomial $`1` vanishes. -/
 @[simp]
 theorem quasicommutatorExpansion_one (A : F →L[𝕜] F) (B : E →L[𝕜] E) :
     (1 : 𝕜[X]).quasicommutatorExpansion A B = 0 := by
   simpa using quasicommutatorExpansion_C (1 : 𝕜) A B
 
-/-- The expansion of `Xⁿ` is `T ↦ ∑_{k < n} Aᵏ T Bⁿ⁻¹⁻ᵏ`. -/
+/-- The expansion of $`X^n` is $`T \mapsto \sum_{k < n} A^k T B^{n-1-k}`. -/
 @[simp]
 theorem quasicommutatorExpansion_X_pow (n : ℕ) (A : F →L[𝕜] F) (B : E →L[𝕜] E)
     (T : E →L[𝕜] F) :
@@ -188,8 +196,8 @@ theorem quasicommutatorExpansion_X_pow (n : ℕ) (A : F →L[𝕜] F) (B : E →
 
 variable [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E]
 
-/-- **Leibniz rule for the quasicommutator expansion.** The operator form of the product rule
-`D(qr)(a, b) = q(a) Dr(a, b) + Dq(a, b) r(b)` for divided differences. -/
+/-- *Leibniz rule for the quasicommutator expansion.* The operator form of the product rule
+$`D(qr)(a, b) = q(a) Dr(a, b) + Dq(a, b) r(b)` for divided differences. -/
 theorem quasicommutatorExpansion_mul (q r : 𝕜[X]) (A : F →L[𝕜] F) (B : E →L[𝕜] E)
     (T : E →L[𝕜] F) :
     (q * r).quasicommutatorExpansion A B T =
@@ -221,8 +229,8 @@ theorem quasicommutatorExpansion_mul (q r : 𝕜[X]) (A : F →L[𝕜] F) (B : E
           ContinuousLinearMap.mul_def]
         simp only [ContinuousLinearMap.comp_assoc]
 
-/-- **The divided-difference expansion of a quasicommutator.** The quasicommutator expansion of
-`q` sends `A V - V B` to `q(A) V - V q(B)`. -/
+/-- *The divided-difference expansion of a quasicommutator.* The quasicommutator expansion of
+{lean}`q` sends $`A V - V B` to $`q(A) V - V q(B)`. -/
 theorem quasicommutatorExpansion_comp_sub_comp (q : 𝕜[X]) (A : F →L[𝕜] F) (B : E →L[𝕜] E)
     (V : E →L[𝕜] F) :
     q.quasicommutatorExpansion A B (A ∘L V - V ∘L B) = aeval A q ∘L V - V ∘L aeval B q := by
@@ -231,10 +239,10 @@ theorem quasicommutatorExpansion_comp_sub_comp (q : 𝕜[X]) (A : F →L[𝕜] F
     ContinuousLinearMap.finsetSum_comp, ContinuousLinearMap.comp_finsetSum,
     ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, ← sum_sub_distrib, smul_sub]
 
-/-- **Finite spectral form of the quasicommutator expansion.** If `A = ∑ᵢ aᵢ Pᵢ` and
-`B = ∑ⱼ bⱼ Qⱼ` for complete orthogonal families of idempotents `P` and `Q`, the expansion of `q`
-is the Schur multiplier `T ↦ ∑ᵢⱼ Dq(aᵢ, bⱼ) Pᵢ T Qⱼ`, where
-`Dq(a, b) = ∑ₙ cₙ ∑_{k < n} aᵏ bⁿ⁻¹⁻ᵏ` is the divided difference of `q`. -/
+/-- *Finite spectral form of the quasicommutator expansion.* If $`A = \sum_i a_i P_i` and
+$`B = \sum_j b_j Q_j` for complete orthogonal families of idempotents {lean}`P` and {lean}`Q`, the
+expansion of {lean}`q` is the Schur multiplier $`T \mapsto \sum_{i,j} Dq(a_i, b_j) P_i T Q_j`, where
+$`Dq(a, b) = \sum_n c_n \sum_{k < n} a^k b^{n-1-k}` is the divided difference of {lean}`q`. -/
 theorem quasicommutatorExpansion_sum_smul_sum_smul {ι κ : Type*} [Fintype ι] [Fintype κ]
     {P : ι → F →L[𝕜] F} {Q : κ → E →L[𝕜] E} (hP : CompleteOrthogonalIdempotents P)
     (hQ : CompleteOrthogonalIdempotents Q) (a : ι → 𝕜) (b : κ → 𝕜) (q : 𝕜[X])

@@ -9,56 +9,67 @@ public import Mathlib.Algebra.Algebra.Subalgebra.Lattice
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Sylvester
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator derivation of a partial linear map
 
-Let `A` be a partial linear map on a topological module `E`, typically an unbounded operator such
-as the modulus `|D|` of the Dirac operator of a spectral triple. A bounded operator `T` lies in the
-**domain of the commutator derivation** `δ_A = [A, ·]` when it maps the domain of `A` into itself
-and `A T - T A`, defined there, extends to a bounded operator `δ_A(T)`; that is, when the
-domain-aware Sylvester equation `A T - T A = C` (`LinearPMap.SylvesterEquation`) has a bounded
-solution `C`. These operators form a unital subalgebra `LinearPMap.commutatorDomain A` of the
-bounded operators, by the Leibniz rule for Sylvester equations.
+Let $`A` be a partial linear map on a topological module $`E`, typically an unbounded operator such
+as the modulus $`|D|` of the Dirac operator of a spectral triple. A bounded operator $`T` lies in
+the *domain of the commutator derivation* $`\delta_A = [A, \cdot]` when it maps the domain of $`A`
+into itself and $`A T - T A`, defined there, extends to a bounded operator $`\delta_A(T)`; that is,
+when the domain-aware Sylvester equation $`A T - T A = C` ({name}`LinearPMap.SylvesterEquation`) has
+a bounded solution $`C`. These operators form a unital subalgebra
+{forward}`LinearPMap.commutatorDomain` applied to $`A` of the bounded operators, by the Leibniz rule
+for Sylvester equations.
 
-Iterating, `LinearPMap.iterCommutatorDomain A k` is the subalgebra of operators `T` whose
-commutator with `A` extends to a bounded operator in `LinearPMap.iterCommutatorDomain A (k - 1)`;
-for densely defined `A` these are the `T` such that `T, δ_A(T), …, δ_A^(k-1)(T)` all lie in the
-domain of `δ_A` (`LinearPMap.mem_iterCommutatorDomain_iff`). The **smooth domain**
-`LinearPMap.smoothCommutatorDomain A` is their intersection. These are the domains of the
-regularity conditions on spectral triples, which ask `π(a)` and `[D, π(a)]` to lie in the smooth
-domain of `δ_{|D|}`.
+Iterating, {forward}`LinearPMap.iterCommutatorDomain` applied to $`A` and $`k` is the subalgebra of
+operators $`T` whose commutator with $`A` extends to a bounded operator in
+{forward}`LinearPMap.iterCommutatorDomain` applied to $`A` and $`k - 1`; for densely defined $`A`
+these are the $`T` such that $`T, \delta_A(T), \ldots, \delta_A^{k-1}(T)` all lie in the domain of
+$`\delta_A` ({forward}`LinearPMap.mem_iterCommutatorDomain_iff`). The *smooth domain*
+{forward}`LinearPMap.smoothCommutatorDomain` applied to $`A` is their intersection. These are the
+domains of the regularity conditions on spectral triples, which ask $`\pi(a)` and $`[D, \pi(a)]` to
+lie in the smooth domain of $`\delta_{|D|}`.
 
-When the domain of `A` is dense in a Hausdorff space the extension is unique, and
-`LinearPMap.commutator A T` is that extension, set to `0` outside the domain. It is additive, kills
-the scalars, and satisfies the Leibniz rule `δ(S T) = δ(S) T + S δ(T)`
-(`LinearPMap.commutator_mul`); for an invertible `T` in its domain whose inverse is too,
-`δ(T⁻¹) = -T⁻¹ δ(T) T⁻¹` (`LinearPMap.commutator_units_inv`). For a closed, densely defined
-operator `A` on a Hausdorff space the derivation is closed: the graph of `δ_A` is closed in the
-product of the operator topologies (`LinearPMap.isClosed_setOf_commutator`). For a closed, densely
-defined operator `A` on a Banach space, closedness gives the Neumann series step of
-inverse-closedness: if `T` lies in the domain and `‖T‖ < 1`, then so does `(1 - T)⁻¹ = ∑ Tⁿ`
-(`LinearPMap.tsum_pow_mem_commutatorDomain`), since `‖δ_A(Tⁿ⁺¹)‖ ≤ (n + 1) ‖T‖ⁿ ‖δ_A T‖`
-(`LinearPMap.norm_commutator_pow_succ_le`). For self-adjoint operators on Hilbert spaces the
-adjoint and inverse rules are in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.CommutatorDomain`.
+When the domain of $`A` is dense in a Hausdorff space the extension is unique, and
+{forward}`LinearPMap.commutator` applied to $`A` and $`T` is that extension, set to $`0` outside
+the domain. It is additive, kills the scalars, and satisfies the Leibniz rule
+$`\delta(S T) = \delta(S) T + S \delta(T)`
+({forward}`LinearPMap.commutator_mul`); for an invertible $`T` in its domain whose inverse is too,
+$`\delta(T^{-1}) = -T^{-1} \delta(T) T^{-1}` ({forward}`LinearPMap.commutator_units_inv`). For a
+closed, densely defined operator $`A` on a Hausdorff space the derivation is closed: the graph of
+$`\delta_A` is closed in the product of the operator topologies
+({forward}`LinearPMap.isClosed_setOf_commutator`). For a closed, densely defined operator $`A` on a
+Banach space, closedness gives the Neumann series step of inverse-closedness: if $`T` lies in the
+domain and $`\|T\| < 1`, then so does $`(1 - T)^{-1} = \sum T^n`
+({forward}`LinearPMap.tsum_pow_mem_commutatorDomain`), since
+$`\|\delta_A(T^{n+1})\| \le (n + 1) \|T\|^n \|\delta_A(T)\|`
+({forward}`LinearPMap.norm_commutator_pow_succ_le`). For self-adjoint operators on Hilbert spaces
+the adjoint and inverse rules are in
+{module -checked}`TauCeti.Analysis.InnerProductSpace.LinearPMap.CommutatorDomain`.
 
 ## Main definitions
 
-* `LinearPMap.commutatorSubalgebra A S`: the operators `T ∈ S` with a bounded commutator
-  `[A, T]` lying in `S`.
-* `LinearPMap.commutatorDomain A`: the domain of the commutator derivation `δ_A`.
-* `LinearPMap.commutator A T`: the bounded extension `δ_A(T)` of `[A, T]`.
-* `LinearPMap.iterCommutatorDomain A k`, `LinearPMap.smoothCommutatorDomain A`: the domains of
-  the iterates of `δ_A` and their intersection.
+* {forward}`LinearPMap.commutatorSubalgebra` applied to $`A` and $`S`: the operators $`T \in S` with
+  a bounded commutator $`[A, T]` lying in $`S`.
+* {forward}`LinearPMap.commutatorDomain` applied to $`A`: the domain of the commutator derivation
+  $`\delta_A`.
+* {forward}`LinearPMap.commutator` applied to $`A` and $`T`: the bounded extension $`\delta_A(T)` of
+  $`[A, T]`.
+* {forward}`LinearPMap.iterCommutatorDomain` applied to $`A` and $`k`,
+  {forward}`LinearPMap.smoothCommutatorDomain` applied to $`A`: the domains of the iterates of
+  $`\delta_A` and their intersection.
 
 ## References
 
-* O. Bratteli, D. W. Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*,
+* O. Bratteli, D. W. Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_,
   Springer (1987), §3.2.4 (closed derivations and the Neumann series argument of
   Proposition 3.2.29).
-* A. Connes, H. Moscovici, *The local index formula in noncommutative geometry*, Geom. Funct.
-  Anal. 5 (1995), 174–243, §1 (the derivation `δ = [|D|, ·]` and regular spectral triples).
+* A. Connes, H. Moscovici, _The local index formula in noncommutative geometry_, Geom. Funct. Anal.
+  5 (1995), 174–243, §1 (the derivation $`\delta = [|D|, \cdot]` and regular spectral triples).
 -/
 
 public section
@@ -75,8 +86,8 @@ variable (A : E →ₗ.[𝕜] E)
 
 /-! ### The commutator domain relative to a subalgebra -/
 
-/-- The operators `T` of a subalgebra `S` of bounded operators such that `A T - T A` extends from
-the domain of `A` to a bounded operator lying in `S`. -/
+/-- The operators $`T` of a subalgebra {lean}`S` of bounded operators such that $`A T - T A` extends
+from the domain of {lean}`A` to a bounded operator lying in {lean}`S`. -/
 def commutatorSubalgebra (S : Subalgebra 𝕜 (E →L[𝕜] E)) : Subalgebra 𝕜 (E →L[𝕜] E) where
   carrier := {T | T ∈ S ∧ ∃ C ∈ S, SylvesterEquation A A T C}
   mul_mem' := fun ⟨hX, C, hC, h⟩ ⟨hY, D, hD, h'⟩ ↦
@@ -102,8 +113,9 @@ theorem commutatorSubalgebra_mono : Monotone A.commutatorSubalgebra :=
 
 /-! ### The commutator domain and the commutator derivation -/
 
-/-- The **domain of the commutator derivation** `δ_A = [A, ·]`: the bounded operators `T` that map
-the domain of `A` into itself and for which `A T - T A` extends to a bounded operator. -/
+/-- The *domain of the commutator derivation* $`\delta_A = [A, \cdot]`: the bounded operators $`T`
+that map the domain of {lean}`A` into itself and for which $`A T - T A` extends to a bounded
+operator. -/
 def commutatorDomain : Subalgebra 𝕜 (E →L[𝕜] E) :=
   A.commutatorSubalgebra ⊤
 
@@ -120,9 +132,11 @@ theorem SylvesterEquation.mem_commutatorDomain {T C : E →L[𝕜] E}
 
 variable (A) in
 open Classical in
-/-- The **commutator derivation** `δ_A(T)`: a bounded extension of `A T - T A` from the domain
-of `A`, when `T` lies in `A.commutatorDomain`, and `0` otherwise. When the domain of `A` is dense
-the extension is unique (`LinearPMap.SylvesterEquation.commutator_eq`). -/
+/-- The *commutator derivation* $`\delta_A(T)`: a bounded extension of $`A T - T A` from the domain
+of {lean}`A`, when {lean}`T` lies in {name}`LinearPMap.commutatorDomain` of $`A`, and $`0`
+otherwise. When the domain of {lean}`A` is dense the extension is unique
+({forward}`LinearPMap.SylvesterEquation.commutator_eq`).
+-/
 noncomputable def commutator (T : E →L[𝕜] E) : E →L[𝕜] E :=
   if h : ∃ C, SylvesterEquation A A T C then h.choose else 0
 
@@ -144,8 +158,8 @@ section Dense
 
 variable [T2Space E]
 
-/-- **Uniqueness of the commutator.** When the domain of `A` is dense, every bounded extension of
-`A T - T A` is `δ_A(T)`. -/
+/-- *Uniqueness of the commutator.* When the domain of {lean}`A` is dense, every bounded extension
+of $`A T - T A` is $`\delta_A(T)`. -/
 theorem SylvesterEquation.commutator_eq (hA : Dense (A.domain : Set E)) {T C : E →L[𝕜] E}
     (h : SylvesterEquation A A T C) : A.commutator T = C :=
   (sylvesterEquation_commutator h.mem_commutatorDomain).eq_of_dense h hA
@@ -185,7 +199,7 @@ theorem commutator_smul (hA : Dense (A.domain : Set E)) (c : 𝕜) {T : E →L[�
     (hT : T ∈ A.commutatorDomain) : A.commutator (c • T) = c • A.commutator T :=
   ((sylvesterEquation_commutator hT).smul c).commutator_eq hA
 
-/-- `δ_A(-T) = -δ_A(T)`; both sides vanish when `T` is outside the domain. -/
+/-- $`\delta_A(-T) = -\delta_A(T)`; both sides vanish when {lean}`T` is outside the domain. -/
 @[simp]
 theorem commutator_neg (hA : Dense (A.domain : Set E)) (T : E →L[𝕜] E) :
     A.commutator (-T) = -A.commutator T := by
@@ -199,14 +213,14 @@ theorem commutator_sub (hA : Dense (A.domain : Set E)) {S T : E →L[𝕜] E}
     A.commutator (S - T) = A.commutator S - A.commutator T :=
   ((sylvesterEquation_commutator hS).sub (sylvesterEquation_commutator hT)).commutator_eq hA
 
-/-- **Leibniz rule** `δ_A(S T) = δ_A(S) T + S δ_A(T)`. -/
+/-- *Leibniz rule* $`\delta_A(S T) = \delta_A(S) T + S \delta_A(T)`. -/
 theorem commutator_mul (hA : Dense (A.domain : Set E)) {S T : E →L[𝕜] E}
     (hS : S ∈ A.commutatorDomain) (hT : T ∈ A.commutatorDomain) :
     A.commutator (S * T) = A.commutator S * T + S * A.commutator T :=
   ((sylvesterEquation_commutator hS).mul (sylvesterEquation_commutator hT)).commutator_eq hA
 
-/-- The derivative of an inverse: if an invertible `u` and its inverse lie in the domain of `δ_A`,
-then `δ_A(u⁻¹) = -u⁻¹ δ_A(u) u⁻¹`. -/
+/-- The derivative of an inverse: if an invertible {lean}`u` and its inverse lie in the domain of
+$`\delta_A`, then $`\delta_A(u^{-1}) = -u^{-1} \delta_A(u) u^{-1}`. -/
 theorem commutator_units_inv (hA : Dense (A.domain : Set E)) (u : (E →L[𝕜] E)ˣ)
     (hu : (u : E →L[𝕜] E) ∈ A.commutatorDomain)
     (hu' : ((u⁻¹ : (E →L[𝕜] E)ˣ) : E →L[𝕜] E) ∈ A.commutatorDomain) :
@@ -223,11 +237,11 @@ end Dense
 /-! ### Iterated commutator domains -/
 
 variable (A) in
-/-- The domain of the `k`-th iterate of the commutator derivation, defined recursively: every
-operator for `k = 0`, and for `k + 1` the operators of the `k`-th domain whose commutator with `A`
-extends to a bounded operator in the `k`-th domain. For densely defined `A` these are the `T` such
-that `T, δ_A(T), …, δ_A^(k-1)(T)` all lie in the domain of `δ_A`
-(`LinearPMap.mem_iterCommutatorDomain_iff`). -/
+/-- The domain of the {lean}`k`-th iterate of the commutator derivation, defined recursively: every
+operator for $`k = 0`, and for $`k + 1` the operators of the {lean}`k`-th domain whose commutator
+with {lean}`A` extends to a bounded operator in the {lean}`k`-th domain. For densely defined
+{lean}`A` these are the $`T` such that $`T, \delta_A(T), \ldots, \delta_A^{k-1}(T)` all lie in the
+domain of $`\delta_A` ({forward}`LinearPMap.mem_iterCommutatorDomain_iff`). -/
 def iterCommutatorDomain (k : ℕ) : Subalgebra 𝕜 (E →L[𝕜] E) :=
   A.commutatorSubalgebra^[k] ⊤
 
@@ -255,9 +269,10 @@ theorem iterCommutatorDomain_le_commutatorDomain {k : ℕ} (hk : 1 ≤ k) :
 /-! ### The smooth domain -/
 
 variable (A) in
-/-- The **smooth domain** of the commutator derivation: the intersection of the domains of its
-iterates. For densely defined `A` these are the operators `T` such that every iterate `δ_A^j(T)`
-lies in the domain of `δ_A` (`LinearPMap.mem_smoothCommutatorDomain_iff_forall_iterate`). -/
+/-- The *smooth domain* of the commutator derivation: the intersection of the domains of its
+iterates. For densely defined {lean}`A` these are the operators $`T` such that every iterate
+$`\delta_A^j(T)` lies in the domain of $`\delta_A`
+({forward}`LinearPMap.mem_smoothCommutatorDomain_iff_forall_iterate`). -/
 def smoothCommutatorDomain : Subalgebra 𝕜 (E →L[𝕜] E) :=
   ⨅ k, A.iterCommutatorDomain k
 
@@ -284,8 +299,8 @@ theorem commutator_mem_iterCommutatorDomain (hA : Dense (A.domain : Set E)) {k :
     A.commutator T ∈ A.iterCommutatorDomain k :=
   ((mem_iterCommutatorDomain_succ_iff hA).1 hT).2.2
 
-/-- An operator lies in the domain of the `k`-th iterate of `δ_A` exactly when
-`δ_A^j(T)` lies in the domain of `δ_A` for every `j < k`. -/
+/-- An operator lies in the domain of the {lean}`k`-th iterate of $`\delta_A` exactly when
+$`\delta_A^j(T)` lies in the domain of $`\delta_A` for every $`j < k`. -/
 theorem mem_iterCommutatorDomain_iff (hA : Dense (A.domain : Set E)) {k : ℕ} {T : E →L[𝕜] E} :
     T ∈ A.iterCommutatorDomain k ↔ ∀ j < k, A.commutator^[j] T ∈ A.commutatorDomain := by
   induction k generalizing T with
@@ -299,8 +314,8 @@ theorem mem_iterCommutatorDomain_iff (hA : Dense (A.domain : Set E)) {k : ℕ} {
     · rw [Function.iterate_succ_apply]
       exact h j (by omega)
 
-/-- For densely defined `A`, `T` lies in the smooth domain of `δ_A` exactly when every iterate
-`δ_A^j(T)` lies in the domain of `δ_A`. -/
+/-- For densely defined {lean}`A`, {lean}`T` lies in the smooth domain of $`\delta_A` exactly when
+every iterate $`\delta_A^j(T)` lies in the domain of $`\delta_A`. -/
 theorem mem_smoothCommutatorDomain_iff_forall_iterate (hA : Dense (A.domain : Set E))
     {T : E →L[𝕜] E} :
     T ∈ A.smoothCommutatorDomain ↔ ∀ j, A.commutator^[j] T ∈ A.commutatorDomain := by
@@ -322,8 +337,8 @@ section Closed
 variable {𝕜 E : Type*} [NormedField 𝕜] [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E]
   [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [T2Space E] {A : E →ₗ.[𝕜] E}
 
-/-- For a closed, densely defined operator `A`, the commutator derivation `δ_A` is closed: its
-graph `{(T, δ_A T)}` over the domain of `δ_A` is closed. -/
+/-- For a closed, densely defined operator {lean}`A`, the commutator derivation $`\delta_A` is
+closed: its graph $`\{(T, \delta_A(T))\}` over the domain of $`\delta_A` is closed. -/
 theorem isClosed_setOf_commutator (hA : A.IsClosed) (hd : Dense (A.domain : Set E)) :
     _root_.IsClosed {p : (E →L[𝕜] E) × (E →L[𝕜] E) |
       p.1 ∈ A.commutatorDomain ∧ A.commutator p.1 = p.2} := by
@@ -339,7 +354,7 @@ section Normed
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {A : E →ₗ.[𝕜] E}
 
-/-- `‖δ_A(Tⁿ⁺¹)‖ ≤ (n + 1) ‖T‖ⁿ ‖δ_A T‖`. -/
+/-- $`\|\delta_A(T^{n+1})\| \le (n + 1) \|T\|^n \|\delta_A(T)\|`. -/
 theorem norm_commutator_pow_succ_le (hA : Dense (A.domain : Set E)) {T : E →L[𝕜] E}
     (hT : T ∈ A.commutatorDomain) (n : ℕ) :
     ‖A.commutator (T ^ (n + 1))‖ ≤ (n + 1) * ‖T‖ ^ n * ‖A.commutator T‖ := by
@@ -357,8 +372,9 @@ theorem norm_commutator_pow_succ_le (hA : Dense (A.domain : Set E)) {T : E →L[
 
 variable [CompleteSpace E]
 
-/-- **Neumann series in the commutator domain.** For a closed, densely defined `A`, if `T` lies in
-the domain of `δ_A` and `‖T‖ < 1`, then so does `∑ Tⁿ`, the inverse of `1 - T`. -/
+/-- *Neumann series in the commutator domain.* For a closed, densely defined {lean}`A`, if {lean}`T`
+lies in the domain of $`\delta_A` and $`\|T\| < 1`, then so does $`\sum T^n`, the inverse of
+$`1 - T`. -/
 theorem tsum_pow_mem_commutatorDomain (hA : A.IsClosed) (hd : Dense (A.domain : Set E))
     {T : E →L[𝕜] E} (hT : T ∈ A.commutatorDomain) (h : ‖T‖ < 1) :
     ∑' n, T ^ n ∈ A.commutatorDomain := by

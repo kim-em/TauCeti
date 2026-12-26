@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Positive
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closedness of the positive upper-triangular group
@@ -19,11 +22,12 @@ closedness instance and the closed set of matrices with nonnegative diagonal.
 
 ## Main results
 
-* `TauCeti.isClosed_posUpperTriangularGroup`: the positive upper-triangular group is closed in GL.
+* {forward}`TauCeti.isClosed_posUpperTriangularGroup`: the positive upper-triangular group is closed
+  in GL.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for the positive upper-triangular matrix factor.
 -/
 

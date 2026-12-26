@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Algebra.Pointwise.Stabilizer
 public import Mathlib.Topology.Algebra.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar actions on discrete spaces
@@ -22,14 +25,14 @@ field containing it, such as a fraction field.
 
 ## Main results
 
-* `TauCeti.continuousSMul_of_discreteTopology`: scalar actions between discrete spaces are
+* {forward}`TauCeti.continuousSMul_of_discreteTopology`: scalar actions between discrete spaces are
   continuous.
-* `MulAction.isClosed_stabilizer_set`: stabilizers of clopen sets under a continuous action are
-  closed; on a discrete space, all set stabilizers are.
-* `Function.Injective.continuousSMul_of_discreteTopology`: a continuous action on a discrete
-  space is continuous on a discrete space mapping injectively and equivariantly into it, and
-  `Function.Injective.elim_continuousSMul_discreteTopology` applies results about such discrete
-  spaces without putting a topology on the source.
+* {forward}`MulAction.isClosed_stabilizer_set`: stabilizers of clopen sets under a continuous action
+  are closed; on a discrete space, all set stabilizers are.
+* {forward}`Function.Injective.continuousSMul_of_discreteTopology`: a continuous action on a
+  discrete space is continuous on a discrete space mapping injectively and equivariantly into it,
+  and {forward}`Function.Injective.elim_continuousSMul_discreteTopology` applies results about such
+  discrete spaces without putting a topology on the source.
 -/
 
 public section
@@ -51,9 +54,9 @@ variable {G B L : Type*} [SMul G B] [SMul G L] [TopologicalSpace G] [Topological
   [DiscreteTopology L] [ContinuousSMul G L] {f : B → L}
 
 open Topology in
-/-- If `G` acts continuously on a space `L` with the discrete topology, and `f : B → L` is
-injective and equivariant, then the action of `G` on `B` is continuous for the discrete topology
-on `B`. -/
+/-- If {lean}`G` acts continuously on a space {lean}`L` with the discrete topology, and
+$`f : B \to L` is injective and equivariant, then the action of {lean}`G` on {lean}`B` is continuous
+for the discrete topology on {lean}`B`. -/
 theorem Function.Injective.continuousSMul_of_discreteTopology [TopologicalSpace B]
     [DiscreteTopology B] (hf : Function.Injective f)
     (hsmul : ∀ (g : G) (b : B), f (g • b) = g • f b) : ContinuousSMul G B :=
@@ -62,11 +65,12 @@ theorem Function.Injective.continuousSMul_of_discreteTopology [TopologicalSpace 
       simp [nhds_discrete, Filter.comap_pure, ← Set.image_singleton, hf.preimage_image])
     continuous_id (hsmul _ _)
 
-/-- A statement proved for a continuous action of `G` on `B` with the discrete topology holds as
-soon as `B` maps injectively and equivariantly into a space `L` with the discrete topology on which
-the action is continuous. This applies results stated for discrete rings, such as Mathlib's
-`Algebra.IsInvariant.isIntegral_of_profinite`, to a ring through its fraction field, without
-putting a topology on the ring. -/
+/-- A statement proved for a continuous action of {lean}`G` on {lean}`B` with the discrete topology
+holds as soon as {lean}`B` maps injectively and equivariantly into a space {lean}`L` with the
+discrete topology on which the action is continuous. This applies results stated for discrete rings,
+such as Mathlib's
+{name (scope := "Mathlib.RingTheory.Invariant.Profinite")}`Algebra.IsInvariant.isIntegral_of_profinite`,
+to a ring through its fraction field, without putting a topology on the ring. -/
 theorem Function.Injective.elim_continuousSMul_discreteTopology (hf : Function.Injective f)
     (hsmul : ∀ (g : G) (b : B), f (g • b) = g • f b) {p : Prop}
     (h : ∀ [TopologicalSpace B] [DiscreteTopology B] [ContinuousSMul G B], p) : p := by
@@ -81,9 +85,9 @@ section Stabilizer
 
 open scoped Pointwise
 
-/-- **Stabilizers of clopen sets are closed.** If `G` acts continuously on a space `X`, the
-stabilizer of any clopen set `s ⊆ X` is closed in `G`; for `X` discrete, every set is clopen
-(`isClopen_discrete`). -/
+/-- *Stabilizers of clopen sets are closed.* If {lean}`G` acts continuously on a space {lean}`X`,
+the stabilizer of any clopen set $`s \subseteq X` is closed in {lean}`G`; for {lean}`X` discrete,
+every set is clopen ({name}`isClopen_discrete`). -/
 theorem MulAction.isClosed_stabilizer_set {G X : Type*} [Group G] [MulAction G X]
     [TopologicalSpace G] [TopologicalSpace X] [ContinuousSMul G X] {s : Set X}
     (hs : IsClopen s) : IsClosed (MulAction.stabilizer G s : Set G) := by

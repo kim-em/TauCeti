@@ -10,19 +10,22 @@ public import Mathlib.Topology.Homotopy.LocallyContractible
 
 import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Analysis.LocallyConvex.BalancedCoreHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convex sets in real topological vector spaces are strongly locally contractible
 
 Every real topological vector space has a basis of balanced neighbourhoods of zero
-(`nhds_basis_balanced`). Translating such a neighbourhood to a point `x` of a convex set `s` and
-intersecting with `s` yields a set star-convex about `x` and hence contractible
-(`StarConvex.contractibleSpace`), giving a basis of contractible neighbourhoods at every point of
-`s` (`Convex.stronglyLocallyContractibleSpace`). Local convexity is not needed.
+({name}`nhds_basis_balanced`). Translating such a neighbourhood to a point $`x` of a convex set $`s`
+and intersecting with $`s` yields a set star-convex about $`x` and hence contractible
+({name}`StarConvex.contractibleSpace`), giving a basis of contractible neighbourhoods at every point
+of $`s` ({forward}`Convex.stronglyLocallyContractibleSpace`). Local convexity is not needed.
 
 In particular, every real topological vector space itself is strongly locally contractible
-(`TauCeti.RealTopologicalVectorSpace.stronglyLocallyContractibleSpace`). Together with
-`IsOpen.stronglyLocallyContractibleSpace`, this makes every open subset of a real topological
+({forward}`TauCeti.RealTopologicalVectorSpace.stronglyLocallyContractibleSpace`). Together with
+{name}`IsOpen.stronglyLocallyContractibleSpace`, this makes every open subset of a real topological
 vector space strongly locally contractible, and hence locally path-connected.
 -/
 

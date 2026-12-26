@@ -9,41 +9,45 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Rank
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion.Basic
 import TauCeti.GroupTheory.Index.NSmul
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Torsion-free abelian profinite groups containing an open pro-`p` subgroup
+# Torsion-free abelian profinite groups containing an open pro-$`p` subgroup
 
-Let `B` be a commutative profinite group without torsion, and let `U ≤ B` be an open subgroup that
-is pro-`p`. Then `B` itself is pro-`p` (`TauCeti.isProP_of_isOpen`): for `b ∈ B` write the index
-`[B : U] = pᵏ n` with `p ∤ n`; then `(b ^ pᵏ) ^ n ∈ U`, the `n`-th power map of the pro-`p` group
-`U` is bijective since `n` is a unit of `ℤ_[p]`, and torsion-freeness of `B` identifies `b ^ pᵏ`
-with the `n`-th root of `(b ^ pᵏ) ^ n` in `U` (`TauCeti.mem_of_pow_mem_of_not_dvd`). So `B ⧸ U` is
-a `p`-group, and `B` is an extension of it by `U`.
+Let $`B` be a commutative profinite group without torsion, and let $`U \le B` be an open subgroup
+that is pro-$`p`. Then $`B` itself is pro-$`p` ({forward}`TauCeti.isProP_of_isOpen`): for $`b \in B`
+write the index $`[B : U] = p^k n` with $`p \nmid n`; then $`(b^{p^k})^n \in U`, the $`n`-th power
+map of the pro-$`p` group $`U` is bijective since $`n` is a unit of $`\mathbb{Z}_p`, and
+torsion-freeness of $`B` identifies $`b^{p^k}` with the $`n`-th root of $`(b^{p^k})^n` in $`U`
+({forward}`TauCeti.mem_of_pow_mem_of_not_dvd`). So $`B / U` is a $`p`-group, and $`B` is an
+extension of it by $`U`.
 
-If moreover `U` is topologically finitely generated, then so is `B`, and `B` is topologically
-isomorphic to `ℤ_p ^ d`, where `d` is the topological generator rank of `U`
-(`TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen`). The rank is read off from the
-Frattini quotients: `[B : Bᵖ] = [U : Uᵖ]` because the `p`-th power maps of `B` and `U` are
-injective (`Subgroup.index_range_pow_mul_card_ker`), and these indices are `p ^ d(B)` and
-`p ^ d(U)` by Burnside's basis theorem.
+If moreover $`U` is topologically finitely generated, then so is $`B`, and $`B` is topologically
+isomorphic to $`\mathbb{Z}_p^d`, where $`d` is the topological generator rank of $`U`
+({forward}`TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen`). The rank is read off from
+the Frattini quotients: $`[B : B^p] = [U : U^p]` because the $`p`-th power maps of $`B` and $`U` are
+injective ({name}`Subgroup.index_range_pow_mul_card_ker`), and these indices are $`p^d(B)` and
+$`p^d(U)` by Burnside's basis theorem.
 
 The typical application is to the quotient of a commutative profinite group by its finite torsion
-subgroup, when an open subgroup is known to be a finitely generated torsion-free pro-`p` group: the
-quotient is then `ℤ_p ^ d`, even though the group itself need not be pro-`p`.
+subgroup, when an open subgroup is known to be a finitely generated torsion-free pro-$`p` group: the
+quotient is then $`\mathbb{Z}_p^d`, even though the group itself need not be pro-$`p`.
 
 ## Main results
 
-* `TauCeti.mem_of_pow_mem_of_not_dvd`: in a torsion-free commutative group, a compact pro-`p`
-  subgroup contains every element having a power prime to `p` in it.
-* `TauCeti.isProP_of_isOpen`: a torsion-free commutative compact group with an open pro-`p`
-  subgroup is pro-`p`.
-* `TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen`: a torsion-free commutative
-  profinite group with an open, topologically finitely generated, pro-`p` subgroup `U` is
-  topologically isomorphic to `ℤ_p ^ d(U)`.
+* {forward}`TauCeti.mem_of_pow_mem_of_not_dvd`: in a torsion-free commutative group, a compact
+  pro-$`p` subgroup contains every element having a power prime to $`p` in it.
+* {forward}`TauCeti.isProP_of_isOpen`: a torsion-free commutative compact group with an open
+  pro-$`p` subgroup is pro-$`p`.
+* {forward}`TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen`: a torsion-free commutative
+  profinite group with an open, topologically finitely generated, pro-$`p` subgroup $`U` is
+  topologically isomorphic to $`\mathbb{Z}_p^d(U)`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.8 and 4.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.8 and 4.3.
 -/
 
 public section
@@ -55,10 +59,11 @@ variable {B : Type*} [CommGroup B] [TopologicalSpace B] [IsTopologicalGroup B] [
   [IsMulTorsionFree B]
 
 omit [CompactSpace B] in
-/-- **Roots prime to `p` in a compact pro-`p` subgroup.** In a torsion-free commutative
-topological group, a compact totally disconnected pro-`p` subgroup `U` contains `b` as soon as it
-contains `b ^ n` for some `n` prime to `p`: the `n`-th root of `b ^ n` taken in `U` with the
-`p`-adic exponent `n⁻¹` is an `n`-th root of `b ^ n` in the whole group, hence is `b`. -/
+/-- *Roots prime to {lean}`p` in a compact pro-{lean}`p` subgroup.* In a torsion-free commutative
+topological group, a compact totally disconnected pro-{lean}`p` subgroup {lean}`U` contains
+{lean}`b` as soon as it contains $`b^n` for some {lean}`n` prime to {lean}`p`: the {lean}`n`-th root
+of $`b^n` taken in {lean}`U` with the {lean}`p`-adic exponent $`n^{-1}` is an {lean}`n`-th root of
+$`b^n` in the whole group, hence is {lean}`b`. -/
 theorem mem_of_pow_mem_of_not_dvd {U : Subgroup B} [CompactSpace U] [TotallyDisconnectedSpace U]
     (hU : IsProP p U) {b : B} {n : ℕ} (hn : ¬p ∣ n) (hbn : b ^ n ∈ U) : b ∈ U := by
   have hn0 : n ≠ 0 := by rintro rfl; exact hn (dvd_zero p)
@@ -73,11 +78,12 @@ theorem mem_of_pow_mem_of_not_dvd {U : Subgroup B} [CompactSpace U] [TotallyDisc
     (Commute.all _ _).eq_of_pow_eq_pow hn0 (by rw [← Subgroup.coe_pow, hc])
   exact hcb ▸ c.property
 
-/-- **An open pro-`p` subgroup makes a torsion-free commutative group pro-`p`.** Let `B` be a
-commutative compact totally disconnected group without torsion. If an open subgroup `U` is pro-`p`,
-then `B ⧸ U` is a `p`-group by `TauCeti.mem_of_pow_mem_of_not_dvd`, and `B`, an extension of it
-by `U`, is pro-`p`. Torsion-freeness is needed: `ℤ / 2` is not pro-`3`, although its trivial
-subgroup is open and pro-`3`. -/
+/-- *An open pro-{lean}`p` subgroup makes a torsion-free commutative group pro-{lean}`p`.* Let
+{lean}`B` be a commutative compact totally disconnected group without torsion. If an open subgroup
+{lean}`U` is pro-{lean}`p`, then $`B / U` is a {lean}`p`-group by
+{name}`TauCeti.mem_of_pow_mem_of_not_dvd`, and {lean}`B`, an extension of it by {lean}`U`, is
+pro-{lean}`p`. Torsion-freeness is needed: $`\mathbb{Z} / 2` is not pro-$`3`, although its trivial
+subgroup is open and pro-$`3`. -/
 theorem isProP_of_isOpen [TotallyDisconnectedSpace B] {U : Subgroup B}
     (hUo : IsOpen (U : Set B)) (hU : IsProP p U) : IsProP p B := by
   have : Finite (B ⧸ U) := U.quotient_finite_of_isOpen hUo
@@ -100,12 +106,13 @@ theorem isProP_of_isOpen [TotallyDisconnectedSpace B] {U : Subgroup B}
 
 variable [TotallyDisconnectedSpace B]
 
-/-- **A torsion-free commutative profinite group with an open `ℤ_p`-lattice is `ℤ_p ^ d`.** Let
-`B` be a commutative profinite group without torsion, and `U` an open subgroup that is pro-`p`
-and topologically finitely generated, with `d` topological generators. Then `B` is topologically
-isomorphic to `ℤ_p ^ d`. The group `B` is pro-`p` (`TauCeti.isProP_of_isOpen`), and its
-Frattini quotient has as many elements as that of `U`, since `[B : Bᵖ] = [U : Uᵖ]`
-(`Subgroup.index_range_pow_mul_card_ker`, with both `p`-torsion subgroups trivial). -/
+/-- *A torsion-free commutative profinite group with an open $`\mathbb{Z}_p`-lattice is
+$`\mathbb{Z}_p^d`.* Let {lean}`B` be a commutative profinite group without torsion, and {lean}`U` an
+open subgroup that is pro-{lean}`p` and topologically finitely generated, with $`d` topological
+generators. Then {lean}`B` is topologically isomorphic to $`\mathbb{Z}_p^d`. The group {lean}`B` is
+pro-{lean}`p` ({name}`TauCeti.isProP_of_isOpen`), and its Frattini quotient has as many elements as
+that of {lean}`U`, since $`[B : B^p] = [U : U^p]` ({name}`Subgroup.index_range_pow_mul_card_ker`,
+with both {lean}`p`-torsion subgroups trivial). -/
 theorem nonempty_continuousMulEquiv_pi_padicInt_of_isOpen {U : Subgroup B}
     (hUo : IsOpen (U : Set B)) (hU : IsProP p U) (hfg : IsTopologicallyFinitelyGenerated U) :
     Nonempty (B ≃ₜ* Multiplicative (Fin (topologicalGeneratorRankNat U hfg) → ℤ_[p])) := by

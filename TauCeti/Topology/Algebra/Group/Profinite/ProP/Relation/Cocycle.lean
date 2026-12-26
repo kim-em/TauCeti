@@ -9,32 +9,36 @@ public import TauCeti.Algebra.MonoidAlgebra.RelationModule.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Cocycle
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Basic
 import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relations from cocycles on a free pro-`p` group
+# Relations from cocycles on a free pro-$`p` group
 
-We construct a locally constant cocycle on a free pro-`p` group with standard basis values on
+We construct a locally constant cocycle on a free pro-$`p` group with standard basis values on
 the free generators. A locally constant cocycle sends the kernel of a presentation to the span
 of its values on normal generators. When it takes standard basis values on free generators,
 the relation module is contained in the span of those values. Its values on Frattini elements
 have zero augmentation in every coordinate. These results supply the relation and augmentation
-hypotheses of the algebraic Golod–Shafarevich inequality for `A = 𝔽_p[G]`, as used in
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.GolodShafarevich`.
+hypotheses of the algebraic Golod–Shafarevich inequality for $`A = \mathbb{F}_p[G]`, as used in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ProP.GolodShafarevich`.
 
 ## Main results
 
-* `TauCeti.freeProP.exists_locallyConstant_cocycle_forall_apply_of_eq`: construction with
+* {forward}`TauCeti.freeProP.exists_locallyConstant_cocycle_forall_apply_of_eq`: construction with
   standard basis values on the free generators.
-* `TauCeti.freeProP.mem_span_range_cocycle_of_map_eq_one`: the kernel maps into the span of
+* {forward}`TauCeti.freeProP.mem_span_range_cocycle_of_map_eq_one`: the kernel maps into the span of
   the cocycle values on normal generators.
-* `TauCeti.freeProP.relationModule_le_span`: containment of the relation module in that span.
-* `TauCeti.freeProP.augmentation_cocycle_eq_zero_of_mem_proPFrattini`: vanishing of every
+* {forward}`TauCeti.freeProP.relationModule_le_span`: containment of the relation module in that
+  span.
+* {forward}`TauCeti.freeProP.augmentation_cocycle_eq_zero_of_mem_proPFrattini`: vanishing of every
   coordinate's augmentation on Frattini elements.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.9.7).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Theorem 7.8.5.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.9.7).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Theorem 7.8.5.
 -/
 
 public section
@@ -54,9 +58,10 @@ variable {p : ℕ} [Fact p.Prime] {X : Type u} [Fintype X] {G : Type u} [Group G
   [TopologicalSpace G] [DiscreteTopology G]
 
 omit [Fintype X] in
-/-- The cocycle `D : F → 𝔽_p[G]^X` of a continuous homomorphism `π : F → G` from a free pro-`p`
-group to a finite discrete group, for the action of `F` on `𝔽_p[G]^X` by left multiplication
-through `π`: it is locally constant and sends the generators to the standard basis vectors. -/
+/-- The cocycle $`D : F \to \mathbb{F}_p[G]^X` of a continuous homomorphism $`\pi : F \to G` from a
+free pro-{lean}`p` group to a finite discrete group, for the action of $`F` on $`\mathbb{F}_p[G]^X`
+by left multiplication through {lean}`π`: it is locally constant and sends the generators to the
+standard basis vectors. -/
 theorem exists_locallyConstant_cocycle_forall_apply_of_eq [Finite X] [DecidableEq X]
     (π : freeProP p X →ₜ* G) :
     ∃ D : freeProP p X → X → MonoidAlgebra (ZMod p) G, IsLocallyConstant D ∧
@@ -89,13 +94,13 @@ private theorem map_one_of_cocycle : D 1 = 0 := by
   simpa using h
 
 omit [Fintype X] [Finite G] [DiscreteTopology G] in
-/-- On the kernel of `π` the cocycle is additive. -/
+/-- On the kernel of {lean}`π` the cocycle is additive. -/
 private theorem map_mul_of_cocycle {ρ : freeProP p X} (hρ : π ρ = 1) (σ : freeProP p X) :
     D (ρ * σ) = D σ + D ρ := by
   rw [hcoc, hρ, ← one_def, one_smul]
 
 omit [Fintype X] [Finite G] [DiscreteTopology G] in
-/-- On the kernel of `π` the cocycle is equivariant for conjugation. -/
+/-- On the kernel of {lean}`π` the cocycle is equivariant for conjugation. -/
 private theorem map_conj_of_cocycle (v : freeProP p X) {ρ : freeProP p X} (hρ : π ρ = 1) :
     D (v * ρ * v⁻¹) = single (π v) (1 : ZMod p) • D ρ := by
   have h := hcoc v v⁻¹
@@ -103,11 +108,11 @@ private theorem map_conj_of_cocycle (v : freeProP p X) {ρ : freeProP p X} (hρ 
   rw [hcoc, hcoc v ρ, map_mul, hρ, mul_one, add_left_comm, ← h, add_zero]
 
 omit [Fintype X] [Finite G] in
-/-- **The cocycle maps the kernel of `π` into the span of the images of its normal generators.** If
-the kernel of `π` is the closed normal closure of a finite set `s`, then `D w` is an
-`𝔽_p[G]`-combination of the `D ρ`, `ρ ∈ s`, for every `w` with `π w = 1`: the set of such `w` is
-closed and contains the normal closure of `s`, since `D` is additive and conjugation-equivariant
-on the kernel. -/
+/-- *The cocycle maps the kernel of {lean}`π` into the span of the images of its normal generators.*
+If the kernel of {lean}`π` is the closed normal closure of a finite set {lean}`s`, then {lean}`D w`
+is an $`\mathbb{F}_p[G]`-combination of the $`D \rho`, $`\rho \in s`, for every {lean}`w` with
+{lean}`π w = 1`: the set of such {lean}`w` is closed and contains the normal closure of {lean}`s`,
+since {lean}`D` is additive and conjugation-equivariant on the kernel. -/
 theorem mem_span_range_cocycle_of_map_eq_one {s : Finset (freeProP p X)}
     (hs : ∀ w, π w = 1 ↔ w ∈ (normalClosure (s : Set (freeProP p X))).topologicalClosure)
     (hD : IsLocallyConstant D) {w : freeProP p X} (hw : π w = 1) :
@@ -146,11 +151,12 @@ theorem mem_span_range_cocycle_of_map_eq_one {s : Finset (freeProP p X)}
   exact (closure_minimal hsub hC hw').2
 
 omit [Finite G] in
-/-- **The relations among the `π xᵢ - 1` lie in the span of the relator images.** Let
-`π : F ↠ G` be a continuous surjection from a free pro-`p` group onto a discrete group, whose
-kernel is the closed normal closure of a finite set `s`, and let `D : F → 𝔽_p[G]^X` be a locally
-constant cocycle with `D xᵢ = eᵢ`. Then the relation module of the family `π xᵢ` is contained
-in the `𝔽_p[G]`-span of the `D ρ`, `ρ ∈ s`. -/
+/-- *The relations among the $`\pi x_i - 1` lie in the span of the relator images.* Let
+$`\pi : F \twoheadrightarrow G` be a continuous surjection from a free pro-{lean}`p` group onto a
+discrete group, whose kernel is the closed normal closure of a finite set {lean}`s`, and let
+$`D : F \to \mathbb{F}_p[G]^X` be a locally constant cocycle with $`D x_i = e_i`. Then the relation
+module of the family $`\pi x_i` is contained in the $`\mathbb{F}_p[G]`-span of the $`D \rho`,
+$`\rho \in s`. -/
 theorem relationModule_le_span [DecidableEq X] (hπ : Function.Surjective π)
     {s : Finset (freeProP p X)}
     (hs : ∀ w, π w = 1 ↔ w ∈ (normalClosure (s : Set (freeProP p X))).topologicalClosure)
@@ -195,10 +201,9 @@ theorem relationModule_le_span [DecidableEq X] (hπ : Function.Surjective π)
   exact (Submodule.restrictScalars_mem _ _ _).1 ((Submodule.Quotient.mk_eq_zero S').1 h.symm)
 
 omit [Fintype X] [Finite G] [DiscreteTopology G] in
-/-- **The cocycle image of a Frattini element has every coordinate in the augmentation ideal.**
-The cocycle, composed with the augmentation
-`𝔽_p[G] → 𝔽_p`, is a continuous homomorphism to an elementary abelian `p`-group, so it vanishes
-on the Frattini subgroup. -/
+/-- *The cocycle image of a Frattini element has every coordinate in the augmentation ideal.* The
+cocycle, composed with the augmentation $`\mathbb{F}_p[G] \to \mathbb{F}_p`, is a continuous
+homomorphism to an elementary abelian {lean}`p`-group, so it vanishes on the Frattini subgroup. -/
 theorem augmentation_cocycle_eq_zero_of_mem_proPFrattini (hD : IsLocallyConstant D)
     {ρ : freeProP p X} (hρ : ρ ∈ proPFrattini p (freeProP p X)) (i : X) :
     MonoidAlgebra.augmentation (ZMod p) G (D ρ i) = 0 := by

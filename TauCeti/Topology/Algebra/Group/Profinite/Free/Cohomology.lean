@@ -7,45 +7,50 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Cohomology
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `H²` of a free pro-`p` group vanishes
+# $`H^2` of a free pro-$`p` group vanishes
 
-Let `F = freeProP p X` be the free pro-`p` group on a type `X`. It is projective
-(`TauCeti.isProjective_of_hasPGroupSolutions` at `TauCeti.hasPGroupSolutions_freeProP`), so every
-extension `1 → M → E → F → 1` of topological groups with profinite total group `E` and pro-`p`
-kernel `M` splits by a continuous homomorphic section
-(`GroupExtension.exists_splitting_continuous_of_isProjective`).
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a type
+$`X`. It is projective ({name}`TauCeti.isProjective_of_hasPGroupSolutions` at
+{name}`TauCeti.hasPGroupSolutions_freeProP`), so every extension $`1 \to M \to E \to F \to 1` of
+topological groups with profinite total group $`E` and pro-$`p` kernel $`M` splits by a continuous
+homomorphic section ({name}`GroupExtension.exists_splitting_continuous_of_isProjective`).
 
-Read through the classification of profinite extensions by continuous `H²`, this is the vanishing of
-the second continuous cohomology of a free pro-`p` group with coefficients in any profinite pro-`p`
-abelian `F`-module `M`: every class of the explicit `H²(F, M)` is the class of a profinite extension
-of `F` by `M`, and the class of a split extension is zero. That vanishing is
-`TauCeti.IsProjective.subsingleton_H2` applied to the projectivity of `F`, and this file records
-its consequences in the forms the free pro-`p` theory consumes: for a `p`-primary torsion module
-written additively (`TauCeti.freeProP.subsingleton_H2_of_isAddPGroup`), in particular for
-`𝔽_p` with any continuous action (`TauCeti.freeProP.subsingleton_H2_zmod`), and, transported
-through the degree-two comparison with Mathlib's `continuousCohomology`, for a finite discrete
-`p`-primary `F`-module (`TauCeti.freeProP.subsingleton_continuousCohomology_two`, with the additive
-form `TauCeti.freeProP.subsingleton_continuousCohomology_two_of_isAddPGroup`).
+Read through the classification of profinite extensions by continuous $`H^2`, this is the vanishing
+of the second continuous cohomology of a free pro-$`p` group with coefficients in any profinite
+pro-$`p` abelian $`F`-module $`M`: every class of the explicit $`H^2(F, M)` is the class of a
+profinite extension of $`F` by $`M`, and the class of a split extension is zero. That vanishing is
+{name}`TauCeti.IsProjective.subsingleton_H2` applied to the projectivity of $`F`, and this file
+records its consequences in the forms the free pro-$`p` theory consumes: for a $`p`-primary torsion
+module written additively ({forward}`TauCeti.freeProP.subsingleton_H2_of_isAddPGroup`), in
+particular for $`\mathbb{F}_p` with any continuous action
+({forward}`TauCeti.freeProP.subsingleton_H2_zmod`), and, transported through the degree-two
+comparison with Mathlib's {name}`continuousCohomology`, for a finite discrete $`p`-primary
+$`F`-module ({forward}`TauCeti.freeProP.subsingleton_continuousCohomology_two`, with the additive
+form {forward}`TauCeti.freeProP.subsingleton_continuousCohomology_two_of_isAddPGroup`).
 
-No finiteness of `X` is needed: the universal property of `freeProP p X` holds for every type, and
-the argument uses nothing else about `F`.
+No finiteness of $`X` is needed: the universal property of
+{forward_lean (ns := TauCeti.freeProP)}`freeProP p X` holds for every type, and the argument uses
+nothing else about $`F`.
 
 ## Main results
 
-* `TauCeti.freeProP.subsingleton_H2_of_isAddPGroup`: **`H²(F, M) = 0`** for `F` free pro-`p`
-  and `M` a profinite `p`-primary torsion abelian `F`-module written additively, and
-  `TauCeti.freeProP.subsingleton_H2_zmod` for `𝔽_p` with any continuous action.
-* `TauCeti.freeProP.subsingleton_continuousCohomology_two`: the same in Mathlib's
-  `continuousCohomology`, for a finite discrete `p`-primary `F`-module, and
-  `TauCeti.freeProP.subsingleton_continuousCohomology_two_of_isAddPGroup` for such a module
+* {forward}`TauCeti.freeProP.subsingleton_H2_of_isAddPGroup`: *$`H^2(F, M) = 0`* for $`F` free
+  pro-$`p` and $`M` a profinite $`p`-primary torsion abelian $`F`-module written additively, and
+  {forward}`TauCeti.freeProP.subsingleton_H2_zmod` for $`\mathbb{F}_p` with any continuous action.
+* {forward}`TauCeti.freeProP.subsingleton_continuousCohomology_two`: the same in Mathlib's
+  {name}`continuousCohomology`, for a finite discrete $`p`-primary $`F`-module, and
+  {forward}`TauCeti.freeProP.subsingleton_continuousCohomology_two_of_isAddPGroup` for such a module
   written additively.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §3.4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. III, §5.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §3.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. III, §5.
 -/
 
 public section
@@ -60,7 +65,7 @@ variable {p : ℕ} {X : Type u}
 
 namespace freeProP
 
-/-! ### The vanishing of `H²` -/
+/-! ### The vanishing of $`H^2` -/
 
 section Additive
 
@@ -68,16 +73,17 @@ variable {M : Type v} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGro
   [CompactSpace M] [TotallyDisconnectedSpace M] [DistribMulAction (freeProP p X) M]
   [ContinuousSMul (freeProP p X) M]
 
-/-- **`H²` of a free pro-`p` group vanishes, additive form.** For `F = freeProP p X` and `M` a
-profinite `p`-primary torsion abelian group, written additively, with a continuous action of `F`,
-the explicit second continuous cohomology group `H²(F, M)` is zero. -/
+/-- *$`H^2` of a free pro-{lean}`p` group vanishes, additive form.* For
+{forward_lean}`F = freeProP p X` and {lean}`M` a profinite {lean}`p`-primary torsion abelian group,
+written additively, with a continuous action of $`F`, the explicit second continuous cohomology
+group $`H^2(F, M)` is zero. -/
 theorem subsingleton_H2_of_isAddPGroup (hM : IsAddPGroup p M) :
     Subsingleton (H2 (freeProP p X) M) :=
   IsProjective.subsingleton_H2_of_isAddPGroup
     (isProjective_of_hasPGroupSolutions (hasPGroupSolutions_freeProP p X)) (isProP_freeProP p X) hM
 
-/-- **`H²(F, 𝔽_p) = 0` for a free pro-`p` group `F`**, for every continuous action of `F` on
-`𝔽_p`. -/
+/-- *$`H^2(F, \mathbb{F}_p) = 0` for a free pro-{lean}`p` group $`F`*, for every continuous action
+of $`F` on $`\mathbb{F}_p`. -/
 theorem subsingleton_H2_zmod [NeZero p] [DistribMulAction (freeProP p X) (ZMod p)]
     [ContinuousSMul (freeProP p X) (ZMod p)] : Subsingleton (H2 (freeProP p X) (ZMod p)) :=
   subsingleton_H2_of_isAddPGroup (fun m ↦
@@ -90,9 +96,10 @@ section Discrete
 variable {M : Type u} [CommGroup M] [TopologicalSpace M] [DiscreteTopology M] [Finite M]
   [MulDistribMulAction (freeProP p X) M] [ContinuousSMul (freeProP p X) M]
 
-/-- **`H²` of a free pro-`p` group vanishes**, in Mathlib's continuous cohomology: for a finite
-discrete `p`-primary abelian group `M` with a continuous action of `F = freeProP p X`, the canonical
-`continuousCohomology 2` of the topological representation attached to `M` is zero. -/
+/-- *$`H^2` of a free pro-{lean}`p` group vanishes*, in Mathlib's continuous cohomology: for a
+finite discrete {lean}`p`-primary abelian group {lean}`M` with a continuous action of
+{forward_lean}`F = freeProP p X`, the canonical $`\operatorname{continuousCohomology}(2)` of the
+topological representation attached to {lean}`M` is zero. -/
 theorem subsingleton_continuousCohomology_two (hM : IsPGroup p M) :
     Subsingleton (continuousCohomology 2 (ofDiscreteModule ℤ (freeProP p X) (Additive M))) :=
   haveI := (isProjective_of_hasPGroupSolutions (hasPGroupSolutions_freeProP p X)).subsingleton_H2
@@ -101,10 +108,11 @@ theorem subsingleton_continuousCohomology_two (hM : IsPGroup p M) :
 
 end Discrete
 
-/-- **`H²` of a free pro-`p` group vanishes on finite additive coefficients**, in Mathlib's
-continuous cohomology: for a finite discrete `p`-primary torsion abelian group `M`, written
-additively, with a continuous action of `F = freeProP p X`, the canonical `continuousCohomology 2`
-of the topological representation attached to `M` is zero. -/
+/-- *$`H^2` of a free pro-{lean}`p` group vanishes on finite additive coefficients*, in Mathlib's
+continuous cohomology: for a finite discrete {lean}`p`-primary torsion abelian group {lean}`M`,
+written additively, with a continuous action of {forward_lean}`F = freeProP p X`, the canonical
+$`\operatorname{continuousCohomology}(2)` of the topological representation attached to {lean}`M` is
+zero. -/
 theorem subsingleton_continuousCohomology_two_of_isAddPGroup (M : Type u) [AddCommGroup M]
     [TopologicalSpace M] [DiscreteTopology M] [Finite M] [DistribMulAction (freeProP p X) M]
     [ContinuousSMul (freeProP p X) M] (hM : IsAddPGroup p M) :

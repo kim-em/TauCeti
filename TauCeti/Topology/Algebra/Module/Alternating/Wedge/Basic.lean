@@ -18,6 +18,9 @@ import Mathlib.Tactic.Module
 import TauCeti.GroupTheory.Perm.Inversion
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.LinearAlgebra.Alternating.Alternatization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paired wedges of continuous alternating maps
@@ -26,33 +29,36 @@ This file constructs the paired wedge of continuous alternating maps on real mod
 topology. Its determinant normalization is the signed-permutation sum divided by the two input
 factorials. It provides bilinearity and pullback compatibility for general topological coefficient
 spaces, including the flip law and its consequence that a form of odd degree wedges to zero with
-itself along a symmetric pairing (`ContinuousAlternatingMap.pairedWedge_self_eq_zero_of_odd`), and
-transports a degree equality in the first factor through the wedge
-(`ContinuousAlternatingMap.pairedWedge_apply_of_left_eq_smul_cast`). A pairing that turns
+itself along a symmetric pairing
+({forward}`ContinuousAlternatingMap.pairedWedge_self_eq_zero_of_odd`), and transports a degree
+equality in the first factor through the wedge
+({forward}`ContinuousAlternatingMap.pairedWedge_apply_of_left_eq_smul_cast`). A pairing that turns
 multiplication by one scalar into multiplication by another, such as a complex-bilinear pairing,
 makes the paired wedge semilinear in the same way, and the paired wedge is natural for coefficient
-maps intertwining two pairings.
-The paired wedge of two alternatizations is the alternatization of the paired product of the
-underlying multilinear maps.
-Joint continuity of each pairing is supplied explicitly; no norm is required on the domain or
-coefficients. The output coefficients require only continuity of multiplication by each fixed
-scalar. The flip law assumes this property for the second input coefficient space as well.
+maps intertwining two pairings. The paired wedge of two alternatizations is the alternatization of
+the paired product of the underlying multilinear maps. Joint continuity of each pairing is supplied
+explicitly; no norm is required on the domain or coefficients. The output coefficients require only
+continuity of multiplication by each fixed scalar. The flip law assumes this property for the second
+input coefficient space as well.
 
 It also proves the norm-free interior-product antiderivation law
-`ι_v (φ ∧ ψ) = ι_v φ ∧ ψ + (-1) ^ (deg φ) • φ ∧ ι_v ψ`, using
-`ContinuousAlternatingMap.curryLeftTopological` from the accompanying Curry module.
-The normed counterpart is `ContinuousAlternatingMap.curryLeft_pairedWedge`. Consequently a wedge
-`α ∧ ψ` with a one-form `α`, evaluated on `(u, w)` where `α` kills every vector of `w`, is the
-pairing of `α u` with `ψ w` (`ContinuousAlternatingMap.pairedWedge_apply_vecCons_of_forall`).
+$`\iota_v (\varphi \land \psi) = \iota_v \varphi \land \psi + (-1)^{\deg \varphi} \cdot \varphi \land \iota_v \psi`,
+using {name}`ContinuousAlternatingMap.curryLeftTopological` from the accompanying Curry module. The
+normed counterpart is
+{name (scope := "TauCeti.Analysis.Normed.Module.Alternating.Wedge")}`ContinuousAlternatingMap.curryLeft_pairedWedge`.
+Consequently a wedge $`\alpha \land \psi` with a one-form $`\alpha`, evaluated on $`(u, w)` where
+$`\alpha` kills every vector of $`w`, is the pairing of $`\alpha u` with $`\psi w`
+({forward}`ContinuousAlternatingMap.pairedWedge_apply_vecCons_of_forall`).
 
-The alternating-map API follows Mathlib's `AlternatingMap.curryLeft` and `map_insertNth`, and the
-paired-wedge design follows Yury Kudryashov's `DeRhamCohomology` project.
+The alternating-map API follows Mathlib's {name}`AlternatingMap.curryLeft` and
+{name (full := AlternatingMap.map_insertNth)}`map_insertNth`, and the paired-wedge design follows
+Yury Kudryashov's DeRhamCohomology project.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Lemma 14.13.
-* Yury Kudryashov's `DeRhamCohomology` project.
+* Yury Kudryashov's DeRhamCohomology project.
 -/
 
 public section
@@ -186,7 +192,7 @@ theorem pairedWedge_apply_one_one {μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃}
   simp [Fin.fin_one_eq_zero, Matrix.cons_fin_one, sub_eq_add_neg]
 
 /-- The underlying alternating map of the paired wedge is the alternatization of its unalternated
-multilinear pairing, divided by `k! l!`. -/
+multilinear pairing, divided by $`k!\, l!`. -/
 @[simp]
 theorem pairedWedge_toAlternatingMap {k l : ℕ} (mu : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hmu : Continuous (Function.uncurry fun x y ↦ mu x y))
@@ -199,10 +205,10 @@ theorem pairedWedge_toAlternatingMap {k l : ℕ} (mu : F₁ →L[ℝ] F₂ →L[
     _root_.smul_apply, MultilinearMap.alternatization_apply,
     MultilinearMap.domDomCongr_apply, ContinuousAlternatingMap.wedgeWithUnalternated_apply]
 
-/-- **The paired wedge of alternatizations is the alternatization of the paired product**: if `φ`
-and `ψ` are the alternatizations of `f` and `g`, then their paired wedge is the alternatization of
-`v ↦ μ (f (v ∘ Fin.castAdd l)) (g (v ∘ Fin.natAdd k))`. The factorials produced by alternatizing
-twice cancel the determinant normalization. -/
+/-- *The paired wedge of alternatizations is the alternatization of the paired product*: if
+{lean}`φ` and {lean}`ψ` are the alternatizations of {lean}`f` and {lean}`g`, then their paired wedge
+is the alternatization of {lean}`fun v ↦ μ (f (v ∘ Fin.castAdd l)) (g (v ∘ Fin.natAdd k))`. The
+factorials produced by alternatizing twice cancel the determinant normalization. -/
 theorem pairedWedge_toAlternatingMap_of_eq_alternatization {k l : ℕ}
     (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (hμ : Continuous (Function.uncurry fun x y ↦ μ x y))
     {φ : E [⋀^Fin k]→L[ℝ] F₁} {ψ : E [⋀^Fin l]→L[ℝ] F₂}
@@ -275,10 +281,10 @@ theorem pairedWedge_sum_right [ContinuousAdd F₂] {k l : ℕ} {ι : Type*}
     pairedWedge μ hμ φ (∑ i ∈ s, ψ i) = ∑ i ∈ s, pairedWedge μ hμ φ (ψ i) :=
   _root_.map_sum (AddMonoidHom.mk' (pairedWedge μ hμ φ ·) (pairedWedge_add_right μ hμ φ)) ψ s
 
-/-- If the pairing turns multiplication by `c` in its first argument into multiplication by `d`,
-then so does the paired wedge in its first alternating map. For a complex-bilinear pairing this is
-complex-linearity in the first factor; it also covers pairings that are conjugate-linear in the
-first argument. -/
+/-- If the pairing turns multiplication by {lean}`c` in its first argument into multiplication by
+{lean}`d`, then so does the paired wedge in its first alternating map. For a complex-bilinear
+pairing this is complex-linearity in the first factor; it also covers pairings that are
+conjugate-linear in the first argument. -/
 theorem pairedWedge_smul_left_of_map_smul {S S' : Type*} [Monoid S] [DistribMulAction S F₁]
     [ContinuousConstSMul S F₁] [SMulCommClass ℝ S F₁] [Monoid S'] [DistribMulAction S' F₃]
     [ContinuousConstSMul S' F₃] [SMulCommClass ℝ S' F₃] {k l : ℕ} (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
@@ -290,9 +296,9 @@ theorem pairedWedge_smul_left_of_map_smul {S S' : Type*} [Monoid S] [DistribMulA
   simp only [pairedWedge_apply, smul_apply, hcd, Finset.smul_sum,
     smul_comm _ d]
 
-/-- If the pairing turns multiplication by `c` in its second argument into multiplication by
-`d`, then so does the paired wedge in its second alternating map. For a complex-bilinear pairing
-this is complex-linearity in the second factor. -/
+/-- If the pairing turns multiplication by {lean}`c` in its second argument into multiplication by
+{lean}`d`, then so does the paired wedge in its second alternating map. For a complex-bilinear
+pairing this is complex-linearity in the second factor. -/
 theorem pairedWedge_smul_right_of_map_smul {S S' : Type*} [Monoid S] [DistribMulAction S F₂]
     [ContinuousConstSMul S F₂] [SMulCommClass ℝ S F₂] [Monoid S'] [DistribMulAction S' F₃]
     [ContinuousConstSMul S' F₃] [SMulCommClass ℝ S' F₃] {k l : ℕ} (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
@@ -320,9 +326,10 @@ theorem pairedWedge_smul_right [ContinuousConstSMul ℝ F₂] {k l : ℕ} (μ : 
     pairedWedge μ hμ φ (c • ψ) = c • pairedWedge μ hμ φ ψ :=
   pairedWedge_smul_right_of_map_smul μ hμ (fun a b ↦ by simp) φ ψ
 
-/-- Degree transport in the first factor of a paired wedge: if `A`, of degree `b`, agrees with
-`c • B` after reindexing its arguments along `Fin.cast h : Fin a → Fin b`, then the wedge of `A`
-and `ψ` is `c •` the wedge of `B` and `ψ`, evaluated on the correspondingly transported tuple. -/
+/-- Degree transport in the first factor of a paired wedge: if {lean}`A`, of degree {lean}`b`,
+agrees with $`c \cdot B` after reindexing its arguments along {lean}`Fin.cast h : Fin a → Fin b`,
+then the wedge of {lean}`A` and {lean}`ψ` is $`c \cdot` the wedge of {lean}`B` and {lean}`ψ`,
+evaluated on the correspondingly transported tuple. -/
 theorem pairedWedge_apply_of_left_eq_smul_cast {a b l : ℕ}
     (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃) (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) (h : a = b)
     {A : E [⋀^Fin b]→L[ℝ] F₁} {B : E [⋀^Fin a]→L[ℝ] F₁} (c : ℝ)
@@ -334,9 +341,10 @@ theorem pairedWedge_apply_of_left_eq_smul_cast {a b l : ℕ}
   -- After `subst`, the transport `Fin.cast` is the identity on values, so both tuples agree.
   rfl
 
-/-- The paired wedge is natural in the coefficients: if continuous linear maps `L₁`, `L₂`, `L`
-of the coefficient spaces intertwine the pairings `μ` and `μ'`, then applying `L` to the paired
-wedge of `φ` and `ψ` gives the paired wedge of `L₁ ∘ φ` and `L₂ ∘ ψ`. -/
+/-- The paired wedge is natural in the coefficients: if continuous linear maps {lean}`L₁`,
+{lean}`L₂`, {lean}`L` of the coefficient spaces intertwine the pairings {lean}`μ` and {lean}`μ'`,
+then applying {lean}`L` to the paired wedge of {lean}`φ` and {lean}`ψ` gives the paired wedge of
+$`L_1 \circ \varphi` and $`L_2 \circ \psi`. -/
 theorem compContinuousAlternatingMap_pairedWedge {G₁ G₂ G₃ : Type*}
     [AddCommGroup G₁] [Module ℝ G₁] [TopologicalSpace G₁]
     [AddCommGroup G₂] [Module ℝ G₂] [TopologicalSpace G₂]
@@ -354,8 +362,8 @@ theorem compContinuousAlternatingMap_pairedWedge {G₁ G₂ G₃ : Type*}
   simp only [pairedWedge_apply, ContinuousLinearMap.compContinuousAlternatingMap_coe,
     Function.comp_apply, _root_.map_smul, _root_.map_sum, map_zsmul_unit, hL]
 
-/-- A paired wedge `μ (φ ∧ ψ)` is the wedge of `μ ∘ φ` and `ψ` along the evaluation pairing of
-`F₂ →L[ℝ] F₃` with `F₂`. -/
+/-- A paired wedge $`\mu (\varphi \land \psi)` is the wedge of $`\mu \circ \varphi` and {lean}`ψ`
+along the evaluation pairing of {lean}`F₂ →L[ℝ] F₃` with {lean}`F₂`. -/
 theorem pairedWedge_eq_pairedWedge_id_compContinuousAlternatingMap {k l : ℕ}
     (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y))
@@ -461,7 +469,7 @@ theorem pairedWedge_zero_right {k l : ℕ} (mu : F₁ →L[ℝ] F₂ →L[ℝ] F
     smul_zero, Finset.sum_const_zero]
 
 /-- The flip identity for two pairings that are each other's transpose: swapping the two forms of
-a paired wedge swaps the pairing and costs the graded sign `(-1) ^ (k * l)`. -/
+a paired wedge swaps the pairing and costs the graded sign $`(-1)^{k \cdot l}`. -/
 theorem pairedWedge_flip_of_forall_apply_eq {k l : ℕ} (mu : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hmu : Continuous (Function.uncurry fun x y ↦ mu x y))
     (nu : F₂ →L[ℝ] F₁ →L[ℝ] F₃) (hnu : Continuous (Function.uncurry fun x y ↦ nu x y))
@@ -507,7 +515,7 @@ theorem pairedWedge_flip_of_forall_apply_eq {k l : ℕ} (mu : F₁ →L[ℝ] F�
   simp
 
 /-- The flip identity: swapping the two forms of a paired wedge flips the pairing and costs the
-graded sign `(-1) ^ (k * l)`. This holds for every pairing. -/
+graded sign $`(-1)^{k \cdot l}`. This holds for every pairing. -/
 theorem pairedWedge_flip [IsTopologicalAddGroup F₂] [ContinuousConstSMul ℝ F₂]
     {k l : ℕ} (mu : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hmu : Continuous (Function.uncurry fun x y ↦ mu x y))
@@ -556,7 +564,7 @@ theorem pairedWedge_comm_of_even {k l : ℕ} {mu : F₁ →L[ℝ] F₁ →L[ℝ]
   rw [pairedWedge_comm hmu hsymm phi psi v, hkl.neg_one_pow, one_smul]
 
 /-- A form of odd degree wedges to zero with itself along a symmetric pairing. For real one-forms
-this is `a ∧ a = 0`. -/
+this is $`a \land a = 0`. -/
 theorem pairedWedge_self_eq_zero_of_odd {k : ℕ} {mu : F₁ →L[ℝ] F₁ →L[ℝ] F₃}
     (hmu : Continuous (Function.uncurry fun x y ↦ mu x y))
     (hsymm : ∀ a b, mu a b = mu b a) (hk : Odd k) (phi : E [⋀^Fin k]→L[ℝ] F₁) :
@@ -590,7 +598,8 @@ theorem pairedWedge_apply_zero_left {l : ℕ}
     one_smul, Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin]
   simp [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, Nat.factorial_ne_zero]
 
-/-- A wedge `α ∧ ψ` with a one-form `α` vanishes on every tuple of vectors that `α` kills. -/
+/-- A wedge $`\alpha \land \psi` with a one-form {lean}`α` vanishes on every tuple of vectors that
+{lean}`α` kills. -/
 theorem pairedWedge_apply_eq_zero_of_forall {l : ℕ} (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) (α : E [⋀^Fin 1]→L[ℝ] F₁)
     (ψ : E [⋀^Fin l]→L[ℝ] F₂) (w : Fin (1 + l) → E) (hw : ∀ i, α ![w i] = 0) :
@@ -655,10 +664,11 @@ private lemma sum_sign_smul_insertNth_natAdd [ContinuousAdd F₂] [ContinuousCon
   rw [← Int.cast_smul_eq_zsmul ℝ]
   simp only [Int.cast_pow, Int.cast_neg, Int.cast_one]
 
-/-- The interior product is an antiderivation of degree `-1` for the paired wedge:
-`ι_v (φ ∧ ψ) = ι_v φ ∧ ψ + (-1) ^ (k + 1) • φ ∧ ι_v ψ` for a `(k + 1)`-form `φ`.
-This is the topological counterpart of `ContinuousAlternatingMap.curryLeft_pairedWedge` and the
-formula of Lee, *Introduction to Smooth Manifolds*, 2nd ed., Lemma 14.13. -/
+/-- The interior product is an antiderivation of degree $`-1` for the paired wedge:
+$`\iota_v (\varphi \land \psi) = \iota_v \varphi \land \psi + (-1)^{k + 1} \cdot \varphi \land \iota_v \psi`
+for a $`(k + 1)`-form $`\varphi`. This is the topological counterpart of
+{name (scope := "TauCeti.Analysis.Normed.Module.Alternating.Wedge")}`ContinuousAlternatingMap.curryLeft_pairedWedge`
+and the formula of Lee, _Introduction to Smooth Manifolds_, 2nd ed., Lemma 14.13. -/
 theorem curryLeftTopological_pairedWedge
     [ContinuousAdd F₁] [ContinuousConstSMul ℝ F₁]
     [ContinuousAdd F₂] [ContinuousConstSMul ℝ F₂]
@@ -709,8 +719,9 @@ theorem curryLeftTopological_pairedWedge
   rw [Nat.factorial_succ k, Nat.factorial_succ l]
   match_scalars <;> field_simp
 
-/-- Expanding a wedge `α ∧ ψ` with a one-form `α` along its first argument `u`: when `α` kills the
-remaining arguments `w`, the wedge is `μ (α u) (ψ w)`. -/
+/-- Expanding a wedge $`\alpha \land \psi` with a one-form {lean}`α` along its first argument
+{lean}`u`: when {lean}`α` kills the remaining arguments {lean}`w`, the wedge is
+$`\mu(\alpha(u), \psi(w))`. -/
 theorem pairedWedge_apply_vecCons_of_forall (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hμ : Continuous (Function.uncurry fun x y ↦ μ x y)) (α : E [⋀^Fin 1]→L[ℝ] F₁)
     (ψ : E [⋀^Fin l]→L[ℝ] F₂) (u : E) (w : Fin l → E) (hw : ∀ i, α ![w i] = 0) :

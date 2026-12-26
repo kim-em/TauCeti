@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Uniformizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete regularity of topological groups
@@ -15,15 +18,16 @@ The right uniformity of a topological group induces its original topology. Unifo
 therefore makes every topological group completely regular, and a T0 topological group is T35.
 The additive counterparts use the corresponding right uniformity.
 
-A topological group is also Hausdorff as soon as some map to a `T1` space, continuous at `1`,
-separates `1` from the points near it
-(`IsTopologicalGroup.t2Space_of_continuousAt_of_eventually_ne`), for instance a map with a left
-inverse near `1` (`IsTopologicalGroup.t2Space_of_continuousAt_of_eventually_eq`).
+A topological group is also Hausdorff as soon as some map to a $`T_1` space, continuous at $`1`,
+separates $`1` from the points near it
+({forward}`IsTopologicalGroup.t2Space_of_continuousAt_of_eventually_ne`), for instance a map with a
+left inverse near $`1` ({forward}`IsTopologicalGroup.t2Space_of_continuousAt_of_eventually_eq`).
 
 ## References
 
-* Mathlib, `Topology/Algebra/IsUniformGroup/Defs.lean`, the right uniformity.
-* Mathlib, `Topology/UniformSpace/Uniformizable.lean`, complete regularity of uniform spaces.
+* Mathlib, {module}`Mathlib.Topology.Algebra.IsUniformGroup.Defs`, the right uniformity.
+* Mathlib, {module}`Mathlib.Topology.UniformSpace.Uniformizable`, complete regularity of uniform
+  spaces.
 -/
 
 public section
@@ -34,10 +38,10 @@ namespace IsTopologicalGroup
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- A topological group is Hausdorff if some map `φ` to a `T1` space is continuous at `1` and takes
-at points `x ≠ 1` near `1` a value other than `φ 1`. -/
-@[to_additive /-- A topological additive group is Hausdorff if some map `φ` to a `T1` space is
-continuous at `0` and takes at points `x ≠ 0` near `0` a value other than `φ 0`. -/]
+/-- A topological group is Hausdorff if some map {lean}`φ` to a $`T_1` space is continuous at $`1`
+and takes at points $`x \ne 1` near $`1` a value other than {lean}`φ 1`. -/
+@[to_additive /-- A topological additive group is Hausdorff if some map {lean}`φ` to a $`T_1` space
+is continuous at $`0` and takes at points $`x \ne 0` near $`0` a value other than {lean}`φ 0`. -/]
 theorem t2Space_of_continuousAt_of_eventually_ne {X : Type*} [TopologicalSpace X] [T1Space X]
     {φ : G → X} (hφ : ContinuousAt φ 1) (h : ∀ᶠ x in 𝓝 (1 : G), x ≠ 1 → φ x ≠ φ 1) :
     T2Space G := by
@@ -48,10 +52,10 @@ theorem t2Space_of_continuousAt_of_eventually_ne {X : Type*} [TopologicalSpace X
   exact H _ (hφ.preimage_mem_nhds (isOpen_compl_singleton.mem_nhds (Ne.symm h0)))
     (Set.mem_singleton _)
 
-/-- A topological group is Hausdorff if some map `φ` to a `T1` space is continuous at `1` and has
-a left inverse `ψ` near `1`. -/
-@[to_additive /-- A topological additive group is Hausdorff if some map `φ` to a `T1` space is
-continuous at `0` and has a left inverse `ψ` near `0`. -/]
+/-- A topological group is Hausdorff if some map {lean}`φ` to a $`T_1` space is continuous at $`1`
+and has a left inverse {lean}`ψ` near $`1`. -/
+@[to_additive /-- A topological additive group is Hausdorff if some map {lean}`φ` to a $`T_1` space
+is continuous at $`0` and has a left inverse {lean}`ψ` near $`0`. -/]
 theorem t2Space_of_continuousAt_of_eventually_eq {X : Type*} [TopologicalSpace X] [T1Space X]
     {φ : G → X} {ψ : X → G} (hφ : ContinuousAt φ 1) (h : ∀ᶠ x in 𝓝 (1 : G), ψ (φ x) = x) :
     T2Space G :=

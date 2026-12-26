@@ -8,50 +8,54 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Zero
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.CohomFp
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.ThreeTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Euler formulas for the dimensions of `Hⁱ(-, 𝔽_p)`
+# The Euler formulas for the dimensions of $`H^i(-, \mathbb{F}_p)`
 
-Let `G` be a topologically finitely generated pro-`p` group and `U` an open subgroup. This file
-states the two-term and the three-term Euler formulas as identities between the `𝔽_p`-dimensions
-of the cohomology groups `Hⁱ(-, 𝔽_p) = cohomFp p - i` with trivial coefficients, with the
-alternating sums taken in `ℤ`:
+Let $`G` be a topologically finitely generated pro-$`p` group and $`U` an open subgroup. This file
+states the two-term and the three-term Euler formulas as identities between the
+$`\mathbb{F}_p`-dimensions of the cohomology groups
+$`H^i(-, \mathbb{F}_p) = \operatorname{cohomFp}(p) - i` with trivial coefficients, with the
+alternating sums taken in $`\mathbb{Z}`:
 
-```text
+```
 dim H⁰(U) - dim H¹(U) = [G : U] * (dim H⁰(G) - dim H¹(G))                       (cd_p G ≤ 1),
 dim H⁰(U) - dim H¹(U) + dim H²(U) = [G : U] * (dim H⁰(G) - dim H¹(G) + dim H²(G)) (cd_p G ≤ 2).
 ```
 
-All the spaces involved are finite-dimensional: `H⁰(-, 𝔽_p) ≅ 𝔽_p` has dimension one
-(`TauCeti.finrank_cohomFp_zero`); `H¹(-, 𝔽_p)` is finite-dimensional of dimension the topological
-generator rank (`TauCeti.IsProP.finite_cohomFp_one_iff`, `TauCeti.IsProP.finrank_cohomFp_one`),
-and `U` is topologically finitely generated with `G`; and in the three-term formula `H²(G, 𝔽_p)`
-is finite by hypothesis, which makes `H²(U, 𝔽_p)` finite
-(`TauCeti.IsProP.finite_cohomFp_openSubgroup`). The hypothesis on `H²(G, 𝔽_p)` is not
-redundant: topological finite generation bounds `H⁰` and `H¹` only, and `dim H²(G, 𝔽_p)` is the
-relation rank of `G`.
+All the spaces involved are finite-dimensional: $`H^0(-, \mathbb{F}_p) \cong \mathbb{F}_p` has
+dimension one ({name}`TauCeti.finrank_cohomFp_zero`); $`H^1(-, \mathbb{F}_p)` is finite-dimensional
+of dimension the topological generator rank ({name}`TauCeti.IsProP.finite_cohomFp_one_iff`,
+{name}`TauCeti.IsProP.finrank_cohomFp_one`), and $`U` is topologically finitely generated with $`G`;
+and in the three-term formula $`H^2(G, \mathbb{F}_p)` is finite by hypothesis, which makes
+$`H^2(U, \mathbb{F}_p)` finite ({name}`TauCeti.IsProP.finite_cohomFp_openSubgroup`). The hypothesis
+on $`H^2(G, \mathbb{F}_p)` is not redundant: topological finite generation bounds $`H^0` and $`H^1`
+only, and $`\dim H^2(G, \mathbb{F}_p)` is the relation rank of $`G`.
 
 The formulas are the generator-rank identities of
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.Basic` and
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.ThreeTerm`, read through these
-dimension counts. For a free pro-`p` group of finite rank the two-term formula is the Schreier
-index formula; for a Demushkin group, where `dim H⁰ = dim H² = 1`, the three-term formula is the
-rank formula `d(U) - 2 = [G : U] * (d(G) - 2)` of an open subgroup.
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.Basic` and
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.ThreeTerm`, read through
+these dimension counts. For a free pro-$`p` group of finite rank the two-term formula is the
+Schreier index formula; for a Demushkin group, where $`\dim H^0 = \dim H^2 = 1`, the three-term
+formula is the rank formula $`d(U) - 2 = [G : U] \cdot (d(G) - 2)` of an open subgroup.
 
 ## Main results
 
-* `TauCeti.IsProP.finrank_cohomFp_zero_sub_finrank_cohomFp_one_openSubgroup` and its form
-  `TauCeti.CohomologicalDimensionLE.finrank_cohomFp_zero_sub_finrank_cohomFp_one_openSubgroup`
-  under `cd_p G ≤ 1`: the two-term Euler formula.
-* `finrank_cohomFp_zero_sub_finrank_cohomFp_one_add_finrank_cohomFp_two_openSubgroup`, in the
-  namespace `TauCeti.IsProP` and, under `cd_p G ≤ 2`, in `TauCeti.CohomologicalDimensionLE`: the
-  three-term Euler formula.
+* {forward}`TauCeti.IsProP.finrank_cohomFp_zero_sub_finrank_cohomFp_one_openSubgroup` and its form
+  {forward}`TauCeti.CohomologicalDimensionLE.finrank_cohomFp_zero_sub_finrank_cohomFp_one_openSubgroup`
+  under $`cd_p G \le 1`: the two-term Euler formula.
+* {forward}`TauCeti.IsProP.finrank_cohomFp_zero_sub_finrank_cohomFp_one_add_finrank_cohomFp_two_openSubgroup`,
+  in the namespace {name}`TauCeti.IsProP` and, under $`cd_p G \le 2`, in
+  {name}`TauCeti.CohomologicalDimensionLE`: the three-term Euler formula.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §4.1.
-* H. Koch, *Galois Theory of `p`-Extensions*, §5.4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. III §3.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §4.1.
+* H. Koch, _Galois Theory of $`p`-Extensions_, §5.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. III §3.
 -/
 
 public section
@@ -75,16 +79,16 @@ variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     (∀ (g : G) (a : A), g • a = a) → Subsingleton (H2 G A))
 include hG hfg h2
 
-/-- **The two-term Euler formula.** Let `G` be a topologically finitely generated profinite pro-`p`
-group whose explicit `H²` vanishes on the discrete modules of order `p` with trivial action, and
-let `U` be an open subgroup. Then, in `ℤ`,
+/-- *The two-term Euler formula.* Let {lean}`G` be a topologically finitely generated profinite
+pro-{lean}`p` group whose explicit $`H^2` vanishes on the discrete modules of order {lean}`p` with
+trivial action, and let {lean}`U` be an open subgroup. Then, in $`\mathbb{Z}`,
 
-```text
+```
 dim H⁰(U, 𝔽_p) - dim H¹(U, 𝔽_p) = [G : U] * (dim H⁰(G, 𝔽_p) - dim H¹(G, 𝔽_p)).
 ```
 
-The four spaces are finite-dimensional: `H⁰` always, and `H¹` because `G` and `U` are
-topologically finitely generated (`TauCeti.IsProP.finite_cohomFp_one_iff`). -/
+The four spaces are finite-dimensional: $`H^0` always, and $`H^1` because {lean}`G` and {lean}`U`
+are topologically finitely generated ({name}`TauCeti.IsProP.finite_cohomFp_one_iff`). -/
 theorem finrank_cohomFp_zero_sub_finrank_cohomFp_one_openSubgroup (U : OpenSubgroup G) :
     (Module.finrank (ZMod p) (cohomFp p U.toSubgroup 0) : ℤ) -
         Module.finrank (ZMod p) (cohomFp p U.toSubgroup 1) =
@@ -108,17 +112,18 @@ variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
   [Finite (cohomFp p G 2)]
 include hG hfg h3
 
-/-- **The three-term Euler formula.** Let `G` be a topologically finitely generated profinite
-pro-`p` group whose canonical `H³` vanishes on the discrete modules of order `p` with trivial
-action, with `H²(G, 𝔽_p)` finite, and let `U` be an open subgroup. Then, in `ℤ`,
+/-- *The three-term Euler formula.* Let {lean}`G` be a topologically finitely generated profinite
+pro-{lean}`p` group whose canonical $`H^3` vanishes on the discrete modules of order {lean}`p` with
+trivial action, with $`H^2(G, \mathbb{F}_p)` finite, and let {lean}`U` be an open subgroup. Then, in
+$`\mathbb{Z}`,
 
-```text
+```
 dim H⁰(U) - dim H¹(U) + dim H²(U) = [G : U] * (dim H⁰(G) - dim H¹(G) + dim H²(G)),
 ```
 
-for the cohomology with trivial coefficients `𝔽_p`. The six spaces are finite-dimensional: `H⁰`
-always, `H¹` because `G` and `U` are topologically finitely generated, and `H²(U, 𝔽_p)` by
-`TauCeti.IsProP.finite_cohomFp_openSubgroup`. -/
+for the cohomology with trivial coefficients $`\mathbb{F}_p`. The six spaces are finite-dimensional:
+$`H^0` always, $`H^1` because {lean}`G` and {lean}`U` are topologically finitely generated, and
+$`H^2(U, \mathbb{F}_p)` by {name}`TauCeti.IsProP.finite_cohomFp_openSubgroup`. -/
 theorem finrank_cohomFp_zero_sub_finrank_cohomFp_one_add_finrank_cohomFp_two_openSubgroup
     (U : OpenSubgroup G) :
     (Module.finrank (ZMod p) (cohomFp p U.toSubgroup 0) : ℤ) -
@@ -148,9 +153,11 @@ namespace CohomologicalDimensionLE
 variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
 include hG hfg
 
-/-- **The two-term Euler formula under `cd_p G ≤ 1`.** For a topologically finitely generated
-profinite pro-`p` group `G` with `cd_p G ≤ 1` and an open subgroup `U`, in `ℤ`:
-`dim H⁰(U, 𝔽_p) - dim H¹(U, 𝔽_p) = [G : U] * (dim H⁰(G, 𝔽_p) - dim H¹(G, 𝔽_p))`. -/
+/-- *The two-term Euler formula under $`cd_p G \le 1`.* For a topologically finitely generated
+profinite pro-{lean}`p` group {lean}`G` with $`cd_p G \le 1` and an open subgroup {lean}`U`, in
+$`\mathbb{Z}`:
+$`\dim H^0(U, \mathbb{F}_p) - \dim H^1(U, \mathbb{F}_p) = [G : U] \cdot (\dim H^0(G, \mathbb{F}_p) - \dim H^1(G, \mathbb{F}_p))`.
+-/
 theorem finrank_cohomFp_zero_sub_finrank_cohomFp_one_openSubgroup
     (hcd : CohomologicalDimensionLE.{u} p G 1) (U : OpenSubgroup G) :
     (Module.finrank (ZMod p) (cohomFp p U.toSubgroup 0) : ℤ) -
@@ -161,11 +168,11 @@ theorem finrank_cohomFp_zero_sub_finrank_cohomFp_one_openSubgroup
     (fun A _ _ _ _ _ _ hA _ ↦ hcd.subsingleton_H2 A
       (IsAddPGroup.of_card (hA.trans (pow_one p).symm))) U
 
-/-- **The three-term Euler formula under `cd_p G ≤ 2`.** For a topologically finitely generated
-profinite pro-`p` group `G` with `cd_p G ≤ 2` and `H²(G, 𝔽_p)` finite, and an open
-subgroup `U`, in `ℤ`:
-`dim H⁰(U) - dim H¹(U) + dim H²(U) = [G : U] * (dim H⁰(G) - dim H¹(G) + dim H²(G))` for the
-cohomology with trivial coefficients `𝔽_p`. -/
+/-- *The three-term Euler formula under $`cd_p G \le 2`.* For a topologically finitely generated
+profinite pro-{lean}`p` group {lean}`G` with $`cd_p G \le 2` and $`H^2(G, \mathbb{F}_p)` finite, and
+an open subgroup {lean}`U`, in $`\mathbb{Z}`:
+$`\dim H^0(U) - \dim H^1(U) + \dim H^2(U) = [G : U] \cdot (\dim H^0(G) - \dim H^1(G) + \dim H^2(G))`
+for the cohomology with trivial coefficients $`\mathbb{F}_p`. -/
 theorem finrank_cohomFp_zero_sub_finrank_cohomFp_one_add_finrank_cohomFp_two_openSubgroup
     (hcd : CohomologicalDimensionLE.{u} p G 2) [Finite (cohomFp p G 2)]
     (U : OpenSubgroup G) :

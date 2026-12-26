@@ -12,79 +12,83 @@ public import TauCeti.RepresentationTheory.Compact.Averaging
 public import TauCeti.Topology.Algebra.GroupAction.Orbit.Trivialization
 import Mathlib.Analysis.Complex.Tietze
 import TauCeti.Topology.Circle.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character averages and local triviality of free torus actions
 
-Let a compact group `T` act continuously on a space `X`. For a character `χ : T → 𝕊¹` and a
-function `f : X → ℂ`, the *character average*
-`F x = ∫ t, χ(t⁻¹) * f (t • x)`, against normalized Haar measure, is `χ`-equivariant:
-`F (g • x) = χ g * F x`. It is continuous when `χ` and `f` are, and `F x = 1` when `f` restricts
-to `χ` on the orbit of `x`. Where `F` does not vanish, its phase `F / ‖F‖` is a continuous
-`χ`-equivariant map to the circle.
+Let a compact group $`T` act continuously on a space $`X`. For a character
+$`\chi : T \to \mathbb{S}^1` and a function $`f : X \to \mathbb{C}`, the _character average_
+$`F(x) = \int \chi(t^{-1}) \cdot f(t \cdot x) \, dt`, against normalized Haar measure, is
+$`\chi`-equivariant: $`F(g \cdot x) = \chi(g) \cdot F(x)`. It is continuous when $`\chi` and $`f`
+are, and $`F(x) = 1` when $`f` restricts to $`\chi` on the orbit of $`x`. Where $`F` does not
+vanish, its phase $`F / \|F\|` is a continuous $`\chi`-equivariant map to the circle.
 
-**Orbits with stabilizers.** Let `X` be normal and Hausdorff. A continuous `χ`-equivariant `F`
-with `F x₀ ≠ 0` forces `χ` to be trivial on the stabilizer `S` of `x₀`, since
-`F x₀ = F (s • x₀) = χ s * F x₀` for `s ∈ S`. Conversely, if `χ` is trivial on `S`, then `χ` is
-constant on the cosets `t S`, so `t • x₀ ↦ χ t` is a continuous function on the orbit, which is
-closed. Extending it by the Tietze extension theorem and averaging the extension against `χ` gives
-such an `F`, with `F x₀ = 1`. Hence the continuous characters of `T` that occur as weights of
-equivariant functions not vanishing at `x₀` are exactly those trivial on its stabilizer. By
-compactness, a compact set `K` whose points `x` carry characters `χ x` trivial on their stabilizers
-is covered by finitely many of the invariant open sets `{F ≠ 0}`, on each of which the phase of `F`
-is an equivariant map to the circle of weight `χ x`. For a torus action, choosing at each point
-of a compact set without fixed points a nonzero weight trivial on its stabilizer, this is a finite
-cover of the set by invariant open sets carrying equivariant circle maps of nonzero weights. Such
-covers are where the localization of the equivariant cohomology of a torus action at its fixed
-points starts (Atiyah–Bott, §3; Quillen, §§2–4): a first Chern class of weight `χ` vanishes on the
-Borel construction of a space with an equivariant circle map of weight `χ`.
+*Orbits with stabilizers.* Let $`X` be normal and Hausdorff. A continuous $`\chi`-equivariant $`F`
+with $`F x_0 \ne 0` forces $`\chi` to be trivial on the stabilizer $`S` of $`x_0`, since
+$`F(x_0) = F(s \cdot x_0) = \chi(s) \cdot F(x_0)` for $`s \in S`. Conversely, if $`\chi` is trivial
+on $`S`, then $`\chi` is constant on the cosets $`t S`, so $`t \cdot x_0 \mapsto \chi t` is a
+continuous function on the orbit, which is closed. Extending it by the Tietze extension theorem and
+averaging the extension against $`\chi` gives such an $`F`, with $`F x_0 = 1`. Hence the continuous
+characters of $`T` that occur as weights of equivariant functions not vanishing at $`x_0` are
+exactly those trivial on its stabilizer. By compactness, a compact set $`K` whose points $`x` carry
+characters $`\chi x` trivial on their stabilizers is covered by finitely many of the invariant open
+sets $`\{F \ne 0\}`, on each of which the phase of $`F` is an equivariant map to the circle of
+weight $`\chi x`. For a torus action, choosing at each point of a compact set without fixed points a
+nonzero weight trivial on its stabilizer, this is a finite cover of the set by invariant open sets
+carrying equivariant circle maps of nonzero weights. Such covers are where the localization of the
+equivariant cohomology of a torus action at its fixed points starts (Atiyah–Bott, §3; Quillen,
+§§2–4): a first Chern class of weight $`\chi` vanishes on the Borel construction of a space with an
+equivariant circle map of weight $`\chi`.
 
-When `T` is a torus, given with a continuous isomorphism `T ≃ (ι → 𝕊¹)` for a finite `ι`, and
-`X` is normal and Hausdorff, this gives local triviality of the orbit projection near every orbit
-with trivial stabilizers.
-The orbit of such a point `x₀` is a closed copy of `T`. Extend each coordinate character from it
-by the Tietze extension theorem, and average the extension against the same character. The
-resulting functions `F_j` are nonzero near `x₀`, and their phases `F_j / |F_j|` assemble to a
-continuous equivariant map `u` into `T` on a saturated open neighbourhood of `x₀`. Then
-`TauCeti.orbitTrivialization` turns `u` into a principal `T`-bundle chart of `X → X ⧸ T`.
-No local compactness of `X` is assumed.
+When $`T` is a torus, given with a continuous isomorphism $`T \simeq (\iota \to \mathbb{S}^1)` for a
+finite $`\iota`, and $`X` is normal and Hausdorff, this gives local triviality of the orbit
+projection near every orbit with trivial stabilizers. The orbit of such a point $`x_0` is a closed
+copy of $`T`. Extend each coordinate character from it by the Tietze extension theorem, and average
+the extension against the same character. The resulting functions $`F_j` are nonzero near $`x_0`,
+and their phases $`F_j / |F_j|` assemble to a continuous equivariant map $`u` into $`T` on a
+saturated open neighbourhood of $`x_0`. Then {name}`TauCeti.orbitTrivialization` turns $`u` into a
+principal $`T`-bundle chart of $`X \to X / T`. No local compactness of $`X` is assumed.
 
 This is the torus case of Gleason's averaging argument for local cross-sections of free actions
-of compact Lie groups (A. M. Gleason, *Spaces with a compact Lie group of transformations*,
+of compact Lie groups (A. M. Gleason, _Spaces with a compact Lie group of transformations_,
 Proc. Amer. Math. Soc. 1 (1950), 35–43), where matrix coefficients of a faithful representation
 are extended from an orbit and averaged; for a torus the coordinate characters suffice.
 
 ## Main definitions and results
 
-* `TauCeti.characterAverage`: the character average `x ↦ ∫ t, χ(t⁻¹) * f (t • x)`.
-* `TauCeti.characterAverage_smul`, `TauCeti.continuous_characterAverage` and
-  `TauCeti.characterAverage_eq_one`: equivariance, continuity and normalization.
-* `TauCeti.exists_continuousMap_apply_smul_eq`: a continuous function on a compact group,
+* {forward}`TauCeti.characterAverage`: the character average
+  $`x \mapsto \int \chi(t^{-1}) \cdot f(t \cdot x) \, dt`.
+* {forward}`TauCeti.characterAverage_smul`, {forward}`TauCeti.continuous_characterAverage` and
+  {forward}`TauCeti.characterAverage_eq_one`: equivariance, continuity and normalization.
+* {forward}`TauCeti.exists_continuousMap_apply_smul_eq`: a continuous function on a compact group,
   constant on the cosets of the stabilizer of a point, extends from its orbit to the whole normal
   space.
-* `TauCeti.nonvanishingSubMulAction`: the invariant set where a function of weight `χ` does not
-  vanish.
-* `TauCeti.exists_continuousOn_phase_smul_eq_mul`: the phase of a continuous equivariant function
-  is a continuous equivariant circle map where the function does not vanish.
-* `TauCeti.exists_continuous_smul_eq_mul_ne_zero_iff`: a continuous character is the weight of a
-  continuous equivariant function not vanishing at `x₀` exactly when it is trivial on the
-  stabilizer of `x₀`.
-* `IsCompact.exists_finset_smul_eq_mul_ne_zero`: finitely many such functions have no common zero
-  on a compact set.
-* `TauCeti.exists_continuousOn_smul_eq_mul_of_stabilizer_eq_bot`: near a point with trivial
+* {forward}`TauCeti.nonvanishingSubMulAction`: the invariant set where a function of weight $`\chi`
+  does not vanish.
+* {forward}`TauCeti.exists_continuousOn_phase_smul_eq_mul`: the phase of a continuous equivariant
+  function is a continuous equivariant circle map where the function does not vanish.
+* {forward}`TauCeti.exists_continuous_smul_eq_mul_ne_zero_iff`: a continuous character is the weight
+  of a continuous equivariant function not vanishing at $`x_0` exactly when it is trivial on the
+  stabilizer of $`x_0`.
+* {forward}`IsCompact.exists_finset_smul_eq_mul_ne_zero`: finitely many such functions have no
+  common zero on a compact set.
+* {forward}`TauCeti.exists_continuousOn_smul_eq_mul_of_stabilizer_eq_bot`: near a point with trivial
   stabilizer, a torus action admits a continuous equivariant map to the torus on a saturated open
   neighbourhood.
-* `TauCeti.exists_trivialization_of_stabilizer_eq_bot` and
-  `TauCeti.exists_trivialization_of_forall_stabilizer_eq_bot`: the orbit projection of a torus
-  action is locally trivial near such points, and everywhere for a free action.
+* {forward}`TauCeti.exists_trivialization_of_stabilizer_eq_bot` and
+  {forward}`TauCeti.exists_trivialization_of_forall_stabilizer_eq_bot`: the orbit projection of a
+  torus action is locally trivial near such points, and everywhere for a free action.
 
 ## References
 
-* A. M. Gleason, *Spaces with a compact Lie group of transformations*, Proc. Amer. Math. Soc. 1
+* A. M. Gleason, _Spaces with a compact Lie group of transformations_, Proc. Amer. Math. Soc. 1
   (1950), 35–43.
-* M. F. Atiyah and R. Bott, *The moment map and equivariant cohomology*, Topology 23 (1984), 1–28,
+* M. F. Atiyah and R. Bott, _The moment map and equivariant cohomology_, Topology 23 (1984), 1–28,
   §3.
-* D. Quillen, *The spectrum of an equivariant cohomology ring I*, Ann. of Math. 94 (1971),
+* D. Quillen, _The spectrum of an equivariant cohomology ring I_, Ann. of Math. 94 (1971),
   549–572, §§2–4.
 -/
 
@@ -99,9 +103,10 @@ section Average
 variable {T X : Type*} [Group T] [TopologicalSpace T] [IsTopologicalGroup T] [CompactSpace T]
   [MeasurableSpace T] [BorelSpace T] [MulAction T X]
 
-/-- The average of `f` along `T`-orbits, twisted by a character `χ`:
-`characterAverage χ f x = ∫ t, χ(t⁻¹) * f (t • x)` against normalized Haar measure on the
-compact group `T`. It is `χ`-equivariant (`characterAverage_smul`). -/
+/-- The average of {lean}`f` along {lean}`T`-orbits, twisted by a character {lean}`χ`:
+$`\operatorname{characterAverage}(\chi, f, x) = \int \chi(t^{-1}) \cdot f(t \cdot x) \, dt` against
+normalized Haar measure on the compact group {lean}`T`. It is {lean}`χ`-equivariant
+({forward}`characterAverage_smul`). -/
 noncomputable def characterAverage (χ : T →* Circle) (f : X → ℂ) (x : X) : ℂ :=
   ∫ t, (χ t⁻¹ : ℂ) * f (t • x) ∂haarProb T
 
@@ -110,7 +115,7 @@ theorem characterAverage_def (χ : T →* Circle) (f : X → ℂ) (x : X) :
     characterAverage χ f x = ∫ t, (χ t⁻¹ : ℂ) * f (t • x) ∂haarProb T :=
   (rfl)
 
-/-- The character average transforms by the character: `F (g • x) = χ g * F x`. -/
+/-- The character average transforms by the character: $`F(g \cdot x) = \chi(g) \cdot F(x)`. -/
 @[simp]
 theorem characterAverage_smul (χ : T →* Circle) (f : X → ℂ) (g : T) (x : X) :
     characterAverage χ f (g • x) = χ g * characterAverage χ f x := by
@@ -119,7 +124,7 @@ theorem characterAverage_smul (χ : T →* Circle) (f : X → ℂ) (g : T) (x : 
   congr 1 with t
   simp [mul_smul, ← mul_assoc]
 
-/-- The character average of `f` is `1` at a point on whose orbit `f` restricts to the
+/-- The character average of {lean}`f` is $`1` at a point on whose orbit {lean}`f` restricts to the
 character. -/
 theorem characterAverage_eq_one (χ : T →* Circle) {f : X → ℂ} {x : X}
     (hf : ∀ t : T, f (t • x) = χ t) : characterAverage χ f x = 1 := by
@@ -147,9 +152,9 @@ variable {T : Type*} {X : Type u} {Y : Type v} [Group T] [TopologicalSpace T] [C
   [TopologicalSpace X] [NormalSpace X] [T2Space X] [MulAction T X] [ContinuousSMul T X]
   [TopologicalSpace Y] [TietzeExtension.{u, v} Y]
 
-/-- A continuous function `h` on a compact group which is constant on the cosets `t S` of the
-stabilizer `S` of `x₀` extends from the orbit of `x₀` to the whole normal Hausdorff space:
-`f (t • x₀) = h t`. -/
+/-- A continuous function {lean}`h` on a compact group which is constant on the cosets $`t S` of the
+stabilizer $`S` of {lean}`x₀` extends from the orbit of {lean}`x₀` to the whole normal Hausdorff
+space: $`f (t \cdot x_0) = h t`. -/
 theorem exists_continuousMap_apply_smul_eq {x₀ : X} (h : C(T, Y))
     (hh : ∀ t, ∀ s ∈ stabilizer T x₀, h (t * s) = h t) :
     ∃ f : C(X, Y), ∀ t : T, f (t • x₀) = h t := by
@@ -174,8 +179,8 @@ section Nonvanishing
 
 variable {T X : Type*} [Monoid T] [MulAction T X] {χ : T →* Circle} {F : X → ℂ}
 
-/-- The invariant set `{F ≠ 0}` of a function `F : X → ℂ` of weight `χ`, that is
-`F (g • x) = χ g * F x`, as a `SubMulAction`. -/
+/-- The invariant set $`\{F \ne 0\}` of a function $`F : X \to \mathbb{C}` of weight {lean}`χ`, that
+is $`F(g \cdot x) = \chi(g) \cdot F(x)`, as a {name}`SubMulAction`. -/
 def nonvanishingSubMulAction (hFχ : ∀ (g : T) (x : X), F (g • x) = χ g * F x) :
     SubMulAction T X where
   carrier := {x | F x ≠ 0}
@@ -197,9 +202,9 @@ section Phase
 
 variable {T X : Type*} [Monoid T] [MulAction T X] [TopologicalSpace X]
 
-/-- The phase `F / ‖F‖` of a continuous `χ`-equivariant function `F : X → ℂ` is a circle-valued
-map which is continuous and `χ`-equivariant on the set where `F` does not vanish. That set is
-open, and invariant by the equivariance of `F`. -/
+/-- The phase $`F / \|F\|` of a continuous {lean}`χ`-equivariant function $`F : X \to \mathbb{C}` is
+a circle-valued map which is continuous and {lean}`χ`-equivariant on the set where {lean}`F` does
+not vanish. That set is open, and invariant by the equivariance of {lean}`F`. -/
 theorem exists_continuousOn_phase_smul_eq_mul {χ : T →* Circle} {F : X → ℂ} (hF : Continuous F)
     (hFχ : ∀ (g : T) (x : X), F (g • x) = χ g * F x) :
     ∃ u : X → Circle, ContinuousOn u {x | F x ≠ 0} ∧
@@ -226,9 +231,9 @@ section Stabilizer
 variable {T X : Type*} [Group T] [TopologicalSpace T] [IsTopologicalGroup T] [CompactSpace T]
   [TopologicalSpace X] [NormalSpace X] [T2Space X] [MulAction T X] [ContinuousSMul T X]
 
-/-- Let `χ` be a continuous character of a compact group which is trivial on the stabilizer of
-`x₀`. Then some continuous function `f` on the whole normal Hausdorff space has character average
-`1` at `x₀`. -/
+/-- Let {lean}`χ` be a continuous character of a compact group which is trivial on the stabilizer of
+{lean}`x₀`. Then some continuous function $`f` on the whole normal Hausdorff space has character
+average $`1` at {lean}`x₀`. -/
 theorem exists_continuousMap_characterAverage_eq_one [MeasurableSpace T] [BorelSpace T]
     {χ : T →* Circle} (hχ : Continuous χ) {x₀ : X} (hx₀ : ∀ s ∈ stabilizer T x₀, χ s = 1) :
     ∃ f : C(X, ℂ), characterAverage χ f x₀ = 1 := by
@@ -237,9 +242,9 @@ theorem exists_continuousMap_characterAverage_eq_one [MeasurableSpace T] [BorelS
     fun t s hs ↦ by simp only [ContinuousMap.coe_mk, map_mul, hx₀ s hs, mul_one]
   exact ⟨f, characterAverage_eq_one χ hf⟩
 
-/-- A continuous character `χ` of a compact group is the weight of a continuous equivariant
-function `F : X → ℂ`, `F (g • x) = χ g * F x`, which does not vanish at `x₀` exactly when `χ` is
-trivial on the stabilizer of `x₀`. -/
+/-- A continuous character {lean}`χ` of a compact group is the weight of a continuous equivariant
+function $`F : X \to \mathbb{C}`, $`F(g \cdot x) = \chi(g) \cdot F(x)`, which does not vanish at
+{lean}`x₀` exactly when {lean}`χ` is trivial on the stabilizer of {lean}`x₀`. -/
 theorem exists_continuous_smul_eq_mul_ne_zero_iff {χ : T →* Circle} (hχ : Continuous χ)
     {x₀ : X} :
     (∃ F : X → ℂ, Continuous F ∧ (∀ (g : T) (x : X), F (g • x) = χ g * F x) ∧ F x₀ ≠ 0) ↔
@@ -253,13 +258,13 @@ theorem exists_continuous_smul_eq_mul_ne_zero_iff {χ : T →* Circle} (hχ : Co
     exact ⟨characterAverage χ f, continuous_characterAverage hχ f.continuous,
       characterAverage_smul χ f, by simp [hf]⟩
 
-/-- **Finite covers by weight functions.** Let `K` be a compact subset of a normal Hausdorff
-space with a continuous action of a compact group, and attach to each point `x ∈ K` a continuous
-character `χ x` trivial on the stabilizer of `x`. Then there are finitely many points `x ∈ s`
-of `K` and continuous `χ x`-equivariant functions `F x : X → ℂ` which have no common zero on
-`K`. The sets where the `F x` do not vanish are invariant open sets covering `K`, and on each
-of them the phase of `F x` is an equivariant map to the circle
-(`TauCeti.exists_continuousOn_phase_smul_eq_mul`). -/
+/-- *Finite covers by weight functions.* Let {lean}`K` be a compact subset of a normal Hausdorff
+space with a continuous action of a compact group, and attach to each point $`x \in K` a continuous
+character $`\chi x` trivial on the stabilizer of $`x`. Then there are finitely many points
+$`x \in s` of {lean}`K` and continuous $`\chi x`-equivariant functions $`F x : X \to \mathbb{C}`
+which have no common zero on {lean}`K`. The sets where the $`F x` do not vanish are invariant open
+sets covering {lean}`K`, and on each of them the phase of $`F x` is an equivariant map to the circle
+({name}`TauCeti.exists_continuousOn_phase_smul_eq_mul`). -/
 theorem _root_.IsCompact.exists_finset_smul_eq_mul_ne_zero {K : Set X} (hK : IsCompact K)
     {χ : X → T →* Circle} (hχ : ∀ x ∈ K, Continuous (χ x))
     (hχK : ∀ x ∈ K, ∀ s ∈ stabilizer T x, χ x s = 1) :
@@ -287,9 +292,10 @@ section Torus
 variable {T X ι : Type*} [Group T] [TopologicalSpace T] [TopologicalSpace X] [MulAction T X]
   [ContinuousSMul T X] [Finite ι]
 
-/-- Near a point `x₀` with trivial stabilizer, a continuous action of a torus
-`T ≃ₜ* (ι → Circle)` on a normal Hausdorff space admits a continuous equivariant map `u` to `T`
-on a `T`-invariant open neighbourhood `V` of `x₀`, normalized by `u x₀ = 1`. -/
+/-- Near a point {lean}`x₀` with trivial stabilizer, a continuous action of a torus
+{lean}`T ≃ₜ* (ι → Circle)` on a normal Hausdorff space admits a continuous equivariant map $`u` to
+{lean}`T` on a {lean}`T`-invariant open neighbourhood $`V` of {lean}`x₀`, normalized by
+$`u x_0 = 1`. -/
 theorem exists_continuousOn_smul_eq_mul_of_stabilizer_eq_bot [NormalSpace X] [T2Space X]
     (e : T ≃ₜ* (ι → Circle)) {x₀ : X} (hx₀ : stabilizer T x₀ = ⊥) :
     ∃ V : Set X, IsOpen V ∧ x₀ ∈ V ∧ (∀ g : T, ∀ x ∈ V, g • x ∈ V) ∧
@@ -325,7 +331,7 @@ theorem exists_continuousOn_smul_eq_mul_of_stabilizer_eq_bot [NormalSpace X] [T2
     simp [hv_smul j g x (hx j), χ]
 
 /-- Near a point with trivial stabilizer, the orbit projection of a continuous torus action on a
-normal Hausdorff space is locally trivial: it has a principal `T`-bundle chart whose base
+normal Hausdorff space is locally trivial: it has a principal {lean}`T`-bundle chart whose base
 contains the orbit of the point. -/
 theorem exists_trivialization_of_stabilizer_eq_bot [NormalSpace X] [T2Space X]
     (e : T ≃ₜ* (ι → Circle)) {x₀ : X} (hx₀ : stabilizer T x₀ = ⊥) :
@@ -345,7 +351,7 @@ theorem exists_trivialization_of_stabilizer_eq_bot [NormalSpace X] [T2Space X]
   · rwa [Trivialization.mem_source, orbitTrivialization_baseSet] at hx
 
 /-- The orbit projection of a free continuous torus action on a normal Hausdorff space is
-locally trivial: every orbit lies in the base of a principal `T`-bundle chart. -/
+locally trivial: every orbit lies in the base of a principal {lean}`T`-bundle chart. -/
 theorem exists_trivialization_of_forall_stabilizer_eq_bot [NormalSpace X] [T2Space X]
     (e : T ≃ₜ* (ι → Circle)) (hfree : ∀ x : X, stabilizer T x = ⊥)
     (y : Quotient (orbitRel T X)) :

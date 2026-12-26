@@ -7,30 +7,35 @@ module
 
 public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import TauCeti.Topology.Algebra.Group.UCB.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion and the two uniform-continuity conventions
 
-`TauCeti.rightUcbSubalgebra 𝕜 G` consists of bounded continuous functions for which `f (x * u)`
-is uniformly close to `f x` as `u → 1`. This is uniform continuity for Mathlib's
-`IsTopologicalGroup.leftUniformSpace`, in contrast to `TauCeti.ucbSubalgebra 𝕜 G`, which uses the
-right uniformity. These spaces need not agree. The real space is `TauCeti.rightUcb G`, with
-carrier type `TauCeti.RightUCB G`.
+{name}`TauCeti.rightUcbSubalgebra` applied to 𝕜 and G consists of bounded continuous functions for
+which $`f(x \cdot u)` is uniformly close to $`f(x)` as $`u \to 1`. This is uniform continuity for
+Mathlib's {name}`IsTopologicalGroup.leftUniformSpace`, in contrast to
+{name}`TauCeti.ucbSubalgebra` applied to 𝕜 and G, which uses the right uniformity. These spaces
+need not agree. The real space is {name}`TauCeti.rightUcb` applied to G, with carrier type
+{name}`TauCeti.RightUCB` applied to G.
 
-Precomposition by inversion gives the algebra equivalence `TauCeti.ucbSubalgebra.invEquiv`
-between the two spaces over any normed field, with real specialization `TauCeti.UCB.invEquiv`.
-It preserves the supremum norm, and in the real
-case pointwise order, and exchanges left translation `f (g⁻¹ * ·)` with right translation
-`f (· * g)`. Thus function-space constructions can be transported between the two conventions
-without assuming that the group is a uniform group.
+Precomposition by inversion gives the algebra equivalence {forward}`TauCeti.ucbSubalgebra.invEquiv`
+between the two spaces over any normed field, with real specialization
+{forward}`TauCeti.UCB.invEquiv`. It preserves the supremum norm, and in the real case pointwise
+order, and exchanges left translation $`f(g^{-1} \cdot \cdot)` with right translation
+$`f(\cdot \cdot g)`. Thus function-space constructions can be transported between the two
+conventions without assuming that the group is a uniform group.
 
-The right-multiplication space is defined as the pullback of `ucbSubalgebra 𝕜 G`,
-so it inherits its algebra operations. The real space is closed under uniform limits.
-The comparison of uniformities reuses Mathlib's `UniformEquiv.inv`.
+The right-multiplication space is defined as the pullback of
+$`\operatorname{ucbSubalgebra}(\mathbb{k}, G)`, so it inherits its algebra operations. The real
+space is closed under uniform limits. The comparison of uniformities reuses Mathlib's
+{name}`UniformEquiv.inv`.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix A.3 and G.1.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix A.3 and G.1.
 -/
 
 public section
@@ -49,7 +54,7 @@ variable {𝕜 G : Type*} [NormedField 𝕜] [Group G] [TopologicalSpace G] [IsT
 variable (𝕜 G) in
 /-- The subalgebra of bounded continuous functions uniformly continuous under small right
 multiplication. Equivalently, precomposing with inversion gives an element of
-`ucbSubalgebra 𝕜 G`. -/
+{lean}`ucbSubalgebra 𝕜 G`. -/
 def rightUcbSubalgebra : Subalgebra 𝕜 (G →ᵇ 𝕜) :=
   (ucbSubalgebra 𝕜 G).comap
     { toFun := fun f => f.compContinuous ⟨Inv.inv, continuous_inv⟩
@@ -59,7 +64,7 @@ def rightUcbSubalgebra : Subalgebra 𝕜 (G →ᵇ 𝕜) :=
       map_add' := fun _ _ => rfl
       commutes' := fun _ => rfl }
 
-/-- Membership in the right-multiplication space is membership in `ucbSubalgebra 𝕜 G`
+/-- Membership in the right-multiplication space is membership in {lean}`ucbSubalgebra 𝕜 G`
 after inversion. -/
 theorem mem_rightUcbSubalgebra_iff_comp_inv {f : G →ᵇ 𝕜} :
     f ∈ rightUcbSubalgebra 𝕜 G ↔
@@ -113,7 +118,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 variable (G) in
 /-- The subalgebra of real bounded continuous functions uniformly continuous under small right
-multiplication, the case `𝕜 = ℝ` of `rightUcbSubalgebra 𝕜 G`. -/
+multiplication, the case $`\mathbb{k} = \mathbb{R}` of {name}`rightUcbSubalgebra` applied to 𝕜 and
+G. -/
 def rightUcb : Subalgebra ℝ (G →ᵇ ℝ) :=
   rightUcbSubalgebra ℝ G
 
@@ -123,11 +129,13 @@ multiplication, with the inherited supremum norm and pointwise order. -/
 abbrev RightUCB : Type _ := rightUcb G
 
 variable (G) in
-/-- `rightUcb G` is the case `𝕜 = ℝ` of `rightUcbSubalgebra 𝕜 G`. -/
+/-- {lean}`rightUcb G` is the case $`\mathbb{k} = \mathbb{R}` of {name}`rightUcbSubalgebra` applied
+to 𝕜 and G. -/
 theorem rightUcb_eq_rightUcbSubalgebra : rightUcb G = rightUcbSubalgebra ℝ G :=
   (rfl)
 
-/-- Membership in the real right-multiplication space is membership in `ucb G` after inversion. -/
+/-- Membership in the real right-multiplication space is membership in {lean}`ucb G` after
+inversion. -/
 theorem mem_rightUcb_iff_comp_inv {f : G →ᵇ ℝ} :
     f ∈ rightUcb G ↔ f.compContinuous ⟨Inv.inv, continuous_inv⟩ ∈ ucb G :=
   mem_rightUcbSubalgebra_iff_comp_inv
@@ -255,7 +263,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 -- ucb and rightUcb when matching the scalar-general evaluation and norm lemmas.
 variable (G) in
 /-- Precomposition by inversion identifies the real uniform-continuity spaces as algebras,
-the case `𝕜 = ℝ` of `ucbSubalgebra.invEquiv`. -/
+the case $`\mathbb{k} = \mathbb{R}` of {name}`ucbSubalgebra.invEquiv`. -/
 def invEquiv : UCB G ≃ₐ[ℝ] RightUCB G :=
   ucbSubalgebra.invEquiv ℝ G
 
@@ -293,8 +301,8 @@ theorem norm_invEquiv_symm (f : RightUCB G) :
   ucbSubalgebra.norm_invEquiv_symm f
 
 variable (G) in
-/-- Inversion as a real linear isometry equivalence, the case `𝕜 = ℝ` of
-`ucbSubalgebra.invLinearIsometryEquiv`. -/
+/-- Inversion as a real linear isometry equivalence, the case $`\mathbb{k} = \mathbb{R}` of
+{name}`ucbSubalgebra.invLinearIsometryEquiv`. -/
 def invLinearIsometryEquiv : UCB G ≃ₗᵢ[ℝ] RightUCB G :=
   ucbSubalgebra.invLinearIsometryEquiv ℝ G
 
@@ -316,14 +324,14 @@ theorem invEquiv_le_invEquiv_iff {f h : UCB G} :
   exact ((Equiv.inv G).surjective.forall
     (p := fun x => (f : G →ᵇ ℝ) x ≤ (h : G →ᵇ ℝ) x)).symm
 
-/-- Inversion exchanges left translation by `g` with right translation by `g`. -/
+/-- Inversion exchanges left translation by {lean}`g` with right translation by {lean}`g`. -/
 theorem invEquiv_leftTranslation (g : G) (f : UCB G) :
     (invEquiv G (leftTranslation g f) : G →ᵇ ℝ) =
       (invEquiv G f : G →ᵇ ℝ).compContinuous (ContinuousMap.mulRight g) := by
   ext x
   simp
 
-/-- Inversion exchanges right translation by `g` with left translation by `g`. -/
+/-- Inversion exchanges right translation by {lean}`g` with left translation by {lean}`g`. -/
 theorem invEquiv_rightTranslation (g : G) (f : UCB G) :
     (invEquiv G (rightTranslation g f) : G →ᵇ ℝ) =
       (invEquiv G f : G →ᵇ ℝ).compContinuous (ContinuousMap.mulLeft g⁻¹) := by

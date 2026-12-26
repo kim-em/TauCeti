@@ -15,52 +15,56 @@ import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Separation.Connected
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous sections of profinite quotients
 
-Let `G` be a profinite group — compact, totally disconnected, and topological, in the unbundled
-classes — and let `H` be a *closed* subgroup. This module proves that the quotient map
-`G → G ⧸ H` admits a continuous section normalized at the identity coset, and deduces the same
-for the projection `G ⧸ K → G ⧸ H` attached to a pair of subgroups `K ≤ H`.
+Let $`G` be a profinite group — compact, totally disconnected, and topological, in the unbundled
+classes — and let $`H` be a _closed_ subgroup. This module proves that the quotient map
+$`G \to G / H` admits a continuous section normalized at the identity coset, and deduces the same
+for the projection $`G / K \to G / H` attached to a pair of subgroups $`K \le H`.
 
-The proof produces a closed left transversal: a closed set meeting every left coset of `H` exactly
-once. Zorn's lemma, applied to the pairs `(K, C)` where `C` is a closed set meeting every left
-coset of `H` in exactly one coset of the subgroup `K ≤ H`, yields a minimal such pair; the
-refinement step shows a minimal pair has `K = ⊥`, which is exactly the transversal condition. That
-step is where the topology enters: an element `h ≠ 1` of
-`K` is separated from `1` by an open normal subgroup `N`, and the `N`-cosets inside a `K`-coset
-`xK` biject with the cosets of the image of `K` in the finite group `G ⧸ N`, so choosing one
-representative per coset there thins `C` down along a *clopen* condition, which preserves
-closedness. Passing to a chain also uses compactness: Cantor's intersection theorem shows that the
-intersection of a chain of such `C`'s still meets every coset.
+The proof produces a closed left transversal: a closed set meeting every left coset of $`H` exactly
+once. Zorn's lemma, applied to the pairs $`(K, C)` where $`C` is a closed set meeting every left
+coset of $`H` in exactly one coset of the subgroup $`K \le H`, yields a minimal such pair; the
+refinement step shows a minimal pair has $`K = \bot`, which is exactly the transversal condition.
+That step is where the topology enters: an element $`h \ne 1` of $`K` is separated from $`1` by an
+open normal subgroup $`N`, and the $`N`-cosets inside a $`K`-coset $`xK` biject with the cosets of
+the image of $`K` in the finite group $`G / N`, so choosing one representative per coset there thins
+$`C` down along a _clopen_ condition, which preserves closedness. Passing to a chain also uses
+compactness: Cantor's intersection theorem shows that the intersection of a chain of such $`C`'s
+still meets every coset.
 
 ## Main results
 
-* `Subgroup.exists_isClosed_isComplement_left`: a closed subgroup of a profinite group has
-  a closed left transversal, in Mathlib's sense `Subgroup.IsComplement`.
-* `TauCeti.exists_continuous_section`: the normalized continuous section `G ⧸ H → G`.
-* `TauCeti.exists_continuous_section_of_le`: the continuous section of `G ⧸ K → G ⧸ H` for `K ≤ H`.
-* `MonoidHom.exists_continuous_section_of_surjective` and its additive form
-  `AddMonoidHom.exists_continuous_section_of_surjective`: a continuous surjective homomorphism
-  from a profinite group onto a Hausdorff group has a normalized continuous section.
-* `TauCeti.exists_continuous_rightCosetFactorization`: the right-coset form, `g = w g * r g` with
-  `w g ∈ H` and `r g` depending only on the right coset `H * g`, both continuous, and normalized
-  by `w 1 = 1`.
+* {forward}`Subgroup.exists_isClosed_isComplement_left`: a closed subgroup of a profinite group has
+  a closed left transversal, in Mathlib's sense {name}`Subgroup.IsComplement`.
+* {forward}`TauCeti.exists_continuous_section`: the normalized continuous section $`G / H \to G`.
+* {forward}`TauCeti.exists_continuous_section_of_le`: the continuous section of $`G / K \to G / H`
+  for $`K \le H`.
+* {forward}`MonoidHom.exists_continuous_section_of_surjective` and its additive form
+  {forward}`AddMonoidHom.exists_continuous_section_of_surjective`: a continuous surjective
+  homomorphism from a profinite group onto a Hausdorff group has a normalized continuous section.
+* {forward}`TauCeti.exists_continuous_rightCosetFactorization`: the right-coset form,
+  $`g = w(g) \cdot r(g)` with $`w g \in H` and $`r(g)` depending only on the right coset
+  $`H \cdot g`, both continuous, and normalized by $`w(1) = 1`.
 
 ## Implementation notes
 
-The nearby false statement is that `G ⧸ H` is a projective object, so that *every* continuous
+The nearby false statement is that $`G / H` is a projective object, so that _every_ continuous
 surjection onto it splits: profinite spaces are projective only when they are extremally
 disconnected, and the section below genuinely uses the group structure of the fibres. None of this
-is needed when `H` is *open*: then `G ⧸ H` is discrete and `Quotient.out` is already continuous,
-which is how `Subgroup.exists_continuous_rightCosetFactorization_of_isOpen` is proved in the
-general quotient section module.
+is needed when $`H` is _open_: then $`G / H` is discrete and {name}`Quotient.out` is already
+continuous, which is how {name}`Subgroup.exists_continuous_rightCosetFactorization_of_isOpen` is
+proved in the general quotient section module.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Proposition 2.2.2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Proposition 2.2.2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Chapter I, §1, Exercise 4 (continuous sections of continuous surjections of profinite groups).
 -/
 
@@ -70,25 +74,27 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- `IsCosetSelection H K C` says that the closed set `C` meets every left coset of `H` in exactly
-one left coset of the subgroup `K ≤ H`. For `K = H` the set `C = Set.univ` qualifies, and for
-`K = ⊥` the condition says exactly that `C` is a left transversal of `H`; the proof of
-`Subgroup.exists_isClosed_isComplement_left` walks from the first to the second. -/
+/-- {lean}`IsCosetSelection H K C` says that the closed set {lean}`C` meets every left coset of
+{lean}`H` in exactly one left coset of the subgroup $`K \le H`. For $`K = H` the set
+{lean}`C = Set.univ` qualifies, and for $`K = \bot` the condition says exactly that {lean}`C` is a
+left transversal of {lean}`H`; the proof of {forward}`Subgroup.exists_isClosed_isComplement_left`
+walks from the first to the second. -/
 private structure IsCosetSelection (H K : Subgroup G) (C : Set G) : Prop where
-  /-- `C` is closed. -/
+  /-- {lean}`C` is closed. -/
   isClosed : IsClosed C
-  /-- The selected cosets are cosets of a subgroup of `H`. -/
+  /-- The selected cosets are cosets of a subgroup of {lean}`H`. -/
   le : K ≤ H
-  /-- `C` is a union of left cosets of `K`. -/
+  /-- {lean}`C` is a union of left cosets of {lean}`K`. -/
   mul_mem : ∀ x ∈ C, ∀ k ∈ K, x * k ∈ C
-  /-- `C` meets every left coset of `H`. -/
+  /-- {lean}`C` meets every left coset of {lean}`H`. -/
   exists_mem : ∀ g : G, ∃ x ∈ C, x⁻¹ * g ∈ H
-  /-- Two elements of `C` in the same left coset of `H` lie in the same left coset of `K`. -/
+  /-- Two elements of {lean}`C` in the same left coset of {lean}`H` lie in the same left coset of
+  {lean}`K`. -/
   inv_mul_mem : ∀ x ∈ C, ∀ y ∈ C, x⁻¹ * y ∈ H → x⁻¹ * y ∈ K
 
 omit [IsTopologicalGroup G] in
-/-- The whole group is a selection of `H`-cosets at the level `K = H`: the starting point of the
-Zorn argument. -/
+/-- The whole group is a selection of {lean}`H`-cosets at the level $`K = H`: the starting point of
+the Zorn argument. -/
 private theorem isCosetSelection_univ (H : Subgroup G) : IsCosetSelection H H Set.univ where
   isClosed := isClosed_univ
   le := le_rfl
@@ -140,11 +146,12 @@ private theorem isCosetSelection_sInter [CompactSpace G] {H : Subgroup G}
     exact (hc p hp).inv_mul_mem x (hx _ (Set.mem_image_of_mem _ hp)) y
       (hy _ (Set.mem_image_of_mem _ hp)) hxy
 
-/-- **The refinement step.** A selection whose level `K` is nontrivial is not minimal: separating
-`h ∈ K`, `h ≠ 1` from the identity by an open normal subgroup `N` and keeping, inside each coset
-of `K`, the elements lying in one chosen coset of `N` produces a selection at the strictly smaller
-level `K ⊓ N`. The chosen coset is picked in the group `G ⧸ N`, so the extra condition cutting `C`
-down is the preimage of a set in a discrete space, and closedness survives. -/
+/-- *The refinement step.* A selection whose level {lean}`K` is nontrivial is not minimal:
+separating $`h \in K`, $`h \ne 1` from the identity by an open normal subgroup $`N` and keeping,
+inside each coset of {lean}`K`, the elements lying in one chosen coset of $`N` produces a selection
+at the strictly smaller level $`K \sqcap N`. The chosen coset is picked in the group $`G / N`, so
+the extra condition cutting {lean}`C` down is the preimage of a set in a discrete space, and
+closedness survives. -/
 private theorem IsCosetSelection.exists_lt [CompactSpace G] [TotallyDisconnectedSpace G]
     {H K : Subgroup G} {C : Set G} (hsel : IsCosetSelection H K C) {h : G} (hhK : h ∈ K)
     (hh1 : h ≠ 1) :
@@ -190,10 +197,10 @@ private theorem IsCosetSelection.exists_lt [CompactSpace G] [TotallyDisconnected
     have hone : φ (x⁻¹ * y) = 1 := by rw [map_mul, map_inv, hxy', inv_mul_cancel]
     exact Subgroup.mem_inf.mpr ⟨hK, (QuotientGroup.eq_one_iff _).mp hone⟩
 
-/-- **A closed subgroup of a profinite group has a closed left transversal.** The set `C` produced
-here meets every left coset of `H` in exactly one point and is closed, hence compact; that is what
-makes the induced bijection `C ≃ G ⧸ H` a homeomorphism in
-`TauCeti.exists_continuous_section`. -/
+/-- *A closed subgroup of a profinite group has a closed left transversal.* The set $`C` produced
+here meets every left coset of {lean}`H` in exactly one point and is closed, hence compact; that is
+what makes the induced bijection $`C \simeq G / H` a homeomorphism in
+{forward}`TauCeti.exists_continuous_section`. -/
 theorem _root_.Subgroup.exists_isClosed_isComplement_left
     [CompactSpace G] [TotallyDisconnectedSpace G]
     (H : Subgroup G) (hH : IsClosed (H : Set G)) :
@@ -227,12 +234,12 @@ theorem _root_.Subgroup.exists_isClosed_isComplement_left
     rwa [hbot, Subgroup.mem_bot] at this
   exact Subtype.ext (inv_mul_eq_one.mp this).symm
 
-/-- **Continuous sections of profinite quotients** (Ribes-Zalesskii, Proposition 2.2.2). For a
-closed subgroup `H` of a profinite group `G` the quotient map `G → G ⧸ H` has a continuous section
-sending the identity coset to `1`. This is the statement that the transgression of a five-term
-exact sequence, the exactness of coinduction and the inverse in Shapiro's lemma all lift through;
-for an *open* subgroup the finite transversal `Quotient.out` already suffices, and this statement
-is not needed. -/
+/-- *Continuous sections of profinite quotients* (Ribes-Zalesskii, Proposition 2.2.2). For a closed
+subgroup {lean}`H` of a profinite group {lean}`G` the quotient map $`G \to G / H` has a continuous
+section sending the identity coset to $`1`. This is the statement that the transgression of a
+five-term exact sequence, the exactness of coinduction and the inverse in Shapiro's lemma all lift
+through; for an _open_ subgroup the finite transversal {name}`Quotient.out` already suffices, and
+this statement is not needed. -/
 theorem exists_continuous_section [CompactSpace G] [TotallyDisconnectedSpace G]
     (H : Subgroup G) (hH : IsClosed (H : Set G)) :
     ∃ s : G ⧸ H → G, Continuous s ∧ (∀ x : G ⧸ H, (QuotientGroup.mk (s x) : G ⧸ H) = x) ∧
@@ -247,9 +254,9 @@ theorem exists_continuous_section [CompactSpace G] [TotallyDisconnectedSpace G]
   exact H.exists_continuous_section_one_eq_one_of_section (fun q => ((e.symm q : C) : G))
     (continuous_subtypeVal.comp e.symm.continuous) hC.quotientGroupMk_leftQuotientEquiv
 
-/-- **The continuous section of a projection between quotients of a profinite group.** For subgroups
-`K ≤ H` of a profinite group with `H` closed, the projection `G ⧸ K → G ⧸ H` has a continuous
-section normalized at the identity coset. -/
+/-- *The continuous section of a projection between quotients of a profinite group.* For subgroups
+$`K \le H` of a profinite group with {lean}`H` closed, the projection $`G / K \to G / H` has a
+continuous section normalized at the identity coset. -/
 theorem exists_continuous_section_of_le [CompactSpace G] [TotallyDisconnectedSpace G]
     {K H : Subgroup G} (hKH : K ≤ H) (hH : IsClosed (H : Set G)) :
     ∃ s : G ⧸ H → G ⧸ K, Continuous s ∧
@@ -259,16 +266,17 @@ theorem exists_continuous_section_of_le [CompactSpace G] [TotallyDisconnectedSpa
   exact ⟨fun x => QuotientGroup.mk (t x), QuotientGroup.continuous_mk.comp hcont,
     fun x => by rw [Subgroup.quotientMapOfLE_apply_mk]; exact hsec x, by simp [h1]⟩
 
-/-- **The right-coset form of the continuous section.** For a closed subgroup `H` of a profinite
-group `G`, every `g : G` factors as `g = w g * r g` with `w g ∈ H`, where `r g` is a representative
-of the *right* coset `H * g` depending only on that coset and `w` is the resulting `H`-valued
-cocycle; both are continuous.  The factorization is normalized: `w 1 = 1`.
+/-- *The right-coset form of the continuous section.* For a closed subgroup {lean}`H` of a profinite
+group {lean}`G`, every $`g : G` factors as $`g = w(g) \cdot r(g)` with $`w g \in H`, where $`r(g)`
+is a representative of the _right_ coset $`H \cdot g` depending only on that coset and $`w` is the
+resulting {lean}`H`-valued cocycle; both are continuous. The factorization is normalized:
+$`w(1) = 1`.
 
-Mathlib's quotient `G ⧸ H` is the space of *left* cosets, so `TauCeti.exists_continuous_section`
-produces a continuous choice of representatives of `g H`. Inverting exchanges the two sides:
-`r g = (s ⟦g⁻¹⟧)⁻¹` lies in `H * g` and depends only on `H * g`. This is the shape the coinduced
-module consumes, since its defining equivariance `f (h * g) = h • f g` is along right
-cosets. -/
+Mathlib's quotient $`G / H` is the space of _left_ cosets, so
+{name}`TauCeti.exists_continuous_section` produces a continuous choice of representatives of $`gH`.
+Inverting exchanges the two sides: $`r(g) = s([g^{-1}])^{-1}` lies in $`H \cdot g` and depends only
+on $`H \cdot g`. This is the shape the coinduced module consumes, since its defining equivariance
+$`f(h \cdot g) = h \cdot f(g)` is along right cosets. -/
 theorem exists_continuous_rightCosetFactorization [CompactSpace G] [TotallyDisconnectedSpace G]
     (H : Subgroup G) (hH : IsClosed (H : Set G)) :
     ∃ (w : G → H) (r : G → G), Continuous w ∧ Continuous r ∧
@@ -278,10 +286,11 @@ theorem exists_continuous_rightCosetFactorization [CompactSpace G] [TotallyDisco
   obtain ⟨s, hs_cont, hs_sec, -⟩ := exists_continuous_section H hH
   exact H.exists_continuous_rightCosetFactorization_of_section s hs_cont hs_sec
 
-/-- **Continuous sections of surjections of profinite groups** (Neukirch-Schmidt-Wingberg,
-Chapter I, §1, Exercise 4). A continuous surjective homomorphism `f` from a profinite group onto a
-Hausdorff topological group has a continuous set-theoretic section `s` with `s 1 = 1`. The section
-is in general not a homomorphism: the reduction `ℤ/4 → ℤ/2` has no additive section. -/
+/-- *Continuous sections of surjections of profinite groups* (Neukirch-Schmidt-Wingberg, Chapter I,
+§1, Exercise 4). A continuous surjective homomorphism {lean}`f` from a profinite group onto a
+Hausdorff topological group has a continuous set-theoretic section $`s` with $`s(1) = 1`. The
+section is in general not a homomorphism: the reduction $`\mathbb{Z}/4 \to \mathbb{Z}/2` has no
+additive section. -/
 theorem _root_.MonoidHom.exists_continuous_section_of_surjective [CompactSpace G]
     [TotallyDisconnectedSpace G] {H : Type*} [Group H] [TopologicalSpace H] [T2Space H]
     (f : G →* H) (hf : Continuous f) (hsurj : Function.Surjective f) :
@@ -299,10 +308,11 @@ theorem _root_.MonoidHom.exists_continuous_section_of_surjective [CompactSpace G
   · rw [Function.comp_apply, ← map_one f', f'.quotientKerEquivOfSurjective_symm_apply]
     exact ht1
 
-/-- **Continuous sections of surjections of profinite additive groups.** A continuous surjective
-additive homomorphism `f` from a profinite additive group onto a Hausdorff topological additive
-group has a continuous set-theoretic section `s` with `s 0 = 0`. This is the form in which
-coefficient surjections of compact modules are split continuously, for example `ℤ_p → ℤ/pⁿ`. -/
+/-- *Continuous sections of surjections of profinite additive groups.* A continuous surjective
+additive homomorphism {lean}`f` from a profinite additive group onto a Hausdorff topological
+additive group has a continuous set-theoretic section $`s` with $`s(0) = 0`. This is the form in
+which coefficient surjections of compact modules are split continuously, for example
+$`\mathbb{Z}_p \to \mathbb{Z}/p^n`. -/
 theorem _root_.AddMonoidHom.exists_continuous_section_of_surjective {A B : Type*} [AddGroup A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] [CompactSpace A] [TotallyDisconnectedSpace A]
     [AddGroup B] [TopologicalSpace B] [T2Space B] (f : A →+ B) (hf : Continuous f)

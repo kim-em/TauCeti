@@ -11,26 +11,28 @@ public import Mathlib.Topology.Algebra.Group.Pointwise
 import Mathlib.Topology.Compactness.LocallyCompact
 import TauCeti.Algebra.GroupAction.DiagonalOrbits
 
+set_option doc.verso true
+
 /-!
 # Distinct representatives in a diagonal orbit
 
-Consider the orbit of `(x, p)` in `X × Y`. Each `z : X` has a set of representatives
-in `Y`, namely the fiber of this orbit above `z`. Suppose the orbit of `p` under the
-stabilizer of `x` is closed and discrete. We study distinct pairs of representatives
-in a compact set `D` above points in a set `K` with a compact set of lifts.
+Consider the orbit of $`(x, p)` in $`X \times Y`. Each $`z : X` has a set of representatives
+in $`Y`, namely the fiber of this orbit above $`z`. Suppose the orbit of $`p` under the
+stabilizer of $`x` is closed and discrete. We study distinct pairs of representatives
+in a compact set $`D` above points in a set $`K` with a compact set of lifts.
 
-Choose a compact set of lifts of `K`. Only finitely many elements of the stabilizer
-orbit can enter `D` under these lifts. Each pair gives a relative translation in the
+Choose a compact set of lifts of $`K`. Only finitely many elements of the stabilizer
+orbit can enter $`D` under these lifts. Each pair gives a relative translation in the
 stabilizer. The resulting finite cover proves compactness of the set of triples
 even after we exclude equal representatives. If the triples form the empty set,
-the tube lemma gives a single open neighborhood of `D` on which uniqueness persists.
+the tube lemma gives a single open neighborhood of $`D` on which uniqueness persists.
 
-For a homogeneous space `G ⧸ Γ` take `x` to be the identity coset and `p` the class
-of a top wedge up to sign. The relative translations then belong to `Γ`.
+For a homogeneous space $`G / \Gamma` take $`x` to be the identity coset and $`p` the class
+of a top wedge up to sign. The relative translations then belong to $`\Gamma`.
 
 ## References
 
-* N. A. Shah, *Unipotent flows on homogeneous spaces*, Proposition 2.26, pp. 26–27.
+* N. A. Shah, _Unipotent flows on homogeneous spaces_, Proposition 2.26, pp. 26–27.
 -/
 
 public section
@@ -42,8 +44,8 @@ namespace TauCeti
 
 variable (G : Type*) {X Y : Type*} [Group G] [MulAction G X] [MulAction G Y]
 
-/-- Triples consisting of a base point in `K` and two distinct representatives in `D`
-in the same fiber of the diagonal orbit of `(x, p)`. -/
+/-- Triples consisting of a base point in {lean}`K` and two distinct representatives in {lean}`D`
+in the same fiber of the diagonal orbit of $`(x, p)`. -/
 def orbitOverlaps (x : X) (p : Y) (K : Set X) (D : Set Y) : Set (X × Y × Y) :=
   {q | q.1 ∈ K ∧ q.2.1 ∈ D ∧ q.2.2 ∈ D ∧ q.2.1 ≠ q.2.2 ∧
     (q.1, q.2.1) ∈ orbit G (x, p) ∧ (q.1, q.2.2) ∈ orbit G (x, p)}
@@ -55,7 +57,8 @@ def orbitOverlaps (x : X) (p : Y) (K : Set X) (D : Set Y) : Set (X × Y × Y) :=
 
 namespace orbitOverlaps
 
-/-- The projection onto the base records exactly the fibers with at least two points in `D`. -/
+/-- The projection onto the base records exactly the fibers with at least two points in {lean}`D`.
+-/
 theorem image_fst (x : X) (p : Y) (K : Set X) (D : Set Y) :
     Prod.fst '' orbitOverlaps G x p K D =
       {z ∈ K | (D ∩ Prod.mk z ⁻¹' orbit G (x, p)).Nontrivial} := by
@@ -98,8 +101,8 @@ variable [IsTopologicalGroup G]
   (hc : IsClosed (orbit (stabilizer G x) p)) (hd : IsDiscrete (orbit (stabilizer G x) p))
 
 include hlift hc hd in
-/-- Finitely many relative translations account for all distinct pairs. Each translation
-fixes the base point `x` and moves `p`. The same compact set of lifts works for every pair. -/
+/-- Finitely many relative translations account for all distinct pairs. Each translation fixes the
+base point {lean}`x` and moves {lean}`p`. The same compact set of lifts works for every pair. -/
 theorem exists_isCompact_finite_cover (hD : IsCompact D) :
     ∃ C : Set G, IsCompact C ∧ ∃ F : Set (stabilizer G x), F.Finite ∧
       (∀ γ ∈ F, γ • p ≠ p) ∧ orbitOverlaps G x p K D = (K ×ˢ D ×ˢ D) ∩
@@ -154,7 +157,7 @@ theorem orbitOverlaps.isCompact (hK : IsClosed K) (hD : IsCompact D) (hcl : IsCl
     (continuous_id.smul continuous_const))
 
 include hlift hc hd hcont in
-/-- The points with two or more representatives in `D` form a compact subset of `K`. -/
+/-- The points with two or more representatives in {lean}`D` form a compact subset of {lean}`K`. -/
 theorem isCompact_nontrivial_orbit_fiber (hK : IsClosed K) (hD : IsCompact D)
     (hcl : IsClosed D) :
     IsCompact {z ∈ K | (D ∩ Prod.mk z ⁻¹' orbit G (x, p)).Nontrivial} := by
@@ -162,8 +165,8 @@ theorem isCompact_nontrivial_orbit_fiber (hK : IsClosed K) (hD : IsCompact D)
   exact (orbitOverlaps.isCompact hlift hc hd hcont hK hD hcl).image continuous_fst
 
 include hlift hc hd hcont in
-/-- If no fiber over `K` has two distinct representatives in `D`, uniqueness persists
-on one relatively compact open neighborhood of `D` for all those fibers. -/
+/-- If no fiber over {lean}`K` has two distinct representatives in {lean}`D`, uniqueness persists
+on one relatively compact open neighborhood of {lean}`D` for all those fibers. -/
 theorem exists_isOpen_subsingleton_orbit_fiber [T2Space Y] [WeaklyLocallyCompactSpace Y]
     (hK : IsClosed K)
     (hD : IsCompact D) (hu : ∀ z ∈ K, (D ∩ Prod.mk z ⁻¹' orbit G (x, p)).Subsingleton) :

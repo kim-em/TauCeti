@@ -10,33 +10,39 @@ public import Mathlib.Topology.Algebra.Group.Matrix
 public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.Projectivization
 public import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `PSL(n, ℂ)` as an open subset of the projective space of matrices
+# $`\operatorname{PSL}(n, \mathbb{C})` as an open subset of the projective space of matrices
 
-The map `Matrix.ProjectiveSpecialLinearGroup.toProjectivization` sends the class of a matrix `A` of
-`SL(n, K)` to the line of `A` in `ℙ K (Matrix n n K)`. It is continuous for the quotient topology on
-`PSL(n, K) = SL(n, K) ⧸ Z(SL(n, K))`, and the locus `{x | x.rep.det ≠ 0}` of lines of invertible
-matrices is open. Over `ℂ` the map is a homeomorphism onto this locus, so `PSL(n, ℂ)` is an open
-subset of the projective space of `n × n` matrices; for `n = 2`, the complement of the determinant
-quadric in `ℂℙ³`.
+The map {name}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization` sends the class of a matrix
+$`A` of $`\operatorname{SL}(n, K)` to the line of $`A` in
+$`\mathbb{P}_K(\operatorname{Matrix}(n, n, K))`. It is continuous for the quotient topology on
+$`\operatorname{PSL}(n, K) = \operatorname{SL}(n, K) / Z(\operatorname{SL}(n, K))`, and the locus
+$`\{x \mid \det(\operatorname{rep}(x)) \ne 0\}` of lines of invertible matrices is open. Over
+$`\mathbb{C}` the map is a homeomorphism onto this locus, so $`\operatorname{PSL}(n, \mathbb{C})` is
+an open subset of the projective space of $`n \times n` matrices; for $`n = 2`, the complement of
+the determinant quadric in $`\mathbb{C}\mathbb{P}^3`.
 
-The inverse sends the line of an invertible matrix `A` to the class of `c⁻¹ • A`, where
-`c ^ n = det A`. There is no continuous `n`-th root on all of `ℂˣ`, so near a matrix `A₀` we use
-the local branch `A ↦ c₀ * (det A / det A₀) ^ (1 / n)` of the principal power, which is continuous
-because `det A / det A₀` stays in the slit plane near `A₀`
-(`TauCeti.exists_analyticAt_pow_eq`).
-Different choices of root differ by an `n`-th root of unity, which is central in `SL(n, ℂ)`, so
-they give the same element of `PSL(n, ℂ)`. This shows that the map is open.
+The inverse sends the line of an invertible matrix $`A` to the class of $`c^{-1} \cdot A`, where
+$`c^n = \det A`. There is no continuous $`n`-th root on all of $`\mathbb{C}^x`, so near a matrix
+$`A_0` we use the local branch $`A \mapsto c_0 \cdot (\det A / \det A_0)^{1 / n}` of the principal
+power, which is continuous because $`\det A / \det A_0` stays in the slit plane near $`A_0`
+({name}`TauCeti.exists_analyticAt_pow_eq`). Different choices of root differ by an $`n`-th root of
+unity, which is central in $`\operatorname{SL}(n, \mathbb{C})`, so they give the same element of
+$`\operatorname{PSL}(n, \mathbb{C})`. This shows that the map is open.
 
 ## Main declarations
 
-* `Matrix.ProjectiveSpecialLinearGroup.continuous_toProjectivization`: the map is continuous.
-* `Matrix.isOpen_setOf_det_rep_ne_zero`: the lines of invertible matrices form an open set.
-* `Matrix.ProjectiveSpecialLinearGroup.isOpenEmbedding_toProjectivization`: over `ℂ` the map is an
-  open embedding.
-* `Matrix.ProjectiveSpecialLinearGroup.homeomorphDetNeZero`: the homeomorphism of `PSL(n, ℂ)` with
-  the locus of lines of invertible matrices.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.continuous_toProjectivization`: the map is
+  continuous.
+* {forward}`Matrix.isOpen_setOf_det_rep_ne_zero`: the lines of invertible matrices form an open set.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.isOpenEmbedding_toProjectivization`: over
+  $`\mathbb{C}` the map is an open embedding.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.homeomorphDetNeZero`: the homeomorphism of
+  $`\operatorname{PSL}(n, \mathbb{C})` with the locus of lines of invertible matrices.
 -/
 
 public section
@@ -54,8 +60,9 @@ section Topology
 
 variable {K : Type*} [Field K] [TopologicalSpace K]
 
-/-- The map from `PSL(n, K)` to the projective space of matrices is continuous, for the quotient
-topology of `SL(n, K) ⧸ Z(SL(n, K))`, whatever the topology of `K`. -/
+/-- The map from $`\operatorname{PSL}(n, K)` to the projective space of matrices is continuous, for
+the quotient topology of $`\operatorname{SL}(n, K) / Z(\operatorname{SL}(n, K))`, whatever the
+topology of {lean}`K`. -/
 @[fun_prop]
 theorem continuous_toProjectivization : Continuous (toProjectivization n K) :=
   (QuotientGroup.isQuotientMap_mk _).continuous_iff.2 <|
@@ -80,7 +87,8 @@ end Topology
 
 section Complex
 
-/-- The map from `PSL(n, ℂ)` to the projective space of matrices is open. -/
+/-- The map from $`\operatorname{PSL}(n, \mathbb{C})` to the projective space of matrices is open.
+-/
 theorem isOpenMap_toProjectivization : IsOpenMap (toProjectivization n ℂ) := by
   -- Openness of the image is tested on nonzero representatives `v`. If the line of `v` is the
   -- line of `A ∈ SL(n, ℂ)` with class in `U`, normalizing nearby `w` to determinant one by a local
@@ -119,15 +127,17 @@ theorem isOpenMap_toProjectivization : IsOpenMap (toProjectivization n ℂ) := b
   rw [Projectivization.mk'_eq_mk]
   exact hBw
 
-/-- `PSL(n, ℂ)` is an open subset of the projective space of `n × n` matrices. -/
+/-- $`\operatorname{PSL}(n, \mathbb{C})` is an open subset of the projective space of $`n \times n`
+matrices. -/
 theorem isOpenEmbedding_toProjectivization : IsOpenEmbedding (toProjectivization n ℂ) :=
   .of_continuous_injective_isOpenMap continuous_toProjectivization toProjectivization_injective
     isOpenMap_toProjectivization
 
 variable (n) in
-/-- The homeomorphism of `PSL(n, ℂ)` with the open locus of lines of invertible matrices in the
-projective space of `n × n` matrices; for `n = 2` this is the complement of the determinant quadric
-in `ℂℙ³`. It sends the class of `A` to the line of `A`. -/
+/-- The homeomorphism of $`\operatorname{PSL}(n, \mathbb{C})` with the open locus of lines of
+invertible matrices in the projective space of $`n \times n` matrices; for $`n = 2` this is the
+complement of the determinant quadric in $`\mathbb{C}\mathbb{P}^3`. It sends the class of $`A` to
+the line of $`A`. -/
 noncomputable def homeomorphDetNeZero :
     ProjectiveSpecialLinearGroup n ℂ ≃ₜ {x : ℙ ℂ (Matrix n n ℂ) // x.rep.det ≠ 0} :=
   isOpenEmbedding_toProjectivization.toIsEmbedding.toHomeomorph.trans
@@ -138,8 +148,8 @@ theorem coe_homeomorphDetNeZero_apply (g : ProjectiveSpecialLinearGroup n ℂ) :
     (homeomorphDetNeZero n g : ℙ ℂ (Matrix n n ℂ)) = toProjectivization n ℂ g :=
   (rfl)
 
-/-- The inverse of `homeomorphDetNeZero` sends the line of an invertible matrix `A` to the class of
-any matrix of `SL(n, ℂ)` proportional to `A`. -/
+/-- The inverse of {name}`homeomorphDetNeZero` sends the line of an invertible matrix {lean}`A` to
+the class of any matrix of $`\operatorname{SL}(n, \mathbb{C})` proportional to {lean}`A`. -/
 theorem homeomorphDetNeZero_symm_mk {A : Matrix n n ℂ} (hA : A ≠ 0)
     (h : (Projectivization.mk ℂ A hA).rep.det ≠ 0) (B : SpecialLinearGroup n ℂ) {c : ℂ}
     (hB : (B : Matrix n n ℂ) = c • A) :

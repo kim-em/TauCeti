@@ -10,6 +10,9 @@ public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Defs.Induced
 public import Mathlib.Topology.Algebra.Group.Basic
 public import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate topology on permutation wreath products
@@ -19,12 +22,14 @@ convergence. Relabeling the index type by a continuous equivalence is continuous
 is a topological group and the index type is discrete, this topology makes the wreath product a
 topological group.
 
-This is the topology used to prove continuity of `Subgroup.monomialHom` and
-`Subgroup.monomialFinHom` for an open subgroup. Pointwise convergence on the permutation factor
-reduces that part of continuity to the orbit maps of individual cosets.
-`TauCeti.WreathProduct.continuous_iff` gives the coordinate criterion for maps into the wreath
-product, and `TauCeti.WreathProduct.isEmbedding_left_right` identifies it with its image in the
-product of the two function spaces.
+This is the topology used to prove continuity of
+{name (scope := "TauCeti.GroupTheory.Perm.WreathProduct.Monomial")}`Subgroup.monomialHom` and
+{name (scope := "TauCeti.GroupTheory.Perm.WreathProduct.Monomial")}`Subgroup.monomialFinHom` for an
+open subgroup. Pointwise convergence on the permutation factor reduces that part of continuity to
+the orbit maps of individual cosets. {forward}`TauCeti.WreathProduct.continuous_iff` gives the
+coordinate criterion for maps into the wreath product, and
+{forward}`TauCeti.WreathProduct.isEmbedding_left_right` identifies it with its image in the product
+of the two function spaces.
 -/
 
 public section

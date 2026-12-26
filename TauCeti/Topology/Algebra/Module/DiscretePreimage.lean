@@ -9,40 +9,48 @@ public import Mathlib.Algebra.Module.ZLattice.Basic
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import TauCeti.Topology.Algebra.Module.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The preimage of a discrete subgroup modulo a subgroup
 
-Let `E` be a real topological vector space, `L` a subgroup of `E`, and `f : E → E'` a continuous
-linear map, over a ring `K` such as `ℝ` or `ℂ`, which carries `L` into a discrete subgroup `L'`
-of `E'`. In the orbit space `E / L` of translation by `L`, consider the subgroup `f⁻¹(L') / L`.
-This file shows that it is closed when `L'` is closed, and that its identity component is the
-image of `ker f`. Combined with `Submodule.orbitRelQuotientComapQuotientEquiv`, which identifies
-the quotient of `f⁻¹(L') / L` by the image of `ker f` with `(L' ∩ range f) / f(L)`, this
-describes the component group of `f⁻¹(L') / L`.
+Let $`E` be a real topological vector space, $`L` a subgroup of $`E`, and $`f : E \to E'` a
+continuous linear map, over a ring $`K` such as $`\mathbb{R}` or $`\mathbb{C}`, which carries $`L`
+into a discrete subgroup $`L'` of $`E'`. In the orbit space $`E / L` of translation by $`L`,
+consider the subgroup $`f^{-1}(L') / L`. This file shows that it is closed when $`L'` is closed, and
+that its identity component is the image of $`\ker f`. Combined with
+{name}`Submodule.orbitRelQuotientComapQuotientEquiv`, which identifies the quotient of
+$`f^{-1}(L') / L` by the image of $`\ker f` with $`(L' \cap \operatorname{range} f) / f(L)`, this
+describes the component group of $`f^{-1}(L') / L`.
 
-For lattices `L ⊆ E` and `L' ⊆ E'` in complex vector spaces and a complex linear map `f` with
-`f(L) ⊆ L'`, the subgroup `f⁻¹(L') / L` is the kernel of the homomorphism of complex tori
-`E / L → E' / L'` induced by `f`. Its identity component is the image of `ker f`, which as a
-group is `ker f / (L ∩ ker f)`, a complex torus because `L ∩ ker f` is a full lattice in `ker f`
-(`ZLattice.isZLattice_comap_ker_subtype`); its component group is `(L' ∩ range f) / f(L)`.
+For lattices $`L \subseteq E` and $`L' \subseteq E'` in complex vector spaces and a complex linear
+map $`f` with $`f(L) \subseteq L'`, the subgroup $`f^{-1}(L') / L` is the kernel of the homomorphism
+of complex tori $`E / L \to E' / L'` induced by $`f`. Its identity component is the image of
+$`\ker f`, which as a group is $`\ker f / (L \cap \ker f)`, a complex torus because $`L \cap \ker f`
+is a full lattice in $`\ker f`
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Ker")}`ZLattice.isZLattice_comap_ker_subtype`);
+its component group is $`(L' \cap \operatorname{range} f) / f(L)`.
 
 ## Main results
 
-* `Submodule.isClosed_orbitRelQuotient_mk_image_preimage`: `f⁻¹(L') / L` is closed in `E / L`.
-* `Submodule.exists_isOpen_inter_orbitRelQuotient_mk_image_preimage`: the image of `ker f` is
-  relatively open in `f⁻¹(L') / L`.
-* `Submodule.connectedComponentIn_orbitRelQuotient_mk_image_preimage`: the connected component
-  of `0` in `f⁻¹(L') / L` is the image of `ker f`.
-* `Submodule.coe_addSubgroupOf_eq_connectedComponent_zero`: the same statement inside the
-  subgroup `f⁻¹(L') / L`, in the form used by `Submodule.orbitRelQuotientComapQuotientEquiv`.
-* `Submodule.range_orbitRelQuotientMap_ker_subtype`: for normed spaces and continuous `f`, the
-  image of `ker f / (L ∩ ker f) → E / L` is the identity component of the kernel of the map
-  `E / L → E' / L'` induced by `f`.
+* {forward}`Submodule.isClosed_orbitRelQuotient_mk_image_preimage`: $`f^{-1}(L') / L` is closed in
+  $`E / L`.
+* {forward}`Submodule.exists_isOpen_inter_orbitRelQuotient_mk_image_preimage`: the image of
+  $`\ker f` is relatively open in $`f^{-1}(L') / L`.
+* {forward}`Submodule.connectedComponentIn_orbitRelQuotient_mk_image_preimage`: the connected
+  component of $`0` in $`f^{-1}(L') / L` is the image of $`\ker f`.
+* {forward}`Submodule.coe_addSubgroupOf_eq_connectedComponent_zero`: the same statement inside the
+  subgroup $`f^{-1}(L') / L`, in the form used by
+  {name}`Submodule.orbitRelQuotientComapQuotientEquiv`.
+* {forward}`Submodule.range_orbitRelQuotientMap_ker_subtype`: for normed spaces and continuous $`f`,
+  the image of $`\ker f / (L \cap \ker f) \to E / L` is the identity component of the kernel of the
+  map $`E / L \to E' / L'` induced by $`f`.
 
 ## References
 
-* Christina Birkenhake and Herbert Lange, *Complex Abelian Varieties*, second edition,
+* Christina Birkenhake and Herbert Lange, _Complex Abelian Varieties_, second edition,
   Grundlehren der mathematischen Wissenschaften 302, Springer, 2004, Chapter 1, Section 1.2.
 -/
 
@@ -54,8 +62,9 @@ variable {K : Type*} [Ring K] {E : Type*} [AddCommGroup E] [Module K E]
   {E' : Type*} [AddCommGroup E'] [Module K E'] (L : Submodule ℤ E) {L' : Submodule ℤ E'}
   (f : E →ₗ[K] E')
 
-/-- Let `U` meet `L'` only in `0`, and let `C ⊆ L'` be stable under translation by `f(L)`. For
-`x ∈ f⁻¹(L')`, the orbit of `x` lies in the image of `f⁻¹(C + U)` exactly when `f x ∈ C`. -/
+/-- Let {lean}`U` meet {lean}`L'` only in $`0`, and let $`C \subseteq L'` be stable under
+translation by $`f(L)`. For $`x \in f^{-1}(L')`, the orbit of {lean}`x` lies in the image of
+$`f^{-1}(C + U)` exactly when {lean}`f x ∈ C`. -/
 private theorem orbitRelQuotient_mk_mem_image_preimage_add_iff {U C : Set E'} (h0 : (0 : E') ∈ U)
     (hU : ∀ y ∈ U, y ∈ L' → y = 0) (hC : C ⊆ L') (hCL : ∀ c ∈ C, ∀ l ∈ L, c - f l ∈ C)
     (hf : L.map (f.restrictScalars ℤ) ≤ L') {x : E} (hx : f x ∈ L') :
@@ -75,27 +84,28 @@ private theorem orbitRelQuotient_mk_mem_image_preimage_add_iff {U C : Set E'} (h
 variable [TopologicalSpace E] [TopologicalSpace E']
 
 omit [Module K E] [Module K E'] in
-/-- A discrete subgroup `L'` of `E'` meets some open neighbourhood `U` of `0` only in `0`. -/
+/-- A discrete subgroup {lean}`L'` of {lean}`E'` meets some open neighbourhood $`U` of $`0` only in
+$`0`. -/
 private theorem exists_isOpen_zero_mem_forall_mem_eq_zero [DiscreteTopology L'] :
     ∃ U : Set E', IsOpen U ∧ (0 : E') ∈ U ∧ ∀ y ∈ U, y ∈ L' → y = 0 := by
   obtain ⟨U, hUo, hU⟩ := isOpen_inter_eq_singleton_of_mem_discrete
     (isDiscrete_iff_discreteTopology.2 ‹DiscreteTopology L'›) L'.zero_mem
   exact ⟨U, hUo, (hU.symm.subset rfl).1, fun y hy hyL ↦ hU.subset ⟨hy, hyL⟩⟩
 
-/-- If `f` carries `L` into the closed subgroup `L'`, then `f⁻¹(L') / L` is closed in the orbit
-space of translation by `L`. For lattices and a complex linear `f`, it is the kernel of the
-induced homomorphism of complex tori. -/
+/-- If {lean}`f` carries {lean}`L` into the closed subgroup {lean}`L'`, then $`f^{-1}(L') / L` is
+closed in the orbit space of translation by {lean}`L`. For lattices and a complex linear {lean}`f`,
+it is the kernel of the induced homomorphism of complex tori. -/
 theorem Submodule.isClosed_orbitRelQuotient_mk_image_preimage (hL' : IsClosed (L' : Set E'))
     (hfc : Continuous f) (hf : L.map (f.restrictScalars ℤ) ≤ L') :
     IsClosed (_root_.Quotient.mk (AddAction.orbitRel L E) '' (f ⁻¹' L')) :=
   isClosed_orbitRelQuotient_mk_image (S := L'.comap (f.restrictScalars ℤ))
     (Submodule.map_le_iff_le_comap.1 hf) (hL'.preimage hfc)
 
-/-- If `f` carries `L` into the discrete subgroup `L'`, then the image of `ker f` is relatively
-open in `f⁻¹(L') / L`: it is the trace on `f⁻¹(L') / L` of an open subset of the orbit space of
-translation by `L`. For lattices and a complex linear `f`, the image of `ker f` is the identity
-component of the kernel of the induced homomorphism of complex tori, which is therefore an open
-subgroup of that kernel. -/
+/-- If {lean}`f` carries {lean}`L` into the discrete subgroup {lean}`L'`, then the image of
+$`\ker f` is relatively open in $`f^{-1}(L') / L`: it is the trace on $`f^{-1}(L') / L` of an open
+subset of the orbit space of translation by {lean}`L`. For lattices and a complex linear {lean}`f`,
+the image of $`\ker f` is the identity component of the kernel of the induced homomorphism of
+complex tori, which is therefore an open subgroup of that kernel. -/
 theorem Submodule.exists_isOpen_inter_orbitRelQuotient_mk_image_preimage [ContinuousAdd E]
     [ContinuousAdd E'] [DiscreteTopology L'] (hfc : Continuous f)
     (hf : L.map (f.restrictScalars ℤ) ≤ L') :
@@ -127,10 +137,10 @@ theorem Submodule.exists_isOpen_inter_orbitRelQuotient_mk_image_preimage [Contin
 variable [ContinuousAdd E] [Module ℝ K] [Module ℝ E] [ContinuousSMul ℝ E] [IsScalarTower ℝ K E]
   [ContinuousAdd E']
 
-/-- If `f` carries `L` into the discrete subgroup `L'`, then the connected component of `0` in
-`f⁻¹(L') / L`, inside the orbit space of translation by `L`, is the image of `ker f`. For
-lattices and a complex linear `f`, this is the identity component of the kernel of the induced
-homomorphism of complex tori. -/
+/-- If {lean}`f` carries {lean}`L` into the discrete subgroup {lean}`L'`, then the connected
+component of $`0` in $`f^{-1}(L') / L`, inside the orbit space of translation by {lean}`L`, is the
+image of $`\ker f`. For lattices and a complex linear {lean}`f`, this is the identity component of
+the kernel of the induced homomorphism of complex tori. -/
 theorem Submodule.connectedComponentIn_orbitRelQuotient_mk_image_preimage [DiscreteTopology L']
     (hfc : Continuous f) (hf : L.map (f.restrictScalars ℤ) ≤ L') :
     connectedComponentIn (_root_.Quotient.mk (AddAction.orbitRel L E) '' (f ⁻¹' L')) 0 =
@@ -187,10 +197,10 @@ theorem Submodule.connectedComponentIn_orbitRelQuotient_mk_image_preimage [Discr
     obtain ⟨-, h0C⟩ := (key₂ (x := 0) (by simp)).1 h0
     exact (h0C ⟨0, L.zero_mem, by simp⟩).elim
 
-/-- Inside the subgroup `K = f⁻¹(L') / L` of the orbit space of translation by `L`, the image of
-`ker f` is the connected component of `0`. Thus the quotient of `K` by this image, which
-`Submodule.orbitRelQuotientComapQuotientEquiv` identifies with `(L' ∩ range f) / f(L)`, is the
-component group of `K`. -/
+/-- Inside the subgroup $`K = f^{-1}(L') / L` of the orbit space of translation by {lean}`L`, the
+image of $`\ker f` is the connected component of $`0`. Thus the quotient of {lean}`K` by this image,
+which {name}`Submodule.orbitRelQuotientComapQuotientEquiv` identifies with
+$`(L' \cap \operatorname{range} f) / f(L)`, is the component group of {lean}`K`. -/
 theorem Submodule.coe_addSubgroupOf_eq_connectedComponent_zero [DiscreteTopology L']
     (hfc : Continuous f) (hf : L.map (f.restrictScalars ℤ) ≤ L') :
     ((LinearMap.ker (f.restrictScalars ℤ)).toAddSubgroup.map L.orbitRelQuotientMkHom).addSubgroupOf
@@ -216,13 +226,14 @@ theorem Submodule.coe_addSubgroupOf_eq_connectedComponent_zero [DiscreteTopology
   rw [← AddSubgroup.coe_subtype, ← AddSubgroup.coe_map, himage, hK, hK₀,
     connectedComponentIn_orbitRelQuotient_mk_image_preimage L f hfc hf]
 
-/-- Let the continuous map `f` carry `L` into the discrete subgroup `L'`. The image of the map of
-quotients `ker f / (L ∩ ker f) → E / L` induced by the inclusion of `ker f` is the identity
-component of the kernel `f⁻¹(L') / L` of the map `E / L → E' / L'` induced by `f`. When `L` is
-a full lattice this map is a closed embedding
-(`Submodule.isClosedEmbedding_orbitRelQuotientMap_subtype` together with
-`ZLattice.isZLattice_comap_ker_subtype`), so this identity component is the torus
-`ker f / (L ∩ ker f)`. -/
+/-- Let the continuous map {lean}`f` carry {lean}`L` into the discrete subgroup {lean}`L'`. The
+image of the map of quotients $`\ker f / (L \cap \ker f) \to E / L` induced by the inclusion of
+$`\ker f` is the identity component of the kernel $`f^{-1}(L') / L` of the map $`E / L \to E' / L'`
+induced by {lean}`f`. When {lean}`L` is a full lattice this map is a closed embedding
+({name (scope := "TauCeti.Algebra.Module.ZLattice.Quotient")}`Submodule.isClosedEmbedding_orbitRelQuotientMap_subtype`
+together with
+{name (scope := "TauCeti.Algebra.Module.ZLattice.Ker")}`ZLattice.isZLattice_comap_ker_subtype`), so
+this identity component is the torus $`\ker f / (L \cap \ker f)`. -/
 theorem Submodule.range_orbitRelQuotientMap_ker_subtype {K : Type*} [NormedField K]
     [NormedSpace ℝ K] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedSpace K E]
     [IsScalarTower ℝ K E] {E' : Type*} [NormedAddCommGroup E'] [NormedSpace K E']

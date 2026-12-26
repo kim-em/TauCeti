@@ -7,40 +7,46 @@ module
 
 public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grouping infinite products over finite fibers
 
-This file supplements Mathlib's results on infinite products and sums with the grouping of a
-product or sum indexed by `β × γ`, for a finite type `γ`, into the products or sums over its
-finite fibers, with no hypothesis on the topology of the target, and with the reduction of a
-product or sum over `β × γ` to the single fiber outside which the family is trivial. It also
-computes the sum of a family along a zero-padded enumeration of its index type.
+This file supplements Mathlib's results on infinite products and sums with the grouping of a product
+or sum indexed by $`\beta \times \gamma`, for a finite type $`\gamma`, into the products or sums
+over its finite fibers, with no hypothesis on the topology of the target, and with the reduction of
+a product or sum over $`\beta \times \gamma` to the single fiber outside which the family is
+trivial. It also computes the sum of a family along a zero-padded enumeration of its index type.
 
 ## Main results
 
-* `HasProd.prod_fiberwise_of_fintype`, `HasSum.sum_fiberwise_of_fintype`: a family on `β × γ` for
-  a finite type `γ` has the same product (sum) as the products (sums) of its finite fibers.
-* `TauCeti.tprod_prod_eq_tprod_of_forall_snd_ne`, `TauCeti.tsum_prod_eq_tsum_of_forall_snd_ne`:
-  a product (sum)
-  over `β × γ` of a family equal to one (zero) off the fiber `β × {c}` is the product (sum) over
-  that fiber.
-* `TauCeti.hasSum_sumElim_zero_comp_of_forall_inl_mem_range`,
-  `TauCeti.hasSum_sumElim_zero_comp_subtype`: a family padded with zeros indexed by another type,
-  listed by an injection that meets every index of the family, has the same sum.
+* {forward}`HasProd.prod_fiberwise_of_fintype`, {forward}`HasSum.sum_fiberwise_of_fintype`: a family
+  on $`\beta \times \gamma` for a finite type $`\gamma` has the same product (sum) as the products
+  (sums) of its finite fibers.
+* {forward}`TauCeti.tprod_prod_eq_tprod_of_forall_snd_ne`,
+  {forward}`TauCeti.tsum_prod_eq_tsum_of_forall_snd_ne`: a product (sum) over $`\beta \times \gamma`
+  of a family equal to one (zero) off the fiber $`\beta \times \{c\}` is the product (sum) over that
+  fiber.
+* {forward}`TauCeti.hasSum_sumElim_zero_comp_of_forall_inl_mem_range`,
+  {forward}`TauCeti.hasSum_sumElim_zero_comp_subtype`: a family padded with zeros indexed by another
+  type, listed by an injection that meets every index of the family, has the same sum.
 
-The last two are adapted from B. Braams, `lean-CKMA` (<https://github.com/bjbraams/lean-CKMA>),
-`CKMA/Analysis/IntegralEquation/Mercer.lean`.
+The last two are adapted from B. Braams, lean-CKMA ({url}`https://github.com/bjbraams/lean-CKMA`),
+CKMA/Analysis/IntegralEquation/Mercer.lean.
 -/
 
 public section
 
-/-- **Summing over the finite fibers of a product**: if a family `f` on `β × γ`, for a finite type
-`γ`, has product `a`, then so does the family of products `b ↦ ∏_c f (b, c)` over the fibers. No
-continuity of the multiplication and no separation axiom is needed, since the fibers are finite. -/
-@[to_additive /-- **Summing over the finite fibers of a product**: if a family `f` on `β × γ`, for
-a finite type `γ`, has sum `a`, then so does the family of sums `b ↦ ∑_c f (b, c)` over the fibers.
-No continuity of the addition and no separation axiom is needed, since the fibers are finite. -/]
+/-- *Summing over the finite fibers of a product*: if a family {lean}`f` on $`\beta \times \gamma`,
+for a finite type {lean}`γ`, has product {lean}`a`, then so does the family of products
+$`b \mapsto \prod_c f (b, c)` over the fibers. No continuity of the multiplication and no separation
+axiom is needed, since the fibers are finite. -/
+@[to_additive /-- *Summing over the finite fibers of a product*: if a family {lean}`f` on
+$`\beta \times \gamma`, for a finite type {lean}`γ`, has sum {lean}`a`, then so does the family of
+sums $`b \mapsto \sum_c f (b, c)` over the fibers. No continuity of the addition and no separation
+axiom is needed, since the fibers are finite. -/]
 theorem HasProd.prod_fiberwise_of_fintype {β γ E : Type*} [CommMonoid E] [TopologicalSpace E]
     [Fintype γ] {f : β × γ → E} {a : E} (hf : HasProd f a) :
     HasProd (fun b ↦ ∏ c, f (b, c)) a := by
@@ -54,12 +60,13 @@ theorem HasProd.prod_fiberwise_of_fintype {β γ E : Type*} [CommMonoid E] [Topo
 
 namespace TauCeti
 
-/-- **A product over a product type with one nontrivial fiber**: if a family `f` on `β × γ` is one
-off the fiber `β × {c}`, its product is the product of `b ↦ f (b, c)`. Nothing is assumed about
-convergence or the topology. -/
-@[to_additive tsum_prod_eq_tsum_of_forall_snd_ne /-- **A sum over a product type with one
-nontrivial fiber**: if a family `f` on `β × γ` is zero off the fiber `β × {c}`, its sum is the sum
-of `b ↦ f (b, c)`. Nothing is assumed about convergence or the topology. -/]
+/-- *A product over a product type with one nontrivial fiber*: if a family {lean}`f` on
+$`\beta \times \gamma` is one off the fiber $`\beta \times \{c\}`, its product is the product of
+$`b \mapsto f (b, c)`. Nothing is assumed about convergence or the topology. -/
+@[to_additive tsum_prod_eq_tsum_of_forall_snd_ne /-- *A sum over a product type with one nontrivial
+fiber*: if a family {lean}`f` on $`\beta \times \gamma` is zero off the fiber $`\beta \times \{c\}`,
+its sum is the sum of $`b \mapsto f (b, c)`. Nothing is assumed about convergence or the topology.
+-/]
 theorem tprod_prod_eq_tprod_of_forall_snd_ne {β γ E : Type*} [CommMonoid E] [TopologicalSpace E]
     {f : β × γ → E} (c : γ) (h : ∀ b c', c' ≠ c → f (b, c') = 1) :
     ∏' p, f p = ∏' b, f (b, c) := by
@@ -67,8 +74,8 @@ theorem tprod_prod_eq_tprod_of_forall_snd_ne {β γ E : Type*} [CommMonoid E] [T
   by_contra hne
   exact hp (h p.1 p.2 (Ne.symm hne))
 
-/-- Along an injection `c : κ → ι ⊕ β` meeting every `Sum.inl i`, the family `f` padded with
-zeros indexed by `β` has the same sum as `f`. -/
+/-- Along an injection $`c : \kappa \to \iota \oplus \beta` meeting every {forward_lean}`Sum.inl i`,
+the family {lean}`f` padded with zeros indexed by {lean}`β` has the same sum as {lean}`f`. -/
 theorem hasSum_sumElim_zero_comp_of_forall_inl_mem_range {ι κ β E : Type*} [AddCommMonoid E]
     [TopologicalSpace E] {c : κ → ι ⊕ β} (hcinj : Function.Injective c)
     (hc : ∀ i, Sum.inl i ∈ Set.range c) {f : ι → E} {a : E} (hf : HasSum f a) :
@@ -81,8 +88,9 @@ theorem hasSum_sumElim_zero_comp_of_forall_inl_mem_range {ι κ β E : Type*} [A
   · exact (h (hc i)).elim
   · rfl
 
-/-- A family vanishing off `P` has the same sum along an injection `c : κ → P ⊕ β` that meets
-every `Sum.inl i`, when its restriction to `P` is padded with zeros indexed by `β`. -/
+/-- A family vanishing off {lean}`P` has the same sum along an injection
+$`c : \kappa \to P \oplus \beta` that meets every {forward_lean}`Sum.inl i`, when its restriction to
+{lean}`P` is padded with zeros indexed by {lean}`β`. -/
 theorem hasSum_sumElim_zero_comp_subtype {ι κ β E : Type*} [AddCommMonoid E]
     [TopologicalSpace E] {P : Set ι} {c : κ → P ⊕ β} (hcinj : Function.Injective c)
     (hc : ∀ i, Sum.inl i ∈ Set.range c) {f : ι → E} {a : E} (hf : ∀ i ∉ P, f i = 0)

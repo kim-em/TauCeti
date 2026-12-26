@@ -6,23 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Containment
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of Sylow subgroups in profinite groups
 
-Any two Sylow pro-`p` subgroups of a profinite group are conjugate. This is containment read
-against maximality: a Sylow pro-`p` subgroup lies in a conjugate of any other by
-`IsProP.exists_le_map_conj`, and a conjugate of a Sylow pro-`p` subgroup is again Sylow pro-`p`,
-so `IsProPSylow.eq_of_le` upgrades that containment to an equality.
+Any two Sylow pro-$`p` subgroups of a profinite group are conjugate. This is containment read
+against maximality: a Sylow pro-$`p` subgroup lies in a conjugate of any other by
+{name (full := TauCeti.IsProP.exists_le_map_conj)}`IsProP.exists_le_map_conj`, and a conjugate of a
+Sylow pro-$`p` subgroup is again Sylow pro-$`p`, so
+{name (full := TauCeti.IsProPSylow.eq_of_le)}`IsProPSylow.eq_of_le` upgrades that containment to an
+equality.
 
 ## Main results
 
-* `IsProPSylow.exists_map_conj_eq`: any two Sylow pro-`p` subgroups are conjugate.
-* `IsProPSylow.eq_of_normal`: a normal Sylow pro-`p` subgroup is unique.
+* {forward (full := TauCeti.IsProPSylow.exists_map_conj_eq)}`IsProPSylow.exists_map_conj_eq`: any
+  two Sylow pro-$`p` subgroups are conjugate.
+* {forward (full := TauCeti.IsProPSylow.eq_of_normal)}`IsProPSylow.eq_of_normal`: a normal Sylow
+  pro-$`p` subgroup is unique.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -38,13 +45,13 @@ variable {P Q : Subgroup G}
 
 namespace IsProPSylow
 
-/-- Any two Sylow pro-`p` subgroups of a profinite group are conjugate. -/
+/-- Any two Sylow pro-{lean}`p` subgroups of a profinite group are conjugate. -/
 theorem exists_map_conj_eq (hP : IsProPSylow p P) (hQ : IsProPSylow p Q) :
     ∃ g : G, P.map (MulAut.conj g).toMonoidHom = Q := by
   obtain ⟨g, hg⟩ := hQ.isProP.exists_le_map_conj hP
   exact ⟨g, (hQ.eq_of_le (hP.map_conj g).isProP hg).symm⟩
 
-/-- A normal Sylow pro-`p` subgroup is the unique Sylow pro-`p` subgroup. -/
+/-- A normal Sylow pro-{lean}`p` subgroup is the unique Sylow pro-{lean}`p` subgroup. -/
 theorem eq_of_normal (p : ℕ) [Fact p.Prime] (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] (P Q : Subgroup G)
     (hP : IsProPSylow p P) (hQ : IsProPSylow p Q) (hn : P.Normal) : P = Q := by

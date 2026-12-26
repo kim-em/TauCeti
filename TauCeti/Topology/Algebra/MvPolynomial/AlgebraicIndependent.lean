@@ -15,6 +15,8 @@ import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.Baire.Lemmas
 import TauCeti.Topology.Algebra.MvPolynomial.Nonvanishing
 
+set_option doc.verso true
+
 /-!
 # Density of algebraically independent assignments
 

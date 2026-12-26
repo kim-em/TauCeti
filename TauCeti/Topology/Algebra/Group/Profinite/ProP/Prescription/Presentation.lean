@@ -7,48 +7,54 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Prescription
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.MinimalPresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The prescription property of a presented pro-`p` group
+# The prescription property of a presented pro-$`p` group
 
-Let `G = ⟨X ∣ rels⟩` be the pro-`p` group presented on a finite type `X` by a set of relators
-`rels` in the free pro-`p` group `F = freeProP p X`, and let `χ : G →ₜ* ℤ_pˣ` be a continuous
-character. Labute's prescription property of `χ` (`TauCeti.HasPrescriptionProperty`) says that
-every reduction `H¹(G, I(χ)/pⁱ) → H¹(G, I(χ)/p)` is surjective; for a topologically finitely
-generated pro-`p` group it says that continuous crossed homomorphisms `G → ℤ_p` for `χ` take any
-prescribed values on a minimal generating tuple.
+Let $`G = \langle X \mid \mathrm{rels} \rangle` be the pro-$`p` group presented on a finite type
+$`X` by a set of relators $`\mathrm{rels}` in the free pro-$`p` group
+{forward_lean (ns := TauCeti.presentedProP)}`F = freeProP p X`, and let $`\chi` from $`G` to
+$`\mathbb{Z}_p^\times` be a continuous character. Labute's prescription property of $`\chi`
+({name}`TauCeti.HasPrescriptionProperty`) says that every reduction
+$`H^1(G, I(\chi)/p^i) \to H^1(G, I(\chi)/p)` is surjective; for a topologically finitely generated
+pro-$`p` group it says that continuous crossed homomorphisms $`G \to \mathbb{Z}_p` for $`\chi` take
+any prescribed values on a minimal generating tuple.
 
 For a presented group this becomes a condition on the relators alone. A continuous crossed
-homomorphism `F → ℤ_p` for the character `χ ∘ mk` of the free group is determined by its values on
-the generators and takes any prescribed values there, and it descends to `G` exactly when it kills
-the relators. Hence **`χ` has the prescription property if and only if every continuous crossed
-homomorphism `F → ℤ_p` for `χ ∘ mk` vanishes on every relator**
-(`TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`), when the
-presentation is minimal, that is when the relators lie in the Frattini subgroup of `F`; the
-sufficiency of the condition needs no minimality. For a one-relator group this is the vanishing of
-a single `ℤ_p`-linear form in the values on the generators, whose coefficients are polynomial in
-the values of `χ`; computing it on the normal-form relators of the Demushkin groups is how the
-canonical character of each normal form is found (Labute, Theorem 4).
+homomorphism $`F \to \mathbb{Z}_p` for the character $`\chi \circ mk` of the free group is
+determined by its values on the generators and takes any prescribed values there, and it descends to
+$`G` exactly when it kills the relators. Hence *$`\chi` has the prescription property if and only if
+every continuous crossed homomorphism $`F \to \mathbb{Z}_p` for $`\chi \circ mk` vanishes on every
+relator* ({forward}`TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`),
+when the presentation is minimal, that is when the relators lie in the Frattini subgroup of $`F`;
+the sufficiency of the condition needs no minimality. For a one-relator group this is the vanishing
+of a single $`\mathbb{Z}_p`-linear form in the values on the generators, whose coefficients are
+polynomial in the values of $`\chi`; computing it on the normal-form relators of the Demushkin
+groups is how the canonical character of each normal form is found (Labute, Theorem 4).
 
 ## Main results
 
-* `TauCeti.presentedProP.exists_continuous_isCrossedHom_comp_mk_eq`: a continuous crossed
-  homomorphism of the free group for `χ ∘ mk` that kills the relators descends to a continuous
-  crossed homomorphism of the presented group for `χ`.
-* `TauCeti.presentedProP.hasPrescriptionProperty_of_forall_isCrossedHom_eq_zero`: if every
-  continuous crossed homomorphism of the free group for `χ ∘ mk` kills the relators, then `χ` has
-  the prescription property.
-* `TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`: for a minimal
-  presentation, the converse holds as well.
-* `TauCeti.HasPrescriptionProperty.exists_continuous_isCrossedHom_comp_mk_forall_apply_of_eq`: for
-  a minimal presentation, a character with the prescription property admits a continuous crossed
-  homomorphism of the free group for `χ ∘ mk` with any prescribed values on the generators that
-  kills the relators; `…_forall_freeProPGen_eq_ite` is the Kronecker case on a presentation on
-  `Fin n`, the form in which the relator computations read off one coefficient at a time.
+* {forward}`TauCeti.presentedProP.exists_continuous_isCrossedHom_comp_mk_eq`: a continuous crossed
+  homomorphism of the free group for $`\chi \circ mk` that kills the relators descends to a
+  continuous crossed homomorphism of the presented group for $`\chi`.
+* {forward}`TauCeti.presentedProP.hasPrescriptionProperty_of_forall_isCrossedHom_eq_zero`: if every
+  continuous crossed homomorphism of the free group for $`\chi \circ mk` kills the relators, then
+  $`\chi` has the prescription property.
+* {forward}`TauCeti.presentedProP.hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero`: for a
+  minimal presentation, the converse holds as well.
+* {forward}`TauCeti.HasPrescriptionProperty.exists_continuous_isCrossedHom_comp_mk_forall_apply_of_eq`:
+  for a minimal presentation, a character with the prescription property admits a continuous crossed
+  homomorphism of the free group for $`\chi \circ mk` with any prescribed values on the generators
+  that kills the relators. The Kronecker case on a presentation on {forward_lean}`Fin n`, the form
+  in which the relator computations read off one coefficient at a time, is
+  {forward}`TauCeti.HasPrescriptionProperty.exists_continuous_isCrossedHom_comp_mk_forall_freeProPGen_eq_ite`
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2,
   Proposition 6 and Theorem 4.
 -/
 
@@ -66,10 +72,11 @@ namespace presentedProP
 
 variable {χ : presentedProP p X rels →ₜ* ℤ_[p]ˣ}
 
-/-- **Descent of crossed homomorphisms along a presentation.** A continuous crossed homomorphism
-`F : freeProP p X → ℤ_p` for the character `χ ∘ mk` that vanishes on every relator is constant on
-the cosets of the relation subgroup, so it is `F' ∘ mk` for a continuous crossed homomorphism
-`F' : ⟨X ∣ rels⟩ → ℤ_p` for `χ`. -/
+/-- *Descent of crossed homomorphisms along a presentation.* A continuous crossed homomorphism
+$`F : \operatorname{freeProP}(p, X) \to \mathbb{Z}_p` for the character $`\chi \circ mk` that
+vanishes on every relator is constant on the cosets of the relation subgroup, so it is
+$`F' \circ mk` for a continuous crossed homomorphism
+$`F' : \langle X \mid \mathrm{rels} \rangle \to \mathbb{Z}_p` for {lean}`χ`. -/
 theorem exists_continuous_isCrossedHom_comp_mk_eq {F : freeProP p X → ℤ_[p]} (hFc : Continuous F)
     (hF : IsCrossedHom (χ.comp (mk p rels)) F) (h : ∀ r ∈ rels, F r = 0) :
     ∃ F' : presentedProP p X rels → ℤ_[p],
@@ -122,11 +129,11 @@ theorem exists_continuous_isCrossedHom_comp_mk_eq {F : freeProP p X → ℤ_[p]}
 
 variable [Finite X]
 
-/-- **Crossed homomorphisms killing the relators give the prescription property.** If every
-continuous crossed homomorphism `freeProP p X → ℤ_p` for `χ ∘ mk` vanishes on every relator, then
-`χ` has the prescription property: any values on the generators are attained by a continuous crossed
-homomorphism of the free group, which descends to the presented group. No minimality of the
-presentation is needed. -/
+/-- *Crossed homomorphisms killing the relators give the prescription property.* If every continuous
+crossed homomorphism $`\operatorname{freeProP}(p, X) \to \mathbb{Z}_p` for $`\chi \circ mk` vanishes
+on every relator, then {lean}`χ` has the prescription property: any values on the generators are
+attained by a continuous crossed homomorphism of the free group, which descends to the presented
+group. No minimality of the presentation is needed. -/
 theorem hasPrescriptionProperty_of_forall_isCrossedHom_eq_zero
     (h : ∀ F : freeProP p X → ℤ_[p], Continuous F → IsCrossedHom (χ.comp (mk p rels)) F →
       ∀ r ∈ rels, F r = 0) :
@@ -138,11 +145,11 @@ theorem hasPrescriptionProperty_of_forall_isCrossedHom_eq_zero
   obtain ⟨F', hF'c, hF', hF'F⟩ := exists_continuous_isCrossedHom_comp_mk_eq hFc hF (h F hFc hF)
   exact ⟨F', hF'c, hF'.map_mul, fun x ↦ by rw [← mk_of, ← hFv x, ← hF'F, Function.comp_apply]⟩
 
-/-- **The prescription property of a minimally presented pro-`p` group is a condition on the
-relators** (Labute, Proposition 6, read on a presentation). For a presentation whose relators lie in
-the Frattini subgroup of the free pro-`p` group, a continuous character `χ` has the prescription
-property exactly when every continuous crossed homomorphism `freeProP p X → ℤ_p` for `χ ∘ mk`
-vanishes on every relator. -/
+/-- *The prescription property of a minimally presented pro-{lean}`p` group is a condition on the
+relators* (Labute, Proposition 6, read on a presentation). For a presentation whose relators lie in
+the Frattini subgroup of the free pro-{lean}`p` group, a continuous character {lean}`χ` has the
+prescription property exactly when every continuous crossed homomorphism
+$`\operatorname{freeProP}(p, X) \to \mathbb{Z}_p` for $`\chi \circ mk` vanishes on every relator. -/
 theorem hasPrescriptionProperty_iff_forall_isCrossedHom_eq_zero
     (hrels : rels ⊆ proPFrattini p (freeProP p X)) (χ : presentedProP p X rels →ₜ* ℤ_[p]ˣ) :
     HasPrescriptionProperty χ ↔
@@ -168,10 +175,10 @@ namespace HasPrescriptionProperty
 
 variable [Finite X] {χ : presentedProP p X rels →ₜ* ℤ_[p]ˣ}
 
-/-- **Prescribed values on the generators, killing the relators.** For a minimal presentation, a
-character `χ` with the prescription property admits, for every `c : X → ℤ_p`, a continuous crossed
-homomorphism of the free group for `χ ∘ mk` taking the value `c x` at the generator `x` and
-vanishing on every relator. -/
+/-- *Prescribed values on the generators, killing the relators.* For a minimal presentation, a
+character {lean}`χ` with the prescription property admits, for every $`c : X \to \mathbb{Z}_p`, a
+continuous crossed homomorphism of the free group for $`\chi \circ mk` taking the value $`c(x)` at
+the generator $`x` and vanishing on every relator. -/
 theorem exists_continuous_isCrossedHom_comp_mk_forall_apply_of_eq (hχ : HasPrescriptionProperty χ)
     (hrels : rels ⊆ proPFrattini p (freeProP p X)) (c : X → ℤ_[p]) :
     ∃ F : freeProP p X → ℤ_[p], Continuous F ∧ IsCrossedHom (χ.comp (presentedProP.mk p rels)) F ∧
@@ -181,10 +188,11 @@ theorem exists_continuous_isCrossedHom_comp_mk_forall_apply_of_eq (hχ : HasPres
     (χ.comp (presentedProP.mk p rels)) c
   exact ⟨F, hFc, hF, hFv, hχ F hFc hF⟩
 
-/-- **The Kronecker crossed homomorphism of a minimal presentation on `Fin n`, continuous form.**
-For `j < n`, a character `χ` with the prescription property admits a continuous crossed
-homomorphism of the free group for `χ ∘ mk` taking the value `1` at the `j`-th `ℕ`-indexed
-generator and `0` at every other one, and vanishing on every relator. -/
+/-- *The Kronecker crossed homomorphism of a minimal presentation on {lean}`Fin n`, continuous
+form.* For $`j < n`, a character {lean}`χ` with the prescription property admits a continuous
+crossed homomorphism of the free group for $`\chi \circ mk` taking the value $`1` at the
+{lean}`j`-th $`\mathbb{N}`-indexed generator and $`0` at every other one, and vanishing on every
+relator. -/
 theorem exists_continuous_isCrossedHom_comp_mk_forall_freeProPGen_eq_ite {n : ℕ}
     {rels : Set (freeProP p (Fin n))} {χ : presentedProP p (Fin n) rels →ₜ* ℤ_[p]ˣ}
     (hχ : HasPrescriptionProperty χ) (hrels : rels ⊆ proPFrattini p (freeProP p (Fin n))) {j : ℕ}
@@ -199,10 +207,10 @@ theorem exists_continuous_isCrossedHom_comp_mk_forall_freeProPGen_eq_ite {n : �
   · rw [freeProPGen_of_lt p hi, hFv]
   · rw [freeProPGen_eq_one_of_le p (not_lt.1 hi), hF.map_one, ite_eq_right (by omega)]
 
-/-- **The Kronecker crossed homomorphism of a minimal presentation on `Fin n`.** For `j < n`, a
-character `χ` with the prescription property admits a crossed homomorphism of the free group for
-`χ ∘ mk` taking the value `1` at the `j`-th `ℕ`-indexed generator and `0` at every other one, and
-vanishing on every relator. -/
+/-- *The Kronecker crossed homomorphism of a minimal presentation on {lean}`Fin n`.* For $`j < n`, a
+character {lean}`χ` with the prescription property admits a crossed homomorphism of the free group
+for $`\chi \circ mk` taking the value $`1` at the {lean}`j`-th $`\mathbb{N}`-indexed generator and
+$`0` at every other one, and vanishing on every relator. -/
 theorem exists_isCrossedHom_comp_mk_forall_freeProPGen_eq_ite {n : ℕ}
     {rels : Set (freeProP p (Fin n))} {χ : presentedProP p (Fin n) rels →ₜ* ℤ_[p]ˣ}
     (hχ : HasPrescriptionProperty χ) (hrels : rels ⊆ proPFrattini p (freeProP p (Fin n))) {j : ℕ}

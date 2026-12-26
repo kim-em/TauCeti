@@ -12,12 +12,14 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 public import TauCeti.Topology.Algebra.Group.Connected
 public import TauCeti.Topology.Algebra.Group.Units
 
+set_option doc.verso true
+
 /-!
 # The identity component of the real unit group
 
-The positive units of `ℝ` form the identity component of the real unit group. This file provides
-their openness and preconnectedness and identifies `Subgroup.connectedComponentOfOne ℝˣ` with
-`Units.posSubgroup ℝ`.
+The positive units of $`\mathbb{R}` form the identity component of the real unit group. This file
+provides their openness and preconnectedness and identifies
+{lean}`Subgroup.connectedComponentOfOne ℝˣ` with {lean}`Units.posSubgroup ℝ`.
 -/
 
 public section

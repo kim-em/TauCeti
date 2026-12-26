@@ -9,20 +9,24 @@ public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Kronecker
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of Kronecker products of invertible matrices
 
-Let `R` be a commutative semiring with a topology in which multiplication is continuous, and give
-`GL n R` the topology of the units of `M_n(R)`. The Kronecker product
-`GL m R × GL n R → GL (m × n) R` is continuous. It is a homomorphism out of a group with
-continuous inversion (`Units.instContinuousInv`), so by `MonoidHom.continuous_iff_continuous_val`
-it suffices that the matrix `A ⊗ B` depends continuously on `(A, B)`, which holds because
-multiplication on `R` is continuous.
+Let $`R` be a commutative semiring with a topology in which multiplication is continuous, and give
+$`\operatorname{GL}(n, R)` the topology of the units of $`M_n(R)`. The Kronecker product
+$`\operatorname{GL} m R \times \operatorname{GL} n R \to \operatorname{GL} (m \times n) R` is
+continuous. It is a homomorphism out of a group with continuous inversion
+({name}`Units.instContinuousInv`), so by {name}`MonoidHom.continuous_iff_continuous_val` it suffices
+that the matrix $`A \otimes B` depends continuously on $`(A, B)`, which holds because multiplication
+on $`R` is continuous.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.continuous_kroneckerHom`: the Kronecker product of invertible
+* {forward}`Matrix.GeneralLinearGroup.continuous_kroneckerHom`: the Kronecker product of invertible
   matrices is continuous.
 -/
 
@@ -35,8 +39,8 @@ namespace Matrix.GeneralLinearGroup
 variable {R m n : Type*} [CommSemiring R] [TopologicalSpace R] [Fintype m] [Fintype n]
   [DecidableEq m] [DecidableEq n]
 
-/-- The Kronecker product `(A, B) ↦ A ⊗ B` of invertible matrices is continuous when
-multiplication on `R` is continuous. -/
+/-- The Kronecker product $`(A, B) \mapsto A \otimes B` of invertible matrices is continuous when
+multiplication on {lean}`R` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_kroneckerHom [ContinuousMul R] :
     Continuous (kroneckerHom : GL m R × GL n R →* GL (m × n) R) := by

@@ -7,61 +7,67 @@ module
 
 public import TauCeti.GroupTheory.GroupExtension.Pullback
 public import TauCeti.Topology.Algebra.GroupExtension.DiscreteKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Baer sum of extensions of topological groups with discrete kernel
 
-For a nonarchimedean group `G` acting continuously on a discrete module `M`, the class map
-`TauCeti.TopologicalGroupExtension.contCohomologyClass` identifies extensions of topological groups
-of `G` by `M`, up to continuous equivalence, with the explicit continuous cohomology `H²(G, M)`.
-This file proves that the identification carries the Baer sum of extensions to the sum of classes.
+For a nonarchimedean group $`G` acting continuously on a discrete module $`M`, the class map
+{name}`TauCeti.TopologicalGroupExtension.contCohomologyClass` identifies extensions of topological
+groups of $`G` by $`M`, up to continuous equivalence, with the explicit continuous cohomology
+$`H^2(G, M)`. This file proves that the identification carries the Baer sum of extensions to the
+sum of classes.
 
-The **Baer sum** of two extensions `X` and `Y` of `G` by `M` is classically the quotient of the
-fibre product `X.E ×_G Y.E` by the antidiagonal copy `{(inl a, inl a⁻¹)}` of `M`. Here it is built,
-like the pushout and the pullback of
-`TauCeti/Topology/Algebra/GroupExtension/DiscreteKernel/Functoriality.lean`, as a twisted product:
-the one of the product of the factor sets of the chosen continuous normalized sections of `X` and
-`Y` (`TauCeti.TopologicalGroupExtension.baerSum`). It is identified with the classical Baer sum by
-the canonical homomorphism `TauCeti.TopologicalGroupExtension.baerSumHom` from the fibre product,
-read as the subgroup `Y.toGroupExtension.pullbackSubgroup X.toGroupExtension.rightHom` of
-`X.E × Y.E` with its subspace topology and the copy
-`Y.toGroupExtension.pullbackSubgroupProdInl X.toGroupExtension` of `M × M`. It multiplies the
-`M`-coordinates of the two factors. This homomorphism is an open quotient map whose kernel is
+The *Baer sum* of two extensions $`X` and $`Y` of $`G` by $`M` is classically the quotient of the
+fibre product $`X.E \times_G Y.E` by the antidiagonal copy
+$`\{(\operatorname{inl}(a), \operatorname{inl}(a^{-1}))\}` of $`M`. Here it is built, like the
+pushout and the pullback of
+{module -checked}`TauCeti.Topology.Algebra.GroupExtension.DiscreteKernel.Functoriality`, as a
+twisted product: the one of the product of the factor sets of the chosen continuous normalized
+sections of $`X` and $`Y` ({forward}`TauCeti.TopologicalGroupExtension.baerSum`). It is identified
+with the classical Baer sum by the canonical homomorphism
+{forward}`TauCeti.TopologicalGroupExtension.baerSumHom` from the fibre product, read as the
+subgroup {name}`GroupExtension.pullbackSubgroup` of the underlying extension of $`Y` along the
+right homomorphism of $`X`, a subgroup of $`X.E \times Y.E` with its subspace topology, and the
+copy {name}`GroupExtension.pullbackSubgroupProdInl` of $`M \times M`. It multiplies the
+$`M`-coordinates of the two factors. This homomorphism is an open quotient map whose kernel is
 exactly the antidiagonal, so the Baer sum carries the quotient topology of the fibre product. It
-restricts to multiplication `M × M → M` on the kernels and covers the identity of `G`, and an
-extension `Z` of `G` by `M` receives such a continuous homomorphism from the fibre product exactly
-when it has the class of the Baer sum.
+restricts to multiplication $`M \times M \to M` on the kernels and covers the identity of $`G`,
+and an extension $`Z` of $`G` by $`M` receives such a continuous homomorphism from the fibre
+product exactly when it has the class of the Baer sum.
 
 ## Main definitions
 
-* `TauCeti.TopologicalGroupExtension.baerSum`: the Baer sum of two extensions of topological groups
-  of a nonarchimedean group by a discrete module.
-* `TauCeti.TopologicalGroupExtension.baerSumHom`: the canonical continuous homomorphism from the
-  fibre product onto the Baer sum.
+* {forward}`TauCeti.TopologicalGroupExtension.baerSum`: the Baer sum of two extensions of
+  topological groups of a nonarchimedean group by a discrete module.
+* {forward}`TauCeti.TopologicalGroupExtension.baerSumHom`: the canonical continuous homomorphism
+  from the fibre product onto the Baer sum.
 
 ## Main results
 
-* `TauCeti.TopologicalGroupExtension.contCohomologyClass_baerSum`: **the class of the Baer sum is
-  the sum of the classes.**
-* `TauCeti.TopologicalGroupExtension.isOpenQuotientMap_baerSumHom` and
-  `TauCeti.TopologicalGroupExtension.ker_baerSumHom`: the Baer sum is the quotient of the fibre
-  product by the antidiagonal copy of `M`, as a topological group.
-* `TauCeti.TopologicalGroupExtension.exists_continuous_monoidHom_iff_contCohomologyClass_baerSum_eq`
-  : an extension `Z` receives a continuous homomorphism from the fibre product that multiplies the
-  kernels and covers the identity of `G` exactly when its class is that of the Baer sum.
-* `TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv_baerSum`: **the classification
-  bijection `TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv` carries the Baer sum of
-  classes of extensions to the sum in `H²(G, M)`.**
+* {forward}`TauCeti.TopologicalGroupExtension.contCohomologyClass_baerSum`: *the class of the Baer
+  sum is the sum of the classes.*
+* {forward}`TauCeti.TopologicalGroupExtension.isOpenQuotientMap_baerSumHom` and
+  {forward}`TauCeti.TopologicalGroupExtension.ker_baerSumHom`: the Baer sum is the quotient of the
+  fibre product by the antidiagonal copy of $`M`, as a topological group.
+* {forward}`TopologicalGroupExtension.exists_continuous_monoidHom_iff_contCohomologyClass_baerSum_eq`:
+  an extension $`Z` receives a continuous homomorphism from the fibre product that multiplies the
+  kernels and covers the identity of $`G` exactly when its class is that of the Baer sum.
+* {forward}`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv_baerSum`: *the
+  classification bijection {name}`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv`
+  carries the Baer sum of classes of extensions to the sum in $`H^2(G, M)`.*
 
 ## References
 
-* C. C. Moore, *Group extensions of p-adic and adelic linear groups*, Publ. Math. IHÉS 35 (1968),
+* C. C. Moore, _Group extensions of p-adic and adelic linear groups_, Publ. Math. IHÉS 35 (1968),
   §10, for the comparison of topological extensions with discrete kernel and continuous
   cohomology.
-* S. Mac Lane, *Homology*, Grundlehren 114, Springer (1963), Ch. IV, for the Baer sum of group
+* S. Mac Lane, _Homology_, Grundlehren 114, Springer (1963), Ch. IV, for the Baer sum of group
   extensions and its correspondence with the sum of factor sets.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §2, for the
-  correspondence between extensions and continuous `2`-cocycles.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §2, for the
+  correspondence between extensions and continuous 2-cocycles.
 -/
 
 public section
@@ -77,15 +83,16 @@ namespace TopologicalGroupExtension
 variable {G : Type u} {M : Type v} [Group G] [TopologicalSpace G] [CommGroup M]
   [TopologicalSpace M] [MulDistribMulAction G M] (X Y : TopologicalGroupExtension G M)
 
-/-! ### Coordinates relative to the chosen section -/
+/-! # Coordinates relative to the chosen section -/
 
 section Coordinates
 
 variable [NonarchimedeanGroup G] [DiscreteTopology M]
 
-/-- The `M`-coordinate of `x : X.E` relative to the chosen continuous normalized section `σ` of
-`X`: the unique `a` with `x = inl a * σ (rightHom x)`, read off the identification of `X.E` with
-the twisted product of the factor set of `σ`. -/
+/-- The {lean}`M`-coordinate of {lean}`x : X.E` relative to the chosen continuous normalized section
+$`\sigma` of {lean}`X`: the unique $`a` with
+$`x = \operatorname{inl}(a) \cdot \sigma(\operatorname{rightHom}(x))`, read off the identification
+of {lean}`X.E` with the twisted product of the factor set of $`\sigma`. -/
 private noncomputable def leftCoord (x : X.E) : M :=
   ((GroupExtension.factorSetToGroupExtensionEquiv X.continuousSection X.continuousSection_one
     X.inducesAction).symm x).left
@@ -118,8 +125,9 @@ private theorem continuous_leftCoord : Continuous (leftCoord X) :=
       X.continuous_rightHom X.continuous_continuousSection X.continuousSection_one X.inducesAction)
 
 /-- The homomorphism from the fibre product to the twisted product underlying the Baer sum:
-`(x, y) ↦ ⟨a * b, g⟩` where `x = inl a * σ g` and `y = inl b * τ g` for the chosen sections `σ`
-and `τ` of `X` and `Y`. -/
+$`(x, y) \mapsto \langle a \cdot b, g\rangle` where $`x = \operatorname{inl}(a) \cdot \sigma(g)` and
+$`y = \operatorname{inl}(b) \cdot \tau(g)` for the chosen sections $`\sigma` and $`\tau` of
+{lean}`X` and {lean}`Y`. -/
 private noncomputable def fiberProductToExtension :
     Y.toGroupExtension.pullbackSubgroup X.toGroupExtension.rightHom →*
       (GroupExtension.factorSet X.continuousSection X.continuousSection_one X.inducesAction *
@@ -168,8 +176,9 @@ private theorem continuous_fiberProductToExtension :
     (X.continuous_rightHom.comp hX)).congr fun p =>
       (Prod.ext (left_fiberProductToExtension X Y p) (right_fiberProductToExtension X Y p)).symm
 
-/-- The pair `(σ g, τ g)` of the chosen sections of `X` and `Y` at `g`, a point of the fibre
-product, and the image of `g` under the canonical section of the Baer sum. -/
+/-- The pair $`(\sigma g, \tau g)` of the chosen sections of {lean}`X` and {lean}`Y` at {lean}`g`, a
+point of the fibre product, and the image of {lean}`g` under the canonical section of the Baer sum.
+-/
 private noncomputable def sectionPair (g : G) :
     Y.toGroupExtension.pullbackSubgroup X.toGroupExtension.rightHom :=
   ⟨(X.continuousSection g, Y.continuousSection g), by simp⟩
@@ -200,20 +209,22 @@ private theorem fiberProductToExtension_surjective :
 
 end Coordinates
 
-/-! ### The Baer sum -/
+/-! # The Baer sum -/
 
 section BaerSum
 
 variable [NonarchimedeanGroup G] [DiscreteTopology M] [ContinuousSMul G M]
 
-/-- **The Baer sum of two extensions of topological groups** `X` and `Y` of a nonarchimedean group
-`G` by a discrete module `M`: the twisted product of the product of the factor sets of the chosen
-continuous normalized sections `TauCeti.TopologicalGroupExtension.continuousSection` of `X` and
-`Y`. It is the quotient of the fibre product `X.E ×_G Y.E` by the antidiagonal copy of `M`, through
-the open quotient map `TauCeti.TopologicalGroupExtension.baerSumHom`
-(`TauCeti.TopologicalGroupExtension.isOpenQuotientMap_baerSumHom`,
-`TauCeti.TopologicalGroupExtension.ker_baerSumHom`), and its class is the sum of the classes of
-`X` and `Y` (`TauCeti.TopologicalGroupExtension.contCohomologyClass_baerSum`). -/
+/-- *The Baer sum of two extensions of topological groups* {lean}`X` and {lean}`Y` of a
+nonarchimedean group {lean}`G` by a discrete module {lean}`M`: the twisted product of the product of
+the factor sets of the chosen continuous normalized sections
+{name}`TauCeti.TopologicalGroupExtension.continuousSection` of {lean}`X` and {lean}`Y`. It is the
+quotient of the fibre product $`X.E \times_G Y.E` by the antidiagonal copy of {lean}`M`, through the
+open quotient map {forward}`TauCeti.TopologicalGroupExtension.baerSumHom`
+({forward}`TauCeti.TopologicalGroupExtension.isOpenQuotientMap_baerSumHom`,
+{forward}`TauCeti.TopologicalGroupExtension.ker_baerSumHom`), and its class is the sum of the
+classes of {lean}`X` and {lean}`Y`
+({forward}`TauCeti.TopologicalGroupExtension.contCohomologyClass_baerSum`). -/
 noncomputable def baerSum : TopologicalGroupExtension G M :=
   ofFactorSet
     (GroupExtension.factorSet X.continuousSection X.continuousSection_one X.inducesAction *
@@ -231,7 +242,7 @@ private theorem baerSum_toGroupExtension :
           Y.inducesAction).groupExtension :=
   (rfl)
 
-/-- **The class of the Baer sum is the sum of the classes.** -/
+/-- *The class of the Baer sum is the sum of the classes.* -/
 @[simp]
 theorem contCohomologyClass_baerSum :
     (X.baerSum Y).contCohomologyClass = X.contCohomologyClass + Y.contCohomologyClass := by
@@ -239,16 +250,17 @@ theorem contCohomologyClass_baerSum :
     contCohomologyClass_eq X X.continuous_continuousSection X.continuousSection_one,
     contCohomologyClass_eq Y Y.continuous_continuousSection Y.continuousSection_one]
 
-/-- **The canonical homomorphism from the fibre product onto the Baer sum**: it sends `(x, y)`,
-with `x = inl a * σ g` and `y = inl b * τ g` for the chosen continuous normalized sections `σ` and
-`τ` of `X` and `Y`, to the element `inl (a * b) * σ' g` of the Baer sum, `σ'` the canonical section
-of the twisted product. It is continuous
-(`TauCeti.TopologicalGroupExtension.continuous_baerSumHom`), multiplies the kernels
-(`TauCeti.TopologicalGroupExtension.baerSumHom_comp_pullbackSubgroupProdInl`), covers the
-identity of `G` (`TauCeti.TopologicalGroupExtension.rightHom_comp_baerSumHom`), and is an open
-quotient map whose kernel is the antidiagonal copy of `M`
-(`TauCeti.TopologicalGroupExtension.isOpenQuotientMap_baerSumHom`,
-`TauCeti.TopologicalGroupExtension.ker_baerSumHom`). -/
+/-- *The canonical homomorphism from the fibre product onto the Baer sum*: it sends $`(x, y)`, with
+$`x = \operatorname{inl}(a) \cdot \sigma(g)` and $`y = \operatorname{inl}(b) \cdot \tau(g)` for the
+chosen continuous normalized sections $`\sigma` and $`\tau` of {lean}`X` and {lean}`Y`, to the
+element $`\operatorname{inl}(a \cdot b) \cdot \sigma'(g)` of the Baer sum, $`\sigma'` the canonical
+section of the twisted product. It is continuous
+({forward}`TauCeti.TopologicalGroupExtension.continuous_baerSumHom`), multiplies the kernels
+({forward}`TauCeti.TopologicalGroupExtension.baerSumHom_comp_pullbackSubgroupProdInl`), covers the
+identity of {lean}`G` ({forward}`TauCeti.TopologicalGroupExtension.rightHom_comp_baerSumHom`), and
+is an open quotient map whose kernel is the antidiagonal copy of {lean}`M`
+({forward}`TauCeti.TopologicalGroupExtension.isOpenQuotientMap_baerSumHom`,
+{forward}`TauCeti.TopologicalGroupExtension.ker_baerSumHom`). -/
 noncomputable def baerSumHom :
     Y.toGroupExtension.pullbackSubgroup X.toGroupExtension.rightHom →* (X.baerSum Y).E :=
   fiberProductToExtension X Y
@@ -261,7 +273,7 @@ theorem continuous_baerSumHom : Continuous (X.baerSumHom Y) :=
   continuous_fiberProductToExtension X Y
 
 /-- The canonical homomorphism onto the Baer sum multiplies the kernels: it sends
-`(inl a, inl b)` to `inl (a * b)`. -/
+$`(\operatorname{inl}(a), \operatorname{inl}(b))` to $`\operatorname{inl}(a \cdot b)`. -/
 @[simp]
 theorem baerSumHom_pullbackSubgroupProdInl (p : M × M) :
     X.baerSumHom Y (Y.toGroupExtension.pullbackSubgroupProdInl X.toGroupExtension p) =
@@ -269,7 +281,7 @@ theorem baerSumHom_pullbackSubgroupProdInl (p : M × M) :
   rw [baerSum_toGroupExtension, FactorSet.groupExtension_inl]
   exact fiberProductToExtension_pullbackSubgroupProdInl X Y p
 
-/-- The canonical homomorphism onto the Baer sum covers the identity of `G`. -/
+/-- The canonical homomorphism onto the Baer sum covers the identity of {lean}`G`. -/
 @[simp]
 theorem rightHom_baerSumHom (p : Y.toGroupExtension.pullbackSubgroup X.toGroupExtension.rightHom) :
     (X.baerSum Y).toGroupExtension.rightHom (X.baerSumHom Y p) =
@@ -288,11 +300,11 @@ theorem rightHom_comp_baerSumHom :
         (Y.toGroupExtension.pullback X.toGroupExtension.rightHom).rightHom :=
   MonoidHom.ext fun p => by simp
 
-/-- **The canonical homomorphism from the fibre product onto the Baer sum is surjective.** -/
+/-- *The canonical homomorphism from the fibre product onto the Baer sum is surjective.* -/
 theorem baerSumHom_surjective : Function.Surjective (X.baerSumHom Y) :=
   fiberProductToExtension_surjective X Y
 
-/-- **The canonical homomorphism from the fibre product onto the Baer sum is open.** -/
+/-- *The canonical homomorphism from the fibre product onto the Baer sum is open.* -/
 theorem isOpenMap_baerSumHom : IsOpenMap (X.baerSumHom Y) := by
   -- Work with the twisted product underlying the Baer sum, whose topology is induced from `M × G`:
   -- `baerSumHom` is `fiberProductToExtension` with its codomain read as the Baer sum. A
@@ -317,13 +329,13 @@ theorem isOpenMap_baerSumHom : IsOpenMap (X.baerSumHom Y) := by
   rw [this]
   exact hz2
 
-/-- **The Baer sum carries the quotient topology of the fibre product**: the canonical homomorphism
+/-- *The Baer sum carries the quotient topology of the fibre product*: the canonical homomorphism
 onto it is a continuous open surjection. -/
 theorem isOpenQuotientMap_baerSumHom : IsOpenQuotientMap (X.baerSumHom Y) :=
   ⟨X.baerSumHom_surjective Y, X.continuous_baerSumHom Y, X.isOpenMap_baerSumHom Y⟩
 
-/-- **The kernel of the canonical homomorphism onto the Baer sum is the antidiagonal** copy
-`{(inl a, inl a⁻¹)}` of `M` in the fibre product. -/
+/-- *The kernel of the canonical homomorphism onto the Baer sum is the antidiagonal* copy
+$`\{(\operatorname{inl}(a), \operatorname{inl}(a^{-1}))\}` of {lean}`M` in the fibre product. -/
 theorem ker_baerSumHom :
     (X.baerSumHom Y).ker =
       ((Y.toGroupExtension.pullbackSubgroupProdInl X.toGroupExtension).comp
@@ -346,10 +358,12 @@ theorem ker_baerSumHom :
   · rintro ⟨a, rfl⟩
     simp
 
-/-- **Lifting multiplication of the kernels along the class.** Let `X` and `Y` be extensions of
-topological groups of `G` by `M`, and `Z` a third one. There is a continuous homomorphism from the
-fibre product `X.E ×_G Y.E` to `Z.E` that sends `(inl a, inl b)` to `inl (a * b)` and covers the
-identity of `G` exactly when `Z` has the class of the Baer sum of `X` and `Y`. -/
+/-- *Lifting multiplication of the kernels along the class.* Let {lean}`X` and {lean}`Y` be
+extensions of topological groups of {lean}`G` by {lean}`M`, and {lean}`Z` a third one. There is a
+continuous homomorphism from the fibre product $`X.E \times_G Y.E` to {lean}`Z.E` that sends
+$`(\operatorname{inl}(a), \operatorname{inl}(b))` to $`\operatorname{inl}(a \cdot b)` and covers the
+identity of {lean}`G` exactly when {lean}`Z` has the class of the Baer sum of {lean}`X` and
+{lean}`Y`. -/
 theorem exists_continuous_monoidHom_iff_contCohomologyClass_baerSum_eq
     (Z : TopologicalGroupExtension G M) :
     (∃ ψ : Y.toGroupExtension.pullbackSubgroup X.toGroupExtension.rightHom →* Z.E, Continuous ψ ∧
@@ -405,7 +419,7 @@ theorem exists_continuous_monoidHom_iff_contCohomologyClass_baerSum_eq
       simp
 
 /-- The Baer sum respects continuous equivalence in both arguments, so it descends to the quotient
-by `TauCeti.TopologicalGroupExtension.continuousEquivSetoid`. -/
+by {name}`TauCeti.TopologicalGroupExtension.continuousEquivSetoid`. -/
 theorem continuousEquivSetoid_baerSum {X X' Y Y' : TopologicalGroupExtension G M}
     (hX : continuousEquivSetoid G M X X') (hY : continuousEquivSetoid G M Y Y') :
     continuousEquivSetoid G M (X.baerSum Y) (X'.baerSum Y') := by
@@ -416,9 +430,9 @@ theorem continuousEquivSetoid_baerSum {X X' Y Y' : TopologicalGroupExtension G M
     (exists_equiv_continuous_iff_contCohomologyClass_eq Y Y').1
       ((continuousEquivSetoid_apply Y Y').1 hY)]
 
-/-- **The classification carries the Baer sum to the sum**: the bijection
-`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv` sends the Baer sum of two classes of
-extensions to the sum of their images in `H²(G, M)`. -/
+/-- *The classification carries the Baer sum to the sum*: the bijection
+{name}`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv` sends the Baer sum of two classes
+of extensions to the sum of their images in $`H^2(G, M)`. -/
 theorem contCohomologyClassEquiv_baerSum (q q' : Quotient (continuousEquivSetoid G M)) :
     contCohomologyClassEquiv G M
         (Quotient.map₂' (fun X Y => X.baerSum Y)

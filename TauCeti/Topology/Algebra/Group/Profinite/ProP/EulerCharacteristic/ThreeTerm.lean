@@ -11,70 +11,73 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Topologica
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.TrivialFp.Explicit
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.EulerCharacteristic.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.FiniteCohomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The three-term Euler formula for pro-`p` groups
+# The three-term Euler formula for pro-$`p` groups
 
-Let `G` be a topologically finitely generated pro-`p` group whose third cohomology vanishes on the
-trivial modules of order `p`; a group with `cd_p G ≤ 2` is one. For a finite discrete `p`-primary
-`G`-module `M` of order `p ^ k`, the three-term Euler characteristic `|H⁰| * |H²| / |H¹|` is
-multiplicative in the order of `M`:
+Let $`G` be a topologically finitely generated pro-$`p` group whose third cohomology vanishes on the
+trivial modules of order $`p`; a group with $`cd_p G \le 2` is one. For a finite discrete
+$`p`-primary $`G`-module $`M` of order $`p^k`, the three-term Euler characteristic
+$`|H^0| \cdot |H^2| / |H^1|` is multiplicative in the order of $`M`:
 
-```text
+```
 |H⁰(G, M)| * |H²(G, M)| * p ^ (k * d(G)) = |H¹(G, M)| * p ^ k * |H²(G, 𝔽_p)| ^ k,
 ```
 
-where `d(G)` is the topological generator rank and `𝔽_p` carries the trivial action. For `M = 𝔽_p`
-the identity is a tautology, given that `|H¹(G, 𝔽_p)| = p ^ d(G)`; the general case follows by
-induction on `k` along the trivial filtration of
-`TauCeti.exists_addSubgroup_natCard_eq_invariant_of_isProP`, each step being the nine-term exact
-sequence
+where $`d(G)` is the topological generator rank and $`\mathbb{F}_p` carries the trivial action. For
+$`M = \mathbb{F}_p` the identity is a tautology, given that $`|H^1(G, \mathbb{F}_p)| = p^d(G)`; the
+general case follows by induction on $`k` along the trivial filtration of
+{name}`TauCeti.exists_addSubgroup_natCard_eq_invariant_of_isProP`, each step being the nine-term
+exact sequence
 
-```text
+```
 0 → H⁰(N) → H⁰(M) → H⁰(M ⧸ N) → H¹(N) → H¹(M) → H¹(M ⧸ N) → H²(N) → H²(M) → H²(M ⧸ N) → 0
 ```
 
-of the explicit long exact sequence, exact on the right because `H³(G, N) = 0`, and read through the
-alternating identity `AddMonoidHom.card_mul_card_mul_card_mul_card_mul_card_of_exact`. The
-cancellation in the induction step uses that `H¹(G, M ⧸ N)` is finite, which holds over any
+of the explicit long exact sequence, exact on the right because $`H^3(G, N) = 0`, and read through
+the alternating identity {name}`AddMonoidHom.card_mul_card_mul_card_mul_card_mul_card_of_exact`. The
+cancellation in the induction step uses that $`H^1(G, M / N)` is finite, which holds over any
 topologically finitely generated group.
 
-Applied to the permutation module `Coind_U^G 𝔽_p` of an open subgroup `U`, of order `p ^ [G : U]`,
-Shapiro's lemma in degrees `0`, `1` and `2` turns the identity into the **three-term Euler
-formula**: if `H²(G, 𝔽_p)` is finite then so is `H²(U, 𝔽_p) ≅ H²(G, Coind_U^G 𝔽_p)`
-(`TauCeti.IsProP.finite_cohomFp_openSubgroup`, by the finiteness dévissage, with no hypothesis
-on `H³`), and in `ℤ`
+Applied to the permutation module $`\operatorname{Coind}_U^G \mathbb{F}_p` of an open subgroup $`U`,
+of order $`p^{[G : U]}`, Shapiro's lemma in degrees $`0`, $`1` and $`2` turns the identity into the
+*three-term Euler formula*: if $`H^2(G, \mathbb{F}_p)` is finite then so is
+$`H^2(U, \mathbb{F}_p) \cong H^2(G, \operatorname{Coind}_U^G \mathbb{F}_p)`
+({name}`TauCeti.IsProP.finite_cohomFp_openSubgroup`, by the finiteness dévissage, with no hypothesis
+on $`H^3`), and in $`\mathbb{Z}`
 
-```text
+```
 1 - d(U) + dim H²(U, 𝔽_p) = [G : U] * (1 - d(G) + dim H²(G, 𝔽_p)).
 ```
 
-Here `1 = dim H⁰` and `d = dim H¹` for the trivial module `𝔽_p`, so this is the identity
-`χ(U) = [G : U] * χ(G)` for the truncated Euler characteristic
-`χ = Σ_{i ≤ 2} (-1)^i dim Hⁱ(-, 𝔽_p)`.
-When `H²(G, 𝔽_p)` and `H²(U, 𝔽_p)` are both one-dimensional, as for a Demushkin group `G` and an
-open subgroup `U` that is again Demushkin, it becomes the rank formula
-`d(U) - 2 = [G : U] * (d(G) - 2)`.
+Here $`1 = \dim H^0` and $`d = \dim H^1` for the trivial module $`\mathbb{F}_p`, so this is the
+identity $`\chi(U) = [G : U] \cdot \chi(G)` for the truncated Euler characteristic
+$`\chi = \Sigma_{i \le 2} (-1)^i \dim H^i(-, \mathbb{F}_p)`. When $`H^2(G, \mathbb{F}_p)` and
+$`H^2(U, \mathbb{F}_p)` are both one-dimensional, as for a Demushkin group $`G` and an open subgroup
+$`U` that is again Demushkin, it becomes the rank formula $`d(U) - 2 = [G : U] \cdot (d(G) - 2)`.
 
 ## Main results
 
-* `TauCeti.IsProP.natCard_H0_mul_natCard_H2_mul_pow`: the multiplicative three-term Euler identity
-  for a finite `p`-primary module of order `p ^ k`.
-* `TauCeti.IsProP.natCard_H2_openSubgroup_mul_pow`: the identity for `Coind_U^G 𝔽_p`, read through
-  Shapiro's lemma as an identity between `|H²(U, 𝔽_p)|`, `d(U)`, `[G : U]`, `d(G)` and
-  `|H²(G, 𝔽_p)|`.
-* `TauCeti.IsProP.one_sub_topologicalGeneratorRankNat_add_finrank_H2`: the three-term Euler
-  formula in `ℤ`.
-* `TauCeti.CohomologicalDimensionLE.natCard_H0_mul_natCard_H2_mul_pow`,
-  `TauCeti.CohomologicalDimensionLE.natCard_H2_openSubgroup_mul_pow`,
-  `TauCeti.CohomologicalDimensionLE.one_sub_topologicalGeneratorRankNat_add_finrank_H2`: the same
-  under the hypothesis `cd_p G ≤ 2`.
+* {forward}`TauCeti.IsProP.natCard_H0_mul_natCard_H2_mul_pow`: the multiplicative three-term Euler
+  identity for a finite $`p`-primary module of order $`p^k`.
+* {forward}`TauCeti.IsProP.natCard_H2_openSubgroup_mul_pow`: the identity for
+  $`\operatorname{Coind}_U^G \mathbb{F}_p`, read through Shapiro's lemma as an identity between
+  $`|H^2(U, \mathbb{F}_p)|`, $`d(U)`, $`[G : U]`, $`d(G)` and $`|H^2(G, \mathbb{F}_p)|`.
+* {forward}`TauCeti.IsProP.one_sub_topologicalGeneratorRankNat_add_finrank_H2`: the three-term Euler
+  formula in $`\mathbb{Z}`.
+* {forward}`TauCeti.CohomologicalDimensionLE.natCard_H0_mul_natCard_H2_mul_pow`,
+  {forward}`TauCeti.CohomologicalDimensionLE.natCard_H2_openSubgroup_mul_pow`,
+  {forward}`TauCeti.CohomologicalDimensionLE.one_sub_topologicalGeneratorRankNat_add_finrank_H2`:
+  the same under the hypothesis $`cd_p G \le 2`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §4.1.
-* H. Koch, *Galois Theory of `p`-Extensions*, §5.4.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. III §3.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §4.1.
+* H. Koch, _Galois Theory of $`p`-Extensions_, §5.4.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. III §3.
 -/
 
 public section
@@ -97,10 +100,11 @@ variable {p : ℕ} [hp : Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace 
 
 namespace IsProP
 
-/-- The arithmetic of the induction step of `natCard_H0_mul_natCard_H2_mul_pow`: the nine-term
-identity `a₀ * p ^ d * q₁ * a₂ = p * q₀ * a₁ * t * q₂` for `0 → N → M → M ⧸ N → 0` with `|N| = p`,
-together with the identity for `M ⧸ N` of order `p ^ k`, gives the identity for `M` of order
-`p ^ (k + 1)`, since `p ^ d * q₁` is nonzero. -/
+/-- The arithmetic of the induction step of {forward}`natCard_H0_mul_natCard_H2_mul_pow`: the
+nine-term identity $`a_0 \cdot p^d \cdot q_1 \cdot a_2 = p \cdot q_0 \cdot a_1 \cdot t \cdot q_2`
+for $`0 \to N \to M \to M / N \to 0` with $`|N| = p`, together with the identity for $`M / N` of
+order $`p^k`, gives the identity for $`M` of order $`p^{k + 1}`, since $`p^d \cdot q_1` is nonzero.
+-/
 private theorem eq_of_mul_pow_succ {p k d a₀ a₁ a₂ q₀ q₁ q₂ t : ℕ} (hp : 0 < p) (hq₁ : 0 < q₁)
     (hex : a₀ * p ^ d * q₁ * a₂ = p * q₀ * a₁ * t * q₂)
     (hQ : q₀ * q₂ * p ^ (k * d) = q₁ * p ^ k * t ^ k) :
@@ -121,19 +125,20 @@ variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     Subsingleton (continuousCohomology 3 (ofDiscreteModule ℤ G A)))
 include hG hfg h3
 
-/-- **The three-term Euler characteristic of a finite `p`-primary module is multiplicative in its
-order.** Let `G` be a topologically finitely generated profinite pro-`p` group whose canonical `H³`
-vanishes on the discrete modules of order `p` with trivial action, and let `𝔽_p` carry the trivial
-action. Then for every finite discrete `G`-module `M` of order `p ^ k`,
+/-- *The three-term Euler characteristic of a finite {lean}`p`-primary module is multiplicative in
+its order.* Let {lean}`G` be a topologically finitely generated profinite pro-{lean}`p` group whose
+canonical $`H^3` vanishes on the discrete modules of order {lean}`p` with trivial action, and let
+$`\mathbb{F}_p` carry the trivial action. Then for every finite discrete {lean}`G`-module {lean}`M`
+of order $`p^k`,
 
-```text
+```
 |H⁰(G, M)| * |H²(G, M)| * p ^ (k * d(G)) = |H¹(G, M)| * p ^ k * |H²(G, 𝔽_p)| ^ k.
 ```
 
-For `M = 𝔽_p` this is `|H¹(G, 𝔽_p)| = p ^ d(G)`; in general it is the additivity of the Euler
-characteristic `|H⁰| * |H²| / |H¹|` along the trivial filtration of `M`. The identity holds for
-`Nat.card` with no finiteness hypothesis on `H²(G, 𝔽_p)`, an infinite `H²` contributing the factor
-`0` to both sides. -/
+For $`M = \mathbb{F}_p` this is $`|H^1(G, \mathbb{F}_p)| = p^d(G)`; in general it is the additivity
+of the Euler characteristic $`|H^0| \cdot |H^2| / |H^1|` along the trivial filtration of {lean}`M`.
+The identity holds for {name}`Nat.card` with no finiteness hypothesis on $`H^2(G, \mathbb{F}_p)`, an
+infinite $`H^2` contributing the factor $`0` to both sides. -/
 theorem natCard_H0_mul_natCard_H2_mul_pow (M : Type u) [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M] {k : ℕ}
     (hk : Nat.card M = p ^ k) :
@@ -200,17 +205,18 @@ section OpenSubgroup
 
 variable (U : OpenSubgroup G)
 
-/-- **The three-term Euler identity for the permutation module of an open subgroup, read through
-Shapiro's lemma.** Let `G` be a topologically finitely generated profinite pro-`p` group whose
-canonical `H³` vanishes on the discrete modules of order `p` with trivial action, let `𝔽_p` carry
-the trivial action, and let `U` be an open subgroup. Then
+/-- *The three-term Euler identity for the permutation module of an open subgroup, read through
+Shapiro's lemma.* Let {lean}`G` be a topologically finitely generated profinite pro-{lean}`p` group
+whose canonical $`H^3` vanishes on the discrete modules of order {lean}`p` with trivial action, let
+$`\mathbb{F}_p` carry the trivial action, and let {lean}`U` be an open subgroup. Then
 
-```text
+```
 p * |H²(U, 𝔽_p)| * p ^ ([G : U] * d(G)) = p ^ d(U) * p ^ [G : U] * |H²(G, 𝔽_p)| ^ [G : U].
 ```
 
-This is `TauCeti.IsProP.natCard_H0_mul_natCard_H2_mul_pow` for `Coind_U^G 𝔽_p`, of order
-`p ^ [G : U]`, with `Hⁱ(G, Coind_U^G 𝔽_p) ≅ Hⁱ(U, 𝔽_p)` for `i = 0, 1, 2`. -/
+This is {name}`TauCeti.IsProP.natCard_H0_mul_natCard_H2_mul_pow` for
+$`\operatorname{Coind}_U^G \mathbb{F}_p`, of order $`p^{[G : U]}`, with
+$`H^i(G, \operatorname{Coind}_U^G \mathbb{F}_p) \cong H^i(U, \mathbb{F}_p)` for $`i = 0, 1, 2`. -/
 theorem natCard_H2_openSubgroup_mul_pow :
     p * Nat.card (H2 U.toSubgroup (ZMod p)) *
         p ^ (U.toSubgroup.index * topologicalGeneratorRankNat G hfg) =
@@ -235,18 +241,19 @@ theorem natCard_H2_openSubgroup_mul_pow :
 
 variable [Finite (H2 G (ZMod p))]
 
-/-- **The three-term Euler formula.** Let `G` be a topologically finitely generated profinite
-pro-`p` group whose canonical `H³` vanishes on the discrete modules of order `p` with trivial
-action, with `H²(G, 𝔽_p)` finite for the trivial action on `𝔽_p`, and let `U` be an open subgroup.
-Then, in `ℤ`,
+/-- *The three-term Euler formula.* Let {lean}`G` be a topologically finitely generated profinite
+pro-{lean}`p` group whose canonical $`H^3` vanishes on the discrete modules of order {lean}`p` with
+trivial action, with $`H^2(G, \mathbb{F}_p)` finite for the trivial action on $`\mathbb{F}_p`, and
+let {lean}`U` be an open subgroup. Then, in $`\mathbb{Z}`,
 
-```text
+```
 1 - d(U) + dim H²(U, 𝔽_p) = [G : U] * (1 - d(G) + dim H²(G, 𝔽_p)),
 ```
 
-the identity `χ(U) = [G : U] * χ(G)` for `χ = dim H⁰ - dim H¹ + dim H²` with `𝔽_p` coefficients,
-since `dim H⁰ = 1` and `dim H¹ = d` for the trivial module `𝔽_p`. The space `H²(U, 𝔽_p)` is finite
-by `TauCeti.IsProP.finite_cohomFp_openSubgroup`. -/
+the identity $`\chi(U) = [G : U] \cdot \chi(G)` for $`\chi = \dim H^0 - \dim H^1 + \dim H^2` with
+$`\mathbb{F}_p` coefficients, since $`\dim H^0 = 1` and $`\dim H^1 = d` for the trivial module
+$`\mathbb{F}_p`. The space $`H^2(U, \mathbb{F}_p)` is finite by
+{name}`TauCeti.IsProP.finite_cohomFp_openSubgroup`. -/
 theorem one_sub_topologicalGeneratorRankNat_add_finrank_H2 :
     (1 : ℤ) - topologicalGeneratorRankNat U.toSubgroup (hfg.of_openSubgroup U) +
         Module.finrank (ZMod p) (H2 U.toSubgroup (ZMod p)) =
@@ -286,7 +293,7 @@ include hcd
 
 omit hp [CompactSpace G] [TotallyDisconnectedSpace G] [DistribMulAction G (ZMod p)]
   [ContinuousSMul G (ZMod p)] in
-/-- `cd_p G ≤ 2` kills the canonical `H³` of every discrete module of order `p`. -/
+/-- $`cd_p G \le 2` kills the canonical $`H^3` of every discrete module of order {lean}`p`. -/
 private theorem subsingleton_continuousCohomology_three (A : Type u) [AddCommGroup A]
     [TopologicalSpace A] [DiscreteTopology A] [DistribMulAction G A] [ContinuousSMul G A]
     (hA : Nat.card A = p) :
@@ -296,10 +303,11 @@ private theorem subsingleton_continuousCohomology_three (A : Type u) [AddCommGro
 
 include hG hfg
 
-/-- **The three-term Euler identity under `cd_p G ≤ 2`.** For a topologically finitely generated
-profinite pro-`p` group `G` with `cd_p G ≤ 2`, the trivial action on `𝔽_p`, and a finite discrete
-`G`-module `M` of order `p ^ k`,
-`|H⁰(G, M)| * |H²(G, M)| * p ^ (k * d(G)) = |H¹(G, M)| * p ^ k * |H²(G, 𝔽_p)| ^ k`. -/
+/-- *The three-term Euler identity under $`cd_p G \le 2`.* For a topologically finitely generated
+profinite pro-{lean}`p` group {lean}`G` with $`cd_p G \le 2`, the trivial action on $`\mathbb{F}_p`,
+and a finite discrete {lean}`G`-module {lean}`M` of order $`p^k`,
+$`|H^0(G, M)| \cdot |H^2(G, M)| \cdot p^{k \cdot d(G)} = |H^1(G, M)| \cdot p^k \cdot |H^2(G, \mathbb{F}_p)|^k`.
+-/
 theorem natCard_H0_mul_natCard_H2_mul_pow (M : Type u) [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M] {k : ℕ}
     (hk : Nat.card M = p ^ k) :
@@ -310,10 +318,11 @@ theorem natCard_H0_mul_natCard_H2_mul_pow (M : Type u) [AddCommGroup M] [Topolog
 
 variable (U : OpenSubgroup G)
 
-/-- **The three-term Euler identity for an open subgroup under `cd_p G ≤ 2`.** For a topologically
-finitely generated profinite pro-`p` group `G` with `cd_p G ≤ 2`, the trivial action on `𝔽_p`, and
-an open subgroup `U`,
-`p * |H²(U, 𝔽_p)| * p ^ ([G : U] * d(G)) = p ^ d(U) * p ^ [G : U] * |H²(G, 𝔽_p)| ^ [G : U]`. -/
+/-- *The three-term Euler identity for an open subgroup under $`cd_p G \le 2`.* For a topologically
+finitely generated profinite pro-{lean}`p` group {lean}`G` with $`cd_p G \le 2`, the trivial action
+on $`\mathbb{F}_p`, and an open subgroup {lean}`U`,
+$`p \cdot |H^2(U, \mathbb{F}_p)| \cdot p^{[G : U] \cdot d(G)} = p^{d(U)} \cdot p^{[G : U]} \cdot |H^2(G, \mathbb{F}_p)|^{[G : U]}`.
+-/
 theorem natCard_H2_openSubgroup_mul_pow :
     p * Nat.card (H2 U.toSubgroup (ZMod p)) *
         p ^ (U.toSubgroup.index * topologicalGeneratorRankNat G hfg) =
@@ -324,9 +333,10 @@ theorem natCard_H2_openSubgroup_mul_pow :
 
 variable [Finite (H2 G (ZMod p))]
 
-/-- **The three-term Euler formula under `cd_p G ≤ 2`.** For a topologically finitely generated
-profinite pro-`p` group `G` with `cd_p G ≤ 2` and `H²(G, 𝔽_p)` finite, and an open subgroup `U`,
-in `ℤ`: `1 - d(U) + dim H²(U, 𝔽_p) = [G : U] * (1 - d(G) + dim H²(G, 𝔽_p))`. -/
+/-- *The three-term Euler formula under $`cd_p G \le 2`.* For a topologically finitely generated
+profinite pro-{lean}`p` group {lean}`G` with $`cd_p G \le 2` and $`H^2(G, \mathbb{F}_p)` finite, and
+an open subgroup {lean}`U`, in $`\mathbb{Z}`:
+$`1 - d(U) + \dim H^2(U, \mathbb{F}_p) = [G : U] \cdot (1 - d(G) + \dim H^2(G, \mathbb{F}_p))`. -/
 theorem one_sub_topologicalGeneratorRankNat_add_finrank_H2 :
     (1 : ℤ) - topologicalGeneratorRankNat U.toSubgroup (hfg.of_openSubgroup U) +
         Module.finrank (ZMod p) (H2 U.toSubgroup (ZMod p)) =

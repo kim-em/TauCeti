@@ -9,40 +9,51 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.CornerBlock
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Topology of block-diagonal matrices `diag(c, B)` and unitary corner blocks
+# Topology of block-diagonal matrices $`\operatorname{diag}(c, B)` and unitary corner blocks
 
-For a topological space `α` with zero, the block-diagonal map
-`(c, B) ↦ Matrix.cornerBlockSucc c B = diag(c, B)` from `α × Matrix (Fin m) (Fin m) α` to
-`Matrix (Fin (m + 1)) (Fin (m + 1)) α` is continuous and has a continuous left inverse reading off
-the `(0, 0)` corner and the `Fin.succ × Fin.succ` block, so it is a topological embedding
-(`Matrix.isEmbedding_cornerBlockSucc`). When `α` is `T₁`, its image is cut out by the vanishing of
-the off-diagonal entries in row `0` and column `0`, hence is closed
-(`Matrix.isClosedEmbedding_cornerBlockSucc`).
+For a topological space $`\alpha` with zero, the block-diagonal map $`(c, B) \mapsto {}`
+{name}`Matrix.cornerBlockSucc` $`(c, B) = \operatorname{diag}(c, B)` from
+{forward_lean}`α × Matrix (Fin m) (Fin m) α` to {forward_lean}`Matrix (Fin (m + 1)) (Fin (m + 1)) α`
+is continuous and has a continuous left inverse reading off the $`(0, 0)` corner and the
+{name}`Fin.succ` $`\times` {name}`Fin.succ` block, so it is a topological embedding
+({forward}`Matrix.isEmbedding_cornerBlockSucc`). When $`\alpha` is $`T_1`, its image is cut out by
+the vanishing of the off-diagonal entries in row $`0` and column $`0`, hence is closed
+({forward}`Matrix.isClosedEmbedding_cornerBlockSucc`).
 
-Restricting to unitary elements over any topological star semiring `α` makes both
-`Matrix.unitaryProdBlockSucc` (`(c, B) ↦ diag(c, B)`) and `Matrix.unitaryOneBlockSucc`
-(`B ↦ diag(1, B)`) topological embeddings (`Matrix.isEmbedding_unitaryProdBlockSucc`,
-`Matrix.isEmbedding_unitaryOneBlockSucc`), without any separation or compactness hypothesis on `α`.
-In particular `Matrix.unitaryOneBlockSuccEquivRange` identifies `unitary (Matrix (Fin m) (Fin m) α)`
-as a topological group with its image `(Matrix.unitaryOneBlockSucc α m).range`, the stabilizer of
-`e₀`.
+Restricting to unitary elements over any topological star semiring $`\alpha` makes both
+{name}`Matrix.unitaryProdBlockSucc` ($`(c, B) \mapsto \operatorname{diag}(c, B)`) and
+{name}`Matrix.unitaryOneBlockSucc` ($`B \mapsto \operatorname{diag}(1, B)`) topological embeddings
+({forward}`Matrix.isEmbedding_unitaryProdBlockSucc`,
+{forward}`Matrix.isEmbedding_unitaryOneBlockSucc`), without any separation or compactness hypothesis
+on $`\alpha`. In particular {forward}`Matrix.unitaryOneBlockSuccEquivRange` identifies
+$`\operatorname{unitary}(\operatorname{Matrix}(\operatorname{Fin}(m), \operatorname{Fin}(m), \alpha))`
+as a topological group with its image
+$`\operatorname{range}(\operatorname{unitaryOneBlockSucc}(\alpha, m))`, the stabilizer of $`e_0`.
 
 ## Main definitions
 
-* `Matrix.unitaryOneBlockSuccEquivRange`: the isomorphism of topological groups from
-  `unitary (Matrix (Fin m) (Fin m) α)` onto `(Matrix.unitaryOneBlockSucc α m).range`.
+* {forward}`Matrix.unitaryOneBlockSuccEquivRange`: the isomorphism of topological groups from
+  $`\operatorname{unitary}(\operatorname{Matrix}(\operatorname{Fin}(m), \operatorname{Fin}(m), \alpha))`
+  onto the range of {name}`Matrix.unitaryOneBlockSucc` applied to $`\alpha` and $`m`.
 
 ## Main results
 
-* `Continuous.matrix_cornerBlockSucc`, `ContinuousOn.matrix_cornerBlockSucc`: continuity of
-  `diag(c x, B x)` in the entrywise matrix topology.
-* `Matrix.isEmbedding_cornerBlockSucc`, `Matrix.isClosedEmbedding_cornerBlockSucc`: the map
-  `(c, B) ↦ diag(c, B)` is an embedding, and a closed embedding when `α` is `T₁`.
-* `Matrix.continuous_unitaryProdBlockSucc`, `Matrix.isEmbedding_unitaryProdBlockSucc`,
-  `Matrix.continuous_unitaryOneBlockSucc`, `Matrix.isEmbedding_unitaryOneBlockSucc`: continuity and
-  topological embedding properties of the unitary block-diagonal homomorphisms.
+* {forward}`Continuous.matrix_cornerBlockSucc`, {forward}`ContinuousOn.matrix_cornerBlockSucc`:
+  continuity of $`\operatorname{diag}(c(x), B(x))` in the entrywise matrix topology.
+* {forward}`Matrix.isEmbedding_cornerBlockSucc`,
+  {forward}`Matrix.isClosedEmbedding_cornerBlockSucc`: the map
+  $`(c, B) \mapsto \operatorname{diag}(c, B)` is an embedding, and a closed embedding when $`\alpha`
+  is $`T_1`.
+* {forward}`Matrix.continuous_unitaryProdBlockSucc`,
+  {forward}`Matrix.isEmbedding_unitaryProdBlockSucc`,
+  {forward}`Matrix.continuous_unitaryOneBlockSucc`,
+  {forward}`Matrix.isEmbedding_unitaryOneBlockSucc`: continuity and topological embedding properties
+  of the unitary block-diagonal homomorphisms.
 -/
 
 public section
@@ -54,7 +65,7 @@ section CornerBlockContinuity
 
 variable {X α : Type*} {m : ℕ} [TopologicalSpace X] [TopologicalSpace α] [Zero α]
 
-/-- Entrywise continuity of the block-diagonal matrix `diag(c x, B x)`. -/
+/-- Entrywise continuity of the block-diagonal matrix $`\operatorname{diag}(c(x), B(x))`. -/
 @[fun_prop]
 theorem Continuous.matrix_cornerBlockSucc {c : X → α} {B : X → Matrix (Fin m) (Fin m) α}
     (hc : Continuous c) (hB : Continuous B) :
@@ -63,7 +74,7 @@ theorem Continuous.matrix_cornerBlockSucc {c : X → α} {B : X → Matrix (Fin 
   exact ((hc.finCons continuous_const).finCons
     (continuous_pi fun i ↦ continuous_const.finCons ((continuous_apply i).comp hB))).matrixOf
 
-/-- Continuity on a set of the block-diagonal matrix `diag(c x, B x)`. -/
+/-- Continuity on a set of the block-diagonal matrix $`\operatorname{diag}(c(x), B(x))`. -/
 theorem ContinuousOn.matrix_cornerBlockSucc {c : X → α} {B : X → Matrix (Fin m) (Fin m) α}
     {s : Set X} (hc : ContinuousOn c s) (hB : ContinuousOn B s) :
     ContinuousOn (fun x ↦ Matrix.cornerBlockSucc (c x) (B x)) s := by
@@ -78,14 +89,15 @@ section Zero
 
 variable {α : Type*} {m : ℕ} [TopologicalSpace α] [Zero α]
 
-/-- The uncurried block-diagonal map `(c, B) ↦ diag(c, B)` is continuous. -/
+/-- The uncurried block-diagonal map $`(c, B) \mapsto \operatorname{diag}(c, B)` is continuous. -/
 @[fun_prop]
 theorem continuous_cornerBlockSucc :
     Continuous fun p : α × Matrix (Fin m) (Fin m) α ↦ cornerBlockSucc p.1 p.2 :=
   continuous_fst.matrix_cornerBlockSucc continuous_snd
 
-/-- The block-diagonal map `(c, B) ↦ diag(c, B)` is a topological embedding: reading off the
-`(0, 0)` corner and the `Fin.succ × Fin.succ` block is a continuous left inverse. -/
+/-- The block-diagonal map $`(c, B) \mapsto \operatorname{diag}(c, B)` is a topological embedding:
+reading off the $`(0, 0)` corner and the {name}`Fin.succ` $`\times` {name}`Fin.succ` block is a
+continuous left inverse. -/
 theorem isEmbedding_cornerBlockSucc :
     IsEmbedding fun p : α × Matrix (Fin m) (Fin m) α ↦ cornerBlockSucc p.1 p.2 := by
   let r : Matrix (Fin (m + 1)) (Fin (m + 1)) α → α × Matrix (Fin m) (Fin m) α :=
@@ -100,8 +112,8 @@ theorem isEmbedding_cornerBlockSucc :
       (Matrix.ext fun i j ↦ cornerBlockSucc_succ_succ c B i j)
   exact hleft.isEmbedding hr continuous_cornerBlockSucc
 
-/-- Over a `T₁` space, `(c, B) ↦ diag(c, B)` is a closed embedding: its image is cut out by the
-vanishing of the off-diagonal entries in row `0` and column `0`. -/
+/-- Over a $`T_1` space, $`(c, B) \mapsto \operatorname{diag}(c, B)` is a closed embedding: its
+image is cut out by the vanishing of the off-diagonal entries in row $`0` and column $`0`. -/
 theorem isClosedEmbedding_cornerBlockSucc [T1Space α] :
     IsClosedEmbedding fun p : α × Matrix (Fin m) (Fin m) α ↦ cornerBlockSucc p.1 p.2 := by
   refine ⟨isEmbedding_cornerBlockSucc, ?_⟩
@@ -135,7 +147,8 @@ section UnitaryBlock
 
 variable {α : Type*} {m : ℕ} [Semiring α] [StarRing α] [TopologicalSpace α]
 
-/-- The block-diagonal embedding `(c, B) ↦ diag(c, B)` on unitary elements is continuous. -/
+/-- The block-diagonal embedding $`(c, B) \mapsto \operatorname{diag}(c, B)` on unitary elements is
+continuous. -/
 @[fun_prop]
 theorem continuous_unitaryProdBlockSucc : Continuous (unitaryProdBlockSucc α m) := by
   refine continuous_induced_rng.2 ?_
@@ -147,8 +160,8 @@ theorem continuous_unitaryProdBlockSucc : Continuous (unitaryProdBlockSucc α m)
   exact (continuous_subtypeVal.comp continuous_fst).matrix_cornerBlockSucc
     (continuous_subtypeVal.comp continuous_snd)
 
-/-- The block-diagonal embedding `(c, B) ↦ diag(c, B)` on unitary elements is a topological
-embedding. -/
+/-- The block-diagonal embedding $`(c, B) \mapsto \operatorname{diag}(c, B)` on unitary elements is
+a topological embedding. -/
 theorem isEmbedding_unitaryProdBlockSucc : IsEmbedding (unitaryProdBlockSucc α m) := by
   have hind : IsInducing (Subtype.val ∘ unitaryProdBlockSucc α m) := by
     have hcomp : Subtype.val ∘ unitaryProdBlockSucc α m =
@@ -160,7 +173,8 @@ theorem isEmbedding_unitaryProdBlockSucc : IsEmbedding (unitaryProdBlockSucc α 
       (IsInducing.subtypeVal.prodMap IsInducing.subtypeVal)
   exact ⟨IsInducing.subtypeVal.of_comp_iff.1 hind, unitaryProdBlockSucc_injective⟩
 
-/-- The block-diagonal embedding `B ↦ diag(1, B)` on unitary matrices is continuous. -/
+/-- The block-diagonal embedding $`B \mapsto \operatorname{diag}(1, B)` on unitary matrices is
+continuous. -/
 @[fun_prop]
 theorem continuous_unitaryOneBlockSucc : Continuous (unitaryOneBlockSucc α m) := by
   have hcomp : ⇑(unitaryOneBlockSucc α m) = unitaryProdBlockSucc α m ∘ Prod.mk 1 :=
@@ -168,8 +182,8 @@ theorem continuous_unitaryOneBlockSucc : Continuous (unitaryOneBlockSucc α m) :
   rw [hcomp]
   exact continuous_unitaryProdBlockSucc.comp (continuous_const.prodMk continuous_id)
 
-/-- The block-diagonal embedding `B ↦ diag(1, B)` on unitary matrices is a topological
-embedding. -/
+/-- The block-diagonal embedding $`B \mapsto \operatorname{diag}(1, B)` on unitary matrices is a
+topological embedding. -/
 theorem isEmbedding_unitaryOneBlockSucc : IsEmbedding (unitaryOneBlockSucc α m) := by
   have hcomp : ⇑(unitaryOneBlockSucc α m) = unitaryProdBlockSucc α m ∘ Prod.mk 1 :=
     funext unitaryOneBlockSucc_eq_unitaryProdBlockSucc
@@ -177,9 +191,9 @@ theorem isEmbedding_unitaryOneBlockSucc : IsEmbedding (unitaryOneBlockSucc α m)
   exact isEmbedding_unitaryProdBlockSucc.comp (isEmbedding_prodMkRight 1)
 
 variable (α m) in
-/-- **The block-diagonal embedding `B ↦ diag(1, B)` is an isomorphism of topological groups onto
-its image**: `unitary (Matrix (Fin m) (Fin m) α)` is homeomorphically and multiplicatively
-identified with `(Matrix.unitaryOneBlockSucc α m).range`. -/
+/-- *The block-diagonal embedding $`B \mapsto \operatorname{diag}(1, B)` is an isomorphism of
+topological groups onto its image*: {lean}`unitary (Matrix (Fin m) (Fin m) α)` is homeomorphically
+and multiplicatively identified with {lean}`(Matrix.unitaryOneBlockSucc α m).range`. -/
 noncomputable def unitaryOneBlockSuccEquivRange :
     unitary (Matrix (Fin m) (Fin m) α) ≃ₜ* (unitaryOneBlockSucc α m).range :=
   (⟨unitaryOneBlockSucc α m, continuous_unitaryOneBlockSucc⟩ : _ →ₜ* _).equivRangeOfIsEmbedding

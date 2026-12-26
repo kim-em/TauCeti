@@ -8,134 +8,147 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.ExplicitFunctoriality
 public import TauCeti.Topology.Algebra.GroupAction.TypeTags
 public import TauCeti.Topology.Algebra.GroupExtension.Profinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuous `H²` classifies profinite extensions
+# Continuous $`H^2` classifies profinite extensions
 
-Let `G` be a topological group acting continuously on a commutative topological group `M`. A
-continuous factor set `α : FactorSet G M` — a normalized multiplicative `2`-cocycle that is
-continuous as a function on `G × G` — is a continuous `2`-cocycle of the explicit complex of
-continuous cochains once it is read additively, so it has a class in the explicit continuous
-cohomology group `H²(G, M) = Z²/B²` of `TauCeti.ContCohomology.H2`. This file builds that class and
-proves that it is a complete invariant of `α` modulo *continuous* coboundaries: two continuous
-factor sets have the same class exactly when their quotient is the coboundary of a continuous
-function (`TauCeti.FactorSet.contCohomologyClass_eq_iff`), and every class is the class of a
-continuous factor set (`TauCeti.FactorSet.exists_contCohomologyClass_eq`). So the class descends
-to a bijection `TauCeti.FactorSet.contCohomologyClassEquiv` from the continuous factor sets modulo
-continuous cohomology onto `H²(G, M)`.
+Let $`G` be a topological group acting continuously on a commutative topological group $`M`. A
+continuous factor set $`\alpha : \operatorname{FactorSet}(G, M)` — a normalized multiplicative
+$`2`-cocycle that is continuous as a function on $`G \times G` — is a continuous $`2`-cocycle of the
+explicit complex of continuous cochains once it is read additively, so it has a class in the
+explicit continuous cohomology group $`H^2(G, M) = Z^2/B^2` of {name}`TauCeti.ContCohomology.H2`.
+This file builds that class and proves that it is a complete invariant of $`\alpha` modulo
+_continuous_ coboundaries: two continuous factor sets have the same class exactly when their
+quotient is the coboundary of a continuous function
+({forward}`TauCeti.FactorSet.contCohomologyClass_eq_iff`), and every class is the class of a
+continuous factor set ({forward}`TauCeti.FactorSet.exists_contCohomologyClass_eq`). So the class
+descends to a bijection {forward}`TauCeti.FactorSet.contCohomologyClassEquiv` from the continuous
+factor sets modulo continuous cohomology onto $`H^2(G, M)`.
 
-Read through the extension dictionary, this classifies extensions of topological groups. Consider
-an extension `1 → M → E → G → 1` of topological groups inducing the given action of `G` on `M`,
-whose kernel is embedded (`S.inl` is an embedding) and which has a continuous normalized section.
-It has a class, that of the factor set of the section, which does not depend on the section
-(`TauCeti.GroupExtension.contCohomologyClass_factorSet_eq`); two such extensions, the first with
-continuous projection, are equivalent by a continuous equivalence exactly when their classes agree
-(`TauCeti.GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_factorSet_eq`), and when
-both projections are continuous, equal classes even yield a homeomorphic equivalence
-(`TauCeti.GroupExtension.exists_equiv_isHomeomorph_of_contCohomologyClass_factorSet_eq`); and the
-class vanishes exactly when the extension has a continuous homomorphic section
-(`TauCeti.GroupExtension.exists_splitting_continuous_iff_contCohomologyClass_factorSet_eq_zero`).
-For a **profinite** extension with compact kernel a continuous normalized section always exists, so
-the class is an invariant of the extension itself, `GroupExtension.contCohomologyClass`, and the
-two theorems take their final form
-(`GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq`,
-`GroupExtension.exists_splitting_continuous_iff_contCohomologyClass_eq_zero`). When `G` and `M`
-are both profinite the twisted product of a continuous factor set is such an extension, the bundled
-`TauCeti.ProfiniteGroupExtension.ofFactorSet` of
-`TauCeti/Topology/Algebra/GroupExtension/Profinite.lean`, and its class, read through the canonical
-section, is the class of the factor set
-(`TauCeti.ProfiniteGroupExtension.contCohomologyClass_ofFactorSet`), so every class of `H²(G, M)`
-is the class of a profinite extension. On the bundled profinite extensions
-`TauCeti.ProfiniteGroupExtension` of `G` by `M` inducing the given action, the class therefore
-descends to the bijection `TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv` from the
-profinite extensions modulo continuous equivalence onto `H²(G, M)`. The trivial class is that of
-the trivial factor set (`TauCeti.FactorSet.contCohomologyClass_trivial`), whose twisted product is
-the semidirect product.
+Read through the extension dictionary, this classifies extensions of topological groups. Consider an
+extension $`1 \to M \to E \to G \to 1` of topological groups inducing the given action of $`G` on
+$`M`, whose kernel is embedded ({name}`GroupExtension.inl` of $`S` is an embedding) and which has a
+continuous normalized section. It has a class, that of the factor set of the section, which does not
+depend on the section ({forward}`TauCeti.GroupExtension.contCohomologyClass_factorSet_eq`); two such
+extensions, the first with continuous projection, are equivalent by a continuous equivalence exactly
+when their classes agree
+({forward}`TauCeti.GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_factorSet_eq`),
+and when both projections are continuous, equal classes even yield a homeomorphic equivalence
+({forward}`TauCeti.GroupExtension.exists_equiv_isHomeomorph_of_contCohomologyClass_factorSet_eq`);
+and the class vanishes exactly when the extension has a continuous homomorphic section
+({forward}`TauCeti.GroupExtension.exists_splitting_continuous_iff_contCohomologyClass_factorSet_eq_zero`).
+For a *profinite* extension with compact kernel a continuous normalized section always exists, so
+the class is an invariant of the extension itself, {forward}`GroupExtension.contCohomologyClass`,
+and the two theorems take their final form
+({forward}`GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq`,
+{forward}`GroupExtension.exists_splitting_continuous_iff_contCohomologyClass_eq_zero`). When $`G`
+and $`M` are both profinite the twisted product of a continuous factor set is such an extension, the
+bundled {name}`TauCeti.ProfiniteGroupExtension.ofFactorSet` of
+{module}`TauCeti.Topology.Algebra.GroupExtension.Profinite`, and its class, read through the
+canonical section, is the class of the factor set
+({forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClass_ofFactorSet`), so every class of
+$`H^2(G, M)` is the class of a profinite extension. On the bundled profinite extensions
+{name}`TauCeti.ProfiniteGroupExtension` of $`G` by $`M` inducing the given action, the class
+therefore descends to the bijection
+{forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv` from the profinite extensions
+modulo continuous equivalence onto $`H^2(G, M)`. The trivial class is that of the trivial factor set
+({forward}`TauCeti.FactorSet.contCohomologyClass_trivial`), whose twisted product is the semidirect
+product.
 
-The classification is natural in the coefficient module. A continuous `G`-equivariant homomorphism
-`f : M →*[G] N` of profinite modules pushes a factor set forward (`TauCeti.FactorSet.map`) and a
-profinite extension forward (`TauCeti.ProfiniteGroupExtension.map`, the twisted product of the
-pushforward of the factor set of a continuous section), and in both cases the class of the
-pushforward is the image of the class under the coefficient map
-`TauCeti.ContCohomology.explicitCoeff2` of `f`, read additively
-(`TauCeti.FactorSet.contCohomologyClass_map`,
-`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map`). So the bijection commutes with
-pushforward (`MulDistribMulActionHom.profiniteGroupExtensionContCohomologyClassEquiv_map`).
+The classification is natural in the coefficient module. A continuous $`G`-equivariant homomorphism
+$`f` from $`M` to $`N` (a {name}`MulDistribMulActionHom`) of profinite modules pushes a factor set
+forward ({name}`TauCeti.FactorSet.map`) and a profinite extension forward
+({forward}`TauCeti.ProfiniteGroupExtension.map`, the twisted product of the pushforward of the
+factor set of a continuous section), and in both cases the class of the pushforward is the image of
+the class under the coefficient map {name}`TauCeti.ContCohomology.explicitCoeff2` of $`f`, read
+additively ({forward}`TauCeti.FactorSet.contCohomologyClass_map`,
+{forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map`). So the bijection commutes with
+pushforward ({forward}`MulDistribMulActionHom.profiniteGroupExtensionContCohomologyClassEquiv_map`).
 
-Naturality also compares extensions by *different* kernels (Neukirch–Schmidt–Wingberg, I §5
-Exercise 4, at `ϕ = id`). The extension `X` maps to its pushforward `X.map f hf` by a canonical
-continuous homomorphism over the identity of `G` restricting to `f` on the kernels
-(`TauCeti.ProfiniteGroupExtension.mapHom`). Hence, if `f` carries the class of `X` to the class of
-an extension `Y` by `N`, then `f` is the restriction to the kernels of a continuous homomorphism
-`X.E → Y.E` over the identity of `G`
-(`TauCeti.ProfiniteGroupExtension.exists_continuous_monoidHom_of_contCohomologyClass_map_eq`);
-conversely such a homomorphism forces `f` to carry the class of `X` to the class of `Y`
-(`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`). When `f`
-is surjective the lift is surjective too, by `GroupExtension.surjective_of_comp_inl_eq`.
+Naturality also compares extensions by _different_ kernels (Neukirch–Schmidt–Wingberg, I §5 Exercise
+4, at $`\phi = id`). The extension $`X` maps to its pushforward
+{forward}`TauCeti.ProfiniteGroupExtension.map` of $`X` along $`f` and hf by a canonical continuous
+homomorphism over the identity of $`G` restricting to $`f` on the kernels
+({forward}`TauCeti.ProfiniteGroupExtension.mapHom`). Hence, if $`f` carries the class of $`X` to the
+class of an extension $`Y` by $`N`, then $`f` is the restriction to the kernels of a continuous
+homomorphism from the middle group {name}`TauCeti.ProfiniteGroupExtension.E` of $`X` to that of $`Y`
+over the identity of $`G`
+({forward}`TauCeti.ProfiniteGroupExtension.exists_continuous_monoidHom_of_contCohomologyClass_map_eq`);
+conversely such a homomorphism forces $`f` to carry the class of $`X` to the class of $`Y`
+({forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`).
+When $`f` is surjective the lift is surjective too, by
+{name}`GroupExtension.surjective_of_comp_inl_eq`.
 
-The coboundaries here are those of the *continuous* complex, `B²` being the image of the
-continuous `1`-cochains; this is what makes the classification a statement about topological
-extensions. The abstract classification of `TauCeti/GroupTheory/GroupExtension/Cohomology.lean`
-divides by all coboundaries and classifies abstract extensions. The continuous and the abstract
-class of a factor set are different invariants, and it is the continuous one that the cohomology of
-a profinite group computes with.
+The coboundaries here are those of the _continuous_ complex, $`B^2` being the image of the
+continuous $`1`-cochains; this is what makes the classification a statement about topological
+extensions. The abstract classification of
+{module -checked}`TauCeti.GroupTheory.GroupExtension.Cohomology` divides by all coboundaries and
+classifies abstract extensions. The continuous and the abstract class of a factor set are different
+invariants, and it is the continuous one that the cohomology of a profinite group computes with.
 
 ## Main definitions
 
-* `TauCeti.FactorSet.contCohomologyClass`: the class of a continuous factor set in `H²(G, M)`.
-* `TauCeti.FactorSet.IsContCohomologous`: two factor sets whose quotient is a continuous coboundary,
-  with `TauCeti.FactorSet.isContCohomologousSetoid` the equivalence relation it cuts out on
-  continuous factor sets.
-* `TauCeti.FactorSet.contCohomologyClassEquiv`: **`H²(G, M)` classifies continuous factor sets up to
-  continuous cohomology.**
-* `GroupExtension.contCohomologyClass`: the class of a profinite extension with compact kernel,
-  in the root namespace so that it is available as `S.contCohomologyClass`.
-* `TauCeti.ProfiniteGroupExtension.continuousEquivSetoid`: continuous equivalence of bundled
-  profinite extensions, the kernel of the class map.
-* `TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv`: **`H²(G, M)` classifies profinite
-  extensions of `G` by `M` inducing the given action up to continuous equivalence**, as a
+* {forward}`TauCeti.FactorSet.contCohomologyClass`: the class of a continuous factor set in
+  $`H^2(G, M)`.
+* {forward}`TauCeti.FactorSet.IsContCohomologous`: two factor sets whose quotient is a continuous
+  coboundary, with {forward}`TauCeti.FactorSet.isContCohomologousSetoid` the equivalence relation it
+  cuts out on continuous factor sets.
+* {forward}`TauCeti.FactorSet.contCohomologyClassEquiv`: *$`H^2(G, M)` classifies continuous factor
+  sets up to continuous cohomology.*
+* {forward}`GroupExtension.contCohomologyClass`: the class of a profinite extension with compact
+  kernel, in the root namespace so that it is available as
+  {forward}`GroupExtension.contCohomologyClass` of $`S` in dot notation.
+* {forward}`TauCeti.ProfiniteGroupExtension.continuousEquivSetoid`: continuous equivalence of
+  bundled profinite extensions, the kernel of the class map.
+* {forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv`: *$`H^2(G, M)` classifies
+  profinite extensions of $`G` by $`M` inducing the given action up to continuous equivalence*, as a
   bijection of sets.
-* `TauCeti.ProfiniteGroupExtension.map`: the pushforward of a profinite extension along a
+* {forward}`TauCeti.ProfiniteGroupExtension.map`: the pushforward of a profinite extension along a
   continuous equivariant homomorphism of profinite coefficient modules, and
-  `TauCeti.ProfiniteGroupExtension.mapHom`, the canonical continuous homomorphism from the
+  {forward}`TauCeti.ProfiniteGroupExtension.mapHom`, the canonical continuous homomorphism from the
   extension to its pushforward.
 
 ## Main results
 
-* `TauCeti.FactorSet.contCohomologyClass_eq_iff` and
-  `TauCeti.FactorSet.exists_contCohomologyClass_eq`: the class is a complete invariant modulo
-  continuous coboundaries, and it takes every value.
-* `TauCeti.FactorSet.contCohomologyClass_mul`: the class of a product of continuous factor sets is
-  the sum of their classes.
-* `TauCeti.GroupExtension.contCohomologyClass_factorSet_eq`: the class of the factor set of a
-  continuous normalized section does not depend on the section.
-* `GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq`: **`H²(G, M)` classifies
-  profinite extensions of `G` by `M` inducing the given action, up to continuous equivalence.**
-* `GroupExtension.exists_splitting_continuous_iff_contCohomologyClass_eq_zero`: **a profinite
-  extension has a continuous homomorphic section exactly when its class vanishes.**
-* `TauCeti.ProfiniteGroupExtension.exists_contCohomologyClass_eq`: for profinite `G` and `M`,
-  every class of `H²(G, M)` is the class of a profinite extension.
-* `TauCeti.ProfiniteGroupExtension.subsingleton_H2_of_forall_exists_splitting`: for profinite `G`
-  and `M`, if every profinite extension of `G` by `M` splits continuously then `H²(G, M) = 0`.
-* `TauCeti.FactorSet.contCohomologyClass_map` and
-  `MulDistribMulActionHom.profiniteGroupExtensionContCohomologyClassEquiv_map`:
-  **the classification is natural in the coefficient module**: the class of a pushforward is the
+* {forward}`TauCeti.FactorSet.contCohomologyClass_eq_iff` and
+  {forward}`TauCeti.FactorSet.exists_contCohomologyClass_eq`: the class is a complete invariant
+  modulo continuous coboundaries, and it takes every value.
+* {forward}`TauCeti.FactorSet.contCohomologyClass_mul`: the class of a product of continuous factor
+  sets is the sum of their classes.
+* {forward}`TauCeti.GroupExtension.contCohomologyClass_factorSet_eq`: the class of the factor set of
+  a continuous normalized section does not depend on the section.
+* {forward}`GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq`: *$`H^2(G, M)`
+  classifies profinite extensions of $`G` by $`M` inducing the given action, up to continuous
+  equivalence.*
+* {forward}`GroupExtension.exists_splitting_continuous_iff_contCohomologyClass_eq_zero`: *a
+  profinite extension has a continuous homomorphic section exactly when its class vanishes.*
+* {forward}`TauCeti.ProfiniteGroupExtension.exists_contCohomologyClass_eq`: for profinite $`G` and
+  $`M`, every class of $`H^2(G, M)` is the class of a profinite extension.
+* {forward}`TauCeti.ProfiniteGroupExtension.subsingleton_H2_of_forall_exists_splitting`: for
+  profinite $`G` and $`M`, if every profinite extension of $`G` by $`M` splits continuously then
+  $`H^2(G, M) = 0`.
+* {forward}`TauCeti.FactorSet.contCohomologyClass_map` and
+  {forward}`MulDistribMulActionHom.profiniteGroupExtensionContCohomologyClassEquiv_map`:
+  *the classification is natural in the coefficient module*: the class of a pushforward is the
   image of the class under the coefficient map.
-* `TauCeti.FactorSet.contCohomologyClass_comap`: the class of a continuous factor set is natural in
-  the group: the class of its pullback along a continuous homomorphism is the image of its class
-  under the pullback map.
-* `TauCeti.ProfiniteGroupExtension.exists_continuous_monoidHom_of_contCohomologyClass_map_eq` and
-  `TauCeti.ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`: **lifting
-  a coefficient map along the class**: a continuous equivariant `f : M → N` is the restriction to
-  the kernels of a continuous homomorphism of extensions over the identity of `G` exactly when it
-  carries the class of the source to the class of the target.
+* {forward}`TauCeti.FactorSet.contCohomologyClass_comap`: the class of a continuous factor set is
+  natural in the group: the class of its pullback along a continuous homomorphism is the image of
+  its class under the pullback map.
+* {forward}`TauCeti.ProfiniteGroupExtension.exists_continuous_monoidHom_of_contCohomologyClass_map_eq`
+  and {forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`:
+  *lifting a coefficient map along the class*: a continuous equivariant $`f : M \to N` is the
+  restriction to the kernels of a continuous homomorphism of extensions over the identity of $`G`
+  exactly when it carries the class of the source to the class of the target.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I §2, for the
-  correspondence between extensions of profinite groups and continuous `2`-cocycles, and Ch. I §5
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I §2, for the
+  correspondence between extensions of profinite groups and continuous $`2`-cocycles, and Ch. I §5
   Exercise 4 for lifting a coefficient map along the class.
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., Ch. 6 §8.
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., Ch. 6 §8.
 -/
 
 public section
@@ -159,7 +172,7 @@ section Cocycle
 
 variable (α β : FactorSet G M) (hα : Continuous ⇑α)
 
-/-- A continuous factor set, read additively, as a continuous `2`-cocycle of the explicit complex
+/-- A continuous factor set, read additively, as a continuous $`2`-cocycle of the explicit complex
 of continuous cochains. -/
 def toZ2 : Z2 G (Additive M) :=
   ⟨fun p => Additive.ofMul (α p), (ofMul_mem_Z2_iff α).2 hα⟩
@@ -168,14 +181,15 @@ def toZ2 : Z2 G (Additive M) :=
 theorem coe_toZ2 : (α.toZ2 hα : G × G → Additive M) = fun p => Additive.ofMul (α p) :=
   (rfl)
 
-/-- **Continuously cohomologous factor sets**: their pointwise quotient, read additively, is the
-coboundary of a *continuous* `1`-cochain, that is, it lies in `B²` of the explicit complex of
+/-- *Continuously cohomologous factor sets*: their pointwise quotient, read additively, is the
+coboundary of a _continuous_ $`1`-cochain, that is, it lies in $`B^2` of the explicit complex of
 continuous cochains. -/
 def IsContCohomologous : Prop :=
   (fun p : G × G => Additive.ofMul (α p / β p)) ∈ B2 G (Additive M)
 
 /-- Being continuously cohomologous, spelled multiplicatively: the quotient of the two factor sets
-is the coboundary `(g, h) ↦ g • x h / x (g * h) * x g` of a continuous `x : G → M`. -/
+is the coboundary $`(g, h) \mapsto g \cdot x(h) / x(g h) \cdot x(g)` of a continuous $`x : G \to M`.
+-/
 theorem isContCohomologous_iff :
     IsContCohomologous α β ↔ ∃ x : G → M, Continuous x ∧
       ∀ g h : G, g • x h / x (g * h) * x g = α (g, h) / β (g, h) := by
@@ -199,10 +213,10 @@ section Class
 
 variable (α β : FactorSet G M) (hα : Continuous ⇑α) (hβ : Continuous ⇑β)
 
-/-- **The class of a continuous factor set** in the explicit continuous cohomology group
-`H²(G, M)`. Two continuous factor sets have the same class exactly when they are continuously
-cohomologous (`TauCeti.FactorSet.contCohomologyClass_eq_iff`), and every class arises this way
-(`TauCeti.FactorSet.exists_contCohomologyClass_eq`). -/
+/-- *The class of a continuous factor set* in the explicit continuous cohomology group $`H^2(G, M)`.
+Two continuous factor sets have the same class exactly when they are continuously cohomologous
+({forward}`TauCeti.FactorSet.contCohomologyClass_eq_iff`), and every class arises this way
+({forward}`TauCeti.FactorSet.exists_contCohomologyClass_eq`). -/
 def contCohomologyClass : H2 G (Additive M) :=
   H2pi G (Additive M) (α.toZ2 hα)
 
@@ -217,8 +231,8 @@ theorem contCohomologyClass_congr {α β : FactorSet G M} (h : α = β) (hα : C
   subst h
   rfl
 
-/-- **Two continuous factor sets have the same class exactly when they are continuously
-cohomologous.** -/
+/-- *Two continuous factor sets have the same class exactly when they are continuously
+cohomologous.* -/
 theorem contCohomologyClass_eq_iff :
     α.contCohomologyClass hα = β.contCohomologyClass hβ ↔ IsContCohomologous α β := by
   have hsub : ((α.toZ2 hα : G × G → Additive M) - β.toZ2 hβ) =
@@ -234,8 +248,8 @@ theorem contCohomologyClass_trivial (h : Continuous ⇑(trivial G M)) :
   have hz : (trivial G M).toZ2 h = 0 := Subtype.ext (funext fun _ => by simp)
   rw [contCohomologyClass_def, hz, map_zero]
 
-/-- **The class of a product of continuous factor sets is the sum of their classes**: read
-additively, the product is the sum of the two continuous `2`-cocycles. -/
+/-- *The class of a product of continuous factor sets is the sum of their classes*: read
+additively, the product is the sum of the two continuous $`2`-cocycles. -/
 @[simp]
 theorem contCohomologyClass_mul :
     (α * β).contCohomologyClass (FactorSet.continuous_mul hα hβ) =
@@ -244,8 +258,8 @@ theorem contCohomologyClass_mul :
     Subtype.ext (funext fun p => by simp [ofMul_mul])
   rw [contCohomologyClass_def, contCohomologyClass_def, contCohomologyClass_def, h, map_add]
 
-/-- **The class of a continuous factor set vanishes exactly when it is the coboundary of a
-continuous function.** -/
+/-- *The class of a continuous factor set vanishes exactly when it is the coboundary of a
+continuous function.* -/
 theorem contCohomologyClass_eq_zero_iff :
     α.contCohomologyClass hα = 0 ↔
       ∃ x : G → M, Continuous x ∧ ∀ g h : G, g • x h / x (g * h) * x g = α (g, h) := by
@@ -253,10 +267,10 @@ theorem contCohomologyClass_eq_zero_iff :
     isContCohomologous_iff]
   simp
 
-/-- The class of the twisted product of `α`, read through its canonical section, is the class of
-`α`, because `TauCeti.GroupExtension.factorSet_canonicalSection` reads `α` back off that section.
-The same equation transports the continuity `hα` of `α` to the factor set of the canonical
-section, so no separate continuity proof is asked for. -/
+/-- The class of the twisted product of {lean}`α`, read through its canonical section, is the class
+of {lean}`α`, because {name}`TauCeti.GroupExtension.factorSet_canonicalSection` reads {lean}`α` back
+off that section. The same equation transports the continuity {lean}`hα` of {lean}`α` to the factor
+set of the canonical section, so no separate continuity proof is asked for. -/
 theorem contCohomologyClass_factorSet_canonicalSection :
     (GroupExtension.factorSet α.canonicalSection α.canonicalSection_one
       α.inducesAction_groupExtension).contCohomologyClass
@@ -264,9 +278,9 @@ theorem contCohomologyClass_factorSet_canonicalSection :
       α.contCohomologyClass hα :=
   contCohomologyClass_congr (GroupExtension.factorSet_canonicalSection α) _
 
-/-- **Every class in `H²(G, M)` is the class of a continuous factor set.** A continuous `2`-cocycle
-need not be normalized; subtracting the coboundary of the constant `1`-cochain at its value at
-`(1, 1)` normalizes it without moving its class. -/
+/-- *Every class in $`H^2(G, M)` is the class of a continuous factor set.* A continuous $`2`-cocycle
+need not be normalized; subtracting the coboundary of the constant $`1`-cochain at its value at
+$`(1, 1)` normalizes it without moving its class. -/
 theorem exists_contCohomologyClass_eq (c : H2 G (Additive M)) :
     ∃ (α : FactorSet G M) (hα : Continuous ⇑α), α.contCohomologyClass hα = c := by
   obtain ⟨z, rfl⟩ := QuotientAddGroup.mk_surjective c
@@ -288,13 +302,13 @@ theorem exists_contCohomologyClass_eq (c : H2 G (Additive M)) :
 variable (G M)
 
 /-- Being continuously cohomologous is an equivalence relation on continuous factor sets: by
-`TauCeti.FactorSet.contCohomologyClass_eq_iff` it is the kernel of the class map. -/
+{name}`TauCeti.FactorSet.contCohomologyClass_eq_iff` it is the kernel of the class map. -/
 def isContCohomologousSetoid : Setoid {α : FactorSet G M // Continuous ⇑α} :=
   Setoid.ker fun α : {α : FactorSet G M // Continuous ⇑α} => α.val.contCohomologyClass α.property
 
-/-- **`H²(G, M)` classifies continuous factor sets up to continuous cohomology.** The class descends
-to a bijection from the continuous factor sets of `G` with values in `M`, taken modulo the
-continuously cohomologous relation, onto the explicit continuous cohomology group. -/
+/-- *$`H^2(G, M)` classifies continuous factor sets up to continuous cohomology.* The class descends
+to a bijection from the continuous factor sets of {lean}`G` with values in {lean}`M`, taken modulo
+the continuously cohomologous relation, onto the explicit continuous cohomology group. -/
 noncomputable def contCohomologyClassEquiv :
     Quotient (isContCohomologousSetoid G M) ≃ H2 G (Additive M) :=
   Setoid.quotientKerEquivOfSurjective _ fun c => by
@@ -323,9 +337,10 @@ variable {N : Type*} [CommGroup N] [TopologicalSpace N] [IsTopologicalGroup N]
   [MulDistribMulAction G N] [ContinuousSMul G N] (α : FactorSet G M) (f : M →*[G] N)
   (hf : Continuous f) (hα : Continuous ⇑α)
 
-/-- **The class of a continuous factor set is natural in the coefficient module**: the class of the
-pushforward `α.map f` along a continuous equivariant homomorphism `f` is the image of the class of
-`α` under the coefficient map `TauCeti.ContCohomology.explicitCoeff2` of `f`, read additively. -/
+/-- *The class of a continuous factor set is natural in the coefficient module*: the class of the
+pushforward {lean}`α.map f` along a continuous equivariant homomorphism {lean}`f` is the image of
+the class of {lean}`α` under the coefficient map {name}`TauCeti.ContCohomology.explicitCoeff2` of
+{lean}`f`, read additively. -/
 @[simp]
 theorem contCohomologyClass_map :
     (α.map f).contCohomologyClass (α.continuous_map f hf hα) =
@@ -351,10 +366,10 @@ variable {H : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H] [MulDistri
   [ContinuousSMul H M] (α : FactorSet G M) (φ : H →ₜ* G)
   (hφ : ∀ (h : H) (m : M), h • m = φ h • m) (hα : Continuous ⇑α)
 
-/-- **The class of a continuous factor set is natural in the group**: the class of the pullback
-`α.comap φ hφ` along a continuous homomorphism `φ` is the image of the class of `α` under the
-pullback map `TauCeti.ContCohomology.explicitMap2` of `φ`, with the identity of the coefficients
-read additively. -/
+/-- *The class of a continuous factor set is natural in the group*: the class of
+the pullback {lean}`α.comap (φ : H →* G) hφ` along a continuous homomorphism {lean}`φ` is the
+image of the class of {lean}`α` under the pullback map {name}`TauCeti.ContCohomology.explicitMap2`
+of {lean}`φ`, with the identity of the coefficients read additively. -/
 @[simp]
 theorem contCohomologyClass_comap :
     (α.comap (φ : H →* G) hφ).contCohomologyClass (α.continuous_comap φ hφ hα) =
@@ -383,7 +398,7 @@ section Section
 
 variable [ContinuousMul E] [ContinuousInv E]
 
-/-- **Two continuous normalized sections give continuously cohomologous factor sets**: their
+/-- *Two continuous normalized sections give continuously cohomologous factor sets*: their
 quotient is the coboundary of the difference of the sections, which is continuous. -/
 theorem isContCohomologous_factorSet (hinl : IsEmbedding ⇑S.inl) {σ σ' : S.Section}
     (hσ : σ 1 = 1) (hσ' : σ' 1 = 1) (hact : S.InducesAction) (hσc : Continuous ⇑σ)
@@ -396,18 +411,19 @@ theorem isContCohomologous_factorSet (hinl : IsEmbedding ⇑S.inl) {σ σ' : S.S
 variable [ContinuousMul G] [ContinuousSMul G M] (hinl : IsEmbedding ⇑S.inl) {σ σ' : S.Section}
   (hσ : σ 1 = 1) (hσ' : σ' 1 = 1) (hact : S.InducesAction)
 
-/-- **The class of the factor set of a continuous normalized section does not depend on the
-section**, so it is an invariant of the extension. -/
+/-- *The class of the factor set of a continuous normalized section does not depend on the
+section*, so it is an invariant of the extension. -/
 theorem contCohomologyClass_factorSet_eq (hσc : Continuous ⇑σ) (hσ'c : Continuous ⇑σ') :
     (factorSet σ hσ hact).contCohomologyClass (continuous_factorSet hinl hσc hσ hact) =
       (factorSet σ' hσ' hact).contCohomologyClass (continuous_factorSet hinl hσ'c hσ' hact) :=
   (FactorSet.contCohomologyClass_eq_iff _ _ _ _).2
     (isContCohomologous_factorSet hinl hσ hσ' hact hσc hσ'c)
 
-/-- **An extension has a continuous homomorphic section exactly when the class of the factor set
-of a continuous normalized section vanishes.** A continuous homomorphic section is a continuous
-normalized section with trivial factor set; conversely a continuous primitive `x` of the factor set
-of `σ` corrects `σ` to the homomorphic section `g ↦ inl (x g)⁻¹ * σ g`. -/
+/-- *An extension has a continuous homomorphic section exactly when the class of the factor set of a
+continuous normalized section vanishes.* A continuous homomorphic section is a continuous normalized
+section with trivial factor set; conversely a continuous primitive $`x` of the factor set of
+{lean}`σ` corrects {lean}`σ` to the homomorphic section
+$`g \mapsto \operatorname{inl}(x(g)^{-1}) \, \sigma(g)`. -/
 theorem exists_splitting_continuous_iff_contCohomologyClass_factorSet_eq_zero
     (hσc : Continuous ⇑σ) :
     (∃ s : S.Splitting, Continuous ⇑s) ↔
@@ -464,11 +480,11 @@ variable {E' : Type*} [Group E'] [TopologicalSpace E'] [ContinuousMul E] [Contin
   (hσc : Continuous ⇑σ) (hσ'c : Continuous ⇑σ') (hσ : σ 1 = 1) (hσ' : σ' 1 = 1)
   (hact : S.InducesAction) (hact' : S'.InducesAction)
 
-/-- **Equal classes give a continuous equivalence**, which is moreover a homeomorphism whenever
-the projection of `S'` is continuous as well: a continuous primitive of the quotient of the two
-factor sets rescales one twisted product onto the other by `TauCeti.FactorSet.rescaleEquiv`, and
-the comparison maps `TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` are continuous. Only the
-continuity of the inverse needs the projection of `S'`. -/
+/-- *Equal classes give a continuous equivalence*, which is moreover a homeomorphism whenever the
+projection of {lean}`S'` is continuous as well: a continuous primitive of the quotient of the two
+factor sets rescales one twisted product onto the other by {name}`TauCeti.FactorSet.rescaleEquiv`,
+and the comparison maps {name}`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` are
+continuous. Only the continuity of the inverse needs the projection of {lean}`S'`. -/
 private theorem exists_equiv_continuous_of_contCohomologyClass_factorSet_eq
     (hrh : Continuous S.rightHom)
     (h : (factorSet σ hσ hact).contCohomologyClass (continuous_factorSet hinl hσc hσ hact) =
@@ -502,13 +518,13 @@ private theorem exists_equiv_continuous_of_contCohomologyClass_factorSet_eq
           (continuous_factorSetToGroupExtensionEquiv_symm hinl' hrh' hσ'c hσ' hact'))).congr
         fun y => (he_symm_apply y).symm⟩⟩
 
-/-- **Equal classes give a homeomorphic equivalence.** Two extensions of `G` by `M`, both inducing
-the ambient action and both with continuous projection, embedded kernel and a continuous
-normalized section, whose factor sets have the same class are equivalent by an equivalence that is
-a homeomorphism: a continuous primitive of the quotient of the two factor sets rescales one twisted
-product onto the other by `TauCeti.FactorSet.rescaleEquiv`, continuously in both directions, and
-the comparison maps `TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` with the extensions are
-homeomorphisms. -/
+/-- *Equal classes give a homeomorphic equivalence.* Two extensions of {lean}`G` by {lean}`M`, both
+inducing the ambient action and both with continuous projection, embedded kernel and a continuous
+normalized section, whose factor sets have the same class are equivalent by an equivalence that is a
+homeomorphism: a continuous primitive of the quotient of the two factor sets rescales one twisted
+product onto the other by {name}`TauCeti.FactorSet.rescaleEquiv`, continuously in both directions,
+and the comparison maps {name}`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` with the
+extensions are homeomorphisms. -/
 theorem exists_equiv_isHomeomorph_of_contCohomologyClass_factorSet_eq
     (hrh : Continuous S.rightHom) (hrh' : Continuous S'.rightHom)
     (h : (factorSet σ hσ hact).contCohomologyClass (continuous_factorSet hinl hσc hσ hact) =
@@ -518,17 +534,17 @@ theorem exists_equiv_isHomeomorph_of_contCohomologyClass_factorSet_eq
     hσ'c hσ hσ' hact hact' hrh h
   ⟨e, he hrh'⟩
 
-/-- **Continuous `H²` classifies extensions with continuous normalized sections.** Two extensions of
-`G` by `M`, both inducing the ambient action and both with embedded kernel and a continuous
-normalized section, are equivalent by a continuous equivalence exactly when the classes of the
-factor sets of those sections agree. Only the projection of `S` has to be continuous.
+/-- *Continuous $`H^2` classifies extensions with continuous normalized sections.* Two extensions of
+{lean}`G` by {lean}`M`, both inducing the ambient action and both with embedded kernel and a
+continuous normalized section, are equivalent by a continuous equivalence exactly when the classes
+of the factor sets of those sections agree. Only the projection of {lean}`S` has to be continuous.
 
-Forwards, the transported section `e ∘ σ` is a continuous normalized section of `S'` with literally
-the same factor set as `σ`, and the class of `S'` does not depend on the section it is read from.
-Backwards, a continuous primitive of the quotient of the two factor sets rescales one twisted
-product onto the other, as in
-`TauCeti.GroupExtension.exists_equiv_isHomeomorph_of_contCohomologyClass_factorSet_eq`, which
-produces a homeomorphic equivalence when the projection of `S'` is continuous too. -/
+Forwards, the transported section $`e \circ \sigma` is a continuous normalized section of {lean}`S'`
+with literally the same factor set as {lean}`σ`, and the class of {lean}`S'` does not depend on the
+section it is read from. Backwards, a continuous primitive of the quotient of the two factor sets
+rescales one twisted product onto the other, as in
+{name}`TauCeti.GroupExtension.exists_equiv_isHomeomorph_of_contCohomologyClass_factorSet_eq`, which
+produces a homeomorphic equivalence when the projection of {lean}`S'` is continuous too. -/
 theorem exists_equiv_continuous_iff_contCohomologyClass_factorSet_eq
     (hrh : Continuous S.rightHom) :
     (∃ e : S.Equiv S', Continuous ⇑e) ↔
@@ -569,12 +585,12 @@ attribute [local instance] IsTopologicalGroup.of_compactSpace
 variable [ContinuousMul E] [CompactSpace E] [TotallyDisconnectedSpace E] [CompactSpace M]
   [T2Space G]
 
-/-- **The class of a profinite extension with compact kernel** in the explicit continuous
-cohomology group `H²(G, M)`: the class of the factor set of any continuous normalized section, of
-which `TauCeti.GroupExtension.exists_continuous_section` provides one. By
-`GroupExtension.contCohomologyClass_eq` the choice of section does not matter. The total group `E`
-is compact and totally disconnected with continuous multiplication; its inversion is then
-continuous by `IsTopologicalGroup.of_compactSpace`, so `E` is a profinite group. -/
+/-- *The class of a profinite extension with compact kernel* in the explicit continuous cohomology
+group $`H^2(G, M)`: the class of the factor set of any continuous normalized section, of which
+{name}`TauCeti.GroupExtension.exists_continuous_section` provides one. By
+{forward}`GroupExtension.contCohomologyClass_eq` the choice of section does not matter. The total
+group {lean}`E` is compact and totally disconnected with continuous multiplication; its inversion is
+then continuous by {name}`IsTopologicalGroup.of_compactSpace`, so {lean}`E` is a profinite group. -/
 noncomputable def _root_.GroupExtension.contCohomologyClass (S : GroupExtension M E G)
     (hinl : Continuous S.inl) (hrh : Continuous S.rightHom) (hact : S.InducesAction) :
     H2 G (Additive M) :=
@@ -596,10 +612,11 @@ theorem _root_.GroupExtension.contCohomologyClass_eq {σ : S.Section} (hσc : Co
     (exists_continuous_section hrh).choose_spec.2 hσ hact
     (exists_continuous_section hrh).choose_spec.1 hσc
 
-/-- **Continuous `H²` classifies profinite extensions.** Two profinite extensions of `G` by the
-compact kernel `M`, both inducing the ambient action, are equivalent by a continuous equivalence
-exactly when their classes agree. Such an equivalence is automatically a homeomorphism, the total
-groups being compact and Hausdorff (`TauCeti.GroupExtension.continuousMulEquivOfEquiv`). -/
+/-- *Continuous $`H^2` classifies profinite extensions.* Two profinite extensions of {lean}`G` by
+the compact kernel {lean}`M`, both inducing the ambient action, are equivalent by a continuous
+equivalence exactly when their classes agree. Such an equivalence is automatically a homeomorphism,
+the total groups being compact and Hausdorff
+({name}`TauCeti.GroupExtension.continuousMulEquivOfEquiv`). -/
 theorem _root_.GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq {E' : Type*}
     [Group E']
     [TopologicalSpace E'] [ContinuousMul E'] [CompactSpace E'] [TotallyDisconnectedSpace E']
@@ -615,8 +632,8 @@ theorem _root_.GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq
       (hinl.isClosedEmbedding S.inl_injective).isEmbedding
       (hinl'.isClosedEmbedding S'.inl_injective).isEmbedding hσc hσ'c hσ hσ' hact hact' hrh]
 
-/-- **A profinite extension has a continuous homomorphic section exactly when its class
-vanishes.** -/
+/-- *A profinite extension has a continuous homomorphic section exactly when its class
+vanishes.* -/
 theorem _root_.GroupExtension.exists_splitting_continuous_iff_contCohomologyClass_eq_zero :
     (∃ s : S.Splitting, Continuous ⇑s) ↔ S.contCohomologyClass hinl hrh hact = 0 := by
   obtain ⟨σ, hσc, hσ⟩ := exists_continuous_section hrh
@@ -639,8 +656,8 @@ section Class
 variable [ContinuousMul G] [ContinuousSMul G M] [IsTopologicalGroup M] [T2Space G]
   (X Y : ProfiniteGroupExtension G M)
 
-/-- The class of a profinite extension with compact kernel, `GroupExtension.contCohomologyClass`,
-read on the bundled extension. -/
+/-- The class of a profinite extension with compact kernel,
+{name}`GroupExtension.contCohomologyClass`, read on the bundled extension. -/
 noncomputable def contCohomologyClass : H2 G (Additive M) :=
   X.toGroupExtension.contCohomologyClass X.continuous_inl X.continuous_rightHom X.inducesAction
 
@@ -650,7 +667,7 @@ theorem contCohomologyClass_def :
   (rfl)
 
 /-- Two profinite extensions are continuously equivalent exactly when their classes agree:
-`GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq` for bundled extensions. -/
+{name}`GroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq` for bundled extensions. -/
 theorem exists_equiv_continuous_iff_contCohomologyClass_eq :
     (∃ e : X.toGroupExtension.Equiv Y.toGroupExtension, Continuous ⇑e) ↔
       X.contCohomologyClass = Y.contCohomologyClass :=
@@ -660,11 +677,11 @@ theorem exists_equiv_continuous_iff_contCohomologyClass_eq :
 
 variable (G M)
 
-/-- **Continuous equivalence of profinite extensions** is an equivalence relation on the profinite
-extensions of `G` by `M` inducing the given action: by
-`TauCeti.ProfiniteGroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq` it is the
-kernel of the class map, and `TauCeti.ProfiniteGroupExtension.continuousEquivSetoid_apply` reads
-it back as the existence of a continuous equivalence. -/
+/-- *Continuous equivalence of profinite extensions* is an equivalence relation on the profinite
+extensions of {lean}`G` by {lean}`M` inducing the given action: by
+{name}`TauCeti.ProfiniteGroupExtension.exists_equiv_continuous_iff_contCohomologyClass_eq` it is the
+kernel of the class map, and {forward}`TauCeti.ProfiniteGroupExtension.continuousEquivSetoid_apply`
+reads it back as the existence of a continuous equivalence. -/
 noncomputable def continuousEquivSetoid : Setoid (ProfiniteGroupExtension G M) :=
   Setoid.ker contCohomologyClass
 
@@ -683,8 +700,8 @@ section Realization
 variable [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] [ContinuousSMul G M]
   [IsTopologicalGroup M] [TotallyDisconnectedSpace M] (α : FactorSet G M) (hα : Continuous ⇑α)
 
-/-- The class of the twisted product of `α` is the class of `α`: read it through the canonical
-section, whose factor set is `α`. -/
+/-- The class of the twisted product of {lean}`α` is the class of {lean}`α`: read it through the
+canonical section, whose factor set is {lean}`α`. -/
 @[simp]
 theorem contCohomologyClass_ofFactorSet :
     (ofFactorSet α hα).contCohomologyClass = α.contCohomologyClass hα := by
@@ -695,14 +712,14 @@ theorem contCohomologyClass_ofFactorSet :
   exact (α.groupExtension.contCohomologyClass_eq _ _ _ (FactorSet.continuous_canonicalSection α)
     α.canonicalSection_one).trans (FactorSet.contCohomologyClass_factorSet_canonicalSection α hα)
 
-/-- **Every class of `H²(G, M)` is the class of a profinite extension**, namely of the twisted
+/-- *Every class of $`H^2(G, M)` is the class of a profinite extension*, namely of the twisted
 product of a continuous factor set representing it. -/
 theorem exists_contCohomologyClass_eq (c : H2 G (Additive M)) :
     ∃ X : ProfiniteGroupExtension G M, X.contCohomologyClass = c := by
   obtain ⟨α, hα, h⟩ := FactorSet.exists_contCohomologyClass_eq c
   exact ⟨ofFactorSet α hα, (contCohomologyClass_ofFactorSet α hα).trans h⟩
 
-/-- **`H²(G, M)` vanishes when every profinite extension splits**: every class is the class of a
+/-- *$`H^2(G, M)` vanishes when every profinite extension splits*: every class is the class of a
 profinite extension, and the class of an extension with a continuous homomorphic section is zero. -/
 theorem subsingleton_H2_of_forall_exists_splitting
     (h : ∀ X : ProfiniteGroupExtension G M, ∃ s : X.toGroupExtension.Splitting, Continuous ⇑s) :
@@ -715,9 +732,9 @@ theorem subsingleton_H2_of_forall_exists_splitting
 
 variable (G M)
 
-/-- **Continuous `H²` classifies profinite extensions**: the class descends to a bijection from the
-profinite extensions of `G` by `M` inducing the given action, taken modulo continuous
-equivalence, onto `H²(G, M)`. -/
+/-- *Continuous $`H^2` classifies profinite extensions*: the class descends to a bijection from the
+profinite extensions of {lean}`G` by {lean}`M` inducing the given action, taken modulo continuous
+equivalence, onto $`H^2(G, M)`. -/
 noncomputable def contCohomologyClassEquiv :
     Quotient (continuousEquivSetoid G M) ≃ H2 G (Additive M) :=
   Setoid.quotientKerEquivOfSurjective _ exists_contCohomologyClass_eq
@@ -740,13 +757,14 @@ variable [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
 section Map
 
-/-- **Pushforward of a profinite extension along a continuous equivariant homomorphism `f` to a
-profinite coefficient module**: the twisted product of the pushforward along `f` of the factor set
-of the chosen continuous normalized section `TauCeti.ProfiniteGroupExtension.continuousSection` of
-`X`. Its class is the image of the class of `X` under the coefficient map of `f`
-(`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map`), which determines it up to continuous
-equivalence, and `X` maps to it by the continuous homomorphism
-`TauCeti.ProfiniteGroupExtension.mapHom` over the identity of `G`. -/
+/-- *Pushforward of a profinite extension along a continuous equivariant homomorphism {lean}`f` to a
+profinite coefficient module*: the twisted product of the pushforward along {lean}`f` of the factor
+set of the chosen continuous normalized section
+{name}`TauCeti.ProfiniteGroupExtension.continuousSection` of {lean}`X`. Its class is the image of
+the class of {lean}`X` under the coefficient map of {lean}`f`
+({forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map`), which determines it up to
+continuous equivalence, and {lean}`X` maps to it by the continuous homomorphism
+{forward}`TauCeti.ProfiniteGroupExtension.mapHom` over the identity of {lean}`G`. -/
 noncomputable def map : ProfiniteGroupExtension G N :=
   ofFactorSet
     ((GroupExtension.factorSet X.continuousSection X.continuousSection_one X.inducesAction).map f)
@@ -756,9 +774,9 @@ noncomputable def map : ProfiniteGroupExtension G N :=
 
 variable [IsTopologicalGroup M] [ContinuousSMul G M]
 
-/-- **The class of a profinite extension is natural in the coefficient module**: the class of the
-pushforward `X.map f hf` is the image of the class of `X` under the coefficient map
-`TauCeti.ContCohomology.explicitCoeff2` of `f`, read additively. -/
+/-- *The class of a profinite extension is natural in the coefficient module*: the class of the
+pushforward {lean}`X.map f hf` is the image of the class of {lean}`X` under the coefficient map
+{name}`TauCeti.ContCohomology.explicitCoeff2` of {lean}`f`, read additively. -/
 @[simp]
 theorem contCohomologyClass_map :
     (X.map f hf).contCohomologyClass =
@@ -769,15 +787,15 @@ theorem contCohomologyClass_map :
       X.continuous_rightHom X.inducesAction X.continuous_continuousSection X.continuousSection_one]
 
 /-- Pushforward respects continuous equivalence, so it descends to the quotient by
-`TauCeti.ProfiniteGroupExtension.continuousEquivSetoid`. -/
+{name}`TauCeti.ProfiniteGroupExtension.continuousEquivSetoid`. -/
 theorem continuousEquivSetoid_map (X Y : ProfiniteGroupExtension G M)
     (f : M →*[G] N) (hf : Continuous f) (h : continuousEquivSetoid G M X Y) :
     continuousEquivSetoid G N (X.map f hf) (Y.map f hf) :=
   Setoid.ker_def.2 (by rw [contCohomologyClass_map, contCohomologyClass_map, Setoid.ker_def.1 h])
 
-/-- **The classification is natural in the coefficient module**: the bijection
-`TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv` commutes with pushforward along `f` on
-the extensions and with the coefficient map of `f` on `H²`. -/
+/-- *The classification is natural in the coefficient module*: the bijection
+{name}`TauCeti.ProfiniteGroupExtension.contCohomologyClassEquiv` commutes with pushforward along
+{lean}`f` on the extensions and with the coefficient map of {lean}`f` on $`H^2`. -/
 theorem _root_.MulDistribMulActionHom.profiniteGroupExtensionContCohomologyClassEquiv_map
     [TotallyDisconnectedSpace M] (f : M →*[G] N) (hf : Continuous f)
     (q : Quotient (continuousEquivSetoid G M)) :
@@ -793,13 +811,13 @@ end Map
 
 section Lift
 
-/-- **The canonical homomorphism from a profinite extension to its pushforward**,
-`X.E → (X.map f hf).E`: identify `X.E` with the twisted product of the factor set of its chosen
-section, by the inverse of `TauCeti.GroupExtension.factorSetToGroupExtensionEquiv`, and apply `f`
-to the `M`-coordinate (`TauCeti.GroupExtension.toFactorSetMapHom`). It is continuous
-(`TauCeti.ProfiniteGroupExtension.continuous_mapHom`), covers the identity of `G`
-(`TauCeti.ProfiniteGroupExtension.rightHom_mapHom`) and restricts to `f` on the kernels
-(`TauCeti.ProfiniteGroupExtension.mapHom_inl`). -/
+/-- *The canonical homomorphism from a profinite extension to its pushforward*,
+{lean}`X.E → (X.map f hf).E`: identify {lean}`X.E` with the twisted product of the factor set of its
+chosen section, by the inverse of {name}`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv`, and
+apply {lean}`f` to the {lean}`M`-coordinate ({name}`TauCeti.GroupExtension.toFactorSetMapHom`). It
+is continuous ({forward}`TauCeti.ProfiniteGroupExtension.continuous_mapHom`), covers the identity of
+{lean}`G` ({forward}`TauCeti.ProfiniteGroupExtension.rightHom_mapHom`) and restricts to {lean}`f` on
+the kernels ({forward}`TauCeti.ProfiniteGroupExtension.mapHom_inl`). -/
 noncomputable def mapHom : X.E →* (X.map f hf).E :=
   GroupExtension.toFactorSetMapHom X.continuousSection X.continuousSection_one X.inducesAction f
 
@@ -820,14 +838,14 @@ theorem continuous_mapHom : Continuous (X.mapHom f hf) :=
       X.inducesAction)).congr
     (congrFun (GroupExtension.coe_toFactorSetMapHom _ _ _ f).symm)
 
-/-- The canonical homomorphism to the pushforward restricts to `f` on the kernels. -/
+/-- The canonical homomorphism to the pushforward restricts to {lean}`f` on the kernels. -/
 @[simp]
 theorem mapHom_inl (m : M) :
     X.mapHom f hf (X.toGroupExtension.inl m) = (X.map f hf).toGroupExtension.inl (f m) := by
   rw [map_toGroupExtension, FactorSet.groupExtension_inl]
   exact DFunLike.congr_fun (GroupExtension.toFactorSetMapHom_comp_inl _ _ _ f) m
 
-/-- The canonical homomorphism to the pushforward covers the identity of `G`. -/
+/-- The canonical homomorphism to the pushforward covers the identity of {lean}`G`. -/
 @[simp]
 theorem rightHom_mapHom (x : X.E) :
     (X.map f hf).toGroupExtension.rightHom (X.mapHom f hf x) = X.toGroupExtension.rightHom x := by
@@ -845,13 +863,13 @@ theorem rightHom_comp_mapHom :
 
 variable (Y : ProfiniteGroupExtension G N)
 
-/-- **Lifting a coefficient map along the class** (Neukirch–Schmidt–Wingberg, I §5 Exercise 4,
-at `ϕ = id`). Let `X` be a profinite extension of `G` by `M` and `Y` one by `N`. If the
-continuous equivariant `f : M → N` carries the class of `X` to the class of `Y`, then `f` is the
-restriction to the kernels of a continuous homomorphism `X.E → Y.E` over the identity of `G`.
-The converse is
-`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`, and the
-lift is surjective when `f` is, by `GroupExtension.surjective_of_comp_inl_eq`. -/
+/-- *Lifting a coefficient map along the class* (Neukirch–Schmidt–Wingberg, I §5 Exercise 4, at
+$`\phi = id`). Let {lean}`X` be a profinite extension of {lean}`G` by {lean}`M` and {lean}`Y` one by
+{lean}`N`. If the continuous equivariant $`f : M \to N` carries the class of {lean}`X` to the class
+of {lean}`Y`, then {lean}`f` is the restriction to the kernels of a continuous homomorphism
+{lean}`X.E → Y.E` over the identity of {lean}`G`. The converse is
+{forward}`TauCeti.ProfiniteGroupExtension.contCohomologyClass_map_eq_of_continuous_monoidHom`, and
+the lift is surjective when {lean}`f` is, by {name}`GroupExtension.surjective_of_comp_inl_eq`. -/
 theorem exists_continuous_monoidHom_of_contCohomologyClass_map_eq
     (h : (X.map f hf).contCohomologyClass = Y.contCohomologyClass) :
     ∃ φ : X.E →* Y.E, Continuous φ ∧
@@ -867,10 +885,11 @@ theorem exists_continuous_monoidHom_of_contCohomologyClass_map_eq
   · ext x
     simp
 
-/-- **The converse of the lifting lemma.** A continuous homomorphism `φ : X.E → Y.E` over the
-identity of `G` that restricts to the continuous equivariant `f` on the kernels carries the class
-of `X` to the class of `Y`. The forward direction is
-`TauCeti.ProfiniteGroupExtension.exists_continuous_monoidHom_of_contCohomologyClass_map_eq`. -/
+/-- *The converse of the lifting lemma.* A continuous homomorphism {lean}`φ : X.E → Y.E` over the
+identity of {lean}`G` that restricts to the continuous equivariant {lean}`f` on the kernels carries
+the class of {lean}`X` to the class of {lean}`Y`. The forward direction is
+{name}`TauCeti.ProfiniteGroupExtension.exists_continuous_monoidHom_of_contCohomologyClass_map_eq`.
+-/
 theorem contCohomologyClass_map_eq_of_continuous_monoidHom (φ : X.E →* Y.E) (hφ : Continuous φ)
     (hinl : φ.comp X.toGroupExtension.inl = Y.toGroupExtension.inl.comp f.toMonoidHom)
     (hright : Y.toGroupExtension.rightHom.comp φ = X.toGroupExtension.rightHom) :

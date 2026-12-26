@@ -8,41 +8,47 @@ module
 public import Mathlib.Topology.Algebra.Group.OpenMapping
 public import TauCeti.GroupTheory.GroupAction.Transitive
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological orbit-stabilizer for transitive actions
 
-For a transitive action on a Hausdorff space `X`, if the orbit map at `b` is continuous and the
+For a transitive action on a Hausdorff space $`X`, if the orbit map at $`b` is continuous and the
 quotient by the stabilizer is compact, then the orbit-stabilizer equivalence is a homeomorphism
 
-`G ⧸ MulAction.stabilizer G b ≃ₜ X`.
+$`G / \operatorname{stabilizer}(G, b) \simeq_{t} X` (a homeomorphism).
 
-Continuity descends from the orbit map `g ↦ g • b` through the quotient topology. The quotient
-is compact, so its continuous bijection with the Hausdorff space `X` has continuous inverse.
+Continuity descends from the orbit map $`g \mapsto g \cdot b` through the quotient topology. The
+quotient is compact, so its continuous bijection with the Hausdorff space $`X` has continuous
+inverse.
 
 The same equivalence is a homeomorphism without compactness when a σ-compact topological group acts
 continuously on a Hausdorff Baire space, for instance a locally compact one: by the open mapping
-theorem for group actions (`isOpenMap_smul_of_sigmaCompact`) the orbit map is open, and so is the
-map it induces on the quotient. Then the orbit map `g ↦ g • b` is an open quotient map.
+theorem for group actions ({name}`isOpenMap_smul_of_sigmaCompact`) the orbit map is open, and so is
+the map it induces on the quotient. Then the orbit map $`g \mapsto g \cdot b` is an open quotient
+map.
 
 ## Main results
 
-* `TauCeti.continuous_quotientStabilizerEquiv` proves continuity of the algebraic
+* {forward}`TauCeti.continuous_quotientStabilizerEquiv` proves continuity of the algebraic
   orbit-stabilizer equivalence.
-* `TauCeti.quotientStabilizerHomeomorph` is its canonical topological upgrade for compact quotient
-  and Hausdorff `X`.
-* `TauCeti.quotientStabilizerHomeomorph_toEquiv` identifies its underlying equivalence with the
-  algebraic orbit-stabilizer equivalence.
-* `TauCeti.quotientStabilizerHomeomorph_mk` and
-  `TauCeti.quotientStabilizerHomeomorph_smul` record its representative and equivariance laws.
-* `TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` is the topological upgrade for a σ-compact
-  group acting continuously on a Hausdorff Baire space, with the same laws.
-* `TauCeti.isOpenQuotientMap_smul_of_sigmaCompact`: the orbit map of such an action is an open
-  quotient map.
+* {forward}`TauCeti.quotientStabilizerHomeomorph` is its canonical topological upgrade for compact
+  quotient and Hausdorff $`X`.
+* {forward}`TauCeti.quotientStabilizerHomeomorph_toEquiv` identifies its underlying equivalence with
+  the algebraic orbit-stabilizer equivalence.
+* {forward}`TauCeti.quotientStabilizerHomeomorph_mk` and
+  {forward}`TauCeti.quotientStabilizerHomeomorph_smul` record its representative and equivariance
+  laws.
+* {forward}`TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` is the topological upgrade for a
+  σ-compact group acting continuously on a Hausdorff Baire space, with the same laws.
+* {forward}`TauCeti.isOpenQuotientMap_smul_of_sigmaCompact`: the orbit map of such an action is an
+  open quotient map.
 
 ## References
 
-* Sigurdur Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Academic Press,
+* Sigurdur Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Academic Press,
   1978, Chapter II, §3 (the homogeneous-space form of the open mapping theorem).
 -/
 
@@ -82,7 +88,7 @@ theorem quotientStabilizerHomeomorph_toEquiv (b : X)
     (quotientStabilizerHomeomorph G b hb).toEquiv = quotientStabilizerEquiv G b :=
   Continuous.toEquiv_homeoOfEquivCompactToT2 (continuous_quotientStabilizerEquiv G b hb)
 
-/-- The quotient-stabilizer homeomorphism sends the coset of `g` to `g • b`. -/
+/-- The quotient-stabilizer homeomorphism sends the coset of {lean}`g` to $`g \cdot b`. -/
 @[simp]
 theorem quotientStabilizerHomeomorph_mk (b : X)
     (hb : Continuous fun g : G => g • b)
@@ -107,9 +113,9 @@ section SigmaCompact
 variable [IsTopologicalGroup G] [SigmaCompactSpace G] [BaireSpace X] [T2Space X]
   [ContinuousSMul G X]
 
-/-- **Open mapping theorem for homogeneous spaces.** For a σ-compact topological group acting
-continuously and transitively on a Hausdorff Baire space `X`, for instance a locally compact one,
-the quotient by the stabilizer of a point is canonically homeomorphic to `X`. -/
+/-- *Open mapping theorem for homogeneous spaces.* For a σ-compact topological group acting
+continuously and transitively on a Hausdorff Baire space {lean}`X`, for instance a locally compact
+one, the quotient by the stabilizer of a point is canonically homeomorphic to {lean}`X`. -/
 noncomputable def quotientStabilizerHomeomorphOfSigmaCompact (b : X) :
     G ⧸ stabilizer G b ≃ₜ X :=
   (quotientStabilizerEquiv G b).toHomeomorphOfContinuousOpen
@@ -118,22 +124,22 @@ noncomputable def quotientStabilizerHomeomorphOfSigmaCompact (b : X) :
       simpa only [Function.comp_def, quotientStabilizerEquiv_mk] using
         isOpenMap_smul_of_sigmaCompact (G := G) b)
 
-/-- The underlying equivalence of `TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` is the
+/-- The underlying equivalence of {name}`TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` is the
 algebraic orbit-stabilizer equivalence. -/
 @[simp]
 theorem quotientStabilizerHomeomorphOfSigmaCompact_toEquiv (b : X) :
     (quotientStabilizerHomeomorphOfSigmaCompact G b).toEquiv = quotientStabilizerEquiv G b :=
   (rfl)
 
-/-- The homeomorphism `TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` sends the coset of `g`
-to `g • b`. -/
+/-- The homeomorphism {name}`TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` sends the coset of
+{lean}`g` to $`g \cdot b`. -/
 @[simp]
 theorem quotientStabilizerHomeomorphOfSigmaCompact_mk (b : X) (g : G) :
     quotientStabilizerHomeomorphOfSigmaCompact G b (QuotientGroup.mk g) = g • b :=
   quotientStabilizerEquiv_mk G b g
 
-/-- The homeomorphism `TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` is equivariant for the
-canonical left actions. -/
+/-- The homeomorphism {name}`TauCeti.quotientStabilizerHomeomorphOfSigmaCompact` is equivariant for
+the canonical left actions. -/
 @[simp]
 theorem quotientStabilizerHomeomorphOfSigmaCompact_smul (b : X) (g : G)
     (q : G ⧸ stabilizer G b) :
@@ -142,7 +148,7 @@ theorem quotientStabilizerHomeomorphOfSigmaCompact_smul (b : X) (g : G)
   quotientStabilizerEquiv_smul G b g q
 
 /-- For a σ-compact topological group acting continuously and transitively on a Hausdorff Baire
-space, the orbit map `g ↦ g • b` is an open quotient map. -/
+space, the orbit map $`g \mapsto g \cdot b` is an open quotient map. -/
 theorem isOpenQuotientMap_smul_of_sigmaCompact (b : X) :
     IsOpenQuotientMap fun g : G => g • b :=
   ⟨fun x => exists_smul_eq G b x, continuous_id.smul continuous_const,

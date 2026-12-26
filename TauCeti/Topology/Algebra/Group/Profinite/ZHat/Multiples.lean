@@ -8,12 +8,14 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.ZMod
 import Mathlib.Algebra.CharZero.Infinite
 
+set_option doc.verso true
+
 /-!
 # Power classes of the profinite integers
 
-The multiples of a positive integer `n` in the profinite integers are precisely the kernel of
-reduction modulo `n`. Thus a procyclic factor isomorphic to `ℤ̂` contributes a factor of `n` to
-the number of `n`-th power classes of a commutative group.
+The multiples of a positive integer $`n` in the profinite integers are precisely the kernel of
+reduction modulo $`n`. Thus a procyclic factor isomorphic to $`\hat{\mathbb{Z}}` contributes a
+factor of $`n` to the number of $`n`-th power classes of a commutative group.
 -/
 
 public section
@@ -22,7 +24,7 @@ namespace TauCeti.zHat
 
 universe u
 
-/-- Reduction of a profinite integer modulo `n` vanishes exactly on multiples of `n`. -/
+/-- Reduction of a profinite integer modulo {lean}`n` vanishes exactly on multiples of {lean}`n`. -/
 theorem toZMod_eq_zero_iff_dvd (n : ℕ+) (x : Additive zHat.{u}) :
     toZMod n x = 0 ↔ (n.val : Additive zHat.{u}) ∣ x := by
   constructor
@@ -38,7 +40,8 @@ theorem toZMod_eq_zero_iff_dvd (n : ℕ+) (x : Additive zHat.{u}) :
   · rintro ⟨y, rfl⟩
     simp
 
-/-- The multiples of a positive integer `n` in `ℤ̂` form the reduction kernel modulo `n`. -/
+/-- The multiples of a positive integer {lean}`n` in $`\hat{\mathbb{Z}}` form the reduction kernel
+modulo {lean}`n`. -/
 theorem range_nsmul_eq_modSubgroup (n : ℕ+) :
     (nsmulAddMonoidHom (α := Additive zHat.{u}) n).range =
       (modSubgroup n).toSubgroup.toAddSubgroup := by
@@ -48,8 +51,8 @@ theorem range_nsmul_eq_modSubgroup (n : ℕ+) :
   rw [ofMul_toMul, toZMod_eq_zero_iff_dvd, AddMonoidHom.mem_range, dvd_def]
   exact exists_congr fun y ↦ by simp [nsmul_eq_mul, eq_comm]
 
-/-- The multiples of `n` have index `n` in the profinite integers. When `n = 0`, the index is
-infinite and is recorded as zero. -/
+/-- The multiples of {lean}`n` have index {lean}`n` in the profinite integers. When $`n = 0`, the
+index is infinite and is recorded as zero. -/
 @[simp]
 theorem index_range_nsmul (n : ℕ) :
     (nsmulAddMonoidHom (α := Additive zHat.{u}) n).range.index = n := by

@@ -9,22 +9,25 @@ public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Data.Finsupp.Weight
 public import Mathlib.Topology.Algebra.MvPolynomial
 public import Mathlib.Topology.UniformSpace.HeineCantor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform convergence of multivariate polynomials on compact sets
 
-Polynomials in finitely many variables whose total degrees are bounded by a fixed `D` live in a
+Polynomials in finitely many variables whose total degrees are bounded by a fixed $`D` live in a
 finite-dimensional space of coefficient vectors, and evaluation is a continuous function of the
 coefficient vector and the point. Hence coefficientwise convergence of such polynomials gives
 uniform convergence of their evaluations on every compact set
-(`MvPolynomial.tendstoUniformlyOn_eval_of_tendsto_coeff`).
+({forward}`MvPolynomial.tendstoUniformlyOn_eval_of_tendsto_coeff`).
 
 This is the compactness step in the proof of the polynomial ham sandwich theorem for arbitrary
 finite measures, where a limit of bisecting polynomials of bounded degree is again bisecting.
 
 ## References
 
-* Larry Guth and Nets Hawk Katz, *On the Erdős distinct distances problem in the plane*,
+* Larry Guth and Nets Hawk Katz, _On the Erdős distinct distances problem in the plane_,
   Ann. of Math. 181 (2015), §4.
 -/
 
@@ -41,8 +44,8 @@ section UniformConvergence
 variable [CommSemiring R] [UniformSpace R] [IsTopologicalSemiring R]
 
 /-- Polynomials in finitely many variables whose total degrees are eventually bounded by a fixed
-`D`, and whose coefficients converge to those of `f`, converge to `f` uniformly on every compact
-set. -/
+{lean}`D`, and whose coefficients converge to those of {lean}`f`, converge to {lean}`f` uniformly on
+every compact set. -/
 theorem tendstoUniformlyOn_eval_of_tendsto_coeff [Finite σ] {ι : Type*} {l : Filter ι}
     {F : ι → MvPolynomial σ R} {f : MvPolynomial σ R} {D : ℕ}
     (hdeg : ∀ᶠ j in l, (F j).totalDegree ≤ D)

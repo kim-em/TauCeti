@@ -6,17 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Group.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right cosets and left cosets as topological spaces
 
-For a subgroup `K` of a group `G` with continuous inversion, inversion `g ↦ g⁻¹` sends the right
-coset `K g` to the left coset `g⁻¹ K`. Mathlib's bijection
-`QuotientGroup.quotientRightRelEquivQuotientLeftRel` between the two coset spaces is therefore a
-homeomorphism for their quotient topologies
-(`QuotientGroup.quotientRightRelHomeomorphQuotientLeftRel`). The right coset space is the orbit
-space of the action of `K` on `G` by left multiplication, so this transfers results about orbit
-spaces of group actions to the coset space `G ⧸ K`.
+For a subgroup $`K` of a group $`G` with continuous inversion, inversion $`g \mapsto g^{-1}` sends
+the right coset $`K g` to the left coset $`g^{-1} K`. Mathlib's bijection
+{name}`QuotientGroup.quotientRightRelEquivQuotientLeftRel` between the two coset spaces is therefore
+a homeomorphism for their quotient topologies
+({forward}`QuotientGroup.quotientRightRelHomeomorphQuotientLeftRel`). The right coset space is the
+orbit space of the action of $`K` on $`G` by left multiplication, so this transfers results about
+orbit spaces of group actions to the coset space $`G / K`.
 -/
 
 public section
@@ -25,10 +28,10 @@ namespace QuotientGroup
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [ContinuousInv G] (K : Subgroup G)
 
-/-- The bijection `[g] ↦ [g⁻¹]` between right and left cosets, as a homeomorphism of the
+/-- The bijection $`[g] \mapsto [g^{-1}]` between right and left cosets, as a homeomorphism of the
 quotient topologies. -/
-@[to_additive /-- The bijection `[g] ↦ [-g]` between right and left cosets, as a homeomorphism of
-the quotient topologies. -/]
+@[to_additive /-- The bijection $`[g] \mapsto [-g]` between right and left cosets, as a
+homeomorphism of the quotient topologies. -/]
 def quotientRightRelHomeomorphQuotientLeftRel : Quotient (rightRel K) ≃ₜ G ⧸ K where
   toEquiv := quotientRightRelEquivQuotientLeftRel K
   continuous_toFun := continuous_inv.quotient_map' fun _ _ h ↦ by

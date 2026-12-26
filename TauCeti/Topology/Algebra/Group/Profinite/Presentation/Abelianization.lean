@@ -13,76 +13,88 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.Abelianization
 import TauCeti.Topology.Algebra.Group.Profinite.Free.ElementaryAutomorphism
 public import TauCeti.Topology.Algebra.Group.Profinite.Presentation.Basic
 public import TauCeti.Topology.Separation.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The abelianization of a presented pro-`p` group, and the one-relator structure theorem
+# The abelianization of a presented pro-$`p` group, and the one-relator structure theorem
 
-Let `G = presentedProP p X rels` be the pro-`p` group presented on a finite type `X` by a set of
-relators `rels ⊆ F = freeProP p X`. Abelianizing the presentation gives a continuous surjection
+Let $`G = \operatorname{presentedProP}(p, X, \mathrm{rels})` be the pro-$`p` group presented on a
+finite type $`X` by a set of relators $`\mathrm{rels} \subseteq F = \operatorname{freeProP}(p, X)`.
+Abelianizing the presentation gives a continuous surjection
 
-`abelianizationHom rels : ℤ_p^X → G^{ab},   u ↦ ∏ x, x_x ^ (u x)`,
+$`\operatorname{abelianizationHom}(\mathrm{rels}) : \mathbb{Z}_p^X \to G^{ab}, \quad u \mapsto \prod_x x_x^{u(x)}`,
 
-the composite of the abelianization isomorphism `F^{ab} ≅ ℤ_p^X` of
-`TauCeti.freeProP.abelianizationEquiv` with the map `F^{ab} → G^{ab}` induced by the presentation,
-whose kernel is the image of the closed normal closure of the relators.
+the composite of the abelianization isomorphism $`F^{ab} \cong \mathbb{Z}_p^X` of
+{name}`TauCeti.freeProP.abelianizationEquiv` with the map $`F^{ab} \to G^{ab}` induced by the
+presentation, whose kernel is the image of the closed normal closure of the relators.
 
-For a **single relator** `r` the kernel is computed exactly: it is the `ℤ_p`-span of the exponent
-vector `v = exponentSum r` of the relator, because the closed normal closure of `r` maps onto the
-`p`-adic powers of the class of `r`, which are the `ℤ_p`-multiples of `v`
-(`abelianizationHom_ofAdd_eq_one_iff`). Writing `v = q • w` with `w x₀ = 1` — which is possible as
-soon as the coordinate `v x₀` divides all the others, and some coordinate does since `ℤ_p` is a
-valuation ring — the change of basis `TauCeti.LinearEquiv.piSplitAt` then identifies
-`ℤ_p^X ⧸ ℤ_p v` with `ℤ_p^{X ∖ {x₀}} × ℤ_p ⧸ (q)`. This is the **abelianization structure theorem
-for one-relator pro-`p` groups** (`oneRelatorAbelianizationEquiv`):
+For a *single relator* $`r` the kernel is computed exactly: it is the $`\mathbb{Z}_p`-span of the
+exponent vector $`v = \operatorname{exponentSum}(r)` of the relator, because the closed normal
+closure of $`r` maps onto the $`p`-adic powers of the class of $`r`, which are the
+$`\mathbb{Z}_p`-multiples of $`v`
+({forward (full := TauCeti.presentedProP.abelianizationHom_ofAdd_eq_one_iff)}`abelianizationHom_ofAdd_eq_one_iff`).
+Writing $`v = q \cdot w` with $`w x_0 = 1` — which is possible as soon as the coordinate $`v x_0`
+divides all the others, and some coordinate does since $`\mathbb{Z}_p` is a valuation ring — the
+change of basis {name}`TauCeti.LinearEquiv.piSplitAt` then identifies
+$`\mathbb{Z}_p^X / \mathbb{Z}_p v` with
+$`\mathbb{Z}_p^{X \setminus \{x_0\}} \times \mathbb{Z}_p / (q)`. This is the *abelianization
+structure theorem for one-relator pro-$`p` groups*
+({forward (full := TauCeti.presentedProP.oneRelatorAbelianizationEquiv)}`oneRelatorAbelianizationEquiv`):
 
-`G^{ab} ≅ ℤ_p^{n-1} × ℤ_p ⧸ q ℤ_p,   n = #X, q = v x₀`.
+$`G^{ab} \cong \mathbb{Z}_p^{n-1} \times \mathbb{Z}_p / q \mathbb{Z}_p, \quad n = \#X,\ q = v(x_0)`.
 
-Here `q : ℤ_p` is a coordinate of the exponent vector, determined by the relator only up to a
-unit of `ℤ_p`; the factor `ℤ_p ⧸ q ℤ_p` depends only on the ideal `q ℤ_p`, that is on the valuation
-of `q`. One has `q = 0` exactly when the relator lies in the closed commutator subgroup, and then
-`G^{ab} ≅ ℤ_p^n` is torsion-free. When `q ≠ 0` the factor `ℤ_p ⧸ q ℤ_p` is finite cyclic of order
-`p^{v_p(q)}` and is the torsion subgroup of `G^{ab}`. For a Demushkin group, whose minimal
-presentation has a single relator, this is Labute's description `G ⧸ [G, G] ≅ ℤ_p^{n-1} ⊕ ℤ ⧸ q(G)`
-of the abelianization: the integer invariant `q(G) ∈ {0} ∪ p^ℕ` of the classification is not the
-coordinate `q` itself but the normalised generator `p^{v_p(q)}` of the ideal `q ℤ_p`, that is the
-order of the torsion subgroup of `G^{ab}`, and it is `0` when `q = 0`.
+Here $`q : \mathbb{Z}_p` is a coordinate of the exponent vector, determined by the relator only up
+to a unit of $`\mathbb{Z}_p`; the factor $`\mathbb{Z}_p / q \mathbb{Z}_p` depends only on the ideal
+$`q \mathbb{Z}_p`, that is on the valuation of $`q`. One has $`q = 0` exactly when the relator lies
+in the closed commutator subgroup, and then $`G^{ab} \cong \mathbb{Z}_p^n` is torsion-free. When
+$`q \ne 0` the factor $`\mathbb{Z}_p / q \mathbb{Z}_p` is finite cyclic of order $`p^{v_p(q)}` and
+is the torsion subgroup of $`G^{ab}`. For a Demushkin group, whose minimal presentation has a single
+relator, this is Labute's description
+$`G / [G, G] \cong \mathbb{Z}_p^{n-1} \oplus \mathbb{Z} / q(G)` of the abelianization: the integer
+invariant $`q(G) \in \{0\} \cup p^{\mathbb{N}}` of the classification is not the coordinate $`q`
+itself but the normalised generator $`p^{v_p(q)}` of the ideal $`q \mathbb{Z}_p`, that is the order
+of the torsion subgroup of $`G^{ab}`, and it is $`0` when $`q = 0`.
 
 ## Main definitions
 
-* `TauCeti.presentedProP.abelianizationHom`: the continuous surjection `ℤ_p^X → G^{ab}` induced by
-  a presentation.
-* `TauCeti.presentedProP.oneRelatorAbelianizationEquiv`: for `G = ⟨X ∣ r⟩` with
-  `exponentSum r = q • w` and `w x₀ = 1`, the topological isomorphism
-  `G^{ab} ≃ₜ* ℤ_p^{X ∖ {x₀}} × ℤ_p ⧸ (q)`.
+* {forward}`TauCeti.presentedProP.abelianizationHom`: the continuous surjection
+  $`\mathbb{Z}_p^X \to G^{ab}` induced by a presentation.
+* {forward}`TauCeti.presentedProP.oneRelatorAbelianizationEquiv`: for $`G = \langle X \mid r\rangle`
+  with $`\operatorname{exponentSum}(r) = q \cdot w` and $`w x_0 = 1`, the topological isomorphism
+  $`G^{ab} \simeq_{t*} \mathbb{Z}_p^{X \setminus \{x_0\}} \times \mathbb{Z}_p / (q)`.
 
 ## Main results
 
-* `TauCeti.presentedProP.abelianizationHom_surjective`,
-  `TauCeti.presentedProP.abelianizationHom_ofAdd`: the map is surjective and is
-  `u ↦ ∏ x, x_x ^ (u x)`.
-* `TauCeti.presentedProP.abelianizationHom_ofAdd_eq_one_iff`: for a single relator `r`, the
-  kernel is the `ℤ_p`-span of the exponent vector of `r`.
-* `TauCeti.presentedProP.oneRelatorAbelianizationEquiv_abelianizationHom_ofAdd`: the isomorphism
-  composed with `abelianizationHom` is the reduction `TauCeti.LinearMap.piSplitAtQuot` of the
-  exponent vectors.
-* `TauCeti.presentedProP.oneRelatorAbelianizationEquiv_mk_of_ne`,
-  `TauCeti.presentedProP.oneRelatorAbelianizationEquiv_mk_of_self`,
-  `TauCeti.presentedProP.oneRelatorAbelianizationEquiv_symm_ofAdd_mk`: the values of the
+* {forward}`TauCeti.presentedProP.abelianizationHom_surjective`,
+  {forward}`TauCeti.presentedProP.abelianizationHom_ofAdd`: the map is surjective and is
+  $`u \mapsto \prod_x x_x^{u(x)}`.
+* {forward}`TauCeti.presentedProP.abelianizationHom_ofAdd_eq_one_iff`: for a single relator $`r`,
+  the kernel is the $`\mathbb{Z}_p`-span of the exponent vector of $`r`.
+* {forward}`TauCeti.presentedProP.oneRelatorAbelianizationEquiv_abelianizationHom_ofAdd`: the
+  isomorphism composed with
+  {forward (full := TauCeti.presentedProP.abelianizationHom)}`abelianizationHom` is the reduction
+  {name}`TauCeti.LinearMap.piSplitAtQuot` of the exponent vectors.
+* {forward}`TauCeti.presentedProP.oneRelatorAbelianizationEquiv_mk_of_ne`,
+  {forward}`TauCeti.presentedProP.oneRelatorAbelianizationEquiv_mk_of_self`,
+  {forward}`TauCeti.presentedProP.oneRelatorAbelianizationEquiv_symm_ofAdd_mk`: the values of the
   isomorphism on the generators and of its inverse.
-* `TauCeti.presentedProP.oneRelator_q_eq_zero_iff_mem_topologicalClosure_commutator`: `q = 0`
-  exactly when the relator lies in the closed commutator subgroup of the free pro-`p` group.
-* `TauCeti.presentedProP.exists_nonempty_oneRelatorAbelianizationEquiv`: for nonempty `X`, some
-  coordinate `x₀` of the exponent vector divides all the others, and the isomorphism exists with
-  `q` that coordinate.
-* `TauCeti.presentedProP.exists_continuousMulEquiv_singleton_padicPow_mul`: a one-relator pro-`p`
-  group `⟨X ∣ r⟩` is presented on the same generators by a relator `x₀ ^ q · c` with `c` in the
-  closed commutator subgroup, for any prescribed generator `x₀` and `q` a coordinate of the
-  exponent vector of `r` dividing all the others.
+* {forward}`TauCeti.presentedProP.oneRelator_q_eq_zero_iff_mem_topologicalClosure_commutator`:
+  $`q = 0` exactly when the relator lies in the closed commutator subgroup of the free pro-$`p`
+  group.
+* {forward}`TauCeti.presentedProP.exists_nonempty_oneRelatorAbelianizationEquiv`: for nonempty $`X`,
+  some coordinate $`x_0` of the exponent vector divides all the others, and the isomorphism exists
+  with $`q` that coordinate.
+* {forward}`TauCeti.presentedProP.exists_continuousMulEquiv_singleton_padicPow_mul`: a one-relator
+  pro-$`p` group $`\langle X \mid r\rangle` is presented on the same generators by a relator
+  $`x_0^q \cdot c` with $`c` in the closed commutator subgroup, for any prescribed generator $`x_0`
+  and $`q` a coordinate of the exponent vector of $`r` dividing all the others.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, p. 106.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, p. 106.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III,
   §9.
 -/
 
@@ -109,11 +121,12 @@ section Hom
 
 variable [Finite X]
 
-/-- **The abelianization map of a presentation.** For `G = presentedProP p X rels`, the continuous
-homomorphism `ℤ_p^X → G^{ab}` sending `u` to `∏ x, x_x ^ (u x)`, the product of the `p`-adic
-powers of the classes of the generators (`TauCeti.presentedProP.abelianizationHom_ofAdd`). It is
-the composite of the inverse of `TauCeti.freeProP.abelianizationEquiv` with the map
-`F^{ab} → G^{ab}` induced by the presentation, and it is surjective. -/
+/-- *The abelianization map of a presentation.* For $`G` = {lean}`presentedProP p X rels`, the
+continuous homomorphism $`\mathbb{Z}_p^X \to G^{ab}` sending $`u` to $`\prod_x x_x^{u(x)}`, the
+product of the {lean}`p`-adic powers of the classes of the generators
+({forward}`TauCeti.presentedProP.abelianizationHom_ofAdd`). It is the composite of the inverse of
+{name}`TauCeti.freeProP.abelianizationEquiv` with the map $`F^{ab} \to G^{ab}` induced by the
+presentation, and it is surjective. -/
 noncomputable def abelianizationHom :
     Multiplicative (X → ℤ_[p]) →ₜ* TopologicalAbelianization (presentedProP p X rels) :=
   -- `TopologicalAbelianization.map` takes the continuity proof at the `→*` coercion of `mk p rels`,
@@ -137,7 +150,7 @@ theorem abelianizationHom_apply (u : Multiplicative (X → ℤ_[p])) :
   (rfl)
 
 /-- The abelianization map of a presentation composed with the exponent-sum map of the free group
-is the passage to the class in `G^{ab}`. -/
+is the passage to the class in $`G^{ab}`. -/
 theorem abelianizationHom_exponentSum (y : freeProP p X) :
     abelianizationHom rels (freeProP.exponentSum p X y) =
       ((mk p rels y : presentedProP p X rels) :
@@ -145,8 +158,8 @@ theorem abelianizationHom_exponentSum (y : freeProP p X) :
   rw [abelianizationHom_apply, ← freeProP.abelianizationEquiv_mk,
     ContinuousMulEquiv.symm_apply_apply, TopologicalAbelianization.map_mk, coe_mk_apply]
 
-/-- The abelianization map of a presentation sends the coordinate vector at `x` to the class of the
-generator at `x`. -/
+/-- The abelianization map of a presentation sends the coordinate vector at {lean}`x` to the class
+of the generator at {lean}`x`. -/
 @[simp]
 theorem abelianizationHom_ofAdd_single [DecidableEq X] (x : X) :
     abelianizationHom rels (ofAdd (Pi.single x 1)) =
@@ -165,8 +178,9 @@ theorem abelianizationHom_surjective : Function.Surjective (abelianizationHom re
   exact ⟨freeProP.abelianizationEquiv p X y, by
     rw [abelianizationHom_apply, ContinuousMulEquiv.symm_apply_apply, hy]⟩
 
-/-- The abelianization map of a presentation is `u ↦ ∏ x, x_x ^ (u x)`, the product of the
-`p`-adic powers of the classes of the generators in the abelian pro-`p` group `G^{ab}`. -/
+/-- The abelianization map of a presentation is $`u \mapsto \prod_x x_x^{u(x)}`, the product of the
+{lean}`p`-adic powers of the classes of the generators in the abelian pro-{lean}`p` group $`G^{ab}`.
+-/
 theorem abelianizationHom_ofAdd [Fintype X] (u : X → ℤ_[p]) :
     abelianizationHom rels (ofAdd u) =
       ∏ x, (isProP p X rels).topologicalAbelianization_self.padicPow
@@ -184,9 +198,10 @@ theorem abelianizationHom_ofAdd [Fintype X] (u : X → ℤ_[p]) :
 
 variable (r : freeProP p X)
 
-/-- **The kernel of the abelianization map of a one-relator presentation** is the `ℤ_p`-span of the
-exponent vector of the relator: for `G = ⟨X ∣ r⟩` and `u : X → ℤ_p`, the element `∏ x, x_x ^ (u x)`
-of `G^{ab}` is trivial exactly when `u` is a `ℤ_p`-multiple of `exponentSum r`. -/
+/-- *The kernel of the abelianization map of a one-relator presentation* is the $`\mathbb{Z}_p`-span
+of the exponent vector of the relator: for $`G = \langle X \mid r\rangle` and
+$`u : X \to \mathbb{Z}_p`, the element $`\prod_x x_x^{u(x)}` of $`G^{ab}` is trivial exactly when
+{lean}`u` is a $`\mathbb{Z}_p`-multiple of $`\operatorname{exponentSum}(r)`. -/
 theorem abelianizationHom_ofAdd_eq_one_iff (u : X → ℤ_[p]) :
     abelianizationHom {r} (ofAdd u) = 1 ↔
       u ∈ Submodule.span ℤ_[p] {(freeProP.exponentSum p X r).toAdd} := by
@@ -246,8 +261,9 @@ private theorem piSplitAtQuotMultiplicative_exponentSum_relator :
   exact Submodule.mem_span_singleton_self _
 
 include hr in
-/-- The homomorphism `G^{ab} → ℤ_p^{X ∖ {x₀}} × ℤ_p ⧸ (q)` induced by the reduction of the exponent
-vectors; it is the underlying map of `oneRelatorAbelianizationEquiv`. -/
+/-- The homomorphism $`G^{ab} \to \mathbb{Z}_p^{X \setminus \{x_0\}} \times \mathbb{Z}_p / (q)`
+induced by the reduction of the exponent vectors; it is the underlying map of
+{forward}`oneRelatorAbelianizationEquiv`. -/
 private noncomputable def toSplitQuot :
     TopologicalAbelianization (presentedProP p X {r}) →ₜ*
       Multiplicative (({x // x ≠ x₀} → ℤ_[p]) × (ℤ_[p] ⧸ Ideal.span {q})) :=
@@ -294,16 +310,18 @@ private theorem toSplitQuot_bijective : Function.Bijective (toSplitQuot r x₀ w
     exact ⟨abelianizationHom {r} (ofAdd u), by
       rw [toSplitQuot_abelianizationHom, piSplitAtQuotMultiplicative_ofAdd, hu, ofAdd_toAdd]⟩
 
-/-- **The abelianization structure theorem for one-relator pro-`p` groups.** Let
-`G = presentedProP p X {r}` be the pro-`p` group on a finite type `X` with the single relator `r`,
-and write the exponent vector of `r` as `exponentSum r = q • w` with `w x₀ = 1`. Then
+/-- *The abelianization structure theorem for one-relator pro-{lean}`p` groups.* Let
+{forward_lean}`G = presentedProP p X {r}` be the pro-{lean}`p` group on a finite type {lean}`X` with
+the single relator {lean}`r`, and write the exponent vector of {lean}`r` as
+$`\operatorname{exponentSum}(r) = q \cdot w` with {lean}`w x₀ = 1`. Then
 
-`G^{ab} ≃ₜ* ℤ_p^{X ∖ {x₀}} × ℤ_p ⧸ q ℤ_p`
+$`G^{ab} \simeq_{t*} \mathbb{Z}_p^{X \setminus \{x_0\}} \times \mathbb{Z}_p / q \mathbb{Z}_p`
 
-as topological groups, the isomorphism sending the class of the generator at `x ≠ x₀` to the
-coordinate vector at `x` and the class of the generator at `x₀` to `(-w, 1)`. When `q ≠ 0` the
-factor `ℤ_p ⧸ q ℤ_p` is finite cyclic and is the torsion subgroup of `G^{ab}`; when `q = 0` it is
-`ℤ_p` and `G^{ab} ≅ ℤ_p^X` is torsion-free. -/
+as topological groups, the isomorphism sending the class of the generator at $`x \ne x_0` to the
+coordinate vector at $`x` and the class of the generator at {lean}`x₀` to $`(-w, 1)`. When
+$`q \ne 0` the factor $`\mathbb{Z}_p / q \mathbb{Z}_p` is finite cyclic and is the torsion subgroup
+of $`G^{ab}`; when $`q = 0` it is $`\mathbb{Z}_p` and $`G^{ab} \cong \mathbb{Z}_p^X` is
+torsion-free. -/
 noncomputable def oneRelatorAbelianizationEquiv :
     TopologicalAbelianization (presentedProP p X {r}) ≃ₜ*
       Multiplicative (({x // x ≠ x₀} → ℤ_[p]) × (ℤ_[p] ⧸ Ideal.span {q})) :=
@@ -322,8 +340,8 @@ private theorem oneRelatorAbelianizationEquiv_apply
     oneRelatorAbelianizationEquiv r x₀ w hw q hr g = toSplitQuot r x₀ w hw q hr g :=
   (rfl)
 
-/-- The abelianization isomorphism of a one-relator group sends the class of `mk y` to the
-reduction of the exponent vector of `y`. -/
+/-- The abelianization isomorphism of a one-relator group sends the class of {forward_lean}`mk y` to
+the reduction of the exponent vector of {lean}`y`. -/
 @[simp]
 theorem oneRelatorAbelianizationEquiv_mk (y : freeProP p X) :
     oneRelatorAbelianizationEquiv r x₀ w hw q hr
@@ -333,8 +351,8 @@ theorem oneRelatorAbelianizationEquiv_mk (y : freeProP p X) :
     ofAdd_toAdd]
 
 /-- The abelianization isomorphism of a one-relator group composed with the abelianization map of
-the presentation is the reduction `TauCeti.LinearMap.piSplitAtQuot` of the exponent vectors: the
-element `∏ x, x_x ^ (u x)` of `G^{ab}` is sent to the class of `u`. -/
+the presentation is the reduction {name}`TauCeti.LinearMap.piSplitAtQuot` of the exponent vectors:
+the element $`\prod_x x_x^{u(x)}` of $`G^{ab}` is sent to the class of {lean}`u`. -/
 @[simp]
 theorem oneRelatorAbelianizationEquiv_abelianizationHom_ofAdd (u : X → ℤ_[p]) :
     oneRelatorAbelianizationEquiv r x₀ w hw q hr (abelianizationHom {r} (ofAdd u)) =
@@ -343,7 +361,7 @@ theorem oneRelatorAbelianizationEquiv_abelianizationHom_ofAdd (u : X → ℤ_[p]
     piSplitAtQuotMultiplicative_ofAdd]
 
 /-- The abelianization isomorphism of a one-relator group sends the class of the generator at
-`x ≠ x₀` to the coordinate vector at `x`. -/
+$`x \ne x_0` to the coordinate vector at {lean}`x`. -/
 @[simp]
 theorem oneRelatorAbelianizationEquiv_mk_of_ne [DecidableEq X] {x : X} (hx : x ≠ x₀) :
     oneRelatorAbelianizationEquiv r x₀ w hw q hr
@@ -352,8 +370,8 @@ theorem oneRelatorAbelianizationEquiv_mk_of_ne [DecidableEq X] {x : X} (hx : x �
   rw [← mk_of, oneRelatorAbelianizationEquiv_mk, freeProP.exponentSum_of, toAdd_ofAdd,
     LinearMap.piSplitAtQuot_single_of_ne x₀ w hw q hx]
 
-/-- The abelianization isomorphism of a one-relator group sends the class of the generator at `x₀`
-to `(-w, 1)`. -/
+/-- The abelianization isomorphism of a one-relator group sends the class of the generator at
+{lean}`x₀` to $`(-w, 1)`. -/
 @[simp]
 theorem oneRelatorAbelianizationEquiv_mk_of_self :
     oneRelatorAbelianizationEquiv r x₀ w hw q hr
@@ -364,9 +382,10 @@ theorem oneRelatorAbelianizationEquiv_mk_of_self :
   rw [← mk_of, oneRelatorAbelianizationEquiv_mk, freeProP.exponentSum_of, toAdd_ofAdd,
     LinearMap.piSplitAtQuot_single_self x₀ w hw q]
 
-/-- The inverse of the abelianization isomorphism of a one-relator group: the class of `(a, b)` is
-sent to `∏ x, x_x ^ (u x)` for `u` the vector with coordinates `a` away from `x₀` and `b` along
-`w`, that is `u = (piSplitAt x₀ w).symm (a, b)`. -/
+/-- The inverse of the abelianization isomorphism of a one-relator group: the class of $`(a, b)` is
+sent to $`\prod_x x_x^{u(x)}` for $`u` the vector with coordinates {lean}`a` away from {lean}`x₀`
+and {lean}`b` along {lean}`w`, that is $`u` = {lean}`(LinearEquiv.piSplitAt x₀ w hw).symm (a, b)`.
+-/
 theorem oneRelatorAbelianizationEquiv_symm_ofAdd_mk (a : {x // x ≠ x₀} → ℤ_[p])
     (b : ℤ_[p]) :
     (oneRelatorAbelianizationEquiv r x₀ w hw q hr).symm
@@ -376,10 +395,11 @@ theorem oneRelatorAbelianizationEquiv_symm_ofAdd_mk (a : {x // x ≠ x₀} → �
     LinearMap.piSplitAtQuot_piSplitAt_symm]
 
 include hw hr in
-/-- **The torsion-free case of the structure theorem.** The coordinate `q` of the exponent vector
-`exponentSum r = q • w`, `w x₀ = 1`, of the relator vanishes exactly when `r` lies in the closed
-commutator subgroup of the free pro-`p` group; then the factor `ℤ_p ⧸ q ℤ_p` of
-`oneRelatorAbelianizationEquiv` is `ℤ_p` and `G^{ab} ≅ ℤ_p^X` is torsion-free. -/
+/-- *The torsion-free case of the structure theorem.* The coordinate {lean}`q` of the exponent
+vector $`\operatorname{exponentSum}(r) = q \cdot w`, {lean}`w x₀ = 1`, of the relator vanishes
+exactly when {lean}`r` lies in the closed commutator subgroup of the free pro-{lean}`p` group; then
+the factor $`\mathbb{Z}_p / q \mathbb{Z}_p` of {name}`oneRelatorAbelianizationEquiv` is
+$`\mathbb{Z}_p` and $`G^{ab} \cong \mathbb{Z}_p^X` is torsion-free. -/
 theorem oneRelator_q_eq_zero_iff_mem_topologicalClosure_commutator :
     q = 0 ↔ r ∈ (commutator (freeProP p X)).topologicalClosure := by
   rw [← freeProP.exponentSum_eq_one_iff, ← toAdd_eq_zero, hr]
@@ -392,9 +412,10 @@ theorem oneRelator_q_eq_zero_iff_mem_topologicalClosure_commutator :
 
 end OneRelator
 
-/-- **Existence form of the abelianization structure theorem.** For a one-relator pro-`p` group
-`G = ⟨X ∣ r⟩` on a finite nonempty type, some coordinate `x₀` of the exponent vector `v` of `r`
-divides all the others, and `G^{ab} ≅ ℤ_p^{X ∖ {x₀}} × ℤ_p ⧸ v x₀ ℤ_p`. -/
+/-- *Existence form of the abelianization structure theorem.* For a one-relator pro-{lean}`p` group
+$`G = \langle X \mid r\rangle` on a finite nonempty type, some coordinate $`x_0` of the exponent
+vector $`v` of {lean}`r` divides all the others, and
+$`G^{ab} \cong \mathbb{Z}_p^{X \setminus \{x_0\}} \times \mathbb{Z}_p / v(x_0) \mathbb{Z}_p`. -/
 theorem exists_nonempty_oneRelatorAbelianizationEquiv [Finite X] [Nonempty X]
     (r : freeProP p X) :
     ∃ x₀ : X, (∀ x, (freeProP.exponentSum p X r).toAdd x₀ ∣ (freeProP.exponentSum p X r).toAdd x) ∧
@@ -405,12 +426,13 @@ theorem exists_nonempty_oneRelatorAbelianizationEquiv [Finite X] [Nonempty X]
   obtain ⟨w, hw, hv⟩ := exists_eq_smul_of_forall_dvd hx₀
   exact ⟨x₀, hx₀, ⟨oneRelatorAbelianizationEquiv r x₀ w hw _ hv⟩⟩
 
-/-- **A one-relator pro-`p` group is presented by a relator `x₀ ^ q · c` with `c` a commutator
-element.** For `G = ⟨X ∣ r⟩` on a finite type and a generator `x₀`, some coordinate `q = v x₁` of
-the exponent vector `v` of `r` divides all the others, and there is `c` in the closed commutator
-subgroup of the free pro-`p` group with `G ≃ₜ* ⟨X ∣ x₀ ^ q · c⟩`. The exponent vector of
-`x₀ ^ q · c` is `q e_{x₀}`, so the abelianization structure theorem `oneRelatorAbelianizationEquiv`
-applies to the new presentation with `w = e_{x₀}`. -/
+/-- *A one-relator pro-{lean}`p` group is presented by a relator $`x_0^q \cdot c` with $`c` a
+commutator element.* For $`G = \langle X \mid r\rangle` on a finite type and a generator {lean}`x₀`,
+some coordinate $`q = v x_1` of the exponent vector $`v` of {lean}`r` divides all the others, and
+there is $`c` in the closed commutator subgroup of the free pro-{lean}`p` group with
+$`G \simeq_{t*} \langle X \mid x_0^q \cdot c \rangle`. The exponent vector of $`x_0^q \cdot c` is
+$`q e_{x_0}`, so the abelianization structure theorem {name}`oneRelatorAbelianizationEquiv` applies
+to the new presentation with $`w = e_{x_0}`. -/
 theorem exists_continuousMulEquiv_singleton_padicPow_mul [Finite X] (r : freeProP p X) (x₀ : X) :
     ∃ (x₁ : X) (c : freeProP p X),
       (∀ x, (freeProP.exponentSum p X r).toAdd x₁ ∣ (freeProP.exponentSum p X r).toAdd x) ∧

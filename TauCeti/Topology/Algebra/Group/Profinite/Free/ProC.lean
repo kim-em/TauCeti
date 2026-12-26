@@ -8,44 +8,47 @@ module
 public import TauCeti.Topology.Algebra.Group.Generation.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProC
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Free pro-`C` groups on a type
+# Free pro-$`C` groups on a type
 
-For a class `C` of finite groups, the free pro-`C` group on `X` is the pro-`C` completion of
-the free profinite group on `X`.
+For a class $`C` of finite groups, the free pro-$`C` group on $`X` is the pro-$`C` completion of
+the free profinite group on $`X`.
 
-The construction has the expected universal property: a map from `X` to a pro-`C` profinite
+The construction has the expected universal property: a map from $`X` to a pro-$`C` profinite
 group in the same universe extends uniquely to a continuous homomorphism. Extensionality for
-homomorphisms out of the free pro-`C` group only requires a Hausdorff group target, which may live
-in any universe. The generators generate the free pro-`C` group topologically, so for finite `X`
-it is topologically finitely generated. The file also records functoriality in `X` and the fact
+homomorphisms out of the free pro-$`C` group only requires a Hausdorff group target, which may live
+in any universe. The generators generate the free pro-$`C` group topologically, so for finite $`X`
+it is topologically finitely generated. The file also records functoriality in $`X` and the fact
 that a surjection of generating types induces a surjection of free groups.
 
 ## Main definitions
 
-* `TauCeti.freeProC`: the free pro-`C` group on a type.
-* `TauCeti.freeProC.of`: its canonical generators.
-* `TauCeti.freeProC.lift`: extension from the generators.
-* `TauCeti.freeProC.map`: functoriality in the generating type.
+* {forward}`TauCeti.freeProC`: the free pro-$`C` group on a type.
+* {forward}`TauCeti.freeProC.of`: its canonical generators.
+* {forward}`TauCeti.freeProC.lift`: extension from the generators.
+* {forward}`TauCeti.freeProC.map`: functoriality in the generating type.
 
 ## Main results
 
-* `TauCeti.isProC_freeProC`: a free pro-`C` group is pro-`C`.
-* `TauCeti.freeProC.topologicalClosure_closure_range_of_eq_top`: the generators generate the
-  free pro-`C` group topologically.
-* `TauCeti.isTopologicallyFinitelyGenerated_freeProC`: for finite `X`, the free pro-`C` group on
-  `X` is topologically finitely generated.
-* `TauCeti.freeProC.hom_ext`: homomorphisms agreeing on the generators are equal.
-* `TauCeti.freeProC.existsUnique_lift`: the universal property.
-* `TauCeti.freeProC.lift_surjective`: a topologically generating map lifts to a surjection.
-* `TauCeti.freeProC.map_surjective`: a surjection of generating types induces a surjection.
-* `TauCeti.freeProC.existsUnique_continuousMulEquiv`: the free pro-`C` group is unique up to a
-  unique topological isomorphism matching the generators.
+* {forward}`TauCeti.isProC_freeProC`: a free pro-$`C` group is pro-$`C`.
+* {forward}`TauCeti.freeProC.topologicalClosure_closure_range_of_eq_top`: the generators generate
+  the free pro-$`C` group topologically.
+* {forward}`TauCeti.isTopologicallyFinitelyGenerated_freeProC`: for finite $`X`, the free pro-$`C`
+  group on $`X` is topologically finitely generated.
+* {forward}`TauCeti.freeProC.hom_ext`: homomorphisms agreeing on the generators are equal.
+* {forward}`TauCeti.freeProC.existsUnique_lift`: the universal property.
+* {forward}`TauCeti.freeProC.lift_surjective`: a topologically generating map lifts to a surjection.
+* {forward}`TauCeti.freeProC.map_surjective`: a surjection of generating types induces a surjection.
+* {forward}`TauCeti.freeProC.existsUnique_continuousMulEquiv`: the free pro-$`C` group is unique up
+  to a unique topological isomorphism matching the generators.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Chapter 3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Chapter 3.
 -/
 
 public section
@@ -54,14 +57,14 @@ namespace TauCeti
 
 universe u v w
 
-/-! ## Free pro-`C` groups -/
+/-! ## Free pro-$`C` groups -/
 
-/-- The **free pro-`C` group** on `X`, obtained by taking the pro-`C` completion of the free
-profinite group on `X`. -/
+/-- The *free pro-{lean}`C` group* on {lean}`X`, obtained by taking the pro-{lean}`C` completion of
+the free profinite group on {lean}`X`. -/
 noncomputable abbrev freeProC (C : FiniteGroupClass.{w}) (X : Type u) : Type u :=
   proCCompletion C (freeProfiniteGroup X)
 
-/-- A free pro-`C` group is pro-`C`. -/
+/-- A free pro-{lean}`C` group is pro-{lean}`C`. -/
 theorem isProC_freeProC (C : FiniteGroupClass.{w}) (X : Type u) : IsProC C (freeProC C X) :=
   isProC_proCCompletion
 
@@ -69,7 +72,7 @@ namespace freeProC
 
 variable {C : FiniteGroupClass.{w}} {X Y Z : Type u}
 
-/-- The canonical continuous quotient map from the free profinite group to the free pro-`C`
+/-- The canonical continuous quotient map from the free profinite group to the free pro-{lean}`C`
 group. -/
 noncomputable def fromFreeProfiniteGroup : (C : FiniteGroupClass.{w}) → (X : Type u) →
     freeProfiniteGroup X →ₜ* freeProC C X
@@ -84,23 +87,24 @@ theorem fromFreeProfiniteGroup_apply (C : FiniteGroupClass.{w}) (X : Type u)
   rw [fromFreeProfiniteGroup]
   rfl
 
-/-- The canonical map from the generating type into the free pro-`C` group. -/
+/-- The canonical map from the generating type into the free pro-{lean}`C` group. -/
 noncomputable def of (x : X) : freeProC C X :=
   fromFreeProfiniteGroup C X (freeProfiniteGroup.of x)
 
 /-- The canonical quotient map sends a free profinite generator to the corresponding free
-pro-`C` generator. -/
+pro-{lean}`C` generator. -/
 @[simp]
 theorem fromFreeProfiniteGroup_of (x : X) :
     fromFreeProfiniteGroup C X (freeProfiniteGroup.of x) = of x :=
   (rfl)
 
-/-- The canonical map from the free profinite group to the free pro-`C` group is surjective. -/
+/-- The canonical map from the free profinite group to the free pro-{lean}`C` group is surjective.
+-/
 theorem fromFreeProfiniteGroup_surjective :
     Function.Surjective (fromFreeProfiniteGroup C X) :=
   proCCompletion.mk_surjective C (freeProfiniteGroup X)
 
-/-- The canonical generators of a free pro-`C` group generate it topologically. -/
+/-- The canonical generators of a free pro-{lean}`C` group generate it topologically. -/
 theorem topologicalClosure_closure_range_of_eq_top (C : FiniteGroupClass.{w}) (X : Type u) :
     (Subgroup.closure (Set.range (of : X → freeProC C X))).topologicalClosure = ⊤ := by
   have hfree : (Subgroup.closure
@@ -116,7 +120,7 @@ theorem topologicalClosure_closure_range_of_eq_top (C : FiniteGroupClass.{w}) (X
 
 end freeProC
 
-/-- The free pro-`C` group on a finite type is topologically finitely generated. -/
+/-- The free pro-{lean}`C` group on a finite type is topologically finitely generated. -/
 theorem isTopologicallyFinitelyGenerated_freeProC (C : FiniteGroupClass.{w}) (X : Type u)
     [Finite X] : IsTopologicallyFinitelyGenerated (freeProC C X) :=
   (Set.finite_range _).isTopologicallyFinitelyGenerated
@@ -130,7 +134,7 @@ section HomExt
 
 variable {Q : Type v} [Group Q] [TopologicalSpace Q] [T2Space Q]
 
-/-- Two continuous homomorphisms out of a free pro-`C` group that agree on the generators are
+/-- Two continuous homomorphisms out of a free pro-{lean}`C` group that agree on the generators are
 equal. -/
 @[ext]
 theorem hom_ext {f g : freeProC C X →ₜ* Q} (h : ∀ x : X, f (of x) = g (of x)) : f = g := by
@@ -149,14 +153,15 @@ section Lift
 variable {P : Type u} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
   [TotallyDisconnectedSpace P]
 
-/-- The continuous homomorphism from a free pro-`C` group extending a map on its generators. -/
+/-- The continuous homomorphism from a free pro-{lean}`C` group extending a map on its generators.
+-/
 noncomputable def lift (hP : IsProC C P) (f : X → P) : freeProC C X →ₜ* P :=
   ⟨proCCompletion.lift hP (freeProfiniteGroup.lift f).toMonoidHom
       (freeProfiniteGroup.lift f).continuous,
     proCCompletion.continuous_lift hP (freeProfiniteGroup.lift f).toMonoidHom
       (freeProfiniteGroup.lift f).continuous⟩
 
-/-- The free pro-`C` lift recovers the free profinite lift along the quotient map. -/
+/-- The free pro-{lean}`C` lift recovers the free profinite lift along the quotient map. -/
 @[simp]
 theorem lift_comp_fromFreeProfiniteGroup (hP : IsProC C P) (f : X → P) :
     (lift hP f).comp (fromFreeProfiniteGroup C X) = freeProfiniteGroup.lift f := by
@@ -165,7 +170,7 @@ theorem lift_comp_fromFreeProfiniteGroup (hP : IsProC C P) (f : X → P) :
   exact proCCompletion.lift_mk hP (freeProfiniteGroup.lift f).toMonoidHom
     (freeProfiniteGroup.lift f).continuous x
 
-/-- The free pro-`C` lift evaluates on the image of the free profinite group as the free
+/-- The free pro-{lean}`C` lift evaluates on the image of the free profinite group as the free
 profinite lift. -/
 @[simp]
 theorem lift_fromFreeProfiniteGroup (hP : IsProC C P) (f : X → P)
@@ -174,7 +179,7 @@ theorem lift_fromFreeProfiniteGroup (hP : IsProC C P) (f : X → P)
   exact proCCompletion.lift_mk hP (freeProfiniteGroup.lift f).toMonoidHom
     (freeProfiniteGroup.lift f).continuous x
 
-/-- The lift of `f` agrees with `f` on every canonical generator. -/
+/-- The lift of {lean}`f` agrees with {lean}`f` on every canonical generator. -/
 @[simp]
 theorem lift_of (hP : IsProC C P) (f : X → P) (x : X) : lift hP f (of x) = f x := by
   rw [← fromFreeProfiniteGroup_of]
@@ -182,19 +187,20 @@ theorem lift_of (hP : IsProC C P) (f : X → P) (x : X) : lift hP f (of x) = f x
     freeProfiniteGroup.lift_of] using
     DFunLike.congr_fun (lift_comp_fromFreeProfiniteGroup hP f) (freeProfiniteGroup.of x)
 
-/-- A continuous homomorphism restricting to `f` on the generators is the canonical lift of
-`f`. -/
+/-- A continuous homomorphism restricting to {lean}`f` on the generators is the canonical lift of
+{lean}`f`. -/
 theorem lift_unique (hP : IsProC C P) (f : X → P) (g : freeProC C X →ₜ* P)
     (hg : ∀ x : X, g (of x) = f x) : g = lift hP f :=
   hom_ext fun x ↦ by rw [hg, lift_of]
 
-/-- **The universal property of the free pro-`C` group.** Every map from `X` to a profinite
-pro-`C` group extends uniquely to a continuous homomorphism from `freeProC C X`. -/
+/-- *The universal property of the free pro-{lean}`C` group.* Every map from {lean}`X` to a
+profinite pro-{lean}`C` group extends uniquely to a continuous homomorphism from
+{lean}`freeProC C X`. -/
 theorem existsUnique_lift (hP : IsProC C P) (f : X → P) :
     ∃! g : freeProC C X →ₜ* P, ∀ x : X, g (of x) = f x :=
   ⟨lift hP f, lift_of hP f, fun g hg ↦ lift_unique hP f g hg⟩
 
-/-- The free pro-`C` lift is natural in its target. -/
+/-- The free pro-{lean}`C` lift is natural in its target. -/
 @[simp]
 theorem comp_lift {Q : Type u} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q]
     [CompactSpace Q] [TotallyDisconnectedSpace Q] (hP : IsProC C P) (hQ : IsProC C Q)
@@ -213,16 +219,17 @@ end Lift
 
 section Map
 
-/-- The continuous homomorphism of free pro-`C` groups induced by a map of generating types. -/
+/-- The continuous homomorphism of free pro-{lean}`C` groups induced by a map of generating types.
+-/
 noncomputable def map (f : X → Y) : freeProC C X →ₜ* freeProC C Y :=
   lift (isProC_freeProC C Y) (of ∘ f)
 
-/-- `map f` carries the generator at `x` to the generator at `f x`. -/
+/-- {lean}`map f` carries the generator at {lean}`x` to the generator at {lean}`f x`. -/
 @[simp]
 theorem map_of (f : X → Y) (x : X) : map (C := C) f (of x) = of (f x) :=
   lift_of _ _ _
 
-/-- The free pro-`C` lift is natural in the generating type. -/
+/-- The free pro-{lean}`C` lift is natural in the generating type. -/
 @[simp]
 theorem lift_comp_map {P : Type u} [Group P] [TopologicalSpace P] [IsTopologicalGroup P]
     [CompactSpace P] [TotallyDisconnectedSpace P] (hP : IsProC C P) (f : Y → P)
@@ -240,7 +247,7 @@ theorem map_comp (f : X → Y) (g : Y → Z) :
     map (C := C) (g ∘ f) = (map g).comp (map f) :=
   (hom_ext fun x ↦ by simp).symm
 
-/-- The map induced on free pro-`C` groups commutes with the canonical maps from the free
+/-- The map induced on free pro-{lean}`C` groups commutes with the canonical maps from the free
 profinite groups. -/
 @[simp]
 theorem map_comp_fromFreeProfiniteGroup (f : X → Y) :
@@ -248,7 +255,7 @@ theorem map_comp_fromFreeProfiniteGroup (f : X → Y) :
       (fromFreeProfiniteGroup C Y).comp (freeProfiniteGroup.map f) :=
   freeProfiniteGroup.hom_ext fun x ↦ by simp
 
-/-- The map induced on free pro-`C` groups evaluates compatibly with the map induced on free
+/-- The map induced on free pro-{lean}`C` groups evaluates compatibly with the map induced on free
 profinite groups. -/
 @[simp]
 theorem map_fromFreeProfiniteGroup (f : X → Y) (x : freeProfiniteGroup X) :
@@ -256,7 +263,7 @@ theorem map_fromFreeProfiniteGroup (f : X → Y) (x : freeProfiniteGroup X) :
       fromFreeProfiniteGroup C Y (freeProfiniteGroup.map f x) :=
   DFunLike.congr_fun (map_comp_fromFreeProfiniteGroup (C := C) f) x
 
-/-- A surjection of generating types induces a surjection of free pro-`C` groups. -/
+/-- A surjection of generating types induces a surjection of free pro-{lean}`C` groups. -/
 theorem map_surjective {f : X → Y} (hf : Function.Surjective f) :
     Function.Surjective (map (C := C) f) := by
   apply lift_surjective
@@ -286,10 +293,10 @@ section Uniqueness
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- **The free pro-`C` group is unique up to a unique isomorphism.** A pro-`C` group `G` with
-a map `ι : X → G` through which every map from `X` to a pro-`C` profinite group factors uniquely
-is topologically isomorphic to `freeProC C X` by a unique isomorphism matching the two families
-of generators. -/
+/-- *The free pro-{lean}`C` group is unique up to a unique isomorphism.* A pro-{lean}`C` group
+{lean}`G` with a map $`\iota : X \to G` through which every map from {lean}`X` to a pro-{lean}`C`
+profinite group factors uniquely is topologically isomorphic to {lean}`freeProC C X` by a unique
+isomorphism matching the two families of generators. -/
 theorem existsUnique_continuousMulEquiv (hG : IsProC C G) (ι : X → G)
     (h : ∀ (P : Type u) [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
       [TotallyDisconnectedSpace P] (_hP : IsProC C P) (f : X → P),

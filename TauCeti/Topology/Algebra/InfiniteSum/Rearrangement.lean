@@ -12,6 +12,8 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.Filter.AtTopBot.Finset
 import TauCeti.Data.List.Enumeration
 
+set_option doc.verso true
+
 /-!
 # Rearrangements and unconditional summability
 
@@ -26,7 +28,7 @@ sums from being Cauchy, while inserting the missing terms ensures surjectivity.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Section 4.1, pp. 269–272.
 -/
 
@@ -190,8 +192,8 @@ theorem summable_iff_forall_equiv_tendsto_sum_range [Countable ι] :
       exact tendsto_nhds_of_cauchySeq_of_subseq hc' tendsto_finset_range ha
     exact (e.hasSum_iff.1 he).summable
 
-/-- A countably infinite family has sum `a` exactly when every enumeration's partial sums
-converge to `a`. This requires neither completeness nor a separation assumption. -/
+/-- A countably infinite family has sum {lean}`a` exactly when every enumeration's partial sums
+converge to {lean}`a`. This requires neither completeness nor a separation assumption. -/
 theorem hasSum_iff_forall_equiv_tendsto_sum_range [Countable ι] [Infinite ι] {a : E} :
     HasSum f a ↔ ∀ e : ℕ ≃ ι,
       Tendsto (fun n ↦ ∑ i ∈ range n, f (e i)) atTop (𝓝 a) := by

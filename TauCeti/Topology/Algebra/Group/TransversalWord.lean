@@ -8,23 +8,27 @@ module
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import TauCeti.GroupTheory.TransversalWord
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the transversal word
 
-For a subgroup `U` of a group `G` and a map `t : G ⧸ U → G`, the transversal word
-`ℓᵗ_u(γ) = (t u)⁻¹ * γ * t (γ⁻¹ • u)` of `TauCeti.lWord` is a purely group-theoretic construction.
-If multiplication on `G` is separately continuous and `U` is *open*, then
-`γ ↦ ℓᵗ_u(γ)` is continuous (`TauCeti.continuous_lWord`). Openness of `U` makes `G ⧸ U`
-discrete, so `γ ↦ γ⁻¹ • u`, and hence `γ ↦ t (γ⁻¹ • u)`, is locally constant. On each such
-neighborhood the word has the form `γ ↦ c₁ * γ * c₂` for fixed `c₁` and `c₂`, which is
-continuous by separate continuity of multiplication. No continuity is required of `t` itself.
-The variant
-`TauCeti.continuous_lWord_inv_smul` lets the coset index itself be translated by a second group
-variable, which is the shape the degree-two corestriction sum is indexed by.
+For a subgroup $`U` of a group $`G` and a map $`t : G / U \to G`, the transversal word
+$`\ell^t_u(\gamma) = t(u)^{-1} \cdot \gamma \cdot t(\gamma^{-1} \cdot u)` of {name}`TauCeti.lWord`
+is a purely group-theoretic construction. If multiplication on $`G` is separately continuous and
+$`U` is _open_, then $`\gamma \mapsto \mathcal{l}^t_u(\gamma)` is continuous
+({forward}`TauCeti.continuous_lWord`). Openness of $`U` makes $`G / U` discrete, so
+$`\gamma \mapsto \gamma^{-1} \cdot u`, and hence $`\gamma \mapsto t (\gamma^{-1} \cdot u)`, is
+locally constant. On each such neighborhood the word has the form
+$`\gamma \mapsto c_1 \cdot \gamma \cdot c_2` for fixed $`c_1` and $`c_2`, which is continuous by
+separate continuity of multiplication. No continuity is required of $`t` itself. The variant
+{forward}`TauCeti.continuous_lWord_inv_smul` lets the coset index itself be translated by a second
+group variable, which is the shape the degree-two corestriction sum is indexed by.
 
 The continuity results live here, separate from the group-theoretic transversal calculus in
-`TauCeti/GroupTheory/TransversalWord.lean`.
+{module}`TauCeti.GroupTheory.TransversalWord`.
 -/
 
 public section
@@ -40,8 +44,9 @@ private theorem continuous_lWord_mul [DiscreteTopology (G ⧸ U)] :
   continuous_prod_of_discrete_right.mpr fun v => by
     simpa using (continuous_const_mul ((t v.1)⁻¹)).mul_const (t v.2)
 
-/-- For an *open* subgroup `U` the transversal word `γ ↦ ℓᵗ_u(γ)` is continuous, for any map `t`
-at all: the quotient `G ⧸ U` is discrete, so `γ ↦ t (γ⁻¹ • u)` is locally constant. -/
+/-- For an _open_ subgroup {lean}`U` the transversal word $`\gamma \mapsto \mathcal{l}^t_u(\gamma)`
+is continuous, for any map {lean}`t` at all: the quotient $`G / U` is discrete, so
+$`\gamma \mapsto t (\gamma^{-1} \cdot u)` is locally constant. -/
 theorem continuous_lWord (hU : IsOpen (U : Set G)) (u : G ⧸ U) : Continuous (lWord U t u) := by
   have : DiscreteTopology (G ⧸ U) := QuotientGroup.discreteTopology hU
   have h : lWord U t u = fun γ : G => (t u)⁻¹ * γ * t (γ⁻¹ • u) := funext (lWord_def U t u)
@@ -50,10 +55,12 @@ theorem continuous_lWord (hU : IsOpen (U : Set G)) (u : G ⧸ U) : Continuous (l
     (continuous_id.prodMk
       (continuous_const.prodMk (U.continuous_inv_smul_const u)))
 
-/-- For an *open* subgroup `U` the transversal word is continuous jointly in its group variable
-and in a coset index translated by a second group variable: `(γ, η) ↦ ℓᵗ_{γ⁻¹ • u}(η)`. Here both
-`γ ↦ t (γ⁻¹ • u)` and `(γ, η) ↦ t (η⁻¹ • γ⁻¹ • u)` are locally constant, again because `G ⧸ U` is
-discrete, so no continuity is required of `t` itself. -/
+/-- For an _open_ subgroup {lean}`U` the transversal word is continuous jointly in its group
+variable and in a coset index translated by a second group variable:
+$`(\gamma, \eta) \mapsto \mathcal{l}^t_{\gamma^{-1} \cdot u}(\eta)`. Here both
+$`\gamma \mapsto t (\gamma^{-1} \cdot u)` and
+$`(\gamma, \eta) \mapsto t (\eta^{-1} \cdot \gamma^{-1} \cdot u)` are locally constant, again
+because $`G / U` is discrete, so no continuity is required of {lean}`t` itself. -/
 theorem continuous_lWord_inv_smul (hU : IsOpen (U : Set G)) (u : G ⧸ U) :
     Continuous fun q : G × G => lWord U t (q.1⁻¹ • u) q.2 := by
   have : DiscreteTopology (G ⧸ U) := QuotientGroup.discreteTopology hU

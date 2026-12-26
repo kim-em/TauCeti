@@ -11,59 +11,75 @@ public import Mathlib.Topology.Instances.ZMod
 public import TauCeti.Topology.Algebra.Group.OpenNormalSubgroup
 import TauCeti.GroupTheory.PGroup.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pro-p groups
 
-A profinite group is pro-`p` when each of its continuous finite quotients is a `p`-group.
+A profinite group is pro-$`p` when each of its continuous finite quotients is a $`p`-group.
 For the unbundled profinite groups used in Tau Ceti, these quotients are represented by the
 quotients by open normal subgroups. This file introduces that quotient-form predicate, which is
-defined for every topological group and a natural number `p` (meant to be prime), and its
-basic covariant API: abstract `p`-groups are pro-`p`, continuous surjective images of pro-`p`
-groups are pro-`p`, and hence so are topological quotients. It also records invariance under
-topological group isomorphism and agreement with `IsPGroup` for a discrete topology.
+defined for every topological group and a natural number $`p` (meant to be prime), and its
+basic covariant API: abstract $`p`-groups are pro-$`p`, continuous surjective images of pro-$`p`
+groups are pro-$`p`, and hence so are topological quotients. It also records invariance under
+topological group isomorphism and agreement with {name}`IsPGroup` for a discrete topology.
 
-Closedness of a normal subgroup is not needed for the predicate to descend to its quotient.
-It is needed only when one wants the quotient of a profinite group to be profinite again; that
-separate topological fact is supplied by `QuotientGroup.instTotallyDisconnectedSpace`.
+Closedness of a normal subgroup is not needed for the predicate to descend to its quotient. It is
+needed only when one wants the quotient of a profinite group to be profinite again; that separate
+topological fact is supplied by
+{name (full := TauCeti.QuotientGroup.instTotallyDisconnectedSpace)}`QuotientGroup.instTotallyDisconnectedSpace`.
 
 ## Main results
 
-* `IsProP`: every quotient by an open normal subgroup is a `p`-group.
-* `isProP_iff`: the defining property, as a lemma usable outside this module.
-* `IsPGroup.isProP`: an abstract `p`-group with any topology is pro-`p`.
-* `isProP_of_module_zmod`: a commutative group whose additive copy is a `ZMod p`-module, for
-  instance an elementary abelian group, is pro-`p`.
-* `isProP_of_tendsto_pow_pow`: a topological group in which `g ^ p ^ n → 1` for every `g` is
-  pro-`p`.
-* `isProP_iff_isPGroup`: for a discrete topology, pro-`p` agrees with `IsPGroup`.
-* `isProP_multiplicative_zmod_pow`: the discrete cyclic group `ℤ/pⁿ` is pro-`p`.
-* `IsProP.exists_forall_pow_pow_eq_one`: each finite quotient of a pro-`p` group is killed by
-  a power of `p`.
-* `IsProP.subsingleton_of_coprime`, `IsProP.subsingleton_of_ne`: a profinite group that is pro-`p`
-  and pro-`q` for coprime `p`, `q`, in particular for distinct primes, is trivial.
-* `IsProP.of_surjective`: a continuous surjective image of a pro-`p` group is pro-`p`.
-* `IsProP.quotient`: a quotient of a pro-`p` group by a normal subgroup is pro-`p`.
-* `IsProP.topologicalAbelianization_self`: the topological abelianization of a pro-`p` group is
-  pro-`p`.
-* `IsProP.top`: the top subgroup of a pro-`p` group is pro-`p`.
-* `IsProP.of_equiv`: the target of a topological group isomorphism from a pro-`p` group is
-  pro-`p`.
-* `IsProP.isPGroup_range`: a homomorphism from a pro-`p` group with open kernel has a
-  `p`-group as its range.
-* `IsProP.ker_eq_top_of_coprime_card`: a continuous homomorphism to a discrete group of
-  order coprime to `p` is trivial.
-* `IsProP.isPGroup_map_mk'`: the image of a pro-`p` subgroup in the quotient by an open normal
-  subgroup is a `p`-group.
-* `IsProP.exists_openNormalSubgroup_le_pow_dvd_relIndex`: in an infinite pro-`p` group every open
-  normal subgroup contains open normal subgroups of arbitrarily large `p`-power relative index.
-* `isProP_congr`: the predicate is invariant under topological group isomorphism.
-* `Subgroup.isProP_subgroupOf_iff`: for `H ≤ K`, the predicate for `H` does not depend on whether
-  `H` is viewed inside `G` or inside `K`.
+* {forward (full := TauCeti.IsProP)}`IsProP`: every quotient by an open normal subgroup is a
+  $`p`-group.
+* {forward (full := TauCeti.isProP_iff)}`isProP_iff`: the defining property, as a lemma usable
+  outside this module.
+* {forward}`IsPGroup.isProP`: an abstract $`p`-group with any topology is pro-$`p`.
+* {forward (full := TauCeti.isProP_of_module_zmod)}`isProP_of_module_zmod`: a commutative group
+  whose additive copy is a {forward_lean}`ZMod p`-module, for instance an elementary abelian group,
+  is pro-$`p`.
+* {forward (full := TauCeti.isProP_of_tendsto_pow_pow)}`isProP_of_tendsto_pow_pow`: a topological
+  group in which $`g^{p^n} \to 1` for every $`g` is pro-$`p`.
+* {forward (full := TauCeti.isProP_iff_isPGroup)}`isProP_iff_isPGroup`: for a discrete topology,
+  pro-$`p` agrees with {name}`IsPGroup`.
+* {forward (full := TauCeti.isProP_multiplicative_zmod_pow)}`isProP_multiplicative_zmod_pow`: the
+  discrete cyclic group $`\mathbb{Z}/p^n` is pro-$`p`.
+* {forward (full := TauCeti.IsProP.exists_forall_pow_pow_eq_one)}`IsProP.exists_forall_pow_pow_eq_one`:
+  each finite quotient of a pro-$`p` group is killed by a power of $`p`.
+* {forward (full := TauCeti.IsProP.subsingleton_of_coprime)}`IsProP.subsingleton_of_coprime`,
+  {forward (full := TauCeti.IsProP.subsingleton_of_ne)}`IsProP.subsingleton_of_ne`: a profinite
+  group that is pro-$`p` and pro-$`q` for coprime $`p`, $`q`, in particular for distinct primes, is
+  trivial.
+* {forward (full := TauCeti.IsProP.of_surjective)}`IsProP.of_surjective`: a continuous surjective
+  image of a pro-$`p` group is pro-$`p`.
+* {forward (full := TauCeti.IsProP.quotient)}`IsProP.quotient`: a quotient of a pro-$`p` group by a
+  normal subgroup is pro-$`p`.
+* {forward (full := TauCeti.IsProP.topologicalAbelianization_self)}`IsProP.topologicalAbelianization_self`:
+  the topological abelianization of a pro-$`p` group is pro-$`p`.
+* {forward (full := TauCeti.IsProP.top)}`IsProP.top`: the top subgroup of a pro-$`p` group is
+  pro-$`p`.
+* {forward (full := TauCeti.IsProP.of_equiv)}`IsProP.of_equiv`: the target of a topological group
+  isomorphism from a pro-$`p` group is pro-$`p`.
+* {forward (full := TauCeti.IsProP.isPGroup_range)}`IsProP.isPGroup_range`: a homomorphism from a
+  pro-$`p` group with open kernel has a $`p`-group as its range.
+* {forward (full := TauCeti.IsProP.ker_eq_top_of_coprime_card)}`IsProP.ker_eq_top_of_coprime_card`:
+  a continuous homomorphism to a discrete group of order coprime to $`p` is trivial.
+* {forward (full := TauCeti.IsProP.isPGroup_map_mk')}`IsProP.isPGroup_map_mk'`: the image of a
+  pro-$`p` subgroup in the quotient by an open normal subgroup is a $`p`-group.
+* {forward (full := TauCeti.IsProP.exists_openNormalSubgroup_le_pow_dvd_relIndex)}`IsProP.exists_openNormalSubgroup_le_pow_dvd_relIndex`:
+  in an infinite pro-$`p` group every open normal subgroup contains open normal subgroups of
+  arbitrarily large $`p`-power relative index.
+* {forward (full := TauCeti.isProP_congr)}`isProP_congr`: the predicate is invariant under
+  topological group isomorphism.
+* {forward}`Subgroup.isProP_subgroupOf_iff`: for $`H \le K`, the predicate for $`H` does not depend
+  on whether $`H` is viewed inside $`G` or inside $`K`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.2.
 -/
 
 public section
@@ -72,18 +88,18 @@ namespace TauCeti
 
 universe u v
 
-/-- A topological group is **pro-`p`** when every quotient by an open normal subgroup is a
-`p`-group. For a profinite group these are exactly its continuous finite quotients, so this is
-the pro-`p` notion of Ribes-Zalesskii only for profinite groups: the predicate is defined for
+/-- A topological group is *pro-{lean}`p`* when every quotient by an open normal subgroup is a
+{lean}`p`-group. For a profinite group these are exactly its continuous finite quotients, so this is
+the pro-{lean}`p` notion of Ribes-Zalesskii only for profinite groups: the predicate is defined for
 every topological group and holds, for instance, for every connected group, whose only open
-subgroup is the whole group. The number `p` is meant to be prime; `p = 0` gives the trivial
-condition, since every group is a `0`-group. -/
+subgroup is the whole group. The number {lean}`p` is meant to be prime; $`p = 0` gives the trivial
+condition, since every group is a $`0`-group. -/
 def IsProP (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G] : Prop :=
   ∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup)
 
 variable {p : ℕ}
 
-/-- The defining property of `IsProP`, available to modules that only see the declaration and
+/-- The defining property of {name}`IsProP`, available to modules that only see the declaration and
 not its body. -/
 theorem isProP_iff {G : Type u} [Group G] [TopologicalSpace G] :
     IsProP p G ↔ ∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup) :=
@@ -93,22 +109,23 @@ namespace IsPGroup
 
 variable {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- An abstract `p`-group is pro-`p` for any topology: all of its group quotients are
-`p`-groups. -/
+/-- An abstract {lean}`p`-group is pro-{lean}`p` for any topology: all of its group quotients are
+{lean}`p`-groups. -/
 theorem _root_.IsPGroup.isProP (hG : IsPGroup p G) : IsProP p G :=
   fun U ↦ hG.to_quotient U.toSubgroup
 
 end IsPGroup
 
-/-- A commutative topological group whose additive copy is a `ZMod p`-module is pro-`p`: it is an
-abstract `p`-group by `ZModModule.isPGroup_multiplicative`. -/
+/-- A commutative topological group whose additive copy is a {lean}`ZMod p`-module is pro-{lean}`p`:
+it is an abstract {lean}`p`-group by {name}`ZModModule.isPGroup_multiplicative`. -/
 theorem isProP_of_module_zmod {W : Type u} [CommGroup W] [TopologicalSpace W]
     [Module (ZMod p) (Additive W)] : IsProP p W :=
   IsPGroup.isProP (G := W) (ZModModule.isPGroup_multiplicative (n := p) (G := Additive W))
 
 open Filter Topology in
-/-- A topological group in which `g ^ p ^ n → 1` for every `g` is pro-`p`: the image of `g` in the
-quotient by an open normal subgroup `U` is killed by `p ^ n` as soon as `g ^ p ^ n ∈ U`. -/
+/-- A topological group in which $`g^{p^n} \to 1` for every {lean}`g` is pro-{lean}`p`: the image of
+{lean}`g` in the quotient by an open normal subgroup {lean}`U` is killed by $`p^n` as soon as
+$`g^{p^n} \in U`. -/
 theorem isProP_of_tendsto_pow_pow {G : Type u} [Group G] [TopologicalSpace G]
     (h : ∀ g : G, Tendsto (fun n ↦ g ^ p ^ n) atTop (𝓝 1)) : IsProP p G := by
   intro U g
@@ -121,7 +138,8 @@ section Discrete
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [DiscreteTopology G]
 
-/-- On a group with the discrete topology, being pro-`p` is equivalent to being a `p`-group. -/
+/-- On a group with the discrete topology, being pro-{lean}`p` is equivalent to being a
+{lean}`p`-group. -/
 @[simp]
 theorem isProP_iff_isPGroup : IsProP p G ↔ IsPGroup p G := by
   refine ⟨fun hG ↦ ?_, IsPGroup.isProP⟩
@@ -131,10 +149,10 @@ theorem isProP_iff_isPGroup : IsProP p G ↔ IsPGroup p G := by
     ((QuotientGroup.quotientMulEquivOfEq OpenNormalSubgroup.toSubgroup_bot).trans
       QuotientGroup.quotientBot)
 
-/-- The cyclic group `ℤ/pⁿ`, written multiplicatively and with its discrete topology, is
-pro-`p`. This holds for every natural number `p`, including composite numbers. For
-`p = 0` the group `ℤ/pⁿ` is infinite when `n ≠ 0`, and the statement is only the trivial
-condition. -/
+/-- The cyclic group $`\mathbb{Z}/p^n`, written multiplicatively and with its discrete topology, is
+pro-{lean}`p`. This holds for every natural number {lean}`p`, including composite numbers. For
+$`p = 0` the group $`\mathbb{Z}/p^n` is infinite when $`n \ne 0`, and the statement is only the
+trivial condition. -/
 theorem isProP_multiplicative_zmod_pow (p n : ℕ) :
     IsProP p (Multiplicative (ZMod (p ^ n))) :=
   (ZModModule.isPGroup_multiplicative (n := p ^ n) (G := ZMod (p ^ n))).of_pow.isProP
@@ -146,15 +164,15 @@ namespace IsProP
 variable {G : Type u} [Group G] [TopologicalSpace G]
 variable {H : Type v} [Group H] [TopologicalSpace H]
 
-/-- Each finite quotient of a pro-`p` group is killed by a single power of `p`: the exponent
-in `IsPGroup` can be chosen uniformly in the element. -/
+/-- Each finite quotient of a pro-{lean}`p` group is killed by a single power of {lean}`p`: the
+exponent in {name}`IsPGroup` can be chosen uniformly in the element. -/
 theorem exists_forall_pow_pow_eq_one (hG : IsProP p G)
     (U : OpenNormalSubgroup G) [Finite (G ⧸ U.toSubgroup)] :
     ∃ n : ℕ, ∀ g : G ⧸ U.toSubgroup, g ^ p ^ n = 1 :=
   isPGroup_iff_exists_pow_pow_eq_one.mp (isProP_iff.mp hG U)
 
-/-- A profinite group that is pro-`p` and pro-`q` for coprime `p` and `q` is trivial: its finite
-quotients are simultaneously `p`-groups and `q`-groups. -/
+/-- A profinite group that is pro-{lean}`p` and pro-{lean}`q` for coprime {lean}`p` and {lean}`q` is
+trivial: its finite quotients are simultaneously {lean}`p`-groups and {lean}`q`-groups. -/
 theorem subsingleton_of_coprime [IsTopologicalGroup G] [CompactSpace G]
     [TotallyDisconnectedSpace G] {q : ℕ} (hG : IsProP p G) (hG' : IsProP q G) (hpq : p.Coprime q) :
     Subsingleton G :=
@@ -162,13 +180,14 @@ theorem subsingleton_of_coprime [IsTopologicalGroup G] [CompactSpace G]
     have := (hG U).subsingleton_of_coprime (hG' U) hpq
     exact (QuotientGroup.eq_one_iff x).mp (Subsingleton.elim _ _)
 
-/-- **A profinite group that is pro-`p` and pro-`q` for two distinct primes is trivial.** -/
+/-- *A profinite group that is pro-{lean}`p` and pro-{lean}`q` for two distinct primes is trivial.*
+-/
 theorem subsingleton_of_ne [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
     {q : ℕ} [Fact p.Prime] [Fact q.Prime] (hG : IsProP p G) (hG' : IsProP q G) (hpq : p ≠ q) :
     Subsingleton G :=
   hG.subsingleton_of_coprime hG' ((Nat.coprime_primes Fact.out Fact.out).mpr hpq)
 
-/-- A continuous surjective image of a pro-`p` group is pro-`p`. -/
+/-- A continuous surjective image of a pro-{lean}`p` group is pro-{lean}`p`. -/
 theorem of_surjective (hG : IsProP p G) (f : G →* H) (hf : Continuous f)
     (hsurj : Function.Surjective f) : IsProP p H := by
   intro U
@@ -181,37 +200,37 @@ theorem of_surjective (hG : IsProP p G) (f : G →* H) (hf : Continuous f)
   exact QuotientGroup.map_surjective_of_surjective V.toSubgroup U.toSubgroup f
     ((QuotientGroup.mk'_surjective U.toSubgroup).comp hsurj) hVU
 
-/-- A quotient of a pro-`p` group by a normal subgroup is pro-`p`.
+/-- A quotient of a pro-{lean}`p` group by a normal subgroup is pro-{lean}`p`.
 
 No closedness hypothesis is needed here: closedness controls whether the quotient topology is
-Hausdorff and profinite, not whether its open-normal quotients are `p`-groups. -/
+Hausdorff and profinite, not whether its open-normal quotients are {lean}`p`-groups. -/
 theorem quotient (hG : IsProP p G) (N : Subgroup G) [N.Normal] : IsProP p (G ⧸ N) :=
   hG.of_surjective (QuotientGroup.mk' N) QuotientGroup.continuous_mk
     (QuotientGroup.mk'_surjective N)
 
-/-- The topological abelianization of a pro-`p` group is pro-`p`. -/
+/-- The topological abelianization of a pro-{lean}`p` group is pro-{lean}`p`. -/
 theorem topologicalAbelianization_self [IsTopologicalGroup G] (hG : IsProP p G) :
     IsProP p (TopologicalAbelianization G) :=
   hG.quotient _
 
-/-- The top subgroup of a pro-`p` group, with its subspace topology, is pro-`p`. -/
+/-- The top subgroup of a pro-{lean}`p` group, with its subspace topology, is pro-{lean}`p`. -/
 theorem top (hG : IsProP p G) : IsProP p (⊤ : Subgroup G) :=
   hG.of_surjective (Subgroup.topEquiv (G := G)).symm.toMonoidHom
     (continuous_induced_rng.mpr continuous_id) (Subgroup.topEquiv (G := G)).symm.surjective
 
-/-- A topological group isomorphism carries the pro-`p` property to its target. -/
+/-- A topological group isomorphism carries the pro-{lean}`p` property to its target. -/
 theorem of_equiv (hG : IsProP p G) (e : G ≃ₜ* H) : IsProP p H :=
   hG.of_surjective e.toMulEquiv.toMonoidHom e.continuous e.surjective
 
 omit [TopologicalSpace H] in
-/-- The range of a homomorphism from a pro-`p` group with open kernel is a `p`-group.
+/-- The range of a homomorphism from a pro-{lean}`p` group with open kernel is a {lean}`p`-group.
 In particular, this applies to continuous homomorphisms to discrete groups. -/
 theorem isPGroup_range (hG : IsProP p G) (f : G →* H)
     (hf : IsOpen (f.ker : Set G)) : IsPGroup p f.range :=
   (hG ⟨⟨f.ker, hf⟩, inferInstance⟩).of_equiv (QuotientGroup.quotientKerEquivRange f)
 
-/-- A continuous homomorphism from a pro-`p` group to a discrete group of order coprime
-to `p` has full kernel. -/
+/-- A continuous homomorphism from a pro-{lean}`p` group to a discrete group of order coprime
+to {lean}`p` has full kernel. -/
 theorem ker_eq_top_of_coprime_card (hG : IsProP p G) [DiscreteTopology H]
     {f : G →* H} (hf : Continuous f) (hH : (Nat.card H).Coprime p) :
     f.ker = ⊤ := by
@@ -225,8 +244,8 @@ theorem ker_eq_top_of_coprime_card (hG : IsProP p G) [DiscreteTopology H]
   exact orderOf_eq_one_iff.mp (Nat.eq_one_of_dvd_coprimes (hH.pow_right n)
     (orderOf_dvd_natCard (f x)) (orderOf_dvd_of_pow_eq_one hn))
 
-/-- The image of a pro-`p` subgroup in the quotient by an open normal subgroup is a
-`p`-group. -/
+/-- The image of a pro-{lean}`p` subgroup in the quotient by an open normal subgroup is a
+{lean}`p`-group. -/
 theorem isPGroup_map_mk' {P : Subgroup G} (hP : IsProP p P)
     (U : OpenNormalSubgroup G) : IsPGroup p (P.map (QuotientGroup.mk' U.toSubgroup)) := by
   rw [← MonoidHom.domRestrict_range]
@@ -234,11 +253,12 @@ theorem isPGroup_map_mk' {P : Subgroup G} (hP : IsProP p P)
   simpa [MonoidHom.ker_domRestrict, Subgroup.coe_subgroupOf] using
     U.isOpen.preimage continuous_subtypeVal
 
-/-- **Open normal subgroups of large `p`-power relative index.** In an infinite pro-`p` group every
-open normal subgroup `U` contains, for every `n`, an open normal subgroup `V` with
-`p ^ n ∣ [U : V]`. Taking `p ^ n` to be the exponent of a finite `p`-primary `G`-module `M` on
-which `U` acts trivially produces a `V ≤ U` whose relative index `[U : V]` kills `M`; this is the
-choice of subgroup behind the co-effaceability of `H⁰` on such modules. -/
+/-- *Open normal subgroups of large {lean}`p`-power relative index.* In an infinite pro-{lean}`p`
+group every open normal subgroup {lean}`U` contains, for every {lean}`n`, an open normal subgroup
+$`V` with $`p^n \mid [U : V]`. Taking $`p^n` to be the exponent of a finite {lean}`p`-primary
+{lean}`G`-module $`M` on which {lean}`U` acts trivially produces a $`V \le U` whose relative index
+$`[U : V]` kills $`M`; this is the choice of subgroup behind the co-effaceability of $`H^0` on such
+modules. -/
 theorem exists_openNormalSubgroup_le_pow_dvd_relIndex [Fact p.Prime] [IsTopologicalGroup G]
     [CompactSpace G] [TotallyDisconnectedSpace G] [Infinite G] (hG : IsProP p G)
     (U : OpenNormalSubgroup G) (n : ℕ) :
@@ -272,14 +292,14 @@ theorem exists_openNormalSubgroup_le_pow_dvd_relIndex [Fact p.Prime] [IsTopologi
 
 end IsProP
 
-/-- Being pro-`p` is invariant under topological group isomorphism. -/
+/-- Being pro-{lean}`p` is invariant under topological group isomorphism. -/
 theorem isProP_congr {G : Type u} {H : Type v} [Group G] [TopologicalSpace G]
     [Group H] [TopologicalSpace H] (e : G ≃ₜ* H) : IsProP p G ↔ IsProP p H :=
   ⟨fun hG ↦ hG.of_equiv e, fun hH ↦ hH.of_equiv e.symm⟩
 
-/-- For subgroups `H ≤ K` of a topological group, `H` is pro-`p` exactly when it is pro-`p` as a
-subgroup of `K`: `Subgroup.subgroupOfEquivOfLe` is a homeomorphism for the subspace
-topologies. -/
+/-- For subgroups $`H \le K` of a topological group, {lean}`H` is pro-{lean}`p` exactly when it is
+pro-{lean}`p` as a subgroup of {lean}`K`: {name}`Subgroup.subgroupOfEquivOfLe` is a homeomorphism
+for the subspace topologies. -/
 theorem _root_.Subgroup.isProP_subgroupOf_iff {G : Type u} [Group G] [TopologicalSpace G]
     {H K : Subgroup G} (hHK : H ≤ K) : IsProP p (H.subgroupOf K) ↔ IsProP p H :=
   isProP_congr

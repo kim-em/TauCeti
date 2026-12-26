@@ -9,24 +9,27 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Normed.Ring.Units
 import Mathlib.GroupTheory.Commutator.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small elements of discrete linear groups
 
-Let `g ≠ 1` belong to `Γ` with `‖ρ g - 1‖ < 1 / 16`.
-`MonoidHom.exists_commute_of_isolated_one` gives a nonidentity `k ∈ Γ` with
-`‖ρ k - 1‖ ≤ ‖ρ g - 1‖` that commutes with every `h ∈ Γ` with `‖ρ h - 1‖ < 1 / 16`.
-It requires a ball about `1` whose preimage in `Γ` contains only the identity.
-`MonoidHom.exists_commute_of_discrete` gives the same conclusion when `Γ` is discrete
-and `ρ` induces its topology. These commuting elements give commuting logarithms
-in the nondivergence argument.
+Let $`g \ne 1` belong to $`\Gamma` with $`\|\rho g - 1\| < 1 / 16`.
+{forward}`MonoidHom.exists_commute_of_isolated_one` gives a nonidentity $`k \in \Gamma` with
+$`\|\rho k - 1\| \le \|\rho g - 1\|` that commutes with every $`h \in \Gamma` with
+$`\|\rho h - 1\| < 1 / 16`. It requires a ball about $`1` whose preimage in $`\Gamma` contains only
+the identity. {forward}`MonoidHom.exists_commute_of_discrete` gives the same conclusion when
+$`\Gamma` is discrete and $`\rho` induces its topology. These commuting elements give commuting
+logarithms in the nondivergence argument.
 
 ## References
 
-* A. Parreau and P. Will, *Hyperbolic Geometry & Discrete Groups*, notes by A. Marchand
+* A. Parreau and P. Will, _Hyperbolic Geometry & Discrete Groups_, notes by A. Marchand
   (2020–2021), §5.4, proof of Lemma 5.18 (Zassenhaus). We use the contraction of iterated
   commutators to find a commuting element.
-* N. A. Shah, *Unipotent flows on homogeneous spaces*, Theorem 1.12, pp. 8–9,
+* N. A. Shah, _Unipotent flows on homogeneous spaces_, Theorem 1.12, pp. 8–9,
   for the application to nondivergence.
 -/
 
@@ -40,9 +43,10 @@ namespace MonoidHom
 variable {G R : Type*} [Group G] [SeminormedRing R] (ρ : G →* R)
 variable {Γ : Subgroup G}
 
-/-- Suppose only the identity of `Γ` maps into some ball about `1`.
-If `g ∈ Γ`, `g ≠ 1` and `‖ρ g - 1‖ < 1 / 16`, there is a nonidentity `k ∈ Γ`
-with `‖ρ k - 1‖ ≤ ‖ρ g - 1‖` that commutes with every `h ∈ Γ` with `‖ρ h - 1‖ < 1 / 16`. -/
+/-- Suppose only the identity of {lean}`Γ` maps into some ball about $`1`. If $`g \in \Gamma`,
+$`g \ne 1` and {lean}`‖ρ g - 1‖ < 1 / 16`, there is a nonidentity $`k \in \Gamma` with
+$`\|\rho k - 1\| \le \|\rho g - 1\|` that commutes with every $`h \in \Gamma` with
+$`\|\rho h - 1\| < 1 / 16`. -/
 theorem exists_commute_of_isolated_one
     {δ : ℝ} (hδ : 0 < δ) (hi : ∀ k ∈ Γ, ‖ρ k - 1‖ < δ → k = 1)
     {g : G} (hg : g ∈ Γ) (hne : g ≠ 1) (hsmall : ‖ρ g - 1‖ < 1 / 16) :
@@ -72,9 +76,10 @@ theorem exists_commute_of_isolated_one
   obtain ⟨k, hk, hne, -, hk'⟩ := step n
   exact hne (hi k hk (hk'.trans_lt hn))
 
-/-- Suppose `ρ` induces the topology on the discrete subgroup `Γ`.
-If `g ∈ Γ`, `g ≠ 1` and `‖ρ g - 1‖ < 1 / 16`, there is a nonidentity `k ∈ Γ`
-with `‖ρ k - 1‖ ≤ ‖ρ g - 1‖` that commutes with every `h ∈ Γ` with `‖ρ h - 1‖ < 1 / 16`. -/
+/-- Suppose {lean}`ρ` induces the topology on the discrete subgroup {lean}`Γ`. If $`g \in \Gamma`,
+$`g \ne 1` and {lean}`‖ρ g - 1‖ < 1 / 16`, there is a nonidentity $`k \in \Gamma` with
+$`\|\rho k - 1\| \le \|\rho g - 1\|` that commutes with every $`h \in \Gamma` with
+$`\|\rho h - 1\| < 1 / 16`. -/
 theorem exists_commute_of_discrete [TopologicalSpace G] [DiscreteTopology Γ]
     (hρ : IsInducing (fun k : Γ ↦ ρ k)) {g : G} (hg : g ∈ Γ) (hne : g ≠ 1)
     (hsmall : ‖ρ g - 1‖ < 1 / 16) :

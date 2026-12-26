@@ -8,25 +8,28 @@ module
 public import TauCeti.GroupTheory.Transfer.Basic
 public import TauCeti.Topology.Algebra.Group.TransversalWord
 
+set_option doc.verso true
+
 /-!
 # Continuity of transfer
 
-For an open finite-index subgroup `U ≤ G`, Mathlib's `MonoidHom.transfer` sends a continuous
-homomorphism `U →* A` to a continuous homomorphism `G →* A`, where `A` is commutative.
-The formula `transfer_eq_prod_lWord` computes this transfer using the same transversal words
-as continuous cohomological corestriction. It is valid for every transversal, without topology;
-continuity then follows from `continuous_lWord`.
+For an open finite-index subgroup $`U \le G`, Mathlib's {name}`MonoidHom.transfer` sends a
+continuous homomorphism $`U \to A` to a continuous homomorphism from $`G` to $`A`, where $`A` is
+commutative. The formula {name (full := TauCeti.transfer_eq_prod_lWord)}`transfer_eq_prod_lWord`
+computes this transfer using the same transversal words as continuous cohomological corestriction.
+It is valid for every transversal, without topology; continuity then follows from
+{name (full := TauCeti.continuous_lWord)}`continuous_lWord`.
 
-Only separate continuity of multiplication on `G` and continuity of multiplication on `A`
-are needed. Neither compactness of `G` nor discreteness of `A` is required.
+Only separate continuity of multiplication on $`G` and continuity of multiplication on $`A`
+are needed. Neither compactness of $`G` nor discreteness of $`A` is required.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
-* Neukirch--Schmidt--Wingberg, *Cohomology of Number Fields*, 2nd ed., (1.5.9).
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
+* Neukirch--Schmidt--Wingberg, _Cohomology of Number Fields_, 2nd ed., (1.5.9).
 
-The algebraic transfer is Mathlib's `MonoidHom.transfer`; the transversal computation uses
-`MonoidHom.transfer_eq_prod_of_bijective`.
+The algebraic transfer is Mathlib's {name}`MonoidHom.transfer`; the transversal computation uses
+{name}`MonoidHom.transfer_eq_prod_of_bijective`.
 -/
 
 public section

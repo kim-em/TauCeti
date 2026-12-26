@@ -10,37 +10,45 @@ public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Basic
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Logic.Equiv.Fin.Basic
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed wedge powers of two-forms on diagonal pairs
 
-Let `α` and `ω` be real two-forms on a real vector space, and let `qᵢ = b (i, 0)` and
-`pᵢ = b (i, 1)`, for `i < k + l`, be vectors on which both forms are diagonal:
-`α(qᵢ, qⱼ) = ω(qᵢ, qⱼ) = 0`, `α(qᵢ, pⱼ) = cᵢ δᵢⱼ` and `ω(qᵢ, pⱼ) = δᵢⱼ`. Then
+Let $`\alpha` and $`\omega` be real two-forms on a real vector space, and let $`q_i = b (i, 0)` and
+$`p_i = b (i, 1)`, for $`i < k + l`, be vectors on which both forms are diagonal:
+$`\alpha(q_i, q_j) = \omega(q_i, q_j) = 0`, $`\alpha(q_i, p_j) = c_i \delta_{ij}` and
+$`\omega(q_i, p_j) = \delta_{ij}`. Then
 
-`(α ^ k ∧ ω ^ l)(q₀, p₀, q₁, p₁, …) = k! l! σ_k(c)`
+$`(\alpha^k \land \omega^l)(q_0, p_0, q_1, p_1, \ldots) = k! l! \sigma_k(c)`
 
-where `σ_k` is the `k`-th elementary symmetric function
-(`ContinuousAlternatingMap.pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv`). For `l = 0` it
-is the value `k! ∏ᵢ cᵢ` of the top power
-(`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`). It is the pointwise
-content of the form identity `α ^ k ∧ ω ^ (n - k) = (k! (n - k)! / n!) σ_k(λ[α]) ω ^ n` for a
-(1,1)-form `α` on a Hermitian vector space.
+where $`\sigma_k` is the $`k`-th elementary symmetric function
+({forward}`ContinuousAlternatingMap.pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv`). For
+$`l = 0` it is the value $`k! \prod_i c_i` of the top power
+({name}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv_eq_mul_prod`). It is the pointwise
+content of the form identity
+$`\alpha^k \wedge \omega^{n-k} = \frac{k!\,(n-k)!}{n!}\,\sigma_k(\lambda[\alpha])\,\omega^n` for a
+(1,1)-form $`\alpha` on a Hermitian vector space.
 
 The proof is by induction on the number of pairs, splitting off the first pair
-(`TauCeti.comp_finProdFinEquiv_symm_succ`) and expanding along `q₀` with the interior-product rule
-for the wedge (`ContinuousAlternatingMap.curryLeftTopological_pairedWedge`). For `k = 0` or `l = 0`
-it is the value of a top power. Otherwise the vector `q₀` goes either into `α ^ k` or into `ω ^ l`.
-In each case the power rule `ι_v φ ^ (k + 1) = (k + 1) ι_v φ ∧ φ ^ k` leaves the one-form
-`α(q₀, ·)` or `ω(q₀, ·)`, which kills the later pairs and takes the value `c₀` or `1` on `p₀`
-(`ContinuousAlternatingMap.pairedWedge_curryLeftTopological_wedgePow_succ_apply`). This gives the
-recursion `σ_{k+1}(c₀, c') = σ_{k+1}(c') + c₀ σ_k(c')` of the elementary symmetric functions
-(`Multiset.esymm_cons`).
+({name}`TauCeti.comp_finProdFinEquiv_symm_succ`) and expanding along $`q_0` with the
+interior-product rule for the wedge
+({name}`ContinuousAlternatingMap.curryLeftTopological_pairedWedge`). For $`k = 0` or $`l = 0` it is
+the value of a top power. Otherwise the vector $`q_0` goes either into $`\alpha^k` or into
+$`\omega^l`. In each case the power rule
+$`\iota_v \varphi^{k + 1} = (k + 1) \iota_v \varphi \land \varphi^k` leaves the one-form
+$`\alpha(q_0, \cdot)` or $`\omega(q_0, \cdot)`, which kills the later pairs and takes the value
+$`c_0` or $`1` on $`p_0`
+({name}`ContinuousAlternatingMap.pairedWedge_curryLeftTopological_wedgePow_succ_apply`). This gives
+the recursion $`\sigma_{k+1}(c_0, c') = \sigma_{k+1}(c') + c_0 \sigma_k(c')` of the elementary
+symmetric functions ({name}`Multiset.esymm_cons`).
 
 ## Main results
 
-* `ContinuousAlternatingMap.pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv`: the value
-  `k! l! σ_k(c)` of `α ^ k ∧ ω ^ l` on diagonal pairs.
+* {forward}`ContinuousAlternatingMap.pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv`: the value
+  $`k! l! \sigma_k(c)` of $`\alpha^k \land \omega^l` on diagonal pairs.
 -/
 
 public section
@@ -51,9 +59,10 @@ namespace ContinuousAlternatingMap
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
-/-- **The expansion along the first vector.** If `α(q, ·)` and `ω(q, ·)` kill the vectors of
-`T`, then `(α ^ (k + 1) ∧ ω ^ (l + 1))(q, p, T)` is `(k + 1) α(q, p) (α ^ k ∧ ω ^ (l + 1))(T)` plus
-`(l + 1) ω(q, p) (α ^ (k + 1) ∧ ω ^ l)(T)`. -/
+/-- *The expansion along the first vector.* If $`\alpha(q, \cdot)` and $`\omega(q, \cdot)` kill the
+vectors of {lean}`T`, then $`(\alpha^{k + 1} \land \omega^{l + 1})(q, p, T)` is
+$`(k + 1) \alpha(q, p) (\alpha^k \land \omega^{l + 1})(T)` plus
+$`(l + 1) \omega(q, p) (\alpha^{k + 1} \land \omega^l)(T)`. -/
 private theorem pairedWedge_wedgePow_succ_wedgePow_succ_apply_vecCons
     (α ω : E [⋀^Fin 2]→L[ℝ] ℝ) (k l : ℕ) {n : ℕ} (q p : E) (T : Fin n → E)
     (h : 2 * (k + 1) + 2 * (l + 1) = n + 2) (hα : ∀ i, α ![q, T i] = 0)
@@ -88,8 +97,8 @@ private theorem pairedWedge_wedgePow_succ_wedgePow_succ_apply_vecCons
   -- `2 * (k + 1) = 2 * k + 1 + 1` and `2 * (l + 1) = 2 * l + 1 + 1` of the degrees.
   exact congrArg₂ (· + ·) h₁ h₂
 
-/-- The value of `α ^ k ∧ ω ^ l` on diagonal pairs, with the pair listing read along any
-`Fin.cast` and the elementary symmetric function of the multiset of the values `cᵢ`. -/
+/-- The value of $`\alpha^k \land \omega^l` on diagonal pairs, with the pair listing read along any
+{name}`Fin.cast` and the elementary symmetric function of the multiset of the values $`c_i`. -/
 private theorem pairedWedge_wedgePow_wedgePow_apply_esymm (α ω : E [⋀^Fin 2]→L[ℝ] ℝ) {m : ℕ}
     (b : Fin m × Fin 2 → E) (c : Fin m → ℝ) (hα₀₀ : ∀ i j, α ![b (i, 0), b (j, 0)] = 0)
     (hα₀₁ : ∀ i j, α ![b (i, 0), b (j, 1)] = if i = j then c i else 0)
@@ -137,10 +146,11 @@ private theorem pairedWedge_wedgePow_wedgePow_apply_esymm (α ω : E [⋀^Fin 2]
     push_cast
     ring
 
-/-- **Mixed wedge powers on diagonal pairs.** If the vectors `qᵢ = b (i, 0)` and `pᵢ = b (i, 1)`,
-`i < m`, satisfy `α(qᵢ, qⱼ) = ω(qᵢ, qⱼ) = 0`, `α(qᵢ, pⱼ) = cᵢ δᵢⱼ` and `ω(qᵢ, pⱼ) = δᵢⱼ`, then for
-`k + l = m` the form `α ^ k ∧ ω ^ l` takes the value `k! l! σ_k(c)` on `(q₀, p₀, q₁, p₁, …)`,
-where `σ_k` is the `k`-th elementary symmetric polynomial. -/
+/-- *Mixed wedge powers on diagonal pairs.* If the vectors $`q_i = b (i, 0)` and $`p_i = b (i, 1)`,
+$`i < m`, satisfy $`\alpha(q_i, q_j) = \omega(q_i, q_j) = 0`, $`\alpha(q_i, p_j) = c_i \delta_{ij}`
+and $`\omega(q_i, p_j) = \delta_{ij}`, then for $`k + l = m` the form $`\alpha^k \land \omega^l`
+takes the value $`k! l! \sigma_k(c)` on $`(q_0, p_0, q_1, p_1, \ldots)`, where $`\sigma_k` is the
+{lean}`k`-th elementary symmetric polynomial. -/
 theorem pairedWedge_wedgePow_wedgePow_apply_finProdFinEquiv (α ω : E [⋀^Fin 2]→L[ℝ] ℝ)
     {m k l : ℕ} (hkl : k + l = m) (b : Fin m × Fin 2 → E) (c : Fin m → ℝ)
     (hα₀₀ : ∀ i j, α ![b (i, 0), b (j, 0)] = 0)

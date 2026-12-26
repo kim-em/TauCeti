@@ -12,79 +12,88 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Dualit
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Devissage
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.ZModTwist
 import TauCeti.RepresentationTheory.Homological.ContCohomology.ConnectingMapComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cohomological dimension of a pro-`p` group is detected on `𝔽_p`
+# The cohomological dimension of a pro-$`p` group is detected on $`\mathbb{F}_p`
 
-Let `G` be a compact pro-`p` group. Its `p`-cohomological dimension `cd_p G` asks for the vanishing
-of `Hⁱ(G, M)` in every degree `i > n` and for every discrete `p`-primary torsion `G`-module `M`.
-For a pro-`p` group the single module `𝔽_p` with trivial action suffices:
+Let $`G` be a compact pro-$`p` group. Its $`p`-cohomological dimension $`cd_p G` asks for the
+vanishing of $`H^i(G, M)` in every degree $`i > n` and for every discrete $`p`-primary torsion
+$`G`-module $`M`. For a pro-$`p` group the single module $`\mathbb{F}_p` with trivial action
+suffices:
 
-> `cd_p G ≤ n` if and only if `Hⁿ⁺¹(G, 𝔽_p) = 0`.
+> $`cd_p G \le n` if and only if $`H^{n+1}(G, \mathbb{F}_p) = 0`.
 
-Two reductions compose. Cohomological dimension is detected in the single degree `n + 1` on the
-finite discrete `p`-primary modules
-(`TauCeti.cohomologicalDimensionAt_le_iff_forall_finite_subsingleton_succ`, by dimension
-shifting), and for a pro-`p` group the vanishing of a fixed degree on those modules is detected on
-the trivial modules of order `p`
-(`TauCeti.IsProP.forall_subsingleton_continuousCohomology_iff_forall_natCard_eq`, by dévissage
-along the trivial filtration). A trivial discrete `G`-module of order `p` is `𝔽_p` up to a
-`G`-equivariant isomorphism, so its cohomology is `cohomFp p G (n + 1)`
-(`TauCeti.subsingleton_continuousCohomology_iff_subsingleton_cohomFp_of_natCard_eq`).
+Two reductions compose. Cohomological dimension is detected in the single degree $`n + 1` on the
+finite discrete $`p`-primary modules
+({name}`TauCeti.cohomologicalDimensionAt_le_iff_forall_finite_subsingleton_succ`, by dimension
+shifting), and for a pro-$`p` group the vanishing of a fixed degree on those modules is detected on
+the trivial modules of order $`p`
+({name}`TauCeti.IsProP.forall_subsingleton_continuousCohomology_iff_forall_natCard_eq`, by dévissage
+along the trivial filtration). A trivial discrete $`G`-module of order $`p` is $`\mathbb{F}_p` up to
+a $`G`-equivariant isomorphism, so its cohomology is $`\operatorname{cohomFp}(p, G, n + 1)`
+({name}`TauCeti.subsingleton_continuousCohomology_iff_subsingleton_cohomFp_of_natCard_eq`).
 
-This is a reduction and not a definition: `cd_p G` is the standard invariant, and the equivalence
-is the content of dévissage. The pro-`p` hypothesis is used. For the symmetric group `S₃` at
-`p = 3`, `H¹(S₃, 𝔽₃) = Hom(S₃, 𝔽₃)` vanishes, while `cd_3 S₃` is not `0`: by Shapiro's lemma
-`H¹(S₃, 𝔽₃[S₃/C₃]) = H¹(C₃, 𝔽₃) ≠ 0`, and `𝔽₃[S₃/C₃]` is a finite `3`-primary module.
+This is a reduction and not a definition: $`cd_p G` is the standard invariant, and the equivalence
+is the content of dévissage. The pro-$`p` hypothesis is used. For the symmetric group $`S_3` at
+$`p = 3`, $`H^1(S_3, \mathbb{F}_3) = \operatorname{Hom}(S_3, \mathbb{F}_3)` vanishes, while
+$`cd_3 S_3` is not $`0`: by Shapiro's lemma
+$`H^1(S_3, \mathbb{F}_3[S_3/C_3]) = H^1(C_3, \mathbb{F}_3) \ne 0`, and $`\mathbb{F}_3[S_3/C_3]` is a
+finite $`3`-primary module.
 
-The equivalence is restated for `<`, `=` and `= ⊤`: `n < cd_p G` exactly when `Hⁿ⁺¹(G, 𝔽_p) ≠ 0`,
-`cd_p G = n` exactly when `Hⁿ⁺¹(G, 𝔽_p) = 0` and `Hⁿ(G, 𝔽_p) ≠ 0`, and `cd_p G = ⊤` exactly when
-`Hⁿ(G, 𝔽_p) ≠ 0` for every `n`.
+The equivalence is restated for $`<`, $`=` and $`= \top`: $`n < cd_p G` exactly when
+$`H^{n+1}(G, \mathbb{F}_p) \ne 0`, $`cd_p G = n` exactly when $`H^{n+1}(G, \mathbb{F}_p) = 0` and
+$`H^n(G, \mathbb{F}_p) \ne 0`, and $`cd_p G = \top` exactly when $`H^n(G, \mathbb{F}_p) \ne 0` for
+every $`n`.
 
-The file also records Tate's criterion for a profinite pro-`p` group: if `Hⁿ(G, -)` is right exact
-on the finite discrete `G`-modules killed by `p`, then `cd_p G ≤ n`. The vanishing of `Hⁿ⁺¹` on
-those modules is
-`TauCeti.subsingleton_continuousCohomology_succ_of_forall_coeffMap_proj_surjective`, and
-dévissage extends it to all finite `p`-primary modules. In degree `2` the right exactness follows
-from duality: if Tate's duality map `α₂ : H²(G, M) → Hom(H⁰(G, Hom(M, N)), H²(G, N))` is bijective
-for every finite discrete `M` killed by `p`, then `cd_p G ≤ 2`
-(`TauCeti.IsProP.cohomologicalDimensionAt_le_two_of_forall_dualityMap2_bijective`). This is how
-the cohomological dimension of a Demushkin group is bounded (Serre, *Structure de certains
-pro-`p`-groupes*, §9.1).
+The file also records Tate's criterion for a profinite pro-$`p` group: if $`H^n(G, -)` is right
+exact on the finite discrete $`G`-modules killed by $`p`, then $`cd_p G \le n`. The vanishing of
+$`H^{n+1}` on those modules is
+{name}`TauCeti.subsingleton_continuousCohomology_succ_of_forall_coeffMap_proj_surjective`, and
+dévissage extends it to all finite $`p`-primary modules. In degree $`2` the right exactness follows
+from duality: if Tate's duality map
+$`\alpha_2 : H^2(G, M) \to \operatorname{Hom}(H^0(G, \operatorname{Hom}(M, N)), H^2(G, N))` is
+bijective for every finite discrete $`M` killed by $`p`, then $`cd_p G \le 2`
+({forward}`TauCeti.IsProP.cohomologicalDimensionAt_le_two_of_forall_dualityMap2_bijective`). This is
+how the cohomological dimension of a Demushkin group is bounded (Serre, *Structure de certains
+pro-$`p`-groupes*, §9.1).
 
-Conversely, `cd_p G ≤ 2` makes `H²(G, -)` right exact on the twisted coefficients `I(χ)/pⁱ` of a
-continuous character `χ : G →ₜ* ℤ_pˣ` of a compact group `G`: every reduction
-`H²(G, I(χ)/pⁿ) → H²(G, I(χ)/pʲ)` is surjective, because the next term `H³` of the long exact
-sequence vanishes
-(`TauCeti.ZModTwist.surjective_explicitCoeff2_reduce_of_cohomologicalDimensionAt_le_two`).
+Conversely, $`cd_p G \le 2` makes $`H^2(G, -)` right exact on the twisted coefficients
+$`I(\chi)/p^i` of a continuous character $`\chi` from $`G` to $`\mathbb{Z}_p^\times` of a compact
+group $`G`: every reduction $`H^2(G, I(\chi)/p^n) \to H^2(G, I(\chi)/p^j)` is surjective, because
+the next term $`H^3` of the long exact sequence vanishes
+({forward}`TauCeti.ZModTwist.surjective_explicitCoeff2_reduce_of_cohomologicalDimensionAt_le_two`).
 
 ## Main results
 
-* `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_forall_smul_eq_self`,
-  `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_forall_natCard_eq_smul_eq_self`: the pro-`p`
-  reduction of `cd_p G ≤ n` to the finite trivial modules killed by `p`, resp. of order `p`.
-* `TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`: **the pro-`p` reduction
-  of `cd_p`**, `cd_p G ≤ n ↔ Hⁿ⁺¹(G, 𝔽_p) = 0`.
-* `TauCeti.IsProP.lt_cohomologicalDimensionAt_iff_nontrivial_cohomFp`,
-  `TauCeti.IsProP.cohomologicalDimensionAt_eq_iff`,
-  `TauCeti.IsProP.cohomologicalDimensionAt_eq_top_iff`: the `<`, `=` and `= ⊤` forms.
-* `TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective`: **Tate's
-  criterion**: right exactness of `Hⁿ(G, -)` on the finite discrete `G`-modules killed by `p`
-  gives `cd_p G ≤ n`.
-* `TauCeti.IsProP.cohomologicalDimensionAt_le_two_of_forall_dualityMap2_bijective`: **Tate's
-  duality criterion**: bijectivity of `α₂` on the finite discrete `G`-modules killed by `p` gives
-  `cd_p G ≤ 2`.
-* `TauCeti.ZModTwist.surjective_explicitCoeff2_reduce_of_cohomologicalDimensionAt_le_two`: for a
-  compact group with `cd_p G ≤ 2`, every reduction `H²(G, I(χ)/pⁿ) → H²(G, I(χ)/pʲ)` of the twisted
-  coefficients is surjective.
+* {forward}`TauCeti.IsProP.cohomologicalDimensionAt_le_iff_forall_smul_eq_self`,
+  {forward}`TauCeti.IsProP.cohomologicalDimensionAt_le_iff_forall_natCard_eq_smul_eq_self`: the
+  pro-$`p` reduction of $`cd_p G \le n` to the finite trivial modules killed by $`p`, resp. of order
+  $`p`.
+* {forward}`TauCeti.IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp`: *the pro-$`p`
+  reduction of $`cd_p`*, $`cd_p G \le n \leftrightarrow H^{n+1}(G, \mathbb{F}_p) = 0`.
+* {forward}`TauCeti.IsProP.lt_cohomologicalDimensionAt_iff_nontrivial_cohomFp`,
+  {forward}`TauCeti.IsProP.cohomologicalDimensionAt_eq_iff`,
+  {forward}`TauCeti.IsProP.cohomologicalDimensionAt_eq_top_iff`: the $`<`, $`=` and $`= \top` forms.
+* {forward}`TauCeti.IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective`: *Tate's
+  criterion*: right exactness of $`H^n(G, -)` on the finite discrete $`G`-modules killed by $`p`
+  gives $`cd_p G \le n`.
+* {forward}`TauCeti.IsProP.cohomologicalDimensionAt_le_two_of_forall_dualityMap2_bijective`: *Tate's
+  duality criterion*: bijectivity of $`\alpha_2` on the finite discrete $`G`-modules killed by $`p`
+  gives $`cd_p G \le 2`.
+* {forward}`TauCeti.ZModTwist.surjective_explicitCoeff2_reduce_of_cohomologicalDimensionAt_le_two`:
+  for a compact group with $`cd_p G \le 2`, every reduction
+  $`H^2(G, I(\chi)/p^n) \to H^2(G, I(\chi)/p^j)` of the twisted coefficients is surjective.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §4.1, Prop. 21.
-* J.-P. Serre, *Structure de certains pro-`p`-groupes (d'après Demuškin)*, Séminaire Bourbaki,
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §4.1, Prop. 21.
+* J.-P. Serre, _Structure de certains pro-$`p`-groupes (d'après Demuškin)_, Séminaire Bourbaki,
   exp. 252 (1963), §9.1.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.3.2).
-* H. Koch, *Galois Theory of `p`-Extensions*, Springer (2002), Definition 5.1.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.3.2).
+* H. Koch, _Galois Theory of $`p`-Extensions_, Springer (2002), Definition 5.1.
 -/
 
 public section
@@ -103,9 +112,9 @@ attribute [local instance] TopRep.distribMulAction continuousSMul_trivialFp
 variable [CompactSpace G] (hG : IsProP p G)
 include hG
 
-/-- **The pro-`p` reduction of `cd_p`, on the trivial modules of order `p`.** For a compact pro-`p`
-group `G`, `cd_p G ≤ n` exactly when `Hⁿ⁺¹(G, A)` vanishes for every discrete `G`-module `A` of
-order `p` with trivial action. -/
+/-- *The pro-{lean}`p` reduction of $`cd_p`, on the trivial modules of order {lean}`p`.* For a
+compact pro-{lean}`p` group {lean}`G`, $`cd_p G \le n` exactly when $`H^{n+1}(G, A)` vanishes for
+every discrete {lean}`G`-module $`A` of order {lean}`p` with trivial action. -/
 theorem IsProP.cohomologicalDimensionAt_le_iff_forall_natCard_eq_smul_eq_self (n : ℕ) :
     cohomologicalDimensionAt.{u} p G ≤ n ↔
       ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
@@ -115,10 +124,10 @@ theorem IsProP.cohomologicalDimensionAt_le_iff_forall_natCard_eq_smul_eq_self (n
   rw [cohomologicalDimensionAt_le_iff_forall_finite_subsingleton_succ p G hp.out.ne_zero,
     hG.forall_subsingleton_continuousCohomology_iff_forall_natCard_eq]
 
-/-- **The pro-`p` reduction of `cd_p`, on the finite trivial modules killed by `p`.** For a compact
-pro-`p` group `G`, `cd_p G ≤ n` exactly when `Hⁿ⁺¹(G, A)` vanishes for every finite discrete
-`G`-module `A` killed by `p` with trivial action, that is for every finite elementary abelian
-`p`-group with trivial action. -/
+/-- *The pro-{lean}`p` reduction of $`cd_p`, on the finite trivial modules killed by {lean}`p`.* For
+a compact pro-{lean}`p` group {lean}`G`, $`cd_p G \le n` exactly when $`H^{n+1}(G, A)` vanishes for
+every finite discrete {lean}`G`-module $`A` killed by {lean}`p` with trivial action, that is for
+every finite elementary abelian {lean}`p`-group with trivial action. -/
 theorem IsProP.cohomologicalDimensionAt_le_iff_forall_smul_eq_self (n : ℕ) :
     cohomologicalDimensionAt.{u} p G ≤ n ↔
       ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
@@ -128,8 +137,8 @@ theorem IsProP.cohomologicalDimensionAt_le_iff_forall_smul_eq_self (n : ℕ) :
   rw [cohomologicalDimensionAt_le_iff_forall_finite_subsingleton_succ p G hp.out.ne_zero,
     hG.forall_subsingleton_continuousCohomology_iff]
 
-/-- **The pro-`p` reduction of `cd_p` to the single module `𝔽_p`.** For a compact pro-`p` group
-`G`, `cd_p G ≤ n` exactly when `Hⁿ⁺¹(G, 𝔽_p)` vanishes. -/
+/-- *The pro-{lean}`p` reduction of $`cd_p` to the single module $`\mathbb{F}_p`.* For a compact
+pro-{lean}`p` group {lean}`G`, $`cd_p G \le n` exactly when $`H^{n+1}(G, \mathbb{F}_p)` vanishes. -/
 theorem IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp (n : ℕ) :
     cohomologicalDimensionAt.{u} p G ≤ n ↔ Subsingleton (cohomFp p G (n + 1)) := by
   rw [hG.cohomologicalDimensionAt_le_iff_forall_natCard_eq_smul_eq_self]
@@ -137,28 +146,29 @@ theorem IsProP.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp (n : ℕ) :
     (h _ (natCard_trivialFp_V p G) (smul_trivialFp_V p G)), fun h A _ _ _ _ _ _ hA htriv ↦ ?_⟩
   exact (subsingleton_continuousCohomology_iff_subsingleton_cohomFp_of_natCard_eq A hA htriv _).2 h
 
-/-- For a compact pro-`p` group `G`, `cd_p G ≤ n` exactly when `Hᵐ(G, 𝔽_p)` vanishes for every
-`m > n`. -/
+/-- For a compact pro-{lean}`p` group {lean}`G`, $`cd_p G \le n` exactly when
+$`H^m(G, \mathbb{F}_p)` vanishes for every $`m > n`. -/
 theorem IsProP.cohomologicalDimensionAt_le_iff_forall_subsingleton_cohomFp (n : ℕ) :
     cohomologicalDimensionAt.{u} p G ≤ n ↔ ∀ m, n < m → Subsingleton (cohomFp p G m) :=
   ⟨fun h _ hm ↦ subsingleton_cohomFp_of_cohomologicalDimensionAt_le h hm,
     fun h ↦ (hG.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp n).2 (h _ n.lt_succ_self)⟩
 
-/-- For a compact pro-`p` group `G`, `n < cd_p G` exactly when `Hⁿ⁺¹(G, 𝔽_p)` is nontrivial. -/
+/-- For a compact pro-{lean}`p` group {lean}`G`, $`n < cd_p G` exactly when
+$`H^{n+1}(G, \mathbb{F}_p)` is nontrivial. -/
 theorem IsProP.lt_cohomologicalDimensionAt_iff_nontrivial_cohomFp (n : ℕ) :
     (n : ℕ∞) < cohomologicalDimensionAt.{u} p G ↔ Nontrivial (cohomFp p G (n + 1)) := by
   rw [← not_le, hG.cohomologicalDimensionAt_le_iff_subsingleton_cohomFp,
     ← not_nontrivial_iff_subsingleton, not_not]
 
-/-- For a compact pro-`p` group `G`, `n + 1 ≤ cd_p G` exactly when `Hⁿ⁺¹(G, 𝔽_p)` is
-nontrivial. -/
+/-- For a compact pro-{lean}`p` group {lean}`G`, $`n + 1 \le cd_p G` exactly when
+$`H^{n+1}(G, \mathbb{F}_p)` is nontrivial. -/
 theorem IsProP.le_cohomologicalDimensionAt_iff_nontrivial_cohomFp (n : ℕ) :
     ((n + 1 : ℕ) : ℕ∞) ≤ cohomologicalDimensionAt.{u} p G ↔ Nontrivial (cohomFp p G (n + 1)) := by
   rw [Nat.cast_succ, ENat.add_one_le_iff (ENat.natCast_ne_top n),
     hG.lt_cohomologicalDimensionAt_iff_nontrivial_cohomFp]
 
-/-- **`cd_p G = n` on `𝔽_p`.** For a compact pro-`p` group `G`, `cd_p G = n` exactly when
-`Hⁿ⁺¹(G, 𝔽_p)` vanishes and `Hⁿ(G, 𝔽_p)` does not. -/
+/-- *$`cd_p G = n` on $`\mathbb{F}_p`.* For a compact pro-{lean}`p` group {lean}`G`, $`cd_p G = n`
+exactly when $`H^{n+1}(G, \mathbb{F}_p)` vanishes and $`H^n(G, \mathbb{F}_p)` does not. -/
 theorem IsProP.cohomologicalDimensionAt_eq_iff (n : ℕ) :
     cohomologicalDimensionAt.{u} p G = n ↔
       Subsingleton (cohomFp p G (n + 1)) ∧ Nontrivial (cohomFp p G n) := by
@@ -167,8 +177,8 @@ theorem IsProP.cohomologicalDimensionAt_eq_iff (n : ℕ) :
   | zero => simp [nontrivial_cohomFp_zero]
   | succ m => rw [hG.le_cohomologicalDimensionAt_iff_nontrivial_cohomFp]
 
-/-- **Infinite `cd_p` on `𝔽_p`.** For a compact pro-`p` group `G`, `cd_p G = ⊤` exactly when
-`Hⁿ(G, 𝔽_p)` is nontrivial in every degree. -/
+/-- *Infinite $`cd_p` on $`\mathbb{F}_p`.* For a compact pro-{lean}`p` group {lean}`G`,
+$`cd_p G = \top` exactly when $`H^n(G, \mathbb{F}_p)` is nontrivial in every degree. -/
 theorem IsProP.cohomologicalDimensionAt_eq_top_iff :
     cohomologicalDimensionAt.{u} p G = ⊤ ↔ ∀ n, Nontrivial (cohomFp p G n) := by
   rw [ENat.eq_top_iff_forall_gt]
@@ -177,11 +187,11 @@ theorem IsProP.cohomologicalDimensionAt_eq_top_iff :
   | zero => exact nontrivial_cohomFp_zero p G
   | succ m => exact (hG.lt_cohomologicalDimensionAt_iff_nontrivial_cohomFp m).1 (h m)
 
-/-- **Tate's criterion for the cohomological dimension of a pro-`p` group.** Let `G` be a profinite
-pro-`p` group. If for every short exact sequence `0 → A → B → C → 0` of finite discrete `G`-modules
-killed by `p` the map `Hⁿ(G, B) → Hⁿ(G, C)` is surjective, then `cd_p G ≤ n`: right exactness
-kills `Hⁿ⁺¹` on those modules, and dévissage extends the vanishing to every finite discrete
-`p`-primary module. -/
+/-- *Tate's criterion for the cohomological dimension of a pro-{lean}`p` group.* Let {lean}`G` be a
+profinite pro-{lean}`p` group. If for every short exact sequence $`0 \to A \to B \to C \to 0` of
+finite discrete {lean}`G`-modules killed by {lean}`p` the map $`H^n(G, B) \to H^n(G, C)` is
+surjective, then $`cd_p G \le n`: right exactness kills $`H^{n+1}` on those modules, and dévissage
+extends the vanishing to every finite discrete {lean}`p`-primary module. -/
 theorem IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective
     [TotallyDisconnectedSpace G] (n : ℕ)
     (h : ∀ (A B C : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
@@ -201,13 +211,14 @@ theorem IsProP.cohomologicalDimensionAt_le_of_forall_coeffMap_proj_surjective
     (fun A _ _ _ _ _ _ hA _ ↦
       subsingleton_continuousCohomology_succ_of_forall_coeffMap_proj_surjective h A hA) M hM
 
-/-- **Tate's duality criterion for `cd_p G ≤ 2`.** Let `G` be a profinite pro-`p` group and `N` a
-discrete `G`-module. If Tate's duality map in degree two,
-`α₂ : H²(G, M) → Hom(H⁰(G, InternalHom G M N), H²(G, N))`, is bijective for every finite discrete
-`G`-module `M` killed by `p`, then `cd_p G ≤ 2`: duality makes `H²(G, -)` right exact on those
-modules (`TauCeti.ContCohomology.DiscreteShortExact.coeffMap_proj_surjective_of_dualityMap2`), and
-right exactness bounds the dimension. For an infinite Demushkin group and `N = 𝔽_p` the hypothesis
-is Tate's perfect duality, and the conclusion is the upper bound in `cd_p G = 2`. -/
+/-- *Tate's duality criterion for $`cd_p G \le 2`.* Let {lean}`G` be a profinite pro-{lean}`p` group
+and {lean}`N` a discrete {lean}`G`-module. If Tate's duality map in degree two,
+$`\alpha_2 \colon H^2(G, M) \to \operatorname{Hom}(H^0(G, \operatorname{InternalHom}(G, M, N)), H^2(G, N))`,
+is bijective for every finite discrete {lean}`G`-module $`M` killed by {lean}`p`, then
+$`cd_p G \le 2`: duality makes $`H^2(G, -)` right exact on those modules
+({name}`TauCeti.ContCohomology.DiscreteShortExact.coeffMap_proj_surjective_of_dualityMap2`), and
+right exactness bounds the dimension. For an infinite Demushkin group and $`N = \mathbb{F}_p` the
+hypothesis is Tate's perfect duality, and the conclusion is the upper bound in $`cd_p G = 2`. -/
 theorem IsProP.cohomologicalDimensionAt_le_two_of_forall_dualityMap2_bijective
     [TotallyDisconnectedSpace G] (N : Type v) [AddCommGroup N] [TopologicalSpace N]
     [DiscreteTopology N] [DistribMulAction G N] [ContinuousSMul G N]
@@ -220,9 +231,10 @@ theorem IsProP.cohomologicalDimensionAt_le_two_of_forall_dualityMap2_bijective
       S.coeffMap_proj_surjective_of_dualityMap2 N hB (h B hB).surjective (h C hC).injective
 
 omit hG in
-/-- **`cd_p G ≤ 2` makes `H²(G, -)` right exact on the twisted coefficients**: for a compact group
-`G` with `cd_p G ≤ 2`, every reduction `H²(G, I(χ)/pⁿ) → H²(G, I(χ)/pʲ)`, `j ≤ n`, is surjective,
-because the next term `H³(G, I(χ)/pⁿ⁻ʲ)` of the long exact sequence vanishes. -/
+/-- *$`cd_p G \le 2` makes $`H^2(G, -)` right exact on the twisted coefficients*: for a compact
+group {lean}`G` with $`cd_p G \le 2`, every reduction
+$`H^2(G, I(\chi)/p^n) \to H^2(G, I(\chi)/p^j)`, $`j \le n`, is surjective, because the next term
+$`H^3(G, I(\chi)/p^{n-j})` of the long exact sequence vanishes. -/
 theorem ZModTwist.surjective_explicitCoeff2_reduce_of_cohomologicalDimensionAt_le_two
     (χ : G →ₜ* ℤ_[p]ˣ) (h : cohomologicalDimensionAt.{u} p G ≤ 2) {j n : ℕ} (hj : j ≤ n) :
     Function.Surjective (explicitCoeff2 G (ZModTwist χ n) (ZModTwist.reduce χ hj)

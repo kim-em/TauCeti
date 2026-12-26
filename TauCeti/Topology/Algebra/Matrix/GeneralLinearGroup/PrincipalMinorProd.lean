@@ -9,14 +9,17 @@ public import Mathlib.Topology.Algebra.Field
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.PrincipalMinorProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the product of principal minors on the general linear group
 
-Over a topological field `K`, the product of principal minors
-`Matrix.principalMinorProd g w` is a continuous function of `g ∈ GL ι K`
-(`Matrix.continuous_principalMinorProd`): it is a finite product of quotients of
-determinants of submatrices of `g`, and the denominators do not vanish on invertible matrices.
+Over a topological field $`K`, the product of principal minors {name}`Matrix.principalMinorProd` of
+$`g` and $`w` is a continuous function of $`g \in \operatorname{GL} \iota K`
+({forward}`Matrix.continuous_principalMinorProd`): it is a finite product of quotients of
+determinants of submatrices of $`g`, and the denominators do not vanish on invertible matrices.
 -/
 
 public section
@@ -26,9 +29,9 @@ namespace Matrix
 variable {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K] [TopologicalSpace K]
   [IsTopologicalDivisionRing K]
 
-/-- The product of principal minors `m_w` is continuous on the general linear group over a
+/-- The product of principal minors $`m_w` is continuous on the general linear group over a
 topological field: it is a product of determinants of principal submatrices and of
-`det⁻¹` factors, all continuous on invertible matrices, and the denominators do not
+$`\det^{-1}` factors, all continuous on invertible matrices, and the denominators do not
 vanish there. -/
 theorem continuous_principalMinorProd (w : ι → ℤ) :
     Continuous fun g : GeneralLinearGroup ι K ↦ (g : Matrix ι ι K).principalMinorProd w := by

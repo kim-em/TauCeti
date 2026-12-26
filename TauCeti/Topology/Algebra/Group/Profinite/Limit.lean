@@ -11,48 +11,61 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 import Mathlib.Topology.Algebra.ProperAction.Basic
 import Mathlib.Topology.Separation.Connected
 import TauCeti.Topology.Algebra.Group.DirectedIntersection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Profinite groups: the finite-quotient limit description
 
-The unbundled workhorse of profinite group theory, phrased for the type-class stack
-`[Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]`
-(with `TotallyDisconnectedSpace G` only where needed) so that consumers outside the
-`ProfiniteGrp` category can use them directly.
+The unbundled workhorse of profinite group theory, phrased for the type-class stack {name}`Group`,
+{name}`TopologicalSpace`, {name}`IsTopologicalGroup` and {name}`CompactSpace` on $`G` (with
+{name}`TotallyDisconnectedSpace` on $`G` only where needed) so that consumers outside the
+{name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic")}`ProfiniteGrp` category can
+use them directly.
 
 * The limit description: a family of cosets of the open normal subgroups of a compact totally
-  disconnected group, compatible along the canonical quotient maps, is realized by a unique
-  element of `G` (`existsUnique_forall_mk_eq`; Ribes and Zalesskii, *Profinite Groups*,
-  Proposition 1.1.4). This is the unbundled counterpart of `ProfiniteGrp.toLimit_surjective`
-  and `ProfiniteGrp.toLimit_injective`, which describe the same identification for the
-  `ProfiniteGrp` category. The compactness input is
-  `IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`.
-* Three companion forms of the same identification: a point of `G` is determined by its images
-  in the finite quotients (`eq_of_forall_mk_eq`), a map into `G` is continuous as soon as all of
-  its finite-quotient shadows are (`continuous_iff_forall_continuous_mk`), and a map into `G` has
-  dense range exactly when it surjects onto every finite quotient
-  (`denseRange_iff_forall_surjective_mk`).
-* The same identification for homomorphisms: a family of homomorphisms `H →* G ⧸ U` compatible
-  along the quotient maps is induced by a unique homomorphism `H →* G`
-  (`existsUnique_monoidHom_mk'_comp_eq`).
-* For subgroups, separate continuity of multiplication suffices: a family `H` of subgroups of
-  the quotients `G ⧸ U` cuts out the closed subgroup `limitSubgroup H` of `G`
-  (`isClosed_limitSubgroup`), and when `H` is compatible along the quotient maps and `G` is
-  compact, its image in every `G ⧸ U` is exactly `H U` (`map_mk'_limitSubgroup`). Conversely,
-  a closed subgroup of a profinite group is cut out by its own images
-  (`Subgroup.limitSubgroup_map_mk'`), so the two constructions are mutually inverse.
-* Sequential reconstruction along a sequence `N : ℕ → Subgroup G` of closed subgroups of a
-  compact group with trivial intersection: a coset sequence `x k` has a unique common representative
-  if every representative of `x (k + 1)` also represents `x k`
-  (`existsUnique_forall_mk_eq_of_iInf_eq_bot`). For decreasing `N`, this is the inverse-limit
-  description. When the `N k` are normal and decreasing,
-  a compatible sequence of homomorphisms into the quotients `G ⧸ N k` comes from a unique
-  homomorphism into `G` (`existsUnique_monoidHom_mk'_comp_eq_of_iInf_eq_bot`). A map into `G`
-  is continuous as soon as its composites with the coset quotient maps are
-  (`continuous_iff_forall_continuous_mk_of_iInf_eq_bot`); and when they are open and decreasing
-  they form a neighbourhood basis of `1` (`hasAntitoneBasis_nhds_one_of_iInf_eq_bot`). The lower
-  `p`-series of a pro-`p` group is a decreasing sequence of closed normal subgroups with trivial
-  intersection, and its terms are open when the group is topologically finitely generated.
+  disconnected group, compatible along the canonical quotient maps, is realized by a unique element
+  of $`G` ({forward (full := TauCeti.existsUnique_forall_mk_eq)}`existsUnique_forall_mk_eq`; Ribes
+  and Zalesskii, _Profinite Groups_, Proposition 1.1.4). This is the unbundled counterpart of
+  {name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits")}`ProfiniteGrp.toLimit_surjective`
+  and
+  {name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits")}`ProfiniteGrp.toLimit_injective`,
+  which describe the same identification for the
+  {name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic")}`ProfiniteGrp` category.
+  The compactness input is
+  {name}`IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed`.
+* Three companion forms of the same identification: a point of $`G` is determined by its images in
+  the finite quotients ({forward (full := TauCeti.eq_of_forall_mk_eq)}`eq_of_forall_mk_eq`), a map
+  into $`G` is continuous as soon as all of its finite-quotient shadows are
+  ({forward (full := TauCeti.continuous_iff_forall_continuous_mk)}`continuous_iff_forall_continuous_mk`),
+  and a map into $`G` has dense range exactly when it surjects onto every finite quotient
+  ({forward (full := TauCeti.denseRange_iff_forall_surjective_mk)}`denseRange_iff_forall_surjective_mk`).
+* The same identification for homomorphisms: a family of homomorphisms from $`H` to $`G / U`
+  compatible along the quotient maps is induced by a unique homomorphism from $`H` to $`G`
+  ({forward (full := TauCeti.existsUnique_monoidHom_mk'_comp_eq)}`existsUnique_monoidHom_mk'_comp_eq`).
+* For subgroups, separate continuity of multiplication suffices: a family $`H` of subgroups of the
+  quotients $`G / U` cuts out the closed subgroup
+  {forward}`TauCeti.limitSubgroup` of $`H` in $`G`
+  ({forward (full := TauCeti.isClosed_limitSubgroup)}`isClosed_limitSubgroup`), and when $`H` is
+  compatible along the quotient maps and $`G` is compact, its image in every $`G / U` is exactly
+  $`H(U)` ({forward (full := TauCeti.map_mk'_limitSubgroup)}`map_mk'_limitSubgroup`). Conversely, a
+  closed subgroup of a profinite group is cut out by its own images
+  ({forward}`Subgroup.limitSubgroup_map_mk'`), so the two constructions are mutually inverse.
+* Sequential reconstruction along a sequence $`N : \mathbb{N} \to \operatorname{Subgroup}(G)` of
+  closed subgroups of a compact group with trivial intersection: a coset sequence $`x(k)` has a
+  unique common representative if every representative of $`x(k + 1)` also represents $`x(k)`
+  ({forward (full := TauCeti.existsUnique_forall_mk_eq_of_iInf_eq_bot)}`existsUnique_forall_mk_eq_of_iInf_eq_bot`).
+  For decreasing $`N`, this is the inverse-limit description. When the $`N(k)` are normal and
+  decreasing, a compatible sequence of homomorphisms into the quotients $`G / N k` comes from a
+  unique homomorphism into $`G`
+  ({forward (full := TauCeti.existsUnique_monoidHom_mk'_comp_eq_of_iInf_eq_bot)}`existsUnique_monoidHom_mk'_comp_eq_of_iInf_eq_bot`).
+  A map into $`G` is continuous as soon as its composites with the coset quotient maps are
+  ({forward (full := TauCeti.continuous_iff_forall_continuous_mk_of_iInf_eq_bot)}`continuous_iff_forall_continuous_mk_of_iInf_eq_bot`);
+  and when they are open and decreasing they form a neighbourhood basis of $`1`
+  ({forward (full := TauCeti.hasAntitoneBasis_nhds_one_of_iInf_eq_bot)}`hasAntitoneBasis_nhds_one_of_iInf_eq_bot`).
+  The lower $`p`-series of a pro-$`p` group is a decreasing sequence of closed normal subgroups with
+  trivial intersection, and its terms are open when the group is topologically finitely generated.
 -/
 
 public section
@@ -64,12 +77,16 @@ section LimitDescription
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- **Limit description of a profinite group** (unbundled). A family `x` of cosets of the open
-normal subgroups of a compact totally disconnected group `G` that is compatible along the
-canonical quotient maps is realized by a unique element of `G`: the natural map from `G` to
-the inverse limit of the quotients `G ⧸ U` over the open normal subgroups `U` is bijective.
-The bundled counterpart for the `ProfiniteGrp` category is
-`ProfiniteGrp.toLimit_surjective` together with `ProfiniteGrp.toLimit_injective`. -/
+/-- *Limit description of a profinite group* (unbundled). A family {lean}`x` of cosets of the open
+normal subgroups of a compact totally disconnected group {lean}`G` that is compatible along the
+canonical quotient maps is realized by a unique element of {lean}`G`: the natural map from {lean}`G`
+to the inverse limit of the quotients $`G / U` over the open normal subgroups $`U` is bijective. The
+bundled counterpart for the
+{name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic")}`ProfiniteGrp` category is
+{name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits")}`ProfiniteGrp.toLimit_surjective`
+together with
+{name (scope := "Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits")}`ProfiniteGrp.toLimit_injective`.
+-/
 theorem existsUnique_forall_mk_eq (x : ∀ U : OpenNormalSubgroup G, G ⧸ (U : Subgroup G))
     (hcompat : ∀ (U V : OpenNormalSubgroup G) (_hle : (U : Subgroup G) ≤ V) (g : G),
       QuotientGroup.mk' (U : Subgroup G) g = x U → QuotientGroup.mk' (V : Subgroup G) g = x V) :
@@ -145,11 +162,11 @@ theorem denseRange_iff_forall_surjective_mk {X : Type*} {f : X → G} :
   obtain ⟨x, hx⟩ := h U (g : G ⧸ U.toSubgroup)
   exact ⟨f x, by simpa using hU (QuotientGroup.eq.mp hx.symm), x, rfl⟩
 
-/-- **Limit description of a profinite group, for homomorphisms.** A family of homomorphisms
-`x N : H →* G ⧸ N` into the quotients of `G` by its open normal subgroups, compatible along the
-quotient maps `G ⧸ N → G ⧸ N'` for `N ≤ N'`, is induced by a unique homomorphism `H →* G`. This is
-the universal property of `G` as the inverse limit of its finite quotients, for abstract
-homomorphisms out of a monoid `H` that carries no topology. -/
+/-- *Limit description of a profinite group, for homomorphisms.* A family of homomorphisms $`x(N)`
+from $`H` to $`G / N` into the quotients of {lean}`G` by its open normal subgroups, compatible along
+the quotient maps $`G / N \to G / N'` for $`N \le N'`, is induced by a unique homomorphism
+{lean}`H →* G`. This is the universal property of {lean}`G` as the inverse limit of its finite
+quotients, for abstract homomorphisms out of a monoid {lean}`H` that carries no topology. -/
 theorem existsUnique_monoidHom_mk'_comp_eq {H : Type*} [MulOneClass H]
     (x : ∀ N : OpenNormalSubgroup G, H →* G ⧸ N.toSubgroup)
     (hx : ∀ ⦃N N' : OpenNormalSubgroup G⦄ (hle : N ≤ N'),
@@ -174,11 +191,11 @@ theorem existsUnique_monoidHom_mk'_comp_eq {H : Type*} [MulOneClass H]
           QuotientGroup.mk'_apply]
   · exact (DFunLike.congr_fun (hψ N) a).trans (hφ a N).symm
 
-/-- **Limit description of a profinite group, for homomorphisms along a cofinal family.** A family
-of homomorphisms `x i : H →* G ⧸ N i` into the quotients of `G` by open normal subgroups `N i`
-below every open normal subgroup of `G`, compatible along the quotient maps `G ⧸ N i → G ⧸ N j`
-for `N i ≤ N j`, is induced by a unique homomorphism `H →* G`: the cofinal family already
-computes the inverse limit of all the finite quotients. -/
+/-- *Limit description of a profinite group, for homomorphisms along a cofinal family.* A family of
+homomorphisms $`x(i)` from $`H` to $`G / N(i)` into the quotients of {lean}`G` by open normal
+subgroups $`N(i)` below every open normal subgroup of {lean}`G`, compatible along the quotient maps
+$`G / N i \to G / N j` for $`N i \le N j`, is induced by a unique homomorphism {lean}`H →* G`: the
+cofinal family already computes the inverse limit of all the finite quotients. -/
 theorem existsUnique_monoidHom_mk'_comp_eq_of_forall_exists_le {ι : Type*}
     {N : ι → OpenNormalSubgroup G} (hcof : ∀ U : OpenNormalSubgroup G, ∃ i, N i ≤ U)
     {H : Type*} [MulOneClass H] (x : ∀ i, H →* G ⧸ (N i).toSubgroup)
@@ -209,16 +226,16 @@ section LimitSubgroup
 variable {G : Type*} [Group G] [TopologicalSpace G]
   {H : ∀ U : OpenNormalSubgroup G, Subgroup (G ⧸ U.toSubgroup)}
 
-/-- The subgroup of `G` cut out by a family `H` of subgroups of its quotients `G ⧸ U` by open
-normal subgroups: the elements whose class modulo every `U` lies in `H U`. Under separate
-continuity of multiplication it is closed (`isClosed_limitSubgroup`), and when `H` is compatible
-along the quotient maps and `G` is compact, its image in every `G ⧸ U` is `H U`
-(`map_mk'_limitSubgroup`). -/
+/-- The subgroup of {lean}`G` cut out by a family {lean}`H` of subgroups of its quotients $`G / U`
+by open normal subgroups: the elements whose class modulo every $`U` lies in $`H(U)`. Under separate
+continuity of multiplication it is closed ({forward}`isClosed_limitSubgroup`), and when {lean}`H` is
+compatible along the quotient maps and {lean}`G` is compact, its image in every $`G / U` is $`H(U)`
+({forward}`map_mk'_limitSubgroup`). -/
 def limitSubgroup (H : ∀ U : OpenNormalSubgroup G, Subgroup (G ⧸ U.toSubgroup)) : Subgroup G :=
   ⨅ U, (H U).comap (QuotientGroup.mk' U.toSubgroup)
 
-/-- An element lies in `limitSubgroup H` exactly when its class modulo every `U` lies in
-`H U`. -/
+/-- An element lies in {lean}`limitSubgroup H` exactly when its class modulo every $`U` lies in
+$`H(U)`. -/
 @[simp]
 theorem mem_limitSubgroup_iff {g : G} :
     g ∈ limitSubgroup H ↔ ∀ U : OpenNormalSubgroup G, (g : G ⧸ U.toSubgroup) ∈ H U :=
@@ -235,8 +252,8 @@ theorem isClosed_limitSubgroup (H : ∀ U : OpenNormalSubgroup G, Subgroup (G �
 
 omit [SeparatelyContinuousMul G] in
 /-- A closed subgroup of a profinite group is cut out by the family of its images in the finite
-quotients. Together with `map_mk'_limitSubgroup` this identifies the closed subgroups of `G` with
-the compatible families of subgroups of the quotients `G ⧸ U`. -/
+quotients. Together with {forward}`map_mk'_limitSubgroup` this identifies the closed subgroups of
+{lean}`G` with the compatible families of subgroups of the quotients $`G / U`. -/
 @[simp]
 theorem _root_.Subgroup.limitSubgroup_map_mk' [IsTopologicalGroup G] [CompactSpace G]
     [TotallyDisconnectedSpace G] (P : Subgroup G)
@@ -270,18 +287,18 @@ theorem map_mk'_limitSubgroup [CompactSpace G]
 
 end LimitSubgroup
 
-/-! ### Sequential limit descriptions
+/-! ## Sequential limit descriptions
 
 The limit description of a profinite group runs over all of its open normal subgroups. When a
-sequence `N : ℕ → Subgroup G` of closed subgroups of a compact group `G` has trivial intersection,
-a coset sequence `x k` has a unique common representative if every representative of `x (k + 1)`
-also represents `x k`: the coset fibers are nested. For decreasing `N`, this is the inverse-limit
-description. When the `N k` are normal and decreasing, a compatible sequence of
-homomorphisms into the quotients `G ⧸ N k` is induced by a unique homomorphism into `G`; continuity
-of a map into `G` can be tested one coset quotient at a time. When the `N k` are open and
-decreasing, they are a neighbourhood basis of `1`. The lower `p`-series of a pro-`p`
-group is a decreasing sequence of closed normal subgroups with trivial intersection, and its terms
-are open when the group is topologically finitely generated. -/
+sequence $`N : \mathbb{N} \to \operatorname{Subgroup}(G)` of closed subgroups of a compact group
+$`G` has trivial intersection, a coset sequence $`x(k)` has a unique common representative if every
+representative of $`x(k + 1)` also represents $`x(k)`: the coset fibers are nested. For decreasing
+$`N`, this is the inverse-limit description. When the $`N(k)` are normal and decreasing, a
+compatible sequence of homomorphisms into the quotients $`G / N k` is induced by a unique
+homomorphism into $`G`; continuity of a map into $`G` can be tested one coset quotient at a time.
+When the $`N(k)` are open and decreasing, they are a neighbourhood basis of $`1`. The lower
+$`p`-series of a pro-$`p` group is a decreasing sequence of closed normal subgroups with trivial
+intersection, and its terms are open when the group is topologically finitely generated. -/
 
 section Sequential
 
@@ -299,11 +316,11 @@ theorem eq_of_forall_mk_eq_of_iInf_eq_bot {ι : Type*} {N : ι → Subgroup G} (
 
 variable [TopologicalSpace G] [SeparatelyContinuousMul G] {N : ℕ → Subgroup G}
 
-/-- **Sequential coset reconstruction in a compact group.** Suppose the closed subgroups `N k`
-of a compact group `G` have trivial intersection, and let `x k : G ⧸ N k`. If every representative
-of `x (k + 1)` also represents `x k`, the coset fibers are nested and have a unique common
-representative in `G`. For decreasing `N`, this is the inverse-limit description of `G` using
-the coset spaces `G ⧸ N k`; normality is not required. -/
+/-- *Sequential coset reconstruction in a compact group.* Suppose the closed subgroups $`N(k)` of a
+compact group {lean}`G` have trivial intersection, and let $`x k : G / N k`. If every representative
+of $`x(k + 1)` also represents $`x(k)`, the coset fibers are nested and have a unique common
+representative in {lean}`G`. For decreasing {lean}`N`, this is the inverse-limit description of
+{lean}`G` using the coset spaces $`G / N k`; normality is not required. -/
 theorem existsUnique_forall_mk_eq_of_iInf_eq_bot [CompactSpace G]
     (hclosed : ∀ k, IsClosed (N k : Set G)) (hN : ⨅ k, N k = ⊥) (x : ∀ k, G ⧸ N k)
     (hcompat : ∀ (k : ℕ) (g : G), (g : G ⧸ N (k + 1)) = x (k + 1) → (g : G ⧸ N k) = x k) :
@@ -317,10 +334,10 @@ theorem existsUnique_forall_mk_eq_of_iInf_eq_bot [CompactSpace G]
   exact ⟨g, fun k ↦ Set.mem_iInter.mp hg k, fun g' hg' ↦ eq_of_forall_mk_eq_of_iInf_eq_bot hN
     fun k ↦ (hg' k).trans (Set.mem_iInter.mp hg k).symm⟩
 
-/-- **Sequential limit description of a compact group, for homomorphisms.** A sequence of
-homomorphisms `x k : H →* G ⧸ N k` into the quotients of a compact group `G` by a decreasing
-sequence of closed normal subgroups with trivial intersection, compatible along the quotient maps,
-is induced by a unique homomorphism `H →* G`. -/
+/-- *Sequential limit description of a compact group, for homomorphisms.* A sequence of
+homomorphisms $`x(k)` from $`H` to $`G / N(k)` into the quotients of a compact group {lean}`G` by a
+decreasing sequence of closed normal subgroups with trivial intersection, compatible along the
+quotient maps, is induced by a unique homomorphism {lean}`H →* G`. -/
 theorem existsUnique_monoidHom_mk'_comp_eq_of_iInf_eq_bot [CompactSpace G] [∀ k, (N k).Normal]
     {H : Type*} [MulOneClass H] (hle : ∀ k, N (k + 1) ≤ N k)
     (hclosed : ∀ k, IsClosed (N k : Set G)) (hN : ⨅ k, N k = ⊥) (x : ∀ k, H →* G ⧸ N k)
@@ -342,8 +359,8 @@ theorem existsUnique_monoidHom_mk'_comp_eq_of_iInf_eq_bot [CompactSpace G] [∀ 
       _ = ((φ a * φ b : G) : G ⧸ N k) := by rw [QuotientGroup.mk_mul, ← hφ a k, ← hφ b k]
   · exact (DFunLike.congr_fun (hψ k) a).trans (hφ a k).symm
 
-/-- **A decreasing sequence of open subgroups with trivial intersection is a neighbourhood basis
-of `1`** in a compact group. -/
+/-- *A decreasing sequence of open subgroups with trivial intersection is a neighbourhood basis
+of $`1`* in a compact group. -/
 theorem hasAntitoneBasis_nhds_one_of_iInf_eq_bot [CompactSpace G] (hanti : Antitone N)
     (hopen : ∀ k, IsOpen (N k : Set G)) (hN : ⨅ k, N k = ⊥) :
     (𝓝 (1 : G)).HasAntitoneBasis fun k ↦ (N k : Set G) := by
@@ -359,9 +376,9 @@ theorem hasAntitoneBasis_nhds_one_of_iInf_eq_bot [CompactSpace G] (hanti : Antit
     exact mem_of_superset ((hopen k).mem_nhds (N k).one_mem) hk
 
 omit [SeparatelyContinuousMul G] in
-/-- A map into a compact group `G` is continuous exactly when all of its composites with the
-coset quotient maps `G → G ⧸ N i` are, for any family of closed subgroups `N i` with trivial
-intersection: `G` embeds into the product of the Hausdorff coset spaces `G ⧸ N i`.
+/-- A map into a compact group {lean}`G` is continuous exactly when all of its composites with the
+coset quotient maps $`G \to G / N i` are, for any family of closed subgroups $`N(i)` with trivial
+intersection: {lean}`G` embeds into the product of the Hausdorff coset spaces $`G / N i`.
 Normality is not required. -/
 theorem continuous_iff_forall_continuous_mk_of_iInf_eq_bot [IsTopologicalGroup G] [CompactSpace G]
     {ι : Type*} {N : ι → Subgroup G} (hclosed : ∀ i, IsClosed (N i : Set G))

@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Module.LinearMap.DivisionRing
 public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about continuous linear maps
@@ -23,50 +26,55 @@ surjective continuous linear map is injective. A continuous semilinear map whose
 homomorphism is surjective vanishes exactly when the submodule range of its underlying semilinear
 map is trivial.
 
-A continuous linear map out of `κ → R`, with `κ` finite, is determined by its values on the
-coordinate vectors `Pi.single k 1`, and expands as `f x = ∑ k, x k • f (Pi.single k 1)`.
+A continuous linear map out of $`\kappa \to R`, with $`\kappa` finite, is determined by its values
+on the coordinate vectors $`e_k` = {name}`Pi.single` $`k` $`1`, and expands as
+$`f(x) = \sum_k x_k \cdot f(e_k)`.
 
-A semilinear family `μ : M₁ →ₛₗ[σ₁₃] M₂ →SL[σ₂₃] M₃` of continuous semilinear maps becomes a
-family of semilinear maps after composing with the coercion `ContinuousLinearMap.coeLMₛₗ`, and
-then Mathlib's algebraic flip `LinearMap.flip` applies to it.
+A semilinear family $`\mu` (a $`\sigma_{13}`-semilinear map from $`M_1` into the continuous
+$`\sigma_{23}`-semilinear maps from $`M_2` to $`M_3`) of continuous semilinear maps becomes a family
+of semilinear maps after composing with the coercion {name}`ContinuousLinearMap.coeLMₛₗ`, and then
+Mathlib's algebraic flip {name}`LinearMap.flip` applies to it.
 
 ## Main results
 
-* `ContinuousLinearMap.toLinearMap_comp_eq`: a commutative square of continuous semilinear maps
-  commutes after coercion to semilinear maps.
-* `ContinuousLinearMap.toLinearMap_eq_zero`: a continuous semilinear map is zero exactly when its
-  underlying semilinear map is.
-* `ContinuousLinearMap.ne_zero_of_injective`: an injective continuous semilinear map out of a
-  nontrivial module is nonzero.
-* `ContinuousLinearMap.comp_continuousLinearEquiv_eq_zero_iff`: `L ∘ e = 0` exactly when `L = 0`,
-  for a continuous semilinear equivalence `e`.
-* `ContinuousLinearMap.cancel_right`: precomposition with a surjective continuous semilinear map
-  is injective.
-* `Function.Surjective.clm_comp_ne_zero`: precomposition with a surjective continuous semilinear
-  map preserves nonvanishing.
-* `ContinuousLinearMap.range_toLinearMap_eq_bot`: for a surjective scalar ring homomorphism, a
-  continuous semilinear map is zero exactly when the submodule range of its underlying semilinear
-  map is `⊥`.
-* `ContinuousLinearMap.surjective_iff_ne_zero`: a continuous linear functional is surjective
-  exactly when it is nonzero.
-* `ContinuousLinearMap.pi_ext_single_one`: a continuous linear map out of `κ → R`, `κ` finite, is
-  determined by its values on the coordinate vectors.
-* `ContinuousLinearMap.apply_eq_sum_smul_single`: the expansion
-  `f x = ∑ k, x k • f (Pi.single k 1)` of such a map in the coordinate vectors.
-* `ContinuousLinearMap.units_inv_apply_apply`, `ContinuousLinearMap.units_apply_inv_apply`: a
-  unit continuous linear endomorphism and its inverse undo each other pointwise.
-* `ContinuousLinearMap.mul_self_eq_neg_one_iff_comp_eq_neg_id`: `A * A = -1` in the ring of
-  continuous linear endomorphisms is `A ∘ A = -id`.
-* `ContinuousLinearMap.involutive_of_mul_self_eq_one`: a continuous linear endomorphism `f` with
-  `f * f = 1` is involutive.
-* `ContinuousLinearMap.pow_two_mul_eq_comp`: `f ^ (2 * n) = fⁿ ∘ fⁿ`.
-* `ContinuousLinearMap.ker_equiv_comp_comp_symm`: the kernel of a conjugate `e ∘ T ∘ f⁻¹` by
-  continuous linear equivalences is the image of the kernel of `T` under `f`.
-* `LinearMap.flip_coeLMₛₗ_comp_apply`: evaluation of the algebraic flip of such a family `μ`,
-  `((ContinuousLinearMap.coeLMₛₗ σ₂₃).comp μ).flip y x = μ x y`.
-* `RingHom.map_apply_map_comm`: for a ring homomorphism `F` from a commutative semiring into the
-  continuous linear endomorphisms, the operators `F r` and `F s` commute pointwise.
-* `ContinuousLinearMap.indicator_apply`: applying the indicator of a family of continuous
+* {forward}`ContinuousLinearMap.toLinearMap_comp_eq`: a commutative square of continuous semilinear
+  maps commutes after coercion to semilinear maps.
+* {forward}`ContinuousLinearMap.toLinearMap_eq_zero`: a continuous semilinear map is zero exactly
+  when its underlying semilinear map is.
+* {forward}`ContinuousLinearMap.ne_zero_of_injective`: an injective continuous semilinear map out of
+  a nontrivial module is nonzero.
+* {forward}`ContinuousLinearMap.comp_continuousLinearEquiv_eq_zero_iff`: $`L \circ e = 0` exactly
+  when $`L = 0`, for a continuous semilinear equivalence $`e`.
+* {forward}`ContinuousLinearMap.cancel_right`: precomposition with a surjective continuous
+  semilinear map is injective.
+* {forward}`Function.Surjective.clm_comp_ne_zero`: precomposition with a surjective continuous
+  semilinear map preserves nonvanishing.
+* {forward}`ContinuousLinearMap.range_toLinearMap_eq_bot`: for a surjective scalar ring
+  homomorphism, a continuous semilinear map is zero exactly when the submodule range of its
+  underlying semilinear map is $`\bot`.
+* {forward}`ContinuousLinearMap.surjective_iff_ne_zero`: a continuous linear functional is
+  surjective exactly when it is nonzero.
+* {forward}`ContinuousLinearMap.pi_ext_single_one`: a continuous linear map out of $`\kappa \to R`,
+  $`\kappa` finite, is determined by its values on the coordinate vectors.
+* {forward}`ContinuousLinearMap.apply_eq_sum_smul_single`: the expansion
+  $`f(x) = \sum_k x_k \cdot f(e_k)` of such a map in the coordinate vectors $`e_k`.
+* {forward}`ContinuousLinearMap.units_inv_apply_apply`,
+  {forward}`ContinuousLinearMap.units_apply_inv_apply`: a unit continuous linear endomorphism and
+  its inverse undo each other pointwise.
+* {forward}`ContinuousLinearMap.mul_self_eq_neg_one_iff_comp_eq_neg_id`: $`A \cdot A = -1` in the
+  ring of continuous linear endomorphisms is $`A \circ A = -id`.
+* {forward}`ContinuousLinearMap.involutive_of_mul_self_eq_one`: a continuous linear endomorphism
+  $`f` with $`f \cdot f = 1` is involutive.
+* {forward}`ContinuousLinearMap.pow_two_mul_eq_comp`: $`f^{2 \cdot n} = f^n \circ f^n`.
+* {forward}`ContinuousLinearMap.ker_equiv_comp_comp_symm`: the kernel of a conjugate
+  $`e \circ T \circ f^{-1}` by continuous linear equivalences is the image of the kernel of $`T`
+  under $`f`.
+* {forward}`LinearMap.flip_coeLMₛₗ_comp_apply`: evaluation of the algebraic flip of such a family
+  $`\mu`, the value at $`y` and $`x` of the flip of the composite of
+  {name}`ContinuousLinearMap.coeLMₛₗ` $`\sigma_{23}` with $`\mu`, which is $`\mu(x, y)`.
+* {forward}`RingHom.map_apply_map_comm`: for a ring homomorphism $`F` from a commutative semiring
+  into the continuous linear endomorphisms, the operators $`F(r)` and $`F(s)` commute pointwise.
+* {forward}`ContinuousLinearMap.indicator_apply`: applying the indicator of a family of continuous
   semilinear maps to a vector gives the indicator of the applied family.
 -/
 
@@ -97,7 +105,7 @@ theorem toLinearMap_eq_zero {f : M₁ →SL[σ₁₂] M₂} : (f : M₁ →ₛ�
   coe_injective.eq_iff' toLinearMap_zero
 
 /-- An injective continuous semilinear map out of a nontrivial module is nonzero. This is the
-continuous version of `LinearMap.ne_zero_of_injective`. -/
+continuous version of {name}`LinearMap.ne_zero_of_injective`. -/
 theorem ne_zero_of_injective [Nontrivial M₁] {f : M₁ →SL[σ₁₂] M₂} (hf : Function.Injective f) :
     f ≠ 0 := fun h ↦
   LinearMap.ne_zero_of_injective (f := (f : M₁ →ₛₗ[σ₁₂] M₂)) hf (toLinearMap_eq_zero.2 h)
@@ -110,8 +118,9 @@ theorem comp_continuousLinearEquiv_eq_zero_iff {σ₂₁ : R₂ →+* R₁} [Rin
   refine ⟨fun h ↦ ext fun v ↦ ?_, fun h ↦ by rw [h, zero_comp]⟩
   simpa using congr($h (e.symm v))
 
-/-- Precomposition with a surjective continuous semilinear map is injective: `f ∘ g = f' ∘ g`
-exactly when `f = f'`. This is `LinearMap.cancel_right` for continuous semilinear maps. -/
+/-- Precomposition with a surjective continuous semilinear map is injective:
+$`f \circ g = f' \circ g` exactly when $`f = f'`. This is {name}`LinearMap.cancel_right` for
+continuous semilinear maps. -/
 theorem cancel_right {g : M₁ →SL[σ₁₂] M₂} {f f' : M₂ →SL[σ₂₄] M₄}
     (hg : Function.Surjective g) : f.comp g = f'.comp g ↔ f = f' :=
   ⟨fun h ↦ ext <| hg.forall.2 fun x ↦ congr($h x), fun h ↦ h ▸ rfl⟩
@@ -122,9 +131,9 @@ theorem _root_.Function.Surjective.clm_comp_ne_zero {g : M₁ →SL[σ₁₂] M�
     (hg : Function.Surjective g) {f : M₂ →SL[σ₂₄] M₄} (hf : f ≠ 0) : f.comp g ≠ 0 := by
   simpa only [zero_comp] using mt (cancel_right (f := f) (f' := 0) hg).mp hf
 
-/-- A continuous semilinear map `f`, along a surjective scalar ring homomorphism `σ₁₂`, is the
-zero map exactly when the submodule range of its underlying semilinear map is `⊥`. Surjectivity of
-`σ₁₂` is what makes `LinearMap.range` a submodule of the target. -/
+/-- A continuous semilinear map {lean}`f`, along a surjective scalar ring homomorphism {lean}`σ₁₂`,
+is the zero map exactly when the submodule range of its underlying semilinear map is $`\bot`.
+Surjectivity of {lean}`σ₁₂` is what makes {name}`LinearMap.range` a submodule of the target. -/
 @[simp]
 theorem range_toLinearMap_eq_bot [RingHomSurjective σ₁₂] {f : M₁ →SL[σ₁₂] M₂} :
     (f : M₁ →ₛₗ[σ₁₂] M₂).range = ⊥ ↔ f = 0 :=
@@ -137,15 +146,15 @@ theorem surjective_iff_ne_zero {R M : Type*} [DivisionSemiring R] [TopologicalSp
     Function.Surjective f ↔ f ≠ 0 :=
   LinearMap.surjective_iff_ne_zero.trans (not_congr (coe_inj (g := 0)))
 
-/-- A continuous linear map out of `κ → R`, with `κ` finite, is determined by its values on the
-coordinate vectors `Pi.single k 1`. -/
+/-- A continuous linear map out of $`\kappa \to R`, with {lean}`κ` finite, is determined by its
+values on the coordinate vectors {name}`Pi.single` applied to $`k` and $`1`. -/
 theorem pi_ext_single_one {R M κ : Type*} [Semiring R] [TopologicalSpace R] [TopologicalSpace M]
     [AddCommMonoid M] [Module R M] [Finite κ] [DecidableEq κ] {f g : (κ → R) →L[R] M}
     (h : ∀ k, f (Pi.single k 1) = g (Pi.single k 1)) : f = g :=
   coe_injective <| LinearMap.pi_ext' fun k ↦ LinearMap.ext_ring <| h k
 
-/-- A continuous linear map out of `κ → R`, with `κ` finite, expanded in the coordinate vectors:
-`f x = ∑ k, x k • f (Pi.single k 1)`. -/
+/-- A continuous linear map out of $`\kappa \to R`, with {lean}`κ` finite, expanded in the
+coordinate vectors: {lean}`f x = ∑ k, x k • f (Pi.single k 1)`. -/
 theorem apply_eq_sum_smul_single {R M κ : Type*} [Semiring R] [TopologicalSpace R]
     [TopologicalSpace M] [AddCommMonoid M] [Module R M] [Fintype κ] [DecidableEq κ]
     (f : (κ → R) →L[R] M) (x : κ → R) : f x = ∑ k, x k • f (Pi.single k 1) := by
@@ -164,23 +173,24 @@ theorem units_apply_inv_apply (u : (M₁ →L[R₁] M₁)ˣ) (x : M₁) :
     (u : M₁ →L[R₁] M₁) ((↑u⁻¹ : M₁ →L[R₁] M₁) x) = x := by
   rw [← mul_apply_eq_comp, Units.mul_inv, one_apply_eq_self]
 
-/-- `A * A = -1` in the ring of continuous linear endomorphisms is `A ∘ A = -id`. -/
+/-- $`A \cdot A = -1` in the ring of continuous linear endomorphisms is $`A \circ A = -id`. -/
 theorem mul_self_eq_neg_one_iff_comp_eq_neg_id {R M : Type*} [Ring R] [TopologicalSpace M]
     [AddCommGroup M] [Module R M] [IsTopologicalAddGroup M] {A : M →L[R] M} :
     A * A = -1 ↔ A.comp A = -ContinuousLinearMap.id R M := by
   rw [mul_def, one_def]
 
-/-- A continuous linear endomorphism `f` with `f * f = 1` is involutive. -/
+/-- A continuous linear endomorphism {lean}`f` with $`f \cdot f = 1` is involutive. -/
 theorem involutive_of_mul_self_eq_one {f : M₁ →L[R₁] M₁} (h : f * f = 1) :
     Function.Involutive f :=
   fun x ↦ by rw [← mul_apply_eq_comp, h, one_apply_eq_self]
 
-/-- The `2 n`-th power of a continuous linear endomorphism `f` is the composite `fⁿ ∘ fⁿ`. -/
+/-- The {lean}`2 * n`-th power of a continuous linear endomorphism {lean}`f` is the composite
+$`f^n \circ f^n`. -/
 theorem pow_two_mul_eq_comp (f : M₁ →L[R₁] M₁) (n : ℕ) : f ^ (2 * n) = (f ^ n) ∘L (f ^ n) := by
   rw [two_mul, pow_add, mul_def]
 
-/-- The kernel of a conjugate `e ∘ T ∘ f⁻¹` by continuous linear equivalences `e` and `f` is the
-image of the kernel of `T` under `f`. -/
+/-- The kernel of a conjugate $`e \circ T \circ f^{-1}` by continuous linear equivalences {lean}`e`
+and {lean}`f` is the image of the kernel of {lean}`T` under {lean}`f`. -/
 theorem ker_equiv_comp_comp_symm {R E F E' F' : Type*} [Semiring R] [TopologicalSpace E]
     [AddCommMonoid E] [Module R E] [TopologicalSpace F] [AddCommMonoid F] [Module R F]
     [TopologicalSpace E'] [AddCommMonoid E'] [Module R E'] [TopologicalSpace F']
@@ -209,9 +219,9 @@ variable {R₁ R₂ R₃ : Type*} [Semiring R₁] [Semiring R₂] [Semiring R₃
   [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R₃ M₃] [ContinuousAdd M₃]
   [ContinuousConstSMul R₃ M₃] [SMulCommClass R₃ R₃ M₃]
 
-/-- Evaluation of the algebraic flip of a semilinear family `μ` of continuous semilinear maps,
-with each `μ x` viewed as a semilinear map through `ContinuousLinearMap.coeLMₛₗ`: it sends `y`
-and then `x` to `μ x y`. -/
+/-- Evaluation of the algebraic flip of a semilinear family {lean}`μ` of continuous semilinear maps,
+with each {lean}`μ x` viewed as a semilinear map through {name}`ContinuousLinearMap.coeLMₛₗ`: it
+sends {lean}`y` and then {lean}`x` to {lean}`μ x y`. -/
 theorem flip_coeLMₛₗ_comp_apply (μ : M₁ →ₛₗ[σ₁₃] M₂ →SL[σ₂₃] M₃) (y : M₂) (x : M₁) :
     ((ContinuousLinearMap.coeLMₛₗ σ₂₃).comp μ).flip y x = μ x y := by
   rw [flip_apply, comp_apply, ContinuousLinearMap.coeLMₛₗ_apply, ContinuousLinearMap.coe_coe]
@@ -223,8 +233,8 @@ namespace RingHom
 variable {S R M : Type*} [CommSemiring S] [Semiring R] [TopologicalSpace M] [AddCommMonoid M]
   [Module R M] [ContinuousAdd M]
 
-/-- The operators `F r` and `F s` commute when `F` is a ring homomorphism from a commutative
-semiring into the continuous linear endomorphisms of `M`. -/
+/-- The operators {lean}`F r` and {lean}`F s` commute when {lean}`F` is a ring homomorphism from a
+commutative semiring into the continuous linear endomorphisms of {lean}`M`. -/
 theorem map_apply_map_comm (F : S →+* (M →L[R] M)) (r s : S) (x : M) :
     F r (F s x) = F s (F r x) := by
   simpa only [mul_apply_eq_comp] using

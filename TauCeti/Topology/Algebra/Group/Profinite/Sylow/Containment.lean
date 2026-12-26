@@ -8,40 +8,45 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Existence
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.QuotientGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sylow subgroups and the poset of pro-`p` subgroups
+# Sylow subgroups and the poset of pro-$`p` subgroups
 
-Every pro-`p` subgroup of a profinite group is contained in a Sylow pro-`p` subgroup, and the
-Sylow pro-`p` subgroups are exactly the maximal ones. The containment statement is proved in the
-sharper conjugacy form: given one Sylow pro-`p` subgroup `P`, every pro-`p` subgroup `Q` lies in
-a conjugate of `P`. At each finite continuous quotient the image of `Q` is a `p`-group and the
-image of `P` is a Sylow subgroup, so finite Sylow theory supplies a nonempty set of elements
-conjugating `P` past `Q`; these sets are closed and downward directed, and a point of their
-intersection conjugates `P` past `Q` in every finite quotient, hence past `Q` itself.
+Every pro-$`p` subgroup of a profinite group is contained in a Sylow pro-$`p` subgroup, and the
+Sylow pro-$`p` subgroups are exactly the maximal ones. The containment statement is proved in the
+sharper conjugacy form: given one Sylow pro-$`p` subgroup $`P`, every pro-$`p` subgroup $`Q` lies in
+a conjugate of $`P`. At each finite continuous quotient the image of $`Q` is a $`p`-group and the
+image of $`P` is a Sylow subgroup, so finite Sylow theory supplies a nonempty set of elements
+conjugating $`P` past $`Q`; these sets are closed and downward directed, and a point of their
+intersection conjugates $`P` past $`Q` in every finite quotient, hence past $`Q` itself.
 
-Maximality runs the same finite-level comparison without compactness: a pro-`p` subgroup
-containing a Sylow pro-`p` subgroup has the same image in every finite quotient, and a Sylow
-pro-`p` subgroup is closed, so the two subgroups agree. Together with containment this
-identifies the Sylow pro-`p` subgroups with the maximal pro-`p` subgroups, and shows that a
-pro-`p` group is its own unique Sylow pro-`p` subgroup.
+Maximality runs the same finite-level comparison without compactness: a pro-$`p` subgroup
+containing a Sylow pro-$`p` subgroup has the same image in every finite quotient, and a Sylow
+pro-$`p` subgroup is closed, so the two subgroups agree. Together with containment this
+identifies the Sylow pro-$`p` subgroups with the maximal pro-$`p` subgroups, and shows that a
+pro-$`p` group is its own unique Sylow pro-$`p` subgroup.
 
 ## Main results
 
-* `IsProP.exists_le_map_conj`: a pro-`p` subgroup lies in a conjugate of any given Sylow
-  pro-`p` subgroup.
-* `IsProP.exists_le_isProPSylow`: a pro-`p` subgroup lies in a Sylow pro-`p` subgroup.
-* `IsProPSylow.eq_of_le`: a Sylow pro-`p` subgroup is maximal among the pro-`p`
-  subgroups.
-* `isProPSylow_iff_isProP_and_maximal`: the Sylow pro-`p` subgroups are exactly the
-  maximal pro-`p` subgroups.
-* `IsProPSylow.eq_top`: a Sylow pro-`p` subgroup of a pro-`p` profinite group is the whole
-  group. Together with `IsProP.isProPSylow_top` this says that a pro-`p` profinite group is its
-  own unique Sylow pro-`p` subgroup.
+* {forward (full := TauCeti.IsProP.exists_le_map_conj)}`IsProP.exists_le_map_conj`: a pro-$`p`
+  subgroup lies in a conjugate of any given Sylow pro-$`p` subgroup.
+* {forward (full := TauCeti.IsProP.exists_le_isProPSylow)}`IsProP.exists_le_isProPSylow`: a pro-$`p`
+  subgroup lies in a Sylow pro-$`p` subgroup.
+* {forward (full := TauCeti.IsProPSylow.eq_of_le)}`IsProPSylow.eq_of_le`: a Sylow pro-$`p` subgroup
+  is maximal among the pro-$`p` subgroups.
+* {forward (full := TauCeti.isProPSylow_iff_isProP_and_maximal)}`isProPSylow_iff_isProP_and_maximal`:
+  the Sylow pro-$`p` subgroups are exactly the maximal pro-$`p` subgroups.
+* {forward (full := TauCeti.IsProPSylow.eq_top)}`IsProPSylow.eq_top`: a Sylow pro-$`p` subgroup of a
+  pro-$`p` profinite group is the whole group. Together with
+  {name (full := TauCeti.IsProP.isProPSylow_top)}`IsProP.isProPSylow_top` this says that a pro-$`p`
+  profinite group is its own unique Sylow pro-$`p` subgroup.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -55,8 +60,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 variable {P Q : Subgroup G}
 
-/-- **Containment in a conjugate.** A pro-`p` subgroup of a profinite group is contained in a
-conjugate of any given Sylow pro-`p` subgroup. -/
+/-- *Containment in a conjugate.* A pro-{lean}`p` subgroup of a profinite group is contained in a
+conjugate of any given Sylow pro-{lean}`p` subgroup. -/
 theorem IsProP.exists_le_map_conj (hQ : IsProP p Q) (hP : IsProPSylow p P) :
     ∃ g : G, Q ≤ P.map (MulAut.conj g).toMonoidHom := by
   -- The elements that conjugate `P` past `Q` in the quotient by `U`, using that at each finite
@@ -109,17 +114,17 @@ theorem IsProP.exists_le_map_conj (hQ : IsProP p Q) (hP : IsProPSylow p P) :
     _ = P.map (MulAut.conj g).toMonoidHom ⊔ U.toSubgroup := by
         rw [Subgroup.comap_map_eq, QuotientGroup.ker_mk']
 
-/-- **Containment.** Every pro-`p` subgroup of a profinite group is contained in a Sylow pro-`p`
-subgroup. -/
+/-- *Containment.* Every pro-{lean}`p` subgroup of a profinite group is contained in a Sylow
+pro-{lean}`p` subgroup. -/
 theorem IsProP.exists_le_isProPSylow (hQ : IsProP p Q) :
     ∃ P : Subgroup G, IsProPSylow p P ∧ Q ≤ P := by
   obtain ⟨P, hP⟩ := exists_isProPSylow p G
   obtain ⟨g, hg⟩ := hQ.exists_le_map_conj hP
   exact ⟨_, hP.map_conj g, hg⟩
 
-/-- **Maximality.** A pro-`p` subgroup of a profinite group that contains a Sylow pro-`p`
-subgroup is equal to it. Equivalently, a closed pro-`p` subgroup of index prime to `p` is
-maximal among the pro-`p` subgroups. -/
+/-- *Maximality.* A pro-{lean}`p` subgroup of a profinite group that contains a Sylow pro-{lean}`p`
+subgroup is equal to it. Equivalently, a closed pro-{lean}`p` subgroup of index prime to {lean}`p`
+is maximal among the pro-{lean}`p` subgroups. -/
 theorem IsProPSylow.eq_of_le (hP : IsProPSylow p P) (hQ : IsProP p Q) (hPQ : P ≤ Q) : P = Q := by
   refine le_antisymm hPQ ?_
   rw [Subgroup.eq_iInf_sup_openNormalSubgroup P hP.isClosed]
@@ -138,20 +143,20 @@ theorem IsProPSylow.eq_of_le (hP : IsProPSylow p P) (hQ : IsProP p Q) (hPQ : P �
     _ = P ⊔ U.toSubgroup := by
         rw [himage, Subgroup.comap_map_eq, QuotientGroup.ker_mk']
 
-/-- A maximal pro-`p` subgroup of a profinite group is a Sylow pro-`p` subgroup. -/
+/-- A maximal pro-{lean}`p` subgroup of a profinite group is a Sylow pro-{lean}`p` subgroup. -/
 theorem isProPSylow_of_maximal (hQ : IsProP p Q)
     (hmax : ∀ R : Subgroup G, IsProP p R → Q ≤ R → R ≤ Q) : IsProPSylow p Q := by
   obtain ⟨P, hP, hQP⟩ := hQ.exists_le_isProPSylow
   exact le_antisymm hQP (hmax P hP.isProP hQP) ▸ hP
 
-/-- **The Sylow pro-`p` subgroups are the maximal pro-`p` subgroups.** Closedness is not part of
-the right-hand side: a maximal pro-`p` subgroup is closed because it is Sylow. -/
+/-- *The Sylow pro-{lean}`p` subgroups are the maximal pro-{lean}`p` subgroups.* Closedness is not
+part of the right-hand side: a maximal pro-{lean}`p` subgroup is closed because it is Sylow. -/
 theorem isProPSylow_iff_isProP_and_maximal :
     IsProPSylow p P ↔ IsProP p P ∧ ∀ R : Subgroup G, IsProP p R → P ≤ R → R ≤ P :=
   ⟨fun hP ↦ ⟨hP.isProP, fun _ hR hPR ↦ (hP.eq_of_le hR hPR).ge⟩,
     fun hP ↦ isProPSylow_of_maximal hP.1 hP.2⟩
 
-/-- A Sylow pro-`p` subgroup of a pro-`p` group is the whole group. -/
+/-- A Sylow pro-{lean}`p` subgroup of a pro-{lean}`p` group is the whole group. -/
 theorem IsProPSylow.eq_top (hP : IsProPSylow p P) (hG : IsProP p G) : P = ⊤ :=
   hP.eq_of_le hG.top le_top
 

@@ -9,36 +9,41 @@ public import Mathlib.Topology.Algebra.Module.LinearPMap
 public import TauCeti.LinearAlgebra.LinearPMap.Conj
 public import TauCeti.Topology.Algebra.Module.LinearPMap.ArrowCongr
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating a partial linear map by a continuous linear equivalence
 
-For a continuous linear equivalence `e : E ≃L[R] F`, the conjugate `A.conj e = e A e⁻¹` of a
-partial linear map `A` on `E` (see `TauCeti.LinearAlgebra.LinearPMap.Conj`) has as graph the
-preimage of the graph of `A` under the homeomorphism `e⁻¹ × e⁻¹`. Every notion defined through
-the closure of the graph therefore passes through conjugation: closedness, closability, the
-closure, density of the domain and graph cores. These are the case `a = c` of the corresponding
-results for transports `c T a⁻¹` in `TauCeti.Topology.Algebra.Module.LinearPMap.ArrowCongr`.
-Taking `e⁻¹` instead of `e` gives the pullback `e⁻¹ A e` of a partial map on `F` along `e`.
-Resolvents and spectra of conjugates are in
-`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Conj`.
+For a continuous linear equivalence $`e` from $`E` to $`F` over $`R`, the conjugate
+$`\operatorname{conj}(A, e) = e A e^{-1}` of a partial linear map $`A` on $`E` (see
+{module}`TauCeti.LinearAlgebra.LinearPMap.Conj`) has as graph the preimage of the graph of $`A`
+under the homeomorphism $`e^{-1} \times e^{-1}`. Every notion defined through the closure of the
+graph therefore passes through conjugation: closedness, closability, the closure, density of the
+domain and graph cores. These are the case $`a = c` of the corresponding results for transports
+$`c T a^{-1}` in {module}`TauCeti.Topology.Algebra.Module.LinearPMap.ArrowCongr`. Taking $`e^{-1}`
+instead of $`e` gives the pullback $`e^{-1} A e` of a partial map on $`F` along $`e`. Resolvents and
+spectra of conjugates are in
+{module -checked}`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Conj`.
 
-Conjugation is characterised by intertwining: `A.conj e = B` exactly when `e` intertwines `A`
-with `B` and `e⁻¹` intertwines `B` with `A`.
+Conjugation is characterised by intertwining: {name}`LinearPMap.conj` of $`A` by $`e` equals $`B`
+exactly when $`e` intertwines $`A` with $`B` and $`e^{-1}` intertwines $`B` with $`A`.
 
 ## Main results
 
-* `LinearPMap.isClosed_conj_iff`, `LinearPMap.isClosable_conj_iff` and
-  `LinearPMap.closure_conj`: closedness, closability and closures.
-* `LinearPMap.dense_conj_domain_iff` and `LinearPMap.HasCore.conj`: dense domains and cores.
-* `LinearPMap.conj_mem_domain`, `LinearPMap.conj_apply_comp_conj`, and
-  `LinearPMap.comp_conj_apply_conj`: transporting domain preservation and operator application
-  under `e ∘L T ∘L e⁻¹`.
-* `LinearPMap.conj_eq_iff_intertwines`: the intertwining characterisation.
+* {forward}`LinearPMap.isClosed_conj_iff`, {forward}`LinearPMap.isClosable_conj_iff` and
+  {forward}`LinearPMap.closure_conj`: closedness, closability and closures.
+* {forward}`LinearPMap.dense_conj_domain_iff` and {forward}`LinearPMap.HasCore.conj`: dense domains
+  and cores.
+* {forward}`LinearPMap.conj_mem_domain`, {forward}`LinearPMap.conj_apply_comp_conj`, and
+  {forward}`LinearPMap.comp_conj_apply_conj`: transporting domain preservation and operator
+  application under $`e \circ T \circ e^{-1}`.
+* {forward}`LinearPMap.conj_eq_iff_intertwines`: the intertwining characterisation.
 
 ## References
 
-K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Sections 1.1 and 2.2.
+K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Sections 1.1 and 2.2.
 -/
 
 public section
@@ -52,7 +57,8 @@ variable {R E F : Type*} [Ring R] [AddCommGroup E] [Module R E] [TopologicalSpac
 
 variable {A : E →ₗ.[R] E} (e : E ≃L[R] F)
 
-/-- The graph of `e A e⁻¹` is, as a set, the preimage of the graph of `A` under `e⁻¹ × e⁻¹`. -/
+/-- The graph of $`e A e^{-1}` is, as a set, the preimage of the graph of {lean}`A` under
+$`e^{-1} \times e^{-1}`. -/
 theorem coe_graph_conj (A : E →ₗ.[R] E) :
     ((A.conj (e : E ≃ₗ[R] F)).graph : Set (F × F)) = Prod.map e.symm e.symm ⁻¹' A.graph := by
   simpa only [arrowCongr_self] using coe_graph_arrowCongr A e e
@@ -65,15 +71,16 @@ theorem dense_conj_domain_iff :
   rw [← arrowCongr_self]
   exact dense_arrowCongr_domain_iff e (e : E ≃ₗ[R] F)
 
-/-- If `T : E →L[R] E` preserves the domain of `A`, then `e ∘L T ∘L e⁻¹` preserves the domain of
-`A.conj e`. -/
+/-- If {lean}`T : E →L[R] E` preserves the domain of {lean}`A`, then $`e \circ T \circ e^{-1}`
+preserves the domain of {lean}`A.conj (e : E ≃ₗ[R] F)`. -/
 theorem conj_mem_domain (A : E →ₗ.[R] E) {T : E →L[R] E}
     (hT : ∀ {x : E}, x ∈ A.domain → T x ∈ A.domain) {y : F}
     (hy : y ∈ (A.conj (e : E ≃ₗ[R] F)).domain) :
     ((e : E →L[R] F) ∘L T ∘L (e.symm : F →L[R] E)) y ∈ (A.conj (e : E ≃ₗ[R] F)).domain := by
   simpa [mem_conj_domain_iff] using hT (mem_conj_domain_iff.1 hy)
 
-/-- Evaluating `A.conj e` on `(e ∘L T ∘L e⁻¹) y` applies `e` to `A (T (e⁻¹ y))`. -/
+/-- Evaluating {lean}`A.conj (e : E ≃ₗ[R] F)` on $`(e \circ T \circ e^{-1})(y)` applies {lean}`e` to
+$`A(T(e^{-1}(y)))`. -/
 theorem conj_apply_comp_conj (A : E →ₗ.[R] E) {T : E →L[R] E}
     (hT : ∀ {x : E}, x ∈ A.domain → T x ∈ A.domain)
     (y : (A.conj (e : E ≃ₗ[R] F)).domain) :
@@ -85,7 +92,8 @@ theorem conj_apply_comp_conj (A : E →ₗ.[R] E) {T : E →L[R] E}
   congr 2
   exact Subtype.ext (by simp)
 
-/-- Evaluating `e ∘L T ∘L e⁻¹` on `A.conj e y` applies `e` to `T (A (e⁻¹ y))`. -/
+/-- Evaluating $`e \circ T \circ e^{-1}` on {lean}`A.conj (e : E ≃ₗ[R] F) y` applies {lean}`e` to
+$`T(A(e^{-1}(y)))`. -/
 theorem comp_conj_apply_conj (A : E →ₗ.[R] E) (T : E →L[R] E)
     (y : (A.conj (e : E ≃ₗ[R] F)).domain) :
     ((e : E →L[R] F) ∘L T ∘L (e.symm : F →L[R] E)) (A.conj (e : E ≃ₗ[R] F) y) =
@@ -94,8 +102,8 @@ theorem comp_conj_apply_conj (A : E →ₗ.[R] E) (T : E →L[R] E)
 
 /-! ### Intertwining -/
 
-/-- `A.conj e = B` exactly when `e` intertwines `A` with `B` and `e⁻¹` intertwines `B` with
-`A`. -/
+/-- {lean}`A.conj e = B` exactly when {lean}`e` intertwines {lean}`A` with {lean}`B` and $`e^{-1}`
+intertwines {lean}`B` with {lean}`A`. -/
 theorem conj_eq_iff_intertwines {B : F →ₗ.[R] F} :
     A.conj (e : E ≃ₗ[R] F) = B ↔
       A.Intertwines B (e : E →L[R] F) ∧ B.Intertwines A (e.symm : F →L[R] E) := by
@@ -109,7 +117,7 @@ theorem conj_eq_iff_intertwines {B : F →ₗ.[R] F} :
   · rw [mem_graph_conj_iff]
     exact hBA p hp
 
-/-- `e` intertwines `A` with its conjugate `e A e⁻¹`. -/
+/-- {lean}`e` intertwines {lean}`A` with its conjugate $`e A e^{-1}`. -/
 theorem intertwines_conj (A : E →ₗ.[R] E) :
     A.Intertwines (A.conj (e : E ≃ₗ[R] F)) (e : E →L[R] F) :=
   ((conj_eq_iff_intertwines e).1 rfl).1
@@ -148,14 +156,14 @@ map is. -/
 theorem isClosable_conj_iff : (A.conj (e : E ≃ₗ[R] F)).IsClosable ↔ A.IsClosable := by
   simpa only [arrowCongr_self] using isClosable_arrowCongr_iff e e
 
-/-- The closure of `e A e⁻¹` is the conjugate of the closure of `A`. -/
+/-- The closure of $`e A e^{-1}` is the conjugate of the closure of {lean}`A`. -/
 @[simp]
 theorem closure_conj (A : E →ₗ.[R] E) :
     (A.conj (e : E ≃ₗ[R] F)).closure = A.closure.conj e := by
   simpa only [arrowCongr_self] using closure_arrowCongr e e A
 
-/-- Conjugation by a continuous linear equivalence carries a core of `A` to a core of
-`e A e⁻¹`. -/
+/-- Conjugation by a continuous linear equivalence carries a core of {lean}`A` to a core of
+$`e A e^{-1}`. -/
 theorem HasCore.conj {S : Submodule R E} (hS : A.HasCore S) :
     (A.conj (e : E ≃ₗ[R] F)).HasCore (S.map ((e : E ≃ₗ[R] F) : E →ₗ[R] F)) := by
   simpa only [arrowCongr_self] using hS.arrowCongr e e

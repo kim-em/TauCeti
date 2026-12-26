@@ -6,20 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domain restriction of positive continuous linear maps
 
-This file supplements `Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive` with domain
-restriction to additive `R`-subobjects `s` (`Submodule`, `StarSubalgebra`,
-`NonUnitalStarSubalgebra`).
+This file supplements {module}`Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive` with
+domain restriction to additive $`R`-subobjects $`s` ({name}`Submodule`,
+{name (scope := "Mathlib.Algebra.Star.Subalgebra")}`StarSubalgebra`,
+{name (scope := "Mathlib.Algebra.Star.NonUnitalSubalgebra")}`NonUnitalStarSubalgebra`).
 
 ## Main definitions and results
 
-* `PositiveContinuousLinearMap.domRestrict`: restrict the domain of `f : E₁ →P[R] E₂` to an
-  additive `R`-subobject `s` (`PositiveContinuousLinearMap.domRestrict_apply`).
-* `PositiveContinuousLinearMap.comp_ofClass_eq_domRestrict`: composing `f` with a bundled inclusion
-  `i : s → E₁` (`i x = x`) agrees with `f.domRestrict s`.
+* {forward}`PositiveContinuousLinearMap.domRestrict`: restrict the domain of a positive
+  continuous linear map $`f : E_1 \to E_2` to an additive $`R`-subobject $`s`
+  ({forward}`PositiveContinuousLinearMap.domRestrict_apply`).
+* {forward}`PositiveContinuousLinearMap.comp_ofClass_eq_domRestrict`: composing $`f` with a bundled
+  inclusion $`i : s \to E_1` ($`i(x) = x`) agrees with
+  {forward}`PositiveContinuousLinearMap.domRestrict` applied to $`f` and $`s`.
 -/
 
 public section
@@ -31,8 +37,10 @@ variable {R E₁ E₂ M : Type*} [Semiring R]
   [AddCommMonoid E₂] [PartialOrder E₂] [Module R E₂] [TopologicalSpace E₂]
   [SetLike M E₁] [AddSubmonoidClass M E₁] [SMulMemClass M R E₁]
 
-/-- Restrict the domain of a positive continuous linear map `f : E₁ →P[R] E₂` to an additive
-`R`-subobject `s` (for instance a `Submodule`, `StarSubalgebra`, or `NonUnitalStarSubalgebra`). -/
+/-- Restrict the domain of a positive continuous linear map {lean}`f : E₁ →P[R] E₂` to an additive
+{lean}`R`-subobject {lean}`s` (for instance a {name}`Submodule`,
+{name (scope := "Mathlib.Algebra.Star.Subalgebra")}`StarSubalgebra`, or
+{name (scope := "Mathlib.Algebra.Star.NonUnitalSubalgebra")}`NonUnitalStarSubalgebra`). -/
 def domRestrict (f : E₁ →P[R] E₂) (s : M) : s →P[R] E₂ where
   toFun x := f x
   map_add' x y := map_add f (x : E₁) (y : E₁)
@@ -41,13 +49,13 @@ def domRestrict (f : E₁ →P[R] E₂) (s : M) : s →P[R] E₂ where
   cont := (map_continuous f).comp continuous_subtypeVal
   monotone' _ _ h := f.mono h
 
-/-- `f.domRestrict s` evaluates on `x : s` as `f x`. -/
+/-- {lean}`f.domRestrict s` evaluates on $`x : s` as {lean}`f x`. -/
 @[simp]
 theorem domRestrict_apply (f : E₁ →P[R] E₂) (s : M) (x : s) : f.domRestrict s x = f x :=
   (rfl)
 
-/-- Composing `f` with a positive continuous linear inclusion `i : s → E₁` (`i x = x`) produces
-`f.domRestrict s`. -/
+/-- Composing {lean}`f` with a positive continuous linear inclusion $`i : s \to E_1` ($`i(x) = x`)
+produces {lean}`f.domRestrict s`. -/
 theorem comp_ofClass_eq_domRestrict {s : M} {F : Type*} [FunLike F s E₁]
     [ContinuousLinearMapClass F R s E₁] [OrderHomClass F s E₁] (f : E₁ →P[R] E₂) (i : F)
     (hi : ∀ x : s, i x = x) : f.comp (.ofClass i) = f.domRestrict s := by

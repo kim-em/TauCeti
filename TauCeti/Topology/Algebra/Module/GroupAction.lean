@@ -9,47 +9,53 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Algebra.Module.Submodule.GroupAction
 public import TauCeti.Topology.Algebra.Module.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous actions on a topological module
 
-Let a monoid `Γ` act continuously and `R`-linearly on a topological `R`-module `M`.
+Let a monoid $`\Gamma` act continuously and $`R`-linearly on a topological $`R`-module $`M`.
 Two compactness arguments, both instances of the tube lemma, control the interaction of the
-action with the open submodules of `M`.
+action with the open submodules of $`M`.
 
-* When `Γ` is compact, the invariant core `V.invariantCore Γ` of an open submodule `V` is open:
-  the set of pairs `(γ, x)` with `γ • x ∈ V` is an open neighbourhood of `Γ × {0}`, so it contains
-  a tube `Γ × W`, and `W` lies in the core. Hence the `Γ`-invariant open submodules are cofinal
-  among the open submodules; in a linearly topologized module they form a basis of neighbourhoods
-  of zero, so continuity into `M` and equality in a Hausdorff `M` can both be tested modulo the
-  invariant open submodules.
-* When `Γ` is a group and `M` is compact, the action on the quotient `M ⧸ V` by an invariant open
-  submodule `V` has open kernel: the set of pairs `(γ, x)` with `γ • x - x ∈ V` is an open
-  neighbourhood of `{1} × M`, so it contains a tube `U × M`, and `U` lies in the kernel. The kernel
-  is recorded as the open normal subgroup `Submodule.quotientActionKernel hV hVo`.
+* When $`\Gamma` is compact, the invariant core $`\operatorname{invariantCore}_{\Gamma}(V)` of an
+  open submodule $`V` is open: the set of pairs $`(\gamma, x)` with $`\gamma \cdot x \in V` is an
+  open neighbourhood of $`\Gamma \times \{0\}`, so it contains a tube $`\Gamma \times W`, and $`W`
+  lies in the core. Hence the $`\Gamma`-invariant open submodules are cofinal among the open
+  submodules; in a linearly topologized module they form a basis of neighbourhoods of zero, so
+  continuity into $`M` and equality in a Hausdorff $`M` can both be tested modulo the invariant open
+  submodules.
+* When $`\Gamma` is a group and $`M` is compact, the action on the quotient $`M / V` by an invariant
+  open submodule $`V` has open kernel: the set of pairs $`(\gamma, x)` with
+  $`\gamma \cdot x - x \in V` is an open neighbourhood of $`\{1\} \times M`, so it contains a tube
+  $`U \times M`, and $`U` lies in the kernel. The kernel is recorded as the open normal subgroup
+  {forward}`Submodule.quotientActionKernel` hV hVo (built from the invariance hypothesis hV and the
+  openness hypothesis hVo).
 
-These are the two facts that turn a compact module with a continuous action of a profinite
-group `Γ` into a module over the completed group algebra of `Γ`: the action on each finite
-quotient `M ⧸ V` factors through a finite quotient of `Γ`, and the quotients `M ⧸ V` by the
-invariant open `V` determine `M`.
+These are the two facts that turn a compact module with a continuous action of a profinite group
+$`\Gamma` into a module over the completed group algebra of $`\Gamma`: the action on each finite
+quotient $`M / V` factors through a finite quotient of $`\Gamma`, and the quotients $`M / V` by the
+invariant open $`V` determine $`M`.
 
 ## Main definitions
 
-* `Submodule.quotientActionKernel`: the kernel of the action of `Γ` on the quotient by an
-  invariant open submodule of a compact module, as an open normal subgroup of `Γ`.
+* {forward}`Submodule.quotientActionKernel`: the kernel of the action of $`\Gamma` on the quotient
+  by an invariant open submodule of a compact module, as an open normal subgroup of $`\Gamma`.
 
 ## Main results
 
-* `Submodule.isOpen_invariantCore`: for compact `Γ`, the invariant core of an open submodule
-  is open.
-* `Submodule.isOpen_ker_quotientToModuleEnd`: for compact `M`, the action on the quotient by an
-  invariant open submodule has open kernel.
-* `TauCeti.IsLinearTopology.continuous_iff_forall_invariant_continuous_mkQ`,
-  `TauCeti.IsLinearTopology.eq_of_forall_invariant_mkQ_eq`: for compact `Γ`, continuity into a
-  linearly topologized `M`, and equality in a `T1` one, can be tested modulo the `Γ`-invariant
-  open submodules.
-* `TauCeti.IsCompactModule.exists_le_ker_quotientToModuleEnd`,
-  `TauCeti.IsCompactModule.eq_of_forall_invariant_mkQ_eq`: the open-kernel and separation
+* {forward}`Submodule.isOpen_invariantCore`: for compact $`\Gamma`, the invariant core of an open
+  submodule is open.
+* {forward}`Submodule.isOpen_ker_quotientToModuleEnd`: for compact $`M`, the action on the quotient
+  by an invariant open submodule has open kernel.
+* {forward}`TauCeti.IsLinearTopology.continuous_iff_forall_invariant_continuous_mkQ`,
+  {forward}`TauCeti.IsLinearTopology.eq_of_forall_invariant_mkQ_eq`: for compact $`\Gamma`,
+  continuity into a linearly topologized $`M`, and equality in a $`T_1` one, can be tested modulo
+  the $`\Gamma`-invariant open submodules.
+* {forward}`TauCeti.IsCompactModule.exists_le_ker_quotientToModuleEnd`,
+  {forward}`TauCeti.IsCompactModule.eq_of_forall_invariant_mkQ_eq`: the open-kernel and separation
   statements for compact modules, over a compact ring in the separation statement.
 -/
 
@@ -65,8 +71,8 @@ variable {Γ R M : Type*} [Monoid Γ] [TopologicalSpace Γ] [Ring R] [AddCommGro
   [TopologicalSpace M] [DistribMulAction Γ M] [SMulCommClass Γ R M] [ContinuousSMul Γ M]
 
 variable (Γ) in
-/-- **Invariant cores of open submodules are open** when the acting monoid is compact: by the
-tube lemma, a neighbourhood of `0` is carried into `V` by the whole of `Γ`. -/
+/-- *Invariant cores of open submodules are open* when the acting monoid is compact: by the
+tube lemma, a neighbourhood of $`0` is carried into {lean}`V` by the whole of {lean}`Γ`. -/
 theorem isOpen_invariantCore [CompactSpace Γ] [SeparatelyContinuousAdd M] (V : Submodule R M)
     (hV : IsOpen (V : Set M)) : IsOpen (V.invariantCore Γ : Set M) := by
   have hS : IsOpen {q : Γ × M | q.1 • q.2 ∈ V} := hV.preimage continuous_smul
@@ -86,8 +92,8 @@ variable {Γ R M : Type*} [Group Γ] [TopologicalSpace Γ] [Ring R] [AddCommGrou
   [TopologicalSpace M] [DistribMulAction Γ M] [SMulCommClass Γ R M] [ContinuousSMul Γ M]
   [SeparatelyContinuousMul Γ] [CompactSpace M] [IsTopologicalAddGroup M] {V : Submodule R M}
 
-/-- **The action on an open quotient has open kernel** when the module is compact: by the tube
-lemma, a neighbourhood of `1` moves every element of `M` by an element of `V`. -/
+/-- *The action on an open quotient has open kernel* when the module is compact: by the tube
+lemma, a neighbourhood of $`1` moves every element of {lean}`M` by an element of {lean}`V`. -/
 theorem isOpen_ker_quotientToModuleEnd (hV : ∀ γ : Γ, ∀ x ∈ V, γ • x ∈ V)
     (hVo : IsOpen (V : Set M)) : IsOpen ((quotientToModuleEnd hV).ker : Set Γ) := by
   have hS : IsOpen {q : Γ × M | q.1 • q.2 - q.2 ∈ V} :=
@@ -101,8 +107,8 @@ theorem isOpen_ker_quotientToModuleEnd (hV : ∀ γ : Γ, ∀ x ∈ V, γ • x 
   rw [SetLike.mem_coe, MonoidHom.mem_ker, ← MonoidHom.mem_mker, mem_mker_quotientToModuleEnd]
   exact fun x ↦ huw (Set.mk_mem_prod hγ (hw (Set.mem_univ x)))
 
-/-- The kernel of the action of `Γ` on the quotient of a compact module by an invariant open
-submodule, as an open normal subgroup of `Γ`. -/
+/-- The kernel of the action of {lean}`Γ` on the quotient of a compact module by an invariant open
+submodule, as an open normal subgroup of {lean}`Γ`. -/
 def quotientActionKernel (hV : ∀ γ : Γ, ∀ x ∈ V, γ • x ∈ V) (hVo : IsOpen (V : Set M)) :
     OpenNormalSubgroup Γ where
   toSubgroup := (quotientToModuleEnd hV).ker
@@ -127,9 +133,9 @@ variable {Γ R M : Type*} [Monoid Γ] [TopologicalSpace Γ] [CompactSpace Γ] [R
   [ContinuousSMul Γ M] [IsLinearTopology R M]
 
 variable (Γ R) in
-/-- **Continuity modulo the invariant open submodules.** For a compact monoid acting continuously
-on a linearly topologized topological module `M`, a map into `M` is continuous exactly when it is
-continuous modulo every `Γ`-invariant open submodule. -/
+/-- *Continuity modulo the invariant open submodules.* For a compact monoid acting continuously on a
+linearly topologized topological module {lean}`M`, a map into {lean}`M` is continuous exactly when
+it is continuous modulo every {lean}`Γ`-invariant open submodule. -/
 theorem IsLinearTopology.continuous_iff_forall_invariant_continuous_mkQ [IsTopologicalAddGroup M]
     {X : Type*} [TopologicalSpace X] {f : X → M} :
     Continuous f ↔ ∀ V : Submodule R M, IsOpen (V : Set M) → (∀ γ : Γ, ∀ x ∈ V, γ • x ∈ V) →
@@ -144,9 +150,9 @@ theorem IsLinearTopology.continuous_iff_forall_invariant_continuous_mkQ [IsTopol
     (h _ (N.isOpen_invariantCore Γ hN) fun γ _ hx ↦ Submodule.smul_mem_invariantCore γ hx)
 
 variable (Γ) in
-/-- **Separation by the invariant open submodules.** For a compact monoid acting continuously on
-a `T1` linearly topologized topological module, two elements that agree modulo every
-`Γ`-invariant open submodule are equal. -/
+/-- *Separation by the invariant open submodules.* For a compact monoid acting continuously on
+a $`T_1` linearly topologized topological module, two elements that agree modulo every
+{lean}`Γ`-invariant open submodule are equal. -/
 theorem IsLinearTopology.eq_of_forall_invariant_mkQ_eq [ContinuousAdd M] [T1Space M] {m m' : M}
     (h : ∀ V : Submodule R M, IsOpen (V : Set M) → (∀ γ : Γ, ∀ x ∈ V, γ • x ∈ V) →
       V.mkQ m = V.mkQ m') : m = m' := by
@@ -165,7 +171,7 @@ variable {R M : Type*} [Ring R] [TopologicalSpace R] [AddCommGroup M] [Module R 
   [TopologicalSpace M] {V : Submodule R M} (hM : IsCompactModule R M)
 include hM
 
-/-- Every invariant open submodule of a compact module admits an open normal subgroup of `Γ`
+/-- Every invariant open submodule of a compact module admits an open normal subgroup of {lean}`Γ`
 acting trivially on the quotient. -/
 theorem exists_le_ker_quotientToModuleEnd {Γ : Type*} [Group Γ] [TopologicalSpace Γ]
     [SeparatelyContinuousMul Γ] [DistribMulAction Γ M] [SMulCommClass Γ R M] [ContinuousSMul Γ M]
@@ -175,8 +181,8 @@ theorem exists_le_ker_quotientToModuleEnd {Γ : Type*} [Group Γ] [TopologicalSp
   have := hM.isTopologicalAddGroup
   ⟨Submodule.quotientActionKernel hV hVo, (Submodule.quotientActionKernel_toSubgroup hV hVo).le⟩
 
-/-- **Separation by the invariant open submodules**, for a compact module over a compact ring: two
-elements that agree modulo every `Γ`-invariant open submodule are equal. -/
+/-- *Separation by the invariant open submodules*, for a compact module over a compact ring: two
+elements that agree modulo every {lean}`Γ`-invariant open submodule are equal. -/
 theorem eq_of_forall_invariant_mkQ_eq [CompactSpace R] (Γ : Type*) [Monoid Γ]
     [TopologicalSpace Γ] [CompactSpace Γ] [DistribMulAction Γ M] [SMulCommClass Γ R M]
     [ContinuousSMul Γ M] {m m' : M}

@@ -12,13 +12,16 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import TauCeti.Topology.Algebra.Group.Profinite.Generation
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indices of subgroups of profinite groups
 
-The index of a subgroup of a profinite group is a supernatural number. Its exponent at a
-prime `ℓ` is the supremum of the `ℓ`-adic valuations of the indices of the subgroup's images
-in all finite continuous quotients.
+The index of a subgroup of a profinite group is a supernatural number. Its exponent at a prime
+$`\mathcal{l}` is the supremum of the $`\mathcal{l}`-adic valuations of the indices of the
+subgroup's images in all finite continuous quotients.
 
 The definition applies to an arbitrary subgroup. It only sees the subgroup's topological
 closure, as every finite continuous quotient has discrete topology. In particular, its index
@@ -28,31 +31,31 @@ description as the least common multiple of the indices of open overgroups.
 
 ## Main results
 
-* `Subgroup.profiniteIndex`: the supernatural index of a subgroup of a profinite group.
-* `Subgroup.profiniteIndex_anti`: subgroup inclusion reverses supernatural indices.
-* `Subgroup.profiniteIndex_eq_iSup_openSubgroup`: the description as the least common
+* {forward}`Subgroup.profiniteIndex`: the supernatural index of a subgroup of a profinite group.
+* {forward}`Subgroup.profiniteIndex_anti`: subgroup inclusion reverses supernatural indices.
+* {forward}`Subgroup.profiniteIndex_eq_iSup_openSubgroup`: the description as the least common
   multiple of the indices of open overgroups.
-* `OpenSubgroup.profiniteIndex_eq_ofNat_index`: agreement with the ordinary index for an
+* {forward}`OpenSubgroup.profiniteIndex_eq_ofNat_index`: agreement with the ordinary index for an
   open subgroup.
-* `Subgroup.profiniteIndex_eq_primePower`: an open subgroup whose ordinary index is a power of
-  a prime has that supernatural prime power as its index.
-* `Subgroup.profiniteIndex_topologicalClosure`: taking topological closure does not change
+* {forward}`Subgroup.profiniteIndex_eq_primePower`: an open subgroup whose ordinary index is a power
+  of a prime has that supernatural prime power as its index.
+* {forward}`Subgroup.profiniteIndex_topologicalClosure`: taking topological closure does not change
   the index.
-* `Subgroup.profiniteIndex_eq_one_iff_topologicalClosure_eq_top`: the index is one exactly
+* {forward}`Subgroup.profiniteIndex_eq_one_iff_topologicalClosure_eq_top`: the index is one exactly
   for dense subgroups.
-* `Subgroup.profiniteIndex_eq_one_iff`: the closed-subgroup specialization.
-* `Subgroup.not_dvd_profiniteIndex_iff_forall_not_dvd_index`: a prime divides the
+* {forward}`Subgroup.profiniteIndex_eq_one_iff`: the closed-subgroup specialization.
+* {forward}`Subgroup.not_dvd_profiniteIndex_iff_forall_not_dvd_index`: a prime divides the
   supernatural index exactly when it divides the index of some image in a finite continuous
   quotient.
-* `Subgroup.profiniteIndex_eq_bot_iff_topologicalClosure_eq_top` and
-  `Subgroup.profiniteIndex_eq_bot_iff`: the simp-normal forms of the two previous results,
+* {forward}`Subgroup.profiniteIndex_eq_bot_iff_topologicalClosure_eq_top` and
+  {forward}`Subgroup.profiniteIndex_eq_bot_iff`: the simp-normal forms of the two previous results,
   since the supernatural unit is the bottom element.
-* `Subgroup.isOpen_iff_isClosed_and_isNatural_profiniteIndex`: openness is equivalent to
+* {forward}`Subgroup.isOpen_iff_isClosed_and_isNatural_profiniteIndex`: openness is equivalent to
   closedness and natural supernatural index.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -63,9 +66,9 @@ open scoped ENat
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- The **index of a subgroup of a profinite group**, as a supernatural number. At a prime
-`ℓ`, it is the supremum over open normal subgroups `N` of the `ℓ`-adic valuations of
-`[G/N : HN/N]`.
+/-- The *index of a subgroup of a profinite group*, as a supernatural number. At a prime
+$`\mathcal{l}`, it is the supremum over open normal subgroups $`N` of the $`\mathcal{l}`-adic
+valuations of $`[G/N : HN/N]`.
 
 The definition makes sense for an arbitrary subgroup; closedness is required only by results
 that regard the subgroup itself as profinite. -/
@@ -97,8 +100,10 @@ section SeparatelyContinuous
 
 variable [SeparatelyContinuousMul G]
 
-/-- Primewise form of `profiniteIndex_eq_iSup_openSubgroup`. The two sides of this identity are
-supremums of valuations, in which an infinite index contributes `0`, so no compactness is needed. -/
+/-- Primewise form of
+{forward (full := Subgroup.profiniteIndex_eq_iSup_openSubgroup)}`profiniteIndex_eq_iSup_openSubgroup`.
+The two sides of this identity are supremums of valuations, in which an infinite index contributes
+$`0`, so no compactness is needed. -/
 theorem _root_.Subgroup.profiniteIndex_apply_eq_iSup_openSubgroup (H : Subgroup G)
     (ℓ : Nat.Primes) :
     Subgroup.profiniteIndex H ℓ = ⨆ U : {U : OpenSubgroup G // H ≤ U.toSubgroup},
@@ -126,8 +131,8 @@ theorem _root_.Subgroup.profiniteIndex_apply_eq_iSup_openSubgroup (H : Subgroup 
     exact le_iSup (fun M : OpenNormalSubgroup G ↦
       (padicValNat ℓ (H.map (QuotientGroup.mk' M.toSubgroup)).index : ℕ∞)) N
 
-/-- If an open subgroup `U` contains `H`, the `ℓ`-adic valuation of its index is at most the
-exponent of `ℓ` in the profinite index of `H`. -/
+/-- If an open subgroup {lean}`U` contains {lean}`H`, the {lean}`ℓ`-adic valuation of its index is
+at most the exponent of {lean}`ℓ` in the profinite index of {lean}`H`. -/
 theorem _root_.OpenSubgroup.padicValNat_index_le_profiniteIndex_apply {H : Subgroup G}
     (U : OpenSubgroup G) (hU : H ≤ U.toSubgroup) (ℓ : Nat.Primes) :
     (padicValNat ℓ U.toSubgroup.index : ℕ∞) ≤ Subgroup.profiniteIndex H ℓ := by
@@ -153,11 +158,11 @@ theorem _root_.OpenSubgroup.profiniteIndex_apply_eq_padicValNat (U : OpenSubgrou
       (Subgroup.padicValNat_index_le_of_le V.property Subgroup.FiniteIndex.index_ne_zero ℓ))
     (le_iSup_of_le (⟨U, le_rfl⟩ : {V : OpenSubgroup G // U.toSubgroup ≤ V.toSubgroup}) le_rfl)
 
-/-- **An open subgroup of prime-power index has that supernatural prime power as its index.**
-This is the shape every *open*-subgroup index in a pro-`q` group takes, and it avoids the
-positivity side condition of `OpenSubgroup.profiniteIndex_eq_ofNat_index`. Openness is not
-superfluous: by `Subgroup.isOpen_iff_isClosed_and_isNatural_profiniteIndex` a closed subgroup
-that is not open has an index no finite exponent describes. -/
+/-- *An open subgroup of prime-power index has that supernatural prime power as its index.* This is
+the shape every _open_-subgroup index in a pro-{lean}`q` group takes, and it avoids the positivity
+side condition of {forward}`OpenSubgroup.profiniteIndex_eq_ofNat_index`. Openness is not
+superfluous: by {forward}`Subgroup.isOpen_iff_isClosed_and_isNatural_profiniteIndex` a closed
+subgroup that is not open has an index no finite exponent describes. -/
 theorem _root_.Subgroup.profiniteIndex_eq_primePower {H : Subgroup G} (hH : IsOpen (H : Set G))
     {q : Nat.Primes} {k : ℕ} (h : H.index = (q : ℕ) ^ k) :
     Subgroup.profiniteIndex H = Supernatural.primePower q k := by
@@ -195,10 +200,10 @@ theorem _root_.Subgroup.profiniteIndex_eq_iSup_ofNat (H : Subgroup G) :
         Nat.zero_lt_of_ne_zero Subgroup.index_ne_zero_of_finite⟩ ℓ).symm
 
 /-- The profinite index is the least common multiple, in the supernatural lattice, of the
-ordinary indices of the open subgroups containing `H`.
+ordinary indices of the open subgroups containing {lean}`H`.
 
-Although the usual statement assumes that `H` is closed, the formula holds for every subgroup:
-an open subgroup contains `H` exactly when it contains its closure. -/
+Although the usual statement assumes that {lean}`H` is closed, the formula holds for every subgroup:
+an open subgroup contains {lean}`H` exactly when it contains its closure. -/
 theorem _root_.Subgroup.profiniteIndex_eq_iSup_openSubgroup (H : Subgroup G) :
     Subgroup.profiniteIndex H = ⨆ U : {U : OpenSubgroup G // H ≤ U.toSubgroup},
       Supernatural.ofNat
@@ -224,7 +229,7 @@ theorem _root_.OpenSubgroup.profiniteIndex_eq_ofNat_index (U : OpenSubgroup G) :
   exact (Supernatural.ofNat_apply
     ⟨U.toSubgroup.index, Nat.zero_lt_of_ne_zero Subgroup.index_ne_zero_of_finite⟩ ℓ).symm
 
-/-- The finite-quotient and supernatural-index formulations of the prime-to-`ℓ` condition
+/-- The finite-quotient and supernatural-index formulations of the prime-to-{lean}`ℓ` condition
 for a subgroup of a profinite group agree. -/
 theorem _root_.Subgroup.not_dvd_profiniteIndex_iff_forall_not_dvd_index (H : Subgroup G)
     (ℓ : Nat.Primes) :
@@ -252,8 +257,9 @@ theorem _root_.Subgroup.not_dvd_profiniteIndex_iff_forall_not_dvd_index (H : Sub
     simpa only [Nat.padicValNat_def, Nat.cast_eq_zero] using
       multiplicity_eq_zero_of_not_dvd (h N)
 
-/-- The `ℓ`-adic valuation of the index of the image of a subgroup `X` in the finite quotient
-`G / N` is antitone in `N`: it increases when `N` shrinks to a smaller open normal subgroup `M`. -/
+/-- The {lean}`ℓ`-adic valuation of the index of the image of a subgroup {lean}`X` in the finite
+quotient $`G / N` is antitone in {lean}`N`: it increases when {lean}`N` shrinks to a smaller open
+normal subgroup {lean}`M`. -/
 theorem _root_.Subgroup.padicValNat_index_map_mk'_anti (X : Subgroup G) (ℓ : ℕ)
     {N M : OpenNormalSubgroup G} (h : M ≤ N) :
     padicValNat ℓ (X.map (QuotientGroup.mk' N.toSubgroup)).index ≤
@@ -303,8 +309,10 @@ theorem _root_.Subgroup.profiniteIndex_eq_one_iff_topologicalClosure_eq_top (H :
   · intro hclosure
     rw [← Subgroup.profiniteIndex_topologicalClosure H, hclosure, Subgroup.profiniteIndex_top]
 
-/-- Simp-normal form of `profiniteIndex_eq_one_iff_topologicalClosure_eq_top`: the supernatural
-unit is the bottom element, so `simp` states index one as `profiniteIndex H = ⊥`. -/
+/-- Simp-normal form of
+{name (full := Subgroup.profiniteIndex_eq_one_iff_topologicalClosure_eq_top)}`profiniteIndex_eq_one_iff_topologicalClosure_eq_top`:
+the supernatural unit is the bottom element, so {tactic}`simp` states index one as
+{lean}`Subgroup.profiniteIndex H = ⊥`. -/
 @[simp]
 theorem _root_.Subgroup.profiniteIndex_eq_bot_iff_topologicalClosure_eq_top (H : Subgroup G) :
     Subgroup.profiniteIndex H = ⊥ ↔ H.topologicalClosure = ⊤ := by
@@ -321,10 +329,11 @@ theorem _root_.Subgroup.profiniteIndex_eq_one_iff (H : Subgroup G) (hH : IsClose
   rw [Subgroup.profiniteIndex_eq_one_iff_topologicalClosure_eq_top,
     hclosure]
 
-/-- Simp-normal form of `profiniteIndex_eq_one_iff`, stating index one for a closed subgroup as
-`profiniteIndex H = ⊥`. Its priority is above
-`profiniteIndex_eq_bot_iff_topologicalClosure_eq_top`, so that a closed subgroup simplifies to
-`H = ⊤` rather than to a statement about its closure. -/
+/-- Simp-normal form of
+{name (full := Subgroup.profiniteIndex_eq_one_iff)}`profiniteIndex_eq_one_iff`, stating index one
+for a closed subgroup as {lean}`Subgroup.profiniteIndex H = ⊥`. Its priority is above
+{name (full := Subgroup.profiniteIndex_eq_bot_iff_topologicalClosure_eq_top)}`profiniteIndex_eq_bot_iff_topologicalClosure_eq_top`,
+so that a closed subgroup simplifies to $`H = \top` rather than to a statement about its closure. -/
 @[simp high]
 theorem _root_.Subgroup.profiniteIndex_eq_bot_iff (H : Subgroup G)
     (hH : IsClosed (H : Set G)) :

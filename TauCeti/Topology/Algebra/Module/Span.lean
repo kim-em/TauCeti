@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Module.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dense spans
 
-A generating family, regarded as a family in the closure of its span, has dense span there.
-This lets constructions on densely spanning families apply to arbitrary closed spans.
-Conversely, a densely spanning family stays densely spanning when pushed forward along a
-continuous linear map with dense range, such as the projection onto a quotient module, so that a
-quotient of a module spanned densely by a countable family is again spanned densely by one.
-Restricting a point-continuous family of maps to a dense-range index map likewise preserves the
-closed span of all their ranges (`DenseRange.topologicalClosure_span_iUnion_range_comp_eq`).
-No norm, separation, or completeness assumptions are needed.
+A generating family, regarded as a family in the closure of its span, has dense span there. This
+lets constructions on densely spanning families apply to arbitrary closed spans. Conversely, a
+densely spanning family stays densely spanning when pushed forward along a continuous linear map
+with dense range, such as the projection onto a quotient module, so that a quotient of a module
+spanned densely by a countable family is again spanned densely by one. Restricting a
+point-continuous family of maps to a dense-range index map likewise preserves the closed span of all
+their ranges ({forward}`DenseRange.topologicalClosure_span_iUnion_range_comp_eq`). No norm,
+separation, or completeness assumptions are needed.
 
 Likewise, a continuous semilinear map sending a generating set into a closed submodule sends the
-closure of its span there (`Continuous.apply_mem_of_mem_topologicalClosure_span`), hence everything
-there when the span is dense (`Continuous.apply_mem_of_dense_span`), and finite
-linear combinations of a densely spanning family with coefficients from a dense-range scalar map
-are dense (`DenseRange.finset_sum_smul`). Over a separable scalar ring, a module containing a
-countable densely spanning family is separable (`TopologicalSpace.SeparableSpace.of_dense_span`).
+closure of its span there ({forward}`Continuous.apply_mem_of_mem_topologicalClosure_span`), hence
+everything there when the span is dense ({forward}`Continuous.apply_mem_of_dense_span`), and finite
+linear combinations of a densely spanning family with coefficients from a dense-range scalar map are
+dense ({forward}`DenseRange.finset_sum_smul`). Over a separable scalar ring, a module containing a
+countable densely spanning family is separable
+({forward}`TopologicalSpace.SeparableSpace.of_dense_span`).
 -/
 
 public section
@@ -53,8 +57,9 @@ theorem dense_span_in_topologicalClosure {R ι M : Type*} [Semiring R]
 
 end TauCeti
 
-/-- If a continuous semilinear map `f` sends a generating set `s` into a closed submodule `p` of
-`N`, then it sends `(Submodule.span R s).topologicalClosure` into `p`. -/
+/-- If a continuous semilinear map {lean}`f` sends a generating set {lean}`s` into a closed
+submodule {lean}`p` of {lean}`N`, then it sends {lean}`(Submodule.span R s).topologicalClosure` into
+{lean}`p`. -/
 theorem Continuous.apply_mem_of_mem_topologicalClosure_span {R S M N F : Type*} [Semiring R]
     [Semiring S] {σ : R →+* S} [AddCommMonoid M] [Module R M] [TopologicalSpace M]
     [ContinuousAdd M] [ContinuousConstSMul R M] [AddCommMonoid N] [Module S N]
@@ -65,8 +70,8 @@ theorem Continuous.apply_mem_of_mem_topologicalClosure_span {R S M N F : Type*} 
   Submodule.topologicalClosure_minimal _ (t := p.comap (LinearMap.ofClass f))
     (Submodule.span_le.mpr hs) (hp.preimage hfc) hx
 
-/-- If a continuous semilinear map `f` sends a set `s` with dense span into a closed submodule `p`
-of `N`, then it sends every point into `p`. -/
+/-- If a continuous semilinear map {lean}`f` sends a set {lean}`s` with dense span into a closed
+submodule {lean}`p` of {lean}`N`, then it sends every point into {lean}`p`. -/
 theorem Continuous.apply_mem_of_dense_span {R S M N F : Type*} [Semiring R] [Semiring S]
     {σ : R →+* S} [AddCommMonoid M] [Module R M] [TopologicalSpace M] [AddCommMonoid N]
     [Module S N] [TopologicalSpace N] [FunLike F M N] [SemilinearMapClass F σ M N] {f : F}
@@ -78,8 +83,8 @@ theorem Continuous.apply_mem_of_dense_span {R S M N F : Type*} [Semiring R] [Sem
     (Submodule.span_le (p := p.comap (LinearMap.ofClass f)) |>.2 hsp) (hs x)
 
 /-- The image of a densely spanning family under a continuous linear map with dense range has
-dense span. For instance, the image of a densely spanning family in a quotient module `M ⧸ p`
-(take `f = p.mkQ`) has dense span. -/
+dense span. For instance, the image of a densely spanning family in a quotient module $`M / p`
+(take $`f` to be {name}`Submodule.mkQ` of $`p`) has dense span. -/
 theorem DenseRange.dense_span_range_comp {R M N ι : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [TopologicalSpace M] [AddCommMonoid N] [Module R N]
     [TopologicalSpace N] {f : M →ₗ[R] N} (hf : DenseRange f) (hfc : Continuous f) {v : ι → M}
@@ -88,8 +93,9 @@ theorem DenseRange.dense_span_range_comp {R M N ι : Type*} [Semiring R]
   rw [Set.range_comp, ← Submodule.map_span, Submodule.map_coe]
   exact hf.dense_image hfc hv
 
-/-- Restricting a point-continuous family of maps `L : α → X → Y` into a topological `R`-module `Y`
-to a dense range `Set.range g` generates the same closed `R`-span in `Y`. -/
+/-- Restricting a point-continuous family of maps $`L : \alpha \to X \to Y` into a topological
+{lean}`R`-module {lean}`Y` to a dense range {lean}`Set.range g` generates the same closed
+{lean}`R`-span in {lean}`Y`. -/
 theorem DenseRange.topologicalClosure_span_iUnion_range_comp_eq {R α ι X Y : Type*} [Semiring R]
     [TopologicalSpace α] [AddCommMonoid Y] [TopologicalSpace Y] [Module R Y] [ContinuousAdd Y]
     [ContinuousConstSMul R Y] {g : ι → α} (hg : DenseRange g) {L : α → X → Y}

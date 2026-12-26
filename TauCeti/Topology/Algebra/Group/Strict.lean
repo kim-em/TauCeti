@@ -13,54 +13,60 @@ import Mathlib.Topology.Baire.LocallyCompactRegular
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.Topology.Algebra.Group.Cocompact
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict homomorphisms of locally compact groups
 
-A continuous homomorphism of topological groups is *strict* (Mathlib's `Topology.IsStrictMap`)
+A continuous homomorphism of topological groups is _strict_ (Mathlib's {name}`Topology.IsStrictMap`)
 when it is open onto its range. This file proves the basic facts about strict homomorphisms
 whose source is locally compact, for groups that need not be commutative.
 
 * The range of a strict homomorphism from a (weakly) locally compact group to a Hausdorff group is
   closed, because it is homeomorphic to the locally compact quotient by the kernel, and a locally
-  compact subgroup of a Hausdorff group is closed. Equivalently, `f` is strict exactly when the
-  injection `G ⧸ ker f → H` is a closed embedding, so that a strict `f` is an open surjection onto
-  `G ⧸ ker f` followed by a closed embedding.
-* **The open mapping theorem.** A continuous homomorphism from a σ-compact group to a locally
-  compact Hausdorff group is strict as soon as its range is closed: the range is then a locally
-  compact, hence Baire, group, and Mathlib's `MonoidHom.isOpenMap_of_sigmaCompact` applies to the
+  compact subgroup of a Hausdorff group is closed. Equivalently, $`f` is strict exactly when the
+  injection $`G / \ker f \to H` is a closed embedding, so that a strict $`f` is an open surjection
+  onto $`G / \ker f` followed by a closed embedding.
+* *The open mapping theorem.* A continuous homomorphism from a σ-compact group to a locally compact
+  Hausdorff group is strict as soon as its range is closed: the range is then a locally compact,
+  hence Baire, group, and Mathlib's {name}`MonoidHom.isOpenMap_of_sigmaCompact` applies to the
   corestriction. For a locally compact σ-compact source, strictness is equivalent to closedness of
   the range.
 * A continuous homomorphism from a locally compact group to a Hausdorff group is a proper map
   exactly when it is strict with compact kernel.
-* A pair of homomorphisms `A → B → C` is a strict short exact sequence (Mathlib's
-  `TopologicalGroup.IsSES`) exactly when the first map is an injective strict homomorphism with
-  closed range, the second a surjective strict homomorphism, and the kernel of the second is the
-  range of the first. The induced isomorphism `B ⧸ ker ψ ≃ₜ* C` is
-  `ContinuousMulEquiv.quotientKerEquivOfSurjective`.
+* A pair of homomorphisms $`A \to B \to C` is a strict short exact sequence (Mathlib's
+  {name}`TopologicalGroup.IsSES`) exactly when the first map is an injective strict homomorphism
+  with closed range, the second a surjective strict homomorphism, and the kernel of the second is
+  the range of the first. The induced isomorphism $`B / \ker \psi \simeq_{\mathrm{t}*} C` is
+  {name (scope := "TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv")}`ContinuousMulEquiv.quotientKerEquivOfSurjective`.
 
 Compact subsets of a quotient of a locally compact group lift to compact subsets of the group
-(`IsOpenMap.exists_isCompact_subset_image`), and the projection onto the quotient by a compact
-subgroup is proper (`QuotientGroup.isProperMap_mk_of_isCompact`).
+({name (scope := "TauCeti.Topology.Compactness.LocallyCompact")}`IsOpenMap.exists_isCompact_subset_image`),
+and the projection onto the quotient by a compact subgroup is proper
+({name}`QuotientGroup.isProperMap_mk_of_isCompact`).
 
 ## Main statements
 
-* `MonoidHom.isClosed_range_of_isStrictMap`: a strict homomorphism from a weakly locally compact
-  group to a `T₀` group has closed range.
-* `MonoidHom.isStrictMap_iff_isClosedEmbedding_kerLift`: such a homomorphism is strict if and only
-  if its kernel lift is a closed embedding.
-* `MonoidHom.isStrictMap_of_sigmaCompact_of_isClosed_range`: the open mapping theorem for
+* {forward}`MonoidHom.isClosed_range_of_isStrictMap`: a strict homomorphism from a weakly locally
+  compact group to a $`T_0` group has closed range.
+* {forward}`MonoidHom.isStrictMap_iff_isClosedEmbedding_kerLift`: such a homomorphism is strict if
+  and only if its kernel lift is a closed embedding.
+* {forward}`MonoidHom.isStrictMap_of_sigmaCompact_of_isClosed_range`: the open mapping theorem for
   homomorphisms with closed range.
-* `MonoidHom.isStrictMap_iff_isClosed_range`: for a locally compact σ-compact source and a locally
-  compact Hausdorff target, a continuous homomorphism is strict if and only if its range is closed.
-* `MonoidHom.isProperMap_iff_isStrictMap_and_isCompact_ker`: proper homomorphisms are the strict
-  homomorphisms with compact kernel.
-* `TopologicalGroup.isSES_iff`: strict short exact sequences in terms of strict homomorphisms.
+* {forward}`MonoidHom.isStrictMap_iff_isClosed_range`: for a locally compact σ-compact source and a
+  locally compact Hausdorff target, a continuous homomorphism is strict if and only if its range is
+  closed.
+* {forward}`MonoidHom.isProperMap_iff_isStrictMap_and_isCompact_ker`: proper homomorphisms are the
+  strict homomorphisms with compact kernel.
+* {forward}`TopologicalGroup.isSES_iff`: strict short exact sequences in terms of strict
+  homomorphisms.
 
 ## References
 
-* N. Bourbaki, *General Topology*, Chapters 1–4, Springer (1989), Chapter III, § 2, no. 8.
-* E. Hewitt and K. A. Ross, *Abstract Harmonic Analysis I*, Springer (1963), § 5.
+* N. Bourbaki, _General Topology_, Chapters 1–4, Springer (1989), Chapter III, § 2, no. 8.
+* E. Hewitt and K. A. Ross, _Abstract Harmonic Analysis I_, Springer (1963), § 5.
 -/
 
 public section
@@ -72,10 +78,10 @@ namespace MonoidHom
 variable {G H : Type*} [Group G] [Group H] [TopologicalSpace G] [TopologicalSpace H]
   [IsTopologicalGroup G] [IsTopologicalGroup H] {f : G →* H}
 
-/-- The range of a strict homomorphism from a weakly locally compact group to a `T₀` group is
+/-- The range of a strict homomorphism from a weakly locally compact group to a $`T_0` group is
 closed. -/
 @[to_additive /-- The range of a strict homomorphism from a weakly locally compact additive group
-to a `T₀` additive group is closed. -/]
+to a $`T_0` additive group is closed. -/]
 theorem isClosed_range_of_isStrictMap [WeaklyLocallyCompactSpace G] [T0Space H]
     (hf : IsStrictMap f) : IsClosed (Set.range f) := by
   -- The range is the image of the open quotient map `rangeRestrict`, so it is weakly locally
@@ -84,11 +90,12 @@ theorem isClosed_range_of_isStrictMap [WeaklyLocallyCompactSpace G] [T0Space H]
     (MonoidHom.isStrictMap_iff_isOpenQuotientMap_rangeRestrict.mp hf).weaklyLocallyCompactSpace
   simpa only [coe_range] using f.range.isClosed_of_weaklyLocallyCompactSpace
 
-/-- A homomorphism from a weakly locally compact group to a `T₀` group is strict if and only if
-its kernel lift `G ⧸ ker f → H` is a closed embedding. In that case `f` is the open quotient map
-`G → G ⧸ ker f` followed by a closed embedding. -/
-@[to_additive /-- An additive homomorphism from a weakly locally compact additive group to a `T₀`
-additive group is strict if and only if its kernel lift `G ⧸ ker f → H` is a closed embedding. -/]
+/-- A homomorphism from a weakly locally compact group to a $`T_0` group is strict if and only if
+its kernel lift {lean}`G ⧸ ker f → H` is a closed embedding. In that case {lean}`f` is the open
+quotient map {lean}`G → G ⧸ ker f` followed by a closed embedding. -/
+@[to_additive /-- An additive homomorphism from a weakly locally compact additive group to a $`T_0`
+additive group is strict if and only if its kernel lift $`G / \ker f \to H` is a closed embedding.
+-/]
 theorem isStrictMap_iff_isClosedEmbedding_kerLift [WeaklyLocallyCompactSpace G] [T0Space H] :
     IsStrictMap f ↔ IsClosedEmbedding (QuotientGroup.kerLift f) := by
   rw [isClosedEmbedding_iff, TauCeti.QuotientGroup.range_kerLift,
@@ -96,9 +103,9 @@ theorem isStrictMap_iff_isClosedEmbedding_kerLift [WeaklyLocallyCompactSpace G] 
   exact ⟨fun hf ↦ ⟨hf, isClosed_range_of_isStrictMap hf⟩, And.left⟩
 
 omit [IsTopologicalGroup H] in
-/-- **The open mapping theorem.** A continuous homomorphism with closed range from a σ-compact
+/-- *The open mapping theorem.* A continuous homomorphism with closed range from a σ-compact
 group to a locally compact Hausdorff group is strict. -/
-@[to_additive /-- **The open mapping theorem.** A continuous additive homomorphism with closed
+@[to_additive /-- *The open mapping theorem.* A continuous additive homomorphism with closed
 range from a σ-compact additive group to a locally compact Hausdorff additive group is
 strict. -/]
 theorem isStrictMap_of_sigmaCompact_of_isClosed_range [SigmaCompactSpace G] [ContinuousMul H]
@@ -124,9 +131,9 @@ theorem isStrictMap_iff_isClosed_range [LocallyCompactSpace G] [SigmaCompactSpac
     IsStrictMap f ↔ IsClosed (Set.range f) :=
   ⟨isClosed_range_of_isStrictMap, isStrictMap_of_sigmaCompact_of_isClosed_range hf⟩
 
-/-- A homomorphism from a weakly locally compact group to a `T₀` group is a proper map if and only
+/-- A homomorphism from a weakly locally compact group to a $`T_0` group is a proper map if and only
 if it is strict and its kernel is compact. -/
-@[to_additive /-- An additive homomorphism from a weakly locally compact additive group to a `T₀`
+@[to_additive /-- An additive homomorphism from a weakly locally compact additive group to a $`T_0`
 additive group is a proper map if and only if it is strict and its kernel is compact. -/]
 theorem isProperMap_iff_isStrictMap_and_isCompact_ker [WeaklyLocallyCompactSpace G]
     [T0Space H] : IsProperMap f ↔ IsStrictMap f ∧ IsCompact (f.ker : Set G) := by
@@ -145,13 +152,13 @@ namespace TopologicalGroup
 variable {A B C : Type*} [Group A] [Group B] [Group C] [TopologicalSpace A] [TopologicalSpace B]
   [TopologicalSpace C] [ContinuousMul B] {φ : A →* B} {ψ : B →* C}
 
-/-- A pair of homomorphisms `A → B → C` is a strict short exact sequence of topological groups if
-and only if `φ` is an injective strict homomorphism with closed range, `ψ` is a surjective strict
-homomorphism, and the kernel of `ψ` is the range of `φ`. -/
-@[to_additive TopologicalAddGroup.isSES_iff /-- A pair of additive homomorphisms `A → B → C` is a
-strict short exact sequence of topological additive groups if and only if `φ` is an injective
-strict homomorphism with closed range, `ψ` is a surjective strict homomorphism, and the kernel of
-`ψ` is the range of `φ`. -/]
+/-- A pair of homomorphisms $`A \to B \to C` is a strict short exact sequence of topological groups
+if and only if {lean}`φ` is an injective strict homomorphism with closed range, {lean}`ψ` is a
+surjective strict homomorphism, and the kernel of {lean}`ψ` is the range of {lean}`φ`. -/
+@[to_additive TopologicalAddGroup.isSES_iff /-- A pair of additive homomorphisms $`A \to B \to C` is
+a strict short exact sequence of topological additive groups if and only if {lean}`φ` is an
+injective strict homomorphism with closed range, {lean}`ψ` is a surjective strict homomorphism, and
+the kernel of {lean}`ψ` is the range of {lean}`φ`. -/]
 theorem isSES_iff :
     IsSES φ ψ ↔ (IsStrictMap φ ∧ Function.Injective φ ∧ IsClosed (range φ)) ∧
       (IsStrictMap ψ ∧ Function.Surjective ψ) ∧ ψ.ker = φ.range := by

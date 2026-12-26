@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Basic
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Associativity of topological paired wedges
@@ -20,13 +23,11 @@ separate continuity alone does not suffice. On the intermediate and final coeffi
 scalar multiplication need only be continuous for each fixed scalar.
 
 The iterated evaluation formulas flatten the nested alternatizations into a single signed
-permutation sum with coefficient `1 / (k! l! m!)`. They use signed-sum reindexing for the nested
-alternatizations.
-For forms valued in a seminormed real algebra, the paired wedge along multiplication is associative
-on any real topological vector space (`ContinuousAlternatingMap.pairedWedge_mul_assoc`), with no
-seminorm on the domain.
-The normalization follows John M. Lee, *Introduction to Smooth Manifolds*, second edition,
-Chapter 14.
+permutation sum with coefficient $`1 / (k!\, l!\, m!)`. They use signed-sum reindexing for the
+nested alternatizations. For forms valued in a seminormed real algebra, the paired wedge along
+multiplication is associative on any real topological vector space
+({forward}`ContinuousAlternatingMap.pairedWedge_mul_assoc`), with no seminorm on the domain. The
+normalization follows John M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 14.
 -/
 
 public section
@@ -49,7 +50,7 @@ variable {E F₁ F₂ F₃ F₁₂ F₂₃ G : Type*}
   {k l m : ℕ}
 
 /-- A paired wedge whose left factor is itself a paired wedge is the signed sum over all
-permutations of `k + l + m` slots, divided by `k! l! m!`. -/
+permutations of $`k + l + m` slots, divided by $`k!\, l!\, m!`. -/
 theorem pairedWedge_pairedWedge_left_apply (mu₁₂ : F₁ →L[ℝ] F₂ →L[ℝ] F₁₂)
     (mu₁₂₃ : F₁₂ →L[ℝ] F₃ →L[ℝ] G)
     (h₁₂ : Continuous (Function.uncurry fun x y ↦ mu₁₂ x y))
@@ -82,7 +83,7 @@ theorem pairedWedge_pairedWedge_left_apply (mu₁₂ : F₁ →L[ℝ] F₂ →L[
   field_simp
 
 /-- A paired wedge whose right factor is itself a paired wedge is the signed sum over all
-permutations of `k + (l + m)` slots, divided by `k! l! m!`. -/
+permutations of $`k + (l + m)` slots, divided by $`k!\, l!\, m!`. -/
 theorem pairedWedge_pairedWedge_right_apply (mu₂₃ : F₂ →L[ℝ] F₃ →L[ℝ] F₂₃)
     (mu₁₂₃' : F₁ →L[ℝ] F₂₃ →L[ℝ] G)
     (h₂₃ : Continuous (Function.uncurry fun x y ↦ mu₂₃ x y))
@@ -114,8 +115,8 @@ theorem pairedWedge_pairedWedge_right_apply (mu₂₃ : F₂ →L[ℝ] F₃ →L
   field_simp
 
 /-- Associativity of the paired wedge, for pairings whose two composites agree:
-`mu₁₂₃ (mu₁₂ a b) c = mu₁₂₃' a (mu₂₃ b c)`. For the multiplication of a normed algebra this
-hypothesis is `mul_assoc`; for a Lie bracket it does not hold in general. -/
+{lean}`∀ a b c, mu₁₂₃ (mu₁₂ a b) c = mu₁₂₃' a (mu₂₃ b c)`. For the multiplication of a normed
+algebra this hypothesis is {name}`mul_assoc`; for a Lie bracket it does not hold in general. -/
 theorem pairedWedge_assoc (mu₁₂ : F₁ →L[ℝ] F₂ →L[ℝ] F₁₂) (mu₁₂₃ : F₁₂ →L[ℝ] F₃ →L[ℝ] G)
     (mu₂₃ : F₂ →L[ℝ] F₃ →L[ℝ] F₂₃) (mu₁₂₃' : F₁ →L[ℝ] F₂₃ →L[ℝ] G)
     (h₁₂ : Continuous (Function.uncurry fun x y ↦ mu₁₂ x y))

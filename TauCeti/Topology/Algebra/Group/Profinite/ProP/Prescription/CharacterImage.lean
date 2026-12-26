@@ -8,22 +8,25 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.CrossedHomLinearization
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Presentation
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The image of a prescribed character of a one-relator pro-`p` group
+# The image of a prescribed character of a one-relator pro-$`p` group
 
-For a one-relator presentation `G = ⟨X ∣ r⟩` with finite `X`, `r` in the Frattini subgroup and
-nondegenerate degree-one form, a character with Labute's prescription property takes values in
-`1 + p^kℤ_p` exactly when `p^k` divides every exponent sum of `r`.
+For a one-relator presentation $`G = \langle X \mid r\rangle` with finite $`X`, $`r` in the Frattini
+subgroup and nondegenerate degree-one form, a character with Labute's prescription property takes
+values in $`1 + p^k\mathbb{Z}_p` exactly when $`p^k` divides every exponent sum of $`r`.
 
 ## Main result
 
-* `TauCeti.HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_exponentSum`:
-  for finite `X`, character image containment is equivalent to divisibility of every exponent sum.
+* {forward}`TauCeti.HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_exponentSum`:
+  for finite $`X`, character image containment is equivalent to divisibility of every exponent sum.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   §2, Theorem 4.
 -/
 
@@ -43,8 +46,8 @@ section Presented
 
 variable {X : Type u} {r : freeProP p X}
 
-/-- A character of a presented pro-`p` group lands in `1 + p^kℤ_p` exactly when its values on the
-generators do. -/
+/-- A character of a presented pro-{lean}`p` group lands in $`1 + p^k\mathbb{Z}_p` exactly when its
+values on the generators do. -/
 private theorem range_le_unitsPrincipal_iff_forall_of (χ : presentedProP p X {r} →ₜ* ℤ_[p]ˣ)
     (k : ℕ) :
     χ.toMonoidHom.range ≤ unitsPrincipal p k ↔
@@ -56,7 +59,7 @@ private theorem range_le_unitsPrincipal_iff_forall_of (χ : presentedProP p X {r
     MonoidHom.coe_ofClass, mem_unitsPrincipal_iff, ContinuousMonoidHom.coe_comp,
     Function.comp_apply, presentedProP.mk_of]
 
-/-- The exponent sum at `x` is a crossed homomorphism for the trivial character. -/
+/-- The exponent sum at {lean}`x` is a crossed homomorphism for the trivial character. -/
 private theorem isCrossedHom_one_exponentSum (x : X) :
     IsCrossedHom (1 : freeProP p X →ₜ* ℤ_[p]ˣ) fun g ↦ (exponentSum p X g).toAdd x :=
   isCrossedHom_iff.2 fun g h ↦ by
@@ -66,10 +69,10 @@ private theorem continuous_exponentSum_apply (x : X) :
     Continuous fun g : freeProP p X ↦ (exponentSum p X g).toAdd x :=
   (continuous_apply x).comp (continuous_toAdd.comp (exponentSum p X).continuous)
 
-/-- **The inductive step.** Let `χ` be a continuous character of `F` for which every continuous
-crossed homomorphism vanishes at `r`, congruent to `1` modulo `p^k` on the generators. If `p^(k+1)`
-divides every exponent sum of `r` and the degree-one form of `r` is nondegenerate, then `χ` is
-congruent to `1` modulo `p^(k+1)` on the generators. -/
+/-- *The inductive step.* Let {lean}`χ` be a continuous character of $`F` for which every continuous
+crossed homomorphism vanishes at {lean}`r`, congruent to $`1` modulo $`p^k` on the generators. If
+$`p^{k+1}` divides every exponent sum of {lean}`r` and the degree-one form of {lean}`r` is
+nondegenerate, then {lean}`χ` is congruent to $`1` modulo $`p^{k+1}` on the generators. -/
 private theorem pow_succ_dvd_sub_one_of_forall_pow_succ_dvd_exponentSum [Finite X]
     (hr : r ∈ proPFrattini p (freeProP p X))
     (hnd : (degreeOneForm (gradedMk p (freeProP p X) 1
@@ -117,12 +120,12 @@ private theorem pow_succ_dvd_sub_one_of_forall_pow_succ_dvd_exponentSum [Finite 
   rw [hs x, pow_succ]
   exact mul_dvd_mul_left _ ((PadicInt.toZMod_eq_zero_iff_dvd _).1 (congrFun hs0 x))
 
-/-- **The level of the character with the prescription property is the content of the exponent
-vector of the relator.** Let `G = ⟨X ∣ r⟩` be a one-relator pro-`p` group with finite `X` and
-`r ∈ Φ(F)` whose
-class in `gr_1(F)` has nondegenerate degree-one form, and let `χ : G → ℤ_pˣ` be a continuous
-character with the prescription property. Then `χ` takes values in `1 + p^kℤ_p` exactly when `p^k`
-divides the exponent sum of `r` at every generator. -/
+/-- *The level of the character with the prescription property is the content of the exponent vector
+of the relator.* Let $`G = \langle X \mid r\rangle` be a one-relator pro-{lean}`p` group with finite
+{lean}`X` and $`r \in \Phi(F)` whose class in $`gr_1(F)` has nondegenerate degree-one form, and let
+$`\chi : G \to \mathbb{Z}_p^x` be a continuous character with the prescription property. Then
+{lean}`χ` takes values in $`1 + p^k\mathbb{Z}_p` exactly when $`p^k` divides the exponent sum of
+{lean}`r` at every generator. -/
 theorem HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_exponentSum [Finite X]
     (hr : r ∈ proPFrattini p (freeProP p X))
     (hnd : (degreeOneForm (gradedMk p (freeProP p X) 1
@@ -157,11 +160,11 @@ theorem HasPrescriptionProperty.range_le_unitsPrincipal_iff_forall_pow_dvd_expon
         (ih fun x ↦ (pow_dvd_pow _ k.le_succ).trans (he x)) he
 
 omit [Fact p.Prime] in
-/-- **At `p = 2`, a character with the prescription property taking a value outside `1 + 4ℤ_2`
-has nonalternating degree-one form.** For `G = ⟨X ∣ r⟩` with `r ∈ Φ(F)` of nondegenerate
-degree-one form, an alternating form has vanishing diagonal, that is, `4` divides every exponent
-sum of `r`, which puts the image of every character with the prescription property inside
-`1 + 4ℤ_2`. -/
+/-- *At $`p = 2`, a character with the prescription property taking a value outside
+$`1 + 4\mathbb{Z}_2` has nonalternating degree-one form.* For $`G = \langle X \mid r\rangle` with
+$`r \in \Phi(F)` of nondegenerate degree-one form, an alternating form has vanishing diagonal, that
+is, $`4` divides every exponent sum of {lean}`r`, which puts the image of every character with the
+prescription property inside $`1 + 4\mathbb{Z}_2`. -/
 theorem HasPrescriptionProperty.not_isAlt_degreeOneForm_of_not_range_le_unitsPrincipal_two
     [Finite X] {r : freeProP 2 X} (hr : r ∈ proPFrattini 2 (freeProP 2 X))
     (hnd : (degreeOneForm (gradedMk 2 (freeProP 2 X) 1

@@ -8,51 +8,57 @@ module
 public import TauCeti.RingTheory.Ideal.GolodShafarevich
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Relation.Cocycle
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Relation.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Golod–Shafarevich inequality for finite `p`-groups
+# The Golod–Shafarevich inequality for finite $`p`-groups
 
-A nontrivial finite `p`-group `G` with generator rank `d(G)` and relation rank
-`r(G) = dim_{𝔽_p} H²(G, 𝔽_p)` satisfies
+A nontrivial finite $`p`-group $`G` with generator rank $`d(G)` and relation rank
+$`r(G) = \dim_{\mathbb{F}_p} H^2(G, \mathbb{F}_p)` satisfies
 
-```text
+```
 d(G)² < 4 r(G).
 ```
 
-So a finite `p`-group needs many relations: more than a quarter of the square of the number of
+So a finite $`p`-group needs many relations: more than a quarter of the square of the number of
 generators.
 
-The proof transfers a minimal presentation of `G` to the group algebra `A = 𝔽_p[G]` and applies
-the Golod–Shafarevich inequality for finite-dimensional algebras
-(`TauCeti.card_sq_lt_four_mul_card_of_relations_le_span`). Let `π : F ↠ G` be a minimal
-presentation by the free pro-`p` group `F` on `d = d(G)` generators `xᵢ`, and let `ρ₁, …, ρ_r`
-generate its relation subgroup `R` as a closed normal subgroup, with `r = r(G)`. Write `gᵢ = π xᵢ`.
+The proof transfers a minimal presentation of $`G` to the group algebra $`A = \mathbb{F}_p[G]` and
+applies the Golod–Shafarevich inequality for finite-dimensional algebras
+({name}`TauCeti.card_sq_lt_four_mul_card_of_relations_le_span`). Let $`\pi : F \twoheadrightarrow G`
+be a minimal presentation by the free pro-$`p` group $`F` on $`d = d(G)` generators $`x_i`, and let
+$`\rho_1, \ldots, \rho_r` generate its relation subgroup $`R` as a closed normal subgroup, with
+$`r = r(G)`. Write $`g_i = \pi x_i`.
 
-* The `gᵢ` generate `G`, so the elements `gᵢ - 1` generate the augmentation ideal `I` of `A` as a
-  left ideal (`TauCeti.MonoidAlgebra.range_linearCombination_eq_ker_augmentation`).
-* Let `D : F → A^d` be the continuous `1`-cocycle with `D xᵢ = eᵢ`, for the action of `F` on `A^d`
-  by left multiplication through `π` (`TauCeti.freeProP.exists_mem_Z1_forall_apply_of_eq`). On `R`
-  it is additive and conjugation-equivariant, so `D R` lies in the `A`-span `S` of the `D ρⱼ`.
-  Modulo `S`, `D` therefore descends to a function `δ` on `G`, and extending `δ` linearly to `A`
-  inverts the map `a ↦ ∑ aᵢ (gᵢ - 1)` modulo `S`. Hence the relation module of the `gᵢ`
-  (`TauCeti.MonoidAlgebra.relationModule`) is contained in the span of the `r` vectors `D ρⱼ`.
-* The relators lie in the Frattini subgroup of `F`, and composing `D` with the augmentation
-  `A → 𝔽_p` gives a continuous homomorphism to an elementary abelian `p`-group, so the entries of
-  every `D ρⱼ` lie in `I`.
+* The $`g_i` generate $`G`, so the elements $`g_i - 1` generate the augmentation ideal $`I` of $`A`
+  as a left ideal ({name}`TauCeti.MonoidAlgebra.range_linearCombination_eq_ker_augmentation`).
+* Let $`D : F \to A^d` be the continuous $`1`-cocycle with $`D x_i = e_i`, for the action of $`F` on
+  $`A^d` by left multiplication through $`\pi`
+  ({name}`TauCeti.freeProP.exists_mem_Z1_forall_apply_of_eq`). On $`R` it is additive and
+  conjugation-equivariant, so $`D R` lies in the $`A`-span $`S` of the $`D \rho_j`. Modulo $`S`,
+  $`D` therefore descends to a function $`\delta` on $`G`, and extending $`\delta` linearly to $`A`
+  inverts the map $`a \mapsto \sum_i a_i (g_i - 1)` modulo $`S`. Hence the relation module of the
+  $`g_i` ({name}`TauCeti.MonoidAlgebra.relationModule`) is contained in the span of the $`r` vectors
+  $`D \rho_j`.
+* The relators lie in the Frattini subgroup of $`F`, and composing $`D` with the augmentation
+  $`A \to \mathbb{F}_p` gives a continuous homomorphism to an elementary abelian $`p`-group, so the
+  entries of every $`D \rho_j` lie in $`I`.
 
 ## Main results
 
-* `IsPGroup.sq_topologicalGeneratorRankNat_lt_four_mul_finrank_cohomFp_two`: **the
-  Golod–Shafarevich inequality** `d(G)² < 4 r(G)` for a nontrivial finite `p`-group `G`.
+* {forward}`IsPGroup.sq_topologicalGeneratorRankNat_lt_four_mul_finrank_cohomFp_two`: *the
+  Golod–Shafarevich inequality* $`d(G)^2 < 4 r(G)` for a nontrivial finite $`p`-group $`G`.
 
 ## References
 
-* E. S. Golod and I. R. Shafarevich, *On the class field tower*, Izv. Akad. Nauk SSSR Ser. Mat.
+* E. S. Golod and I. R. Shafarevich, _On the class field tower_, Izv. Akad. Nauk SSSR Ser. Mat.
   28 (1964).
-* P. Roquette, *On class field towers*, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
+* P. Roquette, _On class field towers_, in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic
   Number Theory*, Chapter IX, §4.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.9.7).
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Theorem 7.8.5.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.9.7).
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Theorem 7.8.5.
 -/
 
 public section
@@ -72,10 +78,10 @@ attribute [local instance 2000] Ring.toAddCommGroup
 variable {p : ℕ} [Fact p.Prime] {X : Type u} [Fintype X] {G : Type u} [Group G] [Finite G]
   [TopologicalSpace G] [DiscreteTopology G]
 
-/-- **The Golod–Shafarevich inequality.** A nontrivial finite `p`-group `G`, with the discrete
-topology, satisfies `d(G)² < 4 r(G)`, where `d(G)` is its generator rank and
-`r(G) = dim_{𝔽_p} H²(G, 𝔽_p)` is its relation rank. Finite generation follows from
-`TauCeti.isTopologicallyFinitelyGenerated_of_fg`. -/
+/-- *The Golod–Shafarevich inequality.* A nontrivial finite {lean}`p`-group {lean}`G`, with the
+discrete topology, satisfies $`d(G)^2 < 4 r(G)`, where $`d(G)` is its generator rank and
+$`r(G) = \dim_{\mathbb{F}_p} H^2(G, \mathbb{F}_p)` is its relation rank. Finite generation follows
+from {name}`TauCeti.isTopologicallyFinitelyGenerated_of_fg`. -/
 theorem sq_topologicalGeneratorRankNat_lt_four_mul_finrank_cohomFp_two
     {G : Type u} [Group G] [Finite G] [Nontrivial G] [TopologicalSpace G] [DiscreteTopology G]
     (hG : IsPGroup p G) :

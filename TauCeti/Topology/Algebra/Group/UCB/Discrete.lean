@@ -7,29 +7,36 @@ module
 
 public import Mathlib.Topology.Algebra.Group.ContinuousInv
 public import TauCeti.Topology.Algebra.Group.UCB.CompRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded functions on a discrete group
 
 On a discrete group every bounded continuous function is uniformly continuous for the right
-uniformity. Thus `TauCeti.UCB G` is the entire algebra `G →ᵇ ℝ` (`TauCeti.UCB.discreteAlgEquiv`),
-and additively `TauCeti.AddUCB A` is `A →ᵇ ℝ` (`TauCeti.AddUCB.discreteAlgEquiv`). The
-identification preserves the supremum norm, pointwise order, constants, and left and right
-translations. Since every function on a discrete space is continuous, this is the bounded-function
-space used for finitely additive probabilities and discrete invariant means.
+uniformity. Thus {name}`TauCeti.UCB` of $`G` is the entire algebra of bounded continuous functions
+from $`G` to $`\mathbb{R}` ({forward}`TauCeti.UCB.discreteAlgEquiv`), and additively
+{name}`TauCeti.AddUCB` of $`A` is the algebra of bounded continuous functions from $`A` to
+$`\mathbb{R}` ({forward}`TauCeti.AddUCB.discreteAlgEquiv`). The identification preserves the
+supremum norm, pointwise order, constants, and left and right translations. Since every function
+on a discrete space is continuous, this is the bounded-function space used for
+finitely additive probabilities and discrete invariant means.
 
-For the same reason, precomposition `f ↦ f ∘ r` with an arbitrary map `r : G → H` into a
-topological group sends `UCB H` to `UCB G`; this is `TauCeti.UCB.compRightAlgHomOfDiscrete r`.
-When `r` is equivariant along a homomorphism `φ : H →* G`, in the sense that
-`r (φ h * x) = h * r x`, the pullback intertwines `L_h` with `L_(φ h)`. Such maps arise as the
-retractions of a discrete group onto a subgroup along a choice of right coset representatives.
-The additive counterparts (`TauCeti.AddUCB.discreteAlgEquiv`,
-`TauCeti.AddUCB.discreteLinearIsometryEquiv`, and `TauCeti.AddUCB.compRightAlgHomOfDiscrete`)
-are generated via `to_additive`.
+For the same reason, precomposition $`f \mapsto f \circ r` with an arbitrary map $`r : G \to H` into
+a topological group sends {name}`TauCeti.UCB` of $`H` to {name}`TauCeti.UCB` of $`G`; this is
+{forward}`TauCeti.UCB.compRightAlgHomOfDiscrete` applied to $`r`. When $`r` is equivariant along a
+homomorphism $`\varphi` from $`H` to $`G` (a {name}`MonoidHom`), in the sense that
+$`r(\varphi(h) \cdot x) = h \cdot r(x)`, the pullback intertwines $`L_h` with $`L_{\varphi h}`. Such
+maps arise as the retractions of a discrete group onto a subgroup along a choice of right coset
+representatives. The additive counterparts ({forward}`TauCeti.AddUCB.discreteAlgEquiv`,
+{forward}`TauCeti.AddUCB.discreteLinearIsometryEquiv`, and
+{forward}`TauCeti.AddUCB.compRightAlgHomOfDiscrete`) are generated via
+{name (full := Mathlib.Tactic.ToAdditive.to_additive)}`to_additive`.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.1.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.1.
 -/
 
 public section
@@ -118,8 +125,8 @@ section CompRight
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- On a discrete group `G`, the pullback `f ↦ f ∘ r` along an arbitrary map `r : G → H`, as a
-unital algebra homomorphism from `UCB H` to `UCB G`. -/
+/-- On a discrete group {lean}`G`, the pullback $`f \mapsto f \circ r` along an arbitrary map
+$`r : G \to H`, as a unital algebra homomorphism from {lean}`UCB H` to {lean}`UCB G`. -/
 @[to_additive
   /-- On a discrete additive group `G`, the pullback `f ↦ f ∘ r` along an arbitrary map
   `r : G → H`, as a unital algebra homomorphism from `AddUCB H` to `AddUCB G`. -/]
@@ -132,8 +139,8 @@ def compRightAlgHomOfDiscrete (r : G → H) : UCB H →ₐ[ℝ] UCB G where
   map_add' _ _ := rfl
   commutes' _ := rfl
 
-/-- The pullback `f ∘ r` is the precomposition of `f` with `r`. -/
-@[to_additive /-- The pullback `f ∘ r` is the precomposition of `f` with `r`. -/]
+/-- The pullback $`f \circ r` is the precomposition of {lean}`f` with {lean}`r`. -/
+@[to_additive /-- The pullback $`f \circ r` is the precomposition of {lean}`f` with {lean}`r`. -/]
 theorem coe_compRightAlgHomOfDiscrete (r : G → H) (f : UCB H) :
     (compRightAlgHomOfDiscrete r f : G →ᵇ ℝ) =
       (f : H →ᵇ ℝ).compContinuous ⟨r, continuous_of_discreteTopology⟩ :=
@@ -145,7 +152,7 @@ theorem compRightAlgHomOfDiscrete_apply (r : G → H) (f : UCB H) (x : G) :
   (rfl)
 
 /-- Along a continuous homomorphism, the pullback out of a discrete group is the pullback
-`TauCeti.UCB.compRightAlgHom`. -/
+{name}`TauCeti.UCB.compRightAlgHom`. -/
 @[to_additive (attr := simp)
   /-- Along a continuous additive homomorphism, the pullback out of a discrete additive group is
   the pullback `TauCeti.AddUCB.compRightAlgHom`. -/]
@@ -159,7 +166,8 @@ theorem compRightAlgHomOfDiscrete_id :
     compRightAlgHomOfDiscrete (id : G → G) = AlgHom.id ℝ (UCB G) :=
   (compRightAlgHomOfDiscrete_coe (ContinuousMonoidHom.id G)).trans compRightAlgHom_id
 
-/-- Pulling back along `s` and then along `r` collapses to pulling back along `s ∘ r`. -/
+/-- Pulling back along {lean}`s` and then along {lean}`r` collapses to pulling back along
+$`s \circ r`. -/
 @[to_additive (attr := simp)
   /-- Pulling back along `s` and then along `r` collapses to pulling back along `s ∘ r`. -/]
 theorem compRightAlgHomOfDiscrete_comp_compRightAlgHomOfDiscrete {K : Type*} [Group K]
@@ -181,8 +189,9 @@ theorem norm_compRightAlgHomOfDiscrete_apply_le (r : G → H) (f : UCB H) :
   rw [AddSubgroupClass.coe_norm, AddSubgroupClass.coe_norm, coe_compRightAlgHomOfDiscrete]
   exact (f : H →ᵇ ℝ).norm_compContinuous_le _
 
-/-- If `r (φ h * x) = h * r x` for a homomorphism `φ : H →* G`, then the pullback along `r`
-intertwines left translation by `h` with left translation by `φ h`. -/
+/-- If $`r(\varphi(h) \cdot x) = h \cdot r(x)` for a homomorphism {lean}`φ : H →* G`, then the
+pullback along {lean}`r` intertwines left translation by {lean}`h` with left translation by
+{lean}`φ h`. -/
 theorem compRightAlgHomOfDiscrete_leftTranslation (φ : H →* G) {r : G → H}
     (hr : ∀ h x, r (φ h * x) = h * r x) (h : H) (f : UCB H) :
     compRightAlgHomOfDiscrete r (leftTranslation h f) =
@@ -217,8 +226,9 @@ theorem discreteAlgEquiv_symm_compContinuous_addRight (a : A) (f : A →ᵇ ℝ)
   ext x
   simp
 
-/-- If `r (φ b + x) = b + r x` for an additive homomorphism `φ : B →+ A`, then the pullback
-along `r` intertwines left translation by `b` with left translation by `φ b`. -/
+/-- If {lean}`∀ x, r (φ b + x) = b + r x` for an additive homomorphism {lean}`φ : B →+ A`, then the
+pullback along {lean}`r` intertwines left translation by {lean}`b` with left translation by
+{lean}`φ b`. -/
 theorem compRightAlgHomOfDiscrete_leftTranslation {B : Type*} [AddGroup B] [TopologicalSpace B]
     [IsTopologicalAddGroup B] (φ : B →+ A) {r : A → B}
     (hr : ∀ b x, r (φ b + x) = b + r x) (b : B) (f : AddUCB B) :

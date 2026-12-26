@@ -9,17 +9,21 @@ public import Mathlib.Algebra.Group.Action.Pointwise.Set.Basic
 public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.Algebra.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # Contact times for continuous additive actions
 
-For a continuous additive group action on a topological space, contact times of two closed
-sets are compact if the time domain and a set containing all contact positions are compact.
-The time type need only be topological. With a linear order and closed upper rays, a nonempty
-compact contact-time set has a greatest element by `IsCompact.exists_isGreatest`.
+For a continuous additive group action on a topological space, contact times of two closed sets are
+compact if the time domain and a set containing all contact positions are compact. The time type
+need only be topological. With a linear order and closed upper rays, a nonempty compact contact-time
+set has a greatest element by
+{name (scope := "Mathlib.Topology.Order.Compact")}`IsCompact.exists_isGreatest`.
 
 ## References
 
-* R. Brasca, [closed-barrier formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cfee5e52aa5576999d055c12bd0f004b0d7cba9f).
+* R. Brasca, [closed-barrier
+  formalization](https://github.com/riccardobrasca/ColdingMinicozziTheory/commit/cfee5e52aa5576999d055c12bd0f004b0d7cba9f).
 -/
 
 public section

@@ -14,25 +14,33 @@ import Mathlib.Analysis.Normed.Group.Uniform
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.MetricSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open-ideal membership from uniform norm bounds on finite modules
 
-Let `O` be a commutative ring with a compact topology and continuous subtraction, `T` a finite
-`O`-module, `G` any indexing type, and `E` a normed additive group with a continuous `O`-action.
-For any `O`-linear map `Φ : T →ₗ[O] (G → E)` with trivial kernel, every open ideal `I : Ideal O`
-admits `ε > 0` such that `∀ g, ‖Φ t g‖ ≤ ε` forces `t ∈ I • ⊤`
-(`LinearMap.exists_pos_mem_smul_top_of_forall_norm_le`).
+Let $`O` be a commutative ring with a compact topology and continuous subtraction, $`T` a finite
+$`O`-module, $`G` any indexing type, and $`E` a normed additive group with a continuous $`O`-action.
+For any $`O`-linear map $`\Phi \colon T \to (G \to E)` with trivial kernel, every open ideal $`I` of
+$`O` admits $`\varepsilon > 0` such that $`\forall g,\ \|\Phi(t)(g)\| \le \varepsilon` forces
+$`t \in I \cdot \top` ({forward}`LinearMap.exists_pos_mem_smul_top_of_forall_norm_le`).
 
-When `I = Ideal.span {a}` is an open principal ideal, this yields divisibility `∃ s : T, a • s = t`
-(`LinearMap.exists_pos_exists_smul_eq_of_forall_norm_le`).
+When $`I = (a)` ({name}`Ideal.span` of $`\{a\}`) is an open principal ideal, this yields
+divisibility $`\exists s \in T,\ a \cdot s = t`
+({forward}`LinearMap.exists_pos_exists_smul_eq_of_forall_norm_le`).
 
 ## Attribution
 
-Adapted and generalized from `New.Period.exists_pos_mem_pow_of_norm_trace_le` in
-`src/Lib/PadicHodge/Limit/CrystallineLimit.lean` of `grh-lean`
-(<https://github.com/lsernau/grh-lean> at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma bounding the norm of a period trace in
+[src/Lib/PadicHodge/Limit/CrystallineLimit.lean][CrystallineLimit] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) ({url}`https://github.com/lsernau/grh-lean`
+at commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
+
+[CrystallineLimit]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Limit/CrystallineLimit.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,10 +49,11 @@ namespace LinearMap
 
 open scoped Topology
 
-/-- For a finite module `T` over a commutative ring `O` with a compact topology and continuous
-subtraction, any indexing type `G`, a normed additive group `E` with continuous `O`-action, and an
-`O`-linear map `Φ : T →ₗ[O] (G → E)` with trivial kernel, every open ideal `I : Ideal O` admits
-`ε > 0` such that `∀ g, ‖Φ t g‖ ≤ ε` forces `t ∈ I • ⊤`. -/
+/-- For a finite module {lean}`T` over a commutative ring {lean}`O` with a compact topology and
+continuous subtraction, any indexing type {lean}`G`, a normed additive group {lean}`E` with
+continuous {lean}`O`-action, and an {lean}`O`-linear map {lean}`Φ : T →ₗ[O] (G → E)` with trivial
+kernel, every open ideal {lean}`I : Ideal O` admits $`\varepsilon > 0` such that
+$`\forall g,\ \|\Phi(t)(g)\| \le \varepsilon` forces $`t \in I \cdot \top`. -/
 theorem exists_pos_mem_smul_top_of_forall_norm_le
     {O G E T : Type*} [CommRing O] [TopologicalSpace O] [CompactSpace O] [ContinuousSub O]
     [NormedAddCommGroup E] [Module O E] [ContinuousSMul O E]
@@ -83,9 +92,9 @@ theorem exists_pos_mem_smul_top_of_forall_norm_le
     obtain ⟨x, rfl⟩ := hπ t
     exact hsu (fun g hg ↦ absurd ⟨g, hs.mem_toFinset.mpr hg⟩ hne) x rfl
 
-/-- Principal-ideal specialization of `LinearMap.exists_pos_mem_smul_top_of_forall_norm_le`:
-when `Ideal.span {a}` is open in `O`, uniformly small values of `Φ t` force divisibility by `a`
-in `T`. -/
+/-- Principal-ideal specialization of {name}`LinearMap.exists_pos_mem_smul_top_of_forall_norm_le`:
+when {lean}`Ideal.span {a}` is open in {lean}`O`, uniformly small values of $`\Phi t` force
+divisibility by {lean}`a` in {lean}`T`. -/
 theorem exists_pos_exists_smul_eq_of_forall_norm_le
     {O G E T : Type*} [CommRing O] [TopologicalSpace O] [CompactSpace O] [ContinuousSub O]
     [NormedAddCommGroup E] [Module O E] [ContinuousSMul O E]

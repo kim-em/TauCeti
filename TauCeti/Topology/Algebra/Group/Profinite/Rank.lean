@@ -9,72 +9,79 @@ public import Mathlib.SetTheory.Cardinal.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Generation
 import Mathlib.Topology.Separation.Connected
 import TauCeti.GroupTheory.Schreier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topological generator rank of a profinite group
 
-The **topological generator rank** `topologicalGeneratorRank G` of a topological group `G` is the
-least cardinality of a subset that converges to `1` and generates a dense subgroup. Convergence to
-`1` is not decoration: without it the invariant is the least cardinality of a dense subgroup, which
-is the wrong notion for a profinite group. A product of continuum many copies of `ℤ/p` has a
-countable dense subgroup, yet every generating set converging to `1` has cardinality `2 ^ ℵ₀`,
-which is the number the Frattini quotient and every later rank formula see.
+The *topological generator rank* {forward}`TauCeti.topologicalGeneratorRank` of a topological
+group $`G` is the least cardinality of a subset that converges to $`1` and generates a dense
+subgroup. Convergence to
+$`1` is not decoration: without it the invariant is the least cardinality of a dense subgroup, which
+is the wrong notion for a profinite group. A product of continuum many copies of $`\mathbb{Z}/p` has
+a countable dense subgroup, yet every generating set converging to $`1` has cardinality
+{forward_lean}`2 ^ ℵ₀`, which is the number the Frattini quotient and every later rank formula see.
 
-For a profinite `G` the family being minimized over is nonempty — that is
-`TauCeti.exists_convergesToOne_topologicallyGenerates` — so the infimum is attained, cardinals
+For a profinite $`G` the family being minimized over is nonempty — that is
+{name}`TauCeti.exists_convergesToOne_topologicallyGenerates` — so the infimum is attained, cardinals
 being well-ordered. Attainment is what all the theorems below run on: an isomorphism-invariant,
 surjection-monotone cardinal whose finiteness is exactly
-`TauCeti.IsTopologicallyFinitelyGenerated`.
+{name}`TauCeti.IsTopologicallyFinitelyGenerated`.
 
-Alongside it sits the natural-number accessor `topologicalGeneratorRankNat G h`, the least
-cardinality of a *finite* topological generating set, available exactly when `G` is topologically
-finitely generated. Every numerical rank statement — Schreier-type bounds, deficiencies, Euler
-formulas, anything that subtracts ranks — is about the accessor rather than about the cardinal,
-and `TauCeti.topologicalGeneratorRankNat_eq_topologicalGeneratorRank` is what ties the two
-together. A comparison of the cardinal ranks of two groups is stated in `Cardinal.lift` form, so
-that the groups need not share a universe, with the same-universe form derived from it. The
-accessor needs no compactness and no convergence condition, since a finite set converges to `1`
-in any topological group; compactness enters only through the comparison with the cardinal
-rank.
+Alongside it sits the natural-number accessor {forward}`TauCeti.topologicalGeneratorRankNat` applied
+to $`G` and a proof $`h` that $`G` is topologically finitely generated, the least cardinality of a
+_finite_ topological generating set, available exactly when $`G` is topologically finitely
+generated. Every numerical rank statement — Schreier-type bounds, deficiencies, Euler formulas,
+anything that subtracts ranks — is about the accessor rather than about the cardinal, and
+{forward}`TauCeti.topologicalGeneratorRankNat_eq_topologicalGeneratorRank` is what ties the two
+together. A comparison of the cardinal ranks of two groups is stated in {name}`Cardinal.lift` form,
+so that the groups need not share a universe, with the same-universe form derived from it. The
+accessor needs no compactness and no convergence condition, since a finite set converges to $`1` in
+any topological group; compactness enters only through the comparison with the cardinal rank.
 
 ## Main definitions
 
-* `TauCeti.topologicalGeneratorRank`: the least cardinality of a topological generating set
-  converging to `1`.
-* `TauCeti.topologicalGeneratorRankNat`: the least cardinality of a finite topological generating
-  set, for a topologically finitely generated group.
+* {forward}`TauCeti.topologicalGeneratorRank`: the least cardinality of a topological generating set
+  converging to $`1`.
+* {forward}`TauCeti.topologicalGeneratorRankNat`: the least cardinality of a finite topological
+  generating set, for a topologically finitely generated group.
 
 ## Main results
 
-* `TauCeti.topologicalGeneratorRank_le`: a topological generating set converging to `1` bounds the
-  rank by its cardinality.
-* `TauCeti.lift_topologicalGeneratorRank_congr`, `TauCeti.topologicalGeneratorRank_congr`: the
-  rank is invariant under a topological group isomorphism, with no compactness needed.
-* `TauCeti.exists_convergesToOne_mk_eq_topologicalGeneratorRank`: in a profinite group the
+* {forward}`TauCeti.topologicalGeneratorRank_le`: a topological generating set converging to $`1`
+  bounds the rank by its cardinality.
+* {forward}`TauCeti.lift_topologicalGeneratorRank_congr`,
+  {forward}`TauCeti.topologicalGeneratorRank_congr`: the rank is invariant under a topological group
+  isomorphism, with no compactness needed.
+* {forward}`TauCeti.exists_convergesToOne_mk_eq_topologicalGeneratorRank`: in a profinite group the
   infimum is attained.
-* `TauCeti.lift_topologicalGeneratorRank_le_of_surjective`,
-  `TauCeti.topologicalGeneratorRank_le_of_surjective`,
-  `TauCeti.topologicalGeneratorRank_quotient_le`: a continuous surjection does not raise the rank.
-* `TauCeti.topologicalGeneratorRank_lt_aleph0_iff`: the rank is finite exactly under topological
-  finite generation.
-* `TauCeti.topologicalGeneratorRank_eq_zero_iff`: the rank vanishes exactly on the trivial group;
-  `TauCeti.topologicalGeneratorRankNat_of_subsingleton` is the accessor form of one direction.
-* `TauCeti.topologicalGeneratorRankNat_le_of_surjective`,
-  `TauCeti.topologicalGeneratorRankNat_congr`: the accessor does not increase along a continuous
-  surjection and is invariant under a topological group isomorphism.
-* `TauCeti.topologicalGeneratorRankNat_le_of_openSubgroup_of_finiteIndex`,
-  `TauCeti.topologicalGeneratorRankNat_le_of_openSubgroup`: **the Schreier bound**
-  `d(U) ≤ 1 + [G : U] * (d(G) - 1)` for an open subgroup `U` of finite index, in particular for
-  every open subgroup of a compact group.
-* `TauCeti.topologicalGeneratorRankNat_eq_topologicalGeneratorRank`: the accessor computes the
-  cardinal rank whenever it is available.
-* `TauCeti.topologicalGeneratorRankNat_eq_rank`: on a discrete group the accessor is Mathlib's
-  `Group.rank`.
+* {forward}`TauCeti.lift_topologicalGeneratorRank_le_of_surjective`,
+  {forward}`TauCeti.topologicalGeneratorRank_le_of_surjective`,
+  {forward}`TauCeti.topologicalGeneratorRank_quotient_le`: a continuous surjection does not raise
+  the rank.
+* {forward}`TauCeti.topologicalGeneratorRank_lt_aleph0_iff`: the rank is finite exactly under
+  topological finite generation.
+* {forward}`TauCeti.topologicalGeneratorRank_eq_zero_iff`: the rank vanishes exactly on the trivial
+  group; {forward}`TauCeti.topologicalGeneratorRankNat_of_subsingleton` is the accessor form of one
+  direction.
+* {forward}`TauCeti.topologicalGeneratorRankNat_le_of_surjective`,
+  {forward}`TauCeti.topologicalGeneratorRankNat_congr`: the accessor does not increase along a
+  continuous surjection and is invariant under a topological group isomorphism.
+* {forward}`TauCeti.topologicalGeneratorRankNat_le_of_openSubgroup_of_finiteIndex`,
+  {forward}`TauCeti.topologicalGeneratorRankNat_le_of_openSubgroup`: *the Schreier bound*
+  $`d(U) \le 1 + [G : U] \cdot (d(G) - 1)` for an open subgroup $`U` of finite index, in particular
+  for every open subgroup of a compact group.
+* {forward}`TauCeti.topologicalGeneratorRankNat_eq_topologicalGeneratorRank`: the accessor computes
+  the cardinal rank whenever it is available.
+* {forward}`TauCeti.topologicalGeneratorRankNat_eq_rank`: on a discrete group the accessor is
+  Mathlib's {name}`Group.rank`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.6; Proposition 2.6.2 for the existence
-  of a generating set converging to `1`; Corollary 3.6.3 for the Schreier bound.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.6; Proposition 2.6.2 for the existence
+  of a generating set converging to $`1`; Corollary 3.6.3 for the Schreier bound.
 -/
 
 public section
@@ -89,34 +96,35 @@ section Defs
 
 variable (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- The **topological generator rank** of a topological group: the least cardinality of a subset
-that converges to `1` and generates a dense subgroup. For a profinite group the family is
-nonempty (`TauCeti.exists_convergesToOne_topologicallyGenerates`), so the infimum is attained;
-for a group with no such generating set the empty infimum makes the rank `0`, and every theorem
+/-- The *topological generator rank* of a topological group: the least cardinality of a subset
+that converges to $`1` and generates a dense subgroup. For a profinite group the family is
+nonempty ({name}`TauCeti.exists_convergesToOne_topologicallyGenerates`), so the infimum is attained;
+for a group with no such generating set the empty infimum makes the rank $`0`, and every theorem
 below assumes what it needs. -/
 noncomputable def topologicalGeneratorRank : Cardinal.{u} :=
   ⨅ s : {s : Set G // ConvergesToOne s ∧ (Subgroup.closure s).topologicalClosure = ⊤},
     #(s.val : Set G)
 
 /-- The defining equation of the topological generator rank: the body of
-`TauCeti.topologicalGeneratorRank` is not exposed, so unfolding it goes through this lemma. -/
+{name}`TauCeti.topologicalGeneratorRank` is not exposed, so unfolding it goes through this lemma. -/
 theorem topologicalGeneratorRank_def :
     topologicalGeneratorRank G =
       ⨅ s : {s : Set G // ConvergesToOne s ∧ (Subgroup.closure s).topologicalClosure = ⊤},
         #(s.val : Set G) := by
   rw [topologicalGeneratorRank]
 
-/-- The **natural-number topological generator rank** of a topologically finitely generated
+/-- The *natural-number topological generator rank* of a topologically finitely generated
 topological group: the least cardinality of a finite topological generating set. This is the
 accessor every numerical rank statement uses; it agrees with the cardinal-valued
-`TauCeti.topologicalGeneratorRank` on a profinite group by
-`TauCeti.topologicalGeneratorRankNat_eq_topologicalGeneratorRank`. -/
+{name}`TauCeti.topologicalGeneratorRank` on a profinite group by
+{forward}`TauCeti.topologicalGeneratorRankNat_eq_topologicalGeneratorRank`. -/
 noncomputable def topologicalGeneratorRankNat (_h : IsTopologicallyFinitelyGenerated G) : ℕ :=
   sInf {n : ℕ | ∃ s : Finset G,
     s.card = n ∧ (Subgroup.closure (s : Set G)).topologicalClosure = ⊤}
 
 /-- The defining equation of the natural-number topological generator rank: the body of
-`TauCeti.topologicalGeneratorRankNat` is not exposed, so unfolding it goes through this lemma. -/
+{name}`TauCeti.topologicalGeneratorRankNat` is not exposed, so unfolding it goes through this lemma.
+-/
 theorem topologicalGeneratorRankNat_def (h : IsTopologicallyFinitelyGenerated G) :
     topologicalGeneratorRankNat G h =
       sInf {n : ℕ | ∃ s : Finset G,
@@ -127,7 +135,7 @@ end Defs
 
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- A topological generating set converging to `1` bounds the topological generator rank by its
+/-- A topological generating set converging to $`1` bounds the topological generator rank by its
 cardinality. -/
 theorem topologicalGeneratorRank_le {s : Set G} (hs : ConvergesToOne s)
     (hgen : (Subgroup.closure s).topologicalClosure = ⊤) :
@@ -142,11 +150,11 @@ section Congr
 variable {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
 /-- Topologically isomorphic groups have the same topological generator rank: an isomorphism
-carries the generating sets converging to `1` of one group bijectively onto those of the other, so
+carries the generating sets converging to $`1` of one group bijectively onto those of the other, so
 the two infima are taken over the same cardinals. No compactness is needed, the empty case
-included: if neither group has such a generating set both ranks are the empty infimum `0`. The two
-groups need not share a universe, so the comparison is between `Cardinal.lift`s;
-`TauCeti.topologicalGeneratorRank_congr` is the same-universe form. -/
+included: if neither group has such a generating set both ranks are the empty infimum $`0`. The two
+groups need not share a universe, so the comparison is between {name}`Cardinal.lift`s;
+{forward}`TauCeti.topologicalGeneratorRank_congr` is the same-universe form. -/
 theorem lift_topologicalGeneratorRank_congr (e : G ≃ₜ* H) :
     Cardinal.lift.{v} (topologicalGeneratorRank G)
       = Cardinal.lift.{u} (topologicalGeneratorRank H) := by
@@ -186,9 +194,9 @@ section Profinite
 variable {H : Type v} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
 variable (G) in
-/-- In a profinite group the infimum defining the topological generator rank is **attained**:
-some topological generating set converging to `1` has exactly that cardinality. The family is
-nonempty by `TauCeti.exists_convergesToOne_topologicallyGenerates` and the cardinals are
+/-- In a profinite group the infimum defining the topological generator rank is *attained*:
+some topological generating set converging to $`1` has exactly that cardinality. The family is
+nonempty by {name}`TauCeti.exists_convergesToOne_topologicallyGenerates` and the cardinals are
 well-ordered. -/
 theorem exists_convergesToOne_mk_eq_topologicalGeneratorRank [CompactSpace G]
     [TotallyDisconnectedSpace G] :
@@ -204,12 +212,12 @@ theorem exists_convergesToOne_mk_eq_topologicalGeneratorRank [CompactSpace G]
   rw [topologicalGeneratorRank_def]
   exact hs
 
-/-- A continuous surjective homomorphism cannot raise the topological generator rank: the image
-of a topological generating set converging to `1` is one again. The source and the target need
-not share a universe, so the comparison is between `Cardinal.lift`s;
-`TauCeti.topologicalGeneratorRank_le_of_surjective` is the same-universe form. Compactness of the
-source is what supplies the generating set that is pushed forward: a group admitting no set
-converging to `1` at all has rank `0` by the empty infimum, while its quotients can have positive
+/-- A continuous surjective homomorphism cannot raise the topological generator rank: the image of a
+topological generating set converging to $`1` is one again. The source and the target need not share
+a universe, so the comparison is between {name}`Cardinal.lift`s;
+{forward}`TauCeti.topologicalGeneratorRank_le_of_surjective` is the same-universe form. Compactness
+of the source is what supplies the generating set that is pushed forward: a group admitting no set
+converging to $`1` at all has rank $`0` by the empty infimum, while its quotients can have positive
 rank, so the hypothesis is not decoration. -/
 theorem lift_topologicalGeneratorRank_le_of_surjective [CompactSpace G]
     [TotallyDisconnectedSpace G] (f : G →* H) (hf : Continuous f)
@@ -291,14 +299,14 @@ theorem topologicalGeneratorRankNat_le (h : IsTopologicallyFinitelyGenerated G) 
   rw [topologicalGeneratorRankNat_def]
   exact Nat.sInf_le ⟨s, rfl, hs⟩
 
-/-- The natural-number topological generator rank of the trivial group is `0`: the empty set
+/-- The natural-number topological generator rank of the trivial group is $`0`: the empty set
 generates it. -/
 @[simp]
 theorem topologicalGeneratorRankNat_of_subsingleton [Subsingleton G]
     (h : IsTopologicallyFinitelyGenerated G) : topologicalGeneratorRankNat G h = 0 :=
   Nat.le_zero.mp (topologicalGeneratorRankNat_le h (s := ∅) (Subsingleton.elim _ _))
 
-/-- The infimum defining the natural-number topological generator rank is **attained**: some
+/-- The infimum defining the natural-number topological generator rank is *attained*: some
 finite topological generating set has exactly that cardinality. -/
 theorem exists_finset_card_eq_topologicalGeneratorRankNat
     (h : IsTopologicallyFinitelyGenerated G) :
@@ -328,13 +336,13 @@ theorem topologicalGeneratorRankNat_le_of_surjective (f : G →* H) (hf : Contin
     _ ≤ s.card := Finset.card_image_le
     _ = topologicalGeneratorRankNat G hG := hcard
 
-/-- **The Schreier bound.** Let `U` be an open subgroup of finite index in a topologically
-finitely generated topological group `G`. Then `U` is topologically finitely generated
-(`TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup_of_finiteIndex`), and
-`d(U) ≤ 1 + [G : U] * (d(G) - 1)`, with subtraction in `ℕ`. This is the topological form of
-Schreier's index formula `Subgroup.rank_le_one_add_index_mul_rank_sub_one`. The bound is sharp:
-finite-index subgroups of nontrivial finitely generated discrete free groups attain it, by the
-Nielsen–Schreier theorem. -/
+/-- *The Schreier bound.* Let {lean}`U` be an open subgroup of finite index in a topologically
+finitely generated topological group {lean}`G`. Then {lean}`U` is topologically finitely generated
+({name}`TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup_of_finiteIndex`), and
+$`d(U) \le 1 + [G : U] \cdot (d(G) - 1)`, with subtraction in $`\mathbb{N}`. This is the topological
+form of Schreier's index formula {name}`Subgroup.rank_le_one_add_index_mul_rank_sub_one`. The bound
+is sharp: finite-index subgroups of nontrivial finitely generated discrete free groups attain it, by
+the Nielsen–Schreier theorem. -/
 theorem topologicalGeneratorRankNat_le_of_openSubgroup_of_finiteIndex
     (hG : IsTopologicallyFinitelyGenerated G) (U : OpenSubgroup G) [U.toSubgroup.FiniteIndex] :
     topologicalGeneratorRankNat U.toSubgroup (hG.of_openSubgroup_of_finiteIndex U) ≤
@@ -371,10 +379,10 @@ theorem topologicalGeneratorRankNat_le_of_openSubgroup_of_finiteIndex
     _ ≤ 1 + U.toSubgroup.index * (s.card - 1) := hTcard ▸ hK
     _ = 1 + U.toSubgroup.index * (topologicalGeneratorRankNat G hG - 1) := by rw [hcard]
 
-/-- **The Schreier bound for open subgroups of a compact group.** Every open subgroup `U` of a
-topologically finitely generated compact group `G` is topologically finitely generated
-(`TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup`), with
-`d(U) ≤ 1 + [G : U] * (d(G) - 1)`. -/
+/-- *The Schreier bound for open subgroups of a compact group.* Every open subgroup {lean}`U` of a
+topologically finitely generated compact group {lean}`G` is topologically finitely generated
+({name}`TauCeti.IsTopologicallyFinitelyGenerated.of_openSubgroup`), with
+$`d(U) \le 1 + [G : U] \cdot (d(G) - 1)`. -/
 theorem topologicalGeneratorRankNat_le_of_openSubgroup [CompactSpace G]
     (hG : IsTopologicallyFinitelyGenerated G) (U : OpenSubgroup G) :
     topologicalGeneratorRankNat U.toSubgroup (hG.of_openSubgroup U) ≤
@@ -415,9 +423,9 @@ theorem topologicalGeneratorRankNat_eq_topologicalGeneratorRank
     refine le_trans (topologicalGeneratorRank_le u.finite_toSet.convergesToOne hugen) ?_
     simp
 
-/-- On a discrete group the natural-number topological generator rank is Mathlib's `Group.rank`:
-in a discrete group every subgroup is its own topological closure, so a dense subgroup is the
-whole group and the two infima range over the same generating sets. -/
+/-- On a discrete group the natural-number topological generator rank is Mathlib's
+{name}`Group.rank`: in a discrete group every subgroup is its own topological closure, so a dense
+subgroup is the whole group and the two infima range over the same generating sets. -/
 theorem topologicalGeneratorRankNat_eq_rank [DiscreteTopology G] [Group.FG G]
     (h : IsTopologicallyFinitelyGenerated G) :
     topologicalGeneratorRankNat G h = Group.rank G := by

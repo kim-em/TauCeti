@@ -10,57 +10,65 @@ public import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Automorphism
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Basic
 import TauCeti.Data.Fin.PartialProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Peripheral automorphisms of exponent `-1`
+# Peripheral automorphisms of exponent $`-1`
 
-Let `F` be a free pro-`p` group of rank `r` with basis `x_0, …, x_{r-1}` and cusp
-`z = (x_0 ⋯ x_{r-1})⁻¹`, and write `P_i := x_0 ⋯ x_{i-1}` for the initial products of the basis
-(Mathlib's `Fin.partialProd`). This file constructs explicit peripheral automorphisms of exponent
-`-1`.
+Let $`F` be a free pro-$`p` group of rank $`r` with basis $`x_0, \ldots, x_{r-1}` and cusp
+$`z = (x_0 \cdots x_{r-1})^{-1}`, and write $`P_i := x_0 \cdots x_{i-1}` for the initial products of
+the basis (Mathlib's {name}`Fin.partialProd`). This file constructs explicit peripheral
+automorphisms of exponent $`-1`.
 
-* **The reflection.** The continuous automorphism `reflect` with
-  `x_i ↦ P_i * x_i⁻¹ * P_i⁻¹` inverts every initial product `P_i`, in particular the full product
-  `x_0 ⋯ x_{r-1}`, so it sends the cusp to its inverse on the nose. It is therefore peripheral of
-  exponent `-1` in every rank, with conjugator `P_i⁻¹` on `x_i` and `1` on the cusp, and it is an
-  involution.
-* **The rank-two inversion.** In rank two, every automorphism inverting both basis elements is
-  also peripheral of exponent `-1`: it sends `z = (x_0 x_1)⁻¹` to
-  `x_1 x_0 = x_0⁻¹ * z⁻¹ * x_0`, with conjugator `x_0` on the cusp.
-* **Inversion fails in rank at least three.** For `r ≥ 3`, no automorphism inverting every basis
-  element is peripheral, for any exponent. It sends `z` to `(x_0⁻¹ ⋯ x_{r-1}⁻¹)⁻¹`, and the
-  continuous homomorphism to the Heisenberg group over `𝔽_p` with `x_0 ↦ a`, `x_1 ↦ b`,
-  `x_2 ↦ (a b)⁻¹` and `x_i ↦ 1` for `i ≥ 3`, where `a` and `b` do not commute, kills `z` but
-  not its image: the latter maps to `(a b)⁻¹ b a ≠ 1`.
+* *The reflection.* The continuous automorphism
+  {forward (full := TauCeti.Peripheral.reflect)}`reflect` with
+  $`x_i \mapsto P_i \cdot x_i^{-1} \cdot P_i^{-1}` inverts every initial product $`P_i`, in
+  particular the full product $`x_0 \cdots x_{r-1}`, so it sends the cusp to its inverse on the
+  nose. It is therefore peripheral of exponent $`-1` in every rank, with conjugator $`P_i^{-1}` on
+  $`x_i` and $`1` on the cusp, and it is an involution.
+* *The rank-two inversion.* In rank two, every automorphism inverting both basis elements is
+  also peripheral of exponent $`-1`: it sends $`z = (x_0 x_1)^{-1}` to
+  $`x_1(x_0) = x_0^{-1} \cdot z^{-1} \cdot x_0`, with conjugator $`x_0` on the cusp.
+* *Inversion fails in rank at least three.* For $`r \ge 3`, no automorphism inverting every basis
+  element is peripheral, for any exponent. It sends $`z` to $`(x_0^{-1} \cdots x_{r-1}^{-1})^{-1}`,
+  and the continuous homomorphism to the Heisenberg group over $`\mathbb{F}_p` with
+  $`x_0 \mapsto a`, $`x_1 \mapsto b`, $`x_2 \mapsto (a b)^{-1}` and $`x_i \mapsto 1` for $`i \ge 3`,
+  where $`a` and $`b` do not commute, kills $`z` but not its image: the latter maps to
+  $`(a b)^{-1} b a \ne 1`.
 
-Automorphisms with prescribed values on the basis exist by the automorphism criterion for
-conjugated unit powers (`TauCeti.IsProP.exists_continuousAut_apply_eq_conj_padicPow_const`), and
-they are unique since the basis generates `F` topologically.
+Automorphisms with prescribed values on the basis exist by the automorphism criterion for conjugated
+unit powers ({name}`TauCeti.IsProP.exists_continuousAut_apply_eq_conj_padicPow_const`), and they are
+unique since the basis generates $`F` topologically.
 
 ## Main definitions
 
-* `TauCeti.Peripheral.reflect`: the reflection `x_i ↦ P_i * x_i⁻¹ * P_i⁻¹`.
+* {forward}`TauCeti.Peripheral.reflect`: the reflection
+  $`x_i \mapsto P_i \cdot x_i^{-1} \cdot P_i^{-1}`.
 
 ## Main results
 
-* `TauCeti.Peripheral.reflect_basis`, `TauCeti.Peripheral.eq_reflect_iff`: the values of the
-  reflection on the basis, which characterize it.
-* `TauCeti.Peripheral.reflect_partialProd`, `TauCeti.Peripheral.reflect_cusp`: the reflection
-  inverts every initial product of the basis and the cusp. Its simp normal form, after
-  `TauCeti.Peripheral.map_cusp`, is `TauCeti.Peripheral.cusp_reflect_comp_basis`.
-* `TauCeti.Peripheral.reflect_mul_reflect`: the reflection is an involution.
-* `TauCeti.Peripheral.isPeripheralAut_reflect`: the reflection is peripheral of exponent `-1`.
-* `TauCeti.Peripheral.isPeripheralAut_of_apply_basis_eq_inv_two`: in rank two such an
-  automorphism is peripheral of exponent `-1`, with cusp conjugator `x_0`
-  (`TauCeti.Peripheral.apply_cusp_of_apply_basis_eq_inv_two`).
-* `TauCeti.Peripheral.exists_inversion_two`: the rank-two inversion exists, with these properties.
-* `TauCeti.Peripheral.not_isPeripheralAut_of_apply_basis_eq_inv`: in rank at least three it is
-  peripheral of no exponent.
+* {forward}`TauCeti.Peripheral.reflect_basis`, {forward}`TauCeti.Peripheral.eq_reflect_iff`: the
+  values of the reflection on the basis, which characterize it.
+* {forward}`TauCeti.Peripheral.reflect_partialProd`, {forward}`TauCeti.Peripheral.reflect_cusp`: the
+  reflection inverts every initial product of the basis and the cusp. Its simp normal form, after
+  {name}`TauCeti.Peripheral.map_cusp`, is {forward}`TauCeti.Peripheral.cusp_reflect_comp_basis`.
+* {forward}`TauCeti.Peripheral.reflect_mul_reflect`: the reflection is an involution.
+* {forward}`TauCeti.Peripheral.isPeripheralAut_reflect`: the reflection is peripheral of exponent
+  $`-1`.
+* {forward}`TauCeti.Peripheral.isPeripheralAut_of_apply_basis_eq_inv_two`: in rank two such an
+  automorphism is peripheral of exponent $`-1`, with cusp conjugator $`x_0`
+  ({forward}`TauCeti.Peripheral.apply_cusp_of_apply_basis_eq_inv_two`).
+* {forward}`TauCeti.Peripheral.exists_inversion_two`: the rank-two inversion exists, with these
+  properties.
+* {forward}`TauCeti.Peripheral.not_isPeripheralAut_of_apply_basis_eq_inv`: in rank at least three it
+  is peripheral of no exponent.
 
 ## References
 
 * Y. Ihara, "Braids, Galois groups, and some arithmetic functions", Proc. ICM Kyoto 1990,
-  99–120, for peripheral automorphisms of free pro-`p` groups of rank two, among them the one
+  99–120, for peripheral automorphisms of free pro-$`p` groups of rank two, among them the one
   attached to complex conjugation.
 -/
 
@@ -77,14 +85,15 @@ variable {p r : ℕ} [Fact p.Prime] {F : Type*} [Group F] [TopologicalSpace F]
 
 section Reflection
 
-/-- **The reflection.** The continuous automorphism of `F` sending each basis element `x_i` to
-`P_i * x_i⁻¹ * P_i⁻¹`, where `P_i = x_0 ⋯ x_{i-1}` is the initial product of the basis. It is
-characterized by its values on the basis (`TauCeti.Peripheral.eq_reflect_iff`). -/
+/-- *The reflection.* The continuous automorphism of {lean}`F` sending each basis element $`x_i` to
+$`P_i \cdot x_i^{-1} \cdot P_i^{-1}`, where $`P_i = x_0 \cdots x_{i-1}` is the initial product of
+the basis. It is characterized by its values on the basis
+({forward}`TauCeti.Peripheral.eq_reflect_iff`). -/
 noncomputable def reflect (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) : ContinuousAut F :=
   (hF.exists_continuousAut_apply_eq_conj_padicPow_const e (-1)
     fun i ↦ (partialProd (basis e) i.castSucc)⁻¹).choose
 
-/-- The reflection sends `x_i` to `P_i * x_i⁻¹ * P_i⁻¹`. -/
+/-- The reflection sends $`x_i` to $`P_i \cdot x_i^{-1} \cdot P_i^{-1}`. -/
 @[simp]
 theorem reflect_basis (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (i : Fin r) :
     reflect hF e (basis e i) =
@@ -96,8 +105,8 @@ theorem reflect_basis (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (i : 
   rw [reflect, h]
   simp
 
-/-- A continuous automorphism of `F` is the reflection exactly when it sends every basis element
-`x_i` to `P_i * x_i⁻¹ * P_i⁻¹`. -/
+/-- A continuous automorphism of {lean}`F` is the reflection exactly when it sends every basis
+element $`x_i` to $`P_i \cdot x_i^{-1} \cdot P_i^{-1}`. -/
 theorem eq_reflect_iff (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (φ : ContinuousAut F) :
     φ = reflect hF e ↔ ∀ i, φ (basis e i) =
       partialProd (basis e) i.castSucc * (basis e i)⁻¹ * (partialProd (basis e) i.castSucc)⁻¹ :=
@@ -107,7 +116,7 @@ theorem eq_reflect_iff (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (φ 
         fun i ↦
         (h i).trans (reflect_basis hF e i).symm)⟩
 
-/-- The reflection inverts every initial product `P_j = x_0 ⋯ x_{j-1}` of the basis. -/
+/-- The reflection inverts every initial product $`P_j = x_0 \cdots x_{j-1}` of the basis. -/
 @[simp]
 theorem reflect_partialProd (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (j : Fin (r + 1)) :
     reflect hF e (partialProd (basis e) j) = (partialProd (basis e) j)⁻¹ := by
@@ -129,13 +138,14 @@ theorem reflect_cusp (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) :
   rw [cusp_def, map_inv, ← hlast, reflect_partialProd]
 
 /-- The cusp of the reflected basis is the inverse of the cusp. This is the simp normal form of
-`TauCeti.Peripheral.reflect_cusp`, whose left-hand side `TauCeti.Peripheral.map_cusp` rewrites. -/
+{name}`TauCeti.Peripheral.reflect_cusp`, whose left-hand side {name}`TauCeti.Peripheral.map_cusp`
+rewrites. -/
 @[simp]
 theorem cusp_reflect_comp_basis (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) :
     cusp (reflect hF e ∘ basis e) = (cusp (basis e))⁻¹ := by
   rw [← map_cusp, reflect_cusp]
 
-/-- **The reflection is an involution.** -/
+/-- *The reflection is an involution.* -/
 @[simp]
 theorem reflect_mul_reflect (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) :
     reflect hF e * reflect hF e = 1 :=
@@ -150,7 +160,7 @@ theorem inv_reflect (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) :
     (reflect hF e)⁻¹ = reflect hF e :=
   inv_eq_of_mul_eq_one_right (reflect_mul_reflect hF e)
 
-/-- **The reflection is peripheral of exponent `-1`**, with conjugator `P_i⁻¹` on `x_i` and `1`
+/-- *The reflection is peripheral of exponent $`-1`*, with conjugator $`P_i^{-1}` on $`x_i` and $`1`
 on the cusp. -/
 theorem isPeripheralAut_reflect (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) :
     IsPeripheralAut hF (basis e) (-1) (reflect hF e) :=
@@ -163,15 +173,15 @@ section Inversion
 
 omit [Fact p.Prime] [IsTopologicalGroup F] [CompactSpace F] [TotallyDisconnectedSpace F] in
 /-- In rank two, an automorphism inverting both basis elements sends the cusp
-`z = (x_0 x_1)⁻¹` to `x_1 x_0 = x_0⁻¹ * z⁻¹ * x_0`. -/
+$`z = (x_0 x_1)^{-1}` to $`x_1(x_0) = x_0^{-1} \cdot z^{-1} \cdot x_0`. -/
 theorem apply_cusp_of_apply_basis_eq_inv_two (e : F ≃ₜ* freeProP p (Fin 2))
     {φ : ContinuousAut F} (hφ : ∀ i, φ (basis e i) = (basis e i)⁻¹) :
     φ (cusp (basis e)) = (basis e 0)⁻¹ * (cusp (basis e))⁻¹ * basis e 0 := by
   rw [cusp_def, map_inv]
   simp [List.ofFn_succ, hφ]
 
-/-- **The rank-two inversion is peripheral.** In rank two, an automorphism inverting both basis
-elements is peripheral of exponent `-1`, with conjugator `1` on the basis and `x_0` on the
+/-- *The rank-two inversion is peripheral.* In rank two, an automorphism inverting both basis
+elements is peripheral of exponent $`-1`, with conjugator $`1` on the basis and $`x_0` on the
 cusp. -/
 theorem isPeripheralAut_of_apply_basis_eq_inv_two (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin 2)) {φ : ContinuousAut F}
@@ -180,9 +190,9 @@ theorem isPeripheralAut_of_apply_basis_eq_inv_two (hF : IsProP p F)
   isPeripheralAut_of_apply_eq_conj hF (c := 1) (d := basis e 0) (fun i ↦ by simp [hφ])
     (by simp [apply_cusp_of_apply_basis_eq_inv_two e hφ])
 
-/-- **The rank-two inversion.** In rank two, some continuous automorphism inverts both basis
-elements. It sends the cusp `z = (x_0 x_1)⁻¹` to `x_0⁻¹ * z⁻¹ * x_0` and is peripheral of
-exponent `-1`. -/
+/-- *The rank-two inversion.* In rank two, some continuous automorphism inverts both basis elements.
+It sends the cusp $`z = (x_0 x_1)^{-1}` to $`x_0^{-1} \cdot z^{-1} \cdot x_0` and is peripheral of
+exponent $`-1`. -/
 theorem exists_inversion_two (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin 2)) :
     ∃ φ : ContinuousAut F, (∀ i, φ (basis e i) = (basis e i)⁻¹) ∧
       φ (cusp (basis e)) = (basis e 0)⁻¹ * (cusp (basis e))⁻¹ * basis e 0 ∧
@@ -192,9 +202,10 @@ theorem exists_inversion_two (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin 2)
   exact ⟨φ, hφ', apply_cusp_of_apply_basis_eq_inv_two e hφ',
     isPeripheralAut_of_apply_basis_eq_inv_two hF e hφ'⟩
 
-/-- **Inversion is not peripheral in rank at least three.** For `r ≥ 3`, an automorphism
-inverting every basis element is peripheral of no exponent: it sends the cusp to
-`(x_0⁻¹ ⋯ x_{r-1}⁻¹)⁻¹`, which is not conjugate to any `p`-adic power of the cusp. -/
+/-- *Inversion is not peripheral in rank at least three.* For $`r \ge 3`, an automorphism inverting
+every basis element is peripheral of no exponent: it sends the cusp to
+$`(x_0^{-1} \cdots x_{r-1}^{-1})^{-1}`, which is not conjugate to any {lean}`p`-adic power of the
+cusp. -/
 theorem not_isPeripheralAut_of_apply_basis_eq_inv {n : ℕ} (hF : IsProP p F)
     (e : F ≃ₜ* freeProP p (Fin (n + 3))) {φ : ContinuousAut F}
     (hφ : ∀ i, φ (basis e i) = (basis e i)⁻¹) (u : ℤ_[p]ˣ) :

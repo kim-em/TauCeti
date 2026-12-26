@@ -9,78 +9,102 @@ public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Topology.Instances.ZMod
 public import TauCeti.Data.ZMod.FinEquiv
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The profinite integers as the inverse limit of the `ZMod n`
+# The profinite integers as the inverse limit of the {forward_lean}`ZMod n`
 
-The ring of profinite integers `Additive zHat` (see
-`TauCeti.Topology.Algebra.Group.Profinite.ZHat.Ring`) projects onto every finite quotient
-`ZMod n` of `ℤ`, and is determined by these projections: it is the inverse limit of the rings
-`ZMod n` along the reduction maps `ZMod.castHom`. This file builds the projections and proves
-that limit property, in the form of a universal property for additive and for ring
-homomorphisms into `Additive zHat`.
+The ring of profinite integers {forward_lean (ns := TauCeti.zHat)}`Additive zHat` (see
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ZHat.Ring`) projects onto every finite quotient
+{forward_lean}`ZMod n` of $`\mathbb{Z}`, and is determined by these projections: it is the inverse
+limit of the rings {forward_lean}`ZMod n` along the reduction maps {name}`ZMod.castHom`. This file
+builds the projections and proves that limit property, in the form of a universal property for
+additive and for ring homomorphisms into {forward_lean (ns := TauCeti.zHat)}`Additive zHat`.
 
-The projection `zHat.toZMod n` is the continuous homomorphism `zHat.lift (ofAdd 1)` into the
-finite discrete group `Multiplicative (ZMod n)`, read additively; it is a ring homomorphism for
-the product of `Additive zHat`, and the projections are compatible along divisibility
-(`zHat.cast_toZMod`). Every open normal subgroup of `zHat` contains the kernel of some
-projection (`zHat.exists_monoidHom_mk_eq_toZMod`), so two profinite integers with the same
-projections are equal (`zHat.ext_of_toZMod`), a map into the profinite integers is continuous as
-soon as its projections are (`zHat.continuous_iff_forall_continuous_toZMod`), and a compatible
-family of residues is realized by a unique profinite integer
-(`zHat.existsUnique_forall_toZMod_eq`). The last statement assembles a compatible family of
-additive homomorphisms `A →+ ZMod n` into a unique additive homomorphism
-`zHat.addLift f : A →+ Additive zHat`, continuous when every member of the family is. A compatible
-family of ring homomorphisms `R →+* ZMod n` assembles in the same way into a unique ring
-homomorphism `zHat.ringLift f : R →+* Additive zHat`, whose underlying additive homomorphism is the
-additive lift of the family. The integers embed into the profinite integers: `Additive zHat` has
-characteristic zero.
+The projection {forward_lean (ns := TauCeti.zHat)}`zHat.toZMod n` is the continuous homomorphism
+{name (full := TauCeti.zHat.lift)}`zHat.lift` applied to
+{name (full := Multiplicative.ofAdd)}`ofAdd` $`1` into the finite discrete group
+{forward_lean}`Multiplicative (ZMod n)`, read additively; it is a ring homomorphism for the product
+of {forward_lean (ns := TauCeti.zHat)}`Additive zHat`, and the projections are compatible along
+divisibility ({forward (full := TauCeti.zHat.cast_toZMod)}`zHat.cast_toZMod`). Every open normal
+subgroup of {forward_lean (ns := TauCeti.zHat)}`zHat` contains the kernel of some projection
+({forward (full := TauCeti.zHat.exists_monoidHom_mk_eq_toZMod)}`zHat.exists_monoidHom_mk_eq_toZMod`),
+so two profinite integers with the same projections are equal
+({forward (full := TauCeti.zHat.ext_of_toZMod)}`zHat.ext_of_toZMod`), a map into the profinite
+integers is continuous as soon as its projections are
+({forward (full := TauCeti.zHat.continuous_iff_forall_continuous_toZMod)}`zHat.continuous_iff_forall_continuous_toZMod`),
+and a compatible family of residues is realized by a unique profinite integer
+({forward (full := TauCeti.zHat.existsUnique_forall_toZMod_eq)}`zHat.existsUnique_forall_toZMod_eq`).
+The last statement assembles a compatible family of additive homomorphisms from $`A` to
+{forward_lean}`ZMod n` into a unique additive homomorphism
+{forward (full := TauCeti.zHat.addLift)}`zHat.addLift` $`f` from $`A` to
+{forward_lean (ns := TauCeti.zHat)}`Additive zHat`, continuous when every member of the family is. A
+compatible family of ring homomorphisms from $`R` to {forward_lean}`ZMod n` assembles in the same
+way into a unique ring homomorphism {forward (full := TauCeti.zHat.ringLift)}`zHat.ringLift` $`f`
+from $`R` to {forward_lean (ns := TauCeti.zHat)}`Additive zHat`, whose underlying additive
+homomorphism is the additive lift of the family. The integers embed into the profinite integers:
+{forward_lean (ns := TauCeti.zHat)}`Additive zHat` has characteristic zero.
 
-The index `n` of the finite levels runs over `ℕ+`: for `n = 0` the group `Multiplicative (ZMod 0)`
-is `ℤ`, which is not profinite, and no lift exists.
+The index $`n` of the finite levels runs over $`\mathbb{N}+`: for $`n = 0` the group
+{lean}`Multiplicative (ZMod 0)` is $`\mathbb{Z}`, which is not profinite, and no lift exists.
 
 ## Main definitions
 
-* `TauCeti.zHat.toZMod`: reduction of a profinite integer modulo `n`, a continuous ring
-  homomorphism `Additive zHat →+* ZMod n`.
-* `TauCeti.zHat.modSubgroup`, `TauCeti.zHat.modQuotientEquiv`, `TauCeti.zHat.modTransversal`:
-  the open reduction kernel, its finite cyclic quotient, and the canonical residue transversal.
-* `TauCeti.zHat.addLift`: the additive homomorphism into `Additive zHat` assembled from a
-  compatible family of additive homomorphisms into the `ZMod n`.
-* `TauCeti.zHat.ringLift`: the ring homomorphism into `Additive zHat` assembled from a compatible
-  family of ring homomorphisms into the `ZMod n`.
+* {forward}`TauCeti.zHat.toZMod`: reduction of a profinite integer modulo $`n`, a continuous ring
+  homomorphism {forward_lean (ns := TauCeti.zHat)}`Additive zHat →+* ZMod n`.
+* {forward}`TauCeti.zHat.modSubgroup`, {forward}`TauCeti.zHat.modQuotientEquiv`,
+  {forward}`TauCeti.zHat.modTransversal`: the open reduction kernel, its finite cyclic quotient, and
+  the canonical residue transversal.
+* {forward}`TauCeti.zHat.addLift`: the additive homomorphism into
+  {forward_lean (ns := TauCeti.zHat)}`Additive zHat` assembled from a compatible family of additive
+  homomorphisms into the {forward_lean}`ZMod n`.
+* {forward}`TauCeti.zHat.ringLift`: the ring homomorphism into
+  {forward_lean (ns := TauCeti.zHat)}`Additive zHat` assembled from a compatible family of ring
+  homomorphisms into the {forward_lean}`ZMod n`.
 
 ## Main results
 
-* `TauCeti.zHat.cast_toZMod`, `TauCeti.zHat.castHom_comp_toZMod`: the projections are compatible
-  along divisibility.
-* `TauCeti.zHat.ext_of_toZMod`, `TauCeti.zHat.ext_iff_toZMod`,
-  `TauCeti.zHat.existsUnique_forall_toZMod_eq`: a profinite integer is determined by its
+* {forward}`TauCeti.zHat.cast_toZMod`, {forward}`TauCeti.zHat.castHom_comp_toZMod`: the projections
+  are compatible along divisibility.
+* {forward}`TauCeti.zHat.ext_of_toZMod`, {forward}`TauCeti.zHat.ext_iff_toZMod`,
+  {forward}`TauCeti.zHat.existsUnique_forall_toZMod_eq`: a profinite integer is determined by its
   projections, and every compatible family of residues comes from one.
-* `TauCeti.zHat.toZMod_addLift`, `TauCeti.zHat.addLift_unique`,
-  `TauCeti.zHat.continuous_addLift`: the universal property of `Additive zHat` as the inverse
-  limit of the groups `ZMod n`.
-* `TauCeti.zHat.toZMod_ringLift`, `TauCeti.zHat.ringLift_unique`,
-  `TauCeti.zHat.continuous_ringLift`: the universal property of `Additive zHat` as the inverse
-  limit of the rings `ZMod n`; `TauCeti.zHat.coe_addMonoidHom_ringLift` compares it with the
+* {forward}`TauCeti.zHat.toZMod_addLift`, {forward}`TauCeti.zHat.addLift_unique`,
+  {forward}`TauCeti.zHat.continuous_addLift`: the universal property of
+  {forward_lean (ns := TauCeti.zHat)}`Additive zHat` as the inverse limit of the groups
+  {forward_lean}`ZMod n`.
+* {forward}`TauCeti.zHat.toZMod_ringLift`, {forward}`TauCeti.zHat.ringLift_unique`,
+  {forward}`TauCeti.zHat.continuous_ringLift`: the universal property of
+  {forward_lean (ns := TauCeti.zHat)}`Additive zHat` as the inverse limit of the rings
+  {forward_lean}`ZMod n`; {forward}`TauCeti.zHat.coe_addMonoidHom_ringLift` compares it with the
   additive one.
-* `TauCeti.zHat.continuous_iff_forall_continuous_toZMod`: continuity into `Additive zHat` is
-  detected by the projections.
-* `TauCeti.zHat.exists_eq_of_forall_exists_toZMod_eq`: a continuous map from a compact space
-  into `Additive zHat` attains every value that it attains modulo each `n`.
-* The `CharZero (Additive zHat)` instance and `TauCeti.zHat.ofInt_injective`: the integers embed
-  into the profinite integers.
+* {forward}`TauCeti.zHat.continuous_iff_forall_continuous_toZMod`: continuity into
+  {forward_lean (ns := TauCeti.zHat)}`Additive zHat` is detected by the projections.
+* {forward}`TauCeti.zHat.exists_eq_of_forall_exists_toZMod_eq`: a continuous map from a compact
+  space into {forward_lean (ns := TauCeti.zHat)}`Additive zHat` attains every value that it attains
+  modulo each $`n`.
+* The {forward_lean (ns := TauCeti.zHat)}`CharZero (Additive zHat)` instance and
+  {forward}`TauCeti.zHat.ofInt_injective`: the integers embed into the profinite integers.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.3 and 4.1.
-* Mathlib's `Mathlib.NumberTheory.Padics.RingHoms`, the same inverse-limit API for the `p`-adic
-  integers, whose structure this file follows: `PadicInt.toZModPow`, `PadicInt.cast_toZModPow`,
-  `PadicInt.zmod_cast_comp_toZModPow`, `PadicInt.ext_of_toZModPow`, `PadicInt.lift`,
-  `PadicInt.lift_spec`, `PadicInt.lift_unique` and `PadicInt.lift_self` correspond to
-  `TauCeti.zHat.toZMod`, `TauCeti.zHat.cast_toZMod`, `TauCeti.zHat.castHom_comp_toZMod`,
-  `TauCeti.zHat.ext_iff_toZMod`, `TauCeti.zHat.ringLift`, `TauCeti.zHat.toZMod_comp_ringLift`,
-  `TauCeti.zHat.ringLift_unique` and `TauCeti.zHat.ringLift_toZMod`.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.3 and 4.1.
+* Mathlib's {module -checked}`Mathlib.NumberTheory.Padics.RingHoms`, the same inverse-limit API for
+  the $`p`-adic integers, whose structure this file follows:
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.toZModPow`,
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.cast_toZModPow`,
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.zmod_cast_comp_toZModPow`,
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.ext_of_toZModPow`,
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.lift`,
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.lift_spec`,
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.lift_unique` and
+  {name (scope := "Mathlib.NumberTheory.Padics.RingHoms")}`PadicInt.lift_self` correspond to
+  {forward}`TauCeti.zHat.toZMod`, {forward}`TauCeti.zHat.cast_toZMod`,
+  {forward}`TauCeti.zHat.castHom_comp_toZMod`, {forward}`TauCeti.zHat.ext_iff_toZMod`,
+  {forward}`TauCeti.zHat.ringLift`, {forward}`TauCeti.zHat.toZMod_comp_ringLift`,
+  {forward}`TauCeti.zHat.ringLift_unique` and {forward}`TauCeti.zHat.ringLift_toZMod`.
 -/
 
 public section
@@ -98,8 +122,8 @@ section ToZMod
 variable (n : ℕ+)
 
 variable {n} in
-/-- The lift into the finite cyclic group `Multiplicative (ZMod n)` of any element `c` is the
-lift of the generator `ofAdd 1`, multiplied by `c` in `ZMod n`. -/
+/-- The lift into the finite cyclic group {lean}`Multiplicative (ZMod n)` of any element {lean}`c`
+is the lift of the generator {lean}`ofAdd 1`, multiplied by {lean}`c` in {lean}`ZMod n`. -/
 private theorem toAdd_lift_apply (c : Multiplicative (ZMod n)) (x : zHat.{u}) :
     ((lift c : zHat.{u} →ₜ* Multiplicative (ZMod n)) x).toAdd =
       c.toAdd * ((lift (ofAdd 1) : zHat.{u} →ₜ* Multiplicative (ZMod n)) x).toAdd := by
@@ -109,11 +133,12 @@ private theorem toAdd_lift_apply (c : Multiplicative (ZMod n)) (x : zHat.{u}) :
   conv_lhs => rw [hc]
   rw [lift_zpow_apply, toAdd_zpow, zsmul_eq_mul, Int.cast_natCast, ZMod.natCast_zmod_val]
 
-/-- **Reduction modulo `n`.** The projection of the profinite integers onto `ZMod n` is the
-continuous homomorphism `zHat.lift (ofAdd 1)` into the finite discrete group
-`Multiplicative (ZMod n)`, read additively. It is a ring homomorphism for the product of
-`Additive zHat`, and the profinite integers are the inverse limit of these projections
-(`zHat.existsUnique_forall_toZMod_eq`). -/
+/-- *Reduction modulo {lean}`n`.* The projection of the profinite integers onto {lean}`ZMod n` is
+the continuous homomorphism {name (full := TauCeti.zHat.lift)}`zHat.lift` applied to
+{name (full := Multiplicative.ofAdd)}`ofAdd` $`1` into the finite discrete group
+{lean}`Multiplicative (ZMod n)`, read additively. It is a ring homomorphism for the product of
+{lean}`Additive zHat`, and the profinite integers are the inverse limit of these projections
+({forward}`zHat.existsUnique_forall_toZMod_eq`). -/
 noncomputable def toZMod : Additive zHat.{u} →+* ZMod n where
   toFun a := ((lift (ofAdd 1) : zHat.{u} →ₜ* Multiplicative (ZMod n)) a.toMul).toAdd
   map_one' := by simp
@@ -125,26 +150,26 @@ noncomputable def toZMod : Additive zHat.{u} →+* ZMod n where
   map_zero' := by simp
   map_add' a b := by simp
 
-/-- The reduction of `a` modulo `n` is the lift of the generator of `Multiplicative (ZMod n)`,
-evaluated at `a.toMul` and read additively. -/
+/-- The reduction of {lean}`a` modulo {lean}`n` is the lift of the generator of
+{lean}`Multiplicative (ZMod n)`, evaluated at {lean}`a.toMul` and read additively. -/
 theorem toZMod_apply (a : Additive zHat.{u}) :
     toZMod n a = ((lift (ofAdd 1) : zHat.{u} →ₜ* Multiplicative (ZMod n)) a.toMul).toAdd := by
   rfl
 
 variable {n} in
-/-- The lift of the generator of `Multiplicative (ZMod n)` is reduction modulo `n`, read
+/-- The lift of the generator of {lean}`Multiplicative (ZMod n)` is reduction modulo {lean}`n`, read
 multiplicatively. -/
 @[simp]
 theorem lift_ofAdd_one_apply (x : zHat.{u}) :
     (lift (ofAdd 1) : zHat.{u} →ₜ* Multiplicative (ZMod n)) x = ofAdd (toZMod n (ofMul x)) := by
   rw [toZMod_apply, toMul_ofMul, ofAdd_toAdd]
 
-/-- Reduction modulo `n` is continuous. -/
+/-- Reduction modulo {lean}`n` is continuous. -/
 theorem continuous_toZMod : Continuous (toZMod n : Additive zHat.{u} → ZMod n) :=
   continuous_toAdd.comp ((lift _).continuous.comp continuous_toMul)
 
-/-- **Compatibility of the projections along divisibility.** Reducing modulo `n` and then modulo
-a divisor `m` of `n` is reducing modulo `m`. -/
+/-- *Compatibility of the projections along divisibility.* Reducing modulo {lean}`n` and then modulo
+a divisor {lean}`m` of {lean}`n` is reducing modulo {lean}`m`. -/
 @[simp]
 theorem cast_toZMod {m n : ℕ+} (h : (m : ℕ) ∣ n) (a : Additive zHat.{u}) :
     (ZMod.cast (toZMod n a) : ZMod m) = toZMod m a := by
@@ -162,15 +187,17 @@ theorem cast_toZMod {m n : ℕ+} (h : (m : ℕ) ∣ n) (a : Additive zHat.{u}) :
   simpa [f] using hf
 
 /-- Compatibility of the projections along divisibility, as an equality of ring homomorphisms:
-`ZMod.castHom` after reduction modulo `n` is reduction modulo a divisor `m` of `n`. -/
+{name}`ZMod.castHom` after reduction modulo {lean}`n` is reduction modulo a divisor {lean}`m` of
+{lean}`n`. -/
 theorem castHom_comp_toZMod {m n : ℕ+} (h : (m : ℕ) ∣ n) :
     (ZMod.castHom h (ZMod m)).comp (toZMod n : Additive zHat.{u} →+* ZMod n) = toZMod m :=
   RingHom.ext fun a ↦ by rw [RingHom.comp_apply, ZMod.castHom_apply, cast_toZMod h]
 
-/-- **Every finite quotient of `ℤ̂` factors through a finite level.** For an open normal
-subgroup `U` of `zHat` there is a level `n` and a homomorphism `ψ` from `Multiplicative (ZMod n)`
-to `zHat ⧸ U` such that the quotient map is `ψ` after reduction modulo `n`. In particular `U`
-contains the kernel of `toZMod n`. -/
+/-- *Every finite quotient of $`\hat{\mathbb{Z}}` factors through a finite level.* For an open
+normal subgroup {lean}`U` of {name}`zHat` there is a level $`n` and a homomorphism $`\psi` from
+{forward_lean}`Multiplicative (ZMod n)` to {lean}`zHat ⧸ U.toSubgroup` such that the quotient map is
+$`\psi` after reduction modulo $`n`. In particular {lean}`U` contains the kernel of
+{forward_lean}`toZMod n`. -/
 theorem exists_monoidHom_mk_eq_toZMod (U : OpenNormalSubgroup zHat.{u}) :
     ∃ (n : ℕ+) (ψ : Multiplicative (ZMod n) →* zHat.{u} ⧸ U.toSubgroup),
       ∀ a : Additive zHat.{u}, (a.toMul : zHat.{u} ⧸ U.toSubgroup) = ψ (ofAdd (toZMod n a)) := by
@@ -204,7 +231,7 @@ theorem exists_monoidHom_mk_eq_toZMod (U : OpenNormalSubgroup zHat.{u}) :
   change (a.toMul : zHat.{u} ⧸ U.toSubgroup) = ψ (lift (ofAdd 1) a.toMul) at hφa
   rwa [lift_ofAdd_one_apply, ofMul_toMul] at hφa
 
-/-- **A profinite integer is determined by its projections.** -/
+/-- *A profinite integer is determined by its projections.* -/
 @[ext (iff := false)]
 theorem ext_of_toZMod {a b : Additive zHat.{u}} (h : ∀ n : ℕ+, toZMod n a = toZMod n b) :
     a = b := by
@@ -212,13 +239,13 @@ theorem ext_of_toZMod {a b : Additive zHat.{u}} (h : ∀ n : ℕ+, toZMod n a = 
   obtain ⟨n, ψ, hψ⟩ := exists_monoidHom_mk_eq_toZMod U
   rw [hψ a, hψ b, h n]
 
-/-- Two profinite integers are equal exactly when their reductions modulo every `n` agree. -/
+/-- Two profinite integers are equal exactly when their reductions modulo every $`n` agree. -/
 theorem ext_iff_toZMod {a b : Additive zHat.{u}} :
     a = b ↔ ∀ n : ℕ+, toZMod n a = toZMod n b :=
   ⟨fun h _ ↦ h ▸ rfl, ext_of_toZMod⟩
 
-/-- **Continuity into `ℤ̂` is detected by the projections.** A map into the profinite integers
-is continuous exactly when all of its reductions modulo `n` are. -/
+/-- *Continuity into $`\hat{\mathbb{Z}}` is detected by the projections.* A map into the profinite
+integers is continuous exactly when all of its reductions modulo $`n` are. -/
 theorem continuous_iff_forall_continuous_toZMod {X : Type*} [TopologicalSpace X]
     {f : X → Additive zHat.{u}} :
     Continuous f ↔ ∀ n : ℕ+, Continuous fun x ↦ toZMod n (f x) := by
@@ -230,9 +257,9 @@ theorem continuous_iff_forall_continuous_toZMod {X : Type*} [TopologicalSpace X]
     exact continuous_of_discreteTopology.comp (continuous_ofAdd.comp (h n))
   exact (continuous_ofMul.comp hmul).congr fun x ↦ ofMul_toMul (f x)
 
-/-- **Values in `ℤ̂` are attained once they are attained at every finite level.** A continuous
-map from a compact space into the profinite integers takes the value `a` if, for every `n`, it
-takes some value with the same reduction modulo `n` as `a`. -/
+/-- *Values in $`\hat{\mathbb{Z}}` are attained once they are attained at every finite level.* A
+continuous map from a compact space into the profinite integers takes the value {lean}`a` if, for
+every $`n`, it takes some value with the same reduction modulo $`n` as {lean}`a`. -/
 theorem exists_eq_of_forall_exists_toZMod_eq {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {f : X → Additive zHat.{u}} (hf : Continuous f) (a : Additive zHat.{u})
     (h : ∀ n : ℕ+, ∃ x, toZMod n (f x) = toZMod n a) : ∃ x, f x = a := by
@@ -252,7 +279,7 @@ theorem exists_eq_of_forall_exists_toZMod_eq {X : Type*} [TopologicalSpace X] [C
   exact ⟨x, ext_of_toZMod (Set.mem_iInter.mp hx)⟩
 
 /-- The integers embed into the profinite integers: no positive integer reduces to zero
-modulo every `n`. -/
+modulo every $`n`. -/
 instance : CharZero (Additive zHat.{u}) :=
   charZero_of_inj_zero fun k hk ↦ by
     -- Reduce modulo `k + 1`.
@@ -260,16 +287,16 @@ instance : CharZero (Additive zHat.{u}) :=
     rw [map_natCast, map_zero, PNat.mk_coe, ZMod.natCast_eq_zero_iff] at h
     exact Nat.eq_zero_of_dvd_of_lt h k.lt_succ_self
 
-/-- The canonical homomorphism from `ℤ` to the profinite integers is injective. -/
+/-- The canonical homomorphism from $`\mathbb{Z}` to the profinite integers is injective. -/
 theorem ofInt_injective : Function.Injective (ofInt : Multiplicative ℤ →* zHat.{u}) :=
   fun a b h ↦ by
     have h' := congrArg ofMul h
     rw [ofMul_ofInt, ofMul_ofInt, Int.cast_inj] at h'
     exact toAdd.injective h'
 
-/-- **The profinite integers are the inverse limit of the `ZMod n`.** A family of residues
-`x n : ZMod n`, compatible along the reduction maps, is realized by a unique profinite
-integer. -/
+/-- *The profinite integers are the inverse limit of the {forward_lean}`ZMod n`.* A family of
+residues $`x(n) \in \operatorname{ZMod}(n)`, compatible along the reduction maps, is realized by a
+unique profinite integer. -/
 theorem existsUnique_forall_toZMod_eq (x : ∀ n : ℕ+, ZMod n)
     (hx : ∀ (m n : ℕ+) (h : (m : ℕ) ∣ n), ZMod.castHom h (ZMod m) (x n) = x m) :
     ∃! a : Additive zHat.{u}, ∀ n, toZMod n a = x n := by
@@ -296,7 +323,7 @@ end ToZMod
 
 noncomputable section ModSubgroup
 
-/-- The kernel of reduction modulo `n`, as an open normal subgroup of `ℤ̂`. -/
+/-- The kernel of reduction modulo {lean}`n`, as an open normal subgroup of $`\hat{\mathbb{Z}}`. -/
 def modSubgroup (n : ℕ+) : OpenNormalSubgroup zHat.{u} where
   toSubgroup := (lift (Multiplicative.ofAdd (1 : ZMod n))).toMonoidHom.ker
   isOpen' := (isOpen_discrete {1}).preimage (lift _).continuous
@@ -316,19 +343,19 @@ private theorem reduction_surjective (n : ℕ+) :
   refine ⟨gen ^ x.toAdd.val, ?_⟩
   simp [nsmul_eq_mul]
 
-/-- The quotient by the reduction kernel is the finite cyclic group modulo `n`. -/
+/-- The quotient by the reduction kernel is the finite cyclic group modulo {lean}`n`. -/
 def modQuotientEquiv (n : ℕ+) :
     zHat.{u} ⧸ (modSubgroup n).toSubgroup ≃* Multiplicative (ZMod n) :=
   QuotientGroup.quotientKerEquivOfSurjective _ (reduction_surjective n)
 
-/-- The quotient equivalence is reduction modulo `n` on representatives. -/
+/-- The quotient equivalence is reduction modulo {lean}`n` on representatives. -/
 @[simp]
 theorem modQuotientEquiv_mk (n : ℕ+) (x : zHat.{u}) :
     modQuotientEquiv n (QuotientGroup.mk x) =
       Multiplicative.ofAdd (toZMod n (Additive.ofMul x)) := by
   exact lift_ofAdd_one_apply x
 
-/-- The reduction kernel has index `n`. -/
+/-- The reduction kernel has index {lean}`n`. -/
 @[simp]
 theorem modSubgroup_index (n : ℕ+) : (modSubgroup.{u} n).toSubgroup.index = n := by
   rw [Subgroup.index_eq_card, Nat.card_congr (modQuotientEquiv n).toEquiv]
@@ -360,7 +387,7 @@ private theorem modTransversal_finEquiv (n : ℕ+) (i : Fin n) :
     ZMod.val_natCast_of_lt i.isLt]
 
 /-- Summing over the cyclic transversal is summing over the generator powers with exponents
-from `0` to `n - 1`. -/
+from $`0` to $`n - 1`. -/
 theorem sum_modTransversal (n : ℕ+) {M : Type v} [AddCommMonoid M]
     (f : zHat.{u} → M) :
     ∑ x : zHat.{u} ⧸ (modSubgroup n).toSubgroup, f (modTransversal n x) =
@@ -383,10 +410,11 @@ variable {A : Type v} [AddZeroClass A] (f : ∀ n : ℕ+, A →+ ZMod n)
   (hf : ∀ (m n : ℕ+) (h : (m : ℕ) ∣ n), (ZMod.castHom h (ZMod m) : ZMod n →+ ZMod m).comp (f n) =
     f m)
 
-/-- **The universal property of `ℤ̂` as an inverse limit, for additive maps.** A family of additive
-homomorphisms `f n : A →+ ZMod n`, compatible along the reduction maps, assembles into the additive
-homomorphism `A →+ Additive zHat` whose reduction modulo `n` is `f n` (`zHat.toZMod_addLift`); it is
-the only one (`zHat.addLift_unique`). -/
+/-- *The universal property of $`\hat{\mathbb{Z}}` as an inverse limit, for additive maps.* A family
+of additive homomorphisms {lean}`f : ∀ n : ℕ+, A →+ ZMod n`, compatible along the reduction maps,
+assembles into the additive homomorphism {lean}`A →+ Additive zHat` whose reduction modulo
+$`n` is $`f(n)` ({forward}`zHat.toZMod_addLift`); it is the only one
+({forward}`zHat.addLift_unique`). -/
 noncomputable def addLift : A →+ Additive zHat.{u} :=
   let g : A → Additive zHat.{u} := fun a ↦
     (existsUnique_forall_toZMod_eq (fun n ↦ f n a)
@@ -399,29 +427,29 @@ noncomputable def addLift : A →+ Additive zHat.{u} :=
     map_zero' := ext_of_toZMod fun n ↦ by rw [hg, map_zero, map_zero]
     map_add' a b := ext_of_toZMod fun n ↦ by rw [hg, map_add, map_add, hg, hg] }
 
-/-- The reduction modulo `n` of the assembled additive homomorphism is the `n`-th member of the
-family. -/
+/-- The reduction modulo {lean}`n` of the assembled additive homomorphism is the {lean}`n`-th member
+of the family. -/
 @[simp]
 theorem toZMod_addLift (n : ℕ+) (a : A) : toZMod n (addLift f hf a) = f n a :=
   (existsUnique_forall_toZMod_eq (fun n ↦ f n a)
     fun m n h ↦ DFunLike.congr_fun (hf m n h) a).exists.choose_spec n
 
-/-- The reduction modulo `n` of the assembled additive homomorphism is the `n`-th member of the
-family, as an equality of additive homomorphisms. -/
+/-- The reduction modulo {lean}`n` of the assembled additive homomorphism is the {lean}`n`-th member
+of the family, as an equality of additive homomorphisms. -/
 theorem toZMod_comp_addLift (n : ℕ+) :
     (toZMod n : Additive zHat.{u} →+ ZMod n).comp (addLift f hf) = f n :=
   AddMonoidHom.ext (toZMod_addLift f hf n)
 
-/-- An additive homomorphism into `ℤ̂` whose reductions are the members of the family is the
-assembled additive homomorphism. -/
+/-- An additive homomorphism into $`\hat{\mathbb{Z}}` whose reductions are the members of the family
+is the assembled additive homomorphism. -/
 theorem addLift_unique (g : A →+ Additive zHat.{u})
     (hg : ∀ n, (toZMod n : Additive zHat.{u} →+ ZMod n).comp g = f n) :
     g = addLift f hf :=
   AddMonoidHom.ext fun a ↦ ext_of_toZMod fun n ↦ by
     rw [toZMod_addLift, ← hg n, AddMonoidHom.comp_apply, AddMonoidHom.coe_ofClass]
 
-/-- **Naturality of the additive universal property in `A`.** Precomposing the assembled additive
-homomorphism with `g : B →+ A` assembles the precomposed family. -/
+/-- *Naturality of the additive universal property in {lean}`A`.* Precomposing the assembled
+additive homomorphism with {lean}`g : B →+ A` assembles the precomposed family. -/
 theorem addLift_comp {B : Type*} [AddZeroClass B] (g : B →+ A) :
     (addLift f hf).comp g =
       addLift (fun n ↦ (f n).comp g) fun m n h ↦ by rw [← AddMonoidHom.comp_assoc, hf m n h] :=
@@ -433,7 +461,7 @@ theorem continuous_addLift [TopologicalSpace A]
   continuous_iff_forall_continuous_toZMod.mpr fun n ↦ by
     simpa only [toZMod_addLift] using hcont n
 
-/-- Assembling the projections themselves gives the identity of `ℤ̂`. -/
+/-- Assembling the projections themselves gives the identity of $`\hat{\mathbb{Z}}`. -/
 theorem addLift_toZMod :
     addLift (fun n ↦ (toZMod n : Additive zHat.{u} →+ ZMod n))
       (fun _ _ h ↦ congrArg RingHom.toAddMonoidHom (castHom_comp_toZMod h)) =
@@ -447,11 +475,12 @@ section RingLift
 variable {R : Type v} [NonAssocSemiring R] (f : ∀ n : ℕ+, R →+* ZMod n)
   (hf : ∀ (m n : ℕ+) (h : (m : ℕ) ∣ n), (ZMod.castHom h (ZMod m)).comp (f n) = f m)
 
-/-- **The universal property of `ℤ̂` as an inverse limit.** A family of ring homomorphisms
-`f n : R →+* ZMod n`, compatible along the reduction maps, assembles into the ring homomorphism
-`R →+* Additive zHat` whose reduction modulo `n` is `f n` (`zHat.toZMod_ringLift`); it is the
-only one (`zHat.ringLift_unique`). Its underlying additive homomorphism is the additive lift
-`zHat.addLift` of the same family (`zHat.coe_addMonoidHom_ringLift`). -/
+/-- *The universal property of $`\hat{\mathbb{Z}}` as an inverse limit.* A family of ring
+homomorphisms {lean}`f : ∀ n : ℕ+, R →+* ZMod n`, compatible along the reduction maps, assembles
+into the ring homomorphism {lean}`R →+* Additive zHat` whose reduction modulo $`n` is $`f(n)`
+({forward}`zHat.toZMod_ringLift`); it is the only one ({forward}`zHat.ringLift_unique`). Its
+underlying additive homomorphism is the additive lift {name}`zHat.addLift` of the same family
+({forward}`zHat.coe_addMonoidHom_ringLift`). -/
 noncomputable def ringLift : R →+* Additive zHat.{u} :=
   { addLift (fun n ↦ (f n : R →+ ZMod n))
       (fun m n h ↦ congrArg RingHom.toAddMonoidHom (hf m n h)) with
@@ -461,8 +490,8 @@ noncomputable def ringLift : R →+* Additive zHat.{u} :=
     map_mul' r s := ext_of_toZMod fun n ↦ by
       simp only [AddMonoidHom.toFun_eq_coe, map_mul, toZMod_addLift, AddMonoidHom.coe_ofClass] }
 
-/-- The reduction modulo `n` of the assembled ring homomorphism is the `n`-th member of the
-family. -/
+/-- The reduction modulo {lean}`n` of the assembled ring homomorphism is the {lean}`n`-th member of
+the family. -/
 @[simp]
 theorem toZMod_ringLift (n : ℕ+) (r : R) : toZMod n (ringLift f hf r) = f n r :=
   toZMod_addLift (fun n ↦ (f n : R →+ ZMod n))
@@ -477,20 +506,20 @@ theorem coe_addMonoidHom_ringLift :
         (fun m n h ↦ congrArg RingHom.toAddMonoidHom (hf m n h)) :=
   addLift_unique _ _ _ fun n ↦ AddMonoidHom.ext (toZMod_ringLift f hf n)
 
-/-- The reduction modulo `n` of the assembled ring homomorphism is the `n`-th member of the
-family, as an equality of ring homomorphisms. -/
+/-- The reduction modulo {lean}`n` of the assembled ring homomorphism is the {lean}`n`-th member of
+the family, as an equality of ring homomorphisms. -/
 theorem toZMod_comp_ringLift (n : ℕ+) : (toZMod n).comp (ringLift f hf) = f n :=
   RingHom.ext (toZMod_ringLift f hf n)
 
-/-- A ring homomorphism into `ℤ̂` whose reductions are the members of the family is the
-assembled ring homomorphism. -/
+/-- A ring homomorphism into $`\hat{\mathbb{Z}}` whose reductions are the members of the family is
+the assembled ring homomorphism. -/
 theorem ringLift_unique (g : R →+* Additive zHat.{u}) (hg : ∀ n, (toZMod n).comp g = f n) :
     g = ringLift f hf :=
   RingHom.ext fun r ↦ ext_of_toZMod fun n ↦ by
     rw [toZMod_ringLift, ← hg n, RingHom.comp_apply]
 
-/-- **Naturality of the universal property in `R`.** Precomposing the assembled ring
-homomorphism with `g : S →+* R` assembles the precomposed family. -/
+/-- *Naturality of the universal property in {lean}`R`.* Precomposing the assembled ring
+homomorphism with {lean}`g : S →+* R` assembles the precomposed family. -/
 theorem ringLift_comp {S : Type*} [NonAssocSemiring S] (g : S →+* R) :
     (ringLift f hf).comp g =
       ringLift (fun n ↦ (f n).comp g) fun m n h ↦ by rw [← RingHom.comp_assoc, hf m n h] := by
@@ -503,7 +532,7 @@ theorem continuous_ringLift [TopologicalSpace R] (hcont : ∀ n : ℕ+, Continuo
   continuous_iff_forall_continuous_toZMod.mpr fun n ↦ by
     simpa only [toZMod_ringLift] using hcont n
 
-/-- Assembling the projections themselves gives the identity of `ℤ̂`. -/
+/-- Assembling the projections themselves gives the identity of $`\hat{\mathbb{Z}}`. -/
 theorem ringLift_toZMod :
     ringLift (fun n ↦ (toZMod n : Additive zHat.{u} →+* ZMod n))
       (fun _ _ h ↦ castHom_comp_toZMod h) = RingHom.id (Additive zHat.{u}) :=

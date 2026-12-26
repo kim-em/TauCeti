@@ -8,53 +8,58 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import TauCeti.Algebra.Ring.Idempotent.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranges of intertwined projections
 
-For idempotent continuous linear maps `p` and `q` on a topological module, the intertwiner
-`U = TauCeti.intertwiner p q = q * p + (1 - q) * (1 - p)` satisfies `q * U = U * p`. When `U` is
-invertible, it therefore carries the range of `p` isomorphically onto the range of `q`
-(`ContinuousLinearMap.IsIdempotentElem.rangeEquiv`). This is the intertwining operator of a pair
-of projections; it is the local chart of the image bundle of a continuous family of projections,
-and it shows that nearby projections have isomorphic ranges.
+For idempotent continuous linear maps $`p` and $`q` on a topological module, the intertwiner $`U` =
+{forward_lean (ns := TauCeti)}`intertwiner p q = q * p + (1 - q) * (1 - p)` satisfies
+$`q \cdot U = U \cdot p`. When $`U` is invertible, it therefore carries the range of $`p`
+isomorphically onto the range of $`q` ({forward}`ContinuousLinearMap.IsIdempotentElem.rangeEquiv`).
+This is the intertwining operator of a pair of projections; it is the local chart of the image
+bundle of a continuous family of projections, and it shows that nearby projections have isomorphic
+ranges.
 
-For a retract `r ∘ i = id` of `M` through `N`, the extension `i ∘ e ∘ r` of an endomorphism `e`
-of `M` is idempotent when `e` is, and `i` identifies the range of `e` with the range of
-`i ∘ e ∘ r` (`ContinuousLinearMap.rangeEquivOfRetract`).
+For a retract $`r \circ i = id` of $`M` through $`N`, the extension $`i \circ e \circ r` of an
+endomorphism $`e` of $`M` is idempotent when $`e` is, and $`i` identifies the range of $`e` with the
+range of $`i \circ e \circ r` ({forward}`ContinuousLinearMap.rangeEquivOfRetract`).
 
-A pseudo-inverse `g` of `f`, with `f ∘ g ∘ f = f`, gives the projections `g ∘ f`
-(`ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self`) and `f ∘ g`
-(`ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self'`).
+A pseudo-inverse $`g` of $`f`, with $`f \circ g \circ f = f`, gives the projections $`g \circ f`
+({forward}`ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self`) and $`f \circ g`
+({forward}`ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self'`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsIdempotentElem.rangeEquiv`: the isomorphism of the ranges of `p` and
-  `q` induced by the intertwiner `TauCeti.intertwiner p q`, when that operator is invertible.
-* `ContinuousLinearMap.rangeEquivOfRetract`: the identification of the range of `e` with the
-  range of its extension `i ∘ e ∘ r` along a retract.
+* {forward}`ContinuousLinearMap.IsIdempotentElem.rangeEquiv`: the isomorphism of the ranges of $`p`
+  and $`q` induced by the intertwiner {name}`TauCeti.intertwiner` $`p` $`q`, when that operator is
+  invertible.
+* {forward}`ContinuousLinearMap.rangeEquivOfRetract`: the identification of the range of $`e` with
+  the range of its extension $`i \circ e \circ r` along a retract.
 
 ## Main results
 
-* `ContinuousLinearMap.IsIdempotentElem.comp_self`,
-  `ContinuousLinearMap.IsIdempotentElem.comp_comp_self`: idempotence stated with `∘L` in place
-  of `*`.
-* `ContinuousLinearMap.IsIdempotentElem.comp_eq_right_iff`,
-  `ContinuousLinearMap.IsIdempotentElem.mul_eq_right_iff`: an idempotent fixes a continuous
+* {forward}`ContinuousLinearMap.IsIdempotentElem.comp_self`,
+  {forward}`ContinuousLinearMap.IsIdempotentElem.comp_comp_self`: idempotence stated with
+  {kw (of := ContinuousLinearMap.«term_∘L_»)}`∘L` in place of {kw (of := «term_*_»)}`*`.
+* {forward}`ContinuousLinearMap.IsIdempotentElem.comp_eq_right_iff`,
+  {forward}`ContinuousLinearMap.IsIdempotentElem.mul_eq_right_iff`: an idempotent fixes a continuous
   linear map on the left iff its range contains the map's range.
-* `ContinuousLinearMap.IsIdempotentElem.apply_coe_range`: an idempotent continuous linear map
-  fixes every vector of its range.
-* `ContinuousLinearMap.IsIdempotentElem.completeSpace_range`: the range of an idempotent
+* {forward}`ContinuousLinearMap.IsIdempotentElem.apply_coe_range`: an idempotent continuous linear
+  map fixes every vector of its range.
+* {forward}`ContinuousLinearMap.IsIdempotentElem.completeSpace_range`: the range of an idempotent
   continuous linear map on a complete space is complete.
-* `ContinuousLinearMap.isIdempotentElem_comp_comp_of_retract`: the extension of an idempotent
-  along a retract is idempotent.
-* `ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self`,
-  `ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self'`: if `g` is a pseudo-inverse
-  of `f`, then `g ∘ f` and `f ∘ g` are continuous projections.
+* {forward}`ContinuousLinearMap.isIdempotentElem_comp_comp_of_retract`: the extension of an
+  idempotent along a retract is idempotent.
+* {forward}`ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self`,
+  {forward}`ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self'`: if $`g` is a
+  pseudo-inverse of $`f`, then $`g \circ f` and $`f \circ g` are continuous projections.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer, Chapter I, §4.6, for the
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer, Chapter I, §4.6, for the
   intertwining operator of a pair of projections.
 -/
 
@@ -75,13 +80,14 @@ variable {R M : Type*} [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Modu
 theorem comp_self (hp : IsIdempotentElem p) : p ∘L p = p :=
   (mul_def p p).symm.trans hp.eq
 
-/-- Idempotence in the left-associated form `(X ∘L p) ∘L p = X ∘L p`, for any `X` out of `M`. -/
+/-- Idempotence in the left-associated form {lean}`(X ∘L p) ∘L p = X ∘L p`, for any {lean}`X` out of
+{lean}`M`. -/
 theorem comp_comp_self {N : Type*} [TopologicalSpace N] [AddCommMonoid N] [Module R N]
     (hp : IsIdempotentElem p) (X : M →L[R] N) : (X ∘L p) ∘L p = X ∘L p := by
   rw [comp_assoc, comp_self hp]
 
-/-- An idempotent continuous linear map `p` fixes `a` on the left (`p ∘L a = a`) if and only if
-the range of `a` is contained in the range of `p`. -/
+/-- An idempotent continuous linear map {lean}`p` fixes {lean}`a` on the left ({lean}`p ∘L a = a`)
+if and only if the range of {lean}`a` is contained in the range of {lean}`p`. -/
 theorem comp_eq_right_iff (hp : IsIdempotentElem p) {N : Type*} [TopologicalSpace N]
     [AddCommMonoid N] [Module R N] (a : N →L[R] M) :
     p ∘L a = a ↔ a.range ≤ p.range := by
@@ -89,8 +95,8 @@ theorem comp_eq_right_iff (hp : IsIdempotentElem p) {N : Type*} [TopologicalSpac
   exact LinearMap.IsIdempotentElem.comp_eq_right_iff
     (ContinuousLinearMap.IsIdempotentElem.toLinearMap hp) a.toLinearMap
 
-/-- An idempotent continuous linear endomorphism `p` satisfies `p * a = a` if and only if the
-range of `a` is contained in the range of `p`. -/
+/-- An idempotent continuous linear endomorphism {lean}`p` satisfies $`p \cdot a = a` if and only if
+the range of {lean}`a` is contained in the range of {lean}`p`. -/
 theorem mul_eq_right_iff (hp : IsIdempotentElem p) (a : M →L[R] M) :
     p * a = a ↔ a.range ≤ p.range := by
   rw [ContinuousLinearMap.mul_def]
@@ -109,7 +115,7 @@ theorem apply_coe_range (hp : IsIdempotentElem p) (w : p.range) : p w = w :=
 
 variable [IsTopologicalAddGroup M]
 
-/-- Where the intertwiner is invertible, its inverse intertwines `q` with `p`. -/
+/-- Where the intertwiner is invertible, its inverse intertwines {lean}`q` with {lean}`p`. -/
 private theorem inverse_intertwiner_mul (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)
     (hU : IsUnit (intertwiner p q)) :
     (intertwiner p q)⁻¹ʳ * q = p * (intertwiner p q)⁻¹ʳ := by
@@ -138,10 +144,10 @@ private theorem inverse_intertwiner_mem_range (hp : IsIdempotentElem p)
     (inverse_intertwiner_apply hp hq hU w).symm.trans
       congr((intertwiner p q)⁻¹ʳ $(apply_coe_range hq w))⟩
 
-/-- **Intertwined projections have isomorphic ranges.** For idempotents `p` and `q` such that
-the intertwiner `U = intertwiner p q = q * p + (1 - q) * (1 - p)` is invertible, `U` restricts to
-an isomorphism from the range of `p` onto the range of `q`, with inverse the restriction of
-`U⁻¹`. -/
+/-- *Intertwined projections have isomorphic ranges.* For idempotents {lean}`p` and {lean}`q` such
+that the intertwiner $`U = \operatorname{intertwiner}(p, q) = q \cdot p + (1 - q) \cdot (1 - p)` is
+invertible, $`U` restricts to an isomorphism from the range of {lean}`p` onto the range of
+{lean}`q`, with inverse the restriction of $`U^{-1}`. -/
 noncomputable def rangeEquiv (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)
     (hU : IsUnit (intertwiner p q)) : p.range ≃L[R] q.range :=
   .ofContinuousLinearMap ((intertwiner p q ∘L p.range.subtypeL).codRestrict q.range
@@ -154,13 +160,14 @@ noncomputable def rangeEquiv (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)
 variable (hp : IsIdempotentElem p) (hq : IsIdempotentElem q)
   (hU : IsUnit (intertwiner p q))
 
-/-- The isomorphism of ranges applies the intertwiner `intertwiner p q`. -/
+/-- The isomorphism of ranges applies the intertwiner {lean}`intertwiner p q`. -/
 @[simp]
 theorem coe_rangeEquiv_apply (w : p.range) :
     (rangeEquiv hp hq hU w : M) = intertwiner p q w :=
   (rfl)
 
-/-- The inverse isomorphism of ranges applies the inverse of the intertwiner `intertwiner p q`. -/
+/-- The inverse isomorphism of ranges applies the inverse of the intertwiner
+{lean}`intertwiner p q`. -/
 @[simp]
 theorem coe_rangeEquiv_symm_apply (w : q.range) :
     ((rangeEquiv hp hq hU).symm w : M) = (intertwiner p q)⁻¹ʳ w :=
@@ -176,7 +183,8 @@ end ContinuousLinearMap.IsIdempotentElem
 
 namespace ContinuousLinearMap
 
-/-- If `g` is a pseudo-inverse of `f`, that is `f ∘ g ∘ f = f`, then `g ∘ f` is a projection. -/
+/-- If {lean}`g` is a pseudo-inverse of {lean}`f`, that is $`f \circ g \circ f = f`, then
+$`g \circ f` is a projection. -/
 theorem isIdempotentElem_comp_of_comp_comp_eq_self {R M N : Type*} [Semiring R]
     [TopologicalSpace M] [AddCommMonoid M] [Module R M] [TopologicalSpace N] [AddCommMonoid N]
     [Module R N] {f : M →L[R] N} {g : N →L[R] M} (hfg : f ∘L g ∘L f = f) :
@@ -184,8 +192,9 @@ theorem isIdempotentElem_comp_of_comp_comp_eq_self {R M N : Type*} [Semiring R]
   ext v
   simpa using congrArg g congr($hfg v)
 
-/-- If `g` is a pseudo-inverse of `f`, that is `f ∘ g ∘ f = f`, then `f ∘ g` is a projection.
-See `ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self` for `g ∘ f`. -/
+/-- If {lean}`g` is a pseudo-inverse of {lean}`f`, that is $`f \circ g \circ f = f`, then
+$`f \circ g` is a projection. See
+{name}`ContinuousLinearMap.isIdempotentElem_comp_of_comp_comp_eq_self` for $`g \circ f`. -/
 theorem isIdempotentElem_comp_of_comp_comp_eq_self' {R M N : Type*} [Semiring R]
     [TopologicalSpace M] [AddCommMonoid M] [Module R M] [TopologicalSpace N] [AddCommMonoid N]
     [Module R N] {f : M →L[R] N} {g : N →L[R] M} (hfg : f ∘L g ∘L f = f) :
@@ -198,8 +207,8 @@ section Retract
 variable {R M N : Type*} [Semiring R] [TopologicalSpace M] [AddCommMonoid M] [Module R M]
   [TopologicalSpace N] [AddCommMonoid N] [Module R N] {i : M →L[R] N} {r : N →L[R] M}
 
-/-- For a retract `r ∘ i = id` of `M` through `N`, the extension `i ∘ e ∘ r` of an idempotent `e`
-of `M` is an idempotent of `N`. -/
+/-- For a retract $`r \circ i = id` of {lean}`M` through {lean}`N`, the extension
+$`i \circ e \circ r` of an idempotent {lean}`e` of {lean}`M` is an idempotent of {lean}`N`. -/
 theorem isIdempotentElem_comp_comp_of_retract {e : M →L[R] M} (he : IsIdempotentElem e)
     (hri : r.comp i = .id R M) : IsIdempotentElem (i.comp (e.comp r)) := by
   have hri' (x : M) : r (i x) = x := by simpa using DFunLike.congr_fun hri x
@@ -207,8 +216,9 @@ theorem isIdempotentElem_comp_comp_of_retract {e : M →L[R] M} (he : IsIdempote
   ext x : 1
   simp [hri', hee]
 
-/-- For a retract `r ∘ i = id` of `M` through `N`, the inclusion `i` identifies the range of an
-endomorphism `e` of `M` with the range of its extension `i ∘ e ∘ r`. -/
+/-- For a retract $`r \circ i = id` of {lean}`M` through {lean}`N`, the inclusion {lean}`i`
+identifies the range of an endomorphism {lean}`e` of {lean}`M` with the range of its extension
+$`i \circ e \circ r`. -/
 noncomputable def rangeEquivOfRetract (e : M →L[R] M) (hri : r.comp i = .id R M) :
     LinearMap.range (e : M →ₗ[R] M) ≃ₗ[R]
       LinearMap.range ((i : M →ₗ[R] N) ∘ₗ (e : M →ₗ[R] M) ∘ₗ (r : N →ₗ[R] M)) :=
@@ -218,13 +228,13 @@ noncomputable def rangeEquivOfRetract (e : M →L[R] M) (hri : r.comp i = .id R 
       rw [LinearMap.range_comp, LinearMap.range_comp_of_range_eq_top]
       exact LinearMap.range_eq_top.2 (Function.LeftInverse.surjective hri')))
 
-/-- The identification of ranges along a retract applies the inclusion `i`. -/
+/-- The identification of ranges along a retract applies the inclusion {lean}`i`. -/
 @[simp]
 theorem coe_rangeEquivOfRetract_apply (e : M →L[R] M) (hri : r.comp i = .id R M)
     (x : LinearMap.range (e : M →ₗ[R] M)) : (rangeEquivOfRetract e hri x : N) = i x :=
   (rfl)
 
-/-- The inverse identification of ranges along a retract applies the retraction `r`. -/
+/-- The inverse identification of ranges along a retract applies the retraction {lean}`r`. -/
 @[simp]
 theorem coe_rangeEquivOfRetract_symm_apply (e : M →L[R] M) (hri : r.comp i = .id R M)
     (y : LinearMap.range ((i : M →ₗ[R] N) ∘ₗ (e : M →ₗ[R] M) ∘ₗ (r : N →ₗ[R] M))) :

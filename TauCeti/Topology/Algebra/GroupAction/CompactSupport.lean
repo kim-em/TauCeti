@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Support
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import TauCeti.Topology.UniformSpace.HeineCantor
 
+set_option doc.verso true
+
 /-!
 # Uniform control of translates
 

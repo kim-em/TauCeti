@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.ConstMulAction
 public import TauCeti.Algebra.GroupAction.Prod
 
+set_option doc.verso true
+
 /-!
 # Orbit spaces of independent product actions
 
@@ -15,8 +17,8 @@ The independent product of actions by homeomorphisms has orbit space homeomorphi
 of the orbit spaces. The inverse is continuous because the product of the two open orbit
 projections is a quotient map. Proper discontinuity is also preserved by independent products.
 
-Use `open scoped TauCeti.IndependentProd` for the coordinatewise action and its topological
-instances.
+Use {syntax command}`open scoped TauCeti.IndependentProd` for the coordinatewise action and its
+topological instances.
 -/
 
 public section

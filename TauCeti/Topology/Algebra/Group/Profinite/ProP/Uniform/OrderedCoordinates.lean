@@ -8,70 +8,77 @@ module
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.PadicModule
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Uniform
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered coordinates of a uniform group
 
-Let `G` be a uniform pro-`p` group of dimension `d` (`TauCeti.IsUniform`) and let
-`u₁, …, u_d` be a topological generating family of minimal length `d`, in a fixed order. The
-**ordered product** of `p`-adic powers
+Let $`G` be a uniform pro-$`p` group of dimension $`d` ({name}`TauCeti.IsUniform`) and let
+$`u_1, \ldots, u_d` be a topological generating family of minimal length $`d`, in a fixed order. The
+*ordered product* of $`p`-adic powers
 
-`c(x) = u₁ ^ x₁ ⋯ u_d ^ x_d`
+$`c(x) = u_1^{x_1} \cdots u_d^{x_d}`
 
-is a homeomorphism `ℤ_p ^ d → G` (`TauCeti.IsUniform.padicPowProdHomeomorph`). It carries
-`p ^ n ℤ_p ^ d` onto the term `λ_n = G^{p^n}` of the lower `p`-series, and two ordered products are
-congruent modulo `λ_n` exactly when their coordinates are congruent modulo `p ^ n`. So the residues
-of the coordinates modulo `p ^ n` parametrize `G ⧸ G^{p^n}`. The map `c` is a group homomorphism
-only in the commutative case; the order of the factors is part of the data.
+is a homeomorphism $`\mathbb{Z}_p^d \to G` ({forward}`TauCeti.IsUniform.padicPowProdHomeomorph`). It
+carries $`p^n \mathbb{Z}_p^d` onto the term $`\lambda_n = G^{p^n}` of the lower $`p`-series, and two
+ordered products are congruent modulo $`\lambda_n` exactly when their coordinates are congruent
+modulo $`p^n`. So the residues of the coordinates modulo $`p^n` parametrize $`G / G^{p^n}`. The map
+$`c` is a group homomorphism only in the commutative case; the order of the factors is part of the
+data.
 
-These coordinates are the form in which a uniform group is a `p`-adic manifold, and they are the
+These coordinates are the form in which a uniform group is a $`p`-adic manifold, and they are the
 coordinates on which the ordered monomials of the completed group algebra and the canonical
-`p`-valuation are computed.
+$`p`-valuation are computed.
 
-The ordered product is defined for any family in a pro-`p` group (`TauCeti.IsProP.padicPowProd`).
-Exponents congruent modulo `p ^ n` give products congruent modulo `λ_n`, and modulo `λ_{n+1}` the
-product is additive in exponents divisible by `p ^ n`, whose factors are central there. In a
-powerful group the class of `c(p ^ n • z)` in `gr_n(G) = λ_n ⧸ λ_{n+1}` is `π^n` of the class of
-`c(z)` in `gr_0(G)`, where `π` is the `p`-power operator. For a uniform group `π^n` is bijective,
-and the classes of a minimal topological generating family form a basis of `gr_0(G)`. Induction
-on `n` then shows that `c` induces a bijection `(ℤ ⧸ p ^ n) ^ d ≃ G ⧸ λ_n` for every `n`, and
-compactness gives the homeomorphism.
+The ordered product is defined for any family in a pro-$`p` group
+({forward}`TauCeti.IsProP.padicPowProd`). Exponents congruent modulo $`p^n` give products congruent
+modulo $`\lambda_n`, and modulo $`\lambda_{n+1}` the product is additive in exponents divisible by
+$`p^n`, whose factors are central there. In a powerful group the class of $`c(p^n \cdot z)` in
+$`\operatorname{gr}_n(G) = \lambda_n / \lambda_{n+1}` is $`\pi^n` of the class of $`c(z)` in
+$`gr_0(G)`, where $`\pi` is the $`p`-power operator. For a uniform group $`\pi^n` is bijective, and
+the classes of a minimal topological generating family form a basis of $`gr_0(G)`. Induction on $`n`
+then shows that $`c` induces a bijection $`(\mathbb{Z} / p^n)^d \simeq G / \lambda_n` for every
+$`n`, and compactness gives the homeomorphism.
 
 ## Main definitions
 
-* `TauCeti.IsProP.padicPowProd`: the ordered product `u₁ ^ x₁ ⋯ u_d ^ x_d` of `p`-adic powers of a
-  family in a pro-`p` group.
-* `TauCeti.IsUniform.padicPowProdHomeomorph`: for a uniform group and a minimal topological
-  generating family, the ordered product as a homeomorphism `ℤ_p ^ d ≃ₜ G`.
+* {forward}`TauCeti.IsProP.padicPowProd`: the ordered product $`u_1^{x_1} \cdots u_d^{x_d}` of
+  $`p`-adic powers of a family in a pro-$`p` group.
+* {forward}`TauCeti.IsUniform.padicPowProdHomeomorph`: for a uniform group and a minimal topological
+  generating family, the ordered product as a homeomorphism $`\mathbb{Z}_p^d \simeq_t G`.
 
 ## Main results
 
-* `TauCeti.IsProP.padicPowProd_zero`, `TauCeti.IsProP.padicPowProd_single`: `c(0) = 1` and
-  `c(eᵢ) = uᵢ`.
-* `TauCeti.IsProP.mk_padicPowProd_eq_of_pow_dvd_sub`: coordinates congruent modulo `p ^ n` give
-  ordered products congruent modulo `λ_n`.
-* `TauCeti.IsProP.linearIndependent_gradedMkZero`: in a topologically finitely generated pro-`p`
-  group, the classes in `gr_0(G)` of a topological generating family of minimal length are linearly
-  independent over `𝔽_p`.
-* `TauCeti.IsUniform.mk_padicPowProd_eq_mk_padicPowProd_iff`: in a uniform group, ordered
-  products are congruent modulo `λ_n` exactly when the coordinates are congruent modulo `p ^ n`.
-* `TauCeti.IsUniform.padicPowProd_mem_pLowerCentralSeries_iff`,
-  `TauCeti.IsUniform.image_padicPowProd`,
-  `TauCeti.IsUniform.image_padicPowProd_eq_closedPowerSubgroup`: the ordered product carries
-  `p ^ n ℤ_p ^ d` onto `λ_n = G^{p^n}`, and only those coordinates.
-* `TauCeti.IsProP.exists_mk_padicPowProd_eq`, `TauCeti.IsProP.padicPowProd_surjective`: in a
-  topologically finitely generated powerful pro-`p` group, every element, and every class modulo
-  `λ_n`, is an ordered product of any topological generating family.
-* `TauCeti.IsUniform.padicPowProd_bijective`: every element of a uniform group is a unique ordered
-  product.
-* `TauCeti.IsUniform.nonempty_homeomorph_pi_padicInt`: a uniform group of dimension `d` is
-  homeomorphic to `ℤ_p ^ d`.
+* {forward}`TauCeti.IsProP.padicPowProd_zero`, {forward}`TauCeti.IsProP.padicPowProd_single`:
+  $`c(0) = 1` and $`c(e_i) = u_i`.
+* {forward}`TauCeti.IsProP.mk_padicPowProd_eq_of_pow_dvd_sub`: coordinates congruent modulo $`p^n`
+  give ordered products congruent modulo $`\lambda_n`.
+* {forward}`TauCeti.IsProP.linearIndependent_gradedMkZero`: in a topologically finitely generated
+  pro-$`p` group, the classes in $`gr_0(G)` of a topological generating family of minimal length are
+  linearly independent over $`\mathbb{F}_p`.
+* {forward}`TauCeti.IsUniform.mk_padicPowProd_eq_mk_padicPowProd_iff`: in a uniform group, ordered
+  products are congruent modulo $`\lambda_n` exactly when the coordinates are congruent modulo
+  $`p^n`.
+* {forward}`TauCeti.IsUniform.padicPowProd_mem_pLowerCentralSeries_iff`,
+  {forward}`TauCeti.IsUniform.image_padicPowProd`,
+  {forward}`TauCeti.IsUniform.image_padicPowProd_eq_closedPowerSubgroup`: the ordered product
+  carries $`p^n \mathbb{Z}_p^d` onto $`\lambda_n = G^{p^n}`, and only those coordinates.
+* {forward}`TauCeti.IsProP.exists_mk_padicPowProd_eq`,
+  {forward}`TauCeti.IsProP.padicPowProd_surjective`: in a topologically finitely generated powerful
+  pro-$`p` group, every element, and every class modulo $`\lambda_n`, is an ordered product of any
+  topological generating family.
+* {forward}`TauCeti.IsUniform.padicPowProd_bijective`: every element of a uniform group is a unique
+  ordered product.
+* {forward}`TauCeti.IsUniform.nonempty_homeomorph_pi_padicInt`: a uniform group of dimension $`d` is
+  homeomorphic to $`\mathbb{Z}_p^d`.
 
 ## References
 
-* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic pro-`p` groups*, second
+* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, _Analytic pro-$`p` groups_, second
   edition, Theorem 4.9.
-* P. Schneider, *`p`-Adic Lie Groups*, Proposition 26.5 and Corollary 26.12.
+* P. Schneider, _$`p`-Adic Lie Groups_, Proposition 26.5 and Corollary 26.12.
 -/
 
 public section
@@ -87,16 +94,16 @@ variable {p : ℕ} [hp : Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace 
 
 namespace IsProP
 
-/-! ### Ordered products of `p`-adic powers -/
+/-! ### Ordered products of $`p`-adic powers -/
 
 section OrderedProduct
 
 variable (hG : IsProP p G) {d : ℕ} (u : Fin d → G)
 
-/-- **The ordered product of `p`-adic powers** `u₁ ^ x₁ ⋯ u_d ^ x_d` of a family `u : Fin d → G` in
-a pro-`p` group, with the factors multiplied in the order of `Fin d`. For a uniform group and a
-minimal topological generating family it is a homeomorphism `ℤ_p ^ d → G`
-(`TauCeti.IsUniform.padicPowProdHomeomorph`). -/
+/-- *The ordered product of {lean}`p`-adic powers* $`u_1^{x_1} \cdots u_d^{x_d}` of a family
+{lean}`u : Fin d → G` in a pro-{lean}`p` group, with the factors multiplied in the order of
+{lean}`Fin d`. For a uniform group and a minimal topological generating family it is a homeomorphism
+$`\mathbb{Z}_p^d \to G` ({forward}`TauCeti.IsUniform.padicPowProdHomeomorph`). -/
 noncomputable def padicPowProd (x : Fin d → ℤ_[p]) : G :=
   (List.ofFn fun i ↦ hG.padicPow (u i) (x i)).prod
 
@@ -108,7 +115,8 @@ theorem padicPowProd_def (x : Fin d → ℤ_[p]) :
 theorem padicPowProd_zero : hG.padicPowProd u 0 = 1 := by
   simp [padicPowProd_def]
 
-/-- The ordered product at the `i`-th standard basis vector is the `i`-th member of the family. -/
+/-- The ordered product at the {lean}`i`-th standard basis vector is the {lean}`i`-th member of the
+family. -/
 @[simp]
 theorem padicPowProd_single (i : Fin d) : hG.padicPowProd u (Pi.single i 1) = u i := by
   induction d with
@@ -132,7 +140,7 @@ theorem continuous_padicPowProd : Continuous (hG.padicPowProd u) := by
   exact continuous_list_prod _ fun i _ ↦ hG.continuous_padicPow.comp
     (f := fun x : Fin d → ℤ_[p] ↦ (x i, u i)) ((continuous_apply i).prodMk continuous_const)
 
-/-- **Ordered products only depend on the coordinates modulo `p ^ n`, up to `λ_n`.** -/
+/-- *Ordered products only depend on the coordinates modulo $`p^n`, up to $`\lambda_n`.* -/
 theorem mk_padicPowProd_eq_of_pow_dvd_sub {n : ℕ} {x y : Fin d → ℤ_[p]}
     (h : ∀ i, (p : ℤ_[p]) ^ n ∣ x i - y i) :
     QuotientGroup.mk' (pLowerCentralSeries p G n) (hG.padicPowProd u x) =
@@ -142,7 +150,7 @@ theorem mk_padicPowProd_eq_of_pow_dvd_sub {n : ℕ} {x y : Fin d → ℤ_[p]}
   exact congrArg List.prod
     (List.ofFn_inj.mpr (funext fun i ↦ hG.mk_padicPow_eq_of_pow_dvd_sub (u i) n (h i)))
 
-/-- An ordered product whose coordinates are all divisible by `p ^ n` lies in `λ_n`. -/
+/-- An ordered product whose coordinates are all divisible by $`p^n` lies in $`\lambda_n`. -/
 theorem padicPowProd_mem_pLowerCentralSeries {n : ℕ} {x : Fin d → ℤ_[p]}
     (h : ∀ i, (p : ℤ_[p]) ^ n ∣ x i) : hG.padicPowProd u x ∈ pLowerCentralSeries p G n := by
   rw [padicPowProd_def]
@@ -150,21 +158,21 @@ theorem padicPowProd_mem_pLowerCentralSeries {n : ℕ} {x : Fin d → ℤ_[p]}
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hg
     exact hG.padicPow_mem_pLowerCentralSeries (u i) (h i)
 
-/-- Every coordinate of `p ^ n • z` is divisible by `p ^ n`. -/
+/-- Every coordinate of $`p^n \cdot z` is divisible by $`p^n`. -/
 private theorem pow_dvd_pow_smul_apply (n : ℕ) (z : Fin d → ℤ_[p]) (i : Fin d) :
     (p : ℤ_[p]) ^ n ∣ ((p : ℤ_[p]) ^ n • z) i := by
   rw [Pi.smul_apply, smul_eq_mul]
   exact dvd_mul_right _ _
 
-/-- An ordered product with coordinates `p ^ n • z` lies in `λ_n`. -/
+/-- An ordered product with coordinates $`p^n \cdot z` lies in $`\lambda_n`. -/
 theorem padicPowProd_pow_smul_mem_pLowerCentralSeries (n : ℕ) (z : Fin d → ℤ_[p]) :
     hG.padicPowProd u ((p : ℤ_[p]) ^ n • z) ∈ pLowerCentralSeries p G n :=
   hG.padicPowProd_mem_pLowerCentralSeries u (pow_dvd_pow_smul_apply n z)
 
-/-- **Ordered products are additive modulo the next term in exponents divisible by `p ^ n`.**
-If every coordinate of `w` is divisible by `p ^ n`, then modulo `λ_{n+1}` the ordered product of
-`x + w` is the ordered product of `x` times that of `w`: the factors `uᵢ ^ wᵢ` lie in `λ_n`, so they
-are central modulo `λ_{n+1}`. -/
+/-- *Ordered products are additive modulo the next term in exponents divisible by $`p^n`.* If every
+coordinate of {lean}`w` is divisible by $`p^n`, then modulo $`\lambda_{n+1}` the ordered product of
+$`x + w` is the ordered product of {lean}`x` times that of {lean}`w`: the factors $`u_i^{w_i}` lie
+in $`\lambda_n`, so they are central modulo $`\lambda_{n+1}`. -/
 theorem mk_padicPowProd_add {n : ℕ} (x : Fin d → ℤ_[p]) {w : Fin d → ℤ_[p]}
     (hw : ∀ i, (p : ℤ_[p]) ^ n ∣ w i) :
     QuotientGroup.mk' (pLowerCentralSeries p G (n + 1)) (hG.padicPowProd u (x + w)) =
@@ -189,8 +197,8 @@ theorem mk_padicPowProd_add {n : ℕ} (x : Fin d → ℤ_[p]) {w : Fin d → ℤ
 
 end OrderedProduct
 
-/-- The class in `gr_0(G)` of an ordered product is the combination of the classes of the family
-with coefficients the residues of the coordinates modulo `p`. -/
+/-- The class in $`gr_0(G)` of an ordered product is the combination of the classes of the family
+with coefficients the residues of the coordinates modulo {lean}`p`. -/
 theorem gradedMkZero_padicPowProd (hG : IsProP p G) {d : ℕ} (u : Fin d → G)
     (x : Fin d → ℤ_[p]) :
     gradedMkZero p G (hG.padicPowProd u x) =
@@ -198,9 +206,9 @@ theorem gradedMkZero_padicPowProd (hG : IsProP p G) {d : ℕ} (u : Fin d → G)
   rw [padicPowProd_def, gradedMkZero_list_prod, List.map_ofFn, List.sum_ofFn]
   simp only [Function.comp_apply, hG.gradedMkZero_padicPow_eq_toZMod_smul]
 
-/-- **The class of an ordered product with coordinates divisible by `p ^ n`.** In a powerful
-pro-`p` group the class of `c(p ^ n • z)` in `gr_n(G)` is the image under the iterated `p`-power
-operator `π^n` of the class of `c(z)` in `gr_0(G)`. -/
+/-- *The class of an ordered product with coordinates divisible by $`p^n`.* In a powerful
+pro-{lean}`p` group the class of $`c(p^n \cdot z)` in $`gr_n(G)` is the image under the iterated
+{lean}`p`-power operator $`\pi^n` of the class of $`c(z)` in $`gr_0(G)`. -/
 theorem gradedMk_padicPowProd_pow_smul (hG : IsProP p G) (hP : IsPowerful p G) {d : ℕ}
     (u : Fin d → G) (n : ℕ) (z : Fin d → ℤ_[p]) :
     gradedMk p G n ⟨hG.padicPowProd u ((p : ℤ_[p]) ^ n • z),
@@ -221,11 +229,11 @@ theorem gradedMk_padicPowProd_pow_smul (hG : IsProP p G) (hP : IsPowerful p G) {
 
 /-! ### Minimal topological generating families -/
 
-/-- **The classes of a minimal topological generating family are linearly independent in
-`gr_0(G)`.** In a topologically
-finitely generated pro-`p` group, the classes in `gr_0(G) = G ⧸ λ_1` of a topological generating
-family `u : Fin d → G` with `d` the topological generator rank are linearly independent over `𝔽_p`;
-they span `gr_0(G)` by `TauCeti.span_gradedMkZero_image_eq_top`. -/
+/-- *The classes of a minimal topological generating family are linearly independent in $`gr_0(G)`.*
+In a topologically finitely generated pro-{lean}`p` group, the classes in
+$`\operatorname{gr}_0(G) = G / \lambda_1` of a topological generating family {lean}`u : Fin d → G`
+with {lean}`d` the topological generator rank are linearly independent over $`\mathbb{F}_p`; they
+span $`gr_0(G)` by {name}`TauCeti.span_gradedMkZero_image_eq_top`. -/
 theorem linearIndependent_gradedMkZero (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     {d : ℕ} {u : Fin d → G} (hu : (Subgroup.closure (Set.range u)).topologicalClosure = ⊤)
     (hd : d = topologicalGeneratorRankNat G hfg) :
@@ -245,7 +253,7 @@ theorem linearIndependent_gradedMkZero (hG : IsProP p G) (hfg : IsTopologicallyF
     rw [Fintype.card_fin, hd]
     exact Nat.pow_right_injective hp.out.two_le (hrank.symm.trans hfin)
 
-/-- Every class in `gr_0(G)` is the class of an ordered product of a topological generating
+/-- Every class in $`gr_0(G)` is the class of an ordered product of a topological generating
 family. -/
 private theorem exists_gradedMkZero_padicPowProd_eq (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) {d : ℕ} {u : Fin d → G}
@@ -259,8 +267,8 @@ private theorem exists_gradedMkZero_padicPowProd_eq (hG : IsProP p G)
   rw [gradedMkZero_padicPowProd, ← ha]
   simp
 
-/-- An ordered product of a minimal topological generating family lies in `λ_1` only when all of
-its coordinates are divisible by `p`. -/
+/-- An ordered product of a minimal topological generating family lies in $`\lambda_1` only when all
+of its coordinates are divisible by {lean}`p`. -/
 private theorem dvd_of_padicPowProd_mem_pLowerCentralSeries_one (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) {d : ℕ} {u : Fin d → G}
     (hu : (Subgroup.closure (Set.range u)).topologicalClosure = ⊤)
@@ -272,8 +280,8 @@ private theorem dvd_of_padicPowProd_mem_pLowerCentralSeries_one (hG : IsProP p G
 
 /-! ### Ordered products in a finitely generated powerful group -/
 
-/-- **Every class modulo `λ_n` is the class of an ordered product** of a topological generating
-family of a topologically finitely generated powerful pro-`p` group. -/
+/-- *Every class modulo $`\lambda_n` is the class of an ordered product* of a topological generating
+family of a topologically finitely generated powerful pro-{lean}`p` group. -/
 theorem exists_mk_padicPowProd_eq (hG : IsProP p G) (hP : IsPowerful p G)
     (hfg : IsTopologicallyFinitelyGenerated G) {d : ℕ} {u : Fin d → G}
     (hu : (Subgroup.closure (Set.range u)).topologicalClosure = ⊤) (n : ℕ) (g : G) :
@@ -299,8 +307,8 @@ theorem exists_mk_padicPowProd_eq (hG : IsProP p G) (hP : IsPowerful p G)
     rw [QuotientGroup.mk'_apply, QuotientGroup.mk'_apply, QuotientGroup.mk'_apply, hE,
       ← QuotientGroup.mk_mul, mul_inv_cancel_left]
 
-/-- **Every element is an ordered product**: the ordered product of a topological generating family
-of a topologically finitely generated powerful pro-`p` group is surjective. -/
+/-- *Every element is an ordered product*: the ordered product of a topological generating family
+of a topologically finitely generated powerful pro-{lean}`p` group is surjective. -/
 theorem padicPowProd_surjective (hG : IsProP p G) (hP : IsPowerful p G)
     (hfg : IsTopologicallyFinitelyGenerated G) {d : ℕ} {u : Fin d → G}
     (hu : (Subgroup.closure (Set.range u)).topologicalClosure = ⊤) :
@@ -334,9 +342,9 @@ variable (hG : IsUniform p G) {d : ℕ} {u : Fin d → G}
   (hd : d = topologicalGeneratorRankNat G hG.isTopologicallyFinitelyGenerated)
 include hu hd
 
-/-- **Ordered coordinates modulo `λ_n`.** For a minimal topological generating family of a uniform
-group, two ordered products are congruent modulo `λ_n` exactly when their coordinates are
-congruent modulo `p ^ n`. -/
+/-- *Ordered coordinates modulo $`\lambda_n`.* For a minimal topological generating family of a
+uniform group, two ordered products are congruent modulo $`\lambda_n` exactly when their coordinates
+are congruent modulo $`p^n`. -/
 theorem mk_padicPowProd_eq_mk_padicPowProd_iff {n : ℕ} {x y : Fin d → ℤ_[p]} :
     QuotientGroup.mk' (pLowerCentralSeries p G n) (hG.isProP.padicPowProd u x) =
         QuotientGroup.mk' (pLowerCentralSeries p G n) (hG.isProP.padicPowProd u y) ↔
@@ -367,8 +375,8 @@ theorem mk_padicPowProd_eq_mk_padicPowProd_iff {n : ℕ} {x y : Fin d → ℤ_[p
     exact mul_dvd_mul_left _ (hG.isProP.dvd_of_padicPowProd_mem_pLowerCentralSeries_one
       hG.isTopologicallyFinitelyGenerated hu hd hw i)
 
-/-- **The ordered product of a minimal topological generating family lies in `λ_n` exactly when
-all of its coordinates are divisible by `p ^ n`.** -/
+/-- *The ordered product of a minimal topological generating family lies in $`\lambda_n` exactly
+when all of its coordinates are divisible by $`p^n`.* -/
 theorem padicPowProd_mem_pLowerCentralSeries_iff {n : ℕ} {x : Fin d → ℤ_[p]} :
     hG.isProP.padicPowProd u x ∈ pLowerCentralSeries p G n ↔ ∀ i, (p : ℤ_[p]) ^ n ∣ x i := by
   have h := hG.mk_padicPowProd_eq_mk_padicPowProd_iff hu hd (n := n) (x := x) (y := 0)
@@ -385,15 +393,15 @@ theorem padicPowProd_injective : Function.Injective (hG.isProP.padicPowProd u) :
   rw [map_zero, PadicInt.toZModPow_eq_zero_iff_dvd]
   exact (hG.mk_padicPowProd_eq_mk_padicPowProd_iff hu hd).mp (congrArg _ h) i
 
-/-- **Every element of a uniform group is a unique ordered product** of `p`-adic powers of a
+/-- *Every element of a uniform group is a unique ordered product* of {lean}`p`-adic powers of a
 minimal topological generating family. -/
 theorem padicPowProd_bijective : Function.Bijective (hG.isProP.padicPowProd u) :=
   ⟨hG.padicPowProd_injective hu hd,
     hG.isProP.padicPowProd_surjective hG.isPowerful hG.isTopologicallyFinitelyGenerated hu⟩
 
-/-- **Ordered coordinates of a uniform group.** For a uniform group of dimension `d` and a
-topological generating family `u₁, …, u_d`, the ordered product `x ↦ u₁ ^ x₁ ⋯ u_d ^ x_d` is a
-homeomorphism `ℤ_p ^ d ≃ₜ G`. -/
+/-- *Ordered coordinates of a uniform group.* For a uniform group of dimension {lean}`d` and a
+topological generating family $`u_1, \ldots, u_d`, the ordered product
+$`x \mapsto u_1^{x_1} \cdots u_d^{x_d}` is a homeomorphism $`\mathbb{Z}_p^d \simeq_t G`. -/
 noncomputable def padicPowProdHomeomorph : (Fin d → ℤ_[p]) ≃ₜ G :=
   (hG.isProP.continuous_padicPowProd u).homeoOfEquivCompactToT2
     (f := Equiv.ofBijective _ (hG.padicPowProd_bijective hu hd))
@@ -403,8 +411,8 @@ theorem coe_padicPowProdHomeomorph :
     ⇑(hG.padicPowProdHomeomorph hu hd) = hG.isProP.padicPowProd u :=
   (rfl)
 
-/-- **Ordered coordinates of the power subgroups**: the ordered product carries the coordinates
-divisible by `p ^ n` onto the term `λ_n` of the lower `p`-series. -/
+/-- *Ordered coordinates of the power subgroups*: the ordered product carries the coordinates
+divisible by $`p^n` onto the term $`\lambda_n` of the lower {lean}`p`-series. -/
 theorem image_padicPowProd (n : ℕ) :
     hG.isProP.padicPowProd u '' {x | ∀ i, (p : ℤ_[p]) ^ n ∣ x i} = pLowerCentralSeries p G n := by
   ext g
@@ -415,7 +423,7 @@ theorem image_padicPowProd (n : ℕ) :
     obtain ⟨x, rfl⟩ := (hG.padicPowProd_bijective hu hd).surjective g
     exact ⟨x, (hG.padicPowProd_mem_pLowerCentralSeries_iff hu hd).mp hg, rfl⟩
 
-/-- The ordered product carries `p ^ n ℤ_p ^ d` onto the closed power subgroup `G^{p^n}`. -/
+/-- The ordered product carries $`p^n \mathbb{Z}_p^d` onto the closed power subgroup $`G^{p^n}`. -/
 theorem image_padicPowProd_eq_closedPowerSubgroup (n : ℕ) :
     hG.isProP.padicPowProd u '' {x | ∀ i, (p : ℤ_[p]) ^ n ∣ x i} =
       closedPowerSubgroup (p ^ n) G := by
@@ -423,7 +431,7 @@ theorem image_padicPowProd_eq_closedPowerSubgroup (n : ℕ) :
     hp.out hG.isProP hG.isTopologicallyFinitelyGenerated]
 
 omit hu hd in
-/-- **A uniform group of dimension `d` is homeomorphic to `ℤ_p ^ d`**, through the ordered
+/-- *A uniform group of dimension $`d` is homeomorphic to $`\mathbb{Z}_p^d`*, through the ordered
 coordinates of any minimal topological generating family. -/
 theorem nonempty_homeomorph_pi_padicInt :
     Nonempty ((Fin (topologicalGeneratorRankNat G hG.isTopologicallyFinitelyGenerated) → ℤ_[p]) ≃ₜ

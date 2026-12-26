@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Algebra.Module.Basic
 public import TauCeti.Topology.Sets.OuterInnerLimit
 
+set_option doc.verso true
+
 /-!
 # Limits of selections from a family of submodules
 

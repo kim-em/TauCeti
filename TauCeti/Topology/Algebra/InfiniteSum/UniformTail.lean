@@ -10,36 +10,40 @@ public import Mathlib.Topology.Algebra.InfiniteSum.UniformOn
 public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Topology.UniformSpace.Dini
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Series with uniformly small tails
 
-Dini's theorem for series: a pointwise convergent series of nonnegative continuous functions with
-a continuous sum converges in `C(D, ℝ)`, so uniformly on a compact space. Hence, if the diagonal
-series `∑ n, ‖c n x‖ ^ 2` on a compact space has a continuous sum, the off-diagonal series
-`∑ n, ‖c n x‖ * ‖c n y‖` has uniformly small tails, since `2 a b ≤ a ^ 2 + b ^ 2`. Uniformly small
-absolute tails make a pointwise convergent series uniformly convergent.
+Dini's theorem for series: a pointwise convergent series of nonnegative continuous functions with a
+continuous sum converges in $`C(D, \mathbb{R})`, so uniformly on a compact space. Hence, if the
+diagonal series $`\sum_n \|c(n, x)\|^2` on a compact space has a continuous sum, the off-diagonal
+series $`\sum_n \|c(n, x)\| \cdot \|c(n, y)\|` has uniformly small tails, since
+$`2 a b \le a^2 + b^2`. Uniformly small absolute tails make a pointwise convergent series uniformly
+convergent.
 
 ## Main results
 
-* `ContinuousMap.hasSum_of_nonneg_of_forall_hasSum`: Dini's theorem for series.
-* `TauCeti.exists_forall_tail_sum_norm_mul_norm_lt_of_hasSum_norm_sq`: uniformly small absolute
-  tails from a continuous diagonal.
-* `TauCeti.hasSumUniformlyOn_of_forall_exists_tail_sum_norm_lt`: uniform convergence from uniformly
-  small absolute tails.
+* {forward}`ContinuousMap.hasSum_of_nonneg_of_forall_hasSum`: Dini's theorem for series.
+* {forward}`TauCeti.exists_forall_tail_sum_norm_mul_norm_lt_of_hasSum_norm_sq`: uniformly small
+  absolute tails from a continuous diagonal.
+* {forward}`TauCeti.hasSumUniformlyOn_of_forall_exists_tail_sum_norm_lt`: uniform convergence from
+  uniformly small absolute tails.
 
 ## References
 
-The second result is adapted from B. Braams, `lean-CKMA`
-(<https://github.com/bjbraams/lean-CKMA>), `CKMA/Analysis/IntegralEquation/Mercer.lean`.
+The second result is adapted from B. Braams, lean-CKMA
+({url}`https://github.com/bjbraams/lean-CKMA`), file CKMA/Analysis/IntegralEquation/Mercer.lean.
 -/
 
 public section
 
 open Filter Topology
 
-/-- **Dini's theorem for series**: a family of nonnegative continuous functions with a pointwise
-sum that is continuous has this sum in `C(D, ℝ)`, with the compact-open topology. On a compact
+/-- *Dini's theorem for series*: a family of nonnegative continuous functions with a pointwise sum
+that is continuous has this sum in $`C(D, \mathbb{R})`, with the compact-open topology. On a compact
 space the convergence is thus uniform. -/
 theorem ContinuousMap.hasSum_of_nonneg_of_forall_hasSum {ι D : Type*} [TopologicalSpace D]
     {q : ι → C(D, ℝ)} {f : C(D, ℝ)} (hq : ∀ i x, 0 ≤ q i x)
@@ -54,10 +58,11 @@ theorem ContinuousMap.hasSum_of_nonneg_of_forall_hasSum {ι D : Type*} [Topologi
 
 namespace TauCeti
 
-/-- **Uniform absolute tails from a continuous diagonal.** Let `c n` be continuous functions on a
-compact space with `∑ n, ‖c n x‖ ^ 2 = d x` for a continuous `d`. Then for every `ε > 0` there is
-an `N` such that `∑ n ∈ s, ‖c n x‖ * ‖c n y‖ < ε` for all `x`, `y` and every finite set `s` of
-indices `≥ N`. -/
+/-- *Uniform absolute tails from a continuous diagonal.* Let $`c(n)` be continuous functions on a
+compact space with $`\sum_n \|c(n, x)\|^2 = d(x)` for a continuous {lean}`d`. Then for every
+$`\varepsilon > 0` there is an $`N` such that
+$`\sum_{n \in s} \|c(n, x)\| \cdot \|c(n, y)\| < \varepsilon` for all $`x`, $`y` and every finite
+set $`s` of indices $`\ge N`. -/
 theorem exists_forall_tail_sum_norm_mul_norm_lt_of_hasSum_norm_sq {D E : Type*}
     [TopologicalSpace D] [CompactSpace D] [SeminormedAddCommGroup E] {c : ℕ → D → E}
     (hc : ∀ n, Continuous (c n)) {d : D → ℝ} (hd : Continuous d)
@@ -82,9 +87,10 @@ theorem exists_forall_tail_sum_norm_mul_norm_lt_of_hasSum_norm_sq {D E : Type*}
         rw [← Finset.sum_div, Finset.sum_add_distrib]
     _ < ε := by linarith [hlt x, hlt y]
 
-/-- **Uniform convergence from uniformly small absolute tails.** If `∑ n, f n x = g x` pointwise on
-`s`, and for every `ε > 0` there is an `N` such that the finite sums of `‖f n x‖` over indices
-`≥ N` are smaller than `ε` for all `x ∈ s`, then the series converges uniformly on `s`. -/
+/-- *Uniform convergence from uniformly small absolute tails.* If $`\sum_n f(n, x) = g(x)` pointwise
+on {lean}`s`, and for every $`\varepsilon > 0` there is an $`N` such that the finite sums of
+$`\|f n x\|` over indices $`\ge N` are smaller than $`\varepsilon` for all $`x \in s`, then the
+series converges uniformly on {lean}`s`. -/
 theorem hasSumUniformlyOn_of_forall_exists_tail_sum_norm_lt {D E : Type*}
     [SeminormedAddCommGroup E] {f : ℕ → D → E} {g : D → E} {s : Set D}
     (hfg : ∀ x ∈ s, HasSum (fun n ↦ f n x) (g x))

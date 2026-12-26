@@ -10,26 +10,29 @@ public import Mathlib.Algebra.Module.PUnit
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.Topology.Algebra.MulAction
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive invariants of finite discrete monoid actions
 
-Fix a natural number `p` and a monoid `G` with a topology. Consider finite discrete additive
-commutative groups with a continuous distributive `G`-action that are additive `p`-groups
-(`IsAddPGroup p`: every element is killed by a power of `p`). An invariant with values in a type
-with addition that is additive on every equivariant short exact sequence is preserved by
-equivariant additive equivalences. If zero is an identity and addition is left cancellative, the
-invariant also vanishes on subsingleton objects. This applies, in particular, to
+Fix a natural number $`p` and a monoid $`G` with a topology. Consider finite discrete additive
+commutative groups with a continuous distributive $`G`-action that are additive $`p`-groups
+({forward_lean}`IsAddPGroup p`: every element is killed by a power of $`p`). An invariant with
+values in a type with addition that is additive on every equivariant short exact sequence is
+preserved by equivariant additive equivalences. If zero is an identity and addition is left
+cancellative, the invariant also vanishes on subsingleton objects. This applies, in particular, to
 natural-number-valued lengths and integer-valued Euler characteristics.
 
 ## Main results
 
-* `TauCeti.invariant_eq_zero_of_subsingleton`: an additive invariant vanishes on a subsingleton
-  object.
-* `TauCeti.invariant_eq_of_equiv`: an additive invariant is constant on equivariant additive
-  equivalence classes.
-* `TauCeti.invariant_addSubgroup_eq_of_eq_top`: an additive invariant does not distinguish a
-  `G`-stable additive subgroup equal to `⊤` from the whole object.
+* {forward}`TauCeti.invariant_eq_zero_of_subsingleton`: an additive invariant vanishes on a
+  subsingleton object.
+* {forward}`TauCeti.invariant_eq_of_equiv`: an additive invariant is constant on equivariant
+  additive equivalence classes.
+* {forward}`TauCeti.invariant_addSubgroup_eq_of_eq_top`: an additive invariant does not distinguish
+  a $`G`-stable additive subgroup equal to $`\top` from the whole object.
 -/
 
 public section
@@ -85,8 +88,8 @@ theorem invariant_eq_of_equiv {A B : Type u}
   exact hid.trans h.symm
 
 include hExact in
-/-- An invariant does not distinguish a `G`-stable additive subgroup equal to `⊤` from the whole
-module. -/
+/-- An invariant does not distinguish a {lean}`G`-stable additive subgroup equal to $`\top` from the
+whole module. -/
 theorem invariant_addSubgroup_eq_of_eq_top {M : Type u}
     [AddCommGroup M] [TopologicalSpace M] [DiscreteTopology M]
     [DistribMulAction G M] [ContinuousSMul G M] [Finite M]

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Module.Alternating.Topology
 import Mathlib.LinearAlgebra.StdBasis
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating pullbacks and postcompositions
@@ -19,7 +22,8 @@ without unfolding their implementations.
 Postcomposing a continuous alternating map with the identity continuous linear map
 leaves it unchanged.
 
-The two-form `pr₁^* ω₁ + pr₂^* ω₂` on `V × W` pairs `p` with `q` to `ω₁(p.1, q.1) + ω₂(p.2, q.2)`.
+The two-form $`\operatorname{pr}_1^* \omega_1 + \operatorname{pr}_2^* \omega_2` on $`V \times W`
+pairs $`p` with $`q` to $`\omega_1(p_1, q_1) + \omega_2(p_2, q_2)`.
 
 Pullback along a continuous linear map is linear, and postcomposition with a continuous linear
 map that is semilinear for an additional scalar action is semilinear, over any scalars acting on
@@ -28,43 +32,45 @@ form a complex vector space, and these operations are complex-linear or conjugat
 
 ## Main declarations
 
-* `ContinuousAlternatingMap.compContinuousLinearMapLinear`: pullback as a linear map over the
-  scalars of the codomain.
-* `ContinuousLinearMap.compContinuousAlternatingMapSemilinear`: postcomposition with a semilinear
-  map as a semilinear map of alternating maps.
-* `ContinuousAlternatingMap.eq_zero_iff_forall_apply_fin_one`: an alternating map of one vector
-  vanishes exactly when it vanishes on every vector.
-* `ContinuousAlternatingMap.ext_of_subsingleton`: two alternating maps of a subsingleton family
-  of vectors agree when they agree on every constant family.
-* `ContinuousAlternatingMap.ofSubsingleton_eq_zero_iff`: a linear map read as an alternating map
-  of one vector vanishes exactly when the linear map does.
-* `ContinuousAlternatingMap.apply_vecCons_vecCons_swap`,
-  `ContinuousAlternatingMap.apply_vecCons_swap`: an alternating map changes sign when its first two
-  vectors are exchanged.
-* `ContinuousAlternatingMap.apply_vecCons_add_right`,
-  `ContinuousAlternatingMap.apply_vecCons_smul_right` and
-  `ContinuousAlternatingMap.apply_vecCons_neg_right`: an alternating map of two vectors is linear in
-  the second vector.
-* `ContinuousAlternatingMap.apply_vecCons_neg_left`: it is odd in the first vector.
-* `ContinuousAlternatingMap.apply_vecCons_add_smul_add_smul`: an alternating map of two vectors
-  displaced by multiples of a third vector.
-* `ContinuousAlternatingMap.apply_vecCons_eq_sum_repr`,
-  `ContinuousAlternatingMap.apply_vecCons_eq_sum_repr_fin_four`: a two-form in the coordinates of
-  a basis, and its six-term form on a four-dimensional space.
-* `ContinuousAlternatingMap.apply_vecCons_eq_sum_repr_right`,
-  `ContinuousAlternatingMap.apply_vecCons_eq_sum_single_right`: a two-form in the coordinates of
-  its second argument, in a basis and in the standard basis of `ι → R`.
-* `ContinuousAlternatingMap.compContinuousLinearMap_compContinuousLinearMap`: pulling back along
-  `A` and then along `B` is pulling back along `A.comp B`.
-* `ContinuousAlternatingMap.compContinuousLinearMap_fst_add_snd_apply`: the two-form
-  `pr₁^* ω₁ + pr₂^* ω₂` on a product evaluated on two vectors.
-* `ContinuousAlternatingMap.map_linearDependent`: an alternating map vanishes on linearly
+* {forward}`ContinuousAlternatingMap.compContinuousLinearMapLinear`: pullback as a linear map over
+  the scalars of the codomain.
+* {forward}`ContinuousLinearMap.compContinuousAlternatingMapSemilinear`: postcomposition with a
+  semilinear map as a semilinear map of alternating maps.
+* {forward}`ContinuousAlternatingMap.eq_zero_iff_forall_apply_fin_one`: an alternating map of one
+  vector vanishes exactly when it vanishes on every vector.
+* {forward}`ContinuousAlternatingMap.ext_of_subsingleton`: two alternating maps of a subsingleton
+  family of vectors agree when they agree on every constant family.
+* {forward}`ContinuousAlternatingMap.ofSubsingleton_eq_zero_iff`: a linear map read as an
+  alternating map of one vector vanishes exactly when the linear map does.
+* {forward}`ContinuousAlternatingMap.apply_vecCons_vecCons_swap`,
+  {forward}`ContinuousAlternatingMap.apply_vecCons_swap`: an alternating map changes sign when its
+  first two vectors are exchanged.
+* {forward}`ContinuousAlternatingMap.apply_vecCons_add_right`,
+  {forward}`ContinuousAlternatingMap.apply_vecCons_smul_right` and
+  {forward}`ContinuousAlternatingMap.apply_vecCons_neg_right`: an alternating map of two vectors is
+  linear in the second vector.
+* {forward}`ContinuousAlternatingMap.apply_vecCons_neg_left`: it is odd in the first vector.
+* {forward}`ContinuousAlternatingMap.apply_vecCons_add_smul_add_smul`: an alternating map of two
+  vectors displaced by multiples of a third vector.
+* {forward}`ContinuousAlternatingMap.apply_vecCons_eq_sum_repr`,
+  {forward}`ContinuousAlternatingMap.apply_vecCons_eq_sum_repr_fin_four`: a two-form in the
+  coordinates of a basis, and its six-term form on a four-dimensional space.
+* {forward}`ContinuousAlternatingMap.apply_vecCons_eq_sum_repr_right`,
+  {forward}`ContinuousAlternatingMap.apply_vecCons_eq_sum_single_right`: a two-form in the
+  coordinates of its second argument, in a basis and in the standard basis of $`\iota \to R`.
+* {forward}`ContinuousAlternatingMap.compContinuousLinearMap_compContinuousLinearMap`: pulling back
+  along $`A` and then along $`B` is pulling back along {name}`ContinuousLinearMap.comp` of $`A` and
+  $`B`.
+* {forward}`ContinuousAlternatingMap.compContinuousLinearMap_fst_add_snd_apply`: the two-form
+  $`\operatorname{pr}_1^* \omega_1 + \operatorname{pr}_2^* \omega_2` on a product evaluated on two
+  vectors.
+* {forward}`ContinuousAlternatingMap.map_linearDependent`: an alternating map vanishes on linearly
   dependent families.
-* `ContinuousAlternatingMap.inv_factorial_smul_alternatization`: when the arity factorial is
-  nonzero in the scalar semifield, dividing the alternatization of the underlying multilinear
-  map by the arity factorial recovers an alternating map.
-* `ContinuousMultilinearMap.alternatizationL_eq_alternatization`: the bundled alternatization is
-  the pointwise one.
+* {forward}`ContinuousAlternatingMap.inv_factorial_smul_alternatization`: when the arity factorial
+  is nonzero in the scalar semifield, dividing the alternatization of the underlying multilinear map
+  by the arity factorial recovers an alternating map.
+* {forward}`ContinuousMultilinearMap.alternatizationL_eq_alternatization`: the bundled
+  alternatization is the pointwise one.
 -/
 
 public section
@@ -88,9 +94,10 @@ variable {A S M M' N ι : Type*} [Semiring A] [Semiring S]
   [Module S N] [ContinuousConstSMul S N] [SMulCommClass A S N]
 
 variable (S) in
-/-- `ContinuousAlternatingMap.compContinuousLinearMap` as a linear map over any scalars acting on
-the codomain. This generalizes Mathlib's `ContinuousAlternatingMap.compContinuousLinearMapₗ`,
-which is linear over the base ring only. -/
+/-- {name}`ContinuousAlternatingMap.compContinuousLinearMap` as a linear map over any scalars acting
+on the codomain. This generalizes Mathlib's
+{name}`ContinuousAlternatingMap.compContinuousLinearMapₗ`, which is linear over the base ring only.
+-/
 def compContinuousLinearMapLinear (f : M →L[A] M') :
     (M' [⋀^ι]→L[A] N) →ₗ[S] M [⋀^ι]→L[A] N where
   toFun g := g.compContinuousLinearMap f
@@ -114,7 +121,7 @@ theorem eq_zero_iff_forall_apply_fin_one {R M N : Type*} [Semiring R]
   exact h v
 
 /-- Two continuous alternating maps of a subsingleton family of vectors are equal when they agree
-on every constant family `fun _ ↦ v`. -/
+on every constant family {forward_lean}`fun _ ↦ v`. -/
 theorem ext_of_subsingleton {R M N ι : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [TopologicalSpace M]
     [AddCommMonoid N] [Module R N] [TopologicalSpace N] [Subsingleton ι]
@@ -185,8 +192,8 @@ theorem apply_vecCons_neg_left {R M N : Type*} [Semiring R]
     (f : M [⋀^Fin 2]→L[R] N) (u v : M) : f ![-u, v] = -f ![u, v] := by
   rw [f.apply_vecCons_swap v (-u), f.apply_vecCons_neg_right, f.apply_vecCons_swap u v, neg_neg]
 
-/-- A continuous alternating map of two vectors displaced along `v` is
-`f(u + a v, u' + b v) = f(u, u') + b f(u, v) + a f(v, u')`, since `f(v, v) = 0`. -/
+/-- A continuous alternating map of two vectors displaced along {lean}`v` is
+$`f(u + a v, u' + b v) = f(u, u') + b f(u, v) + a f(v, u')`, since $`f(v, v) = 0`. -/
 theorem apply_vecCons_add_smul_add_smul {R M N : Type*} [Semiring R]
     [AddCommMonoid M] [Module R M] [TopologicalSpace M]
     [AddCommMonoid N] [Module R N] [TopologicalSpace N]
@@ -202,8 +209,8 @@ section Coordinates
 variable {R M N : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [TopologicalSpace M]
   [AddCommMonoid N] [Module R N] [TopologicalSpace N]
 
-/-- **A two-form in the coordinates of its second argument.** In the coordinates of a basis `b`, a
-two-form `ω` is `ω(u, v) = ∑ⱼ vⱼ ω(u, bⱼ)`. -/
+/-- *A two-form in the coordinates of its second argument.* In the coordinates of a basis {lean}`b`,
+a two-form {lean}`ω` is $`\omega(u, v) = \sum_j v_j \, \omega(u, b_j)`. -/
 theorem apply_vecCons_eq_sum_repr_right {ι : Type*} [Fintype ι] (b : Module.Basis ι R M)
     (ω : M [⋀^Fin 2]→L[R] N) (u v : M) :
     ω ![u, v] = ∑ j, b.repr v j • ω ![u, b j] := by
@@ -214,15 +221,16 @@ theorem apply_vecCons_eq_sum_repr_right {ι : Type*} [Fintype ι] (b : Module.Ba
     _root_.map_sum (ω.toMultilinearMap.toLinearMap ![u, v] 1) (fun j ↦ b.repr v j • b j)
       Finset.univ
 
-/-- **A two-form on `ι → R` in the coordinates of its second argument.** In the standard basis
-`eⱼ = Pi.single j 1`, a two-form `ω` is `ω(u, v) = ∑ⱼ vⱼ ω(u, eⱼ)`. -/
+/-- *A two-form on $`\iota \to R` in the coordinates of its second argument.* In the standard basis
+$`e_j` given by {name}`Pi.single` applied to $`j` and $`1`, a two-form {lean}`ω` is
+$`\omega(u, v) = \sum_j v_j \, \omega(u, e_j)`. -/
 theorem apply_vecCons_eq_sum_single_right {ι : Type*} [Fintype ι] [DecidableEq ι]
     [TopologicalSpace R] (ω : (ι → R) [⋀^Fin 2]→L[R] N) (u v : ι → R) :
     ω ![u, v] = ∑ j, v j • ω ![u, Pi.single j 1] := by
   simpa using apply_vecCons_eq_sum_repr_right (Pi.basisFun R ι) ω u v
 
-/-- **A two-form in coordinates.** In the coordinates of a basis `b`, a two-form `ω` is
-`ω(u, v) = ∑ᵢ ∑ⱼ uᵢ vⱼ ω(bᵢ, bⱼ)`. -/
+/-- *A two-form in coordinates.* In the coordinates of a basis {lean}`b`, a two-form {lean}`ω` is
+$`\omega(u, v) = \sum_i \sum_j u_i v_j \, \omega(b_i, b_j)`. -/
 theorem apply_vecCons_eq_sum_repr {ι : Type*} [Fintype ι] (b : Module.Basis ι R M)
     (ω : M [⋀^Fin 2]→L[R] N) (u v : M) :
     ω ![u, v] = ∑ i, ∑ j, (b.repr u i * b.repr v j) • ω ![b i, b j] := by
@@ -244,8 +252,9 @@ section FinFour
 variable {R M N : Type*} [Ring R] [AddCommMonoid M] [Module R M] [TopologicalSpace M]
   [AddCommGroup N] [Module R N] [TopologicalSpace N]
 
-/-- **A two-form on a four-dimensional space in coordinates.** In the coordinates of a basis `b`
-indexed by `Fin 4`, a two-form `ω` is `ω(u, v) = ∑_{i < j} (uᵢ vⱼ - uⱼ vᵢ) ω(bᵢ, bⱼ)`. -/
+/-- *A two-form on a four-dimensional space in coordinates.* In the coordinates of a basis {lean}`b`
+indexed by {lean}`Fin 4`, a two-form {lean}`ω` is
+$`\omega(u, v) = \sum_{i < j} (u_i v_j - u_j v_i) \omega(b_i, b_j)`. -/
 theorem apply_vecCons_eq_sum_repr_fin_four (b : Module.Basis (Fin 4) R M)
     (ω : M [⋀^Fin 2]→L[R] N) (u v : M) :
     ω ![u, v] =
@@ -281,7 +290,8 @@ theorem compContinuousLinearMap_id (a : M [⋀^ι]→L[R] F) :
   ext v
   simp [compContinuousLinearMap_apply]
 
-/-- Pulling a form back along `A` and then along `B` is pulling it back along `A.comp B`. -/
+/-- Pulling a form back along {lean}`A` and then along {lean}`B` is pulling it back along
+{lean}`A.comp B`. -/
 @[simp]
 theorem compContinuousLinearMap_compContinuousLinearMap (a : M'' [⋀^ι]→L[R] F)
     (A : M →L[R] M'') (B : M' →L[R] M) :
@@ -298,8 +308,8 @@ variable {R V W N : Type*} [Semiring R]
   [AddCommMonoid W] [Module R W] [TopologicalSpace W]
   [AddCommMonoid N] [Module R N] [TopologicalSpace N] [ContinuousAdd N]
 
-/-- The two-form `pr₁^* ω₁ + pr₂^* ω₂` on `V × W` pairs `p` with `q` to
-`ω₁(p.1, q.1) + ω₂(p.2, q.2)`. -/
+/-- The two-form $`\operatorname{pr}_1^* \omega_1 + \operatorname{pr}_2^* \omega_2` on $`V \times W`
+pairs {lean}`p` with {lean}`q` to $`\omega_1(p_1, q_1) + \omega_2(p_2, q_2)`. -/
 theorem compContinuousLinearMap_fst_add_snd_apply (ω₁ : V [⋀^Fin 2]→L[R] N)
     (ω₂ : W [⋀^Fin 2]→L[R] N) (p q : V × W) :
     (ω₁.compContinuousLinearMap (ContinuousLinearMap.fst R V W) +
@@ -321,8 +331,8 @@ end ContinuousAlternatingMap
 
 namespace ContinuousMultilinearMap
 
-/-- The bundled alternatization `alternatizationL` agrees with the pointwise alternatization
-`alternatization` of a continuous multilinear map. -/
+/-- The bundled alternatization {name}`alternatizationL` agrees with the pointwise alternatization
+{name}`alternatization` of a continuous multilinear map. -/
 @[simp]
 theorem alternatizationL_eq_alternatization
     {𝕜 E F ι : Type*} [NormedField 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E]
@@ -338,7 +348,7 @@ end ContinuousMultilinearMap
 namespace ContinuousAlternatingMap
 
 /-- Normalized alternatization recovers an alternating map when the arity factorial
-is nonzero in the scalar semifield `𝕜`. -/
+is nonzero in the scalar semifield {lean}`𝕜`. -/
 @[simp]
 theorem inv_factorial_smul_alternatization
     {𝕜 E F ι : Type*} [Semifield 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E]
@@ -371,8 +381,9 @@ variable {A S S₂ M N N' ι : Type*} [Semiring A] [Semiring S] [Semiring S₂]
   [AddCommMonoid N'] [Module A N'] [TopologicalSpace N'] [ContinuousAdd N']
   [Module S₂ N'] [ContinuousConstSMul S₂ N'] [SMulCommClass A S₂ N']
 
-/-- Postcomposition with a continuous linear map `L` that is `σ`-semilinear for additional
-scalar actions on its domain and codomain, as a `σ`-semilinear map of alternating maps. -/
+/-- Postcomposition with a continuous linear map {lean}`L` that is {lean}`σ`-semilinear for
+additional scalar actions on its domain and codomain, as a {lean}`σ`-semilinear map of alternating
+maps. -/
 def compContinuousAlternatingMapSemilinear {σ : S →+* S₂} (L : N →L[A] N')
     (hL : ∀ (c : S) x, L (c • x) = σ c • L x) :
     (M [⋀^ι]→L[A] N) →ₛₗ[σ] M [⋀^ι]→L[A] N' where

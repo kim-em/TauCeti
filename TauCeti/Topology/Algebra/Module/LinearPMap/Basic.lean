@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 public import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic topological lemmas on partial linear maps
 
-General topological lemmas on `LinearPMap` that Mathlib does not provide.
+General topological lemmas on {name}`LinearPMap` that Mathlib does not provide.
 
 ## Main results
 
-* `LinearPMap.IsClosed.isClosed_ker`: a closed partial linear map has a closed kernel, the preimage
-  of its graph under `x ↦ (x, 0)`.
-* `LinearPMap.IsClosed.isClosed_graph_toFun`: a closed partial linear map has a closed graph as a
-  linear map on its domain.
+* {forward}`LinearPMap.IsClosed.isClosed_ker`: a closed partial linear map has a closed kernel, the
+  preimage of its graph under $`x \mapsto (x, 0)`.
+* {forward}`LinearPMap.IsClosed.isClosed_graph_toFun`: a closed partial linear map has a closed
+  graph as a linear map on its domain.
 -/
 
 public section
@@ -29,7 +32,7 @@ variable {R E F : Type*} [CommRing R] [AddCommGroup E] [Module R E] [Topological
   [AddCommGroup F] [Module R F] [TopologicalSpace F]
 
 /-- The kernel of a closed partial linear map is closed: it is the preimage of the graph under the
-continuous map `x ↦ (x, 0)` (`LinearPMap.mem_ker_iff_mem_graph`). -/
+continuous map $`x \mapsto (x, 0)` ({name}`LinearPMap.mem_ker_iff_mem_graph`). -/
 theorem IsClosed.isClosed_ker {f : E →ₗ.[R] F} (hf : f.IsClosed) :
     _root_.IsClosed (f.ker : Set E) := by
   have h : (f.ker : Set E) = (fun x : E ↦ (x, (0 : F))) ⁻¹' f.graph := by
@@ -38,8 +41,9 @@ theorem IsClosed.isClosed_ker {f : E →ₗ.[R] F} (hf : f.IsClosed) :
   rw [h]
   exact hf.preimage (continuous_id.prodMk continuous_const)
 
-/-- The graph of a closed partial linear map, viewed as a linear map on its domain, is closed: it
-is the preimage of the graph of `f` under the continuous map `(x, y) ↦ (↑x, y)`. -/
+/-- The graph of a closed partial linear map, viewed as a linear map on its domain, is closed: it is
+the preimage of the graph of {lean}`f` under the continuous map
+{lean}`fun ((x, y) : f.domain × F) ↦ ((↑x : E), y)`. -/
 theorem IsClosed.isClosed_graph_toFun {f : E →ₗ.[R] F} (hf : f.IsClosed) :
     _root_.IsClosed (f.toFun.graph : Set (f.domain × F)) := by
   have h : (f.toFun.graph : Set (f.domain × F)) =

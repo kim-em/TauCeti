@@ -8,11 +8,13 @@ module
 public import TauCeti.Topology.Algebra.GroupAction.LocalBox.Basic
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Measurability of local box lifts
 
-The orbit map embeds the compact set of representatives `L.K` into a Hausdorff space.
-Its inverse, extended by the identity element outside the box, is measurable.
+The orbit map embeds the compact set of representatives $`K` of the local box $`L` into a Hausdorff
+space. Its inverse, extended by the identity element outside the box, is measurable.
 -/
 
 public section

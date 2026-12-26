@@ -6,42 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The peripheral product identity
 
-Let `F` be a free pro-`p` group of rank `r` with basis `x : Fin r → F` and cusp
-`z = (∏ i, x i)⁻¹`. For every unit `u ∈ ℤ_pˣ` there are conjugators `c : Fin r → F` and `d`
-in `F`, with `c 0 = 1` when `0 < r`, such that
+Let $`F` be a free pro-$`p` group of rank $`r` with basis $`x \colon \operatorname{Fin}(r) \to F`
+and cusp $`z = \left(\prod_i x(i)\right)^{-1}`. For every unit $`u \in \mathbb{Z}_p^x` there are
+conjugators $`c \colon \operatorname{Fin}(r) \to F` and $`d` in $`F`, with $`c(0) = 1` when
+$`0 < r`, such that
 
-`(∏ i, (c i)⁻¹ * x i ^ u * c i) * (d⁻¹ * z ^ u * d) = 1`,
+$`\left(\prod_i c(i)^{-1} \cdot x(i)^u \cdot c(i)\right) \cdot \left(d^{-1} \cdot z^u \cdot d\right) = 1`,
 
-where `^ u` is the `p`-adic power; that is, the peripheral defect of `(c, d)` is trivial. The
-identity is what makes the continuous endomorphism sending `x i` to `(c i)⁻¹ * x i ^ u * c i`
-carry the cusp `z` to the conjugate `d⁻¹ * z ^ u * d` of its `u`-th power.
+where $`(\cdot)^u` is the $`p`-adic power; that is, the peripheral defect of $`(c, d)` is trivial.
+The identity is what makes the continuous endomorphism sending $`x(i)` to
+$`c(i)^{-1} \cdot x(i)^u \cdot c(i)` carry the cusp $`z` to the conjugate
+$`d^{-1} \cdot z^u \cdot d` of its $`u`-th power.
 
 The proof has two separate steps. Lifting through the closed lower central series, using the
-correction step of `TauCeti.Peripheral.exists_mem_level_succ`, gives normalized conjugators at
-every peripheral level; this is the only place where `u` must be a unit. Compactness of the space
+correction step of {name}`TauCeti.Peripheral.exists_mem_level_succ`, gives normalized conjugators at
+every peripheral level; this is the only place where $`u` must be a unit. Compactness of the space
 of conjugators then gives one normalized pair lying in every level at once, and its defect is
-trivial because the closed lower central series of a pro-`p` group has trivial intersection.
+trivial because the closed lower central series of a pro-$`p` group has trivial intersection.
 
 ## Main results
 
-* `TauCeti.Peripheral.exists_mem_level`: for a unit `u`, every peripheral level of the basis
-  contains normalized conjugators.
-* `TauCeti.Peripheral.exists_defect_eq_one_of_forall_exists_mem_level`: the compactness step,
-  passing from normalized conjugators at every level to normalized conjugators with trivial
+* {forward}`TauCeti.Peripheral.exists_mem_level`: for a unit $`u`, every peripheral level of the
+  basis contains normalized conjugators.
+* {forward}`TauCeti.Peripheral.exists_defect_eq_one_of_forall_exists_mem_level`: the compactness
+  step, passing from normalized conjugators at every level to normalized conjugators with trivial
   defect.
-* `TauCeti.Peripheral.exists_defect_eq_one`: for every unit `u`, the basis of a free pro-`p`
-  group admits normalized conjugators whose peripheral defect is trivial.
+* {forward}`TauCeti.Peripheral.exists_defect_eq_one`: for every unit $`u`, the basis of a free
+  pro-$`p` group admits normalized conjugators whose peripheral defect is trivial.
 
 ## References
 
-* Y. Ihara, "Braids, Galois groups, and some arithmetic functions", Proc. ICM Kyoto 1990,
-  99–120, for the peripheral automorphisms `x ↦ x ^ λ`, `y ↦ f⁻¹ y ^ λ f` of free pro-`p` groups
-  of rank two, which Ihara obtains from the Galois action on the fundamental group of the
-  thrice-punctured line.
+* Y. Ihara, "Braids, Galois groups, and some arithmetic functions", Proc. ICM Kyoto 1990, 99–120,
+  for the peripheral automorphisms $`x \mapsto x^{\lambda}`, $`y \mapsto f^{-1} y^{\lambda} f` of
+  free pro-$`p` groups of rank two, which Ihara obtains from the Galois action on the fundamental
+  group of the thrice-punctured line.
 -/
 
 public section
@@ -53,9 +58,9 @@ namespace Peripheral
 variable {p r : ℕ} [Fact p.Prime] {F : Type*} [Group F] [TopologicalSpace F]
   [IsTopologicalGroup F] [CompactSpace F] [TotallyDisconnectedSpace F]
 
-/-- **Solutions at every level.** For a unit `u`, every peripheral level of the basis
-`x = basis e` of a free pro-`p` group contains a pair of conjugators whose conjugator at the
-first basis element is trivial when the rank is positive. -/
+/-- *Solutions at every level.* For a unit {lean}`u`, every peripheral level of the basis
+$`x = \operatorname{basis}(e)` of a free pro-{lean}`p` group contains a pair of conjugators whose
+conjugator at the first basis element is trivial when the rank is positive. -/
 theorem exists_mem_level (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (u : ℤ_[p]ˣ)
     (n : ℕ) :
     ∃ (c : Fin r → F) (d : F), (∀ h0 : 0 < r, c ⟨0, h0⟩ = 1) ∧
@@ -73,9 +78,9 @@ theorem exists_mem_level (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (u
       exists_mem_level_succ hF e u (n + 1) c d hcd
     exact ⟨_, _, fun h0 ↦ by rw [hc0 h0, hc'0 h0, mul_one], hlev⟩
 
-/-- **The compactness step.** If every peripheral level of a family `x` in a pro-`p` group
-contains a pair of conjugators whose conjugator at the first basis element is trivial when the
-rank is positive, then some such pair has trivial defect. The exponent `u` need not be a unit. -/
+/-- *The compactness step.* If every peripheral level of a family {lean}`x` in a pro-{lean}`p` group
+contains a pair of conjugators whose conjugator at the first basis element is trivial when the rank
+is positive, then some such pair has trivial defect. The exponent {lean}`u` need not be a unit. -/
 theorem exists_defect_eq_one_of_forall_exists_mem_level (hF : IsProP p F) (x : Fin r → F)
     (u : ℤ_[p])
     (h : ∀ n, ∃ (c : Fin r → F) (d : F), (∀ h0 : 0 < r, c ⟨0, h0⟩ = 1) ∧
@@ -94,10 +99,11 @@ theorem exists_defect_eq_one_of_forall_exists_mem_level (hF : IsProP p F) (x : F
   simp only [Set.mem_iInter] at hcd
   exact ⟨c, d, (hcd 0).2, (forall_mem_level_iff hF x u (c, d)).mp fun n ↦ (hcd n).1⟩
 
-/-- **The peripheral product identity.** For every unit `u ∈ ℤ_pˣ`, the basis `x = basis e` of a
-free pro-`p` group admits conjugators `c` on the basis, with `c 0 = 1` in positive rank, and `d`
-on the cusp such that `(∏_i (c i)⁻¹ * x i ^ u * c i) * (d⁻¹ * cusp x ^ u * d) = 1`, the product
-taken in order and `^ u` the `p`-adic power. -/
+/-- *The peripheral product identity.* For every unit $`u \in \mathbb{Z}_p^x`, the basis
+$`x = \operatorname{basis}(e)` of a free pro-{lean}`p` group admits conjugators $`c` on the basis,
+with $`c(0) = 1` in positive rank, and $`d` on the cusp such that
+$`\left(\prod_i c(i)^{-1} \cdot x(i)^u \cdot c(i)\right) \cdot \left(d^{-1} \cdot \operatorname{cusp}(x)^u \cdot d\right) = 1`,
+the product taken in order and $`(\cdot)^u` the {lean}`p`-adic power. -/
 theorem exists_defect_eq_one (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (u : ℤ_[p]ˣ) :
     ∃ (c : Fin r → F) (d : F), (∀ h0 : 0 < r, c ⟨0, h0⟩ = 1) ∧
       defect hF (basis e) (u : ℤ_[p]) c d = 1 :=

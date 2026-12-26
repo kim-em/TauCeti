@@ -8,46 +8,58 @@ module
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.TypeTags
 public import TauCeti.Topology.Algebra.ContinuousMulEquiv
 public import TauCeti.Topology.Algebra.Group.UCB.CompRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Type-tag equivalences on `AddUCB` and `UCB`
+# Type-tag equivalences on {forward_lean (ns := TauCeti.UCB)}`AddUCB` and
+{forward_lean (ns := TauCeti.UCB)}`UCB`
 
-The Banach algebra `TauCeti.AddUCB A` of bounded functions on a topological additive group `A`
-that are uniformly continuous under small left addition, together with its left and right
-translations `TauCeti.AddUCB.leftTranslation`, `TauCeti.AddUCB.rightTranslation`, and pullback
-`TauCeti.AddUCB.compRightAlgHom`, lives in `TauCeti.Topology.Algebra.Group.UCB.Basic`,
-`Translation`, and `CompRight`.
+The Banach algebra {name}`TauCeti.AddUCB` $`A` of bounded functions on a topological additive group
+$`A` that are uniformly continuous under small left addition, together with its left and right
+translations {name}`TauCeti.AddUCB.leftTranslation`, {name}`TauCeti.AddUCB.rightTranslation`, and
+pullback {name}`TauCeti.AddUCB.compRightAlgHom`, lives in
+{module}`TauCeti.Topology.Algebra.Group.UCB.Basic`,
+{module}`TauCeti.Topology.Algebra.Group.UCB.Translation`, and
+{module}`TauCeti.Topology.Algebra.Group.UCB.CompRight`.
 
-This file supplies the order-preserving isometric `ℝ`-algebra equivalences identifying `AddUCB A`
-with `TauCeti.UCB (Multiplicative A)` and `TauCeti.UCB G` with `AddUCB (Additive G)`, intertwining
-additive and multiplicative left and right translations.
+This file supplies the order-preserving isometric $`\mathbb{R}`-algebra equivalences identifying
+{name}`TauCeti.AddUCB` $`A` with {name}`TauCeti.UCB` of {name}`Multiplicative` $`A` and
+{name}`TauCeti.UCB` $`G` with {name}`TauCeti.AddUCB` of {name}`Additive` $`G`, intertwining additive
+and multiplicative left and right translations.
 
 ## Main definitions
 
-* `TauCeti.AddUCB.equivMultiplicative`: the unital algebra isomorphism
-  `AddUCB A ≃ₐ[ℝ] UCB (Multiplicative A)`.
-* `TauCeti.AddUCB.linearIsometryEquivMultiplicative`: the linear isometry equivalence
-  `AddUCB A ≃ₗᵢ[ℝ] UCB (Multiplicative A)`.
-* `TauCeti.UCB.equivAdditive`: the unital algebra isomorphism `UCB G ≃ₐ[ℝ] AddUCB (Additive G)`.
-* `TauCeti.UCB.linearIsometryEquivAdditive`: the linear isometry equivalence
-  `UCB G ≃ₗᵢ[ℝ] AddUCB (Additive G)`.
+* {forward}`TauCeti.AddUCB.equivMultiplicative`: the unital algebra isomorphism (an {name}`AlgEquiv`
+  over $`\mathbb{R}`) from {name}`TauCeti.AddUCB` $`A` to {name}`TauCeti.UCB` of
+  {name}`Multiplicative` $`A`.
+* {forward}`TauCeti.AddUCB.linearIsometryEquivMultiplicative`: the linear isometry equivalence (a
+  {name}`LinearIsometryEquiv` over $`\mathbb{R}`) from {name}`TauCeti.AddUCB` $`A` to
+  {name}`TauCeti.UCB` of {name}`Multiplicative` $`A`.
+* {forward}`TauCeti.UCB.equivAdditive`: the unital algebra isomorphism (an {name}`AlgEquiv` over
+  $`\mathbb{R}`) from {name}`TauCeti.UCB` $`G` to {name}`TauCeti.AddUCB` of {name}`Additive` $`G`.
+* {forward}`TauCeti.UCB.linearIsometryEquivAdditive`: the linear isometry equivalence (a
+  {name}`LinearIsometryEquiv` over $`\mathbb{R}`) from {name}`TauCeti.UCB` $`G` to
+  {name}`TauCeti.AddUCB` of {name}`Additive` $`G`.
 
 ## Main results
 
-* `TauCeti.mem_addUcb_iff_compContinuous_mem_ucb`,
-  `TauCeti.mem_ucb_iff_compContinuous_mem_addUcb`: membership in `addUcb` and `ucb` corresponds
-  under precomposition with `Multiplicative.toAdd` and `Additive.toMul`.
-* `TauCeti.AddUCB.equivMultiplicative_leftTranslation`,
-  `TauCeti.AddUCB.equivMultiplicative_rightTranslation`,
-  `TauCeti.AddUCB.equivMultiplicative_symm_rightTranslation`,
-  `TauCeti.UCB.equivAdditive_leftTranslation`,
-  `TauCeti.UCB.equivAdditive_rightTranslation`,
-  `TauCeti.UCB.equivAdditive_symm_rightTranslation`: the type-tag equivalences intertwine
+* {forward}`TauCeti.mem_addUcb_iff_compContinuous_mem_ucb`,
+  {forward}`TauCeti.mem_ucb_iff_compContinuous_mem_addUcb`: membership in
+  {forward_lean (ns := TauCeti.UCB)}`addUcb` and {forward_lean (ns := TauCeti.UCB)}`ucb` corresponds
+  under precomposition with {name}`Multiplicative.toAdd` and {name}`Additive.toMul`.
+* {forward}`TauCeti.AddUCB.equivMultiplicative_leftTranslation`,
+  {forward}`TauCeti.AddUCB.equivMultiplicative_rightTranslation`,
+  {forward}`TauCeti.AddUCB.equivMultiplicative_symm_rightTranslation`,
+  {forward}`TauCeti.UCB.equivAdditive_leftTranslation`,
+  {forward}`TauCeti.UCB.equivAdditive_rightTranslation`,
+  {forward}`TauCeti.UCB.equivAdditive_symm_rightTranslation`: the type-tag equivalences intertwine
   additive and multiplicative left and right translations.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix A.3 and
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix A.3 and
   Definition G.1.4.
 -/
 
@@ -62,8 +74,8 @@ namespace TauCeti
 
 variable {A : Type*} [AddGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
 
-/-- `f ∈ addUcb A` if and only if its transport to `Multiplicative A` lies in
-`ucb (Multiplicative A)`. -/
+/-- {lean}`f ∈ addUcb A` if and only if its transport to {lean}`Multiplicative A` lies in
+{lean}`ucb (Multiplicative A)`. -/
 theorem mem_addUcb_iff_compContinuous_mem_ucb {f : A →ᵇ ℝ} :
     f ∈ addUcb A ↔
       f.compContinuous ⟨toAdd, continuous_toAdd⟩ ∈ ucb (Multiplicative A) := by
@@ -73,7 +85,8 @@ theorem mem_addUcb_iff_compContinuous_mem_ucb {f : A →ᵇ ℝ} :
   exact Filter.eventually_congr (Eventually.of_forall fun u =>
     ⟨fun h x => by simpa using h x.toAdd, fun h x => by simpa using h (ofAdd x)⟩)
 
-/-- `f ∈ ucb (Multiplicative A)` if and only if its transport to `A` lies in `addUcb A`. -/
+/-- {lean}`f ∈ ucb (Multiplicative A)` if and only if its transport to {lean}`A` lies in
+{lean}`addUcb A`. -/
 theorem mem_ucb_multiplicative_iff_compContinuous_mem_addUcb {f : Multiplicative A →ᵇ ℝ} :
     f ∈ ucb (Multiplicative A) ↔
       f.compContinuous ⟨ofAdd, continuous_ofAdd⟩ ∈ addUcb A := by
@@ -82,7 +95,8 @@ theorem mem_ucb_multiplicative_iff_compContinuous_mem_addUcb {f : Multiplicative
       f := by ext x; simp
   rw [hf]
 
-/-- `f ∈ ucb G` if and only if its transport to `Additive G` lies in `addUcb (Additive G)`. -/
+/-- {lean}`f ∈ ucb G` if and only if its transport to {lean}`Additive G` lies in
+{lean}`addUcb (Additive G)`. -/
 theorem mem_ucb_iff_compContinuous_mem_addUcb {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {f : G →ᵇ ℝ} :
     f ∈ ucb G ↔ f.compContinuous ⟨toMul, continuous_toMul⟩ ∈ addUcb (Additive G) := by
@@ -106,7 +120,8 @@ theorem mem_ucb_iff_compContinuous_mem_addUcb {G : Type*} [Group G] [Topological
   rw [← hback]
   exact compContinuous_mem_ucb hf ψ
 
-/-- `f ∈ addUcb (Additive G)` if and only if its transport to `G` lies in `ucb G`. -/
+/-- {lean}`f ∈ addUcb (Additive G)` if and only if its transport to {lean}`G` lies in {lean}`ucb G`.
+-/
 theorem mem_addUcb_additive_iff_compContinuous_mem_ucb {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {f : Additive G →ᵇ ℝ} :
     f ∈ addUcb (Additive G) ↔ f.compContinuous ⟨ofMul, continuous_ofMul⟩ ∈ ucb G := by
@@ -117,8 +132,8 @@ theorem mem_addUcb_additive_iff_compContinuous_mem_ucb {G : Type*} [Group G] [To
 
 namespace AddUCB
 
-/-- Precomposition with `Multiplicative.toAdd` identifies `AddUCB A` with `UCB (Multiplicative A)`
-as a unital ℝ-algebra. -/
+/-- Precomposition with {name}`Multiplicative.toAdd` identifies {lean}`AddUCB A` with
+{lean}`UCB (Multiplicative A)` as a unital ℝ-algebra. -/
 def equivMultiplicative : AddUCB A ≃ₐ[ℝ] UCB (Multiplicative A) where
   toFun f := ⟨(f : A →ᵇ ℝ).compContinuous ⟨toAdd, continuous_toAdd⟩,
     mem_addUcb_iff_compContinuous_mem_ucb.1 f.property⟩
@@ -140,14 +155,14 @@ theorem equivMultiplicative_symm_apply (f : UCB (Multiplicative A)) (x : A) :
     (equivMultiplicative.symm f : A →ᵇ ℝ) x = (f : Multiplicative A →ᵇ ℝ) (ofAdd x) :=
   (rfl)
 
-/-- `equivMultiplicative` preserves and reflects the pointwise order. -/
+/-- {name}`equivMultiplicative` preserves and reflects the pointwise order. -/
 @[simp]
 theorem equivMultiplicative_le_equivMultiplicative_iff {f g : AddUCB A} :
     equivMultiplicative f ≤ equivMultiplicative g ↔ f ≤ g := by
   simp only [UCB.le_def, equivMultiplicative_apply, le_def]
   exact ⟨fun h x => h (ofAdd x), fun h x => h x.toAdd⟩
 
-/-- `equivMultiplicative.symm` preserves and reflects the pointwise order. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` preserves and reflects the pointwise order. -/
 @[simp]
 theorem equivMultiplicative_symm_le_equivMultiplicative_symm_iff
     {f g : UCB (Multiplicative A)} :
@@ -155,7 +170,7 @@ theorem equivMultiplicative_symm_le_equivMultiplicative_symm_iff
   simp only [le_def, equivMultiplicative_symm_apply, UCB.le_def]
   exact ⟨fun h x => h x.toAdd, fun h x => h (ofAdd x)⟩
 
-/-- `equivMultiplicative` preserves the supremum norm. -/
+/-- {name}`equivMultiplicative` preserves the supremum norm. -/
 @[simp]
 theorem norm_equivMultiplicative (f : AddUCB A) :
     ‖(equivMultiplicative f : Multiplicative A →ᵇ ℝ)‖ = ‖(f : A →ᵇ ℝ)‖ := by
@@ -163,7 +178,7 @@ theorem norm_equivMultiplicative (f : AddUCB A) :
   exact (BoundedContinuousFunction.norm_le (norm_nonneg _)).2 fun x =>
     (equivMultiplicative f : Multiplicative A →ᵇ ℝ).norm_coe_le_norm (ofAdd x)
 
-/-- `equivMultiplicative.symm` preserves the supremum norm. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` preserves the supremum norm. -/
 @[simp]
 theorem norm_equivMultiplicative_symm (f : UCB (Multiplicative A)) :
     ‖(equivMultiplicative.symm f : A →ᵇ ℝ)‖ = ‖(f : Multiplicative A →ᵇ ℝ)‖ := by
@@ -171,8 +186,8 @@ theorem norm_equivMultiplicative_symm (f : UCB (Multiplicative A)) :
     (norm_equivMultiplicative (equivMultiplicative.symm f)).symm
 
 variable (A) in
-/-- Precomposition with `Multiplicative.toAdd` as a real linear isometry equivalence between
-`AddUCB A` and `UCB (Multiplicative A)`. -/
+/-- Precomposition with {name}`Multiplicative.toAdd` as a real linear isometry equivalence between
+{lean}`AddUCB A` and {lean}`UCB (Multiplicative A)`. -/
 def linearIsometryEquivMultiplicative : AddUCB A ≃ₗᵢ[ℝ] UCB (Multiplicative A) :=
   { (equivMultiplicative (A := A)).toLinearEquiv with norm_map' := norm_equivMultiplicative }
 
@@ -186,8 +201,8 @@ theorem linearIsometryEquivMultiplicative_symm_apply (f : UCB (Multiplicative A)
     (linearIsometryEquivMultiplicative A).symm f = equivMultiplicative.symm f :=
   (rfl)
 
-/-- `equivMultiplicative` intertwines additive left translation by `a` with multiplicative left
-translation by `Multiplicative.ofAdd a`. -/
+/-- {name}`equivMultiplicative` intertwines additive left translation by {lean}`a` with
+multiplicative left translation by {lean}`Multiplicative.ofAdd a`. -/
 @[simp]
 theorem equivMultiplicative_leftTranslation (a : A) (f : AddUCB A) :
     equivMultiplicative (leftTranslation a f) =
@@ -195,8 +210,8 @@ theorem equivMultiplicative_leftTranslation (a : A) (f : AddUCB A) :
   ext x
   simp
 
-/-- `equivMultiplicative.symm` intertwines multiplicative left translation by `g` with additive left
-translation by `g.toAdd`. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` intertwines multiplicative left translation by
+{lean}`g` with additive left translation by {lean}`g.toAdd`. -/
 @[simp]
 theorem equivMultiplicative_symm_leftTranslation (g : Multiplicative A)
     (f : UCB (Multiplicative A)) :
@@ -205,8 +220,8 @@ theorem equivMultiplicative_symm_leftTranslation (g : Multiplicative A)
   ext x
   simp
 
-/-- `equivMultiplicative` intertwines additive right translation by `a` with multiplicative right
-translation by `Multiplicative.ofAdd a`. -/
+/-- {name}`equivMultiplicative` intertwines additive right translation by {lean}`a` with
+multiplicative right translation by {lean}`Multiplicative.ofAdd a`. -/
 @[simp]
 theorem equivMultiplicative_rightTranslation (a : A) (f : AddUCB A) :
     equivMultiplicative (rightTranslation a f) =
@@ -214,8 +229,8 @@ theorem equivMultiplicative_rightTranslation (a : A) (f : AddUCB A) :
   ext x
   simp
 
-/-- `equivMultiplicative.symm` intertwines multiplicative right translation by `g` with additive
-right translation by `g.toAdd`. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` intertwines multiplicative right translation by
+{lean}`g` with additive right translation by {lean}`g.toAdd`. -/
 @[simp]
 theorem equivMultiplicative_symm_rightTranslation (g : Multiplicative A)
     (f : UCB (Multiplicative A)) :
@@ -224,8 +239,8 @@ theorem equivMultiplicative_symm_rightTranslation (g : Multiplicative A)
   ext x
   simp
 
-/-- `equivMultiplicative` intertwines pullback along `φ` with pullback along
-`ContinuousAddMonoidHom.toMultiplicative φ`. -/
+/-- {name}`equivMultiplicative` intertwines pullback along {lean}`φ` with pullback along
+{lean}`ContinuousAddMonoidHom.toMultiplicative φ`. -/
 @[simp]
 theorem equivMultiplicative_compRightAlgHom {B : Type*} [AddGroup B] [TopologicalSpace B]
     [IsTopologicalAddGroup B] (φ : A →ₜ+ B) (f : AddUCB B) :
@@ -234,8 +249,8 @@ theorem equivMultiplicative_compRightAlgHom {B : Type*} [AddGroup B] [Topologica
   ext x
   simp
 
-/-- `equivMultiplicative.symm` intertwines pullback along
-`ContinuousAddMonoidHom.toMultiplicative φ` with pullback along `φ`. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` intertwines pullback along
+{lean}`ContinuousAddMonoidHom.toMultiplicative φ` with pullback along {lean}`φ`. -/
 @[simp]
 theorem equivMultiplicative_symm_compRightAlgHom {B : Type*} [AddGroup B] [TopologicalSpace B]
     [IsTopologicalAddGroup B] (φ : A →ₜ+ B) (f : UCB (Multiplicative B)) :
@@ -251,8 +266,8 @@ section Additive
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- Precomposition with `Additive.toMul` identifies `UCB G` with `AddUCB (Additive G)` as a unital
-ℝ-algebra. -/
+/-- Precomposition with {name}`Additive.toMul` identifies {lean}`UCB G` with
+{lean}`AddUCB (Additive G)` as a unital ℝ-algebra. -/
 def equivAdditive : UCB G ≃ₐ[ℝ] AddUCB (Additive G) :=
   (AlgEquiv.ofAlgHom
     (compRightAlgHom (ContinuousMulEquiv.multiplicativeAdditive G).toContinuousMonoidHom)
@@ -289,7 +304,7 @@ theorem equivAdditive_symm_apply (f : AddUCB (Additive G)) (x : G) :
   exact congrArg (AddUCB.equivMultiplicative f : Multiplicative (Additive G) →ᵇ ℝ)
     (ContinuousMulEquiv.multiplicativeAdditive_symm_apply x)
 
-/-- `equivAdditive` preserves and reflects the pointwise order. -/
+/-- {name}`equivAdditive` preserves and reflects the pointwise order. -/
 @[simp]
 theorem equivAdditive_le_equivAdditive_iff {f g : UCB G} :
     equivAdditive f ≤ equivAdditive g ↔ f ≤ g := by
@@ -297,7 +312,7 @@ theorem equivAdditive_le_equivAdditive_iff {f g : UCB G} :
     (φ := (ContinuousMulEquiv.multiplicativeAdditive G).toContinuousMonoidHom)
     (ContinuousMulEquiv.multiplicativeAdditive G).surjective]
 
-/-- `equivAdditive.symm` preserves and reflects the pointwise order. -/
+/-- {lean}`(equivAdditive (G := G)).symm` preserves and reflects the pointwise order. -/
 @[simp]
 theorem equivAdditive_symm_le_equivAdditive_symm_iff {f g : AddUCB (Additive G)} :
     equivAdditive.symm f ≤ equivAdditive.symm g ↔ f ≤ g := by
@@ -305,7 +320,7 @@ theorem equivAdditive_symm_le_equivAdditive_symm_iff {f g : AddUCB (Additive G)}
     (φ := (ContinuousMulEquiv.multiplicativeAdditive G).symm.toContinuousMonoidHom)
     (ContinuousMulEquiv.multiplicativeAdditive G).symm.surjective]
 
-/-- `equivAdditive` preserves the supremum norm. -/
+/-- {name}`equivAdditive` preserves the supremum norm. -/
 @[simp]
 theorem norm_equivAdditive (f : UCB G) :
     ‖(equivAdditive f : Additive G →ᵇ ℝ)‖ = ‖(f : G →ᵇ ℝ)‖ := by
@@ -315,7 +330,7 @@ theorem norm_equivAdditive (f : UCB G) :
     (φ := (ContinuousMulEquiv.multiplicativeAdditive G).toContinuousMonoidHom)
     (ContinuousMulEquiv.multiplicativeAdditive G).surjective f
 
-/-- `equivAdditive.symm` preserves the supremum norm. -/
+/-- {lean}`(equivAdditive (G := G)).symm` preserves the supremum norm. -/
 @[simp]
 theorem norm_equivAdditive_symm (f : AddUCB (Additive G)) :
     ‖(equivAdditive.symm f : G →ᵇ ℝ)‖ = ‖(f : Additive G →ᵇ ℝ)‖ := by
@@ -323,8 +338,8 @@ theorem norm_equivAdditive_symm (f : AddUCB (Additive G)) :
     (norm_equivAdditive (equivAdditive.symm f)).symm
 
 variable (G) in
-/-- Precomposition with `Additive.toMul` as a real linear isometry equivalence between
-`UCB G` and `AddUCB (Additive G)`. -/
+/-- Precomposition with {name}`Additive.toMul` as a real linear isometry equivalence between
+{lean}`UCB G` and {lean}`AddUCB (Additive G)`. -/
 def linearIsometryEquivAdditive : UCB G ≃ₗᵢ[ℝ] AddUCB (Additive G) :=
   { (equivAdditive (G := G)).toLinearEquiv with norm_map' := norm_equivAdditive }
 
@@ -338,16 +353,16 @@ theorem linearIsometryEquivAdditive_symm_apply (f : AddUCB (Additive G)) :
     (linearIsometryEquivAdditive G).symm f = equivAdditive.symm f :=
   (rfl)
 
-/-- `equivAdditive` intertwines multiplicative left translation by `g` with additive left
-translation by `Additive.ofMul g`. -/
+/-- {name}`equivAdditive` intertwines multiplicative left translation by {lean}`g` with additive
+left translation by {lean}`Additive.ofMul g`. -/
 @[simp]
 theorem equivAdditive_leftTranslation (g : G) (f : UCB G) :
     equivAdditive (leftTranslation g f) = AddUCB.leftTranslation (ofMul g) (equivAdditive f) := by
   ext x
   simp
 
-/-- `equivAdditive.symm` intertwines additive left translation by `a` with multiplicative left
-translation by `a.toMul`. -/
+/-- {lean}`(equivAdditive (G := G)).symm` intertwines additive left translation by {lean}`a` with
+multiplicative left translation by {lean}`a.toMul`. -/
 @[simp]
 theorem equivAdditive_symm_leftTranslation (a : Additive G) (f : AddUCB (Additive G)) :
     equivAdditive.symm (AddUCB.leftTranslation a f) =
@@ -355,16 +370,16 @@ theorem equivAdditive_symm_leftTranslation (a : Additive G) (f : AddUCB (Additiv
   ext x
   simp
 
-/-- `equivAdditive` intertwines multiplicative right translation by `g` with additive right
-translation by `Additive.ofMul g`. -/
+/-- {name}`equivAdditive` intertwines multiplicative right translation by {lean}`g` with additive
+right translation by {lean}`Additive.ofMul g`. -/
 @[simp]
 theorem equivAdditive_rightTranslation (g : G) (f : UCB G) :
     equivAdditive (rightTranslation g f) = AddUCB.rightTranslation (ofMul g) (equivAdditive f) := by
   ext x
   simp
 
-/-- `equivAdditive.symm` intertwines additive right translation by `a` with multiplicative right
-translation by `a.toMul`. -/
+/-- {lean}`(equivAdditive (G := G)).symm` intertwines additive right translation by {lean}`a` with
+multiplicative right translation by {lean}`a.toMul`. -/
 @[simp]
 theorem equivAdditive_symm_rightTranslation (a : Additive G) (f : AddUCB (Additive G)) :
     equivAdditive.symm (AddUCB.rightTranslation a f) =
@@ -372,8 +387,8 @@ theorem equivAdditive_symm_rightTranslation (a : Additive G) (f : AddUCB (Additi
   ext x
   simp
 
-/-- `equivAdditive` intertwines pullback along `φ` with pullback along
-`ContinuousMonoidHom.toAdditive φ`. -/
+/-- {name}`equivAdditive` intertwines pullback along {lean}`φ` with pullback along
+{lean}`ContinuousMonoidHom.toAdditive φ`. -/
 @[simp]
 theorem equivAdditive_compRightAlgHom {H : Type*} [Group H] [TopologicalSpace H]
     [IsTopologicalGroup H] (φ : G →ₜ* H) (f : UCB H) :
@@ -382,8 +397,8 @@ theorem equivAdditive_compRightAlgHom {H : Type*} [Group H] [TopologicalSpace H]
   ext x
   simp
 
-/-- `equivAdditive.symm` intertwines pullback along `ContinuousMonoidHom.toAdditive φ` with
-pullback along `φ`. -/
+/-- {lean}`(equivAdditive (G := G)).symm` intertwines pullback along
+{lean}`ContinuousMonoidHom.toAdditive φ` with pullback along {lean}`φ`. -/
 @[simp]
 theorem equivAdditive_symm_compRightAlgHom {H : Type*} [Group H] [TopologicalSpace H]
     [IsTopologicalGroup H] (φ : G →ₜ* H) (f : AddUCB (Additive H)) :

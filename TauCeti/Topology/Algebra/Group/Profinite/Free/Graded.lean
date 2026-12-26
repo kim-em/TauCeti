@@ -14,73 +14,84 @@ import TauCeti.Topology.Algebra.Group.Profinite.Free.Rank
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries
 import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
 import Mathlib.FieldTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree-one graded piece of a free pro-`p` group
+# The degree-one graded piece of a free pro-$`p` group
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite linearly ordered type `X`, with
-canonical generators `x_i = freeProP.of i`. The degree-one graded piece
-`gr_1(F) = λ_1(F) ⧸ λ_2(F)` of the lower `p`-series is an `𝔽_p`-vector space with basis
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a finite
+linearly ordered type $`X`, with canonical generators $`x_i` = {name}`TauCeti.freeProP.of` $`i`. The
+degree-one graded piece $`gr_1(F) = \lambda_1(F) / \lambda_2(F)` of the lower $`p`-series is an
+$`\mathbb{F}_p`-vector space with basis
 
-  `π x'_i` for `i ∈ X`, and `[x'_i, x'_j]` for `i < j`,
+  $`\pi x'_i` for $`i \in X`, and $`[x'_i, x'_j]` for $`i < j`,
 
-the `p`-power classes and the brackets of the generator classes `x'_i ∈ gr_0(F)`. So
-`gr_1(F) ≅ 𝔽_p^X ⊕ Λ²(𝔽_p^X)` has dimension `#X + (#X choose 2)`.
+the $`p`-power classes and the brackets of the generator classes $`x'_i \in gr_0(F)`. So
+$`gr_1(F) \cong \mathbb{F}_p^X \oplus \Lambda^2(\mathbb{F}_p^X)` has dimension
+$`\#X + \binom{\#X}{2}`.
 
-The basis is the degree-one family `TauCeti.degreeOneFamily` of the canonical generators, indexed
-by `X ⊕ {(i, j) : i < j}`, so its coordinates split a class in `gr_1(F)` into its `p`-power part,
-with one coefficient per generator, and its commutator part, with one coefficient per unordered
-pair of generators. These coordinates are what reading off the class of a relator of a pro-`p`
-group presented on the generators `x_i` requires. The results hold for any universe of `X`; the
-two finite `p`-groups of `p`-class two used as detecting groups for this degree-one basis are
-`ℤ/p²` and the Heisenberg group over `𝔽_p`.
+The basis is the degree-one family {name}`TauCeti.degreeOneFamily` of the canonical generators,
+indexed by $`X \oplus \{(i, j) : i < j\}`, so its coordinates split a class in $`gr_1(F)` into its
+$`p`-power part, with one coefficient per generator, and its commutator part, with one coefficient
+per unordered pair of generators. These coordinates are what reading off the class of a relator of a
+pro-$`p` group presented on the generators $`x_i` requires. The results hold for any universe of
+$`X`; the two finite $`p`-groups of $`p`-class two used as detecting groups for this degree-one
+basis are $`\mathbb{Z}/p^2` and the Heisenberg group over $`\mathbb{F}_p`.
 
-In every degree `j`, the iterated `p`-power classes `π^j x'_i ∈ gr_j(F)` of the generators are
-linearly independent, detected in the cyclic groups `ℤ/pʲ⁺¹` of `p`-class `j + 1` through the
-exponent sums modulo `p ^ (j + 1)` (`TauCeti.freeProP.exponentSumZModPow`): the graded map induced
-by the `i`-th of these characters reads off the coefficient of `π^j x'_i`, and on the class of an
-element of `λ_j(F)` it detects whether `p ^ (j + 1)` divides the `i`-th exponent sum. For `j = 1`
-the classes `π x'_i` are the `p`-power part of the basis above. They span the tails of the
-successive approximation of relators in normal form.
+In every degree $`j`, the iterated $`p`-power classes $`\pi^j x'_i \in gr_j(F)` of the generators
+are linearly independent, detected in the cyclic groups $`\mathbb{Z}/p^{j+1}` of $`p`-class $`j + 1`
+through the exponent sums modulo $`p^{j + 1}` ({name}`TauCeti.freeProP.exponentSumZModPow`): the
+graded map induced by the $`i`-th of these characters reads off the coefficient of $`\pi^j x'_i`,
+and on the class of an element of $`\lambda_j(F)` it detects whether $`p^{j + 1}` divides the
+$`i`-th exponent sum. For $`j = 1` the classes $`\pi x'_i` are the $`p`-power part of the basis
+above. They span the tails of the successive approximation of relators in normal form.
 
-At `p = 2` the bracket `[x'_0, x'_1]` in `gr_1(freeProP 2 (Fin 2))` is therefore nonzero, and the
-degree-zero power-defect formula shows that the `2`-power operator on this free pro-`2` group is
+At $`p = 2` the bracket $`[x'_0, x'_1]` in $`gr_1` of
+{forward_lean (ns := TauCeti.freeProP)}`freeProP 2 (Fin 2)` is therefore nonzero, and the
+degree-zero power-defect formula shows that the $`2`-power operator on this free pro-$`2` group is
 not additive.
 
 ## Main definitions
 
-* `TauCeti.freeProP.degreeZeroBasis`: the basis `x'_i` of `gr_0(F)` formed by the generator classes.
-* `TauCeti.freeProP.degreeOneBasis`: the basis `π x'_i`, `[x'_i, x'_j]` (`i < j`) of `gr_1(F)`.
-* `TauCeti.freeProP.gradedPowIterSpan`: the span in `gr_j(F)` of the `π^j x'_i` over a set `S` of
-  generators.
+* {forward}`TauCeti.freeProP.degreeZeroBasis`: the basis $`x'_i` of $`gr_0(F)` formed by the
+  generator classes.
+* {forward}`TauCeti.freeProP.degreeOneBasis`: the basis $`\pi x'_i`, $`[x'_i, x'_j]` ($`i < j`) of
+  $`gr_1(F)`.
+* {forward}`TauCeti.freeProP.gradedPowIterSpan`: the span in $`gr_j(F)` of the $`\pi^j x'_i` over a
+  set $`S` of generators.
 
 ## Main results
 
-* `TauCeti.freeProP.linearIndependent_degreeOneFamily_of`: the family is linearly independent.
-* `TauCeti.freeProP.dvd_exponentSum_of_mem_pLowerCentralSeries`: the exponent sums of an element
-  of `λ_k(F)` are divisible by `p ^ k`.
-* `TauCeti.freeProP.padicPow_mem_pLowerCentralSeries_iff`: a `p`-adic power `x_i ^ a` of a
-  free generator lies in `λ_k(F)` exactly when `p ^ k` divides `a` in `ℤ_p`.
-* `TauCeti.freeProP.mem_topologicalClosure_closure_singleton_inf_pLowerCentralSeries_iff`: the
-  resulting description of `closure ⟨x_i⟩ ∩ λ_k(F)`.
-* `TauCeti.freeProP.gradedMap_exponentSumZModPow_gradedMk_eq_zero_iff`: the graded map induced on
-  `gr_k(F)` by the `i`-th exponent sum modulo `p ^ (k + 1)` kills the class of `y ∈ λ_k(F)` exactly
-  when `p ^ (k + 1)` divides the `i`-th exponent sum of `y`.
-* `TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`: the classes `π^j x'_i` are
-  linearly independent in `gr_j(F)`, for every `j`.
-* `TauCeti.freeProP.finrank_gradedPowIterSpan`, `TauCeti.freeProP.gradedPowIterSpan_succ`: the
-  span of the `π^j x'_i` over a finite `S` has dimension `#S`, and for `j ≥ 1` the operator `π`
-  carries it onto the span in degree `j + 1`.
-* `TauCeti.freeProP.finrank_gradedPiece_one`: `dim gr_1(F) = #X + (#X choose 2)`;
-  `TauCeti.freeProP.natCard_gradedPiece_one`: so `gr_1(F)` has `p ^ (#X + (#X choose 2))` elements.
-* `TauCeti.gradedBracket_freeProP_two_ne_zero`: the bracket of the two generator classes of
-  `freeProP 2 (Fin 2)` is nonzero.
-* `TauCeti.gradedPow_freeProP_two_not_additive`: the `2`-power operator is not additive in degree
-  zero on `freeProP 2 (Fin 2)`.
+* {forward}`TauCeti.freeProP.linearIndependent_degreeOneFamily_of`: the family is linearly
+  independent.
+* {forward}`TauCeti.freeProP.dvd_exponentSum_of_mem_pLowerCentralSeries`: the exponent sums of an
+  element of $`\lambda_k(F)` are divisible by $`p^k`.
+* {forward}`TauCeti.freeProP.padicPow_mem_pLowerCentralSeries_iff`: a $`p`-adic power $`x_i^a` of a
+  free generator lies in $`\lambda_k(F)` exactly when $`p^k` divides $`a` in $`\mathbb{Z}_p`.
+* {forward}`TauCeti.freeProP.mem_topologicalClosure_closure_singleton_inf_pLowerCentralSeries_iff`:
+  the resulting description of $`\operatorname{closure}\langle x_i \rangle \cap \lambda_k(F)`.
+* {forward}`TauCeti.freeProP.gradedMap_exponentSumZModPow_gradedMk_eq_zero_iff`: the graded map
+  induced on $`gr_k(F)` by the $`i`-th exponent sum modulo $`p^{k + 1}` kills the class of
+  $`y \in \lambda_k(F)` exactly when $`p^{k + 1}` divides the $`i`-th exponent sum of $`y`.
+* {forward}`TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`: the classes
+  $`\pi^j x'_i` are linearly independent in $`gr_j(F)`, for every $`j`.
+* {forward}`TauCeti.freeProP.finrank_gradedPowIterSpan`,
+  {forward}`TauCeti.freeProP.gradedPowIterSpan_succ`: the span of the $`\pi^j x'_i` over a finite
+  $`S` has dimension $`\#S`, and for $`j \ge 1` the operator $`\pi` carries it onto the span in
+  degree $`j + 1`.
+* {forward}`TauCeti.freeProP.finrank_gradedPiece_one`: $`\dim gr_1(F) = \#X + \binom{\#X}{2}`;
+  {forward}`TauCeti.freeProP.natCard_gradedPiece_one`: so $`gr_1(F)` has $`p^{\#X + \binom{\#X}{2}}`
+  elements.
+* {forward}`TauCeti.gradedBracket_freeProP_two_ne_zero`: the bracket of the two generator classes of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP 2 (Fin 2)` is nonzero.
+* {forward}`TauCeti.gradedPow_freeProP_two_not_additive`: the $`2`-power operator is not additive in
+  degree zero on {forward_lean (ns := TauCeti.freeProP)}`freeProP 2 (Fin 2)`.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §1 and §3.
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §1 and §3.
 -/
 
 public section
@@ -94,26 +105,28 @@ universe u
 
 /-! ### The detecting groups
 
-The lower `p`-series of a finite discrete group is its abstract lower `p`-central series, so the
-computations below are transported from `TauCeti.HeisenbergGroup.pLowerCentralSeries_top_two_eq_bot`
-along a group isomorphism, which lets the detecting groups live in any universe. The cyclic
-detecting groups `ℤ/pⁿ` are handled in the same way by
-`MulEquiv.pLowerCentralSeries_eq_bot_multiplicative_zmod_pow` and
-`MulEquiv.gradedPowIter_gradedMkZero_ne_zero_multiplicative_zmod_pow`. -/
+The lower $`p`-series of a finite discrete group is its abstract lower $`p`-central series, so the
+computations below are transported from
+{name}`TauCeti.HeisenbergGroup.pLowerCentralSeries_top_two_eq_bot` along a group isomorphism, which
+lets the detecting groups live in any universe. The cyclic detecting groups $`\mathbb{Z}/p^n` are
+handled in the same way by {name}`MulEquiv.pLowerCentralSeries_eq_bot_multiplicative_zmod_pow` and
+{name}`MulEquiv.gradedPowIter_gradedMkZero_ne_zero_multiplicative_zmod_pow`. -/
 
 section Detecting
 
 variable {p : ℕ} {H : Type u} [Group H] [TopologicalSpace H] [DiscreteTopology H]
 
-/-- A discrete group isomorphic to the Heisenberg group over `ZMod p` has `p`-class at most two. -/
+/-- A discrete group isomorphic to the Heisenberg group over {lean}`ZMod p` has {lean}`p`-class at
+most two. -/
 theorem _root_.MulEquiv.pLowerCentralSeries_two_eq_bot_heisenbergGroup
     (e : H ≃* HeisenbergGroup (ZMod p)) : pLowerCentralSeries p H 2 = ⊥ := by
   rw [← Subgroup.map_eq_bot_iff_of_injective (f := e.toMonoidHom) _ e.injective,
     e.map_pLowerCentralSeries_eq_of_discreteTopology, pLowerCentralSeries_eq_of_discreteTopology,
     HeisenbergGroup.pLowerCentralSeries_top_two_eq_bot]
 
-/-- In a discrete group isomorphic to the Heisenberg group over `ZMod p`, the `p`-power classes of
-the two standard generators `(1, 0, 0)` and `(0, 1, 0)` vanish: their `p`-th powers are trivial. -/
+/-- In a discrete group isomorphic to the Heisenberg group over {lean}`ZMod p`, the {lean}`p`-power
+classes of the two standard generators $`(1, 0, 0)` and $`(0, 1, 0)` vanish: their {lean}`p`-th
+powers are trivial. -/
 theorem _root_.MulEquiv.gradedPow_gradedMkZero_eq_zero_heisenbergGroup
     (e : H ≃* HeisenbergGroup (ZMod p)) {a : HeisenbergGroup (ZMod p)}
     (ha' : a.x * a.y = 0) : gradedPow p H 0 (gradedMkZero p H (e.symm a)) = 0 := by
@@ -125,8 +138,8 @@ theorem _root_.MulEquiv.gradedPow_gradedMkZero_eq_zero_heisenbergGroup
 
 variable [Fact p.Prime]
 
-/-- In a discrete group isomorphic to the Heisenberg group over `𝔽_p`, the bracket of the classes
-of the two standard generators `(1, 0, 0)` and `(0, 1, 0)` is nonzero. -/
+/-- In a discrete group isomorphic to the Heisenberg group over $`\mathbb{F}_p`, the bracket of the
+classes of the two standard generators $`(1, 0, 0)` and $`(0, 1, 0)` is nonzero. -/
 theorem _root_.MulEquiv.gradedBracket_gradedMkZero_ne_zero_heisenbergGroup
     (e : H ≃* HeisenbergGroup (ZMod p)) :
     gradedBracket p H 0 0 (gradedMkZero p H (e.symm ⟨1, 0, 0⟩))
@@ -142,12 +155,13 @@ theorem _root_.MulEquiv.gradedBracket_gradedMkZero_ne_zero_heisenbergGroup
 
 end Detecting
 
-/-! ### Exponent sums along the lower `p`-series
+/-! ### Exponent sums along the lower $`p`-series
 
-The character `TauCeti.freeProP.exponentSumZModPow (k + 1) i` of the `i`-th exponent sum modulo
-`p ^ (k + 1)` takes values in the discrete cyclic group `ℤ/pᵏ⁺¹`, whose lower `p`-series stops at
-`λ_{k+1} = 1`. So the graded map it induces on `gr_k(F)` detects the divisibility of the `i`-th
-exponent sum by `p ^ (k + 1)`, and it reads off the coefficient of `π^k x'_i`. -/
+The character {name}`TauCeti.freeProP.exponentSumZModPow` at $`k + 1` and $`i` of the $`i`-th
+exponent sum modulo $`p^{k + 1}` takes values in the discrete cyclic group $`\mathbb{Z}/p^{k+1}`,
+whose lower $`p`-series stops at $`\lambda_{k+1} = 1`. So the graded map it induces on $`gr_k(F)`
+detects the divisibility of the $`i`-th exponent sum by $`p^{k + 1}`, and it reads off the
+coefficient of $`\pi^k x'_i`. -/
 
 namespace freeProP
 
@@ -155,8 +169,8 @@ section ExponentSum
 
 variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
-/-- **Exponent sums along the lower `p`-series**: the exponent sums of an element of `λ_k(F)` are
-divisible by `p ^ k`. -/
+/-- *Exponent sums along the lower {lean}`p`-series*: the exponent sums of an element of
+$`\lambda_k(F)` are divisible by $`p^k`. -/
 theorem dvd_exponentSum_of_mem_pLowerCentralSeries {k : ℕ} {y : freeProP p X}
     (hy : y ∈ pLowerCentralSeries p (freeProP p X) k) (i : X) :
     (p : ℤ_[p]) ^ k ∣ (exponentSum p X y).toAdd i := by
@@ -165,8 +179,8 @@ theorem dvd_exponentSum_of_mem_pLowerCentralSeries {k : ℕ} {y : freeProP p X}
     (exponentSumZModPow p X k i).continuous k ⟨y, hy, rfl⟩
   rwa [MulEquiv.ulift.pLowerCentralSeries_eq_bot_multiplicative_zmod_pow, Subgroup.mem_bot] at h
 
-/-- A `p`-adic power of a free generator lies in the `k`-th lower `p`-series subgroup exactly when
-its exponent is divisible by `p ^ k` in `ℤ_p`. -/
+/-- A {lean}`p`-adic power of a free generator lies in the {lean}`k`-th lower {lean}`p`-series
+subgroup exactly when its exponent is divisible by $`p^k` in $`\mathbb{Z}_p`. -/
 @[simp]
 theorem padicPow_mem_pLowerCentralSeries_iff (i : X) (a : ℤ_[p]) (k : ℕ) :
     (isProP_freeProP p X).padicPow (of i) a ∈ pLowerCentralSeries p (freeProP p X) k ↔
@@ -185,8 +199,8 @@ theorem padicPow_mem_pLowerCentralSeries_iff (i : X) (a : ℤ_[p]) (k : ℕ) :
     exact (isProP_freeProP p X).padicPow_mem (isClosed_pLowerCentralSeries k)
       hpow b
 
-/-- The intersection of the closed procyclic subgroup generated by `x_i` with `λ_k(F)` consists
-exactly of the `p`-adic powers `x_i ^ a` whose exponent is divisible by `p ^ k`. -/
+/-- The intersection of the closed procyclic subgroup generated by $`x_i` with $`\lambda_k(F)`
+consists exactly of the {lean}`p`-adic powers $`x_i^a` whose exponent is divisible by $`p^k`. -/
 theorem mem_topologicalClosure_closure_singleton_inf_pLowerCentralSeries_iff
     (i : X) (y : freeProP p X) (k : ℕ) :
     y ∈ (Subgroup.closure {of i}).topologicalClosure ⊓
@@ -199,9 +213,9 @@ theorem mem_topologicalClosure_closure_singleton_inf_pLowerCentralSeries_iff
   · rintro ⟨a, ha, rfl⟩
     exact ⟨⟨a, rfl⟩, (padicPow_mem_pLowerCentralSeries_iff i a k).2 ha⟩
 
-/-- **Detecting divisibility on a graded piece**: the graded map induced on `gr_k(F)` by the
-`i`-th exponent sum modulo `p ^ (k + 1)` kills the class of `y ∈ λ_k(F)` exactly when `p ^ (k + 1)`
-divides the `i`-th exponent sum of `y`. -/
+/-- *Detecting divisibility on a graded piece*: the graded map induced on $`gr_k(F)` by the
+{lean}`i`-th exponent sum modulo $`p^{k + 1}` kills the class of $`y \in \lambda_k(F)` exactly when
+$`p^{k + 1}` divides the {lean}`i`-th exponent sum of {lean}`y`. -/
 theorem gradedMap_exponentSumZModPow_gradedMk_eq_zero_iff {k : ℕ} (i : X)
     (y : pLowerCentralSeries p (freeProP p X) k) :
     gradedMap p (exponentSumZModPow p X (k + 1) i).toMonoidHom
@@ -211,8 +225,8 @@ theorem gradedMap_exponentSumZModPow_gradedMk_eq_zero_iff {k : ℕ} (i : X)
     MulEquiv.ulift.pLowerCentralSeries_eq_bot_multiplicative_zmod_pow, Subgroup.mem_bot,
     ContinuousMonoidHom.coe_toMonoidHom, MonoidHom.coe_ofClass, exponentSumZModPow_eq_one_iff]
 
-/-- The graded map induced by the `i`-th exponent sum modulo `p ^ (k + 1)` sends `π^k x'_i` to
-the class `π^k` of the standard generator of `ℤ/pᵏ⁺¹`. -/
+/-- The graded map induced by the {lean}`i`-th exponent sum modulo $`p^{k + 1}` sends $`\pi^k x'_i`
+to the class $`\pi^k` of the standard generator of $`\mathbb{Z}/p^{k+1}`. -/
 theorem gradedMap_exponentSumZModPow_gradedPowIter_gradedMkZero_of_self (k : ℕ) (i : X) :
     gradedMap p (exponentSumZModPow p X (k + 1) i).toMonoidHom
       (exponentSumZModPow p X (k + 1) i).continuous k
@@ -221,8 +235,8 @@ theorem gradedMap_exponentSumZModPow_gradedPowIter_gradedMkZero_of_self (k : ℕ
   rw [gradedMap_gradedPowIter, gradedMap_gradedMkZero, ContinuousMonoidHom.coe_toMonoidHom,
     MonoidHom.coe_ofClass, exponentSumZModPow_of_self]
 
-/-- The graded map induced by the `i`-th exponent sum modulo `p ^ (k + 1)` does not kill
-`π^k x'_i`: the class `π^k` of the standard generator of `ℤ/pᵏ⁺¹` is nonzero. -/
+/-- The graded map induced by the {lean}`i`-th exponent sum modulo $`p^{k + 1}` does not kill
+$`\pi^k x'_i`: the class $`\pi^k` of the standard generator of $`\mathbb{Z}/p^{k+1}` is nonzero. -/
 theorem gradedMap_exponentSumZModPow_gradedPowIter_gradedMkZero_of_self_ne_zero (k : ℕ) (i : X) :
     gradedMap p (exponentSumZModPow p X (k + 1) i).toMonoidHom
       (exponentSumZModPow p X (k + 1) i).continuous k
@@ -231,8 +245,8 @@ theorem gradedMap_exponentSumZModPow_gradedPowIter_gradedMkZero_of_self_ne_zero 
   exact MulEquiv.ulift.gradedPowIter_gradedMkZero_ne_zero_multiplicative_zmod_pow
     (Fact.out : p.Prime).one_lt
 
-/-- The graded map induced by the `i`-th exponent sum modulo `p ^ (k + 1)` kills `π^k x'_j` for
-`j ≠ i`. -/
+/-- The graded map induced by the {lean}`i`-th exponent sum modulo $`p^{k + 1}` kills $`\pi^k x'_j`
+for $`j \ne i`. -/
 theorem gradedMap_exponentSumZModPow_gradedPowIter_gradedMkZero_of_of_ne (k : ℕ) {i j : X}
     (hij : j ≠ i) :
     gradedMap p (exponentSumZModPow p X (k + 1) i).toMonoidHom
@@ -246,7 +260,7 @@ end ExponentSum
 
 end freeProP
 
-/-! ### The basis of `gr_1` of a free pro-`p` group -/
+/-! ### The basis of $`gr_1` of a free pro-$`p` group -/
 
 namespace freeProP
 
@@ -256,8 +270,8 @@ section DegreeOneSpan
 
 variable [Finite X] [LinearOrder X]
 
-/-- **Spanning**: the `p`-power classes and the brackets of the generator classes span
-`gr_1(freeProP p X)`. -/
+/-- *Spanning*: the {lean}`p`-power classes and the brackets of the generator classes span
+$`gr_1(\operatorname{freeProP}(p, X))`. -/
 theorem span_range_degreeOneFamily_of_eq_top :
     span (ZMod p) (Set.range (degreeOneFamily p (of : X → freeProP p X))) = ⊤ :=
   haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
@@ -271,8 +285,9 @@ section DegreeOneLinearIndependent
 
 variable [LinearOrder X]
 
-/-- A linear relation among the degree-one family of the generators of `freeProP p X` maps to
-the same relation among the degree-one family of any family `y : X → H` in a pro-`p` group `H`. -/
+/-- A linear relation among the degree-one family of the generators of {lean}`freeProP p X` maps to
+the same relation among the degree-one family of any family $`y : X \to H` in a pro-{lean}`p` group
+{lean}`H`. -/
 private theorem sum_smul_degreeOneFamily_eq_zero {H : Type u} [Group H]
     [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] [TotallyDisconnectedSpace H]
     (hH : IsProP p H)
@@ -286,9 +301,9 @@ private theorem sum_smul_degreeOneFamily_eq_zero {H : Type u} [Group H]
   simpa only [map_sum, map_smul, map_zero, AddMonoidHom.coe_toZModLinearMap,
     gradedMap_degreeOneFamily, hcomp] using h
 
-/-- The coefficient of `[x'_i, x'_j]` in a vanishing linear combination of the degree-one family
-of the generators of `freeProP p X` is zero, for `i < j`: it is read off in the Heisenberg group
-over `𝔽_p`, sending `x_i, x_j` to the standard generators and the others to `1`. -/
+/-- The coefficient of $`[x'_i, x'_j]` in a vanishing linear combination of the degree-one family of
+the generators of {lean}`freeProP p X` is zero, for $`i < j`: it is read off in the Heisenberg group
+over $`\mathbb{F}_p`, sending $`x_i, x_j` to the standard generators and the others to $`1`. -/
 private theorem coeff_inr_eq_zero_of_sum_smul_degreeOneFamily_eq_zero
     {s : Finset (X ⊕ {ij : X × X // ij.1 < ij.2})} {c : X ⊕ {ij : X × X // ij.1 < ij.2} → ZMod p}
     (hc : ∑ k ∈ s, c k • degreeOneFamily p (of : X → freeProP p X) k = 0) {i j : X} (hij : i < j)
@@ -334,10 +349,11 @@ private theorem coeff_inr_eq_zero_of_sum_smul_degreeOneFamily_eq_zero
       · rw [h, gradedMkZero_one, map_zero, AddMonoidHom.zero_apply]
       · rw [h, gradedMkZero_one, map_zero]
 
-/-- **Linear independence**: the `p`-power classes `π x'_i` and the brackets `[x'_i, x'_j]` for
-`i < j` of the generator classes are linearly independent in `gr_1(freeProP p X)`. The
-coefficient of `π x'_i` is read off in `ℤ/p²`, and the coefficient of `[x'_i, x'_j]` in the
-Heisenberg group over `𝔽_p`. -/
+/-- *Linear independence*: the {lean}`p`-power classes $`\pi x'_i` and the brackets $`[x'_i, x'_j]`
+for $`i < j` of the generator classes are linearly independent in
+$`gr_1(\operatorname{freeProP}(p, X))`. The coefficient of $`\pi x'_i` is read off in
+$`\mathbb{Z}/p^2`, and the coefficient of $`[x'_i, x'_j]` in the Heisenberg group over
+$`\mathbb{F}_p`. -/
 theorem linearIndependent_degreeOneFamily_of :
     LinearIndependent (ZMod p) (degreeOneFamily p (of : X → freeProP p X)) := by
   classical
@@ -370,10 +386,10 @@ theorem linearIndependent_degreeOneFamily_of :
 
 end DegreeOneLinearIndependent
 
-/-- **The iterated `p`-powers of the generator classes are linearly independent**: for every `j`,
-the classes `π^j x'_i ∈ gr_j(freeProP p X)` of the `p ^ j`-th powers of the generators are linearly
-independent. The coefficient of `π^j x'_i` is read off in `ℤ/pʲ⁺¹`, by sending `x_i` to the
-generator and the other generators to `1`. -/
+/-- *The iterated {lean}`p`-powers of the generator classes are linearly independent*: for every
+{lean}`j`, the classes $`\pi^j x'_i \in gr_j(\operatorname{freeProP}(p, X))` of the $`p^j`-th powers
+of the generators are linearly independent. The coefficient of $`\pi^j x'_i` is read off in
+$`\mathbb{Z}/p^{j+1}`, by sending $`x_i` to the generator and the other generators to $`1`. -/
 theorem linearIndependent_gradedPowIter_gradedMkZero_of (j : ℕ) :
     LinearIndependent (ZMod p)
       fun i : X ↦ gradedPowIter p (freeProP p X) j (gradedMkZero p (freeProP p X) (of i)) := by
@@ -392,9 +408,9 @@ section DegreeOneBasis
 
 variable [Finite X] [LinearOrder X]
 
-/-- **The standard basis of `gr_1` of a free pro-`p` group of finite rank**: the `p`-power classes
-`π x'_i` for `i ∈ X` and the brackets `[x'_i, x'_j]` for `i < j` of the generator classes,
-indexed by `X ⊕ {ij : X × X // ij.1 < ij.2}`. -/
+/-- *The standard basis of $`gr_1` of a free pro-{lean}`p` group of finite rank*: the
+{lean}`p`-power classes $`\pi x'_i` for $`i \in X` and the brackets $`[x'_i, x'_j]` for $`i < j` of
+the generator classes, indexed by {lean}`X ⊕ {ij : X × X // ij.1 < ij.2}`. -/
 noncomputable def degreeOneBasis :
     Module.Basis (X ⊕ {ij : X × X // ij.1 < ij.2}) (ZMod p) (gradedPiece p (freeProP p X) 1) :=
   Module.Basis.mk (linearIndependent_degreeOneFamily_of p X)
@@ -411,7 +427,7 @@ section DegreeZero
 
 variable [Finite X]
 
-/-- **The generator classes span `gr_0` of a free pro-`p` group of finite rank.** -/
+/-- *The generator classes span $`gr_0` of a free pro-{lean}`p` group of finite rank.* -/
 theorem span_gradedMkZero_image_range_of_eq_top :
     span (ZMod p) (gradedMkZero p (freeProP p X) '' Set.range of) = ⊤ :=
   span_gradedMkZero_image_eq_top
@@ -419,8 +435,8 @@ theorem span_gradedMkZero_image_range_of_eq_top :
     (topologicalClosure_closure_range_of_eq_top p X)
 
 variable {p X} in
-/-- A bracket `[τ, y]` with a class `y ∈ gr_0(F)` of the free pro-`p` group lies in a subspace
-as soon as the brackets `[τ, ξ_j]` with the generator classes do, by bilinearity. -/
+/-- A bracket $`[\tau, y]` with a class $`y \in gr_0(F)` of the free pro-{lean}`p` group lies in a
+subspace as soon as the brackets $`[\tau, \xi_j]` with the generator classes do, by bilinearity. -/
 theorem gradedBracket_mem_of_forall_gradedMkZero_of {m : ℕ} {τ : gradedPiece p (freeProP p X) m}
     {W : Submodule (ZMod p) (gradedPiece p (freeProP p X) (m + 0 + 1))}
     (hW : ∀ j : X, gradedBracket p (freeProP p X) m 0 τ (gradedMkZero p (freeProP p X) (of j)) ∈ W)
@@ -434,9 +450,10 @@ theorem gradedBracket_mem_of_forall_gradedMkZero_of {m : ℕ} {τ : gradedPiece 
   have h := hle (by rw [span_gradedMkZero_image_range_of_eq_top]; exact mem_top : y ∈ _)
   rwa [Submodule.mem_comap, gradedBracketLinear_apply] at h
 
-/-- **The basis of `gr_0` of a free pro-`p` group of finite rank** formed by the classes
-`x'_i = ⟦x_i⟧` of the generators: the basis `TauCeti.freeProP.frattiniQuotientBasis` of the
-Frattini quotient `F ⧸ Φ(F)`, transported along `gr_0(F) ≅ F ⧸ λ_1(F) = F ⧸ Φ(F)`. -/
+/-- *The basis of $`gr_0` of a free pro-{lean}`p` group of finite rank* formed by the classes
+$`x'_i = [\![x_i]\!]` of the generators: the basis {name}`TauCeti.freeProP.frattiniQuotientBasis` of
+the Frattini quotient $`F / \Phi(F)`, transported along
+$`gr_0(F) \cong F / \lambda_1(F) = F / \Phi(F)`. -/
 noncomputable def degreeZeroBasis : Module.Basis X (ZMod p) (gradedPiece p (freeProP p X) 0) :=
   (frattiniQuotientBasis p X).map <| AddEquiv.toLinearEquiv (R := ZMod p)
     ((gradedPieceZeroEquiv p (freeProP p X)).trans (MulEquiv.toAdditive
@@ -450,7 +467,8 @@ theorem degreeZeroBasis_apply (i : X) :
   -- The identification `gr_0(F) ≅ F ⧸ Φ(F)` carries `x'_i` to the class `⟦x_i⟧`.
   simp
 
-/-- The coordinate of the class of a generator `a` at `ξ_i` is `1` if `a = i` and `0` otherwise. -/
+/-- The coordinate of the class of a generator {lean}`a` at $`\xi_i` is $`1` if $`a = i` and $`0`
+otherwise. -/
 @[simp]
 theorem degreeZeroBasis_repr_gradedMkZero [DecidableEq X] (a i : X) :
     (degreeZeroBasis p X).repr (gradedMkZero p (freeProP p X) (of a)) i =
@@ -460,8 +478,8 @@ theorem degreeZeroBasis_repr_gradedMkZero [DecidableEq X] (a i : X) :
 
 end DegreeZero
 
-/-- **The dimension of `gr_1` of a free pro-`p` group of finite rank** is `#X + (#X choose 2)`:
-`gr_1(F) ≅ 𝔽_p^X ⊕ Λ²(𝔽_p^X)`. -/
+/-- *The dimension of $`gr_1` of a free pro-{lean}`p` group of finite rank* is
+$`\#X + \binom{\#X}{2}`: $`gr_1(F) \cong \mathbb{F}_p^X \oplus \Lambda^2(\mathbb{F}_p^X)`. -/
 theorem finrank_gradedPiece_one [Fintype X] :
     Module.finrank (ZMod p) (gradedPiece p (freeProP p X) 1) =
       Fintype.card X + (Fintype.card X).choose 2 := by
@@ -474,8 +492,8 @@ section DegreeOneCard
 
 variable [Finite X]
 
-/-- The degree-one graded piece of the free pro-`p` group on a finite type `X` has
-`p ^ (#X + (#X choose 2))` elements. -/
+/-- The degree-one graded piece of the free pro-{lean}`p` group on a finite type {lean}`X` has
+$`p^{\#X + \binom{\#X}{2}}` elements. -/
 @[simp]
 theorem natCard_gradedPiece_one :
     Nat.card (gradedPiece p (freeProP p X) 1) = p ^ (Nat.card X + (Nat.card X).choose 2) := by
@@ -490,36 +508,38 @@ end freeProP
 
 namespace freeProP
 
-/-! ### The spans of the iterated `p`-power classes -/
+/-! ### The spans of the iterated $`p`-power classes -/
 
 section PowIterSpan
 
 variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
 variable (p X) in
-/-- **The span of the `p`-power classes of a set of generators**: for `S : Set X`, the subspace
-of `gr_j(F)` spanned by the iterated `p`-powers `π^j x'_i` of the generator classes `x'_i ∈ gr_0(F)`
-with `i ∈ S`. The vectors `π^j x'_i` are linearly independent, so when `S` is finite it has
-dimension `#S` (`TauCeti.freeProP.finrank_gradedPowIterSpan`), and above degree zero `π` carries it
-onto the span in the next degree (`TauCeti.freeProP.gradedPowIterSpan_succ`). The tails of the
-successive-approximation arguments of the classification of Demushkin groups are its instances at
-the index sets those arguments leave free. -/
+/-- *The span of the {lean}`p`-power classes of a set of generators*: for {lean}`S : Set X`, the
+subspace of $`gr_j(F)` spanned by the iterated {lean}`p`-powers $`\pi^j x'_i` of the generator
+classes $`x'_i \in gr_0(F)` with $`i \in S`. The vectors $`\pi^j x'_i` are linearly independent, so
+when {lean}`S` is finite it has dimension $`\#S`
+({forward}`TauCeti.freeProP.finrank_gradedPowIterSpan`), and above degree zero $`\pi` carries it
+onto the span in the next degree ({forward}`TauCeti.freeProP.gradedPowIterSpan_succ`). The tails of
+the successive-approximation arguments of the classification of Demushkin groups are its instances
+at the index sets those arguments leave free. -/
 noncomputable def gradedPowIterSpan (S : Set X) (j : ℕ) :
     Submodule (ZMod p) (gradedPiece p (freeProP p X) j) :=
   span (ZMod p)
     ((fun i ↦ gradedPowIter p (freeProP p X) j (gradedMkZero p (freeProP p X) (of i))) '' S)
 
-/-- The span of the `p`-power classes over `S` is the span of the image of `S` under
-`i ↦ π^j x'_i`. -/
+/-- The span of the {lean}`p`-power classes over {lean}`S` is the span of the image of {lean}`S`
+under $`i \mapsto \pi^j x'_i`. -/
 theorem gradedPowIterSpan_def (S : Set X) (j : ℕ) :
     gradedPowIterSpan p X S j =
       span (ZMod p)
         ((fun i ↦ gradedPowIter p (freeProP p X) j (gradedMkZero p (freeProP p X) (of i))) '' S) :=
   (rfl)
 
-/-- **Generator membership in the span of the `p`-power classes**: an iterated power `π^j x'_i`
-belongs to the span over `S` if and only if `i ∈ S`, because the `π^j x'_i` are linearly
-independent (`TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`). -/
+/-- *Generator membership in the span of the {lean}`p`-power classes*: an iterated power
+$`\pi^j x'_i` belongs to the span over {lean}`S` if and only if $`i \in S`, because the
+$`\pi^j x'_i` are linearly independent
+({name}`TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`). -/
 -- `simp↓`: this must fire before `TauCeti.gradedPowIter_gradedMkZero` rewrites the generator.
 @[simp↓]
 theorem gradedPowIter_mem_gradedPowIterSpan_iff {S : Set X} {i : X} {j : ℕ} :
@@ -529,8 +549,8 @@ theorem gradedPowIter_mem_gradedPowIterSpan_iff {S : Set X} {i : X} {j : ℕ} :
     (linearIndependent_gradedPowIter_gradedMkZero_of p X j).notMem_span_image hi h,
     fun hi ↦ subset_span ⟨i, hi, rfl⟩⟩
 
-/-- A submodule contains the span of the `p`-power classes over `S` if and only if it contains
-every generator `π^j x'_i` with `i ∈ S`. -/
+/-- A submodule contains the span of the {lean}`p`-power classes over {lean}`S` if and only if it
+contains every generator $`\pi^j x'_i` with $`i \in S`. -/
 @[simp]
 theorem gradedPowIterSpan_le_iff {S : Set X} {j : ℕ}
     {W : Submodule (ZMod p) (gradedPiece p (freeProP p X) j)} :
@@ -538,15 +558,16 @@ theorem gradedPowIterSpan_le_iff {S : Set X} {j : ℕ}
       ∀ i ∈ S, gradedPowIter p (freeProP p X) j (gradedMkZero p (freeProP p X) (of i)) ∈ W := by
   simp only [gradedPowIterSpan, span_le, Set.subset_def, SetLike.mem_coe, Set.forall_mem_image]
 
-/-- The span of the `p`-power classes is monotone in the index set. -/
+/-- The span of the {lean}`p`-power classes is monotone in the index set. -/
 @[gcongr]
 theorem gradedPowIterSpan_mono {S T : Set X} (h : S ⊆ T) (j : ℕ) :
     gradedPowIterSpan p X S j ≤ gradedPowIterSpan p X T j :=
   span_mono (Set.image_mono h)
 
-/-- **`π` carries the span of the `p`-power classes onto the span in the next degree above degree
-zero**: for `j ≥ 1`, the span over `S` in degree `j + 1` is the image under `π` of the span over
-`S` in degree `j`, since `π` is additive on `gr_j(F)` and `π (π^j x'_i) = π^{j+1} x'_i`. -/
+/-- *$`\pi` carries the span of the {lean}`p`-power classes onto the span in the next degree above
+degree zero*: for $`j \ge 1`, the span over {lean}`S` in degree $`j + 1` is the image under $`\pi`
+of the span over {lean}`S` in degree {lean}`j`, since $`\pi` is additive on $`gr_j(F)` and
+$`\pi(\pi^j x'_i) = \pi^{j+1} x'_i`. -/
 theorem gradedPowIterSpan_succ (S : Set X) {j : ℕ} (hj : 1 ≤ j) :
     gradedPowIterSpan p X S (j + 1) =
       (gradedPowIterSpan p X S j).map
@@ -554,12 +575,12 @@ theorem gradedPowIterSpan_succ (S : Set X) {j : ℕ} (hj : 1 ≤ j) :
   rw [gradedPowIterSpan, gradedPowIterSpan, map_span, Set.image_image]
   simp only [AddMonoidHom.coe_toZModLinearMap, gradedPowAddMonoidHom_apply, gradedPowIter_succ]
 
-/-- **The dimension of the span of the `p`-power classes over `S`**: the `finrank` of the span
-equals `Nat.card S`, because the `π^j x'_i` are linearly independent
-(`TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`). For finite `S` this says that
-the dimension is the cardinality of `S`; for infinite `S` both sides are `0` (the `finrank` of an
-infinite-dimensional space and `Nat.card` of an infinite type are both `0`), so the statement then
-carries no information. -/
+/-- *The dimension of the span of the {lean}`p`-power classes over {lean}`S`*: the
+{name}`Module.finrank` of the span equals {lean}`Nat.card S`, because the $`\pi^j x'_i` are linearly
+independent ({name}`TauCeti.freeProP.linearIndependent_gradedPowIter_gradedMkZero_of`). For finite
+{lean}`S` this says that the dimension is the cardinality of {lean}`S`; for infinite {lean}`S` both
+sides are $`0` (the {name}`Module.finrank` of an infinite-dimensional space and {name}`Nat.card` of
+an infinite type are both $`0`), so the statement then carries no information. -/
 theorem finrank_gradedPowIterSpan (S : Set X) (j : ℕ) :
     Module.finrank (ZMod p) (gradedPowIterSpan p X S j) = Nat.card S := by
   rw [gradedPowIterSpan, Set.image_eq_range]
@@ -567,9 +588,9 @@ theorem finrank_gradedPowIterSpan (S : Set X) (j : ℕ) :
     ((linearIndependent_gradedPowIter_gradedMkZero_of p X j).comp
       (Subtype.val : S → X) Subtype.val_injective))
 
-/-- **Membership in the span of the `p`-power classes**: the elements of the span over `S` are
-the finitely supported linear combinations of the `π^j x'_i` over the indices `i ∈ S`. For a
-finite index set, `TauCeti.freeProP.mem_gradedPowIterSpan_iff` states this with a plain
+/-- *Membership in the span of the {lean}`p`-power classes*: the elements of the span over {lean}`S`
+are the finitely supported linear combinations of the $`\pi^j x'_i` over the indices $`i \in S`. For
+a finite index set, {forward}`TauCeti.freeProP.mem_gradedPowIterSpan_iff` states this with a plain
 coefficient function. -/
 theorem mem_gradedPowIterSpan_iff_exists_finsupp {S : Set X} {j : ℕ}
     {v : gradedPiece p (freeProP p X) j} :
@@ -581,9 +602,10 @@ theorem mem_gradedPowIterSpan_iff_exists_finsupp {S : Set X} {j : ℕ}
   rw [gradedPowIterSpan, Set.image_eq_range]
   exact Finsupp.mem_span_range_iff_exists_finsupp
 
-/-- **Membership in the span of the `p`-power classes over a finite index set**: the elements of
-the span over a finite `S` are the linear combinations of the `π^j x'_i` over the indices `i ∈ S`.
-This is the finite-sum form of `TauCeti.freeProP.mem_gradedPowIterSpan_iff_exists_finsupp`. -/
+/-- *Membership in the span of the {lean}`p`-power classes over a finite index set*: the elements of
+the span over a finite {lean}`S` are the linear combinations of the $`\pi^j x'_i` over the indices
+$`i \in S`. This is the finite-sum form of
+{name}`TauCeti.freeProP.mem_gradedPowIterSpan_iff_exists_finsupp`. -/
 theorem mem_gradedPowIterSpan_iff {S : Set X} [Fintype S] {j : ℕ}
     {v : gradedPiece p (freeProP p X) j} :
     v ∈ gradedPowIterSpan p X S j ↔
@@ -593,10 +615,10 @@ theorem mem_gradedPowIterSpan_iff {S : Set X} [Fintype S] {j : ℕ}
   rw [gradedPowIterSpan, Set.image_eq_range]
   exact mem_span_range_iff_exists_fun _
 
-/-- **Membership in the span of the `p`-power classes, with coefficients on all generators.** A
-vector `y` of the span of the iterated `p`-powers `π^j ξ_i` over a set `S` of generators is the
-combination `Σ_i c_i π^j ξ_i` of the `π^j ξ_i` over all generators, with coefficients `c_i`
-that vanish outside `S`. -/
+/-- *Membership in the span of the {lean}`p`-power classes, with coefficients on all generators.* A
+vector {lean}`y` of the span of the iterated {lean}`p`-powers $`\pi^j \xi_i` over a set {lean}`S` of
+generators is the combination $`\Sigma_i c_i \pi^j \xi_i` of the $`\pi^j \xi_i` over all generators,
+with coefficients $`c_i` that vanish outside {lean}`S`. -/
 theorem exists_fun_of_mem_gradedPowIterSpan [Fintype X] {S : Set X} {j : ℕ}
     {y : gradedPiece p (freeProP p X) j} (hy : y ∈ gradedPowIterSpan p X S j) :
     ∃ c : X → ZMod p, (∀ i, c i ≠ 0 → i ∈ S) ∧
@@ -613,7 +635,7 @@ end freeProP
 
 /-! ### The dyadic failure of additivity -/
 
-/-- In the free pro-`2` group of rank two, the bracket of the two canonical generator
+/-- In the free pro-$`2` group of rank two, the bracket of the two canonical generator
 classes is nonzero in degree one. -/
 theorem gradedBracket_freeProP_two_ne_zero
     (x y : gradedPiece 2 (freeProP 2 (Fin 2)) 0)
@@ -626,8 +648,8 @@ theorem gradedBracket_freeProP_two_ne_zero
   rw [gradedMk_zero, gradedMk_zero, Subgroup.coe_mk, Subgroup.coe_mk]
   exact h
 
-/-- The `2`-power operator fails additivity on the two canonical generator classes of
-the free pro-`2` group of rank two. -/
+/-- The $`2`-power operator fails additivity on the two canonical generator classes of
+the free pro-$`2` group of rank two. -/
 theorem gradedPow_add_freeProP_two_ne
     (x y : gradedPiece 2 (freeProP 2 (Fin 2)) 0)
     (hx : x = gradedMk 2 _ 0 ⟨freeProP.of (p := 2) (0 : Fin 2), by simp⟩)
@@ -639,7 +661,7 @@ theorem gradedPow_add_freeProP_two_ne
   rw [gradedPow_add_zero_of_two rfl] at h
   exact add_left_cancel (h.trans (add_zero _).symm)
 
-/-- The degree-zero `2`-power operator of the free pro-`2` group of rank two is not additive. -/
+/-- The degree-zero $`2`-power operator of the free pro-$`2` group of rank two is not additive. -/
 theorem gradedPow_freeProP_two_not_additive :
     ¬ ∀ x y : gradedPiece 2 (freeProP 2 (Fin 2)) 0,
       gradedPow 2 (freeProP 2 (Fin 2)) 0 (x + y) =

@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Covering.Quotient
 public import TauCeti.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # The free locus of a properly discontinuous group action
 

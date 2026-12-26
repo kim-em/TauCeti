@@ -7,38 +7,42 @@ module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sums of first- and second-order linear recurrences
 
-For a sequence `d` with sum `σ` obeying the inhomogeneous first-order recurrence
-`d (r + 1) = D • d r + b (r + 1)` with `d 0 = b 0`, where `b` has sum `β`, the sum satisfies
-`σ = D • σ + β`: termwise, `d` is the sum of `b` and of the shifted sequence
-`0, D • d 0, D • d 1, …`, whose sum is `D • σ`. The values lie in a Hausdorff commutative additive
-monoid with continuous addition, and each fixed scalar acts additively and continuously.
+For a sequence $`d` with sum $`\sigma` obeying the inhomogeneous first-order recurrence
+$`d (r + 1) = D \cdot d r + b (r + 1)` with $`d(0) = b(0)`, where $`b` has sum $`\beta`, the sum
+satisfies $`\sigma = D \cdot \sigma + \beta`: termwise, $`d` is the sum of $`b` and of the shifted
+sequence $`0, D \cdot d 0, D \cdot d 1, \ldots`, whose sum is $`D \cdot \sigma`. The values lie in a
+Hausdorff commutative additive monoid with continuous addition, and each fixed scalar acts
+additively and continuously.
 
-For a summable sequence `d` obeying `d (r + 2) = D • d (r + 1) - S • d r`, its sum `σ`
-satisfies the identity:
+For a summable sequence $`d` obeying $`d (r + 2) = D \cdot d (r + 1) - S \cdot d r`, its sum
+$`\sigma` satisfies the identity:
 
-`σ - D • σ + S • σ = d 0 + (d 1 - D • d 0)`.
+$`\sigma - D \cdot \sigma + S \cdot \sigma = d 0 + (d 1 - D \cdot d 0)`.
 
 Here the values lie in a Hausdorff additive group with continuous addition; negation need not be
 continuous, since the proof sums the subtraction-free recurrence
-`d (r + 2) + S • d r = D • d (r + 1)` and only rearranges the resulting equality. For a
+$`d (r + 2) + S \cdot d r = D \cdot d (r + 1)` and only rearranges the resulting equality. For a
 nonassociative ring acting on itself by left multiplication, this gives
-`(1 - D + S) * σ = d 0 + (d 1 - D * d 0)`.
+$`(1 - D + S) \cdot \sigma = d(0) + (d(1) - D \cdot d(0))`.
 
-In an associative ring, this corresponds to evaluating the characteristic polynomial at `1`
-in the formal generating-function identity
-`(1 - D x + S x²) ∑ d r xʳ = d 0 + (d 1 - D d 0) x`, and it is how a local Euler factor
-`(1 - a_p p^{-s} + c_p p^{-2s})⁻¹` is recovered from a prime-power recurrence for the
+In an associative ring, this corresponds to evaluating the characteristic polynomial at $`1` in the
+formal generating-function identity
+$`(1 - D x + S x^2) \sum_r d(r) x^r = d(0) + (d(1) - D \, d(0)) x`, and it is how a local Euler
+factor $`(1 - a_p p^{-s} + c_p p^{-2s})^{-1}` is recovered from a prime-power recurrence for the
 coefficients of a Dirichlet series.
 
 ## Main results
 
-* `HasSum.eq_smul_add_of_linearRec₁`: the first-order identity.
-* `HasSum.sub_smul_add_smul_eq_of_linearRec₂`: the scalar-action identity.
-* `HasSum.one_sub_add_mul_eq_of_linearRec₂`: the ring identity.
+* {forward}`HasSum.eq_smul_add_of_linearRec₁`: the first-order identity.
+* {forward}`HasSum.sub_smul_add_smul_eq_of_linearRec₂`: the scalar-action identity.
+* {forward}`HasSum.one_sub_add_mul_eq_of_linearRec₂`: the ring identity.
 -/
 
 public section
@@ -49,8 +53,9 @@ section AddCommMonoid
 
 variable [AddCommMonoid M] [DistribSMul A M] [ContinuousAdd M] [ContinuousConstSMul A M]
 
-/-- **The sum of a first-order linear recurrence.** If `d` has sum `σ`, `b` has sum `β`,
-`d 0 = b 0` and `d (r + 1) = D • d r + b (r + 1)`, then `σ = D • σ + β`. -/
+/-- *The sum of a first-order linear recurrence.* If {lean}`d` has sum {lean}`σ`, {lean}`b` has sum
+{lean}`β`, {lean}`d 0 = b 0` and $`d (r + 1) = D \cdot d r + b (r + 1)`, then
+$`\sigma = D \cdot \sigma + \beta`. -/
 theorem HasSum.eq_smul_add_of_linearRec₁ {b : ℕ → M} {β : M} (h : HasSum d σ)
     (hb : HasSum b β) (h0 : d 0 = b 0) (hd : ∀ r, d (r + 1) = D • d r + b (r + 1)) :
     σ = D • σ + β := by
@@ -64,9 +69,9 @@ end AddCommMonoid
 
 variable [AddCommGroup M] [DistribSMul A M] [ContinuousAdd M] [ContinuousConstSMul A M]
 
-/-- **The sum of a second-order linear recurrence.** If `d` has sum `σ` and obeys
-`d (r + 2) = D • d (r + 1) - S • d r`, then
-`σ - D • σ + S • σ = d 0 + (d 1 - D • d 0)`. -/
+/-- *The sum of a second-order linear recurrence.* If {lean}`d` has sum {lean}`σ` and obeys
+$`d (r + 2) = D \cdot d (r + 1) - S \cdot d r`, then
+{lean}`σ - D • σ + S • σ = d 0 + (d 1 - D • d 0)`. -/
 theorem HasSum.sub_smul_add_smul_eq_of_linearRec₂ (h : HasSum d σ)
     (hd : ∀ r, d (r + 2) = D • d (r + 1) - S • d r) :
     σ - D • σ + S • σ = d 0 + (d 1 - D • d 0) := by
@@ -86,8 +91,9 @@ theorem HasSum.sub_smul_add_smul_eq_of_linearRec₂ (h : HasSum d σ)
       | r + 2 => by simp [c₁, c₂, b, hd]
   rw [sub_add_eq_add_sub, hσ, add_sub_cancel_left]
 
-/-- **The sum of a second-order linear recurrence in a ring.** If `d` has sum `σ` and obeys
-`d (r + 2) = D * d (r + 1) - S * d r`, then `(1 - D + S) * σ = d 0 + (d 1 - D * d 0)`. -/
+/-- *The sum of a second-order linear recurrence in a ring.* If {lean}`d` has sum {lean}`σ` and
+obeys $`d(r + 2) = D \cdot d(r + 1) - S \cdot d(r)`, then
+{lean}`(1 - D + S) * σ = d 0 + (d 1 - D * d 0)`. -/
 theorem HasSum.one_sub_add_mul_eq_of_linearRec₂
     {R : Type*} [NonAssocRing R] [TopologicalSpace R]
     [ContinuousAdd R] [ContinuousConstSMul R R] [T2Space R]

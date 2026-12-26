@@ -7,20 +7,24 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 import TauCeti.Topology.Algebra.Group.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the inverse transpose of invertible matrices
 
-Let `R` be a commutative semiring with a topology, and give `GL n R` the topology of the units of
-`M_n(R)`. The inverse transpose `g ↦ (g⁻¹)ᵀ` of `GL n R` is continuous. It is a homomorphism out
-of a group with continuous inversion (`Units.instContinuousInv`), so by
-`MonoidHom.continuous_iff_continuous_val` it suffices that the matrix `(g⁻¹)ᵀ` depends continuously
-on `g`, which holds because the matrix of `g⁻¹` does.
+Let $`R` be a commutative semiring with a topology, and give $`\operatorname{GL}(n, R)` the topology
+of the units of $`M_n(R)`. The inverse transpose $`g \mapsto (g^{-1})^T` of
+$`\operatorname{GL}(n, R)` is continuous. It is a homomorphism out of a group with continuous
+inversion ({name}`Units.instContinuousInv`), so by {name}`MonoidHom.continuous_iff_continuous_val`
+it suffices that the matrix $`(g^{-1})^T` depends continuously on $`g`, which holds because the
+matrix of $`g^{-1}` does.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.continuous_inverseTranspose`: the inverse transpose of invertible
-  matrices is continuous.
+* {forward}`Matrix.GeneralLinearGroup.continuous_inverseTranspose`: the inverse transpose of
+  invertible matrices is continuous.
 -/
 
 public section
@@ -29,7 +33,7 @@ namespace Matrix.GeneralLinearGroup
 
 variable {R n : Type*} [CommSemiring R] [TopologicalSpace R] [Fintype n] [DecidableEq n]
 
-/-- The inverse transpose `g ↦ (g⁻¹)ᵀ` of invertible matrices is continuous. -/
+/-- The inverse transpose $`g \mapsto (g^{-1})^T` of invertible matrices is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_inverseTranspose : Continuous (inverseTranspose : GL n R ≃* GL n R) := by
   refine (MonoidHom.continuous_iff_continuous_val inverseTranspose.toMonoidHom).2 ?_

@@ -8,65 +8,71 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Frattini
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Uniform
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.MaximalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Compact `p`-adic analytic groups
+# Compact $`p`-adic analytic groups
 
-By Lazard's theorem, a profinite group carries the structure of a `p`-adic analytic group exactly
-when it has an open subgroup that is a uniform pro-`p` group. This file takes the group-theoretic
-side of that characterization as the definition: `TauCeti.IsCompactPAdicAnalytic p G` says that
-`G` is compact and totally disconnected and has an open normal subgroup that is uniform at `p`
-(`TauCeti.IsUniform`). Finite discrete groups and `ℤ_p ^ d` are examples. Their completed group
-algebras are the Iwasawa algebras of noncommutative Iwasawa theory, whose ring-theoretic
-properties are controlled through an open normal uniform subgroup.
+By Lazard's theorem, a profinite group carries the structure of a $`p`-adic analytic group exactly
+when it has an open subgroup that is a uniform pro-$`p` group. This file takes the group-theoretic
+side of that characterization as the definition: {forward}`TauCeti.IsCompactPAdicAnalytic` of $`p`
+and $`G` says that $`G` is compact and totally disconnected and has an open normal subgroup that is
+uniform at $`p` ({name}`TauCeti.IsUniform`). Finite discrete groups and $`\mathbb{Z}_p^d` are
+examples. Their completed group algebras are the Iwasawa algebras of noncommutative Iwasawa theory,
+whose ring-theoretic properties are controlled through an open normal uniform subgroup.
 
-The **dimension** `TauCeti.padicAnalyticDim p G` is the dimension of any open uniform subgroup. It
-does not depend on the subgroup: two open uniform subgroups have the same dimension
-(`TauCeti.IsUniform.topologicalGeneratorRankNat_eq_of_isOpen`).
+The *dimension* {forward}`TauCeti.padicAnalyticDim` of $`p` and $`G` is the dimension of any open
+uniform subgroup. It does not depend on the subgroup: two open uniform subgroups have the same
+dimension ({name}`TauCeti.IsUniform.topologicalGeneratorRankNat_eq_of_isOpen`).
 
-Open subgroups and quotients by closed normal subgroups of compact `p`-adic analytic groups are
-again compact `p`-adic analytic, and an open subgroup has the same dimension. The common input is
-that an open normal subgroup which is a topologically finitely generated powerful pro-`p` group
+Open subgroups and quotients by closed normal subgroups of compact $`p`-adic analytic groups are
+again compact $`p`-adic analytic, and an open subgroup has the same dimension. The common input is
+that an open normal subgroup which is a topologically finitely generated powerful pro-$`p` group
 contains open normal uniform subgroups of the ambient group inside every neighbourhood of the
-identity (`TauCeti.IsPowerful.exists_openNormalSubgroup_isUniform_subset`): the terms `λ_k` of its
-lower `p`-series for large `k`.
+identity ({forward}`TauCeti.IsPowerful.exists_openNormalSubgroup_isUniform_subset`): the terms
+$`\lambda_k` of its lower $`p`-series for large $`k`.
 
 ## Main definitions
 
-* `TauCeti.IsCompactPAdicAnalytic p G`: `G` is compact, totally disconnected, and has an open
-  normal uniform subgroup.
-* `TauCeti.padicAnalyticDim p G`: the dimension of an open uniform subgroup of `G`.
+* {forward}`TauCeti.IsCompactPAdicAnalytic` of $`p` and $`G`: $`G` is compact, totally disconnected,
+  and has an open normal uniform subgroup.
+* {forward}`TauCeti.padicAnalyticDim` of $`p` and $`G`: the dimension of an open uniform subgroup of
+  $`G`.
 
 ## Main results
 
-* `TauCeti.IsUniform.padicAnalyticDim_eq`: every open uniform subgroup has dimension
-  `padicAnalyticDim p G`.
-* `TauCeti.IsUniform.padicAnalyticDim_eq_of_le`: a compact totally disconnected subgroup `H` has
-  the dimension of any open uniform subgroup of `G` contained in it.
-* `TauCeti.IsCompactPAdicAnalytic.of_isOpen`,
-  `TauCeti.IsCompactPAdicAnalytic.padicAnalyticDim_of_isOpen`: an open subgroup of a compact
-  `p`-adic analytic group is compact `p`-adic analytic, of the same dimension.
-* `TauCeti.IsCompactPAdicAnalytic.quotient`: the quotient by a closed normal subgroup is compact
-  `p`-adic analytic.
-* `TauCeti.IsCompactPAdicAnalytic.exists_isProP`: a compact `p`-adic analytic group has an open
-  normal pro-`p` subgroup.
-* `TauCeti.IsCompactPAdicAnalytic.isOpen_profiniteFrattini`: the Frattini subgroup is open,
-  using `Subgroup.map_subtype_profiniteFrattini_le` and openness of the uniform subgroup's
-  pro-`p` Frattini subgroup.
-* `TauCeti.IsUniform.isCompactPAdicAnalytic`, `TauCeti.isCompactPAdicAnalytic_of_finite`,
-  `TauCeti.isCompactPAdicAnalytic_multiplicative_pi_padicInt`: compact uniform groups, finite
-  discrete groups and `ℤ_p ^ X` for finite `X` are compact `p`-adic analytic.
-* `TauCeti.IsUniform.padicAnalyticDim_eq_topologicalGeneratorRankNat`,
-  `TauCeti.padicAnalyticDim_of_finite`, `TauCeti.padicAnalyticDim_multiplicative_pi_padicInt`: a
-  compact uniform group has its dimension as a uniform group, a finite discrete group has dimension
-  `0`, and `ℤ_p ^ X` has dimension `#X`.
+* {forward}`TauCeti.IsUniform.padicAnalyticDim_eq`: every open uniform subgroup has dimension
+  {forward}`TauCeti.padicAnalyticDim` of $`p` and $`G`.
+* {forward}`TauCeti.IsUniform.padicAnalyticDim_eq_of_le`: a compact totally disconnected subgroup
+  $`H` has the dimension of any open uniform subgroup of $`G` contained in it.
+* {forward}`TauCeti.IsCompactPAdicAnalytic.of_isOpen`,
+  {forward}`TauCeti.IsCompactPAdicAnalytic.padicAnalyticDim_of_isOpen`: an open subgroup of a
+  compact $`p`-adic analytic group is compact $`p`-adic analytic, of the same dimension.
+* {forward}`TauCeti.IsCompactPAdicAnalytic.quotient`: the quotient by a closed normal subgroup is
+  compact $`p`-adic analytic.
+* {forward}`TauCeti.IsCompactPAdicAnalytic.exists_isProP`: a compact $`p`-adic analytic group has an
+  open normal pro-$`p` subgroup.
+* {forward}`TauCeti.IsCompactPAdicAnalytic.isOpen_profiniteFrattini`: the Frattini subgroup is open,
+  using {name}`Subgroup.map_subtype_profiniteFrattini_le` and openness of the uniform subgroup's
+  pro-$`p` Frattini subgroup.
+* {forward}`TauCeti.IsUniform.isCompactPAdicAnalytic`,
+  {forward}`TauCeti.isCompactPAdicAnalytic_of_finite`,
+  {forward}`TauCeti.isCompactPAdicAnalytic_multiplicative_pi_padicInt`: compact uniform groups,
+  finite discrete groups and $`\mathbb{Z}_p^X` for finite $`X` are compact $`p`-adic analytic.
+* {forward}`TauCeti.IsUniform.padicAnalyticDim_eq_topologicalGeneratorRankNat`,
+  {forward}`TauCeti.padicAnalyticDim_of_finite`,
+  {forward}`TauCeti.padicAnalyticDim_multiplicative_pi_padicInt`: a compact uniform group has its
+  dimension as a uniform group, a finite discrete group has dimension $`0`, and $`\mathbb{Z}_p^X`
+  has dimension $`\#X`.
 
 ## References
 
-* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic pro-`p` groups*, second
-  edition, Theorem 4.2 (the terms `λ_k` of a finitely generated powerful pro-`p` group are
+* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, _Analytic pro-$`p` groups_, second
+  edition, Theorem 4.2 (the terms $`\lambda_k` of a finitely generated powerful pro-$`p` group are
   eventually uniform), Chapter 4 (the dimension) and Chapter 8 (Lazard's characterization).
-* K. Ardakov and K. A. Brown, *Ring-theoretic properties of Iwasawa algebras: a survey*, §§2.1
+* K. Ardakov and K. A. Brown, _Ring-theoretic properties of Iwasawa algebras: a survey_, §§2.1
   and 2.3.
 -/
 
@@ -78,22 +84,23 @@ open Filter Topology
 
 universe u
 
-/-- A topological group is **compact `p`-adic analytic** when it is compact and totally
-disconnected, hence profinite, and has an open normal subgroup that is uniform at `p`. This is the
-group-theoretic side of Lazard's characterization of the profinite groups that carry a compatible
-`p`-adic analytic structure; the analytic side is not formalized here. -/
+/-- A topological group is *compact {lean}`p`-adic analytic* when it is compact and totally
+disconnected, hence profinite, and has an open normal subgroup that is uniform at {lean}`p`. This is
+the group-theoretic side of Lazard's characterization of the profinite groups that carry a
+compatible {lean}`p`-adic analytic structure; the analytic side is not formalized here. -/
 structure IsCompactPAdicAnalytic (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] : Prop where
-  /-- A compact `p`-adic analytic group is compact. -/
+  /-- A compact {lean}`p`-adic analytic group is compact. -/
   compactSpace : CompactSpace G
-  /-- A compact `p`-adic analytic group is totally disconnected. -/
+  /-- A compact {lean}`p`-adic analytic group is totally disconnected. -/
   totallyDisconnectedSpace : TotallyDisconnectedSpace G
-  /-- A compact `p`-adic analytic group has an open normal uniform subgroup. -/
+  /-- A compact {lean}`p`-adic analytic group has an open normal uniform subgroup. -/
   exists_isUniform : ∃ U : OpenNormalSubgroup G, IsUniform p U.toSubgroup
 
-/-- The **dimension** of a compact `p`-adic analytic group: the dimension (topological generator
+/-- The *dimension* of a compact {lean}`p`-adic analytic group: the dimension (topological generator
 rank) of any of its open uniform subgroups, which does not depend on the subgroup by
-`TauCeti.IsUniform.padicAnalyticDim_eq`. It is `0` for a group without open uniform subgroups. -/
+{forward}`TauCeti.IsUniform.padicAnalyticDim_eq`. It is $`0` for a group without open uniform
+subgroups. -/
 noncomputable def padicAnalyticDim (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] : ℕ :=
   sInf {d | ∃ U : Subgroup G, IsOpen (U : Set G) ∧
@@ -106,7 +113,7 @@ section Compact
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **Every open uniform subgroup has dimension `padicAnalyticDim p G`.** -/
+/-- *Every open uniform subgroup has dimension {lean}`padicAnalyticDim p G`.* -/
 theorem IsUniform.padicAnalyticDim_eq {U : Subgroup G} (hU : IsUniform p U)
     (hUo : IsOpen (U : Set G)) :
     padicAnalyticDim p G = topologicalGeneratorRankNat U hU.isTopologicallyFinitelyGenerated := by
@@ -116,10 +123,10 @@ theorem IsUniform.padicAnalyticDim_eq {U : Subgroup G} (hU : IsUniform p U)
   rw [padicAnalyticDim, ← hVd]
   exact hV.topologicalGeneratorRankNat_eq_of_isOpen hVo hUo hU
 
-/-- **Open normal uniform subgroups inside a neighbourhood of the identity.** If `U` is an open
-normal subgroup that is a topologically finitely generated powerful pro-`p` group, then every
+/-- *Open normal uniform subgroups inside a neighbourhood of the identity.* If {lean}`U` is an open
+normal subgroup that is a topologically finitely generated powerful pro-{lean}`p` group, then every
 neighbourhood of the identity contains an open normal subgroup of the ambient group that is
-uniform: a term `λ_k` of the lower `p`-series of `U` for large `k`. -/
+uniform: a term $`\lambda_k` of the lower {lean}`p`-series of {lean}`U` for large $`k`. -/
 theorem IsPowerful.exists_openNormalSubgroup_isUniform_subset {U : Subgroup G} [U.Normal]
     (hU : IsPowerful p U) (hUo : IsOpen (U : Set G)) (hP : IsProP p U)
     (hfg : IsTopologicallyFinitelyGenerated U) {S : Set G} (hS : S ∈ 𝓝 (1 : G)) :
@@ -133,9 +140,10 @@ theorem IsPowerful.exists_openNormalSubgroup_isUniform_subset {U : Subgroup G} [
 
 end Compact
 
-/-- **A uniform open subgroup inside a subgroup computes its dimension.** If `W ≤ H` is an open
-uniform subgroup of `G` and `H` is compact and totally disconnected, then the dimension of `H` is
-the dimension of `W`, since `W` is an open uniform subgroup of `H`. -/
+/-- *A uniform open subgroup inside a subgroup computes its dimension.* If $`W \le H` is an open
+uniform subgroup of {lean}`G` and {lean}`H` is compact and totally disconnected, then the dimension
+of {lean}`H` is the dimension of {lean}`W`, since {lean}`W` is an open uniform subgroup of
+{lean}`H`. -/
 theorem IsUniform.padicAnalyticDim_eq_of_le {H W : Subgroup G} [CompactSpace H]
     [TotallyDisconnectedSpace H] (hW : IsUniform p W) (hWo : IsOpen (W : Set G)) (hWH : W ≤ H) :
     padicAnalyticDim p H = topologicalGeneratorRankNat W hW.isTopologicallyFinitelyGenerated := by
@@ -146,13 +154,13 @@ theorem IsUniform.padicAnalyticDim_eq_of_le {H W : Subgroup G} [CompactSpace H]
 namespace IsCompactPAdicAnalytic
 
 omit hp in
-/-- **A compact `p`-adic analytic group has an open normal pro-`p` subgroup.** -/
+/-- *A compact {lean}`p`-adic analytic group has an open normal pro-{lean}`p` subgroup.* -/
 theorem exists_isProP (hG : IsCompactPAdicAnalytic p G) :
     ∃ U : OpenNormalSubgroup G, IsProP p U.toSubgroup :=
   hG.exists_isUniform.imp fun _ hU ↦ hU.isProP
 
-/-- A compact `p`-adic analytic group has open Frattini subgroup. Thus its Frattini quotient is
-finite and detects full closed subgroups. See Masser–Zannier (2020), proof of Lemma 5.1. -/
+/-- A compact {lean}`p`-adic analytic group has open Frattini subgroup. Thus its Frattini quotient
+is finite and detects full closed subgroups. See Masser–Zannier (2020), proof of Lemma 5.1. -/
 theorem isOpen_profiniteFrattini (hG : IsCompactPAdicAnalytic p G) :
     IsOpen (profiniteFrattini G : Set G) := by
   have := hG.compactSpace
@@ -164,7 +172,8 @@ theorem isOpen_profiniteFrattini (hG : IsCompactPAdicAnalytic p G) :
     exact hU.isTopologicallyFinitelyGenerated.isOpen_proPFrattini p
   exact U.toSubgroup.isOpen_profiniteFrattini_of_isOpen U.isOpen hOpen
 
-/-- **An open subgroup of a compact `p`-adic analytic group is compact `p`-adic analytic.** -/
+/-- *An open subgroup of a compact {lean}`p`-adic analytic group is compact {lean}`p`-adic
+analytic.* -/
 theorem of_isOpen (hG : IsCompactPAdicAnalytic p G) {H : Subgroup G}
     (hH : IsOpen (H : Set G)) : IsCompactPAdicAnalytic p H := by
   have := hG.compactSpace
@@ -177,7 +186,7 @@ theorem of_isOpen (hG : IsCompactPAdicAnalytic p G) {H : Subgroup G}
     ⟨⟨⟨_, Subgroup.subgroupOf_isOpen H W W.isOpen⟩, W.isNormal'.subgroupOf H⟩,
       (isUniform_subgroupOf_iff hWH).mpr hW⟩⟩
 
-/-- **An open subgroup of a compact `p`-adic analytic group has the same dimension.** -/
+/-- *An open subgroup of a compact {lean}`p`-adic analytic group has the same dimension.* -/
 theorem padicAnalyticDim_of_isOpen (hG : IsCompactPAdicAnalytic p G) {H : Subgroup G}
     (hH : IsOpen (H : Set G)) : padicAnalyticDim p H = padicAnalyticDim p G := by
   have := hG.compactSpace
@@ -189,8 +198,8 @@ theorem padicAnalyticDim_of_isOpen (hG : IsCompactPAdicAnalytic p G) {H : Subgro
     hU.isProP hU.isTopologicallyFinitelyGenerated (hH.mem_nhds H.one_mem)
   rw [hW.padicAnalyticDim_eq_of_le W.isOpen hWH, hW.padicAnalyticDim_eq W.isOpen]
 
-/-- **A quotient of a compact `p`-adic analytic group by a closed normal subgroup is compact
-`p`-adic analytic.** -/
+/-- *A quotient of a compact {lean}`p`-adic analytic group by a closed normal subgroup is compact
+{lean}`p`-adic analytic.* -/
 theorem quotient (hG : IsCompactPAdicAnalytic p G) (N : Subgroup G) [N.Normal]
     (hN : IsClosed (N : Set G)) : IsCompactPAdicAnalytic p (G ⧸ N) := by
   have := hG.compactSpace
@@ -219,13 +228,13 @@ end IsCompactPAdicAnalytic
 section Examples
 
 omit hp in
-/-- **A compact uniform group is compact `p`-adic analytic**, with the whole group as open normal
-uniform subgroup. -/
+/-- *A compact uniform group is compact {lean}`p`-adic analytic*, with the whole group as open
+normal uniform subgroup. -/
 theorem IsUniform.isCompactPAdicAnalytic [CompactSpace G] [TotallyDisconnectedSpace G]
     (hG : IsUniform p G) : IsCompactPAdicAnalytic p G :=
   ⟨inferInstance, inferInstance, ⊤, isUniform_top_iff.mpr hG⟩
 
-/-- **The dimension of a compact uniform group** as a compact `p`-adic analytic group is its
+/-- *The dimension of a compact uniform group* as a compact {lean}`p`-adic analytic group is its
 dimension as a uniform group. -/
 theorem IsUniform.padicAnalyticDim_eq_topologicalGeneratorRankNat [CompactSpace G]
     [TotallyDisconnectedSpace G] (hG : IsUniform p G) :
@@ -235,7 +244,7 @@ theorem IsUniform.padicAnalyticDim_eq_topologicalGeneratorRankNat [CompactSpace 
 
 omit hp in
 variable (p G) in
-/-- **A finite discrete group is compact `p`-adic analytic**, with the trivial subgroup as open
+/-- *A finite discrete group is compact {lean}`p`-adic analytic*, with the trivial subgroup as open
 normal uniform subgroup. -/
 theorem isCompactPAdicAnalytic_of_finite [Finite G] [DiscreteTopology G] :
     IsCompactPAdicAnalytic p G :=
@@ -243,19 +252,19 @@ theorem isCompactPAdicAnalytic_of_finite [Finite G] [DiscreteTopology G] :
     isUniform_of_subsingleton p _⟩
 
 variable (p G) in
-/-- **A finite discrete group has dimension `0`.** -/
+/-- *A finite discrete group has dimension $`0`.* -/
 theorem padicAnalyticDim_of_finite [Finite G] [DiscreteTopology G] : padicAnalyticDim p G = 0 := by
   rw [(isUniform_of_subsingleton p (⊥ : Subgroup G)).padicAnalyticDim_eq (isOpen_discrete _)]
   exact topologicalGeneratorRankNat_of_subsingleton _
 
 variable (p) in
-/-- **`ℤ_p ^ X` is compact `p`-adic analytic** for finite `X`. -/
+/-- *$`\mathbb{Z}_p^X` is compact {lean}`p`-adic analytic* for finite {lean}`X`. -/
 theorem isCompactPAdicAnalytic_multiplicative_pi_padicInt (X : Type*) [Finite X] :
     IsCompactPAdicAnalytic p (Multiplicative (X → ℤ_[p])) :=
   (isUniform_multiplicative_pi_padicInt p X).isCompactPAdicAnalytic
 
 variable (p) in
-/-- **`ℤ_p ^ X` has dimension `#X`** for finite `X`. -/
+/-- *$`\mathbb{Z}_p^X` has dimension $`\#X`* for finite {lean}`X`. -/
 theorem padicAnalyticDim_multiplicative_pi_padicInt (X : Type*) [Finite X] :
     padicAnalyticDim p (Multiplicative (X → ℤ_[p])) = Nat.card X := by
   rw [(isUniform_multiplicative_pi_padicInt p X).padicAnalyticDim_eq_topologicalGeneratorRankNat,

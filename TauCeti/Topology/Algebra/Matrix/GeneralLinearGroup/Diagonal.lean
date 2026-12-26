@@ -9,12 +9,16 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Positive
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.Instances.Matrix
 public import Mathlib.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of diagonal matrices in the general linear group
 
-The invertible diagonal matrix `GeneralLinearGroup.diagonal t` depends continuously on the family of
-units `t`.
+The invertible diagonal matrix
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` applied to $`t`
+depends continuously on the family of units $`t`.
 
 The positive diagonal matrices form a closed subgroup of the general linear group over an
 ordered field with closed order and closed points. Invertibility prevents a diagonal entry
@@ -23,12 +27,13 @@ real diagonal factor in the matrix Iwasawa decomposition.
 
 ## Main results
 
-* `TauCeti.continuous_diagGL`: the diagonal embedding of families of units is continuous.
-* `TauCeti.isClosed_posDiagonalSubgroup`: positive diagonal matrices are closed among units.
+* {forward}`TauCeti.continuous_diagGL`: the diagonal embedding of families of units is continuous.
+* {forward}`TauCeti.isClosed_posDiagonalSubgroup`: positive diagonal matrices are closed among
+  units.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for the positive real diagonal factor of the Iwasawa decomposition.
 -/
 
@@ -38,8 +43,9 @@ open Matrix Set Topology
 
 namespace TauCeti
 
-/-- The invertible diagonal matrix `GeneralLinearGroup.diagonal t` depends continuously on the
-family of units `t`. -/
+/-- The invertible diagonal matrix
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` applied to $`t`
+depends continuously on the family of units $`t`. -/
 @[continuity, fun_prop]
 theorem continuous_diagGL {ι k : Type*} [Fintype ι] [DecidableEq ι] [Semiring k]
     [TopologicalSpace k] : Continuous (GeneralLinearGroup.diagonal : (ι → kˣ) → GL ι k) := by

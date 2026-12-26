@@ -12,14 +12,18 @@ import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Mathlib.Data.Finsupp.Interval
 import Mathlib.Data.Finsupp.WellFounded
 import TauCeti.Topology.Algebra.InfiniteSum.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing over predecessors of multi-indices
 
-Grouping pairs `(i, μ)` by `ν = μ + single i 1` turns a product sum into the sum of the
-contributions from the immediate predecessors of each multi-index. In particular, a nonnegative
-recurrence bounded by such a weighted sum is summable when the weights have total mass below one.
-This applies to majorants for Taylor coefficients in countably many variables.
+Grouping pairs $`(i, \mu)` by {forward_lean (ns := Finsupp)}`ν = μ + single i 1` turns a product sum
+into the sum of the contributions from the immediate predecessors of each multi-index. In
+particular, a nonnegative recurrence bounded by such a weighted sum is summable when the weights
+have total mass below one. This applies to majorants for Taylor coefficients in countably many
+variables.
 -/
 
 public section

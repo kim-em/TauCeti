@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Topology.Algebra.Group.OpenMapping
 
+set_option doc.verso true
+
 /-!
 # The thin part of a group action
 
-The thin part for a set `U` consists of the points fixed by a nonidentity
-element of `U`. For an action with open orbit maps, the thin part is open if `U` is open.
+The thin part for a set $`U` consists of the points fixed by a nonidentity
+element of $`U`. For an action with open orbit maps, the thin part is open if $`U` is open.
 -/
 
 public section
@@ -29,17 +31,18 @@ variable {G : Type*} [One G]
 def thinPart (X : Type*) [SMul G X] (U : Set G) : Set X :=
   {x | ∃ g ∈ U, g ≠ 1 ∧ g • x = x}
 
-/-- The thin part is the set of points fixed by a nonidentity element of `U`. -/
+/-- The thin part is the set of points fixed by a nonidentity element of {lean}`U`. -/
 theorem thinPart_def (X : Type*) [SMul G X] (U : Set G) :
     thinPart X U = {x | ∃ g ∈ U, g ≠ 1 ∧ g • x = x} := (rfl)
 
 variable {X : Type*} [SMul G X] {U : Set G} {x : X}
 
-/-- `x` lies in the thin part if and only if some nonidentity element of `U` fixes `x`. -/
+/-- {lean}`x` lies in the thin part if and only if some nonidentity element of {lean}`U` fixes
+{lean}`x`. -/
 @[simp] theorem mem_thinPart_iff :
     x ∈ thinPart X U ↔ ∃ g ∈ U, g ≠ 1 ∧ g • x = x := (Iff.rfl)
 
-/-- Outside the thin part, only the identity can fix `x` in `U`. -/
+/-- Outside the thin part, only the identity can fix {lean}`x` in {lean}`U`. -/
 theorem mem_compl_thinPart_iff :
     x ∈ (thinPart X U)ᶜ ↔ ∀ g ∈ U, g • x = x → g = 1 := by
   rw [mem_compl_iff, mem_thinPart_iff]
@@ -61,7 +64,7 @@ variable {G X : Type*} [Group G] [MulAction G X] {U : Set G} {x : X}
 
 open scoped Pointwise in
 /-- Away from the thin part, the orbit map is injective on each set whose
-pairwise quotients lie in `U`. -/
+pairwise quotients lie in {lean}`U`. -/
 theorem injOn_smul_of_notMem_thinPart {V : Set G} (hV : V⁻¹ * V ⊆ U) (hx : x ∉ thinPart X U) :
     InjOn (· • x) V := by
   intro g hg h hh heq

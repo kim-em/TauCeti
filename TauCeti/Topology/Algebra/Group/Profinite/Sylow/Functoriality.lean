@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Images of Sylow pro-`p` subgroups under continuous surjections
+# Images of Sylow pro-$`p` subgroups under continuous surjections
 
 A continuous surjective group homomorphism from a compact source onto a Hausdorff target carries
-a Sylow pro-`p` subgroup onto a Sylow pro-`p` subgroup. For each open normal subgroup of the
+a Sylow pro-$`p` subgroup onto a Sylow pro-$`p` subgroup. For each open normal subgroup of the
 target, pull it back to the source. The induced map between the two quotients is surjective, so
-the index of the image divides the original prime-to-`p` index. Compactness of the source and
+the index of the image divides the original prime-to-$`p` index. Compactness of the source and
 separation of the target enter only to see that the image is closed: it is a continuous image of
 a closed, hence compact, set.
 
-This is the profinite counterpart of the finite-group fact that a surjective homomorphism carries
-a Sylow subgroup onto a Sylow subgroup. Unlike invariance under a topological isomorphism, proved
-in `TauCeti.Topology.Algebra.Group.Profinite.Sylow.Basic`, it must account for the kernel of the
-homomorphism.
+This is the profinite counterpart of the finite-group fact that a surjective homomorphism carries a
+Sylow subgroup onto a Sylow subgroup. Unlike invariance under a topological isomorphism, proved in
+{module}`TauCeti.Topology.Algebra.Group.Profinite.Sylow.Basic`, it must account for the kernel of
+the homomorphism.
 
 ## Main result
 
-* `TauCeti.IsProPSylow.map_of_surjective`: the image of a Sylow pro-`p` subgroup under a
-  continuous surjective homomorphism with compact source and Hausdorff target is Sylow pro-`p`.
+* {forward}`TauCeti.IsProPSylow.map_of_surjective`: the image of a Sylow pro-$`p` subgroup under a
+  continuous surjective homomorphism with compact source and Hausdorff target is Sylow pro-$`p`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -46,9 +49,9 @@ variable {P : Subgroup G}
 
 namespace IsProPSylow
 
-/-- **Surjective functoriality of Sylow pro-`p` subgroups.** The image of a Sylow pro-`p`
+/-- *Surjective functoriality of Sylow pro-{lean}`p` subgroups.* The image of a Sylow pro-{lean}`p`
 subgroup under a continuous surjective homomorphism from a group with a compact topology to a
-group with a Hausdorff topology is again Sylow pro-`p`. -/
+group with a Hausdorff topology is again Sylow pro-{lean}`p`. -/
 theorem map_of_surjective (hP : IsProPSylow p P) (f : G →* H) (hf : Continuous f)
     (hsurj : Function.Surjective f) : IsProPSylow p (P.map f) := by
   refine isProPSylow_iff.mpr ⟨?_, ?_, fun U hpU ↦ ?_⟩

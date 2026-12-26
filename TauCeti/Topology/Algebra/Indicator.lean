@@ -7,35 +7,40 @@ module
 
 public import Mathlib.Topology.Algebra.Indicator
 public import Mathlib.Topology.Separation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of indicator functions away from the frontier
 
-The indicator of a set `s` of a function continuous on the interior of `s` is continuous at every
-point off the frontier of `s` (`ContinuousOn.continuousAt_indicator`), hence continuous on every
-set disjoint from the frontier. Applied to a spectrum, this is the continuity of the indicator
+The indicator of a set $`s` of a function continuous on the interior of $`s` is continuous at every
+point off the frontier of $`s` ({name}`ContinuousOn.continuousAt_indicator`), hence continuous on
+every set disjoint from the frontier. Applied to a spectrum, this is the continuity of the indicator
 that the continuous functional calculus needs to define a spectral projection. At a point of the
 frontier, the indicator of a function continuous there is still continuous there if the function
-vanishes at that point (`ContinuousAt.indicator`).
+vanishes at that point ({forward}`ContinuousAt.indicator`).
 
-The frontier of `s` may also meet `t`, as long as `s` lies in a set `u` whose frontier avoids `t`
-and which meets `t` in finitely many points: then every point of `t ∩ u` is isolated in `t`, and
-the indicator vanishes near every other point of `t`. For a spectrum `t`, this covers the
-indicator of `[0, c]` when only finitely many spectral values lie in `[-c, c]`.
+The frontier of $`s` may also meet $`t`, as long as $`s` lies in a set $`u` whose frontier avoids
+$`t` and which meets $`t` in finitely many points: then every point of $`t \cap u` is isolated in
+$`t`, and the indicator vanishes near every other point of $`t`. For a spectrum $`t`, this covers
+the indicator of $`[0, c]` when only finitely many spectral values lie in $`[-c, c]`.
 
 ## Main results
 
-* `ContinuousAt.mulIndicator`, `ContinuousAt.indicator`: the indicator `s.indicator f` is
-  continuous at a point where `f` is continuous, provided `f` vanishes there if it lies on the
-  frontier of `s`.
-* `ContinuousOn.continuousOn_mulIndicator_of_disjoint_frontier`,
-  `ContinuousOn.continuousOn_indicator_of_disjoint_frontier`: the indicator `s.indicator f` is
-  continuous on every set disjoint from `frontier s`.
-* `Set.Finite.continuousOn_mulIndicator`, `Set.Finite.continuousOn_indicator`: the indicator
-  `s.indicator f` is continuous on `t` if `s ⊆ u`, the frontier of `u` avoids `t`, and `t ∩ u` is
-  finite.
-* `ContinuousOn.continuousOn_indicator_of_continuousOn_indicator_one`: if `s.indicator 1` is
-  continuous on `t`, then so is `s.indicator f` for every `f` continuous within `t` on `s ∩ t`.
+* {forward}`ContinuousAt.mulIndicator`, {forward}`ContinuousAt.indicator`: the indicator
+  {name}`Set.indicator` of $`s` and $`f` is continuous at a point where $`f` is continuous, provided
+  $`f` vanishes there if it lies on the frontier of $`s`.
+* {forward}`ContinuousOn.continuousOn_mulIndicator_of_disjoint_frontier`,
+  {forward}`ContinuousOn.continuousOn_indicator_of_disjoint_frontier`: the indicator
+  {name}`Set.indicator` of $`s` and $`f` is continuous on every set disjoint from
+  $`\operatorname{frontier}(s)`.
+* {forward}`Set.Finite.continuousOn_mulIndicator`, {forward}`Set.Finite.continuousOn_indicator`: the
+  indicator {name}`Set.indicator` of $`s` and $`f` is continuous on $`t` if $`s \subseteq u`, the
+  frontier of $`u` avoids $`t`, and $`t \cap u` is finite.
+* {forward}`ContinuousOn.continuousOn_indicator_of_continuousOn_indicator_one`: if
+  {name}`Set.indicator` of $`s` and the constant function $`1` is continuous on $`t`, then so is
+  {name}`Set.indicator` of $`s` and $`f` for every $`f` continuous within $`t` on $`s \cap t`.
 -/
 
 public section
@@ -45,12 +50,14 @@ open Filter Topology
 variable {α β : Type*} [TopologicalSpace α] [TopologicalSpace β] [One β] {f : α → β}
   {s t : Set α}
 
-/-- The multiplicative indicator `s.mulIndicator f` of a function continuous at `x` is continuous
-at `x` if `f x = 1` when `x` lies on the frontier of `s`: off the frontier the indicator agrees near
-`x` with `f` or with `1`, and on the frontier both `f` and `1` tend to `1`. -/
-@[to_additive /-- The indicator `s.indicator f` of a function continuous at `x` is continuous at `x`
-if `f x = 0` when `x` lies on the frontier of `s`: off the frontier the indicator agrees near `x`
-with `f` or with `0`, and on the frontier both `f` and `0` tend to `0`. -/]
+/-- The multiplicative indicator {lean}`s.mulIndicator f` of a function continuous at {lean}`x` is
+continuous at {lean}`x` if {lean}`f x = 1` when {lean}`x` lies on the frontier of {lean}`s`: off the
+frontier the indicator agrees near {lean}`x` with {lean}`f` or with $`1`, and on the frontier both
+{lean}`f` and $`1` tend to $`1`. -/
+@[to_additive /-- The indicator {lean}`s.indicator f` of a function continuous at {lean}`x` is
+continuous at {lean}`x` if {lean}`f x = 0` when {lean}`x` lies on the frontier of {lean}`s`: off the
+frontier the indicator agrees near {lean}`x` with {lean}`f` or with $`0`, and on the frontier both
+{lean}`f` and $`0` tend to $`0`. -/]
 protected theorem ContinuousAt.mulIndicator {x : α} (hs : x ∈ frontier s → f x = 1)
     (hf : ContinuousAt f x) : ContinuousAt (s.mulIndicator f) x := by
   by_cases hx : x ∈ frontier s
@@ -66,19 +73,21 @@ protected theorem ContinuousAt.mulIndicator {x : α} (hs : x ∈ frontier s → 
   · exact continuousAt_const.congr (Filter.eventuallyEq_of_mem (mem_interior_iff_mem_nhds.1 h)
       fun y hy ↦ (Set.mulIndicator_of_notMem hy f).symm)
 
-/-- The multiplicative indicator `s.mulIndicator f` of a function continuous on the interior of `s`
-is continuous on every set disjoint from the frontier of `s`. -/
-@[to_additive /-- The indicator `s.indicator f` of a function continuous on the interior of `s` is
-continuous on every set disjoint from the frontier of `s`. -/]
+/-- The multiplicative indicator {lean}`s.mulIndicator f` of a function continuous on the interior
+of {lean}`s` is continuous on every set disjoint from the frontier of {lean}`s`. -/
+@[to_additive /-- The indicator {lean}`s.indicator f` of a function continuous on the interior of
+{lean}`s` is continuous on every set disjoint from the frontier of {lean}`s`. -/]
 theorem ContinuousOn.continuousOn_mulIndicator_of_disjoint_frontier
     (hf : ContinuousOn f (interior s)) (ht : Disjoint (frontier s) t) :
     ContinuousOn (s.mulIndicator f) t := fun _ hx ↦
   (hf.continuousAt_mulIndicator (ht.notMem_of_mem_right hx)).continuousWithinAt
 
-/-- The multiplicative indicator `s.mulIndicator f` is continuous on `t` if `s` lies in a set `u`
-whose frontier avoids `t` and which meets `t` in finitely many points. -/
-@[to_additive /-- The indicator `s.indicator f` is continuous on `t` if `s` lies in a set `u` whose
-frontier avoids `t` and which meets `t` in finitely many points. -/]
+/-- The multiplicative indicator {lean}`s.mulIndicator f` is continuous on {lean}`t` if {lean}`s`
+lies in a set {lean}`u` whose frontier avoids {lean}`t` and which meets {lean}`t` in finitely many
+points. -/
+@[to_additive /-- The indicator {lean}`s.indicator f` is continuous on {lean}`t` if {lean}`s` lies
+in a set {lean}`u` whose frontier avoids {lean}`t` and which meets {lean}`t` in finitely many
+points. -/]
 theorem Set.Finite.continuousOn_mulIndicator [T1Space α] {u : Set α} (hfin : (t ∩ u).Finite)
     (hsu : s ⊆ u) (ht : Disjoint (frontier u) t) : ContinuousOn (s.mulIndicator f) t := by
   intro x hx
@@ -103,10 +112,11 @@ theorem Set.Finite.continuousOn_mulIndicator [T1Space α] {u : Set α} (hfin : (
     exact continuousWithinAt_const.congr_of_eventuallyEq hev
       (Set.mulIndicator_of_notMem (fun hxs ↦ hxu (subset_closure (hsu hxs))) f)
 
-/-- If the indicator `s.indicator 1` is continuous on `t`, then near each point of `t` the points of
-`t` lie all in `s` or all outside it. So the indicator `s.indicator f` is continuous on `t` as soon
-as `f` is continuous within `t` at the points of `s ∩ t`, even where `f` is not continuous outside
-`s`. -/
+/-- If the indicator {name}`Set.indicator` of $`s` and the constant function $`1` is continuous on
+{lean}`t`, then near each point of {lean}`t` the points of {lean}`t` lie all in {lean}`s` or all
+outside it. So the indicator {lean}`s.indicator f` is continuous on {lean}`t` as soon as {lean}`f`
+is continuous within {lean}`t` at the points of $`s \cap t`, even where {lean}`f` is not continuous
+outside {lean}`s`. -/
 theorem ContinuousOn.continuousOn_indicator_of_continuousOn_indicator_one {γ M : Type*} [Zero γ]
     [One γ] [NeZero (1 : γ)] [TopologicalSpace γ] [T1Space γ] [Zero M] [TopologicalSpace M]
     {f : α → M} (h₁ : ContinuousOn (s.indicator (1 : α → γ)) t)

@@ -9,30 +9,35 @@ public import Mathlib.CategoryTheory.CofilteredSystem
 public import TauCeti.Topology.Algebra.Group.Profinite.Limit
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of Sylow subgroups in profinite groups
 
-Every profinite group has a Sylow pro-`p` subgroup. The construction takes the inverse limit
-of the finite sets of Sylow `p`-subgroups of its finite continuous quotients. The transition
+Every profinite group has a Sylow pro-$`p` subgroup. The construction takes the inverse limit
+of the finite sets of Sylow $`p`-subgroups of its finite continuous quotients. The transition
 map sends a Sylow subgroup to its image under the quotient map; Mathlib's finite Sylow theory
 says that these transition maps are surjective. Compactness, in the form of nonemptiness of a
 cofiltered limit of nonempty finite types, then supplies a compatible family.
 
-The subgroup upstairs is `limitSubgroup` of that family, the intersection of its inverse images.
-Compatibility shows that its image in every finite quotient is exactly the chosen Sylow subgroup
-(`map_mk'_limitSubgroup`), which gives both the pro-`p` property and the prime-to-`p` index
-condition.
+The subgroup upstairs is {name (full := TauCeti.limitSubgroup)}`limitSubgroup` of that family, the
+intersection of its inverse images. Compatibility shows that its image in every finite quotient is
+exactly the chosen Sylow subgroup
+({name (full := TauCeti.map_mk'_limitSubgroup)}`map_mk'_limitSubgroup`), which gives both the
+pro-$`p` property and the prime-to-$`p` index condition.
 
 ## Main results
 
-* `isProPSylow_limitSubgroup`: a compatible family of Sylow `p`-subgroups of the finite
-  quotients cuts out a Sylow pro-`p` subgroup.
-* `exists_isProPSylow`: every profinite group has a Sylow pro-`p` subgroup.
+* {forward (full := TauCeti.isProPSylow_limitSubgroup)}`isProPSylow_limitSubgroup`: a compatible
+  family of Sylow $`p`-subgroups of the finite quotients cuts out a Sylow pro-$`p` subgroup.
+* {forward (full := TauCeti.exists_isProPSylow)}`exists_isProPSylow`: every profinite group has a
+  Sylow pro-$`p` subgroup.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Corollary 2.3.6.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Corollary 2.3.6.
 -/
 
 public section
@@ -47,9 +52,11 @@ variable {p : ℕ} [Fact p.Prime]
 variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G]
 
-/-- **Sylow subgroups from a compatible family.** A family `S` of Sylow `p`-subgroups of the
-finite continuous quotients of a profinite group, compatible along the quotient maps, cuts out a
-Sylow pro-`p` subgroup, whose image in each `G ⧸ U` is `S U` (`map_mk'_limitSubgroup`). -/
+/-- *Sylow subgroups from a compatible family.* A family {lean}`S` of Sylow {lean}`p`-subgroups of
+the finite continuous quotients of a profinite group, compatible along the quotient maps, cuts out a
+Sylow pro-{lean}`p` subgroup, whose image in each $`G / U` is $`S(U)`
+({name}`map_mk'_limitSubgroup`).
+-/
 theorem isProPSylow_limitSubgroup (S : ∀ U : OpenNormalSubgroup G, Sylow p (G ⧸ U.toSubgroup))
     (hS : ∀ ⦃U V : OpenNormalSubgroup G⦄ (hUV : U ≤ V),
       (S U : Subgroup (G ⧸ U.toSubgroup)).map (QuotientGroup.mapOfLE hUV) = S V) :
@@ -69,7 +76,7 @@ theorem isProPSylow_limitSubgroup (S : ∀ U : OpenNormalSubgroup G, Sylow p (G 
 
 namespace ProfiniteSylow
 
-/-- The cofiltered system of Sylow `p`-subgroups of the finite quotients of `G`. -/
+/-- The cofiltered system of Sylow {lean}`p`-subgroups of the finite quotients of {lean}`G`. -/
 private noncomputable def system : OpenNormalSubgroup G ⥤ Type u where
   obj U := Sylow p (G ⧸ U.toSubgroup)
   map {U V} f := ↾fun P ↦
@@ -98,7 +105,7 @@ private instance system_obj_nonempty (U : OpenNormalSubgroup G) :
 
 end ProfiniteSylow
 
-/-- Every profinite group has a Sylow pro-`p` subgroup. -/
+/-- Every profinite group has a Sylow pro-{lean}`p` subgroup. -/
 theorem exists_isProPSylow (p : ℕ) [Fact p.Prime] (G : Type u) [Group G]
     [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
     [TotallyDisconnectedSpace G] : ∃ P : Subgroup G, IsProPSylow p P := by

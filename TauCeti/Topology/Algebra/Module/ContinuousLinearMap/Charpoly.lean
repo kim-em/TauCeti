@@ -8,14 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
 
+set_option doc.verso true
+
 /-!
 # The Cayley–Hamilton theorem for continuous linear maps
 
-A continuous linear endomorphism `u` of a finite free topological module is killed by the
+A continuous linear endomorphism $`u` of a finite free topological module is killed by the
 characteristic polynomial of its underlying linear map, evaluated in the algebra of continuous
-linear endomorphisms. This transports `LinearMap.aeval_self_charpoly` along
-`ContinuousLinearMap.toLinearMap_aeval`, for use with operator-algebraic constructions such as the
-exponential `exp (t • u)`, which live in the algebra of continuous linear maps.
+linear endomorphisms. This transports {name}`LinearMap.aeval_self_charpoly` along
+{name}`ContinuousLinearMap.toLinearMap_aeval`, for use with operator-algebraic constructions such as
+the exponential $`\exp (t \cdot u)`, which live in the algebra of continuous linear maps.
 -/
 
 public section
@@ -25,8 +27,8 @@ namespace ContinuousLinearMap
 variable {R M : Type*} [CommRing R] [TopologicalSpace M] [AddCommGroup M] [Module R M]
   [IsTopologicalAddGroup M] [ContinuousConstSMul R M] [Module.Free R M] [Module.Finite R M]
 
-/-- **The Cayley–Hamilton theorem for continuous linear maps.** The characteristic polynomial of
-a continuous linear endomorphism `u` of a finite free module kills `u`. -/
+/-- *The Cayley–Hamilton theorem for continuous linear maps.* The characteristic polynomial of
+a continuous linear endomorphism {lean}`u` of a finite free module kills {lean}`u`. -/
 theorem aeval_self_charpoly (u : M →L[R] M) :
     Polynomial.aeval u (u : M →ₗ[R] M).charpoly = 0 :=
   coe_injective <| by

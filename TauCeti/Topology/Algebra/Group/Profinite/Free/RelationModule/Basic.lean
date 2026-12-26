@@ -11,67 +11,77 @@ public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle.T
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Basic
 public import TauCeti.Topology.Algebra.GroupExtension.FactorSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lyndon's theorem for the relation module of a profinite presentation
 
-Let `G` be a finite group, `g : ι → G` a generating family indexed by a finite type, `F` the free
-profinite group on `ι`, and `R` the kernel of the continuous homomorphism `π = lift g : F → G`
-sending the generators to the `g i`. This file identifies the abelian pro-`p` group
-`R^ab(p) = abelianizationProP p F R`, with the conjugation action of `F ⧸ R`, with the relation
-module `relationModule ℤ_[p] G g` of the family `g`, the kernel of `ℤ_p[G]^ι → ℤ_p[G]`,
-`e_i ↦ g i - 1`. Through this identification a `ℤ_p[G]`-module map out of the relation module acts
-on the kernel `R^ab(p)` of the group extension `F ⧸ K → G`, for `K` the kernel of `R → R^ab(p)`;
-this is how the relation module enters the computation of the number of generators of the
-absolute Galois group of a `p`-adic field (NSW (7.4.1)).
+Let $`G` be a finite group, $`g : \iota \to G` a generating family indexed by a finite type, $`F`
+the free profinite group on $`\iota`, and $`R` the kernel of the continuous homomorphism
+$`\pi = \operatorname{lift}(g) : F \to G` sending the generators to the $`g(i)`. This file
+identifies the abelian pro-$`p` group
+$`R^{\mathrm{ab}}(p) = \operatorname{abelianizationProP}(p, F, R)`, with the conjugation action of
+$`F / R`, with the relation module $`\operatorname{relationModule}(\mathbb{Z}_p, G, g)` of the
+family $`g`, the kernel of $`\mathbb{Z}_p[G]^{\iota} \to \mathbb{Z}_p[G]`, $`e_i \mapsto g i - 1`.
+Through this identification a $`\mathbb{Z}_p[G]`-module map out of the relation module acts on the
+kernel $`R^{\mathrm{ab}}(p)` of the group extension $`F / K \to G`, for $`K` the kernel of
+$`R \to R^{\mathrm{ab}}(p)`; this is how the relation module enters the computation of the number of
+generators of the absolute Galois group of a $`p`-adic field (NSW (7.4.1)).
 
-The comparison map is the **Fox derivative read in `ℤ_p[G]`**: the unique continuous map
-`D : F → ℤ_p[G]^ι` with `D (f * f') = D f + π f • D f'` and `D (of i) = e_i`
-(`TauCeti.freeProfiniteGroup.foxDerivative`). It exists because a continuous homomorphism from
-`F` to the semidirect product of `G` by `ℤ_p^{G × ι}` may take any values on the generators. Its
-values satisfy the fundamental formula of Fox calculus `∑ i, D f i * (g i - 1) = π f - 1`, so on
-`R` it is an equivariant homomorphism into the relation module, and it factors through `R^ab(p)`.
+The comparison map is the *Fox derivative read in $`\mathbb{Z}_p[G]`*: the unique continuous map
+$`D : F \to \mathbb{Z}_p[G]^{\iota}` with $`D(f \cdot f') = D(f) + \pi(f) \cdot D(f')` and
+$`D(\operatorname{of}(i)) = e_i` ({forward}`TauCeti.freeProfiniteGroup.foxDerivative`). It exists
+because a continuous homomorphism from $`F` to the semidirect product of $`G` by
+$`\mathbb{Z}_p^{G \times \iota}` may take any values on the generators. Its values satisfy the
+fundamental formula of Fox calculus $`\sum_i D(f)(i) \cdot (g(i) - 1) = \pi(f) - 1`, so on $`R` it
+is an equivariant homomorphism into the relation module, and it factors through
+$`R^{\mathrm{ab}}(p)`.
 
-The inverse is written down on the Schreier generators: for a set-theoretic section `s` of `π`
-the elements `r h i = s h * of i * s (h * g i)⁻¹` lie in `R`, and `m ↦ ∑ (m i)(h) • [r h i]` is
-inverse to the Fox derivative on the relation module. That it is a left inverse is the uniqueness
-of crossed homomorphisms on `F` with given values on the generators, applied to the crossed
-homomorphism `f ↦ (x ↦ [s x⁻¹ * f * s (x⁻¹ * π f)⁻¹])` with values in the coinduced module
-`G → R^ab(p)`; that it is a right inverse is a computation with the relation
-`∑ m i * (g i - 1) = 0`.
+The inverse is written down on the Schreier generators: for a set-theoretic section $`s` of $`\pi`
+the elements $`r(h, i) = s(h) \cdot \operatorname{of}(i) \cdot s(h \cdot g(i))^{-1}` lie in $`R`,
+and $`m \mapsto \sum m(i)(h) \cdot [r(h, i)]` is inverse to the Fox derivative on the relation
+module. That it is a left inverse is the uniqueness of crossed homomorphisms on $`F` with given
+values on the generators, applied to the crossed homomorphism
+$`f \mapsto (x \mapsto [s(x^{-1}) \cdot f \cdot s(x^{-1} \cdot \pi(f))^{-1}])` with values in the
+coinduced module $`G \to R^{\mathrm{ab}}(p)`; that it is a right inverse is a computation with the
+relation $`\sum m(i) \cdot (g(i) - 1) = 0`.
 
 ## Main definitions
 
-* `TauCeti.freeProfiniteGroup.foxDerivative`: the Fox derivative `F → ℤ_p[G]^ι` along `lift g`.
-* `TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule`: Lyndon's isomorphism
-  `R^ab(p) ≃+ relationModule ℤ_[p] G g`.
-* `TauCeti.freeProfiniteGroup.abelianizationProPLinearEquivRelationModule`: Lyndon's isomorphism
-  as a `ℤ_p`-linear equivalence, with scalar multiplication on `R^ab(p)` given by p-adic powers.
+* {forward}`TauCeti.freeProfiniteGroup.foxDerivative`: the Fox derivative
+  $`F \to \mathbb{Z}_p[G]^{\iota}` along {name}`TauCeti.freeProfiniteGroup.lift` applied to $`g`.
+* {forward}`TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule`: Lyndon's isomorphism
+  $`R^{\mathrm{ab}}(p) \simeq_{+} \operatorname{relationModule}(\mathbb{Z}_p, G, g)`.
+* {forward}`TauCeti.freeProfiniteGroup.abelianizationProPLinearEquivRelationModule`: Lyndon's
+  isomorphism as a $`\mathbb{Z}_p`-linear equivalence, with scalar multiplication on
+  $`R^{\mathrm{ab}}(p)` given by p-adic powers.
 
 ## Main results
 
-* `TauCeti.freeProfiniteGroup.foxDerivative_unique`: the Fox derivative is the unique continuous
-  crossed homomorphism with values `e_i` on the generators.
-* `TauCeti.freeProfiniteGroup.sum_foxDerivative_mul_sub_one`: the fundamental formula of Fox
-  calculus, `∑ i, D f i * (g i - 1) = π f - 1`.
-* `TauCeti.freeProfiniteGroup.foxDerivative_mem_relationModule`: the Fox derivative maps `R` into
-  the relation module.
-* `TauCeti.freeProfiniteGroup.coe_abelianizationProPEquivRelationModule_ofMul`: Lyndon's
-  isomorphism sends the class of `r ∈ R` to the Fox derivative of `r`.
-* `TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule_padicPow`: Lyndon's
-  isomorphism is compatible with `p`-adic powers on `R^ab(p)` and `ℤ_p`-scalars on the relation
-  module.
-* `TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule_smul`: Lyndon's isomorphism is
-  equivariant for conjugation by `F ⧸ R` on `R^ab(p)` and multiplication by `π f` on the relation
-  module.
+* {forward}`TauCeti.freeProfiniteGroup.foxDerivative_unique`: the Fox derivative is the unique
+  continuous crossed homomorphism with values $`e_i` on the generators.
+* {forward}`TauCeti.freeProfiniteGroup.sum_foxDerivative_mul_sub_one`: the fundamental formula of
+  Fox calculus, $`\sum_i D(f)(i) \cdot (g(i) - 1) = \pi(f) - 1`.
+* {forward}`TauCeti.freeProfiniteGroup.foxDerivative_mem_relationModule`: the Fox derivative maps
+  $`R` into the relation module.
+* {forward}`TauCeti.freeProfiniteGroup.coe_abelianizationProPEquivRelationModule_ofMul`: Lyndon's
+  isomorphism sends the class of $`r \in R` to the Fox derivative of $`r`.
+* {forward}`TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule_padicPow`: Lyndon's
+  isomorphism is compatible with $`p`-adic powers on $`R^{\mathrm{ab}}(p)` and
+  $`\mathbb{Z}_p`-scalars on the relation module.
+* {forward}`TauCeti.freeProfiniteGroup.abelianizationProPEquivRelationModule_smul`: Lyndon's
+  isomorphism is equivariant for conjugation by $`F / R` on $`R^{\mathrm{ab}}(p)` and multiplication
+  by $`\pi f` on the relation module.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Propositions (5.6.5) and (5.6.6).
-* R. C. Lyndon, *Cohomology theory of groups with a single defining relation*, Ann. of Math. 52
+* R. C. Lyndon, _Cohomology theory of groups with a single defining relation_, Ann. of Math. 52
   (1950).
-* R. H. Fox, *Free differential calculus. I*, Ann. of Math. 57 (1953).
+* R. H. Fox, _Free differential calculus. I_, Ann. of Math. 57 (1953).
 -/
 
 public section
@@ -89,9 +99,11 @@ section Crossed
 
 variable [Finite G]
 
-/-- Two continuous maps `c : F → G → N` that are crossed homomorphisms for left translation
-through `lift g`, `c (f * f') x = c f x + c f' ((lift g f)⁻¹ * x)`, and agree on the generators
-are equal: they are continuous `1`-cocycles of `F` with values in the coinduced module `G → N`. -/
+/-- Two continuous maps $`c : F \to G \to N` that are crossed homomorphisms for left translation
+through {lean}`lift g`,
+$`c(f \cdot f')(x) = c(f)(x) + c(f')(\operatorname{lift}(g)(f)^{-1} \cdot x)`, and agree on the
+generators are equal: they are continuous $`1`-cocycles of $`F` with values in the coinduced module
+$`G \to N`. -/
 private theorem eq_of_crossed {N : Type*} [AddCommGroup N] [TopologicalSpace N]
     [IsTopologicalAddGroup N] [T1Space N]
     {c₁ c₂ : freeProfiniteGroup ι → G → N} (hc₁ : Continuous c₁) (hc₂ : Continuous c₂)
@@ -121,8 +133,9 @@ section FoxDerivative
 
 variable [Finite G] [DecidableEq ι]
 
-/-- There is a continuous map `D : F → ℤ_p[G]^ι` with `D (f * f') = D f + lift g f • D f'` and
-`D (of i) = e_i`. -/
+/-- There is a continuous map $`D : F \to \mathbb{Z}_p[G]^{\iota}` with
+$`D(f \cdot f') = D(f) + \operatorname{lift}(g)(f) \cdot D(f')` and
+$`D(\operatorname{of}(i)) = e_i`. -/
 private theorem exists_foxDerivative :
     ∃ D : freeProfiniteGroup ι → ι → MonoidAlgebra ℤ_[p] G,
       (Continuous fun f i x ↦ (D f i).coeff x) ∧
@@ -163,57 +176,60 @@ private theorem exists_foxDerivative :
     by_cases hx : x = 1 <;> by_cases hj : j = i <;>
       simp [Φ, lift_of, Pi.mulSingle_apply, one_def, hx, hj]
 
-/-- **The Fox derivative along `lift g`**, read in `ℤ_p[G]`: the unique continuous map
-`D : F → ℤ_p[G]^ι` with `D (f * f') = D f + lift g f • D f'` and `D (of i) = e_i`
-(`foxDerivative_unique`). Its `i`-th coordinate is the image in `ℤ_p[G]` of the Fox derivative
-`∂f/∂x_i` of `f`. -/
+/-- *The Fox derivative along {lean}`lift g`*, read in $`\mathbb{Z}_p[G]`: the unique continuous map
+$`D : F \to \mathbb{Z}_p[G]^{\iota}` with
+$`D(f \cdot f') = D(f) + \operatorname{lift}(g)(f) \cdot D(f')` and $`D(\operatorname{of}(i)) = e_i`
+({forward}`foxDerivative_unique`). Its $`i`-th coordinate is the image in $`\mathbb{Z}_p[G]` of the
+Fox derivative $`\partial f/\partial x_i` of $`f`. -/
 noncomputable def foxDerivative : freeProfiniteGroup ι → ι → MonoidAlgebra ℤ_[p] G :=
   (exists_foxDerivative p g).choose
 
-/-- The coefficients of the Fox derivative depend continuously on the element of `F`. -/
+/-- The coefficients of the Fox derivative depend continuously on the element of $`F`. -/
 theorem continuous_coeff_foxDerivative :
     Continuous fun f i x ↦ (foxDerivative p g f i).coeff x :=
   (exists_foxDerivative p g).choose_spec.1
 
-/-- **The Leibniz rule of the Fox derivative**: `D (f * f') = D f + lift g f • D f'`. -/
+/-- *The Leibniz rule of the Fox derivative*:
+$`D(f \cdot f') = D(f) + \operatorname{lift}(g)(f) \cdot D(f')`. -/
 theorem foxDerivative_mul (f f' : freeProfiniteGroup ι) :
     foxDerivative p g (f * f') =
       foxDerivative p g f + single (lift g f) (1 : ℤ_[p]) • foxDerivative p g f' :=
   (exists_foxDerivative p g).choose_spec.2.1 f f'
 
-/-- The Fox derivative of the generator `of i` is the standard basis vector `e_i`. -/
+/-- The Fox derivative of the generator {lean}`of i` is the standard basis vector $`e_i`. -/
 @[simp]
 theorem foxDerivative_of (i : ι) : foxDerivative p g (of i) = Pi.single i 1 :=
   (exists_foxDerivative p g).choose_spec.2.2 i
 
-/-- The Fox derivative of `1` is `0`. -/
+/-- The Fox derivative of $`1` is $`0`. -/
 @[simp]
 theorem foxDerivative_one : foxDerivative p g 1 = 0 := by
   have h := foxDerivative_mul p g 1 1
   rwa [mul_one, map_one, ← one_def, one_smul, left_eq_add] at h
 
-/-- The Fox derivative of an inverse: `D f⁻¹ = -(lift g f)⁻¹ • D f`. -/
+/-- The Fox derivative of an inverse: $`D(f^{-1}) = -\operatorname{lift}(g)(f)^{-1} \cdot D(f)`. -/
 theorem foxDerivative_inv (f : freeProfiniteGroup ι) :
     foxDerivative p g f⁻¹ = -(single (lift g f)⁻¹ (1 : ℤ_[p]) • foxDerivative p g f) := by
   have h := foxDerivative_mul p g f⁻¹ f
   rw [inv_mul_cancel, foxDerivative_one, map_inv] at h
   exact eq_neg_of_add_eq_zero_left h.symm
 
-/-- The Fox derivative of a quotient: `D (f * f'⁻¹) = D f - lift g (f * f'⁻¹) • D f'`. -/
+/-- The Fox derivative of a quotient:
+$`D(f \cdot f'^{-1}) = D(f) - \operatorname{lift}(g)(f \cdot f'^{-1}) \cdot D(f')`. -/
 theorem foxDerivative_mul_inv (f f' : freeProfiniteGroup ι) :
     foxDerivative p g (f * f'⁻¹) =
       foxDerivative p g f - single (lift g (f * f'⁻¹)) (1 : ℤ_[p]) • foxDerivative p g f' := by
   rw [eq_sub_iff_add_eq, ← foxDerivative_mul, inv_mul_cancel_right]
 
-/-- On the kernel of `lift g` the Fox derivative is additive. -/
+/-- On the kernel of {lean}`lift g` the Fox derivative is additive. -/
 theorem foxDerivative_mul_of_mem_ker {r : freeProfiniteGroup ι}
     (hr : r ∈ (lift g : freeProfiniteGroup ι →* G).ker) (f : freeProfiniteGroup ι) :
     foxDerivative p g (r * f) = foxDerivative p g r + foxDerivative p g f := by
   have hr : lift g r = 1 := MonoidHom.mem_ker.1 hr
   rw [foxDerivative_mul, hr, ← one_def, one_smul]
 
-/-- On the kernel of `lift g` the Fox derivative is equivariant for conjugation:
-`D (f * r * f⁻¹) = lift g f • D r`. -/
+/-- On the kernel of {lean}`lift g` the Fox derivative is equivariant for conjugation:
+$`D(f \cdot r \cdot f^{-1}) = \operatorname{lift}(g)(f) \cdot D(r)`. -/
 theorem foxDerivative_conj {r : freeProfiniteGroup ι}
     (hr : r ∈ (lift g : freeProfiniteGroup ι →* G).ker) (f : freeProfiniteGroup ι) :
     foxDerivative p g (f * r * f⁻¹) = single (lift g f) (1 : ℤ_[p]) • foxDerivative p g r := by
@@ -221,8 +237,9 @@ theorem foxDerivative_conj {r : freeProfiniteGroup ι}
   rw [foxDerivative_mul_inv, foxDerivative_mul]
   simp [hr, ← one_def]
 
-/-- **The Fox derivative is unique**: a continuous map `D : F → ℤ_p[G]^ι` with
-`D (f * f') = D f + lift g f • D f'` and `D (of i) = e_i` is `foxDerivative p g`. -/
+/-- *The Fox derivative is unique*: a continuous map $`D : F \to \mathbb{Z}_p[G]^{\iota}` with
+$`D(f \cdot f') = D(f) + \operatorname{lift}(g)(f) \cdot D(f')` and $`D(\operatorname{of}(i)) = e_i`
+is {lean}`foxDerivative p g`. -/
 theorem foxDerivative_unique (D : freeProfiniteGroup ι → ι → MonoidAlgebra ℤ_[p] G)
     (hD : Continuous fun f i x ↦ (D f i).coeff x)
     (hmul : ∀ f f', D (f * f') = D f + single (lift g f) (1 : ℤ_[p]) • D f')
@@ -238,8 +255,8 @@ theorem foxDerivative_unique (D : freeProfiniteGroup ι → ι → MonoidAlgebra
 
 variable [Fintype ι]
 
-/-- **The fundamental formula of Fox calculus**, read in `ℤ_p[G]`:
-`∑ i, D f i * (g i - 1) = lift g f - 1`. -/
+/-- *The fundamental formula of Fox calculus*, read in $`\mathbb{Z}_p[G]`:
+$`\sum_i D(f)(i) \cdot (g(i) - 1) = \operatorname{lift}(g)(f) - 1`. -/
 theorem sum_foxDerivative_mul_sub_one (f : freeProfiniteGroup ι) :
     ∑ i, foxDerivative p g f i * (single (g i) (1 : ℤ_[p]) - 1) = single (lift g f) 1 - 1 := by
   have key := eq_of_crossed g (N := ℤ_[p])
@@ -268,7 +285,7 @@ theorem sum_foxDerivative_mul_sub_one (f : freeProfiniteGroup ι) :
     funext x
     simp [Pi.single_apply, lift_of]
 
-/-- The Fox derivative maps the kernel of `lift g` into the relation module of `g`. -/
+/-- The Fox derivative maps the kernel of {lean}`lift g` into the relation module of {lean}`g`. -/
 theorem foxDerivative_mem_relationModule {r : freeProfiniteGroup ι}
     (hr : r ∈ (lift g : freeProfiniteGroup ι →* G).ker) :
     foxDerivative p g r ∈ MonoidAlgebra.relationModule ℤ_[p] G g := by
@@ -283,7 +300,8 @@ section Lyndon
 variable {g}
 
 variable [Finite G] in
-/-- The kernel of `lift g` is compact, so that `R^ab(p)` is a profinite pro-`p` group. -/
+/-- The kernel of {lean}`lift g` is compact, so that $`R^{\mathrm{ab}}(p)` is a profinite pro-$`p`
+group. -/
 private instance compactSpace_ker : CompactSpace (lift g : freeProfiniteGroup ι →* G).ker :=
   isCompact_iff_compactSpace.mp (isClosed_singleton.preimage (lift g).continuous).isCompact
 
@@ -294,7 +312,7 @@ section
 variable [Finite G]
 
 open scoped Classical in
-/-- A section of `lift g`, normalized to send `1` to `1`. -/
+/-- A section of {lean}`lift g`, normalized to send $`1` to $`1`. -/
 private noncomputable def sec : G → freeProfiniteGroup ι :=
   Function.update (Function.surjInv (lift_surjective (f := g) (by
     rw [hg, Subgroup.coe_top]; exact dense_univ))) 1 1
@@ -310,7 +328,8 @@ private theorem lift_sec (x : G) : lift g (sec hg x) = x := by
   · rw [sec, Function.update_of_ne hx]
     exact Function.surjInv_eq _ x
 
-/-- The element `a * s (lift g a)⁻¹` of the kernel, for the section `s = sec hg`. -/
+/-- The element $`a \cdot s(\operatorname{lift}(g)(a))^{-1}` of the kernel, for the section $`s` =
+{lean}`sec hg`. -/
 private noncomputable def toKer (a : freeProfiniteGroup ι) :
     (lift g : freeProfiniteGroup ι →* G).ker :=
   ⟨a * (sec hg (lift g a))⁻¹, by simp [MonoidHom.mem_ker, lift_sec]⟩
@@ -323,8 +342,10 @@ private theorem continuous_toKer : Continuous (toKer hg) :=
   (continuous_id.mul ((continuous_of_discreteTopology (f := fun y ↦ (sec hg y)⁻¹)).comp
     (lift g).continuous)).subtype_mk _
 
-/-- The crossed homomorphism `f ↦ (x ↦ [s x⁻¹ * f * s (x⁻¹ * lift g f)⁻¹])` of `F` with values in
-the coinduced module `G → R^ab(p)`, for the section `s = sec hg`. -/
+/-- The crossed homomorphism
+$`f \mapsto (x \mapsto [s(x^{-1}) \cdot f \cdot s(x^{-1} \cdot \operatorname{lift}(g)(f))^{-1}])` of
+$`F` with values in the coinduced module $`G \to R^{\mathrm{ab}}(p)`, for the section $`s` =
+{lean}`sec hg`. -/
 private noncomputable def schreierCocycle (f : freeProfiniteGroup ι) (x : G) :
     Additive (abelianizationProP p _ (lift g : freeProfiniteGroup ι →* G).ker) :=
   ofMul (abelianizationProPMk p _ _ (toKer hg (sec hg x⁻¹ * f)))
@@ -341,7 +362,7 @@ private theorem continuous_schreierCocycle : Continuous (schreierCocycle p hg) :
   continuous_pi fun _ ↦ continuous_ofMul.comp ((continuous_abelianizationProPMk p _ _).comp
     ((continuous_toKer hg).comp (continuous_const.mul continuous_id)))
 
-/-- The Schreier element of `R` at `1 ∈ G` and `r ∈ R` is `r` itself. -/
+/-- The Schreier element of $`R` at $`1 \in G` and $`r \in R` is {lean}`r` itself. -/
 private theorem toKer_sec_one_mul (r : (lift g : freeProfiniteGroup ι →* G).ker) :
     toKer hg (sec hg 1⁻¹ * r) = r := by
   have hr : lift g r = 1 := MonoidHom.mem_ker.1 r.property
@@ -356,8 +377,8 @@ private theorem foxDerivative_toKer (a : freeProfiniteGroup ι) :
       foxDerivative p g a - foxDerivative p g (sec hg (lift g a)) := by
   simp [toKer, foxDerivative_mul_inv, lift_sec, ← one_def]
 
-/-- The Fox derivative of the Schreier element at `h` and `i` is
-`D (s h) + h • e_i - D (s (h * g i))`. -/
+/-- The Fox derivative of the Schreier element at {lean}`h` and {lean}`i` is
+$`D(s(h)) + h \cdot e_i - D(s(h \cdot g(i)))`. -/
 private theorem foxDerivative_toKer_sec_mul_of (h : G) (i : ι) :
     foxDerivative p g (toKer hg (sec hg h * of i)) = foxDerivative p g (sec hg h) +
       Pi.single i (single h 1) - foxDerivative p g (sec hg (h * g i)) := by
@@ -368,7 +389,7 @@ private theorem foxDerivative_toKer_sec_mul_of (h : G) (i : ι) :
   · subst hj; simp
   · simp [Pi.single_eq_of_ne hj]
 
-/-! ### The Fox derivative on `R^ab(p)` -/
+/-! ### The Fox derivative on $`R^{\mathrm{ab}}(p)` -/
 
 /-- The Fox derivative on the kernel, as a homomorphism to the coefficient vectors. -/
 private noncomputable def foxHom :
@@ -384,7 +405,7 @@ private theorem continuous_foxHom : Continuous (foxHom p (g := g)) :=
     ((continuous_apply k.1).comp
       ((continuous_coeff_foxDerivative p g).comp continuous_subtypeVal)))
 
-/-- The Fox derivative factors through `R^ab(p)`. -/
+/-- The Fox derivative factors through $`R^{\mathrm{ab}}(p)`. -/
 private noncomputable def abelianFoxHom :
     abelianizationProP p _ (lift g : freeProfiniteGroup ι →* G).ker →*
       Multiplicative (ι × G → ℤ_[p]) :=
@@ -402,7 +423,7 @@ private theorem abelianFoxHom_mk (r : (lift g : freeProfiniteGroup ι →* G).ke
   rw [abelianizationProPMk_apply, abelianFoxHom, maximalProPQuotient.mk_apply,
     maximalProPQuotient.lift_mk, QuotientGroup.lift_mk]
 
-/-- The Fox derivative on `R^ab(p)`, read in `ℤ_p[G]^ι`. -/
+/-- The Fox derivative on $`R^{\mathrm{ab}}(p)`, read in $`\mathbb{Z}_p[G]^{\iota}`. -/
 private noncomputable def foxAddHom :
     Additive (abelianizationProP p _ (lift g : freeProfiniteGroup ι →* G).ker) →+
       (ι → MonoidAlgebra ℤ_[p] G) where
@@ -446,9 +467,9 @@ end
 /-! ### The Schreier inverse -/
 
 /-- The inverse of the Fox derivative, written on the Schreier generators:
-`m ↦ ∑ (m i)(h) • [s (x⁻¹ * h) * of i * s (x⁻¹ * h * g i)⁻¹]`. At `x = 1` it inverts the Fox
-derivative on the relation module; as a function of `x` it is the crossed homomorphism
-`schreierCocycle` read off the Fox derivative. -/
+$`m \mapsto \sum m(i)(h) \cdot [s(x^{-1} \cdot h) \cdot \operatorname{of}(i) \cdot s(x^{-1} \cdot h \cdot g(i))^{-1}]`.
+At $`x = 1` it inverts the Fox derivative on the relation module; as a function of {lean}`x` it is
+the crossed homomorphism {name}`schreierCocycle` read off the Fox derivative. -/
 private noncomputable def schreierSum [Fintype ι] (m : ι → MonoidAlgebra ℤ_[p] G) (x : G) :
     Additive (abelianizationProP p _ (lift g : freeProfiniteGroup ι →* G).ker) :=
   ∑ i, (m i).coeff.sum fun h c ↦ ofMul (isProP_maximalProPQuotient.padicPow
@@ -496,8 +517,8 @@ private theorem continuous_schreierSum_foxDerivative :
     continuous_ofMul.comp (isProP_maximalProPQuotient.continuous_padicPow.comp
       ((hc i h).prodMk continuous_const))
 
-/-- The crossed homomorphism `schreierCocycle` is read off the Fox derivative, since both sides
-are continuous crossed homomorphisms with the same values on the generators. -/
+/-- The crossed homomorphism {name}`schreierCocycle` is read off the Fox derivative, since both
+sides are continuous crossed homomorphisms with the same values on the generators. -/
 private theorem schreierCocycle_eq_schreierSum :
     schreierCocycle p hg = fun f x ↦ schreierSum p hg (foxDerivative p g f) x :=
   eq_of_crossed g (continuous_schreierCocycle p hg) (continuous_schreierSum_foxDerivative p hg)
@@ -505,7 +526,7 @@ private theorem schreierCocycle_eq_schreierSum :
     (fun f f' x ↦ by simp only [foxDerivative_mul, schreierSum_add, schreierSum_single_smul])
     (fun i ↦ funext fun x ↦ by simp only [foxDerivative_of, schreierSum_single])
 
-/-- The Schreier sum is a left inverse of the Fox derivative on `R`. -/
+/-- The Schreier sum is a left inverse of the Fox derivative on $`R`. -/
 private theorem schreierSum_foxDerivative (r : (lift g : freeProfiniteGroup ι →* G).ker) :
     schreierSum p hg (foxDerivative p g r) 1 = ofMul (abelianizationProPMk p _ _ r) := by
   have h := congrFun (congrFun (schreierCocycle_eq_schreierSum p hg) r) 1
@@ -513,9 +534,9 @@ private theorem schreierSum_foxDerivative (r : (lift g : freeProfiniteGroup ι �
 
 end
 
-/-- **The Schreier elements span the relation module**: an element `m` of the relation module is
-`∑ (m i)(h) • D (s h * of i * s (h * g i)⁻¹)`. The terms `D (s h)` cancel by the relation
-`∑ m i * (g i - 1) = 0`. -/
+/-- *The Schreier elements span the relation module*: an element {lean}`m` of the relation module is
+$`\sum m(i)(h) \cdot D(s(h) \cdot \operatorname{of}(i) \cdot s(h \cdot g(i))^{-1})`. The terms
+$`D(s(h))` cancel by the relation $`\sum m(i) \cdot (g(i) - 1) = 0`. -/
 private theorem sum_smul_foxDerivative_toKer [Fintype G] [DecidableEq ι] [Fintype ι]
     {m : ι → MonoidAlgebra ℤ_[p] G} (hm : m ∈ MonoidAlgebra.relationModule ℤ_[p] G g) :
     ∑ i, ∑ h, (m i).coeff h • foxDerivative p g (toKer hg (sec hg h * of i)) = m := by
@@ -552,13 +573,13 @@ private theorem foxAddHom_schreierSum {m : ι → MonoidAlgebra ℤ_[p] G}
 
 /-! ### Lyndon's isomorphism -/
 
-/-- **Lyndon's theorem for the relation module** (NSW (5.6.6)). For a finite group `G` generated by
-the family `g : ι → G`, the maximal abelian pro-`p` quotient `R^ab(p)` of the kernel `R` of
-`lift g : F → G` is isomorphic to the relation module `relationModule ℤ_[p] G g`. The isomorphism
-sends the class of `r ∈ R` to its Fox derivative
-(`coe_abelianizationProPEquivRelationModule_ofMul`), it is `ℤ_p`-linear
-(`abelianizationProPEquivRelationModule_padicPow`), and it is equivariant
-(`abelianizationProPEquivRelationModule_smul`). -/
+/-- *Lyndon's theorem for the relation module* (NSW (5.6.6)). For a finite group {lean}`G` generated
+by the family $`g : \iota \to G`, the maximal abelian pro-{lean}`p` quotient $`R^{\mathrm{ab}}(p)`
+of the kernel $`R` of $`\operatorname{lift}(g) : F \to G` is isomorphic to the relation module
+$`\operatorname{relationModule}(\mathbb{Z}_p, G, g)`. The isomorphism sends the class of $`r \in R`
+to its Fox derivative ({forward}`coe_abelianizationProPEquivRelationModule_ofMul`), it is
+$`\mathbb{Z}_p`-linear ({forward}`abelianizationProPEquivRelationModule_padicPow`), and it is
+equivariant ({forward}`abelianizationProPEquivRelationModule_smul`). -/
 noncomputable def abelianizationProPEquivRelationModule :
     Additive (abelianizationProP p _ (lift g : freeProfiniteGroup ι →* G).ker) ≃+
       MonoidAlgebra.relationModule ℤ_[p] G g where
@@ -572,7 +593,7 @@ noncomputable def abelianizationProPEquivRelationModule :
   right_inv m := Subtype.ext (foxAddHom_schreierSum p hg m.property)
   map_add' a b := Subtype.ext (map_add (foxAddHom p) a b)
 
-/-- Lyndon's isomorphism sends the class of `r ∈ R` to the Fox derivative of `r`. -/
+/-- Lyndon's isomorphism sends the class of $`r \in R` to the Fox derivative of {lean}`r`. -/
 @[simp]
 theorem coe_abelianizationProPEquivRelationModule_ofMul
     (r : (lift g : freeProfiniteGroup ι →* G).ker) :
@@ -580,8 +601,8 @@ theorem coe_abelianizationProPEquivRelationModule_ofMul
       ι → MonoidAlgebra ℤ_[p] G) = foxDerivative p g r :=
   foxAddHom_ofMul_mk p r
 
-/-- Lyndon's isomorphism is `ℤ_p`-linear: it sends the `p`-adic power `a ^ c` in `R^ab(p)` to
-`c` times the image of `a`. -/
+/-- Lyndon's isomorphism is $`\mathbb{Z}_p`-linear: it sends the {lean}`p`-adic power $`a^c` in
+$`R^{\mathrm{ab}}(p)` to {lean}`c` times the image of {lean}`a`. -/
 @[simp]
 theorem abelianizationProPEquivRelationModule_padicPow
     (a : abelianizationProP p _ (lift g : freeProfiniteGroup ι →* G).ker) (c : ℤ_[p]) :
@@ -591,8 +612,9 @@ theorem abelianizationProPEquivRelationModule_padicPow
       c • abelianizationProPEquivRelationModule p hg (ofMul a) :=
   Subtype.ext (foxAddHom_padicPow p a c)
 
-/-- Lyndon's isomorphism as a `ℤ_p`-linear equivalence, for the module structure on `R^ab(p)`
-given by p-adic exponentiation. Its underlying map is `abelianizationProPEquivRelationModule`. -/
+/-- Lyndon's isomorphism as a $`\mathbb{Z}_p`-linear equivalence, for the module structure on
+$`R^{\mathrm{ab}}(p)` given by p-adic exponentiation. Its underlying map is
+{name}`abelianizationProPEquivRelationModule`. -/
 noncomputable def abelianizationProPLinearEquivRelationModule :
     haveI : CompactSpace (lift g : freeProfiniteGroup ι →* G).ker :=
       isCompact_iff_compactSpace.mp (isClosed_singleton.preimage (lift g).continuous).isCompact
@@ -615,8 +637,8 @@ theorem abelianizationProPLinearEquivRelationModule_apply
       abelianizationProPEquivRelationModule p hg x :=
   (rfl)
 
-/-- **Lyndon's isomorphism is equivariant**: conjugation by `f ∈ F` on `R^ab(p)`, through
-`F ⧸ R`, corresponds to multiplication by `lift g f` on the relation module. -/
+/-- *Lyndon's isomorphism is equivariant*: conjugation by $`f \in F` on $`R^{\mathrm{ab}}(p)`,
+through $`F / R`, corresponds to multiplication by {lean}`lift g f` on the relation module. -/
 theorem abelianizationProPEquivRelationModule_smul (f : freeProfiniteGroup ι)
     (x : Additive (abelianizationProP p _ (lift g : freeProfiniteGroup ι →* G).ker)) :
     abelianizationProPEquivRelationModule p hg

@@ -7,31 +7,32 @@ module
 
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-graph limits for partial linear maps
 
-Mathlib's `LinearPMap.HasCore` is the canonical abstraction for graph cores:
-`A.HasCore S` means that restricting `A` to `S` and taking its closure
-recovers `A`. No second graph-core predicate is needed.
+Mathlib's {name}`LinearPMap.HasCore` is the canonical abstraction for graph cores: $`A` has core
+$`S` ({name}`LinearPMap.HasCore`) means that restricting $`A` to $`S` and taking its closure
+recovers $`A`. No second graph-core predicate is needed.
 
-A closed graph contains the limit of a domain-valued net whenever the vectors
-and their images both converge along a nontrivial filter. On first-countable spaces
-sequences suffice, and this sequential condition characterises closed partial maps,
-`LinearPMap.isClosed_iff_forall_tendsto`. Dually, a closed set
-containing the graph of the restriction of a partial map to a core contains its
-whole graph, `LinearPMap.HasCore.graph_subset_of_isClosed`, so on first-countable spaces every
-vector of the domain is approached from the core together with its image,
-`LinearPMap.HasCore.exists_seq_tendsto`. For a closed partial map
-this characterises cores: a submodule of its domain is a core exactly when the closure of
-the graph of the restriction contains the whole graph,
-`LinearPMap.IsClosed.hasCore_iff_graph_subset_closure`. A closed partial map is also
-its own closure, `LinearPMap.IsClosed.closure_eq`.
+A closed graph contains the limit of a domain-valued net whenever the vectors and their images both
+converge along a nontrivial filter. On first-countable spaces sequences suffice, and this sequential
+condition characterises closed partial maps, {forward}`LinearPMap.isClosed_iff_forall_tendsto`.
+Dually, a closed set containing the graph of the restriction of a partial map to a core contains its
+whole graph, {forward}`LinearPMap.HasCore.graph_subset_of_isClosed`, so on first-countable spaces
+every vector of the domain is approached from the core together with its image,
+{forward}`LinearPMap.HasCore.exists_seq_tendsto`. For a closed partial map this characterises cores:
+a submodule of its domain is a core exactly when the closure of the graph of the restriction
+contains the whole graph, {forward}`LinearPMap.IsClosed.hasCore_iff_graph_subset_closure`. A closed
+partial map is also its own closure, {forward}`LinearPMap.IsClosed.closure_eq`.
 
 ## Provenance
 
 Adapted from the graph-limit argument in the Apache-2.0 DKPS formalization
-(`DavisKahan/Sources/DavisKahan1970/SineTheta/CommonCore.lean`, Kitware, Inc.),
+(the source file DavisKahan/Sources/DavisKahan1970/SineTheta/CommonCore.lean, Kitware, Inc.),
 formerly phrased for the project's bundled closed-operator representation.
 -/
 
@@ -58,9 +59,9 @@ theorem IsClosed.mem_domain_of_tendsto
     (.of_forall fun i => A.mem_graph ⟨u i, hu i⟩)
   exact ⟨mem_domain_of_mem_graph h, ((image_iff _).2 h).symm⟩
 
-/-- **The sequential closed-graph criterion.** On first-countable spaces, a partial map `A` is
-closed if and only if, whenever domain vectors `u n` converge to `x` and their images `A (u n)`
-converge to `y`, the limit `x` lies in the domain of `A` and `A x = y`. -/
+/-- *The sequential closed-graph criterion.* On first-countable spaces, a partial map {lean}`A` is
+closed if and only if, whenever domain vectors $`u(n)` converge to $`x` and their images $`A(u(n))`
+converge to $`y`, the limit $`x` lies in the domain of {lean}`A` and $`A(x) = y`. -/
 theorem isClosed_iff_forall_tendsto [FirstCountableTopology E] [FirstCountableTopology F]
     {A : E →ₗ.[R] F} :
     A.IsClosed ↔ ∀ (u : ℕ → A.domain) (x : E) (y : F),
@@ -88,8 +89,8 @@ theorem IsClosed.closure_eq {A : E →ₗ.[R] F} (hA : A.IsClosed) : A.closure =
 theorem IsClosed.hasCore_domain {A : E →ₗ.[R] F} (hA : A.IsClosed) : A.HasCore A.domain :=
   by simpa only [hA.closure_eq] using A.closureHasCore
 
-/-- A closed set containing the graph of the restriction of `A` to a core `S` contains the whole
-graph of `A`, since that graph is the closure of the graph of the restriction. -/
+/-- A closed set containing the graph of the restriction of {lean}`A` to a core {lean}`S` contains
+the whole graph of {lean}`A`, since that graph is the closure of the graph of the restriction. -/
 theorem HasCore.graph_subset_of_isClosed {A : E →ₗ.[R] F} {S : Submodule R E}
     (hS : A.HasCore S) {s : Set (E × F)} (hs : _root_.IsClosed s)
     (h : ((A.domRestrict S).graph : Set (E × F)) ⊆ s) : (A.graph : Set (E × F)) ⊆ s := by
@@ -99,8 +100,8 @@ theorem HasCore.graph_subset_of_isClosed {A : E →ₗ.[R] F} {S : Submodule R E
     exact closure_minimal h hs
   · rwa [closure_def' hT]
 
-/-- **Approximation from a core.** On first-countable spaces, every vector `x` of the domain of
-`A` is the limit of vectors `z n` of a core `S` with `A (z n) → A x`. -/
+/-- *Approximation from a core.* On first-countable spaces, every vector {lean}`x` of the domain of
+{lean}`A` is the limit of vectors $`z(n)` of a core {lean}`S` with $`A(z(n)) \to A(x)`. -/
 theorem HasCore.exists_seq_tendsto [FirstCountableTopology E] [FirstCountableTopology F]
     {A : E →ₗ.[R] F} {S : Submodule R E} (hS : A.HasCore S) (x : A.domain) :
     ∃ z : ℕ → A.domain, (∀ n, (z n : E) ∈ S) ∧ Tendsto (fun n ↦ (z n : E)) atTop (𝓝 x) ∧
@@ -112,8 +113,9 @@ theorem HasCore.exists_seq_tendsto [FirstCountableTopology E] [FirstCountableTop
   · simpa only [hz₁] using hlim.fst_nhds
   · exact hlim.snd_nhds.congr fun n ↦ (hz₂ n).symm.trans (domRestrict_apply rfl)
 
-/-- A submodule `S` of the domain of a closed partial map `A` is a core for `A` if and only if the
-graph of `A` lies in the closure of the graph of the restriction of `A` to `S`. -/
+/-- A submodule {lean}`S` of the domain of a closed partial map {lean}`A` is a core for {lean}`A` if
+and only if the graph of {lean}`A` lies in the closure of the graph of the restriction of {lean}`A`
+to {lean}`S`. -/
 theorem IsClosed.hasCore_iff_graph_subset_closure {A : E →ₗ.[R] F} (hA : A.IsClosed)
     {S : Submodule R E} (hS : S ≤ A.domain) :
     A.HasCore S ↔

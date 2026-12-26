@@ -17,7 +17,8 @@ set_option doc.verso true
 
 The *free profinite group* on a type $`X` is the profinite completion of the discrete free group on
 $`X`. The construction is the free profinite group functor
-`freeProfiniteGroup.functor : Type u ⥤ ProfiniteGrp`, the free group functor followed by profinite
+{forward (full := TauCeti.freeProfiniteGroup.functor)}`freeProfiniteGroup.functor` from
+{forward_lean}`Type u` to {name}`ProfiniteGrp`, the free group functor followed by profinite
 completion, and its universal property is the adjunction
 {forward_lean (ns := TauCeti.freeProfiniteGroup)}`(freeProfiniteGroup.adj : functor ⊣ CategoryTheory.forget ProfiniteGrp)`,
 composed from Mathlib's free-forgetful adjunction for groups and the profinite completion
@@ -42,7 +43,7 @@ generators agree on the dense subgroup the generators generate.
 * {forward (full := TauCeti.freeProfiniteGroup.fromFreeGroup)}`freeProfiniteGroup.fromFreeGroup`:
   the canonical homomorphism from the discrete free group.
 * {forward (full := TauCeti.freeProfiniteGroup.functor)}`freeProfiniteGroup.functor`: the free
-  profinite group functor `Type u ⥤ ProfiniteGrp`.
+  profinite group functor from {forward_lean}`Type u` to {name}`ProfiniteGrp`.
 * {forward (full := TauCeti.freeProfiniteGroup.adj)}`freeProfiniteGroup.adj`: the free profinite
   group functor is left adjoint to the forgetful functor.
 * {forward (full := TauCeti.freeProfiniteGroup.lift)}`freeProfiniteGroup.lift`: the hom-set

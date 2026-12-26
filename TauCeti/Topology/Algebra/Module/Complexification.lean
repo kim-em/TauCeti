@@ -12,44 +12,51 @@ public import TauCeti.Analysis.Normed.Module.Complexification
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 public import TauCeti.LinearAlgebra.TotallyReal.Complex
 import TauCeti.LinearAlgebra.Complex.RealForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complexification topology on `ℂ ⊗[ℝ] W`
+# The complexification topology on $`\mathbb{C} \otimes_{\mathbb{R}} W`
 
-For a real vector space `W`, `ℂ ⊗[ℝ] W` splits via `TauCeti.realPart` and `TauCeti.imaginaryPart`,
-while on a real seminormed space `X`, `TauCeti.Complexification X` carries the Taylor seminorm
-(`TauCeti.Complexification.instSeminormedAddCommGroup`) and is real-linearly homeomorphic to
-`X × X` via `TauCeti.Complexification.equivProd`. This file equips `ℂ ⊗[ℝ] W` with the product
-topology induced along `(realPart W, imaginaryPart W)` (`TauCeti.complexificationTopology`, scoped
-in `TauCeti.Complexification`, with mixin `TauCeti.IsComplexificationTopology`). Over
-finite-dimensional Hausdorff real topological vector spaces, every Hausdorff topological `ℝ`-module
-topology on `ℂ ⊗[ℝ] W` satisfies `IsComplexificationTopology W`
-(`TauCeti.IsComplexificationTopology.of_finiteDimensional`). We also provide
-`TauCeti.complexificationEquivProd`, `TauCeti.tensorContinuousLinearEquivComplexification`,
-`TauCeti.tmulConjCLE`, `TauCeti.tmulConjCLM`, `ContinuousLinearMap.baseChangeComplex`,
-`ContinuousLinearEquiv.baseChangeComplex`, and the continuous complex-linear extension
-`ContinuousLinearMap.liftBaseChangeComplex`. For the native compact-convergence duals,
-`TauCeti.complexificationCompactDualEquiv` identifies the complexification of the real dual with
-the complex dual of the complexification, continuously in both directions. It intertwines
-`TauCeti.tmulConj` on the coefficient tensor with
-`TauCeti.compactDualConjCLE`; `TauCeti.compactDualRealPointsCLE` identifies the real dual with
-the real points (`TauCeti.realPoints`) of that conjugation. These comparisons are natural under
-real continuous-linear precomposition and need
-no norm, finite-dimensionality or completeness hypothesis on the source. For a finite-dimensional
-source with maximal totally real image, we also provide the continuous complex-linear equivalence
-`ContinuousLinearMap.complexificationEquivOfIsMaximalTotallyReal`.
-The intrinsic `TauCeti.homComplexificationLinearEquiv` compares complexification of real
-continuous Hom with complex Hom between complexifications, without bundle frames or norms; on
-underlying linear maps it is the canonical map `LinearMap.tensorProduct`
-(`TauCeti.coe_homComplexificationLinearEquiv_apply`), and transported along
-`TauCeti.tensorEquivComplexification` it is `TauCeti.Complexification.linearMapEquiv`
-(`TauCeti.arrowCongr_homComplexificationLinearEquiv_apply`).
+For a real vector space $`W`, $`\mathbb{C} \otimes_{\mathbb{R}} W` splits via
+{name}`TauCeti.realPart` and {name}`TauCeti.imaginaryPart`, while on a real seminormed space $`X`,
+{forward_lean}`TauCeti.Complexification X` carries the Taylor seminorm
+({name}`TauCeti.Complexification.instSeminormedAddCommGroup`) and is real-linearly homeomorphic to
+$`X \times X` via {name}`TauCeti.Complexification.equivProd`. This file equips
+$`\mathbb{C} \otimes_{\mathbb{R}} W` with the product topology induced along
+$`(\operatorname{realPart}(W), \operatorname{imaginaryPart}(W))`
+({forward}`TauCeti.complexificationTopology`, scoped in {name}`TauCeti.Complexification`, with mixin
+{forward}`TauCeti.IsComplexificationTopology`). Over finite-dimensional Hausdorff real topological
+vector spaces, every Hausdorff topological $`\mathbb{R}`-module topology on
+$`\mathbb{C} \otimes_{\mathbb{R}} W` satisfies {forward}`TauCeti.IsComplexificationTopology` for
+$`W` ({forward}`TauCeti.IsComplexificationTopology.of_finiteDimensional`). We also provide
+{forward}`TauCeti.complexificationEquivProd`,
+{forward}`TauCeti.tensorContinuousLinearEquivComplexification`, {forward}`TauCeti.tmulConjCLE`,
+{forward}`TauCeti.tmulConjCLM`, {forward}`ContinuousLinearMap.baseChangeComplex`,
+{forward}`ContinuousLinearEquiv.baseChangeComplex`, and the continuous complex-linear extension
+{forward}`ContinuousLinearMap.liftBaseChangeComplex`. For the native compact-convergence duals,
+{forward}`TauCeti.complexificationCompactDualEquiv` identifies the complexification of the real dual
+with the complex dual of the complexification, continuously in both directions. It intertwines
+{name}`TauCeti.tmulConj` on the coefficient tensor with {forward}`TauCeti.compactDualConjCLE`;
+{forward}`TauCeti.compactDualRealPointsCLE` identifies the real dual with the real points
+({name}`TauCeti.realPoints`) of that conjugation. These comparisons are natural under real
+continuous-linear precomposition and need no norm, finite-dimensionality or completeness hypothesis
+on the source. For a finite-dimensional source with maximal totally real image, we also provide the
+continuous complex-linear equivalence
+{forward}`ContinuousLinearMap.complexificationEquivOfIsMaximalTotallyReal`. The intrinsic
+{forward}`TauCeti.homComplexificationLinearEquiv` compares complexification of real continuous Hom
+with complex Hom between complexifications, without bundle frames or norms; on underlying linear
+maps it is the canonical map {name}`LinearMap.tensorProduct`
+({forward}`TauCeti.coe_homComplexificationLinearEquiv_apply`), and transported along
+{name}`TauCeti.tensorEquivComplexification` it is {name}`TauCeti.Complexification.linearMapEquiv`
+({forward}`TauCeti.arrowCongr_homComplexificationLinearEquiv_apply`).
 
 ## References
 
 * G. A. Muñoz, Y. Sarantopoulos, A. Tonge, *Complexifications of real Banach spaces,
   polynomials and multilinear maps*, Studia Math. 134 (1999), 1–33.
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer (2005), §1.2.
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer (2005), §1.2.
 -/
 
 public section
@@ -60,13 +67,14 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-! ### The complexification topology on `ℂ ⊗[ℝ] W` -/
+/-! ### The complexification topology on $`\mathbb{C} \otimes_{\mathbb{R}} W` -/
 
 section Topology
 
-/-- The product topology on `ℂ ⊗[ℝ] W` induced from `W × W` along
-`u ↦ (realPart W u, imaginaryPart W u)`. Registered as an instance in the
-`TauCeti.Complexification` scope to avoid diamonds with inner-product tensor norms on `ℂ ⊗[ℝ] W`. -/
+/-- The product topology on $`\mathbb{C} \otimes_{\mathbb{R}} W` induced from $`W \times W` along
+{lean}`fun u : ℂ ⊗[ℝ] W ↦ (realPart W u, imaginaryPart W u)`. Registered as an instance in the
+{name}`TauCeti.Complexification` scope to avoid diamonds with inner-product tensor norms on
+$`\mathbb{C} \otimes_{\mathbb{R}} W`. -/
 @[instance_reducible]
 def complexificationTopology (W : Type*) [AddCommGroup W] [Module ℝ W] [TopologicalSpace W] :
     TopologicalSpace (ℂ ⊗[ℝ] W) :=
@@ -74,22 +82,22 @@ def complexificationTopology (W : Type*) [AddCommGroup W] [Module ℝ W] [Topolo
 
 scoped[TauCeti.Complexification] attribute [instance] TauCeti.complexificationTopology
 
-/-- Mixin asserting that the topology on `ℂ ⊗[ℝ] W` is induced from `W × W` by the real and
-imaginary part projections `(realPart W, imaginaryPart W)`. -/
+/-- Mixin asserting that the topology on $`\mathbb{C} \otimes_{\mathbb{R}} W` is induced from
+$`W \times W` by the real and imaginary part projections {lean}`(realPart W, imaginaryPart W)`. -/
 class IsComplexificationTopology (W : Type*) [AddCommGroup W] [Module ℝ W]
     [TopologicalSpace W] [τ : TopologicalSpace (ℂ ⊗[ℝ] W)] : Prop where
-  /-- Prefer `TauCeti.eq_complexificationTopology` over this field. -/
+  /-- Prefer {forward}`TauCeti.eq_complexificationTopology` over this field. -/
   eq_complexificationTopology' : τ = complexificationTopology W
 
-/-- Under `IsComplexificationTopology W`, the topology on `ℂ ⊗[ℝ] W` equals
-`complexificationTopology W`. -/
+/-- Under {lean}`IsComplexificationTopology W`, the topology on $`\mathbb{C} \otimes_{\mathbb{R}} W`
+equals {lean}`complexificationTopology W`. -/
 theorem eq_complexificationTopology (W : Type*) [AddCommGroup W] [Module ℝ W]
     [TopologicalSpace W] [τ : TopologicalSpace (ℂ ⊗[ℝ] W)] [IsComplexificationTopology W] :
     τ = complexificationTopology W :=
   IsComplexificationTopology.eq_complexificationTopology' (W := W)
 
-/-- Low-priority instance recognizing `complexificationTopology W` as an
-`IsComplexificationTopology W`, matching `IsModuleTopology`. -/
+/-- Low-priority instance recognizing {lean}`complexificationTopology W` as an
+{forward}`TauCeti.IsComplexificationTopology` for $`W`, matching {name}`IsModuleTopology`. -/
 instance (priority := low) instIsComplexificationTopology {W : Type*} [AddCommGroup W] [Module ℝ W]
     [TopologicalSpace W] : letI := complexificationTopology W; IsComplexificationTopology W :=
   letI := complexificationTopology W; ⟨rfl⟩
@@ -99,27 +107,30 @@ section InducedAPI
 variable (W : Type*) [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
   [TopologicalSpace (ℂ ⊗[ℝ] W)] [IsComplexificationTopology W]
 
-/-- The real/imaginary coordinate map `ℂ ⊗[ℝ] W → W × W` is inducing. -/
+/-- The real/imaginary coordinate map $`\mathbb{C} \otimes_{\mathbb{R}} W \to W \times W` is
+inducing. -/
 theorem isInducing_realPart_prod_imaginaryPart :
     Topology.IsInducing (fun u : ℂ ⊗[ℝ] W ↦ (realPart W u, imaginaryPart W u)) :=
   ⟨eq_complexificationTopology W⟩
 
-/-- The real/imaginary coordinate map `ℂ ⊗[ℝ] W → W × W` is a topological embedding. -/
+/-- The real/imaginary coordinate map $`\mathbb{C} \otimes_{\mathbb{R}} W \to W \times W` is a
+topological embedding. -/
 theorem isEmbedding_realPart_prod_imaginaryPart :
     Topology.IsEmbedding (fun u : ℂ ⊗[ℝ] W ↦ (realPart W u, imaginaryPart W u)) :=
   { isInducing_realPart_prod_imaginaryPart W with
     injective := fun _ _ h ↦ complexification_ext (congrArg Prod.fst h) (congrArg Prod.snd h) }
 
 variable {W} in
-/-- Continuity into `ℂ ⊗[ℝ] W` is continuity of the real and imaginary parts. -/
+/-- Continuity into $`\mathbb{C} \otimes_{\mathbb{R}} W` is continuity of the real and imaginary
+parts. -/
 theorem continuous_complexification_iff {X : Type*} [TopologicalSpace X] {f : X → ℂ ⊗[ℝ] W} :
     Continuous f ↔
       Continuous (fun x ↦ realPart W (f x)) ∧ Continuous (fun x ↦ imaginaryPart W (f x)) := by
   rw [(isInducing_realPart_prod_imaginaryPart W).continuous_iff, Function.comp_def,
     continuous_prodMk]
 
-/-- The real continuous linear equivalence `ℂ ⊗[ℝ] W ≃L[ℝ] W × W` given by
-`(realPart, imaginaryPart)` and its inverse `(v, w) ↦ 1 ⊗ₜ v + I ⊗ₜ w`. -/
+/-- The real continuous linear equivalence {lean}`ℂ ⊗[ℝ] W ≃L[ℝ] W × W` given by
+{lean}`(realPart, imaginaryPart)` and its inverse $`(v, w) \mapsto 1 \otimes v + I \otimes w`. -/
 def complexificationEquivProd : ℂ ⊗[ℝ] W ≃L[ℝ] W × W where
   toLinearEquiv := complexificationLinearEquivProd W
   continuous_toFun := (isInducing_realPart_prod_imaginaryPart W).continuous.congr
@@ -128,19 +139,21 @@ def complexificationEquivProd : ℂ ⊗[ℝ] W ≃L[ℝ] W × W where
     ⟨by simpa [complexificationLinearEquivProd_symm_apply] using continuous_fst,
       by simpa [complexificationLinearEquivProd_symm_apply] using continuous_snd⟩
 
-/-- `realPart W` as a continuous `ℝ`-linear map `ℂ ⊗[ℝ] W →L[ℝ] W`. -/
+/-- {lean}`realPart W` as a continuous $`\mathbb{R}`-linear map {lean}`ℂ ⊗[ℝ] W →L[ℝ] W`. -/
 def realPartCLM : ℂ ⊗[ℝ] W →L[ℝ] W :=
   (ContinuousLinearMap.fst ℝ W W).comp (complexificationEquivProd W).toContinuousLinearMap
 
-/-- `imaginaryPart W` as a continuous `ℝ`-linear map `ℂ ⊗[ℝ] W →L[ℝ] W`. -/
+/-- {lean}`imaginaryPart W` as a continuous $`\mathbb{R}`-linear map {lean}`ℂ ⊗[ℝ] W →L[ℝ] W`. -/
 def imaginaryPartCLM : ℂ ⊗[ℝ] W →L[ℝ] W :=
   (ContinuousLinearMap.snd ℝ W W).comp (complexificationEquivProd W).toContinuousLinearMap
 
-/-- The real inclusion `w ↦ 1 ⊗ₜ[ℝ] w` as a continuous `ℝ`-linear map `W →L[ℝ] ℂ ⊗[ℝ] W`. -/
+/-- The real inclusion {lean}`fun w : W ↦ (1 : ℂ) ⊗ₜ[ℝ] w` as a continuous $`\mathbb{R}`-linear map
+{lean}`W →L[ℝ] ℂ ⊗[ℝ] W`. -/
 def oneTmulCLM : W →L[ℝ] ℂ ⊗[ℝ] W :=
   (complexificationEquivProd W).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inl ℝ W W)
 
-/-- The imaginary inclusion `w ↦ I ⊗ₜ[ℝ] w` as a continuous `ℝ`-linear map `W →L[ℝ] ℂ ⊗[ℝ] W`. -/
+/-- The imaginary inclusion $`w \mapsto I \otimes_{\mathbb{R}} w` as a continuous
+$`\mathbb{R}`-linear map {lean}`W →L[ℝ] ℂ ⊗[ℝ] W`. -/
 def ITmulCLM : W →L[ℝ] ℂ ⊗[ℝ] W :=
   (complexificationEquivProd W).symm.toContinuousLinearMap.comp (ContinuousLinearMap.inr ℝ W W)
 
@@ -163,7 +176,8 @@ variable {W}
 @[simp] theorem ITmulCLM_apply (w : W) : ITmulCLM W w = Complex.I ⊗ₜ[ℝ] w := by simp [ITmulCLM]
 
 variable (W) in
-/-- Complex conjugation `tmulConj W` on `ℂ ⊗[ℝ] W` as a continuous conjugate-linear equivalence. -/
+/-- Complex conjugation {lean}`tmulConj W` on $`\mathbb{C} \otimes_{\mathbb{R}} W` as a continuous
+conjugate-linear equivalence. -/
 def tmulConjCLE [ContinuousNeg W] : ℂ ⊗[ℝ] W ≃L⋆[ℂ] ℂ ⊗[ℝ] W :=
   have hcont : Continuous (tmulConj W) := continuous_complexification_iff.mpr
     ⟨(realPartCLM W).continuous.congr fun _ ↦ by simp,
@@ -172,7 +186,8 @@ def tmulConjCLE [ContinuousNeg W] : ℂ ⊗[ℝ] W ≃L⋆[ℂ] ℂ ⊗[ℝ] W :
     continuous_toFun := hcont, continuous_invFun := hcont }
 
 variable (W) in
-/-- Complex conjugation `tmulConj W` on `ℂ ⊗[ℝ] W` viewed as a continuous `ℝ`-linear map. -/
+/-- Complex conjugation {lean}`tmulConj W` on $`\mathbb{C} \otimes_{\mathbb{R}} W` viewed as a
+continuous $`\mathbb{R}`-linear map. -/
 def tmulConjCLM [ContinuousNeg W] : ℂ ⊗[ℝ] W →L[ℝ] ℂ ⊗[ℝ] W where
   toFun := tmulConj W
   map_add' := map_add (tmulConj W)
@@ -216,9 +231,10 @@ instance instContinuousSMulRealComplexification
 
 end InducedAPI
 
-/-- Over a finite-dimensional real Hausdorff topological vector space `W`, *every* Hausdorff
-topological `ℝ`-module topology on `ℂ ⊗[ℝ] W` agrees with `complexificationTopology W` (for
-instance, the Hilbert-space tensor norm on `ℂ ⊗[ℝ] W`). -/
+/-- Over a finite-dimensional real Hausdorff topological vector space {lean}`W`, _every_ Hausdorff
+topological $`\mathbb{R}`-module topology on $`\mathbb{C} \otimes_{\mathbb{R}} W` agrees with
+{lean}`complexificationTopology W` (for instance, the Hilbert-space tensor norm on
+$`\mathbb{C} \otimes_{\mathbb{R}} W`). -/
 theorem IsComplexificationTopology.of_finiteDimensional (W : Type*) [AddCommGroup W] [Module ℝ W]
     [TopologicalSpace W] [T2Space W] [IsTopologicalAddGroup W] [ContinuousSMul ℝ W]
     [FiniteDimensional ℝ W] [TopologicalSpace (ℂ ⊗[ℝ] W)] [T2Space (ℂ ⊗[ℝ] W)]
@@ -229,9 +245,10 @@ theorem IsComplexificationTopology.of_finiteDimensional (W : Type*) [AddCommGrou
   exact ⟨by simpa [complexificationTopology, e, funext complexificationLinearEquivProd_apply]
     using e.toContinuousLinearEquiv.toHomeomorph.isInducing.eq_induced⟩
 
-/-- On a real seminormed space `X`, `TauCeti.tensorEquivComplexification X` is a continuous
-`ℂ`-linear equivalence between `ℂ ⊗[ℝ] X` (with an `IsComplexificationTopology`) and
-`TauCeti.Complexification X` (with the Taylor seminorm). -/
+/-- On a real seminormed space {lean}`X`, {lean}`TauCeti.tensorEquivComplexification X` is a
+continuous $`\mathbb{C}`-linear equivalence between $`\mathbb{C} \otimes_{\mathbb{R}} X` (with an
+{name}`IsComplexificationTopology`) and {lean}`TauCeti.Complexification X` (with the Taylor
+seminorm). -/
 def tensorContinuousLinearEquivComplexification (X : Type*) [SeminormedAddCommGroup X]
     [NormedSpace ℝ X] [TopologicalSpace (ℂ ⊗[ℝ] X)] [IsComplexificationTopology X] :
     ℂ ⊗[ℝ] X ≃L[ℂ] Complexification X where
@@ -258,7 +275,7 @@ end Topology
 
 end TauCeti
 
-/-! ### Continuous scalar extension of `ℝ`-linear maps and equivalences -/
+/-! ### Continuous scalar extension of $`\mathbb{R}`-linear maps and equivalences -/
 
 section BaseChangeComplex
 
@@ -272,8 +289,10 @@ variable {W W' W'' : Type*} [AddCommGroup W] [Module ℝ W] [TopologicalSpace W]
 
 namespace ContinuousLinearMap
 
-/-- Complex base change `c ⊗ₜ w ↦ c ⊗ₜ f w` of a continuous `ℝ`-linear map `f : W →L[ℝ] W'`, as a
-continuous `ℂ`-linear map `ℂ ⊗[ℝ] W →L[ℂ] ℂ ⊗[ℝ] W'`. -/
+/-- Complex base change $`c \otimes w \mapsto c \otimes f(w)` of a continuous $`\mathbb{R}`-linear
+map {lean}`f : W →L[ℝ] W'`, as a continuous $`\mathbb{C}`-linear map
+{lean}`ℂ ⊗[ℝ] W →L[ℂ] ℂ ⊗[ℝ] W'`.
+-/
 def baseChangeComplex (f : W →L[ℝ] W') : ℂ ⊗[ℝ] W →L[ℂ] ℂ ⊗[ℝ] W' where
   toLinearMap := f.toLinearMap.baseChange ℂ
   cont := continuous_complexification_iff.mpr
@@ -289,7 +308,7 @@ def baseChangeComplex (f : W →L[ℝ] W') : ℂ ⊗[ℝ] W →L[ℂ] ℂ ⊗[�
 @[simp] theorem imaginaryPart_baseChangeComplex (f : W →L[ℝ] W') (u : ℂ ⊗[ℝ] W) :
     imaginaryPart W' (f.baseChangeComplex u) = f (imaginaryPart W u) :=
   imaginaryPart_baseChange f.toLinearMap u
-/-- Continuous complex base change commutes with `tmulConj`. -/
+/-- Continuous complex base change commutes with {name}`tmulConj`. -/
 @[simp] theorem tmulConj_baseChangeComplex (f : W →L[ℝ] W') (u : ℂ ⊗[ℝ] W) :
     tmulConj W' (f.baseChangeComplex u) = f.baseChangeComplex (tmulConj W u) :=
   tmulConj_baseChange f.toLinearMap u
@@ -304,8 +323,9 @@ end ContinuousLinearMap
 
 namespace ContinuousLinearEquiv
 
-/-- Complex base change `c ⊗ₜ w ↦ c ⊗ₜ e w` of a continuous `ℝ`-linear equivalence `e : W ≃L[ℝ] W'`,
-as a continuous `ℂ`-linear equivalence `ℂ ⊗[ℝ] W ≃L[ℂ] ℂ ⊗[ℝ] W'`. -/
+/-- Complex base change $`c \otimes w \mapsto c \otimes e(w)` of a continuous $`\mathbb{R}`-linear
+equivalence {lean}`e : W ≃L[ℝ] W'`, as a continuous $`\mathbb{C}`-linear equivalence
+{lean}`ℂ ⊗[ℝ] W ≃L[ℂ] ℂ ⊗[ℝ] W'`. -/
 def baseChangeComplex (e : W ≃L[ℝ] W') : ℂ ⊗[ℝ] W ≃L[ℂ] ℂ ⊗[ℝ] W' :=
   ofContinuousLinearMap e.toContinuousLinearMap.baseChangeComplex
     e.symm.toContinuousLinearMap.baseChangeComplex
@@ -541,12 +561,12 @@ private theorem compactDual_continuous_extension : Continuous (compactDualExtens
     smul_eq_mul, Complex.ofReal_add]
 
 /-- The complexification of the real compact-convergence dual is continuously complex-linearly
-isomorphic to the complex compact-convergence dual of the complexification. It sends `c ⊗ f`
-to the complex-linear functional determined by `z ⊗ x ↦ c * z * f x`. Its inverse takes the real
-and imaginary parts of restriction to `1 ⊗ E` as the two tensor coefficients. Both duals have their
-native
-compact-convergence topologies, and both complexifications carry any compatible real/imaginary
-product topology. No norm, completeness or finite-dimensionality assumption on `E` is needed. -/
+isomorphic to the complex compact-convergence dual of the complexification. It sends $`c \otimes f`
+to the complex-linear functional determined by $`z \otimes x \mapsto c \cdot z \cdot f(x)`. Its
+inverse takes the real and imaginary parts of restriction to $`1 \otimes E` as the two tensor
+coefficients. Both duals have their native compact-convergence topologies, and both
+complexifications carry any compatible real/imaginary product topology. No norm, completeness or
+finite-dimensionality assumption on {lean}`E` is needed. -/
 def complexificationCompactDualEquiv : (ℂ ⊗[ℝ] (E →L_c[ℝ] ℝ)) ≃L[ℂ]
     ((ℂ ⊗[ℝ] E) →L_c[ℂ] ℂ) where
   toFun := compactDualExtension E
@@ -615,7 +635,7 @@ def compactDualConjCLE : ((ℂ ⊗[ℝ] E) →L_c[ℂ] ℂ) ≃L⋆[ℂ] ((ℂ �
     compactDualConjCLE E A v = star (A (tmulConj E v)) := by
   simp [compactDualConjCLE, ContinuousLinearEquiv.compactConvergenceCLMCongrSL_apply]
 
-/-- Applying `compactDualConjCLE E` twice returns the original functional. -/
+/-- Applying {lean}`compactDualConjCLE E` twice returns the original functional. -/
 theorem compactDualConjCLE_involutive : Function.Involutive (compactDualConjCLE E) := by
   intro A
   ext v
@@ -829,7 +849,7 @@ theorem complexificationEquivOfIsMaximalTotallyReal_tmul (f : W →L[ℝ] V)
     complexificationEquivOfIsMaximalTotallyReal_toLinearEquiv, IsBaseChange.equiv_tmul,
     ContinuousLinearMap.coe_coe]
 
-/-- The equivalence is the canonical continuous complex-linear extension of `f`. -/
+/-- The equivalence is the canonical continuous complex-linear extension of {lean}`f`. -/
 theorem complexificationEquivOfIsMaximalTotallyReal_apply [ContinuousConstSMul ℂ V] (f : W →L[ℝ] V)
     (hf : Function.Injective f)
     (hmax : IsMaximalTotallyReal ((LinearMap.lsmul ℂ V Complex.I).restrictScalars ℝ)
@@ -866,8 +886,8 @@ private def homComplexificationRestriction
     Complex.I ⊗ₜ[ℝ]
       (imaginaryPartCLM D).comp ((A.restrictScalars ℝ).comp (oneTmulCLM W))
 
-/-- Forgetting continuity and transporting along `TauCeti.tensorEquivComplexification`, the
-forward comparison is `TauCeti.Complexification.linearMapEquiv`. -/
+/-- Forgetting continuity and transporting along {name}`TauCeti.tensorEquivComplexification`, the
+forward comparison is {name}`TauCeti.Complexification.linearMapEquiv`. -/
 private theorem arrowCongr_homComplexificationForward (u : ℂ ⊗[ℝ] (W →L[ℝ] D)) :
     (tensorEquivComplexification W).arrowCongr (tensorEquivComplexification D)
         (homComplexificationForward u : (ℂ ⊗[ℝ] W) →ₗ[ℂ] (ℂ ⊗[ℝ] D)) =
@@ -875,8 +895,8 @@ private theorem arrowCongr_homComplexificationForward (u : ℂ ⊗[ℝ] (W →L[
         (tensorEquivComplexification _ u)) := by
   simp [homComplexificationForward, Complexification.linearMapEquiv_apply]
 
-/-- Forgetting continuity and transporting along `TauCeti.tensorEquivComplexification`, the
-restriction is the inverse of `TauCeti.Complexification.linearMapEquiv`. -/
+/-- Forgetting continuity and transporting along {name}`TauCeti.tensorEquivComplexification`, the
+restriction is the inverse of {name}`TauCeti.Complexification.linearMapEquiv`. -/
 private theorem complexify_coeLM_homComplexificationRestriction
     (A : (ℂ ⊗[ℝ] W) →L[ℂ] (ℂ ⊗[ℝ] D)) :
     (ContinuousLinearMap.coeLM ℝ).complexify
@@ -888,7 +908,7 @@ private theorem complexify_coeLM_homComplexificationRestriction
 
 /-- The intrinsic scalar-extension comparison on continuous real Hom. It is complex-linear
 on the literal tensor and Hom fibres, with no norms or bundle frames; its algebraic laws come
-from `TauCeti.Complexification.linearMapEquiv`. -/
+from {name}`TauCeti.Complexification.linearMapEquiv`. -/
 def homComplexificationLinearEquiv : (ℂ ⊗[ℝ] (W →L[ℝ] D)) ≃ₗ[ℂ]
     ((ℂ ⊗[ℝ] W) →L[ℂ] (ℂ ⊗[ℝ] D)) where
   toFun := homComplexificationForward
@@ -930,8 +950,8 @@ private theorem homComplexificationLinearEquiv_symm_apply_eq
     (A : (ℂ ⊗[ℝ] W) →L[ℂ] (ℂ ⊗[ℝ] D)) :
     homComplexificationLinearEquiv.symm A = homComplexificationRestriction A := (rfl)
 
-/-- Forgetting continuity and transporting along `TauCeti.tensorEquivComplexification`, the
-intrinsic Hom comparison is `TauCeti.Complexification.linearMapEquiv`. -/
+/-- Forgetting continuity and transporting along {name}`TauCeti.tensorEquivComplexification`, the
+intrinsic Hom comparison is {name}`TauCeti.Complexification.linearMapEquiv`. -/
 theorem arrowCongr_homComplexificationLinearEquiv_apply (u : ℂ ⊗[ℝ] (W →L[ℝ] D)) :
     (tensorEquivComplexification W).arrowCongr (tensorEquivComplexification D)
         (homComplexificationLinearEquiv u : (ℂ ⊗[ℝ] W) →ₗ[ℂ] (ℂ ⊗[ℝ] D)) =
@@ -939,9 +959,9 @@ theorem arrowCongr_homComplexificationLinearEquiv_apply (u : ℂ ⊗[ℝ] (W →
         (tensorEquivComplexification _ u)) := by
   rw [homComplexificationLinearEquiv_apply_eq, arrowCongr_homComplexificationForward]
 
-/-- Forgetting continuity and transporting along `TauCeti.tensorEquivComplexification`, the
+/-- Forgetting continuity and transporting along {name}`TauCeti.tensorEquivComplexification`, the
 inverse of the intrinsic Hom comparison is the inverse of
-`TauCeti.Complexification.linearMapEquiv`. -/
+{name}`TauCeti.Complexification.linearMapEquiv`. -/
 theorem complexify_coeLM_homComplexificationLinearEquiv_symm_apply
     (A : (ℂ ⊗[ℝ] W) →L[ℂ] (ℂ ⊗[ℝ] D)) :
     (ContinuousLinearMap.coeLM ℝ).complexify
@@ -952,7 +972,7 @@ theorem complexify_coeLM_homComplexificationLinearEquiv_symm_apply
     complexify_coeLM_homComplexificationRestriction]
 
 /-- Forgetting continuity, the intrinsic Hom comparison is the canonical map
-`LinearMap.tensorProduct` on the underlying linear maps. -/
+{name}`LinearMap.tensorProduct` on the underlying linear maps. -/
 theorem coe_homComplexificationLinearEquiv_apply (u : ℂ ⊗[ℝ] (W →L[ℝ] D)) :
     (homComplexificationLinearEquiv u : (ℂ ⊗[ℝ] W) →ₗ[ℂ] (ℂ ⊗[ℝ] D)) =
       LinearMap.tensorProduct ℝ ℂ W D ((ContinuousLinearMap.coeLM ℝ).baseChange ℂ u) :=

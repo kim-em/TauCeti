@@ -9,48 +9,53 @@ public import Mathlib.Topology.Algebra.MulAction
 public import Mathlib.Topology.IsLocalHomeomorph
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient
 import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit-space charts from slices
 
-Let a group `G` act on a topological space `X`, and let `σ : S → X` be a map from a topological
-space `S`, thought of as a slice. The **slice map** `(g, s) ↦ g • σ s : G × S → X` sweeps the
-slice along the orbits of the action. If the slice map is injective on `G × U`, then distinct points
-of `U` lie in distinct orbits (`TauCeti.MulAction.injOn_quotientMk_slice`). Suppose moreover that
-`U ⊆ S` is open and that the slice map is a local homeomorphism on `G × U`. Then:
+Let a group $`G` act on a topological space $`X`, and let $`\sigma : S \to X` be a map from a
+topological space $`S`, thought of as a slice. The *slice map*
+$`(g, s) \mapsto g \cdot \sigma s : G \times S \to X` sweeps the slice along the orbits of the
+action. If the slice map is injective on $`G \times U`, then distinct points of $`U` lie in distinct
+orbits ({name}`TauCeti.MulAction.injOn_quotientMk_slice`). Suppose moreover that $`U \subseteq S` is
+open and that the slice map is a local homeomorphism on $`G \times U`. Then:
 
-* its restriction to `G × U` is an open embedding into `X`, so it identifies `G × U` with an open
-  invariant neighbourhood of the orbits through `σ '' U`
-  (`TauCeti.MulAction.isOpenEmbedding_smul_slice`);
-* `s ↦ [σ s]` is an open embedding of `U` into the orbit space `X ⧸ G`
-  (`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`).
+* its restriction to $`G \times U` is an open embedding into $`X`, so it identifies $`G \times U`
+  with an open invariant neighbourhood of the orbits through $`\sigma '' U`
+  ({forward}`TauCeti.MulAction.isOpenEmbedding_smul_slice`);
+* $`s \mapsto [\sigma s]` is an open embedding of $`U` into the orbit space $`X / G`
+  ({forward}`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`).
 
-Without injectivity, a local homeomorphism on `G × U` still makes `s ↦ [σ s]` an open map from
-`U` to `X ⧸ G` (`TauCeti.MulAction.isOpenMap_quotientMk_slice`). This is the chart of an orbit
-space with finite isotropy, where the points of `U` on one orbit form an orbit of the finite
-stabilizer.
+Without injectivity, a local homeomorphism on $`G \times U` still makes $`s \mapsto [\sigma s]` an
+open map from $`U` to $`X / G` ({forward}`TauCeti.MulAction.isOpenMap_quotientMk_slice`). This is
+the chart of an orbit space with finite isotropy, where the points of $`U` on one orbit form an
+orbit of the finite stabilizer.
 
-These are the charts of the orbit space of a free proper action of a Lie group: the inverse
-function theorem makes the slice map of a transverse slice a local diffeomorphism near `(1, s₀)`
-(`TauCeti.isLocalDiffeomorphAt_smul_slice_iff`), properness makes it injective on `G × U` after
-shrinking the slice, and the smoothness of the transitions between these charts is
-`TauCeti.exists_contMDiffAt_quotientMk_slice_eq_iff`. No properness, separation or smoothness is
-used in this file.
+These are the charts of the orbit space of a free proper action of a Lie group: the inverse function
+theorem makes the slice map of a transverse slice a local diffeomorphism near $`(1, s_0)`
+({name (scope := "TauCeti.Geometry.Manifold.GroupAction.TransverseSlice")}`TauCeti.isLocalDiffeomorphAt_smul_slice_iff`),
+properness makes it injective on $`G \times U` after shrinking the slice, and the smoothness of the
+transitions between these charts is
+{name (scope := "TauCeti.Geometry.Manifold.GroupAction.Slice.Chart")}`TauCeti.exists_contMDiffAt_quotientMk_slice_eq_iff`.
+No properness, separation or smoothness is used in this file.
 
 For a topological group acting continuously, the two hypotheses of these theorems hold near a point
-`x` of a slice `T ⊆ X` that has a local gauge fixing at `x`, a map `g` to `G`, continuous near `x`
-with `g x = 1`, moving every point `y` near `x` into `T` by `g y`, provided that `T` meets the
-orbits near `x` at most once and freely
-(`TauCeti.MulAction.exists_isOpen_injOn_isLocalHomeomorphOn_smul_slice`). The local inverse of the
-slice map near `u • s` is `z ↦ (u * (g w)⁻¹, g w • w)` with `w = u⁻¹ • z`. This is the form in which
-the slice theorem arises in gauge theory, where `g` comes from solving the gauge-fixing equation by
-the inverse function theorem.
+$`x` of a slice $`T \subseteq X` that has a local gauge fixing at $`x`, a map $`g` to $`G`,
+continuous near $`x` with $`g(x) = 1`, moving every point $`y` near $`x` into $`T` by $`g(y)`,
+provided that $`T` meets the orbits near $`x` at most once and freely
+({forward}`TauCeti.MulAction.exists_isOpen_injOn_isLocalHomeomorphOn_smul_slice`). The local inverse
+of the slice map near $`u \cdot s` is $`z \mapsto (u \cdot g(w)^{-1}, g(w) \cdot w)` with
+$`w = u^{-1} \cdot z`. This is the form in which the slice theorem arises in gauge theory, where
+$`g` comes from solving the gauge-fixing equation by the inverse function theorem.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, proof of Theorem 21.10
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, proof of Theorem 21.10
   (the quotient manifold theorem).
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto, 2003, proof of
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto, 2003, proof of
   Theorem 1.21.
 -/
 
@@ -66,15 +71,16 @@ variable {S : Type*} {σ : S → X} {U : Set S}
 
 variable [TopologicalSpace G] [TopologicalSpace X] [TopologicalSpace S]
 
-/-- A slice `σ` is continuous when its slice map `(g, s) ↦ g • σ s` is, being its restriction to
-`{1} × S`. -/
+/-- A slice {lean}`σ` is continuous when its slice map $`(g, s) \mapsto g \cdot \sigma s` is, being
+its restriction to {lean}`({1} : Set G) ×ˢ (Set.univ : Set S)`. -/
 theorem continuous_of_continuous_smul_slice (hΦ : Continuous fun p : G × S ↦ p.1 • σ p.2) :
     Continuous σ := by
   simpa only [Function.comp_def, one_smul] using hΦ.comp (Continuous.prodMk_right (1 : G))
 
-/-- **Slice maps parametrize open invariant neighbourhoods of orbits.** If the slice map
-`(g, s) ↦ g • σ s` is injective on `G × U` and a local homeomorphism there, for an open set `U`,
-then its restriction to `G × U` is an open embedding into `X`. -/
+/-- *Slice maps parametrize open invariant neighbourhoods of orbits.* If the slice map
+$`(g, s) \mapsto g \cdot \sigma s` is injective on $`G \times U` and a local homeomorphism there,
+for an open set {lean}`U`, then its restriction to $`G \times U` is an open embedding into
+{lean}`X`. -/
 theorem isOpenEmbedding_smul_slice (hU : IsOpen U)
     (hinj : InjOn (fun p : G × S ↦ p.1 • σ p.2) (univ ×ˢ U))
     (hloc : IsLocalHomeomorphOn (fun p : G × S ↦ p.1 • σ p.2) (univ ×ˢ U)) :
@@ -93,10 +99,11 @@ theorem isOpenEmbedding_smul_slice (hU : IsOpen U)
     have h1 := (hloc.mono (image_subset_iff.2 fun p _ ↦ hmaps p)).isOpen_image hW'
     rwa [image_image] at h1
 
-/-- **Slices map open sets to open sets of orbits.** If the slice map `(g, s) ↦ g • σ s` is a local
-homeomorphism on `G × U`, for an open set `U`, then `s ↦ [σ s]` is an open map from `U` to the
-orbit space `X ⧸ G`: the orbits through an open subset `W` of `U` pull back to the image of the
-open set `G × W` under the slice map. No injectivity is needed. -/
+/-- *Slices map open sets to open sets of orbits.* If the slice map
+$`(g, s) \mapsto g \cdot \sigma s` is a local homeomorphism on $`G \times U`, for an open set
+{lean}`U`, then $`s \mapsto [\sigma s]` is an open map from {lean}`U` to the orbit space $`X / G`:
+the orbits through an open subset $`W` of {lean}`U` pull back to the image of the open set
+$`G \times W` under the slice map. No injectivity is needed. -/
 theorem isOpenMap_quotientMk_slice (hU : IsOpen U)
     (hloc : IsLocalHomeomorphOn (fun p : G × S ↦ p.1 • σ p.2) (univ ×ˢ U)) :
     IsOpenMap fun s : U ↦ Quotient.mk (MulAction.orbitRel G X) (σ s) := by
@@ -116,10 +123,11 @@ theorem isOpenMap_quotientMk_slice (hU : IsOpen U)
     (isOpen_univ.prod hT) using 1
   exact hpre
 
-/-- **Quotient charts from slices.** If the slice map `(g, s) ↦ g • σ s` is injective on `G × U`
-and a local homeomorphism there, for an open set `U`, then `s ↦ [σ s]` is an open embedding of `U`
-into the orbit space `X ⧸ G`: distinct points of `U` lie in distinct orbits, and the orbits
-through an open subset of `U` form an open subset of `X ⧸ G`. -/
+/-- *Quotient charts from slices.* If the slice map $`(g, s) \mapsto g \cdot \sigma s` is injective
+on $`G \times U` and a local homeomorphism there, for an open set {lean}`U`, then
+$`s \mapsto [\sigma s]` is an open embedding of {lean}`U` into the orbit space $`X / G`: distinct
+points of {lean}`U` lie in distinct orbits, and the orbits through an open subset of {lean}`U` form
+an open subset of $`X / G`. -/
 theorem isOpenEmbedding_quotientMk_slice (hU : IsOpen U)
     (hinj : InjOn (fun p : G × S ↦ p.1 • σ p.2) (univ ×ˢ U))
     (hloc : IsLocalHomeomorphOn (fun p : G × S ↦ p.1 • σ p.2) (univ ×ˢ U)) :
@@ -141,18 +149,19 @@ section GaugeFixing
 
 variable [IsTopologicalGroup G] [ContinuousSMul G X] {T : Set X} {x : X}
 
-/-- **Tubes over a slice with a local gauge fixing.** Let a topological group `G` act continuously
-on `X`, and let `T ⊆ X` be a slice through `x ∈ T`. Suppose that
+/-- *Tubes over a slice with a local gauge fixing.* Let a topological group {lean}`G` act
+continuously on {lean}`X`, and let $`T \subseteq X` be a slice through $`x \in T`. Suppose that
 
-* `T` has a local gauge fixing at `x`: a map `g : X → G`, continuous on a neighbourhood `W` of `x`
-  with `g x = 1`, such that `g y • y ∈ T` for every `y ∈ W`;
-* `T` meets the orbits near `x` at most once, and freely: on some neighbourhood `V` of `x`,
-  `u • y = y'` with `y, y' ∈ T ∩ V` forces `u = 1`.
+* {lean}`T` has a local gauge fixing at {lean}`x`: a map $`g : X \to G`, continuous on a
+  neighbourhood {lean}`W` of {lean}`x` with {lean}`g x = 1`, such that $`g y \cdot y \in T` for
+  every $`y \in W`;
+* {lean}`T` meets the orbits near {lean}`x` at most once, and freely: on some neighbourhood $`V` of
+  {lean}`x`, $`u \cdot y = y'` with $`y, y' \in T \cap V` forces $`u = 1`.
 
-Then for some open neighbourhood `U` of `x` in `T`, the slice map `(u, s) ↦ u • s : G × T → X` is
-injective and a local homeomorphism on `G × U`. These are the hypotheses of
-`TauCeti.MulAction.isOpenEmbedding_smul_slice` and
-`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`. -/
+Then for some open neighbourhood $`U` of {lean}`x` in {lean}`T`, the slice map
+$`(u, s) \mapsto u \cdot s : G \times T \to X` is injective and a local homeomorphism on
+$`G \times U`. These are the hypotheses of {name}`TauCeti.MulAction.isOpenEmbedding_smul_slice` and
+{name}`TauCeti.MulAction.isOpenEmbedding_quotientMk_slice`. -/
 theorem exists_isOpen_injOn_isLocalHomeomorphOn_smul_slice (hx : x ∈ T) {W : Set X}
     (hW : W ∈ 𝓝 x) {g : X → G} (hg : ContinuousOn g W) (hgx : g x = 1)
     (hgT : ∀ y ∈ W, g y • y ∈ T)

@@ -16,56 +16,61 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.DualRank
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.FixedPoints
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 public import TauCeti.Topology.Algebra.GroupAction.QuotientAddGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The two-term Euler formula for pro-`p` groups
+# The two-term Euler formula for pro-$`p` groups
 
-Let `G` be a topologically finitely generated pro-`p` group whose second cohomology vanishes on
-the trivial modules of order `p`; a group with `cd_p G ≤ 1` is one, and so is a free pro-`p` group
-of finite rank. For a finite discrete `p`-primary `G`-module `M` the two-term Euler characteristic
-`|H⁰(G, M)| / |H¹(G, M)|` is multiplicative in the order of `M`:
+Let $`G` be a topologically finitely generated pro-$`p` group whose second cohomology vanishes on
+the trivial modules of order $`p`; a group with $`cd_p G \le 1` is one, and so is a free pro-$`p`
+group of finite rank. For a finite discrete $`p`-primary $`G`-module $`M` the two-term Euler
+characteristic $`|H^0(G, M)| / |H^1(G, M)|` is multiplicative in the order of $`M`:
 
-```text
+```
 |H¹(G, M)| * |M| = |H⁰(G, M)| * |M| ^ d(G),
 ```
 
-where `d(G)` is the topological generator rank. For `M = 𝔽_p` this is `|H¹(G, 𝔽_p)| = p ^ d(G)`,
-the count of generators through the continuous dual (`TauCeti.IsProP.natCard_H1_of_natCard_eq`);
-the general case follows by induction on `|M|` along the trivial filtration of
-`TauCeti.exists_addSubgroup_natCard_eq_invariant_of_isProP`, each step being the six-term exact
-sequence `0 → H⁰(N) → H⁰(M) → H⁰(M ⧸ N) → H¹(N) → H¹(M) → H¹(M ⧸ N) → H²(N) = 0` of the explicit
-long exact sequence, read through the alternating identity
-`AddMonoidHom.card_mul_card_mul_card_of_exact`.
+where $`d(G)` is the topological generator rank. For $`M = \mathbb{F}_p` this is
+$`|H^1(G, \mathbb{F}_p)| = p^d(G)`, the count of generators through the continuous dual
+({forward}`TauCeti.IsProP.natCard_H1_of_natCard_eq`); the general case follows by induction on
+$`|M|` along the trivial filtration of
+{name}`TauCeti.exists_addSubgroup_natCard_eq_invariant_of_isProP`, each step being the six-term
+exact sequence
+$`0 \to H^0(N) \to H^0(M) \to H^0(M / N) \to H^1(N) \to H^1(M) \to H^1(M / N) \to H^2(N) = 0` of the
+explicit long exact sequence, read through the alternating identity
+{name}`AddMonoidHom.card_mul_card_mul_card_of_exact`.
 
-Applied to the permutation module `Coind_U^G 𝔽_p` of an open subgroup `U`, which has order
-`p ^ [G : U]`, Shapiro's lemma turns the identity into the **two-term Euler formula**
+Applied to the permutation module $`\operatorname{Coind}_U^G \mathbb{F}_p` of an open subgroup $`U`,
+which has order $`p^{[G : U]}`, Shapiro's lemma turns the identity into the *two-term Euler formula*
 
-```text
+```
 d(U) + [G : U] = 1 + [G : U] * d(G),   that is   1 - d(U) = [G : U] * (1 - d(G)) in ℤ,
 ```
 
-the case `cd_p G ≤ 1` of the Euler characteristic formula `χ(U) = [G : U] * χ(G)`. For a free
-pro-`p` group of finite rank it becomes the Schreier index formula for the generator rank of an
-open subgroup, `TauCeti.Topology.Algebra.Group.Profinite.Free.OpenSubgroup`.
+the case $`cd_p G \le 1` of the Euler characteristic formula $`\chi(U) = [G : U] \cdot \chi(G)`. For
+a free pro-$`p` group of finite rank it becomes the Schreier index formula for the generator rank of
+an open subgroup, {module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Free.OpenSubgroup`.
 
 ## Main results
 
-* `TauCeti.IsProP.natCard_H1_of_natCard_eq`: `|H¹(G, A)| = p ^ d(G)` for a trivial module `A` of
-  order `p`.
-* `TauCeti.IsProP.natCard_H1_mul_natCard`: the multiplicative Euler identity
-  `|H¹(G, M)| * |M| = |H⁰(G, M)| * |M| ^ d(G)`.
-* `TauCeti.IsProP.topologicalGeneratorRankNat_add_index` and
-  `TauCeti.IsProP.one_sub_topologicalGeneratorRankNat_eq`: the two-term Euler formula for an open
-  subgroup, in `ℕ` and in `ℤ`.
-* `TauCeti.CohomologicalDimensionLE.natCard_H1_mul_natCard`,
-  `TauCeti.CohomologicalDimensionLE.topologicalGeneratorRankNat_add_index`: the same under the
-  hypothesis `cd_p G ≤ 1`.
+* {forward}`TauCeti.IsProP.natCard_H1_of_natCard_eq`: $`|H^1(G, A)| = p^d(G)` for a trivial module
+  $`A` of order $`p`.
+* {forward}`TauCeti.IsProP.natCard_H1_mul_natCard`: the multiplicative Euler identity
+  $`|H^1(G, M)| \cdot |M| = |H^0(G, M)| \cdot |M|^d(G)`.
+* {forward}`TauCeti.IsProP.topologicalGeneratorRankNat_add_index` and
+  {forward}`TauCeti.IsProP.one_sub_topologicalGeneratorRankNat_eq`: the two-term Euler formula for
+  an open subgroup, in $`\mathbb{N}` and in $`\mathbb{Z}`.
+* {forward}`TauCeti.CohomologicalDimensionLE.natCard_H1_mul_natCard`,
+  {forward}`TauCeti.CohomologicalDimensionLE.topologicalGeneratorRankNat_add_index`: the same under
+  the hypothesis $`cd_p G \le 1`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §4.1 and §4.2.
-* H. Koch, *Galois Theory of `p`-Extensions*, §5.4 and Example 6.3.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., (3.3.2) and
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §4.1 and §4.2.
+* H. Koch, _Galois Theory of $`p`-Extensions_, §5.4 and Example 6.3.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., (3.3.2) and
   Ch. III §9.
 -/
 
@@ -84,10 +89,10 @@ namespace IsProP
 
 section DegreeOne
 
-/-- **`H¹` with trivial coefficients of order `p` counts generators.** For a topologically finitely
-generated profinite pro-`p` group `G` and a discrete module `A` of order `p` with trivial action,
-`H¹(G, A)` has `p ^ d(G)` elements: it is the group of continuous characters `G → A`, and the
-additive group `A` is isomorphic to `ZMod p`. -/
+/-- *$`H^1` with trivial coefficients of order {lean}`p` counts generators.* For a topologically
+finitely generated profinite pro-{lean}`p` group {lean}`G` and a discrete module {lean}`A` of order
+{lean}`p` with trivial action, $`H^1(G, A)` has $`p^d(G)` elements: it is the group of continuous
+characters $`G \to A`, and the additive group {lean}`A` is isomorphic to {lean}`ZMod p`. -/
 theorem natCard_H1_of_natCard_eq (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     {A : Type v} [AddCommGroup A] [TopologicalSpace A] [DiscreteTopology A]
     [DistribMulAction G A] [ContinuousSMul G A] (hA : Nat.card A = p)
@@ -119,17 +124,18 @@ variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     (∀ (g : G) (a : A), g • a = a) → Subsingleton (H2 G A))
 include hG hfg h2
 
-/-- **The Euler characteristic of a finite `p`-primary module is multiplicative in its order.** Let
-`G` be a topologically finitely generated profinite pro-`p` group whose explicit `H²` vanishes on
-the discrete modules of order `p` with trivial action. Then for every finite discrete `p`-primary
-`G`-module `M`,
+/-- *The Euler characteristic of a finite {lean}`p`-primary module is multiplicative in its order.*
+Let {lean}`G` be a topologically finitely generated profinite pro-{lean}`p` group whose explicit
+$`H^2` vanishes on the discrete modules of order {lean}`p` with trivial action. Then for every
+finite discrete {lean}`p`-primary {lean}`G`-module {lean}`M`,
 
-```text
+```
 |H¹(G, M)| * |M| = |H⁰(G, M)| * |M| ^ d(G).
 ```
 
-For `M` of order `p` with trivial action this is `|H¹(G, M)| = p ^ d(G)`; in general it is the
-additivity of the Euler characteristic `|H⁰| / |H¹|` along the trivial filtration of `M`. -/
+For {lean}`M` of order {lean}`p` with trivial action this is $`|H^1(G, M)| = p^d(G)`; in general it
+is the additivity of the Euler characteristic $`|H^0| / |H^1|` along the trivial filtration of
+{lean}`M`. -/
 theorem natCard_H1_mul_natCard (M : Type v) [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M] [Finite M]
     (hM : IsAddPGroup p M) :
@@ -209,13 +215,15 @@ variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     (∀ (g : G) (a : A), g • a = a) → Subsingleton (H2 G A))
 include hG hfg h2
 
-/-- **The two-term Euler formula.** Let `G` be a topologically finitely generated profinite pro-`p`
-group whose explicit `H²` vanishes on the discrete modules of order `p` with trivial action, and
-let `U` be an open subgroup. Then `d(U) + [G : U] = 1 + [G : U] * d(G)`, the natural-number form
-of `1 - d(U) = [G : U] * (1 - d(G))`.
+/-- *The two-term Euler formula.* Let {lean}`G` be a topologically finitely generated profinite
+pro-{lean}`p` group whose explicit $`H^2` vanishes on the discrete modules of order {lean}`p` with
+trivial action, and let {lean}`U` be an open subgroup. Then
+$`d(U) + [G : U] = 1 + [G : U] \cdot d(G)`, the natural-number form of
+$`1 - d(U) = [G : U] \cdot (1 - d(G))`.
 
-The proof applies `TauCeti.IsProP.natCard_H1_mul_natCard` to the permutation module
-`Coind_U^G 𝔽_p`, of order `p ^ [G : U]`, and reads both sides through Shapiro's lemma. -/
+The proof applies {name}`TauCeti.IsProP.natCard_H1_mul_natCard` to the permutation module
+$`\operatorname{Coind}_U^G \mathbb{F}_p`, of order $`p^{[G : U]}`, and reads both sides through
+Shapiro's lemma. -/
 theorem topologicalGeneratorRankNat_add_index (U : OpenSubgroup G) :
     topologicalGeneratorRankNat U.toSubgroup (hfg.of_openSubgroup U) + U.toSubgroup.index =
       1 + U.toSubgroup.index * topologicalGeneratorRankNat G hfg := by
@@ -242,8 +250,9 @@ theorem topologicalGeneratorRankNat_add_index (U : OpenSubgroup G) :
   have := Nat.pow_right_injective hp.out.two_le key
   omega
 
-/-- **The two-term Euler formula, in `ℤ`.** Under the hypotheses of
-`TauCeti.IsProP.topologicalGeneratorRankNat_add_index`, `1 - d(U) = [G : U] * (1 - d(G))`. -/
+/-- *The two-term Euler formula, in $`\mathbb{Z}`.* Under the hypotheses of
+{name}`TauCeti.IsProP.topologicalGeneratorRankNat_add_index`,
+$`1 - d(U) = [G : U] \cdot (1 - d(G))`. -/
 theorem one_sub_topologicalGeneratorRankNat_eq (U : OpenSubgroup G) :
     (1 : ℤ) - topologicalGeneratorRankNat U.toSubgroup (hfg.of_openSubgroup U) =
       U.toSubgroup.index * (1 - topologicalGeneratorRankNat G hfg) := by
@@ -261,9 +270,10 @@ variable (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
   (hcd : CohomologicalDimensionLE.{u} p G 1)
 include hG hfg hcd
 
-/-- **The Euler characteristic of a finite `p`-primary module under `cd_p G ≤ 1`.** For a
-topologically finitely generated profinite pro-`p` group `G` with `cd_p G ≤ 1` and a finite
-discrete `p`-primary `G`-module `M`, `|H¹(G, M)| * |M| = |H⁰(G, M)| * |M| ^ d(G)`. -/
+/-- *The Euler characteristic of a finite {lean}`p`-primary module under $`cd_p G \le 1`.* For a
+topologically finitely generated profinite pro-{lean}`p` group {lean}`G` with $`cd_p G \le 1` and a
+finite discrete {lean}`p`-primary {lean}`G`-module {lean}`M`,
+$`|H^1(G, M)| \cdot |M| = |H^0(G, M)| \cdot |M|^d(G)`. -/
 theorem natCard_H1_mul_natCard (M : Type u) [AddCommGroup M] [TopologicalSpace M]
     [DiscreteTopology M] [DistribMulAction G M] [ContinuousSMul G M] [Finite M]
     (hM : IsAddPGroup p M) :
@@ -272,18 +282,18 @@ theorem natCard_H1_mul_natCard (M : Type u) [AddCommGroup M] [TopologicalSpace M
   hG.natCard_H1_mul_natCard hfg (fun A _ _ _ _ _ _ hA _ ↦ hcd.subsingleton_H2 A
     (IsAddPGroup.of_card (hA.trans (pow_one p).symm))) M hM
 
-/-- **The two-term Euler formula under `cd_p G ≤ 1`.** For a topologically finitely generated
-profinite pro-`p` group `G` with `cd_p G ≤ 1` and an open subgroup `U`,
-`d(U) + [G : U] = 1 + [G : U] * d(G)`. -/
+/-- *The two-term Euler formula under $`cd_p G \le 1`.* For a topologically finitely generated
+profinite pro-{lean}`p` group {lean}`G` with $`cd_p G \le 1` and an open subgroup {lean}`U`,
+$`d(U) + [G : U] = 1 + [G : U] \cdot d(G)`. -/
 theorem topologicalGeneratorRankNat_add_index (U : OpenSubgroup G) :
     topologicalGeneratorRankNat U.toSubgroup (hfg.of_openSubgroup U) + U.toSubgroup.index =
       1 + U.toSubgroup.index * topologicalGeneratorRankNat G hfg :=
   hG.topologicalGeneratorRankNat_add_index hfg (fun A _ _ _ _ _ _ hA _ ↦ hcd.subsingleton_H2 A
     (IsAddPGroup.of_card (hA.trans (pow_one p).symm))) U
 
-/-- **The two-term Euler formula under `cd_p G ≤ 1`, in `ℤ`:** `1 - d(U) = [G : U] * (1 - d(G))`
-for an open subgroup `U` of a topologically finitely generated profinite pro-`p` group with
-`cd_p G ≤ 1`. -/
+/-- *The two-term Euler formula under $`cd_p G \le 1`, in $`\mathbb{Z}`:*
+$`1 - d(U) = [G : U] \cdot (1 - d(G))` for an open subgroup {lean}`U` of a topologically finitely
+generated profinite pro-{lean}`p` group with $`cd_p G \le 1`. -/
 theorem one_sub_topologicalGeneratorRankNat_eq (U : OpenSubgroup G) :
     (1 : ℤ) - topologicalGeneratorRankNat U.toSubgroup (hfg.of_openSubgroup U) =
       U.toSubgroup.index * (1 - topologicalGeneratorRankNat G hfg) :=

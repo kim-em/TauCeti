@@ -10,6 +10,8 @@ import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Cayley
 import TauCeti.LinearAlgebra.Matrix.Triangular.Cayley
 import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Approximation in graded unitary unipotent groups
 
@@ -18,11 +20,14 @@ is block unitriangular and has determinant one, so the parametrization is polyno
 over a topological ring whose units are not open. This gives density of the rational group over
 the finite adeles, where approximation inside an open level is needed for Bessel periods.
 
-The density statement corresponds to `New.besselU_dense` in
-`New/Spanning/Unfolding/BesselLevelStructure.lean` of [lsernau/grh-lean at `72fead1`][short-proof].
+The density statement corresponds to [New.besselU\_dense][besselU-dense] in
+[New/Spanning/Unfolding/BesselLevelStructure.lean][short-proof] of lsernau/grh-lean at
+commit [72fead1][grh-commit].
 The proof here uses Cayley coordinates instead of generation by Eichler transformations.
 
+[besselU-dense]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean#L702
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public noncomputable section
@@ -159,9 +164,9 @@ private theorem continuous_gradedCayleyParam {N N' : S} (hN : N * N' = 1) (hNsta
   simpa only [Function.comp_def, gradedCayleyParam_val_eq_adjugate, Pi.sub_apply, Pi.add_apply]
     using (continuous_const.sub hI).matrix_mul ((continuous_const.add hI).matrix_adjugate)
 
-/-- A dense involution-preserving map is dense on the unipotent groups of a nondegenerate
-graded Hermitian form (`N` a self-adjoint unit) if `2` is invertible in the target. The target
-need not have open units, and `2` need not be invertible in the source. -/
+/-- A dense involution-preserving map is dense on the unipotent groups of a nondegenerate graded
+Hermitian form ({lean}`N` a self-adjoint unit) if $`2` is invertible in the target. The target need
+not have open units, and $`2` need not be invertible in the source. -/
 theorem denseRange_gradedUnipotent_map {N : R}
     (f : R →+* S) (hf : DenseRange f) (hfstar : ∀ a, f (star a) = star (f a))
     (h2 : IsUnit (2 : S)) (hN : IsUnit N) (hNstar : star N = N) :

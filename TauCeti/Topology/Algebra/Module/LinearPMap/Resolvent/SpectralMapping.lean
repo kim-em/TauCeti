@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Shift
 public import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral mapping for the resolvent of a partial linear map
 
-At a resolvent point `z` of a partial linear map `A`, another scalar `w` is a
-resolvent point precisely when `1 - (z - w) • A.resolvent z` is invertible.
-This gives spectral mapping for the continuous operator `A.resolvent z`: for
-a unit `u` over a commutative ring, `↑u` is outside its algebraic spectrum
-exactly when `z - ↑u⁻¹` belongs to the resolvent set of `A`. Over a field, this
-says that for `μ ≠ 0`, `μ` is outside the spectrum exactly when `z - μ⁻¹`
-is a resolvent point.
+At a resolvent point $`z` of a partial linear map $`A`, another scalar $`w` is a resolvent point
+precisely when $`1 - (z - w) \cdot \operatorname{resolvent}(A, z)` is invertible. This gives
+spectral mapping for the continuous operator {name}`LinearPMap.resolvent` of $`A` at $`z`
+($`A.resolvent z`): for a unit $`u` over a commutative ring, {forward_lean}`↑u` is outside its
+algebraic spectrum exactly when $`z - u^{-1}` belongs to the resolvent set of $`A`. Over a field,
+this says that for $`\mu \ne 0`, $`\mu` is outside the spectrum exactly when $`z - \mu^{-1}` is a
+resolvent point.
 
 The results use only a topological module with continuous addition and constant
 scalar multiplication. In particular, they apply to bounded resolvents of
 unbounded operators without a completeness or self-adjointness assumption.
-The restriction `μ ≠ 0` is essential: zero can belong to the spectrum of the
+The restriction $`\mu \ne 0` is essential: zero can belong to the spectrum of the
 resolvent of an unbounded operator.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
 Section IV.1 (spectral mapping for resolvents).
 -/
 
@@ -102,8 +105,8 @@ theorem inverse_one_sub_smul_resolvent (hz : z ∈ A.continuousResolventSet)
     ← resolvent_eq_mul_inverse_one_sub_smul_resolvent hz h] at hcancel
   exact sub_eq_iff_eq_add.mp hcancel
 
-/-- **Resolvent spectral mapping** for a unit over a commutative ring: `↑u` lies
-outside the spectrum of `R(z)` exactly when `z - ↑u⁻¹` is a resolvent point of `A`. -/
+/-- *Resolvent spectral mapping* for a unit over a commutative ring: {lean}`↑u` lies
+outside the spectrum of $`R(z)` exactly when {lean}`z - ↑u⁻¹` is a resolvent point of {lean}`A`. -/
 theorem notMem_spectrum_resolvent_iff_of_unit (hz : z ∈ A.continuousResolventSet) (u : 𝕜ˣ) :
     (u : 𝕜) ∉ spectrum 𝕜 (A.resolvent z) ↔ z - (↑u⁻¹ : 𝕜) ∈ A.continuousResolventSet := by
   rw [spectrum.notMem_iff,
@@ -119,8 +122,8 @@ variable {𝕜 X : Type*} [Field 𝕜] [AddCommGroup X] [TopologicalSpace X]
   [Module 𝕜 X] [IsTopologicalAddGroup X] [ContinuousConstSMul 𝕜 X]
 variable {A : X →ₗ.[𝕜] X} {z μ : 𝕜}
 
-/-- **Resolvent spectral mapping**, away from zero: `μ` lies outside the spectrum
-of `R(z)` exactly when `z - μ⁻¹` is a resolvent point of `A`. -/
+/-- *Resolvent spectral mapping*, away from zero: {lean}`μ` lies outside the spectrum
+of $`R(z)` exactly when $`z - \mu^{-1}` is a resolvent point of {lean}`A`. -/
 theorem notMem_spectrum_resolvent_iff (hz : z ∈ A.continuousResolventSet) (hμ : μ ≠ 0) :
     μ ∉ spectrum 𝕜 (A.resolvent z) ↔ z - μ⁻¹ ∈ A.continuousResolventSet := by
   simpa only [Units.val_mk0, Units.val_inv_eq_inv_val] using

@@ -8,25 +8,29 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Lifting
 import Mathlib.Topology.Instances.ZMod
 import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A non-unit obstruction to the peripheral product identity
 
-For the basis of a free pro-`2` group of rank two, no conjugators make the peripheral defect
-of exponent `2` belong to the second closed lower-central-series term. In particular, the
-peripheral product identity cannot be extended from unit exponents to all `2`-adic integers.
+For the basis of a free pro-$`2` group of rank two, no conjugators make the peripheral defect
+of exponent $`2` belong to the second closed lower-central-series term. In particular, the
+peripheral product identity cannot be extended from unit exponents to all $`2`-adic integers.
 This is an obstruction already in the class-two quotient, rather than only to an exact identity.
 
-The detecting group is the Heisenberg group over `ℤ/2`: the two standard generators have
-square `1`, but their product has nontrivial central square. Every continuous homomorphism
-to this group kills the second closed lower-central-series term. The detection construction
-follows the use of finite Heisenberg groups in
-`TauCeti.Peripheral.not_isPeripheralAut_of_apply_basis_eq_inv`.
+The detecting group is the Heisenberg group over $`\mathbb{Z}/2`: the two standard generators have
+square $`1`, but their product has nontrivial central square. Every continuous homomorphism to this
+group kills the second closed lower-central-series term. The detection construction follows the use
+of finite Heisenberg groups in
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Reflection")}`TauCeti.Peripheral.not_isPeripheralAut_of_apply_basis_eq_inv`.
 
 ## Main results
 
-* `TauCeti.Peripheral.level_two_eq_empty`: the second peripheral level at exponent `2` is empty.
-* `TauCeti.Peripheral.not_exists_peripheral_identity_two`: even the normalized product with
+* {forward}`TauCeti.Peripheral.level_two_eq_empty`: the second peripheral level at exponent $`2` is
+  empty.
+* {forward}`TauCeti.Peripheral.not_exists_peripheral_identity_two`: even the normalized product with
   two conjugators cannot be trivial modulo the second closed lower-central-series term.
 -/
 
@@ -37,7 +41,7 @@ namespace TauCeti.Peripheral
 variable {F : Type*} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
   [CompactSpace F] [TotallyDisconnectedSpace F]
 
-/-- For a rank-two free pro-`2` group, the second peripheral level at the non-unit exponent `2`
+/-- For a rank-two free pro-$`2` group, the second peripheral level at the non-unit exponent $`2`
 is empty, even without normalizing the first conjugator. -/
 @[simp]
 theorem level_two_eq_empty (hF : IsProP 2 F) (e : F ≃ₜ* freeProP 2 (Fin 2)) :
@@ -76,7 +80,7 @@ theorem level_two_eq_empty (hF : IsProP 2 F) (e : F ≃ₜ* freeProP 2 (Fin 2)) 
   -- The square of the cusp image has central coordinate `1` in `ℤ/2`.
   norm_num [a, b, pow_two] at hcoord
 
-/-- At exponent `2`, no normalized peripheral product in a rank-two free pro-`2` group is
+/-- At exponent $`2`, no normalized peripheral product in a rank-two free pro-$`2` group is
 trivial even modulo the second closed lower-central-series term. -/
 theorem not_exists_peripheral_identity_two (hF : IsProP 2 F)
     (e : F ≃ₜ* freeProP 2 (Fin 2)) :

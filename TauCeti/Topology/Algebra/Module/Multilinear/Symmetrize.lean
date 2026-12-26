@@ -8,52 +8,57 @@ module
 public import Mathlib.Data.Fintype.Perm
 public import Mathlib.Topology.Algebra.Module.Multilinear.Topology
 public import TauCeti.Topology.Algebra.Module.Multilinear.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrization of continuous multilinear maps
 
-For a finite index type `ι`, the symmetrization of a continuous multilinear map
-`A : (ι → F) → G` is
+For a finite index type $`\iota`, the symmetrization of a continuous multilinear map
+$`A : (\iota \to F) \to G` is
 
-`symmetrize A v = (1 / |Perm ι|) ∑_σ A (v ∘ σ)`,
+$`\operatorname{symmetrize}(A)(v) = \frac{1}{|\operatorname{Perm}(\iota)|} \sum_\sigma A(v \circ \sigma)`,
 
-the average of `A` over all permutations of its arguments when `|Perm ι|` is invertible in `𝕜`,
-as in characteristic zero.
+the average of $`A` over all permutations of its arguments when $`|\operatorname{Perm}(\iota)|` is
+invertible in $`\mathbb{k}`, as in characteristic zero.
 
-It is a continuous linear map on the space of continuous multilinear maps. Its values are
-symmetric, that is, invariant under permuting the arguments, and over a field of characteristic
-zero it fixes every symmetric map. So it is a continuous linear projection onto the symmetric
-continuous multilinear maps `ContinuousMultilinearMap.symmetric`, and it does not change the values
-on the diagonal. It commutes with postcomposition by a continuous linear map and with
-precomposition by the same continuous linear map in every variable. Componentwise,
-it is the symmetrization of finite jets `TauCeti.symmetrizeJets`
-(`TauCeti.toJets_symmetrizeJets_apply`).
+It is a continuous linear map on the space of continuous multilinear maps. Its values are symmetric,
+that is, invariant under permuting the arguments, and over a field of characteristic zero it fixes
+every symmetric map. So it is a continuous linear projection onto the symmetric continuous
+multilinear maps {name}`ContinuousMultilinearMap.symmetric`, and it does not change the values on
+the diagonal. It commutes with postcomposition by a continuous linear map and with precomposition by
+the same continuous linear map in every variable. Componentwise, it is the symmetrization of finite
+jets {name (scope := "TauCeti.Analysis.Calculus.Jet.Symmetric")}`TauCeti.symmetrizeJets`
+({name (scope := "TauCeti.Analysis.Calculus.Jet.Symmetric")}`TauCeti.toJets_symmetrizeJets_apply`).
 
 ## Main declarations
 
-* `ContinuousMultilinearMap.symmetrize`: the symmetrization, as a continuous linear map.
-* `ContinuousMultilinearMap.symmetrize_apply`: its value is `(1 / |Perm ι|)` times the sum over
-  permutations.
-* `ContinuousMultilinearMap.symmetrize_eq_smul_sum_domDomCongr`: it is `(1 / |Perm ι|)` times the
-  sum of the maps obtained by permuting the arguments.
-* `ContinuousMultilinearMap.symmetrize_apply_comp_perm`: its values are symmetric.
-* `ContinuousMultilinearMap.symmetrize_eq_self`: it fixes symmetric maps in characteristic zero.
-  Over any field it fixes every map of at most one argument
-  (`ContinuousMultilinearMap.symmetrize_eq_self_of_subsingleton`).
-* `ContinuousMultilinearMap.symmetrize_apply_const`: it keeps the values on the diagonal in
+* {forward}`ContinuousMultilinearMap.symmetrize`: the symmetrization, as a continuous linear map.
+* {forward}`ContinuousMultilinearMap.symmetrize_apply`: its value is
+  $`(1 / |\operatorname{Perm}(\iota)|)` times the sum over permutations.
+* {forward}`ContinuousMultilinearMap.symmetrize_eq_smul_sum_domDomCongr`: it is
+  $`(1 / |\operatorname{Perm}(\iota)|)` times the sum of the maps obtained by permuting the
+  arguments.
+* {forward}`ContinuousMultilinearMap.symmetrize_apply_comp_perm`: its values are symmetric.
+* {forward}`ContinuousMultilinearMap.symmetrize_eq_self`: it fixes symmetric maps in characteristic
+  zero. Over any field it fixes every map of at most one argument
+  ({forward}`ContinuousMultilinearMap.symmetrize_eq_self_of_subsingleton`).
+* {forward}`ContinuousMultilinearMap.symmetrize_apply_const`: it keeps the values on the diagonal in
   characteristic zero.
-* `ContinuousMultilinearMap.range_symmetrize`: in characteristic zero its range is the submodule
-  of symmetric maps.
-* `ContinuousMultilinearMap.symmetrize_domDomCongr`: permuting the arguments of a map does not
-  change its symmetrization.
-* `ContinuousMultilinearMap.map_symmetrize_of_forall_domDomCongr`: in characteristic zero, a
-  linear map invariant under permuting the arguments takes the same value on a map and on its
+* {forward}`ContinuousMultilinearMap.range_symmetrize`: in characteristic zero its range is the
+  submodule of symmetric maps.
+* {forward}`ContinuousMultilinearMap.symmetrize_domDomCongr`: permuting the arguments of a map does
+  not change its symmetrization.
+* {forward}`ContinuousMultilinearMap.map_symmetrize_of_forall_domDomCongr`: in characteristic zero,
+  a linear map invariant under permuting the arguments takes the same value on a map and on its
   symmetrization.
-* `ContinuousMultilinearMap.comp_symmetrize_eq_comp_symmetrize_iff`: in characteristic zero, two
-  linear maps agree after the symmetrization exactly when they agree on the symmetric maps.
-* `ContinuousMultilinearMap.symmetrize_compContinuousMultilinearMap`,
-  `ContinuousMultilinearMap.symmetrize_compContinuousLinearMap`: it commutes with postcomposition
-  and with precomposition by one map in every variable.
+* {forward}`ContinuousMultilinearMap.comp_symmetrize_eq_comp_symmetrize_iff`: in characteristic
+  zero, two linear maps agree after the symmetrization exactly when they agree on the symmetric
+  maps.
+* {forward}`ContinuousMultilinearMap.symmetrize_compContinuousMultilinearMap`,
+  {forward}`ContinuousMultilinearMap.symmetrize_compContinuousLinearMap`: it commutes with
+  postcomposition and with precomposition by one map in every variable.
 -/
 
 public section
@@ -69,9 +74,10 @@ variable (𝕜 : Type*) [NormedField 𝕜] (ι : Type*) [Fintype ι] [DecidableE
   (G : Type*) [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [ContinuousConstSMul 𝕜 G]
 
-/-- The **symmetrization** of continuous multilinear maps: a map `A` is sent to
-`(1 / |Perm ι|) ∑_σ A (v ∘ σ)`. When `|Perm ι|` is invertible in `𝕜`, as in characteristic zero,
-this is the average of `A` over all permutations of its arguments. -/
+/-- The *symmetrization* of continuous multilinear maps: a map $`A` is sent to
+$`\frac{1}{|\operatorname{Perm}(\iota)|} \sum_\sigma A(v \circ \sigma)`. When
+$`|\operatorname{Perm}(\iota)|` is invertible in {lean}`𝕜`, as in characteristic zero, this is the
+average of $`A` over all permutations of its arguments. -/
 def symmetrize :
     ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G →L[𝕜]
       ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G :=
@@ -79,22 +85,22 @@ def symmetrize :
 
 variable {𝕜 ι F G}
 
-/-- The value of the symmetrization of `A` is `(1 / |Perm ι|)` times the sum of the values of `A`
-on the permuted arguments. -/
+/-- The value of the symmetrization of {lean}`A` is $`(1 / |\operatorname{Perm}(\iota)|)` times the
+sum of the values of {lean}`A` on the permuted arguments. -/
 theorem symmetrize_apply (A : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G) (v : ι → F) :
     symmetrize 𝕜 ι F G A v = (Fintype.card (Perm ι) : 𝕜)⁻¹ • ∑ σ : Perm ι, A (v ∘ σ) := by
   simp only [symmetrize, _root_.smul_apply, _root_.sum_apply]
   -- `domDomCongrL σ A v` unfolds to `A (v ∘ σ)`; Mathlib states no apply lemma for `domDomCongrL`.
   rfl
 
-/-- The symmetrization of `A` is `(1 / |Perm ι|)` times the sum of the maps obtained from `A` by
-permuting its arguments. -/
+/-- The symmetrization of {lean}`A` is $`(1 / |\operatorname{Perm}(\iota)|)` times the sum of the
+maps obtained from {lean}`A` by permuting its arguments. -/
 theorem symmetrize_eq_smul_sum_domDomCongr (A : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G) :
     symmetrize 𝕜 ι F G A = (Fintype.card (Perm ι) : 𝕜)⁻¹ • ∑ σ : Perm ι, A.domDomCongr σ := by
   ext v
   simp [symmetrize_apply, Function.comp_def]
 
-/-- **The symmetrization is symmetric**: permuting the arguments does not change its value. -/
+/-- *The symmetrization is symmetric*: permuting the arguments does not change its value. -/
 theorem symmetrize_apply_comp_perm (A : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G)
     (v : ι → F) (τ : Perm ι) : symmetrize 𝕜 ι F G A (v ∘ τ) = symmetrize 𝕜 ι F G A v := by
   rw [symmetrize_apply, symmetrize_apply]
@@ -102,7 +108,7 @@ theorem symmetrize_apply_comp_perm (A : ContinuousMultilinearMap 𝕜 (fun _ : �
   -- Reindex the sum by `σ ↦ τ * σ`.
   exact Fintype.sum_equiv (Equiv.mulLeft τ) _ _ fun σ ↦ rfl
 
-/-- **The symmetrization fixes symmetric maps** over a field of characteristic zero. -/
+/-- *The symmetrization fixes symmetric maps* over a field of characteristic zero. -/
 theorem symmetrize_eq_self [CharZero 𝕜] {A : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G}
     (hA : ∀ (v : ι → F) (σ : Perm ι), A (v ∘ σ) = A v) : symmetrize 𝕜 ι F G A = A := by
   ext v
@@ -122,7 +128,7 @@ theorem symmetrize_eq_self_of_subsingleton [Subsingleton ι]
       rw [Subsingleton.elim σ 1, Perm.coe_one, Function.comp_id],
     Finset.sum_const, Finset.card_univ, hcard, Nat.cast_one, inv_one, one_smul, one_smul]
 
-/-- **The symmetrization keeps the values on the diagonal** over a field of characteristic
+/-- *The symmetrization keeps the values on the diagonal* over a field of characteristic
 zero. -/
 @[simp]
 theorem symmetrize_apply_const [CharZero 𝕜] (A : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G)
@@ -156,9 +162,9 @@ theorem symmetrize_domDomCongr (A : ContinuousMultilinearMap 𝕜 (fun _ : ι �
   -- Reindex the sum by `σ ↦ σ * τ`.
   exact Fintype.sum_equiv (Equiv.mulRight τ) _ _ fun σ ↦ by simp [Function.comp_def]
 
-/-- **A linear map invariant under permuting arguments only sees the symmetrization.** Over a
-field of characteristic zero, if `L (A.domDomCongr τ) = L A` for every permutation `τ`, then
-`L (symmetrize A) = L A`. -/
+/-- *A linear map invariant under permuting arguments only sees the symmetrization.* Over a field of
+characteristic zero, if {lean}`∀ τ : Perm ι, L (A.domDomCongr τ) = L A` for every permutation
+$`\tau`, then $`L(\operatorname{symmetrize}(A)) = L(A)`. -/
 theorem map_symmetrize_of_forall_domDomCongr [CharZero 𝕜] {G' : Type*} [AddCommGroup G']
     [Module 𝕜 G'] (L : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G →ₗ[𝕜] G')
     (hL : ∀ (τ : Perm ι) (A : ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ F) G),
@@ -183,7 +189,7 @@ theorem symmetrize_eq_self_iff [CharZero 𝕜] {A : ContinuousMultilinearMap �
     symmetrize 𝕜 ι F G A = A ↔ A ∈ symmetric 𝕜 F G ι :=
   ⟨fun h ↦ h ▸ symmetrize_mem_symmetric A, fun h ↦ symmetrize_eq_self (mem_symmetric.1 h)⟩
 
-/-- **The range of the symmetrization** is the submodule of symmetric maps, over a field of
+/-- *The range of the symmetrization* is the submodule of symmetric maps, over a field of
 characteristic zero. -/
 theorem range_symmetrize [CharZero 𝕜] :
     LinearMap.range (symmetrize 𝕜 ι F G).toLinearMap = symmetric 𝕜 F G ι :=

@@ -6,26 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertibility of a rank-one update of a continuous linear map
 
-For a continuous linear functional `φ` on `E` and a vector `u` of `F`, the map
-`φ.smulRight u : x ↦ φ x • u` has rank at most one. Adding it to an invertible continuous linear
-map `B : E →L[𝕜] F` gives an invertible map exactly when the scalar `1 + φ (B⁻¹ u)` is nonzero.
-This is the invertibility criterion in the Sherman–Morrison formula. For an endomorphism `B` of a
-finite-dimensional vector space over a field, the scalar is `det (B + φ.smulRight u) / det B`.
+For a continuous linear functional $`\varphi` on $`E` and a vector $`u` of $`F`, the map
+$`x \mapsto \varphi(x) \cdot u` (that is, {name}`ContinuousLinearMap.smulRight` applied to
+$`\varphi` and $`u`) has rank at most one. Adding it to an invertible continuous linear map $`B`
+from $`E` to $`F` over $`\Bbbk` gives an invertible map exactly when the scalar
+$`1 + \varphi(B^{-1}(u))` is nonzero. This is the invertibility criterion in the Sherman–Morrison
+formula. For an endomorphism $`B` of a finite-dimensional vector space over a field, the scalar is
+$`\det(B + \operatorname{smulRight}(\varphi, u)) / \det(B)`.
 
 ## Main results
 
-* `ContinuousLinearMap.isInvertible_id_add_smulRight_iff`: `id + φ.smulRight w` is invertible if
-  and only if `1 + φ w ≠ 0`.
-* `ContinuousLinearMap.IsInvertible.add_smulRight_iff`: for an invertible `B`, the update
-  `B + φ.smulRight u` is invertible if and only if `1 + φ (B.inverse u) ≠ 0`.
+* {forward}`ContinuousLinearMap.isInvertible_id_add_smulRight_iff`:
+  $`\operatorname{id} + \operatorname{smulRight}(\varphi, w)` is invertible if and only if
+  $`1 + \varphi w \ne 0`.
+* {forward}`ContinuousLinearMap.IsInvertible.add_smulRight_iff`: for an invertible $`B`, the update
+  $`B + \operatorname{smulRight}(\varphi, u)` is invertible if and only if
+  $`1 + \varphi(\operatorname{inverse}(B)(u)) \ne 0`.
 
 ## References
 
-* C. T. Kelley, *Iterative Methods for Linear and Nonlinear Equations*, Frontiers in Applied
+* C. T. Kelley, _Iterative Methods for Linear and Nonlinear Equations_, Frontiers in Applied
   Mathematics 16, SIAM, 1995, Proposition 7.3.1, p. 124.
 -/
 
@@ -38,9 +45,9 @@ variable {𝕜 E F : Type*} [DivisionRing 𝕜] [TopologicalSpace 𝕜]
   [ContinuousSMul 𝕜 E] [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
   [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F]
 
-/-- **Sherman–Morrison criterion for the identity.** The rank-one perturbation
-`x ↦ x + φ x • w` of the identity is invertible if and only if `1 + φ w ≠ 0`; its inverse is then
-`x ↦ x - φ x • (1 + φ w)⁻¹ • w`. -/
+/-- *Sherman–Morrison criterion for the identity.* The rank-one perturbation
+$`x \mapsto x + \varphi x \cdot w` of the identity is invertible if and only if {lean}`1 + φ w ≠ 0`;
+its inverse is then $`x \mapsto x - \varphi x \cdot (1 + \varphi w)^{-1} \cdot w`. -/
 theorem isInvertible_id_add_smulRight_iff (φ : E →L[𝕜] 𝕜) (w : E) :
     (ContinuousLinearMap.id 𝕜 E + φ.smulRight w).IsInvertible ↔ 1 + φ w ≠ 0 := by
   by_cases hφ : φ = 0
@@ -66,8 +73,9 @@ theorem isInvertible_id_add_smulRight_iff (φ : E →L[𝕜] 𝕜) (w : E) :
   rw [hfac, isInvertible_iff_isUnit, isUnit_one_sub_comp_comm, hscalar,
     ← isInvertible_iff_isUnit, isInvertible_toSpanSingleton_iff]
 
-/-- **Sherman–Morrison criterion.** For an invertible continuous linear map `B`, the rank-one
-update `x ↦ B x + φ x • u` is invertible if and only if `1 + φ (B⁻¹ u) ≠ 0`. -/
+/-- *Sherman–Morrison criterion.* For an invertible continuous linear map {lean}`B`, the rank-one
+update $`x \mapsto B x + \varphi x \cdot u` is invertible if and only if
+$`1 + \varphi(B^{-1}(u)) \ne 0`. -/
 theorem IsInvertible.add_smulRight_iff {B : E →L[𝕜] F} (hB : B.IsInvertible) (φ : E →L[𝕜] 𝕜)
     (u : F) : (B + φ.smulRight u).IsInvertible ↔ 1 + φ (B.inverse u) ≠ 0 := by
   have hfac : B + φ.smulRight u =

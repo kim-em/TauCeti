@@ -9,24 +9,26 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.H1.Evaluat
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Coinvariants.Profinite
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Generator
 
+set_option doc.verso true
+
 /-!
 # Continuous first cohomology at a chosen procyclic generator
 
 For a group isomorphic to the profinite integers, evaluation at any topological
-generator `g` identifies continuous first cohomology with `M / (g - 1) M` for
+generator $`g` identifies continuous first cohomology with $`M / (g - 1) M` for
 discrete torsion, finitely generated integral and finite-dimensional rational coefficients.
 The generator may be specified independently of the isomorphism, as when evaluating
 at arithmetic Frobenius. The evaluation formula determines the isomorphism on
 every class. For naturality under continuous equivariant coefficient maps, apply
-`DistribMulActionHom.mapQuotientSmulSubId_h1Eval` to the two evaluation formulas.
+{name}`DistribMulActionHom.mapQuotientSmulSubId_h1Eval` to the two evaluation formulas.
 
-We use `TauCeti.zHat.h1AddEquivCoinvariantsOfSurjective` and the change of group
-`TauCeti.ContCohomology.explicitMap1Equiv`, as in the unramified calculation
-`TauCeti.unramifiedH1AddEquivCoinvariants`.
+We use {name}`TauCeti.zHat.h1AddEquivCoinvariantsOfSurjective` and the change of group
+{name}`TauCeti.ContCohomology.explicitMap1Equiv`, as in the unramified calculation
+{name (scope := "TauCeti.NumberTheory.LocalField.Unramified.Cohomology")}`TauCeti.unramifiedH1AddEquivCoinvariants`.
 
 ## References
 
-* K. Rubin, *Euler Systems*, 1999 draft, Appendix B, Lemma 2.8.
+* K. Rubin, _Euler Systems_, 1999 draft, Appendix B, Lemma 2.8.
 -/
 
 public section
@@ -71,7 +73,7 @@ private theorem exists_h1AddEquiv_of_evalGen_surjective [T1Space M]
   simp [hφ]
 
 /-- For discrete torsion coefficients, evaluation at any topological generator
-identifies continuous first cohomology with the quotient by `g - 1`. -/
+identifies continuous first cohomology with the quotient by $`g - 1`. -/
 theorem exists_h1AddEquiv_coinvariants_of_isAddTorsion [DiscreteTopology M]
     (hg : Dense (Subgroup.zpowers g : Set G)) (hM : IsAddTorsion M) :
     ∃ E : H1 G M ≃+ M ⧸ (DistribSMul.toAddMonoidHom M g - AddMonoidHom.id M).range,

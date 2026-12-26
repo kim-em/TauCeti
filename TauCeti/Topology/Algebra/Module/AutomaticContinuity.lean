@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Topology.Separation.Hausdorff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automatic continuity over compact coefficient rings
 
 A finitely generated Hausdorff topological module over a compact ring has the module topology.
 Consequently every linear map from it to a topological module is continuous
-(`LinearMap.continuous_of_finite_of_compactSpace`) and upgrades to a bundled continuous linear map
-(`LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace`). In particular this applies to finitely
-generated compact Hausdorff topological `ℤ_p`-modules with continuous addition and scalar action,
-allowing algebraic maps between abelian pro-`p` groups to be used as maps of topological groups.
+({forward}`LinearMap.continuous_of_finite_of_compactSpace`) and upgrades to a bundled continuous
+linear map ({forward}`LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace`). In particular this
+applies to finitely generated compact Hausdorff topological $`\mathbb{Z}_p`-modules with continuous
+addition and scalar action, allowing algebraic maps between abelian pro-$`p` groups to be used as
+maps of topological groups.
 
 ## Implementation notes
 
-A surjection `(Fin n → R) →ₗ[R] M` is a continuous map from a compact space to a Hausdorff space,
-hence a quotient map. The topology of `M` is therefore coinduced from the product topology, and
-since every linear map out of `Fin n → R` is continuous into the module topology of `M`, the given
-topology is no coarser than the module topology. It is also no finer, because the module topology
-is the finest topology for which addition and scalar multiplication are continuous, so
-`IsModuleTopology.of_continuous_id` identifies the two.
+A surjection of $`R`-modules from {forward_lean}`Fin n → R` to $`M` is a continuous map from a
+compact space to a Hausdorff space, hence a quotient map. The topology of $`M` is therefore
+coinduced from the product topology, and since every linear map out of {forward_lean}`Fin n → R` is
+continuous into the module topology of $`M`, the given topology is no coarser than the module
+topology. It is also no finer, because the module topology is the finest topology for which addition
+and scalar multiplication are continuous, so {name}`IsModuleTopology.of_continuous_id` identifies
+the two.
 -/
 
 public section
@@ -63,14 +68,15 @@ semiring to a bundled continuous linear map. -/
 def toContinuousLinearMapOfFiniteOfCompactSpace (f : M →ₗ[R] N) : M →L[R] N :=
   ⟨f, f.continuous_of_finite_of_compactSpace⟩
 
-/-- `LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace` has the same underlying function. -/
+/-- {name}`LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace` has the same underlying function.
+-/
 @[simp]
 theorem coe_toContinuousLinearMapOfFiniteOfCompactSpace (f : M →ₗ[R] N) :
     ⇑f.toContinuousLinearMapOfFiniteOfCompactSpace = f :=
   (rfl)
 
-/-- Forgetting continuity of `LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace` recovers the
-original linear map. -/
+/-- Forgetting continuity of {name}`LinearMap.toContinuousLinearMapOfFiniteOfCompactSpace` recovers
+the original linear map. -/
 @[simp]
 theorem toLinearMap_toContinuousLinearMapOfFiniteOfCompactSpace (f : M →ₗ[R] N) :
     (f.toContinuousLinearMapOfFiniteOfCompactSpace : M →ₗ[R] N) = f :=

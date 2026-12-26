@@ -7,41 +7,54 @@ module
 
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup.SpecialUnitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Descending retractions of `SL(n, 𝕜)` onto `SU(n)` to `PSL(n, 𝕜)`
+# Descending retractions of $`\operatorname{SL}(n, \mathbb{k})` onto $`\operatorname{SU}(n)` to
+$`\operatorname{PSL}(n, \mathbb{k})`
 
-Over `𝕜 = ℝ` or `ℂ`, every central element of `SL(n, 𝕜)` is a unitary scalar matrix, so two matrices
-of `SL(n, 𝕜)` with the same class in `PSL(n, 𝕜) = SL(n, 𝕜) ⧸ Z` differ by left multiplication by a
-central element of `SU(n)`. Hence a retraction `r : SL(n, 𝕜) → SU(n)` which commutes with left
-multiplication by these central elements induces a retraction of `PSL(n, 𝕜)` onto the projective
-special unitary group `PSU(n)`, the image of `SU(n)`
-(`Matrix.ProjectiveSpecialLinearGroup.descendRetraction`). Likewise a strong deformation retraction
-of `SL(n, 𝕜)` onto `SU(n)` commuting with the center descends to a strong deformation retraction of
-`PSL(n, 𝕜)` onto `PSU(n)` (`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`); its end
-commutes with the center as well
-(`Matrix.SpecialLinearGroup.retraction_toSL_mul_of_homotopyRel`). Continuity of the descended
-deformation holds because `SL(n, 𝕜) → PSL(n, 𝕜)` is an open quotient map, so that its product with
-the unit interval is again a quotient map.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, every central element of
+$`\operatorname{SL}(n, \mathbb{k})` is a unitary scalar matrix, so two matrices of
+$`\operatorname{SL}(n, \mathbb{k})` with the same class in
+$`\operatorname{PSL}(n, \mathbb{k}) = \operatorname{SL}(n, \mathbb{k}) / Z` differ by left
+multiplication by a central element of $`\operatorname{SU}(n)`. Hence a retraction
+$`r : \operatorname{SL}(n, \mathbb{k}) \to \operatorname{SU}(n)` which commutes with left
+multiplication by these central elements induces a retraction of
+$`\operatorname{PSL}(n, \mathbb{k})` onto the projective special unitary group
+$`\operatorname{PSU}(n)`, the image of $`\operatorname{SU}(n)`
+({forward}`Matrix.ProjectiveSpecialLinearGroup.descendRetraction`). Likewise a strong deformation
+retraction of $`\operatorname{SL}(n, \mathbb{k})` onto $`\operatorname{SU}(n)` commuting with the
+center descends to a strong deformation retraction of $`\operatorname{PSL}(n, \mathbb{k})` onto
+$`\operatorname{PSU}(n)` ({forward}`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`); its
+end commutes with the center as well
+({forward}`Matrix.SpecialLinearGroup.retraction_toSL_mul_of_homotopyRel`). Continuity of the
+descended deformation holds because
+$`\operatorname{SL}(n, \mathbb{k}) \to \operatorname{PSL}(n, \mathbb{k})` is an open quotient map,
+so that its product with the unit interval is again a quotient map.
 
 ## Main definitions
 
-* `Matrix.ProjectiveSpecialLinearGroup.descendRetraction`,
-  `Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`: the retraction and the deformation
-  retraction of `PSL(n, 𝕜)` onto `PSU(n)` induced by a retraction or a deformation retraction of
-  `SL(n, 𝕜)` onto `SU(n)` commuting with the center.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.descendRetraction`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel`: the retraction and the
+  deformation retraction of $`\operatorname{PSL}(n, \mathbb{k})` onto $`\operatorname{PSU}(n)`
+  induced by a retraction or a deformation retraction of $`\operatorname{SL}(n, \mathbb{k})` onto
+  $`\operatorname{SU}(n)` commuting with the center.
 
 ## Main results
 
-* `Matrix.SpecialLinearGroup.retraction_toSL_mul_of_homotopyRel`: the end of a deformation
-  retraction of `SL(n, 𝕜)` onto `SU(n)` commuting with the center commutes with the center.
-* `Matrix.SpecialLinearGroup.retraction_toSL_of_homotopyRel`,
-  `Matrix.ProjectiveSpecialLinearGroup.descendRetraction_toPSL`: the end of a deformation
-  retraction of `SL(n, 𝕜)` onto `SU(n)` fixes `SU(n)`, and the descent of a retraction fixing
-  `SU(n)` fixes `PSU(n)`.
-* `Matrix.ProjectiveSpecialLinearGroup.descendRetraction_mk`,
-  `Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel_mk`: the descended maps are induced by
-  the maps of `SL(n, 𝕜)`.
+* {forward}`Matrix.SpecialLinearGroup.retraction_toSL_mul_of_homotopyRel`: the end of a deformation
+  retraction of $`\operatorname{SL}(n, \mathbb{k})` onto $`\operatorname{SU}(n)` commuting with the
+  center commutes with the center.
+* {forward}`Matrix.SpecialLinearGroup.retraction_toSL_of_homotopyRel`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.descendRetraction_toPSL`: the end of a deformation
+  retraction of $`\operatorname{SL}(n, \mathbb{k})` onto $`\operatorname{SU}(n)` fixes
+  $`\operatorname{SU}(n)`, and the descent of a retraction fixing $`\operatorname{SU}(n)` fixes
+  $`\operatorname{PSU}(n)`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.descendRetraction_mk`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.descendHomotopyRel_mk`: the descended maps are
+  induced by the maps of $`\operatorname{SL}(n, \mathbb{k})`.
 -/
 
 public section
@@ -56,8 +69,9 @@ open Matrix.specialUnitaryGroup
 
 variable {n 𝕜 : Type*} [RCLike 𝕜] [Fintype n] [DecidableEq n]
 
-/-- Two matrices of `SL(n, 𝕜)` with the same class in `PSL(n, 𝕜)` differ by left multiplication
-by a special unitary matrix which is central in `SL(n, 𝕜)`. -/
+/-- Two matrices of $`\operatorname{SL}(n, \mathbb{k})` with the same class in
+$`\operatorname{PSL}(n, \mathbb{k})` differ by left multiplication by a special unitary matrix which
+is central in $`\operatorname{SL}(n, \mathbb{k})`. -/
 private theorem exists_toSL_mul_eq {g g' : SpecialLinearGroup n 𝕜}
     (h : (g : ProjectiveSpecialLinearGroup n 𝕜) = g') :
     ∃ k : specialUnitaryGroup n 𝕜, toSL k ∈ Subgroup.center (SpecialLinearGroup n 𝕜) ∧
@@ -67,9 +81,10 @@ private theorem exists_toSL_mul_eq {g g' : SpecialLinearGroup n 𝕜}
   refine ⟨k, hk ▸ hc, ?_⟩
   rw [hk, ← Subgroup.mem_center_iff.mp hc g, mul_inv_cancel_left]
 
-/-- A homotopy relative to `SU(n)` from the identity of `SL(n, 𝕜)` to a retraction `r` onto
-`SU(n)`, which commutes with left multiplication by the central elements of `SL(n, 𝕜)`, forces `r`
-to commute with them too: `r` is the end of the homotopy. -/
+/-- A homotopy relative to $`\operatorname{SU}(n)` from the identity of
+$`\operatorname{SL}(n, \mathbb{k})` to a retraction {lean}`r` onto $`\operatorname{SU}(n)`, which
+commutes with left multiplication by the central elements of $`\operatorname{SL}(n, \mathbb{k})`,
+forces {lean}`r` to commute with them too: {lean}`r` is the end of the homotopy. -/
 theorem _root_.Matrix.SpecialLinearGroup.retraction_toSL_mul_of_homotopyRel
     {r : C(SpecialLinearGroup n 𝕜, specialUnitaryGroup n 𝕜)}
     (F : (ContinuousMap.id (SpecialLinearGroup n 𝕜)).HomotopyRel
@@ -86,8 +101,8 @@ theorem _root_.Matrix.SpecialLinearGroup.retraction_toSL_mul_of_homotopyRel
     rw [map_mul toSL]
     exact h
 
-/-- The end `r` of a homotopy relative to `SU(n)` from the identity of `SL(n, 𝕜)` to `r` fixes
-`SU(n)`. -/
+/-- The end {lean}`r` of a homotopy relative to $`\operatorname{SU}(n)` from the identity of
+$`\operatorname{SL}(n, \mathbb{k})` to {lean}`r` fixes $`\operatorname{SU}(n)`. -/
 theorem _root_.Matrix.SpecialLinearGroup.retraction_toSL_of_homotopyRel
     {r : C(SpecialLinearGroup n 𝕜, specialUnitaryGroup n 𝕜)}
     (F : (ContinuousMap.id (SpecialLinearGroup n 𝕜)).HomotopyRel
@@ -97,9 +112,11 @@ theorem _root_.Matrix.SpecialLinearGroup.retraction_toSL_of_homotopyRel
     r (toSL k) = k :=
   toSL_injective (F.fst_eq_snd (Set.mem_range_self k)).symm
 
-/-- **Descent of retractions of `SL(n, 𝕜)` onto `SU(n)`.** A retraction `r : SL(n, 𝕜) → SU(n)`
-which commutes with left multiplication by the central elements of `SL(n, 𝕜)` induces a retraction
-`PSL(n, 𝕜) → PSU(n)`: the class of `g` goes to the class of `r g`. -/
+/-- *Descent of retractions of $`\operatorname{SL}(n, \mathbb{k})` onto $`\operatorname{SU}(n)`.* A
+retraction $`r : \operatorname{SL}(n, \mathbb{k}) \to \operatorname{SU}(n)` which commutes with left
+multiplication by the central elements of $`\operatorname{SL}(n, \mathbb{k})` induces a retraction
+$`\operatorname{PSL}(n, \mathbb{k}) \to \operatorname{PSU}(n)`: the class of $`g` goes to the class
+of $`r(g)`. -/
 def descendRetraction (r : C(SpecialLinearGroup n 𝕜, specialUnitaryGroup n 𝕜))
     (hr : ∀ (k : specialUnitaryGroup n 𝕜) (g : SpecialLinearGroup n 𝕜),
       toSL k ∈ Subgroup.center (SpecialLinearGroup n 𝕜) → r (toSL k * g) = k * r g) :
@@ -114,7 +131,7 @@ def descendRetraction (r : C(SpecialLinearGroup n 𝕜, specialUnitaryGroup n �
   continuous_toFun := Continuous.quotient_lift
     ((continuous_toPSL.comp r.continuous).subtype_mk _) _
 
-/-- The descended retraction sends the class of `g` to the class of `r g`. -/
+/-- The descended retraction sends the class of {lean}`g` to the class of {lean}`r g`. -/
 @[simp]
 theorem descendRetraction_mk (r : C(SpecialLinearGroup n 𝕜, specialUnitaryGroup n 𝕜))
     (hr : ∀ (k : specialUnitaryGroup n 𝕜) (g : SpecialLinearGroup n 𝕜),
@@ -123,7 +140,8 @@ theorem descendRetraction_mk (r : C(SpecialLinearGroup n 𝕜, specialUnitaryGro
     descendRetraction r hr (g : ProjectiveSpecialLinearGroup n 𝕜) = toPSL.rangeRestrict (r g) :=
   (rfl)
 
-/-- The descended retraction fixes `PSU(n)` when `r` fixes `SU(n)`. -/
+/-- The descended retraction fixes $`\operatorname{PSU}(n)` when {lean}`r` fixes
+$`\operatorname{SU}(n)`. -/
 theorem descendRetraction_toPSL (r : C(SpecialLinearGroup n 𝕜, specialUnitaryGroup n 𝕜))
     (hr : ∀ (k : specialUnitaryGroup n 𝕜) (g : SpecialLinearGroup n 𝕜),
       toSL k ∈ Subgroup.center (SpecialLinearGroup n 𝕜) → r (toSL k * g) = k * r g)
@@ -133,8 +151,9 @@ theorem descendRetraction_toPSL (r : C(SpecialLinearGroup n 𝕜, specialUnitary
 
 variable {r : C(SpecialLinearGroup n 𝕜, specialUnitaryGroup n 𝕜)}
 
-/-- The deformation of `PSL(n, 𝕜)` induced by a deformation `F` of `SL(n, 𝕜)` which commutes with
-the center; it is well defined because the center consists of unitary scalars. -/
+/-- The deformation of $`\operatorname{PSL}(n, \mathbb{k})` induced by a deformation {lean}`F` of
+$`\operatorname{SL}(n, \mathbb{k})` which commutes with the center; it is well defined because the
+center consists of unitary scalars. -/
 private def descendHomotopyAux
     (F : (ContinuousMap.id (SpecialLinearGroup n 𝕜)).HomotopyRel
       ((⟨toSL, continuous_toSL⟩ : C(specialUnitaryGroup n 𝕜, SpecialLinearGroup n 𝕜)).comp r)
@@ -165,10 +184,13 @@ private theorem descendHomotopyAux_mk
       (F (t, g) : SpecialLinearGroup n 𝕜) :=
   (rfl)
 
-/-- **Descent of deformation retractions of `SL(n, 𝕜)` onto `SU(n)`.** A homotopy relative to
-`SU(n)` from the identity of `SL(n, 𝕜)` to a retraction `r : SL(n, 𝕜) → SU(n)`, which commutes with
-left multiplication by the central elements of `SL(n, 𝕜)`, induces a homotopy relative to `PSU(n)`
-from the identity of `PSL(n, 𝕜)` to the descended retraction `PSL(n, 𝕜) → PSU(n)`. -/
+/-- *Descent of deformation retractions of $`\operatorname{SL}(n, \mathbb{k})` onto
+$`\operatorname{SU}(n)`.* A homotopy relative to $`\operatorname{SU}(n)` from the identity of
+$`\operatorname{SL}(n, \mathbb{k})` to a retraction
+$`r : \operatorname{SL}(n, \mathbb{k}) \to \operatorname{SU}(n)`, which commutes with left
+multiplication by the central elements of $`\operatorname{SL}(n, \mathbb{k})`, induces a homotopy
+relative to $`\operatorname{PSU}(n)` from the identity of $`\operatorname{PSL}(n, \mathbb{k})` to
+the descended retraction $`\operatorname{PSL}(n, \mathbb{k}) \to \operatorname{PSU}(n)`. -/
 def descendHomotopyRel
     (F : (ContinuousMap.id (SpecialLinearGroup n 𝕜)).HomotopyRel
       ((⟨toSL, continuous_toSL⟩ : C(specialUnitaryGroup n 𝕜, SpecialLinearGroup n 𝕜)).comp r)
@@ -194,7 +216,8 @@ def descendHomotopyRel
     simp only [ContinuousMap.coe_mk, ContinuousMap.id_apply, toPSL_apply]
     rw [descendHomotopyAux_mk, F.eq_fst t (Set.mem_range_self k), ContinuousMap.id_apply]
 
-/-- The descended homotopy of `PSL(n, 𝕜)` is induced by the homotopy of `SL(n, 𝕜)`. -/
+/-- The descended homotopy of $`\operatorname{PSL}(n, \mathbb{k})` is induced by the homotopy of
+$`\operatorname{SL}(n, \mathbb{k})`. -/
 @[simp]
 theorem descendHomotopyRel_mk
     (F : (ContinuousMap.id (SpecialLinearGroup n 𝕜)).HomotopyRel

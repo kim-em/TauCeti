@@ -7,37 +7,45 @@ module
 
 public import TauCeti.LinearAlgebra.Multilinear.Polarization
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedge products of families of real alternating forms
 
-For a family `α : Fin m → E [⋀^Fin k]→L[ℝ] ℝ` of real alternating forms of degree `k`, the wedge
-product `ContinuousAlternatingMap.wedgeProd α = α₀ ∧ α₁ ∧ ⋯ ∧ α_{m-1}` is a form of degree
-`k * m`, for the real wedge `ContinuousAlternatingMap.pairedWedge` along multiplication. On a
-constant family it is the wedge power `ContinuousAlternatingMap.wedgePow`.
+For a family $`\alpha` indexed by $`\operatorname{Fin}(m)` of real alternating forms of degree $`k`,
+the wedge product
+$`\operatorname{wedgeProd}(\alpha) = \alpha_0 \wedge \alpha_1 \wedge \cdots \wedge \alpha_{m-1}` is
+a form of degree $`k \cdot m`, for the real wedge {name}`ContinuousAlternatingMap.pairedWedge` along
+multiplication. On a constant family it is the wedge power
+{name}`ContinuousAlternatingMap.wedgePow`.
 
-The product is multilinear in the family (`ContinuousAlternatingMap.wedgeProdMultilinear`), and,
-when `k` is even, symmetric: forms of even degree commute, so permuting the family does not change
-the product (`ContinuousAlternatingMap.wedgeProd_comp_perm`). Polarization then writes the product
-as an alternating sum of wedge powers of partial sums of the family:
+The product is multilinear in the family ({forward}`ContinuousAlternatingMap.wedgeProdMultilinear`),
+and, when $`k` is even, symmetric: forms of even degree commute, so permuting the family does not
+change the product ({forward}`ContinuousAlternatingMap.wedgeProd_comp_perm`). Polarization then
+writes the product as an alternating sum of wedge powers of partial sums of the family:
 
-`m! (α₀ ∧ ⋯ ∧ α_{m-1}) = ∑_{S ⊆ Fin m} (-1)^{#S} (∑_{i ∉ S} αᵢ) ^ m`
+$`m! \, (\alpha_0 \wedge \cdots \wedge \alpha_{m-1}) = \sum_{S \subseteq \operatorname{Fin} m} (-1)^{\# S} \left(\sum_{i \notin S} \alpha_i\right)^{m}`
 
-(`ContinuousAlternatingMap.factorial_smul_wedgeProd`). For two-forms this reduces mixed wedge
-products, such as `α₁ ∧ ⋯ ∧ α_k ∧ ω ^ (n - k)` in complex Hessian equations, to wedge powers.
+({forward}`ContinuousAlternatingMap.factorial_smul_wedgeProd`). For two-forms this reduces mixed
+wedge products, such as $`\alpha_1 \land \cdots \land \alpha_k \land \omega^{n - k}` in complex
+Hessian equations, to wedge powers.
 
 ## Main definitions
 
-* `ContinuousAlternatingMap.wedgeProd α`: the wedge product of a family of real alternating forms.
-* `ContinuousAlternatingMap.wedgeProdMultilinear`: the wedge product as a multilinear map of the
-  family.
+* {forward}`ContinuousAlternatingMap.wedgeProd` of $`\alpha`: the wedge product of a family
+  $`\alpha` of real alternating forms.
+* {forward}`ContinuousAlternatingMap.wedgeProdMultilinear`: the wedge product as a multilinear map
+  of the family.
 
 ## Main results
 
-* `ContinuousAlternatingMap.wedgeProd_const`: on a constant family the product is a wedge power.
-* `ContinuousAlternatingMap.wedgeProd_comp_perm`: for forms of even degree the product is
+* {forward}`ContinuousAlternatingMap.wedgeProd_const`: on a constant family the product is a wedge
+  power.
+* {forward}`ContinuousAlternatingMap.wedgeProd_comp_perm`: for forms of even degree the product is
   invariant under permutations of the family.
-* `ContinuousAlternatingMap.factorial_smul_wedgeProd`: the polarization formula above.
+* {forward}`ContinuousAlternatingMap.factorial_smul_wedgeProd`: the polarization formula above.
 -/
 
 public section
@@ -52,20 +60,22 @@ namespace ContinuousAlternatingMap
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {k : ℕ}
 
-/-- The wedge product `α₀ ∧ α₁ ∧ ⋯ ∧ α_{m-1}` of a family of `m` real alternating forms of degree
-`k`, a form of degree `k * m`. The empty product is the constant `0`-form `1`, and the product of
-a family of `m + 1` forms is the product of the first `m` wedged with the last. -/
+/-- The wedge product $`\alpha_0 \land \alpha_1 \land \cdots \land \alpha_{m-1}` of a family of
+{lean}`m` real alternating forms of degree {lean}`k`, a form of degree $`k \cdot m`. The empty
+product is the constant $`0`-form $`1`, and the product of a family of $`m + 1` forms is the product
+of the first {lean}`m` wedged with the last. -/
 def wedgeProd : {m : ℕ} → (Fin m → E [⋀^Fin k]→L[ℝ] ℝ) → E [⋀^Fin (k * m)]→L[ℝ] ℝ
   | 0, _ => constOfIsEmpty ℝ E (Fin 0) 1
   | _ + 1, α => pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂
       (wedgeProd fun i => α i.castSucc) (α (Fin.last _))
 
-/-- The empty wedge product is the constant `0`-form `1`. -/
+/-- The empty wedge product is the constant $`0`-form $`1`. -/
 @[simp]
 theorem wedgeProd_zero_apply (α : Fin 0 → E [⋀^Fin k]→L[ℝ] ℝ) (v : Fin 0 → E) :
     DFunLike.coe (F := E [⋀^Fin 0]→L[ℝ] ℝ) (wedgeProd α) v = 1 := (rfl)
 
-/-- The wedge product of `m + 1` forms is the product of the first `m` wedged with the last. -/
+/-- The wedge product of $`m + 1` forms is the product of the first {lean}`m` wedged with the last.
+-/
 theorem wedgeProd_succ {m : ℕ} (α : Fin (m + 1) → E [⋀^Fin k]→L[ℝ] ℝ) :
     wedgeProd α = pairedWedge (ContinuousLinearMap.mul ℝ ℝ)
       (ContinuousLinearMap.mul ℝ ℝ).continuous₂ (wedgeProd fun i => α i.castSucc)
@@ -112,8 +122,8 @@ theorem wedgeProd_update_smul {m : ℕ} (α : Fin m → E [⋀^Fin k]→L[ℝ] �
         Function.update_comp_eq_of_injective' _ (Fin.castSucc_injective _),
         Function.update_of_ne (Fin.castSucc_ne_last j).symm, pairedWedge_smul_left]
 
-/-- The wedge product of a family of `m` real alternating forms of degree `k`, as a multilinear map
-of the family. -/
+/-- The wedge product of a family of {lean}`m` real alternating forms of degree {lean}`k`, as a
+multilinear map of the family. -/
 def wedgeProdMultilinear (E : Type*) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     (k m : ℕ) :
     MultilinearMap (RingHom.id ℝ) (fun _ : Fin m => E [⋀^Fin k]→L[ℝ] ℝ)
@@ -130,7 +140,7 @@ theorem wedgeProdMultilinear_apply {m : ℕ} (α : Fin m → E [⋀^Fin k]→L[�
 
 /-! ### Symmetry for forms of even degree -/
 
-/-- For forms of even degree, the wedge product of a family of `m + 2` forms is unchanged by
+/-- For forms of even degree, the wedge product of a family of $`m + 2` forms is unchanged by
 exchanging the last two. -/
 private theorem wedgeProd_comp_swap_last (hk : Even k) {m : ℕ}
     (α : Fin (m + 2) → E [⋀^Fin k]→L[ℝ] ℝ) :
@@ -174,7 +184,7 @@ private theorem wedgeProd_comp_swap_castSucc_succ (hk : Even k) :
       congr 1
       exact wedgeProd_comp_swap_castSucc_succ hk j (fun i => α i.castSucc)
 
-/-- **Symmetry of the wedge product of forms of even degree.** Permuting a family of forms of even
+/-- *Symmetry of the wedge product of forms of even degree.* Permuting a family of forms of even
 degree does not change their wedge product. -/
 theorem wedgeProd_comp_perm (hk : Even k) {m : ℕ} (α : Fin m → E [⋀^Fin k]→L[ℝ] ℝ)
     (σ : Perm (Fin m)) : wedgeProd (α ∘ σ) = wedgeProd α := by
@@ -191,8 +201,9 @@ theorem wedgeProd_comp_perm (hk : Even k) {m : ℕ} (α : Fin m → E [⋀^Fin k
     | mul τ ρ _ _ hτ hρ =>
       rw [Perm.coe_mul, ← Function.comp_assoc, hρ, hτ]
 
-/-- **Polarization of the wedge product.** For a family of `m` forms of even degree,
-`m! (α₀ ∧ ⋯ ∧ α_{m-1}) = ∑_{S ⊆ Fin m} (-1)^{#S} (∑_{i ∉ S} αᵢ) ^ m`. -/
+/-- *Polarization of the wedge product.* For a family of {lean}`m` forms of even degree,
+$`m! \, (\alpha_0 \wedge \cdots \wedge \alpha_{m-1}) = \sum_{S \subseteq \operatorname{Fin} m} (-1)^{\# S} \left(\sum_{i \notin S} \alpha_i\right)^{m}`.
+-/
 theorem factorial_smul_wedgeProd (hk : Even k) {m : ℕ} (α : Fin m → E [⋀^Fin k]→L[ℝ] ℝ) :
     (m.factorial : ℝ) • wedgeProd α =
       ∑ S : Finset (Fin m), (-1 : ℝ) ^ #S • wedgePow (∑ i ∈ Sᶜ, α i) m := by

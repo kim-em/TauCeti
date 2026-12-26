@@ -8,33 +8,37 @@ module
 public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict
 public import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous maps from a compact space into a localized module
 
-Let `R` be a commutative ring, `S ⊆ R` a submonoid and `V` a topological `R`-module on which
-each scalar acts continuously. Let `T` be an open submodule of `V` absorbing `V` along `S`: every
-`v` has some `s ∈ S` with `s • v ∈ T`. The sets `{v | s • v ∈ T}` for `s ∈ S` form an open cover
-of `V`, directed because `T` is a submodule, so a compact subset of `V` lies in one of them. Hence
-every continuous map `f : X → V` from a compact space satisfies `s • f x ∈ T` for one `s ∈ S` and
-all `x`.
+Let $`R` be a commutative ring, $`S \subseteq R` a submonoid and $`V` a topological $`R`-module on
+which each scalar acts continuously. Let $`T` be an open submodule of $`V` absorbing $`V` along
+$`S`: every $`v` has some $`s \in S` with $`s \cdot v \in T`. The sets $`\{v \mid s \cdot v \in T\}`
+for $`s \in S` form an open cover of $`V`, directed because $`T` is a submodule, so a compact subset
+of $`V` lies in one of them. Hence every continuous map $`f : X \to V` from a compact space
+satisfies $`s \cdot f x \in T` for one $`s \in S` and all $`x`.
 
-When `V` is moreover a module over a localization `K` of `R` at `S`, compatibly with `R`, this
-says that `C(X, V)` is the localization of `C(X, T)` at `S`, so `C(X, V) = K ⊗[R] C(X, T)`.
-For `T` a finite free `ℤ_p`-module and `V = T ⊗ ℚ_p` this is the statement
-`C(X, V) = C(X, T) ⊗ ℚ_p` of continuous cochains (Rubin, *Euler Systems*, Appendix B, §2,
-Proposition 2.4); the `p`-adic case is in `TauCeti.NumberTheory.Padics.ContinuousMapLattice`.
+When $`V` is moreover a module over a localization $`K` of $`R` at $`S`, compatibly with $`R`, this
+says that $`C(X, V)` is the localization of $`C(X, T)` at $`S`, so
+$`C(X, V) = K \otimes_{R} C(X, T)`. For $`T` a finite free $`\mathbb{Z}_p`-module and
+$`V = T \otimes \mathbb{Q}_p` this is the statement $`C(X, V) = C(X, T) \otimes \mathbb{Q}_p` of
+continuous cochains (Rubin, _Euler Systems_, Appendix B, §2, Proposition 2.4); the $`p`-adic case is
+in {module -checked}`TauCeti.NumberTheory.Padics.ContinuousMapLattice`.
 
 ## Main results
 
-* `TauCeti.exists_smul_mem_of_isCompact`: a compact subset of `V` lies in `s⁻¹ T` for one
-  `s ∈ S`.
-* `TauCeti.exists_smul_apply_mem_of_compactSpace`: so does the range of a continuous map from a
-  compact space.
-* `TauCeti.isLocalizedModule_compLeftContinuous_subtypeL`: `C(X, T) → C(X, V)` is
-  a localization at `S`.
-* `TauCeti.isBaseChange_compLeftContinuous_subtypeL`: `C(X, T) → C(X, V)` is the
-  base change to `K`.
+* {forward}`TauCeti.exists_smul_mem_of_isCompact`: a compact subset of $`V` lies in $`s^{-1} T` for
+  one $`s \in S`.
+* {forward}`TauCeti.exists_smul_apply_mem_of_compactSpace`: so does the range of a continuous map
+  from a compact space.
+* {forward}`TauCeti.isLocalizedModule_compLeftContinuous_subtypeL`: $`C(X, T) \to C(X, V)` is
+  a localization at $`S`.
+* {forward}`TauCeti.isBaseChange_compLeftContinuous_subtypeL`: $`C(X, T) \to C(X, V)` is the
+  base change to $`K`.
 -/
 
 public section
@@ -46,8 +50,8 @@ section Compact
 variable {R V : Type*} [CommSemiring R] [AddCommMonoid V] [Module R V] [TopologicalSpace V]
   [ContinuousConstSMul R V] (S : Submonoid R) (T : Submodule R V)
 
-/-- If an open submodule `T` absorbs `V` along a submonoid `S`, a compact subset of `V` lies in
-`s⁻¹ T` for a single `s ∈ S`. -/
+/-- If an open submodule {lean}`T` absorbs {lean}`V` along a submonoid {lean}`S`, a compact subset
+of {lean}`V` lies in $`s^{-1} T` for a single $`s \in S`. -/
 theorem exists_smul_mem_of_isCompact (hT : IsOpen (T : Set V)) (habs : ∀ v, ∃ s ∈ S, s • v ∈ T)
     {C : Set V} (hC : IsCompact C) : ∃ s ∈ S, ∀ v ∈ C, s • v ∈ T := by
   obtain ⟨s, hs⟩ := hC.elim_directed_cover (ι := S) (fun s ↦ (fun v ↦ (s : R) • v) ⁻¹' T)
@@ -59,8 +63,8 @@ theorem exists_smul_mem_of_isCompact (hT : IsOpen (T : Set V)) (habs : ∀ v, �
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X]
 
-/-- If an open submodule `T` absorbs `V` along `S`, every continuous map from a compact space
-into `V` lands in `s⁻¹ T` for a single `s ∈ S`. -/
+/-- If an open submodule {lean}`T` absorbs {lean}`V` along {lean}`S`, every continuous map from a
+compact space into {lean}`V` lands in $`s^{-1} T` for a single $`s \in S`. -/
 theorem exists_smul_apply_mem_of_compactSpace (hT : IsOpen (T : Set V))
     (habs : ∀ v, ∃ s ∈ S, s • v ∈ T) (f : C(X, V)) : ∃ s ∈ S, ∀ x, s • f x ∈ T := by
   obtain ⟨s, hs, h⟩ := exists_smul_mem_of_isCompact S T hT habs (isCompact_range f.continuous)
@@ -77,9 +81,9 @@ variable {R V : Type*} [CommRing R] [AddCommGroup V] [Module R V] [TopologicalSp
   [Module K V] [IsScalarTower R K V] [ContinuousConstSMul K V]
 
 include K in
-/-- If an open submodule `T` absorbs `V` along `S` and `V` is a module over the localization `K`
-of `R` at `S`, then for compact `X` the inclusion `C(X, T) → C(X, V)` is a localization at
-`S`. -/
+/-- If an open submodule {lean}`T` absorbs {lean}`V` along {lean}`S` and {lean}`V` is a module over
+the localization {lean}`K` of {lean}`R` at {lean}`S`, then for compact {lean}`X` the inclusion
+$`C(X, T) \to C(X, V)` is a localization at {lean}`S`. -/
 theorem isLocalizedModule_compLeftContinuous_subtypeL (hT : IsOpen (T : Set V))
     (habs : ∀ v, ∃ s ∈ S, s • v ∈ T) :
     IsLocalizedModule S (T.subtypeL.compLeftContinuous R X : C(X, T) →ₗ[R] C(X, V)) where
@@ -94,9 +98,9 @@ theorem isLocalizedModule_compLeftContinuous_subtypeL (hT : IsOpen (T : Set V))
     ext x
     simpa using congr($h x)⟩
 
-/-- If an open submodule `T` absorbs `V` along `S` and `V` is a module over the localization `K`
-of `R` at `S`, then for compact `X` the inclusion `C(X, T) → C(X, V)` identifies `C(X, V)` with
-`K ⊗[R] C(X, T)`. -/
+/-- If an open submodule {lean}`T` absorbs {lean}`V` along {lean}`S` and {lean}`V` is a module over
+the localization {lean}`K` of {lean}`R` at {lean}`S`, then for compact {lean}`X` the inclusion
+$`C(X, T) \to C(X, V)` identifies $`C(X, V)` with $`K \otimes_{R} C(X, T)`. -/
 theorem isBaseChange_compLeftContinuous_subtypeL (hT : IsOpen (T : Set V))
     (habs : ∀ v, ∃ s ∈ S, s • v ∈ T) :
     IsBaseChange K (T.subtypeL.compLeftContinuous R X : C(X, T) →ₗ[R] C(X, V)) :=

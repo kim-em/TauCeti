@@ -9,22 +9,28 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Extension
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.GroupCohomologyIso.Basic
 public import Mathlib.RepresentationTheory.Rep.Iso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second cohomology in Lyndon's relation-module coordinates
 
 For a finite group presented by a finite generating family, Lyndon's isomorphism identifies
-its pro-`p` relation group with the integral group-algebra relation module. This file reads
+its pro-$`p` relation group with the integral group-algebra relation module. This file reads
 explicit continuous second cohomology of the former as algebraic second cohomology of the
 latter, retaining the action of the presented group. Thus a map of algebraic relation modules
 can be compared with a coefficient map on the kernels of profinite extensions.
 
-The coefficient identification is `abelianizationProPEquivRelationModule`, and the cohomology
-identification is `ContCohomology.explicitH2AddEquivGroupCohomology` at that compatible pair.
+The coefficient identification is
+{forward_lean (ns := TauCeti.freeProfiniteGroup)}`abelianizationProPEquivRelationModule`, and the
+cohomology identification is
+{name (full := TauCeti.ContCohomology.explicitH2AddEquivGroupCohomology)}`ContCohomology.explicitH2AddEquivGroupCohomology`
+at that compatible pair.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (5.6.6) and the proof of (7.4.1).
 -/
 
@@ -38,7 +44,7 @@ variable (p : ℕ) [Fact p.Prime] {G ι : Type} [Group G] [Finite G]
   [TopologicalSpace G] [DiscreteTopology G] [Fintype ι] [DecidableEq ι]
   {g : ι → G} (hg : Subgroup.closure (Set.range g) = ⊤)
 
-/-- Explicit second cohomology of the pro-`p` relation group, with the presented group's
+/-- Explicit second cohomology of the pro-{lean}`p` relation group, with the presented group's
 conjugation action, is second cohomology of its integral relation-module representation. -/
 def explicitH2EquivRelationModule :
     letI := presentationClassModuleAction p (g := g)

@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of quotients by an affine form
 
-Let `L` be a nonzero linear form on a topological vector space `E` over a nontrivially normed
-field `𝕜`, and let `c : 𝕜`. The affine form `L z - c` vanishes only on a hyperplane, which has
-empty interior, so a continuous function is determined by its product with `L z - c`
-(`Continuous.eq_of_forall_apply_sub_mul_eq`). In particular the quotient of a function by
-`L z - c`, when it exists as a continuous function, is unique.
+Let $`L` be a nonzero linear form on a topological vector space $`E` over a nontrivially normed
+field $`\mathbb{k}`, and let $`c : \mathbb{k}`. The affine form $`L(z) - c` vanishes only on a
+hyperplane, which has empty interior, so a continuous function is determined by its product with
+$`L(z) - c` ({forward}`Continuous.eq_of_forall_apply_sub_mul_eq`). In particular the quotient of a
+function by $`L(z) - c`, when it exists as a continuous function, is unique.
 -/
 
 public section
@@ -26,9 +29,9 @@ namespace Continuous
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [AddCommGroup E] [Module 𝕜 E]
   [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul 𝕜 E]
 
-/-- **Uniqueness of division by an affine form.** For a nonzero linear form `L` on a topological
+/-- *Uniqueness of division by an affine form.* For a nonzero linear form {lean}`L` on a topological
 vector space over a nontrivially normed field, two continuous functions whose products with the
-affine form `L z - c` agree are equal. -/
+affine form $`L(z) - c` agree are equal. -/
 theorem eq_of_forall_apply_sub_mul_eq {L : E →ₗ[𝕜] 𝕜} (hL : L ≠ 0) {c : 𝕜} {ν₁ ν₂ : E → 𝕜}
     (h₁ : Continuous ν₁) (h₂ : Continuous ν₂) (h : ∀ z, (L z - c) * ν₁ z = (L z - c) * ν₂ z) :
     ν₁ = ν₂ := by

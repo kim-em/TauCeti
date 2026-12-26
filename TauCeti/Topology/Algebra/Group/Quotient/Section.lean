@@ -7,30 +7,33 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Quotient
 import TauCeti.Topology.Compactness.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous right-coset factorizations
 
-A continuous section of `G → G ⧸ H` can be normalized to send the identity coset to `1`. It
-gives continuous maps `w : G → H` and `r : G → G` with `g = w g * r g`, where `w` is
-`H`-equivariant, `r` is constant on right cosets, and `w 1 = 1`. For an open subgroup the quotient
-is discrete, so `Quotient.out` supplies such a section.
+A continuous section of $`G \to G / H` can be normalized to send the identity coset to $`1`. It
+gives continuous maps $`w : G \to H` and $`r : G \to G` with $`g = w(g) \cdot r(g)`, where $`w` is
+$`H`-equivariant, $`r` is constant on right cosets, and $`w(1) = 1`. For an open subgroup the
+quotient is discrete, so {name}`Quotient.out` supplies such a section.
 
-If a continuous map `φ : J → H` into a locally compact space `H` admits a continuous
-`J`-equivariant map `w : H → J` with `w (φ j * h) = j * w h`, then `h ↦ w h * (w 1)⁻¹` is a
-continuous left inverse to `φ`, so `J` is locally compact
-(`TauCeti.locallyCompactSpace_of_equivariant_map`).
+If a continuous map $`\varphi : J \to H` into a locally compact space $`H` admits a continuous
+$`J`-equivariant map $`w : H \to J` with $`w(\varphi(j) \cdot h) = j \cdot w(h)`, then
+$`h \mapsto w(h) \cdot w(1)^{-1}` is a continuous left inverse to $`\varphi`, so $`J` is locally
+compact ({forward}`TauCeti.locallyCompactSpace_of_equivariant_map`).
 
 ## Main results
 
-* `Subgroup.exists_continuous_section_one_eq_one_of_section`: a continuous section of the quotient
-  map can be normalized at the identity coset.
-* `Subgroup.exists_continuous_rightCosetFactorization_of_section`: factorization from any
+* {forward}`Subgroup.exists_continuous_section_one_eq_one_of_section`: a continuous section of the
+  quotient map can be normalized at the identity coset.
+* {forward}`Subgroup.exists_continuous_rightCosetFactorization_of_section`: factorization from any
   continuous section of the quotient map.
-* `Subgroup.exists_continuous_rightCosetFactorization_of_isOpen`: factorization for an open
+* {forward}`Subgroup.exists_continuous_rightCosetFactorization_of_isOpen`: factorization for an open
   subgroup of any topological group.
-* `TauCeti.locallyCompactSpace_of_equivariant_map`: local compactness transfers back along a
-  continuous map admitting a continuous equivariant map.
+* {forward}`TauCeti.locallyCompactSpace_of_equivariant_map`: local compactness transfers back along
+  a continuous map admitting a continuous equivariant map.
 -/
 
 public section
@@ -39,8 +42,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] [TopologicalSpace G]
 
-/-- **Normalizing a continuous section.** If `s` is a continuous section of `G → G ⧸ H`, then so is
-`t x = s x * (s ⟦1⟧)⁻¹`, and `t ⟦1⟧ = 1`. -/
+/-- *Normalizing a continuous section.* If {lean}`s` is a continuous section of $`G \to G / H`, then
+so is $`t(x) = s(x) \cdot (s([1]))^{-1}`, and $`t([1]) = 1`. -/
 theorem exists_continuous_section_one_eq_one_of_section [ContinuousMul G]
     (H : Subgroup G) (s : G ⧸ H → G) (hs_cont : Continuous s)
     (hs_sec : ∀ x : G ⧸ H, (QuotientGroup.mk (s x) : G ⧸ H) = x) :
@@ -53,10 +56,10 @@ theorem exists_continuous_section_one_eq_one_of_section [ContinuousMul G]
 
 variable [IsTopologicalGroup G]
 
-/-- **The right-coset factorization from a continuous section.** If `s` is a continuous section of
-`G → G ⧸ H`, then every `g : G` factors as `g = w g * r g` with `w g ∈ H`, where `w` is
-`H`-equivariant, `r g` depends only on the right coset `H * g`, both `w` and `r` are continuous, and
-the factorization is normalized: `w 1 = 1`. -/
+/-- *The right-coset factorization from a continuous section.* If {lean}`s` is a continuous section
+of $`G \to G / H`, then every $`g : G` factors as $`g = w(g) \cdot r(g)` with $`w g \in H`, where
+$`w` is {lean}`H`-equivariant, $`r(g)` depends only on the right coset $`H \cdot g`, both $`w` and
+$`r` are continuous, and the factorization is normalized: $`w(1) = 1`. -/
 theorem exists_continuous_rightCosetFactorization_of_section (H : Subgroup G)
     (s : G ⧸ H → G) (hs_cont : Continuous s)
     (hs_sec : ∀ x : G ⧸ H, (QuotientGroup.mk (s x) : G ⧸ H) = x) :
@@ -81,11 +84,11 @@ theorem exists_continuous_rightCosetFactorization_of_section (H : Subgroup G)
     fun h g => Subtype.ext ?_, fun h g => by simp only [hcoset], Subtype.ext (by simp [ht_one])⟩
   simp only [hcoset, mul_assoc, Subgroup.coe_mul]
 
-/-- **The right-coset factorization for an open subgroup.** For an open subgroup `H` of a
-topological group `G`, every `g : G` factors as `g = w g * r g` with `w g ∈ H`, where `w` is
-`H`-equivariant, `r g` depends only on the right coset `H * g`, both `w` and `r` are continuous, and
-`w 1 = 1`. No compactness is needed: the coset space `G ⧸ H` is discrete, so the choice of
-representatives `Quotient.out` is already a continuous section. -/
+/-- *The right-coset factorization for an open subgroup.* For an open subgroup {lean}`H` of a
+topological group {lean}`G`, every $`g : G` factors as $`g = w(g) \cdot r(g)` with $`w g \in H`,
+where $`w` is {lean}`H`-equivariant, $`r(g)` depends only on the right coset $`H \cdot g`, both $`w`
+and $`r` are continuous, and $`w(1) = 1`. No compactness is needed: the coset space $`G / H` is
+discrete, so the choice of representatives {name}`Quotient.out` is already a continuous section. -/
 theorem exists_continuous_rightCosetFactorization_of_isOpen (H : Subgroup G)
     (hH : IsOpen (H : Set G)) :
     ∃ (w : G → H) (r : G → G), Continuous w ∧ Continuous r ∧
@@ -100,9 +103,10 @@ end Subgroup
 
 namespace TauCeti
 
-/-- If `φ : J → H` is continuous into a locally compact space `H` with `1` and multiplication,
-and admits a continuous `J`-equivariant map `w : H → J` with `w (φ j * h) = j * w h`, then `J`
-is locally compact (since `h ↦ w h * (w 1)⁻¹` is a continuous left inverse to `φ`). -/
+/-- If $`\varphi : J \to H` is continuous into a locally compact space {lean}`H` with $`1` and
+multiplication, and admits a continuous {lean}`J`-equivariant map $`w : H \to J` with
+$`w(\varphi(j) \cdot h) = j \cdot w(h)`, then {lean}`J` is locally compact (since
+$`h \mapsto w(h) \cdot w(1)^{-1}` is a continuous left inverse to {lean}`φ`). -/
 theorem locallyCompactSpace_of_equivariant_map
     {J H : Type*} [Group J] [TopologicalSpace J] [ContinuousMul J]
     [MulOneClass H] [TopologicalSpace H] [LocallyCompactSpace H]

@@ -9,26 +9,32 @@ public import Mathlib.Topology.Algebra.MulAction
 public import TauCeti.LinearAlgebra.End.DiagonalAction
 import Mathlib.Topology.Algebra.Monoid
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of diagonal scalar actions on internal direct sums
 
-For an internal direct sum `hV : DirectSum.IsInternal V` of submodules `V : ι → Submodule R M`
-and any semilinear map `φ : M →ₛₗ[σ] β` along a continuous ring hom `σ : R →+* R'` into a
-topological module `β`, the evaluation map `t ↦ φ (hV.diagonalAlgHom t x)` is continuous on
-`ι → R`, so sets cut out by closed conditions on such images are closed.
+For an internal direct sum $`hV` ({name}`DirectSum.IsInternal`) of submodules
+$`V : \iota \to \operatorname{Submodule}(R, M)` and any semilinear map $`\varphi`,
+$`\sigma`-semilinear from $`M` to $`\beta`, along a continuous ring hom $`\sigma` from $`R` to $`R'`
+into a topological module $`\beta`, the evaluation map
+$`t \mapsto \varphi(\operatorname{diagonalAlgHom}_{hV}(t)(x))` is continuous on $`\iota \to R`, so
+sets cut out by closed conditions on such images are closed.
 
 ## Main results
 
-* `DirectSum.IsInternal.continuous_map_diagonalAlgHom_apply`: continuity of
-  `t ↦ φ (hV.diagonalAlgHom t x)`.
-* `DirectSum.IsInternal.isClosed_setOf_forall_map_diagonalAlgHom_mem`: closedness of subsets cut
-  out by closed target conditions.
+* {forward}`DirectSum.IsInternal.continuous_map_diagonalAlgHom_apply`: continuity of
+  $`t \mapsto \varphi(\operatorname{diagonalAlgHom}_{hV}(t)(x))`.
+* {forward}`DirectSum.IsInternal.isClosed_setOf_forall_map_diagonalAlgHom_mem`: closedness of
+  subsets cut out by closed target conditions.
 
 ## Provenance
 
-Adapted from `isClosed_heckeAlgebra` in `src/Lib/GaloisRep/TaylorWiles.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's Hecke-algebra closedness lemma in the source file
+src/Lib/GaloisRep/TaylorWiles.lean of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
+Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -40,8 +46,8 @@ variable {R R' M β ι : Type*} [CommSemiring R] [Semiring R']
   [TopologicalSpace R] [TopologicalSpace R'] [TopologicalSpace β]
   [ContinuousAdd β] [ContinuousSMul R' β] {V : ι → Submodule R M} [DecidableEq ι]
 
-/-- For `x : M` and `φ : M →ₛₗ[σ] β` along a continuous `σ : R →+* R'`, the map
-`t ↦ φ (hV.diagonalAlgHom t x)` is continuous on `ι → R`. -/
+/-- For $`x : M` and {lean}`φ : M →ₛₗ[σ] β` along a continuous {lean}`σ : R →+* R'`, the map
+$`t \mapsto \varphi(\operatorname{diagonalAlgHom}_{hV}(t)(x))` is continuous on $`\iota \to R`. -/
 theorem continuous_map_diagonalAlgHom_apply (hV : DirectSum.IsInternal V)
     {σ : R →+* R'} (hσ : Continuous σ) (φ : M →ₛₗ[σ] β) (x : M) :
     Continuous fun t : ι → R ↦ φ (hV.diagonalAlgHom t x) := by
@@ -54,8 +60,9 @@ theorem continuous_map_diagonalAlgHom_apply (hV : DirectSum.IsInternal V)
   | zero => simpa using continuous_const
   | add _ _ hy hz => simp_rw [map_add]; exact hy.add hz
 
-/-- For semilinear maps `φ a : M →ₛₗ[σ] β` along continuous `σ` and closed sets `C a ⊆ β`,
-`{t | ∀ x ∈ S, ∀ a, φ a (hV.diagonalAlgHom t x) ∈ C a}` is closed in `ι → R`. -/
+/-- For semilinear maps $`\varphi(a)` from $`M` to $`\beta` along continuous {lean}`σ` and closed
+sets $`C a \subseteq \beta`, {lean}`{t | ∀ x ∈ S, ∀ a, φ a (hV.diagonalAlgHom t x) ∈ C a}` is closed
+in $`\iota \to R`. -/
 theorem isClosed_setOf_forall_map_diagonalAlgHom_mem (hV : DirectSum.IsInternal V)
     {σ : R →+* R'} (hσ : Continuous σ) {α : Type*} (φ : α → M →ₛₗ[σ] β)
     (C : α → Set β) (hC : ∀ a, IsClosed (C a)) (S : Set M) :

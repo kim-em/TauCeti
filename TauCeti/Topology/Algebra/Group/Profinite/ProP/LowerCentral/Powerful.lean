@@ -9,74 +9,85 @@ public import TauCeti.Topology.Algebra.Group.Powerful
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Subgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The lower `p`-series of a powerful group
+# The lower $`p`-series of a powerful group
 
-Let `p` be a prime and `G` a powerful group (`TauCeti.IsPowerful`): its commutator subgroup lies in
-the closed power subgroup `Gᵖ`, or in `G⁴` when `p = 2`. Write `λ_k = λ_k(G)` for the lower
-`p`-series and `gr_k(G) = λ_k ⧸ λ_{k+1}` for its graded pieces, with the `p`-power operator
-`π : gr_k(G) → gr_{k+1}(G)` and the bracket of `Graded/Basic.lean`.
+Let $`p` be a prime and $`G` a powerful group ({name}`TauCeti.IsPowerful`): its commutator subgroup
+lies in the closed power subgroup $`G^p`, or in $`G^4` when $`p = 2`. Write
+$`\lambda_k = \lambda_k(G)` for the lower $`p`-series and $`gr_k(G) = \lambda_k / \lambda_{k+1}` for
+its graded pieces, with the $`p`-power operator $`\pi : gr_k(G) \to gr_{k+1}(G)` and the bracket of
+the sibling graded basic file.
 
-The graded form of powerfulness is that `π` is **surjective** in every degree
-(`TauCeti.IsPowerful.gradedPow_surjective`), as soon as the relevant term of the series is open.
-In degree zero, `λ_1 = Gᵖ` (`TauCeti.IsPowerful.closedPowerSubgroup_eq_pLowerCentralSeries_one`)
-says that `gr_1(G)` is spanned by the `p`-powers of degree-zero classes, and `π` is additive there:
-for odd `p` always, and for `p = 2` because powerfulness makes the degree-zero brackets vanish
-(`TauCeti.IsPowerful.gradedBracket_zero_zero_eq_zero_of_two`). In higher degrees `gr_{k+1}(G)` is
-spanned by `π gr_k(G)` and the brackets `[gr_k(G), gr_0(G)]`, and once `gr_k(G) = π gr_{k-1}(G)`
-every such bracket `[π w, y] = π [w, y]` is itself a `p`-power class; for `p = 2` and `k = 1` this
-again uses the vanishing of the degree-zero brackets.
+The graded form of powerfulness is that $`\pi` is *surjective* in every degree
+({forward}`TauCeti.IsPowerful.gradedPow_surjective`), as soon as the relevant term of the series is
+open. In degree zero, $`\lambda_1 = G^p`
+({name}`TauCeti.IsPowerful.closedPowerSubgroup_eq_pLowerCentralSeries_one`) says that $`gr_1(G)` is
+spanned by the $`p`-powers of degree-zero classes, and $`\pi` is additive there: for odd $`p`
+always, and for $`p = 2` because powerfulness makes the degree-zero brackets vanish
+({forward}`TauCeti.IsPowerful.gradedBracket_zero_zero_eq_zero_of_two`). In higher degrees
+$`gr_{k+1}(G)` is spanned by $`\pi gr_k(G)` and the brackets $`[gr_k(G), gr_0(G)]`, and once
+$`gr_k(G) = \pi gr_{k-1}(G)` every such bracket $`[\pi w, y] = \pi [w, y]` is itself a $`p`-power
+class; for $`p = 2` and $`k = 1` this again uses the vanishing of the degree-zero brackets.
 
-For a topologically finitely generated pro-`p` group this gives the structure of the lower
-`p`-series of Dixon–du Sautoy–Mann–Segal, Theorem 3.6:
+For a topologically finitely generated pro-$`p` group this gives the structure of the lower
+$`p`-series of Dixon–du Sautoy–Mann–Segal, Theorem 3.6:
 
-* `λ_k = G^{p^k}`: the lower `p`-series is the series of closed power subgroups
-  (`TauCeti.IsPowerful.pLowerCentralSeries_eq_closedPowerSubgroup`);
-* each `λ_k` is again powerful (`TauCeti.IsPowerful.to_pLowerCentralSeries`), and its own lower
-  `p`-series is `λ_j(λ_k) = λ_{k+j}`; in particular `λ_{k+1} = (λ_k)ᵖ` is the closed power subgroup
-  of the previous term (`TauCeti.IsPowerful.map_subtype_pLowerCentralSeries_pLowerCentralSeries`);
-* the successive indices `[λ_k : λ_{k+1}]` are non-increasing
-  (`TauCeti.IsPowerful.relIndex_pLowerCentralSeries_succ_le`), since `π` maps `gr_k(G)` onto
-  `gr_{k+1}(G)`.
+* $`\lambda_k = G^{p^k}`: the lower $`p`-series is the series of closed power subgroups
+  ({forward}`TauCeti.IsPowerful.pLowerCentralSeries_eq_closedPowerSubgroup`);
+* each $`\lambda_k` is again powerful ({forward}`TauCeti.IsPowerful.to_pLowerCentralSeries`), and
+  its own lower $`p`-series is $`\lambda_j(\lambda_k) = \lambda_{k+j}`; in particular
+  $`\lambda_{k+1} = (\lambda_k)^p` is the closed power subgroup of the previous term
+  ({forward}`TauCeti.IsPowerful.map_subtype_pLowerCentralSeries_pLowerCentralSeries`);
+* the successive indices $`[\lambda_k : \lambda_{k+1}]` are non-increasing
+  ({forward}`TauCeti.IsPowerful.relIndex_pLowerCentralSeries_succ_le`), since $`\pi` maps $`gr_k(G)`
+  onto $`gr_{k+1}(G)`.
 
-In a torsion-free powerful group `π` is moreover **injective**
-(`TauCeti.IsPowerful.gradedPow_injective`), so the indices are constant. Modulo `λ_{j+2}` the
-`p`-th power of a product `y * w` with `w ∈ λ_j` is `y ^ p * w ^ p`
-(`TauCeti.IsPowerful.mk_mul_pow`); for `p = 2` this uses that powerfulness kills every bracket with
-a degree-zero class (`TauCeti.IsPowerful.gradedBracket_eq_zero_of_two`). Successive approximation
-then shows that if `x ^ p ∈ λ_{k+2}`, some `z ≡ x` modulo `λ_{k+1}` has `z ^ p = 1`
-(`TauCeti.IsPowerful.exists_pow_eq_of_inv_mul_mem_pLowerCentralSeries_succ` with target `1`).
-Then `z = 1` in a torsion-free group.
+In a torsion-free powerful group $`\pi` is moreover *injective*
+({forward}`TauCeti.IsPowerful.gradedPow_injective`), so the indices are constant. Modulo
+$`\lambda_{j+2}` the $`p`-th power of a product $`y \cdot w` with $`w \in \lambda_j` is
+$`y^p \cdot w^p` ({forward}`TauCeti.IsPowerful.mk_mul_pow`); for $`p = 2` this uses that
+powerfulness kills every bracket with a degree-zero class
+({forward}`TauCeti.IsPowerful.gradedBracket_eq_zero_of_two`). Successive approximation then shows
+that if $`x^p \in \lambda_{k+2}`, some $`z \equiv x` modulo $`\lambda_{k+1}` has $`z^p = 1`
+({forward}`TauCeti.IsPowerful.exists_pow_eq_of_inv_mul_mem_pLowerCentralSeries_succ` with target
+$`1`). Then $`z = 1` in a torsion-free group.
 
 ## Main results
 
-* `TauCeti.IsPowerful.gradedPow_add_zero`,
-  `TauCeti.IsPowerful.gradedPow_gradedBracket_zero_zero`: in a powerful group `π` is additive in
-  degree zero and `π [x, y] = [π x, y]` for degree-zero classes, for every prime `p`.
-* `TauCeti.IsPowerful.gradedPowIter_add`: in a powerful group `π^j` is additive.
-* `TauCeti.IsPowerful.gradedMk_list_prod_pow`: in a powerful group the class in `gr_j(G)` of a
-  product of `p ^ j`-th powers is `π^j` of the class of the product in `gr_0(G)`.
-* `TauCeti.IsPowerful.gradedPow_surjective`, `TauCeti.IsPowerful.gradedPowIter_surjective`: `π`
-  maps `gr_k(G)` onto `gr_{k+1}(G)`, and `π^k` maps `gr_0(G)` onto `gr_k(G)`.
-* `TauCeti.IsPowerful.pLowerCentralSeries_eq_closedPowerSubgroup`: `λ_k = G^{p^k}`.
-* `TauCeti.IsPowerful.to_pLowerCentralSeries`: `λ_k` is powerful.
-* `TauCeti.IsPowerful.map_subtype_pLowerCentralSeries_pLowerCentralSeries`: in a topologically
-  finitely generated powerful pro-`p` group, `λ_j(λ_k) = λ_{k+j}`.
-* `TauCeti.IsPowerful.relIndex_pLowerCentralSeries_succ_le`:
-  `[λ_{k+1} : λ_{k+2}] ≤ [λ_k : λ_{k+1}]`.
-* `TauCeti.IsPowerful.gradedBracket_eq_zero_of_two`: for `p = 2`, `[x, y] = 0` for `y` of degree
-  zero, that is `⁅λ_j, G⁆ ≤ λ_{j+2}`.
-* `TauCeti.IsPowerful.commutator_mem_pLowerCentralSeries_of_two`: at `p = 2`, commutators
-  of elements of `λ_i` and `λ_j` belong to `λ_{i+j+2}`.
-* `TauCeti.IsPowerful.mk_mul_pow`: `(y * w) ^ p ≡ y ^ p * w ^ p` modulo `λ_{j+2}` for `w ∈ λ_j`.
-* `TauCeti.IsPowerful.exists_pow_eq_of_inv_mul_mem_pLowerCentralSeries_succ`: a power equation
-  solved modulo `λ_{k+1}` has an exact solution in the same coset of `λ_k`.
-* `TauCeti.IsPowerful.gradedPow_injective`: in a torsion-free powerful group `π` is injective.
+* {forward}`TauCeti.IsPowerful.gradedPow_add_zero`,
+  {forward}`TauCeti.IsPowerful.gradedPow_gradedBracket_zero_zero`: in a powerful group $`\pi` is
+  additive in degree zero and $`\pi [x, y] = [\pi x, y]` for degree-zero classes, for every prime
+  $`p`.
+* {forward}`TauCeti.IsPowerful.gradedPowIter_add`: in a powerful group $`\pi^j` is additive.
+* {forward}`TauCeti.IsPowerful.gradedMk_list_prod_pow`: in a powerful group the class in $`gr_j(G)`
+  of a product of $`p^j`-th powers is $`\pi^j` of the class of the product in $`gr_0(G)`.
+* {forward}`TauCeti.IsPowerful.gradedPow_surjective`,
+  {forward}`TauCeti.IsPowerful.gradedPowIter_surjective`: $`\pi` maps $`gr_k(G)` onto
+  $`gr_{k+1}(G)`, and $`\pi^k` maps $`gr_0(G)` onto $`gr_k(G)`.
+* {forward}`TauCeti.IsPowerful.pLowerCentralSeries_eq_closedPowerSubgroup`: $`\lambda_k = G^{p^k}`.
+* {forward}`TauCeti.IsPowerful.to_pLowerCentralSeries`: $`\lambda_k` is powerful.
+* {forward}`TauCeti.IsPowerful.map_subtype_pLowerCentralSeries_pLowerCentralSeries`: in a
+  topologically finitely generated powerful pro-$`p` group, $`\lambda_j(\lambda_k) = \lambda_{k+j}`.
+* {forward}`TauCeti.IsPowerful.relIndex_pLowerCentralSeries_succ_le`:
+  $`[\lambda_{k+1} : \lambda_{k+2}] \le [\lambda_k : \lambda_{k+1}]`.
+* {forward}`TauCeti.IsPowerful.gradedBracket_eq_zero_of_two`: for $`p = 2`, $`[x, y] = 0` for $`y`
+  of degree zero, that is $`[\lambda_j, G] \le \lambda_{j+2}`.
+* {forward}`TauCeti.IsPowerful.commutator_mem_pLowerCentralSeries_of_two`: at $`p = 2`, commutators
+  of elements of $`\lambda_i` and $`\lambda_j` belong to $`\lambda_{i+j+2}`.
+* {forward}`TauCeti.IsPowerful.mk_mul_pow`: $`(y \cdot w)^p \equiv y^p \cdot w^p` modulo
+  $`\lambda_{j+2}` for $`w \in \lambda_j`.
+* {forward}`TauCeti.IsPowerful.exists_pow_eq_of_inv_mul_mem_pLowerCentralSeries_succ`: a power
+  equation solved modulo $`\lambda_{k+1}` has an exact solution in the same coset of $`\lambda_k`.
+* {forward}`TauCeti.IsPowerful.gradedPow_injective`: in a torsion-free powerful group $`\pi` is
+  injective.
 
 ## References
 
-* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, *Analytic pro-`p` groups*, second
+* J. D. Dixon, M. P. F. du Sautoy, A. Mann and D. Segal, _Analytic pro-$`p` groups_, second
   edition, Chapter 3, Theorem 3.6, and Chapter 4, Theorem 4.5.
 -/
 
@@ -89,10 +100,10 @@ open scoped commutatorElement
 
 variable {p : ℕ} {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-! ### The `p`-power operator of a powerful group -/
+/-! ### The $`p`-power operator of a powerful group -/
 
-/-- **The degree-zero brackets of a powerful group vanish at `p = 2`**: the commutators lie in
-`G⁴ ≤ λ_2`. -/
+/-- *The degree-zero brackets of a powerful group vanish at $`p = 2`*: the commutators lie in
+$`G^4 \le \lambda_2`. -/
 theorem IsPowerful.gradedBracket_zero_zero_eq_zero_of_two (hG : IsPowerful 2 G)
     (x y : gradedPiece 2 G 0) : gradedBracket 2 G 0 0 x y = 0 := by
   obtain ⟨g, rfl⟩ := gradedMkZero_surjective x
@@ -102,9 +113,9 @@ theorem IsPowerful.gradedBracket_zero_zero_eq_zero_of_two (hG : IsPowerful 2 G)
     simpa using closedPowerSubgroup_pow_le_pLowerCentralSeries (G := G) (p := 2) 2
   exact h4 (isPowerful_two_iff.mp hG (commutator_mem_commutator (mem_top g) (mem_top h)))
 
-/-- **In a powerful group `π` is additive in degree zero**, for a prime `p`: the defect
-`(p choose 2) • [y, x]` vanishes, for odd `p` because `p` divides `p choose 2`, and for `p = 2`
-because the degree-zero brackets vanish. -/
+/-- *In a powerful group $`\pi` is additive in degree zero*, for a prime {lean}`p`: the defect
+$`\binom{p}{2} \cdot [y, x]` vanishes, for odd {lean}`p` because {lean}`p` divides
+{lean}`Nat.choose p 2`, and for $`p = 2` because the degree-zero brackets vanish. -/
 theorem IsPowerful.gradedPow_add_zero (hp : p.Prime) (hG : IsPowerful p G)
     (x y : gradedPiece p G 0) :
     gradedPow p G 0 (x + y) = gradedPow p G 0 x + gradedPow p G 0 y := by
@@ -112,8 +123,8 @@ theorem IsPowerful.gradedPow_add_zero (hp : p.Prime) (hG : IsPowerful p G)
   · rw [gradedPow_add_zero_of_two rfl, hG.gradedBracket_zero_zero_eq_zero_of_two, add_zero]
   · exact gradedPow_add_zero_of_odd hodd x y
 
-/-- **In a powerful group the iterated `p`-power operator `π^j : gr_0(G) → gr_j(G)` is
-additive**, for a prime `p`. -/
+/-- *In a powerful group the iterated {lean}`p`-power operator $`\pi^j : gr_0(G) \to gr_j(G)` is
+additive*, for a prime {lean}`p`. -/
 theorem IsPowerful.gradedPowIter_add (hp : p.Prime) (hG : IsPowerful p G) (j : ℕ)
     (x y : gradedPiece p G 0) :
     gradedPowIter p G j (x + y) = gradedPowIter p G j x + gradedPowIter p G j y := by
@@ -126,8 +137,9 @@ theorem IsPowerful.gradedPowIter_add (hp : p.Prime) (hG : IsPowerful p G) (j : �
     | zero => exact hG.gradedPow_add_zero hp _ _
     | succ j => exact gradedPow_add_of_one_le (Nat.le_add_left 1 j) _ _
 
-/-- **The class of a product of `p ^ j`-th powers in a powerful group**, for a prime `p`: the class
-in `gr_j(G)` of `g₁ ^ p ^ j ⋯ g_m ^ p ^ j` is `π^j` of the class in `gr_0(G)` of `g₁ ⋯ g_m`. -/
+/-- *The class of a product of $`p^j`-th powers in a powerful group*, for a prime {lean}`p`: the
+class in $`gr_j(G)` of $`g_1^{p^j} \cdots g_m^{p^j}` is $`\pi^j` of the class in $`gr_0(G)` of
+$`g_1 \cdots g_m`. -/
 theorem IsPowerful.gradedMk_list_prod_pow (hp : p.Prime) (hG : IsPowerful p G) (j : ℕ)
     (l : List G) (hmem : (l.map (· ^ p ^ j)).prod ∈ pLowerCentralSeries p G j) :
     gradedMk p G j ⟨_, hmem⟩ = gradedPowIter p G j (gradedMkZero p G l.prod) := by
@@ -147,8 +159,8 @@ theorem IsPowerful.gradedMk_list_prod_pow (hp : p.Prime) (hG : IsPowerful p G) (
       gradedMk_mul, ih htail, List.prod_cons, gradedMkZero_mul,
       hG.gradedPowIter_add hp, gradedPowIter_gradedMkZero j g]
 
-/-- **In a powerful group `π` commutes with the bracket of two degree-zero classes**, for a prime
-`p`: `π [x, y] = [π x, y]` in `gr_2(G)`. -/
+/-- *In a powerful group $`\pi` commutes with the bracket of two degree-zero classes*, for a prime
+{lean}`p`: $`\pi [x, y] = [\pi x, y]` in $`gr_2(G)`. -/
 theorem IsPowerful.gradedPow_gradedBracket_zero_zero (hp : p.Prime) (hG : IsPowerful p G)
     (x y : gradedPiece p G 0) :
     gradedPow p G 1 (gradedBracket p G 0 0 x y) = gradedBracket p G 1 0 (gradedPow p G 0 x) y := by
@@ -160,8 +172,9 @@ theorem IsPowerful.gradedPow_gradedBracket_zero_zero (hp : p.Prime) (hG : IsPowe
     exact h
   · exact gradedPow_gradedBracket_left_zero_of_odd hodd x y
 
-/-- The degree-zero case of `TauCeti.IsPowerful.gradedPow_surjective`: since `λ_1 = Gᵖ`, the
-degree-one piece is spanned by the `p`-power classes, and `π` is additive. -/
+/-- The degree-zero case of {forward}`TauCeti.IsPowerful.gradedPow_surjective`: since
+$`\lambda_1 = G^p`, the degree-one piece is spanned by the {lean}`p`-power classes, and $`\pi` is
+additive. -/
 private theorem IsPowerful.gradedPow_zero_surjective (hp : p.Prime) (hG : IsPowerful p G)
     (h : IsOpen (pLowerCentralSeries p G (0 + 1 + 1) : Set G)) :
     Function.Surjective (gradedPow p G 0) := by
@@ -182,9 +195,10 @@ private theorem IsPowerful.gradedPow_zero_surjective (hp : p.Prime) (hG : IsPowe
   intro z
   exact LinearMap.range_eq_top.mp hrange z
 
-/-- **`π` maps `gr_k(G)` onto `gr_{k+1}(G)` in a powerful group** whose term `λ_{k+2}` is open, for
-a prime `p`. The piece `gr_{k+1}(G)` is spanned by `π gr_k(G)` and the brackets `[x, y]` with
-`x ∈ gr_k(G)` and `y ∈ gr_0(G)`; by induction `x = π w`, and `[π w, y] = π [w, y]`. -/
+/-- *$`\pi` maps $`gr_k(G)` onto $`gr_{k+1}(G)` in a powerful group* whose term $`\lambda_{k+2}` is
+open, for a prime {lean}`p`. The piece $`gr_{k+1}(G)` is spanned by $`\pi gr_k(G)` and the brackets
+$`[x, y]` with $`x \in gr_k(G)` and $`y \in gr_0(G)`; by induction $`x = \pi w`, and
+$`[\pi w, y] = \pi [w, y]`. -/
 theorem IsPowerful.gradedPow_surjective (hp : p.Prime) (hG : IsPowerful p G) {k : ℕ}
     (h : IsOpen (pLowerCentralSeries p G (k + 1 + 1) : Set G)) :
     Function.Surjective (gradedPow p G k) := by
@@ -210,8 +224,9 @@ theorem IsPowerful.gradedPow_surjective (hp : p.Prime) (hG : IsPowerful p G) {k 
     obtain ⟨x, hx⟩ := LinearMap.range_eq_top.mp hrange z
     exact ⟨x, (hf x).symm.trans hx⟩
 
-/-- **`π^k` maps `gr_0(G)` onto `gr_k(G)` in a powerful group** whose term `λ_{k+1}` is open, for a
-prime `p`: every element of `λ_k` is congruent modulo `λ_{k+1}` to a `p^k`-th power. -/
+/-- *$`\pi^k` maps $`gr_0(G)` onto $`gr_k(G)` in a powerful group* whose term $`\lambda_{k+1}` is
+open, for a prime {lean}`p`: every element of $`\lambda_k` is congruent modulo $`\lambda_{k+1}` to a
+$`p^k`-th power. -/
 theorem IsPowerful.gradedPowIter_surjective (hp : p.Prime) (hG : IsPowerful p G) {k : ℕ}
     (h : IsOpen (pLowerCentralSeries p G (k + 1) : Set G)) :
     Function.Surjective (gradedPowIter p G k) := by
@@ -223,9 +238,9 @@ theorem IsPowerful.gradedPowIter_surjective (hp : p.Prime) (hG : IsPowerful p G)
     obtain ⟨x, rfl⟩ := ih (Subgroup.isOpen_mono (pLowerCentralSeries_antitone (by omega)) h) y
     exact ⟨x, gradedPowIter_succ k x⟩
 
-/-- **The brackets with degree-zero classes vanish in a powerful group at `p = 2`**:
-`[x, y] = 0` for `x ∈ gr_j(G)` and `y ∈ gr_0(G)`, as soon as `λ_{j+1}` is open. Equivalently
-`⁅λ_j, G⁆ ≤ λ_{j+2}`. -/
+/-- *The brackets with degree-zero classes vanish in a powerful group at $`p = 2`*: $`[x, y] = 0`
+for $`x \in gr_j(G)` and $`y \in gr_0(G)`, as soon as $`\lambda_{j+1}` is open. Equivalently
+$`[\lambda_j, G] \le \lambda_{j+2}`. -/
 theorem IsPowerful.gradedBracket_eq_zero_of_two (hG : IsPowerful 2 G) {j : ℕ}
     (h : IsOpen (pLowerCentralSeries 2 G (j + 1) : Set G)) (x : gradedPiece 2 G j)
     (y : gradedPiece 2 G 0) : gradedBracket 2 G j 0 x y = 0 := by
@@ -239,9 +254,9 @@ theorem IsPowerful.gradedBracket_eq_zero_of_two (hG : IsPowerful 2 G) {j : ℕ}
     | zero => rw [← hG.gradedPow_gradedBracket_zero_zero Nat.prime_two, hw, gradedPow_zero]
     | succ j => rw [← gradedPow_gradedBracket_left_zero (Nat.le_add_left 1 j), hw, gradedPow_zero]
 
-/-- **The `p`-th power of a product with a deep factor in a powerful group**:
-`(y * w) ^ p ≡ y ^ p * w ^ p` modulo `λ_{j+2}` for every `y` and every `w ∈ λ_j`, for a prime `p`,
-as soon as `λ_{j+1}` is open. -/
+/-- *The {lean}`p`-th power of a product with a deep factor in a powerful group*:
+$`(y \cdot w)^p \equiv y^p \cdot w^p` modulo $`\lambda_{j+2}` for every {lean}`y` and every
+$`w \in \lambda_j`, for a prime {lean}`p`, as soon as $`\lambda_{j+1}` is open. -/
 theorem IsPowerful.mk_mul_pow (hp : p.Prime) (hG : IsPowerful p G) {j : ℕ}
     (h : IsOpen (pLowerCentralSeries p G (j + 1) : Set G)) (y : G) {w : G}
     (hw : w ∈ pLowerCentralSeries p G j) :
@@ -271,14 +286,15 @@ theorem IsPowerful.mk_mul_pow (hp : p.Prime) (hG : IsPowerful p G) {j : ℕ}
   rw [Commute.mul_pow_eq_pow_mul_pow_mul_commutatorElement_pow_choose_two (hcomm y) (hcomm w), hone,
     mul_one]
 
-/-! ### The lower `p`-series of a powerful pro-`p` group -/
+/-! ### The lower $`p`-series of a powerful pro-$`p` group -/
 
 section ProP
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **The lower `p`-series of a powerful pro-`p` group is its series of power subgroups**:
-`λ_k = G^{p^k}` for a topologically finitely generated powerful pro-`p` group and a prime `p`. -/
+/-- *The lower {lean}`p`-series of a powerful pro-{lean}`p` group is its series of power subgroups*:
+$`\lambda_k = G^{p^k}` for a topologically finitely generated powerful pro-{lean}`p` group and a
+prime {lean}`p`. -/
 theorem IsPowerful.pLowerCentralSeries_eq_closedPowerSubgroup (hp : p.Prime) (hG : IsPowerful p G)
     (hP : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G) (k : ℕ) :
     pLowerCentralSeries p G k = closedPowerSubgroup (p ^ k) G := by
@@ -294,10 +310,10 @@ theorem IsPowerful.pLowerCentralSeries_eq_closedPowerSubgroup (hp : p.Prime) (hG
   rw [gradedPowIter_gradedMkZero, gradedMk_eq_gradedMk_iff, QuotientGroup.eq] at hg
   simpa using mul_mem_sup (pow_mem_closedPowerSubgroup (n := p ^ k) g) hg
 
-/-- **The terms of the lower `p`-series of a powerful pro-`p` group are powerful**, for a
-topologically finitely generated powerful pro-`p` group and a prime `p`. For `k ≥ 1` the
-commutators of `λ_k` lie in `λ_{2k+1} ≤ λ_{k+2} = G^{p^{k+2}}`, which lies in `(λ_k)ᵖ` and, for
-`p = 2`, in `(λ_k)⁴`. -/
+/-- *The terms of the lower {lean}`p`-series of a powerful pro-{lean}`p` group are powerful*, for a
+topologically finitely generated powerful pro-{lean}`p` group and a prime {lean}`p`. For $`k \ge 1`
+the commutators of $`\lambda_k` lie in $`\lambda_{2k+1} \le \lambda_{k+2} = G^{p^{k+2}}`, which lies
+in $`(\lambda_k)^p` and, for $`p = 2`, in $`(\lambda_k)^4`. -/
 theorem IsPowerful.to_pLowerCentralSeries (hp : p.Prime) (hG : IsPowerful p G) (hP : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) (k : ℕ) :
     IsPowerful p (pLowerCentralSeries p G k) := by
@@ -324,10 +340,11 @@ theorem IsPowerful.to_pLowerCentralSeries (hp : p.Prime) (hG : IsPowerful p G) (
         hG.pLowerCentralSeries_eq_closedPowerSubgroup hp hP hfg _
       _ ≤ _ := closedPowerSubgroup_le_of_dvd hdvd
 
-/-- **The lower `p`-series of a term of the lower `p`-series**: for a topologically finitely
-generated powerful pro-`p` group and a prime `p`, the `j`-th term of the lower `p`-series of `λ_k`,
-computed inside `λ_k`, is `λ_{k+j}`. Both are closed power subgroups, `(λ_k)^{p^j}` and
-`G^{p^{k+j}}`; for `j = 1` this says `λ_{k+1} = (λ_k)ᵖ`. -/
+/-- *The lower {lean}`p`-series of a term of the lower {lean}`p`-series*: for a topologically
+finitely generated powerful pro-{lean}`p` group and a prime {lean}`p`, the {lean}`j`-th term of the
+lower {lean}`p`-series of $`\lambda_k`, computed inside $`\lambda_k`, is $`\lambda_{k+j}`. Both are
+closed power subgroups, $`(\lambda_k)^{p^j}` and $`G^{p^{k+j}}`; for $`j = 1` this says
+$`\lambda_{k+1} = (\lambda_k)^p`. -/
 theorem IsPowerful.map_subtype_pLowerCentralSeries_pLowerCentralSeries (hp : p.Prime)
     (hG : IsPowerful p G) (hP : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G) (k j : ℕ) :
     (pLowerCentralSeries p (pLowerCentralSeries p G k) j).map (pLowerCentralSeries p G k).subtype =
@@ -346,9 +363,10 @@ theorem IsPowerful.map_subtype_pLowerCentralSeries_pLowerCentralSeries (hp : p.P
       (isClosed_pLowerCentralSeries k)
       fun g ↦ closedPowerSubgroup_pow_le_pLowerCentralSeries k (pow_mem_closedPowerSubgroup g)
 
-/-- **The successive indices of the lower `p`-series of a powerful group are non-increasing**:
-`[λ_{k+1} : λ_{k+2}] ≤ [λ_k : λ_{k+1}]` for a topologically finitely generated powerful profinite
-group and a prime `p`, because `π` maps `gr_k(G)` onto `gr_{k+1}(G)`. -/
+/-- *The successive indices of the lower {lean}`p`-series of a powerful group are non-increasing*:
+$`[\lambda_{k+1} : \lambda_{k+2}] \le [\lambda_k : \lambda_{k+1}]` for a topologically finitely
+generated powerful profinite group and a prime {lean}`p`, because $`\pi` maps $`gr_k(G)` onto
+$`gr_{k+1}(G)`. -/
 theorem IsPowerful.relIndex_pLowerCentralSeries_succ_le (hp : p.Prime) (hG : IsPowerful p G)
     (hfg : IsTopologicallyFinitelyGenerated G) (k : ℕ) :
     (pLowerCentralSeries p G (k + 1 + 1)).relIndex (pLowerCentralSeries p G (k + 1)) ≤
@@ -358,7 +376,7 @@ theorem IsPowerful.relIndex_pLowerCentralSeries_succ_le (hp : p.Prime) (hG : IsP
   exact Nat.card_le_card_of_surjective (gradedPow p G k)
     (hG.gradedPow_surjective hp (hfg.isOpen_pLowerCentralSeries hp (k + 1 + 1)))
 
-/-- A solution of the power equation modulo one term of the lower `p`-series can be
+/-- A solution of the power equation modulo one term of the lower {lean}`p`-series can be
 corrected modulo the next term, by multiplying by an element of the preceding term. -/
 private theorem lift_pow (hp : p.Prime) (hG : IsPowerful p G)
     (hfg : IsTopologicallyFinitelyGenerated G) {n : ℕ} {x y : G}
@@ -375,8 +393,10 @@ private theorem lift_pow (hp : p.Prime) (hG : IsPowerful p G)
   simp only [← QuotientGroup.mk'_apply, z, map_mul, map_inv] at ha hyw ⊢
   rw [hyw, ha, mul_inv_cancel_left]
 
-/-- In a topologically finitely generated powerful pro-`p` group, a solution to the
-`p`-th power equation modulo `λ_{n+1}` lifts to an exact solution in the same coset of `λ_n`. -/
+/-- In a topologically finitely generated powerful pro-{lean}`p` group, a solution to the
+{lean}`p`-th power equation modulo $`\lambda_{n+1}` lifts to an exact solution in the same coset of
+$`\lambda_n`.
+-/
 theorem IsPowerful.exists_pow_eq_of_inv_mul_mem_pLowerCentralSeries_succ (hp : p.Prime)
     (hG : IsPowerful p G) (hP : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G)
     {n : ℕ} {x y : G} (hxy : (y ^ p)⁻¹ * x ∈ pLowerCentralSeries p G (n + 1)) :
@@ -406,8 +426,8 @@ theorem IsPowerful.exists_pow_eq_of_inv_mul_mem_pLowerCentralSeries_succ (hp : p
   rw [← hP.iInf_pLowerCentralSeries_eq_bot hp, Subgroup.mem_iInf]
   exact fun k ↦ pLowerCentralSeries_antitone (by omega) (hz k).2
 
-/-- At `2`, commutators in a topologically finitely generated powerful pro-`2` group lie
-one step deeper than the lower `p`-series estimate for general pro-`p` groups. -/
+/-- At $`2`, commutators in a topologically finitely generated powerful pro-$`2` group lie
+one step deeper than the lower $`p`-series estimate for general pro-$`p` groups. -/
 theorem IsPowerful.commutator_mem_pLowerCentralSeries_of_two
     (hG : IsPowerful 2 G) (hP : IsProP 2 G) (hfg : IsTopologicallyFinitelyGenerated G)
     {i j : ℕ} {x y : G} (hx : x ∈ pLowerCentralSeries 2 G i) (hy : y ∈ pLowerCentralSeries 2 G j) :
@@ -430,9 +450,10 @@ theorem IsPowerful.commutator_mem_pLowerCentralSeries_of_two
       (pow_mem_pLowerCentralSeries hc)
     exact pLowerCentralSeries_antitone (by omega) hmem
 
-/-- **In a torsion-free powerful group the `p`-power operator is injective**: `π` maps `gr_k(G)`
-injectively to `gr_{k+1}(G)` for a topologically finitely generated, torsion-free, powerful pro-`p`
-group and a prime `p`. With `TauCeti.IsPowerful.gradedPow_surjective` it is bijective. -/
+/-- *In a torsion-free powerful group the {lean}`p`-power operator is injective*: $`\pi` maps
+$`gr_k(G)` injectively to $`gr_{k+1}(G)` for a topologically finitely generated, torsion-free,
+powerful pro-{lean}`p` group and a prime {lean}`p`. With
+{name}`TauCeti.IsPowerful.gradedPow_surjective` it is bijective. -/
 theorem IsPowerful.gradedPow_injective [IsMulTorsionFree G] (hp : p.Prime) (hG : IsPowerful p G)
     (hP : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G) (k : ℕ) :
     Function.Injective (gradedPow p G k) := by

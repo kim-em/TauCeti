@@ -8,33 +8,39 @@ module
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.Topology.Algebra.Module.Equiv.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subspaces of equal dimension are exchanged by an automorphism
 
 In a finite-dimensional Hausdorff topological vector space over a complete field, two subspaces of
-the same dimension are mapped onto each other by a continuous linear automorphism: apply the
-purely algebraic exchange lemma (`Submodule.exists_linearEquiv_mem_iff`) and use that linear maps
-on such a space are continuous. (Over an incomplete field the latter fails: a finite-dimensional
-space can carry inequivalent norms.)
+the same dimension are mapped onto each other by a continuous linear automorphism: apply the purely
+algebraic exchange lemma ({name}`Submodule.exists_linearEquiv_mem_iff`) and use that linear maps on
+such a space are continuous. (Over an incomplete field the latter fails: a finite-dimensional space
+can carry inequivalent norms.)
 
-On a finite coordinate space `ι → 𝕜` carrying the product topology, every linear map is already
-continuous (`LinearMap.continuous_on_pi`), so no completeness or norm assumption on `𝕜` is needed
-(`Submodule.exists_continuousLinearEquiv_mem_iff_pi`). In particular, every linear subspace `W` of
-`Fin n → 𝕜` is the preimage of the coordinate subspace
-`{y | ∀ i : Fin n, Module.finrank 𝕜 W ≤ i.val → y i = 0}` under a continuous linear equivalence
-(`Submodule.exists_continuousLinearEquiv_preimage_coordSubspace`).
+On a finite coordinate space $`\iota \to \mathbb{k}` carrying the product topology, every linear map
+is already continuous ({name}`LinearMap.continuous_on_pi`), so no completeness or norm assumption on
+$`\mathbb{k}` is needed ({forward}`Submodule.exists_continuousLinearEquiv_mem_iff_pi`). In
+particular, every linear subspace $`W` of {forward_lean}`Fin n → 𝕜` is the preimage of the
+coordinate subspace
+$`\{y \mid \forall i : \operatorname{Fin}(n),\ \operatorname{finrank}(\mathbb{k}, W) \le i \to y(i) = 0\}`
+under a continuous linear equivalence
+({forward}`Submodule.exists_continuousLinearEquiv_preimage_coordSubspace`).
 
 ## Main results
 
-* `Submodule.exists_continuousLinearEquiv_mem_iff`: exchange of equal-dimension subspaces in a
-  finite-dimensional Hausdorff topological vector space over a complete nontrivially normed field.
-* `Submodule.exists_continuousLinearEquiv_mem_iff_pi`: exchange of equal-dimension subspaces in a
-  finite coordinate space `ι → 𝕜` over any division ring with continuous addition and
-  multiplication.
-* `Submodule.exists_continuousLinearEquiv_preimage_coordSubspace`: every linear subspace of
-  `Fin n → 𝕜` is the preimage of the standard coordinate subspace of the same dimension under a
-  continuous linear equivalence.
+* {forward}`Submodule.exists_continuousLinearEquiv_mem_iff`: exchange of equal-dimension subspaces
+  in a finite-dimensional Hausdorff topological vector space over a complete nontrivially normed
+  field.
+* {forward}`Submodule.exists_continuousLinearEquiv_mem_iff_pi`: exchange of equal-dimension
+  subspaces in a finite coordinate space $`\iota \to \mathbb{k}` over any division ring with
+  continuous addition and multiplication.
+* {forward}`Submodule.exists_continuousLinearEquiv_preimage_coordSubspace`: every linear subspace of
+  {forward_lean}`Fin n → 𝕜` is the preimage of the standard coordinate subspace of the same
+  dimension under a continuous linear equivalence.
 -/
 
 public section
@@ -47,7 +53,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {E : Type*} [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousSMul 𝕜 E] [T2Space E] [FiniteDimensional 𝕜 E]
 
-/-- **Subspaces of equal dimension are exchanged by an automorphism.** In a finite-dimensional
+/-- *Subspaces of equal dimension are exchanged by an automorphism.* In a finite-dimensional
 Hausdorff topological vector space over a complete field, two subspaces of the same dimension are
 mapped onto each other by a continuous linear automorphism. -/
 theorem exists_continuousLinearEquiv_mem_iff
@@ -62,12 +68,12 @@ section Pi
 
 variable {𝕜 : Type*} [DivisionRing 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜] [ContinuousMul 𝕜]
 
-/-- **Subspaces of equal dimension in a coordinate space are exchanged by a continuous
-automorphism.** On a finite coordinate space `ι → 𝕜` over any division ring with continuous
-addition and multiplication, two subspaces of the same dimension are mapped onto each other by a
-continuous linear equivalence. Unlike `Submodule.exists_continuousLinearEquiv_mem_iff`, no
-completeness or norm assumption on `𝕜` is needed because every linear map out of `ι → 𝕜` is
-continuous for the product topology (`LinearMap.continuous_on_pi`). -/
+/-- *Subspaces of equal dimension in a coordinate space are exchanged by a continuous automorphism.*
+On a finite coordinate space $`\iota \to \mathbb{k}` over any division ring with continuous addition
+and multiplication, two subspaces of the same dimension are mapped onto each other by a continuous
+linear equivalence. Unlike {name}`Submodule.exists_continuousLinearEquiv_mem_iff`, no completeness
+or norm assumption on {lean}`𝕜` is needed because every linear map out of $`\iota \to \mathbb{k}` is
+continuous for the product topology ({name}`LinearMap.continuous_on_pi`). -/
 theorem exists_continuousLinearEquiv_mem_iff_pi {ι : Type*} [Finite ι]
     (V L : Submodule 𝕜 (ι → 𝕜)) (h : Module.finrank 𝕜 V = Module.finrank 𝕜 L) :
     ∃ Φ : (ι → 𝕜) ≃L[𝕜] (ι → 𝕜), ∀ z, z ∈ V ↔ Φ z ∈ L :=
@@ -76,10 +82,10 @@ theorem exists_continuousLinearEquiv_mem_iff_pi {ι : Type*} [Finite ι]
     continuous_toFun := g.toLinearMap.continuous_on_pi
     continuous_invFun := g.symm.toLinearMap.continuous_on_pi }, hg⟩
 
-/-- Every linear subspace `W` of `Fin n → 𝕜` over a division ring with continuous addition and
-multiplication is the preimage of the coordinate subspace
-`{y | ∀ i : Fin n, Module.finrank 𝕜 W ≤ i.val → y i = 0}` under a continuous linear equivalence
-of `Fin n → 𝕜`. -/
+/-- Every linear subspace {lean}`W` of {lean}`Fin n → 𝕜` over a division ring with continuous
+addition and multiplication is the preimage of the coordinate subspace
+$`\{y \mid \forall i : \operatorname{Fin}(n),\ \operatorname{finrank}(\mathbb{k}, W) \le i \to y(i) = 0\}`
+under a continuous linear equivalence of {lean}`Fin n → 𝕜`. -/
 theorem exists_continuousLinearEquiv_preimage_coordSubspace {n : ℕ}
     (W : Submodule 𝕜 (Fin n → 𝕜)) :
     ∃ e : (Fin n → 𝕜) ≃L[𝕜] Fin n → 𝕜,

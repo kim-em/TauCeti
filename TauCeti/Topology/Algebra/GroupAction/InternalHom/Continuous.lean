@@ -8,56 +8,68 @@ module
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.CompactOpen
 public import TauCeti.Topology.Algebra.ConstMulAction.Discrete
 public import TauCeti.Topology.Algebra.GroupAction.InternalHom.Pointwise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous homomorphisms with the conjugation action
 
-`TauCeti.ContinuousInternalHom G P A` is the group `Hom_cts(P, A)` of continuous additive
-homomorphisms `P →ₜ+ A`, with Mathlib's compact-open topology and the conjugation action
-`(g • f)(x) = g • f(g⁻¹ • x)` of a group `G` acting on `P` and `A`. It is the coefficient object
-that pairs with a profinite `G`-module `P` by evaluation: when `P` is compact and `A` is discrete,
-`Hom_cts(P, A)` is discrete (`ContinuousAddMonoidHom.discreteTopology`), and jointly continuous
-actions on `P` and `A` make the conjugation action on it jointly continuous. So it is a discrete
-`G`-module, which can enter continuous cohomology as a discrete coefficient module, and evaluation
-`Hom_cts(P, A) × P → A` is equivariant (`TauCeti.ContinuousInternalHom.smul_apply_smul`).
+{forward}`TauCeti.ContinuousInternalHom` of $`G`, $`P`, $`A` is the group
+$`\operatorname{Hom}_{\mathrm{cts}}(P, A)` of continuous additive homomorphisms from $`P` to $`A`,
+with Mathlib's compact-open topology and the conjugation action
+$`(g \cdot f)(x) = g \cdot f(g^{-1} \cdot x)` of a group $`G` acting on $`P` and $`A`. It is the
+coefficient object that pairs with a profinite $`G`-module $`P` by evaluation: when $`P` is compact
+and $`A` is discrete, $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` is discrete
+({name}`ContinuousAddMonoidHom.discreteTopology`), and jointly continuous actions on $`P` and $`A`
+make the conjugation action on it jointly continuous. So it is a discrete $`G`-module, which can
+enter continuous cohomology as a discrete coefficient module, and evaluation
+$`\operatorname{Hom}_{\mathrm{cts}}(P, A) \times P \to A` is equivariant
+({forward}`TauCeti.ContinuousInternalHom.smul_apply_smul`).
 
-For an infinite profinite `P` and a discrete `A`, neither the algebraic `Hom(P, A)` nor the
-topology of pointwise convergence (`TauCeti.PointwiseHom`) can replace `Hom_cts(P, A)`: continuity
-cuts the algebraic dual down to the homomorphisms that factor through a finite quotient of `P`, and
-on these the compact-open topology is discrete while the pointwise one need not be. When `P` is
-discrete, continuity is automatic and compact-open convergence is pointwise convergence:
-`TauCeti.ContinuousInternalHom.pointwiseHomEquiv` identifies `Hom_cts(P, A)` with
-`TauCeti.PointwiseHom G P A`, as a homeomorphic and equivariant additive equivalence.
+For an infinite profinite $`P` and a discrete $`A`, neither the algebraic
+$`\operatorname{Hom}(P, A)` nor the topology of pointwise convergence ({name}`TauCeti.PointwiseHom`)
+can replace $`\operatorname{Hom}_{\mathrm{cts}}(P, A)`: continuity cuts the algebraic dual down to
+the homomorphisms that factor through a finite quotient of $`P`, and on these the compact-open
+topology is discrete while the pointwise one need not be. When $`P` is discrete, continuity is
+automatic and compact-open convergence is pointwise convergence:
+{forward}`TauCeti.ContinuousInternalHom.pointwiseHomEquiv` identifies
+$`\operatorname{Hom}_{\mathrm{cts}}(P, A)` with {name}`TauCeti.PointwiseHom` of $`G`, $`P`, $`A`, as
+a homeomorphic and equivariant additive equivalence.
 
-The conjugation action is the one of `TauCeti.InternalHom`, restricted to continuous
-homomorphisms: on the underlying additive homomorphism it is `TauCeti.homAction`
-(`TauCeti.ContinuousInternalHom.evalPairing_smul`).
+The conjugation action is the one of {name}`TauCeti.InternalHom`, restricted to continuous
+homomorphisms: on the underlying additive homomorphism it is {name}`TauCeti.homAction`
+({forward}`TauCeti.ContinuousInternalHom.evalPairing_smul`).
 
 ## Main definitions
 
-* `TauCeti.ContinuousInternalHom`: `Hom_cts(P, A)` with the conjugation action.
-* `TauCeti.ContinuousInternalHom.toContinuousAddMonoidHom`: the identification with Mathlib's
-  `P →ₜ+ A`, forgetting the action.
-* `TauCeti.ContinuousInternalHom.evalPairing`: the evaluation pairing
-  `Hom_cts(P, A) →+ (P →+ A)`.
-* `TauCeti.ContinuousInternalHom.pointwiseHomEquiv`: for discrete `P`, the identification with the
-  pointwise `Hom`.
+* {forward}`TauCeti.ContinuousInternalHom`: $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` with the
+  conjugation action.
+* {forward}`TauCeti.ContinuousInternalHom.toContinuousAddMonoidHom`: the identification with
+  Mathlib's from $`P` to $`A`, forgetting the action.
+* {forward}`TauCeti.ContinuousInternalHom.evalPairing`: the evaluation pairing from
+  $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` to the additive homomorphisms ({name}`AddMonoidHom`)
+  from $`P` to $`A`.
+* {forward}`TauCeti.ContinuousInternalHom.pointwiseHomEquiv`: for discrete $`P`, the identification
+  with the pointwise $`\operatorname{Hom}`.
 
 ## Main results
 
-* `TauCeti.ContinuousInternalHom.smul_apply`: the action is `(g • f)(x) = g • f(g⁻¹ • x)`.
-* `TauCeti.ContinuousInternalHom.smul_apply_smul`: evaluation is equivariant.
-* `TauCeti.ContinuousInternalHom.mem_fixedPoints_iff`: the invariants are the equivariant
+* {forward}`TauCeti.ContinuousInternalHom.smul_apply`: the action is
+  $`(g \cdot f)(x) = g \cdot f(g^{-1} \cdot x)`.
+* {forward}`TauCeti.ContinuousInternalHom.smul_apply_smul`: evaluation is equivariant.
+* {forward}`TauCeti.ContinuousInternalHom.mem_fixedPoints_iff`: the invariants are the equivariant
   continuous homomorphisms.
-* The `ContinuousSMul G (ContinuousInternalHom G P A)` instance: for compact `P` and discrete `A`,
-  the conjugation action is jointly continuous.
+* The {name}`ContinuousSMul` of $`G` on {forward}`TauCeti.ContinuousInternalHom` (of $`G`, $`P`,
+  $`A`) instance: for compact $`P` and discrete $`A`, the conjugation action is jointly continuous.
 
 ## References
 
-* J. S. Milne, *Arithmetic Duality Theorems*, 2nd ed., Notations and Conventions: the continuous
+* J. S. Milne, _Arithmetic Duality Theorems_, 2nd ed., Notations and Conventions: the continuous
   dual of a profinite abelian group is a discrete torsion group.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter II, §4,
-  where `H¹(H, A) = Hom(H^ab, A)` is taken with continuous homomorphisms.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter II, §4,
+  where $`H^1(H, A) = \operatorname{Hom}(H^{\mathrm{ab}}, A)` is taken with continuous
+  homomorphisms.
 -/
 
 public section
@@ -66,12 +78,12 @@ open Topology
 
 namespace TauCeti
 
-/-- **Continuous homomorphisms with the conjugation action**: the continuous additive
-homomorphisms `P →ₜ+ A` with the compact-open topology, on which a group `G` acting on `P` and `A`
-acts by conjugation, `(g • f)(x) = g • f(g⁻¹ • x)`. The type synonym keeps this action apart from
-any action on `P →ₜ+ A` itself; `G` is a phantom parameter, as for `TauCeti.InternalHom`. Its body
-is exposed so the inherited algebraic and topological instances compile across module
-boundaries. -/
+/-- *Continuous homomorphisms with the conjugation action*: the continuous additive homomorphisms
+{lean}`P →ₜ+ A` with the compact-open topology, on which a group $`G` acting on {lean}`P` and
+{lean}`A` acts by conjugation, $`(g \cdot f)(x) = g \cdot f(g^{-1} \cdot x)`. The type synonym keeps
+this action apart from any action on {lean}`P →ₜ+ A` itself; $`G` is a phantom parameter, as for
+{name}`TauCeti.InternalHom`. Its body is exposed so the inherited algebraic and topological
+instances compile across module boundaries. -/
 @[expose] def ContinuousInternalHom (_G P A : Type*) [AddMonoid P] [TopologicalSpace P]
     [AddMonoid A] [TopologicalSpace A] :=
   P →ₜ+ A
@@ -97,7 +109,7 @@ instance : ContinuousMapClass (ContinuousInternalHom G P A) P A :=
 theorem ext {f f' : ContinuousInternalHom G P A} (h : ∀ x, f x = f' x) : f = f' :=
   DFunLike.ext _ _ h
 
-/-- The compact-open topology of `P →ₜ+ A`. -/
+/-- The compact-open topology of {lean}`P →ₜ+ A`. -/
 instance : TopologicalSpace (ContinuousInternalHom G P A) :=
   inferInstanceAs (TopologicalSpace (P →ₜ+ A))
 
@@ -108,7 +120,8 @@ instance : ContinuousEvalConst (ContinuousInternalHom G P A) P A :=
 instance [T2Space A] : T2Space (ContinuousInternalHom G P A) :=
   inferInstanceAs (T2Space (P →ₜ+ A))
 
-/-- For a compact source and a discrete target, `Hom_cts(P, A)` is discrete. -/
+/-- For a compact source and a discrete target, $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` is
+discrete. -/
 instance [CompactSpace P] [DiscreteTopology A] : DiscreteTopology (ContinuousInternalHom G P A) :=
   inferInstanceAs (DiscreteTopology (P →ₜ+ A))
 
@@ -125,12 +138,12 @@ instance : IsTopologicalAddGroup (ContinuousInternalHom G P A) :=
   inferInstanceAs (IsTopologicalAddGroup (P →ₜ+ A))
 
 /-- Forget the action, retaining the continuous homomorphism. This is the identity on
-`P →ₜ+ A`, as a continuous additive equivalence. -/
+{lean}`P →ₜ+ A`, as a continuous additive equivalence. -/
 def toContinuousAddMonoidHom : ContinuousInternalHom G P A ≃ₜ+ (P →ₜ+ A) :=
   ContinuousAddEquiv.refl _
 
 variable (G) in
-/-- Regard a continuous homomorphism as an element of `Hom_cts(P, A)`. -/
+/-- Regard a continuous homomorphism as an element of $`\operatorname{Hom}_{\mathrm{cts}}(P, A)`. -/
 def of (f : P →ₜ+ A) : ContinuousInternalHom G P A :=
   toContinuousAddMonoidHom.symm f
 
@@ -161,7 +174,8 @@ theorem neg_apply (f : ContinuousInternalHom G P A) (x : P) : (-f) x = -f x := (
 @[simp]
 theorem sub_apply (f f' : ContinuousInternalHom G P A) (x : P) : (f - f') x = f x - f' x := (rfl)
 
-/-- **The evaluation pairing** `Hom_cts(P, A) × P → A`, as an additive map into `P →+ A`. -/
+/-- *The evaluation pairing* $`\operatorname{Hom}_{\mathrm{cts}}(P, A) \times P \to A`, as an
+additive map into {lean}`P →+ A`. -/
 def evalPairing : ContinuousInternalHom G P A →+ (P →+ A) where
   toFun f := (toContinuousAddMonoidHom f).toAddMonoidHom
   map_zero' := rfl
@@ -184,8 +198,9 @@ section Action
 variable [Group G] [DistribMulAction G P] [ContinuousConstSMul G P] [DistribMulAction G A]
   [ContinuousConstSMul G A]
 
-/-- The conjugation action `(g • f)(x) = g • f(g⁻¹ • x)`. The conjugate of a continuous
-homomorphism is continuous because each group element acts continuously on `P` and on `A`. -/
+/-- The conjugation action $`(g \cdot f)(x) = g \cdot f(g^{-1} \cdot x)`. The conjugate of a
+continuous homomorphism is continuous because each group element acts continuously on {lean}`P` and
+on {lean}`A`. -/
 instance : SMul G (ContinuousInternalHom G P A) where
   smul g f := of G
     { toFun x := g • f (g⁻¹ • x)
@@ -194,13 +209,14 @@ instance : SMul G (ContinuousInternalHom G P A) where
       continuous_toFun := (continuous_const_smul g).comp
         ((map_continuous f).comp (continuous_const_smul g⁻¹)) }
 
-/-- `Hom_cts(P, A)` carries the conjugation action, rather than the action on the target alone. -/
+/-- $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` carries the conjugation action, rather than the
+action on the target alone. -/
 @[simp]
 theorem smul_apply (g : G) (f : ContinuousInternalHom G P A) (x : P) :
     (g • f) x = g • f (g⁻¹ • x) := (rfl)
 
-/-- The underlying additive homomorphism of `g • f` is `TauCeti.homAction g` of that of `f`:
-the conjugation action is that of `TauCeti.InternalHom`. -/
+/-- The underlying additive homomorphism of $`g \cdot f` is {name}`TauCeti.homAction` applied to
+{lean}`g` of that of {lean}`f`: the conjugation action is that of {name}`TauCeti.InternalHom`. -/
 theorem evalPairing_smul (g : G) (f : ContinuousInternalHom G P A) :
     evalPairing (g • f) = homAction g (evalPairing f) := by
   ext x
@@ -212,31 +228,35 @@ instance : DistribMulAction G (ContinuousInternalHom G P A) where
   smul_zero g := by ext x; simp
   smul_add g f f' := by ext x; simp
 
-/-- **Evaluation is equivariant** for the conjugation action on `Hom_cts(P, A)` and the diagonal
-action: `(g • f)(g • x) = g • f x`. -/
+/-- *Evaluation is equivariant* for the conjugation action on
+$`\operatorname{Hom}_{\mathrm{cts}}(P, A)` and the diagonal action:
+$`(g \cdot f)(g \cdot x) = g \cdot f x`. -/
 theorem smul_apply_smul (g : G) (f : ContinuousInternalHom G P A) (x : P) :
     (g • f) (g • x) = g • f x := by
   simp
 
-/-- A group element fixes `f` exactly when `f` commutes with its action. -/
+/-- A group element fixes {lean}`f` exactly when {lean}`f` commutes with its action. -/
 theorem smul_eq_self_iff {g : G} {f : ContinuousInternalHom G P A} :
     g • f = f ↔ ∀ x : P, f (g • x) = g • f x := by
   refine ⟨fun h x => ?_, fun h => ext fun x => ?_⟩
   · simpa using congrArg (· (g • x)) h.symm
   · rw [smul_apply, ← h, smul_inv_smul]
 
-/-- The invariants of `Hom_cts(P, A)` are the `G`-equivariant continuous homomorphisms. -/
+/-- The invariants of $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` are the {lean}`G`-equivariant
+continuous homomorphisms. -/
 theorem mem_fixedPoints_iff {f : ContinuousInternalHom G P A} :
     f ∈ MulAction.fixedPoints G (ContinuousInternalHom G P A) ↔
       ∀ (g : G) (x : P), f (g • x) = g • f x := by
   simp only [MulAction.mem_fixedPoints]
   exact forall_congr' fun _ => smul_eq_self_iff
 
-/-- **`Hom_cts(P, A)` is a discrete module with jointly continuous action**: for a compact source
-`P` and a discrete target `A`, jointly continuous actions of `G` on `P` and `A` make the
-conjugation action on `Hom_cts(P, A)` jointly continuous. No compactness of `G` is needed: the
-orbit map of `f` is the currying of the continuous map `(g, x) ↦ g • f(g⁻¹ • x)`, and
-`Hom_cts(P, A)` is discrete. -/
+/-- *$`\operatorname{Hom}_{\mathrm{cts}}(P, A)` is a discrete module with jointly continuous
+action*: for a compact source {lean}`P` and a discrete target {lean}`A`, jointly continuous actions
+of {lean}`G` on {lean}`P` and {lean}`A` make the conjugation action on
+$`\operatorname{Hom}_{\mathrm{cts}}(P, A)` jointly continuous. No compactness of {lean}`G` is
+needed: the orbit map of $`f` is the currying of the continuous map
+$`(g, x) \mapsto g \cdot f(g^{-1} \cdot x)`, and $`\operatorname{Hom}_{\mathrm{cts}}(P, A)` is
+discrete. -/
 instance [TopologicalSpace G] [ContinuousInv G] [ContinuousSMul G P] [ContinuousSMul G A]
     [CompactSpace P] [DiscreteTopology A] : ContinuousSMul G (ContinuousInternalHom G P A) where
   continuous_smul := continuous_prod_of_discrete_right.mpr fun f =>
@@ -256,8 +276,9 @@ section Pointwise
 
 variable [DiscreteTopology P] [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
 
-/-- **On a discrete source, `Hom_cts` is the pointwise `Hom`**: every homomorphism out of a
-discrete `P` is continuous, and compact-open convergence is pointwise convergence. -/
+/-- *On a discrete source, $`\operatorname{Hom}_{\mathrm{cts}}` is the pointwise
+$`\operatorname{Hom}`*: every homomorphism out of a discrete {lean}`P` is continuous, and
+compact-open convergence is pointwise convergence. -/
 def pointwiseHomEquiv : ContinuousInternalHom G P A ≃ₜ+ PointwiseHom G P A where
   toFun f := PointwiseHom.continuousAddMonoidHomHomeomorph.symm (toContinuousAddMonoidHom f)
   invFun f := of G (PointwiseHom.continuousAddMonoidHomHomeomorph f)
@@ -279,8 +300,8 @@ theorem pointwiseHomEquiv_symm_apply (f : PointwiseHom G P A) (x : P) :
     pointwiseHomEquiv.symm f x = f x :=
   PointwiseHom.continuousAddMonoidHomHomeomorph_apply f x
 
-/-- The identification with the pointwise `Hom` is equivariant for the two conjugation
-actions. -/
+/-- The identification with the pointwise $`\operatorname{Hom}` is equivariant for the two
+conjugation actions. -/
 @[simp]
 theorem pointwiseHomEquiv_smul [Group G] [DistribMulAction G P] [DistribMulAction G A]
     [ContinuousConstSMul G A] (g : G) (f : ContinuousInternalHom G P A) :

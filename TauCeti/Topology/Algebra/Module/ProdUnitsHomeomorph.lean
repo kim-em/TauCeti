@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise linear automorphisms of a trivial bundle
 
-A continuous family `A : B → (V →L[𝕜] V)ˣ` of invertible continuous linear maps of a normed space
-`V` defines the homeomorphism `(x, v) ↦ (x, A x v)` of `B × V` (`TauCeti.prodUnitsHomeomorph`),
-whose inverse applies `(A x)⁻¹` fibrewise. It changes the framing of the trivial bundle `B × V` by
-`A`.
+A continuous family $`A \colon B \to \operatorname{GL}(V)` of invertible continuous linear maps of
+a normed space $`V` defines the homeomorphism $`(x, v) \mapsto (x, A x v)` of $`B \times V`
+({forward}`TauCeti.prodUnitsHomeomorph`), whose inverse applies $`(A x)^{-1}` fibrewise. It changes
+the framing of the trivial bundle $`B \times V` by $`A`.
 -/
 
 public section
@@ -23,8 +26,9 @@ namespace TauCeti
 variable {𝕜 V B : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [TopologicalSpace B]
 
-/-- The homeomorphism `(x, v) ↦ (x, A x v)` of `B × V` defined by a continuous family `A` of
-invertible continuous linear maps of `V`; it changes the framing of a trivial bundle by `A`. -/
+/-- The homeomorphism $`(x, v) \mapsto (x, A x v)` of $`B \times V` defined by a continuous family
+{lean}`A` of invertible continuous linear maps of {lean}`V`; it changes the framing of a trivial
+bundle by {lean}`A`. -/
 noncomputable def prodUnitsHomeomorph (A : B → (V →L[𝕜] V)ˣ) (hA : Continuous A) :
     B × V ≃ₜ B × V where
   toFun p := (p.1, (A p.1 : V →L[𝕜] V) p.2)

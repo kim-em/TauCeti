@@ -28,14 +28,15 @@ is traded for $`x_k \cdot (x_j^l)^{-1}` and the same holds
 These are the specializations to a free pro-$`p` group of finite rank of the kernel theorem
 {name}`TauCeti.IsProP.ker_eq_topologicalClosure_normalClosure_of_not_isOfFinOrder`: the generators
 generate topologically, and the hypotheses on $`\chi` are read on the generator tuple. Read through
-`TauCeti.IsProP.span_completedGroupAlgebraModule_topologicalAbelianization_eq_top`, they say that
-the abelianized kernel $`(\ker \chi)^{ab}`, a module over $`\mathbb{Z}_p[[F / \ker \chi]]` through
-conjugation, is spanned by the classes of the generators other than $`x_j` (and of
-$`x_k \cdot (x_j^l)^{-1}`). This is the module $`E = X / (X, X)`, $`X = \ker \chi`, of Labute's
-classification of Demushkin groups, for the orientation $`\chi` of a group in normal form, which is
-trivial on all but one or two generators (Labute, §4, p. 121): $`E` is generated over
-$`\Lambda = \mathbb{Z}_p[[F / X]]` by the classes of the generators other than $`x_j`, together with
-the class of $`x_k \cdot (x_j^l)^{-1}` when a second generator $`x_k` is marked.
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.ProP.Relation.Module")}`TauCeti.IsProP.span_completedGroupAlgebraModule_topologicalAbelianization_eq_top`,
+they say that the abelianized kernel $`(\ker \chi)^{ab}`, a module over
+$`\mathbb{Z}_p[[F / \ker \chi]]` through conjugation, is spanned by the classes of the generators
+other than $`x_j` (and of $`x_k \cdot (x_j^l)^{-1}`). This is the module $`E = X / (X, X)`,
+$`X = \ker \chi`, of Labute's classification of Demushkin groups, for the orientation $`\chi` of a
+group in normal form, which is trivial on all but one or two generators (Labute, §4, p. 121): $`E`
+is generated over $`\Lambda = \mathbb{Z}_p[[F / X]]` by the classes of the generators other than
+$`x_j`, together with the class of $`x_k \cdot (x_j^l)^{-1}` when a second generator $`x_k` is
+marked.
 
 ## Main results
 

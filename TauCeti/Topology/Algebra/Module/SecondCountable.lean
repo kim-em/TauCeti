@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally compact topological vector spaces are second countable
@@ -19,14 +22,14 @@ countable.
 
 ## Main results
 
-* `SecondCountableTopology.of_locallyCompact_module`: a locally compact topological vector space
-  over a complete nontrivially normed field is second countable.
+* {forward}`SecondCountableTopology.of_locallyCompact_module`: a locally compact topological vector
+  space over a complete nontrivially normed field is second countable.
 -/
 
 public section
 
 /-- A locally compact topological vector space over a complete nontrivially normed field is
-second countable. This is not an instance because `𝕜` cannot be inferred. -/
+second countable. This is not an instance because {lean}`𝕜` cannot be inferred. -/
 theorem SecondCountableTopology.of_locallyCompact_module (𝕜 E : Type*) [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E] [ContinuousAdd E]
     [Module 𝕜 E] [ContinuousSMul 𝕜 E] [WeaklyLocallyCompactSpace E] :

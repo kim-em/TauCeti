@@ -8,19 +8,23 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 public import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Lift
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal pro-`p` quotient of the topological abelianization
+# The maximal pro-$`p` quotient of the topological abelianization
 
-Combining the universal properties of the topological abelianization and of the maximal pro-`p`
-quotient: a continuous homomorphism from a topological group `G` to a commutative profinite
-pro-`p` group factors through `TopologicalAbelianization G` and then through its maximal pro-`p`
-quotient `G^ab(p)`. Hence it kills every element of `G` whose class in `G^ab(p)` is trivial.
+Combining the universal properties of the topological abelianization and of the maximal pro-$`p`
+quotient: a continuous homomorphism from a topological group $`G` to a commutative profinite
+pro-$`p` group factors through {name}`TopologicalAbelianization` of $`G` and then through its
+maximal pro-$`p` quotient $`G^{\mathrm{ab}}(p)`. Hence it kills every element of $`G` whose class in
+$`G^{\mathrm{ab}}(p)` is trivial.
 
 ## Main results
 
-* `TauCeti.eq_one_of_maximalProPQuotient_mk_eq_one`: every continuous homomorphism to a
-  commutative pro-`p` group kills the elements that die in the maximal pro-`p` abelian quotient.
+* {forward}`TauCeti.eq_one_of_maximalProPQuotient_mk_eq_one`: every continuous homomorphism to a
+  commutative pro-$`p` group kills the elements that die in the maximal pro-$`p` abelian quotient.
 -/
 
 public section
@@ -31,8 +35,9 @@ variable {p : ℕ} {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGrou
   {A : Type*} [CommGroup A] [TopologicalSpace A] [IsTopologicalGroup A]
   [CompactSpace A] [TotallyDisconnectedSpace A]
 
-/-- Every continuous homomorphism from `G` to a commutative pro-`p` group kills the elements
-that die in the maximal pro-`p` quotient of the topological abelianization of `G`. -/
+/-- Every continuous homomorphism from {lean}`G` to a commutative pro-{lean}`p` group kills the
+elements that die in the maximal pro-{lean}`p` quotient of the topological abelianization of
+{lean}`G`. -/
 theorem eq_one_of_maximalProPQuotient_mk_eq_one (hA : IsProP p A) (f : G →ₜ* A) {g : G}
     (hg : maximalProPQuotient.mk p (TopologicalAbelianization G)
       (g : TopologicalAbelianization G) = 1) : f g = 1 := by

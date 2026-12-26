@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Topology.Algebra.Group.SplitCoordinates.Basic
 
+set_option doc.verso true
+
 /-!
 # Growth of split displacements
 
-If no scale is `-1`, a forward orbit in a compact set converges. Finitely many scales give
+If no scale is $`-1`, a forward orbit in a compact set converges. Finitely many scales give
 one geometric rate of contraction for all orbits that converge to the identity.
 
 ## References

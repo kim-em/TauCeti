@@ -7,34 +7,39 @@ module
 
 public import TauCeti.NumberTheory.Padics.Distribution.Amice.Character
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.OrbitChar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Analyticity of the orbit characters of a pro-`p` group
+# Analyticity of the orbit characters of a pro-$`p` group
 
-Let `A` be a pro-`p` group and `χ : A →* R` a continuous character with values in a complete
-ultrametric normed `ℤ_p`-algebra `R` that is also a normed `ℚ_p`-module. The orbit character
-`z ↦ χ(a ^ z)` (`TauCeti.IsProP.orbitChar`) is the Mahler series `(1 + t) ^ z` with
-`t = χ(a) - 1`. When `‖t‖ < r_h = p ^ (-1 / ((p - 1) pʰ))`, Amice's expansion of `(1 + t) ^ z`
-shows that the orbit character is analytic on every disc `a + pʰ ℤ_p`: it is the evaluation of a
-coefficient vector of norm one in the analytic stage `LA_h(R)`. By continuity of `χ`, this holds
-at every level for all `a` close enough to `1`.
+Let $`A` be a pro-$`p` group and $`\chi`, a monoid homomorphism from $`A` to $`R`, a continuous
+character with values in a complete ultrametric normed $`\mathbb{Z}_p`-algebra $`R` that is also a
+normed $`\mathbb{Q}_p`-module. The orbit character $`z \mapsto \chi(a^z)`
+({name}`TauCeti.IsProP.orbitChar`) is the Mahler series $`(1 + t)^z` with $`t = \chi(a) - 1`. When
+$`\|t\| < r_h = p^{-1 / ((p - 1) p^h)}`, Amice's expansion of $`(1 + t)^z` shows that the orbit
+character is analytic on every disc $`a + p^h \mathbb{Z}_p`: it is the evaluation of a coefficient
+vector of norm one in the analytic stage $`\operatorname{LA}_h(R)`. By continuity of $`\chi`, this
+holds at every level for all $`a` close enough to $`1`.
 
-This is analyticity along each one-parameter subgroup `z ↦ a ^ z`, not analyticity of `χ` on a
-chart of `A`.
+This is analyticity along each one-parameter subgroup $`z \mapsto a^z`, not analyticity of $`\chi`
+on a chart of $`A`.
 
 ## Main results
 
-* `TauCeti.IsProP.eval_addCharExpansion_eq_orbitChar`: if `‖χ(a) - 1‖ < r_h`, the orbit character
-  is the evaluation of the Amice expansion of `(1 + (χ(a) - 1)) ^ z` at level `h`.
-* `TauCeti.IsProP.exists_eval_eq_orbitChar_of_norm_sub_one_lt`: in that case the orbit character
-  is the evaluation of a coefficient vector of norm one.
-* `TauCeti.IsProP.eventually_exists_eval_eq_orbitChar`: for `a` close enough to `1`, the orbit
-  character is analytic at every level.
+* {forward}`TauCeti.IsProP.eval_addCharExpansion_eq_orbitChar`: if $`\|\chi(a) - 1\| < r_h`, the
+  orbit character is the evaluation of the Amice expansion of $`(1 + (\chi(a) - 1))^z` at level
+  $`h`.
+* {forward}`TauCeti.IsProP.exists_eval_eq_orbitChar_of_norm_sub_one_lt`: in that case the orbit
+  character is the evaluation of a coefficient vector of norm one.
+* {forward}`TauCeti.IsProP.eventually_exists_eval_eq_orbitChar`: for $`a` close enough to $`1`, the
+  orbit character is analytic at every level.
 
 ## References
 
-* Y. Amice, *Interpolation p-adique*, Bull. Soc. Math. France 92 (1964).
-* F. Andreatta, A. Iovita, V. Pilloni, *The adic, cuspidal, Hilbert eigenvarieties*, Res. Math.
+* Y. Amice, _Interpolation p-adique_, Bull. Soc. Math. France 92 (1964).
+* F. Andreatta, A. Iovita, V. Pilloni, _The adic, cuspidal, Hilbert eigenvarieties_, Res. Math.
   Sci. 3 (2016), §2, Proposition 2.8.
 -/
 
@@ -50,10 +55,10 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [Group A] [TopologicalSpace A] [Is
   [IsBoundedSMul ℚ_[p] R] [IsUltrametricDist R] [CompleteSpace R]
   (S : Type*) [Semiring S] [Module S R] [ContinuousConstSMul S R] [SMulCommClass ℤ_[p] S R]
 
-/-- **Analyticity of an orbit character.** If `‖χ(a) - 1‖ < r_h`, the orbit character
-`z ↦ χ(a ^ z)` of a continuous character `χ` of a pro-`p` group is analytic on the discs
-`a + pʰ ℤ_p` of level `h`: it is the evaluation of the expansion in `LA_h(R)` of the character
-`(1 + t) ^ z`, `t = χ(a) - 1`. -/
+/-- *Analyticity of an orbit character.* If $`\|\chi(a) - 1\| < r_h`, the orbit character
+$`z \mapsto \chi(a^z)` of a continuous character {lean}`χ` of a pro-{lean}`p` group is analytic on
+the discs $`a + p^h \mathbb{Z}_p` of level {lean}`h`: it is the evaluation of the expansion in
+$`\operatorname{LA}_h(R)` of the character $`(1 + t)^z`, $`t = \chi(a) - 1`. -/
 theorem eval_addCharExpansion_eq_orbitChar (hA : IsProP p A) {χ : A →* R} (hχ : Continuous χ)
     (a : A) {h : ℕ} (ha : ‖χ a - 1‖ < amiceRadius p h) :
     ⇑(AnalyticStage.eval S (AnalyticStage.addCharExpansion p h _ ha)) = hA.orbitChar χ a := by
@@ -62,17 +67,18 @@ theorem eval_addCharExpansion_eq_orbitChar (hA : IsProP p A) {χ : A →* R} (h�
 
 variable [NormOneClass R]
 
-/-- If `‖χ(a) - 1‖ < r_h`, the orbit character `z ↦ χ(a ^ z)` is the evaluation of a coefficient
-vector of norm one in `LA_h(R)`. -/
+/-- If $`\|\chi(a) - 1\| < r_h`, the orbit character $`z \mapsto \chi(a^z)` is the evaluation of a
+coefficient vector of norm one in $`\operatorname{LA}_h(R)`. -/
 theorem exists_eval_eq_orbitChar_of_norm_sub_one_lt (hA : IsProP p A) {χ : A →* R}
     (hχ : Continuous χ) (a : A) {h : ℕ} (ha : ‖χ a - 1‖ < amiceRadius p h) :
     ∃ f : AnalyticStage p h R, ‖f‖ = 1 ∧ ⇑(AnalyticStage.eval S f) = hA.orbitChar χ a :=
   ⟨_, AnalyticStage.norm_addCharExpansion ha, hA.eval_addCharExpansion_eq_orbitChar S hχ a ha⟩
 
-/-- **Eventual analyticity of the orbit characters of a continuous character.** For a continuous
-character `χ` of a pro-`p` group with values in a complete ultrametric normed `ℚ_p`-algebra `R`,
-every `a` close enough to `1` has an orbit character `z ↦ χ(a ^ z)` analytic on `ℤ_p` at every
-level `h`: it is the evaluation of a coefficient vector of norm one in `LA_h(R)`. -/
+/-- *Eventual analyticity of the orbit characters of a continuous character.* For a continuous
+character {lean}`χ` of a pro-{lean}`p` group with values in a complete ultrametric normed
+$`\mathbb{Q}_p`-algebra {lean}`R`, every $`a` close enough to $`1` has an orbit character
+$`z \mapsto \chi(a^z)` analytic on $`\mathbb{Z}_p` at every level $`h`: it is the evaluation of a
+coefficient vector of norm one in $`\operatorname{LA}_h(R)`. -/
 theorem eventually_exists_eval_eq_orbitChar (hA : IsProP p A) {χ : A →* R} (hχ : Continuous χ) :
     ∀ᶠ a in 𝓝 (1 : A),
       ∀ h, ∃ f : AnalyticStage p h R, ‖f‖ = 1 ∧ ⇑(AnalyticStage.eval S f) = hA.orbitChar χ a := by

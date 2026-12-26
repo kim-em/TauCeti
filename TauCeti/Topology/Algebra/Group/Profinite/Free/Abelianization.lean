@@ -42,8 +42,8 @@ the image of $`R`; see
   $`\operatorname{freeProP}(p, X)` to $`\operatorname{Multiplicative}(X \to \mathbb{Z}_p)`, sending
   the generator at $`x` to the coordinate vector at $`x`.
 * {forward}`TauCeti.freeProP.abelianizationEquiv`: the topological isomorphism
-  `TopologicalAbelianization (freeProP p X) ≃ₜ* Multiplicative (X → ℤ_[p])` induced by the
-  exponent-sum map.
+  {forward_lean (ns := TauCeti.freeProP)}`TopologicalAbelianization (freeProP p X) ≃ₜ* Multiplicative (X → ℤ_[p])`
+  induced by the exponent-sum map.
 * {forward}`TauCeti.freeProP.exponentSumZModPow`: the $`i`-th exponent sum modulo $`p^k`, as a
   continuous character
   {forward_lean (ns := TauCeti.freeProP)}`freeProP p X →ₜ* ULift (Multiplicative (ZMod (p ^ k)))`.

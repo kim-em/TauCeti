@@ -10,36 +10,41 @@ public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
 
 import Mathlib.Analysis.Normed.Operator.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts on the topology of pointwise convergence
 
-Scalar multiplication on `E →SLₚₜ[σ] F` is jointly continuous whenever it is on `F`, since it is
-computed pointwise (`PointwiseConvergenceCLM.continuousSMul`). Post-composition evaluates pointwise
-as `postcomp E L f x = L (f x)` (`PointwiseConvergenceCLM.postcomp_apply_apply`), and
-post-composition by the identity is the identity (`PointwiseConvergenceCLM.postcomp_id`). For a
-basis `(e_j)` of a finite-dimensional codomain with coordinate functionals `(c_j)`, every map is
-`∑ⱼ e_j (c_j u)` (`PointwiseConvergenceCLM.sum_postcomp_toSpanSingleton_coord`), so it is
-determined by its coordinates `c_j ∘ u` (`PointwiseConvergenceCLM.ext_postcomp_coord`), and for
-scalar values post-composition by `z ↦ z • c` is multiplication by `c`
-(`PointwiseConvergenceCLM.postcomp_toSpanSingleton_eq_smul`). For
-seminormed codomains, closure in the topology of pointwise convergence is characterized by
-simultaneous norm approximation on finite sets of vectors
-(`PointwiseConvergenceCLM.mem_closure_iff`,
-`ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff_norm`). The canonical map
-`ContinuousLinearMap.toPointwiseConvergenceCLM` is bijective
-(`ContinuousLinearMap.toPointwiseConvergenceCLM_injective`,
-`ContinuousLinearMap.toPointwiseConvergenceCLM_surjective`).
-A map lies in the closure of a set of maps in this topology exactly when it is the pointwise limit
-along some filter of maps eventually in the set
-(`ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff`); since this topology need
-not be first countable, nets or filters cannot in general be replaced by sequences here.
-Closure membership yields finite-vector approximation witnesses in the set (via
-`exists_mem_forall_norm_sub_apply_lt_of_toPointwiseConvergenceCLM_mem_closure_image` in
-`ContinuousLinearMap`). Every closed operator-norm ball is closed in the topology of pointwise
-convergence (`ContinuousLinearMap.isClosed_image_toPointwiseConvergenceCLM_closedBall`). An
-intertwining relation `a ∘L v i = v i ∘L b` passes to a pointwise limit of the maps `v i`
-(`ContinuousLinearMap.comp_eq_comp_of_tendsto`).
+Scalar multiplication on the space of continuous $`\sigma`-semilinear maps from $`E` to $`F` with
+the topology of pointwise convergence is jointly continuous whenever it is on $`F`, since it is
+computed pointwise ({forward}`PointwiseConvergenceCLM.continuousSMul`). Post-composition evaluates
+pointwise as $`\operatorname{postcomp}(E, L, f, x) = L(f(x))`
+({forward}`PointwiseConvergenceCLM.postcomp_apply_apply`), and post-composition by the identity is
+the identity ({forward}`PointwiseConvergenceCLM.postcomp_id`). For a basis $`(e_j)` of a
+finite-dimensional codomain with coordinate functionals $`(c_j)`, every map is $`\sum_j e_j(c_j(u))`
+({forward}`PointwiseConvergenceCLM.sum_postcomp_toSpanSingleton_coord`), so it is determined by its
+coordinates $`c_j \circ u` ({forward}`PointwiseConvergenceCLM.ext_postcomp_coord`), and for scalar
+values post-composition by $`z \mapsto z \cdot c` is multiplication by $`c`
+({forward}`PointwiseConvergenceCLM.postcomp_toSpanSingleton_eq_smul`). For seminormed codomains,
+closure in the topology of pointwise convergence is characterized by simultaneous norm approximation
+on finite sets of vectors ({forward}`PointwiseConvergenceCLM.mem_closure_iff`,
+{forward}`ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff_norm`). The canonical
+map {name}`ContinuousLinearMap.toPointwiseConvergenceCLM` is bijective
+({forward}`ContinuousLinearMap.toPointwiseConvergenceCLM_injective`,
+{forward}`ContinuousLinearMap.toPointwiseConvergenceCLM_surjective`). A map lies in the closure of a
+set of maps in this topology exactly when it is the pointwise limit along some filter of maps
+eventually in the set
+({forward}`ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff`); since this
+topology need not be first countable, nets or filters cannot in general be replaced by sequences
+here. Closure membership yields finite-vector approximation witnesses in the set (via
+{forward (full := ContinuousLinearMap.exists_mem_forall_norm_sub_apply_lt_of_toPointwiseConvergenceCLM_mem_closure_image)}`exists_mem_forall_norm_sub_apply_lt_of_toPointwiseConvergenceCLM_mem_closure_image`
+in {name}`ContinuousLinearMap`). Every closed operator-norm ball is closed in the topology of
+pointwise convergence
+({forward}`ContinuousLinearMap.isClosed_image_toPointwiseConvergenceCLM_closedBall`). An
+intertwining relation $`a \circ v(i) = v(i) \circ b` passes to a pointwise limit of the maps $`v(i)`
+({forward}`ContinuousLinearMap.comp_eq_comp_of_tendsto`).
 -/
 
 public section
@@ -48,8 +53,8 @@ open Filter Topology
 
 namespace PointwiseConvergenceCLM
 
-/-- Evaluating `PointwiseConvergenceCLM.postcomp` on a map and a vector applies the outer map to
-the value. -/
+/-- Evaluating {name}`PointwiseConvergenceCLM.postcomp` on a map and a vector applies the outer map
+to the value. -/
 theorem postcomp_apply_apply {𝕜₁ 𝕜₂ 𝕜₃ E F G : Type*} [NormedField 𝕜₁] [NormedField 𝕜₂]
     [NormedField 𝕜₃] {σ : 𝕜₁ →+* 𝕜₂} {τ : 𝕜₂ →+* 𝕜₃} {ρ : 𝕜₁ →+* 𝕜₃} [RingHomCompTriple σ τ ρ]
     [AddCommGroup E] [TopologicalSpace E] [AddCommGroup F] [TopologicalSpace F]
@@ -80,9 +85,10 @@ instance continuousSMul : ContinuousSMul M (E →SLₚₜ[σ] F) where
       (PointwiseConvergenceCLM.isEmbedding_coeFn σ E F).continuous).comp continuous_snd :
         Continuous fun p : M × (E →SLₚₜ[σ] F) ↦ p.2 x)
 
-/-- An operator `T : E →SLₚₜ[σ] F` lies in the closure of `s` for the topology of pointwise
-convergence if and only if for every finite set of vectors `F₀` and every `ε > 0`, some `a ∈ s`
-satisfies `‖T v - a v‖ < ε` for all `v ∈ F₀`. -/
+/-- An operator {lean}`T : E →SLₚₜ[σ] F` lies in the closure of {lean}`s` for the topology of
+pointwise convergence if and only if for every finite set of vectors $`F_0` and every
+$`\varepsilon > 0`, some $`a \in s` satisfies $`\|T v - a v\| < \varepsilon` for all $`v \in F_0`.
+-/
 theorem mem_closure_iff {𝕜₁ 𝕜₂ E F : Type*} [NormedField 𝕜₁] [NormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂}
     [AddCommGroup E] [TopologicalSpace E] [Module 𝕜₁ E] [SeminormedAddCommGroup F] [Module 𝕜₂ F]
     {s : Set (E →SLₚₜ[σ] F)} {T : E →SLₚₜ[σ] F} :
@@ -103,9 +109,9 @@ theorem mem_closure_iff {𝕜₁ 𝕜₂ E F : Type*} [NormedField 𝕜₁] [Nor
     simpa only [Metric.mem_ball, dist_zero_right, _root_.sub_apply, norm_sub_rev] using
       happrox v (hF.mem_toFinset.2 hv)
 
-/-- **Expansion in a basis of the values.** For a basis `(e_j)` of a finite-dimensional `F` with
-coordinate functionals `(c_j)`, every `u : E →Lₚₜ[𝕜] F` is the sum `∑ⱼ e_j (c_j u)` of its scalar
-coordinates `c_j ∘ u` times the basis vectors. -/
+/-- *Expansion in a basis of the values.* For a basis $`(e_j)` of a finite-dimensional {lean}`F`
+with coordinate functionals $`(c_j)`, every {lean}`u : E →Lₚₜ[𝕜] F` is the sum $`\sum_j e_j(c_j(u))`
+of its scalar coordinates $`c_j \circ u` times the basis vectors. -/
 theorem sum_postcomp_toSpanSingleton_coord {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F] [Fintype ι] (b : Module.Basis ι 𝕜 F)
@@ -116,8 +122,8 @@ theorem sum_postcomp_toSpanSingleton_coord {𝕜 E F ι : Type*} [NontriviallyNo
   simp only [_root_.sum_apply, postcomp_apply_apply, ContinuousLinearMap.toSpanSingleton_apply]
   exact b.sum_repr (u x)
 
-/-- A map `u : E →Lₚₜ[𝕜] F` into a finite-dimensional space is determined by its scalar coordinates
-`c_j ∘ u` in a basis of `F`. -/
+/-- A map {lean}`u : E →Lₚₜ[𝕜] F` into a finite-dimensional space is determined by its scalar
+coordinates $`c_j \circ u` in a basis of {lean}`F`. -/
 theorem ext_postcomp_coord {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [AddCommGroup E] [TopologicalSpace E] [Module 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [FiniteDimensional 𝕜 F] (b : Module.Basis ι 𝕜 F) {u v : E →Lₚₜ[𝕜] F}
@@ -127,7 +133,8 @@ theorem ext_postcomp_coord {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜] 
   rw [← sum_postcomp_toSpanSingleton_coord b u, ← sum_postcomp_toSpanSingleton_coord b v]
   simp only [h]
 
-/-- For scalar-valued maps, post-composition with `z ↦ z • c` is multiplication by `c`. -/
+/-- For scalar-valued maps, post-composition with $`z \mapsto z \cdot c` is multiplication by
+{lean}`c`. -/
 theorem postcomp_toSpanSingleton_eq_smul {𝕜 E : Type*} [NormedField 𝕜] [AddCommGroup E]
     [TopologicalSpace E] [Module 𝕜 E] (c : 𝕜) (u : E →Lₚₜ[𝕜] 𝕜) :
     postcomp E (ContinuousLinearMap.toSpanSingleton 𝕜 c) u = c • u := by
@@ -137,7 +144,8 @@ theorem postcomp_toSpanSingleton_eq_smul {𝕜 E : Type*} [NormedField 𝕜] [Ad
 
 end PointwiseConvergenceCLM
 
-/-- Evaluating `toPointwiseConvergenceCLM 𝕜₂ σ E F f` at a vector `x` gives `f x`. -/
+/-- Evaluating $`\operatorname{toPointwiseConvergenceCLM}(\mathbb{k}_2, \sigma, E, F, f)` at a
+vector {lean}`x` gives {lean}`f x`. -/
 theorem ContinuousLinearMap.toPointwiseConvergenceCLM_apply_apply {𝕜₁ 𝕜₂ E F : Type*}
     [NormedField 𝕜₁] [NormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} [AddCommGroup E] [TopologicalSpace E]
     [Module 𝕜₁ E] [ContinuousSMul 𝕜₁ E] [AddCommGroup F] [TopologicalSpace F]
@@ -164,8 +172,9 @@ theorem ContinuousLinearMap.toPointwiseConvergenceCLM_surjective {𝕜₁ 𝕜�
   -- `UniformConvergenceCLM` is definitionally `ContinuousLinearMap`.
   fun T ↦ ⟨(UniformConvergenceCLM.ofFun σ F {s : Set E | Finite s}).symm T, rfl⟩
 
-/-- A map lies in the closure of a set `s` of maps for the topology of pointwise convergence
-exactly when it is the pointwise limit, along some nontrivial filter, of maps eventually in `s`. -/
+/-- A map lies in the closure of a set {lean}`s` of maps for the topology of pointwise convergence
+exactly when it is the pointwise limit, along some nontrivial filter, of maps eventually in
+{lean}`s`. -/
 theorem ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff {𝕜₁ 𝕜₂ E F : Type*}
     [NormedField 𝕜₁] [NormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} [AddCommGroup E] [TopologicalSpace E]
     [Module 𝕜₁ E] [ContinuousSMul 𝕜₁ E] [AddCommGroup F] [TopologicalSpace F]
@@ -189,9 +198,9 @@ theorem ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff {�
     exact mem_closure_of_tendsto (PointwiseConvergenceCLM.tendsto_iff_forall_tendsto.mpr hT)
       (hs.mono fun A hA => ⟨A, hA, rfl⟩)
 
-/-- An operator `T` lies in the pointwise-convergence (strong operator) closure of `s` if and only
-if for every finite set of vectors `F₀` and every `ε > 0`, some `a ∈ s` satisfies
-`‖T v - a v‖ < ε` for all `v ∈ F₀`. -/
+/-- An operator {lean}`T` lies in the pointwise-convergence (strong operator) closure of {lean}`s`
+if and only if for every finite set of vectors $`F_0` and every $`\varepsilon > 0`, some $`a \in s`
+satisfies $`\|T v - a v\| < \varepsilon` for all $`v \in F_0`. -/
 theorem ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff_norm
     {𝕜₁ 𝕜₂ E F : Type*} [NormedField 𝕜₁] [NormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} [AddCommGroup E]
     [TopologicalSpace E] [Module 𝕜₁ E] [ContinuousSMul 𝕜₁ E] [SeminormedAddCommGroup F]
@@ -205,8 +214,9 @@ theorem ContinuousLinearMap.toPointwiseConvergenceCLM_mem_closure_image_iff_norm
 
 namespace ContinuousLinearMap
 
-/-- If `x` lies in the strong operator closure of `A`, then for every finite family of vectors `v`
-and `ε > 0` there is `a ∈ A` approximating `x` within `ε` on `v`. -/
+/-- If {lean}`x` lies in the strong operator closure of {lean}`A`, then for every finite family of
+vectors {lean}`v` and $`\varepsilon > 0` there is $`a \in A` approximating {lean}`x` within
+{lean}`ε` on {lean}`v`. -/
 theorem exists_mem_forall_norm_sub_apply_lt_of_toPointwiseConvergenceCLM_mem_closure_image
     {𝕜₁ 𝕜₂ E F : Type*} [NormedField 𝕜₁] [NormedField 𝕜₂] {σ : 𝕜₁ →+* 𝕜₂} [AddCommGroup E]
     [TopologicalSpace E] [Module 𝕜₁ E] [ContinuousSMul 𝕜₁ E] [SeminormedAddCommGroup F]
@@ -245,8 +255,8 @@ theorem isClosed_image_toPointwiseConvergenceCLM_closedBall (f₀ : E →SL[σ] 
 
 end ClosedBall
 
-/-- An intertwining relation `a ∘L v i = v i ∘L b` along a filter passes to a pointwise limit `w`
-of the maps `v i`: `a ∘L w = w ∘L b`. -/
+/-- An intertwining relation $`a \circ v(i) = v(i) \circ b` along a filter passes to a pointwise
+limit {lean}`w` of the maps $`v(i)`: {lean}`a ∘L w = w ∘L b`. -/
 theorem comp_eq_comp_of_tendsto {R E F ι : Type*} [Semiring R] [TopologicalSpace E]
     [AddCommMonoid E] [Module R E] [TopologicalSpace F] [T2Space F] [AddCommMonoid F]
     [Module R F] {l : Filter ι} [l.NeBot] {v : ι → E →L[R] F} {w : E →L[R] F} {a : F →L[R] F}

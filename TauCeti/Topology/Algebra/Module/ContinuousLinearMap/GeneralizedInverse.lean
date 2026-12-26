@@ -10,74 +10,81 @@ public import Mathlib.Topology.Algebra.Module.Complement
 public import Mathlib.Topology.Maps.Strict.Module
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange
 import TauCeti.Topology.Maps.Strict.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generalized inverses of continuous linear maps
 
-A *generalized inverse* of a continuous linear map `T : E →L[R] F` is a continuous linear map
-`S : F →L[R] E` with `T ∘ S ∘ T = T`. It is *reflexive* if moreover `S ∘ T ∘ S = S`. The
-predicate `ContinuousLinearMap.HasGeneralizedInverse` says that `T` has a generalized inverse, in
-the style of Mathlib's `ContinuousLinearMap.HasLeftInverse` and
-`ContinuousLinearMap.HasRightInverse`. It is defined for topological modules over a semiring.
+A _generalized inverse_ of a continuous linear map $`T` from $`E` to $`F` over $`R` is a continuous
+linear map $`S` from $`F` to $`E` over $`R` with $`T \circ S \circ T = T`. It is _reflexive_ if
+moreover $`S \circ T \circ S = S`. The predicate
+{forward}`ContinuousLinearMap.HasGeneralizedInverse` says that $`T` has a generalized inverse, in
+the style of Mathlib's {name}`ContinuousLinearMap.HasLeftInverse` and
+{name}`ContinuousLinearMap.HasRightInverse`. It is defined for topological modules over a semiring.
 
 Some authors reserve the term for reflexive generalized inverses, or for the Moore–Penrose inverse.
-Here it means only `T ∘ S ∘ T = T`, and a map with a generalized inverse also has a reflexive one.
-Diez and Rudolph call operators with a generalized inverse *regular*; that name is not used here,
-since *regular* means cancellable in Mathlib (`IsRegular`). The algebraic counterpart is Tau Ceti's
-`LinearMap.exists_comp_comp_eq_self`: every linear map of semisimple modules has a linear
-pseudo-inverse `g` with `f ∘ g ∘ f = f`. For continuous linear maps, the generalized inverse is
-required to be continuous.
+Here it means only $`T \circ S \circ T = T`, and a map with a generalized inverse also has a
+reflexive one. Diez and Rudolph call operators with a generalized inverse _regular_; that name is
+not used here, since _regular_ means cancellable in Mathlib ({name}`IsRegular`). The algebraic
+counterpart is Tau Ceti's
+{name (scope := "TauCeti.LinearAlgebra.LinearMap.PseudoInverse")}`LinearMap.exists_comp_comp_eq_self`:
+every linear map of semisimple modules has a linear pseudo-inverse $`g` with
+$`f \circ g \circ f = f`. For continuous linear maps, the generalized inverse is required to be
+continuous.
 
 Maps with a continuous left or right inverse have a generalized inverse, and so do the zero map,
 invertible maps and continuous projections. Having a generalized inverse is unchanged by composing
 with continuous linear equivalences on either side, and it is preserved by
-`ContinuousLinearMap.prodMap`.
+{name}`ContinuousLinearMap.prodMap`.
 
-A generalized inverse `S` of `T` splits off the kernel and the range of `T`: the continuous
-projection `S ∘ T` has kernel `ker T`, so its range is a topological complement of `ker T`, and
-the continuous projection `T ∘ S` has range `range T`, so its kernel is a topological complement
-of `range T`. Moreover `T` is a strict map, since `S` is a continuous section of `T` over its
-range. Conversely, for a strict map the restriction of `T` to a topological complement of its
-kernel is an isomorphism onto the range, and composing its inverse with a projection onto the
-range gives a generalized inverse. So a map has a generalized inverse exactly when it is strict
-with closed complemented kernel and range (Diez and Rudolph, Corollary 2.6). Between Banach spaces
-strictness is automatic, see `ContinuousLinearMap.hasGeneralizedInverse_iff_closedComplemented`.
+A generalized inverse $`S` of $`T` splits off the kernel and the range of $`T`: the continuous
+projection $`S \circ T` has kernel $`\ker T`, so its range is a topological complement of $`\ker T`,
+and the continuous projection $`T \circ S` has range $`\operatorname{range} T`, so its kernel is a
+topological complement of $`\operatorname{range} T`. Moreover $`T` is a strict map, since $`S` is a
+continuous section of $`T` over its range. Conversely, for a strict map the restriction of $`T` to a
+topological complement of its kernel is an isomorphism onto the range, and composing its inverse
+with a projection onto the range gives a generalized inverse. So a map has a generalized inverse
+exactly when it is strict with closed complemented kernel and range (Diez and Rudolph, Corollary
+2.6). Between Banach spaces strictness is automatic, see
+{name (scope := "TauCeti.Analysis.Normed.Operator.GeneralizedInverse.Characterization")}`ContinuousLinearMap.hasGeneralizedInverse_iff_closedComplemented`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.HasGeneralizedInverse`: `T` has a generalized inverse.
+* {forward}`ContinuousLinearMap.HasGeneralizedInverse`: $`T` has a generalized inverse.
 
 ## Main results
 
-* `ContinuousLinearMap.HasGeneralizedInverse.exists_reflexive`: a map with a generalized inverse
-  has a reflexive generalized inverse.
-* `ContinuousLinearMap.hasGeneralizedInverse_zero`,
-  `ContinuousLinearMap.HasLeftInverse.hasGeneralizedInverse`,
-  `ContinuousLinearMap.HasRightInverse.hasGeneralizedInverse`,
-  `ContinuousLinearMap.IsInvertible.hasGeneralizedInverse`: the zero map, maps with a continuous
-  left or right inverse, and invertible maps have a generalized inverse.
-* `ContinuousLinearMap.IsIdempotentElem.hasGeneralizedInverse`: a continuous projection is its own
-  generalized inverse.
-* `ContinuousLinearMap.hasGeneralizedInverse_equiv_comp_iff`,
-  `ContinuousLinearMap.hasGeneralizedInverse_comp_equiv_iff`: invariance under composition with
-  continuous linear equivalences.
-* `ContinuousLinearMap.HasGeneralizedInverse.prodMap`: the product of two maps with a generalized
-  inverse has one.
-* `ContinuousLinearMap.hasGeneralizedInverse_iff`: over a ring, `T` has a generalized inverse
-  if and only if it is a strict map with closed complemented kernel and range.
-* `ContinuousLinearMap.hasGeneralizedInverse_and_injective_iff`,
-  `ContinuousLinearMap.hasGeneralizedInverse_and_surjective_iff`,
-  `ContinuousLinearMap.hasGeneralizedInverse_and_bijective_iff`: an injective, surjective or
-  bijective map has a generalized inverse if and only if it has a continuous left inverse, a
+* {forward}`ContinuousLinearMap.HasGeneralizedInverse.exists_reflexive`: a map with a generalized
+  inverse has a reflexive generalized inverse.
+* {forward}`ContinuousLinearMap.hasGeneralizedInverse_zero`,
+  {forward}`ContinuousLinearMap.HasLeftInverse.hasGeneralizedInverse`,
+  {forward}`ContinuousLinearMap.HasRightInverse.hasGeneralizedInverse`,
+  {forward}`ContinuousLinearMap.IsInvertible.hasGeneralizedInverse`: the zero map, maps with a
+  continuous left or right inverse, and invertible maps have a generalized inverse.
+* {forward}`ContinuousLinearMap.IsIdempotentElem.hasGeneralizedInverse`: a continuous projection is
+  its own generalized inverse.
+* {forward}`ContinuousLinearMap.hasGeneralizedInverse_equiv_comp_iff`,
+  {forward}`ContinuousLinearMap.hasGeneralizedInverse_comp_equiv_iff`: invariance under composition
+  with continuous linear equivalences.
+* {forward}`ContinuousLinearMap.HasGeneralizedInverse.prodMap`: the product of two maps with a
+  generalized inverse has one.
+* {forward}`ContinuousLinearMap.hasGeneralizedInverse_iff`: over a ring, $`T` has a generalized
+  inverse if and only if it is a strict map with closed complemented kernel and range.
+* {forward}`ContinuousLinearMap.hasGeneralizedInverse_and_injective_iff`,
+  {forward}`ContinuousLinearMap.hasGeneralizedInverse_and_surjective_iff`,
+  {forward}`ContinuousLinearMap.hasGeneralizedInverse_and_bijective_iff`: an injective, surjective
+  or bijective map has a generalized inverse if and only if it has a continuous left inverse, a
   continuous right inverse, or is an isomorphism.
-* `ContinuousLinearMap.isTopCompl_ker_range_comp_of_comp_comp_eq_self`,
-  `ContinuousLinearMap.isTopCompl_ker_comp_range_of_comp_comp_eq_self`: if `T ∘ S ∘ T = T`, the
-  range of `S ∘ T` is a topological complement of `ker T`, and the kernel of `T ∘ S` one of
-  `range T`.
+* {forward}`ContinuousLinearMap.isTopCompl_ker_range_comp_of_comp_comp_eq_self`,
+  {forward}`ContinuousLinearMap.isTopCompl_ker_comp_range_of_comp_comp_eq_self`: if
+  $`T \circ S \circ T = T`, the range of $`S \circ T` is a topological complement of $`\ker T`, and
+  the kernel of $`T \circ S` one of $`\operatorname{range} T`.
 
 ## References
 
-* T. Diez and G. Rudolph, *Normal form of equivariant maps in infinite dimensions*, Ann. Global
+* T. Diez and G. Rudolph, _Normal form of equivariant maps in infinite dimensions_, Ann. Global
   Anal. Geom. (2021), doi:10.1007/s10455-021-09777-2, §2.1, Corollary 2.6 and Remark 2.7.
 -/
 
@@ -94,16 +101,17 @@ variable {R : Type*} [Semiring R] {E E' F F' G : Type*}
   [TopologicalSpace F'] [AddCommMonoid F'] [Module R F']
   [TopologicalSpace G] [AddCommMonoid G] [Module R G]
 
-/-- A continuous linear map `T` has a *generalized inverse* if there is a continuous linear map
-`S` in the opposite direction with `T ∘ S ∘ T = T`. Such an `S` is a generalized inverse of `T`;
-it is *reflexive* if moreover `S ∘ T ∘ S = S`. -/
+/-- A continuous linear map {lean}`T` has a _generalized inverse_ if there is a continuous linear
+map $`S` in the opposite direction with $`T \circ S \circ T = T`. Such an $`S` is a generalized
+inverse of {lean}`T`; it is _reflexive_ if moreover $`S \circ T \circ S = S`. -/
 @[expose] def HasGeneralizedInverse (T : E →L[R] F) : Prop :=
   ∃ S : F →L[R] E, T ∘L S ∘L T = T
 
 variable {T : E →L[R] F}
 
-/-- A map with a generalized inverse has a reflexive generalized inverse: if `T ∘ S ∘ T = T`, then
-`S ∘ T ∘ S` is a generalized inverse of `T` that is reflexive. -/
+/-- A map with a generalized inverse has a reflexive generalized inverse: if
+$`T \circ S \circ T = T`, then $`S \circ T \circ S` is a generalized inverse of {lean}`T` that is
+reflexive. -/
 theorem HasGeneralizedInverse.exists_reflexive (h : T.HasGeneralizedInverse) :
     ∃ S : F →L[R] E, T ∘L S ∘L T = T ∧ S ∘L T ∘L S = S := by
   obtain ⟨S, hS⟩ := h
@@ -130,7 +138,7 @@ theorem HasRightInverse.hasGeneralizedInverse (h : T.HasRightInverse) :
 theorem IsInvertible.hasGeneralizedInverse (h : T.IsInvertible) : T.HasGeneralizedInverse :=
   (HasLeftInverse.of_isInvertible h).hasGeneralizedInverse
 
-/-- A continuous projection `P`, that is `P ∘ P = P`, is its own generalized inverse. -/
+/-- A continuous projection {lean}`P`, that is $`P \circ P = P`, is its own generalized inverse. -/
 theorem IsIdempotentElem.hasGeneralizedInverse {P : E →L[R] E} (hP : IsIdempotentElem P) :
     P.HasGeneralizedInverse :=
   ⟨P, by rw [IsIdempotentElem.comp_self hP, IsIdempotentElem.comp_self hP]⟩
@@ -153,8 +161,8 @@ theorem hasGeneralizedInverse_comp_equiv_iff {e : G ≃L[R] E} :
   · simpa using congr($hS (e.symm x))
   · simpa using congr($hS (e x))
 
-/-- If `T` and `T'` have generalized inverses `S` and `S'`, then `S × S'` is a generalized inverse
-of `T × T'`. -/
+/-- If {lean}`T` and {lean}`T'` have generalized inverses $`S` and $`S'`, then $`S \times S'` is a
+generalized inverse of $`T \times T'`. -/
 theorem HasGeneralizedInverse.prodMap {T' : E' →L[R] F'} (h : T.HasGeneralizedInverse)
     (h' : T'.HasGeneralizedInverse) : (T.prodMap T').HasGeneralizedInverse := by
   obtain ⟨S, hS⟩ := h
@@ -165,7 +173,7 @@ theorem HasGeneralizedInverse.prodMap {T' : E' →L[R] F'} (h : T.HasGeneralized
 
 variable {S : F →L[R] E}
 
-/-- If `T ∘ S ∘ T = T`, then `S ∘ T` and `T` have the same kernel. -/
+/-- If $`T \circ S \circ T = T`, then $`S \circ T` and {lean}`T` have the same kernel. -/
 theorem ker_comp_of_comp_comp_eq_self (hS : T ∘L S ∘L T = T) : (S ∘L T).ker = T.ker := by
   refine le_antisymm (fun x hx ↦ ?_) (fun x hx ↦ ?_)
   · have hx : S (T x) = 0 := LinearMap.mem_ker.mp hx
@@ -174,13 +182,13 @@ theorem ker_comp_of_comp_comp_eq_self (hS : T ∘L S ∘L T = T) : (S ∘L T).ke
     exact LinearMap.mem_ker.mpr h.symm
   · simp_all
 
-/-- If `T ∘ S ∘ T = T`, then `T ∘ S` and `T` have the same range. -/
+/-- If $`T \circ S \circ T = T`, then $`T \circ S` and {lean}`T` have the same range. -/
 theorem range_comp_of_comp_comp_eq_self (hS : T ∘L S ∘L T = T) : (T ∘L S).range = T.range := by
   refine le_antisymm (LinearMap.range_comp_le_range _ _) ?_
   rintro _ ⟨x, rfl⟩
   exact ⟨T x, congr($hS x)⟩
 
-/-- If `T ∘ S ∘ T = T`, then `T` is a strict map. -/
+/-- If $`T \circ S \circ T = T`, then {lean}`T` is a strict map. -/
 theorem isStrictMap_of_comp_comp_eq_self (hS : T ∘L S ∘L T = T) : IsStrictMap T := by
   refine isStrictMap_iff_isQuotientMap_rangeFactorization.mpr <|
     IsQuotientMap.of_inverse (f := fun y : Set.range T ↦ S y)
@@ -193,12 +201,14 @@ theorem HasGeneralizedInverse.isStrictMap (hT : T.HasGeneralizedInverse) : IsStr
   let ⟨_, hS⟩ := hT
   isStrictMap_of_comp_comp_eq_self hS
 
-/-- If `T ∘ S ∘ T = T` and `T` is injective, then `S` is a left inverse of `T`. -/
+/-- If $`T \circ S \circ T = T` and {lean}`T` is injective, then {lean}`S` is a left inverse of
+{lean}`T`. -/
 theorem leftInverse_of_comp_comp_eq_self (hS : T ∘L S ∘L T = T) (hT : Injective T) :
     LeftInverse S T :=
   fun x ↦ hT congr($hS x)
 
-/-- If `T ∘ S ∘ T = T` and `T` is surjective, then `S` is a right inverse of `T`. -/
+/-- If $`T \circ S \circ T = T` and {lean}`T` is surjective, then {lean}`S` is a right inverse of
+{lean}`T`. -/
 theorem rightInverse_of_comp_comp_eq_self (hS : T ∘L S ∘L T = T) (hT : Surjective T) :
     RightInverse S T := by
   intro y
@@ -236,16 +246,16 @@ variable {R E F : Type*} [Ring R]
   [TopologicalSpace F] [AddCommGroup F] [Module R F]
   {T : E →L[R] F} {S : F →L[R] E}
 
-/-- If `T ∘ S ∘ T = T`, then the range of the idempotent `S ∘ T` is a topological complement of
-the kernel of `T`. -/
+/-- If $`T \circ S \circ T = T`, then the range of the idempotent $`S \circ T` is a topological
+complement of the kernel of {lean}`T`. -/
 theorem isTopCompl_ker_range_comp_of_comp_comp_eq_self [ContinuousSub E]
     (hS : T ∘L S ∘L T = T) : T.ker.IsTopCompl (S ∘L T).range := by
   have h := IsIdempotentElem.isTopCompl (isIdempotentElem_comp_of_comp_comp_eq_self hS)
   rw [ker_comp_of_comp_comp_eq_self hS] at h
   exact h.symm
 
-/-- If `T ∘ S ∘ T = T`, then the kernel of the idempotent `T ∘ S` is a topological complement of
-the range of `T`. -/
+/-- If $`T \circ S \circ T = T`, then the kernel of the idempotent $`T \circ S` is a topological
+complement of the range of {lean}`T`. -/
 theorem isTopCompl_ker_comp_range_of_comp_comp_eq_self [ContinuousSub F]
     (hS : T ∘L S ∘L T = T) : (T ∘L S).ker.IsTopCompl T.range := by
   have h := IsIdempotentElem.isTopCompl (isIdempotentElem_comp_of_comp_comp_eq_self' hS)
@@ -285,7 +295,7 @@ theorem _root_.Topology.IsStrictMap.hasGeneralizedInverse [IsTopologicalAddGroup
   refine ⟨C.subtypeL ∘L (e.symm : T.range →L[R] C) ∘L q, ext fun x ↦ ?_⟩
   simpa [hq ⟨T x, LinearMap.mem_range_self _ x⟩] using he ⟨T x, LinearMap.mem_range_self _ x⟩
 
-/-- **Characterization of operators with a generalized inverse.** A continuous linear map
+/-- *Characterization of operators with a generalized inverse.* A continuous linear map
 between topological modules over a ring, with a topological group as source, has a generalized
 inverse if and only if it is a strict map whose kernel and range are closed complemented. -/
 theorem hasGeneralizedInverse_iff [IsTopologicalAddGroup E] :

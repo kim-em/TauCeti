@@ -13,43 +13,52 @@ public import TauCeti.Topology.Algebra.InfiniteSum.DiscreteConvolution
 import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Normed.Group.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rings of two-sided coefficient families under convolution
 
-A two-sided coefficient family `a : ℤ → R` stands for the formal Laurent series `∑_{n ∈ ℤ} aₙ tⁿ`.
-The product of two such series has coefficients `(ab)ₙ = ∑_{i ∈ ℤ} aᵢ bₙ₋ᵢ`, the discrete
-convolution `a ⋆ᵣ₊ b`, but these sums are infinite and need not converge. Over a topological
-ring that is a `T3Space`, a class of families on which they do, closed under convolution, is a ring.
+A two-sided coefficient family $`a : \mathbb{Z} \to R` stands for the formal Laurent series
+$`\sum_{n \in \mathbb{Z}} a_n t^n`. The product of two such series has coefficients
+$`(ab)_n = \sum_{i \in \mathbb{Z}} a_i b_{n-i}`, the discrete convolution
+$`a \star_{\mathrm{r}+} b`, but these sums are infinite and need not converge. Over a topological
+ring that is a {name}`T3Space`, a class of families on which they do, closed under convolution, is a
+ring.
 
-`TauCeti.IsConvolutionRing S` collects the convergence and closure hypotheses for the convolution
-product on the submodule `S` of `ℤ → R`: `S` contains every monomial `Pi.single n c` and is closed
-under convolution, the convolution sums of its members converge, and the triple products of three
-members are summable, so that the two bracketings of a triple product agree. Under it, this file
-equips `S` with the convolution product, and the monomials multiply by adding degrees. When `R` is
-moreover a ring with `IsTopologicalRing R` and `T3Space R`, `S` is a ring (`instRing`); when `R`
-is in addition commutative, `S` is a commutative `R`-algebra (`instCommRing`, `instAlgebra`). The
-families with coefficients in the closed unit ball of an ultrametric normed ring form a subring.
+{forward}`TauCeti.IsConvolutionRing` applied to $`S` collects the convergence and closure hypotheses
+for the convolution product on the submodule $`S` of $`\mathbb{Z} \to R`: $`S` contains every
+monomial $`c t^n` (a {name}`Pi.single`) and is closed under convolution, the convolution sums of
+its members converge, and the triple products of three members are summable, so that the two
+bracketings of a triple product agree. Under it, this file equips $`S` with the convolution
+product, and the monomials multiply by adding degrees. When $`R` is moreover a ring with
+{name}`IsTopologicalRing` $`R` and {name}`T3Space` $`R`, $`S` is a ring
+({forward (full := TauCeti.IsConvolutionRing.instRing)}`instRing`); when $`R` is in addition
+commutative, $`S` is a commutative $`R`-algebra
+({forward (full := TauCeti.IsConvolutionRing.instCommRing)}`instCommRing`,
+{forward (full := TauCeti.IsConvolutionRing.instAlgebra)}`instAlgebra`). The families with
+coefficients in the closed unit ball of an ultrametric normed ring form a subring.
 
 ## Main definitions
 
-* `TauCeti.IsConvolutionRing`: the convergence and closure hypotheses for the convolution product
-  on a submodule of `ℤ → R`.
-* `TauCeti.IsConvolutionRing.instRing`, `TauCeti.IsConvolutionRing.instCommRing`,
-  `TauCeti.IsConvolutionRing.instAlgebra`: the ring and algebra structures.
-* `TauCeti.IsConvolutionRing.monomial`: the Laurent monomial `c tⁿ`.
-* `TauCeti.IsConvolutionRing.integral`: the subring of families with coefficients in the closed
-  unit ball.
+* {forward}`TauCeti.IsConvolutionRing`: the convergence and closure hypotheses for the convolution
+  product on a submodule of $`\mathbb{Z} \to R`.
+* {forward}`TauCeti.IsConvolutionRing.instRing`, {forward}`TauCeti.IsConvolutionRing.instCommRing`,
+  {forward}`TauCeti.IsConvolutionRing.instAlgebra`: the ring and algebra structures.
+* {forward}`TauCeti.IsConvolutionRing.monomial`: the Laurent monomial $`c t^n`.
+* {forward}`TauCeti.IsConvolutionRing.integral`: the subring of families with coefficients in the
+  closed unit ball.
 
 ## Main results
 
-* `TauCeti.IsConvolutionRing.hasSum_coeff_mul`: the coefficients of a product are the convergent
-  convolution sums.
-* `TauCeti.IsConvolutionRing.monomial_mul_monomial`: `(a tᵐ)(b tⁿ) = ab tᵐ⁺ⁿ`.
-* `TauCeti.IsConvolutionRing.coe_monomial_mul_apply`: the coefficient of `tⁿ` in `(c tᵐ) f` is
-  `c fₙ₋ₘ`.
-* `TauCeti.IsConvolutionRing.isUnit_monomial`: a monomial with a unit coefficient is a unit; in
-  particular `t` is a unit.
+* {forward}`TauCeti.IsConvolutionRing.hasSum_coeff_mul`: the coefficients of a product are the
+  convergent convolution sums.
+* {forward}`TauCeti.IsConvolutionRing.monomial_mul_monomial`: $`(a t^m)(b t^n) = ab t^{m+n}`.
+* {forward}`TauCeti.IsConvolutionRing.coe_monomial_mul_apply`: the coefficient of $`t^n` in
+  $`(c t^m) f` is $`c f_{n-m}`.
+* {forward}`TauCeti.IsConvolutionRing.isUnit_monomial`: a monomial with a unit coefficient is a
+  unit; in particular $`t` is a unit.
 -/
 
 public section
@@ -63,13 +72,17 @@ open DiscreteConvolution
 variable {R : Type*}
 
 /-- The convergence and closure hypotheses for the convolution product
-`(ab)ₙ = ∑_{i ∈ ℤ} aᵢ bₙ₋ᵢ` on the submodule `S` of two-sided coefficient families `ℤ → R`: `S`
-contains every monomial `Pi.single n c` and is closed under convolution, the convolution sums of
-two members converge, and the triple products `a i * b j * c k` over the triples with
-`i + j + k = n` of three members are summable, indexed as in
-`DiscreteConvolution.addRingConvolution_assoc`. The ring structure `instRing` on `S` further needs
-`R` to be a ring with `IsTopologicalRing R` and `T3Space R`; `instCommRing` and `instAlgebra` also
-need `R` to be commutative. -/
+$`(ab)_n = \sum_{i \in \mathbb{Z}} a_i b_{n-i}` on the submodule {lean}`S` of two-sided coefficient
+families $`\mathbb{Z} \to R`: {lean}`S` contains every monomial $`c t^n`
+(a {name}`Pi.single`) and is closed under convolution, the convolution sums of two members
+converge, and the triple products
+$`a(i) \cdot b(j) \cdot c(k)` over the triples with $`i + j + k = n` of three members are summable,
+indexed as in {name}`DiscreteConvolution.addRingConvolution_assoc`. The ring structure
+{forward (full := TauCeti.IsConvolutionRing.instRing)}`instRing` on {lean}`S` further needs
+{lean}`R` to be a ring with {name}`IsTopologicalRing` $`R` and {lean}`T3Space R`;
+{forward (full := TauCeti.IsConvolutionRing.instCommRing)}`instCommRing` and
+{forward (full := TauCeti.IsConvolutionRing.instAlgebra)}`instAlgebra` also need {lean}`R` to be
+commutative. -/
 class IsConvolutionRing [Semiring R] [TopologicalSpace R] (S : Submodule R (ℤ → R)) : Prop where
   single_mem (n : ℤ) (c : R) : Pi.single n c ∈ S
   addRingConvolution_mem {a b : ℤ → R} : a ∈ S → b ∈ S → a ⋆ᵣ₊ b ∈ S
@@ -79,8 +92,8 @@ class IsConvolutionRing [Semiring R] [TopologicalSpace R] (S : Submodule R (ℤ 
 
 namespace IsConvolutionRing
 
-/-- **Coefficientwise extensionality**: two members of a submodule of `ℤ → R` that agree in every
-degree are equal. -/
+/-- *Coefficientwise extensionality*: two members of a submodule of $`\mathbb{Z} \to R` that agree
+in every degree are equal. -/
 @[ext]
 theorem ext [Semiring R] {S : Submodule R (ℤ → R)} {f g : S}
     (h : ∀ n, (f : ℤ → R) n = (g : ℤ → R) n) : f = g :=
@@ -97,8 +110,8 @@ instance instOne : One S where
 theorem coe_one : ((1 : S) : ℤ → R) = Pi.single 0 1 :=
   (rfl)
 
-/-- **The Laurent monomial `c tⁿ`**: the family supported in degree `n` with value `c`. The
-variable `t` is `monomial 1 1`. -/
+/-- *The Laurent monomial $`c t^n`*: the family supported in degree {lean}`n` with value {lean}`c`.
+The variable $`t` is {lean}`(monomial 1 1 : S)`. -/
 def monomial (n : ℤ) (c : R) : S :=
   ⟨Pi.single n c, single_mem n c⟩
 
@@ -119,7 +132,7 @@ theorem monomial_add (n : ℤ) (c d : R) :
     (monomial n (c + d) : S) = monomial n c + monomial n d :=
   Subtype.ext <| by simp [Pi.single_add]
 
-/-- `c (a tⁿ) = (ca) tⁿ`. -/
+/-- $`c (a t^n) = (ca) t^n`. -/
 @[simp]
 theorem smul_monomial (c : R) (n : ℤ) (a : R) : c • (monomial n a : S) = monomial n (c * a) :=
   Subtype.ext <| by simp [← smul_eq_mul, Pi.single_smul']
@@ -132,21 +145,21 @@ noncomputable instance instMul : Mul S where
 theorem coe_mul (f g : S) : ((f * g : S) : ℤ → R) = ↑f ⋆ᵣ₊ ↑g :=
   (rfl)
 
-/-- **Laurent monomials multiply by adding degrees**: `(a tᵐ)(b tⁿ) = ab tᵐ⁺ⁿ`. In particular
-`t t⁻¹ = 1`. -/
+/-- *Laurent monomials multiply by adding degrees*: $`(a t^m)(b t^n) = ab t^{m+n}`. In particular
+$`t t^{-1} = 1`. -/
 @[simp]
 theorem monomial_mul_monomial (m n : ℤ) (a b : R) :
     (monomial m a * monomial n b : S) = monomial (m + n) (a * b) :=
   Subtype.ext <| single_addRingConvolution_single m n a b
 
-/-- **The coefficients of a product are convergent convolution sums**: the `n`-th coefficient of
-`f g` is the sum of the convergent series `∑_{y ∈ ℤ} fₙ₋ᵧ gᵧ`. -/
+/-- *The coefficients of a product are convergent convolution sums*: the {lean}`n`-th coefficient of
+{lean}`f * g` is the sum of the convergent series $`\sum_{y \in \mathbb{Z}} f_{n-y} g_y`. -/
 theorem hasSum_coeff_mul (f g : S) (n : ℤ) :
     HasSum (fun y ↦ (f : ℤ → R) (n - y) * (g : ℤ → R) y) (((f * g : S) : ℤ → R) n) :=
   (addConvolutionExists f.property g.property n).hasSum_sub
 
-/-- **Multiplying by a monomial shifts the coefficients**: the coefficient of `tⁿ` in `(c tᵐ) f` is
-`c fₙ₋ₘ`. -/
+/-- *Multiplying by a monomial shifts the coefficients*: the coefficient of $`t^n` in $`(c t^m) f`
+is $`c f_{n-m}`. -/
 theorem coe_monomial_mul_apply (m : ℤ) (c : R) (f : S) (n : ℤ) :
     ((monomial m c * f : S) : ℤ → R) n = c * (f : ℤ → R) (n - m) := by
   rw [coe_mul, coe_monomial, addRingConvolution_eq_tsum_neg_add,
@@ -155,7 +168,7 @@ theorem coe_monomial_mul_apply (m : ℤ) (c : R) (f : S) (n : ℤ) :
 
 end Semiring
 
-/-- The monomial `a tⁿ` commutes with negating its coefficient. -/
+/-- The monomial $`a t^n` commutes with negating its coefficient. -/
 @[simp]
 theorem monomial_neg [Ring R] [TopologicalSpace R] {S : Submodule R (ℤ → R)}
     [IsConvolutionRing S] (n : ℤ) (a : R) : (monomial n (-a) : S) = -monomial n a :=
@@ -166,7 +179,7 @@ section Ring
 variable [Ring R] [TopologicalSpace R] [IsTopologicalRing R] [T3Space R]
   {S : Submodule R (ℤ → R)} [IsConvolutionRing S]
 
-/-- **A convolution ring is a ring.** -/
+/-- *A convolution ring is a ring.* -/
 noncomputable instance instRing : Ring S where
   mul_assoc f g h := Subtype.ext <|
     addRingConvolution_assoc (addConvolutionExists f.property g.property)
@@ -193,8 +206,8 @@ theorem monomial_pow (m : ℤ) (a : R) (k : ℕ) :
   | zero => simp
   | succ k ih => rw [pow_succ, ih, monomial_mul_monomial, pow_succ, Nat.cast_succ, add_mul, one_mul]
 
-/-- **A monomial with a unit coefficient is a unit**: the inverse of `a tⁿ` is `a⁻¹ t⁻ⁿ`. In
-particular the variable `t = monomial 1 1` is a unit. -/
+/-- *A monomial with a unit coefficient is a unit*: the inverse of $`a t^n` is $`a^{-1} t^{-n}`. In
+particular the variable $`t = \operatorname{monomial}(1, 1)` is a unit. -/
 theorem isUnit_monomial (n : ℤ) {a : R} (ha : IsUnit a) : IsUnit (monomial n a : S) := by
   obtain ⟨u, rfl⟩ := ha
   exact isUnit_iff_exists.2 ⟨monomial (-n) ↑u⁻¹, by simp, by simp⟩
@@ -206,11 +219,11 @@ section CommRing
 variable [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] [T3Space R]
   {S : Submodule R (ℤ → R)} [IsConvolutionRing S]
 
-/-- **A convolution ring over a commutative ring is commutative.** -/
+/-- *A convolution ring over a commutative ring is commutative.* -/
 noncomputable instance instCommRing : CommRing S where
   mul_comm f g := Subtype.ext <| by rw [coe_mul, coe_mul, addRingConvolution_comm]
 
-/-- **A convolution ring is an `R`-algebra**, with the coefficientwise scalar action. -/
+/-- *A convolution ring is an {lean}`R`-algebra*, with the coefficientwise scalar action. -/
 noncomputable instance instAlgebra : Algebra R S :=
   .ofModule
     (fun c f g ↦ Subtype.ext <| by
@@ -220,7 +233,7 @@ noncomputable instance instAlgebra : Algebra R S :=
       rw [Submodule.coe_smul, coe_mul, coe_mul, Submodule.coe_smul]
       exact addRingConvolution_smul c _ _ (addConvolutionExists f.property g.property))
 
-/-- The structure map sends `c` to the constant series `c = c t⁰`. -/
+/-- The structure map sends {lean}`c` to the constant series $`c = c t^0`. -/
 @[simp, norm_cast]
 theorem coe_algebraMap (c : R) : (algebraMap R S c : ℤ → R) = Pi.single 0 c := by
   simp [Algebra.algebraMap_eq_smul_one, ← Pi.single_smul]
@@ -229,13 +242,13 @@ theorem coe_algebraMap (c : R) : (algebraMap R S c : ℤ → R) = Pi.single 0 c 
 theorem monomial_zero_left (c : R) : (monomial 0 c : S) = algebraMap R S c :=
   Subtype.ext <| by simp
 
-/-- Multiplying by a constant series multiplies the coefficient: `a (b tⁿ) = ab tⁿ`. -/
+/-- Multiplying by a constant series multiplies the coefficient: $`a (b t^n) = ab t^n`. -/
 @[simp]
 theorem algebraMap_mul_monomial (a : R) (n : ℤ) (b : R) :
     algebraMap R S a * monomial n b = monomial n (a * b) := by
   rw [← monomial_zero_left, monomial_mul_monomial, zero_add]
 
-/-- Multiplying by a constant series multiplies the coefficient: `(a tⁿ) b = ab tⁿ`. -/
+/-- Multiplying by a constant series multiplies the coefficient: $`(a t^n) b = ab t^n`. -/
 @[simp]
 theorem monomial_mul_algebraMap (n : ℤ) (a b : R) :
     monomial n a * algebraMap R S b = monomial n (a * b) := by
@@ -249,7 +262,7 @@ variable [NormedRing R] [IsUltrametricDist R] [NormOneClass R] {S : Submodule R 
   [IsConvolutionRing S]
 
 variable (S) in
-/-- **The integral subring**: the families in `S` whose coefficients lie in the closed unit
+/-- *The integral subring*: the families in {lean}`S` whose coefficients lie in the closed unit
 ball. -/
 def integral : Subring S where
   carrier := {f | ∀ n, ‖(f : ℤ → R) n‖ ≤ 1}
@@ -263,7 +276,7 @@ def integral : Subring S where
 theorem mem_integral {f : S} : f ∈ integral S ↔ ∀ n, ‖(f : ℤ → R) n‖ ≤ 1 :=
   (Iff.rfl)
 
-/-- A monomial `c tⁿ` with `‖c‖ ≤ 1` is integral. -/
+/-- A monomial $`c t^n` with $`\|c\| \le 1` is integral. -/
 theorem monomial_mem_integral (n : ℤ) {c : R} (hc : ‖c‖ ≤ 1) : monomial n c ∈ integral S :=
   fun m ↦ (Pi.norm_single_apply_le (E := fun _ ↦ R) n m c).trans hc
 

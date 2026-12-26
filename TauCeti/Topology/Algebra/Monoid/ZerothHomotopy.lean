@@ -7,34 +7,39 @@ module
 
 public import Mathlib.GroupTheory.Congruence.Hom
 public import Mathlib.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoid of path components of a topological monoid
 
-For a monoid `M` whose multiplication is separately continuous, the path components
-`ZerothHomotopy M` form a monoid: if `γ` joins `a` to `a'` and `δ` joins `b` to `b'`, then
-`t ↦ γ t * b` joins `a * b` to `a' * b` and `t ↦ a' * δ t` joins `a' * b` to `a' * b'`, so
-multiplication descends to path components. For a group with separately continuous multiplication
-the path components form a group, and no continuity of inversion is needed. Being
-joined by a path is therefore a multiplicative congruence `ZerothHomotopy.pathCon`, and all the
-algebraic structure is that of the quotient `Con.Quotient`. The quotient map `ZerothHomotopy.mk` is
-then the monoid homomorphism `ZerothHomotopy.mkMonoidHom`.
+For a monoid $`M` whose multiplication is separately continuous, the path components
+{name}`ZerothHomotopy` of $`M` form a monoid: if $`\gamma` joins $`a` to $`a'` and $`\delta` joins
+$`b` to $`b'`, then $`t \mapsto \gamma(t) \cdot b` joins $`a \cdot b` to $`a' \cdot b` and
+$`t \mapsto a' \cdot \delta(t)` joins $`a' \cdot b` to $`a' \cdot b'`, so multiplication descends to
+path components. For a group with separately continuous multiplication the path components form a
+group, and no continuity of inversion is needed. Being joined by a path is therefore a
+multiplicative congruence {forward}`ZerothHomotopy.pathCon`, and all the algebraic structure is that
+of the quotient {name}`Con.Quotient`. The quotient map {name}`ZerothHomotopy.mk` is then the monoid
+homomorphism {forward}`ZerothHomotopy.mkMonoidHom`.
 
-The monoid structure is needed for topological monoids which are not groups, such as the
-Fredholm operators on a Banach space under composition, whose path components form a group only
-a posteriori. For a topological group `G` the same group is Mathlib's quotient
-`G ⧸ Subgroup.pathComponentOne G`, by `QuotientGroup.mk_eq_mk_iff_joined_pathComponentOne`.
+The monoid structure is needed for topological monoids which are not groups, such as the Fredholm
+operators on a Banach space under composition, whose path components form a group only a posteriori.
+For a topological group $`G` the same group is Mathlib's quotient $`G / H` with $`H` the subgroup
+{name}`Subgroup.pathComponentOne` of $`G`, by
+{name (scope := "TauCeti.Topology.Connected.PathComponentOne")}`QuotientGroup.mk_eq_mk_iff_joined_pathComponentOne`.
 
 ## Main definitions
 
-* `ZerothHomotopy.pathCon`: being joined by a path, as a congruence relation on a topological
-  magma.
-* `ZerothHomotopy.instMonoid`, `ZerothHomotopy.instCommMonoid`, `ZerothHomotopy.instGroup`,
-  `ZerothHomotopy.instCommGroup`: the monoid and group structures on path components, with additive
-  versions.
-* `ZerothHomotopy.mkMonoidHom`: the quotient map as a monoid homomorphism.
-* `ZerothHomotopy.liftMonoidHom`: a monoid homomorphism constant along paths, descended to path
-  components.
+* {forward}`ZerothHomotopy.pathCon`: being joined by a path, as a congruence relation on a
+  topological magma.
+* {forward}`ZerothHomotopy.instMonoid`, {forward}`ZerothHomotopy.instCommMonoid`,
+  {forward}`ZerothHomotopy.instGroup`, {forward}`ZerothHomotopy.instCommGroup`: the monoid and group
+  structures on path components, with additive versions.
+* {forward}`ZerothHomotopy.mkMonoidHom`: the quotient map as a monoid homomorphism.
+* {forward}`ZerothHomotopy.liftMonoidHom`: a monoid homomorphism constant along paths, descended to
+  path components.
 -/
 
 public section
@@ -49,12 +54,13 @@ variable [Mul M] [SeparatelyContinuousMul M]
 
 variable (M) in
 /-- Being joined by a path is a congruence relation on a magma with separately continuous
-multiplication: if `γ` joins `a` to `a'` and `δ` joins `b` to `b'`, then `t ↦ γ t * b` joins
-`a * b` to `a' * b` and `t ↦ a' * δ t` joins `a' * b` to `a' * b'`. Its underlying setoid is
-`pathSetoid M`, so its quotient is `ZerothHomotopy M`. -/
+multiplication: if $`\gamma` joins $`a` to $`a'` and $`\delta` joins $`b` to $`b'`, then
+$`t \mapsto \gamma(t) \cdot b` joins $`a \cdot b` to $`a' \cdot b` and
+$`t \mapsto a' \cdot \delta(t)` joins $`a' \cdot b` to $`a' \cdot b'`. Its underlying setoid is
+{lean}`pathSetoid M`, so its quotient is {lean}`ZerothHomotopy M`. -/
 @[expose, to_additive pathAddCon /-- Being joined by a path is an additive congruence relation on a
-topological additive magma. Its underlying setoid is `pathSetoid M`, so its quotient is
-`ZerothHomotopy M`. -/]
+topological additive magma. Its underlying setoid is {lean}`pathSetoid M`, so its quotient is
+{lean}`ZerothHomotopy M`. -/]
 def pathCon : Con M where
   toSetoid := pathSetoid M
   mul' {_ a' b _} hγ hδ :=
@@ -77,8 +83,8 @@ theorem mk_mul (a b : M) : mk (a * b) = mk a * mk b :=
 
 end Mul
 
-/-- The path component of `1`. -/
-@[to_additive /-- The path component of `0`. -/]
+/-- The path component of $`1`. -/
+@[to_additive /-- The path component of $`0`. -/]
 instance instOne [One M] : One (ZerothHomotopy M) where
   one := mk 1
 
@@ -167,9 +173,9 @@ section Group
 variable [Group M] [SeparatelyContinuousMul M]
 
 /-- Inversion of path components of a topological group, pointwise inversion of the
-representatives. Separate continuity of multiplication suffices (`Con.inv`). -/
+representatives. Separate continuity of multiplication suffices ({name}`Con.inv`). -/
 @[to_additive /-- Negation of path components of a topological additive group, pointwise negation
-of the representatives. Separate continuity of addition suffices (`AddCon.neg`). -/]
+of the representatives. Separate continuity of addition suffices ({name}`AddCon.neg`). -/]
 instance instInv : Inv (ZerothHomotopy M) :=
   inferInstanceAs (Inv (pathCon M).Quotient)
 

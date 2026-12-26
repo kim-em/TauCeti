@@ -7,25 +7,28 @@ module
 
 public import TauCeti.LinearAlgebra.LinearPMap.DomainPow
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent raises the order of an iterated domain
 
-At a point `lambda` of the resolvent set of a partial linear operator `A`, the resolvent
-`R(lambda, A)` is a right inverse of `lambda • I - A`, so `A R(lambda) y = lambda R(lambda) y - y`
-for every `y`. Reading that identity as a recursion turns a single regularity step,
-`R(lambda) y ∈ D(A)`, into the statement that `R(lambda)` maps `D(Aⁿ)` into `D(Aⁿ⁺¹)`; in
-particular `R(lambda)ⁿ` lands in `D(Aⁿ)`.
+At a point $`\lambda` of the resolvent set of a partial linear operator $`A`, the resolvent
+$`R(\lambda, A)` is a right inverse of $`\lambda \cdot I - A`, so
+$`A R(\lambda) y = \lambda R(\lambda) y - y` for every $`y`. Reading that identity as a recursion
+turns a single regularity step, $`R(\lambda) y \in D(A)`, into the statement that $`R(\lambda)` maps
+$`D(A^n)` into $`D(A^{n+1})`; in particular $`R(\lambda)^n` lands in $`D(A^n)`.
 
 These identities hold for modules over any ring, with an arbitrary topology on the module.
 For generators of strongly continuous semigroups on real Banach spaces, these are the
-regularising maps behind the density of the iterated domains `D(Aⁿ)`, since
-`lambdaⁿ R(lambda)ⁿ` converges strongly to the identity.
+regularising maps behind the density of the iterated domains $`D(A^n)`, since
+$`\lambda^n R(\lambda)^n` converges strongly to the identity.
 
 ## Main results
 
-* `TauCeti.resolvent_mem_domainPow_succ`: `R(lambda)` maps `D(Aⁿ)` into `D(Aⁿ⁺¹)`.
-* `TauCeti.resolvent_pow_mem_domainPow`: `R(lambda)ⁿ` maps `X` into `D(Aⁿ)`.
+* {forward}`TauCeti.resolvent_mem_domainPow_succ`: $`R(\lambda)` maps $`D(A^n)` into $`D(A^{n+1})`.
+* {forward}`TauCeti.resolvent_pow_mem_domainPow`: $`R(\lambda)^n` maps $`X` into $`D(A^n)`.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti
 variable {𝕜 X : Type*} [Ring 𝕜] [AddCommGroup X] [TopologicalSpace X] [Module 𝕜 X]
 variable {A : X →ₗ.[𝕜] X} {lambda : 𝕜}
 
-/-- The resolvent raises the order of an iterated domain by one: it maps `D(Aⁿ)` into
-`D(Aⁿ⁺¹)`. -/
+/-- The resolvent raises the order of an iterated domain by one: it maps $`D(A^n)` into
+$`D(A^{n+1})`. -/
 theorem resolvent_mem_domainPow_succ (h : lambda ∈ LinearPMap.continuousResolventSet A) {n : ℕ}
     {x : X} (hx : x ∈ A.domainPow n) :
     LinearPMap.resolvent A lambda x ∈ A.domainPow (n + 1) := by
@@ -51,8 +54,8 @@ theorem resolvent_mem_domainPow_succ (h : lambda ∈ LinearPMap.continuousResolv
       rw [LinearPMap.apply_resolvent h x]
       exact sub_mem (Submodule.smul_mem _ lambda (ih (LinearPMap.domainPow_succ_le A n hx))) hx
 
-/-- The `n`-th power of the resolvent regularises every vector to order `n`: it maps `X` into
-`D(Aⁿ)`. -/
+/-- The {lean}`n`-th power of the resolvent regularises every vector to order {lean}`n`: it maps
+{lean}`X` into $`D(A^n)`. -/
 theorem resolvent_pow_mem_domainPow (h : lambda ∈ LinearPMap.continuousResolventSet A) (n : ℕ)
     (x : X) :
     (LinearPMap.resolvent A lambda ^ n) x ∈ A.domainPow n := by

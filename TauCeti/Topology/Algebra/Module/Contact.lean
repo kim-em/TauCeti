@@ -10,13 +10,15 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Compactness.Compact
 import TauCeti.Topology.Algebra.Module.BilinearForm
 
+set_option doc.verso true
+
 /-!
 # Openness of the contact condition
 
 For a continuous family of covectors and bilinear forms on a finite-dimensional space,
 the contact condition is open. Continuity of each evaluation suffices. The test is the
 determinant of the symplectization form on one extra dimension, using
-`Module.Dual.isContact_iff_nondegenerate_symplectizationForm`.
+{name}`Module.Dual.isContact_iff_nondegenerate_symplectizationForm`.
 
 Consequently, if two such pairs agree and are contact along a subset, their affine
 interpolation is contact on a neighborhood of that subset, uniformly over any compact
@@ -25,8 +27,8 @@ the neighborhood-shrinking step for contact deformations.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Section 2.5.
-* A. Kriegl and P. W. Michor, *The Convenient Setting of Global Analysis*,
+* H. Geiges, _An Introduction to Contact Topology_, Section 2.5.
+* A. Kriegl and P. W. Michor, _The Convenient Setting of Global Analysis_,
   Proposition 43.18.
 -/
 
@@ -53,9 +55,9 @@ theorem isOpen_setOf_isContact
       exact ((continuous_const.mul (ha w.2)).sub
         (continuous_const.mul (ha v.2))).add (hB v.2 w.2))
 
-/-- If two continuous covector/bilinear-form pairs agree and are contact on `S`, their
-affine interpolation is contact on an open neighborhood of `S` for all parameters in the
-compact set `K`. No compactness or closedness of `S` is needed. -/
+/-- If two continuous covector/bilinear-form pairs agree and are contact on {lean}`S`, their
+affine interpolation is contact on an open neighborhood of {lean}`S` for all parameters in the
+compact set {lean}`K`. No compactness or closedness of {lean}`S` is needed. -/
 theorem exists_isOpen_isContact_affine
     {a₀ a₁ : X → Module.Dual 𝕜 V} {B₀ B₁ : X → LinearMap.BilinForm 𝕜 V}
     (ha₀ : ∀ v, Continuous fun x ↦ a₀ x v)

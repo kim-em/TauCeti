@@ -12,40 +12,53 @@ public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
 import Mathlib.Topology.Algebra.Valued.ValuedField
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ValuationSubring
 import TauCeti.Order.Filter.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `GL_n` of the valuation subring of a valued field
+# $`\operatorname{GL}_n` of the valuation subring of a valued field
 
-Let `K` be a field with a valuation `v` and valuation subring `𝒪`, carrying the valuation
-topology. The subgroup `GL_n(𝒪)` of `GL_n(K)`, the image of `Matrix.GeneralLinearGroup.map`
-along `𝒪 ⊆ K`, is open, and it is compact when `𝒪` is compact. For the ring of integers of a
-nonarchimedean local field it is the maximal compact subgroup that defines the spherical Hecke
-algebra. More generally, the principal congruence subgroup `ker (GL_n(𝒪) → GL_n(k))` and the
-preimage in `GL_n(𝒪)` of any subgroup `H ≤ GL_n(k)` are open in `GL_n(K)`, and compact when `𝒪`
-is compact.
+Let $`K` be a field with a valuation $`v` and valuation subring $`\mathcal{O}`, carrying the
+valuation topology. The subgroup $`\operatorname{GL}_n(\mathcal{O})` of $`\operatorname{GL}_n(K)`,
+the image of {name}`Matrix.GeneralLinearGroup.map` along $`\mathcal{O} \subseteq K`, is open, and it
+is compact when $`\mathcal{O}` is compact. For the ring of integers of a nonarchimedean local field
+it is the maximal compact subgroup that defines the spherical Hecke algebra. More generally, the
+principal congruence subgroup $`\ker (\operatorname{GL}_n(\mathcal{O}) \to \operatorname{GL}_n(k))`
+and the preimage in $`\operatorname{GL}_n(\mathcal{O})` of any subgroup
+$`H \le \operatorname{GL}_n(k)` are open in $`\operatorname{GL}_n(K)`, and compact when
+$`\mathcal{O}` is compact.
 
 ## Main results
 
-* `Valued.isOpenEmbedding_generalLinearGroup_map_valuationSubring`: `GL_n(𝒪) → GL_n(K)` is an
-  open embedding.
-* `Valued.isOpen_range_generalLinearGroup_map_valuationSubring`: `GL_n(𝒪)` is open in `GL_n(K)`.
-* `Valued.isCompact_range_generalLinearGroup_map_valuationSubring`: `GL_n(𝒪)` is compact when `𝒪`
-  is.
-* `TauCeti.mem_map_ker_residue_iff_valued`: membership in `ker (GL_m(𝒪) → GL_m(k))` inside
-  `GL_m(K)` via `Valued.v`.
-* `TauCeti.isOpen_map_ker_residue`: `ker (GL_m(𝒪) → GL_m(k))` is open in `GL_m(K)`.
-* `TauCeti.isOpen_map_comap_residue`: the preimage in `GL_m(𝒪)` of any subgroup `H ≤ GL_m(k)` is
-  open in `GL_m(K)`.
-* `TauCeti.isCompact_map_comap_residue`: when `𝒪` is compact, the preimage in `GL_m(𝒪)` of any
-  subgroup `H ≤ GL_m(k)` is compact in `GL_m(K)`.
-* `TauCeti.exists_forall_valuation_sub_one_lt_mem_of_mem_nhds_one`: for every neighbourhood `U` of
-  `1` in `GL_m(K)` there is `γ : Γ₀ˣ` such that `U` contains every `g` whose entries of `g - 1`
-  and `g⁻¹ - 1` have valuation `< γ`.
+* {forward}`Valued.isOpenEmbedding_generalLinearGroup_map_valuationSubring`:
+  $`\operatorname{GL}_n(\mathcal{O}) \to \operatorname{GL}_n(K)` is an open embedding.
+* {forward}`Valued.isOpen_range_generalLinearGroup_map_valuationSubring`:
+  $`\operatorname{GL}_n(\mathcal{O})` is open in $`\operatorname{GL}_n(K)`.
+* {forward}`Valued.isCompact_range_generalLinearGroup_map_valuationSubring`:
+  $`\operatorname{GL}_n(\mathcal{O})` is compact when $`\mathcal{O}` is.
+* {forward}`TauCeti.mem_map_ker_residue_iff_valued`: membership in
+  $`\ker (\operatorname{GL}_m(\mathcal{O}) \to \operatorname{GL}_m(k))` inside
+  $`\operatorname{GL}_m(K)` via {name}`Valued.v`.
+* {forward}`TauCeti.isOpen_map_ker_residue`:
+  $`\ker (\operatorname{GL}_m(\mathcal{O}) \to \operatorname{GL}_m(k))` is open in
+  $`\operatorname{GL}_m(K)`.
+* {forward}`TauCeti.isOpen_map_comap_residue`: the preimage in $`\operatorname{GL}_m(\mathcal{O})`
+  of any subgroup $`H \le \operatorname{GL}_m(k)` is open in $`\operatorname{GL}_m(K)`.
+* {forward}`TauCeti.isCompact_map_comap_residue`: when $`\mathcal{O}` is compact, the preimage in
+  $`\operatorname{GL}_m(\mathcal{O})` of any subgroup $`H \le \operatorname{GL}_m(k)` is compact in
+  $`\operatorname{GL}_m(K)`.
+* {forward}`TauCeti.exists_forall_valuation_sub_one_lt_mem_of_mem_nhds_one`: for every neighbourhood
+  $`U` of $`1` in $`\operatorname{GL}_m(K)` there is $`\gamma : \Gamma_0^x` such that $`U` contains
+  every $`g` whose entries of $`g - 1` and $`g^{-1} - 1` have valuation $`< \gamma`.
 
-The residue-preimage results are adapted from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic PBC), `src/Lib/LocalGL/Iwahori/ParahoricStructure.lean`
-(`New.residuePreimage` and `New.isCompact_residuePreimage`).
+The residue-preimage results are adapted from grh-lean (https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic PBC), [src/Lib/LocalGL/Iwahori/ParahoricStructure.lean][ParahoricStructure] (the source's
+residue-preimage definition and the source's compactness lemma for the residue preimage).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ParahoricStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean
 -/
 
 public section
@@ -57,19 +70,21 @@ namespace Valued
 variable {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
   (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The inclusion `GL_n(𝒪) → GL_n(K)` is an open embedding, as `𝒪` is open in `K`. -/
+/-- The inclusion $`\operatorname{GL}_n(\mathcal{O}) \to \operatorname{GL}_n(K)` is an open
+embedding, as $`\mathcal{O}` is open in {lean}`K`. -/
 theorem isOpenEmbedding_generalLinearGroup_map_valuationSubring :
     IsOpenEmbedding
       (GeneralLinearGroup.map (n := ι) (Valued.v (R := K)).valuationSubring.subtype) :=
   IsOpenEmbedding.generalLinearGroup_map (isOpen_valuationSubring K).isOpenEmbedding_subtypeVal
 
-/-- `GL_n(𝒪)` is open in `GL_n(K)`. -/
+/-- $`\operatorname{GL}_n(\mathcal{O})` is open in $`\operatorname{GL}_n(K)`. -/
 theorem isOpen_range_generalLinearGroup_map_valuationSubring :
     IsOpen (Set.range (GeneralLinearGroup.map (n := ι)
       (Valued.v (R := K)).valuationSubring.subtype)) :=
   (isOpenEmbedding_generalLinearGroup_map_valuationSubring ι).isOpen_range
 
-/-- `GL_n(𝒪)` is compact in `GL_n(K)` when `𝒪` is compact. -/
+/-- $`\operatorname{GL}_n(\mathcal{O})` is compact in $`\operatorname{GL}_n(K)` when $`\mathcal{O}`
+is compact. -/
 theorem isCompact_range_generalLinearGroup_map_valuationSubring
     [CompactSpace (Valued.v (R := K)).valuationSubring] :
     IsCompact (Set.range (GeneralLinearGroup.map (n := ι)
@@ -88,9 +103,10 @@ section ResiduePreimage
 variable {K Γ₀ m : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
   [Fintype m] [DecidableEq m]
 
-/-- Membership in the image of `ker (GL_m(𝒪) → GL_m(k))` inside `GL_m(K)` via `Valued.v`: every
-entry of `g - 1` has `Valued.v`-valuation `< 1` (equivalently, `g` is entrywise congruent to the
-identity matrix `1` modulo valuation `< 1`). -/
+/-- Membership in the image of $`\ker (\operatorname{GL}_m(\mathcal{O}) \to \operatorname{GL}_m(k))`
+inside $`\operatorname{GL}_m(K)` via {name}`Valued.v`: every entry of $`g - 1` has
+{name}`Valued.v`-valuation $`< 1` (equivalently, {lean}`g` is entrywise congruent to the identity
+matrix $`1` modulo valuation $`< 1`). -/
 theorem mem_map_ker_residue_iff_valued {g : GL m K} :
     g ∈ ((GeneralLinearGroup.map (n := m)
         (IsLocalRing.residue (Valued.v (R := K)).valuationSubring)).ker.map
@@ -99,7 +115,9 @@ theorem mem_map_ker_residue_iff_valued {g : GL m K} :
   have heq := Valuation.isEquiv_valuation_valuationSubring (Valued.v (R := K))
   simp only [ValuationSubring.mem_map_ker_residue_iff, heq.lt_one_iff_lt_one.symm]
 
-/-- The principal congruence subgroup `ker (GL_m(𝒪) → GL_m(k))` is open in `GL_m(K)`. -/
+/-- The principal congruence subgroup
+$`\ker (\operatorname{GL}_m(\mathcal{O}) \to \operatorname{GL}_m(k))` is open in
+$`\operatorname{GL}_m(K)`. -/
 theorem isOpen_map_ker_residue :
     IsOpen (((GeneralLinearGroup.map (n := m)
       (IsLocalRing.residue (Valued.v (R := K)).valuationSubring)).ker.map
@@ -113,7 +131,8 @@ theorem isOpen_map_ker_residue :
   simp only [SetLike.mem_coe, mem_map_ker_residue_iff_valued, Set.mem_iInter, Set.mem_preimage,
     Set.mem_ofPred_eq, Pi.sub_apply]
 
-/-- The preimage in `GL_m(𝒪)` of any subgroup `H ≤ GL_m(k)` is open in `GL_m(K)`. -/
+/-- The preimage in $`\operatorname{GL}_m(\mathcal{O})` of any subgroup
+$`H \le \operatorname{GL}_m(k)` is open in $`\operatorname{GL}_m(K)`. -/
 theorem isOpen_map_comap_residue
     (H : Subgroup (GL m (IsLocalRing.ResidueField (Valued.v (R := K)).valuationSubring))) :
     IsOpen (((H.comap (GeneralLinearGroup.map
@@ -121,7 +140,8 @@ theorem isOpen_map_comap_residue
       (GeneralLinearGroup.map (algebraMap _ K)) : Subgroup (GL m K)) : Set (GL m K)) :=
   Subgroup.isOpen_mono (Subgroup.map_mono (MonoidHom.ker_le_comap _ H)) isOpen_map_ker_residue
 
-/-- When `𝒪` is compact, the preimage in `GL_m(𝒪)` of any `H ≤ GL_m(k)` is compact in `GL_m(K)`. -/
+/-- When $`\mathcal{O}` is compact, the preimage in $`\operatorname{GL}_m(\mathcal{O})` of any
+$`H \le \operatorname{GL}_m(k)` is compact in $`\operatorname{GL}_m(K)`. -/
 theorem isCompact_map_comap_residue [CompactSpace (Valued.v (R := K)).valuationSubring]
     (H : Subgroup (GL m (IsLocalRing.ResidueField (Valued.v (R := K)).valuationSubring))) :
     IsCompact (((H.comap (GeneralLinearGroup.map
@@ -137,8 +157,9 @@ theorem isCompact_map_comap_residue [CompactSpace (Valued.v (R := K)).valuationS
 
 end ResiduePreimage
 
-/-- For every neighbourhood `U` of `1` in `GL m K` there is `γ : Γ₀ˣ` such that `U` contains every
-`g : GL m K` for which all entries of `g - 1` and `g⁻¹ - 1` have valuation `< γ`. -/
+/-- For every neighbourhood {lean}`U` of $`1` in {lean}`GL m K` there is $`\gamma : \Gamma_0^x` such
+that {lean}`U` contains every $`g : \operatorname{GL}(m, K)` for which all entries of $`g - 1` and
+$`g^{-1} - 1` have valuation $`< \gamma`. -/
 theorem exists_forall_valuation_sub_one_lt_mem_of_mem_nhds_one {K Γ₀ m : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [Fintype m] [DecidableEq m]
     {U : Set (GL m K)} (hU : U ∈ nhds (1 : GL m K)) :

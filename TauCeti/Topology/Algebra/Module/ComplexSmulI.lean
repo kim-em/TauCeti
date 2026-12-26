@@ -9,34 +9,41 @@ public import Mathlib.Analysis.Complex.Norm
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
 public import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Multiplication by `i` on complex modules
+# Multiplication by $`i` on complex modules
 
-Multiplication by `i` is a real continuous linear automorphism of any complex module with a
-compatible real scalar action (`IsScalarTower ℝ ℂ X`) and continuous multiplication by constant
-scalars, with inverse multiplication by `-i`. It is the conjugating operator by which complex
-linearity of a real-linear map is tested: a continuous real-linear map between complex modules that
-commutes with it is continuous complex-linear, and post-composing any continuous real-linear map
-with multiplication by `i` preserves invertibility.
+Multiplication by $`i` is a real continuous linear automorphism of any complex module with a
+compatible real scalar action ($`\operatorname{IsScalarTower}(\mathbb{R}, \mathbb{C}, X)`) and
+continuous multiplication by constant scalars, with inverse multiplication by $`-i`. It is the
+conjugating operator by which complex linearity of a real-linear map is tested: a continuous
+real-linear map between complex modules that commutes with it is continuous complex-linear, and
+post-composing any continuous real-linear map with multiplication by $`i` preserves invertibility.
 
 ## Main definitions and results
 
-* `Complex.smulIEquiv`: multiplication by `i` as a real continuous linear equivalence, with
-  `smulIEquiv_apply`, `smulIEquiv_symm_apply`, and `smulIEquiv_comp`.
-* `ContinuousLinearMap.isInvertible_I_smul_iff`: `(Complex.I • L).IsInvertible ↔ L.IsInvertible`
-  for a continuous real-linear map `L : Y →L[ℝ] X`.
-* `ContinuousLinearMap.ker_I_smul`: `(Complex.I • L).ker = L.ker`.
-* `ContinuousLinearMap.complexOfMapISmul`: a continuous real-linear map between complex modules
-  that commutes with multiplication by `i`, as a continuous complex-linear map.
-* `ContinuousLinearMap.exists_restrictScalars_eq_iff_apply_I_eq`: a continuous real-linear map
-  out of `ℂ` has a continuous complex-linear lift exactly when it sends `I` to `I • ℓ 1`.
-  The reverse implication parallels Mathlib’s `LinearMap.complexOfReal` and
-  `ContinuousLinearMap.complexOfReal` (`Mathlib.Analysis.Complex.Conformal`), without requiring
-  a norm on the codomain.
-* `ContinuousLinearMap.commute_I_smul_one_iff`: a continuous real-linear endomorphism commutes
-  with the operator `I • 1` exactly when it commutes with multiplication by `i` on vectors.
-* `ContinuousLinearEquiv.complexOfMapISmul`: the corresponding conversion of continuous
+* {forward}`Complex.smulIEquiv`: multiplication by $`i` as a real continuous linear equivalence,
+  with {forward (full := Complex.smulIEquiv_apply)}`smulIEquiv_apply`,
+  {forward (full := Complex.smulIEquiv_symm_apply)}`smulIEquiv_symm_apply`, and
+  {forward (full := Complex.smulIEquiv_comp)}`smulIEquiv_comp`.
+* {forward}`ContinuousLinearMap.isInvertible_I_smul_iff`: $`I \cdot L` is invertible if and only if
+  $`L` is invertible for a continuous real-linear map $`L` from $`Y` to $`X`.
+* {forward}`ContinuousLinearMap.ker_I_smul`: $`\ker(I \cdot L) = \ker(L)`.
+* {forward}`ContinuousLinearMap.complexOfMapISmul`: a continuous real-linear map between complex
+  modules that commutes with multiplication by $`i`, as a continuous complex-linear map.
+* {forward}`ContinuousLinearMap.exists_restrictScalars_eq_iff_apply_I_eq`: a continuous real-linear
+  map out of $`\mathbb{C}` has a continuous complex-linear lift exactly when it sends $`I` to
+  $`I \cdot \mathcal{l} 1`. The reverse implication parallels Mathlib’s
+  {name (scope := "Mathlib.Analysis.Complex.Conformal")}`LinearMap.complexOfReal` and
+  {name (scope := "Mathlib.Analysis.Complex.Conformal")}`ContinuousLinearMap.complexOfReal`
+  ({module -checked}`Mathlib.Analysis.Complex.Conformal`), without requiring a norm on the codomain.
+* {forward}`ContinuousLinearMap.commute_I_smul_one_iff`: a continuous real-linear endomorphism
+  commutes with the operator $`I \cdot 1` exactly when it commutes with multiplication by $`i` on
+  vectors.
+* {forward}`ContinuousLinearEquiv.complexOfMapISmul`: the corresponding conversion of continuous
   real-linear equivalences, preserving their forward and inverse maps.
 -/
 
@@ -47,7 +54,7 @@ namespace Complex
 variable (X : Type*) [AddCommGroup X] [TopologicalSpace X] [Module ℝ X] [Module ℂ X]
   [IsScalarTower ℝ ℂ X] [ContinuousConstSMul ℂ X]
 
-/-- Multiplication by `i` as a real continuous linear equivalence of a complex module with a
+/-- Multiplication by $`i` as a real continuous linear equivalence of a complex module with a
 compatible real scalar action and continuous multiplication by constant scalars. -/
 noncomputable def smulIEquiv : X ≃L[ℝ] X :=
   ContinuousLinearEquiv.smulLeft (Units.mk0 I I_ne_zero)
@@ -62,7 +69,8 @@ theorem smulIEquiv_apply (x : X) : smulIEquiv X x = I • x := by
 theorem smulIEquiv_symm_apply (x : X) : (smulIEquiv X).symm x = -I • x := by
   rw [ContinuousLinearEquiv.symm_apply_eq, smulIEquiv_apply, I_smul_neg_I_smul]
 
-/-- Post-composing a continuous real-linear map with `Complex.smulIEquiv` multiplies it by `I`. -/
+/-- Post-composing a continuous real-linear map with {name}`Complex.smulIEquiv` multiplies it by
+{name}`I`. -/
 @[simp]
 theorem smulIEquiv_comp {Y : Type*} [AddCommGroup Y] [TopologicalSpace Y] [Module ℝ Y]
     (L : Y →L[ℝ] X) :
@@ -74,7 +82,7 @@ end Complex
 
 namespace ContinuousLinearMap
 
-/-- Multiplying a continuous real-linear map into a complex module by `I` preserves
+/-- Multiplying a continuous real-linear map into a complex module by $`I` preserves
 invertibility. -/
 @[simp]
 theorem isInvertible_I_smul_iff {X Y : Type*} [AddCommGroup Y] [TopologicalSpace Y] [Module ℝ Y]
@@ -83,7 +91,7 @@ theorem isInvertible_I_smul_iff {X Y : Type*} [AddCommGroup Y] [TopologicalSpace
     (Complex.I • L).IsInvertible ↔ L.IsInvertible := by
   rw [← Complex.smulIEquiv_comp, isInvertible_equiv_comp]
 
-/-- Multiplying a continuous real-linear map into a complex module by `I` does not change its
+/-- Multiplying a continuous real-linear map into a complex module by $`I` does not change its
 kernel. -/
 theorem ker_I_smul {X Y : Type*} [AddCommGroup Y] [TopologicalSpace Y] [Module ℝ Y]
     [AddCommGroup X] [TopologicalSpace X] [Module ℝ X] [Module ℂ X] [IsScalarTower ℝ ℂ X]
@@ -104,7 +112,7 @@ namespace ContinuousLinearMap
 variable [TopologicalSpace V] [TopologicalSpace W]
 
 /-- A continuous real-linear map between complex modules that commutes with multiplication by
-`I`, as a continuous complex-linear map. -/
+$`I`, as a continuous complex-linear map. -/
 def complexOfMapISmul (u : V →L[ℝ] W) (h : ∀ v, u (Complex.I • v) = Complex.I • u v) :
     V →L[ℂ] W :=
   ⟨u.toLinearMap.complexOfMapISmul h, by
@@ -122,8 +130,8 @@ theorem restrictScalars_complexOfMapISmul (u : V →L[ℝ] W)
     (u.complexOfMapISmul h).restrictScalars ℝ = u :=
   ContinuousLinearMap.ext fun v ↦ congrFun (coe_complexOfMapISmul u h) v
 
-/-- A continuous real-linear map out of `ℂ` is the restriction of a continuous complex-linear
-map exactly when it sends `I` to `I • ℓ 1`. -/
+/-- A continuous real-linear map out of $`\mathbb{C}` is the restriction of a continuous
+complex-linear map exactly when it sends $`I` to $`I \cdot \mathcal{l} 1`. -/
 theorem exists_restrictScalars_eq_iff_apply_I_eq {E : Type*} [AddCommMonoid E] [Module ℝ E]
     [Module ℂ E] [LinearMap.CompatibleSMul ℂ E ℝ ℂ] [TopologicalSpace E] (ℓ : ℂ →L[ℝ] E) :
     (∃ L : ℂ →L[ℂ] E, L.restrictScalars ℝ = ℓ) ↔ ℓ Complex.I = Complex.I • ℓ 1 := by
@@ -139,8 +147,8 @@ theorem exists_restrictScalars_eq_iff_apply_I_eq {E : Type*} [AddCommMonoid E] [
       (LinearMap.restrictScalars_apply ℝ L z).symm.trans (LinearMap.congr_fun h z)
     exact ⟨⟨L, ℓ.continuous.congr fun z ↦ (hL z).symm⟩, ext hL⟩
 
-/-- A continuous real-linear endomorphism commutes with multiplication by `I` as an operator
-exactly when it commutes with `I` on vectors. -/
+/-- A continuous real-linear endomorphism commutes with multiplication by $`I` as an operator
+exactly when it commutes with $`I` on vectors. -/
 theorem commute_I_smul_one_iff [ContinuousConstSMul ℂ V] {A : V →L[ℝ] V} :
     Commute (Complex.I • (1 : V →L[ℝ] V)) A ↔ ∀ v, A (Complex.I • v) = Complex.I • A v := by
   simp [Commute, SemiconjBy, ContinuousLinearMap.ext_iff, eq_comm]
@@ -151,7 +159,7 @@ namespace ContinuousLinearEquiv
 
 variable [TopologicalSpace V] [TopologicalSpace W]
 
-/-- A continuous real-linear equivalence commuting with multiplication by `I`, viewed as a
+/-- A continuous real-linear equivalence commuting with multiplication by $`I`, viewed as a
 continuous complex-linear equivalence with the same forward and inverse maps. -/
 def complexOfMapISmul (e : V ≃L[ℝ] W)
     (h : ∀ v, e (Complex.I • v) = Complex.I • e v) : V ≃L[ℂ] W where

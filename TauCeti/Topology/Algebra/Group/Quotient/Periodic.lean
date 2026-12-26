@@ -8,22 +8,26 @@ module
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import TauCeti.GroupTheory.Coset.Basic
 public import TauCeti.GroupTheory.QuotientGroup.LiftPeriodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous periodic functions read on representatives
 
-A continuous function `g` on a topological group `G` that is invariant under right multiplication
-by a subgroup `s` gives a continuous function `q ↦ g q.out` on `G ⧸ s`, where `q.out` is the chosen
-representative of `q`: it agrees with `g` on the cosets (`QuotientGroup.apply_out_mk`), and `G ⧸ s`
-carries the quotient topology. For the same reason the function `QuotientGroup.liftPeriodic s g hg`
-that `g` induces on `G ⧸ s` is continuous.
+A continuous function $`g` on a topological group $`G` that is invariant under right multiplication
+by a subgroup $`s` gives a continuous function $`q \mapsto g(\operatorname{out}(q))` on $`G / s`,
+where {name}`Quotient.out` of $`q` is the chosen representative of $`q`: it agrees with $`g` on the
+cosets ({name}`QuotientGroup.apply_out_mk`), and $`G / s` carries the quotient topology. For the
+same reason the function {name}`QuotientGroup.liftPeriodic` applied to $`s`, $`g` and $`hg` that
+$`g` induces on $`G / s` is continuous.
 
 ## Main results
 
-* `QuotientGroup.continuous_apply_out`, `QuotientAddGroup.continuous_apply_out`: continuity of
-  `q ↦ g q.out`.
-* `QuotientGroup.continuous_liftPeriodic`, `QuotientAddGroup.continuous_liftPeriodic`: continuity
-  of the induced function.
+* {forward}`QuotientGroup.continuous_apply_out`, {forward}`QuotientAddGroup.continuous_apply_out`:
+  continuity of $`q \mapsto g(\operatorname{out}(q))`.
+* {forward}`QuotientGroup.continuous_liftPeriodic`,
+  {forward}`QuotientAddGroup.continuous_liftPeriodic`: continuity of the induced function.
 -/
 
 public section
@@ -32,19 +36,19 @@ namespace QuotientGroup
 
 variable {G α : Type*} [Group G] [TopologicalSpace G] [TopologicalSpace α] {s : Subgroup G}
 
-/-- A continuous function invariant under right multiplication by `s` is continuous on
-representatives of `G ⧸ s`. -/
-@[to_additive /-- A continuous `s`-periodic function is continuous on representatives of
-`G ⧸ s`. -/]
+/-- A continuous function invariant under right multiplication by {lean}`s` is continuous on
+representatives of $`G / s`. -/
+@[to_additive /-- A continuous {lean}`s`-periodic function is continuous on representatives of
+$`G / s`. -/]
 theorem continuous_apply_out {g : G → α} (hg_cont : Continuous g)
     (hg : ∀ a, ∀ v ∈ s, g (a * v) = g a) :
     Continuous fun q : G ⧸ s ↦ g (Quotient.out q) :=
   (isQuotientMap_mk s).continuous_iff.2 <| by
     simpa only [Function.comp_def, apply_out_mk hg] using hg_cont
 
-/-- The function induced on `G ⧸ s` by a continuous function invariant under right multiplication
-by `s` is continuous. -/
-@[to_additive /-- The function induced on `G ⧸ s` by a continuous `s`-periodic function is
+/-- The function induced on $`G / s` by a continuous function invariant under right multiplication
+by {lean}`s` is continuous. -/
+@[to_additive /-- The function induced on $`G / s` by a continuous {lean}`s`-periodic function is
 continuous. -/]
 theorem continuous_liftPeriodic {g : G → α} (hg_cont : Continuous g)
     (hg : ∀ a, ∀ v ∈ s, g (a * v) = g a) : Continuous (liftPeriodic s g hg) :=

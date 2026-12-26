@@ -10,22 +10,25 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.Topology.Instances.Matrix
 
 import TauCeti.LinearAlgebra.Matrix.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Openness and compactness of column spans over a subalgebra
 
-Let `S` be a subalgebra of a topological commutative semiring `A`. The `S`-span of the columns of
-a matrix `M` over `A` is the image of `Sⁿ` under `M`, so it is compact when `S` is; the `S`-span
-of the columns of `w ∈ GL_n(A)` is the preimage of `Sⁿ` under `w⁻¹`, so it is open when `S` is.
-For the integral finite adeles `S = Ô` in `A = 𝔸_f` these say that the lattices `w Ôⁿ` are
-compact open.
+Let $`S` be a subalgebra of a topological commutative semiring $`A`. The $`S`-span of the columns of
+a matrix $`M` over $`A` is the image of $`S^n` under $`M`, so it is compact when $`S` is; the
+$`S`-span of the columns of $`w \in \operatorname{GL}_n(A)` is the preimage of $`S^n` under
+$`w^{-1}`, so it is open when $`S` is. For the integral finite adeles {forward_lean}`S = Ô` in
+$`A = \mathbb{A}_f` these say that the lattices $`w \hat{O}^n` are compact open.
 
 ## Main results
 
-* `Matrix.isCompact_span_col`: the `S`-span of the columns of a matrix with finitely many columns
-  is compact when `S` is.
-* `Matrix.GeneralLinearGroup.isOpen_span_col`: the `S`-span of the columns of `w ∈ GL_n(A)` is
-  open when `S` is.
+* {forward}`Matrix.isCompact_span_col`: the $`S`-span of the columns of a matrix with finitely many
+  columns is compact when $`S` is.
+* {forward}`Matrix.GeneralLinearGroup.isOpen_span_col`: the $`S`-span of the columns of
+  $`w \in \operatorname{GL}_n(A)` is open when $`S` is.
 -/
 
 public section
@@ -35,15 +38,16 @@ namespace Matrix
 variable {T A : Type*} [CommSemiring T] [CommSemiring A] [Algebra T A] [TopologicalSpace A]
   [IsTopologicalSemiring A] {S : Subalgebra T A}
 
-/-- The `S`-span of the columns of a matrix with finitely many columns is compact when `S` is
-compact. -/
+/-- The {lean}`S`-span of the columns of a matrix with finitely many columns is compact when
+{lean}`S` is compact. -/
 theorem isCompact_span_col (hS : IsCompact (S : Set A)) {m o : Type*} [Finite o]
     (M : Matrix m o A) : IsCompact (Submodule.span S (Set.range M.col) : Set (m → A)) := by
   have := Fintype.ofFinite o
   rw [coe_span_col_eq_image]
   exact (isCompact_univ_pi fun _ ↦ hS).image (continuous_const.matrix_mulVec continuous_id)
 
-/-- The `S`-span of the columns of `w ∈ GL_n(A)` is open when `S` is open. -/
+/-- The {lean}`S`-span of the columns of $`w \in \operatorname{GL}_n(A)` is open when {lean}`S` is
+open. -/
 theorem GeneralLinearGroup.isOpen_span_col (hS : IsOpen (S : Set A)) {o : Type*} [Fintype o]
     [DecidableEq o] (w : GL o A) :
     IsOpen (Submodule.span S (Set.range (w : Matrix o o A).col) : Set (o → A)) := by

@@ -16,70 +16,75 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.Quotient
 import Mathlib.Topology.Separation.Connected
 import TauCeti.Topology.Algebra.Module.AutomaticContinuity
 import TauCeti.Topology.Algebra.Module.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact modules over a compact ring
 
-A **compact module** over a topological ring `R` is a topological `R`-module `M` that is a
-compact, totally disconnected topological additive group with continuous scalar action. For `R`
-compact these are the modules that are inverse limits of finite modules with surjective transition
-maps: the profinite modules. The case of interest is `R = ℤ_p⟦Γ⟧`, the completed group algebra of
-a profinite group `Γ`, whose compact modules are the objects Iwasawa theory and the classification
-of Demushkin groups compute with.
+A *compact module* over a topological ring $`R` is a topological $`R`-module $`M` that is a compact,
+totally disconnected topological additive group with continuous scalar action. For $`R` compact
+these are the modules that are inverse limits of finite modules with surjective transition maps: the
+profinite modules. The case of interest is $`R = \mathbb{Z}_p[\![\Gamma]\!]`, the completed group
+algebra of a profinite group $`\Gamma`, whose compact modules are the objects Iwasawa theory and the
+classification of Demushkin groups compute with.
 
-Two facts make a compact module accessible level by level. First, when `R` is compact, the open
-submodules of a nonarchimedean topological `R`-module form a basis of neighbourhoods of zero: an
-open additive subgroup `V` contains an open submodule, because by compactness of `R` and
-continuity of the action there is a neighbourhood `W` of zero with `R • W ⊆ V`, and the
-submodule spanned by `W` is open and lies in `V`. This is Mathlib's `IsLinearTopology R M`, and
-in a `T1` module it gives separatedness: an element lying in every open submodule is zero.
-Second, when `M` is compact, a compatible family of elements of the quotients `M ⧸ N`, `N` ranging
-over the open submodules, comes from an element of `M`, by Cantor's intersection theorem applied
-to the closed cosets it describes. Together these are the inverse-limit description
-`M ≅ lim_N M ⧸ N` of a compact module over a compact ring.
+Two facts make a compact module accessible level by level. First, when $`R` is compact, the open
+submodules of a nonarchimedean topological $`R`-module form a basis of neighbourhoods of zero: an
+open additive subgroup $`V` contains an open submodule, because by compactness of $`R` and
+continuity of the action there is a neighbourhood $`W` of zero with $`R \cdot W \subseteq V`, and
+the submodule spanned by $`W` is open and lies in $`V`. This is Mathlib's {name}`IsLinearTopology`
+$`R` $`M`, and in a $`T_1` module it gives separatedness: an element lying in every open submodule
+is zero. Second, when $`M` is compact, a compatible family of elements of the quotients $`M / N`,
+$`N` ranging over the open submodules, comes from an element of $`M`, by Cantor's intersection
+theorem applied to the closed cosets it describes. Together these are the inverse-limit description
+$`M \cong \lim_N M / N` of a compact module over a compact ring.
 
-The predicate `IsCompactModule R M` packages the four topological hypotheses so that they can be
-carried as a single hypothesis on a module whose topology is given by hand; its API restates the
-two facts above for it, shows that it passes to quotients by closed submodules and to products,
-and records the witness that a compact totally disconnected topological ring is a compact module
-over itself.
+The predicate {forward}`TauCeti.IsCompactModule` for $`R` and $`M` packages the four topological
+hypotheses so that they can be carried as a single hypothesis on a module whose topology is given by
+hand; its API restates the two facts above for it, shows that it passes to quotients by closed
+submodules and to products, and records the witness that a compact totally disconnected topological
+ring is a compact module over itself.
 
 ## Main definitions
 
-* `TauCeti.IsCompactModule R M`: `M` is a compact totally disconnected topological `R`-module.
+* {forward}`TauCeti.IsCompactModule` for $`R` and $`M`: $`M` is a compact totally disconnected
+  topological $`R`-module.
 
 ## Main results
 
-* `Submodule.FG.isCompact`: over a compact semiring, a finitely generated submodule of a
+* {forward}`Submodule.FG.isCompact`: over a compact semiring, a finitely generated submodule of a
   topological module is compact.
-* `Submodule.span_eq_top_of_dense_closure`: over a compact ring, a finite set spans a Hausdorff
-  module as soon as a subset of its span generates a dense additive subgroup.
-* `OpenAddSubgroup.exists_submodule_isOpen_subset`: over a compact ring, an open additive subgroup
-  of a topological module contains an open submodule.
-* `TauCeti.NonarchimedeanAddGroup.isLinearTopology`: over a compact ring, a nonarchimedean
+* {forward}`Submodule.span_eq_top_of_dense_closure`: over a compact ring, a finite set spans a
+  Hausdorff module as soon as a subset of its span generates a dense additive subgroup.
+* {forward}`OpenAddSubgroup.exists_submodule_isOpen_subset`: over a compact ring, an open additive
+  subgroup of a topological module contains an open submodule.
+* {forward}`TauCeti.NonarchimedeanAddGroup.isLinearTopology`: over a compact ring, a nonarchimedean
   topological module is linearly topologized.
-* `TauCeti.IsLinearTopology.eq_zero_of_forall_mem_of_isOpen`,
-  `TauCeti.IsLinearTopology.sInf_isOpen_eq_bot`: in a `T1` linearly topologized module the open
-  submodules intersect in zero.
-* `TauCeti.IsLinearTopology.continuous_iff_forall_continuous_mkQ`: a map into a linearly
+* {forward}`TauCeti.IsLinearTopology.eq_zero_of_forall_mem_of_isOpen`,
+  {forward}`TauCeti.IsLinearTopology.sInf_isOpen_eq_bot`: in a $`T_1` linearly topologized module
+  the open submodules intersect in zero.
+* {forward}`TauCeti.IsLinearTopology.continuous_iff_forall_continuous_mkQ`: a map into a linearly
   topologized module is continuous exactly when it is continuous modulo every open submodule.
-* `TauCeti.exists_forall_mkQ_eq`: for a compact topological module, the map to compatible
+* {forward}`TauCeti.exists_forall_mkQ_eq`: for a compact topological module, the map to compatible
   families in its quotients by open submodules is surjective.
-* `TauCeti.existsUnique_forall_mkQ_eq`: a compact `T1` linearly topologized module is the
+* {forward}`TauCeti.existsUnique_forall_mkQ_eq`: a compact $`T_1` linearly topologized module is the
   inverse limit of its quotients by open submodules.
-* `TauCeti.IsCompactModule.isLinearTopology`,
-  `TauCeti.IsCompactModule.eq_zero_of_forall_mem_of_isOpen`,
-  `TauCeti.IsCompactModule.existsUnique_forall_mkQ_eq`, `TauCeti.IsCompactModule.quotient`,
-  `TauCeti.IsCompactModule.self`: the same statements for the predicate, its stability under
-  quotients by closed submodules, and the self-module witness.
-* `TauCeti.IsCompactModule.of_finite`: a finitely generated Hausdorff topological module over a
-  compact totally disconnected ring is a compact module.
-* `TauCeti.IsCompactModule.pi`: a product of compact modules is a compact module.
+* {forward}`TauCeti.IsCompactModule.isLinearTopology`,
+  {forward}`TauCeti.IsCompactModule.eq_zero_of_forall_mem_of_isOpen`,
+  {forward}`TauCeti.IsCompactModule.existsUnique_forall_mkQ_eq`,
+  {forward}`TauCeti.IsCompactModule.quotient`, {forward}`TauCeti.IsCompactModule.self`: the same
+  statements for the predicate, its stability under quotients by closed submodules, and the
+  self-module witness.
+* {forward}`TauCeti.IsCompactModule.of_finite`: a finitely generated Hausdorff topological module
+  over a compact totally disconnected ring is a compact module.
+* {forward}`TauCeti.IsCompactModule.pi`: a product of compact modules is a compact module.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 5.1.
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), Section 1.5.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 5.1.
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), Section 1.5.
 -/
 
 public section
@@ -91,9 +96,11 @@ section CompactSemiring
 variable {R M : Type*} [Semiring R] [TopologicalSpace R] [CompactSpace R] [AddCommMonoid M]
   [Module R M] [TopologicalSpace M] [ContinuousAdd M] [ContinuousSMul R M]
 
-/-- **A finitely generated submodule of a topological module over a compact semiring is compact.**
-Unlike Mathlib's `Submodule.isCompact_of_fg`, the semiring need not be commutative; the completed
-group algebra of a nonabelian profinite group is the case that needs this. -/
+/-- *A finitely generated submodule of a topological module over a compact semiring is compact.*
+Unlike Mathlib's
+{name (scope := "Mathlib.Topology.Algebra.Module.Compact")}`Submodule.isCompact_of_fg`, the semiring
+need not be commutative; the completed group algebra of a nonabelian profinite group is the case
+that needs this. -/
 theorem Submodule.FG.isCompact {N : Submodule R M} (hN : N.FG) : IsCompact (N : Set M) := by
   -- The proof is that of Mathlib's `Submodule.isCompact_of_fg` (Andrew Yang): the submodule is the
   -- image of a finite power of `R` under the continuous linear-combination map. Commutativity of
@@ -113,8 +120,8 @@ section CompactRing
 variable {R M : Type*} [Ring R] [TopologicalSpace R] [CompactSpace R] [AddCommGroup M]
   [Module R M] [TopologicalSpace M] [T2Space M] [ContinuousAdd M] [ContinuousSMul R M]
 
-/-- **A finite set spans a Hausdorff module over a compact ring as soon as a subset of its span
-generates a dense additive subgroup**: the span is compact, hence closed, and contains a dense
+/-- *A finite set spans a Hausdorff module over a compact ring as soon as a subset of its span
+generates a dense additive subgroup*: the span is compact, hence closed, and contains a dense
 set. -/
 theorem Submodule.span_eq_top_of_dense_closure {T S : Set M} (hT : T.Finite)
     (hS : S ⊆ Submodule.span R T) (hd : Dense (AddSubgroup.closure S : Set M)) :
@@ -134,9 +141,10 @@ section CompactRing
 
 variable [TopologicalSpace R] [CompactSpace R] [ContinuousSMul R M]
 
-/-- Over a compact ring `R`, every open additive subgroup `V` of a topological `R`-module
-contains an open submodule: by compactness of `R` there is a neighbourhood `W` of zero with
-`R • W ⊆ V`, and the submodule spanned by `W` is open and contained in `V`. -/
+/-- Over a compact ring {lean}`R`, every open additive subgroup {lean}`V` of a topological
+{lean}`R`-module contains an open submodule: by compactness of {lean}`R` there is a neighbourhood
+$`W` of zero with $`R \cdot W \subseteq V`, and the submodule spanned by $`W` is open and contained
+in {lean}`V`. -/
 theorem _root_.OpenAddSubgroup.exists_submodule_isOpen_subset [SeparatelyContinuousAdd M]
     (V : OpenAddSubgroup M) : ∃ N : Submodule R M, IsOpen (N : Set M) ∧ (N : Set M) ⊆ V := by
   -- For each scalar `r`, continuity of `(r, 0) ↦ r • 0 = 0` gives neighbourhoods `U r` of `r`
@@ -193,7 +201,7 @@ section Separated
 
 variable [ContinuousAdd M] [IsLinearTopology R M] [T1Space M]
 
-/-- In a `T1` linearly topologized module, an element lying in every open submodule is zero. -/
+/-- In a $`T_1` linearly topologized module, an element lying in every open submodule is zero. -/
 theorem IsLinearTopology.eq_zero_of_forall_mem_of_isOpen {x : M}
     (h : ∀ N : Submodule R M, IsOpen (N : Set M) → x ∈ N) : x = 0 := by
   by_contra hx
@@ -202,7 +210,7 @@ theorem IsLinearTopology.eq_zero_of_forall_mem_of_isOpen {x : M}
   exact hNx (h N hN) rfl
 
 variable (R M) in
-/-- In a `T1` linearly topologized module, the open submodules intersect in zero. -/
+/-- In a $`T_1` linearly topologized module, the open submodules intersect in zero. -/
 @[simp]
 theorem IsLinearTopology.sInf_isOpen_eq_bot :
     sInf {N : Submodule R M | IsOpen (N : Set M)} = ⊥ :=
@@ -216,7 +224,7 @@ section Continuity
 variable [IsTopologicalAddGroup M] [IsLinearTopology R M]
 
 variable (R) in
-/-- **Continuity level by level.** A map into a linearly topologized topological module is
+/-- *Continuity level by level.* A map into a linearly topologized topological module is
 continuous exactly when its compositions with the quotient maps onto the quotients by the open
 submodules are continuous. -/
 theorem IsLinearTopology.continuous_iff_forall_continuous_mkQ {X : Type*} [TopologicalSpace X]
@@ -237,11 +245,11 @@ section Compact
 
 variable [CompactSpace M]
 
-/-- **Surjectivity onto compatible families of open quotients.** Every family of elements of
-`M ⧸ N`, with `N` ranging over the open submodules, that is compatible along the factor maps
-`M ⧸ N → M ⧸ N'` for `N ≤ N'` comes from an element of `M`, for `M` compact with separately
-continuous addition. The element is unique when `M` moreover has continuous addition and is `T1`
-and linearly topologized (`TauCeti.existsUnique_forall_mkQ_eq`). -/
+/-- *Surjectivity onto compatible families of open quotients.* Every family of elements of $`M / N`,
+with $`N` ranging over the open submodules, that is compatible along the factor maps
+$`M / N \to M / N'` for $`N \le N'` comes from an element of {lean}`M`, for {lean}`M` compact with
+separately continuous addition. The element is unique when {lean}`M` moreover has continuous
+addition and is $`T_1` and linearly topologized ({forward}`TauCeti.existsUnique_forall_mkQ_eq`). -/
 theorem exists_forall_mkQ_eq [SeparatelyContinuousAdd M]
     (x : ∀ N : {N : Submodule R M // IsOpen (N : Set M)}, M ⧸ N.val)
     (hx : ∀ ⦃N N' : {N : Submodule R M // IsOpen (N : Set M)}⦄ (h : N.val ≤ N'.val),
@@ -270,9 +278,9 @@ theorem exists_forall_mkQ_eq [SeparatelyContinuousAdd M]
     (fun N ↦ (hclosed N).isCompact) hclosed
   exact ⟨m, fun N ↦ Set.mem_iInter.mp hm N⟩
 
-/-- **The inverse-limit description of a compact linearly topologized module**: a compatible
-family of elements of the quotients `M ⧸ N` by the open submodules comes from exactly one element
-of `M`. -/
+/-- *The inverse-limit description of a compact linearly topologized module*: a compatible
+family of elements of the quotients $`M / N` by the open submodules comes from exactly one element
+of {lean}`M`. -/
 theorem existsUnique_forall_mkQ_eq [ContinuousAdd M] [IsLinearTopology R M] [T1Space M]
     (x : ∀ N : {N : Submodule R M // IsOpen (N : Set M)}, M ⧸ N.val)
     (hx : ∀ ⦃N N' : {N : Submodule R M // IsOpen (N : Set M)}⦄ (h : N.val ≤ N'.val),
@@ -290,11 +298,11 @@ end Compact
 variable [TopologicalSpace R]
 
 variable (R M) in
-/-- A **compact module** over a topological ring `R`: a topological `R`-module that is a compact,
-totally disconnected topological additive group with continuous scalar action. Over a compact ring
-these are the modules that are inverse limits of finite modules with surjective transition maps.
-The four conditions are bundled as one predicate so that a module whose topology is given by hand
-can carry them as a single hypothesis. -/
+/-- A *compact module* over a topological ring {lean}`R`: a topological {lean}`R`-module that is a
+compact, totally disconnected topological additive group with continuous scalar action. Over a
+compact ring these are the modules that are inverse limits of finite modules with surjective
+transition maps. The four conditions are bundled as one predicate so that a module whose topology is
+given by hand can carry them as a single hypothesis. -/
 structure IsCompactModule : Prop where
   /-- the module is a topological additive group -/
   isTopologicalAddGroup : IsTopologicalAddGroup M
@@ -312,9 +320,9 @@ theorem self [IsTopologicalRing R] [CompactSpace R] [TotallyDisconnectedSpace R]
     IsCompactModule R R :=
   ⟨inferInstance, inferInstance, inferInstance, inferInstance⟩
 
-/-- **Finitely generated modules are compact modules.** A finitely generated Hausdorff topological
+/-- *Finitely generated modules are compact modules.* A finitely generated Hausdorff topological
 module over a compact totally disconnected ring is a compact module. For example, every finitely
-generated Hausdorff topological `ℤ_p`-module is a compact module. -/
+generated Hausdorff topological $`\mathbb{Z}_p`-module is a compact module. -/
 theorem of_finite [IsTopologicalRing R] [CompactSpace R] [TotallyDisconnectedSpace R]
     [Module.Finite R M] [ContinuousAdd M] [ContinuousSMul R M] [T2Space M] :
     IsCompactModule R M := by
@@ -327,7 +335,7 @@ theorem of_finite [IsTopologicalRing R] [CompactSpace R] [TotallyDisconnectedSpa
   refine ⟨inferInstance, inferInstance, ⟨?_⟩, inferInstance⟩
   simpa using (Module.Finite.fg_top (R := R) (M := M)).isCompact
 
-/-- **Products of compact modules are compact modules.** By Tychonoff's theorem, the product of
+/-- *Products of compact modules are compact modules.* By Tychonoff's theorem, the product of
 any family of compact modules, with the product topology, is a compact module. -/
 theorem pi {ι : Type*} {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module R (M i)]
     [∀ i, TopologicalSpace (M i)] (h : ∀ i, IsCompactModule R (M i)) :
@@ -362,7 +370,7 @@ theorem isLinearTopology [CompactSpace R] : IsLinearTopology R M :=
   have := hM.continuousSMul
   inferInstance
 
-/-- **Separatedness.** In a compact module over a compact ring, an element lying in every open
+/-- *Separatedness.* In a compact module over a compact ring, an element lying in every open
 submodule is zero. -/
 theorem eq_zero_of_forall_mem_of_isOpen [CompactSpace R] {x : M}
     (h : ∀ N : Submodule R M, IsOpen (N : Set M) → x ∈ N) : x = 0 :=
@@ -371,7 +379,7 @@ theorem eq_zero_of_forall_mem_of_isOpen [CompactSpace R] {x : M}
   have := hM.isLinearTopology
   IsLinearTopology.eq_zero_of_forall_mem_of_isOpen h
 
-/-- **The inverse-limit description.** A compact module over a compact ring is the inverse limit
+/-- *The inverse-limit description.* A compact module over a compact ring is the inverse limit
 of its quotients by the open submodules: a compatible family of elements of those quotients comes
 from exactly one element of the module. -/
 theorem existsUnique_forall_mkQ_eq [CompactSpace R]
@@ -385,7 +393,7 @@ theorem existsUnique_forall_mkQ_eq [CompactSpace R]
   have := hM.isLinearTopology
   TauCeti.existsUnique_forall_mkQ_eq x hx
 
-/-- **Quotients stay compact.** The quotient of a compact module by a closed submodule is a
+/-- *Quotients stay compact.* The quotient of a compact module by a closed submodule is a
 compact module. Closedness is what makes the quotient Hausdorff, and with the nonarchimedean
 property it gives total disconnectedness. -/
 theorem quotient (N : Submodule R M) (hN : IsClosed (N : Set M)) : IsCompactModule R (M ⧸ N) := by

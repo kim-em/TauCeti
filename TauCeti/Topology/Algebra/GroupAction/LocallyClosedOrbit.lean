@@ -11,47 +11,51 @@ public import Mathlib.Topology.Algebra.Group.Quotient
 public import TauCeti.GroupTheory.GroupAction.Quotient.Basic
 public import TauCeti.Topology.LocallyClosed
 import TauCeti.Topology.Algebra.MulAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally closed orbits are embedded
 
-Let a topological group `G` act continuously on a Hausdorff space `X`, and let `f : G ⧸ H → X` be
-an injective `G`-equivariant map out of a coset space, for instance the orbit map
-`[g] ↦ g • x` of `G ⧸ G_x` (`MulAction.ofQuotientStabilizer`). Its range is the orbit of
-`f [1]` (`TauCeti.range_eq_orbit`). This file shows that, for a σ-compact locally compact group
-acting on a locally compact space, `f` is a topological embedding exactly when that orbit is
-locally closed.
+Let a topological group $`G` act continuously on a Hausdorff space $`X`, and let $`f : G / H \to X`
+be an injective $`G`-equivariant map out of a coset space, for instance the orbit map
+$`[g] \mapsto g \cdot x` of $`G / G_x` ({name}`MulAction.ofQuotientStabilizer`). Its range is the
+orbit of $`f([1])` ({name}`TauCeti.range_eq_orbit`). This file shows that, for a σ-compact locally
+compact group acting on a locally compact space, $`f` is a topological embedding exactly when that
+orbit is locally closed.
 
-* **Embedded orbits are locally closed.** If `G` is locally compact, so is `G ⧸ H`, and the image
+* *Embedded orbits are locally closed.* If $`G` is locally compact, so is $`G / H`, and the image
   of an embedding of a locally compact space into a Hausdorff space is locally closed
-  (`Topology.IsEmbedding.isLocallyClosed_range`).
-* **Locally closed orbits are embedded.** A locally closed subset of a locally compact Hausdorff
-  space is locally compact, hence a Baire space, and `G` acts on the orbit transitively. By the
-  open mapping theorem for σ-compact groups (`isOpenMap_smul_of_sigmaCompact`) the orbit map
-  `G → G • x` is open, so the continuous bijection `G ⧸ H → G • x` it induces is a homeomorphism
-  (`TauCeti.isEmbedding_of_isLocallyClosed_range`).
+  ({name}`Topology.IsEmbedding.isLocallyClosed_range`).
+* *Locally closed orbits are embedded.* A locally closed subset of a locally compact Hausdorff space
+  is locally compact, hence a Baire space, and $`G` acts on the orbit transitively. By the open
+  mapping theorem for σ-compact groups ({name}`isOpenMap_smul_of_sigmaCompact`) the orbit map
+  $`G \to G \cdot x` is open, so the continuous bijection $`G / H \to G \cdot x` it induces is a
+  homeomorphism ({forward}`TauCeti.isEmbedding_of_isLocallyClosed_range`).
 
-For the orbit map of a point this gives `TauCeti.isEmbedding_ofQuotientStabilizer_iff`. The
-σ-compactness is needed: the real line with the discrete topology acting on `ℝ` by translation has
-the closed orbit `ℝ`, but its orbit map is the identity of `ℝ` from the discrete topology, which is
-not an embedding. Orbits need not be locally closed: the irrational line `t ↦ (t, √2 t)` in the
-torus `ℝ² ⧸ ℤ²` is an injective orbit map of `ℝ` whose image is dense but not open, hence not
-locally closed, so it is not an embedding.
+For the orbit map of a point this gives {forward}`TauCeti.isEmbedding_ofQuotientStabilizer_iff`. The
+σ-compactness is needed: the real line with the discrete topology acting on $`\mathbb{R}` by
+translation has the closed orbit $`\mathbb{R}`, but its orbit map is the identity of $`\mathbb{R}`
+from the discrete topology, which is not an embedding. Orbits need not be locally closed: the
+irrational line $`t \mapsto (t, \sqrt{2} t)` in the torus $`\mathbb{R}^2 / \mathbb{Z}^2` is an
+injective orbit map of $`\mathbb{R}` whose image is dense but not open, hence not locally closed, so
+it is not an embedding.
 
 ## Main results
 
-* `TauCeti.isEmbedding_of_isLocallyClosed_range`: an equivariant injection `G ⧸ H → X` with
-  locally closed range is an embedding, for `G` σ-compact and `X` locally compact Hausdorff.
-* `TauCeti.isEmbedding_iff_isLocallyClosed_range`: for `G` also locally compact, it is an
+* {forward}`TauCeti.isEmbedding_of_isLocallyClosed_range`: an equivariant injection $`G / H \to X`
+  with locally closed range is an embedding, for $`G` σ-compact and $`X` locally compact Hausdorff.
+* {forward}`TauCeti.isEmbedding_iff_isLocallyClosed_range`: for $`G` also locally compact, it is an
   embedding exactly when its range is locally closed.
-* `TauCeti.isEmbedding_ofQuotientStabilizer_iff`: the orbit map `G ⧸ G_x → X` is an embedding
-  exactly when the orbit of `x` is locally closed.
+* {forward}`TauCeti.isEmbedding_ofQuotientStabilizer_iff`: the orbit map $`G / G_x \to X` is an
+  embedding exactly when the orbit of $`x` is locally closed.
 
 ## References
 
-* J. Glimm, *Locally compact transformation groups*, Transactions of the American Mathematical
+* J. Glimm, _Locally compact transformation groups_, Transactions of the American Mathematical
   Society 101 (1961), 124–138, Theorem 1.
-* Sigurdur Helgason, *Differential Geometry, Lie Groups, and Symmetric Spaces*, Academic Press,
+* Sigurdur Helgason, _Differential Geometry, Lie Groups, and Symmetric Spaces_, Academic Press,
   1978, Chapter II, §3 (the open mapping theorem for homogeneous spaces).
 -/
 
@@ -64,12 +68,12 @@ namespace TauCeti
 variable {G X : Type*} [Group G] [MulAction G X] {H : Subgroup G} {f : G ⧸ H → X}
 variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace X] [ContinuousSMul G X]
 
-/-- **Locally closed orbits are embedded.** Let a σ-compact topological group `G` act continuously
-on a locally compact Hausdorff space `X`. An injective `G`-equivariant map `f : G ⧸ H → X` whose
-range, the orbit of `f [1]`, is locally closed is a topological embedding. The orbit is then
-locally compact, hence a Baire space, so by the open mapping theorem
-(`isOpenMap_smul_of_sigmaCompact`) the orbit map onto it is open, and `f` is a homeomorphism onto
-its range. -/
+/-- *Locally closed orbits are embedded.* Let a σ-compact topological group {lean}`G` act
+continuously on a locally compact Hausdorff space {lean}`X`. An injective {lean}`G`-equivariant map
+$`f : G / H \to X` whose range, the orbit of $`f([1])`, is locally closed is a topological
+embedding. The orbit is then locally compact, hence a Baire space, so by the open mapping theorem
+({name}`isOpenMap_smul_of_sigmaCompact`) the orbit map onto it is open, and {lean}`f` is a
+homeomorphism onto its range. -/
 theorem isEmbedding_of_isLocallyClosed_range [SigmaCompactSpace G] [LocallyCompactSpace X]
     [T2Space X] (hf : Injective f) (hsmul : ∀ (g : G) (q : G ⧸ H), f (g • q) = g • f q)
     (h : IsLocallyClosed (range f)) : IsEmbedding f := by
@@ -94,20 +98,20 @@ theorem isEmbedding_of_isLocallyClosed_range [SigmaCompactSpace G] [LocallyCompa
     (fun q q' hqq' ↦ hf (congrArg Subtype.val hqq')) hopen
   exact IsEmbedding.subtypeVal.comp hφemb.isEmbedding
 
-/-- **An equivariant injection of a coset space is an embedding exactly when its range is locally
-closed.** For a σ-compact locally compact group `G` acting continuously on a locally compact
-Hausdorff space `X`, an injective `G`-equivariant map `G ⧸ H → X` is a topological embedding if
-and only if its range, an orbit of `G`, is locally closed. -/
+/-- *An equivariant injection of a coset space is an embedding exactly when its range is locally
+closed.* For a σ-compact locally compact group {lean}`G` acting continuously on a locally compact
+Hausdorff space {lean}`X`, an injective {lean}`G`-equivariant map $`G / H \to X` is a topological
+embedding if and only if its range, an orbit of {lean}`G`, is locally closed. -/
 theorem isEmbedding_iff_isLocallyClosed_range [LocallyCompactSpace G] [SigmaCompactSpace G]
     [LocallyCompactSpace X] [T2Space X] (hf : Injective f)
     (hsmul : ∀ (g : G) (q : G ⧸ H), f (g • q) = g • f q) :
     IsEmbedding f ↔ IsLocallyClosed (range f) :=
   ⟨IsEmbedding.isLocallyClosed_range, isEmbedding_of_isLocallyClosed_range hf hsmul⟩
 
-/-- **An orbit is embedded exactly when it is locally closed.** For a σ-compact locally compact
-group `G` acting continuously on a locally compact Hausdorff space `X`, the orbit map
-`[g] ↦ g • x` of `G ⧸ G_x` is a topological embedding if and only if the orbit of `x` is locally
-closed. -/
+/-- *An orbit is embedded exactly when it is locally closed.* For a σ-compact locally compact group
+{lean}`G` acting continuously on a locally compact Hausdorff space {lean}`X`, the orbit map
+$`[g] \mapsto g \cdot x` of $`G / G_x` is a topological embedding if and only if the orbit of
+{lean}`x` is locally closed. -/
 theorem isEmbedding_ofQuotientStabilizer_iff [LocallyCompactSpace G] [SigmaCompactSpace G]
     [LocallyCompactSpace X] [T2Space X] (x : X) :
     IsEmbedding (ofQuotientStabilizer G x) ↔ IsLocallyClosed (orbit G x) := by

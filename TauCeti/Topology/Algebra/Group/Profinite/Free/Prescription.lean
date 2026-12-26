@@ -10,46 +10,50 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.Cocycle
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Rank
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.CompatibleSystem
 import TauCeti.Topology.Algebra.Group.Profinite.Free.PadicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The prescription property for free pro-`p` groups
+# The prescription property for free pro-$`p` groups
 
-Every continuous character `χ : F →ₜ* ℤ_pˣ` of a free pro-`p` group `F = freeProP p X` has the
-prescription property (`TauCeti.HasPrescriptionProperty`): every reduction
-`H¹(F, I(χ)/pⁱ) → H¹(F, I(χ)/p)` is surjective. This is the free case of Labute's condition on the
-orientation of a Demushkin group. It is an instance of the general fact that a surjective
-coefficient map induces a surjection on `H¹` of a free pro-`p` group
-(`TauCeti.freeProP.explicitCoeff1_surjective`): a continuous `1`-cocycle on `F` is determined by
-its values on the generators and takes any prescribed values there, so lifting a cocycle is lifting
-its values on the generators.
+Every continuous character $`\chi \colon F \to \mathbb{Z}_p^\times` (a continuous homomorphism) of a
+free pro-$`p` group {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` has the prescription
+property ({name}`TauCeti.HasPrescriptionProperty`): every reduction
+$`H^1(F, I(\chi)/p^i) \to H^1(F, I(\chi)/p)` is surjective. This is the free case of Labute's
+condition on the orientation of a Demushkin group. It is an instance of the general fact that a
+surjective coefficient map induces a surjection on $`H^1` of a free pro-$`p` group
+({name}`TauCeti.freeProP.explicitCoeff1_surjective`): a continuous $`1`-cocycle on $`F` is
+determined by its values on the generators and takes any prescribed values there, so lifting a
+cocycle is lifting its values on the generators.
 
-Read through Labute's third formulation of the property, this says that for a free pro-`p` group
-of finite rank and any continuous character `χ`, every tuple of `p`-adic integers is the tuple of
-values on the generators of a continuous crossed homomorphism `F → ℤ_p` for `χ`, a continuous `F`
-with `F (x * y) = χ x * F y + F x` (`TauCeti.IsCrossedHom`).
+Read through Labute's third formulation of the property, this says that for a free pro-$`p` group of
+finite rank and any continuous character $`\chi`, every tuple of $`p`-adic integers is the tuple of
+values on the generators of a continuous crossed homomorphism $`F \to \mathbb{Z}_p` for $`\chi`, a
+continuous $`F` with $`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)` ({name}`TauCeti.IsCrossedHom`).
 
 ## Main results
 
-* `TauCeti.freeProP.hasPrescriptionProperty`: every continuous character of a free pro-`p` group
-  has the prescription property.
-* `TauCeti.freeProP.exists_continuous_isCrossedHom_forall_apply_of_eq`: on a free pro-`p` group of
-  finite rank, a continuous crossed homomorphism to `ℤ_p` for any continuous character takes any
-  prescribed values on the generators.
-* `TauCeti.freeProP.crossedHom`: that crossed homomorphism, with
-  `TauCeti.IsCrossedHom.eq_crossedHom` its uniqueness and
-  `TauCeti.freeProP.crossedHom_apply_eq_sum` the linearity of its values in the prescribed values
-  on the generators.
-* `ContinuousMonoidHom.forall_isCrossedHom_apply_eq_zero_iff`: every continuous crossed
+* {forward}`TauCeti.freeProP.hasPrescriptionProperty`: every continuous character of a free pro-$`p`
+  group has the prescription property.
+* {forward}`TauCeti.freeProP.exists_continuous_isCrossedHom_forall_apply_of_eq`: on a free pro-$`p`
+  group of finite rank, a continuous crossed homomorphism to $`\mathbb{Z}_p` for any continuous
+  character takes any prescribed values on the generators.
+* {forward}`TauCeti.freeProP.crossedHom`: that crossed homomorphism, with
+  {forward}`TauCeti.IsCrossedHom.eq_crossedHom` its uniqueness and
+  {forward}`TauCeti.freeProP.crossedHom_apply_eq_sum` the linearity of its values in the prescribed
+  values on the generators.
+* {forward}`ContinuousMonoidHom.forall_isCrossedHom_apply_eq_zero_iff`: every continuous crossed
   homomorphism vanishes at an element exactly when the Kronecker crossed homomorphisms do.
-* `TauCeti.IsCrossedHom.pow_dvd_sub_of_forall_of_eq`: two continuous crossed homomorphisms with
-  the same values on the generators, for characters congruent modulo `p ^ k`, are congruent modulo
-  `p ^ k`.
+* {forward}`TauCeti.IsCrossedHom.pow_dvd_sub_of_forall_of_eq`: two continuous crossed homomorphisms
+  with the same values on the generators, for characters congruent modulo $`p^k`, are congruent
+  modulo $`p^k`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2
   and Theorem 4.
-* J.-P. Serre, *Structure de certains pro-p-groupes*, Séminaire Bourbaki 252 (1962/63).
+* J.-P. Serre, _Structure de certains pro-p-groupes_, Séminaire Bourbaki 252 (1962/63).
 -/
 
 public section
@@ -60,19 +64,21 @@ universe u
 
 variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
-/-- **Every continuous character of a free pro-`p` group has the prescription property.** The
-reductions `I(χ)/pⁱ → I(χ)/p` are surjective, and a surjective coefficient map induces a
-surjection on `H¹` of a free pro-`p` group. -/
+/-- *Every continuous character of a free pro-{lean}`p` group has the prescription property.* The
+reductions $`I(\chi)/p^i \to I(\chi)/p` are surjective, and a surjective coefficient map induces a
+surjection on $`H^1` of a free pro-{lean}`p` group. -/
 theorem freeProP.hasPrescriptionProperty (χ : freeProP p X →ₜ* ℤ_[p]ˣ) :
     HasPrescriptionProperty χ :=
   (hasPrescriptionProperty_iff χ).2 fun i hi ↦
     freeProP.explicitCoeff1_surjective (ZModTwist.isProP_multiplicative χ i) _ _
       (ZModTwist.reduce_surjective χ hi)
 
-/-- **Continuous crossed homomorphisms of a free pro-`p` group of finite rank take prescribed
-values on the generators.** For `F = freeProP p X` with `X` finite, a continuous character
-`χ : F →ₜ* ℤ_pˣ` and any `c : X → ℤ_p`, there is a continuous `F : freeProP p X → ℤ_p` with
-`F (x * y) = χ x * F y + F x` and `F (of x) = c x`. -/
+/-- *Continuous crossed homomorphisms of a free pro-{lean}`p` group of finite rank take prescribed
+values on the generators.* For {forward_lean}`F = freeProP p X` with {lean}`X` finite, a continuous
+character $`\chi \colon F \to \mathbb{Z}_p^\times` (a continuous homomorphism) and any
+$`c : X \to \mathbb{Z}_p`, there is a continuous
+$`F : \operatorname{freeProP}(p, X) \to \mathbb{Z}_p` with
+$`F(x \cdot y) = \chi(x) \cdot F(y) + F(x)` and $`F(\operatorname{of}(x)) = c(x)`. -/
 theorem freeProP.exists_continuous_isCrossedHom_forall_apply_of_eq [Finite X]
     (χ : freeProP p X →ₜ* ℤ_[p]ˣ) (c : X → ℤ_[p]) :
     ∃ F : freeProP p X → ℤ_[p], Continuous F ∧ IsCrossedHom χ F ∧ ∀ x, F (freeProP.of x) = c x := by
@@ -88,11 +94,13 @@ section Finite
 
 variable [Finite X] (χ : freeProP p X →ₜ* ℤ_[p]ˣ) (c : X → ℤ_[p])
 
-/-- **The continuous crossed homomorphism with prescribed values on the generators.** For a
-continuous character `χ` of the free pro-`p` group on a finite type `X` and `c : X → ℤ_p`, the
-continuous crossed homomorphism `F : freeProP p X → ℤ_p` for `χ` with `F (of x) = c x`. It is the
-only one (`TauCeti.IsCrossedHom.eq_crossedHom`), and its value at a fixed element is `ℤ_p`-linear
-in `c` (`TauCeti.freeProP.crossedHom_apply_eq_sum`). -/
+/-- *The continuous crossed homomorphism with prescribed values on the generators.* For a continuous
+character {lean}`χ` of the free pro-{lean}`p` group on a finite type {lean}`X` and
+$`c : X \to \mathbb{Z}_p`, the continuous crossed homomorphism
+$`F : \operatorname{freeProP}(p, X) \to \mathbb{Z}_p` for {lean}`χ` with
+$`F(\operatorname{of}(x)) = c(x)`. It is the only one
+({forward}`TauCeti.IsCrossedHom.eq_crossedHom`), and its value at a fixed element is
+$`\mathbb{Z}_p`-linear in {lean}`c` ({forward}`TauCeti.freeProP.crossedHom_apply_eq_sum`). -/
 noncomputable def crossedHom : freeProP p X → ℤ_[p] :=
   (exists_continuous_isCrossedHom_forall_apply_of_eq χ c).choose
 
@@ -108,8 +116,8 @@ theorem crossedHom_of (x : X) : crossedHom χ c (of x) = c x :=
 
 variable {χ}
 
-/-- **A continuous crossed homomorphism is determined by its values on the generators**: it is
-`crossedHom χ` of those values. -/
+/-- *A continuous crossed homomorphism is determined by its values on the generators*: it is
+{lean}`crossedHom χ` of those values. -/
 theorem _root_.TauCeti.IsCrossedHom.eq_crossedHom {F : freeProP p X → ℤ_[p]}
     (hF : IsCrossedHom χ F) (hFc : Continuous F) : F = crossedHom χ fun x ↦ F (of x) :=
   hF.eq_of_eqOn_of_topologicalClosure_closure_eq_top (isCrossedHom_crossedHom χ _) hFc
@@ -118,8 +126,8 @@ theorem _root_.TauCeti.IsCrossedHom.eq_crossedHom {F : freeProP p X → ℤ_[p]}
 
 end Finite
 
-/-- The Kronecker crossed homomorphism `D_k`, with `D_k(x_j) = δ_{kj}`, on the `ℕ`-indexed
-generators. -/
+/-- The Kronecker crossed homomorphism $`D_k`, with $`D_k(x_j) = \delta_{kj}`, on the
+$`\mathbb{N}`-indexed generators. -/
 @[simp]
 theorem crossedHom_single_freeProPGen {n : ℕ} (χ : freeProP p (Fin n) →ₜ* ℤ_[p]ˣ) (k : Fin n)
     (m : ℕ) :
@@ -130,19 +138,19 @@ theorem crossedHom_single_freeProPGen {n : ℕ} (χ : freeProP p (Fin n) →ₜ*
   · rw [freeProPGen_eq_one_of_le p (not_lt.1 hm), (isCrossedHom_crossedHom χ _).map_one,
       ite_eq_right fun h ↦ hm (by rw [h]; exact k.isLt)]
 
-/-- The Kronecker crossed homomorphism `D_k` vanishes at the generators `x_m`, `m ≠ k`. -/
+/-- The Kronecker crossed homomorphism $`D_k` vanishes at the generators $`x_m`, $`m \ne k`. -/
 theorem crossedHom_single_freeProPGen_of_ne {n : ℕ} (χ : freeProP p (Fin n) →ₜ* ℤ_[p]ˣ)
     (k : Fin n) {m : ℕ} (hm : m ≠ k) : crossedHom χ (Pi.single k 1) (freeProPGen p n m) = 0 := by
   rw [crossedHom_single_freeProPGen, ite_eq_right hm]
 
-/-- The Kronecker crossed homomorphism `D_k` takes the value `1` at the generator `x_k`. -/
+/-- The Kronecker crossed homomorphism $`D_k` takes the value $`1` at the generator $`x_k`. -/
 theorem crossedHom_single_freeProPGen_self {n : ℕ} (χ : freeProP p (Fin n) →ₜ* ℤ_[p]ˣ)
     (k : Fin n) : crossedHom χ (Pi.single k 1) (freeProPGen p n k) = 1 := by
   rw [crossedHom_single_freeProPGen, ite_eq_left rfl]
 
-/-- **Crossed homomorphisms with the same values on the generators, for characters congruent
-modulo `p ^ k`, are congruent modulo `p ^ k`**: their truncations modulo `p ^ k` are continuous
-crossed homomorphisms for the same character of `F` agreeing on the generators. -/
+/-- *Crossed homomorphisms with the same values on the generators, for characters congruent
+modulo $`p^k`, are congruent modulo $`p^k`*: their truncations modulo $`p^k` are continuous
+crossed homomorphisms for the same character of $`F` agreeing on the generators. -/
 theorem _root_.TauCeti.IsCrossedHom.pow_dvd_sub_of_forall_of_eq {χ χ' : freeProP p X →ₜ* ℤ_[p]ˣ}
     {k : ℕ} (hχ : ∀ x, (p : ℤ_[p]) ^ k ∣ (χ' (of x) : ℤ_[p]) - χ (of x))
     {f f' : freeProP p X → ℤ_[p]} (hf : IsCrossedHom χ f) (hf' : IsCrossedHom χ' f')
@@ -167,9 +175,9 @@ theorem _root_.TauCeti.IsCrossedHom.pow_dvd_sub_of_forall_of_eq {χ χ' : freePr
   rw [← PadicInt.toZModPow_eq_zero_iff_dvd, map_sub, sub_eq_zero]
   exact (congrFun h g).symm
 
-/-- **The value of a crossed homomorphism is linear in its values on the generators**: `crossedHom
-χ c` is the `ℤ_p`-combination, with coefficients `c x`, of the Kronecker crossed homomorphisms
-taking the value `1` at one generator and `0` at the others. -/
+/-- *The value of a crossed homomorphism is linear in its values on the generators*:
+{lean}`crossedHom χ c` is the $`\mathbb{Z}_p`-combination, with coefficients $`c(x)`, of the
+Kronecker crossed homomorphisms taking the value $`1` at one generator and $`0` at the others. -/
 theorem crossedHom_apply_eq_sum [Fintype X] [DecidableEq X] (χ : freeProP p X →ₜ* ℤ_[p]ˣ)
     (c : X → ℤ_[p]) (g : freeProP p X) :
     crossedHom χ c g = ∑ x, c x * crossedHom χ (Pi.single x 1) g := by
@@ -190,9 +198,9 @@ theorem crossedHom_apply_eq_sum [Fintype X] [DecidableEq X] (χ : freeProP p X �
 end freeProP
 
 open freeProP in
-/-- **The relator criterion on the Kronecker crossed homomorphisms.** Every continuous crossed
-homomorphism for `χ` vanishes at `r` if and only if the Kronecker crossed homomorphisms do, since a
-crossed homomorphism is the `ℤ_p`-combination of them. -/
+/-- *The relator criterion on the Kronecker crossed homomorphisms.* Every continuous crossed
+homomorphism for {lean}`χ` vanishes at {lean}`r` if and only if the Kronecker crossed homomorphisms
+do, since a crossed homomorphism is the $`\mathbb{Z}_p`-combination of them. -/
 theorem _root_.ContinuousMonoidHom.forall_isCrossedHom_apply_eq_zero_iff [Finite X] [DecidableEq X]
     (χ : freeProP p X →ₜ* ℤ_[p]ˣ) (r : freeProP p X) :
     (∀ F : freeProP p X → ℤ_[p], Continuous F → IsCrossedHom χ F → F r = 0) ↔

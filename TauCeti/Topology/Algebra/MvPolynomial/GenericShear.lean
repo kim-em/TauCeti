@@ -9,13 +9,15 @@ public import TauCeti.RingTheory.MvPolynomial.GenericShear
 public import TauCeti.Topology.Algebra.MvPolynomial.Nonvanishing
 public import Mathlib.Topology.Algebra.MvPolynomial
 
+set_option doc.verso true
+
 /-!
 # Generic shears have constant nonzero leading coefficients
 
-For a finite family of polynomials, the directions `i.insertNth 1 a`, with 1 in coordinate `i`
-and `a` in the remaining coordinates, on which every nonzero equation's top homogeneous
+For a finite family of polynomials, the directions `{name}`Fin.insertNth` applied to $`i`, $`1` and $`a``, with 1 in coordinate $`i`
+and $`a` in the remaining coordinates, on which every nonzero equation's top homogeneous
 component is nonzero form an open dense set. Together with
-`MvPolynomial.coeff_shearToPolynomial_totalDegree` and
+`{name (scope := "TauCeti.RingTheory.MvPolynomial.LineRestriction")}`MvPolynomial.coeff_shearToPolynomial_totalDegree`` and
 `MvPolynomial.natDegree_shearToPolynomial_eq_of_eval_ne_zero`, this makes each sheared equation
 a polynomial in the distinguished coordinate with constant nonzero leading coefficient.
 Zero equations impose no restriction; constants and the case of one original variable are
@@ -27,7 +29,7 @@ homogeneous degree and polynomial nonvanishing density.
 
 ## References
 
-* J. Bochnak, M. Coste and M.-F. Roy, *Real Algebraic Geometry*, §9.1,
+* J. Bochnak, M. Coste and M.-F. Roy, _Real Algebraic Geometry_, §9.1,
   Proposition 9.1.2, for the generic-direction preparation argument.
 -/
 

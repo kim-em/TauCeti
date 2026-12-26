@@ -9,38 +9,43 @@ public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Cohomolo
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Rank
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Burnside
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Serre's theorem: `cd_p ≤ 1` implies free pro-`p`
+# Serre's theorem: $`cd_p \le 1` implies free pro-$`p`
 
-Let `G` be a topologically finitely generated pro-`p` group. If `G` is projective, meaning that
-every continuous homomorphism from `G` into a quotient of a profinite pro-`p` group lifts
-continuously, then `G` is free pro-`p` of rank `d(G)`; in particular this holds when `cd_p G ≤ 1`.
+Let $`G` be a topologically finitely generated pro-$`p` group. If $`G` is projective, meaning that
+every continuous homomorphism from $`G` into a quotient of a profinite pro-$`p` group lifts
+continuously, then $`G` is free pro-$`p` of rank $`d(G)`; in particular this holds when
+$`cd_p G \le 1`.
 
-A minimal generating set of `G` gives a continuous surjection `φ : F ↠ G` from the free pro-`p`
-group `F` on `d(G)` generators. Since `φ` preserves the generator rank, its kernel lies in the
-Frattini subgroup `Φ(F)`, so `φ` is a Frattini cover. Projectivity of `G` lifts the identity of
-`G` through `φ` to a continuous homomorphic section, and a Frattini cover of a pro-`p` group with
-such a section is an isomorphism (`TauCeti.IsProP.continuousMulEquivOfLeftInverse`).
+A minimal generating set of $`G` gives a continuous surjection $`\varphi : F \twoheadrightarrow G`
+from the free pro-$`p` group $`F` on $`d(G)` generators. Since $`\varphi` preserves the generator
+rank, its kernel lies in the Frattini subgroup $`\Phi(F)`, so $`\varphi` is a Frattini cover.
+Projectivity of $`G` lifts the identity of $`G` through $`\varphi` to a continuous homomorphic
+section, and a Frattini cover of a pro-$`p` group with such a section is an isomorphism
+({name}`TauCeti.IsProP.continuousMulEquivOfLeftInverse`).
 
-The generating type `X` of the free group ranges over the finite types in the universe of `G`
-with `Nat.card X = d(G)`, as in `TauCeti.IsProP.exists_surjective_freeProP`; the type
-`ULift (Fin (d G))` is one such choice. Only this direction of Serre's characterization of free
-pro-`p` groups is proved here.
+The generating type $`X` of the free group ranges over the finite types in the universe of $`G` with
+$`|X| = d(G)` (via {name}`Nat.card`), as in {name}`TauCeti.IsProP.exists_surjective_freeProP`;
+the type $`\operatorname{ULift}(\operatorname{Fin}(d(G)))` is one such choice. Only this direction
+of Serre's characterization of free pro-$`p` groups is proved here.
 
 ## Main results
 
-* `TauCeti.IsProP.nonempty_continuousMulEquiv_freeProP_of_isProjective`: a projective
-  topologically finitely generated pro-`p` group is free pro-`p` of rank `d(G)`.
-* `TauCeti.IsProP.nonempty_continuousMulEquiv_freeProP_of_cohomologicalDimensionAt_le_one`:
-  **Serre's theorem**, a topologically finitely generated pro-`p` group with `cd_p ≤ 1` is free
-  pro-`p` of rank `d(G)`.
+* {forward}`TauCeti.IsProP.nonempty_continuousMulEquiv_freeProP_of_isProjective`: a projective
+  topologically finitely generated pro-$`p` group is free pro-$`p` of rank $`d(G)`.
+* {forward}`TauCeti.IsProP.nonempty_continuousMulEquiv_freeProP_of_cohomologicalDimensionAt_le_one`:
+  *Serre's theorem*, a topologically finitely generated pro-$`p` group with $`cd_p \le 1` is free
+  pro-$`p` of rank $`d(G)`.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Ch. I, §4.2 and §5.9.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. III, §5.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 7.7.
+* J.-P. Serre, _Galois Cohomology_, Ch. I, §4.2 and §5.9.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. III, §5.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 7.7.
 -/
 
 public section
@@ -55,9 +60,9 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
 
 namespace IsProP
 
-/-- **Projective topologically finitely generated pro-`p` groups are free.** A topologically
-finitely generated pro-`p` group `G` that is projective is topologically isomorphic to the free
-pro-`p` group on any finite type of cardinality `d(G)`. -/
+/-- *Projective topologically finitely generated pro-{lean}`p` groups are free.* A topologically
+finitely generated pro-{lean}`p` group {lean}`G` that is projective is topologically isomorphic to
+the free pro-{lean}`p` group on any finite type of cardinality $`d(G)`. -/
 theorem nonempty_continuousMulEquiv_freeProP_of_isProjective (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) (hproj : IsProjective.{u, u, u} p G) (X : Type u)
     [Finite X] (hX : Nat.card X = topologicalGeneratorRankNat G hfg) :
@@ -75,9 +80,9 @@ theorem nonempty_continuousMulEquiv_freeProP_of_isProjective (hG : IsProP p G)
   have hs' : Function.LeftInverse φ s := fun g ↦ by simpa using DFunLike.congr_fun hs g
   exact ⟨((isProP_freeProP p X).continuousMulEquivOfLeftInverse φ s hs' hker).symm⟩
 
-/-- **Serre's theorem.** A topologically finitely generated pro-`p` group `G` with `cd_p G ≤ 1`
-is free pro-`p`: it is topologically isomorphic to the free pro-`p` group on any finite type of
-cardinality `d(G)`. -/
+/-- *Serre's theorem.* A topologically finitely generated pro-{lean}`p` group {lean}`G` with
+$`cd_p G \le 1` is free pro-{lean}`p`: it is topologically isomorphic to the free pro-{lean}`p`
+group on any finite type of cardinality $`d(G)`. -/
 theorem nonempty_continuousMulEquiv_freeProP_of_cohomologicalDimensionAt_le_one (hG : IsProP p G)
     (hfg : IsTopologicallyFinitelyGenerated G) (hcd : cohomologicalDimensionAt.{u} p G ≤ 1)
     (X : Type u) [Finite X] (hX : Nat.card X = topologicalGeneratorRankNat G hfg) :

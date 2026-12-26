@@ -10,62 +10,69 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Dualit
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.H2ZMod
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Coeffaceable
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Devissage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dévissage of Tate's duality maps for a pro-`p` group
+# Dévissage of Tate's duality maps for a pro-$`p` group
 
-Let `G` be a pro-`p` group and `N` a discrete `G`-module which is a `ℤ/nℤ`-module satisfying Baer's
-criterion, such that `H²(G, N)` satisfies Baer's criterion over `ℤ/nℤ` as well. For a finite
-discrete `G`-module `M` write `M' = InternalHom G M N` for its `N`-dual, and
-`αᵢ : Hⁱ(G, M) → Hom(H²⁻ⁱ(G, M'), H²(G, N))`, `i = 0, 1, 2`, for Tate's duality maps
-(`TauCeti.ContCohomology.dualityMap0`, `dualityMap1`, `dualityMap2`). This file runs Tate's
-dévissage argument: if `α₀` is surjective and `α₁` injective on every discrete `G`-module of order
-`p` with trivial action killed by `n`, then the same holds on every finite `p`-primary discrete
-`G`-module killed by `n` (`TauCeti.IsProP.dualityMap0_surjective_dualityMap1_injective`), and
-likewise for `α₁` surjective and `α₂` injective
-(`TauCeti.IsProP.dualityMap1_surjective_dualityMap2_injective`); the two dévissages run side by
-side in `TauCeti.IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injective`, from
-a base case stating all three properties at once. The induction is
-`TauCeti.IsProP.finite_pPrimary_induction` along the trivial filtration, and the inductive step
-is the four lemmas along a short exact sequence `0 → A → B → C → 0` killed by `n`
-(`TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_surjective` and its companions), whose
-`N`-dual sequence exists because `N` is Baer, and whose `Hom(-, H²(G, N))`-dual bottom row is exact
-because `H²(G, N)` is Baer. The four lemmas pair off: surjectivity of `α₀` and injectivity of `α₁`
-on the two ends of an extension give both on its middle, and so do surjectivity of `α₁` and
-injectivity of `α₂`.
+Let $`G` be a pro-$`p` group and $`N` a discrete $`G`-module which is a
+$`\mathbb{Z}/n\mathbb{Z}`-module satisfying Baer's criterion, such that $`H^2(G, N)` satisfies
+Baer's criterion over $`\mathbb{Z}/n\mathbb{Z}` as well. For a finite discrete $`G`-module $`M`
+write $`M' = \operatorname{InternalHom}(G, M, N)` for its $`N`-dual, and
+$`\alpha_i : H^i(G, M) \to \operatorname{Hom}(H^{2-i}(G, M'), H^2(G, N))`, $`i = 0, 1, 2`, for
+Tate's duality maps ({name}`TauCeti.ContCohomology.dualityMap0`,
+{name}`TauCeti.ContCohomology.dualityMap1`, {name}`TauCeti.ContCohomology.dualityMap2`). This file
+runs Tate's dévissage argument: if $`\alpha_0` is surjective and $`\alpha_1` injective on every
+discrete $`G`-module of order $`p` with trivial action killed by $`n`, then the same holds on every
+finite $`p`-primary discrete $`G`-module killed by $`n`
+({forward}`TauCeti.IsProP.dualityMap0_surjective_dualityMap1_injective`), and likewise for
+$`\alpha_1` surjective and $`\alpha_2` injective
+({forward}`TauCeti.IsProP.dualityMap1_surjective_dualityMap2_injective`); the two dévissages run
+side by side in
+{forward}`TauCeti.IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injective`, from a
+base case stating all three properties at once. The induction is
+{name}`TauCeti.IsProP.finite_pPrimary_induction` along the trivial filtration, and the inductive
+step is the four lemmas along a short exact sequence $`0 \to A \to B \to C \to 0` killed by $`n`
+({name}`TauCeti.ContCohomology.DiscreteShortExact.dualityMap0_surjective` and its companions), whose
+$`N`-dual sequence exists because $`N` is Baer, and whose $`\operatorname{Hom}(-, H^2(G, N))`-dual
+bottom row is exact because $`H^2(G, N)` is Baer. The four lemmas pair off: surjectivity of
+$`\alpha_0` and injectivity of $`\alpha_1` on the two ends of an extension give both on its middle,
+and so do surjectivity of $`\alpha_1` and injectivity of $`\alpha_2`.
 
-For an infinite profinite pro-`p` group, `α₀` is moreover injective
-(`TauCeti.IsProP.dualityMap0_injective`): `H⁰` is co-effaceable, the trace from a coinduced module
-along a deep enough open subgroup vanishing on invariants
-(`TauCeti.IsProP.exists_isOpen_trace_eq_zero_of_mem_H0`), and `α₁` is injective on the kernel of
-the trace by the dévissage of `α₀` surjective and `α₁` injective, so only those two base cases are
-needed. Together with the dévissage this gives all three maps at once
-(`TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective`): `α₀` and `α₁`
-bijective, `α₂` injective.
+For an infinite profinite pro-$`p` group, $`\alpha_0` is moreover injective
+({forward}`TauCeti.IsProP.dualityMap0_injective`): $`H^0` is co-effaceable, the trace from a
+coinduced module along a deep enough open subgroup vanishing on invariants
+({name}`TauCeti.IsProP.exists_isOpen_trace_eq_zero_of_mem_H0`), and $`\alpha_1` is injective on the
+kernel of the trace by the dévissage of $`\alpha_0` surjective and $`\alpha_1` injective, so only
+those two base cases are needed. Together with the dévissage this gives all three maps at once
+({forward}`TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective`):
+$`\alpha_0` and $`\alpha_1` bijective, $`\alpha_2` injective.
 
-The two instances of this argument are the coefficient system of a Demushkin group: `N = 𝔽_p`
-with `n = p`, where `H²(G, 𝔽_p)` is an `𝔽_p`-vector space, and the twisted coefficients
-`N = I(χ)/pⁱ` of the canonical character with `n = pⁱ`, where `H²(G, I(χ)/pⁱ) ≅ ℤ/pⁱ` is
-self-injective. The remaining half of Tate's duality, the bijectivity of `α₂`, is a counting
-argument on top of this dévissage that uses the double duality of `M` with respect to `N`, and is
-not part of this file.
+The two instances of this argument are the coefficient system of a Demushkin group:
+$`N = \mathbb{F}_p` with $`n = p`, where $`H^2(G, \mathbb{F}_p)` is an $`\mathbb{F}_p`-vector space,
+and the twisted coefficients $`N = I(\chi)/p^i` of the canonical character with $`n = p^i`, where
+$`H^2(G, I(\chi)/p^i) \cong \mathbb{Z}/p^i` is self-injective. The remaining half of Tate's duality,
+the bijectivity of $`\alpha_2`, is a counting argument on top of this dévissage that uses the double
+duality of $`M` with respect to $`N`, and is not part of this file.
 
 ## Main results
 
-* `TauCeti.IsProP.dualityMap0_surjective_dualityMap1_injective`,
-  `TauCeti.IsProP.dualityMap1_surjective_dualityMap2_injective`: the two dévissages of Tate's
-  duality maps, from the trivial modules of order `p` to every finite `p`-primary module killed
-  by `n`.
-* `TauCeti.IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injective`: the two
-  dévissages combined, from a base case stating the three properties at once.
-* `TauCeti.IsProP.dualityMap0_injective`: for an infinite profinite pro-`p` group, `α₀` is injective
-  on every such module; and
-  `TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective`, the combined
-  dévissage for such a group, where `α₀` is bijective.
+* {forward}`TauCeti.IsProP.dualityMap0_surjective_dualityMap1_injective`,
+  {forward}`TauCeti.IsProP.dualityMap1_surjective_dualityMap2_injective`: the two dévissages of
+  Tate's duality maps, from the trivial modules of order $`p` to every finite $`p`-primary module
+  killed by $`n`.
+* {forward}`TauCeti.IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injective`: the
+  two dévissages combined, from a base case stating the three properties at once.
+* {forward}`TauCeti.IsProP.dualityMap0_injective`: for an infinite profinite pro-$`p` group,
+  $`\alpha_0` is injective on every such module; and
+  {forward}`TauCeti.IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective`, the
+  combined dévissage for such a group, where $`\alpha_0` is bijective.
 
 ## References
 
-* J.-P. Serre, *Structure de certains pro-p-groupes (d'après Demuškin)*, Séminaire Bourbaki 8
+* J.-P. Serre, _Structure de certains pro-p-groupes (d'après Demuškin)_, Séminaire Bourbaki 8
   (1962/63), exposé 252, §9.1.
 -/
 
@@ -96,12 +103,16 @@ variable (h : ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTo
 
 include h hM hMn
 
-/-- **The dévissage of `α₀` surjective and `α₁` injective.** Let `G` be a pro-`p` group and `N` a
-discrete `G`-module which is a Baer `ℤ/nℤ`-module with `H²(G, N)` a Baer `ℤ/nℤ`-module. If Tate's
-duality maps `α₀` and `α₁` into `H²(G, N)` are respectively surjective and injective on every
-discrete `G`-module of order `p` with trivial action killed by `n`, then they are so on every finite
-`p`-primary discrete `G`-module `M` killed by `n`: the pair of properties passes through extensions
-by the four lemmas `DiscreteShortExact.dualityMap0_surjective` and `dualityMap1_injective`. -/
+/-- *The dévissage of $`\alpha_0` surjective and $`\alpha_1` injective.* Let {lean}`G` be a
+pro-{lean}`p` group and {lean}`N` a discrete {lean}`G`-module which is a Baer
+$`\mathbb{Z}/n\mathbb{Z}`-module with $`H^2(G, N)` a Baer $`\mathbb{Z}/n\mathbb{Z}`-module. If
+Tate's duality maps $`\alpha_0` and $`\alpha_1` into $`H^2(G, N)` are respectively surjective and
+injective on every discrete {lean}`G`-module of order {lean}`p` with trivial action killed by
+{lean}`n`, then they are so on every finite {lean}`p`-primary discrete {lean}`G`-module {lean}`M`
+killed by {lean}`n`: the pair of properties passes through extensions by the four lemmas
+{name}`DiscreteShortExact.dualityMap0_surjective` and
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap1_injective)}`dualityMap1_injective`.
+-/
 theorem IsProP.dualityMap0_surjective_dualityMap1_injective :
     Function.Surjective (dualityMap0 G M N) ∧ Function.Injective (dualityMap1 G M N) := by
   -- The motive quantifies over finiteness, which the duality maps need to be stated and which the
@@ -122,11 +133,13 @@ theorem IsProP.dualityMap0_surjective_dualityMap1_injective :
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G] [Infinite G]
 
-/-- **Injectivity of `α₀` for an infinite pro-`p` group.** Under the hypotheses of the dévissage
-of `α₀` surjective and `α₁` injective, if `G` is an infinite profinite pro-`p` group, then Tate's
-duality map `α₀ : H⁰(G, M) → Hom(H²(G, M'), H²(G, N))` is injective on every finite `p`-primary
-discrete `G`-module `M` killed by `n`: the trace `Coind_V^G M → M` along a deep enough open
-subgroup `V` vanishes on invariants, and `α₁` is injective on its kernel. -/
+/-- *Injectivity of $`\alpha_0` for an infinite pro-{lean}`p` group.* Under the hypotheses of the
+dévissage of $`\alpha_0` surjective and $`\alpha_1` injective, if {lean}`G` is an infinite profinite
+pro-{lean}`p` group, then Tate's duality map
+$`\alpha_0 : H^0(G, M) \to \operatorname{Hom}(H^2(G, M'), H^2(G, N))` is injective on every finite
+{lean}`p`-primary discrete {lean}`G`-module {lean}`M` killed by {lean}`n`: the trace
+$`\operatorname{Coind}_V^G M \to M` along a deep enough open subgroup $`V` vanishes on invariants,
+and $`\alpha_1` is injective on its kernel. -/
 theorem IsProP.dualityMap0_injective : Function.Injective (dualityMap0 G M N) := by
   obtain ⟨V, _, hV, htr⟩ := hG.exists_isOpen_trace_eq_zero_of_mem_H0 M hM
   obtain ⟨k, hk⟩ := isAddPGroup_iff_exists_pow_nsmul_eq_zero.1 hM
@@ -156,12 +169,14 @@ variable (h : ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTo
 
 include h hM hMn
 
-/-- **The dévissage of `α₁` surjective and `α₂` injective.** Under the hypotheses of the dévissage,
-if Tate's duality maps `α₁` and `α₂` into `H²(G, N)` are respectively surjective and injective on
-every discrete `G`-module of order `p` with trivial action killed by `n`, then they are so on every
-finite `p`-primary discrete `G`-module `M` killed by `n`: the pair of properties passes through
-extensions by the four lemmas `DiscreteShortExact.dualityMap1_surjective` and
-`dualityMap2_injective`. -/
+/-- *The dévissage of $`\alpha_1` surjective and $`\alpha_2` injective.* Under the hypotheses of the
+dévissage, if Tate's duality maps $`\alpha_1` and $`\alpha_2` into $`H^2(G, N)` are respectively
+surjective and injective on every discrete {lean}`G`-module of order {lean}`p` with trivial action
+killed by {lean}`n`, then they are so on every finite {lean}`p`-primary discrete {lean}`G`-module
+{lean}`M` killed by {lean}`n`: the pair of properties passes through extensions by the four lemmas
+{name}`DiscreteShortExact.dualityMap1_surjective` and
+{name (full := TauCeti.ContCohomology.DiscreteShortExact.dualityMap2_injective)}`dualityMap2_injective`.
+-/
 theorem IsProP.dualityMap1_surjective_dualityMap2_injective :
     Function.Surjective (dualityMap1 G M N) ∧ Function.Injective (dualityMap2 G M N) := by
   refine hG.finite_pPrimary_induction
@@ -192,10 +207,11 @@ variable (h : ∀ (A : Type u) [AddCommGroup A] [TopologicalSpace A] [DiscreteTo
 
 include h hM hMn
 
-/-- **The two dévissages of Tate's duality maps, side by side.** Under the hypotheses of the
-dévissage, if on every discrete `G`-module of order `p` with trivial action killed by `n` Tate's
-duality maps `α₀`, `α₁`, `α₂` into `H²(G, N)` are respectively surjective, bijective and injective,
-then they are so on every finite `p`-primary discrete `G`-module `M` killed by `n`. -/
+/-- *The two dévissages of Tate's duality maps, side by side.* Under the hypotheses of the
+dévissage, if on every discrete {lean}`G`-module of order {lean}`p` with trivial action killed by
+{lean}`n` Tate's duality maps $`\alpha_0`, $`\alpha_1`, $`\alpha_2` into $`H^2(G, N)` are
+respectively surjective, bijective and injective, then they are so on every finite {lean}`p`-primary
+discrete {lean}`G`-module {lean}`M` killed by {lean}`n`. -/
 theorem IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injective :
     Function.Surjective (dualityMap0 G M N) ∧ Function.Bijective (dualityMap1 G M N) ∧
       Function.Injective (dualityMap2 G M N) :=
@@ -207,11 +223,12 @@ theorem IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injectiv
 
 variable [CompactSpace G] [TotallyDisconnectedSpace G] [Infinite G]
 
-/-- **The dévissage of Tate's duality maps for an infinite pro-`p` group.** Under the hypotheses of
-`IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injective`, if `G` is an infinite
-profinite pro-`p` group, then on every finite `p`-primary discrete `G`-module `M` killed by `n`,
-`α₀` and `α₁` are bijective and `α₂` is injective: `α₀` is moreover injective by
-`IsProP.dualityMap0_injective`. -/
+/-- *The dévissage of Tate's duality maps for an infinite pro-{lean}`p` group.* Under the hypotheses
+of {name}`IsProP.dualityMap0_surjective_dualityMap1_bijective_dualityMap2_injective`, if {lean}`G`
+is an infinite profinite pro-{lean}`p` group, then on every finite {lean}`p`-primary discrete
+{lean}`G`-module {lean}`M` killed by {lean}`n`, $`\alpha_0` and $`\alpha_1` are bijective and
+$`\alpha_2` is injective: $`\alpha_0` is moreover injective by {name}`IsProP.dualityMap0_injective`.
+-/
 theorem IsProP.dualityMap0_bijective_dualityMap1_bijective_dualityMap2_injective :
     Function.Bijective (dualityMap0 G M N) ∧ Function.Bijective (dualityMap1 G M N) ∧
       Function.Injective (dualityMap2 G M N) :=

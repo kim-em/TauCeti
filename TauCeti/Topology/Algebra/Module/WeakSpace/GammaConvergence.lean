@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import TauCeti.Topology.Semicontinuity.GammaConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Γ-convergence of conforming discretizations in the weak topology
 
-A conforming discretization of the minimization of a functional `I` on a space `E` minimizes `I`
-over sets `s n ⊆ E`, typically finite-dimensional subspaces. In the language of Γ-convergence the
-discrete problem minimizes the functional equal to `I` on `s n` and to `⊤` off it, which is
-`(s n).piecewise I ⊤`.
+A conforming discretization of the minimization of a functional $`I` on a space $`E` minimizes $`I`
+over sets $`s n \subseteq E`, typically finite-dimensional subspaces. In the language of
+Γ-convergence the discrete problem minimizes the functional equal to $`I` on $`s n` and to $`\top`
+off it, which is {name}`Set.piecewise` of $`s n`, $`I` and $`\top`.
 
-If every point of `E` of finite energy `I x ≠ ⊤` is the limit, in the original topology, of points
-`y n` that eventually lie in `s n`, and `I` is upper semicontinuous for the original topology and
-sequentially lower semicontinuous for the weak topology, then these functionals sequentially
-Γ-converge to `I` in the weak topology (`TauCeti.tendstoGamma_piecewise_top_toWeakSpace`). This is
-Γ-convergence in the sense of `TauCeti.TendstoGamma` (liminf inequality along sequences and
-recovery sequences), which can differ from neighbourhood Γ-convergence when the weak topology is
-not first-countable. Together with
-`TauCeti.TendstoGamma.isMinOn_and_tendsto_of_almostMinimizer` this shows that weak limits of
-almost minimizers of the discrete problems minimize `I`.
+If every point of $`E` of finite energy $`I x \ne \top` is the limit, in the original topology, of
+points $`y n` that eventually lie in $`s n`, and $`I` is upper semicontinuous for the original
+topology and sequentially lower semicontinuous for the weak topology, then these functionals
+sequentially Γ-converge to $`I` in the weak topology
+({forward}`TauCeti.tendstoGamma_piecewise_top_toWeakSpace`). This is Γ-convergence in the sense of
+{name}`TauCeti.TendstoGamma` (liminf inequality along sequences and recovery sequences), which can
+differ from neighbourhood Γ-convergence when the weak topology is not first-countable. Together with
+{name}`TauCeti.TendstoGamma.isMinOn_and_tendsto_of_almostMinimizer` this shows that weak limits of
+almost minimizers of the discrete problems minimize $`I`.
 
 ## References
 
-* S. Bartels, *Numerical Methods for Nonlinear Partial Differential Equations*, Springer Series
+* S. Bartels, _Numerical Methods for Nonlinear Partial Differential Equations_, Springer Series
   in Computational Mathematics 47, Springer, 2015, Definition 4.1 and Theorem 4.1, p. 87.
 -/
 
@@ -41,10 +44,11 @@ namespace TauCeti
 variable {𝕜 E : Type*} [CommSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
   [ContinuousConstSMul 𝕜 𝕜] [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E]
 
-/-- **Γ-convergence of conforming discretizations.** Let every point `x` of `E` with `I x ≠ ⊤` be a
-limit of points `y n` that eventually lie in `s n`, and let `I : E → EReal` be upper semicontinuous
-and sequentially weakly lower semicontinuous. Then the functionals equal to `I` on `s n` and to `⊤`
-off `s n` sequentially Γ-converge (`TauCeti.TendstoGamma`) to `I` in the weak topology. -/
+/-- *Γ-convergence of conforming discretizations.* Let every point $`x` of {lean}`E` with
+$`I x \ne \top` be a limit of points $`y n` that eventually lie in $`s n`, and let
+{lean}`I : E → EReal` be upper semicontinuous and sequentially weakly lower semicontinuous. Then the
+functionals equal to {lean}`I` on $`s n` and to $`\top` off $`s n` sequentially Γ-converge
+({name}`TauCeti.TendstoGamma`) to {lean}`I` in the weak topology. -/
 theorem tendstoGamma_piecewise_top_toWeakSpace {I : E → EReal} {s : ℕ → Set E}
     [∀ n x, Decidable (x ∈ s n)]
     (hdense : ∀ x, I x ≠ ⊤ → ∃ y : ℕ → E, (∀ᶠ n in atTop, y n ∈ s n) ∧ Tendsto y atTop (𝓝 x))

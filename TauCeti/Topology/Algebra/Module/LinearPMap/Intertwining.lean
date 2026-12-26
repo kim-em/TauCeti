@@ -8,25 +8,28 @@ module
 public import Mathlib.LinearAlgebra.LinearPMap
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.LinearAlgebra.LinearPMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domain-aware intertwining of partial linear maps
 
-A continuous linear map `X` intertwines partial operators `A` and `B` when it sends
-the domain of `A` into that of `B` and satisfies `X (A x) = B (X x)` there.
-Equivalently, applying `X` to both coordinates sends the graph of `A` into the graph
-of `B`. The relation composes and is preserved by zero maps, addition, scalar
+A continuous linear map $`X` intertwines partial operators $`A` and $`B` when it sends
+the domain of $`A` into that of $`B` and satisfies $`X(A(x)) = B(X(x))` there.
+Equivalently, applying $`X` to both coordinates sends the graph of $`A` into the graph
+of $`B`. The relation composes and is preserved by zero maps, addition, scalar
 multiplication and finite sums. It specializes to the usual bounded-operator equation.
 
 Keeping domain transport in the relation is essential for passing intertwining identities
 through inverses of unbounded operators. If the two maps are both injective or both
 noninjective, the intertwiner also intertwines their graph inverses
-(`LinearPMap.Intertwines.inverse`). The resolvent characterization is developed in
-`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Intertwining`.
+({forward}`LinearPMap.Intertwines.inverse`). The resolvent characterization is developed in
+{module -checked}`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Intertwining`.
 
 ## References
 
-K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Sections 1.1 and 2.2.
+K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Sections 1.1 and 2.2.
 -/
 
 public section
@@ -39,7 +42,7 @@ variable {𝕜 E F G : Type*} [Ring 𝕜]
   [AddCommGroup G] [TopologicalSpace G] [Module 𝕜 G]
 
 /-- A continuous linear map intertwines two partial operators if it transports their
-domains and their actions: `X A ⊆ B X`. -/
+domains and their actions: $`X A \subseteq B X`. -/
 structure Intertwines (A : E →ₗ.[𝕜] E) (B : F →ₗ.[𝕜] F) (X : E →L[𝕜] F) : Prop where
   /-- The intertwiner sends the source operator's domain into the target domain. -/
   mem_domain (x : A.domain) : X x ∈ B.domain

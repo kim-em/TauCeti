@@ -11,33 +11,39 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import TauCeti.Data.Nat.DiffMin
 import TauCeti.Order.Filter.AtTopBot.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regrouping a series along finite fibres
 
-Mathlib's `HasSum.sigma` regroups a series over a sigma type into the sums of its fibres, which
-needs a regular topology and continuous addition to take the fibre sums. When every fibre is
-finite the fibre sums are finite sums, and the regrouping holds in any topological additive monoid.
-In particular a series over `A × A` can be regrouped along the antidiagonals `i + j = n`.
+Mathlib's {name (scope := "Mathlib.Topology.Algebra.InfiniteSum.Constructions")}`HasSum.sigma`
+regroups a series over a sigma type into the sums of its fibres, which needs a regular topology
+and continuous addition to take the fibre sums. When every fibre is finite the fibre sums are
+finite sums, and the regrouping holds in any topological additive monoid.
+In particular a series over $`A \times A` can be regrouped along the antidiagonals $`i + j = n`.
 
 ## Main results
 
-* `HasSum.sigma_of_finite`: a series over `Σ b, γ b` with finite fibres sums to the same value
-  when grouped by `b`.
-* `HasSum.sum_antidiagonal`: a series over `A × A` sums to the same value when grouped along the
-  antidiagonals.
-* `HasSum.sum_fiberwise_of_finite`: regroup along the finite fibres of a map.
-* `HasSum.sum_fiberwise_nat_pair_gap`: regroup a double series by the gap and smaller index.
-* `HasProd.pow_natCard_fiber`: a product of factors `F (g c)` depending only on `g c`, for a map
-  `g` with finite fibres, is the product of the powers `F r ^ Nat.card (g ⁻¹' {r})`.
+* {forward}`HasSum.sigma_of_finite`: a series over $`\Sigma b, \gamma b` with finite fibres sums to
+  the same value when grouped by $`b`.
+* {forward}`HasSum.sum_antidiagonal`: a series over $`A \times A` sums to the same value when
+  grouped along the antidiagonals.
+* {forward}`HasSum.sum_fiberwise_of_finite`: regroup along the finite fibres of a map.
+* {forward}`HasSum.sum_fiberwise_nat_pair_gap`: regroup a double series by the gap and smaller
+  index.
+* {forward}`HasProd.pow_natCard_fiber`: a product of factors $`F(g(c))` depending only on $`g(c)`,
+  for a map $`g` with finite fibres, is the product of the powers
+  $`F(r)^{\# g^{-1}(\{r\})}`, with exponent the {name}`Nat.card` of the fibre.
 -/
 
 public section
 
 open Finset Filter
 
-/-- **Regrouping along finite fibres.** If a family over a sigma type with finite fibres sums to
-`a`, then so does the family of its fibre sums. No regularity of the topology is needed. -/
+/-- *Regrouping along finite fibres.* If a family over a sigma type with finite fibres sums to
+{lean}`a`, then so does the family of its fibre sums. No regularity of the topology is needed. -/
 @[to_additive]
 theorem HasProd.sigma_of_finite {α β : Type*} {γ : β → Type*} [CommMonoid α] [TopologicalSpace α]
     [∀ b, Fintype (γ b)] {f : (Σ b, γ b) → α} {a : α} (ha : HasProd f a) :
@@ -47,10 +53,11 @@ theorem HasProd.sigma_of_finite {α β : Type*} {γ : β → Type*} [CommMonoid 
   exact (ha.comp TauCeti.tendsto_finset_sigma_univ_atTop).congr fun s ↦ by
     simp [Finset.prod_sigma]
 
-/-- **Regrouping along antidiagonals.** If a family over `A × A` has product `a`, then so does
-the family of its products `∏_{i + j = n} f (i, j)` along the antidiagonals. -/
-@[to_additive /-- **Regrouping along antidiagonals.** If a family over `A × A` sums to `a`, then
-so does the family of its sums `∑_{i + j = n} f (i, j)` along the antidiagonals. -/]
+/-- *Regrouping along antidiagonals.* If a family over $`A \times A` has product {lean}`a`, then so
+does the family of its products $`\prod_{i + j = n} f (i, j)` along the antidiagonals. -/
+@[to_additive /-- *Regrouping along antidiagonals.* If a family over $`A \times A` sums to
+{lean}`a`, then so does the family of its sums $`\sum_{i + j = n} f (i, j)` along the antidiagonals.
+-/]
 theorem HasProd.prod_antidiagonal {α A : Type*} [CommMonoid α] [TopologicalSpace α] [AddMonoid A]
     [HasAntidiagonal A] {f : A × A → α} {a : α} (ha : HasProd f a) :
     HasProd (fun n ↦ ∏ q ∈ antidiagonal n, f q) a := by
@@ -70,8 +77,8 @@ theorem HasProd.prod_fiberwise_of_finite {A ι κ : Type*} [CommMonoid A] [Topol
   refine ((Equiv.sigmaFiberEquiv g).hasProd_iff.mpr h).sigma_of_finite.congr_fun fun k ↦ ?_
   exact prod_subtype (hg k).toFinset (fun _ ↦ (hg k).mem_toFinset) f
 
-/-- Regroup an unconditionally convergent double series by the gap `e` and smaller index `j`.
-On the diagonal (`e = 0`) take `f (j,j)` once; elsewhere add the two orders of the pair. -/
+/-- Regroup an unconditionally convergent double series by the gap $`e` and smaller index $`j`.
+On the diagonal ($`e = 0`) take $`f(j,j)` once; elsewhere add the two orders of the pair. -/
 theorem HasSum.sum_fiberwise_nat_pair_gap {A : Type*} [AddCommMonoid A] [TopologicalSpace A]
     {f : ℕ × ℕ → A} {a : A} (h : HasSum f a) :
     HasSum (fun (ej : ℕ × ℕ) ↦ if ej.1 = 0 then f (ej.2, ej.2)
@@ -95,11 +102,12 @@ theorem HasSum.sum_fiberwise_nat_pair_gap {A : Type*} [AddCommMonoid A] [Topolog
       omega
     simp [he, hne]
 
-/-- **Regrouping along the finite fibres of a map.** If every fibre of `g : ι → κ` is finite and
-the factors `F (g c)` have product `a`, then so do the powers `F r ^ Nat.card (g ⁻¹' {r})`. -/
-@[to_additive /-- **Regrouping along the finite fibres of a map.** If every fibre of `g : ι → κ`
-is finite and the terms `F (g c)` sum to `a`, then so do the multiples
-`Nat.card (g ⁻¹' {r}) • F r`. -/]
+/-- *Regrouping along the finite fibres of a map.* If every fibre of $`g : \iota \to \kappa` is
+finite and the factors $`F(g(c))` have product {lean}`a`, then so do the powers
+$`F(r)^{\# g^{-1}(\{r\})}`, with exponent the {name}`Nat.card` of the fibre. -/
+@[to_additive /-- *Regrouping along the finite fibres of a map.* If every fibre of
+$`g : \iota \to \kappa` is finite and the terms $`F(g(c))` sum to {lean}`a`, then so do the
+multiples $`\# g^{-1}(\{r\}) \cdot F(r)`, with coefficient the {name}`Nat.card` of the fibre. -/]
 theorem HasProd.pow_natCard_fiber {α ι κ : Type*} [CommMonoid α] [TopologicalSpace α]
     {g : ι → κ} (hg : ∀ r, (g ⁻¹' {r}).Finite) {F : κ → α} {a : α}
     (ha : HasProd (fun c ↦ F (g c)) a) : HasProd (fun r ↦ F r ^ Nat.card (g ⁻¹' {r})) a := by

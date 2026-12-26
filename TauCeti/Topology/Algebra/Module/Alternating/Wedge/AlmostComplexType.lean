@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Topology.Algebra.Module.Alternating.AlmostComplexType
 public import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `(p,q)` type of paired wedges of complex-valued alternating forms
+# The $`(p,q)` type of paired wedges of complex-valued alternating forms
 
-Let `J` be a continuous real-linear endomorphism of a real topological vector space `V`. The
-derivation `J.alternatingDerivation` that `J` induces on alternating maps on `V` is a derivation
-of the paired wedge for every continuous real-bilinear pairing `μ` of the coefficients:
-`D_J (φ ∧ ψ) = D_J φ ∧ ψ + φ ∧ D_J ψ`. It has no sign, since `D_J` has degree `0`.
+Let $`J` be a continuous real-linear endomorphism of a real topological vector space $`V`. The
+derivation {name}`ContinuousLinearMap.alternatingDerivation` of $`J` that $`J` induces on
+alternating maps on $`V` is a derivation of the paired wedge for every continuous real-bilinear
+pairing $`\mu` of the coefficients:
+$`D_J (\varphi \land \psi) = D_J \varphi \land \psi + \varphi \land D_J \psi`. It has no sign, since
+$`D_J` has degree $`0`.
 
-When `μ` is complex-bilinear, the paired wedge is complex-bilinear, so the eigenvalues of `D_J`
-add. Since the type `(p,q)` of a form is defined by the eigenvalue `(p - q) * I` of `D_J`, the
-paired wedge of forms of types `(p,q)` and `(p',q')` has type `(p + p', q + q')`. For `J² = -1`
-it follows that the type-`(P,Q)` component of a paired wedge is the sum of the paired wedges of
-the type components of the factors whose types add up to `(P,Q)`.
+When $`\mu` is complex-bilinear, the paired wedge is complex-bilinear, so the eigenvalues of $`D_J`
+add. Since the type $`(p,q)` of a form is defined by the eigenvalue $`(p - q) \cdot I` of $`D_J`,
+the paired wedge of forms of types $`(p,q)` and $`(p',q')` has type $`(p + p', q + q')`. For
+$`J^2 = -1` it follows that the type-$`(P,Q)` component of a paired wedge is the sum of the paired
+wedges of the type components of the factors whose types add up to $`(P,Q)`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.alternatingDerivation_pairedWedge`: the Leibniz rule for the derivation
-  induced by `J`.
-* `ContinuousAlternatingMap.IsOfType.pairedWedge`: types add under paired wedges with
+* {forward}`ContinuousLinearMap.alternatingDerivation_pairedWedge`: the Leibniz rule for the
+  derivation induced by $`J`.
+* {forward}`ContinuousAlternatingMap.IsOfType.pairedWedge`: types add under paired wedges with
   complex-bilinear pairings.
-* `ContinuousLinearMap.typeProjection_pairedWedge`: the type components of a paired wedge.
+* {forward}`ContinuousLinearMap.typeProjection_pairedWedge`: the type components of a paired wedge.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 1.2.
 -/
 
@@ -56,8 +61,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
 namespace ContinuousLinearMap
 
 omit [Module ℂ F₃] [IsScalarTower ℝ ℂ F₃] [ContinuousConstSMul ℂ F₃] in
-/-- Applying `J` to one argument at a time of the concatenation of the arguments of `φ` and `ψ`
-and summing gives the pairing of `D_J φ` with `ψ` plus the pairing of `φ` with `D_J ψ`. -/
+/-- Applying {lean}`J` to one argument at a time of the concatenation of the arguments of {lean}`φ`
+and {lean}`ψ` and summing gives the pairing of $`D_J \varphi` with {lean}`ψ` plus the pairing of
+{lean}`φ` with $`D_J \psi`. -/
 private lemma sum_pairing_update (J : V →L[ℝ] V) (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (φ : V [⋀^Fin k]→L[ℝ] F₁) (ψ : V [⋀^Fin l]→L[ℝ] F₂) (w : Fin (k + l) → V) :
     ∑ j, μ (φ fun a ↦ update w j (J (w j)) (Fin.castAdd l a))
@@ -73,8 +79,8 @@ private lemma sum_pairing_update (J : V →L[ℝ] V) (μ : F₁ →L[ℝ] F₂ �
   · rw [update_comp_eq_of_injective' w (Fin.natAdd_injective l k),
       update_comp_eq_of_forall_ne' w _ fun a h ↦ by simp [Fin.ext_iff] at h; omega]
 
-/-- The derivation induced by an endomorphism `J` is a derivation of the paired wedge:
-`D_J (φ ∧ ψ) = D_J φ ∧ ψ + φ ∧ D_J ψ`. -/
+/-- The derivation induced by an endomorphism {lean}`J` is a derivation of the paired wedge:
+$`D_J (\varphi \land \psi) = D_J \varphi \land \psi + \varphi \land D_J \psi`. -/
 theorem alternatingDerivation_pairedWedge (J : V →L[ℝ] V) (μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃)
     (hμ : Continuous (uncurry fun x y ↦ μ x y)) (φ : V [⋀^Fin k]→L[ℝ] F₁)
     (ψ : V [⋀^Fin l]→L[ℝ] F₂) :
@@ -97,8 +103,8 @@ variable {μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃} {hμ : Continuous (uncurry fu
   {φ : V [⋀^Fin k]→L[ℝ] F₁} {ψ : V [⋀^Fin l]→L[ℝ] F₂}
   {p q p' q' : ℕ}
 
-/-- For a complex-bilinear pairing, the paired wedge of forms of types `(p,q)` and `(p',q')` has
-type `(p + p', q + q')`. -/
+/-- For a complex-bilinear pairing, the paired wedge of forms of types $`(p,q)` and $`(p',q')` has
+type $`(p + p', q + q')`. -/
 theorem IsOfType.pairedWedge (hμ₁ : ∀ (c : ℂ) a b, μ (c • a) b = c • μ a b)
     (hμ₂ : ∀ (c : ℂ) a b, μ a (c • b) = c • μ a b) (hφ : φ.IsOfType J p q)
     (hψ : ψ.IsOfType J p' q') : (pairedWedge μ hμ φ ψ).IsOfType J (p + p') (q + q') :=
@@ -118,9 +124,9 @@ namespace ContinuousLinearMap
 variable {μ : F₁ →L[ℝ] F₂ →L[ℝ] F₃}
   {hμ : Continuous (uncurry fun x y ↦ μ x y)} {J : V →L[ℝ] V}
 
-/-- For `J² = -1` and a complex-bilinear pairing, the type-`(P,Q)` component of a paired wedge
-is the sum of the paired wedges of the type-`(p,q)` component of the first factor with the
-type-`(p',q')` component of the second, over the types with `(p + p', q + q') = (P,Q)`. -/
+/-- For $`J^2 = -1` and a complex-bilinear pairing, the type-$`(P,Q)` component of a paired wedge
+is the sum of the paired wedges of the type-$`(p,q)` component of the first factor with the
+type-$`(p',q')` component of the second, over the types with $`(p + p', q + q') = (P,Q)`. -/
 theorem typeProjection_pairedWedge (hJ : ∀ v, J (J v) = -v)
     (hμ₁ : ∀ (c : ℂ) a b, μ (c • a) b = c • μ a b) (hμ₂ : ∀ (c : ℂ) a b, μ a (c • b) = c • μ a b)
     (φ : V [⋀^Fin k]→L[ℝ] F₁) (ψ : V [⋀^Fin l]→L[ℝ] F₂) (P Q : ℕ) :

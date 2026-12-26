@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.GroupExtension.KernelMap
 public import TauCeti.Topology.Algebra.GroupExtension.GeneratingClass
 
+set_option doc.verso true
+
 /-!
 # From a weak comparison to a surjection of profinite extensions
 
@@ -18,14 +20,14 @@ extension class also generates. Its restriction to the kernels is a continuous e
 coefficient map carrying the source class to the target class.
 
 Consequently, a different continuous equivariant surjection on kernels, inducing an
-isomorphism on second cohomology, lifts after a prime-to-`p` power correction to a surjection
-of extensions when the target kernel is pro-`p` and its second cohomology has `p`-power order.
+isomorphism on second cohomology, lifts after a prime-to-$`p` power correction to a surjection
+of extensions when the target kernel is pro-$`p` and its second cohomology has $`p`-power order.
 This separates the weak comparison used to detect a generating class from the coefficient
 surjection one needs to lift.
 
 ## References
 
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   I §5 Exercise 4 and the proof of (7.4.1).
 -/
 
@@ -120,11 +122,11 @@ theorem zmultiples_contCohomologyClass_eq_top_of_comparison
   rw [c.map_zmultiples, hc, hy, AddSubgroup.map_top_of_surjective _ hbij.surjective]
 
 /-- A weak comparison and a cohomologically bijective surjection on kernels give a continuous
-surjection of extensions after a prime-to-`p` power correction. The weak comparison need not
+surjection of extensions after a prime-to-{lean}`p` power correction. The weak comparison need not
 be surjective and need not restrict to the given coefficient map.
 
-The corrected map covers the identity on the quotient and restricts to `m ↦ (f m)^n` on
-kernels, with `n` coprime to `p`. -/
+The corrected map covers the identity on the quotient and restricts to $`m \mapsto (f m)^n` on
+kernels, with $`n` coprime to {lean}`p`. -/
 theorem exists_surjective_continuousMonoidHom_of_comparison
     {p : ℕ} [Fact p.Prime] (hN : IsProP p N)
     (f : M →*[G] N) (hf : Continuous f) (hs : Function.Surjective f)

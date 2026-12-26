@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Prod
 
+set_option doc.verso true
+
 /-!
 # The linear equivalence underlying a product of continuous linear equivalences
 
-Mathlib records the linear equivalences underlying `ContinuousLinearEquiv.prodComm` and
-`ContinuousLinearEquiv.prodAssoc`. This file adds the matching lemma for
-`ContinuousLinearEquiv.prodCongr`: it is built from `LinearEquiv.prodCongr`.
+Mathlib records the linear equivalences underlying {name}`ContinuousLinearEquiv.prodComm` and
+{name}`ContinuousLinearEquiv.prodAssoc`. This file adds the matching lemma for
+{name}`ContinuousLinearEquiv.prodCongr`: it is built from {name}`LinearEquiv.prodCongr`.
 -/
 
 public section
@@ -25,8 +27,8 @@ variable {R : Type*} [Semiring R]
   {M₃ : Type*} [TopologicalSpace M₃] [AddCommMonoid M₃] [Module R M₃]
   {M₄ : Type*} [TopologicalSpace M₄] [AddCommMonoid M₄] [Module R M₄]
 
-/-- The linear equivalence underlying `e.prodCongr e'` is the product of those underlying `e`
-and `e'`. -/
+/-- The linear equivalence underlying {lean}`e.prodCongr e'` is the product of those underlying
+{lean}`e` and {lean}`e'`. -/
 @[simp]
 theorem prodCongr_toLinearEquiv (e : M₁ ≃L[R] M₂) (e' : M₃ ≃L[R] M₄) :
     (e.prodCongr e').toLinearEquiv = e.toLinearEquiv.prodCongr e'.toLinearEquiv :=

@@ -10,6 +10,8 @@ public import TauCeti.Topology.Algebra.Module.Complement
 import Mathlib.Topology.DiscreteSubset
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 
+set_option doc.verso true
+
 /-!
 # Splitting strict surjections with discrete kernel
 
@@ -19,7 +21,7 @@ quotient map with discrete kernel admits a continuous linear section. Neither th
 kernel nor the quotient needs to be finite-dimensional, and completeness is not required.
 
 For topological central extensions of formal current Lie algebras, this supplies the
-continuous *linear* section used to represent the extension by a continuous cocycle;
+continuous _linear_ section used to represent the extension by a continuous cocycle;
 it does not assert the existence of a Lie algebra section.
 
 The proof first separates the discrete subspace from an open subspace, extends the
@@ -30,7 +32,7 @@ is continuously complemented.
 
 ## References
 
-* E. Frenkel, *Langlands Correspondence for Loop Groups*, §1.3, for continuously
+* E. Frenkel, _Langlands Correspondence for Loop Groups_, §1.3, for continuously
   linearly split central extensions of formal loop algebras.
 -/
 

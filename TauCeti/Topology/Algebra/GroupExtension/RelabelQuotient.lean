@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Topology.Algebra.GroupExtension.Cohomology
 
+set_option doc.verso true
+
 /-!
 # The class of an extension under quotient relabelling
 
@@ -16,12 +18,13 @@ equivalence. Thus the class generates cohomology before relabelling exactly when
 does afterwards. This allows the class of an arithmetic extension to be read over
 a finite Galois group instead of a quotient of the absolute Galois group.
 
-The comparison uses `ContCohomology.explicitMap2Equiv` and the section-independent
-extension class of `GroupExtension.contCohomologyClass_eq`.
+The comparison uses
+{name (full := TauCeti.ContCohomology.explicitMap2Equiv)}`ContCohomology.explicitMap2Equiv` and the
+section-independent extension class of {name}`GroupExtension.contCohomologyClass_eq`.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   Chapter I, §2 and the proof of (7.4.1).
 -/
 

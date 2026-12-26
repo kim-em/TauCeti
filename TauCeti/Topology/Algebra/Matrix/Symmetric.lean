@@ -14,21 +14,24 @@ import Mathlib.Tactic.Abel
 import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths and limits of symmetric matrices
 
 The catenation and the reversal of paths of symmetric matrices consist of symmetric matrices
-(`Matrix.isSymm_path_trans`, `Matrix.isSymm_path_symm`), and so does the straight-line path between
-two symmetric matrices with entries in a real topological vector space
-(`Matrix.isSymm_segment`).
+({forward}`Matrix.isSymm_path_trans`, {forward}`Matrix.isSymm_path_symm`), and so does the
+straight-line path between two symmetric matrices with entries in a real topological vector space
+({forward}`Matrix.isSymm_segment`).
 
 For eventually symmetric matrices, finitely many quadratic evaluations determine the limit
-(`Matrix.tendsto_of_isSymm_of_tendsto_dotProduct_mulVec_add_sub`). If every quadratic form
+({forward}`Matrix.tendsto_of_isSymm_of_tendsto_dotProduct_mulVec_add_sub`). If every quadratic form
 converges, the matrices converge without a prescribed limit
-(`Matrix.exists_tendsto_of_forall_tendsto_dotProduct_mulVec`). For real matrices with
+({forward}`Matrix.exists_tendsto_of_forall_tendsto_dotProduct_mulVec`). For real matrices with
 positive semidefinite increments it suffices that each quadratic form is bounded above
-(`Matrix.exists_tendsto_of_posSemidef_succ_sub`).
+({forward}`Matrix.exists_tendsto_of_posSemidef_succ_sub`).
 -/
 
 public section
@@ -87,7 +90,7 @@ theorem tendsto_of_isSymm_of_tendsto_dotProduct_mulVec_add_sub {α R : Type*}
 open Filter Topology in
 /-- An eventually symmetric family of matrices converges if all its quadratic forms converge.
 The coefficient ring need not be commutative. It suffices that subtraction is continuous
-and `2` is a unit. -/
+and $`2` is a unit. -/
 theorem exists_tendsto_of_forall_tendsto_dotProduct_mulVec {α R : Type*} [Fintype n]
     [Ring R] [TopologicalSpace R] [ContinuousSub R] {l : Filter α}
     {V : α → Matrix n n R} (h₂ : IsUnit (2 : R)) (hv : ∀ᶠ j in l, (V j).IsSymm)

@@ -25,70 +25,87 @@ import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.LinearAlgebra.Determinant.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.DetSign
 import TauCeti.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinants of continuous linear maps: relative determinants and the cofactor contraction
 
-For continuous linear equivalences `T U : M ≃L[R] N` and a continuous linear map `S : M →L[R] N`,
-the determinants on `M` of `T⁻¹ ∘ U`, `U⁻¹ ∘ S` and `T⁻¹ ∘ S` satisfy
-`det (T⁻¹ ∘ U) * det (U⁻¹ ∘ S) = det (T⁻¹ ∘ S)`, and for endomorphisms `A` of `M` and `B` of `N`,
-`det (T⁻¹ ∘ B ∘ S ∘ A) = det B * det (T⁻¹ ∘ S) * det A`. These relative determinants compare the
-volumes of the images of a fixed body under maps into `N` without choosing a volume on `N`.
+For continuous linear equivalences $`T, U` from $`M` to $`N` and a continuous linear map $`S` from
+$`M` to $`N`, the determinants on $`M` of $`T^{-1} \circ U`, $`U^{-1} \circ S` and $`T^{-1} \circ S`
+satisfy $`\det (T^{-1} \circ U) \cdot \det (U^{-1} \circ S) = \det (T^{-1} \circ S)`, and for
+endomorphisms $`A` of $`M` and $`B` of $`N`,
+$`\det (T^{-1} \circ B \circ S \circ A) = \det B \cdot \det (T^{-1} \circ S) \cdot \det A`. These
+relative determinants compare the volumes of the images of a fixed body under maps into $`N` without
+choosing a volume on $`N`.
 
-For a continuous linear automorphism `L` of `ι → R`, write `(L⁻¹)ⱼᵢ = L.symm (Pi.single i 1) j`
-for the `(j, i)` entry of the matrix of `L⁻¹`, so that `det L • L⁻¹` is the cofactor (adjugate)
-matrix of `L`. Contracting a family of continuous linear maps `F' i` precomposed with `L` against
-this matrix and taking the trace recovers `det L` times the trace of `F'`:
+For a continuous linear automorphism $`L` of $`\iota \to R`, write
+$`(L^{-1})_{ji} = L^{-1}(\operatorname{Pi.single}(i, 1))(j)` for the $`(j, i)` entry of the matrix
+of $`L^{-1}`, so that $`\det L \cdot L^{-1}` is the cofactor (adjugate) matrix of $`L`. Contracting
+a family of continuous linear maps $`F'(i)` precomposed with $`L` against this matrix and taking the
+trace recovers $`\det L` times the trace of $`F'`:
 
-`∑ j, (det L • ∑ i, (L⁻¹)ⱼᵢ • F' i ∘ L) (Pi.single j 1) = det L • ∑ i, F' i (Pi.single i 1)`,
+$$`\sum_j \Bigl(\det L \cdot \sum_i (L^{-1})_{ji} \cdot (F'(i) \circ L)\Bigr)(\operatorname{Pi.single}(j, 1)) = \det L \cdot \sum_i F'(i)(\operatorname{Pi.single}(i, 1))`
 
-because `∑ j, (L⁻¹)ⱼᵢ • L (Pi.single j 1) = L (L⁻¹ (Pi.single i 1)) = Pi.single i 1`. With `F' i`
-the derivative of the `i`-th component of a flux field, this is the pointwise Piola identity of
-the affine cofactor pullback, `ContinuousLinearEquiv.sum_fderiv_affineFluxPullback`.
+because
+$`\sum_j (L^{-1})_{ji} \cdot L(\operatorname{Pi.single}(j, 1)) = L(L^{-1}(\operatorname{Pi.single}(i, 1))) = \operatorname{Pi.single}(i, 1)`.
+With $`F'(i)` the derivative of the $`i`-th component of a flux field, this is the pointwise Piola
+identity of the affine cofactor pullback,
+{name (scope := "TauCeti.MeasureTheory.Integral.DivergenceTheorem.Affine")}`ContinuousLinearEquiv.sum_fderiv_affineFluxPullback`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.det_id`, `ContinuousLinearMap.det_one`, `ContinuousLinearMap.det_comp`,
-  `ContinuousLinearMap.det_mul`, `ContinuousLinearMap.det_smul`, `ContinuousLinearMap.det_piMap`,
-  `ContinuousLinearMap.det_prodMap`: the determinant of the identity, of a composition or product,
-  of a scalar multiple, of a coordinatewise endomorphism of a finite dependent product and of a
-  product of two endomorphisms.
-* `ContinuousLinearMap.det_fst_prod_smul_snd`: the map `(x, y) ↦ (x, c • y)` on `M × M'` has
-  determinant `c ^ finrank R M'`.
-* `ContinuousLinearMap.det_conj`: conjugating by a continuous linear equivalence preserves the
+* {forward}`ContinuousLinearMap.det_id`, {forward}`ContinuousLinearMap.det_one`,
+  {forward}`ContinuousLinearMap.det_comp`, {forward}`ContinuousLinearMap.det_mul`,
+  {forward}`ContinuousLinearMap.det_smul`, {forward}`ContinuousLinearMap.det_piMap`,
+  {forward}`ContinuousLinearMap.det_prodMap`: the determinant of the identity, of a composition or
+  product, of a scalar multiple, of a coordinatewise endomorphism of a finite dependent product and
+  of a product of two endomorphisms.
+* {forward}`ContinuousLinearMap.det_fst_prod_smul_snd`: the map $`(x, y) \mapsto (x, c \cdot y)` on
+  $`M \times M'` has determinant $`c^{\operatorname{finrank}_R M'}`.
+* {forward}`ContinuousLinearMap.det_conj`: conjugating by a continuous linear equivalence preserves
+  the determinant.
+* {forward}`ContinuousLinearMap.det_one_sub_comp_comm`: Sylvester's identity
+  $`\det (1 - X \circ Y) = \det (1 - Y \circ X)` for continuous linear maps between free modules of
+  finite rank, read from {name}`LinearMap.det_one_sub_comp_comm`.
+* {forward}`ContinuousLinearEquiv.det_coe_ne_zero`: a continuous linear automorphism has nonzero
   determinant.
-* `ContinuousLinearMap.det_one_sub_comp_comm`: Sylvester's identity
-  `det (1 - X ∘L Y) = det (1 - Y ∘L X)` for continuous linear maps between free modules of finite
-  rank, read from `LinearMap.det_one_sub_comp_comm`.
-* `ContinuousLinearEquiv.det_coe_ne_zero`: a continuous linear automorphism has nonzero
+* {forward}`ContinuousLinearMap.sign_det_one_sub_prodMap_of_not_hasEigenvalue`,
+  {forward}`ContinuousLinearMap.det_one_sub_prodMap_ne_zero_of_not_hasEigenvalue`: for $`S` with no
+  real eigenvalue in $`[0, 1]` and $`N` with no real eigenvalue $`\mu \ge 1`,
+  $`\operatorname{sgn} \det (1 - S \times N) = (-1)^{\dim V} \cdot \operatorname{sgn} \det S`, and
+  this determinant is nonzero.
+* {forward}`ContinuousLinearEquiv.det_piCongrRight`, {forward}`ContinuousLinearEquiv.det_negCoord`:
+  the determinants of a coordinatewise continuous linear equivalence and of a single-coordinate
+  negation.
+* {forward}`ContinuousLinearMap.exists_le_norm_det_id_sub_smul`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, the second-order lower bound
+  $`1 - \delta \operatorname{re}(\operatorname{trace} H) - P \delta^2 \le \|\det (1 - \delta H)\|`
+  for $`0 \le \delta \le 1`.
+* {forward}`ContinuousLinearMap.det_one_add_ne_zero`: $`\det (1 + T) \ne 0` when $`\|T\| < 1`, over
+  a nontrivially normed field.
+* {forward}`ContinuousLinearMap.normalizeDet`, {forward}`ContinuousLinearMap.det_normalizeDet`: on
+  an $`n`-dimensional real space, the rescaling $`(\det A)^{-1/n} A`, of determinant one when
+  $`\det A > 0`; it fixes the maps of determinant one and is continuous on the maps of positive
   determinant.
-* `ContinuousLinearMap.sign_det_one_sub_prodMap_of_not_hasEigenvalue`,
-  `ContinuousLinearMap.det_one_sub_prodMap_ne_zero_of_not_hasEigenvalue`: for `S` with no real
-  eigenvalue in `[0, 1]` and `N` with no real eigenvalue `μ ≥ 1`,
-  `sgn det (1 - S × N) = (-1) ^ (dim V) * sgn det S`, and this determinant is nonzero.
-* `ContinuousLinearEquiv.det_piCongrRight`, `ContinuousLinearEquiv.det_negCoord`: the determinants
-  of a coordinatewise continuous linear equivalence and of a single-coordinate negation.
-* `ContinuousLinearMap.exists_le_norm_det_id_sub_smul`: over `ℝ` or `ℂ`, the second-order lower
-  bound `1 - δ re (trace H) - P δ² ≤ ‖det (1 - δ H)‖` for `0 ≤ δ ≤ 1`.
-* `ContinuousLinearMap.det_one_add_ne_zero`: `det (1 + T) ≠ 0` when `‖T‖ < 1`, over a
-  nontrivially normed field.
-* `ContinuousLinearMap.normalizeDet`, `ContinuousLinearMap.det_normalizeDet`: on an
-  `n`-dimensional real space, the rescaling `(det A)^(-1/n) A`, of determinant one when
-  `det A > 0`; it fixes the maps of determinant one and is continuous on the maps of positive
-  determinant.
-* `IsCompact.exists_pos_forall_dist_lt_normalizeDet`: near a compact set of maps of determinant
-  one, the determinant is positive and `normalizeDet` moves maps by less than any given `ε`.
-* `ContinuousLinearMap.isUnit_iff_isUnit_det`, `ContinuousLinearMap.isInvertible_iff_isUnit_det`:
-  over a complete field, a continuous linear endomorphism of a finite-dimensional space is a unit,
-  or equivalently invertible, exactly when its determinant is a unit.
-* `TauCeti.det_pos_of_continuous_of_forall_det_ne_zero`: a continuous family of endomorphisms of a
-  real normed space over a preconnected space with nonvanishing determinants has positive
-  determinants if one of them is positive; for instance the Jacobian determinants of a continuous
-  path of diffeomorphisms starting at the identity are positive.
-* `ContinuousLinearEquiv.det_symm_comp_mul_det_symm_comp`: relative determinants multiply.
-* `ContinuousLinearEquiv.det_symm_comp_comp_comp`: composing with endomorphisms on either side
-  multiplies the relative determinant by their determinants.
-* `ContinuousLinearEquiv.sum_cofactor_comp_apply_single`: the cofactor contraction identity.
+* {forward}`IsCompact.exists_pos_forall_dist_lt_normalizeDet`: near a compact set of maps of
+  determinant one, the determinant is positive and
+  {forward (full := ContinuousLinearMap.normalizeDet)}`normalizeDet` moves maps by less than any
+  given $`\varepsilon`.
+* {forward}`ContinuousLinearMap.isUnit_iff_isUnit_det`,
+  {forward}`ContinuousLinearMap.isInvertible_iff_isUnit_det`: over a complete field, a continuous
+  linear endomorphism of a finite-dimensional space is a unit, or equivalently invertible, exactly
+  when its determinant is a unit.
+* {forward}`TauCeti.det_pos_of_continuous_of_forall_det_ne_zero`: a continuous family of
+  endomorphisms of a real normed space over a preconnected space with nonvanishing determinants has
+  positive determinants if one of them is positive; for instance the Jacobian determinants of a
+  continuous path of diffeomorphisms starting at the identity are positive.
+* {forward}`ContinuousLinearEquiv.det_symm_comp_mul_det_symm_comp`: relative determinants multiply.
+* {forward}`ContinuousLinearEquiv.det_symm_comp_comp_comp`: composing with endomorphisms on either
+  side multiplies the relative determinant by their determinants.
+* {forward}`ContinuousLinearEquiv.sum_cofactor_comp_apply_single`: the cofactor contraction
+  identity.
 -/
 
 public section
@@ -102,7 +119,7 @@ variable {R M : Type*} [CommRing R] [TopologicalSpace M] [AddCommGroup M] [Modul
 theorem det_id : (ContinuousLinearMap.id R M).det = 1 :=
   LinearMap.det_id
 
-/-- The identity `1` has determinant one. -/
+/-- The identity $`1` has determinant one. -/
 @[simp]
 theorem det_one : (1 : M →L[R] M).det = 1 :=
   det_id
@@ -117,7 +134,8 @@ theorem det_comp (f g : M →L[R] M) : (f ∘L g).det = f.det * g.det :=
 theorem det_mul (f g : M →L[R] M) : (f * g).det = f.det * g.det :=
   det_comp f g
 
-/-- Multiplying a map by a scalar `c` multiplies its determinant by `c ^ finrank R M`. -/
+/-- Multiplying a map by a scalar {lean}`c` multiplies its determinant by
+{lean}`c ^ Module.finrank R M`. -/
 @[simp]
 theorem det_smul [ContinuousConstSMul R M] [Module.Free R M] (c : R) (f : M →L[R] M) :
     (c • f).det = c ^ Module.finrank R M * f.det :=
@@ -140,8 +158,8 @@ theorem det_prodMap {M' : Type*} [TopologicalSpace M'] [AddCommGroup M'] [Module
     (f : M →L[R] M) (f' : M' →L[R] M') : (f.prodMap f').det = f.det * f'.det := by
   rw [det, coe_prodMap, LinearMap.det_prodMap]
 
-/-- The map `(x, y) ↦ (x, c • y)` on a product of finite free modules has determinant
-`c ^ finrank R M'`. -/
+/-- The map $`(x, y) \mapsto (x, c \cdot y)` on a product of finite free modules has determinant
+$`c^{\operatorname{finrank}_R M'}`. -/
 theorem det_fst_prod_smul_snd {M' : Type*} [TopologicalSpace M'] [AddCommGroup M'] [Module R M']
     [ContinuousConstSMul R M'] [Module.Free R M] [Module.Finite R M] [Module.Free R M']
     [Module.Finite R M'] (c : R) :
@@ -158,9 +176,10 @@ theorem det_conj {N : Type*} [TopologicalSpace N] [AddCommGroup N] [Module R N] 
     (e : M ≃L[R] N) : ((e : M →L[R] N) ∘L f ∘L (e.symm : N →L[R] M)).det = f.det :=
   LinearMap.det_conj (f : M →ₗ[R] M) e.toLinearEquiv
 
-/-- **Sylvester's determinant identity** for continuous linear maps: for `X : N →L[R] M` and
-`Y : M →L[R] N` between free modules of finite rank, `det (1 - X ∘L Y) = det (1 - Y ∘L X)`. This is
-`LinearMap.det_one_sub_comp_comm` for the underlying linear maps. -/
+/-- *Sylvester's determinant identity* for continuous linear maps: for {lean}`X : N →L[R] M` and
+{lean}`Y : M →L[R] N` between free modules of finite rank,
+{lean}`det (1 - X ∘L Y) = det (1 - Y ∘L X)`. This is {name}`LinearMap.det_one_sub_comp_comm` for the
+underlying linear maps. -/
 theorem det_one_sub_comp_comm [IsTopologicalAddGroup M] [Module.Free R M] [Module.Finite R M]
     {N : Type*} [TopologicalSpace N] [AddCommGroup N] [IsTopologicalAddGroup N] [Module R N]
     [Module.Free R N] [Module.Finite R N] (X : N →L[R] M) (Y : M →L[R] N) :
@@ -178,10 +197,10 @@ variable {V W : Type*} [TopologicalSpace V] [AddCommGroup V] [IsTopologicalAddGr
   [IsTopologicalAddGroup W] [Module ℝ W] [FiniteDimensional ℝ W]
   {S : V →L[ℝ] V} {N : W →L[ℝ] W}
 
-/-- **The sign of `det (1 - A)` at an expanding-contracting splitting**, for continuous linear
-maps: if `S` has no real eigenvalue in `[0, 1]` and `N` no real eigenvalue `μ ≥ 1`, then
-`sign det (1 - S × N) = (-1)^(dim V) sign det S`. This is
-`LinearMap.sign_det_one_sub_prodMap_of_not_hasEigenvalue` for the underlying linear maps. -/
+/-- *The sign of $`\det (1 - A)` at an expanding-contracting splitting*, for continuous linear maps:
+if {lean}`S` has no real eigenvalue in $`[0, 1]` and {lean}`N` no real eigenvalue $`\mu \ge 1`, then
+$`\operatorname{sign} \det (1 - S \times N) = (-1)^{\dim V} \operatorname{sign} \det S`. This is
+{name}`LinearMap.sign_det_one_sub_prodMap_of_not_hasEigenvalue` for the underlying linear maps. -/
 theorem sign_det_one_sub_prodMap_of_not_hasEigenvalue
     (hS : ∀ μ ∈ Icc (0 : ℝ) 1, ¬ Module.End.HasEigenvalue (S : Module.End ℝ V) μ)
     (hN : ∀ μ : ℝ, 1 ≤ μ → ¬ Module.End.HasEigenvalue (N : Module.End ℝ W) μ) :
@@ -189,9 +208,10 @@ theorem sign_det_one_sub_prodMap_of_not_hasEigenvalue
   rw [det, det, toLinearMap_sub, toLinearMap_one, coe_prodMap]
   exact LinearMap.sign_det_one_sub_prodMap_of_not_hasEigenvalue hS hN
 
-/-- Under the hypotheses of `ContinuousLinearMap.sign_det_one_sub_prodMap_of_not_hasEigenvalue`,
-`1 - S × N` is invertible. This is `LinearMap.det_one_sub_prodMap_ne_zero_of_not_hasEigenvalue`
-for the underlying linear maps. -/
+/-- Under the hypotheses of
+{name}`ContinuousLinearMap.sign_det_one_sub_prodMap_of_not_hasEigenvalue`, $`1 - S \times N` is
+invertible. This is {name}`LinearMap.det_one_sub_prodMap_ne_zero_of_not_hasEigenvalue` for the
+underlying linear maps. -/
 theorem det_one_sub_prodMap_ne_zero_of_not_hasEigenvalue
     (hS : ∀ μ ∈ Icc (0 : ℝ) 1, ¬ Module.End.HasEigenvalue (S : Module.End ℝ V) μ)
     (hN : ∀ μ : ℝ, 1 ≤ μ → ¬ Module.End.HasEigenvalue (N : Module.End ℝ W) μ) :
@@ -208,8 +228,9 @@ open RCLike Set
 variable {𝕜 E : Type*} [RCLike 𝕜] [TopologicalSpace E] [AddCommGroup E] [Module 𝕜 E]
   [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E] [FiniteDimensional 𝕜 E]
 
-/-- A second-order lower bound for `‖det (1 - δ H)‖` on `0 ≤ δ ≤ 1`, from the expansion
-`det (1 + r M) = 1 + r trace M + O(r²)` of `Matrix.det_one_add_smul`. -/
+/-- A second-order lower bound for $`\|\det (1 - \delta H)\|` on $`0 \le \delta \le 1`, from the
+expansion $`\det (1 + r M) = 1 + r \operatorname{trace} M + O(r^2)` of
+{name}`Matrix.det_one_add_smul`. -/
 theorem exists_le_norm_det_id_sub_smul (H : E →L[𝕜] E) :
     ∃ P : ℝ, ∀ δ ∈ Icc (0 : ℝ) 1,
       1 - δ * re (LinearMap.trace 𝕜 E H) - P * δ ^ 2 ≤
@@ -252,8 +273,8 @@ section NormLtOne
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [FiniteDimensional 𝕜 E]
 
-/-- An endomorphism within operator-norm distance `1` of the identity has nonzero determinant: if
-`‖T‖ < 1`, then `1 + T` is injective, since `x + T x = 0` forces `‖x‖ ≤ ‖T‖ ‖x‖`. -/
+/-- An endomorphism within operator-norm distance $`1` of the identity has nonzero determinant: if
+$`\|T\| < 1`, then $`1 + T` is injective, since $`x + T(x) = 0` forces $`\|x\| \le \|T\| \|x\|`. -/
 theorem det_one_add_ne_zero {T : E →L[𝕜] E} (hT : ‖T‖ < 1) : (1 + T).det ≠ 0 := by
   rw [Ne, LinearMap.det_eq_zero_iff_ker_ne_bot, not_not, LinearMap.ker_eq_bot']
   intro x hx
@@ -283,17 +304,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 open Module
 
-/-- The rescaling `(det A)^(-1/n) A` of an endomorphism `A` of an `n`-dimensional real space, of
-determinant one when `det A > 0` (`ContinuousLinearMap.det_normalizeDet`). -/
+/-- The rescaling $`(\det A)^{-1/n} A` of an endomorphism {lean}`A` of an $`n`-dimensional real
+space, of determinant one when {lean}`det A > 0` ({forward}`ContinuousLinearMap.det_normalizeDet`).
+-/
 noncomputable def normalizeDet (A : E →L[ℝ] E) : E →L[ℝ] E :=
   (A.det ^ (-(finrank ℝ E : ℝ)⁻¹)) • A
 
-/-- Unfolds `normalizeDet`. -/
+/-- Unfolds {name}`normalizeDet`. -/
 theorem normalizeDet_def (A : E →L[ℝ] E) :
     normalizeDet A = (A.det ^ (-(finrank ℝ E : ℝ)⁻¹)) • A := by
   rw [normalizeDet]
 
-/-- `normalizeDet` fixes the maps of determinant one. -/
+/-- {name}`normalizeDet` fixes the maps of determinant one. -/
 @[simp]
 theorem normalizeDet_of_det_eq_one {A : E →L[ℝ] E} (h : A.det = 1) : normalizeDet A = A := by
   simp [normalizeDet, h]
@@ -306,7 +328,7 @@ theorem det_normalizeDet {A : E →L[ℝ] E} (h : 0 < A.det) : (normalizeDet A).
   rw [normalizeDet, det_smul, ← Real.rpow_natCast, ← Real.rpow_mul h.le, neg_mul,
     inv_mul_cancel₀ (Nat.cast_ne_zero.2 hn), Real.rpow_neg_one, inv_mul_cancel₀ h.ne']
 
-/-- `normalizeDet` is continuous on the maps of positive determinant. -/
+/-- {name}`normalizeDet` is continuous on the maps of positive determinant. -/
 theorem continuousOn_normalizeDet :
     ContinuousOn (normalizeDet : (E →L[ℝ] E) → E →L[ℝ] E) {A | 0 < A.det} :=
   (continuous_det.continuousOn.rpow_const fun _ hA ↦ Or.inl (ne_of_gt hA)).smul continuousOn_id
@@ -328,8 +350,8 @@ section Relative
 variable {R M N : Type*} [CommRing R] [TopologicalSpace M] [AddCommGroup M] [Module R M]
   [TopologicalSpace N] [AddCommGroup N] [Module R N]
 
-/-- Determinants relative to equivalences `M ≃L[R] N` multiply: comparing `S` with `T` is
-comparing `U` with `T` and then `S` with `U`. -/
+/-- Determinants relative to equivalences {lean}`M ≃L[R] N` multiply: comparing {lean}`S` with
+{lean}`T` is comparing {lean}`U` with {lean}`T` and then {lean}`S` with {lean}`U`. -/
 theorem det_symm_comp_mul_det_symm_comp (T U : M ≃L[R] N) (S : M →L[R] N) :
     ((T.symm : N →L[R] M).comp (U : M →L[R] N)).det * ((U.symm : N →L[R] M).comp S).det =
       ((T.symm : N →L[R] M).comp S).det := by
@@ -340,9 +362,10 @@ theorem det_symm_comp_mul_det_symm_comp (T U : M ≃L[R] N) (S : M →L[R] N) :
   rw [← h]
   simp only [ContinuousLinearMap.det, ContinuousLinearMap.toLinearMap_comp, LinearMap.det_comp]
 
-/-- The determinant of `S : M → N` relative to `T : M ≃L[R] N` is multiplicative under composition
-with endomorphisms on either side: for `A : M →L[R] M` and `B : N →L[R] N`, the determinant of
-`B ∘ S ∘ A` relative to `T` is `det B * det (T⁻¹ ∘ S) * det A`. -/
+/-- The determinant of $`S : M \to N` relative to {lean}`T : M ≃L[R] N` is multiplicative under
+composition with endomorphisms on either side: for {lean}`A : M →L[R] M` and {lean}`B : N →L[R] N`,
+the determinant of $`B \circ S \circ A` relative to {lean}`T` is
+$`\det B \cdot \det (T^{-1} \circ S) \cdot \det A`. -/
 theorem det_symm_comp_comp_comp (T : M ≃L[R] N) (B : N →L[R] N) (S : M →L[R] N)
     (A : M →L[R] M) :
     ((T.symm : N →L[R] M).comp (B.comp (S.comp A))).det =
@@ -365,9 +388,10 @@ variable {ι R M : Type*} [Fintype ι] [DecidableEq ι] [CommRing R] [Topologica
   [AddCommGroup M] [Module R M] [TopologicalSpace M] [ContinuousAdd M] [ContinuousConstSMul R M]
 
 /-- The cofactor contraction identity: the trace of the cofactor transform
-`det L • ∑ i, (L⁻¹)ⱼᵢ • (F' i ∘ L)` of a family `F'` of continuous linear maps is `det L` times
-the trace `∑ i, F' i (Pi.single i 1)`, as
-`∑ j, (L⁻¹)ⱼᵢ • L (Pi.single j 1) = L (L⁻¹ (Pi.single i 1)) = Pi.single i 1`. -/
+$`\det L \cdot \sum_i (L^{-1})_{ji} \cdot (F'(i) \circ L)` of a family {lean}`F'` of continuous
+linear maps is $`\det L` times the trace {lean}`∑ i, F' i (Pi.single i 1)`, as
+$`\sum_j (L^{-1})_{ji} \cdot L(\operatorname{Pi.single}(j, 1)) = L(L^{-1}(\operatorname{Pi.single}(i, 1))) = \operatorname{Pi.single}(i, 1)`.
+-/
 theorem sum_cofactor_comp_apply_single (L : (ι → R) ≃L[R] (ι → R))
     (F' : ι → (ι → R) →L[R] M) :
     ∑ j, (LinearMap.det (L : (ι → R) →ₗ[R] ι → R) •
@@ -403,8 +427,8 @@ theorem det_piCongrRight [Fintype ι] {N : ι → Type*}
     simp
   rw [h, LinearMap.det_piMap]
 
-/-- Negating the `k`-th factor of a finite dependent product has determinant
-`(-1) ^ finrank R (N k)`. -/
+/-- Negating the {lean}`k`-th factor of a finite dependent product has determinant
+{lean}`(-1 : R) ^ Module.finrank R (N k)`. -/
 theorem det_negCoord [Finite ι] [DecidableEq ι] {N : ι → Type*}
     [∀ i, TopologicalSpace (N i)] [∀ i, AddCommGroup (N i)] [∀ i, Module R (N i)]
     [∀ i, ContinuousNeg (N i)] [∀ i, Module.Free R (N i)] [∀ i, Module.Finite R (N i)] (k : ι) :
@@ -425,7 +449,7 @@ theorem det_negCoord [Finite ι] [DecidableEq ι] {N : ι → Type*}
   · intro hk
     exact absurd (Finset.mem_univ k) hk
 
-/-- Negating the `k`-th coordinate of `ι → R` has determinant `-1`. -/
+/-- Negating the {lean}`k`-th coordinate of $`\iota \to R` has determinant $`-1`. -/
 @[simp]
 theorem det_negCoord_ring [Finite ι] [DecidableEq ι] [TopologicalSpace R] [ContinuousNeg R]
     (k : ι) :
@@ -438,7 +462,7 @@ end ContinuousLinearEquiv
 
 open ContinuousLinearMap in
 /-- Near a compact set of determinant-one maps, the determinant is positive and the
-normalization to determinant one moves by less than any prescribed `ε`. -/
+normalization to determinant one moves by less than any prescribed {lean}`ε`. -/
 theorem IsCompact.exists_pos_forall_dist_lt_normalizeDet {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {K : Set (E →L[ℝ] E)} (hK : IsCompact K) (hdet : ∀ A ∈ K, A.det = 1)
     {ε : ℝ} (hε : 0 < ε) :
@@ -454,10 +478,10 @@ theorem IsCompact.exists_pos_forall_dist_lt_normalizeDet {E : Type*} [NormedAddC
 
 namespace TauCeti
 
-/-- **Determinants along a family without crossings keep their sign.** If `A(x)` is a continuous
-family of continuous endomorphisms of a real normed space `V`, over a preconnected space, whose
-determinants never vanish, and `det A(x₀) > 0`, then `det A(x) > 0` for every `x`, by the
-intermediate value theorem. -/
+/-- *Determinants along a family without crossings keep their sign.* If $`A(x)` is a continuous
+family of continuous endomorphisms of a real normed space {lean}`V`, over a preconnected space,
+whose determinants never vanish, and $`\det A(x_0) > 0`, then $`\det A(x) > 0` for every {lean}`x`,
+by the intermediate value theorem. -/
 theorem det_pos_of_continuous_of_forall_det_ne_zero {V X : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] [TopologicalSpace X] [PreconnectedSpace X] {A : X → V →L[ℝ] V}
     (hA : Continuous A) (hne : ∀ x, (A x).det ≠ 0) {x₀ : X} (h₀ : 0 < (A x₀).det) (x : X) :

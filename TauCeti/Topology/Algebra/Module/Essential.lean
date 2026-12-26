@@ -8,61 +8,72 @@ module
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.MulOpposite
 import TauCeti.Topology.Algebra.Module.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Essential submodules of continuous operator-valued linear maps
 
-Let `𝕜` be a normed field, `A` a topological `𝕜`-module, and `E` a topological `𝕜`-vector space
-(with `E →L[𝕜] E` carrying the topology of bounded convergence, which agrees with the operator
-norm topology on seminormed spaces). Given a continuous linear map `M : A →L[𝕜] E →L[𝕜] E` into
-the bounded-convergence operator space — note that this curried type does not assume joint
-continuity of the uncurried map `(a, x) ↦ M a x` — its *essential submodule* is the closed linear
-span `ContinuousLinearMap.essentialSubmodule M = closure (span (M · ·))`; for two such maps
-`L, R : A →L[𝕜] E →L[𝕜] E`, the two-sided essential submodule is
-`ContinuousLinearMap.essentialBimoduleSubmodule L R = closure (span (L · (R · ·)))`.
+Let $`\mathbb{k}` be a normed field, $`A` a topological $`\mathbb{k}`-module, and $`E` a topological
+$`\mathbb{k}`-vector space (with the space of continuous $`\mathbb{k}`-linear maps from $`E` to $`E`
+carrying the topology of bounded convergence, which agrees with the operator norm topology on
+seminormed spaces). Given a continuous linear map $`M` from $`A` to the space of continuous
+$`\mathbb{k}`-linear endomorphisms of $`E` into the bounded-convergence operator space — note that
+this curried type does not assume joint continuity of the uncurried map $`(a, x) \mapsto M a x` —
+its _essential submodule_ is the closed linear span
+{forward}`ContinuousLinearMap.essentialSubmodule`
+$`M = \operatorname{closure}(\operatorname{span}(M \cdot \cdot))`; for two such maps
+$`L, R`, the two-sided essential submodule is
+{forward}`ContinuousLinearMap.essentialBimoduleSubmodule`
+$`L\ R = \operatorname{closure}(\operatorname{span}(L \cdot (R \cdot \cdot)))`.
 
 This file develops the purely topological core: universal properties, invariance under commuting
-continuous endomorphisms and under `L` and `R`, symmetry and `⊤`-characterization for pointwise
-commuting maps, preservation under precomposition with `MulOpposite.unop` and with continuous
-linear maps of dense range, and membership of limits `M e z → z` along a proper filter. Normed
-restriction and bounded approximate-identity results live in
-`TauCeti.Analysis.Normed.Module.Essential`.
+continuous endomorphisms and under $`L` and $`R`, symmetry and $`\top`-characterization for
+pointwise commuting maps, preservation under precomposition with {name}`MulOpposite.unop` and with
+continuous linear maps of dense range, and membership of limits $`M e z \to z` along a proper
+filter. Normed restriction and bounded approximate-identity results live in
+{module -checked}`TauCeti.Analysis.Normed.Module.Essential`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.essentialSubmodule`: the closed linear span of `M · ·` for a continuous
-  linear map `M : A →L[𝕜] E →L[𝕜] E` into the bounded-convergence operator space.
-* `ContinuousLinearMap.essentialBimoduleSubmodule`: the closed linear span of `L · (R · ·)` for
-  two continuous linear maps `L, R : A →L[𝕜] E →L[𝕜] E` into the bounded-convergence operator
-  space.
+* {forward}`ContinuousLinearMap.essentialSubmodule`: the closed linear span of $`M \cdot \cdot` for
+  a continuous linear map $`M` from $`A` to the space of continuous $`\mathbb{k}`-linear
+  endomorphisms of $`E` into the bounded-convergence operator space.
+* {forward}`ContinuousLinearMap.essentialBimoduleSubmodule`: the closed linear span of
+  $`L \cdot (R \cdot \cdot)` for two continuous linear maps $`L, R` from $`A` to the space of
+  continuous $`\mathbb{k}`-linear endomorphisms of $`E` into the bounded-convergence operator space.
 
 ## Main results
 
-* `ContinuousLinearMap.essentialSubmodule_le_iff` and
-  `ContinuousLinearMap.essentialBimoduleSubmodule_le_iff`: universal properties of
-  `essentialSubmodule` and `essentialBimoduleSubmodule`.
-* `ContinuousLinearMap.apply_mem_essentialSubmodule` and
-  `ContinuousLinearMap.apply_mem_essentialSubmodule_of_comm`: invariance of `M.essentialSubmodule`
-  under `M` and under any continuous endomorphism commuting with `M`.
-* `ContinuousLinearMap.essentialBimoduleSubmodule_comm` and
-  `ContinuousLinearMap.essentialBimoduleSubmodule_eq_top_iff`: symmetry and `⊤`-characterization
-  for pointwise commuting maps.
-* `ContinuousLinearMap.apply_left_apply_right_mem_essentialBimoduleSubmodule`,
-  `ContinuousLinearMap.apply_left_mem_essentialBimoduleSubmodule_of_mem_right`,
-  `ContinuousLinearMap.apply_right_mem_essentialBimoduleSubmodule_of_mem_left`,
-  `ContinuousLinearMap.apply_left_mem_essentialBimoduleSubmodule`, and
-  `ContinuousLinearMap.apply_right_mem_essentialBimoduleSubmodule`: generator membership,
+* {forward}`ContinuousLinearMap.essentialSubmodule_le_iff` and
+  {forward}`ContinuousLinearMap.essentialBimoduleSubmodule_le_iff`: universal properties of
+  {forward (full := ContinuousLinearMap.essentialSubmodule)}`essentialSubmodule` and
+  {forward (full := ContinuousLinearMap.essentialBimoduleSubmodule)}`essentialBimoduleSubmodule`.
+* {forward}`ContinuousLinearMap.apply_mem_essentialSubmodule` and
+  {forward}`ContinuousLinearMap.apply_mem_essentialSubmodule_of_comm`: invariance of
+  {forward}`ContinuousLinearMap.essentialSubmodule` of $`M` under $`M` and under any continuous
+  endomorphism commuting with $`M`.
+* {forward}`ContinuousLinearMap.essentialBimoduleSubmodule_comm` and
+  {forward}`ContinuousLinearMap.essentialBimoduleSubmodule_eq_top_iff`: symmetry and
+  $`\top`-characterization for pointwise commuting maps.
+* {forward}`ContinuousLinearMap.apply_left_apply_right_mem_essentialBimoduleSubmodule`,
+  {forward}`ContinuousLinearMap.apply_left_mem_essentialBimoduleSubmodule_of_mem_right`,
+  {forward}`ContinuousLinearMap.apply_right_mem_essentialBimoduleSubmodule_of_mem_left`,
+  {forward}`ContinuousLinearMap.apply_left_mem_essentialBimoduleSubmodule`, and
+  {forward}`ContinuousLinearMap.apply_right_mem_essentialBimoduleSubmodule`: generator membership,
   one-sided-to-two-sided entry, and invariance.
-* `ContinuousLinearMap.mem_essentialSubmodule_of_tendsto_apply`: pointwise convergence
-  `M e z → z` along a proper filter implies `z ∈ M.essentialSubmodule`.
-* `ContinuousLinearMap.essentialSubmodule_comp_of_denseRange` and
-  `ContinuousLinearMap.essentialBimoduleSubmodule_comp_of_denseRange`: preservation under
+* {forward}`ContinuousLinearMap.mem_essentialSubmodule_of_tendsto_apply`: pointwise convergence
+  $`M e z \to z` along a proper filter implies $`z` lying in
+  {forward}`ContinuousLinearMap.essentialSubmodule` of $`M`.
+* {forward}`ContinuousLinearMap.essentialSubmodule_comp_of_denseRange` and
+  {forward}`ContinuousLinearMap.essentialBimoduleSubmodule_comp_of_denseRange`: preservation under
   precomposition with a continuous linear map of dense range.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.9.
-* V. Runde, *Lectures on Amenability*, Springer, 2002, Proposition 2.1.5.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.9.
+* V. Runde, _Lectures on Amenability_, Springer, 2002, Proposition 2.1.5.
 -/
 
 public section
@@ -78,30 +89,30 @@ variable {𝕜 A E : Type*} [NormedField 𝕜]
   [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E]
   [ContinuousConstSMul 𝕜 E]
 
-/-- The essential submodule of a continuous linear map `M : A →L[𝕜] E →L[𝕜] E` into the
-bounded-convergence operator space (no joint continuity of `(a, x) ↦ M a x` is assumed), defined
-as the closed linear span of `{M a x | a : A, x : E}`. -/
+/-- The essential submodule of a continuous linear map {lean}`M : A →L[𝕜] E →L[𝕜] E` into the
+bounded-convergence operator space (no joint continuity of $`(a, x) \mapsto M a x` is assumed),
+defined as the closed linear span of {lean}`{M a x | (a : A) (x : E)}`. -/
 def essentialSubmodule (M : A →L[𝕜] E →L[𝕜] E) : Submodule 𝕜 E :=
   (span 𝕜 (Set.range fun p : A × E ↦ M p.1 p.2)).topologicalClosure
 
-/-- Unfolding lemma for `ContinuousLinearMap.essentialSubmodule`. -/
+/-- Unfolding lemma for {name}`ContinuousLinearMap.essentialSubmodule`. -/
 theorem essentialSubmodule_eq_topologicalClosure_span (M : A →L[𝕜] E →L[𝕜] E) :
     M.essentialSubmodule = (span 𝕜 (Set.range fun p : A × E ↦ M p.1 p.2)).topologicalClosure := by
   unfold essentialSubmodule
   rfl
 
-/-- The essential submodule of `M : A →L[𝕜] E →L[𝕜] E` is closed. -/
+/-- The essential submodule of {lean}`M : A →L[𝕜] E →L[𝕜] E` is closed. -/
 theorem isClosed_essentialSubmodule (M : A →L[𝕜] E →L[𝕜] E) :
     IsClosed (M.essentialSubmodule : Set E) :=
   isClosed_topologicalClosure _
 
-/-- Every image `M a x` lies in `M.essentialSubmodule`. -/
+/-- Every image {lean}`M a x` lies in {lean}`M.essentialSubmodule`. -/
 @[simp]
 theorem apply_mem_essentialSubmodule (M : A →L[𝕜] E →L[𝕜] E) (a : A) (x : E) :
     M a x ∈ M.essentialSubmodule :=
   le_topologicalClosure _ (subset_span ⟨(a, x), rfl⟩)
 
-/-- `M.essentialSubmodule` is the least closed submodule containing every value `M a x`. -/
+/-- {lean}`M.essentialSubmodule` is the least closed submodule containing every value $`M(a, x)`. -/
 theorem essentialSubmodule_le_iff {M : A →L[𝕜] E →L[𝕜] E} {p : Submodule 𝕜 E}
     (hp : IsClosed (p : Set E)) :
     M.essentialSubmodule ≤ p ↔ ∀ a x, M a x ∈ p :=
@@ -109,8 +120,8 @@ theorem essentialSubmodule_le_iff {M : A →L[𝕜] E →L[𝕜] E} {p : Submodu
     rw [essentialSubmodule_eq_topologicalClosure_span]
     exact topologicalClosure_minimal _ (span_le.2 (by rintro _ ⟨⟨a, x⟩, rfl⟩; exact h a x)) hp⟩
 
-/-- A continuous operator `T` commuting with `M` (`M a (T x) = T (M a x)`) leaves
-`M.essentialSubmodule` invariant. -/
+/-- A continuous operator {lean}`T` commuting with {lean}`M` ({lean}`∀ a x, M a (T x) = T (M a x)`)
+leaves {lean}`M.essentialSubmodule` invariant. -/
 theorem apply_mem_essentialSubmodule_of_comm {M : A →L[𝕜] E →L[𝕜] E} {T : E →L[𝕜] E}
     (hMT : ∀ a x, M a (T x) = T (M a x)) {x : E} (hx : x ∈ M.essentialSubmodule) :
     T x ∈ M.essentialSubmodule :=
@@ -121,13 +132,14 @@ theorem apply_mem_essentialSubmodule_of_comm {M : A →L[𝕜] E →L[𝕜] E} {
       exact apply_mem_essentialSubmodule M a (T y))
     hx
 
-/-- The two-sided essential submodule of two continuous linear maps `L, R : A →L[𝕜] E →L[𝕜] E`
-into the bounded-convergence operator space (no joint continuity of the uncurried maps is assumed),
-defined as the closed linear span of `{L a (R b x) | a b : A, x : E}`. -/
+/-- The two-sided essential submodule of two continuous linear maps $`L, R` from $`A` to the space
+of continuous $`\mathbb{k}`-linear endomorphisms of $`E` into the bounded-convergence operator space
+(no joint continuity of the uncurried maps is assumed), defined as the closed linear span of
+{lean}`{L a (R b x) | (a : A) (b : A) (x : E)}`. -/
 def essentialBimoduleSubmodule (L R : A →L[𝕜] E →L[𝕜] E) : Submodule 𝕜 E :=
   (span 𝕜 (Set.range fun p : A × A × E ↦ L p.1 (R p.2.1 p.2.2))).topologicalClosure
 
-/-- Unfolding lemma for `ContinuousLinearMap.essentialBimoduleSubmodule`. -/
+/-- Unfolding lemma for {name}`ContinuousLinearMap.essentialBimoduleSubmodule`. -/
 theorem essentialBimoduleSubmodule_eq_topologicalClosure_span (L R : A →L[𝕜] E →L[𝕜] E) :
     essentialBimoduleSubmodule L R =
       (span 𝕜 (Set.range fun p : A × A × E ↦ L p.1 (R p.2.1 p.2.2))).topologicalClosure := by
@@ -139,15 +151,15 @@ theorem isClosed_essentialBimoduleSubmodule (L R : A →L[𝕜] E →L[𝕜] E) 
     IsClosed (essentialBimoduleSubmodule L R : Set E) :=
   isClosed_topologicalClosure _
 
-/-- Every value `L a (R b x)` lies in `essentialBimoduleSubmodule L R`. -/
+/-- Every value {lean}`L a (R b x)` lies in {lean}`essentialBimoduleSubmodule L R`. -/
 @[simp]
 theorem apply_left_apply_right_mem_essentialBimoduleSubmodule (L R : A →L[𝕜] E →L[𝕜] E)
     (a b : A) (x : E) :
     L a (R b x) ∈ essentialBimoduleSubmodule L R :=
   le_topologicalClosure _ (subset_span ⟨(a, b, x), rfl⟩)
 
-/-- `essentialBimoduleSubmodule L R` is the least closed submodule containing every value
-`L a (R b x)`. -/
+/-- {lean}`essentialBimoduleSubmodule L R` is the least closed submodule containing every value
+$`L(a, R(b, x))`. -/
 theorem essentialBimoduleSubmodule_le_iff {L R : A →L[𝕜] E →L[𝕜] E} {p : Submodule 𝕜 E}
     (hp : IsClosed (p : Set E)) :
     essentialBimoduleSubmodule L R ≤ p ↔ ∀ a b x, L a (R b x) ∈ p :=
@@ -156,8 +168,8 @@ theorem essentialBimoduleSubmodule_le_iff {L R : A →L[𝕜] E →L[𝕜] E} {p
     exact topologicalClosure_minimal _
       (span_le.2 (by rintro _ ⟨⟨a, b, x⟩, rfl⟩; exact h a b x)) hp⟩
 
-/-- When two maps `L, R : A →L[𝕜] E →L[𝕜] E` commute pointwise, swapping them does not change the
-two-sided essential submodule. -/
+/-- When two maps $`L, R` from $`A` to the space of continuous $`\mathbb{k}`-linear endomorphisms of
+$`E` commute pointwise, swapping them does not change the two-sided essential submodule. -/
 theorem essentialBimoduleSubmodule_comm {L R : A →L[𝕜] E →L[𝕜] E}
     (hLR : ∀ a b x, L a (R b x) = R b (L a x)) :
     essentialBimoduleSubmodule L R = essentialBimoduleSubmodule R L := by
@@ -171,7 +183,7 @@ theorem essentialBimoduleSubmodule_comm {L R : A →L[𝕜] E →L[𝕜] E}
         rw [← hLR]
         exact apply_left_apply_right_mem_essentialBimoduleSubmodule L R b a x
 
-/-- Precomposing an action with `MulOpposite.unop` preserves its essential submodule. -/
+/-- Precomposing an action with {name}`MulOpposite.unop` preserves its essential submodule. -/
 @[simp]
 theorem essentialSubmodule_compUnop (M : A →L[𝕜] E →L[𝕜] E) :
     M.compUnop.essentialSubmodule = M.essentialSubmodule :=
@@ -180,7 +192,7 @@ theorem essentialSubmodule_compUnop (M : A →L[𝕜] E →L[𝕜] E) :
     ((essentialSubmodule_le_iff (isClosed_essentialSubmodule _)).2 fun a x ↦ by
       simpa using apply_mem_essentialSubmodule M.compUnop (.op a) x)
 
-/-- Precomposing two actions with `MulOpposite.unop` preserves their two-sided essential
+/-- Precomposing two actions with {name}`MulOpposite.unop` preserves their two-sided essential
 submodule. -/
 @[simp]
 theorem essentialBimoduleSubmodule_compUnop (L R : A →L[𝕜] E →L[𝕜] E) :
@@ -207,8 +219,8 @@ theorem essentialBimoduleSubmodule_le_right {L R : A →L[𝕜] E →L[𝕜] E}
     rw [hLR]
     exact apply_mem_essentialSubmodule R b (L a x)
 
-/-- Applying the left action `L a` to an element of `R.essentialSubmodule` lands in the two-sided
-essential submodule `essentialBimoduleSubmodule L R`. -/
+/-- Applying the left action {lean}`L a` to an element of {lean}`R.essentialSubmodule` lands in the
+two-sided essential submodule {lean}`essentialBimoduleSubmodule L R`. -/
 theorem apply_left_mem_essentialBimoduleSubmodule_of_mem_right {L R : A →L[𝕜] E →L[𝕜] E}
     (a : A) {x : E} (hx : x ∈ R.essentialSubmodule) :
     L a x ∈ essentialBimoduleSubmodule L R :=
@@ -218,15 +230,16 @@ theorem apply_left_mem_essentialBimoduleSubmodule_of_mem_right {L R : A →L[�
     (fun b z ↦ apply_left_apply_right_mem_essentialBimoduleSubmodule L R a b z)
     hx
 
-/-- If `L` and `R` commute, applying the right action `R b` to an element of `L.essentialSubmodule`
-lands in the two-sided essential submodule `essentialBimoduleSubmodule L R`. -/
+/-- If {lean}`L` and {lean}`R` commute, applying the right action {lean}`R b` to an element of
+{lean}`L.essentialSubmodule` lands in the two-sided essential submodule
+{lean}`essentialBimoduleSubmodule L R`. -/
 theorem apply_right_mem_essentialBimoduleSubmodule_of_mem_left {L R : A →L[𝕜] E →L[𝕜] E}
     (hLR : ∀ a b x, L a (R b x) = R b (L a x)) (b : A) {y : E} (hy : y ∈ L.essentialSubmodule) :
     R b y ∈ essentialBimoduleSubmodule L R := by
   rw [essentialBimoduleSubmodule_comm hLR]
   exact apply_left_mem_essentialBimoduleSubmodule_of_mem_right b hy
 
-/-- The two-sided essential submodule is invariant under the left action `L`. -/
+/-- The two-sided essential submodule is invariant under the left action {lean}`L`. -/
 theorem apply_left_mem_essentialBimoduleSubmodule [Mul A] {L R : A →L[𝕜] E →L[𝕜] E}
     (hL : ∀ a b x, L (a * b) x = L a (L b x)) (a : A) {x : E}
     (hx : x ∈ essentialBimoduleSubmodule L R) :
@@ -239,7 +252,8 @@ theorem apply_left_mem_essentialBimoduleSubmodule [Mul A] {L R : A →L[𝕜] E 
       exact apply_left_apply_right_mem_essentialBimoduleSubmodule L R (a * b) c y)
     hx
 
-/-- When `L` and `R` commute, the two-sided essential submodule is invariant under `R`. -/
+/-- When {lean}`L` and {lean}`R` commute, the two-sided essential submodule is invariant under
+{lean}`R`. -/
 theorem apply_right_mem_essentialBimoduleSubmodule {L R : A →L[𝕜] E →L[𝕜] E}
     (hLR : ∀ a b x, L a (R b x) = R b (L a x)) (a : A) {x : E}
     (hx : x ∈ essentialBimoduleSubmodule L R) :
@@ -247,9 +261,10 @@ theorem apply_right_mem_essentialBimoduleSubmodule {L R : A →L[𝕜] E →L[�
   apply_right_mem_essentialBimoduleSubmodule_of_mem_left hLR a
     (essentialBimoduleSubmodule_le_left L R hx)
 
-/-- When two maps `L, R : A →L[𝕜] E →L[𝕜] E` commute pointwise, the two-sided essential submodule
-`essentialBimoduleSubmodule L R` is `⊤` if and only if both one-sided essential submodules
-`L.essentialSubmodule` and `R.essentialSubmodule` are `⊤`. -/
+/-- When two maps $`L, R` from $`A` to the space of continuous $`\mathbb{k}`-linear endomorphisms of
+$`E` commute pointwise, the two-sided essential submodule {lean}`essentialBimoduleSubmodule L R` is
+$`\top` if and only if both one-sided essential submodules {lean}`L.essentialSubmodule` and
+{lean}`R.essentialSubmodule` are $`\top`. -/
 theorem essentialBimoduleSubmodule_eq_top_iff {L R : A →L[𝕜] E →L[𝕜] E}
     (hLR : ∀ a b x, L a (R b x) = R b (L a x)) :
     essentialBimoduleSubmodule L R = ⊤ ↔
@@ -261,7 +276,8 @@ theorem essentialBimoduleSubmodule_eq_top_iff {L R : A →L[𝕜] E →L[𝕜] E
       apply_left_mem_essentialBimoduleSubmodule_of_mem_right a (hR ▸ Submodule.mem_top)
   exact eq_top_iff.2 (hL ▸ hle)
 
-/-- If `M e z → z` along a proper filter `l`, then `z` lies in `M.essentialSubmodule`. -/
+/-- If $`M e z \to z` along a proper filter {lean}`l`, then {lean}`z` lies in
+{lean}`M.essentialSubmodule`. -/
 theorem mem_essentialSubmodule_of_tendsto_apply (M : A →L[𝕜] E →L[𝕜] E)
     {l : Filter A} [l.NeBot] {z : E} (h : Tendsto (fun e ↦ M e z) l (𝓝 z)) :
     z ∈ M.essentialSubmodule :=

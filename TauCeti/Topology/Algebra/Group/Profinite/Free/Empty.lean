@@ -7,15 +7,17 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.ProP
 
-/-!
-# The free pro-`p` group on no generators
+set_option doc.verso true
 
-The free pro-`p` group on an empty type is trivial. Its universal property makes every
+/-!
+# The free pro-$`p` group on no generators
+
+The free pro-$`p` group on an empty type is trivial. Its universal property makes every
 continuous endomorphism equal: two such maps agree on the empty set of generators. In
 particular it is topologically isomorphic to the one-element group.
 
-This is the zero-generator case of the free pro-`p` construction used in finite-rank
-presentations. The argument works for any empty type and does not require `p` to be prime.
+This is the zero-generator case of the free pro-$`p` construction used in finite-rank
+presentations. The argument works for any empty type and does not require $`p` to be prime.
 -/
 
 public section
@@ -31,7 +33,7 @@ namespace freeProP
 private noncomputable def trivialEndomorphism : freeProP p X →ₜ* freeProP p X :=
   ⟨(1 : freeProP p X →* freeProP p X), continuous_const⟩
 
-/-- A free pro-`p` group on an empty type has only one element. -/
+/-- A free pro-{lean}`p` group on an empty type has only one element. -/
 instance instSubsingletonOfIsEmpty : Subsingleton (freeProP p X) := by
   apply Subsingleton.intro
   intro x y
@@ -44,7 +46,8 @@ instance instSubsingletonOfIsEmpty : Subsingleton (freeProP p X) := by
     _ = (trivialEndomorphism p X) y := rfl
     _ = y := (congrFun (congrArg DFunLike.coe h) y).symm
 
-/-- The free pro-`p` group on an empty type is the one-element group, including its topology. -/
+/-- The free pro-{lean}`p` group on an empty type is the one-element group, including its topology.
+-/
 noncomputable def equivPUnitOfIsEmpty : freeProP p X ≃ₜ* PUnit := by
   letI : Unique (freeProP p X) := uniqueOfSubsingleton 1
   exact ContinuousMulEquiv.ofUnique

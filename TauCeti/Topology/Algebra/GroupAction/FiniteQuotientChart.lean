@@ -10,73 +10,78 @@ public import TauCeti.Topology.Algebra.GroupAction.Quotient
 
 import Mathlib.Algebra.Module.PUnit
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite-quotient chart at a clean neighbourhood
 
-Let a group `G` act by continuous maps on a topological space `X`, and let `W` be a `G`-clean
-neighbourhood of a point `x` (`TauCeti.MulAction.IsGClean`), with stabiliser `H = H_x`. Near the
-orbit of `x`, the orbit space `X / G` is the orbit space `W / H`:
+Let a group $`G` act by continuous maps on a topological space $`X`, and let $`W` be a $`G`-clean
+neighbourhood of a point $`x` ({name}`TauCeti.MulAction.IsGClean`), with stabiliser $`H = H_x`. Near
+the orbit of $`x`, the orbit space $`X / G` is the orbit space $`W / H`:
 
-* `W` is invariant under `H` (`TauCeti.MulAction.IsGClean.subMulAction`), and the map
-  `W / H → X / G` sending an `H`-orbit to its `G`-orbit is an open embedding
-  (`TauCeti.MulAction.IsGClean.isOpenEmbedding_orbitRelQuotientMap`);
-* `W / H` is homeomorphic to the orbit space under `G` of the union `⋃ g, g • W` of the translates
-  of `W`, an open `G`-invariant subset of `X`, by `[w] ↦ [w]`
-  (`TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph`);
-* for every open `H`-invariant subset `V` containing `W`, the map `W / H → V / H` is an open
-  embedding, by `SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`.
+* $`W` is invariant under $`H` ({forward}`TauCeti.MulAction.IsGClean.subMulAction`), and the map
+  $`W / H \to X / G` sending an $`H`-orbit to its $`G`-orbit is an open embedding
+  ({forward}`TauCeti.MulAction.IsGClean.isOpenEmbedding_orbitRelQuotientMap`);
+* $`W / H` is homeomorphic to the orbit space under $`G` of the union $`\bigcup g, g \cdot W` of the
+  translates of $`W`, an open $`G`-invariant subset of $`X`, by $`[w] \mapsto [w]`
+  ({forward}`TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph`);
+* for every open $`H`-invariant subset $`V` containing $`W`, the map $`W / H \to V / H` is an open
+  embedding, by {name}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`.
 
-So a chart of `V / H`, for instance the adic spectrum of the `H`-invariants of an `H`-stable
-affinoid `V`, restricts to a chart of `X / G` near the orbit of `x`.
+So a chart of $`V / H`, for instance the adic spectrum of the $`H`-invariants of an $`H`-stable
+affinoid $`V`, restricts to a chart of $`X / G` near the orbit of $`x`.
 
-Hansen and Johansson obtain such charts at a point `x` together with the closure of `{x}` by
-pulling back a clean neighbourhood `U` of the image of `x` under a continuous equivariant map
-`f : X → Y` to a Hausdorff space, for them the maximal Hausdorff quotient of a quasicompact
-invariant open. Let `H` be the stabiliser of `f x` and `V` an open `H`-invariant subset of `X`.
-Then `W = f ⁻¹' U ∩ V` is an open `H`-invariant subset of `V`
-(`TauCeti.MulAction.IsGClean.preimageInter`), a slice for `H`, and it contains the closure of
-`{x}` when `V` does and `Y` is `T1`. So `W / H` is homeomorphic to `(⋃ g, g • W) / G`
-(`TauCeti.MulAction.IsGClean.preimageInterHomeomorph`), with no condition on the stabiliser of
-`x`, and `W / H → V / H` is an open embedding, by
-`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`. When `x` and `f x` have the same
-stabiliser, `W` is moreover a clean neighbourhood of `x`
-(`TauCeti.MulAction.IsGClean.preimage_inter`, in the file of clean neighbourhoods).
+Hansen and Johansson obtain such charts at a point $`x` together with the closure of $`\{x\}` by
+pulling back a clean neighbourhood $`U` of the image of $`x` under a continuous equivariant map
+$`f : X \to Y` to a Hausdorff space, for them the maximal Hausdorff quotient of a quasicompact
+invariant open. Let $`H` be the stabiliser of $`f(x)` and $`V` an open $`H`-invariant subset of
+$`X`. Then {forward_lean}`W = f ⁻¹' U ∩ V` is an open $`H`-invariant subset of $`V`
+({forward}`TauCeti.MulAction.IsGClean.preimageInter`), a slice for $`H`, and it contains the closure
+of $`\{x\}` when $`V` does and $`Y` is $`T_1`. So $`W / H` is homeomorphic to
+$`(\bigcup g, g \cdot W) / G` ({forward}`TauCeti.MulAction.IsGClean.preimageInterHomeomorph`), with
+no condition on the stabiliser of $`x`, and $`W / H \to V / H` is an open embedding, by
+{name}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`. When $`x` and $`f(x)` have
+the same stabiliser, $`W` is moreover a clean neighbourhood of $`x`
+({name}`TauCeti.MulAction.IsGClean.preimage_inter`, in the file of clean neighbourhoods).
 
-The orbit relation of `H` restricted to a subset `W`, `w ~ w'` when `h • w = w'` for some
-`h ∈ H`, is Mathlib's `(MulAction.orbitRel H X).comap Subtype.val`; on an `H`-invariant subset it
-is the orbit relation of `H` acting on `W` (`SubMulAction.orbitRel_of_subMul`), which is the one
-used here.
+The orbit relation of $`H` restricted to a subset $`W`, $`w \sim w'` when $`h \cdot w = w'` for some
+$`h \in H`, is Mathlib's {name}`Setoid.comap` of {name}`MulAction.orbitRel` along
+{name}`Subtype.val`; on an $`H`-invariant subset it is the orbit relation of $`H` acting on $`W`
+({name}`SubMulAction.orbitRel_of_subMul`), which is the one used here.
 
 ## Main definitions
 
-* `TauCeti.MulAction.IsGClean.subMulAction`: a clean neighbourhood of `x` as a subset invariant
-  under the stabiliser of `x`.
-* `TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph`: the homeomorphism
-  `W / H_x ≃ₜ (⋃ g, g • W) / G`.
-* `TauCeti.MulAction.IsGClean.preimageInter`: for a clean neighbourhood `U` of `f x` and a subset
-  `V` invariant under the stabiliser `H` of `f x`, the `H`-invariant subset `f ⁻¹' U ∩ V`.
-* `TauCeti.MulAction.IsGClean.preimageInterHomeomorph`: the homeomorphism
-  `(f ⁻¹' U ∩ V) / H ≃ₜ (⋃ g, g • (f ⁻¹' U ∩ V)) / G`.
+* {forward}`TauCeti.MulAction.IsGClean.subMulAction`: a clean neighbourhood of $`x` as a subset
+  invariant under the stabiliser of $`x`.
+* {forward}`TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph`: the homeomorphism
+  $`W / H_x \simeq_{\mathrm{t}} (\bigcup g, g \cdot W) / G`.
+* {forward}`TauCeti.MulAction.IsGClean.preimageInter`: for a clean neighbourhood $`U` of $`f(x)` and
+  a subset $`V` invariant under the stabiliser $`H` of $`f(x)`, the $`H`-invariant subset
+  {forward_lean}`f ⁻¹' U ∩ V`.
+* {forward}`TauCeti.MulAction.IsGClean.preimageInterHomeomorph`: the homeomorphism
+  $`(f^{-1}(U) \cap V) / H \simeq_{\mathrm{t}} (\bigcup g, g \cdot (f^{-1}(U) \cap V)) / G`.
 
 ## Main results
 
-* `TauCeti.MulAction.IsGClean.isOpenEmbedding_orbitRelQuotientMap`: `W / H_x → X / G` is an open
-  embedding.
-* `TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph_mk`,
-  `TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph_symm_mk`: the chart and its inverse on
-  orbits of points.
-* `TauCeti.MulAction.IsGClean.preimageInterHomeomorph_mk`,
-  `TauCeti.MulAction.IsGClean.preimageInterHomeomorph_symm_mk`: that chart and its inverse on
-  orbits of points.
-* `TauCeti.MulAction.IsGClean.isOpen_preimageInter`,
-  `TauCeti.MulAction.IsGClean.closure_subset_preimageInter`,
-  `TauCeti.MulAction.IsGClean.mem_stabilizer_of_smul_mem_preimageInter`: `f ⁻¹' U ∩ V` is open,
-  contains the closure of `{x}`, and is a slice for the stabiliser of `f x`.
+* {forward}`TauCeti.MulAction.IsGClean.isOpenEmbedding_orbitRelQuotientMap`: $`W / H_x \to X / G` is
+  an open embedding.
+* {forward}`TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph_mk`,
+  {forward}`TauCeti.MulAction.IsGClean.orbitRelQuotientHomeomorph_symm_mk`: the chart and its
+  inverse on orbits of points.
+* {forward}`TauCeti.MulAction.IsGClean.preimageInterHomeomorph_mk`,
+  {forward}`TauCeti.MulAction.IsGClean.preimageInterHomeomorph_symm_mk`: that chart and its inverse
+  on orbits of points.
+* {forward}`TauCeti.MulAction.IsGClean.isOpen_preimageInter`,
+  {forward}`TauCeti.MulAction.IsGClean.closure_subset_preimageInter`,
+  {forward}`TauCeti.MulAction.IsGClean.mem_stabilizer_of_smul_mem_preimageInter`:
+  {forward_lean}`f ⁻¹' U ∩ V` is open, contains the closure of $`\{x\}`, and is a slice for the
+  stabiliser of $`f(x)`.
 
 ## References
 
-* D. Hansen and C. Johansson, *Perfectoid Shimura varieties and the Calegari–Emerton conjectures*,
+* D. Hansen and C. Johansson, _Perfectoid Shimura varieties and the Calegari–Emerton conjectures_,
   arXiv:2011.03951v2, §5.1: Theorem 5.3 and its proof, pp. 28–29.
 -/
 
@@ -92,7 +97,8 @@ variable {G X : Type*} [Group G] [MulAction G X] [TopologicalSpace X] {x : X} {W
 
 namespace IsGClean
 
-/-- A `G`-clean neighbourhood of `x`, as a subset invariant under the stabiliser of `x`. -/
+/-- A {lean}`G`-clean neighbourhood of {lean}`x`, as a subset invariant under the stabiliser of
+{lean}`x`. -/
 def subMulAction (hW : IsGClean G x W) : SubMulAction (stabilizer G x) X where
   carrier := W
   smul_mem' h _ hy := (hW.smul_mem_iff hy).mpr h.property
@@ -107,18 +113,19 @@ theorem mem_subMulAction (hW : IsGClean G x W) {y : X} : y ∈ hW.subMulAction �
 
 variable [ContinuousConstSMul G X]
 
-/-- **The orbit space near a clean neighbourhood.** For a `G`-clean neighbourhood `W` of `x`, the
-map `W / H_x → X / G` sending the orbit of a point under the stabiliser of `x` to its `G`-orbit is
-an open embedding. -/
+/-- *The orbit space near a clean neighbourhood.* For a {lean}`G`-clean neighbourhood {lean}`W` of
+{lean}`x`, the map $`W / H_x \to X / G` sending the orbit of a point under the stabiliser of
+{lean}`x` to its {lean}`G`-orbit is an open embedding. -/
 theorem isOpenEmbedding_orbitRelQuotientMap (hW : IsGClean G x W) :
     IsOpenEmbedding hW.subMulAction.orbitRelQuotientMap :=
   hW.subMulAction.isOpenEmbedding_orbitRelQuotientMap hW.isOpen
     fun _ _ hy hgy ↦ (hW.smul_mem_iff hy).mp hgy
 
-/-- **The finite-quotient chart.** For a `G`-clean neighbourhood `W` of `x`, sending the orbit of
-a point of `W` under the stabiliser `H_x` to its `G`-orbit in the union `⋃ g, g • W` of the
-translates of `W` is a homeomorphism `W / H_x ≃ₜ (⋃ g, g • W) / G` (Hansen–Johansson, proof of
-Theorem 5.3). -/
+/-- *The finite-quotient chart.* For a {lean}`G`-clean neighbourhood {lean}`W` of {lean}`x`, sending
+the orbit of a point of {lean}`W` under the stabiliser $`H_x` to its {lean}`G`-orbit in the union
+$`\bigcup g, g \cdot W` of the translates of {lean}`W` is a homeomorphism
+$`W / H_x \simeq_{\mathrm{t}} (\bigcup g, g \cdot W) / G` (Hansen–Johansson, proof of Theorem 5.3).
+-/
 noncomputable def orbitRelQuotientHomeomorph (hW : IsGClean G x W) :
     orbitRel.Quotient (stabilizer G x) hW.subMulAction ≃ₜ
       orbitRel.Quotient G (SubMulAction.closure G W) :=
@@ -126,8 +133,8 @@ noncomputable def orbitRelQuotientHomeomorph (hW : IsGClean G x W) :
   hW.subMulAction.orbitRelQuotientHomeomorphClosure hW.isOpen
     fun _ _ hy hgy ↦ (hW.smul_mem_iff hy).mp hgy
 
-/-- The finite-quotient chart sends the orbit of `w ∈ W` under the stabiliser of `x` to the
-`G`-orbit of `w`. -/
+/-- The finite-quotient chart sends the orbit of $`w \in W` under the stabiliser of {lean}`x` to the
+{lean}`G`-orbit of {lean}`w`. -/
 @[simp]
 theorem orbitRelQuotientHomeomorph_mk (hW : IsGClean G x W) (w : hW.subMulAction) :
     hW.orbitRelQuotientHomeomorph (Quotient.mk _ w) =
@@ -135,8 +142,9 @@ theorem orbitRelQuotientHomeomorph_mk (hW : IsGClean G x W) (w : hW.subMulAction
   rw [orbitRelQuotientHomeomorph]
   exact SubMulAction.orbitRelQuotientHomeomorphClosure_mk _ _ _ w
 
-/-- The inverse of the finite-quotient chart sends the `G`-orbit of a point `t` of `⋃ g, g • W` to
-the orbit, under the stabiliser of `x`, of any translate `g • t` lying in `W`. -/
+/-- The inverse of the finite-quotient chart sends the {lean}`G`-orbit of a point {lean}`t` of
+$`\bigcup g, g \cdot W` to the orbit, under the stabiliser of {lean}`x`, of any translate
+$`g \cdot t` lying in {lean}`W`. -/
 theorem orbitRelQuotientHomeomorph_symm_mk (hW : IsGClean G x W)
     (t : SubMulAction.closure G W) {g : G} (hg : g • (t : X) ∈ W) :
     hW.orbitRelQuotientHomeomorph.symm (Quotient.mk _ t) =
@@ -155,9 +163,9 @@ variable {Y : Type*} [TopologicalSpace Y] [MulAction G Y] {f : X →[G] Y} {U : 
 namespace IsGClean
 
 omit [TopologicalSpace X] in
-/-- For an equivariant map `f : X → Y`, a `G`-clean neighbourhood `U` of `f x` and a subset `V` of
-`X` invariant under the stabiliser of `f x`, the set `f ⁻¹' U ∩ V`, as a subset invariant under the
-stabiliser of `f x`. -/
+/-- For an equivariant map $`f : X \to Y`, a {lean}`G`-clean neighbourhood {lean}`U` of {lean}`f x`
+and a subset {lean}`V` of {lean}`X` invariant under the stabiliser of {lean}`f x`, the set
+{lean}`f ⁻¹' U ∩ V`, as a subset invariant under the stabiliser of {lean}`f x`. -/
 def preimageInter (hU : IsGClean G (f x) U) (V : SubMulAction (stabilizer G (f x)) X) :
     SubMulAction (stabilizer G (f x)) X where
   carrier := f ⁻¹' U ∩ V
@@ -179,20 +187,21 @@ theorem mem_preimageInter (hU : IsGClean G (f x) U) {V : SubMulAction (stabilize
   Iff.rfl
 
 omit [TopologicalSpace X] in
-/-- The set `f ⁻¹' U ∩ V` lies in `V`, so the map of orbit spaces `(f ⁻¹' U ∩ V) / H → V / H` is an
-open embedding when `f ⁻¹' U ∩ V` is open
-(`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`). -/
+/-- The set {lean}`f ⁻¹' U ∩ V` lies in {lean}`V`, so the map of orbit spaces
+$`(f^{-1}(U) \cap V) / H \to V / H` is an open embedding when {lean}`f ⁻¹' U ∩ V` is open
+({name}`SubMulAction.isOpenEmbedding_orbitRelQuotientMap_inclusionOfLE`). -/
 theorem preimageInter_le (hU : IsGClean G (f x) U) (V : SubMulAction (stabilizer G (f x)) X) :
     hU.preimageInter V ≤ V :=
   fun _ hy ↦ hy.2
 
-/-- For continuous `f` and open `V`, the set `f ⁻¹' U ∩ V` is open. -/
+/-- For continuous {lean}`f` and open {lean}`V`, the set {lean}`f ⁻¹' U ∩ V` is open. -/
 theorem isOpen_preimageInter (hU : IsGClean G (f x) U) {V : SubMulAction (stabilizer G (f x)) X}
     (hf : Continuous f) (hV : IsOpen (V : Set X)) : IsOpen (hU.preimageInter V : Set X) :=
   (hU.isOpen.preimage hf).inter hV
 
-/-- If `Y` is `T1` and `V` contains the closure of `{x}`, then so does `f ⁻¹' U ∩ V`: the closure
-of `{x}` maps to the closure of `{f x}`, which is `{f x}`. -/
+/-- If {lean}`Y` is $`T_1` and {lean}`V` contains the closure of $`\{x\}`, then so does
+{lean}`f ⁻¹' U ∩ V`: the closure of $`\{x\}` maps to the closure of {lean}`({f x} : Set Y)`, which
+is {lean}`({f x} : Set Y)`. -/
 theorem closure_subset_preimageInter [T1Space Y] (hU : IsGClean G (f x) U)
     {V : SubMulAction (stabilizer G (f x)) X} (hf : Continuous f) (hxV : closure {x} ⊆ V) :
     closure {x} ⊆ hU.preimageInter V := fun y hy ↦ by
@@ -201,8 +210,8 @@ theorem closure_subset_preimageInter [T1Space Y] (hU : IsGClean G (f x) U)
   exact hU.mem
 
 omit [TopologicalSpace X] in
-/-- An element of `G` carrying a point of `f ⁻¹' U ∩ V` into it fixes `f x`: the set
-`f ⁻¹' U ∩ V` is a slice for the stabiliser of `f x`. -/
+/-- An element of {lean}`G` carrying a point of {lean}`f ⁻¹' U ∩ V` into it fixes {lean}`f x`: the
+set {lean}`f ⁻¹' U ∩ V` is a slice for the stabiliser of {lean}`f x`. -/
 theorem mem_stabilizer_of_smul_mem_preimageInter (hU : IsGClean G (f x) U)
     {V : SubMulAction (stabilizer G (f x)) X} {g : G} {y : X} (hy : y ∈ hU.preimageInter V)
     (hgy : g • y ∈ hU.preimageInter V) : g ∈ stabilizer G (f x) := by
@@ -212,11 +221,12 @@ theorem mem_stabilizer_of_smul_mem_preimageInter (hU : IsGClean G (f x) U)
 
 variable [ContinuousConstSMul G X]
 
-/-- **The finite-quotient chart at the stabiliser of the image.** Let `f : X → Y` be a continuous
-equivariant map, `U` a `G`-clean neighbourhood of `f x`, `H` the stabiliser of `f x` and `V` an
-open `H`-invariant subset of `X`. Sending the `H`-orbit of a point of `W = f ⁻¹' U ∩ V` to its
-`G`-orbit in `⋃ g, g • W` is a homeomorphism `W / H ≃ₜ (⋃ g, g • W) / G` (Hansen–Johansson, proof
-of Theorem 5.3). No condition on the stabiliser of `x` is needed. -/
+/-- *The finite-quotient chart at the stabiliser of the image.* Let $`f : X \to Y` be a continuous
+equivariant map, {lean}`U` a {lean}`G`-clean neighbourhood of {lean}`f x`, $`H` the stabiliser of
+{lean}`f x` and {lean}`V` an open $`H`-invariant subset of {lean}`X`. Sending the $`H`-orbit of a
+point of {forward_lean}`W = f ⁻¹' U ∩ V` to its {lean}`G`-orbit in $`\bigcup g, g \cdot W` is a
+homeomorphism $`W / H \simeq_{\mathrm{t}} (\bigcup g, g \cdot W) / G` (Hansen–Johansson, proof of
+Theorem 5.3). No condition on the stabiliser of {lean}`x` is needed. -/
 noncomputable def preimageInterHomeomorph (hU : IsGClean G (f x) U)
     {V : SubMulAction (stabilizer G (f x)) X} (hf : Continuous f) (hV : IsOpen (V : Set X)) :
     orbitRel.Quotient (stabilizer G (f x)) (hU.preimageInter V) ≃ₜ
@@ -225,7 +235,8 @@ noncomputable def preimageInterHomeomorph (hU : IsGClean G (f x) U)
   (hU.preimageInter V).orbitRelQuotientHomeomorphClosure (hU.isOpen_preimageInter hf hV)
     fun _ _ ↦ hU.mem_stabilizer_of_smul_mem_preimageInter
 
-/-- The chart `W / H ≃ₜ (⋃ g, g • W) / G` sends the `H`-orbit of `w` to the `G`-orbit of `w`. -/
+/-- The chart $`W / H \simeq_{\mathrm{t}} (\bigcup g, g \cdot W) / G` sends the $`H`-orbit of
+{lean}`w` to the {lean}`G`-orbit of {lean}`w`. -/
 @[simp]
 theorem preimageInterHomeomorph_mk (hU : IsGClean G (f x) U)
     {V : SubMulAction (stabilizer G (f x)) X} (hf : Continuous f) (hV : IsOpen (V : Set X))
@@ -235,8 +246,8 @@ theorem preimageInterHomeomorph_mk (hU : IsGClean G (f x) U)
   rw [preimageInterHomeomorph]
   exact SubMulAction.orbitRelQuotientHomeomorphClosure_mk _ _ _ w
 
-/-- The inverse of the chart `W / H ≃ₜ (⋃ g, g • W) / G` sends the `G`-orbit of `t` to the
-`H`-orbit of any translate `g • t` lying in `W`. -/
+/-- The inverse of the chart $`W / H \simeq_{\mathrm{t}} (\bigcup g, g \cdot W) / G` sends the
+{lean}`G`-orbit of {lean}`t` to the $`H`-orbit of any translate $`g \cdot t` lying in $`W`. -/
 theorem preimageInterHomeomorph_symm_mk (hU : IsGClean G (f x) U)
     {V : SubMulAction (stabilizer G (f x)) X} (hf : Continuous f) (hV : IsOpen (V : Set X))
     (t : SubMulAction.closure G (f ⁻¹' U ∩ V)) {g : G} (hg : g • (t : X) ∈ hU.preimageInter V) :

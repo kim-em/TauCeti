@@ -10,29 +10,36 @@ public import Mathlib.Topology.Algebra.Group.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GLPos.Basic
 public import TauCeti.Topology.Homotopy.LocallyEquiconnected.Basic
 public import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topology of the matrices of positive determinant
 
-Over a linearly ordered topological commutative ring whose open half-lines `(a, ∞)` are open, the
-invertible matrices of positive determinant form an open subgroup `GLPos n R` of `GL n R`, as the
-preimage of `(0, ∞)` under the continuous determinant; as an open subgroup it is also closed, so
-the determinant keeps its sign on each connected component of `GL n R`.
-Over `ℝ` the determinant-one rescaling `Matrix.GLPos.toSL : GLPos n ℝ →* SpecialLinearGroup n ℝ`,
-by `(det g) ^ (-1 / n)` in positive dimension `n`, is continuous, and so is its projectivization
-`Matrix.GLPos.toPSL` to `PSL(n, ℝ)`.
+Over a linearly ordered topological commutative ring whose open half-lines $`(a, \infty)` are open,
+the invertible matrices of positive determinant form an open subgroup $`\operatorname{GLPos}(n, R)`
+of $`\operatorname{GL}(n, R)`, as the preimage of $`(0, \infty)` under the continuous determinant;
+as an open subgroup it is also closed, so the determinant keeps its sign on each connected component
+of $`\operatorname{GL}(n, R)`. Over $`\mathbb{R}` the determinant-one rescaling
+{name}`Matrix.GLPos.toSL`, a monoid homomorphism from {name}`Matrix.GLPos` of $`n` and $`\mathbb{R}`
+(ℝ) to {name}`Matrix.SpecialLinearGroup` of $`n` and $`\mathbb{R}`, by $`(\det g)^{-1 / n}` in
+positive dimension $`n`, is continuous, and so is its projectivization {name}`Matrix.GLPos.toPSL` to
+$`\operatorname{PSL}(n, \mathbb{R})`.
 
 ## Main results
 
-* `Matrix.GLPos.isOpen`, `Matrix.GLPos.isClosed`, `Matrix.GLPos.isClopen`: `GLPos n R` is open and
-  closed in `GL n R`.
-* `Matrix.GLPos.isOpenEmbedding_coe_matrix`, `Matrix.GLPos.instLocallyEquiconnectedSpace`:
-  `GLPos n R` is an open subset of the matrices when the units of `R` are open, so `GLPos n ℝ` is
-  locally equiconnected.
-* `Matrix.GeneralLinearGroup.det_mul_det_pos_of_mem_connectedComponent`: the determinant keeps
-  its sign on each connected component of `GL n R`.
-* `Matrix.GLPos.continuous_toSL`, `Matrix.GLPos.continuous_toPSL`: the determinant-one rescaling
-  and its projectivization are continuous.
+* {forward}`Matrix.GLPos.isOpen`, {forward}`Matrix.GLPos.isClosed`,
+  {forward}`Matrix.GLPos.isClopen`: {name}`Matrix.GLPos` of $`n` and $`R` is open and closed in
+  $`\operatorname{GL}(n, R)`.
+* {forward}`Matrix.GLPos.isOpenEmbedding_coe_matrix`,
+  {forward}`Matrix.GLPos.instLocallyEquiconnectedSpace`: {name}`Matrix.GLPos` of $`n` and $`R` is an
+  open subset of the matrices when the units of $`R` are open, so {name}`Matrix.GLPos` of $`n` and ℝ
+  is locally equiconnected.
+* {forward}`Matrix.GeneralLinearGroup.det_mul_det_pos_of_mem_connectedComponent`: the determinant
+  keeps its sign on each connected component of $`\operatorname{GL}(n, R)`.
+* {forward}`Matrix.GLPos.continuous_toSL`, {forward}`Matrix.GLPos.continuous_toPSL`: the
+  determinant-one rescaling and its projectivization are continuous.
 -/
 
 public section
@@ -41,8 +48,8 @@ namespace Matrix.GLPos
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Over a linearly ordered topological commutative ring whose open half-lines `(a, ∞)` are open,
-the matrices of positive determinant form an open subgroup of `GL n R`. -/
+/-- Over a linearly ordered topological commutative ring whose open half-lines $`(a, \infty)` are
+open, the matrices of positive determinant form an open subgroup of {lean}`GL n R`. -/
 theorem isOpen {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [ClosedIicTopology R] :
     IsOpen (GLPos n R : Set (GL n R)) := by
@@ -52,23 +59,24 @@ theorem isOpen {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
   rw [h]
   exact isOpen_Ioi.preimage (Units.continuous_val.comp GeneralLinearGroup.continuous_det)
 
-/-- Over a linearly ordered topological commutative ring whose open half-lines `(a, ∞)` are open,
-the matrices of positive determinant form a closed subgroup of `GL n R`: an open subgroup of a
-topological group is closed. -/
+/-- Over a linearly ordered topological commutative ring whose open half-lines $`(a, \infty)` are
+open, the matrices of positive determinant form a closed subgroup of {lean}`GL n R`: an open
+subgroup of a topological group is closed. -/
 theorem isClosed {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [ClosedIicTopology R] :
     IsClosed (GLPos n R : Set (GL n R)) :=
   Subgroup.isClosed_of_isOpen _ isOpen
 
-/-- Over a linearly ordered topological commutative ring whose open half-lines `(a, ∞)` are open,
-the matrices of positive determinant form a clopen subgroup of `GL n R`. -/
+/-- Over a linearly ordered topological commutative ring whose open half-lines $`(a, \infty)` are
+open, the matrices of positive determinant form a clopen subgroup of {lean}`GL n R`. -/
 theorem isClopen {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [ClosedIicTopology R] :
     IsClopen (GLPos n R : Set (GL n R)) :=
   ⟨isClosed, isOpen⟩
 
 /-- Over a linearly ordered topological commutative ring with open units whose open half-lines
-`(a, ∞)` are open, the matrix of an element of `GLPos n R` is an open embedding into the matrices.
+$`(a, \infty)` are open, the matrix of an element of {lean}`GLPos n R` is an open embedding into the
+matrices.
 -/
 theorem isOpenEmbedding_coe_matrix {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [TopologicalSpace R] [IsTopologicalRing R] [ClosedIicTopology R] [IsOpenUnits R] :
@@ -76,12 +84,13 @@ theorem isOpenEmbedding_coe_matrix {R : Type*} [CommRing R] [LinearOrder R] [IsS
   -- The coercion is the composite `Units.val ∘ Subtype.val`.
   IsOpenUnits.isOpenEmbedding_unitsVal.comp (isOpen (n := n) (R := R)).isOpenEmbedding_subtypeVal
 
-/-- `GL⁺(n, ℝ)` is locally equiconnected, as an open subgroup of the units of the real matrices.
-So it is locally path-connected and semilocally simply connected. -/
+/-- $`\operatorname{GL}^+(n, \mathbb{R})` is locally equiconnected, as an open subgroup of the units
+of the real matrices. So it is locally path-connected and semilocally simply connected. -/
 instance instLocallyEquiconnectedSpace : TauCeti.LocallyEquiconnectedSpace (GLPos n ℝ) :=
   (isOpen (n := n) (R := ℝ)).locallyEquiconnectedSpace
 
-/-- The determinant-one rescaling `GLPos n ℝ → SL(n, ℝ)` is continuous. -/
+/-- The determinant-one rescaling
+$`\operatorname{GLPos}(n, \mathbb{R}) \to \operatorname{SL}(n, \mathbb{R})` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_toSL : Continuous (toSL : GLPos n ℝ → SpecialLinearGroup n ℝ) := by
   have hdet : Continuous fun g : GLPos n ℝ ↦ ((g : GL n ℝ).det : ℝ) :=
@@ -93,7 +102,8 @@ theorem continuous_toSL : Continuous (toSL : GLPos n ℝ → SpecialLinearGroup 
         (Units.continuous_val.comp continuous_subtypeVal)
   exact continuous_induced_rng.mpr h
 
-/-- The projectivized determinant-one rescaling `GLPos n ℝ → PSL(n, ℝ)` is continuous. -/
+/-- The projectivized determinant-one rescaling
+$`\operatorname{GLPos}(n, \mathbb{R}) \to \operatorname{PSL}(n, \mathbb{R})` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_toPSL : Continuous (toPSL : GLPos n ℝ → ProjectiveSpecialLinearGroup n ℝ) :=
   (QuotientGroup.continuous_mk.comp continuous_toSL).congr fun g ↦ (toPSL_apply g).symm
@@ -105,10 +115,10 @@ namespace Matrix.GeneralLinearGroup
 variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R] [LinearOrder R]
   [IsStrictOrderedRing R] [TopologicalSpace R] [IsTopologicalRing R] [ClosedIicTopology R]
 
-/-- The determinant keeps its sign on a connected component of `GL n R`: two invertible matrices
-in the same connected component have determinants of the same sign. The matrices `h` with
-`0 < det g * det h` form the preimage of the clopen subgroup `GLPos n R` under left
-multiplication by `g`. -/
+/-- The determinant keeps its sign on a connected component of {lean}`GL n R`: two invertible
+matrices in the same connected component have determinants of the same sign. The matrices {lean}`h`
+with $`0 < \det g \cdot \det h` form the preimage of the clopen subgroup {lean}`GLPos n R` under
+left multiplication by {lean}`g`. -/
 theorem det_mul_det_pos_of_mem_connectedComponent {g h : GL n R}
     (hh : h ∈ connectedComponent g) : 0 < (g.det : R) * (h.det : R) := by
   have hset : {h : GL n R | 0 < (g.det : R) * (h.det : R)} =

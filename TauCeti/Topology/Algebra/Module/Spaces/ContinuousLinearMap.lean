@@ -6,23 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting continuity of bilinear maps
 
-`ContinuousLinearMap.toLinearMap₁₂` sends a continuous bilinear map `L : E →L F →L G` to the
-underlying bilinear map `E →ₗ F →ₗ G`. This file records how it commutes with the topology-level
-operations on continuous bilinear maps, so that algebraic results stated for bilinear maps (such
-as the metric trace `LinearMap.BilinMap.metricTrace`) apply to converted continuous maps without
-reproving the conversion pointwise:
+{name}`ContinuousLinearMap.toLinearMap₁₂` sends a continuous bilinear map $`L : E \to L F \to L G`
+to the underlying bilinear map $`E \to_l F \to_l G`. This file records how it commutes with the
+topology-level operations on continuous bilinear maps, so that algebraic results stated for bilinear
+maps (such as the metric trace
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Trace.Basic")}`LinearMap.BilinMap.metricTrace`)
+apply to converted continuous maps without reproving the conversion pointwise:
 
-* `ContinuousLinearMap.toLinearMap₁₂_comp`: precomposition in the first argument,
-  `(L.comp g).toLinearMap₁₂ = L.toLinearMap₁₂.comp g`;
-* `ContinuousLinearMap.toLinearMap₁₂_smulRight`: rank-one maps, `(f.smulRight A).toLinearMap₁₂ =
-  (f : E →ₗ 𝕜).smulRight (A : F →ₛₗ G)`, also for a semilinear `A`.
+* {forward}`ContinuousLinearMap.toLinearMap₁₂_comp`: precomposition in the first argument,
+  $`\operatorname{toLinearMap}_{12}(L \circ g) = \operatorname{toLinearMap}_{12}(L) \circ g`;
+* {forward}`ContinuousLinearMap.toLinearMap₁₂_smulRight`: rank-one maps,
+  $`\operatorname{toLinearMap}_{12}(\operatorname{smulRight}(f, A)) = \operatorname{smulRight}(f, A)`,
+  with $`f` viewed as a linear map from $`E` to $`𝕜` and $`A` as a semilinear map from $`F` to $`G`,
+  also for a semilinear $`A`.
 
-The corresponding lemmas for the normed-space operations `flip` and `bilinearComp` live in
-`TauCeti.Analysis.Normed.Operator.Bilinear`.
+The corresponding lemmas for the normed-space operations {name}`flip` and
+{name (scope := "Mathlib.Analysis.Normed.Operator.Bilinear")}`ContinuousLinearMap.bilinearComp`
+live in {module -checked}`TauCeti.Analysis.Normed.Operator.Bilinear`.
 -/
 
 public section
@@ -59,9 +66,9 @@ variable {𝕜 𝕜₂ : Type*} [NormedField 𝕜] [NormedField 𝕜₂] {σ : �
   [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G] [IsTopologicalAddGroup G]
   [ContinuousSMul 𝕜 G]
 
-/-- Forgetting continuity sends the rank-one map `(v, w) ↦ f v • A w` to the rank-one bilinear map
-of the underlying maps. The second slot may be semilinear, as for the conjugate-linear slot of a
-sesquilinear map. -/
+/-- Forgetting continuity sends the rank-one map $`(v, w) \mapsto f v \cdot A w` to the rank-one
+bilinear map of the underlying maps. The second slot may be semilinear, as for the conjugate-linear
+slot of a sesquilinear map. -/
 @[simp]
 theorem toLinearMap₁₂_smulRight (f : E →L[𝕜] 𝕜) (A : F →SL[σ] G) :
     toLinearMap₁₂ (f.smulRight A) = (f : E →ₗ[𝕜] 𝕜).smulRight (A : F →ₛₗ[σ] G) :=

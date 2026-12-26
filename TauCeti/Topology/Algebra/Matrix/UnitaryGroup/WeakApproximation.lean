@@ -16,6 +16,8 @@ public import TauCeti.Topology.Instances.Matrix
 public import Mathlib.Topology.Algebra.Group.Matrix
 import Mathlib.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Approximation in unitary groups by Cayley coordinates
 
@@ -28,12 +30,17 @@ infinitely many norm-one scalars, scalar translates of this cell cover the unita
 group. Consequently the image of the source unitary group is dense in the whole group.
 The target involution may permute the field factors, as it does at split places.
 
-The Cayley-coordinate method follows [ShortProof], grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`,
-`src/Lib/Adelic/Unitary/WeakApproximation.lean` (`New.Space.weak_approximation`,
-`New.cayleyTransform`). The proofs here use the existing algebraic Cayley bijection
+The Cayley-coordinate method follows \[ShortProof\], grh-lean at commit
+72fead102f663d5c7a407964a13dc0cf9d977207,
+[src/Lib/Adelic/Unitary/WeakApproximation.lean][grh-WA]
+([New.Space.weak\_approximation][grh-WA-366],
+[New.cayleyTransform][grh-WA-127]). The proofs here use the existing algebraic Cayley bijection
 and avoid its domain complement using the finite exceptional set for the determinant
-pencil `det (1 + t • g)`.
+pencil $`\det (1 + t \cdot g)`.
+
+[grh-WA]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/WeakApproximation.lean
+[grh-WA-366]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/WeakApproximation.lean#L366
+[grh-WA-127]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Unitary/WeakApproximation.lean#L127
 -/
 
 public section
@@ -124,7 +131,7 @@ theorem mem_topologicalClosure_map_of_isUnit_one_add
   simpa only [map_one, RingHom.mapMatrix_apply] using map_cayleyCoord f.mapMatrix 1 Z
 
 /-- Over a finite product of fields, a unitary group over a dense subfield is dense,
-provided `2` is nonzero and the subfield has infinitely many norm-one scalars.
+provided $`2` is nonzero and the subfield has infinitely many norm-one scalars.
 The involution on the target may permute its field factors. -/
 theorem le_topologicalClosure_map [Infinite (unitary K)]
     {I : Type*} [Finite I] {L : I → Type*} [∀ i, Field (L i)] (e : S ≃+* ∀ i, L i)

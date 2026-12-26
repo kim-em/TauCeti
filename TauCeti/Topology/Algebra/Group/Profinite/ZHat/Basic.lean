@@ -7,66 +7,79 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import TauCeti.Topology.Algebra.Group.Profinite.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The profinite integers as a profinite group
 
-The **profinite integers** `ℤ̂`, written `zHat`, form the profinite completion of the additive
-group of `ℤ`, written multiplicatively. The defining copy of `ℤ` is universe-lifted so that
-`zHat.{u}` can live in any universe; this does not change the completed group. This file records
-the group-theoretic facts about `ℤ̂` that the pro-`p` theory uses, together with the calculus of
-`zHat.lift` (naturality, joint continuity, and its behaviour in the first argument) on which the
-ring structure rests; that ring structure lives on `Additive zHat` in
-`TauCeti.Topology.Algebra.Group.Profinite.ZHat.Ring`.
+The *profinite integers* $`\hat{\mathbb{Z}}`, written {forward (full := TauCeti.zHat)}`zHat`, form
+the profinite completion of the additive group of $`\mathbb{Z}`, written multiplicatively. The
+defining copy of $`\mathbb{Z}` is universe-lifted so that
+{forward_lean (ns := TauCeti.zHat)}`zHat.{u}` can live in any universe; this does not change the
+completed group. This file records the group-theoretic facts about $`\hat{\mathbb{Z}}` that the
+pro-$`p` theory uses, together with the calculus of {forward (full := TauCeti.zHat.lift)}`zHat.lift`
+(naturality, joint continuity, and its behaviour in the first argument) on which the ring structure
+rests; that ring structure lives on {forward_lean (ns := TauCeti.zHat)}`Additive zHat` in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ZHat.Ring`.
 
-The generator `1 ∈ ℤ` gives the topological generator `zHat.gen`, and the universal property of
-the profinite completion becomes: continuous homomorphisms from `ℤ̂` to a profinite group `P`
-are exactly the elements of `P`, through the value at `zHat.gen`. Since the image of `ℤ` is
-dense, `ℤ̂` is commutative. The identification of the maximal pro-`p` quotient of `ℤ̂` with the
-`p`-adic integers, and of its `p`-Sylow subgroups with `ℤ_p`, is in
-`TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt`.
+The generator $`1 \in \mathbb{Z}` gives the topological generator
+{forward (full := TauCeti.zHat.gen)}`zHat.gen`, and the universal property of the profinite
+completion becomes: continuous homomorphisms from $`\hat{\mathbb{Z}}` to a profinite group $`P` are
+exactly the elements of $`P`, through the value at {forward (full := TauCeti.zHat.gen)}`zHat.gen`.
+Since the image of $`\mathbb{Z}` is dense, $`\hat{\mathbb{Z}}` is commutative. The identification of
+the maximal pro-$`p` quotient of $`\hat{\mathbb{Z}}` with the $`p`-adic integers, and of its
+$`p`-Sylow subgroups with $`\mathbb{Z}_p`, is in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt`.
 
 ## Main definitions
 
-* `TauCeti.zHat`: the profinite integers, as a profinite group.
-* `TauCeti.zHat.ofInt`, `TauCeti.zHat.gen`: the canonical homomorphism from `ℤ` and the image
-  of `1`.
-* `TauCeti.zHat.lift`: the continuous homomorphism to a profinite group sending `zHat.gen` to a
-  given element.
-* `TauCeti.zHat.liftEquiv`: `lift` as an equivalence between a profinite group and the continuous
-  homomorphisms from `ℤ̂` to it, with inverse evaluation at `zHat.gen`.
-* `TauCeti.zHat.liftContinuousMulEquiv`: a Hausdorff profinite group on which `lift a` is
-  bijective is `ℤ̂`, with `a` going to `zHat.gen`.
+* {forward}`TauCeti.zHat`: the profinite integers, as a profinite group.
+* {forward}`TauCeti.zHat.ofInt`, {forward}`TauCeti.zHat.gen`: the canonical homomorphism from
+  $`\mathbb{Z}` and the image of $`1`.
+* {forward}`TauCeti.zHat.lift`: the continuous homomorphism to a profinite group sending
+  {forward (full := TauCeti.zHat.gen)}`zHat.gen` to a given element.
+* {forward}`TauCeti.zHat.liftEquiv`: {forward (full := TauCeti.zHat.lift)}`lift` as an equivalence
+  between a profinite group and the continuous homomorphisms from $`\hat{\mathbb{Z}}` to it, with
+  inverse evaluation at {forward (full := TauCeti.zHat.gen)}`zHat.gen`.
+* {forward}`TauCeti.zHat.liftContinuousMulEquiv`: a Hausdorff profinite group on which
+  {forward (full := TauCeti.zHat.lift)}`lift` applied to $`a` is bijective is $`\hat{\mathbb{Z}}`,
+  with $`a` going to {forward (full := TauCeti.zHat.gen)}`zHat.gen`.
 
 ## Main results
 
-* `TauCeti.zHat.hom_ext`, `TauCeti.zHat.existsUnique_lift`: the universal property of `ℤ̂`.
-* `TauCeti.zHat.exists_hom_gen_mul`: if `n ↦ a ^ n` and `n ↦ b ^ n` extend continuously to `ℤ̂`
-  in a commutative monoid, then so does `n ↦ (a * b) ^ n`.
-* `TauCeti.zHat.exists_hom_gen_map`: if `n ↦ a ^ n` extends continuously to `ℤ̂`, then so does
-  `n ↦ f a ^ n` for a continuous homomorphism `f`.
-* `TauCeti.zHat.exists_hom_gen_pow`: if `n ↦ a ^ n` extends continuously to `ℤ̂`, then so does
-  `n ↦ (a ^ m) ^ n`.
-* `TauCeti.zHat.denseRange_ofInt`, `TauCeti.zHat.denseRange_zpow_gen`,
-  `TauCeti.zHat.topologicalClosure_zpowers_gen`,
-  `TauCeti.zHat.topologicalClosure_closure_gen`, and the `IsMulCommutative zHat` instance: the
-  image of `ℤ` (equivalently, the subgroup generated by `zHat.gen`) is dense, so `ℤ̂` is
-  commutative.
-* `TauCeti.zHat.comp_lift`, `TauCeti.zHat.continuous_lift`: the lift is natural in the target
-  and jointly continuous in the element and the exponent.
-* `TauCeti.zHat.lift_mul_apply`, `TauCeti.zHat.lift_zpow_apply`, `TauCeti.zHat.lift_comm`: the
-  lift is multiplicative on commuting base elements and compatible with powers, and on `ℤ̂`
-  itself it is symmetric.
-* `TauCeti.zHat.mem_zpowers_mk_up_ofAdd_one`: the image of `1` generates every quotient of the
-  defining copy of `ℤ`.
-* `TauCeti.zHat.lift_surjective`, `TauCeti.zHat.lift_injective_of_finite_quotients`,
-  `TauCeti.zHat.lift_injective_of_forall_orderOf`: criteria for the lift of `a` to be surjective
-  (`a` is a topological generator) and injective (`a` has images of every finite order `n` in
-  discrete quotients of order `n`).
+* {forward}`TauCeti.zHat.hom_ext`, {forward}`TauCeti.zHat.existsUnique_lift`: the universal property
+  of $`\hat{\mathbb{Z}}`.
+* {forward}`TauCeti.zHat.exists_hom_gen_mul`: if $`n \mapsto a^n` and $`n \mapsto b^n` extend
+  continuously to $`\hat{\mathbb{Z}}` in a commutative monoid, then so does
+  $`n \mapsto (a \cdot b)^n`.
+* {forward}`TauCeti.zHat.exists_hom_gen_map`: if $`n \mapsto a^n` extends continuously to
+  $`\hat{\mathbb{Z}}`, then so does $`n \mapsto f a^n` for a continuous homomorphism $`f`.
+* {forward}`TauCeti.zHat.exists_hom_gen_pow`: if $`n \mapsto a^n` extends continuously to
+  $`\hat{\mathbb{Z}}`, then so does $`n \mapsto (a^m)^n`.
+* {forward}`TauCeti.zHat.denseRange_ofInt`, {forward}`TauCeti.zHat.denseRange_zpow_gen`,
+  {forward}`TauCeti.zHat.topologicalClosure_zpowers_gen`,
+  {forward}`TauCeti.zHat.topologicalClosure_closure_gen`, and the
+  {forward_lean (ns := TauCeti.zHat)}`IsMulCommutative zHat` instance: the image of $`\mathbb{Z}`
+  (equivalently, the subgroup generated by {forward (full := TauCeti.zHat.gen)}`zHat.gen`) is dense,
+  so $`\hat{\mathbb{Z}}` is commutative.
+* {forward}`TauCeti.zHat.comp_lift`, {forward}`TauCeti.zHat.continuous_lift`: the lift is natural in
+  the target and jointly continuous in the element and the exponent.
+* {forward}`TauCeti.zHat.lift_mul_apply`, {forward}`TauCeti.zHat.lift_zpow_apply`,
+  {forward}`TauCeti.zHat.lift_comm`: the lift is multiplicative on commuting base elements and
+  compatible with powers, and on $`\hat{\mathbb{Z}}` itself it is symmetric.
+* {forward}`TauCeti.zHat.mem_zpowers_mk_up_ofAdd_one`: the image of $`1` generates every quotient of
+  the defining copy of $`\mathbb{Z}`.
+* {forward}`TauCeti.zHat.lift_surjective`,
+  {forward}`TauCeti.zHat.lift_injective_of_finite_quotients`,
+  {forward}`TauCeti.zHat.lift_injective_of_forall_orderOf`: criteria for the lift of $`a` to be
+  surjective ($`a` is a topological generator) and injective ($`a` has images of every finite order
+  $`n` in discrete quotients of order $`n`).
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.3 and 4.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.3 and 4.3.
 -/
 
 public section
@@ -77,69 +90,70 @@ open CategoryTheory
 
 universe u v w
 
-/-- The **profinite integers** `ℤ̂`: the profinite completion of a universe lift of the additive
-group of `ℤ`, written multiplicatively. The lift only places the completion in universe `u`.
-This is the profinite group; its ring structure is put on `Additive zHat` in
-`TauCeti.Topology.Algebra.Group.Profinite.ZHat.Ring`. -/
+/-- The *profinite integers* $`\hat{\mathbb{Z}}`: the profinite completion of a universe lift of the
+additive group of $`\mathbb{Z}`, written multiplicatively. The lift only places the completion in
+universe $`u`. This is the profinite group; its ring structure is put on {lean}`Additive zHat` in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ZHat.Ring`. -/
 noncomputable abbrev zHat : ProfiniteGrp.{u} :=
   ProfiniteGrp.ProfiniteCompletion.completion (GrpCat.of (ULift.{u} (Multiplicative ℤ)))
 
 namespace zHat
 
-/-- The canonical homomorphism from `ℤ`, written multiplicatively, to the profinite integers. It
-sends `z` through `ULift.up` into the defining copy `ULift.{u} (Multiplicative ℤ)`, and then
-through Mathlib's unit `ProfiniteGrp.ProfiniteCompletion.eta` at that copy, read as a plain
-monoid homomorphism. -/
+/-- The canonical homomorphism from $`\mathbb{Z}`, written multiplicatively, to the profinite
+integers. It sends $`z` through {name}`ULift.up` into the defining copy
+{lean}`ULift.{u} (Multiplicative ℤ)`, and then through Mathlib's unit
+{name}`ProfiniteGrp.ProfiniteCompletion.eta` at that copy, read as a plain monoid homomorphism. -/
 noncomputable def ofInt : Multiplicative ℤ →* zHat.{u} :=
   (ProfiniteGrp.ProfiniteCompletion.eta
     (GrpCat.of (ULift.{u} (Multiplicative ℤ)))).hom.comp MulEquiv.ulift.symm.toMonoidHom
 
-/-- The underlying function of `ofInt` is `ULift.up` followed by the unit map of the profinite
-completion of `ULift.{u} (Multiplicative ℤ)`. -/
+/-- The underlying function of {name}`ofInt` is {name}`ULift.up` followed by the unit map of the
+profinite completion of {lean}`ULift.{u} (Multiplicative ℤ)`. -/
 theorem coe_ofInt :
     ⇑(ofInt : Multiplicative ℤ →* zHat.{u}) = fun z ↦
       ProfiniteGrp.ProfiniteCompletion.etaFn
       (GrpCat.of (ULift.{u} (Multiplicative ℤ))) (ULift.up z) :=
   (rfl)
 
-/-- The image of `1 ∈ ℤ` in the profinite integers: the element whose value determines a
-continuous homomorphism out of `ℤ̂`, by `zHat.hom_ext`. -/
+/-- The image of $`1 \in \mathbb{Z}` in the profinite integers: the element whose value determines a
+continuous homomorphism out of $`\hat{\mathbb{Z}}`, by {forward}`zHat.hom_ext`. -/
 noncomputable def gen : zHat.{u} :=
   (ofInt : Multiplicative ℤ →* zHat.{u}) (Multiplicative.ofAdd 1)
 
-/-- The canonical homomorphism from `ℤ` sends `n` to the `n`-th power of the generator. -/
+/-- The canonical homomorphism from $`\mathbb{Z}` sends {lean}`n` to the {lean}`n`-th power of the
+generator. -/
 @[simp]
 theorem ofInt_ofAdd (n : ℤ) :
     (ofInt : Multiplicative ℤ →* zHat.{u}) (Multiplicative.ofAdd n) =
       (gen : zHat.{u}) ^ n := by
   rw [gen, ← map_zpow, ← ofAdd_zsmul, smul_eq_mul, mul_one]
 
-/-- The image of `ℤ` is dense in the profinite integers. -/
+/-- The image of $`\mathbb{Z}` is dense in the profinite integers. -/
 theorem denseRange_ofInt : DenseRange (ofInt : Multiplicative ℤ →* zHat.{u}) := by
   rw [DenseRange, coe_ofInt, ← Function.comp_def, ULift.up_surjective.range_comp]
   exact ProfiniteGrp.ProfiniteCompletion.denseRange _
 
-/-- The integer powers of `zHat.gen` are dense in the profinite integers. -/
+/-- The integer powers of {name}`zHat.gen` are dense in the profinite integers. -/
 theorem denseRange_zpow_gen : DenseRange fun n : ℤ ↦ (gen : zHat.{u}) ^ n := by
   have h : (fun n : ℤ ↦ (gen : zHat.{u}) ^ n) = ofInt ∘ Multiplicative.ofAdd :=
     funext fun n ↦ (ofInt_ofAdd n).symm
   rw [h, DenseRange, Multiplicative.ofAdd.surjective.range_comp]
   exact denseRange_ofInt
 
-/-- The cyclic subgroup generated by `zHat.gen` is dense in the profinite integers. -/
+/-- The cyclic subgroup generated by {name}`zHat.gen` is dense in the profinite integers. -/
 theorem topologicalClosure_zpowers_gen :
     (Subgroup.zpowers (gen : zHat.{u})).topologicalClosure = ⊤ := by
   rw [← SetLike.coe_set_eq, Subgroup.topologicalClosure_coe, Subgroup.coe_top,
     Subgroup.coe_zpowers]
   exact denseRange_zpow_gen.closure_range
 
-/-- The singleton `{zHat.gen}` topologically generates the profinite integers. -/
+/-- The singleton {lean}`({zHat.gen} : Set zHat)` topologically generates the profinite integers. -/
 theorem topologicalClosure_closure_gen :
     (Subgroup.closure ({gen} : Set zHat.{u})).topologicalClosure = ⊤ := by
   rw [← Subgroup.zpowers_eq_closure]
   exact topologicalClosure_zpowers_gen
 
-/-- The profinite integers are commutative, since the image of `ℤ` is dense. -/
+/-- The profinite integers are commutative, since the image of $`\mathbb{Z}` is dense. -/
 instance : IsMulCommutative zHat.{u} where
   is_comm := ⟨fun x y ↦ by
     -- Multiplication by a fixed element is continuous, so it suffices to check commutation
@@ -168,9 +182,9 @@ theorem hom_ext {φ ψ : zHat.{u} →ₜ* Q} (h : φ gen = ψ gen) : φ = ψ := 
 
 end HomExt
 
-/-- If `n ↦ a ^ n` and `n ↦ b ^ n` extend to continuous homomorphisms `ℤ̂ → N` into a commutative
-topological monoid, then so does `n ↦ (a * b) ^ n`, as the pointwise product of the two
-extensions. -/
+/-- If $`n \mapsto a^n` and $`n \mapsto b^n` extend to continuous homomorphisms
+$`\hat{\mathbb{Z}} \to N` into a commutative topological monoid, then so does
+$`n \mapsto (a \cdot b)^n`, as the pointwise product of the two extensions. -/
 theorem exists_hom_gen_mul {N : Type v} [CommMonoid N] [TopologicalSpace N] [ContinuousMul N]
     {a b : N} (ha : ∃ ψ : zHat.{u} →ₜ* N, ψ gen = a) (hb : ∃ ψ : zHat.{u} →ₜ* N, ψ gen = b) :
     ∃ ψ : zHat.{u} →ₜ* N, ψ gen = a * b := by
@@ -178,8 +192,9 @@ theorem exists_hom_gen_mul {N : Type v} [CommMonoid N] [TopologicalSpace N] [Con
   obtain ⟨ψb, rfl⟩ := hb
   exact ⟨ψa * ψb, mul_apply ψa ψb gen⟩
 
-/-- If `n ↦ a ^ n` extends to a continuous homomorphism `ℤ̂ → M`, then for a continuous
-homomorphism `f : M → N`, `n ↦ f a ^ n` extends to `ℤ̂ → N`, as the composite with `f`. -/
+/-- If $`n \mapsto a^n` extends to a continuous homomorphism $`\hat{\mathbb{Z}} \to M`, then for a
+continuous homomorphism $`f : M \to N`, $`n \mapsto f a^n` extends to $`\hat{\mathbb{Z}} \to N`, as
+the composite with {lean}`f`. -/
 theorem exists_hom_gen_map {M : Type v} {N : Type w} [Monoid M] [TopologicalSpace M] [Monoid N]
     [TopologicalSpace N] (f : M →ₜ* N) {a : M} (ha : ∃ ψ : zHat.{u} →ₜ* M, ψ gen = a) :
     ∃ ψ : zHat.{u} →ₜ* N, ψ gen = f a := by
@@ -191,13 +206,13 @@ section Lift
 variable {P : Type v} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
   [TotallyDisconnectedSpace P]
 
-/-- The continuous homomorphism from the profinite integers to a profinite group `P`, in any
-universe, sending the generator to `a`. -/
+/-- The continuous homomorphism from the profinite integers to a profinite group {lean}`P`, in any
+universe, sending the generator to {lean}`a`. -/
 noncomputable def lift (a : P) : zHat.{u} →ₜ* P :=
   (ProfiniteCompletion.continuousMonoidHomEquiv (ULift.{u} (Multiplicative ℤ)) P).symm
     ((zpowersHom P a).comp MulEquiv.ulift.toMonoidHom)
 
-/-- The lift of `a` sends the image of `n ∈ ℤ` to `a ^ n`. -/
+/-- The lift of {lean}`a` sends the image of $`n \in \mathbb{Z}` to $`a^n`. -/
 @[simp]
 theorem lift_ofInt (a : P) (z : Multiplicative ℤ) :
     (lift a : zHat.{u} →ₜ* P) (ofInt z) = a ^ z.toAdd := by
@@ -205,39 +220,41 @@ theorem lift_ofInt (a : P) (z : Multiplicative ℤ) :
     MonoidHom.comp_apply, zpowersHom_apply]
   rfl
 
-/-- The lift of `a` sends the generator to `a`. -/
+/-- The lift of {lean}`a` sends the generator to {lean}`a`. -/
 @[simp]
 theorem lift_gen (a : P) : (lift a : zHat.{u} →ₜ* P) gen = a := by
   rw [gen, lift_ofInt, toAdd_ofAdd, zpow_one]
 
-/-- If `n ↦ a ^ n` extends to a continuous homomorphism `ℤ̂ → M`, then so does `n ↦ (a ^ m) ^ n`,
-as the composite with the continuous endomorphism of `ℤ̂` sending `zHat.gen` to `zHat.gen ^ m`. -/
+/-- If $`n \mapsto a^n` extends to a continuous homomorphism $`\hat{\mathbb{Z}} \to M`, then so does
+$`n \mapsto (a^m)^n`, as the composite with the continuous endomorphism of $`\hat{\mathbb{Z}}`
+sending {name}`zHat.gen` to {lean}`zHat.gen ^ m`. -/
 theorem exists_hom_gen_pow {M : Type w} [Monoid M] [TopologicalSpace M] {a : M}
     (ha : ∃ ψ : zHat.{u} →ₜ* M, ψ gen = a) (m : ℕ) :
     ∃ ψ : zHat.{u} →ₜ* M, ψ gen = a ^ m := by
   obtain ⟨ψ, rfl⟩ := ha
   exact ⟨ψ.comp (lift (gen ^ m)), by rw [ContinuousMonoidHom.comp_toFun, lift_gen, map_pow]⟩
 
-/-- A continuous homomorphism sending the generator to `a` is the lift of `a`. -/
+/-- A continuous homomorphism sending the generator to {lean}`a` is the lift of {lean}`a`. -/
 theorem lift_unique (a : P) (φ : zHat.{u} →ₜ* P) (hφ : φ gen = a) : φ = lift a :=
   hom_ext (by rw [hφ, lift_gen])
 
-/-- **The universal property of the profinite integers.** For every element `a` of a profinite
-group there is a unique continuous homomorphism from `ℤ̂` sending the generator to `a`. -/
+/-- *The universal property of the profinite integers.* For every element {lean}`a` of a profinite
+group there is a unique continuous homomorphism from $`\hat{\mathbb{Z}}` sending the generator to
+{lean}`a`. -/
 theorem existsUnique_lift (a : P) : ∃! φ : zHat.{u} →ₜ* P, φ gen = a :=
   ⟨lift a, lift_gen a, fun φ hφ ↦ lift_unique a φ hφ⟩
 
 variable (P) in
-/-- **The universal property of the profinite integers, bundled.** Continuous homomorphisms from
-`ℤ̂` to a profinite group `P` correspond to elements of `P`, via `TauCeti.zHat.lift` and
-evaluation at the generator. -/
+/-- *The universal property of the profinite integers, bundled.* Continuous homomorphisms from
+$`\hat{\mathbb{Z}}` to a profinite group {lean}`P` correspond to elements of {lean}`P`, via
+{name}`TauCeti.zHat.lift` and evaluation at the generator. -/
 noncomputable def liftEquiv : P ≃ (zHat.{u} →ₜ* P) where
   toFun := lift
   invFun φ := φ gen
   left_inv := lift_gen
   right_inv φ := (lift_unique _ φ rfl).symm
 
-/-- The bundled universal property sends `a` to its lift. -/
+/-- The bundled universal property sends {lean}`a` to its lift. -/
 @[simp]
 theorem liftEquiv_apply (a : P) : liftEquiv.{u} P a = lift a :=
   (rfl)
@@ -256,11 +273,11 @@ theorem lift_gen_eq_id : (lift gen : zHat.{u} →ₜ* zHat.{u}) = ContinuousMono
 theorem lift_gen_apply (x : zHat.{u}) : (lift gen : zHat.{u} →ₜ* zHat.{u}) x = x := by
   rw [lift_gen_eq_id, ContinuousMonoidHom.coe_id, id]
 
-/-- The lift of `1` is the trivial homomorphism. -/
+/-- The lift of $`1` is the trivial homomorphism. -/
 theorem lift_one : (lift (1 : P) : zHat.{u} →ₜ* P) = 1 :=
   (lift_unique 1 1 rfl).symm
 
-/-- The lift of `1` is constant equal to `1`. -/
+/-- The lift of $`1` is constant equal to $`1`. -/
 @[simp]
 theorem lift_one_apply (x : zHat.{u}) : (lift (1 : P) : zHat.{u} →ₜ* P) x = 1 := by
   rw [lift_one, FunLike.coe_one, Pi.one_apply]
@@ -270,20 +287,21 @@ section Naturality
 variable {Q : Type w} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q]
   [TotallyDisconnectedSpace Q]
 
-/-- **Naturality of the lift.** A continuous homomorphism `f` between profinite groups carries
-the lift of `a` to the lift of `f a`. -/
+/-- *Naturality of the lift.* A continuous homomorphism {lean}`f` between profinite groups carries
+the lift of {lean}`a` to the lift of {lean}`f a`. -/
 theorem comp_lift (f : P →ₜ* Q) (a : P) : f.comp (lift a : zHat.{u} →ₜ* P) = lift (f a) :=
   lift_unique (f a) _ (by simp only [ContinuousMonoidHom.coe_comp, Function.comp_apply, lift_gen])
 
 /-- A continuous homomorphism between profinite groups commutes with the lift: it carries
-`lift a x` to `lift (f a) x`. -/
+{lean}`lift a x` to {lean}`lift (f a) x`. -/
 @[simp]
 theorem map_lift (f : P →ₜ* Q) (a : P) (x : zHat.{u}) : f (lift a x) = lift (f a) x := by
   rw [← comp_lift f a, ContinuousMonoidHom.coe_comp, Function.comp_apply]
 
 end Naturality
 
-/-- **Joint continuity of the lift**: `(a, x) ↦ lift a x` is continuous on `P × ℤ̂`. -/
+/-- *Joint continuity of the lift*: {lean}`fun ((a, x) : P × zHat) ↦ lift a x` is continuous on
+$`P \times \hat{\mathbb{Z}}`. -/
 theorem continuous_lift : Continuous fun q : P × zHat.{u} ↦ (lift q.1 : zHat.{u} →ₜ* P) q.2 := by
   refine continuous_iff_forall_continuous_mk.mpr fun U ↦ ?_
   -- Modulo an open normal subgroup `U` the lift of `a` only depends on the class of `a`, by
@@ -323,8 +341,8 @@ theorem lift_zpow_apply (a : P) (n : ℤ) (x : zHat.{u}) :
   have h : a ^ n = lift a (gen ^ n) := by rw [map_zpow, lift_gen]
   rw [h, ← map_lift, lift_gen_zpow_apply, map_zpow]
 
-/-- The lift on the profinite integers themselves is symmetric: `lift a b = lift b a`. This is
-the commutativity of the ring product of `Additive zHat`. -/
+/-- The lift on the profinite integers themselves is symmetric: {lean}`lift a b = lift b a`. This is
+the commutativity of the ring product of {lean}`Additive zHat`. -/
 theorem lift_comm (a b : zHat.{u}) :
     (lift a : zHat.{u} →ₜ* zHat.{u}) b = (lift b : zHat.{u} →ₜ* zHat.{u}) a := by
   -- Both sides are continuous in `a`, the left one by joint continuity, so it suffices to
@@ -353,8 +371,9 @@ theorem lift_surjective (a : P) (ha : (Subgroup.zpowers a).topologicalClosure = 
   rw [← Set.range_eq_univ, ← hclosed.closure_eq]
   exact hdense.closure_range
 
-/-- The canonical generator `1 ∈ ℤ` generates every quotient of the defining copy of `ℤ` by a
-normal subgroup: every element of such a quotient is an integral power of the image of `1`. -/
+/-- The canonical generator $`1 \in \mathbb{Z}` generates every quotient of the defining copy of
+$`\mathbb{Z}` by a normal subgroup: every element of such a quotient is an integral power of the
+image of $`1`. -/
 theorem mem_zpowers_mk_up_ofAdd_one
     (H : Subgroup (ULift.{u} (Multiplicative ℤ))) [H.Normal]
     (x : ULift.{u} (Multiplicative ℤ) ⧸ H) :
@@ -366,10 +385,10 @@ theorem mem_zpowers_mk_up_ofAdd_one
   ext
   simp
 
-/-- The lift of `a` is injective when every finite quotient of the defining copy of `ℤ` is
-detected by a continuous quotient of the target carrying `a` to the canonical generator. This is
-the finite-coordinate criterion used to identify a procyclic group having quotients of every
-finite order with the profinite integers. -/
+/-- The lift of {lean}`a` is injective when every finite quotient of the defining copy of
+$`\mathbb{Z}` is detected by a continuous quotient of the target carrying {lean}`a` to the canonical
+generator. This is the finite-coordinate criterion used to identify a procyclic group having
+quotients of every finite order with the profinite integers. -/
 theorem lift_injective_of_finite_quotients (a : P)
     (hquot : ∀ H : FiniteIndexNormalSubgroup (ULift.{u} (Multiplicative ℤ)),
       letI : TopologicalSpace
@@ -401,9 +420,9 @@ theorem lift_injective_of_finite_quotients (a : P)
     ← ProfiniteCompletion.coordinateHom_apply _ H y]
   exact hcxy
 
-/-- **Finite cyclic quotients of every order make the lift injective.** The lift of `a` is
-injective when, for every `n > 0`, a continuous homomorphism to a discrete group of order `n`
-sends `a` to an element of order `n`. -/
+/-- *Finite cyclic quotients of every order make the lift injective.* The lift of {lean}`a` is
+injective when, for every $`n > 0`, a continuous homomorphism to a discrete group of order $`n`
+sends {lean}`a` to an element of order $`n`. -/
 theorem lift_injective_of_forall_orderOf (a : P) (G : ℕ+ → Type w) [∀ n, Group (G n)]
     [∀ n, TopologicalSpace (G n)] [∀ n, DiscreteTopology (G n)] (r : ∀ n, P →ₜ* G n)
     (hcard : ∀ n, Nat.card (G n) = n) (hord : ∀ n, orderOf (r n a) = n) :
@@ -425,22 +444,23 @@ theorem lift_injective_of_forall_orderOf (a : P) (G : ℕ+ → Type w) [∀ n, G
   rw [MulEquiv.trans_apply, zmodMulEquivOfGenerator_symm_apply_generator]
   exact zmodMulEquivOfGenerator_apply_ofAdd_one (mem_zpowers_mk_up_ofAdd_one H.toSubgroup) rfl
 
-/-- **Identifying a profinite group with `ℤ̂`.** When the lift of `a` is bijective, it is a
-homeomorphism, being a continuous bijection from a compact space to a Hausdorff one; its inverse
-is a continuous multiplicative equivalence from `P` to `ℤ̂` sending `a` to `zHat.gen`. -/
+/-- *Identifying a profinite group with $`\hat{\mathbb{Z}}`.* When the lift of {lean}`a` is
+bijective, it is a homeomorphism, being a continuous bijection from a compact space to a Hausdorff
+one; its inverse is a continuous multiplicative equivalence from {lean}`P` to $`\hat{\mathbb{Z}}`
+sending {lean}`a` to {name}`zHat.gen`. -/
 noncomputable def liftContinuousMulEquiv (a : P)
     (h : Function.Bijective (lift a : zHat.{u} →ₜ* P)) : P ≃ₜ* zHat.{u} :=
   (ContinuousMulEquiv.mk (MulEquiv.ofBijective (lift a).toMonoidHom h) (lift a).continuous
     ((lift a).continuous.continuous_symm_of_equiv_compact_to_t2
       (f := (MulEquiv.ofBijective (lift a).toMonoidHom h).toEquiv))).symm
 
-/-- The inverse of `liftContinuousMulEquiv a h` is the lift of `a`. -/
+/-- The inverse of {lean}`liftContinuousMulEquiv a h` is the lift of {lean}`a`. -/
 @[simp]
 theorem liftContinuousMulEquiv_symm_apply (a : P) (h : Function.Bijective (lift a : zHat.{u} →ₜ* P))
     (x : zHat.{u}) : (liftContinuousMulEquiv a h).symm x = lift a x :=
   (rfl)
 
-/-- `liftContinuousMulEquiv a h` sends `a` to the generator. -/
+/-- {lean}`liftContinuousMulEquiv a h` sends {lean}`a` to the generator. -/
 @[simp]
 theorem liftContinuousMulEquiv_apply_self (a : P)
     (h : Function.Bijective (lift a : zHat.{u} →ₜ* P)) : liftContinuousMulEquiv a h a = gen := by

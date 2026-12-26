@@ -19,31 +19,45 @@ import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.RingTheory.Valuation.Integers
 import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Topology of Iwahori and pro-`p` Iwahori subgroups of `GL_m` over a valued field
+# Topology of Iwahori and pro-$`p` Iwahori subgroups of $`\operatorname{GL}_m` over a valued field
 
-Let `K` be a valued field with valuation `v : Valuation K Γ₀` and valuation subring `𝒪`, and let
-`m` be a finite linearly ordered index type. This file characterizes membership in the image
-`I₁ ⊆ GL_m(K)` of `TauCeti.iwahoriOne m 𝒪` directly in terms of `Valued.v`, and establishes the
-openness and compactness of both `I₁` and the full Iwahori subgroup `TauCeti.iwahori m 𝒪`:
+Let $`K` be a valued field with valuation $`v`, a {name}`Valuation` on $`K` with values in
+$`\Gamma_0` and valuation subring $`\mathcal{O}`, and let $`m` be a finite linearly ordered index
+type. This file characterizes membership in the image $`I_1 \subseteq \operatorname{GL}_m(K)` of
+$`\operatorname{iwahoriOne}(m, \mathcal{O})` directly in terms of {name}`Valued.v`, and establishes
+the openness and compactness of both $`I_1` and the full Iwahori subgroup
+$`\operatorname{iwahori}(m, \mathcal{O})`:
 
-* `TauCeti.mem_map_iwahoriOne_iff_valued`: membership in `I₁` expressed via `Valued.v`.
-* `TauCeti.map_mem_map_iwahoriOne_of_forall_valuation_eq`: valuation-preserving endomorphisms
-  preserve membership in `I₁`.
-* `TauCeti.isOpen_map_iwahoriOne`: `I₁` is an open (hence closed) subgroup of `GL_m(K)`.
-* `TauCeti.isCompact_map_iwahoriOne`: when `𝒪` is compact, `I₁` is compact in `GL_m(K)`.
-* `TauCeti.finite_residueField_of_compactSpace_map_iwahoriOne`: compactness of `I₁`
-  implies finiteness of the residue field of `𝒪` whenever `m` has `a < b`.
-* `TauCeti.isOpen_map_iwahori`: the full Iwahori subgroup `iwahori m 𝒪` is open in `GL_m(K)`.
-* `TauCeti.isCompact_map_iwahori`: when `𝒪` is compact, `iwahori m 𝒪` is compact in `GL_m(K)`.
-* `TauCeti.eventually_diagGL_pow_inv_mul_mul_mem_of_mem_nhds_one`: inverse conjugation by powers
-  of a strictly dominant diagonal matrix contracts lower unitriangular matrices into any
-  neighbourhood of `1` in `GL_m(K)`.
+* {forward}`TauCeti.mem_map_iwahoriOne_iff_valued`: membership in $`I_1` expressed via
+  {name}`Valued.v`.
+* {forward}`TauCeti.map_mem_map_iwahoriOne_of_forall_valuation_eq`: valuation-preserving
+  endomorphisms preserve membership in $`I_1`.
+* {forward}`TauCeti.isOpen_map_iwahoriOne`: $`I_1` is an open (hence closed) subgroup of
+  $`\operatorname{GL}_m(K)`.
+* {forward}`TauCeti.isCompact_map_iwahoriOne`: when $`\mathcal{O}` is compact, $`I_1` is compact in
+  $`\operatorname{GL}_m(K)`.
+* {forward}`TauCeti.finite_residueField_of_compactSpace_map_iwahoriOne`: compactness of $`I_1`
+  implies finiteness of the residue field of $`\mathcal{O}` whenever $`m` has $`a < b`.
+* {forward}`TauCeti.isOpen_map_iwahori`: the full Iwahori subgroup
+  $`\operatorname{iwahori}(m, \mathcal{O})` is open in $`\operatorname{GL}_m(K)`.
+* {forward}`TauCeti.isCompact_map_iwahori`: when $`\mathcal{O}` is compact,
+  $`\operatorname{iwahori}(m, \mathcal{O})` is compact in $`\operatorname{GL}_m(K)`.
+* {forward}`TauCeti.eventually_diagGL_pow_inv_mul_mul_mem_of_mem_nhds_one`: inverse conjugation by
+  powers of a strictly dominant diagonal matrix contracts lower unitriangular matrices into any
+  neighbourhood of $`1` in $`\operatorname{GL}_m(K)`.
 
-`TauCeti.isOpen_map_iwahori` and `TauCeti.isCompact_map_iwahori` are adapted from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic PBC), `src/Lib/LocalGL/Iwahori/ParahoricStructure.lean`.
+{forward}`TauCeti.isOpen_map_iwahori` and {forward}`TauCeti.isCompact_map_iwahori` are adapted from
+[grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+PBC), [src/Lib/LocalGL/Iwahori/ParahoricStructure.lean][ParahoricStructure].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ParahoricStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean
 -/
 
 public section
@@ -55,8 +69,9 @@ open Matrix
 variable {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
 variable {m : Type*} [Fintype m] [LinearOrder m]
 
-/-- Membership in the image of the pro-`p` Iwahori subgroup `iwahoriOne m 𝒪` inside `GL m K`,
-expressed directly in terms of `Valued.v`. -/
+/-- Membership in the image of the pro-$`p` Iwahori subgroup
+$`\operatorname{iwahoriOne}(m, \mathcal{O})` inside {lean}`GL m K`, expressed directly in terms of
+{name}`Valued.v`. -/
 theorem mem_map_iwahoriOne_iff_valued {g : GL m K} :
     g ∈ (iwahoriOne m (Valued.v (R := K)).valuationSubring).map
         (GeneralLinearGroup.map (algebraMap _ K)) ↔
@@ -65,8 +80,8 @@ theorem mem_map_iwahoriOne_iff_valued {g : GL m K} :
   have heq := Valuation.isEquiv_valuation_valuationSubring (Valued.v (R := K))
   simp only [mem_map_iwahoriOne_iff, heq.le_one_iff_le_one.symm, heq.lt_one_iff_lt_one.symm]
 
-/-- A valuation-preserving ring endomorphism `σ : K →+* K` maps the pro-`p` Iwahori subgroup `I₁`
-into itself. -/
+/-- A valuation-preserving ring endomorphism {lean}`σ : K →+* K` maps the pro-$`p` Iwahori subgroup
+$`I_1` into itself. -/
 theorem map_mem_map_iwahoriOne_of_forall_valuation_eq {σ : K →+* K}
     (hv : ∀ x : K, Valued.v (σ x) = Valued.v x) {g : GL m K}
     (hg : g ∈ (iwahoriOne m (Valued.v (R := K)).valuationSubring).map
@@ -78,24 +93,25 @@ theorem map_mem_map_iwahoriOne_of_forall_valuation_eq {σ : K →+* K}
       (Valuation.isEquiv_valuation_valuationSubring
         (Valued.v (R := K))))).map_mem_map_iwahoriOne_iff.mpr hg
 
-/-- The pro-`p` Iwahori subgroup `I₁` is an open subgroup of `GL m K`. -/
+/-- The pro-$`p` Iwahori subgroup $`I_1` is an open subgroup of {lean}`GL m K`. -/
 theorem isOpen_map_iwahoriOne :
     IsOpen ((iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)) : Set (GL m K)) := by
   rw [← comap_generalLinearGroupMap_residue_upperUnitriangularGroup]
   exact isOpen_map_comap_residue (upperUnitriangularGroup m _)
 
-/-- When the valuation subring of `K` is compact, the pro-`p` Iwahori subgroup `I₁` is compact in
-`GL m K`. -/
+/-- When the valuation subring of {lean}`K` is compact, the pro-$`p` Iwahori subgroup $`I_1` is
+compact in {lean}`GL m K`. -/
 theorem isCompact_map_iwahoriOne [CompactSpace (Valued.v (R := K)).valuationSubring] :
     IsCompact ((iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)) : Set (GL m K)) := by
   rw [← comap_generalLinearGroupMap_residue_upperUnitriangularGroup]
   exact isCompact_map_comap_residue (upperUnitriangularGroup m _)
 
-/-- When the pro-`p` Iwahori subgroup `I₁ ⊆ GL m K` is compact and `m` has a strict pair `a < b`,
-the residue field of the valuation subring is finite: reduction modulo the maximal ideal on the
-`(a, b)` entry defines a continuous surjection from `I₁` onto the discrete residue field. -/
+/-- When the pro-$`p` Iwahori subgroup $`I_1 \subseteq \operatorname{GL} m K` is compact and
+{lean}`m` has a strict pair $`a < b`, the residue field of the valuation subring is finite:
+reduction modulo the maximal ideal on the $`(a, b)` entry defines a continuous surjection from
+$`I_1` onto the discrete residue field. -/
 theorem finite_residueField_of_compactSpace_map_iwahoriOne
     [CompactSpace ((iwahoriOne m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)))]
@@ -129,23 +145,26 @@ theorem finite_residueField_of_compactSpace_map_iwahoriOne
     exact congrArg (IsLocalRing.residue 𝒪) <| Subtype.ext <| by simp
   exact Set.finite_univ_iff.mp (hsurj.range_eq ▸ (isCompact_range hcont).finite_of_discrete)
 
-/-- The full Iwahori subgroup `iwahori m 𝒪` is an open subgroup of `GL_m(K)`. -/
+/-- The full Iwahori subgroup $`\operatorname{iwahori}(m, \mathcal{O})` is an open subgroup of
+$`\operatorname{GL}_m(K)`. -/
 theorem isOpen_map_iwahori :
     IsOpen (((iwahori m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)) : Subgroup (GL m K)) : Set (GL m K)) := by
   rw [← comap_generalLinearGroupMap_residue_upperTriangularGroup]
   exact isOpen_map_comap_residue (upperTriangularGroup m _)
 
-/-- When `𝒪` is compact, the full Iwahori subgroup `iwahori m 𝒪` is compact in `GL_m(K)`. -/
+/-- When $`\mathcal{O}` is compact, the full Iwahori subgroup
+$`\operatorname{iwahori}(m, \mathcal{O})` is compact in $`\operatorname{GL}_m(K)`. -/
 theorem isCompact_map_iwahori [CompactSpace (Valued.v (R := K)).valuationSubring] :
     IsCompact (((iwahori m (Valued.v (R := K)).valuationSubring).map
       (GeneralLinearGroup.map (algebraMap _ K)) : Subgroup (GL m K)) : Set (GL m K)) := by
   rw [← comap_generalLinearGroupMap_residue_upperTriangularGroup]
   exact isCompact_map_comap_residue (upperTriangularGroup m _)
 
-/-- Conjugating lower-unitriangular matrices in `I₁` by `(GeneralLinearGroup.diagonal (t ^ k))⁻¹`
-for a strictly dominant
-`t` contracts them uniformly into any neighborhood of `1` in `GL m K`. -/
+/-- Conjugating lower-unitriangular matrices in $`I_1` by the inverse of
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` of $`t^k` for a
+strictly dominant {lean}`t` contracts them uniformly into any neighborhood of $`1` in
+{lean}`GL m K`. -/
 theorem eventually_diagGL_pow_inv_mul_mul_mem_of_mem_nhds_one [MulArchimedean Γ₀ˣ]
     {t : m → Kˣ} (ht : StrictMono fun i ↦ (Valued.v (R := K)).valuationSubring.valuation (t i : K))
     {U : Set (GL m K)} (hU : U ∈ nhds (1 : GL m K)) :

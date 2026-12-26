@@ -9,19 +9,21 @@ public import TauCeti.GroupTheory.GroupExtension.Pullback
 public import TauCeti.Topology.Algebra.GroupExtension.Profinite
 import TauCeti.Topology.Algebra.GroupExtension.Splitting
 
+set_option doc.verso true
+
 /-!
 # Comparing a compact group extension with a pullback
 
-Consider a map between group extensions over a homomorphism `q : G →* Q`. If the induced
+Consider a map between group extensions over a homomorphism $`q` from $`G` to $`Q`. If the induced
 map on kernels is an isomorphism, the source total group identifies with the fibre product
-of `G` and the target total group over `Q`. For profinite groups this identification is a
-homeomorphism. Every continuous lift of `q` to the target total group therefore comes from
+of $`G` and the target total group over $`Q`. For profinite groups this identification is a
+homeomorphism. Every continuous lift of $`q` to the target total group therefore comes from
 a unique continuous splitting of the source extension. This gives the group-theoretic step in
 restricting sections of the arithmetic fundamental group to a decomposition group.
 
 ## References
 
-* L. A. Betts and J. Stix, *Galois sections and p-adic period mappings*, §1.
+* L. A. Betts and J. Stix, _Galois sections and p-adic period mappings_, §1.
 -/
 
 public section
@@ -42,7 +44,7 @@ noncomputable def continuousMulEquivPullback : E' ≃ₜ* S.pullbackSubgroup q :
     (continuous_induced_rng.mpr (by
       simpa only [Function.comp_def, coe_equivPullback_apply] using hT.prodMk hφ))
 
-/-- In product coordinates the homeomorphism sends `x` to `(T.rightHom x, φ x)`. -/
+/-- In product coordinates the homeomorphism sends {lean}`x` to {lean}`(T.rightHom x, φ x)`. -/
 @[simp]
 theorem coe_continuousMulEquivPullback_apply (x : E') :
     (S.continuousMulEquivPullback q T φ e hinl hπ hT hφ x : G × E) = (T.rightHom x, φ x) := by
@@ -51,8 +53,8 @@ theorem coe_continuousMulEquivPullback_apply (x : E') :
 
 include e hinl hπ hT hφ in
 /-- Every continuous lift of the base map to the target total group comes from a unique
-continuous splitting of the source extension. When `q` and a global splitting `s` are
-continuous, the lift `s ∘ q` gives the restriction of `s`. -/
+continuous splitting of the source extension. When {lean}`q` and a global splitting $`s` are
+continuous, the lift $`s \circ q` gives the restriction of $`s`. -/
 theorem existsUnique_continuous_splitting_of_lift (ℓ : G →ₜ* E)
     (hℓ : S.rightHom.comp ℓ.toMonoidHom = q) :
     ∃! s : T.Splitting, Continuous ⇑s ∧ ∀ g, φ (s g) = ℓ g := by

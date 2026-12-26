@@ -9,32 +9,38 @@ import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 public import TauCeti.Topology.Algebra.Group.Profinite.Order
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pro-`p` groups and supernatural order
+# Pro-$`p` groups and supernatural order
 
-A profinite group is pro-`p` exactly when its supernatural order is supported at `p`. This
-connects the finite-quotient definition of `IsProP` with the primewise invariant
-`profiniteOrder`: every quotient by an open normal subgroup has prime-power order precisely
-when every other prime has exponent zero in the supremum of the quotient orders.
+A profinite group is pro-$`p` exactly when its supernatural order is supported at $`p`. This
+connects the finite-quotient definition of
+{forward_lean (ns := TauCeti.maximalProPQuotient)}`IsProP` with the primewise invariant
+{forward_lean (ns := TauCeti.maximalProPQuotient)}`profiniteOrder`: every quotient by an open normal
+subgroup has prime-power order precisely when every other prime has exponent zero in the supremum of
+the quotient orders.
 
 The equivalent bound by the infinite supernatural prime power is the form used in
 divisibility arguments.
 
 ## Main results
 
-* `isProP_iff_profiniteOrder_apply_eq_zero`: pro-`p` groups are characterized by the
-  vanishing of every exponent away from `p`.
-* `isProP_iff_profiniteOrder_le_primePower`: the equivalent supernatural divisibility
-  criterion.
-* `proPKernel_eq_top_of_profiniteOrder_apply_eq_zero`: if `p` does not divide the supernatural
-  order of a profinite group, then the group has no nontrivial pro-`p` quotient.
-* `maximalProPQuotient.subsingleton_of_profiniteOrder_apply_eq_zero`: the corresponding maximal
-  pro-`p` quotient is trivial.
+* {forward (full := TauCeti.isProP_iff_profiniteOrder_apply_eq_zero)}`isProP_iff_profiniteOrder_apply_eq_zero`:
+  pro-$`p` groups are characterized by the vanishing of every exponent away from $`p`.
+* {forward (full := TauCeti.isProP_iff_profiniteOrder_le_primePower)}`isProP_iff_profiniteOrder_le_primePower`:
+  the equivalent supernatural divisibility criterion.
+* {forward (full := TauCeti.proPKernel_eq_top_of_profiniteOrder_apply_eq_zero)}`proPKernel_eq_top_of_profiniteOrder_apply_eq_zero`:
+  if $`p` does not divide the supernatural order of a profinite group, then the group has no
+  nontrivial pro-$`p` quotient.
+* {forward (full := TauCeti.maximalProPQuotient.subsingleton_of_profiniteOrder_apply_eq_zero)}`maximalProPQuotient.subsingleton_of_profiniteOrder_apply_eq_zero`:
+  the corresponding maximal pro-$`p` quotient is trivial.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -46,8 +52,8 @@ universe u
 variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
   [SeparatelyContinuousMul G] [CompactSpace G]
 
-/-- A profinite group is pro-`p` exactly when every prime other than `p` has exponent zero
-in its supernatural order. -/
+/-- A profinite group is pro-{lean}`p` exactly when every prime other than {lean}`p` has exponent
+zero in its supernatural order. -/
 theorem isProP_iff_profiniteOrder_apply_eq_zero :
     IsProP p G ↔ ∀ q : Nat.Primes, (q : ℕ) ≠ p → profiniteOrder G q = 0 := by
   rw [isProP_iff]
@@ -85,8 +91,8 @@ theorem isProP_iff_profiniteOrder_apply_eq_zero :
     simp only [Nat.padicValNat_def] at hval
     exact (dvd_iff_multiplicity_ne_zero (p := q) (Nat.card_pos.ne' : c ≠ 0)).mp hdvd hval
 
-/-- A profinite group is pro-`p` exactly when its supernatural order divides the infinite
-`p`-power. -/
+/-- A profinite group is pro-{lean}`p` exactly when its supernatural order divides the infinite
+{lean}`p`-power. -/
 theorem isProP_iff_profiniteOrder_le_primePower :
     IsProP p G ↔
       profiniteOrder G ≤ Supernatural.primePower (⟨p, Fact.out⟩ : Nat.Primes) ⊤ := by
@@ -110,9 +116,9 @@ theorem isProP_iff_profiniteOrder_le_primePower :
 
 section MaximalProPQuotient
 
-/-- **A prime absent from the supernatural order gives no nontrivial pro-`p` quotient.** If the
-`p`-exponent of the supernatural order of a profinite group `G` is zero, then its pro-`p` kernel
-is all of `G`. -/
+/-- *A prime absent from the supernatural order gives no nontrivial pro-{lean}`p` quotient.* If the
+{lean}`p`-exponent of the supernatural order of a profinite group {lean}`G` is zero, then its
+pro-{lean}`p` kernel is all of {lean}`G`. -/
 theorem proPKernel_eq_top_of_profiniteOrder_apply_eq_zero
     (h : profiniteOrder G (⟨p, Fact.out⟩ : Nat.Primes) = 0) : proPKernel p G = ⊤ := by
   rw [proPKernel_eq_top_iff]
@@ -129,7 +135,8 @@ theorem proPKernel_eq_top_of_profiniteOrder_apply_eq_zero
   simp only [Nat.padicValNat_def] at hle
   exact (dvd_iff_multiplicity_ne_zero Nat.card_pos.ne').mp hp hle
 
-/-- **The maximal pro-`p` quotient is trivial when `p` is absent from the supernatural order.** -/
+/-- *The maximal pro-{lean}`p` quotient is trivial when {lean}`p` is absent from the supernatural
+order.* -/
 theorem maximalProPQuotient.subsingleton_of_profiniteOrder_apply_eq_zero
     (h : profiniteOrder G (⟨p, Fact.out⟩ : Nat.Primes) = 0) :
     Subsingleton (maximalProPQuotient p G) :=

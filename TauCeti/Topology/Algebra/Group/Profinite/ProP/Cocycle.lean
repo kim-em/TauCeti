@@ -8,18 +8,22 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LowDegree
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 import TauCeti.Algebra.Group.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Vanishing of continuous 1-cocycles on pro-`p` subgroups
+# Vanishing of continuous 1-cocycles on pro-$`p` subgroups
 
-If `P` is a pro-`p` subgroup of a topological group `G` acting trivially on a discrete
-`p`-torsion-free `G`-module `M`, then every continuous 1-cocycle `c : ContCohomology.Z1 G M`
-vanishes on `P` (`TauCeti.IsProP.apply_eq_zero_of_mem_Z1`).
+If $`P` is a pro-$`p` subgroup of a topological group $`G` acting trivially on a discrete
+$`p`-torsion-free $`G`-module $`M`, then every continuous 1-cocycle $`c \in Z^1(G, M)`
+vanishes on $`P` ({forward}`TauCeti.IsProP.apply_eq_zero_of_mem_Z1`).
 
 ## Main results
 
-* `TauCeti.IsProP.apply_eq_zero_of_mem_Z1`: a continuous 1-cocycle with discrete `p`-torsion-free
-  coefficients vanishes on every pro-`p` subgroup acting trivially on the coefficients.
+* {forward}`TauCeti.IsProP.apply_eq_zero_of_mem_Z1`: a continuous 1-cocycle with discrete
+  $`p`-torsion-free coefficients vanishes on every pro-$`p` subgroup acting trivially on the
+  coefficients.
 -/
 
 public section
@@ -28,8 +32,8 @@ open TauCeti.ContCohomology
 
 namespace TauCeti
 
-/-- **A continuous 1-cocycle with discrete `p`-torsion-free coefficients vanishes on any pro-`p`
-subgroup acting trivially.** -/
+/-- *A continuous 1-cocycle with discrete {lean}`p`-torsion-free coefficients vanishes on any
+pro-{lean}`p` subgroup acting trivially.* -/
 theorem IsProP.apply_eq_zero_of_mem_Z1 {G M : Type*} [Group G] [TopologicalSpace G]
     [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M] [DiscreteTopology M]
     [DistribMulAction G M] {p : ℕ} {P : Subgroup G} (hP : IsProP p P)

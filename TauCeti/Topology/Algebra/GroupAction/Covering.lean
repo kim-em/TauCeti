@@ -10,21 +10,24 @@ public import Mathlib.Topology.Covering.Quotient
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import TauCeti.Topology.Covering.SimplyConnected
 import TauCeti.Topology.SeparatedMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit maps that are covering maps
 
-Let a topological group `G` act on a space `X` and fix `x : X`. The fibres of the orbit map
-`g ↦ g • x` are the left cosets of the stabilizer of `x`, so the orbit map is the quotient of `G`
-by the right translation action of the stabilizer whenever it is a quotient map. If the stabilizer
-is moreover discrete, this quotient is a covering map.
+Let a topological group $`G` act on a space $`X` and fix $`x : X`. The fibres of the orbit map
+$`g \mapsto g \cdot x` are the left cosets of the stabilizer of $`x`, so the orbit map is the
+quotient of $`G` by the right translation action of the stabilizer whenever it is a quotient map. If
+the stabilizer is moreover discrete, this quotient is a covering map.
 
 Both hypotheses hold when the action is transitive and the orbit map is a local homeomorphism:
-the stabilizer is the fibre over `x`, which is discrete because the orbit map is locally
+the stabilizer is the fibre over $`x`, which is discrete because the orbit map is locally
 injective, and a surjective local homeomorphism is an open quotient map. So a transitive orbit
 map that is a local homeomorphism is a covering map.
-If in addition `G` is path-connected and `X` is simply connected, the covering is a homeomorphism
-by `IsCoveringMap.isHomeomorph`, and in particular the stabilizer of `x` is trivial.
+If in addition $`G` is path-connected and $`X` is simply connected, the covering is a homeomorphism
+by {name}`IsCoveringMap.isHomeomorph`, and in particular the stabilizer of $`x` is trivial.
 
 This is the topological step in the proof that a path-connected group acting transitively on a
 simply connected space, with an orbit map that is a local homeomorphism, acts simply transitively:
@@ -33,23 +36,24 @@ those of a unipotent group.
 
 ## Main results
 
-* `IsLocallyInjective.isDiscrete_stabilizer`: the stabilizer of `x` is discrete when the orbit
-  map of `x` is locally injective.
-* `TauCeti.isLocallyInjective_smul_const` gives the converse for a topological group.
-* `IsOpenMap.exists_uniform_injOn_smul_const` gives a common neighborhood of injectivity
+* {forward}`IsLocallyInjective.isDiscrete_stabilizer`: the stabilizer of $`x` is discrete when the
+  orbit map of $`x` is locally injective.
+* {forward}`TauCeti.isLocallyInjective_smul_const` gives the converse for a topological group.
+* {forward}`IsOpenMap.exists_uniform_injOn_smul_const` gives a common neighborhood of injectivity
   for nearby base points when the orbit map is open.
-* `Topology.IsQuotientMap.isQuotientCoveringMap_smul_const`: an orbit map that is a quotient map and
-  has discrete stabilizer is a quotient covering map for the right action of the stabilizer.
-* `IsLocalHomeomorph.isCoveringMap_smul_const`: a transitive orbit map that is a local
+* {forward}`Topology.IsQuotientMap.isQuotientCoveringMap_smul_const`: an orbit map that is a
+  quotient map and has discrete stabilizer is a quotient covering map for the right action of the
+  stabilizer.
+* {forward}`IsLocalHomeomorph.isCoveringMap_smul_const`: a transitive orbit map that is a local
   homeomorphism is a covering map.
-* `IsLocalHomeomorph.isHomeomorph_smul_const`: it is a homeomorphism when the group is
+* {forward}`IsLocalHomeomorph.isHomeomorph_smul_const`: it is a homeomorphism when the group is
   path-connected and the space is simply connected.
-* `IsLocalHomeomorph.stabilizer_eq_bot`: in that case the stabilizer is trivial.
+* {forward}`IsLocalHomeomorph.stabilizer_eq_bot`: in that case the stabilizer is trivial.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.3.
-* Mathlib's `Topology.IsQuotientMap.isQuotientCoveringMap_of_subgroupOp`.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.3.
+* Mathlib's {name}`Topology.IsQuotientMap.isQuotientCoveringMap_of_subgroupOp`.
 -/
 
 public section
@@ -119,7 +123,7 @@ namespace IsLocalHomeomorph
 
 variable [IsPretransitive G X]
 
-/-- **A transitive orbit map that is a local homeomorphism is a covering map.** -/
+/-- *A transitive orbit map that is a local homeomorphism is a covering map.* -/
 theorem isCoveringMap_smul_const (h : IsLocalHomeomorph fun g : G ↦ g • x) :
     IsCoveringMap fun g : G ↦ g • x :=
   have hq : IsOpenQuotientMap fun g : G ↦ g • x :=
@@ -129,14 +133,14 @@ theorem isCoveringMap_smul_const (h : IsLocalHomeomorph fun g : G ↦ g • x) :
 
 variable [PathConnectedSpace G] [SimplyConnectedSpace X]
 
-/-- **A transitive orbit map of a path-connected group on a simply connected space that is a
-local homeomorphism is a homeomorphism.** -/
+/-- *A transitive orbit map of a path-connected group on a simply connected space that is a
+local homeomorphism is a homeomorphism.* -/
 theorem isHomeomorph_smul_const (h : IsLocalHomeomorph fun g : G ↦ g • x) :
     IsHomeomorph fun g : G ↦ g • x :=
   h.isCoveringMap_smul_const.isHomeomorph
 
-/-- **A path-connected group acting transitively on a simply connected space, with an orbit map
-that is a local homeomorphism, has trivial stabilizers.** -/
+/-- *A path-connected group acting transitively on a simply connected space, with an orbit map
+that is a local homeomorphism, has trivial stabilizers.* -/
 theorem stabilizer_eq_bot (h : IsLocalHomeomorph fun g : G ↦ g • x) : stabilizer G x = ⊥ :=
   (Subgroup.eq_bot_iff_forall _).2 fun _ hg ↦
     h.isHomeomorph_smul_const.injective ((mem_stabilizer_iff.1 hg).trans (one_smul G x).symm)

@@ -9,6 +9,8 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.Group.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Discrete stabilizers along an orbit
 

@@ -7,15 +7,17 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Multilinear.Basic
 
+set_option doc.verso true
+
 /-!
 # Symmetric continuous multilinear maps
 
-A continuous multilinear map `f : M [×ι]→L[R] N` is *symmetric* when it is invariant under every
-permutation of its arguments, `f (v ∘ σ) = f v`. The symmetric maps form a submodule
-`ContinuousMultilinearMap.symmetric R M N ι`. Iterated derivatives of `C^k` maps over `ℝ` or `ℂ`
-are symmetric, and the symmetric `m`-linear forms on a tangent space are the symmetric cotangent
-tensors of degree `m`, in which the top-order jets of functions vanishing to order `m` at a point
-take their values.
+A continuous multilinear map $`f`, from $`\prod_{i \in \iota} M` to $`N` over $`R`, is _symmetric_
+when it is invariant under every permutation of its arguments, $`f (v \circ \sigma) = f v`. The
+symmetric maps form the submodule {forward}`ContinuousMultilinearMap.symmetric`. Iterated
+derivatives of $`C^k` maps over $`\mathbb{R}` or $`\mathbb{C}` are symmetric, and the symmetric
+$`m`-linear forms on a tangent space are the symmetric cotangent tensors of degree $`m`, in which
+the top-order jets of functions vanishing to order $`m` at a point take their values.
 -/
 
 public section
@@ -26,8 +28,8 @@ variable (R : Type*) [CommSemiring R] (M N : Type*) [AddCommMonoid M] [Module R 
   [TopologicalSpace M] [AddCommMonoid N] [Module R N] [TopologicalSpace N] [ContinuousAdd N]
   [ContinuousConstSMul R N] (ι : Type*)
 
-/-- The submodule of symmetric continuous multilinear maps `M [×ι]→L[R] N`, those invariant
-under every permutation of their arguments. -/
+/-- The submodule of symmetric continuous multilinear maps from $`\prod_{i \in \iota} M` to $`N`
+over $`R`, those invariant under every permutation of their arguments. -/
 def symmetric : Submodule R (ContinuousMultilinearMap R (fun _ : ι ↦ M) N) where
   carrier := {f | ∀ (v : ι → M) (σ : Equiv.Perm ι), f (v ∘ σ) = f v}
   add_mem' hf hg v σ := by simp [hf v σ, hg v σ]
@@ -55,7 +57,8 @@ variable {R M N ι : Type*} [CommRing R] [TopologicalSpace R] [ContinuousMul R] 
   [AddCommMonoid M] [Module R M] [TopologicalSpace M] [AddCommMonoid N] [Module R N]
   [TopologicalSpace N] [ContinuousAdd N] [ContinuousSMul R N]
 
-/-- The tensor `ξ ⊗ ⋯ ⊗ ξ ⊗ z`, the multilinear map `v ↦ (∏ i, ξ (v i)) • z`, is symmetric. -/
+/-- The tensor $`\xi \otimes \cdots \otimes \xi \otimes z`, the multilinear map
+{lean}`fun v : ι → M ↦ (∏ i, ξ (v i)) • z`, is symmetric. -/
 theorem mkPiRing_compContinuousLinearMap_const_mem_symmetric (ξ : M →L[R] R) (z : N) :
     (ContinuousMultilinearMap.mkPiRing R ι z).compContinuousLinearMap (fun _ ↦ ξ) ∈
       symmetric R M N ι :=

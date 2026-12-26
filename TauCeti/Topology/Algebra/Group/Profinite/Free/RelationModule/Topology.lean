@@ -9,19 +9,21 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelationModule.Basic
 public import TauCeti.Topology.Algebra.Module.AutomaticContinuity
 import Mathlib.NumberTheory.Padics.ProperSpace
 
+set_option doc.verso true
+
 /-!
 # Continuous maps from a profinite relation module
 
-Lyndon's isomorphism identifies the abelian pro-`p` quotient of the relation subgroup of a
-finite profinite presentation with its algebraic `ℤ_p[G]`-relation module. Every `ℤ_p`-linear
-map out of that relation module into a topological `ℤ_p`-module gives a continuous additive
-map on the abelian pro-`p` quotient. This permits algebraic relation-module maps to act on the
-kernels of profinite group extensions, without installing a second topology on the relation
-module.
+Lyndon's isomorphism identifies the abelian pro-$`p` quotient of the relation subgroup of a finite
+profinite presentation with its algebraic $`\mathbb{Z}_p[G]`-relation module. Every
+$`\mathbb{Z}_p`-linear map out of that relation module into a topological $`\mathbb{Z}_p`-module
+gives a continuous additive map on the abelian pro-$`p` quotient. This permits algebraic
+relation-module maps to act on the kernels of profinite group extensions, without installing a
+second topology on the relation module.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed.,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed.,
   (5.6.6) and the proof of (7.4.1).
 -/
 
@@ -37,7 +39,7 @@ variable (p : ℕ) [Fact p.Prime] {G : Type u} [Group G] [Finite G] [Topological
   [DiscreteTopology G] {ι : Type u} [Fintype ι] [DecidableEq ι] {g : ι → G}
   (hg : Subgroup.closure (Set.range g) = ⊤)
 
-/-- A linear map out of the algebraic relation module, read on the abelian pro-`p` quotient
+/-- A linear map out of the algebraic relation module, read on the abelian pro-{lean}`p` quotient
 of the relation subgroup through Lyndon's isomorphism, is continuous. The codomain need not
 be finitely generated or Hausdorff. -/
 theorem continuous_comp_abelianizationProPEquivRelationModule

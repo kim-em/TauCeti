@@ -7,52 +7,60 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.LongExact
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.ZModTwist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prescription property of a character
 
-Let `G` be a topological group and `χ : G →ₜ* ℤ_pˣ` a continuous character, with twisted
-coefficient modules `I(χ)/pⁱ = TauCeti.ZModTwist χ i`, on which `G` acts by `g • x = χ(g) x`. The
-equivariant reductions `I(χ)/pⁱ → I(χ)/pʲ` for `j ≤ i` induce maps on continuous cohomology.
+Let $`G` be a topological group and $`\chi \colon G \to \mathbb{Z}_p^\times` a continuous character,
+with twisted coefficient modules $`I(\chi)/p^i`, given by {name}`TauCeti.ZModTwist` applied to
+$`\chi` and $`i`, on which $`G` acts by $`g \cdot x = \chi(g) x`. The equivariant reductions
+$`I(\chi)/p^i \to I(\chi)/p^j` for $`j \le i` induce maps on continuous cohomology.
 
-A character has the **prescription property** when every reduction
-`H¹(G, I(χ)/pⁱ) → H¹(G, I(χ)/p)` is surjective: every continuous crossed homomorphism to
-`I(χ)/p` lifts, modulo principal ones, to a continuous crossed homomorphism to `I(χ)/pⁱ`. This is
-Labute's condition on the orientation of a Demushkin group: such a group has exactly one continuous
-character with the prescription property, its canonical character (Labute, Thm 4). Here the
-property is defined, against the explicit model of continuous cohomology; it holds for every
-continuous character of a free pro-`p` group
-(`TauCeti.freeProP.hasPrescriptionProperty`, in
-`TauCeti.Topology.Algebra.Group.Profinite.Free.Prescription`). `I(χ)/p` is `ZModTwist χ 1`, the
-module at `i = 1`, with carrier `ZMod (p ^ 1)`.
+A character has the *prescription property* when every reduction
+$`H^1(G, I(\chi)/p^i) \to H^1(G, I(\chi)/p)` is surjective: every continuous crossed homomorphism to
+$`I(\chi)/p` lifts, modulo principal ones, to a continuous crossed homomorphism to $`I(\chi)/p^i`.
+This is Labute's condition on the orientation of a Demushkin group: such a group has exactly one
+continuous character with the prescription property, its canonical character (Labute, Thm 4). Here
+the property is defined, against the explicit model of continuous cohomology; it holds for every
+continuous character of a free pro-$`p` group
+({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Prescription")}`TauCeti.freeProP.hasPrescriptionProperty`,
+in {module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Free.Prescription`). $`I(\chi)/p` is
+{name (full := TauCeti.ZModTwist)}`ZModTwist` applied to χ and 1, the module at $`i = 1`, with
+carrier {forward_lean}`ZMod (p ^ 1)`.
 
 The property has two cohomological reformulations (Labute, Prop. 6), both read off the long exact
-sequences of the short exact sequences `0 → I(χ)/pⁱ → I(χ)/pⁱ⁺¹ → I(χ)/p → 0`: it says that every
-connecting map `δ¹ : H¹(G, I(χ)/p) → H²(G, I(χ)/pⁱ)` vanishes, and that multiplication by `p` is
-injective on `H²(G, I(χ)/pⁱ) → H²(G, I(χ)/pⁱ⁺¹)` for every `i`. Once it holds, every reduction
-`H¹(G, I(χ)/pⁿ) → H¹(G, I(χ)/pʲ)` between two levels is surjective, not only those onto the bottom
-level, so that a class at one level lifts through the whole tower of coefficients; this is the form
-in which compatible systems of crossed homomorphisms are built.
+sequences of the short exact sequences $`0 \to I(\chi)/p^i \to I(\chi)/p^{i+1} \to I(\chi)/p \to 0`:
+it says that every connecting map $`\delta^1 : H^1(G, I(\chi)/p) \to H^2(G, I(\chi)/p^i)` vanishes,
+and that multiplication by $`p` is injective on $`H^2(G, I(\chi)/p^i) \to H^2(G, I(\chi)/p^{i+1})`
+for every $`i`. Once it holds, every reduction $`H^1(G, I(\chi)/p^n) \to H^1(G, I(\chi)/p^j)`
+between two levels is surjective, not only those onto the bottom level, so that a class at one level
+lifts through the whole tower of coefficients; this is the form in which compatible systems of
+crossed homomorphisms are built.
 
 ## Main definitions
 
-* `TauCeti.HasPrescriptionProperty`: surjectivity of every `H¹(G, I(χ)/pⁱ) → H¹(G, I(χ)/p)`.
+* {forward}`TauCeti.HasPrescriptionProperty`: surjectivity of every
+  $`H^1(G, I(\chi)/p^i) \to H^1(G, I(\chi)/p)`.
 
 ## Main results
 
-* `TauCeti.HasPrescriptionProperty.surjective_explicitCoeff1_reduce`: every reduction
-  `H¹(G, I(χ)/pⁿ) → H¹(G, I(χ)/pʲ)`, `j ≤ n`, is surjective.
-* `TauCeti.HasPrescriptionProperty.exists_forall_reduce_eq`: under the prescription property a
-  continuous `1`-cocycle with values in `I(χ)/pʲ` is the pointwise reduction of one with values in
-  `I(χ)/pⁿ`, for `j ≤ n`, exactly and not only up to a coboundary.
-* `TauCeti.hasPrescriptionProperty_iff_forall_explicitDelta1_eq_zero`: the property is the
-  vanishing of the connecting maps `H¹(G, I(χ)/p) → H²(G, I(χ)/pⁱ)`.
-* `TauCeti.hasPrescriptionProperty_iff_forall_injective_explicitCoeff2_mulPow`: the property is the
-  injectivity of multiplication by `p` on `H²(G, I(χ)/pⁱ) → H²(G, I(χ)/pⁱ⁺¹)`.
+* {forward}`TauCeti.HasPrescriptionProperty.surjective_explicitCoeff1_reduce`: every reduction
+  $`H^1(G, I(\chi)/p^n) \to H^1(G, I(\chi)/p^j)`, $`j \le n`, is surjective.
+* {forward}`TauCeti.HasPrescriptionProperty.exists_forall_reduce_eq`: under the prescription
+  property a continuous $`1`-cocycle with values in $`I(\chi)/p^j` is the pointwise reduction of one
+  with values in $`I(\chi)/p^n`, for $`j \le n`, exactly and not only up to a coboundary.
+* {forward}`TauCeti.hasPrescriptionProperty_iff_forall_explicitDelta1_eq_zero`: the property is the
+  vanishing of the connecting maps $`H^1(G, I(\chi)/p) \to H^2(G, I(\chi)/p^i)`.
+* {forward}`TauCeti.hasPrescriptionProperty_iff_forall_injective_explicitCoeff2_mulPow`: the
+  property is the injectivity of multiplication by $`p` on
+  $`H^2(G, I(\chi)/p^i) \to H^2(G, I(\chi)/p^{i+1})`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2,
   Proposition 6 and Theorem 4.
 -/
 
@@ -66,16 +74,17 @@ open ContCohomology
 
 variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
 
-/-- **The prescription property** of a continuous character `χ : G →ₜ* ℤ_pˣ` (Labute's condition
-on the orientation of a Demushkin group): every reduction `H¹(G, I(χ)/pⁱ) → H¹(G, I(χ)/p)`, for
-`i ≥ 1`, is surjective. In cocycle terms, every continuous crossed homomorphism `G → I(χ)/p` is,
-modulo principal ones, the reduction of a continuous crossed homomorphism `G → I(χ)/pⁱ`. -/
+/-- *The prescription property* of a continuous character $`\chi \colon G \to \mathbb{Z}_p^\times`
+(Labute's condition on the orientation of a Demushkin group): every reduction
+$`H^1(G, I(\chi)/p^i) \to H^1(G, I(\chi)/p)`, for $`i \ge 1`, is surjective. In cocycle terms, every
+continuous crossed homomorphism $`G \to I(\chi)/p` is, modulo principal ones, the reduction of a
+continuous crossed homomorphism $`G \to I(\chi)/p^i`. -/
 def HasPrescriptionProperty (χ : G →ₜ* ℤ_[p]ˣ) : Prop :=
   ∀ (i : ℕ) (hi : 1 ≤ i),
     Function.Surjective
       (explicitCoeff1 G (ZModTwist χ i) (ZModTwist.reduce χ hi) continuous_of_discreteTopology)
 
-/-- The defining property of `HasPrescriptionProperty`, available to modules that only see the
+/-- The defining property of {name}`HasPrescriptionProperty`, available to modules that only see the
 declaration and not its body. -/
 theorem hasPrescriptionProperty_iff (χ : G →ₜ* ℤ_[p]ˣ) :
     HasPrescriptionProperty χ ↔ ∀ (i : ℕ) (hi : 1 ≤ i),
@@ -86,17 +95,18 @@ theorem hasPrescriptionProperty_iff (χ : G →ₜ* ℤ_[p]ˣ) :
 
 /-! ### Lifting through the whole tower of coefficients
 
-The defining property lifts classes from the bottom level `I(χ)/p`; by exactness at
-`H¹(G, I(χ)/pʲ⁺¹)` of the sequence `0 → I(χ)/p → I(χ)/pʲ⁺¹ → I(χ)/pʲ → 0` and induction on `j`,
-classes lift between any two levels. -/
+The defining property lifts classes from the bottom level $`I(\chi)/p`; by exactness at
+$`H^1(G, I(\chi)/p^{j+1})` of the sequence
+$`0 \to I(\chi)/p \to I(\chi)/p^{j+1} \to I(\chi)/p^j \to 0` and induction on $`j`, classes lift
+between any two levels. -/
 
 namespace HasPrescriptionProperty
 
 variable {χ : G →ₜ* ℤ_[p]ˣ} (hχ : HasPrescriptionProperty χ)
 include hχ
 
-/-- **Every reduction `H¹(G, I(χ)/pⁿ) → H¹(G, I(χ)/pʲ)` is surjective** under the prescription
-property, not only the reductions onto the bottom level `I(χ)/p`. -/
+/-- *Every reduction $`H^1(G, I(\chi)/p^n) \to H^1(G, I(\chi)/p^j)` is surjective* under the
+prescription property, not only the reductions onto the bottom level $`I(\chi)/p`. -/
 theorem surjective_explicitCoeff1_reduce : ∀ {j n : ℕ} (h : j ≤ n),
     Function.Surjective
       (explicitCoeff1 G (ZModTwist χ n) (ZModTwist.reduce χ h) continuous_of_discreteTopology) := by
@@ -130,10 +140,10 @@ theorem surjective_explicitCoeff1_reduce : ∀ {j n : ℕ} (h : j ≤ n),
       hn, he', he]
     abel
 
-/-- **Cocycles lift exactly under the prescription property.** A continuous `1`-cocycle
-`f : G → I(χ)/pʲ` is the pointwise reduction of a continuous `1`-cocycle `G → I(χ)/pⁿ`, `j ≤ n`,
-exactly and not only up to a coboundary, which is all that the surjectivity on `H¹` defining the
-prescription property provides. -/
+/-- *Cocycles lift exactly under the prescription property.* A continuous $`1`-cocycle
+$`f : G \to I(\chi)/p^j` is the pointwise reduction of a continuous $`1`-cocycle
+$`G \to I(\chi)/p^n`, $`j \le n`, exactly and not only up to a coboundary, which is all that the
+surjectivity on $`H^1` defining the prescription property provides. -/
 theorem exists_forall_reduce_eq {j n : ℕ} (h : j ≤ n)
     (f : Z1 G (ZModTwist χ j)) :
     ∃ f' : Z1 G (ZModTwist χ n),
@@ -159,8 +169,8 @@ theorem exists_forall_reduce_eq {j n : ℕ} (h : j ≤ n)
     sub_sub_cancel]
 
 /-- Under the prescription property every connecting map
-`δ¹ : H¹(G, I(χ)/pʲ) → H²(G, I(χ)/pⁱ)` of a sequence `0 → I(χ)/pⁱ → I(χ)/pⁱ⁺ʲ → I(χ)/pʲ → 0`
-vanishes. -/
+$`\delta^1 : H^1(G, I(\chi)/p^j) \to H^2(G, I(\chi)/p^i)` of a sequence
+$`0 \to I(\chi)/p^i \to I(\chi)/p^{i+j} \to I(\chi)/p^j \to 0` vanishes. -/
 theorem explicitDelta1_shortExact_eq_zero [ContinuousMul G] {i j n : ℕ} (h : i + j = n) :
     (ZModTwist.shortExact χ h).explicitDelta1 = 0 := by
   have hS := (ZModTwist.shortExact χ h).explicitLongExact_H1C
@@ -168,8 +178,8 @@ theorem explicitDelta1_shortExact_eq_zero [ContinuousMul G] {i j n : ℕ} (h : i
   rw [← AddMonoidHom.ker_eq_top_iff, ← hS, AddMonoidHom.range_eq_top]
   exact hχ.surjective_explicitCoeff1_reduce _
 
-/-- Under the prescription property multiplication by `pʲ` is injective on
-`H²(G, I(χ)/pⁱ) → H²(G, I(χ)/pⁱ⁺ʲ)`. -/
+/-- Under the prescription property multiplication by $`p^j` is injective on
+$`H^2(G, I(\chi)/p^i) \to H^2(G, I(\chi)/p^{i+j})`. -/
 theorem injective_explicitCoeff2_mulPow [ContinuousMul G] {i j n : ℕ} (h : i + j = n) :
     Function.Injective (explicitCoeff2 G (ZModTwist χ i) (ZModTwist.mulPow χ h)
       continuous_of_discreteTopology) := by
@@ -182,9 +192,9 @@ end HasPrescriptionProperty
 
 /-! ### The cohomological reformulations (Labute, Prop. 6) -/
 
-/-- **The prescription property is the vanishing of the connecting maps**
-`δ¹ : H¹(G, I(χ)/p) → H²(G, I(χ)/pⁱ)` of the sequences `0 → I(χ)/pⁱ → I(χ)/pⁱ⁺¹ → I(χ)/p → 0`, for
-every `i` (Labute, Prop. 6). -/
+/-- *The prescription property is the vanishing of the connecting maps*
+$`\delta^1 : H^1(G, I(\chi)/p) \to H^2(G, I(\chi)/p^i)` of the sequences
+$`0 \to I(\chi)/p^i \to I(\chi)/p^{i+1} \to I(\chi)/p \to 0`, for every $`i` (Labute, Prop. 6). -/
 theorem hasPrescriptionProperty_iff_forall_explicitDelta1_eq_zero [ContinuousMul G]
     (χ : G →ₜ* ℤ_[p]ˣ) :
     HasPrescriptionProperty χ ↔
@@ -196,8 +206,8 @@ theorem hasPrescriptionProperty_iff_forall_explicitDelta1_eq_zero [ContinuousMul
     AddMonoidHom.range_eq_top] at hS
   exact hS
 
-/-- **The prescription property is the injectivity of multiplication by `p` on `H²`**,
-`H²(G, I(χ)/pⁱ) → H²(G, I(χ)/pⁱ⁺¹)`, for every `i` (Labute, Prop. 6). -/
+/-- *The prescription property is the injectivity of multiplication by {lean}`p` on $`H^2`*,
+$`H^2(G, I(\chi)/p^i) \to H^2(G, I(\chi)/p^{i+1})`, for every $`i` (Labute, Prop. 6). -/
 theorem hasPrescriptionProperty_iff_forall_injective_explicitCoeff2_mulPow [ContinuousMul G]
     (χ : G →ₜ* ℤ_[p]ˣ) :
     HasPrescriptionProperty χ ↔ ∀ (i n : ℕ) (h : i + 1 = n),

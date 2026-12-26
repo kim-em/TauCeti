@@ -19,59 +19,71 @@ public import Mathlib.Data.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.Module
 public import TauCeti.LinearAlgebra.Matrix.Triangular.Coordinates
 public import Mathlib.LinearAlgebra.Matrix.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous matrix actions and block maps over a topological module
 
-A matrix `A : Matrix κ ι R` acts on vectors `x : ι → M` with entries in an additive monoid `M` on
-which `R` acts additively by `k ↦ ∑ i, A k i • x i`. When `M` is a topological additive monoid on
-which each scalar acts continuously, this is the continuous additive map
-`Matrix.smulVecHom A M : (ι → M) →ₜ+ (κ → M)`. When `M` is an `R`-module it is functorial in the
-matrix (`Matrix.smulVecHom_one`, `Matrix.smulVecHom_mul`), so the iterates of the map of a square
-matrix are the maps of its powers (`Matrix.iterate_smulVecHom`), and pairing an image with a row
-vector `w` is pairing with `w ᵥ* A` (`Matrix.sum_smul_smulVecHom_apply`). For `M = R` it is
-`Matrix.mulVec` (`Matrix.smulVecHom_self_apply`); over a topological commutative semiring, bundling
-linearity as well gives `Matrix.mulVecCLM : (ι → R) →L[R] (κ → R)`, which varies continuously with
-the matrix entries over any normed field (`Matrix.continuous_mulVecCLM`,
-`Matrix.continuousOn_mulVecCLM`). Similarly, over a topological commutative semiring, left
-multiplication by `A : Matrix κ ι R` and right multiplication by `B : Matrix ι κ R` on rectangular
-matrix spaces induce continuous linear maps `Matrix.mulLeftCLM` and `Matrix.mulRightCLM`,
-preserving units (`Matrix.isUnit_mulLeftCLM`, `Matrix.isUnit_mulRightCLM`).
+A matrix {forward_lean (ns := Matrix)}`(A : Matrix κ ι R)` acts on vectors $`x : \iota \to M` with
+entries in an additive monoid $`M` on which $`R` acts additively by
+$`k \mapsto \sum_i A(k, i) \cdot x(i)`. When $`M` is a topological additive monoid on which each
+scalar acts continuously, this is the continuous additive map
+{forward}`Matrix.smulVecHom` of $`A` and $`M`, from $`\iota \to M` to $`\kappa \to M`. When $`M`
+is an $`R`-module it is functorial in the matrix ({forward}`Matrix.smulVecHom_one`,
+{forward}`Matrix.smulVecHom_mul`), so the iterates of the map of a square matrix are the maps of
+its powers ({forward}`Matrix.iterate_smulVecHom`), and
+pairing an image with a row vector $`w` is pairing with the vector–matrix product
+{name}`Matrix.vecMul` of $`w` and $`A` ({forward}`Matrix.sum_smul_smulVecHom_apply`). For $`M = R`
+it is {name}`Matrix.mulVec` ({forward}`Matrix.smulVecHom_self_apply`); over a topological
+commutative semiring, bundling linearity as well gives the continuous $`R`-linear map
+{forward}`Matrix.mulVecCLM` of $`A`, from $`\iota \to R` to $`\kappa \to R`, which varies
+continuously with the matrix entries over any normed field
+({forward}`Matrix.continuous_mulVecCLM`, {forward}`Matrix.continuousOn_mulVecCLM`). Similarly, over
+a topological commutative semiring, left multiplication by
+{forward_lean (ns := Matrix)}`(A : Matrix κ ι R)` and right multiplication by
+{forward_lean (ns := Matrix)}`(B : Matrix ι κ R)` on rectangular matrix spaces induce continuous
+linear maps {forward}`Matrix.mulLeftCLM` and {forward}`Matrix.mulRightCLM`, preserving units
+({forward}`Matrix.isUnit_mulLeftCLM`, {forward}`Matrix.isUnit_mulRightCLM`).
 
-The motivating case for `Matrix.smulVecHom` is `R = ℤ` and `M = AddCircle p`, where an integer
-matrix induces a map of tori `(ι → AddCircle p) → (κ → AddCircle p)`.
+The motivating case for {forward}`Matrix.smulVecHom` is $`R = \mathbb{Z}` and $`M` equal to
+{name}`AddCircle` $`p`, where an integer matrix induces a map of tori
+$`(\iota \to \operatorname{AddCircle}(p)) \to (\kappa \to \operatorname{AddCircle}(p))`.
 
 The upper-right block projection and the matching insertion are continuous linear maps over
 any semiring and topological module, with arbitrary row and column index types. Their application
-lemmas are `Matrix.toBlocks₁₂CLM_apply` and `Matrix.fromBlocks₁₂CLM_apply`.
+lemmas are {forward}`Matrix.toBlocks₁₂CLM_apply` and {forward}`Matrix.fromBlocks₁₂CLM_apply`.
 
 The upper and strict lower entries of a square matrix also give a continuous linear
 equivalence with the product of the two coordinate spaces.
 
 ## Main definitions
 
-* `Matrix.smulVecHom`: the continuous additive action of a matrix on vectors in an additive monoid
-  with a distributive scalar action.
-* `Matrix.mulVecCLM`: `Matrix.mulVec` as a continuous linear map `(ι → R) →L[R] (κ → R)`, with
-  continuity in families over a normed field (`Matrix.continuous_mulVecCLM`,
-  `Matrix.continuousOn_mulVecCLM`).
-* `Matrix.mulLeftCLM` and `Matrix.mulRightCLM`: left and right matrix multiplication on function
-  matrices as continuous linear maps, with unit preservation (`Matrix.isUnit_mulLeftCLM`,
-  `Matrix.isUnit_mulRightCLM`).
-* `TauCeti.schurMatrixCLE`: continuous linear assembly from upper and strict lower entries.
-* `TauCeti.dotProductCLM`: the covector `v ↦ c ⬝ᵥ v` as a continuous linear functional on `ι → R`.
-* `Matrix.toBlocks₁₂CLM`: projection onto the upper-right block as a continuous linear map.
-* `Matrix.fromBlocks₁₂CLM`: insertion into the upper-right block as a continuous linear map.
-* `Matrix.entryMask r`: the continuous linear map keeping the entries `(i, j)` of a matrix
-  with `r i j` and putting `0` elsewhere.
+* {forward}`Matrix.smulVecHom`: the continuous additive action of a matrix on vectors in an additive
+  monoid with a distributive scalar action.
+* {forward}`Matrix.mulVecCLM`: {name}`Matrix.mulVec` as a continuous linear map
+  from $`\iota \to R` to $`\kappa \to R` over $`R`, with continuity in families over a normed field
+  ({forward}`Matrix.continuous_mulVecCLM`, {forward}`Matrix.continuousOn_mulVecCLM`).
+* {forward}`Matrix.mulLeftCLM` and {forward}`Matrix.mulRightCLM`: left and right matrix
+  multiplication on function matrices as continuous linear maps, with unit preservation
+  ({forward}`Matrix.isUnit_mulLeftCLM`, {forward}`Matrix.isUnit_mulRightCLM`).
+* {forward}`TauCeti.schurMatrixCLE`: continuous linear assembly from upper and strict lower entries.
+* {forward}`TauCeti.dotProductCLM`: the covector $`v \mapsto c \cdot v` as a continuous linear
+  functional on $`\iota \to R`.
+* {forward}`Matrix.toBlocks₁₂CLM`: projection onto the upper-right block as a continuous linear map.
+* {forward}`Matrix.fromBlocks₁₂CLM`: insertion into the upper-right block as a continuous linear
+  map.
+* {forward}`Matrix.entryMask` $`r`: the continuous linear map keeping the entries $`(i, j)` of a
+  matrix with $`r(i, j)` and putting $`0` elsewhere.
 
 ## Provenance
 
-`Matrix.entryMask` is adapted from `New.entryMask`
-(`src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean`) of `grh-lean`
+{forward}`Matrix.entryMask` is adapted from the source's entry-mask definition
+(the source file src/Lib/DiscreteSeries/FlenstedJensen/Defs.lean) of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalised
 from square complex matrices to rectangular matrices with entries in any topological module
-over a semiring: each entry of the output is the corresponding entry of the input or `0`, so the
+over a semiring: each entry of the output is the corresponding entry of the input or $`0`, so the
 map is continuous entrywise in the product topology.
 -/
 
@@ -86,8 +98,8 @@ section DistribSMul
 variable (A : Matrix κ ι R) (M : Type*) [AddCommMonoid M] [DistribSMul R M] [TopologicalSpace M]
   [ContinuousAdd M] [ContinuousConstSMul R M]
 
-/-- The continuous additive map `(ι → M) →ₜ+ (κ → M)` induced by a matrix `A` with entries in `R`,
-sending `x` to `k ↦ ∑ i, A k i • x i`. -/
+/-- The continuous additive map {lean}`(ι → M) →ₜ+ (κ → M)` induced by a matrix {lean}`A` with
+entries in {lean}`R`, sending $`x` to $`k \mapsto \sum_i A(k, i) \cdot x(i)`. -/
 def smulVecHom : (ι → M) →ₜ+ (κ → M) where
   toFun x k := ∑ i, A k i • x i
   map_zero' := by ext k; simp
@@ -100,7 +112,7 @@ theorem smulVecHom_apply (x : ι → M) (k : κ) : A.smulVecHom M x k = ∑ i, A
 
 end DistribSMul
 
-/-- For `M = R`, the induced map is `Matrix.mulVec`. -/
+/-- For $`M = R`, the induced map is {name}`Matrix.mulVec`. -/
 @[simp]
 theorem smulVecHom_self_apply [NonUnitalNonAssocSemiring R] [TopologicalSpace R] [ContinuousAdd R]
     [ContinuousConstSMul R R] (A : Matrix κ ι R) (x : ι → R) : A.smulVecHom R x = A *ᵥ x := by
@@ -125,9 +137,9 @@ theorem smulVecHom_mul [Fintype κ] (B : Matrix μ κ R) :
   ext x m
   simp only [smulVecHom_apply, ContinuousAddMonoidHom.comp_toFun, Matrix.sum_mul_apply_smul]
 
-/-- Pairing the image of `x` under the map induced by `A` with a row vector `w` is pairing `x` with
-`w ᵥ* A`. In particular, when `w ᵥ* A = 0`, the map `y ↦ ∑ k, w k • y k` vanishes on the image of
-`A`. -/
+/-- Pairing the image of {lean}`x` under the map induced by {lean}`A` with a row vector {lean}`w` is
+pairing {lean}`x` with {lean}`w ᵥ* A`. In particular, when {lean}`w ᵥ* A = 0`, the map
+$`y \mapsto \sum_k w(k) \cdot y(k)` vanishes on the image of {lean}`A`. -/
 theorem sum_smul_smulVecHom_apply [Fintype κ] (w : κ → R) (x : ι → M) :
     ∑ k, w k • A.smulVecHom M x k = ∑ i, (w ᵥ* A) i • x i := by
   simp only [smulVecHom_apply, Finset.smul_sum, smul_smul, vecMul, dotProduct, Finset.sum_smul]
@@ -191,13 +203,13 @@ section EntryMask
 
 variable {m n M : Type*} [Semiring R] [AddCommMonoid M] [Module R M] [TopologicalSpace M]
 
-/-- The continuous linear map that keeps the entries `(i, j)` of a matrix satisfying
-`r i j` and puts `0` elsewhere: entrywise, the identity or the zero map. -/
+/-- The continuous linear map that keeps the entries $`(i, j)` of a matrix satisfying
+$`r(i, j)` and puts $`0` elsewhere: entrywise, the identity or the zero map. -/
 def entryMask (r : m → n → Prop) [DecidableRel r] : Matrix m n M →L[R] Matrix m n M :=
   ContinuousLinearMap.piMap fun i ↦ ContinuousLinearMap.piMap fun j ↦
     if r i j then ContinuousLinearMap.id R M else 0
 
-/-- The entry mask keeps the entry `(i, j)` when `r i j` holds and puts `0` otherwise. -/
+/-- The entry mask keeps the entry $`(i, j)` when {lean}`r i j` holds and puts $`0` otherwise. -/
 @[simp]
 theorem entryMask_apply (r : m → n → Prop) [DecidableRel r] (Z : Matrix m n M) (i : m) (j : n) :
     entryMask (R := R) r Z i j = if r i j then Z i j else 0 := by
@@ -216,16 +228,16 @@ section TopologicalSemiring
 
 variable [CommSemiring R] [TopologicalSpace R] [ContinuousAdd R] [ContinuousMul R]
 
-/-- `Matrix.mulVec A` as a continuous `R`-linear map `(ι → R) →L[R] (κ → R)`. -/
+/-- {lean}`Matrix.mulVec A` as a continuous {lean}`R`-linear map {lean}`(ι → R) →L[R] (κ → R)`. -/
 def mulVecCLM (A : Matrix κ ι R) : (ι → R) →L[R] (κ → R) where
   toLinearMap := A.mulVecLin
   cont := continuous_const.matrix_mulVec continuous_id
 
-/-- Applying `A.mulVecCLM` computes the matrix-vector product `A *ᵥ v`. -/
+/-- Applying {lean}`A.mulVecCLM` computes the matrix-vector product {lean}`A *ᵥ v`. -/
 @[simp]
 theorem mulVecCLM_apply (A : Matrix κ ι R) (v : ι → R) : A.mulVecCLM v = A *ᵥ v := (rfl)
 
-/-- Coercing `A.mulVecCLM` to a linear map gives `A.mulVecLin`. -/
+/-- Coercing {lean}`A.mulVecCLM` to a linear map gives {lean}`A.mulVecLin`. -/
 @[simp]
 theorem toLinearMap_mulVecCLM (A : Matrix κ ι R) :
     (A.mulVecCLM : (ι → R) →ₗ[R] (κ → R)) = A.mulVecLin := (rfl)
@@ -259,7 +271,8 @@ theorem mulVecCLM_mul [Fintype κ] (A : Matrix μ κ R) (B : Matrix κ ι R) :
     (A * B).mulVecCLM = A.mulVecCLM.comp B.mulVecCLM := by
   ext; simp [mulVec_mulVec]
 
-/-- Decomposition of `A.mulVecCLM` as a finite linear combination of rank-one coordinate maps. -/
+/-- Decomposition of {lean}`A.mulVecCLM` as a finite linear combination of rank-one coordinate maps.
+-/
 theorem mulVecCLM_eq_sum [Fintype κ] [DecidableEq κ] (A : Matrix κ ι R) :
     A.mulVecCLM = ∑ i : κ, ∑ j : ι, A i j •
       (ContinuousLinearMap.single R (fun _ : κ ↦ R) i ∘L
@@ -273,7 +286,7 @@ section NormedField
 
 variable {𝕜 : Type*} [NormedField 𝕜] [Finite κ]
 
-/-- Over a normed field, `Matrix.mulVecCLM` depends continuously on the matrix. -/
+/-- Over a normed field, {name}`Matrix.mulVecCLM` depends continuously on the matrix. -/
 @[fun_prop]
 theorem continuous_mulVecCLM :
     Continuous (Matrix.mulVecCLM : Matrix κ ι 𝕜 → (ι → 𝕜) →L[𝕜] (κ → 𝕜)) := by
@@ -287,8 +300,8 @@ theorem continuous_mulVecCLM :
   rw [hEq]
   fun_prop
 
-/-- A matrix family whose entries are continuous on `s` induces a continuous-on-`s` family of
-continuous linear maps via `Matrix.mulVecCLM`. -/
+/-- A matrix family whose entries are continuous on {lean}`s` induces a continuous-on-{lean}`s`
+family of continuous linear maps via {name}`Matrix.mulVecCLM`. -/
 theorem continuousOn_mulVecCLM {X : Type*} [TopologicalSpace X] {s : Set X}
     {M : X → Matrix κ ι 𝕜} (hM : ∀ i j, ContinuousOn (fun x ↦ M x i j) s) :
     ContinuousOn (fun x ↦ (M x).mulVecCLM) s :=
@@ -303,8 +316,8 @@ section MulLeftCLM
 
 variable [CommSemiring R] [TopologicalSpace R] [ContinuousAdd R] [ContinuousMul R]
 
-/-- Left multiplication by `A : Matrix κ ι R` as a continuous `R`-linear map
-`(ι → n → R) →L[R] (κ → n → R)`. -/
+/-- Left multiplication by {lean}`A : Matrix κ ι R` as a continuous {lean}`R`-linear map
+{lean}`(ι → n → R) →L[R] (κ → n → R)`. -/
 def mulLeftCLM (A : Matrix κ ι R) (n : Type*) : (ι → n → R) →L[R] (κ → n → R) where
   toLinearMap :=
     (ofLinearEquiv R).symm.toLinearMap ∘ₗ mulLeftLinearMap n R A ∘ₗ
@@ -315,13 +328,15 @@ def mulLeftCLM (A : Matrix κ ι R) (n : Type*) : (ι → n → R) →L[R] (κ �
       mulLeftLinearMap_apply, of_symm_apply, Matrix.mul_apply, of_apply]
     fun_prop
 
-/-- Applying `A.mulLeftCLM n` to `X` computes left multiplication `of.symm (A * of X)`. -/
+/-- Applying {lean}`A.mulLeftCLM n` to {lean}`X` computes left multiplication
+{lean}`of.symm (A * of X)`. -/
 @[simp]
 theorem mulLeftCLM_apply (A : Matrix κ ι R) (n : Type*) (X : ι → n → R) :
     A.mulLeftCLM n X = of.symm (A * of X) :=
   (rfl)
 
-/-- The identity matrix acts as the identity continuous linear map under `Matrix.mulLeftCLM`. -/
+/-- The identity matrix acts as the identity continuous linear map under {name}`Matrix.mulLeftCLM`.
+-/
 @[simp]
 theorem mulLeftCLM_one [DecidableEq ι] (n : Type*) :
     (1 : Matrix ι ι R).mulLeftCLM n = ContinuousLinearMap.id R (ι → n → R) := by
@@ -352,8 +367,8 @@ section MulRightCLM
 
 variable [Semiring R] [TopologicalSpace R] [ContinuousAdd R] [ContinuousMul R]
 
-/-- Right multiplication by `B : Matrix ι κ R` as a continuous `R`-linear map
-`(l → ι → R) →L[R] (l → κ → R)`. -/
+/-- Right multiplication by {lean}`B : Matrix ι κ R` as a continuous {lean}`R`-linear map
+{lean}`(l → ι → R) →L[R] (l → κ → R)`. -/
 def mulRightCLM (B : Matrix ι κ R) (l : Type*) : (l → ι → R) →L[R] (l → κ → R) where
   toLinearMap :=
     (ofLinearEquiv R).symm.toLinearMap ∘ₗ mulRightLinearMap l R B ∘ₗ
@@ -364,13 +379,15 @@ def mulRightCLM (B : Matrix ι κ R) (l : Type*) : (l → ι → R) →L[R] (l �
       mulRightLinearMap_apply, of_symm_apply, Matrix.mul_apply, of_apply]
     fun_prop
 
-/-- Applying `B.mulRightCLM l` to `X` computes right multiplication `of.symm (of X * B)`. -/
+/-- Applying {lean}`B.mulRightCLM l` to {lean}`X` computes right multiplication
+{lean}`of.symm (of X * B)`. -/
 @[simp]
 theorem mulRightCLM_apply (B : Matrix ι κ R) (l : Type*) (X : l → ι → R) :
     B.mulRightCLM l X = of.symm (of X * B) :=
   (rfl)
 
-/-- The identity matrix acts as the identity continuous linear map under `Matrix.mulRightCLM`. -/
+/-- The identity matrix acts as the identity continuous linear map under {name}`Matrix.mulRightCLM`.
+-/
 @[simp]
 theorem mulRightCLM_one [DecidableEq ι] (l : Type*) :
     (1 : Matrix ι ι R).mulRightCLM l = ContinuousLinearMap.id R (l → ι → R) := by
@@ -406,18 +423,18 @@ section DotProductCLM
 variable {ι R : Type*} [Fintype ι] [CommSemiring R] [TopologicalSpace R] [ContinuousAdd R]
   [ContinuousMul R]
 
-/-- The covector `v ↦ c ⬝ᵥ v` on `ι → R` as a continuous `R`-linear map: Mathlib's
-`dotProductBilin R R c` together with its continuity. -/
+/-- The covector $`v \mapsto c \cdot v` on $`\iota \to R` as a continuous {lean}`R`-linear map:
+Mathlib's {lean}`dotProductBilin R R c` together with its continuity. -/
 def dotProductCLM (c : ι → R) : (ι → R) →L[R] R where
   toLinearMap := dotProductBilin R R c
   cont := continuous_const.dotProduct continuous_id
 
-/-- Applying `dotProductCLM c` computes the dot product with `c`. -/
+/-- Applying {lean}`dotProductCLM c` computes the dot product with {lean}`c`. -/
 @[simp]
 theorem dotProductCLM_apply (c v : ι → R) : dotProductCLM c v = c ⬝ᵥ v :=
   dotProductBilin_apply_apply R R c v
 
-/-- Coercing `dotProductCLM c` to a linear map gives `dotProductBilin R R c`. -/
+/-- Coercing {lean}`dotProductCLM c` to a linear map gives {lean}`dotProductBilin R R c`. -/
 @[simp]
 theorem toLinearMap_dotProductCLM (c : ι → R) :
     (dotProductCLM c : (ι → R) →ₗ[R] R) = dotProductBilin R R c := (rfl)

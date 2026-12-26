@@ -10,17 +10,20 @@ public import TauCeti.Topology.Algebra.Group.WreathProduct.Basic
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
 public import TauCeti.Topology.Algebra.Group.TransversalWord
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the monomial homomorphism
 
-For an open subgroup the transversal-dependent monomial homomorphism is continuous in the
-coordinate topology of the permutation wreath product when multiplication on the source is
-separately continuous.
-The finite-coordinate form is continuous after a chosen relabeling of the cosets by
-`Fin U.index`.
-The public continuous maps are `Subgroup.monomialContinuousHom` and
-`Subgroup.monomialFinContinuousHom`, used as `U.monomialContinuousHom hU s`.
+For an open subgroup the transversal-dependent monomial homomorphism is continuous in the coordinate
+topology of the permutation wreath product when multiplication on the source is separately
+continuous. The finite-coordinate form is continuous after a chosen relabeling of the cosets by
+$`\operatorname{Fin}(\operatorname{index}(U))`. The public continuous maps are
+{forward}`Subgroup.monomialContinuousHom` and {forward}`Subgroup.monomialFinContinuousHom`, used as
+{forward}`Subgroup.monomialContinuousHom` applied to $`U`, $`hU` and $`s` (written with dot notation
+on $`U`).
 -/
 
 public section
@@ -33,8 +36,8 @@ universe u
 
 variable {G : Type u} [Group G] (U : Subgroup G)
 
-/-- The monomial homomorphism is continuous when `U` is open and multiplication on `G` is
-separately continuous. -/
+/-- The monomial homomorphism is continuous when {lean}`U` is open and multiplication on {lean}`G`
+is separately continuous. -/
 theorem continuous_monomialHom [TopologicalSpace G] [SeparatelyContinuousMul G]
     (hU : IsOpen (U : Set G)) (s : U.LeftTransversal) :
     Continuous (monomialHom U s) := by

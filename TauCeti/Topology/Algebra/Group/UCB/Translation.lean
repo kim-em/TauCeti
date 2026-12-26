@@ -8,55 +8,62 @@ module
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import TauCeti.Topology.Algebra.Group.UCB.Basic
 public import TauCeti.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translations of bounded uniformly continuous functions
 
-For a topological group `G`, the left translation of a function `f` on `G` by `g` is
-`(L_g f)(x) = f (g⁻¹ * x)`, and its right translation is `(R_g f)(x) = f (x * g)`. Both preserve
-`TauCeti.UCB G`, and both are linear isometries of the supremum norm, so they give two
-commuting group homomorphisms
+For a topological group $`G`, the left translation of a function $`f` on $`G` by $`g` is
+$`(L_g(f))(x) = f(g^{-1} \cdot x)`, and its right translation is $`(R_g(f))(x) = f(x \cdot g)`. Both
+preserve {name}`TauCeti.UCB` of $`G`, and both are linear isometries of the supremum norm, so they
+give two commuting group homomorphisms
 
-```text
+```
 TauCeti.UCB.leftTranslation, TauCeti.UCB.rightTranslation : G →* (UCB G ≃ₗᵢ[ℝ] UCB G).
 ```
 
-Left translation is the action against which invariant means are defined. The defining
-condition of `UCB G` says exactly that `u ↦ L_u f` is norm-continuous at `1`, so the orbit map
-`g ↦ L_g f` is norm-continuous. The orbit map `g ↦ R_g f` is norm-continuous at `1` only when
-`f (x * u)` is uniformly close to `f x` for all `u` near `1`, which is not part of the definition
-of `UCB G`; no continuity statement is made for right translations.
+Left translation is the action against which invariant means are defined. The defining condition of
+{name}`TauCeti.UCB` of $`G` says exactly that $`u \mapsto L_u f` is norm-continuous at $`1`, so the
+orbit map $`g \mapsto L_g f` is norm-continuous. The orbit map $`g \mapsto R_g f` is norm-continuous
+at $`1` only when $`f(x \cdot u)` is uniformly close to $`f(x)` for all $`u` near $`1`, which is not
+part of the definition of {name}`TauCeti.UCB` of $`G`; no continuity statement is made for right
+translations.
 
 ## Main definitions
 
-* `TauCeti.ucbSubalgebra.leftTranslation 𝕜 G`: `g ↦ L_g` on `ucbSubalgebra 𝕜 G`, with
-  `L_g f = f (g⁻¹ * ·)`.
-* `TauCeti.UCB.leftTranslation`: its case `𝕜 = ℝ`, on `UCB G`.
-* `TauCeti.UCB.rightTranslation`: `g ↦ R_g`, with `R_g f = f (· * g)`.
-* `TauCeti.AddUCB.leftTranslation`: additive left translation `a ↦ L_a` on `AddUCB A`, with
-  `(L_a f)(x) = f (-a + x)`.
-* `TauCeti.AddUCB.rightTranslation`: additive right translation `a ↦ R_a` on `AddUCB A`, with
-  `(R_a f)(x) = f (x + a)`.
+* {name}`TauCeti.ucbSubalgebra.leftTranslation` applied to 𝕜 and $`G`: $`g \mapsto L_g` on
+  $`\operatorname{ucbSubalgebra}(\mathbb{k}, G)`, with $`L_g(f) = f(g^{-1} \cdot \cdot)`.
+* {forward}`TauCeti.UCB.leftTranslation`: its case $`\mathbb{k} = \mathbb{R}`, on
+  {name}`TauCeti.UCB` of $`G`.
+* {forward}`TauCeti.UCB.rightTranslation`: $`g \mapsto R_g`, with $`R_g(f) = f(\cdot \cdot g)`.
+* {forward}`TauCeti.AddUCB.leftTranslation`: additive left translation $`a \mapsto L_a` on
+  {name}`TauCeti.AddUCB` of $`A`, with $`(L_a f)(x) = f (-a + x)`.
+* {forward}`TauCeti.AddUCB.rightTranslation`: additive right translation $`a \mapsto R_a` on
+  {name}`TauCeti.AddUCB` of $`A`, with $`(R_a f)(x) = f (x + a)`.
 
 ## Main results
 
-* `TauCeti.compContinuous_mulLeft_mem_ucbSubalgebra`,
-  `TauCeti.compContinuous_mulRight_mem_ucbSubalgebra` (and additive counterparts): `ucbSubalgebra`
-  and `ucb` are closed under left and right translation.
-* `TauCeti.UCB.leftTranslation_le_leftTranslation_iff`,
-  `TauCeti.UCB.leftTranslation_apply_algebraMap` (and additive counterparts): left translation
-  preserves the order and the constant functions; likewise for right translation.
-* `TauCeti.UCB.continuous_leftTranslation_apply`,
-  `TauCeti.AddUCB.continuous_leftTranslation_apply`: the orbit map `g ↦ L_g f` (or `a ↦ L_a f`) is
-  continuous for the supremum norm.
-* `TauCeti.UCB.commute_leftTranslation_rightTranslation`,
-  `TauCeti.AddUCB.commute_leftTranslation_rightTranslation`: left and right translations commute.
-* `TauCeti.UCB.sum_leftTranslation`: on a finite group, the sum of the left translates of `f` is
-  the constant function `∑ x, f x`.
+* {forward}`TauCeti.compContinuous_mulLeft_mem_ucbSubalgebra`,
+  {forward}`TauCeti.compContinuous_mulRight_mem_ucbSubalgebra` (and additive counterparts):
+  {forward_lean (ns := TauCeti.UCB)}`ucbSubalgebra` and {forward_lean (ns := TauCeti.UCB)}`ucb` are
+  closed under left and right translation.
+* {forward}`TauCeti.UCB.leftTranslation_le_leftTranslation_iff`,
+  {forward}`TauCeti.UCB.leftTranslation_apply_algebraMap` (and additive counterparts): left
+  translation preserves the order and the constant functions; likewise for right translation.
+* {forward}`TauCeti.UCB.continuous_leftTranslation_apply`,
+  {forward}`TauCeti.AddUCB.continuous_leftTranslation_apply`: the orbit map $`g \mapsto L_g f` (or
+  $`a \mapsto L_a f`) is continuous for the supremum norm.
+* {forward}`TauCeti.UCB.commute_leftTranslation_rightTranslation`,
+  {forward}`TauCeti.AddUCB.commute_leftTranslation_rightTranslation`: left and right translations
+  commute.
+* {forward}`TauCeti.UCB.sum_leftTranslation`: on a finite group, the sum of the left translates of
+  $`f` is the constant function $`\sum_x f(x)`.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix A.3 and G.1.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix A.3 and G.1.
 -/
 
 public section
@@ -70,8 +77,8 @@ namespace TauCeti
 
 variable {𝕜 G : Type*} [NormedField 𝕜] [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- A left translate `x ↦ f (g * x)` of a function in `ucbSubalgebra 𝕜 G` lies in
-`ucbSubalgebra 𝕜 G`. -/
+/-- A left translate {lean}`fun x => f (g * x)` of a function in {lean}`ucbSubalgebra 𝕜 G` lies in
+{lean}`ucbSubalgebra 𝕜 G`. -/
 @[to_additive (dont_translate := 𝕜) compContinuous_addLeft_mem_addUcbSubalgebra
   /-- A left translate `x ↦ f (g + x)` of a function in `addUcbSubalgebra 𝕜 G` lies in
   `addUcbSubalgebra 𝕜 G`. -/]
@@ -85,8 +92,8 @@ theorem compContinuous_mulLeft_mem_ucbSubalgebra {f : G →ᵇ 𝕜} (hf : f ∈
   filter_upwards [hconj.eventually (hf ε hε)] with u hu x
   simpa [mul_assoc] using hu (g * x)
 
-/-- A right translate `x ↦ f (x * g)` of a function in `ucbSubalgebra 𝕜 G` lies in
-`ucbSubalgebra 𝕜 G`. -/
+/-- A right translate {lean}`fun x => f (x * g)` of a function in {lean}`ucbSubalgebra 𝕜 G` lies in
+{lean}`ucbSubalgebra 𝕜 G`. -/
 @[to_additive (dont_translate := 𝕜) compContinuous_addRight_mem_addUcbSubalgebra
   /-- A right translate `x ↦ f (x + g)` of a function in `addUcbSubalgebra 𝕜 G` lies in
   `addUcbSubalgebra 𝕜 G`. -/]
@@ -97,7 +104,8 @@ theorem compContinuous_mulRight_mem_ucbSubalgebra {f : G →ᵇ 𝕜} (hf : f �
   filter_upwards [hf ε hε] with u hu x
   simpa [mul_assoc] using hu (x * g)
 
-/-- A left translate `x ↦ f (g * x)` of a function in `ucb G` lies in `ucb G`. -/
+/-- A left translate {lean}`fun x => f (g * x)` of a function in {lean}`ucb G` lies in
+{lean}`ucb G`. -/
 @[to_additive compContinuous_addLeft_mem_addUcb
   /-- A left translate `x ↦ f (g + x)` of a function in `addUcb G` lies in `addUcb G`. -/]
 theorem compContinuous_mulLeft_mem_ucb {f : G →ᵇ ℝ} (hf : f ∈ ucb G) (g : G) :
@@ -105,7 +113,8 @@ theorem compContinuous_mulLeft_mem_ucb {f : G →ᵇ ℝ} (hf : f ∈ ucb G) (g 
   rw [ucb_eq_ucbSubalgebra] at hf ⊢
   exact compContinuous_mulLeft_mem_ucbSubalgebra hf g
 
-/-- A right translate `x ↦ f (x * g)` of a function in `ucb G` lies in `ucb G`. -/
+/-- A right translate {lean}`fun x => f (x * g)` of a function in {lean}`ucb G` lies in
+{lean}`ucb G`. -/
 @[to_additive compContinuous_addRight_mem_addUcb
   /-- A right translate `x ↦ f (x + g)` of a function in `addUcb G` lies in `addUcb G`. -/]
 theorem compContinuous_mulRight_mem_ucb {f : G →ᵇ ℝ} (hf : f ∈ ucb G) (g : G) :
@@ -116,8 +125,8 @@ theorem compContinuous_mulRight_mem_ucb {f : G →ᵇ ℝ} (hf : f ∈ ucb G) (g
 namespace ucbSubalgebra
 
 variable (𝕜 G) in
-/-- Left translation `g ↦ L_g`, where `(L_g f)(x) = f (g⁻¹ * x)`, as a group homomorphism from `G`
-to the linear isometry equivalences of `ucbSubalgebra 𝕜 G`. -/
+/-- Left translation $`g \mapsto L_g`, where $`(L_g(f))(x) = f(g^{-1} \cdot x)`, as a group
+homomorphism from {lean}`G` to the linear isometry equivalences of {lean}`ucbSubalgebra 𝕜 G`. -/
 def leftTranslation : G →* (ucbSubalgebra 𝕜 G ≃ₗᵢ[𝕜] ucbSubalgebra 𝕜 G) where
   toFun g := BoundedContinuousFunction.compContinuousₗᵢ (ucbSubalgebra 𝕜 G)
     (ContinuousMap.mulLeft g⁻¹) (ContinuousMap.mulLeft g) (by simp) (by simp)
@@ -130,7 +139,8 @@ def leftTranslation : G →* (ucbSubalgebra 𝕜 G ≃ₗᵢ[𝕜] ucbSubalgebra
     ext
     simp [mul_assoc]
 
-/-- The left translate `L_g f` is the precomposition of `f` with `x ↦ g⁻¹ * x`. -/
+/-- The left translate $`L_g f` is the precomposition of {lean}`f` with $`x \mapsto g^{-1} \cdot x`.
+-/
 theorem coe_leftTranslation (g : G) (f : ucbSubalgebra 𝕜 G) :
     (leftTranslation 𝕜 G g f : G →ᵇ 𝕜) =
       (f : G →ᵇ 𝕜).compContinuous (ContinuousMap.mulLeft g⁻¹) :=
@@ -145,14 +155,14 @@ end ucbSubalgebra
 
 namespace UCB
 
-/-- Left translation `g ↦ L_g`, where `(L_g f)(x) = f (g⁻¹ * x)`, as a group homomorphism from `G`
-to the linear isometry equivalences of `UCB G`; the case `𝕜 = ℝ` of
-`ucbSubalgebra.leftTranslation`. -/
+/-- Left translation $`g \mapsto L_g`, where $`(L_g(f))(x) = f(g^{-1} \cdot x)`, as a group
+homomorphism from {lean}`G` to the linear isometry equivalences of {lean}`UCB G`; the case
+$`\mathbb{k} = \mathbb{R}` of {name}`ucbSubalgebra.leftTranslation`. -/
 def leftTranslation : G →* (UCB G ≃ₗᵢ[ℝ] UCB G) :=
   ucbSubalgebra.leftTranslation ℝ G
 
-/-- Right translation `g ↦ R_g`, where `(R_g f)(x) = f (x * g)`, as a group homomorphism from `G`
-to the linear isometry equivalences of `UCB G`. -/
+/-- Right translation $`g \mapsto R_g`, where $`(R_g(f))(x) = f(x \cdot g)`, as a group homomorphism
+from {lean}`G` to the linear isometry equivalences of {lean}`UCB G`. -/
 def rightTranslation : G →* (UCB G ≃ₗᵢ[ℝ] UCB G) where
   toFun g := BoundedContinuousFunction.compContinuousₗᵢ (ucb G) (ContinuousMap.mulRight g)
     (ContinuousMap.mulRight g⁻¹) (by simp) (by simp)
@@ -165,12 +175,13 @@ def rightTranslation : G →* (UCB G ≃ₗᵢ[ℝ] UCB G) where
     ext
     simp [mul_assoc]
 
-/-- The left translate `L_g f` is the precomposition of `f` with `x ↦ g⁻¹ * x`. -/
+/-- The left translate $`L_g f` is the precomposition of {lean}`f` with $`x \mapsto g^{-1} \cdot x`.
+-/
 theorem coe_leftTranslation (g : G) (f : UCB G) :
     (leftTranslation g f : G →ᵇ ℝ) = (f : G →ᵇ ℝ).compContinuous (ContinuousMap.mulLeft g⁻¹) :=
   ucbSubalgebra.coe_leftTranslation ..
 
-/-- The right translate `R_g f` is the precomposition of `f` with `x ↦ x * g`. -/
+/-- The right translate $`R_g f` is the precomposition of {lean}`f` with $`x \mapsto x \cdot g`. -/
 theorem coe_rightTranslation (g : G) (f : UCB G) :
     (rightTranslation g f : G →ᵇ ℝ) = (f : G →ᵇ ℝ).compContinuous (ContinuousMap.mulRight g) :=
   BoundedContinuousFunction.compContinuousₗᵢ_apply ..
@@ -200,7 +211,7 @@ theorem leftTranslation_le_leftTranslation_iff {g : G} {f f' : UCB G} :
   refine ⟨fun h => le_def.2 fun x => ?_, fun h => le_def.2 fun x => by simpa using le_def.1 h _⟩
   simpa using le_def.1 h (g * x)
 
-/-- Left translation fixes the constant function `1`. -/
+/-- Left translation fixes the constant function $`1`. -/
 @[simp]
 theorem leftTranslation_apply_one (g : G) : leftTranslation g 1 = 1 := by
   ext
@@ -219,7 +230,7 @@ theorem rightTranslation_le_rightTranslation_iff {g : G} {f f' : UCB G} :
   refine ⟨fun h => le_def.2 fun x => ?_, fun h => le_def.2 fun x => by simpa using le_def.1 h _⟩
   simpa using le_def.1 h (x * g⁻¹)
 
-/-- Right translation fixes the constant function `1`. -/
+/-- Right translation fixes the constant function $`1`. -/
 @[simp]
 theorem rightTranslation_apply_one (g : G) : rightTranslation g 1 = 1 := by
   ext
@@ -238,14 +249,15 @@ theorem rightTranslation_apply_mul (g : G) (f f' : UCB G) :
   ext
   simp
 
-/-- The left translates `L_u f` of a function `f` in `UCB G` tend to `f` in supremum norm as
-`u → 1`. -/
+/-- The left translates $`L_u f` of a function {lean}`f` in {lean}`UCB G` tend to {lean}`f` in
+supremum norm as $`u \to 1`. -/
 theorem tendsto_leftTranslation_apply_nhds_one (f : UCB G) :
     Tendsto (fun u : G => leftTranslation u f) (𝓝 1) (𝓝 f) := by
   simp only [tendsto_subtype_rng, coe_leftTranslation]
   exact (mem_ucb_iff_tendsto.1 f.property).comp (by simpa using tendsto_inv (1 : G))
 
-/-- The orbit map `g ↦ L_g f` of a function `f` in `UCB G` is continuous for the supremum norm. -/
+/-- The orbit map $`g \mapsto L_g f` of a function {lean}`f` in {lean}`UCB G` is continuous for the
+supremum norm. -/
 theorem continuous_leftTranslation_apply (f : UCB G) :
     Continuous fun g : G => leftTranslation g f := by
   refine continuous_iff_continuousAt.2 fun g => ?_
@@ -258,13 +270,13 @@ theorem continuous_leftTranslation_apply (f : UCB G) :
   ext
   simp
 
-/-- Left and right translations of `UCB G` commute. -/
+/-- Left and right translations of {lean}`UCB G` commute. -/
 theorem commute_leftTranslation_rightTranslation (g h : G) :
     Commute (leftTranslation g) (rightTranslation h) := by
   ext
   simp [mul_assoc]
 
-/-- Left and right translations of `UCB G` commute, applied to a function. -/
+/-- Left and right translations of {lean}`UCB G` commute, applied to a function. -/
 theorem leftTranslation_rightTranslation (g h : G) (f : UCB G) :
     leftTranslation g (rightTranslation h f) = rightTranslation h (leftTranslation g f) :=
   congr($(commute_leftTranslation_rightTranslation g h) f)
@@ -279,15 +291,15 @@ variable {A : Type*} [AddGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
 -- `AddUCB A ≃ₗᵢ[ℝ] AddUCB A` is a multiplicative group under composition rather than an additive
 -- group, so `leftTranslation` is defined directly on `A` rather than via `@[to_additive]`.
 
-/-- Left translation `L_a`, where `(L_a f)(x) = f (-a + x)`, as a linear isometry equivalence of
-`AddUCB A`. -/
+/-- Left translation $`L_a`, where $`(L_a f)(x) = f (-a + x)`, as a linear isometry equivalence of
+{lean}`AddUCB A`. -/
 def leftTranslation (a : A) : AddUCB A ≃ₗᵢ[ℝ] AddUCB A :=
   BoundedContinuousFunction.compContinuousₗᵢ (addUcb A)
     (ContinuousMap.addLeft (-a)) (ContinuousMap.addLeft a) (by simp) (by simp)
     (fun _ hf => compContinuous_addLeft_mem_addUcb hf _)
     (fun _ hf => compContinuous_addLeft_mem_addUcb hf _)
 
-/-- The left translate `L_a f` is the precomposition of `f` with `x ↦ -a + x`. -/
+/-- The left translate $`L_a f` is the precomposition of {lean}`f` with $`x \mapsto -a + x`. -/
 theorem coe_leftTranslation (a : A) (f : AddUCB A) :
     (leftTranslation a f : A →ᵇ ℝ) =
       (f : A →ᵇ ℝ).compContinuous (ContinuousMap.addLeft (-a)) :=
@@ -298,7 +310,7 @@ theorem leftTranslation_apply (a : A) (f : AddUCB A) (x : A) :
     (leftTranslation a f : A →ᵇ ℝ) x = (f : A →ᵇ ℝ) (-a + x) :=
   DFunLike.congr_fun (coe_leftTranslation a f) x
 
-/-- The inverse of `L_a` is precomposition with `x ↦ a + x`. -/
+/-- The inverse of $`L_a` is precomposition with $`x \mapsto a + x`. -/
 theorem coe_leftTranslation_symm (a : A) (f : AddUCB A) :
     ((leftTranslation a).symm f : A →ᵇ ℝ) =
       (f : A →ᵇ ℝ).compContinuous (ContinuousMap.addLeft a) :=
@@ -333,7 +345,7 @@ theorem leftTranslation_le_leftTranslation_iff {a : A} {f f' : AddUCB A} :
   refine ⟨fun h => le_def.2 fun x => ?_, fun h => le_def.2 fun x => by simpa using le_def.1 h _⟩
   simpa using le_def.1 h (a + x)
 
-/-- Left translation fixes the constant function `1`. -/
+/-- Left translation fixes the constant function $`1`. -/
 @[simp]
 theorem leftTranslation_apply_one (a : A) : leftTranslation a 1 = 1 := by
   ext
@@ -345,15 +357,15 @@ theorem leftTranslation_apply_algebraMap (a : A) (c : ℝ) :
     leftTranslation a (algebraMap ℝ (AddUCB A) c) = algebraMap ℝ (AddUCB A) c := by
   simp [Algebra.algebraMap_eq_smul_one]
 
-/-- The left translates `L_u f` of a function `f` in `AddUCB A` tend to `f` in supremum norm as
-`u → 0`. -/
+/-- The left translates $`L_u f` of a function {lean}`f` in {lean}`AddUCB A` tend to {lean}`f` in
+supremum norm as $`u \to 0`. -/
 theorem tendsto_leftTranslation_apply_nhds_zero (f : AddUCB A) :
     Tendsto (fun u : A => leftTranslation u f) (𝓝 0) (𝓝 f) := by
   simp only [tendsto_subtype_rng, coe_leftTranslation]
   exact (mem_addUcb_iff_tendsto.1 f.property).comp (by simpa using tendsto_neg (0 : A))
 
-/-- The orbit map `a ↦ L_a f` of a function `f` in `AddUCB A` is continuous for the supremum
-norm. -/
+/-- The orbit map $`a \mapsto L_a f` of a function {lean}`f` in {lean}`AddUCB A` is continuous for
+the supremum norm. -/
 theorem continuous_leftTranslation_apply (f : AddUCB A) :
     Continuous fun a : A => leftTranslation a f := by
   refine continuous_iff_continuousAt.2 fun a => ?_
@@ -370,15 +382,15 @@ theorem continuous_leftTranslation_apply (f : AddUCB A) :
 -- composition rather than an additive group, so `rightTranslation` is defined directly on `A`
 -- rather than via `@[to_additive]`.
 
-/-- Right translation `R_a`, where `(R_a f)(x) = f (x + a)`, as a linear isometry equivalence of
-`AddUCB A`. -/
+/-- Right translation $`R_a`, where $`(R_a f)(x) = f (x + a)`, as a linear isometry equivalence of
+{lean}`AddUCB A`. -/
 def rightTranslation (a : A) : AddUCB A ≃ₗᵢ[ℝ] AddUCB A :=
   BoundedContinuousFunction.compContinuousₗᵢ (addUcb A)
     (ContinuousMap.addRight a) (ContinuousMap.addRight (-a)) (by simp) (by simp)
     (fun _ hf => compContinuous_addRight_mem_addUcb hf _)
     (fun _ hf => compContinuous_addRight_mem_addUcb hf _)
 
-/-- The right translate `R_a f` is the precomposition of `f` with `x ↦ x + a`. -/
+/-- The right translate $`R_a f` is the precomposition of {lean}`f` with $`x \mapsto x + a`. -/
 theorem coe_rightTranslation (a : A) (f : AddUCB A) :
     (rightTranslation a f : A →ᵇ ℝ) =
       (f : A →ᵇ ℝ).compContinuous (ContinuousMap.addRight a) :=
@@ -389,7 +401,7 @@ theorem rightTranslation_apply (a : A) (f : AddUCB A) (x : A) :
     (rightTranslation a f : A →ᵇ ℝ) x = (f : A →ᵇ ℝ) (x + a) :=
   DFunLike.congr_fun (coe_rightTranslation a f) x
 
-/-- The inverse of `R_a` is precomposition with `x ↦ x + -a`. -/
+/-- The inverse of $`R_a` is precomposition with $`x \mapsto x + -a`. -/
 theorem coe_rightTranslation_symm (a : A) (f : AddUCB A) :
     ((rightTranslation a).symm f : A →ᵇ ℝ) =
       (f : A →ᵇ ℝ).compContinuous (ContinuousMap.addRight (-a)) :=
@@ -410,7 +422,7 @@ theorem rightTranslation_zero :
   ext
   simp
 
-/-- Right translation satisfies `R_(a + b) = R_a ∘ R_b`, with `R_b` applied to the function
+/-- Right translation satisfies $`R_{a + b} = R_a \circ R_b`, with $`R_b` applied to the function
 first. -/
 theorem rightTranslation_add (a b : A) :
     rightTranslation (a + b) = rightTranslation a * rightTranslation b := by
@@ -424,7 +436,7 @@ theorem rightTranslation_le_rightTranslation_iff {a : A} {f f' : AddUCB A} :
   refine ⟨fun h => le_def.2 fun x => ?_, fun h => le_def.2 fun x => by simpa using le_def.1 h _⟩
   simpa using le_def.1 h (x + -a)
 
-/-- Right translation fixes the constant function `1`. -/
+/-- Right translation fixes the constant function $`1`. -/
 @[simp]
 theorem rightTranslation_apply_one (a : A) : rightTranslation a 1 = 1 := by
   ext
@@ -443,19 +455,19 @@ theorem rightTranslation_apply_mul (a : A) (f g : AddUCB A) :
   ext
   simp
 
-/-- Left and right translations of `AddUCB A` commute. -/
+/-- Left and right translations of {lean}`AddUCB A` commute. -/
 theorem commute_leftTranslation_rightTranslation (a b : A) :
     Commute (leftTranslation a) (rightTranslation b) := by
   ext
   simp [add_assoc]
 
-/-- Left and right translations of `AddUCB A` commute, applied to a function. -/
+/-- Left and right translations of {lean}`AddUCB A` commute, applied to a function. -/
 theorem leftTranslation_rightTranslation (a b : A) (f : AddUCB A) :
     leftTranslation a (rightTranslation b f) = rightTranslation b (leftTranslation a f) :=
   congr($(commute_leftTranslation_rightTranslation a b) f)
 
-/-- On a finite additive group, the sum of the left translates `L_a f` of a function `f` in
-`AddUCB A` is the constant function `∑ x, f x`. -/
+/-- On a finite additive group, the sum of the left translates $`L_a f` of a function {lean}`f` in
+{lean}`AddUCB A` is the constant function $`\sum_x f(x)`. -/
 theorem sum_leftTranslation [Fintype A] (f : AddUCB A) :
     ∑ a, leftTranslation a f = algebraMap ℝ (AddUCB A) (∑ x, (f : A →ᵇ ℝ) x) := by
   refine ext fun x => ?_
@@ -468,8 +480,8 @@ end AddUCB
 
 namespace UCB
 
-/-- On a finite group, the sum of the left translates `L_g f` of a function `f` in `UCB G` is the
-constant function `∑ x, f x`. -/
+/-- On a finite group, the sum of the left translates $`L_g f` of a function {lean}`f` in
+{lean}`UCB G` is the constant function $`\sum_x f(x)`. -/
 theorem sum_leftTranslation [Fintype G] (f : UCB G) :
     ∑ g, leftTranslation g f = algebraMap ℝ (UCB G) (∑ x, (f : G →ᵇ ℝ) x) := by
   refine ext fun x => ?_

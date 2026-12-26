@@ -20,71 +20,88 @@ public import TauCeti.Topology.Algebra.ContinuousZModDual
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.ContinuousDual
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.DualRank
 import TauCeti.Topology.Algebra.Group.Profinite.Hopfian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The generator rank of a free pro-`p` group
+# The generator rank of a free pro-$`p` group
 
-The canonical generators of `freeProP p X` generate it topologically
-(`freeProP.topologicalClosure_closure_range_of_eq_top`), so for finite `X` the free pro-`p` group
-is topologically finitely generated (`isTopologicallyFinitelyGenerated_freeProP`). In the Frattini
-quotient `freeProP p X ⧸ proPFrattini p (freeProP p X)`, an `𝔽_p`-vector space, the classes of
-the generators are linearly independent: any assignment of exponents modulo `p` to the generators
-is realised by a continuous character of the free pro-`p` group, through its universal property.
-For finite `X` the classes also span, by Burnside's basis theorem, so they form a basis indexed by
-`X`. The Frattini quotient is therefore `𝔽_p^X`, and the topological generator rank of
-`freeProP p X` is the cardinality of `X`, in natural-number and in cardinal form.
+The canonical generators of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` generate it
+topologically
+({name (full := TauCeti.freeProP.topologicalClosure_closure_range_of_eq_top)}`freeProP.topologicalClosure_closure_range_of_eq_top`),
+so for finite $`X` the free pro-$`p` group is topologically finitely generated
+({name (full := TauCeti.isTopologicallyFinitelyGenerated_freeProP)}`isTopologicallyFinitelyGenerated_freeProP`).
+In the Frattini quotient
+{forward_lean (ns := TauCeti.freeProP)}`freeProP p X ⧸ proPFrattini p (freeProP p X)`, an
+$`\mathbb{F}_p`-vector space, the classes of the generators are linearly independent: any assignment
+of exponents modulo $`p` to the generators is realised by a continuous character of the free
+pro-$`p` group, through its universal property. For finite $`X` the classes also span, by Burnside's
+basis theorem, so they form a basis indexed by $`X`. The Frattini quotient is therefore
+$`\mathbb{F}_p^X`, and the topological generator rank of
+{forward_lean (ns := TauCeti.freeProP)}`freeProP p X` is the cardinality of $`X`, in natural-number
+and in cardinal form.
 
-For `X` of any cardinality the universal property identifies the continuous `𝔽_p`-valued
-characters of `freeProP p X` with the arbitrary functions `X → 𝔽_p`
-(`freeProP.continuousZModDualEquiv`), so by Burnside's basis theorem in cardinal form the
-topological generator rank is the `𝔽_p`-dimension of `𝔽_p^X`. For finite `X` this is `#X` again;
-for infinite `X` the Erdős–Kaplansky theorem gives the dimension `p ^ #X`, which is strictly
-larger than `#X` (Ribes–Zalesskii, Section 3.3). This is why the free objects of infinite rank,
-whose bases converge to `1`, are indexed by a profinite space rather than by a discrete type.
+For $`X` of any cardinality the universal property identifies the continuous $`\mathbb{F}_p`-valued
+characters of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` with the arbitrary functions
+$`X \to \mathbb{F}_p`
+({forward (full := TauCeti.freeProP.continuousZModDualEquiv)}`freeProP.continuousZModDualEquiv`), so
+by Burnside's basis theorem in cardinal form the topological generator rank is the
+$`\mathbb{F}_p`-dimension of $`\mathbb{F}_p^X`. For finite $`X` this is $`\#X` again; for infinite
+$`X` the Erdős–Kaplansky theorem gives the dimension $`p^{\#X}`, which is strictly larger than
+$`\#X` (Ribes–Zalesskii, Section 3.3). This is why the free objects of infinite rank, whose bases
+converge to $`1`, are indexed by a profinite space rather than by a discrete type.
 
-For finite `X` the continuous `𝔽_p`-dual has the basis dual to the generators
-(`freeProP.dualBasis`), and the automorphisms of `freeProP p X` act on it through their
-transposes. A family of elements whose classes span the Frattini quotient is the image of the
-generators under a continuous automorphism (Burnside's basis theorem and the Hopf property of
-topologically finitely generated profinite groups), and every linear automorphism of the
-continuous dual is the transpose of a continuous automorphism of `freeProP p X`.
+For finite $`X` the continuous $`\mathbb{F}_p`-dual has the basis dual to the generators
+({forward (full := TauCeti.freeProP.dualBasis)}`freeProP.dualBasis`), and the automorphisms of
+{forward_lean (ns := TauCeti.freeProP)}`freeProP p X` act on it through their transposes. A family
+of elements whose classes span the Frattini quotient is the image of the generators under a
+continuous automorphism (Burnside's basis theorem and the Hopf property of topologically finitely
+generated profinite groups), and every linear automorphism of the continuous dual is the transpose
+of a continuous automorphism of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X`.
 
 ## Main definitions
 
-* `TauCeti.freeProP.frattiniQuotientBasis`: for finite `X`, the basis of the Frattini quotient of
-  `freeProP p X` formed by the classes of the generators.
-* `TauCeti.freeProP.characterOfFun`: the continuous `𝔽_p`-valued character of `freeProP p X` with
-  prescribed values on the generators.
-* `TauCeti.freeProP.continuousZModDualEquiv`: the continuous `𝔽_p`-dual of `freeProP p X` is
-  `𝔽_p^X`.
-* `TauCeti.freeProP.dualBasis`: for finite `X`, the basis of the continuous `𝔽_p`-dual of
-  `freeProP p X` dual to the generators.
-* `TauCeti.freeProP.continuousMulEquivOfTopologicallyGenerates`: for finite `X`, the continuous
-  automorphism of `freeProP p X` sending the generators to a given topological generating family.
+* {forward}`TauCeti.freeProP.frattiniQuotientBasis`: for finite $`X`, the basis of the Frattini
+  quotient of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` formed by the classes of the
+  generators.
+* {forward}`TauCeti.freeProP.characterOfFun`: the continuous $`\mathbb{F}_p`-valued character of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` with prescribed values on the generators.
+* {forward}`TauCeti.freeProP.continuousZModDualEquiv`: the continuous $`\mathbb{F}_p`-dual of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` is $`\mathbb{F}_p^X`.
+* {forward}`TauCeti.freeProP.dualBasis`: for finite $`X`, the basis of the continuous
+  $`\mathbb{F}_p`-dual of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` dual to the
+  generators.
+* {forward}`TauCeti.freeProP.continuousMulEquivOfTopologicallyGenerates`: for finite $`X`, the
+  continuous automorphism of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` sending the
+  generators to a given topological generating family.
 
 ## Main results
 
-* `TauCeti.freeProP.linearIndependent_frattiniQuotient_of`: for every `X`, the classes of the
-  generators in the Frattini quotient are linearly independent over `𝔽_p`.
-* `TauCeti.freeProP.finrank_quotient_proPFrattini`: for finite `X`, the Frattini quotient has
-  `𝔽_p`-dimension `Nat.card X`.
-* `TauCeti.topologicalGeneratorRankNat_freeProP`, `TauCeti.topologicalGeneratorRank_freeProP`:
-  for finite `X`, the free pro-`p` group on `X` has topological generator rank `Nat.card X`.
-* `TauCeti.topologicalGeneratorRank_freeProP_eq_rank`: for every `X`, the topological generator
-  rank of `freeProP p X` is the `𝔽_p`-dimension of `𝔽_p^X`.
-* `TauCeti.topologicalGeneratorRank_freeProP_of_infinite`,
-  `TauCeti.mk_lt_topologicalGeneratorRank_freeProP`: for infinite `X`, the rank is `p ^ #X`, which
-  exceeds `#X`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_continuousZModDualMap_eq`: for finite `X`, every
-  linear automorphism of the continuous `𝔽_p`-dual of `freeProP p X` is the transpose of a
-  continuous automorphism.
-* `exists_continuousMulEquiv_continuousZModDualMap_eq_and_apply_of_eq_of_forall_toMul_of_eq`:
-  the continuous automorphism can be chosen to fix every generator at which the linear
-  automorphism does not change the values of characters.
+* {forward}`TauCeti.freeProP.linearIndependent_frattiniQuotient_of`: for every $`X`, the classes of
+  the generators in the Frattini quotient are linearly independent over $`\mathbb{F}_p`.
+* {forward}`TauCeti.freeProP.finrank_quotient_proPFrattini`: for finite $`X`, the Frattini quotient
+  has $`\mathbb{F}_p`-dimension {forward_lean}`Nat.card X`.
+* {forward}`TauCeti.topologicalGeneratorRankNat_freeProP`,
+  {forward}`TauCeti.topologicalGeneratorRank_freeProP`: for finite $`X`, the free pro-$`p` group on
+  $`X` has topological generator rank {forward_lean}`Nat.card X`.
+* {forward}`TauCeti.topologicalGeneratorRank_freeProP_eq_rank`: for every $`X`, the topological
+  generator rank of {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` is the
+  $`\mathbb{F}_p`-dimension of $`\mathbb{F}_p^X`.
+* {forward}`TauCeti.topologicalGeneratorRank_freeProP_of_infinite`,
+  {forward}`TauCeti.mk_lt_topologicalGeneratorRank_freeProP`: for infinite $`X`, the rank is
+  $`p^{\#X}`, which exceeds $`\#X`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_continuousZModDualMap_eq`: for finite $`X`,
+  every linear automorphism of the continuous $`\mathbb{F}_p`-dual of
+  {forward_lean (ns := TauCeti.freeProP)}`freeProP p X` is the transpose of a continuous
+  automorphism.
+* {forward (full := TauCeti.freeProP.exists_continuousMulEquiv_continuousZModDualMap_eq_and_apply_of_eq_of_forall_toMul_of_eq)}`exists_continuousMulEquiv_continuousZModDualMap_eq_and_apply_of_eq_of_forall_toMul_of_eq`:
+  the continuous automorphism can be chosen to fix every generator at which the linear automorphism
+  does not change the values of characters.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.8 and 3.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.8 and 3.3.
 -/
 
 public section
@@ -101,16 +118,16 @@ namespace freeProP
 
 variable [Fact p.Prime] (X)
 
-/-- The continuous character of the free pro-`p` group on `X` with values in `𝔽_p^X` that reads
-off the exponent of each generator modulo `p`: it sends the generator at `x` to the indicator
-function of `x`. -/
+/-- The continuous character of the free pro-{lean}`p` group on {lean}`X` with values in
+$`\mathbb{F}_p^X` that reads off the exponent of each generator modulo {lean}`p`: it sends the
+generator at $`x` to the indicator function of $`x`. -/
 private noncomputable def toPiZMod [DecidableEq X] :
     freeProP p X →ₜ* Multiplicative (X → ZMod p) :=
   lift (ZModModule.isPGroup_multiplicative (n := p) (G := X → ZMod p)).isProP fun x ↦
     Multiplicative.ofAdd (Pi.single x 1)
 
 /-- The exponent-reading character kills the Frattini subgroup, because each of its coordinates
-is a continuous character into a group of order `p`. -/
+is a continuous character into a group of order {lean}`p`. -/
 private theorem proPFrattini_le_ker_toPiZMod [DecidableEq X] :
     proPFrattini p (freeProP p X) ≤ (toPiZMod p X).ker := by
   intro g hg
@@ -123,8 +140,8 @@ private theorem proPFrattini_le_ker_toPiZMod [DecidableEq X] :
     (proPFrattini_le_ker (H := Multiplicative (ZMod p)) (by simp) (ev.comp (toPiZMod p X)) hg)
   simpa [hev] using h
 
-/-- The `𝔽_p`-linear map from the Frattini quotient of the free pro-`p` group on `X` to `𝔽_p^X`
-induced by the exponent-reading character. -/
+/-- The $`\mathbb{F}_p`-linear map from the Frattini quotient of the free pro-{lean}`p` group on
+{lean}`X` to $`\mathbb{F}_p^X` induced by the exponent-reading character. -/
 private noncomputable def frattiniQuotientToPi [DecidableEq X] :
     Additive (freeProP p X ⧸ proPFrattini p (freeProP p X)) →ₗ[ZMod p] (X → ZMod p) :=
   ((QuotientGroup.lift (proPFrattini p (freeProP p X)) (toPiZMod p X).toMonoidHom
@@ -136,8 +153,8 @@ private theorem frattiniQuotientToPi_of [DecidableEq X] (x : X) :
         Pi.single x 1 := by
   simp [frattiniQuotientToPi, toPiZMod]
 
-/-- **The classes of the generators in the Frattini quotient are linearly independent** over
-`𝔽_p`, for a generating type `X` of any cardinality. -/
+/-- *The classes of the generators in the Frattini quotient are linearly independent* over
+$`\mathbb{F}_p`, for a generating type {lean}`X` of any cardinality. -/
 theorem linearIndependent_frattiniQuotient_of :
     LinearIndependent (ZMod p) fun x : X ↦
       Additive.ofMul (QuotientGroup.mk' (proPFrattini p (freeProP p X)) (of x)) := by
@@ -146,11 +163,12 @@ theorem linearIndependent_frattiniQuotient_of :
   simpa [Function.comp_def, frattiniQuotientToPi_of] using
     Pi.linearIndependent_single_one X (ZMod p)
 
-/-! ### Continuous characters of a free pro-`p` group -/
+/-! ### Continuous characters of a free pro-$`p` group -/
 
-/-- The continuous `𝔽_p`-valued character of the free pro-`p` group on `X` taking the value `f x`
-at the generator `x`, for an arbitrary function `f : X → ZMod p`: the universal property applied
-to the finite `p`-group `ℤ/p`, lifted to the universe of `X`. -/
+/-- The continuous $`\mathbb{F}_p`-valued character of the free pro-{lean}`p` group on {lean}`X`
+taking the value $`f(x)` at the generator $`x`, for an arbitrary function {lean}`f : X → ZMod p`:
+the universal property applied to the finite {lean}`p`-group $`\mathbb{Z}/p`, lifted to the universe
+of {lean}`X`. -/
 noncomputable def characterOfFun (f : X → ZMod p) : freeProP p X →ₜ* Multiplicative (ZMod p) :=
   (ContinuousMulEquiv.ulift :
       ULift.{u} (Multiplicative (ZMod p)) ≃ₜ* Multiplicative (ZMod p)).toContinuousMonoidHom.comp
@@ -158,16 +176,16 @@ noncomputable def characterOfFun (f : X → ZMod p) : freeProP p X →ₜ* Multi
         ContinuousMulEquiv.ulift.symm)
       fun x ↦ ULift.up (Multiplicative.ofAdd (f x)))
 
-/-- The character attached to `f` takes the value `f x` at the generator `x`. -/
+/-- The character attached to {lean}`f` takes the value {lean}`f x` at the generator {lean}`x`. -/
 @[simp]
 theorem characterOfFun_of (f : X → ZMod p) (x : X) :
     characterOfFun p X f (of x) = Multiplicative.ofAdd (f x) := by
   simp [characterOfFun]
 
-/-- **The continuous `𝔽_p`-dual of a free pro-`p` group is `𝔽_p^X`.** Evaluation at the generators
-identifies the continuous characters of `freeProP p X` with the arbitrary functions `X → 𝔽_p`, as
-`𝔽_p`-vector spaces; the inverse is `TauCeti.freeProP.characterOfFun`. No finiteness of `X` is
-needed. -/
+/-- *The continuous $`\mathbb{F}_p`-dual of a free pro-{lean}`p` group is $`\mathbb{F}_p^X`.*
+Evaluation at the generators identifies the continuous characters of {lean}`freeProP p X` with the
+arbitrary functions $`X \to \mathbb{F}_p`, as $`\mathbb{F}_p`-vector spaces; the inverse is
+{name}`TauCeti.freeProP.characterOfFun`. No finiteness of {lean}`X` is needed. -/
 noncomputable def continuousZModDualEquiv :
     continuousZModDual p (freeProP p X) ≃ₗ[ZMod p] (X → ZMod p) where
   __ := LinearMap.pi fun x ↦ continuousZModDual.evalₗ (of x)
@@ -189,9 +207,9 @@ theorem continuousZModDualEquiv_symm_apply (f : X → ZMod p) :
 
 variable [Finite X]
 
-/-- **The Frattini quotient of a free pro-`p` group of finite rank is `𝔽_p^X`.** For finite `X`
-the classes of the generators form a basis of the Frattini quotient of `freeProP p X`, indexed
-by `X`. -/
+/-- *The Frattini quotient of a free pro-{lean}`p` group of finite rank is $`\mathbb{F}_p^X`.* For
+finite {lean}`X` the classes of the generators form a basis of the Frattini quotient of
+{lean}`freeProP p X`, indexed by {lean}`X`. -/
 noncomputable def frattiniQuotientBasis :
     Module.Basis X (ZMod p) (Additive (freeProP p X ⧸ proPFrattini p (freeProP p X))) :=
   Module.Basis.mk (linearIndependent_frattiniQuotient_of p X) <| by
@@ -201,7 +219,8 @@ noncomputable def frattiniQuotientBasis :
     rw [← Set.range_comp] at hspan
     exact hspan.ge
 
-/-- The basis vector of the Frattini quotient at `x` is the class of the generator at `x`. -/
+/-- The basis vector of the Frattini quotient at {lean}`x` is the class of the generator at
+{lean}`x`. -/
 @[simp]
 theorem frattiniQuotientBasis_apply (x : X) :
     frattiniQuotientBasis p X x =
@@ -209,8 +228,9 @@ theorem frattiniQuotientBasis_apply (x : X) :
   Module.Basis.mk_apply _ _ x
 
 omit [Finite X] in
-/-- The Frattini quotient of the free pro-`p` group on a type `X` has dimension `Nat.card X` over
-`𝔽_p`: for infinite `X` both sides are `0`, as the quotient is not finite-dimensional. -/
+/-- The Frattini quotient of the free pro-{lean}`p` group on a type {lean}`X` has dimension
+{lean}`Nat.card X` over $`\mathbb{F}_p`: for infinite {lean}`X` both sides are $`0`, as the quotient
+is not finite-dimensional. -/
 @[simp]
 theorem finrank_quotient_proPFrattini :
     Module.finrank (ZMod p) (Additive (freeProP p X ⧸ proPFrattini p (freeProP p X))) =
@@ -225,35 +245,39 @@ theorem finrank_quotient_proPFrattini :
 
 section DualBasis
 
-/-- **The dual basis of the generators**: the basis of the continuous `𝔽_p`-dual of `freeProP p X`
-whose `i`-th vector is the coordinate character `x_j ↦ δ_{ij}`. -/
+/-- *The dual basis of the generators*: the basis of the continuous $`\mathbb{F}_p`-dual of
+{lean}`freeProP p X` whose $`i`-th vector is the coordinate character $`x_j \mapsto \delta_{ij}`. -/
 noncomputable def dualBasis : Module.Basis X (ZMod p) (continuousZModDual p (freeProP p X)) :=
   (Pi.basisFun (ZMod p) X).map (continuousZModDualEquiv p X).symm
 
-/-- The continuous `𝔽_p`-dual of a free pro-`p` group of finite rank is finite-dimensional. -/
+/-- The continuous $`\mathbb{F}_p`-dual of a free pro-{lean}`p` group of finite rank is
+finite-dimensional. -/
 instance : Module.Finite (ZMod p) (continuousZModDual p (freeProP p X)) :=
   Module.Finite.of_basis (dualBasis p X)
 
-/-- The `i`-th vector of the dual basis is the character reading off the exponent of `x_i`. -/
+/-- The {lean}`i`-th vector of the dual basis is the character reading off the exponent of $`x_i`.
+-/
 theorem dualBasis_apply [DecidableEq X] (i : X) :
     dualBasis p X i = Additive.ofMul (characterOfFun p X (Pi.single i 1)) := by
   rw [dualBasis, Module.Basis.map_apply, Pi.basisFun_apply, continuousZModDualEquiv_symm_apply]
 
-/-- The `i`-th coordinate character takes the value `δ_{ij}` at the generator `x_j`. -/
+/-- The {lean}`i`-th coordinate character takes the value $`\delta_{ij}` at the generator $`x_j`. -/
 @[simp]
 theorem toMul_dualBasis_of [DecidableEq X] (i j : X) :
     (dualBasis p X i).toMul (of j) = Multiplicative.ofAdd ((Pi.single i 1 : X → ZMod p) j) := by
   rw [dualBasis_apply, toMul_ofMul, characterOfFun_of]
 
-/-- The `i`-th coordinate of a character in the dual basis is its value at the generator `x_i`. -/
+/-- The {lean}`i`-th coordinate of a character in the dual basis is its value at the generator
+$`x_i`. -/
 @[simp]
 theorem dualBasis_repr (χ : continuousZModDual p (freeProP p X)) (i : X) :
     (dualBasis p X).repr χ i = (χ.toMul (of i)).toAdd := by
   rw [dualBasis, Module.Basis.map_repr, LinearEquiv.trans_apply, LinearEquiv.symm_symm,
     Pi.basisFun_repr, continuousZModDualEquiv_apply]
 
-/-- The `k`-th coordinate character of `freeProP p (Fin n)` takes the value `δ_{k a}` at the
-`ℕ`-indexed generator `x_a`, including out of range, where `x_a = 1`. -/
+/-- The {lean}`k`-th coordinate character of {lean}`freeProP p (Fin n)` takes the value
+$`\delta_{k a}` at the $`\mathbb{N}`-indexed generator $`x_a`, including out of range, where
+$`x_a = 1`. -/
 theorem toMul_dualBasis_freeProPGen {n : ℕ} (k : Fin n) (a : ℕ) :
     ((dualBasis p (Fin n) k).toMul (freeProPGen p n a)).toAdd = if (k : ℕ) = a then 1 else 0 := by
   by_cases h : a < n
@@ -264,14 +288,14 @@ theorem toMul_dualBasis_freeProPGen {n : ℕ} (k : Fin n) (a : ℕ) :
 
 end DualBasis
 
-/-! ### Automorphisms of a free pro-`p` group of finite rank -/
+/-! ### Automorphisms of a free pro-$`p` group of finite rank -/
 
 section Automorphism
 
 variable {p X}
 
-/-- **The automorphism of a free pro-`p` group of finite rank sending the generators to a
-topological generating family.** The endomorphism `x_i ↦ y_i` is surjective because the `y_i`
+/-- *The automorphism of a free pro-{lean}`p` group of finite rank sending the generators to a
+topological generating family.* The endomorphism $`x_i \mapsto y_i` is surjective because the $`y_i`
 generate topologically, hence bijective by the Hopf property of topologically finitely generated
 profinite groups. -/
 noncomputable def continuousMulEquivOfTopologicallyGenerates (y : X → freeProP p X)
@@ -292,11 +316,11 @@ theorem continuousMulEquivOfTopologicallyGenerates_of (y : X → freeProP p X)
     IsTopologicallyFinitelyGenerated.continuousMulEquivOfSurjective_apply]
   exact lift_of _ _ i
 
-/-- **Every linear automorphism of the continuous `𝔽_p`-dual of a free pro-`p` group of finite
-rank is the transpose of a continuous automorphism.** Given `S`, a dual family `y` of the basis
-`S⁻¹ χ_i`, where `χ_i` is the dual basis of the generators, satisfies `χ (y_j) = (S χ)(x_j)` for
-every character `χ`; it generates topologically, by Burnside's basis theorem, and the automorphism
-`x_j ↦ y_j` has transpose `S`. -/
+/-- *Every linear automorphism of the continuous $`\mathbb{F}_p`-dual of a free pro-{lean}`p` group
+of finite rank is the transpose of a continuous automorphism.* Given {lean}`S`, a dual family $`y`
+of the basis $`S^{-1} \chi_i`, where $`\chi_i` is the dual basis of the generators, satisfies
+$`\chi (y_j) = (S \chi)(x_j)` for every character $`\chi`; it generates topologically, by Burnside's
+basis theorem, and the automorphism $`x_j \mapsto y_j` has transpose {lean}`S`. -/
 theorem exists_continuousMulEquiv_continuousZModDualMap_eq
     (S : continuousZModDual p (freeProP p X) ≃ₗ[ZMod p] continuousZModDual p (freeProP p X)) :
     ∃ e : freeProP p X ≃ₜ* freeProP p X, ∀ χ : continuousZModDual p (freeProP p X),
@@ -318,10 +342,10 @@ theorem exists_continuousMulEquiv_continuousZModDualMap_eq
     ContinuousMulEquiv.coe_toContinuousMonoidHom,
     continuousMulEquivOfTopologicallyGenerates_of, key]
 
-/-- **A linear automorphism of the dual is the transpose of an automorphism fixing prescribed
-generators.** If `S` acts trivially on the values at the generators `x_j`, `j ∈ T`, in the sense
-that `(S χ) (x_j) = χ (x_j)` for every character `χ`, then `S` is the transpose of a continuous
-automorphism `e` with `e (x_j) = x_j` for every `j ∈ T`. -/
+/-- *A linear automorphism of the dual is the transpose of an automorphism fixing prescribed
+generators.* If {lean}`S` acts trivially on the values at the generators $`x_j`, $`j \in T`, in the
+sense that $`(S \chi) (x_j) = \chi (x_j)` for every character $`\chi`, then {lean}`S` is the
+transpose of a continuous automorphism $`e` with $`e (x_j) = x_j` for every $`j \in T`. -/
 theorem exists_continuousMulEquiv_continuousZModDualMap_eq_and_apply_of_eq_of_forall_toMul_of_eq
     (S : continuousZModDual p (freeProP p X) ≃ₗ[ZMod p] continuousZModDual p (freeProP p X))
     {T : Set X} (hT : ∀ j ∈ T, ∀ χ : continuousZModDual p (freeProP p X),
@@ -387,31 +411,33 @@ end freeProP
 
 variable [Fact p.Prime]
 
-/-- **The rank of a free pro-`p` group is the dimension of `𝔽_p^X`**, for a generating type `X` of
-any cardinality: Burnside's basis theorem in cardinal form, read through the continuous dual
-`TauCeti.freeProP.continuousZModDualEquiv`. -/
+/-- *The rank of a free pro-{lean}`p` group is the dimension of $`\mathbb{F}_p^X`*, for a generating
+type {lean}`X` of any cardinality: Burnside's basis theorem in cardinal form, read through the
+continuous dual {name}`TauCeti.freeProP.continuousZModDualEquiv`. -/
 theorem topologicalGeneratorRank_freeProP_eq_rank :
     topologicalGeneratorRank (freeProP p X) = Module.rank (ZMod p) (X → ZMod p) := by
   rw [(isProP_freeProP p X).topologicalGeneratorRank_eq_rank_continuousZModDual,
     (freeProP.continuousZModDualEquiv p X).rank_eq]
 
-/-- **The free pro-`p` group on an infinite type `X` has rank `p ^ #X`.** The continuous dual is
-`𝔽_p^X`, whose dimension over `𝔽_p` is its cardinality by the Erdős–Kaplansky theorem. -/
+/-- *The free pro-{lean}`p` group on an infinite type {lean}`X` has rank $`p^{\#X}`.* The continuous
+dual is $`\mathbb{F}_p^X`, whose dimension over $`\mathbb{F}_p` is its cardinality by the
+Erdős–Kaplansky theorem. -/
 theorem topologicalGeneratorRank_freeProP_of_infinite [Infinite X] :
     topologicalGeneratorRank (freeProP p X) = (p : Cardinal.{u}) ^ #X := by
   have : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   rw [topologicalGeneratorRank_freeProP_eq_rank, rank_fun_infinite, Cardinal.mk_arrow,
     Cardinal.lift_uzero, Cardinal.mk_fintype, ZMod.card, Cardinal.lift_natCast]
 
-/-- **An infinite type is strictly smaller than the rank of the free pro-`p` group on it**: the
-rank is `p ^ #X`, not `#X`. -/
+/-- *An infinite type is strictly smaller than the rank of the free pro-{lean}`p` group on it*: the
+rank is $`p^{\#X}`, not {lean}`#X`. -/
 theorem mk_lt_topologicalGeneratorRank_freeProP [Infinite X] :
     #X < topologicalGeneratorRank (freeProP p X) := by
   rw [topologicalGeneratorRank_freeProP_of_infinite]
   exact Cardinal.cantor' #X (by exact_mod_cast (Fact.out : p.Prime).one_lt)
 
-/-- **The free pro-`p` group on a type `X` has topological generator rank `Nat.card X`**, in
-natural-number form, assuming that it is topologically finitely generated. -/
+/-- *The free pro-{lean}`p` group on a type {lean}`X` has topological generator rank
+{lean}`Nat.card X`*, in natural-number form, assuming that it is topologically finitely generated.
+-/
 @[simp]
 theorem topologicalGeneratorRankNat_freeProP (h : IsTopologicallyFinitelyGenerated (freeProP p X)) :
     topologicalGeneratorRankNat (freeProP p X) h = Nat.card X := by
@@ -420,8 +446,8 @@ theorem topologicalGeneratorRankNat_freeProP (h : IsTopologicallyFinitelyGenerat
 
 variable [Finite X]
 
-/-- **The free pro-`p` group on a finite type `X` has topological generator rank `#X`**, in
-cardinal form. -/
+/-- *The free pro-{lean}`p` group on a finite type {lean}`X` has topological generator rank
+{lean}`#X`*, in cardinal form. -/
 @[simp]
 theorem topologicalGeneratorRank_freeProP : topologicalGeneratorRank (freeProP p X) = #X := by
   rw [← topologicalGeneratorRankNat_eq_topologicalGeneratorRank

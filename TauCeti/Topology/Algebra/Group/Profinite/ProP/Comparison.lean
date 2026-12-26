@@ -10,40 +10,43 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Hopfian
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries
 public import TauCeti.Topology.Compactness.InverseSystem
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Levelwise comparison along the lower `p`-series
+# Levelwise comparison along the lower $`p`-series
 
-A `PLowerCentralSeriesComparison p G H S` assigns to each datum in `S k` a continuous
-surjection `G ⧸ λ_k → H ⧸ λ_k`. Its bonding maps commute with the quotient projections; when the
-data are themselves continuous homomorphisms of the finite levels, the descent
-`ContinuousMonoidHom.pLowerCentralSeriesDesc` of
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries` supplies them.
-When every `S k` is finite and nonempty, there is a compatible sequence of data. If `G` is
-compact and `H` is a pro-`p` group, the corresponding quotient maps come from a continuous
-surjection `G → H`.
+A {forward}`TauCeti.PLowerCentralSeriesComparison` for $`p`, $`G`, $`H` and $`S` assigns to each
+datum in $`S(k)` a continuous surjection $`G / \lambda_k \to H / \lambda_k`. Its bonding maps
+commute with the quotient projections; when the data are themselves continuous homomorphisms of the
+finite levels, the descent {name}`ContinuousMonoidHom.pLowerCentralSeriesDesc` of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.LowerCentralSeries` supplies them. When every
+$`S(k)` is finite and nonempty, there is a compatible sequence of data. If $`G` is compact and $`H`
+is a pro-$`p` group, the corresponding quotient maps come from a continuous surjection $`G \to H`.
 
 Surjectivity of the bonding maps is unnecessary: a tower of nonempty finite sets already
 has a compatible sequence. Surjectivity of the realization maps is essential.
 
 ## Main results
 
-* `PLowerCentralSeriesComparison.exists_continuous_surjective`: a compatible sequence of
-  finite comparison data is realized at every level by a continuous surjection.
-* `PLowerCentralSeriesComparison.exists_continuousMulEquiv`: comparison data in both
-  directions give a topological isomorphism realizing the forward data.
-* `PLowerCentralSeriesComparison.exists_continuousMulEquiv_preserving`: self-comparison
-  data preserving marked elements and all finite character quotients give an automorphism
-  preserving the marked elements and the character.
-* `TauCeti.IsProP.exists_continuousMulEquiv_apply_eq_of_forall_exists_surjective`: in a
-  topologically finitely generated pro-`p` group, if for every `k` a continuous surjective
-  endomorphism carries `r` to `w` modulo `λ_k` and moves each marked element `a i` by an element
-  of a closed subgroup `C i`, then a continuous automorphism carries `r` to `w` and moves each
-  `a i` by an element of `C i`. The comparison data are the surjective endomorphisms of the
-  finite quotients carrying the class of `r` to the class of `w` and moving the class of each
-  `a i` inside the image of `C i`.
+* {forward (full := TauCeti.PLowerCentralSeriesComparison.exists_continuous_surjective)}`PLowerCentralSeriesComparison.exists_continuous_surjective`:
+  a compatible sequence of finite comparison data is realized at every level by a continuous
+  surjection.
+* {forward (full := TauCeti.PLowerCentralSeriesComparison.exists_continuousMulEquiv)}`PLowerCentralSeriesComparison.exists_continuousMulEquiv`:
+  comparison data in both directions give a topological isomorphism realizing the forward data.
+* {forward (full := TauCeti.PLowerCentralSeriesComparison.exists_continuousMulEquiv_preserving)}`PLowerCentralSeriesComparison.exists_continuousMulEquiv_preserving`:
+  self-comparison data preserving marked elements and all finite character quotients give an
+  automorphism preserving the marked elements and the character.
+* {forward}`TauCeti.IsProP.exists_continuousMulEquiv_apply_eq_of_forall_exists_surjective`: in a
+  topologically finitely generated pro-$`p` group, if for every $`k` a continuous surjective
+  endomorphism carries $`r` to $`w` modulo $`\lambda_k` and moves each marked element $`a(i)` by an
+  element of a closed subgroup $`C(i)`, then a continuous automorphism carries $`r` to $`w` and
+  moves each $`a(i)` by an element of $`C(i)`. The comparison data are the surjective endomorphisms
+  of the finite quotients carrying the class of $`r` to the class of $`w` and moving the class of
+  each $`a(i)` inside the image of $`C(i)`.
 
-The last two results apply to basis changes of a finite-rank free pro-`p` group with a marked
+The last two results apply to basis changes of a finite-rank free pro-$`p` group with a marked
 relator. Constructing the finite nonempty sets of admissible basis changes, or the finite
 approximations, is a separate hypothesis; the theorems do not construct the corrections used in a
 normal-form argument.
@@ -56,9 +59,9 @@ namespace TauCeti
 variable (p : ℕ) (G H : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H] (S : ℕ → Type*)
 
-/-- Surjective maps between lower `p`-series quotients, indexed by a tower of comparison data.
-Applications put their finite-level constraints in `S`; finiteness and nonemptiness are required
-only by the realization theorems. -/
+/-- Surjective maps between lower {lean}`p`-series quotients, indexed by a tower of comparison data.
+Applications put their finite-level constraints in {lean}`S`; finiteness and nonemptiness are
+required only by the realization theorems. -/
 structure PLowerCentralSeriesComparison where
   /-- The map realized by one comparison datum. -/
   map : ∀ k, S k → (G ⧸ pLowerCentralSeries p G k) →ₜ*
@@ -77,9 +80,9 @@ namespace PLowerCentralSeriesComparison
 variable {p G H S} [CompactSpace G] [CompactSpace H] [TotallyDisconnectedSpace H]
   [∀ k, Finite (S k)] [∀ k, Nonempty (S k)]
 
-/-- **Levelwise comparison.** Finite nonempty comparison data give a compatible sequence and
+/-- *Levelwise comparison.* Finite nonempty comparison data give a compatible sequence and
 a continuous surjection inducing its realization on every quotient. The source need only be
-compact and the target any pro-`p` group; neither is assumed finitely generated. -/
+compact and the target any pro-{lean}`p` group; neither is assumed finitely generated. -/
 theorem exists_continuous_surjective (C : PLowerCentralSeriesComparison p G H S)
     (hH : IsProP p H) (hp : p.Prime) :
     ∃ (s : ∀ k, S k) (φ : G →ₜ* H),
@@ -122,9 +125,9 @@ theorem exists_continuous_surjective (C : PLowerCentralSeriesComparison p G H S)
 
 variable [TotallyDisconnectedSpace G]
 
-/-- **Two-sided comparison.** For a topologically finitely generated pro-`p` source and a pro-`p`
-target, comparison data in both directions give an isomorphism realizing a compatible sequence of
-the forward data. -/
+/-- *Two-sided comparison.* For a topologically finitely generated pro-{lean}`p` source and a
+pro-{lean}`p` target, comparison data in both directions give an isomorphism realizing a compatible
+sequence of the forward data. -/
 theorem exists_continuousMulEquiv {T : ℕ → Type*} [∀ k, Finite (T k)] [∀ k, Nonempty (T k)]
     (C : PLowerCentralSeriesComparison p G H S) (D : PLowerCentralSeriesComparison p H G T)
     (hG : IsProP p G) (hGfg : IsTopologicallyFinitelyGenerated G) (hH : IsProP p H)
@@ -142,14 +145,14 @@ theorem exists_continuousMulEquiv {T : ℕ → Type*} [∀ k, Finite (T k)] [∀
   exact ⟨s, e, hs, hφ⟩
 
 omit [CompactSpace H] [TotallyDisconnectedSpace H] in
-/-- **Comparison preserving relators and characters.** Suppose every level map takes the marked
-elements `a` to `b`, and each finite quotient of the character is respected at some level.
-Then a self-comparison is realized by an automorphism taking `a` to `b` and intertwining the
-characters. The character target may be any profinite group.
+/-- *Comparison preserving relators and characters.* Suppose every level map takes the marked
+elements {lean}`a` to {lean}`b`, and each finite quotient of the character is respected at some
+level. Then a self-comparison is realized by an automorphism taking {lean}`a` to {lean}`b` and
+intertwining the characters. The character target may be any profinite group.
 
-The character condition is entirely finite-level: equality of the level-`k` image of `x`
-with the class of `y` must imply equality of the prescribed character values modulo `U`.
-The level `k` may depend on `U`. -/
+The character condition is entirely finite-level: equality of the level-$`k` image of $`x`
+with the class of $`y` must imply equality of the prescribed character values modulo $`U`.
+The level $`k` may depend on $`U`. -/
 theorem exists_continuousMulEquiv_preserving {ι K : Type*}
     [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [CompactSpace K]
     [TotallyDisconnectedSpace K] (C : PLowerCentralSeriesComparison p G G S)
@@ -191,14 +194,16 @@ section Limit
 
 variable {p G} [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **From finite approximations to an automorphism.** Let `G` be a topologically finitely
-generated pro-`p` group, let `a : ι → G` be marked elements and let `C : ι → Subgroup G` be closed
-subgroups. If for every `k` some continuous surjective endomorphism `φ_k` of `G` moves each `a i`
-inside `C i`, that is `(a i)⁻¹ * φ_k (a i) ∈ C i`, and has `φ_k r ≡ w mod λ_k(G)`, then a
-continuous automorphism `e` of `G` carries `r` to `w` and moves each `a i` inside `C i`.
+/-- *From finite approximations to an automorphism.* Let {lean}`G` be a topologically finitely
+generated pro-{lean}`p` group, let $`a : \iota \to G` be marked elements and let
+{lean}`C : ι → Subgroup G` be closed subgroups. If for every $`k` some continuous surjective
+endomorphism $`\varphi_k` of {lean}`G` moves each $`a(i)` inside $`C(i)`, that is
+$`a(i)^{-1} \varphi_k(a(i)) \in C(i)`, and has $`\varphi_k(r) \equiv w \bmod \lambda_k(G)`, then a
+continuous automorphism $`e` of {lean}`G` carries {lean}`r` to {lean}`w` and moves each $`a(i)`
+inside $`C(i)`.
 
 The constraints pass to the limit because membership in a closed subgroup is detected on the
-quotients `G ⧸ λ_k` (`TauCeti.IsProP.mem_of_forall_mk_mem_map_pLowerCentralSeries`). -/
+quotients $`G / \lambda_k` ({name}`TauCeti.IsProP.mem_of_forall_mk_mem_map_pLowerCentralSeries`). -/
 theorem IsProP.exists_continuousMulEquiv_apply_eq_of_forall_exists_surjective {ι : Type*}
     (hG : IsProP p G) (hfg : IsTopologicallyFinitelyGenerated G) (hp : p.Prime) (r w : G)
     (a : ι → G) (C : ι → Subgroup G) (hC : ∀ i, IsClosed (C i : Set G))

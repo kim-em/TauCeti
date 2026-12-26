@@ -13,40 +13,56 @@ import Mathlib.Analysis.Convex.Contractible
 import TauCeti.Topology.Algebra.Group.Covering
 import TauCeti.Topology.Covering.Homeomorph
 import TauCeti.Topology.Covering.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The universal cover of `GL⁺(2, ℝ)` as a topological group
+# The universal cover of $`\operatorname{GL}^+(2, \mathbb{R})` as a topological group
 
-`GL2PlusCover` carries the topology induced from `GL⁺(2, ℝ) × C(ℝ, ℝ)`, where `C(ℝ, ℝ)` has the
-compact-open topology. The map `(λ, μ) ↦ ofComplex λ * beltrami μ` is a homeomorphism onto it from
-`ℂ × 𝔻`, where `𝔻` stands for the open unit disc `Metric.ball (0 : ℂ) 1` (not Mathlib's
-`Complex.UnitDisc`). `GL⁺(2, ℝ)` is homeomorphic to `ℂ^× × 𝔻`, where `ℂ^×` stands for the subtype
-`{z : ℂ // z ≠ 0}`, through the coefficients of `T z = a (z + μ conj z)`
-(`Matrix.GLPos.coeffHomeomorph`). Read through these two homeomorphisms, the projection `(T, f) ↦ T`
-is `(λ, μ) ↦ (exp (-iπλ), μ)`, a covering map. So `GL2PlusCover` is a contractible topological group
-covering `GL⁺(2, ℝ)`, and it is continuously isomorphic, over `GL⁺(2, ℝ)`, to the universal covering
-group `TauCeti.UniversalCover (1 : GL⁺(2, ℝ))`.
+{forward_lean (ns := TauCeti.GL2PlusCover)}`GL2PlusCover` carries the topology induced from
+$`\operatorname{GL}^+(2, \mathbb{R}) \times C(\mathbb{R}, \mathbb{R})`, where
+$`C(\mathbb{R}, \mathbb{R})` has the compact-open topology. The map
+$`(\lambda, \mu) \mapsto \operatorname{ofComplex}(\lambda) \cdot \operatorname{beltrami}(\mu)` is a
+homeomorphism onto it from $`\mathbb{C} \times \mathbb{D}`, where $`\mathbb{D}` stands for the open
+unit disc {lean}`Metric.ball (0 : ℂ) 1` (not Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UnitDisc.Basic")}`Complex.UnitDisc`).
+$`\operatorname{GL}^+(2, \mathbb{R})` is homeomorphic to $`\mathbb{C}^\times \times \mathbb{D}`,
+where $`\mathbb{C}^\times` stands for the subtype {lean}`{z : ℂ // z ≠ 0}`, through the coefficients
+of $`T(z) = a(z + \mu \operatorname{conj}(z))` ({name}`Matrix.GLPos.coeffHomeomorph`). Read through
+these two homeomorphisms, the projection $`(T, f) \mapsto T` is
+$`(\lambda, \mu) \mapsto (\exp(-i\pi\lambda), \mu)`, a covering map. So
+{forward_lean (ns := TauCeti.GL2PlusCover)}`GL2PlusCover` is a contractible topological group
+covering $`\operatorname{GL}^+(2, \mathbb{R})`, and it is continuously isomorphic, over
+$`\operatorname{GL}^+(2, \mathbb{R})`, to the universal covering group
+{lean}`TauCeti.UniversalCover (1 : Matrix.GLPos (Fin 2) ℝ)`.
 
 ## Main definitions
 
-* `TauCeti.GL2PlusCover.toProd`: `(T, f)` as a point of `GL⁺(2, ℝ) × C(ℝ, ℝ)`; the topology of
-  `GL2PlusCover` is induced by it.
-* `TauCeti.GL2PlusCover.coordHomeomorph`: `ℂ × 𝔻 ≃ₜ GL2PlusCover`,
-  `(λ, μ) ↦ ofComplex λ * beltrami μ`.
-* `TauCeti.GL2PlusCover.projContinuousHom`: the projection as a continuous homomorphism.
-* `TauCeti.GL2PlusCover.continuousMulEquivUniversalCover`: the isomorphism with the universal
-  covering group of `GL⁺(2, ℝ)`.
+* {forward}`TauCeti.GL2PlusCover.toProd`: $`(T, f)` as a point of
+  $`\operatorname{GL}^+(2, \mathbb{R}) \times C(\mathbb{R}, \mathbb{R})`; the topology of
+  {forward_lean (ns := TauCeti.GL2PlusCover)}`GL2PlusCover` is induced by it.
+* {forward}`TauCeti.GL2PlusCover.coordHomeomorph`: a homeomorphism from
+  $`\mathbb{C} \times \mathbb{D}` to {forward_lean (ns := TauCeti.GL2PlusCover)}`GL2PlusCover`,
+  $`(\lambda, \mu) \mapsto \operatorname{ofComplex}(\lambda) \cdot \operatorname{beltrami}(\mu)`.
+* {forward}`TauCeti.GL2PlusCover.projContinuousHom`: the projection as a continuous homomorphism.
+* {forward}`TauCeti.GL2PlusCover.continuousMulEquivUniversalCover`: the isomorphism with the
+  universal covering group of $`\operatorname{GL}^+(2, \mathbb{R})`.
 
 ## Main statements
 
-* `TauCeti.GL2PlusCover.continuous_proj`, `TauCeti.GL2PlusCover.continuous_ofComplex`: the
-  projection and the embedding of `ℂ` are continuous.
-* `TauCeti.GL2PlusCover.continuous_of_continuous_proj_phaseMap`: a map into `GL2PlusCover` is
-  continuous when its projection and its phase map, as a function of the point and the phase, are.
-* `TauCeti.GL2PlusCover.instIsTopologicalGroup`: `GL2PlusCover` is a topological group.
-* `TauCeti.GL2PlusCover.isCoveringMap_projHom`: the projection is a covering map.
-* `TauCeti.GL2PlusCover.instContractibleSpace`: `GL2PlusCover` is contractible, hence simply
-  connected (`SimplyConnectedSpace.ofContractible`).
+* {forward}`TauCeti.GL2PlusCover.continuous_proj`,
+  {forward}`TauCeti.GL2PlusCover.continuous_ofComplex`: the projection and the embedding of
+  $`\mathbb{C}` are continuous.
+* {forward}`TauCeti.GL2PlusCover.continuous_of_continuous_proj_phaseMap`: a map into
+  {forward_lean (ns := TauCeti.GL2PlusCover)}`GL2PlusCover` is continuous when its projection and
+  its phase map, as a function of the point and the phase, are.
+* {forward}`TauCeti.GL2PlusCover.instIsTopologicalGroup`:
+  {forward_lean (ns := TauCeti.GL2PlusCover)}`GL2PlusCover` is a topological group.
+* {forward}`TauCeti.GL2PlusCover.isCoveringMap_projHom`: the projection is a covering map.
+* {forward}`TauCeti.GL2PlusCover.instContractibleSpace`:
+  {forward_lean (ns := TauCeti.GL2PlusCover)}`GL2PlusCover` is contractible, hence simply connected
+  ({name}`SimplyConnectedSpace.ofContractible`).
 -/
 
 public section
@@ -59,7 +75,8 @@ namespace TauCeti.GL2PlusCover
 
 /-! ### The topology -/
 
-/-- `(T, f)` as a point of `GL⁺(2, ℝ) × C(ℝ, ℝ)`. -/
+/-- $`(T, f)` as a point of $`\operatorname{GL}^+(2, \mathbb{R}) \times C(\mathbb{R}, \mathbb{R})`.
+-/
 def toProd (g : GL2PlusCover) : Matrix.GLPos (Fin 2) ℝ × C(ℝ, ℝ) :=
   (g.proj, ⟨g.phaseMap, g.continuous_phaseMap⟩)
 
@@ -71,15 +88,16 @@ theorem toProd_injective : Function.Injective toProd := fun _ _ e ↦ by
   simp only [toProd_def, Prod.mk.injEq, ContinuousMap.mk.injEq] at e
   exact GL2PlusCover.ext e.1 (DFunLike.coe_injective e.2)
 
-/-- The topology induced from `GL⁺(2, ℝ) × C(ℝ, ℝ)`, with the compact-open topology on
-`C(ℝ, ℝ)`. -/
+/-- The topology induced from
+$`\operatorname{GL}^+(2, \mathbb{R}) \times C(\mathbb{R}, \mathbb{R})`, with the compact-open
+topology on $`C(\mathbb{R}, \mathbb{R})`. -/
 instance instTopologicalSpace : TopologicalSpace GL2PlusCover :=
   .induced toProd inferInstance
 
 theorem isEmbedding_toProd : IsEmbedding toProd :=
   ⟨⟨rfl⟩, toProd_injective⟩
 
-/-- The projection `(T, f) ↦ T` is continuous. -/
+/-- The projection $`(T, f) \mapsto T` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_proj : Continuous proj := by
   simpa only [Function.comp_def, toProd_def] using
@@ -94,8 +112,8 @@ theorem continuous_phaseMap_apply : Continuous fun p : GL2PlusCover × ℝ ↦ p
   simpa only [toProd_def, ContinuousMap.coe_mk] using h
 
 /-- A map into the cover is continuous when its projection is, and its phase map depends
-continuously on the point and the phase together; `continuous_proj` and
-`continuous_phaseMap_apply` give the converse. -/
+continuously on the point and the phase together; {name}`continuous_proj` and
+{name}`continuous_phaseMap_apply` give the converse. -/
 theorem continuous_of_continuous_proj_phaseMap {X : Type*} [TopologicalSpace X]
     {F : X → GL2PlusCover} (h₁ : Continuous fun x ↦ (F x).proj)
     (h₂ : Continuous fun p : X × ℝ ↦ (F p.1).phaseMap p.2) : Continuous F := by
@@ -117,9 +135,10 @@ theorem coe_projContinuousHom : ⇑projContinuousHom = proj := by
   rw [← coe_projHom, ← projContinuousHom_toMonoidHom, ContinuousMonoidHom.coe_toMonoidHom,
     MonoidHom.coe_ofClass]
 
-/-! ### The parametrization by `ℂ` and the unit disc -/
+/-! ### The parametrization by $`\mathbb{C}` and the unit disc -/
 
-/-- The matrix of `ofComplex λ * beltrami μ` has the coefficients `(exp (-iπλ), μ)`. -/
+/-- The matrix of $`\operatorname{ofComplex}(\lambda) \cdot \operatorname{beltrami}(\mu)` has the
+coefficients $`(\exp(-i\pi\lambda), \mu)`. -/
 theorem proj_ofComplex_mul_beltrami (l : ℂ) (μ : Metric.ball (0 : ℂ) 1) :
     (ofComplex l * beltrami μ).proj =
       Matrix.GLPos.coeffHomeomorph.symm (⟨exp (-(π : ℂ) * l * I), Complex.exp_ne_zero _⟩, μ) := by
@@ -127,8 +146,9 @@ theorem proj_ofComplex_mul_beltrami (l : ℂ) (μ : Metric.ball (0 : ℂ) 1) :
   rw [toComplexEnd_proj_ofComplex_mul_beltrami, Matrix.GLPos.coeffHomeomorph_symm_apply,
     Matrix.GLPos.toComplexEnd_ofComplexEnd]
 
-/-- **Coordinates on the cover.** `(λ, μ) ↦ ofComplex λ * beltrami μ` is a homeomorphism from
-`ℂ` times the open unit disc onto the cover. -/
+/-- *Coordinates on the cover.*
+$`(\lambda, \mu) \mapsto \operatorname{ofComplex}(\lambda) \cdot \operatorname{beltrami}(\mu)` is a
+homeomorphism from $`\mathbb{C}` times the open unit disc onto the cover. -/
 def coordHomeomorph : ℂ × Metric.ball (0 : ℂ) 1 ≃ₜ GL2PlusCover where
   toEquiv := coordEquiv
   continuous_toFun := by
@@ -169,7 +189,7 @@ theorem coordHomeomorph_symm_apply (g : GL2PlusCover) : coordHomeomorph.symm g =
   -- `coordHomeomorph` has the underlying equivalence `coordEquiv`, by definition.
   coordEquiv_symm_apply g
 
-/-- The embedding of `ℂ` is continuous. -/
+/-- The embedding of $`\mathbb{C}` is continuous. -/
 @[continuity, fun_prop]
 theorem continuous_ofComplex : Continuous ofComplex := by
   have h := coordHomeomorph.continuous.comp
@@ -178,21 +198,22 @@ theorem continuous_ofComplex : Continuous ofComplex := by
 
 /-! ### Topological properties -/
 
-/-- The cover is locally equiconnected: it embeds openly in `ℂ × ℂ`, as `ℂ` times the open unit
-disc. -/
+/-- The cover is locally equiconnected: it embeds openly in $`\mathbb{C} \times \mathbb{C}`, as
+$`\mathbb{C}` times the open unit disc. -/
 instance instLocallyEquiconnectedSpace : LocallyEquiconnectedSpace GL2PlusCover :=
   ((IsOpenEmbedding.id.prodMap
     (Metric.isOpen_ball (x := (0 : ℂ)) (ε := 1)).isOpenEmbedding_subtypeVal).comp
       coordHomeomorph.symm.isOpenEmbedding).locallyEquiconnectedSpace
 
-/-- The cover is contractible: it is homeomorphic to `ℂ` times the open unit disc, a product of
-convex sets. -/
+/-- The cover is contractible: it is homeomorphic to $`\mathbb{C}` times the open unit disc, a
+product of convex sets. -/
 instance instContractibleSpace : ContractibleSpace GL2PlusCover :=
   haveI : ContractibleSpace (Metric.ball (0 : ℂ) 1) :=
     (convex_ball (0 : ℂ) 1).contractibleSpace ⟨0, Metric.mem_ball_self one_pos⟩
   coordHomeomorph.symm.contractibleSpace
 
-/-- **The projection is a covering map.** In coordinates it is `(λ, μ) ↦ (exp (-iπλ), μ)`. -/
+/-- *The projection is a covering map.* In coordinates it is
+$`(\lambda, \mu) \mapsto (\exp(-i\pi\lambda), \mu)`. -/
 theorem isCoveringMap_projHom : IsCoveringMap projHom := by
   set E : ℂ → {z : ℂ // z ≠ 0} := fun l ↦ ⟨exp (-(π : ℂ) * l * I), Complex.exp_ne_zero _⟩
   have hE : IsCoveringMap E := by
@@ -235,10 +256,12 @@ instance instIsTopologicalGroup : IsTopologicalGroup GL2PlusCover where
 
 /-! ### The universal covering group -/
 
-/-- **`GL2PlusCover` is the universal covering group of `GL⁺(2, ℝ)`**: it is continuously
-isomorphic to `TauCeti.UniversalCover (1 : GL⁺(2, ℝ))`, and the isomorphism commutes with the
-projections (`TauCeti.GL2PlusCover.proj_continuousMulEquivUniversalCover`,
-`TauCeti.GL2PlusCover.proj_continuousMulEquivUniversalCover_symm`). -/
+/-- *{name}`GL2PlusCover` is the universal covering group of $`\operatorname{GL}^+(2, \mathbb{R})`*:
+it is continuously isomorphic to
+{lean}`TauCeti.UniversalCover (1 : Matrix.GLPos (Fin 2) ℝ)`, and the isomorphism
+commutes with the projections
+({forward}`TauCeti.GL2PlusCover.proj_continuousMulEquivUniversalCover`,
+{forward}`TauCeti.GL2PlusCover.proj_continuousMulEquivUniversalCover_symm`). -/
 def continuousMulEquivUniversalCover :
     GL2PlusCover ≃ₜ* UniversalCover (1 : Matrix.GLPos (Fin 2) ℝ) :=
   isCoveringMap_projContinuousHom.continuousMulEquivUniversalCover

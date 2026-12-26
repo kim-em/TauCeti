@@ -7,40 +7,46 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import TauCeti.Topology.Algebra.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit spaces of fibres over an embedded orbit
 
-Let a topological group `G` act continuously on a space `X`, let `H` be a subgroup of `G` and let
-`ι : G ⧸ H → Y` be a topological embedding of the coset space. Let `f : X → Y` be a continuous map
-which is equivariant along `ι`: if `f y = ι q` then `f (g • y) = ι (g • q)`. Typical examples
-are an equivariant map `f` into a `G`-space `Y` and the orbit map `ι [g] = g • c` of a point `c`
-with stabilizer `H`, or a moment map and the orbit map of a coadjoint orbit. Write
+Let a topological group $`G` act continuously on a space $`X`, let $`H` be a subgroup of $`G` and
+let $`\iota : G / H \to Y` be a topological embedding of the coset space. Let $`f : X \to Y` be a
+continuous map which is equivariant along $`\iota`: if $`f y = \iota q` then
+$`f (g \cdot y) = \iota (g \cdot q)`. Typical examples are an equivariant map $`f` into a $`G`-space
+$`Y` and the orbit map $`\iota [g] = g \cdot c` of a point $`c` with stabilizer $`H`, or a moment
+map and the orbit map of a coadjoint orbit. Write
 
-* `S = f⁻¹(ι [1])` for the fibre over the base point, an `H`-invariant subset of `X`, and
-* `T = f⁻¹(range ι)` for the preimage of the whole orbit, a `G`-invariant subset of `X`.
+* $`S = f^{-1}(\iota [1])` for the fibre over the base point, an $`H`-invariant subset of $`X`, and
+* $`T = f^{-1}(\operatorname{range}(\iota))` for the preimage of the whole orbit, a $`G`-invariant
+  subset of $`X`.
 
-Every `G`-orbit in `T` meets `S`, and two points of `S` in the same `G`-orbit lie in the same
-`H`-orbit. So, as sets, the orbit space `S / H` is `T / G`. This file shows that this is a
+Every $`G`-orbit in $`T` meets $`S`, and two points of $`S` in the same $`G`-orbit lie in the same
+$`H`-orbit. So, as sets, the orbit space $`S / H` is $`T / G`. This file shows that this is a
 homeomorphism for the subspace and quotient topologies
-(`SubMulAction.fiberOrbitRelQuotientHomeomorph`), and that the map `S / H → X / G` is a
-topological embedding (`SubMulAction.isEmbedding_orbitRelQuotientMap_of_isEmbedding`).
+({forward}`SubMulAction.fiberOrbitRelQuotientHomeomorph`), and that the map $`S / H \to X / G` is a
+topological embedding ({forward}`SubMulAction.isEmbedding_orbitRelQuotientMap_of_isEmbedding`).
 
-The embedding hypothesis on `ι` is what makes the topologies agree. A point `y` of `T` near a point
-`s ∈ S` has `f y` near `f s = ι [1]` in the orbit, hence, `ι` being an embedding, `f y = ι [k]` for
-some `k` near `1`, and `k⁻¹ • y` is a point of `S` near `s`. So the points of `S` near `s` are
-reached from the points of `T` near `s` by small elements of `G`, which is the local condition of
-`SubMulAction.isEmbedding_orbitRelQuotientMap`. For a coadjoint orbit that is not locally closed,
-the orbit map `G ⧸ H → Y` is a continuous injection but not an embedding, and the argument does not
-apply.
+The embedding hypothesis on $`\iota` is what makes the topologies agree. A point $`y` of $`T` near a
+point $`s \in S` has $`f(y)` near $`f s = \iota [1]` in the orbit, hence, $`\iota` being an
+embedding, $`f y = \iota [k]` for some $`k` near $`1`, and $`k^{-1} \cdot y` is a point of $`S` near
+$`s`. So the points of $`S` near $`s` are reached from the points of $`T` near $`s` by small
+elements of $`G`, which is the local condition of
+{name}`SubMulAction.isEmbedding_orbitRelQuotientMap`. For a coadjoint orbit that is not locally
+closed, the orbit map $`G / H \to Y` is a continuous injection but not an embedding, and the
+argument does not apply.
 
 ## Main results
 
-* `SubMulAction.isEmbedding_orbitRelQuotientMap_of_isEmbedding`: the map `S / H → X / G` is a
-  topological embedding.
-* `SubMulAction.fiberOrbitRelQuotientHomeomorph`: the homeomorphism `S / H ≃ₜ T / G`, sending the
-  `H`-orbit of `s` to its `G`-orbit, with inverse sending the `G`-orbit of `t`, where
-  `f t = ι [g]`, to the `H`-orbit of `g⁻¹ • t`.
+* {forward}`SubMulAction.isEmbedding_orbitRelQuotientMap_of_isEmbedding`: the map $`S / H \to X / G`
+  is a topological embedding.
+* {forward}`SubMulAction.fiberOrbitRelQuotientHomeomorph`: the homeomorphism
+  $`S / H \simeq_{t} T / G`, sending the $`H`-orbit of $`s` to its $`G`-orbit, with inverse sending
+  the $`G`-orbit of $`t`, where $`f t = \iota [g]`, to the $`H`-orbit of $`g^{-1} \cdot t`.
 -/
 
 public section
@@ -55,15 +61,15 @@ variable {G X Y : Type*} [Group G] [MulAction G X] {H : Subgroup G} {S : SubMulA
   {T : SubMulAction G X} {f : X → Y} {ι : G ⧸ H → Y}
 
 variable (S) in
-/-- A point of `X` whose image under `f` is `ι [g]` is carried into the fibre over the base point
-by `g⁻¹`. -/
+/-- A point of {lean}`X` whose image under {lean}`f` is $`\iota [g]` is carried into the fibre over
+the base point by $`g^{-1}`. -/
 theorem inv_smul_mem_of_apply_eq
     (hfι : ∀ (g : G) (y : X) (q : G ⧸ H), f y = ι q → f (g • y) = ι (g • q))
     (hS : ∀ y, y ∈ S ↔ f y = ι ((1 : G) : G ⧸ H)) {y : X} {g : G} (hy : f y = ι g) :
     g⁻¹ • y ∈ S := by
   rw [hS, hfι g⁻¹ y g hy, MulAction.Quotient.smul_coe, smul_eq_mul, inv_mul_cancel]
 
-/-- Only `H` carries points of the fibre over the base point into that fibre. -/
+/-- Only {lean}`H` carries points of the fibre over the base point into that fibre. -/
 private theorem mem_of_smul_mem_of_mem (hι : Function.Injective ι)
     (hfι : ∀ (g : G) (y : X) (q : G ⧸ H), f y = ι q → f (g • y) = ι (g • q))
     (hS : ∀ y, y ∈ S ↔ f y = ι ((1 : G) : G ⧸ H)) {g : G} {y : X} (hy : y ∈ S)
@@ -76,8 +82,8 @@ private theorem coe_subset_coe (hS : ∀ y, y ∈ S ↔ f y = ι ((1 : G) : G �
     (hT : ∀ y, y ∈ T ↔ f y ∈ range ι) : (S : Set X) ⊆ T :=
   fun y hy ↦ (hT y).2 ⟨_, ((hS y).1 hy).symm⟩
 
-/-- Every `G`-orbit in `T` meets the fibre `S`: a point `t` with `f t = ι [g]` has the translate
-`g⁻¹ • t` in `S`. -/
+/-- Every {lean}`G`-orbit in {lean}`T` meets the fibre {lean}`S`: a point $`t` with
+$`f t = \iota [g]` has the translate $`g^{-1} \cdot t` in {lean}`S`. -/
 private theorem surjective_orbitRelQuotientMap_inclusionOfSubset
     (hfι : ∀ (g : G) (y : X) (q : G ⧸ H), f y = ι q → f (g • y) = ι (g • q))
     (hS : ∀ y, y ∈ S ↔ f y = ι ((1 : G) : G ⧸ H)) (hT : ∀ y, y ∈ T ↔ f y ∈ range ι) :
@@ -94,10 +100,10 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace X] [Conti
   [TopologicalSpace Y]
 
 variable (S) in
-/-- **The fibre over an embedded orbit has an embedded orbit space.** Let `ι : G ⧸ H → Y` be a
-topological embedding and `f : X → Y` a continuous map, equivariant along `ι`, whose fibre over
-the base point `ι [1]` is `S`. Then the map `S / H → X / G` sending the `H`-orbit of a point of
-`S` to its `G`-orbit is a topological embedding. -/
+/-- *The fibre over an embedded orbit has an embedded orbit space.* Let $`\iota : G / H \to Y` be a
+topological embedding and $`f : X \to Y` a continuous map, equivariant along {lean}`ι`, whose fibre
+over the base point $`\iota [1]` is {lean}`S`. Then the map $`S / H \to X / G` sending the
+{lean}`H`-orbit of a point of {lean}`S` to its {lean}`G`-orbit is a topological embedding. -/
 theorem isEmbedding_orbitRelQuotientMap_of_isEmbedding (hf : Continuous f) (hι : IsEmbedding ι)
     (hfι : ∀ (g : G) (y : X) (q : G ⧸ H), f y = ι q → f (g • y) = ι (g • q))
     (hS : ∀ y, y ∈ S ↔ f y = ι ((1 : G) : G ⧸ H)) :
@@ -127,8 +133,8 @@ variable (hf : Continuous f) (hι : IsEmbedding ι)
   (hS : ∀ y, y ∈ S ↔ f y = ι ((1 : G) : G ⧸ H)) (hT : ∀ y, y ∈ T ↔ f y ∈ range ι)
 
 include hf hι hfι hS hT in
-/-- The map `S / H → T / G` induced by the inclusion is a topological embedding: composed with
-the embedding `T / G → X / G` it is the embedding `S / H → X / G`. -/
+/-- The map $`S / H \to T / G` induced by the inclusion is a topological embedding: composed with
+the embedding $`T / G \to X / G` it is the embedding $`S / H \to X / G`. -/
 private theorem isEmbedding_orbitRelQuotientMap_inclusionOfSubset :
     IsEmbedding (S.inclusionOfSubset (coe_subset_coe hS hT)).orbitRelQuotientMap := by
   rw [← (T.subtype.isEmbedding_orbitRelQuotientMap IsEmbedding.subtypeVal
@@ -137,10 +143,11 @@ private theorem isEmbedding_orbitRelQuotientMap_inclusionOfSubset :
   exact S.isEmbedding_orbitRelQuotientMap_of_isEmbedding hf hι hfι hS
 
 variable (S T) in
-/-- **The orbit space of the fibre over an embedded orbit.** Let `ι : G ⧸ H → Y` be a topological
-embedding and `f : X → Y` a continuous map, equivariant along `ι`, with fibre `S` over the base
-point `ι [1]` and preimage `T` of the orbit `range ι`. Then the map sending the `H`-orbit of a
-point of `S` to its `G`-orbit in `T` is a homeomorphism `S / H ≃ₜ T / G`. -/
+/-- *The orbit space of the fibre over an embedded orbit.* Let $`\iota : G / H \to Y` be a
+topological embedding and $`f : X \to Y` a continuous map, equivariant along {lean}`ι`, with fibre
+{lean}`S` over the base point $`\iota [1]` and preimage {lean}`T` of the orbit {lean}`range ι`. Then
+the map sending the {lean}`H`-orbit of a point of {lean}`S` to its {lean}`G`-orbit in {lean}`T` is a
+homeomorphism $`S / H \simeq_{t} T / G`. -/
 def fiberOrbitRelQuotientHomeomorph :
     orbitRel.Quotient H S ≃ₜ orbitRel.Quotient G T :=
   (Equiv.ofBijective _
@@ -149,7 +156,8 @@ def fiberOrbitRelQuotientHomeomorph :
     (isEmbedding_orbitRelQuotientMap_inclusionOfSubset hf hι hfι hS hT).isInducing
 
 variable (S T) in
-/-- The homeomorphism `S / H ≃ₜ T / G` sends the `H`-orbit of `s` to the `G`-orbit of `s`. -/
+/-- The homeomorphism $`S / H \simeq_{t} T / G` sends the {lean}`H`-orbit of {lean}`s` to the
+{lean}`G`-orbit of {lean}`s`. -/
 @[simp]
 theorem fiberOrbitRelQuotientHomeomorph_mk (s : S) :
     fiberOrbitRelQuotientHomeomorph S T hf hι hfι hS hT (Quotient.mk _ s) =
@@ -157,8 +165,9 @@ theorem fiberOrbitRelQuotientHomeomorph_mk (s : S) :
   (MulActionHom.orbitRelQuotientMap_mk _ s).trans (congrArg _ (inclusionOfSubset_apply _ s))
 
 variable (S T) in
-/-- The inverse of the homeomorphism `S / H ≃ₜ T / G` sends the `G`-orbit of a point `t` of `T`
-with `f t = ι [g]` to the `H`-orbit of the point `g⁻¹ • t` of `S`. -/
+/-- The inverse of the homeomorphism $`S / H \simeq_{t} T / G` sends the {lean}`G`-orbit of a point
+{lean}`t` of {lean}`T` with $`f t = \iota [g]` to the {lean}`H`-orbit of the point $`g^{-1} \cdot t`
+of {lean}`S`. -/
 theorem fiberOrbitRelQuotientHomeomorph_symm_mk (t : T) {g : G} (hg : f t = ι g) :
     (fiberOrbitRelQuotientHomeomorph S T hf hι hfι hS hT).symm (Quotient.mk _ t) =
       Quotient.mk _ ⟨g⁻¹ • (t : X), S.inv_smul_mem_of_apply_eq hfι hS hg⟩ := by

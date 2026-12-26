@@ -8,26 +8,29 @@ module
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Index.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lagrange's theorem for profinite groups
 
-For a subgroup `H` of a profinite group `G`, the supernatural order of `G` is the
-product of the supernatural order of `H` and its supernatural index in `G`. The order of `H`
-is represented by its finite images in the quotients of `G`, and finite Lagrange formulas in
+For a subgroup $`H` of a profinite group $`G`, the supernatural order of $`G` is the
+product of the supernatural order of $`H` and its supernatural index in $`G`. The order of $`H`
+is represented by its finite images in the quotients of $`G`, and finite Lagrange formulas in
 these quotients relate their orders to the corresponding finite indices. This yields both the
 primewise additive formula and the multiplicative supernatural-number formula.
 
 ## Main results
 
-* `Subgroup.profiniteOrder_apply_eq_add_profiniteIndex`: the primewise profinite Lagrange
+* {forward}`Subgroup.profiniteOrder_apply_eq_add_profiniteIndex`: the primewise profinite Lagrange
   formula.
-* `Subgroup.profiniteOrder_eq_mul_profiniteIndex`: the supernatural-number form of profinite
-  Lagrange's theorem.
+* {forward}`Subgroup.profiniteOrder_eq_mul_profiniteIndex`: the supernatural-number form of
+  profinite Lagrange's theorem.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3, Proposition 2.3.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3, Proposition 2.3.2.
 -/
 
 public section
@@ -86,7 +89,7 @@ theorem profiniteOrder_apply_eq_add_profiniteIndex (H : Subgroup G) (ℓ : Nat.P
         exact Subgroup.relIndex_dvd_of_le_left _ inf_le_left
       · exact Nat.cast_le.mpr <| H.padicValNat_index_map_mk'_anti ℓ inf_le_right
 
-/-- **Lagrange's theorem for profinite groups**: the supernatural order of the ambient group
+/-- *Lagrange's theorem for profinite groups*: the supernatural order of the ambient group
 is the order of a subgroup times its supernatural index. -/
 theorem profiniteOrder_eq_mul_profiniteIndex (H : Subgroup G) :
     profiniteOrder G = profiniteOrder H * H.profiniteIndex := by

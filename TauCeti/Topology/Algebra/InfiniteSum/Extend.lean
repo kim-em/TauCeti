@@ -7,11 +7,13 @@ module
 
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 
+set_option doc.verso true
+
 /-!
 # Fiber products and sums of injective maps
 
 Multiplying (resp. summing) along the fibers of an injective map extends a function by one
-(resp. zero) off the image. This identifies fiber products and sums with `Function.extend`,
+(resp. zero) off the image. This identifies fiber products and sums with {name}`Function.extend`,
 allowing its measurability API to be used.
 -/
 
@@ -34,8 +36,9 @@ theorem Function.Injective.tprod_fiber_eq_extend {α β M : Type*}
     have : IsEmpty (f ⁻¹' {y}) := ⟨fun x ↦ hy ⟨x, x.property⟩⟩
     exact tprod_empty
 
-/-- Reindexing a fiber product over `f '' B` along a map `f` injective on `B`. -/
-@[to_additive /-- Reindexing a fiber sum over `f '' B` along a map `f` injective on `B`. -/]
+/-- Reindexing a fiber product over $`f '' B` along a map {lean}`f` injective on {lean}`B`. -/
+@[to_additive /-- Reindexing a fiber sum over $`f '' B` along a map {lean}`f` injective on
+{lean}`B`. -/]
 theorem Set.InjOn.tprod_fiber_image {U V W M : Type*} [CommMonoid M] [TopologicalSpace M]
     {f : U → V} {B : Set U} (hf : InjOn f B) (g : V → W) (w : V → M) (y : W) :
     (∏' x : ↥((f '' B) ∩ g ⁻¹' {y}), w x) = ∏' u : ↥(B ∩ (g ∘ f) ⁻¹' {y}), w (f u) := by

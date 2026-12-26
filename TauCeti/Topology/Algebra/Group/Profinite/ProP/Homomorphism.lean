@@ -9,12 +9,14 @@ public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Continuous homomorphisms between pro-p and pro-q groups
 
-A continuous homomorphism from a pro-`p` group to a profinite pro-`q` group is trivial
-when `p` and `q` are coprime. More generally, a continuous homomorphism from a profinite
-pro-`p` group into a topological group with an open profinite pro-`q` subgroup has open kernel.
+A continuous homomorphism from a pro-$`p` group to a profinite pro-$`q` group is trivial
+when $`p` and $`q` are coprime. More generally, a continuous homomorphism from a profinite
+pro-$`p` group into a topological group with an open profinite pro-$`q` subgroup has open kernel.
 -/
 
 public section
@@ -24,8 +26,8 @@ namespace TauCeti.IsProP
 variable {p q : ℕ} {G H : Type*} [Group G] [TopologicalSpace G]
   [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- A continuous homomorphism from a pro-`p` group to a profinite pro-`q` group is
-trivial when `p` and `q` are coprime. -/
+/-- A continuous homomorphism from a pro-{lean}`p` group to a profinite pro-{lean}`q` group is
+trivial when {lean}`p` and {lean}`q` are coprime. -/
 theorem map_eq_one_of_coprime [CompactSpace H] [TotallyDisconnectedSpace H]
     (hG : IsProP p G) (hH : IsProP q H) (hpq : p.Coprime q) (χ : G →ₜ* H) (g : G) :
     χ g = 1 := by
@@ -41,8 +43,8 @@ theorem map_eq_one_of_coprime [CompactSpace H] [TotallyDisconnectedSpace H]
   have hx : x = 1 := Subsingleton.elim _ _
   exact congrArg Subtype.val hx
 
-/-- A continuous homomorphism from a profinite pro-`p` group into a topological group with
-an open profinite pro-`q` subgroup has open kernel when `p` and `q` are coprime. -/
+/-- A continuous homomorphism from a profinite pro-{lean}`p` group into a topological group with an
+open profinite pro-{lean}`q` subgroup has open kernel when {lean}`p` and {lean}`q` are coprime. -/
 theorem isOpen_ker_of_coprime [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
     (hG : IsProP p G) {P : Subgroup H} [CompactSpace P] [TotallyDisconnectedSpace P]
     (hP : IsProP q P) (hopen : IsOpen (P : Set H)) (hpq : p.Coprime q) (χ : G →ₜ* H) :

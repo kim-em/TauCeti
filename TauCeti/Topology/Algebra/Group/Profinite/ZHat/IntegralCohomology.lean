@@ -7,27 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Bockstein.Rational
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.RationalCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral second cohomology of the profinite integers
 
-The inverse of the connecting isomorphism of `0 → ℤ → ℚ → ℚ/ℤ → 0`, followed by
-evaluation of rational characters at the canonical generator, gives `H²(zHat, ℤ) ≃+ ℚ/ℤ`.
-Thus second integral cohomology is nonzero, although second cohomology with torsion coefficients
-vanishes.
+The inverse of the connecting isomorphism of
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0`, followed by evaluation of
+rational characters at the canonical generator, gives
+$`H^2(\widehat{\mathbb{Z}}, \mathbb{Z}) \simeq_{+} \mathbb{Q}/\mathbb{Z}`. Thus second integral
+cohomology is nonzero, although second cohomology with torsion coefficients vanishes.
 
-The cohomology carrier is Mathlib's continuous cohomology. The integers and rationals are
-lifted to the universe of `zHat`, and the rational circle may be any discrete model in that
-universe. All three coefficient actions are trivial. The normalization theorem specifies
-the value of every class obtained by the connecting map from a continuous character.
+The cohomology carrier is Mathlib's continuous cohomology. The integers and rationals are lifted to
+the universe of {forward_lean (ns := TauCeti.zHat)}`zHat`, and the rational circle may be any
+discrete model in that universe. All three coefficient actions are trivial. The normalization
+theorem specifies the value of every class obtained by the connecting map from a continuous
+character.
 
-The construction combines `TauCeti.ContCohomology.rationalIntegralDeltaIso` with evaluation
-of rational characters of `zHat`; it does not construct a new cohomology theory.
+The construction combines {name}`TauCeti.ContCohomology.rationalIntegralDeltaIso` with evaluation of
+rational characters of {forward_lean (ns := TauCeti.zHat)}`zHat`; it does not construct a new
+cohomology theory.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1, Propositions 1–2.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*,
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1, Propositions 1–2.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_,
   2nd ed., (1.3.2), (1.6.1) and (1.7.7).
 -/
 
@@ -110,7 +116,7 @@ theorem h2EquivRatCircle_symm_apply_character
 
 end CharacterNormalization
 
-/-- The class corresponding to `1/n` has additive order `n`. In particular, second
+/-- The class corresponding to $`1/n` has additive order {lean}`n`. In particular, second
 integral cohomology contains elements of every finite order. -/
 theorem addOrderOf_h2EquivRatCircle_symm_toRatAddCircle (n : ℕ) [NeZero n] :
     addOrderOf ((h2EquivRatCircle C e hℤ hℚ hC).symm (ZMod.toRatAddCircle n 1)) = n := by
@@ -119,7 +125,7 @@ theorem addOrderOf_h2EquivRatCircle_symm_toRatAddCircle (n : ℕ) [NeZero n] :
 
 include e hℤ hℚ hC in
 /-- Second integral continuous cohomology of the profinite integers is nontrivial:
-the class of invariant `1/2` has order two. -/
+the class of invariant $`1/2` has order two. -/
 theorem nontrivial_continuousCohomology_two_int :
     Nontrivial (continuousCohomology 2 (ofDiscreteModule ℤ zHat.{u} (ULift.{u} ℤ))) := by
   let x := (h2EquivRatCircle C e hℤ hℚ hC).symm (ZMod.toRatAddCircle 2 1)

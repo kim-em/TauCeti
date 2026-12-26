@@ -8,13 +8,16 @@ module
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 public import TauCeti.LinearAlgebra.LinearPMap.Restrict
 
+set_option doc.verso true
+
 /-!
 # Closedness of restrictions of partial linear maps
 
-The restriction of a closed partial linear map `A : E →ₗ.[R] F` to submodules `U` of `E` and `V`
-of `F` is closed, because its graph is the preimage of the original graph under the continuous
-inclusion `U × V → E × F`. No closedness of the submodules themselves is needed. In particular the
-restriction of a closed partial linear map to an invariant submodule is closed.
+The restriction of a closed partial linear map $`A` from $`E` to $`F` (a {name}`LinearPMap`) to
+submodules $`U` of $`E` and $`V` of $`F` is closed, because its graph is the preimage of the
+original graph under the continuous inclusion $`U \times V \to E \times F`. No closedness of the
+submodules themselves is needed. In particular the restriction of a closed partial linear map to
+an invariant submodule is closed.
 -/
 
 public section

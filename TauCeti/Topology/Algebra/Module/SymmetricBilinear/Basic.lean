@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric continuous bilinear maps
@@ -16,20 +19,21 @@ Symmetric continuous bilinear maps form a closed linear subspace. Simultaneous c
 variables preserves this subspace. These restricted coordinate changes provide the model
 fibres and gluing maps for bundles of symmetric bilinear tensors.
 
-`ContinuousLinearEquiv.symmetricBilinearMapsCongr` restricts Mathlib's iterated `arrowCongr`
-using `ContinuousLinearEquiv.ofSubmodules`. It needs only the topology of the original
-spaces, so it applies to bundle fibres without choosing fibre norms. The identity, inverse
-and composition laws give consistent coordinates on overlaps. In finite dimensions these
-equivalences also identify the dimensions of the symmetric fibres.
+{forward}`ContinuousLinearEquiv.symmetricBilinearMapsCongr` restricts Mathlib's iterated
+{name (full := ContinuousLinearEquiv.arrowCongr)}`arrowCongr` using
+{name}`ContinuousLinearEquiv.ofSubmodules`. It needs only the topology of the original spaces, so it
+applies to bundle fibres without choosing fibre norms. The identity, inverse and composition laws
+give consistent coordinates on overlaps. In finite dimensions these equivalences also identify the
+dimensions of the symmetric fibres.
 
-`ContinuousLinearMap.symmetricBilinearMapsComp` pulls symmetric bilinear maps back along a
+{forward}`ContinuousLinearMap.symmetricBilinearMapsComp` pulls symmetric bilinear maps back along a
 continuous linear map, in both arguments simultaneously; the symmetric coordinates of a change of
 variables are the pullback along its inverse. On normed spaces the symmetric subspace carries the
 restricted operator norm, and the pullback depends continuously on the map it pulls back along.
 
-On a normed model fibre, `ContinuousLinearMap.symmetrizeBilinear` is the continuous linear
-retraction `b ↦ (b + bᵀ) / 2` when two is nonzero. It commutes with changes of variables, so its
-image is independent of the chosen fibre coordinates. Taking real-valued maps on tangent spaces
+On a normed model fibre, {forward}`ContinuousLinearMap.symmetrizeBilinear` is the continuous linear
+retraction $`b \mapsto (b + b^T) / 2` when two is nonzero. It commutes with changes of variables, so
+its image is independent of the chosen fibre coordinates. Taking real-valued maps on tangent spaces
 gives the fibre model for symmetric covariant two-tensors, the ambient tensors for metrics.
 -/
 

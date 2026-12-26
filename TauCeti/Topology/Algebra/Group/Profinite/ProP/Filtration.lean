@@ -11,26 +11,32 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import TauCeti.GroupTheory.Index.PrimePart
 import TauCeti.GroupTheory.PGroup.Basic
 import TauCeti.GroupTheory.Subgroup.CyclicExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The trivial filtration of a finite `p`-primary module under a pro-`p` group
+# The trivial filtration of a finite $`p`-primary module under a pro-$`p` group
 
-Let `G` be a pro-`p` group acting continuously on a finite discrete additive group `M` in which
-every element has `p`-power order. Iterating the relative fixed-point theorem
-`exists_notMem_nsmul_mem_smul_sub_mem_of_isProP`, which supplies for each `G`-stable subgroup
-`N ≠ ⊤` an element `x ∉ N` with `p • x ∈ N` fixed modulo `N`, this file builds the
-**trivial filtration** of `M`: a `G`-stable increasing chain of subgroups from `⊥` to `⊤` in which
-every successive factor is a copy of `𝔽_p` with trivial `G`-action. The chain has length the
-`p`-adic valuation of `|M|`, the composition length of `M`, and is constant at `⊤` from there on.
-The successive quotients are then packaged as additive groups equivalent to `ZMod p`, with the
-induced actions trivial. The ambient finite `p`-primary group need not be killed by `p`.
+Let $`G` be a pro-$`p` group acting continuously on a finite discrete additive group $`M` in which
+every element has $`p`-power order. Iterating the relative fixed-point theorem
+{name (full := TauCeti.exists_notMem_nsmul_mem_smul_sub_mem_of_isProP)}`exists_notMem_nsmul_mem_smul_sub_mem_of_isProP`,
+which supplies for each $`G`-stable subgroup $`N \ne \top` an element $`x \notin N` with
+$`p \cdot x \in N` fixed modulo $`N`, this file builds the *trivial filtration* of $`M`: a
+$`G`-stable increasing chain of subgroups from $`\bot` to $`\top` in which every successive factor
+is a copy of $`\mathbb{F}_p` with trivial $`G`-action. The chain has length the $`p`-adic valuation
+of $`|M|`, the composition length of $`M`, and is constant at $`\top` from there on. The successive
+quotients are then packaged as additive groups equivalent to {forward_lean}`ZMod p`, with the
+induced actions trivial. The ambient finite $`p`-primary group need not be killed by $`p`.
 
 ## Main results
 
-* `TauCeti.exists_filtration_of_isProP`: the `G`-stable filtration with `𝔽_p`-factors and
-  trivial action, of length `padicValNat p (Nat.card M)`, described by generators.
-* `TauCeti.exists_filtration_with_trivial_factors_of_isProP`: the same filtration with explicit
-  additive equivalences of the factors with `ZMod p` and trivial quotient actions.
+* {forward}`TauCeti.exists_filtration_of_isProP`: the $`G`-stable filtration with
+  $`\mathbb{F}_p`-factors and trivial action, of length {forward_lean}`padicValNat p (Nat.card M)`,
+  described by generators.
+* {forward}`TauCeti.exists_filtration_with_trivial_factors_of_isProP`: the same filtration with
+  explicit additive equivalences of the factors with {forward_lean}`ZMod p` and trivial quotient
+  actions.
 -/
 
 public section
@@ -47,8 +53,8 @@ section Filtration
 variable (hG : IsProP p G) (htors : IsAddPGroup p M)
 
 open scoped Classical in
-/-- One step of the trivial filtration: adjoin to a `G`-stable subgroup an element as in
-`exists_notMem_nsmul_mem_smul_sub_mem_of_isProP`, or stay put at `⊤`. -/
+/-- One step of the trivial filtration: adjoin to a {lean}`G`-stable subgroup an element as in
+{name}`exists_notMem_nsmul_mem_smul_sub_mem_of_isProP`, or stay put at $`\top`. -/
 private noncomputable def filtrationStep
     (N : {N : AddSubgroup M // ∀ g : G, ∀ x ∈ N, g • x ∈ N}) :
     {N : AddSubgroup M // ∀ g : G, ∀ x ∈ N, g • x ∈ N} :=
@@ -78,7 +84,7 @@ private theorem le_filtrationStep (N : {N : AddSubgroup M // ∀ g : G, ∀ x �
     rw [hx]
     exact le_sup_left
 
-/-- The trivial filtration itself: the iterates of `filtrationStep` starting from `⊥`. -/
+/-- The trivial filtration itself: the iterates of {name}`filtrationStep` starting from $`\bot`. -/
 private noncomputable def filtrationChain (i : ℕ) :
     {N : AddSubgroup M // ∀ g : G, ∀ x ∈ N, g • x ∈ N} :=
   (filtrationStep hG htors)^[i] ⟨⊥, fun g x hx ↦ by
@@ -96,7 +102,7 @@ private theorem monotone_filtrationChain : Monotone fun i ↦ (filtrationChain h
     rw [filtrationChain_succ]
     exact le_filtrationStep hG htors _
 
-/-- Once the trivial filtration reaches `⊤` it stays there. -/
+/-- Once the trivial filtration reaches $`\top` it stays there. -/
 private theorem filtrationChain_eq_top_of_le {n : ℕ} (hn : (filtrationChain hG htors n).val = ⊤) :
     ∀ i, n ≤ i → (filtrationChain hG htors i).val = ⊤ := by
   intro i hi
@@ -104,8 +110,8 @@ private theorem filtrationChain_eq_top_of_le {n : ℕ} (hn : (filtrationChain hG
   | base => exact hn
   | succ i _ ih => rw [filtrationChain_succ, filtrationStep_of_eq_top hG htors ih, ih]
 
-/-- The orders along the trivial filtration: the `i`-th term has order `p ^ i` as long as `i` is
-at most the `p`-adic valuation of `|M|`. -/
+/-- The orders along the trivial filtration: the {lean}`i`-th term has order $`p^i` as long as
+{lean}`i` is at most the {lean}`p`-adic valuation of $`|M|`. -/
 private theorem natCard_filtrationChain :
     ∀ i ≤ padicValNat p (Nat.card M), Nat.card (filtrationChain hG htors i).val = p ^ i := by
   intro i
@@ -123,12 +129,13 @@ private theorem natCard_filtrationChain :
       hcard, pow_succ']
 
 include hG htors in
-/-- **The trivial-filtration theorem.** A finite discrete `p`-primary additive group `M` with a
-continuous action of a pro-`p` group `G` has a `G`-stable increasing chain of subgroups
-`N 0 = ⊥ ≤ N 1 ≤ …` reaching `⊤` after `padicValNat p (Nat.card M)` steps, the composition
-length of `M`, and constant at `⊤` from there on, with `|N i| = p ^ i` along the way. Each step
-adjoins an element `x` with `x ∉ N i`, `p • x ∈ N i` and `g • x - x ∈ N i` for every `g`, so
-every factor `N (i + 1) ⧸ N i` is a copy of `𝔽_p` with trivial `G`-action. -/
+/-- *The trivial-filtration theorem.* A finite discrete {lean}`p`-primary additive group {lean}`M`
+with a continuous action of a pro-{lean}`p` group {lean}`G` has a {lean}`G`-stable increasing chain
+of subgroups $`N 0 = \bot \le N 1 \le \ldots` reaching $`\top` after
+{lean}`padicValNat p (Nat.card M)` steps, the composition length of {lean}`M`, and constant at
+$`\top` from there on, with $`|N i| = p^i` along the way. Each step adjoins an element $`x` with
+$`x \notin N i`, $`p \cdot x \in N i` and $`g \cdot x - x \in N i` for every $`g`, so every factor
+$`N (i + 1) / N i` is a copy of $`\mathbb{F}_p` with trivial {lean}`G`-action. -/
 theorem exists_filtration_of_isProP :
     ∃ N : ℕ → AddSubgroup M, N 0 = ⊥ ∧ Monotone N ∧
       (∀ i, padicValNat p (Nat.card M) ≤ i → N i = ⊤) ∧
@@ -149,10 +156,10 @@ theorem exists_filtration_of_isProP :
 
 end Filtration
 
-/-- A finite discrete `p`-primary group with a continuous pro-`p` action has a stable filtration
-whose successive quotients are additively equivalent to `ZMod p` and have trivial induced
-action. Only indices below the composition length contribute a factor; the chain is constant
-at `⊤` thereafter. -/
+/-- A finite discrete {lean}`p`-primary group with a continuous pro-{lean}`p` action has a stable
+filtration whose successive quotients are additively equivalent to {lean}`ZMod p` and have trivial
+induced action. Only indices below the composition length contribute a factor; the chain is constant
+at $`\top` thereafter. -/
 theorem exists_filtration_with_trivial_factors_of_isProP (hG : IsProP p G)
     (htors : IsAddPGroup p M) :
     ∃ (N : ℕ → AddSubgroup M) (hN : ∀ i, ∀ g : G, ∀ x ∈ N i, g • x ∈ N i),

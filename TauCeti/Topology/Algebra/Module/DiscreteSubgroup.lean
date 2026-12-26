@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete subgroups of topological modules contain no lines
 
-Let `𝕜` be a preconnected topological semiring, such as `ℝ` or `ℂ`, acting continuously on a
-topological module `E`. A discrete additive subgroup of `E` contains no `𝕜`-line through the
-origin: if every scalar multiple `t • v` of a vector `v` lies in the subgroup, then `t ↦ t • v` is
-a continuous map from the preconnected space `𝕜` to the discrete subgroup, hence constant, so
-`v = 1 • v = 0 • v = 0`. Consequently two `𝕜`-linear maps into `E` that agree after an additive
-homomorphism with discrete kernel are equal.
+Let $`\mathbb{k}` be a preconnected topological semiring, such as $`\mathbb{R}` or $`\mathbb{C}`,
+acting continuously on a topological module $`E`. A discrete additive subgroup of $`E` contains no
+$`\mathbb{k}`-line through the origin: if every scalar multiple $`t \cdot v` of a vector $`v` lies
+in the subgroup, then $`t \mapsto t \cdot v` is a continuous map from the preconnected space
+$`\mathbb{k}` to the discrete subgroup, hence constant, so $`v = 1 \cdot v = 0 \cdot v = 0`.
+Consequently two $`\mathbb{k}`-linear maps into $`E` that agree after an additive homomorphism with
+discrete kernel are equal.
 
 ## Main results
 
-* `AddSubgroup.eq_zero_of_forall_smul_mem`: a discrete subgroup contains no `𝕜`-line through the
-  origin.
-* `AddMonoidHom.linearMap_ext_of_discreteTopology_ker`: two `𝕜`-linear maps that agree after an
-  additive homomorphism with discrete kernel are equal.
+* {forward}`AddSubgroup.eq_zero_of_forall_smul_mem`: a discrete subgroup contains no
+  $`\mathbb{k}`-line through the origin.
+* {forward}`AddMonoidHom.linearMap_ext_of_discreteTopology_ker`: two $`\mathbb{k}`-linear maps that
+  agree after an additive homomorphism with discrete kernel are equal.
 -/
 
 public section
@@ -30,8 +34,8 @@ public section
 namespace AddSubgroup
 
 /-- A discrete additive subgroup of a topological module over a preconnected topological semiring
-`𝕜`, such as a real or complex topological vector space, contains no `𝕜`-line through the
-origin. -/
+{lean}`𝕜`, such as a real or complex topological vector space, contains no {lean}`𝕜`-line through
+the origin. -/
 theorem eq_zero_of_forall_smul_mem {𝕜 E : Type*} [Semiring 𝕜] [TopologicalSpace 𝕜]
     [PreconnectedSpace 𝕜] [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [ContinuousSMul 𝕜 E]
     (G : AddSubgroup E) [DiscreteTopology G] {v : E} (hv : ∀ t : 𝕜, t • v ∈ G) : v = 0 := by
@@ -41,8 +45,9 @@ theorem eq_zero_of_forall_smul_mem {𝕜 E : Type*} [Semiring 𝕜] [Topological
 
 end AddSubgroup
 
-/-- Two `𝕜`-linear maps to a topological `𝕜`-module `V`, over a preconnected topological semiring
-`𝕜`, that agree after an additive homomorphism `e` out of `V` with discrete kernel are equal. -/
+/-- Two {lean}`𝕜`-linear maps to a topological {lean}`𝕜`-module {lean}`V`, over a preconnected
+topological semiring {lean}`𝕜`, that agree after an additive homomorphism {lean}`e` out of {lean}`V`
+with discrete kernel are equal. -/
 theorem AddMonoidHom.linearMap_ext_of_discreteTopology_ker {𝕜 V B W : Type*} [Semiring 𝕜]
     [TopologicalSpace 𝕜] [PreconnectedSpace 𝕜] [AddCommGroup V] [Module 𝕜 V] [TopologicalSpace V]
     [ContinuousSMul 𝕜 V] [AddZeroClass B] (e : V →+ B) [DiscreteTopology e.ker]

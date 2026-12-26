@@ -11,6 +11,8 @@ import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.Topology.Constructions
 
+set_option doc.verso true
+
 /-!
 # Affine subspaces and lines in the polynomial Zariski topology
 

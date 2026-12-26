@@ -11,78 +11,88 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 import TauCeti.Topology.Algebra.Group.ClosedSubgroup
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal pro-`p` quotient of a profinite group
+# The maximal pro-$`p` quotient of a profinite group
 
-The **pro-`p` kernel** `proPKernel p G` of a topological group `G` is the intersection of the
-open normal subgroups whose quotient is a `p`-group, and the **maximal pro-`p` quotient** is
-`maximalProPQuotient p G = G ⧸ proPKernel p G`. For a profinite `G` this quotient is the
-universal pro-`p` group receiving a continuous homomorphism from `G`.
+The *pro-$`p` kernel* $`\operatorname{proPKernel}(p, G)` of a topological group $`G` is the
+intersection of the open normal subgroups whose quotient is a $`p`-group, and the *maximal pro-$`p`
+quotient* is $`\operatorname{maximalProPQuotient}(p, G) = G / \operatorname{proPKernel}(p, G)`. For
+a profinite $`G` this quotient is the universal pro-$`p` group receiving a continuous homomorphism
+from $`G`.
 
-The one substantial step is that `G(p)` really is pro-`p`. This is a compactness argument
-rather than a formal one: an open normal subgroup `M` of `G` containing `proPKernel p G`
-already contains one member `U` of the defining family, because the sets `U \ M` form a
-downward directed family of closed subsets of the compact space `G` with empty intersection,
-so one of them is empty. Directedness of the family is where `IsPGroup.quotient_inf` enters.
-Once that is known, `G ⧸ M` is a quotient of `G ⧸ U` and hence a `p`-group, and the open
-normal subgroups of `G(p)` are exactly the images of such `M`.
+The one substantial step is that $`G(p)` really is pro-$`p`. This is a compactness argument rather
+than a formal one: an open normal subgroup $`M` of $`G` containing
+$`\operatorname{proPKernel}(p, G)` already contains one member $`U` of the defining family, because
+the sets $`U \setminus M` form a downward directed family of closed subsets of the compact space
+$`G` with empty intersection, so one of them is empty. Directedness of the family is where
+{name}`IsPGroup.quotient_inf` enters. Once that is known, $`G / M` is a quotient of $`G / U` and
+hence a $`p`-group, and the open normal subgroups of $`G(p)` are exactly the images of such $`M`.
 
-The universal property goes the other way and needs no compactness: if `P` is profinite and
-pro-`p` and `f : G →* P` is continuous, then for each open normal `V ≤ P` the preimage
-`V.comap f` is an open normal subgroup of `G` with `p`-group quotient, so `f` maps
-`proPKernel p G` into every `V`, and the open normal subgroups of a profinite group intersect
-in `1`.
+The universal property goes the other way and needs no compactness: if $`P` is profinite and
+pro-$`p` and a group homomorphism $`f` from $`G` to $`P` is continuous, then for each open normal
+$`V \le P` the preimage {name}`Subgroup.comap` of $`V` along $`f` is an open normal subgroup of $`G`
+with $`p`-group quotient, so $`f` maps $`\operatorname{proPKernel}(p, G)` into every $`V`, and the
+open normal subgroups of a profinite group intersect in $`1`.
 
-The pro-`p` kernel `N` of a profinite group `G` has trivial maximal pro-`p` quotient itself. This
-is not the definition, since the open normal subgroups of `N` need not come from those of `G`.
-The pro-`p` kernel `K` of `N` is topologically characteristic in `N`, hence normal and closed in
-`G`; then `G ⧸ K` is an extension of the pro-`p` group `G ⧸ N` by a quotient of the pro-`p` group
-`N ⧸ K`, so it is pro-`p`, and the universal property gives `N ≤ K`.
+The pro-$`p` kernel $`N` of a profinite group $`G` has trivial maximal pro-$`p` quotient itself.
+This is not the definition, since the open normal subgroups of $`N` need not come from those of
+$`G`. The pro-$`p` kernel $`K` of $`N` is topologically characteristic in $`N`, hence normal and
+closed in $`G`; then $`G / K` is an extension of the pro-$`p` group $`G / N` by a quotient of the
+pro-$`p` group $`N / K`, so it is pro-$`p`, and the universal property gives $`N \le K`.
 
 Everything before the compactness lemma is stated for an arbitrary topological group: the
 kernel, its normality, its closedness and its behaviour under continuous homomorphisms all
-hold there. Compactness of `G` is assumed exactly where it is used.
+hold there. Compactness of $`G` is assumed exactly where it is used.
 
 ## Main definitions
 
-* `TauCeti.proPKernel`: the intersection of the open normal subgroups with `p`-group quotient.
-* `TauCeti.maximalProPQuotient`: the quotient `G ⧸ proPKernel p G`, written `G(p)` in prose.
-* `TauCeti.maximalProPQuotient.mk`: the canonical quotient homomorphism.
-* `TauCeti.maximalProPQuotient.map`: the functorial action on continuous homomorphisms.
-* `TauCeti.maximalProPQuotient.lift`: the canonical factorisation of a continuous homomorphism
-  to a profinite pro-`p` group.
+* {forward}`TauCeti.proPKernel`: the intersection of the open normal subgroups with $`p`-group
+  quotient.
+* {forward}`TauCeti.maximalProPQuotient`: the quotient $`G / \operatorname{proPKernel}(p, G)`,
+  written $`G(p)` in prose.
+* {forward}`TauCeti.maximalProPQuotient.mk`: the canonical quotient homomorphism.
+* {forward}`TauCeti.maximalProPQuotient.map`: the functorial action on continuous homomorphisms.
+* {forward}`TauCeti.maximalProPQuotient.lift`: the canonical factorisation of a continuous
+  homomorphism to a profinite pro-$`p` group.
 
 ## Main results
 
-* `TauCeti.isClosed_proPKernel`: the pro-`p` kernel is closed, so `G(p)` is profinite again.
-* `TauCeti.proPKernel_eq_top_iff`: the pro-`p` kernel is the whole group exactly when every
-  relevant `p`-group quotient is trivial.
-* `TauCeti.exists_openNormalSubgroup_isPGroup_subset`: a set with compact complement containing
-  the pro-`p` kernel contains a member of the defining family.
-* `TauCeti.isProP_maximalProPQuotient`: `G(p)` is pro-`p`.
-* `TauCeti.existsUnique_continuousMonoidHom_maximalProPQuotient`: a continuous homomorphism
-  from `G` to a profinite pro-`p` group factors uniquely and continuously through `G(p)`.
-* `TauCeti.maximalProPQuotient.lift_comp_map` and `TauCeti.maximalProPQuotient.comp_lift`: that
-  factorisation is natural in the source and in the target.
-* `TauCeti.proPKernel_eq_bot_iff`: `G` is pro-`p` if and only if its pro-`p` kernel is trivial;
-  with `TauCeti.proPKernel_maximalProPQuotient_eq_bot` this is idempotence of `G ↦ G(p)`.
-* `TauCeti.maximalProPQuotient.range_map`: the image of the induced map `G(p) → H(p)` is the
-  image of the image of `f`; so its index divides that of `f` and it is open when `f` has open
-  image (`TauCeti.maximalProPQuotient.index_range_map_dvd`,
-  `TauCeti.maximalProPQuotient.isOpen_range_map`).
-* `TauCeti.map_proPKernel_eq`: continuous multiplicative equivalences preserve the pro-`p`
+* {forward}`TauCeti.isClosed_proPKernel`: the pro-$`p` kernel is closed, so $`G(p)` is profinite
+  again.
+* {forward}`TauCeti.proPKernel_eq_top_iff`: the pro-$`p` kernel is the whole group exactly when
+  every relevant $`p`-group quotient is trivial.
+* {forward}`TauCeti.exists_openNormalSubgroup_isPGroup_subset`: a set with compact complement
+  containing the pro-$`p` kernel contains a member of the defining family.
+* {forward}`TauCeti.isProP_maximalProPQuotient`: $`G(p)` is pro-$`p`.
+* {forward}`TauCeti.existsUnique_continuousMonoidHom_maximalProPQuotient`: a continuous homomorphism
+  from $`G` to a profinite pro-$`p` group factors uniquely and continuously through $`G(p)`.
+* {forward}`TauCeti.maximalProPQuotient.lift_comp_map` and
+  {forward}`TauCeti.maximalProPQuotient.comp_lift`: that factorisation is natural in the source and
+  in the target.
+* {forward}`TauCeti.proPKernel_eq_bot_iff`: $`G` is pro-$`p` if and only if its pro-$`p` kernel is
+  trivial; with {forward}`TauCeti.proPKernel_maximalProPQuotient_eq_bot` this is idempotence of
+  $`G \mapsto G(p)`.
+* {forward}`TauCeti.maximalProPQuotient.range_map`: the image of the induced map $`G(p) \to H(p)` is
+  the image of the image of $`f`; so its index divides that of $`f` and it is open when $`f` has
+  open image ({forward}`TauCeti.maximalProPQuotient.index_range_map_dvd`,
+  {forward}`TauCeti.maximalProPQuotient.isOpen_range_map`).
+* {forward}`TauCeti.map_proPKernel_eq`: continuous multiplicative equivalences preserve the pro-$`p`
   kernel.
-* `TauCeti.maximalProPQuotient.congr`: hence they induce isomorphisms of maximal pro-`p`
+* {forward}`TauCeti.maximalProPQuotient.congr`: hence they induce isomorphisms of maximal pro-$`p`
   quotients.
-* `TauCeti.isTopCharacteristic_proPKernel`: the pro-`p` kernel is topologically characteristic.
-* `TauCeti.proPKernel_proPKernel_eq_top`: the pro-`p` kernel of a profinite group has no
-  nontrivial continuous finite `p`-group quotient, so every continuous homomorphism from it to a
-  profinite pro-`p` group is trivial (`TauCeti.eq_one_of_proPKernel_eq_top`).
+* {forward}`TauCeti.isTopCharacteristic_proPKernel`: the pro-$`p` kernel is topologically
+  characteristic.
+* {forward}`TauCeti.proPKernel_proPKernel_eq_top`: the pro-$`p` kernel of a profinite group has no
+  nontrivial continuous finite $`p`-group quotient, so every continuous homomorphism from it to a
+  profinite pro-$`p` group is trivial ({forward}`TauCeti.eq_one_of_proPKernel_eq_top`).
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*.
+* L. Ribes and P. Zalesskii, _Profinite Groups_.
 -/
 
 public section
@@ -95,20 +105,20 @@ section Defs
 
 variable (p : ℕ) (G : Type u) [Group G] [TopologicalSpace G]
 
-/-- The **pro-`p` kernel** of a topological group `G`: the intersection of the open normal
-subgroups of `G` whose quotient is a `p`-group. For profinite `G` it is the kernel of the
-universal continuous homomorphism from `G` to a pro-`p` group. -/
+/-- The *pro-{lean}`p` kernel* of a topological group {lean}`G`: the intersection of the open normal
+subgroups of {lean}`G` whose quotient is a {lean}`p`-group. For profinite {lean}`G` it is the kernel
+of the universal continuous homomorphism from {lean}`G` to a pro-{lean}`p` group. -/
 def proPKernel : Subgroup G :=
   ⨅ U : {U : OpenNormalSubgroup G // IsPGroup p (G ⧸ U.toSubgroup)}, U.val.toSubgroup
 
-/-- The pro-`p` kernel is a normal subgroup. -/
+/-- The pro-{lean}`p` kernel is a normal subgroup. -/
 instance proPKernel_normal : (proPKernel p G).Normal :=
   Subgroup.normal_iInf_normal fun U ↦ U.val.isNormal'
 
-/-- The **maximal pro-`p` quotient** `G(p) = G ⧸ proPKernel p G`. -/
+/-- The *maximal pro-{lean}`p` quotient* $`G(p) = G / \operatorname{proPKernel}(p, G)`. -/
 abbrev maximalProPQuotient : Type u := G ⧸ proPKernel p G
 
-/-- The canonical homomorphism from `G` to its maximal pro-`p` quotient. -/
+/-- The canonical homomorphism from {lean}`G` to its maximal pro-{lean}`p` quotient. -/
 abbrev maximalProPQuotient.mk : G →* maximalProPQuotient p G :=
   QuotientGroup.mk' (proPKernel p G)
 
@@ -118,12 +128,12 @@ theorem maximalProPQuotient.mk_apply (x : G) :
     maximalProPQuotient.mk p G x = QuotientGroup.mk x :=
   rfl
 
-/-- The canonical homomorphism to the maximal pro-`p` quotient is surjective. -/
+/-- The canonical homomorphism to the maximal pro-{lean}`p` quotient is surjective. -/
 theorem maximalProPQuotient.mk_surjective :
     Function.Surjective (maximalProPQuotient.mk p G) :=
   QuotientGroup.mk'_surjective (proPKernel p G)
 
-/-- The canonical homomorphism to the maximal pro-`p` quotient is continuous. -/
+/-- The canonical homomorphism to the maximal pro-{lean}`p` quotient is continuous. -/
 theorem maximalProPQuotient.continuous_mk : Continuous (maximalProPQuotient.mk p G) :=
   QuotientGroup.continuous_mk
 
@@ -132,19 +142,20 @@ end Defs
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G]
 variable {H : Type v} [Group H] [TopologicalSpace H]
 
-/-- Membership in the pro-`p` kernel, unfolded over the defining family. -/
+/-- Membership in the pro-{lean}`p` kernel, unfolded over the defining family. -/
 theorem mem_proPKernel_iff {x : G} :
     x ∈ proPKernel p G ↔
       ∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup) → x ∈ U.toSubgroup := by
   rw [proPKernel, Subgroup.mem_iInf]
   exact ⟨fun h U hU ↦ h ⟨U, hU⟩, fun h U ↦ h U.val U.property⟩
 
-/-- The pro-`p` kernel is contained in every open normal subgroup with `p`-group quotient. -/
+/-- The pro-{lean}`p` kernel is contained in every open normal subgroup with {lean}`p`-group
+quotient. -/
 theorem proPKernel_le {U : OpenNormalSubgroup G} (hU : IsPGroup p (G ⧸ U.toSubgroup)) :
     proPKernel p G ≤ U.toSubgroup :=
   fun _ hx ↦ mem_proPKernel_iff.mp hx U hU
 
-/-- The pro-`p` kernel is closed, so its quotient is profinite when `G` is profinite. -/
+/-- The pro-{lean}`p` kernel is closed, so its quotient is profinite when {lean}`G` is profinite. -/
 instance isClosed_proPKernel [SeparatelyContinuousMul G] :
     IsClosed ((proPKernel p G : Subgroup G) : Set G) := by
   rw [proPKernel, Subgroup.coe_iInf]
@@ -152,22 +163,22 @@ instance isClosed_proPKernel [SeparatelyContinuousMul G] :
 
 /-! ### Trivial maximal quotients -/
 
-/-- The pro-`p` kernel is the whole group exactly when every open normal subgroup with
-`p`-group quotient is the whole group. Equivalently, every quotient in the defining family
+/-- The pro-{lean}`p` kernel is the whole group exactly when every open normal subgroup with
+{lean}`p`-group quotient is the whole group. Equivalently, every quotient in the defining family
 is trivial. -/
 theorem proPKernel_eq_top_iff : proPKernel p G = ⊤ ↔
     ∀ U : OpenNormalSubgroup G, IsPGroup p (G ⧸ U.toSubgroup) → U.toSubgroup = ⊤ := by
   rw [proPKernel, iInf_eq_top]
   exact ⟨fun h U hU ↦ h ⟨U, hU⟩, fun h U ↦ h U.val U.property⟩
 
-/-- The maximal pro-`p` quotient is trivial exactly when the pro-`p` kernel is the whole
+/-- The maximal pro-{lean}`p` quotient is trivial exactly when the pro-{lean}`p` kernel is the whole
 group. -/
 theorem maximalProPQuotient.subsingleton_iff :
     Subsingleton (maximalProPQuotient p G) ↔ proPKernel p G = ⊤ :=
   QuotientGroup.subsingleton_iff
 
-/-- If `p` does not divide the cardinality of `G`, then its pro-`p` kernel is the whole group.
-For prime `p` this hypothesis forces `G` to be finite. -/
+/-- If {lean}`p` does not divide the cardinality of {lean}`G`, then its pro-{lean}`p` kernel is the
+whole group. For prime {lean}`p` this hypothesis forces {lean}`G` to be finite. -/
 theorem proPKernel_eq_top_of_not_dvd_card [Fact p.Prime]
     (hcard : ¬ p ∣ Nat.card G) : proPKernel p G = ⊤ := by
   rw [proPKernel_eq_top_iff]
@@ -177,15 +188,15 @@ theorem proPKernel_eq_top_of_not_dvd_card [Fact p.Prime]
   exact hU.card_eq_or_dvd.resolve_right fun hp ↦
     hcard (hp.trans (Subgroup.card_quotient_dvd_card U.toSubgroup))
 
-/-- If `p` does not divide the cardinality of `G`, then its maximal pro-`p` quotient is
-trivial. For prime `p` this hypothesis forces `G` to be finite. -/
+/-- If {lean}`p` does not divide the cardinality of {lean}`G`, then its maximal pro-{lean}`p`
+quotient is trivial. For prime {lean}`p` this hypothesis forces {lean}`G` to be finite. -/
 theorem maximalProPQuotient.subsingleton_of_not_dvd_card [Fact p.Prime]
     (hcard : ¬ p ∣ Nat.card G) : Subsingleton (maximalProPQuotient p G) :=
   maximalProPQuotient.subsingleton_iff.mpr (proPKernel_eq_top_of_not_dvd_card hcard)
 
 /-! ### Functoriality -/
 
-/-- A continuous homomorphism carries the pro-`p` kernel into the pro-`p` kernel. -/
+/-- A continuous homomorphism carries the pro-{lean}`p` kernel into the pro-{lean}`p` kernel. -/
 theorem proPKernel_le_comap (f : G →* H) (hf : Continuous f) :
     proPKernel p G ≤ (proPKernel p H).comap f := by
   intro x hx
@@ -194,14 +205,14 @@ theorem proPKernel_le_comap (f : G →* H) (hf : Continuous f) :
   exact OpenNormalSubgroup.mem_comap.mp <| mem_proPKernel_iff.mp hx (V.comap f hf)
     (hV.quotient_comap f)
 
-/-- The image of the pro-`p` kernel under a continuous homomorphism lies in the pro-`p`
+/-- The image of the pro-{lean}`p` kernel under a continuous homomorphism lies in the pro-{lean}`p`
 kernel of the target. -/
 theorem map_proPKernel_le (f : G →* H) (hf : Continuous f) :
     (proPKernel p G).map f ≤ proPKernel p H :=
   Subgroup.map_le_iff_le_comap.mpr (proPKernel_le_comap f hf)
 
-/-- Continuous multiplicative equivalences identify the pro-`p` kernels of their source and
-target. In particular, the pro-`p` kernel is characteristic under continuous automorphisms. -/
+/-- Continuous multiplicative equivalences identify the pro-{lean}`p` kernels of their source and
+target. In particular, the pro-{lean}`p` kernel is characteristic under continuous automorphisms. -/
 @[simp]
 theorem map_proPKernel_eq (e : G ≃ₜ* H) :
     (proPKernel p G).map ((e : G ≃* H) : G →* H) = proPKernel p H := by
@@ -211,25 +222,25 @@ theorem map_proPKernel_eq (e : G ≃ₜ* H) :
       (Subgroup.mem_map_of_mem _ hx)
   exact ⟨e.symm x, hsymm, e.apply_symm_apply x⟩
 
-/-- The pro-`p` kernel is topologically characteristic for every topological group and every
-natural number `p`. -/
+/-- The pro-{lean}`p` kernel is topologically characteristic for every topological group and every
+natural number {lean}`p`. -/
 theorem isTopCharacteristic_proPKernel (p : ℕ) :
     IsTopCharacteristic G (proPKernel p G) :=
   isTopCharacteristic_iff_map_eq.mpr fun φ ↦ map_proPKernel_eq φ
 
-/-- The map induced on maximal pro-`p` quotients by a continuous homomorphism. -/
+/-- The map induced on maximal pro-{lean}`p` quotients by a continuous homomorphism. -/
 def maximalProPQuotient.map (f : G →* H) (hf : Continuous f) :
     maximalProPQuotient p G →* maximalProPQuotient p H :=
   QuotientGroup.map (proPKernel p G) (proPKernel p H) f (proPKernel_le_comap f hf)
 
-/-- The induced map on maximal pro-`p` quotients is computed on classes by `f`. -/
+/-- The induced map on maximal pro-{lean}`p` quotients is computed on classes by {lean}`f`. -/
 @[simp]
 theorem maximalProPQuotient.map_mk (f : G →* H) (hf : Continuous f) (x : G) :
     maximalProPQuotient.map (p := p) f hf (x : maximalProPQuotient p G) =
       maximalProPQuotient.mk p H (f x) := by
   rfl
 
-/-- The induced map on maximal pro-`p` quotients is continuous. -/
+/-- The induced map on maximal pro-{lean}`p` quotients is continuous. -/
 theorem maximalProPQuotient.continuous_map (f : G →* H) (hf : Continuous f) :
     Continuous (maximalProPQuotient.map (p := p) f hf) :=
   (QuotientGroup.isQuotientMap_mk (proPKernel p G)).continuous_iff.mpr
@@ -251,8 +262,8 @@ theorem maximalProPQuotient.map_comp {K : Type w} [Group K] [TopologicalSpace K]
   ext x
   rfl
 
-/-- The image of the map `G(p) → H(p)` induced by `f : G → H` is the image in `H(p)` of the image
-of `f`. -/
+/-- The image of the map $`G(p) \to H(p)` induced by $`f : G \to H` is the image in $`H(p)` of the
+image of {lean}`f`. -/
 theorem maximalProPQuotient.range_map (f : G →* H) (hf : Continuous f) :
     (maximalProPQuotient.map (p := p) f hf).range = f.range.map (maximalProPQuotient.mk p H) := by
   ext y
@@ -263,35 +274,37 @@ theorem maximalProPQuotient.range_map (f : G →* H) (hf : Continuous f) :
   · rintro ⟨_, ⟨x, rfl⟩, rfl⟩
     exact ⟨maximalProPQuotient.mk p G x, maximalProPQuotient.map_mk f hf x⟩
 
-/-- The image of the map of maximal pro-`p` quotients induced by `f : G → H` has index dividing the
-index of the image of `f`. -/
+/-- The image of the map of maximal pro-{lean}`p` quotients induced by $`f : G \to H` has index
+dividing the index of the image of {lean}`f`. -/
 theorem maximalProPQuotient.index_range_map_dvd (f : G →* H) (hf : Continuous f) :
     (maximalProPQuotient.map (p := p) f hf).range.index ∣ f.range.index := by
   rw [maximalProPQuotient.range_map]
   exact Subgroup.index_map_dvd _ (maximalProPQuotient.mk_surjective p H)
 
-/-- If `f : G → H` has open image, so does the induced map of maximal pro-`p` quotients. -/
+/-- If $`f : G \to H` has open image, so does the induced map of maximal pro-{lean}`p` quotients. -/
 theorem maximalProPQuotient.isOpen_range_map [IsTopologicalGroup H] (f : G →* H)
     (hf : Continuous f) (ho : IsOpen (f.range : Set H)) :
     IsOpen ((maximalProPQuotient.map (p := p) f hf).range : Set (maximalProPQuotient p H)) := by
   rw [maximalProPQuotient.range_map, Subgroup.coe_map]
   exact QuotientGroup.isOpenMap_coe _ ho
 
-/-- The isomorphism of maximal pro-`p` quotients induced by an isomorphism of topological groups,
-which carries the pro-`p` kernel onto the pro-`p` kernel (`map_proPKernel_eq`). -/
+/-- The isomorphism of maximal pro-{lean}`p` quotients induced by an isomorphism of topological
+groups, which carries the pro-{lean}`p` kernel onto the pro-{lean}`p` kernel
+({name}`map_proPKernel_eq`). -/
 noncomputable def maximalProPQuotient.congr (e : G ≃ₜ* H) :
     maximalProPQuotient p G ≃ₜ* maximalProPQuotient p H :=
   e.quotientCongr _ _ (map_proPKernel_eq e)
 
-/-- The induced isomorphism of maximal pro-`p` quotients is computed on classes by `e`. -/
+/-- The induced isomorphism of maximal pro-{lean}`p` quotients is computed on classes by {lean}`e`.
+-/
 @[simp]
 theorem maximalProPQuotient.congr_mk (e : G ≃ₜ* H) (x : G) :
     maximalProPQuotient.congr (p := p) e (x : maximalProPQuotient p G) =
       maximalProPQuotient.mk p H (e x) :=
   e.quotientCongr_mk _ _ _ x
 
-/-- The inverse of the induced isomorphism of maximal pro-`p` quotients is computed on classes by
-`e.symm`. -/
+/-- The inverse of the induced isomorphism of maximal pro-{lean}`p` quotients is computed on classes
+by {lean}`e.symm`. -/
 @[simp]
 theorem maximalProPQuotient.congr_symm_mk (e : G ≃ₜ* H) (y : H) :
     (maximalProPQuotient.congr (p := p) e).symm (y : maximalProPQuotient p H) =
@@ -300,8 +313,8 @@ theorem maximalProPQuotient.congr_symm_mk (e : G ≃ₜ* H) (y : H) :
 
 /-! ### The compactness step -/
 
-/-- A set with compact complement containing the pro-`p` kernel contains an open normal
-subgroup with `p`-group quotient. In a compact space this applies to every open neighbourhood
+/-- A set with compact complement containing the pro-{lean}`p` kernel contains an open normal
+subgroup with {lean}`p`-group quotient. In a compact space this applies to every open neighbourhood
 of the kernel. -/
 theorem exists_openNormalSubgroup_isPGroup_subset [SeparatelyContinuousMul G] {s : Set G}
     (hs : IsCompact sᶜ) (hKs : (proPKernel p G : Set G) ⊆ s) :
@@ -326,7 +339,7 @@ section Compact
 
 variable [SeparatelyContinuousMul G] [CompactSpace G]
 
-/-- An open normal subgroup containing the pro-`p` kernel has `p`-group quotient. -/
+/-- An open normal subgroup containing the pro-{lean}`p` kernel has {lean}`p`-group quotient. -/
 theorem isPGroup_quotient_of_proPKernel_le {U : OpenNormalSubgroup G}
     (hU : proPKernel p G ≤ U.toSubgroup) : IsPGroup p (G ⧸ U.toSubgroup) := by
   obtain ⟨V, hV, hVU⟩ :=
@@ -338,13 +351,13 @@ theorem isPGroup_quotient_of_proPKernel_le {U : OpenNormalSubgroup G}
   exact QuotientGroup.map_surjective_of_surjective V.toSubgroup U.toSubgroup (MonoidHom.id G)
     (QuotientGroup.mk'_surjective U.toSubgroup) hle
 
-/-- For an open normal subgroup of a compact group, containing the pro-`p` kernel is the same
-as having a `p`-group quotient. -/
+/-- For an open normal subgroup of a compact group, containing the pro-{lean}`p` kernel is the same
+as having a {lean}`p`-group quotient. -/
 theorem proPKernel_le_iff_isPGroup_quotient {U : OpenNormalSubgroup G} :
     proPKernel p G ≤ U.toSubgroup ↔ IsPGroup p (G ⧸ U.toSubgroup) :=
   ⟨isPGroup_quotient_of_proPKernel_le, proPKernel_le⟩
 
-/-- **The maximal pro-`p` quotient is pro-`p`.** -/
+/-- *The maximal pro-{lean}`p` quotient is pro-{lean}`p`.* -/
 theorem isProP_maximalProPQuotient : IsProP p (maximalProPQuotient p G) := by
   refine isProP_iff.mpr fun M ↦ ?_
   let π : G →* maximalProPQuotient p G := maximalProPQuotient.mk p G
@@ -369,7 +382,7 @@ section UniversalProperty
 variable {P : Type v} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [CompactSpace P]
   [TotallyDisconnectedSpace P]
 
-/-- A continuous homomorphism to a profinite pro-`p` group kills the pro-`p` kernel. -/
+/-- A continuous homomorphism to a profinite pro-{lean}`p` group kills the pro-{lean}`p` kernel. -/
 theorem proPKernel_le_ker (hP : IsProP p P) (f : G →* P) (hf : Continuous f) :
     proPKernel p G ≤ f.ker := by
   intro x hx
@@ -378,40 +391,41 @@ theorem proPKernel_le_ker (hP : IsProP p P) (f : G →* P) (hf : Continuous f) :
   exact OpenNormalSubgroup.mem_comap.mp <| mem_proPKernel_iff.mp hx (V.comap f hf)
     ((isProP_iff.mp hP V).quotient_comap f)
 
-/-- The canonical factorisation of a continuous homomorphism to a profinite pro-`p` group
-through the maximal pro-`p` quotient. -/
+/-- The canonical factorisation of a continuous homomorphism to a profinite pro-{lean}`p` group
+through the maximal pro-{lean}`p` quotient. -/
 def maximalProPQuotient.lift (hP : IsProP p P) (f : G →* P) (hf : Continuous f) :
     maximalProPQuotient p G →* P :=
   QuotientGroup.lift (proPKernel p G) f fun _ hx ↦ proPKernel_le_ker hP f hf hx
 
-/-- The factorisation through the maximal pro-`p` quotient computes as `f` on classes. -/
+/-- The factorisation through the maximal pro-{lean}`p` quotient computes as {lean}`f` on classes.
+-/
 @[simp]
 theorem maximalProPQuotient.lift_mk (hP : IsProP p P) (f : G →* P) (hf : Continuous f) (x : G) :
     maximalProPQuotient.lift hP f hf (x : maximalProPQuotient p G) = f x := by
   rfl
 
-/-- The factorisation through the maximal pro-`p` quotient recovers `f`. -/
+/-- The factorisation through the maximal pro-{lean}`p` quotient recovers {lean}`f`. -/
 @[simp]
 theorem maximalProPQuotient.lift_comp_mk (hP : IsProP p P) (f : G →* P) (hf : Continuous f) :
     (maximalProPQuotient.lift hP f hf).comp (maximalProPQuotient.mk p G) = f := by
   ext x
   rfl
 
-/-- The factorisation through the maximal pro-`p` quotient is continuous. -/
+/-- The factorisation through the maximal pro-{lean}`p` quotient is continuous. -/
 theorem maximalProPQuotient.continuous_lift (hP : IsProP p P) (f : G →* P) (hf : Continuous f) :
     Continuous (maximalProPQuotient.lift hP f hf) :=
   (QuotientGroup.isQuotientMap_mk (proPKernel p G)).continuous_iff.mpr hf
 
-/-- The factorisation through the maximal pro-`p` quotient is the only homomorphism restricting
-to `f` along the quotient map. -/
+/-- The factorisation through the maximal pro-{lean}`p` quotient is the only homomorphism
+restricting to {lean}`f` along the quotient map. -/
 theorem maximalProPQuotient.lift_unique (hP : IsProP p P) (f : G →* P) (hf : Continuous f)
     {g : maximalProPQuotient p G →* P} (hg : ∀ x : G, g (maximalProPQuotient.mk p G x) = f x) :
     g = maximalProPQuotient.lift hP f hf := by
   ext x
   exact hg x
 
-/-- Naturality in the source: the factorisation of `f ∘ u` is the factorisation of `f`
-precomposed with the map induced by `u`. -/
+/-- Naturality in the source: the factorisation of $`f \circ u` is the factorisation of {lean}`f`
+precomposed with the map induced by {lean}`u`. -/
 theorem maximalProPQuotient.lift_comp_map {G' : Type w} [Group G'] [TopologicalSpace G']
     (hP : IsProP p P) (f : G →* P) (hf : Continuous f) (u : G' →* G) (hu : Continuous u) :
     (maximalProPQuotient.lift hP f hf).comp (maximalProPQuotient.map (p := p) u hu) =
@@ -419,8 +433,8 @@ theorem maximalProPQuotient.lift_comp_map {G' : Type w} [Group G'] [TopologicalS
   ext x
   rfl
 
-/-- Naturality in the target: postcomposing the factorisation of `f` with a continuous
-homomorphism of profinite pro-`p` groups gives the factorisation of the composite. -/
+/-- Naturality in the target: postcomposing the factorisation of {lean}`f` with a continuous
+homomorphism of profinite pro-{lean}`p` groups gives the factorisation of the composite. -/
 theorem maximalProPQuotient.comp_lift {Q : Type w} [Group Q] [TopologicalSpace Q]
     [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q] (hP : IsProP p P)
     (hQ : IsProP p Q) (f : G →* P) (hf : Continuous f) (v : P →* Q) (hv : Continuous v) :
@@ -429,8 +443,9 @@ theorem maximalProPQuotient.comp_lift {Q : Type w} [Group Q] [TopologicalSpace Q
   ext x
   rfl
 
-/-- **The universal property of the maximal pro-`p` quotient.** A continuous homomorphism to a
-profinite pro-`p` group factors uniquely and continuously through the canonical quotient map. -/
+/-- *The universal property of the maximal pro-{lean}`p` quotient.* A continuous homomorphism to a
+profinite pro-{lean}`p` group factors uniquely and continuously through the canonical quotient map.
+-/
 theorem existsUnique_continuousMonoidHom_maximalProPQuotient (hP : IsProP p P) (f : G →* P)
     (hf : Continuous f) :
     ∃! g : maximalProPQuotient p G →* P,
@@ -439,21 +454,21 @@ theorem existsUnique_continuousMonoidHom_maximalProPQuotient (hP : IsProP p P) (
     ⟨maximalProPQuotient.continuous_lift hP f hf, maximalProPQuotient.lift_mk hP f hf⟩,
     fun _ hg ↦ maximalProPQuotient.lift_unique hP f hf hg.2⟩
 
-/-- A topological group with no nontrivial `p`-group quotient by an open normal subgroup admits
-no nontrivial continuous homomorphism to a profinite pro-`p` group. -/
+/-- A topological group with no nontrivial {lean}`p`-group quotient by an open normal subgroup
+admits no nontrivial continuous homomorphism to a profinite pro-{lean}`p` group. -/
 theorem eq_one_of_proPKernel_eq_top (h : proPKernel p G = ⊤) (hP : IsProP p P) (f : G →* P)
     (hf : Continuous f) : f = 1 :=
   MonoidHom.ker_eq_top_iff.mp (top_le_iff.mp (h ▸ proPKernel_le_ker hP f hf))
 
 end UniversalProperty
 
-/-! ### Pro-`p` groups and idempotence -/
+/-! ### Pro-$`p` groups and idempotence -/
 
 section Idempotence
 
 variable [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- A profinite group is pro-`p` exactly when its pro-`p` kernel is trivial. -/
+/-- A profinite group is pro-{lean}`p` exactly when its pro-{lean}`p` kernel is trivial. -/
 theorem proPKernel_eq_bot_iff : proPKernel p G = ⊥ ↔ IsProP p G := by
   refine ⟨fun h ↦ isProP_iff.mpr fun U ↦
       isPGroup_quotient_of_proPKernel_le (h.trans_le bot_le), fun hG ↦ ?_⟩
@@ -461,12 +476,12 @@ theorem proPKernel_eq_bot_iff : proPKernel p G = ⊥ ↔ IsProP p G := by
   rw [← Subgroup.iInf_openNormalSubgroup_eq_bot (G := G)]
   exact le_iInf fun U ↦ proPKernel_le (isProP_iff.mp hG U)
 
-/-- The pro-`p` kernel of a profinite pro-`p` group is trivial. -/
+/-- The pro-{lean}`p` kernel of a profinite pro-{lean}`p` group is trivial. -/
 theorem IsProP.proPKernel_eq_bot (hG : IsProP p G) : proPKernel p G = ⊥ :=
   proPKernel_eq_bot_iff.mpr hG
 
-/-- The canonical continuous multiplicative equivalence from the maximal pro-`p` quotient of a
-profinite pro-`p` group to the group itself. -/
+/-- The canonical continuous multiplicative equivalence from the maximal pro-{lean}`p` quotient of a
+profinite pro-{lean}`p` group to the group itself. -/
 def maximalProPQuotient.equivOfIsProP (hG : IsProP p G) :
     maximalProPQuotient p G ≃ₜ* G :=
   ContinuousMulEquiv.mk
@@ -475,19 +490,19 @@ def maximalProPQuotient.equivOfIsProP (hG : IsProP p G) :
     ((QuotientGroup.isQuotientMap_mk (proPKernel p G)).continuous_iff.mpr continuous_id)
     (maximalProPQuotient.continuous_mk p G)
 
-/-- The canonical equivalence from a pro-`p` group's maximal pro-`p` quotient sends each class
-to its representative. -/
+/-- The canonical equivalence from a pro-{lean}`p` group's maximal pro-{lean}`p` quotient sends each
+class to its representative. -/
 @[simp]
 theorem maximalProPQuotient.equivOfIsProP_mk (hG : IsProP p G) (x : G) :
     maximalProPQuotient.equivOfIsProP hG (x : maximalProPQuotient p G) = x :=
   (rfl)
 
-/-- **Idempotence.** The pro-`p` kernel of a maximal pro-`p` quotient is trivial. -/
+/-- *Idempotence.* The pro-{lean}`p` kernel of a maximal pro-{lean}`p` quotient is trivial. -/
 theorem proPKernel_maximalProPQuotient_eq_bot :
     proPKernel p (maximalProPQuotient p G) = ⊥ :=
   proPKernel_eq_bot_iff.mpr isProP_maximalProPQuotient
 
-/-- **Idempotence.** Applying the maximal pro-`p` quotient construction twice gives a group
+/-- *Idempotence.* Applying the maximal pro-{lean}`p` quotient construction twice gives a group
 canonically continuously equivalent to applying it once. -/
 def maximalProPQuotient.idempotentEquiv :
     maximalProPQuotient p (maximalProPQuotient p G) ≃ₜ* maximalProPQuotient p G :=
@@ -502,16 +517,17 @@ theorem maximalProPQuotient.idempotentEquiv_mk (x : maximalProPQuotient p G) :
 
 end Idempotence
 
-/-! ### The pro-`p` kernel has no `p`-quotient -/
+/-! ### The pro-$`p` kernel has no $`p`-quotient -/
 
 section Kernel
 
 variable [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- **The pro-`p` kernel has no `p`-quotient.** The pro-`p` kernel of the pro-`p` kernel `N` of a
-profinite group is all of `N`. Equivalently, `N` has no nontrivial continuous finite `p`-group
-quotient (`TauCeti.proPKernel_eq_top_iff`), so every continuous homomorphism from `N` to a profinite
-pro-`p` group is trivial (`TauCeti.eq_one_of_proPKernel_eq_top`). -/
+/-- *The pro-{lean}`p` kernel has no {lean}`p`-quotient.* The pro-{lean}`p` kernel of the
+pro-{lean}`p` kernel $`N` of a profinite group is all of $`N`. Equivalently, $`N` has no nontrivial
+continuous finite {lean}`p`-group quotient ({name}`TauCeti.proPKernel_eq_top_iff`), so every
+continuous homomorphism from $`N` to a profinite pro-{lean}`p` group is trivial
+({name}`TauCeti.eq_one_of_proPKernel_eq_top`). -/
 @[simp]
 theorem proPKernel_proPKernel_eq_top : proPKernel p (proPKernel p G) = ⊤ := by
   set N := proPKernel p G
@@ -558,7 +574,8 @@ theorem proPKernel_proPKernel_eq_top : proPKernel p (proPKernel p G) = ⊤ := by
   obtain ⟨k, hk, hkx⟩ := hle x.property
   rwa [Subtype.ext hkx] at hk
 
-/-- The maximal pro-`p` quotient of the pro-`p` kernel of a profinite group is trivial. -/
+/-- The maximal pro-{lean}`p` quotient of the pro-{lean}`p` kernel of a profinite group is trivial.
+-/
 theorem maximalProPQuotient.subsingleton_proPKernel :
     Subsingleton (maximalProPQuotient p (proPKernel p G)) :=
   maximalProPQuotient.subsingleton_iff.mpr proPKernel_proPKernel_eq_top

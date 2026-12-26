@@ -7,48 +7,52 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open quotients of topological modules
 
-Let `π : X → Y` be an equivariant map which is an open quotient map (`IsOpenQuotientMap`): it is
-surjective, continuous and open, so `Y` carries the quotient topology of `X`. If the scalar
-multiplication on `X` is continuous, then so is the scalar multiplication on `Y`
-(`IsOpenQuotientMap.continuousSMul`), since its composite with the open quotient map `id × π` is
-continuous. Together with `IsOpenQuotientMap.isTopologicalAddGroup` (in
-`TauCeti.Topology.Algebra.Group.OpenQuotient`), this makes the target of an open quotient linear
-map out of a topological vector space a topological vector space.
+Let $`\pi : X \to Y` be an equivariant map which is an open quotient map
+({name}`IsOpenQuotientMap`): it is surjective, continuous and open, so $`Y` carries the quotient
+topology of $`X`. If the scalar multiplication on $`X` is continuous, then so is the scalar
+multiplication on $`Y` ({forward}`IsOpenQuotientMap.continuousSMul`), since its composite with the
+open quotient map $`id \times \pi` is continuous. Together with
+{name (scope := "TauCeti.Topology.Algebra.Group.OpenQuotient")}`IsOpenQuotientMap.isTopologicalAddGroup`
+(in {module -checked}`TauCeti.Topology.Algebra.Group.OpenQuotient`), this makes the target of an
+open quotient linear map out of a topological vector space a topological vector space.
 
 Local convexity passes to such targets as well: an open continuous linear map carries the convex
-neighbourhoods of `x` to convex neighbourhoods of its image, so the codomain of an open quotient
+neighbourhoods of $`x` to convex neighbourhoods of its image, so the codomain of an open quotient
 linear map out of a locally convex space is locally convex
-(`IsOpenQuotientMap.locallyConvexSpace`). The quotient map `E → E ⧸ S` by a submodule is an open
-quotient map, so **quotients of locally convex spaces are locally convex**
-(`Submodule.locallyConvexSpace_quotient`). This is the counterpart for quotients of Mathlib's
-`LocallyConvexSpace.induced` and of its instance for submodules.
+({forward}`IsOpenQuotientMap.locallyConvexSpace`). The quotient map $`E \to E / S` by a submodule is
+an open quotient map, so *quotients of locally convex spaces are locally convex*
+({forward}`Submodule.locallyConvexSpace_quotient`). This is the counterpart for quotients of
+Mathlib's {name}`LocallyConvexSpace.induced` and of its instance for submodules.
 
 These results identify the quotient topology of a topological vector space presented as a
 quotient, such as a cohomology space of closed forms modulo exact ones, as a locally convex
-vector topology, without first building the quotient module `E ⧸ S`.
+vector topology, without first building the quotient module $`E / S`.
 
 ## Main results
 
-* `IsOpenQuotientMap.continuousSMul`: the target of an open quotient equivariant map out of a
-  space with continuous scalar multiplication has continuous scalar multiplication.
-* `IsOpenQuotientMap.locallyConvexSpace`: the target of an open quotient linear map out of a
-  locally convex space is locally convex.
-* `Submodule.locallyConvexSpace_quotient`: the quotient of a locally convex topological module by
-  a submodule is locally convex.
+* {forward}`IsOpenQuotientMap.continuousSMul`: the target of an open quotient equivariant map out of
+  a space with continuous scalar multiplication has continuous scalar multiplication.
+* {forward}`IsOpenQuotientMap.locallyConvexSpace`: the target of an open quotient linear map out of
+  a locally convex space is locally convex.
+* {forward}`Submodule.locallyConvexSpace_quotient`: the quotient of a locally convex topological
+  module by a submodule is locally convex.
 -/
 
 public section
 
 open Filter Topology
 
-/-- **An open quotient preserves continuity of scalar multiplication.** If `f : X → Y` is an
-equivariant map that is an open quotient map and the scalar multiplication of `R` on `X` is
-continuous, then so is the scalar multiplication of `R` on `Y`, because its composite with the open
-quotient map `id × f` is continuous. -/
+/-- *An open quotient preserves continuity of scalar multiplication.* If $`f : X \to Y` is an
+equivariant map that is an open quotient map and the scalar multiplication of {lean}`R` on {lean}`X`
+is continuous, then so is the scalar multiplication of {lean}`R` on {lean}`Y`, because its composite
+with the open quotient map $`id \times f` is continuous. -/
 theorem IsOpenQuotientMap.continuousSMul {F R X Y : Type*} [TopologicalSpace R] [SMul R X]
     [TopologicalSpace X] [ContinuousSMul R X] [SMul R Y] [TopologicalSpace Y] [FunLike F X Y]
     [MulActionHomClass F R X Y] {f : F} (hf : IsOpenQuotientMap f) : ContinuousSMul R Y := by
@@ -56,8 +60,8 @@ theorem IsOpenQuotientMap.continuousSMul {F R X Y : Type*} [TopologicalSpace R] 
   rw [← (IsOpenQuotientMap.id.prodMap hf).continuous_comp_iff]
   exact hf.continuous.comp continuous_smul |>.congr fun p ↦ by simp
 
-/-- **An open quotient of a locally convex space is locally convex.** If `f : E →ₗ[𝕜] F` is an
-open quotient map and `E` is locally convex, then so is `F`: the images of the convex
+/-- *An open quotient of a locally convex space is locally convex.* If {lean}`f : E →ₗ[𝕜] F` is an
+open quotient map and {lean}`E` is locally convex, then so is {lean}`F`: the images of the convex
 neighbourhoods of a preimage of a point form a basis of its neighbourhoods. -/
 theorem IsOpenQuotientMap.locallyConvexSpace {𝕜 E F : Type*} [Semiring 𝕜] [PartialOrder 𝕜]
     [AddCommMonoid E] [Module 𝕜 E] [TopologicalSpace E] [LocallyConvexSpace 𝕜 E]
@@ -69,8 +73,8 @@ theorem IsOpenQuotientMap.locallyConvexSpace {𝕜 E F : Type*} [Semiring 𝕜] 
     (hf.continuous.continuousAt.preimage_mem_nhds hU)
   exact ⟨f '' S, hf.isOpenMap.image_mem_nhds hS, hSc.linear_image f, Set.image_subset_iff.2 hSU⟩
 
-/-- **Quotients of locally convex spaces are locally convex**: the quotient topology on `E ⧸ S`
-is locally convex for every submodule `S` of a locally convex topological module `E`. -/
+/-- *Quotients of locally convex spaces are locally convex*: the quotient topology on $`E / S`
+is locally convex for every submodule {lean}`S` of a locally convex topological module {lean}`E`. -/
 instance Submodule.locallyConvexSpace_quotient {𝕜 E : Type*} [Ring 𝕜] [PartialOrder 𝕜]
     [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [ContinuousAdd E]
     [LocallyConvexSpace 𝕜 E] (S : Submodule 𝕜 E) : LocallyConvexSpace 𝕜 (E ⧸ S) :=

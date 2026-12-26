@@ -7,27 +7,31 @@ module
 
 public import Mathlib.Topology.Algebra.Group.Units
 public import Mathlib.Topology.Connected.TotallyDisconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units of a totally disconnected monoid
 
-The coercion `Mˣ → M` is continuous and injective, so the group of units of a totally disconnected
-topological monoid is totally disconnected (`Units.instTotallyDisconnectedSpace`). For instance
-`GL n R = (Matrix n n R)ˣ` is totally disconnected when `R` is, since matrices over a totally
-disconnected space are.
+The coercion $`M^x \to M` is continuous and injective, so the group of units of a totally
+disconnected topological monoid is totally disconnected
+({forward}`Units.instTotallyDisconnectedSpace`). For instance
+$`\operatorname{GL}(n, R) = \operatorname{Matrix}(n, n, R)^\times` is totally disconnected when $`R`
+is, since matrices over a totally disconnected space are.
 
 Together with Mathlib's weak local compactness of a group of units and van Dantzig's theorem
-(`TauCeti.IsTopologicalGroup.nonarchimedeanGroup_of_weaklyLocallyCompactSpace`), this makes
-`GL n K` a nonarchimedean, indeed locally profinite, group for every nonarchimedean local field
-`K`: its compact open subgroups form a basis of neighbourhoods of `1`.
+({forward}`TauCeti.IsTopologicalGroup.nonarchimedeanGroup_of_weaklyLocallyCompactSpace`), this makes
+$`\operatorname{GL}(n, K)` a nonarchimedean, indeed locally profinite, group for every
+nonarchimedean local field $`K`: its compact open subgroups form a basis of neighbourhoods of $`1`.
 -/
 
 public section
 
 namespace Units
 
-/-- **The units of a totally disconnected monoid are totally disconnected**, since the coercion
-`Mˣ → M` is continuous and injective. -/
+/-- *The units of a totally disconnected monoid are totally disconnected*, since the coercion
+$`M^x \to M` is continuous and injective. -/
 instance instTotallyDisconnectedSpace {M : Type*} [Monoid M] [TopologicalSpace M]
     [TotallyDisconnectedSpace M] : TotallyDisconnectedSpace Mˣ :=
   ⟨isTotallyDisconnected_of_image Units.continuous_val.continuousOn Units.val_injective

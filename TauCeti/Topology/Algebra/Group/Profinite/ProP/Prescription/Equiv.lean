@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Prescription.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prescription property under topological isomorphisms
 
-The twisted coefficient system `I(χ)/pⁱ` and the prescription property of a continuous
-`p`-adic character are intrinsic to the source topological group.  If `e : H ≃ₜ* G`, then
-pullback along `e` identifies `I(χ)/pⁱ` with `I(χ ∘ e)/pⁱ`, compatibly with the
-reductions between levels (at the coefficient level any continuous homomorphism `H →ₜ* G`
-suffices).  The resulting equivalences on explicit continuous `H¹` show that
-`χ` has the prescription property exactly when `χ ∘ e` does.
+The twisted coefficient system $`I(\chi)/p^i` and the prescription property of a continuous
+$`p`-adic character are intrinsic to the source topological group. If $`e` is an isomorphism of
+topological groups from $`H` to $`G`, then pullback along $`e` identifies $`I(\chi)/p^i` with
+$`I(\chi \circ e)/p^i`, compatibly with the reductions between levels (at the coefficient level any
+continuous homomorphism from $`H` to $`G` suffices). The resulting equivalences on explicit
+continuous $`H^1` show that $`\chi` has the prescription property exactly when $`\chi \circ e` does.
 
 This transport is the naturality input needed to define the canonical character of a Demushkin
 group using any of its normal-form presentations: uniqueness makes the transported character
@@ -23,28 +26,30 @@ independent of the chosen presentation.
 
 ## Main results
 
-* `TauCeti.ZModTwist.compEquiv`: the coefficient equivalence
-  `I(χ)/pⁱ ≃ I(χ ∘ f)/pⁱ` for a continuous homomorphism `f : H →ₜ* G`.
-* `TauCeti.ZModTwist.subgroupSubtypeHom`: for a subgroup `U ≤ G`, the same equivalence along the
-  inclusion of `U`, as a bijective `U`-equivariant homomorphism `I(χ)/pⁱ →+[U] I(χ|_U)/pⁱ`, where
-  `U` acts on `I(χ)/pⁱ` through the inclusion.
-* `TauCeti.ZModTwist.explicitH1CompEquiv`: the induced equivalence on explicit continuous `H¹`.
-* `TauCeti.HasPrescriptionProperty.comp_equiv`: pullback along a topological group isomorphism
-  preserves the prescription property.
-* `TauCeti.hasPrescriptionProperty_comp_equiv_iff`: the corresponding equivalence.
+* {forward}`TauCeti.ZModTwist.compEquiv`: the coefficient equivalence
+  $`I(\chi)/p^i \simeq I(\chi \circ f)/p^i` for a continuous homomorphism $`f` from $`H` to $`G`.
+* {forward}`TauCeti.ZModTwist.subgroupSubtypeHom`: for a subgroup $`U \le G`, the same equivalence
+  along the inclusion of $`U`, as a bijective $`U`-equivariant homomorphism
+  from $`I(\chi)/p^i` to $`I(\chi|_U)/p^i`, where $`U` acts on $`I(\chi)/p^i` through the inclusion.
+* {forward}`TauCeti.ZModTwist.explicitH1CompEquiv`: the induced equivalence on explicit continuous
+  $`H^1`.
+* {forward}`TauCeti.HasPrescriptionProperty.comp_equiv`: pullback along a topological group
+  isomorphism preserves the prescription property.
+* {forward}`TauCeti.hasPrescriptionProperty_comp_equiv_iff`: the corresponding equivalence.
 
 ## Reduction compatibility
 
-`TauCeti.ZModTwist.explicitH1CompEquiv_reduce` states that the equivalences on `H¹` commute
-with every reduction map `I(χ)/pⁱ → I(χ)/pʲ`.  Thus they identify the images of the reduction
-maps, so the prescription property is unchanged by pullback along a topological isomorphism.
-The related functoriality API is `TauCeti.ContCohomology.explicitMap1Equiv`,
-`TauCeti.ContCohomology.explicitMap1_comp`, `TauCeti.ContCohomology.explicitMap1_congr_of_eq`,
-and `TauCeti.ContCohomology.explicitCoeff1_eq_explicitMap1`.
+{forward}`TauCeti.ZModTwist.explicitH1CompEquiv_reduce` states that the equivalences on $`H^1`
+commute with every reduction map $`I(\chi)/p^i \to I(\chi)/p^j`. Thus they identify the images of
+the reduction maps, so the prescription property is unchanged by pullback along a topological
+isomorphism. The related functoriality API is {name}`TauCeti.ContCohomology.explicitMap1Equiv`,
+{name}`TauCeti.ContCohomology.explicitMap1_comp`,
+{name}`TauCeti.ContCohomology.explicitMap1_congr_of_eq`, and
+{name}`TauCeti.ContCohomology.explicitCoeff1_eq_explicitMap1`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Proposition 6 and Theorem 4.
 -/
 
@@ -74,8 +79,8 @@ private theorem reduce_toAddMonoidHom_smul (χ : G →ₜ* ℤ_[p]ˣ) {i j : ℕ
   simp only [reduce_toAddMonoidHom_apply, val_reduce, val_smul, map_mul]
   rw [castHom_charScalar χ h g]
 
-/-- Pullback along a continuous group homomorphism `f` identifies the twisted coefficient modules
-for `χ` and `χ ∘ f`.  On residue classes this is the identity. -/
+/-- Pullback along a continuous group homomorphism {lean}`f` identifies the twisted coefficient
+modules for {lean}`χ` and $`\chi \circ f`. On residue classes this is the identity. -/
 noncomputable def compEquiv (f : H →ₜ* G) (χ : G →ₜ* ℤ_[p]ˣ) (i : ℕ) :
     ZModTwist χ i ≃+ ZModTwist (χ.comp f) i where
   toFun x := ⟨x.val⟩
@@ -112,12 +117,12 @@ theorem compEquiv_reduce (f : H →ₜ* G) (χ : G →ₜ* ℤ_[p]ˣ) {i j : ℕ
   apply ZModTwist.ext
   simp only [compEquiv_apply, val_reduce]
 
-/-- Pullback along the inclusion of a subgroup `U ≤ G`, as a `U`-equivariant homomorphism
-`I(χ)/pⁱ →+[U] I(χ|_U)/pⁱ`, where `U` acts on `I(χ)/pⁱ` through the inclusion. The underlying map is
-`compEquiv (ContinuousMonoidHom.subgroupSubtype U) χ i`, the identity on residue classes
-(`val_subgroupSubtypeHom`), so it is bijective (`subgroupSubtypeHom_bijective`). It is recorded as
-an equivariant homomorphism because that is the form in which the coefficient maps of continuous
-cohomology consume it. -/
+/-- Pullback along the inclusion of a subgroup $`U \le G`, as a {lean}`U`-equivariant homomorphism
+from $`I(\chi)/p^i` to $`I(\chi|_U)/p^i`, where {lean}`U` acts on $`I(\chi)/p^i` through the
+inclusion. The underlying map is {lean}`compEquiv (ContinuousMonoidHom.subgroupSubtype U) χ i`, the
+identity on residue classes ({forward}`val_subgroupSubtypeHom`), so it is bijective
+({forward}`subgroupSubtypeHom_bijective`). It is recorded as an equivariant homomorphism because
+that is the form in which the coefficient maps of continuous cohomology consume it. -/
 noncomputable def subgroupSubtypeHom (U : Subgroup G) (χ : G →ₜ* ℤ_[p]ˣ) (i : ℕ) :
     ZModTwist χ i →+[U] ZModTwist (χ.comp (ContinuousMonoidHom.subgroupSubtype U)) i where
   toFun := compEquiv (ContinuousMonoidHom.subgroupSubtype U) χ i
@@ -141,7 +146,7 @@ private theorem compEquiv_toAddMonoidHom_smul (f : H →ₜ* G) (χ : G →ₜ* 
     (compEquiv f χ i).toAddMonoidHom (f h • x) = h • (compEquiv f χ i).toAddMonoidHom x :=
   compEquiv_smul f χ i h x
 
-/-- Pullback along a topological group isomorphism identifies explicit continuous `H¹` with
+/-- Pullback along a topological group isomorphism identifies explicit continuous $`H^1` with
 twisted coefficients. -/
 noncomputable def explicitH1CompEquiv (e : H ≃ₜ* G) (χ : G →ₜ* ℤ_[p]ˣ) (i : ℕ) :
     H1 G (ZModTwist χ i) ≃+ H1 H (ZModTwist (χ.comp e.toContinuousMonoidHom) i) :=
@@ -150,8 +155,8 @@ noncomputable def explicitH1CompEquiv (e : H ≃ₜ* G) (χ : G →ₜ* ℤ_[p]�
     continuous_of_discreteTopology continuous_of_discreteTopology
     (compEquiv_smul e.toContinuousMonoidHom χ i)
 
-/-- The equivalence on explicit continuous `H¹` is pullback along the topological group
-isomorphism and the coefficient equivalence `ZModTwist.compEquiv`. -/
+/-- The equivalence on explicit continuous $`H^1` is pullback along the topological group
+isomorphism and the coefficient equivalence {name}`ZModTwist.compEquiv`. -/
 @[simp]
 theorem explicitH1CompEquiv_apply (e : H ≃ₜ* G) (χ : G →ₜ* ℤ_[p]ˣ) (i : ℕ)
     (x : H1 G (ZModTwist χ i)) :
@@ -165,7 +170,7 @@ theorem explicitH1CompEquiv_apply (e : H ≃ₜ* G) (χ : G →ₜ* ℤ_[p]ˣ) (
     continuous_of_discreteTopology continuous_of_discreteTopology
     (compEquiv_smul e.toContinuousMonoidHom χ i) x
 
-/-- The additive homomorphism underlying `explicitH1CompEquiv` is the compatible-pair pullback
+/-- The additive homomorphism underlying {name}`explicitH1CompEquiv` is the compatible-pair pullback
 map used to define it. -/
 private theorem explicitH1CompEquiv_toAddMonoidHom (e : H ≃ₜ* G)
     (χ : G →ₜ* ℤ_[p]ˣ) (i : ℕ) :
@@ -184,8 +189,8 @@ private theorem reduce_toAddMonoidHom_smul_id (χ : G →ₜ* ℤ_[p]ˣ) {i j : 
       g • (reduce χ h).toAddMonoidHom m := by
   simpa only [ContinuousMonoidHom.coe_id, id_eq] using reduce_toAddMonoidHom_smul χ h g m
 
-/-- The reduction map between levels of the twisted coefficient system, as a map on explicit `H¹`,
-is the functorial map for the identity of `G` and the reduction on coefficients. -/
+/-- The reduction map between levels of the twisted coefficient system, as a map on explicit $`H^1`,
+is the functorial map for the identity of {lean}`G` and the reduction on coefficients. -/
 private theorem explicitCoeff1_reduce_eq_explicitMap1 (χ : G →ₜ* ℤ_[p]ˣ) {i j : ℕ} (h : j ≤ i) :
     explicitCoeff1 G (ZModTwist χ i) (reduce χ h) continuous_of_discreteTopology =
       explicitMap1 G (ZModTwist χ i) G (ZModTwist χ j) (ContinuousMonoidHom.id G)
@@ -194,7 +199,7 @@ private theorem explicitCoeff1_reduce_eq_explicitMap1 (χ : G →ₜ* ℤ_[p]ˣ)
   rw [explicitCoeff1_eq_explicitMap1]
   apply explicitMap1_congr_of_eq <;> rfl
 
-/-- The equivalences on explicit continuous `H¹` commute with reduction between the levels of
+/-- The equivalences on explicit continuous $`H^1` commute with reduction between the levels of
 the twisted coefficient system. -/
 theorem explicitH1CompEquiv_reduce (e : H ≃ₜ* G) (χ : G →ₜ* ℤ_[p]ˣ) {i j : ℕ}
     (h : j ≤ i) (x : H1 G (ZModTwist χ i)) :

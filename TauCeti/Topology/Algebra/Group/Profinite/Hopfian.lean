@@ -8,50 +8,53 @@ module
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.TopologicallyFinitelyGenerated
 public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topologically finitely generated profinite groups are Hopfian
 
-A group is *Hopfian* when every surjective endomorphism of it is injective. A profinite group
-that is topologically finitely generated is Hopfian in the continuous sense: a continuous
-surjective `f : G →* G` is automatically a topological automorphism.
+A group is _Hopfian_ when every surjective endomorphism of it is injective. A profinite group that
+is topologically finitely generated is Hopfian in the continuous sense: a continuous surjective
+$`f`, a {name}`MonoidHom` from $`G` to itself, is automatically a topological automorphism.
 
-The proof is a counting argument on the open subgroups. Pulling back along a continuous
-surjection preserves the index of a subgroup and is injective, so it restricts to an injective
-self-map of the open subgroups of any fixed index; finite generation makes each of those sets
-finite (`TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq`), so the
-restriction is a bijection and every open subgroup of `G` is a preimage `f ⁻¹' V`. Any such
-preimage contains `ker f`, and in a profinite group the open subgroups intersect in the trivial
-subgroup, so `ker f` is trivial. A continuous bijection of compact Hausdorff groups is a
+The proof is a counting argument on the open subgroups. Pulling back along a continuous surjection
+preserves the index of a subgroup and is injective, so it restricts to an injective self-map of the
+open subgroups of any fixed index; finite generation makes each of those sets finite
+({name}`TauCeti.IsTopologicallyFinitelyGenerated.finite_openSubgroup_index_eq`), so the restriction
+is a bijection and every open subgroup of $`G` is a preimage {forward_lean}`f ⁻¹' V`. Any such
+preimage contains $`\ker f`, and in a profinite group the open subgroups intersect in the trivial
+subgroup, so $`\ker f` is trivial. A continuous bijection of compact Hausdorff groups is a
 topological isomorphism, which upgrades injectivity to
-`TauCeti.IsTopologicallyFinitelyGenerated.continuousMulEquivOfSurjective`.
+{forward}`TauCeti.IsTopologicallyFinitelyGenerated.continuousMulEquivOfSurjective`.
 
 ## Sharpness
 
-Finite generation cannot be dropped: on `G = ∏_{i : ℕ} F` with `F` a nontrivial finite group
-the shift `(x₀, x₁, …) ↦ (x₁, x₂, …)` is a continuous surjective endomorphism with nontrivial
-kernel.
+Finite generation cannot be dropped: on $`G = \prod_{i : \mathbb{N}} F` with $`F` a nontrivial
+finite group the shift $`(x_0, x_1, \ldots) \mapsto (x_1, x_2, \ldots)` is a continuous surjective
+endomorphism with nontrivial kernel.
 
-There is no co-Hopfian counterpart: the converse implication, that a continuous *injective*
-endomorphism is surjective, is false even for `G = ℤ_p`, where multiplication by `p` is injective
-and not surjective.
+There is no co-Hopfian counterpart: the converse implication, that a continuous _injective_
+endomorphism is surjective, is false even for $`G = \mathbb{Z}_p`, where multiplication by $`p` is
+injective and not surjective.
 
 ## Main results
 
-* `TauCeti.IsTopologicallyFinitelyGenerated.ker_eq_bot_of_surjective`: a continuous surjective
-  endomorphism of a topologically finitely generated profinite group has trivial kernel.
-* `TauCeti.IsTopologicallyFinitelyGenerated.injective_of_surjective`: such an endomorphism is
-  injective (the Hopf property).
-* `TauCeti.IsTopologicallyFinitelyGenerated.bijective_of_surjective`: such an endomorphism is
-  bijective.
-* `TauCeti.IsTopologicallyFinitelyGenerated.bijective_of_surjective_of_surjective`: a continuous
-  surjection out of such a group that admits a continuous surjection back is bijective.
-* `TauCeti.IsTopologicallyFinitelyGenerated.continuousMulEquivOfSurjective`: it is a
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.ker_eq_bot_of_surjective`: a continuous
+  surjective endomorphism of a topologically finitely generated profinite group has trivial kernel.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.injective_of_surjective`: such an endomorphism
+  is injective (the Hopf property).
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.bijective_of_surjective`: such an endomorphism
+  is bijective.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.bijective_of_surjective_of_surjective`: a
+  continuous surjection out of such a group that admits a continuous surjection back is bijective.
+* {forward}`TauCeti.IsTopologicallyFinitelyGenerated.continuousMulEquivOfSurjective`: it is a
   topological automorphism.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Proposition 2.5.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Proposition 2.5.2.
 -/
 
 public section
@@ -63,8 +66,8 @@ namespace IsTopologicallyFinitelyGenerated
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   [TotallyDisconnectedSpace G] {f : G →* G}
 
-/-- **A continuous surjective endomorphism of a topologically finitely generated profinite group
-has trivial kernel.** -/
+/-- *A continuous surjective endomorphism of a topologically finitely generated profinite group
+has trivial kernel.* -/
 theorem ker_eq_bot_of_surjective (hG : IsTopologicallyFinitelyGenerated G) (hf : Continuous f)
     (hsurj : Function.Surjective f) : f.ker = ⊥ := by
   refine le_bot_iff.mp ?_
@@ -76,7 +79,7 @@ theorem ker_eq_bot_of_surjective (hG : IsTopologicallyFinitelyGenerated G) (hf :
     simp [MonoidHom.mem_ker.mp hx]
   exact hV ▸ hxV
 
-/-- **Topologically finitely generated profinite groups are Hopfian.** A continuous surjective
+/-- *Topologically finitely generated profinite groups are Hopfian.* A continuous surjective
 endomorphism of such a group is injective. -/
 theorem injective_of_surjective (hG : IsTopologicallyFinitelyGenerated G) (hf : Continuous f)
     (hsurj : Function.Surjective f) : Function.Injective f :=
@@ -88,9 +91,9 @@ theorem bijective_of_surjective (hG : IsTopologicallyFinitelyGenerated G) (hf : 
     (hsurj : Function.Surjective f) : Function.Bijective f :=
   ⟨hG.injective_of_surjective hf hsurj, hsurj⟩
 
-/-- **Continuous surjections in both directions are bijective.** If `G` is a topologically
-finitely generated profinite group and `φ : G →* H`, `ψ : H →* G` are continuous surjections,
-then `φ` is bijective. -/
+/-- *Continuous surjections in both directions are bijective.* If {lean}`G` is a topologically
+finitely generated profinite group and {lean}`φ : G →* H`, {lean}`ψ : H →* G` are continuous
+surjections, then {lean}`φ` is bijective. -/
 theorem bijective_of_surjective_of_surjective {H : Type*} [Group H] [TopologicalSpace H]
     (hG : IsTopologicallyFinitelyGenerated G) {φ : G →* H} {ψ : H →* G} (hφ : Continuous φ)
     (hφs : Function.Surjective φ) (hψ : Continuous ψ) (hψs : Function.Surjective ψ) :

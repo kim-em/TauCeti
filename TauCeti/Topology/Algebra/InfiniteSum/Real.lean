@@ -16,104 +16,115 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Tactic.Ring
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.NatInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real summability, finite repetitions, unbounded weights, and tails of nonnegative series
 
-A summable real sequence `a` remains summable after multiplication by suitable weights
-`c n ≥ 1` tending to infinity: no summable sequence decays at a slowest possible rate. This is
-the standard device for rescaling an absolutely convergent series of products `x n * y n` so that
-one factor tends to zero while the other stays absolutely summable.
+A summable real sequence $`a` remains summable after multiplication by suitable weights $`c n \ge 1`
+tending to infinity: no summable sequence decays at a slowest possible rate. This is the standard
+device for rescaling an absolutely convergent series of products $`x(n) \cdot y(n)` so that one
+factor tends to zero while the other stays absolutely summable.
 
-The weights count the blocks into which the tails of `|a|` are cut: `c n` is one more than the
-number of indices `k` with `N k ≤ n`, where the tail of `|a|` beyond `N k` is at most `2⁻ᵏ`.
+The weights count the blocks into which the tails of $`|a|` are cut: $`c(n)` is one more than the
+number of indices $`k` with $`N k \le n`, where the tail of $`|a|` beyond $`N(k)` is at most
+$`2^{-k}`.
 
 Natural multiplicities can also be expressed by repeating each nonnegative real term
 through a finite fiber. Summability of the repeated family is equivalent to summability of
 the original family weighted by those multiplicities.
 
-A sum of two nonnegative real families is summable exactly when both are, so for nonnegative
-`μ` and `ν` the weights `μᵢ + νⱼ + 1` are square summable against a family exactly when `μᵢ + 1`
-and `νⱼ + 1` both are. If `x n + ∑_{i<n} z i` converges for nonnegative sequences `x` and `z`,
-then so do `x` and `∑ z`. A summable real family times a bounded one is summable, so a
-summable real family is square summable. Mixing families `ν i`, each nonnegative and summing
-to one, with nonnegative weights `a i` summing to `A` gives a family summing to `A`.
+A sum of two nonnegative real families is summable exactly when both are, so for nonnegative $`\mu`
+and $`\nu` the weights $`\mu_i + \nu_j + 1` are square summable against a family exactly when
+$`\mu_i + 1` and $`\nu_j + 1` both are. If $`x n + \sum_{i<n} z i` converges for nonnegative
+sequences $`x` and $`z`, then so do $`x` and $`\sum z`. A summable real family times a bounded one
+is summable, so a summable real family is square summable. Mixing families $`\nu i`, each
+nonnegative and summing to one, with nonnegative weights $`a(i)` summing to $`A` gives a family
+summing to $`A`.
 
 Capping a summable real family by eventually nonnegative values keeps it summable, and the
 positive parts of the differences sum to the uncapped sum minus the sum of the minima.
 
-A square-summable real family is eventually small: `b i * C ≤ 1` for all but finitely many
-`i`, for any fixed real `C`.
+A square-summable real family is eventually small: $`b(i) \cdot C \le 1` for all but finitely many
+$`i`, for any fixed real $`C`.
 
-Countably many continuous real functions on a `σ`-compact space admit positive weights making
+Countably many continuous real functions on a $`\sigma`-compact space admit positive weights making
 their weighted series summable at every point.
 
-A series of real functions monotone on `[a, b]` that converges at `a` and at `b` converges at
-every point of `[a, b]`, and its remainders `∑' i, f i x - ∑ i ∈ s, f i x` are monotone on
-`[a, b]`.
+A series of real functions monotone on $`[a, b]` that converges at $`a` and at $`b` converges at
+every point of $`[a, b]`, and its remainders $`\sum_i f(i, x) - \sum_{i \in s} f(i, x)` are monotone
+on $`[a, b]`.
 
-The tails `∑_{m > n} a m` of a nonnegative summable sequence decrease, and satisfy a discrete
+The tails $`\sum_{m > n} a m` of a nonnegative summable sequence decrease, and satisfy a discrete
 analogue of the power-rule integral identity for tails.
 
 The finite binomial expansion is also expressed as an infinite sum over the natural numbers
-(`TauCeti.hasSum_choose_mul_pow_mul_pow`). For `x, s ≥ 0`, it equates the summability of the
-double series `∑ (n choose k) aₙ x^(n-k) sᵏ` with that of `∑ aₙ (x + s)ⁿ`.
+({forward}`TauCeti.hasSum_choose_mul_pow_mul_pow`). For $`x, s \ge 0`, it equates the summability of
+the double series $`\sum \binom{n}{k} a_n x^{n-k} s^k` with that of $`\sum a_n (x + s)^n`.
 
 ## Main results
 
-* `Summable.exists_tendsto_atTop_summable_mul`: weights `c n ≥ 1` with `c n → ∞` and
-  `∑ n, c n * a n` summable.
-* `Summable.mul_of_abs_le`: a summable family times a bounded family is summable.
-* `Summable.sq`: a summable family is square summable.
-* `Summable.min_of_eventually_nonneg`, `Summable.tsum_max_sub_zero_eq`: capping a summable
-  family by eventually nonnegative values keeps it summable, and the positive parts of
-  `f i - c i` sum to `∑' i, f i - ∑' i, min (f i) (c i)`.
-* `Antitone.tendsto_zero_of_summable_mul`: an antitone sequence `b` with `∑ a n * b n`
-  convergent and `∑ a n` divergent tends to zero.
-* `Summable.prod_mul_of_hasSum_one`, `HasSum.tsum_mul_of_hasSum_one`: mixing nonnegative
-  families `ν i` summing to one with nonnegative summable weights `a i` gives a summable family
-  on the product, and the mixture `∑' i, a i * ν i m` sums to `∑' i, a i`.
-* `TauCeti.exists_pos_forall_summable_mul`: positive weights `c i` making `∑' i, c i * F i x`
-  summable everywhere, for countably many continuous real functions `F i` on a `σ`-compact space.
-* `TauCeti.summable_of_monotoneOn_Icc`: a series of functions monotone on `[a, b]` that
-  converges at `a` and at `b` converges on `[a, b]`.
-* `TauCeti.monotoneOn_tsum_sub_sum`: the remainders of such a series are monotone on `[a, b]`.
-* `Summable.antitone_tsum_Ioi`: the tails `∑_{m > n} a m` of a nonnegative summable sequence
-  decrease with `n`.
-* `Summable.mul_pow_tsum_Ioi`: the sequence `a m * (∑_{j > m} a j) ^ k` is summable for a
-  nonnegative summable sequence `a`.
-* `Summable.tsum_Ioi_mul_pow_tsum_Ioi_le`: the estimate
-  `∑_{m > n} a m * (∑_{j > m} a j) ^ k ≤ (∑_{m > n} a m) ^ (k + 1) / (k + 1)` for a nonnegative
-  summable sequence `a`, the discrete counterpart of `∫_x^∞ a Ψ ^ k = Ψ x ^ (k + 1) / (k + 1)` for
-  `Ψ x = ∫_x^∞ a`.
-* `TauCeti.summable_add_iff_of_nonneg`: a sum of two nonnegative families is summable exactly
-  when both are.
-* `TauCeti.summable_and_tendsto_of_tendsto_add_sum`: if `x n, z i ≥ 0` and
-  `x n + ∑_{i<n} z i` converges, then `z` is summable and `x` converges.
-* `TauCeti.summable_mul_pow_of_le`: weighted powers with nonnegative real weights stay summable
-  when the nonnegative radius decreases.
-* `TauCeti.summable_sigma_fin_iff`: repeating each nonnegative term `m i` times is summable
-  exactly when `∑ i, m i * a i` is.
-* `TauCeti.eventually_mul_le_one_of_summable_sq`: a square-summable family eventually satisfies
-  `b i * C ≤ 1`.
-* `Filter.Tendsto.exists_summable_mul_div_pow`: if `r : ι → ℝ` tends to infinity along
-  `Filter.cofinite`, then for any natural multiplicities `m : ι → ℕ` there exist exponents
-  `p : ι → ℕ` such that `∑' i, m i * (R / r i) ^ (p i + 1) < ∞` for every `R > 0`.
-* `TauCeti.summable_pow_natAbs`, `TauCeti.tsum_pow_natAbs`,
-  `TauCeti.tsum_ite_eq_zero_pow_natAbs`, `TauCeti.tendsto_tsum_ite_eq_zero_pow_natAbs`: summability,
-  sum `(1 + r) * (1 - r)⁻¹`, nonzero-mode sum `2 * (r * (1 - r)⁻¹)`, and limit along `𝓝[≥] 0` of
-  the bilateral geometric series `r ^ k.natAbs` on `ℤ` for `0 ≤ r < 1`.
-* `TauCeti.tsum_neg_one_pow_div_factorial_mul_descFactorial`: the alternating series of the
-  falling factorials of `a`, `∑ₖ (-1)ᵏ a (a - 1) ⋯ (a - k + 1) / k!`, is `1` if `a = 0` and `0`
-  otherwise.
-* `TauCeti.cauchySeq_of_eventually_dist_le_of_summable`: a sequence whose steps are eventually
-  bounded by a summable sequence is Cauchy.
-* `TauCeti.summable_and_tsum_le_of_shell_bounds`: a nonnegative family whose shells have partial
-  sums bounded by a summable sequence is summable, with total at most the sum of the bounds.
+* {forward}`Summable.exists_tendsto_atTop_summable_mul`: weights $`c n \ge 1` with $`c n \to \infty`
+  and $`\sum_n c(n) \cdot a(n)` summable.
+* {forward}`Summable.mul_of_abs_le`: a summable family times a bounded family is summable.
+* {forward}`Summable.sq`: a summable family is square summable.
+* {forward}`Summable.min_of_eventually_nonneg`, {forward}`Summable.tsum_max_sub_zero_eq`: capping a
+  summable family by eventually nonnegative values keeps it summable, and the positive parts of
+  $`f(i) - c(i)` sum to $`\sum_i f(i) - \sum_i \min(f(i), c(i))`.
+* {forward}`Antitone.tendsto_zero_of_summable_mul`: an antitone sequence $`b` with
+  $`\sum a(n) \cdot b(n)` convergent and $`\sum a(n)` divergent tends to zero.
+* {forward}`Summable.prod_mul_of_hasSum_one`, {forward}`HasSum.tsum_mul_of_hasSum_one`: mixing
+  nonnegative families $`\nu i` summing to one with nonnegative summable weights $`a(i)` gives a
+  summable family on the product, and the mixture $`\sum_i a(i) \cdot \nu(i, m)` sums to
+  $`\sum_i a(i)`.
+* {forward}`TauCeti.exists_pos_forall_summable_mul`: positive weights $`c(i)` making
+  $`\sum_i c(i) \cdot F(i, x)` summable everywhere, for countably many continuous real functions
+  $`F(i)` on a $`\sigma`-compact space.
+* {forward}`TauCeti.summable_of_monotoneOn_Icc`: a series of functions monotone on $`[a, b]` that
+  converges at $`a` and at $`b` converges on $`[a, b]`.
+* {forward}`TauCeti.monotoneOn_tsum_sub_sum`: the remainders of such a series are monotone on
+  $`[a, b]`.
+* {forward}`Summable.antitone_tsum_Ioi`: the tails $`\sum_{m > n} a m` of a nonnegative summable
+  sequence decrease with $`n`.
+* {forward}`Summable.mul_pow_tsum_Ioi`: the sequence $`a(m) \cdot (\sum_{j > m} a(j))^k` is summable
+  for a nonnegative summable sequence $`a`.
+* {forward}`Summable.tsum_Ioi_mul_pow_tsum_Ioi_le`: the estimate
+  $`\sum_{m > n} a(m) \cdot (\sum_{j > m} a(j))^k \le (\sum_{m > n} a(m))^{k + 1} / (k + 1)` for a
+  nonnegative summable sequence $`a`, the discrete counterpart of
+  $`\int_x^{\infty} a \Psi^k = \Psi x^{k + 1} / (k + 1)` for $`\Psi x = \int_x^{\infty} a`.
+* {forward}`TauCeti.summable_add_iff_of_nonneg`: a sum of two nonnegative families is summable
+  exactly when both are.
+* {forward}`TauCeti.summable_and_tendsto_of_tendsto_add_sum`: if $`x n, z i \ge 0` and
+  $`x n + \sum_{i<n} z i` converges, then $`z` is summable and $`x` converges.
+* {forward}`TauCeti.summable_mul_pow_of_le`: weighted powers with nonnegative real weights stay
+  summable when the nonnegative radius decreases.
+* {forward}`TauCeti.summable_sigma_fin_iff`: repeating each nonnegative term $`m(i)` times is
+  summable exactly when $`\sum_i m(i) \cdot a(i)` is.
+* {forward}`TauCeti.eventually_mul_le_one_of_summable_sq`: a square-summable family eventually
+  satisfies $`b(i) \cdot C \le 1`.
+* {forward}`Filter.Tendsto.exists_summable_mul_div_pow`: if $`r : \iota \to \mathbb{R}` tends to
+  infinity along {name}`Filter.cofinite`, then for any natural multiplicities
+  $`m : \iota \to \mathbb{N}` there exist exponents $`p : \iota \to \mathbb{N}` such that
+  $`\sum_i m(i) \cdot (R / r(i))^{p(i) + 1} < \infty` for every $`R > 0`.
+* {forward}`TauCeti.summable_pow_natAbs`, {forward}`TauCeti.tsum_pow_natAbs`,
+  {forward}`TauCeti.tsum_ite_eq_zero_pow_natAbs`,
+  {forward}`TauCeti.tendsto_tsum_ite_eq_zero_pow_natAbs`: summability, sum
+  $`(1 + r) \cdot (1 - r)^{-1}`, nonzero-mode sum $`2 \cdot (r \cdot (1 - r)^{-1})`, and limit along
+  $`\mathcal{N}[\ge] 0` of the bilateral geometric series $`r^{|k|}` on $`\mathbb{Z}` for
+  $`0 \le r < 1`.
+* {forward}`TauCeti.tsum_neg_one_pow_div_factorial_mul_descFactorial`: the alternating series of the
+  falling factorials of $`a`, $`\sum_k (-1)^k a (a - 1) \cdots (a - k + 1) / k!`, is $`1` if
+  $`a = 0` and $`0` otherwise.
+* {forward}`TauCeti.cauchySeq_of_eventually_dist_le_of_summable`: a sequence whose steps are
+  eventually bounded by a summable sequence is Cauchy.
+* {forward}`TauCeti.summable_and_tsum_le_of_shell_bounds`: a nonnegative family whose shells have
+  partial sums bounded by a summable sequence is summable, with total at most the sum of the bounds.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill, 1987, Theorem 15.9 (indexed
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw-Hill, 1987, Theorem 15.9 (indexed
   geometric-tail exponent selection for Weierstrass canonical products).
 -/
 
@@ -122,8 +133,8 @@ public section
 open Filter Finset
 open scoped Topology NNReal
 
-/-- The weights `1 + #{k ≤ n | N k ≤ n}` tend to infinity along a strictly increasing sequence
-of cut points `N`. -/
+/-- The weights $`1 + \#\{k \le n \mid N(k) \le n\}` tend to infinity along a strictly increasing
+sequence of cut points {lean}`N`. -/
 private lemma tendsto_one_add_sum_ite {N : ℕ → ℕ} (hN : StrictMono N) :
     Tendsto (fun n ↦ 1 + ∑ k ∈ range (n + 1), if N k ≤ n then (1 : ℝ) else 0) atTop atTop := by
   refine tendsto_atTop_atTop.2 fun r ↦ ⟨N ⌈r⌉₊, fun n hn ↦ ?_⟩
@@ -138,8 +149,9 @@ private lemma tendsto_one_add_sum_ite {N : ℕ → ℕ} (hN : StrictMono N) :
   rw [hones] at hle
   linarith [Nat.le_ceil r]
 
-/-- Cutting a nonnegative summable sequence `b` off below the points `N k`, whose tails are at most
-`2⁻ᵏ`, gives column sums `∑' k, (if N k ≤ n then b n else 0)` that are summable in `n`. -/
+/-- Cutting a nonnegative summable sequence {lean}`b` off below the points $`N(k)`, whose tails are
+at most $`2^{-k}`, gives column sums
+$`\sum_k (\text{if } N(k) \le n \text{ then } b(n) \text{ else } 0)` that are summable in $`n`. -/
 private lemma summable_tsum_ite_le {b : ℕ → ℝ} (hb : Summable b) (hb0 : ∀ n, 0 ≤ b n)
     {N : ℕ → ℕ} (hNtail : ∀ k, ∑' m, b (m + N k) ≤ (1 / 2 : ℝ) ^ k) :
     Summable fun n ↦ ∑' k, if N k ≤ n then b n else 0 := by
@@ -158,7 +170,7 @@ private lemma summable_tsum_ite_le {b : ℕ → ℝ} (hb : Summable b) (hb0 : �
   exact ((summable_prod_of_nonneg fun p : ℕ × ℕ ↦ hd0 p.2 p.1).1
     ((Equiv.prodComm ℕ ℕ).summable_iff.2 hprod)).2
 
-/-- A summable real sequence remains summable after multiplication by suitable weights `c n ≥ 1`
+/-- A summable real sequence remains summable after multiplication by suitable weights $`c n \ge 1`
 tending to infinity. -/
 theorem Summable.exists_tendsto_atTop_summable_mul {a : ℕ → ℝ} (ha : Summable a) :
     ∃ c : ℕ → ℝ, (∀ n, 1 ≤ c n) ∧ Tendsto c atTop atTop ∧ Summable fun n ↦ c n * a n := by
@@ -218,9 +230,9 @@ theorem Summable.min_of_eventually_nonneg {ι : Type*} {f c : ι → ℝ} (hf : 
   · rw [min_eq_right h, abs_of_nonneg hi]
     exact h.trans (le_abs_self _)
 
-/-- The positive parts of `f i - c i` sum to `∑' i, f i` minus the sum of the minima
-`min (f i) (c i)`, for a summable real family `f` and caps `c` that are nonnegative for all but
-finitely many indices. -/
+/-- The positive parts of $`f(i) - c(i)` sum to {lean}`∑' i, f i` minus the sum of the minima
+$`\min(f(i), c(i))`, for a summable real family {lean}`f` and caps {lean}`c` that are nonnegative
+for all but finitely many indices. -/
 theorem Summable.tsum_max_sub_zero_eq {ι : Type*} {f c : ι → ℝ} (hf : Summable f)
     (hc : ∀ᶠ i in cofinite, 0 ≤ c i) :
     ∑' i, max (f i - c i) 0 = ∑' i, f i - ∑' i, min (f i) (c i) := by
@@ -230,10 +242,12 @@ theorem Summable.tsum_max_sub_zero_eq {ι : Type*} {f c : ι → ℝ} (hf : Summ
   · rw [max_eq_right (sub_nonpos.mpr h), min_eq_left h, sub_self]
   · rw [max_eq_left (sub_nonneg.mpr h), min_eq_right h]
 
-/-- If `b` is antitone and `∑ n, a n * b n` converges while `∑ n, a n` diverges, then `b n → 0`:
-otherwise `|b n|` stays above a positive constant, which makes `∑ n, |a n|` converge. Adapted,
-with the sign hypotheses dropped, from `tendsto_zero_of_antitone_of_not_summable` in B. Braams,
-`lean-NASC`, `NASC/Optimization/FirstOrderAndNewton.lean`, <https://github.com/bjbraams/lean-NASC>.
+/-- If {lean}`b` is antitone and $`\sum_n a(n) \cdot b(n)` converges while $`\sum_n a(n)` diverges,
+then $`b n \to 0`: otherwise $`|b(n)|` stays above a positive constant, which makes $`\sum_n |a(n)|`
+converge. Adapted, with the sign hypotheses dropped, from the source's lemma on antitone sequences
+against non-summable weights in B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), the file
+NASC/Optimization/FirstOrderAndNewton.lean, {url}`https://github.com/bjbraams/lean-NASC`.
 -/
 theorem Antitone.tendsto_zero_of_summable_mul {a b : ℕ → ℝ} (hb : Antitone b)
     (hab : Summable fun n ↦ a n * b n) (ha : ¬ Summable a) : Tendsto b atTop (𝓝 0) := by
@@ -251,8 +265,8 @@ theorem Antitone.tendsto_zero_of_summable_mul {a b : ℕ → ℝ} (hb : Antitone
   rw [Real.norm_eq_abs, abs_mul, le_inv_mul_iff₀ hc, mul_comm]
   exact mul_le_mul_of_nonneg_left hn (abs_nonneg _)
 
-/-- Mixing nonnegative families `ν i`, each summing to one, with nonnegative summable weights
-`a i` gives a summable family `a i * ν i m` on the product. -/
+/-- Mixing nonnegative families $`\nu i`, each summing to one, with nonnegative summable weights
+$`a(i)` gives a summable family $`a(i) \cdot \nu(i, m)` on the product. -/
 theorem Summable.prod_mul_of_hasSum_one {ι κ : Type*} {a : ι → ℝ} (ha : Summable a)
     (ha0 : ∀ i, 0 ≤ a i) {ν : ι → κ → ℝ} (hν0 : ∀ i m, 0 ≤ ν i m)
     (hν : ∀ i, HasSum (ν i) 1) : Summable fun p : ι × κ ↦ a p.1 * ν p.1 p.2 :=
@@ -260,8 +274,8 @@ theorem Summable.prod_mul_of_hasSum_one {ι κ : Type*} {a : ι → ℝ} (ha : S
     ⟨fun i ↦ (hν i).summable.mul_left (a i), by
       simpa only [tsum_mul_left, fun i ↦ (hν i).tsum_eq, mul_one] using ha⟩
 
-/-- Mixing nonnegative families `ν i`, each summing to one, with nonnegative weights `a i`
-summing to `A` gives a family `∑' i, a i * ν i m` summing to `A`. -/
+/-- Mixing nonnegative families $`\nu i`, each summing to one, with nonnegative weights $`a(i)`
+summing to {lean}`A` gives a family $`\sum_i a(i) \cdot \nu(i, m)` summing to {lean}`A`. -/
 theorem HasSum.tsum_mul_of_hasSum_one {ι κ : Type*} {a : ι → ℝ} {A : ℝ} (ha : HasSum a A)
     (ha0 : ∀ i, 0 ≤ a i) {ν : ι → κ → ℝ} (hν0 : ∀ i m, 0 ≤ ν i m)
     (hν : ∀ i, HasSum (ν i) 1) : HasSum (fun m ↦ ∑' i, a i * ν i m) A := by
@@ -276,15 +290,15 @@ section Tail
 
 variable {a : ℕ → ℝ}
 
-/-- The tails `∑_{m > n} a m` of a nonnegative summable sequence decrease with `n`. -/
+/-- The tails $`\sum_{m > n} a m` of a nonnegative summable sequence decrease with $`n`. -/
 theorem Summable.antitone_tsum_Ioi (ha : Summable a) (ha0 : ∀ m, 0 ≤ a m) :
     Antitone fun n : ℕ ↦ ∑' m : Set.Ioi n, a m := fun _ _ hnm ↦
   have hsub := Set.Ioi_subset_Ioi hnm
   (ha.subtype _).tsum_le_tsum_of_inj (Set.inclusion hsub) (Set.inclusion_injective hsub)
     (fun j _ ↦ ha0 j) (fun _ ↦ le_rfl) (ha.subtype _)
 
-/-- For a nonnegative summable sequence `a` with tails `Ψ m = ∑_{j > m} a j`, the sequence
-`a m * Ψ m ^ k` is summable. -/
+/-- For a nonnegative summable sequence {lean}`a` with tails $`\Psi m = \sum_{j > m} a j`, the
+sequence $`a(m) \cdot \Psi(m)^k` is summable. -/
 theorem Summable.mul_pow_tsum_Ioi (ha : Summable a) (ha0 : ∀ m, 0 ≤ a m) (k : ℕ) :
     Summable fun m ↦ a m * (∑' j : Set.Ioi m, a j) ^ k := by
   have hΨ0 : ∀ m : ℕ, 0 ≤ ∑' j : Set.Ioi m, a j := fun m ↦ tsum_nonneg fun j ↦ ha0 j
@@ -294,9 +308,9 @@ theorem Summable.mul_pow_tsum_Ioi (ha : Summable a) (ha0 : ∀ m, 0 ≤ a m) (k 
     ha.antitone_tsum_Ioi ha0 (Nat.zero_le m)
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (hΨ0 m) hle k) (ha0 m)
 
-/-- For a nonnegative summable sequence `a` with tails `Ψ n = ∑_{m > n} a m`,
-`∑_{m > n} a m * Ψ m ^ k ≤ Ψ n ^ (k + 1) / (k + 1)`. This is the discrete counterpart of
-`∫_x^∞ a(v) Ψ(v)^k dv = Ψ(x)^(k+1)/(k+1)` for `Ψ(x) = ∫_x^∞ a`. -/
+/-- For a nonnegative summable sequence {lean}`a` with tails $`\Psi n = \sum_{m > n} a m`,
+$`\sum_{m > n} a(m) \cdot \Psi(m)^k \le \Psi(n)^{k + 1} / (k + 1)`. This is the discrete counterpart
+of $`\int_x^{\infty} a(v) \Psi(v)^k dv = \Psi(x)^{k+1}/(k+1)` for $`\Psi(x) = \int_x^{\infty} a`. -/
 theorem Summable.tsum_Ioi_mul_pow_tsum_Ioi_le (ha : Summable a) (ha0 : ∀ m, 0 ≤ a m)
     (n k : ℕ) :
     ∑' m : Set.Ioi n, a m * (∑' j : Set.Ioi (m : ℕ), a j) ^ k ≤
@@ -333,7 +347,7 @@ end Tail
 namespace TauCeti
 
 open Finset in
-/-- `c (x + t)ⁿ = ∑ₖ (n choose k) c x^(n-k) tᵏ`, as a finitely supported sum over `k`. -/
+/-- $`c (x + t)^n = \sum_k \binom{n}{k} c x^{n-k} t^k`, as a finitely supported sum over $`k`. -/
 theorem hasSum_choose_mul_pow_mul_pow {𝕜 : Type*} [CommSemiring 𝕜] [TopologicalSpace 𝕜]
     (c x t : 𝕜) (n : ℕ) :
     HasSum (fun k ↦ (n.choose k : 𝕜) * c * x ^ (n - k) * t ^ k) (c * (x + t) ^ n) := by
@@ -346,8 +360,8 @@ theorem hasSum_choose_mul_pow_mul_pow {𝕜 : Type*} [CommSemiring 𝕜] [Topolo
   rw [Nat.choose_eq_zero_of_lt (by lia)]
   simp
 
-/-- For `x, s ≥ 0`, the double series `∑ (n choose k) aₙ x^(n-k) sᵏ` over `n` and `k` converges
-if and only if `∑ₙ aₙ (x + s)ⁿ` does. -/
+/-- For $`x, s \ge 0`, the double series $`\sum \binom{n}{k} a_n x^{n-k} s^k` over $`n` and $`k`
+converges if and only if $`\sum_n a_n (x + s)^n` does. -/
 theorem summable_choose_mul_pow_mul_pow_iff (a : ℕ → ℝ) {x s : ℝ} (hx : 0 ≤ x)
     (hs : 0 ≤ s) :
     Summable (fun p : ℕ × ℕ ↦ (p.1.choose p.2 : ℝ) * a p.1 * x ^ (p.1 - p.2) * s ^ p.2) ↔
@@ -365,9 +379,10 @@ theorem summable_add_iff_of_nonneg {ι : Type*} {f g : ι → ℝ} (hf : ∀ i, 
   ⟨fun h ↦ ⟨h.of_nonneg_of_le hf fun i ↦ le_add_of_nonneg_right (hg i),
     h.of_nonneg_of_le hg fun i ↦ le_add_of_nonneg_left (hf i)⟩, fun h ↦ h.1.add h.2⟩
 
-/-- For nonnegative `μ` and `ν`, the weights `μᵢ + νⱼ + 1` are square summable against `a` exactly
-when both `μᵢ + 1` and `νⱼ + 1` are. These are the weights of `H¹` of a product, and of the two
-completed tensor products `H¹ ⊗̂ L²` and `L² ⊗̂ H¹`, in a product eigenbasis. -/
+/-- For nonnegative {lean}`μ` and {lean}`ν`, the weights $`\mu_i + \nu_j + 1` are square summable
+against {lean}`a` exactly when both $`\mu_i + 1` and $`\nu_j + 1` are. These are the weights of
+$`H^1` of a product, and of the two completed tensor products $`H^1 \mathbin{\hat\otimes} L^2` and
+$`L^2 \mathbin{\hat\otimes} H^1`, in a product eigenbasis. -/
 theorem summable_add_add_one_mul_sq_iff {ι κ : Type*} {μ : ι → ℝ} {ν : κ → ℝ}
     (hμ : ∀ i, 0 ≤ μ i) (hν : ∀ j, 0 ≤ ν j) (a : ι × κ → ℝ) :
     (Summable fun p ↦ (μ p.1 + ν p.2 + 1) * a p ^ 2) ↔
@@ -386,8 +401,8 @@ theorem summable_add_add_one_mul_sq_iff {ι κ : Type*} {μ : ι → ℝ} {ν : 
     summable_add_iff_of_nonneg hνa fun p ↦ sq_nonneg _]
   tauto
 
-/-- If `x n ≥ 0`, `z i ≥ 0` and `x n + ∑_{i<n} z i` converges, then `z` is summable and `x`
-converges. -/
+/-- If $`x n \ge 0`, $`z i \ge 0` and $`x n + \sum_{i<n} z i` converges, then {lean}`z` is summable
+and {lean}`x` converges. -/
 theorem summable_and_tendsto_of_tendsto_add_sum {x z : ℕ → ℝ} {L : ℝ}
     (hx : ∀ n, 0 ≤ x n) (hz : ∀ n, 0 ≤ z n)
     (h : Tendsto (fun n ↦ x n + ∑ i ∈ range n, z i) atTop (𝓝 L)) :
@@ -397,8 +412,8 @@ theorem summable_and_tendsto_of_tendsto_add_sum {x z : ℕ → ℝ} {L : ℝ}
     (le_add_of_nonneg_left (hx n)).trans (hC ⟨n, rfl⟩)
   exact ⟨hzs, _, by simpa using h.sub hzs.hasSum.tendsto_sum_nat⟩
 
-/-- Weighted powers with nonnegative weights that are summable at radius `s` are summable
-at every nonnegative radius `r ≤ s`, for any family of natural-number exponents. -/
+/-- Weighted powers with nonnegative weights that are summable at radius {lean}`s` are summable
+at every nonnegative radius $`r \le s`, for any family of natural-number exponents. -/
 theorem summable_mul_pow_of_le {ι : Type*} {w : ι → ℝ} {degree : ι → ℕ}
     {r s : ℝ≥0} (hw : ∀ i, 0 ≤ w i) (hrs : r ≤ s)
     (h : Summable fun i ↦ w i * (s : ℝ) ^ degree i) :
@@ -419,7 +434,8 @@ theorem summable_sigma_fin_iff {ι : Type*} {a : ι → ℝ} (ha : ∀ i, 0 ≤ 
     refine ⟨fun _ ↦ Summable.of_finite, ?_⟩
     simpa using h
 
-/-- A family with summable squares eventually satisfies `b i * C ≤ 1`, for any real `C`. -/
+/-- A family with summable squares eventually satisfies $`b(i) \cdot C \le 1`, for any real
+{lean}`C`. -/
 theorem eventually_mul_le_one_of_summable_sq {ι : Type*} {b : ι → ℝ}
     (hb : Summable (fun i ↦ b i ^ 2)) (C : ℝ) : ∀ᶠ i in cofinite, b i * C ≤ 1 := by
   filter_upwards [hb.tendsto_cofinite_zero.eventually
@@ -437,13 +453,15 @@ private lemma pow_neg_succ_natAbs (r : ℝ) :
     (fun n : ℕ ↦ r ^ (-(n + 1 : ℤ)).natAbs) = fun n : ℕ ↦ r * r ^ n := by
   ext n; rw [(by omega : (-(n + 1 : ℤ)).natAbs = n + 1), pow_succ']
 
-/-- For `0 ≤ r < 1`, the bilateral geometric series `k ↦ r ^ k.natAbs` on `ℤ` is summable. -/
+/-- For $`0 \le r < 1`, the bilateral geometric series $`k \mapsto r^{|k|}` on $`\mathbb{Z}` is
+summable. -/
 theorem summable_pow_natAbs {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r < 1) :
     Summable fun k : ℤ ↦ r ^ k.natAbs :=
   Summable.of_nat_of_neg_add_one (summable_geometric_of_lt_one hr₀ hr₁)
     (pow_neg_succ_natAbs r ▸ (summable_geometric_of_lt_one hr₀ hr₁).mul_left r)
 
-/-- For `0 ≤ r < 1`, `k ↦ r ^ k.natAbs` on `ℤ` sums to `(1 + r) * (1 - r)⁻¹`. -/
+/-- For $`0 \le r < 1`, $`k \mapsto r^{|k|}` on $`\mathbb{Z}` sums to $`(1 + r) \cdot (1 - r)^{-1}`.
+-/
 theorem tsum_pow_natAbs {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r < 1) :
     (∑' k : ℤ, r ^ k.natAbs) = (1 + r) * (1 - r)⁻¹ := by
   have h1 : (fun n : ℕ ↦ r ^ (n : ℤ).natAbs) = fun n : ℕ ↦ r ^ n := by ext n; simp
@@ -451,14 +469,16 @@ theorem tsum_pow_natAbs {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r < 1) :
     (pow_neg_succ_natAbs r ▸ (summable_geometric_of_lt_one hr₀ hr₁).mul_left r), h1,
     pow_neg_succ_natAbs, tsum_mul_left, tsum_geometric_of_lt_one hr₀ hr₁]; ring
 
-/-- For `0 ≤ r < 1`, the nonzero modes of `r ^ k.natAbs` sum to `2 * (r * (1 - r)⁻¹)`. -/
+/-- For $`0 \le r < 1`, the nonzero modes of $`r^{|k|}` sum to
+$`2 \cdot (r \cdot (1 - r)^{-1})`. -/
 theorem tsum_ite_eq_zero_pow_natAbs {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r < 1) :
     (∑' k : ℤ, if k = 0 then (0 : ℝ) else r ^ k.natAbs) = 2 * (r * (1 - r)⁻¹) := by
   have hite := (summable_pow_natAbs hr₀ hr₁).tsum_eq_add_tsum_ite (0 : ℤ)
   rw [tsum_pow_natAbs hr₀ hr₁, Int.natAbs_zero, pow_zero] at hite
   have : 1 - r ≠ 0 := sub_ne_zero.2 hr₁.ne'; field_simp at hite ⊢; linarith
 
-/-- Along `𝓝[≥] 0`, the nonzero-mode bilateral geometric sum `∑'_{k ≠ 0} r ^ |k|` tends to `0`. -/
+/-- Along $`\mathcal{N}[\ge] 0`, the nonzero-mode bilateral geometric sum $`\sum_{k \ne 0} r^{|k|}`
+tends to $`0`. -/
 theorem tendsto_tsum_ite_eq_zero_pow_natAbs :
     Tendsto (fun r : ℝ ↦ ∑' k : ℤ, if k = 0 then (0 : ℝ) else r ^ k.natAbs) (𝓝[≥] 0) (𝓝 0) :=
   ((by simpa using (((tendsto_id (α := ℝ)).mul (((tendsto_const_nhds (x := (1 : ℝ))).sub
@@ -467,10 +487,10 @@ theorem tendsto_tsum_ite_eq_zero_pow_natAbs :
     (eventually_of_mem (Ico_mem_nhdsGE zero_lt_one) fun _ hr ↦
       (tsum_ite_eq_zero_pow_natAbs hr.1 hr.2).symm)
 
-/-- The alternating series of the falling factorials of `a` detects `a = 0`:
-`∑ₖ (-1)ᵏ a (a - 1) ⋯ (a - k + 1) / k! = 1{a = 0}`, where the terms with `k > a` vanish. For a
-random count `a`, integrating this writes the probability that `a = 0` as the alternating series
-of the factorial moments of `a` weighted by `1 / k!`. -/
+/-- The alternating series of the falling factorials of {lean}`a` detects $`a = 0`:
+$`\sum_k (-1)^k a (a - 1) \cdots (a - k + 1) / k! = 1\{a = 0\}`, where the terms with $`k > a`
+vanish. For a random count {lean}`a`, integrating this writes the probability that $`a = 0` as the
+alternating series of the factorial moments of {lean}`a` weighted by $`1 / k!`. -/
 theorem tsum_neg_one_pow_div_factorial_mul_descFactorial (a : ℕ) :
     ∑' k, (-1) ^ k / k.factorial * (a.descFactorial k : ℝ) = if a = 0 then 1 else 0 := by
   rw [tsum_eq_sum (s := range (a + 1)) fun k hk ↦ ?_]
@@ -491,9 +511,9 @@ theorem cauchySeq_of_eventually_dist_le_of_summable {α : Type*} [PseudoMetricSp
     (fun k ↦ by simpa only [Nat.succ_add] using hn (k + n) (Nat.le_add_left n k))
     ((summable_nat_add_iff n).mpr hd)
 
-/-- A nonnegative family, split into shells by `shell : α → ℕ`, is summable with total at most
-`∑' j, bound j` if the finite partial sums over each shell are at most `bound j` and `bound` is
-summable. -/
+/-- A nonnegative family, split into shells by {lean}`shell : α → ℕ`, is summable with total at most
+{lean}`∑' j, bound j` if the finite partial sums over each shell are at most {attr}`bound j` and
+{lean}`bound` is summable. -/
 theorem summable_and_tsum_le_of_shell_bounds {α : Type*} (shell : α → ℕ)
     {w : α → ℝ} {bound : ℕ → ℝ} (hw : ∀ γ, 0 ≤ w γ) (hsum : Summable bound)
     (hshell : ∀ (t : Finset α) j, ∑ γ ∈ t with shell γ = j, w γ ≤ bound j) :
@@ -506,8 +526,8 @@ theorem summable_and_tsum_le_of_shell_bounds {α : Type*} (shell : α → ℕ)
     exact (Finset.sum_le_sum fun j _ ↦ hshell t j).trans (hsum.sum_le_tsum J (fun j _ ↦ hb j))
   exact ⟨summable_of_sum_le hw hpartial, Real.tsum_le_of_sum_le hw hpartial⟩
 
-/-- Countably many continuous real functions on a `σ`-compact space admit positive weights `c i`
-for which the series `∑' i, c i * F i x` is summable at every point `x`. -/
+/-- Countably many continuous real functions on a $`\sigma`-compact space admit positive weights
+$`c(i)` for which the series $`\sum_i c(i) \cdot F(i, x)` is summable at every point $`x`. -/
 theorem exists_pos_forall_summable_mul {X ι : Type*} [TopologicalSpace X] [SigmaCompactSpace X]
     [Countable ι] {F : ι → X → ℝ} (hF : ∀ i, Continuous (F i)) :
     ∃ c : ι → ℝ, (∀ i, 0 < c i) ∧ ∀ x, Summable fun i => c i * F i x := by
@@ -543,8 +563,8 @@ open Set
 
 variable {ι α : Type*} [Preorder α] {f : ι → α → ℝ} {a b : α}
 
-/-- A family of functions monotone on `[a, b]` that is summable at `a` and at `b` is summable at
-every point of `[a, b]`. -/
+/-- A family of functions monotone on $`[a, b]` that is summable at {lean}`a` and at {lean}`b` is
+summable at every point of $`[a, b]`. -/
 theorem summable_of_monotoneOn_Icc {x : α}
     (hf : ∀ i, MonotoneOn (f i) (Icc a b)) (ha : Summable fun i ↦ f i a)
     (hb : Summable fun i ↦ f i b) (hx : x ∈ Icc a b) :
@@ -556,8 +576,8 @@ theorem summable_of_monotoneOn_Icc {x : α}
       (fun i ↦ sub_le_sub_right (hf i hx (right_mem_Icc.2 hab) hx.2) _)
   simpa using h.add ha
 
-/-- If a series of functions monotone on `[a, b]` converges at `a` and at `b`, its remainders
-`∑' i, f i x - ∑ i ∈ s, f i x` are monotone on `[a, b]`. -/
+/-- If a series of functions monotone on $`[a, b]` converges at {lean}`a` and at {lean}`b`, its
+remainders $`\sum_i f(i, x) - \sum_{i \in s} f(i, x)` are monotone on $`[a, b]`. -/
 theorem monotoneOn_tsum_sub_sum (hf : ∀ i, MonotoneOn (f i) (Icc a b))
     (ha : Summable fun i ↦ f i a) (hb : Summable fun i ↦ f i b) (s : Finset ι) :
     MonotoneOn (fun x ↦ ∑' i, f i x - ∑ i ∈ s, f i x) (Icc a b) := by
@@ -572,10 +592,10 @@ end MonotoneSeries
 
 end TauCeti
 
-/-- **Weierstrass genus selection** (Rudin, Theorem 15.9, with natural multiplicities). If
-`r : ι → ℝ` tends to infinity along the cofinite filter, then for any multiplicity function
-`m : ι → ℕ` there exist exponents `p : ι → ℕ` such that
-`∑' i, m i * (R / r i) ^ (p i + 1) < ∞` for every `R > 0`. -/
+/-- *Weierstrass genus selection* (Rudin, Theorem 15.9, with natural multiplicities). If
+$`r : \iota \to \mathbb{R}` tends to infinity along the cofinite filter, then for any multiplicity
+function $`m : \iota \to \mathbb{N}` there exist exponents $`p : \iota \to \mathbb{N}` such that
+$`\sum_i m(i) \cdot (R / r(i))^{p(i) + 1} < \infty` for every $`R > 0`. -/
 theorem Filter.Tendsto.exists_summable_mul_div_pow {ι : Type*} {r : ι → ℝ}
     (hr : Tendsto r cofinite atTop) (m : ι → ℕ) :
     ∃ p : ι → ℕ, ∀ R : ℝ, 0 < R → Summable fun i ↦ (m i : ℝ) * (R / r i) ^ (p i + 1) := by

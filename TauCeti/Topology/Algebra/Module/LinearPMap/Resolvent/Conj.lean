@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Conj
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents of a partial linear map conjugated by a continuous linear equivalence
 
-For a continuous linear equivalence `e : E ≃L[R] F`, conjugation `A ↦ e A e⁻¹` (see
-`TauCeti.Topology.Algebra.Module.LinearPMap.Conj`) transports continuous inverses of the shifts
-`z • I - A`, so `e A e⁻¹` and `A` have the same resolvent set and spectrum, with resolvents
-`e R(z, A) e⁻¹`.
+For a continuous linear equivalence $`e` from $`E` to $`F` over $`R`, conjugation
+$`A \mapsto e A e^{-1}` (see {module}`TauCeti.Topology.Algebra.Module.LinearPMap.Conj`) transports
+continuous inverses of the shifts $`z \cdot I - A`, so $`e A e^{-1}` and $`A` have the same
+resolvent set and spectrum, with resolvents $`e R(z, A) e^{-1}`.
 
 ## Main results
 
-* `LinearPMap.IsResolventAt.conj`: `e T e⁻¹` inverts `z • I - e A e⁻¹` when `T` inverts
-  `z • I - A`.
-* `LinearPMap.continuousResolventSet_conj` and `LinearPMap.spectrum_conj`: resolvent sets and
-  spectra.
-* `LinearPMap.resolvent_conj`: `R(z, e A e⁻¹) = e R(z, A) e⁻¹`.
+* {forward}`LinearPMap.IsResolventAt.conj`: $`e T e^{-1}` inverts $`z \cdot I - e A e^{-1}` when
+  $`T` inverts $`z \cdot I - A`.
+* {forward}`LinearPMap.continuousResolventSet_conj` and {forward}`LinearPMap.spectrum_conj`:
+  resolvent sets and spectra.
+* {forward}`LinearPMap.resolvent_conj`: $`R(z, e A e^{-1}) = e R(z, A) e^{-1}`.
 
 ## References
 
-K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Section 2.2.
+K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Section 2.2.
 -/
 
 public section
@@ -38,7 +41,7 @@ variable {R E F : Type*} [Ring R] [AddCommGroup E] [Module R E] [TopologicalSpac
 
 variable {A : E →ₗ.[R] E} (e : E ≃L[R] F)
 
-/-- If `T` inverts `z • I - A`, then `e T e⁻¹` inverts `z • I - e A e⁻¹`. -/
+/-- If {lean}`T` inverts $`z \cdot I - A`, then $`e T e^{-1}` inverts $`z \cdot I - e A e^{-1}`. -/
 theorem IsResolventAt.conj {z : R} {T : E →L[R] E} (h : A.IsResolventAt z T) :
     (A.conj (e : E ≃ₗ[R] F)).IsResolventAt z
       ((e : E →L[R] F) ∘L T ∘L (e.symm : F →L[R] E)) := by
@@ -68,7 +71,7 @@ theorem spectrum_conj (A : E →ₗ.[R] E) : (A.conj (e : E ≃ₗ[R] F)).spectr
   ext z
   rw [mem_spectrum_iff, mem_spectrum_iff, continuousResolventSet_conj]
 
-/-- The resolvent of `e A e⁻¹` is `e R(z, A) e⁻¹`. -/
+/-- The resolvent of $`e A e^{-1}` is $`e R(z, A) e^{-1}`. -/
 theorem resolvent_conj {z : R} (hz : z ∈ A.continuousResolventSet) :
     (A.conj (e : E ≃ₗ[R] F)).resolvent z =
       (e : E →L[R] F) ∘L A.resolvent z ∘L (e.symm : F →L[R] E) :=

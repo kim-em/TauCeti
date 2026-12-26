@@ -9,13 +9,15 @@ public import Mathlib.Topology.Algebra.Group.Pointwise
 import TauCeti.Algebra.Group.Submonoid.Pointwise
 import TauCeti.Topology.Algebra.Group.Connected
 
+set_option doc.verso true
+
 /-!
 # Products of a neighborhood in a connected group
 
 The powers of any identity neighborhood cover the group.
 Their interiors form an increasing cover, so a compact set admits a
 uniform bound on the word length. The proof uses
-`Submonoid.eq_top_of_mem_nhds_one`. The neighborhood need not be symmetric.
+{name}`Submonoid.eq_top_of_mem_nhds_one`. The neighborhood need not be symmetric.
 -/
 
 public section

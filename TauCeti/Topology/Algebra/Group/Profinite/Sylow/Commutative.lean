@@ -8,36 +8,39 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Containment
 public import TauCeti.Topology.Algebra.Group.Profinite.Sylow.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sylow subgroups of commutative profinite groups
 
-In a commutative profinite group `G`, a Sylow pro-`p` subgroup `P` maps isomorphically onto the
-maximal pro-`p` quotient `G(p) = G ⧸ proPKernel p G`: the restriction of the quotient map to `P`
-is a topological group isomorphism `P ≃ₜ* G(p)`. In particular a pro-`p` subgroup of `G` meets
-the pro-`p` kernel trivially. Conversely, a closed subgroup that maps bijectively onto `G(p)` is
-Sylow pro-`p`, so the bijection characterizes the Sylow pro-`p` subgroups of a commutative
-profinite group.
+In a commutative profinite group $`G`, a Sylow pro-$`p` subgroup $`P` maps isomorphically onto the
+maximal pro-$`p` quotient $`G(p) = G / \operatorname{proPKernel}(p, G)`: the restriction of the
+quotient map to $`P` is a topological group isomorphism $`P \simeq_{t*} G(p)`. In particular a
+pro-$`p` subgroup of $`G` meets the pro-$`p` kernel trivially. Conversely, a closed subgroup that
+maps bijectively onto $`G(p)` is Sylow pro-$`p`, so the bijection characterizes the Sylow pro-$`p`
+subgroups of a commutative profinite group.
 
-The isomorphism transfers questions about a Sylow pro-`p` subgroup, a subgroup of `G`, to the
-maximal pro-`p` quotient, a quotient of `G` determined by its universal property. This is the
-form in which the `p`-Sylow subgroups of the profinite integers are identified with `ℤ_p`, in
-`TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt`.
+The isomorphism transfers questions about a Sylow pro-$`p` subgroup, a subgroup of $`G`, to the
+maximal pro-$`p` quotient, a quotient of $`G` determined by its universal property. This is the form
+in which the $`p`-Sylow subgroups of the profinite integers are identified with $`\mathbb{Z}_p`, in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.ZHat.PadicInt`.
 
 ## Main results
 
-* `TauCeti.IsProP.disjoint_proPKernel`: in a commutative profinite group, a pro-`p` subgroup
-  meets the pro-`p` kernel trivially.
-* `TauCeti.IsProPSylow.bijective_domRestrict_maximalProPQuotient_mk`: a Sylow pro-`p` subgroup maps
-  bijectively onto the maximal pro-`p` quotient.
-* `TauCeti.IsProPSylow.continuousMulEquivMaximalProPQuotient`: the resulting topological group
-  isomorphism `P ≃ₜ* G(p)`.
-* `TauCeti.isProPSylow_iff_isClosed_and_bijective_domRestrict_maximalProPQuotient_mk`: the closed
-  subgroups mapping bijectively onto `G(p)` are exactly the Sylow pro-`p` subgroups.
+* {forward}`TauCeti.IsProP.disjoint_proPKernel`: in a commutative profinite group, a pro-$`p`
+  subgroup meets the pro-$`p` kernel trivially.
+* {forward}`TauCeti.IsProPSylow.bijective_domRestrict_maximalProPQuotient_mk`: a Sylow pro-$`p`
+  subgroup maps bijectively onto the maximal pro-$`p` quotient.
+* {forward}`TauCeti.IsProPSylow.continuousMulEquivMaximalProPQuotient`: the resulting topological
+  group isomorphism $`P \simeq_{t*} G(p)`.
+* {forward}`TauCeti.isProPSylow_iff_isClosed_and_bijective_domRestrict_maximalProPQuotient_mk`: the
+  closed subgroups mapping bijectively onto $`G(p)` are exactly the Sylow pro-$`p` subgroups.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -50,9 +53,9 @@ variable {p : ℕ} [Fact p.Prime] {G : Type u} [Group G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G] [IsMulCommutative G]
   {P : Subgroup G}
 
-/-- In a commutative profinite group, a pro-`p` subgroup meets the pro-`p` kernel trivially: a
-nontrivial element of the subgroup has nontrivial image of `p`-power order in some finite
-quotient, hence survives in a `p`-group quotient. -/
+/-- In a commutative profinite group, a pro-{lean}`p` subgroup meets the pro-{lean}`p` kernel
+trivially: a nontrivial element of the subgroup has nontrivial image of {lean}`p`-power order in
+some finite quotient, hence survives in a {lean}`p`-group quotient. -/
 theorem IsProP.disjoint_proPKernel (hP : IsProP p P) : Disjoint P (proPKernel p G) := by
   refine Subgroup.disjoint_def.mpr fun {x} hxP hxK ↦ ?_
   by_contra hx1
@@ -77,8 +80,8 @@ theorem IsProP.disjoint_proPKernel (hP : IsProP p P) : Disjoint P (proPKernel p 
 
 namespace IsProPSylow
 
-/-- A Sylow pro-`p` subgroup of a commutative profinite group maps bijectively onto the maximal
-pro-`p` quotient. -/
+/-- A Sylow pro-{lean}`p` subgroup of a commutative profinite group maps bijectively onto the
+maximal pro-{lean}`p` quotient. -/
 theorem bijective_domRestrict_maximalProPQuotient_mk (hP : IsProPSylow p P) :
     Function.Bijective ((maximalProPQuotient.mk p G).domRestrict P) := by
   refine ⟨fun x y hxy ↦ Subtype.ext ?_, fun z ↦ ?_⟩
@@ -99,8 +102,8 @@ theorem bijective_domRestrict_maximalProPQuotient_mk (hP : IsProPSylow p P) :
     obtain ⟨x, hx, rfl⟩ := Subgroup.mem_map.mp hz
     exact ⟨⟨x, hx⟩, rfl⟩
 
-/-- **A Sylow pro-`p` subgroup of a commutative profinite group is its maximal pro-`p`
-quotient**: the quotient map restricts to a topological group isomorphism `P ≃ₜ* G(p)`. -/
+/-- *A Sylow pro-{lean}`p` subgroup of a commutative profinite group is its maximal pro-{lean}`p`
+quotient*: the quotient map restricts to a topological group isomorphism $`P \simeq_{t*} G(p)`. -/
 noncomputable def continuousMulEquivMaximalProPQuotient (hP : IsProPSylow p P) :
     P ≃ₜ* maximalProPQuotient p G :=
   have : CompactSpace P := isCompact_iff_compactSpace.mp hP.isClosed.isCompact
@@ -110,8 +113,8 @@ noncomputable def continuousMulEquivMaximalProPQuotient (hP : IsProPSylow p P) :
     hcont (hcont.continuous_symm_of_equiv_compact_to_t2
       (f := (MulEquiv.ofBijective _ hP.bijective_domRestrict_maximalProPQuotient_mk).toEquiv))
 
-/-- The isomorphism from a Sylow pro-`p` subgroup onto the maximal pro-`p` quotient is the
-quotient map. -/
+/-- The isomorphism from a Sylow pro-{lean}`p` subgroup onto the maximal pro-{lean}`p` quotient is
+the quotient map. -/
 @[simp]
 theorem continuousMulEquivMaximalProPQuotient_apply (hP : IsProPSylow p P) (x : P) :
     hP.continuousMulEquivMaximalProPQuotient x = maximalProPQuotient.mk p G x :=
@@ -119,8 +122,8 @@ theorem continuousMulEquivMaximalProPQuotient_apply (hP : IsProPSylow p P) (x : 
 
 end IsProPSylow
 
-/-- **The Sylow pro-`p` subgroups of a commutative profinite group** are exactly the closed
-subgroups that map bijectively onto the maximal pro-`p` quotient. -/
+/-- *The Sylow pro-{lean}`p` subgroups of a commutative profinite group* are exactly the closed
+subgroups that map bijectively onto the maximal pro-{lean}`p` quotient. -/
 theorem isProPSylow_iff_isClosed_and_bijective_domRestrict_maximalProPQuotient_mk :
     IsProPSylow p P ↔
       IsClosed (P : Set G) ∧ Function.Bijective ((maximalProPQuotient.mk p G).domRestrict P) := by

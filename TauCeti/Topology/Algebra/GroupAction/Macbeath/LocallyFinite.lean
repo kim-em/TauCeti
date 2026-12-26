@@ -9,45 +9,49 @@ public import TauCeti.Topology.Algebra.GroupAction.Macbeath.Basic
 public import TauCeti.Topology.LocallyFinite.Basic
 public import Mathlib.Topology.MetricSpace.IsometricSMul
 public import Mathlib.Topology.Connected.LocallyPathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Macbeath's theorem for a closed set with locally finite translates
 
-Macbeath's theorem, `TauCeti.macbeathHom_injective`, presents a group acting on a simply
-connected space from an *open* path-connected set whose translates cover the space. A
-fundamental polygon or other tile of a tessellation is closed rather than open. This file
-proves that the presentation read off from the tile itself is already correct: the generators
-are the elements `g` with `g • P` meeting `P`, and the relations come from triples of translates
-of `P` with a common point.
+Macbeath's theorem, {name}`TauCeti.macbeathHom_injective`, presents a group acting on a simply
+connected space from an _open_ path-connected set whose translates cover the space. A fundamental
+polygon or other tile of a tessellation is closed rather than open. This file proves that the
+presentation read off from the tile itself is already correct: the generators are the elements $`g`
+with $`g \cdot P` meeting $`P`, and the relations come from triples of translates of $`P` with a
+common point.
 
-The bridge is a thickening. Let a group act by isometries on a locally path-connected
-pseudometric space, and let `P` be closed and connected with locally finite translates. Each
-point `z` has a radius `r z > 0` such that every translate of `P` meeting the ball of radius
-`r z` about `z` contains `z`. The union `V` of the balls of radius `r z / 2` about points of `P`
-is an open neighbourhood of `P`. Its connected component `U` containing `P` is open and
-path-connected. If finitely many translates `gᵢ • U` share a point `x`, choose `zᵢ ∈ P` with
-`x` within `r zᵢ / 2` of `gᵢ • zᵢ`, and let `z₀` have the largest radius among them. Every
-`gᵢ • zᵢ` then lies within `r z₀` of `g₀ • z₀`, so `g₀ • z₀` lies in every `gᵢ • P`. Hence
-`U` and `P` have the same Macbeath generators and the same Macbeath relations, and the two
-presented groups are canonically isomorphic.
+The bridge is a thickening. Let a group act by isometries on a locally path-connected pseudometric
+space, and let $`P` be closed and connected with locally finite translates. Each point $`z` has a
+radius $`r(z) > 0` such that every translate of $`P` meeting the ball of radius $`r(z)` about $`z`
+contains $`z`. The union $`V` of the balls of radius $`r(z) / 2` about points of $`P` is an open
+neighbourhood of $`P`. Its connected component $`U` containing $`P` is open and path-connected. If
+finitely many translates $`g_i \cdot U` share a point $`x`, choose $`z_i \in P` with $`x` within
+$`r z_i / 2` of $`g_i \cdot z_i`, and let $`z_0` have the largest radius among them. Every
+$`g_i \cdot z_i` then lies within $`r z_0` of $`g_0 \cdot z_0`, so $`g_0 \cdot z_0` lies in every
+$`g_i \cdot P`. Hence $`U` and $`P` have the same Macbeath generators and the same Macbeath
+relations, and the two presented groups are canonically isomorphic.
 
 ## Main results
 
-* `TauCeti.exists_isOpen_isPathConnected_superset_of_locallyFinite`: a path-connected open
-  thickening `U` of `P` such that finitely many translates of `U` meet only if the
-  corresponding translates of `P` do.
-* `TauCeti.macbeathHom_surjective_of_locallyFinite`: the Macbeath generators of `P` generate
-  the group when the translates of `P` cover a connected space.
-* `TauCeti.macbeathHom_injective_of_locallyFinite`: the Macbeath relations of `P` are complete
-  when the space is simply connected.
-* `TauCeti.ker_lift_eq_normalClosure_macbeathRels_of_locallyFinite`: the kernel of evaluating
-  words in the Macbeath generators of `P` is the normal closure of its Macbeath relations.
+* {forward}`TauCeti.exists_isOpen_isPathConnected_superset_of_locallyFinite`: a path-connected open
+  thickening $`U` of $`P` such that finitely many translates of $`U` meet only if the
+  corresponding translates of $`P` do.
+* {forward}`TauCeti.macbeathHom_surjective_of_locallyFinite`: the Macbeath generators of $`P`
+  generate the group when the translates of $`P` cover a connected space.
+* {forward}`TauCeti.macbeathHom_injective_of_locallyFinite`: the Macbeath relations of $`P` are
+  complete when the space is simply connected.
+* {forward}`TauCeti.ker_lift_eq_normalClosure_macbeathRels_of_locallyFinite`: the kernel of
+  evaluating words in the Macbeath generators of $`P` is the normal closure of its Macbeath
+  relations.
 
 ## References
 
-* A. M. Macbeath, *Groups of homeomorphisms of a simply connected space*, Ann. of Math. (2) 79
+* A. M. Macbeath, _Groups of homeomorphisms of a simply connected space_, Ann. of Math. (2) 79
   (1964), 473–488.
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, Chapter 9 (presentations from locally finite fundamental polygons).
 -/
 
@@ -62,9 +66,9 @@ variable {G X : Type*} [Group G] [MulAction G X]
 
 /-! ### Comparing the Macbeath presentations of two sets -/
 
-/-- If the Macbeath generators and relations of `V` are among those of `U`, sending each
-generator of `V` to the same element regarded as a generator of `U` defines a homomorphism of
-presented groups. -/
+/-- If the Macbeath generators and relations of {lean}`V` are among those of {lean}`U`, sending each
+generator of {lean}`V` to the same element regarded as a generator of {lean}`U` defines a
+homomorphism of presented groups. -/
 private def macbeathMap {U V : Set X} (hgen : macbeathGenerators G V ⊆ macbeathGenerators G U)
     (hrel : ∀ s u : G, (V ∩ s • V ∩ u • V).Nonempty → (U ∩ s • U ∩ u • U).Nonempty) :
     PresentedGroup (macbeathRels G V) →* PresentedGroup (macbeathRels G U) :=
@@ -93,10 +97,10 @@ section Metric
 
 variable [PseudoMetricSpace X] [IsIsometricSMul G X] {P : Set X}
 
-/-- **The thickening of a tile.** Let `G` act isometrically on a locally path-connected
-pseudometric space, and let `P` be closed and connected with locally finite translates. Then `P`
-has a path-connected open neighbourhood `U` such that finitely many translates of `U` have a common
-point only if the corresponding translates of `P` do. -/
+/-- *The thickening of a tile.* Let {lean}`G` act isometrically on a locally path-connected
+pseudometric space, and let {lean}`P` be closed and connected with locally finite translates. Then
+{lean}`P` has a path-connected open neighbourhood $`U` such that finitely many translates of $`U`
+have a common point only if the corresponding translates of {lean}`P` do. -/
 theorem exists_isOpen_isPathConnected_superset_of_locallyFinite [LocallyPathConnectedSpace X]
     (hPc : IsClosed P) (hP : IsConnected P) (hlf : LocallyFinite fun g : G ↦ g • P) :
     ∃ U : Set X, IsOpen U ∧ IsPathConnected U ∧ P ⊆ U ∧
@@ -146,7 +150,7 @@ theorem exists_isOpen_isPathConnected_superset_of_locallyFinite [LocallyPathConn
 
 /-- A closed connected set with locally finite translates covering the space has a
 path-connected open thickening whose translates also cover the space, with a presented group
-isomorphic to that of the set, compatibly with evaluation in `G`. -/
+isomorphic to that of the set, compatibly with evaluation in {lean}`G`. -/
 private theorem exists_macbeathCongr [LocallyPathConnectedSpace X] (hPc : IsClosed P)
     (hP : IsConnected P) (hlf : LocallyFinite fun g : G ↦ g • P)
     (hcover : ⋃ g : G, g • P = univ) :
@@ -180,9 +184,9 @@ section Topological
 
 variable [TopologicalSpace X] [ContinuousConstSMul G X] {P : Set X}
 
-/-- **The Macbeath generators of a tile generate the group.** If the translates of a closed set
-`P` are locally finite and cover a connected topological space on which `G` acts continuously,
-then the elements `g` with `g • P` meeting `P` generate `G`. -/
+/-- *The Macbeath generators of a tile generate the group.* If the translates of a closed set
+{lean}`P` are locally finite and cover a connected topological space on which {lean}`G` acts
+continuously, then the elements $`g` with $`g \cdot P` meeting {lean}`P` generate {lean}`G`. -/
 theorem macbeathHom_surjective_of_locallyFinite [ConnectedSpace X]
     (hPc : IsClosed P) (hlf : LocallyFinite fun g : G ↦ g • P)
     (hcover : ⋃ g : G, g • P = univ) : Surjective (macbeathHom G P) := by
@@ -239,10 +243,10 @@ section Metric
 
 variable [PseudoMetricSpace X] [IsIsometricSMul G X] {P : Set X}
 
-/-- **Macbeath's theorem for a tile.** If the translates of a closed connected set `P` are
-locally finite and cover a simply connected, locally path-connected pseudometric space on which `G`
-acts isometrically, then every relation among the Macbeath generators of `P` is a consequence of
-the Macbeath relations of `P`. -/
+/-- *Macbeath's theorem for a tile.* If the translates of a closed connected set {lean}`P` are
+locally finite and cover a simply connected, locally path-connected pseudometric space on which
+{lean}`G` acts isometrically, then every relation among the Macbeath generators of {lean}`P` is a
+consequence of the Macbeath relations of {lean}`P`. -/
 theorem macbeathHom_injective_of_locallyFinite [LocallyPathConnectedSpace X]
     [SimplyConnectedSpace X] (hPc : IsClosed P) (hP : IsConnected P)
     (hlf : LocallyFinite fun g : G ↦ g • P) (hcover : ⋃ g : G, g • P = univ) :
@@ -251,9 +255,9 @@ theorem macbeathHom_injective_of_locallyFinite [LocallyPathConnectedSpace X]
   rw [← he]
   exact (macbeathHom_injective hUo hUc hUcover).comp e.injective
 
-/-- **Macbeath's theorem for a tile**, as a description of the relations: under the hypotheses
-of `TauCeti.macbeathHom_injective_of_locallyFinite`, the kernel of the evaluation of words in
-the Macbeath generators of `P` is the normal closure of the Macbeath relations of `P`. -/
+/-- *Macbeath's theorem for a tile*, as a description of the relations: under the hypotheses of
+{name}`TauCeti.macbeathHom_injective_of_locallyFinite`, the kernel of the evaluation of words in the
+Macbeath generators of {lean}`P` is the normal closure of the Macbeath relations of {lean}`P`. -/
 theorem ker_lift_eq_normalClosure_macbeathRels_of_locallyFinite [LocallyPathConnectedSpace X]
     [SimplyConnectedSpace X] (hPc : IsClosed P) (hP : IsConnected P)
     (hlf : LocallyFinite fun g : G ↦ g • P) (hcover : ⋃ g : G, g • P = univ) :

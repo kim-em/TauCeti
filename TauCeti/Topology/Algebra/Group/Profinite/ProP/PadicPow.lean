@@ -12,68 +12,79 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Limit
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 public import TauCeti.Topology.Algebra.GroupAction.TypeTags
 public import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponentiation of a pro-`p` group by the `p`-adic integers
+# Exponentiation of a pro-$`p` group by the $`p`-adic integers
 
-In a pro-`p` group every finite quotient is killed by a power of `p`, so the integer powers of
-an element `a` only depend on the exponent modulo a power of `p` in each finite quotient. The
-`p`-adic integers are the inverse limit of those exponent rings, and `hA.padicPow a l` is the
-resulting power `a ^ l` for `l : ℤ_[p]`: it is the unique element whose class modulo an open
-normal subgroup `U` is `a ^ l.appr n`, for any `n` with `p ^ n` killing the quotient by `U`.
+In a pro-$`p` group every finite quotient is killed by a power of $`p`, so the integer powers of an
+element $`a` only depend on the exponent modulo a power of $`p` in each finite quotient. The
+$`p`-adic integers are the inverse limit of those exponent rings, and $`a^l` is the resulting power
+$`a^l` for $`l : \mathbb{Z}_p`: it is the unique element whose class modulo an open normal subgroup
+$`U` is $`a` to the power {name}`PadicInt.appr` of $`l` and $`n`, for any $`n` with $`p^n` killing
+the quotient by $`U`.
 
-The construction is the limit description of a profinite group applied to the compatible family
-of truncated powers, so it needs no completeness or uniform-space input. It extends the integer
-powers, is jointly continuous, and turns `ℤ_[p]` into a ring of exponents: it is additive and
-multiplicative in the exponent, and it is the unique continuous extension of `k ↦ a ^ k` along
-`ℕ ⊆ ℤ_[p]`.
+The construction is the limit description of a profinite group applied to the compatible family of
+truncated powers, so it needs no completeness or uniform-space input. It extends the integer powers,
+is jointly continuous, and turns $`\mathbb{Z}_p` into a ring of exponents: it is additive and
+multiplicative in the exponent, and it is the unique continuous extension of $`k \mapsto a^k` along
+$`\mathbb{N} \subseteq \mathbb{Z}_p`.
 
-For an abelian pro-`p` group this action makes the group a `ℤ_[p]`-module,
-`TauCeti.IsProP.module`, which is the form in which the structure theory of finitely generated
-abelian pro-`p` groups is stated.
+For an abelian pro-$`p` group this action makes the group a $`\mathbb{Z}_p`-module,
+{forward}`TauCeti.IsProP.module`, which is the form in which the structure theory of finitely
+generated abelian pro-$`p` groups is stated.
 
 ## Main definitions
 
-* `TauCeti.IsProP.padicPow`: the power `a ^ l` of an element of a pro-`p` group by a `p`-adic
-  integer.
-* `TauCeti.IsProP.module`: the `ℤ_[p]`-module structure on an abelian pro-`p` group.
-* `TauCeti.IsProP.padicPowHomeomorph`: for a unit `u` of `ℤ_[p]`, the power `a ↦ a ^ u` as a
-  homeomorphism of the group, with inverse `a ↦ a ^ u⁻¹`.
+* {forward}`TauCeti.IsProP.padicPow`: the power $`a^l` of an element of a pro-$`p` group by a
+  $`p`-adic integer.
+* {forward}`TauCeti.IsProP.module`: the $`\mathbb{Z}_p`-module structure on an abelian pro-$`p`
+  group.
+* {forward}`TauCeti.IsProP.padicPowHomeomorph`: for a unit $`u` of $`\mathbb{Z}_p`, the power
+  $`a \mapsto a^u` as a homeomorphism of the group, with inverse $`a \mapsto a^{u^{-1}}`.
 
 ## Main results
 
-* `TauCeti.IsProP.mk_padicPow`: the defining description of the power in each finite quotient.
-* `TauCeti.IsProP.padicPow_natCast`, `TauCeti.IsProP.padicPow_ofNat`,
-  `TauCeti.IsProP.padicPow_intCast`: the power extends the natural and integer powers.
-* `TauCeti.IsProP.padicPow_add`, `TauCeti.IsProP.padicPow_mul`: the exponent laws; and
-  `TauCeti.IsProP.inv_padicPow`, `TauCeti.IsProP.mul_padicPow` in the base, the latter for
-  commuting elements.
-* `TauCeti.IsProP.continuous_padicPow`: the action `ℤ_[p] × A → A` is jointly continuous.
-* `TauCeti.IsProP.eq_padicPow_of_continuous`, `TauCeti.IsProP.map_padicPow`: the power is the
-  unique continuous extension of the natural powers, and continuous homomorphisms preserve it.
-* `TauCeti.IsProP.padicPow_mem`: a closed subgroup containing `a` contains its `p`-adic powers;
-  `TauCeti.IsProP.map_padicPow_eq_one_of_eq_one`: a continuous homomorphism into a `T1` monoid
-  trivial on `a` is trivial on its `p`-adic powers.
-* `TauCeti.IsProP.eq_zero_of_padicPow_mem`: a closed subgroup containing no `p`-power `a ^ (p ^ k)`
-  contains the `p`-adic power `a ^ l` only for `l = 0`.
-* `TauCeti.IsProP.conj_padicPow`: the power commutes with conjugation;
-  `TauCeti.IsProP.commute_padicPow`: powers of commuting elements commute.
-* `TauCeti.IsProP.padicPow_padicPow_inv`, `TauCeti.IsProP.padicPow_left_inj`,
-  `TauCeti.IsProP.closedZpowers_padicPow`: a unit exponent `u` is undone by `u⁻¹`, its power map
-  is injective, and `a ^ u` generates the same closed subgroup as `a`.
-* `TauCeti.IsProP.mk_padicPow_quotient`, `TauCeti.IsProP.ofMul_mk_padicPow_quotient`: modulo a
-  closed normal subgroup the power is the power of the class, and it is the scalar action of
-  `ℤ_[p]` when the quotient is abelian.
-* `TauCeti.IsProP.padicPow_ofAdd_apply_one`: along a continuous additive homomorphism
-  `g : ℤ_[p] →+ X`, the `p`-adic power of `ofAdd (g 1)` in `Multiplicative X` is `ofAdd ∘ g`.
-* `TauCeti.IsProP.module_smul`, `TauCeti.IsProP.continuousSMul_module`: the module structure
-  acts by the `p`-adic power, and is topological.
-* `TauCeti.IsProP.smul_padicPow`, `TauCeti.IsProP.smulCommClass_module`: continuous actions
-  by group endomorphisms commute with `p`-adic powers and the resulting scalar action.
+* {forward}`TauCeti.IsProP.mk_padicPow`: the defining description of the power in each finite
+  quotient.
+* {forward}`TauCeti.IsProP.padicPow_natCast`, {forward}`TauCeti.IsProP.padicPow_ofNat`,
+  {forward}`TauCeti.IsProP.padicPow_intCast`: the power extends the natural and integer powers.
+* {forward}`TauCeti.IsProP.padicPow_add`, {forward}`TauCeti.IsProP.padicPow_mul`: the exponent laws;
+  and {forward}`TauCeti.IsProP.inv_padicPow`, {forward}`TauCeti.IsProP.mul_padicPow` in the base,
+  the latter for commuting elements.
+* {forward}`TauCeti.IsProP.continuous_padicPow`: the action $`\mathbb{Z}_p \times A \to A` is
+  jointly continuous.
+* {forward}`TauCeti.IsProP.eq_padicPow_of_continuous`, {forward}`TauCeti.IsProP.map_padicPow`: the
+  power is the unique continuous extension of the natural powers, and continuous homomorphisms
+  preserve it.
+* {forward}`TauCeti.IsProP.padicPow_mem`: a closed subgroup containing $`a` contains its $`p`-adic
+  powers; {forward}`TauCeti.IsProP.map_padicPow_eq_one_of_eq_one`: a continuous homomorphism into a
+  $`T_1` monoid trivial on $`a` is trivial on its $`p`-adic powers.
+* {forward}`TauCeti.IsProP.eq_zero_of_padicPow_mem`: a closed subgroup containing no $`p`-power
+  $`a^{p^k}` contains the $`p`-adic power $`a^l` only for $`l = 0`.
+* {forward}`TauCeti.IsProP.conj_padicPow`: the power commutes with conjugation;
+  {forward}`TauCeti.IsProP.commute_padicPow`: powers of commuting elements commute.
+* {forward}`TauCeti.IsProP.padicPow_padicPow_inv`, {forward}`TauCeti.IsProP.padicPow_left_inj`,
+  {forward}`TauCeti.IsProP.closedZpowers_padicPow`: a unit exponent $`u` is undone by $`u^{-1}`, its
+  power map is injective, and $`a^u` generates the same closed subgroup as $`a`.
+* {forward}`TauCeti.IsProP.mk_padicPow_quotient`,
+  {forward}`TauCeti.IsProP.ofMul_mk_padicPow_quotient`: modulo a closed normal subgroup the power is
+  the power of the class, and it is the scalar action of $`\mathbb{Z}_p` when the quotient is
+  abelian.
+* {forward}`TauCeti.IsProP.padicPow_ofAdd_apply_one`: along a continuous additive homomorphism
+  $`g` from $`\mathbb{Z}_p` to $`X`, the $`p`-adic power of $`\operatorname{ofAdd}(g(1))` in
+  {forward_lean}`Multiplicative X` is $`\operatorname{ofAdd} \circ g`.
+* {forward}`TauCeti.IsProP.module_smul`, {forward}`TauCeti.IsProP.continuousSMul_module`: the module
+  structure acts by the $`p`-adic power, and is topological.
+* {forward}`TauCeti.IsProP.smul_padicPow`, {forward}`TauCeti.IsProP.smulCommClass_module`:
+  continuous actions by group endomorphisms commute with $`p`-adic powers and the resulting scalar
+  action.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 4.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 4.3.
 -/
 
 public section
@@ -89,7 +100,8 @@ section Group
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type u} [Group A] [TopologicalSpace A]
   [IsTopologicalGroup A] [CompactSpace A]
 
-/-- The truncation level at which the `p`-adic power is computed in the quotient by `U`. -/
+/-- The truncation level at which the {lean}`p`-adic power is computed in the quotient by {lean}`U`.
+-/
 private noncomputable def padicPowIdx (hA : IsProP p A) (U : OpenNormalSubgroup A) : ℕ :=
   (hA.exists_forall_pow_pow_eq_one U).choose
 
@@ -98,7 +110,7 @@ private theorem pow_pow_padicPowIdx_eq_one (hA : IsProP p A) (U : OpenNormalSubg
     (g : A ⧸ U.toSubgroup) : g ^ p ^ hA.padicPowIdx U = 1 :=
   (hA.exists_forall_pow_pow_eq_one U).choose_spec g
 
-/-- The family of truncated powers of `a`, one in each finite quotient. -/
+/-- The family of truncated powers of {lean}`a`, one in each finite quotient. -/
 private noncomputable def padicPowFamily (hA : IsProP p A) (a : A) (l : ℤ_[p])
     (U : OpenNormalSubgroup A) : A ⧸ U.toSubgroup :=
   (a : A ⧸ U.toSubgroup) ^ l.appr (hA.padicPowIdx U)
@@ -129,9 +141,10 @@ private theorem padicPow_compat (hA : IsProP p A) (a : A) (l : ℤ_[p]) :
 
 variable [TotallyDisconnectedSpace A]
 
-/-- **The `p`-adic power of an element of a pro-`p` group.** For `l : ℤ_[p]` the element
-`hA.padicPow a l` is the unique element of `A` whose class in each finite quotient is the
-corresponding truncated power of the class of `a`; see `TauCeti.IsProP.mk_padicPow`. -/
+/-- *The {lean}`p`-adic power of an element of a pro-{lean}`p` group.* For $`l : \mathbb{Z}_p` the
+element {lean}`hA.padicPow a l` is the unique element of {lean}`A` whose class in each finite
+quotient is the corresponding truncated power of the class of {lean}`a`; see
+{forward}`TauCeti.IsProP.mk_padicPow`. -/
 noncomputable def padicPow (hA : IsProP p A) (a : A) (l : ℤ_[p]) : A :=
   (existsUnique_forall_mk_eq (hA.padicPowFamily a l) (hA.padicPow_compat a l)).choose
 
@@ -141,9 +154,9 @@ private theorem mk_padicPow_padicPowIdx (hA : IsProP p A) (a : A) (l : ℤ_[p])
       = (a : A ⧸ U.toSubgroup) ^ l.appr (hA.padicPowIdx U) :=
   (existsUnique_forall_mk_eq (hA.padicPowFamily a l) (hA.padicPow_compat a l)).choose_spec.1 U
 
-/-- **The defining description of the `p`-adic power.** In the quotient by an open normal
-subgroup where the image of `a` is killed by `p ^ n`, the `p`-adic power of `a` by `l` is the
-ordinary power of `a` by the truncation `l.appr n`. -/
+/-- *The defining description of the {lean}`p`-adic power.* In the quotient by an open normal
+subgroup where the image of {lean}`a` is killed by $`p^n`, the {lean}`p`-adic power of {lean}`a` by
+{lean}`l` is the ordinary power of {lean}`a` by the truncation {lean}`l.appr n`. -/
 theorem mk_padicPow (hA : IsProP p A) (a : A) (l : ℤ_[p]) {U : OpenNormalSubgroup A} {n : ℕ}
     (hn : (a : A ⧸ U.toSubgroup) ^ p ^ n = 1) :
     ((hA.padicPow a l : A) : A ⧸ U.toSubgroup) = (a : A ⧸ U.toSubgroup) ^ l.appr n := by
@@ -153,7 +166,7 @@ theorem mk_padicPow (hA : IsProP p A) (a : A) (l : ℤ_[p]) {U : OpenNormalSubgr
   exact PadicInt.pow_appr_eq_pow_appr (n := max (hA.padicPowIdx U) n) l hn
     (le_max_right _ _)
 
-/-- The `p`-adic power extends the natural-number powers. -/
+/-- The {lean}`p`-adic power extends the natural-number powers. -/
 @[simp]
 theorem padicPow_natCast (hA : IsProP p A) (a : A) (k : ℕ) :
     hA.padicPow a (k : ℤ_[p]) = a ^ k := by
@@ -162,23 +175,23 @@ theorem padicPow_natCast (hA : IsProP p A) (a : A) (k : ℕ) :
   rw [hA.mk_padicPow a _ (hn _), QuotientGroup.mk_pow]
   exact pow_eq_pow_of_modEq (PadicInt.appr_natCast_modEq k n) (hn _)
 
-/-- The `p`-adic power by a numeral is the corresponding natural power. -/
+/-- The {lean}`p`-adic power by a numeral is the corresponding natural power. -/
 @[simp]
 theorem padicPow_ofNat (hA : IsProP p A) (a : A) (n : ℕ) [n.AtLeastTwo] :
     hA.padicPow a ofNat(n) = a ^ OfNat.ofNat n := by
   simpa using hA.padicPow_natCast a (OfNat.ofNat n)
 
-/-- The `p`-adic power by `0` is trivial. -/
+/-- The {lean}`p`-adic power by $`0` is trivial. -/
 @[simp]
 theorem padicPow_zero (hA : IsProP p A) (a : A) : hA.padicPow a 0 = 1 := by
   simpa using hA.padicPow_natCast a 0
 
-/-- The `p`-adic power by `1` is the element itself. -/
+/-- The {lean}`p`-adic power by $`1` is the element itself. -/
 @[simp]
 theorem padicPow_one (hA : IsProP p A) (a : A) : hA.padicPow a 1 = a := by
   simpa using hA.padicPow_natCast a 1
 
-/-- The `p`-adic power is additive in the exponent. -/
+/-- The {lean}`p`-adic power is additive in the exponent. -/
 @[simp]
 theorem padicPow_add (hA : IsProP p A) (a : A) (l l' : ℤ_[p]) :
     hA.padicPow a (l + l') = hA.padicPow a l * hA.padicPow a l' := by
@@ -188,7 +201,7 @@ theorem padicPow_add (hA : IsProP p A) (a : A) (l l' : ℤ_[p]) :
     hA.mk_padicPow a l (hn _), hA.mk_padicPow a l' (hn _), ← pow_add]
   exact pow_eq_pow_of_modEq (PadicInt.appr_add_modEq l l' n) (hn _)
 
-/-- Iterating the `p`-adic power multiplies the exponents. -/
+/-- Iterating the {lean}`p`-adic power multiplies the exponents. -/
 @[simp]
 theorem padicPow_mul (hA : IsProP p A) (a : A) (l l' : ℤ_[p]) :
     hA.padicPow a (l * l') = hA.padicPow (hA.padicPow a l) l' := by
@@ -198,7 +211,7 @@ theorem padicPow_mul (hA : IsProP p A) (a : A) (l l' : ℤ_[p]) :
     hA.mk_padicPow (hA.padicPow a l) l' (hn _), hA.mk_padicPow a l (hn _), ← pow_mul]
   exact pow_eq_pow_of_modEq (PadicInt.appr_mul_modEq l l' n) (hn _)
 
-/-- Every `p`-adic power of `1` is `1`. -/
+/-- Every {lean}`p`-adic power of $`1` is $`1`. -/
 @[simp]
 theorem one_padicPow (hA : IsProP p A) (l : ℤ_[p]) : hA.padicPow (1 : A) l = 1 := by
   refine eq_of_forall_mk_eq fun U ↦ ?_
@@ -206,7 +219,7 @@ theorem one_padicPow (hA : IsProP p A) (l : ℤ_[p]) : hA.padicPow (1 : A) l = 1
   rw [hA.mk_padicPow 1 l (hn _)]
   simp
 
-/-- The `p`-adic power of an inverse is the inverse of the `p`-adic power. -/
+/-- The {lean}`p`-adic power of an inverse is the inverse of the {lean}`p`-adic power. -/
 @[simp]
 theorem inv_padicPow (hA : IsProP p A) (a : A) (l : ℤ_[p]) :
     hA.padicPow a⁻¹ l = (hA.padicPow a l)⁻¹ := by
@@ -215,13 +228,13 @@ theorem inv_padicPow (hA : IsProP p A) (a : A) (l : ℤ_[p]) :
   rw [QuotientGroup.mk_inv, hA.mk_padicPow a⁻¹ l (hn _), hA.mk_padicPow a l (hn _),
     QuotientGroup.mk_inv, inv_pow]
 
-/-- Negating the exponent inverts the `p`-adic power. -/
+/-- Negating the exponent inverts the {lean}`p`-adic power. -/
 @[simp]
 theorem padicPow_neg (hA : IsProP p A) (a : A) (l : ℤ_[p]) :
     hA.padicPow a (-l) = (hA.padicPow a l)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← hA.padicPow_add, neg_add_cancel, hA.padicPow_zero])
 
-/-- The `p`-adic power extends the integer powers. -/
+/-- The {lean}`p`-adic power extends the integer powers. -/
 @[simp]
 theorem padicPow_intCast (hA : IsProP p A) (a : A) (k : ℤ) :
     hA.padicPow a (k : ℤ_[p]) = a ^ k := by
@@ -230,7 +243,7 @@ theorem padicPow_intCast (hA : IsProP p A) (a : A) (k : ℤ) :
   · have hcast : ((Int.negSucc n : ℤ) : ℤ_[p]) = -((n + 1 : ℕ) : ℤ_[p]) := by push_cast; ring
     rw [hcast, hA.padicPow_neg, hA.padicPow_natCast, zpow_negSucc]
 
-/-- **The `p`-adic power is jointly continuous** as an action `ℤ_[p] × A → A`. -/
+/-- *The {lean}`p`-adic power is jointly continuous* as an action $`\mathbb{Z}_p \times A \to A`. -/
 theorem continuous_padicPow (hA : IsProP p A) :
     Continuous fun q : ℤ_[p] × A ↦ hA.padicPow q.2 q.1 := by
   refine continuous_iff_forall_continuous_mk.mpr fun U ↦ ?_
@@ -247,8 +260,8 @@ theorem continuous_padicPow (hA : IsProP p A) :
     (((PadicInt.continuous_toZModPow n).comp continuous_fst).prodMk
       (QuotientGroup.continuous_mk.comp continuous_snd))
 
-/-- **The `p`-adic power is the unique continuous extension of the natural powers** along the
-dense inclusion of `ℕ` in `ℤ_[p]`. -/
+/-- *The {lean}`p`-adic power is the unique continuous extension of the natural powers* along the
+dense inclusion of $`\mathbb{N}` in $`\mathbb{Z}_p`. -/
 theorem eq_padicPow_of_continuous (hA : IsProP p A) {a : A} {f : ℤ_[p] → A} (hf : Continuous f)
     (hnat : ∀ k : ℕ, f (k : ℤ_[p]) = a ^ k) (l : ℤ_[p]) : f l = hA.padicPow a l := by
   have hcont : Continuous fun l : ℤ_[p] ↦ hA.padicPow a l :=
@@ -256,7 +269,7 @@ theorem eq_padicPow_of_continuous (hA : IsProP p A) {a : A} {f : ℤ_[p] → A} 
   exact congrFun (PadicInt.denseRange_natCast.equalizer hf hcont
     (funext fun k ↦ by simp [hnat k])) l
 
-/-- A closed subgroup containing `a` contains every `p`-adic power of `a`. -/
+/-- A closed subgroup containing {lean}`a` contains every {lean}`p`-adic power of {lean}`a`. -/
 theorem padicPow_mem (hA : IsProP p A) {H : Subgroup A} (hH : IsClosed (H : Set A)) {a : A}
     (ha : a ∈ H) (l : ℤ_[p]) : hA.padicPow a l ∈ H := by
   -- The exponents `l` with `a ^ l ∈ H` form a closed set containing the dense subset `ℕ`.
@@ -268,16 +281,17 @@ theorem padicPow_mem (hA : IsProP p A) {H : Subgroup A} (hH : IsClosed (H : Set 
   exact hclosed.closure_subset_iff.mpr hnat
     ((PadicInt.denseRange_natCast (p := p)).closure_range ▸ Set.mem_univ l)
 
-/-- A continuous homomorphism into a `T1` monoid that is trivial on `a` is trivial on every `p`-adic
-power of `a`. -/
+/-- A continuous homomorphism into a $`T_1` monoid that is trivial on {lean}`a` is trivial on every
+{lean}`p`-adic power of {lean}`a`. -/
 theorem map_padicPow_eq_one_of_eq_one {B : Type*} [Monoid B] [TopologicalSpace B] [T1Space B]
     (hA : IsProP p A) (f : A →ₜ* B) {a : A} (ha : f a = 1) (l : ℤ_[p]) :
     f (hA.padicPow a l) = 1 :=
   hA.padicPow_mem f.isClosed_ker (MonoidHom.mem_ker.mpr ha) l
 
-/-- **A `p`-adic power lying in a closed subgroup has exponent `0` unless a `p`-power of the base
-does.** If the closed subgroup `H` contains `a ^ l` but no `a ^ (p ^ k)`, then `l = 0`: a nonzero
-`l` is `u pᵛ` with `u` a unit, and then `a ^ (pᵛ) = (a ^ l) ^ (u⁻¹)` lies in `H`. -/
+/-- *A {lean}`p`-adic power lying in a closed subgroup has exponent $`0` unless a {lean}`p`-power of
+the base does.* If the closed subgroup {lean}`H` contains $`a^l` but no $`a^{p^k}`, then $`l = 0`: a
+nonzero {lean}`l` is $`u p^v` with $`u` a unit, and then $`a^{p^v} = (a^l)^{u^{-1}}` lies in
+{lean}`H`. -/
 theorem eq_zero_of_padicPow_mem (hA : IsProP p A) {H : Subgroup A} (hH : IsClosed (H : Set A))
     {a : A} (ha : ∀ k : ℕ, a ^ p ^ k ∉ H) {l : ℤ_[p]} (hl : hA.padicPow a l ∈ H) : l = 0 := by
   by_contra hne
@@ -292,7 +306,7 @@ theorem eq_zero_of_padicPow_mem (hA : IsProP p A) {H : Subgroup A} (hH : IsClose
   rw [← hA.padicPow_natCast, Nat.cast_pow, hpv, hA.padicPow_mul]
   exact hA.padicPow_mem hH hl _
 
-/-- Continuous homomorphisms between pro-`p` groups preserve the `p`-adic power. -/
+/-- Continuous homomorphisms between pro-{lean}`p` groups preserve the {lean}`p`-adic power. -/
 theorem map_padicPow {B : Type v} [Group B] [TopologicalSpace B] [IsTopologicalGroup B]
     [CompactSpace B] [TotallyDisconnectedSpace B] (hA : IsProP p A) (hB : IsProP p B)
     (f : A →* B) (hf : Continuous f) (a : A) (l : ℤ_[p]) :
@@ -302,14 +316,14 @@ theorem map_padicPow {B : Type v} [Group B] [TopologicalSpace B] [IsTopologicalG
   intro k
   simp
 
-/-- A continuous action by group endomorphisms commutes with `p`-adic powers. -/
+/-- A continuous action by group endomorphisms commutes with {lean}`p`-adic powers. -/
 @[simp]
 theorem smul_padicPow {Γ : Type*} [Monoid Γ] [MulDistribMulAction Γ A]
     [ContinuousConstSMul Γ A] (hA : IsProP p A) (γ : Γ) (a : A) (l : ℤ_[p]) :
     γ • hA.padicPow a l = hA.padicPow (γ • a) l :=
   hA.map_padicPow hA (MulDistribMulAction.toMonoidHom A γ) (continuous_const_smul γ) a l
 
-/-- The `p`-adic power is multiplicative on commuting base elements. -/
+/-- The {lean}`p`-adic power is multiplicative on commuting base elements. -/
 @[simp]
 theorem mul_padicPow (hA : IsProP p A) (a b : A) (hab : Commute a b) (l : ℤ_[p]) :
     hA.padicPow (a * b) l = hA.padicPow a l * hA.padicPow b l := by
@@ -319,7 +333,8 @@ theorem mul_padicPow (hA : IsProP p A) (a b : A) (hab : Commute a b) (l : ℤ_[p
     hA.mk_padicPow a l (hn _), hA.mk_padicPow b l (hn _), QuotientGroup.mk_mul]
   exact (hab.map (QuotientGroup.mk' U.toSubgroup)).mul_pow (l.appr n)
 
-/-- The `p`-adic power commutes with conjugation: `(g * a * g⁻¹) ^ l = g * a ^ l * g⁻¹`. -/
+/-- The {lean}`p`-adic power commutes with conjugation:
+$`(g \cdot a \cdot g^{-1})^l = g \cdot a^l \cdot g^{-1}`. -/
 @[simp]
 theorem conj_padicPow (hA : IsProP p A) (g a : A) (l : ℤ_[p]) :
     hA.padicPow (g * a * g⁻¹) l = g * hA.padicPow a l * g⁻¹ :=
@@ -328,7 +343,7 @@ theorem conj_padicPow (hA : IsProP p A) (g a : A) (l : ℤ_[p]) :
   by simpa only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply] using
     (hA.map_padicPow hA (MulAut.conj g).toMonoidHom (IsTopologicalGroup.continuous_conj g) a l).symm
 
-/-- A `p`-adic power of an element commuting with `b` commutes with `b`. -/
+/-- A {lean}`p`-adic power of an element commuting with {lean}`b` commutes with {lean}`b`. -/
 theorem commute_padicPow_left (hA : IsProP p A) {a b : A} (h : Commute a b) (l : ℤ_[p]) :
     Commute (hA.padicPow a l) b := by
   have hconj : b * a * b⁻¹ = a := by rw [← h.eq, mul_inv_cancel_right]
@@ -336,43 +351,45 @@ theorem commute_padicPow_left (hA : IsProP p A) {a b : A} (h : Commute a b) (l :
   rw [hconj] at hl
   exact (mul_inv_eq_iff_eq_mul.mp hl.symm).symm
 
-/-- An element commuting with `b` commutes with every `p`-adic power of `b`. -/
+/-- An element commuting with {lean}`b` commutes with every {lean}`p`-adic power of {lean}`b`. -/
 theorem commute_padicPow_right (hA : IsProP p A) {a b : A} (h : Commute a b) (l : ℤ_[p]) :
     Commute a (hA.padicPow b l) :=
   (hA.commute_padicPow_left h.symm l).symm
 
-/-- `p`-adic powers of commuting elements commute. -/
+/-- {lean}`p`-adic powers of commuting elements commute. -/
 theorem commute_padicPow (hA : IsProP p A) {a b : A} (h : Commute a b) (l l' : ℤ_[p]) :
     Commute (hA.padicPow a l) (hA.padicPow b l') :=
   hA.commute_padicPow_right (hA.commute_padicPow_left h l) l'
 
-/-- A `p`-adic power of `a` lies in the closed cyclic subgroup generated by `a`. -/
+/-- A {lean}`p`-adic power of {lean}`a` lies in the closed cyclic subgroup generated by {lean}`a`.
+-/
 theorem padicPow_mem_closedZpowers (hA : IsProP p A) (a : A) (l : ℤ_[p]) :
     hA.padicPow a l ∈ closedZpowers a :=
   hA.padicPow_mem (isClosed_closedZpowers a) (mem_closedZpowers a) l
 
-/-- The closed cyclic subgroup generated by a `p`-adic power of `a` lies in the one generated by
-`a`. -/
+/-- The closed cyclic subgroup generated by a {lean}`p`-adic power of {lean}`a` lies in the one
+generated by {lean}`a`. -/
 theorem closedZpowers_padicPow_le (hA : IsProP p A) (a : A) (l : ℤ_[p]) :
     closedZpowers (hA.padicPow a l) ≤ closedZpowers a :=
   (closedZpowers_le (isClosed_closedZpowers a)).mpr (hA.padicPow_mem_closedZpowers a l)
 
 /-! ### Unit exponents -/
 
-/-- Raising to a unit `u` of `ℤ_[p]` and then to its inverse is the identity. -/
+/-- Raising to a unit {lean}`u` of $`\mathbb{Z}_p` and then to its inverse is the identity. -/
 @[simp]
 theorem padicPow_padicPow_inv (hA : IsProP p A) (a : A) (u : ℤ_[p]ˣ) :
     hA.padicPow (hA.padicPow a u) ↑u⁻¹ = a := by
   rw [← hA.padicPow_mul, Units.mul_inv, hA.padicPow_one]
 
-/-- Raising to the inverse of a unit `u` of `ℤ_[p]` and then to `u` is the identity. -/
+/-- Raising to the inverse of a unit {lean}`u` of $`\mathbb{Z}_p` and then to {lean}`u` is the
+identity. -/
 @[simp]
 theorem padicPow_inv_padicPow (hA : IsProP p A) (a : A) (u : ℤ_[p]ˣ) :
     hA.padicPow (hA.padicPow a ↑u⁻¹) u = a := by
   rw [← hA.padicPow_mul, Units.inv_mul, hA.padicPow_one]
 
-/-- **The `p`-adic power by a unit is a homeomorphism.** For a unit `u` of `ℤ_[p]` the map
-`a ↦ a ^ u` is a homeomorphism of `A`, with inverse `a ↦ a ^ u⁻¹`. -/
+/-- *The {lean}`p`-adic power by a unit is a homeomorphism.* For a unit {lean}`u` of $`\mathbb{Z}_p`
+the map $`a \mapsto a^u` is a homeomorphism of {lean}`A`, with inverse $`a \mapsto a^{u^{-1}}`. -/
 noncomputable def padicPowHomeomorph (hA : IsProP p A) (u : ℤ_[p]ˣ) : A ≃ₜ A where
   toFun a := hA.padicPow a u
   invFun a := hA.padicPow a ↑u⁻¹
@@ -381,32 +398,35 @@ noncomputable def padicPowHomeomorph (hA : IsProP p A) (u : ℤ_[p]ˣ) : A ≃�
   continuous_toFun := hA.continuous_padicPow.comp (continuous_const.prodMk continuous_id)
   continuous_invFun := hA.continuous_padicPow.comp (continuous_const.prodMk continuous_id)
 
-/-- The homeomorphism `TauCeti.IsProP.padicPowHomeomorph u` is the `p`-adic power by `u`. -/
+/-- The homeomorphism {lean}`TauCeti.IsProP.padicPowHomeomorph hA u` is the {lean}`p`-adic power by
+{lean}`u`. -/
 @[simp]
 theorem padicPowHomeomorph_apply (hA : IsProP p A) (u : ℤ_[p]ˣ) (a : A) :
     hA.padicPowHomeomorph u a = hA.padicPow a u :=
   (rfl)
 
-/-- The inverse of the `p`-adic power by `u` is the `p`-adic power by `u⁻¹`. -/
+/-- The inverse of the {lean}`p`-adic power by {lean}`u` is the {lean}`p`-adic power by $`u^{-1}`.
+-/
 @[simp]
 theorem padicPowHomeomorph_symm (hA : IsProP p A) (u : ℤ_[p]ˣ) :
     (hA.padicPowHomeomorph u).symm = hA.padicPowHomeomorph u⁻¹ :=
   Homeomorph.ext fun a ↦ (hA.padicPowHomeomorph u).symm_apply_eq.mpr <| by
     rw [padicPowHomeomorph_apply, padicPowHomeomorph_apply, padicPow_inv_padicPow]
 
-/-- **The `p`-adic power by a unit is injective.** This can fail for non-units: when `A` has
-an element of order `p`, the power by `p` identifies it with `1`. -/
+/-- *The {lean}`p`-adic power by a unit is injective.* This can fail for non-units: when {lean}`A`
+has an element of order {lean}`p`, the power by {lean}`p` identifies it with $`1`. -/
 theorem padicPow_left_injective (hA : IsProP p A) (u : ℤ_[p]ˣ) :
     Function.Injective fun a : A ↦ hA.padicPow a u :=
   (hA.padicPowHomeomorph u).injective
 
-/-- Two elements with the same `p`-adic power by a unit are equal. -/
+/-- Two elements with the same {lean}`p`-adic power by a unit are equal. -/
 @[simp]
 theorem padicPow_left_inj (hA : IsProP p A) {a b : A} (u : ℤ_[p]ˣ) :
     hA.padicPow a u = hA.padicPow b u ↔ a = b :=
   (hA.padicPow_left_injective u).eq_iff
 
-/-- A unit `p`-adic power of `a` generates the same closed cyclic subgroup as `a`. -/
+/-- A unit {lean}`p`-adic power of {lean}`a` generates the same closed cyclic subgroup as {lean}`a`.
+-/
 @[simp]
 theorem closedZpowers_padicPow (hA : IsProP p A) (a : A) (u : ℤ_[p]ˣ) :
     closedZpowers (hA.padicPow a u) = closedZpowers a :=
@@ -415,17 +435,18 @@ theorem closedZpowers_padicPow (hA : IsProP p A) (a : A) (u : ℤ_[p]ˣ) :
 
 /-! ### Quotients -/
 
-/-- **The `p`-adic power passes to quotients**: the class of `a ^ l` modulo a closed normal
-subgroup `N` is the `p`-adic power of the class of `a` in the pro-`p` group `A ⧸ N`. -/
+/-- *The {lean}`p`-adic power passes to quotients*: the class of $`a^l` modulo a closed normal
+subgroup {lean}`N` is the {lean}`p`-adic power of the class of {lean}`a` in the pro-{lean}`p` group
+$`A / N`. -/
 @[simp]
 theorem mk_padicPow_quotient (hA : IsProP p A) (N : Subgroup A) [N.Normal]
     [IsClosed (N : Set A)] (a : A) (l : ℤ_[p]) :
     ((hA.padicPow a l : A) : A ⧸ N) = (hA.quotient N).padicPow (a : A ⧸ N) l :=
   hA.map_padicPow (hA.quotient N) (QuotientGroup.mk' N) QuotientGroup.continuous_mk a l
 
-/-- **A `p`-adic power relation between the values of a continuous homomorphism holds in the
-quotient by its kernel**: if `χ : A →ₜ* B` is a continuous homomorphism of pro-`p` groups with
-`χ b = (χ a) ^ l`, then `b = a ^ l` in `A ⧸ ker χ`. -/
+/-- *A {lean}`p`-adic power relation between the values of a continuous homomorphism holds in the
+quotient by its kernel*: if {lean}`χ : A →ₜ* B` is a continuous homomorphism of pro-{lean}`p` groups
+with $`\chi b = (\chi a)^l`, then $`b = a^l` in $`A / \ker \chi`. -/
 theorem mk_eq_padicPow_mk_of_apply_eq_padicPow {B : Type v} [Group B] [TopologicalSpace B]
     [IsTopologicalGroup B] [CompactSpace B] [TotallyDisconnectedSpace B]
     (hA : IsProP p A) (hB : IsProP p B) (χ : A →ₜ* B) {a b : A} {l : ℤ_[p]}
@@ -447,9 +468,9 @@ section CommGroup
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type u} [CommGroup A] [TopologicalSpace A]
   [IsTopologicalGroup A] [CompactSpace A] [TotallyDisconnectedSpace A]
 
-/-- **An abelian pro-`p` group is a `ℤ_[p]`-module**, with `l` acting as the `p`-adic power
-by `l`. The prime is not determined by `A`, so this is a definition rather than an instance;
-consumers introduce it with `letI := hA.module`. -/
+/-- *An abelian pro-{lean}`p` group is a $`\mathbb{Z}_p`-module*, with $`l` acting as the
+{lean}`p`-adic power by $`l`. The prime is not determined by {lean}`A`, so this is a definition
+rather than an instance; consumers introduce it with {tactic}`letI := hA.module`. -/
 @[instance_reducible]
 noncomputable def module (hA : IsProP p A) : Module ℤ_[p] (Additive A) where
   smul l x := Additive.ofMul (hA.padicPow x.toMul l)
@@ -462,14 +483,14 @@ noncomputable def module (hA : IsProP p A) : Module ℤ_[p] (Additive A) where
   add_smul l l' x := congrArg Additive.ofMul (hA.padicPow_add x.toMul l l')
   zero_smul x := congrArg Additive.ofMul (hA.padicPow_zero x.toMul)
 
-/-- The scalar action underlying `TauCeti.IsProP.module` is the `p`-adic power. -/
+/-- The scalar action underlying {name}`TauCeti.IsProP.module` is the {lean}`p`-adic power. -/
 @[simp]
 theorem module_smul (hA : IsProP p A) (l : ℤ_[p]) (x : Additive A) :
     letI := hA.module
     l • x = Additive.ofMul (hA.padicPow x.toMul l) :=
   (rfl)
 
-/-- The `ℤ_[p]`-module structure on an abelian pro-`p` group is topological. -/
+/-- The $`\mathbb{Z}_p`-module structure on an abelian pro-{lean}`p` group is topological. -/
 theorem continuousSMul_module (hA : IsProP p A) :
     letI := hA.module
     ContinuousSMul ℤ_[p] (Additive A) :=
@@ -478,8 +499,8 @@ theorem continuousSMul_module (hA : IsProP p A) :
   -- by `TauCeti.IsProP.module_smul`.
   ⟨hA.continuous_padicPow⟩
 
-/-- **A continuous action by group endomorphisms is `ℤ_p`-linear**: it commutes with the scalar
-action of `TauCeti.IsProP.module`. -/
+/-- *A continuous action by group endomorphisms is $`\mathbb{Z}_p`-linear*: it commutes with the
+scalar action of {name}`TauCeti.IsProP.module`. -/
 theorem smulCommClass_module {Γ : Type*} [Monoid Γ] [MulDistribMulAction Γ A]
     [ContinuousConstSMul Γ A] (hA : IsProP p A) :
     letI := hA.module
@@ -496,10 +517,10 @@ variable {p : ℕ} [Fact p.Prime] {A : Type u} [Group A] [TopologicalSpace A]
   [IsTopologicalGroup A] [CompactSpace A] [TotallyDisconnectedSpace A]
 
 open scoped IsMulCommutative in
-/-- **In an abelian quotient the `p`-adic power is the scalar action.** If `N` is a closed normal
-subgroup of the pro-`p` group `A` with commutative quotient, then the class of `a ^ l` in
-`A ⧸ N`, written additively, is `l` times the class of `a` for the `ℤ_[p]`-module structure
-`TauCeti.IsProP.module` of the quotient. -/
+/-- *In an abelian quotient the {lean}`p`-adic power is the scalar action.* If {lean}`N` is a closed
+normal subgroup of the pro-{lean}`p` group {lean}`A` with commutative quotient, then the class of
+$`a^l` in $`A / N`, written additively, is {lean}`l` times the class of {lean}`a` for the
+$`\mathbb{Z}_p`-module structure {name}`TauCeti.IsProP.module` of the quotient. -/
 theorem ofMul_mk_padicPow_quotient (hA : IsProP p A) (N : Subgroup A) [N.Normal]
     [IsClosed (N : Set A)] [IsMulCommutative (A ⧸ N)] (a : A) (l : ℤ_[p]) :
     letI := (hA.quotient N).module
@@ -514,10 +535,10 @@ section Multiplicative
 variable {p : ℕ} [Fact p.Prime] {X : Type u} [AddGroup X] [TopologicalSpace X]
   [IsTopologicalAddGroup X] [CompactSpace X] [TotallyDisconnectedSpace X]
 
-/-- Along a continuous additive homomorphism `g : ℤ_[p] →+ X` into an additive group whose
-multiplicative type tag is pro-`p`, the `p`-adic power of `ofAdd (g 1)` is `ofAdd ∘ g`: the
-exponent acts through `g`. This computes the `p`-adic powers in a product of pro-`p` groups
-coordinatewise. -/
+/-- Along a continuous additive homomorphism {lean}`g : ℤ_[p] →+ X` into an additive group whose
+multiplicative type tag is pro-{lean}`p`, the {lean}`p`-adic power of $`\operatorname{ofAdd}(g(1))`
+is $`\operatorname{ofAdd} \circ g`: the exponent acts through {lean}`g`. This computes the
+{lean}`p`-adic powers in a product of pro-{lean}`p` groups coordinatewise. -/
 theorem padicPow_ofAdd_apply_one (hX : IsProP p (Multiplicative X)) (g : ℤ_[p] →+ X)
     (hg : Continuous g) (l : ℤ_[p]) :
     hX.padicPow (Multiplicative.ofAdd (g 1)) l = Multiplicative.ofAdd (g l) :=

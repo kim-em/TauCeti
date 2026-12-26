@@ -13,45 +13,51 @@ import TauCeti.Analysis.Normed.Field.UnitSphere
 import TauCeti.Analysis.Normed.Ring.CompactMonoid
 import TauCeti.Analysis.Normed.Algebra.NoSmallSubgroups
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Which powers `n ↦ a ^ n` extend continuously to `ℤ̂`
+# Which powers $`n \mapsto a^n` extend continuously to $`\hat{\mathbb{Z}}`
 
-An element `a` of a topological monoid `M` is the value at `zHat.gen` of a continuous homomorphism
-`ℤ̂ → M` exactly when `n ↦ a ^ n` extends continuously from `ℤ` to `ℤ̂`. This is the hypothesis
-under which an unramified character `Φ ↦ a` of the absolute Galois group of a local field exists.
-Every element of finite order extends (`TauCeti.zHat.exists_hom_gen_of_isOfFinOrder`): it is the
-image of a generator of a finite discrete cyclic group, to which `zHat.lift` applies. This file
+An element $`a` of a topological monoid $`M` is the value at
+{name (full := TauCeti.zHat.gen)}`zHat.gen` of a continuous homomorphism $`\hat{\mathbb{Z}} \to M`
+exactly when $`n \mapsto a^n` extends continuously from $`\mathbb{Z}` to $`\hat{\mathbb{Z}}`. This
+is the hypothesis under which an unramified character $`\Phi \mapsto a` of the absolute Galois group
+of a local field exists. Every element of finite order extends
+({forward}`TauCeti.zHat.exists_hom_gen_of_isOfFinOrder`): it is the image of a generator of a finite
+discrete cyclic group, to which {name (full := TauCeti.zHat.lift)}`zHat.lift` applies. This file
 decides the question in three cases.
 
-* **Normed division rings.** A continuous homomorphism from a compact group such as `ℤ̂` into a
-  normed division ring takes values of norm `1`
-  (`ContinuousMonoidHom.norm_apply_eq_one_of_compactSpace_of_group`). Conversely, in a proper
-  ultrametric normed division ring, such as a finite extension of `ℚ_ℓ`, the unit sphere is a
-  compact totally disconnected group, so every `a` with `‖a‖ = 1` lifts. Hence `n ↦ a ^ n` extends
-  exactly when `a` is a unit of the valuation ring.
-* **Discrete groups.** The image of the compact group `ℤ̂` in a discrete group is finite, so `a`
-  has finite order (`ContinuousMonoidHom.isOfFinOrder_apply_of_compactSpace`). In particular an
-  element of infinite order, such as `1 + ℓ` in a discrete group, never extends.
-* **Normed rings without small subgroups.** In a normed ring whose norm is homogeneous under
-  integer scalars, such as `ℂ`, every value of a continuous homomorphism from a profinite group
-  such as `ℤ̂` has finite order
-  (`ContinuousMonoidHom.isOfFinOrder_apply_of_compactSpace_of_totallyDisconnectedSpace`). Hence in
-  `ℂ`, `n ↦ α ^ n` extends exactly when `α` is a root of unity.
+* *Normed division rings.* A continuous homomorphism from a compact group such as
+  $`\hat{\mathbb{Z}}` into a normed division ring takes values of norm $`1`
+  ({name}`ContinuousMonoidHom.norm_apply_eq_one_of_compactSpace_of_group`). Conversely, in a proper
+  ultrametric normed division ring, such as a finite extension of $`\mathbb{Q}_{\mathcal{l}}`, the
+  unit sphere is a compact totally disconnected group, so every $`a` with $`\|a\| = 1` lifts. Hence
+  $`n \mapsto a^n` extends exactly when $`a` is a unit of the valuation ring.
+* *Discrete groups.* The image of the compact group $`\hat{\mathbb{Z}}` in a discrete group is
+  finite, so $`a` has finite order ({name}`ContinuousMonoidHom.isOfFinOrder_apply_of_compactSpace`).
+  In particular an element of infinite order, such as $`1 + \mathcal{l}` in a discrete group, never
+  extends.
+* *Normed rings without small subgroups.* In a normed ring whose norm is homogeneous under integer
+  scalars, such as $`\mathbb{C}`, every value of a continuous homomorphism from a profinite group
+  such as $`\hat{\mathbb{Z}}` has finite order
+  ({name}`ContinuousMonoidHom.isOfFinOrder_apply_of_compactSpace_of_totallyDisconnectedSpace`).
+  Hence in $`\mathbb{C}`, $`n \mapsto \alpha^n` extends exactly when $`\alpha` is a root of unity.
 
 ## Main results
 
-* `TauCeti.zHat.exists_hom_gen_iff_norm_eq_one`: in a proper ultrametric normed division ring,
-  `n ↦ a ^ n` extends continuously to `ℤ̂` iff `‖a‖ = 1`.
-* `TauCeti.zHat.exists_hom_gen_iff_isOfFinOrder`: in a discrete group, `n ↦ a ^ n` extends
-  continuously to `ℤ̂` iff `a` has finite order.
-* `TauCeti.zHat.exists_hom_gen_iff_isOfFinOrder_of_normSMulClass`: in a normed ring whose norm is
-  homogeneous under integer scalars, such as `ℂ`, `n ↦ a ^ n` extends continuously to `ℤ̂` iff `a`
-  has finite order.
+* {forward}`TauCeti.zHat.exists_hom_gen_iff_norm_eq_one`: in a proper ultrametric normed division
+  ring, $`n \mapsto a^n` extends continuously to $`\hat{\mathbb{Z}}` iff $`\|a\| = 1`.
+* {forward}`TauCeti.zHat.exists_hom_gen_iff_isOfFinOrder`: in a discrete group, $`n \mapsto a^n`
+  extends continuously to $`\hat{\mathbb{Z}}` iff $`a` has finite order.
+* {forward}`TauCeti.zHat.exists_hom_gen_iff_isOfFinOrder_of_normSMulClass`: in a normed ring whose
+  norm is homogeneous under integer scalars, such as $`\mathbb{C}`, $`n \mapsto a^n` extends
+  continuously to $`\hat{\mathbb{Z}}` iff $`a` has finite order.
 
 ## References
 
-* F. Calegari and D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari and D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), 297–433; arXiv:1207.4224v2, pp. 7–8.
 -/
 
@@ -65,9 +71,10 @@ namespace zHat
 
 universe u v
 
-/-- **Elements of finite order extend to `ℤ̂`.** In a topological monoid, an element `a` of finite
-order is the value at `zHat.gen` of a continuous homomorphism `ℤ̂ → M`: it factors through the
-finite discrete group `Multiplicative (ZMod (orderOf a))`, to which `zHat.lift` applies. -/
+/-- *Elements of finite order extend to $`\hat{\mathbb{Z}}`.* In a topological monoid, an element
+{lean}`a` of finite order is the value at {name}`zHat.gen` of a continuous homomorphism
+$`\hat{\mathbb{Z}} \to M`: it factors through the finite discrete group
+{lean}`Multiplicative (ZMod (orderOf a))`, to which {name}`zHat.lift` applies. -/
 theorem exists_hom_gen_of_isOfFinOrder {M : Type v} [Monoid M] [TopologicalSpace M]
     {a : M} (ha : IsOfFinOrder a) : ∃ ψ : zHat.{u} →ₜ* M, ψ gen = a := by
   let n : ℕ+ := ⟨orderOf a, ha.orderOf_pos⟩
@@ -82,9 +89,10 @@ section NormedDivisionRing
 
 variable {𝕜 : Type v} [NormedDivisionRing 𝕜]
 
-/-- **Extension to `ℤ̂` in a local field.** In a proper ultrametric normed division ring (for
-example a finite extension of `ℚ_ℓ`), `n ↦ a ^ n` extends to a continuous homomorphism `ℤ̂ → 𝕜`
-exactly when `‖a‖ = 1`, that is when `a` is a unit of the valuation ring. -/
+/-- *Extension to $`\hat{\mathbb{Z}}` in a local field.* In a proper ultrametric normed division
+ring (for example a finite extension of $`\mathbb{Q}_{\mathcal{l}}`), $`n \mapsto a^n` extends to a
+continuous homomorphism $`\hat{\mathbb{Z}} \to \mathbb{k}` exactly when $`\|a\| = 1`, that is when
+{lean}`a` is a unit of the valuation ring. -/
 theorem exists_hom_gen_iff_norm_eq_one [ProperSpace 𝕜] [IsUltrametricDist 𝕜] (a : 𝕜) :
     (∃ ψ : zHat.{u} →ₜ* 𝕜, ψ gen = a) ↔ ‖a‖ = 1 := by
   refine ⟨fun ⟨ψ, hψ⟩ ↦ hψ ▸ ψ.norm_apply_eq_one_of_compactSpace_of_group gen, fun ha ↦ ?_⟩
@@ -98,8 +106,9 @@ section Discrete
 
 variable {G : Type v} [Group G] [TopologicalSpace G] [DiscreteTopology G]
 
-/-- **Extension to `ℤ̂` in a discrete group.** In a discrete group, `n ↦ a ^ n` extends to a
-continuous homomorphism `ℤ̂ → G` exactly when `a` has finite order. -/
+/-- *Extension to $`\hat{\mathbb{Z}}` in a discrete group.* In a discrete group, $`n \mapsto a^n`
+extends to a continuous homomorphism $`\hat{\mathbb{Z}} \to G` exactly when {lean}`a` has finite
+order. -/
 theorem exists_hom_gen_iff_isOfFinOrder (a : G) :
     (∃ ψ : zHat.{u} →ₜ* G, ψ gen = a) ↔ IsOfFinOrder a :=
   ⟨fun ⟨ψ, hψ⟩ ↦ hψ ▸ ψ.isOfFinOrder_apply_of_compactSpace gen, exists_hom_gen_of_isOfFinOrder⟩
@@ -110,9 +119,10 @@ section NormedRing
 
 variable {A : Type v} [NormedRing A] [NormSMulClass ℤ A]
 
-/-- **Extension to `ℤ̂` in a normed ring.** In a normed ring whose norm is homogeneous under
-integer scalars, such as `ℂ`, `n ↦ a ^ n` extends to a continuous homomorphism `ℤ̂ → A` exactly
-when `a` has finite order; in `ℂ`, when `a` is a root of unity. -/
+/-- *Extension to $`\hat{\mathbb{Z}}` in a normed ring.* In a normed ring whose norm is homogeneous
+under integer scalars, such as $`\mathbb{C}`, $`n \mapsto a^n` extends to a continuous homomorphism
+$`\hat{\mathbb{Z}} \to A` exactly when {lean}`a` has finite order; in $`\mathbb{C}`, when {lean}`a`
+is a root of unity. -/
 theorem exists_hom_gen_iff_isOfFinOrder_of_normSMulClass (a : A) :
     (∃ ψ : zHat.{u} →ₜ* A, ψ gen = a) ↔ IsOfFinOrder a :=
   ⟨fun ⟨ψ, hψ⟩ ↦ hψ ▸

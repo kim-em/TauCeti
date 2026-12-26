@@ -7,16 +7,21 @@ module
 
 public import Mathlib.Algebra.Lie.OfAssociative
 public import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bracket of a finite-dimensional Lie module as a continuous bilinear map
 
-Let `L` be a Lie algebra over a complete nontrivially normed field `𝕜` acting on a Lie module `M`,
-both finite-dimensional Hausdorff topological vector spaces. Every bilinear map between such spaces
-is continuous, so the action `(x, m) ↦ ⁅x, m⁆` is a continuous bilinear map
-`TauCeti.lieL 𝕜 L M : L →L[𝕜] M →L[𝕜] M` (`TauCeti.lieL_apply`). Taking `M = L` gives the bracket
-of `L`. Through `ContinuousLinearMap.isBoundedBilinearMap`, this makes the bracket of a
-finite-dimensional normed Lie algebra smooth.
+Let $`L` be a Lie algebra over a complete nontrivially normed field $`\mathbb{k}` acting on a Lie
+module $`M`, both finite-dimensional Hausdorff topological vector spaces. Every bilinear map between
+such spaces is continuous, so the action $`(x, m) \mapsto [x, m]` is a continuous bilinear map
+{forward}`TauCeti.lieL` 𝕜 L M (with $`\mathbb{k}`, $`L`, $`M` as above), from $`L` to the continuous
+$`\mathbb{k}`-linear maps from $`M` to $`M` ({forward}`TauCeti.lieL_apply`). Taking $`M = L` gives
+the bracket of $`L`. Through
+{name (scope := "Mathlib.Analysis.Normed.Operator.BoundedLinearMaps")}`ContinuousLinearMap.isBoundedBilinearMap`,
+this makes the bracket of a finite-dimensional normed Lie algebra smooth.
 -/
 
 public section
@@ -32,8 +37,8 @@ variable (𝕜 L M : Type*) [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [TopologicalSpace M] [IsTopologicalAddGroup M] [ContinuousSMul 𝕜 M]
   [FiniteDimensional 𝕜 M] [T2Space M]
 
-/-- The action `(x, m) ↦ ⁅x, m⁆` of a finite-dimensional Lie algebra on a finite-dimensional Lie
-module, as a continuous bilinear map. For `M = L` this is the bracket of `L`. -/
+/-- The action $`(x, m) \mapsto [x, m]` of a finite-dimensional Lie algebra on a finite-dimensional
+Lie module, as a continuous bilinear map. For $`M = L` this is the bracket of {lean}`L`. -/
 def lieL : L →L[𝕜] M →L[𝕜] M :=
   (LieModule.toEnd 𝕜 L M : L →ₗ[𝕜] Module.End 𝕜 M).toContinuousBilinearMap
 

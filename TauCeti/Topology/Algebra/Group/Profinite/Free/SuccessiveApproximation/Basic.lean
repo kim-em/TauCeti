@@ -8,102 +8,116 @@ module
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Comparison
 import TauCeti.Algebra.Group.Subgroup.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive approximation of a relator by basis modifications
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite linearly ordered type `X`, with lower
-`p`-series `λ_k = λ_k(F)`, and let `r, w ∈ λ_1(F)` be two relators with the same class
-`ρ ∈ gr_1(F)`, that is `r ≡ w mod λ_2(F)`. The basis modification `θ_w : x_i ↦ x_i * w_i` by a
-family `w : X → λ_m(F)` moves `r` inside its coset modulo `λ_{m+1}(F)` by the class
-`δ_ρ(ω) ∈ gr_{m+1}(F)` of `TauCeti.freeProP.basisModificationDelta`, and it leaves the class `ρ`
-unchanged. So a congruence `r ≡ w mod λ_{m+1}` improves to a congruence modulo `λ_{m+2}` by one
-basis modification at level `m` as soon as the class of the deviation `r⁻¹ * w` in `gr_{m+1}(F)`
-lies in the image of `δ_ρ` (`TauCeti.freeProP.inv_basisModification_mul_mem_pLowerCentralSeries`),
-and finitely many modifications carry `r` to `w` modulo any term of the series.
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a finite
+linearly ordered type $`X`, with lower $`p`-series $`\lambda_k = \lambda_k(F)`, and let
+$`r, w \in \lambda_1(F)` be two relators with the same class $`\rho \in gr_1(F)`, that is
+$`r \equiv w \mod \lambda_2(F)`. The basis modification $`\theta_w : x_i \mapsto x_i \cdot w_i` by a
+family $`w : X \to \lambda_m(F)` moves $`r` inside its coset modulo $`\lambda_{m+1}(F)` by the class
+$`\delta_{\rho}(\omega) \in gr_{m+1}(F)` of {name}`TauCeti.freeProP.basisModificationDelta`, and it
+leaves the class $`\rho` unchanged. So a congruence $`r \equiv w \mod \lambda_{m+1}` improves to a
+congruence modulo $`\lambda_{m+2}` by one basis modification at level $`m` as soon as the class of
+the deviation $`r^{-1} \cdot w` in $`gr_{m+1}(F)` lies in the image of $`\delta_{\rho}`
+({forward}`TauCeti.freeProP.inv_basisModification_mul_mem_pLowerCentralSeries`), and finitely many
+modifications carry $`r` to $`w` modulo any term of the series.
 
 The limit is taken by
-`TauCeti.IsProP.exists_continuousMulEquiv_apply_eq_of_forall_exists_surjective` of
-`TauCeti.Topology.Algebra.Group.Profinite.ProP.Comparison`, which holds in any topologically
-finitely generated pro-`p` group: the finite approximations are surjective endomorphisms of `F` by
-Burnside's criterion (`TauCeti.IsProP.surjective_of_forall_inv_mul_mem_pLowerCentralSeries_one`),
-and the levelwise comparison schema assembles them into a continuous automorphism `e` of `F` with
-`e r = w`. Constraints `x_i⁻¹ * φ(x_i) ∈ C i` on the approximations by closed subgroups `C i` pass
-to `e`, since membership in a closed subgroup is detected on the finite quotients of `F`.
+{name}`TauCeti.IsProP.exists_continuousMulEquiv_apply_eq_of_forall_exists_surjective` of
+{module}`TauCeti.Topology.Algebra.Group.Profinite.ProP.Comparison`, which holds in any topologically
+finitely generated pro-$`p` group: the finite approximations are surjective endomorphisms of $`F` by
+Burnside's criterion
+({name}`TauCeti.IsProP.surjective_of_forall_inv_mul_mem_pLowerCentralSeries_one`), and the levelwise
+comparison schema assembles them into a continuous automorphism $`e` of $`F` with $`e(r) = w`.
+Constraints $`x_i^{-1} \cdot \varphi(x_i) \in C(i)` on the approximations by closed subgroups
+$`C(i)` pass to $`e`, since membership in a closed subgroup is detected on the finite quotients of
+$`F`.
 
 ## The constrained argument
 
-The map `δ_ρ` is rarely onto `gr_{m+1}(F)`, and the corrections that a normal-form argument may use
-are often restricted: they have to lie in the kernel of a character, or in the closed commutator
-subgroup, so that an invariant of the moving relator is preserved. The successive-approximation
-theorem is therefore stated with two constraints, a set `Z ⊆ F` in which the deviations are known to
-lie and a family `C : X → Subgroup F` of **admissible corrections**, one subgroup per generator. A
-continuous endomorphism `φ` of `F` is *admissible* when `x_i⁻¹ * φ(x_i) ∈ C i` for every `i`; the
-basis modification `θ_ω` by a family with `ω_i ∈ C i` is admissible, and a composite `θ_ω ∘ φ` of
-an admissible basis modification with an admissible `φ` is admissible as soon as `θ_ω` maps each
-`C i` into itself. The hypotheses of the theorem are then
+The map $`\delta_{\rho}` is rarely onto $`gr_{m+1}(F)`, and the corrections that a normal-form
+argument may use are often restricted: they have to lie in the kernel of a character, or in the
+closed commutator subgroup, so that an invariant of the moving relator is preserved. The
+successive-approximation theorem is therefore stated with two constraints, a set $`Z \subseteq F` in
+which the deviations are known to lie and a family $`C : X \to \operatorname{Subgroup}(F)` of
+*admissible corrections*, one subgroup per generator. A continuous endomorphism $`\varphi` of $`F`
+is _admissible_ when $`x_i^{-1} \cdot \varphi(x_i) \in C(i)` for every $`i`; the basis modification
+$`\theta_{\omega}` by a family with $`\omega_i \in C i` is admissible, and a composite
+$`\theta_{\omega} \circ \varphi` of an admissible basis modification with an admissible $`\varphi`
+is admissible as soon as $`\theta_{\omega}` maps each $`C(i)` into itself. The hypotheses of the
+theorem are then
 
-* **stability:** every admissible basis modification `θ_ω`, `ω : X → λ_1(F)`, preserves each `C i`;
-* **the invariant:** for every admissible `φ` congruent to the identity modulo `λ_1(F)` the
-  deviation `(φ r)⁻¹ * w` lies in `Z`;
-* **the constrained span statement:** for every `m ≥ 1`, the class in `gr_{m+1}(F)` of an element
-  of `λ_{m+1}(F) ∩ Z` is `δ_ρ(⟦ω⟧)` for a family `ω : X → λ_m(F)` with `ω_i ∈ C i` for every `i`.
+* *stability:* every admissible basis modification $`\theta_{\omega}`,
+  $`\omega : X \to \lambda_1(F)`, preserves each $`C(i)`;
+* *the invariant:* for every admissible $`\varphi` congruent to the identity modulo $`\lambda_1(F)`
+  the deviation $`\varphi(r)^{-1} \cdot w` lies in $`Z`;
+* *the constrained span statement:* for every $`m \ge 1`, the class in $`gr_{m+1}(F)` of an element
+  of $`\lambda_{m+1}(F) \cap Z` is $`\delta_{\rho}([\![\omega]\!])` for a family
+  $`\omega : X \to \lambda_m(F)` with $`\omega_i \in C i` for every $`i`.
 
 Under them every finite approximation is admissible
-(`TauCeti.freeProP.exists_continuousMonoidHom_inv_mul_apply_mem_pLowerCentralSeries`), and when
-each `C i` is closed an admissible continuous automorphism of `F` carries `r` to `w`
-(`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq`).
-The constrained span statement is assumed, not established here; span statements for `δ_ρ`, such as
-those of `TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Range`, supply it for the
-relators in normal form.
+({forward}`TauCeti.freeProP.exists_continuousMonoidHom_inv_mul_apply_mem_pLowerCentralSeries`), and
+when each $`C(i)` is closed an admissible continuous automorphism of $`F` carries $`r` to $`w`
+({forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq`). The constrained span statement is
+assumed, not established here; span statements for $`\delta_{\rho}`, such as those of
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Range`, supply it
+for the relators in normal form.
 
 Two special cases are the successive-approximation theorems of Labute's proof of his normal-form
 theorem.
 
-* When `δ_ρ` is onto `gr_{m+1}(F)` for every `m ≥ 1`, every deviation is absorbed with no
-  constraint, `Z = F` and `C i = F`
-  (`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_top`).
-  This hypothesis is established for the relators `x₁^p (x₁, x₂) (x₃, x₄) ⋯` at odd `p`
-  (`TauCeti.freeProP.range_basisModificationDelta_eq_top_of_odd`).
-* When `ρ` has no `p`-power part, `Im δ_ρ` misses the classes `π^{m+1} ξ_i` of the `p`-powers of
-  the generators, so `δ_ρ` is not onto `gr_{m+1}(F)`. The **relative** theorem
-  (`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_exponentSum_eq`) takes `Z` to be the
-  closed commutator subgroup `K = closure [F, F]` and `C i = K` at the generators `i` carrying a
-  nonzero coordinate of the exponent vector `v = exponentSum r`, with no constraint elsewhere: it
-  assumes that `r` and `w` have the same exponent vector, and that every deviation in
-  `λ_{m+1}(F) ∩ K` is `δ_ρ` of a level-`m` correction `ω` with `ω_i ∈ K` at every `i` with
-  `v_i ≠ 0`. Such a correction preserves the exponent vector of the relator
-  (`TauCeti.freeProP.exponentSum_apply_eq_of_forall_inv_mul_apply_mem`), which is the invariant
-  keeping the deviation in `K` at every level. The relators `x₁^q (x₁, x₂) (x₃, x₄) ⋯` with `q = 0`
-  or `q = p^f`, `f ≥ 2`, whose `p`-power part `x₁^q` lies in `λ_2(F)`, are the intended
-  application; for `q = 0` the relator lies in `K`, the exponent vector vanishes and the constraint
-  on `ω` is empty.
+* When $`\delta_{\rho}` is onto $`gr_{m+1}(F)` for every $`m \ge 1`, every deviation is absorbed
+  with no constraint, $`Z = F` and $`C(i) = F`
+  ({forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_top`).
+  This hypothesis is established for the relators $`x_1^p (x_1, x_2) (x_3, x_4) \cdots` at odd $`p`
+  ({name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.BasisModification.Range")}`TauCeti.freeProP.range_basisModificationDelta_eq_top_of_odd`).
+* When $`\rho` has no $`p`-power part, $`\operatorname{Im} \delta_{\rho}` misses the classes
+  $`\pi^{m+1} \xi_i` of the $`p`-powers of the generators, so $`\delta_{\rho}` is not onto
+  $`gr_{m+1}(F)`. The *relative* theorem
+  ({forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_exponentSum_eq`) takes $`Z` to
+  be the closed commutator subgroup $`K = \operatorname{closure}[F, F]` and $`C(i) = K` at the
+  generators $`i` carrying a nonzero coordinate of the exponent vector
+  $`v = \operatorname{exponentSum}(r)`, with no constraint elsewhere: it assumes that $`r` and $`w`
+  have the same exponent vector, and that every deviation in $`\lambda_{m+1}(F) \cap K` is
+  $`\delta_{\rho}` of a level-$`m` correction $`\omega` with $`\omega_i \in K` at every $`i` with
+  $`v_i \ne 0`. Such a correction preserves the exponent vector of the relator
+  ({name}`TauCeti.freeProP.exponentSum_apply_eq_of_forall_inv_mul_apply_mem`), which is the
+  invariant keeping the deviation in $`K` at every level. The relators
+  $`x_1^q (x_1, x_2) (x_3, x_4) \cdots` with $`q = 0` or $`q = p^f`, $`f \ge 2`, whose $`p`-power
+  part $`x_1^q` lies in $`\lambda_2(F)`, are the intended application; for $`q = 0` the relator lies
+  in $`K`, the exponent vector vanishes and the constraint on $`\omega` is empty.
 
-The general form is the shape of Labute's arguments over the kernel `X = ker χ` of an orientation
-character `χ` of `F`: there `C i = X` for every `i`, so that the admissible modifications, and the
-automorphism of the conclusion, preserve `χ`, and `Z` is the set of elements of `X` killed by a
-family of continuous crossed homomorphisms
-`F → ℤ_p` twisted by `χ`, an invariant of the relator that the admissible modifications of a
-normal-form word also preserve.
+The general form is the shape of Labute's arguments over the kernel $`X = \ker \chi` of an
+orientation character $`\chi` of $`F`: there $`C(i) = X` for every $`i`, so that the admissible
+modifications, and the automorphism of the conclusion, preserve $`\chi`, and $`Z` is the set of
+elements of $`X` killed by a family of continuous crossed homomorphisms $`F \to \mathbb{Z}_p`
+twisted by $`\chi`, an invariant of the relator that the admissible modifications of a normal-form
+word also preserve.
 
 ## Main results
 
-* `TauCeti.freeProP.inv_basisModification_mul_mem_pLowerCentralSeries`: one step of the
+* {forward}`TauCeti.freeProP.inv_basisModification_mul_mem_pLowerCentralSeries`: one step of the
   approximation, a basis modification absorbing the class of the deviation.
-* `TauCeti.freeProP.exists_continuousMonoidHom_inv_mul_apply_mem_pLowerCentralSeries`: the
+* {forward}`TauCeti.freeProP.exists_continuousMonoidHom_inv_mul_apply_mem_pLowerCentralSeries`: the
   finite approximations, one admissible basis modification per level.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq` is **the constrained
-  successive-approximation theorem**: an admissible continuous automorphism of `F` carries `r` to
-  `w` when the deviations in `Z` are absorbed by admissible corrections and the `C i` are closed.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_top`:
-  the unconstrained case, where `δ_ρ` is onto in every degree.
-* `TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_exponentSum_eq` is **the relative
-  successive-approximation theorem**: the case of two relators with the same exponent vector, whose
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq` is *the constrained
+  successive-approximation theorem*: an admissible continuous automorphism of $`F` carries $`r` to
+  $`w` when the deviations in $`Z` are absorbed by admissible corrections and the $`C(i)` are
+  closed.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_top`:
+  the unconstrained case, where $`\delta_{\rho}` is onto in every degree.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_exponentSum_eq` is *the relative
+  successive-approximation theorem*: the case of two relators with the same exponent vector, whose
   deviations in the closed commutator subgroup are absorbed by corrections preserving that vector.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §3,
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §3,
   Proposition 5 and the proof of Theorem 3, and §4, the proofs of Theorems 5 and 6.
 -/
 
@@ -119,10 +133,12 @@ variable {p : ℕ} [Fact p.Prime] {X : Type u} [Finite X] [LinearOrder X]
 
 /-! ### One step of the approximation -/
 
-/-- **One step of the successive approximation.** Let `s ∈ λ_1(F)` and `w ∈ F` with
-`s⁻¹ * w ∈ λ_{m+1}(F)`, `m ≥ 1`, and let `ω : X → λ_m(F)` be a family whose classes satisfy
-`δ_σ(⟦ω⟧) = ` the class of `s⁻¹ * w` in `gr_{m+1}(F)`, where `σ ∈ gr_1(F)` is the class of `s`. Then
-the basis modification `θ_ω` improves the congruence by one level: `(θ_ω s)⁻¹ * w ∈ λ_{m+2}(F)`. -/
+/-- *One step of the successive approximation.* Let $`s \in \lambda_1(F)` and $`w \in F` with
+$`s^{-1} \cdot w \in \lambda_{m+1}(F)`, $`m \ge 1`, and let $`\omega : X \to \lambda_m(F)` be a
+family whose classes satisfy $`\delta_{\sigma}([\![\omega]\!]) =` the class of $`s^{-1} \cdot w` in
+$`gr_{m+1}(F)`, where $`\sigma \in gr_1(F)` is the class of {lean}`s`. Then the basis modification
+$`\theta_{\omega}` improves the congruence by one level:
+$`\theta_{\omega}(s)^{-1} \cdot w \in \lambda_{m+2}(F)`. -/
 theorem inv_basisModification_mul_mem_pLowerCentralSeries {m : ℕ} (hm : 1 ≤ m)
     (s : pLowerCentralSeries p (freeProP p X) 1) (w : freeProP p X)
     (hs : (s : freeProP p X)⁻¹ * w ∈ pLowerCentralSeries p (freeProP p X) (m + 1))
@@ -140,14 +156,17 @@ theorem inv_basisModification_mul_mem_pLowerCentralSeries {m : ℕ} (hm : 1 ≤ 
 
 /-! ### The finite approximations -/
 
-/-- **Finite successive approximation with constraints.** Let `r, w ∈ λ_1(F)` have the same class
-`ρ ∈ gr_1(F)`, let `Z ⊆ F` and let `C : X → Subgroup F` be the admissible corrections, with every
-admissible basis modification `θ_ω`, `ω : X → λ_1(F)` with `ω_i ∈ C i` for every `i`, preserving
-each `C i`, and every admissible endomorphism `φ` of `F`, one with `x_i⁻¹ * φ(x_i) ∈ C i` for every
-`i`, congruent to the identity modulo `λ_1(F)` having its deviation `(φ r)⁻¹ * w` in `Z`. Suppose
-that for `1 ≤ m ≤ k` every element of `λ_{m+1}(F)` lying in `Z` has class `δ_ρ(⟦ω⟧)` for a family
-`ω : X → λ_m(F)` with `ω_i ∈ C i` for every `i`. Then there is an admissible continuous
-endomorphism `φ` of `F`, congruent to the identity modulo `λ_1(F)`, with `φ r ≡ w mod λ_{k+2}(F)`.
+/-- *Finite successive approximation with constraints.* Let $`r, w \in \lambda_1(F)` have the same
+class $`\rho \in gr_1(F)`, let $`Z \subseteq F` and let $`C : X \to \operatorname{Subgroup}(F)` be
+the admissible corrections, with every admissible basis modification $`\theta_{\omega}`,
+$`\omega : X \to \lambda_1(F)` with $`\omega_i \in C i` for every $`i`, preserving each $`C(i)`, and
+every admissible endomorphism $`\varphi` of $`F`, one with $`x_i^{-1} \cdot \varphi(x_i) \in C(i)`
+for every $`i`, congruent to the identity modulo $`\lambda_1(F)` having its deviation
+$`\varphi(r)^{-1} \cdot w` in {lean}`Z`. Suppose that for $`1 \le m \le k` every element of
+$`\lambda_{m+1}(F)` lying in {lean}`Z` has class $`\delta_{\rho}([\![\omega]\!])` for a family
+$`\omega : X \to \lambda_m(F)` with $`\omega_i \in C i` for every $`i`. Then there is an admissible
+continuous endomorphism $`\varphi` of $`F`, congruent to the identity modulo $`\lambda_1(F)`, with
+$`\varphi(r) \equiv w \mod \lambda_{k+2}(F)`.
 -/
 theorem exists_continuousMonoidHom_inv_mul_apply_mem_pLowerCentralSeries
     (Z : Set (freeProP p X)) (C : X → Subgroup (freeProP p X))
@@ -208,21 +227,24 @@ theorem exists_continuousMonoidHom_inv_mul_apply_mem_pLowerCentralSeries
 
 /-! ### The limit -/
 
-/-- **The constrained successive-approximation theorem.** Let `r, w ∈ λ_1(F)` be relators of the
-free pro-`p` group `F` on a finite linearly ordered type with the same class `ρ ∈ gr_1(F)`, let
-`Z ⊆ F` and let `C : X → Subgroup F` be closed admissible corrections, with every admissible basis
-modification `θ_ω`, `ω : X → λ_1(F)` with `ω_i ∈ C i` for every `i`, preserving each `C i`, and
-every admissible endomorphism `φ` of `F`, one with `x_i⁻¹ * φ(x_i) ∈ C i` for every `i`, congruent
-to the identity modulo `λ_1(F)` having its deviation `(φ r)⁻¹ * w` in `Z`. Suppose that for every
-`m ≥ 1` each element of `λ_{m+1}(F)` lying in `Z` has class `δ_ρ(⟦ω⟧)` for a family
-`ω : X → λ_m(F)` with `ω_i ∈ C i` for every `i`. Then an admissible continuous automorphism of `F`
-carries `r` to `w`.
+/-- *The constrained successive-approximation theorem.* Let $`r, w \in \lambda_1(F)` be relators of
+the free pro-{lean}`p` group $`F` on a finite linearly ordered type with the same class
+$`\rho \in gr_1(F)`, let $`Z \subseteq F` and let $`C : X \to \operatorname{Subgroup}(F)` be closed
+admissible corrections, with every admissible basis modification $`\theta_{\omega}`,
+$`\omega : X \to \lambda_1(F)` with $`\omega_i \in C i` for every $`i`, preserving each $`C(i)`, and
+every admissible endomorphism $`\varphi` of $`F`, one with $`x_i^{-1} \cdot \varphi(x_i) \in C(i)`
+for every $`i`, congruent to the identity modulo $`\lambda_1(F)` having its deviation
+$`\varphi(r)^{-1} \cdot w` in {lean}`Z`. Suppose that for every $`m \ge 1` each element of
+$`\lambda_{m+1}(F)` lying in {lean}`Z` has class $`\delta_{\rho}([\![\omega]\!])` for a family
+$`\omega : X \to \lambda_m(F)` with $`\omega_i \in C i` for every $`i`. Then an admissible
+continuous automorphism of $`F` carries {lean}`r` to {lean}`w`.
 
 The admissibility of the automorphism is the limit of the admissibility of the finite
-approximations, which needs the `C i` closed. The constrained span statement is the hypothesis a
-normal-form argument has to establish; it is assumed here. Taking `Z = F` and `C i = F` recovers
+approximations, which needs the $`C(i)` closed. The constrained span statement is the hypothesis a
+normal-form argument has to establish; it is assumed here. Taking $`Z = F` and $`C(i) = F` recovers
 the unconstrained theorem
-`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_top`. -/
+{forward}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_top`.
+-/
 theorem exists_continuousMulEquiv_apply_eq
     (Z : Set (freeProP p X)) (C : X → Subgroup (freeProP p X))
     (hclosed : ∀ i, IsClosed (C i : Set (freeProP p X)))
@@ -247,10 +269,10 @@ theorem exists_continuousMulEquiv_apply_eq
   exact ⟨φ, (isProP_freeProP p X).surjective_of_forall_inv_mul_mem_pLowerCentralSeries_one
     (φ := φ.toMonoidHom) φ.continuous hφ, hφC, pLowerCentralSeries_antitone (by omega) hr⟩
 
-/-- **The unconstrained successive-approximation theorem.** Let `r, w ∈ λ_1(F)` be relators of
-the free pro-`p` group `F` on a finite linearly ordered type with the same class `ρ ∈ gr_1(F)`, and
-suppose the basis-modification map `δ_ρ` is onto `gr_{m+1}(F)` for every `m ≥ 1`. Then a continuous
-automorphism of `F` carries `r` to `w`. -/
+/-- *The unconstrained successive-approximation theorem.* Let $`r, w \in \lambda_1(F)` be relators
+of the free pro-{lean}`p` group $`F` on a finite linearly ordered type with the same class
+$`\rho \in gr_1(F)`, and suppose the basis-modification map $`\delta_{\rho}` is onto $`gr_{m+1}(F)`
+for every $`m \ge 1`. Then a continuous automorphism of $`F` carries {lean}`r` to {lean}`w`. -/
 theorem exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_top
     (r w : pLowerCentralSeries p (freeProP p X) 1)
     (h : gradedMk p (freeProP p X) 1 r = gradedMk p (freeProP p X) 1 w)
@@ -265,20 +287,23 @@ theorem exists_continuousMulEquiv_apply_eq_of_range_basisModificationDelta_eq_to
   choose ω hω using fun i ↦ gradedMk_surjective m (v i)
   exact ⟨ω, fun _ ↦ mem_top _, by rw [funext hω, hv]⟩
 
-/-- **The relative successive-approximation theorem.** Let `r, w ∈ λ_1(F)` be relators of the
-free pro-`p` group `F` on a finite linearly ordered type with the same class `ρ ∈ gr_1(F)` and the
-same exponent vector `v = exponentSum r`, and suppose that for every `m ≥ 1` each element of
-`λ_{m+1}(F)` lying in the closed commutator subgroup `K` has class `δ_ρ(⟦ω⟧)` for a family
-`ω : X → λ_m(F)` with `ω_i ∈ K` at every generator `i` with `v_i ≠ 0`. Then a continuous
-automorphism of `F` carries `r` to `w`.
+/-- *The relative successive-approximation theorem.* Let $`r, w \in \lambda_1(F)` be relators of the
+free pro-{lean}`p` group $`F` on a finite linearly ordered type with the same class
+$`\rho \in gr_1(F)` and the same exponent vector $`v = \operatorname{exponentSum}(r)`, and suppose
+that for every $`m \ge 1` each element of $`\lambda_{m+1}(F)` lying in the closed commutator
+subgroup $`K` has class $`\delta_{\rho}([\![\omega]\!])` for a family $`\omega : X \to \lambda_m(F)`
+with $`\omega_i \in K` at every generator $`i` with $`v_i \ne 0`. Then a continuous automorphism of
+$`F` carries {lean}`r` to {lean}`w`.
 
-This is the form of the argument for a relator whose `p`-power part lies in `λ_2(F)`: there `Im δ_ρ`
-misses the classes `π^{m+1} ξ_i`, so `δ_ρ` is not onto. It is the constrained theorem
-`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq` with `Z = K` and with `C i = K` at the
-generators carrying a nonzero exponent: such corrections preserve the exponent vector of the
-relator, which keeps the deviations in `K` along the approximation. The hypothesis on the
-corrections is the constrained form of the span statement that `Im δ_ρ` contains the class of
-every element of `λ_{m+1}(F) ∩ K`; it is assumed here, not established. -/
+This is the form of the argument for a relator whose {lean}`p`-power part lies in $`\lambda_2(F)`:
+there $`\operatorname{Im} \delta_{\rho}` misses the classes $`\pi^{m+1} \xi_i`, so $`\delta_{\rho}`
+is not onto. It is the constrained theorem
+{name}`TauCeti.freeProP.exists_continuousMulEquiv_apply_eq` with $`Z = K` and with $`C(i) = K` at
+the generators carrying a nonzero exponent: such corrections preserve the exponent vector of the
+relator, which keeps the deviations in $`K` along the approximation. The hypothesis on the
+corrections is the constrained form of the span statement that $`\operatorname{Im} \delta_{\rho}`
+contains the class of every element of $`\lambda_{m+1}(F) \cap K`; it is assumed here, not
+established. -/
 theorem exists_continuousMulEquiv_apply_eq_of_exponentSum_eq
     (r w : pLowerCentralSeries p (freeProP p X) 1)
     (h : gradedMk p (freeProP p X) 1 r = gradedMk p (freeProP p X) 1 w)

@@ -9,22 +9,25 @@ public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.IsotropicSplit
 public import TauCeti.Topology.Algebra.Matrix.UnitaryGroup.Basic
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the Levi and unipotent elements of an isotropic splitting
 
-Over a commutative ring `R` with continuous addition, separately continuous multiplication, and
-continuous involution, the Levi element `m(a, g₀)` (`TauCeti.IsotropicSplitting.levi`) of an
-isotropic splitting depends continuously on `(a, g₀)`. Over a topological commutative ring with
-continuous involution `R`, the unipotent element `n(c, b)` (`TauCeti.IsotropicSplitting.unipotent`)
-depends continuously on `(c, b)`.
+Over a commutative ring $`R` with continuous addition, separately continuous multiplication, and
+continuous involution, the Levi element $`m(a, g_0)` ({name}`TauCeti.IsotropicSplitting.levi`) of an
+isotropic splitting depends continuously on $`(a, g_0)`. Over a topological commutative ring with
+continuous involution $`R`, the unipotent element $`n(c, b)`
+({name}`TauCeti.IsotropicSplitting.unipotent`) depends continuously on $`(c, b)`.
 
 ## Main results
 
-* `TauCeti.IsotropicSplitting.continuous_levi`: the Levi element `m(a, g₀)` depends continuously
-  on `(a, g₀)`.
-* `TauCeti.IsotropicSplitting.continuous_unipotent`: the unipotent element `n(c, b)` depends
-  continuously on `(c, b)`.
+* {forward}`TauCeti.IsotropicSplitting.continuous_levi`: the Levi element $`m(a, g_0)` depends
+  continuously on $`(a, g_0)`.
+* {forward}`TauCeti.IsotropicSplitting.continuous_unipotent`: the unipotent element $`n(c, b)`
+  depends continuously on $`(c, b)`.
 -/
 
 public section
@@ -37,9 +40,9 @@ variable {R : Type*} [CommRing R] [StarRing R] [TopologicalSpace R] [ContinuousS
   {n n₀ p : Type*} [Fintype n] [DecidableEq n] [Fintype n₀] [DecidableEq n₀] [Fintype p]
   [DecidableEq p] {A : Matrix n n R} {A₀ : Matrix n₀ n₀ R} (D : IsotropicSplitting A A₀ p)
 
-/-- The Levi element `m(a, g₀)` of a splitting over a commutative ring with continuous addition,
+/-- The Levi element $`m(a, g_0)` of a splitting over a commutative ring with continuous addition,
 separately continuous multiplication, and continuous involution depends continuously on
-`(a, g₀)`. -/
+$`(a, g_0)`. -/
 @[fun_prop]
 theorem continuous_levi [ContinuousAdd R] [SeparatelyContinuousMul R] :
     Continuous fun x : GL p R × unitaryGroupOf A₀ ↦ D.levi x := by
@@ -64,8 +67,8 @@ theorem continuous_levi [ContinuousAdd R] [SeparatelyContinuousMul R] :
 
 variable [IsTopologicalRing R] [Invertible (2 : R)] {j : Rˣ} (hj : star (j : R) = -j)
 
-/-- The unipotent element `n(c, b)` of a splitting over a topological ring depends continuously on
-`(c, b)`. -/
+/-- The unipotent element $`n(c, b)` of a splitting over a topological ring depends continuously on
+$`(c, b)`. -/
 @[fun_prop]
 theorem continuous_unipotent :
     Continuous fun x : Matrix n₀ p R × Matrix p p R ↦ D.unipotent hj x.1 x.2 := by

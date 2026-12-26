@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar restriction for uniform-convergence spaces of linear maps
 
 Restricting the scalar field preserves the topology of uniform convergence on any prescribed
-family of subsets: `UniformConvergenceCLM.isEmbedding_restrictScalars`. No boundedness or
+family of subsets: {forward}`UniformConvergenceCLM.isEmbedding_restrictScalars`. No boundedness or
 compactness condition on that family is needed. In particular, this applies to the compact
 convergence topology by taking the family of compact sets. The compatibility hypothesis is the
-one used by native `ContinuousLinearMap.restrictScalars`, with no normed-algebra assumption.
+one used by native {name}`ContinuousLinearMap.restrictScalars`, with no normed-algebra assumption.
 -/
 
 public section

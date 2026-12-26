@@ -8,32 +8,37 @@ module
 import Mathlib.NumberTheory.Padics.PadicVal.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.Index.Basic
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Profinite index in a subgroup tower
 
-This file proves multiplicativity of supernatural index in a tower `H ≤ K ≤ G`, where `K` is a
-closed subgroup of a profinite group. The relative factor is the profinite index of `H`, regarded
-as a subgroup of `K`. The subgroup `H` need not be closed because profinite index only sees its
+This file proves multiplicativity of supernatural index in a tower $`H \le K \le G`, where $`K` is a
+closed subgroup of a profinite group. The relative factor is the profinite index of $`H`, regarded
+as a subgroup of $`K`. The subgroup $`H` need not be closed because profinite index only sees its
 topological closure.
 
 The primewise proof compares the finite images of both subgroups in a common finite quotient of
-`G`.  Closedness of `K` makes it a profinite group in its own right, while cofinality of ambient
+$`G`.  Closedness of $`K` makes it a profinite group in its own right, while cofinality of ambient
 open normal subgroups identifies the relative indices of these finite images with the profinite
-index computed inside `K`.
+index computed inside $`K`.
 
 ## Main results
 
-* `Subgroup.profiniteIndex_subgroupOf_apply_eq_iSup_relIndex`: computes the relative factor from
-  the finite images of a pair of subgroups when the larger one is closed.
-* `Subgroup.profiniteIndex_subgroupOf_eq_primePower`: the relative factor of a subgroup closed
-  inside a larger closed subgroup, when their relative index is a prime power.
-* `Subgroup.profiniteIndex_subgroupOf_add_profiniteIndex`: primewise index multiplicativity.
-* `Subgroup.profiniteIndex_subgroupOf_mul_profiniteIndex`: supernatural index multiplicativity.
+* {forward}`Subgroup.profiniteIndex_subgroupOf_apply_eq_iSup_relIndex`: computes the relative factor
+  from the finite images of a pair of subgroups when the larger one is closed.
+* {forward}`Subgroup.profiniteIndex_subgroupOf_eq_primePower`: the relative factor of a subgroup
+  closed inside a larger closed subgroup, when their relative index is a prime power.
+* {forward}`Subgroup.profiniteIndex_subgroupOf_add_profiniteIndex`: primewise index
+  multiplicativity.
+* {forward}`Subgroup.profiniteIndex_subgroupOf_mul_profiniteIndex`: supernatural index
+  multiplicativity.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.3.
 -/
 
 public section
@@ -76,12 +81,14 @@ private lemma index_subgroupOf_sup_comap_ne_zero [CompactSpace K]
   have : (N.toSubgroup.comap K.subtype).FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   exact (Subgroup.finiteIndex_of_le le_sup_right).index_ne_zero
 
-/-- The exponent of `ell` in the relative supernatural index of `H` in `K` is the supremum of
-the `ell`-adic valuations of the relative indices of the images of `H` and `K` in the finite
-quotients of `G`.
+/-- The exponent of {lean}`ell` in the relative supernatural index of {lean}`H` in {lean}`K` is the
+supremum of the {lean}`ell`-adic valuations of the relative indices of the images of {lean}`H` and
+{lean}`K` in the finite quotients of {lean}`G`.
 
-This is the relative-index counterpart of `Subgroup.profiniteOrder_apply_eq_iSup_image` and is
-the comparison that lets all three terms of the tower formula use the same ambient quotients. -/
+This is the relative-index counterpart of
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Order")}`Subgroup.profiniteOrder_apply_eq_iSup_image`
+and is the comparison that lets all three terms of the tower formula use the same ambient quotients.
+-/
 theorem _root_.Subgroup.profiniteIndex_subgroupOf_apply_eq_iSup_relIndex
     (hHK : H ≤ K) (hK : IsClosed (K : Set G))
     (ell : Nat.Primes) :
@@ -112,8 +119,9 @@ theorem _root_.Subgroup.profiniteIndex_subgroupOf_apply_eq_iSup_relIndex
       Subgroup.index_map_mk'_eq_index_sup, hV]
 
 omit [TotallyDisconnectedSpace G] in
-/-- The suprema over open normal subgroups of the `ℓ`-adic valuations of the relative index and of
-the index of `K` add up, because both valuations increase along refinement of `N`. -/
+/-- The suprema over open normal subgroups of the $`\mathcal{l}`-adic valuations of the relative
+index and of the index of {lean}`K` add up, because both valuations increase along refinement of
+$`N`. -/
 private lemma iSup_padicValNat_relIndex_add_iSup_padicValNat_index [CompactSpace K]
     (hHK : H ≤ K) (ell : ℕ) :
     (⨆ N : OpenNormalSubgroup G,
@@ -155,9 +163,9 @@ theorem _root_.Subgroup.profiniteIndex_subgroupOf_add_profiniteIndex
       K.map (QuotientGroup.mk' N.toSubgroup)) Subgroup.index_ne_zero_of_finite ell
 
 omit [TotallyDisconnectedSpace G] in
-/-- **A closed subgroup of prime-power relative index.** If `H ∩ K` is closed in `K` and the
-relative index `[K : H ∩ K]` is the prime power `q ^ k`, then the supernatural index of `H ∩ K`
-inside the profinite group `K` is that same prime power. -/
+/-- *A closed subgroup of prime-power relative index.* If $`H \cap K` is closed in {lean}`K` and the
+relative index $`[K : H \cap K]` is the prime power $`q^k`, then the supernatural index of
+$`H \cap K` inside the profinite group {lean}`K` is that same prime power. -/
 theorem _root_.Subgroup.profiniteIndex_subgroupOf_eq_primePower {H K : Subgroup G}
     (hHK : IsClosed ((H.subgroupOf K : Subgroup K) : Set K))
     (hK : IsClosed (K : Set G)) {q : Nat.Primes} {k : ℕ}
@@ -169,8 +177,8 @@ theorem _root_.Subgroup.profiniteIndex_subgroupOf_eq_primePower {H K : Subgroup 
   exact Subgroup.profiniteIndex_eq_primePower
     ((H.subgroupOf K).isOpen_of_isClosed_of_finiteIndex hHK) h
 
-/-- **Multiplicativity of profinite index through a closed subgroup.** If `H ≤ K ≤ G` and `K`
-is closed, then `[G : H] = [K : H] [G : K]` as supernatural numbers. -/
+/-- *Multiplicativity of profinite index through a closed subgroup.* If $`H \le K \le G` and
+{lean}`K` is closed, then $`[G : H] = [K : H]\,[G : K]` as supernatural numbers. -/
 theorem _root_.Subgroup.profiniteIndex_subgroupOf_mul_profiniteIndex
     (hHK : H ≤ K) (hK : IsClosed (K : Set G)) :
     (H.subgroupOf K).profiniteIndex * K.profiniteIndex = H.profiniteIndex := by

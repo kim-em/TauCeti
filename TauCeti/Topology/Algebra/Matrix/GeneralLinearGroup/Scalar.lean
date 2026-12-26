@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Group.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar matrices in the topological general linear group
 
-The scalar matrix `Matrix.GeneralLinearGroup.scalar n u`, with the unit `u` on the diagonal,
-depends continuously on `u`.
+The scalar matrix {name}`Matrix.GeneralLinearGroup.scalar` $`n` $`u`, with the unit $`u` on the
+diagonal, depends continuously on $`u`.
 
-Write `d = Fintype.card n`. An element `g` of `GL n R` is `scalar n z * s` with `s` of determinant
-one as soon as `det g = z ^ d`, and `s = (scalar n z)⁻¹ * g` is then close to `1` when `g` and `z`
-are. So when units of `R` near `1` have `d`-th roots near `1`, as in a nonarchimedean local field
-in which `d` is nonzero, the products of scalar matrices near `1` with elements of `SL n R` near
-`1` fill a neighbourhood of `1` in `GL n R`.
+Write $`d` for {name}`Fintype.card` of $`n`. An element $`g` of $`\operatorname{GL}(n, R)` is
+$`\operatorname{scalar}(n, z) \cdot s` with $`s` of determinant one as soon as $`\det g = z^d`, and
+$`s = \operatorname{scalar}(n, z)^{-1} \cdot g` is then close to $`1` when $`g` and $`z` are. So
+when units of $`R` near $`1` have $`d`-th roots near $`1`, as in a nonarchimedean local field in
+which $`d` is nonzero, the products of scalar matrices near $`1` with elements of
+$`\operatorname{SL}(n, R)` near $`1` fill a neighbourhood of $`1` in $`\operatorname{GL}(n, R)`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.continuous_scalar`: the map `scalar n : Rˣ → GL n R` is continuous.
-* `Matrix.GeneralLinearGroup.image_scalar_mul_image_toGL_mem_nhds_one`: if the `d`-th power map of
-  `Rˣ` sends neighbourhoods of `1` to neighbourhoods of `1`, then `scalar n '' W * toGL '' J` is a
-  neighbourhood of `1` in `GL n R` for all neighbourhoods `W` of `1` in `Rˣ` and `J` of `1` in
-  `SL n R`.
+* {forward}`Matrix.GeneralLinearGroup.continuous_scalar`: the map
+  $`\operatorname{scalar}(n) : R^x \to \operatorname{GL}(n, R)` is continuous.
+* {forward}`Matrix.GeneralLinearGroup.image_scalar_mul_image_toGL_mem_nhds_one`: if the $`d`-th
+  power map of $`R^x` sends neighbourhoods of $`1` to neighbourhoods of $`1`, then
+  $`\operatorname{scalar}(n)[W] \cdot \operatorname{toGL}[J]` is a neighbourhood of $`1` in
+  $`\operatorname{GL}(n, R)` for all neighbourhoods $`W` of $`1` in $`R^x` and $`J` of $`1` in
+  $`\operatorname{SL}(n, R)`.
 -/
 
 public section
 
 namespace Matrix.GeneralLinearGroup
 
-/-- The scalar matrix `scalar n u` in `GL n R`, with the unit `u` on the diagonal, depends
-continuously on `u`. -/
+/-- The scalar matrix $`\operatorname{scalar}(n, u)` in {lean}`GL n R`, with the unit $`u` on the
+diagonal, depends continuously on $`u`. -/
 @[continuity, fun_prop]
 theorem continuous_scalar {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R]
     [TopologicalSpace R] : Continuous (scalar n : Rˣ → GL n R) := by
@@ -44,8 +50,9 @@ theorem continuous_scalar {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R]
     fun a ↦ (Matrix.scalar_apply a).symm
 
 open Filter Topology Pointwise SpecialLinearGroup in
-/-- If units of `R` near `1` have `Fintype.card n`-th roots near `1`, then the products of scalar
-matrices near `1` with elements of `SL n R` near `1` form a neighbourhood of `1` in `GL n R`. -/
+/-- If units of {lean}`R` near $`1` have {lean}`Fintype.card n`-th roots near $`1`, then the
+products of scalar matrices near $`1` with elements of $`\operatorname{SL}(n, R)` near $`1` form a
+neighbourhood of $`1` in {lean}`GL n R`. -/
 theorem image_scalar_mul_image_toGL_mem_nhds_one {n R : Type*} [Fintype n] [DecidableEq n]
     [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
     (hpow : 𝓝 (1 : Rˣ) ≤ (𝓝 1).map (· ^ Fintype.card n)) {W : Set Rˣ} (hW : W ∈ 𝓝 1)

@@ -12,99 +12,114 @@ import Mathlib.Data.Nat.Choose.Dvd
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.ContinuousDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The degree-one form of a free pro-`p` group and changes of basis
+# The degree-one form of a free pro-$`p` group and changes of basis
 
-Let `F = freeProP p X` be the free pro-`p` group on a type `X`, with canonical generators
-`x_i = freeProP.of i`, and let `gr_1(F) = λ_1(F) ⧸ λ_2(F)` be the degree-one graded piece of its
-lower `p`-series. Two continuous characters `χ, ψ : F → 𝔽_p` lift to a continuous homomorphism
-`F → H(𝔽_p)` into the Heisenberg group over `𝔽_p`, `x_i ↦ (χ x_i, ψ x_i, 0)`; on `λ_1(F)` its
-`(1, 3)`-entry is a homomorphism killing `λ_2(F)`, the **Heisenberg functional**
-`TauCeti.freeProP.heisenbergFunctional χ ψ : gr_1(F) →ₗ[𝔽_p] 𝔽_p`. For finite `X` it is the
-unique linear functional with
+Let {forward_lean (ns := TauCeti.freeProP)}`F = freeProP p X` be the free pro-$`p` group on a type
+$`X`, with canonical generators $`x_i = ` {name}`TauCeti.freeProP.of` $`i`, and let
+$`gr_1(F) = \lambda_1(F) / \lambda_2(F)` be the degree-one graded piece of its lower $`p`-series.
+Two continuous characters $`\chi, \psi : F \to \mathbb{F}_p` lift to a continuous homomorphism
+$`F \to H(\mathbb{F}_p)` into the Heisenberg group over $`\mathbb{F}_p`,
+$`x_i \mapsto (\chi x_i, \psi x_i, 0)`; on $`\lambda_1(F)` its $`(1, 3)`-entry is a homomorphism
+killing $`\lambda_2(F)`, the *Heisenberg functional*
+$`\operatorname{heisenbergFunctional}(\chi, \psi)`, an $`\mathbb{F}_p`-linear map from $`gr_1(F)` to
+$`\mathbb{F}_p`. For finite $`X` it is the unique linear functional with
 
-  `[⟦u⟧, ⟦v⟧] ↦ χ u · ψ v - χ v · ψ u`   and   `π ⟦u⟧ ↦ (p choose 2) · χ u · ψ u`
+  $`[[\![u]\!], [\![v]\!]] \mapsto \chi(u) \cdot \psi(v) - \chi(v) \cdot \psi(u)` and
+  $`\pi [\![u]\!] \mapsto \binom{p}{2} \cdot \chi(u) \cdot \psi(u)`
 
-on the brackets and `p`-power classes of degree-zero classes; for arbitrary `X` it is the unique
-such functional that is continuous on `λ_1(F)`
-(`TauCeti.freeProP.heisenbergFunctional_unique_of_continuous`). Assembling these functionals gives
-the **degree-one form** `TauCeti.freeProP.degreeOneForm ρ`, an `𝔽_p`-bilinear form on the
-continuous `𝔽_p`-dual `H¹(F, 𝔽_p) = Hom_cont(F, 𝔽_p)` attached linearly to each class
-`ρ ∈ gr_1(F)`. The form is skew-symmetric, and alternating for odd `p`. For finite `X`, in the
-basis of the dual which is dual to the generators (`TauCeti.freeProP.dualBasis`), its matrix has
-the commutator coordinates of `ρ` in the standard basis of `gr_1(F)` above the diagonal, their
-negatives below it, and `(p choose 2)` times the `p`-power coordinates on the diagonal. These
-are the coordinates Labute reads off the class `⟦r⟧` of a relator `r ∈ λ_1(F)` to describe the cup
-product on `H¹(F ⧸ ⟪r⟫, 𝔽_p)` (Labute, Proposition 3); the identification of the degree-one form
-of `⟦r⟧` with that cup product is not proved in this file.
+on the brackets and $`p`-power classes of degree-zero classes; for arbitrary $`X` it is the unique
+such functional that is continuous on $`\lambda_1(F)`
+({forward}`TauCeti.freeProP.heisenbergFunctional_unique_of_continuous`). Assembling these
+functionals gives the *degree-one form*
+{forward}`TauCeti.freeProP.degreeOneForm` $`\rho`, an $`\mathbb{F}_p`-bilinear form on the
+continuous $`\mathbb{F}_p`-dual
+$`H^1(F, \mathbb{F}_p) = \operatorname{Hom}_{cont}(F, \mathbb{F}_p)` attached linearly to each class
+$`\rho \in gr_1(F)`. The form is skew-symmetric, and alternating for odd $`p`. For finite $`X`, in
+the basis of the dual which is dual to the generators ({name}`TauCeti.freeProP.dualBasis`), its
+matrix has the commutator coordinates of $`\rho` in the standard basis of $`gr_1(F)` above the
+diagonal, their negatives below it, and $`\binom{p}{2}` times the $`p`-power coordinates on the
+diagonal. These are the coordinates Labute reads off the class {forward_lean}`⟦r⟧` of a relator
+$`r \in \lambda_1(F)` to describe the cup product on
+$`H^1(F / \langle\langle r \rangle\rangle, \mathbb{F}_p)` (Labute, Proposition 3); the
+identification of the degree-one form of {forward_lean}`⟦r⟧` with that cup product is not proved in
+this file.
 
 Its transformation law is the change-of-basis law of that matrix: a continuous homomorphism
-`φ : F → F'` between free pro-`p` groups carries the form of `ρ` to the form of `φ_* ρ` pulled back
-along the transpose of `φ` on the duals, `B_{φ_* ρ}(χ, ψ) = B_ρ(χ ∘ φ, ψ ∘ φ)`, which in matrices is
-`B ↦ Pᵀ B P`. For finite `X`, every linear automorphism of the dual is the transpose of a
-continuous automorphism of `F`
-(`TauCeti.freeProP.exists_continuousMulEquiv_continuousZModDualMap_eq`). Hence, for finite `X`, a
-change of basis of `F` brings the matrix of the form of `ρ` into any shape a basis of the dual
-provides, in particular into the normal forms of the bilinear-form theory. This normalizes the form
-of `ρ` only: for odd `p` the diagonal factor `(p choose 2)` vanishes in `𝔽_p`, so the form does not
-see the `p`-power coordinates of `ρ`. For finite `X`, those coordinates are read off by the
-coordinate characters instead, and they transform under a continuous homomorphism through the
-values of the coordinate characters on the images of the generators. Bringing a relator into normal
-form modulo `λ_2(F)` (Labute, Proposition 4) combines both, and is carried out in
-`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm`.
+$`\varphi : F \to F'` between free pro-$`p` groups carries the form of $`\rho` to the form of
+$`\varphi_* \rho` pulled back along the transpose of $`\varphi` on the duals,
+$`B_{\varphi_* \rho}(\chi, \psi) = B_\rho(\chi \circ \varphi, \psi \circ \varphi)`, which in
+matrices is $`B \mapsto P^T B P`. For finite $`X`, every linear automorphism of the dual is the
+transpose of a continuous automorphism of $`F`
+({name}`TauCeti.freeProP.exists_continuousMulEquiv_continuousZModDualMap_eq`). Hence, for finite
+$`X`, a change of basis of $`F` brings the matrix of the form of $`\rho` into any shape a basis of
+the dual provides, in particular into the normal forms of the bilinear-form theory. This normalizes
+the form of $`\rho` only: for odd $`p` the diagonal factor $`\binom{p}{2}` vanishes in
+$`\mathbb{F}_p`, so the form does not see the $`p`-power coordinates of $`\rho`. For finite $`X`,
+those coordinates are read off by the coordinate characters instead, and they transform under a
+continuous homomorphism through the values of the coordinate characters on the images of the
+generators. Bringing a relator into normal form modulo $`\lambda_2(F)` (Labute, Proposition 4)
+combines both, and is carried out in
+{module -checked}`TauCeti.Topology.Algebra.Group.Profinite.Demushkin.NormalForm.DegreeOneForm`.
 
 ## Main definitions
 
-* `TauCeti.freeProP.heisenbergFunctional`: the Heisenberg functional `gr_1(F) → 𝔽_p` of two
-  continuous `𝔽_p`-characters of `F`.
-* `TauCeti.freeProP.degreeOneForm`: the degree-one form, the bilinear form on the continuous
-  `𝔽_p`-dual of `F` attached linearly to a class in `gr_1(F)`.
+* {forward}`TauCeti.freeProP.heisenbergFunctional`: the Heisenberg functional
+  $`gr_1(F) \to \mathbb{F}_p` of two continuous $`\mathbb{F}_p`-characters of $`F`.
+* {forward}`TauCeti.freeProP.degreeOneForm`: the degree-one form, the bilinear form on the
+  continuous $`\mathbb{F}_p`-dual of $`F` attached linearly to a class in $`gr_1(F)`.
 
 ## Main results
 
-* `TauCeti.freeProP.heisenbergFunctional_gradedBracket_gradedMkZero`,
-  `TauCeti.freeProP.heisenbergFunctional_gradedPow_gradedMkZero`,
-  `TauCeti.freeProP.heisenbergFunctional_unique`: the values of the Heisenberg functional on
-  brackets and `p`-power classes characterize it among all linear functionals for finite `X`.
-* `TauCeti.freeProP.continuous_heisenbergFunctional_gradedMk`,
-  `TauCeti.freeProP.heisenbergFunctional_unique_of_continuous`: for arbitrary `X`, the functional
-  is continuous on `λ_1(F)`, and is the only functional continuous there with these values.
+* {forward}`TauCeti.freeProP.heisenbergFunctional_gradedBracket_gradedMkZero`,
+  {forward}`TauCeti.freeProP.heisenbergFunctional_gradedPow_gradedMkZero`,
+  {forward}`TauCeti.freeProP.heisenbergFunctional_unique`: the values of the Heisenberg functional
+  on brackets and $`p`-power classes characterize it among all linear functionals for finite $`X`.
+* {forward}`TauCeti.freeProP.continuous_heisenbergFunctional_gradedMk`,
+  {forward}`TauCeti.freeProP.heisenbergFunctional_unique_of_continuous`: for arbitrary $`X`, the
+  functional is continuous on $`\lambda_1(F)`, and is the only functional continuous there with
+  these values.
 
 The remaining results below, on the matrix of the form in the dual basis, the coordinates and the
-automorphism theorem, are stated for finite `X`; the symmetry and transformation-law results, and
-the transformation law of the Heisenberg functional, hold for arbitrary `X`.
+automorphism theorem, are stated for finite $`X`; the symmetry and transformation-law results, and
+the transformation law of the Heisenberg functional, hold for arbitrary $`X`.
 
-* `TauCeti.freeProP.degreeOneForm_swap`, `TauCeti.freeProP.isRefl_degreeOneForm`,
-  `TauCeti.freeProP.isAlt_degreeOneForm_of_ne_two`, `TauCeti.freeProP.isSymm_degreeOneForm_of_two`:
-  the degree-one form is skew-symmetric, hence reflexive, alternating for odd `p`, and symmetric
-  for `p = 2`.
-* `TauCeti.freeProP.heisenbergFunctional_gradedMap`, `TauCeti.freeProP.degreeOneForm_gradedMap`:
-  the transformation law under a continuous homomorphism between free pro-`p` groups; hence
-  nondegeneracy of the form is invariant under topological isomorphisms
-  (`TauCeti.freeProP.nondegenerate_degreeOneForm_gradedMap_iff`).
-* `TauCeti.freeProP.degreeOneForm_dualBasis_of_lt`,
-  `TauCeti.freeProP.degreeOneForm_dualBasis_of_gt`, `TauCeti.freeProP.degreeOneForm_dualBasis_self`:
-  the matrix of the degree-one form in the dual basis of the generators is read off the
-  coordinates of the class in the standard basis of `gr_1(F)`; hence at `p = 2` the form
-  determines the class (`TauCeti.freeProP.degreeOneForm_injective_of_two`).
-* `TauCeti.freeProP.degreeOneBasis_repr_gradedBracket_inl`,
-  `TauCeti.freeProP.degreeOneBasis_repr_gradedPow_gradedMkZero_inl`,
-  `TauCeti.freeProP.degreeOneBasis_repr_gradedMap_inl`: the `p`-power coordinates, which the form
-  does not see for odd `p`, vanish on brackets, are read off by the coordinate characters on
-  `p`-power classes, and transform under a continuous homomorphism through the values of the
+* {forward}`TauCeti.freeProP.degreeOneForm_swap`, {forward}`TauCeti.freeProP.isRefl_degreeOneForm`,
+  {forward}`TauCeti.freeProP.isAlt_degreeOneForm_of_ne_two`,
+  {forward}`TauCeti.freeProP.isSymm_degreeOneForm_of_two`: the degree-one form is skew-symmetric,
+  hence reflexive, alternating for odd $`p`, and symmetric for $`p = 2`.
+* {forward}`TauCeti.freeProP.heisenbergFunctional_gradedMap`,
+  {forward}`TauCeti.freeProP.degreeOneForm_gradedMap`: the transformation law under a continuous
+  homomorphism between free pro-$`p` groups; hence nondegeneracy of the form is invariant under
+  topological isomorphisms ({forward}`TauCeti.freeProP.nondegenerate_degreeOneForm_gradedMap_iff`).
+* {forward}`TauCeti.freeProP.degreeOneForm_dualBasis_of_lt`,
+  {forward}`TauCeti.freeProP.degreeOneForm_dualBasis_of_gt`,
+  {forward}`TauCeti.freeProP.degreeOneForm_dualBasis_self`: the matrix of the degree-one form in the
+  dual basis of the generators is read off the coordinates of the class in the standard basis of
+  $`gr_1(F)`; hence at $`p = 2` the form determines the class
+  ({forward}`TauCeti.freeProP.degreeOneForm_injective_of_two`).
+* {forward}`TauCeti.freeProP.degreeOneBasis_repr_gradedBracket_inl`,
+  {forward}`TauCeti.freeProP.degreeOneBasis_repr_gradedPow_gradedMkZero_inl`,
+  {forward}`TauCeti.freeProP.degreeOneBasis_repr_gradedMap_inl`: the $`p`-power coordinates, which
+  the form does not see for odd $`p`, vanish on brackets, are read off by the coordinate characters
+  on $`p`-power classes, and transform under a continuous homomorphism through the values of the
   coordinate characters on the images of the generators.
-* `TauCeti.freeProP.degreeOneBasis_repr_gradedMk_inl`,
-  `TauCeti.freeProP.degreeOneBasis_repr_gradedMk_inl_eq_zero_iff`: the `p`-power coordinates of
-  the class of `y ∈ λ_1(F)` are the exponent sums of `y` divided by `p`, reduced modulo `p`; in
-  particular they vanish exactly when the exponent sums are divisible by `p ^ 2`.
-* `TauCeti.freeProP.exists_continuousMulEquiv_toMatrix_degreeOneForm_gradedMap`: the matrix of
-  the degree-one form of a class in any basis of the dual is the matrix, in the dual basis of the
-  generators, of the form of the image of the class under some continuous automorphism of `F`.
+* {forward}`TauCeti.freeProP.degreeOneBasis_repr_gradedMk_inl`,
+  {forward}`TauCeti.freeProP.degreeOneBasis_repr_gradedMk_inl_eq_zero_iff`: the $`p`-power
+  coordinates of the class of $`y \in \lambda_1(F)` are the exponent sums of $`y` divided by $`p`,
+  reduced modulo $`p`; in particular they vanish exactly when the exponent sums are divisible by
+  $`p^2`.
+* {forward}`TauCeti.freeProP.exists_continuousMulEquiv_toMatrix_degreeOneForm_gradedMap`: the matrix
+  of the degree-one form of a class in any basis of the dual is the matrix, in the dual basis of the
+  generators, of the form of the image of the class under some continuous automorphism of $`F`.
 
 ## References
 
-* J. Labute, *Classification of Demushkin groups*, Canadian J. Math. 19 (1967), §3,
+* J. Labute, _Classification of Demushkin groups_, Canadian J. Math. 19 (1967), §3,
   Propositions 3 and 4.
 -/
 
@@ -127,13 +142,13 @@ variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
 /-! ### The Heisenberg functional
 
-The Heisenberg group over `𝔽_p`, lifted to the universe of `X` and given the discrete topology, is
-a finite `p`-group, so a pair of characters defines a continuous homomorphism from `F` into it by
-the universal property. Its `(1, 3)`-entry on `λ_1(F)` is the functional. -/
+The Heisenberg group over $`\mathbb{F}_p`, lifted to the universe of $`X` and given the discrete
+topology, is a finite $`p`-group, so a pair of characters defines a continuous homomorphism from
+$`F` into it by the universal property. Its $`(1, 3)`-entry on $`\lambda_1(F)` is the functional. -/
 
 section Heisenberg
 
-/-- The Heisenberg group over `𝔽_p` in the universe of the generating type. -/
+/-- The Heisenberg group over $`\mathbb{F}_p` in the universe of the generating type. -/
 private abbrev HeisenbergLift (p : ℕ) : Type u := ULift.{u} (HeisenbergGroup (ZMod p))
 
 private theorem isProP_heisenbergLift : IsProP p (HeisenbergLift.{u} p) :=
@@ -141,18 +156,19 @@ private theorem isProP_heisenbergLift : IsProP p (HeisenbergLift.{u} p) :=
 
 variable (χ ψ : freeProP p X →ₜ* Multiplicative (ZMod p))
 
-/-- The continuous homomorphism `F → H(𝔽_p)` with `x_i ↦ (χ x_i, ψ x_i, 0)`. -/
+/-- The continuous homomorphism $`F \to H(\mathbb{F}_p)` with
+$`x_i \mapsto (\chi x_i, \psi x_i, 0)`. -/
 private noncomputable def heisenbergHom : freeProP p X →ₜ* HeisenbergLift.{u} p :=
   lift isProP_heisenbergLift fun i ↦ ULift.up ⟨(χ (of i)).toAdd, (ψ (of i)).toAdd, 0⟩
 
-/-- The `(1, 2)`-entry of the lifted Heisenberg group, a continuous character. -/
+/-- The $`(1, 2)`-entry of the lifted Heisenberg group, a continuous character. -/
 private def heisenbergX : HeisenbergLift.{u} p →ₜ* Multiplicative (ZMod p) where
   toFun a := Multiplicative.ofAdd a.down.x
   map_one' := by simp
   map_mul' a b := by simp [ULift.mul_down, ofAdd_add]
   continuous_toFun := continuous_of_discreteTopology
 
-/-- The `(2, 3)`-entry of the lifted Heisenberg group, a continuous character. -/
+/-- The $`(2, 3)`-entry of the lifted Heisenberg group, a continuous character. -/
 private def heisenbergY : HeisenbergLift.{u} p →ₜ* Multiplicative (ZMod p) where
   toFun a := Multiplicative.ofAdd a.down.y
   map_one' := by simp
@@ -173,7 +189,7 @@ private theorem heisenbergHom_y (g : freeProP p X) :
   rw [← DFunLike.congr_fun h g]
   rfl
 
-/-- On the lifted Heisenberg group, `λ_1` lies on the `z`-axis. -/
+/-- On the lifted Heisenberg group, $`\lambda_1` lies on the $`z`-axis. -/
 private theorem down_x_eq_zero_of_mem_pLowerCentralSeries_one {a : HeisenbergLift.{u} p}
     (ha : a ∈ pLowerCentralSeries p (HeisenbergLift.{u} p) 1) : a.down.x = 0 ∧ a.down.y = 0 := by
   let e : HeisenbergLift.{u} p ≃* HeisenbergGroup (ZMod p) := MulEquiv.ulift
@@ -189,8 +205,8 @@ private theorem heisenbergHom_mem_pLowerCentralSeries {y : freeProP p X} {k : �
   (heisenbergHom χ ψ).toMonoidHom.map_pLowerCentralSeries_le (heisenbergHom χ ψ).continuous k
     (mem_map_of_mem _ hy)
 
-/-- The `(1, 3)`-entry of the Heisenberg homomorphism on `λ_1(F)`, a homomorphism because the
-`(1, 2)`-entry vanishes there. -/
+/-- The $`(1, 3)`-entry of the Heisenberg homomorphism on $`\lambda_1(F)`, a homomorphism because
+the $`(1, 2)`-entry vanishes there. -/
 private noncomputable def heisenbergZ :
     pLowerCentralSeries p (freeProP p X) 1 →* Multiplicative (ZMod p) where
   toFun y := Multiplicative.ofAdd (heisenbergHom χ ψ y).down.z
@@ -209,13 +225,16 @@ private theorem heisenbergZ_eq_one_of_mem {y : pLowerCentralSeries p (freeProP p
     |>.pLowerCentralSeries_two_eq_bot_heisenbergGroup, Subgroup.mem_bot] at h
   simp [heisenbergZ, h]
 
-/-- **The Heisenberg functional** of two continuous `𝔽_p`-characters `χ, ψ` of the free pro-`p`
-group `F`: the `𝔽_p`-linear functional on `gr_1(F)` induced on `λ_1(F)` by the `(1, 3)`-entry of
-the continuous homomorphism `F → H(𝔽_p)`, `x_i ↦ (χ x_i, ψ x_i, 0)`, into the Heisenberg group over
-`𝔽_p`. It is characterized by its values `[⟦u⟧, ⟦v⟧] ↦ χ u · ψ v - χ v · ψ u` and
-`π ⟦u⟧ ↦ (p choose 2) · χ u · ψ u`: among all linear functionals for finite `X`
-(`TauCeti.freeProP.heisenbergFunctional_unique`), and among functionals continuous on `λ_1(F)` for
-arbitrary `X` (`TauCeti.freeProP.heisenbergFunctional_unique_of_continuous`). -/
+/-- *The Heisenberg functional* of two continuous $`\mathbb{F}_p`-characters $`\chi, \psi` of the
+free pro-{lean}`p` group $`F`: the $`\mathbb{F}_p`-linear functional on $`gr_1(F)` induced on
+$`\lambda_1(F)` by the $`(1, 3)`-entry of the continuous homomorphism $`F \to H(\mathbb{F}_p)`,
+$`x_i \mapsto (\chi x_i, \psi x_i, 0)`, into the Heisenberg group over $`\mathbb{F}_p`. It is
+characterized by its values
+$`[[\![u]\!], [\![v]\!]] \mapsto \chi(u) \cdot \psi(v) - \chi(v) \cdot \psi(u)` and
+$`\pi [\![u]\!] \mapsto \binom{p}{2} \cdot \chi(u) \cdot \psi(u)`: among all linear functionals for
+finite {lean}`X` ({forward}`TauCeti.freeProP.heisenbergFunctional_unique`), and among functionals
+continuous on $`\lambda_1(F)` for arbitrary {lean}`X`
+({forward}`TauCeti.freeProP.heisenbergFunctional_unique_of_continuous`). -/
 noncomputable def heisenbergFunctional : gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] ZMod p :=
   (QuotientGroup.lift ((pLowerCentralSeries p (freeProP p X) 2).subgroupOf
       (pLowerCentralSeries p (freeProP p X) 1)) (heisenbergZ χ ψ) fun _ hy ↦
@@ -227,7 +246,8 @@ private theorem heisenbergFunctional_gradedMk (y : pLowerCentralSeries p (freePr
   rw [gradedMk_def]
   rfl
 
-/-- **The Heisenberg functional on a bracket**: `[⟦u⟧, ⟦v⟧] ↦ χ u · ψ v - χ v · ψ u`. -/
+/-- *The Heisenberg functional on a bracket*:
+$`[[\![u]\!], [\![v]\!]] \mapsto \chi(u) \cdot \psi(v) - \chi(v) \cdot \psi(u)`. -/
 theorem heisenbergFunctional_gradedBracket_gradedMkZero (u v : freeProP p X) :
     heisenbergFunctional χ ψ (gradedBracket p (freeProP p X) 0 0
         (gradedMkZero p (freeProP p X) u) (gradedMkZero p (freeProP p X) v)) =
@@ -240,7 +260,8 @@ theorem heisenbergFunctional_gradedBracket_gradedMkZero (u v : freeProP p X) :
   rw [h, HeisenbergGroup.commutatorElement_eq, heisenbergHom_x, heisenbergHom_y, heisenbergHom_x,
     heisenbergHom_y]
 
-/-- **The Heisenberg functional on a `p`-power class**: `π ⟦u⟧ ↦ (p choose 2) · χ u · ψ u`. -/
+/-- *The Heisenberg functional on a {lean}`p`-power class*:
+$`\pi [\![u]\!] \mapsto \binom{p}{2} \cdot \chi(u) \cdot \psi(u)`. -/
 theorem heisenbergFunctional_gradedPow_gradedMkZero (u : freeProP p X) :
     heisenbergFunctional χ ψ (gradedPow p (freeProP p X) 0 (gradedMkZero p (freeProP p X) u)) =
       p.choose 2 • ((χ u).toAdd * (ψ u).toAdd) := by
@@ -250,7 +271,7 @@ theorem heisenbergFunctional_gradedPow_gradedMkZero (u : freeProP p X) :
   rw [h, HeisenbergGroup.pow_eq, heisenbergHom_x, heisenbergHom_y]
   simp [nsmul_eq_mul]
 
-/-- The Heisenberg functional is continuous on `λ_1(F)` through `gradedMk`. -/
+/-- The Heisenberg functional is continuous on $`\lambda_1(F)` through {name}`gradedMk`. -/
 theorem continuous_heisenbergFunctional_gradedMk :
     Continuous fun y : pLowerCentralSeries p (freeProP p X) 1 ↦
       heisenbergFunctional χ ψ (gradedMk p (freeProP p X) 1 y) := by
@@ -258,10 +279,11 @@ theorem continuous_heisenbergFunctional_gradedMk :
   exact (continuous_of_discreteTopology (f := fun a : HeisenbergLift.{u} p ↦ a.down.z)).comp
     ((heisenbergHom χ ψ).continuous.comp continuous_subtypeVal)
 
-/-- **Uniqueness of the Heisenberg functional among continuous functionals**, for arbitrary `X`: a
-linear functional on `gr_1(F)` that is continuous on `λ_1(F)` and has the values
-`[⟦u⟧, ⟦v⟧] ↦ χ u · ψ v - χ v · ψ u` and `π ⟦u⟧ ↦ (p choose 2) · χ u · ψ u` is the Heisenberg
-functional of `χ` and `ψ`. -/
+/-- *Uniqueness of the Heisenberg functional among continuous functionals*, for arbitrary {lean}`X`:
+a linear functional on $`gr_1(F)` that is continuous on $`\lambda_1(F)` and has the values
+$`[[\![u]\!], [\![v]\!]] \mapsto \chi(u) \cdot \psi(v) - \chi(v) \cdot \psi(u)` and
+$`\pi [\![u]\!] \mapsto \binom{p}{2} \cdot \chi(u) \cdot \psi(u)` is the Heisenberg functional of
+{lean}`χ` and {lean}`ψ`. -/
 theorem heisenbergFunctional_unique_of_continuous
     {f : gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] ZMod p}
     (hf : Continuous fun y : pLowerCentralSeries p (freeProP p X) 1 ↦
@@ -324,9 +346,9 @@ theorem heisenbergFunctional_one_right : heisenbergFunctional χ 1 = 0 :=
 
 variable {Y : Type u}
 
-/-- **Naturality of the Heisenberg functional.** A continuous homomorphism `φ : F → F'` between
-free pro-`p` groups carries the Heisenberg functional of `χ, ψ` on
-`gr_1(F')` back to the Heisenberg functional of `χ ∘ φ, ψ ∘ φ` on `gr_1(F)`. -/
+/-- *Naturality of the Heisenberg functional.* A continuous homomorphism $`\varphi : F \to F'`
+between free pro-{lean}`p` groups carries the Heisenberg functional of $`\chi, \psi` on $`gr_1(F')`
+back to the Heisenberg functional of $`\chi \circ \varphi, \psi \circ \varphi` on $`gr_1(F)`. -/
 theorem heisenbergFunctional_comp_gradedMap (χ ψ : freeProP p Y →ₜ* Multiplicative (ZMod p))
     (φ : freeProP p X →ₜ* freeProP p Y) :
     (heisenbergFunctional χ ψ).comp ((gradedMap p φ.toMonoidHom φ.continuous 1).toZModLinearMap p) =
@@ -349,7 +371,7 @@ theorem heisenbergFunctional_comp_gradedMap (χ ψ : freeProP p Y →ₜ* Multip
         heisenbergFunctional_gradedBracket_gradedMkZero]
       rfl
 
-/-- **Naturality of the Heisenberg functional, on a class.** -/
+/-- *Naturality of the Heisenberg functional, on a class.* -/
 theorem heisenbergFunctional_gradedMap (χ ψ : freeProP p Y →ₜ* Multiplicative (ZMod p))
     (φ : freeProP p X →ₜ* freeProP p Y) (ρ : gradedPiece p (freeProP p X) 1) :
     heisenbergFunctional χ ψ (gradedMap p φ.toMonoidHom φ.continuous 1 ρ) =
@@ -362,8 +384,8 @@ private theorem isOpen_pLowerCentralSeries_two :
     IsOpen (pLowerCentralSeries p (freeProP p X) 2 : Set (freeProP p X)) :=
   (isTopologicallyFinitelyGenerated_freeProP p X).isOpen_pLowerCentralSeries Fact.out 2
 
-/-- Linear maps out of `gr_1(F)` agreeing on all brackets and `p`-power classes of degree-zero
-classes are equal, for `F` of finite rank. -/
+/-- Linear maps out of $`gr_1(F)` agreeing on all brackets and {lean}`p`-power classes of
+degree-zero classes are equal, for $`F` of finite rank. -/
 private theorem linearMap_ext {M : Type*} [AddCommMonoid M] [Module (ZMod p) M]
     {f g : gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] M}
     (hpow : ∀ u : freeProP p X, f (gradedPow p _ 0 (gradedMkZero p _ u)) =
@@ -375,9 +397,10 @@ private theorem linearMap_ext {M : Type*} [AddCommMonoid M] [Module (ZMod p) M]
     (by rw [Subgroup.closure_univ]; exact eq_top_iff.mpr (Subgroup.le_topologicalClosure _))
     (fun u _ ↦ hpow u) fun u _ v _ ↦ hbr u v
 
-/-- **Uniqueness of the Heisenberg functional**: a linear functional on `gr_1(F)` with the values
-`[⟦u⟧, ⟦v⟧] ↦ χ u · ψ v - χ v · ψ u` and `π ⟦u⟧ ↦ (p choose 2) · χ u · ψ u` is the Heisenberg
-functional of `χ` and `ψ`. -/
+/-- *Uniqueness of the Heisenberg functional*: a linear functional on $`gr_1(F)` with the values
+$`[[\![u]\!], [\![v]\!]] \mapsto \chi(u) \cdot \psi(v) - \chi(v) \cdot \psi(u)` and
+$`\pi [\![u]\!] \mapsto \binom{p}{2} \cdot \chi(u) \cdot \psi(u)` is the Heisenberg functional of
+{lean}`χ` and {lean}`ψ`. -/
 theorem heisenbergFunctional_unique {f : gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] ZMod p}
     (hbr : ∀ u v : freeProP p X,
       f (gradedBracket p _ 0 0 (gradedMkZero p _ u) (gradedMkZero p _ v)) =
@@ -429,13 +452,15 @@ private theorem degreeOneFormAux_apply (ρ : gradedPiece p (freeProP p X) 1)
   rw [degreeOneFormAux, AddMonoidHom.coe_toZModLinearMap, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
     degreeOneFormRight_apply]
 
-/-- **The degree-one form** of a free pro-`p` group `F`: the `𝔽_p`-bilinear form
-`(χ, ψ) ↦ heisenbergFunctional χ ψ ρ` on the continuous `𝔽_p`-dual of `F`, attached
-`𝔽_p`-linearly to a class `ρ ∈ gr_1(F)`. For `X` finite, its matrix in the dual basis of the
-generators has the commutator coordinates of `ρ` above the diagonal and `(p choose 2)` times the
-`p`-power coordinates on it (`TauCeti.freeProP.degreeOneForm_dualBasis_of_lt`,
-`TauCeti.freeProP.degreeOneForm_dualBasis_self`); for the class of a relator `r ∈ λ_1(F)` these
-are the coordinates Labute attaches to the one-relator group `F ⧸ ⟪r⟫`. -/
+/-- *The degree-one form* of a free pro-{lean}`p` group $`F`: the $`\mathbb{F}_p`-bilinear form
+$`(\chi, \psi) \mapsto ` {name}`heisenbergFunctional` applied to $`\chi`, $`\psi` and $`\rho` on the
+continuous $`\mathbb{F}_p`-dual of $`F`, attached $`\mathbb{F}_p`-linearly to a class
+$`\rho \in gr_1(F)`. For {lean}`X` finite, its matrix in the dual basis of the generators has the
+commutator coordinates of $`\rho` above the diagonal and $`\binom{p}{2}` times the {lean}`p`-power
+coordinates on it ({forward}`TauCeti.freeProP.degreeOneForm_dualBasis_of_lt`,
+{forward}`TauCeti.freeProP.degreeOneForm_dualBasis_self`); for the class of a relator
+$`r \in \lambda_1(F)` these are the coordinates Labute attaches to the one-relator group
+$`F / \langle\langle r \rangle\rangle`. -/
 noncomputable def degreeOneForm : gradedPiece p (freeProP p X) 1 →ₗ[ZMod p]
     LinearMap.BilinForm (ZMod p) (continuousZModDual p (freeProP p X)) :=
   AddMonoidHom.toZModLinearMap p
@@ -454,7 +479,8 @@ theorem degreeOneForm_apply (ρ : gradedPiece p (freeProP p X) 1)
   rw [degreeOneForm, AddMonoidHom.coe_toZModLinearMap, AddMonoidHom.coe_mk, ZeroHom.coe_mk,
     degreeOneFormAux_apply]
 
-/-- **The degree-one form on a bracket**: `[⟦u⟧, ⟦v⟧] ↦ χ u · ψ v - χ v · ψ u`. -/
+/-- *The degree-one form on a bracket*:
+$`[[\![u]\!], [\![v]\!]] \mapsto \chi(u) \cdot \psi(v) - \chi(v) \cdot \psi(u)`. -/
 theorem degreeOneForm_gradedBracket_gradedMkZero (u v : freeProP p X)
     (χ ψ : continuousZModDual p (freeProP p X)) :
     degreeOneForm (gradedBracket p (freeProP p X) 0 0
@@ -462,15 +488,17 @@ theorem degreeOneForm_gradedBracket_gradedMkZero (u v : freeProP p X)
       (χ.toMul u).toAdd * (ψ.toMul v).toAdd - (χ.toMul v).toAdd * (ψ.toMul u).toAdd :=
   heisenbergFunctional_gradedBracket_gradedMkZero _ _ u v
 
-/-- **The degree-one form on a `p`-power class**: `π ⟦u⟧ ↦ (p choose 2) · χ u · ψ u`. -/
+/-- *The degree-one form on a {lean}`p`-power class*:
+$`\pi [\![u]\!] \mapsto \binom{p}{2} \cdot \chi(u) \cdot \psi(u)`. -/
 theorem degreeOneForm_gradedPow_gradedMkZero (u : freeProP p X)
     (χ ψ : continuousZModDual p (freeProP p X)) :
     degreeOneForm (gradedPow p (freeProP p X) 0 (gradedMkZero p (freeProP p X) u)) χ ψ =
       p.choose 2 • ((χ.toMul u).toAdd * (ψ.toMul u).toAdd) :=
   heisenbergFunctional_gradedPow_gradedMkZero _ _ u
 
-/-- **The degree-one form is skew-symmetric**: `B_ρ(ψ, χ) = -B_ρ(χ, ψ)`. On the `p`-power classes
-both sides are `(p choose 2) · χ u · ψ u`, and `2 · (p choose 2) = p (p - 1)` vanishes in `𝔽_p`. -/
+/-- *The degree-one form is skew-symmetric*: $`B_{\rho}(\psi, \chi) = -B_{\rho}(\chi, \psi)`. On the
+{lean}`p`-power classes both sides are $`\binom{p}{2} \cdot \chi(u) \cdot \psi(u)`, and
+$`2 \cdot \binom{p}{2} = p (p - 1)` vanishes in $`\mathbb{F}_p`. -/
 theorem degreeOneForm_swap (ρ : gradedPiece p (freeProP p X) 1)
     (χ ψ : continuousZModDual p (freeProP p X)) :
     degreeOneForm ρ ψ χ = -degreeOneForm ρ χ ψ := by
@@ -486,14 +514,14 @@ theorem degreeOneForm_swap (ρ : gradedPiece p (freeProP p X) 1)
       heisenbergFunctional_gradedBracket_gradedMkZero]
     ring
 
-/-- **The degree-one form is reflexive**, being skew-symmetric: `B_ρ(χ, ψ) = 0` implies
-`B_ρ(ψ, χ) = 0`. -/
+/-- *The degree-one form is reflexive*, being skew-symmetric: $`B_{\rho}(\chi, \psi) = 0` implies
+$`B_{\rho}(\psi, \chi) = 0`. -/
 theorem isRefl_degreeOneForm (ρ : gradedPiece p (freeProP p X) 1) :
     (degreeOneForm ρ).IsRefl := fun χ ψ h ↦ by
   rw [degreeOneForm_swap, h, neg_zero]
 
-/-- **The degree-one form is alternating for odd `p`**: the diagonal factor `(p choose 2)` is
-divisible by `p`. -/
+/-- *The degree-one form is alternating for odd {lean}`p`*: the diagonal factor $`\binom{p}{2}` is
+divisible by {lean}`p`. -/
 theorem isAlt_degreeOneForm_of_ne_two (hp : p ≠ 2) (ρ : gradedPiece p (freeProP p X) 1) :
     (degreeOneForm ρ).IsAlt := by
   intro χ
@@ -506,7 +534,7 @@ theorem isAlt_degreeOneForm_of_ne_two (hp : p ≠ 2) (ρ : gradedPiece p (freePr
         (lt_of_le_of_ne (Nat.Prime.two_le Fact.out) hp.symm)), zero_mul]
   · rw [heisenbergFunctional_gradedBracket_gradedMkZero, LinearMap.zero_apply, mul_comm, sub_self]
 
-/-- **The degree-one form is symmetric at `p = 2`**: skew-symmetry is symmetry when `-1 = 1`. -/
+/-- *The degree-one form is symmetric at $`p = 2`*: skew-symmetry is symmetry when $`-1 = 1`. -/
 theorem isSymm_degreeOneForm_of_two (hp : p = 2) (ρ : gradedPiece p (freeProP p X) 1) :
     (degreeOneForm ρ).IsSymm := by
   subst hp
@@ -515,11 +543,11 @@ theorem isSymm_degreeOneForm_of_two (hp : p = 2) (ρ : gradedPiece p (freeProP p
 
 variable {Y : Type u}
 
-/-- **The transformation law of the degree-one form.** A continuous homomorphism `φ : F → F'`
-between free pro-`p` groups carries the degree-one form of `ρ ∈ gr_1(F)` to the
-degree-one form of `φ_* ρ` pulled back along the transpose of `φ` on the continuous duals:
-`B_{φ_* ρ}(χ, ψ) = B_ρ(χ ∘ φ, ψ ∘ φ)`. In matrices, a change of generators by `P` acts on the
-matrix of the form by `B ↦ Pᵀ B P`. -/
+/-- *The transformation law of the degree-one form.* A continuous homomorphism $`\varphi : F \to F'`
+between free pro-{lean}`p` groups carries the degree-one form of $`\rho \in gr_1(F)` to the
+degree-one form of $`\varphi_* \rho` pulled back along the transpose of {lean}`φ` on the continuous
+duals: $`B_{\varphi_* \rho}(\chi, \psi) = B_\rho(\chi \circ \varphi, \psi \circ \varphi)`. In
+matrices, a change of generators by $`P` acts on the matrix of the form by $`B \mapsto P^T B P`. -/
 theorem degreeOneForm_gradedMap (φ : freeProP p X →ₜ* freeProP p Y)
     (ρ : gradedPiece p (freeProP p X) 1) :
     degreeOneForm (gradedMap p φ.toMonoidHom φ.continuous 1 ρ) =
@@ -529,9 +557,9 @@ theorem degreeOneForm_gradedMap (φ : freeProP p X →ₜ* freeProP p Y)
       ContinuousMonoidHom.toMul_continuousZModDualMap,
       ContinuousMonoidHom.toMul_continuousZModDualMap, heisenbergFunctional_gradedMap]
 
-/-- **Nondegeneracy of the degree-one form is invariant under topological isomorphisms** of free
-pro-`p` groups: the form of `e_* ρ` is the form of `ρ` transported along the transpose of `e`,
-which is a linear automorphism of the continuous duals. -/
+/-- *Nondegeneracy of the degree-one form is invariant under topological isomorphisms* of free
+pro-{lean}`p` groups: the form of $`e_* \rho` is the form of {lean}`ρ` transported along the
+transpose of {lean}`e`, which is a linear automorphism of the continuous duals. -/
 theorem nondegenerate_degreeOneForm_gradedMap_iff (e : freeProP p X ≃ₜ* freeProP p Y)
     (ρ : gradedPiece p (freeProP p X) 1) :
     (degreeOneForm (gradedMap p e.toContinuousMonoidHom.toMonoidHom
@@ -550,8 +578,8 @@ theorem nondegenerate_degreeOneForm_gradedMap_iff (e : freeProP p X ≃ₜ* free
   rw [h, LinearMap.BilinForm.nondegenerate_congr_iff]
 
 /-- In odd rank a nondegenerate degree-one form is not alternating, since a nondegenerate
-alternating form lives on an even-dimensional space (the continuous dual has dimension `Nat.card X`
-by `TauCeti.freeProP.dualBasis`). -/
+alternating form lives on an even-dimensional space (the continuous dual has dimension
+{lean}`Nat.card X` by {name}`TauCeti.freeProP.dualBasis`). -/
 theorem not_isAlt_degreeOneForm_of_odd_card (ρ : gradedPiece p (freeProP p X) 1)
     (hnd : (degreeOneForm ρ).Nondegenerate) (hn : Odd (Nat.card X)) :
     ¬ (degreeOneForm ρ).IsAlt := fun h ↦ by
@@ -567,7 +595,7 @@ end Form
 section Coordinates
 
 /-- Evaluation of the degree-one form at two fixed characters, as a linear functional on
-`gr_1(F)`. -/
+$`gr_1(F)`. -/
 private noncomputable def evalDegreeOneForm (χ ψ : continuousZModDual p (freeProP p X)) :
     gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] ZMod p :=
   AddMonoidHom.toZModLinearMap p
@@ -581,9 +609,9 @@ private theorem evalDegreeOneForm_apply (χ ψ : continuousZModDual p (freeProP 
 
 variable [Finite X] [LinearOrder X]
 
-/-- **The degree-one form reads off the commutator coordinates**: for `i < j`, the value of the
-form of `ρ` on the `i`-th and `j`-th coordinate characters is the coefficient of `[⟦x_i⟧, ⟦x_j⟧]` in
-the expansion of `ρ` in the standard basis of `gr_1(F)`. -/
+/-- *The degree-one form reads off the commutator coordinates*: for $`i < j`, the value of the form
+of {lean}`ρ` on the {lean}`i`-th and {lean}`j`-th coordinate characters is the coefficient of
+$`[[\![x_i]\!], [\![x_j]\!]]` in the expansion of {lean}`ρ` in the standard basis of $`gr_1(F)`. -/
 theorem degreeOneForm_dualBasis_of_lt (ρ : gradedPiece p (freeProP p X) 1) {i j : X}
     (hij : i < j) :
     degreeOneForm ρ (dualBasis p X i) (dualBasis p X j) =
@@ -622,19 +650,19 @@ theorem degreeOneForm_dualBasis_of_lt (ρ : gradedPiece p (freeProP p X) 1) {i j
       · simp [hmi, Ne.symm hmi]
   exact (evalDegreeOneForm_apply _ _ ρ).symm.trans (LinearMap.congr_fun h ρ)
 
-/-- **The degree-one form reads off the commutator coordinates, below the diagonal**: for
-`j < i`, the value of the form of `ρ` on the `i`-th and `j`-th coordinate characters is the
-negative of the coefficient of `[⟦x_j⟧, ⟦x_i⟧]` in the expansion of `ρ` in the standard basis of
-`gr_1(F)`. -/
+/-- *The degree-one form reads off the commutator coordinates, below the diagonal*: for $`j < i`,
+the value of the form of {lean}`ρ` on the {lean}`i`-th and {lean}`j`-th coordinate characters is the
+negative of the coefficient of $`[[\![x_j]\!], [\![x_i]\!]]` in the expansion of {lean}`ρ` in the
+standard basis of $`gr_1(F)`. -/
 theorem degreeOneForm_dualBasis_of_gt (ρ : gradedPiece p (freeProP p X) 1) {i j : X}
     (hji : j < i) :
     degreeOneForm ρ (dualBasis p X i) (dualBasis p X j) =
       -(degreeOneBasis p X).repr ρ (Sum.inr ⟨(j, i), hji⟩) := by
   rw [degreeOneForm_swap, degreeOneForm_dualBasis_of_lt ρ hji]
 
-/-- **The degree-one form reads off the `p`-power coordinates**: the value of the form of `ρ` on
-the `i`-th coordinate character twice is `(p choose 2)` times the coefficient of `π ⟦x_i⟧` in the
-expansion of `ρ` in the standard basis of `gr_1(F)`. -/
+/-- *The degree-one form reads off the {lean}`p`-power coordinates*: the value of the form of
+{lean}`ρ` on the {lean}`i`-th coordinate character twice is $`\binom{p}{2}` times the coefficient of
+$`\pi [\![x_i]\!]` in the expansion of {lean}`ρ` in the standard basis of $`gr_1(F)`. -/
 theorem degreeOneForm_dualBasis_self (ρ : gradedPiece p (freeProP p X) 1) (i : X) :
     degreeOneForm ρ (dualBasis p X i) (dualBasis p X i) =
       p.choose 2 • (degreeOneBasis p X).repr ρ (Sum.inl i) := by
@@ -656,8 +684,8 @@ theorem degreeOneForm_dualBasis_self (ρ : gradedPiece p (freeProP p X) 1) (i : 
   exact (evalDegreeOneForm_apply _ _ ρ).symm.trans (LinearMap.congr_fun h ρ)
 
 omit [LinearOrder X] in
-/-- **At `p = 2` the degree-one form determines the class**: the diagonal entries of its matrix
-are the `2`-power coordinates and the entries above the diagonal the commutator coordinates. -/
+/-- *At $`p = 2` the degree-one form determines the class*: the diagonal entries of its matrix
+are the $`2`-power coordinates and the entries above the diagonal the commutator coordinates. -/
 theorem degreeOneForm_injective_of_two (hp : p = 2) :
     Function.Injective (degreeOneForm (p := p) (X := X)) := by
   let : LinearOrder X := IsWellOrder.linearOrder WellOrderingRel
@@ -672,9 +700,10 @@ theorem degreeOneForm_injective_of_two (hp : p = 2) :
     exact h₁.symm.trans h₂
   · rw [← degreeOneForm_dualBasis_of_lt ρ₁ hij, ← degreeOneForm_dualBasis_of_lt ρ₂ hij, h]
 
-/-- **The degree-one form of a class without `p`-power part is alternating**, for every `p`
-including `p = 2`: such a class is a combination of bracket classes `[⟦x_i⟧, ⟦x_j⟧]`, on which
-`B(χ, χ) = χ x_i · χ x_j - χ x_j · χ x_i = 0`. -/
+/-- *The degree-one form of a class without {lean}`p`-power part is alternating*, for every
+{lean}`p` including $`p = 2`: such a class is a combination of bracket classes
+$`[[\![x_i]\!], [\![x_j]\!]]`, on which
+$`B(\chi, \chi) = \chi x_i \cdot \chi x_j - \chi x_j \cdot \chi x_i = 0`. -/
 theorem isAlt_degreeOneForm_of_repr_inl_eq_zero (ρ : gradedPiece p (freeProP p X) 1)
     (hc : ∀ i, (degreeOneBasis p X).repr ρ (Sum.inl i) = 0) : (degreeOneForm ρ).IsAlt := by
   classical
@@ -689,21 +718,22 @@ theorem isAlt_degreeOneForm_of_repr_inl_eq_zero (ρ : gradedPiece p (freeProP p 
 
 end Coordinates
 
-/-! ### The `p`-power coordinates
+/-! ### The $`p`-power coordinates
 
-For odd `p` the degree-one form does not see the `p`-power coordinates of a class. They are
-read off by the coordinate characters instead: the coefficient of `π x'_k` in `π ⟦g⟧` is the value
-of the `k`-th coordinate character at `g`, and under a continuous homomorphism the `p`-power
-coordinates transform through the values of the coordinate characters on the images of the
-generators, the brackets contributing nothing. -/
+For odd $`p` the degree-one form does not see the $`p`-power coordinates of a class. They are read
+off by the coordinate characters instead: the coefficient of $`\pi x'_k` in $`\pi [\![g]\!]` is the
+value of the $`k`-th coordinate character at $`g`, and under a continuous homomorphism the
+$`p`-power coordinates transform through the values of the coordinate characters on the images of
+the generators, the brackets contributing nothing. -/
 
 section PowerCoordinates
 
 variable [Finite X] [LinearOrder X]
 
-/-- **Brackets have no `p`-power coordinates**: the coefficient of `π x'_k` in the bracket of two
-degree-zero classes vanishes. On two generator classes the bracket is `± [x'_a, x'_b]` with
-`a ≠ b`, a basis vector other than `π x'_k`, or zero; the general case follows by bilinearity. -/
+/-- *Brackets have no {lean}`p`-power coordinates*: the coefficient of $`\pi x'_k` in the bracket of
+two degree-zero classes vanishes. On two generator classes the bracket is $`\pm [x'_a, x'_b]` with
+$`a \ne b`, a basis vector other than $`\pi x'_k`, or zero; the general case follows by bilinearity.
+-/
 theorem degreeOneBasis_repr_gradedBracket_inl (x y : gradedPiece p (freeProP p X) 0) (k : X) :
     (degreeOneBasis p X).repr (gradedBracket p (freeProP p X) 0 0 x y) (Sum.inl k) = 0 := by
   have hspan := span_gradedMkZero_image_range_of_eq_top p X
@@ -742,8 +772,8 @@ theorem degreeOneBasis_repr_gradedBracket_inl (x y : gradedPiece p (freeProP p X
   simpa using LinearMap.congr_fun hy y
 
 omit [Finite X] [LinearOrder X] in
-/-- A continuous `𝔽_p`-character of `F` kills `λ_1(F)`, so it induces a linear functional on
-`gr_0(F)`. -/
+/-- A continuous $`\mathbb{F}_p`-character of $`F` kills $`\lambda_1(F)`, so it induces a linear
+functional on $`gr_0(F)`. -/
 private noncomputable def characterFunctional (χ : continuousZModDual p (freeProP p X)) :
     gradedPiece p (freeProP p X) 0 →ₗ[ZMod p] ZMod p :=
   AddMonoidHom.toZModLinearMap p
@@ -762,10 +792,10 @@ private theorem characterFunctional_gradedMkZero (χ : continuousZModDual p (fre
     MonoidHom.toAdditiveLeft_apply_apply, toMul_ofMul, QuotientGroup.lift_mk]
   rfl
 
-/-- **The `p`-power coordinates of a `p`-power class**: the coefficient of `π x'_k` in `π ⟦g⟧` is
-the value at `g` of the `k`-th coordinate character. The function `x ↦ coord_{π x'_k} (π x)` is
-linear on `gr_0(F)`, because the defect of additivity of `π` is a bracket, which has no `p`-power
-coordinates. -/
+/-- *The {lean}`p`-power coordinates of a {lean}`p`-power class*: the coefficient of $`\pi x'_k` in
+$`\pi [\![g]\!]` is the value at {lean}`g` of the {lean}`k`-th coordinate character. The function
+$`x \mapsto \operatorname{coord}_{\pi x'_k}(\pi x)` is linear on $`gr_0(F)`, because the defect of
+additivity of $`\pi` is a bracket, which has no {lean}`p`-power coordinates. -/
 theorem degreeOneBasis_repr_gradedPow_gradedMkZero_inl (g : freeProP p X) (k : X) :
     (degreeOneBasis p X).repr (gradedPow p (freeProP p X) 0 (gradedMkZero p (freeProP p X) g))
       (Sum.inl k) = ((dualBasis p X k).toMul g).toAdd := by
@@ -788,8 +818,8 @@ theorem degreeOneBasis_repr_gradedPow_gradedMkZero_inl (g : freeProP p X) (k : X
   have := LinearMap.congr_fun hf (gradedMkZero p (freeProP p X) g)
   simpa [f, characterFunctional_gradedMkZero] using this
 
-/-- **The `p`-power coordinates of a power of a generator**: the class of `x_i ^ (p * n)` in
-`gr_1(F)` has coefficient `n` at `π x'_i` and `0` at the other `π x'_k`. -/
+/-- *The {lean}`p`-power coordinates of a power of a generator*: the class of $`x_i^{p \cdot n}` in
+$`gr_1(F)` has coefficient {lean}`n` at $`\pi x'_i` and $`0` at the other $`\pi x'_k`. -/
 @[simp]
 theorem degreeOneBasis_repr_gradedMk_of_pow_mul_inl (i : X) (n : ℕ) (k : X) :
     (degreeOneBasis p X).repr (gradedMk p (freeProP p X) 1
@@ -800,9 +830,9 @@ theorem degreeOneBasis_repr_gradedMk_of_pow_mul_inl (i : X) (n : ℕ) (k : X) :
     Pi.single_apply]
   split_ifs <;> simp
 
-/-- **The `p`-power coordinates through the exponent sums, vanishing form**: the coefficient of
-`π x'_k` in the class of `y ∈ λ_1(F)` vanishes exactly when `p ^ 2` divides the `k`-th exponent sum
-of `y`. -/
+/-- *The {lean}`p`-power coordinates through the exponent sums, vanishing form*: the coefficient of
+$`\pi x'_k` in the class of $`y \in \lambda_1(F)` vanishes exactly when $`p^2` divides the
+{lean}`k`-th exponent sum of {lean}`y`. -/
 theorem degreeOneBasis_repr_gradedMk_inl_eq_zero_iff (y : pLowerCentralSeries p (freeProP p X) 1)
     (k : X) :
     (degreeOneBasis p X).repr (gradedMk p (freeProP p X) 1 y) (Sum.inl k) = 0 ↔
@@ -841,9 +871,9 @@ theorem degreeOneBasis_repr_gradedMk_inl_eq_zero_iff (y : pLowerCentralSeries p 
   exact (smul_eq_zero_iff_left
     (gradedMap_exponentSumZModPow_gradedPowIter_gradedMkZero_of_self_ne_zero 1 k)).symm
 
-/-- **The `p`-power coordinates are the exponent sums divided by `p`, modulo `p`**: if the `k`-th
-exponent sum of `y ∈ λ_1(F)` is `p * c`, then the coefficient of `π x'_k` in the class of `y` is the
-reduction of `c` modulo `p`. -/
+/-- *The {lean}`p`-power coordinates are the exponent sums divided by {lean}`p`, modulo {lean}`p`*:
+if the {lean}`k`-th exponent sum of $`y \in \lambda_1(F)` is $`p \cdot c`, then the coefficient of
+$`\pi x'_k` in the class of {lean}`y` is the reduction of {lean}`c` modulo {lean}`p`. -/
 theorem degreeOneBasis_repr_gradedMk_inl (y : pLowerCentralSeries p (freeProP p X) 1) (k : X)
     {c : ℤ_[p]} (hc : (exponentSum p X (y : freeProP p X)).toAdd k = p * c) :
     (degreeOneBasis p X).repr (gradedMk p (freeProP p X) 1 y) (Sum.inl k) = PadicInt.toZMod c := by
@@ -882,10 +912,11 @@ section Transformation
 
 variable [Fintype X] [LinearOrder X] {Y : Type u} [Finite Y] [LinearOrder Y]
 
-/-- **The transformation law of the `p`-power coordinates.** A continuous homomorphism
-`φ : F → F'` between free pro-`p` groups of finite rank carries a class with `p`-power coordinates
-`c_i` to a class with `p`-power coordinates `c'_k = Σ_i c_i · χ_k(φ x_i)`, where `χ_k` is the
-`k`-th coordinate character of `F'`; the brackets contribute nothing. -/
+/-- *The transformation law of the {lean}`p`-power coordinates.* A continuous homomorphism
+$`\varphi : F \to F'` between free pro-{lean}`p` groups of finite rank carries a class with
+{lean}`p`-power coordinates $`c_i` to a class with {lean}`p`-power coordinates
+$`c'_k = \Sigma_i c_i \cdot \chi_k(\varphi x_i)`, where $`\chi_k` is the {lean}`k`-th coordinate
+character of $`F'`; the brackets contribute nothing. -/
 theorem degreeOneBasis_repr_gradedMap_inl (φ : freeProP p X →ₜ* freeProP p Y)
     (ρ : gradedPiece p (freeProP p X) 1) (k : Y) :
     (degreeOneBasis p Y).repr (gradedMap p φ.toMonoidHom φ.continuous 1 ρ) (Sum.inl k) =
@@ -929,10 +960,10 @@ section Automorphism
 
 variable [Finite X]
 
-/-- **A basis of the dual is the dual basis of the generators after an automorphism.** For every
-class `ρ ∈ gr_1(F)` and every basis `η` of the continuous `𝔽_p`-dual of `F`, there is a continuous
-automorphism `e` of `F` such that the degree-one form of `e_* ρ` on the dual basis of the
-generators is the degree-one form of `ρ` on `η`. -/
+/-- *A basis of the dual is the dual basis of the generators after an automorphism.* For every class
+$`\rho \in gr_1(F)` and every basis {lean}`η` of the continuous $`\mathbb{F}_p`-dual of $`F`, there
+is a continuous automorphism $`e` of $`F` such that the degree-one form of $`e_* \rho` on the dual
+basis of the generators is the degree-one form of {lean}`ρ` on {lean}`η`. -/
 theorem exists_continuousMulEquiv_degreeOneForm_gradedMap_dualBasis
     (ρ : gradedPiece p (freeProP p X) 1)
     (η : Module.Basis X (ZMod p) (continuousZModDual p (freeProP p X))) :
@@ -948,12 +979,12 @@ theorem exists_continuousMulEquiv_degreeOneForm_gradedMap_dualBasis
 
 end Automorphism
 
-/-- **Any matrix of the degree-one form is attained in the dual basis of the generators after an
-automorphism.** For every class `ρ ∈ gr_1(F)` and every basis `η` of the continuous `𝔽_p`-dual of
-`F`, there is a continuous automorphism `e` of `F` such that the matrix of the degree-one form of
-`e_* ρ` in the dual basis of the generators is the matrix of the degree-one form of `ρ` in `η`. So
-a normal form for the matrix of the form, such as a symplectic basis, is realized by a change of
-generators of `F`. -/
+/-- *Any matrix of the degree-one form is attained in the dual basis of the generators after an
+automorphism.* For every class $`\rho \in gr_1(F)` and every basis {lean}`η` of the continuous
+$`\mathbb{F}_p`-dual of $`F`, there is a continuous automorphism $`e` of $`F` such that the matrix
+of the degree-one form of $`e_* \rho` in the dual basis of the generators is the matrix of the
+degree-one form of {lean}`ρ` in {lean}`η`. So a normal form for the matrix of the form, such as a
+symplectic basis, is realized by a change of generators of $`F`. -/
 theorem exists_continuousMulEquiv_toMatrix_degreeOneForm_gradedMap [Fintype X] [DecidableEq X]
     (ρ : gradedPiece p (freeProP p X) 1)
     (η : Module.Basis X (ZMod p) (continuousZModDual p (freeProP p X))) :

@@ -8,6 +8,9 @@ module
 public import Mathlib.Topology.Algebra.Constructions
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-unitriangular matrices form a closed subgroup
@@ -18,11 +21,11 @@ vanish. Continuity of ring operations is not required.
 
 ## Main results
 
-* `TauCeti.isClosed_upperUnitriangularGroup`: the closedness instance.
+* {forward}`TauCeti.isClosed_upperUnitriangularGroup`: the closedness instance.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for the upper-unitriangular factor of the matrix Iwasawa decomposition.
 -/
 

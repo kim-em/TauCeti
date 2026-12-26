@@ -10,48 +10,55 @@ public import Mathlib.Topology.LocallyConstant.Basic
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth characters
 
-Let `G` be a topological group and `A` a monoid. A character `χ : G →* Aˣ` is *smooth*
-(`TauCeti.IsSmoothCharacter χ`) when its kernel is open. For a group with separately continuous
-multiplication this says equivalently that `χ` contains an open subgroup in its kernel, that `χ` is
-locally constant, and that `χ` is continuous for the discrete topology on `Aˣ`. For instance an
-unramified character `x ↦ t ^ v(x)` of the multiplicative group of a nonarchimedean local field is
-smooth. Smooth characters pull back along continuous homomorphisms. For a group with separately
-continuous multiplication, smooth characters with values in a commutative monoid form a subgroup of
-the character group, and they push forward along maps of coefficients.
+Let $`G` be a topological group and $`A` a monoid. A character
+{lean}`∀ {G A : Type} [Group G] [Monoid A] (χ : G →* Aˣ), χ = χ` is _smooth_
+({forward}`TauCeti.IsSmoothCharacter` of $`\chi`) when its kernel is open. For a group with
+separately continuous multiplication this says equivalently that $`\chi` contains an open
+subgroup in its kernel, that
+$`\chi` is locally constant, and that $`\chi` is continuous for the discrete topology on $`A^x`. For
+instance an unramified character $`x \mapsto t^v(x)` of the multiplicative group of a nonarchimedean
+local field is smooth. Smooth characters pull back along continuous homomorphisms. For a group with
+separately continuous multiplication, smooth characters with values in a commutative monoid form a
+subgroup of the character group, and they push forward along maps of coefficients.
 
 The representation-theoretic side, the rank-one representation of a smooth character and twists
-by smooth characters, is in `TauCeti.RepresentationTheory.Smooth.Character`.
+by smooth characters, is in {module -checked}`TauCeti.RepresentationTheory.Smooth.Character`.
 
 ## Main definitions
 
-* `TauCeti.IsSmoothCharacter χ`: the kernel of `χ : G →* Aˣ` is open.
+* {forward}`TauCeti.IsSmoothCharacter` of $`\chi`: the kernel of
+  {lean}`∀ {G A : Type} [Group G] [Monoid A] (χ : G →* Aˣ), χ = χ` is open.
 
 ## Main results
 
-The results below other than `TauCeti.IsSmoothCharacter.comp`, `TauCeti.IsSmoothCharacter.inv`,
-`TauCeti.isSmoothCharacter_inv_iff`, `TauCeti.isSmoothCharacter_one`,
-`TauCeti.isSmoothCharacter_of_discreteTopology` and
-`TauCeti.IsSmoothCharacter.isOpen_singleton_one_of_injective` assume `SeparatelyContinuousMul G`.
+The results below other than {forward}`TauCeti.IsSmoothCharacter.comp`,
+{forward}`TauCeti.IsSmoothCharacter.inv`, {forward}`TauCeti.isSmoothCharacter_inv_iff`,
+{forward}`TauCeti.isSmoothCharacter_one`, {forward}`TauCeti.isSmoothCharacter_of_discreteTopology`
+and {forward}`TauCeti.IsSmoothCharacter.isOpen_singleton_one_of_injective` assume
+{lean}`∀ (G : Type) [Mul G] [TopologicalSpace G], SeparatelyContinuousMul G = SeparatelyContinuousMul G`.
 
-* `TauCeti.isSmoothCharacter_iff_continuous_of_discreteTopology` and
-  `TauCeti.isSmoothCharacter_iff_continuous`: `χ` is smooth exactly when it is continuous for a
-  discrete topology on `Aˣ`.
-* `TauCeti.isSmoothCharacter_iff_exists_openSubgroup`,
-  `TauCeti.isSmoothCharacter_iff_isLocallyConstant`: `χ` is smooth exactly when its kernel contains
-  an open subgroup, exactly when it is locally constant.
-* `TauCeti.IsSmoothCharacter.mul`, `TauCeti.IsSmoothCharacter.inv`,
-  `TauCeti.isSmoothCharacter_one`, `TauCeti.IsSmoothCharacter.div`,
-  `TauCeti.IsSmoothCharacter.pow`, `TauCeti.IsSmoothCharacter.zpow`: smooth characters form a
-  subgroup, which contains every character of a discrete group
-  (`TauCeti.isSmoothCharacter_of_discreteTopology`).
-* `TauCeti.IsSmoothCharacter.comp`, `TauCeti.IsSmoothCharacter.unitsMap`: smooth characters pull
-  back along continuous homomorphisms and push forward along maps of coefficients.
-* `TauCeti.IsSmoothCharacter.isOpen_singleton_one_of_injective`: an injective smooth character
-  forces `{1}` to be open.
+* {forward}`TauCeti.isSmoothCharacter_iff_continuous_of_discreteTopology` and
+  {forward}`TauCeti.isSmoothCharacter_iff_continuous`: $`\chi` is smooth exactly when it is
+  continuous for a discrete topology on $`A^x`.
+* {forward}`TauCeti.isSmoothCharacter_iff_exists_openSubgroup`,
+  {forward}`TauCeti.isSmoothCharacter_iff_isLocallyConstant`: $`\chi` is smooth exactly when its
+  kernel contains an open subgroup, exactly when it is locally constant.
+* {forward}`TauCeti.IsSmoothCharacter.mul`, {forward}`TauCeti.IsSmoothCharacter.inv`,
+  {forward}`TauCeti.isSmoothCharacter_one`, {forward}`TauCeti.IsSmoothCharacter.div`,
+  {forward}`TauCeti.IsSmoothCharacter.pow`, {forward}`TauCeti.IsSmoothCharacter.zpow`: smooth
+  characters form a subgroup, which contains every character of a discrete group
+  ({forward}`TauCeti.isSmoothCharacter_of_discreteTopology`).
+* {forward}`TauCeti.IsSmoothCharacter.comp`, {forward}`TauCeti.IsSmoothCharacter.unitsMap`: smooth
+  characters pull back along continuous homomorphisms and push forward along maps of coefficients.
+* {forward}`TauCeti.IsSmoothCharacter.isOpen_singleton_one_of_injective`: an injective smooth
+  character forces $`\{1\}` to be open.
 
 ## References
 
@@ -69,7 +76,7 @@ section Monoid
 
 variable [Monoid A]
 
-/-- A character `χ : G →* Aˣ` of a topological group is *smooth* when its kernel is open. -/
+/-- A character {lean}`χ : G →* Aˣ` of a topological group is _smooth_ when its kernel is open. -/
 def IsSmoothCharacter (χ : G →* Aˣ) : Prop :=
   IsOpen (χ.ker : Set G)
 
@@ -95,7 +102,7 @@ theorem IsSmoothCharacter.comp {H : Type*} [Group H] [TopologicalSpace H] {χ : 
   rw [isSmoothCharacter_iff, ← MonoidHom.comap_ker, Subgroup.coe_comap]
   exact (isSmoothCharacter_iff.1 hχ).preimage hf
 
-/-- An injective smooth character has kernel `{1}`, so `{1}` is open. -/
+/-- An injective smooth character has kernel $`\{1\}`, so $`\{1\}` is open. -/
 theorem IsSmoothCharacter.isOpen_singleton_one_of_injective {χ : G →* Aˣ}
     (hχ : IsSmoothCharacter χ) (hinj : Function.Injective χ) : IsOpen ({1} : Set G) := by
   rwa [isSmoothCharacter_iff, (MonoidHom.ker_eq_bot_iff χ).mpr hinj, Subgroup.coe_bot] at hχ
@@ -104,12 +111,12 @@ section SeparatelyContinuousMul
 
 variable [SeparatelyContinuousMul G]
 
-/-- A character is smooth exactly when it is continuous for a discrete topology on `Aˣ`. -/
+/-- A character is smooth exactly when it is continuous for a discrete topology on $`A^x`. -/
 theorem isSmoothCharacter_iff_continuous_of_discreteTopology [TopologicalSpace Aˣ]
     [DiscreteTopology Aˣ] {χ : G →* Aˣ} : IsSmoothCharacter χ ↔ Continuous χ :=
   (MonoidHom.continuous_iff_isOpen_ker χ).symm
 
-/-- A character is smooth exactly when it is continuous for the discrete topology on `Aˣ`. -/
+/-- A character is smooth exactly when it is continuous for the discrete topology on $`A^x`. -/
 theorem isSmoothCharacter_iff_continuous {χ : G →* Aˣ} :
     IsSmoothCharacter χ ↔ @Continuous G Aˣ _ ⊥ χ := by
   let _ : TopologicalSpace Aˣ := ⊥

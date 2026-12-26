@@ -11,67 +11,86 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Units
 import TauCeti.Data.ZMod.Divisibility
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general linear groups over the profinite integers
 
-For a finite type `ι`, the group `GL ι ℤ̂` of invertible matrices over the profinite integers
-`ℤ̂ = Additive zHat` is the group of units of the compact, Hausdorff, totally disconnected ring
-`Matrix ι ι ℤ̂`, with Mathlib's topology of units. Mathlib and Tau Ceti already supply its
-topological group structure and its compactness, separation and total disconnectedness: they are
-found by instance search and need no declaration here. This file studies its reductions modulo the
-positive integers `n`, the homomorphisms `GeneralLinearGroup.map (zHat.toZMod n)` onto the finite
-groups `GL ι (ZMod n)`, and shows that `GL ι ℤ̂` is their inverse limit, as a theorem about the
-single carrier `GL ι ℤ̂` rather than a definition.
+For a finite type $`\iota`, the group $`\operatorname{GL} \iota \hat{\mathbb{Z}}` of invertible
+matrices over the profinite integers
+$`\hat{\mathbb{Z}} = \operatorname{Additive}(\operatorname{zHat})` is the group of units of the
+compact, Hausdorff, totally disconnected ring
+$`\operatorname{Matrix}(\iota, \iota, \hat{\mathbb{Z}})`, with Mathlib's topology of units. Mathlib
+and Tau Ceti already supply its topological group structure and its compactness, separation and
+total disconnectedness: they are found by instance search and need no declaration here. This file
+studies its reductions modulo the positive integers $`n`, the homomorphisms
+{name}`Matrix.GeneralLinearGroup.map` of {name (full := TauCeti.zHat.toZMod)}`zHat.toZMod` $`n` onto
+the finite groups $`\operatorname{GL} \iota (\operatorname{ZMod} n)`, and shows that
+$`\operatorname{GL} \iota \hat{\mathbb{Z}}` is their inverse limit, as a theorem about the single
+carrier $`\operatorname{GL} \iota \hat{\mathbb{Z}}` rather than a definition.
 
 * The reductions are continuous and surjective, and compatible with the reductions
-  `ZMod n → ZMod m` along divisibility. Surjectivity corrects the determinant: a unit of `ℤ̂`
-  lifting the determinant of a matrix over `ZMod n` is realised as the determinant of an element of
-  `GL ι ℤ̂`, and the quotient of determinant one lifts to `SL ι ℤ` by
-  `Matrix.SpecialLinearGroup.map_intCast_zmod_surjective`.
+  {forward_lean}`ZMod n → ZMod m` along divisibility. Surjectivity corrects the determinant: a unit
+  of $`\hat{\mathbb{Z}}` lifting the determinant of a matrix over {forward_lean}`ZMod n` is realised
+  as the determinant of an element of $`\operatorname{GL} \iota \hat{\mathbb{Z}}`, and the quotient
+  of determinant one lifts to $`\operatorname{SL} \iota \mathbb{Z}` by
+  {name}`Matrix.SpecialLinearGroup.map_intCast_zmod_surjective`.
 * An element is determined by its reductions, a compatible family of elements of the groups
-  `GL ι (ZMod n)` is the family of reductions of a unique element, and a map into `GL ι ℤ̂` is
-  continuous as soon as all of its reductions are. All three are read off entrywise from the
-  corresponding statements for `ℤ̂` itself (`zHat.ext_of_toZMod`,
-  `zHat.existsUnique_forall_toZMod_eq`, `zHat.continuous_iff_forall_continuous_toZMod`).
-* The kernels of the reductions are the principal congruence subgroups `Γ(n)`, open normal
-  subgroups. They decrease along divisibility, `Γ(m) ⊓ Γ(n) = Γ(lcm m n)`, `Γ(1)` is everything,
-  and they form a basis of neighbourhoods of the identity, so every open subgroup contains one.
+  $`\operatorname{GL} \iota (\operatorname{ZMod} n)` is the family of reductions of a unique
+  element, and a map into $`\operatorname{GL} \iota \hat{\mathbb{Z}}` is continuous as soon as all
+  of its reductions are. All three are read off entrywise from the corresponding statements for
+  $`\hat{\mathbb{Z}}` itself ({name (full := TauCeti.zHat.ext_of_toZMod)}`zHat.ext_of_toZMod`,
+  {name (full := TauCeti.zHat.existsUnique_forall_toZMod_eq)}`zHat.existsUnique_forall_toZMod_eq`,
+  {name (full := TauCeti.zHat.continuous_iff_forall_continuous_toZMod)}`zHat.continuous_iff_forall_continuous_toZMod`).
+* The kernels of the reductions are the principal congruence subgroups $`\Gamma(n)`, open normal
+  subgroups. They decrease along divisibility,
+  $`\Gamma(m) \sqcap \Gamma(n) = \Gamma(\operatorname{lcm}(m, n))`, $`\Gamma(1)` is everything, and
+  they form a basis of neighbourhoods of the identity, so every open subgroup contains one.
 
-For `ι = Fin 2` this is the carrier `GL₂(ℤ̂)` in which the adelic Galois representation of an
-elliptic curve takes its values; the open subgroups containing some `Γ(n)` are exactly the open
-subgroups, which is what makes the level of an open subgroup well defined. Taking `ι` general also
-covers the similitude group `GSp₄(ℤ̂) ≤ GL (Fin 2 ⊕ Fin 2) ℤ̂` of genus-two Jacobians.
+For {forward_lean}`ι = Fin 2` this is the carrier $`\operatorname{GL}_2(\hat{\mathbb{Z}})` in which
+the adelic Galois representation of an elliptic curve takes its values; the open subgroups
+containing some $`\Gamma(n)` are exactly the open subgroups, which is what makes the level of an
+open subgroup well defined. Taking $`\iota` general also covers the similitude group
+$`\operatorname{GSp}_4(\hat{\mathbb{Z}}) \le \operatorname{GL} (\operatorname{Fin} 2 \oplus \operatorname{Fin} 2) \hat{\mathbb{Z}}`
+of genus-two Jacobians.
 
 ## Main definitions
 
-* `TauCeti.zHat.congruenceSubgroup ι n`: the principal congruence subgroup `Γ(n)` of `GL ι ℤ̂`,
-  the kernel of reduction modulo `n`, as an open normal subgroup.
+* {forward}`TauCeti.zHat.congruenceSubgroup` applied to ι and $`n`: the principal congruence
+  subgroup $`\Gamma(n)` of $`\operatorname{GL} \iota \hat{\mathbb{Z}}`, the kernel of reduction
+  modulo $`n`, as an open normal subgroup.
 
 ## Main results
 
-* `TauCeti.zHat.continuous_generalLinearGroupMap_toZMod`,
-  `TauCeti.zHat.generalLinearGroupMap_toZMod_surjective`: the reductions are continuous and
+* {forward}`TauCeti.zHat.continuous_generalLinearGroupMap_toZMod`,
+  {forward}`TauCeti.zHat.generalLinearGroupMap_toZMod_surjective`: the reductions are continuous and
   surjective.
-* `TauCeti.zHat.generalLinearGroupMap_castHom_generalLinearGroupMap_toZMod`: they are compatible
-  along divisibility.
-* `TauCeti.zHat.ext_of_generalLinearGroupMap_toZMod`,
-  `TauCeti.zHat.existsUnique_forall_generalLinearGroupMap_toZMod_eq`: `GL ι ℤ̂` is the inverse
-  limit of the groups `GL ι (ZMod n)`; `TauCeti.zHat.existsUnique_forall_matrix_map_toZMod_eq` is
-  the same statement for rectangular matrices.
-* `TauCeti.zHat.continuous_iff_forall_continuous_generalLinearGroupMap_toZMod`: continuity into
-  `GL ι ℤ̂` is detected by the reductions.
-* `TauCeti.zHat.congruenceSubgroup_le_congruenceSubgroup`, `TauCeti.zHat.congruenceSubgroup_one`,
-  `TauCeti.zHat.congruenceSubgroup_inf_congruenceSubgroup`: the lattice of congruence subgroups.
-* `TauCeti.zHat.hasBasis_nhds_one_congruenceSubgroup`,
-  `TauCeti.zHat.exists_congruenceSubgroup_le`: the congruence subgroups form a basis of
-  neighbourhoods of `1`, and every open subgroup contains one of them.
+* {forward}`TauCeti.zHat.generalLinearGroupMap_castHom_generalLinearGroupMap_toZMod`: they are
+  compatible along divisibility.
+* {forward}`TauCeti.zHat.ext_of_generalLinearGroupMap_toZMod`,
+  {forward}`TauCeti.zHat.existsUnique_forall_generalLinearGroupMap_toZMod_eq`:
+  $`\operatorname{GL} \iota \hat{\mathbb{Z}}` is the inverse limit of the groups
+  $`\operatorname{GL} \iota (\operatorname{ZMod} n)`;
+  {forward}`TauCeti.zHat.existsUnique_forall_matrix_map_toZMod_eq` is the same statement for
+  rectangular matrices.
+* {forward}`TauCeti.zHat.continuous_iff_forall_continuous_generalLinearGroupMap_toZMod`: continuity
+  into $`\operatorname{GL} \iota \hat{\mathbb{Z}}` is detected by the reductions.
+* {forward}`TauCeti.zHat.congruenceSubgroup_le_congruenceSubgroup`,
+  {forward}`TauCeti.zHat.congruenceSubgroup_one`,
+  {forward}`TauCeti.zHat.congruenceSubgroup_inf_congruenceSubgroup`: the lattice of congruence
+  subgroups.
+* {forward}`TauCeti.zHat.hasBasis_nhds_one_congruenceSubgroup`,
+  {forward}`TauCeti.zHat.exists_congruenceSubgroup_le`: the congruence subgroups form a basis of
+  neighbourhoods of $`1`, and every open subgroup contains one of them.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 1.1 and 2.1.
-* J.-P. Serre, *Propriétés galoisiennes des points d'ordre fini des courbes elliptiques*,
-  Invent. Math. 15 (1972), §1, where `GL₂(ℤ̂)` is the target of the adelic representation.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 1.1 and 2.1.
+* J.-P. Serre, _Propriétés galoisiennes des points d'ordre fini des courbes elliptiques_, Invent.
+  Math. 15 (1972), §1, where $`\operatorname{GL}_2(\hat{\mathbb{Z}})` is the target of the adelic
+  representation.
 -/
 
 public section
@@ -88,9 +107,10 @@ variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
 /-! ### Rectangular matrices -/
 
-/-- **Matrices over `ℤ̂` are the inverse limit of the matrices over the `ZMod n`.** A family of
-matrices `x n` over `ZMod n`, compatible along the reductions `ZMod n → ZMod m` for `m ∣ n`, is
-the family of entrywise reductions of a unique matrix over `ℤ̂`. -/
+/-- *Matrices over $`\hat{\mathbb{Z}}` are the inverse limit of the matrices over the
+{forward_lean}`ZMod n`.* A family of matrices $`x(n)` over {forward_lean}`ZMod n`, compatible along
+the reductions {forward_lean}`ZMod n → ZMod m` for $`m \mid n`, is the family of entrywise
+reductions of a unique matrix over $`\hat{\mathbb{Z}}`. -/
 theorem existsUnique_forall_matrix_map_toZMod_eq {κ μ : Type*}
     (x : ∀ n : ℕ+, Matrix κ μ (ZMod n))
     (hx : ∀ (m n : ℕ+) (h : (m : ℕ) ∣ n), (x n).map (ZMod.castHom h (ZMod m)) = x m) :
@@ -105,14 +125,14 @@ theorem existsUnique_forall_matrix_map_toZMod_eq {κ μ : Type*}
 
 /-! ### The reductions -/
 
-/-- **The reductions are continuous.** Reduction modulo `n` is continuous from `GL ι ℤ̂` to the
-finite discrete group `GL ι (ZMod n)`. -/
+/-- *The reductions are continuous.* Reduction modulo {lean}`n` is continuous from
+$`\operatorname{GL} \iota \hat{\mathbb{Z}}` to the finite discrete group {lean}`GL ι (ZMod n)`. -/
 theorem continuous_generalLinearGroupMap_toZMod (n : ℕ+) :
     Continuous (GeneralLinearGroup.map (n := ι) (toZMod.{u} n)) :=
   (continuous_toZMod n).generalLinearGroup_map
 
-/-- **Compatibility of the reductions along divisibility.** Reducing modulo `n` and then modulo a
-divisor `m` of `n` is reducing modulo `m`. -/
+/-- *Compatibility of the reductions along divisibility.* Reducing modulo {lean}`n` and then modulo
+a divisor {lean}`m` of {lean}`n` is reducing modulo {lean}`m`. -/
 @[simp]
 theorem generalLinearGroupMap_castHom_generalLinearGroupMap_toZMod {m n : ℕ+} (h : (m : ℕ) ∣ n)
     (g : GL ι (Additive zHat.{u})) :
@@ -129,8 +149,8 @@ theorem generalLinearGroupMap_castHom_comp_generalLinearGroupMap_toZMod {m n : �
       GeneralLinearGroup.map (toZMod m) :=
   MonoidHom.ext (generalLinearGroupMap_castHom_generalLinearGroupMap_toZMod ι h)
 
-/-- **The reductions are surjective.** Every invertible matrix over `ZMod n` is the reduction of
-an invertible matrix over `ℤ̂`. -/
+/-- *The reductions are surjective.* Every invertible matrix over {lean}`ZMod n` is the reduction of
+an invertible matrix over $`\hat{\mathbb{Z}}`. -/
 theorem generalLinearGroupMap_toZMod_surjective (n : ℕ+) :
     Function.Surjective (GeneralLinearGroup.map (n := ι) (toZMod.{u} n)) := by
   -- The determinant of `g` lifts to a unit of `ℤ̂`, which is the determinant of some `D : GL ι ℤ̂`,
@@ -160,22 +180,25 @@ theorem generalLinearGroupMap_toZMod_surjective (n : ℕ+) :
 
 variable {ι}
 
-/-- **An element of `GL ι ℤ̂` is determined by its reductions.** -/
+/-- *An element of $`\operatorname{GL} \iota \hat{\mathbb{Z}}` is determined by its reductions.* -/
 theorem ext_of_generalLinearGroupMap_toZMod {g h : GL ι (Additive zHat.{u})}
     (H : ∀ n : ℕ+, GeneralLinearGroup.map (toZMod n) g = GeneralLinearGroup.map (toZMod n) h) :
     g = h :=
   Units.ext <| Matrix.ext fun i j ↦ ext_of_toZMod fun n ↦ by
     simpa only [GeneralLinearGroup.map_apply] using congrArg (fun A ↦ A i j) (H n)
 
-/-- Two elements of `GL ι ℤ̂` are equal exactly when their reductions modulo every `n` agree. -/
+/-- Two elements of $`\operatorname{GL} \iota \hat{\mathbb{Z}}` are equal exactly when their
+reductions modulo every $`n` agree. -/
 theorem ext_iff_generalLinearGroupMap_toZMod {g h : GL ι (Additive zHat.{u})} :
     g = h ↔
       ∀ n : ℕ+, GeneralLinearGroup.map (toZMod n) g = GeneralLinearGroup.map (toZMod n) h :=
   ⟨fun H _ ↦ H ▸ rfl, ext_of_generalLinearGroupMap_toZMod⟩
 
-/-- **`GL ι ℤ̂` is the inverse limit of the groups `GL ι (ZMod n)`.** A family of invertible
-matrices over the `ZMod n`, compatible along the reductions `ZMod n → ZMod m` for `m ∣ n`, is the
-family of reductions of a unique element of `GL ι ℤ̂`. -/
+/-- *$`\operatorname{GL} \iota \hat{\mathbb{Z}}` is the inverse limit of the groups
+$`\operatorname{GL} \iota (\operatorname{ZMod} n)`.* A family of invertible matrices over the
+{forward_lean}`ZMod n`, compatible along the reductions {forward_lean}`ZMod n → ZMod m` for
+$`m \mid n`, is the family of reductions of a unique element of
+$`\operatorname{GL} \iota \hat{\mathbb{Z}}`. -/
 theorem existsUnique_forall_generalLinearGroupMap_toZMod_eq (x : ∀ n : ℕ+, GL ι (ZMod n))
     (hx : ∀ (m n : ℕ+) (h : (m : ℕ) ∣ n), GeneralLinearGroup.map (ZMod.castHom h (ZMod m)) (x n) =
       x m) :
@@ -204,8 +227,9 @@ theorem existsUnique_forall_generalLinearGroupMap_toZMod_eq (x : ∀ n : ℕ+, G
         congrFun (congrFun (hA n) i) j
   exact ⟨_, hg, fun g' hg' ↦ ext_of_generalLinearGroupMap_toZMod fun n ↦ by rw [hg', hg]⟩
 
-/-- **Continuity into `GL ι ℤ̂` is detected by the reductions.** A map into `GL ι ℤ̂` is continuous
-exactly when all of its reductions modulo `n` are. -/
+/-- *Continuity into $`\operatorname{GL} \iota \hat{\mathbb{Z}}` is detected by the reductions.* A
+map into $`\operatorname{GL} \iota \hat{\mathbb{Z}}` is continuous exactly when all of its
+reductions modulo $`n` are. -/
 theorem continuous_iff_forall_continuous_generalLinearGroupMap_toZMod {X : Type*}
     [TopologicalSpace X] {f : X → GL ι (Additive zHat.{u})} :
     Continuous f ↔
@@ -228,42 +252,45 @@ theorem continuous_iff_forall_continuous_generalLinearGroupMap_toZMod {X : Type*
 
 variable (ι)
 
-/-- The **principal congruence subgroup** `Γ(n)` of `GL ι ℤ̂`: the kernel of reduction modulo
-`n`, an open normal subgroup, since `GL ι (ZMod n)` is discrete. The `Γ(n)` form a basis of
-neighbourhoods of the identity (`zHat.hasBasis_nhds_one_congruenceSubgroup`). -/
+/-- The *principal congruence subgroup* $`\Gamma(n)` of $`\operatorname{GL} \iota \hat{\mathbb{Z}}`:
+the kernel of reduction modulo {lean}`n`, an open normal subgroup, since {lean}`GL ι (ZMod n)` is
+discrete. The $`\Gamma(n)` form a basis of neighbourhoods of the identity
+({forward}`zHat.hasBasis_nhds_one_congruenceSubgroup`). -/
 noncomputable def congruenceSubgroup (n : ℕ+) : OpenNormalSubgroup (GL ι (Additive zHat.{u})) where
   toSubgroup := (GeneralLinearGroup.map (toZMod.{u} n)).ker
   isOpen' := (isOpen_discrete {1}).preimage (continuous_generalLinearGroupMap_toZMod ι n)
   isNormal' := MonoidHom.normal_ker _
 
-/-- The principal congruence subgroup `Γ(n)` is the kernel of reduction modulo `n`. -/
+/-- The principal congruence subgroup $`\Gamma(n)` is the kernel of reduction modulo {lean}`n`. -/
 theorem ker_generalLinearGroupMap_toZMod (n : ℕ+) :
     (GeneralLinearGroup.map (n := ι) (toZMod.{u} n)).ker =
       (congruenceSubgroup.{u} ι n).toSubgroup :=
   (rfl)
 
 variable {ι} in
-/-- An element lies in `Γ(n)` exactly when it reduces to the identity modulo `n`. -/
+/-- An element lies in $`\Gamma(n)` exactly when it reduces to the identity modulo {lean}`n`. -/
 @[simp]
 theorem mem_congruenceSubgroup {n : ℕ+} {g : GL ι (Additive zHat.{u})} :
     g ∈ congruenceSubgroup ι n ↔ GeneralLinearGroup.map (toZMod n) g = 1 :=
   MonoidHom.mem_ker
 
-/-- `Γ(1)` is the whole group: every matrix over `ZMod 1` is the identity. -/
+/-- $`\Gamma(1)` is the whole group: every matrix over {lean}`ZMod 1` is the identity. -/
 @[simp]
 theorem congruenceSubgroup_one : congruenceSubgroup.{u} ι 1 = ⊤ := by
   have : Subsingleton (ZMod ((1 : ℕ+) : ℕ)) := ZMod.subsingleton_iff.mpr rfl
   ext g
   exact iff_of_true (mem_congruenceSubgroup.mpr (Subsingleton.elim _ _)) trivial
 
-/-- **The congruence subgroups decrease along divisibility:** `Γ(n) ≤ Γ(m)` when `m ∣ n`. -/
+/-- *The congruence subgroups decrease along divisibility:* $`\Gamma(n) \le \Gamma(m)` when
+$`m \mid n`. -/
 theorem congruenceSubgroup_le_congruenceSubgroup {m n : ℕ+} (h : (m : ℕ) ∣ n) :
     congruenceSubgroup.{u} ι n ≤ congruenceSubgroup ι m := fun g hg ↦ by
   rw [mem_congruenceSubgroup] at hg ⊢
   rw [← generalLinearGroupMap_castHom_generalLinearGroupMap_toZMod ι h, hg, map_one]
 
-/-- **`Γ(m) ⊓ Γ(n) = Γ(lcm m n)`:** an element is the identity modulo `lcm m n` exactly when it is
-the identity modulo `m` and modulo `n`. -/
+/-- *$`\Gamma(m) \sqcap \Gamma(n) = \Gamma(\operatorname{lcm}(m, n))`:* an element is the identity
+modulo {lean}`PNat.lcm m n` exactly when it is the identity modulo {lean}`m` and modulo {lean}`n`.
+-/
 theorem congruenceSubgroup_inf_congruenceSubgroup (m n : ℕ+) :
     congruenceSubgroup.{u} ι m ⊓ congruenceSubgroup ι n = congruenceSubgroup ι (m.lcm n) := by
   have hml : (m : ℕ) ∣ m.lcm n := by rw [PNat.lcm_coe]; exact Nat.dvd_lcm_left _ _
@@ -284,7 +311,7 @@ theorem congruenceSubgroup_inf_congruenceSubgroup (m n : ℕ+) :
       (hred hnl (mem_congruenceSubgroup.mp hg.2) i j)
 
 /-- The principal congruence subgroups meet in the identity alone: an element reducing to the
-identity modulo every `n` is the identity. -/
+identity modulo every $`n` is the identity. -/
 theorem iInter_congruenceSubgroup :
     ⋂ n : ℕ+, (congruenceSubgroup.{u} ι n : Set (GL ι (Additive zHat.{u}))) = {1} := by
   ext g
@@ -293,7 +320,7 @@ theorem iInter_congruenceSubgroup :
   rintro rfl n
   exact map_one _
 
-/-- **The principal congruence subgroups form a basis of neighbourhoods of the identity.** -/
+/-- *The principal congruence subgroups form a basis of neighbourhoods of the identity.* -/
 theorem hasBasis_nhds_one_congruenceSubgroup :
     (𝓝 (1 : GL ι (Additive zHat.{u}))).HasBasis (fun _ ↦ True)
       fun n : ℕ+ ↦ (congruenceSubgroup ι n : Set (GL ι (Additive zHat.{u}))) := by
@@ -312,7 +339,8 @@ theorem hasBasis_nhds_one_congruenceSubgroup :
     (by rwa [iInter_congruenceSubgroup, nhdsSet_singleton])
   exact ⟨n, trivial, hn⟩
 
-/-- **Every open subgroup of `GL ι ℤ̂` contains a principal congruence subgroup.** -/
+/-- *Every open subgroup of $`\operatorname{GL} \iota \hat{\mathbb{Z}}` contains a principal
+congruence subgroup.* -/
 theorem exists_congruenceSubgroup_le (H : OpenSubgroup (GL ι (Additive zHat.{u}))) :
     ∃ n : ℕ+, (congruenceSubgroup ι n).toSubgroup ≤ H.toSubgroup := by
   obtain ⟨n, -, hn⟩ := (hasBasis_nhds_one_congruenceSubgroup.{u} ι).mem_iff.mp

@@ -9,21 +9,27 @@ public import TauCeti.Algebra.AddCircle
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.CohomologyComparison
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Basic
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Pow.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational characters of the profinite integers
 
-Evaluation at the canonical generator identifies continuous characters of `zHat` with the
-rational circle `ℚ/ℤ`, given the discrete topology. Every rational-circle element has finite
-order, so its character factors through a finite cyclic quotient of `zHat`. In particular, the
-first continuous cohomology of `zHat` with trivial discrete `ℚ/ℤ` coefficients is `ℚ/ℤ`.
+Evaluation at the canonical generator identifies continuous characters of
+{forward_lean (ns := TauCeti.zHat)}`zHat` with the rational circle $`\mathbb{Q}/\mathbb{Z}`, given
+the discrete topology. Every rational-circle element has finite order, so its character factors
+through a finite cyclic quotient of {forward_lean (ns := TauCeti.zHat)}`zHat`. In particular, the
+first continuous cohomology of {forward_lean (ns := TauCeti.zHat)}`zHat` with trivial discrete
+$`\mathbb{Q}/\mathbb{Z}` coefficients is $`\mathbb{Q}/\mathbb{Z}`.
 
-This is the degree-one term in the long exact sequence of `0 → ℤ → ℚ → ℚ/ℤ → 0` used to
-calculate `H²(zHat, ℤ)`.
+This is the degree-one term in the long exact sequence of
+$`0 \to \mathbb{Z} \to \mathbb{Q} \to \mathbb{Q}/\mathbb{Z} \to 0` used to calculate
+$`H^2(\operatorname{zHat}, \mathbb{Z})`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1, Propositions 1–2.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1, Propositions 1–2.
 -/
 
 public noncomputable section
@@ -56,8 +62,8 @@ def discreteRatCircleEquiv : DiscreteRatCircle ≃+ AddCircle (1 : ℚ) :=
     right_inv := fun _ ↦ rfl
     map_add' := fun _ _ ↦ rfl }
 
-/-- Every element of the discrete rational circle is the value at `zHat.gen` of a continuous
-character of `zHat`. -/
+/-- Every element of the discrete rational circle is the value at {name}`zHat.gen` of a continuous
+character of {name}`zHat`. -/
 theorem exists_ratCharacter_gen (a : DiscreteRatCircle) :
     ∃ χ : zHat.{u} →ₜ* Multiplicative DiscreteRatCircle,
       χ gen = Multiplicative.ofAdd a := by
@@ -76,8 +82,8 @@ private def ratCharacterEvaluation :
   map_zero' := by simp
   map_add' := by intros; simp
 
-/-- Evaluation at the generator identifies continuous rational-circle characters of `zHat`
-with `ℚ/ℤ`. The target carries the discrete topology. -/
+/-- Evaluation at the generator identifies continuous rational-circle characters of {name}`zHat`
+with $`\mathbb{Q}/\mathbb{Z}`. The target carries the discrete topology. -/
 def ratCharacterEquiv :
     Additive (zHat.{u} →ₜ* Multiplicative DiscreteRatCircle) ≃+
       AddCircle (1 : ℚ) :=
@@ -102,15 +108,17 @@ def ratCharacterEquiv :
   -- Unfold only the forward-map application of `AddEquiv.ofBijective`, then the evaluation map.
   by change ratCharacterEvaluation χ = _; rfl
 
-/-- The unique character taking the value `a` at the generator is the inverse of evaluation. -/
+/-- The unique character taking the value {lean}`a` at the generator is the inverse of evaluation.
+-/
 @[simp] theorem ratCharacterEquiv_symm_apply_gen (a : AddCircle (1 : ℚ)) :
     discreteRatCircleEquiv (Multiplicative.toAdd
       (Additive.toMul (ratCharacterEquiv.{u}.symm a) gen)) = a := by
   rw [← ratCharacterEquiv_apply]
   exact ratCharacterEquiv.{u}.apply_symm_apply a
 
-/-- First continuous cohomology of the profinite integers with trivial discrete `ℚ/ℤ`
-coefficients is the rational circle, by evaluating the associated character at `gen`. -/
+/-- First continuous cohomology of the profinite integers with trivial discrete
+$`\mathbb{Q}/\mathbb{Z}` coefficients is the rational circle, by evaluating the associated character
+at {name}`gen`. -/
 def h1EquivRatCircle :
     continuousCohomology 1
       (ofDiscreteModule ℤ zHat.{0} DiscreteRatCircle) ≃+ AddCircle (1 : ℚ) :=
@@ -118,7 +126,7 @@ def h1EquivRatCircle :
     DiscreteRatCircle).symm.trans
     (ContCohomology.H1EquivOfSmulEqSelf (fun _ _ ↦ rfl))).trans ratCharacterEquiv.{0}
 
-/-- On a continuous one-cocycle, the cohomology equivalence returns its value at `gen`. -/
+/-- On a continuous one-cocycle, the cohomology equivalence returns its value at {name}`gen`. -/
 @[simp] theorem h1EquivRatCircle_apply_mk (f : ContCohomology.Z1 zHat.{0} DiscreteRatCircle) :
     h1EquivRatCircle
       ((TopRep.homogeneousCochains (ofDiscreteModule ℤ zHat.{0} DiscreteRatCircle)).homologyπ 1
@@ -128,7 +136,8 @@ def h1EquivRatCircle :
   simp [h1EquivRatCircle, ContCohomology.H1EquivOfSmulEqSelf_mk,
     ContCohomology.Z1EquivOfSmulEqSelf_apply]
 
-/-- In particular, discrete `ℚ/ℤ` has nonzero first continuous cohomology over `zHat`. -/
+/-- In particular, discrete $`\mathbb{Q}/\mathbb{Z}` has nonzero first continuous cohomology over
+{name}`zHat`. -/
 theorem nontrivial_continuousCohomology_one_discreteRatCircle :
     Nontrivial (continuousCohomology 1
       (ofDiscreteModule ℤ zHat.{0} DiscreteRatCircle)) := by

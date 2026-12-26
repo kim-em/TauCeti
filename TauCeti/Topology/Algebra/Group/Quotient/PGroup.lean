@@ -8,18 +8,21 @@ module
 public import Mathlib.GroupTheory.PGroup
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.GroupTheory.PGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite `p`-group quotients of topological groups
+# Finite $`p`-group quotients of topological groups
 
-A nontrivial finite `p`-group quotient of a topological group by an open normal subgroup `V` has
-an open normal subgroup `W > V` such that `W ⧸ V` has order `p` and `G ⧸ W` is a `p`-group. This is
-the inductive step for reducing statements about finite `p`-group quotients to the prime-order
-case.
+A nontrivial finite $`p`-group quotient of a topological group by an open normal subgroup $`V` has
+an open normal subgroup $`W > V` such that $`W / V` has order $`p` and $`G / W` is a $`p`-group.
+This is the inductive step for reducing statements about finite $`p`-group quotients to the
+prime-order case.
 
 ## Main result
 
-* `TauCeti.exists_isOpen_normal_lt_card_quotient_eq_prime`: the existence of such a `W`.
+* {forward}`TauCeti.exists_isOpen_normal_lt_card_quotient_eq_prime`: the existence of such a $`W`.
 -/
 
 public section
@@ -28,9 +31,9 @@ open Subgroup (quotientSubgroupOfEquivMap quotientQuotientContinuousMulEquiv)
 
 namespace TauCeti
 
-/-- A nontrivial finite `p`-group quotient `G ⧸ V` by an open normal subgroup has an open normal
-overgroup `W > V` with `W ⧸ V` of order `p` and `G ⧸ W` a `p`-group: `W` is the preimage of a
-central subgroup of order `p`. -/
+/-- A nontrivial finite {lean}`p`-group quotient $`G / V` by an open normal subgroup has an open
+normal overgroup $`W > V` with $`W / V` of order {lean}`p` and $`G / W` a {lean}`p`-group: $`W` is
+the preimage of a central subgroup of order {lean}`p`. -/
 theorem exists_isOpen_normal_lt_card_quotient_eq_prime {p : ℕ} (hp : p.Prime) {G : Type*}
     [Group G] [TopologicalSpace G] [SeparatelyContinuousMul G] {V : Subgroup G} [V.Normal]
     (hV : IsOpen (V : Set G)) [Finite (G ⧸ V)] [Nontrivial (G ⧸ V)]

@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Topology.Algebra.Module.GeneralLinearGroup
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of extension of scalars
 
-Let `K → L` be a continuous homomorphism of commutative semirings carrying topologies and let
-`V` be a `K`-module. Extension of scalars sends an endomorphism of `V` to an endomorphism of
-`L ⊗[K] V`. This operation is continuous for the canonical module topologies: it is semilinear
-with respect to `K → L`. Consequently scalar extension also gives a continuous homomorphism
-between the corresponding general linear groups.
+Let $`K \to L` be a continuous homomorphism of commutative semirings carrying topologies and let
+$`V` be a $`K`-module. Extension of scalars sends an endomorphism of $`V` to an endomorphism of
+$`L \otimes_{K} V`. This operation is continuous for the canonical module topologies: it is
+semilinear with respect to $`K \to L`. Consequently scalar extension also gives a continuous
+homomorphism between the corresponding general linear groups.
 
 These results provide the topological infrastructure for localizing matrix-defined point groups.
 
 ## Main results
 
-* `LinearMap.continuous_baseChange`: scalar extension of endomorphisms is continuous.
-* `LinearEquiv.continuous_baseChange`: scalar extension of linear automorphisms is continuous.
+* {forward}`LinearMap.continuous_baseChange`: scalar extension of endomorphisms is continuous.
+* {forward}`LinearEquiv.continuous_baseChange`: scalar extension of linear automorphisms is
+  continuous.
 -/
 
 public section

@@ -8,30 +8,37 @@ module
 public import TauCeti.Analysis.Complex.Wirtinger.LinearDistortion
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.GLPos.Complex
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.GLPos.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `GL⁺(2, ℝ)` on `ℂ` is continuous
+# The action of $`\operatorname{GL}^+(2, \mathbb{R})` on $`\mathbb{C}` is continuous
 
-The image of a point of `ℂ` under the action of `T ∈ GL⁺(2, ℝ)` (`Matrix.GLPos.toComplexEnd`)
-depends continuously on `T`, and a map into `GL⁺(2, ℝ)` is continuous when the images of `1` and
-`i` are. Writing the action of `T` as `z ↦ a (z + μ conj z)`, the coefficients `(a, μ)` identify
-`GL⁺(2, ℝ)` with `ℂ^× × 𝔻`, where `ℂ^×` stands for the subtype `{z : ℂ // z ≠ 0}` and `𝔻` for the
-open unit disc `Metric.ball (0 : ℂ) 1`.
+The image of a point of $`\mathbb{C}` under the action of
+$`T \in \operatorname{GL}^+(2, \mathbb{R})` ({name}`Matrix.GLPos.toComplexEnd`) depends continuously
+on $`T`, and a map into $`\operatorname{GL}^+(2, \mathbb{R})` is continuous when the images of $`1`
+and $`i` are. Writing the action of $`T` as $`z \mapsto a(z + \mu \operatorname{conj}(z))`, the
+coefficients $`(a, \mu)` identify $`\operatorname{GL}^+(2, \mathbb{R})` with
+$`\mathbb{C}^\times \times \mathbb{D}`, where $`\mathbb{C}^\times` stands for the subtype
+{lean}`{z : ℂ // z ≠ 0}` and $`\mathbb{D}` for the open unit disc {lean}`Metric.ball (0 : ℂ) 1`.
 
 ## Main definitions
 
-* `Matrix.GLPos.coeffHomeomorph`: `GL⁺(2, ℝ) ≃ₜ ℂ^× × 𝔻`, from the coefficients
-  `LinearMap.complexCoeff` and `LinearMap.beltramiCoeff` of the action on `ℂ`.
+* {forward}`Matrix.GLPos.coeffHomeomorph`:
+  $`\operatorname{GL}^+(2, \mathbb{R}) \simeq_t \mathbb{C}^\times \times \mathbb{D}`, from the
+  coefficients {name}`LinearMap.complexCoeff` and {name}`LinearMap.beltramiCoeff` of the action on
+  $`\mathbb{C}`.
 
 ## Main statements
 
-* `Matrix.GLPos.continuous_toComplexEnd_apply`: the image of a fixed `z` depends continuously on
-  `T`.
-* `Matrix.GLPos.continuous_of_continuous_toComplexEnd_apply`: a map into `GL⁺(2, ℝ)` is continuous
-  when the images of `1` and `i` are.
-* `Continuous.complexCoeff_toComplexEnd`, `Continuous.conjCoeff_toComplexEnd`,
-  `Continuous.beltramiCoeff_toComplexEnd`: the coefficients of the action depend continuously on
-  `T`.
+* {forward}`Matrix.GLPos.continuous_toComplexEnd_apply`: the image of a fixed $`z` depends
+  continuously on $`T`.
+* {forward}`Matrix.GLPos.continuous_of_continuous_toComplexEnd_apply`: a map into
+  $`\operatorname{GL}^+(2, \mathbb{R})` is continuous when the images of $`1` and $`i` are.
+* {forward}`Continuous.complexCoeff_toComplexEnd`, {forward}`Continuous.conjCoeff_toComplexEnd`,
+  {forward}`Continuous.beltramiCoeff_toComplexEnd`: the coefficients of the action depend
+  continuously on $`T`.
 -/
 
 public section
@@ -42,8 +49,8 @@ open Complex
 
 namespace Matrix.GLPos
 
-/-- The image of a fixed `z` under the action of `T ∈ GL⁺(2, ℝ)` on `ℂ` depends continuously on
-`T`. -/
+/-- The image of a fixed {lean}`z` under the action of $`T \in \operatorname{GL}^+(2, \mathbb{R})`
+on $`\mathbb{C}` depends continuously on $`T`. -/
 @[continuity, fun_prop]
 theorem continuous_toComplexEnd_apply (z : ℂ) :
     Continuous fun T : GLPos (Fin 2) ℝ ↦ toComplexEnd T z := by
@@ -51,8 +58,8 @@ theorem continuous_toComplexEnd_apply (z : ℂ) :
   exact ((LinearMap.applyₗ z).comp (toLin Complex.basisOneI Complex.basisOneI).toLinearMap
     |>.continuous_of_finiteDimensional).comp isOpenEmbedding_coe_matrix.continuous
 
-/-- A map into `GL⁺(2, ℝ)` is continuous when the images of `1` and `i` under the action on `ℂ`
-depend continuously on the point. -/
+/-- A map into $`\operatorname{GL}^+(2, \mathbb{R})` is continuous when the images of $`1` and $`i`
+under the action on $`\mathbb{C}` depend continuously on the point. -/
 theorem continuous_of_continuous_toComplexEnd_apply {X : Type*} [TopologicalSpace X]
     {f : X → GLPos (Fin 2) ℝ} (h1 : Continuous fun x ↦ toComplexEnd (f x) 1)
     (hI : Continuous fun x ↦ toComplexEnd (f x) I) : Continuous f := by
@@ -70,7 +77,8 @@ theorem continuous_of_continuous_toComplexEnd_apply {X : Type*} [TopologicalSpac
   · exact continuous_im.comp' h1 -- entry `(1, 0)`: `(L 1).im`
   · exact continuous_im.comp' hI -- entry `(1, 1)`: `(L I).im`
 
-/-- The coefficient `a` of `T z = a z + b conj z` depends continuously on `T`. -/
+/-- The coefficient $`a` of $`T(z) = a z + b \operatorname{conj}(z)` depends continuously on $`T`.
+-/
 @[continuity, fun_prop]
 theorem _root_.Continuous.complexCoeff_toComplexEnd {X : Type*} [TopologicalSpace X]
     {f : X → GLPos (Fin 2) ℝ} (hf : Continuous f) :
@@ -78,7 +86,8 @@ theorem _root_.Continuous.complexCoeff_toComplexEnd {X : Type*} [TopologicalSpac
   simp_rw [LinearMap.complexCoeff_def]
   fun_prop
 
-/-- The coefficient `b` of `T z = a z + b conj z` depends continuously on `T`. -/
+/-- The coefficient $`b` of $`T(z) = a z + b \operatorname{conj}(z)` depends continuously on $`T`.
+-/
 @[continuity, fun_prop]
 theorem _root_.Continuous.conjCoeff_toComplexEnd {X : Type*} [TopologicalSpace X]
     {f : X → GLPos (Fin 2) ℝ} (hf : Continuous f) :
@@ -86,7 +95,8 @@ theorem _root_.Continuous.conjCoeff_toComplexEnd {X : Type*} [TopologicalSpace X
   simp_rw [LinearMap.conjCoeff_def]
   fun_prop
 
-/-- The Beltrami coefficient `b / a` of `T z = a z + b conj z` depends continuously on `T`. -/
+/-- The Beltrami coefficient $`b / a` of $`T(z) = a z + b \operatorname{conj}(z)` depends
+continuously on $`T`. -/
 @[continuity, fun_prop]
 theorem _root_.Continuous.beltramiCoeff_toComplexEnd {X : Type*} [TopologicalSpace X]
     {f : X → GLPos (Fin 2) ℝ} (hf : Continuous f) :
@@ -97,8 +107,9 @@ theorem _root_.Continuous.beltramiCoeff_toComplexEnd {X : Type*} [TopologicalSpa
   exact hf.conjCoeff_toComplexEnd.div₀ hf.complexCoeff_toComplexEnd
     fun x ↦ LinearMap.complexCoeff_ne_zero (det_toComplexEnd_pos (f x))
 
-/-- `GL⁺(2, ℝ)` through the coefficients `(a, μ)` of `T z = a (z + μ conj z)`: a homeomorphism
-onto the pairs of a nonzero `a` and a `μ` in the open unit disc. -/
+/-- $`\operatorname{GL}^+(2, \mathbb{R})` through the coefficients $`(a, \mu)` of
+$`T(z) = a(z + \mu \operatorname{conj}(z))`: a homeomorphism onto the pairs of a nonzero $`a` and a
+$`\mu` in the open unit disc. -/
 def coeffHomeomorph : GLPos (Fin 2) ℝ ≃ₜ {z : ℂ // z ≠ 0} × Metric.ball (0 : ℂ) 1 where
   toFun T := (⟨LinearMap.complexCoeff (toComplexEnd T),
       LinearMap.complexCoeff_ne_zero (det_toComplexEnd_pos T)⟩,

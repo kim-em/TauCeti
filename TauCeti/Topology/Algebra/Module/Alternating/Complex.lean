@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real and imaginary parts of complex-valued continuous alternating maps
 
-A real-valued continuous alternating map `c : M [⋀^ι]→L[ℝ] ℝ` is viewed as complex-valued by
-composing with `Complex.ofRealCLM`. Its real part, the composition with `Complex.reCLM`, is `c`
-again, and its imaginary part, the composition with `Complex.imCLM`, is zero.
+A real-valued continuous alternating map $`c` from $`M` to $`\mathbb{R}` with arguments indexed by
+$`\iota` is viewed as complex-valued by composing with {name}`Complex.ofRealCLM`. Its real part, the
+composition with {name}`Complex.reCLM`, is $`c` again, and its imaginary part, the composition with
+{name}`Complex.imCLM`, is zero.
 
 ## Main results
 
-* `Complex.reCLM_compContinuousAlternatingMap_ofRealCLM`: the real part of a real-valued map.
-* `Complex.imCLM_compContinuousAlternatingMap_ofRealCLM`: the imaginary part of a real-valued
+* {forward}`Complex.reCLM_compContinuousAlternatingMap_ofRealCLM`: the real part of a real-valued
   map.
-* `ContinuousAlternatingMap.ext_reCLM_imCLM`: complex-valued maps with the same real and imaginary
-  parts are equal.
+* {forward}`Complex.imCLM_compContinuousAlternatingMap_ofRealCLM`: the imaginary part of a
+  real-valued map.
+* {forward}`ContinuousAlternatingMap.ext_reCLM_imCLM`: complex-valued maps with the same real and
+  imaginary parts are equal.
 -/
 
 public section

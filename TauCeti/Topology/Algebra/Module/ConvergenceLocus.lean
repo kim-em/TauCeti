@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Convergence of linear tests
 

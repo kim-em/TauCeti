@@ -8,18 +8,23 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Unique
 public import Mathlib.Topology.Algebra.ContinuousMonoidHom
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `1 × 1` matrices as a topological monoid
+# $`1 \times 1` matrices as a topological monoid
 
-For a singleton index type `m`, reading off the unique entry identifies the `1 × 1` matrices over
-a (not necessarily unital or associative) semiring `A` with a topology with `A`, multiplicatively
-and topologically (`Matrix.uniqueContinuousMulEquiv`), since the topology of `Matrix m m A` is the
-product topology.
+For a singleton index type $`m`, reading off the unique entry identifies the $`1 \times 1` matrices
+over a (not necessarily unital or associative) semiring $`A` with a topology with $`A`,
+multiplicatively and topologically ({forward}`Matrix.uniqueContinuousMulEquiv`), since the topology
+of {forward_lean}`Matrix m m A` is the product topology.
 
 ## Main definitions
 
-* `Matrix.uniqueContinuousMulEquiv`: `Matrix m m A ≃ₜ* A` for `[Unique m]`.
+* {forward}`Matrix.uniqueContinuousMulEquiv`:
+  {lean}`∀ (m A : Type) [Fintype m] [Unique m] [NonUnitalNonAssocSemiring A] [TopologicalSpace A], Matrix m m A ≃ₜ* A`
+  for {forward_lean}`[Unique m]`.
 -/
 
 public section
@@ -28,8 +33,8 @@ namespace Matrix
 
 variable (m A : Type*) [Fintype m] [Unique m] [NonUnitalNonAssocSemiring A] [TopologicalSpace A]
 
-/-- Reading off the unique entry identifies `1 × 1` matrices over `A` with `A`, multiplicatively
-and topologically. -/
+/-- Reading off the unique entry identifies $`1 \times 1` matrices over {lean}`A` with {lean}`A`,
+multiplicatively and topologically. -/
 def uniqueContinuousMulEquiv : Matrix m m A ≃ₜ* A where
   __ := uniqueEquiv
   map_mul' M N := by simp [Matrix.mul_apply]

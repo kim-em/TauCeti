@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.CharacterSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of the character space of a topological algebra
 
-Every element of Mathlib's `WeakDual.characterSpace 𝕜 A` is by definition a nonzero multiplicative
-functional in `WeakDual 𝕜 A`, hence takes a nonzero value at some element of `A`
-(`WeakDual.CharacterSpace.exists_ne_zero`).
+Every element of Mathlib's {name}`WeakDual.characterSpace` (over 𝕜, for $`A`) is by definition a
+nonzero multiplicative functional in {name}`WeakDual` (over 𝕜, of $`A`), hence takes a nonzero value
+at some element of $`A` ({forward}`WeakDual.CharacterSpace.exists_ne_zero`).
 -/
 
 public section
 
 namespace WeakDual.CharacterSpace
 
-/-- Every character in `characterSpace 𝕜 A` is nonzero at some element of `A`. -/
+/-- Every character in {lean}`characterSpace 𝕜 A` is nonzero at some element of {lean}`A`. -/
 theorem exists_ne_zero {𝕜 A : Type*} [CommSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
     [ContinuousConstSMul 𝕜 𝕜] [NonUnitalNonAssocSemiring A] [TopologicalSpace A] [Module 𝕜 A]
     (χ : characterSpace 𝕜 A) : ∃ a : A, χ a ≠ 0 :=

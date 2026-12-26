@@ -20,51 +20,59 @@ import TauCeti.Analysis.Matrix.Polar.Deformation
 import TauCeti.Topology.Algebra.CliffordAlgebra.Spin.Real.Euclidean
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.LeftMulMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotation loop of a coordinate plane is not nullhomotopic
 
-For `k ≥ 2`, the **rotation loop** `TauCeti.circleRotationLoop` sends a unit complex number `z`
-to the invertible real `k × k` matrix which rotates the plane of the first two coordinates by `z`,
-`!![Re z, -Im z; Im z, Re z]`, and is the identity on the remaining coordinates. It is the
-identity stabilization (`TauCeti.stabilizeGL`) of the left multiplication matrix of `z` in the
-basis `1, i` of `ℂ`. This file proves that the loop is not homotopic to the constant loop
-relative to the base point `1`, in `GL (Fin k) ℝ`.
+For $`k \ge 2`, the *rotation loop* {forward}`TauCeti.circleRotationLoop` sends a unit complex
+number $`z` to the invertible real $`k \times k` matrix which rotates the plane of the first two
+coordinates by $`z`,
+$`\begin{pmatrix} \operatorname{Re} z & -\operatorname{Im} z \\ \operatorname{Im} z & \operatorname{Re} z \end{pmatrix}`,
+and is the identity on the remaining coordinates. It is the identity stabilization
+({name}`TauCeti.stabilizeGL`) of the left multiplication matrix of $`z` in the basis $`1, i` of
+$`\mathbb{C}`. This file proves that the loop is not homotopic to the constant loop relative to the
+base point $`1`, in {forward_lean}`GL (Fin k) ℝ`.
 
-The proof lifts the loop through the compact real Spin double cover. Let `e₀, e₁` be the first
-two standard basis vectors. The Spin rotation path `CliffordAlgebra.spinRotationPath` of the pair
-`(e₁, e₀)` runs from `1` to `-1`, and at time `t` it projects to the rotation of the plane by
-`exp (2π i t)` (`TauCeti.coe_symm_realCliffordSpinProjectionZero_spinRotationPath`). So the
-rotation loop, run along `t ↦ exp (2π i t)`, lifts to a path which does not close up. A based
-nullhomotopy in `GL (Fin k) ℝ` is first pushed into the special orthogonal group by the unitary
-polar factor: the polar factor of an orthogonal matrix is itself, and the determinant of the
-polar factor is a continuous sign, which is `1` on the connected square because it is `1` at a
-corner. Lifting the resulting homotopy relative to the endpoints, the endpoints of the lifts of
-the rotation loop and of the constant loop would agree, forcing `-1 = 1` in the Spin group.
+The proof lifts the loop through the compact real Spin double cover. Let $`e_0, e_1` be the first
+two standard basis vectors. The Spin rotation path {name}`CliffordAlgebra.spinRotationPath` of the
+pair $`(e_1, e_0)` runs from $`1` to $`-1`, and at time $`t` it projects to the rotation of the
+plane by $`\exp(2\pi i t)`
+({forward}`TauCeti.coe_symm_realCliffordSpinProjectionZero_spinRotationPath`). So the rotation loop,
+run along $`t \mapsto \exp(2\pi i t)`, lifts to a path which does not close up. A based nullhomotopy
+in {forward_lean}`GL (Fin k) ℝ` is first pushed into the special orthogonal group by the unitary
+polar factor: the polar factor of an orthogonal matrix is itself, and the determinant of the polar
+factor is a continuous sign, which is $`1` on the connected square because it is $`1` at a corner.
+Lifting the resulting homotopy relative to the endpoints, the endpoints of the lifts of the rotation
+loop and of the constant loop would agree, forcing $`-1 = 1` in the Spin group.
 
-Evaluated on the real circle, the matrix `!![x, -y; y, x]` over the coordinate ring
-`ℝ[x, y] / (x² + y² - 1)` gives exactly this loop, and every identity stabilization of it gives
-the corresponding loop of larger size. This is the topological input to the classical argument
-that no identity stabilization of that matrix is a product of elementary matrices, whose evaluated
-loops are nullhomotopic, so that it defines a nontrivial class in `SK₁` of the circle ring.
+Evaluated on the real circle, the matrix {forward_lean}`!![x, -y; y, x]` over the coordinate ring
+$`\mathbb{R}[x, y] / (x^2 + y^2 - 1)` gives exactly this loop, and every identity stabilization of
+it gives the corresponding loop of larger size. This is the topological input to the classical
+argument that no identity stabilization of that matrix is a product of elementary matrices, whose
+evaluated loops are nullhomotopic, so that it defines a nontrivial class in $`\operatorname{SK}_1`
+of the circle ring.
 
 ## Main definitions
 
-* `TauCeti.circleRotationLoop`: the loop `z ↦ diag (!![Re z, -Im z; Im z, Re z], 1)` in
-  `GL (Fin k) ℝ`, for `2 ≤ k`.
+* {forward}`TauCeti.circleRotationLoop`: the loop
+  $`z \mapsto \operatorname{diag}\left(\begin{pmatrix} \operatorname{Re} z & -\operatorname{Im} z \\ \operatorname{Im} z & \operatorname{Re} z \end{pmatrix}, 1\right)`
+  in {forward_lean}`GL (Fin k) ℝ`, for $`2 \le k`.
 
 ## Main results
 
-* `TauCeti.coe_symm_realCliffordSpinProjectionZero_spinRotationPath`: the Spin rotation path of
-  `(e₁, e₀)` lifts the rotation loop through the compact Spin double cover.
-* `TauCeti.not_homotopicRel_circleRotationLoop_const`: the rotation loop is not homotopic to the
-  constant loop relative to the base point.
+* {forward}`TauCeti.coe_symm_realCliffordSpinProjectionZero_spinRotationPath`: the Spin rotation
+  path of $`(e_1, e_0)` lifts the rotation loop through the compact Spin double cover.
+* {forward}`TauCeti.not_homotopicRel_circleRotationLoop_const`: the rotation loop is not homotopic
+  to the constant loop relative to the base point.
 
 ## References
 
-* C. A. Weibel, *The K-book: An introduction to algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An introduction to algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society, 2013, Example III.1.5.4.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter I, Section 2.
 -/
 
@@ -79,9 +87,10 @@ namespace TauCeti
 
 /-! ### The rotation loop -/
 
-/-- **The rotation loop of the first coordinate plane** of `ℝᵏ`, for `2 ≤ k`: the unit complex
-number `z` goes to the matrix which rotates the plane of the first two coordinates by `z`,
-`!![Re z, -Im z; Im z, Re z]`, and fixes the other coordinates. -/
+/-- *The rotation loop of the first coordinate plane* of $`\mathbb{R}^k`, for $`2 \le k`: the unit
+complex number $`z` goes to the matrix which rotates the plane of the first two coordinates by $`z`,
+$`\begin{pmatrix} \operatorname{Re} z & -\operatorname{Im} z \\ \operatorname{Im} z & \operatorname{Re} z \end{pmatrix}`,
+and fixes the other coordinates. -/
 def circleRotationLoop {k : ℕ} (hk : 2 ≤ k) : C(Circle, GL (Fin k) ℝ) where
   toFun z := stabilizeGL ℝ hk (unitsLeftMulMatrix Complex.basisOneI (Circle.toUnits z))
   continuous_toFun := (continuous_stabilizeGL hk).comp
@@ -93,8 +102,9 @@ theorem circleRotationLoop_apply {k : ℕ} (hk : 2 ≤ k) (z : Circle) :
       stabilizeGL ℝ hk (unitsLeftMulMatrix Complex.basisOneI (Circle.toUnits z)) :=
   (rfl)
 
-/-- The entries of the rotation loop: the rotation `!![Re z, -Im z; Im z, Re z]` in the first two
-rows and columns, and the identity matrix elsewhere. -/
+/-- The entries of the rotation loop: the rotation
+$`\begin{pmatrix} \operatorname{Re} z & -\operatorname{Im} z \\ \operatorname{Im} z & \operatorname{Re} z \end{pmatrix}`
+in the first two rows and columns, and the identity matrix elsewhere. -/
 theorem coe_circleRotationLoop_apply {k : ℕ} (hk : 2 ≤ k) (z : Circle) (i j : Fin k) :
     (circleRotationLoop hk z : Matrix (Fin k) (Fin k) ℝ) i j =
       if hij : (i : ℕ) < 2 ∧ (j : ℕ) < 2 then
@@ -102,16 +112,16 @@ theorem coe_circleRotationLoop_apply {k : ℕ} (hk : 2 ≤ k) (z : Circle) (i j 
       else (1 : Matrix (Fin k) (Fin k) ℝ) i j := by
   simp [circleRotationLoop_apply, coe_stabilizeGL_apply, Algebra.leftMulMatrix_complex]
 
-/-- The rotation loop takes the value `1` at the base point `1`. -/
+/-- The rotation loop takes the value $`1` at the base point $`1`. -/
 @[simp]
 theorem circleRotationLoop_one {k : ℕ} (hk : 2 ≤ k) : circleRotationLoop hk 1 = 1 := by
   rw [circleRotationLoop_apply, map_one, map_one, map_one]
 
 /-! ### The lift through the Spin double cover -/
 
-/-- The circle subgroup of `Spin` in the plane of `e₁, e₀` acts on the standard basis vectors by
-the rotation matrix of the square: the image of `eⱼ` is column `j` of the rotation loop at
-`z²`. -/
+/-- The circle subgroup of $`\operatorname{Spin}` in the plane of $`e_1, e_0` acts on the standard
+basis vectors by the rotation matrix of the square: the image of $`e_j` is column {lean}`j` of the
+rotation loop at $`z^2`. -/
 private theorem spinVectorAction_spinCircle_single (n : ℕ) (z : Circle) (i j : Fin (n + 2)) :
     spinVectorAction (realCliffordForm (n + 2) 0)
         (spinCircle (realCliffordForm (n + 2) 0) (Pi.single 1 1) (Pi.single 0 1)
@@ -132,9 +142,9 @@ private theorem spinVectorAction_spinCircle_single (n : ℕ) (z : Circle) (i j :
       (by simp [Fin.ext_iff]) 1 1) (isOrtho_realCliffordForm_single (by simp [Fin.ext_iff]) 1 1)]
     rcases i with ⟨_ | _ | i, hi⟩ <;> simp [Pi.single_apply, Fin.ext_iff, Matrix.one_apply]
 
-/-- **The Spin lift of the rotation loop.** Let `e₀, e₁` be the first two standard basis vectors
-of `ℝⁿ⁺²`. The Spin rotation path of the pair `(e₁, e₀)`, which runs from `1` to `-1` in the
-compact Spin group, projects at time `t` to the rotation loop at `exp (2π i t)`. -/
+/-- *The Spin lift of the rotation loop.* Let $`e_0, e_1` be the first two standard basis vectors of
+$`\mathbb{R}^{n+2}`. The Spin rotation path of the pair $`(e_1, e_0)`, which runs from $`1` to $`-1`
+in the compact Spin group, projects at time {lean}`t` to the rotation loop at $`\exp(2\pi i t)`. -/
 theorem coe_symm_realCliffordSpinProjectionZero_spinRotationPath (n : ℕ) (t : I) :
     ((QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm (n + 2)).symm
         (realCliffordSpinProjectionZero (n + 2)
@@ -158,14 +168,15 @@ attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
 variable (n : ℕ)
 
-/-- The Spin rotation path of `(e₁, e₀)` in compact `Spin(n + 2)`, from `1` to `-1`. -/
+/-- The Spin rotation path of $`(e_1, e_0)` in compact $`\operatorname{Spin}(n + 2)`, from $`1` to
+$`-1`. -/
 private def spinLift :=
   spinRotationPath (realCliffordForm (n + 2) 0) (Pi.single 1 1) (Pi.single 0 1)
     (realCliffordForm_zero_single_one _ 1) (realCliffordForm_zero_single_one _ 0)
     (isOrtho_realCliffordForm_single (by simp) 1 1)
 
-/-- The rotation loop at `exp (2π i t)` is the invertible matrix of a special orthogonal
-matrix, the projection of the Spin lift at time `t`. -/
+/-- The rotation loop at $`\exp(2\pi i t)` is the invertible matrix of a special orthogonal
+matrix, the projection of the Spin lift at time {lean}`t`. -/
 private theorem circleRotationLoop_exp_eq_toUnits (t : I) :
     circleRotationLoop (Nat.le_add_left 2 n) (Circle.exp (2 * π * t)) =
       Unitary.toUnits (⟨_, ((QuadraticMap.matrixSpecialOrthogonalContinuousMulEquivRealCliffordForm
@@ -175,10 +186,11 @@ private theorem circleRotationLoop_exp_eq_toUnits (t : I) :
     rw [Unitary.val_toUnits_apply]
     exact (coe_symm_realCliffordSpinProjectionZero_spinRotationPath n t).symm
 
-/-- A based nullhomotopy of the rotation loop in `GL (Fin (n + 2)) ℝ` gives a homotopy relative to
-the endpoints from the projection of the Spin lift to the constant path in `SO(n + 2)`. Run the
-nullhomotopy along `s ↦ exp (2π i s)` and take unitary polar factors; their determinant is a
-continuous sign on the square, equal to `1` at a corner, hence everywhere. -/
+/-- A based nullhomotopy of the rotation loop in {lean}`GL (Fin (n + 2)) ℝ` gives a homotopy
+relative to the endpoints from the projection of the Spin lift to the constant path in
+$`\operatorname{SO}(n + 2)`. Run the nullhomotopy along $`s \mapsto \exp(2\pi i s)` and take unitary
+polar factors; their determinant is a continuous sign on the square, equal to $`1` at a corner,
+hence everywhere. -/
 private theorem homotopicRel_comp_spinLift
     (H : (circleRotationLoop (Nat.le_add_left 2 n)).HomotopyRel (.const Circle 1) {1}) :
     ContinuousMap.HomotopicRel
@@ -222,10 +234,11 @@ private theorem homotopicRel_comp_spinLift
 
 end NotNullhomotopic
 
-/-- **The rotation loop is not nullhomotopic.** For `k ≥ 2`, the loop
-`z ↦ diag (!![Re z, -Im z; Im z, Re z], 1)` in `GL (Fin k) ℝ` is not homotopic to the constant
-loop `1` relative to the base point `1` of the circle. Its lift through the compact Spin double
-cover runs from `1` to `-1`, whereas a based nullhomotopy would lift to one ending at `1`. -/
+/-- *The rotation loop is not nullhomotopic.* For $`k \ge 2`, the loop
+$`z \mapsto \operatorname{diag}\left(\begin{pmatrix} \operatorname{Re} z & -\operatorname{Im} z \\ \operatorname{Im} z & \operatorname{Re} z \end{pmatrix}, 1\right)`
+in {lean}`GL (Fin k) ℝ` is not homotopic to the constant loop $`1` relative to the base point $`1`
+of the circle. Its lift through the compact Spin double cover runs from $`1` to $`-1`, whereas a
+based nullhomotopy would lift to one ending at $`1`. -/
 theorem not_homotopicRel_circleRotationLoop_const {k : ℕ} (hk : 2 ≤ k) :
     ¬ (circleRotationLoop hk).HomotopicRel (.const Circle 1) {1} := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 2 := ⟨k - 2, by omega⟩

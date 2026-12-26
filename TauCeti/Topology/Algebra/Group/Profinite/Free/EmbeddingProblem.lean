@@ -9,10 +9,12 @@ import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.EmbeddingProblem.Solutions
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.ProP
 
+set_option doc.verso true
+
 /-!
 # Finite embedding problems for free pro-p groups
 
-The universal property solves finite embedding problems with `p`-group kernel,
+The universal property solves finite embedding problems with $`p`-group kernel,
 without a finiteness assumption on the generating type. Thus solvability by itself
 does not impose topological finite generation.
 -/
@@ -23,7 +25,7 @@ namespace TauCeti
 
 universe u
 
-/-- A free pro-`p` group solves every finite embedding problem with `p`-group kernel. -/
+/-- A free pro-{lean}`p` group solves every finite embedding problem with {lean}`p`-group kernel. -/
 theorem hasPGroupSolutions_freeProP (p : ℕ) (X : Type u) :
     HasPGroupSolutions p (freeProP p X) := by
   classical

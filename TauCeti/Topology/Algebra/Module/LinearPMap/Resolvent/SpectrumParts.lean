@@ -8,38 +8,45 @@ module
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.LinearAlgebra.LinearPMap.SmulSub
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point, continuous and residual spectrum of a partial linear map
 
-For a partial linear map `A : X →ₗ.[𝕜] X` and a scalar `z`, consider the shift
-`z • I - A : D(A) → X`. This file splits the spectrum of `A` by the behaviour of the shift:
+For a partial linear map $`A` from $`X` to itself over $`\Bbbk` and a scalar $`z`, consider the
+shift $`z \cdot I - A : D(A) \to X`. This file splits the spectrum of $`A` by the behaviour of the
+shift:
 
-* the **point spectrum** `LinearPMap.pointSpectrum A`: the shift is not injective, that is `z` is
-  an eigenvalue;
-* the **continuous spectrum** `LinearPMap.continuousSpectrum A`: the shift is injective with dense
-  range, but not surjective;
-* the **residual spectrum** `LinearPMap.residualSpectrum A`: the shift is injective and its range
-  is not dense.
+* the *point spectrum* {forward}`LinearPMap.pointSpectrum` of $`A`: the shift is not injective, that
+  is $`z` is an eigenvalue;
+* the *continuous spectrum* {forward}`LinearPMap.continuousSpectrum` of $`A`: the shift is injective
+  with dense range, but not surjective;
+* the *residual spectrum* {forward}`LinearPMap.residualSpectrum` of $`A`: the shift is injective and
+  its range is not dense.
 
-The shift `z • I - A` differs from `A - z • I` by a sign, which changes neither its kernel nor its
-range, so these are the usual parts of the spectrum. Only a topology on the module is needed.
+The shift $`z \cdot I - A` differs from $`A - z \cdot I` by a sign, which changes neither its kernel
+nor its range, so these are the usual parts of the spectrum. Only a topology on the module is
+needed.
 
-The three parts are pairwise disjoint (`LinearPMap.disjoint_pointSpectrum_continuousSpectrum`,
-`LinearPMap.disjoint_pointSpectrum_residualSpectrum`,
-`LinearPMap.disjoint_continuousSpectrum_residualSpectrum`), none meets the resolvent set, and each
-lies in the spectrum. The continuous spectrum consists of the `z` whose shift is injective with
-dense range that is not closed (`LinearPMap.mem_continuousSpectrum_iff_not_isClosed_range`). For an
-everywhere defined linear map the point spectrum is the set of eigenvalues of Mathlib's
-`Module.End.HasEigenvalue` (`LinearMap.mem_pointSpectrum_toPMap_top_iff`).
+The three parts are pairwise disjoint
+({forward}`LinearPMap.disjoint_pointSpectrum_continuousSpectrum`,
+{forward}`LinearPMap.disjoint_pointSpectrum_residualSpectrum`,
+{forward}`LinearPMap.disjoint_continuousSpectrum_residualSpectrum`), none meets the resolvent set,
+and each lies in the spectrum. The continuous spectrum consists of the $`z` whose shift is injective
+with dense range that is not closed
+({forward}`LinearPMap.mem_continuousSpectrum_iff_not_isClosed_range`). For an everywhere defined
+linear map the point spectrum is the set of eigenvalues of Mathlib's
+{name}`Module.End.HasEigenvalue` ({forward}`LinearMap.mem_pointSpectrum_toPMap_top_iff`).
 
 For a closed operator on a Banach space the three parts cover the spectrum; see
-`TauCeti.Analysis.Normed.Operator.Resolvent.Spectrum.Parts`.
+{module -checked}`TauCeti.Analysis.Normed.Operator.Resolvent.Spectrum.Parts`.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, 2009, Chapter 2.
-* T. Kato, *Perturbation Theory for Linear Operators*, Section III.6.
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, 2009, Chapter 2.
+* T. Kato, _Perturbation Theory for Linear Operators_, Section III.6.
 -/
 
 public section
@@ -52,32 +59,32 @@ section Ring
 
 variable {𝕜 X : Type*} [Ring 𝕜] [AddCommGroup X] [Module 𝕜 X] {A : X →ₗ.[𝕜] X} {z : 𝕜}
 
-/-- The **point spectrum** of a partial linear map `A`: the scalars `z` whose shift
-`z • I - A : D(A) → X` is not injective, that is the eigenvalues of `A`. -/
+/-- The *point spectrum* of a partial linear map {lean}`A`: the scalars $`z` whose shift
+$`z \cdot I - A : D(A) \to X` is not injective, that is the eigenvalues of {lean}`A`. -/
 def pointSpectrum (A : X →ₗ.[𝕜] X) : Set 𝕜 :=
   {z | ¬Function.Injective fun x : A.domain ↦ z • (x : X) - A x}
 
-/-- Membership in the point spectrum: the shift `z • I - A` is not injective. -/
+/-- Membership in the point spectrum: the shift $`z \cdot I - A` is not injective. -/
 theorem mem_pointSpectrum_iff :
     z ∈ A.pointSpectrum ↔ ¬Function.Injective fun x : A.domain ↦ z • (x : X) - A x :=
   Iff.rfl
 
 variable [TopologicalSpace X]
 
-/-- The **continuous spectrum** of a partial linear map `A`: the scalars `z` whose shift
-`z • I - A : D(A) → X` is injective with dense range, but not surjective. -/
+/-- The *continuous spectrum* of a partial linear map {lean}`A`: the scalars $`z` whose shift
+$`z \cdot I - A : D(A) \to X` is injective with dense range, but not surjective. -/
 def continuousSpectrum (A : X →ₗ.[𝕜] X) : Set 𝕜 :=
   {z | Function.Injective (fun x : A.domain ↦ z • (x : X) - A x) ∧
     DenseRange (fun x : A.domain ↦ z • (x : X) - A x) ∧
     ¬Function.Surjective fun x : A.domain ↦ z • (x : X) - A x}
 
-/-- The **residual spectrum** of a partial linear map `A`: the scalars `z` whose shift
-`z • I - A : D(A) → X` is injective with a range that is not dense. -/
+/-- The *residual spectrum* of a partial linear map {lean}`A`: the scalars $`z` whose shift
+$`z \cdot I - A : D(A) \to X` is injective with a range that is not dense. -/
 def residualSpectrum (A : X →ₗ.[𝕜] X) : Set 𝕜 :=
   {z | Function.Injective (fun x : A.domain ↦ z • (x : X) - A x) ∧
     ¬DenseRange fun x : A.domain ↦ z • (x : X) - A x}
 
-/-- Membership in the continuous spectrum: the shift `z • I - A` is injective with dense range,
+/-- Membership in the continuous spectrum: the shift $`z \cdot I - A` is injective with dense range,
 but not surjective. -/
 theorem mem_continuousSpectrum_iff :
     z ∈ A.continuousSpectrum ↔ Function.Injective (fun x : A.domain ↦ z • (x : X) - A x) ∧
@@ -85,8 +92,8 @@ theorem mem_continuousSpectrum_iff :
       ¬Function.Surjective fun x : A.domain ↦ z • (x : X) - A x :=
   Iff.rfl
 
-/-- Membership in the residual spectrum: the shift `z • I - A` is injective and its range is not
-dense. -/
+/-- Membership in the residual spectrum: the shift $`z \cdot I - A` is injective and its range is
+not dense. -/
 theorem mem_residualSpectrum_iff :
     z ∈ A.residualSpectrum ↔ Function.Injective (fun x : A.domain ↦ z • (x : X) - A x) ∧
       ¬DenseRange fun x : A.domain ↦ z • (x : X) - A x :=
@@ -137,8 +144,8 @@ theorem residualSpectrum_subset_spectrum : A.residualSpectrum ⊆ A.spectrum :=
   fun z h ↦ (A.mem_spectrum_iff z).2 fun h' ↦
     disjoint_left.1 disjoint_continuousResolventSet_residualSpectrum h' h
 
-/-- **The continuous spectrum through the range.** A scalar `z` is in the continuous spectrum
-exactly when the shift `z • I - A` is injective with dense range that is not closed. -/
+/-- *The continuous spectrum through the range.* A scalar {lean}`z` is in the continuous spectrum
+exactly when the shift $`z \cdot I - A` is injective with dense range that is not closed. -/
 theorem mem_continuousSpectrum_iff_not_isClosed_range :
     z ∈ A.continuousSpectrum ↔ Function.Injective (fun x : A.domain ↦ z • (x : X) - A x) ∧
       DenseRange (fun x : A.domain ↦ z • (x : X) - A x) ∧
@@ -163,7 +170,7 @@ theorem mem_pointSpectrum_iff_exists :
   exact exists_congr fun x ↦ ⟨fun h ↦ ⟨h.2, h.1.symm⟩, fun h ↦ ⟨h.2.symm, h.1⟩⟩
 
 /-- For an everywhere defined linear map, the point spectrum is the set of eigenvalues in the sense
-of Mathlib's `Module.End.HasEigenvalue`. -/
+of Mathlib's {name}`Module.End.HasEigenvalue`. -/
 @[simp]
 theorem _root_.LinearMap.mem_pointSpectrum_toPMap_top_iff (f : Module.End 𝕜 X) (z : 𝕜) :
     z ∈ (f.toPMap ⊤).pointSpectrum ↔ f.HasEigenvalue z := by
@@ -174,7 +181,7 @@ theorem _root_.LinearMap.mem_pointSpectrum_toPMap_top_iff (f : Module.End 𝕜 X
   · rintro ⟨x, hx, hx0⟩
     exact ⟨⟨x, Submodule.mem_top⟩, hx0, Module.End.mem_eigenspace_iff.1 hx⟩
 
-/-- A partial linear map vanishing on its whole domain has no eigenvalue other than `0`. -/
+/-- A partial linear map vanishing on its whole domain has no eigenvalue other than $`0`. -/
 theorem eq_zero_of_mem_pointSpectrum_of_ker_eq_top [IsCancelMulZero 𝕜]
     [Module.IsTorsionFree 𝕜 X] (hker : A.ker = ⊤) (hz : z ∈ A.pointSpectrum) : z = 0 := by
   obtain ⟨x, hx0, hx⟩ := mem_pointSpectrum_iff_exists.1 hz

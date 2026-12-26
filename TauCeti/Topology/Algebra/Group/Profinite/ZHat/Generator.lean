@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Basic
 
+set_option doc.verso true
+
 /-!
 # Prescribing the image of the profinite generator
 
 An identification with the profinite integers can be adjusted to send a prescribed
-topological generator to `TauCeti.zHat.gen`. This lets computations with that generator
+topological generator to {name}`TauCeti.zHat.gen`. This lets computations with that generator
 apply to a specified Frobenius element.
 -/
 

@@ -9,37 +9,43 @@ public import TauCeti.RepresentationTheory.Homological.ContCohomology.ConjInvari
 public import TauCeti.Topology.Algebra.Group.Profinite.MaximalProP
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.DualRank
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The invariant part of `H¹(N, 𝔽_p)` and the rank of `N ⧸ Nᵖ[N, G]`
+# The invariant part of $`H^1(N, \mathbb{F}_p)` and the rank of $`N / N^p[N, G]`
 
-Let `G` be a profinite group, `N` a closed normal subgroup, and `𝔽_p` the trivial `G`-module.
-The `G`-invariant classes in `H¹(N, 𝔽_p)` are the continuous homomorphisms `N ⧸ Nᵖ[N, G] → 𝔽_p`
-(`TauCeti.ContCohomology.H1ConjInvariantsEquivOfSmulEqSelf`), that is, the continuous `𝔽_p`-dual
-of `N ⧸ Nᵖ[N, G]`. This quotient is a profinite group killed by `p`, hence pro-`p` whether or not
-`G` is, so by Burnside's basis theorem the dimension of its dual is its topological generator rank.
-So `H¹(N, 𝔽_p)^G` is finite exactly when `N ⧸ Nᵖ[N, G]` is topologically finitely generated, and
-then it has `p ^ d(N ⧸ Nᵖ[N, G])` elements.
+Let $`G` be a profinite group, $`N` a closed normal subgroup, and $`\mathbb{F}_p` the trivial
+$`G`-module. The $`G`-invariant classes in $`H^1(N, \mathbb{F}_p)` are the continuous homomorphisms
+$`N / N^p[N, G] \to \mathbb{F}_p`
+({name}`TauCeti.ContCohomology.H1ConjInvariantsEquivOfSmulEqSelf`), that is, the continuous
+$`\mathbb{F}_p`-dual of $`N / N^p[N, G]`. This quotient is a profinite group killed by $`p`, hence
+pro-$`p` whether or not $`G` is, so by Burnside's basis theorem the dimension of its dual is its
+topological generator rank. So $`H^1(N, \mathbb{F}_p)^G` is finite exactly when $`N / N^p[N, G]` is
+topologically finitely generated, and then it has $`p^d(N / N^p[N, G])` elements.
 
-For a minimal presentation `1 → R → F → G → 1` of a pro-`p` group by a free pro-`p` group `F`,
-the transgression identifies `H¹(R, 𝔽_p)^F` with `H²(G, 𝔽_p)`, and `d(R ⧸ Rᵖ[R, F])` is the least
-number of generators of `R` as a closed normal subgroup of `F`. The count here is therefore what
-makes the dimension of `H²(G, 𝔽_p)` the relation rank of `G`.
+For a minimal presentation $`1 \to R \to F \to G \to 1` of a pro-$`p` group by a free pro-$`p` group
+$`F`, the transgression identifies $`H^1(R, \mathbb{F}_p)^F` with $`H^2(G, \mathbb{F}_p)`, and
+$`d(R / R^p[R, F])` is the least number of generators of $`R` as a closed normal subgroup of $`F`.
+The count here is therefore what makes the dimension of $`H^2(G, \mathbb{F}_p)` the relation rank of
+$`G`.
 
 ## Main results
 
-* `TauCeti.pLowerCentralStep_proPKernel`: the relative elementary abelian `p`-quotient of the
-  pro-`p` kernel is trivial, so `H¹(R, M)^G` vanishes for `R` the pro-`p` kernel and trivial
-  coefficients `M` killed by `p` (`TauCeti.subsingleton_h1ConjInvariants_proPKernel`).
-* `TauCeti.finite_H1ConjInvariants_iff`: `H¹(N, 𝔽_p)^G` is finite exactly when
-  `N ⧸ Nᵖ[N, G]` is topologically finitely generated.
-* `TauCeti.natCard_H1ConjInvariants`: in that case `H¹(N, 𝔽_p)^G` has `p ^ d(N ⧸ Nᵖ[N, G])`
-  elements.
+* {forward}`TauCeti.pLowerCentralStep_proPKernel`: the relative elementary abelian $`p`-quotient of
+  the pro-$`p` kernel is trivial, so $`H^1(R, M)^G` vanishes for $`R` the pro-$`p` kernel and
+  trivial coefficients $`M` killed by $`p`
+  ({forward}`TauCeti.subsingleton_h1ConjInvariants_proPKernel`).
+* {forward}`TauCeti.finite_H1ConjInvariants_iff`: $`H^1(N, \mathbb{F}_p)^G` is finite exactly when
+  $`N / N^p[N, G]` is topologically finitely generated.
+* {forward}`TauCeti.natCard_H1ConjInvariants`: in that case $`H^1(N, \mathbb{F}_p)^G` has
+  $`p^d(N / N^p[N, G])` elements.
 
 ## References
 
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (3.9.1) and (3.9.5).
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), §1.4.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (3.9.1) and (3.9.5).
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), §1.4.
 -/
 
 public section
@@ -58,14 +64,14 @@ attribute [local instance 2000] Ring.toAddCommGroup
 
 variable {p : ℕ} {G : Type u} [Group G] [TopologicalSpace G]
 
-/-! ### The maximal pro-`p` kernel -/
+/-! ### The maximal pro-$`p` kernel -/
 
 section MaximalKernel
 
 variable [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- The pro-`p` kernel has no nontrivial elementary abelian `p`-quotient invariant under the
-ambient group: `Rᵖ[R,G] = R` for `R = proPKernel p G`. -/
+/-- The pro-{lean}`p` kernel has no nontrivial elementary abelian {lean}`p`-quotient invariant under
+the ambient group: $`R^p[R,G] = R` for $`R = \operatorname{proPKernel}(p, G)`. -/
 theorem pLowerCentralStep_proPKernel :
     pLowerCentralStep p (proPKernel p G) = proPKernel p G := by
   -- The quotient of `G` by `Rᵖ[R,G]` is an extension of `G(p)` by an elementary abelian
@@ -110,9 +116,9 @@ theorem pLowerCentralStep_proPKernel :
   exact (QuotientGroup.eq_one_iff g).mp
     (proPKernel_le_ker hGS (QuotientGroup.mk' S) QuotientGroup.continuous_mk hg)
 
-/-- **The pro-`p` kernel has no invariant degree-one classes with trivial `p`-torsion
-coefficients.** For `R = proPKernel p G` and a `T1Space` module `M` with trivial action and killed
-by `p`, `H¹(R, M)^G` is trivial. -/
+/-- *The pro-{lean}`p` kernel has no invariant degree-one classes with trivial {lean}`p`-torsion
+coefficients.* For $`R = \operatorname{proPKernel}(p, G)` and a {name}`T1Space` module {lean}`M`
+with trivial action and killed by {lean}`p`, $`H^1(R, M)^G` is trivial. -/
 theorem subsingleton_h1ConjInvariants_proPKernel {M : Type v} [AddCommGroup M]
     [TopologicalSpace M] [IsTopologicalAddGroup M] [T1Space M] [DistribMulAction G M]
     [ContinuousSMul G M] (htriv : ∀ (g : G) (m : M), g • m = m) (hpM : ∀ m : M, p • m = 0) :
@@ -139,9 +145,9 @@ variable {N : Subgroup G} [N.Normal]
 variable (hN : IsClosed (N : Set G)) (htriv : ∀ (g : G) (m : ZMod p), g • m = m)
 include hN htriv
 
-/-- **Finiteness of `H¹(N, 𝔽_p)^G`.** For a closed normal subgroup `N` of a profinite group `G`,
-the `G`-invariant part of `H¹(N, 𝔽_p)` is finite exactly when `N ⧸ Nᵖ[N, G]` is topologically
-finitely generated. -/
+/-- *Finiteness of $`H^1(N, \mathbb{F}_p)^G`.* For a closed normal subgroup {lean}`N` of a profinite
+group {lean}`G`, the {lean}`G`-invariant part of $`H^1(N, \mathbb{F}_p)` is finite exactly when
+$`N / N^p[N, G]` is topologically finitely generated. -/
 theorem finite_H1ConjInvariants_iff :
     Finite (H1ConjInvariants G (ZMod p) N) ↔
       IsTopologicallyFinitelyGenerated (N ⧸ (pLowerCentralStep p N).subgroupOf N) := by
@@ -152,10 +158,10 @@ theorem finite_H1ConjInvariants_iff :
     rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul]).toEquiv.finite_iff,
     ← Module.finite_iff_finite (R := ZMod p), hQ.finite_continuousZModDual_iff]
 
-/-- **`H¹(N, 𝔽_p)^G` counts the generators of `N ⧸ Nᵖ[N, G]`.** For a closed normal subgroup `N`
-of a profinite group `G` with `N ⧸ Nᵖ[N, G]` topologically finitely generated, the
-`G`-invariant part of `H¹(N, 𝔽_p)` has `p ^ d(N ⧸ Nᵖ[N, G])` elements, where `d` is the
-topological generator rank. -/
+/-- *$`H^1(N, \mathbb{F}_p)^G` counts the generators of $`N / N^p[N, G]`.* For a closed normal
+subgroup {lean}`N` of a profinite group {lean}`G` with $`N / N^p[N, G]` topologically finitely
+generated, the {lean}`G`-invariant part of $`H^1(N, \mathbb{F}_p)` has $`p^d(N / N^p[N, G])`
+elements, where $`d` is the topological generator rank. -/
 theorem natCard_H1ConjInvariants
     (h : IsTopologicallyFinitelyGenerated (N ⧸ (pLowerCentralStep p N).subgroupOf N)) :
     Nat.card (H1ConjInvariants G (ZMod p) N) =

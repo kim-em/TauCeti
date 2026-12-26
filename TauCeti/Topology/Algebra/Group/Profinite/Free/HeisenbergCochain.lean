@@ -7,52 +7,59 @@ module
 
 public import TauCeti.Topology.Algebra.Group.LowerCentralSeries.Graded.Heisenberg
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Heisenberg cochains on a free pro-`p` group and the coordinates of `gr_1`
+# Heisenberg cochains on a free pro-$`p` group and the coordinates of $`gr_1`
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite linearly ordered type `X`, with
-canonical generators `x_i = freeProP.of i`, and let `a : F → M` and `b : F → A` be continuous
-`1`-cocycles for trivial actions on `𝔽_p`-vector spaces, that is continuous homomorphisms to
-elementary abelian `p`-groups, and let `h : F → P` be a Heisenberg cochain for `(a, b)`
-(`TauCeti.ContCohomology.IsHeisenbergCochain`). For `𝔽_p`-coefficients `P = ZMod p` such a cochain
-always exists, since `H²(F, 𝔽_p) = 0`
-(`TauCeti.ContCohomology.exists_isHeisenbergCochain_of_subsingleton_H2` with
-`TauCeti.freeProP.subsingleton_H2_zmod`); for a general `P` it exists whenever `H²(F, P)` vanishes,
-and the results below take `h` as given. Its restriction to `λ_1(F)` is the graded restriction
-`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict`, an additive functional on
-`gr_1(F) = λ_1(F) ⧸ λ_2(F)`, and this file evaluates it in the standard basis
-`TauCeti.freeProP.degreeOneBasis` of `gr_1(F)`.
+Let {forward_lean (ns := TauCeti.ContCohomology.IsHeisenbergCochain)}`F = freeProP p X` be the free
+pro-$`p` group on a finite linearly ordered type $`X`, with canonical generators $`x_i` given by
+{name}`TauCeti.freeProP.of` applied to $`i`, and let $`a : F \to M` and $`b : F \to A` be continuous
+$`1`-cocycles for trivial actions on $`\mathbb{F}_p`-vector spaces, that is continuous homomorphisms
+to elementary abelian $`p`-groups, and let $`h : F \to P` be a Heisenberg cochain for $`(a, b)`
+({name}`TauCeti.ContCohomology.IsHeisenbergCochain`). For $`\mathbb{F}_p`-coefficients
+{forward_lean}`P = ZMod p` such a cochain always exists, since $`H^2(F, \mathbb{F}_p) = 0`
+({name}`TauCeti.ContCohomology.exists_isHeisenbergCochain_of_subsingleton_H2` with
+{name (scope := "TauCeti.Topology.Algebra.Group.Profinite.Free.Cohomology")}`TauCeti.freeProP.subsingleton_H2_zmod`);
+for a general $`P` it exists whenever $`H^2(F, P)` vanishes, and the results below take $`h` as
+given. Its restriction to $`\lambda_1(F)` is the graded restriction
+{name}`TauCeti.ContCohomology.IsHeisenbergCochain.gradedRestrict`, an additive functional on
+$`gr_1(F) = \lambda_1(F) / \lambda_2(F)`, and this file evaluates it in the standard basis
+{name}`TauCeti.freeProP.degreeOneBasis` of $`gr_1(F)`.
 
-For `n ∈ λ_1(F)` with class `ρ = Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]` in `gr_1(F)`, where
-`ξ_i ∈ gr_0(F)` is the class of `x_i`,
+For $`n \in \lambda_1(F)` with class
+$`\rho = \Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]` in $`gr_1(F)`, where
+$`\xi_i \in gr_0(F)` is the class of $`x_i`,
 
-  `h n = Σ_i c_i • ((p choose 2) • μ (a x_i) (b x_i))
-         + Σ_{i<k} a_{ik} • (μ (a x_i) (b x_k) - μ (a x_k) (b x_i))`.
+  $`h(n) = \sum_i c_i \cdot \left(\binom{p}{2} \cdot \mu(a(x_i), b(x_i))\right) + \sum_{i<k} a_{ik} \cdot \left(\mu(a(x_i), b(x_k)) - \mu(a(x_k), b(x_i))\right)`.
 
-When `a` and `b` are two coordinate characters `χ_i` and `χ_j` of `F` with values in `𝔽_p`, that
-is `χ_i (x_k) = δ_{ik}`, the sums collapse to a single coordinate of `ρ`: `h n = a_{ij}` for
-`i < j`, `h n = -a_{ji}` for `j < i`, and `h n = (p choose 2) c_i` for `i = j`. These coordinate
-formulas are the `gr_1`-side input to Labute's Proposition 3: for a pro-`p` group `G = F ⧸ R`, the
-transgression formula of `TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Transgression`
-relates the cup product `χ_i ⌣ χ_j ∈ H²(G, 𝔽_p)` to the cocycle `-h|_R`, and combining it with
-the formulas here would read that cup product off the classes of the relators in `gr_1(F)`. That
-combination, for a minimal presentation, is not carried out in this file.
+When $`a` and $`b` are two coordinate characters $`\chi_i` and $`\chi_j` of $`F` with values in
+$`\mathbb{F}_p`, that is $`\chi_i (x_k) = \delta_{ik}`, the sums collapse to a single coordinate of
+$`\rho`: $`h n = a_{ij}` for $`i < j`, $`h n = -a_{ji}` for $`j < i`, and $`h n = \binom{p}{2} c_i`
+for $`i = j`. These coordinate formulas are the $`gr_1`-side input to Labute's Proposition 3: for a
+pro-$`p` group $`G = F / R`, the transgression formula of
+{module}`TauCeti.RepresentationTheory.Homological.ContCohomology.Cup.Transgression` relates the cup
+product $`\chi_i \smile \chi_j \in H^2(G, \mathbb{F}_p)` to the cocycle $`-h|_R`, and combining it
+with the formulas here would read that cup product off the classes of the relators in $`gr_1(F)`.
+That combination, for a minimal presentation, is not carried out in this file.
 
 ## Main results
 
-* `TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_sum_repr_degreeOneBasis`: the value of a
-  Heisenberg cochain on `n ∈ λ_1(F)`, expanded in the coordinates of the class of `n`.
-* `TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_repr_degreeOneBasis_inr_of_lt`,
-  `TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_neg_repr_degreeOneBasis_inr_of_gt`,
-  `TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_choose_two_mul_repr_degreeOneBasis_inl`:
-  for two coordinate characters, the value is a single coordinate of the class of `n`.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_sum_repr_degreeOneBasis`: the value
+  of a Heisenberg cochain on $`n \in \lambda_1(F)`, expanded in the coordinates of the class of
+  $`n`.
+* {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_repr_degreeOneBasis_inr_of_lt`,
+  {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_neg_repr_degreeOneBasis_inr_of_gt`,
+  {forward}`TauCeti.ContCohomology.IsHeisenbergCochain.apply_eq_choose_two_mul_repr_degreeOneBasis_inl`:
+  for two coordinate characters, the value is a single coordinate of the class of $`n`.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132,
   Proposition 3.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Chapter III,
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Chapter III,
   §9.
 -/
 
@@ -83,12 +90,12 @@ variable {M : Type uM} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGr
   (htrivP : ∀ (g : freeProP p X) (x : P), g • x = x)
 include hh htrivM htrivA htrivP
 
-/-- **The value of a Heisenberg cochain on `λ_1(F)`, in the coordinates of `gr_1(F)`.** For
-`n ∈ λ_1(F)` with class `Σ_i c_i π ξ_i + Σ_{i<k} a_{ik} [ξ_i, ξ_k]` in the standard basis of
-`gr_1(F)`,
+/-- *The value of a Heisenberg cochain on $`\lambda_1(F)`, in the coordinates of $`gr_1(F)`.* For
+$`n \in \lambda_1(F)` with class $`\Sigma_i c_i \pi \xi_i + \Sigma_{i<k} a_{ik} [\xi_i, \xi_k]` in
+the standard basis of $`gr_1(F)`,
 
-  `h n = Σ_i c_i • ((p choose 2) • μ (a x_i) (b x_i))
-         + Σ_{i<k} a_{ik} • (μ (a x_i) (b x_k) - μ (a x_k) (b x_i))`. -/
+  $`h(n) = \sum_i c_i \cdot \left(\binom{p}{2} \cdot \mu(a(x_i), b(x_i))\right) + \sum_{i<k} a_{ik} \cdot \left(\mu(a(x_i), b(x_k)) - \mu(a(x_k), b(x_i))\right)`.
+-/
 theorem apply_eq_sum_repr_degreeOneBasis (n : pLowerCentralSeries p (freeProP p X) 1) :
     h n =
       ∑ i, (degreeOneBasis p X).repr (gradedMk p (freeProP p X) 1 n) (Sum.inl i) •
@@ -136,8 +143,8 @@ private theorem single_mul_single (i j k l : X) :
 
 include hh htriv
 
-/-- A Heisenberg cochain with `𝔽_p`-values agrees on `λ_1(F)` with any linear functional on
-`gr_1(F)` that takes the values of the cup pairing on the standard basis. -/
+/-- A Heisenberg cochain with $`\mathbb{F}_p`-values agrees on $`\lambda_1(F)` with any linear
+functional on $`gr_1(F)` that takes the values of the cup pairing on the standard basis. -/
 private theorem apply_eq_of_forall_degreeOneBasis
     (f : gradedPiece p (freeProP p X) 1 →ₗ[ZMod p] ZMod p)
     (hinl : ∀ i, p.choose 2 •
@@ -172,8 +179,9 @@ private theorem apply_eq_of_forall_degreeOneBasis
 variable {i j : X} (ha : ∀ k, (a : freeProP p X → ZMod p) (of k) = (Pi.single i 1 : X → ZMod p) k)
 include ha
 
-/-- **The value of a Heisenberg cochain of two coordinate characters `χ_i`, `χ_j` with `i < j` on
-`λ_1(F)`** is the coefficient `a_{ij}` of the bracket `[ξ_i, ξ_j]` in the class of the argument. -/
+/-- *The value of a Heisenberg cochain of two coordinate characters $`\chi_i`, $`\chi_j` with
+$`i < j` on $`\lambda_1(F)`* is the coefficient $`a_{ij}` of the bracket $`[\xi_i, \xi_j]` in the
+class of the argument. -/
 theorem apply_eq_repr_degreeOneBasis_inr_of_lt (hij : i < j)
     (hb : ∀ k, (b : freeProP p X → ZMod p) (of k) = (Pi.single j 1 : X → ZMod p) k)
     (n : pLowerCentralSeries p (freeProP p X) 1) :
@@ -192,9 +200,9 @@ theorem apply_eq_repr_degreeOneBasis_inr_of_lt (hij : i < j)
       single_mul_single, single_mul_single]
     simp only [hne, ite_false, sub_zero, Sum.inr.injEq, Subtype.mk.injEq, Prod.mk.injEq]
 
-/-- **The value of a Heisenberg cochain of two coordinate characters `χ_i`, `χ_j` with `j < i` on
-`λ_1(F)`** is minus the coefficient `a_{ji}` of the bracket `[ξ_j, ξ_i]` in the class of the
-argument. -/
+/-- *The value of a Heisenberg cochain of two coordinate characters $`\chi_i`, $`\chi_j` with
+$`j < i` on $`\lambda_1(F)`* is minus the coefficient $`a_{ji}` of the bracket $`[\xi_j, \xi_i]` in
+the class of the argument. -/
 theorem apply_eq_neg_repr_degreeOneBasis_inr_of_gt (hji : j < i)
     (hb : ∀ k, (b : freeProP p X → ZMod p) (of k) = (Pi.single j 1 : X → ZMod p) k)
     (n : pLowerCentralSeries p (freeProP p X) 1) :
@@ -213,9 +221,10 @@ theorem apply_eq_neg_repr_degreeOneBasis_inr_of_gt (hji : j < i)
       Finsupp.single_apply, ha, ha, hb, hb, single_mul_single, single_mul_single]
     simp only [hne, ite_false, zero_sub, Sum.inr.injEq, Subtype.mk.injEq, Prod.mk.injEq, and_comm]
 
-/-- **The value of a Heisenberg cochain of a coordinate character `χ_i` with itself on `λ_1(F)`**
-is `(p choose 2)` times the coefficient `c_i` of the `p`-th power `π ξ_i` in the class of the
-argument; it vanishes for odd `p`, and it is `c_i` for `p = 2`. -/
+/-- *The value of a Heisenberg cochain of a coordinate character $`\chi_i` with itself on
+$`\lambda_1(F)`* is {lean}`p.choose 2` times the coefficient $`c_i` of the {lean}`p`-th power
+$`\pi \xi_i` in the class of the argument; it vanishes for odd {lean}`p`, and it is $`c_i` for
+$`p = 2`. -/
 theorem apply_eq_choose_two_mul_repr_degreeOneBasis_inl
     (hb : ∀ k, (b : freeProP p X → ZMod p) (of k) = (Pi.single i 1 : X → ZMod p) k)
     (n : pLowerCentralSeries p (freeProP p X) 1) :

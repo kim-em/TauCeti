@@ -9,53 +9,65 @@ public import TauCeti.Topology.Algebra.Group.OpenKerHom.Character
 public import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.OpenKerHom
 
 import TauCeti.Topology.Algebra.Group.Profinite.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Open-kernel `ℚ/ℤ`-characters of the topological abelianization
+# Open-kernel $`\mathbb{Q}/\mathbb{Z}`-characters of the topological abelianization
 
-For a topological group `G` and a commutative group `A`, every homomorphism `χ ∈ openKerHom G A`
-has open (hence closed) kernel, so it factors through `TopologicalAbelianization G` via
-`TopologicalAbelianization.liftOfIsClosedKer`, yielding a group homomorphism
-`TauCeti.openKerHom.lift : openKerHom G A →* (TopologicalAbelianization G →* A)` whose values
-have open kernel (`TauCeti.openKerHom.isOpen_ker_lift`).
+For a topological group $`G` and a commutative group $`A`, every homomorphism
+$`\chi \in \operatorname{openKerHom}(G, A)` has open (hence closed) kernel, so it factors through
+{name}`TopologicalAbelianization` of $`G` via {name}`TopologicalAbelianization.liftOfIsClosedKer`,
+yielding a group homomorphism {name}`TauCeti.openKerHom.lift` from
+$`\operatorname{openKerHom}(G, A)` to the monoid homomorphisms from
+{name}`TopologicalAbelianization` of $`G` to $`A`, whose values have open
+kernel ({name}`TauCeti.openKerHom.isOpen_ker_lift`).
 
-Taking `A = Multiplicative (AddCircle (1 : ℚ))` (that is, `ℚ/ℤ` written multiplicatively) over a
-nonarchimedean group `G` (in particular, any `ZeroDimensionalSpace` and
-`WeaklyLocallyCompactSpace` group via
-`TauCeti.IsTopologicalGroup.nonarchimedeanGroup_of_weaklyLocallyCompactSpace`, covering profinite
+Taking {forward_lean}`A = Multiplicative (AddCircle (1 : ℚ))` (that is, $`\mathbb{Q}/\mathbb{Z}`
+written multiplicatively) over a nonarchimedean group $`G` (in particular, any
+{name}`ZeroDimensionalSpace` and {name}`WeaklyLocallyCompactSpace` group via
+the corresponding TauCeti lemma for weakly locally compact topological groups, covering profinite
 groups), these lifted open-kernel characters separate closed subgroups and points of
-`TopologicalAbelianization G` (`TauCeti.mem_of_forall_openKerHom_lift_eq_one`,
-`TauCeti.eq_of_forall_openKerHom_lift_eq`). When `G` is also compact, homomorphisms into
-`TopologicalAbelianization G` can be constructed from prescribed character pairings
-(`TauCeti.existsUnique_hom_openKerHom_lift_eq`), and continuity of a homomorphism into
-`TopologicalAbelianization G` is detected one character at a time
-(`MonoidHom.continuous_iff_forall_isOpen_ker_comp_topologicalAbelianization`).
+{name}`TopologicalAbelianization` of $`G` ({forward}`TauCeti.mem_of_forall_openKerHom_lift_eq_one`,
+{forward}`TauCeti.eq_of_forall_openKerHom_lift_eq`). When $`G` is also compact, homomorphisms into
+{name}`TopologicalAbelianization` of $`G` can be constructed from prescribed character pairings
+({forward}`TauCeti.existsUnique_hom_openKerHom_lift_eq`), and continuity of a homomorphism into
+{name}`TopologicalAbelianization` of $`G` is detected one character at a time
+({forward}`MonoidHom.continuous_iff_forall_isOpen_ker_comp_topologicalAbelianization`).
 
 ## Main definitions and results
 
-* `TauCeti.openKerHom.lift`, `TauCeti.openKerHom.lift_mk`, and
-  `TauCeti.openKerHom.isOpen_ker_lift`: the group homomorphism lifting bundled elements of
-  `openKerHom G A` to `TopologicalAbelianization G →* A`.
-* `TauCeti.mem_of_forall_openKerHom_lift_eq_one` and `TauCeti.eq_of_forall_openKerHom_lift_eq`:
-  lifted open-kernel `ℚ/ℤ`-characters separate closed subgroups and points of
-  `TopologicalAbelianization G` for nonarchimedean `G`.
-* `TauCeti.existsUnique_hom_openKerHom_lift_eq`: existence of a homomorphism into
-  `TopologicalAbelianization G` realizing a prescribed character pairing.
-* `MonoidHom.continuous_iff_forall_isOpen_ker_comp_topologicalAbelianization`: a homomorphism into
-  `TopologicalAbelianization G` is continuous if and only if its composite with every lifted
-  open-kernel `ℚ/ℤ`-character has open kernel.
+* {name}`TauCeti.openKerHom.lift`, {name}`TauCeti.openKerHom.lift_mk`, and
+  {name}`TauCeti.openKerHom.isOpen_ker_lift`: the group homomorphism lifting bundled elements of
+  $`\operatorname{openKerHom}(G, A)` to monoid homomorphisms from
+  {name}`TopologicalAbelianization` of $`G` to $`A`.
+* {forward}`TauCeti.mem_of_forall_openKerHom_lift_eq_one` and
+  {forward}`TauCeti.eq_of_forall_openKerHom_lift_eq`: lifted open-kernel
+  $`\mathbb{Q}/\mathbb{Z}`-characters separate closed subgroups and points of
+  {name}`TopologicalAbelianization` of $`G` for nonarchimedean $`G`.
+* {forward}`TauCeti.existsUnique_hom_openKerHom_lift_eq`: existence of a homomorphism into
+  {name}`TopologicalAbelianization` of $`G` realizing a prescribed character pairing.
+* {forward}`MonoidHom.continuous_iff_forall_isOpen_ker_comp_topologicalAbelianization`: a
+  homomorphism into {name}`TopologicalAbelianization` of $`G` is continuous if and only if its
+  composite with every lifted open-kernel $`\mathbb{Q}/\mathbb{Z}`-character has open kernel.
 
 ## Provenance
 
-Adapted from `New.QZChar.mem_of_forall_abelianLift`, `New.QZChar.abelianization_ext`,
-`New.QZChar.exists_hom_abelianLift_eq`, and `New.QZChar.continuous_iff_forall_isOpen_ker_comp` in
-`src/Lib/General/Groups/ProfiniteCharacters.lean` of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's lemma on membership via abelian lifts, the source's abelianization
+extensionality lemma, the source's lemma on existence of a homomorphism with prescribed abelian
+lifts, and the source's continuity criterion via open kernels of composites in
+[src/Lib/General/Groups/ProfiniteCharacters.lean][ProfiniteCharacters] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC).
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, 2nd ed., Springer, 2010, §2.9.
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter IV.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, 2nd ed., Springer, 2010, §2.9.
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Chapter IV.
+
+[ProfiniteCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Groups/ProfiniteCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -68,9 +80,9 @@ open TopologicalAbelianization
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [NonarchimedeanGroup G]
 
-/-- In a nonarchimedean group `G`, an element `σ` of `TopologicalAbelianization G` lies in a
-closed subgroup `H` as soon as it is killed by every lifted open-kernel `ℚ/ℤ`-character that kills
-`H`. -/
+/-- In a nonarchimedean group {lean}`G`, an element {lean}`σ` of {lean}`TopologicalAbelianization G`
+lies in a closed subgroup {lean}`H` as soon as it is killed by every lifted open-kernel
+$`\mathbb{Q}/\mathbb{Z}`-character that kills {lean}`H`. -/
 theorem mem_of_forall_openKerHom_lift_eq_one {H : Subgroup (TopologicalAbelianization G)}
     (hH : IsClosed (H : Set (TopologicalAbelianization G))) {σ : TopologicalAbelianization G}
     (hσ : ∀ χ : openKerHom G (Multiplicative (AddCircle (1 : ℚ))),
@@ -97,8 +109,8 @@ theorem mem_of_forall_openKerHom_lift_eq_one {H : Subgroup (TopologicalAbelianiz
     simpa only [← hker, openKerHom.lift_comp_mk'] using hχ_ker
   exact hne (by simpa [openKerHom.lift_mk, χ'] using hσ χ' hHle)
 
-/-- For a nonarchimedean group `G`, lifted open-kernel `ℚ/ℤ`-characters separate points of
-`TopologicalAbelianization G`. -/
+/-- For a nonarchimedean group {lean}`G`, lifted open-kernel $`\mathbb{Q}/\mathbb{Z}`-characters
+separate points of {lean}`TopologicalAbelianization G`. -/
 theorem eq_of_forall_openKerHom_lift_eq {g g' : TopologicalAbelianization G}
     (h : ∀ χ : openKerHom G (Multiplicative (AddCircle (1 : ℚ))),
       openKerHom.lift χ g = openKerHom.lift χ g') :
@@ -110,10 +122,10 @@ theorem eq_of_forall_openKerHom_lift_eq {g g' : TopologicalAbelianization G}
     (mem_of_forall_openKerHom_lift_eq_one isClosed_singleton fun χ _ ↦ ?_))
   rw [map_div, h χ, div_self']
 
-/-- **Unique realization from character pairings in `TopologicalAbelianization G`.**
-For a compact nonarchimedean group `G` (in particular, any profinite group), any homomorphism
-`s : X →* (openKerHom G (Multiplicative (AddCircle (1 : ℚ))) →* Multiplicative (AddCircle (1 : ℚ)))`
-is realized by a unique homomorphism `f : X →* TopologicalAbelianization G`. -/
+/-- *Unique realization from character pairings in {lean}`TopologicalAbelianization G`.* For a
+compact nonarchimedean group {lean}`G` (in particular, any profinite group), any homomorphism
+{lean}`s : X →* (openKerHom G (Multiplicative (AddCircle (1 : ℚ))) →* Multiplicative (AddCircle (1 : ℚ)))`
+is realized by a unique homomorphism $`f` of type {lean}`X →* TopologicalAbelianization G`. -/
 theorem existsUnique_hom_openKerHom_lift_eq [CompactSpace G] {X : Type*} [Monoid X]
     (s : X →* (openKerHom G (Multiplicative (AddCircle (1 : ℚ))) →*
       Multiplicative (AddCircle (1 : ℚ)))) :
@@ -139,10 +151,10 @@ theorem existsUnique_hom_openKerHom_lift_eq [CompactSpace G] {X : Type*} [Monoid
 
 end TauCeti
 
-/-- A homomorphism `f : H →* TopologicalAbelianization G` from a group with continuous left
-translations into the topological abelianization of a compact nonarchimedean group `G` is
-continuous if and only if its composite with every lifted open-kernel `ℚ/ℤ`-character has open
-kernel. -/
+/-- A homomorphism {lean}`f : H →* TopologicalAbelianization G` from a group with continuous left
+translations into the topological abelianization of a compact nonarchimedean group {lean}`G` is
+continuous if and only if its composite with every lifted open-kernel
+$`\mathbb{Q}/\mathbb{Z}`-character has open kernel. -/
 theorem MonoidHom.continuous_iff_forall_isOpen_ker_comp_topologicalAbelianization
     {G H : Type*} [Group G] [TopologicalSpace G] [NonarchimedeanGroup G] [CompactSpace G]
     [Group H] [TopologicalSpace H] [ContinuousConstSMul H H]

@@ -13,64 +13,71 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 import Mathlib.Topology.GDelta.Basic
 import TauCeti.GroupTheory.GroupAction.FixingSubgroup
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The germ kernel of a group action
 
-For a group `G` acting on a topological space `X`, the germ kernel at a point `x` is the subgroup
-`TauCeti.MulAction.germKernel G x` of the elements acting as the identity on some neighbourhood of
-`x`, that is, the elements whose germ at `x` is the germ of the identity. Equivalently, `g` lies in
-the germ kernel at `x` exactly when `x` is in the interior of the fixed set of `g`. The germ kernel
-lies between the kernel of the action, made of the elements acting trivially on all of `X`, and
-the stabilizer of `x`.
+For a group $`G` acting on a topological space $`X`, the germ kernel at a point $`x` is the subgroup
+$`\operatorname{germKernel}(G, x)` of the elements acting as the identity on some neighbourhood of
+$`x`, that is, the elements whose germ at $`x` is the germ of the identity. Equivalently, $`g` lies
+in the germ kernel at $`x` exactly when $`x` is in the interior of the fixed set of $`g`. The germ
+kernel lies between the kernel of the action, made of the elements acting trivially on all of $`X`,
+and the stabilizer of $`x`.
 
-For the presentation `[X/G]` of an orbifold by a group action, the germ kernel at `x` is the
-ineffective part of the isotropy at `x`: the isotropy elements whose action cannot be seen near
-`x`. The effective reduction of the action discards these elements, while the orbifold keeps them.
+For the presentation $`[X/G]` of an orbifold by a group action, the germ kernel at $`x` is the
+ineffective part of the isotropy at $`x`: the isotropy elements whose action cannot be seen near
+$`x`. The effective reduction of the action discards these elements, while the orbifold keeps them.
 Transport along the action conjugates germ kernels, as it does stabilizers, so the order of the
 germ kernel is a function on the orbit space.
 
-The stabilizer of `x` is the whole isotropy at `x`, and it equals the germ kernel exactly when all
-of the isotropy at `x` is ineffective. For a finite group acting continuously on a Hausdorff space,
+The stabilizer of $`x` is the whole isotropy at $`x`, and it equals the germ kernel exactly when all
+of the isotropy at $`x` is ineffective. For a finite group acting continuously on a Hausdorff space,
 this happens on a dense open set of points: a point outside it lies on the frontier of the closed
 fixed set of some element, and a finite union of such frontiers is closed with empty interior. In
-the presentation `[X/G]`, this is the dense open principal part, on which the isotropy reduces to
+the presentation $`[X/G]`, this is the dense open principal part, on which the isotropy reduces to
 its ineffective kernel. No smoothness or linearity is needed for this statement.
 
-Intersecting germ kernels over a set `s` gives `TauCeti.MulAction.nhdsFixingSubgroup G s`, the
-elements acting as the identity on a neighbourhood of `s`. It refines the pointwise fixing subgroup
-`fixingSubgroup G s` and gives, for instance, the diffeomorphisms equal to the identity near the
-boundary of a manifold.
+Intersecting germ kernels over a set $`s` gives {forward}`TauCeti.MulAction.nhdsFixingSubgroup` of
+$`G` and $`s`, the elements acting as the identity on a neighbourhood of $`s`. It refines the
+pointwise fixing subgroup $`\operatorname{fixingSubgroup}(G, s)` and gives, for instance, the
+diffeomorphisms equal to the identity near the boundary of a manifold.
 
 ## Main declarations
 
-* `TauCeti.MulAction.germKernel G x`: the elements of `G` acting as the identity near `x`.
-* `TauCeti.MulAction.mem_germKernel_iff_mem_interior_fixedBy`: `g` is in the germ kernel at `x`
-  exactly when `x` is in the interior of the fixed set of `g`.
-* `TauCeti.MulAction.ker_toPermHom_le_germKernel`, `TauCeti.MulAction.germKernel_le_stabilizer`:
-  the germ kernel contains the kernel of the action and is contained in the stabilizer.
-* `TauCeti.MulAction.germKernel_smul_eq_germKernel_map_conj`: the germ kernel at `h • x` is the
-  conjugate by `h` of the germ kernel at `x`.
-* `TauCeti.MulAction.nhdsFixingSubgroup G s`: the elements of `G` acting as the identity on a
-  neighbourhood of `s`, with `TauCeti.MulAction.mem_nhdsFixingSubgroup_iff`.
-* `TauCeti.MulAction.nhdsFixingSubgroup_antitone`, `TauCeti.MulAction.nhdsFixingSubgroup_union`:
-  being the identity near a larger set, or near a union, gives a smaller subgroup, or the
-  intersection.
-* `TauCeti.MulAction.nhdsFixingSubgroup_le_fixingSubgroup`: acting as the identity near `s`
-  implies fixing `s` pointwise.
-* `TauCeti.MulAction.orbitCardGermKernel G`: the order of the germ kernel as a function on the
-  orbit space, well defined by `TauCeti.MulAction.card_germKernel_smul`.
-* `TauCeti.MulAction.stabilizer_eq_germKernel_iff_of_stabilizer_le`: at a point whose stabilizer
-  lies in a subgroup `H`, the stabilizer is the germ kernel for `G` exactly when it is for `H`.
-* `TauCeti.MulAction.setOf_stabilizer_eq_germKernel`: the points whose stabilizer is the germ
-  kernel are those lying in no fixed set without lying in its interior.
-* `TauCeti.MulAction.isOpen_setOf_stabilizer_eq_germKernel`,
-  `TauCeti.MulAction.dense_setOf_stabilizer_eq_germKernel`: for a finite group acting continuously
-  on a Hausdorff space, these points form a dense open set.
+* {forward}`TauCeti.MulAction.germKernel` of $`G` at $`x`: the elements of $`G` acting as the
+  identity near $`x`.
+* {forward}`TauCeti.MulAction.mem_germKernel_iff_mem_interior_fixedBy`: $`g` is in the germ kernel
+  at $`x` exactly when $`x` is in the interior of the fixed set of $`g`.
+* {forward}`TauCeti.MulAction.ker_toPermHom_le_germKernel`,
+  {forward}`TauCeti.MulAction.germKernel_le_stabilizer`: the germ kernel contains the kernel of the
+  action and is contained in the stabilizer.
+* {forward}`TauCeti.MulAction.germKernel_smul_eq_germKernel_map_conj`: the germ kernel at
+  $`h \cdot x` is the conjugate by $`h` of the germ kernel at $`x`.
+* {forward}`TauCeti.MulAction.nhdsFixingSubgroup` of $`G` and $`s`: the elements of $`G` acting as
+  the identity on a neighbourhood of $`s`, with
+  {forward}`TauCeti.MulAction.mem_nhdsFixingSubgroup_iff`.
+* {forward}`TauCeti.MulAction.nhdsFixingSubgroup_antitone`,
+  {forward}`TauCeti.MulAction.nhdsFixingSubgroup_union`: being the identity near a larger set, or
+  near a union, gives a smaller subgroup, or the intersection.
+* {forward}`TauCeti.MulAction.nhdsFixingSubgroup_le_fixingSubgroup`: acting as the identity near
+  $`s` implies fixing $`s` pointwise.
+* {forward}`TauCeti.MulAction.orbitCardGermKernel` of $`G`: the order of the germ kernel as a
+  function on the orbit space, well defined by {forward}`TauCeti.MulAction.card_germKernel_smul`.
+* {forward}`TauCeti.MulAction.stabilizer_eq_germKernel_iff_of_stabilizer_le`: at a point whose
+  stabilizer lies in a subgroup $`H`, the stabilizer is the germ kernel for $`G` exactly when it is
+  for $`H`.
+* {forward}`TauCeti.MulAction.setOf_stabilizer_eq_germKernel`: the points whose stabilizer is the
+  germ kernel are those lying in no fixed set without lying in its interior.
+* {forward}`TauCeti.MulAction.isOpen_setOf_stabilizer_eq_germKernel`,
+  {forward}`TauCeti.MulAction.dense_setOf_stabilizer_eq_germKernel`: for a finite group acting
+  continuously on a Hausdorff space, these points form a dense open set.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Ch. 1, for ineffective orbifolds and the
   ineffective kernel of their local group actions.
 -/
@@ -83,8 +90,8 @@ namespace TauCeti.MulAction
 
 variable (G : Type*) {X : Type*} [Group G] [MulAction G X] [TopologicalSpace X]
 
-/-- The germ kernel of the action of `G` at `x`: the subgroup of the elements of `G` that act as
-the identity on a neighbourhood of `x`. -/
+/-- The germ kernel of the action of {lean}`G` at {lean}`x`: the subgroup of the elements of
+{lean}`G` that act as the identity on a neighbourhood of {lean}`x`. -/
 def germKernel (x : X) : Subgroup G where
   carrier := {g | ∀ᶠ y in 𝓝 x, g • y = y}
   one_mem' := Eventually.of_forall (one_smul G)
@@ -101,23 +108,24 @@ variable {G}
 theorem mem_germKernel {x : X} {g : G} : g ∈ germKernel G x ↔ ∀ᶠ y in 𝓝 x, g • y = y :=
   Iff.rfl
 
-/-- An element is in the germ kernel at `x` exactly when `x` is in the interior of its fixed
-set. -/
+/-- An element is in the germ kernel at {lean}`x` exactly when {lean}`x` is in the interior of its
+fixed set. -/
 theorem mem_germKernel_iff_mem_interior_fixedBy {x : X} {g : G} :
     g ∈ germKernel G x ↔ x ∈ interior (fixedBy X g) := by
   rw [mem_interior_iff_mem_nhds, ← eventually_mem_set]
   simp only [mem_germKernel, mem_fixedBy]
 
-/-- An element of the germ kernel at `x` fixes `x`. -/
+/-- An element of the germ kernel at {lean}`x` fixes {lean}`x`. -/
 theorem germKernel_le_stabilizer (x : X) : germKernel G x ≤ stabilizer G x :=
   fun _ hg ↦ hg.self_of_nhds
 
-/-- An element acting trivially on all of `X` is in the germ kernel at every point. -/
+/-- An element acting trivially on all of {lean}`X` is in the germ kernel at every point. -/
 theorem ker_toPermHom_le_germKernel (x : X) : (toPermHom G X).ker ≤ germKernel G x :=
   fun g hg ↦ Eventually.of_forall fun y ↦ by
     simpa using Equiv.Perm.ext_iff.mp (MonoidHom.mem_ker.mp hg) y
 
-/-- The germ kernel at `h • x` is the conjugate by `h` of the germ kernel at `x`. -/
+/-- The germ kernel at $`h \cdot x` is the conjugate by {lean}`h` of the germ kernel at {lean}`x`.
+-/
 theorem germKernel_smul_eq_germKernel_map_conj [ContinuousConstSMul G X] (h : G) (x : X) :
     germKernel G (h • x) = (germKernel G x).map (MulAut.conj h).toMonoidHom := by
   have hmap : map (h • ·) (𝓝 x) = 𝓝 (h • x) := (Homeomorph.smul h).map_nhds_eq x
@@ -133,7 +141,7 @@ theorem card_germKernel_smul [ContinuousConstSMul G X] (h : G) (x : X) :
   rw [germKernel_smul_eq_germKernel_map_conj,
     Subgroup.card_map_of_injective (MulAut.conj h).injective]
 
-/-- The stabilizer of `x` normalizes the germ kernel at `x`. -/
+/-- The stabilizer of {lean}`x` normalizes the germ kernel at {lean}`x`. -/
 theorem stabilizer_le_normalizer_germKernel [ContinuousConstSMul G X] (x : X) :
     stabilizer G x ≤ Subgroup.normalizer (germKernel G x : Set G) := by
   intro h hh
@@ -144,17 +152,17 @@ theorem stabilizer_le_normalizer_germKernel [ContinuousConstSMul G X] (x : X) :
   rw [Subgroup.mem_map_equiv, MulAut.conj_symm_apply]
   simp [mul_assoc]
 
-/-- The germ kernel at `x` is a normal subgroup of the stabilizer of `x`, so the isotropy at `x`
-has an effective quotient by its ineffective part. -/
+/-- The germ kernel at {lean}`x` is a normal subgroup of the stabilizer of {lean}`x`, so the
+isotropy at {lean}`x` has an effective quotient by its ineffective part. -/
 instance normal_germKernel_subgroupOf_stabilizer [ContinuousConstSMul G X] (x : X) :
     ((germKernel G x).subgroupOf (stabilizer G x)).Normal :=
   (Subgroup.normal_subgroupOf_iff_le_normalizer (germKernel_le_stabilizer x)).mpr
     (stabilizer_le_normalizer_germKernel x)
 
 variable (G) in
-/-- The order of the germ kernel as a function on the orbit space: its value at the orbit of `x` is
-the order of the germ kernel at `x`, which does not depend on the representative by
-`TauCeti.MulAction.card_germKernel_smul`. For the presentation `[X/G]` it is the order of the
+/-- The order of the germ kernel as a function on the orbit space: its value at the orbit of $`x` is
+the order of the germ kernel at $`x`, which does not depend on the representative by
+{name}`TauCeti.MulAction.card_germKernel_smul`. For the presentation $`[X/G]` it is the order of the
 ineffective isotropy at a point of the coarse space. -/
 noncomputable def orbitCardGermKernel [ContinuousConstSMul G X] : orbitRel.Quotient G X → ℕ :=
   Quotient.lift (fun x ↦ Nat.card (germKernel G x)) fun _ _ ⟨h, hx⟩ ↦
@@ -165,16 +173,17 @@ theorem orbitCardGermKernel_mk [ContinuousConstSMul G X] (x : X) :
     orbitCardGermKernel G (⟦x⟧ : orbitRel.Quotient G X) = Nat.card (germKernel G x) :=
   (rfl)
 
-/-- The germ kernel of the restricted action of a subgroup `H` is the germ kernel of `G` pulled
-back to `H`. -/
+/-- The germ kernel of the restricted action of a subgroup {lean}`H` is the germ kernel of {lean}`G`
+pulled back to {lean}`H`. -/
 @[simp]
 theorem germKernel_subgroupOf (H : Subgroup G) (x : X) :
     (germKernel G x).subgroupOf H = germKernel H x := by
   ext g
   simp [Subgroup.mem_subgroupOf, Subgroup.smul_def]
 
-/-- If the stabilizer of `y` lies in a subgroup `H`, then the stabilizer of `y` is its germ kernel
-for `G` exactly when it is for `H`. This applies to the points of a slice for `H`. -/
+/-- If the stabilizer of {lean}`y` lies in a subgroup {lean}`H`, then the stabilizer of {lean}`y` is
+its germ kernel for {lean}`G` exactly when it is for {lean}`H`. This applies to the points of a
+slice for {lean}`H`. -/
 theorem stabilizer_eq_germKernel_iff_of_stabilizer_le {H : Subgroup G} {y : X}
     (hy : stabilizer G y ≤ H) :
     stabilizer H y = germKernel H y ↔ stabilizer G y = germKernel G y := by
@@ -203,12 +212,13 @@ theorem stabilizer_smul_eq_germKernel_iff [ContinuousConstSMul G X] (g : G) (x :
 section NhdsFixingSubgroup
 
 variable (G) in
-/-- The subgroup of the elements of `G` acting as the identity on a neighbourhood of `s`: the
-intersection over `x ∈ s` of the germ kernels at `x`. -/
+/-- The subgroup of the elements of {lean}`G` acting as the identity on a neighbourhood of
+{lean}`s`: the intersection over $`x \in s` of the germ kernels at $`x`. -/
 def nhdsFixingSubgroup (s : Set X) : Subgroup G :=
   ⨅ x ∈ s, germKernel G x
 
-/-- Membership in `nhdsFixingSubgroup G s` is acting as the identity on a neighbourhood of `s`. -/
+/-- Membership in {lean}`nhdsFixingSubgroup G s` is acting as the identity on a neighbourhood of
+{lean}`s`. -/
 @[simp]
 theorem mem_nhdsFixingSubgroup_iff {s : Set X} {g : G} :
     g ∈ nhdsFixingSubgroup G s ↔ ∀ᶠ y in 𝓝ˢ s, g • y = y := by
@@ -228,8 +238,8 @@ theorem nhdsFixingSubgroup_empty : nhdsFixingSubgroup G (∅ : Set X) = ⊤ :=
     rw [mem_nhdsFixingSubgroup_iff, nhdsSet_empty]
     exact eventually_bot
 
-/-- Acting as the identity near `s ∪ t` is the same as acting as the identity near `s` and near
-`t`. -/
+/-- Acting as the identity near $`s \cup t` is the same as acting as the identity near {lean}`s` and
+near {lean}`t`. -/
 @[simp]
 theorem nhdsFixingSubgroup_union (s t : Set X) :
     nhdsFixingSubgroup G (s ∪ t) = nhdsFixingSubgroup G s ⊓ nhdsFixingSubgroup G t :=
@@ -237,7 +247,7 @@ theorem nhdsFixingSubgroup_union (s t : Set X) :
     rw [Subgroup.mem_inf, mem_nhdsFixingSubgroup_iff, mem_nhdsFixingSubgroup_iff,
       mem_nhdsFixingSubgroup_iff, nhdsSet_union, eventually_sup]
 
-/-- An element acting as the identity near `s` fixes `s` pointwise. -/
+/-- An element acting as the identity near {lean}`s` fixes {lean}`s` pointwise. -/
 theorem nhdsFixingSubgroup_le_fixingSubgroup (s : Set X) :
     nhdsFixingSubgroup G s ≤ fixingSubgroup G s :=
   fun _ hg ↦ (mem_fixingSubgroup_iff G).mpr fun x hx ↦
@@ -270,10 +280,10 @@ theorem isOpen_setOf_stabilizer_eq_germKernel [Finite G] :
   rw [setOf_stabilizer_eq_germKernel_eq_compl_iUnion_frontier, isOpen_compl_iff]
   exact isClosed_iUnion_of_finite fun _ ↦ isClosed_frontier
 
-/-- **The principal part of a finite action.** For a finite group acting continuously on a
+/-- *The principal part of a finite action.* For a finite group acting continuously on a
 Hausdorff space, the points whose stabilizer is the germ kernel form a dense set: generically, an
 element fixing a point acts as the identity near it. The set is also open, by
-`TauCeti.MulAction.isOpen_setOf_stabilizer_eq_germKernel`. -/
+{name}`TauCeti.MulAction.isOpen_setOf_stabilizer_eq_germKernel`. -/
 theorem dense_setOf_stabilizer_eq_germKernel [Finite G] :
     Dense {x : X | stabilizer G x = germKernel G x} := by
   rw [setOf_stabilizer_eq_germKernel_eq_compl_iUnion_frontier]

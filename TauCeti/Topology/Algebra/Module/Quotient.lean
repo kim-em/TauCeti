@@ -9,38 +9,42 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import Mathlib.Topology.Algebra.Module.Equiv.Basic
 public import TauCeti.Algebra.Module.Submodule.OrbitRelQuotient
 public import TauCeti.LinearAlgebra.Quotient.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of topological modules
 
 A continuous linear equivalence carrying one submodule onto another induces a continuous
 linear equivalence of their quotients. This is the topological version of Mathlib's
-`Submodule.Quotient.equiv`, and allows quotient fibres to be transported between coordinates.
-`Submodule.quotientProdContEquiv` identifies the quotient by a product submodule with
+{name}`Submodule.Quotient.equiv`, and allows quotient fibres to be transported between coordinates.
+{forward}`Submodule.quotientProdContEquiv` identifies the quotient by a product submodule with
 the product of the two quotient topological modules.
 
-The quotient of a topological module by an open submodule is discrete; in particular the quotient
-of a discrete topological module by any submodule is discrete, since in a discrete module every
-submodule is open. Consequently only finitely many submodules `L ≤ P` contain `U ⊓ P` and lie in a
-compact set, for an open submodule `U` (`Submodule.finite_setOf_inf_le_le_subset`): their images
-in the discrete quotient by `U` lie in a finite set and determine them.
+The quotient of a topological module by an open submodule is discrete; in particular the quotient of
+a discrete topological module by any submodule is discrete, since in a discrete module every
+submodule is open. Consequently only finitely many submodules $`L \le P` contain $`U \sqcap P` and
+lie in a compact set, for an open submodule $`U`
+({forward}`Submodule.finite_setOf_inf_le_le_subset`): their images in the discrete quotient by $`U`
+lie in a finite set and determine them.
 
-Mathlib's `QuotientAddGroup.discreteTopology` is the statement for the quotient of a topological
-additive group by an *open* subgroup, and supplies the whole proof; because it is a theorem
-rather than an instance (Mathlib notes that `IsOpen` would have to be a class for that), instance
-search cannot use it, so this file records it for `M ⧸ p` as a theorem, and the discrete case as
-an instance. This is the same bridge from `QuotientAddGroup` to `Submodule.Quotient` that
-Mathlib's own `Submodule.isTopologicalAddGroup_quotient` and `Submodule.t3_quotient_of_isClosed`
-provide.
+Mathlib's {name}`QuotientAddGroup.discreteTopology` is the statement for the quotient of a
+topological additive group by an _open_ subgroup, and supplies the whole proof; because it is a
+theorem rather than an instance (Mathlib notes that {name}`IsOpen` would have to be a class for
+that), instance search cannot use it, so this file records it for $`M / p` as a theorem, and the
+discrete case as an instance. This is the same bridge from quotients of additive groups to quotients
+of modules by submodules that Mathlib's own {name}`Submodule.isTopologicalAddGroup_quotient` and
+{name}`Submodule.t3_quotient_of_isClosed` provide.
 
-The orbit space `AddAction.orbitRel.Quotient p M` of translation by a submodule, the standard
-carrier for quotients such as complex tori, is second countable when `M` is
-(`Submodule.instSecondCountableTopologyOrbitRelQuotient`), by Mathlib's
-`ContinuousConstVAdd.secondCountableTopology`. It is a topological additive group when `M` is
-(`Submodule.instIsTopologicalAddGroupOrbitRelQuotient`), and it is isomorphic to `M ⧸ p` as a
-topological additive group (`Submodule.orbitRelQuotientContinuousAddEquiv`). The map of orbit
-spaces induced by a continuous semilinear map is continuous
-(`Submodule.continuous_orbitRelQuotientMap`).
+The orbit space ({name}`AddAction.orbitRel.Quotient`) of translation by a submodule $`p` on $`M`,
+the standard carrier for quotients such as complex tori, is second countable when $`M` is
+({forward}`Submodule.instSecondCountableTopologyOrbitRelQuotient`), by Mathlib's
+{name}`ContinuousConstVAdd.secondCountableTopology`. It is a topological additive group when $`M` is
+({forward}`Submodule.instIsTopologicalAddGroupOrbitRelQuotient`), and it is isomorphic to $`M / p`
+as a topological additive group ({forward}`Submodule.orbitRelQuotientContinuousAddEquiv`). The map
+of orbit spaces induced by a continuous semilinear map is continuous
+({forward}`Submodule.continuous_orbitRelQuotientMap`).
 -/
 
 public section
@@ -108,10 +112,11 @@ namespace Submodule
 variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] [TopologicalSpace M]
   [SeparatelyContinuousAdd M]
 
-/-- **Finitely many submodules are squeezed between an open submodule and a compact set.** For an
-open submodule `U`, a submodule `P` and a compact set `C`, only finitely many submodules `L ≤ P`
-contain `U ⊓ P` and lie in `C`. Such an `L` is recovered from its image in the discrete quotient
-`M ⧸ U` as `(L ⊔ U) ⊓ P`, and that image lies in the finite image of `C`. -/
+/-- *Finitely many submodules are squeezed between an open submodule and a compact set.* For an open
+submodule {lean}`U`, a submodule {lean}`P` and a compact set {lean}`C`, only finitely many
+submodules $`L \le P` contain $`U \sqcap P` and lie in {lean}`C`. Such an $`L` is recovered from its
+image in the discrete quotient $`M / U` as $`(L \sqcup U) \sqcap P`, and that image lies in the
+finite image of {lean}`C`. -/
 theorem finite_setOf_inf_le_le_subset {U : Submodule R M} (hU : IsOpen (U : Set M))
     (P : Submodule R M) {C : Set M} (hC : IsCompact C) :
     {L : Submodule R M | U ⊓ P ≤ L ∧ L ≤ P ∧ (L : Set M) ⊆ C}.Finite := by
@@ -137,8 +142,8 @@ instance Submodule.instSecondCountableTopologyOrbitRelQuotient {R M : Type*} [Ri
   ContinuousConstVAdd.secondCountableTopology
 
 /-- The orbit space of translation by a submodule of a topological additive group, with the group
-structure of `M ⧸ p` (`Submodule.instAddCommGroupOrbitRelQuotient`), is a topological additive
-group: the orbit projection is an open quotient map, so its square is a quotient map. -/
+structure of $`M / p` ({name}`Submodule.instAddCommGroupOrbitRelQuotient`), is a topological
+additive group: the orbit projection is an open quotient map, so its square is a quotient map. -/
 instance Submodule.instIsTopologicalAddGroupOrbitRelQuotient {R M : Type*} [Ring R]
     [AddCommGroup M] [Module R M] [TopologicalSpace M] [IsTopologicalAddGroup M]
     (p : Submodule R M) : IsTopologicalAddGroup (AddAction.orbitRel.Quotient p M) where
@@ -151,8 +156,9 @@ instance Submodule.instIsTopologicalAddGroupOrbitRelQuotient {R M : Type*} [Ring
     AddAction.isOpenQuotientMap_quotientMk.isQuotientMap.continuous_iff.2 <|
       (continuous_quotient_mk'.comp continuous_neg).congr fun x ↦ (p.orbitRelQuotient_mk_neg x).symm
 
-/-- `Submodule.orbitRelQuotientAddEquiv` as an isomorphism of topological additive groups: the
-orbit space of translation by `p` and `M ⧸ p` are both quotients of `M` by the same relation. -/
+/-- {name}`Submodule.orbitRelQuotientAddEquiv` as an isomorphism of topological additive groups: the
+orbit space of translation by {lean}`p` and $`M / p` are both quotients of {lean}`M` by the same
+relation. -/
 def Submodule.orbitRelQuotientContinuousAddEquiv {R M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [TopologicalSpace M] (p : Submodule R M) :
     AddAction.orbitRel.Quotient p M ≃ₜ+ M ⧸ p where
@@ -162,7 +168,8 @@ def Submodule.orbitRelQuotientContinuousAddEquiv {R M : Type*} [Ring R] [AddComm
   continuous_invFun := p.isQuotientMap_mkQ.continuous_iff.2 <|
     continuous_quotient_mk'.congr fun x ↦ (p.orbitRelQuotientAddEquiv_symm_mk x).symm
 
-/-- `Submodule.orbitRelQuotientContinuousAddEquiv` sends the orbit of `x` to the class of `x`. -/
+/-- {name}`Submodule.orbitRelQuotientContinuousAddEquiv` sends the orbit of {lean}`x` to the class
+of {lean}`x`. -/
 @[simp]
 theorem Submodule.orbitRelQuotientContinuousAddEquiv_mk {R M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [TopologicalSpace M] (p : Submodule R M) (x : M) :
@@ -170,8 +177,8 @@ theorem Submodule.orbitRelQuotientContinuousAddEquiv_mk {R M : Type*} [Ring R] [
       Submodule.Quotient.mk x :=
   p.orbitRelQuotientAddEquiv_mk x
 
-/-- The inverse of `Submodule.orbitRelQuotientContinuousAddEquiv` sends the class of `x` to the
-orbit of `x`. -/
+/-- The inverse of {name}`Submodule.orbitRelQuotientContinuousAddEquiv` sends the class of {lean}`x`
+to the orbit of {lean}`x`. -/
 @[simp]
 theorem Submodule.orbitRelQuotientContinuousAddEquiv_symm_mk {R M : Type*} [Ring R]
     [AddCommGroup M] [Module R M] [TopologicalSpace M] (p : Submodule R M) (x : M) :
@@ -179,8 +186,8 @@ theorem Submodule.orbitRelQuotientContinuousAddEquiv_symm_mk {R M : Type*} [Ring
       _root_.Quotient.mk (AddAction.orbitRel p M) x :=
   p.orbitRelQuotientAddEquiv_symm_mk x
 
-/-- If a closed submodule `S` contains `p`, its image `S / p` in the orbit space of translation by
-`p` is closed. -/
+/-- If a closed submodule {lean}`S` contains {lean}`p`, its image $`S / p` in the orbit space of
+translation by {lean}`p` is closed. -/
 theorem Submodule.isClosed_orbitRelQuotient_mk_image {R M : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [TopologicalSpace M] {p S : Submodule R M} (hpS : p ≤ S)
     (hS : IsClosed (S : Set M)) :
@@ -190,8 +197,8 @@ theorem Submodule.isClosed_orbitRelQuotient_mk_image {R M : Type*} [Ring R] [Add
   refine Set.Subset.antisymm (fun x ⟨y, hy, hyx⟩ ↦ ?_) (Set.subset_preimage_image _ _)
   simpa using S.sub_mem hy (hpS (p.orbitRel_apply_iff_sub_mem.1 (_root_.Quotient.exact hyx)))
 
-/-- The map of orbit spaces induced by a continuous semilinear map `f` carrying `p` into `q` is
-continuous. -/
+/-- The map of orbit spaces induced by a continuous semilinear map {lean}`f` carrying {lean}`p` into
+{lean}`q` is continuous. -/
 theorem Submodule.continuous_orbitRelQuotientMap {R M R₂ M₂ : Type*} [Ring R] [AddCommGroup M]
     [Module R M] [TopologicalSpace M] [Ring R₂] [AddCommGroup M₂] [Module R₂ M₂]
     [TopologicalSpace M₂] (p : Submodule R M) (q : Submodule R₂ M₂) {τ₁₂ : R →+* R₂}
@@ -205,7 +212,7 @@ namespace ContinuousLinearEquiv
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [Module R M] [TopologicalSpace M]
   [AddCommGroup N] [Module R N] [TopologicalSpace N]
 
-/-- A continuous linear equivalence carrying `P` onto `Q` induces a continuous linear
+/-- A continuous linear equivalence carrying {lean}`P` onto {lean}`Q` induces a continuous linear
 equivalence of the quotient topological modules. -/
 def quotientEquiv (e : M ≃L[R] N) (P : Submodule R M) (Q : Submodule R N)
     (h : P.map e.toLinearMap = Q) : (M ⧸ P) ≃L[R] (N ⧸ Q) where
@@ -219,7 +226,7 @@ def quotientEquiv (e : M ≃L[R] N) (P : Submodule R M) (Q : Submodule R N)
     funext x
     simp)
 
-/-- The induced quotient equivalence sends the class of `x` to the class of `e x`. -/
+/-- The induced quotient equivalence sends the class of {lean}`x` to the class of {lean}`e x`. -/
 @[simp]
 theorem quotientEquiv_mk (e : M ≃L[R] N) (P : Submodule R M) (Q : Submodule R N)
     (h : P.map e.toLinearMap = Q) (x : M) :

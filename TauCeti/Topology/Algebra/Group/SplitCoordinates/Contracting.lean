@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Algebra.Group.ContinuousAut.ContractingSubgroup
 public import TauCeti.Topology.Algebra.Group.SplitCoordinates.Growth
 
+set_option doc.verso true
+
 /-!
 # Closed contraction groups in split coordinates
 

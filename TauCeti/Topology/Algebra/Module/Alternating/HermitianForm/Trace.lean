@@ -11,42 +11,49 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.Complex.Orientation
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace identity for a Hermitian reference form
 
-Let `E` be a complex vector space of dimension `n = m + 1` and `ω` a real two-form on it that is
-invariant under multiplication by `i` and whose Hermitian form `H_ω(u, v) = ω(u, i v) + i·ω(u, v)`
-(`ContinuousAlternatingMap.hermitianForm`) admits an orthonormal family `b₁, …, bₙ`: for
-instance a Hermitian metric at a point of a complex manifold. For every real two-form `α`,
+Let $`E` be a complex vector space of dimension $`n = m + 1` and $`\omega` a real two-form on it
+that is invariant under multiplication by $`i` and whose Hermitian form
+$`H_{\omega}(u, v) = \omega(u, i v) + i\cdot\omega(u, v)`
+({name}`ContinuousAlternatingMap.hermitianForm`) admits an orthonormal family $`b_1, \ldots, b_n`:
+for instance a Hermitian metric at a point of a complex manifold. For every real two-form $`\alpha`,
 
-`n α ∧ ω ^ (n - 1) = (∑ᵢ α(bᵢ, i bᵢ)) ω ^ n`
+$`n \alpha \land \omega^{n - 1} = \left(\sum_i \alpha(b_i, i b_i)\right) \omega^n`
 
-(`ContinuousAlternatingMap.nsmul_pairedWedge_wedgePow_eq_sum_smul`), that is
-`n α ∧ ω ^ (n - 1) = (tr_ω α) ω ^ n`, where `∑ᵢ α(bᵢ, i bᵢ) = ∑ᵢ Re H_α(bᵢ, bᵢ)` is the trace of
-`H_α` relative to `H_ω`.
+({forward}`ContinuousAlternatingMap.nsmul_pairedWedge_wedgePow_eq_sum_smul`), that is
+$`n \alpha \land \omega^{n - 1} = (tr_{\omega} \alpha) \omega^n`, where
+$`\sum_i \alpha(b_i, i b_i) = \sum_i \operatorname{Re} H_{\alpha}(b_i, b_i)` is the trace of
+$`H_{\alpha}` relative to $`H_{\omega}`.
 
-The vectors `bᵢ, i bᵢ` form a real basis of `E`: since `ω` is invariant under `i`, `H_ω` is
-sesquilinear, so the `H_ω`-orthonormal family `b` is complex linearly independent
-(`LinearMap.linearIndependent_of_isOrthoᵢ`), hence a complex basis, and its underlying real basis
-is `(bᵢ, i bᵢ)` (`Module.Basis.complexToReal`). On this basis `ω` is in standard symplectic
-form, `ω(bᵢ, bⱼ) = 0`, `ω(bᵢ, i bⱼ) = δᵢⱼ` and `ω(i bᵢ, i bⱼ) = 0`, so both sides take the value
-`(m + 1)! · ∑ᵢ α(bᵢ, i bᵢ)` there
-(`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_finProdFinEquiv` and
-`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`), and two forms of top degree that
+The vectors $`b_i, i b_i` form a real basis of $`E`: since $`\omega` is invariant under $`i`,
+$`H_{\omega}` is sesquilinear, so the $`H_{\omega}`-orthonormal family $`b` is complex linearly
+independent ({name}`LinearMap.linearIndependent_of_isOrthoᵢ`), hence a complex basis, and its
+underlying real basis is $`(b_i, i b_i)` ({name}`Module.Basis.complexToReal`). On this basis
+$`\omega` is in standard symplectic form, $`\omega(b_i, b_j) = 0`,
+$`\omega(b_i, i b_j) = \delta_{ij}` and $`\omega(i b_i, i b_j) = 0`, so both sides take the value
+$`(m + 1)! \cdot \sum_i \alpha(b_i, i b_i)` there
+({name}`ContinuousAlternatingMap.pairedWedge_wedgePow_apply_finProdFinEquiv` and
+{name}`ContinuousAlternatingMap.wedgePow_apply_finProdFinEquiv`), and two forms of top degree that
 agree on a basis are equal.
 
-This is the statement of `TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`
-without an inner product on `E`: the reference form `ω` is arbitrary, as on a Hermitian manifold,
-where the metric varies from point to point on a fixed model space.
+This is the statement of
+{name (scope := "TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Trace")}`TauCeti.AlmostComplexStructure.nsmul_wedge_wedgePow_ofComplexModule`
+without an inner product on $`E`: the reference form $`\omega` is arbitrary, as on a Hermitian
+manifold, where the metric varies from point to point on a fixed model space.
 
 ## Main results
 
-* `ContinuousAlternatingMap.nsmul_pairedWedge_wedgePow_eq_sum_smul`: the trace identity.
+* {forward}`ContinuousAlternatingMap.nsmul_pairedWedge_wedgePow_eq_sum_smul`: the trace identity.
 
 ## References
 
-* G. Székelyhidi, *Fully non-linear elliptic equations on compact Hermitian manifolds*,
+* G. Székelyhidi, _Fully non-linear elliptic equations on compact Hermitian manifolds_,
   J. Differential Geom. 109 (2018), Section 2.
 -/
 
@@ -58,10 +65,11 @@ namespace ContinuousAlternatingMap
 
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] [TopologicalSpace E] {ω : E [⋀^Fin 2]→L[ℝ] ℝ}
 
-/-- **The trace identity** `n α ∧ ω ^ (n - 1) = (tr_ω α) ω ^ n` for a Hermitian reference form:
-on a complex vector space of dimension `m + 1`, if `ω` is invariant under multiplication by `i`
-and `b` is orthonormal for its Hermitian form `H_ω`, then every real two-form `α` satisfies
-`(m + 1) α ∧ ω ^ m = (∑ᵢ α(bᵢ, i bᵢ)) ω ^ (m + 1)`. -/
+/-- *The trace identity* $`n \alpha \land \omega^{n - 1} = (tr_{\omega} \alpha) \omega^n` for a
+Hermitian reference form: on a complex vector space of dimension $`m + 1`, if {lean}`ω` is invariant
+under multiplication by $`i` and {lean}`b` is orthonormal for its Hermitian form $`H_{\omega}`, then
+every real two-form {lean}`α` satisfies
+$`(m + 1) \alpha \land \omega^m = \left(\sum_i \alpha(b_i, i b_i)\right) \omega^{m + 1}`. -/
 theorem nsmul_pairedWedge_wedgePow_eq_sum_smul {m : ℕ} (hm : finrank ℂ E = m + 1)
     (hω : ∀ u v : E, ω ![I • u, I • v] = ω ![u, v])
     {b : Fin (m + 1) → E} (hb : ∀ i j, ω.hermitianForm (b i) (b j) = if i = j then 1 else 0)

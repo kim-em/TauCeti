@@ -9,22 +9,25 @@ public import Mathlib.Algebra.Module.Torsion.Field
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of a positively homogeneous germ
 
-Let `L : E → F` be positively homogeneous (`L (c • v) = c • L v` for `c ≥ 0`), and suppose that
-near a point `x` a map `f` is given by `f y = f x + L (y - x)`. If `f` is injective on a
-neighbourhood of `x`, then `L` is injective: two vectors with the same image under `L` can be
-scaled down by a common positive factor until both are read by `f` near `x`.
+Let $`L : E \to F` be positively homogeneous ($`L (c \cdot v) = c \cdot L v` for $`c \ge 0`), and
+suppose that near a point $`x` a map $`f` is given by $`f(y) = f(x) + L(y - x)`. If $`f` is
+injective on a neighbourhood of $`x`, then $`L` is injective: two vectors with the same image under
+$`L` can be scaled down by a common positive factor until both are read by $`f` near $`x`.
 
 The main example is the conical germ of a piecewise-linear map
-(`TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`).
+({name (scope := "TauCeti.Topology.PL.Germ")}`TauCeti.IsPLWithinAt.exists_eventually_eq_add_homogeneous`).
 
 ## Main results
 
-* `TauCeti.injective_of_eventually_eq_add`: injectivity passes from `f` near `x` to its positively
-  homogeneous germ `L`.
+* {forward}`TauCeti.injective_of_eventually_eq_add`: injectivity passes from $`f` near $`x` to its
+  positively homogeneous germ $`L`.
 -/
 
 public section
@@ -37,10 +40,10 @@ variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [ContinuousAdd E] [ContinuousSMul ℝ E] [AddCommGroup F] [Module ℝ F]
   {f : E → F} {x : E}
 
-/-- **Injectivity passes to the conical germ.** If `f y = f x + L (y - x)` for all `y` near `x`,
-where `L` is positively homogeneous, and `f` is injective on a neighbourhood of `x`, then `L` is
-injective: two vectors with the same image under `L` are scaled down until they are read by `f`
-near `x`. -/
+/-- *Injectivity passes to the conical germ.* If $`f(y) = f(x) + L(y - x)` for all $`y` near
+{lean}`x`, where {lean}`L` is positively homogeneous, and {lean}`f` is injective on a neighbourhood
+of {lean}`x`, then {lean}`L` is injective: two vectors with the same image under {lean}`L` are
+scaled down until they are read by {lean}`f` near {lean}`x`. -/
 theorem injective_of_eventually_eq_add {L : E → F}
     (hL : ∀ c : ℝ, 0 ≤ c → ∀ v, L (c • v) = c • L v)
     (hfL : ∀ᶠ y in 𝓝 x, f y = f x + L (y - x)) {D : Set E} (hD : D ∈ 𝓝 x) (hinj : InjOn f D) :

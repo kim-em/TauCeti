@@ -9,43 +9,50 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.AlgebraicK1
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.StableComponent.Basic
 public import TauCeti.Topology.Algebra.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable component group of a product of topological rings
 
-For topological rings `A` and `B`, an invertible matrix over `A × B` is a pair of invertible
-matrices over `A` and over `B` (`TauCeti.prodEquivGL`), and this identification and its inverse
-are continuous for the units topologies. The inverse therefore maps the product of the identity
-components of `GLₙ(A)` and `GLₙ(B)` into the identity component of `GLₙ(A × B)`
-(`TauCeti.prodEquivGL_symm_mem_connectedComponentOfOne_iff`). Passing to the stable component
-groups, the homomorphisms induced by the two projections give an isomorphism
+For topological rings $`A` and $`B`, an invertible matrix over $`A \times B` is a pair of invertible
+matrices over $`A` and over $`B` ({name}`TauCeti.prodEquivGL`), and this identification and its
+inverse are continuous for the units topologies. The inverse therefore maps the product of the
+identity components of $`\operatorname{GL}_n(A)` and $`\operatorname{GL}_n(B)` into the identity
+component of $`\operatorname{GL}_n(A \times B)`
+({forward}`TauCeti.prodEquivGL_symm_mem_connectedComponentOfOne_iff`). Passing to the stable
+component groups, the homomorphisms induced by the two projections give an isomorphism
 
-  `π₀GL_∞(A × B) ≃* π₀GL_∞(A) × π₀GL_∞(B)`
+  $`\pi_0\mathrm{GL}_\infty(A \times B) \simeq_{*} \pi_0\mathrm{GL}_\infty(A) \times \pi_0\mathrm{GL}_\infty(B)`
 
-(`TauCeti.StableComponentGroup.prodEquiv`), the counterpart for the stable component group of
-`K₁(A × B) ≃* K₁(A) × K₁(B)` in algebraic `K₁` (`TauCeti.AlgebraicK1.prodEquiv`). No
-connectedness is assumed, so the stable component groups need not be commutative; the inverse
-sends a pair of classes of invertible matrices of a common size to the class of the matrix over
-`A × B` with these components (`TauCeti.StableComponentGroup.prodEquiv_symm_mk`).
+({forward}`TauCeti.StableComponentGroup.prodEquiv`), the counterpart for the stable component group
+of $`K_1(A \times B) \simeq_{*} K_1(A) \times K_1(B)` in algebraic $`K_1`
+({name}`TauCeti.AlgebraicK1.prodEquiv`). No connectedness is assumed, so the stable component groups
+need not be commutative; the inverse sends a pair of classes of invertible matrices of a common size
+to the class of the matrix over $`A \times B` with these components
+({forward}`TauCeti.StableComponentGroup.prodEquiv_symm_mk`).
 
 ## Main definitions
 
-* `TauCeti.StableComponentGroup.prodEquiv`: `π₀GL_∞(A × B) ≃* π₀GL_∞(A) × π₀GL_∞(B)`, induced by
-  the two projections.
+* {forward}`TauCeti.StableComponentGroup.prodEquiv`:
+  $`\pi_0\mathrm{GL}_\infty(A \times B) \simeq_{*} \pi_0\mathrm{GL}_\infty(A) \times \pi_0\mathrm{GL}_\infty(B)`,
+  induced by the two projections.
 
 ## Main results
 
-* `TauCeti.prodEquivGL_symm_mem_connectedComponentOfOne_iff`: an invertible matrix over `A × B`
-  lies in the identity component exactly when both of its components do.
-* `TauCeti.StableComponentGroup.prodEquiv_apply`,
-  `TauCeti.StableComponentGroup.prodEquiv_symm_mk`: the isomorphism and its inverse on classes.
-* `TauCeti.StableComponentGroup.map_fst_prodEquiv_symm`,
-  `TauCeti.StableComponentGroup.map_snd_prodEquiv_symm`: the projections recover the two
+* {forward}`TauCeti.prodEquivGL_symm_mem_connectedComponentOfOne_iff`: an invertible matrix over
+  $`A \times B` lies in the identity component exactly when both of its components do.
+* {forward}`TauCeti.StableComponentGroup.prodEquiv_apply`,
+  {forward}`TauCeti.StableComponentGroup.prodEquiv_symm_mk`: the isomorphism and its inverse on
+  classes.
+* {forward}`TauCeti.StableComponentGroup.map_fst_prodEquiv_symm`,
+  {forward}`TauCeti.StableComponentGroup.map_snd_prodEquiv_symm`: the projections recover the two
   components from the inverse.
 
 ## References
 
-* B. Blackadar, *K-Theory for Operator Algebras*, 2nd ed., Cambridge University Press (1998),
+* B. Blackadar, _K-Theory for Operator Algebras_, 2nd ed., Cambridge University Press (1998),
   §8.1.
 -/
 
@@ -58,8 +65,9 @@ namespace TauCeti
 variable {A B : Type*} [Ring A] [TopologicalSpace A] [IsTopologicalRing A] [Ring B]
   [TopologicalSpace B] [IsTopologicalRing B]
 
-/-- An invertible matrix over `A × B` lies in the identity component of `GLₙ(A × B)` exactly when
-both of its components lie in the identity components of `GLₙ(A)` and `GLₙ(B)`. -/
+/-- An invertible matrix over $`A \times B` lies in the identity component of
+$`\operatorname{GL}_n(A \times B)` exactly when both of its components lie in the identity
+components of $`\operatorname{GL}_n(A)` and $`\operatorname{GL}_n(B)`. -/
 theorem prodEquivGL_symm_mem_connectedComponentOfOne_iff {n : Type*} [Fintype n] [DecidableEq n]
     {p : GL n A × GL n B} :
     (prodEquivGL n A B).symm p ∈ Subgroup.connectedComponentOfOne (GL n (A × B)) ↔
@@ -83,29 +91,31 @@ theorem prodEquivGL_symm_mem_connectedComponentOfOne_iff {n : Type*} [Fintype n]
 
 namespace StableComponentGroup
 
-/-- The first projection sends the class of the invertible matrix over `A × B` with components
-`p.1` and `p.2` to the class of `p.1`. -/
+/-- The first projection sends the class of the invertible matrix over $`A \times B` with components
+{lean}`p.1` and {lean}`p.2` to the class of {lean}`p.1`. -/
 private theorem map_fst_mk_prodEquivGL_symm {n : ℕ} (p : GL (Fin n) A × GL (Fin n) B) :
     map (RingHom.fst A B) RingHom.continuous_fst
         (mk (A × B) n ((prodEquivGL (Fin n) A B).symm p)) = mk A n p.1 := by
   rw [map_mk, RingHom.toMonoidHom_eq_coe, unitsMap_fst_prodEquivGL_symm]
 
-/-- The second projection sends the class of the invertible matrix over `A × B` with components
-`p.1` and `p.2` to the class of `p.2`. -/
+/-- The second projection sends the class of the invertible matrix over $`A \times B` with
+components {lean}`p.1` and {lean}`p.2` to the class of {lean}`p.2`. -/
 private theorem map_snd_mk_prodEquivGL_symm {n : ℕ} (p : GL (Fin n) A × GL (Fin n) B) :
     map (RingHom.snd A B) RingHom.continuous_snd
         (mk (A × B) n ((prodEquivGL (Fin n) A B).symm p)) = mk B n p.2 := by
   rw [map_mk, RingHom.toMonoidHom_eq_coe, unitsMap_snd_prodEquivGL_symm]
 
 variable (A B) in
-/-- The homomorphism `π₀GL_∞(A × B) →* π₀GL_∞(A) × π₀GL_∞(B)` induced by the two projections. -/
+/-- The homomorphism
+{lean}`StableComponentGroup (A × B) →* StableComponentGroup A × StableComponentGroup B`
+induced by the two projections. -/
 private def prodHom :
     StableComponentGroup (A × B) →* StableComponentGroup A × StableComponentGroup B :=
   (map (RingHom.fst A B) RingHom.continuous_fst).prod
     (map (RingHom.snd A B) RingHom.continuous_snd)
 
 /-- The homomorphism induced by the two projections is injective: if both components of an
-invertible matrix over `A × B` become trivial after stabilization, then so does the matrix. -/
+invertible matrix over $`A \times B` become trivial after stabilization, then so does the matrix. -/
 private theorem prodHom_injective : Function.Injective (prodHom A B) := by
   refine (injective_iff_map_eq_one _).2 fun x hx ↦ ?_
   obtain ⟨n, w, rfl⟩ := exists_mk x
@@ -124,7 +134,7 @@ private theorem prodHom_injective : Function.Injective (prodHom A B) := by
   exact ⟨hu', hv'⟩
 
 /-- The homomorphism induced by the two projections is surjective: stabilize representatives of
-the two classes to a common size and assemble them into an invertible matrix over `A × B`. -/
+the two classes to a common size and assemble them into an invertible matrix over $`A \times B`. -/
 private theorem prodHom_surjective : Function.Surjective (prodHom A B) := by
   rintro ⟨x, y⟩
   obtain ⟨m, u, rfl⟩ := exists_mk x
@@ -135,14 +145,15 @@ private theorem prodHom_surjective : Function.Surjective (prodHom A B) := by
     map_snd_mk_prodEquivGL_symm, mk_stabilizeGL]
 
 variable (A B) in
-/-- **The stable component group of a product of topological rings** is the product of the
+/-- *The stable component group of a product of topological rings* is the product of the
 stable component groups of the factors, through the homomorphisms induced by the two
 projections. -/
 def prodEquiv : StableComponentGroup (A × B) ≃* StableComponentGroup A × StableComponentGroup B :=
   MulEquiv.ofBijective (prodHom A B) ⟨prodHom_injective, prodHom_surjective⟩
 
-/-- The isomorphism `π₀GL_∞(A × B) ≃* π₀GL_∞(A) × π₀GL_∞(B)` is given by the homomorphisms
-induced by the two projections. -/
+/-- The isomorphism
+$`\pi_0\mathrm{GL}_\infty(A \times B) \simeq_{*} \pi_0\mathrm{GL}_\infty(A) \times \pi_0\mathrm{GL}_\infty(B)`
+is given by the homomorphisms induced by the two projections. -/
 @[simp]
 theorem prodEquiv_apply (x : StableComponentGroup (A × B)) :
     prodEquiv A B x =
@@ -150,9 +161,11 @@ theorem prodEquiv_apply (x : StableComponentGroup (A × B)) :
         map (RingHom.snd A B) RingHom.continuous_snd x) :=
   (rfl)
 
-/-- The inverse of `π₀GL_∞(A × B) ≃* π₀GL_∞(A) × π₀GL_∞(B)` sends the pair of classes of
-invertible matrices `u` over `A` and `v` over `B` of the same size to the class of the invertible
-matrix over `A × B` with components `u` and `v`. -/
+/-- The inverse of
+$`\pi_0\mathrm{GL}_\infty(A \times B) \simeq_{*} \pi_0\mathrm{GL}_\infty(A) \times \pi_0\mathrm{GL}_\infty(B)`
+sends the pair of classes of invertible matrices {lean}`u` over {lean}`A` and {lean}`v` over
+{lean}`B` of the same size to the class of the invertible matrix over $`A \times B` with components
+{lean}`u` and {lean}`v`. -/
 @[simp]
 theorem prodEquiv_symm_mk {n : ℕ} (u : GL (Fin n) A) (v : GL (Fin n) B) :
     (prodEquiv A B).symm (mk A n u, mk B n v) =
@@ -162,15 +175,19 @@ theorem prodEquiv_symm_mk {n : ℕ} (u : GL (Fin n) A) (v : GL (Fin n) B) :
     (map_snd_mk_prodEquivGL_symm (u, v)).symm
 
 /-- The homomorphism induced by the first projection recovers the first component from the inverse
-of `π₀GL_∞(A × B) ≃* π₀GL_∞(A) × π₀GL_∞(B)`. -/
+of
+$`\pi_0\mathrm{GL}_\infty(A \times B) \simeq_{*} \pi_0\mathrm{GL}_\infty(A) \times \pi_0\mathrm{GL}_\infty(B)`.
+-/
 @[simp]
 theorem map_fst_prodEquiv_symm (p : StableComponentGroup A × StableComponentGroup B) :
     map (RingHom.fst A B) RingHom.continuous_fst ((prodEquiv A B).symm p) = p.1 := by
   have h := congrArg Prod.fst ((prodEquiv A B).apply_symm_apply p)
   rwa [prodEquiv_apply] at h
 
-/-- The homomorphism induced by the second projection recovers the second component from the
-inverse of `π₀GL_∞(A × B) ≃* π₀GL_∞(A) × π₀GL_∞(B)`. -/
+/-- The homomorphism induced by the second projection recovers the second component from the inverse
+of
+$`\pi_0\mathrm{GL}_\infty(A \times B) \simeq_{*} \pi_0\mathrm{GL}_\infty(A) \times \pi_0\mathrm{GL}_\infty(B)`.
+-/
 @[simp]
 theorem map_snd_prodEquiv_symm (p : StableComponentGroup A × StableComponentGroup B) :
     map (RingHom.snd A B) RingHom.continuous_snd ((prodEquiv A B).symm p) = p.2 := by

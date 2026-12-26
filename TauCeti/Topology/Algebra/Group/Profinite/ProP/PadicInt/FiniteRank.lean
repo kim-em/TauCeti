@@ -9,22 +9,25 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicInt.Product
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Torsion.Free
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed subgroups of finite products of p-adic integers
 
-A closed subgroup of a finite power of `ℤ_[p]` is again a finite product of p-adic
+A closed subgroup of a finite power of $`\mathbb{Z}_p` is again a finite product of p-adic
 integers, and an open subgroup has the full ambient rank. The closed subgroup
-classification uses `TauCeti.IsProP.isTopologicallyFinitelyGenerated_of_isClosed` and
-`TauCeti.IsProP.exists_continuousMulEquiv_pi_padicInt`. For the open subgroup,
-`TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen` identifies the ambient group
+classification uses {name}`TauCeti.IsProP.isTopologicallyFinitelyGenerated_of_isClosed` and
+{name}`TauCeti.IsProP.exists_continuousMulEquiv_pi_padicInt`. For the open subgroup,
+{name}`TauCeti.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen` identifies the ambient group
 with the power indexed by the subgroup's generator rank.
 
 ## Main results
 
-* `Subgroup.exists_continuousMulEquiv_pi_padicInt_of_isClosed` and
-  `Subgroup.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen`: classification and rank bounds
-  for closed and open subgroups of finite powers.
+* {forward}`Subgroup.exists_continuousMulEquiv_pi_padicInt_of_isClosed` and
+  {forward}`Subgroup.nonempty_continuousMulEquiv_pi_padicInt_of_isOpen`: classification and rank
+  bounds for closed and open subgroups of finite powers.
 -/
 
 public section

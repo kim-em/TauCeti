@@ -10,21 +10,23 @@ public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicPow
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 import Mathlib.Topology.Separation.Connected
 
+set_option doc.verso true
+
 /-!
 # Closed subgroups and quotient modules of abelian pro-p groups
 
-The canonical `ℤ_[p]`-module on an abelian pro-`p` group identifies its closed subgroups with
-closed submodules. The module quotient by the corresponding submodule is continuously linearly
-isomorphic to the canonical module on the group quotient. Thus constructions with closed
-subgroups can be performed in the module category without changing either the underlying
-quotient group or its topology.
+The canonical $`\mathbb{Z}_p`-module on an abelian pro-$`p` group identifies its closed subgroups
+with closed submodules. The module quotient by the corresponding submodule is continuously linearly
+isomorphic to the canonical module on the group quotient. Thus constructions with closed subgroups
+can be performed in the module category without changing either the underlying quotient group or its
+topology.
 
 The general scalar-stability result and the automatic linearity of continuous additive maps
-come from `TauCeti.NumberTheory.Padics.Module`.
+come from {module}`TauCeti.NumberTheory.Padics.Module`.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 4.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 4.3.
 -/
 
 public section
@@ -34,8 +36,8 @@ namespace TauCeti.IsProP
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommGroup A] [TopologicalSpace A]
   [IsTopologicalGroup A] [CompactSpace A] [TotallyDisconnectedSpace A]
 
-/-- Closed subgroups of an abelian pro-`p` group are precisely the closed submodules of its
-canonical `ℤ_[p]`-module. -/
+/-- Closed subgroups of an abelian pro-{lean}`p` group are precisely the closed submodules of its
+canonical $`\mathbb{Z}_p`-module. -/
 noncomputable def closedSubgroupSubmoduleOrderIso (hA : IsProP p A) :
     letI := hA.module
     ClosedSubgroup A ≃o ClosedSubmodule ℤ_[p] (Additive A) := by
@@ -138,7 +140,7 @@ theorem subgroupContinuousLinearEquivModule_symm_apply (hA : IsProP p A) (H : Cl
   rw [ContinuousLinearEquiv.apply_symm_apply] at h
   exact congrArg Additive.toMul h.symm
 
-/-- The group quotient projection, written additively, is a continuous `ℤ_[p]`-linear map
+/-- The group quotient projection, written additively, is a continuous $`\mathbb{Z}_p`-linear map
 for the canonical modules on the source and quotient. -/
 noncomputable def quotientMkLinear (hA : IsProP p A) (H : ClosedSubgroup A) :
     letI := hA.module
@@ -196,7 +198,7 @@ theorem quotientMkLinear_surjective (hA : IsProP p A) (H : ClosedSubgroup A) :
   rw [quotientMkLinear_apply]
   exact congrArg Additive.ofMul hx
 
-/-- The module quotient by a closed subgroup agrees, as a topological `ℤ_[p]`-module, with
+/-- The module quotient by a closed subgroup agrees, as a topological $`\mathbb{Z}_p`-module, with
 the canonical module on the group quotient. -/
 noncomputable def quotientContinuousLinearEquivModule (hA : IsProP p A) (H : ClosedSubgroup A) :
     letI := hA.module

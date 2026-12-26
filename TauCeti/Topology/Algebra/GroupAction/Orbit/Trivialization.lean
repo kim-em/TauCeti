@@ -11,55 +11,64 @@ public import Mathlib.Topology.FiberBundle.Trivialization
 public import TauCeti.Topology.Algebra.Group.Quotient.LocalSection
 public import TauCeti.Topology.Homotopy.SerreFibration.FiberBundle
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivializations of orbit projections from equivariant maps
 
-Let a topological group `G` act continuously on `X`, and let `π : X → X ⧸ G` be the projection
-to the orbit space, with its quotient topology. Over an open set `W` of orbits, a continuous map
-`u : π⁻¹ W → G` with `u (g • x) = g * u x` trivializes `π` as a principal `G`-bundle: the map
-`x ↦ (π x, u x)` is a homeomorphism `π⁻¹ W ≃ W × G`. Its inverse sends `(π x, g)` to
-`(g * (u x)⁻¹) • x`; the point `(u x)⁻¹ • x` depends only on the orbit of `x`, so it defines a
-continuous local section of `π` over `W`, by the universal property of the quotient topology.
+Let a topological group $`G` act continuously on $`X`, and let $`\pi : X \to X / G` be the
+projection to the orbit space, with its quotient topology. Over an open set $`W` of orbits, a
+continuous map $`u : \pi^{-1} W \to G` with $`u(g \cdot x) = g \cdot u(x)` trivializes $`\pi` as a
+principal $`G`-bundle: the map $`x \mapsto (\pi x, u x)` is a homeomorphism
+$`\pi^{-1} W \simeq W \times G`. Its inverse sends $`(\pi x, g)` to $`(g \cdot u(x)^{-1}) \cdot x`;
+the point $`(u x)^{-1} \cdot x` depends only on the orbit of $`x`, so it defines a continuous local
+section of $`\pi` over $`W`, by the universal property of the quotient topology.
 
 This is the standard passage from an equivariant map to a local product structure for free
-actions; see for instance Husemoller, *Fibre Bundles*, Chapter 4. It turns the construction of
+actions; see for instance Husemoller, _Fibre Bundles_, Chapter 4. It turns the construction of
 equivariant maps into the construction of principal-bundle charts, using Mathlib's
-`Trivialization`.
+{name (full := Bundle.Trivialization)}`Trivialization`.
 
-Dually, for a single orbit: if `G` acts on `X` with continuous orbit map `g ↦ g • x₀`, a section
-`s` of the orbit map, continuous on an open set `U`, trivializes the orbit map over `U` with fibre
-the stabilizer of `x₀`, by `g ↦ (g • x₀, s (g • x₀)⁻¹ * g)` with inverse `(z, h) ↦ s z * h`. This
-is `Subgroup.localSectionTrivializationOfCosetFibers` for the orbit map, whose fibres are the left
-cosets of the stabilizer; see Steenrod, *The Topology of Fibre Bundles*, §7. A section continuous
-on all of `X` makes the orbit map a trivial bundle: `G ≃ₜ X × stabilizer G x₀`.
+Dually, for a single orbit: if $`G` acts on $`X` with continuous orbit map $`g \mapsto g \cdot x_0`,
+a section $`s` of the orbit map, continuous on an open set $`U`, trivializes the orbit map over $`U`
+with fibre the stabilizer of $`x_0`, by $`g \mapsto (g \cdot x_0, s(g \cdot x_0)^{-1} g)` with
+inverse $`(z, h) \mapsto s(z) \cdot h`. This is
+{name}`Subgroup.localSectionTrivializationOfCosetFibers` for the orbit map, whose fibres are the
+left cosets of the stabilizer; see Steenrod, _The Topology of Fibre Bundles_, §7. A section
+continuous on all of $`X` makes the orbit map a trivial bundle:
+$`G \simeq_{t} X \times \operatorname{stabilizer}(G, x_0)`.
 
-The same local section trivializes any continuous `G`-equivariant map `p : E → X` over `U`, with
-fibre `p⁻¹ {x₀}`, by `e ↦ (p e, s (p e)⁻¹ • e)` with inverse `(z, e) ↦ s z • e`. This adapts the
-chart of `Subgroup.localSectionTrivializationOfCosetFibers` from right multiplication on a group
-to an action on `E`.
+The same local section trivializes any continuous $`G`-equivariant map $`p : E \to X` over $`U`,
+with fibre $`p^{-1}\{x_0\}`, by $`e \mapsto (p(e), s(p(e))^{-1} \cdot e)` with inverse
+$`(z, e) \mapsto s z \cdot e`. This adapts the chart of
+{name}`Subgroup.localSectionTrivializationOfCosetFibers` from right multiplication on a group to an
+action on $`E`.
 
 ## Main definitions and results
 
-* `TauCeti.orbitTrivialization`: the trivialization of the orbit projection over `W` determined
-  by a continuous equivariant map `u : π⁻¹ W → G`.
-* `TauCeti.orbitTrivialization_apply` and `TauCeti.orbitTrivialization_symm_apply_mk`: the chart
-  and its inverse.
-* `TauCeti.orbitTrivialization_apply_smul`: the chart intertwines the action on `X` with left
-  multiplication on the fibre `G`.
-* `TauCeti.orbitMapTrivialization`: the trivialization of the orbit map `g ↦ g • x₀` over an open
-  set, with fibre the stabilizer of `x₀`, determined by a continuous local section.
-* `TauCeti.orbitMapTrivialization_apply_mul`: it intertwines right multiplication by the
-  stabilizer on `G` with right multiplication on the fibre.
-* `TauCeti.orbitMapHomeomorph`: the homeomorphism `G ≃ₜ X × stabilizer G x₀` determined by a
-  continuous global section of the orbit map.
-* `TauCeti.orbitMap_mem_serreFibrations`: an orbit map with continuous local sections around
-  every point is a Serre fibration, with fibre the stabilizer.
-* `ContinuousMap.comp_mulRight_eq_of_mem_stabilizer`: right translation by an element of the
-  stabilizer does not change the orbit map.
-* `TauCeti.equivariantLocalSectionTrivialization`: the trivialization of a continuous equivariant
-  map over an open set, with fibre the preimage of `x₀`, determined by a continuous local section
-  of the orbit map of `x₀`.
+* {forward}`TauCeti.orbitTrivialization`: the trivialization of the orbit projection over $`W`
+  determined by a continuous equivariant map $`u : \pi^{-1} W \to G`.
+* {forward}`TauCeti.orbitTrivialization_apply` and
+  {forward}`TauCeti.orbitTrivialization_symm_apply_mk`: the chart and its inverse.
+* {forward}`TauCeti.orbitTrivialization_apply_smul`: the chart intertwines the action on $`X` with
+  left multiplication on the fibre $`G`.
+* {forward}`TauCeti.orbitMapTrivialization`: the trivialization of the orbit map
+  $`g \mapsto g \cdot x_0` over an open set, with fibre the stabilizer of $`x_0`, determined by a
+  continuous local section.
+* {forward}`TauCeti.orbitMapTrivialization_apply_mul`: it intertwines right multiplication by the
+  stabilizer on $`G` with right multiplication on the fibre.
+* {forward}`TauCeti.orbitMapHomeomorph`: the homeomorphism
+  $`G \simeq_{t} X \times \operatorname{stabilizer}(G, x_0)` determined by a continuous global
+  section of the orbit map.
+* {forward}`TauCeti.orbitMap_mem_serreFibrations`: an orbit map with continuous local sections
+  around every point is a Serre fibration, with fibre the stabilizer.
+* {forward}`ContinuousMap.comp_mulRight_eq_of_mem_stabilizer`: right translation by an element of
+  the stabilizer does not change the orbit map.
+* {forward}`TauCeti.equivariantLocalSectionTrivialization`: the trivialization of a continuous
+  equivariant map over an open set, with fibre the preimage of $`x_0`, determined by a continuous
+  local section of the orbit map of $`x_0`.
 -/
 
 public section
@@ -70,8 +79,8 @@ namespace TauCeti
 
 variable {G X : Type*} [Group G] [MulAction G X] {W : Set (Quotient (orbitRel G X))} {u : X → G}
 
-/-- The point `(u x)⁻¹ • x` only depends on the orbit of `x` when `u` is equivariant on a
-saturated set containing `x`. -/
+/-- The point {lean}`(u x)⁻¹ • x` only depends on the orbit of {lean}`x` when {lean}`u` is
+equivariant on a saturated set containing {lean}`x`. -/
 private theorem inv_smul_eq_of_smul_eq_mul
     (hu_smul : ∀ g : G, ∀ x ∈ Quotient.mk (orbitRel G X) ⁻¹' W, u (g • x) = g * u x)
     {x y : X} (hx : Quotient.mk (orbitRel G X) x ∈ W)
@@ -82,9 +91,10 @@ private theorem inv_smul_eq_of_smul_eq_mul
 
 variable [TopologicalSpace G] [ContinuousInv G] [TopologicalSpace X] [ContinuousSMul G X]
 
-/-- The trivialization of the orbit projection `X → X ⧸ G` over an open set `W` of orbits,
-determined by a continuous map `u : X → G` that is equivariant on the preimage of `W`. It sends
-`x` to `(π x, u x)`, and its inverse sends `(π x, g)` to `(g * (u x)⁻¹) • x`. -/
+/-- The trivialization of the orbit projection $`X \to X / G` over an open set {lean}`W` of orbits,
+determined by a continuous map $`u : X \to G` that is equivariant on the preimage of {lean}`W`. It
+sends $`x` to $`(\pi x, u x)`, and its inverse sends $`(\pi x, g)` to
+$`(g \cdot u(x)^{-1}) \cdot x`. -/
 noncomputable def orbitTrivialization (W : Set (Quotient (orbitRel G X))) (hW : IsOpen W)
     (u : X → G) (hu : ContinuousOn u (Quotient.mk (orbitRel G X) ⁻¹' W))
     (hu_smul : ∀ g : G, ∀ x ∈ Quotient.mk (orbitRel G X) ⁻¹' W, u (g • x) = g * u x) :
@@ -120,18 +130,18 @@ noncomputable def orbitTrivialization (W : Set (Quotient (orbitRel G X))) (hW : 
 variable {hW : IsOpen W} {hu : ContinuousOn u (Quotient.mk (orbitRel G X) ⁻¹' W)}
   {hu_smul : ∀ g : G, ∀ x ∈ Quotient.mk (orbitRel G X) ⁻¹' W, u (g • x) = g * u x}
 
-/-- `orbitTrivialization` sends `x` to its orbit together with `u x`. -/
+/-- {name}`orbitTrivialization` sends {lean}`x` to its orbit together with {lean}`u x`. -/
 @[simp]
 theorem orbitTrivialization_apply (x : X) :
     orbitTrivialization W hW u hu hu_smul x = (Quotient.mk (orbitRel G X) x, u x) :=
   (rfl)
 
-/-- The base of `orbitTrivialization` is the given open set of orbits. -/
+/-- The base of {name}`orbitTrivialization` is the given open set of orbits. -/
 @[simp]
 theorem orbitTrivialization_baseSet : (orbitTrivialization W hW u hu hu_smul).baseSet = W :=
   (rfl)
 
-/-- The inverse of `orbitTrivialization` sends `(π x, g)` to `(g * (u x)⁻¹) • x`. -/
+/-- The inverse of {name}`orbitTrivialization` sends $`(\pi x, g)` to {lean}`(g * (u x)⁻¹) • x`. -/
 @[simp]
 theorem orbitTrivialization_symm_apply_mk {x : X} (hx : Quotient.mk (orbitRel G X) x ∈ W)
     (g : G) :
@@ -145,8 +155,8 @@ theorem orbitTrivialization_symm_apply_mk {x : X} (hx : Quotient.mk (orbitRel G 
   rw [← happly]
   exact (orbitTrivialization W hW u hu hu_smul).toOpenPartialHomeomorph.left_inv hsrc
 
-/-- `orbitTrivialization` intertwines the action of `G` on `X` with left multiplication on the
-fibre `G`. -/
+/-- {name}`orbitTrivialization` intertwines the action of {lean}`G` on {lean}`X` with left
+multiplication on the fibre {lean}`G`. -/
 theorem orbitTrivialization_apply_smul (g : G) {x : X} (hx : Quotient.mk (orbitRel G X) x ∈ W) :
     orbitTrivialization W hW u hu hu_smul (g • x) =
       ((orbitTrivialization W hW u hu hu_smul x).1,
@@ -162,10 +172,10 @@ namespace TauCeti
 variable {G X : Type*} [Group G] [MulAction G X]
 variable [TopologicalSpace G] [ContinuousMul G] [ContinuousInv G] [TopologicalSpace X]
 
-/-- Let `G` act on `X` with continuous orbit map `g ↦ g • x₀`. A section `s` of the orbit map,
-continuous on an open set `U`, defines the local trivialization of the orbit map over `U` with
-fibre the stabilizer of `x₀`: it sends `g` over `U` to `(g • x₀, s (g • x₀)⁻¹ * g)`, and its
-inverse sends `(z, h)` to `s z * h`. -/
+/-- Let {lean}`G` act on {lean}`X` with continuous orbit map $`g \mapsto g \cdot x_0`. A section
+{lean}`s` of the orbit map, continuous on an open set {lean}`U`, defines the local trivialization of
+the orbit map over {lean}`U` with fibre the stabilizer of {lean}`x₀`: it sends $`g` over {lean}`U`
+to $`(g \cdot x_0, s(g \cdot x_0)^{-1} g)`, and its inverse sends $`(z, h)` to $`s(z) \cdot h`. -/
 noncomputable def orbitMapTrivialization (x₀ : X) (hx₀ : Continuous fun g : G ↦ g • x₀)
     (U : Set X) (hU : IsOpen U) (s : X → G) (hs : ContinuousOn s U)
     (hsec : ∀ z ∈ U, s z • x₀ = z) :
@@ -176,20 +186,20 @@ noncomputable def orbitMapTrivialization (x₀ : X) (hx₀ : Continuous fun g : 
 variable {x₀ : X} {hx₀ : Continuous fun g : G ↦ g • x₀} {U : Set X} {hU : IsOpen U} {s : X → G}
   {hs : ContinuousOn s U} {hsec : ∀ z ∈ U, s z • x₀ = z}
 
-/-- The base of `orbitMapTrivialization` is the domain of the local section. -/
+/-- The base of {name}`orbitMapTrivialization` is the domain of the local section. -/
 @[simp]
 theorem orbitMapTrivialization_baseSet :
     (orbitMapTrivialization x₀ hx₀ U hU s hs hsec).baseSet = U :=
   Subgroup.localSectionTrivializationOfCosetFibers_baseSet
 
-/-- On the chart source, the fiber coordinate of `orbitMapTrivialization` is
-`s (g • x₀)⁻¹ * g`. -/
+/-- On the chart source, the fiber coordinate of {name}`orbitMapTrivialization` is
+{lean}`(s (g • x₀))⁻¹ * g`. -/
 @[simp]
 theorem orbitMapTrivialization_fiberCoordinate {g : G} (hg : g • x₀ ∈ U) :
     ((orbitMapTrivialization x₀ hx₀ U hU s hs hsec g).2 : G) = (s (g • x₀))⁻¹ * g :=
   Subgroup.localSectionTrivializationOfCosetFibers_fiberCoordinate (K := stabilizer G x₀) hg
 
-/-- The inverse of `orbitMapTrivialization` reconstructs a group element by multiplying the
+/-- The inverse of {name}`orbitMapTrivialization` reconstructs a group element by multiplying the
 section by the fiber. -/
 @[simp]
 theorem orbitMapTrivialization_symm_apply (p : X × stabilizer G x₀) :
@@ -197,8 +207,8 @@ theorem orbitMapTrivialization_symm_apply (p : X × stabilizer G x₀) :
       s p.1 * p.2 :=
   Subgroup.localSectionTrivializationOfCosetFibers_symm_apply p
 
-/-- `orbitMapTrivialization` intertwines right multiplication by the stabilizer of `x₀` on `G`
-with right multiplication on the fibre. -/
+/-- {name}`orbitMapTrivialization` intertwines right multiplication by the stabilizer of {lean}`x₀`
+on {lean}`G` with right multiplication on the fibre. -/
 theorem orbitMapTrivialization_apply_mul {g : G} (hg : g • x₀ ∈ U) (h : stabilizer G x₀) :
     orbitMapTrivialization x₀ hx₀ U hU s hs hsec (g * h) =
       ((orbitMapTrivialization x₀ hx₀ U hU s hs hsec g).1,
@@ -216,11 +226,12 @@ variable [TopologicalSpace G] [ContinuousMul G] [ContinuousInv G] [TopologicalSp
   {x₀ : X} {hx₀ : Continuous fun g : G ↦ g • x₀} {s : X → G} {hs : Continuous s}
   {hsec : ∀ z, s z • x₀ = z}
 
-/-- **A continuous global section trivializes the orbit map.** Let `G` act on `X` with continuous
-orbit map `g ↦ g • x₀`, and let `s` be a continuous section of it defined on all of `X`. Then
-`g ↦ (g • x₀, s (g • x₀)⁻¹ * g)` is a homeomorphism `G ≃ₜ X × stabilizer G x₀`, with inverse
-`(z, h) ↦ s z * h`: the orbit map is a trivial principal bundle with fibre the stabilizer of `x₀`.
-This is the chart `TauCeti.orbitMapTrivialization` of `s` over all of `X`. -/
+/-- *A continuous global section trivializes the orbit map.* Let {lean}`G` act on {lean}`X` with
+continuous orbit map $`g \mapsto g \cdot x_0`, and let {lean}`s` be a continuous section of it
+defined on all of {lean}`X`. Then {lean}`fun g ↦ (g • x₀, (s (g • x₀))⁻¹ * g)` is a homeomorphism
+{lean}`G ≃ₜ X × stabilizer G x₀`, with inverse $`(z, h) \mapsto s(z) \cdot h`: the orbit map is a
+trivial principal bundle with fibre the stabilizer of {lean}`x₀`. This is the chart
+{name}`TauCeti.orbitMapTrivialization` of {lean}`s` over all of {lean}`X`. -/
 noncomputable def orbitMapHomeomorph (x₀ : X) (hx₀ : Continuous fun g : G ↦ g • x₀) (s : X → G)
     (hs : Continuous s) (hsec : ∀ z, s z • x₀ = z) : G ≃ₜ X × stabilizer G x₀ :=
   let e := orbitMapTrivialization x₀ hx₀ univ isOpen_univ s hs.continuousOn fun z _ ↦ hsec z
@@ -228,19 +239,19 @@ noncomputable def orbitMapHomeomorph (x₀ : X) (hx₀ : Continuous fun g : G �
     (by rw [e.source_eq, orbitMapTrivialization_baseSet, preimage_univ])
     (by rw [e.target_eq, orbitMapTrivialization_baseSet, univ_prod_univ])
 
-/-- The base coordinate of `orbitMapHomeomorph` is the orbit map. -/
+/-- The base coordinate of {name}`orbitMapHomeomorph` is the orbit map. -/
 @[simp]
 theorem orbitMapHomeomorph_apply_fst (g : G) :
     (orbitMapHomeomorph x₀ hx₀ s hs hsec g).1 = g • x₀ :=
   Trivialization.coe_fst' _ (by rw [orbitMapTrivialization_baseSet]; exact mem_univ _)
 
-/-- The fibre coordinate of `orbitMapHomeomorph` is `s (g • x₀)⁻¹ * g`. -/
+/-- The fibre coordinate of {name}`orbitMapHomeomorph` is {lean}`(s (g • x₀))⁻¹ * g`. -/
 @[simp]
 theorem coe_orbitMapHomeomorph_apply_snd (g : G) :
     ((orbitMapHomeomorph x₀ hx₀ s hs hsec g).2 : G) = (s (g • x₀))⁻¹ * g :=
   orbitMapTrivialization_fiberCoordinate (mem_univ _)
 
-/-- The inverse of `orbitMapHomeomorph` multiplies the section by the fibre coordinate. -/
+/-- The inverse of {name}`orbitMapHomeomorph` multiplies the section by the fibre coordinate. -/
 @[simp]
 theorem orbitMapHomeomorph_symm_apply (p : X × stabilizer G x₀) :
     (orbitMapHomeomorph x₀ hx₀ s hs hsec).symm p = s p.1 * p.2 :=
@@ -255,8 +266,9 @@ universe u
 variable {G X : Type u} [Group G] [TopologicalSpace G] [TopologicalSpace X] [MulAction G X]
   [ContinuousMul G] [ContinuousInv G] [ContinuousSMul G X]
 
-/-- If the orbit map `g ↦ g • x` has a continuous local section around every point, it is a Serre
-fibration, with fibre the stabilizer of `x`; the charts are `TauCeti.orbitMapTrivialization`. -/
+/-- If the orbit map $`g \mapsto g \cdot x` has a continuous local section around every point, it is
+a Serre fibration, with fibre the stabilizer of {lean}`x`; the charts are
+{name}`TauCeti.orbitMapTrivialization`. -/
 theorem orbitMap_mem_serreFibrations (x : X)
     (h : ∀ y : X, ∃ U : Set X, IsOpen U ∧ y ∈ U ∧ ∃ s : X → G, ContinuousOn s U ∧
       ∀ z ∈ U, s z • x = z) :
@@ -275,8 +287,8 @@ namespace ContinuousMap
 variable {G X : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [TopologicalSpace X]
   [MulAction G X]
 
-/-- Right translation by an element of the stabilizer of `x₀` does not change the orbit map
-`g ↦ g • x₀`. -/
+/-- Right translation by an element of the stabilizer of {lean}`x₀` does not change the orbit map
+$`g \mapsto g \cdot x_0`. -/
 theorem comp_mulRight_eq_of_mem_stabilizer {x₀ : X} (f : C(G, X)) (hf : ∀ g, f g = g • x₀)
     {h : G} (hh : h ∈ stabilizer G x₀) : f.comp (ContinuousMap.mulRight h) = f :=
   ContinuousMap.ext fun g ↦ by simp [hf, mul_smul, mem_stabilizer_iff.1 hh]
@@ -290,14 +302,15 @@ namespace TauCeti
 variable {G E X : Type*} [Group G] [MulAction G E] [MulAction G X] {p : E → X}
   {x : X} {U : Set X} {s : X → G}
 
-/-- Translating a point of the fibre over `x` by the local section lands over the point of `U`. -/
+/-- Translating a point of the fibre over {lean}`x` by the local section lands over the point of
+{lean}`U`. -/
 private theorem map_smul_eq_of_localSection (hp : ∀ (g : G) (e : E), p (g • e) = g • p e)
     (hsec : ∀ y ∈ U, s y • x = y) {y : X} (hy : y ∈ U) {e : E} (he : p e = x) :
     p (s y • e) = y := by
   rw [hp, he, hsec y hy]
 
-/-- The fiber coordinate of `equivariantLocalSectionTrivialization`: over `U` it is
-`s (p e)⁻¹ • e`, and elsewhere it is the given point `e₀` of the fibre. -/
+/-- The fiber coordinate of {forward}`equivariantLocalSectionTrivialization`: over {lean}`U` it is
+$`s (p e)^{-1} \cdot e`, and elsewhere it is the given point {lean}`e₀` of the fibre. -/
 private noncomputable def equivariantSectionFiber (hp : ∀ (g : G) (e : E), p (g • e) = g • p e)
     (U : Set X) (s : X → G) (hsec : ∀ y ∈ U, s y • x = y) (e₀ : {e : E // p e = x}) (e : E) :
     {e : E // p e = x} :=
@@ -314,12 +327,13 @@ private theorem coe_equivariantSectionFiber {hp : ∀ (g : G) (e : E), p (g • 
 variable [TopologicalSpace G] [ContinuousInv G] [TopologicalSpace E] [ContinuousSMul G E]
   [TopologicalSpace X]
 
-/-- Let `p : E → X` be a continuous `G`-equivariant map, and `s` a section of the orbit map
-`g ↦ g • x`, continuous on an open set `U`. Then `p` is trivial over `U` with fibre `p⁻¹ {x}`:
-the chart sends `e` over `U` to `(p e, s (p e)⁻¹ • e)`, and its inverse sends `(y, e)` to
-`s y • e`. The point `e₀` of the fibre is only used to make the chart total. This adapts the
-chart of `Subgroup.localSectionTrivializationOfCosetFibers` from right multiplication on a group
-to an action on `E`; see Steenrod, *The Topology of Fibre Bundles*, §7. -/
+/-- Let $`p : E \to X` be a continuous {lean}`G`-equivariant map, and {lean}`s` a section of the
+orbit map $`g \mapsto g \cdot x`, continuous on an open set {lean}`U`. Then {lean}`p` is trivial
+over {lean}`U` with fibre $`p^{-1}\{x\}`: the chart sends $`e` over {lean}`U` to
+$`(p e, s (p e)^{-1} \cdot e)`, and its inverse sends $`(y, e)` to $`s y \cdot e`. The point
+{lean}`e₀` of the fibre is only used to make the chart total. This adapts the chart of
+{name}`Subgroup.localSectionTrivializationOfCosetFibers` from right multiplication on a group to an
+action on {lean}`E`; see Steenrod, _The Topology of Fibre Bundles_, §7. -/
 noncomputable def equivariantLocalSectionTrivialization (p : E → X) (hpc : Continuous p)
     (hp : ∀ (g : G) (e : E), p (g • e) = g • p e) (x : X) (e₀ : {e : E // p e = x})
     (U : Set X) (hU : IsOpen U) (s : X → G) (hs : ContinuousOn s U)
@@ -359,21 +373,21 @@ variable {hpc : Continuous p} {hp : ∀ (g : G) (e : E), p (g • e) = g • p e
   {e₀ : {e : E // p e = x}} {hU : IsOpen U} {hs : ContinuousOn s U}
   {hsec : ∀ y ∈ U, s y • x = y}
 
-/-- The base of `equivariantLocalSectionTrivialization` is the domain of the local section. -/
+/-- The base of {name}`equivariantLocalSectionTrivialization` is the domain of the local section. -/
 @[simp]
 theorem equivariantLocalSectionTrivialization_baseSet :
     (equivariantLocalSectionTrivialization p hpc hp x e₀ U hU s hs hsec).baseSet = U :=
   (rfl)
 
-/-- On the chart source, the fiber coordinate of `equivariantLocalSectionTrivialization` is
-`s (p e)⁻¹ • e`. -/
+/-- On the chart source, the fiber coordinate of {name}`equivariantLocalSectionTrivialization` is
+$`s (p e)^{-1} \cdot e`. -/
 @[simp]
 theorem equivariantLocalSectionTrivialization_fiberCoordinate {e : E} (he : p e ∈ U) :
     ((equivariantLocalSectionTrivialization p hpc hp x e₀ U hU s hs hsec e).2 : E) =
       (s (p e))⁻¹ • e :=
   coe_equivariantSectionFiber (hp := hp) (hsec := hsec) he
 
-/-- The inverse of `equivariantLocalSectionTrivialization` translates a point of the fibre by
+/-- The inverse of {name}`equivariantLocalSectionTrivialization` translates a point of the fibre by
 the local section. -/
 @[simp]
 theorem equivariantLocalSectionTrivialization_symm_apply (q : X × {e : E // p e = x}) :

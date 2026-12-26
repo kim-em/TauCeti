@@ -9,10 +9,12 @@ public import Mathlib.Order.Filter.Prod
 public import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 public import Mathlib.Topology.UniformSpace.Cauchy
 
+set_option doc.verso true
+
 /-!
 # Limits of sums with independent indices
 
-In a complete uniform additive commutative group, convergence of `u a + v b` as the
+In a complete uniform additive commutative group, convergence of $`u(a) + v(b)` as the
 indices tend independently to nontrivial filters forces both summands to converge.
 This separates the two ends of an ordered series indexed by the integers.
 -/

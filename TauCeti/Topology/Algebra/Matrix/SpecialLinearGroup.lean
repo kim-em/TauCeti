@@ -12,44 +12,50 @@ public import TauCeti.Topology.MetricSpace.Polish.Matrix
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence in special linear groups
 
-The special linear group `SL(n, R)` carries the topology induced from the matrices, which is the
-product topology on the entries. So a sequence, or more generally a function along any filter,
-converges in `SL(n, R)` exactly when each of its entries converges. For the same reason `SL(n, R)`
-acts jointly continuously on column vectors, and it is second countable when `R` is; over a
-topological ring, so then is its quotient `PSL(n, R)`. Over a `T1` topological ring it is a closed
-subset of the matrices, so it is σ-compact, compact, locally compact, or Polish, when `R` is.
-Over any topological ring it is totally disconnected when `R` is. Over a ring without zero
-divisors its centre is finite, hence compact.
+The special linear group $`\operatorname{SL}(n, R)` carries the topology induced from the matrices,
+which is the product topology on the entries. So a sequence, or more generally a function along any
+filter, converges in $`\operatorname{SL}(n, R)` exactly when each of its entries converges. For the
+same reason $`\operatorname{SL}(n, R)` acts jointly continuously on column vectors, and it is second
+countable when $`R` is; over a topological ring, so then is its quotient
+$`\operatorname{PSL}(n, R)`. Over a $`T_1` topological ring it is a closed subset of the matrices,
+so it is σ-compact, compact, locally compact, or Polish, when $`R` is. Over any topological ring it
+is totally disconnected when $`R` is. Over a ring without zero divisors its centre is finite, hence
+compact.
 
 ## Main results
 
-* `RingHom.discreteTopology_range_specialLinearGroup_map`: a ring homomorphism with discrete
-  range induces a map of special linear groups with discrete range.
-* `Matrix.SpecialLinearGroup.tendsto_iff_tendsto_apply`: convergence in `SL(n, R)` is entrywise
-  convergence.
-* `Matrix.SpecialLinearGroup.instContinuousSMulVec`: `SL(n, R)` acts jointly continuously on
-  column vectors.
-* `Matrix.SpecialLinearGroup.instSigmaCompactSpace`: over a σ-compact `T1` topological ring,
-  `SL(n, R)` is σ-compact.
-* `Matrix.SpecialLinearGroup.instCompactSpace`: over a compact `T1` topological ring, `SL(n, R)`
-  is compact.
-* `Matrix.SpecialLinearGroup.instLocallyCompactSpace`: over a locally compact `T1` topological
-  ring, `SL(n, R)` is locally compact.
-* `Matrix.SpecialLinearGroup.instTotallyDisconnectedSpace`: over a totally disconnected ring,
-  `SL(n, R)` is totally disconnected.
-* `Matrix.SpecialLinearGroup.instPolishSpace`: over a Polish topological ring, `SL(n, R)` is
-  Polish.
-* `Matrix.SpecialLinearGroup.isCompact_center`: over a ring without zero divisors, the centre of
-  `SL(n, R)` is compact.
-* `Matrix.SpecialLinearGroup.instSecondCountableTopology`: over a second-countable ring,
-  `SL(n, R)` is second countable, and hence so is its quotient `PSL(n, R)`.
-* `Matrix.SpecialLinearGroup.exists_tendsto_dilation_conj`: a sequence in `SL(2, ℝ)` whose first
-  diagonal entry converges to that of a diagonal matrix `D`, and whose off-diagonal products tend
-  to `0`, converges to `D` after conjugating each term by a suitable power of a dilation.
+* {forward}`RingHom.discreteTopology_range_specialLinearGroup_map`: a ring homomorphism with
+  discrete range induces a map of special linear groups with discrete range.
+* {forward}`Matrix.SpecialLinearGroup.tendsto_iff_tendsto_apply`: convergence in
+  $`\operatorname{SL}(n, R)` is entrywise convergence.
+* {forward}`Matrix.SpecialLinearGroup.instContinuousSMulVec`: $`\operatorname{SL}(n, R)` acts
+  jointly continuously on column vectors.
+* {forward}`Matrix.SpecialLinearGroup.instSigmaCompactSpace`: over a σ-compact $`T_1` topological
+  ring, $`\operatorname{SL}(n, R)` is σ-compact.
+* {forward}`Matrix.SpecialLinearGroup.instCompactSpace`: over a compact $`T_1` topological ring,
+  $`\operatorname{SL}(n, R)` is compact.
+* {forward}`Matrix.SpecialLinearGroup.instLocallyCompactSpace`: over a locally compact $`T_1`
+  topological ring, $`\operatorname{SL}(n, R)` is locally compact.
+* {forward}`Matrix.SpecialLinearGroup.instTotallyDisconnectedSpace`: over a totally disconnected
+  ring, $`\operatorname{SL}(n, R)` is totally disconnected.
+* {forward}`Matrix.SpecialLinearGroup.instPolishSpace`: over a Polish topological ring,
+  $`\operatorname{SL}(n, R)` is Polish.
+* {forward}`Matrix.SpecialLinearGroup.isCompact_center`: over a ring without zero divisors, the
+  centre of $`\operatorname{SL}(n, R)` is compact.
+* {forward}`Matrix.SpecialLinearGroup.instSecondCountableTopology`: over a second-countable ring,
+  $`\operatorname{SL}(n, R)` is second countable, and hence so is its quotient
+  $`\operatorname{PSL}(n, R)`.
+* {forward}`Matrix.SpecialLinearGroup.exists_tendsto_dilation_conj`: a sequence in
+  $`\operatorname{SL}(2, \mathbb{R})` whose first diagonal entry converges to that of a diagonal
+  matrix $`D`, and whose off-diagonal products tend to $`0`, converges to $`D` after conjugating
+  each term by a suitable power of a dilation.
 -/
 
 public section
@@ -57,8 +63,8 @@ public section
 open Filter Topology
 open scoped MatrixGroups
 
-/-- If the range of `f` is discrete in `S`, then the image of scalar extension
-from `SL(n, R)` to `SL(n, S)` is discrete. -/
+/-- If the range of {lean}`f` is discrete in {lean}`S`, then the image of scalar extension
+from $`\operatorname{SL}(n, R)` to $`\operatorname{SL}(n, S)` is discrete. -/
 theorem RingHom.discreteTopology_range_specialLinearGroup_map
     {n R S : Type*} [Fintype n] [DecidableEq n] [CommRing R] [CommRing S] [TopologicalSpace S]
     (f : R →+* S) (hf : DiscreteTopology (Set.range f)) :
@@ -82,70 +88,72 @@ namespace Matrix.SpecialLinearGroup
 
 variable {n R α : Type*} [Fintype n] [DecidableEq n] [CommRing R] [TopologicalSpace R]
 
-/-- Convergence in `SL(n, R)` is entrywise convergence. -/
+/-- Convergence in $`\operatorname{SL}(n, R)` is entrywise convergence. -/
 theorem tendsto_iff_tendsto_apply {l : Filter α} {M : α → SpecialLinearGroup n R}
     {D : SpecialLinearGroup n R} :
     Tendsto M l (𝓝 D) ↔ ∀ i j, Tendsto (fun x ↦ M x i j) l (𝓝 (D i j)) := by
   exact (IsInducing.subtypeVal (t := {A : Matrix n n R | A.det = 1})).tendsto_nhds_iff.trans
     Matrix.tendsto_iff_tendsto_apply
 
-/-- When addition and multiplication are continuous on `R`, `SL(n, R)` acts jointly continuously
-on column vectors, by restricting the action of all square matrices. -/
+/-- When addition and multiplication are continuous on {lean}`R`, $`\operatorname{SL}(n, R)` acts
+jointly continuously on column vectors, by restricting the action of all square matrices. -/
 instance instContinuousSMulVec [ContinuousAdd R] [ContinuousMul R] :
     ContinuousSMul (SpecialLinearGroup n R) (n → R) :=
   IsInducing.id.continuousSMul (M := Matrix n n R) continuous_subtypeVal
     (SpecialLinearGroup.smul_def _ _)
 
-/-- Over a σ-compact `T1` topological ring, `SL(n, R)` is σ-compact, as a closed subset of the
-σ-compact space of matrices. -/
+/-- Over a σ-compact $`T_1` topological ring, $`\operatorname{SL}(n, R)` is σ-compact, as a closed
+subset of the σ-compact space of matrices. -/
 instance instSigmaCompactSpace [IsTopologicalRing R] [T1Space R] [SigmaCompactSpace R] :
     SigmaCompactSpace (SpecialLinearGroup n R) :=
   isClosedEmbedding_val.sigmaCompactSpace
 
-/-- Over a compact `T1` topological ring, `SL(n, R)` is compact, as a closed subset of the compact
-space of matrices. -/
+/-- Over a compact $`T_1` topological ring, $`\operatorname{SL}(n, R)` is compact, as a closed
+subset of the compact space of matrices. -/
 instance instCompactSpace [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
     CompactSpace (SpecialLinearGroup n R) :=
   isClosedEmbedding_val.compactSpace
 
-/-- Over a locally compact `T1` topological ring, `SL(n, R)` is locally compact, as a closed
-subset of the locally compact space of matrices. -/
+/-- Over a locally compact $`T_1` topological ring, $`\operatorname{SL}(n, R)` is locally compact,
+as a closed subset of the locally compact space of matrices. -/
 instance instLocallyCompactSpace [IsTopologicalRing R] [T1Space R] [LocallyCompactSpace R] :
     LocallyCompactSpace (SpecialLinearGroup n R) :=
   isClosedEmbedding_val.locallyCompactSpace
 
-/-- Over a totally disconnected ring, `SL(n, R)` is totally disconnected, as a subspace of the
-totally disconnected space of matrices. -/
+/-- Over a totally disconnected ring, $`\operatorname{SL}(n, R)` is totally disconnected, as a
+subspace of the totally disconnected space of matrices. -/
 instance instTotallyDisconnectedSpace [TotallyDisconnectedSpace R] :
     TotallyDisconnectedSpace (SpecialLinearGroup n R) :=
   inferInstanceAs (TotallyDisconnectedSpace {A : Matrix n n R // A.det = 1})
 
-/-- Over a Polish topological ring, `SL(n, R)` is a Polish space, as a closed subset of the Polish
-space of matrices. -/
+/-- Over a Polish topological ring, $`\operatorname{SL}(n, R)` is a Polish space, as a closed subset
+of the Polish space of matrices. -/
 instance instPolishSpace [IsTopologicalRing R] [PolishSpace R] :
     PolishSpace (SpecialLinearGroup n R) :=
   isClosedEmbedding_val.polishSpace
 
-/-- Over a ring without zero divisors, the centre of `SL(n, R)` is compact, since it is finite
-(`Matrix.SpecialLinearGroup.finite_center`). -/
+/-- Over a ring without zero divisors, the centre of $`\operatorname{SL}(n, R)` is compact, since it
+is finite ({name}`Matrix.SpecialLinearGroup.finite_center`). -/
 theorem isCompact_center [NoZeroDivisors R] :
     IsCompact (Subgroup.center (SpecialLinearGroup n R) : Set (SpecialLinearGroup n R)) :=
   (Set.finite_coe_iff.mp finite_center).isCompact
 
-/-- Over a second-countable ring, `SL(n, R)` is second countable, as a subspace of the
-second-countable space of matrices.
+/-- Over a second-countable ring, $`\operatorname{SL}(n, R)` is second countable, as a subspace of
+the second-countable space of matrices.
 
-Over a topological ring, `PSL(n, R)` is the quotient of `SL(n, R)` by its centre, so it is then
-second countable as well, by `QuotientGroup.instSecondCountableTopology`; in particular `SL(2, ℝ)`
-and `PSL(2, ℝ)` are second countable. -/
+Over a topological ring, $`\operatorname{PSL}(n, R)` is the quotient of $`\operatorname{SL}(n, R)`
+by its centre, so it is then second countable as well, by
+{name}`QuotientGroup.instSecondCountableTopology`; in particular $`\operatorname{SL}(2, \mathbb{R})`
+and $`\operatorname{PSL}(2, \mathbb{R})` are second countable. -/
 instance instSecondCountableTopology [SecondCountableTopology R] :
     SecondCountableTopology (SpecialLinearGroup n R) :=
   (IsInducing.subtypeVal (t := {A : Matrix n n R | A.det = 1})).secondCountableTopology
 
-/-- If the first diagonal entry of a sequence of matrices of `SL(2, ℝ)` converges to that of a
-diagonal matrix `D` and the products of its off-diagonal entries tend to `0`, then conjugating each
-term by a suitable power of `dilation s`, `s > 0`, gives a sequence converging to `D`. The other
-diagonal entry then converges too, by the determinant. -/
+/-- If the first diagonal entry of a sequence of matrices of $`\operatorname{SL}(2, \mathbb{R})`
+converges to that of a diagonal matrix {lean}`D` and the products of its off-diagonal entries tend
+to $`0`, then conjugating each term by a suitable power of {lean}`dilation s`, $`s > 0`, gives a
+sequence converging to {lean}`D`. The other diagonal entry then converges too, by the determinant.
+-/
 theorem exists_tendsto_dilation_conj {s : ℝ} (hs : 0 < s) {M : ℕ → SL(2, ℝ)} {D : SL(2, ℝ)}
     (h00 : Tendsto (fun n ↦ M n 0 0) atTop (𝓝 (D 0 0))) (hD01 : D 0 1 = 0) (hD10 : D 1 0 = 0)
     (hβ : Tendsto (fun n ↦ M n 0 1 * M n 1 0) atTop (𝓝 0)) :

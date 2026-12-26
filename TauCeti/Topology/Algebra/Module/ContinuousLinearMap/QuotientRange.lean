@@ -8,29 +8,32 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient coordinates from a complementary parametrization
 
-If `A.coprod B` is invertible, every ambient vector has a unique decomposition
-`A u + B w`. The second coordinate identifies the quotient by `range A` with the
-fixed parameter space of `B`. In particular, when `A` varies and `B` stays fixed,
-the quotient coordinates are read off from the inverse of a family of operators
-between fixed spaces. Ambient maps carrying one range into another induce coordinate
-changes satisfying the cocycle law; ambient equivalences preserving the ranges give
-invertible changes. This is useful for local coordinates on normal bundles.
+If {name}`ContinuousLinearMap.coprod` of $`A` and $`B` is invertible, every ambient vector has a
+unique decomposition $`A(u) + B(w)`. The second coordinate identifies the quotient by
+$`\operatorname{range}(A)` with the fixed parameter space of $`B`. In particular, when $`A` varies
+and $`B` stays fixed, the quotient coordinates are read off from the inverse of a family of
+operators between fixed spaces. Ambient maps carrying one range into another induce coordinate
+changes satisfying the cocycle law; ambient equivalences preserving the ranges give invertible
+changes. This is useful for local coordinates on normal bundles.
 
 The construction uses Mathlib's total continuous-linear inverse and continuous
 quotient lift. No norm, completeness, or choice of an inner product is required. The
 coordinates and their coordinate changes only need a semiring; the identification with
 the quotient needs a ring.
 
-The related `ContinuousLinearMap.isInvertible_prod_mkQL` starts from an operator whose
-restriction to a submodule `S` is invertible: pairing the operator with the quotient map
-identifies the ambient space with the product of the operator codomain and the quotient by `S`.
-Its inverse is described by `ContinuousLinearMap.inverse_prod_mkQL_apply`.
+The related {forward}`ContinuousLinearMap.isInvertible_prod_mkQL` starts from an operator whose
+restriction to a submodule $`S` is invertible: pairing the operator with the quotient map
+identifies the ambient space with the product of the operator codomain and the quotient by $`S`.
+Its inverse is described by {forward}`ContinuousLinearMap.inverse_prod_mkQL_apply`.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 the normal-bundle construction preceding Theorem 6.24.
 -/
 
@@ -46,7 +49,7 @@ variable {R E F G : Type*} [Semiring R]
   [TopologicalSpace G] [AddCommMonoid G] [Module R G]
   {A : E →L[R] F} {B : G →L[R] F}
 
-/-- The complementary coordinate of an ambient vector in the decomposition `A u + B w`.
+/-- The complementary coordinate of an ambient vector in the decomposition $`A(u) + B(w)`.
 It is zero when the coproduct is not invertible. -/
 noncomputable def quotientRangeCoordinate (A : E →L[R] F) (B : G →L[R] F) : F →L[R] G :=
   snd R E G ∘L (A.coprod B).inverse
@@ -107,9 +110,9 @@ theorem sub_apply_quotientRangeCoordinate_mem_range (h : (A.coprod B).IsInvertib
   obtain ⟨u, hu⟩ := exists_apply_add_apply_quotientRangeCoordinate_eq h y
   exact ⟨u, eq_sub_of_add_eq hu⟩
 
-/-- The quotient of the ambient space by `range A`, parametrized by a fixed complementary
-map `B`. The forward map takes complementary coordinates and the inverse takes the class
-of `B w`. -/
+/-- The quotient of the ambient space by $`\operatorname{range}(A)`, parametrized by a fixed
+complementary map {lean}`B`. The forward map takes complementary coordinates and the inverse takes
+the class of $`B(w)`. -/
 noncomputable def quotientRangeEquiv (A : E →L[R] F) (B : G →L[R] F)
     (h : (A.coprod B).IsInvertible) : (F ⧸ A.range) ≃L[R] G :=
   ContinuousLinearEquiv.ofContinuousLinearMap
@@ -152,7 +155,7 @@ theorem prod_mkQL_add_of_mem {w : X} (hw : w ∈ S) (φ : X) :
     (Submodule.Quotient.mk_eq_zero S).2 hw]
 
 /-- If a continuous linear map restricts to a continuous linear isomorphism from a submodule
-`S` onto its codomain, its product with the quotient map by `S` is invertible. -/
+{lean}`S` onto its codomain, its product with the quotient map by {lean}`S` is invertible. -/
 theorem isInvertible_prod_mkQL (hL : (L ∘L S.subtypeL).IsInvertible) :
     (L.prod S.mkQL).IsInvertible := by
   let B : Y →L[𝕜] X := S.subtypeL ∘L (L ∘L S.subtypeL).inverse
@@ -183,8 +186,8 @@ theorem isInvertible_prod_mkQL (hL : (L ∘L S.subtypeL).IsInvertible) :
   have h := congrArg (fun A : X →L[𝕜] X ↦ A x) hleft
   exact congrArg (L.prod S.mkQL) h
 
-/-- The inverse of `v ↦ (L v, [v])` sends `(f, [φ])` to `φ + w`, where `w ∈ S` is the solution of
-`L w = f - L φ`. -/
+/-- The inverse of $`v \mapsto (L v, [v])` sends $`(f, [\varphi])` to $`\varphi + w`, where
+$`w \in S` is the solution of $`L w = f - L \varphi`. -/
 theorem inverse_prod_mkQL_apply (hL : (L ∘L S.subtypeL).IsInvertible) (f : Y) (φ : X) :
     (L.prod S.mkQL).inverse (f, S.mkQL φ) = φ + ((L ∘L S.subtypeL).inverse (f - L φ) : X) := by
   rw [(isInvertible_prod_mkQL hL).inverse_apply_eq]
@@ -228,7 +231,7 @@ change its coordinates after an ambient map carrying the first tangent range int
   · simp [quotientRangeCoordinate_of_not_isInvertible hB']
 
 /-- Changing complementary representatives preserves all quotient coordinates.
-This identifies the transition from the `B` coordinates to the `C` coordinates. -/
+This identifies the transition from the {lean}`B` coordinates to the {lean}`C` coordinates. -/
 @[simp] theorem quotientRangeCoordinate_comp_quotientRangeCoordinate
     (hB : (A.coprod B).IsInvertible) :
     (A.quotientRangeCoordinate C ∘L B) ∘L A.quotientRangeCoordinate B =

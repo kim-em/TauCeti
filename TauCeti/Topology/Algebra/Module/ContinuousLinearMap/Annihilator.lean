@@ -8,23 +8,26 @@ module
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # Continuous linear maps into rings acting on modules
 
-Let `F : E →L[R] A` be a family of operators on `M` and `I` an ideal of `R` killing `M`.
-If the annihilator of `M` in `A` is closed, then `F x` acts by zero for every `x` in the
-closure of `I • E`. This permits descent to parameter fibers without a topology on `M`.
-This is a closed-annihilator analogue of Tau Ceti's `LinearMap.map_eq_zero_of_mem_ker_smul_top`.
-The underlying ideal-multiple results are Mathlib's `Submodule.smul_top_le_comap_smul_top`
-and `Submodule.le_annihilator_iff`.
+Let $`F`, a continuous $`R`-linear map from $`E` to $`A`, be a family of operators on $`M` and $`I`
+an ideal of $`R` killing $`M`. If the annihilator of $`M` in $`A` is closed, then $`F(x)` acts by
+zero for every $`x` in the closure of $`I \cdot E`. This permits descent to parameter fibers without
+a topology on $`M`. This is a closed-annihilator analogue of Tau Ceti's
+{name (scope := "TauCeti.Algebra.Module.LinearMap.CompHom")}`LinearMap.map_eq_zero_of_mem_ker_smul_top`.
+The underlying ideal-multiple results are Mathlib's {name}`Submodule.smul_top_le_comap_smul_top` and
+{name}`Submodule.le_annihilator_iff`.
 -/
 
 public section
 
 namespace ContinuousLinearMap
 
-/-- A continuous linear map sends the closed span of multiples by an ideal annihilating `M`
-into the annihilator of `M` in the target ring, provided that annihilator is closed. -/
+/-- A continuous linear map sends the closed span of multiples by an ideal annihilating {lean}`M`
+into the annihilator of {lean}`M` in the target ring, provided that annihilator is closed. -/
 theorem apply_mem_annihilator_of_mem_closure_smul_top
     {R A E M : Type*} [Semiring R] [Semiring A] [Module R A]
     [AddCommMonoid E] [Module R E] [TopologicalSpace E] [TopologicalSpace A]

@@ -7,40 +7,53 @@ module
 
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Automorphism
 public import TauCeti.Topology.Algebra.Group.Profinite.Free.Peripheral.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The peripheral automorphism group and its exponent character
 
-The continuous automorphisms preserving every peripheral conjugacy class up to a common
-unit power form a subgroup `peripheralAut`. This construction applies to any finite family
-in a pro-`p` group, including its cusp. Composition multiplies the exponents and inversion
-inverts them.
+The continuous automorphisms preserving every peripheral conjugacy class up to a common unit power
+form a subgroup {forward (full := TauCeti.Peripheral.peripheralAut)}`peripheralAut`. This
+construction applies to any finite family in a pro-$`p` group, including its cusp. Composition
+multiplies the exponents and inversion inverts them.
 
-For a marked free pro-`p` group of positive rank, the exponent is uniquely determined and
-defines the homomorphism `exponent` to `ℤ_[p]ˣ`. The peripheral-power theorem makes this
-character surjective. Its kernel consists precisely of the automorphisms preserving each
-peripheral conjugacy class without a power; in particular, it contains the inner
-automorphisms. This character is the algebraic input to studying peripheral automorphisms
+For a marked free pro-$`p` group of positive rank, the exponent is uniquely determined and defines
+the homomorphism {forward (full := TauCeti.Peripheral.exponent)}`exponent` to $`\mathbb{Z}_p^x`. The
+peripheral-power theorem makes this character surjective. Its kernel consists precisely of the
+automorphisms preserving each peripheral conjugacy class without a power; in particular, it contains
+the inner automorphisms. This character is the algebraic input to studying peripheral automorphisms
 as a topological group and splitting their exponent over principal units.
 
 ## Main results
 
-* `IsPeripheralAut.mul`, `IsPeripheralAut.inv`: the laws for peripheral exponents.
-* `mem_peripheralAut_iff`: membership is the existence of a peripheral exponent.
-* `peripheralAut_le_peripheralPermAut`: peripheral automorphisms are peripheral up to the
-  trivial permutation.
-* `exponent_eq_iff`: the exponent character is characterized by the peripheral predicate.
-* `exponent_surjective`: every unit occurs as an exponent.
-* `mem_ker_exponent_iff`: the kernel is the exponent-one part.
-* `exponent_conj`: inner automorphisms have exponent one.
-* `permData_inclusion`, `permData_fst_eq_one_iff`: in rank at least two, a peripheral automorphism
-  has permutation data `(1, exponent φ)`, and the trivial permutation characterizes
-  `peripheralAut` inside `peripheralPermAut`.
+* {forward (full := TauCeti.Peripheral.IsPeripheralAut.mul)}`IsPeripheralAut.mul`,
+  {forward (full := TauCeti.Peripheral.IsPeripheralAut.inv)}`IsPeripheralAut.inv`: the laws for
+  peripheral exponents.
+* {forward (full := TauCeti.Peripheral.mem_peripheralAut_iff)}`mem_peripheralAut_iff`: membership is
+  the existence of a peripheral exponent.
+* {forward (full := TauCeti.Peripheral.peripheralAut_le_peripheralPermAut)}`peripheralAut_le_peripheralPermAut`:
+  peripheral automorphisms are peripheral up to the trivial permutation.
+* {forward (full := TauCeti.Peripheral.exponent_eq_iff)}`exponent_eq_iff`: the exponent character is
+  characterized by the peripheral predicate.
+* {forward (full := TauCeti.Peripheral.exponent_surjective)}`exponent_surjective`: every unit occurs
+  as an exponent.
+* {forward (full := TauCeti.Peripheral.mem_ker_exponent_iff)}`mem_ker_exponent_iff`: the kernel is
+  the exponent-one part.
+* {forward (full := TauCeti.Peripheral.exponent_conj)}`exponent_conj`: inner automorphisms have
+  exponent one.
+* {forward (full := TauCeti.Peripheral.permData_inclusion)}`permData_inclusion`,
+  {forward (full := TauCeti.Peripheral.permData_fst_eq_one_iff)}`permData_fst_eq_one_iff`: in rank
+  at least two, a peripheral automorphism has permutation data
+  $`(1, \operatorname{exponent}(\varphi))`, and the trivial permutation characterizes
+  {forward (full := TauCeti.Peripheral.peripheralAut)}`peripheralAut` inside
+  {name (full := TauCeti.Peripheral.peripheralPermAut)}`peripheralPermAut`.
 
 ## References
 
 * Y. Ihara, "Braids, Galois groups, and some arithmetic functions", Proc. ICM Kyoto 1990,
-  99–120, for peripheral automorphisms of free pro-`p` groups and their common exponent.
+  99–120, for peripheral automorphisms of free pro-$`p` groups and their common exponent.
 -/
 
 public section
@@ -67,7 +80,7 @@ theorem IsPeripheralAut.inv (hφ : IsPeripheralAut hF x u φ) :
   rw [← isPeripheralPermAut_one_iff] at hφ ⊢
   simpa only [inv_one] using hφ.inv
 
-/-- The continuous automorphisms peripheral for `x` with some common unit exponent. -/
+/-- The continuous automorphisms peripheral for {lean}`x` with some common unit exponent. -/
 def peripheralAut (hF : IsProP p F) (x : Fin r → F) : Subgroup (ContinuousAut F) where
   carrier := {φ | ∃ u : ℤ_[p]ˣ, IsPeripheralAut hF x u φ}
   one_mem' := ⟨1, isPeripheralAut_one hF x⟩
@@ -111,7 +124,7 @@ section Exponent
 variable (hF : IsProP p F) (e : F ≃ₜ* freeProP p (Fin r)) (hr : 0 < r)
 
 /-- The unique common unit exponent of a peripheral automorphism of a marked free
-pro-`p` group of positive rank. -/
+pro-{lean}`p` group of positive rank. -/
 noncomputable def exponent : peripheralAut hF (basis e) →* ℤ_[p]ˣ where
   toFun φ := Classical.choose φ.property
   map_one' := (Classical.choose_spec
@@ -125,8 +138,8 @@ theorem isPeripheralAut_exponent (φ : peripheralAut hF (basis e)) :
     IsPeripheralAut hF (basis e) (exponent hF e hr φ) φ :=
   Classical.choose_spec φ.property
 
-/-- The exponent of a peripheral automorphism is `u` exactly when it is peripheral of
-exponent `u`. -/
+/-- The exponent of a peripheral automorphism is {lean}`u` exactly when it is peripheral of
+exponent {lean}`u`. -/
 @[simp]
 theorem exponent_eq_iff (φ : peripheralAut hF (basis e)) (u : ℤ_[p]ˣ) :
     exponent hF e hr φ = u ↔ IsPeripheralAut hF (basis e) u φ := by
@@ -136,7 +149,7 @@ theorem exponent_eq_iff (φ : peripheralAut hF (basis e)) (u : ℤ_[p]ˣ) :
     exact isPeripheralAut_exponent hF e hr φ
   · exact (isPeripheralAut_exponent hF e hr φ).exponent_unique hr
 
-/-- Every unit of `ℤ_[p]` is an exponent of a peripheral automorphism. -/
+/-- Every unit of $`\mathbb{Z}_p` is an exponent of a peripheral automorphism. -/
 theorem exponent_surjective : Function.Surjective (exponent hF e hr) := by
   intro u
   obtain ⟨φ, hφ⟩ := exists_isPeripheralAut hF e u

@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.Order.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving a short time along a direction
 
-In a topological module `E` over a topological semiring `R` (more generally, whenever
-`0 • w = 0`, scalar multiplication is continuous and addition is continuous in each argument), the
-point `b + t • w` tends to `b` as `t` tends to `0`, also within any set of times such as
-`Set.Ioi 0`. This is the limit used to approach a point along a ray: a function continuous at `c`
-which takes a constant value at the points `c + t • d`, `t > 0`, takes it at `c` too
-(`TauCeti.eq_of_continuousAt_of_add_smul`). Over a linearly ordered
-semiring with the order topology, every short enough initial segment `[0, σ] • w` of the ray along
-`w` lies in a given neighbourhood of `0` (`TauCeti.eventually_nhdsGT_forall_Icc_smul_mem`).
+In a topological module $`E` over a topological semiring $`R` (more generally, whenever
+$`0 \cdot w = 0`, scalar multiplication is continuous and addition is continuous in each argument),
+the point $`b + t \cdot w` tends to $`b` as $`t` tends to $`0`, also within any set of times such as
+{lean}`Set.Ioi 0`. This is the limit used to approach a point along a ray: a function continuous at
+$`c` which takes a constant value at the points $`c + t \cdot d`, $`t > 0`, takes it at $`c` too
+({forward}`TauCeti.eq_of_continuousAt_of_add_smul`). Over a linearly ordered semiring with the order
+topology, every short enough initial segment $`[0, \sigma] \cdot w` of the ray along $`w` lies in a
+given neighbourhood of $`0` ({forward}`TauCeti.eventually_nhdsGT_forall_Icc_smul_mem`).
 
-Rescaling a plane by `v ↦ c + ε • v` and then again at a point `w₀` of it, by centres `w → w₀`,
-gives composed centres `c + ε • w` with the same limit as `c + ε • w₀`, along convergent scales `ε`
-(`TauCeti.tendsto_add_smul_of_tendsto_add_smul`).
+Rescaling a plane by $`v \mapsto c + \varepsilon \cdot v` and then again at a point $`w_0` of it, by
+centres $`w \to w_0`, gives composed centres $`c + \varepsilon \cdot w` with the same limit as
+$`c + \varepsilon \cdot w_0`, along convergent scales $`\varepsilon`
+({forward}`TauCeti.tendsto_add_smul_of_tendsto_add_smul`).
 -/
 
 public section
@@ -31,8 +35,8 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- Moving from `b` in the direction `w` for a short time, taken in any set `s` of times, stays
-close to `b`. -/
+/-- Moving from {lean}`b` in the direction {lean}`w` for a short time, taken in any set {lean}`s` of
+times, stays close to {lean}`b`. -/
 theorem tendsto_add_smul_nhdsWithin_zero {R E : Type*} [Zero R] [TopologicalSpace R]
     [AddZeroClass E] [TopologicalSpace E] [SeparatelyContinuousAdd E] [SMulWithZero R E]
     [ContinuousSMul R E]
@@ -43,8 +47,9 @@ theorem tendsto_add_smul_nhdsWithin_zero {R E : Type*} [Zero R] [TopologicalSpac
     simpa [Function.comp_def] using
       ((SeparatelyContinuousAdd.continuous_const_add (a := b)).tendsto 0).comp h
 
-/-- **Limits along a ray.** A function `g` continuous at `c` which equals `a` at the points near `c`
-satisfying `P` equals `a` at `c`, provided the points `c + t • d` satisfy `P` for every `t > 0`. -/
+/-- *Limits along a ray.* A function {lean}`g` continuous at {lean}`c` which equals {lean}`a` at the
+points near {lean}`c` satisfying {lean}`P` equals {lean}`a` at {lean}`c`, provided the points
+$`c + t \cdot d` satisfy {lean}`P` for every $`t > 0`. -/
 theorem eq_of_continuousAt_of_add_smul {R E Y : Type*} [Zero R] [Preorder R] [TopologicalSpace R]
     [(𝓝[>] (0 : R)).NeBot] [AddZeroClass E] [TopologicalSpace E] [SeparatelyContinuousAdd E]
     [SMulWithZero R E] [ContinuousSMul R E] [TopologicalSpace Y] [T2Space Y] {g : E → Y}
@@ -55,8 +60,8 @@ theorem eq_of_continuousAt_of_add_smul {R E Y : Type*} [Zero R] [Preorder R] [To
   filter_upwards [hγ.eventually hP, self_mem_nhdsWithin] with t ht ht0
   exact (ht (hd t ht0)).symm
 
-/-- For a neighbourhood `s` of `0`, every short enough initial segment `[0, σ] • w` of the ray
-along `w` lies in `s`. -/
+/-- For a neighbourhood {lean}`s` of $`0`, every short enough initial segment $`[0, \sigma] \cdot w`
+of the ray along {lean}`w` lies in {lean}`s`. -/
 theorem eventually_nhdsGT_forall_Icc_smul_mem {R E : Type*} [Semiring R] [LinearOrder R]
     [NoMaxOrder R] [TopologicalSpace R] [OrderTopology R] [AddCommMonoid E] [TopologicalSpace E]
     [Module R E] [ContinuousSMul R E] {s : Set E} (hs : s ∈ 𝓝 (0 : E)) (w : E) :
@@ -67,9 +72,10 @@ theorem eventually_nhdsGT_forall_Icc_smul_mem {R E : Type*} [Semiring R] [Linear
   filter_upwards [Ioo_mem_nhdsGT hb] with σ hσ τ hτ
   exact hbs ⟨hτ.1, hτ.2.trans_lt hσ.2⟩
 
-/-- **Composed centres.** Along scales `ε → ε₀`, centres `c` with `c + ε • w₀ → z₀` and points
-`w → w₀`, the composed centres `c + ε • w` tend to `z₀`. These are the centres of a rescaling at the
-point `w₀` of a plane already rescaled by `v ↦ c + ε • v`. -/
+/-- *Composed centres.* Along scales $`\varepsilon \to \varepsilon_0`, centres {lean}`c` with
+$`c + \varepsilon \cdot w_0 \to z_0` and points $`w \to w_0`, the composed centres
+$`c + \varepsilon \cdot w` tend to {lean}`z₀`. These are the centres of a rescaling at the point
+{lean}`w₀` of a plane already rescaled by $`v \mapsto c + \varepsilon \cdot v`. -/
 theorem tendsto_add_smul_of_tendsto_add_smul {R E ι : Type*} [Ring R] [TopologicalSpace R]
     [AddCommGroup E] [TopologicalSpace E] [IsTopologicalAddGroup E] [Module R E]
     [ContinuousSMul R E] {l : Filter ι} {ε : ι → R} {c w : ι → E} {z₀ w₀ : E} {ε₀ : R}
@@ -80,8 +86,8 @@ theorem tendsto_add_smul_of_tendsto_add_smul {R E ι : Type*} [Ring R] [Topologi
   rw [sub_self, smul_zero, add_zero] at h
   exact h.congr fun n ↦ by rw [smul_sub, add_add_sub_cancel]
 
-/-- A curve `c` with `(c s - x) / s → d` as `s → 0⁺` tends to `x`, since
-`c s - x = s • ((c s - x) / s)`. -/
+/-- A curve {lean}`c` with $`(c s - x) / s \to d` as $`s \to 0^+` tends to {lean}`x`, since
+$`c s - x = s \cdot ((c s - x) / s)`. -/
 theorem tendsto_of_tendsto_inv_smul_sub {𝕜 V : Type*} [DivisionRing 𝕜] [PartialOrder 𝕜]
     [TopologicalSpace 𝕜] [AddCommGroup V] [TopologicalSpace V] [ContinuousAdd V] [Module 𝕜 V]
     [ContinuousSMul 𝕜 V] {c : 𝕜 → V} {x d : V}

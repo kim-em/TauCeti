@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 public import TauCeti.Topology.Semicontinuity.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak lower semicontinuity
 
-This module proves ambient sequential weak closedness of sublevels `{u ∈ S | E u ≤ b}` of a
-sequentially weakly lower semicontinuous function on a sequentially weakly closed set
-(`TauCeti.isSeqClosed_toWeakSpace_sublevel`).
+This module proves ambient sequential weak closedness of sublevels $`\{u \in S \mid E(u) \le b\}` of
+a sequentially weakly lower semicontinuous function on a sequentially weakly closed set
+({forward}`TauCeti.isSeqClosed_toWeakSpace_sublevel`).
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace TauCeti
 variable {𝕜 V : Type*} [CommSemiring 𝕜] [TopologicalSpace 𝕜] [ContinuousAdd 𝕜]
   [ContinuousConstSMul 𝕜 𝕜] [AddCommMonoid V] [Module 𝕜 V] [TopologicalSpace V]
 
-/-- On a sequentially weakly closed set `S`, every sublevel `{u ∈ S | E u ≤ b}` of a
-sequentially weakly lower semicontinuous function `E` is sequentially weakly closed. -/
+/-- On a sequentially weakly closed set {lean}`S`, every sublevel {lean}`{u ∈ S | E u ≤ b}` of a
+sequentially weakly lower semicontinuous function {lean}`E` is sequentially weakly closed. -/
 theorem isSeqClosed_toWeakSpace_sublevel {β : Type*} [LinearOrder β] {E : V → β} {S : Set V}
     (hS : IsSeqClosed (toWeakSpace 𝕜 V '' S))
     (hE : SeqLowerSemicontinuousOn (fun w : WeakSpace 𝕜 V ↦ E ((toWeakSpace 𝕜 V).symm w))

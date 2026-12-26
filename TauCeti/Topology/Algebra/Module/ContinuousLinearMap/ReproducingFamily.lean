@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expanding a continuous linear form along a reproducing family
 
-Let `(eⱼ)` be a finite family of vectors of a topological module `W` over a commutative semiring
-`R`, and `(δʲ)` a family of continuous linear forms on `W` which reproduces every vector,
-`∑ⱼ δʲ(v) eⱼ = v`; a basis and its coordinate forms are an example, and so is a frame of a vector
-bundle with its dual frame at a point where the frame is not cut off. Then every continuous linear
-form `L` on `W` is `∑ⱼ L(eⱼ) δʲ`. This is the continuous counterpart, for a general reproducing
-family rather than a basis, of Mathlib's `Module.Basis.sum_dual_apply_smul_coord`.
+Let $`(e_j)` be a finite family of vectors of a topological module $`W` over a commutative semiring
+$`R`, and $`(\delta^j)` a family of continuous linear forms on $`W` which reproduces every vector,
+$`\sum_j \delta^j(v)\, e_j = v`; a basis and its coordinate forms are an example, and so is a frame
+of a vector bundle with its dual frame at a point where the frame is not cut off. Then every
+continuous linear form $`L` on $`W` is $`\sum_j L(e_j)\, \delta^j`. This is the continuous
+counterpart, for a general reproducing family rather than a basis, of Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.Dual.Basis")}`Module.Basis.sum_dual_apply_smul_coord`.
 
 ## Main results
 
-* `ContinuousLinearMap.sum_apply_smul_eq_of_forall_sum_smul_eq`: `∑ⱼ L(eⱼ) δʲ = L` when
-  `∑ⱼ δʲ(v) eⱼ = v` for every `v`.
+* {forward}`ContinuousLinearMap.sum_apply_smul_eq_of_forall_sum_smul_eq`:
+  $`\sum_j L(e_j)\, \delta^j = L` when $`\sum_j \delta^j(v)\, e_j = v` for every $`v`.
 -/
 
 public section
 
 namespace ContinuousLinearMap
 
-/-- **Expansion of a continuous linear form along a reproducing family.** If the forms `δʲ` and the
-vectors `eⱼ` satisfy `∑ⱼ δʲ(v) eⱼ = v` for every `v`, then every continuous linear form `L` is
-`∑ⱼ L(eⱼ) δʲ`. -/
+/-- *Expansion of a continuous linear form along a reproducing family.* If the forms $`\delta^j` and
+the vectors $`e_j` satisfy $`\sum_j \delta^j(v)\, e_j = v` for every $`v`, then every continuous
+linear form {lean}`L` is $`\sum_j L(e_j)\, \delta^j`. -/
 theorem sum_apply_smul_eq_of_forall_sum_smul_eq {R W ι : Type*} [CommSemiring R]
     [TopologicalSpace R] [IsTopologicalSemiring R] [AddCommMonoid W] [Module R W]
     [TopologicalSpace W] [Fintype ι] (L : W →L[R] R) {e : ι → W} {δ : ι → W →L[R] R}

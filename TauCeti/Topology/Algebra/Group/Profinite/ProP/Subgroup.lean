@@ -9,38 +9,44 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 public import TauCeti.Topology.Algebra.Group.TopologicalAbelianization.Basic
 import TauCeti.Topology.Algebra.Group.ClosedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups of pro-p groups
 
-The pro-`p` property passes from a profinite group to each of its subgroups. Given an open normal
-subgroup `V` of a subgroup `H`, profiniteness supplies an open normal subgroup `N` of the ambient
-group whose pullback to `H` lies in `V`. The quotient `H / V` is then a quotient of a subgroup of
-the finite `p`-group `G / N`.
+The pro-$`p` property passes from a profinite group to each of its subgroups. Given an open normal
+subgroup $`V` of a subgroup $`H`, profiniteness supplies an open normal subgroup $`N` of the ambient
+group whose pullback to $`H` lies in $`V`. The quotient $`H / V` is then a quotient of a subgroup of
+the finite $`p`-group $`G / N`.
 
-Closedness of `H` is not needed for this result. It is needed only when the subgroup itself must
+Closedness of $`H` is not needed for this result. It is needed only when the subgroup itself must
 inherit the profinite typeclass stack.
 
-The same factorization characterizes the pro-`p` property of an arbitrary subgroup by its images
+The same factorization characterizes the pro-$`p` property of an arbitrary subgroup by its images
 in the ambient finite quotients. It also shows that taking the topological closure neither creates
-nor destroys the pro-`p` property. This closure form is useful when a subgroup is first generated
+nor destroys the pro-$`p` property. This closure form is useful when a subgroup is first generated
 algebraically and then promoted to a profinite subgroup.
 
 ## Main results
 
-* `Subgroup.isProP_iff_isPGroup_map_mk'`: a subgroup is pro-`p` exactly when all its images
-  in the ambient finite continuous quotients are `p`-groups.
-* `IsProP.subgroup`, `IsProP.mono`: the pro-`p` property passes to subgroups.
-* `IsProP.comap_of_continuousMulEquiv`: the preimage of a pro-`p` subgroup under a homomorphism
-  that is a topological group isomorphism onto a subgroup is pro-`p`.
-* `IsProP.topologicalAbelianization`: the topological abelianization of a subgroup of a pro-`p`
-  group is pro-`p`.
-* `IsProP.topologicalClosure`, `Subgroup.isProP_topologicalClosure_iff`: the topological closure
-  of a pro-`p` subgroup is pro-`p`, and the converse holds as well.
+* {forward}`Subgroup.isProP_iff_isPGroup_map_mk'`: a subgroup is pro-$`p` exactly when all its
+  images in the ambient finite continuous quotients are $`p`-groups.
+* {forward (full := TauCeti.IsProP.subgroup)}`IsProP.subgroup`,
+  {forward (full := TauCeti.IsProP.mono)}`IsProP.mono`: the pro-$`p` property passes to subgroups.
+* {forward (full := TauCeti.IsProP.comap_of_continuousMulEquiv)}`IsProP.comap_of_continuousMulEquiv`:
+  the preimage of a pro-$`p` subgroup under a homomorphism that is a topological group isomorphism
+  onto a subgroup is pro-$`p`.
+* {forward (full := TauCeti.IsProP.topologicalAbelianization)}`IsProP.topologicalAbelianization`:
+  the topological abelianization of a subgroup of a pro-$`p` group is pro-$`p`.
+* {forward (full := TauCeti.IsProP.topologicalClosure)}`IsProP.topologicalClosure`,
+  {forward}`Subgroup.isProP_topologicalClosure_iff`: the topological closure of a pro-$`p` subgroup
+  is pro-$`p`, and the converse holds as well.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.2.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.2.
 -/
 
 public section
@@ -50,8 +56,8 @@ namespace TauCeti
 variable {p : ℕ} {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [CompactSpace G] [TotallyDisconnectedSpace G]
 
-/-- A subgroup of a profinite group is pro-`p` exactly when its image in every finite
-continuous quotient of the ambient group is a `p`-group. -/
+/-- A subgroup of a profinite group is pro-{lean}`p` exactly when its image in every finite
+continuous quotient of the ambient group is a {lean}`p`-group. -/
 theorem _root_.Subgroup.isProP_iff_isPGroup_map_mk' (H : Subgroup G) :
     IsProP p H ↔ ∀ U : OpenNormalSubgroup G,
       IsPGroup p (H.map (QuotientGroup.mk' U.toSubgroup)) := by
@@ -85,23 +91,24 @@ theorem _root_.Subgroup.isProP_iff_isPGroup_map_mk' (H : Subgroup G) :
 
 namespace IsProP
 
-/-- Every subgroup of a pro-`p` profinite group is pro-`p` in the subspace topology.
+/-- Every subgroup of a pro-{lean}`p` profinite group is pro-{lean}`p` in the subspace topology.
 
-In particular, a closed subgroup is again a profinite pro-`p` group, since closed subgroups
+In particular, a closed subgroup is again a profinite pro-{lean}`p` group, since closed subgroups
 inherit the remaining profinite instances. -/
 theorem subgroup (hG : IsProP p G) (H : Subgroup G) : IsProP p H := by
   exact H.isProP_iff_isPGroup_map_mk'.mpr fun U ↦ (isProP_iff.mp hG U).to_subgroup _
 
-/-- The pro-`p` property is antitone on the subgroups of a profinite group. -/
+/-- The pro-{lean}`p` property is antitone on the subgroups of a profinite group. -/
 theorem mono {K H : Subgroup G} (hH : IsProP p H) (hKH : K ≤ H) : IsProP p K := by
   rw [K.isProP_iff_isPGroup_map_mk']
   intro U
   exact (hH.isPGroup_map_mk' U).of_injective
     (Subgroup.inclusion (Subgroup.map_mono hKH)) (Subgroup.inclusion_injective _)
 
-/-- The preimage of a pro-`p` subgroup `P` of a profinite group under a homomorphism `f : H →* G`
-is pro-`p` when `f` is a topological group isomorphism `e : H ≃ₜ* U` onto a subgroup `U`: the
-isomorphism carries the preimage onto `P ⊓ U`, viewed in `U`. -/
+/-- The preimage of a pro-{lean}`p` subgroup {lean}`P` of a profinite group under a homomorphism
+{lean}`f : H →* G` is pro-{lean}`p` when {lean}`f` is a topological group isomorphism
+{lean}`e : H ≃ₜ* U` onto a subgroup {lean}`U`: the isomorphism carries the preimage onto
+$`P \sqcap U`, viewed in {lean}`U`. -/
 theorem comap_of_continuousMulEquiv {H : Type*} [Group H] [TopologicalSpace H] {P : Subgroup G}
     (hP : IsProP p P) {U : Subgroup G} (e : H ≃ₜ* U) {f : H →* G}
     (hf : ∀ h, (e h : G) = f h) : IsProP p (P.comap f) := by
@@ -111,7 +118,7 @@ theorem comap_of_continuousMulEquiv {H : Type*} [Group H] [TopologicalSpace H] {
     Subgroup.isProP_subgroupOf_iff inf_le_right]
   exact hP.mono inf_le_left
 
-/-- The topological abelianization of a subgroup of a pro-`p` group is pro-`p`. -/
+/-- The topological abelianization of a subgroup of a pro-{lean}`p` group is pro-{lean}`p`. -/
 theorem topologicalAbelianization (hG : IsProP p G) (N : Subgroup G) :
     IsProP p (TopologicalAbelianization N) :=
   (hG.subgroup N).quotient _
@@ -119,7 +126,7 @@ theorem topologicalAbelianization (hG : IsProP p G) (N : Subgroup G) :
 end IsProP
 
 /-- Taking the topological closure of a subgroup of a profinite group preserves and reflects the
-pro-`p` property. -/
+pro-{lean}`p` property. -/
 @[simp]
 theorem _root_.Subgroup.isProP_topologicalClosure_iff (H : Subgroup G) :
     IsProP p H.topologicalClosure ↔ IsProP p H := by
@@ -130,7 +137,7 @@ theorem _root_.Subgroup.isProP_topologicalClosure_iff (H : Subgroup G) :
 
 namespace IsProP
 
-/-- The topological closure of a pro-`p` subgroup of a profinite group is pro-`p`. -/
+/-- The topological closure of a pro-{lean}`p` subgroup of a profinite group is pro-{lean}`p`. -/
 theorem topologicalClosure {H : Subgroup G} (hH : IsProP p H) :
     IsProP p H.topologicalClosure :=
   H.isProP_topologicalClosure_iff.mpr hH

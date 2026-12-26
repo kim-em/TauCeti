@@ -6,13 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Topology.Algebra.Module.Equiv.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuous linear equivalence between equal submodules
 
-Mathlib's `ContinuousLinearEquiv.ofEq p q h : p ≃L[R] q`, for equal submodules `p = q`, does not
-change the underlying vector (`ContinuousLinearEquiv.coe_ofEq_apply`), the continuous counterpart
-of `LinearEquiv.coe_ofEq_apply`.
+Mathlib's {name}`ContinuousLinearEquiv.ofEq`, the continuous linear equivalence between equal
+submodules $`p = q`, does not change the underlying vector
+({forward}`ContinuousLinearEquiv.coe_ofEq_apply`), the continuous counterpart of
+{name}`LinearEquiv.coe_ofEq_apply`.
 -/
 
 public section
@@ -21,7 +25,7 @@ namespace ContinuousLinearEquiv
 
 variable {R M : Type*} [Semiring R] [AddCommMonoid M] [TopologicalSpace M] [Module R M]
 
-/-- `ContinuousLinearEquiv.ofEq` does not change the underlying vector. -/
+/-- {name}`ContinuousLinearEquiv.ofEq` does not change the underlying vector. -/
 @[simp]
 theorem coe_ofEq_apply {p q : Submodule R M} (h : p = q) (x : p) :
     (ContinuousLinearEquiv.ofEq p q h x : M) = x :=

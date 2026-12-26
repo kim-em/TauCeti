@@ -12,40 +12,46 @@ public import TauCeti.Topology.Algebra.Group.Profinite.Free.RelatorFunctional
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.PadicUnits
 import Mathlib.NumberTheory.Padics.ProperSpace
 import TauCeti.Topology.Algebra.Group.Profinite.Free.PadicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linearisation of crossed homomorphisms of a free pro-`p` group in the character
+# The linearisation of crossed homomorphisms of a free pro-$`p` group in the character
 
-Let `F = freeProP p X` be the free pro-`p` group on a finite type `X`, and let `χ, χ' : F → ℤ_pˣ`
-be two continuous characters. Their values lie in the principal units `1 + pℤ_p`, and if they are
-congruent modulo `p ^ k` on the generators, then they are congruent modulo `p ^ k` everywhere
-(`TauCeti.freeProP.pow_dvd_sub_of_forall_of`). Let `f` and `f'` be continuous crossed
-homomorphisms `F → ℤ_p` for `χ` and `χ'` with the same values on the generators. Then `f' ≡ f`
-modulo `p ^ k` (`TauCeti.IsCrossedHom.pow_dvd_sub_of_forall_of_eq`), and the quotient
-`(f' - f) / p ^ k`, read modulo `p`, is a Heisenberg cochain for the two `𝔽_p`-characters
-`(χ' - χ) / p ^ k mod p` and `f mod p`. On `λ_1(F)` a Heisenberg cochain is the degree-one form
-of the class in `gr_1(F)`, evaluated at the two characters. Hence for `n ∈ λ_1(F)`,
+Let {forward_lean (ns := TauCeti.IsCrossedHom)}`F = freeProP p X` be the free pro-$`p` group on a
+finite type $`X`, and let $`\chi, \chi' : F \to \mathbb{Z}_p^x` be two continuous characters. Their
+values lie in the principal units $`1 + p\mathbb{Z}_p`, and if they are congruent modulo $`p^k` on
+the generators, then they are congruent modulo $`p^k` everywhere
+({name}`TauCeti.freeProP.pow_dvd_sub_of_forall_of`). Let $`f` and $`f'` be continuous crossed
+homomorphisms $`F \to \mathbb{Z}_p` for $`\chi` and $`\chi'` with the same values on the generators.
+Then $`f' \equiv f` modulo $`p^k` ({name}`TauCeti.IsCrossedHom.pow_dvd_sub_of_forall_of_eq`), and
+the quotient $`(f' - f) / p^k`, read modulo $`p`, is a Heisenberg cochain for the two
+$`\mathbb{F}_p`-characters $`(\chi' - \chi) / p^k \bmod p` and $`f \bmod p`. On $`\lambda_1(F)` a
+Heisenberg cochain is the degree-one form of the class in $`gr_1(F)`, evaluated at the two
+characters. Hence for $`n \in \lambda_1(F)`,
 
-  `f' n ≡ f n + Σ_{i,j} (χ'(x_i) - χ(x_i)) · f(x_j) · B_n(χ_i, χ_j)   mod p^(k+1)`,
+  $`f'(n) \equiv f(n) + \sum_{i,j} (\chi'(x_i) - \chi(x_i)) \cdot f(x_j) \cdot B_n(\chi_i, \chi_j) \mod p^{k+1}`,
 
-where `x_i = of i` are the generators, `χ_i` the coordinate `𝔽_p`-characters, and `B_n` the
-degree-one form of the class of `n` (`TauCeti.freeProP.degreeOneForm`), with its values lifted to
-`ℤ_p` (`TauCeti.IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm`). This is a Taylor expansion
+where $`x_i = of i` are the generators, $`\chi_i` the coordinate $`\mathbb{F}_p`-characters, and
+$`B_n` the degree-one form of the class of $`n` ({name}`TauCeti.freeProP.degreeOneForm`), with its
+values lifted to $`\mathbb{Z}_p`
+({forward}`TauCeti.IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm`). This is a Taylor expansion
 to first order in the character: the value of a crossed homomorphism on a fixed element of the
 Frattini subgroup, as a function of the values of the character on the generators, has the
-degree-one form of that element as its derivative modulo `p`. It is the linearisation that
-Newton's method uses to find the canonical character of a Demushkin group.
+degree-one form of that element as its derivative modulo $`p`. It is the linearisation that Newton's
+method uses to find the canonical character of a Demushkin group.
 
 ## Main results
 
-* `TauCeti.IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm`: the first-order expansion above,
-  modulo `p ^ (k + 1)`, on the Frattini subgroup.
-* `TauCeti.pow_succ_dvd_crossedHom_single_sub_sub_mulVec`: the same expansion for the Kronecker
-  crossed homomorphisms, in terms of the lifted matrix of the degree-one form.
+* {forward}`TauCeti.IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm`: the first-order expansion
+  above, modulo $`p^{k + 1}`, on the Frattini subgroup.
+* {forward}`TauCeti.pow_succ_dvd_crossedHom_single_sub_sub_mulVec`: the same expansion for the
+  Kronecker crossed homomorphisms, in terms of the lifted matrix of the degree-one form.
 
 ## References
 
-* J. P. Labute, *Classification of Demushkin groups*, Canad. J. Math. 19 (1967), 106–132, §2,
+* J. P. Labute, _Classification of Demushkin groups_, Canad. J. Math. 19 (1967), 106–132, §2,
   Proposition 3 and Theorem 4.
 -/
 
@@ -63,7 +69,7 @@ attribute [local instance 2000] Ring.toAddCommGroup
 
 variable {p : ℕ} [Fact p.Prime] {X : Type u}
 
-/-- The quotients by `p ^ k` of the differences of two characters congruent modulo `p ^ k`, and of
+/-- The quotients by $`p^k` of the differences of two characters congruent modulo $`p^k`, and of
 two crossed homomorphisms with the same values on the generators, are continuous and satisfy the
 twisted multiplication laws. -/
 private theorem exists_quotients_of_pow_dvd
@@ -110,8 +116,9 @@ private theorem exists_quotients_of_pow_dvd
     linear_combination -e1 + (χ g : ℤ_[p]) * e3 + e2 + f' h * e4
   exact ⟨η, D, hηc, hDc, hη, hD, hηmul, hDmul⟩
 
-/-- Modulo `p`, the quotient `D` is the degree-one form of the class of `n`, evaluated at the
-reductions of `η` and `f'`, which are expanded in the dual basis of the generators. -/
+/-- Modulo {lean}`p`, the quotient {lean}`D` is the degree-one form of the class of {lean}`n`,
+evaluated at the reductions of {lean}`η` and {lean}`f'`, which are expanded in the dual basis of the
+generators. -/
 private theorem toZMod_eq_sum_degreeOneForm [Fintype X]
     {χ χ' : freeProP p X →ₜ* ℤ_[p]ˣ} {f' : freeProP p X → ℤ_[p]}
     (hf' : IsCrossedHom χ' f') (hf'c : Continuous f') {η D : freeProP p X → ℤ_[p]}
@@ -167,15 +174,17 @@ private theorem toZMod_eq_sum_degreeOneForm [Fintype X]
     exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
   exact hval.trans hexp
 
-/-- **The first-order expansion of a crossed homomorphism in the character, on the Frattini
-subgroup.** Let `χ, χ' : F → ℤ_pˣ` be continuous characters of the free pro-`p` group on a finite
-type `X`, congruent modulo `p ^ k` on the generators `x_i = of i`, and let `f, f'` be continuous
-crossed homomorphisms for `χ, χ'` with the same values on the generators. Then for `n ∈ λ_1(F)`,
+/-- *The first-order expansion of a crossed homomorphism in the character, on the Frattini
+subgroup.* Let $`\chi, \chi' : F \to \mathbb{Z}_p^x` be continuous characters of the free
+pro-{lean}`p` group on a finite type {lean}`X`, congruent modulo $`p^k` on the generators
+$`x_i = of i`, and let $`f, f'` be continuous crossed homomorphisms for $`\chi, \chi'` with the same
+values on the generators. Then for $`n \in \lambda_1(F)`,
 
-  `f' n ≡ f n + Σ_{i,j} (χ'(x_i) - χ(x_i)) · f(x_j) · B_n(χ_i, χ_j)   mod p^(k+1)`,
+  $`f'(n) \equiv f(n) + \sum_{i,j} (\chi'(x_i) - \chi(x_i)) \cdot f(x_j) \cdot B_n(\chi_i, \chi_j) \mod p^{k+1}`,
 
-where `B_n` is the degree-one form of the class of `n` in `gr_1(F)` and `χ_i` are the coordinate
-`𝔽_p`-characters, the values of `B_n` being lifted from `𝔽_p` to `ℤ_p`. -/
+where $`B_n` is the degree-one form of the class of {lean}`n` in $`gr_1(F)` and $`\chi_i` are the
+coordinate $`\mathbb{F}_p`-characters, the values of $`B_n` being lifted from $`\mathbb{F}_p` to
+$`\mathbb{Z}_p`. -/
 theorem IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm [Fintype X]
     {χ χ' : freeProP p X →ₜ* ℤ_[p]ˣ} {k : ℕ}
     (hχ : ∀ x, (p : ℤ_[p]) ^ k ∣ (χ' (of x) : ℤ_[p]) - χ (of x))
@@ -211,10 +220,11 @@ theorem IsCrossedHom.pow_succ_dvd_sub_sub_sum_degreeOneForm [Fintype X]
 
 
 open Matrix in
-/-- **The linearisation of the Kronecker values on a relator.** For continuous characters `χ, χ'`
-of the free pro-`p` group on a finite type, congruent modulo `p ^ k` on the generators, the values
-at `n ∈ λ_1(F)` of the Kronecker crossed homomorphisms differ, modulo `p ^ (k + 1)`, by the lifted
-matrix of the degree-one form of `n` applied to the difference of the generator values. -/
+/-- *The linearisation of the Kronecker values on a relator.* For continuous characters
+$`\chi, \chi'` of the free pro-{lean}`p` group on a finite type, congruent modulo $`p^k` on the
+generators, the values at $`n \in \lambda_1(F)` of the Kronecker crossed homomorphisms differ,
+modulo $`p^{k + 1}`, by the lifted matrix of the degree-one form of {lean}`n` applied to the
+difference of the generator values. -/
 theorem pow_succ_dvd_crossedHom_single_sub_sub_mulVec [Fintype X] [DecidableEq X]
     {χ χ' : freeProP p X →ₜ* ℤ_[p]ˣ} {k : ℕ}
     (hχ : ∀ i, (p : ℤ_[p]) ^ k ∣ (χ' (of i) : ℤ_[p]) - χ (of i))

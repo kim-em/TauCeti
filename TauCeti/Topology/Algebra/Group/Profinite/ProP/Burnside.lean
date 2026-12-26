@@ -14,55 +14,62 @@ import TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Step
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Basic
 public import TauCeti.Topology.Algebra.Group.Profinite.ProP.Frattini.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Burnside generation for pro-`p` groups
+# Burnside generation for pro-$`p` groups
 
-For a pro-`p` group, the Frattini subgroup detects topological generation. A closed subgroup
-which is not contained in any open normal subgroup of index `p` is the whole group, and hence a
+For a pro-$`p` group, the Frattini subgroup detects topological generation. A closed subgroup
+which is not contained in any open normal subgroup of index $`p` is the whole group, and hence a
 set topologically generates the group exactly when its image topologically generates the
 Frattini quotient.
 
-The finite input is that a maximal subgroup of a finite `p`-group has index `p`. To apply it to a
-proper closed subgroup `H` of a profinite pro-`p` group, first choose an open normal subgroup `U`
-for which `H ⊔ U` is still proper. The image of `H` in the finite `p`-group `G/U` lies in a
-maximal subgroup. Its pullback is an open normal subgroup of index `p` containing `H`.
+The finite input is that a maximal subgroup of a finite $`p`-group has index $`p`. To apply it to a
+proper closed subgroup $`H` of a profinite pro-$`p` group, first choose an open normal subgroup $`U`
+for which $`H \sqcup U` is still proper. The image of $`H` in the finite $`p`-group $`G/U` lies in a
+maximal subgroup. Its pullback is an open normal subgroup of index $`p` containing $`H`.
 
-As a consequence, a **Frattini cover** `φ : G → H` of a pro-`p` group `G`, that is a continuous
-homomorphism whose kernel lies in the Frattini subgroup, is a topological isomorphism as soon as it
-has a continuous homomorphic section `s`: the range of `s` is closed and generates `G` together
-with the Frattini subgroup, so `s` is surjective and is a two-sided inverse of `φ`.
+As a consequence, a *Frattini cover* $`\varphi : G \to H` of a pro-$`p` group $`G`, that is a
+continuous homomorphism whose kernel lies in the Frattini subgroup, is a topological isomorphism as
+soon as it has a continuous homomorphic section $`s`: the range of $`s` is closed and generates $`G`
+together with the Frattini subgroup, so $`s` is surjective and is a two-sided inverse of $`\varphi`.
 
-The Frattini argument also runs relative to a pro-`p` subgroup of a profinite group which is not
-itself pro-`p`. If `P` is a closed pro-`p` subgroup of `G`, a normal subgroup of `G` contained in
-`Φ(P)` consists of non-generators of `G`. In particular, for a normal pro-`p` subgroup `P`, a set
-generating `G` modulo `⁅P, P⁆` already generates `G`. This is how the wild inertia subgroup of the
-absolute Galois group of a `p`-adic field is removed when counting generators.
+The Frattini argument also runs relative to a pro-$`p` subgroup of a profinite group which is not
+itself pro-$`p`. If $`P` is a closed pro-$`p` subgroup of $`G`, a normal subgroup of $`G` contained
+in $`\Phi(P)` consists of non-generators of $`G`. In particular, for a normal pro-$`p` subgroup
+$`P`, a set generating $`G` modulo $`[P, P]` already generates $`G`. This is how the wild inertia
+subgroup of the absolute Galois group of a $`p`-adic field is removed when counting generators.
 
 ## Main results
 
-* `IsProP.eq_top_of_forall_not_le_openNormalSubgroup_index_eq`: the index-`p` detection
-  criterion for closed subgroups.
-* `IsProP.eq_top_of_sup_proPFrattini_eq_top`: the Frattini subgroup consists of
-  non-generators.
-* `IsProP.surjective_of_forall_inv_mul_mem_proPFrattini`: a continuous endomorphism congruent to
-  the identity modulo the Frattini subgroup is surjective.
-* `IsProP.surjective_of_surjective_comp_of_ker_le_proPFrattini`: a homomorphism with closed range
-  whose composite with a Frattini cover is surjective is surjective.
-* `IsProP.continuousMulEquivOfLeftInverse`: a Frattini cover with a continuous homomorphic
-  section is a topological isomorphism, with the section as inverse.
-* `topologicallyGenerates_iff_frattiniQuotient`: a set generates topologically if and only if
-  its image generates the Frattini quotient topologically.
-* `IsProP.eq_top_of_le_map_proPFrattini_of_sup_eq_top`: the relative Frattini argument, a
-  normal subgroup of `G` inside the Frattini subgroup of a closed pro-`p` subgroup consists of
-  non-generators of `G`.
-* `IsProP.topologicalClosure_eq_top_of_sup_commutator`: a set generating `G` topologically
-  together with `⁅P, P⁆`, for a normal pro-`p` subgroup `P`, generates `G` topologically.
+* {forward (full := TauCeti.IsProP.eq_top_of_forall_not_le_openNormalSubgroup_index_eq)}`IsProP.eq_top_of_forall_not_le_openNormalSubgroup_index_eq`:
+  the index-$`p` detection criterion for closed subgroups.
+* {forward (full := TauCeti.IsProP.eq_top_of_sup_proPFrattini_eq_top)}`IsProP.eq_top_of_sup_proPFrattini_eq_top`:
+  the Frattini subgroup consists of non-generators.
+* {forward (full := TauCeti.IsProP.surjective_of_forall_inv_mul_mem_proPFrattini)}`IsProP.surjective_of_forall_inv_mul_mem_proPFrattini`:
+  a continuous endomorphism congruent to the identity modulo the Frattini subgroup is surjective.
+* {forward (full := TauCeti.IsProP.surjective_of_surjective_comp_of_ker_le_proPFrattini)}`IsProP.surjective_of_surjective_comp_of_ker_le_proPFrattini`:
+  a homomorphism with closed range whose composite with a Frattini cover is surjective is
+  surjective.
+* {forward (full := TauCeti.IsProP.continuousMulEquivOfLeftInverse)}`IsProP.continuousMulEquivOfLeftInverse`:
+  a Frattini cover with a continuous homomorphic section is a topological isomorphism, with the
+  section as inverse.
+* {forward (full := TauCeti.topologicallyGenerates_iff_frattiniQuotient)}`topologicallyGenerates_iff_frattiniQuotient`:
+  a set generates topologically if and only if its image generates the Frattini quotient
+  topologically.
+* {forward (full := TauCeti.IsProP.eq_top_of_le_map_proPFrattini_of_sup_eq_top)}`IsProP.eq_top_of_le_map_proPFrattini_of_sup_eq_top`:
+  the relative Frattini argument, a normal subgroup of $`G` inside the Frattini subgroup of a closed
+  pro-$`p` subgroup consists of non-generators of $`G`.
+* {forward (full := TauCeti.IsProP.topologicalClosure_eq_top_of_sup_commutator)}`IsProP.topologicalClosure_eq_top_of_sup_commutator`:
+  a set generating $`G` topologically together with $`[P, P]`, for a normal pro-$`p` subgroup $`P`,
+  generates $`G` topologically.
 
 ## References
 
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.8.
-* J. Neukirch, A. Schmidt and K. Wingberg, *Cohomology of Number Fields*, (3.9.1) and the proof
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.8.
+* J. Neukirch, A. Schmidt and K. Wingberg, _Cohomology of Number Fields_, (3.9.1) and the proof
   of (7.4.1).
 -/
 
@@ -78,8 +85,8 @@ variable {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Com
 
 namespace IsProP
 
-/-- **Index-`p` detection for closed subgroups.** A closed subgroup of a profinite pro-`p`
-group which is contained in no open normal subgroup of index `p` is the whole group. -/
+/-- *Index-{lean}`p` detection for closed subgroups.* A closed subgroup of a profinite pro-{lean}`p`
+group which is contained in no open normal subgroup of index {lean}`p` is the whole group. -/
 theorem eq_top_of_forall_not_le_openNormalSubgroup_index_eq (hG : IsProP p G)
     {H : Subgroup G} (hH : IsClosed (H : Set G))
     (h : ∀ U : OpenNormalSubgroup G, U.toSubgroup.index = p → ¬H ≤ U.toSubgroup) : H = ⊤ := by
@@ -124,8 +131,9 @@ theorem eq_top_of_forall_not_le_openNormalSubgroup_index_eq (hG : IsProP p G)
       hMindex
   exact h V hVindex (Subgroup.map_le_iff_le_comap.mp hKM)
 
-/-- The pro-`p` Frattini subgroup consists of non-generators: if a closed subgroup together with
-the Frattini subgroup generates the whole group, then the subgroup was already the whole group. -/
+/-- The pro-{lean}`p` Frattini subgroup consists of non-generators: if a closed subgroup together
+with the Frattini subgroup generates the whole group, then the subgroup was already the whole group.
+-/
 theorem eq_top_of_sup_proPFrattini_eq_top (hG : IsProP p G) {H : Subgroup G}
     (hH : IsClosed (H : Set G)) (hsup : H ⊔ proPFrattini p G = ⊤) : H = ⊤ := by
   apply hG.eq_top_of_forall_not_le_openNormalSubgroup_index_eq hH
@@ -136,9 +144,9 @@ theorem eq_top_of_sup_proPFrattini_eq_top (hG : IsProP p G) {H : Subgroup G}
   have hUtop : U.toSubgroup = ⊤ := top_unique htop_le
   exact hp.out.ne_one <| hU.symm.trans (Subgroup.index_eq_one.mpr hUtop)
 
-/-- **A homomorphism onto a Frattini cover is surjective.** Let `φ : G →* H` have kernel in the
-Frattini subgroup `Φ(G)` of the pro-`p` group `G`. A homomorphism `s` into `G` with closed range
-whose composite with `φ` is surjective is itself surjective. -/
+/-- *A homomorphism onto a Frattini cover is surjective.* Let {lean}`φ : G →* H` have kernel in the
+Frattini subgroup $`\Phi(G)` of the pro-{lean}`p` group {lean}`G`. A homomorphism {lean}`s` into
+{lean}`G` with closed range whose composite with {lean}`φ` is surjective is itself surjective. -/
 theorem surjective_of_surjective_comp_of_ker_le_proPFrattini (hG : IsProP p G) {K H : Type*}
     [Group K] [Group H] {s : K →* G} (hs : IsClosed (s.range : Set G)) {φ : G →* H}
     (hφs : Function.Surjective (φ ∘ s)) (hker : φ.ker ≤ proPFrattini p G) :
@@ -152,9 +160,9 @@ theorem surjective_of_surjective_comp_of_ker_le_proPFrattini (hG : IsProP p G) {
     have hx := Subgroup.mul_mem_sup (MonoidHom.mem_range.mpr ⟨k, rfl⟩ : s k ∈ s.range) (hker hmem)
     rwa [mul_inv_cancel_left] at hx
 
-/-- **An endomorphism congruent to the identity modulo the Frattini subgroup is surjective.** A
-continuous endomorphism `φ` of a pro-`p` group with `g⁻¹ * φ g ∈ Φ(G)` for every `g` is
-surjective. -/
+/-- *An endomorphism congruent to the identity modulo the Frattini subgroup is surjective.* A
+continuous endomorphism {lean}`φ` of a pro-{lean}`p` group with
+$`g^{-1} \cdot \varphi(g) \in \Phi(G)` for every $`g` is surjective. -/
 theorem surjective_of_forall_inv_mul_mem_proPFrattini (hG : IsProP p G) {φ : G →* G}
     (hφ : Continuous φ) (h : ∀ g, g⁻¹ * φ g ∈ proPFrattini p G) : Function.Surjective φ :=
   hG.surjective_of_surjective_comp_of_ker_le_proPFrattini hφ.isClosedMap.isClosed_range
@@ -168,15 +176,17 @@ theorem surjective_of_forall_inv_mul_mem_proPFrattini (hG : IsProP p G) {φ : G 
 
 /-! ### The relative Frattini argument
 
-A closed pro-`p` subgroup `P` of a profinite group `G` has its own Frattini subgroup `Φ(P)`. When
-a normal subgroup `N` of `G` lies in `Φ(P)`, its elements are non-generators of `G` itself, even
-though `G` need not be pro-`p`: if `H ⊔ N = G`, the modular law gives `P = (H ⊓ P) ⊔ N`, so
-`H ⊓ P` and `Φ(P)` generate `P`, whence `P ≤ H` and `H = G`. The closure of the commutator
-subgroup `⁅P, P⁆` of a closed normal pro-`p` subgroup is such an `N`. -/
+A closed pro-$`p` subgroup $`P` of a profinite group $`G` has its own Frattini subgroup $`\Phi(P)`.
+When a normal subgroup $`N` of $`G` lies in $`\Phi(P)`, its elements are non-generators of $`G`
+itself, even though $`G` need not be pro-$`p`: if $`H \sqcup N = G`, the modular law gives
+$`P = (H \sqcap P) \sqcup N`, so $`H \sqcap P` and $`\Phi(P)` generate $`P`, whence $`P \le H` and
+$`H = G`. The closure of the commutator subgroup $`[P, P]` of a closed normal pro-$`p` subgroup is
+such an $`N`. -/
 
-/-- **The relative Frattini argument.** Let `P` be a closed pro-`p` subgroup of a profinite group
-`G`, and `N` a normal subgroup of `G` contained in the pro-`p` Frattini subgroup `Φ(P)` of `P`. A
-closed subgroup `H` of `G` with `H ⊔ N = G` is all of `G`. -/
+/-- *The relative Frattini argument.* Let {lean}`P` be a closed pro-{lean}`p` subgroup of a
+profinite group {lean}`G`, and {lean}`N` a normal subgroup of {lean}`G` contained in the
+pro-{lean}`p` Frattini subgroup $`\Phi(P)` of {lean}`P`. A closed subgroup {lean}`H` of {lean}`G`
+with $`H \sqcup N = G` is all of {lean}`G`. -/
 theorem eq_top_of_le_map_proPFrattini_of_sup_eq_top {P : Subgroup G}
     (hPc : IsClosed (P : Set G)) (hP : IsProP p P) {N : Subgroup G} [N.Normal]
     (hN : N ≤ (proPFrattini p P).map P.subtype) {H : Subgroup G} (hH : IsClosed (H : Set G))
@@ -197,9 +207,10 @@ theorem eq_top_of_le_map_proPFrattini_of_sup_eq_top {P : Subgroup G}
   have hPH : P ≤ H := Subgroup.subgroupOf_eq_top.mp hHP
   rwa [sup_eq_left.mpr (hNP.trans hPH)] at hsup
 
-/-- **Relative Frattini reduction along a normal pro-`p` subgroup** (NSW (3.9.1)). Let `P` be a
-normal pro-`p` subgroup of a profinite group `G`. A set which topologically generates `G` together
-with the commutator subgroup `⁅P, P⁆` already topologically generates `G`. -/
+/-- *Relative Frattini reduction along a normal pro-{lean}`p` subgroup* (NSW (3.9.1)). Let {lean}`P`
+be a normal pro-{lean}`p` subgroup of a profinite group {lean}`G`. A set which topologically
+generates {lean}`G` together with the commutator subgroup {lean}`⁅P, P⁆` already topologically
+generates {lean}`G`. -/
 theorem topologicalClosure_eq_top_of_sup_commutator {P : Subgroup G} [P.Normal]
     (hP : IsProP p P) {s : Set G}
     (hs : (Subgroup.closure s ⊔ ⁅P, P⁆).topologicalClosure = ⊤) :
@@ -232,8 +243,8 @@ theorem topologicalClosure_eq_top_of_sup_commutator {P : Subgroup G} [P.Normal]
 
 end IsProP
 
-/-- **Burnside's basis theorem, generation form.** A set topologically generates a profinite
-pro-`p` group if and only if its image topologically generates the Frattini quotient. -/
+/-- *Burnside's basis theorem, generation form.* A set topologically generates a profinite
+pro-{lean}`p` group if and only if its image topologically generates the Frattini quotient. -/
 theorem topologicallyGenerates_iff_frattiniQuotient (hG : IsProP p G) (s : Set G) :
     (Subgroup.closure s).topologicalClosure = ⊤ ↔
       (Subgroup.closure ((QuotientGroup.mk' (proPFrattini p G)) '' s)).topologicalClosure = ⊤ := by
@@ -271,8 +282,8 @@ namespace IsProP
 
 variable {H : Type v} [Group H] [TopologicalSpace H]
 
-/-- A continuous homomorphic section of a Frattini cover of a pro-`p` group is surjective, since
-its range is a closed subgroup generating the group together with the Frattini subgroup. -/
+/-- A continuous homomorphic section of a Frattini cover of a pro-{lean}`p` group is surjective,
+since its range is a closed subgroup generating the group together with the Frattini subgroup. -/
 theorem surjective_of_leftInverse_of_ker_le_proPFrattini (hG : IsProP p G) {φ : G →ₜ* H}
     {s : H →ₜ* G} (hs : Function.LeftInverse φ s) (hker : φ.toMonoidHom.ker ≤ proPFrattini p G) :
     Function.Surjective s :=
@@ -280,10 +291,10 @@ theorem surjective_of_leftInverse_of_ker_le_proPFrattini (hG : IsProP p G) {φ :
     (by simpa using hs.isClosed_range φ.continuous s.continuous) (φ := φ.toMonoidHom)
     (fun y ↦ ⟨y, hs y⟩) hker
 
-/-- **A Frattini cover with a continuous homomorphic section is an isomorphism.** A continuous
-homomorphism `φ : G → H` out of a pro-`p` group `G`, whose kernel lies in the Frattini subgroup
-`Φ(G)` and which has a continuous homomorphic section `s`, is a topological isomorphism whose
-inverse is `s`. -/
+/-- *A Frattini cover with a continuous homomorphic section is an isomorphism.* A continuous
+homomorphism $`\varphi : G \to H` out of a pro-{lean}`p` group {lean}`G`, whose kernel lies in the
+Frattini subgroup $`\Phi(G)` and which has a continuous homomorphic section {lean}`s`, is a
+topological isomorphism whose inverse is {lean}`s`. -/
 noncomputable def continuousMulEquivOfLeftInverse (hG : IsProP p G) (φ : G →ₜ* H) (s : H →ₜ* G)
     (hs : Function.LeftInverse φ s) (hker : φ.toMonoidHom.ker ≤ proPFrattini p G) : G ≃ₜ* H where
   toFun := φ

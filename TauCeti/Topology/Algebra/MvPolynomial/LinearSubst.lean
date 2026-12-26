@@ -9,21 +9,25 @@ public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 import Mathlib.Topology.Algebra.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of linear changes of variables
 
-For a polynomial `p` in the variables `σ` over a topological commutative semiring `R`, each
-coefficient of the linear change of variables `MvPolynomial.linearSubst M p` is a polynomial
-function of the entries of the matrix `M`, hence continuous in `M`. Applied to the monomial basis
-of the forms of a fixed degree, this says that the matrix coefficients of the representations of
-the general linear group on forms, and so on symmetric powers of the standard representation, are
-continuous; over a compact ring such as `ℤ_p` these are the continuous representations to which
-the universal property of a completed group algebra applies.
+For a polynomial $`p` in the variables $`\sigma` over a topological commutative semiring $`R`, each
+coefficient of the linear change of variables `{forward_lean (ns := MvPolynomial)}`MvPolynomial.linearSubst M p`` is a polynomial
+function of the entries of the matrix $`M`, hence continuous in $`M`. Applied to the monomial basis
+of the forms of a fixed degree, this says that the matrix coefficients of the representations of the
+general linear group on forms, and so on symmetric powers of the standard representation, are
+continuous; over a compact ring such as $`\mathbb{Z}_p` these are the continuous representations to
+which the universal property of a completed group algebra applies.
 
 ## Main results
 
-* `MvPolynomial.continuous_coeff_linearSubst`: `M ↦ (linearSubst M p).coeff s` is continuous.
+* {forward}`MvPolynomial.continuous_coeff_linearSubst`: `{forward_lean (ns := MvPolynomial)}`fun M => (linearSubst M p).coeff s`` is
+  continuous.
 -/
 
 public section
@@ -34,10 +38,10 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [Fintype σ] [CommSemiring R] [TopologicalSpace R] [IsTopologicalSemiring R]
 
-/-- **The coefficients of a linear change of variables are continuous in the matrix.** Each
-coefficient of `linearSubst M p` is the value at the entries of `M` of the corresponding
-coefficient of the substitution by the generic matrix, whose entries are the variables of
-`MvPolynomial (σ × σ) R`. -/
+/-- *The coefficients of a linear change of variables are continuous in the matrix.* Each
+coefficient of $`\operatorname{linearSubst}(M, p)` is the value at the entries of $`M` of the
+corresponding coefficient of the substitution by the generic matrix, whose entries are the variables
+of {lean}`MvPolynomial (σ × σ) R`. -/
 theorem continuous_coeff_linearSubst (p : MvPolynomial σ R) (s : σ →₀ ℕ) :
     Continuous fun M : Matrix σ σ R ↦ (linearSubst M p).coeff s := by
   -- The substitution by the generic matrix, over the polynomial ring in the matrix entries.

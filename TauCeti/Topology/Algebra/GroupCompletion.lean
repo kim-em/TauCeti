@@ -10,26 +10,30 @@ public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 public import Mathlib.Topology.UniformSpace.CompleteSeparated
 public import TauCeti.Topology.UniformSpace.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neighbourhoods of zero and completions of homomorphisms of uniform groups
 
-The zero-point form of `UniformSpace.Completion.isCountablyGenerated_nhds_coe_iff`, registered as
-an instance. Only a zero and a uniformity are needed; no group structure, no separation, no
+The zero-point form of {name}`UniformSpace.Completion.isCountablyGenerated_nhds_coe_iff`, registered
+as an instance. Only a zero and a uniformity are needed; no group structure, no separation, no
 completeness.
 
-It exists because results in the Huber development carry `[(𝓝 (0 : A)).IsCountablyGenerated]` and
-are applied with `A` a completion — in particular to `A⟨X₁,…,Xₖ⟩`, the completion of the
-restricted-series subring, where
-`TauCeti.Huber.isCountablyGenerated_nhds_zero_weightedRestrictedSubring` supplies the property
-downstairs and this carries it up.
+It exists because results in the Huber development carry an instance argument
+{name}`Filter.IsCountablyGenerated` for the neighbourhood filter $`\mathcal{N}(0)` of $`A` and are
+applied with $`A` a completion — in particular to $`A\langle X_1,\ldots,X_k\rangle`, the completion
+of the restricted-series subring, where
+{name (scope := "TauCeti.RingTheory.Huber.WeightedRestrictedSeries.FirstCountable")}`TauCeti.Huber.isCountablyGenerated_nhds_zero_weightedRestrictedSubring`
+supplies the property downstairs and this carries it up.
 
 The separated completion of a uniform additive group is discrete exactly when the separation
 quotient of the group is, that is, when the closure of zero is open. The points of the group
 mapping to zero in the completion are those inseparable from zero, so an open zero of the
 completion pulls back to an open zero of the separation quotient. Conversely the closure of the
 image of a neighbourhood of zero is a neighbourhood of zero in the completion, and the image of
-the points inseparable from zero is `{0}`, which is closed.
+the points inseparable from zero is $`\{0\}`, which is closed.
 
 Completion of continuous additive homomorphisms is functorial, and the completion of an inducing
 homomorphism is a uniform embedding onto the closure of the image of its range. Factoring a
@@ -38,14 +42,15 @@ to the completion of an open surjection.
 
 ## Main results
 
-* `UniformSpace.Completion.isCountablyGenerated_nhds_zero`.
-* `UniformSpace.Completion.discreteTopology_iff_separationQuotient`.
-* `AddMonoidHom.completion_comp`: completion of continuous additive homomorphisms is functorial.
-* `AddMonoidHom.isUniformEmbedding_completion`: the completion of an inducing homomorphism is a
-  uniform embedding.
-* `AddMonoidHom.range_completion`: the image of the completion of an inducing homomorphism is the
-  closure of the image of its range.
-* `AddMonoidHom.completion_eq_comp_rangeRestrict`: the completion of a homomorphism factors
+* {forward}`UniformSpace.Completion.isCountablyGenerated_nhds_zero`.
+* {forward}`UniformSpace.Completion.discreteTopology_iff_separationQuotient`.
+* {forward}`AddMonoidHom.completion_comp`: completion of continuous additive homomorphisms is
+  functorial.
+* {forward}`AddMonoidHom.isUniformEmbedding_completion`: the completion of an inducing homomorphism
+  is a uniform embedding.
+* {forward}`AddMonoidHom.range_completion`: the image of the completion of an inducing homomorphism
+  is the closure of the image of its range.
+* {forward}`AddMonoidHom.completion_eq_comp_rangeRestrict`: the completion of a homomorphism factors
   through the completion of its range.
 -/
 
@@ -56,7 +61,7 @@ open scoped Topology
 
 namespace UniformSpace.Completion
 
-/-- **Countable generation of `𝓝 0` passes to the separated completion.**
+/-- *Countable generation of {lean}`𝓝 0` passes to the separated completion.*
 
 An instance rather than a theorem because it is consumed by typeclass resolution, whereas the
 general statement it specialises is about an arbitrary point and cannot be. -/

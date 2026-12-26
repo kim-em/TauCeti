@@ -14,79 +14,89 @@ import TauCeti.Data.Nat.Cast.Prime
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import TauCeti.Topology.Algebra.Group.Subgroup
 import TauCeti.Topology.Algebra.Group.Profinite.ProP.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Profinite groups of invertible pro-order
 
-Let `A` be a semiring and `U` a topological group. We say that `U` has **invertible pro-order** in
-`A` (`TauCeti.HasUnitProOrder A U`) when for every open normal subgroup `N` of `U` the quotient
-cardinality `Nat.card (U ⧸ N)` casts to a unit of `A`. On a compact group with separately
-continuous multiplication these quotients are finite; passing to the open normal core shows that the
-condition is equivalent to invertibility in `A` of the index of every open subgroup of `U`, and
-factoring those positive quotient orders into primes shows that it is equivalent to invertibility in
-`A` of every prime in the support of `TauCeti.profiniteOrder U`.
+Let $`A` be a semiring and $`U` a topological group. We say that $`U` has *invertible pro-order* in
+$`A` ({forward}`TauCeti.HasUnitProOrder` of $`A` and $`U`) when for every open normal subgroup $`N`
+of $`U` the quotient cardinality {name}`Nat.card` of $`U / N` casts to a unit of $`A`. On a compact
+group with separately continuous multiplication these quotients are finite; passing to the open
+normal core shows that the condition is equivalent to invertibility in $`A` of the index of every
+open subgroup of $`U`, and factoring those positive quotient orders into primes shows that it is
+equivalent to invertibility in $`A` of every prime in the support of
+{name}`TauCeti.profiniteOrder` of $`U`.
 
-Invertible pro-order is preserved along ring homomorphisms `A →+* B` and continuous surjective group
-homomorphisms. It passes from a compact group with separately continuous multiplication to every
-open subgroup, and from a profinite group to every subgroup (closedness of the subgroup is not
-needed, since every open normal subgroup of the subgroup still contains the pullback of an ambient
-open normal subgroup). By Cauchy's theorem, every compact pro-`p` group (`TauCeti.IsProP p U`) has
-invertible pro-order in `A` whenever `(p : A)` is a unit; when `p` is prime and `U` is a nontrivial
-profinite pro-`p` group, the converse holds as well.
+Invertible pro-order is preserved along ring homomorphisms {name}`RingHom` from $`A` to $`B` and
+continuous surjective group homomorphisms. It passes from a compact group with separately continuous
+multiplication to every open subgroup, and from a profinite group to every subgroup (closedness of
+the subgroup is not needed, since every open normal subgroup of the subgroup still contains the
+pullback of an ambient open normal subgroup). By Cauchy's theorem, every compact pro-$`p` group
+({name}`TauCeti.IsProP` for $`p` and $`U`) has invertible pro-order in $`A` whenever $`(p : A)` is a
+unit; when $`p` is prime and $`U` is a nontrivial profinite pro-$`p` group, the converse holds as
+well.
 
-For an ambient topological group `G`, `TauCeti.HasCofinalUnitProOrder A G` asserts that every
-neighbourhood of `1 : G` contains a compact open subgroup `K` with `HasUnitProOrder A K`, or
-equivalently that the compact open subgroups of `G` with invertible pro-order in `A` form a
-neighbourhood basis of `1`; such a topological group is then nonarchimedean and locally compact.
-Every discrete group satisfies this condition via the trivial subgroup.
-In a nonarchimedean group (and hence in every locally profinite group), it is equivalent to those
-compact open subgroups forming a coinitial family inside `OpenSubgroup G`. Finally, if `G` is a
-non-discrete totally disconnected topological group admitting a compact open pro-`p` subgroup (for
-`p` prime), then `HasCofinalUnitProOrder A G` holds if and only if `(p : A)` is a unit.
+For an ambient topological group $`G`, {forward}`TauCeti.HasCofinalUnitProOrder` of $`A` and $`G`
+asserts that every neighbourhood of $`1 : G` contains a compact open subgroup $`K` with
+{forward (full := TauCeti.HasUnitProOrder)}`HasUnitProOrder` for $`A` and $`K`, or equivalently that
+the compact open subgroups of $`G` with invertible pro-order in $`A` form a neighbourhood basis of
+$`1`; such a topological group is then nonarchimedean and locally compact. Every discrete group
+satisfies this condition via the trivial subgroup. In a nonarchimedean group (and hence in every
+locally profinite group), it is equivalent to those compact open subgroups forming a coinitial
+family inside {name}`OpenSubgroup` of $`G`. Finally, if $`G` is a non-discrete totally disconnected
+topological group admitting a compact open pro-$`p` subgroup (for $`p` prime), then
+{forward (full := TauCeti.HasCofinalUnitProOrder)}`HasCofinalUnitProOrder` for $`A` and $`G` holds
+if and only if $`(p : A)` is a unit.
 
 ## Main definitions
 
-* `TauCeti.HasUnitProOrder A U`: every quotient `U ⧸ N` by an open normal subgroup has `Nat.card`
-  invertible in `A`.
-* `TauCeti.HasCofinalUnitProOrder A G`: every neighbourhood of `1 : G` contains a compact open
-  subgroup `K` with `HasUnitProOrder A K`.
+* {forward}`TauCeti.HasUnitProOrder` of $`A` and $`U`: every quotient $`U / N` by an open normal
+  subgroup has {name}`Nat.card` invertible in $`A`.
+* {forward}`TauCeti.HasCofinalUnitProOrder` of $`A` and $`G`: every neighbourhood of $`1 : G`
+  contains a compact open subgroup $`K` with
+  {forward (full := TauCeti.HasUnitProOrder)}`HasUnitProOrder` for $`A` and $`K`.
 
 ## Main results
 
-* `TauCeti.hasUnitProOrder_iff_forall_openSubgroup_isUnit_index`: for a compact group with
-  separately continuous multiplication, `HasUnitProOrder A U` is equivalent to every open subgroup
-  having index invertible in `A`.
-* `TauCeti.hasUnitProOrder_iff_forall_profiniteOrder_ne_zero`,
-  `TauCeti.hasUnitProOrder_iff_forall_dvd_profiniteOrder`: equivalence with every prime dividing
-  `TauCeti.profiniteOrder U` casting to a unit of `A`.
-* `TauCeti.HasUnitProOrder.of_isOpen`, `TauCeti.HasUnitProOrder.openSubgroup`,
-  `OpenSubgroup.hasUnitProOrder_and_isUnit_index_iff`: open-subgroup inheritance and the index
-  multiplicativity equivalence on compact groups.
-* `TauCeti.HasUnitProOrder.subgroup`: inheritance from a profinite group to an arbitrary subgroup
-  (in particular to every closed subgroup).
-* `TauCeti.IsProP.hasUnitProOrder`, `TauCeti.IsProP.hasUnitProOrder_iff`: invertible pro-order for
-  compact pro-`p` groups when `IsUnit (p : A)`, and the exact criterion for nontrivial profinite
-  pro-`p` groups.
-* `TauCeti.HasUnitProOrder.map`, `TauCeti.HasCofinalUnitProOrder.map`: base change along ring
-  homomorphisms `A →+* B`.
-* `TauCeti.hasUnitProOrder_prod_iff`, `TauCeti.hasCofinalUnitProOrder_prod_iff`: finite products
-  have (cofinal) invertible pro-order in `A` if and only if both factors do.
-* `TauCeti.hasCofinalUnitProOrder_iff_hasBasis_nhds_one`,
-  `TauCeti.hasCofinalUnitProOrder_iff_forall_openSubgroup_exists_le`: neighbourhood-basis and
-  coinitiality characterizations of `HasCofinalUnitProOrder`.
-* `TauCeti.HasCofinalUnitProOrder.nonarchimedeanGroup`,
-  `TauCeti.HasCofinalUnitProOrder.locallyCompactSpace`: a topological group with cofinal unit
-  pro-order is nonarchimedean and locally compact.
-* `TauCeti.hasCofinalUnitProOrder_of_discreteTopology`: discrete groups have cofinal unit pro-order
-  over every semiring.
-* `TauCeti.hasCofinalUnitProOrder_iff_isUnit_of_isProP`: for a non-discrete totally disconnected
-  topological group with a compact open pro-`p` subgroup (`p` prime), `HasCofinalUnitProOrder A G`
-  holds if and only if `IsUnit (p : A)`.
+* {forward}`TauCeti.hasUnitProOrder_iff_forall_openSubgroup_isUnit_index`: for a compact group with
+  separately continuous multiplication, {forward (full := TauCeti.HasUnitProOrder)}`HasUnitProOrder`
+  for $`A` and $`U` is equivalent to every open subgroup having index invertible in $`A`.
+* {forward}`TauCeti.hasUnitProOrder_iff_forall_profiniteOrder_ne_zero`,
+  {forward}`TauCeti.hasUnitProOrder_iff_forall_dvd_profiniteOrder`: equivalence with every prime
+  dividing {forward}`TauCeti.profiniteOrder` of $`U` casting to a unit of $`A`.
+* {forward}`TauCeti.HasUnitProOrder.of_isOpen`, {forward}`TauCeti.HasUnitProOrder.openSubgroup`,
+  {forward}`OpenSubgroup.hasUnitProOrder_and_isUnit_index_iff`: open-subgroup inheritance and the
+  index multiplicativity equivalence on compact groups.
+* {forward}`TauCeti.HasUnitProOrder.subgroup`: inheritance from a profinite group to an arbitrary
+  subgroup (in particular to every closed subgroup).
+* {forward}`TauCeti.IsProP.hasUnitProOrder`, {forward}`TauCeti.IsProP.hasUnitProOrder_iff`:
+  invertible pro-order for compact pro-$`p` groups when {name}`IsUnit` $`(p : A)`, and the exact
+  criterion for nontrivial profinite pro-$`p` groups.
+* {forward}`TauCeti.HasUnitProOrder.map`, {forward}`TauCeti.HasCofinalUnitProOrder.map`: base change
+  along ring homomorphisms {name}`RingHom` from $`A` to $`B`.
+* {forward}`TauCeti.hasUnitProOrder_prod_iff`, {forward}`TauCeti.hasCofinalUnitProOrder_prod_iff`:
+  finite products have (cofinal) invertible pro-order in $`A` if and only if both factors do.
+* {forward}`TauCeti.hasCofinalUnitProOrder_iff_hasBasis_nhds_one`,
+  {forward}`TauCeti.hasCofinalUnitProOrder_iff_forall_openSubgroup_exists_le`: neighbourhood-basis
+  and coinitiality characterizations of
+  {forward (full := TauCeti.HasCofinalUnitProOrder)}`HasCofinalUnitProOrder`.
+* {forward}`TauCeti.HasCofinalUnitProOrder.nonarchimedeanGroup`,
+  {forward}`TauCeti.HasCofinalUnitProOrder.locallyCompactSpace`: a topological group with cofinal
+  unit pro-order is nonarchimedean and locally compact.
+* {forward}`TauCeti.hasCofinalUnitProOrder_of_discreteTopology`: discrete groups have cofinal unit
+  pro-order over every semiring.
+* {forward}`TauCeti.hasCofinalUnitProOrder_iff_isUnit_of_isProP`: for a non-discrete totally
+  disconnected topological group with a compact open pro-$`p` subgroup ($`p` prime),
+  {forward (full := TauCeti.HasCofinalUnitProOrder)}`HasCofinalUnitProOrder` for $`A` and $`G` holds
+  if and only if {name}`IsUnit` $`(p : A)`.
 
 ## References
 
-* J. Bernstein, *Second adjointness for representations of reductive p-adic groups*, Section 1.3.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Sections 2.2 and 2.3.
+* J. Bernstein, _Second adjointness for representations of reductive p-adic groups_, Section 1.3.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Sections 2.2 and 2.3.
 -/
 
 public section
@@ -100,10 +110,10 @@ universe u v w
 
 /-! ### Groups of invertible pro-order -/
 
-/-- A topological group `U` has **invertible pro-order** in a semiring `A` when the `Nat.card` of
-every quotient by an open normal subgroup casts to a unit in `A`. For a compact group with
-separately continuous multiplication, these quotients are finite and represent all continuous finite
-quotients of `U`. -/
+/-- A topological group {lean}`U` has *invertible pro-order* in a semiring {lean}`A` when the
+{name}`Nat.card` of every quotient by an open normal subgroup casts to a unit in {lean}`A`. For a
+compact group with separately continuous multiplication, these quotients are finite and represent
+all continuous finite quotients of {lean}`U`. -/
 def HasUnitProOrder (A : Type u) [Semiring A] (U : Type v) [Group U] [TopologicalSpace U] : Prop :=
   ∀ N : OpenNormalSubgroup U, IsUnit (Nat.card (U ⧸ N.toSubgroup) : A)
 
@@ -111,19 +121,19 @@ section Basic
 
 variable {A : Type u} [Semiring A] {U : Type v} [Group U] [TopologicalSpace U]
 
-/-- Defining characterization of `TauCeti.HasUnitProOrder`. -/
+/-- Defining characterization of {name}`TauCeti.HasUnitProOrder`. -/
 theorem hasUnitProOrder_iff :
     HasUnitProOrder A U ↔ ∀ N : OpenNormalSubgroup U, IsUnit (Nat.card (U ⧸ N.toSubgroup) : A) :=
   (Iff.rfl)
 
-/-- For a group of invertible pro-order in `A`, every quotient by an open normal subgroup has order
-invertible in `A`. -/
+/-- For a group of invertible pro-order in {lean}`A`, every quotient by an open normal subgroup has
+order invertible in {lean}`A`. -/
 theorem HasUnitProOrder.isUnit_card_quotient (hU : HasUnitProOrder A U)
     (N : OpenNormalSubgroup U) : IsUnit (Nat.card (U ⧸ N.toSubgroup) : A) :=
   hU N
 
-/-- For a group of invertible pro-order in `A`, every open normal subgroup has index invertible in
-`A`. -/
+/-- For a group of invertible pro-order in {lean}`A`, every open normal subgroup has index
+invertible in {lean}`A`. -/
 theorem HasUnitProOrder.isUnit_index_openNormalSubgroup (hU : HasUnitProOrder A U)
     (N : OpenNormalSubgroup U) : IsUnit (N.toSubgroup.index : A) := by
   rw [Subgroup.index_eq_card]
@@ -143,7 +153,7 @@ theorem hasUnitProOrder_of_subsingleton [Subsingleton U] : HasUnitProOrder A U :
   exact isUnit_one
 
 /-- A preconnected group with separately continuous multiplication has invertible pro-order in every
-semiring, because its only open normal subgroup is `⊤`. -/
+semiring, because its only open normal subgroup is {lean}`(⊤ : Subgroup U)`. -/
 theorem hasUnitProOrder_of_preconnectedSpace [SeparatelyContinuousMul U] [PreconnectedSpace U] :
     HasUnitProOrder A U := by
   intro N
@@ -154,7 +164,8 @@ theorem hasUnitProOrder_of_preconnectedSpace [SeparatelyContinuousMul U] [Precon
   exact isUnit_one
 
 /-- Every compact group with separately continuous multiplication has invertible pro-order in any
-algebra over a characteristic-zero semifield `K`, for instance in every `ℚ`-algebra. -/
+algebra over a characteristic-zero semifield {lean}`K`, for instance in every $`\mathbb{Q}`-algebra.
+-/
 theorem hasUnitProOrder_of_algebra (K : Type*) [Semifield K] [CharZero K] [Algebra K A]
     [SeparatelyContinuousMul U] [CompactSpace U] : HasUnitProOrder A U :=
   fun _ ↦ isUnit_natCast_of_ne_zero K Nat.card_pos.ne'
@@ -203,8 +214,8 @@ theorem hasUnitProOrder_congr {V : Type w} [Group V] [TopologicalSpace V] (e : U
     HasUnitProOrder A U ↔ HasUnitProOrder A V :=
   ⟨fun h ↦ h.of_equiv e, fun h ↦ h.of_equiv e.symm⟩
 
-/-- For subgroups `H ≤ K` of a topological group, `H` has invertible pro-order exactly when
-`H.subgroupOf K` does. -/
+/-- For subgroups $`H \le K` of a topological group, {lean}`H` has invertible pro-order exactly when
+{lean}`H.subgroupOf K` does. -/
 theorem _root_.Subgroup.hasUnitProOrder_subgroupOf_iff {H K : Subgroup U} (hHK : H ≤ K) :
     HasUnitProOrder A (H.subgroupOf K) ↔ HasUnitProOrder A H :=
   hasUnitProOrder_congr
@@ -212,14 +223,14 @@ theorem _root_.Subgroup.hasUnitProOrder_subgroupOf_iff {H K : Subgroup U} (hHK :
       continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
       continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _ }
 
-/-- The top subgroup of `U` has invertible pro-order if and only if `U` does. -/
+/-- The top subgroup of {lean}`U` has invertible pro-order if and only if {lean}`U` does. -/
 @[simp]
 theorem hasUnitProOrder_top_iff : HasUnitProOrder A (⊤ : Subgroup U) ↔ HasUnitProOrder A U :=
   hasUnitProOrder_congr Subgroup.topContinuousMulEquiv
 
-/-- On a discrete group `U` (finite or infinite), `HasUnitProOrder A U` holds if and only if
-`Nat.card U` casts to a unit in `A`. When `U` is infinite, `Nat.card U = 0`, and both sides hold
-only for the zero semiring. -/
+/-- On a discrete group {lean}`U` (finite or infinite), {lean}`HasUnitProOrder A U` holds if and
+only if {lean}`Nat.card U` casts to a unit in {lean}`A`. When {lean}`U` is infinite,
+{lean}`Nat.card U = 0`, and both sides hold only for the zero semiring. -/
 theorem hasUnitProOrder_iff_isUnit_card [DiscreteTopology U] :
     HasUnitProOrder A U ↔ IsUnit (Nat.card U : A) := by
   refine ⟨fun h ↦ ?_, fun hu N ↦ ?_⟩
@@ -231,8 +242,8 @@ theorem hasUnitProOrder_iff_isUnit_card [DiscreteTopology U] :
       rw [mul_comm]
       exact N.toSubgroup.card_mul_index.symm⟩
 
-/-- A product of two topological groups with invertible pro-order in `A` again has invertible
-pro-order in `A`. -/
+/-- A product of two topological groups with invertible pro-order in {lean}`A` again has invertible
+pro-order in {lean}`A`. -/
 theorem HasUnitProOrder.prod {V : Type w} [Group V] [TopologicalSpace V]
     (hU : HasUnitProOrder A U) (hV : HasUnitProOrder A V) : HasUnitProOrder A (U × V) := by
   intro N
@@ -255,8 +266,8 @@ theorem HasUnitProOrder.prod {V : Type w} [Group V] [TopologicalSpace V]
     exact (hU N₁).mul (hV N₂)
   exact hmul.natCast_of_dvd hdvd
 
-/-- A product `U × V` of topological groups has invertible pro-order in `A` if and only if both
-factors do. -/
+/-- A product $`U \times V` of topological groups has invertible pro-order in {lean}`A` if and only
+if both factors do. -/
 @[simp]
 theorem hasUnitProOrder_prod_iff {V : Type w} [Group V] [TopologicalSpace V] :
     HasUnitProOrder A (U × V) ↔ HasUnitProOrder A U ∧ HasUnitProOrder A V :=
@@ -272,14 +283,14 @@ section Characterizations
 
 variable {A : Type u} [Semiring A] {U : Type v} [Group U] [TopologicalSpace U]
 
-/-- If every open subgroup of `U` has index invertible in `A`, then `U` has invertible pro-order in
-`A`. -/
+/-- If every open subgroup of {lean}`U` has index invertible in {lean}`A`, then {lean}`U` has
+invertible pro-order in {lean}`A`. -/
 theorem hasUnitProOrder_of_forall_openSubgroup_isUnit_index
     (h : ∀ U' : OpenSubgroup U, IsUnit (U'.toSubgroup.index : A)) : HasUnitProOrder A U :=
   fun N ↦ Subgroup.index_eq_card N.toSubgroup ▸ h N.toOpenSubgroup
 
-/-- Every prime in the support of `TauCeti.profiniteOrder U` casts to a unit in `A` whenever
-`HasUnitProOrder A U` holds. -/
+/-- Every prime in the support of {lean}`TauCeti.profiniteOrder U` casts to a unit in {lean}`A`
+whenever {lean}`HasUnitProOrder A U` holds. -/
 theorem HasUnitProOrder.isUnit_of_profiniteOrder_ne_zero (hU : HasUnitProOrder A U)
     {p : Nat.Primes} (hp : profiniteOrder U p ≠ 0) : IsUnit ((p : ℕ) : A) := by
   rw [profiniteOrder_apply] at hp
@@ -295,7 +306,7 @@ theorem HasUnitProOrder.isUnit_of_profiniteOrder_ne_zero (hU : HasUnitProOrder A
   exact (hU N).natCast_of_dvd hdvd
 
 /-- In a group with separately continuous multiplication and invertible pro-order, every open
-subgroup of finite index has index invertible in `A`, via its open normal core. -/
+subgroup of finite index has index invertible in {lean}`A`, via its open normal core. -/
 theorem HasUnitProOrder.isUnit_index_of_finiteIndex [SeparatelyContinuousMul U]
     (hU : HasUnitProOrder A U) {H : Subgroup U} (hH : IsOpen (H : Set U)) [H.FiniteIndex] :
     IsUnit (H.index : A) := by
@@ -308,28 +319,29 @@ section Compact
 variable [SeparatelyContinuousMul U] [CompactSpace U]
 
 /-- In a compact group with separately continuous multiplication and invertible pro-order, every
-open subgroup has index invertible in `A`. -/
+open subgroup has index invertible in {lean}`A`. -/
 theorem HasUnitProOrder.isUnit_index (hU : HasUnitProOrder A U) {H : Subgroup U}
     (hH : IsOpen (H : Set U)) : IsUnit (H.index : A) := by
   have : Finite (U ⧸ H) := H.quotient_finite_of_isOpen hH
   have : H.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
   exact hU.isUnit_index_of_finiteIndex hH
 
-/-- Bundled `OpenSubgroup` form of `TauCeti.HasUnitProOrder.isUnit_index`. -/
+/-- Bundled {name}`OpenSubgroup` form of {name}`TauCeti.HasUnitProOrder.isUnit_index`. -/
 theorem HasUnitProOrder.isUnit_index_openSubgroup (hU : HasUnitProOrder A U)
     (U' : OpenSubgroup U) : IsUnit (U'.toSubgroup.index : A) :=
   hU.isUnit_index U'.isOpen
 
-/-- **Open-subgroup index criterion.** A compact group with separately continuous multiplication has
-invertible pro-order in `A` if and only if the index of every open subgroup is invertible in `A`. -/
+/-- *Open-subgroup index criterion.* A compact group with separately continuous multiplication has
+invertible pro-order in {lean}`A` if and only if the index of every open subgroup is invertible in
+{lean}`A`. -/
 theorem hasUnitProOrder_iff_forall_openSubgroup_isUnit_index :
     HasUnitProOrder A U ↔ ∀ U' : OpenSubgroup U, IsUnit (U'.toSubgroup.index : A) :=
   ⟨fun hU U' ↦ hU.isUnit_index_openSubgroup U',
     hasUnitProOrder_of_forall_openSubgroup_isUnit_index⟩
 
-/-- **Supernatural-order criterion.** A compact group with separately continuous multiplication has
-invertible pro-order in `A` if and only if every prime in the support of `TauCeti.profiniteOrder U`
-casts to a unit in `A`. -/
+/-- *Supernatural-order criterion.* A compact group with separately continuous multiplication has
+invertible pro-order in {lean}`A` if and only if every prime in the support of
+{lean}`TauCeti.profiniteOrder U` casts to a unit in {lean}`A`. -/
 theorem hasUnitProOrder_iff_forall_profiniteOrder_ne_zero :
     HasUnitProOrder A U ↔ ∀ p : Nat.Primes, profiniteOrder U p ≠ 0 → IsUnit ((p : ℕ) : A) := by
   refine ⟨fun hU _ hp ↦ hU.isUnit_of_profiniteOrder_ne_zero hp, fun hp N ↦ ?_⟩
@@ -346,9 +358,10 @@ theorem hasUnitProOrder_iff_forall_profiniteOrder_ne_zero :
     exact hqd
   exact absurd (Nat.cast_le.mpr hpos) (not_le_of_gt (lt_of_le_of_lt hval zero_lt_one))
 
-/-- Supernatural-divisibility form of `TauCeti.hasUnitProOrder_iff_forall_profiniteOrder_ne_zero`:
-a compact group with separately continuous multiplication has invertible pro-order in `A` if and
-only if every prime dividing `TauCeti.profiniteOrder U` casts to a unit in `A`. -/
+/-- Supernatural-divisibility form of
+{name}`TauCeti.hasUnitProOrder_iff_forall_profiniteOrder_ne_zero`: a compact group with separately
+continuous multiplication has invertible pro-order in {lean}`A` if and only if every prime dividing
+{lean}`TauCeti.profiniteOrder U` casts to a unit in {lean}`A`. -/
 theorem hasUnitProOrder_iff_forall_dvd_profiniteOrder :
     HasUnitProOrder A U ↔
       ∀ p : Nat.Primes, (p : Supernatural) ∣ profiniteOrder U → IsUnit ((p : ℕ) : A) := by
@@ -365,9 +378,9 @@ section Subgroups
 
 variable {A : Type u} [Semiring A] {U : Type v} [Group U] [TopologicalSpace U]
 
-/-- If a subgroup `H` of `U` has invertible pro-order in `A` and its index `[U : H]` is invertible
-in `A`, then `U` itself has invertible pro-order in `A`. Neither openness of `H` nor compactness of
-`U` is needed. -/
+/-- If a subgroup {lean}`H` of {lean}`U` has invertible pro-order in {lean}`A` and its index
+$`[U : H]` is invertible in {lean}`A`, then {lean}`U` itself has invertible pro-order in {lean}`A`.
+Neither openness of {lean}`H` nor compactness of {lean}`U` is needed. -/
 theorem HasUnitProOrder.of_subgroup_of_isUnit_index {H : Subgroup U} (hH : HasUnitProOrder A H)
     (hind : IsUnit (H.index : A)) : HasUnitProOrder A U := by
   intro N
@@ -400,14 +413,14 @@ theorem HasUnitProOrder.of_isOpen [SeparatelyContinuousMul U] [CompactSpace U]
     exact ⟨H.index, (Subgroup.relIndex_mul_index (Subgroup.map_subtype_le M.toSubgroup)).symm⟩
   exact (hU.isUnit_index hM'open).natCast_of_dvd hdvd
 
-/-- Bundled `OpenSubgroup` form of `TauCeti.HasUnitProOrder.of_isOpen`. -/
+/-- Bundled {name}`OpenSubgroup` form of {name}`TauCeti.HasUnitProOrder.of_isOpen`. -/
 theorem HasUnitProOrder.openSubgroup [SeparatelyContinuousMul U] [CompactSpace U]
     (hU : HasUnitProOrder A U) (K : OpenSubgroup U) : HasUnitProOrder A K :=
   hU.of_isOpen K.isOpen
 
-/-- In a compact group with separately continuous multiplication, an ambient group `U` has
-invertible pro-order in `A` if and only if an open subgroup `K` has invertible pro-order and
-invertible index in `A`. -/
+/-- In a compact group with separately continuous multiplication, an ambient group {lean}`U` has
+invertible pro-order in {lean}`A` if and only if an open subgroup {lean}`K` has invertible pro-order
+and invertible index in {lean}`A`. -/
 theorem _root_.OpenSubgroup.hasUnitProOrder_and_isUnit_index_iff
     [SeparatelyContinuousMul U] [CompactSpace U] (K : OpenSubgroup U) :
     HasUnitProOrder A K ∧ IsUnit (K.toSubgroup.index : A) ↔ HasUnitProOrder A U :=
@@ -422,32 +435,34 @@ private theorem with_compact_openSubgroup [SeparatelyContinuousMul U]
   have : CompactSpace K := isCompact_iff_compactSpace.mp hKc
   exact h
 
-/-- If `K` is a compact open subgroup of `G` with invertible pro-order in `A`, then for every open
-subgroup `H` of `G` the relative index `[K : H ∩ K]` is invertible in `A`. -/
+/-- If {lean}`K` is a compact open subgroup of $`G` with invertible pro-order in {lean}`A`, then for
+every open subgroup {lean}`H` of $`G` the relative index $`[K : H \cap K]` is invertible in
+{lean}`A`. -/
 theorem HasUnitProOrder.isUnit_relIndex_openSubgroup [SeparatelyContinuousMul U]
     {K : OpenSubgroup U} (hK : HasUnitProOrder A K) (hKc : IsCompact (K : Set U))
     (H : OpenSubgroup U) : IsUnit ((H.toSubgroup.relIndex K.toSubgroup) : A) :=
   with_compact_openSubgroup hKc fun {_ _} ↦
     hK.isUnit_index (H.isOpen.preimage continuous_subtypeVal)
 
-/-- If `P` is a compact subgroup with invertible pro-order in `A`, then every subgroup `S ≤ P`
-whose copy `S.subgroupOf P` is open in `P` also has invertible pro-order in `A`. -/
+/-- If {lean}`P` is a compact subgroup with invertible pro-order in {lean}`A`, then every subgroup
+$`S \le P` whose copy {lean}`S.subgroupOf P` is open in {lean}`P` also has invertible pro-order in
+{lean}`A`. -/
 theorem HasUnitProOrder.of_le_of_isOpen_subgroupOf [SeparatelyContinuousMul U]
     {S P : Subgroup U} [CompactSpace P] (hP : HasUnitProOrder A P) (hSP : S ≤ P)
     (hS : IsOpen ((S.subgroupOf P : Subgroup P) : Set P)) : HasUnitProOrder A S :=
   (Subgroup.hasUnitProOrder_subgroupOf_iff hSP).mp (hP.of_isOpen hS)
 
-/-- If `K` is a compact open subgroup of `G` with invertible pro-order in `A`, then every open
-subgroup `H ≤ K` also has invertible pro-order in `A`. -/
+/-- If {lean}`K` is a compact open subgroup of $`G` with invertible pro-order in {lean}`A`, then
+every open subgroup $`H \le K` also has invertible pro-order in {lean}`A`. -/
 theorem HasUnitProOrder.mono_openSubgroup [SeparatelyContinuousMul U]
     {H K : OpenSubgroup U} (hK : HasUnitProOrder A K) (hKc : IsCompact (K : Set U))
     (hHK : H ≤ K) : HasUnitProOrder A H :=
   with_compact_openSubgroup hKc fun {_ _} ↦
     hK.of_le_of_isOpen_subgroupOf hHK (H.isOpen.preimage continuous_subtypeVal)
 
-/-- In a profinite group, invertible pro-order passes to every subgroup `H` in the subspace
-topology. Closedness of `H` is not needed here (it is needed only when `H` must itself be
-compact); in particular, every closed subgroup of a profinite group inherits invertible
+/-- In a profinite group, invertible pro-order passes to every subgroup {lean}`H` in the subspace
+topology. Closedness of {lean}`H` is not needed here (it is needed only when {lean}`H` must itself
+be compact); in particular, every closed subgroup of a profinite group inherits invertible
 pro-order. -/
 theorem HasUnitProOrder.subgroup [IsTopologicalGroup U] [CompactSpace U]
     [TotallyDisconnectedSpace U] (hU : HasUnitProOrder A U) (H : Subgroup U) :
@@ -466,15 +481,15 @@ theorem HasUnitProOrder.subgroup [IsTopologicalGroup U] [CompactSpace U]
 
 end Subgroups
 
-/-! ### Pro-`p` groups -/
+/-! ### Pro-$`p` groups -/
 
 section ProP
 
 variable {p : ℕ} {A : Type u} [Semiring A] {U : Type v} [Group U] [TopologicalSpace U]
 
-/-- **Every compact pro-`p` group with separately continuous multiplication has invertible
-pro-order in any semiring `A` where `(p : A)` is a unit.** Primality of `p` is not required: by
-Cauchy's theorem, every prime dividing a finite quotient order divides `p`. -/
+/-- *Every compact pro-{lean}`p` group with separately continuous multiplication has invertible
+pro-order in any semiring {lean}`A` where $`(p : A)` is a unit.* Primality of {lean}`p` is not
+required: by Cauchy's theorem, every prime dividing a finite quotient order divides {lean}`p`. -/
 theorem IsProP.hasUnitProOrder [SeparatelyContinuousMul U] [CompactSpace U]
     (hU : IsProP p U) (hp : IsUnit (p : A)) : HasUnitProOrder A U := by
   intro N
@@ -486,8 +501,8 @@ theorem IsProP.hasUnitProOrder [SeparatelyContinuousMul U] [CompactSpace U]
   have hqp : q ∣ p := hq.dvd_of_dvd_pow (hx ▸ orderOf_dvd_of_pow_eq_one hm)
   exact hp.natCast_of_dvd hqp
 
-/-- A nontrivial profinite pro-`p` group (with `p` prime) has invertible pro-order in `A` if and
-only if `(p : A)` is a unit. -/
+/-- A nontrivial profinite pro-{lean}`p` group (with {lean}`p` prime) has invertible pro-order in
+{lean}`A` if and only if $`(p : A)` is a unit. -/
 theorem IsProP.hasUnitProOrder_iff [Fact p.Prime] [IsTopologicalGroup U] [CompactSpace U]
     [TotallyDisconnectedSpace U] [Nontrivial U] (hU : IsProP p U) :
     HasUnitProOrder A U ↔ IsUnit (p : A) := by
@@ -509,8 +524,9 @@ end ProP
 
 /-! ### Cofinal families of compact open subgroups of invertible pro-order -/
 
-/-- A topological group `G` has **cofinal invertible pro-order** in a semiring `A` when every
-neighbourhood of `1 : G` contains a compact open subgroup `K` with `HasUnitProOrder A K`. -/
+/-- A topological group {lean}`G` has *cofinal invertible pro-order* in a semiring {lean}`A` when
+every neighbourhood of $`1 : G` contains a compact open subgroup $`K` with
+{forward (full := TauCeti.HasUnitProOrder)}`HasUnitProOrder` for $`A` and $`K`. -/
 def HasCofinalUnitProOrder (A : Type u) [Semiring A] (G : Type v) [Group G]
     [TopologicalSpace G] : Prop :=
   ∀ s ∈ 𝓝 (1 : G), ∃ K : OpenSubgroup G,
@@ -520,22 +536,23 @@ section Cofinal
 
 variable {A : Type u} [Semiring A] {G : Type v} [Group G] [TopologicalSpace G]
 
-/-- Defining characterization of `TauCeti.HasCofinalUnitProOrder`. -/
+/-- Defining characterization of {name}`TauCeti.HasCofinalUnitProOrder`. -/
 theorem hasCofinalUnitProOrder_iff :
     HasCofinalUnitProOrder A G ↔
       ∀ s ∈ 𝓝 (1 : G), ∃ K : OpenSubgroup G,
         IsCompact (K : Set G) ∧ HasUnitProOrder A K ∧ (K : Set G) ⊆ s :=
   (Iff.rfl)
 
-/-- Every neighbourhood of `1` in a group with `HasCofinalUnitProOrder A G` contains a compact open
-subgroup of invertible pro-order in `A`. -/
+/-- Every neighbourhood of $`1` in a group with {lean}`HasCofinalUnitProOrder A G` contains a
+compact open subgroup of invertible pro-order in {lean}`A`. -/
 theorem HasCofinalUnitProOrder.exists_openSubgroup_subset (hG : HasCofinalUnitProOrder A G)
     {s : Set G} (hs : s ∈ 𝓝 (1 : G)) :
     ∃ K : OpenSubgroup G, IsCompact (K : Set G) ∧ HasUnitProOrder A K ∧ (K : Set G) ⊆ s :=
   hG s hs
 
-/-- **Neighbourhood-basis characterization.** `HasCofinalUnitProOrder A G` holds if and only if the
-compact open subgroups of `G` with invertible pro-order in `A` form a neighbourhood basis of `1`. -/
+/-- *Neighbourhood-basis characterization.* {lean}`HasCofinalUnitProOrder A G` holds if and only if
+the compact open subgroups of {lean}`G` with invertible pro-order in {lean}`A` form a neighbourhood
+basis of $`1`. -/
 theorem hasCofinalUnitProOrder_iff_hasBasis_nhds_one :
     HasCofinalUnitProOrder A G ↔
       (𝓝 (1 : G)).HasBasis
@@ -550,43 +567,43 @@ theorem hasCofinalUnitProOrder_iff_hasBasis_nhds_one :
   · obtain ⟨K, ⟨hKc, hKu⟩, hKs⟩ := h.mp hs
     exact ⟨K, hKc, hKu, hKs⟩
 
-/-- The compact open subgroups of `G` with invertible pro-order in `A` form a neighbourhood basis
-of `1`. -/
+/-- The compact open subgroups of {lean}`G` with invertible pro-order in {lean}`A` form a
+neighbourhood basis of $`1`. -/
 theorem HasCofinalUnitProOrder.hasBasis_nhds_one (hG : HasCofinalUnitProOrder A G) :
     (𝓝 (1 : G)).HasBasis
       (fun K : OpenSubgroup G ↦ IsCompact (K : Set G) ∧ HasUnitProOrder A K)
       (fun K ↦ (K : Set G)) :=
   hasCofinalUnitProOrder_iff_hasBasis_nhds_one.mp hG
 
-/-- Every open subgroup of a group with `HasCofinalUnitProOrder A G` contains a compact open
-subgroup of invertible pro-order in `A`. -/
+/-- Every open subgroup of a group with {lean}`HasCofinalUnitProOrder A G` contains a compact open
+subgroup of invertible pro-order in {lean}`A`. -/
 theorem HasCofinalUnitProOrder.exists_le (hG : HasCofinalUnitProOrder A G) (U : OpenSubgroup G) :
     ∃ K : OpenSubgroup G, IsCompact (K : Set G) ∧ HasUnitProOrder A K ∧ K ≤ U :=
   hG (U : Set G) (U.isOpen.mem_nhds U.one_mem)
 
-/-- Under `HasCofinalUnitProOrder A G`, the compact open subgroups of `G` with invertible pro-order
-in `A` form a downward-directed family. -/
+/-- Under {lean}`HasCofinalUnitProOrder A G`, the compact open subgroups of {lean}`G` with
+invertible pro-order in {lean}`A` form a downward-directed family. -/
 theorem HasCofinalUnitProOrder.directedOn_ge (hG : HasCofinalUnitProOrder A G) :
     DirectedOn (· ≥ ·) {K : OpenSubgroup G | IsCompact (K : Set G) ∧ HasUnitProOrder A K} := by
   rintro K₁ - K₂ -
   obtain ⟨K, hKc, hKu, hK⟩ := hG.exists_le (K₁ ⊓ K₂)
   exact ⟨K, ⟨hKc, hKu⟩, le_inf_iff.mp hK⟩
 
-/-- A topological group with `HasCofinalUnitProOrder A G` is nonarchimedean. -/
+/-- A topological group with {lean}`HasCofinalUnitProOrder A G` is nonarchimedean. -/
 theorem HasCofinalUnitProOrder.nonarchimedeanGroup [IsTopologicalGroup G]
     (hG : HasCofinalUnitProOrder A G) : NonarchimedeanGroup G where
   is_nonarchimedean _ hs := (hG.exists_openSubgroup_subset hs).imp fun _ h ↦ h.2.2
 
-/-- A topological group with `HasCofinalUnitProOrder A G` is locally compact: it has a compact
-open subgroup, which is a compact neighbourhood of `1`. -/
+/-- A topological group with {lean}`HasCofinalUnitProOrder A G` is locally compact: it has a compact
+open subgroup, which is a compact neighbourhood of $`1`. -/
 theorem HasCofinalUnitProOrder.locallyCompactSpace [IsTopologicalGroup G]
     (hG : HasCofinalUnitProOrder A G) : LocallyCompactSpace G := by
   obtain ⟨K, hKc, -, -⟩ := hG.exists_openSubgroup_subset Filter.univ_mem
   exact hKc.locallyCompactSpace_of_mem_nhds_of_group K.mem_nhds_one
 
 /-- In a group with separately continuous multiplication, the compact open subgroups of invertible
-pro-order in `A` are closed under binary intersection and hence downward-directed, even without
-`HasCofinalUnitProOrder A G`. -/
+pro-order in {lean}`A` are closed under binary intersection and hence downward-directed, even
+without {lean}`HasCofinalUnitProOrder A G`. -/
 theorem directedOn_ge_isCompact_hasUnitProOrder [SeparatelyContinuousMul G] :
     DirectedOn (· ≥ ·) {K : OpenSubgroup G | IsCompact (K : Set G) ∧ HasUnitProOrder A K} := by
   rintro K₁ ⟨hK₁c, hK₁u⟩ K₂ -
@@ -594,8 +611,8 @@ theorem directedOn_ge_isCompact_hasUnitProOrder [SeparatelyContinuousMul G] :
     inf_le_left, inf_le_right⟩
 
 /-- In a nonarchimedean topological group (and hence in every locally profinite group),
-`HasCofinalUnitProOrder A G` holds if and only if every open subgroup contains a compact open
-subgroup with invertible pro-order in `A`. -/
+{lean}`HasCofinalUnitProOrder A G` holds if and only if every open subgroup contains a compact open
+subgroup with invertible pro-order in {lean}`A`. -/
 theorem hasCofinalUnitProOrder_iff_forall_openSubgroup_exists_le [NonarchimedeanGroup G] :
     HasCofinalUnitProOrder A G ↔
       ∀ U : OpenSubgroup G, ∃ K : OpenSubgroup G,
@@ -605,8 +622,8 @@ theorem hasCofinalUnitProOrder_iff_forall_openSubgroup_exists_le [Nonarchimedean
   obtain ⟨K, hKc, hKu, hKU⟩ := h U
   exact ⟨K, hKc, hKu, Set.Subset.trans hKU hUs⟩
 
-/-- Every discrete group has `HasCofinalUnitProOrder A G` over every semiring `A`, witnessed by the
-trivial subgroup. -/
+/-- Every discrete group has {lean}`HasCofinalUnitProOrder A G` over every semiring {lean}`A`,
+witnessed by the trivial subgroup. -/
 theorem hasCofinalUnitProOrder_of_discreteTopology [DiscreteTopology G] :
     HasCofinalUnitProOrder A G := by
   intro s hs
@@ -619,19 +636,20 @@ theorem hasCofinalUnitProOrder_of_discreteTopology [DiscreteTopology G] :
   rw [hB, Set.singleton_subset_iff]
   exact mem_of_mem_nhds hs
 
-/-- `HasCofinalUnitProOrder` is preserved along semiring homomorphisms. -/
+/-- {name}`HasCofinalUnitProOrder` is preserved along semiring homomorphisms. -/
 theorem HasCofinalUnitProOrder.map {B : Type w} [Semiring B] (hG : HasCofinalUnitProOrder A G)
     (f : A →+* B) : HasCofinalUnitProOrder B G := by
   intro s hs
   obtain ⟨K, hKc, hKu, hKs⟩ := hG s hs
   exact ⟨K, hKc, hKu.map f, hKs⟩
 
-/-- `HasCofinalUnitProOrder` is invariant under ring isomorphism of the coefficient semiring. -/
+/-- {name}`HasCofinalUnitProOrder` is invariant under ring isomorphism of the coefficient semiring.
+-/
 theorem hasCofinalUnitProOrder_congr_ring {B : Type w} [Semiring B] (e : A ≃+* B) :
     HasCofinalUnitProOrder A G ↔ HasCofinalUnitProOrder B G :=
   ⟨fun h ↦ h.map e.toRingHom, fun h ↦ h.map e.symm.toRingHom⟩
 
-/-- `HasCofinalUnitProOrder` is preserved along topological group isomorphisms. -/
+/-- {name}`HasCofinalUnitProOrder` is preserved along topological group isomorphisms. -/
 theorem HasCofinalUnitProOrder.of_equiv {H : Type w} [Group H] [TopologicalSpace H]
     (hG : HasCofinalUnitProOrder A G) (e : G ≃ₜ* H) : HasCofinalUnitProOrder A H := by
   intro s hs
@@ -662,13 +680,13 @@ theorem HasCofinalUnitProOrder.of_equiv {H : Type w} [Group H] [TopologicalSpace
   rw [hcoe, Set.image_subset_iff]
   exact hKs
 
-/-- `HasCofinalUnitProOrder` is invariant under topological group isomorphism. -/
+/-- {name}`HasCofinalUnitProOrder` is invariant under topological group isomorphism. -/
 theorem hasCofinalUnitProOrder_congr {H : Type w} [Group H] [TopologicalSpace H] (e : G ≃ₜ* H) :
     HasCofinalUnitProOrder A G ↔ HasCofinalUnitProOrder A H :=
   ⟨fun h ↦ h.of_equiv e, fun h ↦ h.of_equiv e.symm⟩
 
-/-- A product of two topological groups with `HasCofinalUnitProOrder` in `A` again has
-`HasCofinalUnitProOrder` in `A`. -/
+/-- A product of two topological groups with {name}`HasCofinalUnitProOrder` in {lean}`A` again has
+{name}`HasCofinalUnitProOrder` in {lean}`A`. -/
 theorem HasCofinalUnitProOrder.prod {H : Type w} [Group H] [TopologicalSpace H]
     (hG : HasCofinalUnitProOrder A G) (hH : HasCofinalUnitProOrder A H) :
     HasCofinalUnitProOrder A (G × H) := by
@@ -710,8 +728,8 @@ private theorem HasCofinalUnitProOrder.of_prod_left {H : Type w} [Group H] [Topo
   rw [hcoe, Set.image_subset_iff]
   exact fun x hx ↦ (hKs hx).1
 
-/-- A product `G × H` of topological groups has `HasCofinalUnitProOrder` in `A` if and only if both
-factors do. -/
+/-- A product $`G \times H` of topological groups has {name}`HasCofinalUnitProOrder` in {lean}`A` if
+and only if both factors do. -/
 @[simp]
 theorem hasCofinalUnitProOrder_prod_iff {H : Type w} [Group H] [TopologicalSpace H] :
     HasCofinalUnitProOrder A (G × H) ↔
@@ -722,7 +740,8 @@ theorem hasCofinalUnitProOrder_prod_iff {H : Type w} [Group H] [TopologicalSpace
       continuous_invFun := continuous_swap }
   exact ⟨fun h ↦ ⟨h.of_prod_left, (h.of_equiv eswap).of_prod_left⟩, fun ⟨hG, hH⟩ ↦ hG.prod hH⟩
 
-/-- An open subgroup `U` of `G` has `HasCofinalUnitProOrder A U` if and only if `G` does. -/
+/-- An open subgroup {lean}`U` of {lean}`G` has {lean}`HasCofinalUnitProOrder A U` if and only if
+{lean}`G` does. -/
 @[simp]
 theorem _root_.OpenSubgroup.hasCofinalUnitProOrder_iff (U : OpenSubgroup G) :
     HasCofinalUnitProOrder A U ↔ HasCofinalUnitProOrder A G := by
@@ -762,12 +781,13 @@ theorem _root_.OpenSubgroup.hasCofinalUnitProOrder_iff (U : OpenSubgroup G) :
     obtain ⟨y, hy, hyx⟩ := hKs hx
     exact Subtype.ext hyx ▸ hy
 
-/-- `HasCofinalUnitProOrder` passes to every open subgroup. -/
+/-- {name}`HasCofinalUnitProOrder` passes to every open subgroup. -/
 theorem HasCofinalUnitProOrder.openSubgroup (hG : HasCofinalUnitProOrder A G)
     (U : OpenSubgroup G) : HasCofinalUnitProOrder A U :=
   U.hasCofinalUnitProOrder_iff.mpr hG
 
-/-- Every profinite group of invertible pro-order in `A` also has `HasCofinalUnitProOrder A U`. -/
+/-- Every profinite group of invertible pro-order in {lean}`A` also has
+{name}`HasCofinalUnitProOrder` for $`A` and $`U`. -/
 theorem HasUnitProOrder.hasCofinalUnitProOrder [IsTopologicalGroup G] [CompactSpace G]
     [TotallyDisconnectedSpace G] (hG : HasUnitProOrder A G) :
     HasCofinalUnitProOrder A G := by
@@ -777,9 +797,10 @@ theorem HasUnitProOrder.hasCofinalUnitProOrder [IsTopologicalGroup G] [CompactSp
   exact ⟨N.toOpenSubgroup, N.toOpenSubgroup.isClosed.isCompact,
     hG.openSubgroup N.toOpenSubgroup, hNW.trans hWs⟩
 
-/-- **Locally pro-`p` criterion for `HasCofinalUnitProOrder`.** Let `G` be a non-discrete totally
-disconnected topological group admitting a compact open pro-`p` subgroup `U₀` (with `p` prime).
-Then `HasCofinalUnitProOrder A G` holds if and only if `(p : A)` is a unit. -/
+/-- *Locally pro-{lean}`p` criterion for {name}`HasCofinalUnitProOrder`.* Let {lean}`G` be a
+non-discrete totally disconnected topological group admitting a compact open pro-{lean}`p` subgroup
+{lean}`U₀` (with {lean}`p` prime). Then {lean}`HasCofinalUnitProOrder A G` holds if and only if
+$`(p : A)` is a unit. -/
 theorem hasCofinalUnitProOrder_iff_isUnit_of_isProP {p : ℕ} [Fact p.Prime]
     [IsTopologicalGroup G] [TotallyDisconnectedSpace G] (hnd : ¬ DiscreteTopology G)
     {U₀ : OpenSubgroup G} (hU₀ : IsCompact (U₀ : Set G)) (hproP : IsProP p U₀) :

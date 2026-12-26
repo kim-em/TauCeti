@@ -8,28 +8,33 @@ module
 public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Topology.Algebra.Group.Defs
 public import Mathlib.Topology.Algebra.GroupWithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of difference quotients at an isolated point
 
-The difference quotient `(f x - f μ) / (x - μ)` of a function `f` continuous on a set `S` is
-continuous on `S` as soon as `μ` is an isolated point of `S` or does not lie in its closure: away
-from `μ` it is a quotient by a nonzero continuous function, and near `μ` the set `S` is the single
-point `μ`.
+The difference quotient $`(f x - f \mu) / (x - \mu)` of a function $`f` continuous on a set $`S` is
+continuous on $`S` as soon as $`\mu` is an isolated point of $`S` or does not lie in its closure:
+away from $`\mu` it is a quotient by a nonzero continuous function, and near $`\mu` the set $`S` is
+the single point $`\mu`.
 
 ## Main results
 
-* `ContinuousOn.sub_div_sub_of_eventually_imp_eq`: the difference quotient of a function continuous
-  on a set `S` at a point `μ` that is not an accumulation point of `S` is continuous on `S`.
+* {forward}`ContinuousOn.sub_div_sub_of_eventually_imp_eq`: the difference quotient of a function
+  continuous on a set $`S` at a point $`\mu` that is not an accumulation point of $`S` is continuous
+  on $`S`.
 -/
 
 public section
 
 open Filter Topology
 
-/-- The difference quotient `(f x - f μ) / (x - μ)` of a function `f` continuous on a set `S` is
-continuous on `S` as soon as no point of `S` other than `μ` lies near `μ`, that is, when `μ` is an
-isolated point of `S` or does not lie in its closure. -/
+/-- The difference quotient {lean}`(f x - f μ) / (x - μ)` of a function {lean}`f` continuous on a
+set {lean}`S` is continuous on {lean}`S` as soon as no point of {lean}`S` other than {lean}`μ` lies
+near {lean}`μ`, that is, when {lean}`μ` is an isolated point of {lean}`S` or does not lie in its
+closure. -/
 theorem ContinuousOn.sub_div_sub_of_eventually_imp_eq {R : Type*} [Field R] [TopologicalSpace R]
     [ContinuousMul R] [ContinuousSub R] [ContinuousInv₀ R] {f : R → R} {S : Set R} {μ : R}
     (hf : ContinuousOn f S) (hμ : ∀ᶠ x in 𝓝 μ, x ∈ S → x = μ) :

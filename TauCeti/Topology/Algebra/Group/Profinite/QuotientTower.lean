@@ -14,63 +14,68 @@ public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.GroupTheory.QuotientGroup.Map
 import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Algebra.Group.Profinite.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Towers of finite quotients of a topological group
 
-A *tower of finite quotients* of a topological group `Γ` is a sequence of continuous surjective
-homomorphisms `q n : Γ → A n` onto discrete groups, with transition homomorphisms
-`t h : A n → A m` for `m ≤ n` satisfying `t h ∘ q n = q m`, whose kernels separate the points of
-`Γ`. Over a compact group such a tower is a countable presentation of `Γ` by finite quotients:
-the groups `A n` are finite, the kernels `ker q n` form a decreasing neighbourhood basis of `1`,
-so every open subgroup contains one of them, and every locally constant function on `Γ` factors
-through some `q n`. The units `ℤ_pˣ` with their reductions modulo `p ^ n`, and `ℤ_p` with its
-truncations, are the basic examples.
+A _tower of finite quotients_ of a topological group $`\Gamma` is a sequence of continuous
+surjective homomorphisms $`q n : \Gamma \to A n` onto discrete groups, with transition homomorphisms
+$`t h : A n \to A m` for $`m \le n` satisfying $`t h \circ q n = q m`, whose kernels separate the
+points of $`\Gamma`. Over a compact group such a tower is a countable presentation of $`\Gamma` by
+finite quotients: the groups $`A(n)` are finite, the kernels $`\ker(q(n))` form a decreasing
+neighbourhood basis of $`1`, so every open subgroup contains one of them, and every locally constant
+function on $`\Gamma` factors through some $`q(n)`. The units $`\mathbb{Z}_p^x` with their
+reductions modulo $`p^n`, and $`\mathbb{Z}_p` with its truncations, are the basic examples.
 
-Such a tower is how measures on `Γ` and elements of the completed group algebra of `Γ` are
-described by countably many finite coordinates: test functions that are locally constant descend
-to some finite level `A n`, and the finite levels are cofinal among all the finite quotients
-`Γ ⧸ U` by open normal subgroups.
+Such a tower is how measures on $`\Gamma` and elements of the completed group algebra of $`\Gamma`
+are described by countably many finite coordinates: test functions that are locally constant descend
+to some finite level $`A(n)`, and the finite levels are cofinal among all the finite quotients
+$`\Gamma / U` by open normal subgroups.
 
 ## Main definitions
 
-* `TauCeti.FiniteQuotientTower Γ A`: a tower of discrete quotients `q n : Γ →ₜ* A n` with
-  transition homomorphisms and point-separating kernels.
-* `TauCeti.FiniteQuotientTower.ker`: the kernel of `q n`, as an open normal subgroup.
-* `TauCeti.FiniteQuotientTower.toQuotient`: for a normal subgroup `U` containing the kernel of
-  `q n`, the homomorphism `A n →* Γ ⧸ U` through which the quotient map factors.
-* `TauCeti.FiniteQuotientTower.compatibleFamilies`: the families of finitely supported
+* {name}`TauCeti.FiniteQuotientTower` of $`\Gamma` and $`A`: a tower of discrete quotients $`q(n)`,
+  continuous homomorphisms from $`\Gamma` to $`A(n)`, with transition homomorphisms and
+  point-separating kernels.
+* {forward}`TauCeti.FiniteQuotientTower.ker`: the kernel of $`q(n)`, as an open normal subgroup.
+* {forward}`TauCeti.FiniteQuotientTower.toQuotient`: for a normal subgroup $`U` containing the
+  kernel of $`q(n)`, the homomorphism from $`A(n)` to $`\Gamma / U` through which the quotient map
+  factors.
+* {forward}`TauCeti.FiniteQuotientTower.compatibleFamilies`: the families of finitely supported
   coefficients on the levels that are compatible under the transition maps; these are the
-  coordinates of measures on `Γ`.
+  coordinates of measures on $`\Gamma`.
 
 ## Main results
 
-* `TauCeti.FiniteQuotientTower.ext`: a tower is determined by its projections; the transition
-  homomorphisms are forced by surjectivity.
-* `TauCeti.FiniteQuotientTower.t_t`: the transition homomorphisms compose.
-* `TauCeti.FiniteQuotientTower.totallySeparatedSpace`: a group with a tower is totally separated,
-  hence Hausdorff and totally disconnected.
-* `TauCeti.FiniteQuotientTower.isTopologicalGroup`: over a compact space the tower makes the
-  group operations continuous.
-* `TauCeti.FiniteQuotientTower.hasAntitoneBasis_nhds_one`: over a compact group the kernels form
-  a decreasing neighbourhood basis of `1`.
-* `TauCeti.FiniteQuotientTower.exists_ker_le_of_isOpen`: every open subgroup of a compact group
-  contains the kernel of some level.
-* `TauCeti.FiniteQuotientTower.exists_comp_q_eq`: every locally constant function on a compact
-  group factors through some level.
-* `TauCeti.FiniteQuotientTower.exists_monoidHom_comp_q_eq`: every locally constant homomorphism
-  factors through some level by a homomorphism.
-* `TauCeti.FiniteQuotientTower.mapOfLE_toQuotient`: factoring the quotient maps through a level is
-  compatible with the quotient homomorphisms `Γ ⧸ U → Γ ⧸ V`.
-* `TauCeti.FiniteQuotientTower.mapDomain_toQuotient_eq`: the pushforward of a compatible family
-  to `Γ ⧸ U` does not depend on the level used.
+* {forward}`TauCeti.FiniteQuotientTower.ext`: a tower is determined by its projections; the
+  transition homomorphisms are forced by surjectivity.
+* {forward}`TauCeti.FiniteQuotientTower.t_t`: the transition homomorphisms compose.
+* {forward}`TauCeti.FiniteQuotientTower.totallySeparatedSpace`: a group with a tower is totally
+  separated, hence Hausdorff and totally disconnected.
+* {forward}`TauCeti.FiniteQuotientTower.isTopologicalGroup`: over a compact space the tower makes
+  the group operations continuous.
+* {forward}`TauCeti.FiniteQuotientTower.hasAntitoneBasis_nhds_one`: over a compact group the kernels
+  form a decreasing neighbourhood basis of $`1`.
+* {forward}`TauCeti.FiniteQuotientTower.exists_ker_le_of_isOpen`: every open subgroup of a compact
+  group contains the kernel of some level.
+* {forward}`TauCeti.FiniteQuotientTower.exists_comp_q_eq`: every locally constant function on a
+  compact group factors through some level.
+* {forward}`TauCeti.FiniteQuotientTower.exists_monoidHom_comp_q_eq`: every locally constant
+  homomorphism factors through some level by a homomorphism.
+* {forward}`TauCeti.FiniteQuotientTower.mapOfLE_toQuotient`: factoring the quotient maps through a
+  level is compatible with the quotient homomorphisms $`\Gamma / U \to \Gamma / V`.
+* {forward}`TauCeti.FiniteQuotientTower.mapDomain_toQuotient_eq`: the pushforward of a compatible
+  family to $`\Gamma / U` does not depend on the level used.
 
 ## References
 
-* J. Rodrigues Jacinto and C. Williams, *An introduction to p-adic L-functions*, Ann. Math. Qué.
+* J. Rodrigues Jacinto and C. Williams, _An introduction to p-adic L-functions_, Ann. Math. Qué.
   (2024), Proposition 3.16, where measures on a profinite group are described through a tower of
   finite quotients.
-* L. Ribes and P. Zalesskii, *Profinite Groups*, Section 2.1.
+* L. Ribes and P. Zalesskii, _Profinite Groups_, Section 2.1.
 -/
 
 public section
@@ -79,22 +84,22 @@ open Filter Topology
 
 namespace TauCeti
 
-/-- A **tower of finite quotients** of a topological group `Γ`: continuous surjective
-homomorphisms `q n : Γ → A n` onto discrete groups, with transition homomorphisms
-`t h : A n → A m` for `m ≤ n` compatible with the projections, such that the projections separate
-the points of `Γ`.
+/-- A *tower of finite quotients* of a topological group {lean}`Γ`: continuous surjective
+homomorphisms $`q n : \Gamma \to A n` onto discrete groups, with transition homomorphisms
+$`t h : A n \to A m` for $`m \le n` compatible with the projections, such that the projections
+separate the points of {lean}`Γ`.
 
-The transition homomorphisms are determined by the projections (`FiniteQuotientTower.ext`).
-When `Γ` is compact the groups `A n` are finite (`FiniteQuotientTower.finite`) and the kernels of
-the projections are cofinal among the open subgroups
-(`FiniteQuotientTower.exists_ker_le_of_isOpen`). -/
+The transition homomorphisms are determined by the projections ({forward}`FiniteQuotientTower.ext`).
+When {lean}`Γ` is compact the groups $`A(n)` are finite ({forward}`FiniteQuotientTower.finite`) and
+the kernels of the projections are cofinal among the open subgroups
+({forward}`FiniteQuotientTower.exists_ker_le_of_isOpen`). -/
 structure FiniteQuotientTower (Γ : Type*) [Group Γ] [TopologicalSpace Γ] (A : ℕ → Type*)
     [∀ n, Group (A n)] [∀ n, TopologicalSpace (A n)] [∀ n, DiscreteTopology (A n)] where
-  /-- The projection onto the `n`-th quotient. -/
+  /-- The projection onto the {lean}`n`-th quotient. -/
   q (n : ℕ) : Γ →ₜ* A n
   /-- Every projection is surjective. -/
   surjective_q (n : ℕ) : Function.Surjective (q n)
-  /-- The transition homomorphism from level `n` down to a level `m ≤ n`. -/
+  /-- The transition homomorphism from level {lean}`n` down to a level $`m \le n`. -/
   t {m n : ℕ} (h : m ≤ n) : A n →* A m
   /-- The transition homomorphisms are compatible with the projections. -/
   t_q {m n : ℕ} (h : m ≤ n) (x : Γ) : t h (q n x) = q m x
@@ -140,8 +145,8 @@ theorem t_self {n : ℕ} (h : n ≤ n) (a : A n) : T.t h a = a := by
   obtain ⟨x, rfl⟩ := T.surjective_q n a
   exact T.t_q h x
 
-/-- The transition homomorphisms compose: going down from `n` to `m` and then to `k` is going
-down from `n` to `k`. -/
+/-- The transition homomorphisms compose: going down from {lean}`n` to {lean}`m` and then to
+{lean}`k` is going down from {lean}`n` to {lean}`k`. -/
 @[simp]
 theorem t_t {k m n : ℕ} (hkm : k ≤ m) (hmn : m ≤ n) (a : A n) :
     T.t hkm (T.t hmn a) = T.t (hkm.trans hmn) a := by
@@ -195,25 +200,26 @@ theorem isTopologicalGroup [CompactSpace Γ] : IsTopologicalGroup Γ := by
 
 /-! ### The kernels of a tower -/
 
-/-- The kernel of the projection onto the `n`-th quotient, an open normal subgroup since the
+/-- The kernel of the projection onto the {lean}`n`-th quotient, an open normal subgroup since the
 quotient is discrete. -/
 def ker (n : ℕ) : OpenNormalSubgroup Γ where
   toSubgroup := (T.q n : Γ →* A n).ker
   isOpen' := (isOpen_discrete {1}).preimage (T.q n).continuous
   isNormal' := MonoidHom.normal_ker _
 
-/-- An element lies in the `n`-th kernel exactly when its image at level `n` is trivial. -/
+/-- An element lies in the {lean}`n`-th kernel exactly when its image at level {lean}`n` is trivial.
+-/
 @[simp]
 theorem mem_ker {n : ℕ} {x : Γ} : x ∈ T.ker n ↔ T.q n x = 1 :=
   MonoidHom.mem_ker
 
 /-- Membership in the kernel of a level, read through the underlying open subgroup; this is the
-form that membership in `(T.ker n : Subgroup Γ)` takes after simplification. -/
+form that membership in {lean}`(T.ker n : Subgroup Γ)` takes after simplification. -/
 @[simp]
 theorem mem_toOpenSubgroup_ker {n : ℕ} {x : Γ} : x ∈ (T.ker n).toOpenSubgroup ↔ T.q n x = 1 :=
   MonoidHom.mem_ker
 
-/-- The subgroup underlying the `n`-th kernel is the kernel of the `n`-th projection. -/
+/-- The subgroup underlying the {lean}`n`-th kernel is the kernel of the {lean}`n`-th projection. -/
 theorem toSubgroup_ker (n : ℕ) : (T.ker n : Subgroup Γ) = (T.q n : Γ →* A n).ker :=
   (rfl)
 
@@ -228,14 +234,14 @@ theorem iInf_ker_eq_bot : ⨅ n, (T.ker n : Subgroup Γ) = ⊥ := by
   rw [map_one]
   exact T.mem_ker.mp (Subgroup.mem_iInf.mp hx n)
 
-/-- **The kernels of a tower of a compact group are a neighbourhood basis of `1`.** -/
+/-- *The kernels of a tower of a compact group are a neighbourhood basis of $`1`.* -/
 theorem hasAntitoneBasis_nhds_one [CompactSpace Γ] :
     (𝓝 (1 : Γ)).HasAntitoneBasis fun n ↦ (T.ker n : Set Γ) := by
   have := T.isTopologicalGroup
   exact hasAntitoneBasis_nhds_one_of_iInf_eq_bot (N := fun n ↦ (T.ker n : Subgroup Γ))
     (fun _ _ h ↦ T.ker_antitone h) (fun n ↦ (T.ker n).isOpen) T.iInf_ker_eq_bot
 
-/-- **Cofinality of the kernels.** Every open subgroup of a compact group contains the kernel of
+/-- *Cofinality of the kernels.* Every open subgroup of a compact group contains the kernel of
 some level of a tower. -/
 theorem exists_ker_le_of_isOpen [CompactSpace Γ] {U : Subgroup Γ}
     (hU : IsOpen (U : Set Γ)) : ∃ n, (T.ker n : Subgroup Γ) ≤ U :=
@@ -244,14 +250,16 @@ theorem exists_ker_le_of_isOpen [CompactSpace Γ] {U : Subgroup Γ}
 
 /-! ### Quotients coarser than a level -/
 
-/-- For a normal subgroup `U` containing the `n`-th kernel, the homomorphism `A n →* Γ ⧸ U`
-through which the quotient map `Γ → Γ ⧸ U` factors (`toQuotient_q`). -/
+/-- For a normal subgroup {lean}`U` containing the {lean}`n`-th kernel, the homomorphism
+{lean}`A n →* Γ ⧸ U` through which the quotient map $`\Gamma \to \Gamma / U` factors
+({forward}`toQuotient_q`). -/
 noncomputable def toQuotient {n : ℕ} {U : Subgroup Γ} [U.Normal] (h : (T.ker n : Subgroup Γ) ≤ U) :
     A n →* Γ ⧸ U :=
   (T.q n : Γ →* A n).liftOfSurjective (T.surjective_q n)
     ⟨QuotientGroup.mk' U, by rwa [QuotientGroup.ker_mk']⟩
 
-/-- The homomorphism `A n →* Γ ⧸ U` sends the image of `x` at level `n` to the coset of `x`. -/
+/-- The homomorphism {lean}`A n →* Γ ⧸ U` sends the image of {lean}`x` at level {lean}`n` to the
+coset of {lean}`x`. -/
 @[simp]
 theorem toQuotient_q {n : ℕ} {U : Subgroup Γ} [U.Normal] (h : (T.ker n : Subgroup Γ) ≤ U)
     (x : Γ) : T.toQuotient h (T.q n x) = x :=
@@ -268,7 +276,7 @@ theorem toQuotient_t {m n : ℕ} (hmn : m ≤ n) {U : Subgroup Γ} [U.Normal]
   simp
 
 /-- Factoring the quotient map through a level is compatible with the quotient homomorphisms
-`Γ ⧸ U → Γ ⧸ V` for `U ≤ V`. -/
+$`\Gamma / U \to \Gamma / V` for $`U \le V`. -/
 @[simp]
 theorem mapOfLE_toQuotient {n : ℕ} {U V : Subgroup Γ} [U.Normal] [V.Normal]
     (h : (T.ker n : Subgroup Γ) ≤ U) (hUV : U ≤ V) (a : A n) :
@@ -276,7 +284,8 @@ theorem mapOfLE_toQuotient {n : ℕ} {U V : Subgroup Γ} [U.Normal] [V.Normal]
   obtain ⟨x, rfl⟩ := T.surjective_q n a
   simp
 
-/-- At the `n`-th kernel itself, the homomorphism `A n →* Γ ⧸ ker q n` is injective. -/
+/-- At the {lean}`n`-th kernel itself, the homomorphism from $`A(n)` to $`\Gamma / \ker(q(n))` is
+injective. -/
 theorem toQuotient_injective (n : ℕ) :
     Function.Injective (T.toQuotient (le_refl (T.ker n : Subgroup Γ))) := fun a b hab ↦ by
   obtain ⟨x, rfl⟩ := T.surjective_q n a
@@ -289,8 +298,8 @@ theorem toQuotient_injective (n : ℕ) :
 
 variable {B : Type*}
 
-/-- A function on `Γ` factors through the `n`-th projection of a tower exactly when it is
-invariant under right translation by the `n`-th kernel. -/
+/-- A function on {lean}`Γ` factors through the {lean}`n`-th projection of a tower exactly when it
+is invariant under right translation by the {lean}`n`-th kernel. -/
 theorem exists_comp_q_eq_iff {n : ℕ} {f : Γ → B} :
     (∃ g : A n → B, g ∘ T.q n = f) ↔ ∀ x, ∀ k ∈ T.ker n, f (x * k) = f x := by
   refine ⟨?_, fun hf ↦ ?_⟩
@@ -302,16 +311,16 @@ theorem exists_comp_q_eq_iff {n : ℕ} {f : Γ → B} :
         mul_inv_cancel_left]
     exact ⟨g, hg.symm⟩
 
-/-- A function that factors through the `m`-th projection of a tower factors through every
+/-- A function that factors through the {lean}`m`-th projection of a tower factors through every
 deeper projection. -/
 theorem exists_comp_q_eq_of_le {m n : ℕ} (h : m ≤ n) {f : Γ → B}
     (hf : ∃ g : A m → B, g ∘ T.q m = f) : ∃ g : A n → B, g ∘ T.q n = f := by
   obtain ⟨g, rfl⟩ := hf
   exact ⟨g ∘ T.t h, by ext x; simp⟩
 
-/-- **Descent of locally constant functions.** Every locally constant function on a compact
+/-- *Descent of locally constant functions.* Every locally constant function on a compact
 group, with values in any type, factors through some level of a tower. This applies in particular
-to every continuous map to a discrete space, by `IsLocallyConstant.iff_continuous`. -/
+to every continuous map to a discrete space, by {name}`IsLocallyConstant.iff_continuous`. -/
 theorem exists_comp_q_eq [CompactSpace Γ] {f : Γ → B}
     (hf : IsLocallyConstant f) : ∃ n, ∃ g : A n → B, g ∘ T.q n = f := by
   have := T.isTopologicalGroup
@@ -319,10 +328,10 @@ theorem exists_comp_q_eq [CompactSpace Γ] {f : Γ → B}
   obtain ⟨n, hn⟩ := T.exists_ker_le_of_isOpen (isOpen_rightTranslationStabilizer hf)
   exact ⟨n, T.exists_comp_q_eq_iff.mpr fun x k hk ↦ mem_rightTranslationStabilizer.mp (hn hk) x⟩
 
-/-- Every locally constant homomorphism from a compact group to a type with multiplication and
-one factors through some level of a tower by a homomorphism. This applies in particular to the
-quotient map onto `Γ ⧸ U` for an open normal subgroup `U`, so the levels of a tower are cofinal
-among the finite quotients of `Γ`. -/
+/-- Every locally constant homomorphism from a compact group to a type with multiplication and one
+factors through some level of a tower by a homomorphism. This applies in particular to the quotient
+map onto $`\Gamma / U` for an open normal subgroup $`U`, so the levels of a tower are cofinal among
+the finite quotients of {lean}`Γ`. -/
 theorem exists_monoidHom_comp_q_eq [CompactSpace Γ] [MulOne B] {f : Γ →* B}
     (hf : IsLocallyConstant f) :
     ∃ n, ∃ g : A n →* B, g.comp (T.q n : Γ →* A n) = f := by
@@ -338,9 +347,10 @@ theorem exists_monoidHom_comp_q_eq [CompactSpace Γ] [MulOne B] {f : Γ →* B}
 
 /-! ### Compatible families of coefficients -/
 
-/-- The **compatible families** along a tower: the families of finitely supported coefficients
-`c n : A n →₀ R` such that pushing `c n` forward along the transition map to a level `m ≤ n`,
-which sums the coefficients over each fibre, gives `c m`. -/
+/-- The *compatible families* along a tower: the families of finitely supported coefficients
+$`c(n)`, finitely supported functions from $`A(n)` to $`R`, such that pushing $`c(n)` forward along
+the transition map to a level $`m \le n`, which sums the coefficients over each fibre, gives
+$`c(m)`. -/
 def compatibleFamilies (R : Type*) [Semiring R] : Submodule R (∀ n, A n →₀ R) where
   carrier := {c | ∀ ⦃m n : ℕ⦄ (h : m ≤ n), (c n).mapDomain (T.t h) = c m}
   add_mem' {c d} hc hd m n h := by
@@ -359,8 +369,8 @@ theorem mem_compatibleFamilies {R : Type*} [Semiring R] {c : ∀ n, A n →₀ R
   Iff.rfl
 
 variable {T} in
-/-- The pushforward of a compatible family to `Γ ⧸ U` does not depend on the level of the tower
-through which `Γ → Γ ⧸ U` is factored. -/
+/-- The pushforward of a compatible family to $`\Gamma / U` does not depend on the level of the
+tower through which $`\Gamma \to \Gamma / U` is factored. -/
 theorem mapDomain_toQuotient_eq {R : Type*} [Semiring R] {c : ∀ n, A n →₀ R}
     (hc : c ∈ T.compatibleFamilies R) {U : Subgroup Γ} [U.Normal] {m n : ℕ}
     (hm : (T.ker m : Subgroup Γ) ≤ U) (hn : (T.ker n : Subgroup Γ) ≤ U) :

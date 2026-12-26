@@ -9,6 +9,9 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent
 public import TauCeti.Topology.Homeomorph.SetCongr
 public import Mathlib.Topology.OpenPartialHomeomorph.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs over the range of a projection
@@ -18,12 +21,12 @@ embedded graph. The projection is a continuous left inverse of its graph paramet
 
 ## Main declarations
 
-* `ContinuousLinearMap.isEmbedding_graph`: the graph parameterization over the range of a
+* {forward}`ContinuousLinearMap.isEmbedding_graph`: the graph parameterization over the range of a
   projection is an embedding.
-* `ContinuousLinearMap.graphHomeomorph`: the part of the range of a projection lying in a set `s`
-  is homeomorphic to the graph over it, with inverse given by the projection.
-* `ContinuousLinearMap.projectionGraphChart`: the ambient coordinate change
-  `z ↦ z - g (P z)` straightens the graph on an open cylinder over its parameter set.
+* {forward}`ContinuousLinearMap.graphHomeomorph`: the part of the range of a projection lying in a
+  set $`s` is homeomorphic to the graph over it, with inverse given by the projection.
+* {forward}`ContinuousLinearMap.projectionGraphChart`: the ambient coordinate change
+  $`z \mapsto z - g(P(z))` straightens the graph on an open cylinder over its parameter set.
 -/
 
 public section
@@ -49,8 +52,9 @@ theorem isEmbedding_graph (P : M →L[R] M) (hP : IsIdempotentElem P) (g : M →
   exact hleft.isEmbedding P.continuous.rangeFactorization
     (continuous_subtypeVal.add (hg.comp_continuous continuous_subtypeVal Subtype.prop))
 
-/-- The graph over the part of the range of a continuous projection lying in `s` is homeomorphic
-to that part, when the vertical component of the graph lies in the kernel of the projection. -/
+/-- The graph over the part of the range of a continuous projection lying in {lean}`s` is
+homeomorphic to that part, when the vertical component of the graph lies in the kernel of the
+projection. -/
 noncomputable def graphHomeomorph (P : M →L[R] M) (hP : IsIdempotentElem P) (g : M → M)
     (hPg : ∀ v ∈ range P, P (g v) = 0) (hg : ContinuousOn g (range P)) (s : Set M) :
     (Subtype.val ⁻¹' s : Set (range P)) ≃ₜ (fun v : M ↦ v + g v) '' (range P ∩ s) :=
@@ -61,7 +65,7 @@ noncomputable def graphHomeomorph (P : M →L[R] M) (hP : IsIdempotentElem P) (g
       (Set.image_subset_range _ _)).trans <| .setCongr <| by
       rw [← Subtype.image_preimage_val, image_image]
 
-/-- The graph homeomorphism sends `v` to `v + g v`. -/
+/-- The graph homeomorphism sends {lean}`v` to {lean}`v + g v`. -/
 @[simp]
 theorem coe_graphHomeomorph_apply (P : M →L[R] M) (hP : IsIdempotentElem P) (g : M → M)
     (hPg : ∀ v ∈ range P, P (g v) = 0) (hg : ContinuousOn g (range P)) (s : Set M)
@@ -91,7 +95,7 @@ variable {R M : Type*} [Semiring R] [TopologicalSpace M] [AddCommGroup M] [Modul
   [IsTopologicalAddGroup M]
 
 /-- The triangular ambient chart straightening a graph over the range of an idempotent
-continuous linear map. Its source and target are the cylinder over `U`. The coordinate
+continuous linear map. Its source and target are the cylinder over {lean}`U`. The coordinate
 change itself does not require idempotence. -/
 def projectionGraphChart (P : M →L[R] M) (g : M → M)
     {U : Set M} (hU : IsOpen U) (hg : ContinuousOn g (P.range ∩ U))
@@ -132,8 +136,8 @@ theorem projectionGraphChart_symm_apply (z : M) :
     (P.projectionGraphChart g hU hg hPg).symm z = z + g (P z) := (rfl)
 
 /-- On its source, the chart takes a graph precisely to the range of the projection.
-The graph may be defined over a larger parameter set `S`, for example a closed disk whose
-interior contains `U`. -/
+The graph may be defined over a larger parameter set {lean}`S`, for example a closed disk whose
+interior contains {lean}`U`. -/
 theorem projectionGraphChart_mem_range_iff (hP : IsIdempotentElem P)
     {S : Set M} (hUS : U ⊆ S) (hPgS : ∀ v ∈ (P.range : Set M) ∩ S, P (g v) = 0)
     {z : M} (hz : P z ∈ U) :

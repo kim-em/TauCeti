@@ -14,49 +14,54 @@ import TauCeti.LinearAlgebra.Alternating.TopDegree
 import TauCeti.LinearAlgebra.LinearIndependent.Cons
 import TauCeti.Topology.Algebra.Module.Alternating.ExteriorPowerDual
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wedges with a covector
 
-Let `a` be a real covector on a space `E` of dimension `l + 1`, let `N` be its kernel, and let
-`a(r) = 1`. For a real `l`-form `ψ`, inserting `r` into `a ∧ ψ` and restricting to `N` gives
+Let $`a` be a real covector on a space $`E` of dimension $`l + 1`, let $`N` be its kernel, and let
+$`a(r) = 1`. For a real $`l`-form $`\psi`, inserting $`r` into $`a \land \psi` and restricting to
+$`N` gives
 
-`ι_r (a ∧ ψ) = a(r) ψ = ψ` on `N`,
+$`\iota_r (a \land \psi) = a(r) \psi = \psi` on $`N`,
 
-because `a` vanishes on `N`. A top-degree form is determined by this restriction
-(`AlternatingMap.curryLeft_compLinearMap_subtype_eq_zero_iff`), so `a ∧ ψ` vanishes exactly when
-`ψ` vanishes on `N`
-(`ContinuousAlternatingMap.pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero`).
-The direction `ψ = 0` on `N` implies `a ∧ ψ = 0` holds in every dimension
-(`ContinuousAlternatingMap.pairedWedge_eq_zero_of_compContinuousLinearMap_subtypeL_eq_zero`): on
-linearly independent vectors the wedge is computed on their span, of dimension `l + 1`. Consequently
-`a ∧ ψ` depends only on the restriction of `ψ` to `N`
-(`ContinuousAlternatingMap.pairedWedge_congr_right_of_compContinuousLinearMap_subtypeL_eq`).
+because $`a` vanishes on $`N`. A top-degree form is determined by this restriction
+({name}`AlternatingMap.curryLeft_compLinearMap_subtype_eq_zero_iff`), so $`a \land \psi` vanishes
+exactly when $`\psi` vanishes on $`N`
+({forward}`ContinuousAlternatingMap.pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero`).
+The direction $`\psi = 0` on $`N` implies $`a \land \psi = 0` holds in every dimension
+({forward}`ContinuousAlternatingMap.pairedWedge_eq_zero_of_compContinuousLinearMap_subtypeL_eq_zero`):
+on linearly independent vectors the wedge is computed on their span, of dimension $`l + 1`.
+Consequently $`a \land \psi` depends only on the restriction of $`\psi` to $`N`
+({forward}`ContinuousAlternatingMap.pairedWedge_congr_right_of_compContinuousLinearMap_subtypeL_eq`).
 
-This is the step from the contact volume form `α ∧ (dα)ⁿ` to the top power of `dα` on the
-hyperplane `ker α`.
+This is the step from the contact volume form $`\alpha \wedge (d\alpha)^n` to the top power of
+$`d\alpha` on the hyperplane $`\ker \alpha`.
 
 In every degree, wedging with a nonzero covector is exact. The homotopy formula
-`ι_r (a ∧ ψ) + a ∧ ι_r ψ = a(r) ψ`
-(`ContinuousAlternatingMap.curryLeftTopological_pairedWedge_add_pairedWedge_curryLeftTopological`)
-shows that if `a ∧ ψ = 0` and `a(r) = 1`, then `ψ = a ∧ ι_r ψ`
-(`ContinuousAlternatingMap.pairedWedge_curryLeftTopological_of_pairedWedge_eq_zero`); on `0`-forms
-the wedge with a nonzero covector is injective
-(`ContinuousAlternatingMap.pairedWedge_zeroForm_eq_zero_iff_of_ne_zero`). This is the exactness of
-the symbol sequence of the de Rham complex at nonzero covectors.
+$`\iota_r (a \land \psi) + a \land \iota_r \psi = a(r) \psi`
+({forward}`ContinuousAlternatingMap.curryLeftTopological_pairedWedge_add_pairedWedge_curryLeftTopological`)
+shows that if $`a \land \psi = 0` and $`a(r) = 1`, then $`\psi = a \land \iota_r \psi`
+({forward}`ContinuousAlternatingMap.pairedWedge_curryLeftTopological_of_pairedWedge_eq_zero`); on
+$`0`-forms the wedge with a nonzero covector is injective
+({forward}`ContinuousAlternatingMap.pairedWedge_zeroForm_eq_zero_iff_of_ne_zero`). This is the
+exactness of the symbol sequence of the de Rham complex at nonzero covectors.
 
-In positive degree up to the dimension the wedge with a nonzero covector `a` is never injective:
-for `l < dim E` it kills a nonzero `(l + 1)`-form
-(`ContinuousAlternatingMap.exists_ne_zero_pairedWedge_eq_zero`). Writing `φ` for the covector `a`
-as a linear functional and completing it to linearly independent functionals `φ, φ₁, …, φₗ`, the
-form `ψ = φ ∧ φ₁ ∧ ⋯ ∧ φₗ`, `ψ(v) = det (φⱼ (vᵢ))`, is nonzero and vanishes on the kernel of `a`.
-So exterior multiplication by `a` is injective on `l`-forms only for `l = 0` and above the
-dimension, where all forms vanish.
+In positive degree up to the dimension the wedge with a nonzero covector $`a` is never injective:
+for $`l < \dim E` it kills a nonzero $`(l + 1)`-form
+({forward}`ContinuousAlternatingMap.exists_ne_zero_pairedWedge_eq_zero`). Writing $`\varphi` for the
+covector $`a` as a linear functional and completing it to linearly independent functionals
+$`\varphi, \varphi_1, \ldots, \varphi_l`, the form
+$`\psi = \varphi \land \varphi_1 \land \cdots \land \varphi_l`, $`\psi(v) = \det (\varphi_j (v_i))`,
+is nonzero and vanishes on the kernel of $`a`. So exterior multiplication by $`a` is injective on
+$`l`-forms only for $`l = 0` and above the dimension, where all forms vanish.
 
 ## References
 
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge University Press, 2008, Section 1.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Lemma 14.13 (the
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge University Press, 2008, Section 1.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Lemma 14.13 (the
   interior product is an antiderivation).
 -/
 
@@ -69,9 +74,9 @@ namespace ContinuousAlternatingMap
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   {l : ℕ}
 
-/-- **A wedge with a covector vanishes exactly on its kernel.** On a real vector space of
-dimension `l + 1`, let `N` be the kernel of a covector `a` and let `a(r) = 1`. An `l`-form `ψ`
-satisfies `a ∧ ψ = 0` exactly when `ψ` vanishes on `N`. -/
+/-- *A wedge with a covector vanishes exactly on its kernel.* On a real vector space of dimension
+$`l + 1`, let {lean}`N` be the kernel of a covector {lean}`a` and let $`a(r) = 1`. An {lean}`l`-form
+{lean}`ψ` satisfies $`a \land \psi = 0` exactly when {lean}`ψ` vanishes on {lean}`N`. -/
 theorem pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero
     (hn : finrank ℝ E = l + 1) (a : E [⋀^Fin 1]→L[ℝ] ℝ) (ψ : E [⋀^Fin l]→L[ℝ] ℝ)
     {N : Submodule ℝ E} (hN : ∀ u, u ∈ N ↔ a ![u] = 0) {r : E} (hr : a ![r] = 1) :
@@ -106,11 +111,12 @@ theorem pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero
     ← AlternatingMap.curryLeft_compLinearMap_subtype_eq_zero_iff hn _ ((hf r).trans hr), hι,
     ← toAlternatingMap_zero, toAlternatingMap_injective.eq_iff]
 
-/-- **A wedge with a covector kills the forms vanishing on its kernel.** Let `N` be the kernel of a
-real covector `a`. If an `l`-form `ψ` vanishes on `N`, then `a ∧ ψ = 0`. Unlike
-`ContinuousAlternatingMap.pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero`, this
-direction holds in every dimension: on linearly independent vectors `v` the wedge is computed on
-their span, which has dimension `l + 1`. -/
+/-- *A wedge with a covector kills the forms vanishing on its kernel.* Let {lean}`N` be the kernel
+of a real covector {lean}`a`. If an {lean}`l`-form {lean}`ψ` vanishes on {lean}`N`, then
+$`a \land \psi = 0`. Unlike
+{name}`ContinuousAlternatingMap.pairedWedge_eq_zero_iff_compContinuousLinearMap_subtypeL_eq_zero`,
+this direction holds in every dimension: on linearly independent vectors $`v` the wedge is computed
+on their span, which has dimension $`l + 1`. -/
 theorem pairedWedge_eq_zero_of_compContinuousLinearMap_subtypeL_eq_zero
     (a : E [⋀^Fin 1]→L[ℝ] ℝ) {ψ : E [⋀^Fin l]→L[ℝ] ℝ} {N : Submodule ℝ E}
     (hN : ∀ u, u ∈ N ↔ a ![u] = 0) (h : ψ.compContinuousLinearMap N.subtypeL = 0) :
@@ -148,8 +154,9 @@ theorem pairedWedge_eq_zero_of_compContinuousLinearMap_subtypeL_eq_zero
   rw [← pairedWedge_compContinuousLinearMap, compContinuousLinearMap_apply] at hw
   exact hw
 
-/-- **A wedge with a covector only sees its kernel.** Let `N` be the kernel of a real covector `a`.
-Two `l`-forms `ψ` and `ψ'` which agree on `N` have the same wedge with `a`: `a ∧ ψ = a ∧ ψ'`. -/
+/-- *A wedge with a covector only sees its kernel.* Let {lean}`N` be the kernel of a real covector
+{lean}`a`. Two {lean}`l`-forms {lean}`ψ` and {lean}`ψ'` which agree on {lean}`N` have the same wedge
+with {lean}`a`: $`a \land \psi = a \land \psi'`. -/
 theorem pairedWedge_congr_right_of_compContinuousLinearMap_subtypeL_eq
     (a : E [⋀^Fin 1]→L[ℝ] ℝ) {ψ ψ' : E [⋀^Fin l]→L[ℝ] ℝ}
     {N : Submodule ℝ E} (hN : ∀ u, u ∈ N ↔ a ![u] = 0)
@@ -166,10 +173,11 @@ theorem pairedWedge_congr_right_of_compContinuousLinearMap_subtypeL_eq
 
 /-! ### Exactness of the wedge with a covector -/
 
-/-- **The homotopy formula for a covector.** For a real covector `a`, a vector `r` and an
-`(l + 1)`-form `ψ`, the interior products `ι_r` (`ContinuousAlternatingMap.curryLeftTopological`)
-satisfy `ι_r (a ∧ ψ) + a ∧ ι_r ψ = a(r) ψ`, where the degree `l + 1` of `ψ` is identified with
-`1 + l`. -/
+/-- *The homotopy formula for a covector.* For a real covector {lean}`a`, a vector {lean}`r` and an
+$`(l + 1)`-form {lean}`ψ`, the interior products $`\iota_r`
+({name}`ContinuousAlternatingMap.curryLeftTopological`) satisfy
+$`\iota_r (a \land \psi) + a \land \iota_r \psi = a(r) \psi`, where the degree $`l + 1` of {lean}`ψ`
+is identified with $`1 + l`. -/
 theorem curryLeftTopological_pairedWedge_add_pairedWedge_curryLeftTopological
     (a : E [⋀^Fin 1]→L[ℝ] ℝ) (ψ : E [⋀^Fin (l + 1)]→L[ℝ] ℝ) (r : E) (w : Fin (1 + l) → E) :
     curryLeftTopological (n := 1 + l)
@@ -183,9 +191,9 @@ theorem curryLeftTopological_pairedWedge_add_pairedWedge_curryLeftTopological
   rw [h, pairedWedge_apply_zero_left, curryLeftTopological_apply_apply, Matrix.zero_empty]
   simp [Function.comp_def]
 
-/-- **The wedge with a covector is exact.** If the wedge `a ∧ ψ` of a real covector `a` with an
-`(l + 1)`-form `ψ` vanishes and `a(r) = 1`, then `ψ = a ∧ ι_r ψ` is a wedge with `a`, where the
-degree `1 + l` of the wedge is identified with `l + 1`. -/
+/-- *The wedge with a covector is exact.* If the wedge $`a \land \psi` of a real covector {lean}`a`
+with an $`(l + 1)`-form {lean}`ψ` vanishes and $`a(r) = 1`, then $`\psi = a \land \iota_r \psi` is a
+wedge with {lean}`a`, where the degree $`1 + l` of the wedge is identified with $`l + 1`. -/
 theorem pairedWedge_curryLeftTopological_of_pairedWedge_eq_zero
     {a : E [⋀^Fin 1]→L[ℝ] ℝ} {ψ : E [⋀^Fin (l + 1)]→L[ℝ] ℝ}
     (h : pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂ a ψ =
@@ -197,8 +205,8 @@ theorem pairedWedge_curryLeftTopological_of_pairedWedge_eq_zero
   rwa [h, curryLeftTopological_apply_apply, FunLike.coe_zero, Pi.zero_apply, zero_add, hr,
       one_mul] at hc
 
-/-- **The wedge with a nonzero covector is injective on functions.** The wedge `a ∧ c` of a nonzero
-real covector `a` with a `0`-form `c` vanishes only for `c = 0`. -/
+/-- *The wedge with a nonzero covector is injective on functions.* The wedge $`a \land c` of a
+nonzero real covector {lean}`a` with a $`0`-form {lean}`c` vanishes only for $`c = 0`. -/
 theorem pairedWedge_zeroForm_eq_zero_iff_of_ne_zero {a : E [⋀^Fin 1]→L[ℝ] ℝ} (ha : a ≠ 0)
     {c : E [⋀^Fin 0]→L[ℝ] ℝ} :
     pairedWedge (ContinuousLinearMap.mul ℝ ℝ) (ContinuousLinearMap.mul ℝ ℝ).continuous₂ a c = 0 ↔
@@ -213,10 +221,11 @@ theorem pairedWedge_zeroForm_eq_zero_iff_of_ne_zero {a : E [⋀^Fin 1]→L[ℝ] 
   ext w
   rw [Subsingleton.elim w 0, hc, FunLike.coe_zero, Pi.zero_apply]
 
-/-- **The wedge with a nonzero covector is not injective in degrees from `1` to the dimension.**
-If `a ≠ 0` and `l < dim E`, some nonzero `(l + 1)`-form `ψ` satisfies `a ∧ ψ = 0`. For instance
-`ψ = φ ∧ φ₁ ∧ ⋯ ∧ φₗ`, where `φ` is `a` read as a linear functional and `φ, φ₁, …, φₗ` are
-linearly independent: it vanishes on the kernel of `a`. -/
+/-- *The wedge with a nonzero covector is not injective in degrees from $`1` to the dimension.* If
+$`a \ne 0` and $`l < \dim E`, some nonzero $`(l + 1)`-form $`\psi` satisfies $`a \land \psi = 0`.
+For instance $`\psi = \varphi \land \varphi_1 \land \cdots \land \varphi_l`, where $`\varphi` is
+{lean}`a` read as a linear functional and $`\varphi, \varphi_1, \ldots, \varphi_l` are linearly
+independent: it vanishes on the kernel of {lean}`a`. -/
 theorem exists_ne_zero_pairedWedge_eq_zero [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     [T2Space E] [FiniteDimensional ℝ E] {a : E [⋀^Fin 1]→L[ℝ] ℝ} (ha : a ≠ 0)
     (hl : l < finrank ℝ E) :

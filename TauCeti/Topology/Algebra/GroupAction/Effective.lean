@@ -11,25 +11,28 @@ public import Mathlib.Topology.Algebra.ProperAction.Basic
 public import Mathlib.Topology.Homeomorph.Quotient
 public import TauCeti.GroupTheory.GroupAction.Effective
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coarse space of the faithful quotient action
 
-Dividing by the kernel of a permutation action preserves the actual orbit quotient with its
-quotient topology. This needs no continuity assumption: the two orbit relations coincide.
-If the original group acts by continuous maps, so does the quotient group; for a topological
-group acting continuously, or properly, the quotient group acts continuously, or properly, too
-(`TauCeti.instContinuousSMulQuotientKerToPermHom`, `TauCeti.instProperSMulQuotientKerToPermHom`).
-If every orbit map `g ↦ g • x` is continuous and points are closed, the kernel of the action is a
-closed subgroup
-(`TauCeti.isClosed_ker_toPermHom`), so that for a topological group the faithful quotient is the
-quotient by a closed normal subgroup. This holds in particular for a proper action of a group whose
-points are closed (`TauCeti.isClosed_ker_toPermHom_of_properSMul`). The properness of the faithful
-quotient needs only separately continuous multiplication on `G`.
+Dividing by the kernel of a permutation action preserves the actual orbit quotient with its quotient
+topology. This needs no continuity assumption: the two orbit relations coincide. If the original
+group acts by continuous maps, so does the quotient group; for a topological group acting
+continuously, or properly, the quotient group acts continuously, or properly, too
+({forward}`TauCeti.instContinuousSMulQuotientKerToPermHom`,
+{forward}`TauCeti.instProperSMulQuotientKerToPermHom`). If every orbit map $`g \mapsto g \cdot x` is
+continuous and points are closed, the kernel of the action is a closed subgroup
+({forward}`TauCeti.isClosed_ker_toPermHom`), so that for a topological group the faithful quotient
+is the quotient by a closed normal subgroup. This holds in particular for a proper action of a group
+whose points are closed ({forward}`TauCeti.isClosed_ker_toPermHom_of_properSMul`). The properness of
+the faithful quotient needs only separately continuous multiplication on $`G`.
 
 ## References
 
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Chapter 1.
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Chapter 1.
 -/
 
 public section
@@ -46,23 +49,23 @@ instance instContinuousConstSMulQuotientKerToPermHom [ContinuousConstSMul G X] :
   continuous_const_smul q := QuotientGroup.induction_on q fun g ↦ by
     simpa only [quotientKerToPermHom_mk_smul] using (continuous_const_smul g : Continuous (g • ·))
 
-/-- **The kernel of an action is closed** when every orbit map `g ↦ g • x` is continuous and points
-are closed: it is the intersection of the stabilizers of all points. -/
+/-- *The kernel of an action is closed* when every orbit map $`g \mapsto g \cdot x` is continuous
+and points are closed: it is the intersection of the stabilizers of all points. -/
 theorem isClosed_ker_toPermHom [TopologicalSpace G] [T1Space X]
     (h : ∀ x : X, Continuous fun g : G ↦ g • x) : IsClosed ((toPermHom G X).ker : Set G) := by
   rw [ker_toPermHom_eq_iInf_stabilizer, Subgroup.coe_iInf]
   exact isClosed_iInter fun x ↦ isClosed_stabilizer (h x)
 
-/-- **The kernel of a proper action is closed** when the points of the group are closed: the space
+/-- *The kernel of a proper action is closed* when the points of the group are closed: the space
 acted on is then Hausdorff and every orbit map is continuous. -/
 theorem isClosed_ker_toPermHom_of_properSMul [TopologicalSpace G] [T1Space G] [ProperSMul G X] :
     IsClosed ((toPermHom G X).ker : Set G) :=
   have : T2Space X := t2Space_of_properSMul_of_t1Group (G := G)
   isClosed_ker_toPermHom G X fun _ ↦ continuous_id.smul continuous_const
 
-/-- **A faithful quotient of a proper action is proper.** If `G` has separately continuous
-multiplication and acts properly on `X`, its quotient `G ⧸ K` by the kernel `K` of the action acts
-properly on `X` by `[g] • x = g • x`. -/
+/-- *A faithful quotient of a proper action is proper.* If {lean}`G` has separately continuous
+multiplication and acts properly on {lean}`X`, its quotient $`G / K` by the kernel $`K` of the
+action acts properly on {lean}`X` by $`[g] \cdot x = g \cdot x`. -/
 instance instProperSMulQuotientKerToPermHom [TopologicalSpace G] [SeparatelyContinuousMul G]
     [ProperSMul G X] : ProperSMul (G ⧸ (toPermHom G X).ker) X where
   -- The map `(q, x) ↦ (q • x, x)` composed with the open quotient map `G × X → (G ⧸ K) × X` is
@@ -79,9 +82,9 @@ section TopologicalGroup
 
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- **A faithful quotient of a continuous action is a continuous action.** If a topological group
-`G` acts continuously on `X`, its quotient `G ⧸ K` by the kernel `K` of the action acts
-continuously on `X` by `[g] • x = g • x`. -/
+/-- *A faithful quotient of a continuous action is a continuous action.* If a topological group
+{lean}`G` acts continuously on {lean}`X`, its quotient $`G / K` by the kernel $`K` of the action
+acts continuously on {lean}`X` by $`[g] \cdot x = g \cdot x`. -/
 instance instContinuousSMulQuotientKerToPermHom [ContinuousSMul G X] :
     ContinuousSMul (G ⧸ (toPermHom G X).ker) X where
   continuous_smul := by

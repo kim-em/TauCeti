@@ -8,17 +8,19 @@ module
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Divisible
 public import TauCeti.Topology.Algebra.Group.Profinite.ZHat.CohomologicalDimension
 
+set_option doc.verso true
+
 /-!
 # Second cohomology of the profinite integers with divisible coefficients
 
-The second continuous cohomology of `TauCeti.zHat` vanishes for every divisible discrete
+The second continuous cohomology of {name}`TauCeti.zHat` vanishes for every divisible discrete
 module, with arbitrary continuous action. Both Mathlib's canonical continuous cohomology and
 the explicit inhomogeneous quotient are covered. Together with the torsion-coefficient
 calculation, this supplies the divisible case of the procyclic second-cohomology computation.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter XIII, §1, Proposition 2.
+* J.-P. Serre, _Local Fields_, Chapter XIII, §1, Proposition 2.
 -/
 
 public section

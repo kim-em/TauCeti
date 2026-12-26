@@ -7,69 +7,78 @@ module
 
 public import TauCeti.Topology.Algebra.GroupExtension.DiscreteKernel
 import TauCeti.GroupTheory.GroupExtension.Gauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushout and pullback of extensions of topological groups with discrete kernel
 
-For a nonarchimedean group `G` acting continuously on a discrete module `M`, the class map
-`TauCeti.TopologicalGroupExtension.contCohomologyClass` identifies extensions of topological groups
-of `G` by `M`, up to continuous equivalence, with the explicit continuous cohomology `H²(G, M)`.
-This file proves that the identification is natural in both variables.
+For a nonarchimedean group $`G` acting continuously on a discrete module $`M`, the class map
+{name}`TauCeti.TopologicalGroupExtension.contCohomologyClass` identifies extensions of topological
+groups of $`G` by $`M`, up to continuous equivalence, with the explicit continuous cohomology
+$`H^2(G, M)`. This file proves that the identification is natural in both variables.
 
-* **Pushout along the kernel.** An equivariant homomorphism `f : M → N` to a second discrete
-  module pushes an extension `X` of `G` by `M` out to an extension `X.map f` of `G` by `N`, whose
-  class is the image of the class of `X` under the coefficient map of `f`. The pushout receives a
-  continuous homomorphism from `X.E` that covers the identity of `G` and restricts to `f` on the
-  kernels, and an extension `Y` of `G` by `N` receives such a homomorphism exactly when it has the
-  class of the pushout.
-* **Pullback along the quotient.** A continuous homomorphism `φ : H → G` from a second
-  nonarchimedean group, compatible with the actions on `M`, pulls `X` back to an extension
-  `X.comap φ hφ` of `H` by `M`, whose class is the image of the class of `X` under the
-  restriction map of `φ`. The pullback has a continuous homomorphism to `X.E` that covers `φ` and
-  is the identity on the kernels, and an extension `Y` of `H` by `M` has such a homomorphism
-  exactly when it has the class of the pullback. In particular `φ` lifts to a continuous
-  homomorphism `H → X.E` exactly when the class of `X` restricts to zero along `φ`.
+* *Pushout along the kernel.* An equivariant homomorphism $`f : M \to N` to a second discrete module
+  pushes an extension $`X` of $`G` by $`M` out to an extension of $`G` by $`N`, namely
+  {forward}`TauCeti.TopologicalGroupExtension.map` of $`X` along $`f`, whose class is the image of
+  the class of $`X` under the coefficient map of $`f`. The pushout receives a
+  continuous homomorphism from the middle group {name}`TauCeti.TopologicalGroupExtension.E` of $`X`
+  that covers the identity of $`G` and restricts to $`f` on the kernels, and an extension $`Y` of
+  $`G` by $`N` receives such a homomorphism exactly when it has the class of the pushout.
+* *Pullback along the quotient.* A continuous homomorphism $`\varphi : H \to G` from a second
+  nonarchimedean group, compatible with the actions on $`M`, pulls $`X` back to an extension
+  of $`H` by $`M`, namely {forward}`TauCeti.TopologicalGroupExtension.comap` of $`X` along
+  $`\varphi`, whose class is the image of the class of $`X` under the
+  restriction map of $`\varphi`. The pullback has a continuous homomorphism to the middle group
+  {name}`TauCeti.TopologicalGroupExtension.E` of $`X` that covers $`\varphi` and is the identity
+  on the kernels, and an extension $`Y` of $`H` by $`M` has such a homomorphism exactly when it
+  has the class of the pullback. In particular $`\varphi` lifts to a continuous homomorphism from
+  $`H` to the middle group {name}`TauCeti.TopologicalGroupExtension.E` of $`X` exactly when the
+  class of $`X` restricts to zero along $`\varphi`.
 
-Both constructions are twisted products: the pushout is built from the pushforward along `f`, and
-the pullback from the pullback along `φ`, of the factor set of the chosen continuous normalized
-section of `X`. Being twisted products, they live in the universe that
-`TauCeti.TopologicalGroupExtension` prescribes even when `H` and `G` live in different universes,
-where the fibre product `H ×_G X.E` would not.
+Both constructions are twisted products: the pushout is built from the pushforward along $`f`, and
+the pullback from the pullback along $`\varphi`, of the factor set of the chosen continuous
+normalized section of $`X`. Being twisted products, they live in the universe that
+{name}`TauCeti.TopologicalGroupExtension` prescribes even when $`H` and $`G` live in different
+universes, where the fibre product $`H \times_G E` (with $`E` the middle group of $`X`) would not.
 
 ## Main definitions
 
-* `TauCeti.TopologicalGroupExtension.map`: the pushout of an extension along an equivariant
+* {forward}`TauCeti.TopologicalGroupExtension.map`: the pushout of an extension along an equivariant
   homomorphism of discrete coefficient modules.
-* `TauCeti.TopologicalGroupExtension.mapHom`: the canonical continuous homomorphism from an
+* {forward}`TauCeti.TopologicalGroupExtension.mapHom`: the canonical continuous homomorphism from an
   extension to its pushout.
-* `TauCeti.TopologicalGroupExtension.comap`: the pullback of an extension along a continuous
-  homomorphism of nonarchimedean groups.
-* `TauCeti.TopologicalGroupExtension.comapHom`: the canonical continuous homomorphism from the
-  pullback to the extension.
+* {forward}`TauCeti.TopologicalGroupExtension.comap`: the pullback of an extension along a
+  continuous homomorphism of nonarchimedean groups.
+* {forward}`TauCeti.TopologicalGroupExtension.comapHom`: the canonical continuous homomorphism from
+  the pullback to the extension.
 
 ## Main results
 
-* `TauCeti.TopologicalGroupExtension.contCohomologyClass_map`: **the class of the pushout is the
-  coefficient image of the class.**
-* `TauCeti.TopologicalGroupExtension.exists_continuous_monoidHom_iff_contCohomologyClass_map_eq`:
-  a coefficient map extends to a continuous homomorphism of extensions over the identity of `G`
+* {forward}`TauCeti.TopologicalGroupExtension.contCohomologyClass_map`: *the class of the pushout is
+  the coefficient image of the class.*
+* {forward}`TauCeti.TopologicalGroupExtension.exists_continuous_monoidHom_iff_contCohomologyClass_map_eq`:
+  a coefficient map extends to a continuous homomorphism of extensions over the identity of $`G`
   exactly when it carries the one class to the other.
-* `TauCeti.TopologicalGroupExtension.contCohomologyClass_comap`: **the class of the pullback is the
-  restriction of the class.**
-* `TauCeti.TopologicalGroupExtension.exists_continuous_monoidHom_iff_contCohomologyClass_comap_eq`:
-  an extension of `H` has a continuous homomorphism to `X.E` over `φ` that is the identity on the
-  kernels exactly when its class is the restriction of the class of `X`.
-* `TauCeti.TopologicalGroupExtension.exists_continuous_lift_iff_explicitMap2_eq_zero`:
-  **`φ` lifts to a continuous homomorphism `H → X.E` exactly when the class of `X` restricts to
-  zero along `φ`.**
+* {forward}`TauCeti.TopologicalGroupExtension.contCohomologyClass_comap`: *the class of the pullback
+  is the restriction of the class.*
+* {forward}`TauCeti.TopologicalGroupExtension.exists_continuous_monoidHom_iff_contCohomologyClass_comap_eq`:
+  an extension of $`H` has a continuous homomorphism to the middle group
+  {name}`TauCeti.TopologicalGroupExtension.E` of $`X` over $`\varphi` that is the identity on the
+  kernels exactly when its class is the restriction of the class of $`X`.
+* {forward}`TauCeti.TopologicalGroupExtension.exists_continuous_lift_iff_explicitMap2_eq_zero`:
+  *$`\varphi` lifts to a continuous homomorphism from $`H` to the middle group
+  {name}`TauCeti.TopologicalGroupExtension.E` of $`X` exactly when the class of $`X` restricts to
+  zero along $`\varphi`.*
 
 ## References
 
-* C. C. Moore, *Group extensions of p-adic and adelic linear groups*, Publ. Math. IHÉS 35 (1968),
+* C. C. Moore, _Group extensions of p-adic and adelic linear groups_, Publ. Math. IHÉS 35 (1968),
   §10, where the comparison of topological extensions with discrete kernel and continuous
   cohomology is used together with its naturality in the kernel and the quotient.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Ch. I, §2 and §5
-  Exercise 4, for the functoriality of the correspondence between extensions and `2`-cocycles.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Ch. I, §2 and §5
+  Exercise 4, for the functoriality of the correspondence between extensions and $`2`-cocycles.
 -/
 
 public section
@@ -86,33 +95,33 @@ variable {G : Type u} {M : Type v} [Group G] [TopologicalSpace G] [Nonarchimedea
   [CommGroup M] [TopologicalSpace M] [DiscreteTopology M] [MulDistribMulAction G M]
   (X : TopologicalGroupExtension G M)
 
-/-! ### Pushout along the kernel -/
+/-! # Pushout along the kernel -/
 
 section Map
 
 variable {N : Type w} [CommGroup N] [TopologicalSpace N] [DiscreteTopology N]
   [MulDistribMulAction G N] [ContinuousSMul G N] (f : M →*[G] N)
 
-/-- **The pushout of an extension along an equivariant homomorphism `f : M → N` of discrete
-coefficient modules**: the twisted product of the pushforward along `f` of the factor set of the
-chosen continuous normalized section `TauCeti.TopologicalGroupExtension.continuousSection` of `X`.
-Its class is the image of the class of `X` under the coefficient map of `f`
-(`TauCeti.TopologicalGroupExtension.contCohomologyClass_map`), which determines it up to
-continuous equivalence, and `X` maps to it by the continuous homomorphism
-`TauCeti.TopologicalGroupExtension.mapHom` over the identity of `G`. -/
+/-- *The pushout of an extension along an equivariant homomorphism $`f : M \to N` of discrete
+coefficient modules*: the twisted product of the pushforward along {lean}`f` of the factor set of
+the chosen continuous normalized section {name}`TauCeti.TopologicalGroupExtension.continuousSection`
+of {lean}`X`. Its class is the image of the class of {lean}`X` under the coefficient map of
+{lean}`f` ({forward}`TauCeti.TopologicalGroupExtension.contCohomologyClass_map`), which determines
+it up to continuous equivalence, and {lean}`X` maps to it by the continuous homomorphism
+{forward}`TauCeti.TopologicalGroupExtension.mapHom` over the identity of {lean}`G`. -/
 noncomputable def map : TopologicalGroupExtension G N :=
   ofFactorSet
     ((GroupExtension.factorSet X.continuousSection X.continuousSection_one X.inducesAction).map f)
     (FactorSet.continuous_map _ f continuous_of_discreteTopology
       X.continuous_factorSet_continuousSection)
 
-/-- **The canonical homomorphism from an extension to its pushout**, `X.E → (X.map f).E`: identify
-`X.E` with the twisted product of the factor set of its chosen section, by the inverse of
-`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv`, and apply `f` to the `M`-coordinate
-(`TauCeti.GroupExtension.toFactorSetMapHom`). It is continuous
-(`TauCeti.TopologicalGroupExtension.continuous_mapHom`), covers the identity of `G`
-(`TauCeti.TopologicalGroupExtension.rightHom_mapHom`) and restricts to `f` on the kernels
-(`TauCeti.TopologicalGroupExtension.mapHom_inl`). -/
+/-- *The canonical homomorphism from an extension to its pushout*, {lean}`X.E → (X.map f).E`:
+identify {lean}`X.E` with the twisted product of the factor set of its chosen section, by the
+inverse of {name}`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv`, and apply {lean}`f` to the
+{lean}`M`-coordinate ({name}`TauCeti.GroupExtension.toFactorSetMapHom`). It is continuous
+({forward}`TauCeti.TopologicalGroupExtension.continuous_mapHom`), covers the identity of {lean}`G`
+({forward}`TauCeti.TopologicalGroupExtension.rightHom_mapHom`) and restricts to {lean}`f` on the
+kernels ({forward}`TauCeti.TopologicalGroupExtension.mapHom_inl`). -/
 noncomputable def mapHom : X.E →* (X.map f).E :=
   GroupExtension.toFactorSetMapHom X.continuousSection X.continuousSection_one X.inducesAction f
 
@@ -132,14 +141,14 @@ theorem continuous_mapHom : Continuous (X.mapHom f) :=
       X.inducesAction)).congr
     (congrFun (GroupExtension.coe_toFactorSetMapHom _ _ _ f).symm)
 
-/-- The canonical homomorphism to the pushout restricts to `f` on the kernels. -/
+/-- The canonical homomorphism to the pushout restricts to {lean}`f` on the kernels. -/
 @[simp]
 theorem mapHom_inl (m : M) :
     X.mapHom f (X.toGroupExtension.inl m) = (X.map f).toGroupExtension.inl (f m) := by
   rw [map_toGroupExtension, FactorSet.groupExtension_inl]
   exact DFunLike.congr_fun (GroupExtension.toFactorSetMapHom_comp_inl _ _ _ f) m
 
-/-- The canonical homomorphism to the pushout covers the identity of `G`. -/
+/-- The canonical homomorphism to the pushout covers the identity of {lean}`G`. -/
 @[simp]
 theorem rightHom_mapHom (x : X.E) :
     (X.map f).toGroupExtension.rightHom (X.mapHom f x) = X.toGroupExtension.rightHom x := by
@@ -154,11 +163,12 @@ theorem rightHom_comp_mapHom :
     (X.map f).toGroupExtension.rightHom.comp (X.mapHom f) = X.toGroupExtension.rightHom :=
   MonoidHom.ext fun x => X.rightHom_mapHom f x
 
-/-- **Lifting a coefficient map along the class.** Let `X` be an extension of topological groups
-of `G` by `M` and `Y` one by `N`. The equivariant `f : M → N` is the restriction to the kernels of
-a continuous homomorphism `X.E → Y.E` over the identity of `G` exactly when it carries the class
-of `X` to the class of `Y`. Such a homomorphism is surjective when `f` is, by
-`GroupExtension.surjective_of_comp_inl_eq`. -/
+/-- *Lifting a coefficient map along the class.* Let {lean}`X` be an extension of topological groups
+of {lean}`G` by {lean}`M` and {lean}`Y` one by {lean}`N`. The equivariant $`f : M \to N` is the
+restriction to the kernels of a continuous homomorphism {lean}`X.E → Y.E` over the identity of
+{lean}`G` exactly when it carries the class of {lean}`X` to the class of {lean}`Y`. Such a
+homomorphism is surjective when {lean}`f` is, by {name}`GroupExtension.surjective_of_comp_inl_eq`.
+-/
 theorem exists_continuous_monoidHom_iff_contCohomologyClass_map_eq
     (Y : TopologicalGroupExtension G N) :
     (∃ ψ : X.E →* Y.E, Continuous ψ ∧
@@ -191,8 +201,8 @@ theorem exists_continuous_monoidHom_iff_contCohomologyClass_map_eq
 
 variable [ContinuousSMul G M]
 
-/-- **The class of the pushout is the image of the class under the coefficient map**
-`TauCeti.ContCohomology.explicitCoeff2` of `f`, read additively. -/
+/-- *The class of the pushout is the image of the class under the coefficient map*
+{name}`TauCeti.ContCohomology.explicitCoeff2` of {lean}`f`, read additively. -/
 @[simp]
 theorem contCohomologyClass_map :
     (X.map f).contCohomologyClass =
@@ -203,7 +213,7 @@ theorem contCohomologyClass_map :
       X.continuousSection_one]
 
 /-- Pushout respects continuous equivalence, so it descends to the quotient by
-`TauCeti.TopologicalGroupExtension.continuousEquivSetoid`. -/
+{name}`TauCeti.TopologicalGroupExtension.continuousEquivSetoid`. -/
 theorem continuousEquivSetoid_map (Y : TopologicalGroupExtension G M)
     (h : continuousEquivSetoid G M X Y) : continuousEquivSetoid G N (X.map f) (Y.map f) := by
   rw [continuousEquivSetoid_apply, exists_equiv_continuous_iff_contCohomologyClass_eq,
@@ -211,9 +221,9 @@ theorem continuousEquivSetoid_map (Y : TopologicalGroupExtension G M)
     (exists_equiv_continuous_iff_contCohomologyClass_eq X Y).1
       ((continuousEquivSetoid_apply X Y).1 h)]
 
-/-- **The classification is natural in the coefficient module**: the bijection
-`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv` commutes with pushout along `f` on
-the extensions and with the coefficient map of `f` on `H²`. -/
+/-- *The classification is natural in the coefficient module*: the bijection
+{name}`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv` commutes with pushout along
+{lean}`f` on the extensions and with the coefficient map of {lean}`f` on $`H^2`. -/
 theorem _root_.MulDistribMulActionHom.topologicalGroupExtensionContCohomologyClassEquiv_map
     (f : M →*[G] N) (q : Quotient (continuousEquivSetoid G M)) :
     contCohomologyClassEquiv G N
@@ -227,15 +237,16 @@ theorem _root_.MulDistribMulActionHom.topologicalGroupExtensionContCohomologyCla
 
 end Map
 
-/-! ### Pullback along the quotient -/
+/-! # Pullback along the quotient -/
 
 section Comap
 
 variable {H : Type u'} [Group H] [TopologicalSpace H] (φ : H →ₜ* G)
 
-/-- A continuous map `ℓ : H → X.E` over `φ` differs from the chosen section of `X` read along `φ`
-by a continuous function to the kernel: `ℓ h = inl (b h) * σ (φ h)`, with `b 1 = 1` when
-`ℓ 1 = 1`. -/
+/-- A continuous map {lean}`ℓ : H → X.E` over {lean}`φ` differs from the chosen section of {lean}`X`
+read along {lean}`φ` by a continuous function to the kernel:
+$`\ell(h) = \operatorname{inl}(b(h)) \cdot \sigma(\varphi(h))`, with $`b(1) = 1` when
+{lean}`ℓ 1 = 1`. -/
 private theorem exists_continuous_inl_eq (ℓ : H → X.E) (hℓ : Continuous ℓ) (hℓ1 : ℓ 1 = 1)
     (hright : ∀ h, X.toGroupExtension.rightHom (ℓ h) = φ h) :
     ∃ b : H → M, Continuous b ∧ b 1 = 1 ∧
@@ -251,10 +262,11 @@ private theorem exists_continuous_inl_eq (ℓ : H → X.E) (hℓ : Continuous �
 
 variable [NonarchimedeanGroup H] [MulDistribMulAction H M]
 
-/-- A continuous homomorphism `ψ : Y.E → X.E` over `φ` that is the identity on the kernels carries
-some continuous normalized section of `Y` to the chosen section of `X` read along `φ`: correct the
-chosen section `τ` of `Y` by the gauge of the continuous function `b : H → M` with
-`ψ (τ h) = inl (b h) * σ (φ h)`. -/
+/-- A continuous homomorphism {lean}`ψ : Y.E → X.E` over {lean}`φ` that is the identity on the
+kernels carries some continuous normalized section of {lean}`Y` to the chosen section of {lean}`X`
+read along {lean}`φ`: correct the chosen section $`\tau` of {lean}`Y` by the gauge of the continuous
+function $`b : H \to M` with $`\psi(\tau(h)) = \operatorname{inl}(b(h)) \cdot \sigma(\varphi(h))`.
+-/
 private theorem exists_section_of_continuous_monoidHom (Y : TopologicalGroupExtension H M)
     (ψ : Y.E →* X.E) (hψ : Continuous ψ)
     (hinl : ψ.comp Y.toGroupExtension.inl = X.toGroupExtension.inl)
@@ -274,27 +286,28 @@ private theorem exists_section_of_continuous_monoidHom (Y : TopologicalGroupExte
 
 variable [ContinuousSMul H M] (hφ : ∀ (h : H) (m : M), h • m = φ h • m)
 
-/-- **The pullback of an extension along a continuous homomorphism `φ : H → G`** of
-nonarchimedean groups, compatible with the actions on `M`: the twisted product of the pullback
-along `φ` of the factor set of the chosen continuous normalized section
-`TauCeti.TopologicalGroupExtension.continuousSection` of `X`. Its class is the restriction of the
-class of `X` along `φ` (`TauCeti.TopologicalGroupExtension.contCohomologyClass_comap`), which
-determines it up to continuous equivalence, and it maps to `X.E` by the continuous homomorphism
-`TauCeti.TopologicalGroupExtension.comapHom` over `φ`. -/
+/-- *The pullback of an extension along a continuous homomorphism $`\varphi : H \to G`* of
+nonarchimedean groups, compatible with the actions on {lean}`M`: the twisted product of the pullback
+along {lean}`φ` of the factor set of the chosen continuous normalized section
+{name}`TauCeti.TopologicalGroupExtension.continuousSection` of {lean}`X`. Its class is the
+restriction of the class of {lean}`X` along {lean}`φ`
+({forward}`TauCeti.TopologicalGroupExtension.contCohomologyClass_comap`), which determines it up to
+continuous equivalence, and it maps to {lean}`X.E` by the continuous homomorphism
+{forward}`TauCeti.TopologicalGroupExtension.comapHom` over {lean}`φ`. -/
 noncomputable def comap : TopologicalGroupExtension H M :=
   ofFactorSet
     ((GroupExtension.factorSet X.continuousSection X.continuousSection_one
       X.inducesAction).comap (φ : H →* G) hφ)
     (FactorSet.continuous_comap _ φ hφ X.continuous_factorSet_continuousSection)
 
-/-- **The canonical homomorphism from the pullback to the extension**, `(X.comap φ hφ).E → X.E`:
-the homomorphism of twisted products `TauCeti.FactorSet.comapExtension` over `φ`, followed by the
-identification `TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` of the twisted product of
-the factor set of the chosen section with `X.E` (`TauCeti.GroupExtension.ofFactorSetComapHom`).
-It is continuous
-(`TauCeti.TopologicalGroupExtension.continuous_comapHom`), covers `φ`
-(`TauCeti.TopologicalGroupExtension.rightHom_comapHom`) and is the identity on the kernels
-(`TauCeti.TopologicalGroupExtension.comapHom_inl`). -/
+/-- *The canonical homomorphism from the pullback to the extension*, {lean}`(X.comap φ hφ).E → X.E`:
+the homomorphism of twisted products {name}`TauCeti.FactorSet.comapExtension` over {lean}`φ`,
+followed by the identification {name}`TauCeti.GroupExtension.factorSetToGroupExtensionEquiv` of the
+twisted product of the factor set of the chosen section with {lean}`X.E`
+({name}`TauCeti.GroupExtension.ofFactorSetComapHom`). It is continuous
+({forward}`TauCeti.TopologicalGroupExtension.continuous_comapHom`), covers {lean}`φ`
+({forward}`TauCeti.TopologicalGroupExtension.rightHom_comapHom`) and is the identity on the kernels
+({forward}`TauCeti.TopologicalGroupExtension.comapHom_inl`). -/
 noncomputable def comapHom : (X.comap φ hφ).E →* X.E :=
   GroupExtension.ofFactorSetComapHom X.continuousSection X.continuousSection_one X.inducesAction
     (φ : H →* G) hφ
@@ -321,7 +334,7 @@ theorem comapHom_inl (m : M) :
   rw [comap_toGroupExtension, FactorSet.groupExtension_inl]
   exact DFunLike.congr_fun (GroupExtension.ofFactorSetComapHom_comp_inl _ _ _ (φ : H →* G) hφ) m
 
-/-- The canonical homomorphism from the pullback covers `φ`. -/
+/-- The canonical homomorphism from the pullback covers {lean}`φ`. -/
 @[simp]
 theorem rightHom_comapHom (x : (X.comap φ hφ).E) :
     X.toGroupExtension.rightHom (X.comapHom φ hφ x) =
@@ -339,10 +352,10 @@ theorem rightHom_comp_comapHom :
       (φ : H →* G).comp (X.comap φ hφ).toGroupExtension.rightHom :=
   MonoidHom.ext fun x => X.rightHom_comapHom φ hφ x
 
-/-- **Lifting a homomorphism along the class.** Let `X` be an extension of topological groups of
-`G` by `M` and `Y` one of `H` by `M`. There is a continuous homomorphism `Y.E → X.E` covering `φ`
-and restricting to the identity on the kernels exactly when the class of `Y` is the restriction
-along `φ` of the class of `X`. -/
+/-- *Lifting a homomorphism along the class.* Let {lean}`X` be an extension of topological groups of
+{lean}`G` by {lean}`M` and {lean}`Y` one of {lean}`H` by {lean}`M`. There is a continuous
+homomorphism {lean}`Y.E → X.E` covering {lean}`φ` and restricting to the identity on the kernels
+exactly when the class of {lean}`Y` is the restriction along {lean}`φ` of the class of {lean}`X`. -/
 theorem exists_continuous_monoidHom_iff_contCohomologyClass_comap_eq
     (Y : TopologicalGroupExtension H M) :
     (∃ ψ : Y.E →* X.E, Continuous ψ ∧
@@ -374,8 +387,8 @@ theorem exists_continuous_monoidHom_iff_contCohomologyClass_comap_eq
 
 variable [ContinuousSMul G M]
 
-/-- **The class of the pullback is the restriction of the class**: its image under the pullback
-map `TauCeti.ContCohomology.explicitMap2` of `φ`, with the identity of the coefficients read
+/-- *The class of the pullback is the restriction of the class*: its image under the pullback map
+{name}`TauCeti.ContCohomology.explicitMap2` of {lean}`φ`, with the identity of the coefficients read
 additively. -/
 @[simp]
 theorem contCohomologyClass_comap :
@@ -387,7 +400,7 @@ theorem contCohomologyClass_comap :
     contCohomologyClass_eq X X.continuous_continuousSection X.continuousSection_one]
 
 /-- Pullback respects continuous equivalence, so it descends to the quotient by
-`TauCeti.TopologicalGroupExtension.continuousEquivSetoid`. -/
+{name}`TauCeti.TopologicalGroupExtension.continuousEquivSetoid`. -/
 theorem continuousEquivSetoid_comap (Y : TopologicalGroupExtension G M)
     (h : continuousEquivSetoid G M X Y) :
     continuousEquivSetoid H M (X.comap φ hφ) (Y.comap φ hφ) := by
@@ -396,9 +409,9 @@ theorem continuousEquivSetoid_comap (Y : TopologicalGroupExtension G M)
     (exists_equiv_continuous_iff_contCohomologyClass_eq X Y).1
       ((continuousEquivSetoid_apply X Y).1 h)]
 
-/-- **The classification is natural in the group**: the bijection
-`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv` commutes with pullback along `φ` on
-the extensions and with the pullback map of `φ` on `H²`. -/
+/-- *The classification is natural in the group*: the bijection
+{name}`TauCeti.TopologicalGroupExtension.contCohomologyClassEquiv` commutes with pullback along
+{lean}`φ` on the extensions and with the pullback map of {lean}`φ` on $`H^2`. -/
 theorem _root_.ContinuousMonoidHom.topologicalGroupExtensionContCohomologyClassEquiv_comap
     (φ : H →ₜ* G) (hφ : ∀ (h : H) (m : M), h • m = φ h • m)
     (q : Quotient (continuousEquivSetoid G M)) :
@@ -412,10 +425,11 @@ theorem _root_.ContinuousMonoidHom.topologicalGroupExtensionContCohomologyClassE
     simpa only [Quotient.map'_mk'', contCohomologyClassEquiv_apply_mk] using
       X.contCohomologyClass_comap φ hφ
 
-/-- **`φ` lifts to a continuous homomorphism `H → X.E` exactly when the class of `X` restricts to
-zero along `φ`.** A lift `ℓ` with `rightHom ∘ ℓ = φ` is a continuous splitting of the pullback
-`X.comap φ hφ`, read through the canonical homomorphism
-`TauCeti.TopologicalGroupExtension.comapHom`. -/
+/-- *{lean}`φ` lifts to a continuous homomorphism {lean}`H → X.E` exactly when the class of
+{lean}`X` restricts to zero along {lean}`φ`.* A lift $`\mathcal{l}` with
+$`\operatorname{rightHom} \circ \ell = \varphi` is a continuous splitting of the pullback
+{lean}`X.comap φ hφ`, read through the canonical homomorphism
+{name}`TauCeti.TopologicalGroupExtension.comapHom`. -/
 theorem exists_continuous_lift_iff_explicitMap2_eq_zero :
     (∃ ℓ : H →* X.E, Continuous ℓ ∧ X.toGroupExtension.rightHom.comp ℓ = φ) ↔
       explicitMap2 G (Additive M) H (Additive M) φ (AddMonoidHom.id _) continuous_id

@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.MvPolynomial.AlgebraicSet
 public import TauCeti.Topology.Algebra.MvPolynomial.ZeroLocus
 
+set_option doc.verso true
+
 /-!
 # Closedness of algebraic sets
 

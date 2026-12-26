@@ -7,21 +7,26 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.Topology.Algebra.Module.ComplexSmulI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex linear and complex antilinear covectors
 
-On a complex normed space `E`, the complex antilinear real covectors are the continuous real
-linear maps `η : E → ℂ` with `η (i • v) = -(i • η v)`. Complex conjugation `φ ↦ conj ∘ φ` is a
-real linear bijection from the complex linear covectors `E →L[ℂ] ℂ` onto them.
+On a complex normed space $`E`, the complex antilinear real covectors are the continuous real linear
+maps $`\eta : E \to \mathbb{C}` with $`\eta (i \cdot v) = -(i \cdot \eta v)`. Complex conjugation
+$`\varphi \mapsto \operatorname{conj} \circ \varphi` is a real linear bijection from the complex
+linear covectors (continuous $`\mathbb{C}`-linear maps from $`E` to $`\mathbb{C}`) onto them.
 
 ## Main declarations
 
-* `TauCeti.antilinearCovectors E`: the complex antilinear real covectors on `E`.
-* `TauCeti.conjCovector`, `TauCeti.conjCovectorEquiv`: conjugation of complex covectors, a real
-  linear equivalence onto the complex antilinear covectors.
-* `TauCeti.range_conjCovector`, `TauCeti.mem_antilinearCovectors_iff_existsUnique`: every
-  complex antilinear covector is the conjugate of a unique complex linear covector.
+* {forward}`TauCeti.antilinearCovectors` of $`E`: the complex antilinear real covectors on $`E`.
+* {forward}`TauCeti.conjCovector`, {forward}`TauCeti.conjCovectorEquiv`: conjugation of complex
+  covectors, a real linear equivalence onto the complex antilinear covectors.
+* {forward}`TauCeti.range_conjCovector`,
+  {forward}`TauCeti.mem_antilinearCovectors_iff_existsUnique`: every complex antilinear covector is
+  the conjugate of a unique complex linear covector.
 -/
 
 public section
@@ -34,8 +39,8 @@ namespace TauCeti
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The complex antilinear real covectors on a complex normed space `E`: the continuous real
-linear maps `η : E → ℂ` with `η (i • v) = -(i • η v)`. -/
+/-- The complex antilinear real covectors on a complex normed space {lean}`E`: the continuous real
+linear maps $`\eta : E \to \mathbb{C}` with $`\eta (i \cdot v) = -(i \cdot \eta v)`. -/
 def antilinearCovectors : Submodule ℝ (E →L[ℝ] ℂ) where
   carrier := {η | ∀ v, η (Complex.I • v) = -(Complex.I • η v)}
   add_mem' {η η'} hη hη' v := by
@@ -53,8 +58,9 @@ theorem mem_antilinearCovectors_iff {η : E →L[ℝ] ℂ} :
   Iff.rfl
 
 variable (E) in
-/-- The complex conjugate `v ↦ conj (φ v)` of a complex covector `φ`, as a real covector. It is
-complex antilinear (`TauCeti.conjCovector_mem_antilinearCovectors`). -/
+/-- The complex conjugate $`v \mapsto \operatorname{conj}(\varphi(v))` of a complex covector
+$`\varphi`, as a real covector. It is complex antilinear
+({forward}`TauCeti.conjCovector_mem_antilinearCovectors`). -/
 def conjCovector : (E →L[ℂ] ℂ) →ₗ[ℝ] E →L[ℝ] ℂ where
   toFun φ := (Complex.conjCLE : ℂ →L[ℝ] ℂ).comp (φ.restrictScalars ℝ)
   map_add' φ ψ := by ext; simp
@@ -79,7 +85,8 @@ private theorem conjAntilinear_aux (η : antilinearCovectors E) (v : E) :
       Complex.I • (Complex.conjCLE : ℂ →L[ℝ] ℂ).comp (η : E →L[ℝ] ℂ) v := by
   simp [mem_antilinearCovectors_iff.1 η.property v]
 
-/-- The conjugate `v ↦ conj (η v)` of a complex antilinear covector, a complex linear covector. -/
+/-- The conjugate {lean}`fun v => conj ((η : E →L[ℝ] ℂ) v)` of a complex antilinear covector, a
+complex linear covector. -/
 private def conjAntilinear (η : antilinearCovectors E) : E →L[ℂ] ℂ :=
   ((Complex.conjCLE : ℂ →L[ℝ] ℂ).comp (η : E →L[ℝ] ℂ)).complexOfMapISmul (conjAntilinear_aux η)
 
@@ -88,8 +95,8 @@ private theorem conjAntilinear_apply (η : antilinearCovectors E) (v : E) :
   congrFun (ContinuousLinearMap.coe_complexOfMapISmul _ (conjAntilinear_aux η)) v
 
 variable (E) in
-/-- Complex conjugation is a real linear equivalence between the complex linear covectors on `E`
-and the complex antilinear ones. -/
+/-- Complex conjugation is a real linear equivalence between the complex linear covectors on
+{lean}`E` and the complex antilinear ones. -/
 def conjCovectorEquiv : (E →L[ℂ] ℂ) ≃ₗ[ℝ] antilinearCovectors E where
   toFun φ := ⟨conjCovector E φ, conjCovector_mem_antilinearCovectors φ⟩
   map_add' φ ψ := Subtype.ext (map_add _ φ ψ)
