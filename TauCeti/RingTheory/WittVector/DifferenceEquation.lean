@@ -13,38 +13,41 @@ import Mathlib.RingTheory.WittVector.Identities
 import TauCeti.FieldTheory.IsAlgClosed.Frobenius
 import TauCeti.RingTheory.WittVector.Complete
 import TauCeti.RingTheory.WittVector.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Difference equations for the Witt vector Frobenius
 
-Let `k` be a perfect ring of characteristic `p`. Since `W(k)` is `p`-adically complete and an
-additive map commutes with multiplication by `p`, an additive endomorphism of `W(k)` is
-surjective as soon as it is surjective modulo `p`, that is, after composing with the constant
-coefficient `W(k) → k` (`TauCeti.WittVector.surjective_of_surjective_constantCoeff_comp`).
+Let $`k` be a perfect ring of characteristic $`p`. Since $`W(k)` is $`p`-adically complete and an
+additive map commutes with multiplication by $`p`, an additive endomorphism of $`W(k)` is
+surjective as soon as it is surjective modulo $`p`, that is, after composing with the constant
+coefficient $`W(k) \to k` ({name}`TauCeti.WittVector.surjective_of_surjective_constantCoeff_comp`).
 
-Applied to a *difference polynomial* `x ↦ ∑ᵢ aᵢ φ^{f i}(x)` in a positive power `φ^f` of the
-Witt vector Frobenius, reduction modulo `p` gives the additive polynomial
-`ξ ↦ ∑ᵢ āᵢ ξ ^ (p ^ (f i))` over `k`. When `k` is an algebraically closed field this polynomial
-is surjective as soon as some `āᵢ` is nonzero, so the difference polynomial is surjective on
-`W(k)`. Clearing denominators then shows that every difference polynomial with a nonzero
-coefficient is surjective on the fraction field `K(p, k) = W(k)[1/p]`.
+Applied to a _difference polynomial_ $`x \mapsto \sum_i a_i \varphi^{f i}(x)` in a positive power
+$`\varphi^f` of the Witt vector Frobenius, reduction modulo $`p` gives the additive polynomial
+$`\xi \mapsto \sum_i \bar{a}_i \xi^{p^{f i}}` over $`k`. When $`k` is an algebraically closed field
+this polynomial is surjective as soon as some {forward_lean}`āᵢ` is nonzero, so the difference
+polynomial is surjective on $`W(k)`. Clearing denominators then shows that every difference
+polynomial with a nonzero coefficient is surjective on the fraction field $`K(p, k) = W(k)[1/p]`.
 
 This is the mixed-characteristic counterpart of the surjectivity of difference polynomials in
 coefficient Frobenius on Laurent series, and it is the coefficient input for splitting
-extensions of finite isocrystals over `K(p, k)`.
+extensions of finite isocrystals over $`K(p, k)`.
 
 ## Main results
 
-* `TauCeti.WittVector.surjective_sum_mul_iterate_frobenius`: over an algebraically closed
-  field `k`, `x ↦ ∑ᵢ aᵢ φ^{f i}(x)` is surjective on `W(k)` when `f > 0` and some `aᵢ` is a
-  unit.
-* `TauCeti.WittVector.FractionRing.surjective_sum_mul_iterate_frobenius`: over an algebraically
-  closed field `k`, `x ↦ ∑ᵢ aᵢ φ^{f i}(x)` is surjective on `K(p, k)` when `f > 0` and some `aᵢ`
-  is nonzero.
+* {forward}`TauCeti.WittVector.surjective_sum_mul_iterate_frobenius`: over an algebraically closed
+  field $`k`, $`x \mapsto \sum_i a_i \varphi^{f i}(x)` is surjective on $`W(k)` when $`f > 0` and
+  some $`a_i` is a unit.
+* {forward}`TauCeti.WittVector.FractionRing.surjective_sum_mul_iterate_frobenius`: over an
+  algebraically closed field $`k`, $`x \mapsto \sum_i a_i \varphi^{f i}(x)` is surjective on
+  $`K(p, k)` when $`f > 0` and some $`a_i` is nonzero.
 
 ## References
 
-* K. S. Kedlaya, *A p-adic local monodromy theorem*, Ann. of Math. 160 (2004),
+* K. S. Kedlaya, _A p-adic local monodromy theorem_, Ann. of Math. 160 (2004),
   Proposition 3.17, for the reduction of difference equations to the residue field.
 -/
 
@@ -61,9 +64,10 @@ section AlgClosed
 
 variable {k : Type*} [Field k] [CharP k p] [IsAlgClosed k]
 
-/-- Over an algebraically closed field `k` of characteristic `p`, a difference polynomial
-`x ↦ ∑ᵢ aᵢ φ^{f i}(x)` in a positive power of the Witt vector Frobenius is surjective on `W(k)`
-when one of its coefficients has nonzero constant coefficient, that is, is a unit. -/
+/-- Over an algebraically closed field {lean}`k` of characteristic {lean}`p`, a difference
+polynomial $`x \mapsto \sum_i a_i \varphi^{f i}(x)` in a positive power of the Witt vector Frobenius
+is surjective on $`W(k)` when one of its coefficients has nonzero constant coefficient, that is, is
+a unit. -/
 theorem surjective_sum_mul_iterate_frobenius {f : ℕ} (hf : 0 < f) (s : Finset ℕ)
     (a : ℕ → WittVector p k) (ha : ∃ i ∈ s, constantCoeff (a i) ≠ 0) :
     Surjective fun x : WittVector p k => ∑ i ∈ s, a i * WittVector.frobenius^[f * i] x := by
@@ -89,8 +93,8 @@ namespace FractionRing
 
 variable {k : Type*} [Field k] [CharP k p]
 
-/-- A difference polynomial in a power of the Frobenius of `K(p, k)` with Witt vector
-coefficients is surjective on `K(p, k)` if it is surjective on `W(k)`. -/
+/-- A difference polynomial in a power of the Frobenius of $`K(p, k)` with Witt vector
+coefficients is surjective on $`K(p, k)` if it is surjective on $`W(k)`. -/
 private theorem surjective_sum_algebraMap_mul_iterate_frobenius [PerfectRing k p] {f : ℕ}
     (s : Finset ℕ) (c : ℕ → WittVector p k)
     (hc : Surjective fun x : WittVector p k => ∑ i ∈ s, c i * WittVector.frobenius^[f * i] x) :
@@ -121,9 +125,9 @@ private theorem surjective_sum_algebraMap_mul_iterate_frobenius [PerfectRing k p
   field_simp
   linear_combination algebraMap (WittVector p k) K(p, k) w * hu
 
-/-- Over an algebraically closed field `k` of characteristic `p`, a difference polynomial
-`x ↦ ∑ᵢ aᵢ φ^{f i}(x)` in a positive power of the Frobenius of `K(p, k)` with some nonzero
-coefficient is surjective on `K(p, k)`. -/
+/-- Over an algebraically closed field {lean}`k` of characteristic {lean}`p`, a difference
+polynomial $`x \mapsto \sum_i a_i \varphi^{f i}(x)` in a positive power of the Frobenius of
+$`K(p, k)` with some nonzero coefficient is surjective on $`K(p, k)`. -/
 theorem surjective_sum_mul_iterate_frobenius [IsAlgClosed k] {f : ℕ} (hf : 0 < f)
     (s : Finset ℕ) (a : ℕ → K(p, k)) (ha : ∃ i ∈ s, a i ≠ 0) :
     Surjective fun x : K(p, k) => ∑ i ∈ s, a i * (FractionRing.frobenius p k)^[f * i] x := by

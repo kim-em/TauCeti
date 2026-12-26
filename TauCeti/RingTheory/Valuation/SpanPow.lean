@@ -7,43 +7,47 @@ module
 
 public import Mathlib.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations on spanned ideals
 
-If `v ≤ δ` on a generating set `s` and `v ≤ 1` on the ideal `Ideal.span s`, then
-`v ≤ δ ^ n` on `Ideal.span s ^ (n + 1)`.
+If $`v \le \delta` on a generating set $`s` and $`v \le 1` on the ideal $`I` it spans
+({name}`Ideal.span`), then $`v \le \delta^n` on $`I^{n + 1}`.
 
-`s` is an arbitrary `Set R`: the bound needs no finiteness. Finiteness enters only at the
-intended call site, Wedhorn's Theorem 7.10, where `δ` is chosen as the maximum of `v` over a
-*finite* generating set of an ideal of definition — a maximum that needs the set to be finite,
-whereas this bound does not.
+$`s` is an arbitrary {forward_lean}`Set R`: the bound needs no finiteness. Finiteness enters only at
+the intended call site, Wedhorn's Theorem 7.10, where $`\delta` is chosen as the maximum of $`v`
+over a _finite_ generating set of an ideal of definition — a maximum that needs the set to be
+finite, whereas this bound does not.
 
 ## Why the two hypotheses, and why the shift
 
-Both are needed and neither can be dropped. An element of `Ideal.span s ^ (n + 1)` is a sum of
-terms `c * t₀ * ⋯ * tₙ` with `tᵢ ∈ s` and the coefficient `c` **arbitrary**, so a bound on the
-generators alone says nothing: `v c` can be as large as it likes. The trick is to attach the
-coefficient to one generator — `c * t₀` lies in the ideal, so `v (c * t₀) ≤ 1` — and to bound the
-remaining `n` bare generators by `δ` each. That is exactly where the shift comes from: `n + 1`
-factors give `δ ^ n`, because one of them is spent absorbing the coefficient.
+Both are needed and neither can be dropped. An element of $`I^{n + 1}` is a sum of terms
+$`c \cdot t_0 \cdot \cdots \cdot t_n` with $`t_i \in s` and the coefficient $`c` *arbitrary*, so a
+bound on the generators alone says nothing: $`v(c)` can be as large as it likes. The trick is to
+attach the coefficient to one generator — $`c \cdot t_0` lies in the ideal, so
+$`v(c \cdot t_0) \le 1` — and to bound the remaining $`n` bare generators by $`\delta` each. That is
+exactly where the shift comes from: $`n + 1` factors give $`\delta^n`, because one of them is spent
+absorbing the coefficient.
 
-It is also why the proof does not simply induct along `I ^ (n + 1) = I ^ n * I`: splitting off an
-element of `I` rather than a generator only ever yields the bound `1`, so the exponent never
-grows. Instead the power is rewritten as the span of the pointwise power `s ^ n`
-(`Submodule.span_pow`), which keeps the generators visible.
+It is also why the proof does not simply induct along $`I^{n + 1} = I^n \cdot I`: splitting off an
+element of $`I` rather than a generator only ever yields the bound $`1`, so the exponent never
+grows. Instead the power is rewritten as the span of the pointwise power $`s^n`
+({name}`Submodule.span_pow`), which keeps the generators visible.
 
 A finite set also contains a nonvanishing element of greatest value whenever the radical
 of its span contains an element of nonzero value. This maximum needs no bound on the ideal.
 
 ## Main results
 
-* `Valuation.map_le_pow_of_mem_span_pow_succ`
-* `Valuation.exists_mem_max_restrict_ne_zero`
+* {forward}`Valuation.map_le_pow_of_mem_span_pow_succ`
+* {forward}`Valuation.exists_mem_max_restrict_ne_zero`
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Theorem 7.10.
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Theorem 7.10.
 -/
 
 public section
@@ -55,8 +59,9 @@ open scoped Pointwise
 variable {R : Type*} [CommRing R] {Γ₀ : Type*} [LinearOrderedCommMonoidWithZero Γ₀]
   (v : Valuation R Γ₀) {s : Set R} {δ : Γ₀}
 
-/-- The engine of `map_le_pow_of_mem_span_pow_succ`: for `y` in the span of the `n`-fold pointwise
-power of `s` and `r` in the ideal, `v (r * y) ≤ δ ^ n`. -/
+/-- The engine of {forward}`map_le_pow_of_mem_span_pow_succ`: for {lean}`y` in the span of the
+{lean}`n`-fold pointwise power of {lean}`s` and {lean}`r` in the ideal, {lean}`v (r * y) ≤ δ ^ n`.
+-/
 private theorem map_mul_le_pow_of_mem_span_pow (hs : ∀ t ∈ s, v t ≤ δ)
     (h1 : ∀ a ∈ Ideal.span s, v a ≤ 1) (n : ℕ) :
     ∀ y ∈ Ideal.span (s ^ n), ∀ r ∈ Ideal.span s, v (r * y) ≤ δ ^ n := by
@@ -80,11 +85,11 @@ private theorem map_mul_le_pow_of_mem_span_pow (hs : ∀ t ∈ s, v t ≤ δ)
       rw [smul_eq_mul, ← mul_assoc]
       exact ih' _ (Ideal.mul_mem_right c _ hr)
 
-/-- **A valuation on a power of a span.** If `v ≤ δ` on a generating set `s` and `v ≤ 1` on
-`Ideal.span s`, then `v ≤ δ ^ n` on `Ideal.span s ^ (n + 1)`.
+/-- *A valuation on a power of a span.* If $`v \le \delta` on a generating set {lean}`s` and
+$`v \le 1` on {lean}`Ideal.span s`, then $`v \le \delta^n` on {lean}`Ideal.span s ^ (n + 1)`.
 
-One of the `n + 1` factors is spent absorbing the arbitrary coefficient, which is why the exponent
-on the right is `n` and not `n + 1`; see the module docstring. -/
+One of the $`n + 1` factors is spent absorbing the arbitrary coefficient, which is why the exponent
+on the right is {lean}`n` and not $`n + 1`; see the module docstring. -/
 theorem map_le_pow_of_mem_span_pow_succ (hs : ∀ t ∈ s, v t ≤ δ)
     (h1 : ∀ a ∈ Ideal.span s, v a ≤ 1) {n : ℕ} {a : R}
     (ha : a ∈ Ideal.span s ^ (n + 1)) : v a ≤ δ ^ n := by

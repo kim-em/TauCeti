@@ -11,42 +11,46 @@ public import TauCeti.RingTheory.WittVector.Big.Ghost
 import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.RingTheory.MvPolynomial.Basic
 import TauCeti.RingTheory.MvPolynomial.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Big Witt structure polynomials
 
-Let `Φ` be an integral polynomial in variables indexed by a type `idx`. Its *big Witt structure
-polynomials* are the integral polynomials `φ_n` in the variables `X (i, k)`, `i : idx`, `k : ℕ`,
-such that for every positive `n`
-`w_n(φ_1, φ_2, …) = Φ(w_n(X (i, ·)) : i : idx)`,
-where `w_n` is the big Witt ghost polynomial `TauCeti.BigWitt.ghostPolynomial`. Taking `Φ` to be
-`X 0 + X 1`, `X 0 * X 1` or `-X 0` gives the integral polynomials that define addition,
-multiplication and negation of big Witt vectors: in each case the ghost components of the result
-are obtained by applying `Φ` to the ghost components of the inputs.
+Let $`\Phi` be an integral polynomial in variables indexed by a type $`\mathit{idx}`. Its *big Witt
+structure polynomials* are the integral polynomials $`\varphi_n` in the variables $`X(i, k)`,
+$`i : \mathit{idx}`, $`k : \mathbb{N}`, such that for every positive $`n`
+$`w_n(\varphi_1, \varphi_2, \ldots) = \Phi(w_n(X(i, \cdot)) : i : \mathit{idx})`, where $`w_n` is
+the big Witt ghost polynomial {name}`TauCeti.BigWitt.ghostPolynomial`. Taking $`\Phi` to be
+$`X(0) + X(1)`, $`X(0) \cdot X(1)` or $`-X(0)` gives the integral polynomials that define addition,
+multiplication and negation of big Witt vectors: in each case the ghost components of the result are
+obtained by applying $`\Phi` to the ghost components of the inputs.
 
-Existence comes from Dwork's ghost-image criterion `TauCeti.BigWitt.ghost_image` over the
-polynomial ring `ℤ[X (i, k)]`, using the Frobenius lifts `MvPolynomial.expand p`. Uniqueness
-holds because `ℤ[X (i, k)]` is torsion-free. The polynomial `φ_n` involves only the variables
-`X (i, d)` with `d ∣ n`, which is what makes the operations compatible with restriction of
-truncation sets.
+Existence comes from Dwork's ghost-image criterion {name}`TauCeti.BigWitt.ghost_image` over the
+polynomial ring $`\mathbb{Z}[X (i, k)]`, using the Frobenius lifts {name}`MvPolynomial.expand` $`p`.
+Uniqueness holds because $`\mathbb{Z}[X (i, k)]` is torsion-free. The polynomial $`\varphi_n`
+involves only the variables $`X(i, d)` with $`d \mid n`, which is what makes the operations
+compatible with restriction of truncation sets.
 
 ## Main definitions
 
-* `TauCeti.BigWitt.wittStructure Φ n`: the `n`-th big Witt structure polynomial of `Φ`.
+* {forward_lean}`TauCeti.BigWitt.wittStructure Φ n`: the $`n`-th big Witt structure polynomial of
+  $`\Phi`.
 
 ## Main results
 
-* `TauCeti.BigWitt.ghostPolynomial_wittStructure`: the defining ghost identity.
-* `TauCeti.BigWitt.eq_wittStructure_of_ghostPolynomial_eq`: uniqueness of the structure
+* {forward}`TauCeti.BigWitt.ghostPolynomial_wittStructure`: the defining ghost identity.
+* {forward}`TauCeti.BigWitt.eq_wittStructure_of_ghostPolynomial_eq`: uniqueness of the structure
   polynomials.
-* `TauCeti.BigWitt.ghostPolynomial_aeval_wittStructure`: the ghost identity after evaluation in an
-  arbitrary commutative ring.
-* `TauCeti.BigWitt.aeval_wittStructure_congr`: `φ_n` only depends on the variables `X (i, d)`
-  with `d ∣ n`.
+* {forward}`TauCeti.BigWitt.ghostPolynomial_aeval_wittStructure`: the ghost identity after
+  evaluation in an arbitrary commutative ring.
+* {forward}`TauCeti.BigWitt.aeval_wittStructure_congr`: $`\varphi_n` only depends on the variables
+  $`X(i, d)` with $`d \mid n`.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), Proposition 1.2.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), Proposition 1.2.
 -/
 
 public section
@@ -57,8 +61,10 @@ open _root_.MvPolynomial
 
 variable {idx : Type*}
 
-/-- The ghost sequence `n ↦ Φ(w_n(X (i, ·)) : i : idx)` lies in the image of the ghost map over
-`ℤ[X (i, k)]`, by Dwork's criterion with the Frobenius lifts `expand p`. -/
+/-- The ghost sequence $`n \mapsto \Phi(w_n(X(i, \cdot)) : i : \mathit{idx})` lies in the image of
+the ghost map over $`\mathbb{Z}[X (i, k)]`, by Dwork's criterion with the Frobenius lifts
+$`\operatorname{expand}(p)`.
+-/
 private theorem exists_ghostPolynomial_eq_aeval (Φ : MvPolynomial idx ℤ) :
     ∃ x : ℕ → MvPolynomial (idx × ℕ) ℤ, ∀ n ∈ (⊤ : TruncationSet),
       ghostPolynomial n x = aeval (fun i ↦ ghostPolynomial n fun k ↦ X (i, k)) Φ := by
@@ -75,10 +81,11 @@ private theorem exists_ghostPolynomial_eq_aeval (Φ : MvPolynomial idx ℤ) :
   funext i
   exact Ideal.Quotient.eq.2 (ghostPolynomial_sub_map_ghostPolynomial_div_mem hp _ (hφ p hp) n _)
 
-/-- The `n`-th big Witt structure polynomial of an integral polynomial `Φ` in variables indexed by
-`idx`: the unique integral polynomials `φ_n`, `n > 0`, in the variables `X (i, k)` whose ghost
-components are `w_n(φ) = Φ(w_n(X (i, ·)) : i : idx)` (`ghostPolynomial_wittStructure`). It is
-normalised to be `0` at `n = 0`, where no ghost identity constrains it. -/
+/-- The {lean}`n`-th big Witt structure polynomial of an integral polynomial {lean}`Φ` in variables
+indexed by {lean}`idx`: the unique integral polynomials $`\varphi_n`, $`n > 0`, in the variables
+$`X(i, k)` whose ghost components are $`w_n(\varphi) = \Phi(w_n(X(i, \cdot)) : i : \mathit{idx})`
+({forward}`ghostPolynomial_wittStructure`). It is normalised to be $`0` at $`n = 0`, where no ghost
+identity constrains it. -/
 noncomputable def wittStructure (Φ : MvPolynomial idx ℤ) (n : ℕ) : MvPolynomial (idx × ℕ) ℤ :=
   if n = 0 then 0 else (exists_ghostPolynomial_eq_aeval Φ).choose n
 
@@ -86,16 +93,16 @@ noncomputable def wittStructure (Φ : MvPolynomial idx ℤ) (n : ℕ) : MvPolyno
 theorem wittStructure_zero (Φ : MvPolynomial idx ℤ) : wittStructure Φ 0 = 0 := by
   simp [wittStructure]
 
-/-- **The defining property of the big Witt structure polynomials.** For every positive `n`,
-`w_n(φ_1, φ_2, …) = Φ(w_n(X (i, ·)) : i : idx)`. -/
+/-- *The defining property of the big Witt structure polynomials.* For every positive {lean}`n`,
+$`w_n(\varphi_1, \varphi_2, \ldots) = \Phi(w_n(X(i, \cdot)) : i : \mathit{idx})`. -/
 theorem ghostPolynomial_wittStructure (Φ : MvPolynomial idx ℤ) {n : ℕ} (hn : n ≠ 0) :
     ghostPolynomial n (wittStructure Φ) =
       aeval (fun i ↦ ghostPolynomial n fun k ↦ X (i, k)) Φ := by
   rw [← (exists_ghostPolynomial_eq_aeval Φ).choose_spec n (Nat.pos_of_ne_zero hn)]
   exact ghostPolynomial_congr fun d hd ↦ by simp [wittStructure, ne_zero_of_dvd_ne_zero hn hd]
 
-/-- **Uniqueness of the big Witt structure polynomials.** Any family of integral polynomials with
-the ghost components of `wittStructure Φ` at every positive index agrees with it at every positive
+/-- *Uniqueness of the big Witt structure polynomials.* Any family of integral polynomials with the
+ghost components of {lean}`wittStructure Φ` at every positive index agrees with it at every positive
 index. -/
 theorem eq_wittStructure_of_ghostPolynomial_eq {Φ : MvPolynomial idx ℤ}
     {ψ : ℕ → MvPolynomial (idx × ℕ) ℤ}
@@ -108,9 +115,10 @@ theorem eq_wittStructure_of_ghostPolynomial_eq {Φ : MvPolynomial idx ℤ}
   beta_reduce
   rw [h k hk, ghostPolynomial_wittStructure Φ hk]
 
-/-- **The ghost identity after evaluation.** Evaluating the big Witt structure polynomials of `Φ`
-at the coordinates `v (i, k)` in a commutative ring and taking the `n`-th ghost component is the
-same as applying `Φ` to the `n`-th ghost components of the sequences `v (i, ·)`. -/
+/-- *The ghost identity after evaluation.* Evaluating the big Witt structure polynomials of
+{lean}`Φ` at the coordinates $`v(i, k)` in a commutative ring and taking the {lean}`n`-th ghost
+component is the same as applying {lean}`Φ` to the {lean}`n`-th ghost components of the sequences
+$`v (i, \cdot)`. -/
 theorem ghostPolynomial_aeval_wittStructure {R : Type*} [CommRing R] (Φ : MvPolynomial idx ℤ)
     (v : idx × ℕ → R) {n : ℕ} (hn : n ≠ 0) :
     ghostPolynomial n (fun k ↦ aeval v (wittStructure Φ k)) =
@@ -119,8 +127,8 @@ theorem ghostPolynomial_aeval_wittStructure {R : Type*} [CommRing R] (Φ : MvPol
   rw [map_ghostPolynomial, comp_aeval_apply] at h
   simpa only [map_ghostPolynomial, Function.comp_def, aeval_X] using h
 
-/-- The big Witt structure polynomial `φ_n` only involves the variables `X (i, d)` with `d ∣ n`:
-its values at two assignments agreeing on these variables coincide. -/
+/-- The big Witt structure polynomial $`\varphi_n` only involves the variables $`X(i, d)` with
+$`d \mid n`: its values at two assignments agreeing on these variables coincide. -/
 theorem aeval_wittStructure_congr {R : Type*} [CommRing R] (Φ : MvPolynomial idx ℤ) {n : ℕ}
     {v w : idx × ℕ → R} (h : ∀ i d, d ∣ n → v (i, d) = w (i, d)) :
     aeval v (wittStructure Φ n) = aeval w (wittStructure Φ n) := by

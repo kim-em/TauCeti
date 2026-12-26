@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Avoiding an open annulus with one inequality
 
-Let `w` be a valuation on a commutative ring and let `r, σ` be elements with `0 ≠ w r < w σ`.
-The condition that `w f` lies outside the open interval `(w r, w σ)`, a disjunction of two
-inequalities, is equivalent to the single inequality
+Let $`w` be a valuation on a commutative ring and let $`r, \sigma` be elements with
+$`0 \ne w r < w \sigma`. The condition that $`w f` lies outside the open interval
+$`(w r, w \sigma)`, a disjunction of two inequalities, is equivalent to the single inequality
 
-```text
+```
 w (σ f) ≤ w (f² - r σ) ≠ 0.
 ```
 
-Indeed `w (f² - r σ)` is `w (r σ)` when `w f ^ 2 < w (r σ)`, and `w f ^ 2` when
-`w f ^ 2 > w (r σ)`. In the first case the inequality says `w f ≤ w r`, in the second it says
-`w σ ≤ w f`, and in the remaining case `w f ^ 2 = w (r σ)` it fails.
+Indeed $`w (f^2 - r \sigma)` is $`w (r \sigma)` when $`w f^2 < w (r \sigma)`, and $`w f^2` when
+$`w f^2 > w (r \sigma)`. In the first case the inequality says $`w f \le w r`, in the second it says
+$`w \sigma \le w f`, and in the remaining case $`w f^2 = w (r \sigma)` it fails.
 
-In an adic spectrum this exhibits the complement `{|f| ≤ |r|} ∪ {|σ| ≤ |f|}` of an open annulus
-as the rational subset `R({σ f, f² - r σ} / (f² - r σ))`. This is how finite unions of discs and
-of complements of discs in the closed unit disc are shown to be rational.
+In an adic spectrum this exhibits the complement $`\{|f| \le |r|\} \cup \{|\sigma| \le |f|\}` of an
+open annulus as the rational subset $`R(\{\sigma f, f^2 - r \sigma\} / (f^2 - r \sigma))`. This is
+how finite unions of discs and of complements of discs in the closed unit disc are shown to be
+rational.
 
 ## Main results
 
-* `Valuation.le_or_le_iff_map_mul_le_map_mul_self_sub`: `w f ≤ w r ∨ w σ ≤ w f` if and only if
-  `w (σ f) ≤ w (f² - r σ)` and `w (f² - r σ) ≠ 0`.
+* {forward}`Valuation.le_or_le_iff_map_mul_le_map_mul_self_sub`:
+  $`w f \le w r \lor w \sigma \le w f` if and only if $`w (\sigma f) \le w (f^2 - r \sigma)` and
+  $`w (f^2 - r \sigma) \ne 0`.
 -/
 
 public section
@@ -38,8 +43,9 @@ namespace Valuation
 
 variable {A Γ₀ : Type*} [CommRing A] [LinearOrderedCommGroupWithZero Γ₀] (w : Valuation A Γ₀)
 
-/-- **The complement of an open annulus is cut out by one inequality.** If `0 ≠ w r < w σ`, then
-`w f ≤ w r` or `w σ ≤ w f` exactly when `w (σ f) ≤ w (f² - r σ)` and `w (f² - r σ) ≠ 0`. -/
+/-- *The complement of an open annulus is cut out by one inequality.* If $`0 \ne w r < w \sigma`,
+then {lean}`w f ≤ w r` or {lean}`w σ ≤ w f` exactly when $`w (\sigma f) \le w (f^2 - r \sigma)` and
+$`w (f^2 - r \sigma) \ne 0`. -/
 theorem le_or_le_iff_map_mul_le_map_mul_self_sub {f r σ : A} (hr : w r ≠ 0) (hrσ : w r < w σ) :
     (w f ≤ w r ∨ w σ ≤ w f) ↔ w (σ * f) ≤ w (f * f - r * σ) ∧ w (f * f - r * σ) ≠ 0 := by
   have hσ : w σ ≠ 0 := (zero_le.trans_lt hrσ).ne'

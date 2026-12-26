@@ -8,57 +8,67 @@ module
 public import TauCeti.ModelTheory.SetTheory.Finite
 public import TauCeti.SetTheory.Forcing.CodedPreorder
 public import TauCeti.SetTheory.Forcing.FinitePartialFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite partial functions as a preorder coded in a ground model
 
-Let `M` be a transitive model of ZF and let `I` and `J` be elements of `M`. The forcing notion
-`Fn(I, J)` of finite partial functions from `I` to `J`, ordered by reverse inclusion, specializes
-to the forcing `Fn(ω, 2)` adding one Cohen real, and to the forcing `Fn(ω, λ)` for an infinite
-ordinal `λ` of the ground, which makes `λ` countable and so collapses a cardinal when `λ` is
-uncountable in the ground. This file presents `Fn(I, J)` as a preorder coded in `M`, as a forcing
+Let $`M` be a transitive model of ZF and let $`I` and $`J` be elements of $`M`. The forcing notion
+$`\operatorname{Fn}(I, J)` of finite partial functions from $`I` to $`J`, ordered by reverse
+inclusion, specializes to the forcing $`\operatorname{Fn}(\omega, 2)` adding one Cohen real, and to
+the forcing $`\operatorname{Fn}(\omega, \lambda)` for an infinite ordinal $`\lambda` of the ground,
+which makes $`\lambda` countable and so collapses a cardinal when $`\lambda` is uncountable in the
+ground. This file presents $`\operatorname{Fn}(I, J)` as a preorder coded in $`M`, as a forcing
 notion of the ground must be.
 
-* **The codes.** The set of conditions is the set `TauCeti.Forcing.finitePartialFunctions I J` of
-  finite subsets `f` of `I × J` with at most one pair `⟨a, b⟩ ∈ f` for each `a`, and the order is
-  the set `TauCeti.Forcing.finitePartialFunctionsRel I J` of pairs `⟨p, q⟩` of conditions with
-  `q ⊆ p`: stronger conditions decide more coordinates. These are sets of the universe, defined
-  without reference to `M`.
-* **The codes lie in the ground.** Both sets belong to `M`
-  (`TauCeti.Forcing.finitePartialFunctions_mem`, `TauCeti.Forcing.finitePartialFunctionsRel_mem`).
-  The set of conditions is separated, by the definable condition of being functional, from the set
-  of finite subsets of `I × J`, which lies in `M` because `M` computes finiteness correctly
-  (`ZFSet.IsTransitive.sep_finite_mem`). Hence the coded preorder
-  `TauCeti.Forcing.CodedPreorder.finitePartialFunction`.
-* **The external condition type.** Its conditions are exactly the finite partial functions from
-  the elements of `I` to the elements of `J`, with the same order: the coded preorder is order
-  isomorphic to `TauCeti.Forcing.FinitePartialFunction (fun _ : I ↦ J)`
-  (`TauCeti.Forcing.CodedPreorder.finitePartialFunctionOrderIso`), a condition `p` sending `a` to
-  `b` exactly when `⟨a, b⟩ ∈ p`. In particular every finite partial function, in the universe of
-  sets, is coded in `M`: finite conditions are absolute. The weakest condition is coded by `∅`.
+* *The codes.* The set of conditions is the set
+  {forward_lean}`TauCeti.Forcing.finitePartialFunctions I J` of finite subsets $`f` of $`I \times J`
+  with at most one pair $`\langle a, b\rangle \in f` for each $`a`, and the order is the set
+  {forward_lean}`TauCeti.Forcing.finitePartialFunctionsRel I J` of pairs $`\langle p, q\rangle` of
+  conditions with $`q \subseteq p`: stronger conditions decide more coordinates. These are sets of
+  the universe, defined without reference to $`M`.
+* *The codes lie in the ground.* Both sets belong to $`M`
+  ({forward}`TauCeti.Forcing.finitePartialFunctions_mem`,
+  {forward}`TauCeti.Forcing.finitePartialFunctionsRel_mem`). The set of conditions is separated, by
+  the definable condition of being functional, from the set of finite subsets of $`I \times J`,
+  which lies in $`M` because $`M` computes finiteness correctly
+  ({name}`ZFSet.IsTransitive.sep_finite_mem`). Hence the coded preorder
+  {forward}`TauCeti.Forcing.CodedPreorder.finitePartialFunction`.
+* *The external condition type.* Its conditions are exactly the finite partial functions from the
+  elements of $`I` to the elements of $`J`, with the same order: the coded preorder is order
+  isomorphic to {forward_lean}`TauCeti.Forcing.FinitePartialFunction (fun _ : I ↦ J)`
+  ({forward}`TauCeti.Forcing.CodedPreorder.finitePartialFunctionOrderIso`), a condition $`p` sending
+  $`a` to $`b` exactly when $`\langle a, b\rangle \in p`. In particular every finite partial
+  function, in the universe of sets, is coded in $`M`: finite conditions are absolute. The weakest
+  condition is coded by {lean}`(∅ : ZFSet)`.
 
 The order isomorphism transports the external theory of finite partial functions, such as their
 compatibility and genericity, to the coded preorder. It does not transport the chain conditions
-computed in `M` (`TauCeti.Forcing.CodedPreorder.IsChainCondition`): the antichains and injections
-seen by `M` are only those that belong to `M`.
+computed in $`M`
+({name (scope := "TauCeti.SetTheory.Forcing.CodedPreorder.ChainCondition")}`TauCeti.Forcing.CodedPreorder.IsChainCondition`):
+the antichains and injections seen by $`M` are only those that belong to $`M`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.finitePartialFunctions`, `TauCeti.Forcing.finitePartialFunctionsRel`: the
-  codes of the conditions and of the order.
-* `TauCeti.Forcing.finitePartialFunctions_mem`, `TauCeti.Forcing.finitePartialFunctionsRel_mem`:
-  they belong to a transitive model of ZF containing `I` and `J`.
-* `TauCeti.Forcing.CodedPreorder.finitePartialFunction`: finite partial functions as a coded
-  preorder, with `TauCeti.Forcing.CodedPreorder.finitePartialFunction_le_iff`.
-* `TauCeti.Forcing.CodedPreorder.finitePartialFunctionOrderIso`: its conditions are the finite
-  partial functions, characterized by
-  `TauCeti.Forcing.CodedPreorder.lookup_finitePartialFunctionOrderIso_eq_some_iff`.
+* {forward}`TauCeti.Forcing.finitePartialFunctions`,
+  {forward}`TauCeti.Forcing.finitePartialFunctionsRel`: the codes of the conditions and of the
+  order.
+* {forward}`TauCeti.Forcing.finitePartialFunctions_mem`,
+  {forward}`TauCeti.Forcing.finitePartialFunctionsRel_mem`: they belong to a transitive model of ZF
+  containing $`I` and $`J`.
+* {forward}`TauCeti.Forcing.CodedPreorder.finitePartialFunction`: finite partial functions as a
+  coded preorder, with {forward}`TauCeti.Forcing.CodedPreorder.finitePartialFunction_le_iff`.
+* {forward}`TauCeti.Forcing.CodedPreorder.finitePartialFunctionOrderIso`: its conditions are the
+  finite partial functions, characterized by
+  {forward}`TauCeti.Forcing.CodedPreorder.lookup_finitePartialFunctionOrderIso_eq_some_iff`.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII, §5 (the forcing `Fn(I, J)` of finite partial functions over a countable transitive
-  model, and its absoluteness for transitive models of ZF).
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980), Chapter
+  VII, §5 (the forcing $`\operatorname{Fn}(I, J)` of finite partial functions over a countable
+  transitive model, and its absoluteness for transitive models of ZF).
 -/
 
 public section
@@ -73,8 +83,8 @@ variable {I J f p q : ZFSet.{u}}
 
 /-! ### The codes -/
 
-/-- The set of **finite partial functions** from `I` to `J`: the finite subsets `f` of `I × J`
-such that `f` contains at most one pair `⟨a, b⟩` for each `a`. -/
+/-- The set of *finite partial functions* from {lean}`I` to {lean}`J`: the finite subsets $`f` of
+$`I \times J` such that $`f` contains at most one pair $`\langle a, b\rangle` for each $`a`. -/
 noncomputable def finitePartialFunctions (I J : ZFSet.{u}) : ZFSet.{u} :=
   (powerset (prod I J)).sep fun f ↦
     (f : Set ZFSet.{u}).Finite ∧ ∀ a b b', pair a b ∈ f → pair a b' ∈ f → b = b'
@@ -85,9 +95,9 @@ theorem mem_finitePartialFunctions :
       ∀ a b b', pair a b ∈ f → pair a b' ∈ f → b = b' := by
   rw [finitePartialFunctions, mem_sep, mem_powerset]
 
-/-- The code of the order of the finite partial functions from `I` to `J`: the set of ordered
-pairs `⟨p, q⟩` of finite partial functions with `q ⊆ p`, the stronger condition `p` extending the
-weaker condition `q`. -/
+/-- The code of the order of the finite partial functions from {lean}`I` to {lean}`J`: the set of
+ordered pairs $`\langle p, q\rangle` of finite partial functions with $`q \subseteq p`, the stronger
+condition $`p` extending the weaker condition $`q`. -/
 noncomputable def finitePartialFunctionsRel (I J : ZFSet.{u}) : ZFSet.{u} :=
   (prod (finitePartialFunctions I J) (finitePartialFunctions I J)).sep fun z ↦
     ∃ p ∈ finitePartialFunctions I J, ∃ q ∈ finitePartialFunctions I J, z = pair p q ∧ q ⊆ p
@@ -118,9 +128,9 @@ section Ground
 variable {M : ZFSet.{u}} (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
-/-- **The finite partial functions in a transitive model of ZF.** For elements `I` and `J` of a
-transitive model `M` of ZF, the set of finite partial functions from `I` to `J` is an element of
-`M`. -/
+/-- *The finite partial functions in a transitive model of ZF.* For elements {lean}`I` and {lean}`J`
+of a transitive model {lean}`M` of ZF, the set of finite partial functions from {lean}`I` to
+{lean}`J` is an element of {lean}`M`. -/
 theorem finitePartialFunctions_mem (hI : I ∈ M) (hJ : J ∈ M) : finitePartialFunctions I J ∈ M := by
   have hsep : finitePartialFunctions I J =
       ((powerset (prod I J)).sep fun f ↦ (f : Set ZFSet.{u}).Finite).sep fun f ↦
@@ -147,9 +157,9 @@ theorem finitePartialFunctions_mem (hI : I ∈ M) (hJ : J ∈ M) : finitePartial
   exact congrArg Subtype.val (h ⟨a, hM.mem_of_pair_mem_left hab⟩
     ⟨b, hM.mem_of_pair_mem_right hab⟩ ⟨b', hM.mem_of_pair_mem_right hab'⟩ hb hb')
 
-/-- **The order of the finite partial functions in a transitive model of ZF.** For elements `I`
-and `J` of a transitive model `M` of ZF, the code of the order of the finite partial functions
-from `I` to `J` is an element of `M`. -/
+/-- *The order of the finite partial functions in a transitive model of ZF.* For elements {lean}`I`
+and {lean}`J` of a transitive model {lean}`M` of ZF, the code of the order of the finite partial
+functions from {lean}`I` to {lean}`J` is an element of {lean}`M`. -/
 theorem finitePartialFunctionsRel_mem (hI : I ∈ M) (hJ : J ∈ M) :
     finitePartialFunctionsRel I J ∈ M := by
   have hC := finitePartialFunctions_mem hM hI hJ
@@ -165,9 +175,9 @@ namespace CodedPreorder
 
 variable {M : ZFSet.{u}}
 
-/-- **Finite partial functions as a preorder coded in a ground.** For elements `I` and `J` of a
-transitive model `M` of ZF, the finite partial functions from `I` to `J`, ordered by reverse
-inclusion, as a preorder coded in `M`. -/
+/-- *Finite partial functions as a preorder coded in a ground.* For elements {lean}`I` and {lean}`J`
+of a transitive model {lean}`M` of ZF, the finite partial functions from {lean}`I` to {lean}`J`,
+ordered by reverse inclusion, as a preorder coded in {lean}`M`. -/
 noncomputable def finitePartialFunction (hM : M.IsTransitive) [M ⊨ Theory.zf] (hI : I ∈ M)
     (hJ : J ∈ M) : CodedPreorder M where
   carrier := ⟨finitePartialFunctions I J, finitePartialFunctions_mem hM hI hJ⟩
@@ -202,14 +212,15 @@ theorem finitePartialFunction_le_iff {p q : (finitePartialFunction hM hI hJ).Con
 
 /-! ### The external condition type -/
 
-/-- An entry `⟨a, b⟩` of a finite partial function from the elements of `I` to the elements of
-`J` is determined by the ordered pair `⟨a, b⟩` of sets. -/
+/-- An entry $`\langle a, b\rangle` of a finite partial function from the elements of {lean}`I` to
+the elements of {lean}`J` is determined by the ordered pair $`\langle a, b\rangle` of sets. -/
 private theorem pair_injective :
     Function.Injective fun x : (_ : I) × J ↦ pair x.1.val x.2.val :=
   fun _ _ h ↦ Sigma.ext (Subtype.ext (pair_inj.1 h).1) (heq_of_eq (Subtype.ext (pair_inj.1 h).2))
 
-/-- The finite partial function, from the elements of `I` to the elements of `J`, coded by a
-finite partial function `f` from `I` to `J`: its entries are the pairs `⟨a, b⟩ ∈ f`. -/
+/-- The finite partial function, from the elements of {lean}`I` to the elements of {lean}`J`, coded
+by a finite partial function {lean}`f` from {lean}`I` to {lean}`J`: its entries are the pairs
+$`\langle a, b\rangle \in f`. -/
 private noncomputable def toFun (hf : f ∈ finitePartialFunctions I J) :
     FinitePartialFunction fun _ : I ↦ J :=
   have hfin := (mem_finitePartialFunctions.1 hf).2.1.preimage pair_injective.injOn
@@ -225,8 +236,9 @@ private theorem mem_entries_toFun_iff (hf : f ∈ finitePartialFunctions I J) {i
     (⟨i, b⟩ : (_ : I) × J) ∈ (toFun hf).toFinmap.entries ↔ pair i.val b.val ∈ f := by
   simp [toFun]
 
-/-- The finite partial function from `I` to `J` coding a finite partial function `g` from the
-elements of `I` to the elements of `J`: the set of pairs `⟨a, b⟩` for the entries of `g`. -/
+/-- The finite partial function from {lean}`I` to {lean}`J` coding a finite partial function
+{lean}`g` from the elements of {lean}`I` to the elements of {lean}`J`: the set of pairs
+$`\langle a, b\rangle` for the entries of {lean}`g`. -/
 private noncomputable def ofFun (g : FinitePartialFunction fun _ : I ↦ J) : ZFSet.{u} :=
   (prod I J).sep fun z ↦ ∃ x ∈ g.toFinmap.entries, z = pair x.1.val x.2.val
 
@@ -261,11 +273,11 @@ private theorem ofFun_mem (g : FinitePartialFunction fun _ : I ↦ J) :
     rw [hbx, hby, Option.some_injective _ hx']
 
 variable (hM hI hJ) in
-/-- **The conditions of the coded finite partial functions are the finite partial functions.**
-For elements `I` and `J` of a transitive model `M` of ZF, the preorder of finite partial
-functions from `I` to `J` coded in `M` is order isomorphic to the finite partial functions from
-the elements of `I` to the elements of `J`, a condition `p` sending `a` to `b` exactly when
-`⟨a, b⟩ ∈ p`. -/
+/-- *The conditions of the coded finite partial functions are the finite partial functions.* For
+elements {lean}`I` and {lean}`J` of a transitive model {lean}`M` of ZF, the preorder of finite
+partial functions from {lean}`I` to {lean}`J` coded in {lean}`M` is order isomorphic to the finite
+partial functions from the elements of {lean}`I` to the elements of {lean}`J`, a condition $`p`
+sending $`a` to $`b` exactly when $`\langle a, b\rangle \in p`. -/
 noncomputable def finitePartialFunctionOrderIso :
     (finitePartialFunction hM hI hJ).Cond ≃o FinitePartialFunction fun _ : I ↦ J where
   toFun p := toFun p.mem_carrier
@@ -294,16 +306,16 @@ noncomputable def finitePartialFunctionOrderIso :
 
 variable [DecidableEq I]
 
-/-- The finite partial function corresponding to a coded condition `p` sends `a` to `b` exactly
-when `⟨a, b⟩ ∈ p`. -/
+/-- The finite partial function corresponding to a coded condition {lean}`p` sends $`a` to {lean}`b`
+exactly when $`\langle a, b\rangle \in p`. -/
 @[simp]
 theorem lookup_finitePartialFunctionOrderIso_eq_some_iff
     {p : (finitePartialFunction hM hI hJ).Cond} {i : I} {b : J} :
     (finitePartialFunctionOrderIso hM hI hJ p).lookup i = some b ↔ pair i.val b.val ∈ p.val :=
   FinitePartialFunction.lookup_eq_some_iff.trans (mem_entries_toFun_iff p.mem_carrier)
 
-/-- The coded condition corresponding to a finite partial function `g` contains the pair
-`⟨a, b⟩` exactly when `g` sends `a` to `b`. -/
+/-- The coded condition corresponding to a finite partial function {lean}`g` contains the pair
+$`\langle a, b\rangle` exactly when {lean}`g` sends $`a` to {lean}`b`. -/
 @[simp]
 theorem pair_mem_val_finitePartialFunctionOrderIso_symm_iff
     {g : FinitePartialFunction fun _ : I ↦ J} {i : I} {b : J} :
@@ -311,8 +323,8 @@ theorem pair_mem_val_finitePartialFunctionOrderIso_symm_iff
       g.lookup i = some b :=
   pair_mem_ofFun.trans FinitePartialFunction.lookup_eq_some_iff.symm
 
-/-- The coded condition corresponding to a finite partial function `g` consists of the pairs
-`⟨a, b⟩` with `g` sending `a` to `b`. -/
+/-- The coded condition corresponding to a finite partial function {lean}`g` consists of the pairs
+$`\langle a, b\rangle` with {lean}`g` sending $`a` to $`b`. -/
 theorem mem_val_finitePartialFunctionOrderIso_symm_iff
     {g : FinitePartialFunction fun _ : I ↦ J} {z : ZFSet.{u}} :
     z ∈ ((finitePartialFunctionOrderIso hM hI hJ).symm g).val ↔

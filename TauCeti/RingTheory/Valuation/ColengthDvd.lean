@@ -15,52 +15,72 @@ import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.FreeModule.SmithSubquotient
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.Basic
 import TauCeti.RingTheory.Valuation.FinsetDvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colength bounds over a valuation ring
 
-Over a commutative ring `O` in which divisibility is total (`PreValuationRing`), for instance a
-valuation domain, a submodule of `O ^ ι` that contains the image of a square matrix `A`
-has colength dividing `det A`, in the sense of `Submodule.ColengthDvd` (`M ⊸_z N`: every finite
-family in `M` is carried into `N` by a square matrix whose determinant divides `z`). The ring need
-not be noetherian: an example is the valuation ring `{z : |ι z| ≤ 1}` of `ℂ` for a field
-isomorphism `ι : ℂ ≃ PadicAlgCl ℓ`, with the absolute value of `PadicAlgCl ℓ` pulled back.
+Over a commutative ring $`O` in which divisibility is total ({name}`PreValuationRing`), for instance
+a valuation domain, a submodule of $`O^{\iota}` that contains the image of a square matrix $`A` has
+colength dividing $`\det A`, in the sense of {name}`Submodule.ColengthDvd` ($`M \multimap_z N`:
+every finite family in $`M` is carried into $`N` by a square matrix whose determinant divides $`z`).
+The ring need not be noetherian: an example is the valuation ring $`\{z : |\iota(z)| \le 1\}` of
+$`\mathbb{C}` for a field isomorphism $`\iota : \mathbb{C} \simeq \operatorname{PadicAlgCl}(\ell)`,
+with the absolute value of $`\operatorname{PadicAlgCl}(\ell)` pulled back.
 
 ## Main results
 
-* `Submodule.ColengthDvd.of_det_dvd`: if `det A ∣ z` and `L` contains the image of `A`, then
-  `O ^ ι ⊸_z L`. This rests on the Smith normal form over such a ring,
-  `Matrix.exists_mul_mul_eq_diagonal_of_preValuationRing`.
-* `Submodule.colengthDvd_inf_comap_span`: for a linear form `f`, `M ⊸_a {v ∈ M : a ∣ f v}`.
-* `Submodule.colengthDvd_top_smul_top`: `O ^ ι ⊸_{a ^ #ι} a • O ^ ι`.
-* `Submodule.colengthDvd_top_smul_inf_comap_span`: combining coordinate scaling and a
+* {forward}`Submodule.ColengthDvd.of_det_dvd`: if $`\det A \mid z` and $`L` contains the image of
+  $`A`, then $`O^{\iota} \multimap_z L`. This rests on the Smith normal form over such a ring,
+  {name}`Matrix.exists_mul_mul_eq_diagonal_of_preValuationRing`.
+* {forward}`Submodule.colengthDvd_inf_comap_span`: for a linear form $`f`,
+  $`M \multimap_a \{v \in M : a \mid f(v)\}`.
+* {forward}`Submodule.colengthDvd_top_smul_top`:
+  $`O^{\iota} \multimap_{a^{\#\iota}} a \cdot O^{\iota}`.
+* {forward}`Submodule.colengthDvd_top_smul_inf_comap_span`: combining coordinate scaling and a
   linear congruence multiplies their colength bounds.
-* `Submodule.colengthDvd_sup_span`: `(N + span S) ⊸_{z ^ #S} (N + z • V)` for a finite set `S`.
-* `Submodule.colengthDvd_iff_exists_matrix`: for a finite family `Φ` spanning `M`, `M ⊸_z N` holds
-  exactly when one square matrix with determinant dividing `z` carries `Φ` into `N`.
-* `Module.Basis.colengthDvd_iff_exists_basis_smul_mem`: for `M` free of finite rank, `M ⊸_z N` holds
-  exactly when `M ∩ N` contains a submodule of `M` whose elementary divisors have product
-  dividing `z`; `Submodule.colengthDvd_top_span_singleton_iff`: `O ⊸_w (z)` exactly when `z ∣ w`.
-* `Submodule.map_smul_le_integralVectors`: reciprocal valuation bounds put the scaled image
+* {forward}`Submodule.colengthDvd_sup_span`:
+  $`(N + \operatorname{span}(S)) \multimap_{z^{\#S}} (N + z \cdot V)` for a finite set $`S`.
+* {forward}`Submodule.colengthDvd_iff_exists_matrix`: for a finite family $`\Phi` spanning $`M`,
+  $`M \multimap_z N` holds exactly when one square matrix with determinant dividing $`z` carries
+  $`\Phi` into $`N`.
+* {forward}`Module.Basis.colengthDvd_iff_exists_basis_smul_mem`: for $`M` free of finite rank,
+  $`M \multimap_z N` holds exactly when $`M \cap N` contains a submodule of $`M` whose elementary
+  divisors have product dividing $`z`; {forward}`Submodule.colengthDvd_top_span_singleton_iff`:
+  $`O \multimap_w (z)` exactly when $`z \mid w`.
+* {forward}`Submodule.map_smul_le_integralVectors`: reciprocal valuation bounds put the scaled image
   in the integral vectors.
-* `Submodule.ColengthDvd.map_smul_integralVectors`: the same colength witness passes to the
-  scaled image. For a real absolute value at a prime `p`, bounds
-  `p ^ (-g)` and `p ^ ⌊g⌋` suffice, since `p ^ ⌊g⌋ ≤ p ^ g`.
+* {forward}`Submodule.ColengthDvd.map_smul_integralVectors`: the same colength witness passes to the
+  scaled image. For a real absolute value at a prime $`p`, bounds
+  $`p^{-g}` and $`p^{\lfloor g \rfloor}` suffice, since $`p^{\lfloor g \rfloor} \le p^g`.
 
 ## References
 
 Adapted from the formal proof of the Riemann hypothesis for Dirichlet L-functions in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) at commit
-72fead102f663d5c7a407964a13dc0cf9d977207, file `grh/src/New/Reduction/Lattices/Colength.lean`
-(`New.ColengthDvd.of_det_dvd`, `New.colengthDvd_inf_comap_span`, `New.colengthDvd_top_smul_top`,
-`New.colengthDvd_sup_span`).
+72fead102f663d5c7a407964a13dc0cf9d977207, file
+[grh/src/New/Reduction/Lattices/Colength.lean][Colength] (the source's version of
+{forward}`Submodule.ColengthDvd.of_det_dvd`, the source's version of
+{forward}`Submodule.colengthDvd_inf_comap_span`, the source's version of
+{forward}`Submodule.colengthDvd_top_smul_top`, the source's version of
+{forward}`Submodule.colengthDvd_sup_span`).
 
-The scaled-image application follows `New.Data.normalizedPoincare_mem_integralVectors` in
-`grh/src/New/Reduction/ShortAndEnough.lean` of lsernau/grh-lean (commit `72fead1`).
+The scaled-image application follows
+[New.Data.normalizedPoincare\_mem\_integralVectors][normalizedPoincare] in
+[grh/src/New/Reduction/ShortAndEnough.lean][ShortAndEnough] of lsernau/grh-lean (commit
+[72fead1][grhlean-72fead1]).
 
-The comparison with elementary divisors (`Module.Basis.colengthDvd_iff_exists_basis_smul_mem`) is
-not in grh-lean; it applies the diagonal form of a square matrix over such a ring, as in the
-elementary divisor theorem (N. Bourbaki, *Algebra*, Chapter VII, §4).
+The comparison with elementary divisors
+({forward}`Module.Basis.colengthDvd_iff_exists_basis_smul_mem`) is not in grh-lean; it applies the
+diagonal form of a square matrix over such a ring, as in the elementary divisor theorem (N.
+Bourbaki, _Algebra_, Chapter VII, §4).
+
+[Colength]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Lattices/Colength.lean
+[ShortAndEnough]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean
+[normalizedPoincare]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/ShortAndEnough.lean#L304
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -69,8 +89,9 @@ open Matrix Finset Pointwise
 
 namespace Submodule
 
-/-- If the coordinates of `f` on `S` have valuation at most `b⁻¹` and `v c ≤ b`, then scaling `f`
-by `c` sends `S` into the integral vectors for those coordinate tests. -/
+/-- If the coordinates of {lean}`f` on {lean}`S` have valuation at most $`b^{-1}` and
+{lean}`v c ≤ b`, then scaling {lean}`f` by {lean}`c` sends {lean}`S` into the integral vectors for
+those coordinate tests. -/
 theorem map_smul_le_integralVectors {K Γ₀ V U : Type*} [CommRing K]
     [LinearOrderedCommGroupWithZero Γ₀] [AddCommMonoid V] [Module K V]
     [AddCommMonoid U] [Module K U] {v : Valuation K Γ₀} (S : Submodule v.integer V)
@@ -85,9 +106,10 @@ theorem map_smul_le_integralVectors {K Γ₀ V U : Type*} [CommRing K]
   intro i
   exact (mul_le_mul' hc (hS y hy i)).trans mul_inv_le_one
 
-/-- Under reciprocal valuation bounds on the scalar `c` and the coordinates of `f` on `S`,
-`M ⊸_z S` implies that the integral vectors have colength dividing `z` in the scaled image of
-`M`. The bounds hold for every coordinate, with no finiteness assumption on the family of tests. -/
+/-- Under reciprocal valuation bounds on the scalar {lean}`c` and the coordinates of {lean}`f` on
+{lean}`S`, $`M \multimap_z S` implies that the integral vectors have colength dividing {lean}`z` in
+the scaled image of {lean}`M`. The bounds hold for every coordinate, with no finiteness assumption
+on the family of tests. -/
 theorem ColengthDvd.map_smul_integralVectors {K Γ₀ V U : Type*} [CommRing K]
     [LinearOrderedCommGroupWithZero Γ₀] [AddCommMonoid V] [Module K V]
     [AddCommMonoid U] [Module K U] {v : Valuation K Γ₀}
@@ -100,8 +122,8 @@ theorem ColengthDvd.map_smul_integralVectors {K Γ₀ V U : Type*} [CommRing K]
 
 variable {O V ι : Type*} [CommRing O] [PreValuationRing O] [AddCommGroup V] [Module O V] {z : O}
 
-/-- Over a commutative ring with total divisibility, the vectors of `M` on which a linear form `f`
-is divisible by `a` have colength dividing `a` in `M`. -/
+/-- Over a commutative ring with total divisibility, the vectors of {lean}`M` on which a linear form
+{lean}`f` is divisible by {lean}`a` have colength dividing {lean}`a` in {lean}`M`. -/
 theorem colengthDvd_inf_comap_span (M : Submodule O V) (f : V →ₗ[O] O) (a : O) :
     ColengthDvd M (M ⊓ Submodule.comap f (Ideal.span {a})) a := by
   refine colengthDvd_iff.2 fun n Φ hΦ ↦ ?_
@@ -124,12 +146,13 @@ theorem colengthDvd_inf_comap_span (M : Submodule O V) (f : V →ₗ[O] O) (a : 
   rw [SetLike.mem_coe, mem_comap, h_comb]
   split_ifs <;> simp [Ideal.mem_span_singleton, hc i, mul_comm]
 
-/-- **The image of a square matrix.** Over a commutative ring with total divisibility, if a square
-matrix `A` has `det A ∣ z` and the submodule `L` of `ι → O` contains its image, then
-`O ^ ι ⊸_z L`.
+/-- *The image of a square matrix.* Over a commutative ring with total divisibility, if a square
+matrix {lean}`A` has {lean}`det A ∣ z` and the submodule {lean}`L` of $`\iota \to O` contains its
+image, then $`O^{\iota} \multimap_z L`.
 
-The proof writes `A` in diagonal form `L₀ * A * Q₀ = diagonal d` and imposes the conditions
-`d j ∣ (L₀ x) j` one coordinate at a time, each of colength dividing `d j`. -/
+The proof writes {lean}`A` in diagonal form $`L_0 \cdot A \cdot Q_0 = \operatorname{diagonal}(d)`
+and imposes the conditions $`d j \mid (L_0 x) j` one coordinate at a time, each of colength dividing
+$`d(j)`. -/
 theorem ColengthDvd.of_det_dvd [Fintype ι] [DecidableEq ι] {A : Matrix ι ι O}
     {L : Submodule O (ι → O)} (h_dvd : A.det ∣ z) (h_le : LinearMap.range A.mulVecLin ≤ L) :
     ColengthDvd ⊤ L z := by
@@ -161,8 +184,8 @@ theorem ColengthDvd.of_det_dvd [Fintype ι] [DecidableEq ι] {A : Matrix ι ι O
   have h_prod : ∏ j, d j ∣ z := h_assoc.symm.dvd.trans h_dvd
   simpa using ((h_chain univ).trans_dvd h_prod).trans (.of_le (h_image.trans h_le))
 
-/-- Over a commutative ring with total divisibility, `a • O ^ ι` has colength dividing `a ^ #ι` in
-`O ^ ι`. -/
+/-- Over a commutative ring with total divisibility, $`a \cdot O^{\iota}` has colength dividing
+$`a^{\#\iota}` in $`O^{\iota}`. -/
 theorem colengthDvd_top_smul_top [Fintype ι] (a : O) :
     ColengthDvd (⊤ : Submodule O (ι → O)) (a • ⊤) (a ^ Fintype.card ι) := by
   classical
@@ -171,8 +194,8 @@ theorem colengthDvd_top_smul_top [Fintype ι] (a : O) :
   simpa [smul_mulVec] using smul_mem_pointwise_smul v a ⊤ mem_top
 
 /-- Over a commutative ring with total divisibility, imposing coordinate divisibility by
-`a` costs one power of `a` per coordinate, and imposing divisibility of the linear form
-`f` by `b` costs one power of `b`. Either constraint may be omitted. -/
+{lean}`a` costs one power of {lean}`a` per coordinate, and imposing divisibility of the linear form
+{lean}`f` by {lean}`b` costs one power of {lean}`b`. Either constraint may be omitted. -/
 theorem colengthDvd_top_smul_inf_comap_span [Fintype ι] (a b : O)
     (f : (ι → O) →ₗ[O] O) (scale test : Prop) [Decidable scale] [Decidable test] :
     (⊤ : Submodule O (ι → O)).ColengthDvd
@@ -191,8 +214,9 @@ theorem colengthDvd_top_smul_inf_comap_span [Fintype ι] (a b : O)
     · simp only [ite_eq_right ht, inf_top_eq, pow_zero, colengthDvd_self]
   exact hM.trans (hN _)
 
-/-- Over a commutative ring with total divisibility, for a submodule `N` and a finite set `s` of
-vectors, the colength of `N + z • V` in `N + span s` divides `z ^ #s`. -/
+/-- Over a commutative ring with total divisibility, for a submodule {lean}`N` and a finite set
+{lean}`s` of vectors, the colength of $`N + z \cdot V` in $`N + \operatorname{span}(s)` divides
+{lean}`z ^ #s`. -/
 theorem colengthDvd_sup_span (N : Submodule O V) (s : Finset V) (z : O) :
     ColengthDvd (N ⊔ span O (s : Set V)) (N ⊔ z • ⊤) (z ^ #s) := by
   -- push the bound for `z • O ^ s` in `O ^ s` forward along the map to linear combinations
@@ -206,10 +230,11 @@ theorem colengthDvd_sup_span (N : Submodule O V) (s : Finset V) (z : O) :
   rw [map_pointwise_smul]
   exact le_sup_of_le_right (smul_mono_right z le_top)
 
-/-- **Colength through a generating family.** Over a commutative ring with total divisibility, let
-the finite family `Φ` span `M`. Then the colength of `N` in `M` divides `z` exactly when a single
-square matrix `A` with `det A ∣ z` carries `Φ` into `N`. The forward direction holds over every
-commutative ring (`Submodule.ColengthDvd.exists_matrix`). -/
+/-- *Colength through a generating family.* Over a commutative ring with total divisibility, let the
+finite family {lean}`Φ` span {lean}`M`. Then the colength of {lean}`N` in {lean}`M` divides
+{lean}`z` exactly when a single square matrix $`A` with $`\det A \mid z` carries {lean}`Φ` into
+{lean}`N`. The forward direction holds over every commutative ring
+({name}`Submodule.ColengthDvd.exists_matrix`). -/
 theorem colengthDvd_iff_exists_matrix [Fintype ι] [DecidableEq ι] {M N : Submodule O V}
     {Φ : ι → V} (hΦ : span O (Set.range Φ) = M) :
     M.ColengthDvd N z ↔ ∃ A : Matrix ι ι O, A.det ∣ z ∧ ∀ i, ∑ k, A i k • Φ k ∈ N := by
@@ -224,10 +249,11 @@ theorem colengthDvd_iff_exists_matrix [Fintype ι] [DecidableEq ι] {M N : Submo
   rw [map_top, Fintype.range_linearCombination, hΦ]
   exact le_sup_left
 
-/-- **Elementary divisors.** Over a commutative ring with total divisibility, let `M` be free with
-a basis indexed by `ι`. The colength of `N` in `M` divides `z` exactly when there are a basis `b'`
-of `M` indexed by `ι` and elements `a i` with `∏ i, a i ∣ z` and every `a i • b' i` in `N`: then
-`M ∩ N` contains the submodule of `M` with elementary divisors `a i`, whose product divides `z`. -/
+/-- *Elementary divisors.* Over a commutative ring with total divisibility, let {lean}`M` be free
+with a basis indexed by {lean}`ι`. The colength of {lean}`N` in {lean}`M` divides {lean}`z` exactly
+when there are a basis $`b'` of {lean}`M` indexed by {lean}`ι` and elements $`a(i)` with
+$`\prod_i a(i) \mid z` and every $`a i \cdot b' i` in {lean}`N`: then $`M \cap N` contains the
+submodule of {lean}`M` with elementary divisors $`a(i)`, whose product divides {lean}`z`. -/
 theorem _root_.Module.Basis.colengthDvd_iff_exists_basis_smul_mem [Fintype ι] {M N : Submodule O V}
     (b : Module.Basis ι O M) :
     M.ColengthDvd N z ↔
@@ -257,8 +283,8 @@ theorem _root_.Module.Basis.colengthDvd_iff_exists_basis_smul_mem [Fintype ι] {
       simpa [toLin_self] using hA j
     exact hle (hrange ▸ subset_span (Set.mem_range_self i))
 
-/-- Over a commutative ring with total divisibility, the colength of the ideal `(z)` in `O`
-divides `w` exactly when `z ∣ w`. -/
+/-- Over a commutative ring with total divisibility, the colength of the ideal $`(z)` in {lean}`O`
+divides {lean}`w` exactly when $`z \mid w`. -/
 @[simp]
 theorem colengthDvd_top_span_singleton_iff {w : O} :
     (⊤ : Submodule O O).ColengthDvd (Ideal.span {z}) w ↔ z ∣ w := by

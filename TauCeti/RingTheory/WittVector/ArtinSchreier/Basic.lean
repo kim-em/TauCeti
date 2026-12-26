@@ -11,39 +11,44 @@ public import TauCeti.RingTheory.WittVector.PadicConstants
 
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.RingTheory.WittVector.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar Artin–Schreier–Witt equations
 
-Let `k` be a perfect ring of characteristic `p` that is absolutely integrally closed: every monic
-polynomial of positive degree over `k` has a root in `k` (`TauCeti.IsAbsolutelyIntegrallyClosed`).
-Examples are algebraically closed fields of characteristic `p` and the tilt `O_C♭` of the valuation
-ring of a complete algebraically closed nonarchimedean field `C` in which `p` is topologically
-nilpotent (`PreTilt.instIsAbsolutelyIntegrallyClosed`). Then every equation `φ(y) - s * y = a`
-has a solution in `W(k)` and modulo every power of `p`; for `k = O_C♭` and `s = ξ ^ n` this
-solves `φ(c) - ξ ^ n * c = x` in `A_inf = W(O_C♭)`. Over a perfect domain the kernel of `φ - 1`
-at finite level is the canonical copy of `ℤ/p^n`. These are the scalar equations used in integral
-Frobenius descent.
+Let $`k` be a perfect ring of characteristic $`p` that is absolutely integrally closed: every monic
+polynomial of positive degree over $`k` has a root in $`k`
+({name}`TauCeti.IsAbsolutelyIntegrallyClosed`). Examples are algebraically closed fields of
+characteristic $`p` and the tilt $`O_C^\flat` of the valuation ring of a complete algebraically
+closed nonarchimedean field $`C` in which $`p` is topologically nilpotent
+({name (scope := "TauCeti.RingTheory.Perfectoid.UniformTilt.IsAlgClosed")}`PreTilt.instIsAbsolutelyIntegrallyClosed`).
+Then every equation $`\varphi(y) - s \cdot y = a` has a solution in $`W(k)` and modulo every power
+of $`p`; for $`k = O_C^\flat` and $`s = \xi^n` this solves $`\varphi(c) - \xi^n \cdot c = x` in
+$`A_{\inf} = W(O_C^\flat)`. Over a perfect domain the kernel of $`\varphi - 1` at finite level is
+the canonical copy of $`\mathbb{Z}/p^n`. These are the scalar equations used in integral Frobenius
+descent.
 
 ## Provenance
 
-`WittVector.surjective_map_sub_mul_map` and `WittVector.surjective_frobenius_sub_mul` are
-adapted from `New.Period.Witt.exists_map_sub_mul_map_eq` and
-`New.Period.Witt.artin_schreier_witt` (file `src/Lib/PadicHodge/PeriodRings/Ainf.lean`)
-in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The lifting step is the adic surjectivity criterion
-`TauCeti.WittVector.surjective_of_surjective_constantCoeff_comp`; the finite-level exact sequence is
-developed here using the canonical p-adic constants.
-The generalisation to absolutely integrally closed perfect rings follows grh-lean: the
-polynomial-root step follows `New.Variety.IsAbsIntegrallyClosed.exists_pow_sub_mul_eq`
-(file `src/Lib/General/Algebra/AbsIntegrallyClosed.lean`), taking the root from
-`TauCeti.IsAbsolutelyIntegrallyClosed.exists_root`. The application to `φ(c) - ξ ^ n * c = x` in
-`A_inf` follows `New.Period.Ainf.exists_frobEnd_sub_xi_pow_mul_eq` (file
-`src/Lib/PadicHodge/PeriodRings/Ainf.lean`).
+{forward}`WittVector.surjective_map_sub_mul_map` and
+{forward}`WittVector.surjective_frobenius_sub_mul` are adapted from the source's Witt-vector lemma
+solving $`W(F)(b) - s \cdot W(G)(b) = a` and the source's Artin–Schreier–Witt lemma (file
+src/Lib/PadicHodge/PeriodRings/Ainf.lean) in grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC). The lifting step is the adic surjectivity criterion
+{name}`TauCeti.WittVector.surjective_of_surjective_constantCoeff_comp`; the finite-level exact
+sequence is developed here using the canonical p-adic constants. The generalisation to absolutely
+integrally closed perfect rings follows grh-lean: the polynomial-root step follows the source's
+polynomial-root lemma for absolutely integrally closed rings (file
+src/Lib/General/Algebra/AbsIntegrallyClosed.lean), taking the root from
+{name}`TauCeti.IsAbsolutelyIntegrallyClosed.exists_root`. The application to
+$`\varphi(c) - \xi^n \cdot c = x` in $`A_{\inf}` follows the source's lemma solving
+$`\varphi(c) - \xi^n \cdot c = x` in $`A_{\inf}` (file src/Lib/PadicHodge/PeriodRings/Ainf.lean).
 
 ## References
 
-* P. Scholze and J. Weinstein, *Berkeley lectures on p-adic geometry* (2020),
+* P. Scholze and J. Weinstein, _Berkeley lectures on p-adic geometry_ (2020),
   Theorem 12.3.4 and its proof, for the integral Frobenius descent application.
 -/
 
@@ -57,9 +62,9 @@ namespace WittVector
 
 variable {p : ℕ} [Fact p.Prime] {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
 
-/-- Over a perfect ring of characteristic `p`, the map `b ↦ W(F) b - s * W(G) b` is surjective
-on `W(k)` whenever `x ↦ F x - s₀ * G x` is surjective on `k`, where `s₀` is the constant
-coefficient of `s`. -/
+/-- Over a perfect ring of characteristic {lean}`p`, the map $`b \mapsto W(F)(b) - s \cdot W(G)(b)`
+is surjective on $`W(k)` whenever $`x \mapsto F(x) - s_0 \cdot G(x)` is surjective on {lean}`k`,
+where $`s_0` is the constant coefficient of {lean}`s`. -/
 theorem surjective_map_sub_mul_map (s : WittVector p k) (F G : k →+* k)
     (h : Function.Surjective fun x ↦ F x - constantCoeff s * G x) :
     Function.Surjective fun b : WittVector p k ↦ map F b - s * map G b := by
@@ -71,10 +76,11 @@ theorem surjective_map_sub_mul_map (s : WittVector p k) (F G : k →+* k)
     AddMonoidHom.coe_mulLeft, map_sub, map_mul]
   simpa using ht
 
-/-- Every scalar Artin–Schreier–Witt equation `φ(y) - s * y = a` is solvable over a perfect
-ring of characteristic `p` in which every monic polynomial of positive degree has a root, for
-instance an algebraically closed field, or the tilt `O_C♭` of the valuation ring of a complete
-algebraically closed nonarchimedean field `C` in which `p` is topologically nilpotent. -/
+/-- Every scalar Artin–Schreier–Witt equation $`\varphi(y) - s \cdot y = a` is solvable over a
+perfect ring of characteristic {lean}`p` in which every monic polynomial of positive degree has a
+root, for instance an algebraically closed field, or the tilt $`O_C^\flat` of the valuation ring of
+a complete algebraically closed nonarchimedean field $`C` in which {lean}`p` is topologically
+nilpotent. -/
 theorem surjective_frobenius_sub_mul [TauCeti.IsAbsolutelyIntegrallyClosed k]
     (s : WittVector p k) :
     Function.Surjective fun y : WittVector p k ↦ frobenius y - s * y := by
@@ -105,7 +111,7 @@ variable (p : ℕ) [Fact p.Prime] (k : Type*) [CommRing k]
 
 local notation "W" => _root_.WittVector p k
 
-/-- The additive Artin–Schreier–Witt operator `φ - 1` on `W(k)/p^n`. -/
+/-- The additive Artin–Schreier–Witt operator $`\varphi - 1` on $`W(k)/p^n`. -/
 def artinSchreierMod (n : ℕ) :
     W ⧸ Ideal.span {(p : W) ^ n} →+ W ⧸ Ideal.span {(p : W) ^ n} :=
   (frobeniusMod p k n).toAddMonoidHom - AddMonoidHom.id _
@@ -117,7 +123,7 @@ theorem artinSchreierMod_apply (n : ℕ) (x : W ⧸ Ideal.span {(p : W) ^ n}) :
 
 variable {p k} [CharP k p] [PerfectRing k p]
 
-/-- In a perfect domain, every Frobenius-fixed class modulo `p^n` is a finite constant. -/
+/-- In a perfect domain, every Frobenius-fixed class modulo $`p^n` is a finite constant. -/
 theorem frobeniusMod_eq_self_iff [IsDomain k] (n : ℕ)
     (x : W ⧸ Ideal.span {(p : W) ^ n}) :
     frobeniusMod p k n x = x ↔ x ∈ Set.range (constantsMod p k n) := by
@@ -141,7 +147,7 @@ theorem frobeniusMod_eq_self_iff [IsDomain k] (n : ℕ)
   · rintro ⟨z, rfl⟩
     exact frobeniusMod_constantsMod p k n z
 
-/-- The finite Artin–Schreier–Witt sequence is exact at `W(k)/p^n` over a perfect domain. -/
+/-- The finite Artin–Schreier–Witt sequence is exact at $`W(k)/p^n` over a perfect domain. -/
 theorem exact_constantsMod_artinSchreierMod [IsDomain k] (n : ℕ) :
     Function.Exact (constantsMod p k n) (artinSchreierMod (p := p) (k := k) n) := by
   intro x
@@ -155,8 +161,9 @@ open TauCeti.WittVector
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Over a perfect ring of characteristic `p` in which every monic polynomial of positive degree
-has a root, every scalar equation remains solvable after reduction modulo any power of `p`. -/
+/-- Over a perfect ring of characteristic {lean}`p` in which every monic polynomial of positive
+degree has a root, every scalar equation remains solvable after reduction modulo any power of
+{lean}`p`. -/
 theorem surjective_frobeniusMod_sub_mul {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
     [TauCeti.IsAbsolutelyIntegrallyClosed k]
     (n : ℕ) (s : _root_.WittVector p k ⧸ Ideal.span {(p : _root_.WittVector p k) ^ n}) :
@@ -173,9 +180,9 @@ namespace TauCeti.WittVector
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- Over a perfect ring of characteristic `p` in which every monic polynomial of positive degree
-has a root, the finite Artin–Schreier–Witt operator is surjective. Over an algebraically closed
-field this completes `0 → ℤ/p^n → W(k)/p^n → W(k)/p^n → 0`. -/
+/-- Over a perfect ring of characteristic {lean}`p` in which every monic polynomial of positive
+degree has a root, the finite Artin–Schreier–Witt operator is surjective. Over an algebraically
+closed field this completes $`0 \to \mathbb{Z}/p^n \to W(k)/p^n \to W(k)/p^n \to 0`. -/
 theorem artinSchreierMod_surjective {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
     [IsAbsolutelyIntegrallyClosed k] (n : ℕ) :
     Function.Surjective (artinSchreierMod (p := p) (k := k) n) := by

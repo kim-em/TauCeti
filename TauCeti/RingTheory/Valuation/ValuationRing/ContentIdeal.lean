@@ -9,25 +9,29 @@ public import Mathlib.RingTheory.Polynomial.ContentIdeal
 public import Mathlib.RingTheory.Valuation.ValuationRing
 import TauCeti.RingTheory.Polynomial.ContentIdeal
 import TauCeti.RingTheory.Valuation.ValuationRing.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The content ideal over a valuation ring
 
-Let `A` be a commutative ring in which any two elements are comparable for divisibility
-(`PreValuationRing A`), for example a valuation ring. Then the content ideal is multiplicative:
-`c(f * g) = c(f) * c(g)` for all `f g : A[X]`. This is the local case of the content formula for
-Prufer domains: there the formula holds after localization at each maximal ideal, where the ring
-becomes a valuation ring.
+Let $`A` be a commutative ring in which any two elements are comparable for divisibility
+({name}`PreValuationRing` $`A`), for example a valuation ring. Then the content ideal is
+multiplicative: $`c(f \cdot g) = c(f) \cdot c(g)` for all $`f, g \in A[X]`. This is the local case
+of the content formula for Prufer domains: there the formula holds after localization at each
+maximal ideal, where the ring becomes a valuation ring.
 
-Write `f = C a * f₁` and `g = C b * g₁`, where `f₁` and `g₁` have a coefficient equal to `1`
-(`ValuationRing.exists_coeff_eq_one_and_eq_C_mul`). Then `c(f₁) = c(g₁) = A`, so
-`c(f₁ * g₁) = A` by Gauss's lemma `Polynomial.contentIdeal_mul_eq_top_of_contentIdeal_eq_top`,
-and both sides are `(a * b)`.
+Write $`f = C(a) \cdot f_1` and $`g = C(b) \cdot g_1`, where $`f_1` and $`g_1` have a coefficient
+equal to $`1` ({name}`ValuationRing.exists_coeff_eq_one_and_eq_C_mul`). Then $`c(f_1) = c(g_1) = A`,
+so $`c(f_1 \cdot g_1) = A` by Gauss's lemma
+{name}`Polynomial.contentIdeal_mul_eq_top_of_contentIdeal_eq_top`, and both sides are
+$`(a \cdot b)`.
 
 ## Main statements
 
-* `Polynomial.contentIdeal_mul_of_preValuationRing`: over such a ring, the content ideal of a
-  product is the product of the content ideals.
+* {forward}`Polynomial.contentIdeal_mul_of_preValuationRing`: over such a ring, the content ideal of
+  a product is the product of the content ideals.
 
 ## References
 
@@ -44,8 +48,9 @@ namespace Polynomial
 
 variable {A : Type*} [CommRing A] [PreValuationRing A]
 
-/-- If any two elements of `A` are comparable for divisibility, for example if `A` is a valuation
-ring, then the content ideal of `f * g` is the product of the content ideals of `f` and `g`. -/
+/-- If any two elements of {lean}`A` are comparable for divisibility, for example if {lean}`A` is a
+valuation ring, then the content ideal of $`f \cdot g` is the product of the content ideals of
+{lean}`f` and {lean}`g`. -/
 @[simp]
 theorem contentIdeal_mul_of_preValuationRing (f g : A[X]) :
     (f * g).contentIdeal = f.contentIdeal * g.contentIdeal := by

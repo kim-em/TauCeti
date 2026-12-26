@@ -10,35 +10,39 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Analysis.Convex.Quasiconvex
 import Mathlib.MeasureTheory.Integral.Layercake
 import TauCeti.Probability.Distributions.Gaussian.PrekopaLeindler
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Anderson's lemma
 
-A loss `ℓ : EuclideanSpace ℝ ι → ℝ≥0∞`, for a finite index type `ι`, is bowl-shaped when its
-sublevel sets are convex and symmetric about the origin. Anderson's lemma says that for a
-bowl-shaped loss, the risk under a centered Gaussian law is no larger than under its convolution
-with any probability law.
+A loss $`\ell : \operatorname{EuclideanSpace}(\mathbb{R}, \iota) \to \mathbb{R}_{\ge 0}^{\infty}`,
+for a finite index type $`\iota`, is bowl-shaped when its sublevel sets are convex and symmetric
+about the origin. Anderson's lemma says that for a bowl-shaped loss, the risk under a centered
+Gaussian law is no larger than under its convolution with any probability law.
 
 The proof applies Anderson's inequality for sets,
-`TauCeti.Probability.multivariateGaussian_preimage_add_le`, to the strict sublevel sets of the
+{name}`TauCeti.Probability.multivariateGaussian_preimage_add_le`, to the strict sublevel sets of the
 loss, passes to the loss by the layer-cake formula, and integrates the shifted risk over the
-convolving law. The loss may be unbounded or take the value `∞`, and the covariance matrix may be
-degenerate.
+convolving law. The loss may be unbounded or take the value $`\infty`, and the covariance matrix may
+be degenerate.
 
 ## Main results
 
-* `TauCeti.lintegral_multivariateGaussian_le_lintegral_add`: a bowl-shaped loss has minimal risk
-  under a centered Gaussian law at zero shift.
-* `TauCeti.lintegral_multivariateGaussian_le_conv`: **Anderson's lemma**.
+* {forward}`TauCeti.lintegral_multivariateGaussian_le_lintegral_add`: a bowl-shaped loss has minimal
+  risk under a centered Gaussian law at zero shift.
+* {forward}`TauCeti.lintegral_multivariateGaussian_le_conv`: *Anderson's lemma*.
 
 ## References
 
 * T. W. Anderson, *The integral of a symmetric unimodal function over a symmetric convex set and
-  some probability inequalities*, Proc. Amer. Math. Soc. **6** (1955), 170–176.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 8.5.
+  some probability inequalities*, Proc. Amer. Math. Soc. *6* (1955), 170–176.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 8.5.
 
-The proofs are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Asymptotics/LAN/GaussianAnderson.lean`.
+The proofs are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file
+[CKSD/Asymptotics/LAN/GaussianAnderson.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Asymptotics/LAN/GaussianAnderson.lean).
 -/
 
 public section
@@ -50,9 +54,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A bowl-shaped loss has minimal risk under a centered multivariate Gaussian law at zero
-shift: `∫ ℓ dN(0, S) ≤ ∫ ℓ (a + x) dN(0, S)`. The loss may be unbounded or take the value `∞`,
-and the covariance matrix may be degenerate. -/
+/-- A bowl-shaped loss has minimal risk under a centered multivariate Gaussian law at zero shift:
+$`\int \ell \, dN(0, S) \le \int \ell(a + x) \, dN(0, S)`. The loss may be unbounded or take the
+value $`\infty`, and the covariance matrix may be degenerate. -/
 theorem lintegral_multivariateGaussian_le_lintegral_add (S : Matrix ι ι ℝ)
     (ℓ : EuclideanSpace ℝ ι → ℝ≥0∞) (hℓ : Measurable ℓ) (hsymm : ∀ x, ℓ (-x) = ℓ x)
     (hconv : ∀ c, Convex ℝ {x | ℓ x ≤ c}) (a : EuclideanSpace ℝ ι) :
@@ -74,11 +78,12 @@ theorem lintegral_multivariateGaussian_le_lintegral_add (S : Matrix ι ι ℝ)
     exact tsub_le_tsub_left h _
   simpa [C, Set.compl_ofPred, not_lt] using hcompl
 
-/-- **Anderson's lemma.** For a measurable bowl-shaped loss `ℓ`, that is one whose sublevel sets
-are convex and symmetric about the origin, a matrix `S` and a probability measure `M`, the risk
-under `N(0, S)` is at most the risk under the convolution `N(0, S) ∗ M`. The loss may be
-unbounded or take the value `∞`. No positive semidefiniteness of `S` is needed: otherwise
-`multivariateGaussian 0 S` is the Dirac mass at `0`, for which the statement still holds. -/
+/-- *Anderson's lemma.* For a measurable bowl-shaped loss {lean}`ℓ`, that is one whose sublevel sets
+are convex and symmetric about the origin, a matrix {lean}`S` and a probability measure {lean}`M`,
+the risk under $`N(0, S)` is at most the risk under the convolution $`N(0, S) * M`. The loss may be
+unbounded or take the value $`\infty`. No positive semidefiniteness of {lean}`S` is needed:
+otherwise {lean}`multivariateGaussian 0 S` is the Dirac mass at $`0`, for which the statement still
+holds. -/
 theorem lintegral_multivariateGaussian_le_conv (S : Matrix ι ι ℝ)
     (ℓ : EuclideanSpace ℝ ι → ℝ≥0∞) (hℓ : Measurable ℓ)
     (hsymm : ∀ x, ℓ (-x) = ℓ x) (hconv : ∀ c, Convex ℝ {x | ℓ x ≤ c})

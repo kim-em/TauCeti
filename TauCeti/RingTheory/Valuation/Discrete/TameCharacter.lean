@@ -9,40 +9,53 @@ public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Data.Int.WithZero
 public import TauCeti.RingTheory.Valuation.Discrete.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tamely ramified characters of discrete-valued fields
 
-Let `v : Valuation K (WithZero (Multiplicative ℤ))` be a discrete valuation on a field `K`, and
-let `ξ : ι → Kˣ →* H` be a family of characters killing `d`-th powers of units (`v y = 1`).
-We record three structural consequences used in base-change induction for local-global
-compatibility:
+Let
+$`v : \operatorname{Valuation}(K, \operatorname{WithZero}(\operatorname{Multiplicative}(\mathbb{Z})))`
+be a discrete valuation on a field $`K`, and let $`\xi`, indexed by $`\iota`, of monoid
+homomorphisms from $`K^\times` to $`H` be a family of characters killing $`d`-th powers of units
+($`v(y) = 1`). We record three structural consequences used in base-change induction for
+local-global compatibility:
 
-* given an element `ϖ : Kˣ` with `v ϖ = WithZero.exp (-1 : ℤ)` and `d > 0`, the norms
-  `‖(ξ i x : E)‖` at an element `x : Kˣ` of valuation `WithZero.exp (-k : ℤ)` equal
-  `‖(ξ i ϖ : E)‖ ^ k`, preserving antitonicity;
-* the `(k * d)`-th powers of `Kˣ` lie in the preimage of `Subgroup.zpowers (Φ x)` under
-  `Φ = (v.powChar (Multiplicative.ofAdd (1 : ℤ))).prod (MonoidHom.pi ξ)`;
-* given an element `ϖ : Kˣ` with `v ϖ = WithZero.exp (-1 : ℤ)`, if `Φ y ∈ Subgroup.zpowers (Φ x)`
-  for every `y : Kˣ` where `v x = WithZero.exp (-k : ℤ)`, then `k = 1` and every `ξ i` is
-  unramified.
+* given an element $`\varpi : K^x` with $`v(\varpi) = \exp(-1)` and $`d > 0`, the norms
+  $`\|(\xi i x : E)\|` at an element $`x : K^x` of valuation {forward_lean}`WithZero.exp (-k : ℤ)`
+  equal $`\|(\xi i \varpi : E)\|^k`, preserving antitonicity;
+* the $`(k \cdot d)`-th powers of $`K^x` lie in the preimage of $`\operatorname{zpowers}(\Phi(x))`
+  under $`\Phi`, the {name}`MonoidHom.prod` of {name}`Valuation.powChar` of $`v` at
+  $`\operatorname{ofAdd}(1)` and {name}`MonoidHom.pi` of $`\xi`;
+* given an element $`\varpi : K^x` with $`v(\varpi) = \exp(-1)`, if $`\Phi(y)` lies in
+  {name}`Subgroup.zpowers` of $`\Phi(x)` for every $`y : K^x` where $`v(x) = \exp(-k)`, then
+  $`k = 1` and every $`\xi i` is unramified.
 
 ## Main results
 
-* `Valuation.norm_apply_eq_pow_of_unit_pow_eq_one`, `Valuation.antitone_norm_of_unit_pow_eq_one`:
-  norm scaling and preservation of antitonicity at elements of valuation `exp (-k)`.
-* `Valuation.powMonoidHom_range_le_comap_zpowers`: containment of `(k * d)`-th powers in the
-  preimage of `Subgroup.zpowers (Φ x)`.
-* `Valuation.eq_one_and_unramified_of_forall_mem_zpowers`: index-one characterization forcing
-  `k = 1` and unramifiedness of every `ξ i`.
+* {forward}`Valuation.norm_apply_eq_pow_of_unit_pow_eq_one`,
+  {forward}`Valuation.antitone_norm_of_unit_pow_eq_one`: norm scaling and preservation of
+  antitonicity at elements of valuation $`\exp (-k)`.
+* {forward}`Valuation.powMonoidHom_range_le_comap_zpowers`: containment of $`(k \cdot d)`-th powers
+  in the preimage of $`\operatorname{zpowers}(\Phi(x))`.
+* {forward}`Valuation.eq_one_and_unramified_of_forall_mem_zpowers`: index-one characterization
+  forcing $`k = 1` and unramifiedness of every $`\xi i`.
 
 ## Provenance
 
-Adapted and generalized from `IsIwahoriEigen.antitone_norm`,
-`IsIwahoriEigen.finiteIndex_comap_zpowers`, and `IsIwahoriEigen.order_eq_one_and_unramified` in
-`src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's antitonicity lemma for norms of Iwahori eigencharacters,
+the source's finite-index lemma for preimages of cyclic subgroups, and
+[IsIwahoriEigen.order\_eq\_one\_and\_unramified][IwahoriCompatibility-266] in
+[src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean][IwahoriCompatibility] of
+[grh-lean](https://github.com/lsernau/grh-lean) (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[IwahoriCompatibility]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean
+[IwahoriCompatibility-266]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/LocalGlobal/IwahoriCompatibility.lean#L266
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,9 +64,9 @@ namespace Valuation
 
 variable {K : Type*} [Field K] (v : Valuation K (WithZero (Multiplicative ℤ)))
 
-/-- If a character `ξ : Kˣ →* Eˣ` into a normed division ring kills `d`-th powers of units
-(`d > 0`), then for any `ϖ : Kˣ` with `v ϖ = exp (-1)` and any `x : Kˣ` with `v x = exp (-k)`,
-`‖(ξ x : E)‖ = ‖(ξ ϖ : E)‖ ^ k`. -/
+/-- If a character {lean}`ξ : Kˣ →* Eˣ` into a normed division ring kills {lean}`d`-th powers of
+units ($`d > 0`), then for any $`\varpi : K^x` with $`v \varpi = \exp (-1)` and any $`x : K^x` with
+{lean}`v (x : K) = WithZero.exp (-k : ℤ)`, {lean}`‖(ξ x : E)‖ = ‖(ξ ϖ : E)‖ ^ k`. -/
 theorem norm_apply_eq_pow_of_unit_pow_eq_one {E : Type*} [NormedDivisionRing E]
     {ξ : Kˣ →* Eˣ} {d : ℕ} (hd : 0 < d)
     (htame : ∀ y : Kˣ, v (y : K) = 1 → ξ (y ^ d) = 1)
@@ -71,8 +84,9 @@ theorem norm_apply_eq_pow_of_unit_pow_eq_one {E : Type*} [NormedDivisionRing E]
     rw [← norm_pow, hpow, norm_pow, norm_pow]
   exact (pow_left_inj₀ (norm_nonneg _) (pow_nonneg (norm_nonneg _) _) hd.ne').mp hnorm
 
-/-- Antitonicity of `i ↦ ‖(ξ i ϖ : E)‖` passes to `i ↦ ‖(ξ i x : E)‖` for every `x : Kˣ` with
-`v x = exp (-k)` when `v ϖ = exp (-1)` and each `ξ i` kills `d`-th powers of units (`d > 0`). -/
+/-- Antitonicity of $`i \mapsto \|(\xi i \varpi : E)\|` passes to $`i \mapsto \|(\xi i x : E)\|` for
+every $`x : K^x` with {lean}`v (x : K) = WithZero.exp (-k : ℤ)` when $`v \varpi = \exp (-1)` and
+each $`\xi i` kills {lean}`d`-th powers of units ($`d > 0`). -/
 theorem antitone_norm_of_unit_pow_eq_one {ι E : Type*} [Preorder ι] [NormedDivisionRing E]
     {ξ : ι → Kˣ →* Eˣ} {d : ℕ} (hd : 0 < d)
     (htame : ∀ y : Kˣ, v (y : K) = 1 → ∀ i : ι, ξ i (y ^ d) = 1)
@@ -86,9 +100,11 @@ theorem antitone_norm_of_unit_pow_eq_one {ι E : Type*} [Preorder ι] [NormedDiv
     v.norm_apply_eq_pow_of_unit_pow_eq_one hd (fun y hy ↦ htame y hy j) hϖ hx]
   exact pow_le_pow_left₀ (norm_nonneg _) (hanti hij) k
 
-/-- If every `ξ i` kills `d`-th powers of units and `v x = exp (-k)`, then the `(k * d)`-th power
-subgroup of `Kˣ` is contained in the preimage of `Subgroup.zpowers (Φ x)` under
-`Φ = (v.powChar (Multiplicative.ofAdd (1 : ℤ))).prod (MonoidHom.pi ξ)`. -/
+/-- If every $`\xi i` kills {lean}`d`-th powers of units and
+{lean}`v (x : K) = WithZero.exp (-k : ℤ)`, then the $`(k \cdot d)`-th power subgroup of $`K^x` is
+contained in the preimage of $`\operatorname{zpowers}(\Phi(x))` under $`\Phi`, the
+{name}`MonoidHom.prod` of {name}`Valuation.powChar` of $`v` at $`\operatorname{ofAdd}(1)` and
+{name}`MonoidHom.pi` of $`\xi`. -/
 theorem powMonoidHom_range_le_comap_zpowers {ι H : Type*} [Group H]
     {ξ : ι → Kˣ →* H} {d k : ℕ}
     (htame : ∀ y : Kˣ, v (y : K) = 1 → ∀ i : ι, ξ i (y ^ d) = 1)
@@ -118,9 +134,10 @@ theorem powMonoidHom_range_le_comap_zpowers {ι H : Type*} [Group H]
       simpa [← zpow_natCast, ← _root_.zpow_mul, ← pow_mul] using h
     simpa [map_zpow, map_pow, neg_mul, zpow_neg, inv_eq_iff_mul_eq_one] using hkill
 
-/-- If `v ϖ = exp (-1)`, `v x = exp (-k)`, and `Φ y ∈ Subgroup.zpowers (Φ x)` for every `y : Kˣ`,
-where `Φ = (v.powChar (Multiplicative.ofAdd (1 : ℤ))).prod (MonoidHom.pi ξ)`, then `k = 1` and
-every `ξ i` is unramified. -/
+/-- If $`v \varpi = \exp (-1)`, {lean}`v (x : K) = WithZero.exp (-k : ℤ)`, and $`\Phi(y)` lies in
+{name}`Subgroup.zpowers` of $`\Phi(x)` for every $`y : K^x`, where $`\Phi`, the
+{name}`MonoidHom.prod` of {name}`Valuation.powChar` of $`v` at $`\operatorname{ofAdd}(1)` and
+{name}`MonoidHom.pi` of $`\xi`, then $`k = 1` and every $`\xi i` is unramified. -/
 theorem eq_one_and_unramified_of_forall_mem_zpowers {ι H : Type*} [Group H]
     {ξ : ι → Kˣ →* H} {ϖ x : Kˣ} {k : ℕ}
     (hϖ : v (ϖ : K) = WithZero.exp (-1 : ℤ)) (hx : v (x : K) = WithZero.exp (-k : ℤ))

@@ -8,76 +8,81 @@ module
 public import TauCeti.ModelTheory.SetTheory.Pair
 public import TauCeti.Order.PFilter
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preorders of forcing conditions coded in a set
 
-A forcing notion of a transitive ground model `M` is given inside `M` by two sets: a set `C ∈ M`
-of conditions and a set `R ∈ M` of Kuratowski ordered pairs, with `⟨p, q⟩ ∈ R` meaning that `p`
-is a stronger condition than `q`. A `TauCeti.Forcing.CodedPreorder M` records these two codes,
-together with the requirements that `R` is a relation on `C` which is reflexive and transitive.
+A forcing notion of a transitive ground model $`M` is given inside $`M` by two sets: a set
+$`C \in M` of conditions and a set $`R \in M` of Kuratowski ordered pairs, with
+$`\langle p, q\rangle \in R` meaning that $`p` is a stronger condition than $`q`. A
+{forward_lean}`TauCeti.Forcing.CodedPreorder M` records these two codes, together with the
+requirements that $`R` is a relation on $`C` which is reflexive and transitive.
 
-Its *external* condition type `TauCeti.Forcing.CodedPreorder.Cond` has the elements of `C` as its
-terms and carries the preorder decoded from `R`. The codes and the decoded preorder are kept
-apart: the codes are elements of `M`, on which formulas of set theory are evaluated in `M`, while
+Its _external_ condition type {forward}`TauCeti.Forcing.CodedPreorder.Cond` has the elements of $`C`
+as its terms and carries the preorder decoded from $`R`. The codes and the decoded preorder are kept
+apart: the codes are elements of $`M`, on which formulas of set theory are evaluated in $`M`, while
 the condition type is an ordinary Lean preorder, on which the order-theoretic notions of forcing
-(density, filters, antichains) are stated. A set `X` decodes to the set
-`TauCeti.Forcing.CodedPreorder.decode X` of conditions belonging to it; every set of conditions is
-the decoding of a subset of `C`, but only those coded by an element of `M` are visible to `M`.
+(density, filters, antichains) are stated. A set $`X` decodes to the set
+{forward_lean}`TauCeti.Forcing.CodedPreorder.decode X` of conditions belonging to it; every set of
+conditions is the decoding of a subset of $`C`, but only those coded by an element of $`M` are
+visible to $`M`.
 
 The elementary order assertions used by genericity are written as formulas of the language of set
-theory in the codes, and are absolute: for a transitive `M`, the formula holds in `M` exactly when
+theory in the codes, and are absolute: for a transitive $`M`, the formula holds in $`M` exactly when
 the decoded assertion holds of the condition type. This is proved for being a preorder
-(`TauCeti.Forcing.CodedPreorder.realize_preorderFormula`), for density, for lower and upper sets,
-for downward directedness and filters, for compatibility of two conditions, for antichains of
+({forward}`TauCeti.Forcing.CodedPreorder.realize_preorderFormula`), for density, for lower and upper
+sets, for downward directedness and filters, for compatibility of two conditions, for antichains of
 pairwise incompatible conditions, for predensity, and for regular cuts, the elements of the
-regular-open completion. In particular a set of conditions coded in `M` that `M` regards as dense
+regular-open completion. In particular a set of conditions coded in $`M` that $`M` regards as dense
 is dense, and conversely, and similarly for filters, antichains and regular cuts. Further formulas
 code the pseudocomplement of a set of conditions and the union and the intersection of the regular
-cuts in a set, from which `M` computes the Boolean operations of the regular-open completion: the
+cuts in a set, from which $`M` computes the Boolean operations of the regular-open completion: the
 complement of a regular cut is its pseudocomplement, and the join of regular cuts is the double
-pseudocomplement of their union.
-Genericity over `M` quantifies over the dense sets coded in `M`; by these results, which coded sets
-are dense can be decided either inside `M` or in the condition type.
+pseudocomplement of their union. Genericity over $`M` quantifies over the dense sets coded in $`M`;
+by these results, which coded sets are dense can be decided either inside $`M` or in the condition
+type.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder M`: a preorder coded in the set `M`.
-* `TauCeti.Forcing.CodedPreorder.Cond`: its external condition type, a preorder
-  characterized by `TauCeti.Forcing.CodedPreorder.Cond.le_def`.
-* `TauCeti.Forcing.CodedPreorder.Cond.forall_mem_carrier_iff`,
-  `TauCeti.Forcing.CodedPreorder.Cond.exists_mem_carrier_iff`: quantifiers over the elements of
-  the set of conditions are quantifiers over the condition type.
-* `TauCeti.Forcing.CodedPreorder.forall_le_iff_forall_pair_mem_rel`: over a transitive set, a
-  quantifier over the strengthenings of a condition is a quantifier over the elements of the set.
-* `TauCeti.Forcing.CodedPreorder.decode`: the set of conditions belonging to a set.
-* `TauCeti.Forcing.CodedPreorder.realize_preorderFormula`: two elements of a transitive set `M`
-  satisfy in `M` the formula saying they code a preorder exactly when they are the codes of a
-  `TauCeti.Forcing.CodedPreorder M`.
-* `TauCeti.Forcing.CodedPreorder.realize_compatibleFormula_cond`: absoluteness of compatibility of
-  two conditions.
-* `TauCeti.Forcing.CodedPreorder.realize_denseFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_lowerFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_upperFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_directedFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_filterFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_antichainFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_predenseFormula`: absoluteness of density, of being a
-  lower or an upper set, of directedness, of being a filter, of being an antichain and of
+* {forward_lean}`TauCeti.Forcing.CodedPreorder M`: a preorder coded in the set $`M`.
+* {forward}`TauCeti.Forcing.CodedPreorder.Cond`: its external condition type, a preorder
+  characterized by {forward}`TauCeti.Forcing.CodedPreorder.Cond.le_def`.
+* {forward}`TauCeti.Forcing.CodedPreorder.Cond.forall_mem_carrier_iff`,
+  {forward}`TauCeti.Forcing.CodedPreorder.Cond.exists_mem_carrier_iff`: quantifiers over the
+  elements of the set of conditions are quantifiers over the condition type.
+* {forward}`TauCeti.Forcing.CodedPreorder.forall_le_iff_forall_pair_mem_rel`: over a transitive set,
+  a quantifier over the strengthenings of a condition is a quantifier over the elements of the set.
+* {forward}`TauCeti.Forcing.CodedPreorder.decode`: the set of conditions belonging to a set.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_preorderFormula`: two elements of a transitive set
+  $`M` satisfy in $`M` the formula saying they code a preorder exactly when they are the codes of a
+  {forward_lean}`TauCeti.Forcing.CodedPreorder M`.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_compatibleFormula_cond`: absoluteness of
+  compatibility of two conditions.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_denseFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_lowerFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_upperFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_directedFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_filterFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_antichainFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_predenseFormula`: absoluteness of density, of
+  being a lower or an upper set, of directedness, of being a filter, of being an antichain and of
   predensity, for the decoding of an element of a transitive set.
-* `TauCeti.Forcing.CodedPreorder.realize_regularFormula`: absoluteness of regular cuts.
-* `TauCeti.Forcing.CodedPreorder.realize_complFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_memSUnionRegularFormula`,
-  `TauCeti.Forcing.CodedPreorder.realize_memSInterRegularFormula`: the formulas computing the
-  pseudocomplement of a set of conditions, and the union and the intersection of the regular cuts
-  in a set.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_regularFormula`: absoluteness of regular cuts.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_complFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_memSUnionRegularFormula`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_memSInterRegularFormula`: the formulas computing
+  the pseudocomplement of a set of conditions, and the union and the intersection of the regular
+  cuts in a set.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter IV (relativization to transitive models and absoluteness) and Chapter VII (forcing
   notions in a transitive model and generic filters over it).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 -/
 
 public section
@@ -88,14 +93,17 @@ namespace TauCeti.Forcing
 
 open FirstOrder Language Structure BoundedFormula ZFSet
 
-/-- A preorder coded in a set `M`: the code `carrier ∈ M` of a set of conditions and the code
-`rel ∈ M` of the order, a set of Kuratowski ordered pairs of conditions, `⟨p, q⟩ ∈ rel` meaning
-`p ≤ q`, which is reflexive and transitive. -/
+/-- A preorder coded in a set {lean}`M`: the code
+{name (full := TauCeti.Forcing.CodedPreorder.carrier)}`carrier` $`\in M` of a set of conditions and
+the code {name (full := TauCeti.Forcing.CodedPreorder.rel)}`rel` $`\in M` of the order, a set of
+Kuratowski ordered pairs of conditions, $`\langle p, q \rangle \in \operatorname{rel}` meaning
+$`p \le q`, which is reflexive and transitive. -/
 @[ext]
 structure CodedPreorder (M : ZFSet.{u}) where
   /-- The code of the set of conditions. -/
   carrier : M
-  /-- The code of the order: the set of ordered pairs `⟨p, q⟩` of conditions with `p ≤ q`. -/
+  /-- The code of the order: the set of ordered pairs $`\langle p, q\rangle` of conditions with
+  $`p \le q`. -/
   rel : M
   /-- The order is a relation on the conditions. -/
   rel_subset : (rel : ZFSet.{u}) ⊆ prod carrier carrier
@@ -151,8 +159,9 @@ theorem Cond.exists_mem_carrier_iff {φ : ZFSet.{u} → Prop} :
     (∃ a ∈ (P.carrier : ZFSet.{u}), φ a) ↔ ∃ p : P.Cond, φ p.val :=
   ⟨fun ⟨a, ha, h⟩ ↦ ⟨⟨a, ha⟩, h⟩, fun ⟨p, h⟩ ↦ ⟨_, p.mem_carrier, h⟩⟩
 
-/-- In a transitive set `M`, a universal quantifier over the strengthenings `r` of a condition `p`
-is a universal quantifier over the elements `r` of `M` with `⟨r, p⟩` in the code of the order. -/
+/-- In a transitive set {lean}`M`, a universal quantifier over the strengthenings $`r` of a
+condition {lean}`p` is a universal quantifier over the elements $`r` of {lean}`M` with
+$`\langle r, p\rangle` in the code of the order. -/
 theorem forall_le_iff_forall_pair_mem_rel (hM : M.IsTransitive) {p : P.Cond}
     {Φ : P.Cond → Prop} {Ψ : ZFSet.{u} → Prop} (h : ∀ r : P.Cond, Φ r ↔ Ψ r.val) :
     (∀ r ≤ p, Φ r) ↔ ∀ r : M, pair (r : ZFSet.{u}) p.val ∈ (P.rel : ZFSet.{u}) → Ψ r := by
@@ -161,12 +170,12 @@ theorem forall_le_iff_forall_pair_mem_rel (hM : M.IsTransitive) {p : P.Cond}
   exact (h ⟨r, hr'⟩).1 (H _ (Cond.le_def.2 hr))
 
 variable (P) in
-/-- The set of conditions of a coded preorder that belong to a set `X`. When `X` is an element of
-the ground, this is a set of conditions coded in the ground. -/
+/-- The set of conditions of a coded preorder that belong to a set {lean}`X`. When {lean}`X` is an
+element of the ground, this is a set of conditions coded in the ground. -/
 def decode (X : ZFSet.{u}) : Set P.Cond :=
   {p | p.val ∈ X}
 
-/-- A condition belongs to the decoding of `X` exactly when it is an element of `X`. -/
+/-- A condition belongs to the decoding of {lean}`X` exactly when it is an element of {lean}`X`. -/
 @[simp]
 theorem mem_decode {X : ZFSet.{u}} {p : P.Cond} : p ∈ P.decode X ↔ p.val ∈ X :=
   Iff.rfl
@@ -203,13 +212,13 @@ theorem exists_subset_decode_eq (S : Set P.Cond) :
 
 /-! ### Formulas in the codes and their absoluteness
 
-The formulas below have their free variables indexed by `Fin 2`, `Fin 3` or `Fin 4`: variable `0`
-is the set of conditions, variable `1` the order, and the remaining variables the sets or the
-conditions the assertion is about. Most quantifiers are bounded by the set of conditions, the
-order or a pair. The others, in the transitivity clause of `preorderFormula` and in the singleton
-and unordered-pair equalities inside the ordered-pair formulas, range over all of `M`; they are
-absolute because `M` is transitive (and, for transitivity of the order, because the order is a
-relation on the set of conditions). -/
+The formulas below have their free variables indexed by {lean}`Fin 2`, {lean}`Fin 3` or
+{lean}`Fin 4`: variable $`0` is the set of conditions, variable $`1` the order, and the remaining
+variables the sets or the conditions the assertion is about. Most quantifiers are bounded by the set
+of conditions, the order or a pair. The others, in the transitivity clause of
+{forward}`preorderFormula` and in the singleton and unordered-pair equalities inside the
+ordered-pair formulas, range over all of $`M`; they are absolute because $`M` is transitive (and,
+for transitivity of the order, because the order is a relation on the set of conditions). -/
 
 section Formulas
 
@@ -226,8 +235,8 @@ local macro "simp_realize" " [" args:Lean.Parser.Tactic.simpLemma,* "]" : tactic
     Matrix.cons_val, Matrix.Fin.snoc_vecEmpty, Matrix.Fin.snoc_vecCons, Subtype.exists,
     Subtype.forall, exists_prop, and_assoc, $args,*])
 
-/-- The formula saying that `R` (variable `1`) codes a preorder on `C` (variable `0`): every
-element of `R` is an ordered pair of elements of `C`, `R` is reflexive on `C`, and `R` is
+/-- The formula saying that $`R` (variable $`1`) codes a preorder on $`C` (variable $`0`): every
+element of $`R` is an ordered pair of elements of $`C`, $`R` is reflexive on $`C`, and $`R` is
 transitive. -/
 def preorderFormula : Language.set.Formula (Fin 2) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 1)) ⟹
@@ -240,8 +249,8 @@ def preorderFormula : Language.set.Formula (Fin 2) :=
       BoundedFormula.relabel (k := 0) ![Sum.inr 1, Sum.inr 2, Sum.inl 1] set.pairMemFormula ⟹
       BoundedFormula.relabel (k := 0) ![Sum.inr 0, Sum.inr 2, Sum.inl 1] set.pairMemFormula)
 
-/-- Two elements of a transitive set `M` satisfy in `M` the formula saying that they code a
-preorder exactly when they are the codes of a preorder coded in `M`. -/
+/-- Two elements of a transitive set {lean}`M` satisfy in {lean}`M` the formula saying that they
+code a preorder exactly when they are the codes of a preorder coded in {lean}`M`. -/
 theorem realize_preorderFormula (hM : M.IsTransitive) (v : Fin 2 → M) :
     preorderFormula.Realize v ↔ ∃ P : CodedPreorder M, P.carrier = v 0 ∧ P.rel = v 1 := by
   rw [preorderFormula, Formula.Realize]
@@ -258,15 +267,15 @@ theorem realize_preorderFormula (hM : M.IsTransitive) (v : Fin 2 → M) :
     rw [← h₀, ← h₁]
     exact ⟨P.rel_subset, P.pair_mem_rel_refl, fun p _ q _ r _ ↦ P.pair_mem_rel_trans p q r⟩
 
-/-- The formula saying that the conditions in `X` (variable `2`) are dense: below every condition
-lies a condition in `X`. -/
+/-- The formula saying that the conditions in $`X` (variable $`2`) are dense: below every condition
+lies a condition in $`X`. -/
 def denseFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹
     ∃' (mem.boundedFormula₂ &1 (var (Sum.inl 0)) ⊓ mem.boundedFormula₂ &1 (var (Sum.inl 2)) ⊓
       BoundedFormula.relabel (k := 0) ![Sum.inr 1, Sum.inr 0, Sum.inl 1] set.pairMemFormula))
 
-/-- **Absoluteness of density**: in a transitive set, the conditions coded by `X` are dense in the
-sense of the set exactly when they are dense. -/
+/-- *Absoluteness of density*: in a transitive set, the conditions coded by {lean}`X` are dense in
+the sense of the set exactly when they are dense. -/
 theorem realize_denseFormula (hM : M.IsTransitive) (X : M) :
     denseFormula.Realize ![P.carrier, P.rel, X] ↔ IsCoinitial (P.decode X) := by
   rw [denseFormula, Formula.Realize]
@@ -274,14 +283,14 @@ theorem realize_denseFormula (hM : M.IsTransitive) (X : M) :
     hM.exists_mem_and_iff_exists_mem P.carrier.prop, Cond.forall_mem_carrier_iff,
     Cond.exists_mem_carrier_iff, IsCoinitial, mem_decode, Cond.le_def]
 
-/-- The formula saying that the conditions in `X` (variable `2`) form a lower set: a condition
-stronger than a condition in `X` is in `X`. -/
+/-- The formula saying that the conditions in $`X` (variable $`2`) form a lower set: a condition
+stronger than a condition in $`X` is in $`X`. -/
 def lowerFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹ ∀' (mem.boundedFormula₂ &1 (var (Sum.inl 0)) ⟹
     BoundedFormula.relabel (k := 0) ![Sum.inr 1, Sum.inr 0, Sum.inl 1] set.pairMemFormula ⟹
       mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⟹ mem.boundedFormula₂ &1 (var (Sum.inl 2))))
 
-/-- In a transitive set, the conditions coded by `X` form a lower set in the sense of the set
+/-- In a transitive set, the conditions coded by {lean}`X` form a lower set in the sense of the set
 exactly when they form a lower set. -/
 theorem realize_lowerFormula (hM : M.IsTransitive) (X : M) :
     lowerFormula.Realize ![P.carrier, P.rel, X] ↔ IsLowerSet (P.decode X) := by
@@ -289,14 +298,14 @@ theorem realize_lowerFormula (hM : M.IsTransitive) (X : M) :
   simp_realize [hM.realize_pairMemFormula, hM.forall_mem_imp_iff_forall_mem P.carrier.prop,
     Cond.forall_mem_carrier_iff, IsLowerSet, mem_decode, Cond.le_def]
 
-/-- The formula saying that the conditions in `X` (variable `2`) form an upper set: a condition
-weaker than a condition in `X` is in `X`. -/
+/-- The formula saying that the conditions in $`X` (variable $`2`) form an upper set: a condition
+weaker than a condition in $`X` is in $`X`. -/
 def upperFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹ ∀' (mem.boundedFormula₂ &1 (var (Sum.inl 0)) ⟹
     BoundedFormula.relabel (k := 0) ![Sum.inr 0, Sum.inr 1, Sum.inl 1] set.pairMemFormula ⟹
       mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⟹ mem.boundedFormula₂ &1 (var (Sum.inl 2))))
 
-/-- In a transitive set, the conditions coded by `X` form an upper set in the sense of the set
+/-- In a transitive set, the conditions coded by {lean}`X` form an upper set in the sense of the set
 exactly when they form an upper set. -/
 theorem realize_upperFormula (hM : M.IsTransitive) (X : M) :
     upperFormula.Realize ![P.carrier, P.rel, X] ↔ IsUpperSet (P.decode X) := by
@@ -304,8 +313,8 @@ theorem realize_upperFormula (hM : M.IsTransitive) (X : M) :
   simp_realize [hM.realize_pairMemFormula, hM.forall_mem_imp_iff_forall_mem P.carrier.prop,
     Cond.forall_mem_carrier_iff, IsUpperSet, mem_decode, Cond.le_def]
 
-/-- The formula saying that the conditions in `X` (variable `2`) are downward directed: any two
-conditions in `X` have a common strengthening in `X`. -/
+/-- The formula saying that the conditions in $`X` (variable $`2`) are downward directed: any two
+conditions in $`X` have a common strengthening in $`X`. -/
 def directedFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹ mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⟹
     ∀' (mem.boundedFormula₂ &1 (var (Sum.inl 0)) ⟹ mem.boundedFormula₂ &1 (var (Sum.inl 2)) ⟹
@@ -313,8 +322,8 @@ def directedFormula : Language.set.Formula (Fin 3) :=
         BoundedFormula.relabel (k := 0) ![Sum.inr 2, Sum.inr 0, Sum.inl 1] set.pairMemFormula ⊓
         BoundedFormula.relabel (k := 0) ![Sum.inr 2, Sum.inr 1, Sum.inl 1] set.pairMemFormula)))
 
-/-- In a transitive set, the conditions coded by `X` are downward directed in the sense of the set
-exactly when they are downward directed. -/
+/-- In a transitive set, the conditions coded by {lean}`X` are downward directed in the sense of the
+set exactly when they are downward directed. -/
 theorem realize_directedFormula (hM : M.IsTransitive) (X : M) :
     directedFormula.Realize ![P.carrier, P.rel, X] ↔ DirectedOn (· ≥ ·) (P.decode X) := by
   rw [directedFormula, Formula.Realize]
@@ -322,38 +331,38 @@ theorem realize_directedFormula (hM : M.IsTransitive) (X : M) :
     hM.exists_mem_and_iff_exists_mem P.carrier.prop, Cond.forall_mem_carrier_iff,
     Cond.exists_mem_carrier_iff, DirectedOn, mem_decode, Cond.le_def, ge_iff_le]
 
-/-- The formula saying that some condition is in `X` (variable `2`). -/
+/-- The formula saying that some condition is in $`X` (variable $`2`). -/
 def nonemptyFormula : Language.set.Formula (Fin 3) :=
   ∃' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⊓ mem.boundedFormula₂ &0 (var (Sum.inl 2)))
 
-/-- In a transitive set, some condition is in `X` in the sense of the set exactly when the set of
-conditions coded by `X` is nonempty. -/
+/-- In a transitive set, some condition is in {lean}`X` in the sense of the set exactly when the set
+of conditions coded by {lean}`X` is nonempty. -/
 theorem realize_nonemptyFormula (hM : M.IsTransitive) (X : M) :
     nonemptyFormula.Realize ![P.carrier, P.rel, X] ↔ (P.decode X).Nonempty := by
   rw [nonemptyFormula, Formula.Realize]
   simp_realize [hM.exists_mem_and_iff_exists_mem P.carrier.prop, Cond.exists_mem_carrier_iff,
     Set.Nonempty, mem_decode]
 
-/-- The formula saying that the conditions in `X` (variable `2`) form a filter: they are
+/-- The formula saying that the conditions in $`X` (variable $`2`) form a filter: they are
 nonempty, downward directed and an upper set. -/
 def filterFormula : Language.set.Formula (Fin 3) :=
   nonemptyFormula ⊓ directedFormula ⊓ upperFormula
 
-/-- **Absoluteness of filters**: in a transitive set, the conditions coded by `X` form a filter in
-the sense of the set exactly when they form a filter. -/
+/-- *Absoluteness of filters*: in a transitive set, the conditions coded by {lean}`X` form a filter
+in the sense of the set exactly when they form a filter. -/
 theorem realize_filterFormula (hM : M.IsTransitive) (X : M) :
     filterFormula.Realize ![P.carrier, P.rel, X] ↔ Order.IsPFilter (P.decode X) := by
   rw [filterFormula, Formula.realize_inf, Formula.realize_inf, realize_nonemptyFormula hM,
     realize_directedFormula hM, realize_upperFormula hM, Order.isPFilter_iff, and_assoc]
 
-/-- The formula saying that the conditions `p` (variable `2`) and `q` (variable `3`) are
+/-- The formula saying that the conditions $`p` (variable $`2`) and $`q` (variable $`3`) are
 compatible: they have a common strengthening. -/
 def compatibleFormula : Language.set.Formula (Fin 4) :=
   ∃' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⊓
     BoundedFormula.relabel (k := 0) ![Sum.inr 0, Sum.inl 2, Sum.inl 1] set.pairMemFormula ⊓
     BoundedFormula.relabel (k := 0) ![Sum.inr 0, Sum.inl 3, Sum.inl 1] set.pairMemFormula)
 
-/-- In a transitive set, `p` and `q` are compatible in the sense of the set exactly when some
+/-- In a transitive set, $`p` and $`q` are compatible in the sense of the set exactly when some
 element of the set of conditions is below both of them. -/
 theorem realize_compatibleFormula (hM : M.IsTransitive) (v : Fin 4 → M) :
     compatibleFormula.Realize v ↔ ∃ r ∈ (v 0 : ZFSet.{u}),
@@ -363,7 +372,7 @@ theorem realize_compatibleFormula (hM : M.IsTransitive) (v : Fin 4 → M) :
   simp_realize [hM.realize_pairMemFormula]
   exact hM.exists_mem_and_iff_exists_mem (v 0).prop
 
-/-- **Absoluteness of compatibility**: in a transitive set, two conditions are compatible in the
+/-- *Absoluteness of compatibility*: in a transitive set, two conditions are compatible in the
 sense of the set exactly when they have a common strengthening. -/
 theorem realize_compatibleFormula_cond (hM : M.IsTransitive) (p q : P.Cond) :
     compatibleFormula.Realize ![P.carrier, P.rel, ⟨p.val, p.val_mem hM⟩, ⟨q.val, q.val_mem hM⟩] ↔
@@ -372,8 +381,8 @@ theorem realize_compatibleFormula_cond (hM : M.IsTransitive) (p q : P.Cond) :
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Cond.le_def]
   exact Cond.exists_mem_carrier_iff
 
-/-- The formula saying that the conditions in `A` (variable `2`) form an antichain: two distinct
-conditions in `A` are incompatible. -/
+/-- The formula saying that the conditions in $`A` (variable $`2`) form an antichain: two distinct
+conditions in $`A` are incompatible. -/
 def antichainFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹ mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⟹
     ∀' (mem.boundedFormula₂ &1 (var (Sum.inl 0)) ⟹ mem.boundedFormula₂ &1 (var (Sum.inl 2)) ⟹
@@ -381,7 +390,7 @@ def antichainFormula : Language.set.Formula (Fin 3) :=
       ∼(BoundedFormula.relabel (k := 0) ![Sum.inl 0, Sum.inl 1, Sum.inr 0, Sum.inr 1]
         compatibleFormula)))
 
-/-- **Absoluteness of antichains**: in a transitive set, the conditions coded by `A` form an
+/-- *Absoluteness of antichains*: in a transitive set, the conditions coded by {lean}`A` form an
 antichain of pairwise incompatible conditions in the sense of the set exactly when they do. -/
 theorem realize_antichainFormula (hM : M.IsTransitive) (A : M) :
     antichainFormula.Realize ![P.carrier, P.rel, A] ↔
@@ -391,16 +400,16 @@ theorem realize_antichainFormula (hM : M.IsTransitive) (A : M) :
     Cond.forall_mem_carrier_iff, Cond.exists_mem_carrier_iff, IsAntichain, Set.Pairwise, mem_decode,
     Cond.le_def, Subtype.mk.injEq, Cond.ext_iff, ne_eq, Pi.compl_apply, compl_iff_not]
 
-/-- The formula saying that the conditions in `A` (variable `2`) are predense: every condition is
-compatible with a condition in `A`. -/
+/-- The formula saying that the conditions in $`A` (variable $`2`) are predense: every condition is
+compatible with a condition in $`A`. -/
 def predenseFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹
     ∃' (mem.boundedFormula₂ &1 (var (Sum.inl 0)) ⊓ mem.boundedFormula₂ &1 (var (Sum.inl 2)) ⊓
       BoundedFormula.relabel (k := 0) ![Sum.inl 0, Sum.inl 1, Sum.inr 0, Sum.inr 1]
         compatibleFormula))
 
-/-- **Absoluteness of predensity**: in a transitive set, the conditions coded by `A` are predense
-in the sense of the set exactly when every condition is compatible with one of them. -/
+/-- *Absoluteness of predensity*: in a transitive set, the conditions coded by {lean}`A` are
+predense in the sense of the set exactly when every condition is compatible with one of them. -/
 theorem realize_predenseFormula (hM : M.IsTransitive) (A : M) :
     predenseFormula.Realize ![P.carrier, P.rel, A] ↔
       ∀ p : P.Cond, ∃ q ∈ P.decode A, ∃ r, r ≤ p ∧ r ≤ q := by
@@ -409,9 +418,9 @@ theorem realize_predenseFormula (hM : M.IsTransitive) (A : M) :
     hM.exists_mem_and_iff_exists_mem P.carrier.prop, Cond.forall_mem_carrier_iff,
     Cond.exists_mem_carrier_iff, mem_decode, Cond.le_def]
 
-/-- The formula saying that `X` (variable `2`) contains every condition each of whose
-strengthenings has a strengthening in `X`: for a lower set `X`, its double pseudocomplement `Xᶜᶜ` is
-contained in `X`. -/
+/-- The formula saying that $`X` (variable $`2`) contains every condition each of whose
+strengthenings has a strengthening in $`X`: for a lower set $`X`, its double pseudocomplement
+$`X^{cc}` is contained in $`X`. -/
 def complComplSubsetFormula : Language.set.Formula (Fin 3) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹
     (∀' (mem.boundedFormula₂ &1 (var (Sum.inl 0)) ⟹
@@ -421,8 +430,9 @@ def complComplSubsetFormula : Language.set.Formula (Fin 3) :=
           mem.boundedFormula₂ &2 (var (Sum.inl 2))))) ⟹
       mem.boundedFormula₂ &0 (var (Sum.inl 2)))
 
-/-- In a transitive set, the formula `complComplSubsetFormula` holds of `X` exactly when every
-condition each of whose strengthenings has a strengthening in `X` belongs to `X`. -/
+/-- In a transitive set, the formula {name}`complComplSubsetFormula` holds of {lean}`X` exactly when
+every condition each of whose strengthenings has a strengthening in {lean}`X` belongs to {lean}`X`.
+-/
 theorem realize_complComplSubsetFormula (hM : M.IsTransitive) (X : M) :
     complComplSubsetFormula.Realize ![P.carrier, P.rel, X] ↔
       ∀ p, (∀ q ≤ p, ∃ r ≤ q, r ∈ P.decode X) → p ∈ P.decode X := by
@@ -431,13 +441,13 @@ theorem realize_complComplSubsetFormula (hM : M.IsTransitive) (X : M) :
     hM.exists_mem_and_iff_exists_mem P.carrier.prop, Cond.forall_mem_carrier_iff,
     Cond.exists_mem_carrier_iff, mem_decode, Cond.le_def]
 
-/-- The formula saying that the conditions in `X` (variable `2`) form a regular cut: a lower set
+/-- The formula saying that the conditions in $`X` (variable $`2`) form a regular cut: a lower set
 containing every condition each of whose strengthenings has a strengthening in it. Regular cuts
 are the elements of the regular-open completion of the order. -/
 def regularFormula : Language.set.Formula (Fin 3) :=
   lowerFormula ⊓ complComplSubsetFormula
 
-/-- **Absoluteness of regular cuts**: in a transitive set, the conditions coded by `X` form a
+/-- *Absoluteness of regular cuts*: in a transitive set, the conditions coded by {lean}`X` form a
 regular cut in the sense of the set exactly when they form a lower set containing every condition
 each of whose strengthenings has a strengthening in it. -/
 theorem realize_regularFormula (hM : M.IsTransitive) (X : M) :
@@ -446,16 +456,16 @@ theorem realize_regularFormula (hM : M.IsTransitive) (X : M) :
   rw [regularFormula, Formula.realize_inf, realize_lowerFormula hM,
     realize_complComplSubsetFormula hM]
 
-/-- The formula saying that no strengthening of the condition `p` (variable `3`) is in `X`
-(variable `2`). For a lower set `X`, it defines the pseudocomplement of `X` in the frame of lower
-sets, which is the complement of `X` in the regular-open completion when `X` is a regular cut. -/
+/-- The formula saying that no strengthening of the condition $`p` (variable $`3`) is in $`X`
+(variable $`2`). For a lower set $`X`, it defines the pseudocomplement of $`X` in the frame of lower
+sets, which is the complement of $`X` in the regular-open completion when $`X` is a regular cut. -/
 def complFormula : Language.set.Formula (Fin 4) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 0)) ⟹
     BoundedFormula.relabel (k := 0) ![Sum.inr 0, Sum.inl 3, Sum.inl 1] set.pairMemFormula ⟹
       ∼(mem.boundedFormula₂ &0 (var (Sum.inl 2))))
 
-/-- In a transitive set, the formula `complFormula` holds of a condition `p` exactly when no
-strengthening of `p` is in `X`. -/
+/-- In a transitive set, the formula {name}`complFormula` holds of a condition {lean}`p` exactly
+when no strengthening of {lean}`p` is in {lean}`X`. -/
 theorem realize_complFormula (hM : M.IsTransitive) (X : M) (p : P.Cond) :
     complFormula.Realize ![P.carrier, P.rel, X, ⟨p.val, p.val_mem hM⟩] ↔
       ∀ q ≤ p, q ∉ P.decode X := by
@@ -463,16 +473,17 @@ theorem realize_complFormula (hM : M.IsTransitive) (X : M) (p : P.Cond) :
   simp_realize [hM.realize_pairMemFormula, hM.forall_mem_imp_iff_forall_mem P.carrier.prop,
     Cond.forall_mem_carrier_iff, mem_decode, Cond.le_def]
 
-/-- The formula saying that the condition `p` (variable `3`) belongs to some member of `F`
-(variable `2`) that is a regular cut: in a ground, `p` lies in the union of the regular cuts in
-`F`. -/
+/-- The formula saying that the condition $`p` (variable $`3`) belongs to some member of $`F`
+(variable $`2`) that is a regular cut: in a ground, $`p` lies in the union of the regular cuts in
+$`F`. -/
 def memSUnionRegularFormula : Language.set.Formula (Fin 4) :=
   ∃' (mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⊓
     BoundedFormula.relabel (k := 0) ![Sum.inl 0, Sum.inl 1, Sum.inr 0] regularFormula ⊓
     mem.boundedFormula₂ (var (Sum.inl 3)) &0)
 
-/-- In a transitive set, the formula `memSUnionRegularFormula` holds of a condition `p` exactly
-when `p` belongs to a member of `F` that is a regular cut in the sense of the set. -/
+/-- In a transitive set, the formula {name}`memSUnionRegularFormula` holds of a condition {lean}`p`
+exactly when {lean}`p` belongs to a member of {lean}`F` that is a regular cut in the sense of the
+set. -/
 theorem realize_memSUnionRegularFormula (hM : M.IsTransitive) (F : M) (p : P.Cond) :
     memSUnionRegularFormula.Realize ![P.carrier, P.rel, F, ⟨p.val, p.val_mem hM⟩] ↔
       ∃ X : M, (X : ZFSet.{u}) ∈ (F : ZFSet.{u}) ∧
@@ -480,16 +491,17 @@ theorem realize_memSUnionRegularFormula (hM : M.IsTransitive) (F : M) (p : P.Con
   rw [memSUnionRegularFormula, Formula.Realize]
   simp_realize [Matrix.sumElim_comp_vecCons_inl_inl_inr, mem_decode]
 
-/-- The formula saying that the condition `p` (variable `3`) belongs to every member of `F`
-(variable `2`) that is a regular cut: in a ground, `p` lies in the intersection of the regular
-cuts in `F`. -/
+/-- The formula saying that the condition $`p` (variable $`3`) belongs to every member of $`F`
+(variable $`2`) that is a regular cut: in a ground, $`p` lies in the intersection of the regular
+cuts in $`F`. -/
 def memSInterRegularFormula : Language.set.Formula (Fin 4) :=
   ∀' (mem.boundedFormula₂ &0 (var (Sum.inl 2)) ⟹
     BoundedFormula.relabel (k := 0) ![Sum.inl 0, Sum.inl 1, Sum.inr 0] regularFormula ⟹
     mem.boundedFormula₂ (var (Sum.inl 3)) &0)
 
-/-- In a transitive set, the formula `memSInterRegularFormula` holds of a condition `p` exactly
-when `p` belongs to every member of `F` that is a regular cut in the sense of the set. -/
+/-- In a transitive set, the formula {name}`memSInterRegularFormula` holds of a condition {lean}`p`
+exactly when {lean}`p` belongs to every member of {lean}`F` that is a regular cut in the sense of
+the set. -/
 theorem realize_memSInterRegularFormula (hM : M.IsTransitive) (F : M) (p : P.Cond) :
     memSInterRegularFormula.Realize ![P.carrier, P.rel, F, ⟨p.val, p.val_mem hM⟩] ↔
       ∀ X : M, (X : ZFSet.{u}) ∈ (F : ZFSet.{u}) →

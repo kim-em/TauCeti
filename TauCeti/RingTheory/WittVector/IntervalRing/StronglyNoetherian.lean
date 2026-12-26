@@ -10,57 +10,62 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.RadiusRing
 
 import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.FirstCountable
 import TauCeti.Topology.Algebra.OpenMapping.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The interval rings `B^I` are strongly noetherian
+# The interval rings $`B^I` are strongly noetherian
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, and let `ϖ ∈ O` be a pseudouniformiser. For radii `0 < ρ₁ ≤ ρ₂ < 1`, the
-radius ring `A = A^{ρ₂}` (`TauCeti.WittVector.RadiusRing`) maps isometrically to the interval ring
-`B = B^{[ρ₁, ρ₂]}` (`TauCeti.WittVector.IntervalRing`).
+Let $`O` be the ring of integers of a valuation $`v \colon K \to \mathbb{R}_{\ge 0}` on a field
+$`K`, perfect of characteristic $`p`, and let $`\varpi \in O` be a pseudouniformiser. For radii
+$`0 < \rho_1 \le \rho_2 < 1`, the radius ring $`A = A^{\rho_2}`
+({name}`TauCeti.WittVector.RadiusRing`) maps isometrically to the interval ring
+$`B = B^{[\rho_1, \rho_2]}` ({name}`TauCeti.WittVector.IntervalRing`).
 
-For every finite family of positive real radii `c`, the ring `B{T/c}` of restricted power series
-is a quotient of `A{T/c, U/ρ₁⁻¹}` by evaluation at `U = p⁻¹`
-(`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`), and the latter is
+For every finite family of positive real radii $`c`, the ring $`B\{T/c\}` of restricted power series
+is a quotient of $`A\{T/c, U/\rho_1^{-1}\}` by evaluation at $`U = p^{-1}`
+({name}`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`), and the latter is
 noetherian by Kedlaya's Theorem 3.2
-(`TauCeti.WittVector.RadiusRing.isNoetherianRing_isRestricted_subring`). So every `B{T/c}` is
-noetherian, which is Kedlaya's Theorem 4.10. At unit radii these rings are the completed Huber
-algebras `B⟨X₁, …, Xₙ⟩` (`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv`), so `B` is
-strongly noetherian in Huber's sense (Kedlaya, Remark 4.11), for every closed interval
-`[ρ₁, ρ₂]`.
+({name}`TauCeti.WittVector.RadiusRing.isNoetherianRing_isRestricted_subring`). So every $`B\{T/c\}`
+is noetherian, which is Kedlaya's Theorem 4.10. At unit radii these rings are the completed Huber
+algebras $`B\langle X_1, \ldots, X_n\rangle`
+({name}`TauCeti.Huber.restrictedMvPowerSeriesCompletionGaussEquiv`), so $`B` is strongly noetherian
+in Huber's sense (Kedlaya, Remark 4.11), for every closed interval $`[\rho_1, \rho_2]`.
 
-The file also presents `B` as an open quotient of a Huber algebra over `A` in one variable at unit
-radius, when `ρ₁ ^ a = v(ϖ) ^ b` with `a ≠ 0`. Then the element `[ϖ] ^ b / p ^ a` of `B` has norm
-one at the radius `ρ₁`, and the continuous map
+The file also presents $`B` as an open quotient of a Huber algebra over $`A` in one variable at unit
+radius, when $`\rho_1^a = v(\varpi)^b` with $`a \ne 0`. Then the element $`[\varpi]^b / p^a` of $`B`
+has norm one at the radius $`\rho_1`, and the continuous map
 
-```text
+```
 ψ : A⟨X⟩ → B,   X ↦ [ϖ] ^ b / p ^ a,
 ```
 
-out of the one-variable restricted series ring over `A` is an open quotient map. This is the
+out of the one-variable restricted series ring over $`A` is an open quotient map. This is the
 surjective half of the third isomorphism of Kedlaya's Lemma 4.9,
-`A^r_{L,E}{T}/(pT - [z ^ n]) ≅ B^{I'''}_{L,E}`, with `p ^ a` in place of `p`.
+$`A^r_{L,E}\{T\}/(pT - [z^n]) \cong B^{I'''}_{L,E}`, with $`p^a` in place of $`p`.
 
-The key estimate takes place in `𝕎 O[1/(p [ϖ])]`, which is dense in `B`: writing an element as
-`y / (p [ϖ]) ^ m` and expanding `y = ∑ᵢ [yᵢ] pⁱ` into Teichmüller terms, it is a finite sum of
-monomials `e ([ϖ] ^ b / p ^ a) ^ j` whose coefficients `e ∈ 𝕎 O[1/[ϖ]]` have norm at most
-`ρ₁⁻ᵃ` times its own norm. So the closure of the image under `ψ` of every neighbourhood of zero is
-a neighbourhood of zero, and completeness of `A⟨X⟩` removes the closure
-(`TauCeti.isOpenMap_of_closure_image_mem_nhds`).
+The key estimate takes place in $`\mathbb{W} O[1/(p [\varpi])]`, which is dense in $`B`: writing an
+element as $`y / (p [\varpi])^m` and expanding $`y = \sum_i [y_i] p^i` into Teichmüller terms, it is
+a finite sum of monomials $`e ([\varpi]^b / p^a)^j` whose coefficients
+$`e \in \mathbb{W} O[1/[\varpi]]` have norm at most $`\rho_1^{-a}` times its own norm. So the
+closure of the image under $`\psi` of every neighbourhood of zero is a neighbourhood of zero, and
+completeness of $`A\langle X\rangle` removes the closure
+({name}`TauCeti.isOpenMap_of_closure_image_mem_nhds`).
 
 ## Main results
 
-* `TauCeti.WittVector.isNoetherianRing_isRestricted_subring_intervalRing` : the rings
-  `B^{[ρ₁, ρ₂]}{T/c}` in finitely many variables are noetherian for all positive radii.
-* `TauCeti.WittVector.isStronglyNoetherian_intervalRing` : `B^{[ρ₁, ρ₂]}` is strongly noetherian
-  for all `ρ₁ ≤ ρ₂`.
-* `TauCeti.WittVector.RadiusRing.isOpenQuotientMap_restrictedSeries_toIntervalRing` : the
-  evaluation `A⟨X⟩ → B`, `X ↦ [ϖ] ^ b / p ^ a`, is an open quotient map when
-  `ρ₁ ^ a = v(ϖ) ^ b`.
+* {forward}`TauCeti.WittVector.isNoetherianRing_isRestricted_subring_intervalRing` : the rings
+  $`B^{[\rho_1, \rho_2]}\{T/c\}` in finitely many variables are noetherian for all positive radii.
+* {forward}`TauCeti.WittVector.isStronglyNoetherian_intervalRing` : $`B^{[\rho_1, \rho_2]}` is
+  strongly noetherian for all $`\rho_1 \le \rho_2`.
+* {forward}`TauCeti.WittVector.RadiusRing.isOpenQuotientMap_restrictedSeries_toIntervalRing` : the
+  evaluation $`A\langle X\rangle \to B`, $`X \mapsto [\varpi]^b / p^a`, is an open quotient map when
+  $`\rho_1^a = v(\varpi)^b`.
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
   2544–2567; arXiv:1410.5160v3, Theorem 3.2, Lemma 4.9, Theorem 4.10 and Remark 4.11.
 -/
 
@@ -88,9 +93,10 @@ local notation "g" => RadiusLocalization.toIntervalLocalization p hv hϖ hϖ' h�
 
 namespace IntervalLocalization
 
-/-- A Teichmüller monomial `[c] p⁻ᵏ [ϖ]⁻ᵐ` of `𝕎 O[1/(p [ϖ])]` is `e z₀ ^ j` for some `e` in the
-radius localisation `𝕎 O[1/[ϖ]]` whose norm `λ_{ρ₂}(e)` is at most `ρ₁⁻ᵃ v(c) ρ₁⁻ᵏ v(ϖ)⁻ᵐ`,
-when `ρ₁ ^ a = v(ϖ) ^ b` and `z₀ p ^ a = [ϖ] ^ b`. -/
+/-- A Teichmüller monomial $`[c] p^{-k} [\varpi]^{-m}` of $`\mathbb{W} O[1/(p [\varpi])]` is
+$`e z_0^j` for some $`e` in the radius localisation $`\mathbb{W} O[1/[\varpi]]` whose norm
+$`\lambda_{\rho_2}(e)` is at most $`\rho_1^{-a} v(c) \rho_1^{-k} v(\varpi)^{-m}`, when
+$`\rho_1^a = v(\varpi)^b` and $`z_0 p^a = [\varpi]^b`. -/
 private theorem exists_toIntervalLocalization_mul_pow_eq {a b : ℕ} (ha : a ≠ 0)
     (hab : ρ₁ ^ a = v (algebraMap O K ϖ) ^ b) {z₀ : B₀}
     (hz : z₀ * (p : B₀) ^ a = algebraMap (𝕎 O) B₀ (teichmuller p ϖ ^ b)) (c : O) (k m : ℕ) :
@@ -145,9 +151,9 @@ private theorem exists_toIntervalLocalization_mul_pow_eq {a b : ℕ} (ha : a ≠
         = v (algebraMap O K c) * (ρ₂ ^ i * ρ₁ ^ (a - i)) := by
           field_simp
       _ ≤ v (algebraMap O K c) := mul_le_of_le_one_right (by positivity) hle
-/-- If `y = ∑_{i ≤ m} [yᵢ] pⁱ + p ^ (m + 1) h` and each Teichmüller term of `y / (p [ϖ]) ^ m` is
-`e i z₀ ^ j i`, with remainder `p h / [ϖ] ^ m = eh`, then `y / (p [ϖ]) ^ m` is the corresponding
-sum. -/
+/-- If $`y = \sum_{i \le m} [y_i] p^i + p^{m + 1} h` and each Teichmüller term of
+$`y / (p [\varpi])^m` is $`e i z_0^j i`, with remainder $`p h / [\varpi]^m = eh`, then
+$`y / (p [\varpi])^m` is the corresponding sum. -/
 private theorem mk'_eq_sum_add {z₀ : B₀} {y : 𝕎 O} {m : ℕ}
     {s : Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)}
     (hm : ((p : 𝕎 O) * teichmuller p ϖ) ^ m = s) {h : 𝕎 O}
@@ -176,9 +182,11 @@ private theorem mk'_eq_sum_add {z₀ : B₀} {y : 𝕎 O} {m : ℕ}
       ← map_natCast (algebraMap (𝕎 O) B₀) p, ← map_mul, ← heh]
     ring
 
-/-- A Teichmüller term `[yᵢ] pⁱ` of `y` gives a coefficient `e` with `λ_{ρ₂}(e) ρ₁ ^ a` at most the
-norm of `y / (p [ϖ]) ^ m`, as soon as `e` satisfies the bound from
-`TauCeti.WittVector.IntervalLocalization.exists_toIntervalLocalization_mul_pow_eq`. -/
+/-- A Teichmüller term $`[y_i] p^i` of {lean}`y` gives a coefficient {lean}`e` with
+$`\lambda_{\rho_2}(e) \rho_1^a` at most the norm of $`y / (p [\varpi])^m`, as soon as {lean}`e`
+satisfies the bound from
+{name}`TauCeti.WittVector.IntervalLocalization.exists_toIntervalLocalization_mul_pow_eq`.
+-/
 private theorem norm_mul_pow_le_norm_mk' {a m i : ℕ}
     {s : Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)}
     (hm : ((p : 𝕎 O) * teichmuller p ϖ) ^ m = s) (y : 𝕎 O) (him : i ≤ m) {e : A₀}
@@ -205,8 +213,8 @@ private theorem norm_mul_pow_le_norm_mk' {a m i : ℕ}
   gcongr
   exact le_max_left _ _
 
-/-- The remainder `p h / [ϖ] ^ m` of the expansion of `y / (p [ϖ]) ^ m` has `λ_{ρ₂}`-norm, times
-`ρ₁ ^ a`, at most that of `y / (p [ϖ]) ^ m`. -/
+/-- The remainder $`p h / [\varpi]^m` of the expansion of $`y / (p [\varpi])^m` has
+$`\lambda_{\rho_2}`-norm, times $`\rho_1^a`, at most that of $`y / (p [\varpi])^m`. -/
 private theorem norm_mk'_mul_pow_le_norm_mk' {a m : ℕ}
     {s : Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)}
     (hm : ((p : 𝕎 O) * teichmuller p ϖ) ^ m = s) {y h : 𝕎 O}
@@ -244,10 +252,11 @@ private theorem norm_mk'_mul_pow_le_norm_mk' {a m : ℕ}
   linarith
 
 
-/-- **Approximation with control in `𝕎 O[1/(p [ϖ])]`.** Let `a ≠ 0`, `ρ₁ ^ a = v(ϖ) ^ b` and
-`z₀ p ^ a = [ϖ] ^ b`. Then every `x ∈ 𝕎 O[1/(p [ϖ])]` is a finite sum of elements `e z₀ ^ j`
-with `e ∈ 𝕎 O[1/[ϖ]]` and `λ_{ρ₂}(e) ρ₁ ^ a ≤ λ_I(x)`: it lies in every additive subgroup
-containing these. -/
+/-- *Approximation with control in $`\mathbb{W} O[1/(p [\varpi])]`.* Let $`a \ne 0`,
+$`\rho_1^a = v(\varpi)^b` and $`z_0 p^a = [\varpi]^b`. Then every
+$`x \in \mathbb{W} O[1/(p [\varpi])]` is a finite sum of elements $`e z_0^j` with
+$`e \in \mathbb{W} O[1/[\varpi]]` and $`\lambda_{\rho_2}(e) \rho_1^a \le \lambda_I(x)`: it lies in
+every additive subgroup containing these. -/
 private theorem mem_of_forall_toIntervalLocalization_mul_pow_mem {a b : ℕ} (ha : a ≠ 0)
     (hab : ρ₁ ^ a = v (algebraMap O K ϖ) ^ b) {z₀ : B₀}
     (hz : z₀ * (p : B₀) ^ a = algebraMap (𝕎 O) B₀ (teichmuller p ϖ ^ b)) {H : AddSubgroup B₀}
@@ -290,8 +299,9 @@ open TauCeti.Huber
 local notation "S" => weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set A))
   isWeightFamily_one_weight
 
-/-- Every element of `𝕎 O[1/(p [ϖ])]` lies in the image of the subgroup `V` of series whose
-coefficients have norm at most `r`, as soon as its norm is less than `ρ₁ ^ a r`. -/
+/-- Every element of $`\mathbb{W} O[1/(p [\varpi])]` lies in the image of the subgroup $`V` of
+series whose coefficients have norm at most {lean}`r`, as soon as its norm is less than
+$`\rho_1^a r`. -/
 private theorem mem_image_weightedNhd {a b : ℕ} (ha : a ≠ 0)
     (hab : ρ₁ ^ a = v (algebraMap O K ϖ) ^ b) {ψ : S →+* B} {z₀ : B₀}
     (hz₀ : z₀ * (p : B₀) ^ a = algebraMap (𝕎 O) B₀ (teichmuller p ϖ ^ b))
@@ -313,9 +323,9 @@ private theorem mem_image_weightedNhd {a b : ℕ} (ha : a ≠ 0)
   have : ‖e‖ < r := lt_of_mul_lt_mul_right ((he.trans_lt hx).trans_eq (mul_comm _ _)) hρa.le
   simpa [IsUltrametricDist.closedBall_openAddSubgroup, Completion.norm_coe] using this.le
 
-/-- If every element of `𝕎 O[1/(p [ϖ])]` of norm less than `c r` has its image in `B` in the image
-of the subgroup of series with coefficients of norm at most `r`, then the closure of the image of
-every neighbourhood of zero is a neighbourhood of zero. -/
+/-- If every element of $`\mathbb{W} O[1/(p [\varpi])]` of norm less than $`c r` has its image in
+$`B` in the image of the subgroup of series with coefficients of norm at most $`r`, then the closure
+of the image of every neighbourhood of zero is a neighbourhood of zero. -/
 private theorem closure_image_mem_nhds_zero (ψ : S →+* B) {c : ℝ} (hc : 0 < c)
     (hmem : ∀ {r : ℝ} (hr : 0 < r), ∀ x : B₀, ‖x‖ < c * r →
       (x : B) ∈ ψ '' (weightedNhd (fun _ : Fin 1 ↦ ({1} : Set A)) isWeightFamily_one_weight
@@ -338,11 +348,13 @@ private theorem closure_image_mem_nhds_zero (ψ : S →+* B) {c : ℝ} (hc : 0 <
   rintro _ ⟨hb, x, rfl⟩
   exact hmem hr x (by simpa [Completion.norm_coe] using hb)
 
-/-- **The interval ring is an open quotient of restricted series over the radius ring** (Kedlaya,
-Lemma 4.9, third isomorphism, surjectivity). Let `ρ₁ ≤ ρ₂`, `a ≠ 0` and `ρ₁ ^ a = v(ϖ) ^ b`. A
-continuous ring homomorphism `ψ : A^{ρ₂}⟨X⟩ → B^{[ρ₁, ρ₂]}` extending the coefficient map and
-sending `X` to `[ϖ] ^ b / p ^ a` is an open quotient map. Such a `ψ` exists, and is unique, by
-`TauCeti.WittVector.RadiusRing.existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing`.
+/-- *The interval ring is an open quotient of restricted series over the radius ring* (Kedlaya,
+Lemma 4.9, third isomorphism, surjectivity). Let $`\rho_1 \le \rho_2`, $`a \ne 0` and
+$`\rho_1^a = v(\varpi)^b`. A continuous ring homomorphism
+$`\psi : A^{\rho_2}\langle X\rangle \to B^{[\rho_1, \rho_2]}` extending the coefficient map and
+sending $`X` to $`[\varpi]^b / p^a` is an open quotient map. Such a {lean}`ψ` exists, and is unique,
+by
+{name}`TauCeti.WittVector.RadiusRing.existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing`.
 -/
 theorem isOpenQuotientMap_restrictedSeries_toIntervalRing (hρ : ρ₁ ≤ ρ₂) {a b : ℕ} (ha : a ≠ 0)
     (hab : ρ₁ ^ a = v (algebraMap O K ϖ) ^ b) {ψ : S →+* B} (hψ : Continuous ψ)
@@ -400,11 +412,12 @@ theorem isOpenQuotientMap_restrictedSeries_toIntervalRing (hρ : ρ₁ ≤ ρ₂
 
 end RadiusRing
 
-/-- **Kedlaya's Theorem 4.10.** For `ρ₁ ≤ ρ₂`, the ring `B^{[ρ₁, ρ₂]}{T/c}` of restricted power
-series over the interval ring in finitely many variables is noetherian, for all positive radii `c`.
-After numbering the variables, it is a quotient of `A^{ρ₂}{T/c, U/ρ₁⁻¹}`
-(`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`), which is noetherian by
-Kedlaya's Theorem 3.2. -/
+/-- *Kedlaya's Theorem 4.10.* For $`\rho_1 \le \rho_2`, the ring $`B^{[\rho_1, \rho_2]}\{T/c\}` of
+restricted power series over the interval ring in finitely many variables is noetherian, for all
+positive radii {lean}`c`. After numbering the variables, it is a quotient of
+$`A^{\rho_2}\{T/c, U/\rho_1^{-1}\}`
+({name}`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`), which is noetherian
+by Kedlaya's Theorem 3.2. -/
 theorem isNoetherianRing_isRestricted_subring_intervalRing (hρ : ρ₁ ≤ ρ₂) {σ : Type*} [Finite σ]
     (c : σ → ℝ) [∀ i, Fact (0 < c i)] :
     IsNoetherianRing (MvPowerSeries.IsRestricted.subring (R := B) c) := by
@@ -420,10 +433,10 @@ theorem isNoetherianRing_isRestricted_subring_intervalRing (hρ : ρ₁ ≤ ρ�
     (MvPowerSeries.IsRestricted.renameAlgEquiv (R := B) e.symm c).toRingEquiv
 
 open TauCeti.Huber in
-/-- **The interval ring `B^I` is strongly noetherian** (Kedlaya, Theorem 4.10 and Remark 4.11),
-for all radii `ρ₁ ≤ ρ₂`: each completed Huber algebra `B^I⟨X₁, …, Xₙ⟩` is the Gauss-normed ring
-`B^I{X₁, …, Xₙ}` of unit-radius restricted series, which is noetherian by
-`TauCeti.WittVector.isNoetherianRing_isRestricted_subring_intervalRing`. -/
+/-- *The interval ring $`B^I` is strongly noetherian* (Kedlaya, Theorem 4.10 and Remark 4.11), for
+all radii $`\rho_1 \le \rho_2`: each completed Huber algebra $`B^I\langle X_1, \ldots, X_n\rangle`
+is the Gauss-normed ring $`B^I\{X_1, \ldots, X_n\}` of unit-radius restricted series, which is
+noetherian by {name}`TauCeti.WittVector.isNoetherianRing_isRestricted_subring_intervalRing`. -/
 theorem isStronglyNoetherian_intervalRing (hρ : ρ₁ ≤ ρ₂) : IsStronglyNoetherian B :=
   ⟨fun n ↦
     have := isNoetherianRing_isRestricted_subring_intervalRing p hv hϖ hϖ' hρ₁ hρ₂ hρ

@@ -20,19 +20,21 @@ import TauCeti.CategoryTheory.Preadditive.Radical.SingleObj
 import TauCeti.CategoryTheory.SingleObj
 import TauCeti.RingTheory.Semisimple.Regular
 
+set_option doc.verso true
+
 /-!
 # Von Neumann regular rings and their one-object categories
 
-A ring is von Neumann regular when each element `a` has an inner inverse `b`
-satisfying `a * b * a = a`. The categorical criterion applies to both
-`SingleObj A` and `SingleObj Aᵐᵒᵖ`, the latter being the source category
-for left modules. In particular, regularity is preserved by reversing
-multiplication, and regular rings have zero Jacobson radical.
+A ring is von Neumann regular when each element $`a` has an inner inverse $`b` satisfying
+$`a \cdot b \cdot a = a`. The categorical criterion applies to both
+{forward_lean}`CategoryTheory.SingleObj A` and {forward_lean}`CategoryTheory.SingleObj Aᵐᵒᵖ`, the
+latter being the source category for left modules. In particular, regularity is preserved by
+reversing multiplication, and regular rings have zero Jacobson radical.
 
-See T. Y. Lam, *A First Course in Noncommutative Rings*, §4, (4.23)–(4.24).
+See T. Y. Lam, _A First Course in Noncommutative Rings_, §4, (4.23)–(4.24).
 
-The comparison between ring regularity and regularity of `SingleObj A` adapts the argument from
-[Tau Ceti PR #47044](https://github.com/TauCetiProject/TauCeti/pull/47044).
+The comparison between ring regularity and regularity of {forward_lean}`CategoryTheory.SingleObj A`
+adapts the argument from [Tau Ceti PR #47044](https://github.com/TauCetiProject/TauCeti/pull/47044).
 -/
 
 public section

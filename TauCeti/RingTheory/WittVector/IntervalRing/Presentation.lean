@@ -10,58 +10,66 @@ public import TauCeti.RingTheory.Huber.Restricted.Gauss.Norm
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Eval
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Surjective
 import Mathlib.Analysis.Normed.Group.ControlledClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval rings as strict quotients of restricted series over radius rings
 
-For `0 < ρ₁ ≤ ρ₂ < 1` and `v(ϖ)ⁿ ≤ ρ₁`, the evaluation `X ↦ [ϖ]ⁿ/p` gives a continuous map
-`ψ : A^{ρ₂}{X} → B^{[ρ₁, ρ₂]}` from the one-variable restricted series ring over the radius ring
-to the interval ring
-(`RadiusRing.existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing`).
-This file proves that `ψ` does not increase norms, and that it is a strict surjection when the
-left endpoint is matched to `[ϖ]`, that is, when `v(ϖ)ⁿ = ρ₁`: every `x ∈ B^I` is `ψ f` for a
-series `f` whose coefficients have norm at most `(1 + ε) ‖x‖`. This presents `B^I` as a quotient
-of `A^{ρ₂}{X}` with controlled lifts, which is how Kedlaya transfers the noetherianity of
-restricted series over `A^r` (Theorem 3.2) to the interval rings (Theorem 4.10).
+For $`0 < \rho_1 \le \rho_2 < 1` and $`v(\varpi)^n \le \rho_1`, the evaluation
+$`X \mapsto [\varpi]^n/p` gives a continuous map $`\psi : A^{\rho_2}\{X\} \to B^{[\rho_1, \rho_2]}`
+from the one-variable restricted series ring over the radius ring to the interval ring
+({name (full := TauCeti.WittVector.RadiusRing.existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing)}`RadiusRing.existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing`).
+This file proves that $`\psi` does not increase norms, and that it is a strict surjection when the
+left endpoint is matched to $`[\varpi]`, that is, when $`v(\varpi)^n = \rho_1`: every $`x \in B^I`
+is $`\psi f` for a series $`f` whose coefficients have norm at most $`(1 + \varepsilon) \|x\|`. This
+presents $`B^I` as a quotient of $`A^{\rho_2}\{X\}` with controlled lifts, which is how Kedlaya
+transfers the noetherianity of restricted series over $`A^r` (Theorem 3.2) to the interval rings
+(Theorem 4.10).
 
-The lift of an element of the dense subring `𝕎 O[1/(p [ϖ])]` is explicit. Write it as
-`y / (p [ϖ])ᵐ` and split the Teichmüller expansion `y = ∑_{i < m} [yᵢ] pⁱ + pᵐ b`. Since
-`p⁻¹ = X / [ϖ]ⁿ` in the image, `y / (p [ϖ])ᵐ` is the image of
-`b / [ϖ]ᵐ + ∑_{i < m} ([yᵢ] / [ϖ]^(m + n (m - i))) X^(m - i)`. Its coefficients have norm at most
-`max(λ_{ρ₁}, λ_{ρ₂})(y / (p [ϖ])ᵐ)`: the tail at `ρ₂` and the terms `[yᵢ]` at `ρ₁`, where
-`v(ϖ)ⁿ = ρ₁` is used. Mathlib's successive approximation theorem `controlled_closure_of_complete`
-then lifts every element of `B^I`, with the coefficient ring `A^{ρ₂}{X}` normed by its Gauss norm
-through `TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`.
+The lift of an element of the dense subring $`\mathbb{W} O[1/(p [\varpi])]` is explicit. Write it as
+$`y / (p [\varpi])^m` and split the Teichmüller expansion $`y = \sum_{i < m} [y_i] p^i + p^m b`.
+Since $`p^{-1} = X / [\varpi]^n` in the image, $`y / (p [\varpi])^m` is the image of
+$`b / [\varpi]^m + \sum_{i < m} ([y_i] / [\varpi]^{m + n (m - i)}) X^{m - i}`. Its coefficients have
+norm at most $`\max(\lambda_{\rho_1}, \lambda_{\rho_2})(y / (p [\varpi])^m)`: the tail at $`\rho_2`
+and the terms $`[y_i]` at $`\rho_1`, where $`v(\varpi)^n = \rho_1` is used. Mathlib's successive
+approximation theorem {name}`controlled_closure_of_complete` then lifts every element of $`B^I`,
+with the coefficient ring $`A^{\rho_2}\{X\}` normed by its Gauss norm through
+{name}`TauCeti.Huber.restrictedMvPowerSeriesGaussEquiv`.
 
-Every element of `𝕎 O[1/(p [ϖ])]` is a polynomial in `p⁻¹` with coefficients in `𝕎 O[1/[ϖ]]`
-whose weighted norms are bounded by its interval norm (Kedlaya's estimate (4.9.1),
-`IntervalLocalization.exists_sum_eq_mul_inv_pow`). Consequently, for every left endpoint
-`ρ₁ ≤ ρ₂`, evaluation at `p⁻¹` is a surjection
+Every element of $`\mathbb{W} O[1/(p [\varpi])]` is a polynomial in $`p^{-1}` with coefficients in
+$`\mathbb{W} O[1/[\varpi]]` whose weighted norms are bounded by its interval norm (Kedlaya's
+estimate (4.9.1),
+{name (full := TauCeti.WittVector.IntervalLocalization.exists_sum_eq_mul_inv_pow)}`IntervalLocalization.exists_sum_eq_mul_inv_pow`).
+Consequently, for every left endpoint $`\rho_1 \le \rho_2`, evaluation at $`p^{-1}` is a surjection
 
-```text
+```
 A^{ρ₂}{T/c, U/ρ₁⁻¹} → B^{[ρ₁, ρ₂]}{T/c},    T ↦ T,  U ↦ p⁻¹,
 ```
 
 from restricted series at real radii. This is a form of the presentations of Kedlaya's Lemma 4.9,
-which evaluate at `[z] / p` with `z ∈ K` instead; evaluating at `p⁻¹` at the real radius `ρ₁⁻¹`
-needs no element of `K` of prescribed norm, so `ρ₁` is arbitrary. This is how the rings
-`B^{[ρ₁, ρ₂]}{T/c}` inherit noetherianity from the radius ring.
+which evaluate at $`[z] / p` with $`z \in K` instead; evaluating at $`p^{-1}` at the real radius
+$`\rho_1^{-1}` needs no element of $`K` of prescribed norm, so $`\rho_1` is arbitrary. This is how
+the rings $`B^{[\rho_1, \rho_2]}\{T/c\}` inherit noetherianity from the radius ring.
 
 ## Main results
 
-* `TauCeti.WittVector.RadiusRing.norm_restrictedSeries_toIntervalRing_le` : `ψ f` has norm at most
-  any bound on the coefficient norms of `f`.
-* `TauCeti.WittVector.RadiusRing.exists_restrictedSeries_toIntervalRing_eq` : if `v(ϖ)ⁿ = ρ₁`,
-  every `x ∈ B^I` is `ψ f` for some `f` whose coefficients have norm at most `(1 + ε) ‖x‖`.
-* `TauCeti.WittVector.RadiusRing.surjective_restrictedSeries_toIntervalRing` : if `v(ϖ)ⁿ = ρ₁`,
-  then `ψ` is surjective.
-* `TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective` : evaluation at `p⁻¹`
-  presents `B^{[ρ₁, ρ₂]}{T/c}` as a quotient of `A^{ρ₂}{T/c, U/ρ₁⁻¹}`.
+* {forward}`TauCeti.WittVector.RadiusRing.norm_restrictedSeries_toIntervalRing_le` : $`\psi f` has
+  norm at most any bound on the coefficient norms of $`f`.
+* {forward}`TauCeti.WittVector.RadiusRing.exists_restrictedSeries_toIntervalRing_eq` : if
+  $`v(\varpi)^n = \rho_1`, every $`x \in B^I` is $`\psi f` for some $`f` whose coefficients have
+  norm at most $`(1 + \varepsilon) \|x\|`.
+* {forward}`TauCeti.WittVector.RadiusRing.surjective_restrictedSeries_toIntervalRing` : if
+  $`v(\varpi)^n = \rho_1`, then $`\psi` is surjective.
+* {forward}`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective` : evaluation at
+  $`p^{-1}` presents $`B^{[\rho_1, \rho_2]}\{T/c\}` as a quotient of
+  $`A^{\rho_2}\{T/c, U/\rho_1^{-1}\}`.
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016,
-  arXiv:1410.5160v3, Lemma 4.9 (the isomorphism `A^r{T}/(pT - [zⁿ]) ≅ B^{I'''}` and the
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016,
+  arXiv:1410.5160v3, Lemma 4.9 (the isomorphism $`A^r\{T\}/(pT - [z^n]) \cong B^{I'''}` and the
   estimate (4.9.1) in its proof) and Theorem 4.10.
 -/
 
@@ -91,9 +99,10 @@ local notation "𝕊" => MvPowerSeries.IsRestricted.subring (R := A) (fun _ : Fi
 
 namespace RadiusRing
 
-/-- **Evaluation at `[ϖ]ⁿ/p` does not increase norms.** Let `v(ϖ)ⁿ ≤ ρ₁ ≤ ρ₂`, and let
-`ψ : A^{ρ₂}{X} → B^{[ρ₁, ρ₂]}` be the continuous evaluation `X ↦ [ϖ]ⁿ/p` along the coefficient
-map. If every coefficient of `f` has norm at most `r`, then `‖ψ f‖ ≤ r`. -/
+/-- *Evaluation at $`[\varpi]^n/p` does not increase norms.* Let
+$`v(\varpi)^n \le \rho_1 \le \rho_2`, and let $`\psi : A^{\rho_2}\{X\} \to B^{[\rho_1, \rho_2]}` be
+the continuous evaluation $`X \mapsto [\varpi]^n/p` along the coefficient map. If every coefficient
+of {lean}`f` has norm at most {lean}`r`, then {lean}`‖ψ f‖ ≤ r`. -/
 theorem norm_restrictedSeries_toIntervalRing_le (hρ : ρ₁ ≤ ρ₂) {n : ℕ}
     (hn : v (algebraMap O K ϖ) ^ n ≤ ρ₁) {ψ : 𝔸 →+* B} (hψ : Continuous ψ)
     (hC : ∀ a, ψ (weightedC _ isWeightFamily_one_weight a) =
@@ -133,10 +142,11 @@ theorem norm_restrictedSeries_toIntervalRing_le (hρ : ρ₁ ≤ ρ₂) {n : ℕ
     _ ≤ r := by simpa using hf ν
 
 include hϖ in
-/-- The coefficients of the lift of `y / (p [ϖ])ᵐ` are bounded by its interval norm. In terms of
-`V = v(ϖ)`, `λᵢ = λ_{ρᵢ}` and `y = ∑_{i < m} [yᵢ] pⁱ + pᵐ b`: the constant coefficient
-`b / [ϖ]ᵐ` has norm `λ₂(b) / Vᵐ`, the coefficient `[yᵢ] / [ϖ]^(m + n (m - i))` has norm
-`v(yᵢ) / V^(m + n (m - i))`, and `λᵢ(y / (p [ϖ])ᵐ) = λᵢ(y) / (ρᵢ V)ᵐ`. -/
+/-- The coefficients of the lift of $`y / (p [\varpi])^m` are bounded by its interval norm. In terms
+of $`V = v(\varpi)`, $`\lambda_i = \lambda_{\rho_i}` and $`y = \sum_{i < m} [y_i] p^i + p^m b`: the
+constant coefficient $`b / [\varpi]^m` has norm $`\lambda_2(b) / V^m`, the coefficient
+$`[y_i] / [\varpi]^{m + n (m - i)}` has norm $`v(y_i) / V^{m + n (m - i)}`, and
+$`\lambda_i(y / (p [\varpi])^m) = \lambda_i(y) / (\rho_i V)^m`. -/
 private theorem coeff_le_max_gaussValuation {n : ℕ} (hn : v (algebraMap O K ϖ) ^ n = ρ₁)
     {y b : 𝕎 O} {m : ℕ}
     (hb : y = ∑ i ∈ Finset.range m, teichmuller p (y.teichmullerCoeff i) * (p : 𝕎 O) ^ i +
@@ -164,9 +174,10 @@ private theorem coeff_le_max_gaussValuation {n : ℕ} (hn : v (algebraMap O K ϖ
           field_simp
       _ ≤ _ := by gcongr; exact le_gaussValuation hv hρ₁.2 y i
 
-/-- The identity behind the lift of `y / (p t)ᵐ`: if `w * t = 1` and `z * q = tⁿ` (so `z = tⁿ/q`
-and `w = t⁻¹`), then `b w^m (q t)^m + ∑_{i < m} cᵢ w^(m + n (m - i)) z^(m - i) (q t)^m` equals
-`∑_{i < m} cᵢ qⁱ + qᵐ b`. -/
+/-- The identity behind the lift of $`y / (p t)^m`: if $`w \cdot t = 1` and $`z \cdot q = t^n` (so
+$`z = t^n/q` and $`w = t^{-1}`), then
+$`b w^m (q t)^m + \sum_{i < m} c_i w^{m + n (m - i)} z^{m - i} (q t)^m` equals
+$`\sum_{i < m} c_i q^i + q^m b`. -/
 private theorem sum_mul_eq_of_mul_eq_one {R : Type*} [CommRing R] {w t z q : R} {n m : ℕ}
     (hw : w * t = 1) (hz : z * q = t ^ n) (c : ℕ → R) (b : R) :
     b * w ^ m * (q * t) ^ m +
@@ -188,10 +199,11 @@ private theorem sum_mul_eq_of_mul_eq_one {R : Type*} [CommRing R] {w t z q : R} 
       _ = _ := by rw [hw]; ring
 
 include hϖ in
-/-- **The lift has Gauss norm at most the interval norm.** The lift
-`b / [ϖ]ᵐ + ∑_{i < m} ([yᵢ] / [ϖ]^(m + n (m - i))) X^(m - i)` of `y / (p [ϖ])ᵐ`, where
-`y = ∑_{i < m} [yᵢ] pⁱ + pᵐ b` and `X` has Gauss norm one, has Gauss norm at most the norm of
-`y / (p [ϖ])ᵐ` in the interval ring, when `v(ϖ)ⁿ = ρ₁`. -/
+/-- *The lift has Gauss norm at most the interval norm.* The lift
+$`b / [\varpi]^m + \sum_{i < m} ([y_i] / [\varpi]^{m + n (m - i)}) X^{m - i}` of
+$`y / (p [\varpi])^m`, where $`y = \sum_{i < m} [y_i] p^i + p^m b` and $`X` has Gauss norm one, has
+Gauss norm at most the norm of $`y / (p [\varpi])^m` in the interval ring, when
+$`v(\varpi)^n = \rho_1`. -/
 private theorem norm_lift_le {n : ℕ} (hn : v (algebraMap O K ϖ) ^ n = ρ₁) {y b : 𝕎 O}
     {s : Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)} {m : ℕ}
     (hm : ((p : 𝕎 O) * teichmuller p ϖ) ^ m = s)
@@ -223,8 +235,9 @@ private theorem norm_lift_le {n : ℕ} (hn : v (algebraMap O K ϖ) ^ n = ρ₁) 
       norm_algebraMap_radiusRing, gaussValuation_teichmuller, inv_pow]
     exact_mod_cast hα i (Finset.mem_range.mp hi)
 
-/-- **The lift of the dense subring.** If `v(ϖ)ⁿ = ρ₁`, every element `d` of `𝕎 O[1/(p [ϖ])]` is
-the image of a polynomial in `X` of Gauss norm at most `‖d‖`. -/
+/-- *The lift of the dense subring.* If $`v(\varpi)^n = \rho_1`, every element {lean}`d` of
+$`\mathbb{W} O[1/(p [\varpi])]` is the image of a polynomial in $`X` of Gauss norm at most $`\|d\|`.
+-/
 private theorem exists_restrictedSeries_toIntervalRing_eq_coe (hρ : ρ₁ ≤ ρ₂) {n : ℕ}
     (hn : v (algebraMap O K ϖ) ^ n = ρ₁) {ψ : 𝔸 →+* B}
     (hC : ∀ a, ψ (weightedC _ isWeightFamily_one_weight a) =
@@ -277,11 +290,11 @@ private theorem exists_restrictedSeries_toIntervalRing_eq_coe (hρ : ρ₁ ≤ �
     exact sum_mul_eq_of_mul_eq_one hw (by rw [hX, map_pow]) _ _
   · exact norm_lift_le p hv hϖ hϖ' hρ₁ hρ₂ hn hm hb u hu' X' (MvPowerSeries.norm_X 0)
 
-/-- **Strict surjectivity of `A^{ρ₂}{X} → B^{[ρ₁, ρ₂]}`**, the surjective half of the third
-isomorphism of Kedlaya's Lemma 4.9. Let
-`ψ : A^{ρ₂}{X} → B^{[ρ₁, ρ₂]}` be the continuous evaluation `X ↦ [ϖ]ⁿ/p` along the coefficient
-map, where `v(ϖ)ⁿ = ρ₁ ≤ ρ₂`. For every `ε > 0`, every `x ∈ B^I` is `ψ f` for a restricted series
-`f` whose coefficients have norm at most `(1 + ε) ‖x‖`. -/
+/-- *Strict surjectivity of $`A^{\rho_2}\{X\} \to B^{[\rho_1, \rho_2]}`*, the surjective half of the
+third isomorphism of Kedlaya's Lemma 4.9. Let $`\psi : A^{\rho_2}\{X\} \to B^{[\rho_1, \rho_2]}` be
+the continuous evaluation $`X \mapsto [\varpi]^n/p` along the coefficient map, where
+$`v(\varpi)^n = \rho_1 \le \rho_2`. For every $`\varepsilon > 0`, every $`x \in B^I` is $`\psi f`
+for a restricted series $`f` whose coefficients have norm at most $`(1 + \varepsilon) \|x\|`. -/
 theorem exists_restrictedSeries_toIntervalRing_eq (hρ : ρ₁ ≤ ρ₂) {n : ℕ}
     (hn : v (algebraMap O K ϖ) ^ n = ρ₁) {ψ : 𝔸 →+* B} (hψ : Continuous ψ)
     (hC : ∀ a, ψ (weightedC _ isWeightFamily_one_weight a) =
@@ -314,9 +327,9 @@ theorem exists_restrictedSeries_toIntervalRing_eq (hρ : ρ₁ ≤ ρ₂) {n : �
   obtain ⟨g, hg, hgn⟩ := controlled_closure_of_complete one_pos hε hL x hx
   exact ⟨e.symm g, hg, fun ν ↦ (hcoeff g ν).trans hgn⟩
 
-/-- **Surjectivity of `A^{ρ₂}{X} → B^{[ρ₁, ρ₂]}`** (Kedlaya, Lemma 4.9). If
-`v(ϖ)ⁿ = ρ₁ ≤ ρ₂`, the continuous evaluation `X ↦ [ϖ]ⁿ/p` from `A^{ρ₂}{X}` to `B^{[ρ₁, ρ₂]}`
-is surjective. -/
+/-- *Surjectivity of $`A^{\rho_2}\{X\} \to B^{[\rho_1, \rho_2]}`* (Kedlaya, Lemma 4.9). If
+$`v(\varpi)^n = \rho_1 \le \rho_2`, the continuous evaluation $`X \mapsto [\varpi]^n/p` from
+$`A^{\rho_2}\{X\}` to $`B^{[\rho_1, \rho_2]}` is surjective. -/
 theorem surjective_restrictedSeries_toIntervalRing (hρ : ρ₁ ≤ ρ₂) {n : ℕ}
     (hn : v (algebraMap O K ϖ) ^ n = ρ₁) {ψ : 𝔸 →+* B} (hψ : Continuous ψ)
     (hC : ∀ a, ψ (weightedC _ isWeightFamily_one_weight a) =
@@ -333,17 +346,17 @@ open _root_.MvPowerSeries
 
 variable {k : ℕ} (c : Fin k → ℝ) [∀ i, Fact (0 < c i)]
 
-/-- **Evaluation at `p⁻¹` out of restricted series over the radius ring.** For `ρ₁ ≤ ρ₂`, the
-ring homomorphism
+/-- *Evaluation at $`p^{-1}` out of restricted series over the radius ring.* For
+$`\rho_1 \le \rho_2`, the ring homomorphism
 
-```text
+```
 A^{ρ₂}{T/c, U/ρ₁⁻¹} → B^{[ρ₁, ρ₂]}{T/c},    T ↦ T,  U ↦ p⁻¹,
 ```
 
-with coefficients mapped by `toIntervalRing`. Here `U = X 0` and `T i = X i.succ`, and `U` has
-radius `ρ₁⁻¹`, the norm of `p⁻¹` in `B^{[ρ₁, ρ₂]}`. It is surjective
-(`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`), for every left endpoint
-`ρ₁`. -/
+with coefficients mapped by {name}`toIntervalRing`. Here $`U = X_0` and $`T_i = X_{i + 1}`, and $`U`
+has radius $`\rho_1^{-1}`, the norm of $`p^{-1}` in $`B^{[\rho_1, \rho_2]}`. It is surjective
+({forward}`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`), for every left
+endpoint {lean}`ρ₁`. -/
 def restrictedEvalIntervalRing (hρ : ρ₁ ≤ ρ₂) :
     IsRestricted.subring (R := A) (Fin.cons (ρ₁ : ℝ)⁻¹ c : Fin (k + 1) → ℝ) →+*
       IsRestricted.subring (R := B) c :=
@@ -358,14 +371,14 @@ def restrictedEvalIntervalRing (hρ : ρ₁ ≤ ρ₂) :
 
 variable {c}
 
-/-- The presentation maps constants by `toIntervalRing`. -/
+/-- The presentation maps constants by {name}`toIntervalRing`. -/
 @[simp]
 theorem restrictedEvalIntervalRing_algebraMap (hρ : ρ₁ ≤ ρ₂) (a : A) :
     restrictedEvalIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ c hρ (algebraMap _ _ a) =
       algebraMap _ _ (toIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ hρ a) :=
   restrictedEval₂_algebraMap _ _ _ _ a
 
-/-- The presentation sends the variable `U = X 0` to `p⁻¹`. -/
+/-- The presentation sends the variable $`U = X_0` to $`p^{-1}`. -/
 @[simp]
 theorem restrictedEvalIntervalRing_X_zero (hρ : ρ₁ ≤ ρ₂) :
     restrictedEvalIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ c hρ
@@ -373,7 +386,7 @@ theorem restrictedEvalIntervalRing_X_zero (hρ : ρ₁ ≤ ρ₂) :
       algebraMap _ _ (Ring.inverse (p : B)) :=
   restrictedEval₂_X _ _ _ _ 0
 
-/-- The presentation sends each variable `T i = X i.succ` to `X i`. -/
+/-- The presentation sends each variable $`T_i = X_{i + 1}` to $`X_i`. -/
 @[simp]
 theorem restrictedEvalIntervalRing_X_succ (hρ : ρ₁ ≤ ρ₂) (i : Fin k) :
     restrictedEvalIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ c hρ
@@ -394,9 +407,10 @@ theorem continuous_restrictedEvalIntervalRing (hρ : ρ₁ ≤ ρ₂)
     Continuous (restrictedEvalIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ c hρ) :=
   continuous_restrictedEval₂ _ _ _ _
 
-/-- **Uniqueness of the presentation**: a continuous ring homomorphism
-`A^{ρ₂}{T/c, U/ρ₁⁻¹} → B^{[ρ₁, ρ₂]}{T/c}` that maps constants by `toIntervalRing` and sends `U` to
-`p⁻¹` and each `T i` to `X i` is `restrictedEvalIntervalRing`. -/
+/-- *Uniqueness of the presentation*: a continuous ring homomorphism
+$`A^{\rho_2}\{T/c, U/\rho_1^{-1}\} \to B^{[\rho_1, \rho_2]}\{T/c\}` that maps constants by
+{name}`toIntervalRing` and sends $`U` to $`p^{-1}` and each $`T_i` to $`X_i` is
+{name}`restrictedEvalIntervalRing`. -/
 theorem eq_restrictedEvalIntervalRing (hρ : ρ₁ ≤ ρ₂)
     [∀ j, Fact (0 < (Fin.cons (ρ₁ : ℝ)⁻¹ c : Fin (k + 1) → ℝ) j)]
     (ψ : IsRestricted.subring (R := A) (Fin.cons (ρ₁ : ℝ)⁻¹ c : Fin (k + 1) → ℝ) →+*
@@ -410,15 +424,16 @@ theorem eq_restrictedEvalIntervalRing (hρ : ρ₁ ≤ ρ₂)
   rw [restrictedEvalIntervalRing]
   exact eq_restrictedEval₂ _ _ _ _ ψ hψ hC (Fin.cases hU hT)
 
-/-- **The interval ring as a quotient of restricted series over the radius ring.** For `ρ₁ ≤ ρ₂`,
-the evaluation
+/-- *The interval ring as a quotient of restricted series over the radius ring.* For
+$`\rho_1 \le \rho_2`, the evaluation
 
-```text
+```
 A^{ρ₂}{T/c, U/ρ₁⁻¹} → B^{[ρ₁, ρ₂]}{T/c},    T ↦ T,  U ↦ p⁻¹,
 ```
 
-is surjective, so `B^{[ρ₁, ρ₂]}{T/c}` is a quotient of a ring of restricted power series over the
-radius ring `A^{ρ₂}` with one more variable. The left endpoint `ρ₁` is arbitrary. -/
+is surjective, so $`B^{[\rho_1, \rho_2]}\{T/c\}` is a quotient of a ring of restricted power series
+over the radius ring $`A^{\rho_2}` with one more variable. The left endpoint {lean}`ρ₁` is
+arbitrary. -/
 theorem restrictedEvalIntervalRing_surjective (hρ : ρ₁ ≤ ρ₂) :
     Function.Surjective (restrictedEvalIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ c hρ) := by
   have : ∀ j, Fact (0 < (Fin.cons (ρ₁ : ℝ)⁻¹ c : Fin (k + 1) → ℝ) j) :=

@@ -9,21 +9,28 @@ public import TauCeti.RingTheory.WittVector.Ramified.Basic
 public import Mathlib.RingTheory.WittVector.Basic
 
 import Mathlib.RingTheory.MvPolynomial.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison with p-typical Witt vectors
 
-When the uniformizer and residue cardinality both equal the prime `p`, the ramified
-structure polynomials are the base changes of Mathlib's `p`-typical structure polynomials.
+When the uniformizer and residue cardinality both equal the prime $`p`, the ramified
+structure polynomials are the base changes of Mathlib's $`p`-typical structure polynomials.
 Identifying the coordinates then gives a ghost-preserving ring equivalence on every coefficient
-algebra. The ramified Dwork criterion also specializes to the `p`-typical ghost map.
+algebra. The ramified Dwork criterion also specializes to the $`p`-typical ghost map.
 
 ## Main results
 
-* `TauCeti.ramifiedWittStructure_natCast_eq_map_wittStructureInt` compares structure polynomials.
-* `TauCeti.RamifiedWittVector.ringEquivWittVector` gives the coordinatewise ring equivalence.
-* `TauCeti.WittVector.mem_range_ghostMap_iff` gives Dwork's criterion for the `p`-typical ghost map.
-* `TauCeti.WittVector.ghostMap_injective` gives injectivity of the ghost map when `p` is regular.
+* {forward}`TauCeti.ramifiedWittStructure_natCast_eq_map_wittStructureInt` compares structure
+  polynomials.
+* {forward}`TauCeti.RamifiedWittVector.ringEquivWittVector` gives the coordinatewise ring
+  equivalence.
+* {forward}`TauCeti.WittVector.mem_range_ghostMap_iff` gives Dwork's criterion for the $`p`-typical
+  ghost map.
+* {forward}`TauCeti.WittVector.ghostMap_injective` gives injectivity of the ghost map when $`p` is
+  regular.
 -/
 
 public section
@@ -36,13 +43,14 @@ section Ghost
 
 variable {O : Type*} [CommRing O]
 
-/-- For `π = q = p` the ramified Witt polynomials are Mathlib's `p`-typical Witt polynomials. -/
+/-- For $`\pi = q = p` the ramified Witt polynomials are Mathlib's {lean}`p`-typical Witt
+polynomials. -/
 theorem ramifiedWittPolynomial_natCast_self (p n : ℕ) [Fact p.Prime] :
     ramifiedWittPolynomial (p : O) p n = wittPolynomial p O n := by
   simp [ramifiedWittPolynomial_def, wittPolynomial_eq_sum_C_mul_X_pow]
 
-/-- For `π = q = p`, the ramified ghost components of the coordinates of a `p`-typical Witt vector
-are its ghost components. -/
+/-- For $`\pi = q = p`, the ramified ghost components of the coordinates of a {lean}`p`-typical Witt
+vector are its ghost components. -/
 @[simp]
 theorem ramifiedGhost_natCast_self_coeff {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
     [Algebra O R] (x : _root_.WittVector p R) (n : ℕ) :
@@ -57,9 +65,9 @@ open _root_.WittVector
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A]
 
-/-- **Dwork's criterion** for `p`-typical Witt vectors: if `σ` is a ring endomorphism of `A`
-lifting the Frobenius modulo `p`, a sequence `y` is the ghost sequence of a Witt vector if and only
-if `y (n + 1) ≡ σ (y n)` modulo `p ^ (n + 1)` for every `n`. -/
+/-- *Dwork's criterion* for {lean}`p`-typical Witt vectors: if {lean}`σ` is a ring endomorphism of
+{lean}`A` lifting the Frobenius modulo {lean}`p`, a sequence {lean}`y` is the ghost sequence of a
+Witt vector if and only if $`y(n + 1) \equiv \sigma(y(n))` modulo $`p^{n + 1}` for every $`n`. -/
 theorem mem_range_ghostMap_iff (σ : A →+* A) (hσ : ∀ a, (p : A) ∣ σ a - a ^ p) (y : ℕ → A) :
     y ∈ Set.range (ghostMap : _root_.WittVector p A → ℕ → A) ↔
       ∀ n, (p : A) ^ (n + 1) ∣ y (n + 1) - σ (y n) := by
@@ -74,8 +82,8 @@ theorem mem_range_ghostMap_iff (σ : A →+* A) (hσ : ∀ a, (p : A) ∣ σ a -
     exact ⟨mk p x, funext fun n ↦ by
       rw [ghostMap_apply, ← ramifiedGhost_natCast_self_coeff (O := ℤ), coeff_mk, hx]⟩
 
-/-- If `p` is a nonzerodivisor of `A`, the ghost map of `p`-typical Witt vectors over `A` is
-injective. -/
+/-- If {lean}`p` is a nonzerodivisor of {lean}`A`, the ghost map of {lean}`p`-typical Witt vectors
+over {lean}`A` is injective. -/
 theorem ghostMap_injective (hp : (p : A) ∈ nonZeroDivisors A) :
     Function.Injective (ghostMap : _root_.WittVector p A → ℕ → A) := fun x y h ↦ by
   refine ext fun n ↦ congrFun (ramifiedGhost_injective (O := ℤ) (π := p) (q := p)
@@ -87,8 +95,8 @@ end WittVector
 variable {O : Type*} [CommRing O] [IsLocalRing O] [Finite (ResidueField O)]
   {ι : Type*}
 
-/-- When the uniformizer and residue cardinality are both `p`, the ramified structure
-polynomials of an integer polynomial are the base changes of Mathlib's `p`-typical ones. -/
+/-- When the uniformizer and residue cardinality are both {lean}`p`, the ramified structure
+polynomials of an integer polynomial are the base changes of Mathlib's {lean}`p`-typical ones. -/
 theorem ramifiedWittStructure_natCast_eq_map_wittStructureInt {p : ℕ} [Fact p.Prime]
     (hq : Nat.card (ResidueField O) = p) (hp : maximalIdeal O = Ideal.span {(p : O)})
     (hpreg : (p : O) ∈ nonZeroDivisors O) (Φ : MvPolynomial ι ℤ) (n : ℕ) :
@@ -116,8 +124,8 @@ private theorem aeval_ramifiedWittStructure_map_intCast (hq : Nat.card (ResidueF
   rw [ramifiedWittStructure_natCast_eq_map_wittStructureInt hq, ← algebraMap_int_eq,
     aeval_map_algebraMap]
 
-/-- For uniformizer `p` and residue cardinality `p`, identifying Witt coordinates gives a ring
-isomorphism with Mathlib's `p`-typical Witt vectors. -/
+/-- For uniformizer {lean}`p` and residue cardinality {lean}`p`, identifying Witt coordinates gives
+a ring isomorphism with Mathlib's {lean}`p`-typical Witt vectors. -/
 def ringEquivWittVector (hq : Nat.card (ResidueField O) = p) :
     RamifiedWittVector (p : O) A ≃+* _root_.WittVector p A where
   toFun x := _root_.WittVector.mk p x.coeff
@@ -151,7 +159,7 @@ theorem coeff_ringEquivWittVector_symm (hq : Nat.card (ResidueField O) = p)
     ((ringEquivWittVector hq).symm x : RamifiedWittVector (p : O) A).coeff n = x.coeff n :=
   (rfl)
 
-/-- The coordinate comparison intertwines the ramified and `p`-typical ghost homomorphisms. -/
+/-- The coordinate comparison intertwines the ramified and {lean}`p`-typical ghost homomorphisms. -/
 @[simp]
 theorem ghostComponent_ringEquivWittVector (hq : Nat.card (ResidueField O) = p)
     (x : RamifiedWittVector (p : O) A) (n : ℕ) :

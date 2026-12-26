@@ -8,48 +8,57 @@ module
 public import Mathlib.Analysis.Normed.Module.Basic
 public import TauCeti.InformationTheory.Hamming
 public import TauCeti.Statistics.Samples.EmpiricalCdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Breakdown points
 
-The finite-sample *replacement breakdown point* of an estimator `T : (Fin n → E) → F` at a sample
-`x` is the least fraction `m / n` of observations whose arbitrary replacement makes `T` unbounded:
+The finite-sample _replacement breakdown point_ of an estimator
+$`T : (\operatorname{Fin}(n) \to E) \to F` at a sample $`x` is the least fraction $`m / n` of
+observations whose arbitrary replacement makes $`T` unbounded:
 
-`breakdownPoint T x = ⨅ m ≤ n, ¬ IsBounded (T '' {y | hammingDist y x ≤ m}), m / n`,
+$`\operatorname{breakdownPoint}(T, x) = \inf \{\, m / n \mid m \le n,\ T(\{y \mid \operatorname{hammingDist}(y, x) \le m\}) \text{ not bounded} \,\}`,
 
-where the Hamming distance `hammingDist y x` counts the observations in which `y` differs from `x`,
+where the Hamming distance $`\operatorname{hammingDist}(y, x)` counts the observations in which $`y`
+differs from $`x`,
 
-and `⊤` when no number `m ≤ n` of replacements does, that is when `T` has bounded range. This is
-the case for a constant estimator and for `n = 0`.
+and $`\top` when no number $`m \le n` of replacements does, that is when $`T` has bounded range.
+This is the case for a constant estimator and for $`n = 0`.
 
-The sample mean has breakdown point `1 / n` at every sample of size `n`: one replaced
-observation moves it anywhere. The sample median of `2 m + 1` observations has breakdown point
-`(m + 1) / (2 m + 1)`: after at most `m` replacements at least `m + 1` original observations
-remain, so at most `m` observations lie below the original minimum or above the original
-maximum, and the median stays between these two; `m + 1` observations replaced by a large value
-`t` move the median to at least `t`.
+The sample mean has breakdown point $`1 / n` at every sample of size $`n`: one replaced
+observation moves it anywhere. The sample median of $`2 m + 1` observations has breakdown point
+$`(m + 1) / (2 m + 1)`: after at most $`m` replacements at least $`m + 1` original observations
+remain, so at most $`m` observations lie below the original minimum or above the original
+maximum, and the median stays between these two; $`m + 1` observations replaced by a large value
+$`t` move the median to at least $`t`.
 
 ## Main definitions
 
-* `TauCeti.breakdownPoint T x`: the replacement breakdown point of `T` at the sample `x`.
+* {forward}`TauCeti.breakdownPoint` applied to $`T` and $`x`: the replacement breakdown point of
+  $`T` at the sample $`x`.
 
 ## Main results
 
-* `TauCeti.breakdownPoint_le`, `TauCeti.le_breakdownPoint_iff`: the two bounds of the infimum.
-* `TauCeti.breakdownPoint_eq_div`: if `k` replacements make `T` unbounded and fewer do not,
-  the breakdown point is `k / n`.
-* `TauCeti.breakdownPoint_eq_top_iff`: the breakdown point is `⊤` exactly when `T` has bounded
-  range; `TauCeti.breakdownPoint_const`, `TauCeti.breakdownPoint_of_subsingleton`.
-* `TauCeti.breakdownPoint_eq_one_div`: if `T` is unbounded along the replacements of one
-  observation, the breakdown point is `1 / n`.
-* `TauCeti.breakdownPoint_smul_sum`, `TauCeti.breakdownPoint_sampleMean`: a nonzero multiple of
-  the sum of the observations, in particular the sample mean, has breakdown point `1 / n`.
-* `TauCeti.breakdownPoint_sampleMedian`: the median of `2 m + 1` real observations has breakdown
-  point `(m + 1) / (2 m + 1)`.
+* {forward}`TauCeti.breakdownPoint_le`, {forward}`TauCeti.le_breakdownPoint_iff`: the two bounds of
+  the infimum.
+* {forward}`TauCeti.breakdownPoint_eq_div`: if $`k` replacements make $`T` unbounded and fewer do
+  not, the breakdown point is $`k / n`.
+* {forward}`TauCeti.breakdownPoint_eq_top_iff`: the breakdown point is $`\top` exactly when $`T` has
+  bounded range; {forward}`TauCeti.breakdownPoint_const`,
+  {forward}`TauCeti.breakdownPoint_of_subsingleton`.
+* {forward}`TauCeti.breakdownPoint_eq_one_div`: if $`T` is unbounded along the replacements of one
+  observation, the breakdown point is $`1 / n`.
+* {forward}`TauCeti.breakdownPoint_smul_sum`, {forward}`TauCeti.breakdownPoint_sampleMean`: a
+  nonzero multiple of the sum of the observations, in particular the sample mean, has breakdown
+  point $`1 / n`.
+* {forward}`TauCeti.breakdownPoint_sampleMedian`: the median of $`2 m + 1` real observations has
+  breakdown point $`(m + 1) / (2 m + 1)`.
 
 ## References
 
-* J. Jurečková and P. K. Sen, *Robust Statistical Procedures: Asymptotics and Interrelations*,
+* J. Jurečková and P. K. Sen, _Robust Statistical Procedures: Asymptotics and Interrelations_,
   Wiley, 1996, (2.3.16), p. 26.
 -/
 
@@ -65,9 +74,9 @@ namespace TauCeti
 variable {E F : Type*} [Bornology F] {n : ℕ}
 
 open Classical in
-/-- The finite-sample **replacement breakdown point** of an estimator `T` at a sample `x`: the
-least fraction `m / n` of observations whose replacement can make `T` unbounded, and `⊤` when no
-number `m ≤ n` of replacements does (in particular for `n = 0`). -/
+/-- The finite-sample *replacement breakdown point* of an estimator {lean}`T` at a sample {lean}`x`:
+the least fraction $`m / n` of observations whose replacement can make {lean}`T` unbounded, and
+$`\top` when no number $`m \le n` of replacements does (in particular for $`n = 0`). -/
 def breakdownPoint (T : (Fin n → E) → F) (x : Fin n → E) : ℝ≥0∞ :=
   ⨅ (m : ℕ) (_ : m ≤ n) (_ : ¬ IsBounded (T '' {y | hammingDist y x ≤ m})), (m : ℝ≥0∞) / n
 
@@ -77,7 +86,8 @@ section DecidableEq
 
 variable [DecidableEq E]
 
-/-- The defining formula of `TauCeti.breakdownPoint`, for any decidable equality on `E`. -/
+/-- The defining formula of {name}`TauCeti.breakdownPoint`, for any decidable equality on {lean}`E`.
+-/
 theorem breakdownPoint_def (T : (Fin n → E) → F) (x : Fin n → E) :
     breakdownPoint T x =
       ⨅ (m : ℕ) (_ : m ≤ n) (_ : ¬ IsBounded (T '' {y | hammingDist y x ≤ m})),
@@ -85,7 +95,7 @@ theorem breakdownPoint_def (T : (Fin n → E) → F) (x : Fin n → E) :
   unfold breakdownPoint
   congr!
 
-/-- If `m` replacements make `T` unbounded, the breakdown point is at most `m / n`. -/
+/-- If {lean}`m` replacements make {lean}`T` unbounded, the breakdown point is at most $`m / n`. -/
 theorem breakdownPoint_le {m : ℕ} (h : ¬ IsBounded (T '' {y | hammingDist y x ≤ m})) :
     breakdownPoint T x ≤ m / n := by
   rw [breakdownPoint_def]
@@ -99,16 +109,16 @@ theorem breakdownPoint_le {m : ℕ} (h : ¬ IsBounded (T '' {y | hammingDist y x
     refine le_trans ?_ (ENNReal.div_le_div_right (Nat.cast_le.2 hm.le) _)
     exact iInf₂_le_of_le n le_rfl (iInf_le _ hn)
 
-/-- A lower bound for the breakdown point is a lower bound for every fraction `m / n` of
-replacements that make `T` unbounded. -/
+/-- A lower bound for the breakdown point is a lower bound for every fraction $`m / n` of
+replacements that make {lean}`T` unbounded. -/
 theorem le_breakdownPoint_iff {a : ℝ≥0∞} :
     a ≤ breakdownPoint T x ↔
       ∀ m ≤ n, ¬ IsBounded (T '' {y | hammingDist y x ≤ m}) → a ≤ m / n := by
   rw [breakdownPoint_def]
   simp only [le_iInf_iff]
 
-/-- If `k` replacements make `T` unbounded and fewer replacements do not, the breakdown point is
-`k / n`. -/
+/-- If {lean}`k` replacements make {lean}`T` unbounded and fewer replacements do not, the breakdown
+point is $`k / n`. -/
 theorem breakdownPoint_eq_div {k : ℕ}
     (hlt : ∀ m < k, IsBounded (T '' {y | hammingDist y x ≤ m}))
     (h : ¬ IsBounded (T '' {y | hammingDist y x ≤ k})) : breakdownPoint T x = k / n := by
@@ -117,7 +127,7 @@ theorem breakdownPoint_eq_div {k : ℕ}
 
 end DecidableEq
 
-/-- The breakdown point is `⊤` exactly when the estimator has bounded range. -/
+/-- The breakdown point is $`\top` exactly when the estimator has bounded range. -/
 @[simp] theorem breakdownPoint_eq_top_iff : breakdownPoint T x = ⊤ ↔ IsBounded (Set.range T) := by
   classical
   refine ⟨fun h ↦ ?_, fun h ↦ top_le_iff.1 (le_breakdownPoint_iff.2 fun m _ hm ↦
@@ -132,23 +142,23 @@ end DecidableEq
   · exact h0 h0'
   · exact ENNReal.natCast_ne_top n htop
 
-/-- A constant estimator has breakdown point `⊤`. -/
+/-- A constant estimator has breakdown point $`\top`. -/
 @[simp] theorem breakdownPoint_const (c : F) (x : Fin n → E) :
     breakdownPoint (fun _ : Fin n → E ↦ c) x = ⊤ :=
   breakdownPoint_eq_top_iff.2 (isBounded_singleton.subset Set.range_const_subset)
 
-/-- An estimator with values in a subsingleton has breakdown point `⊤`. -/
+/-- An estimator with values in a subsingleton has breakdown point $`\top`. -/
 @[simp] theorem breakdownPoint_of_subsingleton [Subsingleton F] (T : (Fin n → E) → F)
     (x : Fin n → E) : breakdownPoint T x = ⊤ :=
   breakdownPoint_eq_top_iff.2 Set.subsingleton_of_subsingleton.finite.isBounded
 
-/-- An estimator on samples of size `0` has breakdown point `⊤`. -/
+/-- An estimator on samples of size $`0` has breakdown point $`\top`. -/
 @[simp] theorem breakdownPoint_fin_zero (T : (Fin 0 → E) → F) (x : Fin 0 → E) :
     breakdownPoint T x = ⊤ :=
   breakdownPoint_eq_top_iff.2 (Set.subsingleton_range T).finite.isBounded
 
-/-- If `T` is unbounded along the replacements of the single observation `i` of the sample `x`,
-its breakdown point at `x` is `1 / n`. -/
+/-- If {lean}`T` is unbounded along the replacements of the single observation {lean}`i` of the
+sample {lean}`x`, its breakdown point at {lean}`x` is $`1 / n`. -/
 theorem breakdownPoint_eq_one_div (i : Fin n)
     (h : ¬ IsBounded (Set.range fun t ↦ T (Function.update x i t))) :
     breakdownPoint T x = 1 / n := by
@@ -164,7 +174,7 @@ theorem breakdownPoint_eq_one_div (i : Fin n)
       simpa only [Set.mem_ofPred_eq, hammingDist_comm] using hammingDist_update_le_one x i t)
 
 /-- A nonzero multiple of the sum of the observations, with values in a nontrivial normed space,
-has breakdown point `1 / n` at every sample (for `n = 0` both sides are `⊤`). -/
+has breakdown point $`1 / n` at every sample (for $`n = 0` both sides are $`\top`). -/
 theorem breakdownPoint_smul_sum {𝕜 V : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup V] [NormedSpace 𝕜 V] [Nontrivial V] {c : 𝕜} (hc : c ≠ 0)
     (x : Fin n → V) : breakdownPoint (fun z : Fin n → V ↦ c • ∑ i, z i) x = 1 / n := by
@@ -177,8 +187,8 @@ theorem breakdownPoint_smul_sum {𝕜 V : Type*} [NontriviallyNormedField 𝕜]
   refine breakdownPoint_eq_one_div ⟨0, hn⟩ fun hb ↦ NormedSpace.unbounded_univ 𝕜 V ?_
   rwa [hrange] at hb
 
-/-- **The breakdown point of the sample mean.** The mean of `n` real observations has breakdown
-point `1 / n` at every sample (for `n = 0` both sides are `⊤`). -/
+/-- *The breakdown point of the sample mean.* The mean of {lean}`n` real observations has breakdown
+point $`1 / n` at every sample (for $`n = 0` both sides are $`\top`). -/
 theorem breakdownPoint_sampleMean (x : Fin n → ℝ) :
     breakdownPoint (fun z : Fin n → ℝ ↦ (n : ℝ)⁻¹ * ∑ i, z i) x = 1 / n := by
   rcases n.eq_zero_or_pos with rfl | hn
@@ -186,8 +196,8 @@ theorem breakdownPoint_sampleMean (x : Fin n → ℝ) :
   · exact breakdownPoint_smul_sum (𝕜 := ℝ) (V := ℝ) (c := (n : ℝ)⁻¹)
       (inv_ne_zero (Nat.cast_ne_zero.2 hn.ne')) x
 
-/-- **The breakdown point of the sample median.** The median of `2 m + 1` real observations has
-breakdown point `(m + 1) / (2 m + 1)` at every sample. -/
+/-- *The breakdown point of the sample median.* The median of $`2 m + 1` real observations has
+breakdown point $`(m + 1) / (2 m + 1)` at every sample. -/
 theorem breakdownPoint_sampleMedian (m : ℕ) (x : Fin (2 * m + 1) → ℝ) :
     breakdownPoint (fun z : Fin (2 * m + 1) → ℝ ↦ sampleQuantile z (1 / 2)) x =
       ((m + 1 : ℕ) : ℝ≥0∞) / ((2 * m + 1 : ℕ) : ℝ≥0∞) := by

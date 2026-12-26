@@ -14,56 +14,62 @@ public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.Algebra.Order.Monoid.Unbundled.WithTop
 import TauCeti.Analysis.Normed.Ring.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real additive valuations attached to ultrametric norms and base-change comparisons
 
-For a multiplicative ultrametric seminorm with `‖1‖ = 1` and a base `b > 1`, `AddValuation.ofNorm`
-is the real additive valuation sending `x` to `-log_b ‖x‖ = -log ‖x‖ / log b` when `‖x‖ ≠ 0` and
-to `⊤` when `‖x‖ = 0`. At `b = exp 1` it takes the natural-logarithm form `-log ‖x‖` away from
-elements of norm zero (`AddValuation.ofNorm_exp_one_of_norm_ne_zero`). It reverses the order of
-the norm and recovers it through `‖x‖ = b ^ (-v x)`.
+For a multiplicative ultrametric seminorm with $`\|1\| = 1` and a base $`b > 1`,
+{forward}`AddValuation.ofNorm` is the real additive valuation sending $`x` to
+$`-\log_b \|x\| = -\log \|x\| / \log b` when $`\|x\| \ne 0` and to {lean}`(⊤ : WithTop ℝ)` when
+$`\|x\| = 0`. At $`b = \exp 1` it takes the natural-logarithm form $`-\log \|x\|` away from elements
+of norm zero ({forward}`AddValuation.ofNorm_exp_one_of_norm_ne_zero`). It reverses the order of the
+norm and recovers it through $`\|x\| = b^{-v x}`.
 
-Two real additive valuations recovering the same norm with specified bases greater
-than one differ by the ratio of the logarithms of those bases. The comparison includes
-zero, whose value remains infinity. In particular, fixing the base determines the
-additive valuation uniquely (`AddValuation.eq_of_norm_eq_rpow`,
-`AddValuation.eq_ofNorm_of_norm_eq_rpow`); no choice of scale is installed as a global instance.
-Under norm recovery, the sphere `‖x‖ = b ^ σ` is the level set `v x = -σ`
-(`AddValuation.norm_eq_rpow_iff`), the points of valuation at most `t` are those of norm at
-least `b ^ (-t)` (`AddValuation.le_coe_iff_rpow_neg_le_norm`), and the open unit ball is the set
-of positive valuation (`AddValuation.norm_lt_one_iff`). Hence a null family has only finitely
-many terms of valuation at most `t` (`AddValuation.finite_setOf_le_of_tendsto_zero`). A norm
+Two real additive valuations recovering the same norm with specified bases greater than one differ
+by the ratio of the logarithms of those bases. The comparison includes zero, whose value remains
+infinity. In particular, fixing the base determines the additive valuation uniquely
+({forward}`AddValuation.eq_of_norm_eq_rpow`, {forward}`AddValuation.eq_ofNorm_of_norm_eq_rpow`); no
+choice of scale is installed as a global instance. Under norm recovery, the sphere
+$`\|x\| = b^{\sigma}` is the level set $`v x = -\sigma` ({forward}`AddValuation.norm_eq_rpow_iff`),
+the points of valuation at most $`t` are those of norm at least $`b^{-t}`
+({forward}`AddValuation.le_coe_iff_rpow_neg_le_norm`), and the open unit ball is the set of positive
+valuation ({forward}`AddValuation.norm_lt_one_iff`). Hence a null family has only finitely many
+terms of valuation at most $`t` ({forward}`AddValuation.finite_setOf_le_of_tendsto_zero`). A norm
 recovered from an additive valuation with base at least one is ultrametric
-(`AddValuation.isUltrametricDist`).
+({forward}`AddValuation.isUltrametricDist`).
 
-On a discrete valuation ring `O` mapped into the closed unit ball, with a uniformiser of norm
-`b⁻¹`, the base-`b` valuation is the normalised valuation `IsDiscreteValuationRing.addVal O`
-(`AddValuation.ofNorm_map_eq_addVal`). This identifies the coefficient heights of a power series
-over the valuation ring of a discretely valued field with their normalised valuations.
+On a discrete valuation ring $`O` mapped into the closed unit ball, with a uniformiser of norm
+$`b^{-1}`, the base-$`b` valuation is the normalised valuation
+{name}`IsDiscreteValuationRing.addVal` of $`O` ({forward}`AddValuation.ofNorm_map_eq_addVal`). This
+identifies the coefficient heights of a power series over the valuation ring of a discretely valued
+field with their normalised valuations.
 
 ## Main definitions
 
-* `AddValuation.ofNorm`: the base-`b` real additive valuation `-Real.logb b ‖x‖` attached to a
-  multiplicative ultrametric seminorm with `‖1‖ = 1` and `1 < b`.
+* {forward}`AddValuation.ofNorm`: the base-$`b` real additive valuation
+  $`-\operatorname{logb}(b, \|x\|)` attached to a multiplicative ultrametric seminorm with
+  $`\|1\| = 1` and $`1 < b`.
 
 ## Main results
 
-* `AddValuation.eq_div_of_map_pow_eq_coe`: the finite valuation of a positive power determines
-  the valuation of its base.
-* `AddValuation.ofNorm_eq_coe_iff` and `AddValuation.norm_eq_rpow_neg_ofNorm`: norm recovery
-  `ofNorm b hb x = t ↔ ‖x‖ = b ^ (-t)`.
-* `AddValuation.ofNorm_le_ofNorm_iff`, `AddValuation.coe_le_ofNorm_iff`, and
-  `AddValuation.coe_lt_ofNorm_iff`: order reversal and ball descriptions.
-* `AddValuation.eq_of_norm_eq_rpow` and `AddValuation.eq_ofNorm_of_norm_eq_rpow`: uniqueness of
-  the real additive valuation recovering a norm at a fixed base `b > 1`.
-* `AddValuation.eq_map_of_norm_eq_rpow` and `AddValuation.ofNorm_eq_map_ofNorm`: changing base
-  from `b` to `b'` scales values by `Real.log b / Real.log b'`.
-* `AddValuation.ofNorm_map_eq_addVal`: at the base `‖π‖⁻¹` of a uniformiser `π`, the restriction
-  to a discrete valuation ring is its normalised valuation.
-* `AddValuation.ofNorm_algebraMap`, `AddValuation.comap_ofNorm`, and
-  `AddValuation.ofNorm_algebraMap_eq`: scalar restriction of `AddValuation.ofNorm` along a normed
-  algebra map.
+* {forward}`AddValuation.eq_div_of_map_pow_eq_coe`: the finite valuation of a positive power
+  determines the valuation of its base.
+* {forward}`AddValuation.ofNorm_eq_coe_iff` and {forward}`AddValuation.norm_eq_rpow_neg_ofNorm`:
+  norm recovery $`\operatorname{ofNorm}(b, hb, x) = t \iff \|x\| = b^{-t}`.
+* {forward}`AddValuation.ofNorm_le_ofNorm_iff`, {forward}`AddValuation.coe_le_ofNorm_iff`, and
+  {forward}`AddValuation.coe_lt_ofNorm_iff`: order reversal and ball descriptions.
+* {forward}`AddValuation.eq_of_norm_eq_rpow` and {forward}`AddValuation.eq_ofNorm_of_norm_eq_rpow`:
+  uniqueness of the real additive valuation recovering a norm at a fixed base $`b > 1`.
+* {forward}`AddValuation.eq_map_of_norm_eq_rpow` and {forward}`AddValuation.ofNorm_eq_map_ofNorm`:
+  changing base from $`b` to $`b'` scales values by {forward_lean}`Real.log b / Real.log b'`.
+* {forward}`AddValuation.ofNorm_map_eq_addVal`: at the base $`\|\pi\|^{-1}` of a uniformiser $`\pi`,
+  the restriction to a discrete valuation ring is its normalised valuation.
+* {forward}`AddValuation.ofNorm_algebraMap`, {forward}`AddValuation.comap_ofNorm`, and
+  {forward}`AddValuation.ofNorm_algebraMap_eq`: scalar restriction of {forward}`AddValuation.ofNorm`
+  along a normed algebra map.
 -/
 
 public section
@@ -112,8 +118,8 @@ theorem eq_of_norm_eq_rpow (v w : AddValuation K (WithTop ℝ))
   rw [hid, WithTop.map_id] at h
   exact h
 
-/-- Under norm recovery with base `b > 1`, the points of norm `b ^ σ` are exactly those of
-valuation `-σ`. Zero lies on neither side. -/
+/-- Under norm recovery with base $`b > 1`, the points of norm $`b^{\sigma}` are exactly those of
+valuation $`-\sigma`. Zero lies on neither side. -/
 theorem norm_eq_rpow_iff (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {x : K} {σ : ℝ} :
     ‖x‖ = b ^ σ ↔ v x = ((-σ : ℝ) : WithTop ℝ) := by
@@ -124,7 +130,7 @@ theorem norm_eq_rpow_iff (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < 
     ← WithTop.coe_untop₀_of_ne_top (v.ne_top_iff.mpr hx), WithTop.coe_eq_coe,
     WithTop.untop₀_coe, neg_eq_iff_eq_neg]
 
-/-- Under norm recovery with base `b > 1`, the points of norm less than one are exactly those of
+/-- Under norm recovery with base $`b > 1`, the points of norm less than one are exactly those of
 positive valuation, zero included. -/
 theorem norm_lt_one_iff (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {x : K} : ‖x‖ < 1 ↔ 0 < v x := by
@@ -133,8 +139,8 @@ theorem norm_lt_one_iff (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b
   rw [hv x hx, ← Real.rpow_zero b, Real.rpow_lt_rpow_left_iff hb, neg_lt_zero,
     ← WithTop.coe_untop₀_of_ne_top (v.ne_top_iff.mpr hx), WithTop.coe_pos, WithTop.untop₀_coe]
 
-/-- Under norm recovery with base `b > 1`, the points of valuation at most `t` are exactly those of
-norm at least `b ^ (-t)`. Zero lies on neither side. -/
+/-- Under norm recovery with base $`b > 1`, the points of valuation at most {lean}`t` are exactly
+those of norm at least $`b^{-t}`. Zero lies on neither side. -/
 theorem le_coe_iff_rpow_neg_le_norm (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {x : K} {t : ℝ} :
     v x ≤ t ↔ b ^ (-t) ≤ ‖x‖ := by
@@ -145,8 +151,8 @@ theorem le_coe_iff_rpow_neg_le_norm (v : AddValuation K (WithTop ℝ)) {b : ℝ}
     ← WithTop.coe_untop₀_of_ne_top (v.ne_top_iff.mpr hx), WithTop.coe_le_coe, WithTop.untop₀_coe]
 
 open Filter Topology in
-/-- Under norm recovery with base `b > 1`, only finitely many terms of a family tending to zero
-along the cofinite filter have valuation at most `t`. -/
+/-- Under norm recovery with base $`b > 1`, only finitely many terms of a family tending to zero
+along the cofinite filter have valuation at most {lean}`t`. -/
 theorem finite_setOf_le_of_tendsto_zero (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) {ι : Type*} {d : ι → K}
     (hd : Tendsto d cofinite (𝓝 0)) (t : ℝ) : {i | v (d i) ≤ t}.Finite := by
@@ -155,8 +161,8 @@ theorem finite_setOf_le_of_tendsto_zero (v : AddValuation K (WithTop ℝ)) {b : 
     (gt_mem_nhds hpos))).subset fun i hi ↦ ?_
   simpa [v.le_coe_iff_rpow_neg_le_norm hb hv] using hi
 
-/-- A norm that is given by an additive valuation, `‖x‖ = b ^ (-v x)` for `x ≠ 0` with `1 ≤ b`, is
-ultrametric. -/
+/-- A norm that is given by an additive valuation, $`\|x\| = b^{-v x}` for $`x \ne 0` with
+$`1 \le b`, is ultrametric. -/
 theorem isUltrametricDist (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 ≤ b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) : IsUltrametricDist K := by
   refine IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm fun x y => ?_
@@ -184,7 +190,7 @@ section SeminormedRing
 variable {R : Type*} [SeminormedRing R]
 
 open scoped Classical in
-/-- Auxiliary function `-log_b ‖x‖` with `⊤` at elements of norm zero. -/
+/-- Auxiliary function $`-\log_b \|x\|` with {lean}`(⊤ : WithTop ℝ)` at elements of norm zero. -/
 private noncomputable def negLogbNorm (b : ℝ) (x : R) : WithTop ℝ :=
   if ‖x‖ = 0 then ⊤ else ((-Real.logb b ‖x‖ : ℝ) : WithTop ℝ)
 
@@ -226,20 +232,20 @@ private theorem negLogbNorm_mul [NormMulClass R] (b : ℝ) (x y : R) :
 
 variable [IsUltrametricDist R] [NormMulClass R] [NormOneClass R]
 
-/-- The **base-`b` real additive valuation** `-log_b ‖x‖ = -log ‖x‖ / log b` attached to a
-multiplicative ultrametric seminorm with `‖1‖ = 1` and `1 < b`, taking the value `⊤` on elements
-of norm zero. -/
+/-- The *base-{lean}`b` real additive valuation* $`-\log_b \|x\| = -\log \|x\| / \log b` attached to
+a multiplicative ultrametric seminorm with $`\|1\| = 1` and $`1 < b`, taking the value
+{lean}`(⊤ : WithTop ℝ)` on elements of norm zero. -/
 noncomputable def ofNorm (b : ℝ) (hb : 1 < b) : AddValuation R (WithTop ℝ) :=
   AddValuation.of (negLogbNorm b) (negLogbNorm_of_norm_eq_zero b norm_zero)
     (by simp [negLogbNorm]) (min_le_negLogbNorm_add hb) (negLogbNorm_mul b)
 
-/-- Explicit `if`-expression for `AddValuation.ofNorm`. -/
+/-- Explicit {tactic}`if`-expression for {name}`AddValuation.ofNorm`. -/
 theorem ofNorm_apply {b : ℝ} (hb : 1 < b) (x : R) [Decidable (‖x‖ = 0)] :
     ofNorm b hb x = if ‖x‖ = 0 then ⊤ else ((-Real.logb b ‖x‖ : ℝ) : WithTop ℝ) := by
   rw [ofNorm, AddValuation.of_apply, negLogbNorm]
   congr
 
-/-- `AddValuation.ofNorm` is `⊤` precisely on elements of norm zero. -/
+/-- {name}`AddValuation.ofNorm` is {lean}`(⊤ : WithTop ℝ)` precisely on elements of norm zero. -/
 @[simp]
 theorem ofNorm_eq_top_iff {b : ℝ} (hb : 1 < b) {x : R} :
     ofNorm b hb x = ⊤ ↔ ‖x‖ = 0 := by
@@ -251,14 +257,14 @@ private theorem ofNorm_of_norm_eq_zero {b : ℝ} (hb : 1 < b) {x : R} (hx : ‖x
     ofNorm b hb x = ⊤ :=
   (ofNorm_eq_top_iff hb).2 hx
 
-/-- On an element of nonzero norm, `AddValuation.ofNorm` equals `-Real.logb b ‖x‖`. -/
+/-- On an element of nonzero norm, {name}`AddValuation.ofNorm` equals {lean}`-Real.logb b ‖x‖`. -/
 theorem ofNorm_of_norm_ne_zero {b : ℝ} (hb : 1 < b) {x : R} (hx : ‖x‖ ≠ 0) :
     ofNorm b hb x = ((-Real.logb b ‖x‖ : ℝ) : WithTop ℝ) := by
   classical
   simp [ofNorm_apply, hx]
 
-/-- `WithTop.untop₀` of `AddValuation.ofNorm b hb x` is `-Real.logb b ‖x‖` for every `x`,
-including elements of norm zero where both sides vanish. -/
+/-- {name}`WithTop.untop₀` of {lean}`AddValuation.ofNorm b hb x` is {lean}`-Real.logb b ‖x‖` for
+every {lean}`x`, including elements of norm zero where both sides vanish. -/
 @[simp]
 theorem untop₀_ofNorm {b : ℝ} (hb : 1 < b) (x : R) :
     (ofNorm b hb x).untop₀ = -Real.logb b ‖x‖ := by
@@ -266,20 +272,21 @@ theorem untop₀_ofNorm {b : ℝ} (hb : 1 < b) (x : R) :
   · simp [ofNorm_of_norm_eq_zero hb hx, hx]
   · rw [ofNorm_of_norm_ne_zero hb hx, WithTop.untop₀_coe]
 
-/-- At base `Real.exp 1`, `AddValuation.ofNorm` equals `-Real.log ‖x‖` on elements of nonzero
-norm. -/
+/-- At base {lean}`Real.exp 1`, {name}`AddValuation.ofNorm` equals {lean}`-Real.log ‖x‖` on elements
+of nonzero norm. -/
 theorem ofNorm_exp_one_of_norm_ne_zero {x : R} (hx : ‖x‖ ≠ 0) :
     ofNorm (Real.exp 1) (Real.one_lt_exp_iff.2 zero_lt_one) x =
       ((-Real.log ‖x‖ : ℝ) : WithTop ℝ) := by
   rw [ofNorm_of_norm_ne_zero _ hx, Real.logb, Real.log_exp, div_one]
 
-/-- At base `Real.exp 1`, `WithTop.untop₀` of `AddValuation.ofNorm` is `-Real.log ‖x‖`. -/
+/-- At base {lean}`Real.exp 1`, {name}`WithTop.untop₀` of {name}`AddValuation.ofNorm` is
+{lean}`-Real.log ‖x‖`. -/
 theorem untop₀_ofNorm_exp_one (x : R) :
     (ofNorm (Real.exp 1) (Real.one_lt_exp_iff.2 zero_lt_one) x).untop₀ = -Real.log ‖x‖ := by
   rw [untop₀_ofNorm, Real.logb, Real.log_exp, div_one]
 
-/-- **Norm recovery**: `ofNorm b hb x` equals the finite value `t` if and only if
-`‖x‖ = b ^ (-t)`. -/
+/-- *Norm recovery*: {lean}`ofNorm b hb x` equals the finite value {lean}`t` if and only if
+$`\|x\| = b^{-t}`. -/
 theorem ofNorm_eq_coe_iff {b : ℝ} (hb : 1 < b) {x : R} {t : ℝ} :
     ofNorm b hb x = t ↔ ‖x‖ = b ^ (-t) := by
   have hb0 : 0 < b := zero_lt_one.trans hb
@@ -288,24 +295,25 @@ theorem ofNorm_eq_coe_iff {b : ℝ} (hb : 1 < b) {x : R} {t : ℝ} :
   · rw [ofNorm_of_norm_ne_zero hb hx, WithTop.coe_eq_coe, neg_eq_iff_eq_neg,
       Real.logb_eq_iff_rpow_eq hb0 hb.ne' ((norm_nonneg x).lt_of_ne' hx), eq_comm]
 
-/-- Every element of nonzero norm recovers its norm as `b ^ (-(ofNorm b hb x).untop₀)`. -/
+/-- Every element of nonzero norm recovers its norm as {lean}`b ^ (-(ofNorm b hb x).untop₀)`. -/
 theorem norm_eq_rpow_neg_ofNorm {b : ℝ} (hb : 1 < b) {x : R} (hx : ‖x‖ ≠ 0) :
     ‖x‖ = b ^ (-(ofNorm b hb x).untop₀) :=
   (ofNorm_eq_coe_iff hb).1
     (WithTop.coe_untop₀_of_ne_top ((ofNorm_eq_top_iff hb).not.2 hx)).symm
 
-/-- `AddValuation.ofNorm` reverses the order of the norm. -/
+/-- {name}`AddValuation.ofNorm` reverses the order of the norm. -/
 theorem ofNorm_le_ofNorm_iff {b : ℝ} (hb : 1 < b) {x y : R} :
     ofNorm b hb x ≤ ofNorm b hb y ↔ ‖y‖ ≤ ‖x‖ := by
   rw [ofNorm, AddValuation.of_apply, AddValuation.of_apply]
   exact negLogbNorm_le_negLogbNorm_iff hb
 
-/-- `AddValuation.ofNorm` strictly reverses the order of the norm. -/
+/-- {name}`AddValuation.ofNorm` strictly reverses the order of the norm. -/
 theorem ofNorm_lt_ofNorm_iff {b : ℝ} (hb : 1 < b) {x y : R} :
     ofNorm b hb x < ofNorm b hb y ↔ ‖y‖ < ‖x‖ := by
   rw [lt_iff_not_ge, ofNorm_le_ofNorm_iff hb, not_le]
 
-/-- `ofNorm b hb x` is at least `t` if and only if `x` lies in the closed ball `‖x‖ ≤ b ^ (-t)`. -/
+/-- {lean}`ofNorm b hb x` is at least {lean}`t` if and only if {lean}`x` lies in the closed ball
+$`\|x\| \le b^{-t}`. -/
 theorem coe_le_ofNorm_iff {b : ℝ} (hb : 1 < b) {x : R} {t : ℝ} :
     (t : WithTop ℝ) ≤ ofNorm b hb x ↔ ‖x‖ ≤ b ^ (-t) := by
   have hb0 : 0 < b := zero_lt_one.trans hb
@@ -314,7 +322,7 @@ theorem coe_le_ofNorm_iff {b : ℝ} (hb : 1 < b) {x : R} {t : ℝ} :
   · rw [ofNorm_of_norm_ne_zero hb hx, WithTop.coe_le_coe, le_neg,
       Real.logb_le_iff_le_rpow hb ((norm_nonneg x).lt_of_ne' hx)]
 
-/-- `ofNorm b hb x` is at most `t` if and only if `b ^ (-t) ≤ ‖x‖`. -/
+/-- {lean}`ofNorm b hb x` is at most {lean}`t` if and only if $`b^{-t} \le \|x\|`. -/
 theorem ofNorm_le_coe_iff {b : ℝ} (hb : 1 < b) {x : R} {t : ℝ} :
     ofNorm b hb x ≤ t ↔ b ^ (-t) ≤ ‖x‖ := by
   have hb0 : 0 < b := zero_lt_one.trans hb
@@ -323,20 +331,22 @@ theorem ofNorm_le_coe_iff {b : ℝ} (hb : 1 < b) {x : R} {t : ℝ} :
   · rw [ofNorm_of_norm_ne_zero hb hx, WithTop.coe_le_coe, neg_le,
       Real.le_logb_iff_rpow_le hb ((norm_nonneg x).lt_of_ne' hx)]
 
-/-- `ofNorm b hb x` exceeds `t` if and only if `x` lies in the open ball `‖x‖ < b ^ (-t)`. -/
+/-- {lean}`ofNorm b hb x` exceeds {lean}`t` if and only if {lean}`x` lies in the open ball
+$`\|x\| < b^{-t}`. -/
 theorem coe_lt_ofNorm_iff {b : ℝ} (hb : 1 < b) {x : R} {t : ℝ} :
     (t : WithTop ℝ) < ofNorm b hb x ↔ ‖x‖ < b ^ (-t) := by
   rw [lt_iff_not_ge, ofNorm_le_coe_iff hb, not_le]
 
-/-- Elements of equal norm in any two rings have the same `AddValuation.ofNorm` at base `b`. -/
+/-- Elements of equal norm in any two rings have the same {name}`AddValuation.ofNorm` at base
+{lean}`b`. -/
 theorem ofNorm_eq_of_norm_eq {S : Type*} [SeminormedRing S] [IsUltrametricDist S]
     [NormMulClass S] [NormOneClass S] {b : ℝ} (hb : 1 < b) {x : R} {y : S} (h : ‖x‖ = ‖y‖) :
     ofNorm b hb x = ofNorm b hb y := by
   classical
   simp only [ofNorm_apply, h]
 
-/-- Changing the base from `b` to `b'` scales `AddValuation.ofNorm` by
-`Real.log b / Real.log b'`. -/
+/-- Changing the base from {lean}`b` to {lean}`b'` scales {name}`AddValuation.ofNorm` by
+{lean}`Real.log b / Real.log b'`. -/
 theorem ofNorm_eq_map_ofNorm {b b' : ℝ} (hb : 1 < b) (hb' : 1 < b') (x : R) :
     ofNorm b' hb' x = WithTop.map (fun t ↦ (Real.log b / Real.log b') * t) (ofNorm b hb x) := by
   by_cases hx : ‖x‖ = 0
@@ -346,11 +356,12 @@ theorem ofNorm_eq_map_ofNorm {b b' : ℝ} (hb : 1 < b) (hb' : 1 < b') (x : R) :
   have hlog : Real.log b ≠ 0 := (Real.log_pos hb).ne'
   field_simp [hlog]
 
-/-- **Comparison with a discrete valuation ring.** Let `φ : O →+* R` map a discrete valuation ring
-into the closed unit ball and an irreducible `π` to an element of norm `b⁻¹`, as for the inclusion
-of the valuation ring of a discretely valued field with `b = ‖π‖⁻¹`. Then `AddValuation.ofNorm b`
-restricts along `φ` to the normalised valuation `IsDiscreteValuationRing.addVal O`, with its
-values in `ℕ∞` read in `WithTop ℝ`. -/
+/-- *Comparison with a discrete valuation ring.* Let {lean}`φ : O →+* R` map a discrete valuation
+ring into the closed unit ball and an irreducible {lean}`π` to an element of norm $`b^{-1}`, as for
+the inclusion of the valuation ring of a discretely valued field with $`b = \|\pi\|^{-1}`. Then
+{name}`AddValuation.ofNorm` at base {lean}`b` restricts along {lean}`φ` to the normalised valuation
+{lean}`IsDiscreteValuationRing.addVal O`, with its values in {lean}`ℕ∞` read in {lean}`WithTop ℝ`.
+-/
 theorem ofNorm_map_eq_addVal {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
     (φ : O →+* R) (hφ : ∀ a, ‖φ a‖ ≤ 1) {b : ℝ} (hb : 1 < b) {π : O} (hπ : Irreducible π)
     (hπb : ‖φ π‖ = b⁻¹) (a : O) :
@@ -374,20 +385,21 @@ section NormedRing
 
 variable {R : Type*} [NormedRing R] [IsUltrametricDist R] [NormMulClass R] [NormOneClass R]
 
-/-- On a nonzero element of a normed ring, `AddValuation.ofNorm` equals `-Real.logb b ‖x‖`. -/
+/-- On a nonzero element of a normed ring, {name}`AddValuation.ofNorm` equals
+{lean}`-Real.logb b ‖x‖`. -/
 theorem ofNorm_of_ne_zero {b : ℝ} (hb : 1 < b) {x : R} (hx : x ≠ 0) :
     ofNorm b hb x = ((-Real.logb b ‖x‖ : ℝ) : WithTop ℝ) :=
   ofNorm_of_norm_ne_zero hb (norm_ne_zero_iff.2 hx)
 
-/-- On a nonzero element of a normed ring, `‖x‖ = b ^ (-(ofNorm b hb x).untop₀)`. -/
+/-- On a nonzero element of a normed ring, {lean}`‖x‖ = b ^ (-(ofNorm b hb x).untop₀)`. -/
 theorem norm_eq_rpow_neg_ofNorm_of_ne_zero {b : ℝ} (hb : 1 < b) {x : R} (hx : x ≠ 0) :
     ‖x‖ = b ^ (-(ofNorm b hb x).untop₀) :=
   norm_eq_rpow_neg_ofNorm hb (norm_ne_zero_iff.2 hx)
 
 end NormedRing
 
-/-- A real additive valuation on a normed division ring recovering the norm with base `b > 1`
-equals `AddValuation.ofNorm b hb`. -/
+/-- A real additive valuation on a normed division ring recovering the norm with base $`b > 1`
+equals {lean}`AddValuation.ofNorm (R := K) b hb`. -/
 theorem eq_ofNorm_of_norm_eq_rpow {K : Type*} [NormedDivisionRing K] [IsUltrametricDist K]
     (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) : v = ofNorm b hb :=
@@ -398,23 +410,23 @@ section NormedAlgebra
 variable {K A : Type*} [NormedField K]
   [SeminormedRing A] [IsUltrametricDist A] [NormMulClass A] [NormOneClass A] [NormedAlgebra K A]
 
-/-- On a normed `K`-algebra `A` with multiplicative ultrametric seminorm and `‖1‖ = 1`,
-`AddValuation.ofNorm` restricts on `K` to `AddValuation.ofNorm`. -/
+/-- On a normed {lean}`K`-algebra {lean}`A` with multiplicative ultrametric seminorm and
+$`\|1\| = 1`, {name}`AddValuation.ofNorm` restricts on {lean}`K` to {name}`AddValuation.ofNorm`. -/
 @[simp]
 theorem ofNorm_algebraMap [IsUltrametricDist K] {b : ℝ} (hb : 1 < b) (c : K) :
     ofNorm (R := A) b hb (algebraMap K A c) = ofNorm b hb c :=
   ofNorm_eq_of_norm_eq hb (norm_algebraMap' A c)
 
-/-- Pulling `AddValuation.ofNorm` on a normed `K`-algebra `A` back to `K` gives
-`AddValuation.ofNorm` on `K`. -/
+/-- Pulling {name}`AddValuation.ofNorm` on a normed {lean}`K`-algebra {lean}`A` back to {lean}`K`
+gives {name}`AddValuation.ofNorm` on {lean}`K`. -/
 @[simp]
 theorem comap_ofNorm [IsUltrametricDist K] {b : ℝ} (hb : 1 < b) :
     (ofNorm (R := A) b hb).comap (algebraMap K A) = ofNorm b hb :=
   AddValuation.ext (ofNorm_algebraMap hb)
 
-/-- On a normed `K`-algebra `A` with multiplicative ultrametric seminorm and `‖1‖ = 1`,
-`AddValuation.ofNorm` restricts on `K` to any real additive valuation `v` recovering the norm of
-`K` at base `b`. -/
+/-- On a normed {lean}`K`-algebra {lean}`A` with multiplicative ultrametric seminorm and
+$`\|1\| = 1`, {name}`AddValuation.ofNorm` restricts on {lean}`K` to any real additive valuation
+{lean}`v` recovering the norm of {lean}`K` at base {lean}`b`. -/
 theorem ofNorm_algebraMap_eq (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) (c : K) :
     ofNorm (R := A) b hb (algebraMap K A c) = v c := by

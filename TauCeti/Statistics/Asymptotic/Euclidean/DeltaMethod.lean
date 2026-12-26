@@ -11,37 +11,41 @@ public import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.IsLittleO
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.Slutsky
 import TauCeti.MeasureTheory.Function.TendstoInDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The delta method
 
-Let `Tᵢ` be statistics with values in a normed space `E`, defined on probability spaces that may
-vary with `i`, and let `rᵢ` be scalar rates with `‖rᵢ‖ → ∞` and `rᵢ (Tᵢ - θ) → Z` in distribution.
-If `g : E → F` has Fréchet derivative `D` at `θ`, then `rᵢ (g(Tᵢ) - g(θ)) → D Z` in distribution,
-and the linearization error `rᵢ (g(Tᵢ) - g(θ)) - D (rᵢ (Tᵢ - θ))` tends to `0` in probability.
-Differentiability is only assumed at the point `θ`, and neither `E` nor `F` is assumed separable
-or complete.
+Let $`T_i` be statistics with values in a normed space $`E`, defined on probability spaces that may
+vary with $`i`, and let $`r_i` be scalar rates with $`\|r_i\| \to \infty` and
+$`r_i (T_i - \theta) \to Z` in distribution. If $`g : E \to F` has Fréchet derivative $`D` at
+$`\theta`, then $`r_i (g(T_i) - g(\theta)) \to D Z` in distribution, and the linearization error
+$`r_i (g(T_i) - g(\theta)) - D (r_i (T_i - \theta))` tends to $`0` in probability. Differentiability
+is only assumed at the point $`\theta`, and neither $`E` nor $`F` is assumed separable or complete.
 
-A family that converges in distribution is bounded in probability, so the rescaled remainder of
-the first-order expansion of `g` at `θ` vanishes in probability
-(`TauCeti.tendstoInProbability_pow_smul_of_isLittleO`); the linear term converges by the continuous
-mapping theorem, and Slutsky's lemma on varying spaces
-(`MeasureTheory.TendstoInDistribution.of_tendstoInProbability_dist`) concludes. When `D = 0` the
-limit is the constant `0`, and the second-order delta method
-(`TauCeti.tendstoInDistribution_second_order_delta_method`) treats the rate `rᵢ²`.
+A family that converges in distribution is bounded in probability, so the rescaled remainder of the
+first-order expansion of $`g` at $`\theta` vanishes in probability
+({name}`TauCeti.tendstoInProbability_pow_smul_of_isLittleO`); the linear term converges by the
+continuous mapping theorem, and Slutsky's lemma on varying spaces
+({name}`MeasureTheory.TendstoInDistribution.of_tendstoInProbability_dist`) concludes. When $`D = 0`
+the limit is the constant $`0`, and the second-order delta method
+({name (scope := "TauCeti.Statistics.Asymptotic.Euclidean.SecondOrderDeltaMethod")}`TauCeti.tendstoInDistribution_second_order_delta_method`)
+treats the rate $`r_i^2`.
 
 ## Main results
 
-* `HasFDerivAt.tendstoInProbability_smul_sub_sub`: the linearization error tends to `0` in
+* {forward}`HasFDerivAt.tendstoInProbability_smul_sub_sub`: the linearization error tends to $`0` in
   probability, for deviations bounded in probability along any filter.
-* `HasFDerivAt.tendstoInDistribution_smul_sub`: the delta method for rates `‖rᵢ‖ → ∞` along any
-  filter, on varying probability spaces.
-* `TauCeti.tendstoInDistribution_delta_method`: both conclusions at the rate `√n` on one
-  probability space.
+* {forward}`HasFDerivAt.tendstoInDistribution_smul_sub`: the delta method for rates
+  $`\|r_i\| \to \infty` along any filter, on varying probability spaces.
+* {forward}`TauCeti.tendstoInDistribution_delta_method`: both conclusions at the rate $`\sqrt{n}` on
+  one probability space.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Theorem 3.1,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Theorem 3.1,
   p. 26.
 -/
 
@@ -57,10 +61,12 @@ variable {ι 𝕜 E F : Type*} {Ω : ι → Type*} [∀ i, MeasurableSpace (Ω i
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   {g : E → F} {D : E →L[𝕜] F} {θ : E} {r : ι → 𝕜} {T : ∀ i, Ω i → E}
 
-/-- **Linearization in probability.** Let `g` have derivative `D` at `θ`, let `‖rᵢ‖ → ∞`, and let
-the rescaled deviations `rᵢ (Tᵢ - θ)` be bounded in probability: for every `γ > 0` some radius `R`
-has `μᵢ {‖rᵢ (Tᵢ - θ)‖ ≥ R} ≤ γ` eventually. Then
-`rᵢ (g(Tᵢ) - g(θ)) - D (rᵢ (Tᵢ - θ)) → 0` in probability. No measurability is required. -/
+/-- *Linearization in probability.* Let {lean}`g` have derivative {lean}`D` at {lean}`θ`, let
+$`\|r_i\| \to \infty`, and let the rescaled deviations $`r_i (T_i - \theta)` be bounded in
+probability: for every $`\gamma > 0` some radius $`R` has
+$`\mu_i \{\|r_i (T_i - \theta)\| \ge R\} \le \gamma` eventually. Then
+$`r_i (g(T_i) - g(\theta)) - D (r_i (T_i - \theta)) \to 0` in probability. No measurability is
+required. -/
 theorem HasFDerivAt.tendstoInProbability_smul_sub_sub (hg : HasFDerivAt g D θ)
     (hr : Tendsto (fun i ↦ ‖r i‖) l atTop)
     (hbdd : ∀ γ : ℝ≥0∞, 0 < γ → ∃ R : ℝ≥0, ∀ᶠ i in l, μ i {ω | R ≤ ‖r i • (T i ω - θ)‖₊} ≤ γ) :
@@ -71,9 +77,10 @@ theorem HasFDerivAt.tendstoInProbability_smul_sub_sub (hg : HasFDerivAt g D θ)
   simpa only [pow_one, smul_sub, map_sub, map_smul] using
     tendstoInProbability_pow_smul_of_isLittleO hr hφ hbdd
 
-/-- **The delta method.** Let `rᵢ (Tᵢ - θ) → Z` in distribution along any filter, on probability
-spaces that may vary with `i`, where `‖rᵢ‖ → ∞`. If `g` has derivative `D` at `θ`, and every
-`g(Tᵢ)` is almost everywhere measurable, then `rᵢ (g(Tᵢ) - g(θ)) → D Z` in distribution. -/
+/-- *The delta method.* Let $`r_i (T_i - \theta) \to Z` in distribution along any filter, on
+probability spaces that may vary with $`i`, where $`\|r_i\| \to \infty`. If {lean}`g` has derivative
+{lean}`D` at {lean}`θ`, and every $`g(T_i)` is almost everywhere measurable, then
+$`r_i (g(T_i) - g(\theta)) \to D Z` in distribution. -/
 theorem HasFDerivAt.tendstoInDistribution_smul_sub [∀ i, IsProbabilityMeasure (μ i)]
     {Ω' : Type*} [MeasurableSpace Ω'] {μ' : Measure Ω'} [IsProbabilityMeasure μ']
     [MeasurableSpace E] [OpensMeasurableSpace E] [MeasurableSpace F] [BorelSpace F]
@@ -92,10 +99,11 @@ end General
 
 namespace TauCeti
 
-/-- **The delta method at rate `√n`.** Let `√n (Tₙ - θ) → Z` in distribution, and let `g` have
-derivative `D` at `θ`, with every `g(Tₙ)` almost everywhere measurable. Then
-`√n (g(Tₙ) - g(θ)) → D Z` in distribution, and the linearization error
-`√n (g(Tₙ) - g(θ)) - D (√n (Tₙ - θ))` tends to `0` in probability. -/
+/-- *The delta method at rate $`\sqrt{n}`.* Let $`\sqrt{n} (T_n - \theta) \to Z` in distribution,
+and let {lean}`g` have derivative {lean}`D` at {lean}`θ`, with every $`g(T_n)` almost everywhere
+measurable. Then $`\sqrt{n} (g(T_n) - g(\theta)) \to D Z` in distribution, and the linearization
+error $`\sqrt{n} (g(T_n) - g(\theta)) - D (\sqrt{n} (T_n - \theta))` tends to $`0` in probability.
+-/
 theorem tendstoInDistribution_delta_method {Ω Ω' E F : Type*} [MeasurableSpace Ω]
     [MeasurableSpace Ω'] [SeminormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E]
     [OpensMeasurableSpace E] [SeminormedAddCommGroup F] [NormedSpace ℝ F] [MeasurableSpace F]

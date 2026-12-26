@@ -10,81 +10,89 @@ public import TauCeti.RingTheory.Huber.LocalizationTopology.Plus
 public import TauCeti.RingTheory.WittVector.Window.Subring
 import TauCeti.RingTheory.Huber.OpenIdeal
 import TauCeti.Topology.Algebra.UniformRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rational localisation of `𝕎 O` at a window is the interval ring `B^I`
+# The rational localisation of $`\mathbb{W} O` at a window is the interval ring $`B^I`
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, and let `ϖ ∈ O` be a pseudouniformiser, `0 < v(ϖ) < 1`. Give `𝕎 O` its
-`(p, [ϖ])`-adic topology. For nonnegative rationals `q = a / b` and `q' = a' / b'` in lowest
-terms, the window `{q ≤ κ ≤ q'}` of the Fargues–Fontaine curve is cut out by the inequalities
-`v([ϖ]) ^ b ≤ v(p) ^ a` and `v(p) ^ a' ≤ v([ϖ]) ^ b'`. Over the denominator `s` below, these are
-the conditions `v(t) ≤ v(s)` for the numerators `t ∈ T`:
+Let $`O` be the ring of integers of a valuation $`v` with values in $`\mathbb{R}_{\ge 0}` on a field
+$`K`, perfect of characteristic $`p`, and let $`\varpi \in O` be a pseudouniformiser,
+$`0 < v(\varpi) < 1`. Give $`\mathbb{W} O` its $`(p, [\varpi])`-adic topology. For nonnegative
+rationals $`q = a / b` and $`q' = a' / b'` in lowest terms, the window $`\{q \le \kappa \le q'\}` of
+the Fargues–Fontaine curve is cut out by the inequalities $`v([\varpi])^b \le v(p)^a` and
+$`v(p)^{a'} \le v([\varpi])^{b'}`. Over the denominator $`s` below, these are the conditions
+$`v(t) \le v(s)` for the numerators $`t \in T`:
 
-```text
+```
 T = {[ϖ] ^ (b + b'), p ^ (a + a')},      s = p ^ a [ϖ] ^ b'
 ```
 
-(`TauCeti.WittVector.windowNumerators`, `TauCeti.WittVector.windowDenominator`), whose fractions
-are `[ϖ] ^ b / p ^ a` and `p ^ a' / [ϖ] ^ b'`. Wedhorn's topological localisation `𝕎 O(T/s)` puts
-on `𝕎 O[1/s]` the topology with ring of definition
-`D = 𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']` (`TauCeti.WittVector.windowSubring`) and ideal of
-definition `(p, [ϖ]) D`.
+({forward}`TauCeti.WittVector.windowNumerators`, {forward}`TauCeti.WittVector.windowDenominator`),
+whose fractions are $`[\varpi]^b / p^a` and $`p^{a'} / [\varpi]^{b'}`. Wedhorn's topological
+localisation $`\mathbb{W} O(T/s)` puts on $`\mathbb{W} O[1/s]` the topology with ring of definition
+$`D = \mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]`
+({name}`TauCeti.WittVector.windowSubring`) and ideal of definition $`(p, [\varpi]) D`.
 
-When `q ≠ 0`, the ring `𝕎 O[1/s]` is the localisation of `𝕎 O` away from `p [ϖ]`, which also
-carries the interval norm `λ_I = max(λ_{ρ₁}, λ_{ρ₂})`
-(`TauCeti.WittVector.IntervalLocalization`). For the radii of the window,
-`ρ₁ = v(ϖ) ^ (1 / q)` and `ρ₂ = v(ϖ) ^ (1 / q')`, the two topologies agree. Consequently the
-completion `𝕎 O⟨T/s⟩` is the interval ring `B^I`, as topological rings and compatibly with the
-maps from `𝕎 O`. With plus ring `A⁺ = 𝕎 O`, this isomorphism carries the plus ring `A_U⁺` of the
-rational localisation onto `B^{I,+}`, so it is an isomorphism of Huber pairs.
+When $`q \ne 0`, the ring $`\mathbb{W} O[1/s]` is the localisation of $`\mathbb{W} O` away from
+$`p [\varpi]`, which also carries the interval norm
+$`\lambda_I = \max(\lambda_{\rho_1}, \lambda_{\rho_2})`
+({name}`TauCeti.WittVector.IntervalLocalization`). For the radii of the window,
+$`\rho_1 = v(\varpi)^{1 / q}` and $`\rho_2 = v(\varpi)^{1 / q'}`, the two topologies agree.
+Consequently the completion $`\mathbb{W} O\langle T/s\rangle` is the interval ring $`B^I`, as
+topological rings and compatibly with the maps from $`\mathbb{W} O`. With plus ring
+$`A^+ = \mathbb{W} O`, this isomorphism carries the plus ring $`A_U^+` of the rational localisation
+onto $`B^{I,+}`, so it is an isomorphism of Huber pairs.
 
 ## Proof outline
 
 The localisation topology is at least as fine as the norm topology by the universal property of
-`𝕎 O(T/s)`: the map `𝕎 O → 𝕎 O[1/s]` is continuous for the norm, because the Gauss valuations
-are continuous for the `(p, [ϖ])`-adic topology, and the two fractions are power-bounded for the
-norm, because `D` is bounded. Conversely the `n`-th basic neighbourhood `(p, [ϖ]) ^ n D` of the
-localisation topology contains `[ϖ] ^ n D`, the image of the norm-open subring `D` under
-multiplication by the unit `[ϖ] ^ n`.
+$`\mathbb{W} O(T/s)`: the map $`\mathbb{W} O \to \mathbb{W} O[1/s]` is continuous for the norm,
+because the Gauss valuations are continuous for the $`(p, [\varpi])`-adic topology, and the two
+fractions are power-bounded for the norm, because $`D` is bounded. Conversely the $`n`-th basic
+neighbourhood $`(p, [\varpi])^n D` of the localisation topology contains $`[\varpi]^n D`, the image
+of the norm-open subring $`D` under multiplication by the unit $`[\varpi]^n`.
 
 ## Main definitions
 
-* `TauCeti.WittVector.windowNumerators`, `TauCeti.WittVector.windowDenominator` : the
-  numerators `T` and denominator `s` attached to the window.
-* `TauCeti.WittVector.completionLocRingEquivIntervalRing` : the ring isomorphism
-  `𝕎 O⟨T/s⟩ ≃+* B^I`.
+* {forward}`TauCeti.WittVector.windowNumerators`, {forward}`TauCeti.WittVector.windowDenominator` :
+  the numerators $`T` and denominator $`s` attached to the window.
+* {forward}`TauCeti.WittVector.completionLocRingEquivIntervalRing` : the ring isomorphism
+  $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I`.
 
 ## Main results
 
-* `TauCeti.WittVector.isLocalization_away_windowDenominator` : for `q ≠ 0`, a localisation away
-  from `p [ϖ]` is a localisation away from `s`.
-* `TauCeti.WittVector.divBy_teichmuller_pow_windowDenominator` and
-  `TauCeti.WittVector.divBy_natCast_pow_windowDenominator` : the fractions of the presentation are
-  `[ϖ] ^ b / p ^ a` and `p ^ a' / [ϖ] ^ b'`.
-* `TauCeti.WittVector.locSubring_windowNumerators` : the ring of definition `𝕎 O[T/s]` of the
-  presentation is the window subring; `TauCeti.WittVector.adjoin_top_windowNumerators` is the same
-  for the ring `A⁺[T/s]` with `A⁺ = 𝕎 O`.
-* `TauCeti.WittVector.isOpen_span_windowNumerators` and
-  `TauCeti.WittVector.hasDenominatorPower_windowNumerators` : the numerators span an open ideal, so
-  the presentation satisfies the standing hypothesis of the localisation topology, for every pair
-  of definition.
-* `TauCeti.WittVector.locTopology_windowNumerators` : the localisation topology of the window is
-  the interval-norm topology.
-* `TauCeti.WittVector.locUniformSpace_windowNumerators` : the same for the uniformities.
-* `TauCeti.WittVector.continuous_completionLocRingEquivIntervalRing` and its `symm` counterpart :
-  the isomorphism `𝕎 O⟨T/s⟩ ≃+* B^I` is a homeomorphism.
-* `TauCeti.WittVector.completionLocRingEquivIntervalRing_coe` and
-  `TauCeti.WittVector.completionLocRingEquivIntervalRing_toCompletionLoc` : it is the identity on
-  `𝕎 O[1/(p [ϖ])]`, hence compatible with the maps from `𝕎 O`.
-* `TauCeti.WittVector.map_completedPlusSubring_windowNumerators` : it carries the plus ring `A_U⁺`
-  of the window, for `A⁺ = 𝕎 O`, onto `B^{I,+}`.
+* {forward}`TauCeti.WittVector.isLocalization_away_windowDenominator` : for $`q \ne 0`, a
+  localisation away from $`p [\varpi]` is a localisation away from $`s`.
+* {forward}`TauCeti.WittVector.divBy_teichmuller_pow_windowDenominator` and
+  {forward}`TauCeti.WittVector.divBy_natCast_pow_windowDenominator` : the fractions of the
+  presentation are $`[\varpi]^b / p^a` and $`p^{a'} / [\varpi]^{b'}`.
+* {forward}`TauCeti.WittVector.locSubring_windowNumerators` : the ring of definition
+  $`\mathbb{W} O[T/s]` of the presentation is the window subring;
+  {forward}`TauCeti.WittVector.adjoin_top_windowNumerators` is the same for the ring $`A^+[T/s]`
+  with $`A^+ = \mathbb{W} O`.
+* {forward}`TauCeti.WittVector.isOpen_span_windowNumerators` and
+  {forward}`TauCeti.WittVector.hasDenominatorPower_windowNumerators` : the numerators span an open
+  ideal, so the presentation satisfies the standing hypothesis of the localisation topology, for
+  every pair of definition.
+* {forward}`TauCeti.WittVector.locTopology_windowNumerators` : the localisation topology of the
+  window is the interval-norm topology.
+* {forward}`TauCeti.WittVector.locUniformSpace_windowNumerators` : the same for the uniformities.
+* {forward}`TauCeti.WittVector.continuous_completionLocRingEquivIntervalRing` and its {name}`symm`
+  counterpart : the isomorphism $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` is a
+  homeomorphism.
+* {forward}`TauCeti.WittVector.completionLocRingEquivIntervalRing_coe` and
+  {forward}`TauCeti.WittVector.completionLocRingEquivIntervalRing_toCompletionLoc` : it is the
+  identity on $`\mathbb{W} O[1/(p [\varpi])]`, hence compatible with the maps from $`\mathbb{W} O`.
+* {forward}`TauCeti.WittVector.map_completedPlusSubring_windowNumerators` : it carries the plus ring
+  $`A_U^+` of the window, for $`A^+ = \mathbb{W} O`, onto $`B^{I,+}`.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017,
-  §3.1, for the interval rings `B^I` and the windows.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition and
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017,
+  §3.1, for the interval rings $`B^I` and the windows.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition and
   Definition 5.51, and §8.1 for the plus ring of a rational localisation.
 -/
 
@@ -105,13 +113,14 @@ local notation "𝕎" => _root_.WittVector p
 section Presentation
 
 variable (p ϖ) in
-/-- **The numerators `{[ϖ] ^ (b + b'), p ^ (a + a')}` of the window `{q ≤ κ ≤ q'}`**, for
-`q = a / b` and `q' = a' / b'` in lowest terms. Over `windowDenominator p ϖ q q' = p ^ a [ϖ] ^ b'`
-they give the fractions `[ϖ] ^ b / p ^ a` and `p ^ a' / [ϖ] ^ b'`. -/
+/-- *The numerators $`\{[\varpi]^{b + b'}, p^{a + a'}\}` of the window $`\{q \le \kappa \le q'\}`*,
+for $`q = a / b` and $`q' = a' / b'` in lowest terms. Over
+$`\operatorname{windowDenominator}(p, \varpi, q, q') = p^a [\varpi]^{b'}` they give the fractions
+$`[\varpi]^b / p^a` and $`p^{a'} / [\varpi]^{b'}`. -/
 noncomputable def windowNumerators (q q' : ℚ≥0) : Finset (𝕎 O) :=
   open scoped Classical in {teichmuller p ϖ ^ (q.den + q'.den), (p : 𝕎 O) ^ (q.num + q'.num)}
 
-/-- The numerators of a window are `[ϖ] ^ (b + b')` and `p ^ (a + a')`. -/
+/-- The numerators of a window are $`[\varpi]^{b + b'}` and $`p^{a + a'}`. -/
 @[simp]
 theorem mem_windowNumerators_iff {t : 𝕎 O} :
     t ∈ windowNumerators p ϖ q q' ↔
@@ -119,12 +128,12 @@ theorem mem_windowNumerators_iff {t : 𝕎 O} :
   simp [windowNumerators]
 
 variable (p ϖ) in
-/-- **The denominator `p ^ a [ϖ] ^ b'` of the window `{q ≤ κ ≤ q'}`**, for `q = a / b` and
-`q' = a' / b'` in lowest terms. -/
+/-- *The denominator $`p^a [\varpi]^{b'}` of the window $`\{q \le \kappa \le q'\}`*, for
+$`q = a / b` and $`q' = a' / b'` in lowest terms. -/
 noncomputable def windowDenominator (q q' : ℚ≥0) : 𝕎 O :=
   (p : 𝕎 O) ^ q.num * teichmuller p ϖ ^ q'.den
 
-/-- The denominator of a window is `p ^ a [ϖ] ^ b'`. -/
+/-- The denominator of a window is $`p^a [\varpi]^{b'}`. -/
 theorem windowDenominator_def :
     windowDenominator p ϖ q q' = (p : 𝕎 O) ^ q.num * teichmuller p ϖ ^ q'.den :=
   (rfl)
@@ -133,8 +142,8 @@ variable {B : Type*} [CommRing B] [Algebra (_root_.WittVector p O) B]
   [IsLocalization.Away ((p : _root_.WittVector p O) * teichmuller p ϖ) B]
 
 variable (B) in
-/-- **A localisation away from `p [ϖ]` is a localisation away from `p ^ a [ϖ] ^ b'`**, if
-`q = a / b ≠ 0`: the two elements have the same radical, since `a ≥ 1` and `b' ≥ 1`. -/
+/-- *A localisation away from $`p [\varpi]` is a localisation away from $`p^a [\varpi]^{b'}`*, if
+$`q = a / b \ne 0`: the two elements have the same radical, since $`a \ge 1` and $`b' \ge 1`. -/
 theorem isLocalization_away_windowDenominator (hq : q ≠ 0) :
     IsLocalization.Away (windowDenominator p ϖ q q') B := by
   obtain ⟨a, ha⟩ := Nat.exists_eq_add_one.mpr (NNRat.num_pos.mpr (pos_iff_ne_zero.mpr hq))
@@ -152,8 +161,8 @@ theorem isLocalization_away_windowDenominator (hq : q ≠ 0) :
 
 variable [IsLocalization.Away (windowDenominator p ϖ q q') B]
 
-/-- Over the denominator `p ^ a [ϖ] ^ b'`, the numerator `[ϖ] ^ (b + b')` gives the fraction
-`[ϖ] ^ b / p ^ a`. -/
+/-- Over the denominator $`p^a [\varpi]^{b'}`, the numerator $`[\varpi]^{b + b'}` gives the fraction
+$`[\varpi]^b / p^a`. -/
 @[simp]
 theorem divBy_teichmuller_pow_windowDenominator :
     (divBy (teichmuller p ϖ ^ (q.den + q'.den)) (windowDenominator p ϖ q q') : B) =
@@ -165,8 +174,8 @@ theorem divBy_teichmuller_pow_windowDenominator :
   linear_combination (-algebraMap (𝕎 O) B (teichmuller p ϖ ^ q'.den)) *
     radiusLowerFrac_mul_algebraMap (p := p) (ϖ := ϖ) (B := B) q
 
-/-- Over the denominator `p ^ a [ϖ] ^ b'`, the numerator `p ^ (a + a')` gives the fraction
-`p ^ a' / [ϖ] ^ b'`. -/
+/-- Over the denominator $`p^a [\varpi]^{b'}`, the numerator $`p^{a + a'}` gives the fraction
+$`p^{a'} / [\varpi]^{b'}`. -/
 @[simp]
 theorem divBy_natCast_pow_windowDenominator :
     (divBy ((p : 𝕎 O) ^ (q.num + q'.num)) (windowDenominator p ϖ q q') : B) =
@@ -177,9 +186,10 @@ theorem divBy_natCast_pow_windowDenominator :
   linear_combination (-algebraMap (𝕎 O) B ((p : 𝕎 O) ^ q.num)) *
     radiusUpperFrac_mul_algebraMap (p := p) (ϖ := ϖ) (B := B) q'
 
-/-- **The ring of definition of the window presentation is the window subring**: for a pair of
-definition with ring of definition all of `𝕎 O`, the subring `𝕎 O[T/s]` generated by the fractions
-of the presentation is `𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']`. -/
+/-- *The ring of definition of the window presentation is the window subring*: for a pair of
+definition with ring of definition all of $`\mathbb{W} O`, the subring $`\mathbb{W} O[T/s]`
+generated by the fractions of the presentation is
+$`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]`. -/
 theorem locSubring_windowNumerators [TopologicalSpace (𝕎 O)] (P : PairOfDefinition (𝕎 O))
     (hP : P.ringOfDefinition = ⊤) :
     P.locSubring (windowNumerators p ϖ q q') (windowDenominator p ϖ q q') B =
@@ -199,11 +209,11 @@ theorem locSubring_windowNumerators [TopologicalSpace (𝕎 O)] (P : PairOfDefin
     exact P.divBy_mem_locSubring _ (windowDenominator p ϖ q q') _
       (mem_windowNumerators_iff.mpr (.inr rfl))
 
-/-- **The ring `A⁺[T/s]` of the window presentation is the window subring**, for the plus ring
-`A⁺ = 𝕎 O`: the subring generated over `𝕎 O` by the fractions of the presentation is
-`𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']`. This is the ring whose integral closure the plus ring
-`A_U⁺` of the rational localisation completes
-(`TauCeti.Huber.PairOfDefinition.completedPlusSubring`). -/
+/-- *The ring $`A^+[T/s]` of the window presentation is the window subring*, for the plus ring
+$`A^+ = \mathbb{W} O`: the subring generated over $`\mathbb{W} O` by the fractions of the
+presentation is $`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]`. This is the ring whose
+integral closure the plus ring $`A_U^+` of the rational localisation completes
+({name}`TauCeti.Huber.PairOfDefinition.completedPlusSubring`). -/
 theorem adjoin_top_windowNumerators :
     (Algebra.adjoin (⊤ : Subring (𝕎 O)) (Set.range fun t : windowNumerators p ϖ q q' ↦
       (divBy (t : 𝕎 O) (windowDenominator p ϖ q q') : B))).toSubring =
@@ -222,8 +232,8 @@ theorem adjoin_top_windowNumerators :
       · exact ⟨⟨_, mem_windowNumerators_iff.mpr (.inr rfl)⟩,
           divBy_natCast_pow_windowDenominator (q := q)⟩
 
-/-- **The numerators of a window span an open ideal** for the `(p, [ϖ])`-adic topology: its
-radical contains `p` and `[ϖ]`. -/
+/-- *The numerators of a window span an open ideal* for the $`(p, [\varpi])`-adic topology: its
+radical contains {lean}`p` and $`[\varpi]`. -/
 theorem isOpen_span_windowNumerators [TopologicalSpace (𝕎 O)] [IsTopologicalRing (𝕎 O)]
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ})) :
     IsOpen (Ideal.span (windowNumerators p ϖ q q' : Set (𝕎 O)) : Set (𝕎 O)) := by
@@ -240,9 +250,9 @@ theorem isOpen_span_windowNumerators [TopologicalSpace (𝕎 O)] [IsTopologicalR
       (hmem (mem_windowNumerators_iff.mpr (.inl rfl))))⟩
 
 omit [IsLocalization.Away ((p : _root_.WittVector p O) * teichmuller p ϖ) B] in
-/-- **The window presentation satisfies the standing hypothesis** of the localisation topology,
-for every pair of definition of the `(p, [ϖ])`-adic topology: its numerators span an open ideal
-(`isOpen_span_windowNumerators`). -/
+/-- *The window presentation satisfies the standing hypothesis* of the localisation topology, for
+every pair of definition of the $`(p, [\varpi])`-adic topology: its numerators span an open ideal
+({name}`isOpen_span_windowNumerators`). -/
 theorem hasDenominatorPower_windowNumerators [TopologicalSpace (𝕎 O)] [IsTopologicalRing (𝕎 O)]
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ})) (P : PairOfDefinition (𝕎 O)) :
     P.HasDenominatorPower (windowNumerators p ϖ q q') (windowDenominator p ϖ q q') B :=
@@ -260,8 +270,9 @@ variable {K : Type*} [Field K] [Algebra O K] {v : Valuation K ℝ≥0} [CharP O 
 
 local notation "L" => IntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂
 
-/-- The `n`-th basic neighbourhood `(p, [ϖ]) ^ n D` of the localisation topology of the window is a
-neighbourhood of `0` for the interval norm: it contains `[ϖ] ^ n D`, and `D` is open. -/
+/-- The {lean}`n`-th basic neighbourhood $`(p, [\varpi])^n D` of the localisation topology of the
+window is a neighbourhood of $`0` for the interval norm: it contains $`[\varpi]^n D`, and $`D` is
+open. -/
 private theorem locIdealImage_mem_nhds [TopologicalSpace (𝕎 O)]
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ}))
     [IsLocalization.Away (windowDenominator p ϖ q q') L]
@@ -290,13 +301,14 @@ private theorem locIdealImage_mem_nhds [TopologicalSpace (𝕎 O)]
     map_pow, ← hu, ← mul_assoc, ← Units.val_pow_eq_pow_val, ← Units.val_mul, mul_inv_cancel,
     Units.val_one, one_mul, inv_pow]
 
-/-- **The localisation topology of a window is the interval-norm topology.** Let `𝕎 O` carry the
-`(p, [ϖ])`-adic topology, with any pair of definition `P`, and let `q = a / b` and `q' = a' / b'`
-in lowest terms with radii `ρ₁ ^ a = v(ϖ) ^ b`, `ρ₂ ^ a' = v(ϖ) ^ b'` and `ρ₁ ≤ ρ₂`. Then on
-`𝕎 O[1/(p [ϖ])]`, which is also a localisation away from `p ^ a [ϖ] ^ b'`
-(`isLocalization_away_windowDenominator`, as `q ≠ 0`), Wedhorn's localisation topology for the
-numerators `{[ϖ] ^ (b + b'), p ^ (a + a')}` and denominator `p ^ a [ϖ] ^ b'` is the topology of the
-interval norm `λ_I = max(λ_{ρ₁}, λ_{ρ₂})`. -/
+/-- *The localisation topology of a window is the interval-norm topology.* Let $`\mathbb{W} O` carry
+the $`(p, [\varpi])`-adic topology, with any pair of definition {lean}`P`, and let $`q = a / b` and
+$`q' = a' / b'` in lowest terms with radii $`\rho_1^a = v(\varpi)^b`,
+$`\rho_2^{a'} = v(\varpi)^{b'}` and $`\rho_1 \le \rho_2`. Then on $`\mathbb{W} O[1/(p [\varpi])]`,
+which is also a localisation away from $`p^a [\varpi]^{b'}`
+({name}`isLocalization_away_windowDenominator`, as $`q \ne 0`), Wedhorn's localisation topology for
+the numerators $`\{[\varpi]^{b + b'}, p^{a + a'}\}` and denominator $`p^a [\varpi]^{b'}` is the
+topology of the interval norm $`\lambda_I = \max(\lambda_{\rho_1}, \lambda_{\rho_2})`. -/
 theorem locTopology_windowNumerators [TopologicalSpace (𝕎 O)] [IsTopologicalRing (𝕎 O)]
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ})) (P : PairOfDefinition (𝕎 O))
     [IsLocalization.Away (windowDenominator p ϖ q q') L]
@@ -334,8 +346,8 @@ theorem locTopology_windowNumerators [TopologicalSpace (𝕎 O)] [IsTopologicalR
   exact (P₀.hasBasis_nhds_zero_locTopology _ _ L hden₀).ge_iff.mpr fun n _ ↦
     locIdealImage_mem_nhds hv hϖ hϖ' hρ₁ hρ₂ hI h₁.le h₂.ge hq' n
 
-/-- **The localisation uniformity of a window is the interval-norm uniformity**, under the
-hypotheses of `locTopology_windowNumerators`: both are uniform additive group structures, and
+/-- *The localisation uniformity of a window is the interval-norm uniformity*, under the
+hypotheses of {name}`locTopology_windowNumerators`: both are uniform additive group structures, and
 their topologies agree. -/
 theorem locUniformSpace_windowNumerators [TopologicalSpace (𝕎 O)] [IsTopologicalRing (𝕎 O)]
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ})) (P : PairOfDefinition (𝕎 O))
@@ -349,8 +361,8 @@ theorem locUniformSpace_windowNumerators [TopologicalSpace (𝕎 O)] [IsTopologi
     rw [P.locUniformSpace_toTopologicalSpace,
       locTopology_windowNumerators hv hϖ hϖ' hρ₁ hρ₂ hI P hden h₁ h₂ h₁₂]
 
-/-- The identity of `𝕎 O[1/(p [ϖ])]` is continuous from the localisation topology of the window
-to the interval-norm topology, and back. -/
+/-- The identity of $`\mathbb{W} O[1/(p [\varpi])]` is continuous from the localisation topology of
+the window to the interval-norm topology, and back. -/
 private theorem continuous_id_locUniformSpace [TopologicalSpace (𝕎 O)] [IsTopologicalRing (𝕎 O)]
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ})) (P : PairOfDefinition (𝕎 O))
     [IsLocalization.Away (windowDenominator p ϖ q q') L]
@@ -366,12 +378,13 @@ private theorem continuous_id_locUniformSpace [TopologicalSpace (𝕎 O)] [IsTop
   rw [locUniformSpace_windowNumerators hv hϖ hϖ' hρ₁ hρ₂ hI P hden h₁ h₂ h₁₂]
   exact ⟨continuous_id, continuous_id⟩
 
-/-- **The completed coordinate ring of a window is the interval ring**: under the hypotheses of
-`locTopology_windowNumerators`, the completion `𝕎 O⟨T/s⟩` of the localisation of `𝕎 O` at the
-window presentation is isomorphic to `B^I`. The isomorphism is the identity of
-`𝕎 O[1/(p [ϖ])]` on the dense subrings; it is a homeomorphism
-(`continuous_completionLocRingEquivIntervalRing` and its `symm` counterpart) and is compatible with
-the maps from `𝕎 O` (`completionLocRingEquivIntervalRing_toCompletionLoc`). -/
+/-- *The completed coordinate ring of a window is the interval ring*: under the hypotheses of
+{name}`locTopology_windowNumerators`, the completion $`\mathbb{W} O\langle T/s\rangle` of the
+localisation of $`\mathbb{W} O` at the window presentation is isomorphic to $`B^I`. The isomorphism
+is the identity of $`\mathbb{W} O[1/(p [\varpi])]` on the dense subrings; it is a homeomorphism
+({forward}`continuous_completionLocRingEquivIntervalRing` and its {name}`symm` counterpart) and is
+compatible with the maps from $`\mathbb{W} O`
+({forward}`completionLocRingEquivIntervalRing_toCompletionLoc`). -/
 noncomputable def completionLocRingEquivIntervalRing [TopologicalSpace (𝕎 O)]
     [IsTopologicalRing (𝕎 O)] (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ}))
     (P : PairOfDefinition (𝕎 O)) [IsLocalization.Away (windowDenominator p ϖ q q') L]
@@ -388,7 +401,7 @@ noncomputable def completionLocRingEquivIntervalRing [TopologicalSpace (𝕎 O)]
     (continuous_id_locUniformSpace hv hϖ hϖ' hρ₁ hρ₂ hI P hden h₁ h₂ h₁₂).1
     (continuous_id_locUniformSpace hv hϖ hϖ' hρ₁ hρ₂ hI P hden h₁ h₂ h₁₂).2
 
-/-- The isomorphism `𝕎 O⟨T/s⟩ ≃+* B^I` is continuous. -/
+/-- The isomorphism $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` is continuous. -/
 theorem continuous_completionLocRingEquivIntervalRing [TopologicalSpace (𝕎 O)]
     [IsTopologicalRing (𝕎 O)] (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ}))
     (P : PairOfDefinition (𝕎 O)) [IsLocalization.Away (windowDenominator p ϖ q q') L]
@@ -403,7 +416,8 @@ theorem continuous_completionLocRingEquivIntervalRing [TopologicalSpace (𝕎 O)
     (P.isTopologicalRing_locUniformSpace _ _ L hden)
     (P.isUniformAddGroup_locUniformSpace _ _ L hden) _ _ _ _ (RingEquiv.refl L) _ _
 
-/-- The inverse of the isomorphism `𝕎 O⟨T/s⟩ ≃+* B^I` is continuous. -/
+/-- The inverse of the isomorphism $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` is continuous.
+-/
 theorem continuous_completionLocRingEquivIntervalRing_symm [TopologicalSpace (𝕎 O)]
     [IsTopologicalRing (𝕎 O)] (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ}))
     (P : PairOfDefinition (𝕎 O)) [IsLocalization.Away (windowDenominator p ϖ q q') L]
@@ -418,8 +432,9 @@ theorem continuous_completionLocRingEquivIntervalRing_symm [TopologicalSpace (�
     (P.isTopologicalRing_locUniformSpace _ _ L hden)
     (P.isUniformAddGroup_locUniformSpace _ _ L hden) _ _ _ _ (RingEquiv.refl L) _ _
 
-/-- **The isomorphism `𝕎 O⟨T/s⟩ ≃+* B^I` is the identity on `𝕎 O[1/(p [ϖ])]`**: it sends the image
-of `x` in the completion for the localisation topology to the image of `x` in `B^I`. -/
+/-- *The isomorphism $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` is the identity on
+$`\mathbb{W} O[1/(p [\varpi])]`*: it sends the image of {lean}`x` in the completion for the
+localisation topology to the image of {lean}`x` in $`B^I`. -/
 @[simp]
 theorem completionLocRingEquivIntervalRing_coe [TopologicalSpace (𝕎 O)]
     [IsTopologicalRing (𝕎 O)] (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ}))
@@ -437,8 +452,9 @@ theorem completionLocRingEquivIntervalRing_coe [TopologicalSpace (𝕎 O)]
     (P.isUniformAddGroup_locUniformSpace _ _ L hden) L _ _ _ _ (RingHom.id L)
     (continuous_id_locUniformSpace hv hϖ hϖ' hρ₁ hρ₂ hI P hden h₁ h₂ h₁₂).1 x
 
-/-- **The isomorphism `𝕎 O⟨T/s⟩ ≃+* B^I` is compatible with the maps from `𝕎 O`**: it carries the
-structure map `𝕎 O → 𝕎 O⟨T/s⟩` to the map `𝕎 O → B^I`. -/
+/-- *The isomorphism $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` is compatible with the maps
+from $`\mathbb{W} O`*: it carries the structure map
+$`\mathbb{W} O \to \mathbb{W} O\langle T/s\rangle` to the map $`\mathbb{W} O \to B^I`. -/
 theorem completionLocRingEquivIntervalRing_toCompletionLoc [TopologicalSpace (𝕎 O)]
     [IsTopologicalRing (𝕎 O)] (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ}))
     (P : PairOfDefinition (𝕎 O)) [IsLocalization.Away (windowDenominator p ϖ q q') L]
@@ -451,13 +467,14 @@ theorem completionLocRingEquivIntervalRing_toCompletionLoc [TopologicalSpace (�
   rw [UniformSpace.Completion.algebraMap_def, PairOfDefinition.toCompletionLoc_apply]
   exact completionLocRingEquivIntervalRing_coe hv hϖ hϖ' hρ₁ hρ₂ hI P hden h₁ h₂ h₁₂ _
 
-/-- **The isomorphism `𝕎 O⟨T/s⟩ ≃+* B^I` carries the plus ring of the window onto `B^{I,+}`.** With
-plus ring `A⁺ = 𝕎 O`, the plus ring `A_U⁺` of the rational localisation at the window is the
-closure of the image of the integral closure of `A⁺[T/s]`, which is the window subring
-(`adjoin_top_windowNumerators`). The isomorphism is a homeomorphism and the identity on
-`𝕎 O[1/(p [ϖ])]`, so it carries that closure to the corresponding closure in `B^I`, which is
-`B^{I,+} = (B^I)°` (`topologicalClosure_map_coeRingHom_integralClosure_windowSubring`). Hence the
-isomorphism is one of Huber pairs `(𝕎 O⟨T/s⟩, A_U⁺) ≅ (B^I, B^{I,+})`. -/
+/-- *The isomorphism $`\mathbb{W} O\langle T/s\rangle \simeq_{+*} B^I` carries the plus ring of the
+window onto $`B^{I,+}`.* With plus ring $`A^+ = \mathbb{W} O`, the plus ring $`A_U^+` of the
+rational localisation at the window is the closure of the image of the integral closure of
+$`A^+[T/s]`, which is the window subring ({name}`adjoin_top_windowNumerators`). The isomorphism is a
+homeomorphism and the identity on $`\mathbb{W} O[1/(p [\varpi])]`, so it carries that closure to the
+corresponding closure in $`B^I`, which is $`B^{I,+} = (B^I)^\circ`
+({name}`topologicalClosure_map_coeRingHom_integralClosure_windowSubring`). Hence the isomorphism is
+one of Huber pairs $`(\mathbb{W} O\langle T/s\rangle, A_U^+) \cong (B^I, B^{I,+})`. -/
 theorem map_completedPlusSubring_windowNumerators [TopologicalSpace (𝕎 O)]
     [IsTopologicalRing (𝕎 O)] (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ}))
     (P : PairOfDefinition (𝕎 O)) [IsLocalization.Away (windowDenominator p ϖ q q') L]

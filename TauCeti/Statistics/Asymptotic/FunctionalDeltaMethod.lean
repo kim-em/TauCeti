@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Calculus.HadamardDeriv
 public import TauCeti.MeasureTheory.Integral.OuterIntegral.Mapping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functional delta method
@@ -16,15 +19,15 @@ a functional of the estimator. For example, the empirical distribution function 
 in a nonseparable space of bounded functions. A quantile functional need only be differentiable
 tangentially to a set carrying the limit law of the empirical process.
 
-* `TauCeti.tendstoInOuterDistribution_functional_delta_method` gives the transformed law and
-  the linear approximation with a remainder tending to zero in outer probability.
-* `TauCeti.tendstoInDistribution_functional_delta_method` gives convergence in distribution
+* {forward}`TauCeti.tendstoInOuterDistribution_functional_delta_method` gives the transformed law
+  and the linear approximation with a remainder tending to zero in outer probability.
+* {forward}`TauCeti.tendstoInDistribution_functional_delta_method` gives convergence in distribution
   when the transformed statistics are almost everywhere measurable.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, 1998, Theorem 20.8, p. 297.
-* A. W. van der Vaart and J. A. Wellner, *Weak Convergence and Empirical Processes*,
+* A. W. van der Vaart, _Asymptotic Statistics_, 1998, Theorem 20.8, p. 297.
+* A. W. van der Vaart and J. A. Wellner, _Weak Convergence and Empirical Processes_,
   second edition, 2023, Theorem 3.10.4, p. 520.
 -/
 
@@ -40,7 +43,7 @@ variable {D F : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [MeasurableSpa
   [∀ n, IsProbabilityMeasure (μ n)] {T : ∀ n, Ω n → D} {θ : D} {r : ℕ → ℝ}
   {φ : D → F} {dom D₀ : Set D} {φ' : D →L[ℝ] F} {L : Measure D} [IsProbabilityMeasure L]
 
-/-- **Functional delta method.** If `r n • (T n - θ)` converges weakly to a law concentrated
+/-- *Functional delta method.* If $`r n \cdot (T n - \theta)` converges weakly to a law concentrated
 on a separable subset of the tangent set, the scaled errors of the functional converge weakly
 to the image law under the Hadamard derivative. Their difference from the linear approximation
 tends to zero in outer probability. Neither the estimator nor its image need be measurable. -/

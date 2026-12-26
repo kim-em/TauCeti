@@ -9,73 +9,89 @@ public import Mathlib.RingTheory.Valuation.Integers
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.RingTheory.DeltaRing.Basic
 public import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fontaine's filtered truncation of a valuation ring
 
-Let `E` be a field with a valuation `v`, let `p` be a prime with `0 < v p < 1` (so `E` has
-characteristic zero and residue characteristic `p`), and let `r` be a natural number with
-`r < p - 1`. When `v` has rank one, write `v₀` for the additive valuation normalised by
-`v₀ p = 1`. Fontaine truncates
-the ring of integers `𝒪 = v.integer` at the **period ideal**
-`𝔟 = {x | v₀ x > r / (p - 1)}`, and equips the quotient `A = 𝒪 ⧸ 𝔟` with the filtration
-`Filⁱ A`, the image of `{x | v₀ x ≥ i / p}`, and the **divided Frobenius maps**
-`φᵢ : Filⁱ A → A`, `φᵢ [x] = [x ^ p / (-p) ^ i]`. These make `A` a filtered Frobenius module:
-`φᵢ` is additive and `p`-semilinear, it vanishes on `Filⁱ⁺¹ A`, `Fil⁰ A = A` and `Filⁱ A = 0` for
-`i > r`. Every valuation-compatible field map `E → E'` induces a map of truncations respecting
+Let $`E` be a field with a valuation $`v`, let $`p` be a prime with $`0 < v p < 1` (so $`E` has
+characteristic zero and residue characteristic $`p`), and let $`r` be a natural number with
+$`r < p - 1`. When $`v` has rank one, write $`v_0` for the additive valuation normalised by
+$`v_0 p = 1`. Fontaine truncates the ring of integers $`\mathcal{O}`, the subring
+{name}`Valuation.integer` of $`v` at the *period ideal*
+$`\mathfrak{b} = \{x \mid v_0 x > r / (p - 1)\}`, and equips the quotient
+$`A = \mathcal{O} / \mathfrak{b}` with the filtration $`\operatorname{Fil}^i A`, the image of
+$`\{x \mid v_0 x \ge i / p\}`, and the *divided Frobenius maps*
+$`\varphi_i : \operatorname{Fil}^i A \to A`, $`\varphi_i [x] = [x^p / (-p)^i]`. These make $`A` a
+filtered Frobenius module: $`\varphi_i` is additive and $`p`-semilinear, it vanishes on
+$`\operatorname{Fil}^{i+1} A`, $`\operatorname{Fil}^0 A = A` and $`\operatorname{Fil}^i A = 0` for
+$`i > r`. Every valuation-compatible field map $`E \to E'` induces a map of truncations respecting
 the filtrations and the divided Frobenius maps.
 
-For an algebraic extension `E` of `K = Frac W(k)`, with `k` perfect of characteristic `p`, the
-truncation `A(E)` is the target of Fontaine's period solutions: morphisms of Fontaine–Laffaille
-modules killed by `p` into `A(E)` compute the torsion crystalline representation attached to such
-a module, and counting them bounds the ramification of its splitting field.
+For an algebraic extension $`E` of $`K = \operatorname{Frac} W(k)`, with $`k` perfect of
+characteristic $`p`, the truncation $`A(E)` is the target of Fontaine's period solutions: morphisms
+of Fontaine–Laffaille modules killed by $`p` into $`A(E)` compute the torsion crystalline
+representation attached to such a module, and counting them bounds the ramification of its splitting
+field.
 
-All conditions are stated multiplicatively, so no normalisation of `v` is needed:
-`v₀ x > r / (p - 1)` reads `v x ^ (p - 1) < v p ^ r`, and `v₀ x ≥ i / p` reads
-`v x ^ p ≤ v p ^ i`. The ideals are defined as spans of these sets, so that the definitions need
-no hypothesis; their membership lemmas hold once `p` is prime and `(p : E) ≠ 0`.
+All conditions are stated multiplicatively, so no normalisation of $`v` is needed:
+$`v_0 x > r / (p - 1)` reads $`v x^{p - 1} < v p^r`, and $`v_0 x \ge i / p` reads
+$`v x^p \le v p^i`. The ideals are defined as spans of these sets, so that the definitions need
+no hypothesis; their membership lemmas hold once $`p` is prime and $`(p : E) \ne 0`.
 
 ## Main definitions
 
-* `Valuation.periodIdeal v p r`: the period ideal `𝔟 = {x | v x ^ (p - 1) < v p ^ r}` of
-  `v.integer`.
-* `Valuation.PeriodTruncation v p r`: the truncated ring `A = v.integer ⧸ 𝔟`.
-* `Valuation.periodFiltrationIdeal v p i`: the ideal `{x | v x ^ p ≤ v p ^ i}` of `v.integer`.
-* `Valuation.periodFiltration v p r i`: its image `Filⁱ A` in the truncation.
-* `Valuation.periodFrobenius v p r i`: the divided Frobenius `φᵢ : Filⁱ A → A`, bundled as an
-  additive map by `Valuation.periodFrobeniusAddHom`.
-* `Valuation.PeriodTruncation.map`: the ring map of truncations induced by a field map `E → E'`
-  along which the two valuations are equivalent.
-* `Valuation.periodFrobeniusSemilinearMap`: `φᵢ` as a `σ`-semilinear map over a ring `Λ` with a
-  Frobenius lift `σ` acting on the integers of `v`.
-* `Valuation.PeriodTruncation.mapAlgHom`: `Valuation.PeriodTruncation.map` as a `Λ`-algebra map,
-  for a field map compatible with the actions of `Λ` on the integers.
+* {forward}`Valuation.periodIdeal` of $`v`, $`p`, $`r`: the period ideal
+  $`\mathfrak{b} = \{x \mid v x^{p - 1} < v p^r\}` of
+  {name}`Valuation.integer` of $`v`.
+* {forward}`Valuation.PeriodTruncation` of $`v`, $`p`, $`r`: the truncated ring
+  $`A = \mathcal{O} / \mathfrak{b}`.
+* {forward}`Valuation.periodFiltrationIdeal` of $`v`, $`p`, $`i`: the ideal
+  $`\{x \mid v x^p \le v p^i\}` of
+  {name}`Valuation.integer` of $`v`.
+* {forward}`Valuation.periodFiltration` of $`v`, $`p`, $`r`, $`i`: its image
+  $`\operatorname{Fil}^i A` in the truncation.
+* {forward}`Valuation.periodFrobenius` of $`v`, $`p`, $`r`, $`i`: the divided Frobenius
+  $`\varphi_i : \operatorname{Fil}^i A \to A`, bundled as an additive map by
+  {forward}`Valuation.periodFrobeniusAddHom`.
+* {forward}`Valuation.PeriodTruncation.map`: the ring map of truncations induced by a field map
+  $`E \to E'` along which the two valuations are equivalent.
+* {forward}`Valuation.periodFrobeniusSemilinearMap`: $`\varphi_i` as a $`\sigma`-semilinear map over
+  a ring $`\Lambda` with a Frobenius lift $`\sigma` acting on the integers of $`v`.
+* {forward}`Valuation.PeriodTruncation.mapAlgHom`: {forward}`Valuation.PeriodTruncation.map` as a
+  $`\Lambda`-algebra map, for a field map compatible with the actions of $`\Lambda` on the integers.
 
 ## Main results
 
-* `Valuation.mem_periodIdeal`, `Valuation.periodTruncation_mk_eq_mk_iff`: two integral
-  representatives have the same class exactly when their difference `d` satisfies
-  `v d ^ (p - 1) < v p ^ r`.
-* `Valuation.natCast_mem_periodIdeal`, `Valuation.charP_periodTruncation`: `p ∈ 𝔟`, so the
-  truncation factors through `𝒪 ⧸ p` and has characteristic `p`.
-* `Valuation.mem_periodFiltration`, `Valuation.periodFiltration_zero`,
-  `Valuation.periodFiltration_antitone`, `Valuation.periodFiltration_eq_bot`: `Filⁱ A` is the
-  image of `{x | v x ^ p ≤ v p ^ i}`, it is decreasing, `Fil⁰ A = A` and `Filⁱ A = 0` for `r < i`.
-* `Valuation.periodFrobenius_eq_mk`: on a representative `x` of valuation condition `i` and an
-  element `y` with `(-p) ^ i * y = x ^ p`, the divided Frobenius is `φᵢ [x] = [y]`.
-* `Valuation.periodFrobenius_add`, `Valuation.periodFrobenius_smul`: `φᵢ` is additive and
-  `p`-semilinear over `A`; `Valuation.periodFrobenius_smul_of_isFrobeniusLift` is its
-  `σ`-semilinearity over a ring with a Frobenius lift `σ`, such as `W(k)`.
-* `Valuation.periodFrobenius_eq_zero_of_mem_succ`: `φᵢ` vanishes on `Filⁱ⁺¹ A`, the relation
-  `φᵢ = p φᵢ₊₁` of a filtered Frobenius module in a ring killed by `p`.
-* `Valuation.PeriodTruncation.map_id`, `Valuation.PeriodTruncation.map_comp`,
-  `Valuation.PeriodTruncation.periodFiltration_le_comap_map`,
-  `Valuation.PeriodTruncation.map_periodFrobenius`: the induced maps are functorial and respect
-  the filtrations and the divided Frobenius maps.
+* {forward}`Valuation.mem_periodIdeal`, {forward}`Valuation.periodTruncation_mk_eq_mk_iff`: two
+  integral representatives have the same class exactly when their difference $`d` satisfies
+  $`v d^{p - 1} < v p^r`.
+* {forward}`Valuation.natCast_mem_periodIdeal`, {forward}`Valuation.charP_periodTruncation`:
+  $`p \in \mathfrak{b}`, so the truncation factors through $`\mathcal{O} / p` and has characteristic
+  $`p`.
+* {forward}`Valuation.mem_periodFiltration`, {forward}`Valuation.periodFiltration_zero`,
+  {forward}`Valuation.periodFiltration_antitone`, {forward}`Valuation.periodFiltration_eq_bot`:
+  $`\operatorname{Fil}^i A` is the image of $`\{x \mid v x^p \le v p^i\}`, it is decreasing,
+  $`\operatorname{Fil}^0 A = A` and $`\operatorname{Fil}^i A = 0` for $`r < i`.
+* {forward}`Valuation.periodFrobenius_eq_mk`: on a representative $`x` of valuation condition $`i`
+  and an element $`y` with $`(-p)^i \cdot y = x^p`, the divided Frobenius is $`\varphi_i [x] = [y]`.
+* {forward}`Valuation.periodFrobenius_add`, {forward}`Valuation.periodFrobenius_smul`: $`\varphi_i`
+  is additive and $`p`-semilinear over $`A`;
+  {forward}`Valuation.periodFrobenius_smul_of_isFrobeniusLift` is its $`\sigma`-semilinearity over a
+  ring with a Frobenius lift $`\sigma`, such as $`W(k)`.
+* {forward}`Valuation.periodFrobenius_eq_zero_of_mem_succ`: $`\varphi_i` vanishes on
+  $`\operatorname{Fil}^{i+1} A`, the relation $`\varphi_i = p \varphi_{i+1}` of a filtered Frobenius
+  module in a ring killed by $`p`.
+* {forward}`Valuation.PeriodTruncation.map_id`, {forward}`Valuation.PeriodTruncation.map_comp`,
+  {forward}`Valuation.PeriodTruncation.periodFiltration_le_comap_map`,
+  {forward}`Valuation.PeriodTruncation.map_periodFrobenius`: the induced maps are functorial and
+  respect the filtrations and the divided Frobenius maps.
 
 ## References
 
-* J.-M. Fontaine, *Schémas propres et lisses sur Z*, Proceedings of the Indo-French Conference on
+* J.-M. Fontaine, _Schémas propres et lisses sur Z_, Proceedings of the Indo-French Conference on
   Geometry (Bombay, 1989), Hindustan Book Agency (1993), 43–56; §3.2.
 -/
 
@@ -86,26 +102,28 @@ namespace Valuation
 variable {E Γ₀ : Type*} [Field E] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation E Γ₀)
   (p r : ℕ)
 
-/-- The **period ideal** `𝔟 = {x | v x ^ (p - 1) < v p ^ r}` of the integers of `v`: for the
-additive valuation `v₀` normalised by `v₀ p = 1` it is `{x | v₀ x > r / (p - 1)}`. It is defined
-as the ideal spanned by that set, which is the set itself once `p` is prime and `(p : E) ≠ 0`
-(`Valuation.mem_periodIdeal`). -/
+/-- The *period ideal* $`\mathfrak{b} = \{x \mid v x^{p - 1} < v p^r\}` of the integers of
+{lean}`v`: for the additive valuation $`v_0` normalised by $`v_0 p = 1` it is
+$`\{x \mid v_0 x > r / (p - 1)\}`. It is defined as the ideal spanned by that set, which is the set
+itself once {lean}`p` is prime and $`(p : E) \ne 0` ({forward}`Valuation.mem_periodIdeal`). -/
 def periodIdeal : Ideal v.integer :=
   Ideal.span {x | v (x : E) ^ (p - 1) < v (p : E) ^ r}
 
-/-- **Fontaine's truncated valuation ring** `A = 𝒪 ⧸ 𝔟`: the integers of `v` modulo the period
-ideal `Valuation.periodIdeal v p r`. -/
+/-- *Fontaine's truncated valuation ring* $`A = \mathcal{O} / \mathfrak{b}`: the integers of
+{lean}`v` modulo the period ideal {lean}`Valuation.periodIdeal v p r`. -/
 abbrev PeriodTruncation : Type _ :=
   v.integer ⧸ v.periodIdeal p r
 
-/-- The ideal `{x | v x ^ p ≤ v p ^ i}` of the integers of `v`: for the additive valuation `v₀`
-normalised by `v₀ p = 1` it is `{x | v₀ x ≥ i / p}`. It is defined as the ideal spanned by that
-set, which is the set itself once `p` is prime (`Valuation.mem_periodFiltrationIdeal`). -/
+/-- The ideal {lean}`{x | v x ^ p ≤ v p ^ i}` of the integers of {lean}`v`: for the additive
+valuation $`v_0` normalised by $`v_0 p = 1` it is $`\{x \mid v_0 x \ge i / p\}`. It is defined as
+the ideal spanned by that set, which is the set itself once {lean}`p` is prime
+({forward}`Valuation.mem_periodFiltrationIdeal`). -/
 def periodFiltrationIdeal (i : ℕ) : Ideal v.integer :=
   Ideal.span {x | v (x : E) ^ p ≤ v (p : E) ^ i}
 
-/-- The filtration `Filⁱ A` of the truncated ring `A = Valuation.PeriodTruncation v p r`: the
-image of `Valuation.periodFiltrationIdeal v p i`. -/
+/-- The filtration $`\operatorname{Fil}^i A` of the truncated ring $`A` =
+{lean}`Valuation.PeriodTruncation v p r`: the image of
+{lean}`Valuation.periodFiltrationIdeal v p i`. -/
 def periodFiltration (i : ℕ) : Ideal (v.PeriodTruncation p r) :=
   (v.periodFiltrationIdeal p i).map (Ideal.Quotient.mk _)
 
@@ -126,8 +144,8 @@ private lemma valuation_natCast_pos (hp0 : (p : E) ≠ 0) : 0 < v (p : E) :=
 
 /-! ### The period ideal and the truncation -/
 
-/-- Membership in the period ideal is the valuation condition `v x ^ (p - 1) < v p ^ r`, that is
-`v₀ x > r / (p - 1)` for the additive valuation normalised by `v₀ p = 1`. -/
+/-- Membership in the period ideal is the valuation condition {lean}`v x ^ (p - 1) < v p ^ r`, that
+is $`v_0 x > r / (p - 1)` for the additive valuation normalised by $`v_0 p = 1`. -/
 theorem mem_periodIdeal [hp : Fact p.Prime] (hp0 : (p : E) ≠ 0) {x : v.integer} :
     x ∈ v.periodIdeal p r ↔ v (x : E) ^ (p - 1) < v (p : E) ^ r := by
   refine ⟨fun hx => ?_, fun hx => Ideal.subset_span hx⟩
@@ -141,24 +159,24 @@ theorem mem_periodIdeal [hp : Fact p.Prime] (hp0 : (p : E) ≠ 0) {x : v.integer
   | smul a x _ hx => exact (valuation_mul_pow_le a x _).trans_lt hx
 
 /-- Two integral representatives have the same class in the truncation exactly when their
-difference `d` satisfies `v d ^ (p - 1) < v p ^ r`, that is `v₀ d > r / (p - 1)`. -/
+difference $`d` satisfies $`v d^{p - 1} < v p^r`, that is $`v_0 d > r / (p - 1)`. -/
 theorem periodTruncation_mk_eq_mk_iff [Fact p.Prime] (hp0 : (p : E) ≠ 0) {x y : v.integer} :
     Ideal.Quotient.mk (v.periodIdeal p r) x = Ideal.Quotient.mk _ y ↔
       v ((x : E) - y) ^ (p - 1) < v (p : E) ^ r := by
   rw [Ideal.Quotient.eq, mem_periodIdeal hp0, AddSubgroupClass.coe_sub]
 
-/-- The period ideal contains `p` when `v p < 1` and `r < p - 1`. -/
+/-- The period ideal contains {lean}`p` when {lean}`v p < 1` and $`r < p - 1`. -/
 theorem natCast_mem_periodIdeal (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) : (p : v.integer) ∈ v.periodIdeal p r :=
   Ideal.subset_span (by
     simpa using pow_lt_pow_right_of_lt_one₀ (valuation_natCast_pos hp0) hp1 (by omega))
 
-/-- The period ideal is proper: `1` has valuation `1`, which is not below `v p ^ r ≤ 1`. -/
+/-- The period ideal is proper: $`1` has valuation $`1`, which is not below {lean}`v p ^ r ≤ 1`. -/
 theorem periodIdeal_ne_top [Fact p.Prime] (hp0 : (p : E) ≠ 0) : v.periodIdeal p r ≠ ⊤ := by
   rw [Ne, Ideal.eq_top_iff_one, mem_periodIdeal hp0]
   simpa using pow_le_one₀ zero_le (v.map_natCast_le_one p)
 
-/-- The truncated ring has characteristic `p`. -/
+/-- The truncated ring has characteristic {lean}`p`. -/
 theorem charP_periodTruncation [hp : Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) : CharP (v.PeriodTruncation p r) p := by
   have := Ideal.Quotient.nontrivial_iff.2 (periodIdeal_ne_top (v := v) (r := r) hp0)
@@ -168,9 +186,9 @@ theorem charP_periodTruncation [hp : Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : 
 
 /-! ### The filtration -/
 
-/-- Membership in `Valuation.periodFiltrationIdeal v p i` is the valuation condition
-`v x ^ p ≤ v p ^ i`, that is `v₀ x ≥ i / p` for the additive valuation normalised by
-`v₀ p = 1`. -/
+/-- Membership in {lean}`Valuation.periodFiltrationIdeal v p i` is the valuation condition
+{lean}`v x ^ p ≤ v p ^ i`, that is $`v_0 x \ge i / p` for the additive valuation normalised by
+$`v_0 p = 1`. -/
 theorem mem_periodFiltrationIdeal [hp : Fact p.Prime] {i : ℕ} {x : v.integer} :
     x ∈ v.periodFiltrationIdeal p i ↔ v (x : E) ^ p ≤ v (p : E) ^ i := by
   refine ⟨fun hx => ?_, fun hx => Ideal.subset_span hx⟩
@@ -180,30 +198,31 @@ theorem mem_periodFiltrationIdeal [hp : Fact p.Prime] {i : ℕ} {x : v.integer} 
   | add x y _ _ hx hy => exact (v.map_add_pow_le_max _ _ _).trans (max_le hx hy)
   | smul a x _ hx => exact (valuation_mul_pow_le a x _).trans hx
 
-/-- An element of the truncation lies in `Filⁱ A` exactly when it is the class of an integer `x`
-with `v x ^ p ≤ v p ^ i`. -/
+/-- An element of the truncation lies in $`\operatorname{Fil}^i A` exactly when it is the class of
+an integer $`x` with $`v x^p \le v p^i`. -/
 theorem mem_periodFiltration [Fact p.Prime] {i : ℕ} {a : v.PeriodTruncation p r} :
     a ∈ v.periodFiltration p r i ↔
       ∃ x : v.integer, v (x : E) ^ p ≤ v (p : E) ^ i ∧ Ideal.Quotient.mk _ x = a := by
   simp [periodFiltration, Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective,
     mem_periodFiltrationIdeal]
 
-/-- `Fil⁰ A = A`. -/
+/-- $`\operatorname{Fil}^0 A = A`. -/
 @[simp]
 theorem periodFiltration_zero : v.periodFiltration p r 0 = ⊤ := by
   rw [periodFiltration, periodFiltrationIdeal, (Ideal.eq_top_iff_one _).2
     (Ideal.subset_span (by simp)), Ideal.map_top]
 
-/-- The ideals `{x | v x ^ p ≤ v p ^ i}` decrease in `i`. -/
+/-- The ideals $`\{x \mid v x^p \le v p^i\}` decrease in $`i`. -/
 theorem periodFiltrationIdeal_antitone : Antitone (v.periodFiltrationIdeal p) := fun _ _ hij =>
   Ideal.span_mono fun _ hx =>
     Set.mem_ofPred.2 (hx.trans (pow_le_pow_right_of_le_one (v.map_natCast_le_one p) hij))
 
-/-- The filtration `Filⁱ A` is decreasing in `i`. -/
+/-- The filtration $`\operatorname{Fil}^i A` is decreasing in $`i`. -/
 theorem periodFiltration_antitone : Antitone (v.periodFiltration p r) := fun _ _ hij =>
   Ideal.map_mono (periodFiltrationIdeal_antitone hij)
 
-/-- The period ideal lies in `{x | v x ^ p ≤ v p ^ i}` for `i ≤ r`, as `r / (p - 1) ≥ i / p`. -/
+/-- The period ideal lies in {lean}`{x | v x ^ p ≤ v p ^ i}` for $`i \le r`, as
+$`r / (p - 1) \ge i / p`. -/
 theorem periodIdeal_le_periodFiltrationIdeal [hp : Fact p.Prime] {i : ℕ} (hi : i ≤ r) :
     v.periodIdeal p r ≤ v.periodFiltrationIdeal p i := by
   refine Ideal.span_le.2 fun x (hx : _ < _) => mem_periodFiltrationIdeal.2 ?_
@@ -217,8 +236,8 @@ theorem periodIdeal_le_periodFiltrationIdeal [hp : Fact p.Prime] {i : ℕ} (hi :
   exact (h₁.trans h₂).not_ge (pow_le_pow_right_of_le_one (v.map_natCast_le_one p)
     (by nlinarith [Nat.sub_le p 1]))
 
-/-- The ideal `{x | v x ^ p ≤ v p ^ i}` lies in the period ideal for `r < i`, as
-`i / p > r / (p - 1)` when `r < p - 1`. -/
+/-- The ideal {lean}`{x | v x ^ p ≤ v p ^ i}` lies in the period ideal for $`r < i`, as
+$`i / p > r / (p - 1)` when $`r < p - 1`. -/
 theorem periodFiltrationIdeal_le_periodIdeal [hp : Fact p.Prime] (hp0 : (p : E) ≠ 0)
     (hp1 : v (p : E) < 1) (hr : r + 1 < p) {i : ℕ} (hi : r < i) :
     v.periodFiltrationIdeal p i ≤ v.periodIdeal p r := by
@@ -235,7 +254,7 @@ theorem periodFiltrationIdeal_le_periodIdeal [hp : Fact p.Prime] (hp0 : (p : E) 
   exact (h₁.trans h₂).not_gt (pow_lt_pow_right_of_lt_one₀ (valuation_natCast_pos hp0) hp1
     (by zify [hp.out.one_le] at hr hi ⊢; nlinarith))
 
-/-- `Filⁱ A = 0` for `r < i`. -/
+/-- $`\operatorname{Fil}^i A = 0` for $`r < i`. -/
 theorem periodFiltration_eq_bot [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) {i : ℕ} (hi : r < i) : v.periodFiltration p r i = ⊥ := by
   rw [periodFiltration, Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
@@ -262,7 +281,7 @@ private lemma dvd_of_mem_periodFiltrationIdeal [hp : Fact p.Prime] {i k : ℕ} (
 
 open Classical in
 variable (p) in
-/-- A chosen `y` with `(-p) ^ i * y = x ^ p`, when one exists. -/
+/-- A chosen $`y` with $`(-p)^i \cdot y = x^p`, when one exists. -/
 private noncomputable def frobLift (i : ℕ) (x : v.integer) : v.integer :=
   if h : (-(p : v.integer)) ^ i ∣ x ^ p then h.choose else 0
 
@@ -278,8 +297,8 @@ private lemma frobLift_eq [Fact p.Prime] (hp0 : (p : E) ≠ 0) {i : ℕ} {x y : 
   mul_left_cancel₀ (pow_ne_zero _ (neg_ne_zero.2 (natCast_ne_zero hp0)))
     ((frobLift_spec hx).trans hy.symm)
 
-/-- The divided Frobenius is additive modulo `p`: the cross terms of `(x + y) ^ p` are divisible
-by `p * (-p) ^ i`. -/
+/-- The divided Frobenius is additive modulo {lean}`p`: the cross terms of $`(x + y)^p` are
+divisible by $`p \cdot (-p)^i`. -/
 private lemma frobLift_add_sub_mem [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) {i : ℕ} {x y : v.integer} (hx : x ∈ v.periodFiltrationIdeal p i)
     (hy : y ∈ v.periodFiltrationIdeal p i) :
@@ -297,8 +316,8 @@ private lemma frobLift_add_sub_mem [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v
   rw [mul_left_cancel₀ (pow_ne_zero _ (neg_ne_zero.2 (natCast_ne_zero hp0))) key]
   exact Ideal.mul_mem_right _ _ (natCast_mem_periodIdeal hp0 hp1 hr)
 
-/-- Changing the representative by an element of the period ideal changes `x ^ p / (-p) ^ i` by
-an element of the period ideal, for `i ≤ r`. -/
+/-- Changing the representative by an element of the period ideal changes $`x^p / (-p)^i` by
+an element of the period ideal, for $`i \le r`. -/
 private lemma frobLift_mem_periodIdeal [hp : Fact p.Prime] (hp0 : (p : E) ≠ 0) {i : ℕ}
     (hi : i ≤ r) {d : v.integer} (hd : d ∈ v.periodIdeal p r) :
     frobLift p i d ∈ v.periodIdeal p r := by
@@ -320,7 +339,7 @@ private lemma frobLift_mem_periodIdeal [hp : Fact p.Prime] (hp0 : (p : E) ≠ 0)
           (Nat.mul_le_mul_right _ hi)) _
     _ = (v (p : E) ^ i) ^ (p - 1) * v (p : E) ^ r := mul_comm _ _
 
-/-- The class of `x ^ p / (-p) ^ i` depends only on the class of `x`, for `i ≤ r`. -/
+/-- The class of $`x^p / (-p)^i` depends only on the class of {lean}`x`, for $`i \le r`. -/
 private lemma frobLift_sub_mem [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) {i : ℕ} (hi : i ≤ r) {x x' : v.integer}
     (hx : x ∈ v.periodFiltrationIdeal p i) (hx' : x' ∈ v.periodFiltrationIdeal p i)
@@ -334,16 +353,17 @@ private lemma exists_mk_eq {i : ℕ} (a : v.periodFiltration p r i) :
   (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 a.property
 
 variable (v p r) in
-/-- **The divided Frobenius** `φᵢ : Filⁱ A → A` of the truncation, `φᵢ [x] = [x ^ p / (-p) ^ i]`
-for a representative `x` with `v x ^ p ≤ v p ^ i`, and `φᵢ = 0` for `r < i`, where
-`Filⁱ A = 0`. It is well defined once `p` is prime, `0 < v p < 1` and `r < p - 1`
-(`Valuation.periodFrobenius_eq_mk`); the sign `(-p) ^ i` is Fontaine's normalisation. -/
+/-- *The divided Frobenius* $`\varphi_i : \operatorname{Fil}^i A \to A` of the truncation,
+$`\varphi_i [x] = [x^p / (-p)^i]` for a representative $`x` with $`v x^p \le v p^i`, and
+$`\varphi_i = 0` for $`r < i`, where $`\operatorname{Fil}^i A = 0`. It is well defined once
+{lean}`p` is prime, $`0 < v p < 1` and $`r < p - 1` ({forward}`Valuation.periodFrobenius_eq_mk`);
+the sign $`(-p)^i` is Fontaine's normalisation. -/
 noncomputable def periodFrobenius (i : ℕ) (a : v.periodFiltration p r i) :
     v.PeriodTruncation p r :=
   if i ≤ r then Ideal.Quotient.mk _ (frobLift p i (exists_mk_eq a).choose) else 0
 
-/-- The divided Frobenius on a representative: if `v x ^ p ≤ v p ^ i` and
-`(-p) ^ i * y = x ^ p`, then `φᵢ [x] = [y]`, for `i ≤ r`. -/
+/-- The divided Frobenius on a representative: if {lean}`v x ^ p ≤ v p ^ i` and
+$`(-p)^i \cdot y = x^p`, then $`\varphi_i [x] = [y]`, for $`i \le r`. -/
 theorem periodFrobenius_eq_mk [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) {i : ℕ} (hi : i ≤ r) {a : v.periodFiltration p r i} {x y : v.integer}
     (hx : x ∈ v.periodFiltrationIdeal p i)
@@ -355,7 +375,7 @@ theorem periodFrobenius_eq_mk [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p :
   obtain ⟨hx', hx'a⟩ := (exists_mk_eq a).choose_spec
   exact frobLift_sub_mem hp0 hp1 hr hi hx' hx (Ideal.Quotient.eq.1 (hx'a.trans hxa.symm))
 
-/-- `φᵢ = 0` for `r < i`. -/
+/-- $`\varphi_i = 0` for $`r < i`. -/
 theorem periodFrobenius_eq_zero_of_lt {i : ℕ} (hi : r < i) (a : v.periodFiltration p r i) :
     v.periodFrobenius p r i a = 0 := by
   simp [periodFrobenius, hi.not_ge]
@@ -375,7 +395,8 @@ theorem periodFrobenius_add [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E
     exact frobLift_add_sub_mem hp0 hp1 hr hx hy
   · simp [periodFrobenius_eq_zero_of_lt hi]
 
-/-- The divided Frobenius is `p`-semilinear over the truncation: `φᵢ (c • a) = c ^ p * φᵢ a`. -/
+/-- The divided Frobenius is {lean}`p`-semilinear over the truncation:
+$`\varphi_i(c \cdot a) = c^p \cdot \varphi_i(a)`. -/
 theorem periodFrobenius_smul [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) {i : ℕ} (c : v.PeriodTruncation p r) (a : v.periodFiltration p r i) :
     v.periodFrobenius p r i (c • a) = c ^ p * v.periodFrobenius p r i a := by
@@ -388,8 +409,8 @@ theorem periodFrobenius_smul [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : 
       periodFrobenius_eq_mk hp0 hp1 hr hi hx hxa (frobLift_spec hx), map_mul, map_pow]
   · simp [periodFrobenius_eq_zero_of_lt hi]
 
-/-- `φᵢ 0 = 0`: the chosen representative of `0` lies in the period ideal, and so does its
-image `x ^ p / (-p) ^ i`. -/
+/-- $`\varphi_i 0 = 0`: the chosen representative of $`0` lies in the period ideal, and so does its
+image $`x^p / (-p)^i`. -/
 @[simp]
 theorem periodFrobenius_zero [Fact p.Prime] (hp0 : (p : E) ≠ 0) {i : ℕ} :
     v.periodFrobenius p r i 0 = 0 := by
@@ -400,7 +421,7 @@ theorem periodFrobenius_zero [Fact p.Prime] (hp0 : (p : E) ≠ 0) {i : ℕ} :
   · exact periodFrobenius_eq_zero_of_lt hi 0
 
 variable (v p r) in
-/-- The divided Frobenius `φᵢ : Filⁱ A → A` bundled as an additive map. -/
+/-- The divided Frobenius $`\varphi_i : \operatorname{Fil}^i A \to A` bundled as an additive map. -/
 @[expose, simps]
 noncomputable def periodFrobeniusAddHom [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) (i : ℕ) : v.periodFiltration p r i →+ v.PeriodTruncation p r where
@@ -408,9 +429,10 @@ noncomputable def periodFrobeniusAddHom [Fact p.Prime] (hp0 : (p : E) ≠ 0) (hp
   map_zero' := periodFrobenius_zero hp0
   map_add' := periodFrobenius_add hp0 hp1 hr
 
-/-- The divided Frobenius vanishes on `Filⁱ⁺¹ A`: for `[x]` with `v x ^ p ≤ v p ^ (i + 1)`, the
-quotient `x ^ p / (-p) ^ i` is divisible by `p`. This is the relation `φᵢ = p φᵢ₊₁` on `Filⁱ⁺¹ A`
-of a filtered Frobenius module, in a ring killed by `p`. -/
+/-- The divided Frobenius vanishes on $`\operatorname{Fil}^{i+1} A`: for $`[x]` with
+$`v x^p \le v p^{i + 1}`, the quotient $`x^p / (-p)^i` is divisible by {lean}`p`. This is the
+relation $`\varphi_i = p \varphi_{i+1}` on $`\operatorname{Fil}^{i+1} A` of a filtered Frobenius
+module, in a ring killed by {lean}`p`. -/
 theorem periodFrobenius_eq_zero_of_mem_succ [Fact p.Prime] (hp0 : (p : E) ≠ 0)
     (hp1 : v (p : E) < 1) (hr : r + 1 < p) {i : ℕ} (a : v.periodFiltration p r i)
     (ha : (a : v.PeriodTruncation p r) ∈ v.periodFiltration p r (i + 1)) :
@@ -423,10 +445,12 @@ theorem periodFrobenius_eq_zero_of_mem_succ [Fact p.Prime] (hp0 : (p : E) ≠ 0)
     exact Ideal.mul_mem_right _ _ (neg_mem (natCast_mem_periodIdeal hp0 hp1 hr))
   · exact periodFrobenius_eq_zero_of_lt hi a
 
-/-- The divided Frobenius is `σ`-semilinear over any ring `Λ` with a Frobenius lift `σ`, acting
-through a ring map `f : Λ → v.integer`: `φᵢ ([f w] • a) = [f (σ w)] * φᵢ a`. For the Witt vectors
-`W(k)` of a perfect field `k` of characteristic `p`, with `σ` the Witt-vector Frobenius
-(`WittVector.isFrobeniusLift_frobenius`), this is the `σ`-semilinearity over `W(k)`. -/
+/-- The divided Frobenius is {lean}`σ`-semilinear over any ring {lean}`Λ` with a Frobenius lift
+{lean}`σ`, acting through a ring map {lean}`f : Λ → v.integer`:
+$`\varphi_i([f(w)] \cdot a) = [f(\sigma(w))] \cdot \varphi_i(a)`. For the Witt vectors $`W(k)` of a
+perfect field $`k` of characteristic {lean}`p`, with {lean}`σ` the Witt-vector Frobenius
+({name (scope := "TauCeti.RingTheory.WittVector.Frobenius.Basic")}`WittVector.isFrobeniusLift_frobenius`),
+this is the {lean}`σ`-semilinearity over $`W(k)`. -/
 theorem periodFrobenius_smul_of_isFrobeniusLift [Fact p.Prime] (hp0 : (p : E) ≠ 0)
     (hp1 : v (p : E) < 1) (hr : r + 1 < p) {Λ : Type*} [CommRing Λ] {σ : Λ →+* Λ}
     (hσ : TauCeti.DeltaRing.IsFrobeniusLift p σ) (f : Λ →+* v.integer) (w : Λ) {i : ℕ}
@@ -445,9 +469,9 @@ section Semilinear
 variable {Λ : Type*} [CommRing Λ] [Algebra Λ v.integer] {σ : Λ →+* Λ}
 
 variable (v p r) in
-/-- The divided Frobenius `φᵢ : Filⁱ A → A` of the truncation `A = Valuation.PeriodTruncation v p r`
-as a `σ`-semilinear map over a ring `Λ` with a Frobenius lift `σ` acting on the integers of
-`v`. -/
+/-- The divided Frobenius $`\varphi_i : \operatorname{Fil}^i A \to A` of the truncation $`A` =
+{lean}`Valuation.PeriodTruncation v p r` as a {lean}`σ`-semilinear map over a ring {lean}`Λ` with a
+Frobenius lift {lean}`σ` acting on the integers of {lean}`v`. -/
 noncomputable def periodFrobeniusSemilinearMap [Fact p.Prime]
     (hσ : TauCeti.DeltaRing.IsFrobeniusLift p σ) (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
     (hr : r + 1 < p) (i : ℕ) :
@@ -490,9 +514,9 @@ private lemma pow_le_pow_iff_of_isEquiv {g : E →+* E'} (hg : (v'.comap g).IsEq
   simpa using hg.le_iff_le (x := x ^ n) (y := (p : E) ^ m)
 
 variable (p r) in
-/-- The ring map of truncations `A(E) → A(E')` induced by a field map `g : E → E'` along which
-the valuations are equivalent, `v' ∘ g ∼ v`; for instance a `K`-embedding of algebraic extensions
-of `K` inside an algebraic closure carrying an extended valuation. -/
+/-- The ring map of truncations $`A(E) \to A(E')` induced by a field map $`g : E \to E'` along which
+the valuations are equivalent, $`v' \circ g \sim v`; for instance a $`K`-embedding of algebraic
+extensions of $`K` inside an algebraic closure carrying an extended valuation. -/
 noncomputable def map (g : E →+* E') (hg : (v'.comap g).IsEquiv v) :
     v.PeriodTruncation p r →+* v'.PeriodTruncation p r :=
   Ideal.quotientMap _ (g.restrict v.integer v'.integer fun _ => map_mem_integer hg) <|
@@ -505,7 +529,7 @@ theorem map_mk {g : E →+* E'} (hg : (v'.comap g).IsEquiv v) (x : v.integer) :
       Ideal.Quotient.mk _ ⟨g x, hg.le_one_iff_le_one.2 x.property⟩ :=
   Ideal.quotientMap_mk
 
-/-- The identity of `E` induces the identity of the truncation. -/
+/-- The identity of {lean}`E` induces the identity of the truncation. -/
 @[simp]
 theorem map_id (hg : (v.comap (RingHom.id E)).IsEquiv v) :
     map p r (RingHom.id E) hg = RingHom.id _ :=
@@ -521,8 +545,8 @@ section Algebra
 
 variable {Λ : Type*} [CommRing Λ] [Algebra Λ v.integer] [Algebra Λ v'.integer]
 
-/-- The truncation map along a field map compatible with the actions of `Λ` on the integers is
-compatible with the actions of `Λ` on the truncations. -/
+/-- The truncation map along a field map compatible with the actions of {lean}`Λ` on the integers is
+compatible with the actions of {lean}`Λ` on the truncations. -/
 theorem map_algebraMap {g : E →+* E'} (hg : (v'.comap g).IsEquiv v)
     (hgΛ : ∀ c : Λ, g (algebraMap Λ v.integer c) = algebraMap Λ v'.integer c) (c : Λ) :
     map p r g hg (algebraMap Λ (v.PeriodTruncation p r) c) =
@@ -531,9 +555,9 @@ theorem map_algebraMap {g : E →+* E'} (hg : (v'.comap g).IsEquiv v)
   exact congrArg _ (Subtype.ext (hgΛ c))
 
 variable (p r) in
-/-- The `Λ`-algebra map of truncations `A(E) → A(E')` induced by a field map `g : E → E'` along
-which the valuations are equivalent and which is compatible with the actions of `Λ` on the
-integers. -/
+/-- The {lean}`Λ`-algebra map of truncations $`A(E) \to A(E')` induced by a field map
+$`g : E \to E'` along which the valuations are equivalent and which is compatible with the actions
+of {lean}`Λ` on the integers. -/
 noncomputable def mapAlgHom (g : E →+* E') (hg : (v'.comap g).IsEquiv v)
     (hgΛ : ∀ c : Λ, g (algebraMap Λ v.integer c) = algebraMap Λ v'.integer c) :
     v.PeriodTruncation p r →ₐ[Λ] v'.PeriodTruncation p r where
@@ -548,7 +572,8 @@ theorem coe_mapAlgHom {g : E →+* E'} (hg : (v'.comap g).IsEquiv v)
 
 end Algebra
 
-/-- The truncation map respects the filtrations: it carries `Filⁱ A(E)` into `Filⁱ A(E')`. -/
+/-- The truncation map respects the filtrations: it carries $`\operatorname{Fil}^i A(E)` into
+$`\operatorname{Fil}^i A(E')`. -/
 theorem periodFiltration_le_comap_map {g : E →+* E'} (hg : (v'.comap g).IsEquiv v) (i : ℕ) :
     v.periodFiltration p r i ≤ (v'.periodFiltration p r i).comap (map p r g hg) := by
   rw [periodFiltration, Ideal.map_le_iff_le_comap, Ideal.comap_comap, periodFiltrationIdeal,

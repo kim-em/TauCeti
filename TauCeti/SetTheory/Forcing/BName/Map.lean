@@ -9,39 +9,43 @@ public import Mathlib.Order.Heyting.Hom
 public import Mathlib.Order.Hom.CompleteLattice
 public import TauCeti.SetTheory.Forcing.BName.Check
 public import TauCeti.SetTheory.Forcing.BName.Truth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping the weights of Boolean-weighted names
 
-A map `f : B → C` of truth values acts on Boolean-weighted names by applying `f` to the weights of
-all children, recursively: `x.map f` has the same tree of children as `x`, the child of weight `b`
-now carrying the weight `f b`. This is how an automorphism of a complete Boolean algebra acts on
-the Boolean-valued universe of set theory, and how a forcing automorphism of a preorder of
-conditions acts on Boolean names once it is extended to the completion.
+A map $`f : B \to C` of truth values acts on Boolean-weighted names by applying $`f` to the weights
+of all children, recursively: {forward}`TauCeti.Forcing.BName.map` (written x.map f) applied to $`f`
+and $`x` has the same tree of children as $`x`, the child of weight $`b` now carrying the weight
+$`f(b)`. This is how an automorphism of a complete Boolean algebra acts on the Boolean-valued
+universe of set theory, and how a forcing automorphism of a preorder of conditions acts on Boolean
+names once it is extended to the completion.
 
-When `f` preserves arbitrary suprema and infima and Heyting implication, in particular when `f`
+When $`f` preserves arbitrary suprema and infima and Heyting implication, in particular when $`f`
 is an order isomorphism of frames or a complete homomorphism of complete Boolean algebras, the
 Boolean values are equivariant: Boolean equality and membership of the mapped names are the
 images of those of the original names, and so is the Boolean value of every formula of set
 theory, once the domain of the quantifiers is replaced by a domain onto which the original one
-is mapped. Canonical names of pre-sets are fixed by every map preserving `⊤`.
+is mapped. Canonical names of pre-sets are fixed by every map preserving $`\top`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.BName.map`: the action of a map of truth values on names.
-* `TauCeti.Forcing.BName.val_map`: valuation of a mapped name, at the preimage of a set of truth
-  values.
-* `TauCeti.Forcing.BName.map_toBName`: canonical names are fixed.
-* `TauCeti.Forcing.BName.eqVal_map`, `TauCeti.Forcing.BName.memVal_map`: equivariance of Boolean
-  equality and membership.
-* `TauCeti.Forcing.BName.truth_map`: equivariance of the Boolean value of formulas.
+* {forward}`TauCeti.Forcing.BName.map`: the action of a map of truth values on names.
+* {forward}`TauCeti.Forcing.BName.val_map`: valuation of a mapped name, at the preimage of a set of
+  truth values.
+* {forward}`TauCeti.Forcing.BName.map_toBName`: canonical names are fixed.
+* {forward}`TauCeti.Forcing.BName.eqVal_map`, {forward}`TauCeti.Forcing.BName.memVal_map`:
+  equivariance of Boolean equality and membership.
+* {forward}`TauCeti.Forcing.BName.truth_map`: equivariance of the Boolean value of formulas.
 
 ## References
 
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
-  Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1 (automorphisms of `V^B`).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (automorphisms
-  of complete Boolean algebras acting on `V^B`).
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
+  Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1 (automorphisms of $`V^B`).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (automorphisms
+  of complete Boolean algebras acting on $`V^B`).
 -/
 
 public section
@@ -54,8 +58,8 @@ open FirstOrder Language
 
 variable {B : Type v} {C : Type v'} {E : Type v''}
 
-/-- The name obtained from `x` by applying `f` to the weights of all its children, recursively:
-the child of weight `b` carries the weight `f b`. -/
+/-- The name obtained from $`x` by applying {lean}`f` to the weights of all its children,
+recursively: the child of weight $`b` carries the weight $`f(b)`. -/
 def map (f : B → C) : BName.{v, w} B → BName.{v', w} C
   | mk ι c wt => mk ι (fun i ↦ map f (c i)) fun i ↦ f (wt i)
 
@@ -64,8 +68,8 @@ theorem map_mk (f : B → C) (ι : Type w) (c : ι → BName.{v, w} B) (wt : ι 
     (mk ι c wt).map f = mk ι (fun i ↦ (c i).map f) fun i ↦ f (wt i) := by
   rw [map]
 
-/-- The name `x.map f` has the children of `x`, mapped recursively, the child of weight `b`
-carrying the weight `f b`. -/
+/-- The name {lean}`x.map f` has the children of {lean}`x`, mapped recursively, the child of weight
+$`b` carrying the weight $`f(b)`. -/
 theorem map_def (f : B → C) (x : BName.{v, w} B) :
     x.map f = mk x.Index (fun i ↦ (x.child i).map f) fun i ↦ f (x.weight i) := by
   cases x
@@ -82,9 +86,9 @@ theorem map_map (f : B → C) (g : C → E) (x : BName.{v, w} B) :
   induction x with
   | mk ι c wt ih => simp only [map_mk, ih, Function.comp_apply]
 
-/-- A mapped name and the original one have the same valuation once a set `U` of truth values is
-pulled back along `f`: a child of weight `b` is kept on one side exactly when the child of weight
-`f b` is kept on the other. -/
+/-- A mapped name and the original one have the same valuation once a set {lean}`U` of truth values
+is pulled back along {lean}`f`: a child of weight $`b` is kept on one side exactly when the child of
+weight $`f(b)` is kept on the other. -/
 theorem val_map (f : B → C) (U : Set C) (x : BName.{v, w} B) :
     (x.map f).val U = x.val (f ⁻¹' U) := by
   induction x with
@@ -102,7 +106,7 @@ theorem val_map_image {f : B → C} (hf : f.Injective) (U : Set B) (x : BName.{v
     (x.map f).val (f '' U) = x.val U := by
   rw [val_map, hf.preimage_image]
 
-/-- A map preserving `⊤` fixes the canonical name of every pre-set. -/
+/-- A map preserving $`\top` fixes the canonical name of every pre-set. -/
 @[simp]
 theorem map_toBName [Top B] [Top C] {f : B → C} (hf : f ⊤ = ⊤) (x : PSet.{w}) :
     (x.toBName : BName.{v, w} B).map f = x.toBName := by
@@ -136,10 +140,11 @@ theorem memVal_map (x y : BName.{v, w} B) : memVal (x.map f) (y.map f) = f (memV
 
 variable {α : Type*} {n : ℕ}
 
-/-- The Boolean value of a formula is equivariant, for a map `f` of truth values preserving
-arbitrary suprema and infima and Heyting implication: if `g` maps the domain `D` onto the domain
-`D'` and sends each name to its image under `f`, then the value over `D'` of a formula, with the
-images of the original names assigned to its variables, is the image of its value over `D`. -/
+/-- The Boolean value of a formula is equivariant, for a map {lean}`f` of truth values preserving
+arbitrary suprema and infima and Heyting implication: if {lean}`g` maps the domain {lean}`D` onto
+the domain {lean}`D'` and sends each name to its image under {lean}`f`, then the value over
+{lean}`D'` of a formula, with the images of the original names assigned to its variables, is the
+image of its value over {lean}`D`. -/
 theorem truth_map {D : Set (BName.{v, w} B)} {D' : Set (BName.{v', w} C)} {g : D → D'}
     (hg : Function.Surjective g) (hgf : ∀ d, (g d).val = d.val.map f)
     (φ : Language.set.BoundedFormula α n) (v : α → D) (xs : Fin n → D) :

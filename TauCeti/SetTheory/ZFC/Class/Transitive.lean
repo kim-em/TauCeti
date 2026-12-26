@@ -7,17 +7,20 @@ module
 
 public import Mathlib.SetTheory.ZFC.Class
 public import Mathlib.SetTheory.ZFC.Ordinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitive classes of sets
 
-A class of sets, in Mathlib's sense `ZFClass = Set ZFSet`, is *transitive* when every member of a
-member of the class is a member of the class. This extends Mathlib's `ZFSet.IsTransitive` from
-sets to arbitrary classes: a set `x` is transitive exactly when the class `(x : Set ZFSet)` of its
-members is (`ZFClass.isTransitive_coe`). Transitive classes, with the membership they inherit, are
-the structures in which formulas of set theory are compared with their reading in the universe:
-quantifiers bounded by an element of a transitive class range over the same sets in the class and
-in the universe.
+A class of sets, in Mathlib's sense {lean}`ZFClass = Set ZFSet`, is _transitive_ when every member
+of a member of the class is a member of the class. This extends Mathlib's {name}`ZFSet.IsTransitive`
+from sets to arbitrary classes: a set $`x` is transitive exactly when the class
+{forward_lean}`(x : Set ZFSet)` of its members is ({forward}`ZFClass.isTransitive_coe`). Transitive
+classes, with the membership they inherit, are the structures in which formulas of set theory are
+compared with their reading in the universe: quantifiers bounded by an element of a transitive class
+range over the same sets in the class and in the universe.
 
 The universe, the empty class and the class of all ordinals are transitive, and transitivity is
 preserved by arbitrary unions and intersections. A nonempty transitive class contains the empty
@@ -25,20 +28,22 @@ set, since a member of the class that is minimal for membership has no members.
 
 ## Main declarations
 
-* `ZFClass.IsTransitive`: a class containing every member of each of its members.
-* `ZFClass.isTransitive_iff_coe_subset`: `C` is transitive exactly when it includes the class of
-  members of each of its members.
-* `ZFClass.isTransitive_coe`: a set is transitive exactly when the class of its members is.
-* `ZFClass.isTransitive_univ`, `ZFClass.isTransitive_empty`, `ZFClass.isTransitive_setOf_isOrdinal`:
-  the universe, the empty class and the class of ordinals are transitive.
-* `ZFClass.IsTransitive.union`, `ZFClass.IsTransitive.inter`, `ZFClass.isTransitive_iUnion`,
-  `ZFClass.isTransitive_iInter`, `ZFClass.isTransitive_sUnion`, `ZFClass.isTransitive_sInter`:
-  unions and intersections of transitive classes are transitive.
-* `ZFClass.IsTransitive.empty_mem`: a nonempty transitive class contains the empty set.
+* {forward}`ZFClass.IsTransitive`: a class containing every member of each of its members.
+* {forward}`ZFClass.isTransitive_iff_coe_subset`: $`C` is transitive exactly when it includes the
+  class of members of each of its members.
+* {forward}`ZFClass.isTransitive_coe`: a set is transitive exactly when the class of its members is.
+* {forward}`ZFClass.isTransitive_univ`, {forward}`ZFClass.isTransitive_empty`,
+  {forward}`ZFClass.isTransitive_setOf_isOrdinal`: the universe, the empty class and the class of
+  ordinals are transitive.
+* {forward}`ZFClass.IsTransitive.union`, {forward}`ZFClass.IsTransitive.inter`,
+  {forward}`ZFClass.isTransitive_iUnion`, {forward}`ZFClass.isTransitive_iInter`,
+  {forward}`ZFClass.isTransitive_sUnion`, {forward}`ZFClass.isTransitive_sInter`: unions and
+  intersections of transitive classes are transitive.
+* {forward}`ZFClass.IsTransitive.empty_mem`: a nonempty transitive class contains the empty set.
 
 ## References
 
-* Thomas Jech, *Set Theory*, The Third Millennium Edition, Springer (2003), Chapter 12
+* Thomas Jech, _Set Theory_, The Third Millennium Edition, Springer (2003), Chapter 12
   (transitive models).
 -/
 
@@ -50,8 +55,9 @@ namespace ZFClass
 
 variable {C D : ZFClass.{u}} {x y : ZFSet.{u}}
 
-/-- A class of sets is *transitive* when every member of a member of the class is a member of the
-class. For the class of members of a set this is `ZFSet.IsTransitive` (`ZFClass.isTransitive_coe`).
+/-- A class of sets is _transitive_ when every member of a member of the class is a member of the
+class. For the class of members of a set this is {name}`ZFSet.IsTransitive`
+({forward}`ZFClass.isTransitive_coe`).
 -/
 def IsTransitive (C : ZFClass.{u}) : Prop :=
   ∀ x ∈ C, ∀ y ∈ x, y ∈ C
@@ -84,7 +90,8 @@ theorem isTransitive_empty : IsTransitive (∅ : ZFClass.{u}) :=
   fun _ hx ↦ hx.elim
 
 /-- The class of all ordinals is transitive: the members of an ordinal are ordinals. By the
-Burali-Forti paradox `ZFSet.isOrdinal_notCMem_univ`, it is not the class of members of a set. -/
+Burali-Forti paradox {name}`ZFSet.isOrdinal_notCMem_univ`, it is not the class of members of a set.
+-/
 theorem isTransitive_setOf_isOrdinal : IsTransitive {x : ZFSet.{u} | x.IsOrdinal} :=
   fun _ hx _ hy ↦ ZFSet.IsOrdinal.mem hx hy
 

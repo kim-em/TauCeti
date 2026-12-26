@@ -10,76 +10,83 @@ public import TauCeti.ModelTheory.SetTheory.Definable
 public import TauCeti.SetTheory.Forcing.CodedPreorder
 public import TauCeti.SetTheory.Forcing.RegularCompletion
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ground-internal regular completion of a coded preorder
 
-Let `P` be a preorder of forcing conditions coded in a transitive set `M` that is a model of ZF.
-Inside `M`, the regular-open completion `RO(P)` is computed from the codes: its elements are the
-regular cuts of `P` that belong to `M` (subsets `X ∈ M` of the set of conditions that `M` regards
-as regular cuts, `TauCeti.Forcing.CodedPreorder.regularFormula`), and its operations are computed
-in `M` by Separation. This algebra `RO(P)^M` is complete only from the point of view of `M`: a
-family of its elements has a join and a meet as soon as the family is itself an element of `M`.
-Externally it need not be complete.
+Let $`P` be a preorder of forcing conditions coded in a transitive set $`M` that is a model of ZF.
+Inside $`M`, the regular-open completion $`\operatorname{RO}(P)` is computed from the codes: its
+elements are the regular cuts of $`P` that belong to $`M` (subsets $`X \in M` of the set of
+conditions that $`M` regards as regular cuts, {name}`TauCeti.Forcing.CodedPreorder.regularFormula`),
+and its operations are computed in $`M` by Separation. This algebra $`\operatorname{RO}(P)^M` is
+complete only from the point of view of $`M`: a family of its elements has a join and a meet as soon
+as the family is itself an element of $`M`. Externally it need not be complete.
 
-This file realizes `RO(P)^M` inside the external regular completion `RO(P)` of the decoded
-preorder `P.Cond`, by decoding each regular cut of `M` to the set of conditions it contains:
+This file realizes $`\operatorname{RO}(P)^M` inside the external regular completion
+$`\operatorname{RO}(P)` of the decoded preorder {name}`TauCeti.Forcing.CodedPreorder.Cond` of $`P`,
+by decoding each regular cut of $`M` to the set of conditions it contains:
 
-* a set of conditions is *coded in the ground* (`TauCeti.Forcing.CodedPreorder.IsCoded`) when it is
-  the decoding of an element of `M`. In a transitive model of ZF, each set of conditions defined by
-  a formula with parameters in `M` is coded in `M`, by Separation, and the coded sets are closed
-  under intersections, unions, complements, pseudocomplements, downward closures, and the unions
-  and intersections of the regular cuts in a member of `M`;
-* the *ground-internal completion* `TauCeti.Forcing.CodedPreorder.internalCompletion` is the
-  Boolean subalgebra of `RO(P)` of the regular cuts coded in `M`. Its finite Boolean operations are
-  those of `RO(P)`, so the inclusion `RO(P)^M → RO(P)` is an injective homomorphism of Boolean
-  algebras (`BooleanSubalgebra.subtype`);
-* the regular cuts of `M` form an element of `M`
-  (`TauCeti.Forcing.CodedPreorder.regularCuts`), obtained by Separation from the set that Power
-  Set provides, and decoding is a bijection from its members onto the ground-internal completion
-  (`TauCeti.Forcing.CodedPreorder.regularCodeEquiv`);
-* the family of regular cuts decoded from the members of an element `F` of `M` has a join and a
+* a set of conditions is _coded in the ground_ ({forward}`TauCeti.Forcing.CodedPreorder.IsCoded`)
+  when it is the decoding of an element of $`M`. In a transitive model of ZF, each set of conditions
+  defined by a formula with parameters in $`M` is coded in $`M`, by Separation, and the coded sets
+  are closed under intersections, unions, complements, pseudocomplements, downward closures, and the
+  unions and intersections of the regular cuts in a member of $`M`;
+* the _ground-internal completion_ {forward}`TauCeti.Forcing.CodedPreorder.internalCompletion` is
+  the Boolean subalgebra of $`\operatorname{RO}(P)` of the regular cuts coded in $`M`. Its finite
+  Boolean operations are those of $`\operatorname{RO}(P)`, so the inclusion
+  $`\operatorname{RO}(P)^M \to \operatorname{RO}(P)` is an injective homomorphism of Boolean
+  algebras ({name}`BooleanSubalgebra.subtype`);
+* the regular cuts of $`M` form an element of $`M`
+  ({forward}`TauCeti.Forcing.CodedPreorder.regularCuts`), obtained by Separation from the set that
+  Power Set provides, and decoding is a bijection from its members onto the ground-internal
+  completion ({forward}`TauCeti.Forcing.CodedPreorder.regularCodeEquiv`);
+* the family of regular cuts decoded from the members of an element $`F` of $`M` has a join and a
   meet in the ground-internal completion, and the inclusion sends them to the join and the meet of
-  that family in `RO(P)`
-  (`TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`,
-  `TauCeti.Forcing.CodedPreorder.isGLB_decodeFamily`);
+  that family in $`\operatorname{RO}(P)`
+  ({forward}`TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isGLB_decodeFamily`);
 * the canonical map of a condition to its regular cut lands in the ground-internal completion, and
-  is a completion map into it (`TauCeti.Forcing.CodedPreorder.internalCompletionMap`), that is,
-  a monotone map into the nonzero elements with dense range, such that conditions whose images
-  meet are compatible, in the sense of `TauCeti.Forcing.CompletionMap`; the ground-internal
+  is a completion map into it ({forward}`TauCeti.Forcing.CodedPreorder.internalCompletionMap`), that
+  is, a monotone map into the nonzero elements with dense range, such that conditions whose images
+  meet are compatible, in the sense of {name}`TauCeti.Forcing.CompletionMap`; the ground-internal
   completion need not be externally complete.
 
-Only Power Set and the instances of the Separation schema are used from the theory of `M`.
+Only Power Set and the instances of the Separation schema are used from the theory of $`M`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.IsCoded`: the sets of conditions coded in the ground, with
-  `TauCeti.Forcing.CodedPreorder.isCoded_of_forall_mem_iff_realize` for the sets defined by a
-  formula in the ground and `TauCeti.Forcing.CodedPreorder.isCoded_of_definable` and
-  `TauCeti.Forcing.CodedPreorder.isCoded_setOf_of_definable` for the sets definable over the
-  ground.
-* `TauCeti.Forcing.CodedPreorder.decodeFamily`: the elements of `RO(P)` decoded from the members
-  of a set.
-* `TauCeti.Forcing.CodedPreorder.internalCompletion`: the ground-internal regular completion, as
-  a Boolean subalgebra of `RO(P)`, characterized by
-  `TauCeti.Forcing.CodedPreorder.mem_internalCompletion`.
-* `TauCeti.Forcing.CodedPreorder.regularCuts`: the set of the regular cuts of the ground, an
-  element of the ground, characterized by `TauCeti.Forcing.CodedPreorder.mem_regularCuts`.
-* `TauCeti.Forcing.CodedPreorder.regularCodeEquiv`: decoding identifies the regular cuts of the
-  ground with the ground-internal completion.
-* `TauCeti.Forcing.CodedPreorder.sSup_decodeFamily_mem_internalCompletion`,
-  `TauCeti.Forcing.CodedPreorder.sInf_decodeFamily_mem_internalCompletion`,
-  `TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`,
-  `TauCeti.Forcing.CodedPreorder.isGLB_decodeFamily`: joins and meets of ground-coded families.
-* `TauCeti.Forcing.CodedPreorder.internalCompletionMap`: the completion map of the decoded
+* {forward}`TauCeti.Forcing.CodedPreorder.IsCoded`: the sets of conditions coded in the ground, with
+  {forward}`TauCeti.Forcing.CodedPreorder.isCoded_of_forall_mem_iff_realize` for the sets defined by
+  a formula in the ground and {forward}`TauCeti.Forcing.CodedPreorder.isCoded_of_definable` and
+  {forward}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_of_definable` for the sets definable over
+  the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.decodeFamily`: the elements of $`\operatorname{RO}(P)`
+  decoded from the members of a set.
+* {forward}`TauCeti.Forcing.CodedPreorder.internalCompletion`: the ground-internal regular
+  completion, as a Boolean subalgebra of $`\operatorname{RO}(P)`, characterized by
+  {forward}`TauCeti.Forcing.CodedPreorder.mem_internalCompletion`.
+* {forward}`TauCeti.Forcing.CodedPreorder.regularCuts`: the set of the regular cuts of the ground,
+  an element of the ground, characterized by
+  {forward}`TauCeti.Forcing.CodedPreorder.mem_regularCuts`.
+* {forward}`TauCeti.Forcing.CodedPreorder.regularCodeEquiv`: decoding identifies the regular cuts of
+  the ground with the ground-internal completion.
+* {forward}`TauCeti.Forcing.CodedPreorder.sSup_decodeFamily_mem_internalCompletion`,
+  {forward}`TauCeti.Forcing.CodedPreorder.sInf_decodeFamily_mem_internalCompletion`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isGLB_decodeFamily`: joins and meets of ground-coded
+  families.
+* {forward}`TauCeti.Forcing.CodedPreorder.internalCompletionMap`: the completion map of the decoded
   preorder into its ground-internal completion.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter IV (relativization to transitive models) and Chapter VII, §7 (the regular-open
   completion of a forcing poset in the ground model).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (the Boolean
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (the Boolean
   completion of a partial order in the ground model).
 -/
 
@@ -115,11 +122,12 @@ theorem isCoded_univ : P.IsCoded Set.univ :=
   ⟨P.carrier, P.decode_carrier⟩
 
 variable (P) in
-/-- The elements of the regular completion `RO(P)` decoded from the members of a set `F`. A member
-of `F` contributes the set of conditions it contains when these form a regular cut, and nothing
-otherwise; a member that is not a subset of the set of conditions contributes its intersection
-with it. For a family `F` of regular cuts of the ground, these are the regular cuts of the ground
-that are members of `F` (`TauCeti.Forcing.CodedPreorder.coe_regularCodeEquiv_mem_decodeFamily_iff`).
+/-- The elements of the regular completion $`\operatorname{RO}(P)` decoded from the members of a set
+{lean}`F`. A member of {lean}`F` contributes the set of conditions it contains when these form a
+regular cut, and nothing otherwise; a member that is not a subset of the set of conditions
+contributes its intersection with it. For a family {lean}`F` of regular cuts of the ground, these
+are the regular cuts of the ground that are members of {lean}`F`
+({forward}`TauCeti.Forcing.CodedPreorder.coe_regularCodeEquiv_mem_decodeFamily_iff`).
 -/
 def decodeFamily (F : ZFSet.{u}) : Set (RegularCompletion P.Cond) :=
   {b | ∃ X ∈ F, P.decode X = (b : LowerSet P.Cond)}
@@ -129,8 +137,8 @@ theorem mem_decodeFamily {F : ZFSet.{u}} {b : RegularCompletion P.Cond} :
     b ∈ P.decodeFamily F ↔ ∃ X ∈ F, P.decode X = (b : LowerSet P.Cond) :=
   Iff.rfl
 
-/-- In a transitive set, an element `X` is a regular cut in the sense of the set exactly when the
-conditions it contains form an element of the regular completion `RO(P)`. -/
+/-- In a transitive set, an element {lean}`X` is a regular cut in the sense of the set exactly when
+the conditions it contains form an element of the regular completion $`\operatorname{RO}(P)`. -/
 theorem realize_regularFormula_iff_exists_coe_eq (hM : M.IsTransitive) (X : M) :
     regularFormula.Realize ![P.carrier, P.rel, X] ↔
       ∃ b : RegularCompletion P.Cond, ((b : LowerSet P.Cond) : Set P.Cond) = P.decode X := by
@@ -140,8 +148,8 @@ theorem realize_regularFormula_iff_exists_coe_eq (hM : M.IsTransitive) (X : M) :
   rw [← hb]
   exact ⟨b.val.lower, LowerSet.isRegular_iff.1 b.prop⟩
 
-/-- In a transitive set, the regular cuts decoded from the members of an element `F` are the
-decodings of the members of `F` that the set regards as regular cuts. -/
+/-- In a transitive set, the regular cuts decoded from the members of an element {lean}`F` are the
+decodings of the members of {lean}`F` that the set regards as regular cuts. -/
 theorem exists_mem_decodeFamily_iff (hM : M.IsTransitive) (F : M) {φ : Set P.Cond → Prop} :
     (∃ b ∈ P.decodeFamily F, φ (b : LowerSet P.Cond)) ↔ ∃ X : M, (X : ZFSet.{u}) ∈ (F : ZFSet.{u}) ∧
       regularFormula.Realize ![P.carrier, P.rel, X] ∧ φ (P.decode X) := by
@@ -151,8 +159,8 @@ theorem exists_mem_decodeFamily_iff (hM : M.IsTransitive) (F : M) {φ : Set P.Co
   obtain ⟨b, hb⟩ := (realize_regularFormula_iff_exists_coe_eq hM X).1 hX
   exact ⟨b, ⟨X, hXF, hb.symm⟩, hb ▸ h⟩
 
-/-- In a transitive set, a property holds of the regular cuts decoded from the members of an
-element `F` exactly when it holds of the decodings of the members of `F` that the set regards as
+/-- In a transitive set, a property holds of the regular cuts decoded from the members of an element
+{lean}`F` exactly when it holds of the decodings of the members of {lean}`F` that the set regards as
 regular cuts. -/
 theorem forall_mem_decodeFamily_iff (hM : M.IsTransitive) (F : M) {φ : Set P.Cond → Prop} :
     (∀ b ∈ P.decodeFamily F, φ (b : LowerSet P.Cond)) ↔ ∀ X : M, (X : ZFSet.{u}) ∈ (F : ZFSet.{u}) →
@@ -169,9 +177,9 @@ variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
 variable (P) in
-/-- In a transitive model of ZF, the set of conditions satisfying a formula `φ` in the ground,
-with parameters `v` in the ground, is coded in the ground by a subset of the set of conditions:
-the subset given by Separation. The condition is the last variable of `φ`. -/
+/-- In a transitive model of ZF, the set of conditions satisfying a formula {lean}`φ` in the ground,
+with parameters {lean}`v` in the ground, is coded in the ground by a subset of the set of
+conditions: the subset given by Separation. The condition is the last variable of {lean}`φ`. -/
 theorem exists_subset_decode_eq_setOf_realize {n : ℕ} (φ : Language.set.Formula (Fin (n + 1)))
     (v : Fin n → M) : ∃ X : M, (X : ZFSet.{u}) ⊆ P.carrier ∧
       P.decode X = {p | φ.Realize (Fin.snoc v ⟨p.val, p.val_mem hM⟩)} := by
@@ -207,9 +215,9 @@ theorem isCoded_of_definable {S : Set P.Cond}
   simp only [mem_decode, mem_sep]
   exact ⟨fun ⟨_, _, h⟩ ↦ h, fun h ↦ ⟨p.mem_carrier, p.mem_carrier, h⟩⟩
 
-/-- In a transitive model of ZF, a set of conditions given by a relation between a condition and
-two parameters `x` and `y` in the ground is coded in the ground, as soon as the relation, between
-elements of the ground, is definable over the ground. -/
+/-- In a transitive model of ZF, a set of conditions given by a relation between a condition and two
+parameters {lean}`x` and {lean}`y` in the ground is coded in the ground, as soon as the relation,
+between elements of the ground, is definable over the ground. -/
 theorem isCoded_setOf_of_definable {x y : ZFSet.{u}} {R : ZFSet.{u} → ZFSet.{u} → P.Cond → Prop}
     (h : (Set.univ : Set M).Definable Language.set {v : Fin 3 → M |
       ∃ hc : (v 0 : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}), R (v 1) (v 2) ⟨v 0, hc⟩})
@@ -299,8 +307,8 @@ theorem isCoded_Iic (q : P.Cond) : P.IsCoded (Set.Iic q) := by
     ![P.rel, ⟨q.val, q.val_mem hM⟩] fun p ↦ ?_
   simp [Formula.realize_relabel, hM.realize_pairMemFormula, Cond.le_def]
 
-/-- In a transitive model of ZF, the union of the regular cuts in a member `F` of the ground is
-coded in the ground. -/
+/-- In a transitive model of ZF, the union of the regular cuts in a member {lean}`F` of the ground
+is coded in the ground. -/
 theorem isCoded_biUnion_decodeFamily (F : M) :
     P.IsCoded (⋃ b ∈ P.decodeFamily F, (b : LowerSet P.Cond)) := by
   refine isCoded_of_forall_mem_iff_realize hM memSUnionRegularFormula ![P.carrier, P.rel, F]
@@ -308,7 +316,7 @@ theorem isCoded_biUnion_decodeFamily (F : M) :
   simpa only [Matrix.Fin.snoc_vecCons, Matrix.Fin.snoc_vecEmpty, realize_memSUnionRegularFormula hM,
     Set.mem_iUnion₂, exists_prop] using exists_mem_decodeFamily_iff hM F (φ := (p ∈ ·))
 
-/-- In a transitive model of ZF, the intersection of the regular cuts in a member `F` of the
+/-- In a transitive model of ZF, the intersection of the regular cuts in a member {lean}`F` of the
 ground is coded in the ground. -/
 theorem isCoded_biInter_decodeFamily (F : M) :
     P.IsCoded (⋂ b ∈ P.decodeFamily F, (b : LowerSet P.Cond)) := by
@@ -326,16 +334,16 @@ section InternalCompletion
 variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
-/-- In a transitive model of ZF, the complement in `RO(P)` of a regular cut coded in the ground is
-coded in the ground. -/
+/-- In a transitive model of ZF, the complement in $`\operatorname{RO}(P)` of a regular cut coded in
+the ground is coded in the ground. -/
 private theorem isCoded_coe_compl {b : RegularCompletion P.Cond}
     (hb : P.IsCoded (b : LowerSet P.Cond)) :
     P.IsCoded ((bᶜ : RegularCompletion P.Cond) : LowerSet P.Cond) := by
   rw [Heyting.Regular.coe_compl]
   exact hb.compl hM
 
-/-- In a transitive model of ZF, the meet in `RO(P)` of two regular cuts coded in the ground is
-coded in the ground. -/
+/-- In a transitive model of ZF, the meet in $`\operatorname{RO}(P)` of two regular cuts coded in
+the ground is coded in the ground. -/
 private theorem isCoded_coe_inf {a b : RegularCompletion P.Cond}
     (ha : P.IsCoded (a : LowerSet P.Cond)) (hb : P.IsCoded (b : LowerSet P.Cond)) :
     P.IsCoded ((a ⊓ b : RegularCompletion P.Cond) : LowerSet P.Cond) := by
@@ -343,11 +351,13 @@ private theorem isCoded_coe_inf {a b : RegularCompletion P.Cond}
   exact ha.inter hM hb
 
 variable (P) in
-/-- The **ground-internal regular completion** `RO(P)^M` of a preorder coded in a transitive
-model `M` of ZF, realized inside the regular completion `RO(P)` of the decoded preorder: the
-Boolean subalgebra of the regular cuts coded in the ground. Its finite Boolean operations are
-those of `RO(P)`; it is closed under the joins and meets of the families coded in the ground
-(`TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`), but need not be externally complete. -/
+/-- The *ground-internal regular completion* $`\operatorname{RO}(P)^M` of a preorder coded in a
+transitive model {lean}`M` of ZF, realized inside the regular completion $`\operatorname{RO}(P)` of
+the decoded preorder: the Boolean subalgebra of the regular cuts coded in the ground. Its finite
+Boolean operations are those of $`\operatorname{RO}(P)`; it is closed under the joins and meets of
+the families coded in the ground ({forward}`TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`), but
+need not be externally complete.
+-/
 def internalCompletion : BooleanSubalgebra (RegularCompletion P.Cond) where
   carrier := {b | P.IsCoded (b : LowerSet P.Cond)}
   supClosed' a ha b hb := by
@@ -361,14 +371,15 @@ def internalCompletion : BooleanSubalgebra (RegularCompletion P.Cond) where
     rw [← compl_top]
     exact isCoded_coe_compl hM (by simp)
 
-/-- An element of `RO(P)` belongs to the ground-internal completion exactly when it is coded in
-the ground. -/
+/-- An element of $`\operatorname{RO}(P)` belongs to the ground-internal completion exactly when it
+is coded in the ground. -/
 @[simp]
 theorem mem_internalCompletion {b : RegularCompletion P.Cond} :
     b ∈ P.internalCompletion hM ↔ P.IsCoded (b : LowerSet P.Cond) :=
   Iff.rfl
 
-/-- The image of each condition in `RO(P)` belongs to the ground-internal completion. -/
+/-- The image of each condition in $`\operatorname{RO}(P)` belongs to the ground-internal
+completion. -/
 theorem regularCondition_mem_internalCompletion (p : P.Cond) :
     regularCondition p ∈ P.internalCompletion hM := by
   have hp := isCoded_Iic hM p
@@ -382,7 +393,7 @@ theorem decodeFamily_subset_internalCompletion (F : M) :
     P.decodeFamily F ⊆ P.internalCompletion hM :=
   fun _ ⟨X, hXF, hX⟩ ↦ ⟨⟨X, hM.mem_trans hXF F.prop⟩, hX⟩
 
-/-- The join in `RO(P)` of the regular cuts in a member of the ground belongs to the
+/-- The join in $`\operatorname{RO}(P)` of the regular cuts in a member of the ground belongs to the
 ground-internal completion. -/
 theorem sSup_decodeFamily_mem_internalCompletion (F : M) :
     sSup (P.decodeFamily F) ∈ P.internalCompletion hM := by
@@ -392,7 +403,7 @@ theorem sSup_decodeFamily_mem_internalCompletion (F : M) :
   rw [mem_internalCompletion, Heyting.Regular.coe_sSup]
   exact (hF.compl hM).compl hM
 
-/-- The meet in `RO(P)` of the regular cuts in a member of the ground belongs to the
+/-- The meet in $`\operatorname{RO}(P)` of the regular cuts in a member of the ground belongs to the
 ground-internal completion. -/
 theorem sInf_decodeFamily_mem_internalCompletion (F : M) :
     sInf (P.decodeFamily F) ∈ P.internalCompletion hM := by
@@ -401,8 +412,9 @@ theorem sInf_decodeFamily_mem_internalCompletion (F : M) :
     (g := ((↑) : LowerSet P.Cond → Set P.Cond)), ← LowerSet.coe_sInf] at hF
   rwa [mem_internalCompletion, Heyting.Regular.coe_sInf]
 
-/-- The regular cuts in a member `F` of the ground have a join in the ground-internal completion,
-which the inclusion into `RO(P)` sends to their join in `RO(P)`. -/
+/-- The regular cuts in a member {lean}`F` of the ground have a join in the ground-internal
+completion, which the inclusion into $`\operatorname{RO}(P)` sends to their join in
+$`\operatorname{RO}(P)`. -/
 theorem isLUB_decodeFamily (F : M) :
     IsLUB {b : P.internalCompletion hM | (b : RegularCompletion P.Cond) ∈ P.decodeFamily F}
       ⟨sSup (P.decodeFamily F), sSup_decodeFamily_mem_internalCompletion hM F⟩ :=
@@ -411,8 +423,9 @@ theorem isLUB_decodeFamily (F : M) :
     (sSup_le fun b hb ↦ @hc ⟨b, decodeFamily_subset_internalCompletion hM F hb⟩ hb :
       _ ≤ (c : RegularCompletion P.Cond))⟩
 
-/-- The regular cuts in a member `F` of the ground have a meet in the ground-internal completion,
-which the inclusion into `RO(P)` sends to their meet in `RO(P)`. -/
+/-- The regular cuts in a member {lean}`F` of the ground have a meet in the ground-internal
+completion, which the inclusion into $`\operatorname{RO}(P)` sends to their meet in
+$`\operatorname{RO}(P)`. -/
 theorem isGLB_decodeFamily (F : M) :
     IsGLB {b : P.internalCompletion hM | (b : RegularCompletion P.Cond) ∈ P.decodeFamily F}
       ⟨sInf (P.decodeFamily F), sInf_decodeFamily_mem_internalCompletion hM F⟩ :=
@@ -447,7 +460,7 @@ theorem exists_forall_mem_iff_regularFormula : ∃ R : M, ∀ X : M,
   exact ⟨fun h ↦ h.2, fun h ↦ ⟨hY X fun _ hZ ↦ h.1 hZ, h⟩⟩
 
 variable (P) in
-/-- The **set of regular cuts** of a preorder coded in a transitive model of ZF: the element of
+/-- The *set of regular cuts* of a preorder coded in a transitive model of ZF: the element of
 the ground whose members are the subsets of the set of conditions that the ground regards as
 regular cuts. -/
 noncomputable def regularCuts : M :=
@@ -495,10 +508,10 @@ theorem decode_regularCodeEquiv_symm_apply (b : P.internalCompletion hM) :
       (((b : RegularCompletion P.Cond) : LowerSet P.Cond) : Set P.Cond) := by
   rw [← coe_regularCodeEquiv_apply, Equiv.apply_symm_apply]
 
-/-- For a set `F` of subsets of the set of conditions, in particular a family of regular cuts of
-the ground, the element of the ground-internal completion decoded from a regular cut `X` of the
-ground is among the regular cuts decoded from the members of `F` exactly when `X` belongs to
-`F`. -/
+/-- For a set {lean}`F` of subsets of the set of conditions, in particular a family of regular cuts
+of the ground, the element of the ground-internal completion decoded from a regular cut {lean}`X` of
+the ground is among the regular cuts decoded from the members of {lean}`F` exactly when {lean}`X`
+belongs to {lean}`F`. -/
 theorem coe_regularCodeEquiv_mem_decodeFamily_iff {F : ZFSet.{u}}
     (hF : ∀ Y ∈ F, Y ⊆ P.carrier)
     (X : {X : M // (X : ZFSet.{u}) ∈ (P.regularCuts hM : ZFSet.{u})}) :
@@ -521,8 +534,8 @@ def internalCompletionMap : CompletionMap P.Cond (P.internalCompletion hM) where
     regularCondition_inf_regularCondition_ne_bot_iff.1 fun h' ↦ h (Subtype.ext h')
   exists_le' _ hb := exists_regularCondition_le fun h ↦ hb (Subtype.ext h)
 
-/-- The inclusion into `RO(P)` sends the image of a condition in the ground-internal completion
-to its image in `RO(P)`. -/
+/-- The inclusion into $`\operatorname{RO}(P)` sends the image of a condition in the ground-internal
+completion to its image in $`\operatorname{RO}(P)`. -/
 @[simp]
 theorem coe_internalCompletionMap_apply (p : P.Cond) :
     (P.internalCompletionMap hM p : RegularCompletion P.Cond) = regularCondition p :=

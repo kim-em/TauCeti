@@ -8,6 +8,9 @@ module
 public import TauCeti.SetTheory.Descriptive.BorelReducibility
 public import TauCeti.SetTheory.Descriptive.InvariantSeparation
 import Mathlib.Topology.Compactness.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable separation for closed equivalence relations
@@ -27,15 +30,15 @@ it suffices that open sets are measurable.
 
 ## Main results
 
-* `Setoid.countablySeparated_quotient_of_isClosed`: the quotient of a closed equivalence relation
-  on a Polish space is countably separated.
+* {forward}`Setoid.countablySeparated_quotient_of_isClosed`: the quotient of a closed equivalence
+  relation on a Polish space is countably separated.
 
-* `Setoid.isSmooth_of_isClosed`: a closed equivalence relation on a Polish space is smooth.
+* {forward}`Setoid.isSmooth_of_isClosed`: a closed equivalence relation on a Polish space is smooth.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Springer, 1995.
-* S. Gao, *Invariant Descriptive Set Theory*, CRC Press, 2009 (closed equivalence relations
+* A. S. Kechris, _Classical Descriptive Set Theory_, Springer, 1995.
+* S. Gao, _Invariant Descriptive Set Theory_, CRC Press, 2009 (closed equivalence relations
   are smooth, via invariant separation).
 -/
 

@@ -7,33 +7,37 @@ module
 
 public import TauCeti.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.SetTheory.Descriptive.Tree.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cover graph of a tree order
 
-For a tree order `r` (`TauCeti.IsTreeOrder`: a partial order with a least element whose principal
-down-sets are finite chains), the *cover graph* joins `u` and `v` when one covers the other; it
-is the simple graph `SimpleGraph.fromRel (RelCovBy r)`. This file shows that the cover graph is a
-tree, and that the order is recovered from the graph and its least element: `x ≤ y` exactly when
-`x` lies on the path from the least element to `y`. So a graph isomorphism between the cover
-graphs of two tree orders that maps least element to least element is an isomorphism of the
-orders.
+For a tree order $`r` ({name}`TauCeti.IsTreeOrder`: a partial order with a least element whose
+principal down-sets are finite chains), the _cover graph_ joins $`u` and $`v` when one covers the
+other; it is the simple graph
+{forward_lean (ns := TauCeti.IsTreeOrder)}`SimpleGraph.fromRel (RelCovBy r)`. This file shows that
+the cover graph is a tree, and that the order is recovered from the graph and its least element:
+$`x \le y` exactly when $`x` lies on the path from the least element to $`y`. So a graph isomorphism
+between the cover graphs of two tree orders that maps least element to least element is an
+isomorphism of the orders.
 
-Every element `y` other than the least element covers exactly one element, its *parent*: the
-largest element of the finite chain of strict predecessors of `y`. Following parents down from
-`y` gives a path from the least element to `y` whose vertices are the predecessors of `y`. The
+Every element $`y` other than the least element covers exactly one element, its _parent_: the
+largest element of the finite chain of strict predecessors of $`y`. Following parents down from
+$`y` gives a path from the least element to $`y` whose vertices are the predecessors of $`y`. The
 graph is acyclic because each vertex has at most one neighbour with at most as many predecessors
 as itself: its parent.
 
 ## Main results
 
-* `TauCeti.IsTreeOrder.exists_isPath_support`: the path of parents from the least element to `y`
-  passes exactly through the predecessors of `y`.
-* `TauCeti.IsTreeOrder.isTree_fromRel_relCovBy`: the cover graph of a tree order is a tree.
-* `TauCeti.IsTreeOrder.mem_support_iff_rel`: on every path from the least element to `y`, the
-  vertices are exactly the predecessors of `y`.
-* `TauCeti.IsTreeOrder.rel_iff_of_iso`: an isomorphism of cover graphs of tree orders mapping
-  least element to least element is an isomorphism of the orders.
+* {forward}`TauCeti.IsTreeOrder.exists_isPath_support`: the path of parents from the least element
+  to $`y` passes exactly through the predecessors of $`y`.
+* {forward}`TauCeti.IsTreeOrder.isTree_fromRel_relCovBy`: the cover graph of a tree order is a tree.
+* {forward}`TauCeti.IsTreeOrder.mem_support_iff_rel`: on every path from the least element to $`y`,
+  the vertices are exactly the predecessors of $`y`.
+* {forward}`TauCeti.IsTreeOrder.rel_iff_of_iso`: an isomorphism of cover graphs of tree orders
+  mapping least element to least element is an isomorphism of the orders.
 -/
 
 public section
@@ -49,8 +53,8 @@ namespace IsTreeOrder
 variable {r : V → V → Prop} (h : IsTreeOrder r)
 include h
 
-/-- **The path of parents.** In the cover graph of a tree order with least element `a`, there is
-a path from `a` to `y` whose vertices are exactly the predecessors of `y`. -/
+/-- *The path of parents.* In the cover graph of a tree order with least element {lean}`a`, there is
+a path from {lean}`a` to {lean}`y` whose vertices are exactly the predecessors of {lean}`y`. -/
 theorem exists_isPath_support {a : V} (ha : ∀ x, r a x) (y : V) :
     ∃ p : (SimpleGraph.fromRel (RelCovBy r)).Walk a y, p.IsPath ∧
       ∀ x, x ∈ p.support ↔ r x y := by
@@ -91,12 +95,13 @@ theorem isAcyclic_fromRel_relCovBy : (SimpleGraph.fromRel (RelCovBy r)).IsAcycli
   exact isAcyclic_of_forall_adj_le_eq (fun v => {w | r w v}.ncard)
     fun _ _ _ hu hw hu' hw' => h.eq_of_relCovBy (hcov hu hu') (hcov hw hw')
 
-/-- **The cover graph of a tree order is a tree.** -/
+/-- *The cover graph of a tree order is a tree.* -/
 theorem isTree_fromRel_relCovBy : (SimpleGraph.fromRel (RelCovBy r)).IsTree :=
   ⟨h.connected_fromRel_relCovBy, h.isAcyclic_fromRel_relCovBy⟩
 
-/-- **The order of a tree order is read off its cover graph.** On every path from the least
-element `a` to `y` in the cover graph, the vertices are exactly the predecessors of `y`. -/
+/-- *The order of a tree order is read off its cover graph.* On every path from the least element
+{lean}`a` to {lean}`y` in the cover graph, the vertices are exactly the predecessors of {lean}`y`.
+-/
 theorem mem_support_iff_rel {a y : V} (ha : ∀ x, r a x)
     (p : (SimpleGraph.fromRel (RelCovBy r)).Walk a y) (hp : p.IsPath) (x : V) :
     x ∈ p.support ↔ r x y := by
@@ -106,9 +111,9 @@ theorem mem_support_iff_rel {a y : V} (ha : ∀ x, r a x)
   rw [show p = q from congrArg Subtype.val this, hsupp]
 
 omit h in
-/-- **Cover graphs determine tree orders.** A graph isomorphism between the cover graphs of tree
-orders `r` and `s` mapping a least element of `r` to a least element of `s` is an isomorphism of
-the orders. -/
+/-- *Cover graphs determine tree orders.* A graph isomorphism between the cover graphs of tree
+orders {lean}`r` and {lean}`s` mapping a least element of {lean}`r` to a least element of {lean}`s`
+is an isomorphism of the orders. -/
 theorem rel_iff_of_iso {s : W → W → Prop} (hr : IsTreeOrder r) (hs : IsTreeOrder s)
     (σ : SimpleGraph.fromRel (RelCovBy r) ≃g SimpleGraph.fromRel (RelCovBy s)) {a : V}
     (ha : ∀ x, r a x) (hσa : ∀ x, s (σ a) x) (x y : V) : s (σ x) (σ y) ↔ r x y := by

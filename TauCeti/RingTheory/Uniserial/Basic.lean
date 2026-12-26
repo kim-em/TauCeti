@@ -16,7 +16,8 @@ set_option doc.verso true
 # Uniserial modules
 
 A module is uniserial when its submodules are totally ordered. We express this by
-`Std.Total (α := Submodule R M) (· ≤ ·)`. This convention includes the zero module.
+{name}`Std.Total` for the relation $`\le` on {name}`Submodule` $`R` $`M`.
+This convention includes the zero module.
 
 ## Main results
 

@@ -8,15 +8,17 @@ module
 public import TauCeti.RingTheory.Unramified.AdjoinRoot
 public import TauCeti.RingTheory.Localization.Away.Units
 
+set_option doc.verso true
+
 /-!
 # Invertibility of the exponent of an unramified root extraction
 
-For a positive exponent `n`, formal unramifiedness of `R[X]/(X^n - a)` forces `n` to be a unit
-of `R`: the derivative is `n X^(n-1)`, and the finite free positive-rank algebra reflects units.
-The radicand need not be invertible, and `R` need not be a domain.
+For a positive exponent $`n`, formal unramifiedness of $`R[X]/(X^n - a)` forces $`n` to be a unit
+of $`R`: the derivative is $`n X^{n-1}`, and the finite free positive-rank algebra reflects units.
+The radicand need not be invertible, and $`R` need not be a domain.
 
-If this condition is established after inverting a prime element `f`, and `n` does not vanish
-along `f`, it descends to `R`. This is the exponent-invertibility step in the local structure
+If this condition is established after inverting a prime element $`f`, and $`n` does not vanish
+along $`f`, it descends to $`R`. This is the exponent-invertibility step in the local structure
 of tame covers along a regular divisor; see the proof of Stacks Project, Lemma 58.31.5
 ([Tag 0EYG](https://stacks.math.columbia.edu/tag/0EYG)).
 -/
@@ -45,9 +47,9 @@ end TauCeti
 
 namespace Prime
 
-/-- An exponent of an unramified root extraction over `R[1/f]` descends to a unit of `R`
-if it is not divisible by the prime element `f`. In particular this applies to an étale root
-algebra and an exponent nonzero in the residue field at `(f)`. -/
+/-- An exponent of an unramified root extraction over $`R[1/f]` descends to a unit of {lean}`R`
+if it is not divisible by the prime element {lean}`f`. In particular this applies to an étale root
+algebra and an exponent nonzero in the residue field at $`(f)`. -/
 theorem isUnit_natCast_of_formallyUnramified_adjoinRoot_X_pow_sub_C_away {R S : Type*}
     [CommRing R] [IsDomain R] [CommRing S] [Algebra R S] {f : R}
     [IsLocalization.Away f S] (hf : Prime f) (a : S) {n : ℕ} (hfn : ¬f ∣ (n : R))

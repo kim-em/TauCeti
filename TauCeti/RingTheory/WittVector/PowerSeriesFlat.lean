@@ -11,46 +11,52 @@ public import Mathlib.RingTheory.WittVector.Domain
 public import TauCeti.RingTheory.PowerSeries.Evaluation
 public import TauCeti.RingTheory.PowerSeries.Flat
 public import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flatness of Witt vectors over power series
 
-Let `S` be a perfect ring of characteristic `p`, let `O` be a noetherian ring in which `(p)` is a
-maximal ideal, such as `ℤ_p` or the Witt vectors `W(k)` of a perfect field `k`, and let
-`φ : O →+* W(S)` be any ring homomorphism. If `W(S)` is complete for an ideal `I` containing
-`a ∈ W(S)`, power series over `O` can be evaluated at `a` along `φ`
-(`PowerSeries.adicEval₂Hom`). This file decides when this evaluation map `O⟦X⟧ → W(S)` is flat
-and faithfully flat, in terms of the zeroth Witt coordinate `a₀ ∈ S` of `a` alone:
+Let $`S` be a perfect ring of characteristic $`p`, let $`O` be a noetherian ring in which $`(p)` is
+a maximal ideal, such as $`\mathbb{Z}_p` or the Witt vectors $`W(k)` of a perfect field $`k`, and
+let $`\varphi` from $`O` to $`W(S)` be any ring homomorphism. If $`W(S)` is complete for an ideal
+$`I` containing $`a \in W(S)`, power series over $`O` can be evaluated at $`a` along $`\varphi`
+({name}`PowerSeries.adicEval₂Hom`). This file decides when this evaluation map
+$`O[\![X]\!] \to W(S)` is flat and faithfully flat, in terms of the zeroth Witt coordinate
+$`a_0 \in S` of $`a` alone:
 
-* it is flat exactly when `a₀` is a nonzerodivisor of `S`
-  (`TauCeti.WittVector.flat_adicEval₂Hom_iff`);
-* if `O` is local with maximal ideal `(p)`, it is faithfully flat exactly when moreover `a₀` is
-  not a unit (`TauCeti.WittVector.faithfullyFlat_adicEval₂Hom_iff`).
+* it is flat exactly when $`a_0` is a nonzerodivisor of $`S`
+  ({forward}`TauCeti.WittVector.flat_adicEval₂Hom_iff`);
+* if $`O` is local with maximal ideal $`(p)`, it is faithfully flat exactly when moreover $`a_0` is
+  not a unit ({forward}`TauCeti.WittVector.faithfullyFlat_adicEval₂Hom_iff`).
 
-The ring `W(S)` is far from noetherian, for instance for `S = O_C♭` the tilt of the ring of
-integers of a complete algebraically closed field `C`, when `W(S) = A_inf`. Flatness is
-nevertheless decided modulo `p` by the criterion of Bhatt–Morrow–Scholze, Remark 4.31
-(`PowerSeries.flat_iff_isSMulRegular_quotSMulTop`): `W(S)` is `p`-adically complete and
-`p`-torsion-free, and `W(S) ⧸ p ≅ S` through the zeroth Witt coordinate, on which `X` acts as
-multiplication by `a₀`. Faithful flatness then asks that the maximal ideal `(p, X)` of `O⟦X⟧`
-generate a proper ideal of `W(S)`: its image consists of Witt vectors whose zeroth coordinate is
-divisible by `a₀`. Since `φ` is arbitrary, nothing about the coefficient map is needed.
+The ring $`W(S)` is far from noetherian, for instance for $`S = O_C^{\flat}` the tilt of the ring of
+integers of a complete algebraically closed field $`C`, when $`W(S) = A_{\mathrm{inf}}`. Flatness is
+nevertheless decided modulo $`p` by the criterion of Bhatt–Morrow–Scholze, Remark 4.31
+({name}`PowerSeries.flat_iff_isSMulRegular_quotSMulTop`): $`W(S)` is $`p`-adically complete and
+$`p`-torsion-free, and $`W(S) / p \cong S` through the zeroth Witt coordinate, on which $`X` acts as
+multiplication by $`a_0`. Faithful flatness then asks that the maximal ideal $`(p, X)` of
+$`O[\![X]\!]` generate a proper ideal of $`W(S)`: its image consists of Witt vectors whose zeroth
+coordinate is divisible by $`a_0`. Since $`\varphi` is arbitrary, nothing about the coefficient map
+is needed.
 
-Two maps of `p`-adic Hodge theory have this shape: the cyclotomic maps `ℤ_p⟦T⟧ → A_inf`,
-`T ↦ [ε ^ (1 / p ^ j)] - 1`, with `a₀ = ε ^ (1 / p ^ j) - 1` (see
-`TauCeti.RingTheory.Perfectoid.Cyclotomic.PowerSeries`), and Kisin's map `W(k)⟦u⟧ → A_inf`,
-`u ↦ [π♭]`, with `a₀ = π♭`.
+Two maps of $`p`-adic Hodge theory have this shape: the cyclotomic maps
+$`\mathbb{Z}_p[\![T]\!] \to A_{\mathrm{inf}}`, $`T \mapsto [\varepsilon^{1 / p^j}] - 1`, with
+$`a_0 = \varepsilon^{1 / p^j} - 1` (see
+{module -checked}`TauCeti.RingTheory.Perfectoid.Cyclotomic.PowerSeries`), and Kisin's map
+$`W(k)[\![u]\!] \to A_{\mathrm{inf}}`, $`u \mapsto [\pi^{\flat}]`, with $`a_0 = \pi^{\flat}`.
 
 ## Main results
 
-* `TauCeti.WittVector.flat_adicEval₂Hom_iff`: evaluation at `a` is flat if and only if `a₀` is a
-  nonzerodivisor.
-* `TauCeti.WittVector.faithfullyFlat_adicEval₂Hom_iff`: evaluation at `a` is faithfully flat if and
-  only if `a₀` is a nonzerodivisor and a nonunit.
+* {forward}`TauCeti.WittVector.flat_adicEval₂Hom_iff`: evaluation at $`a` is flat if and only if
+  $`a_0` is a nonzerodivisor.
+* {forward}`TauCeti.WittVector.faithfullyFlat_adicEval₂Hom_iff`: evaluation at $`a` is faithfully
+  flat if and only if $`a_0` is a nonzerodivisor and a nonunit.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128
   (2018), Remark 4.31 and Lemma 4.30.
 -/
 
@@ -66,8 +72,8 @@ variable {p : ℕ} [hp : Fact p.Prime] {S : Type*} [CommRing S] [CharP S p] [Per
   {O : Type*} [CommRing O] (φ : O →+* _root_.WittVector p S) (I : Ideal (_root_.WittVector p S))
   [IsAdicComplete I (_root_.WittVector p S)] {a : _root_.WittVector p S} (ha : a ∈ I)
 
-/-- Through any evaluation map, `p` acts on `W(S)` as `p`, so `p W(S)` consists of the Witt
-vectors with vanishing zeroth coordinate. -/
+/-- Through any evaluation map, {lean}`p` acts on $`W(S)` as {lean}`p`, so $`p W(S)` consists of the
+Witt vectors with vanishing zeroth coordinate. -/
 private theorem mem_smul_top_C_natCast_iff [Algebra O⟦X⟧ (_root_.WittVector p S)]
     (h : algebraMap O⟦X⟧ (_root_.WittVector p S) = adicEval₂Hom φ I ha)
     {m : _root_.WittVector p S} :
@@ -77,8 +83,8 @@ private theorem mem_smul_top_C_natCast_iff [Algebra O⟦X⟧ (_root_.WittVector 
   simp [Algebra.smul_def, h, mul_comm]
 
 omit [PerfectRing S p] in
-/-- The zeroth Witt coordinate of the value of a series is divisible by that of `a` as soon as the
-constant term of the series lies in `(p)`. -/
+/-- The zeroth Witt coordinate of the value of a series is divisible by that of {lean}`a` as soon as
+the constant term of the series lies in $`(p)`. -/
 private theorem dvd_coeff_zero_adicEval₂Hom {r : O⟦X⟧} (hr : constantCoeff r ∈ span {(p : O)}) :
     a.coeff 0 ∣ (adicEval₂Hom φ I ha r).coeff 0 := by
   obtain ⟨c, hc⟩ := mem_span_singleton'.mp hr
@@ -86,10 +92,11 @@ private theorem dvd_coeff_zero_adicEval₂Hom {r : O⟦X⟧} (hr : constantCoeff
   simp [_root_.WittVector.add_coeff_zero, _root_.WittVector.mul_coeff_zero, map_natCast,
     mul_comm (φ c)]
 
-/-- **Flatness of `W(S)` over power series.** Let `O` be a noetherian ring in which `(p)` is a
-maximal ideal, such as `ℤ_p` or `W(k)` for a perfect field `k`, and `S` a perfect ring of
-characteristic `p`. Evaluating power series over `O` at `a ∈ W(S)` makes `W(S)` a flat
-`O⟦X⟧`-algebra exactly when the zeroth Witt coordinate of `a` is a nonzerodivisor of `S`. -/
+/-- *Flatness of $`W(S)` over power series.* Let {lean}`O` be a noetherian ring in which $`(p)` is a
+maximal ideal, such as $`\mathbb{Z}_p` or $`W(k)` for a perfect field $`k`, and {lean}`S` a perfect
+ring of characteristic {lean}`p`. Evaluating power series over {lean}`O` at $`a \in W(S)` makes
+$`W(S)` a flat {lean}`O⟦X⟧`-algebra exactly when the zeroth Witt coordinate of {lean}`a` is a
+nonzerodivisor of {lean}`S`. -/
 theorem flat_adicEval₂Hom_iff [IsNoetherianRing O] (hO : (span {(p : O)}).IsMaximal) :
     (adicEval₂Hom φ I ha).Flat ↔ IsSMulRegular S (a.coeff 0) := by
   algebraize [adicEval₂Hom φ I ha]
@@ -111,11 +118,11 @@ theorem flat_adicEval₂Hom_iff [IsNoetherianRing O] (hO : (span {(p : O)}).IsMa
     fun h m hm ↦ isSMulRegular_iff_right_eq_zero_of_smul.mp h _ hm⟩
   simpa using h (teichmuller p s) (by simpa using hs)
 
-/-- **Faithful flatness of `W(S)` over power series.** Let `O` be a noetherian local ring with
-maximal ideal `(p)`, such as `ℤ_p` or `W(k)` for a perfect field `k`, and `S` a perfect ring of
-characteristic `p`. Evaluating power series over `O` at `a ∈ W(S)` makes `W(S)` a faithfully flat
-`O⟦X⟧`-algebra exactly when the zeroth Witt coordinate of `a` is a nonzerodivisor and a nonunit
-of `S`. -/
+/-- *Faithful flatness of $`W(S)` over power series.* Let {lean}`O` be a noetherian local ring with
+maximal ideal $`(p)`, such as $`\mathbb{Z}_p` or $`W(k)` for a perfect field $`k`, and {lean}`S` a
+perfect ring of characteristic {lean}`p`. Evaluating power series over {lean}`O` at $`a \in W(S)`
+makes $`W(S)` a faithfully flat {lean}`O⟦X⟧`-algebra exactly when the zeroth Witt coordinate of
+{lean}`a` is a nonzerodivisor and a nonunit of {lean}`S`. -/
 theorem faithfullyFlat_adicEval₂Hom_iff [IsNoetherianRing O] [IsLocalRing O]
     (hO : maximalIdeal O = span {(p : O)}) :
     (adicEval₂Hom φ I ha).FaithfullyFlat ↔

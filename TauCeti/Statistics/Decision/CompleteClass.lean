@@ -10,6 +10,8 @@ import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Convex.Combination
 import Mathlib.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-!
 # Complete classes for finite parameter sets
 
@@ -20,7 +22,7 @@ orthant from the risk set and normalize the separating functional to have total 
 
 ## References
 
-* T. S. Ferguson, *Mathematical Statistics: A Decision Theoretic Approach*, Academic Press
+* T. S. Ferguson, _Mathematical Statistics: A Decision Theoretic Approach_, Academic Press
   (1967), Theorems 2.6.1, 2.10.1 and 2.10.2.
 -/
 
@@ -95,7 +97,7 @@ private theorem exists_supporting_risk_weights [Fintype Θ] [Nonempty Θ] (hc : 
     rw [hweighted, hweighted]
     exact div_le_div_of_nonneg_right ((hle le_rfl).trans (hfC z hz)) hpos.le
 
-/-- **Complete class theorem.** Every risk vector in a closed, convex, bounded-below risk set on
+/-- *Complete class theorem.* Every risk vector in a closed, convex, bounded-below risk set on
 a nonempty finite parameter space is dominated by an admissible risk vector minimizing average
 risk for a probability vector on the parameters. -/
 theorem exists_admissible_bayes_risk_le_of_closed_convex [Fintype Θ] [Nonempty Θ] (hc : Convex ℝ C)

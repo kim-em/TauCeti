@@ -8,54 +8,63 @@ module
 public import TauCeti.SetTheory.Forcing.BName.Truth
 public import TauCeti.SetTheory.Forcing.PName.Forces
 public import TauCeti.SetTheory.Forcing.RegularCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forcing and Boolean values of poset names in a completion
 
-Let `e : CompletionMap P B` be a completion map of a preorder `P` of forcing conditions into a
-complete Boolean algebra `B`, and write `σ̂ = σ.relabel e` for the Boolean-weighted name obtained
-from a poset name `σ` by replacing each condition by its image under `e`. This file describes the
-conditions `p` whose image lies below the Boolean values `⟦σ̂ ∈ τ̂⟧` and `⟦σ̂ = τ̂⟧` by the clauses
-with which atomic forcing is defined by recursion on names (Kunen, Chapter VII, §3), dense below
-`p` meaning that every strengthening of `p` has a strengthening in the set:
+Let $`e : \operatorname{CompletionMap}(P, B)` be a completion map of a preorder $`P` of forcing
+conditions into a complete Boolean algebra $`B`, and write
+$`\hat{\sigma} = \operatorname{relabel}(\sigma, e)` for the Boolean-weighted name obtained from a
+poset name $`\sigma` by replacing each condition by its image under $`e`. This file describes the
+conditions $`p` whose image lies below the Boolean values $`[\![\hat{\sigma} \in \hat{\tau}]\!]` and
+$`[\![\hat{\sigma} = \hat{\tau}]\!]` by the clauses with which atomic forcing is defined by
+recursion on names (Kunen, Chapter VII, §3), dense below $`p` meaning that every strengthening of
+$`p` has a strengthening in the set:
 
-* `e p ≤ ⟦σ̂ ∈ τ̂⟧` exactly when the conditions `q` with `q ≤ τ.cond j` and `e q ≤ ⟦τ̂ⱼ = σ̂⟧` for
-  some child `τⱼ = τ.child j` of `τ` are dense below `p`;
-* `e p ≤ ⟦σ̂ = τ̂⟧` exactly when, for each child `σᵢ` of `σ`, the conditions `q` such that
-  `q ≤ σ.cond i` implies `q ≤ τ.cond j` and `e q ≤ ⟦σ̂ᵢ = τ̂ⱼ⟧` for some child `τⱼ` of `τ` are dense
-  below `p`, and symmetrically for each child of `τ`.
+* $`e(p) \le [\![\hat{\sigma} \in \hat{\tau}]\!]` exactly when the conditions $`q` with
+  $`q \le \operatorname{cond}(\tau, j)` and $`e(q) \le [\![\hat{\tau}_j = \hat{\sigma}]\!]` for some
+  child $`\tau_j = \operatorname{child}(\tau, j)` of $`\tau` are dense below $`p`;
+* $`e(p) \le [\![\hat{\sigma} = \hat{\tau}]\!]` exactly when, for each child $`\sigma_i` of
+  $`\sigma`, the conditions $`q` such that $`q \le \operatorname{cond}(\sigma, i)` implies
+  $`q \le \operatorname{cond}(\tau, j)` and $`e(q) \le [\![\hat{\sigma}_i = \hat{\tau}_j]\!]` for
+  some child $`\tau_j` of $`\tau` are dense below $`p`, and symmetrically for each child of $`\tau`.
 
 The second clause is a recursion on the first name, so at most one relation between conditions and
-pairs of names satisfies it, and `e p ≤ ⟦σ̂ = τ̂⟧` does. Hence a forcing relation for equality
-defined by this recursion is the relation `e p ≤ ⟦σ̂ = τ̂⟧`, and by the first clause the forcing
-relation for membership is `e p ≤ ⟦σ̂ ∈ τ̂⟧`: this is the atomic case of the comparison
-`p ⊩ φ ↔ e p ≤ ⟦φ⟧` between forcing over poset names and Boolean values of the relabelled names.
+pairs of names satisfies it, and $`e(p) \le [\![\hat{\sigma} = \hat{\tau}]\!]` does. Hence a forcing
+relation for equality defined by this recursion is the relation
+$`e(p) \le [\![\hat{\sigma} = \hat{\tau}]\!]`, and by the first clause the forcing relation for
+membership is $`e(p) \le [\![\hat{\sigma} \in \hat{\tau}]\!]`: this is the atomic case of the
+comparison $`p \Vdash \varphi \iff e(p) \le [\![\varphi]\!]` between forcing over poset names and
+Boolean values of the relabelled names.
 
-By induction on formulas, the comparison extends to every formula of set theory. For a family `N`
-of poset names, let `D` be the set of their relabellings. A condition `p` forces `φ` with the
-quantifiers ranging over `N` exactly when `e p` lies below the Boolean value of `φ` with the
-quantifiers ranging over `D`, the variables being assigned corresponding names. For implication
-the inductive step is `TauCeti.Forcing.CompletionMap.apply_le_himp_iff`; for `∀`, every member of
-`D` is the relabelling of a member of `N`.
+By induction on formulas, the comparison extends to every formula of set theory. For a family $`N`
+of poset names, let $`D` be the set of their relabellings. A condition $`p` forces $`\varphi` with
+the quantifiers ranging over $`N` exactly when $`e(p)` lies below the Boolean value of $`\varphi`
+with the quantifiers ranging over $`D`, the variables being assigned corresponding names. For
+implication the inductive step is {name}`TauCeti.Forcing.CompletionMap.apply_le_himp_iff`; for
+$`\forall`, every member of $`D` is the relabelling of a member of $`N`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CompletionMap.le_memVal_relabel_iff`: the membership clause.
-* `TauCeti.Forcing.CompletionMap.le_eqVal_relabel_iff`: the equality clause.
-* `TauCeti.Forcing.CompletionMap.iff_le_eqVal_relabel_of_forall_iff`: a relation satisfying the
-  equality clause is the relation `e p ≤ ⟦σ̂ = τ̂⟧`.
-* `TauCeti.Forcing.CompletionMap.forcesEq_iff_le_eqVal_relabel` and
-  `TauCeti.Forcing.CompletionMap.forcesMem_iff_le_memVal_relabel`: the recursively defined atomic
-  forcing relations agree with the Boolean values in the completion.
-* `TauCeti.Forcing.CompletionMap.forces_iff_le_truth`: forcing a formula over a family of poset
-  names is lying below its Boolean value over the relabelled family.
+* {forward}`TauCeti.Forcing.CompletionMap.le_memVal_relabel_iff`: the membership clause.
+* {forward}`TauCeti.Forcing.CompletionMap.le_eqVal_relabel_iff`: the equality clause.
+* {forward}`TauCeti.Forcing.CompletionMap.iff_le_eqVal_relabel_of_forall_iff`: a relation satisfying
+  the equality clause is the relation $`e(p) \le [\![\hat{\sigma} = \hat{\tau}]\!]`.
+* {forward}`TauCeti.Forcing.CompletionMap.forcesEq_iff_le_eqVal_relabel` and
+  {forward}`TauCeti.Forcing.CompletionMap.forcesMem_iff_le_memVal_relabel`: the recursively defined
+  atomic forcing relations agree with the Boolean values in the completion.
+* {forward}`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`: forcing a formula over a family of
+  poset names is lying below its Boolean value over the relabelled family.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §3 (the definition of the forcing relation by recursion on names and on
   formulas).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (forcing and
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (forcing and
   Boolean values in the completion).
 -/
 
@@ -70,18 +79,21 @@ open PName
 variable {P : Type u} {B : Type v} [Preorder P] [CompleteBooleanAlgebra B] (e : CompletionMap P B)
   {p : P} {σ τ : PName.{u, w} P}
 
-/-- **The membership clause.** The image of `p` lies below `⟦σ̂ ∈ τ̂⟧` if and only if densely many
-strengthenings `q` of `p` lie below the condition of a child `τⱼ` of `τ` with `e q ≤ ⟦τ̂ⱼ = σ̂⟧`. -/
+/-- *The membership clause.* The image of {lean}`p` lies below
+$`[\![\hat{\sigma} \in \hat{\tau}]\!]` if and only if densely many strengthenings $`q` of {lean}`p`
+lie below the condition of a child $`\tau_j` of {lean}`τ` with
+$`e(q) \le [\![\hat{\tau}_j = \hat{\sigma}]\!]`. -/
 theorem le_memVal_relabel_iff :
     e p ≤ BName.memVal (σ.relabel e) (τ.relabel e) ↔ ∀ r ≤ p, ∃ q ≤ r, ∃ j,
       q ≤ τ.cond j ∧ e q ≤ BName.eqVal ((τ.child j).relabel e) (σ.relabel e) := by
   rw [relabel_def e τ, BName.memVal_mk]
   simp only [BName.eqVal_comm (σ.relabel e), e.apply_le_iSup_apply_inf_iff]
 
-/-- **The equality clause.** The image of `p` lies below `⟦σ̂ = τ̂⟧` if and only if, for each child
-`σᵢ` of `σ`, densely many strengthenings `q` of `p` satisfy: if `q` lies below the condition of
-`σᵢ`, then it lies below the condition of a child `τⱼ` of `τ` with `e q ≤ ⟦σ̂ᵢ = τ̂ⱼ⟧`; and
-symmetrically for each child of `τ`. -/
+/-- *The equality clause.* The image of {lean}`p` lies below $`[\![\hat{\sigma} = \hat{\tau}]\!]` if
+and only if, for each child $`\sigma_i` of {lean}`σ`, densely many strengthenings $`q` of {lean}`p`
+satisfy: if $`q` lies below the condition of $`\sigma_i`, then it lies below the condition of a
+child $`\tau_j` of {lean}`τ` with $`e(q) \le [\![\hat{\sigma}_i = \hat{\tau}_j]\!]`; and
+symmetrically for each child of {lean}`τ`. -/
 theorem le_eqVal_relabel_iff :
     e p ≤ BName.eqVal (σ.relabel e) (τ.relabel e) ↔
       (∀ i, ∀ r ≤ p, ∃ q ≤ r, q ≤ σ.cond i →
@@ -91,11 +103,11 @@ theorem le_eqVal_relabel_iff :
   rw [relabel_def e σ, relabel_def e τ, BName.eqVal_mk_mk]
   simp only [le_inf_iff, le_iInf_iff, e.apply_le_apply_himp_iSup_apply_inf_iff]
 
-/-- **Uniqueness of atomic forcing for equality.** A relation `R p σ τ` between conditions and
+/-- *Uniqueness of atomic forcing for equality.* A relation {lean}`R p σ τ` between conditions and
 pairs of poset names that satisfies the equality clause of
-`TauCeti.Forcing.CompletionMap.le_eqVal_relabel_iff`, with `R` in place of `e q ≤ ⟦· = ·⟧`, is
-the relation `e p ≤ ⟦σ̂ = τ̂⟧`. That relation satisfies the clause, so the recursion has exactly one
-solution. -/
+{name}`TauCeti.Forcing.CompletionMap.le_eqVal_relabel_iff`, with {lean}`R` in place of
+$`e(q) \le [\![\cdot = \cdot]\!]`, is the relation $`e(p) \le [\![\hat{\sigma} = \hat{\tau}]\!]`.
+That relation satisfies the clause, so the recursion has exactly one solution. -/
 theorem iff_le_eqVal_relabel_of_forall_iff {R : P → PName.{u, w} P → PName.{u, w} P → Prop}
     (hR : ∀ p σ τ, R p σ τ ↔
       (∀ i, ∀ r ≤ p, ∃ q ≤ r, q ≤ σ.cond i → ∃ j, q ≤ τ.cond j ∧ R q (σ.child i) (τ.child j)) ∧
@@ -136,12 +148,12 @@ theorem forcesMem_iff_le_memVal_relabel :
   simp only [e.forcesEq_iff_le_eqVal_relabel, BName.eqVal_comm (σ.relabel e)]
 
 open FirstOrder Language BoundedFormula Set in
-/-- **Forcing and Boolean values.** Let `N` be a family of poset names and `D` the family of their
-relabellings along `e`, each name `τ` of `N` corresponding to its relabelling `r τ` in `D`. A
-condition `p` forces the formula `φ`, with its quantifiers ranging over `N` and its variables
-assigned names by `v` and `xs`, exactly when `e p` lies below the Boolean value of `φ` with its
-quantifiers ranging over `D` and its variables assigned the corresponding names `r ∘ v` and
-`r ∘ xs`. -/
+/-- *Forcing and Boolean values.* Let {lean}`N` be a family of poset names and $`D` the family of
+their relabellings along {lean}`e`, each name $`\tau` of {lean}`N` corresponding to its relabelling
+$`r \tau` in $`D`. A condition {lean}`p` forces the formula {lean}`φ`, with its quantifiers ranging
+over {lean}`N` and its variables assigned names by {lean}`v` and {lean}`xs`, exactly when
+{lean}`e p` lies below the Boolean value of {lean}`φ` with its quantifiers ranging over $`D` and its
+variables assigned the corresponding names $`r \circ v` and $`r \circ xs`. -/
 theorem forces_iff_le_truth {N : Set (PName.{u, w} P)} {α : Type*} {n : ℕ}
     (φ : Language.set.BoundedFormula α n) (v : α → N) (xs : Fin n → N) :
     Forces N φ v xs p ↔ e p ≤ BName.truth (PName.relabel e '' N) φ

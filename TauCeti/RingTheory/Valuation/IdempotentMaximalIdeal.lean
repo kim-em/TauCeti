@@ -9,27 +9,34 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
 import Mathlib.RingTheory.Nakayama
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Idempotent maximal ideals of valuation rings
 
-The maximal ideal `𝔪` of a valuation ring is idempotent if it is not finitely generated; more
-precisely, every element of `𝔪` factors as a single product `s * k` with `s, k ∈ 𝔪`
-(`TauCeti.ValuationRing.exists_mul_eq_of_mem_maximalIdeal`). Conversely, a nonzero idempotent
-maximal ideal cannot be finitely generated. This is the algebraic input for almost mathematics over
-nondiscrete valuation rings; no rank or completeness assumption is needed.
+The maximal ideal $`\mathfrak{m}` of a valuation ring is idempotent if it is not finitely generated;
+more precisely, every element of $`\mathfrak{m}` factors as a single product $`s \cdot k` with
+$`s, k \in \mathfrak{m}` ({forward}`TauCeti.ValuationRing.exists_mul_eq_of_mem_maximalIdeal`).
+Conversely, a nonzero idempotent maximal ideal cannot be finitely generated. This is the algebraic
+input for almost mathematics over nondiscrete valuation rings; no rank or completeness assumption is
+needed.
 
-All results are stated for a nontrivial commutative ring in which any two elements are comparable
-by divisibility (a `PreValuationRing`); valuation domains are the main example. They need no domain
-assumption, so they also cover such rings with zero divisors.
+All results are stated for a nontrivial commutative ring in which any two elements are comparable by
+divisibility (a {name}`PreValuationRing`); valuation domains are the main example. They need no
+domain assumption, so they also cover such rings with zero divisors.
 
 ## References
 
-* O. Gabber and L. Ramero, *Almost ring theory*, §2.1, Example 2.1.2(i).
-* P. Scholze, *Perfectoid spaces*, §4, Lemma 4.2 and its proof.
-* `grh-lean`, https://github.com/lsernau/grh-lean (at commit `647eeedb4f0a`, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/Descent/AlmostDescent.lean`
-  (`New.Variety.MaxIdealFlat.exists_smul_eq`).
+* O. Gabber and L. Ramero, _Almost ring theory_, §2.1, Example 2.1.2(i).
+* P. Scholze, _Perfectoid spaces_, §4, Lemma 4.2 and its proof.
+* grh-lean, https://github.com/lsernau/grh-lean (at commit [647eeedb4f0a][grh-commit], Apache
+  2.0, Copyright 2026 Anthropic, PBC), file
+  [src/Lib/PadicComparison/Descent/AlmostDescent.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0a/src/Lib/PadicComparison/Descent/AlmostDescent.lean)
+  (the source's lemma New.Variety.MaxIdealFlat.exists_smul_eq).
+
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/647eeedb4f0a
 -/
 
 public section
@@ -40,9 +47,9 @@ namespace TauCeti.ValuationRing
 
 variable {V : Type*} [CommRing V] [Nontrivial V] [PreValuationRing V]
 
-/-- In a nontrivial commutative ring in which any two elements are comparable by divisibility,
-if the maximal ideal `𝔪` is not finitely generated then every element of `𝔪` factors as a single
-product `s * k` with `s, k ∈ 𝔪`. -/
+/-- In a nontrivial commutative ring in which any two elements are comparable by divisibility, if
+the maximal ideal $`\mathfrak{m}` is not finitely generated then every element of $`\mathfrak{m}`
+factors as a single product $`s \cdot k` with $`s, k \in \mathfrak{m}`. -/
 theorem exists_mul_eq_of_mem_maximalIdeal (hfg : ¬ (maximalIdeal V).FG)
     {m : V} (hm : m ∈ maximalIdeal V) :
     ∃ s ∈ maximalIdeal V, ∃ k ∈ maximalIdeal V, s * k = m := by

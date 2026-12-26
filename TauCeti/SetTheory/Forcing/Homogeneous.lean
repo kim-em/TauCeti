@@ -8,61 +8,65 @@ module
 public import TauCeti.SetTheory.Forcing.PName.Completion
 public import TauCeti.SetTheory.Forcing.PName.Map
 public import TauCeti.SetTheory.Forcing.RegularCompletion.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of forcing notions and weak homogeneity
 
-An order automorphism `π` of a preorder `P` of forcing conditions acts on poset names by mapping
-their conditions (`TauCeti.Forcing.PName.map`). Given a completion map `e : P → B` into a complete
-Boolean algebra, `π` extends to the automorphism `ψ` of `B` with `ψ (e p) = e (π p)`
-(`TauCeti.Forcing.CompletionMap.orderIsoOfOrderIso`), which acts on Boolean-weighted names by
-mapping their weights (`TauCeti.Forcing.BName.map`). The two actions agree under translation of
-poset names into Boolean names: translating `τ.map π` gives the image under `ψ` of the
-translation of `τ`. Since `ψ` preserves all Boolean operations, the Boolean value of every formula
-of set theory is equivariant (`TauCeti.Forcing.BName.truth_map`), and canonical names of ground
-sets are fixed.
+An order automorphism $`\pi` of a preorder $`P` of forcing conditions acts on poset names by mapping
+their conditions ({name}`TauCeti.Forcing.PName.map`). Given a completion map $`e : P \to B` into a
+complete Boolean algebra, $`\pi` extends to the automorphism $`\psi` of $`B` with
+$`\psi(e(p)) = e(\pi(p))` ({name}`TauCeti.Forcing.CompletionMap.orderIsoOfOrderIso`), which acts on
+Boolean-weighted names by mapping their weights ({name}`TauCeti.Forcing.BName.map`). The two actions
+agree under translation of poset names into Boolean names: translating
+$`\operatorname{map}(\pi, \tau)` gives the image under $`\psi` of the translation of $`\tau`. Since
+$`\psi` preserves all Boolean operations, the Boolean value of every formula of set theory is
+equivariant ({name}`TauCeti.Forcing.BName.truth_map`), and canonical names of ground sets are fixed.
 
-A preorder is *weakly homogeneous* when for any two conditions `p` and `q` some automorphism moves
-`p` to a condition compatible with `q`. In the completion of a weakly homogeneous preorder, the
-only elements fixed by the extensions of all automorphisms are `⊥` and `⊤`. Consequently a formula
-of set theory, evaluated over a domain of names closed under these automorphisms with its
-variables assigned fixed names, has Boolean value `⊥` or `⊤`: it is decided outright, by every
-condition, without reference to a weakest condition. In particular this holds over the full
+A preorder is _weakly homogeneous_ when for any two conditions $`p` and $`q` some automorphism moves
+$`p` to a condition compatible with $`q`. In the completion of a weakly homogeneous preorder, the
+only elements fixed by the extensions of all automorphisms are $`\bot` and $`\top`. Consequently a
+formula of set theory, evaluated over a domain of names closed under these automorphisms with its
+variables assigned fixed names, has Boolean value $`\bot` or $`\top`: it is decided outright, by
+every condition, without reference to a weakest condition. In particular this holds over the full
 Boolean-valued universe for formulas whose parameters are canonical names of pre-sets.
 
-The same holds for the forcing relation over poset names. Forcing a formula at `p` compares the
-image of `p` in the regular completion with a Boolean value
-(`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`): if the quantifiers range over a family `N`
-of poset names closed under the automorphisms and the variables are assigned fixed names, that
-value is `⊥` or `⊤`. Hence either every condition forces the formula or every condition forces its
-negation; in particular, a weakest condition, when there is one, decides it.
+The same holds for the forcing relation over poset names. Forcing a formula at $`p` compares the
+image of $`p` in the regular completion with a Boolean value
+({name}`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`): if the quantifiers range over a family
+$`N` of poset names closed under the automorphisms and the variables are assigned fixed names, that
+value is $`\bot` or $`\top`. Hence either every condition forces the formula or every condition
+forces its negation; in particular, a weakest condition, when there is one, decides it.
 
 ## Main declarations
 
-* `TauCeti.Forcing.PName.map_relabel_orderIsoOfOrderIso`: translating a mapped poset name gives
-  the image of the translation under the induced automorphism.
-* `TauCeti.Forcing.IsWeaklyHomogeneous`: weak homogeneity of a preorder.
-* `TauCeti.Forcing.IsWeaklyHomogeneous.eq_bot_or_eq_top`: in the completion of a weakly homogeneous
-  preorder, an element fixed by all induced automorphisms is `⊥` or `⊤`.
-* `TauCeti.Forcing.IsWeaklyHomogeneous.truth_eq_bot_or_eq_top`: the Boolean value of a formula with
-  invariant domain and fixed parameters is `⊥` or `⊤`.
-* `TauCeti.Forcing.IsWeaklyHomogeneous.truth_image_relabel_eq_bot_or_eq_top`: the same over the
-  translations of a family of poset names closed under automorphisms.
-* `TauCeti.Forcing.IsWeaklyHomogeneous.truth_univ_toBName_eq_bot_or_eq_top`: over the full
-  Boolean-valued universe, formulas whose parameters are canonical names have Boolean value `⊥` or
-  `⊤`.
-* `TauCeti.Forcing.IsWeaklyHomogeneous.forall_forces_or_forall_forces_not`,
-  `TauCeti.Forcing.IsWeaklyHomogeneous.forces_of_forces`: a formula over a family
+* {forward}`TauCeti.Forcing.PName.map_relabel_orderIsoOfOrderIso`: translating a mapped poset name
+  gives the image of the translation under the induced automorphism.
+* {forward}`TauCeti.Forcing.IsWeaklyHomogeneous`: weak homogeneity of a preorder.
+* {forward}`TauCeti.Forcing.IsWeaklyHomogeneous.eq_bot_or_eq_top`: in the completion of a weakly
+  homogeneous preorder, an element fixed by all induced automorphisms is $`\bot` or $`\top`.
+* {forward}`TauCeti.Forcing.IsWeaklyHomogeneous.truth_eq_bot_or_eq_top`: the Boolean value of a
+  formula with invariant domain and fixed parameters is $`\bot` or $`\top`.
+* {forward}`TauCeti.Forcing.IsWeaklyHomogeneous.truth_image_relabel_eq_bot_or_eq_top`: the same over
+  the translations of a family of poset names closed under automorphisms.
+* {forward}`TauCeti.Forcing.IsWeaklyHomogeneous.truth_univ_toBName_eq_bot_or_eq_top`: over the full
+  Boolean-valued universe, formulas whose parameters are canonical names have Boolean value $`\bot`
+  or $`\top`.
+* {forward}`TauCeti.Forcing.IsWeaklyHomogeneous.forall_forces_or_forall_forces_not`,
+  {forward}`TauCeti.Forcing.IsWeaklyHomogeneous.forces_of_forces`: a formula over a family
   of poset names closed under automorphisms, with fixed parameters, is forced at every condition or
   its negation is.
-* `TauCeti.Forcing.IsWeaklyHomogeneous.forall_forces_univ_toPName_or_forall_forces_not`: over all
-  poset names, formulas whose parameters are canonical names are decided by every condition.
+* {forward}`TauCeti.Forcing.IsWeaklyHomogeneous.forall_forces_univ_toPName_or_forall_forces_not`:
+  over all poset names, formulas whose parameters are canonical names are decided by every
+  condition.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (automorphisms of
-  complete Boolean algebras acting on `V^B`, and weakly homogeneous complete Boolean algebras).
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (automorphisms of
+  complete Boolean algebras acting on $`V^B`, and weakly homogeneous complete Boolean algebras).
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
   Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1.
 -/
 
@@ -76,17 +80,17 @@ open FirstOrder Language
 
 variable {P : Type u} [Preorder P] {B : Type v} [CompleteBooleanAlgebra B]
 
-/-- Translating a poset name mapped along an order isomorphism `π`, by the completion map `f`,
-gives the image under the induced isomorphism of completions of the translation of the original
-name by `e`. -/
+/-- Translating a poset name mapped along an order isomorphism {lean}`π`, by the completion map
+{lean}`f`, gives the image under the induced isomorphism of completions of the translation of the
+original name by {lean}`e`. -/
 theorem PName.map_relabel_orderIsoOfOrderIso {Q : Type*} [Preorder Q] {C : Type*}
     [CompleteBooleanAlgebra C] (e : CompletionMap P B) (f : CompletionMap Q C) (π : P ≃o Q)
     (τ : PName.{u, w} P) : (τ.relabel e).map (e.orderIsoOfOrderIso f π) = (τ.map π).relabel f := by
   rw [map_relabel, relabel_map]
   exact congrArg (relabel · τ) (funext (e.orderIsoOfOrderIso_apply f π))
 
-/-- A preorder of forcing conditions is weakly homogeneous when for any two conditions `p` and `q`
-some order automorphism `π` sends `p` to a condition compatible with `q`. -/
+/-- A preorder of forcing conditions is weakly homogeneous when for any two conditions $`p` and $`q`
+some order automorphism $`\pi` sends $`p` to a condition compatible with $`q`. -/
 def IsWeaklyHomogeneous (P : Type u) [Preorder P] : Prop :=
   ∀ p q : P, ∃ π : P ≃o P, ∃ r, r ≤ π p ∧ r ≤ q
 
@@ -100,7 +104,7 @@ variable (hP : IsWeaklyHomogeneous P) (e : CompletionMap P B)
 include hP e
 
 /-- In the completion of a weakly homogeneous preorder, an element fixed by the automorphisms
-induced by all automorphisms of the preorder is `⊥` or `⊤`. -/
+induced by all automorphisms of the preorder is $`\bot` or $`\top`. -/
 theorem eq_bot_or_eq_top {b : B} (hb : ∀ π : P ≃o P, e.orderIsoOfOrderIso e π b = b) :
     b = ⊥ ∨ b = ⊤ := by
   by_contra! h
@@ -117,9 +121,10 @@ theorem eq_bot_or_eq_top {b : B} (hb : ∀ π : P ≃o P, e.orderIsoOfOrderIso e
 
 variable {α : Type*} {n : ℕ}
 
-/-- In the completion of a weakly homogeneous preorder, the Boolean value of a formula of set
-theory is `⊥` or `⊤` when its quantifiers range over a domain `D` closed under the automorphisms
-induced by those of the preorder, and the names assigned to its variables are fixed by them. -/
+/-- In the completion of a weakly homogeneous preorder, the Boolean value of a formula of set theory
+is $`\bot` or $`\top` when its quantifiers range over a domain {lean}`D` closed under the
+automorphisms induced by those of the preorder, and the names assigned to its variables are fixed by
+them. -/
 theorem truth_eq_bot_or_eq_top {D : Set (BName.{v, w} B)}
     (hD : ∀ π : P ≃o P, Set.MapsTo (BName.map (e.orderIsoOfOrderIso e π)) D D)
     (φ : Language.set.BoundedFormula α n) {v : α → D} {xs : Fin n → D}
@@ -138,10 +143,10 @@ theorem truth_eq_bot_or_eq_top {D : Set (BName.{v, w} B)}
     funext fun i ↦ Subtype.ext (((hD π).val_restrict_apply _).trans (hxs π i))
   rw [← BName.truth_map _ hg (hD π).val_restrict_apply, hgv, hgxs]
 
-/-- In the completion of a weakly homogeneous preorder, the Boolean value of a formula of set
-theory is `⊥` or `⊤` when its quantifiers range over the translations of a family `N` of poset
-names closed under the automorphisms of the preorder, and the names assigned to its variables are
-fixed by the induced automorphisms of the completion. -/
+/-- In the completion of a weakly homogeneous preorder, the Boolean value of a formula of set theory
+is $`\bot` or $`\top` when its quantifiers range over the translations of a family {lean}`N` of
+poset names closed under the automorphisms of the preorder, and the names assigned to its variables
+are fixed by the induced automorphisms of the completion. -/
 theorem truth_image_relabel_eq_bot_or_eq_top {N : Set (PName.{u, w} P)}
     (hN : ∀ π : P ≃o P, Set.MapsTo (PName.map π) N N) (φ : Language.set.BoundedFormula α n)
     {v : α → PName.relabel e '' N} {xs : Fin n → PName.relabel e '' N}
@@ -155,7 +160,7 @@ theorem truth_image_relabel_eq_bot_or_eq_top {N : Set (PName.{u, w} P)}
 
 /-- In the completion of a weakly homogeneous preorder, over the full Boolean-valued universe, the
 Boolean value of a formula of set theory whose variables are assigned canonical names of pre-sets
-is `⊥` or `⊤`. -/
+is $`\bot` or $`\top`. -/
 theorem truth_univ_toBName_eq_bot_or_eq_top (φ : Language.set.BoundedFormula α n)
     (x : α → PSet.{w}) (y : Fin n → PSet.{w}) :
     BName.truth (Set.univ : Set (BName.{v, w} B)) φ (fun a ↦ ⟨(x a).toBName, Set.mem_univ _⟩)
@@ -172,9 +177,9 @@ omit e
 variable {N : Set (PName.{u, w} P)}
 
 /-- In a weakly homogeneous preorder, a formula of set theory whose quantifiers range over a family
-`N` of poset names closed under the automorphisms of the preorder, and whose variables are assigned
-names fixed by them, is forced at every condition, or its negation is. In particular a weakest
-condition, when there is one, decides it. -/
+{lean}`N` of poset names closed under the automorphisms of the preorder, and whose variables are
+assigned names fixed by them, is forced at every condition, or its negation is. In particular a
+weakest condition, when there is one, decides it. -/
 theorem forall_forces_or_forall_forces_not (hN : ∀ π : P ≃o P, Set.MapsTo (PName.map π) N N)
     (φ : Language.set.BoundedFormula α n) {v : α → N} {xs : Fin n → N}
     (hv : ∀ (π : P ≃o P) a, (v a).val.map π = v a)
@@ -195,7 +200,7 @@ theorem forall_forces_or_forall_forces_not (hN : ∀ π : P ≃o P, Set.MapsTo (
   · exact Or.inl fun p ↦ (regularCompletionMap.forces_iff_le_truth φ v xs).2 (h ▸ le_top)
 
 /-- In a weakly homogeneous preorder, a formula of set theory forced at some condition is forced at
-every condition, when its quantifiers range over a family `N` of poset names closed under the
+every condition, when its quantifiers range over a family {lean}`N` of poset names closed under the
 automorphisms of the preorder and the names assigned to its variables are fixed by them. -/
 theorem forces_of_forces (hN : ∀ π : P ≃o P, Set.MapsTo (PName.map π) N N)
     {φ : Language.set.BoundedFormula α n} {v : α → N} {xs : Fin n → N}

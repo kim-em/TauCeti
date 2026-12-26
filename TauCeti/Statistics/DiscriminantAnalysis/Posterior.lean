@@ -11,18 +11,20 @@ public import TauCeti.Statistics.Learning.Risk.RegressionFunction
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 
+set_option doc.verso true
+
 /-!
 # Posterior probabilities from class densities
 
 When both prior-weighted class densities are positive almost everywhere, the sigmoid of
-the difference of their logs is a posterior probability of `true`. This form of Bayes' formula
+the difference of their logs is a posterior probability of {name}`true`. This form of Bayes' formula
 applies both to continuous densities and to mass functions with respect to counting measure.
 The posterior is specified by its integrals against the feature marginal, not by conditioning
 on individual features.
 
 ## References
 
-* C. M. Bishop, *Pattern Recognition and Machine Learning* (2006), §4.2, (4.57)–(4.58).
+* C. M. Bishop, _Pattern Recognition and Machine Learning_ (2006), §4.2, (4.57)–(4.58).
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace TauCeti.Statistics.DiscriminantAnalysis
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- **Bayes' formula in log-odds form.** If the two class measures admit measurable real
+/-- *Bayes' formula in log-odds form.* If the two class measures admit measurable real
 densities positive almost everywhere with respect to a common measure, and both prior weights
 are positive, the sigmoid of the log ratio of the weighted densities is a regression function. -/
 theorem isRegressionFunction_sigmoid_log_sub_log {p : unitInterval} (hp₀ : 0 < (p : ℝ))

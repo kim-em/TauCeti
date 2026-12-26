@@ -14,53 +14,61 @@ import TauCeti.Algebra.MonoidAlgebra.Basic
 import TauCeti.RingTheory.AdicCompletion.Bijective
 import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting formally smooth algebras to Witt vectors
 
-Let `p` be a prime, `W` a commutative ring, `T` a formally smooth `W`-algebra, and `B` a perfect
-ring of characteristic `p`. Whenever `T →ₐ[W] B` is surjective with kernel `(p)` and `W` acts on
-`W(B)` compatibly with `WittVector.constantCoeff`, formal smoothness lifts `T →ₐ[W] B` across the
-`(p)`-adically complete surjection `W(B) → B` to a `W`-algebra homomorphism `k : T →ₐ[W] W(B)`.
-Because `W(B)` is `p`-torsion-free with `ker constantCoeff = (p)`, any such lift `k` induces a
-bijection on `p`-adic completions (`AdicCompletion.map (Ideal.span {(p : W)}) k.toLinearMap`).
+Let $`p` be a prime, $`W` a commutative ring, $`T` a formally smooth $`W`-algebra, and $`B` a
+perfect ring of characteristic $`p`. Whenever a $`W`-algebra map from $`T` to $`B` is surjective
+with kernel $`(p)` and $`W` acts on $`W(B)` compatibly with {name}`WittVector.constantCoeff`, formal
+smoothness lifts a $`W`-algebra map from $`T` to $`B` across the $`(p)`-adically complete surjection
+$`W(B) \to B` to a $`W`-algebra homomorphism $`k` from $`T` to $`W(B)`. Because $`W(B)` is
+$`p`-torsion-free with $`\ker(\operatorname{constantCoeff}) = (p)`, any such lift $`k` induces a
+bijection on $`p`-adic completions ({name}`AdicCompletion.map` for the ideal {name}`Ideal.span`
+$`\{p\}` of $`W`, applied to {name}`AlgHom.toLinearMap` of $`k`).
 
-In particular, for a perfect ring `A` of characteristic `p`, an additive commutative monoid `G`,
-and a formally smooth `W(A)[G]`-algebra `T` whose reduction `B = A[G] ⊗_{W(A)[G]} T` is perfect of
-characteristic `p`, equipping `W(B)` with the `W(A)[G]`-algebra structure sending monoid elements to
-Teichmüller lifts produces a `W(A)`-algebra homomorphism `k : T →ₐ[W(A)] W(B)` lifting `t ↦ 1 ⊗ₜ t`
-that is bijective on `p`-adic completions. This is the Witt-vector lifting step used in the
-crystalline comparison for étale algebras over monoid algebras (e.g. `O_C[G]`).
+In particular, for a perfect ring $`A` of characteristic $`p`, an additive commutative monoid $`G`,
+and a formally smooth $`W(A)[G]`-algebra $`T` whose reduction $`B = A[G] \otimes_{W(A)[G]} T` is
+perfect of characteristic $`p`, equipping $`W(B)` with the $`W(A)[G]`-algebra structure sending
+monoid elements to Teichmüller lifts produces a $`W(A)`-algebra homomorphism $`k` from $`T` to
+$`W(B)` lifting $`t \mapsto 1 \otimes t` that is bijective on $`p`-adic completions. This is the
+Witt-vector lifting step used in the crystalline comparison for étale algebras over monoid algebras
+(e.g. $`O_C[G]`).
 
 ## Main results
 
-* `AlgHom.bijective_adicCompletion_map_of_constantCoeff_comp`: an `R`-algebra map
-  `k : T →ₐ[R] W(B)` into the Witt vectors of a perfect ring `B` of characteristic `p` is bijective
-  on `p`-adic completions whenever `constantCoeff ∘ k` is surjective with kernel `(p)`.
-* `TauCeti.WittVector.exists_algHom_bijective_adicCompletion_of_formallySmooth`: lifts a surjective
-  `W`-algebra map `q : T →ₐ[W] B` with kernel `(p)` from a formally smooth `W`-algebra `T` to
-  `k : T →ₐ[W] W(B)` bijective on `p`-adic completions.
-* `TauCeti.WittVector.ker_mapRingHom_constantCoeff`: for a perfect ring `A` of characteristic `p`,
-  the kernel of `AddMonoidAlgebra.mapRingHom G WittVector.constantCoeff : W(A)[G] →+* A[G]` is
-  `(p)`.
-* `RingHom.addMonoidAlgebraToWittVector`,
-  `RingHom.addMonoidAlgebraToWittVector_single`,
-  `RingHom.addMonoidAlgebraToWittVector_single_zero`,
-  `RingHom.addMonoidAlgebraToWittVector_single_one`,
-  `RingHom.addMonoidAlgebraToWittVector_coeff_zero`: the canonical ring homomorphism
-  `W(A)[G] →+* W(B)` attached to `A[G] →+* B` via Teichmüller lifts, its `@[simp]` evaluation
-  lemmas on `AddMonoidAlgebra.single`, and its zeroth Witt coordinate (`WittVector.constantCoeff`).
-* `TauCeti.WittVector.exists_algHom_addMonoidAlgebra_bijective_adicCompletion`: lifts a formally
-  smooth `W(A)[G]`-algebra `T` with perfect reduction `B = A[G] ⊗_{W(A)[G]} T` to a
-  `W(A)`-algebra map `k : T →ₐ[W(A)] W(B)` lifting `t ↦ 1 ⊗ₜ t` and bijective on `p`-adic
-  completions.
+* {forward}`AlgHom.bijective_adicCompletion_map_of_constantCoeff_comp`: an $`R`-algebra map
+  $`k : T \to W(B)` into the Witt vectors of a perfect ring $`B` of characteristic $`p` is bijective
+  on $`p`-adic completions whenever $`\operatorname{constantCoeff} \circ k` is surjective with
+  kernel $`(p)`.
+* {forward}`TauCeti.WittVector.exists_algHom_bijective_adicCompletion_of_formallySmooth`: lifts a
+  surjective $`W`-algebra map $`q` from $`T` to $`B` with kernel $`(p)` from a formally smooth
+  $`W`-algebra $`T` to a $`W`-algebra map $`k : T \to W(B)` bijective on $`p`-adic completions.
+* {forward}`TauCeti.WittVector.ker_mapRingHom_constantCoeff`: for a perfect ring $`A` of
+  characteristic $`p`, the kernel of {name}`AddMonoidAlgebra.mapRingHom` $`G` applied to
+  {name}`WittVector.constantCoeff`, the ring homomorphism from $`W(A)[G]` to $`A[G]`, is $`(p)`.
+* {forward}`RingHom.addMonoidAlgebraToWittVector`,
+  {forward}`RingHom.addMonoidAlgebraToWittVector_single`,
+  {forward}`RingHom.addMonoidAlgebraToWittVector_single_zero`,
+  {forward}`RingHom.addMonoidAlgebraToWittVector_single_one`,
+  {forward}`RingHom.addMonoidAlgebraToWittVector_coeff_zero`: the canonical ring homomorphism from
+  $`W(A)[G]` to $`W(B)` attached to a ring homomorphism $`A[G] \to B` via Teichmüller lifts, its
+  {attr}`@[simp]` evaluation lemmas on {name}`AddMonoidAlgebra.single`, and its zeroth Witt
+  coordinate ({name}`WittVector.constantCoeff`).
+* {forward}`TauCeti.WittVector.exists_algHom_addMonoidAlgebra_bijective_adicCompletion`: lifts a
+  formally smooth $`W(A)[G]`-algebra $`T` with perfect reduction $`B = A[G] \otimes_{W(A)[G]} T` to
+  a $`W(A)`-algebra map $`k` from $`T` to $`W(B)` lifting $`t \mapsto 1 \otimes t` and bijective on
+  $`p`-adic completions.
 
 ## References
 
-* Adapted from `grh-lean`, `src/Lib/PadicComparison/Crystalline/ComparisonMap.lean`
-  (`New.Variety.isCompletionBijective_witt_tensor`,
-  `New.Variety.exists_isCompletionBijective_witt_tensor`) at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+* Adapted from grh-lean, the file src/Lib/PadicComparison/Crystalline/ComparisonMap.lean
+  (the source's completion-bijectivity lemma for Witt tensors,
+  the source's corresponding existence lemma) at commit
+  72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -70,9 +78,9 @@ open Ideal TensorProduct WittVector
 namespace AlgHom
 
 open scoped Pointwise in
-/-- If `k : T →ₐ[R] W(B)` into the Witt vectors of a perfect ring `B` of characteristic `p` has
-`constantCoeff ∘ k` surjective with kernel `(p)`, then `k` induces a bijection on `p`-adic
-completions. -/
+/-- If $`k : T \to W(B)` into the Witt vectors of a perfect ring {lean}`B` of characteristic
+{lean}`p` has {lean}`constantCoeff ∘ k` surjective with kernel $`(p)`, then {lean}`k` induces a
+bijection on {lean}`p`-adic completions. -/
 theorem bijective_adicCompletion_map_of_constantCoeff_comp {p : ℕ} [Fact p.Prime]
     {R T B : Type*} [CommRing R] [CommRing T] [Algebra R T]
     [CommRing B] [CharP B p] [PerfectRing B p] [Algebra R (WittVector p B)]
@@ -116,9 +124,10 @@ end AlgHom
 
 namespace TauCeti.WittVector
 
-/-- A surjective `W`-algebra map `q : T →ₐ[W] B` with kernel `(p)` from a formally smooth
-`W`-algebra `T` to a perfect ring `B` of characteristic `p` lifts to a `W`-algebra map
-`k : T →ₐ[W] W(B)` that is bijective on `p`-adic completions. -/
+/-- A surjective {lean}`W`-algebra map {lean}`q : T →ₐ[W] B` with kernel $`(p)` from a formally
+smooth {lean}`W`-algebra {lean}`T` to a perfect ring {lean}`B` of characteristic {lean}`p` lifts to
+a {lean}`W`-algebra map $`k` from $`T` to $`W(B)` that is bijective on {lean}`p`-adic completions.
+-/
 theorem exists_algHom_bijective_adicCompletion_of_formallySmooth {p : ℕ} [Fact p.Prime]
     {W T B : Type*} [CommRing W] [CommRing T] [Algebra W T] [Algebra.FormallySmooth W T]
     [CommRing B] [CharP B p] [PerfectRing B p]
@@ -148,8 +157,8 @@ theorem exists_algHom_bijective_adicCompletion_of_formallySmooth {p : ℕ} [Fact
   exact ⟨k, hk_coeff, k.bijective_adicCompletion_map_of_constantCoeff_comp
     (h_comp ▸ hq_surj) (h_comp ▸ hq_ker)⟩
 
-/-- For a perfect ring `A` of characteristic `p`, the kernel of the coefficientwise reduction
-`W(A)[G] →+* A[G]` along `WittVector.constantCoeff` is `(p)`. -/
+/-- For a perfect ring {lean}`A` of characteristic {lean}`p`, the kernel of the coefficientwise
+reduction from $`W(A)[G]` to $`A[G]` along {name}`WittVector.constantCoeff` is $`(p)`. -/
 theorem ker_mapRingHom_constantCoeff {p : ℕ} [Fact p.Prime]
     {A G : Type*} [CommRing A] [CharP A p] [PerfectRing A p] [AddMonoid G] :
     RingHom.ker (AddMonoidAlgebra.mapRingHom G (WittVector.constantCoeff (p := p) (R := A))) =
@@ -161,9 +170,9 @@ end TauCeti.WittVector
 
 namespace RingHom
 
-/-- The canonical ring homomorphism `W(A)[G] →+* W(B)` attached to a ring homomorphism
-`f : A[G] →+* B`, sending `a` to `W(f ∘ single 0) a` and `g ∈ G` to the Teichmüller lift
-`[f (single g 1)]`. -/
+/-- The canonical ring homomorphism from $`W(A)[G]` to $`W(B)` attached to a ring homomorphism
+{lean}`(f : AddMonoidAlgebra A G →+* B)`, sending $`a` to $`W(f \circ \operatorname{single}(0))(a)`
+and $`g \in G` to the Teichmüller lift $`[f(\operatorname{single}(g, 1))]`. -/
 noncomputable def addMonoidAlgebraToWittVector {p : ℕ} [Fact p.Prime] {A G B : Type*}
     [CommRing A] [AddMonoid G] [CommRing B] (f : AddMonoidAlgebra A G →+* B) :
     AddMonoidAlgebra (WittVector p A) G →+* WittVector p B :=
@@ -172,7 +181,8 @@ noncomputable def addMonoidAlgebraToWittVector {p : ℕ} [Fact p.Prime] {A G B :
     ((WittVector.teichmuller p).comp (f.toMonoidHom.comp (AddMonoidAlgebra.of A G)))
     fun _ _ ↦ Commute.all _ _
 
-/-- Evaluation of `addMonoidAlgebraToWittVector f` on a monomial `single g a`. -/
+/-- Evaluation of {lean}`addMonoidAlgebraToWittVector (p := p) f` on a monomial
+{lean}`AddMonoidAlgebra.single g a`. -/
 @[simp]
 theorem addMonoidAlgebraToWittVector_single {p : ℕ} [Fact p.Prime] {A G B : Type*}
     [CommRing A] [AddMonoid G] [CommRing B] (f : AddMonoidAlgebra A G →+* B)
@@ -183,7 +193,8 @@ theorem addMonoidAlgebraToWittVector_single {p : ℕ} [Fact p.Prime] {A G B : Ty
   simp [addMonoidAlgebraToWittVector, AddMonoidAlgebra.liftNCRingHom_single,
     AddMonoidAlgebra.of_apply]
 
-/-- Evaluation of `addMonoidAlgebraToWittVector f` on a constant term `single 0 a`. -/
+/-- Evaluation of {lean}`addMonoidAlgebraToWittVector (p := p) f` on a constant term
+{lean}`AddMonoidAlgebra.single (0 : G) a`. -/
 @[simp high]
 theorem addMonoidAlgebraToWittVector_single_zero {p : ℕ} [Fact p.Prime] {A G B : Type*}
     [CommRing A] [AddMonoid G] [CommRing B] (f : AddMonoidAlgebra A G →+* B)
@@ -192,7 +203,8 @@ theorem addMonoidAlgebraToWittVector_single_zero {p : ℕ} [Fact p.Prime] {A G B
       WittVector.map (f.comp AddMonoidAlgebra.singleZeroRingHom) a := by
   rw [addMonoidAlgebraToWittVector_single, ← AddMonoidAlgebra.one_def, map_one, map_one, mul_one]
 
-/-- Evaluation of `addMonoidAlgebraToWittVector f` on a monoid element `single g 1`. -/
+/-- Evaluation of {lean}`addMonoidAlgebraToWittVector (p := p) f` on a monoid element
+{lean}`(AddMonoidAlgebra.single g 1 : AddMonoidAlgebra (WittVector p A) G)`. -/
 @[simp high]
 theorem addMonoidAlgebraToWittVector_single_one {p : ℕ} [Fact p.Prime] {A G B : Type*}
     [CommRing A] [AddMonoid G] [CommRing B] (f : AddMonoidAlgebra A G →+* B) (g : G) :
@@ -200,8 +212,8 @@ theorem addMonoidAlgebraToWittVector_single_one {p : ℕ} [Fact p.Prime] {A G B 
       WittVector.teichmuller p (f (AddMonoidAlgebra.single g 1)) := by
   rw [addMonoidAlgebraToWittVector_single, map_one, one_mul]
 
-/-- The zeroth Witt coordinate of `addMonoidAlgebraToWittVector f w` agrees with reducing
-coefficients via `WittVector.constantCoeff` and then applying `f`. -/
+/-- The zeroth Witt coordinate of {lean}`addMonoidAlgebraToWittVector f w` agrees with reducing
+coefficients via {name}`WittVector.constantCoeff` and then applying {lean}`f`. -/
 @[simp]
 theorem addMonoidAlgebraToWittVector_coeff_zero {p : ℕ} [Fact p.Prime] {A G B : Type*}
     [CommRing A] [AddMonoid G] [CommRing B] (f : AddMonoidAlgebra A G →+* B)
@@ -221,10 +233,11 @@ end RingHom
 
 namespace TauCeti.WittVector
 
-/-- Let `A` be a perfect ring of characteristic `p`, `G` an additive commutative monoid, and `T` a
-formally smooth `W(A)[G]`-algebra whose reduction `B = A[G] ⊗_{W(A)[G]} T` is perfect of
-characteristic `p`. Then there exists a `W(A)`-algebra homomorphism `k : T →ₐ[W(A)] W(B)` lifting
-`t ↦ 1 ⊗ₜ t` that is bijective on `p`-adic completions. -/
+/-- Let {lean}`A` be a perfect ring of characteristic {lean}`p`, {lean}`G` an additive commutative
+monoid, and {lean}`T` a formally smooth $`W(A)[G]`-algebra whose reduction
+$`B = A[G] \otimes_{W(A)[G]} T` is perfect of characteristic {lean}`p`. Then there exists a
+$`W(A)`-algebra homomorphism $`k` from $`T` to $`W(B)` lifting $`t \mapsto 1 \otimes t` that is
+bijective on {lean}`p`-adic completions. -/
 theorem exists_algHom_addMonoidAlgebra_bijective_adicCompletion {p : ℕ} [Fact p.Prime]
     {A G T : Type*} [CommRing A] [CharP A p] [PerfectRing A p] [AddCommMonoid G]
     [CommRing T] [Algebra (AddMonoidAlgebra (WittVector p A) G) T]

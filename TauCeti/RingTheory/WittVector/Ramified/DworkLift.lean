@@ -7,24 +7,26 @@ module
 
 public import TauCeti.RingTheory.WittVector.Ramified.Basic
 
+set_option doc.verso true
+
 /-!
 # Ramified Witt vectors from a Frobenius lift
 
-Let `O` be a local ring with finite residue field of cardinality `q` and regular uniformizer
-`π`. If `A` is a `π`-torsion-free `O`-algebra with an algebra endomorphism `σ` lifting the
-`q`-th power map modulo `π`, there is a canonical algebra map `A → W_π(A)` whose `n`-th ghost
-component is `σ^[n]`. Its zeroth coordinate is the identity, so it is injective. The first
-coordinate measures the difference between `σ a` and `a ^ q`.
+Let $`O` be a local ring with finite residue field of cardinality $`q` and regular uniformizer
+$`\pi`. If $`A` is a $`\pi`-torsion-free $`O`-algebra with an algebra endomorphism $`\sigma` lifting
+the $`q`-th power map modulo $`\pi`, there is a canonical algebra map $`A \to W_{\pi}(A)` whose
+$`n`-th ghost component is $`\sigma^n`. Its zeroth coordinate is the identity, so it is injective.
+The first coordinate measures the difference between $`\sigma a` and $`a^q`.
 
-The construction is natural for algebra maps intertwining the chosen Frobenius lifts. Applied
-to the Witt Frobenius, this is the torsion-free construction underlying the coefficient
-diagonal `W_π(A) → W_π(W_π(A))`. It uses Dwork's criterion, rather than an inverse of the ghost
-map on an algebra with torsion; extension of the diagonal to such algebras requires universal
+The construction is natural for algebra maps intertwining the chosen Frobenius lifts. Applied to the
+Witt Frobenius, this is the torsion-free construction underlying the coefficient diagonal
+$`W_{\pi}(A) \to W_{\pi}(W_{\pi}(A))`. It uses Dwork's criterion, rather than an inverse of the
+ghost map on an algebra with torsion; extension of the diagonal to such algebras requires universal
 polynomials and specialization.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
   author version of 16 April 2017, §1.2.1, Lemma 1.2.3 and the subsequent coefficient diagonal.
 -/
 
@@ -41,7 +43,7 @@ variable {O : Type*} [CommRing O] [IsLocalRing O] [Finite (ResidueField O)] {π 
 local notation "q" => Nat.card (ResidueField O)
 local notation "W" => RamifiedWittVector π
 
-/-- Dwork's criterion supplies the vector with ghosts `σ^[n](a)`: its successive Dwork
+/-- Dwork's criterion supplies the vector with ghosts $`\sigma^n(a)`: its successive Dwork
 congruences are equalities. No torsion-freeness is needed for this existence step. -/
 private theorem exists_ghost_eq_pow (σ : A →ₐ[O] A)
     (hσ : ∀ a, algebraMap O A π ∣ σ a - a ^ q) (a : A) :
@@ -61,7 +63,7 @@ private theorem ghostComponent_dworkFun (σ : A →ₐ[O] A)
     ghostComponent n (dworkFun σ hσ a) = (σ ^ n) a :=
   (exists_ghost_eq_pow σ hσ a).choose_spec n
 
-/-- The canonical algebra map associated to a Frobenius lift on a `π`-torsion-free algebra.
+/-- The canonical algebra map associated to a Frobenius lift on a {lean}`π`-torsion-free algebra.
 Its ghost coordinates are the successive iterates of the given endomorphism. -/
 noncomputable def dworkLift (hπ : algebraMap O A π ∈ nonZeroDivisors A)
     (σ : A →ₐ[O] A) (hσ : ∀ a, algebraMap O A π ∣ σ a - a ^ q) : A →ₐ[O] W A where
@@ -98,7 +100,7 @@ theorem dworkLift_injective : Function.Injective (dworkLift hπ σ hσ) := by
   simpa only [coeff_zero_dworkLift] using congrArg (fun x : W A ↦ x.coeff 0) hab
 
 /-- The first coordinate is the divided difference between the Frobenius lift and the
-`q`-th power map, expressed without division by `π`. -/
+$`q`-th power map, expressed without division by {lean}`π`. -/
 theorem mul_coeff_one_dworkLift (a : A) :
     algebraMap O A π * (dworkLift hπ σ hσ a).coeff 1 = σ a - a ^ q := by
   have h := ghostComponent_dworkLift hπ σ hσ a 1

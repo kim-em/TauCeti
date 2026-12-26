@@ -14,32 +14,41 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PositivePart
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hampel's optimality of the Huber score
 
-Let `Φ` be the standard Gaussian law, `k ≥ 0`, `ψₖ` the Huber score and `a = 2Φ(k) - 1`. Among
-scores `φ` with `∫ x φ(x) dΦ(x) = 1` and `|φ| ≤ k / a`, the normalized Huber score `ψₖ / a`
-minimizes `∫ φ² dΦ`, and every minimizer agrees with it `Φ`-almost everywhere. The statistical
-interpretation (not formalized here) is that `ψₖ` minimizes the asymptotic variance among location
-M-estimators with gross-error sensitivity at most `k / a` at the normal model (van der Vaart,
-*Asymptotic Statistics*, Example 5.29, pp. 59–60).
+Let $`\Phi` be the standard Gaussian law, $`k \ge 0`, $`\psi_k` the Huber score and
+$`a = 2\Phi(k) - 1`. Among scores $`\varphi` with $`\int x \varphi(x) \, d\Phi(x) = 1` and
+$`|\varphi| \le k / a`, the normalized Huber score $`\psi_k / a` minimizes
+$`\int \varphi^2 \, d\Phi`, and every minimizer agrees with it $`\Phi`-almost everywhere. The
+statistical interpretation (not formalized here) is that $`\psi_k` minimizes the asymptotic variance
+among location M-estimators with gross-error sensitivity at most $`k / a` at the normal model (van
+der Vaart, _Asymptotic Statistics_, Example 5.29, pp. 59–60).
 
-The proof minimizes the Lagrangian `φ² - 2 x φ / a` pointwise under the constraint
-`|φ| ≤ k / a`: its minimizer is `ψₖ / a`, the nearest point of `[-k / a, k / a]` to `x / a`, and
-the excess over the minimum is at least `(φ - ψₖ / a)²`.
+The proof minimizes the Lagrangian $`\varphi^2 - 2 x \varphi / a` pointwise under the constraint
+$`|\varphi| \le k / a`: its minimizer is $`\psi_k / a`, the nearest point of $`[-k / a, k / a]` to
+$`x / a`, and the excess over the minimum is at least $`(\varphi - \psi_k / a)^2`.
 
 ## Main results
 
-* `TauCeti.integral_mul_huberScore_gaussianReal`: `∫ x ψₖ(x) dΦ(x) = 2Φ(k) - 1` for `k ≥ 0`.
-* `TauCeti.integral_sq_huberScore_div_le_of_abs_le`: the same optimality and uniqueness at every
-  finite measure `μ` on `ℝ`, with `a = ∫ x ψₖ(x) dμ(x)`.
-* `TauCeti.integral_sq_huberScore_le_of_abs_le`: Hampel's optimality of the Huber score, with
-  almost-everywhere uniqueness of the minimizer.
+* {forward}`TauCeti.integral_mul_huberScore_gaussianReal`:
+  $`\int x \psi_k(x) \, d\Phi(x) = 2\Phi(k) - 1` for $`k \ge 0`.
+* {forward}`TauCeti.integral_sq_huberScore_div_le_of_abs_le`: the same optimality and uniqueness at
+  every finite measure $`\mu` on $`\mathbb{R}`, with $`a = \int x \psi_k(x) \, d\mu(x)`.
+* {forward}`TauCeti.integral_sq_huberScore_le_of_abs_le`: Hampel's optimality of the Huber score,
+  with almost-everywhere uniqueness of the minimizer.
 
-The computation of `∫ x ψₖ dΦ` and the inequality are adapted from the project `lean-CKSD`
-(`https://github.com/bjbraams/lean-CKSD`), file `CKSD/Asymptotics/Robustness.lean`
-(`integral_mul_huberScore_gaussianReal`, `integral_huberScore_sq_le`).
+The computation of $`\int x \psi_k \, d\Phi` and the inequality are adapted from the project
+lean-CKSD ([https://github.com/bjbraams/lean-CKSD][leanCKSD]), file CKSD/Asymptotics/Robustness.lean
+in that repository
+({forward (full := TauCeti.integral_mul_huberScore_gaussianReal)}`integral_mul_huberScore_gaussianReal`,
+the source's lemma bounding the integral of the squared Huber score).
+
+[leanCKSD]: https://github.com/bjbraams/lean-CKSD
 -/
 
 public section
@@ -50,8 +59,8 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti
 
-/-- For `k ≥ 0` and the standard Gaussian law `Φ`, `∫ x ψₖ(x) dΦ(x) = 2Φ(k) - 1`, where `ψₖ` is
-the Huber score. -/
+/-- For $`k \ge 0` and the standard Gaussian law $`\Phi`,
+$`\int x \psi_k(x) \, d\Phi(x) = 2\Phi(k) - 1`, where $`\psi_k` is the Huber score. -/
 theorem integral_mul_huberScore_gaussianReal {k : ℝ} (hk : 0 ≤ k) :
     ∫ x, x * huberScore k x ∂gaussianReal 0 1 = 2 * cdf (gaussianReal 0 1) k - 1 := by
   have hsplit (x : ℝ) : x * huberScore k x =
@@ -84,8 +93,9 @@ theorem integral_mul_huberScore_gaussianReal {k : ℝ} (hk : 0 ≤ k) :
   simp only [NNReal.coe_one, sq, zero_mul, add_zero]
   ring
 
-/-- The pointwise Lagrangian inequality behind Hampel's optimality: for `a ≥ 0` and `|y| ≤ k / a`,
-with `ψ = ψₖ(x) / a`, `y² ≥ ψ² + 2 (x y - x ψ) / a + (y - ψ)²`. -/
+/-- The pointwise Lagrangian inequality behind Hampel's optimality: for $`a \ge 0` and
+$`|y| \le k / a`, with $`\psi = \psi_k(x) / a`,
+$`y^2 \ge \psi^2 + 2 (x y - x \psi) / a + (y - \psi)^2`. -/
 private theorem sq_huberScore_div_add_le {k a y : ℝ} (ha : 0 ≤ a) (hy : |y| ≤ k / a) (x : ℝ) :
     (huberScore k x / a) ^ 2 + 2 / a * (x * y - x * (huberScore k x / a)) +
       (y - huberScore k x / a) ^ 2 ≤ y ^ 2 := by
@@ -103,10 +113,12 @@ private theorem sq_huberScore_div_add_le {k a y : ℝ} (ha : 0 ≤ a) (hy : |y| 
   have : 0 ≤ 2 * ((a * y - huberScore k x) * (huberScore k x - x)) / a ^ 2 := by positivity
   linarith
 
-/-- **Hampel's optimality of the Huber score at a general model.** Let `μ` be a finite measure on
-`ℝ` and `a ≥ 0` with `∫ x ψₖ(x) dμ(x) = a`. For every `φ` with `∫ x φ(x) dμ(x) = 1` and
-`|φ| ≤ k / a` `μ`-almost everywhere, `∫ (ψₖ / a)² dμ ≤ ∫ φ² dμ`, and equality forces
-`φ = ψₖ / a` `μ`-almost everywhere. At `a = 0` no `φ` satisfies the hypotheses. -/
+/-- *Hampel's optimality of the Huber score at a general model.* Let {lean}`μ` be a finite measure
+on $`\mathbb{R}` and $`a \ge 0` with $`\int x \psi_k(x) \, d\mu(x) = a`. For every {lean}`φ` with
+$`\int x \varphi(x) \, d\mu(x) = 1` and $`|\varphi| \le k / a` {lean}`μ`-almost everywhere,
+$`\int (\psi_k / a)^2 \, d\mu \le \int \varphi^2 \, d\mu`, and equality forces
+$`\varphi = \psi_k / a` {lean}`μ`-almost everywhere. At $`a = 0` no {lean}`φ` satisfies the
+hypotheses. -/
 theorem integral_sq_huberScore_div_le_of_abs_le {μ : Measure ℝ} [IsFiniteMeasure μ] {k a : ℝ}
     (ha : 0 ≤ a) (hψ : ∫ x, x * huberScore k x ∂μ = a) {φ : ℝ → ℝ}
     (h1 : ∫ x, x * φ x ∂μ = 1) (hb : ∀ᵐ x ∂μ, |φ x| ≤ k / a) :
@@ -156,10 +168,12 @@ theorem integral_sq_huberScore_div_le_of_abs_le {μ : Measure ℝ} [IsFiniteMeas
     le_antisymm (by simp only [Pi.zero_apply] at hx0; linarith) (sq_nonneg _)
   exact sub_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 hsq)
 
-/-- **Hampel's optimality of the Huber score.** Let `Φ` be the standard Gaussian law, `k ≥ 0` and
-`a = 2Φ(k) - 1`. For every `φ` with `∫ x φ(x) dΦ(x) = 1` and `|φ| ≤ k / a` `Φ`-almost
-everywhere, `∫ (ψₖ / a)² dΦ ≤ ∫ φ² dΦ`, and equality forces `φ = ψₖ / a` `Φ`-almost everywhere.
-At `k = 0` no `φ` satisfies the hypotheses. -/
+/-- *Hampel's optimality of the Huber score.* Let $`\Phi` be the standard Gaussian law, $`k \ge 0`
+and $`a = 2\Phi(k) - 1`. For every {lean}`φ` with $`\int x \varphi(x) \, d\Phi(x) = 1` and
+$`|\varphi| \le k / a` $`\Phi`-almost everywhere,
+$`\int (\psi_k / a)^2 \, d\Phi \le \int \varphi^2 \, d\Phi`, and equality forces
+$`\varphi = \psi_k / a` $`\Phi`-almost everywhere. At $`k = 0` no {lean}`φ` satisfies the
+hypotheses. -/
 theorem integral_sq_huberScore_le_of_abs_le (k : ℝ) (hk : 0 ≤ k) (φ : ℝ → ℝ)
     (h1 : ∫ x, x * φ x ∂gaussianReal 0 1 = 1)
     (hb : ∀ᵐ x ∂gaussianReal 0 1, |φ x| ≤ k / (2 * cdf (gaussianReal 0 1) k - 1)) :

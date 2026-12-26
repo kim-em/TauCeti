@@ -14,59 +14,70 @@ import TauCeti.FieldTheory.Finite.FrobeniusFixed
 import TauCeti.RingTheory.Algebraic.Basic
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.Valuation.FrobeniusElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-type automorphisms of discretely valued field extensions
 
-Let `K → L` be a compatible extension of valued fields (`ValuativeExtension K L`) and let
-`σ : L ≃ₐ[K] L` be a `K`-algebra automorphism satisfying a Frobenius congruence
-`v_L(σ(z) − z^q) < 1` on the valuation ring `𝒪[L]` for some `q > 0`.
+Let $`K \to L` be a compatible extension of valued fields ({name}`ValuativeExtension` $`K` $`L`) and
+let $`\sigma : L \simeq_{K\text{-alg}} L` be a $`K`-algebra automorphism satisfying a Frobenius
+congruence $`v_L(\sigma(z) - z^q) < 1` on the valuation ring $`\mathcal{O}[L]` for some $`q > 0`.
 
-By `Valuation.exists_le_one_and_residue_eq_pow` and `Valuation.one_lt_map_of_one_lt`, any such `σ`
-automatically preserves `𝒪[L]` in both directions, restricts to an `𝒪[K]`-algebra automorphism of
-`𝒪[L]` (`AlgEquiv.integerAlgEquivOfMemInteger`), and induces the `q`-th power map on the residue
-field `𝓀[L]`. When `𝒪[K]` is a discrete valuation ring and the value-group map
-`mapValueGroupWithZero K L` is surjective (so `𝒪[L]` is automatically a discrete valuation ring and
-`𝓂[L]`-adically Hausdorff), uniformizer expansions yield three structural consequences:
+By {name}`Valuation.exists_le_one_and_residue_eq_pow` and {name}`Valuation.one_lt_map_of_one_lt`,
+any such $`\sigma` automatically preserves $`\mathcal{O}[L]` in both directions, restricts to an
+$`\mathcal{O}[K]`-algebra automorphism of $`\mathcal{O}[L]`
+({name}`AlgEquiv.integerAlgEquivOfMemInteger`), and induces the $`q`-th power map on the residue
+field $`\mathcal{k}[L]`. When $`\mathcal{O}[K]` is a discrete valuation ring and the value-group map
+$`\operatorname{mapValueGroupWithZero}(K, L)` is surjective (so $`\mathcal{O}[L]` is automatically a
+discrete valuation ring and $`\mathcal{m}[L]`-adically Hausdorff), uniformizer expansions yield
+three structural consequences:
 
-* **Fixed ring and fixed field
-  (`AlgEquiv.integerAlgEquivOfMemInteger_eq_self_iff_mem_range_algebraMap`,
-  `ValuativeExtension.eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one`):** if `𝓀[K]`
-  is finite of cardinality `q` and `𝒪[K]` is `𝓂[K]`-adically precomplete, then the fixed subring of
-  `σ` on `𝒪[L]` is `Set.range (algebraMap 𝒪[K] 𝒪[L])` and
-  `{x : L | σ x = x} = Set.range (algebraMap K L)`.
-* **Existence of transcendental elements (`exists_transcendental_of_valuation_sub_pow_lt_one`):**
-  if `q > 1`, `𝒪[L]` is `𝓂[L]`-adically precomplete, and `𝓀[L]` is infinite, diagonalizing the
-  powers `σ^m` on `𝒪[L]` produces an element of `L` with infinite `σ`-orbit, hence transcendental
-  over `K` in every characteristic.
-* **Frobenius eigenvector equation (`exists_apply_eq_mul_of_sub_one_mem_maximalIdeal`):** if
-  `q > 1`, `𝒪[L]` is `𝓂[L]`-adically precomplete, and `𝓀[L]` is algebraically closed, then for
-  every principal unit `u ∈ 1 + 𝓂[K]` there exists `y ∈ L \ {0}` with `σ(y) = u y` via
-  Artin–Schreier-type Henselian approximation along powers of a uniformizer.
+* *Fixed ring and fixed field
+  ({forward}`AlgEquiv.integerAlgEquivOfMemInteger_eq_self_iff_mem_range_algebraMap`,
+  {forward}`ValuativeExtension.eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one`):* if
+  $`\mathcal{k}[K]` is finite of cardinality $`q` and $`\mathcal{O}[K]` is
+  $`\mathcal{m}[K]`-adically precomplete, then the fixed subring of $`\sigma` on $`\mathcal{O}[L]`
+  is $`\operatorname{range}(\operatorname{algebraMap}(\mathcal{O}[K], \mathcal{O}[L]))` and
+  $`\{x : L \mid \sigma(x) = x\} = \operatorname{range}(\operatorname{algebraMap}(K, L))`.
+* *Existence of transcendental elements
+  ({forward}`exists_transcendental_of_valuation_sub_pow_lt_one`):*
+  if $`q > 1`, $`\mathcal{O}[L]` is $`\mathcal{m}[L]`-adically precomplete, and $`\mathcal{k}[L]` is
+  infinite, diagonalizing the powers $`\sigma^m` on $`\mathcal{O}[L]` produces an element of $`L`
+  with infinite $`\sigma`-orbit, hence transcendental over $`K` in every characteristic.
+* *Frobenius eigenvector equation
+  ({forward}`exists_apply_eq_mul_of_sub_one_mem_maximalIdeal`):*
+  if $`q > 1`, $`\mathcal{O}[L]` is $`\mathcal{m}[L]`-adically precomplete, and $`\mathcal{k}[L]` is
+  algebraically closed, then for every principal unit $`u \in 1 + \mathcal{m}[K]` there exists
+  $`y \in L \setminus \{0\}` with $`\sigma(y) = u y` via Artin–Schreier-type Henselian approximation
+  along powers of a uniformizer.
 
 ## Main results
 
-* `ValuativeExtension.mem_integer_iff_of_valuation_sub_pow_lt_one`: a ring endomorphism
-  satisfying `v(σ z − z^q) < 1` on `𝒪[L]` (`q ≠ 0`) preserves and reflects membership in `𝒪[L]`.
-* `AlgEquiv.residue_integerAlgEquivOfMemInteger_of_valuation_sub_pow_lt_one`,
-  `AlgEquiv.valuation_pow_sub_pow_lt_one_of_valuation_sub_pow_lt_one`,
-  `AlgEquiv.exists_integerAlgEquivOfMemInteger_pow_sub_notMem_maximalIdeal`, and
-  `AlgEquiv.exists_pow_succ_dvd_integerAlgEquivOfMemInteger_sub_mul`: residue action, iterated
-  Frobenius congruences, residue-level nonperiodicity, and single-step eigenvector refinement for
-  `σ` and its integer-ring restriction.
-* `AlgEquiv.integerAlgEquivOfMemInteger_eq_self_iff_mem_range_algebraMap` and
-  `ValuativeExtension.eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one`: the integral
-  fixed ring and fixed field of a `#𝓀[K]`-Frobenius automorphism are the images of `𝒪[K]` and `K`.
-* `ValuativeExtension.exists_transcendental_of_valuation_sub_pow_lt_one`: existence of
-  elements of `L` transcendental over `K`.
-* `ValuativeExtension.exists_apply_eq_mul_of_sub_one_mem_maximalIdeal`: solvability of
-  `σ(y) = u y` for principal units `u ∈ 1 + 𝓂[K]`.
+* {forward}`ValuativeExtension.mem_integer_iff_of_valuation_sub_pow_lt_one`: a ring endomorphism
+  satisfying $`v(\sigma z - z^q) < 1` on $`\mathcal{O}[L]` ($`q \ne 0`) preserves and reflects
+  membership in $`\mathcal{O}[L]`.
+* {forward}`AlgEquiv.residue_integerAlgEquivOfMemInteger_of_valuation_sub_pow_lt_one`,
+  {forward}`AlgEquiv.valuation_pow_sub_pow_lt_one_of_valuation_sub_pow_lt_one`,
+  {forward}`AlgEquiv.exists_integerAlgEquivOfMemInteger_pow_sub_notMem_maximalIdeal`, and
+  {forward}`AlgEquiv.exists_pow_succ_dvd_integerAlgEquivOfMemInteger_sub_mul`: residue action,
+  iterated Frobenius congruences, residue-level nonperiodicity, and single-step eigenvector
+  refinement for $`\sigma` and its integer-ring restriction.
+* {forward}`AlgEquiv.integerAlgEquivOfMemInteger_eq_self_iff_mem_range_algebraMap` and
+  {forward}`ValuativeExtension.eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one`: the
+  integral fixed ring and fixed field of a $`\#\mathcal{k}[K]`-Frobenius automorphism are the images
+  of $`\mathcal{O}[K]` and $`K`.
+* {forward}`ValuativeExtension.exists_transcendental_of_valuation_sub_pow_lt_one`: existence of
+  elements of $`L` transcendental over $`K`.
+* {forward}`ValuativeExtension.exists_apply_eq_mul_of_sub_one_mem_maximalIdeal`: solvability of
+  $`\sigma(y) = u y` for principal units $`u \in 1 + \mathcal{m}[K]`.
 
 ## References
 
-* M. Chen, *Composantes connexes géométriques d'espaces de modules de groupes `p`-divisibles*,
+* M. Chen, _Composantes connexes géométriques d'espaces de modules de groupes $`p`-divisibles_,
   Ann. Sci. Éc. Norm. Supér. (4) 47 (2014), 723–764, Proposition 2.0.3.
-* [J.-P. Serre, *Corps Locaux*][serre1968], Chapter III, §5.
+* {cite "serre1968"}[J.-P. Serre, _Corps Locaux_], Chapter III, §5.
 -/
 
 public section
@@ -80,8 +91,8 @@ section Congruence
 variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
   [Algebra K L] [ValuativeExtension K L]
 
-/-- A ring endomorphism of `L` satisfying `v(τ z − z^q) < 1` on `𝒪[L]` for `q ≠ 0` preserves and
-reflects membership in `𝒪[L]`. -/
+/-- A ring endomorphism of {lean}`L` satisfying $`v(\tau z - z^q) < 1` on $`\mathcal{O}[L]` for
+$`q \ne 0` preserves and reflects membership in $`\mathcal{O}[L]`. -/
 theorem ValuativeExtension.mem_integer_iff_of_valuation_sub_pow_lt_one {R : Type*}
     [FunLike R L L] [RingHomClass R L L] {τ : R} {q : ℕ} (hq : q ≠ 0)
     (hcongr : ∀ z : L, z ∈ 𝒪[L] → valuation L (τ z - z ^ q) < 1) (z : L) :
@@ -94,7 +105,8 @@ theorem ValuativeExtension.mem_integer_iff_of_valuation_sub_pow_lt_one {R : Type
 
 namespace AlgEquiv
 
-/-- On `𝒪[L]`, `σ.integerAlgEquivOfMemInteger hσ x - x ^ q` belongs to the maximal ideal `𝓂[L]`. -/
+/-- On $`\mathcal{O}[L]`, {lean}`σ.integerAlgEquivOfMemInteger hσ x - x ^ q` belongs to the maximal
+ideal $`\mathcal{m}[L]`. -/
 theorem integerAlgEquivOfMemInteger_sub_pow_mem_maximalIdeal (σ : L ≃ₐ[K] L)
     (hσ : ∀ z : L, σ z ∈ 𝒪[L] ↔ z ∈ 𝒪[L]) {q : ℕ}
     (hcongr : ∀ z : L, z ∈ 𝒪[L] → valuation L (σ z - z ^ q) < 1) (x : 𝒪[L]) :
@@ -103,8 +115,8 @@ theorem integerAlgEquivOfMemInteger_sub_pow_mem_maximalIdeal (σ : L ≃ₐ[K] L
   rw [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, σ.coe_integerAlgEquivOfMemInteger_apply]
   exact hcongr x.val x.property
 
-/-- Reduction modulo `𝓂[L]` intertwines `σ.integerAlgEquivOfMemInteger hσ` with the `q`-th power
-map on `𝓀[L]`. -/
+/-- Reduction modulo $`\mathcal{m}[L]` intertwines {lean}`σ.integerAlgEquivOfMemInteger hσ` with the
+{lean}`q`-th power map on $`\mathcal{k}[L]`. -/
 theorem residue_integerAlgEquivOfMemInteger_of_valuation_sub_pow_lt_one (σ : L ≃ₐ[K] L)
     (hσ : ∀ z : L, σ z ∈ 𝒪[L] ↔ z ∈ 𝒪[L]) {q : ℕ}
     (hcongr : ∀ z : L, z ∈ 𝒪[L] → valuation L (σ z - z ^ q) < 1) (x : 𝒪[L]) :
@@ -116,8 +128,8 @@ theorem residue_integerAlgEquivOfMemInteger_of_valuation_sub_pow_lt_one (σ : L 
     (IsLocalRing.residue_eq_zero_iff _).2 hmem
   rwa [φ.map_sub, φ.map_pow, sub_eq_zero] at h0
 
-/-- Reduction modulo `𝓂[L]` intertwines the `n`-th power of `σ.integerAlgEquivOfMemInteger hσ` with
-the `q^n`-th power map on `𝓀[L]`. -/
+/-- Reduction modulo $`\mathcal{m}[L]` intertwines the {lean}`n`-th power of
+{lean}`σ.integerAlgEquivOfMemInteger hσ` with the $`q^n`-th power map on $`\mathcal{k}[L]`. -/
 theorem residue_integerAlgEquivOfMemInteger_pow_of_valuation_sub_pow_lt_one (σ : L ≃ₐ[K] L)
     (hσ : ∀ z : L, σ z ∈ 𝒪[L] ↔ z ∈ 𝒪[L]) {q : ℕ}
     (hcongr : ∀ z : L, z ∈ 𝒪[L] → valuation L (σ z - z ^ q) < 1) (n : ℕ) (x : 𝒪[L]) :
@@ -130,8 +142,8 @@ theorem residue_integerAlgEquivOfMemInteger_pow_of_valuation_sub_pow_lt_one (σ 
       σ.residue_integerAlgEquivOfMemInteger_of_valuation_sub_pow_lt_one hσ hcongr, ih, ← pow_mul,
       ← pow_succ]
 
-/-- If `v(σ z − z^q) < 1` for all `z ∈ 𝒪[L]` (`q ≠ 0`), then `v((σ^n) z − z^{q^n}) < 1` for every
-`n : ℕ` and `z ∈ 𝒪[L]`. -/
+/-- If $`v(\sigma z - z^q) < 1` for all $`z \in \mathcal{O}[L]` ($`q \ne 0`), then
+$`v((\sigma^n) z - z^{q^n}) < 1` for every $`n : \mathbb{N}` and $`z \in \mathcal{O}[L]`. -/
 theorem valuation_pow_sub_pow_lt_one_of_valuation_sub_pow_lt_one (σ : L ≃ₐ[K] L) {q : ℕ}
     (hq : q ≠ 0) (hcongr : ∀ z : L, z ∈ 𝒪[L] → valuation L (σ z - z ^ q) < 1) (n : ℕ) {z : L}
     (hz : z ∈ 𝒪[L]) :
@@ -147,9 +159,9 @@ theorem valuation_pow_sub_pow_lt_one_of_valuation_sub_pow_lt_one (σ : L ≃ₐ[
   rwa [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow,
     σ.coe_integerAlgEquivOfMemInteger_pow_apply] at hv
 
-/-- When the residue field `𝓀[L]` is infinite and `σ : L ≃ₐ[K] L` satisfies `v(σ z − z^q) < 1` on
-`𝒪[L]` for `q > 1`, no positive iterate of `σ.integerAlgEquivOfMemInteger hσ` acts trivially modulo
-`𝓂[L]`. -/
+/-- When the residue field $`\mathcal{k}[L]` is infinite and {lean}`σ : L ≃ₐ[K] L` satisfies
+$`v(\sigma z - z^q) < 1` on $`\mathcal{O}[L]` for $`q > 1`, no positive iterate of
+{lean}`σ.integerAlgEquivOfMemInteger hσ` acts trivially modulo $`\mathcal{m}[L]`. -/
 theorem exists_integerAlgEquivOfMemInteger_pow_sub_notMem_maximalIdeal [Infinite 𝓀[L]]
     (σ : L ≃ₐ[K] L) (hσ : ∀ z : L, σ z ∈ 𝒪[L] ↔ z ∈ 𝒪[L]) {q : ℕ} (hq : 1 < q)
     (hcongr : ∀ z : L, z ∈ 𝒪[L] → valuation L (σ z - z ^ q) < 1) {m : ℕ} (hm : m ≠ 0) :
@@ -169,11 +181,12 @@ theorem exists_integerAlgEquivOfMemInteger_pow_sub_notMem_maximalIdeal [Infinite
     σ.residue_integerAlgEquivOfMemInteger_pow_of_valuation_sub_pow_lt_one hσ hcongr,
     sub_eq_zero] at h0
 
-/-- **Uniformizer-step eigenvector approximation.** Suppose `𝒪[L]` is a discrete valuation ring
-with algebraically closed residue field `𝓀[L]`, `σ : L ≃ₐ[K] L` satisfies `v(σ z − z^q) < 1` on
-`𝒪[L]` for `q > 1`, and `π : 𝒪[L]` is a uniformizer fixed by `σ.integerAlgEquivOfMemInteger hσ`.
-Any solution to `σ₀ y ≡ u y (mod π^n)` refines by a `π^n`-multiple to a solution modulo
-`π^(n + 1)`. -/
+/-- *Uniformizer-step eigenvector approximation.* Suppose $`\mathcal{O}[L]` is a discrete valuation
+ring with algebraically closed residue field $`\mathcal{k}[L]`, {lean}`σ : L ≃ₐ[K] L` satisfies
+$`v(\sigma z - z^q) < 1` on $`\mathcal{O}[L]` for $`q > 1`, and $`\pi : \mathcal{O}[L]` is a
+uniformizer fixed by {lean}`σ.integerAlgEquivOfMemInteger hσ`. Any solution to
+$`\sigma_0(y) \equiv u(y, \operatorname{mod}(\pi)^n)` refines by a $`\pi^n`-multiple to a solution
+modulo $`\pi^{n + 1}`. -/
 theorem exists_pow_succ_dvd_integerAlgEquivOfMemInteger_sub_mul
     [IsDiscreteValuationRing 𝒪[L]] [IsAlgClosed 𝓀[L]]
     (σ : L ≃ₐ[K] L) (hσ : ∀ z : L, σ z ∈ 𝒪[L] ↔ z ∈ 𝒪[L]) {q : ℕ} (hq : 1 < q)
@@ -209,11 +222,12 @@ theorem exists_pow_succ_dvd_integerAlgEquivOfMemInteger_sub_mul
   rw [map_add, map_mul, map_pow, hσπ, pow_succ (a := π) (n := n)]
   linear_combination hr + π ^ n * hr'
 
-/-- **Integral fixed ring of a Frobenius-type automorphism.** Let `K → L` be an extension of valued
-fields with `𝒪[K]` a discrete valuation ring, surjective value-group map, `𝓀[K]` finite, and `𝒪[K]`
-`𝓂[K]`-adically precomplete. For any `σ : L ≃ₐ[K] L` satisfying `v_L(σ z − z^{#𝓀[K]}) < 1` on
-`𝒪[L]`, an element of `𝒪[L]` is fixed by `σ.integerAlgEquivOfMemInteger hσ` if and only if it
-belongs to the image of `𝒪[K]`. -/
+/-- *Integral fixed ring of a Frobenius-type automorphism.* Let $`K \to L` be an extension of valued
+fields with $`\mathcal{O}[K]` a discrete valuation ring, surjective value-group map,
+$`\mathcal{k}[K]` finite, and $`\mathcal{O}[K]` $`\mathcal{m}[K]`-adically precomplete. For any
+{lean}`σ : L ≃ₐ[K] L` satisfying $`v_L(\sigma z - z^{\#\mathcal{k}[K]}) < 1` on $`\mathcal{O}[L]`,
+an element of $`\mathcal{O}[L]` is fixed by {lean}`σ.integerAlgEquivOfMemInteger hσ` if and only if
+it belongs to the image of $`\mathcal{O}[K]`. -/
 theorem integerAlgEquivOfMemInteger_eq_self_iff_mem_range_algebraMap
     [Finite 𝓀[K]] [IsDiscreteValuationRing 𝒪[K]] [IsPrecomplete 𝓂[K] 𝒪[K]]
     (σ : L ≃ₐ[K] L) (hσ : ∀ z : L, σ z ∈ 𝒪[L] ↔ z ∈ 𝒪[L])
@@ -279,10 +293,11 @@ namespace ValuativeExtension
 variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
   [Algebra K L] [ValuativeExtension K L]
 
-/-- **Fixed field of a Frobenius-type automorphism.** Let `K → L` be an extension of valued fields
-with `𝒪[K]` a discrete valuation ring, surjective value-group map, `𝓀[K]` finite, and `𝒪[K]`
-`𝓂[K]`-adically precomplete. For any `σ : L ≃ₐ[K] L` satisfying `v_L(σ z − z^{#𝓀[K]}) < 1` on
-`𝒪[L]`, an element of `L` is fixed by `σ` if and only if it belongs to the image of `K`. -/
+/-- *Fixed field of a Frobenius-type automorphism.* Let $`K \to L` be an extension of valued fields
+with $`\mathcal{O}[K]` a discrete valuation ring, surjective value-group map, $`\mathcal{k}[K]`
+finite, and $`\mathcal{O}[K]` $`\mathcal{m}[K]`-adically precomplete. For any {lean}`σ : L ≃ₐ[K] L`
+satisfying $`v_L(\sigma z - z^{\#\mathcal{k}[K]}) < 1` on $`\mathcal{O}[L]`, an element of {lean}`L`
+is fixed by {lean}`σ` if and only if it belongs to the image of {lean}`K`. -/
 theorem eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one [Finite 𝓀[K]]
     [IsDiscreteValuationRing 𝒪[K]] [IsPrecomplete 𝓂[K] 𝒪[K]]
     (hsurj : Function.Surjective (mapValueGroupWithZero K L)) (σ : L ≃ₐ[K] L)
@@ -306,10 +321,11 @@ theorem eq_self_iff_mem_range_algebraMap_of_valuation_sub_pow_lt_one [Finite �
   rw [map_mul, ← Valuation.HasExtension.val_algebraMap (vA := valuation L), hc,
     div_mul_cancel₀ _ hdL0]
 
-/-- **Existence of transcendental elements.** Let `K → L` be an extension of valued fields with
-`𝒪[K]` a discrete valuation ring, surjective value-group map, `𝒪[L]` `𝓂[L]`-adically precomplete,
-and `𝓀[L]` infinite. If `σ : L ≃ₐ[K] L` satisfies `v_L(σ z − z^q) < 1` on `𝒪[L]` for some `q > 1`,
-then `L` contains an element transcendental over `K`. -/
+/-- *Existence of transcendental elements.* Let $`K \to L` be an extension of valued fields with
+$`\mathcal{O}[K]` a discrete valuation ring, surjective value-group map, $`\mathcal{O}[L]`
+$`\mathcal{m}[L]`-adically precomplete, and $`\mathcal{k}[L]` infinite. If {lean}`σ : L ≃ₐ[K] L`
+satisfies $`v_L(\sigma z - z^q) < 1` on $`\mathcal{O}[L]` for some $`q > 1`, then {lean}`L` contains
+an element transcendental over {lean}`K`. -/
 theorem exists_transcendental_of_valuation_sub_pow_lt_one
     [IsDiscreteValuationRing 𝒪[K]] [IsPrecomplete 𝓂[L] 𝒪[L]] [Infinite 𝓀[L]]
     (hsurj : Function.Surjective (mapValueGroupWithZero K L)) (σ : L ≃ₐ[K] L) {q : ℕ}
@@ -363,11 +379,12 @@ theorem exists_transcendental_of_valuation_sub_pow_lt_one
     _ = π ^ (m + 1) * ((σ₀ ^ m) w - w) := by
         rw [hw, map_mul, map_pow, (σ₀ ^ m).commutes ϖ, mul_sub]
 
-/-- **Frobenius eigenvector equation for principal units.** Let `K → L` be an extension of valued
-fields with `𝒪[K]` a discrete valuation ring, surjective value-group map, `𝒪[L]` `𝓂[L]`-adically
-precomplete, and `𝓀[L]` algebraically closed. If `σ : L ≃ₐ[K] L` satisfies `v_L(σ z − z^q) < 1` on
-`𝒪[L]` for some `q > 1`, then for every `u ∈ 𝒪[K]` with `u − 1 ∈ 𝓂[K]` there exists `y ∈ L \ {0}`
-such that `σ y = u y`. -/
+/-- *Frobenius eigenvector equation for principal units.* Let $`K \to L` be an extension of valued
+fields with $`\mathcal{O}[K]` a discrete valuation ring, surjective value-group map,
+$`\mathcal{O}[L]` $`\mathcal{m}[L]`-adically precomplete, and $`\mathcal{k}[L]` algebraically
+closed. If {lean}`σ : L ≃ₐ[K] L` satisfies $`v_L(\sigma z - z^q) < 1` on $`\mathcal{O}[L]` for some
+$`q > 1`, then for every $`u \in \mathcal{O}[K]` with $`u - 1 \in \mathcal{m}[K]` there exists
+$`y \in L \setminus \{0\}` such that $`\sigma y = u y`. -/
 theorem exists_apply_eq_mul_of_sub_one_mem_maximalIdeal
     [IsDiscreteValuationRing 𝒪[K]] [IsPrecomplete 𝓂[L] 𝒪[L]] [IsAlgClosed 𝓀[L]]
     (hsurj : Function.Surjective (mapValueGroupWithZero K L)) (σ : L ≃ₐ[K] L) {q : ℕ}

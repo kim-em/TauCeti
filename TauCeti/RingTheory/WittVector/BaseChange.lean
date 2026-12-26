@@ -18,51 +18,58 @@ import TauCeti.RingTheory.AdicCompletion.Regular.Reduction
 import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.RingTheory.WittVector.Defs
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Witt vectors along tensor products of rings with surjective Frobenius
 
-Let `p` be a prime, `k` a commutative ring, and `R`, `B` be `k`-algebras of characteristic `p`
-with surjective Frobenius (for example, perfect rings of characteristic `p`; the tensor product
-`R ⊗[k] B` then automatically has surjective Frobenius as well, without needing reducedness).
-Given a commutative ring `W₀` mapping onto `k` (such as
-`W₀ = ℤ_[p]` for `k = ZMod p`, or `W₀ = W(k)`) and a `W(R)`-algebra `S` in a scalar tower
-`W₀ → W(R) → S`, the map `B → R ⊗[k] B` induces an `S`-algebra homomorphism
-`WittVector.tensorBaseChange : S ⊗[W₀] W(B) →ₐ[S] S ⊗[W(R)] W(R ⊗[k] B)`.
-Modulo `p`, the zeroth
-Witt coordinate identifies source and target via `WittVector.tensorModPEquiv`, so
-`tensorBaseChange` preserves reductions modulo `p` and, when the target is `p`-torsion-free,
-induces a bijection on `(p)`-adic completions.
+Let $`p` be a prime, $`k` a commutative ring, and $`R`, $`B` be $`k`-algebras of characteristic $`p`
+with surjective Frobenius (for example, perfect rings of characteristic $`p`; the tensor product
+$`R \otimes_{k} B` then automatically has surjective Frobenius as well, without needing
+reducedness). Given a commutative ring $`W_0` mapping onto $`k` (such as $`W_0 = \mathbb{Z}_p` for
+{forward_lean}`k = ZMod p`, or $`W_0 = W(k)`) and a $`W(R)`-algebra $`S` in a scalar tower
+$`W_0 \to W(R) \to S`, the map $`B \to R \otimes_{k} B` induces an $`S`-algebra homomorphism from
+$`S \otimes_{W_0} W(B)` to $`S \otimes_{W(R)} W(R \otimes_{k} B)`, called
+{forward}`WittVector.tensorBaseChange`. Modulo $`p`, the zeroth Witt coordinate identifies source
+and target via {forward}`WittVector.tensorModPEquiv`, so
+{forward (full := WittVector.tensorBaseChange)}`tensorBaseChange` preserves reductions modulo $`p`
+and, when the target is $`p`-torsion-free, induces a bijection on $`(p)`-adic completions.
 
 ## Main definitions and results
 
-* `WittVector.coeff_zero_smul_of_algebraMap_eq_coeff_zero`: compatibility of the zeroth Witt
-  coordinate with scalar multiplication in a tower `W₀ → W(R) → R`.
-* `WittVector.constantCoeffLinearMap`, `WittVector.constantCoeffLinearMap_apply`:
-  zeroth Witt coordinate as an `R`-linear map `W(A) →ₗ[R] A`.
-* `WittVector.lTensor_constantCoeff_surjective`,
-  `WittVector.lTensor_constantCoeff_exact`,
-  `WittVector.rTensor_constantCoeff_bijective`: exactness and bijectivity of tensoring
-  `constantCoeff` with an `R`-module.
-* `WittVector.tensorModPEquiv`, `WittVector.tensorModPEquiv_tmul`,
-  `WittVector.tensorModPEquiv_symm_tmul`: the `S`-linear equivalence
-  `S ⊗[W₀] B ≃ₗ[S] S ⊗[W(R)] (R ⊗[k] B)`.
-* `WittVector.tensorBaseChange`, `WittVector.tensorBaseChange_tmul`,
-  `WittVector.baseChange_constantCoeff_comp_tensorBaseChange`: the `S`-algebra map
-  `S ⊗[W₀] W(B) →ₐ[S] S ⊗[W(R)] W(R ⊗[k] B)` and its compatibility modulo `p`.
-* `WittVector.surjective_and_exact_comp_tensorBaseChange`: `tensorBaseChange` preserves
-  reductions modulo `p`.
-* `WittVector.bijective_adicCompletion_map_tensorBaseChange`: when
-  `S ⊗[W(R)] W(R ⊗[k] B)` is `p`-torsion-free, `tensorBaseChange` induces a bijection on
-  `(p)`-adic completions.
+* {forward}`WittVector.coeff_zero_smul_of_algebraMap_eq_coeff_zero`: compatibility of the zeroth
+  Witt coordinate with scalar multiplication in a tower $`W_0 \to W(R) \to R`.
+* {forward}`WittVector.constantCoeffLinearMap`, {forward}`WittVector.constantCoeffLinearMap_apply`:
+  zeroth Witt coordinate as an $`R`-linear map from $`W(A)` to $`A`.
+* {forward}`WittVector.lTensor_constantCoeff_surjective`,
+  {forward}`WittVector.lTensor_constantCoeff_exact`,
+  {forward}`WittVector.rTensor_constantCoeff_bijective`: exactness and bijectivity of tensoring
+  {name (full := WittVector.constantCoeff)}`constantCoeff` with an $`R`-module.
+* {forward}`WittVector.tensorModPEquiv`, {forward}`WittVector.tensorModPEquiv_tmul`,
+  {forward}`WittVector.tensorModPEquiv_symm_tmul`: the $`S`-linear equivalence
+  $`S \otimes_{W_0} B \simeq_{S} S \otimes_{W(R)} (R \otimes_{k} B)`.
+* {forward}`WittVector.tensorBaseChange`, {forward}`WittVector.tensorBaseChange_tmul`,
+  {forward}`WittVector.baseChange_constantCoeff_comp_tensorBaseChange`: the $`S`-algebra map from
+  $`S \otimes_{W_0} W(B)` to $`S \otimes_{W(R)} W(R \otimes_{k} B)` and its compatibility modulo
+  $`p`.
+* {forward}`WittVector.surjective_and_exact_comp_tensorBaseChange`:
+  {forward (full := WittVector.tensorBaseChange)}`tensorBaseChange` preserves reductions modulo
+  $`p`.
+* {forward}`WittVector.bijective_adicCompletion_map_tensorBaseChange`: when
+  $`S \otimes_{W(R)} W(R \otimes_{k} B)` is $`p`-torsion-free,
+  {forward (full := WittVector.tensorBaseChange)}`tensorBaseChange` induces a bijection on
+  $`(p)`-adic completions.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file `src/Lib/PadicComparison/Primitive/Periods.lean`
-(`New.Variety.IsReductionMod.comp_of_exact_of_comp`, `New.Variety.wittIncludeRight`,
-`New.Variety.wittLocConstBaseChange`, `New.Variety.IsReductionMod.comp_wittLocConstBaseChange`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Primitive/Periods.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/Primitive/Periods.lean)
+(the source's lemma composing reductions modulo $`p` with exact maps, the source's right inclusion
+on Witt vectors, the source's Witt vector base change map, the source's lemma that this base change
+preserves reductions modulo $`p`).
 -/
 
 public section
@@ -74,8 +81,9 @@ open scoped Pointwise
 
 namespace WittVector
 
-/-- If `algebraMap (WittVector p R) R` is the zeroth Witt coordinate in a scalar tower
-`W₀ → W(R) → R`, then the zeroth Witt coordinate commutes with `W₀`-scalar multiplication. -/
+/-- If {lean}`algebraMap (WittVector p R) R` is the zeroth Witt coordinate in a scalar tower
+$`W_0 \to W(R) \to R`, then the zeroth Witt coordinate commutes with {lean}`W₀`-scalar
+multiplication. -/
 theorem coeff_zero_smul_of_algebraMap_eq_coeff_zero (p : ℕ) [Fact p.Prime]
     {W₀ R : Type*} [CommRing W₀] [CommRing R] [Algebra W₀ R] [Algebra W₀ (WittVector p R)]
     [Algebra (WittVector p R) R] [IsScalarTower W₀ (WittVector p R) R]
@@ -91,7 +99,7 @@ variable (p : ℕ) [Fact p.Prime] {R A : Type*} [CommRing R] [CommRing A]
   [Module R (WittVector p A)] [Module R A]
   (h : ∀ (r : R) (x : WittVector p A), (r • x).coeff 0 = r • x.coeff 0)
 
-/-- The zeroth Witt coordinate `W(A) →ₗ[R] A` as an `R`-linear map. -/
+/-- The zeroth Witt coordinate from $`W(A)` to $`A` as an {lean}`R`-linear map. -/
 def constantCoeffLinearMap : WittVector p A →ₗ[R] A where
   toFun x := x.coeff 0
   map_add' x y := (constantCoeff : WittVector p A →+* A).map_add x y
@@ -101,7 +109,9 @@ def constantCoeffLinearMap : WittVector p A →ₗ[R] A where
 theorem constantCoeffLinearMap_apply (x : WittVector p A) :
     constantCoeffLinearMap p h x = x.coeff 0 := (rfl)
 
-/-- `id_M ⊗ constantCoeff : M ⊗[R] W(A) → M ⊗[R] A` is surjective. -/
+/-- The map
+$`\operatorname{id}_M \otimes \operatorname{constantCoeff} : M \otimes_{R} W(A) \to M \otimes_{R} A`
+is surjective. -/
 theorem lTensor_constantCoeff_surjective (M : Type*) [AddCommGroup M] [Module R M] :
     Function.Surjective ((constantCoeffLinearMap p h).lTensor M) :=
   LinearMap.lTensor_surjective M fun a ↦ ⟨teichmuller p a, teichmuller_coeff_zero p a⟩
@@ -109,8 +119,8 @@ theorem lTensor_constantCoeff_surjective (M : Type*) [AddCommGroup M] [Module R 
 variable [CharP A p] (hfrob : Function.Surjective (_root_.frobenius A p))
 
 include hfrob in
-/-- For `A` of characteristic `p` with surjective Frobenius,
-`ker (id_M ⊗ constantCoeff) = p • (M ⊗[R] W(A))`. -/
+/-- For {lean}`A` of characteristic {lean}`p` with surjective Frobenius,
+$`\ker(\operatorname{id}_M \otimes \operatorname{constantCoeff}) = p \cdot (M \otimes_{R} W(A))`. -/
 theorem lTensor_constantCoeff_exact (M : Type*) [AddCommGroup M] [Module R M] :
     Function.Exact (fun x : M ⊗[R] WittVector p A ↦ p • x)
       ((constantCoeffLinearMap p h).lTensor M) := by
@@ -128,8 +138,8 @@ theorem lTensor_constantCoeff_exact (M : Type*) [AddCommGroup M] [Module R M] :
     lTensor_exact M hexact (fun a ↦ ⟨teichmuller p a, teichmuller_coeff_zero p a⟩) x
 
 include hfrob in
-/-- For `A` of characteristic `p` with surjective Frobenius and `B` killed by `p`,
-`constantCoeff ⊗ id_B` is bijective. -/
+/-- For {lean}`A` of characteristic {lean}`p` with surjective Frobenius and {lean}`B` killed by
+{lean}`p`, $`\operatorname{constantCoeff} \otimes \operatorname{id}_B` is bijective. -/
 theorem rTensor_constantCoeff_bijective (B : Type*) [AddCommGroup B] [Module R B]
     (hpB : ∀ b : B, p • b = 0) :
     Function.Bijective ((constantCoeffLinearMap p h).rTensor B) := by
@@ -168,7 +178,9 @@ private theorem rTensor_algebraLinearMap_bijective :
   rw [hf_eq] at h1
   rwa [TensorProduct.AlgebraTensorModule.coe_rTensor]
 
-/-- Modulo `p`, `S ⊗[W₀] B ≃ₗ[S] S ⊗[W(R)] (R ⊗[k] B)`, sending `s ⊗ₜ b` to `s ⊗ₜ (1 ⊗ₜ b)`. -/
+/-- Modulo {lean}`p`, $`S \otimes_{W_0} B \simeq_{S} S \otimes_{W(R)} (R \otimes_{k} B)`, sending
+$`s \otimes b` to $`s \otimes (1 \otimes b)`.
+-/
 def tensorModPEquiv : S ⊗[W₀] B ≃ₗ[S] S ⊗[WittVector p R] (R ⊗[k] B) :=
   letI : TensorProduct.CompatibleSMul W₀ k R B :=
     TensorProduct.CompatibleSMul.of_algebraMap_surjective R B hW₀
@@ -206,8 +218,9 @@ variable (p : ℕ) [Fact p.Prime] {W₀ k R B S : Type*} [CommRing W₀] [CommRi
         (algebraMap W₀ (WittVector p B) w) =
       algebraMap (WittVector p R) (WittVector p (R ⊗[k] B)) (algebraMap W₀ (WittVector p R) w))
 
-/-- The canonical `S`-algebra homomorphism `S ⊗[W₀] W(B) →ₐ[S] S ⊗[W(R)] W(R ⊗[k] B)` sending
-`s ⊗ₜ w` to `s ⊗ₜ W(b ↦ 1 ⊗ₜ b)(w)`. -/
+/-- The canonical {lean}`S`-algebra homomorphism from $`S \otimes_{W_0} W(B)` to
+$`S \otimes_{W(R)} W(R \otimes_{k} B)` sending $`s \otimes w` to
+$`s \otimes W(b \mapsto 1 \otimes b)(w)`. -/
 def tensorBaseChange :
     S ⊗[W₀] WittVector p B →ₐ[S] S ⊗[WittVector p R] WittVector p (R ⊗[k] B) :=
   Algebra.TensorProduct.lift
@@ -240,7 +253,8 @@ variable [Algebra W₀ k] [Algebra W₀ R] [Algebra W₀ B] [IsScalarTower W₀ 
   (hB : ∀ (w : W₀) (x : WittVector p B), (w • x).coeff 0 = w • x.coeff 0)
   (hRB : ∀ (r : WittVector p R) (x : WittVector p (R ⊗[k] B)), (r • x).coeff 0 = r • x.coeff 0)
 
-/-- Compatibility of `tensorBaseChange` with the zeroth Witt coordinate and `tensorModPEquiv`. -/
+/-- Compatibility of {name}`tensorBaseChange` with the zeroth Witt coordinate and
+{name}`tensorModPEquiv`. -/
 theorem baseChange_constantCoeff_comp_tensorBaseChange :
     (constantCoeffLinearMap p hRB).baseChange S ∘ₗ (tensorBaseChange p hW).toLinearMap =
       (tensorModPEquiv p hfrobR hW₀ hR').toLinearMap ∘ₗ
@@ -250,9 +264,9 @@ theorem baseChange_constantCoeff_comp_tensorBaseChange :
 variable (hfrobB : Function.Surjective (_root_.frobenius B p))
 
 include hfrobR hW₀ hR' hB hRB hfrobB in
-/-- **Reduction modulo `p` of Witt base change.** Any surjective additive homomorphism
-`q : S ⊗[W(R)] W(R ⊗[k] B) →+ Y` with kernel `p • _` stays surjective with kernel `p • _` after
-precomposition with `tensorBaseChange`. -/
+/-- *Reduction modulo {lean}`p` of Witt base change.* Any surjective additive homomorphism {lean}`q`
+from $`S \otimes_{W(R)} W(R \otimes_{k} B)` to $`Y` with kernel $`p \cdot \_` stays surjective with
+kernel $`p \cdot \_` after precomposition with {name}`tensorBaseChange`. -/
 theorem surjective_and_exact_comp_tensorBaseChange {Y : Type*} [AddCommGroup Y]
     {q : S ⊗[WittVector p R] WittVector p (R ⊗[k] B) →+ Y}
     (hq_surj : Function.Surjective q) (hq_exact : Function.Exact (fun x ↦ p • x) q) :
@@ -292,8 +306,8 @@ theorem surjective_and_exact_comp_tensorBaseChange {Y : Type*} [AddCommGroup Y]
     simpa [map_sub, sub_eq_zero] using hdiff
 
 include hfrobR hW₀ hR' hB hRB hfrobB in
-/-- **Bijectivity on `(p)`-adic completions.** When `S ⊗[W(R)] W(R ⊗[k] B)` is `p`-torsion-free,
-`tensorBaseChange` induces a bijection of `(p)`-adic completions. -/
+/-- *Bijectivity on $`(p)`-adic completions.* When $`S \otimes_{W(R)} W(R \otimes_{k} B)` is
+{lean}`p`-torsion-free, {name}`tensorBaseChange` induces a bijection of $`(p)`-adic completions. -/
 theorem bijective_adicCompletion_map_tensorBaseChange
     (hreg : IsSMulRegular (S ⊗[WittVector p R] WittVector p (R ⊗[k] B)) p) :
     Function.Bijective

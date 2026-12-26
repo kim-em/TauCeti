@@ -7,41 +7,49 @@ module
 
 public import TauCeti.Probability.Kernel.GroupAverage
 public import TauCeti.Statistics.Decision.Criteria
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant rules in invariant decision problems
 
-A finite group `G` acts on the parameter set `Θ`, the sample space `X` and the action space `A`,
-measurably on `X` and `A`. The decision problem is *invariant* if `P (g • θ)` is the image of
-`P θ` under `g • ·` and the loss satisfies `L (g • θ) (g • a) = L θ a`. A randomized rule `κ` is
-*equivariant* if `κ (g • x) = (κ x).map (g • ·)`.
+A finite group $`G` acts on the parameter set $`\Theta`, the sample space $`X` and the action space
+$`A`, measurably on $`X` and $`A`. The decision problem is _invariant_ if $`P (g \cdot \theta)` is
+the image of $`P \theta` under $`g \cdot \cdot` and the loss satisfies
+$`L (g \cdot \theta) (g \cdot a) = L \theta a`. A randomized rule $`\kappa` is _equivariant_ if
+$`\kappa(g \cdot x)` is the image of $`\kappa(x)` under $`g \cdot \cdot`.
 
-Averaging a rule over the group (`ProbabilityTheory.Kernel.groupAverage`) gives an equivariant
-rule whose risk at `θ` is the average of the risks of the original rule over the orbit of `θ`.
-Since an average is at most a supremum, a minimax rule yields an equivariant minimax rule.
+Averaging a rule over the group ({name}`ProbabilityTheory.Kernel.groupAverage`) gives an equivariant
+rule whose risk at $`\theta` is the average of the risks of the original rule over the orbit of
+$`\theta`. Since an average is at most a supremum, a minimax rule yields an equivariant minimax
+rule.
 
 ## Main results
 
-* `TauCeti.risk_groupAverage`, `TauCeti.integrable_groupAverage_comp`: for a rule with
-  integrable loss on the orbit of `θ`, the group average has integrable loss at `θ`, and its risk
-  at `θ` is the average of the risks of the rule at `g • θ`; the invariance hypotheses are only
-  asked along the orbit.
-* `TauCeti.exists_equivariant_rule_risk_eq_average`: every randomized rule with integrable loss
-  has an equivariant rule with integrable loss whose risk at `θ` is the average of its risks at
-  `g • θ`.
-* `TauCeti.IsMinimaxRule.exists_equivariant_of_groupAverage`: in any class of randomized rules
-  closed under group averaging, a minimax rule with integrable loss yields an equivariant minimax
-  rule of the class.
-* `TauCeti.IsMinimaxRule.exists_equivariant`, `TauCeti.IsMinimaxRule.exists_equivariant_markov`:
-  the cases of the Markov rules with integrable loss at every parameter, and of all Markov
-  rules.
+* {forward}`TauCeti.risk_groupAverage`, {forward}`TauCeti.integrable_groupAverage_comp`: for a rule
+  with integrable loss on the orbit of $`\theta`, the group average has integrable loss at
+  $`\theta`, and its risk at $`\theta` is the average of the risks of the rule at $`g \cdot \theta`;
+  the invariance hypotheses are only asked along the orbit.
+* {forward}`TauCeti.exists_equivariant_rule_risk_eq_average`: every randomized rule with integrable
+  loss has an equivariant rule with integrable loss whose risk at $`\theta` is the average of its
+  risks at $`g \cdot \theta`.
+* {forward}`TauCeti.IsMinimaxRule.exists_equivariant_of_groupAverage`: in any class of randomized
+  rules closed under group averaging, a minimax rule with integrable loss yields an equivariant
+  minimax rule of the class.
+* {forward}`TauCeti.IsMinimaxRule.exists_equivariant`,
+  {forward}`TauCeti.IsMinimaxRule.exists_equivariant_markov`: the cases of the Markov rules with
+  integrable loss at every parameter, and of all Markov rules.
 
-The averaging theorem is adapted from `CKSD.exists_equivariant_rule_risk_eq_average` in
-lean-CKSD, `CKSD/Inference/Decision.lean`.
+The averaging theorem is adapted from the source's theorem that the risk of an equivariant rule
+equals an average in lean-CKSD,
+[CKSD/Inference/Decision.lean][CKSD-Decision].
+
+[CKSD-Decision]: https://github.com/bjbraams/lean-CKSD/blob/4034e126378848c007a8e5b13d6ddc269a1f0bae/CKSD/Inference/Decision.lean
 
 ## References
 
-* T. S. Ferguson, *Mathematical Statistics: A Decision Theoretic Approach*, Academic Press
+* T. S. Ferguson, _Mathematical Statistics: A Decision Theoretic Approach_, Academic Press
   (1967), §4.3, Theorems 4.3.1 and 4.3.2.
 -/
 
@@ -61,9 +69,9 @@ variable [Fintype G] [MeasurableConstSMul G X] [MeasurableConstSMul G A] {P : Θ
   {L : Θ → A → ℝ}
 
 omit [MulAction G X] [Fintype G] [MeasurableConstSMul G X] in
-/-- The loss at `θ` is integrable under the image of `κ ∘ₘ P (g⁻¹ • θ)` by `g • ·` when the loss
-at `θ` of the action `g • a` is the loss at `g⁻¹ • θ` of `a` and the loss of `κ` is integrable
-at `g⁻¹ • θ`. -/
+/-- The loss at {lean}`θ` is integrable under the image of {lean}`κ ∘ₘ P (g⁻¹ • θ)` by
+$`g \cdot \cdot` when the loss at {lean}`θ` of the action $`g \cdot a` is the loss at
+$`g^{-1} \cdot \theta` of $`a` and the loss of {lean}`κ` is integrable at $`g^{-1} \cdot \theta`. -/
 private theorem integrable_map_smul_comp {θ : Θ} {g : G}
     (hLg : ∀ a, L θ (g • a) = L (g⁻¹ • θ) a) {κ : Kernel X A}
     (hL : Integrable (L (g⁻¹ • θ)) (κ ∘ₘ P (g⁻¹ • θ))) :
@@ -71,9 +79,9 @@ private theorem integrable_map_smul_comp {θ : Θ} {g : G}
   rw [(measurableEmbedding_const_smul g).integrable_map_iff, Function.comp_def]
   simpa only [hLg] using hL
 
-/-- If the law of the observation and the loss are invariant along the orbit of `θ`, and the loss
-of a rule `κ` is integrable at every point of the orbit, then the loss at `θ` of its group
-average is integrable. -/
+/-- If the law of the observation and the loss are invariant along the orbit of {lean}`θ`, and the
+loss of a rule {lean}`κ` is integrable at every point of the orbit, then the loss at {lean}`θ` of
+its group average is integrable. -/
 theorem integrable_groupAverage_comp (θ : Θ)
     (hP : ∀ g : G, P (g • θ) = (P θ).map fun x ↦ g • x)
     (hLinv : ∀ (g : G) a, L θ (g • a) = L (g⁻¹ • θ) a) {κ : Kernel X A}
@@ -84,9 +92,10 @@ theorem integrable_groupAverage_comp (θ : Θ)
   refine Integrable.smul_measure ?_ (by simp)
   exact integrable_finsetSum_measure.2 fun g _ ↦ integrable_map_smul_comp (hLinv g) (hL g⁻¹)
 
-/-- If the law of the observation and the loss are invariant along the orbit of `θ`, and the loss
-of a rule `κ` is integrable at every point of the orbit, then the risk at `θ` of its group
-average is the average of the risks of `κ` at the points `g • θ` of the orbit. -/
+/-- If the law of the observation and the loss are invariant along the orbit of {lean}`θ`, and the
+loss of a rule {lean}`κ` is integrable at every point of the orbit, then the risk at {lean}`θ` of
+its group average is the average of the risks of {lean}`κ` at the points $`g \cdot \theta` of the
+orbit. -/
 theorem risk_groupAverage (θ : Θ) (hP : ∀ g : G, P (g • θ) = (P θ).map fun x ↦ g • x)
     (hLinv : ∀ (g : G) a, L θ (g • a) = L (g⁻¹ • θ) a) {κ : Kernel X A}
     (hL : ∀ g : G, Integrable (L (g • θ)) (κ ∘ₘ P (g • θ))) :
@@ -103,16 +112,16 @@ theorem risk_groupAverage (θ : Θ) (hP : ∀ g : G, P (g • θ) = (P θ).map f
   exact congrArg _ (Equiv.sum_comp (Equiv.inv G) fun g ↦ risk P L κ (g • θ))
 
 omit [MeasurableSpace A] [Fintype G] [MeasurableConstSMul G X] [MeasurableConstSMul G A] in
-/-- In an invariant problem, the loss at `θ` of the action `g • a` is the loss at `g⁻¹ • θ` of
-`a`. -/
+/-- In an invariant problem, the loss at {lean}`θ` of the action $`g \cdot a` is the loss at
+$`g^{-1} \cdot \theta` of {lean}`a`. -/
 private theorem loss_smul_eq (hLinv : ∀ (g : G) θ a, L (g • θ) (g • a) = L θ a) (θ : Θ) (g : G)
     (a : A) : L θ (g • a) = L (g⁻¹ • θ) a := by
   rw [← hLinv g (g⁻¹ • θ), smul_inv_smul]
 
-/-- **Equivariant minimax rules in a class closed under averaging.** In an invariant decision
-problem, compare the randomized rules of a class `C` that contains the group average of each of
-its members. If a rule of the class with integrable loss at every parameter is minimax in the
-class, then some equivariant rule of the class, its group average, is minimax in it as well. -/
+/-- *Equivariant minimax rules in a class closed under averaging.* In an invariant decision problem,
+compare the randomized rules of a class {lean}`C` that contains the group average of each of its
+members. If a rule of the class with integrable loss at every parameter is minimax in the class,
+then some equivariant rule of the class, its group average, is minimax in it as well. -/
 theorem IsMinimaxRule.exists_equivariant_of_groupAverage
     (hP : ∀ (g : G) θ, P (g • θ) = (P θ).map fun x ↦ g • x)
     (hLinv : ∀ (g : G) θ a, L (g • θ) (g • a) = L θ a) {C : Kernel X A → Prop}
@@ -141,10 +150,10 @@ theorem IsMinimaxRule.exists_equivariant_of_groupAverage
 
 end GroupAverage
 
-/-- **Averaging over a finite group.** In an invariant decision problem, every randomized rule
-`κ` whose loss is integrable at every parameter has an equivariant randomized rule whose loss is
-integrable at every parameter and whose risk at `θ` is the average of the risks of `κ` at the
-points `g • θ` of the orbit of `θ`. -/
+/-- *Averaging over a finite group.* In an invariant decision problem, every randomized rule
+{lean}`κ` whose loss is integrable at every parameter has an equivariant randomized rule whose loss
+is integrable at every parameter and whose risk at $`\theta` is the average of the risks of
+{lean}`κ` at the points $`g \cdot \theta` of the orbit of $`\theta`. -/
 theorem exists_equivariant_rule_risk_eq_average [Fintype G]
     (hX : ∀ g : G, Measurable fun x : X ↦ g • x) (hA : ∀ g : G, Measurable fun a : A ↦ g • a)
     (P : Θ → Measure X) (hP : ∀ (g : G) θ, P (g • θ) = (P θ).map fun x ↦ g • x)
@@ -160,7 +169,7 @@ theorem exists_equivariant_rule_risk_eq_average [Fintype G]
     fun θ ↦ integrable_groupAverage_comp θ (hP · θ) (loss_smul_eq hLinv θ) fun g ↦ hL (g • θ),
     fun θ ↦ risk_groupAverage θ (hP · θ) (loss_smul_eq hLinv θ) fun g ↦ hL (g • θ)⟩
 
-/-- **Equivariant minimax rules.** In an invariant decision problem, compare the randomized rules
+/-- *Equivariant minimax rules.* In an invariant decision problem, compare the randomized rules
 whose loss is integrable at every parameter. If such a rule is minimax among them, then some
 equivariant rule of this class is minimax among them as well. -/
 theorem IsMinimaxRule.exists_equivariant [Finite G]
@@ -183,7 +192,7 @@ theorem IsMinimaxRule.exists_equivariant [Finite G]
     fun θ ↦ integrable_groupAverage_comp θ (hP · θ) (loss_smul_eq hLinv θ) fun g ↦ hL (g • θ)⟩)
     κ.property.2
 
-/-- **Equivariant minimax Markov rules.** In an invariant decision problem, compare all Markov
+/-- *Equivariant minimax Markov rules.* In an invariant decision problem, compare all Markov
 rules. If one of them with integrable loss at every parameter is minimax among them, then some
 equivariant Markov rule is minimax among them as well. -/
 theorem IsMinimaxRule.exists_equivariant_markov [Finite G]

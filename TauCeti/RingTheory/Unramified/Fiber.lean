@@ -9,21 +9,24 @@ public import Mathlib.RingTheory.RingHom.Unramified
 public import Mathlib.RingTheory.Kaehler.TensorProduct
 public import Mathlib.RingTheory.Unramified.Locus
 import Mathlib.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detecting formal unramifiedness on fibres
 
 An algebra with finitely generated Kähler differentials (for instance, one essentially of finite
-type) is formally unramified if its fibres `κ(p) ⊗[R] S` over all primes `p` are formally
-unramified. This criterion passes from fibre computations to relative unramifiedness without
-requiring flatness or finite presentation.
+type) is formally unramified if its fibres $`\kappa(p) \otimes_{R} S` over all primes $`p` are
+formally unramified. This criterion passes from fibre computations to relative unramifiedness
+without requiring flatness or finite presentation.
 
 The proof uses finite generation of Kähler differentials, their base-change equivalence
-`KaehlerDifferential.tensorKaehlerEquivBase`, and the residue-field description of module support
-`Module.mem_support_iff_nontrivial_residueField_tensorProduct`.
+{name}`KaehlerDifferential.tensorKaehlerEquivBase`, and the residue-field description of module
+support {name}`Module.mem_support_iff_nontrivial_residueField_tensorProduct`.
 
-`Algebra.IsUnramifiedIn.formallyUnramified_fiber` gives the converse comparison at one prime:
-unramifiedness at every prime over `p` implies formal unramifiedness of the fibre over `p`,
+{forward}`Algebra.IsUnramifiedIn.formallyUnramified_fiber` gives the converse comparison at one
+prime: unramifiedness at every prime over $`p` implies formal unramifiedness of the fibre over $`p`,
 without a finiteness assumption.
 
 ## References
@@ -41,7 +44,7 @@ universe u v
 
 variable {R : Type u} {S : Type v} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- If an algebra is unramified at every prime over `p`, its fibre over `p` is formally
+/-- If an algebra is unramified at every prime over {lean}`p`, its fibre over {lean}`p` is formally
 unramified. No finiteness hypothesis is needed. -/
 theorem IsUnramifiedIn.formallyUnramified_fiber {p : Ideal R} [p.IsPrime]
     (h : IsUnramifiedIn S p) : FormallyUnramified p.ResidueField (p.Fiber S) := by

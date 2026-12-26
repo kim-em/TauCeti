@@ -12,35 +12,45 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.Calculus.TangentCone.Real
 import TauCeti.MeasureTheory.Integral.Bochner.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Influence functions
 
-The influence function of a functional `T` on measures on `ℝ` at `F` measures the effect of an
-infinitesimal contamination of `F` at a point `x`: it is the right derivative at `ε = 0` of
-`ε ↦ T((1 - ε) F + ε δₓ)` (`TauCeti.HasInfluenceFunction`).
+The influence function of a functional $`T` on measures on $`\mathbb{R}` at $`F` measures the effect
+of an infinitesimal contamination of $`F` at a point $`x`: it is the right derivative at
+$`\varepsilon = 0` of $`\varepsilon \mapsto T((1 - \varepsilon) F + \varepsilon \delta_x)`
+({forward}`TauCeti.HasInfluenceFunction`).
 
-A location M-functional `T` solves `∫ ψ(y - T(G)) dG(y) = 0`. If `λ(θ) = ∫ ψ(y - θ) dF(y)` has
-derivative `-γ ≠ 0` at `θ₀ = T(F)` and the contaminated functional is right differentiable at
-`0`, its influence function is `IF(x) = ψ(x - θ₀) / γ` (`TauCeti.hasInfluenceFunction_mFunctional`):
-along the contamination `θ_ε = T((1 - ε) F + ε δₓ)` the defining equation reads
-`(1 - ε) λ(θ_ε) + ε ψ(x - θ_ε) = 0`, so the difference quotient `λ(θ_ε) / ε` is
-`-ψ(x - θ_ε) / (1 - ε)`, which tends to `-ψ(x - θ₀)`, while by the chain rule it tends to
-`-γ IF(x)`. For `ψ(u) = u` this is the mean, with `γ = 1` and `IF(x) = x - μ`.
+A location M-functional $`T` solves $`\int \psi(y - T(G)) \, dG(y) = 0`. If
+$`\lambda(\theta) = \int \psi(y - \theta) \, dF(y)` has derivative $`-\gamma \ne 0` at
+$`\theta_0 = T(F)` and the contaminated functional is right differentiable at $`0`, its influence
+function is $`\operatorname{IF}(x) = \psi(x - \theta_0) / \gamma`
+({forward}`TauCeti.hasInfluenceFunction_mFunctional`): along the contamination
+$`\theta_{\varepsilon} = T((1 - \varepsilon) F + \varepsilon \delta_x)` the defining equation reads
+$`(1 - \varepsilon) \lambda(\theta_{\varepsilon}) + \varepsilon \psi(x - \theta_{\varepsilon}) = 0`,
+so the difference quotient $`\lambda(\theta_{\varepsilon}) / \varepsilon` is
+$`-\psi(x - \theta_{\varepsilon}) / (1 - \varepsilon)`, which tends to $`-\psi(x - \theta_0)`, while
+by the chain rule it tends to $`-\gamma \operatorname{IF}(x)`. For $`\psi(u) = u` this is the mean,
+with $`\gamma = 1` and $`\operatorname{IF}(x) = x - \mu`.
 
 ## Main definitions
 
-* `TauCeti.HasInfluenceFunction T F IF`: `IF` is the influence function of `T` at `F`.
+* {forward}`TauCeti.HasInfluenceFunction` $`T` $`F` $`\operatorname{IF}`: $`\operatorname{IF}` is
+  the influence function of $`T` at $`F`.
 
 ## Main results
 
-* `TauCeti.HasInfluenceFunction.unique`: the influence function is unique.
-* `TauCeti.hasInfluenceFunction_const`: a constant functional has influence function `0`.
-* `TauCeti.hasInfluenceFunction_mFunctional`: the influence function of a location M-functional.
+* {forward}`TauCeti.HasInfluenceFunction.unique`: the influence function is unique.
+* {forward}`TauCeti.hasInfluenceFunction_const`: a constant functional has influence function $`0`.
+* {forward}`TauCeti.hasInfluenceFunction_mFunctional`: the influence function of a location
+  M-functional.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §20.1,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §20.1,
   pp. 291–293.
 * F. R. Hampel, E. M. Ronchetti, P. J. Rousseeuw and W. A. Stahel, *Robust Statistics: The
   Approach Based on Influence Functions*, Wiley, 1986, §2.1b and §2.3a.
@@ -55,14 +65,16 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The **influence function** `IF` of a functional `T` on measures on `ℝ` at `F`: for every `x`,
-the map `ε ↦ T((1 - ε) F + ε δₓ)` has right derivative `IF(x)` at `0`. The mixture is formed with
-`ENNReal.ofReal`, so it is a contamination of `F` for `0 ≤ ε ≤ 1`. -/
+/-- The *influence function* {lean}`IF` of a functional {lean}`T` on measures on $`\mathbb{R}` at
+{lean}`F`: for every $`x`, the map
+$`\varepsilon \mapsto T((1 - \varepsilon) F + \varepsilon \delta_x)` has right derivative
+$`\operatorname{IF}(x)` at $`0`. The mixture is formed with {name}`ENNReal.ofReal`, so it is a
+contamination of {lean}`F` for $`0 \le \varepsilon \le 1`. -/
 def HasInfluenceFunction (T : Measure ℝ → ℝ) (F : Measure ℝ) (IF : ℝ → ℝ) : Prop :=
   ∀ x, HasDerivWithinAt (fun ε : ℝ ↦
     T (ENNReal.ofReal (1 - ε) • F + ENNReal.ofReal ε • Measure.dirac x)) (IF x) (Ici 0) 0
 
-/-- The defining property of `HasInfluenceFunction`. -/
+/-- The defining property of {name}`HasInfluenceFunction`. -/
 theorem hasInfluenceFunction_iff {T : Measure ℝ → ℝ} {F : Measure ℝ} {IF : ℝ → ℝ} :
     HasInfluenceFunction T F IF ↔ ∀ x, HasDerivWithinAt (fun ε : ℝ ↦
       T (ENNReal.ofReal (1 - ε) • F + ENNReal.ofReal ε • Measure.dirac x)) (IF x) (Ici 0) 0 :=
@@ -73,17 +85,19 @@ theorem HasInfluenceFunction.unique {T : Measure ℝ → ℝ} {F : Measure ℝ} 
     (h : HasInfluenceFunction T F IF) (h' : HasInfluenceFunction T F IF') : IF = IF' :=
   funext fun x ↦ (uniqueDiffWithinAt_Ici 0).eq_deriv _ (h x) (h' x)
 
-/-- A constant functional has influence function `0` at every measure. -/
+/-- A constant functional has influence function $`0` at every measure. -/
 theorem hasInfluenceFunction_const (c : ℝ) (F : Measure ℝ) :
     HasInfluenceFunction (fun _ ↦ c) F 0 :=
   fun _ ↦ hasDerivWithinAt_const _ _ c
 
-/-- **The influence function of a location M-functional** (van der Vaart, §20.1): let `ψ` be
-continuous and let `T` solve `∫ ψ(y - T(G)) dG(y) = 0` on the contaminations
-`G = (1 - ε) F + ε δₓ` for all small `ε ≥ 0`. If `ψ(· - T(F))` is `F`-integrable,
-`λ(θ) = ∫ ψ(y - θ) dF(y)` has derivative `-γ ≠ 0` at `θ₀ = T(F)`, and every contaminated
-functional `ε ↦ T((1 - ε) F + ε δₓ)` is right differentiable at `0`, then the influence function of
-`T` at `F` is `IF(x) = ψ(x - θ₀) / γ`. -/
+/-- *The influence function of a location M-functional* (van der Vaart, §20.1): let {lean}`ψ` be
+continuous and let {lean}`T` solve $`\int \psi(y - T(G)) \, dG(y) = 0` on the contaminations
+$`G = (1 - \varepsilon) F + \varepsilon \delta_x` for all small $`\varepsilon \ge 0`. If
+$`\psi(\cdot - T(F))` is {lean}`F`-integrable, $`\lambda(\theta) = \int \psi(y - \theta) \, dF(y)`
+has derivative $`-\gamma \ne 0` at $`\theta_0 = T(F)`, and every contaminated functional
+$`\varepsilon \mapsto T((1 - \varepsilon) F + \varepsilon \delta_x)` is right differentiable at
+$`0`, then the influence function of {lean}`T` at {lean}`F` is
+$`\operatorname{IF}(x) = \psi(x - \theta_0) / \gamma`. -/
 theorem hasInfluenceFunction_mFunctional (ψ : ℝ → ℝ) (hψc : Continuous ψ)
     (T : Measure ℝ → ℝ) (F : Measure ℝ)
     (hT : ∀ x, ∀ᶠ ε in 𝓝[≥] (0 : ℝ), ∫ y, ψ (y - T (ENNReal.ofReal (1 - ε) • F +

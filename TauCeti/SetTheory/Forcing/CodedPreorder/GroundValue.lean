@@ -7,62 +7,68 @@ module
 
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Atomic
 public import TauCeti.SetTheory.Forcing.CodedPreorder.ChainCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The possible values of a ground name, computed in the ground
 
-Let `P` be a preorder of forcing conditions coded in a transitive model `M` of ZF satisfying the
-Axiom of Choice, `o` a condition, and `x` an element of `M`, a ground set through its canonical
-name built from `o`. Let `τ` be a ground name and `p` a condition forcing `τ` to belong to the
-canonical name of `x`. The *possible values* of `τ` below `p` are the `y ∈ x` such that some
-strengthening of `p` forces `τ` equal to the canonical name of `y`. This file shows that the ground
-computes them and bounds their number by an antichain of the ground:
+Let $`P` be a preorder of forcing conditions coded in a transitive model $`M` of ZF satisfying the
+Axiom of Choice, $`o` a condition, and $`x` an element of $`M`, a ground set through its canonical
+name built from $`o`. Let $`\tau` be a ground name and $`p` a condition forcing $`\tau` to belong to
+the canonical name of $`x`. The _possible values_ of $`\tau` below $`p` are the $`y \in x` such that
+some strengthening of $`p` forces $`\tau` equal to the canonical name of $`y`. This file shows that
+the ground computes them and bounds their number by an antichain of the ground:
 
-* `M` contains a subset `Y` of `x`, constructed as the set of possible values, such that `p`
-  already forces `τ` into the canonical name of `Y`;
-* `M` contains an antichain `A` of conditions and an injection of `Y` onto `A`, sending each
-  `y ∈ Y` to a strengthening of `p` forcing `τ` equal to the canonical name of `y`
-  (`TauCeti.Forcing.CodedPreorder.exists_mem_subset_forcesMem_isAntichain_isInjFunc`). This
-  antichain only bounds the possible values: it need not be predense below `p`, so it is not the
+* $`M` contains a subset $`Y` of $`x`, constructed as the set of possible values, such that $`p`
+  already forces $`\tau` into the canonical name of $`Y`;
+* $`M` contains an antichain $`A` of conditions and an injection of $`Y` onto $`A`, sending each
+  $`y \in Y` to a strengthening of $`p` forcing $`\tau` equal to the canonical name of $`y`
+  ({forward}`TauCeti.Forcing.CodedPreorder.exists_mem_subset_forcesMem_isAntichain_isInjFunc`). This
+  antichain only bounds the possible values: it need not be predense below $`p`, so it is not the
   maximal deciding antichain of the deciding-antichain theorem;
-* hence, if `P` has the `κ`-chain condition in `M`, then `M` contains no injection of `κ` into `Y`
-  (`TauCeti.Forcing.CodedPreorder.IsChainCondition.exists_mem_subset_forcesMem_not_isInjFunc`).
-  When `κ` is a cardinal of `M`, comparability of cardinalities in `M` makes this the statement, in
-  `M`, that `Y` has fewer than `κ` elements; for `κ` the `ℵ₁` of `M` and `P` ccc in `M`, the
-  possible values form a set that `M` regards as countable.
+* hence, if $`P` has the $`\kappa`-chain condition in $`M`, then $`M` contains no injection of
+  $`\kappa` into $`Y`
+  ({forward}`TauCeti.Forcing.CodedPreorder.IsChainCondition.exists_mem_subset_forcesMem_not_isInjFunc`).
+  When $`\kappa` is a cardinal of $`M`, comparability of cardinalities in $`M` makes this the
+  statement, in $`M`, that $`Y` has fewer than $`\kappa` elements; for $`\kappa` the
+  {forward_lean}`ℵ₁` of $`M` and $`P` ccc in $`M`, the possible values form a set that $`M` regards
+  as countable.
 
 This is the ground-internal form of the external bound
-`TauCeti.Forcing.PName.ForcesMem.exists_subset_lift_mk_lt_forcesMem_toPName`, where both the chain
-condition and the set of possible values are external: that bound says nothing about the possible
-values as seen by an externally countable ground. The bound computed in the ground is the step by
-which a forcing with the chain condition in the ground preserves the ground's cardinals.
+{name (scope := "TauCeti.SetTheory.Forcing.PName.GroundValue")}`TauCeti.Forcing.PName.ForcesMem.exists_subset_lift_mk_lt_forcesMem_toPName`,
+where both the chain condition and the set of possible values are external: that bound says nothing
+about the possible values as seen by an externally countable ground. The bound computed in the
+ground is the step by which a forcing with the chain condition in the ground preserves the ground's
+cardinals.
 
-The set `Y` is the separation of `x` by a property definable over `M`, by the definability of
-atomic forcing (`TauCeti.Forcing.CodedPreorder.definable_forcesEq`). Choice in `M` selects, for each
-`y ∈ Y`, a strengthening `q_y` of `p` forcing `τ` equal to the canonical name of `y`
-(`ZFSet.IsTransitive.exists_mem_isFunc_subset`). Below `p`, the conditions below `o` are dense, and
-canonical names built from `o` are rigid at such conditions
-(`TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_checkCode_decodeName_checkCode_iff`). So if
-`q_y` and `q_y'` are compatible, then some condition forces the canonical names of `y` and `y'`
-equal and lies below `o`, and `y = y'`: the selected conditions form an antichain, indexed
-injectively by `Y`.
+The set $`Y` is the separation of $`x` by a property definable over $`M`, by the definability of
+atomic forcing ({name}`TauCeti.Forcing.CodedPreorder.definable_forcesEq`). Choice in $`M` selects,
+for each $`y \in Y`, a strengthening $`q_y` of $`p` forcing $`\tau` equal to the canonical name of
+$`y` ({name}`ZFSet.IsTransitive.exists_mem_isFunc_subset`). Below $`p`, the conditions below $`o`
+are dense, and canonical names built from $`o` are rigid at such conditions
+({name}`TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_checkCode_decodeName_checkCode_iff`). So
+if $`q_y` and $`q_y'` are compatible, then some condition forces the canonical names of $`y` and
+$`y'` equal and lies below $`o`, and $`y = y'`: the selected conditions form an antichain, indexed
+injectively by $`Y`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.exists_mem_subset_forcesMem_isAntichain_isInjFunc`: the possible
-  values of a ground name forced into a ground set lie in a set of the ground, mapped injectively
-  in the ground onto an antichain of deciding conditions.
-* `TauCeti.Forcing.CodedPreorder.IsChainCondition.exists_mem_subset_forcesMem_not_isInjFunc`:
-  under the `κ`-chain condition in the ground, the ground contains no injection of `κ` into such a
-  set of possible values.
+* {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_subset_forcesMem_isAntichain_isInjFunc`: the
+  possible values of a ground name forced into a ground set lie in a set of the ground, mapped
+  injectively in the ground onto an antichain of deciding conditions.
+* {forward}`TauCeti.Forcing.CodedPreorder.IsChainCondition.exists_mem_subset_forcesMem_not_isInjFunc`:
+  under the $`\kappa`-chain condition in the ground, the ground contains no injection of $`\kappa`
+  into such a set of possible values.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII, Lemma 5.5 (a forcing with the `κ`-chain condition in the ground approximates
-  functions into the ground by sets of the ground with fewer than `κ` elements).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (the
-  `κ`-chain condition and the preservation of cardinals).
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
+  Chapter VII, Lemma 5.5 (a forcing with the $`\kappa`-chain condition in the ground approximates
+  functions into the ground by sets of the ground with fewer than $`\kappa` elements).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (the
+  $`\kappa`-chain condition and the preservation of cardinals).
 -/
 
 public section
@@ -77,9 +83,10 @@ variable {M : ZFSet.{u}} {P : CodedPreorder M} (hM : M.IsTransitive) [M ⊨ Theo
   {τ : PName.{u + 1, u} P.Cond} {o p : P.Cond} {x : ZFSet.{u}}
 include hM
 
-/-- Over a transitive model `M` of ZF, for a ground name `τ` and conditions `o` and `p`, the
-relation between elements `y` and `q` of `M` saying that `q` is a condition below `p` forcing `τ`
-equal to the canonical name of `y` built from `o` is definable over `M`. -/
+/-- Over a transitive model {lean}`M` of ZF, for a ground name {lean}`τ` and conditions {lean}`o`
+and {lean}`p`, the relation between elements $`y` and $`q` of {lean}`M` saying that $`q` is a
+condition below {lean}`p` forcing {lean}`τ` equal to the canonical name of $`y` built from {lean}`o`
+is definable over {lean}`M`. -/
 private theorem definable_le_forcesEq_decodeName_checkCode (hτ : τ ∈ P.groundNames) {β : Type}
     (i j : β) : (Set.univ : Set M).Definable Language.set {v : β → M |
       ∃ h : (v j : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}), (⟨v j, h⟩ : P.Cond) ≤ p ∧
@@ -117,9 +124,10 @@ private theorem definable_le_forcesEq_decodeName_checkCode (hτ : τ ∈ P.groun
     rw [hc] at hF
     exact ⟨h, Cond.le_def.2 hle, hF⟩
 
-/-- Over a transitive model `M` of ZF, for a ground name `τ` and conditions `o` and `p`, the
-elements `y` of an element `x` of `M` such that some condition below `p` forces `τ` equal to the
-canonical name of `y` built from `o` form an element of `M`. -/
+/-- Over a transitive model {lean}`M` of ZF, for a ground name {lean}`τ` and conditions {lean}`o`
+and {lean}`p`, the elements $`y` of an element {lean}`x` of {lean}`M` such that some condition below
+{lean}`p` forces {lean}`τ` equal to the canonical name of $`y` built from {lean}`o` form an element
+of {lean}`M`. -/
 private theorem sep_exists_le_forcesEq_mem (hτ : τ ∈ P.groundNames) (hxM : x ∈ M) :
     x.sep (fun y ↦ ∃ q ≤ p, τ.ForcesEq (P.decodeName (checkCode o.val y)) q) ∈ M := by
   refine hM.sep_mem_of_definable ?_ hxM
@@ -132,10 +140,11 @@ private theorem sep_exists_le_forcesEq_mem (hτ : τ ∈ P.groundNames) (hxM : x
   exact ⟨fun ⟨q, hq, hF⟩ ↦ ⟨q.val, q.mem_carrier, q.mem_carrier, hq, hF⟩,
     fun ⟨_, _, h, hq, hF⟩ ↦ ⟨_, hq, hF⟩⟩
 
-/-- Let `M` be a transitive model of ZF satisfying the Axiom of Choice, `τ` a ground name, `o` and
-`p` conditions, and `Y` an element of `M` each of whose elements `y` is decided below `p`: some
-condition below `p` forces `τ` equal to the canonical name of `y` built from `o`. Then `M` contains
-the graph of a function from `Y` to the conditions choosing such a condition for each `y`. -/
+/-- Let {lean}`M` be a transitive model of ZF satisfying the Axiom of Choice, {lean}`τ` a ground
+name, {lean}`o` and {lean}`p` conditions, and {lean}`Y` an element of {lean}`M` each of whose
+elements $`y` is decided below {lean}`p`: some condition below {lean}`p` forces {lean}`τ` equal to
+the canonical name of $`y` built from {lean}`o`. Then {lean}`M` contains the graph of a function
+from {lean}`Y` to the conditions choosing such a condition for each $`y`. -/
 private theorem exists_mem_isFunc_forcesEq (hC : M ⊨ set.choice) (hτ : τ ∈ P.groundNames)
     {Y : ZFSet.{u}} (hYM : Y ∈ M)
     (hY : ∀ y ∈ Y, ∃ q ≤ p, τ.ForcesEq (P.decodeName (checkCode o.val y)) q) :
@@ -159,14 +168,15 @@ private theorem exists_mem_isFunc_forcesEq (hC : M ⊨ set.choice) (hτ : τ ∈
   obtain ⟨rfl, rfl⟩ := pair_inj.1 he
   exact hF
 
-/-- **The possible values of a ground name, indexing an antichain of the ground.** Let `M` be a
-transitive model of ZF satisfying the Axiom of Choice, `τ` a ground name, `x` an element of `M`, and
-`p` a condition forcing `τ` to belong to the canonical name of `x` built from a condition `o`. Then
-`M` contains a subset `Y` of `x` such that `p` forces `τ` to belong to the canonical name of `Y`, an
-antichain `A` of conditions, and an injection `f` of `Y` onto `A`, such that each condition `f(y)`
-is below `p` and forces `τ` equal to the canonical name of `y`. So every member of `A` decides `τ`,
-but `A` need not be predense below `p`: this bounds the possible values of `τ`, and is not the
-maximal deciding antichain. -/
+/-- *The possible values of a ground name, indexing an antichain of the ground.* Let {lean}`M` be a
+transitive model of ZF satisfying the Axiom of Choice, {lean}`τ` a ground name, {lean}`x` an element
+of {lean}`M`, and {lean}`p` a condition forcing {lean}`τ` to belong to the canonical name of
+{lean}`x` built from a condition {lean}`o`. Then {lean}`M` contains a subset $`Y` of {lean}`x` such
+that {lean}`p` forces {lean}`τ` to belong to the canonical name of $`Y`, an antichain $`A` of
+conditions, and an injection $`f` of $`Y` onto $`A`, such that each condition $`f(y)` is below
+{lean}`p` and forces {lean}`τ` equal to the canonical name of $`y`. So every member of $`A` decides
+{lean}`τ`, but $`A` need not be predense below {lean}`p`: this bounds the possible values of
+{lean}`τ`, and is not the maximal deciding antichain. -/
 theorem exists_mem_subset_forcesMem_isAntichain_isInjFunc (hC : M ⊨ set.choice)
     (hτ : τ ∈ P.groundNames) (hxM : x ∈ M)
     (h : τ.ForcesMem (P.decodeName (checkCode o.val x)) p) :
@@ -214,12 +224,13 @@ theorem exists_mem_subset_forcesMem_isAntichain_isInjFunc (hC : M ⊨ set.choice
     exact heq hqp hF hF' le_rfl le_rfl
   · exact (hpairf _ _ hyq).elim fun _ h ↦ h
 
-/-- **The possible values of a ground name under the chain condition in the ground.** Let `M` be a
-transitive model of ZF satisfying the Axiom of Choice, and suppose that `P` has the `κ`-chain
-condition in `M`. Let `τ` be a ground name, `x` an element of `M`, and `p` a condition forcing `τ`
-to belong to the canonical name of `x` built from a condition `o`. Then `M` contains a subset `Y`
-of `x` such that `p` forces `τ` to belong to the canonical name of `Y`, and
-`M` contains no injection of `κ` into `Y`. -/
+/-- *The possible values of a ground name under the chain condition in the ground.* Let {lean}`M` be
+a transitive model of ZF satisfying the Axiom of Choice, and suppose that {lean}`P` has the
+{lean}`κ`-chain condition in {lean}`M`. Let {lean}`τ` be a ground name, {lean}`x` an element of
+{lean}`M`, and {lean}`p` a condition forcing {lean}`τ` to belong to the canonical name of {lean}`x`
+built from a condition {lean}`o`. Then {lean}`M` contains a subset $`Y` of {lean}`x` such that
+{lean}`p` forces {lean}`τ` to belong to the canonical name of $`Y`, and {lean}`M` contains no
+injection of {lean}`κ` into $`Y`. -/
 theorem IsChainCondition.exists_mem_subset_forcesMem_not_isInjFunc {κ : ZFSet.{u}}
     (hκ : P.IsChainCondition κ) (hC : M ⊨ set.choice) (hτ : τ ∈ P.groundNames) (hxM : x ∈ M)
     (h : τ.ForcesMem (P.decodeName (checkCode o.val x)) p) :

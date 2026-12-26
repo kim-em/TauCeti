@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import Mathlib.RingTheory.Valuation.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit groups of valuation subrings
@@ -15,15 +18,18 @@ that unit does. Consequently a root in the field of a unit of the valuation subr
 a unit of the valuation subring. This permits local power equations to be read in the unit
 group.
 
-The file also records that `-1` lies in the unit group of every valuation subring, with residue
-`-1` (`ValuationSubring.unitGroupToResidueFieldUnits_neg_one`); signs `(-1) ^ n` such as the one in
-the tame symbol `Valuation.tameSymbol` are reduced to the residue field this way.
+The file also records that $`-1` lies in the unit group of every valuation subring, with residue
+$`-1` ({forward}`ValuationSubring.unitGroupToResidueFieldUnits_neg_one`); signs $`(-1)^n` such as
+the one in the tame symbol
+{name (scope := "TauCeti.RingTheory.Valuation.Discrete.TameSymbol")}`Valuation.tameSymbol` are
+reduced to the residue field this way.
 
-Finally, for an extension `vL` of a valuation `vK` along a field extension `L / K`
-(`Valuation.HasExtension`), a unit of `K` lies in the unit group of the valuation ring of `vK`
-exactly when its image lies in that of `vL`, and reduction to the residue fields commutes with the
-induced residue-field embedding (`Valuation.HasExtension.unitGroupToResidueFieldUnits_map`). This
-is how residues of units, such as tame symbols, are compared along a field extension.
+Finally, for an extension $`v_L` of a valuation $`v_K` along a field extension $`L / K`
+({name}`Valuation.HasExtension`), a unit of $`K` lies in the unit group of the valuation ring of
+$`v_K` exactly when its image lies in that of $`v_L`, and reduction to the residue fields commutes
+with the induced residue-field embedding
+({forward}`Valuation.HasExtension.unitGroupToResidueFieldUnits_map`). This is how residues of units,
+such as tame symbols, are compared along a field extension.
 -/
 
 public section
@@ -38,11 +44,11 @@ theorem pow_mem_unitGroup_iff (A : ValuationSubring K) {n : ℕ} (hn : n ≠ 0) 
     x ^ n ∈ A.unitGroup ↔ x ∈ A.unitGroup := by
   simp only [mem_unitGroup_iff, Units.val_pow_eq_pow_val, map_pow, pow_eq_one_iff_left hn]
 
-/-- `-1` is a unit of every valuation subring. -/
+/-- $`-1` is a unit of every valuation subring. -/
 theorem neg_one_mem_unitGroup (A : ValuationSubring K) : (-1 : Kˣ) ∈ A.unitGroup := by
   simp [mem_unitGroup_iff]
 
-/-- The residue of the unit `-1` of a valuation subring is `-1`. -/
+/-- The residue of the unit $`-1` of a valuation subring is $`-1`. -/
 @[simp]
 theorem unitGroupToResidueFieldUnits_neg_one (A : ValuationSubring K) :
     A.unitGroupToResidueFieldUnits ⟨-1, A.neg_one_mem_unitGroup⟩ = -1 := by
@@ -62,17 +68,17 @@ variable {K L Γ₀ Γ₁ : Type*} [Field K] [Field L] [Algebra K L]
   [LinearOrderedCommGroupWithZero Γ₀] [LinearOrderedCommGroupWithZero Γ₁]
   (vK : Valuation K Γ₀) (vL : Valuation L Γ₁) [vK.HasExtension vL]
 
-/-- For an extension `vL` of `vK`, the image of a unit of `K` is a unit of the valuation ring of
-`vL` if and only if the unit is one of the valuation ring of `vK`. -/
+/-- For an extension {lean}`vL` of {lean}`vK`, the image of a unit of {lean}`K` is a unit of the
+valuation ring of {lean}`vL` if and only if the unit is one of the valuation ring of {lean}`vK`. -/
 theorem map_mem_unitGroup_iff {x : Kˣ} :
     Units.map (algebraMap K L : K →* L) x ∈ vL.valuationSubring.unitGroup ↔
       x ∈ vK.valuationSubring.unitGroup := by
   rw [Valuation.mem_unitGroup_iff, Valuation.mem_unitGroup_iff, Units.coe_map,
     MonoidHom.coe_ofClass, val_map_eq_one_iff vK vL]
 
-/-- **Residues of units commute with a valuation extension.** For an extension `vL` of `vK` and a
-unit `x` of the valuation ring of `vK`, the residue of the image of `x` is the image of the residue
-of `x` under the residue-field embedding. -/
+/-- *Residues of units commute with a valuation extension.* For an extension {lean}`vL` of
+{lean}`vK` and a unit {lean}`x` of the valuation ring of {lean}`vK`, the residue of the image of
+{lean}`x` is the image of the residue of {lean}`x` under the residue-field embedding. -/
 theorem unitGroupToResidueFieldUnits_map {x : Kˣ} (hx : x ∈ vK.valuationSubring.unitGroup) :
     vL.valuationSubring.unitGroupToResidueFieldUnits
         ⟨Units.map (algebraMap K L : K →* L) x, (map_mem_unitGroup_iff vK vL).2 hx⟩ =

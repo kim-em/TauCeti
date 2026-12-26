@@ -8,85 +8,94 @@ module
 public import Mathlib.RingTheory.Finiteness.Defs
 public import TauCeti.RingTheory.Valuation.CofinalIdeal.Basic
 import TauCeti.RingTheory.Valuation.SpanPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ideal-indexed characteristic subgroup `cΓ_v(I)`
+# The ideal-indexed characteristic subgroup $`c\Gamma_v(I)`
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), §7.1, Lemmas 7.2 and 7.4 and Definition 7.3.**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), §7.1, Lemmas 7.2 and 7.4 and Definition 7.3.*
 
-For a valuation `v` and an ideal `I` satisfying the standing hypothesis of §7.1 — that `I` has
-the same radical as some finitely generated ideal — Wedhorn attaches to `I` a convex subgroup
-`cΓ_v(I)` of the value group by a case split: it is the characteristic subgroup `cΓ_v` when
-`v(I)` meets it, and otherwise the *greatest* convex subgroup for which every value of `I` is
+For a valuation $`v` and an ideal $`I` satisfying the standing hypothesis of §7.1 — that $`I` has
+the same radical as some finitely generated ideal — Wedhorn attaches to $`I` a convex subgroup
+$`c\Gamma_v(I)` of the value group by a case split: it is the characteristic subgroup $`c\Gamma_v`
+when $`v(I)` meets it, and otherwise the _greatest_ convex subgroup for which every value of $`I` is
 cofinal. Lemma 7.2 is what makes the second branch well posed, and Lemma 7.4 characterises when
-`cΓ_v(I)` is everything — the condition that cuts out `Spv (A, I)`.
+$`c\Gamma_v(I)` is everything — the condition that cuts out $`\operatorname{Spv}(A, I)`.
 
-Lemma 7.1 (`TauCeti.RingTheory.Valuation.CofinalIdeal.Basic`) says that, above the
+Lemma 7.1 ({module}`TauCeti.RingTheory.Valuation.CofinalIdeal.Basic`) says that, above the
 characteristic subgroup, the elements whose value is cofinal form a radical ideal. Ideal
 closure propagates cofinality from a generating set to the ideal it spans. Invariance under
-positive powers propagates it across `√I = √J`, for every convex subgroup.
+positive powers propagates it across $`\sqrt{I} = \sqrt{J}`, for every convex subgroup.
 
 ## Main definitions
 
-* `Valuation.IdealCofinalFor v H I` : every element of `I` has value cofinal for `H`.
-* `Valuation.IdealMeetsCharacteristicSubgroup v I` : `v(I)` meets `cΓ_v`, the
-  branch condition of Definition 7.3.
-* `Valuation.valueSet v I` : the nonzero values of `v` on `I`.
-* `Valuation.characteristicSubgroupOfIdeal` : **Definition 7.3**, `cΓ_v(I)`.
+* {forward}`Valuation.IdealCofinalFor` applied to $`v`, $`H`, $`I` : every element of $`I` has value
+  cofinal for $`H`.
+* {forward}`Valuation.IdealMeetsCharacteristicSubgroup` applied to $`v`, $`I` : $`v(I)` meets
+  $`c\Gamma_v`, the branch condition of Definition 7.3.
+* {forward}`Valuation.valueSet` applied to $`v`, $`I` : the nonzero values of $`v` on $`I`.
+* {forward}`Valuation.characteristicSubgroupOfIdeal` : *Definition 7.3*, $`c\Gamma_v(I)`.
 
 ## Main results
-* `Valuation.idealMeetsCharacteristicSubgroup_iff` and
-  `Valuation.idealMeetsCharacteristicSubgroup_of_one_le` : the branch condition of
-  Definition 7.3 restated on `valueSet`, and the introduction rule discharging it from a
-  value `≥ 1`.
+* {forward}`Valuation.idealMeetsCharacteristicSubgroup_iff` and
+  {forward}`Valuation.idealMeetsCharacteristicSubgroup_of_one_le` : the branch condition of
+  Definition 7.3 restated on {forward (full := Valuation.valueSet)}`valueSet`, and the introduction
+  rule discharging it from a value $`\ge 1`.
 
-* `Valuation.idealCofinalFor_iff_forall_isCofinalElement` : the ideal condition is
+* {forward}`Valuation.idealCofinalFor_iff_forall_isCofinalElement` : the ideal condition is
   cofinality of each nonzero value as an element of the value group; vanishing values are
-  excluded rather than constrained, since `0` is cofinal for every subgroup.
-* `Valuation.idealCofinalFor_of_span`,
-  `Valuation.le_closure_singleton_of_idealCofinalFor` and
-  `Valuation.le_of_idealCofinalFor_of_mem_valueSet` : the membership, maximality and
-  minimality halves of **Lemma 7.2**, with `Valuation.isLeast_of_idealCofinalFor` the
+  excluded rather than constrained, since $`0` is cofinal for every subgroup.
+* {forward}`Valuation.idealCofinalFor_of_span`,
+  {forward}`Valuation.le_closure_singleton_of_idealCofinalFor` and
+  {forward}`Valuation.le_of_idealCofinalFor_of_mem_valueSet` : the membership, maximality and
+  minimality halves of *Lemma 7.2*, with {forward}`Valuation.isLeast_of_idealCofinalFor` the
   least-element form of the last.
-* `Valuation.idealCofinalFor_radical_iff` : cofinality depends only on the radical.
-* `Valuation.isGreatestIdealCofinal_closure_singleton_of_span` : **Lemma 7.2's
-  greatest-cofinal conclusion** from a generating set, with
-  `exists_isGreatestIdealCofinal_of_not_meets` its existence form, which is what Definition 7.3
-  presupposes.
-* `Valuation.exists_mem_valueSet_mem_characteristicSubgroupOfIdeal` and
-  `Valuation.isLeast_characteristicSubgroupOfIdeal` : **Lemma 7.2's attainment and
-  minimality conclusions** for `cΓ_v(I)` — with `v` not identically zero on `I`, it contains a
-  value of `I` (and, off the first branch, is the least convex subgroup that does).
-* `Valuation.characteristicSubgroup_le_characteristicSubgroupOfIdeal` : `cΓ_v(I)` always
-  contains `cΓ_v`.
-* `Valuation.characteristicSubgroupOfIdeal_eq_top_iff` and
-  `Valuation.characteristicSubgroupOfIdeal_eq_top_iff_forall_span` : **Lemma 7.4**, in
-  the all-of-`I` and generating-set forms.
-* `Valuation.characteristicSubgroupOfIdeal_eq_top_congr_of_isEquiv` : that criterion is
-  an invariant of the valuation class, which is what lets `Spv (A, I)` be carved out of the
-  valuation spectrum.
+* {forward}`Valuation.idealCofinalFor_radical_iff` : cofinality depends only on the radical.
+* {forward}`Valuation.isGreatestIdealCofinal_closure_singleton_of_span` : *Lemma 7.2's
+  greatest-cofinal conclusion* from a generating set, with
+  {forward (full := Valuation.exists_isGreatestIdealCofinal_of_not_meets)}`exists_isGreatestIdealCofinal_of_not_meets`
+  its existence form, which is what Definition 7.3 presupposes.
+* {forward}`Valuation.exists_mem_valueSet_mem_characteristicSubgroupOfIdeal` and
+  {forward}`Valuation.isLeast_characteristicSubgroupOfIdeal` : *Lemma 7.2's attainment and
+  minimality conclusions* for $`c\Gamma_v(I)` — with $`v` not identically zero on $`I`, it contains
+  a value of $`I` (and, off the first branch, is the least convex subgroup that does).
+* {forward}`Valuation.characteristicSubgroup_le_characteristicSubgroupOfIdeal` : $`c\Gamma_v(I)`
+  always contains $`c\Gamma_v`.
+* {forward}`Valuation.characteristicSubgroupOfIdeal_eq_top_iff` and
+  {forward}`Valuation.characteristicSubgroupOfIdeal_eq_top_iff_forall_span` : *Lemma 7.4*, in
+  the all-of-$`I` and generating-set forms.
+* {forward}`Valuation.characteristicSubgroupOfIdeal_eq_top_congr_of_isEquiv` : that criterion is an
+  invariant of the valuation class, which is what lets $`\operatorname{Spv}(A, I)` be carved out of
+  the valuation spectrum.
 
 ## Implementation notes
 
-The §7.1 development here — Lemma 7.2's greatest-cofinal and attainment conclusions, the case
-split of Definition 7.3, and Lemma 7.4 — follows Wedhorn directly. The AINTLIB adic-spaces
-development (`aintlib-adic-spaces`, revision `37bbdaeb9`) reaches the same section by a route
-that does not pass through these results: its `Spv.IsInSpvAI`
-(`projects/AdicSpaces/Adic spaces/SpvAI.lean`) *defines* `Spv (A, I)` by clause (ii) of Lemma
-7.4, the disjunction `(∀ a ∈ I, CofinalValue v a) ∨ IsMicrobial v`, so it needs neither
-Definition 7.3's `cΓ_v(I)` nor Lemma 7.2's existence result, and states no Lemma 7.4. Those
-three are therefore without a formalised antecedent here; the equivalence between the two
-routes is what `characteristicSubgroupOfIdeal_eq_top_iff` supplies.
+The §7.1 development here — Lemma 7.2's greatest-cofinal and attainment conclusions, the case split
+of Definition 7.3, and Lemma 7.4 — follows Wedhorn directly. The AINTLIB adic-spaces development
+(aintlib-adic-spaces, revision [37bbdaeb9][AINTLIB-37bbdaeb9]) reaches the same section by a
+route that does not pass through these results: its Spv.IsInSpvAI predicate
+(file projects/AdicSpaces/Adic spaces/SpvAI.lean) _defines_ $`\operatorname{Spv}(A, I)`
+by clause (ii) of Lemma 7.4, the disjunction
+$`(\forall a \in I,\ \operatorname{CofinalValue}(v, a)) \lor \operatorname{IsMicrobial}(v)`, so it
+needs neither Definition 7.3's $`c\Gamma_v(I)` nor Lemma 7.2's existence result, and states no Lemma
+7.4. Those three are therefore without a formalised antecedent here; the equivalence between the two
+routes is what
+{forward (full := Valuation.characteristicSubgroupOfIdeal_eq_top_iff)}`characteristicSubgroupOfIdeal_eq_top_iff`
+supplies.
 
 Two pieces do have antecedents: the convex-subgroup notion this rests on came from the same
-development (`projects/AdicSpaces/Adic spaces/ValuationContinuity.lean`, `ConvexSubgroup` and
-`ConvexSubgroup.minContain`) and reached this file through
-`TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic`; and the cofinal-value predicate corresponds to
-its `Valuation.CofinalValue` in `SpvAI.lean`.
+development (file projects/AdicSpaces/Adic spaces/ValuationContinuity.lean, its ConvexSubgroup
+structure and its ConvexSubgroup.minContain construction) and reached this file through
+{module}`TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic`; and the cofinal-value predicate
+corresponds to its {name}`Valuation.CofinalValue` in its file SpvAI.lean.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, Lemma 7.1, Lemma 7.2, Definition 7.3, Lemma 7.4
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, Lemma 7.1, Lemma 7.2, Definition 7.3, Lemma 7.4
+
+[AINTLIB-37bbdaeb9]: https://github.com/CBirkbeck/aintlib/commit/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -97,15 +106,15 @@ open MonoidWithZeroHom
 
 variable {A : Type*} [Ring A] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- The predicate cut out by Wedhorn Lemma 7.2: every element of `I` has value cofinal
-for `H`. -/
+/-- The predicate cut out by Wedhorn Lemma 7.2: every element of {lean}`I` has value cofinal
+for {lean}`H`. -/
 def IdealCofinalFor (v : Valuation A Γ₀)
     (H : TauCeti.ConvexSubgroup (v.valueGroup)) (I : Ideal A) : Prop :=
   ∀ a ∈ I, CofinalValueFor v H.toSubgroup a
 
 /-- The defining property of ideal-wide cofinality. Needed because the definition's body is not
-exposed, so consumers cannot apply `IdealCofinalFor` as a `∀` directly. Mirrors
-`cofinalValueFor_def`. -/
+exposed, so consumers cannot apply {name}`IdealCofinalFor` as a $`\forall` directly. Mirrors
+{name}`cofinalValueFor_def`. -/
 theorem idealCofinalFor_def {v : Valuation A Γ₀}
     {H : TauCeti.ConvexSubgroup (v.valueGroup)} {I : Ideal A} :
     IdealCofinalFor v H I ↔ ∀ a ∈ I, CofinalValueFor v H.toSubgroup a :=
@@ -117,7 +126,7 @@ theorem IdealCofinalFor.mono {v : Valuation A Γ₀}
     (h : IdealCofinalFor v H J) (hIJ : I ≤ J) : IdealCofinalFor v H I :=
   fun a ha ↦ h a (hIJ ha)
 
-/-- Below the strict-containment threshold, the ideal condition says exactly that `I` is
+/-- Below the strict-containment threshold, the ideal condition says exactly that {lean}`I` is
 contained in the cofinality ideal of Lemma 7.1. -/
 theorem idealCofinalFor_iff_le_cofinalIdeal {v : Valuation A Γ₀}
     {H : TauCeti.ConvexSubgroup (v.valueGroup)}
@@ -125,14 +134,14 @@ theorem idealCofinalFor_iff_le_cofinalIdeal {v : Valuation A Γ₀}
     IdealCofinalFor v H I ↔ I ≤ cofinalIdeal v hH :=
   ⟨fun h _ hx ↦ mem_cofinalIdeal.mpr (h _ hx), fun h _ hx ↦ mem_cofinalIdeal.mp (h hx)⟩
 
-/-- The values of `I` meet the characteristic subgroup: the first branch of Wedhorn
+/-- The values of {lean}`I` meet the characteristic subgroup: the first branch of Wedhorn
 Definition 7.3. -/
 def IdealMeetsCharacteristicSubgroup (v : Valuation A Γ₀) (I : Ideal A) : Prop :=
   ∃ (a : A) (_ : a ∈ I) (h : v a ≠ 0),
     valueGroup.mk (v : A →*₀ Γ₀) 1 a (by simp) h ∈ characteristicSubgroup v
 
-/-- An attained value `≥ 1` always meets the characteristic subgroup — so under Wedhorn's
-disjointness hypothesis every element of `I` has value strictly below `1`, the observation
+/-- An attained value $`\ge 1` always meets the characteristic subgroup — so under Wedhorn's
+disjointness hypothesis every element of {lean}`I` has value strictly below $`1`, the observation
 recorded after Lemma 7.2. -/
 theorem lt_one_of_not_idealMeetsCharacteristicSubgroup {v : Valuation A Γ₀} {I : Ideal A}
     (hdisj : ¬ IdealMeetsCharacteristicSubgroup v I) {a : A} (haI : a ∈ I) : v a < 1 := by
@@ -149,7 +158,7 @@ theorem IdealCofinalFor.mono_subgroup {v : Valuation A Γ₀}
 
 /-! ### Reduction to the value set -/
 
-/-- The nonzero values attained by `v` on an ideal, as a subset of the value group. It carries
+/-- The nonzero values attained by {lean}`v` on an ideal, as a subset of the value group. It carries
 the attainment hypothesis of Lemma 7.2 and the maximality half; note that no maximum is taken
 over it — Wedhorn maximises over a finite generating set, which is why the standing
 finite-generation hypothesis is needed at all. -/
@@ -161,9 +170,9 @@ theorem mem_valueSet {v : Valuation A Γ₀} {I : Ideal A} {γ : v.valueGroup} :
     γ ∈ valueSet v I ↔ ∃ a ∈ I, v.restrict a = (γ : v.ValueGroup₀) :=
   Iff.rfl
 
-/-- The branch condition of Definition 7.3, restated on `valueSet`: `v(I)` meets `cΓ_v`. The
-definition quantifies over ring elements, this form over the values they attain; they carry the
-same data through `Valuation.restrict_eq_mk`. -/
+/-- The branch condition of Definition 7.3, restated on {name}`valueSet`: $`v(I)` meets
+$`c\Gamma_v`. The definition quantifies over ring elements, this form over the values they attain;
+they carry the same data through {name}`Valuation.restrict_eq_mk`. -/
 theorem idealMeetsCharacteristicSubgroup_iff {v : Valuation A Γ₀} {I : Ideal A} :
     IdealMeetsCharacteristicSubgroup v I ↔ ∃ γ ∈ valueSet v I, γ ∈ characteristicSubgroup v := by
   constructor
@@ -179,19 +188,18 @@ theorem idealMeetsCharacteristicSubgroup_iff {v : Valuation A Γ₀} {I : Ideal 
       exact_mod_cast (v.restrict_eq_mk h0).symm.trans hval
     rwa [hγ]
 
-/-- An element of `I` with value at least `1` puts `v(I)` into `cΓ_v`. This is the positive
-counterpart of `lt_one_of_not_idealMeetsCharacteristicSubgroup`, and the introduction rule
-that callers use
-to discharge the first branch of Definition 7.3. -/
+/-- An element of {lean}`I` with value at least $`1` puts $`v(I)` into $`c\Gamma_v`. This is the
+positive counterpart of {name}`lt_one_of_not_idealMeetsCharacteristicSubgroup`, and the introduction
+rule that callers use to discharge the first branch of Definition 7.3. -/
 theorem idealMeetsCharacteristicSubgroup_of_one_le {v : Valuation A Γ₀} {I : Ideal A} {a : A}
     (haI : a ∈ I) (ha : 1 ≤ v a) : IdealMeetsCharacteristicSubgroup v I := by
   have h0 : v a ≠ 0 := (zero_lt_one.trans_le ha).ne'
   exact ⟨a, haI, h0, valueGroup_mk_mem_characteristicSubgroup_of_one_le_value h0 ha⟩
 
-/-- **The bridge from the ideal to the group.** An ideal is cofinal for `H` exactly when every
-one of its nonzero values is a cofinal *element* of the value group. The vanishing values need
-no condition, since `0` is cofinal for every subgroup — which is why they are excluded from
-`valueSet` rather than constrained. -/
+/-- *The bridge from the ideal to the group.* An ideal is cofinal for {lean}`H` exactly when every
+one of its nonzero values is a cofinal _element_ of the value group. The vanishing values need
+no condition, since $`0` is cofinal for every subgroup — which is why they are excluded from
+{name}`valueSet` rather than constrained. -/
 theorem idealCofinalFor_iff_forall_isCofinalElement {v : Valuation A Γ₀}
     {H : TauCeti.ConvexSubgroup (v.valueGroup)} {I : Ideal A} :
     IdealCofinalFor v H I ↔
@@ -214,8 +222,8 @@ theorem idealCofinalFor_iff_forall_isCofinalElement {v : Valuation A Γ₀}
 
 /-! ### The membership, maximality and minimality halves of Wedhorn Lemma 7.2 -/
 
-/-- **Maximality half.** Any convex subgroup for which `I` is cofinal is contained in the one
-generated by a single attained value. Cofinality already forces that value below `1`;
+/-- *Maximality half.* Any convex subgroup for which {lean}`I` is cofinal is contained in the one
+generated by a single attained value. Cofinality already forces that value below $`1`;
 no domination hypothesis is needed. -/
 theorem le_closure_singleton_of_idealCofinalFor {v : Valuation A Γ₀} {I : Ideal A}
     {K : TauCeti.ConvexSubgroup (v.valueGroup)} {h : v.valueGroup}
@@ -224,8 +232,8 @@ theorem le_closure_singleton_of_idealCofinalFor {v : Valuation A Γ₀} {I : Ide
   have hcof := idealCofinalFor_iff_forall_isCofinalElement.mp hK h hh
   exact (TauCeti.isCofinalElement_iff_subset_closure hcof.lt_one).mp hcof
 
-/-- **Minimality half.** A convex subgroup for which `I` is cofinal sits below every convex
-subgroup containing so much as one value of `I`. No domination hypothesis is needed. -/
+/-- *Minimality half.* A convex subgroup for which {lean}`I` is cofinal sits below every convex
+subgroup containing so much as one value of {lean}`I`. No domination hypothesis is needed. -/
 theorem le_of_idealCofinalFor_of_mem_valueSet {v : Valuation A Γ₀} {I : Ideal A}
     {H K : TauCeti.ConvexSubgroup (v.valueGroup)}
     (hcof : IdealCofinalFor v H I) {γ : v.valueGroup}
@@ -234,20 +242,20 @@ theorem le_of_idealCofinalFor_of_mem_valueSet {v : Valuation A Γ₀} {I : Ideal
   (le_closure_singleton_of_idealCofinalFor hγ hcof).trans
     (TauCeti.ConvexSubgroup.closure_le.mpr (Set.singleton_subset_iff.mpr hγK))
 
-/-- **Minimality, as a least-element statement.** Any convex subgroup for which `I` is cofinal
-and which contains a value of `I` is the least convex subgroup meeting `v(I)`. -/
+/-- *Minimality, as a least-element statement.* Any convex subgroup for which {lean}`I` is cofinal
+and which contains a value of {lean}`I` is the least convex subgroup meeting $`v(I)`. -/
 theorem isLeast_of_idealCofinalFor {v : Valuation A Γ₀} {I : Ideal A}
     {H : TauCeti.ConvexSubgroup (v.valueGroup)}
     (hcof : IdealCofinalFor v H I) (hmeet : ∃ γ ∈ valueSet v I, γ ∈ H) :
     IsLeast {K | ∃ γ ∈ valueSet v I, γ ∈ K} H :=
   ⟨hmeet, fun _ ⟨_, hγ, hγK⟩ ↦ le_of_idealCofinalFor_of_mem_valueSet hcof hγ hγK⟩
 
-/-- **Membership half.** It suffices to check cofinality on a generating set: if every element
-of `T` has cofinal value, so does every element of the ideal `T` spans.
+/-- *Membership half.* It suffices to check cofinality on a generating set: if every element
+of {lean}`T` has cofinal value, so does every element of the ideal {lean}`T` spans.
 
-Note what this does *not* say: the values on `I` need not be bounded by the values on `T`,
-since `v (c * t) = v c * v t` can exceed `v t` when `1 < v c`. The hypothesis constrains the
-generators only, not the ideal's values. -/
+Note what this does _not_ say: the values on {lean}`I` need not be bounded by the values on
+{lean}`T`, since $`v(c \cdot t) = v(c) \cdot v(t)` can exceed $`v(t)` when $`1 < v(c)`. The
+hypothesis constrains the generators only, not the ideal's values. -/
 theorem idealCofinalFor_of_span {v : Valuation A Γ₀}
     {H : TauCeti.ConvexSubgroup (v.valueGroup)}
     (hH : characteristicSubgroup v < H) {T : Set A} {I : Ideal A} (hspan : Ideal.span T = I)
@@ -256,22 +264,23 @@ theorem idealCofinalFor_of_span {v : Valuation A Γ₀}
     rw [← hspan, Ideal.span_le]
     exact fun t ht ↦ mem_cofinalIdeal.mpr (hT t ht)
 
-/-- If `v` vanishes on the whole of `I` then every convex subgroup works, so the greatest one
-is `⊤`. This is Wedhorn's "if `v(I) = {0}`, we may choose `H = Γv`". -/
+/-- If {lean}`v` vanishes on the whole of {lean}`I` then every convex subgroup works, so the
+greatest one is {lean}`(⊤ : TauCeti.ConvexSubgroup v.valueGroup)`. This is Wedhorn's "if
+$`v(I) = \{0\}`, we may choose $`H = \Gamma_v`". -/
 theorem isGreatestIdealCofinal_top_of_forall_eq_zero {v : Valuation A Γ₀} {I : Ideal A}
     (h : ∀ a ∈ I, v a = 0) : IsGreatest {K | IdealCofinalFor v K I} ⊤ :=
   ⟨fun a ha ↦ cofinalValueFor_of_eq_zero (h a ha), fun _ _ ↦ le_top⟩
 
 /-! ### Reduction along the radical
 
-From here commutativity is needed: the radical of an ideal is Mathlib's `Ideal.radical`, which
+From here commutativity is needed: the radical of an ideal is Mathlib's {name}`Ideal.radical`, which
 is defined over a commutative semiring. Everything above needs only a ring. -/
 
 section CommRing
 
 variable {A : Type*} [CommRing A] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- **Cofinality of an ideal depends only on its radical.** This is what allows `I` to be
+/-- *Cofinality of an ideal depends only on its radical.* This is what allows {lean}`I` to be
 replaced by a finitely generated ideal with the same radical — the standing hypothesis
 of §7.1. -/
 @[simp]
@@ -293,15 +302,15 @@ theorem idealCofinalFor_congr_of_radical_eq {v : Valuation A Γ₀}
 
 /-! ### Assembling Lemma 7.2's greatest-cofinal conclusion -/
 
-/-- **Wedhorn Lemma 7.2**, in the form the standing hypothesis of §7.1 supplies it.
+/-- *Wedhorn Lemma 7.2*, in the form the standing hypothesis of §7.1 supplies it.
 
-Given a generating set `T` of an ideal `J` with the same radical as `I`, and a value
-`h < 1` dominating the values on `T` and attained (up to a power) on `I`, the convex subgroup
-generated by `h` is the greatest one for which `I` is cofinal.
+Given a generating set {lean}`T` of an ideal {lean}`J` with the same radical as {lean}`I`, and a
+value $`h < 1` dominating the values on {lean}`T` and attained (up to a power) on {lean}`I`, the
+convex subgroup generated by {lean}`h` is the greatest one for which {lean}`I` is cofinal.
 
-Domination is stated on `ValueGroup₀`, so generators lying in the support are allowed: a
-vanishing value is cofinal for free. Attainment is required only up to a power, because `h`
-lives on `J` rather than on `I`. -/
+Domination is stated on {name}`ValueGroup₀`, so generators lying in the support are allowed: a
+vanishing value is cofinal for free. Attainment is required only up to a power, because {lean}`h`
+lives on {lean}`J` rather than on {lean}`I`. -/
 theorem isGreatestIdealCofinal_closure_singleton_of_span {v : Valuation A Γ₀}
     {I J : Ideal A} {T : Set A} {h : v.valueGroup} {n : ℕ}
     (hH : characteristicSubgroup v < TauCeti.ConvexSubgroup.closure {h})
@@ -327,8 +336,8 @@ theorem isGreatestIdealCofinal_closure_singleton_of_span {v : Valuation A Γ₀}
     exact (idealCofinalFor_iff_forall_isCofinalElement.mp hK _ hatt).lt_one.ne (pow_zero h)
   rwa [TauCeti.ConvexSubgroup.closure_singleton_pow hn] at this
 
-/-- Under Wedhorn's disjointness hypothesis the class of a generator stays out of `cΓ_v`: were
-it inside, so would be its `n`-th power, which is the class of `t ^ n ∈ I` — exactly the
+/-- Under Wedhorn's disjointness hypothesis the class of a generator stays out of $`c\Gamma_v`: were
+it inside, so would be its {lean}`n`-th power, which is the class of $`t^n \in I` — exactly the
 meeting that is excluded. -/
 private theorem not_mem_characteristicSubgroup_of_pow_mem {v : Valuation A Γ₀} {I : Ideal A}
     (hdisj : ¬ IdealMeetsCharacteristicSubgroup v I) {t : A}
@@ -339,12 +348,12 @@ private theorem not_mem_characteristicSubgroup_of_pow_mem {v : Valuation A Γ₀
   refine idealMeetsCharacteristicSubgroup_iff.mpr ⟨_, ⟨t ^ n, hn, ?_⟩, pow_mem hmem n⟩
   simp [map_pow, v.restrict_eq_mk ht0]
 
-/-- **Wedhorn Lemma 7.2, existence form of the greatest-cofinal conclusion.** Under the standing
-hypothesis of §7.1 — that `I` has the same radical as some finitely generated ideal — with `v(I)`
-missing `cΓ_v` and not identically zero, a greatest convex subgroup for which `I` is cofinal
-exists, and it meets `v(I)`.
+/-- *Wedhorn Lemma 7.2, existence form of the greatest-cofinal conclusion.* Under the standing
+hypothesis of §7.1 — that {lean}`I` has the same radical as some finitely generated ideal — with
+$`v(I)` missing $`c\Gamma_v` and not identically zero, a greatest convex subgroup for which
+{lean}`I` is cofinal exists, and it meets $`v(I)`.
 
-This is what makes Definition 7.3 well posed: its second branch names *the* greatest such
+This is what makes Definition 7.3 well posed: its second branch names _the_ greatest such
 subgroup, so the definition presupposes exactly this statement. -/
 private theorem exists_isGreatestIdealCofinal {v : Valuation A Γ₀} {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
@@ -388,14 +397,15 @@ private theorem exists_isGreatestIdealCofinal {v : Valuation A Γ₀} {I : Ideal
   rw [← hrestr]
   exact ht₀max t ht
 
-/-- **Wedhorn Lemma 7.2's greatest-cofinal conclusion, as Definition 7.3 uses it.** Only the
-standing hypothesis of §7.1 and
-the disjointness `v(I) ∩ cΓ_v = ∅` are needed: the case where `v` vanishes identically on `I`
-is covered separately by `⊤`.
+/-- *Wedhorn Lemma 7.2's greatest-cofinal conclusion, as Definition 7.3 uses it.* Only the standing
+hypothesis of §7.1 and the disjointness $`v(I) \cap c\Gamma_v = \emptyset` are needed: the case
+where {lean}`v` vanishes identically on {lean}`I` is covered separately by
+{lean}`(⊤ : TauCeti.ConvexSubgroup v.valueGroup)`.
 
-The last conjunct — that the subgroup meets `v(I)` — is guarded by the nonvanishing hypothesis
-rather than asserted outright, because it is false in the `⊤` branch: there `valueSet v I` is
-empty, so no subgroup whatever meets it. -/
+The last conjunct — that the subgroup meets $`v(I)` — is guarded by the nonvanishing hypothesis
+rather than asserted outright, because it is false in the
+{lean}`(⊤ : TauCeti.ConvexSubgroup v.valueGroup)` branch: there {lean}`valueSet v I` is empty, so no
+subgroup whatever meets it. -/
 theorem exists_isGreatestIdealCofinal_of_not_meets {v : Valuation A Γ₀} {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
     (hdisj : ¬ IdealMeetsCharacteristicSubgroup v I) :
@@ -411,12 +421,13 @@ theorem exists_isGreatestIdealCofinal_of_not_meets {v : Valuation A Γ₀} {I : 
 /-! ### Wedhorn Definition 7.3 -/
 
 open scoped Classical in
-/-- **Wedhorn Definition 7.3: `cΓ_v(I)`.** It is `cΓ_v` when `v(I)` meets the characteristic
-subgroup, and otherwise the greatest convex subgroup for which every value of `I` is cofinal —
-which exists by Lemma 7.2, and is why the standing hypothesis of §7.1 is carried here.
+/-- *Wedhorn Definition 7.3: $`c\Gamma_v(I)`.* It is $`c\Gamma_v` when $`v(I)` meets the
+characteristic subgroup, and otherwise the greatest convex subgroup for which every value of
+{lean}`I` is cofinal — which exists by Lemma 7.2, and is why the standing hypothesis of §7.1 is
+carried here.
 
-Note that this is a **case split**, not the convex subgroup generated by `cΓ_v` together with
-`v(I)`; those differ. -/
+Note that this is a *case split*, not the convex subgroup generated by $`c\Gamma_v` together with
+$`v(I)`; those differ. -/
 noncomputable def characteristicSubgroupOfIdeal (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     TauCeti.ConvexSubgroup (v.valueGroup) :=
@@ -431,8 +442,8 @@ theorem characteristicSubgroupOfIdeal_of_meets {v : Valuation A Γ₀} {I : Idea
   classical
   rw [characteristicSubgroupOfIdeal, dite_eq_left h]
 
-/-- Second branch of Definition 7.3: off the first branch, `cΓ_v(I)` really is the greatest
-convex subgroup for which `I` is cofinal. -/
+/-- Second branch of Definition 7.3: off the first branch, $`c\Gamma_v(I)` really is the greatest
+convex subgroup for which {lean}`I` is cofinal. -/
 theorem isGreatestIdealCofinal_characteristicSubgroupOfIdeal {v : Valuation A Γ₀} {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
     (h : ¬ IdealMeetsCharacteristicSubgroup v I) :
@@ -441,7 +452,7 @@ theorem isGreatestIdealCofinal_characteristicSubgroupOfIdeal {v : Valuation A Γ
   rw [characteristicSubgroupOfIdeal, dite_eq_right h]
   exact (exists_isGreatestIdealCofinal_of_not_meets hfg h).choose_spec.1
 
-/-- **`cΓ_v(I)` always contains `cΓ_v`** — the sentence Wedhorn records immediately after
+/-- *$`c\Gamma_v(I)` always contains $`c\Gamma_v`* — the sentence Wedhorn records immediately after
 Definition 7.3. -/
 theorem characteristicSubgroup_le_characteristicSubgroupOfIdeal (v : Valuation A Γ₀)
     (I : Ideal A) (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
@@ -452,11 +463,11 @@ theorem characteristicSubgroup_le_characteristicSubgroupOfIdeal (v : Valuation A
   · rw [characteristicSubgroupOfIdeal, dite_eq_right h]
     exact (exists_isGreatestIdealCofinal_of_not_meets hfg h).choose_spec.2.1
 
-/-- **`cΓ_v(I)` meets `v(I)`** — the attainment half of Wedhorn Lemma 7.2: some value of `I`
-lies in `cΓ_v(I)`. On the first branch of Definition 7.3 this is the meeting itself.
+/-- *$`c\Gamma_v(I)` meets $`v(I)`* — the attainment half of Wedhorn Lemma 7.2: some value of
+{lean}`I` lies in $`c\Gamma_v(I)`. On the first branch of Definition 7.3 this is the meeting itself.
 
-Nonvanishing cannot be dropped: if `v` vanishes identically on `I` then `valueSet v I` is empty
-and nothing meets it. -/
+Nonvanishing cannot be dropped: if {lean}`v` vanishes identically on {lean}`I` then
+{lean}`valueSet v I` is empty and nothing meets it. -/
 theorem exists_mem_valueSet_mem_characteristicSubgroupOfIdeal {v : Valuation A Γ₀} {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
     (hne : ∃ a ∈ I, v a ≠ 0) :
@@ -468,10 +479,10 @@ theorem exists_mem_valueSet_mem_characteristicSubgroupOfIdeal {v : Valuation A �
   · rw [characteristicSubgroupOfIdeal, dite_eq_right h]
     exact (exists_isGreatestIdealCofinal_of_not_meets hfg h).choose_spec.2.2 hne
 
-/-- **`cΓ_v(I)` is the least convex subgroup meeting `v(I)`** — the minimality conclusion of
+/-- *$`c\Gamma_v(I)` is the least convex subgroup meeting $`v(I)`* — the minimality conclusion of
 Wedhorn Lemma 7.2, on the branch where Definition 7.3 invokes it.
 
-Nonvanishing cannot be dropped: with `valueSet v I` empty nothing meets it, so the set has no
+Nonvanishing cannot be dropped: with {lean}`valueSet v I` empty nothing meets it, so the set has no
 least element. -/
 theorem isLeast_characteristicSubgroupOfIdeal {v : Valuation A Γ₀} {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
@@ -483,10 +494,10 @@ theorem isLeast_characteristicSubgroupOfIdeal {v : Valuation A Γ₀} {I : Ideal
 
 /-! ### Wedhorn Lemma 7.4 -/
 
-/-- **Wedhorn Lemma 7.4, (i) ↔ (ii).** `cΓ_v(I) = Γ_v` exactly when either every value of `I`
-is cofinal for the whole value group, or `Γ_v = cΓ_v` already.
+/-- *Wedhorn Lemma 7.4, (i) ↔ (ii).* $`c\Gamma_v(I) = \Gamma_v` exactly when either every value of
+{lean}`I` is cofinal for the whole value group, or $`\Gamma_v = c\Gamma_v` already.
 
-The disjuncts are not exclusive: when `v(I)` meets `cΓ_v`, the left one implies the right. -/
+The disjuncts are not exclusive: when $`v(I)` meets $`c\Gamma_v`, the left one implies the right. -/
 theorem characteristicSubgroupOfIdeal_eq_top_iff {v : Valuation A Γ₀} {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     characteristicSubgroupOfIdeal v I hfg = ⊤ ↔
@@ -524,14 +535,14 @@ theorem characteristicSubgroupOfIdeal_eq_top_iff {v : Valuation A Γ₀} {I : Id
         · exact cofinalValueFor_of_eq_zero h0
         · exact absurd ⟨a, ha, h0, hfull ▸ TauCeti.ConvexSubgroup.mem_top⟩ hm
 
-/-- **Wedhorn Lemma 7.4, (i) ↔ (iii).** Clause (iii) checks cofinality only on a generating
-set `T` of any ideal with the same radical — the form the `Spv (A, I)` development uses, since
-it turns a condition on all of `I` into a condition on generators. (`T` carries no finiteness
-hypothesis here; finiteness comes from the standing hypothesis of §7.1 when the caller supplies
-a finitely generated `J`.)
+/-- *Wedhorn Lemma 7.4, (i) ↔ (iii).* Clause (iii) checks cofinality only on a generating set
+{lean}`T` of any ideal with the same radical — the form the $`\operatorname{Spv}(A, I)` development
+uses, since it turns a condition on all of {lean}`I` into a condition on generators. ({lean}`T`
+carries no finiteness hypothesis here; finiteness comes from the standing hypothesis of §7.1 when
+the caller supplies a finitely generated {lean}`J`.)
 
-The generating set may be taken for any ideal `J` sharing a radical with `I`, not for `I`
-itself. -/
+The generating set may be taken for any ideal {lean}`J` sharing a radical with {lean}`I`, not for
+{lean}`I` itself. -/
 theorem characteristicSubgroupOfIdeal_eq_top_iff_forall_span {v : Valuation A Γ₀} {I : Ideal A}
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {J : Ideal A} {T : Set A}
     (hspan : Ideal.span T = J) (hrad : I.radical = J.radical) :
@@ -558,10 +569,11 @@ theorem characteristicSubgroupOfIdeal_eq_top_iff_forall_span {v : Valuation A Γ
     have hI := (idealCofinalFor_congr_of_radical_eq hrad).mpr hJ
     simpa using idealCofinalFor_def.mp hI a ha
 
-/-- **The `Spv (A, I)` criterion is an invariant of the valuation class.** This is what lets
-`Spv (A, I)` be carved out of `Spv A`, whose points are equivalence classes.
+/-- *The $`\operatorname{Spv}(A, I)` criterion is an invariant of the valuation class.* This is what
+lets $`\operatorname{Spv}(A, I)` be carved out of $`\operatorname{Spv}(A)`, whose points are
+equivalence classes.
 
-Note that it is the *criterion* that transports, not `cΓ_v(I)` itself: equivalent valuations
+Note that it is the _criterion_ that transports, not $`c\Gamma_v(I)` itself: equivalent valuations
 have different value groups, so their ideal-indexed subgroups are not comparable. -/
 theorem characteristicSubgroupOfIdeal_eq_top_congr_of_isEquiv {Γ₀' : Type*}
     [LinearOrderedCommGroupWithZero Γ₀'] {v : Valuation A Γ₀}

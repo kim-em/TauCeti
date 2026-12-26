@@ -11,63 +11,75 @@ public import TauCeti.RingTheory.Valuation.Integers
 public import TauCeti.RingTheory.Valuation.Continuous.Adic
 public import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
 import TauCeti.RingTheory.WittVector.Teichmuller.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss valuations on Witt vectors
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`; for instance the ring of integers `𝒪_F` of a perfect nonarchimedean field `F`
-of characteristic `p`, so that `𝕎 O = A_inf`. Write a Witt vector as its Teichmüller expansion
-`x = ∑ₙ [xₙ] pⁿ` (`WittVector.teichmullerCoeff`). For `ρ < 1` the *Gauss valuation*
+Let $`O` be the ring of integers of a valuation $`v : K \to \mathbb{R}_{\ge 0}` on a field $`K`,
+perfect of characteristic $`p`; for instance the ring of integers $`\mathcal{O}_F` of a perfect
+nonarchimedean field $`F` of characteristic $`p`, so that $`\mathbb{W} O = A_{\mathrm{inf}}`. Write
+a Witt vector as its Teichmüller expansion $`x = \sum_n [x_n] p^n`
+({name}`WittVector.teichmullerCoeff`). For $`\rho < 1` the _Gauss valuation_
 
-```text
+```
 λ_ρ(∑ₙ [xₙ] pⁿ) = supₙ v(xₙ) ρⁿ
 ```
 
-is a valuation on `𝕎 O`. It takes the value `v(a) ρ ^ m` on `[a] p ^ m`, so `λ_ρ(p) = ρ` and
-`λ_ρ([a]) = v(a)`, and for `0 < ρ` it vanishes only at `0`. These are the rank-one valuations from
-which the Gauss points of `Spa(A_inf, A_inf)` and the norms of the interval rings of the
+is a valuation on $`\mathbb{W} O`. It takes the value $`v(a) \rho^m` on $`[a] p^m`, so
+$`\lambda_\rho(p) = \rho` and $`\lambda_\rho([a]) = v(a)`, and for $`0 < \rho` it vanishes only at
+$`0`. These are the rank-one valuations from which the Gauss points of
+$`\operatorname{Spa}(A_{\mathrm{inf}}, A_{\mathrm{inf}})` and the norms of the interval rings of the
 Fargues–Fontaine curve are built.
 
-The ultrametric inequality rests on a description of the ideals `([c], p ^ (n + 1))` of `𝕎 O`:
-they consist exactly of the Witt vectors whose first `n + 1` Teichmüller coordinates have valuation
-at most `v(c)` (`Valuation.Integers.mem_span_teichmuller_pow_iff`), which uses that `O` is a
-valuation ring. Multiplicativity follows by comparing the leading Teichmüller terms of a product
-modulo a suitable power of `p`.
+The ultrametric inequality rests on a description of the ideals $`([c], p^{n + 1})` of
+$`\mathbb{W} O`: they consist exactly of the Witt vectors whose first $`n + 1` Teichmüller
+coordinates have valuation at most $`v(c)`
+({forward}`Valuation.Integers.mem_span_teichmuller_pow_iff`), which uses that $`O` is a valuation
+ring. Multiplicativity follows by comparing the leading Teichmüller terms of a product modulo a
+suitable power of $`p`.
 
 ## Main definitions
 
-* `TauCeti.WittVector.gaussValuation` : the Gauss valuation `λ_ρ` on `𝕎 O`.
-* `TauCeti.WittVector.gaussDegree` : Kedlaya's degree for `λ_ρ`, the largest index `d` with
-  `v(x_d) ρ ^ d = λ_ρ(x)`.
+* {forward}`TauCeti.WittVector.gaussValuation` : the Gauss valuation $`\lambda_\rho` on
+  $`\mathbb{W} O`.
+* {forward}`TauCeti.WittVector.gaussDegree` : Kedlaya's degree for $`\lambda_\rho`, the largest
+  index $`d` with $`v(x_d) \rho^d = \lambda_\rho(x)`.
 
 ## Main results
 
-* `Valuation.Integers.mem_span_teichmuller_pow_iff` : the ideal `([c], p ^ (n + 1))` in terms of
-  Teichmüller coordinates.
-* `TauCeti.WittVector.gaussValuation_apply` : `λ_ρ(x) = supₙ v(xₙ) ρⁿ`.
-* `TauCeti.WittVector.gaussValuation_teichmuller_mul_pow` : `λ_ρ([a] p ^ m) = v(a) ρ ^ m`.
-* `TauCeti.WittVector.gaussValuation_eq_zero_iff` : for `0 < ρ`, `λ_ρ` vanishes only at `0`.
-* `TauCeti.WittVector.gaussValuation_pos` : for `0 < ρ`, `λ_ρ` is positive away from `0`.
-* `TauCeti.WittVector.gaussValuation_teichmuller_add_teichmuller_sub_le` : Teichmüller
-  representatives are additive up to multiples of `p`, with
-  `λ_ρ([a] + [b] - [a + b]) ≤ ρ max (v(a), v(b))`.
-* `TauCeti.WittVector.isContinuous_gaussValuation` : if `v(ϖ) < 1`, then `λ_ρ` is continuous for
-  the `(p, [ϖ])`-adic topology.
-* `TauCeti.WittVector.eventually_gaussValuation_eq_mul_pow_gaussDegree` : for `ρ'` slightly larger
-  than `ρ`, `λ_ρ'(x) = v(x_d) ρ' ^ d` for the degree `d` of `x` for `λ_ρ`.
-* `TauCeti.WittVector.gaussDegree_eq_of_gaussValuation_sub_lt` : the degree only depends on the
-  leading part (Kedlaya, Remark 2.7).
-* `TauCeti.WittVector.gaussDegree_mul` : the degree is additive on products (Kedlaya, Lemma 2.6).
+* {forward}`Valuation.Integers.mem_span_teichmuller_pow_iff` : the ideal $`([c], p^{n + 1})` in
+  terms of Teichmüller coordinates.
+* {forward}`TauCeti.WittVector.gaussValuation_apply` : $`\lambda_\rho(x) = \sup_n v(x_n) \rho^n`.
+* {forward}`TauCeti.WittVector.gaussValuation_teichmuller_mul_pow` :
+  $`\lambda_\rho([a] p^m) = v(a) \rho^m`.
+* {forward}`TauCeti.WittVector.gaussValuation_eq_zero_iff` : for $`0 < \rho`, $`\lambda_\rho`
+  vanishes only at $`0`.
+* {forward}`TauCeti.WittVector.gaussValuation_pos` : for $`0 < \rho`, $`\lambda_\rho` is positive
+  away from $`0`.
+* {forward}`TauCeti.WittVector.gaussValuation_teichmuller_add_teichmuller_sub_le` : Teichmüller
+  representatives are additive up to multiples of $`p`, with
+  $`\lambda_\rho([a] + [b] - [a + b]) \le \rho \max(v(a), v(b))`.
+* {forward}`TauCeti.WittVector.isContinuous_gaussValuation` : if $`v(\varpi) < 1`, then
+  $`\lambda_\rho` is continuous for the $`(p, [\varpi])`-adic topology.
+* {forward}`TauCeti.WittVector.eventually_gaussValuation_eq_mul_pow_gaussDegree` : for $`\rho'`
+  slightly larger than $`\rho`, $`\lambda_{\rho'}(x) = v(x_d) \rho'^d` for the degree $`d` of $`x`
+  for $`\lambda_\rho`.
+* {forward}`TauCeti.WittVector.gaussDegree_eq_of_gaussValuation_sub_lt` : the degree only depends on
+  the leading part (Kedlaya, Remark 2.7).
+* {forward}`TauCeti.WittVector.gaussDegree_mul` : the degree is additive on products (Kedlaya, Lemma
+  2.6).
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
-  Astérisque 406 (2018), Chapter 1, for the Gauss norms on `A_inf`.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors*, Nagoya Math. J. 209 (2013).
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
+  Astérisque 406 (2018), Chapter 1, for the Gauss norms on $`A_{\mathrm{inf}}`.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors_, Nagoya Math. J. 209 (2013).
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
   2544–2567; arXiv:1410.5160v3, Definition 2.5, Lemma 2.6 and Remark 2.7, for the degree.
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017, §3.1.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017, §3.1.
 -/
 
 public section
@@ -84,9 +96,9 @@ variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] [CharP R p] [PerfectR
 
 local notation "𝕎" => WittVector p
 
-/-- Let `R` be the ring of integers of a valuation `v`. Then the ideal `([c], p ^ (n + 1))` of
-`𝕎 R` consists exactly of the Witt vectors whose first `n + 1` Teichmüller coordinates have
-valuation at most `v(c)`. -/
+/-- Let {lean}`R` be the ring of integers of a valuation {lean}`v`. Then the ideal
+$`([c], p^{n + 1})` of $`\mathbb{W} R` consists exactly of the Witt vectors whose first $`n + 1`
+Teichmüller coordinates have valuation at most $`v(c)`. -/
 theorem mem_span_teichmuller_pow_iff (hv : v.Integers R) {c : R} {x : 𝕎 R} {n : ℕ} :
     x ∈ Ideal.span {teichmuller p c, (p : 𝕎 R) ^ (n + 1)} ↔
       ∀ i ≤ n, v (algebraMap R K (x.teichmullerCoeff i)) ≤ v (algebraMap R K c) := by
@@ -118,12 +130,12 @@ variable (p : ℕ) [Fact p.Prime] {K O : Type*} [Field K] [CommRing O] [Algebra 
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- The weighted valuation `v(xᵢ) ρⁱ` of the `i`-th Teichmüller coordinate. -/
+/-- The weighted valuation $`v(x_i) \rho^i` of the {lean}`i`-th Teichmüller coordinate. -/
 private noncomputable def gaussTerm (v : Valuation K ℝ≥0) (ρ : ℝ≥0) (x : 𝕎 O) (i : ℕ) : ℝ≥0 :=
   v (algebraMap O K (x.teichmullerCoeff i)) * ρ ^ i
 
-/-- The truncated Gauss norm `max_{i ≤ n} v(xᵢ) ρⁱ`, which only depends on `x` modulo
-`p ^ (n + 1)`. -/
+/-- The truncated Gauss norm $`\max_{i \le n} v(x_i) \rho^i`, which only depends on {lean}`x` modulo
+$`p^{n + 1}`. -/
 private noncomputable def gaussTrunc (v : Valuation K ℝ≥0) (ρ : ℝ≥0) (n : ℕ) (x : 𝕎 O) : ℝ≥0 :=
   (Finset.Iic n).sup (gaussTerm p v ρ x)
 
@@ -163,8 +175,8 @@ private theorem gaussTrunc_teichmuller_mul_pow (a : O) (m n : ℕ) :
 private theorem gaussTrunc_zero (n : ℕ) : gaussTrunc p v ρ n (0 : 𝕎 O) = 0 := by
   simpa using gaussTrunc_teichmuller_mul_pow (p := p) (v := v) (ρ := ρ) (0 : O) 0 n
 
-/-- **The ultrametric inequality for truncated Gauss norms**, for every element of the ideal
-generated by `x` and `y`. -/
+/-- *The ultrametric inequality for truncated Gauss norms*, for every element of the ideal
+generated by {lean}`x` and {lean}`y`. -/
 private theorem gaussTrunc_le_of_mem_span (hv : v.Integers O) (hρ : ρ ≤ 1) {x y z : 𝕎 O}
     (hz : z ∈ Ideal.span {x, y}) (n : ℕ) :
     gaussTrunc p v ρ n z ≤ max (gaussTrunc p v ρ n x) (gaussTrunc p v ρ n y) := by
@@ -212,7 +224,7 @@ private theorem gaussTrunc_sum_le (hv : v.Integers O) (hρ : ρ ≤ 1) {ι : Typ
     rw [Finset.sum_insert ha, Finset.sup_insert]
     exact (gaussTrunc_add_le hv hρ _ _ n).trans (max_le_max le_rfl ih)
 
-/-- Modulo `p ^ (n + 1)`, the product `x y` is `∑_{i, j ≤ n} [xᵢ yⱼ] p ^ (i + j)`. -/
+/-- Modulo $`p^{n + 1}`, the product {lean}`x * y` is $`\sum_{i, j \le n} [x_i y_j] p^{i + j}`. -/
 private theorem pow_dvd_mul_sub_sum (x y : 𝕎 O) (n : ℕ) :
     (p : 𝕎 O) ^ (n + 1) ∣ x * y - ∑ ij ∈ Finset.Iic n ×ˢ Finset.Iic n,
       teichmuller p (x.teichmullerCoeff ij.1 * y.teichmullerCoeff ij.2) *
@@ -233,7 +245,7 @@ private theorem pow_dvd_mul_sub_sum (x y : 𝕎 O) (n : ℕ) :
   rw [hXY, hsplit]
   exact dvd_add (hy.mul_left x) (hx.mul_right Y)
 
-/-- The weighted valuation of the product term `[xᵢ yⱼ] p ^ (i + j)`. -/
+/-- The weighted valuation of the product term $`[x_i y_j] p^{i + j}`. -/
 private theorem gaussTerm_mul_gaussTerm (x y : 𝕎 O) (i j : ℕ) :
     v (algebraMap O K (x.teichmullerCoeff i * y.teichmullerCoeff j)) * ρ ^ (i + j) =
       gaussTerm p v ρ x i * gaussTerm p v ρ y j := by
@@ -260,8 +272,8 @@ private theorem bddAbove_range_gaussTerm (hv : v.Integers O) (hρ : ρ ≤ 1) (x
     BddAbove (Set.range (gaussTerm p v ρ x)) :=
   ⟨1, Set.forall_mem_range.mpr (gaussTerm_le_one hv hρ x)⟩
 
-/-- For `ρ < 1` the weighted valuations `v(xᵢ) ρⁱ` attain their supremum; we take the first
-index `i₀` where they do. -/
+/-- For $`\rho < 1` the weighted valuations $`v(x_i) \rho^i` attain their supremum; we take the
+first index $`i_0` where they do. -/
 private theorem exists_isGreatest_gaussTerm (hv : v.Integers O) (hρ : ρ < 1) (x : 𝕎 O) :
     ∃ i₀, (∀ i, gaussTerm p v ρ x i ≤ gaussTerm p v ρ x i₀) ∧
       ∀ i < i₀, gaussTerm p v ρ x i < gaussTerm p v ρ x i₀ := by
@@ -287,7 +299,7 @@ private theorem exists_isGreatest_gaussTerm (hv : v.Integers O) (hρ : ρ < 1) (
     fun h ↦ Nat.find_min hex hi fun j ↦ (Nat.find_spec hex j).trans h.ge⟩
 
 variable (p) in
-/-- The Gauss norm `supᵢ v(xᵢ) ρⁱ`. -/
+/-- The Gauss norm $`\sup_i v(x_i) \rho^i`. -/
 private noncomputable def gaussSup (v : Valuation K ℝ≥0) (ρ : ℝ≥0) (x : 𝕎 O) : ℝ≥0 :=
   ⨆ i, gaussTerm p v ρ x i
 
@@ -319,9 +331,10 @@ private theorem gaussSup_mul_le (hv : v.Integers O) (hρ : ρ ≤ 1) (x y : 𝕎
     (gaussTrunc_mul_le hv hρ x y i).trans <|
       mul_le_mul' (gaussTrunc_le_gaussSup hv hρ x i) (gaussTrunc_le_gaussSup hv hρ y i)
 
-/-- The reverse inequality: modulo `p ^ (i₀ + j₀ + 1)`, where `i₀` and `j₀` are the first indices
-at which the Gauss norms of `x` and `y` are attained, `x y` is the leading term
-`[x_{i₀} y_{j₀}] p ^ (i₀ + j₀)` plus terms of strictly smaller truncated Gauss norm. -/
+/-- The reverse inequality: modulo $`p^{i_0 + j_0 + 1}`, where $`i_0` and $`j_0` are the first
+indices at which the Gauss norms of {lean}`x` and {lean}`y` are attained, {lean}`x * y` is the
+leading term $`[x_{i_0} y_{j_0}] p^{i_0 + j_0}` plus terms of strictly smaller truncated Gauss norm.
+-/
 private theorem gaussSup_mul_le_gaussSup_mul (hv : v.Integers O) (hρ : ρ < 1) (x y : 𝕎 O) :
     gaussSup p v ρ x * gaussSup p v ρ y ≤ gaussSup p v ρ (x * y) := by
   obtain ⟨i₀, hi₀, hi₀'⟩ := exists_isGreatest_gaussTerm hv hρ x
@@ -366,9 +379,9 @@ private theorem gaussSup_mul_le_gaussSup_mul (hv : v.Integers O) (hρ : ρ < 1) 
   · exact absurd ((gaussTrunc_neg_le hv hρ.le S n).trans_lt hS) h.not_gt
 
 variable (p) in
-/-- **The Gauss valuation** `λ_ρ(∑ₙ [xₙ] pⁿ) = supₙ v(xₙ) ρⁿ` on the Witt vectors of the ring of
-integers `O` of a valuation `v : Valuation K ℝ≥0`, for `O` perfect of characteristic `p` and
-`ρ < 1`. -/
+/-- *The Gauss valuation* $`\lambda_\rho(\sum_n [x_n] p^n) = \sup_n v(x_n) \rho^n` on the Witt
+vectors of the ring of integers {lean}`O` of a valuation {lean}`v : Valuation K ℝ≥0`, for {lean}`O`
+perfect of characteristic {lean}`p` and $`\rho < 1`. -/
 noncomputable def gaussValuation (hv : v.Integers O) (ρ : ℝ≥0) (hρ : ρ < 1) :
     Valuation (𝕎 O) ℝ≥0 where
   toFun := gaussSup p v ρ
@@ -384,7 +397,7 @@ theorem gaussValuation_apply (hv : v.Integers O) (hρ : ρ < 1) (x : 𝕎 O) :
     gaussValuation p hv ρ hρ x = ⨆ n, v (algebraMap O K (x.teichmullerCoeff n)) * ρ ^ n :=
   (rfl)
 
-/-- Each weighted valuation `v(xₙ) ρⁿ` of a Teichmüller coordinate is bounded by the Gauss
+/-- Each weighted valuation $`v(x_n) \rho^n` of a Teichmüller coordinate is bounded by the Gauss
 valuation. -/
 theorem le_gaussValuation (hv : v.Integers O) (hρ : ρ < 1) (x : 𝕎 O) (n : ℕ) :
     v (algebraMap O K (x.teichmullerCoeff n)) * ρ ^ n ≤ gaussValuation p hv ρ hρ x :=
@@ -398,10 +411,11 @@ theorem gaussValuation_mono (hv : v.Integers O) {ρ₁ ρ₂ : ℝ≥0}
   exact ciSup_le fun n ↦ (mul_le_mul' le_rfl (pow_le_pow_left hρ n)).trans
     (le_gaussValuation hv hρ₂ x n)
 
-/-- **The Hadamard three circles inequality for Gauss valuations.** For radii
-`0 < ρ₁ ≤ ρ ≤ ρ₂` and `m : ℕ`, the value `λ_ρ(x) / ρ ^ m`, which is the Gauss valuation at `ρ` of
-`x / p ^ m` once `p` is inverted, is at most the larger of its values at `ρ₁` and `ρ₂`: each term
-`v(xₙ) ρ ^ (n - m)` is monotone in `ρ`, increasing if `m ≤ n` and decreasing otherwise. -/
+/-- *The Hadamard three circles inequality for Gauss valuations.* For radii
+$`0 < \rho_1 \le \rho \le \rho_2` and $`m : \mathbb{N}`, the value $`\lambda_\rho(x) / \rho^m`,
+which is the Gauss valuation at {lean}`ρ` of $`x / p^m` once {lean}`p` is inverted, is at most the
+larger of its values at {lean}`ρ₁` and {lean}`ρ₂`: each term $`v(x_n) \rho^{n - m}` is monotone in
+{lean}`ρ`, increasing if $`m \le n` and decreasing otherwise. -/
 theorem gaussValuation_mul_inv_pow_le_max (hv : v.Integers O) {ρ₁ ρ₂ : ℝ≥0} (hρ : ρ < 1)
     (hρ₁ : ρ₁ < 1) (hρ₂ : ρ₂ < 1) (h₀ : 0 < ρ₁) (h₁ : ρ₁ ≤ ρ) (h₂ : ρ ≤ ρ₂) (x : 𝕎 O) (m : ℕ) :
     gaussValuation p hv ρ hρ x * (ρ ^ m)⁻¹ ≤
@@ -436,27 +450,27 @@ theorem gaussValuation_le_one (hv : v.Integers O) (hρ : ρ < 1) (x : 𝕎 O) :
     gaussValuation p hv ρ hρ x ≤ 1 :=
   ciSup_le (gaussTerm_le_one hv hρ.le x)
 
-/-- The Gauss valuation of `[a] p ^ m` is `v(a) ρ ^ m`. -/
+/-- The Gauss valuation of $`[a] p^m` is $`v(a) \rho^m`. -/
 @[simp]
 theorem gaussValuation_teichmuller_mul_pow (hv : v.Integers O) (hρ : ρ < 1) (a : O) (m : ℕ) :
     gaussValuation p hv ρ hρ (teichmuller p a * (p : 𝕎 O) ^ m) = v (algebraMap O K a) * ρ ^ m :=
   gaussSup_teichmuller_mul_pow hv hρ.le a m
 
-/-- The Gauss valuation of a Teichmüller representative `[a]` is `v(a)`. -/
+/-- The Gauss valuation of a Teichmüller representative $`[a]` is $`v(a)`. -/
 @[simp]
 theorem gaussValuation_teichmuller (hv : v.Integers O) (hρ : ρ < 1) (a : O) :
     gaussValuation p hv ρ hρ (teichmuller p a) = v (algebraMap O K a) := by
   simpa using gaussValuation_teichmuller_mul_pow (p := p) hv hρ a 0
 
-/-- The Gauss valuation of `p` is `ρ`. -/
+/-- The Gauss valuation of {lean}`p` is {lean}`ρ`. -/
 @[simp]
 theorem gaussValuation_p (hv : v.Integers O) (hρ : ρ < 1) :
     gaussValuation p hv ρ hρ (p : 𝕎 O) = ρ := by
   simpa using gaussValuation_teichmuller_mul_pow (p := p) hv hρ 1 1
 
-/-- In the splitting `y = ∑_{i < m} [yᵢ] pⁱ + pᵐ b` of the Teichmüller expansion
-(`WittVector.exists_eq_sum_teichmullerCoeff_add_pow_mul`), the tail satisfies
-`λ_ρ(b) ρᵐ ≤ λ_ρ(y)`. -/
+/-- In the splitting $`y = \sum_{i < m} [y_i] p^i + p^m b` of the Teichmüller expansion
+({name}`WittVector.exists_eq_sum_teichmullerCoeff_add_pow_mul`), the tail satisfies
+$`\lambda_\rho(b) \rho^m \le \lambda_\rho(y)`. -/
 theorem gaussValuation_mul_pow_le_of_eq_sum_add_pow_mul (hv : v.Integers O) (hρ : ρ < 1)
     {y b : 𝕎 O} {m : ℕ}
     (hb : y = ∑ i ∈ Finset.range m, teichmuller p (y.teichmullerCoeff i) * (p : 𝕎 O) ^ i +
@@ -475,8 +489,8 @@ theorem gaussValuation_mul_pow_le_of_eq_sum_add_pow_mul (hv : v.Integers O) (hρ
         rw [map_mul, map_pow, gaussValuation_p, mul_comm]
     _ ≤ _ := h ▸ (Valuation.map_sub _ _ _).trans (max_le le_rfl hsum)
 
-/-- A Witt vector whose `0`-th coordinate vanishes, that is, a multiple of `p`, has Gauss
-valuation at most `ρ`. -/
+/-- A Witt vector whose $`0`-th coordinate vanishes, that is, a multiple of {lean}`p`, has Gauss
+valuation at most {lean}`ρ`. -/
 theorem gaussValuation_le_of_coeff_zero_eq_zero (hv : v.Integers O) (hρ : ρ < 1) {x : 𝕎 O}
     (hx : x.coeff 0 = 0) : gaussValuation p hv ρ hρ x ≤ ρ := by
   rw [gaussValuation_apply]
@@ -486,8 +500,8 @@ theorem gaussValuation_le_of_coeff_zero_eq_zero (hv : v.Integers O) (hρ : ρ < 
   · exact (mul_le_of_le_one_left' (hv.map_le_one _)).trans
       (pow_le_of_le_one zero_le hρ.le n.succ_ne_zero)
 
-/-- **Teichmüller representatives are additive up to `p`**, quantitatively:
-`λ_ρ([a] + [b] - [a + b]) ≤ ρ max (v(a), v(b))`. -/
+/-- *Teichmüller representatives are additive up to {lean}`p`*, quantitatively:
+$`\lambda_\rho([a] + [b] - [a + b]) \le \rho \max(v(a), v(b))`. -/
 theorem gaussValuation_teichmuller_add_teichmuller_sub_le (hv : v.Integers O) (hρ : ρ < 1)
     (a b : O) :
     gaussValuation p hv ρ hρ (teichmuller p a + teichmuller p b - teichmuller p (a + b)) ≤
@@ -508,7 +522,7 @@ theorem gaussValuation_teichmuller_add_teichmuller_sub_le (hv : v.Integers O) (h
   rw [hfac, map_mul, gaussValuation_teichmuller, max_eq_left h, mul_comm ρ]
   exact mul_le_mul' le_rfl (gaussValuation_le_of_coeff_zero_eq_zero hv hρ he)
 
-/-- For `0 < ρ`, the Gauss valuation vanishes only at zero. -/
+/-- For $`0 < \rho`, the Gauss valuation vanishes only at zero. -/
 @[simp]
 theorem gaussValuation_eq_zero_iff (hv : v.Integers O) (hρ₀ : 0 < ρ) (hρ : ρ < 1) {x : 𝕎 O} :
     gaussValuation p hv ρ hρ x = 0 ↔ x = 0 := by
@@ -519,13 +533,14 @@ theorem gaussValuation_eq_zero_iff (hv : v.Integers O) (hρ₀ : 0 < ρ) (hρ : 
   rw [← teichmullerCoeff_pow, zero_coeff,
     hn.resolve_right (pow_ne_zero n hρ₀.ne'), zero_pow (pow_ne_zero n (Fact.out : p.Prime).ne_zero)]
 
-/-- For `0 < ρ`, the Gauss valuation of a nonzero Witt vector is positive. -/
+/-- For $`0 < \rho`, the Gauss valuation of a nonzero Witt vector is positive. -/
 theorem gaussValuation_pos (hv : v.Integers O) (hρ₀ : 0 < ρ) (hρ : ρ < 1) {x : 𝕎 O}
     (hx : x ≠ 0) : 0 < gaussValuation p hv ρ hρ x :=
   pos_iff_ne_zero.mpr ((gaussValuation_eq_zero_iff hv hρ₀ hρ).not.mpr hx)
 
-/-- **The Gauss valuations are continuous** for the `(p, [ϖ])`-adic topology on `𝕎 O`, when
-`v(ϖ) < 1`: `λ_ρ` is at most `1` everywhere, and at most `max ρ v(ϖ) < 1` at `p` and `[ϖ]`. -/
+/-- *The Gauss valuations are continuous* for the $`(p, [\varpi])`-adic topology on $`\mathbb{W} O`,
+when $`v(\varpi) < 1`: $`\lambda_\rho` is at most $`1` everywhere, and at most
+$`\max \rho v(\varpi) < 1` at {lean}`p` and $`[\varpi]`. -/
 theorem isContinuous_gaussValuation [TopologicalSpace (𝕎 O)] {ϖ : O}
     (hI : IsAdic (Ideal.span {(p : 𝕎 O), teichmuller p ϖ})) (hv : v.Integers O)
     (hρ : ρ < 1) (hϖ : v (algebraMap O K ϖ) < 1) : (gaussValuation p hv ρ hρ).IsContinuous := by
@@ -535,28 +550,29 @@ theorem isContinuous_gaussValuation [TopologicalSpace (𝕎 O)] {ϖ : O}
 
 /-! ### The degree
 
-For `0 < ρ < 1` and `x ≠ 0`, the weighted valuations `v(xₙ) ρⁿ` attain their supremum `λ_ρ(x)` at
-finitely many indices. Kedlaya calls the largest of them the *degree* of `x`. Viewing `x` as a
-power series in `p` with Teichmüller coefficients, it is the degree of the leading part of `x` for
-`λ_ρ`, and it behaves like the degree of a polynomial: it is additive on products and only depends
-on `x` up to terms of smaller Gauss valuation.
+For $`0 < \rho < 1` and $`x \ne 0`, the weighted valuations $`v(x_n) \rho^n` attain their supremum
+$`\lambda_\rho(x)` at finitely many indices. Kedlaya calls the largest of them the _degree_ of $`x`.
+Viewing $`x` as a power series in $`p` with Teichmüller coefficients, it is the degree of the
+leading part of $`x` for $`\lambda_\rho`, and it behaves like the degree of a polynomial: it is
+additive on products and only depends on $`x` up to terms of smaller Gauss valuation.
 
-Both facts come from the radii slightly larger than `ρ`. There `λ_ρ'(x) = v(x_d) ρ' ^ d` for the
-degree `d`, because enlarging the radius favours the larger indices among those attaining
-`λ_ρ(x)`. Since every `λ_ρ'` is a valuation, the degree is the exponent of this power law, and it
-is computed from the valuations `λ_ρ'` alone, with no reference to Witt vector arithmetic. -/
+Both facts come from the radii slightly larger than $`\rho`. There
+$`\lambda_{\rho'}(x) = v(x_d) \rho'^d` for the degree $`d`, because enlarging the radius favours the
+larger indices among those attaining $`\lambda_\rho(x)`. Since every $`\lambda_{\rho'}` is a
+valuation, the degree is the exponent of this power law, and it is computed from the valuations
+$`\lambda_{\rho'}` alone, with no reference to Witt vector arithmetic. -/
 
 section Degree
 
 open Filter Topology
 
 variable (p) in
-/-- **The degree of a Witt vector for the Gauss valuation `λ_ρ`**: the largest index `d` with
-`v(x_d) ρ ^ d = λ_ρ(x)`, for `x ≠ 0` and `0 < ρ < 1`. -/
+/-- *The degree of a Witt vector for the Gauss valuation $`\lambda_\rho`*: the largest index $`d`
+with $`v(x_d) \rho^d = \lambda_\rho(x)`, for $`x \ne 0` and $`0 < \rho < 1`. -/
 noncomputable def gaussDegree (hv : v.Integers O) (ρ : ℝ≥0) (hρ : ρ < 1) (x : 𝕎 O) : ℕ :=
   sSup {n | v (algebraMap O K (x.teichmullerCoeff n)) * ρ ^ n = gaussValuation p hv ρ hρ x}
 
-/-- The degree of `0` is `0`: every index attains its Gauss valuation `0`. -/
+/-- The degree of $`0` is $`0`: every index attains its Gauss valuation $`0`. -/
 @[simp]
 theorem gaussDegree_zero (hv : v.Integers O) (hρ : ρ < 1) : gaussDegree p hv ρ hρ 0 = 0 := by
   simp [gaussDegree]
@@ -581,7 +597,7 @@ private theorem nonempty_setOf_eq_gaussValuation (hv : v.Integers O) (hρ : ρ <
   exact ⟨i₀, (gaussSup_eq_gaussTerm hv hρ.le hi₀).symm⟩
 
 /-- Every Witt vector attains its Gauss valuation at its degree, including at radius zero:
-`λ_ρ(x) = v(x_d) ρ ^ d` for `d = gaussDegree p hv ρ hρ x`. -/
+$`\lambda_\rho(x) = v(x_d) \rho^d` for $`d =` {lean}`gaussDegree p hv ρ hρ x`. -/
 theorem gaussValuation_eq_mul_pow_gaussDegree (hv : v.Integers O) (hρ : ρ < 1) (x : 𝕎 O) :
     gaussValuation p hv ρ hρ x = v (algebraMap O K (x.teichmullerCoeff (gaussDegree p hv ρ hρ x))) *
       ρ ^ gaussDegree p hv ρ hρ x := by
@@ -590,8 +606,8 @@ theorem gaussValuation_eq_mul_pow_gaussDegree (hv : v.Integers O) (hρ : ρ < 1)
   · exact (Nat.sSup_mem (nonempty_setOf_eq_gaussValuation hv hρ x)
       (bddAbove_setOf_eq_gaussValuation hv hρ hx)).symm
 
-/-- At radius zero the degree is `0` (as `sSup` of an unbounded set of naturals, when the Gauss
-valuation vanishes). -/
+/-- At radius zero the degree is $`0` (as {name}`sSup` of an unbounded set of naturals, when the
+Gauss valuation vanishes). -/
 @[simp]
 theorem gaussDegree_zero_radius (hv : v.Integers O) (hρ : (0 : ℝ≥0) < 1) (x : 𝕎 O) :
     gaussDegree p hv 0 hρ x = 0 := by
@@ -623,9 +639,9 @@ theorem mul_pow_lt_gaussValuation_of_gaussDegree_lt (hv : v.Integers O) (hρ₀ 
     v (algebraMap O K (x.teichmullerCoeff n)) * ρ ^ n < gaussValuation p hv ρ hρ x :=
   (le_gaussValuation hv hρ x n).lt_of_ne fun h ↦ (le_gaussDegree hv hρ₀ hρ hx h).not_gt hn
 
-/-- **The Gauss valuations near `ρ` follow a power law of the degree.** For `ρ'` slightly larger
-than `ρ`, the Gauss valuation `λ_ρ'(x)` of a Witt vector is attained at its degree `d` for
-`λ_ρ`: `λ_ρ'(x) = v(x_d) ρ' ^ d`. -/
+/-- *The Gauss valuations near {lean}`ρ` follow a power law of the degree.* For $`\rho'` slightly
+larger than {lean}`ρ`, the Gauss valuation $`\lambda_{\rho'}(x)` of a Witt vector is attained at its
+degree $`d` for $`\lambda_\rho`: $`\lambda_{\rho'}(x) = v(x_d) \rho'^d`. -/
 theorem eventually_gaussValuation_eq_mul_pow_gaussDegree (hv : v.Integers O) (hρ₀ : 0 < ρ)
     (hρ : ρ < 1) (x : 𝕎 O) :
     ∀ᶠ ρ' in 𝓝[≥] ρ, ∀ hρ' : ρ' < 1, gaussValuation p hv ρ' hρ' x =
@@ -676,9 +692,9 @@ theorem eventually_gaussValuation_eq_mul_pow_gaussDegree (hv : v.Integers O) (h�
   rw [gaussValuation_apply]
   exact le_antisymm (ciSup_le hle) (le_ciSup ⟨_, Set.forall_mem_range.mpr hle⟩ d)
 
-/-- **The degree is the exponent of the power law.** If, for all `ρ'` slightly larger than `ρ`,
-the Gauss valuation `λ_ρ'(x)` of a nonzero Witt vector is `c ρ' ^ n`, then `n` is the degree of
-`x` for `λ_ρ`. -/
+/-- *The degree is the exponent of the power law.* If, for all $`\rho'` slightly larger than
+{lean}`ρ`, the Gauss valuation $`\lambda_{\rho'}(x)` of a nonzero Witt vector is $`c \rho'^n`, then
+{lean}`n` is the degree of {lean}`x` for $`\lambda_\rho`. -/
 theorem gaussDegree_eq_of_eventually_eq_mul_pow (hv : v.Integers O) (hρ₀ : 0 < ρ) (hρ : ρ < 1)
     {x : 𝕎 O} (hx : x ≠ 0) {c : ℝ≥0} {n : ℕ}
     (h : ∀ᶠ ρ' in 𝓝[≥] ρ, ∀ hρ' : ρ' < 1, gaussValuation p hv ρ' hρ' x = c * ρ' ^ n) :
@@ -702,8 +718,8 @@ theorem gaussDegree_eq_of_eventually_eq_mul_pow (hv : v.Integers O) (hρ₀ : 0 
   exact pow_right_injective₀ (zero_lt_one.trans hr₁) hr₁.ne'
     (mul_left_cancel₀ (hρeq ▸ hM₀) hρ')
 
-/-- **The degree only depends on the leading part** (Kedlaya, Remark 2.7): if
-`λ_ρ(x - y) < λ_ρ(x)`, then `x` and `y` have the same degree. -/
+/-- *The degree only depends on the leading part* (Kedlaya, Remark 2.7): if
+$`\lambda_\rho(x - y) < \lambda_\rho(x)`, then {lean}`x` and {lean}`y` have the same degree. -/
 theorem gaussDegree_eq_of_gaussValuation_sub_lt (hv : v.Integers O) (hρ : ρ < 1)
     {x y : 𝕎 O} (h : gaussValuation p hv ρ hρ (x - y) < gaussValuation p hv ρ hρ x) :
     gaussDegree p hv ρ hρ y = gaussDegree p hv ρ hρ x := by
@@ -729,7 +745,7 @@ theorem gaussDegree_eq_of_gaussValuation_sub_lt (hv : v.Integers O) (hρ : ρ < 
   rw [← hx' hρ', ← hxy' hρ'] at hlt'
   rw [← hx' hρ', ← Valuation.map_sub_eq_of_lt_left _ hlt', sub_sub_cancel]
 
-/-- **The degree is additive on products** (Kedlaya, Lemma 2.6). -/
+/-- *The degree is additive on products* (Kedlaya, Lemma 2.6). -/
 theorem gaussDegree_mul (hv : v.Integers O) (hρ : ρ < 1) {x y : 𝕎 O} (hx : x ≠ 0)
     (hy : y ≠ 0) :
     gaussDegree p hv ρ hρ (x * y) = gaussDegree p hv ρ hρ x + gaussDegree p hv ρ hρ y := by
@@ -746,7 +762,7 @@ theorem gaussDegree_mul (hv : v.Integers O) (hρ : ρ < 1) {x y : 𝕎 O} (hx : 
   rw [map_mul, hx' hρ', hy' hρ', pow_add]
   ring
 
-/-- The degree of `[a] p ^ m` is `m`, for `a ≠ 0`. -/
+/-- The degree of $`[a] p^m` is {lean}`m`, for $`a \ne 0`. -/
 theorem gaussDegree_teichmuller_mul_pow (hv : v.Integers O) (hρ₀ : 0 < ρ) (hρ : ρ < 1) {a : O}
     (ha : a ≠ 0) (m : ℕ) : gaussDegree p hv ρ hρ (teichmuller p a * (p : 𝕎 O) ^ m) = m := by
   have := hv.isDomain
@@ -755,7 +771,7 @@ theorem gaussDegree_teichmuller_mul_pow (hv : v.Integers O) (hρ₀ : 0 < ρ) (h
     (mul_ne_zero (teichmuller_ne_zero p ha) (pow_ne_zero m hp))
     (Filter.Eventually.of_forall fun ρ' hρ' ↦ gaussValuation_teichmuller_mul_pow hv hρ' a m)
 
-/-- Multiplying by a Teichmüller representative `[c]` with `c ≠ 0` does not change the degree,
+/-- Multiplying by a Teichmüller representative $`[c]` with $`c \ne 0` does not change the degree,
 including at radius zero. -/
 @[simp]
 theorem gaussDegree_teichmuller_mul (hv : v.Integers O) (hρ : ρ < 1) {c : O}
@@ -766,7 +782,7 @@ theorem gaussDegree_teichmuller_mul (hv : v.Integers O) (hρ : ρ < 1) {c : O}
   simp only [gaussDegree, teichmullerCoeff_teichmuller_mul, map_mul,
     gaussValuation_teichmuller, mul_assoc, mul_right_inj' hvc]
 
-/-- A nonzero finite Teichmüller sum `∑_{j < n} [aⱼ] pʲ` has degree less than `n`. -/
+/-- A nonzero finite Teichmüller sum $`\sum_{j < n} [a_j] p^j` has degree less than {lean}`n`. -/
 theorem gaussDegree_sum_range_teichmuller_mul_pow_lt (hv : v.Integers O)
     (hρ : ρ < 1) {a : ℕ → O} {n : ℕ}
     (h : ∑ j ∈ Finset.range n, teichmuller p (a j) * (p : 𝕎 O) ^ j ≠ 0) :

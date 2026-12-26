@@ -7,25 +7,30 @@ module
 
 public import Mathlib.RingTheory.WittVector.Basic
 public import TauCeti.RingTheory.LocalRing.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt vectors of pullbacks
 
 Witt vectors are computed coordinatewise, so they commute with pullbacks: for ring homomorphisms
-`f : R →+* T` and `g : S →+* T`, the Witt vectors of the two projections of the pullback
-`R ×_T S` (`RingHom.pullback`) give a ring isomorphism
-`W(R ×_T S) ≃+* W(R) ×_{W(T)} W(S)`, under which the `n`-th Witt coordinate of a Witt vector of
-pairs is the pair of `n`-th Witt coordinates.
+{forward_lean (ns := WittVector)}`fun {R T : Type} [CommRing R] [CommRing T] (f : R →+* T) => f` and
+{forward_lean (ns := WittVector)}`fun {S T : Type} [CommRing S] [CommRing T] (g : S →+* T) => g`,
+the Witt vectors of the two projections of the pullback $`R \times_T S` ({name}`RingHom.pullback`)
+give a ring isomorphism $`W(R \times_T S) \simeq_{+*} W(R) \times_{W(T)} W(S)`, under which the
+$`n`-th Witt coordinate of a Witt vector of pairs is the pair of $`n`-th Witt coordinates.
 
 ## Main definitions
 
-* `WittVector.pullbackEquiv`:
-  `WittVector p (f.pullback g) ≃+* (WittVector.map f).pullback (WittVector.map g)`.
+* {forward}`WittVector.pullbackEquiv`:
+  the ring isomorphism $`W(R \times_T S) \simeq_{+*} W(R) \times_{W(T)} W(S)`, the target being
+  the pullback of {name}`WittVector.map` of $`f` and of $`g`.
 
 ## Main results
 
-* `WittVector.coe_pullbackEquiv`, `WittVector.coe_coeff_pullbackEquiv_symm`: the isomorphism and
-  its inverse in terms of the projections and of Witt coordinates.
+* {forward}`WittVector.coe_pullbackEquiv`, {forward}`WittVector.coe_coeff_pullbackEquiv_symm`: the
+  isomorphism and its inverse in terms of the projections and of Witt coordinates.
 -/
 
 public section
@@ -35,8 +40,8 @@ namespace WittVector
 variable (p : ℕ) [Fact p.Prime] {R S T : Type*} [CommRing R] [CommRing S] [CommRing T]
   (f : R →+* T) (g : S →+* T)
 
-/-- **Witt vectors commute with pullbacks**: `W(R ×_T S) ≃+* W(R) ×_{W(T)} W(S)`, by the Witt
-vectors of the two projections; Witt coordinates are taken componentwise. -/
+/-- *Witt vectors commute with pullbacks*: $`W(R \times_T S) \simeq_{+*} W(R) \times_{W(T)} W(S)`,
+by the Witt vectors of the two projections; Witt coordinates are taken componentwise. -/
 noncomputable def pullbackEquiv :
     WittVector p (f.pullback g) ≃+* (map (p := p) f).pullback (map g) :=
   RingEquiv.ofBijective
@@ -55,16 +60,16 @@ noncomputable def pullbackEquiv :
 
 variable {p f g}
 
-/-- The image of `w` under `WittVector.pullbackEquiv` is the pair of its images under the Witt
-vectors of the two projections. -/
+/-- The image of {lean}`w` under {name}`WittVector.pullbackEquiv` is the pair of its images under
+the Witt vectors of the two projections. -/
 @[simp]
 theorem coe_pullbackEquiv (w : WittVector p (f.pullback g)) :
     (pullbackEquiv p f g w : WittVector p R × WittVector p S) =
       (map (f.pullbackFst g) w, map (f.pullbackSnd g) w) :=
   (rfl)
 
-/-- The Witt coordinates of `(pullbackEquiv p f g).symm y` are the pairs of Witt coordinates of the
-two components of `y`. -/
+/-- The Witt coordinates of {lean}`(pullbackEquiv p f g).symm y` are the pairs of Witt coordinates
+of the two components of {lean}`y`. -/
 @[simp]
 theorem coe_coeff_pullbackEquiv_symm (y : (map (p := p) f).pullback (map g)) (n : ℕ) :
     (((pullbackEquiv p f g).symm y).coeff n : R × S) =

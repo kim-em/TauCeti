@@ -7,59 +7,67 @@ module
 
 public import Mathlib.Order.CompleteBooleanAlgebra
 public import Mathlib.SetTheory.Ordinal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boolean-weighted names and their Boolean equality and membership
 
-A Boolean-weighted name over a complete lattice of truth values `B` is a well-founded tree whose
-children carry weights in `B`: the name `mk ι child weight` has the children `child i`, and
-`weight i` is a lower bound for the truth value of the assertion that `child i` belongs to it.
-That truth value can be larger, for instance when the same child also occurs at another index
-with a larger weight. These names are the elements of the Boolean-valued universe of set theory
-over a complete Boolean algebra `B`. Child indices live in a universe `w` separate from the
-universe of `B`, as in Mathlib's pre-sets `PSet`.
+A Boolean-weighted name over a complete lattice of truth values $`B` is a well-founded tree whose
+children carry weights in $`B`: the name
+$`\operatorname{mk}(\iota, \operatorname{child}, \operatorname{weight})` has the children
+{forward_lean (ns := TauCeti.Forcing.BName)}`child i`, and
+{forward_lean (ns := TauCeti.Forcing.BName)}`weight i` is a lower bound for the truth value of the
+assertion that {forward_lean (ns := TauCeti.Forcing.BName)}`child i` belongs to it. That truth value
+can be larger, for instance when the same child also occurs at another index with a larger weight.
+These names are the elements of the Boolean-valued universe of set theory over a complete Boolean
+algebra $`B`. Child indices live in a universe $`w` separate from the universe of $`B`, as in
+Mathlib's pre-sets {name (scope := "Mathlib.SetTheory.ZFC.PSet")}`PSet`.
 
 Boolean equality and membership are defined by the usual simultaneous recursion: membership in a
 name is the weighted join of equality with its children,
-`⟦x ∈ y⟧ = ⨆ j, w_y j ⊓ ⟦x = y_j⟧`,
-and equality is mutual inclusion,
-`⟦x = y⟧ = (⨅ i, wₓ i ⇨ ⟦xᵢ ∈ y⟧) ⊓ (⨅ j, w_y j ⇨ ⟦y_j ∈ x⟧)`.
-They satisfy the equality laws of first-order logic with truth values in `B`: equality is
-reflexive, symmetric and transitive, and membership respects equality in both arguments. These
-are the atomic values from which the Boolean values of formulas of set theory are built.
+$`[\![x \in y]\!] = \bigvee_j w_y(j) \sqcap [\![x = y_j]\!]`, and equality is mutual inclusion,
+$`[\![x = y]\!] = \left(\bigwedge_i w_x(i) \Rightarrow [\![x_i \in y]\!]\right) \sqcap \left(\bigwedge_j w_y(j) \Rightarrow [\![y_j \in x]\!]\right)`.
+They satisfy the equality laws of first-order logic with truth values in $`B`: equality is
+reflexive, symmetric and transitive, and membership respects equality in both arguments. These are
+the atomic values from which the Boolean values of formulas of set theory are built.
 
-The constructions and laws only use that `B` is a frame (a complete Heyting algebra), so they are
-stated for `Order.Frame B`; this covers every complete Boolean algebra, and also gives the
-Heyting-valued universe over a frame.
+The constructions and laws only use that $`B` is a frame (a complete Heyting algebra), so they are
+stated for {forward_lean}`Order.Frame B`; this covers every complete Boolean algebra, and also gives
+the Heyting-valued universe over a frame.
 
 ## Main declarations
 
-* `TauCeti.Forcing.BName B`: Boolean-weighted names with coefficients in `B`, with the accessors
-  `TauCeti.Forcing.BName.Index`, `TauCeti.Forcing.BName.child` and
-  `TauCeti.Forcing.BName.weight`.
-* `TauCeti.Forcing.BName.rank`: the ordinal rank of a name, which strictly decreases from a name
-  to its children.
-* `TauCeti.Forcing.BName.eqVal`, `TauCeti.Forcing.BName.memVal`: Boolean equality and membership.
-* `TauCeti.Forcing.BName.eqVal_eq_iInf_himp_memVal`: equality is mutual inclusion.
-* `TauCeti.Forcing.BName.compl_eqVal`: in a complete Boolean algebra, the complement of `⟦x = y⟧`
-  is the join of the values `wₓ i \ ⟦xᵢ ∈ y⟧` and `w_y j \ ⟦y_j ∈ x⟧`.
-* `TauCeti.Forcing.BName.eqVal_self`, `TauCeti.Forcing.BName.eqVal_comm`,
-  `TauCeti.Forcing.BName.eqVal_trans`: reflexivity, symmetry and transitivity of equality.
-* `TauCeti.Forcing.BName.memVal_congr_left`, `TauCeti.Forcing.BName.memVal_congr_right`:
-  substitution of equals in either argument of membership.
-* `TauCeti.Forcing.BName.eqVal_congr`, `TauCeti.Forcing.BName.memVal_congr`: substitution of
-  equals in both arguments of equality and of membership.
-* `TauCeti.Forcing.BName.le_eqVal_of_refinement`: splitting the weights of the children of a name
-  into families with the same suprema preserves the name up to Boolean equality.
+* {forward_lean}`TauCeti.Forcing.BName B`: Boolean-weighted names with coefficients in $`B`, with
+  the accessors {forward}`TauCeti.Forcing.BName.Index`, {forward}`TauCeti.Forcing.BName.child` and
+  {forward}`TauCeti.Forcing.BName.weight`.
+* {forward}`TauCeti.Forcing.BName.rank`: the ordinal rank of a name, which strictly decreases from a
+  name to its children.
+* {forward}`TauCeti.Forcing.BName.eqVal`, {forward}`TauCeti.Forcing.BName.memVal`: Boolean equality
+  and membership.
+* {forward}`TauCeti.Forcing.BName.eqVal_eq_iInf_himp_memVal`: equality is mutual inclusion.
+* {forward}`TauCeti.Forcing.BName.compl_eqVal`: in a complete Boolean algebra, the complement of
+  {forward_lean}`⟦x = y⟧` is the join of the values $`w_x(i) \setminus [\![x_i \in y]\!]` and
+  $`w_y(j) \setminus [\![y_j \in x]\!]`.
+* {forward}`TauCeti.Forcing.BName.eqVal_self`, {forward}`TauCeti.Forcing.BName.eqVal_comm`,
+  {forward}`TauCeti.Forcing.BName.eqVal_trans`: reflexivity, symmetry and transitivity of equality.
+* {forward}`TauCeti.Forcing.BName.memVal_congr_left`,
+  {forward}`TauCeti.Forcing.BName.memVal_congr_right`: substitution of equals in either argument of
+  membership.
+* {forward}`TauCeti.Forcing.BName.eqVal_congr`, {forward}`TauCeti.Forcing.BName.memVal_congr`:
+  substitution of equals in both arguments of equality and of membership.
+* {forward}`TauCeti.Forcing.BName.le_eqVal_of_refinement`: splitting the weights of the children of
+  a name into families with the same suprema preserves the name up to Boolean equality.
 
 ## References
 
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
   Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1.
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 * Jesse Michael Han and Floris van Doorn, *A formal proof of the independence of the continuum
   hypothesis*, CPP 2020: the Flypitch project formalizes the same names, equality and membership
-  in Lean 3 as `bSet`, `bv_eq` and `mem`.
+  in Lean 3 as bSet, bv\_eq and mem.
 -/
 
 public section
@@ -68,11 +76,15 @@ universe v w
 
 namespace TauCeti.Forcing
 
-/-- Well-founded Boolean-weighted names with coefficients in `B`: a name `mk ι child weight` has
-the children `child i` for `i : ι`, and `weight i` is a lower bound for the truth value
-`memVal (child i) (mk ι child weight)` of the assertion that `child i` belongs to the name (see
-`weight_le_memVal_child`). That value can be larger, for instance when the same child also occurs
-at another index with a larger weight. -/
+/-- Well-founded Boolean-weighted names with coefficients in {lean}`B`: a name
+$`\operatorname{mk}(\iota, \operatorname{child}, \operatorname{weight})` has the children
+{forward_lean (ns := TauCeti.Forcing.BName)}`child i` for $`i : \iota`, and
+{forward_lean (ns := TauCeti.Forcing.BName)}`weight i` is a lower bound for the truth value
+$`\operatorname{memVal}(\operatorname{child}(i), \operatorname{mk}(\iota, \operatorname{child}, \operatorname{weight}))`
+of the assertion that {forward_lean (ns := TauCeti.Forcing.BName)}`child i` belongs to the name (see
+{forward (full := TauCeti.Forcing.BName.weight_le_memVal_child)}`weight_le_memVal_child`). That
+value can be larger, for instance when the same child also occurs at another index with a larger
+weight. -/
 inductive BName (B : Type v) : Type (max v (w + 1))
   | mk (ι : Type w) (child : ι → BName B) (weight : ι → B)
 
@@ -153,15 +165,15 @@ section Frame
 variable [Order.Frame B]
 
 /-- Boolean equality of names, by mutual inclusion:
-`⟦x = y⟧ = (⨅ i, wₓ i ⇨ ⨆ j, w_y j ⊓ ⟦xᵢ = y_j⟧) ⊓ (⨅ j, w_y j ⇨ ⨆ i, wₓ i ⊓ ⟦xᵢ = y_j⟧)`.
-In terms of membership this is `TauCeti.Forcing.BName.eqVal_eq_iInf_himp_memVal`. -/
+$`[\![x = y]\!] = \left(\bigwedge_i w_x(i) \Rightarrow \bigvee_j w_y(j) \sqcap [\![x_i = y_j]\!]\right) \sqcap \left(\bigwedge_j w_y(j) \Rightarrow \bigvee_i w_x(i) \sqcap [\![x_i = y_j]\!]\right)`.
+In terms of membership this is {forward}`TauCeti.Forcing.BName.eqVal_eq_iInf_himp_memVal`. -/
 def eqVal : BName.{v, w} B → BName.{v, w} B → B
   | mk _ cx wx, mk _ cy wy =>
       (⨅ i, wx i ⇨ ⨆ j, wy j ⊓ eqVal (cx i) (cy j)) ⊓
         (⨅ j, wy j ⇨ ⨆ i, wx i ⊓ eqVal (cx i) (cy j))
 
 /-- Boolean membership of names, the weighted join of equality with the children:
-`⟦x ∈ y⟧ = ⨆ j, w_y j ⊓ ⟦x = y_j⟧`. -/
+$`[\![x \in y]\!] = \bigvee_j w_y(j) \sqcap [\![x = y_j]\!]`. -/
 def memVal (x : BName.{v, w} B) : BName.{v, w} B → B
   | mk _ cy wy => ⨆ j, wy j ⊓ eqVal x (cy j)
 
@@ -191,8 +203,8 @@ theorem eqVal_comm (x y : BName.{v, w} B) : eqVal x y = eqVal y x := by
     simp only [eqVal_mk_mk, ih]
     exact inf_comm _ _
 
-/-- Boolean equality is mutual inclusion: `⟦x = y⟧` is the meet of the values `wₓ i ⇨ ⟦xᵢ ∈ y⟧`
-and `w_y j ⇨ ⟦y_j ∈ x⟧`. -/
+/-- Boolean equality is mutual inclusion: {lean}`⟦x = y⟧` is the meet of the values
+$`w_x(i) \Rightarrow [\![x_i \in y]\!]` and $`w_y(j) \Rightarrow [\![y_j \in x]\!]`. -/
 theorem eqVal_eq_iInf_himp_memVal (x y : BName.{v, w} B) :
     eqVal x y = (⨅ i, x.weight i ⇨ memVal (x.child i) y) ⊓
       ⨅ j, y.weight j ⇨ memVal (y.child j) x := by
@@ -204,7 +216,7 @@ theorem eqVal_eq_iInf_himp_memVal (x y : BName.{v, w} B) :
       refine congrArg _ (iInf_congr fun j ↦ ?_)
       simp only [eqVal_comm (cy j)]
 
-/-- A truth value lies below `⟦x = y⟧` exactly when, together with the weight of a child of
+/-- A truth value lies below {lean}`⟦x = y⟧` exactly when, together with the weight of a child of
 either name, it lies below the membership of that child in the other name. -/
 theorem le_eqVal_iff {x y : BName.{v, w} B} {b : B} :
     b ≤ eqVal x y ↔ (∀ i, b ⊓ x.weight i ≤ memVal (x.child i) y) ∧
@@ -216,8 +228,8 @@ theorem eqVal_eq_top_iff {x y : BName.{v, w} B} :
       ∀ j, y.weight j ≤ memVal (y.child j) x := by
   simp only [← top_le_iff, le_eqVal_iff, top_inf_eq]
 
-/-- Together with `⟦x = y⟧`, the weight of a child of `x` lies below the membership of that child
-in `y`. -/
+/-- Together with {lean}`⟦x = y⟧`, the weight of a child of {lean}`x` lies below the membership of
+that child in {lean}`y`. -/
 theorem eqVal_inf_weight_le_memVal (x y : BName.{v, w} B) (i : x.Index) :
     eqVal x y ⊓ x.weight i ≤ memVal (x.child i) y :=
   (le_eqVal_iff.1 le_rfl).1 i
@@ -232,13 +244,13 @@ theorem eqVal_self (x : BName.{v, w} B) : eqVal x x = ⊤ := by
       exact le_iSup_of_le i (by rw [ih, inf_top_eq])
     exact eqVal_eq_top_iff.2 ⟨h, h⟩
 
-/-- The weight of a child of `x` lies below the membership of that child in `x`. -/
+/-- The weight of a child of {lean}`x` lies below the membership of that child in {lean}`x`. -/
 theorem weight_le_memVal_child (x : BName.{v, w} B) (i : x.Index) :
     x.weight i ≤ memVal (x.child i) x := by
   simpa using eqVal_inf_weight_le_memVal x x i
 
-/-- Substitution of equals in the right argument of membership, for a name `u` through which
-equality is transitive along the children of `a` and `b`. -/
+/-- Substitution of equals in the right argument of membership, for a name {lean}`u` through which
+equality is transitive along the children of {lean}`a` and {lean}`b`. -/
 private theorem eqVal_inf_memVal_le_of_forall {u a b : BName.{v, w} B}
     (h : ∀ j k, eqVal u (a.child j) ⊓ eqVal (a.child j) (b.child k) ≤ eqVal u (b.child k)) :
     eqVal a b ⊓ memVal u a ≤ memVal u b := by
@@ -277,19 +289,21 @@ theorem eqVal_trans (x y z : BName.{v, w} B) : eqVal x y ⊓ eqVal y z ≤ eqVal
               eqVal_comm (z.child k) (cx i), inf_comm]
             exact ih i _ _
 
-/-- Membership respects equality in its left argument: `⟦x = y⟧ ⊓ ⟦x ∈ z⟧ ≤ ⟦y ∈ z⟧`. -/
+/-- Membership respects equality in its left argument:
+$`[\![x = y]\!] \sqcap [\![x \in z]\!] \le [\![y \in z]\!]`. -/
 theorem memVal_congr_left (x y z : BName.{v, w} B) : eqVal x y ⊓ memVal x z ≤ memVal y z := by
   rw [memVal_def, memVal_def, inf_iSup_eq]
   refine iSup_mono fun k ↦ ?_
   rw [inf_left_comm, eqVal_comm x y]
   exact inf_le_inf_left _ (eqVal_trans _ _ _)
 
-/-- Membership respects equality in its right argument: `⟦y = z⟧ ⊓ ⟦x ∈ y⟧ ≤ ⟦x ∈ z⟧`. -/
+/-- Membership respects equality in its right argument:
+$`[\![y = z]\!] \sqcap [\![x \in y]\!] \le [\![x \in z]\!]`. -/
 theorem memVal_congr_right (x y z : BName.{v, w} B) : eqVal y z ⊓ memVal x y ≤ memVal x z :=
   eqVal_inf_memVal_le_of_forall fun _ _ ↦ eqVal_trans _ _ _
 
 /-- Equality respects equality in both arguments:
-`⟦x = x'⟧ ⊓ ⟦y = y'⟧ ⊓ ⟦x = y⟧ ≤ ⟦x' = y'⟧`. -/
+$`[\![x = x']\!] \sqcap [\![y = y']\!] \sqcap [\![x = y]\!] \le [\![x' = y']\!]`. -/
 theorem eqVal_congr (x x' y y' : BName.{v, w} B) :
     eqVal x x' ⊓ eqVal y y' ⊓ eqVal x y ≤ eqVal x' y' :=
   calc eqVal x x' ⊓ eqVal y y' ⊓ eqVal x y
@@ -298,7 +312,7 @@ theorem eqVal_congr (x x' y y' : BName.{v, w} B) :
       _ ≤ eqVal x' y' := eqVal_trans _ _ _
 
 /-- Membership respects equality in both arguments:
-`⟦x = x'⟧ ⊓ ⟦y = y'⟧ ⊓ ⟦x ∈ y⟧ ≤ ⟦x' ∈ y'⟧`. -/
+$`[\![x = x']\!] \sqcap [\![y = y']\!] \sqcap [\![x \in y]\!] \le [\![x' \in y']\!]`. -/
 theorem memVal_congr (x x' y y' : BName.{v, w} B) :
     eqVal x x' ⊓ eqVal y y' ⊓ memVal x y ≤ memVal x' y' :=
   calc eqVal x x' ⊓ eqVal y y' ⊓ memVal x y
@@ -306,8 +320,8 @@ theorem memVal_congr (x x' y y' : BName.{v, w} B) :
       _ ≤ eqVal y y' ⊓ memVal x' y := inf_le_inf_left _ (memVal_congr_left _ _ _)
       _ ≤ memVal x' y' := memVal_congr_right _ _ _
 
-/-- Boolean equality is unchanged when both names are replaced by names with Boolean equality `⊤`
-to them. -/
+/-- Boolean equality is unchanged when both names are replaced by names with Boolean equality
+{lean}`(⊤ : B)` to them. -/
 theorem eqVal_eq_of_eqVal_eq_top {x x' y y' : BName.{v, w} B} (hx : eqVal x x' = ⊤)
     (hy : eqVal y y' = ⊤) : eqVal x y = eqVal x' y' := by
   have key {x x' y y' : BName.{v, w} B} (hx : eqVal x x' = ⊤) (hy : eqVal y y' = ⊤) :
@@ -316,7 +330,7 @@ theorem eqVal_eq_of_eqVal_eq_top {x x' y y' : BName.{v, w} B} (hx : eqVal x x' =
   exact le_antisymm (key hx hy) (key ((eqVal_comm _ _).trans hx) ((eqVal_comm _ _).trans hy))
 
 /-- Boolean membership is unchanged when both names are replaced by names with Boolean equality
-`⊤` to them. -/
+{lean}`(⊤ : B)` to them. -/
 theorem memVal_eq_of_eqVal_eq_top {x x' y y' : BName.{v, w} B} (hx : eqVal x x' = ⊤)
     (hy : eqVal y y' = ⊤) : memVal x y = memVal x' y' := by
   have key {x x' y y' : BName.{v, w} B} (hx : eqVal x x' = ⊤) (hy : eqVal y y' = ⊤) :
@@ -324,11 +338,12 @@ theorem memVal_eq_of_eqVal_eq_top {x x' y y' : BName.{v, w} B} (hx : eqVal x x' 
     simpa [hx, hy] using memVal_congr x x' y y'
   exact le_antisymm (key hx hy) (key ((eqVal_comm _ _).trans hx) ((eqVal_comm _ _).trans hy))
 
-/-- **Refinement.** Let `f` send each child of `y` to a child of `x` whose weight is at least its
-own, and to which it is Boolean-equal to at least `b`, in such a way that the weight of each child
-of `x` is covered by the weights of the children of `y` sent to it. Then `y` and `x` are
-Boolean-equal to at least `b`. With `b = ⊤`, a name is Boolean-equal to any name obtained by
-splitting the weight of each child into a family of smaller weights with the same supremum. -/
+/-- *Refinement.* Let {lean}`f` send each child of {lean}`y` to a child of {lean}`x` whose weight is
+at least its own, and to which it is Boolean-equal to at least {lean}`b`, in such a way that the
+weight of each child of {lean}`x` is covered by the weights of the children of {lean}`y` sent to it.
+Then {lean}`y` and {lean}`x` are Boolean-equal to at least {lean}`b`. With $`b = \top`, a name is
+Boolean-equal to any name obtained by splitting the weight of each child into a family of smaller
+weights with the same supremum. -/
 theorem le_eqVal_of_refinement {x y : BName.{v, w} B} {b : B} (f : y.Index → x.Index)
     (hchild : ∀ j, b ≤ eqVal (y.child j) (x.child (f j)))
     (hweight : ∀ j, y.weight j ≤ x.weight (f j))
@@ -347,9 +362,9 @@ theorem le_eqVal_of_refinement {x y : BName.{v, w} B} {b : B} (f : y.Index → x
 
 end Frame
 
-/-- In a complete Boolean algebra, the complement of `⟦x = y⟧` is the join of the values
-`wₓ i \ ⟦xᵢ ∈ y⟧` and `w_y j \ ⟦y_j ∈ x⟧`: two names fail to be equal to the extent that a child
-of one, with its weight, fails to belong to the other. -/
+/-- In a complete Boolean algebra, the complement of {lean}`⟦x = y⟧` is the join of the values
+$`w_x(i) \setminus [\![x_i \in y]\!]` and $`w_y(j) \setminus [\![y_j \in x]\!]`: two names fail to
+be equal to the extent that a child of one, with its weight, fails to belong to the other. -/
 theorem compl_eqVal [CompleteBooleanAlgebra B] (x y : BName.{v, w} B) :
     (eqVal x y)ᶜ = (⨆ i, x.weight i \ memVal (x.child i) y) ⊔
       ⨆ j, y.weight j \ memVal (y.child j) x := by

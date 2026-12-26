@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.SetTheory.Cardinal.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds below the first uncountable ordinal
 
-`TauCeti.BoundedRankOn ρ K` means that the ordinal-valued map `ρ` is strictly bounded below `ω₁`
-on `K`. Its negation is `TauCeti.UnboundedRankOn ρ K`. No invariance or isolation property of
-`ρ` is imposed. Boundedness is closed under subsets and countable unions, by regularity of `ω₁`.
-It therefore supplies a smallness predicate for selecting large back-and-forth classes.
+{forward_lean}`TauCeti.BoundedRankOn ρ K` means that the ordinal-valued map $`\rho` is strictly
+bounded below $`\omega_1` on $`K`. Its negation is {forward_lean}`TauCeti.UnboundedRankOn ρ K`. No
+invariance or isolation property of $`\rho` is imposed. Boundedness is closed under subsets and
+countable unions, by regularity of $`\omega_1`. It therefore supplies a smallness predicate for
+selecting large back-and-forth classes.
 -/
 
 public section
@@ -26,18 +30,19 @@ namespace TauCeti
 
 variable {X : Type*} {ρ : X → Ordinal.{o}} {A B : Set X}
 
-/-- The values of `ρ` on `K` have a strict bound below the first uncountable ordinal. -/
+/-- The values of {lean}`ρ` on {lean}`K` have a strict bound below the first uncountable ordinal. -/
 def BoundedRankOn (ρ : X → Ordinal.{o}) (K : Set X) : Prop :=
   ∃ β < ω₁, ∀ x ∈ K, ρ x < β
 
-/-- The values of `ρ` on `K` have no strict bound below the first uncountable ordinal. -/
+/-- The values of {lean}`ρ` on {lean}`K` have no strict bound below the first uncountable ordinal.
+-/
 def UnboundedRankOn (ρ : X → Ordinal.{o}) (K : Set X) : Prop :=
   ¬ BoundedRankOn ρ K
 
 /-- The defining bound for rank boundedness. -/
 theorem boundedRankOn_iff : BoundedRankOn ρ A ↔ ∃ β < ω₁, ∀ x ∈ A, ρ x < β := Iff.rfl
 
-/-- Unboundedness is the negation of boundedness below `ω₁`. -/
+/-- Unboundedness is the negation of boundedness below $`\omega_1`. -/
 theorem unboundedRankOn_iff_not_boundedRankOn : UnboundedRankOn ρ A ↔ ¬ BoundedRankOn ρ A :=
   Iff.rfl
 

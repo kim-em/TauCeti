@@ -8,29 +8,34 @@ module
 public import Mathlib.Algebra.Polynomial.Eval.Defs
 public import TauCeti.RingTheory.Valuation.Sum
 import Mathlib.Algebra.Polynomial.Eval.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted coefficient bounds for polynomial valuations
 
-Fix `x`, a scale `A` and a ratio `S`. Say that a polynomial `P` has *weight `a`* if
-`v (P.coeff k * x ^ k) * S ^ a ≤ A ^ a * S ^ k` for every `k`. This file records the generic
-weighted coefficient convolution bound `Valuation.map_coeff_mul_mul_pow_le_of_le` together with
-the weight-stability bounds for products, powers, evaluation, and composition of polynomials.
+Fix $`x`, a scale $`A` and a ratio $`S`. Say that a polynomial $`P` has _weight $`a`_ if
+$`v(\operatorname{coeff}(P, k) \cdot x^k) \cdot S^a \le A^a \cdot S^k` for every $`k`. This file
+records the generic weighted coefficient convolution bound
+{forward}`Valuation.map_coeff_mul_mul_pow_le_of_le` together with the weight-stability bounds for
+products, powers, evaluation, and composition of polynomials.
 
-These bounds evaluate truncated composites of power series at a point of a nonarchimedean field,
-for example the logarithm series after the exponential series in
-`TauCeti.NumberTheory.LocalField.ExpLog`.
-When `S ≤ 1`, a polynomial of weight `1` whose coefficients vanish below degree `M` satisfies
-`v (G.eval x) * S ≤ A * S ^ M`. Composition with `F` preserves weight `1` provided
-`v (F.coeff n) * A ^ n * S ≤ A * S ^ n` for every `n`.
+These bounds evaluate truncated composites of power series at a point of a nonarchimedean field, for
+example the logarithm series after the exponential series in
+{module -checked}`TauCeti.NumberTheory.LocalField.ExpLog`. When $`S \le 1`, a polynomial of weight
+$`1` whose coefficients vanish below degree $`M` satisfies
+$`v(\operatorname{eval}(x, G)) \cdot S \le A \cdot S^M`. Composition with $`F` preserves weight $`1`
+provided $`v(\operatorname{coeff}(F, n)) \cdot A^n \cdot S \le A \cdot S^n` for every $`n`.
 
 ## Main results
 
-* `Valuation.map_coeff_mul_mul_pow_le_of_le`: generic weighted convolution bound for products of
-  polynomials under a valuation `v : Valuation R Γ₀`.
-* `Valuation.map_coeff_mul_mul_pow_le`, `Valuation.map_coeff_pow_mul_pow_le`,
-  `Valuation.map_eval_mul_le`, `Valuation.map_coeff_comp_mul_pow_le`: weighted bounds on the
-  terms of products, powers, evaluation, and composites of polynomials at a point.
+* {forward}`Valuation.map_coeff_mul_mul_pow_le_of_le`: generic weighted convolution bound for
+  products of polynomials under a valuation $`v` of type {name}`Valuation` on $`R` with values in
+  $`\Gamma_0`.
+* {forward}`Valuation.map_coeff_mul_mul_pow_le`, {forward}`Valuation.map_coeff_pow_mul_pow_le`,
+  {forward}`Valuation.map_eval_mul_le`, {forward}`Valuation.map_coeff_comp_mul_pow_le`: weighted
+  bounds on the terms of products, powers, evaluation, and composites of polynomials at a point.
 -/
 
 public section
@@ -44,8 +49,9 @@ section Monoid
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀]
 
 /-- Weighted convolution bound for the coefficients of a product of polynomials: if
-`v (p.coeff i) * r ^ i * s₁ ≤ A₁ * S ^ i` and `v (q.coeff j) * r ^ j * s₂ ≤ A₂ * S ^ j`, then
-`v ((p * q).coeff k) * r ^ k * (s₁ * s₂) ≤ (A₁ * A₂) * S ^ k`. -/
+{lean}`∀ i, v (p.coeff i) * r ^ i * s₁ ≤ A₁ * S ^ i` and
+{lean}`∀ j, v (q.coeff j) * r ^ j * s₂ ≤ A₂ * S ^ j`, then
+{lean}`v ((p * q).coeff k) * r ^ k * (s₁ * s₂) ≤ (A₁ * A₂) * S ^ k`. -/
 theorem map_coeff_mul_mul_pow_le_of_le (v : Valuation R Γ₀) {p q : R[X]} {r s₁ s₂ A₁ A₂ S : Γ₀}
     (hp : ∀ i, v (p.coeff i) * r ^ i * s₁ ≤ A₁ * S ^ i)
     (hq : ∀ j, v (q.coeff j) * r ^ j * s₂ ≤ A₂ * S ^ j) (k : ℕ) :
@@ -75,7 +81,7 @@ theorem map_coeff_mul_mul_pow_le {P Q : R[X]} {a b : ℕ}
       (fun i ↦ by simpa only [map_mul, map_pow] using hP i)
       (fun j ↦ by simpa only [map_mul, map_pow] using hQ j) k
 
-/-- The `n`-th power of a polynomial of weight `1` has weight `n`. -/
+/-- The {lean}`n`-th power of a polynomial of weight $`1` has weight {lean}`n`. -/
 theorem map_coeff_pow_mul_pow_le {Q : R[X]} (hQ : ∀ k, v (Q.coeff k * x ^ k) * S ≤ A * S ^ k)
     (n k : ℕ) : v ((Q ^ n).coeff k * x ^ k) * S ^ n ≤ A ^ n * S ^ k := by
   induction n generalizing k with
@@ -87,8 +93,8 @@ theorem map_coeff_pow_mul_pow_le {Q : R[X]} (hQ : ∀ k, v (Q.coeff k * x ^ k) *
     rw [pow_succ]
     exact map_coeff_mul_mul_pow_le ih (by simpa using hQ) k
 
-/-- A polynomial of weight `1` whose coefficients vanish below degree `M` has
-`v (G.eval x) * S ≤ A * S ^ M`, provided `S ≤ 1`. -/
+/-- A polynomial of weight $`1` whose coefficients vanish below degree {lean}`M` has
+{lean}`v (G.eval x) * S ≤ A * S ^ M`, provided $`S \le 1`. -/
 theorem map_eval_mul_le {G : R[X]} {M : ℕ} (hS : S ≤ 1) (hG₀ : ∀ k < M, G.coeff k = 0)
     (hG : ∀ k, v (G.coeff k * x ^ k) * S ≤ A * S ^ k) : v (G.eval x) * S ≤ A * S ^ M := by
   rw [eval_eq_sum, Polynomial.sum_def]
@@ -97,8 +103,8 @@ theorem map_eval_mul_le {G : R[X]} {M : ℕ} (hS : S ≤ 1) (hG₀ : ∀ k < M, 
   · simp [hG₀ k hk]
   · exact (hG k).trans (mul_le_mul_right (pow_le_pow_right_of_le_one hS hk) A)
 
-/-- Composition with a polynomial `F` whose coefficients satisfy
-`v (F.coeff n) * A ^ n * S ≤ A * S ^ n` preserves weight `1`. -/
+/-- Composition with a polynomial {lean}`F` whose coefficients satisfy
+$`v(\operatorname{coeff}(F, n)) \cdot A^n \cdot S \le A \cdot S^n` preserves weight $`1`. -/
 theorem map_coeff_comp_mul_pow_le {F Q : R[X]}
     (hF : ∀ n, v (F.coeff n) * A ^ n * S ≤ A * S ^ n)
     (hQ : ∀ k, v (Q.coeff k * x ^ k) * S ≤ A * S ^ k) (k : ℕ) :

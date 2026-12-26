@@ -7,23 +7,29 @@ module
 
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.SetTheory.ZFC.PSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unions of pre-sets
 
-Facts about the union `⋃₀ x` of a pre-set `x` that complement Mathlib's `PSet.mem_sUnion`: its
-members are indexed by the pairs of a member of `x` and a member of that member, it contains each
-member of `x`, and it lies in any pre-set containing all members of `x`. The union of a family of
-pre-sets indexed by `ι` has at most `#ι * μ` members when each has at most `μ`, and fewer than a
-regular `κ` when `ι` and each member of the family have fewer than `κ`.
+Facts about the union $`\bigcup x` of a pre-set $`x` that complement Mathlib's
+{name}`PSet.mem_sUnion`: its members are indexed by the pairs of a member of $`x` and a member of
+that member, it contains each member of $`x`, and it lies in any pre-set containing all members of
+$`x`. The union of a family of pre-sets indexed by $`\iota` has at most $`\#\iota \cdot \mu` members
+when each has at most $`\mu`, and fewer than a regular $`\kappa` when $`\iota` and each member of
+the family have fewer than $`\kappa`.
 
 ## Main declarations
 
-* `PSet.sUnion_type`: the members of `⋃₀ x` are indexed by `Σ a, (x.Func a).Type`.
-* `PSet.func_subset_sUnion`: each member of `x` is a sub-pre-set of `⋃₀ x`.
-* `PSet.sUnion_subset`: `⋃₀ x ⊆ z` when every member of `x` is a sub-pre-set of `z`.
-* `PSet.lift_mk_sUnion_mk_le`, `PSet.lift_mk_sUnion_mk_lt`: cardinality bounds for the union of a
-  family of pre-sets.
+* {forward}`PSet.sUnion_type`: the members of $`\bigcup x` are indexed by
+  $`\Sigma_{a} \operatorname{Type}(\operatorname{Func}(x, a))`.
+* {forward}`PSet.func_subset_sUnion`: each member of $`x` is a sub-pre-set of $`\bigcup x`.
+* {forward}`PSet.sUnion_subset`: $`\bigcup x \subseteq z` when every member of $`x` is a sub-pre-set
+  of $`z`.
+* {forward}`PSet.lift_mk_sUnion_mk_le`, {forward}`PSet.lift_mk_sUnion_mk_lt`: cardinality bounds for
+  the union of a family of pre-sets.
 -/
 
 public section
@@ -34,22 +40,22 @@ open Cardinal
 
 namespace PSet
 
-/-- The members of the union `⋃₀ x` of a pre-set are indexed by the pairs of a member `x.Func a`
-of `x` and a member of `x.Func a`. -/
+/-- The members of the union {lean}`⋃₀ x` of a pre-set are indexed by the pairs of a member
+{lean}`x.Func` applied to $`a` of {lean}`x` and a member of {lean}`x.Func` applied to $`a`. -/
 theorem sUnion_type (x : PSet.{w}) : (⋃₀ x).Type = Σ a, (x.Func a).Type :=
   rfl
 
-/-- Each member of a pre-set `x` is a sub-pre-set of the union `⋃₀ x`. -/
+/-- Each member of a pre-set {lean}`x` is a sub-pre-set of the union {lean}`⋃₀ x`. -/
 theorem func_subset_sUnion (x : PSet.{w}) (a : x.Type) : x.Func a ⊆ ⋃₀ x :=
   fun b ↦ ⟨⟨a, b⟩, Equiv.refl _⟩
 
-/-- The union `⋃₀ x` of a pre-set `x` whose members are sub-pre-sets of `z` is a sub-pre-set of
-`z`. -/
+/-- The union {lean}`⋃₀ x` of a pre-set {lean}`x` whose members are sub-pre-sets of {lean}`z` is a
+sub-pre-set of {lean}`z`. -/
 theorem sUnion_subset {x z : PSet.{w}} (h : ∀ a, x.Func a ⊆ z) : ⋃₀ x ⊆ z :=
   fun ⟨a, b⟩ ↦ h a b
 
-/-- The union of a family of pre-sets indexed by `ι`, each with at most `μ` members, has at most
-`#ι * μ` members. -/
+/-- The union of a family of pre-sets indexed by {lean}`ι`, each with at most {lean}`μ` members, has
+at most {forward_lean}`#ι * μ` members. -/
 theorem lift_mk_sUnion_mk_le {ι : Type w} {y : ι → PSet.{w}} {μ : Cardinal.{max v w}}
     (h : ∀ i, lift.{v} #(y i).Type ≤ μ) : lift.{v} #(⋃₀ mk ι y).Type ≤ lift.{v} #ι * μ :=
   calc lift.{v} #(⋃₀ mk ι y).Type = sum fun i ↦ lift.{v} #(y i).Type := by
@@ -57,8 +63,8 @@ theorem lift_mk_sUnion_mk_le {ι : Type w} {y : ι → PSet.{w}} {μ : Cardinal.
     _ ≤ sum fun _ : ι ↦ μ := sum_le_sum _ _ h
     _ = lift.{v} #ι * μ := by rw [sum_const, lift_id'.{w, v}, lift_umax.{w, v}]
 
-/-- For a regular cardinal `κ`, the union of fewer than `κ` pre-sets, each with fewer than `κ`
-members, has fewer than `κ` members. -/
+/-- For a regular cardinal {lean}`κ`, the union of fewer than {lean}`κ` pre-sets, each with fewer
+than {lean}`κ` members, has fewer than {lean}`κ` members. -/
 theorem lift_mk_sUnion_mk_lt {ι : Type w} {y : ι → PSet.{w}} {κ : Cardinal.{max v w}}
     (hκ : κ.IsRegular) (hι : lift.{v} #ι < κ) (h : ∀ i, lift.{v} #(y i).Type < κ) :
     lift.{v} #(⋃₀ mk ι y).Type < κ := by

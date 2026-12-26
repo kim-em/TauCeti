@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Algebra.Field.Subfield.Defs
 public import Mathlib.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence subrings and subfields of a valuation
 
-Let `v` be a valuation on a ring `B` taking values in a nontrivial linearly ordered commutative
-monoid with zero `Γ₀`, and let `f, c : A →+* B` be ring homomorphisms with `v (c a) ≤ 1` for all
-`a : A`. Because `c` lands in the valuation subring `{b | v b ≤ 1}`, the condition
-`v (f a - c a) < 1` cuts out the locus where `f a` also has valuation `≤ 1` and agrees with `c a`
-modulo `{b | v b < 1}`.
+Let $`v` be a valuation on a ring $`B` taking values in a nontrivial linearly ordered commutative
+monoid with zero $`\Gamma_0`, and let $`f, c` (ring homomorphisms from $`A` to $`B`) be ring
+homomorphisms with $`v(c(a)) \le 1` for all $`a : A`. Because $`c` lands in the valuation subring
+$`\{b \mid v(b) \le 1\}`, the condition $`v(f(a) - c(a)) < 1` cuts out the locus where $`f(a)` also
+has valuation $`\le 1` and agrees with $`c(a)` modulo $`\{b \mid v(b) < 1\}`.
 
-This congruence locus forms a subring of `A`, and a subfield when `A` is a division ring `K`.
-Consequently, to show that `f` and `c` agree modulo `{b | v b < 1}` on a generated subring,
-subalgebra, or fraction field, it suffices to check `v (f x - c x) < 1` on generators.
+This congruence locus forms a subring of $`A`, and a subfield when $`A` is a division ring $`K`.
+Consequently, to show that $`f` and $`c` agree modulo $`\{b \mid v(b) < 1\}` on a generated subring,
+subalgebra, or fraction field, it suffices to check $`v(f(x) - c(x)) < 1` on generators.
 
 ## Main definitions
 
-* `Valuation.subLtOneSubring`: the subring `{a : A | v (f a - c a) < 1}` of `A`.
-* `Valuation.subLtOneSubfield`: the subfield `{a : K | v (f a - c a) < 1}` of a division ring `K`.
+* {forward}`Valuation.subLtOneSubring`: the subring $`\{a \in A \mid v(f(a) - c(a)) < 1\}` of $`A`.
+* {forward}`Valuation.subLtOneSubfield`: the subfield $`\{a \in K \mid v(f(a) - c(a)) < 1\}` of a
+  division ring $`K`.
 -/
 
 public section
@@ -37,8 +41,10 @@ section Subring
 
 variable {A : Type*} [Ring A]
 
-/-- **The congruence subring of two ring homomorphisms at a valuation**: for `f, c : A →+* B` with
-`v (c a) ≤ 1` for every `a`, the set `{a : A | v (f a - c a) < 1}` is a subring of `A`. -/
+/-- *The congruence subring of two ring homomorphisms at a valuation*: for $`f, c` (ring
+homomorphisms from $`A` to $`B`) with $`v(c(a)) \le 1` for every $`a`, the set
+{lean}`{a : A | v (f a - c a) < 1}` is a subring of {lean}`A`.
+-/
 def subLtOneSubring (v : Valuation B Γ₀) (f c : A →+* B) (hc : ∀ a, v (c a) ≤ 1) : Subring A where
   carrier := {a : A | v (f a - c a) < 1}
   mul_mem' {a b} ha hb := by
@@ -66,13 +72,14 @@ def subLtOneSubring (v : Valuation B Γ₀) (f c : A →+* B) (hc : ∀ a, v (c 
     simp only [Set.mem_ofPred_eq] at ha ⊢
     rwa [f.map_neg, c.map_neg, neg_sub_neg, v.map_sub_swap]
 
-/-- An element lies in `v.subLtOneSubring f c hc` if and only if `v (f a - c a) < 1`. -/
+/-- An element lies in {lean}`v.subLtOneSubring f c hc` if and only if {lean}`v (f a - c a) < 1`. -/
 @[simp]
 theorem mem_subLtOneSubring {v : Valuation B Γ₀} {f c : A →+* B} {hc : ∀ a, v (c a) ≤ 1} {a : A} :
     a ∈ v.subLtOneSubring f c hc ↔ v (f a - c a) < 1 :=
   Iff.rfl
 
-/-- The underlying set of `v.subLtOneSubring f c hc` is `{a : A | v (f a - c a) < 1}`. -/
+/-- The underlying set of {lean}`v.subLtOneSubring f c hc` is {lean}`{a : A | v (f a - c a) < 1}`.
+-/
 @[simp]
 theorem coe_subLtOneSubring (v : Valuation B Γ₀) (f c : A →+* B) (hc : ∀ a, v (c a) ≤ 1) :
     (v.subLtOneSubring f c hc : Set A) = {a : A | v (f a - c a) < 1} :=
@@ -84,9 +91,10 @@ section Subfield
 
 variable {K : Type*} [DivisionRing K]
 
-/-- **The congruence subfield of two ring homomorphisms out of a division ring**: for
-`f, c : K →+* B` with `v (c a) ≤ 1` for every `a`, `{a : K | v (f a - c a) < 1}` is a subfield of
-`K`. -/
+/-- *The congruence subfield of two ring homomorphisms out of a division ring*: for $`f, c` :
+{lean}`K →+* B` with $`v(c(a)) \le 1` for every $`a`, {lean}`{a : K | v (f a - c a) < 1}` is a
+subfield of {lean}`K`.
+-/
 def subLtOneSubfield (v : Valuation B Γ₀) (f c : K →+* B) (hc : ∀ a, v (c a) ≤ 1) : Subfield K :=
   { v.subLtOneSubring f c hc with
     inv_mem' := fun {a} ha ↦ by
@@ -112,19 +120,22 @@ def subLtOneSubfield (v : Valuation B Γ₀) (f c : K →+* B) (hc : ∀ a, v (c
       rw [hinv, map_mul, map_mul, hvfa_inv, one_mul, v.map_sub_swap]
       exact (mul_le_of_le_one_right' (hc a⁻¹)).trans_lt ha }
 
-/-- An element lies in `v.subLtOneSubfield f c hc` if and only if `v (f a - c a) < 1`. -/
+/-- An element lies in {lean}`v.subLtOneSubfield f c hc` if and only if {lean}`v (f a - c a) < 1`.
+-/
 @[simp]
 theorem mem_subLtOneSubfield {v : Valuation B Γ₀} {f c : K →+* B} {hc : ∀ a, v (c a) ≤ 1} {a : K} :
     a ∈ v.subLtOneSubfield f c hc ↔ v (f a - c a) < 1 :=
   Iff.rfl
 
-/-- The underlying set of `v.subLtOneSubfield f c hc` is `{a : K | v (f a - c a) < 1}`. -/
+/-- The underlying set of {lean}`v.subLtOneSubfield f c hc` is {lean}`{a : K | v (f a - c a) < 1}`.
+-/
 @[simp]
 theorem coe_subLtOneSubfield (v : Valuation B Γ₀) (f c : K →+* B) (hc : ∀ a, v (c a) ≤ 1) :
     (v.subLtOneSubfield f c hc : Set K) = {a : K | v (f a - c a) < 1} :=
   Set.ext fun _ ↦ mem_subLtOneSubfield
 
-/-- The underlying subring of `v.subLtOneSubfield f c hc` is `v.subLtOneSubring f c hc`. -/
+/-- The underlying subring of {lean}`v.subLtOneSubfield f c hc` is {lean}`v.subLtOneSubring f c hc`.
+-/
 @[simp]
 theorem toSubring_subLtOneSubfield (v : Valuation B Γ₀) (f c : K →+* B) (hc : ∀ a, v (c a) ≤ 1) :
     (v.subLtOneSubfield f c hc).toSubring = v.subLtOneSubring f c hc :=

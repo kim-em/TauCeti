@@ -11,41 +11,48 @@ import Mathlib.Analysis.CStarAlgebra.Matrix
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.LinearAlgebra.Matrix.Control.Isotropic
 import TauCeti.LinearAlgebra.Matrix.QuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The MAP estimator of a linear Gaussian inverse problem
 
-For an observation `y = G u + η` with Gaussian noise `η ∼ N(0, Γ)` and positive definite `Γ`,
-the negative log-likelihood is, up to an additive constant in `u`, the *Gaussian potential*
-`Φ(u; y) = ½ ⟪y - G u, Γ⁻¹ (y - G u)⟫`. With a linear observation map `A` and a Gaussian prior
-`N(0, C)`, for positive definite `C` and `Γ`, the negative log-density of the posterior with
-respect to Lebesgue measure is, up to an additive constant in `u`, the generalized Tikhonov
-functional `½ ⟪y - A u, Γ⁻¹ (y - A u)⟫ + ½ ⟪u, C⁻¹ u⟫`.
-It has exactly one minimizer, the maximum a posteriori estimator,
-and this is `K y` with the Kalman gain `K = C Aᵀ (A C Aᵀ + Γ)⁻¹`: the minimizer solves
-`(C⁻¹ + Aᵀ Γ⁻¹ A) u = Aᵀ Γ⁻¹ y`, and the information form of the measurement update rewrites
-`(C⁻¹ + Aᵀ Γ⁻¹ A)⁻¹ Aᵀ Γ⁻¹` as the gain. For isotropic covariances `C = c I` and `Γ = γ I` with
-`c > 0` and `γ > 0`, the Kalman gain is the Tikhonov operator of `A` with parameter `γ / c`.
+For an observation $`y = G u + \eta` with Gaussian noise $`\eta \sim N(0, \Gamma)` and positive
+definite $`\Gamma`, the negative log-likelihood is, up to an additive constant in $`u`, the
+_Gaussian potential_ $`\Phi(u; y) = \frac{1}{2} \langle y - G u, \Gamma^{-1} (y - G u) \rangle`.
+With a linear observation map $`A` and a Gaussian prior $`N(0, C)`, for positive definite $`C` and
+$`\Gamma`, the negative log-density of the posterior with respect to Lebesgue measure is, up to an
+additive constant in $`u`, the generalized Tikhonov functional
+$`\frac{1}{2} \langle y - A u, \Gamma^{-1} (y - A u) \rangle + \frac{1}{2} \langle u, C^{-1} u \rangle`.
+It has exactly one minimizer, the maximum a posteriori estimator, and this is $`K y` with the Kalman
+gain $`K = C A^T (A C A^T + \Gamma)^{-1}`: the minimizer solves
+$`(C^{-1} + A^T \Gamma^{-1} A) u = A^T \Gamma^{-1} y`, and the information form of the measurement
+update rewrites $`(C^{-1} + A^T \Gamma^{-1} A)^{-1} A^T \Gamma^{-1}` as the gain. For isotropic
+covariances $`C = c I` and $`\Gamma = \gamma I` with $`c > 0` and $`\gamma > 0`, the Kalman gain is
+the Tikhonov operator of $`A` with parameter $`\gamma / c`.
 
 ## Main definitions
 
-* `TauCeti.gaussianPotential Γ G u y`: the Gaussian potential `½ ⟪y - G u, Γ⁻¹ (y - G u)⟫`.
+* {forward}`TauCeti.gaussianPotential` of $`\Gamma`, $`G`, $`u` and $`y`: the Gaussian potential
+  $`\frac{1}{2} \langle y - G u, \Gamma^{-1} (y - G u) \rangle`.
 
 ## Main results
 
-* `TauCeti.gaussianPotential_eq_dotProduct`, `TauCeti.gaussianPotential_nonneg`,
-  `TauCeti.gaussianPotential_apply_self`: the potential as a quadratic form of the matrix `Γ⁻¹`,
-  its sign and its value at exact data.
-* `TauCeti.minimizer_generalizedTikhonov_iff`: `u` minimizes the generalized Tikhonov functional
-  exactly when `u = K y`.
-* `TauCeti.kalmanGain_smul_one_eq_tikhonov`: for `C = c I` and `Γ = γ I` with `c ≠ 0` and
-  `γ ≠ 0`, the Kalman gain is `TauCeti.tikhonov A (γ / c)`.
+* {forward}`TauCeti.gaussianPotential_eq_dotProduct`, {forward}`TauCeti.gaussianPotential_nonneg`,
+  {forward}`TauCeti.gaussianPotential_apply_self`: the potential as a quadratic form of the matrix
+  $`\Gamma^{-1}`, its sign and its value at exact data.
+* {forward}`TauCeti.minimizer_generalizedTikhonov_iff`: $`u` minimizes the generalized Tikhonov
+  functional exactly when $`u = K y`.
+* {forward}`TauCeti.kalmanGain_smul_one_eq_tikhonov`: for $`C = c I` and $`\Gamma = \gamma I` with
+  $`c \ne 0` and $`\gamma \ne 0`, the Kalman gain is the Tikhonov operator
+  $`\operatorname{tikhonov}(A, \gamma / c)`.
 
 ## References
 
-* A. M. Stuart, Inverse problems: a Bayesian perspective, *Acta Numerica* 19 (2010), 451–559,
+* A. M. Stuart, Inverse problems: a Bayesian perspective, _Acta Numerica_ 19 (2010), 451–559,
   (2.12), p. 460, and Theorem 2.4, (2.17a), p. 464.
-* K. Law, A. Stuart and K. Zygalakis, *Data Assimilation: A Mathematical Introduction*, Texts in
+* K. Law, A. Stuart and K. Zygalakis, _Data Assimilation: A Mathematical Introduction_, Texts in
   Applied Mathematics 62, Springer, 2015, §3.3, p. 65.
 -/
 
@@ -60,8 +67,9 @@ namespace TauCeti
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
 
-/-- **The Gaussian potential** `Φ(u; y) = ½ ⟪y - G u, Γ⁻¹ (y - G u)⟫` of an observation map `G`
-and a noise covariance `Γ`. -/
+/-- *The Gaussian potential*
+$`\Phi(u; y) = \frac{1}{2} \langle y - G u, \Gamma^{-1} (y - G u) \rangle` of an observation map
+{lean}`G` and a noise covariance {lean}`Γ`. -/
 def gaussianPotential {X : Type*} (Γ : Matrix κ κ ℝ) (G : X → EuclideanSpace ℝ κ) (u : X)
     (y : EuclideanSpace ℝ κ) : ℝ :=
   ⟪y - G u, (Γ⁻¹).toEuclideanLin (y - G u)⟫ / 2
@@ -71,25 +79,26 @@ section GaussianPotential
 variable {X : Type*} (Γ : Matrix κ κ ℝ) (G : X → EuclideanSpace ℝ κ) (u : X)
   (y : EuclideanSpace ℝ κ)
 
-/-- The defining formula of `TauCeti.gaussianPotential`. -/
+/-- The defining formula of {name}`TauCeti.gaussianPotential`. -/
 theorem gaussianPotential_def :
     gaussianPotential Γ G u y = ⟪y - G u, (Γ⁻¹).toEuclideanLin (y - G u)⟫ / 2 :=
   (rfl)
 
-/-- The Gaussian potential as the quadratic form of the matrix `Γ⁻¹` at the residual `y - G u`. -/
+/-- The Gaussian potential as the quadratic form of the matrix $`\Gamma^{-1}` at the residual
+{lean}`y - G u`. -/
 theorem gaussianPotential_eq_dotProduct :
     gaussianPotential Γ G u y = ofLp (y - G u) ⬝ᵥ Γ⁻¹ *ᵥ ofLp (y - G u) / 2 := by
   rw [gaussianPotential_def, EuclideanSpace.inner_eq_star_dotProduct, star_trivial,
     dotProduct_comm, Matrix.ofLp_toLpLin]
 
-/-- The Gaussian potential vanishes at exact data `y = G u`. -/
+/-- The Gaussian potential vanishes at exact data $`y = G u`. -/
 @[simp]
 theorem gaussianPotential_apply_self : gaussianPotential Γ G u (G u) = 0 := by
   simp [gaussianPotential_def]
 
 variable {Γ} in
 /-- The Gaussian potential of a positive semidefinite noise covariance is nonnegative. For a
-singular `Γ` the matrix inverse `Γ⁻¹` is `0` and the potential vanishes. -/
+singular {lean}`Γ` the matrix inverse $`\Gamma^{-1}` is $`0` and the potential vanishes. -/
 theorem gaussianPotential_nonneg (hΓ : Γ.PosSemidef) : 0 ≤ gaussianPotential Γ G u y := by
   rw [gaussianPotential_eq_dotProduct]
   have h := hΓ.inv.dotProduct_mulVec_nonneg (ofLp (y - G u))
@@ -102,9 +111,10 @@ section MAP
 
 variable [DecidableEq ι]
 
-/-- **The MAP estimator of a linear Gaussian problem.** For positive definite `C` and `Γ`, the
-generalized Tikhonov functional `½ ⟪y - A u, Γ⁻¹ (y - A u)⟫ + ½ ⟪u, C⁻¹ u⟫` has exactly one
-minimizer, `K y` with `K` the Kalman gain `C Aᵀ (A C Aᵀ + Γ)⁻¹`. -/
+/-- *The MAP estimator of a linear Gaussian problem.* For positive definite {lean}`C` and {lean}`Γ`,
+the generalized Tikhonov functional
+$`\frac{1}{2} \langle y - A u, \Gamma^{-1} (y - A u) \rangle + \frac{1}{2} \langle u, C^{-1} u \rangle`
+has exactly one minimizer, $`K y` with $`K` the Kalman gain $`C A^T (A C A^T + \Gamma)^{-1}`. -/
 theorem minimizer_generalizedTikhonov_iff (A : Matrix κ ι ℝ) (Γ : Matrix κ κ ℝ) (hΓ : Γ.PosDef)
     (C : Matrix ι ι ℝ) (hC : C.PosDef) (y : EuclideanSpace ℝ κ) (u : EuclideanSpace ℝ ι) :
     (∀ v, gaussianPotential Γ A.toEuclideanLin u y + ⟪u, (C⁻¹).toEuclideanLin u⟫ / 2 ≤
@@ -140,10 +150,11 @@ section Tikhonov
 
 variable [DecidableEq ι]
 
-/-- **The Kalman gain of isotropic covariances is a Tikhonov operator.** For `C = c I` and
-`Γ = γ I` with `c ≠ 0` and `γ ≠ 0`, the Kalman gain `c Aᵀ (c A Aᵀ + γ I)⁻¹` is the Tikhonov
-operator `((γ / c) I + Aᵀ A)⁻¹ Aᵀ` of `A` with parameter `γ / c`. When `-γ / c` is an eigenvalue
-of `Aᵀ A` neither inverse exists and both sides are `0`. -/
+/-- *The Kalman gain of isotropic covariances is a Tikhonov operator.* For $`C = c I` and
+$`\Gamma = \gamma I` with $`c \ne 0` and $`\gamma \ne 0`, the Kalman gain
+$`c A^T (c A A^T + \gamma I)^{-1}` is the Tikhonov operator $`((\gamma / c) I + A^T A)^{-1} A^T` of
+{lean}`A` with parameter $`\gamma / c`. When $`-\gamma / c` is an eigenvalue of $`A^T A` neither
+inverse exists and both sides are $`0`. -/
 theorem kalmanGain_smul_one_eq_tikhonov (A : Matrix κ ι ℝ) {c γ : ℝ} (hc : c ≠ 0) (hγ : γ ≠ 0) :
     LinearMap.toContinuousLinearMap
         (kalmanGain A (γ • (1 : Matrix κ κ ℝ)) (c • (1 : Matrix ι ι ℝ))).toEuclideanLin =

@@ -16,28 +16,32 @@ import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
 import TauCeti.RingTheory.Valuation.Center
 import TauCeti.RingTheory.Valuation.LocalizationAtCenter
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Valuation subrings of fields of characteristic zero, over `ℚ`
+# Valuation subrings of fields of characteristic zero, over $`\mathbb{Q}`
 
-A valuation subring `A` of a field `L` contains the image of `ℤ`, so it has a prime centre on `ℤ`
-(Tau Ceti's `Valuation.centerIdeal`). This file records two consequences used to compare valuation
-subrings of algebraic extensions of `ℚ` with places.
+A valuation subring $`A` of a field $`L` contains the image of $`\mathbb{Z}`, so it has a prime
+centre on $`\mathbb{Z}` (Tau Ceti's {name}`Valuation.centerIdeal`). This file records two
+consequences used to compare valuation subrings of algebraic extensions of $`\mathbb{Q}` with
+places.
 
-* If `L` is algebraic over `ℚ` and `A ≠ L`, the centre is nonzero, so some prime number `p` is a
-  nonunit of `A` (`ValuationSubring.exists_prime_natCast_mem_nonunits`): if every nonzero integer
-  were a unit of `A`, then `A` would contain every element of `L`, since a nonzero integer multiple
-  of an algebraic element is integral over `ℤ`.
-* Two valuation subrings of `L` having the same prime number `p` among their nonunits meet `ℚ` in
-  the same valuation subring, the localization of `ℤ` at `p`
-  (`ValuationSubring.comap_algebraMap_rat_eq_of_natCast_mem_nonunits`).
+* If $`L` is algebraic over $`\mathbb{Q}` and $`A \ne L`, the centre is nonzero, so some prime
+  number $`p` is a nonunit of $`A` ({forward}`ValuationSubring.exists_prime_natCast_mem_nonunits`):
+  if every nonzero integer were a unit of $`A`, then $`A` would contain every element of $`L`, since
+  a nonzero integer multiple of an algebraic element is integral over $`\mathbb{Z}`.
+* Two valuation subrings of $`L` having the same prime number $`p` among their nonunits meet
+  $`\mathbb{Q}` in the same valuation subring, the localization of $`\mathbb{Z}` at $`p`
+  ({forward}`ValuationSubring.comap_algebraMap_rat_eq_of_natCast_mem_nonunits`).
 
 ## Main results
 
-* `ValuationSubring.exists_prime_natCast_mem_nonunits`: a proper valuation subring of a field
-  algebraic over `ℚ` has a prime number among its nonunits.
-* `ValuationSubring.comap_algebraMap_rat_eq_of_natCast_mem_nonunits`: valuation subrings with a
-  common prime nonunit have the same restriction to `ℚ`.
+* {forward}`ValuationSubring.exists_prime_natCast_mem_nonunits`: a proper valuation subring of a
+  field algebraic over $`\mathbb{Q}` has a prime number among its nonunits.
+* {forward}`ValuationSubring.comap_algebraMap_rat_eq_of_natCast_mem_nonunits`: valuation subrings
+  with a common prime nonunit have the same restriction to $`\mathbb{Q}`.
 -/
 
 public section
@@ -50,7 +54,7 @@ private theorem valuation_intCast_le_one (A : ValuationSubring L) (n : ℤ) :
     A.valuation (algebraMap ℤ L n) ≤ 1 :=
   (A.valuation_le_one_iff _).mpr (by simp)
 
-/-- The prime ideal of `ℤ` at which a valuation subring of `L` is centred. -/
+/-- The prime ideal of $`\mathbb{Z}` at which a valuation subring of {lean}`L` is centred. -/
 private noncomputable abbrev intCenter (A : ValuationSubring L) : Ideal ℤ :=
   A.valuation.centerIdeal ℤ (valuation_intCast_le_one A)
 
@@ -61,7 +65,7 @@ private theorem natCast_mem_intCenter_iff (A : ValuationSubring L) (p : ℕ) :
     (p : ℤ) ∈ intCenter A ↔ (p : L) ∈ A.nonunits := by
   rw [Valuation.mem_centerIdeal, ← mem_nonunits_iff, map_natCast]
 
-/-- Two prime ideals of `ℤ` containing the same prime number are equal. -/
+/-- Two prime ideals of $`\mathbb{Z}` containing the same prime number are equal. -/
 private theorem intCenter_eq_of_mem {A A' : ValuationSubring L} {p : ℕ} (hp : p.Prime)
     (h : (p : ℤ) ∈ intCenter A) (h' : (p : ℤ) ∈ intCenter A') : intCenter A = intCenter A' := by
   have hmax := PrincipalIdealRing.isMaximal_of_irreducible
@@ -71,8 +75,8 @@ private theorem intCenter_eq_of_mem {A A' : ValuationSubring L} {p : ℕ} (hp : 
 
 variable [CharZero L]
 
-/-- A valuation subring of a field algebraic over `ℚ` other than the whole field has a prime
-number among its nonunits. -/
+/-- A valuation subring of a field algebraic over $`\mathbb{Q}` other than the whole field has a
+prime number among its nonunits. -/
 theorem exists_prime_natCast_mem_nonunits [Algebra.IsAlgebraic ℚ L] {A : ValuationSubring L}
     (hA : A ≠ ⊤) : ∃ p : ℕ, p.Prime ∧ (p : L) ∈ A.nonunits := by
   have hne : intCenter A ≠ ⊥ := by
@@ -100,8 +104,8 @@ theorem exists_prime_natCast_mem_nonunits [Algebra.IsAlgebraic ℚ L] {A : Valua
   · exact hx
   · exact (intCenter A).neg_mem hx
 
-/-- Two valuation subrings of `L` with the same centre on `ℤ` meet `ℚ` in the same valuation
-subring. -/
+/-- Two valuation subrings of {lean}`L` with the same centre on $`\mathbb{Z}` meet $`\mathbb{Q}` in
+the same valuation subring. -/
 private theorem comap_eq_of_intCenter_eq {A A' : ValuationSubring L}
     (h : intCenter A = intCenter A') :
     A.comap (algebraMap ℚ L) = A'.comap (algebraMap ℚ L) := by
@@ -110,9 +114,9 @@ private theorem comap_eq_of_intCenter_eq {A A' : ValuationSubring L}
   have := isPrime_intCenter A
   exact (hc A).eq (h ▸ hc A')
 
-/-- **Valuation subrings with a common prime nonunit agree on `ℚ`.** Two valuation subrings of a
-field of characteristic zero having the same prime number `p` among their nonunits meet `ℚ` in the
-same valuation subring. -/
+/-- *Valuation subrings with a common prime nonunit agree on $`\mathbb{Q}`.* Two valuation subrings
+of a field of characteristic zero having the same prime number {lean}`p` among their nonunits meet
+$`\mathbb{Q}` in the same valuation subring. -/
 theorem comap_algebraMap_rat_eq_of_natCast_mem_nonunits {A A' : ValuationSubring L} {p : ℕ}
     (hp : p.Prime) (h : (p : L) ∈ A.nonunits) (h' : (p : L) ∈ A'.nonunits) :
     A.comap (algebraMap ℚ L) = A'.comap (algebraMap ℚ L) :=

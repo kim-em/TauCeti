@@ -15,94 +15,116 @@ import Mathlib.LinearAlgebra.PiTensorProduct.Finite
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.RingTheory.TensorProduct.Pi
 import TauCeti.RingTheory.Etale.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frame algebra of ordered tuples of distinct points
 
-Let `S` be an essentially finite type, formally unramified `R`-algebra and `ι` a finite type.
-The diagonal of `Spec S` is open and closed in `Spec (S ⊗[R] S)`, cut out by Mathlib's idempotent
-`Algebra.FormallyUnramified.elem R S`. Pulling it back along the projection to the factors `i`
-and `j` of the tensor power `⨂[R] _ : ι, S` gives an idempotent `δᵢⱼ`
-(`TauCeti.Algebra.tensorPowDiagonal`) cutting out the locus where the points `i` and `j` agree.
-The product `ε = ∏_{i ≠ j} (1 - δᵢⱼ)` (`TauCeti.Algebra.distinctIdempotent`) cuts out the open
-and closed locus of `ι`-tuples of pairwise distinct points, and the *frame algebra*
+Let $`S` be an essentially finite type, formally unramified $`R`-algebra and $`\iota` a finite type.
+The diagonal of $`\operatorname{Spec} S` is open and closed in
+$`\operatorname{Spec} (S \otimes_{R} S)`, cut out by Mathlib's idempotent
+{name}`Algebra.FormallyUnramified.elem` of $`R` and $`S`. Pulling it back along the projection to
+the factors $`i` and $`j` of the tensor power $`\bigotimes_{R}^{\iota} S` gives an idempotent
+$`\delta_{ij}` ({forward}`TauCeti.Algebra.tensorPowDiagonal`) cutting out the locus where the points
+$`i` and $`j` agree. The product $`\varepsilon = \prod_{i \ne j} (1 - \delta_{ij})`
+({forward}`TauCeti.Algebra.distinctIdempotent`) cuts out the open and closed locus of
+$`\iota`-tuples of pairwise distinct points, and the _frame algebra_
 
-  `TauCeti.Algebra.FrameAlgebra R S ι = (⨂[R] _ : ι, S) ⧸ (1 - ε) ≅ ε · (⨂[R] _ : ι, S)`
+  $`\operatorname{FrameAlgebra}(R, S, \iota) = \left(\bigotimes_{R}^{\iota} S\right) / (1 - \varepsilon) \cong \varepsilon \cdot \left(\bigotimes_{R}^{\iota} S\right)`
 
-is its ring of functions. The permutations of `ι` act on it by permuting the tensor factors.
+is its ring of functions. The permutations of $`\iota` act on it by permuting the tensor factors.
 
-The `ι` tensor factor inclusions induce canonical `R`-algebra maps
-`TauCeti.Algebra.FrameAlgebra.singleAlgHom R S i : S →ₐ[R] FrameAlgebra R S ι` representing the
-tautological `ι`-tuple of pairwise disjoint sections over `Spec (FrameAlgebra R S ι)`. Over
-`P = FrameAlgebra R S ι`, they assemble into the *universal frame*
-`TauCeti.Algebra.FrameAlgebra.universalFrame R S ι : P ⊗[R] S →ₐ[P] (ι → P)` sending `p ⊗ s` to
-`i ↦ p * singleAlgHom R S i s`.
+The $`\iota` tensor factor inclusions induce canonical $`R`-algebra maps
+$`\operatorname{singleAlgHom}(R, S, i)`, an $`R`-algebra map from $`S` to
+$`\operatorname{FrameAlgebra}(R, S, \iota)`, representing the tautological $`\iota`-tuple of
+pairwise disjoint sections over $`\operatorname{Spec}(\operatorname{FrameAlgebra}(R, S, \iota))`.
+Over $`P = \operatorname{FrameAlgebra}(R, S, \iota)`, they assemble into the _universal frame_
+$`\operatorname{universalFrame}(R, S, \iota)`, a $`P`-algebra map from $`P \otimes_{R} S` to
+$`\iota \to P`, sending $`p \otimes s` to
+$`i \mapsto p \cdot \operatorname{singleAlgHom}(R, S, i, s)`.
 
-For a split algebra `S = κ → R` the points are the elements of `κ`, and the frame algebra is the
-algebra of functions on the embeddings `ι ↪ κ`, with `σ` acting by precomposition with `σ`
-(`TauCeti.Algebra.FrameAlgebra.piEquiv`). For `κ = ι` it is the function algebra on `Perm ι`
-with right translation, the trivial `Perm ι`-torsor (`TauCeti.Algebra.FrameAlgebra.permEquiv`),
-and its universal frame is an isomorphism (`TauCeti.Algebra.FrameAlgebra.universalFramePiEquiv`).
+For a split algebra $`S = \kappa \to R` the points are the elements of $`\kappa`, and the frame
+algebra is the algebra of functions on the embeddings $`\iota \hookrightarrow \kappa`, with
+$`\sigma` acting by precomposition with $`\sigma` ({forward}`TauCeti.Algebra.FrameAlgebra.piEquiv`).
+For $`\kappa = \iota` it is the function algebra on {forward_lean}`Equiv.Perm ι` with right
+translation, the trivial {forward_lean}`Equiv.Perm ι`-torsor
+({forward}`TauCeti.Algebra.FrameAlgebra.permEquiv`), and its universal frame is an isomorphism
+({forward}`TauCeti.Algebra.FrameAlgebra.universalFramePiEquiv`).
 
-Forming frame algebras commutes with base change: for an `R`-algebra `T`, the frame algebra of
-`T ⊗[R] S` over `T` is `T ⊗[R] FrameAlgebra R S ι`, compatibly with the permutation actions
-(`TauCeti.Algebra.FrameAlgebra.baseChangeEquiv`) and with the universal frame. It is also
-functorial in isomorphisms of `S` (`TauCeti.Algebra.FrameAlgebra.congr`). Both rest on the
-transport of the idempotents `δᵢⱼ` and `ε` along maps whose image spans the target, such as
-`S → T ⊗[R] S`. Consequently, whenever `S` becomes isomorphic to `ι → T` after a faithfully flat
-base change `R → T`, the universal frame `P ⊗[R] S →ₐ[P] (ι → P)` is an isomorphism
-(`TauCeti.Algebra.FrameAlgebra.universalFrameEquivOfAlgEquivPi`).
+Forming frame algebras commutes with base change: for an $`R`-algebra $`T`, the frame algebra of
+$`T \otimes_{R} S` over $`T` is $`T \otimes_{R} \operatorname{FrameAlgebra}(R, S, \iota)`,
+compatibly with the permutation actions ({forward}`TauCeti.Algebra.FrameAlgebra.baseChangeEquiv`)
+and with the universal frame. It is also functorial in isomorphisms of $`S`
+({forward}`TauCeti.Algebra.FrameAlgebra.congr`). Both rest on the transport of the idempotents
+$`\delta_{ij}` and $`\varepsilon` along maps whose image spans the target, such as
+$`S \to T \otimes_{R} S`. Consequently, whenever $`S` becomes isomorphic to $`\iota \to T` after a
+faithfully flat base change $`R \to T`, the universal frame from $`P \otimes_{R} S` to
+$`\iota \to P` (as $`P`-algebras) is an isomorphism
+({forward}`TauCeti.Algebra.FrameAlgebra.universalFrameEquivOfAlgEquivPi`).
 
-For `S` finite étale of constant rank `n` and `ι = Fin n`, the frame algebra is a finite étale
-`Perm (Fin n)`-torsor over `R` splitting `S`, the ring-theoretic Galois closure of `S`.
+For $`S` finite étale of constant rank $`n` and {forward_lean}`ι = Fin n`, the frame algebra is a
+finite étale {forward_lean}`Equiv.Perm (Fin n)`-torsor over $`R` splitting $`S`, the ring-theoretic
+Galois closure of $`S`.
 
 ## Main definitions
 
-* `TauCeti.Algebra.tensorPowDiagonal R S i j`: the idempotent `δᵢⱼ` of `⨂[R] _ : ι, S`.
-* `TauCeti.Algebra.distinctIdempotent R S ι`: the idempotent `ε = ∏_{i ≠ j} (1 - δᵢⱼ)`.
-* `TauCeti.Algebra.FrameAlgebra R S ι`: the frame algebra, with its action of `Equiv.Perm ι`.
-* `TauCeti.Algebra.FrameAlgebra.singleAlgHom R S i`: the `i`-th canonical section
-  `S →ₐ[R] FrameAlgebra R S ι`.
-* `TauCeti.Algebra.FrameAlgebra.universalFrame R S ι`: the universal frame
-  `P ⊗[R] S →ₐ[P] (ι → P)` over `P = FrameAlgebra R S ι`.
-* `TauCeti.Algebra.FrameAlgebra.piEquiv`, `TauCeti.Algebra.FrameAlgebra.permEquiv`: the frame
-  algebra of a split algebra.
-* `TauCeti.Algebra.FrameAlgebra.baseChangeEquiv`: base change of the frame algebra.
-* `TauCeti.Algebra.FrameAlgebra.congr`: the frame algebras of isomorphic algebras are isomorphic.
+* {forward}`TauCeti.Algebra.tensorPowDiagonal` of $`R`, $`S`, $`i`, $`j`: the idempotent
+  $`\delta_{ij}` of $`\bigotimes_{R}^{\iota} S`.
+* $`\operatorname{distinctIdempotent}(R, S, \iota)`: the idempotent
+  $`\varepsilon = \prod_{i \ne j} (1 - \delta_{ij})`.
+* $`\operatorname{FrameAlgebra}(R, S, \iota)`: the frame algebra, with its action of
+  {forward_lean}`Equiv.Perm ι`.
+* {forward}`TauCeti.Algebra.FrameAlgebra.singleAlgHom` of $`R`, $`S`, $`i`: the $`i`-th canonical
+  section (an $`R`-algebra map from $`S` to $`\operatorname{FrameAlgebra}(R, S, \iota)`).
+* $`\operatorname{universalFrame}(R, S, \iota)`: the universal frame from $`P \otimes_{R} S` to
+  $`\iota \to P` (as $`P`-algebras) over $`P = \operatorname{FrameAlgebra}(R, S, \iota)`.
+* {forward}`TauCeti.Algebra.FrameAlgebra.piEquiv`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.permEquiv`: the frame algebra of a split algebra.
+* {forward}`TauCeti.Algebra.FrameAlgebra.baseChangeEquiv`: base change of the frame algebra.
+* {forward}`TauCeti.Algebra.FrameAlgebra.congr`: the frame algebras of isomorphic algebras are
+  isomorphic.
 
 ## Main results
 
-* `TauCeti.Algebra.FrameAlgebra.mk_tensorPowDiagonal`: distinct slots carry distinct points.
-* `TauCeti.Algebra.FrameAlgebra.lift`, `TauCeti.Algebra.FrameAlgebra.eq_lift_iff`: the universal
-  property, algebra maps out of the tensor power separating every two distinct slots factor
-  uniquely through the frame algebra.
-* `TauCeti.Algebra.FrameAlgebra.liftPi`, `TauCeti.Algebra.FrameAlgebra.eq_liftPi_iff`: the
-  universal property in terms of canonical sections, `ι`-tuples of algebra maps `S →ₐ[R] T`
-  separating every two distinct slots factor uniquely through the frame algebra.
-* `TauCeti.Algebra.FrameAlgebra.singleAlgHom_injective`: over a nontrivial frame algebra, distinct
-  indices give distinct canonical sections.
-* `TauCeti.Algebra.FrameAlgebra.smul_mk`, `TauCeti.Algebra.FrameAlgebra.smul_singleAlgHom`:
-  permutations act by permuting tensor factors and slot sections.
-* `TauCeti.Algebra.FrameAlgebra.etale`, `TauCeti.Algebra.FrameAlgebra.finite`: the frame algebra
-  of a finite étale algebra is finite étale.
-* `TauCeti.Algebra.FrameAlgebra.piEquiv_smul`, `TauCeti.Algebra.FrameAlgebra.permEquiv_smul`:
-  equivariance of the split computation.
-* `TauCeti.Algebra.FrameAlgebra.bijective_universalFrame_pi`,
-  `TauCeti.Algebra.FrameAlgebra.bijective_universalFrame_of_algEquiv_pi`: the universal frame is
-  bijective for a split algebra, and hence whenever `S` becomes split of rank `|ι|` after a
-  faithfully flat base change.
-* `TauCeti.Algebra.map_tensorPowDiagonal_of_span_range_eq_top`,
-  `TauCeti.Algebra.map_distinctIdempotent_of_span_range_eq_top`: transport of `δᵢⱼ` and `ε`.
-* `TauCeti.Algebra.FrameAlgebra.baseChangeEquiv_map_permAlgEquiv`,
-  `TauCeti.Algebra.FrameAlgebra.congr_smul`: equivariance of base change and of `congr`.
-* `TauCeti.Algebra.FrameAlgebra.congr_refl`, `TauCeti.Algebra.FrameAlgebra.congr_trans`,
-  `TauCeti.Algebra.FrameAlgebra.congr_symm`: functoriality of `congr`.
+* {forward}`TauCeti.Algebra.FrameAlgebra.mk_tensorPowDiagonal`: distinct slots carry distinct
+  points.
+* {forward}`TauCeti.Algebra.FrameAlgebra.lift`, {forward}`TauCeti.Algebra.FrameAlgebra.eq_lift_iff`:
+  the universal property, algebra maps out of the tensor power separating every two distinct slots
+  factor uniquely through the frame algebra.
+* {forward}`TauCeti.Algebra.FrameAlgebra.liftPi`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.eq_liftPi_iff`: the universal property in terms of
+  canonical sections, $`\iota`-tuples of algebra maps from $`S` to $`T` over $`R` separating every
+  two distinct slots factor uniquely through the frame algebra.
+* {forward}`TauCeti.Algebra.FrameAlgebra.singleAlgHom_injective`: over a nontrivial frame algebra,
+  distinct indices give distinct canonical sections.
+* {forward}`TauCeti.Algebra.FrameAlgebra.smul_mk`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.smul_singleAlgHom`: permutations act by permuting tensor
+  factors and slot sections.
+* {forward}`TauCeti.Algebra.FrameAlgebra.etale`, {forward}`TauCeti.Algebra.FrameAlgebra.finite`: the
+  frame algebra of a finite étale algebra is finite étale.
+* {forward}`TauCeti.Algebra.FrameAlgebra.piEquiv_smul`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.permEquiv_smul`: equivariance of the split computation.
+* {forward}`TauCeti.Algebra.FrameAlgebra.bijective_universalFrame_pi`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.bijective_universalFrame_of_algEquiv_pi`: the universal
+  frame is bijective for a split algebra, and hence whenever $`S` becomes split of rank $`|\iota|`
+  after a faithfully flat base change.
+* {forward}`TauCeti.Algebra.map_tensorPowDiagonal_of_span_range_eq_top`,
+  {forward}`TauCeti.Algebra.map_distinctIdempotent_of_span_range_eq_top`: transport of
+  $`\delta_{ij}` and $`\varepsilon`.
+* {forward}`TauCeti.Algebra.FrameAlgebra.baseChangeEquiv_map_permAlgEquiv`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.congr_smul`: equivariance of base change and of
+  {name}`congr`.
+* {forward}`TauCeti.Algebra.FrameAlgebra.congr_refl`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.congr_trans`,
+  {forward}`TauCeti.Algebra.FrameAlgebra.congr_symm`: functoriality of {name}`congr`.
 
 ## References
 
 * [Stacks Project, Tag 0BN2](https://stacks.math.columbia.edu/tag/0BN2), for the Galois closure
   of a connected object of a Galois category.
-* P. Scholze, *Étale cohomology of diamonds*, proof of Lemma 15.3.
+* P. Scholze, _Étale cohomology of diamonds_, proof of Lemma 15.3.
 -/
 
 public section
@@ -120,18 +142,18 @@ section Diagonal
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- The idempotent `δᵢⱼ` of the tensor power `⨂[R] _ : ι, S` cutting out the locus where the
-points in the slots `i` and `j` agree: the image of the diagonal idempotent
-`Algebra.FormallyUnramified.elem R S` of `S ⊗[R] S` under the inclusion of the factors `i`
-and `j`. -/
+/-- The idempotent $`\delta_{ij}` of the tensor power {lean}`⨂[R] _ : ι, S` cutting out the locus
+where the points in the slots {lean}`i` and {lean}`j` agree: the image of the diagonal idempotent
+{lean}`Algebra.FormallyUnramified.elem R S` of $`S \otimes_{R} S` under the inclusion of the factors
+{lean}`i` and {lean}`j`. -/
 noncomputable def tensorPowDiagonal (i j : ι) : ⨂[R] _ : ι, S :=
   Algebra.TensorProduct.productMap (singleAlgHom (R := R) (A := fun _ : ι ↦ S) i)
     (singleAlgHom j) (Algebra.FormallyUnramified.elem R S)
 
 variable {R S}
 
-/-- An algebra map out of the tensor power sends `δᵢⱼ` to the image of the diagonal idempotent
-under its restrictions to the slots `i` and `j`. -/
+/-- An algebra map out of the tensor power sends $`\delta_{ij}` to the image of the diagonal
+idempotent under its restrictions to the slots {lean}`i` and {lean}`j`. -/
 theorem map_tensorPowDiagonal {T : Type*} [CommSemiring T] [Algebra R T]
     (φ : (⨂[R] _ : ι, S) →ₐ[R] T) (i j : ι) :
     φ (tensorPowDiagonal R S i j) =
@@ -139,7 +161,7 @@ theorem map_tensorPowDiagonal {T : Type*} [CommSemiring T] [Algebra R T]
         (Algebra.FormallyUnramified.elem R S) := by
   rw [tensorPowDiagonal, ← AlgHom.comp_apply, Algebra.TensorProduct.comp_productMap]
 
-/-- `δᵢⱼ` is idempotent, as the image of the diagonal idempotent. -/
+/-- $`\delta_{ij}` is idempotent, as the image of the diagonal idempotent. -/
 theorem isIdempotentElem_tensorPowDiagonal (i j : ι) :
     IsIdempotentElem (tensorPowDiagonal R S i j) :=
   (Algebra.FormallyUnramified.isIdempotentElem_elem R S).map _
@@ -154,7 +176,8 @@ theorem tensorPowDiagonal_self (i : ι) : tensorPowDiagonal R S i i = 1 := by
         Algebra.TensorProduct.lmul'_apply_tmul, map_mul]
   rw [tensorPowDiagonal, h, AlgHom.comp_apply, Algebra.FormallyUnramified.lmul_elem, map_one]
 
-/-- The slots `i` and `j` carry the same point exactly when `j` and `i` do. -/
+/-- The slots {lean}`i` and {lean}`j` carry the same point exactly when {lean}`j` and {lean}`i` do.
+-/
 theorem tensorPowDiagonal_comm (i j : ι) :
     tensorPowDiagonal R S i j = tensorPowDiagonal R S j i := by
   have h : (Algebra.TensorProduct.productMap (singleAlgHom (R := R) (A := fun _ : ι ↦ S) j)
@@ -164,7 +187,8 @@ theorem tensorPowDiagonal_comm (i j : ι) :
   rw [tensorPowDiagonal, tensorPowDiagonal, ← h, AlgHom.comp_apply]
   exact congrArg _ (FormallyUnramified.comm_elem R S)
 
-/-- Permuting the tensor factors by `σ` moves `δᵢⱼ` to `δ_{σ i, σ j}`. -/
+/-- Permuting the tensor factors by {lean}`σ` moves $`\delta_{ij}` to
+$`\delta_{\sigma i, \sigma j}`. -/
 @[simp]
 theorem permAlgEquiv_tensorPowDiagonal (σ : Equiv.Perm ι) (i j : ι) :
     permAlgEquiv S σ (tensorPowDiagonal R S i j) = tensorPowDiagonal R S (σ i) (σ j) := by
@@ -177,21 +201,22 @@ section Distinct
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The idempotent `ε = ∏_{i ≠ j} (1 - δᵢⱼ)` of the tensor power `⨂[R] _ : ι, S`, cutting out the
-locus of `ι`-tuples of pairwise distinct points of `Spec S`. -/
+/-- The idempotent $`\varepsilon = \prod_{i \ne j} (1 - \delta_{ij})` of the tensor power
+{lean}`⨂[R] _ : ι, S`, cutting out the locus of {lean}`ι`-tuples of pairwise distinct points of
+$`\operatorname{Spec} S`. -/
 noncomputable def distinctIdempotent : ⨂[R] _ : ι, S :=
   ∏ p ∈ (Finset.univ : Finset ι).offDiag, (1 - tensorPowDiagonal R S p.1 p.2)
 
 variable {R S ι}
 
-/-- The defining equation of `ε` as the product of the complements `1 - δᵢⱼ` over the ordered
-pairs of distinct slots. -/
+/-- The defining equation of $`\varepsilon` as the product of the complements $`1 - \delta_{ij}`
+over the ordered pairs of distinct slots. -/
 theorem distinctIdempotent_def :
     distinctIdempotent R S ι =
       ∏ p ∈ (Finset.univ : Finset ι).offDiag, (1 - tensorPowDiagonal R S p.1 p.2) := by
   rw [distinctIdempotent]
 
-/-- `ε` is idempotent, as a product of idempotents. -/
+/-- $`\varepsilon` is idempotent, as a product of idempotents. -/
 theorem isIdempotentElem_distinctIdempotent :
     IsIdempotentElem (distinctIdempotent R S ι) :=
   Finset.prod_induction _ IsIdempotentElem (fun _ _ ↦ IsIdempotentElem.mul) .one
@@ -204,8 +229,8 @@ theorem distinctIdempotent_mul_tensorPowDiagonal {i j : ι} (hij : i ≠ j) :
     ⟨Finset.mem_univ i, Finset.mem_univ j, hij⟩), mul_right_comm,
     (isIdempotentElem_tensorPowDiagonal i j).one_sub_mul_self, zero_mul]
 
-/-- An algebra map out of the tensor power which separates every two distinct slots sends `ε`
-to `1`. -/
+/-- An algebra map out of the tensor power which separates every two distinct slots sends
+$`\varepsilon` to $`1`. -/
 theorem map_distinctIdempotent {T : Type*} [Semiring T] [Algebra R T]
     (φ : (⨂[R] _ : ι, S) →ₐ[R] T) (hφ : ∀ i j, i ≠ j → φ (tensorPowDiagonal R S i j) = 0) :
     φ (distinctIdempotent R S ι) = 1 :=
@@ -234,14 +259,17 @@ end Distinct
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- The *frame algebra* of `S` indexed by `ι`: the ring of functions on the open and closed
-subscheme of `ι`-tuples of pairwise distinct points of `Spec S` in the `ι`-fold fibre power of
-`Spec S` over `Spec R`. It is the quotient of `⨂[R] _ : ι, S` by `1 - ε`, the factor
-`ε · (⨂[R] _ : ι, S)` cut out by `TauCeti.Algebra.distinctIdempotent`.
+/-- The _frame algebra_ of {lean}`S` indexed by {lean}`ι`: the ring of functions on the open and
+closed subscheme of {lean}`ι`-tuples of pairwise distinct points of $`\operatorname{Spec} S` in the
+{lean}`ι`-fold fibre power of $`\operatorname{Spec} S` over $`\operatorname{Spec} R`. It is the
+quotient of {lean}`⨂[R] _ : ι, S` by $`1 - \varepsilon`, the factor
+$`\varepsilon \cdot \left(\bigotimes_{R}^{\iota} S\right)` cut out by
+{name}`TauCeti.Algebra.distinctIdempotent`.
 
-For `S` finite étale of constant rank `n` and `ι = Fin n` this is the standard construction of a
-`Perm (Fin n)`-torsor splitting `S`, the ring-theoretic Galois closure of `S`; its split model is
-`TauCeti.Algebra.FrameAlgebra.permEquiv`. -/
+For {lean}`S` finite étale of constant rank $`n` and {forward_lean}`ι = Fin n` this is the standard
+construction of a {forward_lean}`Equiv.Perm (Fin n)`-torsor splitting {lean}`S`, the ring-theoretic
+Galois closure of {lean}`S`; its split model is {forward}`TauCeti.Algebra.FrameAlgebra.permEquiv`.
+-/
 abbrev FrameAlgebra : Type _ :=
   (⨂[R] _ : ι, S) ⧸ Ideal.span {1 - distinctIdempotent R S ι}
 
@@ -258,7 +286,7 @@ theorem mk_tensorPowDiagonal {i j : ι} (hij : i ≠ j) :
     ⟨tensorPowDiagonal R S i j, ?_⟩)
   rw [mul_sub, mul_one, mul_comm, distinctIdempotent_mul_tensorPowDiagonal hij, sub_zero]
 
-/-- In the frame algebra, the idempotent cutting out the tuples of distinct points is `1`. -/
+/-- In the frame algebra, the idempotent cutting out the tuples of distinct points is $`1`. -/
 theorem mk_distinctIdempotent :
     Ideal.Quotient.mk (Ideal.span {1 - distinctIdempotent R S ι}) (distinctIdempotent R S ι) =
       1 := by
@@ -267,20 +295,21 @@ theorem mk_distinctIdempotent :
   exact Ideal.mem_span_singleton_self _
 
 variable (R S) in
-/-- The `i`-th canonical `R`-algebra map `S →ₐ[R] FrameAlgebra R S ι`, projecting an `ι`-tuple of
-pairwise distinct points of `Spec S` to its `i`-th component: the composite of the `i`-th tensor
-factor inclusion with the quotient map to the frame algebra. -/
+/-- The {lean}`i`-th canonical {lean}`R`-algebra map {lean}`S →ₐ[R] FrameAlgebra R S ι`, projecting
+an {lean}`ι`-tuple of pairwise distinct points of $`\operatorname{Spec} S` to its {lean}`i`-th
+component: the composite of the {lean}`i`-th tensor factor inclusion with the quotient map to the
+frame algebra. -/
 noncomputable def singleAlgHom (i : ι) : S →ₐ[R] FrameAlgebra R S ι :=
   (Ideal.Quotient.mkₐ R _).comp (PiTensorProduct.singleAlgHom (A := fun _ : ι ↦ S) i)
 
-/-- `TauCeti.Algebra.FrameAlgebra.singleAlgHom R S i s` is the class in the frame algebra of `s`
-placed in slot `i`. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.singleAlgHom R S i s` is the class in the frame algebra of
+{lean}`s` placed in slot {lean}`i`. -/
 theorem singleAlgHom_def (i : ι) (s : S) :
     singleAlgHom R S i s =
       Ideal.Quotient.mk _ (PiTensorProduct.singleAlgHom (A := fun _ : ι ↦ S) i s) := (rfl)
 
-/-- Two distinct canonical sections of `S` in the frame algebra are disjoint: they kill the
-diagonal idempotent of `S`. -/
+/-- Two distinct canonical sections of {lean}`S` in the frame algebra are disjoint: they kill the
+diagonal idempotent of {lean}`S`. -/
 @[simp]
 theorem productMap_singleAlgHom_elem {i j : ι} (hij : i ≠ j) :
     Algebra.TensorProduct.productMap (singleAlgHom R S i) (singleAlgHom R S j)
@@ -289,7 +318,7 @@ theorem productMap_singleAlgHom_elem {i j : ι} (hij : i ≠ j) :
     mk_tensorPowDiagonal hij]
 
 /-- When the frame algebra is nontrivial, distinct indices yield distinct canonical sections
-`S →ₐ[R] FrameAlgebra R S ι`. -/
+{lean}`S →ₐ[R] FrameAlgebra R S ι`. -/
 theorem singleAlgHom_injective [Nontrivial (FrameAlgebra R S ι)] :
     Function.Injective (singleAlgHom R S : ι → (S →ₐ[R] FrameAlgebra R S ι)) := by
   intro i j hij
@@ -307,8 +336,8 @@ section Lift
 variable {T : Type*} [Semiring T] [Algebra R T]
 
 /-- The universal property of the frame algebra: an algebra map out of the tensor power which
-separates every two distinct slots, i.e. kills `δᵢⱼ` for `i ≠ j`, factors through the frame
-algebra. -/
+separates every two distinct slots, i.e. kills $`\delta_{ij}` for $`i \ne j`, factors through the
+frame algebra. -/
 noncomputable def lift (φ : (⨂[R] _ : ι, S) →ₐ[R] T)
     (hφ : ∀ i j, i ≠ j → φ (tensorPowDiagonal R S i j) = 0) : FrameAlgebra R S ι →ₐ[R] T :=
   Ideal.Quotient.liftₐ _ φ fun x hx ↦ by
@@ -316,28 +345,28 @@ noncomputable def lift (φ : (⨂[R] _ : ι, S) →ₐ[R] T)
     rw [map_mul, ← mul_one (φ (1 - _)), ← map_distinctIdempotent φ hφ, ← map_mul,
       isIdempotentElem_distinctIdempotent.one_sub_mul_self, map_zero, mul_zero]
 
-/-- `TauCeti.Algebra.FrameAlgebra.lift φ hφ` sends the class of `x` to `φ x`. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.lift φ hφ` sends the class of {lean}`x` to {lean}`φ x`. -/
 @[simp]
 theorem lift_mk (φ : (⨂[R] _ : ι, S) →ₐ[R] T)
     (hφ : ∀ i j, i ≠ j → φ (tensorPowDiagonal R S i j) = 0) (x : ⨂[R] _ : ι, S) :
     lift φ hφ (Ideal.Quotient.mk _ x) = φ x := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.lift φ hφ` evaluates on `singleAlgHom R S i s` as `φ` on the
-`i`-th tensor factor. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.lift φ hφ` evaluates on {lean}`singleAlgHom R S i s` as
+{lean}`φ` on the {lean}`i`-th tensor factor. -/
 @[simp]
 theorem lift_singleAlgHom (φ : (⨂[R] _ : ι, S) →ₐ[R] T)
     (hφ : ∀ i j, i ≠ j → φ (tensorPowDiagonal R S i j) = 0) (i : ι) (s : S) :
     lift φ hφ (singleAlgHom R S i s) = φ (PiTensorProduct.singleAlgHom i s) := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.lift φ hφ` restricts to `φ` along the quotient map. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.lift φ hφ` restricts to {lean}`φ` along the quotient map. -/
 @[simp]
 theorem lift_comp_mkₐ (φ : (⨂[R] _ : ι, S) →ₐ[R] T)
     (hφ : ∀ i j, i ≠ j → φ (tensorPowDiagonal R S i j) = 0) :
     (lift φ hφ).comp (Ideal.Quotient.mkₐ R _) = φ :=
   Ideal.Quotient.liftₐ_comp ..
 
-/-- `TauCeti.Algebra.FrameAlgebra.lift φ hφ` is the unique algebra map out of the frame algebra
-restricting to `φ` along the quotient map. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.lift φ hφ` is the unique algebra map out of the frame
+algebra restricting to {lean}`φ` along the quotient map. -/
 theorem eq_lift_iff (φ : (⨂[R] _ : ι, S) →ₐ[R] T)
     (hφ : ∀ i j, i ≠ j → φ (tensorPowDiagonal R S i j) = 0) (ψ : FrameAlgebra R S ι →ₐ[R] T) :
     ψ = lift φ hφ ↔ ψ.comp (Ideal.Quotient.mkₐ R _) = φ :=
@@ -353,7 +382,7 @@ theorem lift_comp_mkₐ_self (ψ : FrameAlgebra R S ι →ₐ[R] T) :
   ((eq_lift_iff _ _ ψ).mpr rfl).symm
 
 /-- Two algebra maps out of the frame algebra are equal when they agree on every canonical slot
-map `TauCeti.Algebra.FrameAlgebra.singleAlgHom`. -/
+map {name}`TauCeti.Algebra.FrameAlgebra.singleAlgHom`. -/
 theorem algHom_ext {f g : FrameAlgebra R S ι →ₐ[R] T}
     (h : ∀ i, f.comp (singleAlgHom R S i) = g.comp (singleAlgHom R S i)) :
     f = g :=
@@ -366,9 +395,9 @@ section LiftPi
 
 variable {T : Type*} [CommSemiring T] [Algebra R T]
 
-/-- Universal property of the frame algebra in terms of canonical sections: an `ι`-tuple of
-`R`-algebra maps `f : ι → (S →ₐ[R] T)` whose distinct pairs annihilate the diagonal idempotent
-factors through a unique `R`-algebra map `FrameAlgebra R S ι →ₐ[R] T`. -/
+/-- Universal property of the frame algebra in terms of canonical sections: an {lean}`ι`-tuple of
+{lean}`R`-algebra maps {lean}`f : ι → (S →ₐ[R] T)` whose distinct pairs annihilate the diagonal
+idempotent factors through a unique {lean}`R`-algebra map {lean}`FrameAlgebra R S ι →ₐ[R] T`. -/
 noncomputable def liftPi (f : ι → (S →ₐ[R] T))
     (hf : ∀ i j, i ≠ j →
       Algebra.TensorProduct.productMap (f i) (f j) (Algebra.FormallyUnramified.elem R S) = 0) :
@@ -379,7 +408,8 @@ noncomputable def liftPi (f : ι → (S →ₐ[R] T))
       AlgHom.ext (productMap_singleAlgHom f k)
     rw [map_tensorPowDiagonal, hcomp i, hcomp j, hf i j hij]
 
-/-- `TauCeti.Algebra.FrameAlgebra.liftPi` restricts to `f i` on the `i`-th canonical section. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.liftPi` restricts to {lean}`f i` on the {lean}`i`-th
+canonical section. -/
 @[simp]
 theorem liftPi_singleAlgHom (f : ι → (S →ₐ[R] T))
     (hf : ∀ i j, i ≠ j →
@@ -388,8 +418,8 @@ theorem liftPi_singleAlgHom (f : ι → (S →ₐ[R] T))
     liftPi f hf (singleAlgHom R S i s) = f i s := by
   simp [liftPi]
 
-/-- Composing `TauCeti.Algebra.FrameAlgebra.liftPi` with the `i`-th canonical section recovers
-`f i`. -/
+/-- Composing {name}`TauCeti.Algebra.FrameAlgebra.liftPi` with the {lean}`i`-th canonical section
+recovers {lean}`f i`. -/
 @[simp]
 theorem liftPi_comp_singleAlgHom (f : ι → (S →ₐ[R] T))
     (hf : ∀ i j, i ≠ j →
@@ -398,8 +428,8 @@ theorem liftPi_comp_singleAlgHom (f : ι → (S →ₐ[R] T))
     (liftPi f hf).comp (singleAlgHom R S i) = f i :=
   AlgHom.ext (liftPi_singleAlgHom f hf i)
 
-/-- An `R`-algebra map out of the frame algebra equals `liftPi f hf` if and only if its
-restriction to the `i`-th canonical section is `f i` for every `i`. -/
+/-- An {lean}`R`-algebra map out of the frame algebra equals {lean}`liftPi f hf` if and only if its
+restriction to the $`i`-th canonical section is $`f(i)` for every $`i`. -/
 theorem eq_liftPi_iff (f : ι → (S →ₐ[R] T))
     (hf : ∀ i j, i ≠ j →
       Algebra.TensorProduct.productMap (f i) (f j) (Algebra.FormallyUnramified.elem R S) = 0)
@@ -411,7 +441,7 @@ theorem eq_liftPi_iff (f : ι → (S →ₐ[R] T))
 end LiftPi
 
 variable (R S ι) in
-/-- The permutations of `ι` act on the frame algebra by permuting the tensor factors. -/
+/-- The permutations of {lean}`ι` act on the frame algebra by permuting the tensor factors. -/
 noncomputable def permAlgEquiv : Equiv.Perm ι →* FrameAlgebra R S ι ≃ₐ[R] FrameAlgebra R S ι where
   toFun σ := Ideal.quotientEquivAlg _ _ (PiTensorProduct.permAlgEquiv S σ) <| by
     rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe, map_sub, map_one,
@@ -423,16 +453,18 @@ noncomputable def permAlgEquiv : Equiv.Perm ι →* FrameAlgebra R S ι ≃ₐ[R
     obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
     simp
 
-/-- The permutations of `ι` act on the frame algebra by `R`-algebra automorphisms, permuting the
-tensor factors. -/
+/-- The permutations of {lean}`ι` act on the frame algebra by {lean}`R`-algebra automorphisms,
+permuting the tensor factors. -/
 noncomputable instance : MulSemiringAction (Equiv.Perm ι) (FrameAlgebra R S ι) :=
   MulSemiringAction.compHom _ (permAlgEquiv R S ι)
 
-/-- A permutation acts on the frame algebra through `TauCeti.Algebra.FrameAlgebra.permAlgEquiv`. -/
+/-- A permutation acts on the frame algebra through
+{name}`TauCeti.Algebra.FrameAlgebra.permAlgEquiv`. -/
 theorem smul_def (σ : Equiv.Perm ι) (x : FrameAlgebra R S ι) :
     σ • x = permAlgEquiv R S ι σ x := (rfl)
 
-/-- A permutation `σ` acts on the class of `x` through the permutation of the tensor factors. -/
+/-- A permutation {lean}`σ` acts on the class of {lean}`x` through the permutation of the tensor
+factors. -/
 @[simp]
 theorem smul_mk (σ : Equiv.Perm ι) (x : ⨂[R] _ : ι, S) :
     σ • Ideal.Quotient.mk (Ideal.span {1 - distinctIdempotent R S ι}) x =
@@ -440,45 +472,46 @@ theorem smul_mk (σ : Equiv.Perm ι) (x : ⨂[R] _ : ι, S) :
   rw [smul_def]
   exact Ideal.quotientEquivAlg_mk ..
 
-/-- `TauCeti.Algebra.FrameAlgebra.permAlgEquiv` moves the `i`-th canonical section of `S` to the
-`(σ i)`-th canonical section. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.permAlgEquiv` moves the {lean}`i`-th canonical section of
+{lean}`S` to the {lean}`(σ i)`-th canonical section. -/
 @[simp]
 theorem permAlgEquiv_singleAlgHom (σ : Equiv.Perm ι) (i : ι) (s : S) :
     permAlgEquiv R S ι σ (singleAlgHom R S i s) = singleAlgHom R S (σ i) s := by
   rw [← smul_def, singleAlgHom_def, smul_mk, PiTensorProduct.permAlgEquiv_singleAlgHom,
     ← singleAlgHom_def]
 
-/-- A permutation `σ` moves the `i`-th canonical section of `S` in the frame algebra to the
-`(σ i)`-th canonical section. -/
+/-- A permutation {lean}`σ` moves the {lean}`i`-th canonical section of {lean}`S` in the frame
+algebra to the {lean}`(σ i)`-th canonical section. -/
 @[simp]
 theorem smul_singleAlgHom (σ : Equiv.Perm ι) (i : ι) (s : S) :
     σ • singleAlgHom R S i s = singleAlgHom R S (σ i) s :=
   permAlgEquiv_singleAlgHom σ i s
 
-/-- Permutations act on the frame algebra `R`-linearly. -/
+/-- Permutations act on the frame algebra {lean}`R`-linearly. -/
 instance : SMulCommClass (Equiv.Perm ι) R (FrameAlgebra R S ι) where
   smul_comm σ r x := by simp only [smul_def, map_smul]
 
 variable (R S ι) in
-/-- **The universal frame.** Over `P = FrameAlgebra R S ι`, the `ι` canonical sections
-`TauCeti.Algebra.FrameAlgebra.singleAlgHom R S i : S →ₐ[R] P` assemble into the `P`-algebra map
-`P ⊗[R] S →ₐ[P] (ι → P)` sending `p ⊗ s` to `i ↦ p * singleAlgHom R S i s`. Geometrically, the
-pullback of `Spec S` to the scheme of ordered `ι`-frames of `Spec S` carries a tautological
-`ι`-tuple of pairwise disjoint sections. -/
+/-- *The universal frame.* Over $`P = \operatorname{FrameAlgebra}(R, S, \iota)`, the {lean}`ι`
+canonical sections $`\operatorname{singleAlgHom}(R, S, i)`, $`R`-algebra maps from $`S` to $`P`,
+assemble into the $`P`-algebra map from $`P \otimes_{R} S` to $`\iota \to P` (as $`P`-algebras)
+sending $`p \otimes s` to $`i \mapsto p \cdot \operatorname{singleAlgHom}(R, S, i, s)`.
+Geometrically, the pullback of $`\operatorname{Spec} S` to the scheme of ordered {lean}`ι`-frames of
+$`\operatorname{Spec} S` carries a tautological {lean}`ι`-tuple of pairwise disjoint sections. -/
 noncomputable def universalFrame :
     FrameAlgebra R S ι ⊗[R] S →ₐ[FrameAlgebra R S ι] (ι → FrameAlgebra R S ι) :=
   Algebra.TensorProduct.lift (Algebra.ofId _ _) (AlgHom.pi (singleAlgHom R S)) fun _ _ ↦ .all _ _
 
-/-- `TauCeti.Algebra.FrameAlgebra.universalFrame` sends `p ⊗ s` to
-`i ↦ p * singleAlgHom R S i s`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.universalFrame` sends $`p \otimes s` to
+$`i \mapsto p \cdot \operatorname{singleAlgHom}(R, S, i, s)`. -/
 @[simp]
 theorem universalFrame_tmul (p : FrameAlgebra R S ι) (s : S) (i : ι) :
     universalFrame R S ι (p ⊗ₜ s) i = p * singleAlgHom R S i s := by
   simp [universalFrame, Algebra.TensorProduct.lift_tmul]
 
-/-- Equivariance of `TauCeti.Algebra.FrameAlgebra.universalFrame` under permutations of the slots:
-acting by `σ` on the frame-algebra tensor factor acts by `σ` on the values and permutes the
-coordinates by `σ⁻¹`. -/
+/-- Equivariance of {name}`TauCeti.Algebra.FrameAlgebra.universalFrame` under permutations of the
+slots: acting by {lean}`σ` on the frame-algebra tensor factor acts by {lean}`σ` on the values and
+permutes the coordinates by $`\sigma^{-1}`. -/
 theorem universalFrame_map_permAlgEquiv (σ : Equiv.Perm ι) (z : FrameAlgebra R S ι ⊗[R] S)
     (i : ι) :
     universalFrame R S ι
@@ -510,9 +543,9 @@ section Diagonal
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- An algebra map `φ` between tensor powers acting on every factor through an algebra map
-`f : S → S'` whose image spans `S'` over `T`, such as base change or a surjection, carries the
-idempotent `δᵢⱼ` to `δᵢⱼ`. -/
+/-- An algebra map {lean}`φ` between tensor powers acting on every factor through an algebra map
+$`f : S \to S'` whose image spans {lean}`S'` over {lean}`T`, such as base change or a surjection,
+carries the idempotent $`\delta_{ij}` to $`\delta_{ij}`. -/
 theorem map_tensorPowDiagonal_of_span_range_eq_top (f : S →ₐ[R] S')
     (hf : Submodule.span T (Set.range f) = ⊤) (φ : (⨂[R] _ : ι, S) →ₐ[R] ⨂[T] _ : ι, S')
     (hφ : ∀ k, φ.comp (singleAlgHom k) = ((singleAlgHom k).restrictScalars R).comp f) (i j : ι) :
@@ -529,9 +562,9 @@ theorem map_tensorPowDiagonal_of_span_range_eq_top (f : S →ₐ[R] S')
   rw [map_tensorPowDiagonal, hφ, hφ, tensorPowDiagonal, ← FormallyUnramified.productMap_elem f hf]
   exact DFunLike.congr_fun h _
 
-/-- An algebra map `φ` between tensor powers acting on every factor through an algebra map
-`f : S → S'` whose image spans `S'` over `T` carries the idempotent `ε` of tuples of distinct
-points to `ε`. -/
+/-- An algebra map {lean}`φ` between tensor powers acting on every factor through an algebra map
+$`f : S \to S'` whose image spans {lean}`S'` over {lean}`T` carries the idempotent $`\varepsilon` of
+tuples of distinct points to $`\varepsilon`. -/
 theorem map_distinctIdempotent_of_span_range_eq_top [Fintype ι] (f : S →ₐ[R] S')
     (hf : Submodule.span T (Set.range f) = ⊤) (φ : (⨂[R] _ : ι, S) →ₐ[R] ⨂[T] _ : ι, S')
     (hφ : ∀ k, φ.comp (singleAlgHom k) = ((singleAlgHom k).restrictScalars R).comp f) :
@@ -545,8 +578,8 @@ section BaseChange
 
 variable (T) (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- Base change carries the idempotent `ε` of tuples of distinct points of `S` to that of
-`T ⊗[R] S`. -/
+/-- Base change carries the idempotent $`\varepsilon` of tuples of distinct points of {lean}`S` to
+that of $`T \otimes_{R} S`. -/
 theorem baseChangeAlgEquiv_one_tmul_distinctIdempotent :
     PiTensorProduct.baseChangeAlgEquiv T (fun _ : ι ↦ S) (1 ⊗ₜ distinctIdempotent R S ι) =
       distinctIdempotent T (T ⊗[R] S) ι := by
@@ -562,8 +595,8 @@ theorem baseChangeAlgEquiv_one_tmul_distinctIdempotent :
     fun k ↦ AlgHom.ext fun a ↦ by simp [-PiTensorProduct.singleAlgHom_apply]
 
 variable (R S) in
-/-- Base change of the frame algebra: the frame algebra of `T ⊗[R] S` over `T` is the base change
-of the frame algebra of `S` over `R`. -/
+/-- Base change of the frame algebra: the frame algebra of $`T \otimes_{R} S` over {lean}`T` is the
+base change of the frame algebra of {lean}`S` over {lean}`R`. -/
 noncomputable def FrameAlgebra.baseChangeEquiv :
     T ⊗[R] FrameAlgebra R S ι ≃ₐ[T] FrameAlgebra T (T ⊗[R] S) ι :=
   (Algebra.TensorProduct.tensorQuotientEquiv T (⨂[R] _ : ι, S) T _).trans <|
@@ -574,15 +607,16 @@ noncomputable def FrameAlgebra.baseChangeEquiv :
 
 variable {T ι}
 
-/-- `TauCeti.Algebra.FrameAlgebra.baseChangeEquiv` sends `t ⊗ [x]` to the class of the base change
-of `t ⊗ x`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.baseChangeEquiv` sends $`t \otimes [x]` to the class of the
+base change of $`t \otimes x`. -/
 @[simp]
 theorem FrameAlgebra.baseChangeEquiv_tmul_mk (t : T) (x : ⨂[R] _ : ι, S) :
     FrameAlgebra.baseChangeEquiv R S T ι (t ⊗ₜ Ideal.Quotient.mk _ x) =
       Ideal.Quotient.mk _ (PiTensorProduct.baseChangeAlgEquiv T (fun _ ↦ S) (t ⊗ₜ x)) := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.baseChangeEquiv` sends `t ⊗ singleAlgHom R S i s` to
-`singleAlgHom T (T ⊗[R] S) i (t ⊗ s)`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.baseChangeEquiv` sends
+$`t \otimes \operatorname{singleAlgHom}(R, S, i, s)` to
+{lean}`FrameAlgebra.singleAlgHom T (T ⊗[R] S) i (t ⊗ₜ s)`. -/
 @[simp]
 theorem FrameAlgebra.baseChangeEquiv_tmul_singleAlgHom (t : T) (i : ι) (s : S) :
     FrameAlgebra.baseChangeEquiv R S T ι (t ⊗ₜ singleAlgHom R S i s) =
@@ -594,8 +628,8 @@ theorem FrameAlgebra.baseChangeEquiv_tmul_singleAlgHom (t : T) (i : ι) (s : S) 
   rw [ht, map_smul, singleAlgHom_def, baseChangeEquiv_tmul_mk,
     PiTensorProduct.baseChangeAlgEquiv_one_tmul_singleAlgHom, ← singleAlgHom_def, ← map_smul, ← hs]
 
-/-- `TauCeti.Algebra.FrameAlgebra.baseChangeEquiv` is equivariant for the permutations of the
-slots, acting on `T ⊗[R] FrameAlgebra R S ι` through the right factor. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.baseChangeEquiv` is equivariant for the permutations of the
+slots, acting on {lean}`T ⊗[R] FrameAlgebra R S ι` through the right factor. -/
 theorem FrameAlgebra.baseChangeEquiv_map_permAlgEquiv (σ : Equiv.Perm ι)
     (y : T ⊗[R] FrameAlgebra R S ι) :
     FrameAlgebra.baseChangeEquiv R S T ι
@@ -611,9 +645,10 @@ theorem FrameAlgebra.baseChangeEquiv_map_permAlgEquiv (σ : Equiv.Perm ι)
   | add y z hy hz => simp only [map_add, hy, hz, smul_def]
 
 variable (T) in
-/-- Bijectivity of `TauCeti.Algebra.FrameAlgebra.universalFrame` descends and ascends along
-faithfully flat base change: for `R → T` faithfully flat, the universal frame of `T ⊗[R] S` over
-`T` is bijective if and only if that of `S` over `R` is. -/
+/-- Bijectivity of {name}`TauCeti.Algebra.FrameAlgebra.universalFrame` descends and ascends along
+faithfully flat base change: for $`R \to T` faithfully flat, the universal frame of
+$`T \otimes_{R} S` over {lean}`T` is bijective if and only if that of {lean}`S` over {lean}`R` is.
+-/
 theorem FrameAlgebra.bijective_universalFrame_baseChange_iff [Module.FaithfullyFlat R T] :
     Function.Bijective (universalFrame T (T ⊗[R] S) ι) ↔
       Function.Bijective (universalFrame R S ι) := by
@@ -663,7 +698,7 @@ variable {R S}
 variable {S' : Type*} [CommRing S'] [Algebra R S'] [Algebra.EssFiniteType R S']
   [Algebra.FormallyUnramified R S'] (ι : Type*) [Fintype ι] [DecidableEq ι]
 
-/-- An isomorphism `S ≃ₐ[R] S'` induces an isomorphism of frame algebras, applying it to every
+/-- An isomorphism {lean}`S ≃ₐ[R] S'` induces an isomorphism of frame algebras, applying it to every
 slot. -/
 noncomputable def FrameAlgebra.congr (e : S ≃ₐ[R] S') :
     FrameAlgebra R S ι ≃ₐ[R] FrameAlgebra R S' ι :=
@@ -676,33 +711,34 @@ noncomputable def FrameAlgebra.congr (e : S ≃ₐ[R] S') :
 
 variable {ι}
 
-/-- `TauCeti.Algebra.FrameAlgebra.congr e` sends the class of `x` to the class of `x` with `e`
-applied to every slot. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.congr ι e` sends the class of {lean}`x` to the class of
+{lean}`x` with {lean}`e` applied to every slot. -/
 @[simp]
 theorem FrameAlgebra.congr_mk (e : S ≃ₐ[R] S') (x : ⨂[R] _ : ι, S) :
     FrameAlgebra.congr ι e (Ideal.Quotient.mk _ x) =
       Ideal.Quotient.mk _ (PiTensorProduct.congrAlgEquiv (fun _ ↦ e) x) := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.congr e` sends `singleAlgHom R S i s` to
-`singleAlgHom R S' i (e s)`. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.congr ι e` sends {lean}`FrameAlgebra.singleAlgHom R S i s`
+to {lean}`FrameAlgebra.singleAlgHom R S' i (e s)`. -/
 @[simp]
 theorem FrameAlgebra.congr_singleAlgHom (e : S ≃ₐ[R] S') (i : ι) (s : S) :
     FrameAlgebra.congr ι e (singleAlgHom R S i s) = singleAlgHom R S' i (e s) := by
   rw [singleAlgHom_def, congr_mk, PiTensorProduct.congrAlgEquiv_singleAlgHom, ← singleAlgHom_def]
 
-/-- `TauCeti.Algebra.FrameAlgebra.congr` of the identity equivalence is the identity. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.congr` of the identity equivalence is the identity. -/
 @[simp]
 theorem FrameAlgebra.congr_refl : congr ι (AlgEquiv.refl : S ≃ₐ[R] S) = AlgEquiv.refl :=
   AlgEquiv.coe_toAlgHom_injective <| algHom_ext fun i ↦ AlgHom.ext fun s ↦ by simp
 
-/-- `TauCeti.Algebra.FrameAlgebra.congr` commutes with composition of algebra equivalences. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.congr` commutes with composition of algebra equivalences. -/
 theorem FrameAlgebra.congr_trans {S'' : Type*} [CommRing S''] [Algebra R S'']
     [Algebra.EssFiniteType R S''] [Algebra.FormallyUnramified R S''] (e₁ : S ≃ₐ[R] S')
     (e₂ : S' ≃ₐ[R] S'') :
     congr ι (e₁.trans e₂) = (congr ι e₁).trans (congr ι e₂) :=
   AlgEquiv.coe_toAlgHom_injective <| algHom_ext fun i ↦ AlgHom.ext fun s ↦ by simp
 
-/-- The inverse of `TauCeti.Algebra.FrameAlgebra.congr e` is `congr ι e.symm`. -/
+/-- The inverse of {lean}`TauCeti.Algebra.FrameAlgebra.congr ι e` is
+{lean}`FrameAlgebra.congr ι e.symm`. -/
 @[simp]
 theorem FrameAlgebra.congr_symm (e : S ≃ₐ[R] S') :
     (congr ι e).symm = congr ι e.symm := by
@@ -713,13 +749,14 @@ theorem FrameAlgebra.congr_symm (e : S ≃ₐ[R] S') :
     congr_refl]
   rfl
 
-/-- `TauCeti.Algebra.FrameAlgebra.congr e` is equivariant for the permutations of the slots. -/
+/-- {lean}`TauCeti.Algebra.FrameAlgebra.congr ι e` is equivariant for the permutations of the slots.
+-/
 theorem FrameAlgebra.congr_smul (e : S ≃ₐ[R] S') (σ : Equiv.Perm ι) (y : FrameAlgebra R S ι) :
     FrameAlgebra.congr ι e (σ • y) = σ • FrameAlgebra.congr ι e y := by
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
   rw [smul_mk, congr_mk, congr_mk, smul_mk, PiTensorProduct.congrAlgEquiv_permAlgEquiv]
 
-/-- `TauCeti.Algebra.FrameAlgebra.universalFrame` commutes with `FrameAlgebra.congr`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.universalFrame` commutes with {name}`FrameAlgebra.congr`. -/
 theorem FrameAlgebra.universalFrame_congr (e : S ≃ₐ[R] S') (z : FrameAlgebra R S ι ⊗[R] S)
     (i : ι) :
     universalFrame R S' ι (Algebra.TensorProduct.congr (congr ι e) e z) i =
@@ -728,8 +765,8 @@ theorem FrameAlgebra.universalFrame_congr (e : S ≃ₐ[R] S') (z : FrameAlgebra
   | tmul p s => simp
   | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
 
-/-- Bijectivity of `TauCeti.Algebra.FrameAlgebra.universalFrame` is invariant under `R`-algebra
-isomorphisms of `S`. -/
+/-- Bijectivity of {name}`TauCeti.Algebra.FrameAlgebra.universalFrame` is invariant under
+{lean}`R`-algebra isomorphisms of {lean}`S`. -/
 theorem FrameAlgebra.bijective_universalFrame_congr_iff (e : S ≃ₐ[R] S') :
     Function.Bijective (universalFrame R S' ι) ↔ Function.Bijective (universalFrame R S ι) := by
   let eSrc := Algebra.TensorProduct.congr (congr ι e) e
@@ -747,8 +784,9 @@ variable {κ : Type*} [Finite κ]
 
 variable {R ι}
 
-/-- In the tensor power of the split algebra `κ → R`, viewed as functions on `ι → κ`, the
-idempotent `δᵢⱼ` is the indicator of the maps `p` with `p i = p j`. -/
+/-- In the tensor power of the split algebra $`\kappa \to R`, viewed as functions on
+$`\iota \to \kappa`, the idempotent $`\delta_{ij}` is the indicator of the maps $`p` with
+$`p(i) = p(j)`. -/
 theorem piScalarAlgEquiv_tensorPowDiagonal [DecidableEq κ] (i j : ι) :
     piScalarAlgEquiv R (fun _ : ι ↦ κ) (tensorPowDiagonal R (κ → R) i j) =
       fun p ↦ if p i = p j then 1 else 0 := by
@@ -757,8 +795,8 @@ theorem piScalarAlgEquiv_tensorPowDiagonal [DecidableEq κ] (i j : ι) :
   ext p
   simp [Pi.single_apply, eq_comm]
 
-/-- In the tensor power of the split algebra `κ → R`, viewed as functions on `ι → κ`, the
-idempotent `ε` is the indicator of the injective maps. -/
+/-- In the tensor power of the split algebra $`\kappa \to R`, viewed as functions on
+$`\iota \to \kappa`, the idempotent $`\varepsilon` is the indicator of the injective maps. -/
 theorem piScalarAlgEquiv_distinctIdempotent [DecidableEq κ] :
     piScalarAlgEquiv R (fun _ : ι ↦ κ) (distinctIdempotent R (κ → R) ι) =
       fun p ↦ if Function.Injective p then 1 else 0 := by
@@ -773,8 +811,8 @@ theorem piScalarAlgEquiv_distinctIdempotent [DecidableEq κ] :
       ⟨Finset.mem_univ a, Finset.mem_univ b, hne⟩) (by simp [hab])
 
 variable (R ι κ) in
-/-- The algebra map from the tensor power of `κ → R` to the functions on the embeddings
-`ι ↪ κ`, restricting functions on `ι → κ`. -/
+/-- The algebra map from the tensor power of $`\kappa \to R` to the functions on the embeddings
+$`\iota \hookrightarrow \kappa`, restricting functions on $`\iota \to \kappa`. -/
 private noncomputable def toEmbeddingFun :
     (⨂[R] _ : ι, (κ → R)) →ₐ[R] ((ι ↪ κ) → R) :=
   (AlgHom.pi fun e : ι ↪ κ ↦ Pi.evalAlgHom R (fun _ : ι → κ ↦ R) e).comp
@@ -814,28 +852,29 @@ private theorem ker_toEmbeddingFun :
     simp [e.injective]
 
 variable (R ι κ) in
-/-- The frame algebra of the split algebra `κ → R` is the algebra of functions on the embeddings
-`ι ↪ κ`: an `ι`-tuple of pairwise distinct points of `κ` is an embedding. -/
+/-- The frame algebra of the split algebra $`\kappa \to R` is the algebra of functions on the
+embeddings $`\iota \hookrightarrow \kappa`: an {lean}`ι`-tuple of pairwise distinct points of
+{lean}`κ` is an embedding. -/
 noncomputable def FrameAlgebra.piEquiv : FrameAlgebra R (κ → R) ι ≃ₐ[R] ((ι ↪ κ) → R) :=
   (Ideal.quotientEquivAlgOfEq R ker_toEmbeddingFun).symm.trans
     (Ideal.quotientKerAlgEquivOfSurjective toEmbeddingFun_surjective)
 
-/-- `TauCeti.Algebra.FrameAlgebra.piEquiv` evaluates the class of `x` at an embedding `e` by
-evaluating `x`, as a function on `ι → κ`, at `e`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.piEquiv` evaluates the class of {lean}`x` at an embedding
+{lean}`e` by evaluating {lean}`x`, as a function on $`\iota \to \kappa`, at {lean}`e`. -/
 @[simp]
 theorem FrameAlgebra.piEquiv_mk (x : ⨂[R] _ : ι, (κ → R)) (e : ι ↪ κ) :
     FrameAlgebra.piEquiv R ι κ (Ideal.Quotient.mk _ x) e =
       piScalarAlgEquiv R (fun _ : ι ↦ κ) x e := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.piEquiv` evaluates `singleAlgHom R (κ → R) i f` at an embedding
-`e` as `f (e i)`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.piEquiv` evaluates
+{lean}`FrameAlgebra.singleAlgHom R (κ → R) i f` at an embedding {lean}`e` as {lean}`f (e i)`. -/
 @[simp]
 theorem FrameAlgebra.piEquiv_singleAlgHom (i : ι) (f : κ → R) (e : ι ↪ κ) :
     FrameAlgebra.piEquiv R ι κ (singleAlgHom R (κ → R) i f) e = f (e i) := by
   rw [singleAlgHom_def, piEquiv_mk, piScalarAlgEquiv_singleAlgHom]
 
-/-- Under `TauCeti.Algebra.FrameAlgebra.piEquiv`, a permutation `σ` of the slots acts on
-functions on the embeddings `ι ↪ κ` by precomposition with `σ`. -/
+/-- Under {name}`TauCeti.Algebra.FrameAlgebra.piEquiv`, a permutation {lean}`σ` of the slots acts on
+functions on the embeddings $`\iota \hookrightarrow \kappa` by precomposition with {lean}`σ`. -/
 theorem FrameAlgebra.piEquiv_smul (σ : Equiv.Perm ι) (y : FrameAlgebra R (κ → R) ι)
     (e : ι ↪ κ) :
     FrameAlgebra.piEquiv R ι κ (σ • y) e =
@@ -845,44 +884,47 @@ theorem FrameAlgebra.piEquiv_smul (σ : Equiv.Perm ι) (y : FrameAlgebra R (κ �
     Equiv.coe_toEmbedding]
 
 variable (R ι) in
-/-- The frame algebra of the split algebra `ι → R` indexed by `ι` itself is the algebra of
-functions on the permutations of `ι`: the trivial `Perm ι`-torsor. -/
+/-- The frame algebra of the split algebra $`\iota \to R` indexed by {lean}`ι` itself is the algebra
+of functions on the permutations of {lean}`ι`: the trivial {forward_lean}`Equiv.Perm ι`-torsor. -/
 noncomputable def FrameAlgebra.permEquiv :
     FrameAlgebra R (ι → R) ι ≃ₐ[R] (Equiv.Perm ι → R) :=
   (FrameAlgebra.piEquiv R ι ι).trans
     (AlgEquiv.piCongrLeft' R (fun _ ↦ R) (Equiv.embeddingEquivOfFinite ι))
 
-/-- `TauCeti.Algebra.FrameAlgebra.permEquiv` evaluates at a permutation `τ` as
-`TauCeti.Algebra.FrameAlgebra.piEquiv` evaluates at the underlying embedding of `τ`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.permEquiv` evaluates at a permutation {lean}`τ` as
+{name}`TauCeti.Algebra.FrameAlgebra.piEquiv` evaluates at the underlying embedding of {lean}`τ`. -/
 theorem FrameAlgebra.permEquiv_apply (y : FrameAlgebra R (ι → R) ι) (τ : Equiv.Perm ι) :
     FrameAlgebra.permEquiv R ι y τ = FrameAlgebra.piEquiv R ι ι y τ.toEmbedding := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.permEquiv` evaluates the class of `x` at a permutation `τ`
-by evaluating `x`, as a function on `ι → ι`, at `τ`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.permEquiv` evaluates the class of {lean}`x` at a permutation
+{lean}`τ` by evaluating {lean}`x`, as a function on $`\iota \to \iota`, at {lean}`τ`. -/
 @[simp]
 theorem FrameAlgebra.permEquiv_mk (x : ⨂[R] _ : ι, (ι → R)) (τ : Equiv.Perm ι) :
     FrameAlgebra.permEquiv R ι (Ideal.Quotient.mk _ x) τ =
       piScalarAlgEquiv R (fun _ : ι ↦ ι) x τ := by
   rw [permEquiv_apply, piEquiv_mk, Equiv.coe_toEmbedding]
 
-/-- `TauCeti.Algebra.FrameAlgebra.permEquiv` evaluates `singleAlgHom R (ι → R) i f` at a
-permutation `τ` as `f (τ i)`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.permEquiv` evaluates
+{lean}`FrameAlgebra.singleAlgHom R (ι → R) i f` at a permutation {lean}`τ` as {lean}`f (τ i)`. -/
 @[simp]
 theorem FrameAlgebra.permEquiv_singleAlgHom (i : ι) (f : ι → R) (τ : Equiv.Perm ι) :
     FrameAlgebra.permEquiv R ι (singleAlgHom R (ι → R) i f) τ = f (τ i) := by
   rw [permEquiv_apply, piEquiv_singleAlgHom, Equiv.coe_toEmbedding]
 
-/-- Under `TauCeti.Algebra.FrameAlgebra.permEquiv`, the action of `Perm ι` on the frame algebra
-is right translation `(σ • f) τ = f (τ * σ)`: the action on the trivial torsor. -/
+/-- Under {name}`TauCeti.Algebra.FrameAlgebra.permEquiv`, the action of {forward_lean}`Equiv.Perm ι`
+on the frame algebra is right translation $`(\sigma \cdot f)(\tau) = f(\tau \cdot \sigma)`: the
+action on the trivial torsor. -/
 theorem FrameAlgebra.permEquiv_smul (σ : Equiv.Perm ι) (y : FrameAlgebra R (ι → R) ι)
     (τ : Equiv.Perm ι) :
     FrameAlgebra.permEquiv R ι (σ • y) τ = FrameAlgebra.permEquiv R ι y (τ * σ) := by
   rw [permEquiv_apply, permEquiv_apply, piEquiv_smul, Equiv.Perm.mul_def, Equiv.trans_toEmbedding]
 
 variable (R ι) in
-/-- **The universal frame of a split algebra is bijective.** Over `P = FrameAlgebra R (ι → R) ι`,
-the universal frame `P ⊗[R] (ι → R) →ₐ[P] (ι → P)` is bijective: on `ι → Perm ι → R` it twists
-the `ι`-coordinate at `τ : Perm ι` by `τ`. -/
+/-- *The universal frame of a split algebra is bijective.* Over
+$`P = \operatorname{FrameAlgebra}(R, \iota \to R, \iota)`, the universal frame from
+$`P \otimes_{R} (\iota \to R)` to $`\iota \to P` (as $`P`-algebras) is bijective: on
+{lean}`ι → Equiv.Perm ι → R` it twists the {lean}`ι`-coordinate at
+$`\tau \in \operatorname{Perm}(\iota)` by $`\tau`. -/
 theorem FrameAlgebra.bijective_universalFrame_pi :
     Function.Bijective (universalFrame R (ι → R) ι) := by
   let eSrc : FrameAlgebra R (ι → R) ι ⊗[R] (ι → R) ≃ₗ[R] (ι → Equiv.Perm ι → R) :=
@@ -922,20 +964,20 @@ theorem FrameAlgebra.bijective_universalFrame_pi :
     (hcomp.symm ▸ twist.bijective.comp eSrc.bijective)
 
 variable (R ι) in
-/-- The universal frame of the split algebra `ι → R` as a `FrameAlgebra R (ι → R) ι`-algebra
-isomorphism. -/
+/-- The universal frame of the split algebra $`\iota \to R` as a
+{lean}`FrameAlgebra R (ι → R) ι`-algebra isomorphism. -/
 noncomputable def FrameAlgebra.universalFramePiEquiv :
     FrameAlgebra R (ι → R) ι ⊗[R] (ι → R) ≃ₐ[FrameAlgebra R (ι → R) ι]
       (ι → FrameAlgebra R (ι → R) ι) :=
   AlgEquiv.ofBijective _ (bijective_universalFrame_pi R ι)
 
-/-- The underlying map of `TauCeti.Algebra.FrameAlgebra.universalFramePiEquiv` is
-`TauCeti.Algebra.FrameAlgebra.universalFrame`. -/
+/-- The underlying map of {name}`TauCeti.Algebra.FrameAlgebra.universalFramePiEquiv` is
+{name}`TauCeti.Algebra.FrameAlgebra.universalFrame`. -/
 theorem FrameAlgebra.coe_universalFramePiEquiv :
     ⇑(universalFramePiEquiv R ι) = universalFrame R (ι → R) ι := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.universalFramePiEquiv` sends `p ⊗ f` to
-`i ↦ p * singleAlgHom R (ι → R) i f`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.universalFramePiEquiv` sends $`p \otimes f` to
+{lean}`fun i ↦ p * FrameAlgebra.singleAlgHom R (ι → R) i f`. -/
 @[simp]
 theorem FrameAlgebra.universalFramePiEquiv_tmul (p : FrameAlgebra R (ι → R) ι) (f : ι → R)
     (i : ι) :
@@ -949,30 +991,31 @@ section LocallySplit
 variable {R S}
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The universal frame of a locally split algebra is bijective.** If `S` becomes isomorphic to
-the split algebra `ι → T` after a faithfully flat base change `R → T`, then the universal frame
-`P ⊗[R] S →ₐ[P] (ι → P)` over `P = FrameAlgebra R S ι` is bijective. -/
+/-- *The universal frame of a locally split algebra is bijective.* If {lean}`S` becomes isomorphic
+to the split algebra $`\iota \to T` after a faithfully flat base change $`R \to T`, then the
+universal frame from $`P \otimes_{R} S` to $`\iota \to P` (as $`P`-algebras) over
+$`P = \operatorname{FrameAlgebra}(R, S, \iota)` is bijective. -/
 theorem FrameAlgebra.bijective_universalFrame_of_algEquiv_pi (T : Type*) [CommRing T] [Algebra R T]
     [Module.FaithfullyFlat R T] (e : T ⊗[R] S ≃ₐ[T] (ι → T)) :
     Function.Bijective (universalFrame R S ι) := by
   rw [← bijective_universalFrame_baseChange_iff T, ← bijective_universalFrame_congr_iff e]
   exact bijective_universalFrame_pi T ι
 
-/-- The universal frame of an algebra `S` split by a faithfully flat base change `R → T`, packaged
-as a `FrameAlgebra R S ι`-algebra isomorphism. -/
+/-- The universal frame of an algebra {lean}`S` split by a faithfully flat base change $`R \to T`,
+packaged as a {lean}`FrameAlgebra R S ι`-algebra isomorphism. -/
 noncomputable def FrameAlgebra.universalFrameEquivOfAlgEquivPi (T : Type*) [CommRing T]
     [Algebra R T] [Module.FaithfullyFlat R T] (e : T ⊗[R] S ≃ₐ[T] (ι → T)) :
     FrameAlgebra R S ι ⊗[R] S ≃ₐ[FrameAlgebra R S ι] (ι → FrameAlgebra R S ι) :=
   AlgEquiv.ofBijective _ (bijective_universalFrame_of_algEquiv_pi T e)
 
-/-- The underlying map of `TauCeti.Algebra.FrameAlgebra.universalFrameEquivOfAlgEquivPi` is
-`TauCeti.Algebra.FrameAlgebra.universalFrame`. -/
+/-- The underlying map of {name}`TauCeti.Algebra.FrameAlgebra.universalFrameEquivOfAlgEquivPi` is
+{name}`TauCeti.Algebra.FrameAlgebra.universalFrame`. -/
 theorem FrameAlgebra.coe_universalFrameEquivOfAlgEquivPi (T : Type*) [CommRing T] [Algebra R T]
     [Module.FaithfullyFlat R T] (e : T ⊗[R] S ≃ₐ[T] (ι → T)) :
     ⇑(universalFrameEquivOfAlgEquivPi T e) = universalFrame R S ι := (rfl)
 
-/-- `TauCeti.Algebra.FrameAlgebra.universalFrameEquivOfAlgEquivPi` sends `p ⊗ s` to
-`i ↦ p * singleAlgHom R S i s`. -/
+/-- {name}`TauCeti.Algebra.FrameAlgebra.universalFrameEquivOfAlgEquivPi` sends $`p \otimes s` to
+$`i \mapsto p \cdot \operatorname{singleAlgHom}(R, S, i, s)`. -/
 @[simp]
 theorem FrameAlgebra.universalFrameEquivOfAlgEquivPi_tmul (T : Type*) [CommRing T] [Algebra R T]
     [Module.FaithfullyFlat R T] (e : T ⊗[R] S ≃ₐ[T] (ι → T)) (p : FrameAlgebra R S ι) (s : S)

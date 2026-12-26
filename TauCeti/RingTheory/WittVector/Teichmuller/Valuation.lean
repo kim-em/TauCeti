@@ -10,43 +10,48 @@ public import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
 import Mathlib.RingTheory.Valuation.Integers
 import TauCeti.RingTheory.Valuation.ResidueField
 import TauCeti.RingTheory.WittVector.Teichmuller.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Teichmüller coordinates under a valuation
 
-Let `R` be a perfect ring of characteristic `p`, let `w` be a valuation on `R`, and write a Witt
-vector as its Teichmüller expansion `x = ∑ₙ [xₙ] pⁿ` (`WittVector.teichmullerCoeff`). This file
-shows that bounds on the values `w(xₙ)` behave like a nonarchimedean norm on `W(R)`: if
-`w(xₙ) ≤ γ` and `w(yₙ) ≤ γ'` for all `n ≤ N`, then for all `n ≤ N`
+Let $`R` be a perfect ring of characteristic $`p`, let $`w` be a valuation on $`R`, and write a Witt
+vector as its Teichmüller expansion $`x = \sum_n [x_n] p^n` ({name}`WittVector.teichmullerCoeff`).
+This file shows that bounds on the values $`w(x_n)` behave like a nonarchimedean norm on $`W(R)`: if
+$`w(x_n) \le \gamma` and $`w(y_n) \le \gamma'` for all $`n \le N`, then for all $`n \le N`
 
-* `w((x + y)ₙ) ≤ γ` when `γ = γ'` (`WittVector.valuation_teichmullerCoeff_add_le`), and
-* `w((x y)ₙ) ≤ γ γ'` (`WittVector.valuation_teichmullerCoeff_mul_le`).
+* $`w((x + y)_n) \le \gamma` when $`\gamma = \gamma'`
+  ({forward}`WittVector.valuation_teichmullerCoeff_add_le`), and
+* $`w((x y)_n) \le \gamma \gamma'` ({forward}`WittVector.valuation_teichmullerCoeff_mul_le`).
 
-So the sup norm `x ↦ supₙ w(xₙ)` on `W(R)`, where it exists, is ultrametric and submultiplicative.
-No hypothesis is made on `R` beyond perfectness, and `w` may take values bigger than `1`. These
-estimates control Fontaine's map `θ : W(A♭) → A` of a perfectoid ring `A` along a continuous
-valuation of `A`, as in Česnavičius–Scholze's integral approximation lemma.
+So the sup norm $`x \mapsto \sup_n w(x_n)` on $`W(R)`, where it exists, is ultrametric and
+submultiplicative. No hypothesis is made on $`R` beyond perfectness, and $`w` may take values bigger
+than $`1`. These estimates control Fontaine's map $`\theta : W(A^\flat) \to A` of a perfectoid ring
+$`A` along a continuous valuation of $`A`, as in Česnavičius–Scholze's integral approximation lemma.
 
-Over the ring of integers of a valued field the bounds describe the ideals `([c], p ^ (N + 1))`
-(`Valuation.Integers.mem_span_teichmuller_pow_iff`). For general `R` they are moved to the residue
-field `K` of the support of `w`, where `w` extends to a valuation
-(`Valuation.residueFieldValuation`). Once the coordinates of `x` with
-`n ≤ N` are bounded by an attained value `w(c)` and the higher ones are discarded, the image of
-`x` in `W(K)` is `[c]` times a Witt vector whose Witt coordinates lie in the valuation ring of `K`,
-and such Witt vectors form a subring of `W(K)`.
+Over the ring of integers of a valued field the bounds describe the ideals $`([c], p^{N + 1})`
+({name (scope := "TauCeti.RingTheory.WittVector.GaussValuation")}`Valuation.Integers.mem_span_teichmuller_pow_iff`).
+For general $`R` they are moved to the residue field $`K` of the support of $`w`, where $`w` extends
+to a valuation ({name}`Valuation.residueFieldValuation`). Once the coordinates of $`x` with
+$`n \le N` are bounded by an attained value $`w(c)` and the higher ones are discarded, the image of
+$`x` in $`W(K)` is $`[c]` times a Witt vector whose Witt coordinates lie in the valuation ring of
+$`K`, and such Witt vectors form a subring of $`W(K)`.
 
 ## Main results
 
-* `WittVector.valuation_teichmullerCoeff_add_le`: the ultrametric inequality for Teichmüller
+* {forward}`WittVector.valuation_teichmullerCoeff_add_le`: the ultrametric inequality for
+  Teichmüller coordinates.
+* {forward}`WittVector.valuation_teichmullerCoeff_mul_le`: submultiplicativity for Teichmüller
   coordinates.
-* `WittVector.valuation_teichmullerCoeff_mul_le`: submultiplicativity for Teichmüller coordinates.
-* `WittVector.exists_max_valuation_teichmullerCoeff`: among the Teichmüller coordinates with index
-  at most `n`, some has the largest value.
+* {forward}`WittVector.exists_max_valuation_teichmullerCoeff`: among the Teichmüller coordinates
+  with index at most $`n`, some has the largest value.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, Ann. of Math. 199 (2024), proof of
-  Lemma 2.3.1, where these bounds are used for the Teichmüller expansion in `W(A♭)`.
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, Ann. of Math. 199 (2024), proof of
+  Lemma 2.3.1, where these bounds are used for the Teichmüller expansion in $`W(A^\flat)`.
 -/
 
 public section
@@ -70,8 +75,8 @@ private theorem mem_range_iff {y : 𝕎 w.supp.ResidueField} :
     exact (z.coeff n).property
   · rw [map_coeff, coeff_mk, Subring.coe_subtype]
 
-/-- If every Teichmüller coordinate of `x` has value at most `w c`, then the image of `x` over the
-residue field is `[c]` times a Witt vector over the valuation ring. -/
+/-- If every Teichmüller coordinate of {lean}`x` has value at most {lean}`w c`, then the image of
+{lean}`x` over the residue field is $`[c]` times a Witt vector over the valuation ring. -/
 private theorem exists_map_eq_teichmuller_mul {x : 𝕎 R} {c : R}
     (hx : ∀ n, w (x.teichmullerCoeff n) ≤ w c) :
     ∃ y ∈ (map (w.residueFieldValuation rfl).integer.subtype).range,
@@ -99,8 +104,8 @@ private theorem exists_map_eq_teichmuller_mul {x : 𝕎 R} {c : R}
       exact inv_mul_le_one₀ (pos_iff_ne_zero.mpr hwc) |>.mpr (hcoeff n)
     · rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hc, map_one, one_mul]
 
-/-- Conversely, if the image of `z` over the residue field is `[c]` times a Witt vector over the
-valuation ring, then every Teichmüller coordinate of `z` has value at most `w c`. -/
+/-- Conversely, if the image of {lean}`z` over the residue field is $`[c]` times a Witt vector over
+the valuation ring, then every Teichmüller coordinate of {lean}`z` has value at most {lean}`w c`. -/
 private theorem valuation_teichmullerCoeff_le_of_map_eq {z : 𝕎 R} {c : R}
     {y : 𝕎 w.supp.ResidueField}
     (hy : y ∈ (map (w.residueFieldValuation rfl).integer.subtype).range)
@@ -114,15 +119,16 @@ private theorem valuation_teichmullerCoeff_le_of_map_eq {z : 𝕎 R} {c : R}
     Valuation.residueFieldValuation_algebraMap]
   exact mul_le_of_le_one_right' ((mem_range_iff w).mp hy n)
 
-/-- Some Teichmüller coordinate with index at most `n` has the largest value among them. -/
+/-- Some Teichmüller coordinate with index at most {lean}`n` has the largest value among them. -/
 theorem exists_max_valuation_teichmullerCoeff (x : 𝕎 R) (n : ℕ) :
     ∃ i ≤ n, ∀ j ≤ n, w (x.teichmullerCoeff j) ≤ w (x.teichmullerCoeff i) := by
   obtain ⟨i, hi, hmax⟩ := (Finset.Iic n).exists_max_image (fun j ↦ w (x.teichmullerCoeff j))
     ⟨0, Finset.mem_Iic.mpr n.zero_le⟩
   exact ⟨i, Finset.mem_Iic.mp hi, fun j hj ↦ hmax j (Finset.mem_Iic.mpr hj)⟩
 
-/-- Truncating the Teichmüller expansion of `x` after the index `n` keeps the bound `w c` on all
-Teichmüller coordinates, provided the coordinates with index at most `n` satisfy it. -/
+/-- Truncating the Teichmüller expansion of {lean}`x` after the index {lean}`n` keeps the bound
+{lean}`w c` on all Teichmüller coordinates, provided the coordinates with index at most {lean}`n`
+satisfy it. -/
 private theorem exists_pow_dvd_sub_forall_le {x : 𝕎 R} {n : ℕ} {c : R}
     (hx : ∀ i ≤ n, w (x.teichmullerCoeff i) ≤ w c) :
     ∃ x' : 𝕎 R, (p : 𝕎 R) ^ (n + 1) ∣ x - x' ∧ ∀ i, w (x'.teichmullerCoeff i) ≤ w c := by
@@ -132,8 +138,9 @@ private theorem exists_pow_dvd_sub_forall_le {x : 𝕎 R} {n : ℕ} {c : R}
   · exact hx i (Finset.mem_Iic.mp hi)
   · simp
 
-/-- **The ultrametric inequality for Teichmüller coordinates.** If the Teichmüller coordinates of
-`x` and `y` with index at most `n` all have value at most `γ`, so do those of `x + y`. -/
+/-- *The ultrametric inequality for Teichmüller coordinates.* If the Teichmüller coordinates of
+{lean}`x` and {lean}`y` with index at most {lean}`n` all have value at most {lean}`γ`, so do those
+of $`x + y`. -/
 theorem valuation_teichmullerCoeff_add_le {x y : 𝕎 R} {n : ℕ} {γ : Γ₀}
     (hx : ∀ i ≤ n, w (x.teichmullerCoeff i) ≤ γ) (hy : ∀ i ≤ n, w (y.teichmullerCoeff i) ≤ γ) :
     ∀ i ≤ n, w ((x + y).teichmullerCoeff i) ≤ γ := by
@@ -158,9 +165,9 @@ theorem valuation_teichmullerCoeff_add_le {x y : 𝕎 R} {n : ℕ} {γ : Γ₀}
   refine (valuation_teichmullerCoeff_le_of_map_eq w (add_mem ha hb) ?_ i).trans hcγ
   rw [map_add, hax, hby, mul_add]
 
-/-- **Submultiplicativity for Teichmüller coordinates.** If the Teichmüller coordinates of `x`
-with index at most `n` have value at most `γ` and those of `y` at most `γ'`, then those of `x * y`
-have value at most `γ * γ'`. -/
+/-- *Submultiplicativity for Teichmüller coordinates.* If the Teichmüller coordinates of {lean}`x`
+with index at most {lean}`n` have value at most {lean}`γ` and those of {lean}`y` at most {lean}`γ'`,
+then those of $`x \cdot y` have value at most $`\gamma \cdot \gamma'`. -/
 theorem valuation_teichmullerCoeff_mul_le {x y : 𝕎 R} {n : ℕ} {γ γ' : Γ₀}
     (hx : ∀ i ≤ n, w (x.teichmullerCoeff i) ≤ γ) (hy : ∀ i ≤ n, w (y.teichmullerCoeff i) ≤ γ') :
     ∀ i ≤ n, w ((x * y).teichmullerCoeff i) ≤ γ * γ' := by

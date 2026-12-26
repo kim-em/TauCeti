@@ -7,22 +7,26 @@ module
 
 public import Mathlib.RingTheory.Localization.LocalizationLocalization
 public import Mathlib.RingTheory.Unramified.Locus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unramifiedness at a prime after localizing the base
 
-Let `S` be an `R`-algebra, `M` a submonoid of `R`, and `Sₘ` the localization of `S` at the image
-of `M`, an algebra over the localization `Rₘ`. A prime `q` of `Sₘ` and the prime `q ∩ S` below it
-have the same local ring, and inverting elements of `R` does not change formal unramifiedness. So
-`Sₘ` is unramified over `Rₘ` at `q` exactly when `S` is unramified over `R` at `q ∩ S`.
+Let $`S` be an $`R`-algebra, $`M` a submonoid of $`R`, and $`S_m` the localization of $`S` at the
+image of $`M`, an algebra over the localization $`R_m`. A prime $`q` of $`S_m` and the prime
+$`q \cap S` below it have the same local ring, and inverting elements of $`R` does not change formal
+unramifiedness. So $`S_m` is unramified over $`R_m` at $`q` exactly when $`S` is unramified over
+$`R` at $`q \cap S`.
 
-This is what lets a statement about the unramified locus of `S` over `R` be checked after
+This is what lets a statement about the unramified locus of $`S` over $`R` be checked after
 localizing the base at a prime, as in inductions on the dimension of the base.
 
 ## Main results
 
-* `Algebra.isUnramifiedAt_localization_iff`: `Sₘ` is unramified over `Rₘ` at `q` iff `S` is
-  unramified over `R` at `q ∩ S`.
+* {forward}`Algebra.isUnramifiedAt_localization_iff`: $`S_m` is unramified over $`R_m` at $`q` iff
+  $`S` is unramified over $`R` at $`q \cap S`.
 -/
 
 public section
@@ -33,9 +37,10 @@ variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
   {Rₘ Sₘ : Type*} [CommRing Rₘ] [CommRing Sₘ] [Algebra R Rₘ] [Algebra S Sₘ] [Algebra Rₘ Sₘ]
   [Algebra R Sₘ] [IsScalarTower R Rₘ Sₘ] [IsScalarTower R S Sₘ]
 
-/-- Let `Sₘ` be the localization of an `R`-algebra `S` at the image of a submonoid `M` of `R`, an
-algebra over the localization `Rₘ` of `R` at `M`. Then `Sₘ` is unramified over `Rₘ` at a prime
-`q` if and only if `S` is unramified over `R` at the prime `q ∩ S`. -/
+/-- Let {lean}`Sₘ` be the localization of an {lean}`R`-algebra {lean}`S` at the image of a submonoid
+{lean}`M` of {lean}`R`, an algebra over the localization {lean}`Rₘ` of {lean}`R` at {lean}`M`. Then
+{lean}`Sₘ` is unramified over {lean}`Rₘ` at a prime {lean}`q` if and only if {lean}`S` is unramified
+over {lean}`R` at the prime $`q \cap S`. -/
 theorem isUnramifiedAt_localization_iff (M : Submonoid R) [IsLocalization M Rₘ]
     [IsLocalization (algebraMapSubmonoid S M) Sₘ] (q : Ideal Sₘ) [q.IsPrime] :
     IsUnramifiedAt Rₘ q ↔ IsUnramifiedAt R (q.under S) := by

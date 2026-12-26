@@ -15,64 +15,80 @@ import Mathlib.Tactic.ComputeDegree
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.LinearCombination
 import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations of roots of monic polynomials
 
-Elementary estimates for a valuation `ν` on a ring: a product of two `ν`-integral
-elements that is a `ν`-unit has `ν`-unit factors, and the leading term of a polynomial `p`
-dominates its value at `t` as soon as it dominates each lower term, so that
-`ν (p.eval t) = ν (leadingCoeff p) * ν t ^ p.natDegree`. For `p` monic with `ν`-integral
-coefficients this holds at any `t` with `1 < ν t`, so a root of such a polynomial has value at
-most one. These estimates do not require the ring to be commutative or the value monoid to
-have inverses. With values in a group with zero, the leading term of a polynomial that need not be
-monic dominates at any `t` with `1 ≤ ν t` at which each lower coefficient has value below
-`ν (leadingCoeff p) * ν t`, and so, over a division ring, at every `t` of large enough value.
-The last estimate, that at a root of a monic cubic with `ν`-integral quadratic and linear
-coefficients and unit discriminant the derivative is a unit, is stated over a commutative ring.
+Elementary estimates for a valuation $`\nu` on a ring: a product of two $`\nu`-integral elements
+that is a $`\nu`-unit has $`\nu`-unit factors, and the leading term of a polynomial $`p` dominates
+its value at $`t` as soon as it dominates each lower term, so that
+$`\nu(p(t)) = \nu(\operatorname{leadingCoeff}(p)) \cdot \nu(t)^{\operatorname{natDegree}(p)}`. For
+$`p` monic with $`\nu`-integral coefficients this holds at any $`t` with $`1 < \nu t`, so a root of
+such a polynomial has value at most one. These estimates do not require the ring to be commutative
+or the value monoid to have inverses. With values in a group with zero, the leading term of a
+polynomial that need not be monic dominates at any $`t` with $`1 \le \nu t` at which each lower
+coefficient has value below $`\nu(\operatorname{leadingCoeff}(p)) \cdot \nu(t)`, and so, over a
+division ring, at every $`t` of large enough value. The last estimate, that at a root of a monic
+cubic with $`\nu`-integral quadratic and linear coefficients and unit discriminant the derivative is
+a unit, is stated over a commutative ring.
 
 ## Main results
 
-* `Valuation.eq_one_of_mul_eq_one`: if `ν a ≤ 1`, `ν b ≤ 1` and `ν (a * b) = 1`, then `ν a = 1`.
-* `Valuation.map_eval_eq_leadingCoeff_mul_pow`: the leading term of `p` dominates its value at `t`
-  when it dominates each lower term.
-* `Valuation.map_eval_eq_of_one_lt`: `ν (p.eval t) = ν t ^ p.natDegree` for monic `p` with
-  `ν`-integral coefficients and `1 < ν t`.
-* `Valuation.map_eval_eq_leadingCoeff_mul_pow_of_one_le` and
-  `Valuation.exists_map_eval_eq_leadingCoeff_mul_pow`: the non-monic forms, at `t` with `1 ≤ ν t`
-  whose value is large compared with the lower coefficients, and over a division ring at every `t`
-  of large enough value.
-* `Valuation.exists_pow_le_map_coeff_of_root_monic` and
-  `Valuation.exists_map_coeff_le_mul_pow_of_root`: a root `t` is bounded above by a lower
-  coefficient of a monic polynomial it annihilates and, if `ν t ≠ 0`, below by a ratio of two
+* {forward}`Valuation.eq_one_of_mul_eq_one`: if $`\nu a \le 1`, $`\nu b \le 1` and
+  $`\nu(a \cdot b) = 1`, then $`\nu a = 1`.
+* {forward}`Valuation.map_eval_eq_leadingCoeff_mul_pow`: the leading term of $`p` dominates its
+  value at $`t` when it dominates each lower term.
+* {forward}`Valuation.map_eval_eq_of_one_lt`: $`\nu(p(t)) = \nu(t)^{\operatorname{natDegree}(p)}`
+  for monic $`p` with $`\nu`-integral coefficients and $`1 < \nu t`.
+* {forward}`Valuation.map_eval_eq_leadingCoeff_mul_pow_of_one_le` and
+  {forward}`Valuation.exists_map_eval_eq_leadingCoeff_mul_pow`: the non-monic forms, at $`t` with
+  $`1 \le \nu t` whose value is large compared with the lower coefficients, and over a division ring
+  at every $`t` of large enough value.
+* {forward}`Valuation.exists_pow_le_map_coeff_of_root_monic` and
+  {forward}`Valuation.exists_map_coeff_le_mul_pow_of_root`: a root $`t` is bounded above by a lower
+  coefficient of a monic polynomial it annihilates and, if $`\nu t \ne 0`, below by a ratio of two
   coefficients of any polynomial it annihilates that has a coefficient of nonzero value. Over an
   integral extension these bounds compare the values of a valuation with those of its
   restriction.
-* `Valuation.le_one_of_root_monic`: a root of a monic polynomial with `ν`-integral coefficients
-  has value at most one.
-* `Valuation.map_quadratic_eq_of_one_lt` and `Valuation.one_lt_map_sq_add_mul_sub_iff`:
-  `map_eval_eq_of_one_lt` for the monic quadratic `t² + at + c`, and its consequence that
-  `t² + at - c` has a pole exactly where `t` does — the `x`-coordinate `λ² + a₁λ - a₂ - x₁ - x₂`
-  of a chord sum, read in its slope `λ`.
-* `Valuation.map_cubic_eq_of_one_lt` and `Valuation.le_one_of_root_cubic`: the two statements above
-  for the monic cubic `t³ + at² + bt + c`, which is the shape a Weierstrass equation takes.
-* `Valuation.map_cubic_deriv_eq_one`: at a root of a monic cubic `t³ + at² + bt + c` whose
-  discriminant has value `1`, and whose coefficients `a`, `b` (but not necessarily `c`) are
-  `ν`-integral, the derivative `3t² + 2at + b` has value `1`.
+* {forward}`Valuation.le_one_of_root_monic`: a root of a monic polynomial with $`\nu`-integral
+  coefficients has value at most one.
+* {forward}`Valuation.map_quadratic_eq_of_one_lt` and
+  {forward}`Valuation.one_lt_map_sq_add_mul_sub_iff`:
+  {forward (full := Valuation.map_eval_eq_of_one_lt)}`map_eval_eq_of_one_lt` for the monic quadratic
+  $`t^2 + at + c`, and its consequence that $`t^2 + at - c` has a pole exactly where $`t` does — the
+  $`x`-coordinate $`\lambda^2 + a_1\lambda - a_2 - x_1 - x_2` of a chord sum, read in its slope
+  $`\lambda`.
+* {forward}`Valuation.map_cubic_eq_of_one_lt` and {forward}`Valuation.le_one_of_root_cubic`: the two
+  statements above for the monic cubic $`t^3 + at^2 + bt + c`, which is the shape a Weierstrass
+  equation takes.
+* {forward}`Valuation.map_cubic_deriv_eq_one`: at a root of a monic cubic $`t^3 + at^2 + bt + c`
+  whose discriminant has value $`1`, and whose coefficients $`a`, $`b` (but not necessarily $`c`)
+  are $`\nu`-integral, the derivative $`3t^2 + 2at + b` has value $`1`.
 
-The cubic bounds apply to the Weierstrass equation: a root of the cubic is integral at every
-prime where its coefficients are integral. The companion estimate, for a polynomial expression
-in an element that is already integral, is `TauCeti.RingTheory.Valuation.Polynomial.Basic`.
+The cubic bounds apply to the Weierstrass equation: a root of the cubic is integral at every prime
+where its coefficients are integral. The companion estimate, for a polynomial expression in an
+element that is already integral, is
+{module -checked}`TauCeti.RingTheory.Valuation.Polynomial.Basic`.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` project
-(`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, commit `66889eada51a`),
-`EllipticCurves/Mathlib/Basic.lean`, section `Valuation`, together with the cubic specializations
-from `EllipticCurves/WeakMordellWeil.lean`, section `Cubic`. `map_cubic_deriv_eq_one` follows the
-private lemma of that name in the same section at the later revision `3bfe124`, without its
-hypothesis `ν c ≤ 1`: here `c` is eliminated with the root equation, and the Bézout identity that
-the source takes as a hypothesis is not needed.
+Adapted from Michael Stoll's EllipticCurves project
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0, commit
+[66889eada51a][EllipticCurves-66889ea]),
+[EllipticCurves/Mathlib/Basic.lean](https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a/EllipticCurves/Mathlib/Basic.lean),
+section {name}`Valuation`, together with the cubic specializations from
+[EllipticCurves/WeakMordellWeil.lean](https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a/EllipticCurves/WeakMordellWeil.lean),
+section Cubic. {forward (full := Valuation.map_cubic_deriv_eq_one)}`map_cubic_deriv_eq_one` follows
+the private lemma of that name in the same section at the later revision
+[3bfe124][EllipticCurves-3bfe124], without its hypothesis $`\nu c \le 1`: here $`c` is eliminated
+with the root equation, and the Bézout identity that the source takes as a hypothesis is not needed.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[EllipticCurves-3bfe124]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/3bfe12446d7b2f5ac5c4ca138c932620fe24331c
 -/
 
 public section
@@ -93,10 +109,11 @@ lemma eq_one_of_mul_eq_one (ha : ν a ≤ 1) (hb : ν b ≤ 1) (hab : ν (a * b)
     _ ≤ ν a * 1 := by gcongr
     _ = ν a := mul_one _
 
-/-- **The leading term of a polynomial dominates its value when it dominates each lower term**:
-if `ν (p.coeff i) * ν t ^ i < ν (leadingCoeff p) * ν t ^ natDegree p` for every
-`i < natDegree p`, then `ν (p.eval t) = ν (leadingCoeff p) * ν t ^ natDegree p`. This is the
-valuation form of `IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`. -/
+/-- *The leading term of a polynomial dominates its value when it dominates each lower term*: if
+$`\nu(\operatorname{coeff}(p, i)) \cdot \nu(t)^i < \nu(\operatorname{leadingCoeff}(p)) \cdot \nu(t)^{\operatorname{natDegree}(p)}`
+for every $`i < \operatorname{natDegree}(p)`, then
+{lean}`ν (p.eval t) = ν (leadingCoeff p) * ν t ^ natDegree p`. This is the valuation form of
+{name}`IsNonarchimedean.apply_eval_eq_leadingCoeff_mul_pow`. -/
 lemma map_eval_eq_leadingCoeff_mul_pow {p : L[X]}
     (hp : ∀ i < p.natDegree, ν (p.coeff i) * ν t ^ i < ν p.leadingCoeff * ν t ^ p.natDegree) :
     ν (p.eval t) = ν p.leadingCoeff * ν t ^ p.natDegree := by
@@ -104,9 +121,9 @@ lemma map_eval_eq_leadingCoeff_mul_pow {p : L[X]}
     (p := p) (t := t) fun i hi ↦ by simpa only [map_mul, map_pow] using hp i hi
   rwa [map_mul, map_pow] at h
 
-/-- If `p` is monic with coefficients that are integral for the valuation `ν` and `1 < ν t`,
-then the value of `p` at `t` is dominated by the leading term: `ν (p.eval t) = ν t ^ p.natDegree`.
-In particular, `p.eval t ≠ 0`. -/
+/-- If {lean}`p` is monic with coefficients that are integral for the valuation {lean}`ν` and
+{lean}`1 < ν t`, then the value of {lean}`p` at {lean}`t` is dominated by the leading term:
+{lean}`ν (p.eval t) = ν t ^ p.natDegree`. In particular, {lean}`p.eval t ≠ 0`. -/
 lemma map_eval_eq_of_one_lt {p : L[X]} (hp : p.Monic)
     (hcoeff : ∀ i < p.natDegree, ν (p.coeff i) ≤ 1) (ht : 1 < ν t) :
     ν (p.eval t) = ν t ^ p.natDegree := by
@@ -121,9 +138,10 @@ section Group
 
 variable {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- **The leading term of a polynomial dominates its value at a large argument**: if `ν t ≥ 1` and
-every coefficient of `p` below the leading one has value less than `ν (leadingCoeff p) * ν t`, then
-`ν (p.eval t) = ν (leadingCoeff p) * ν t ^ natDegree p`. -/
+/-- *The leading term of a polynomial dominates its value at a large argument*: if {lean}`ν t ≥ 1`
+and every coefficient of {lean}`p` below the leading one has value less than
+{lean}`ν (leadingCoeff p) * ν t`, then
+{lean}`ν (p.eval t) = ν (leadingCoeff p) * ν t ^ natDegree p`. -/
 theorem map_eval_eq_leadingCoeff_mul_pow_of_one_le (ν : Valuation L Γ₀) {p : L[X]}
     (ht : 1 ≤ ν t) (hp : ∀ i < p.natDegree, ν (p.coeff i) < ν p.leadingCoeff * ν t) :
     ν (p.eval t) = ν p.leadingCoeff * ν t ^ p.natDegree := by
@@ -136,9 +154,10 @@ theorem map_eval_eq_leadingCoeff_mul_pow_of_one_le (ν : Valuation L Γ₀) {p :
       gcongr ν p.leadingCoeff * ?_
       exact pow_le_pow_right₀ ht hi
 
-/-- **The leading term of a polynomial dominates at every large enough argument**: over a division
-ring, there is a bound `R` such that `ν (p.eval t) = ν (leadingCoeff p) * ν t ^ natDegree p`
-whenever `R < ν t`. -/
+/-- *The leading term of a polynomial dominates at every large enough argument*: over a division
+ring, there is a bound $`R` such that
+$`\nu(p(t)) = \nu(\operatorname{leadingCoeff}(p)) \cdot \nu(t)^{\operatorname{natDegree}(p)}`
+whenever $`R < \nu t`. -/
 theorem exists_map_eval_eq_leadingCoeff_mul_pow {K : Type*} [DivisionRing K] (ν : Valuation K Γ₀)
     (p : K[X]) :
     ∃ R : Γ₀, ∀ t : K, R < ν t → ν (p.eval t) = ν p.leadingCoeff * ν t ^ p.natDegree := by
@@ -156,9 +175,11 @@ theorem exists_map_eval_eq_leadingCoeff_mul_pow {K : Type*} [DivisionRing K] (ν
     ((le_max_right _ _).trans_lt ht)
   rwa [div_lt_iff₀ hlc, mul_comm] at hi'
 
-/-- **Some lower coefficient bounds a root of a monic polynomial from above.** If `t` is a root
-of a monic polynomial `p`, then `ν t ^ (natDegree p - i) ≤ ν (p.coeff i)` for some
-`i < natDegree p`: otherwise the leading term `t ^ natDegree p` would dominate `p.eval t`. -/
+/-- *Some lower coefficient bounds a root of a monic polynomial from above.* If {lean}`t` is a root
+of a monic polynomial {lean}`p`, then
+$`\nu(t)^{\operatorname{natDegree}(p) - i} \le \nu(\operatorname{coeff}(p, i))` for some
+$`i < \operatorname{natDegree}(p)`: otherwise the leading term {lean}`t ^ natDegree p` would
+dominate {lean}`p.eval t`. -/
 theorem exists_pow_le_map_coeff_of_root_monic (ν : Valuation L Γ₀) {p : L[X]} (hp : p.Monic)
     (heq : p.eval t = 0) : ∃ i < p.natDegree, ν t ^ (p.natDegree - i) ≤ ν (p.coeff i) := by
   by_contra! h
@@ -176,9 +197,10 @@ theorem exists_pow_le_map_coeff_of_root_monic (ν : Valuation L Γ₀) {p : L[X]
   rw [heq, map_zero, hp.leadingCoeff, ν.map_one, one_mul] at hdom
   exact pow_ne_zero _ ht hdom.symm
 
-/-- **A root is bounded from below by a ratio of two coefficients.** If `t` is a root of `p` with
-`ν t ≠ 0` and some coefficient of `p` has nonzero value, then there are `i < j` with
-`ν (p.coeff i) ≠ 0` and `ν (p.coeff i) ≤ ν (p.coeff j) * ν t ^ (j - i)`. -/
+/-- *A root is bounded from below by a ratio of two coefficients.* If {lean}`t` is a root of
+{lean}`p` with {lean}`ν t ≠ 0` and some coefficient of {lean}`p` has nonzero value, then there are
+$`i < j` with $`\nu(\operatorname{coeff}(p, i)) \ne 0` and
+$`\nu(\operatorname{coeff}(p, i)) \le \nu(\operatorname{coeff}(p, j)) \cdot \nu(t)^{j - i}`. -/
 theorem exists_map_coeff_le_mul_pow_of_root (ν : Valuation L Γ₀) {p : L[X]}
     (heq : p.eval t = 0) (ht : ν t ≠ 0) (hp : ∃ k, ν (p.coeff k) ≠ 0) :
     ∃ i j, i < j ∧ ν (p.coeff i) ≠ 0 ∧ ν (p.coeff i) ≤ ν (p.coeff j) * ν t ^ (j - i) := by
@@ -222,7 +244,7 @@ section Quadratic
 
 variable {c : L}
 
-/-- A monic quadratic with integral coefficients, evaluated at an element of value `> 1`, is
+/-- A monic quadratic with integral coefficients, evaluated at an element of value $`> 1`, is
 dominated by its leading term. -/
 lemma map_quadratic_eq_of_one_lt (ha : ν a ≤ 1) (hc : ν c ≤ 1) (ht : 1 < ν t) :
     ν (t ^ 2 + a * t + c) = ν t ^ 2 := by
@@ -236,8 +258,8 @@ lemma map_quadratic_eq_of_one_lt (ha : ν a ≤ 1) (hc : ν c ≤ 1) (ht : 1 < �
   rw [hdeg] at h
   simpa [eval_X_pow] using h
 
-/-- **A monic quadratic with integral coefficients has a pole exactly where its variable does**:
-`1 < ν (t² + a t - c)` if and only if `1 < ν t`, for `ν a ≤ 1` and `ν c ≤ 1`. -/
+/-- *A monic quadratic with integral coefficients has a pole exactly where its variable does*:
+$`1 < \nu(t^2 + at - c)` if and only if {lean}`1 < ν t`, for {lean}`ν a ≤ 1` and {lean}`ν c ≤ 1`. -/
 lemma one_lt_map_sq_add_mul_sub_iff (ha : ν a ≤ 1) (hc : ν c ≤ 1) :
     1 < ν (t ^ 2 + a * t - c) ↔ 1 < ν t := by
   refine ⟨fun h ↦ ?_, fun ht ↦ ?_⟩
@@ -256,7 +278,7 @@ variable {c : L}
 -- After the subsingleton value-monoid case is discharged, `ν` supplies the nontriviality
 -- of `L` needed to compute the degree and monicity of the cubic.
 
-/-- A monic cubic with integral coefficients, evaluated at an element of value `> 1`, is
+/-- A monic cubic with integral coefficients, evaluated at an element of value $`> 1`, is
 dominated by its leading term. -/
 lemma map_cubic_eq_of_one_lt (ha : ν a ≤ 1) (hb : ν b ≤ 1) (hc : ν c ≤ 1) (ht : 1 < ν t) :
     ν (t ^ 3 + a * t ^ 2 + b * t + c) = ν t ^ 3 := by
@@ -284,11 +306,11 @@ section CubicDerivative
 variable {L Γ : Type*} [CommRing L] [LinearOrderedCommMonoidWithZero Γ] (ν : Valuation L Γ)
   {t a b c : L}
 
-/-- **At a root of a monic cubic with `ν`-integral `a`, `b` and unit discriminant, the derivative
-is a unit.** If `t³ + at² + bt + c = 0`, the coefficients `a`, `b` are integral and the
-discriminant `a²b² - 4b³ - 4a³c - 27c² + 18abc` of the cubic has value `1`, then
-`3t² + 2at + b` has value `1`. At a root, the discriminant is `s² ((a² - 3b) - s)` for the
-derivative `s = 3t² + 2at + b`; integrality of `c` and `t` is not needed. -/
+/-- *At a root of a monic cubic with {lean}`ν`-integral {lean}`a`, {lean}`b` and unit discriminant,
+the derivative is a unit.* If $`t^3 + at^2 + bt + c = 0`, the coefficients {lean}`a`, {lean}`b` are
+integral and the discriminant $`a^2 b^2 - 4b^3 - 4a^3 c - 27c^2 + 18abc` of the cubic has value
+$`1`, then $`3t^2 + 2at + b` has value $`1`. At a root, the discriminant is $`s^2 ((a^2 - 3b) - s)`
+for the derivative $`s = 3t^2 + 2at + b`; integrality of {lean}`c` and {lean}`t` is not needed. -/
 lemma map_cubic_deriv_eq_one (ha : ν a ≤ 1) (hb : ν b ≤ 1)
     (heq : t ^ 3 + a * t ^ 2 + b * t + c = 0)
     (hd : ν (a ^ 2 * b ^ 2 - 4 * b ^ 3 - 4 * a ^ 3 * c - 27 * c ^ 2 + 18 * a * b * c) = 1) :

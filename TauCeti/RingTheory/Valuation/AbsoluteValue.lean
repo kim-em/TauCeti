@@ -9,6 +9,9 @@ public import Mathlib.Algebra.Order.AbsoluteValue.Basic
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Basic.NNReal.Defs
 public import Mathlib.RingTheory.Valuation.Integers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute values from valuations
@@ -19,9 +22,9 @@ ring when the value monoid is nontrivial. The construction also applies to valua
 support on general rings. When the codomain is linearly ordered, the resulting absolute value is
 nonarchimedean.
 
-In the other direction, a nonarchimedean real absolute value is a valuation with values in `ℝ≥0`
-(`AbsoluteValue.toValuation`). Its integer subring is characterized by
-`AbsoluteValue.mem_toValuation_integer_iff` using `Valuation.mem_integer_iff`.
+In the other direction, a nonarchimedean real absolute value is a valuation with values in
+$`\mathbb{R}\ge0` ({forward}`AbsoluteValue.toValuation`). Its integer subring is characterized by
+{forward}`AbsoluteValue.mem_toValuation_integer_iff` using {name}`Valuation.mem_integer_iff`.
 -/
 
 public section
@@ -86,7 +89,7 @@ end Valuation
 
 namespace AbsoluteValue
 
-/-- A nonarchimedean real absolute value, as a valuation with values in `ℝ≥0`. -/
+/-- A nonarchimedean real absolute value, as a valuation with values in $`\mathbb{R}\ge0`. -/
 def toValuation {R : Type*} [Ring R] [Nontrivial R] {w : AbsoluteValue R ℝ}
     (hw : IsNonarchimedean w) : Valuation R ℝ≥0 where
   toFun x := .mk (w x) (w.nonneg x)
@@ -95,14 +98,14 @@ def toValuation {R : Type*} [Ring R] [Nontrivial R] {w : AbsoluteValue R ℝ}
   map_mul' x y := NNReal.eq (w.map_mul x y)
   map_add_le_max' x y := by exact_mod_cast hw x y
 
-/-- The valuation attached to `w` takes the values of `w`. -/
+/-- The valuation attached to {lean}`w` takes the values of {lean}`w`. -/
 @[simp]
 theorem coe_toValuation_apply {R : Type*} [Ring R] [Nontrivial R] {w : AbsoluteValue R ℝ}
     (hw : IsNonarchimedean w) (x : R) : (w.toValuation hw x : ℝ) = w x :=
   NNReal.coe_mk _ _
 
 /-- An element is integral for the valuation attached to a nonarchimedean absolute value
-`w` if and only if its absolute value is at most one. -/
+{lean}`w` if and only if its absolute value is at most one. -/
 @[simp]
 theorem mem_toValuation_integer_iff {R : Type*} [Ring R] [Nontrivial R]
     {w : AbsoluteValue R ℝ} (hw : IsNonarchimedean w) {x : R} :

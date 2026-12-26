@@ -10,23 +10,25 @@ public import TauCeti.RingTheory.WittVector.Truncated.Teichmuller
 
 import Mathlib.RingTheory.Localization.Integer
 
+set_option doc.verso true
+
 /-!
 # Localization of truncated Witt vectors
 
-Finite p-typical Witt vectors commute with localization at any submonoid `M`: the coefficient
-map localizes at the image of `M` under the Teichmüller map. Multiplication by a representative
-of `s` scales coordinate `i` by `s ^ p ^ i`. Finitely many coordinates allow a common
+Finite p-typical Witt vectors commute with localization at any submonoid $`M`: the coefficient
+map localizes at the image of $`M` under the Teichmüller map. Multiplication by a representative
+of $`s` scales coordinate $`i` by $`s^{p^i}`. Finitely many coordinates allow a common
 denominator, including over rings with zero divisors.
 
-In particular, the coefficient map from `Wₙ(A)` to `Wₙ(A[1/s])` localizes at the
-Teichmüller representative of `s`.
+In particular, the coefficient map from $`W_n(A)` to $`W_n(A[1/s])` localizes at the
+Teichmüller representative of $`s`.
 
 The localization theorem uses the algebra structure induced by the coefficient map.
-Use `IsLocalization.algEquiv` for the canonical comparison with any other localization.
+Use {name}`IsLocalization.algEquiv` for the canonical comparison with any other localization.
 
 ## References
 
-* A. Langer and T. Zink, *De Rham–Witt cohomology for a proper and smooth morphism*,
+* A. Langer and T. Zink, _De Rham–Witt cohomology for a proper and smooth morphism_,
   Appendix A.1, p. 92. https://www.math.uni-bielefeld.de/~zink/dRW.pdf
 -/
 

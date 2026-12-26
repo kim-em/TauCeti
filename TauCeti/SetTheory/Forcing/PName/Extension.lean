@@ -9,61 +9,68 @@ public import Mathlib.ModelTheory.Substructures
 public import TauCeti.ModelTheory.SetTheory.ZFSet
 public import TauCeti.Order.PFilter.Generic
 public import TauCeti.SetTheory.Forcing.PName.Forces
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extension by a filter and the truth lemma
 
-Let `P` be a preorder of forcing conditions, smaller conditions being stronger, let `N` be a
-subname-closed set of poset names, and let `G` be a filter of conditions. The *extension*
-`N[G]` (`TauCeti.Forcing.PName.extension N G`) is the set of valuations at `G` of the names of
-`N`, a substructure of the universe of sets for the language of set theory. It is transitive,
-since `N` is subname-closed. This file proves the **truth lemma**: for a bounded formula `φ` of set
-theory whose variables are assigned names of `N`,
+Let $`P` be a preorder of forcing conditions, smaller conditions being stronger, let $`N` be a
+subname-closed set of poset names, and let $`G` be a filter of conditions. The _extension_ $`N[G]`
+({forward_lean}`TauCeti.Forcing.PName.extension N G`) is the set of valuations at $`G` of the names
+of $`N`, a substructure of the universe of sets for the language of set theory. It is transitive,
+since $`N` is subname-closed. This file proves the *truth lemma*: for a bounded formula $`\varphi`
+of set theory whose variables are assigned names of $`N`,
 
-`N[G] ⊨ φ(τ[G]) ↔ ∃ p ∈ G, p ⊩_N φ(τ)`,
+$`N[G] \models \varphi(\tau[G]) \iff \exists p \in G,\ p \Vdash_N \varphi(\tau)`,
 
-the quantifiers ranging over `N[G]` on the left and over `N` in the forcing relation
-`TauCeti.Forcing.PName.Forces` on the right. The truth lemma does not hold for every filter: it
-holds for a filter meeting a specified family of dense sets of conditions, the *truth tests* of
-`φ` (`TauCeti.Forcing.PName.truthTests`). These are
+the quantifiers ranging over $`N[G]` on the left and over $`N` in the forcing relation
+{name}`TauCeti.Forcing.PName.Forces` on the right. The truth lemma does not hold for every filter:
+it holds for a filter meeting a specified family of dense sets of conditions, the _truth tests_ of
+$`\varphi` ({forward}`TauCeti.Forcing.PName.truthTests`). These are
 
-* the atomic tests `TauCeti.Forcing.PName.memTest σ τ` and `TauCeti.Forcing.PName.eqTest σ τ`
-  for all names `σ` and `τ` of `N`: conditions deciding membership through a child of `τ`, and
-  conditions forcing equality or refuting it through a child of either name;
-* for each implication `φ → ψ` occurring in `φ`, the conditions deciding `φ`;
-* for each universal formula `∀ x, φ(x)` occurring in `φ`, the conditions forcing it or the
-  negation of one of its instances.
+* the atomic tests {forward}`TauCeti.Forcing.PName.memTest` and
+  {forward}`TauCeti.Forcing.PName.eqTest` of $`\sigma` and $`\tau`, for all names $`\sigma` and
+  $`\tau` of $`N`: conditions deciding membership through a child of
+  $`\tau`, and conditions forcing equality or refuting it through a child of either name;
+* for each implication $`\varphi \to \psi` occurring in $`\varphi`, the conditions deciding
+  $`\varphi`;
+* for each universal formula $`\forall x, \varphi(x)` occurring in $`\varphi`, the conditions
+  forcing it or the negation of one of its instances.
 
-Each truth test is dense, and when `N` is countable there are countably many of them, so every
-condition lies in a filter meeting them (`TauCeti.Forcing.PName.exists_mem_isGeneric_truthTests`,
-by the Rasiowa–Sikorski lemma). Over a countable family of names, a condition therefore forces a
-formula exactly when the formula holds in the extension by every filter through the condition
-that meets its truth tests (`TauCeti.Forcing.PName.forces_iff_forall_realize_toExtension`).
+Each truth test is dense, and when $`N` is countable there are countably many of them, so every
+condition lies in a filter meeting them
+({forward}`TauCeti.Forcing.PName.exists_mem_isGeneric_truthTests`, by the Rasiowa–Sikorski lemma).
+Over a countable family of names, a condition therefore forces a formula exactly when the formula
+holds in the extension by every filter through the condition that meets its truth tests
+({forward}`TauCeti.Forcing.PName.forces_iff_forall_realize_toExtension`).
 
 ## Main declarations
 
-* `TauCeti.Forcing.PName.extension N G`: the extension, with the valuation map
-  `TauCeti.Forcing.PName.toExtension G : N → extension N G`.
-* `TauCeti.Forcing.PName.SubnameClosed.mem_extension_of_mem`,
-  `TauCeti.Forcing.PName.SubnameClosed.realize_extensionality_extension`: the extension by a
-  subname-closed family is transitive, hence satisfies Extensionality.
-* `TauCeti.Forcing.PName.memTest`, `TauCeti.Forcing.PName.eqTest`,
-  `TauCeti.Forcing.PName.atomicTests N`: the atomic tests.
-* `TauCeti.Forcing.PName.val_mem_val_iff_exists_forcesMem`,
-  `TauCeti.Forcing.PName.val_equiv_val_iff_exists_forcesEq`: the atomic truth lemma.
-* `TauCeti.Forcing.PName.truthTests N v φ`: the truth tests of a formula, with
-  `TauCeti.Forcing.PName.isCoinitial_of_mem_truthTests` and
-  `TauCeti.Forcing.PName.countable_truthTests`.
-* `TauCeti.Forcing.PName.realize_toExtension_iff_exists_forces`: the truth lemma.
-* `TauCeti.Forcing.PName.forces_iff_forall_realize_toExtension`: forcing is truth in every
+* {forward_lean}`TauCeti.Forcing.PName.extension N G`: the extension, with the valuation map
+  {forward}`TauCeti.Forcing.PName.toExtension` $`G`, mapping names of $`N` into the extension of
+  $`N` by $`G`.
+* {forward}`TauCeti.Forcing.PName.SubnameClosed.mem_extension_of_mem`,
+  {forward}`TauCeti.Forcing.PName.SubnameClosed.realize_extensionality_extension`: the extension by
+  a subname-closed family is transitive, hence satisfies Extensionality.
+* {forward}`TauCeti.Forcing.PName.memTest`, {forward}`TauCeti.Forcing.PName.eqTest`,
+  {forward}`TauCeti.Forcing.PName.atomicTests` of $`N`: the atomic tests.
+* {forward}`TauCeti.Forcing.PName.val_mem_val_iff_exists_forcesMem`,
+  {forward}`TauCeti.Forcing.PName.val_equiv_val_iff_exists_forcesEq`: the atomic truth lemma.
+* {forward}`TauCeti.Forcing.PName.truthTests` of $`N`, $`v` and $`\varphi`: the truth tests of a
+  formula, with {forward}`TauCeti.Forcing.PName.isCoinitial_of_mem_truthTests` and
+  {forward}`TauCeti.Forcing.PName.countable_truthTests`.
+* {forward}`TauCeti.Forcing.PName.realize_toExtension_iff_exists_forces`: the truth lemma.
+* {forward}`TauCeti.Forcing.PName.forces_iff_forall_realize_toExtension`: forcing is truth in every
   extension by a filter meeting the truth tests, over a countable family of names.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §3 (the truth lemma, Theorem 3.5, proved from the definition of the forcing
   relation by recursion on formulas, Lemma 3.6).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14, the forcing
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14, the forcing
   theorem (Theorem 14.7).
 -/
 
@@ -83,20 +90,21 @@ section Extension
 
 variable (N) (G : Set P)
 
-/-- The extension `N[G]` of a set `N` of poset names by a set `G` of conditions: the sets that
-are valuations at `G` of names of `N`, with the membership of the universe of sets. -/
+/-- The extension $`N[G]` of a set {lean}`N` of poset names by a set {lean}`G` of conditions: the
+sets that are valuations at {lean}`G` of names of {lean}`N`, with the membership of the universe of
+sets. -/
 def extension : Language.set.Substructure ZFSet.{w} :=
   Substructure.closure Language.set ((fun τ : PName.{u, w} P ↦ ZFSet.mk (τ.val G)) '' N)
 
 variable {N G}
 
-/-- The elements of the extension are the valuations of the names of `N`. -/
+/-- The elements of the extension are the valuations of the names of {lean}`N`. -/
 theorem mem_extension_iff {x : ZFSet.{w}} : x ∈ extension N G ↔ ∃ τ ∈ N, ZFSet.mk (τ.val G) = x :=
   by rw [extension, Substructure.mem_closure_iff_of_isRelational, mem_image]
 
 variable (G)
 
-/-- The valuation at `G` of a name of `N`, as an element of the extension `N[G]`. -/
+/-- The valuation at {lean}`G` of a name of {lean}`N`, as an element of the extension $`N[G]`. -/
 def toExtension (τ : N) : extension N G :=
   ⟨ZFSet.mk ((τ : PName.{u, w} P).val G), mem_extension_iff.2 ⟨τ, τ.property, rfl⟩⟩
 
@@ -105,7 +113,7 @@ theorem coe_toExtension (τ : N) :
     (toExtension G τ : ZFSet.{w}) = ZFSet.mk ((τ : PName.{u, w} P).val G) :=
   (rfl)
 
-/-- Every element of the extension is the valuation of a name of `N`. -/
+/-- Every element of the extension is the valuation of a name of {lean}`N`. -/
 theorem toExtension_surjective : Function.Surjective (toExtension (N := N) G) := by
   rintro ⟨x, hx⟩
   obtain ⟨τ, hτ, rfl⟩ := mem_extension_iff.1 hx
@@ -127,15 +135,15 @@ theorem toExtension_mem_toExtension_iff {σ τ : N} :
       (σ : PName.{u, w} P).val G ∈ (τ : PName.{u, w} P).val G := by
   rw [coe_toExtension, coe_toExtension, ZFSet.mk_mem_iff]
 
-/-- **The extension is transitive.** For a subname-closed family `N`, every element of a member
-of the extension `N[G]` is a member of `N[G]`. -/
+/-- *The extension is transitive.* For a subname-closed family {lean}`N`, every element of a member
+of the extension $`N[G]` is a member of $`N[G]`. -/
 theorem SubnameClosed.mem_extension_of_mem (hN : SubnameClosed N) {x y : ZFSet.{w}}
     (hx : x ∈ extension N G) (hy : y ∈ x) : y ∈ extension N G := by
   obtain ⟨τ, hτ, rfl⟩ := mem_extension_iff.1 hx
   obtain ⟨σ, hσ, rfl⟩ := hN.exists_mem_eq_mk_val_of_mem_mk_val hτ hy
   exact mem_extension_iff.2 ⟨σ, hσ, rfl⟩
 
-/-- The extension `N[G]` by a subname-closed family `N` satisfies Extensionality, since it is
+/-- The extension $`N[G]` by a subname-closed family {lean}`N` satisfies Extensionality, since it is
 transitive. -/
 theorem SubnameClosed.realize_extensionality_extension (hN : SubnameClosed N) :
     extension N G ⊨ set.extensionality :=
@@ -147,15 +155,15 @@ variable [Preorder P]
 
 /-! ### The atomic tests -/
 
-/-- The conditions deciding through a child of `τ` whether `σ` belongs to `τ`: those forcing
-`σ ∉ τ`, that is below which no condition forces `σ ∈ τ`, and those lying below the condition of
-a child of `τ` forced equal to `σ`. -/
+/-- The conditions deciding through a child of {lean}`τ` whether {lean}`σ` belongs to {lean}`τ`:
+those forcing $`\sigma \notin \tau`, that is below which no condition forces $`\sigma \in \tau`, and
+those lying below the condition of a child of {lean}`τ` forced equal to {lean}`σ`. -/
 def memTest (σ τ : PName.{u, w} P) : Set P :=
   {p | (∀ q ≤ p, ¬σ.ForcesMem τ q) ∨ ∃ j, p ≤ τ.cond j ∧ σ.ForcesEq (τ.child j) p}
 
-/-- The conditions deciding through a child whether `σ` equals `τ`: those forcing `σ = τ`, and
-those lying below the condition of a child of one of the names and forcing that this child does
-not belong to the other name. -/
+/-- The conditions deciding through a child whether {lean}`σ` equals {lean}`τ`: those forcing
+$`\sigma = \tau`, and those lying below the condition of a child of one of the names and forcing
+that this child does not belong to the other name. -/
 def eqTest (σ τ : PName.{u, w} P) : Set P :=
   {p | σ.ForcesEq τ p ∨ (∃ i, p ≤ σ.cond i ∧ ∀ q ≤ p, ¬(σ.child i).ForcesMem τ q) ∨
     ∃ j, p ≤ τ.cond j ∧ ∀ q ≤ p, ¬(τ.child j).ForcesMem σ q}
@@ -198,21 +206,21 @@ theorem isCoinitial_eqTest (σ τ : PName.{u, w} P) : IsCoinitial (eqTest σ τ)
     exact ⟨s, .inr (.inr ⟨j, hsr.trans hrj, hs⟩), hsr.trans hrp⟩
 
 variable (N) in
-/-- The atomic tests of a set `N` of names: the tests `memTest σ τ` and `eqTest σ τ` for all
-names `σ` and `τ` of `N`. -/
+/-- The atomic tests of a set {lean}`N` of names: the tests {name}`memTest` and {name}`eqTest` of
+$`\sigma` and $`\tau`, for all names $`\sigma` and $`\tau` of {lean}`N`. -/
 def atomicTests : Set (Set P) :=
   image2 memTest N N ∪ image2 eqTest N N
 
-/-- The atomic tests of `N` are the tests `memTest σ τ` and `eqTest σ τ` for names `σ` and `τ`
-of `N`. -/
+/-- The atomic tests of {lean}`N` are the tests {name}`memTest` and {name}`eqTest` of $`\sigma` and
+$`\tau`, for names $`\sigma` and $`\tau` of {lean}`N`. -/
 @[simp]
 theorem mem_atomicTests {D : Set P} :
     D ∈ atomicTests N ↔ ∃ σ ∈ N, ∃ τ ∈ N, D = memTest σ τ ∨ D = eqTest σ τ := by
   simp only [atomicTests, mem_union, mem_image2]
   grind
 
-/-- A filter meets the atomic tests of `N` exactly when it meets `memTest σ τ` and `eqTest σ τ`
-for all names `σ` and `τ` of `N`. -/
+/-- A filter meets the atomic tests of {lean}`N` exactly when it meets {name}`memTest` and
+{name}`eqTest` of $`\sigma` and $`\tau`, for all names $`\sigma` and $`\tau` of {lean}`N`. -/
 theorem isGeneric_atomicTests_iff {G : PFilter P} :
     G.IsGeneric (atomicTests N) ↔
       ∀ σ ∈ N, ∀ τ ∈ N, (∃ p ∈ G, p ∈ memTest σ τ) ∧ ∃ p ∈ G, p ∈ eqTest σ τ := by
@@ -236,16 +244,17 @@ section Atomic
 
 variable {G : PFilter P}
 
-/-- A filter cannot contain both a condition forcing `σ ∈ τ` and a condition below which no
-condition forces it. -/
+/-- A filter cannot contain both a condition forcing $`\sigma \in \tau` and a condition below which
+no condition forces it. -/
 private theorem false_of_forcesMem_of_forall_not_forcesMem {p q : P} (hp : p ∈ G)
     (hpm : σ.ForcesMem τ p) (hq : q ∈ G) (hn : ∀ r ≤ q, ¬σ.ForcesMem τ r) : False :=
   let ⟨r, _, hrp, hrq⟩ := G.directed p hp q hq
   hn r hrq (hpm.mono hrp)
 
 /-- Membership of valuations from equality of valuations: if the equality of the valuations of
-`σ` and of each child of `τ` is witnessed by forced equality in `G`, and `G` meets `memTest σ τ`,
-then so is the membership of the valuation of `σ` in that of `τ`. -/
+{lean}`σ` and of each child of {lean}`τ` is witnessed by forced equality in {lean}`G`, and {lean}`G`
+meets {lean}`memTest σ τ`, then so is the membership of the valuation of {lean}`σ` in that of
+{lean}`τ`. -/
 private theorem val_mem_val_iff_of_forall (hmem : ∃ p ∈ G, p ∈ memTest σ τ)
     (h : ∀ j, (σ.val G).Equiv ((τ.child j).val G) ↔ ∃ p ∈ G, σ.ForcesEq (τ.child j) p) :
     σ.val G ∈ τ.val G ↔ ∃ p ∈ G, σ.ForcesMem τ p := by
@@ -264,7 +273,7 @@ variable (hN : SubnameClosed N) (hG : G.IsGeneric (atomicTests N))
 include hN hG
 
 /-- The inductive step of the atomic truth lemma for equality, assuming it for each child of
-`σ` and every name of `N`. -/
+{lean}`σ` and every name of {lean}`N`. -/
 private theorem val_equiv_val_iff_of_forall (hσ : σ ∈ N) (hτ : τ ∈ N)
     (ih : ∀ i, ∀ υ ∈ N,
       ((σ.child i).val G).Equiv (υ.val G) ↔ ∃ p ∈ G, (σ.child i).ForcesEq υ p) :
@@ -298,9 +307,10 @@ private theorem val_equiv_val_iff_of_forall (hσ : σ ∈ N) (hτ : τ ∈ N)
       obtain ⟨r, hr, hrp, hrj⟩ := G.directed p hp _ hj
       exact (PSet.Mem.congr_left hzj).2 ((hτσ j).2 ⟨r, hr, hpe.2 j r hrp hrj⟩)
 
-/-- **The atomic truth lemma for equality.** For names `σ` and `τ` of a subname-closed set `N`
-and a filter `G` meeting the atomic tests of `N`, the valuations of `σ` and `τ` at `G` are
-extensionally equivalent exactly when some condition of `G` forces `σ = τ`. -/
+/-- *The atomic truth lemma for equality.* For names {lean}`σ` and {lean}`τ` of a subname-closed set
+{lean}`N` and a filter {lean}`G` meeting the atomic tests of {lean}`N`, the valuations of {lean}`σ`
+and {lean}`τ` at {lean}`G` are extensionally equivalent exactly when some condition of {lean}`G`
+forces $`\sigma = \tau`. -/
 theorem val_equiv_val_iff_exists_forcesEq (hσ : σ ∈ N) (hτ : τ ∈ N) :
     (σ.val G).Equiv (τ.val G) ↔ ∃ p ∈ G, σ.ForcesEq τ p := by
   induction σ generalizing τ with
@@ -309,9 +319,10 @@ theorem val_equiv_val_iff_exists_forcesEq (hσ : σ ∈ N) (hτ : τ ∈ N) :
     simp only [child_mk] at hσ ⊢
     exact ih i (hN.child_mem hσ i) hυ
 
-/-- **The atomic truth lemma for membership.** For names `σ` and `τ` of a subname-closed set `N`
-and a filter `G` meeting the atomic tests of `N`, the valuation of `σ` at `G` belongs to that of
-`τ` exactly when some condition of `G` forces `σ ∈ τ`. -/
+/-- *The atomic truth lemma for membership.* For names {lean}`σ` and {lean}`τ` of a subname-closed
+set {lean}`N` and a filter {lean}`G` meeting the atomic tests of {lean}`N`, the valuation of
+{lean}`σ` at {lean}`G` belongs to that of {lean}`τ` exactly when some condition of {lean}`G` forces
+$`\sigma \in \tau`. -/
 theorem val_mem_val_iff_exists_forcesMem (hσ : σ ∈ N) (hτ : τ ∈ N) :
     σ.val G ∈ τ.val G ↔ ∃ p ∈ G, σ.ForcesMem τ p :=
   val_mem_val_iff_of_forall (((isGeneric_atomicTests_iff.1 hG) σ hσ τ hτ).1)
@@ -324,14 +335,16 @@ end Atomic
 variable {α : Type*} {n : ℕ}
 
 variable (N) in
-/-- The truth tests of a bounded formula `φ` of set theory whose free variables are assigned the
-names `v`: sets of conditions such that, when `N` is subname-closed, the truth lemma for `φ` holds
-at any filter `G` meeting them, for every assignment of names of `N` to the bound variables.
+/-- The truth tests of a bounded formula $`\varphi` of set theory whose free variables are assigned
+the names {lean}`v`: sets of conditions such that, when {lean}`N` is subname-closed, the truth lemma
+for $`\varphi` holds at any filter $`G` meeting them, for every assignment of names of {lean}`N` to
+the bound variables.
 
-* An atomic formula has the atomic tests of `N`.
-* An implication `φ → ψ` has the tests of `φ` and of `ψ`, and the conditions deciding `φ`.
-* A universal formula `∀ x, φ(x)` has the tests of `φ`, and the conditions forcing it or the
-  negation of one of its instances. -/
+* An atomic formula has the atomic tests of {lean}`N`.
+* An implication $`\varphi \to \psi` has the tests of $`\varphi` and of $`\psi`, and the conditions
+  deciding $`\varphi`.
+* A universal formula $`\forall x, \varphi(x)` has the tests of $`\varphi`, and the conditions
+  forcing it or the negation of one of its instances. -/
 def truthTests (v : α → N) : ∀ {n : ℕ}, Language.set.BoundedFormula α n → Set (Set P)
   | _, falsum => ∅
   | _, equal _ _ => atomicTests N
@@ -422,10 +435,11 @@ private theorem realize_term_toExtension (t : Language.set.Term (α ⊕ Fin n)) 
       toExtension (G : Set P) (Sum.elim v xs t.toVar) := by
   rw [← Term.var_toVar t, Term.realize_var, Term.toVar_var, ← Sum.comp_elim, Function.comp_apply]
 
-/-- **The truth lemma.** Let `N` be a subname-closed set of names and `G` a filter meeting the
-truth tests of a formula `φ` of set theory whose free variables are assigned the names `v`. Then
-`φ` holds in the extension `N[G]` at the valuations of names `xs` of `N` exactly when some
-condition of `G` forces it at `xs`, the quantifiers of the forcing relation ranging over `N`. -/
+/-- *The truth lemma.* Let {lean}`N` be a subname-closed set of names and {lean}`G` a filter meeting
+the truth tests of a formula {lean}`φ` of set theory whose free variables are assigned the names
+{lean}`v`. Then {lean}`φ` holds in the extension $`N[G]` at the valuations of names {lean}`xs` of
+{lean}`N` exactly when some condition of {lean}`G` forces it at {lean}`xs`, the quantifiers of the
+forcing relation ranging over {lean}`N`. -/
 theorem realize_toExtension_iff_exists_forces (hN : SubnameClosed N)
     {φ : Language.set.BoundedFormula α n} (hG : G.IsGeneric (truthTests N v φ)) (xs : Fin n → N) :
     φ.Realize (toExtension (G : Set P) ∘ v) (toExtension (G : Set P) ∘ xs) ↔
@@ -476,9 +490,9 @@ theorem realize_toExtension_iff_exists_forces (hN : SubnameClosed N)
     · rintro ⟨p, hp, hpa⟩ τ
       exact ⟨p, hp, hpa τ⟩
 
-/-- **Forcing is truth in the extensions.** Over a countable subname-closed set `N` of names, a
-condition `p` forces a formula exactly when the formula holds in the extension `N[G]` by every
-filter `G` containing `p` and meeting the truth tests of the formula. -/
+/-- *Forcing is truth in the extensions.* Over a countable subname-closed set {lean}`N` of names, a
+condition {lean}`p` forces a formula exactly when the formula holds in the extension $`N[G]` by
+every filter $`G` containing {lean}`p` and meeting the truth tests of the formula. -/
 theorem forces_iff_forall_realize_toExtension (hN : SubnameClosed N) (hNc : N.Countable)
     {φ : Language.set.BoundedFormula α n} {xs : Fin n → N} {p : P} :
     Forces N φ v xs p ↔ ∀ G : PFilter P, p ∈ G → G.IsGeneric (truthTests N v φ) →

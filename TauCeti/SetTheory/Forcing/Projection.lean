@@ -6,66 +6,70 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Order.PFilter.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projections of forcing preorders and quotient forcing
 
-Let `P` and `Q` be preorders of forcing conditions, smaller conditions being stronger. A map
-`f : P → Q` is a *projection* (`TauCeti.Forcing.IsProjection`) when it is monotone and has the
-*lifting property*: every strengthening `q` of the image of a condition `p` lies above the image of
-some strengthening of `p`. The coordinate projections of a product are projections, and so is
-every dense embedding, a monotone order-reflecting map with dense range. In the usual definition
-`P` and `Q` have weakest conditions and `f` sends one to the other; this makes the range of `f`
-dense (`TauCeti.Forcing.IsProjection.isCoinitial_range`), and is not needed below.
+Let $`P` and $`Q` be preorders of forcing conditions, smaller conditions being stronger. A map
+$`f : P \to Q` is a _projection_ ({forward}`TauCeti.Forcing.IsProjection`) when it is monotone and
+has the _lifting property_: every strengthening $`q` of the image of a condition $`p` lies above the
+image of some strengthening of $`p`. The coordinate projections of a product are projections, and so
+is every dense embedding, a monotone order-reflecting map with dense range. In the usual definition
+$`P` and $`Q` have weakest conditions and $`f` sends one to the other; this makes the range of $`f`
+dense ({forward}`TauCeti.Forcing.IsProjection.isCoinitial_range`), and is not needed below.
 
 A projection sends filters meeting every dense set to filters meeting every dense set: along a
 projection the conditions whose image lies below a member of a dense set form a dense set
-(`TauCeti.Forcing.IsProjection.isCoinitial_preimage_lowerClosure`).
+({forward}`TauCeti.Forcing.IsProjection.isCoinitial_preimage_lowerClosure`).
 
-For a filter `H` of `Q`, the *quotient* `P / H` is the set `f ⁻¹' H` of conditions whose image lies
-in `H`, with the order of `P`. The **quotient lemma** says that a filter `K` of `P / H` generic over
-the extension by `H` lifts to a filter of `P` generic over the ground. Here it is proved in a form
-relative to families of tests, in the manner of the product lemma
-(`Order.PFilter.isGeneric_prod_of_left`). Suppose that `H` meets, for each test `D` of a family `𝒟`
-and each condition `p` of the quotient, the set of conditions of `Q` lying below the image of a
-strengthening of `p` in `D`, or incompatible with `f p`. This set is dense when `D` is dense and
-`f` is a projection
-(`TauCeti.Forcing.IsProjection.isCoinitial_setOf_exists_mem_and_le_or_not_compatible`). Suppose
-also that the trace of each `D ∈ 𝒟` on `P / H` belongs to a family `ℰ`, and that `K` meets every
-dense member of `ℰ`. Then the upward closure of `K` in `P` meets every test of `𝒟`
-(`Order.PFilter.isGeneric_map_subtype`). In the forcing application `𝒟` is the family of dense
-subsets of `P` in a ground model `M`, `H` is generic over `M`, and `ℰ` is the family of subsets of
-`P / H` in the extension `M[H]`: the hypothesis on `K` is genericity over `M[H]`, not over `M`.
-If moreover this upward closure meets, for each `q ∈ H`, the dense set of conditions whose image
-lies below `q` or is incompatible with `q`
-(`TauCeti.Forcing.IsProjection.isCoinitial_setOf_apply_le_or_not_compatible`), then its image under
-`f` generates `H` (`Order.PFilter.map_eq_of_map_le`).
+For a filter $`H` of $`Q`, the _quotient_ $`P / H` is the set {forward_lean}`f ⁻¹' H` of conditions
+whose image lies in $`H`, with the order of $`P`. The *quotient lemma* says that a filter $`K` of
+$`P / H` generic over the extension by $`H` lifts to a filter of $`P` generic over the ground. Here
+it is proved in a form relative to families of tests, in the manner of the product lemma
+({name (scope := "TauCeti.Order.PFilter.Prod")}`Order.PFilter.isGeneric_prod_of_left`). Suppose that
+$`H` meets, for each test $`D` of a family $`\mathcal{D}` and each condition $`p` of the quotient,
+the set of conditions of $`Q` lying below the image of a strengthening of $`p` in $`D`, or
+incompatible with $`f(p)`. This set is dense when $`D` is dense and $`f` is a projection
+({forward}`TauCeti.Forcing.IsProjection.isCoinitial_setOf_exists_mem_and_le_or_not_compatible`).
+Suppose also that the trace of each $`D \in \mathcal{D}` on $`P / H` belongs to a family
+$`\mathcal{E}`, and that $`K` meets every dense member of $`\mathcal{E}`. Then the upward closure of
+$`K` in $`P` meets every test of $`\mathcal{D}` ({name}`Order.PFilter.isGeneric_map_subtype`). In
+the forcing application $`\mathcal{D}` is the family of dense subsets of $`P` in a ground model
+$`M`, $`H` is generic over $`M`, and $`\mathcal{E}` is the family of subsets of $`P / H` in the
+extension $`M[H]`: the hypothesis on $`K` is genericity over $`M[H]`, not over $`M`. If moreover
+this upward closure meets, for each $`q \in H`, the dense set of conditions whose image lies below
+$`q` or is incompatible with $`q`
+({forward}`TauCeti.Forcing.IsProjection.isCoinitial_setOf_apply_le_or_not_compatible`), then its
+image under $`f` generates $`H` ({name}`Order.PFilter.map_eq_of_map_le`).
 
-When every dense set is a test, these combine into a characterization: a filter `G` of `P` meets
-every dense subset of `P` exactly when the filter generated by its image meets every dense subset
-of `Q` and its restriction to the quotient by that filter meets every dense subset of the quotient
-(`TauCeti.Forcing.IsProjection.isGeneric_setOf_isCoinitial_iff`), and the filter of `Q` is
+When every dense set is a test, these combine into a characterization: a filter $`G` of $`P` meets
+every dense subset of $`P` exactly when the filter generated by its image meets every dense subset
+of $`Q` and its restriction to the quotient by that filter meets every dense subset of the quotient
+({forward}`TauCeti.Forcing.IsProjection.isGeneric_setOf_isCoinitial_iff`), and the filter of $`Q` is
 recovered as the filter generated by the image of the lift, the upward closure of that image
-(`TauCeti.Forcing.IsProjection.map_map_subtype_eq`).
+({forward}`TauCeti.Forcing.IsProjection.map_map_subtype_eq`).
 
 ## Main declarations
 
-* `TauCeti.Forcing.IsProjection`: projections of forcing preorders.
-* `TauCeti.Forcing.isProjection_id`, `TauCeti.Forcing.IsProjection.comp`,
-  `TauCeti.Forcing.isProjection_of_isCoinitial_range`, `TauCeti.Forcing.isProjection_fst`,
-  `TauCeti.Forcing.isProjection_snd`: identities, composites, dense embeddings and the
-  coordinate projections of a product.
-* `TauCeti.Forcing.IsProjection.isGeneric_map_setOf_isCoinitial`: a projection sends a filter
-  meeting every dense set to a filter meeting every dense set.
-* `TauCeti.Forcing.IsProjection.isGeneric_setOf_isCoinitial_iff`,
-  `TauCeti.Forcing.IsProjection.map_map_subtype_eq`: the quotient lemma when every dense set is a
-  test.
+* {forward}`TauCeti.Forcing.IsProjection`: projections of forcing preorders.
+* {forward}`TauCeti.Forcing.isProjection_id`, {forward}`TauCeti.Forcing.IsProjection.comp`,
+  {forward}`TauCeti.Forcing.isProjection_of_isCoinitial_range`,
+  {forward}`TauCeti.Forcing.isProjection_fst`, {forward}`TauCeti.Forcing.isProjection_snd`:
+  identities, composites, dense embeddings and the coordinate projections of a product.
+* {forward}`TauCeti.Forcing.IsProjection.isGeneric_map_setOf_isCoinitial`: a projection sends a
+  filter meeting every dense set to a filter meeting every dense set.
+* {forward}`TauCeti.Forcing.IsProjection.isGeneric_setOf_isCoinitial_iff`,
+  {forward}`TauCeti.Forcing.IsProjection.map_map_subtype_eq`: the quotient lemma when every dense
+  set is a test.
 
 ## References
 
-* James Cummings, *Iterated forcing and elementary embeddings*, in *Handbook of Set Theory*,
+* James Cummings, _Iterated forcing and elementary embeddings_, in _Handbook of Set Theory_,
   Springer (2010), the section on projections and quotient forcing.
-* Asaf Karagila, *Forcing and Symmetric Extensions*, lecture notes, §6.1, Theorem 6.6 (the quotient
+* Asaf Karagila, _Forcing and Symmetric Extensions_, lecture notes, §6.1, Theorem 6.6 (the quotient
   forcing of a two-step iteration).
 -/
 
@@ -77,9 +81,9 @@ namespace TauCeti.Forcing
 
 variable {P Q R : Type*} [Preorder P] [Preorder Q] [Preorder R] {f : P → Q}
 
-/-- A map `f : P → Q` between preorders of forcing conditions is a *projection* when it is monotone
-and has the *lifting property*: every strengthening `q` of the image of a condition `p` lies above
-the image of some strengthening of `p`. -/
+/-- A map $`f : P \to Q` between preorders of forcing conditions is a _projection_ when it is
+monotone and has the _lifting property_: every strengthening $`q` of the image of a condition $`p`
+lies above the image of some strengthening of $`p`. -/
 structure IsProjection (f : P → Q) : Prop where
   /-- A projection is monotone. -/
   monotone : Monotone f
@@ -114,8 +118,9 @@ theorem isProjection_fst : IsProjection (Prod.fst : P × Q → P) :=
 theorem isProjection_snd : IsProjection (Prod.snd : P × Q → Q) :=
   ⟨monotone_snd, fun x q h ↦ ⟨(x.1, q), ⟨le_rfl, h⟩, le_rfl⟩⟩
 
-/-- A projection has dense range as soon as every condition of `Q` strengthens the image of some
-condition, for instance when it sends a weakest condition of `P` to a weakest condition of `Q`. -/
+/-- A projection has dense range as soon as every condition of {lean}`Q` strengthens the image of
+some condition, for instance when it sends a weakest condition of {lean}`P` to a weakest condition
+of {lean}`Q`. -/
 theorem IsProjection.isCoinitial_range (hf : IsProjection f) (h : ∀ q, ∃ p, q ≤ f p) :
     IsCoinitial (range f) := fun q ↦ by
   obtain ⟨p, hp⟩ := h q
@@ -130,8 +135,9 @@ theorem IsProjection.isCoinitial_preimage_lowerClosure (hf : IsProjection f) {D 
   obtain ⟨p', hp', hp'q⟩ := hf.exists_le_apply_le hqp
   exact ⟨p', mem_preimage.2 (mem_lowerClosure.2 ⟨q, hq, hp'q⟩), hp'⟩
 
-/-- **A projection sends generic filters to generic filters.** If `G` meets every dense subset of
-`P`, the filter generated by its image under a projection meets every dense subset of `Q`. -/
+/-- *A projection sends generic filters to generic filters.* If {lean}`G` meets every dense subset
+of {lean}`P`, the filter generated by its image under a projection meets every dense subset of
+{lean}`Q`. -/
 theorem IsProjection.isGeneric_map_setOf_isCoinitial {F : Type*} [FunLike F P Q]
     [OrderHomClass F P Q] {f : F} (hf : IsProjection f) {G : PFilter P}
     (hG : G.IsGeneric {D | IsCoinitial D}) :
@@ -139,10 +145,10 @@ theorem IsProjection.isGeneric_map_setOf_isCoinitial {F : Type*} [FunLike F P Q]
   (PFilter.isGeneric_map_iff f).2 <| hG.subset <| image_subset_iff.2 fun _ hD ↦
     hf.isCoinitial_preimage_lowerClosure hD
 
-/-- Along a projection, for a dense set `D` of `P` and a condition `p`, the conditions of `Q` lying
-below the image of a strengthening of `p` in `D`, or incompatible with `f p`, form a dense set.
-These are the tests that the quotient lemma puts on a filter of `Q`
-(`Order.PFilter.isGeneric_map_subtype`). -/
+/-- Along a projection, for a dense set {lean}`D` of {lean}`P` and a condition {lean}`p`, the
+conditions of {lean}`Q` lying below the image of a strengthening of {lean}`p` in {lean}`D`, or
+incompatible with {lean}`f p`, form a dense set. These are the tests that the quotient lemma puts on
+a filter of {lean}`Q` ({name}`Order.PFilter.isGeneric_map_subtype`). -/
 theorem IsProjection.isCoinitial_setOf_exists_mem_and_le_or_not_compatible (hf : IsProjection f)
     {D : Set P} (hD : IsCoinitial D) (p : P) :
     IsCoinitial {r | (∃ p' ∈ D, p' ≤ p ∧ r ≤ f p') ∨ ¬∃ s, s ≤ r ∧ s ≤ f p} := fun r ↦ by
@@ -155,10 +161,10 @@ theorem IsProjection.isCoinitial_setOf_exists_mem_and_le_or_not_compatible (hf :
       (hf.monotone hp'p'').trans (hp''s.trans hsr)⟩
   · exact ⟨s, .inr hs, hsr⟩
 
-/-- Along a projection, for every condition `q` of `Q`, the conditions of `P` whose image lies below
-`q` or is incompatible with `q` form a dense set. A filter of `P` meeting these sets for the members
-of a filter `H` of `Q` has its image generating `H` once that image lies in `H`
-(`Order.PFilter.map_eq_of_map_le`). -/
+/-- Along a projection, for every condition {lean}`q` of {lean}`Q`, the conditions of {lean}`P`
+whose image lies below {lean}`q` or is incompatible with {lean}`q` form a dense set. A filter of
+{lean}`P` meeting these sets for the members of a filter $`H` of {lean}`Q` has its image generating
+$`H` once that image lies in $`H` ({name}`Order.PFilter.map_eq_of_map_le`). -/
 theorem IsProjection.isCoinitial_setOf_apply_le_or_not_compatible (hf : IsProjection f) (q : Q) :
     IsCoinitial {p | f p ≤ q ∨ ¬∃ s, s ≤ f p ∧ s ≤ q} := fun p ↦ by
   -- pull back the dense set of strengthenings of `q` and conditions incompatible with `q`
@@ -176,9 +182,10 @@ open Order.PFilter
 
 variable {P Q : Type*} [Preorder P] [Preorder Q] {H : PFilter Q}
 
-/-- **The quotient lemma, for all dense sets.** Along a projection `f`, if a filter `H` of `Q` meets
-every dense subset of `Q` and a filter `K` of the quotient `f ⁻¹' H` meets every dense subset of the
-quotient, then the upward closure of `K` in `P` meets every dense subset of `P`. -/
+/-- *The quotient lemma, for all dense sets.* Along a projection {lean}`f`, if a filter {lean}`H` of
+{lean}`Q` meets every dense subset of {lean}`Q` and a filter {lean}`K` of the quotient
+{lean}`f ⁻¹' H` meets every dense subset of the quotient, then the upward closure of {lean}`K` in
+{lean}`P` meets every dense subset of {lean}`P`. -/
 theorem isGeneric_map_subtype_setOf_isCoinitial {f : P → Q} (hf : IsProjection f)
     (hH : H.IsGeneric {D | IsCoinitial D}) {K : PFilter (f ⁻¹' (H : Set Q))}
     (hK : K.IsGeneric {E | IsCoinitial E}) :
@@ -190,9 +197,10 @@ theorem isGeneric_map_subtype_setOf_isCoinitial {f : P → Q} (hf : IsProjection
 
 variable {F : Type*} [FunLike F P Q] [OrderHomClass F P Q] {f : F}
 
-/-- **The projection of the lift.** Along a projection `f`, if a filter `H` of `Q` meets every dense
-subset of `Q` and a filter `K` of the quotient `f ⁻¹' H` meets every dense subset of the quotient,
-then the image under `f` of the upward closure of `K` in `P` generates `H`. -/
+/-- *The projection of the lift.* Along a projection {lean}`f`, if a filter {lean}`H` of {lean}`Q`
+meets every dense subset of {lean}`Q` and a filter {lean}`K` of the quotient {lean}`f ⁻¹' H` meets
+every dense subset of the quotient, then the image under {lean}`f` of the upward closure of
+{lean}`K` in {lean}`P` generates {lean}`H`. -/
 theorem map_map_subtype_eq (hf : IsProjection f) (hH : H.IsGeneric {D | IsCoinitial D})
     {K : PFilter (f ⁻¹' (H : Set Q))} (hK : K.IsGeneric {E | IsCoinitial E}) :
     (K.map (OrderEmbedding.subtype (· ∈ f ⁻¹' (H : Set Q)))).map f = H := by
@@ -203,10 +211,10 @@ theorem map_map_subtype_eq (hf : IsProjection f) (hH : H.IsGeneric {D | IsCoinit
   obtain ⟨x, -, hxp⟩ := (mem_map _).1 hp
   exact H.mem_of_le (hf.monotone hxp) x.property
 
-/-- **Generic filters along a projection.** Along a projection `f`, a filter `G` of `P` meets
-every dense subset of `P` exactly when the filter `G.map f` generated by its image meets every dense
-subset of `Q` and the restriction of `G` to the quotient `f ⁻¹' G.map f` meets every dense subset of
-the quotient. -/
+/-- *Generic filters along a projection.* Along a projection {lean}`f`, a filter {lean}`G` of
+{lean}`P` meets every dense subset of {lean}`P` exactly when the filter {lean}`G.map f` generated by
+its image meets every dense subset of {lean}`Q` and the restriction of {lean}`G` to the quotient
+{lean}`f ⁻¹' G.map f` meets every dense subset of the quotient. -/
 theorem isGeneric_setOf_isCoinitial_iff (hf : IsProjection f) {G : PFilter P} :
     G.IsGeneric {D | IsCoinitial D} ↔ (G.map f).IsGeneric {D | IsCoinitial D} ∧
       (G.restrict (f ⁻¹' (G.map f : Set Q)) fun _ ↦ apply_mem_map f).IsGeneric

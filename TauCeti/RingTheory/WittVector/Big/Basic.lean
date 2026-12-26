@@ -14,58 +14,66 @@ public import Mathlib.Data.Fin.VecNotation
 import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Algebra.Ring.InjSurj
 import Mathlib.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big Witt ring
 
-For a truncation set `S` and a commutative ring `R`, the big Witt ring `W_S(R)` is the set of
-coordinate sequences `(x_n)_{n ∈ S}` in `R`, with the unique ring structure, natural in `R`, for
-which every ghost component `w_n(x) = ∑_{d ∣ n} d * x_d ^ (n / d)`, `n ∈ S`, is a ring
-homomorphism. Addition, multiplication and negation are given by the big Witt structure
-polynomials `TauCeti.BigWitt.wittStructure` of `X 0 + X 1`, `X 0 * X 1` and `-X 0`, which have
-integer coefficients, so the operations are defined over every commutative ring, including rings
-with torsion where the ghost map is not injective. The unit has coordinates `1, 0, 0, …`.
+For a truncation set $`S` and a commutative ring $`R`, the big Witt ring $`W_S(R)` is the set of
+coordinate sequences $`(x_n)_{n \in S}` in $`R`, with the unique ring structure, natural in $`R`,
+for which every ghost component $`w_n(x) = \sum_{d \mid n} d \cdot x_d^{n / d}`, $`n \in S`, is a
+ring homomorphism. Addition, multiplication and negation are given by the big Witt structure
+polynomials {name}`TauCeti.BigWitt.wittStructure` of $`X(0) + X(1)`, $`X(0) \cdot X(1)` and
+$`-X(0)`, which have integer coefficients, so the operations are defined over every commutative
+ring, including rings with torsion where the ghost map is not injective. The unit has coordinates
+$`1, 0, 0, \ldots`.
 
 A big Witt vector is stored as its sequence of coordinates indexed by all natural numbers,
-required to vanish outside `S`; two big Witt vectors are equal exactly when all their coordinates
-are. For a prime `p`, the truncation set of divisors of `p ^ (k - 1)` recovers the `p`-typical
-Witt vectors of length `k`, and the truncation set of all positive integers gives the full big
+required to vanish outside $`S`; two big Witt vectors are equal exactly when all their coordinates
+are. For a prime $`p`, the truncation set of divisors of $`p^{k - 1}` recovers the $`p`-typical
+Witt vectors of length $`k`, and the truncation set of all positive integers gives the full big
 Witt ring.
 
 ## Main definitions
 
-* `TauCeti.BigWittVector S R`: the big Witt vectors of `R` indexed by the truncation set `S`, with
-  its `CommRing` instance.
-* `TauCeti.BigWittVector.mk' x`: the big Witt vector with coordinates `x_n`, `n ∈ S`.
-* `TauCeti.BigWittVector.ghostMap`: the ghost map `W_S(R) →+* (S → R)`, `x ↦ (w_n(x))_{n ∈ S}`.
-* `TauCeti.BigWittVector.map f`: the ring homomorphism `W_S(R) →+* W_S(R')` applying a ring
-  homomorphism `f : R →+* R'` to every coordinate.
-* `TauCeti.BigWittVector.restrict h`: for truncation sets `T ≤ S`, the ring homomorphism
-  `W_S(R) →+* W_T(R)` forgetting the coordinates outside `T`.
+* {forward}`TauCeti.BigWittVector` of $`S` and $`R`: the big Witt vectors of $`R` indexed by the
+  truncation set $`S`, with its {name}`CommRing` instance.
+* {forward}`TauCeti.BigWittVector.mk'` of $`x`: the big Witt vector with coordinates $`x_n`,
+  $`n \in S`.
+* {forward}`TauCeti.BigWittVector.ghostMap`: the ghost map a ring homomorphism from $`W_S(R)` to
+  $`S \to R`, $`x \mapsto (w_n(x))_{n \in S}`.
+* {forward}`TauCeti.BigWittVector.map` of $`f`: the ring homomorphism from $`W_S(R)` to $`W_S(R')`
+  applying a ring homomorphism $`f \colon R \to_{+*} R'` to every coordinate.
+* {forward}`TauCeti.BigWittVector.restrict` of $`h`: for truncation sets $`T \le S`, the ring
+  homomorphism from $`W_S(R)` to $`W_T(R)` forgetting the coordinates outside $`T`.
 
 ## Main results
 
-* `TauCeti.BigWittVector.ghostMap_injective`: the ghost map is injective when no prime in `S` is a
-  zero-divisor of `R`.
-* `TauCeti.BigWittVector.ghostMap_bijective_of_isUnit`: the ghost map is bijective when every
-  element of `S` is a unit of `R`.
-* `TauCeti.BigWittVector.ghostMap_map` and `TauCeti.BigWittVector.ghostMap_restrict`: ghost
-  components commute with coefficient maps and with restriction.
-* `TauCeti.BigWittVector.map_restrict`: coefficient maps commute with restriction.
+* {forward}`TauCeti.BigWittVector.ghostMap_injective`: the ghost map is injective when no prime in
+  $`S` is a zero-divisor of $`R`.
+* {forward}`TauCeti.BigWittVector.ghostMap_bijective_of_isUnit`: the ghost map is bijective when
+  every element of $`S` is a unit of $`R`.
+* {forward}`TauCeti.BigWittVector.ghostMap_map` and
+  {forward}`TauCeti.BigWittVector.ghostMap_restrict`: ghost components commute with coefficient maps
+  and with restriction.
+* {forward}`TauCeti.BigWittVector.map_restrict`: coefficient maps commute with restriction.
 
 ## Implementation notes
 
-The ring axioms are transported, as in Mathlib's construction of the `p`-typical Witt vectors
-(`Mathlib/RingTheory/WittVector/Basic.lean`). Over an integral polynomial ring the ghost map is
-injective and preserves the operations, which gives a commutative ring structure there; every
-commutative ring `R` is a quotient of `ℤ[X_r : r ∈ R]` through `MvPolynomial.counit`, and the
-coordinatewise map along it is surjective and preserves the operations. Natural-number and
-integer multiples, powers and casts are defined recursively from the basic operations.
+The ring axioms are transported, as in Mathlib's construction of the $`p`-typical Witt vectors
+({module -checked}`Mathlib.RingTheory.WittVector.Basic`). Over an integral polynomial ring the ghost
+map is injective and preserves the operations, which gives a commutative ring structure there; every
+commutative ring $`R` is a quotient of $`\mathbb{Z}[X_r : r \in R]` through
+{name}`MvPolynomial.counit`, and the coordinatewise map along it is surjective and preserves the
+operations. Natural-number and integer multiples, powers and casts are defined recursively from the
+basic operations.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), §1, Proposition 1.2.
-* J. Commelin and R. Y. Lewis, *Formalizing the ring of Witt vectors*, CPP 2021.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), §1, Proposition 1.2.
+* J. Commelin and R. Y. Lewis, _Formalizing the ring of Witt vectors_, CPP 2021.
 -/
 
 public section
@@ -76,9 +84,12 @@ namespace TauCeti
 
 open BigWitt _root_.MvPolynomial Function
 
-/-- The big Witt vectors `W_S(R)` of `R` indexed by the truncation set `S`: sequences of
-coordinates `x_n`, `n ∈ S`, stored as functions on `ℕ` vanishing outside `S`. For a commutative
-ring `R` it carries the ring structure making the ghost components ring homomorphisms. -/
+/-- The big Witt vectors $`W_S(R)` of
+{name (scope := "Mathlib.FieldTheory.Finite.Polynomial")}`MvPolynomial.R` indexed by the truncation
+set {lean}`S`: sequences of coordinates $`x_n`, $`n \in S`, stored as functions on $`\mathbb{N}`
+vanishing outside {lean}`S`. For a commutative ring
+{name (scope := "Mathlib.FieldTheory.Finite.Polynomial")}`MvPolynomial.R` it carries the ring
+structure making the ghost components ring homomorphisms. -/
 structure BigWittVector (S : TruncationSet) (R : Type*) [Zero R] where
   /-- The Witt coordinates of a big Witt vector. They vanish outside the truncation set. -/
   coeff : ℕ → R
@@ -111,8 +122,8 @@ instance : Subsingleton (BigWittVector ⊥ R) :=
     rw [x.coeff_eq_zero_of_notMem n TruncationSet.notMem_bot,
       y.coeff_eq_zero_of_notMem n TruncationSet.notMem_bot]⟩
 
-/-- The big Witt vector with coordinates `x_n`, `n ∈ S`: the coordinates of `x` outside `S` are
-discarded. -/
+/-- The big Witt vector with coordinates $`x_n`, $`n \in S`: the coordinates of {lean}`x` outside
+{lean}`S` are discarded. -/
 def mk' (x : ℕ → R) : BigWittVector S R :=
   ⟨(S : Set ℕ).indicator x, fun _ hn ↦ Set.indicator_of_notMem hn _⟩
 
@@ -140,12 +151,13 @@ variable [CommRing R] [CommRing R'] [CommRing R'']
 
 /-! ### The ring operations
 
-The operations are first defined as local instances, from which the `CommRing` instance is
-assembled; afterwards only the `CommRing` instance is in use. -/
+The operations are first defined as local instances, from which the {name}`CommRing` instance is
+assembled; afterwards only the {name}`CommRing` instance is in use. -/
 
 section Construction
 
-/-- Evaluation of the big Witt structure polynomials of `Φ` at a family of big Witt vectors. -/
+/-- Evaluation of the big Witt structure polynomials of {lean}`Φ` at a family of big Witt vectors.
+-/
 private def peval {idx : Type*} (Φ : MvPolynomial idx ℤ) (x : idx → BigWittVector S R) :
     BigWittVector S R where
   coeff := (S : Set ℕ).indicator fun n ↦
@@ -384,16 +396,17 @@ private theorem mapFun_intCast (f : R →+* R') (n : ℤ) :
 /-! ### The commutative ring structure -/
 
 /-- Over an integral polynomial ring the ghost map is injective, so the ring axioms can be pulled
-back from the product ring `S → MvPolynomial σ ℤ`. -/
+back from the product ring {lean}`S → MvPolynomial σ ℤ`. -/
 private abbrev commRingAux (σ : Type*) : CommRing (BigWittVector S (MvPolynomial σ ℤ)) :=
   (ghostFun_injective fun _ _ hp ↦ .of_ne_zero (Nat.cast_ne_zero.2 hp.ne_zero)).commRing _
     ghostFun_zero ghostFun_one ghostFun_add ghostFun_mul ghostFun_neg ghostFun_sub
     ghostFun_nsmul ghostFun_zsmul ghostFun_pow ghostFun_natCast ghostFun_intCast
 
 /-- The commutative ring structure on the big Witt vectors, pushed forward from the integral
-polynomial ring `ℤ[X_r : r ∈ R]` along the surjection `MvPolynomial.counit R`. It is the
-`CommRing` instance on `BigWittVector S R`; its operations are described by `coeff_zero`,
-`coeff_one`, `coeff_add_of_mem`, `coeff_mul_of_mem` and `coeff_neg_of_mem`. -/
+polynomial ring $`\mathbb{Z}[X_r : r \in R]` along the surjection {lean}`MvPolynomial.counit R`. It
+is the {name}`CommRing` instance on {lean}`BigWittVector S R`; its operations are described by
+{forward}`coeff_zero`, {forward}`coeff_one`, {forward}`coeff_add_of_mem`,
+{forward}`coeff_mul_of_mem` and {forward}`coeff_neg_of_mem`. -/
 @[instance_reducible]
 def commRing : CommRing (BigWittVector S R) :=
   letI := commRingAux (S := S) R
@@ -431,22 +444,22 @@ theorem coeff_one_of_ne_one {n : ℕ} (hn : n ≠ 1) : (1 : BigWittVector S R).c
   · simp [Set.indicator_of_mem h, hn]
   · exact Set.indicator_of_notMem h _
 
-/-- The coordinates of a sum are the big Witt structure polynomials of `X 0 + X 1` evaluated at the
-coordinates of the summands. -/
+/-- The coordinates of a sum are the big Witt structure polynomials of
+{lean}`(X 0 + X 1 : MvPolynomial (Fin 2) ℤ)` evaluated at the coordinates of the summands. -/
 theorem coeff_add_of_mem (x y : BigWittVector S R) {n : ℕ} (hn : n ∈ S) :
     (x + y).coeff n = aeval (fun ik : Fin 2 × ℕ ↦ (![x, y] ik.fst).coeff ik.snd)
       (wittStructure (X 0 + X 1) n) :=
   coeff_peval_of_mem _ _ hn
 
-/-- The coordinates of a product are the big Witt structure polynomials of `X 0 * X 1` evaluated
-at the coordinates of the factors. -/
+/-- The coordinates of a product are the big Witt structure polynomials of $`X(0) \cdot X(1)`
+evaluated at the coordinates of the factors. -/
 theorem coeff_mul_of_mem (x y : BigWittVector S R) {n : ℕ} (hn : n ∈ S) :
     (x * y).coeff n = aeval (fun ik : Fin 2 × ℕ ↦ (![x, y] ik.fst).coeff ik.snd)
       (wittStructure (X 0 * X 1) n) :=
   coeff_peval_of_mem _ _ hn
 
-/-- The coordinates of a negative are the big Witt structure polynomials of `-X 0` evaluated at the
-coordinates of the vector. -/
+/-- The coordinates of a negative are the big Witt structure polynomials of
+{lean}`(-X 0 : MvPolynomial (Fin 1) ℤ)` evaluated at the coordinates of the vector. -/
 theorem coeff_neg_of_mem (x : BigWittVector S R) {n : ℕ} (hn : n ∈ S) :
     (-x).coeff n = aeval (fun ik : Fin 1 × ℕ ↦ (![x] ik.fst).coeff ik.snd)
       (wittStructure (-X 0) n) :=
@@ -454,8 +467,8 @@ theorem coeff_neg_of_mem (x : BigWittVector S R) {n : ℕ} (hn : n ∈ S) :
 
 /-! ### The ghost map -/
 
-/-- The ghost map `W_S(R) →+* (S → R)`, sending a big Witt vector `x` to its ghost components
-`w_n(x) = ∑_{d ∣ n} d * x_d ^ (n / d)`, `n ∈ S`. -/
+/-- The ghost map a ring homomorphism from $`W_S(R)` to $`S \to R`, sending a big Witt vector $`x`
+to its ghost components $`w_n(x) = \sum_{d \mid n} d \cdot x_d^{n / d}`, $`n \in S`. -/
 def ghostMap : BigWittVector S R →+* (S → R) where
   toFun := ghostFun
   map_zero' := ghostFun_zero
@@ -467,14 +480,17 @@ theorem ghostMap_apply (x : BigWittVector S R) (n : S) :
     ghostMap x n = ghostPolynomial n x.coeff :=
   (rfl)
 
-/-- **Injectivity of the ghost map.** If no prime in `S` is a zero-divisor of `R`, a big Witt
-vector is determined by its ghost components. -/
+/-- *Injectivity of the ghost map.* If no prime in {lean}`S` is a zero-divisor of
+{name (scope := "Mathlib.FieldTheory.Finite.Polynomial")}`MvPolynomial.R`, a big Witt vector is
+determined by its ghost components. -/
 theorem ghostMap_injective (hS : ∀ p ∈ S, p.Prime → IsSMulRegular R (p : R)) :
     Injective (ghostMap : BigWittVector S R →+* (S → R)) :=
   ghostFun_injective hS
 
-/-- If every element of `S` is a unit of `R`, the ghost map is bijective: every sequence indexed
-by `S` is the sequence of ghost components of exactly one big Witt vector. -/
+/-- If every element of {lean}`S` is a unit of
+{name (scope := "Mathlib.FieldTheory.Finite.Polynomial")}`MvPolynomial.R`, the ghost map is
+bijective: every sequence indexed by {lean}`S` is the sequence of ghost components of exactly one
+big Witt vector. -/
 theorem ghostMap_bijective_of_isUnit (hS : ∀ n ∈ S, IsUnit (n : R)) :
     Bijective (ghostMap : BigWittVector S R →+* (S → R)) := by
   classical
@@ -488,8 +504,8 @@ theorem ghostMap_bijective_of_isUnit (hS : ∀ n ∈ S, IsUnit (n : R)) :
 
 /-! ### Functoriality in the coefficients -/
 
-/-- The ring homomorphism `W_S(R) →+* W_S(R')` induced by a ring homomorphism `f : R →+* R'`,
-applying `f` to every coordinate. -/
+/-- The ring homomorphism from $`W_S(R)` to $`W_S(R')` induced by a ring homomorphism
+{lean}`f : R →+* R'`, applying {lean}`f` to every coordinate. -/
 def map (f : R →+* R') : BigWittVector S R →+* BigWittVector S R' where
   toFun := mapFun f
   map_zero' := mapFun_zero f
@@ -555,8 +571,8 @@ private theorem restrictFun_peval (h : T ≤ S) {idx : Type*} (Φ : MvPolynomial
     exact (coeff_mk'_of_mem _ (T.mem_of_dvd hn hd)).symm
   · rw [coeff_eq_zero_of_notMem _ n hn, coeff_eq_zero_of_notMem _ n hn]
 
-/-- For truncation sets `T ≤ S`, the restriction `W_S(R) →+* W_T(R)`, which forgets the
-coordinates outside `T`. -/
+/-- For truncation sets $`T \le S`, the restriction from $`W_S(R)` to $`W_T(R)`, which forgets the
+coordinates outside {lean}`T`. -/
 def restrict (h : T ≤ S) : BigWittVector S R →+* BigWittVector T R where
   toFun := restrictFun h
   map_zero' := ext fun n ↦ Set.indicator_apply_eq_zero.2 fun _ ↦ coeff_zero n

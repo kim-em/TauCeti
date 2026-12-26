@@ -9,33 +9,38 @@ public import TauCeti.InformationTheory.Hellinger.Basic
 public import TauCeti.Statistics.Bayes.Posterior
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Half
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hellinger stability of the posterior in the data
 
-For a prior `μ₀` with a Gaussian tail `∫ exp(α ‖u‖²) dμ₀ < ∞` and a potential `Φ(u; y)` that is
-bounded below by `M - ε ‖u‖²` and locally Lipschitz in the data with constant `exp(ε ‖u‖² + C)`,
-for data in a ball of radius `r`, the posteriors depend locally Lipschitz continuously on the data
-in the Hellinger distance: `sqHellinger(μʸ, μʸ') ≤ C(r) ‖y - y'‖²` for `‖y‖, ‖y'‖ < r`.
+For a prior $`\mu_0` with a Gaussian tail $`\int \exp(\alpha \|u\|^2) \, d\mu_0 < \infty` and a
+potential $`\Phi(u; y)` that is bounded below by $`M - \varepsilon \|u\|^2` and locally Lipschitz in
+the data with constant $`\exp(\varepsilon \|u\|^2 + C)`, for data in a ball of radius $`r`, the
+posteriors depend locally Lipschitz continuously on the data in the Hellinger distance:
+$`\operatorname{sqHellinger}(\mu^y, \mu^{y'}) \le C(r) \|y - y'\|^2` for $`\|y\|, \|y'\| < r`.
 
-The posterior has the density `a_y² / ∫ a_y²` with respect to `μ₀`, where
-`a_y = exp(-Φ(·; y) / 2)`, so the squared Hellinger distance is at most
-`∫ (a_y - a_y')² / √(Z(y) Z(y'))` (`TauCeti.sqHellinger_withDensity_sq_div_le`). The numerator is
-at most a constant times `‖y - y'‖² ∫ exp(α ‖u‖²) dμ₀`, by the Lipschitz bound of the exponential
-on a half-line, and the evidence `Z(y)` is bounded below on the ball by comparison with `y = 0`.
+The posterior has the density $`a_y^2 / \int a_y^2` with respect to $`\mu_0`, where
+$`a_y = \exp(-\Phi(\cdot; y) / 2)`, so the squared Hellinger distance is at most
+$`\int (a_y - a_{y'})^2 / \sqrt{Z(y) Z(y')}` ({name}`TauCeti.sqHellinger_withDensity_sq_div_le`).
+The numerator is at most a constant times $`\|y - y'\|^2 \int \exp(\alpha \|u\|^2) \, d\mu_0`, by
+the Lipschitz bound of the exponential on a half-line, and the evidence $`Z(y)` is bounded below on
+the ball by comparison with $`y = 0`.
 
 ## Main results
 
-* `TauCeti.bayesPosterior_eq_withDensity_sq`: the posterior has the density `a_y² / ∫ a_y²` with
-  respect to the prior, where `a_y = exp(-Φ(·; y) / 2)`.
-* `TauCeti.sqHellinger_bayesPosterior_le`: local Lipschitz dependence of the posterior on the data
-  in the squared Hellinger distance.
+* {forward}`TauCeti.bayesPosterior_eq_withDensity_sq`: the posterior has the density
+  $`a_y^2 / \int a_y^2` with respect to the prior, where $`a_y = \exp(-\Phi(\cdot; y) / 2)`.
+* {forward}`TauCeti.sqHellinger_bayesPosterior_le`: local Lipschitz dependence of the posterior on
+  the data in the squared Hellinger distance.
 
 ## References
 
-* A. M. Stuart, *Inverse problems: a Bayesian perspective*, Acta Numerica 19 (2010), 451–559,
+* A. M. Stuart, _Inverse problems: a Bayesian perspective_, Acta Numerica 19 (2010), 451–559,
   Theorem 4.2, p. 501.
-* T. J. Sullivan, *Introduction to Uncertainty Quantification*, Springer, 2015, Theorem 6.9,
+* T. J. Sullivan, _Introduction to Uncertainty Quantification_, Springer, 2015, Theorem 6.9,
   p. 103.
 -/
 
@@ -50,9 +55,9 @@ section Density
 
 variable {X Y : Type*} [MeasurableSpace X]
 
-/-- For a measurable potential, the posterior has the density `a_y² / ∫ a_y²` with respect to the
-prior, where `a_y = exp(-Φ(·; y) / 2)`; when the evidence is infinite both sides are the zero
-measure. -/
+/-- For a measurable potential, the posterior has the density $`a_y^2 / \int a_y^2` with respect to
+the prior, where $`a_y = \exp(-\Phi(\cdot; y) / 2)`; when the evidence is infinite both sides are
+the zero measure. -/
 theorem bayesPosterior_eq_withDensity_sq {μ₀ : Measure X} {Φ : X → Y → ℝ} {y : Y}
     (hm : Measurable fun u ↦ Φ u y) :
     bayesPosterior μ₀ Φ y = μ₀.withDensity fun u ↦ ENNReal.ofReal
@@ -64,10 +69,10 @@ end Density
 
 variable {X Y : Type*} [NormedAddCommGroup X] [MeasurableSpace X] [SeminormedAddCommGroup Y]
 
-/-- Under a lower bound `Φ(u; y) ≥ M - (α / 3) ‖u‖²` and the data-Lipschitz bound with constant
-`exp((α / 3) ‖u‖² + K)` on the ball of radius `r > 0`, the evidence `∫ exp(-Φ(u; y)) dμ₀` is
-bounded below on the ball by a positive constant, given that `exp(-Φ(·; y))` is integrable for
-`y` in the ball. -/
+/-- Under a lower bound $`\Phi(u; y) \ge M - (\alpha / 3) \|u\|^2` and the data-Lipschitz bound with
+constant $`\exp((\alpha / 3) \|u\|^2 + K)` on the ball of radius $`r > 0`, the evidence
+$`\int \exp(-\Phi(u; y)) \, d\mu_0` is bounded below on the ball by a positive constant, given that
+$`\exp(-\Phi(\cdot; y))` is integrable for $`y` in the ball. -/
 private theorem exists_pos_le_integral_exp_neg [OpensMeasurableSpace X] {μ₀ : Measure X}
     [NeZero μ₀] {α : ℝ} (hα : 0 < α) (hg : Integrable (fun u ↦ Real.exp (α * ‖u‖ ^ 2)) μ₀)
     {Φ : X → Y → ℝ} (hm : ∀ y, Measurable fun u ↦ Φ u y) {r M K : ℝ} (hr : 0 < r)
@@ -96,9 +101,11 @@ private theorem exists_pos_le_integral_exp_neg [OpensMeasurableSpace X] {μ₀ :
   exact ⟨_, integral_exp_pos hint₀, fun y hy ↦ integral_mono hint₀ (hint y hy) fun u ↦
     Real.exp_le_exp.2 (neg_le_neg (hcmp u hy))⟩
 
-/-- Under a lower bound `Φ(u; y) ≥ M - (α / 3) ‖u‖²` and the data-Lipschitz bound with constant
-`exp((α / 3) ‖u‖² + K)` on the ball of radius `r`, the half-likelihoods `a_y = exp(-Φ(·; y) / 2)`
-satisfy `∫ (a_y - a_y')² dμ₀ ≤ e^{2K - M} / 4 · ‖y - y'‖² ∫ exp(α ‖u‖²) dμ₀` on the ball. -/
+/-- Under a lower bound $`\Phi(u; y) \ge M - (\alpha / 3) \|u\|^2` and the data-Lipschitz bound with
+constant $`\exp((\alpha / 3) \|u\|^2 + K)` on the ball of radius {lean}`r`, the half-likelihoods
+$`a_y = \exp(-\Phi(\cdot; y) / 2)` satisfy
+$`\int (a_y - a_{y'})^2 \, d\mu_0 \le e^{2K - M} / 4 \cdot \|y - y'\|^2 \int \exp(\alpha \|u\|^2) \, d\mu_0`
+on the ball. -/
 private theorem integral_sq_exp_neg_half_sub_le {μ₀ : Measure X} {α : ℝ} {Φ : X → Y → ℝ}
     {r M K : ℝ} (hM : ∀ u y, ‖y‖ < r → M - α / 3 * ‖u‖ ^ 2 ≤ Φ u y)
     (hK : ∀ u y₁ y₂, ‖y₁‖ < r → ‖y₂‖ < r →
@@ -132,12 +139,14 @@ private theorem integral_sq_exp_neg_half_sub_le {μ₀ : Measure X} {α : ℝ} {
     _ = E₁ ^ 2 * E₂ ^ 2 * ‖y - y'‖ ^ 2 / 4 := by ring
     _ = _ := by rw [hE]; ring
 
-/-- **Local Lipschitz dependence of the posterior on the data.** Let the prior `μ₀` be nonzero
-with a Gaussian tail `∫ exp(α ‖u‖²) dμ₀ < ∞` for some `α > 0`, on a space whose open sets are
-measurable. Let each `Φ(·; y)` be measurable, and for every `ε > 0` and `r > 0` let
-`Φ(u; y) ≥ M - ε ‖u‖²` and `|Φ(u; y₁) - Φ(u; y₂)| ≤ exp(ε ‖u‖² + C) ‖y₁ - y₂‖` for data in the
-ball of radius `r`, with constants `M` and `C` depending on `ε` and `r`. Then for every `r` there
-is `C(r)` with `sqHellinger(μʸ, μʸ') ≤ C(r) ‖y - y'‖²` for `‖y‖, ‖y'‖ < r`
+/-- *Local Lipschitz dependence of the posterior on the data.* Let the prior {lean}`μ₀` be nonzero
+with a Gaussian tail $`\int \exp(\alpha \|u\|^2) \, d\mu_0 < \infty` for some $`\alpha > 0`, on a
+space whose open sets are measurable. Let each $`\Phi(\cdot; y)` be measurable, and for every
+$`\varepsilon > 0` and $`r > 0` let $`\Phi(u; y) \ge M - \varepsilon \|u\|^2` and
+$`|\Phi(u; y_1) - \Phi(u; y_2)| \le \exp(\varepsilon \|u\|^2 + C) \|y_1 - y_2\|` for data in the
+ball of radius {lean}`r`, with constants $`M` and $`C` depending on $`\varepsilon` and {lean}`r`.
+Then for every {lean}`r` there is $`C(r)` with
+$`\operatorname{sqHellinger}(\mu^y, \mu^{y'}) \le C(r) \|y - y'\|^2` for $`\|y\|, \|y'\| < r`
 (Stuart, Theorem 4.2). -/
 theorem sqHellinger_bayesPosterior_le [OpensMeasurableSpace X] (μ₀ : Measure X) [NeZero μ₀]
     (hμ₀ : ∃ α > 0, ∫⁻ u, ENNReal.ofReal (Real.exp (α * ‖u‖ ^ 2)) ∂μ₀ ≠ ∞)

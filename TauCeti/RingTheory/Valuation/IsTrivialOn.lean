@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Valuation.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuations trivial on a base ring
@@ -16,19 +19,19 @@ constants, because an algebra map fixes them.
 
 A valuation trivial on a base ring also sees the base as scalars of size one, so a family of
 elements with pairwise distinct nonzero valuations is linearly independent over the base, by
-`Valuation.linearIndependent_of_map_smul_ne`.
+{name}`Valuation.linearIndependent_of_map_smul_ne`.
 
 ## Main results
 
-* `Valuation.IsTrivialOn.comap`: **restriction preserves triviality on the base**, for a valuation
-  on any algebra restricted along any algebra map over that base.
-* `Valuation.linearIndependent_of_injective`: **elements of pairwise distinct nonzero valuations
-  are linearly independent** over a base ring on which the valuation is trivial.
+* {forward}`Valuation.IsTrivialOn.comap`: *restriction preserves triviality on the base*, for a
+  valuation on any algebra restricted along any algebra map over that base.
+* {forward}`Valuation.linearIndependent_of_injective`: *elements of pairwise distinct nonzero
+  valuations are linearly independent* over a base ring on which the valuation is trivial.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic], for valuations, their restriction along a ring map,
-  and triviality on a base ring.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_], for valuations, their restriction along a ring
+  map, and triviality on a base ring.
 -/
 
 public section
@@ -37,16 +40,16 @@ namespace Valuation
 
 variable {Γ₀ : Type*} [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- **Restricting a valuation along an algebra map preserves triviality on the base.** An algebra
+/-- *Restricting a valuation along an algebra map preserves triviality on the base.* An algebra
 map fixes the base, so the restricted valuation takes the same values on constants. -/
 instance IsTrivialOn.comap {A B C : Type*} [CommSemiring A] [Ring B] [Ring C] [Algebra A B]
     [Algebra A C] (v : Valuation C Γ₀) (f : B →ₐ[A] C) [v.IsTrivialOn A] :
     (v.comap f.toRingHom).IsTrivialOn A where
   eq_one a ha := by simpa using Valuation.IsTrivialOn.eq_one (v := v) a ha
 
-/-- **Elements of pairwise distinct nonzero valuations are linearly independent** over a base ring
-on which the valuation is trivial. Such a valuation gives each nonzero multiple `a • f i` the
-valuation of `f i`, so this is the case of `Valuation.linearIndependent_of_map_smul_ne` with
+/-- *Elements of pairwise distinct nonzero valuations are linearly independent* over a base ring
+on which the valuation is trivial. Such a valuation gives each nonzero multiple $`a \cdot f i` the
+valuation of $`f(i)`, so this is the case of {name}`Valuation.linearIndependent_of_map_smul_ne` with
 trivial scalars. -/
 theorem linearIndependent_of_injective {A B : Type*} [CommRing A] [Ring B] [Algebra A B]
     (v : Valuation B Γ₀) [v.IsTrivialOn A] {ι : Type*} {f : ι → B} (hf : ∀ i, v (f i) ≠ 0)

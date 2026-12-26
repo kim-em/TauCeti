@@ -13,59 +13,64 @@ public import Mathlib.RingTheory.Valuation.Extension
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 import TauCeti.Algebra.GroupWithZero.Range
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence from distinct valuations
 
-Let `v` be a valuation on an algebra `B` over a commutative ring `A`, and let `f` be a family of
-elements of `B`. Suppose that every nonzero scalar multiple `a • f i` has nonzero valuation, and
-that multiples of two different members of the family never have the same valuation. Then `f` is
-linearly independent over `A`: in a linear combination with a nonzero coefficient, the summand of
-largest valuation is unique, so it dictates the valuation of the sum, which cannot vanish.
+Let $`v` be a valuation on an algebra $`B` over a commutative ring $`A`, and let $`f` be a family of
+elements of $`B`. Suppose that every nonzero scalar multiple $`a \cdot f i` has nonzero valuation,
+and that multiples of two different members of the family never have the same valuation. Then $`f`
+is linearly independent over $`A`: in a linear combination with a nonzero coefficient, the summand
+of largest valuation is unique, so it dictates the valuation of the sum, which cannot vanish.
 
-When `v` is trivial on `A`, the hypothesis only asks the members of the family to have pairwise
-distinct nonzero valuations. When `v` is not trivial on `A`, it asks their valuations to lie in
-different cosets of the image of `A`. This is how the value-group index of a valued field
+When $`v` is trivial on $`A`, the hypothesis only asks the members of the family to have pairwise
+distinct nonzero valuations. When $`v` is not trivial on $`A`, it asks their valuations to lie in
+different cosets of the image of $`A`. This is how the value-group index of a valued field
 extension, and with it the ramification index, is bounded by the degree of the extension.
 
-Several valuations give a second criterion. If `v i` are valuations on an algebra over a field `K`,
-all at most `1` on a valuation subring `O` of `K`, and `e i` is strictly the largest member of a
-family `e` for `v i`, then `e` is linearly independent over `K`: in a relation, divide by a
-coefficient dividing all the others in `O`, and the summand `e k` dominates for `v k`. This is how
-the number of extensions of a valuation to a finite extension is bounded by the degree.
+Several valuations give a second criterion. If $`v_i` are valuations on an algebra over a field
+$`K`, all at most $`1` on a valuation subring $`O` of $`K`, and $`e_i` is strictly the largest
+member of a family $`e` for $`v_i`, then $`e` is linearly independent over $`K`: in a relation,
+divide by a coefficient dividing all the others in $`O`, and the summand $`e_k` dominates for
+$`v_k`. This is how the number of extensions of a valuation to a finite extension is bounded by the
+degree.
 
-Residues give a third criterion. If `vL` extends `vK` and the residues of elements `y i` of the
-valuation ring of `vL` are linearly independent over the residue field of `vK`, then the `y i`
-behave like an orthonormal family: a combination `∑ cᵢ yᵢ` has the value of its largest
-coefficient, so the `y i` are linearly independent. This is how the residue degree of an extension
-is bounded by its degree.
+Residues give a third criterion. If $`\operatorname{vL}` extends $`\operatorname{vK}` and the
+residues of elements $`y_i` of the valuation ring of $`\operatorname{vL}` are linearly independent
+over the residue field of $`\operatorname{vK}`, then the $`y_i` behave like an orthonormal family: a
+combination $`\sum c_i y_i` has the value of its largest coefficient, so the $`y_i` are linearly
+independent. This is how the residue degree of an extension is bounded by its degree.
 
 ## Main results
 
-* `Valuation.linearIndependent_of_map_smul_ne`: a family whose nonzero scalar multiples have
-  nonzero valuations, distinct for different members, is linearly independent.
-* `Valuation.map_smul_ne_of_quotient_valueGroup`: nonzero scalar multiples of elements with
+* {forward}`Valuation.linearIndependent_of_map_smul_ne`: a family whose nonzero scalar multiples
+  have nonzero valuations, distinct for different members, is linearly independent.
+* {forward}`Valuation.map_smul_ne_of_quotient_valueGroup`: nonzero scalar multiples of elements with
   valuations in distinct cosets of the base value group have distinct valuations.
-* `Valuation.exists_map_eq_map_smul_of_quotient_valueGroup`: conversely, elements with
+* {forward}`Valuation.exists_map_eq_map_smul_of_quotient_valueGroup`: conversely, elements with
   valuations in the same coset of the base value group differ in valuation by a scalar.
-* `Valuation.linearIndependent_of_quotient_valueGroup` and
-  `Valuation.exists_linearIndependent_quotient_valueGroup`: elements with valuations in distinct
-  cosets of the base value group are linearly independent, and on a division ring a family
+* {forward}`Valuation.linearIndependent_of_quotient_valueGroup` and
+  {forward}`Valuation.exists_linearIndependent_quotient_valueGroup`: elements with valuations in
+  distinct cosets of the base value group are linearly independent, and on a division ring a family
   indexed by the value-group quotient exists.
-* `Valuation.linearIndependent_of_map_lt`: a family in which each member strictly dominates the
-  others for its own valuation, the valuations being bounded on a common valuation subring of the
-  scalars, is linearly independent.
-* `Valuation.HasExtension.map_sum_smul_eq_sup`: if the residues of the `y i ∈ L₀` with `i ∈ s`
-  are linearly independent over the residue field of `K`, then `vL (∑ i ∈ s, c i • y i)` is the
-  largest of the values `vL (c i)`.
-* `Valuation.HasExtension.linearIndependent_of_linearIndependent_residue`: such `y i` are linearly
-  independent over `K`.
+* {forward}`Valuation.linearIndependent_of_map_lt`: a family in which each member strictly dominates
+  the others for its own valuation, the valuations being bounded on a common valuation subring of
+  the scalars, is linearly independent.
+* {forward}`Valuation.HasExtension.map_sum_smul_eq_sup`: if the residues of the $`y i \in L_0` with
+  $`i \in s` are linearly independent over the residue field of $`K`, then
+  $`\operatorname{vL}\left(\sum_{i \in s} c(i) \cdot y(i)\right)` is the largest of the values
+  $`\operatorname{vL}(c(i))`.
+* {forward}`Valuation.HasExtension.linearIndependent_of_linearIndependent_residue`: such $`y_i` are
+  linearly independent over $`K`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Grundlehren 322, Springer, 1999, Chapter II,
-  Proposition 6.8, for the inequality `e f ≤ n` proved by this argument.
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §3.2,
+* J. Neukirch, _Algebraic Number Theory_, Grundlehren 322, Springer, 1999, Chapter II,
+  Proposition 6.8, for the inequality $`e f \le n` proved by this argument.
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §3.2,
   for the bound on the number of extensions of a valuation by the degree.
 -/
 
@@ -79,9 +84,10 @@ section MonoidWithZero
 
 variable {Γ₀ : Type*} [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- **Elements whose multiples have distinct valuations are linearly independent.** If every
-nonzero scalar multiple `a • f i` has nonzero valuation, and `v (a • f i) ≠ v (b • f j)` for
-`i ≠ j` and nonzero scalars `a` and `b`, then `f` is linearly independent over `A`. -/
+/-- *Elements whose multiples have distinct valuations are linearly independent.* If every nonzero
+scalar multiple $`a \cdot f i` has nonzero valuation, and
+{lean}`∀ i j (a b : A), v (a • f i) ≠ v (b • f j)` for $`i \ne j` and nonzero scalars $`a` and $`b`,
+then {lean}`f` is linearly independent over {lean}`A`. -/
 theorem linearIndependent_of_map_smul_ne {A B : Type*} [CommRing A] [Ring B] [Algebra A B]
     (v : Valuation B Γ₀) {ι : Type*} {f : ι → B} (hf : ∀ i (a : A), a ≠ 0 → v (a • f i) ≠ 0)
     (hne : ∀ i j, i ≠ j → ∀ a b : A, a ≠ 0 → b ≠ 0 → v (a • f i) ≠ v (b • f j)) :
@@ -106,10 +112,10 @@ theorem linearIndependent_of_map_smul_ne {A B : Type*} [CommRing A] [Ring B] [Al
   rw [hsum', v.map_zero] at h
   exact hf j (g j) hgj h.symm
 
-/-- **Elements each dominating for its own valuation are linearly independent.** Let `v i` be
-valuations on an algebra `C` over a field `K` with `v i ≤ 1` on a valuation subring `O` of `K`. If
-`v i (e i) ≠ 0` and `v i (e j) < v i (e i)` for `j ≠ i`, then `e` is linearly independent over
-`K`. -/
+/-- *Elements each dominating for its own valuation are linearly independent.* Let $`v_i` be
+valuations on an algebra {lean}`C` over a field {lean}`K` with $`v i \le 1` on a valuation subring
+{lean}`O` of {lean}`K`. If {lean}`∀ i, v i (e i) ≠ 0` and {lean}`∀ i j, v i (e j) < v i (e i)` for
+$`j \ne i`, then {lean}`e` is linearly independent over {lean}`K`. -/
 theorem linearIndependent_of_map_lt {K C : Type*} [Field K] [Ring C] [Algebra K C]
     {O : ValuationSubring K} {ι : Type*} {Γ : ι → Type*}
     [∀ i, LinearOrderedCommMonoidWithZero (Γ i)] (v : ∀ i, Valuation C (Γ i))
@@ -143,10 +149,10 @@ section QuotientValueGroup
 variable {K L Γ : Type*} [Field K] [Ring L] [Algebra K L]
   [LinearOrderedCommGroupWithZero Γ] (w : Valuation L Γ)
 
-/-- **Scalar multiples of elements with valuations in distinct cosets have distinct valuations.**
-If `e i ∈ L` has nonzero valuation `g i` and the classes of `g i` modulo
-`(w.comap (algebraMap K L)).valueGroup` are pairwise distinct, then `w (a • e i) ≠ w (b • e j)`
-for `i ≠ j` and nonzero `a b : K`. -/
+/-- *Scalar multiples of elements with valuations in distinct cosets have distinct valuations.* If
+$`e i \in L` has nonzero valuation {lean}`g i` and the classes of {lean}`g i` modulo
+{lean}`(w.comap (algebraMap K L)).valueGroup` are pairwise distinct, then
+{lean}`w (a • e i) ≠ w (b • e j)` for $`i \ne j` and nonzero $`a, b \in K`. -/
 theorem map_smul_ne_of_quotient_valueGroup {ι : Type*} {e : ι → L} {g : ι → w.valueGroup}
     (hg : ∀ i, w (e i) = ((g i : Γˣ) : Γ))
     (hinj : Function.Injective fun i ↦
@@ -169,10 +175,10 @@ theorem map_smul_ne_of_quotient_valueGroup {ι : Type*} {e : ι → L} {g : ι �
   exact hij (hinj (QuotientGroup.eq.mpr
     (by simpa [Subgroup.mem_subgroupOf, hrel] using mul_mem (hmem a ha) (inv_mem (hmem b hb)))))
 
-/-- **Elements with valuations in the same coset differ by the valuation of a scalar.** If
-`x y ∈ L` have nonzero valuations `g` and `h` with the same class modulo
-`(w.comap (algebraMap K L)).valueGroup`, then `w x = w (a • y)` for some `a : K`. This is the
-converse of `Valuation.map_smul_ne_of_quotient_valueGroup`. -/
+/-- *Elements with valuations in the same coset differ by the valuation of a scalar.* If
+$`x y \in L` have nonzero valuations {lean}`g` and {lean}`h` with the same class modulo
+{lean}`(w.comap (algebraMap K L)).valueGroup`, then $`w x = w (a \cdot y)` for some $`a : K`. This
+is the converse of {name}`Valuation.map_smul_ne_of_quotient_valueGroup`. -/
 theorem exists_map_eq_map_smul_of_quotient_valueGroup {x y : L} {g h : w.valueGroup}
     (hx : w x = ((g : Γˣ) : Γ)) (hy : w y = ((h : Γˣ) : Γ))
     (hgh : QuotientGroup.mk
@@ -186,10 +192,10 @@ theorem exists_map_eq_map_smul_of_quotient_valueGroup {x y : L} {g h : w.valueGr
   rw [Algebra.smul_def, map_mul, ha, hx, hy, ← Units.val_mul]
   simp
 
-/-- **Elements with valuations in distinct cosets of the base value group are linearly
-independent.** If `e i ∈ L` has nonzero valuation `g i` and the classes of `g i` modulo
-`(w.comap (algebraMap K L)).valueGroup` are pairwise distinct, then `e` is `K`-linearly
-independent. -/
+/-- *Elements with valuations in distinct cosets of the base value group are linearly independent.*
+If $`e i \in L` has nonzero valuation $`g(i)` and the classes of $`g(i)` modulo
+{lean}`(w.comap (algebraMap K L)).valueGroup` are pairwise distinct, then {lean}`e` is
+{lean}`K`-linearly independent. -/
 theorem linearIndependent_of_quotient_valueGroup {ι : Type*} {e : ι → L} {g : ι → w.valueGroup}
     (hg : ∀ i, w (e i) = ((g i : Γˣ) : Γ))
     (hinj : Function.Injective fun i ↦
@@ -208,9 +214,9 @@ section DivisionRing
 variable {K L Γ : Type*} [Field K] [DivisionRing L] [Algebra K L]
   [LinearOrderedCommGroupWithZero Γ] (w : Valuation L Γ)
 
-/-- Choosing one element of `L` in each coset of the base value group produces a `K`-linearly
-independent family indexed by the value-group quotient, with the valuation of each chosen element
-lying in its indexing coset. -/
+/-- Choosing one element of {lean}`L` in each coset of the base value group produces a
+{lean}`K`-linearly independent family indexed by the value-group quotient, with the valuation of
+each chosen element lying in its indexing coset. -/
 theorem exists_linearIndependent_quotient_valueGroup :
     ∃ e : (w.valueGroup ⧸ ((w.comap (algebraMap K L)).valueGroup).subgroupOf w.valueGroup) → L,
       LinearIndependent K e ∧
@@ -242,9 +248,10 @@ local notation "L₀" => vL.valuationSubring
 
 open IsLocalRing
 
-/-- **Residually independent elements are orthonormal.** If the residues of the `y i ∈ L₀` with
-`i ∈ s` are linearly independent over the residue field of `K`, then a combination
-`∑ i ∈ s, c i • y i` with coefficients in `K` has the largest of the values `vL (c i)`. -/
+/-- *Residually independent elements are orthonormal.* If the residues of the $`y i \in L_0` with
+$`i \in s` are linearly independent over the residue field of {lean}`K`, then a combination
+{lean}`∑ i ∈ s, c i • (y i : L)` with coefficients in {lean}`K` has the largest of the values
+$`\operatorname{vL}(c(i))`. -/
 theorem map_sum_smul_eq_sup {ι : Type*} {y : ι → L₀} {s : Finset ι}
     (hy : LinearIndepOn (ResidueField K₀) (fun i ↦ residue L₀ (y i)) (s : Set ι)) (c : ι → K) :
     vL (∑ i ∈ s, c i • (y i : L)) = s.sup fun i ↦ vL (algebraMap K L (c i)) := by
@@ -282,9 +289,9 @@ theorem map_sum_smul_eq_sup {ι : Type*} {y : ι → L₀} {s : Finset ι}
     exact one_ne_zero haj
   rw [hr, map_mul, hr1, mul_one]
 
-/-- **Residually independent elements are linearly independent.** If the residues of `y i ∈ L₀`
-are linearly independent over the residue field of `K`, then the `y i` are linearly independent
-over `K`. -/
+/-- *Residually independent elements are linearly independent.* If the residues of $`y i \in L_0`
+are linearly independent over the residue field of {lean}`K`, then the $`y_i` are linearly
+independent over {lean}`K`. -/
 theorem linearIndependent_of_linearIndependent_residue {ι : Type*} {y : ι → L₀}
     (hy : LinearIndependent (ResidueField K₀) fun i ↦ residue L₀ (y i)) :
     LinearIndependent K fun i ↦ (y i : L) := by

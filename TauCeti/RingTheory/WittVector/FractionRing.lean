@@ -12,39 +12,46 @@ import TauCeti.RingTheory.DedekindDomain.AdicValuation.Transport
 import TauCeti.RingTheory.Localization.FractionRing
 import TauCeti.RingTheory.RamificationInertia.DiscreteValuationRing
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius on the fraction field of the Witt vectors
 
-Let `k` be a perfect domain of characteristic `p`, and let `K(p, k)` be the fraction field of the
-Witt vectors `W(k)` (which is `W(k)[1/p]` when `k` is a field), with the Frobenius `φ(p, k)`
-extended from `W(k)`. The Frobenius preserves the `p`-adic valuation, so the equation
-`φ(a) p ^ n = a` with `n ≥ 1` has no solution `a ≠ 0`. This is the input needed to show that a
-monodromy operator `N` with `N Φ = p Φ N` on a finite-dimensional isocrystal is nilpotent.
+Let $`k` be a perfect domain of characteristic $`p`, and let $`K(p, k)` be the fraction field of the
+Witt vectors $`W(k)` (which is $`W(k)[1/p]` when $`k` is a field), with the Frobenius
+$`\varphi(p, k)` extended from $`W(k)`. The Frobenius preserves the $`p`-adic valuation, so the
+equation $`\varphi(a) p^n = a` with $`n \ge 1` has no solution $`a \ne 0`. This is the input needed
+to show that a monodromy operator $`N` with $`N \Phi = p \Phi N` on a finite-dimensional isocrystal
+is nilpotent.
 
-When `k` is a field, `W(k)` is a discrete valuation ring with uniformizer `p`, and its valuation
-`v` on `K(p, k)` is a rank-one discrete valuation with uniformizer `p` that the Frobenius
+When $`k` is a field, $`W(k)` is a discrete valuation ring with uniformizer $`p`, and its valuation
+$`v` on $`K(p, k)` is a rank-one discrete valuation with uniformizer $`p` that the Frobenius
 preserves. These are the hypotheses under which the Newton slopes of a semilinear map are
-unique and form a Newton vector (`TauCeti.RingTheory.Isocrystal.DecentBasis`).
+unique and form a Newton vector ({module -checked}`TauCeti.RingTheory.Isocrystal.DecentBasis`).
 
-An injective map `k → L` of domains of characteristic `p` induces a ring map
-`K(p, k) →+* K(p, L)` that extends the Witt vector map. For perfect rings, it commutes with the
-Frobenius.
+An injective map $`k \to L` of domains of characteristic $`p` induces a ring map from $`K(p, k)` to
+$`K(p, L)` that extends the Witt vector map. For perfect rings, it commutes with the Frobenius.
 
 ## Main results
 
-* `WittVector.FractionRing.iterate_frobenius_algebraMap`: an iterate of the Frobenius of
-  `K(p, k)` commutes with `algebraMap` from `W(k)`, acting there as the Witt vector Frobenius.
-* `WittVector.FractionRing.frobenius_algebraMap`: `φ(p, k)` extends the Witt vector Frobenius.
-* `WittVector.FractionRing.eq_zero_of_frobenius_mul_p_pow_eq`: in `K(p, k)`,
-  `φ(a) p ^ n = a` with `n ≥ 1` forces `a = 0`.
-* `WittVector.FractionRing.valuation_frobenius`: for a perfect field `k`, the Frobenius
-  preserves the valuation of `K(p, k)` attached to the discrete valuation ring `W(k)`.
-* `WittVector.FractionRing.isUniformizer_natCast`: `p` is a uniformizer of this valuation.
-* `TauCeti.WittVector.FractionRing.map`: the map `K(p, k) →+* K(p, L)` induced by an injective
-  map `k → L` of domains; `map_algebraMap` evaluates it on `W(k)`.
-* `TauCeti.WittVector.FractionRing.map_frobenius`: for perfect rings, `map` commutes with the
+* {forward}`WittVector.FractionRing.iterate_frobenius_algebraMap`: an iterate of the Frobenius of
+  $`K(p, k)` commutes with {name}`algebraMap` from $`W(k)`, acting there as the Witt vector
   Frobenius.
+* {forward}`WittVector.FractionRing.frobenius_algebraMap`: $`\varphi(p, k)` extends the Witt vector
+  Frobenius.
+* {forward}`WittVector.FractionRing.eq_zero_of_frobenius_mul_p_pow_eq`: in $`K(p, k)`,
+  $`\varphi(a) p^n = a` with $`n \ge 1` forces $`a = 0`.
+* {forward}`WittVector.FractionRing.valuation_frobenius`: for a perfect field $`k`, the Frobenius
+  preserves the valuation of $`K(p, k)` attached to the discrete valuation ring $`W(k)`.
+* {forward}`WittVector.FractionRing.isUniformizer_natCast`: $`p` is a uniformizer of this valuation.
+* {forward}`TauCeti.WittVector.FractionRing.map`: the map from $`K(p, k)` to $`K(p, L)` induced by
+  an injective map $`k \to L` of domains;
+  {forward (full := TauCeti.WittVector.FractionRing.map_algebraMap)}`map_algebraMap` evaluates it on
+  $`W(k)`.
+* {forward}`TauCeti.WittVector.FractionRing.map_frobenius`: for perfect rings,
+  {forward (full := TauCeti.WittVector.FractionRing.map)}`map` commutes with the Frobenius.
 -/
 
 public section
@@ -60,8 +67,8 @@ variable (p : ℕ) [Fact p.Prime] (k : Type*) [CommRing k] [IsDomain k] [CharP k
 
 omit [IsDomain k] in
 variable {p k} in
-/-- An iterate of the Frobenius of `K(p, k)` on the image of `x ∈ W(k)` is the image of the same
-iterate of the Witt vector Frobenius on `x`. -/
+/-- An iterate of the Frobenius of $`K(p, k)` on the image of $`x \in W(k)` is the image of the same
+iterate of the Witt vector Frobenius on {lean}`x`. -/
 @[simp]
 theorem iterate_frobenius_algebraMap (m : ℕ) (x : WittVector p k) :
     (FractionRing.frobenius p k)^[m] (algebraMap (WittVector p k) K(p, k) x) =
@@ -74,16 +81,17 @@ theorem iterate_frobenius_algebraMap (m : ℕ) (x : WittVector p k) :
     simp [FractionRing.frobenius]
 
 omit [IsDomain k] in
-/-- The Frobenius `φ(p, k)` of `K(p, k)` extends the Frobenius of the Witt vectors `W(k)`. -/
+/-- The Frobenius $`\varphi(p, k)` of $`K(p, k)` extends the Frobenius of the Witt vectors $`W(k)`.
+-/
 @[simp]
 theorem frobenius_algebraMap (a : WittVector p k) :
     φ(p, k) (algebraMap (WittVector p k) K(p, k) a) =
       algebraMap (WittVector p k) K(p, k) (WittVector.frobenius a) :=
   iterate_frobenius_algebraMap 1 a
 
-/-- In the fraction field `K(p, k)` of the Witt vectors `W(k)` of a perfect domain `k` of
-characteristic `p` (which is `W(k)[1/p]` when `k` is a field), the equation `φ(a) p ^ n = a` with
-`n ≥ 1` only has the solution `a = 0`. -/
+/-- In the fraction field $`K(p, k)` of the Witt vectors $`W(k)` of a perfect domain {lean}`k` of
+characteristic {lean}`p` (which is $`W(k)[1/p]` when {lean}`k` is a field), the equation
+$`\varphi(a) p^n = a` with $`n \ge 1` only has the solution $`a = 0`. -/
 theorem eq_zero_of_frobenius_mul_p_pow_eq {a : K(p, k)} {n : ℕ} (hn : n ≠ 0)
     (ha : φ(p, k) a * (p : K(p, k)) ^ n = a) : a = 0 := by
   by_contra ha0
@@ -121,7 +129,7 @@ theorem eq_zero_of_frobenius_mul_p_pow_eq {a : K(p, k)} {n : ℕ} (hn : n ≠ 0)
 
 end Domain
 
-/-! ### The `p`-adic valuation -/
+/-! ### The $`p`-adic valuation -/
 
 section Valuation
 
@@ -129,8 +137,8 @@ open IsDedekindDomain.HeightOneSpectrum
 
 variable (p : ℕ) [Fact p.Prime] (k : Type*) [Field k] [CharP k p] [PerfectRing k p]
 
-/-- For a perfect field `k`, the Frobenius `φ(p, k)` preserves the valuation of `K(p, k)` attached
-to the discrete valuation ring `W(k)`. -/
+/-- For a perfect field {lean}`k`, the Frobenius $`\varphi(p, k)` preserves the valuation of
+$`K(p, k)` attached to the discrete valuation ring $`W(k)`. -/
 @[simp]
 theorem valuation_frobenius (x : K(p, k)) :
     (IsDiscreteValuationRing.maximalIdeal (WittVector p k)).valuation K(p, k) (φ(p, k) x) =
@@ -140,8 +148,8 @@ theorem valuation_frobenius (x : K(p, k)) :
   valuation_ringEquivOfRingEquiv (frobeniusEquiv p k)
     (IsLocalRing.map_ringEquiv_maximalIdeal (frobeniusEquiv p k)).symm x
 
-/-- For a perfect field `k`, `p` is a uniformizer of the valuation of `K(p, k)` attached to the
-discrete valuation ring `W(k)`. -/
+/-- For a perfect field {lean}`k`, {lean}`p` is a uniformizer of the valuation of $`K(p, k)`
+attached to the discrete valuation ring $`W(k)`. -/
 theorem isUniformizer_natCast :
     ((IsDiscreteValuationRing.maximalIdeal (WittVector p k)).valuation K(p, k)).IsUniformizer
       (p : K(p, k)) := by

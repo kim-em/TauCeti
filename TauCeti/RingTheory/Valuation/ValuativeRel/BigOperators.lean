@@ -9,6 +9,9 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products under a valuative relation
@@ -20,15 +23,15 @@ direction as the value of that factor.
 
 ## Main results
 
-* `TauCeti.ValuativeRel.zero_vlt_prod_iff` : `0 <ᵥ ∏ i ∈ s, f i` exactly when `0 <ᵥ f i` for every
-  `i ∈ s`.
-* `TauCeti.ValuativeRel.prod_vle_prod` : finite products are monotone for `≤ᵥ`.
-* `TauCeti.ValuativeRel.prod_update_vle_prod_iff` and
-  `TauCeti.ValuativeRel.prod_vle_prod_update_iff` : if the factors other than `f j` have positive
-  value, replacing `f j` by `x` compares with the original product exactly as `x` compares with
-  `f j`.
-* `TauCeti.ValuativeRel.prod_vle_prod_update` : replacing a factor by an element of at least its
-  value does not decrease the value of the product.
+* {forward}`TauCeti.ValuativeRel.zero_vlt_prod_iff` : $`0 <_v \prod_{i \in s} f(i)` exactly when
+  $`0 <_v f(i)` for every $`i \in s`.
+* {forward}`TauCeti.ValuativeRel.prod_vle_prod` : finite products are monotone for $`\le_v`.
+* {forward}`TauCeti.ValuativeRel.prod_update_vle_prod_iff` and
+  {forward}`TauCeti.ValuativeRel.prod_vle_prod_update_iff` : if the factors other than $`f(j)` have
+  positive value, replacing $`f(j)` by $`x` compares with the original product exactly as $`x`
+  compares with $`f(j)`.
+* {forward}`TauCeti.ValuativeRel.prod_vle_prod_update` : replacing a factor by an element of at
+  least its value does not decrease the value of the product.
 -/
 
 public section
@@ -38,13 +41,13 @@ namespace TauCeti.ValuativeRel
 variable {R ι : Type*} [CommSemiring R] [ValuativeRel R] {s : Finset ι} {f g : ι → R}
 
 /-- A finite product has positive value exactly when every factor does. This extends
-`ValuativeRel.zero_vlt_mul` from two factors to finite products, and adds the converse. -/
+{name}`ValuativeRel.zero_vlt_mul` from two factors to finite products, and adds the converse. -/
 @[simp]
 theorem zero_vlt_prod_iff : 0 <ᵥ ∏ i ∈ s, f i ↔ ∀ i ∈ s, 0 <ᵥ f i := by
   simpa using (Ideal.IsPrime.prod_mem_iff (p := ValuativeRel.supp R)).not
 
 /-- Finite products are monotone for a valuative relation. This is the analogue of
-`Finset.prod_le_prod`, and extends `ValuativeRel.mul_vle_mul` from two factors to finite
+{name}`Finset.prod_le_prod`, and extends {name}`ValuativeRel.mul_vle_mul` from two factors to finite
 products. -/
 @[gcongr]
 theorem prod_vle_prod (h : ∀ i ∈ s, f i ≤ᵥ g i) : ∏ i ∈ s, f i ≤ᵥ ∏ i ∈ s, g i := by
@@ -52,9 +55,9 @@ theorem prod_vle_prod (h : ∀ i ∈ s, f i ≤ᵥ g i) : ∏ i ∈ s, f i ≤�
 
 variable [DecidableEq ι] {j : ι} {x : R}
 
-/-- If the factors of a finite product other than `f j` have positive value, replacing `f j` by `x`
-does not increase the value of the product exactly when `x ≤ᵥ f j`. For the opposite comparison
-see `prod_vle_prod_update_iff`. -/
+/-- If the factors of a finite product other than {lean}`f j` have positive value, replacing
+{lean}`f j` by {lean}`x` does not increase the value of the product exactly when {lean}`x ≤ᵥ f j`.
+For the opposite comparison see {forward}`prod_vle_prod_update_iff`. -/
 @[simp]
 theorem prod_update_vle_prod_iff (hf : ∀ i ∈ s, i ≠ j → 0 <ᵥ f i) (hj : j ∈ s) :
     ∏ i ∈ s, Function.update f j x i ≤ᵥ ∏ i ∈ s, f i ↔ x ≤ᵥ f j := by
@@ -63,10 +66,11 @@ theorem prod_update_vle_prod_iff (hf : ∀ i ∈ s, i ≠ j → 0 <ᵥ f i) (hj 
   exact ValuativeRel.mul_vle_mul_iff_left <| zero_vlt_prod_iff.mpr fun i hi ↦
     hf i (Finset.mem_of_mem_erase hi) (Finset.ne_of_mem_erase hi)
 
-/-- If the factors of a finite product other than `f j` have positive value, replacing `f j` by `x`
-does not decrease the value of the product exactly when `f j ≤ᵥ x`. Without the positivity
-hypothesis only the reverse implication holds; see `prod_vle_prod_update`. For the opposite
-comparison see `prod_update_vle_prod_iff`. -/
+/-- If the factors of a finite product other than {lean}`f j` have positive value, replacing
+{lean}`f j` by {lean}`x` does not decrease the value of the product exactly when {lean}`f j ≤ᵥ x`.
+Without the positivity hypothesis only the reverse implication holds; see
+{forward}`prod_vle_prod_update`. For the opposite comparison see {name}`prod_update_vle_prod_iff`.
+-/
 @[simp]
 theorem prod_vle_prod_update_iff (hf : ∀ i ∈ s, i ≠ j → 0 <ᵥ f i) (hj : j ∈ s) :
     ∏ i ∈ s, f i ≤ᵥ ∏ i ∈ s, Function.update f j x i ↔ f j ≤ᵥ x := by
@@ -74,8 +78,9 @@ theorem prod_vle_prod_update_iff (hf : ∀ i ∈ s, i ≠ j → 0 <ᵥ f i) (hj 
   simpa using prod_update_vle_prod_iff (f := Function.update f j x) (x := f j)
     (fun i hi hij ↦ Function.update_of_ne hij x f ▸ hf i hi hij) hj
 
-/-- Replacing a factor of a finite product by an element of at least its value does not decrease
-the value of the product. Unlike `prod_vle_prod_update_iff`, no positivity hypothesis is needed. -/
+/-- Replacing a factor of a finite product by an element of at least its value does not decrease the
+value of the product. Unlike {name}`prod_vle_prod_update_iff`, no positivity hypothesis is needed.
+-/
 theorem prod_vle_prod_update (h : f j ≤ᵥ x) : ∏ i ∈ s, f i ≤ᵥ ∏ i ∈ s, Function.update f j x i :=
   prod_vle_prod fun i _ ↦ by rcases eq_or_ne i j with rfl | hi <;> simp [*]
 

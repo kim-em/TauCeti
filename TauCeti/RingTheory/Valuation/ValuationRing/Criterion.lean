@@ -10,38 +10,43 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.Valuation.ValuationRing
 import Mathlib.RingTheory.Algebraic.Integral
 import TauCeti.RingTheory.Valuation.ValuationRing.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kaplansky's criterion for valuation rings
 
-Let `R` be an integrally closed local domain with fraction field `K`. If `x ∈ K` is a root of a
-polynomial over `R` with some unit coefficient, then `x ∈ R` or `x⁻¹ ∈ R`. So `R` is a valuation
-ring as soon as every element of `K` is such a root.
+Let $`R` be an integrally closed local domain with fraction field $`K`. If $`x \in K` is a root of a
+polynomial over $`R` with some unit coefficient, then $`x \in R` or $`x^{-1} \in R`. So $`R` is a
+valuation ring as soon as every element of $`K` is such a root.
 
-Induct on the degree. If the leading coefficient `c` is a unit, `x` is integral, hence in `R`.
-Otherwise `c x` is integral, so `c x = a ∈ R`. If `a` is a unit then `x⁻¹ = c a⁻¹ ∈ R`. If not,
-replacing the top two terms `c X ^ (m + 1) + c' X ^ m` by `(c' + a) X ^ m` gives a relation of
-smaller degree that still has a unit coefficient, as `R` is local.
+Induct on the degree. If the leading coefficient $`c` is a unit, $`x` is integral, hence in $`R`.
+Otherwise $`c x` is integral, so $`c x = a \in R`. If $`a` is a unit then
+$`x^{-1} = c a^{-1} \in R`. If not, replacing the top two terms $`c X^{m + 1} + c' X^m` by
+$`(c' + a) X^m` gives a relation of smaller degree that still has a unit coefficient, as $`R` is
+local.
 
-Over a valuation ring `A` every nonzero polynomial is a nonzero constant times a polynomial with a
-coefficient equal to `1` (`ValuationRing.exists_coeff_eq_one_and_eq_C_mul`). So if `C` is an
-integrally closed local domain containing `A` and algebraic over it, every element of the fraction
-field of `C` satisfies Kaplansky's criterion, and `C` is a valuation ring. This is how valuation
+Over a valuation ring $`A` every nonzero polynomial is a nonzero constant times a polynomial with a
+coefficient equal to $`1` ({name}`ValuationRing.exists_coeff_eq_one_and_eq_C_mul`). So if $`C` is an
+integrally closed local domain containing $`A` and algebraic over it, every element of the fraction
+field of $`C` satisfies Kaplansky's criterion, and $`C` is a valuation ring. This is how valuation
 rings are recognized among normal local rings that are essentially étale, or ind-étale, over a
 valuation ring, such as the henselization.
 
 ## Main results
 
-* `IsIntegrallyClosed.isInteger_or_isInteger_inv_of_aeval_eq_zero`: in an integrally closed local
-  domain `R`, a root of a polynomial over `R` with a unit coefficient, or its inverse, lies in `R`.
-* `ValuationRing.of_forall_exists_isUnit_coeff_aeval_eq_zero`: an integrally closed local domain
-  in whose fraction field every element is such a root is a valuation ring.
-* `ValuationRing.of_isAlgebraic`: an integrally closed local domain containing a valuation ring
-  and algebraic over it is a valuation ring.
+* {forward}`IsIntegrallyClosed.isInteger_or_isInteger_inv_of_aeval_eq_zero`: in an integrally closed
+  local domain $`R`, a root of a polynomial over $`R` with a unit coefficient, or its inverse, lies
+  in $`R`.
+* {forward}`ValuationRing.of_forall_exists_isUnit_coeff_aeval_eq_zero`: an integrally closed local
+  domain in whose fraction field every element is such a root is a valuation ring.
+* {forward}`ValuationRing.of_isAlgebraic`: an integrally closed local domain containing a valuation
+  ring and algebraic over it is a valuation ring.
 
 ## References
 
-* [I. Kaplansky, *Commutative Rings*], Theorem 67, for the criterion through roots of polynomials
+* \[I. Kaplansky, _Commutative Rings_\], Theorem 67, for the criterion through roots of polynomials
   with a unit coefficient.
 -/
 
@@ -54,9 +59,9 @@ variable {R K : Type*} [CommRing R] [IsLocalRing R] [IsIntegrallyClosed R] [Fiel
 
 namespace IsIntegrallyClosed
 
-/-- **Kaplansky's criterion.** In an integrally closed local domain `R` with fraction field `K`,
-if `x ∈ K` is a root of a polynomial over `R` one of whose coefficients is a unit, then `x` or
-`x⁻¹` lies in `R`. -/
+/-- *Kaplansky's criterion.* In an integrally closed local domain {lean}`R` with fraction field
+{lean}`K`, if $`x \in K` is a root of a polynomial over {lean}`R` one of whose coefficients is a
+unit, then {lean}`x` or $`x^{-1}` lies in {lean}`R`. -/
 theorem isInteger_or_isInteger_inv_of_aeval_eq_zero {x : K} {p : R[X]} {i : ℕ}
     (hi : IsUnit (p.coeff i)) (hp : aeval x p = 0) :
     IsLocalization.IsInteger R x ∨ IsLocalization.IsInteger R x⁻¹ := by
@@ -108,9 +113,9 @@ end IsIntegrallyClosed
 
 namespace ValuationRing
 
-/-- **Kaplansky's criterion for valuation rings.** An integrally closed local domain `R` is a
-valuation ring if every element of its fraction field is a root of a polynomial over `R` with a
-unit coefficient. -/
+/-- *Kaplansky's criterion for valuation rings.* An integrally closed local domain {lean}`R` is a
+valuation ring if every element of its fraction field is a root of a polynomial over {lean}`R` with
+a unit coefficient. -/
 theorem of_forall_exists_isUnit_coeff_aeval_eq_zero [IsDomain R]
     (h : ∀ x : K, ∃ p : R[X], (∃ i, IsUnit (p.coeff i)) ∧ aeval x p = 0) : ValuationRing R :=
   (iff_isInteger_or_isInteger R K).mpr fun x ↦ by
@@ -122,9 +127,10 @@ variable (A : Type*) {C : Type*} [CommRing A] [IsDomain A] [ValuationRing A] [Co
   [Algebra.IsAlgebraic A C]
 
 include A in
-/-- **An integrally closed local domain algebraic over a valuation ring is a valuation ring.** Let
-`A` be a valuation ring and `C` an integrally closed local domain into which `A` maps injectively,
-with every element of `C` algebraic over `A`. Then `C` is a valuation ring. -/
+/-- *An integrally closed local domain algebraic over a valuation ring is a valuation ring.* Let
+{lean}`A` be a valuation ring and {name}`C` an integrally closed local domain into which {lean}`A`
+maps injectively, with every element of {name}`C` algebraic over {lean}`A`. Then {name}`C` is a
+valuation ring. -/
 theorem of_isAlgebraic : ValuationRing C := by
   let L := FractionRing C
   have : Algebra.IsAlgebraic C L := IsLocalization.isAlgebraic _ (nonZeroDivisors C)

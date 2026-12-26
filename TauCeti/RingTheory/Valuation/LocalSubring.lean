@@ -7,65 +7,75 @@ module
 
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import TauCeti.RingTheory.Localization.DenIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A valuation subring that separates a point and is small on a prescribed ideal
 
-Stacks 090P, in Mathlib as `Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn`,
-separates a point from a subring integrally closed in a field: for `R ≤ K` with `K` a field and
-`z ∉ R`, some valuation subring `V ⊇ R` still misses `z`. Independently,
-`Ideal.image_subset_nonunits_valuationSubring` puts a prescribed proper ideal `J` of `R` inside
-the non-units of some valuation subring containing `R`. **Neither gives both at once**, and the
-valuative criterion for integrality by *continuous* valuations needs both of a single `V`:
-missing `z` is what refutes integrality, while `J` landing strictly below `1` is what makes the
-induced valuation continuous when `J` is an ideal of definition.
+Stacks 090P, in Mathlib as {name}`Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn`,
+separates a point from a subring integrally closed in a field: for $`R \le K` with $`K` a field and
+$`z \notin R`, some valuation subring $`V \supseteq R` still misses $`z`. Independently,
+{name}`Ideal.image_subset_nonunits_valuationSubring` puts a prescribed proper ideal $`J` of $`R`
+inside the non-units of some valuation subring containing $`R`. *Neither gives both at once*, and
+the valuative criterion for integrality by _continuous_ valuations needs both of a single $`V`:
+missing $`z` is what refutes integrality, while $`J` landing strictly below $`1` is what makes the
+induced valuation continuous when $`J` is an ideal of definition.
 
 ## The hypothesis that combines them
 
-Both conclusions can be read off one maximal ideal `𝔪` of `R`: the point is separated when `𝔪`
-contains every denominator of `z` — the `s ∈ R` with `s * z ∈ R`, which are the denominator
-ideal `Algebra.denIdeal K z` — and `J` lands below `1` when `𝔪` contains `J`. So the
-hypothesis the construction actually needs is that the denominators and `J` sit inside a common
-proper ideal, i.e. that their supremum is not `⊤`; that is what the main theorem assumes.
+Both conclusions can be read off one maximal ideal $`\mathfrak{m}` of $`R`: the point is separated
+when $`\mathfrak{m}` contains every denominator of $`z` — the $`s \in R` with $`s \cdot z \in R`,
+which are the denominator ideal {name}`Algebra.denIdeal` of $`z` — and $`J` lands below $`1` when
+$`\mathfrak{m}` contains $`J`. So the hypothesis the construction actually needs is that the
+denominators and $`J` sit inside a common proper ideal, i.e. that their supremum is not $`\top`;
+that is what the main theorem assumes.
 
-The form this takes in practice is that a *power* of `J` consists of denominators. That implies
-the supremum hypothesis — choose `𝔪` over the denominators, and primality pulls `J` itself into
-it — so the power-based statement is a corollary, recorded here because it is the shape a
-topological ring hands over: multiplication by `z` is continuous and the powers of an ideal of
-definition are a neighbourhood basis of `0`, so some power of it multiplies `z` back into any
+The form this takes in practice is that a _power_ of $`J` consists of denominators. That implies the
+supremum hypothesis — choose $`\mathfrak{m}` over the denominators, and primality pulls $`J` itself
+into it — so the power-based statement is a corollary, recorded here because it is the shape a
+topological ring hands over: multiplication by $`z` is continuous and the powers of an ideal of
+definition are a neighbourhood basis of $`0`, so some power of it multiplies $`z` back into any
 given open subring. That step is topological and is left to the caller, which is why this file
 states algebraic hypotheses and sits beside the Mathlib lemma it refines.
 
 ## Main results
 
-* `Subring.exists_le_valuationSubring_notMem_valuation_lt_one` : the combined statement, under
-  the supremum hypothesis.
-* `Subring.exists_le_valuationSubring_notMem_valuation_lt_one_of_pow_mul_mem` : the corollary
-  under the power hypothesis.
-* `LocalSubring.isIntegrallyClosedIn_ofPrime` : localising at a prime preserves integral
-  closedness in `K`, which is what lets Stacks 090P part (2) apply to the local subring built
+* {forward}`Subring.exists_le_valuationSubring_notMem_valuation_lt_one` : the combined statement,
+  under the supremum hypothesis.
+* {forward}`Subring.exists_le_valuationSubring_notMem_valuation_lt_one_of_pow_mul_mem` : the
+  corollary under the power hypothesis.
+* {forward}`LocalSubring.isIntegrallyClosedIn_ofPrime` : localising at a prime preserves integral
+  closedness in $`K`, which is what lets Stacks 090P part (2) apply to the local subring built
   in that proof.
-* `LocalSubring.notMem_ofPrime_of_denIdeal_le` : a point whose denominators all lie in `𝔪` is
-  still missing from the localisation at `𝔪`.
+* {forward}`LocalSubring.notMem_ofPrime_of_denIdeal_le` : a point whose denominators all lie in
+  $`\mathfrak{m}` is still missing from the localisation at $`\mathfrak{m}`.
 
 ## References
 
 * [The Stacks Project](https://stacks.math.columbia.edu/tag/090P), Tag 090P.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 7.18, whose proof
-  is given there as the citation [Hu2, Lemma 3.3].
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 7.18, whose
+  proof is given there as the citation \[Hu2, Lemma 3.3\].
 
 ## Provenance
 
-Adapted from [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), branch
-`dev/adic-spaces`, commit `37bbdaeb9`, `projects/AdicSpaces/Adic spaces/Presheaf.lean`,
-declarations `conductorIdeal`, `conductorIdeal_ne_top`, `notMem_ofPrime_of_conductor_le`,
-`isIntegrallyClosedIn_ofPrime` and `exists_valuationSubring_of_notMem_integralClosure`, where
-this argument is carried out. **Adapted, not copied.** That development states the result for a
-topological ring with a pair of definition, with `R` the integral closure of an open subring in
-a fraction field, and defines its own `conductorIdeal`; here the statement is purely algebraic —
-an arbitrary subring integrally closed in `K`, an arbitrary ideal, and the explicit hypothesis
-that it generates a proper ideal together with the denominators of `z` — and the denominators
-are this repository's existing `Algebra.denIdeal` rather than a new definition.
+Adapted from [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+[37bbdaeb9][AINTLIB-37bbdae], [projects/AdicSpaces/Adic
+spaces/Presheaf.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/Presheaf.lean),
+declarations conductorIdeal, the source's lemma that the conductor ideal is proper, the source's
+lemma that an element is not in the local subring of a prime containing the conductor,
+{forward (full := LocalSubring.isIntegrallyClosedIn_ofPrime)}`isIntegrallyClosedIn_ofPrime` and the
+source's existence lemma for a valuation subring avoiding an element outside the integral closure,
+where this argument is carried out. *Adapted, not copied.* That development states the result for a
+topological ring with a pair of definition, with $`R` the integral closure of an open subring in a
+fraction field, and defines its own conductorIdeal; here the statement is purely algebraic — an
+arbitrary subring integrally closed in $`K`, an arbitrary ideal, and the explicit hypothesis that it
+generates a proper ideal together with the denominators of $`z` — and the denominators are this
+repository's existing {name}`Algebra.denIdeal` rather than a new definition.
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -74,9 +84,10 @@ variable {K : Type*} [Field K]
 
 namespace LocalSubring
 
-/-- **Localising at a prime preserves integral closedness in `K`.** If `x : K` is integral over
-`R` localised at `𝔪`, clearing denominators makes `m • x` integral over `R` itself for some
-`m ∉ 𝔪`; closedness of `R` puts `m • x` in `R`, and `m` is a unit downstairs. -/
+/-- *Localising at a prime preserves integral closedness in {lean}`K`.* If $`x : K` is integral over
+{lean}`R` localised at {lean}`𝔪`, clearing denominators makes $`m \cdot x` integral over {lean}`R`
+itself for some $`m \notin \mathfrak{m}`; closedness of {lean}`R` puts $`m \cdot x` in {lean}`R`,
+and $`m` is a unit downstairs. -/
 theorem isIntegrallyClosedIn_ofPrime (R : Subring K) [IsIntegrallyClosedIn R K]
     (𝔪 : Ideal R) [𝔪.IsPrime] :
     IsIntegrallyClosedIn (LocalSubring.ofPrime R 𝔪).toSubring K := by
@@ -97,8 +108,9 @@ theorem isIntegrallyClosedIn_ofPrime (R : Subring K) [IsIntegrallyClosedIn R K]
     rw [Algebra.smul_def, ← hval, ← mul_assoc, hinv, one_mul]
   exact hx_eq ▸ L.mul_mem (↑u⁻¹ : L).property hmx_L
 
-/-- **A point survives the localisation as long as all its denominators lie in `𝔪`.** Writing
-`z = a / s` with `s ∉ 𝔪` exhibits `s` as a denominator of `z`, hence puts `s` in `𝔪`. -/
+/-- *A point survives the localisation as long as all its denominators lie in {lean}`𝔪`.* Writing
+$`z = a / s` with $`s \notin \mathfrak{m}` exhibits $`s` as a denominator of {lean}`z`, hence puts
+$`s` in {lean}`𝔪`. -/
 theorem notMem_ofPrime_of_denIdeal_le (R : Subring K) (𝔪 : Ideal R) [𝔪.IsPrime] {z : K}
     (hden : Algebra.denIdeal K z ≤ 𝔪) :
     z ∉ (LocalSubring.ofPrime R 𝔪).toSubring := by
@@ -115,19 +127,20 @@ end LocalSubring
 
 namespace Subring
 
-/-- **A valuation subring separating `z` and strictly below `1` on `J`.** Let `R` be a subring
-of a field `K`, integrally closed in `K`, let `z : K`, and let `J` be an ideal of `R` which
-together with the denominators of `z` generates a proper ideal. Then a single valuation subring
-`V ⊇ R` both misses `z` and has valuation `< 1` at every element of `J`.
+/-- *A valuation subring separating {lean}`z` and strictly below $`1` on {lean}`J`.* Let {lean}`R`
+be a subring of a field {lean}`K`, integrally closed in {lean}`K`, let $`z : K`, and let {lean}`J`
+be an ideal of {lean}`R` which together with the denominators of {lean}`z` generates a proper ideal.
+Then a single valuation subring $`V \supseteq R` both misses {lean}`z` and has valuation $`< 1` at
+every element of {lean}`J`.
 
-The hypothesis is what the construction needs and no more: one maximal ideal `𝔪` above the
-supremum serves both halves. It forces `z ∉ R`, since `z ∈ R` makes `1` a denominator and the
-denominator ideal `⊤`.
+The hypothesis is what the construction needs and no more: one maximal ideal $`\mathfrak{m}` above
+the supremum serves both halves. It forces $`z \notin R`, since $`z \in R` makes $`1` a denominator
+and the denominator ideal $`\top`.
 
 This refines Stacks 090P: the separation alone is
-`Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn`, and the bound on `J` alone is
-`Ideal.image_subset_nonunits_valuationSubring`. Taking `J = ⊥` recovers the former, so the
-strength here is that one `V` does both. -/
+{name}`Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn`, and the bound on {lean}`J` alone
+is {name}`Ideal.image_subset_nonunits_valuationSubring`. Taking $`J = \bot` recovers the former, so
+the strength here is that one $`V` does both. -/
 theorem exists_le_valuationSubring_notMem_valuation_lt_one (R : Subring K)
     [IsIntegrallyClosedIn R K] {z : K} {J : Ideal R}
     (hsup : Algebra.denIdeal K z ⊔ J ≠ ⊤) :
@@ -151,12 +164,13 @@ theorem exists_le_valuationSubring_notMem_valuation_lt_one (R : Subring K)
   exact (ValuationSubring.valuation_lt_one_iff V _).mp
     (map_nonunit (Subring.inclusion hVdom.1) _ haL)
 
-/-- **The power form of `Subring.exists_le_valuationSubring_notMem_valuation_lt_one`.** If a
-power of `J` consists of denominators of `z ∉ R`, then the denominators and `J` do lie in a
-common proper ideal: a maximal ideal above the denominators contains `J ^ n`, hence `J`.
+/-- *The power form of {name}`Subring.exists_le_valuationSubring_notMem_valuation_lt_one`.* If a
+power of {lean}`J` consists of denominators of $`z \notin R`, then the denominators and {lean}`J` do
+lie in a common proper ideal: a maximal ideal above the denominators contains $`J^n`, hence
+{lean}`J`.
 
-This is the shape a topological ring supplies, with `J` an ideal of definition and `n` given by
-continuity of multiplication by `z`. -/
+This is the shape a topological ring supplies, with {lean}`J` an ideal of definition and {lean}`n`
+given by continuity of multiplication by {lean}`z`. -/
 theorem exists_le_valuationSubring_notMem_valuation_lt_one_of_pow_mul_mem (R : Subring K)
     [IsIntegrallyClosedIn R K] {z : K} (hz : z ∉ R) {J : Ideal R} {n : ℕ}
     (hJ : ∀ a ∈ J ^ n, (a : K) * z ∈ R) :

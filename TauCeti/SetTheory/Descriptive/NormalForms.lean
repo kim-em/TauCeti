@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Descriptive.Silver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The beginning of the Borel reducibility order
 
-Every Borel equivalence relation on a standard Borel space is Borel bireducible with equality
-on a finite space or on `ℕ`, or admits a Borel reduction of equality on Cantor space. Thus the
-finite and countably infinite equalities are the initial part of the Borel reducibility order;
-all relations with uncountably many classes lie above equality on Cantor space.
+Every Borel equivalence relation on a standard Borel space is Borel bireducible with equality on a
+finite space or on $`\mathbb{N}`, or admits a Borel reduction of equality on Cantor space. Thus the
+finite and countably infinite equalities are the initial part of the Borel reducibility order; all
+relations with uncountably many classes lie above equality on Cantor space.
 
 For smooth relations the last alternative is also a normal form: a relation on a standard
 Borel space is Borel bireducible with equality on Cantor space exactly when it is smooth and
@@ -22,14 +25,14 @@ characterization needs no separate Borel-graph hypothesis.
 
 ## Main results
 
-* `Setoid.borelReducibility_trichotomy`: the finite, countably infinite, and above-Cantor
+* {forward}`Setoid.borelReducibility_trichotomy`: the finite, countably infinite, and above-Cantor
   alternatives for a Borel equivalence relation.
-* `Setoid.borelBireducible_bot_cantor_iff`: equality on Cantor space is the normal form for
+* {forward}`Setoid.borelBireducible_bot_cantor_iff`: equality on Cantor space is the normal form for
   smooth relations with uncountably many classes.
 
 ## References
 
-* S. Gao, *Invariant Descriptive Set Theory*, Chapman & Hall/CRC, 2009, Chapter 5
+* S. Gao, _Invariant Descriptive Set Theory_, Chapman & Hall/CRC, 2009, Chapter 5
   (Borel reducibility and smooth equivalence relations).
 * J. H. Silver, *Counting the number of equivalence classes of Borel and coanalytic equivalence
   relations*, Annals of Mathematical Logic 18 (1980), 1–28.
@@ -41,9 +44,9 @@ namespace Setoid
 
 variable {X : Type*} [MeasurableSpace X] [StandardBorelSpace X] (E : Setoid X)
 
-/-- A Borel equivalence relation on a standard Borel space is Borel bireducible with equality
-on some `Fin n` or on `ℕ`, or equality on Cantor space is Borel reducible to it. The finite
-alternative includes the empty space, with `n = 0`. -/
+/-- A Borel equivalence relation on a standard Borel space is Borel bireducible with equality on
+some {forward_lean}`Fin n` or on $`\mathbb{N}`, or equality on Cantor space is Borel reducible to
+it. The finite alternative includes the empty space, with $`n = 0`. -/
 theorem borelReducibility_trichotomy (hE : MeasurableSet {p : X × X | E p.1 p.2}) :
     (∃ n : ℕ, E.BorelBireducible (⊥ : Setoid (Fin n))) ∨
       E.BorelBireducible (⊥ : Setoid ℕ) ∨

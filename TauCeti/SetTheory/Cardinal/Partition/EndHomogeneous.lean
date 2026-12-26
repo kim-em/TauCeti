@@ -10,41 +10,46 @@ import Mathlib.Order.Interval.Set.InitialSeg
 import Mathlib.SetTheory.Cardinal.Arithmetic
 import TauCeti.Order.Fin.Tuple
 import TauCeti.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # End-homogeneous sets
 
-Let `lam` be an infinite cardinal and `c` a colouring of the increasing `(n + 2)`-tuples of a
-well-order `J` by at most `lam` colours. If `J` has cardinality at least `(2 ^ lam)⁺`, then some
-subset of `J` of cardinality `lam⁺` is end-homogeneous for `c`: on it, the colour of an increasing
-tuple does not depend on its last entry. This is the step of the Erdős–Rado theorem
-`ℶₙ(κ)⁺ → (κ⁺)ⁿ⁺¹_κ` that raises the exponent by one.
+Let $`\lambda` be an infinite cardinal and $`c` a colouring of the increasing $`(n + 2)`-tuples of a
+well-order $`J` by at most $`\lambda` colours. If $`J` has cardinality at least $`(2^{\lambda})^+`,
+then some subset of $`J` of cardinality $`\lambda^+` is end-homogeneous for $`c`: on it, the colour
+of an increasing tuple does not depend on its last entry. This is the step of the Erdős–Rado theorem
+$`\beth_n(\kappa)^+ \to (\kappa^+)^{n+1}_\kappa` that raises the exponent by one.
 
-The end-homogeneity is with respect to the order of `J`, not to an order of construction.
+The end-homogeneity is with respect to the order of $`J`, not to an order of construction.
 
 ## Main results
 
-* `TauCeti.exists_isEndHomogeneousOn`: from `(2 ^ lam)⁺ ≤ #J`, an end-homogeneous set of
-  cardinality at least `lam⁺`.
-* `TauCeti.exists_forall_eq_of_apply_zero_eq`: the pair form, a set of cardinality at least
-  `lam⁺` on which the colour of an increasing pair depends only on its smaller point.
+* {forward}`TauCeti.exists_isEndHomogeneousOn`: from $`(2^{\lambda})^+ \le \#J`, an end-homogeneous
+  set of cardinality at least $`\lambda^+`.
+* {forward}`TauCeti.exists_forall_eq_of_apply_zero_eq`: the pair form, a set of cardinality at least
+  $`\lambda^+` on which the colour of an increasing pair depends only on its smaller point.
 
 ## Implementation notes
 
-The proof is the Erdős–Rado tree argument. For a point `x`, the set of its *tree predecessors* is
-defined by well-founded recursion: `y < x` is a tree predecessor of `x` when every increasing tuple
-with last entry `y` and earlier entries among the tree predecessors of `x` gets the same colour as
-the tuple obtained by replacing `y` with `x`. The tree predecessors of a tree predecessor `y` of
-`x` are those of `x` below `y`, so the tree predecessors of any point form an end-homogeneous set.
-A point is determined by its tree predecessors together with its colours against them. Enumerating
-each branch by an initial segment of `(lam⁺).ord.ToType`, a branch with at most `lam` points
-carries at most `lam ^ lam = 2 ^ lam` colour patterns. So if every point had at most `lam` tree
-predecessors, `J` would have at most `lam⁺ * 2 ^ lam = 2 ^ lam` points.
+The proof is the Erdős–Rado tree argument. For a point $`x`, the set of its _tree predecessors_ is
+defined by well-founded recursion: $`y < x` is a tree predecessor of $`x` when every increasing
+tuple with last entry $`y` and earlier entries among the tree predecessors of $`x` gets the same
+colour as the tuple obtained by replacing $`y` with $`x`. The tree predecessors of a tree
+predecessor $`y` of $`x` are those of $`x` below $`y`, so the tree predecessors of any point form an
+end-homogeneous set. A point is determined by its tree predecessors together with its colours
+against them. Enumerating each branch by an initial segment of the well-order
+{name}`Ordinal.ToType` of $`\operatorname{ord}(\lambda^+)`, a branch with at most $`\lambda` points
+carries at most $`\lambda^{\lambda} = 2^{\lambda}` colour patterns. So if
+every point had at most $`\lambda` tree predecessors, $`J` would have at most
+$`\lambda^+ \cdot 2^{\lambda} = 2^{\lambda}` points.
 
 ## References
 
-* P. Erdős and R. Rado, *A partition calculus in set theory*, Bull. Amer. Math. Soc. 62 (1956).
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46 (2016), proof of
+* P. Erdős and R. Rado, _A partition calculus in set theory_, Bull. Amer. Math. Soc. 62 (1956).
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46 (2016), proof of
   Theorem 5.5.
 -/
 
@@ -84,10 +89,10 @@ section Tree
 
 variable {J D : Type*} [LinearOrder J] [WellFoundedLT J] {n : ℕ}
 
-/-- The *tree predecessors* of `x` for a colouring `c` of increasing `(n + 2)`-tuples: by
-well-founded recursion, `y < x` is a tree predecessor of `x` when any two increasing tuples that
-agree on their first `n + 1` entries, those entries being tree predecessors of `x`, and end in `y`
-and `x` respectively, get the same colour. -/
+/-- The _tree predecessors_ of {lean}`x` for a colouring {lean}`c` of increasing $`(n + 2)`-tuples:
+by well-founded recursion, $`y < x` is a tree predecessor of {lean}`x` when any two increasing
+tuples that agree on their first $`n + 1` entries, those entries being tree predecessors of
+{lean}`x`, and end in $`y` and {lean}`x` respectively, get the same colour. -/
 private def treePred (c : (Fin (n + 2) ↪o J) → D) (x : J) : Set J :=
   {y | wellFounded_lt.fix (C := fun _ ↦ Prop) (fun y IH ↦ y < x ∧
     ∀ s t : Fin (n + 2) ↪o J, (hs : s (Fin.last _) = y) → t (Fin.last _) = x →
@@ -110,8 +115,8 @@ private theorem mem_treePred_iff :
 private theorem lt_of_mem_treePred (hy : y ∈ treePred c x) : y < x :=
   (mem_treePred_iff.1 hy).1
 
-/-- **The tree is a tree.** The tree predecessors of a tree predecessor `y` of `x` are the tree
-predecessors of `x` below `y`. -/
+/-- *The tree is a tree.* The tree predecessors of a tree predecessor {lean}`y` of {lean}`x` are the
+tree predecessors of {lean}`x` below {lean}`y`. -/
 private theorem treePred_eq_of_mem (hy : y ∈ treePred c x) :
     treePred c y = treePred c x ∩ Iio y := by
   ext z
@@ -146,7 +151,7 @@ private theorem treePred_eq_of_mem (hy : y ∈ treePred c x) :
     congr 1
     exact RelEmbedding.ext <| Fin.lastCases (by simp [ht]) (by simp [hst])
 
-/-- The tree predecessors of `x` form an end-homogeneous set. -/
+/-- The tree predecessors of {lean}`x` form an end-homogeneous set. -/
 private theorem isEndHomogeneousOn_treePred (c : (Fin (n + 2) ↪o J) → D) (x : J) :
     IsEndHomogeneousOn c (treePred c x) := by
   -- If `u < v` are tree predecessors of `x`, then `u` is a tree predecessor of `v`.
@@ -179,8 +184,8 @@ private theorem eq_of_treePred_eq (hxy : treePred c x = treePred c y)
     exact fun s t hs ht hst hsP ↦ (hc t s ht hs (fun k ↦ (hst k).symm)
       fun k ↦ hst k ▸ hsP k).symm
 
-/-- **Rigidity of branches.** Two enumerations `e`, `e'` of branches of the tree by the same
-well-order, along which the tree predecessors of each point are the earlier points, and which
+/-- *Rigidity of branches.* Two enumerations {lean}`e`, {lean}`e'` of branches of the tree by the
+same well-order, along which the tree predecessors of each point are the earlier points, and which
 give every increasing tuple the same colour, are equal. -/
 private theorem eq_of_comp_eq {T : Type*} [LinearOrder T] [WellFoundedLT T] {e e' : T ↪o J}
     (he : ∀ v, treePred c (e v) = e '' Iio v) (he' : ∀ v, treePred c (e' v) = e' '' Iio v)
@@ -205,7 +210,7 @@ private theorem eq_of_comp_eq {T : Type*} [LinearOrder T] [WellFoundedLT T] {e e
       simpa [← IH _ hk] using hst k
   rw [← hσt, hc]
 
-/-- Each point of the branch `insert x (treePred c x)` has as tree predecessors the points of
+/-- Each point of the branch {lean}`insert x (treePred c x)` has as tree predecessors the points of
 the branch below it. -/
 private theorem treePred_eq_of_mem_insert (hy : y ∈ insert x (treePred c x)) :
     treePred c y = insert x (treePred c x) ∩ Iio y := by
@@ -213,9 +218,9 @@ private theorem treePred_eq_of_mem_insert (hy : y ∈ insert x (treePred c x)) :
   · rw [insert_inter_of_notMem (lt_irrefl _), inter_eq_left.2 fun z hz ↦ lt_of_mem_treePred hz]
   · rw [treePred_eq_of_mem hy, insert_inter_of_notMem (lt_asymm (lt_of_mem_treePred hy))]
 
-/-- Two branches enumerated by initial segments `Iio w` and `Iio w'` of a well-order, with `w = w'`
-and the same colour pattern, are equal. The colour patterns are compared heterogeneously, as they
-arise as components of equal elements of a sigma type. -/
+/-- Two branches enumerated by initial segments {lean}`Iio w` and {lean}`Iio w'` of a well-order,
+with $`w = w'` and the same colour pattern, are equal. The colour patterns are compared
+heterogeneously, as they arise as components of equal elements of a sigma type. -/
 private theorem range_eq_of_heq {W : Type*} [LinearOrder W] [WellFoundedLT W] {w w' : W}
     (h : w = w') {e : Iio w ↪o J} {e' : Iio w' ↪o J} (he : ∀ v, treePred c (e v) = e '' Iio v)
     (he' : ∀ v, treePred c (e' v) = e' '' Iio v)
@@ -231,8 +236,8 @@ section Counting
 
 variable {J D : Type u} [LinearOrder J] [WellFoundedLT J] {n : ℕ} {lam : Cardinal.{u}}
 
-/-- A branch `insert x (treePred c x)` with at most `lam` points is enumerated by an initial
-segment of the well-order `(lam⁺).ord.ToType`. -/
+/-- A branch {lean}`insert x (treePred c x)` with at most {lean}`lam` points is enumerated by an
+initial segment of the well-order {lean}`(Order.succ lam).ord.ToType`. -/
 private theorem exists_orderEmbedding_Iio (c : (Fin (n + 2) ↪o J) → D) (hlam : ℵ₀ ≤ lam)
     (x : J) (hx : #(treePred c x) ≤ lam) :
     ∃ (w : (Order.succ lam).ord.ToType) (e : Iio w ↪o J), range e = insert x (treePred c x) := by
@@ -248,8 +253,8 @@ private theorem exists_orderEmbedding_Iio (c : (Fin (n + 2) ↪o J) → D) (hlam
   rintro ⟨w, rfl⟩
   exact (iso.symm w).property
 
-/-- **The counting step of the Erdős–Rado tree argument.** If `J` has more than `2 ^ lam` points,
-some point has more than `lam` tree predecessors. -/
+/-- *The counting step of the Erdős–Rado tree argument.* If {lean}`J` has more than
+{lean}`(2 : Cardinal) ^ lam` points, some point has more than {lean}`lam` tree predecessors. -/
 private theorem exists_lt_mk_treePred (hlam : ℵ₀ ≤ lam) (hJ : Order.succ (2 ^ lam) ≤ #J)
     (hD : #D ≤ lam) (c : (Fin (n + 2) ↪o J) → D) : ∃ x, lam < #(treePred c x) := by
   by_contra! h
@@ -293,10 +298,10 @@ private theorem exists_lt_mk_treePred (hlam : ℵ₀ ≤ lam) (hJ : Order.succ (
 
 end Counting
 
-/-- **End-homogeneous sets.** Let `lam` be infinite and `J` a well-order of cardinality at least
-`(2 ^ lam)⁺`. Every colouring of the increasing `(n + 2)`-tuples of `J` by at most `lam` colours has
-an end-homogeneous set of cardinality at least `lam⁺`: on it, the colour of an increasing tuple
-does not depend on its last entry. -/
+/-- *End-homogeneous sets.* Let {lean}`lam` be infinite and {lean}`J` a well-order of cardinality at
+least $`(2^{\lambda})^+`. Every colouring of the increasing $`(n + 2)`-tuples of {lean}`J` by at
+most {lean}`lam` colours has an end-homogeneous set of cardinality at least $`\lambda^+`: on it, the
+colour of an increasing tuple does not depend on its last entry. -/
 theorem exists_isEndHomogeneousOn {lam : Cardinal.{u}} (hlam : ℵ₀ ≤ lam) {J : Type u}
     [LinearOrder J] [WellFoundedLT J] (hJ : Order.succ (2 ^ lam) ≤ #J) {D : Type u}
     (hD : #D ≤ lam) {n : ℕ} (c : (Fin (n + 2) ↪o J) → D) :
@@ -304,10 +309,11 @@ theorem exists_isEndHomogeneousOn {lam : Cardinal.{u}} (hlam : ℵ₀ ≤ lam) {
   obtain ⟨x, hx⟩ := exists_lt_mk_treePred hlam hJ hD c
   exact ⟨treePred c x, Order.succ_le_of_lt hx, isEndHomogeneousOn_treePred c x⟩
 
-/-- **End-homogeneous sets for pairs**, the case `n = 0` of `exists_isEndHomogeneousOn`. Let `lam`
-be infinite and `J` a well-order of cardinality at least `(2 ^ lam)⁺`. Every colouring of the
-increasing pairs of `J` by at most `lam` colours has a set `H` of cardinality at least `lam⁺` on
-which the colour of a pair depends only on its smaller point. -/
+/-- *End-homogeneous sets for pairs*, the case $`n = 0` of {name}`exists_isEndHomogeneousOn`. Let
+{lean}`lam` be infinite and {lean}`J` a well-order of cardinality at least $`(2^{\lambda})^+`. Every
+colouring of the increasing pairs of {lean}`J` by at most {lean}`lam` colours has a set $`H` of
+cardinality at least $`\lambda^+` on which the colour of a pair depends only on its smaller point.
+-/
 theorem exists_forall_eq_of_apply_zero_eq {lam : Cardinal.{u}} (hlam : ℵ₀ ≤ lam) {J : Type u}
     [LinearOrder J] [WellFoundedLT J] (hJ : Order.succ (2 ^ lam) ≤ #J) {D : Type u}
     (hD : #D ≤ lam) (c : (Fin 2 ↪o J) → D) :

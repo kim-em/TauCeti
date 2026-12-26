@@ -13,40 +13,44 @@ public import TauCeti.RingTheory.WittVector.Truncated.Ghost
 
 import TauCeti.RingTheory.WittVector.MapEquiv
 import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coefficient maps, reduction modulo `p` and length-two Witt arithmetic
+# Coefficient maps, reduction modulo $`p` and length-two Witt arithmetic
 
-A ring homomorphism `f : A →+* B` induces a ring homomorphism `W_n(A) →+* W_n(B)` acting on Witt
-coordinates and ghost components by `f`, compatibly with truncation from `W(A)`. For `A` of
-characteristic `p` the Witt-vector Frobenius of `W_n(A)` is
-`TruncatedWittVector.map n (frobenius A p)`
-(`TruncatedWittVector.map_frobenius_wittVector_truncate`), and for perfect `A` it is the
-automorphism `TruncatedWittVector.mapEquiv n (frobeniusEquiv A p)`. For `A` of exponential
-characteristic `p`, a ring endomorphism of `A` raising the coordinates of a truncated Witt vector
-to their `p ^ m`-th powers acts on it as the iterated Frobenius
-(`TruncatedWittVector.map_mk_eq_map_iterateFrobenius`).
+A ring homomorphism $`f` from $`A` to $`B` induces a ring homomorphism from $`W_n(A)` to $`W_n(B)`
+acting on Witt coordinates and ghost components by $`f`, compatibly with truncation from $`W(A)`.
+For $`A` of characteristic $`p` the Witt-vector Frobenius of $`W_n(A)` is
+{forward}`TruncatedWittVector.map` applied to $`n` and {name}`frobenius` of $`A` and $`p`
+({forward}`TruncatedWittVector.map_frobenius_wittVector_truncate`), and for perfect $`A` it is the
+automorphism {forward}`TruncatedWittVector.mapEquiv` applied to $`n` and {name}`frobeniusEquiv` of
+$`A` and $`p`. For $`A` of exponential characteristic $`p`, a ring endomorphism of $`A` raising the
+coordinates of a truncated Witt vector to their $`p^m`-th powers acts on it as the iterated
+Frobenius ({forward}`TruncatedWittVector.map_mk_eq_map_iterateFrobenius`).
 
-For `n ≠ 0` the zeroth coordinate is a ring homomorphism `W_n(A) →+* A`. When `A` has
-characteristic `p`, the ring `W_n(A)` has characteristic `p ^ n`, and when moreover `A` is perfect,
-the kernel of the zeroth coordinate is the ideal `(p)`, so that `W_n(A) ⧸ (p) ≃+* A`. These are the
-truncated analogues of `WittVector.ker_constantCoeff` and `WittVector.quotientPEquiv`. For such `A`
-the kernel of the truncation `W(A) →+* W_n(A)` is `(p ^ n)` (`WittVector.ker_truncate`), so
-`W(A) ⧸ (p ^ n) ≃+* W_n(A)` (`WittVector.quotientPPowEquiv`).
+For $`n \ne 0` the zeroth coordinate is a ring homomorphism from $`W_n(A)` to $`A`. When $`A` has
+characteristic $`p`, the ring $`W_n(A)` has characteristic $`p^n`, and when moreover $`A` is
+perfect, the kernel of the zeroth coordinate is the ideal $`(p)`, so that
+$`W_n(A) / (p) \simeq_{+*} A`. These are the truncated analogues of
+{name}`WittVector.ker_constantCoeff` and {name}`WittVector.quotientPEquiv`. For such $`A` the kernel
+of the truncation from $`W(A)` to $`W_n(A)` is $`(p^n)` ({forward}`WittVector.ker_truncate`), so
+$`W(A) / (p^n) \simeq_{+*} W_n(A)` ({forward}`WittVector.quotientPPowEquiv`).
 
-The length-two Witt ring has ghost components `x₀` and `x₀ ^ p + p * x₁`. The second coordinate
-of a sum is the sum of the two second coordinates plus the integral δ-ring correction polynomial
-evaluated at the zeroth coordinates.
-The coordinate identities hold over arbitrary commutative rings, including rings with
-`p`-torsion. Cancellation by `p` is used only over a universal polynomial ring over `ℤ`.
+The length-two Witt ring has ghost components $`x_0` and $`x_0^p + p \cdot x_1`. The second
+coordinate of a sum is the sum of the two second coordinates plus the integral δ-ring correction
+polynomial evaluated at the zeroth coordinates. The coordinate identities hold over arbitrary
+commutative rings, including rings with $`p`-torsion. Cancellation by $`p` is used only over a
+universal polynomial ring over $`\mathbb{Z}`.
 
-The sum formula is first proved for full Witt vectors (`WittVector.add_coeff_one`), from
-Mathlib's universal Witt addition polynomial `WittVector.wittAdd p 1`. Truncation then gives the
-coordinate formulas for sums and products of truncated Witt vectors of every length at least
-two.
+The sum formula is first proved for full Witt vectors ({forward}`WittVector.add_coeff_one`), from
+Mathlib's universal Witt addition polynomial {name}`WittVector.wittAdd` with arguments $`p` and
+$`1`. Truncation then gives the coordinate formulas for sums and products of truncated Witt vectors
+of every length at least two.
 
 These are the length-two arithmetic and unit criterion used in Bhatt and Scholze,
-*Prisms and prismatic cohomology*, Remark 2.4 and Lemma 2.15.
+_Prisms and prismatic cohomology_, Remark 2.4 and Lemma 2.15.
 -/
 
 public section
@@ -59,7 +63,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R]
 
 open MvPolynomial in
 /-- The Witt polynomial computing the second coordinate of a sum:
-`(x + y)₁ = x₁ + y₁ + C_p(x₀, y₀)`. -/
+$`(x + y)_1 = x_1 + y_1 + C_p(x_0, y_0)`. -/
 theorem wittAdd_one :
     wittAdd p 1 =
       X (0, 1) + X (1, 1) + TauCeti.DeltaRing.addCorrection p (X (0, 0)) (X (1, 0)) := by
@@ -73,8 +77,8 @@ theorem wittAdd_one :
   simp only [eq_intCast, Int.cast_natCast] at h
   linear_combination h - hc
 
-/-- The second coordinate of a sum of Witt vectors is `x₁ + y₁ + C_p(x₀, y₀)`, where
-`C_p = TauCeti.DeltaRing.addCorrection p` is the polynomial `(X ^ p + Y ^ p - (X + Y) ^ p) / p`. -/
+/-- The second coordinate of a sum of Witt vectors is $`x_1 + y_1 + C_p(x_0, y_0)`, where $`C_p` =
+{name}`TauCeti.DeltaRing.addCorrection` at $`p` is the polynomial $`(X^p + Y^p - (X + Y)^p) / p`. -/
 theorem add_coeff_one (x y : WittVector p R) :
     (x + y).coeff 1 =
       x.coeff 1 + y.coeff 1 + TauCeti.DeltaRing.addCorrection p (x.coeff 0) (y.coeff 0) := by
@@ -87,7 +91,7 @@ namespace TruncatedWittVector
 variable {p : ℕ} [hp : Fact p.Prime]
 variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
 
-/-- The coordinates of the lift `x.out` beyond the truncation length vanish. -/
+/-- The coordinates of the lift {lean}`x.out` beyond the truncation length vanish. -/
 theorem coeff_out_eq_zero_of_le {n : ℕ} (x : TruncatedWittVector p n A) {i : ℕ} (hi : n ≤ i) :
     x.out.coeff i = 0 := by
   rw [out, WittVector.coeff_mk, dite_eq_right (Nat.not_lt.mpr hi)]
@@ -136,9 +140,9 @@ theorem map_comp (n : ℕ) (f : A →+* B) (g : B →+* C) :
   ext x i
   simp only [map_coeff, RingHom.comp_apply]
 
-/-- An `A`-algebra map `B → C` sends the truncated Witt vectors coming from `A` over `B` to the
-same truncated Witt vectors over `C`; in particular an `A`-algebra automorphism of `B` fixes
-them. -/
+/-- An {lean}`A`-algebra map $`B \to C` sends the truncated Witt vectors coming from {lean}`A` over
+{lean}`B` to the same truncated Witt vectors over {lean}`C`; in particular an {lean}`A`-algebra
+automorphism of {lean}`B` fixes them. -/
 @[simp]
 theorem map_map_algebraMap {F : Type*} [Algebra A B] [Algebra A C] [FunLike F B C]
     [AlgHomClass F A B C] (n : ℕ) (σ : F) (a : TruncatedWittVector p n A) :
@@ -168,29 +172,30 @@ theorem map_truncate {m n : ℕ} (h : n ≤ m) (f : A →+* B) (x : TruncatedWit
   obtain ⟨x, rfl⟩ := WittVector.truncate_surjective (p := p) m A x
   simp only [map_wittVector_truncate, truncate_wittVector_truncate]
 
-/-- Truncation from length `n` to length `n` is the identity. -/
+/-- Truncation from length {lean}`n` to length {lean}`n` is the identity. -/
 @[simp]
 theorem truncate_refl (n : ℕ) : truncate (le_refl n) = RingHom.id (TruncatedWittVector p n A) := by
   ext x i
   simp only [coeff_truncate, Fin.castLE_refl, RingHom.id_apply]
 
-/-- The Witt vector Frobenius of `W(A)` descends to `TruncatedWittVector.map n (frobenius A p)` on
-`W_n(A)` for `A` of characteristic `p`. -/
+/-- The Witt vector Frobenius of $`W(A)` descends to
+{lean}`TruncatedWittVector.map (p := p) n (frobenius A p)` on $`W_n(A)` for {lean}`A` of
+characteristic {lean}`p`. -/
 theorem map_frobenius_wittVector_truncate [CharP A p] (n : ℕ) (x : WittVector p A) :
     map n (frobenius A p) (WittVector.truncate n x) =
       WittVector.truncate n (WittVector.frobenius x) := by
   rw [map_wittVector_truncate, WittVector.frobenius_eq_map_frobenius]
 
-/-- A ring endomorphism raising each coordinate of a truncated Witt vector to its `p ^ m`-th power
-acts on it as the iterated Frobenius of `A`. -/
+/-- A ring endomorphism raising each coordinate of a truncated Witt vector to its $`p^m`-th power
+acts on it as the iterated Frobenius of {lean}`A`. -/
 theorem map_mk_eq_map_iterateFrobenius [ExpChar A p] {n : ℕ} (m : ℕ) (ψ : A →+* A)
     (x : Fin n → A) (hx : ∀ j, ψ (x j) = x j ^ p ^ m) :
     map n ψ (mk p x) = map n (iterateFrobenius A p m) (mk p x) := by
   ext j
   simp [coeff_mk, hx, iterateFrobenius_def]
 
-/-- The ring isomorphism of truncated Witt vectors induced by a ring isomorphism `e`, acting on
-Witt coordinates by `e`. -/
+/-- The ring isomorphism of truncated Witt vectors induced by a ring isomorphism {lean}`e`, acting
+on Witt coordinates by {lean}`e`. -/
 def mapEquiv (n : ℕ) (e : A ≃+* B) :
     TruncatedWittVector p n A ≃+* TruncatedWittVector p n B :=
   RingEquiv.ofRingHom (map n e) (map n e.symm)
@@ -207,8 +212,8 @@ theorem mapEquiv_symm (n : ℕ) (e : A ≃+* B) :
   (rfl)
 
 variable (p A) in
-/-- Truncated Witt vectors of length `n` over a ring of characteristic `p` have characteristic
-`p ^ n`. -/
+/-- Truncated Witt vectors of length {lean}`n` over a ring of characteristic {lean}`p` have
+characteristic $`p^n`. -/
 instance charP (n : ℕ) [CharP A p] :
     CharP (TruncatedWittVector p n A) (p ^ n) := by
   have : Nontrivial A := CharP.nontrivial_of_char_ne_one hp.out.ne_one
@@ -224,8 +229,8 @@ section ConstantCoeff
 
 variable {n : ℕ} [NeZero n]
 
-/-- The zeroth Witt coordinate, as a ring homomorphism `W_n(A) →+* A` for `n ≠ 0`. In length two
-it is the zeroth ghost component. -/
+/-- The zeroth Witt coordinate, as a ring homomorphism from $`W_n(A)` to $`A` for $`n \ne 0`. In
+length two it is the zeroth ghost component. -/
 def constantCoeff : TruncatedWittVector p n A →+* A :=
   RingHom.liftOfRightInverse (WittVector.truncate n) out truncateFun_out
     ⟨WittVector.constantCoeff, by
@@ -263,7 +268,7 @@ theorem constantCoeff_surjective :
 
 variable (p A) in
 /-- Witt vectors of length one are the coefficient ring: the zeroth coordinate is a ring
-isomorphism `W₁(A) ≃+* A`. -/
+isomorphism $`W_1(A) \simeq_{+*} A`. -/
 def oneEquiv : TruncatedWittVector p 1 A ≃+* A :=
   RingEquiv.ofBijective constantCoeff
     ⟨fun x y h ↦ ext fun i ↦ by
@@ -274,15 +279,15 @@ def oneEquiv : TruncatedWittVector p 1 A ≃+* A :=
 theorem oneEquiv_apply (x : TruncatedWittVector p 1 A) : oneEquiv p A x = x.coeff 0 :=
   constantCoeff_apply x
 
-/-- The inverse of `oneEquiv` sends `a` to the Witt vector of length one with zeroth coordinate
-`a`. -/
+/-- The inverse of {name}`oneEquiv` sends {lean}`a` to the Witt vector of length one with zeroth
+coordinate {lean}`a`. -/
 @[simp]
 theorem oneEquiv_symm_apply_coeff (a : A) : ((oneEquiv p A).symm a).coeff 0 = a := by
   rw [← oneEquiv_apply, RingEquiv.apply_symm_apply]
 
 variable [CharP A p]
 
-/-- For `n ≠ 0`, the reduction modulo `p` of `W_n(A)` has characteristic `p`. -/
+/-- For $`n \ne 0`, the reduction modulo {lean}`p` of $`W_n(A)` has characteristic {lean}`p`. -/
 instance charP_quotient :
     CharP (TruncatedWittVector p n A ⧸ Ideal.span {(p : TruncatedWittVector p n A)}) p := by
   have : Nontrivial (TruncatedWittVector p n A) :=
@@ -292,8 +297,8 @@ instance charP_quotient :
 
 variable [PerfectRing A p]
 
-/-- For a perfect ring `A` of characteristic `p`, the kernel of the zeroth coordinate of `W_n(A)`
-is the ideal `(p)`. -/
+/-- For a perfect ring {lean}`A` of characteristic {lean}`p`, the kernel of the zeroth coordinate of
+$`W_n(A)` is the ideal $`(p)`. -/
 theorem ker_constantCoeff :
     RingHom.ker (constantCoeff : TruncatedWittVector p n A →+* A) =
       Ideal.span {(p : TruncatedWittVector p n A)} := by
@@ -304,8 +309,8 @@ theorem ker_constantCoeff :
     simpa [Ideal.map_span] using Ideal.mem_map_of_mem (WittVector.truncate n) hx
   · simp
 
-/-- For a perfect ring `A` of characteristic `p` and `n ≠ 0`, the zeroth coordinate induces an
-isomorphism `W_n(A) ⧸ (p) ≃+* A`. -/
+/-- For a perfect ring {lean}`A` of characteristic {lean}`p` and $`n \ne 0`, the zeroth coordinate
+induces an isomorphism $`W_n(A) / (p) \simeq_{+*} A`. -/
 def quotientPEquiv :
     TruncatedWittVector p n A ⧸ Ideal.span {(p : TruncatedWittVector p n A)} ≃+* A :=
   (Ideal.quotEquivOfEq ker_constantCoeff.symm).trans
@@ -316,8 +321,8 @@ theorem quotientPEquiv_mk (x : TruncatedWittVector p n A) :
     quotientPEquiv (Ideal.Quotient.mk _ x) = constantCoeff x := by
   simp [quotientPEquiv, Ideal.quotEquivOfEq_mk, RingHom.quotientKerEquivOfSurjective_apply_mk]
 
-/-- For a perfect ring `A` of characteristic `p` and `n ≠ 0`, the reduction modulo `p` of `W_n(A)`
-is perfect, being isomorphic to `A`. -/
+/-- For a perfect ring {lean}`A` of characteristic {lean}`p` and $`n \ne 0`, the reduction modulo
+{lean}`p` of $`W_n(A)` is perfect, being isomorphic to {lean}`A`. -/
 instance perfectRing_quotient :
     PerfectRing (TruncatedWittVector p n A ⧸ Ideal.span {(p : TruncatedWittVector p n A)}) p := by
   let e := (quotientPEquiv (p := p) (n := n) (A := A))
@@ -356,8 +361,9 @@ theorem one_coeff_one {n : ℕ} : (1 : TruncatedWittVector p (n + 2) A).coeff 1 
   rw [← map_one (WittVector.truncate (p := p) (R := A) (n + 2)), WittVector.coeff_truncate]
   exact WittVector.one_coeff_eq_of_pos p A _ (by simp)
 
-/-- The second coordinate of `x + y` is `x₁ + y₁ + TauCeti.DeltaRing.addCorrection p x₀ y₀`,
-for truncated Witt vectors of every length at least two. -/
+/-- The second coordinate of $`x + y` is $`x_1 + y_1 + c(x_0, y_0)` with $`c` =
+{name}`TauCeti.DeltaRing.addCorrection` at $`p`, for truncated Witt vectors of every length at least
+two. -/
 theorem add_coeff_one {n : ℕ} (x y : TruncatedWittVector p (n + 2) A) :
     (x + y).coeff 1 = x.coeff 1 + y.coeff 1 +
       TauCeti.DeltaRing.addCorrection p (x.coeff 0) (y.coeff 0) := by
@@ -404,21 +410,22 @@ namespace WittVector
 
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [CharP A p] [PerfectRing A p]
 
-/-- For a perfect ring `A` of characteristic `p`, the kernel of the truncation `W(A) →+* W_n(A)`
-is the ideal `(p ^ n)`. -/
+/-- For a perfect ring {lean}`A` of characteristic {lean}`p`, the kernel of the truncation
+from $`W(A)` to $`W_n(A)` is the ideal $`(p^n)`. -/
 theorem ker_truncate (n : ℕ) :
     RingHom.ker (truncate (p := p) (R := A) n) = Ideal.span {(p : WittVector p A) ^ n} := by
   ext x
   rw [mem_ker_truncate, mem_span_p_pow_iff_le_coeff_eq_zero]
 
-/-- For a perfect ring `A` of characteristic `p`, the truncation induces an isomorphism
-`W(A) ⧸ (p ^ n) ≃+* W_n(A)`. -/
+/-- For a perfect ring {lean}`A` of characteristic {lean}`p`, the truncation induces an isomorphism
+$`W(A) / (p^n) \simeq_{+*} W_n(A)`. -/
 def quotientPPowEquiv (n : ℕ) :
     WittVector p A ⧸ Ideal.span {(p : WittVector p A) ^ n} ≃+* TruncatedWittVector p n A :=
   (Ideal.quotEquivOfEq (ker_truncate n).symm).trans
     (RingHom.quotientKerEquivOfSurjective (truncate_surjective p n A))
 
-/-- The isomorphism `W(A) ⧸ (p ^ n) ≃+* W_n(A)` sends the class of `x` to its truncation. -/
+/-- The isomorphism $`W(A) / (p^n) \simeq_{+*} W_n(A)` sends the class of {lean}`x` to its
+truncation. -/
 @[simp]
 theorem quotientPPowEquiv_mk (n : ℕ) (x : WittVector p A) :
     quotientPPowEquiv n (Ideal.Quotient.mk _ x) = truncate n x := by

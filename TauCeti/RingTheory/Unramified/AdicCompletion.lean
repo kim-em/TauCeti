@@ -23,8 +23,8 @@ the completion. The ring $`S` is not assumed to be an $`R`-algebra, so this appl
 which are semilinear for an endomorphism of $`R`, such as Frobenius lifts.
 
 For a finitely generated ideal $`I` of $`R`, let {forward_lean}`Â` be the completion of $`A` at
-`I A`. Two $`R`-algebra maps from {forward_lean}`Â` to an $`R`-algebra $`S` separated for `I S`
-coincide as soon as they agree on $`A` modulo `I S`
+$`I A`. Two $`R`-algebra maps from {forward_lean}`Â` to an $`R`-algebra $`S` separated for $`I S`
+coincide as soon as they agree on $`A` modulo $`I S`
 ({forward}`Algebra.FormallyUnramified.adicCompletion_algHom_ext`).
 
 ## Main results
@@ -81,8 +81,8 @@ theorem adicCompletion_ringHom_ext {J : Ideal A} (hJ : J.FG) {K : Ideal S} [IsHa
 
 /-- For a finitely generated ideal {lean}`I` of {lean}`R` and a formally unramified
 {lean}`R`-algebra {lean}`A`, two {lean}`R`-algebra maps from the {lean}`I`-adic completion of
-{lean}`A` to an {lean}`R`-algebra separated for `I S` coincide if they agree on {lean}`A` modulo
-`I S`. -/
+{lean}`A` to an {lean}`R`-algebra separated for $`I S` coincide if they agree on {lean}`A` modulo
+$`I S`. -/
 theorem adicCompletion_algHom_ext [Algebra R S] (I : Ideal R) (hI : I.FG)
     [IsHausdorff (I.map (algebraMap R S)) S]
     {h₁ h₂ : AdicCompletion (I.map (algebraMap R A)) A →ₐ[R] S}

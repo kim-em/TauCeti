@@ -9,68 +9,78 @@ public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.MeasureTheory.Constructions.Polish.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent sets and countable Borel colorings of relations
 
-A relation `G : SetRel X X` is read as a directed graph in which loops are allowed.
+A relation $`G`, a {name}`SetRel` from $`X` to $`X`, is read as a directed graph in which loops are
+allowed.
 
-* `SetRel.IsIndependent G A`: the set `A` contains no pair of `G`, loops included. This differs
-  from Mathlib's `SetRel.IsSeparated`, which only constrains pairs of distinct points; for the
-  edge relation of a `SimpleGraph` it agrees with `SimpleGraph.IsIndepSet`.
-* `SetRel.HasCountableBorelColoring G`: there is a measurable `c : X → ℕ` with `c x ≠ c y` for
-  every pair `(x, y)` of `G`; equivalently, `X` is covered by countably many measurable
-  `G`-independent sets. For the edge relation of a `SimpleGraph` it is the existence of a
-  measurable `G.Coloring ℕ`.
+* {forward_lean}`SetRel.IsIndependent G A`: the set $`A` contains no pair of $`G`, loops included.
+  This differs from Mathlib's {name}`SetRel.IsSeparated`, which only constrains pairs of distinct
+  points; for the edge relation of a {name}`SimpleGraph` it agrees with
+  {name}`SimpleGraph.IsIndepSet`.
+* {forward}`SetRel.HasCountableBorelColoring` of $`G`: there is a measurable $`c : X \to \mathbb{N}`
+  with $`c x \ne c y` for every pair $`(x, y)` of $`G`; equivalently, $`X` is covered by countably
+  many measurable $`G`-independent sets. For the edge relation of a {name}`SimpleGraph` it is the
+  existence of a measurable {name}`SimpleGraph.Coloring` of $`G` with colors in {lean}`ℕ`.
 
-Countable Borel colorings are the dividing line of the Kechris–Solecki–Todorcevic G₀ dichotomy.
-A coloring does not see the direction of a pair, so the dichotomy concerns the symmetrization
-`G ∪ G.inv`: an analytic relation `G` on a Polish space either has a countable Borel coloring, or
-the graph G₀ on Cantor space admits a continuous homomorphism into `G ∪ G.inv`.
+Countable Borel colorings are the dividing line of the Kechris–Solecki–Todorcevic G₀ dichotomy. A
+coloring does not see the direction of a pair, so the dichotomy concerns the symmetrization
+$`G \cup G^{-1}`: an analytic relation $`G` on a Polish space either has a countable Borel coloring,
+or the graph G₀ on Cantor space admits a continuous homomorphism into $`G \cup G^{-1}`.
 
-For an equivalence relation `E`, the inequivalence relation `{p | ¬ E p.1 p.2}` has a countable
-Borel coloring exactly when `E` has Borel classes and countably many of them, which turns
-counting the classes of `E` into a coloring problem.
+For an equivalence relation $`E`, the inequivalence relation $`\{p \mid \neg E(p_1, p_2)\}` has a
+countable Borel coloring exactly when $`E` has Borel classes and countably many of them, which turns
+counting the classes of $`E` into a coloring problem.
 
-The Kechris–Solecki–Todorcevic lemma `SetRel.exists_measurableSet_isIndependent_superset` says
-that, in a Hausdorff space with its Borel σ-algebra, every analytic independent set of an
+The Kechris–Solecki–Todorcevic lemma {forward}`SetRel.exists_measurableSet_isIndependent_superset`
+says that, in a Hausdorff space with its Borel σ-algebra, every analytic independent set of an
 analytic relation lies in a Borel independent set. It is what lets families of analytic sets be
 captured by countably many Borel independent sets.
 
 ## Main definitions
 
-* `SetRel.IsIndependent`, `SetRel.HasCountableBorelColoring`.
+* {forward}`SetRel.IsIndependent`, {forward}`SetRel.HasCountableBorelColoring`.
 
 ## Main results
 
-* `SetRel.hasCountableBorelColoring_iff_exists_cover`: colorings are countable covers by measurable
-  independent sets.
-* `SetRel.HasCountableBorelColoring.mono`, `SetRel.HasCountableBorelColoring.preimage`: colorings
-  restrict to subrelations and pull back along measurable maps.
-* `SetRel.not_hasCountableBorelColoring_of_mem`: a relation with a loop has no coloring.
-* `SimpleGraph.isIndependent_adj_iff_isIndepSet`,
-  `SimpleGraph.hasCountableBorelColoring_adj_iff`: agreement with Mathlib's independent sets and
-  colorings of simple graphs.
-* `Setoid.hasCountableBorelColoring_not_iff`: the inequivalence relation of `E` has a countable
-  Borel coloring iff `E` has countably many classes, all of them Borel. The forward direction
-  `Setoid.countable_quotient_of_hasCountableBorelColoring_not` alone needs no measurability.
-* `SetRel.exists_measurableSet_isIndependent_superset`: the Kechris–Solecki–Todorcevic lemma.
+* {forward}`SetRel.hasCountableBorelColoring_iff_exists_cover`: colorings are countable covers by
+  measurable independent sets.
+* {forward}`SetRel.HasCountableBorelColoring.mono`,
+  {forward}`SetRel.HasCountableBorelColoring.preimage`: colorings restrict to subrelations and pull
+  back along measurable maps.
+* {forward}`SetRel.not_hasCountableBorelColoring_of_mem`: a relation with a loop has no coloring.
+* {forward}`SimpleGraph.isIndependent_adj_iff_isIndepSet`,
+  {forward}`SimpleGraph.hasCountableBorelColoring_adj_iff`: agreement with Mathlib's independent
+  sets and colorings of simple graphs.
+* {forward}`Setoid.hasCountableBorelColoring_not_iff`: the inequivalence relation of $`E` has a
+  countable Borel coloring iff $`E` has countably many classes, all of them Borel. The forward
+  direction {forward}`Setoid.countable_quotient_of_hasCountableBorelColoring_not` alone needs no
+  measurability.
+* {forward}`SetRel.exists_measurableSet_isIndependent_superset`: the Kechris–Solecki–Todorcevic
+  lemma.
 
 ## References
 
-* A. S. Kechris, S. Solecki and S. Todorcevic, *Borel chromatic numbers*, Advances in Mathematics
+* A. S. Kechris, S. Solecki and S. Todorcevic, _Borel chromatic numbers_, Advances in Mathematics
   141 (1999), 1–44, Proposition 3.1 (independent analytic sets lie in independent Borel sets).
-* B. D. Miller, *The graph-theoretic approach to descriptive set theory*, Bulletin of Symbolic
+* B. D. Miller, _The graph-theoretic approach to descriptive set theory_, Bulletin of Symbolic
   Logic 18 (2012), 554–575.
-* `SetRel.IsIndependent` and `SetRel.exists_measurableSet_isIndependent_superset` are adapted from
-  `RelIndependent` and `exists_measurableSet_relIndependent_superset` in
-  `InfinitaryLogic/Descriptive/G0Dichotomy.lean` of `cameronfreer/infinitary-logic` (Apache-2.0),
-  commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`.
-* Divergences from that source: independence is in the `SetRel` namespace, next to Mathlib's
-  `SetRel.IsSeparated`; the Kechris–Solecki–Todorcevic lemma is proved by two Lusin separations,
-  against the image and then the preimage of the relation, rather than by an ω-recursion against
-  symmetric neighbourhoods, and so holds in every Hausdorff space with its Borel σ-algebra rather
-  than only in Polish spaces.
+* {forward}`SetRel.IsIndependent` and {forward}`SetRel.exists_measurableSet_isIndependent_superset`
+  are adapted from the source's relational independence predicate and the source's lemma placing an
+  independent analytic set inside an independent measurable set in the file
+  InfinitaryLogic/Descriptive/G0Dichotomy.lean of
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (Apache-2.0),
+  commit 518a366cba97b1ae8c4dc64a297a396939bc3e0b.
+* Divergences from that source: independence is in the {name}`SetRel` namespace, next to Mathlib's
+  {name}`SetRel.IsSeparated`; the Kechris–Solecki–Todorcevic lemma is proved by two Lusin
+  separations, against the image and then the preimage of the relation, rather than by an
+  ω-recursion against symmetric neighbourhoods, and so holds in every Hausdorff space with its Borel
+  σ-algebra rather than only in Polish spaces.
 -/
 
 public section
@@ -81,12 +91,12 @@ namespace SetRel
 
 variable {X Y : Type*} {G H : SetRel X X} {A B : Set X}
 
-/-- A set is **independent** for a relation `G` if it contains no pair of `G`, loops
+/-- A set is *independent* for a relation {lean}`G` if it contains no pair of {lean}`G`, loops
 included. -/
 def IsIndependent (G : SetRel X X) (A : Set X) : Prop :=
   ∀ ⦃x⦄, x ∈ A → ∀ ⦃y⦄, y ∈ A → (x, y) ∉ G
 
-/-- Unfolding lemma for `SetRel.IsIndependent`. -/
+/-- Unfolding lemma for {name}`SetRel.IsIndependent`. -/
 theorem isIndependent_iff : G.IsIndependent A ↔ ∀ ⦃x⦄, x ∈ A → ∀ ⦃y⦄, y ∈ A → (x, y) ∉ G :=
   Iff.rfl
 
@@ -133,12 +143,12 @@ section Coloring
 
 variable [MeasurableSpace X] [MeasurableSpace Y]
 
-/-- A relation `G` has a **countable Borel coloring** if some measurable `c : X → ℕ` gives the two
-ends of every pair of `G` different colors. -/
+/-- A relation {lean}`G` has a *countable Borel coloring* if some measurable $`c : X \to \mathbb{N}`
+gives the two ends of every pair of {lean}`G` different colors. -/
 def HasCountableBorelColoring (G : SetRel X X) : Prop :=
   ∃ c : X → ℕ, Measurable c ∧ ∀ ⦃x y⦄, (x, y) ∈ G → c x ≠ c y
 
-/-- Unfolding lemma for `SetRel.HasCountableBorelColoring`. -/
+/-- Unfolding lemma for {name}`SetRel.HasCountableBorelColoring`. -/
 theorem hasCountableBorelColoring_iff :
     G.HasCountableBorelColoring ↔ ∃ c : X → ℕ, Measurable c ∧ ∀ ⦃x y⦄, (x, y) ∈ G → c x ≠ c y :=
   Iff.rfl
@@ -166,8 +176,8 @@ theorem HasCountableBorelColoring.mono (hHG : H ⊆ G) (h : G.HasCountableBorelC
   ⟨c, hc, fun _ _ hxy ↦ hG (hHG hxy)⟩
 
 /-- A coloring of a relation pulls back along a measurable map. Combined with
-`SetRel.HasCountableBorelColoring.mono`, a relation `H` with a measurable map `f` sending `H`-pairs
-to `G`-pairs inherits a coloring from one of `G`. -/
+{name}`SetRel.HasCountableBorelColoring.mono`, a relation $`H` with a measurable map {lean}`f`
+sending $`H`-pairs to {lean}`G`-pairs inherits a coloring from one of {lean}`G`. -/
 theorem HasCountableBorelColoring.preimage (h : G.HasCountableBorelColoring) {f : Y → X}
     (hf : Measurable f) : SetRel.HasCountableBorelColoring (Prod.map f f ⁻¹' G) :=
   let ⟨c, hc, hG⟩ := h
@@ -180,7 +190,7 @@ theorem not_hasCountableBorelColoring_of_mem {x : X} (hx : (x, x) ∈ G) :
 
 end Coloring
 
-/-- **The Kechris–Solecki–Todorcevic lemma.** In a Hausdorff space with its Borel σ-algebra, an
+/-- *The Kechris–Solecki–Todorcevic lemma.* In a Hausdorff space with its Borel σ-algebra, an
 analytic independent set of an analytic relation is contained in a Borel independent set. -/
 theorem exists_measurableSet_isIndependent_superset [TopologicalSpace X] [T2Space X]
     [MeasurableSpace X] [BorelSpace X] (hG : AnalyticSet G) (hA : AnalyticSet A)
@@ -205,7 +215,8 @@ namespace SimpleGraph
 
 variable {V : Type*} (G : SimpleGraph V)
 
-/-- Independence for the edge relation of a simple graph is Mathlib's `SimpleGraph.IsIndepSet`. -/
+/-- Independence for the edge relation of a simple graph is Mathlib's
+{name}`SimpleGraph.IsIndepSet`. -/
 @[simp]
 theorem isIndependent_adj_iff_isIndepSet {s : Set V} :
     SetRel.IsIndependent {p : V × V | G.Adj p.1 p.2} s ↔ G.IsIndepSet s := by
@@ -213,7 +224,7 @@ theorem isIndependent_adj_iff_isIndepSet {s : Set V} :
   simp [SetRel.IsSeparated]
 
 /-- The edge relation of a simple graph has a countable Borel coloring iff the graph has a
-measurable coloring by `ℕ`. -/
+measurable coloring by $`\mathbb{N}`. -/
 theorem hasCountableBorelColoring_adj_iff [MeasurableSpace V] :
     SetRel.HasCountableBorelColoring {p : V × V | G.Adj p.1 p.2} ↔
       ∃ c : G.Coloring ℕ, Measurable c :=
@@ -226,8 +237,8 @@ namespace Setoid
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- If the inequivalence relation of `E` has a countable Borel coloring, then `E` has countably
-many classes: two points of the same color are equivalent. -/
+/-- If the inequivalence relation of {lean}`E` has a countable Borel coloring, then {lean}`E` has
+countably many classes: two points of the same color are equivalent. -/
 theorem countable_quotient_of_hasCountableBorelColoring_not (E : Setoid X)
     (h : SetRel.HasCountableBorelColoring {p : X × X | ¬ E p.1 p.2}) : Countable (Quotient E) := by
   obtain ⟨c, -, hc⟩ := h
@@ -235,8 +246,8 @@ theorem countable_quotient_of_hasCountableBorelColoring_not (E : Setoid X)
   rw [← q.out_eq, ← r.out_eq]
   exact Quotient.sound (not_not.1 fun hne ↦ hc hne hqr)
 
-/-- If the inequivalence relation of `E` has a countable Borel coloring, then every class of `E`
-is measurable: it is the union of the color classes of its points. -/
+/-- If the inequivalence relation of {lean}`E` has a countable Borel coloring, then every class of
+{lean}`E` is measurable: it is the union of the color classes of its points. -/
 theorem measurableSet_setOf_of_hasCountableBorelColoring_not (E : Setoid X)
     (h : SetRel.HasCountableBorelColoring {p : X × X | ¬ E p.1 p.2}) (x : X) :
     MeasurableSet {y | E x y} := by
@@ -248,8 +259,8 @@ theorem measurableSet_setOf_of_hasCountableBorelColoring_not (E : Setoid X)
   rw [this]
   exact hc .of_discrete
 
-/-- For an equivalence relation `E` with measurable classes and countably many of them, the
-inequivalence relation of `E` has a countable Borel coloring: color each point by an index of
+/-- For an equivalence relation {lean}`E` with measurable classes and countably many of them, the
+inequivalence relation of {lean}`E` has a countable Borel coloring: color each point by an index of
 its class. -/
 theorem hasCountableBorelColoring_not_of_countable {E : Setoid X} [Countable (Quotient E)]
     (hE : ∀ x, MeasurableSet {y | E x y}) :
@@ -266,8 +277,9 @@ theorem hasCountableBorelColoring_not_of_countable {E : Setoid X} [Countable (Qu
   rw [this]
   exact MeasurableSet.biUnion (to_countable _) fun q _ ↦ hE q.out
 
-/-- **Countable colorings count classes.** The inequivalence relation of an equivalence relation
-`E` has a countable Borel coloring iff `E` has countably many classes, all of them measurable. -/
+/-- *Countable colorings count classes.* The inequivalence relation of an equivalence relation
+{lean}`E` has a countable Borel coloring iff {lean}`E` has countably many classes, all of them
+measurable. -/
 theorem hasCountableBorelColoring_not_iff {E : Setoid X} :
     SetRel.HasCountableBorelColoring {p : X × X | ¬ E p.1 p.2} ↔
       Countable (Quotient E) ∧ ∀ x, MeasurableSet {y | E x y} :=

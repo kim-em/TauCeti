@@ -7,44 +7,48 @@ module
 
 public import TauCeti.SetTheory.Descriptive.WellFoundedTree
 import Mathlib.Data.List.ChainOfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The descending tree of a relation
 
-For a relation `r` on a type `α`, the **descending tree** `Descriptive.Tree.descendingTree r` is
-the descriptive tree of finite sequences `[a₀, a₁, …, aₙ]` with `r aᵢ₊₁ aᵢ` for each `i`. Its
-infinite branches are the infinite `r`-descending sequences, so it is well-founded exactly when `r`
-is. Below a node, the tree depends only on the last entry of the node. When `r` is well-founded,
-the rank of the tree below a node is the successor of the `r`-rank of the node's last entry, and
-the rank of the whole tree is the successor of the supremum of the successors of the `r`-ranks; for
-a well-order the rank of the tree is therefore the successor of the order type. The empty sequence
-always lies in the tree, so even on an empty carrier its rank is `1`.
+For a relation $`r` on a type $`\alpha`, the *descending tree*
+{forward_lean}`Descriptive.Tree.descendingTree r` is the descriptive tree of finite sequences
+$`[a_0, a_1, \ldots, a_n]` with $`r a_{i+1} a_i` for each $`i`. Its infinite branches are the
+infinite $`r`-descending sequences, so it is well-founded exactly when $`r` is. Below a node, the
+tree depends only on the last entry of the node. When $`r` is well-founded, the rank of the tree
+below a node is the successor of the $`r`-rank of the node's last entry, and the rank of the whole
+tree is the successor of the supremum of the successors of the $`r`-ranks; for a well-order the rank
+of the tree is therefore the successor of the order type. The empty sequence always lies in the
+tree, so even on an empty carrier its rank is $`1`.
 
 No countability of the carrier is assumed. Combined with the analytic boundedness theorem for
 families of well-founded trees, this bounds the order types of analytic families of well-orders.
 
 ## Main definitions
 
-* `Descriptive.Tree.descendingTree`: the tree of finite `r`-descending sequences.
+* {forward}`Descriptive.Tree.descendingTree`: the tree of finite $`r`-descending sequences.
 
 ## Main results
 
-* `Descriptive.Tree.mem_body_descendingTree_iff`: the body of the descending tree is the set of
-  `r`-descending sequences.
-* `Descriptive.Tree.isWellFounded_descendingTree_iff`: the descending tree is well-founded exactly
-  when `r` is.
-* `Descriptive.Tree.rank_subAt_descendingTree_singleton`: when `r` is well-founded, the rank below
-  `x` is the successor of the `r`-rank of `x`.
-* `Descriptive.Tree.rank_descendingTree`: the rank of the descending tree of a well-founded
+* {forward}`Descriptive.Tree.mem_body_descendingTree_iff`: the body of the descending tree is the
+  set of $`r`-descending sequences.
+* {forward}`Descriptive.Tree.isWellFounded_descendingTree_iff`: the descending tree is well-founded
+  exactly when $`r` is.
+* {forward}`Descriptive.Tree.rank_subAt_descendingTree_singleton`: when $`r` is well-founded, the
+  rank below $`x` is the successor of the $`r`-rank of $`x`.
+* {forward}`Descriptive.Tree.rank_descendingTree`: the rank of the descending tree of a well-founded
   relation.
-* `Descriptive.Tree.rank_descendingTree_eq_succ_type`: for a well-order, the rank of the
+* {forward}`Descriptive.Tree.rank_descendingTree_eq_succ_type`: for a well-order, the rank of the
   descending tree is the successor of the order type.
-* `Descriptive.Tree.type_le_rank_descendingTree`: for a well-order, the order type is at most the
-  rank of the descending tree.
+* {forward}`Descriptive.Tree.type_le_rank_descendingTree`: for a well-order, the order type is at
+  most the rank of the descending tree.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156, Springer,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156, Springer,
   1995, Section 2.E (well-founded trees and their ranks).
 -/
 
@@ -57,14 +61,14 @@ namespace Descriptive.Tree
 
 variable {α : Type u} (r : α → α → Prop)
 
-/-- The **descending tree** of a relation `r`: the finite sequences whose consecutive entries
-descend, each entry `r`-related to the one before, `r aᵢ₊₁ aᵢ`. -/
+/-- The *descending tree* of a relation {lean}`r`: the finite sequences whose consecutive entries
+descend, each entry {lean}`r`-related to the one before, $`r a_{i+1} a_i`. -/
 def descendingTree : tree α :=
   ⟨{l | l.IsChain fun a b => r b a}, fun _ _ h => List.IsChain.left_of_append h⟩
 
 variable {r}
 
-/-- A list lies in the descending tree when each entry is `r`-related to the one before. -/
+/-- A list lies in the descending tree when each entry is {lean}`r`-related to the one before. -/
 @[simp]
 theorem mem_descendingTree {l : List α} : l ∈ descendingTree r ↔ l.IsChain fun a b => r b a :=
   Iff.rfl
@@ -77,21 +81,21 @@ theorem nil_mem_descendingTree : [] ∈ descendingTree r :=
 theorem singleton_mem_descendingTree (x : α) : [x] ∈ descendingTree r :=
   List.isChain_singleton x
 
-/-- A sequence is a branch of the descending tree exactly when it is `r`-descending. -/
+/-- A sequence is a branch of the descending tree exactly when it is {lean}`r`-descending. -/
 theorem forall_ofFn_mem_descendingTree_iff (f : ℕ → α) :
     (∀ n, List.ofFn (fun i : Fin n => f i) ∈ descendingTree r) ↔ ∀ n, r (f (n + 1)) (f n) := by
   simp only [mem_descendingTree, List.isChain_ofFn]
   exact ⟨fun H n => H (n + 2) n (by omega), fun H _ i _ => H i⟩
 
-/-- The body of the descending tree is the set of `r`-descending sequences. -/
+/-- The body of the descending tree is the set of {lean}`r`-descending sequences. -/
 @[simp high]
 theorem mem_body_descendingTree_iff {f : ℕ → α} :
     f ∈ body (descendingTree r) ↔ ∀ n, r (f (n + 1)) (f n) := by
   simp only [mem_body, initialSegment_def]
   exact forall_ofFn_mem_descendingTree_iff f
 
-/-- **The descending tree is well-founded exactly when `r` is**: a branch is an infinite
-`r`-descending sequence. -/
+/-- *The descending tree is well-founded exactly when {lean}`r` is*: a branch is an infinite
+{lean}`r`-descending sequence. -/
 theorem isWellFounded_descendingTree_iff : IsWellFounded (descendingTree r) ↔ WellFounded r := by
   rw [wellFounded_iff_isEmpty_descending_chain, ← not_iff_not, not_isWellFounded_iff,
     not_isEmpty_iff, nonempty_subtype]
@@ -106,8 +110,8 @@ theorem subAt_descendingTree_append_singleton {l : List α} {x : α}
   rw [List.isChain_append (l₁ := l ++ [x]), List.isChain_append (l₁ := [x])]
   simp [h]
 
-/-- When `r` is well-founded, the rank of the descending tree below `x` is the successor of the
-`r`-rank of `x`. -/
+/-- When {lean}`r` is well-founded, the rank of the descending tree below {lean}`x` is the successor
+of the {lean}`r`-rank of {lean}`x`. -/
 theorem rank_subAt_descendingTree_singleton [hr : WellFounded r] (x : α) :
     rank (subAt (descendingTree r) [x]) = Order.succ (WellFounded.rank r x) := by
   have hT : IsWellFounded (descendingTree r) := isWellFounded_descendingTree_iff.2 hr
@@ -127,15 +131,15 @@ theorem rank_subAt_descendingTree_singleton [hr : WellFounded r] (x : α) :
     have := Ordinal.le_iSup (fun a : α => rank (subAt (descendingTree r) ([x] ++ [a]))) b.val
     rwa [subAt_descendingTree_append_singleton hmem, ih b.val b.property] at this
 
-/-- **The rank of the descending tree** of a well-founded relation: the successor of the supremum,
-over the carrier, of the successors of the `r`-ranks. -/
+/-- *The rank of the descending tree* of a well-founded relation: the successor of the supremum,
+over the carrier, of the successors of the {lean}`r`-ranks. -/
 theorem rank_descendingTree [hr : WellFounded r] :
     rank (descendingTree r) = Order.succ (⨆ x, Order.succ (WellFounded.rank r x)) := by
   have hT : IsWellFounded (descendingTree r) := isWellFounded_descendingTree_iff.2 hr
   rw [hT.rank_eq_succ_iSup List.isChain_nil]
   simp only [rank_subAt_descendingTree_singleton]
 
-/-- **The rank of the descending tree of a well-order** is the successor of its order type. -/
+/-- *The rank of the descending tree of a well-order* is the successor of its order type. -/
 theorem rank_descendingTree_eq_succ_type [IsWellOrder α r] :
     rank (descendingTree r) = Order.succ (Ordinal.type r) := by
   rw [rank_descendingTree, Order.succ_eq_succ_iff]
@@ -147,7 +151,7 @@ theorem rank_descendingTree_eq_succ_type [IsWellOrder α r] :
     rw [congrFun (WellFounded.rank_eq_typein r) x] at h
     exact (Order.lt_succ _).trans_le h
 
-/-- **The order type is at most the tree rank.** For a well-order, the order type is at most the
+/-- *The order type is at most the tree rank.* For a well-order, the order type is at most the
 rank of its descending tree. -/
 theorem type_le_rank_descendingTree [IsWellOrder α r] :
     Ordinal.type r ≤ rank (descendingTree r) := by

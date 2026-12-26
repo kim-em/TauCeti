@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.SetTheory.Ordinal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting suprema of ordinals
 
-`Ordinal.lift` commutes with the supremum of a family of ordinals bounded above, as
-`Cardinal.lift_iSup` does for cardinals.
+{name}`Ordinal.lift` commutes with the supremum of a family of ordinals bounded above, as
+{name}`Cardinal.lift_iSup` does for cardinals.
 
 ## Main results
 
-* `TauCeti.Ordinal.lift_iSup`: the lift of a bounded supremum is the supremum of the lifts.
+* {forward}`TauCeti.Ordinal.lift_iSup`: the lift of a bounded supremum is the supremum of the lifts.
 -/
 
 public section
@@ -26,7 +29,7 @@ namespace TauCeti
 
 namespace Ordinal
 
-/-- **`Ordinal.lift` commutes with a bounded supremum**: the lift of the supremum of a family of
+/-- *{name}`Ordinal.lift` commutes with a bounded supremum*: the lift of the supremum of a family of
 ordinals bounded above is the supremum of the lifts. -/
 theorem lift_iSup {β : Type w} {f : β → _root_.Ordinal.{u}} (hf : BddAbove (Set.range f)) :
     _root_.Ordinal.lift.{v} (⨆ i, f i) = ⨆ i, _root_.Ordinal.lift.{v} (f i) := by

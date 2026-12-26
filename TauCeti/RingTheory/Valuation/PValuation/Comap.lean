@@ -12,39 +12,44 @@ import TauCeti.RingTheory.Valuation.PrincipalMaximalIdeal
 import TauCeti.RingTheory.Valuation.PValuation.Core
 import TauCeti.RingTheory.Valuation.QuotientCard
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting p-valuations to subfields and along places
 
-Let `W` be a p-valuation of p-rank `d` on a field `L`. Its pullback along any field homomorphism
-`f : K →+* L` is again a p-valuation, of a p-rank `d'` dividing `d`. Indeed, by the formula
-`d = i · r · d'` for the p-rank of an extension
-(`Valuation.natCard_quotient_span_singleton_eq_natCard_comap_pow`), where `r` is the residue
-degree and `i` the number of values of `W` in `[|ϖ|, 1)` for a prime element `ϖ` of the pullback,
-`#(W / pW)` is a power of `#(V / pV)` with positive exponent `i · r`.
+Let $`W` be a p-valuation of p-rank $`d` on a field $`L`. Its pullback along any field homomorphism
+$`f` from $`K` to $`L` is again a p-valuation, of a p-rank $`d'` dividing $`d`. Indeed, by the
+formula $`d = i \cdot r \cdot d'` for the p-rank of an extension
+({name}`Valuation.natCard_quotient_span_singleton_eq_natCard_comap_pow`), where $`r` is the residue
+degree and $`i` the number of values of $`W` in $`[|\varpi|, 1)` for a prime element $`\varpi` of
+the pullback, $`\#(W / pW)` is a power of $`\#(V / pV)` with positive exponent $`i \cdot r`.
 
 Composing this with the passage between a valuation subring and its residue field gives the
-p-valuation of a place. A valuation subring `A` of `K` together with a field homomorphism
-`φ : κ(A) →+* L` is a place of `K` with values in `L`. When `W` is a p-valuation of p-rank `d`,
-the composite of `A` with the pullback of `W` to `κ(A)` is a p-valuation of `K` of p-rank dividing
-`d`. For `L` a finite extension of `ℚ_p` of degree `d`, with `W` the valuation subring prolonging
-`ℤ_p`, `W` is a p-valuation of p-rank `d` (`TauCeti.Padic.isPValuation_of_comap_eq`), so a place
-of `K` with values in such an extension gives a p-valuation of p-rank dividing `d`.
+p-valuation of a place. A valuation subring $`A` of $`K` together with a field homomorphism
+$`\varphi` from $`\kappa(A)` to $`L` is a place of $`K` with values in $`L`. When $`W` is a
+p-valuation of p-rank $`d`, the composite of $`A` with the pullback of $`W` to $`\kappa(A)` is a
+p-valuation of $`K` of p-rank dividing $`d`. For $`L` a finite extension of $`\mathbb{Q}_p` of
+degree $`d`, with $`W` the valuation subring prolonging $`\mathbb{Z}_p`, $`W` is a p-valuation of
+p-rank $`d`
+({name (scope := "TauCeti.NumberTheory.Padics.PValuation")}`TauCeti.Padic.isPValuation_of_comap_eq`),
+so a place of $`K` with values in such an extension gives a p-valuation of p-rank dividing $`d`.
 
 ## Main results
 
-* `TauCeti.IsPValuation.exists_dvd_and_isPValuation_comap`: the pullback of a p-valuation of
-  p-rank `d` along a field homomorphism is a p-valuation of p-rank dividing `d`.
-* `TauCeti.IsPValuation.exists_dvd_and_isPValuation_comapResidue`: for a valuation subring `A` of
-  `K` and a field homomorphism `φ` from its residue field to a field with a p-valuation `W` of
-  p-rank `d`, the composite of `A` with the pullback of `W` along `φ` is a p-valuation of p-rank
-  dividing `d`.
+* {forward}`TauCeti.IsPValuation.exists_dvd_and_isPValuation_comap`: the pullback of a p-valuation
+  of p-rank $`d` along a field homomorphism is a p-valuation of p-rank dividing $`d`.
+* {forward}`TauCeti.IsPValuation.exists_dvd_and_isPValuation_comapResidue`: for a valuation subring
+  $`A` of $`K` and a field homomorphism $`\varphi` from its residue field to a field with a
+  p-valuation $`W` of p-rank $`d`, the composite of $`A` with the pullback of $`W` along $`\varphi`
+  is a p-valuation of p-rank dividing $`d`.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, Lemma 2.7 for the p-rank of an extension, and pp. 31–32 for places with values
-  in finite extensions of `ℚ_p`.
+  in finite extensions of $`\mathbb{Q}_p`.
 -/
 
 public section
@@ -55,9 +60,9 @@ namespace TauCeti.IsPValuation
 
 variable {K L : Type*} [Field K] [Field L] {p d : ℕ}
 
-/-- **Restricting a p-valuation to a subfield.** If `W` is a p-valuation of p-rank `d` on `L` and
-`f : K →+* L` is a field homomorphism, then `W.comap f` is a p-valuation of some p-rank `d'`
-dividing `d`. -/
+/-- *Restricting a p-valuation to a subfield.* If {lean}`W` is a p-valuation of p-rank {lean}`d` on
+{lean}`L` and {lean}`f : K →+* L` is a field homomorphism, then {lean}`W.comap f` is a p-valuation
+of some p-rank $`d'` dividing {lean}`d`. -/
 theorem exists_dvd_and_isPValuation_comap {W : ValuationSubring L} (h : IsPValuation p d W)
     (f : K →+* L) : ∃ d', d' ∣ d ∧ IsPValuation p d' (W.comap f) := by
   have := h.charZero
@@ -106,10 +111,11 @@ theorem exists_dvd_and_isPValuation_comap {W : ValuationSubring L} (h : IsPValua
   rintro rfl
   exact h.rank_pos.ne' (by simpa using hd)
 
-/-- **The p-valuation of a place.** Let `A` be a valuation subring of `K` and `φ : κ(A) →+* L` a
-field homomorphism from its residue field, so that `A` and `φ` form a place of `K` with values in
-`L`. If `W` is a p-valuation of p-rank `d` on `L`, then the composite of `A` with the pullback of
-`W` along `φ` is a p-valuation of `K` of some p-rank `d'` dividing `d`. -/
+/-- *The p-valuation of a place.* Let {lean}`A` be a valuation subring of {lean}`K` and $`\varphi`
+from $`\kappa(A)` to $`L` a field homomorphism from its residue field, so that {lean}`A` and
+{lean}`φ` form a place of {lean}`K` with values in {lean}`L`. If {lean}`W` is a p-valuation of
+p-rank {lean}`d` on {lean}`L`, then the composite of {lean}`A` with the pullback of {lean}`W` along
+{lean}`φ` is a p-valuation of {lean}`K` of some p-rank $`d'` dividing {lean}`d`. -/
 theorem exists_dvd_and_isPValuation_comapResidue {A : ValuationSubring K}
     {W : ValuationSubring L} (h : IsPValuation p d W) (φ : ResidueField A →+* L) :
     ∃ d', d' ∣ d ∧ IsPValuation p d' (A.comapResidue (W.comap φ)) := by

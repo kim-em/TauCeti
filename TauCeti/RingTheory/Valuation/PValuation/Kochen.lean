@@ -12,50 +12,56 @@ import TauCeti.RingTheory.Valuation.Basic
 import TauCeti.RingTheory.Valuation.PowSubPow
 import TauCeti.RingTheory.Valuation.ValuationSubring
 import TauCeti.RingTheory.Valuation.ValuesBelowOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kochen operator
 
-For `a : K` and natural numbers `e, q`, the *Kochen operator* is
-`γ(x) = a⁻¹ * ((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹ ^ e`. With `a = p` and `q = p ^ f` it is the p-adic
-Kochen operator of type `(e, f)`; over a p-valued base field with prime element `π` and residue
-field of order `q₀`, the relative operator takes `a = π` and `q = q₀ ^ f`. The operator has a pole
-where `(x ^ q - x) ^ 2 = 1`; in Lean, where `0⁻¹ = 0`, it takes the junk value `0` there when
-`e ≠ 0` (and `a⁻¹` when `e = 0`), so the statements below carry the condition
-`(x ^ q - x) ^ 2 ≠ 1` explicitly.
+For $`a : K` and natural numbers $`e, q`, the _Kochen operator_ is
+$`\gamma(x) = a^{-1} \cdot ((x^q - x) - (x^q - x)^{-1}{)^{-1}}^e`. With $`a = p` and $`q = p^f` it
+is the p-adic Kochen operator of type $`(e, f)`; over a p-valued base field with prime element
+$`\pi` and residue field of order $`q_0`, the relative operator takes $`a = \pi` and $`q = q_0^f`.
+The operator has a pole where $`(x^q - x)^2 = 1`; in Lean, where $`0^{-1} = 0`, it takes the junk
+value $`0` there when $`e \ne 0` (and $`a^{-1}` when $`e = 0`), so the statements below carry the
+condition $`(x^q - x)^2 \ne 1` explicitly.
 
-The Kochen operator plays for p-valuations the part that squares play for orderings. The main
-result is the valuation-theoretic core of Prestel–Roquette's Lemma 6.1: for a valuation `v` with
-`a ≠ 0`, `v a < 1` and `q ≠ 1`, the operator has no pole and is integral at every `x : K` exactly
-when `v t ^ e ≤ v a` for every `t` with `v t < 1` and `v (x ^ q - x) < 1` for every `x` with
-`v x ≤ 1`; for a valuation subring `V`, these say that at most `e` values of `V` lie in
-`[|a|, 1)` and that `x ^ q = x` on the residue field. For `a = p` and `q = p ^ f` these are the
-conditions characterising a p-valuation of type `(e, f)`.
+The Kochen operator plays for p-valuations the part that squares play for orderings. The main result
+is the valuation-theoretic core of Prestel–Roquette's Lemma 6.1: for a valuation $`v` with
+$`a \ne 0`, $`v(a) < 1` and $`q \ne 1`, the operator has no pole and is integral at every $`x : K`
+exactly when $`v t^e \le v a` for every $`t` with $`v(t) < 1` and $`v (x^q - x) < 1` for every $`x`
+with $`v x \le 1`; for a valuation subring $`V`, these say that at most $`e` values of $`V` lie in
+$`[|a|, 1)` and that $`x^q = x` on the residue field. For $`a = p` and $`q = p^f` these are the
+conditions characterising a p-valuation of type $`(e, f)`.
 
 ## Main definitions
 
-* `TauCeti.kochenOperator a e q x`: the Kochen operator `a⁻¹ * ((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹ ^ e`.
+* {forward}`TauCeti.kochenOperator` applied to $`a`, $`e`, $`q`, $`x`: the Kochen operator
+  $`a^{-1} \cdot ((x^q - x) - (x^q - x)^{-1}{)^{-1}}^e`.
 
 ## Main results
 
-* `Valuation.map_kochenOperator`: the value of the Kochen operator.
-* `Valuation.map_inv_self_sub_inv_of_lt_one`, `Valuation.map_inv_self_sub_inv_of_one_lt`: the
-  value of `(y - y⁻¹)⁻¹` when `v y < 1` or `1 < v y`.
-* `Valuation.one_le_map_inv_self_sub_inv`: the lower bound `1 ≤ v (y - y⁻¹)⁻¹` when `v y = 1`
-  and `y ^ 2 ≠ 1`.
-* `Valuation.forall_kochenOperator_le_one_iff`: for `a ≠ 0`, `v a < 1` and `q ≠ 1`, the Kochen
-  operator has no pole and is integral everywhere iff `v t ^ e ≤ v a` whenever `v t < 1` and
-  `v (x ^ q - x) < 1` whenever `v x ≤ 1`.
-* `ValuationSubring.forall_kochenOperator_mem_iff`: the same for a valuation subring `V`, with the
-  conditions read as at most `e` values in `[|a|, 1)` and `x ^ q = x` on the residue field.
+* {forward}`Valuation.map_kochenOperator`: the value of the Kochen operator.
+* {forward}`Valuation.map_inv_self_sub_inv_of_lt_one`,
+  {forward}`Valuation.map_inv_self_sub_inv_of_one_lt`: the value of $`(y - y^{-1})^{-1}` when
+  $`v(y) < 1` or $`1 < v(y)`.
+* {forward}`Valuation.one_le_map_inv_self_sub_inv`: the lower bound $`1 \le v (y - y^{-1})^{-1}`
+  when $`v(y) = 1` and $`y^2 \ne 1`.
+* {forward}`Valuation.forall_kochenOperator_le_one_iff`: for $`a \ne 0`, $`v(a) < 1` and $`q \ne 1`,
+  the Kochen operator has no pole and is integral everywhere iff $`v t^e \le v a` whenever
+  $`v(t) < 1` and $`v (x^q - x) < 1` whenever $`v x \le 1`.
+* {forward}`ValuationSubring.forall_kochenOperator_mem_iff`: the same for a valuation subring $`V`,
+  with the conditions read as at most $`e` values in $`[|a|, 1)` and $`x^q = x` on the residue
+  field.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
-  Springer, 1984, §6 (p.92 for the operator, Lemma 6.1 on p.93, Lemma 6.2 on p.95). The proof
-  here follows theirs: `|γ(x)| = |a|⁻¹ * |β(x)| ^ e` with `β(x) = ((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹`,
-  and, at a point `x` with `(x ^ q - x) ^ 2 ≠ 1`, `|β(x)| < 1` exactly when `x` is either not
-  integral or integral with `x ^ q ≡ x`.
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050, Springer,
+  1984, §6 (p.92 for the operator, Lemma 6.1 on p.93, Lemma 6.2 on p.95). The proof here follows
+  theirs: $`|\gamma(x)| = |a|^{-1} \cdot |\beta(x)|^e` with
+  $`\beta(x) = ((x^q - x) - (x^q - x)^{-1})^{-1}`, and, at a point $`x` with $`(x^q - x)^2 \ne 1`,
+  $`|\beta(x)| < 1` exactly when $`x` is either not integral or integral with $`x^q \equiv x`.
 * S. Kochen, *Integer valued rational functions over the p-adic numbers: a p-adic analogue of the
   theory of real fields*, Proc. Sympos. Pure Math. 12 (1969), 57–73.
 -/
@@ -66,9 +72,9 @@ namespace TauCeti
 
 variable {K : Type*} [DivisionRing K]
 
-/-- The *Kochen operator* `γ(x) = a⁻¹ * ((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹ ^ e`. For `a = p` and
-`q = p ^ f` it is the p-adic Kochen operator of type `(e, f)`. At a pole, where
-`(x ^ q - x) ^ 2 = 1`, it takes the junk value `0` when `e ≠ 0`. -/
+/-- The _Kochen operator_ $`\gamma(x) = a^{-1} \cdot ((x^q - x) - (x^q - x)^{-1}{)^{-1}}^e`. For
+$`a = p` and $`q = p^f` it is the p-adic Kochen operator of type $`(e, f)`. At a pole, where
+$`(x^q - x)^2 = 1`, it takes the junk value $`0` when $`e \ne 0`. -/
 def kochenOperator (a : K) (e q : ℕ) (x : K) : K :=
   a⁻¹ * ((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹ ^ e
 
@@ -84,12 +90,13 @@ open TauCeti
 variable {K Γ₀ : Type*} [DivisionRing K] [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation K Γ₀)
   {a x y : K} {e q : ℕ}
 
-/-- The value of the Kochen operator is `(v a)⁻¹ * v (((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹) ^ e`. -/
+/-- The value of the Kochen operator is {lean}`(v a)⁻¹ * v (((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹) ^ e`.
+-/
 theorem map_kochenOperator :
     v (kochenOperator a e q x) = (v a)⁻¹ * v ((x ^ q - x) - (x ^ q - x)⁻¹)⁻¹ ^ e := by
   rw [kochenOperator_def, map_mul, map_inv₀, map_pow]
 
-/-- If `v y < 1`, then `(y - y⁻¹)⁻¹` has the value of `y`. -/
+/-- If {lean}`v y < 1`, then $`(y - y^{-1})^{-1}` has the value of {lean}`y`. -/
 theorem map_inv_self_sub_inv_of_lt_one (hy : v y < 1) : v (y - y⁻¹)⁻¹ = v y := by
   rcases eq_or_ne y 0 with rfl | hy0
   · simp
@@ -98,24 +105,24 @@ theorem map_inv_self_sub_inv_of_lt_one (hy : v y < 1) : v (y - y⁻¹)⁻¹ = v 
     exact hy.trans (one_lt_inv₀ (v.pos_iff.2 hy0) |>.2 hy)
   rw [map_inv₀, v.map_sub_eq_of_lt_right hlt, map_inv₀, inv_inv]
 
-/-- If `1 < v y`, then `(y - y⁻¹)⁻¹` has the value `(v y)⁻¹`. -/
+/-- If {lean}`1 < v y`, then $`(y - y^{-1})^{-1}` has the value {lean}`(v y)⁻¹`. -/
 theorem map_inv_self_sub_inv_of_one_lt (hy : 1 < v y) : v (y - y⁻¹)⁻¹ = (v y)⁻¹ := by
   have hlt : v y⁻¹ < v y := by
     rw [map_inv₀]
     exact (inv_lt_one₀ (zero_lt_one.trans hy) |>.2 hy).trans hy
   rw [map_inv₀, v.map_sub_eq_of_lt_left hlt]
 
-/-- If `v y = 1` and `y ^ 2 ≠ 1`, then `(y - y⁻¹)⁻¹` has value at least `1`. -/
+/-- If {lean}`v y = 1` and $`y^2 \ne 1`, then $`(y - y^{-1})^{-1}` has value at least $`1`. -/
 theorem one_le_map_inv_self_sub_inv (hy : v y = 1) (hy2 : y ^ 2 ≠ 1) : 1 ≤ v (y - y⁻¹)⁻¹ := by
   have hy0 : y ≠ 0 := by rintro rfl; simp at hy
   have hne : y - y⁻¹ ≠ 0 := (sub_inv_eq_zero_iff hy0).not.mpr hy2
   rw [map_inv₀, one_le_inv₀ (v.pos_iff.2 hne)]
   exact (v.map_sub _ _).trans (by simp [hy])
 
-/-- **Integrality of the Kochen operator** (Prestel–Roquette, Lemma 6.1). Let `a ≠ 0` with
-`v a < 1`, and `q ≠ 1`. The Kochen operator `γ` has no pole and satisfies `v (γ x) ≤ 1` at every
-`x : K` exactly when `v t ^ e ≤ v a` for every `t` with `v t < 1`, and `v (x ^ q - x) < 1` for
-every `x` with `v x ≤ 1`. -/
+/-- *Integrality of the Kochen operator* (Prestel–Roquette, Lemma 6.1). Let $`a \ne 0` with
+{lean}`v a < 1`, and $`q \ne 1`. The Kochen operator $`\gamma` has no pole and satisfies
+$`v(\gamma(x)) \le 1` at every $`x : K` exactly when $`v t^e \le v a` for every $`t` with
+$`v(t) < 1`, and $`v (x^q - x) < 1` for every $`x` with $`v x \le 1`. -/
 theorem forall_kochenOperator_le_one_iff (hq : q ≠ 1) (ha0 : a ≠ 0) (ha : v a < 1) :
     (∀ x, (x ^ q - x) ^ 2 ≠ 1 ∧ v (kochenOperator a e q x) ≤ 1) ↔
       (∀ t, v t < 1 → v t ^ e ≤ v a) ∧ ∀ x, v x ≤ 1 → v (x ^ q - x) < 1 := by
@@ -163,10 +170,10 @@ open IsLocalRing TauCeti
 
 variable {K : Type*} [Field K] (V : ValuationSubring K) {a : K} {e q : ℕ}
 
-/-- **Integrality of the Kochen operator on a valuation subring** (Prestel–Roquette, Lemma 6.1).
-Let `a ≠ 0` with `|a| < 1` in `V`, and `q ≠ 1`. The Kochen operator `γ` has no pole and takes
-values in `V` exactly when at most `e` values of `V` lie in `[|a|, 1)` and every element `x` of the
-residue field satisfies `x ^ q = x`. -/
+/-- *Integrality of the Kochen operator on a valuation subring* (Prestel–Roquette, Lemma 6.1). Let
+$`a \ne 0` with $`|a| < 1` in {lean}`V`, and $`q \ne 1`. The Kochen operator $`\gamma` has no pole
+and takes values in {lean}`V` exactly when at most {lean}`e` values of {lean}`V` lie in $`[|a|, 1)`
+and every element $`x` of the residue field satisfies $`x^q = x`. -/
 theorem forall_kochenOperator_mem_iff (hq : q ≠ 1) (ha0 : a ≠ 0) (ha : V.valuation a < 1) :
     (∀ x, (x ^ q - x) ^ 2 ≠ 1 ∧ kochenOperator a e q x ∈ V) ↔
       (Set.range V.valuation ∩ Set.Ico (V.valuation a) 1).encard ≤ e ∧

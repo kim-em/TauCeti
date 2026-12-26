@@ -7,53 +7,58 @@ module
 
 public import TauCeti.SetTheory.Descriptive.BorelColoring
 import TauCeti.MeasureTheory.Constructions.Polish.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant Lusin separation and invariant independent supersets
 
-Lusin's separation theorem (`MeasureTheory.AnalyticSet.measurablySeparable`) separates two
+Lusin's separation theorem ({name}`MeasureTheory.AnalyticSet.measurablySeparable`) separates two
 disjoint analytic sets by a Borel set. This file proves its invariant form: for an equivalence
-relation `E` with analytic graph, two analytic sets no point of which is `E`-equivalent to a point
-of the other are separated by an `E`-invariant Borel set. A set `C` is `E`-invariant when it equals
-its saturation `Quotient.mk E ⁻¹' (Quotient.mk E '' C)`, and the `E`-invariant Borel sets are
-exactly the preimages of the measurable sets of Mathlib's quotient σ-algebra on `Quotient E`. So
-the invariant form is Lusin separation in `Quotient E`: the images of the two sets are measurably
-separable there.
+relation $`E` with analytic graph, two analytic sets no point of which is $`E`-equivalent to a point
+of the other are separated by an $`E`-invariant Borel set. A set $`C` is $`E`-invariant when it
+equals its saturation {forward_lean}`Quotient.mk E ⁻¹' (Quotient.mk E '' C)`, and the $`E`-invariant
+Borel sets are exactly the preimages of the measurable sets of Mathlib's quotient σ-algebra on
+{forward_lean}`Quotient E`. So the invariant form is Lusin separation in {forward_lean}`Quotient E`:
+the images of the two sets are measurably separable there.
 
 The separator is built by alternating Lusin separation with saturation. Separate the saturation
-of `A` from the saturation of `B` by a Borel set, then the saturation of that Borel set (analytic,
-as a Borel set has analytic saturation under an analytic relation) from the saturation of `B`, and
+of $`A` from the saturation of $`B` by a Borel set, then the saturation of that Borel set (analytic,
+as a Borel set has analytic saturation under an analytic relation) from the saturation of $`B`, and
 so on; the union of these countably many Borel sets is Borel, and it is invariant because each
 stage contains the saturation of the previous one.
 
-The same alternation with saturation gives invariant independent supersets. For `E ≤ F`, the
-`E`-saturation of a set independent for `F ∖ E` is still independent for `F ∖ E`, so alternating
-the Kechris–Solecki–Todorcevic lemma (`SetRel.exists_measurableSet_isIndependent_superset`) with
-`E`-saturation puts an analytic independent set inside an `E`-invariant Borel independent set.
+The same alternation with saturation gives invariant independent supersets. For $`E \le F`, the
+$`E`-saturation of a set independent for $`F \setminus E` is still independent for $`F \setminus E`,
+so alternating the Kechris–Solecki–Todorcevic lemma
+({name}`SetRel.exists_measurableSet_isIndependent_superset`) with $`E`-saturation puts an analytic
+independent set inside an $`E`-invariant Borel independent set.
 
-Countable families of measurable sets of `Quotient E` separating its points are how the classes of
-`E` are separated by invariant Borel sets, so this is the input for showing that an equivalence
-relation is smooth by separating its classes, for instance that a closed equivalence relation on a
-Polish space is smooth.
+Countable families of measurable sets of {forward_lean}`Quotient E` separating its points are how
+the classes of $`E` are separated by invariant Borel sets, so this is the input for showing that an
+equivalence relation is smooth by separating its classes, for instance that a closed equivalence
+relation on a Polish space is smooth.
 
 ## Main results
 
-* `Setoid.measurablySeparable_image_quotientMk`: for `E` with analytic graph on a Hausdorff space
-  whose σ-algebra contains the Borel sets, the images in `Quotient E` of two analytic sets with
-  disjoint images are measurably separable.
-* `Setoid.exists_invariant_measurableSet_separating`: the same separation stated in the space: an
-  `E`-invariant measurable set (Borel, for the Borel σ-algebra) contains `A` and misses `B`.
-* `Setoid.exists_invariant_measurableSet_isIndependent_superset`: for `E ≤ F`, `E` bi-analytic and
-  `F` analytic, an analytic set independent for `F ∖ E` lies in an `E`-invariant measurable set
-  (Borel, for the Borel σ-algebra) independent for `F ∖ E`.
+* {forward}`Setoid.measurablySeparable_image_quotientMk`: for $`E` with analytic graph on a
+  Hausdorff space whose σ-algebra contains the Borel sets, the images in {forward_lean}`Quotient E`
+  of two analytic sets with disjoint images are measurably separable.
+* {forward}`Setoid.exists_invariant_measurableSet_separating`: the same separation stated in the
+  space: an $`E`-invariant measurable set (Borel, for the Borel σ-algebra) contains $`A` and misses
+  $`B`.
+* {forward}`Setoid.exists_invariant_measurableSet_isIndependent_superset`: for $`E \le F`, $`E`
+  bi-analytic and $`F` analytic, an analytic set independent for $`F \setminus E` lies in an
+  $`E`-invariant measurable set (Borel, for the Borel σ-algebra) independent for $`F \setminus E`.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 14.7 (the Lusin separation theorem).
-* S. Gao, *Invariant Descriptive Set Theory*, CRC Press, 2009 (separation by invariant Borel
+* S. Gao, _Invariant Descriptive Set Theory_, CRC Press, 2009 (separation by invariant Borel
   sets for analytic equivalence relations, by alternating separation and saturation).
-* B. D. Miller, *Lecture III: the Harrington–Kechris–Louveau theorem* (2009), p. 1, Propositions 1
+* B. D. Miller, _Lecture III: the Harrington–Kechris–Louveau theorem_ (2009), p. 1, Propositions 1
   and 2 (invariant separation and invariant independent supersets).
 -/
 
@@ -65,10 +70,10 @@ namespace Setoid
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X]
 
-/-- **Alternating a step with saturation.** If every set with analytic saturation and property
-`P` has its saturation inside a Borel set with property `P`, then an analytic set with property `P`
-lies in the first of an increasing sequence of Borel sets with property `P` whose union is
-invariant. -/
+/-- *Alternating a step with saturation.* If every set with analytic saturation and property
+{lean}`P` has its saturation inside a Borel set with property {lean}`P`, then an analytic set with
+property {lean}`P` lies in the first of an increasing sequence of Borel sets with property {lean}`P`
+whose union is invariant. -/
 private theorem exists_saturating_chain [MeasurableSpace X] [BorelSpace X] {E : Setoid X}
     (hE : AnalyticSet {p : X × X | E p.1 p.2}) {P : Set X → Prop} {A : Set X} (hA : AnalyticSet A)
     (hPA : P A) (step : ∀ S, AnalyticSet (Quotient.mk E ⁻¹' (Quotient.mk E '' S)) → P S →
@@ -114,8 +119,9 @@ private theorem measurablySeparable_image_quotientMk_of_borelSpace [MeasurableSp
     exact MeasurableSet.iUnion fun n ↦ (hT n).1
 
 omit [TopologicalSpace X] [T2Space X] in
-/-- The saturation of a set independent for `F ∖ E` is still independent for `F ∖ E`, when
-`E ≤ F`: `E`-equivalent points have the same `F`-relations and the same `E`-relations. -/
+/-- The saturation of a set independent for $`F \setminus E` is still independent for
+$`F \setminus E`, when $`E \le F`: {lean}`E`-equivalent points have the same {lean}`F`-relations and
+the same {lean}`E`-relations. -/
 private theorem isIndependent_preimage_image_quotientMk {E F : Setoid X} (hEF : E ≤ F)
     {A : Set X} (hA : SetRel.IsIndependent {p : X × X | F p.1 p.2 ∧ ¬ E p.1 p.2} A) :
     SetRel.IsIndependent {p : X × X | F p.1 p.2 ∧ ¬ E p.1 p.2}
@@ -151,10 +157,10 @@ private theorem exists_invariant_measurableSet_isIndependent_superset_of_borelSp
 
 variable [MeasurableSpace X] [OpensMeasurableSpace X]
 
-/-- **Invariant Lusin separation**, in the quotient. Let `E` be an equivalence relation with
-analytic graph on a Hausdorff space whose σ-algebra contains the Borel sets. If `A` and `B` are
-analytic sets and no class of `E` meets both, then their images in `Quotient E` are separated by a
-measurable set of Mathlib's quotient σ-algebra. -/
+/-- *Invariant Lusin separation*, in the quotient. Let {lean}`E` be an equivalence relation with
+analytic graph on a Hausdorff space whose σ-algebra contains the Borel sets. If {lean}`A` and
+{lean}`B` are analytic sets and no class of {lean}`E` meets both, then their images in
+{lean}`Quotient E` are separated by a measurable set of Mathlib's quotient σ-algebra. -/
 theorem measurablySeparable_image_quotientMk (E : Setoid X)
     (hE : AnalyticSet {p : X × X | E p.1 p.2}) {A B : Set X} (hA : AnalyticSet A)
     (hB : AnalyticSet B) (hAB : Disjoint (Quotient.mk E '' A) (Quotient.mk E '' B)) :
@@ -164,11 +170,11 @@ theorem measurablySeparable_image_quotientMk (E : Setoid X)
     (borel X) (@BorelSpace.mk _ _ (borel X) rfl) E hE A B hA hB hAB
   exact ⟨C, hAC, hBC, MeasurableSpace.map_mono OpensMeasurableSpace.borel_le _ hC⟩
 
-/-- **Invariant Lusin separation.** Let `E` be an equivalence relation with analytic graph on a
-Hausdorff space whose σ-algebra contains the Borel sets. If `A` and `B` are analytic sets and no
-class of `E` meets both, then some `E`-invariant measurable set contains `A` and is disjoint from
-`B`. In particular, for the Borel σ-algebra, disjoint `E`-invariant analytic sets are separated by
-an `E`-invariant Borel set. -/
+/-- *Invariant Lusin separation.* Let {lean}`E` be an equivalence relation with analytic graph on a
+Hausdorff space whose σ-algebra contains the Borel sets. If {lean}`A` and {lean}`B` are analytic
+sets and no class of {lean}`E` meets both, then some {lean}`E`-invariant measurable set contains
+{lean}`A` and is disjoint from {lean}`B`. In particular, for the Borel σ-algebra, disjoint
+{lean}`E`-invariant analytic sets are separated by an {lean}`E`-invariant Borel set. -/
 theorem exists_invariant_measurableSet_separating (E : Setoid X)
     (hE : AnalyticSet {p : X × X | E p.1 p.2}) {A B : Set X} (hA : AnalyticSet A)
     (hB : AnalyticSet B) (hAB : Disjoint (Quotient.mk E '' A) (Quotient.mk E '' B)) :
@@ -179,10 +185,11 @@ theorem exists_invariant_measurableSet_separating (E : Setoid X)
     image_subset_iff.1 hAC, (disjoint_image_left.1 hBC).symm⟩
   rwa [measurableSet_quotient, Quotient.mk''_eq_mk] at hC
 
-/-- **Invariant independent supersets** (Miller, Proposition 2). Let `E ≤ F` be equivalence
-relations on a Hausdorff space whose σ-algebra contains the Borel sets, with `E` bi-analytic and
-`F` analytic. An analytic set independent for `F ∖ E` lies in an `E`-invariant measurable set
-independent for `F ∖ E`; for the Borel σ-algebra, an `E`-invariant Borel set. -/
+/-- *Invariant independent supersets* (Miller, Proposition 2). Let $`E \le F` be equivalence
+relations on a Hausdorff space whose σ-algebra contains the Borel sets, with {lean}`E` bi-analytic
+and {lean}`F` analytic. An analytic set independent for $`F \setminus E` lies in an
+{lean}`E`-invariant measurable set independent for $`F \setminus E`; for the Borel σ-algebra, an
+{lean}`E`-invariant Borel set. -/
 theorem exists_invariant_measurableSet_isIndependent_superset (E F : Setoid X)
     (hE : AnalyticSet {p : X × X | E p.1 p.2}) (hEc : AnalyticSet {p : X × X | ¬ E p.1 p.2})
     (hF : AnalyticSet {p : X × X | F p.1 p.2}) (hEF : E ≤ F) {A : Set X} (hA : AnalyticSet A)

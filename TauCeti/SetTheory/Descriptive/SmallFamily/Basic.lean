@@ -7,74 +7,87 @@ module
 
 public import TauCeti.SetTheory.Descriptive.BorelColoring
 import TauCeti.MeasureTheory.Constructions.Polish.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Miller's ideal of small families of assignments
 
-Fix a relation `G : SetRel X X` on a measurable space `X`, read as a directed graph in which loops
-are allowed. An *assignment* is a map `φ : ι → X`, which labels the points of an index type
-`ι` (in applications, the vertices of a finite approximation to a graph homomorphism) by points
-of `X`. A family `Φ : Set (ι → X)` of assignments is **small** (`SetRel.IsSmallFamily G Φ`) if
-countably many measurable `G`-independent sets capture a value of every member of `Φ`: some
-`B : ℕ → Set X` of measurable independent sets has, for each `φ ∈ Φ`, some `i` and `n` with
-`φ i ∈ B n`.
+Fix a relation {forward_lean}`(G : SetRel X X)` on a measurable space $`X`, read as a directed graph
+in which loops are allowed. An _assignment_ is a map $`\varphi : \iota \to X`, which labels the
+points of an index type $`\iota` (in applications, the vertices of a finite approximation to a graph
+homomorphism) by points of $`X`. A family $`\Phi` of assignments $`\iota \to X` is *small*
+({forward}`SetRel.IsSmallFamily` of $`G` and $`\Phi`) if countably many measurable $`G`-independent
+sets capture a value of every member of $`\Phi`: some {forward_lean}`(B : ℕ → Set X)` of
+measurable independent sets has, for each $`\varphi \in \Phi`, some $`i` and $`n` with
+$`\varphi i \in B n`.
 
-The small families form a σ-ideal (`SetRel.isSmallFamily_iUnion`), so a family that is not small
-and is covered by countably many pieces has a piece that is not small
-(`SetRel.exists_not_isSmallFamily_inter`). For nonempty `ι` the family of all assignments is
-small exactly when `G` has a countable Borel coloring (`SetRel.isSmallFamily_univ_iff`). This is
-the ideal through which B. D. Miller proves the Kechris–Solecki–Todorcevic G₀ dichotomy: starting
-from the family of all assignments, which is not small when `G` has no countable Borel coloring,
-one refines and amalgamates families while keeping them analytic and not small, and reads a
-continuous homomorphism from the graph G₀ into `G` off the limit of the construction.
+The small families form a σ-ideal ({forward}`SetRel.isSmallFamily_iUnion`), so a family that is not
+small and is covered by countably many pieces has a piece that is not small
+({forward}`SetRel.exists_not_isSmallFamily_inter`). For nonempty $`\iota` the family of all
+assignments is small exactly when $`G` has a countable Borel coloring
+({forward}`SetRel.isSmallFamily_univ_iff`). This is the ideal through which B. D. Miller proves the
+Kechris–Solecki–Todorcevic G₀ dichotomy: starting from the family of all assignments, which is not
+small when $`G` has no countable Borel coloring, one refines and amalgamates families while keeping
+them analytic and not small, and reads a continuous homomorphism from the graph G₀ into $`G` off the
+limit of the construction.
 
 The steps of that construction are the following statements.
 
-* *Amalgamation.* Let `comb : (ι → X) → (ι → X) → κ → X` take only values of its arguments. If `Φ`
-  is not small, neither is the family `Set.image2 comb Φ Φ` of combinations of its members
-  (`SetRel.not_isSmallFamily_image2`). If moreover `ι` is countable and `X` is a Hausdorff space
-  with its Borel σ-algebra, and `Φ` and `G` are analytic, then neither is the family of
-  combinations of pairs `φ₀, φ₁ ∈ Φ` joined by an edge `(φ₀ s, φ₁ s) ∈ G` at a designated index `s`
-  (`SetRel.not_isSmallFamily_comb_cross`). This is where the Kechris–Solecki–Todorcevic lemma
-  `SetRel.exists_measurableSet_isIndependent_superset` enters. When `comb` is jointly continuous
-  both combined families are analytic (`MeasureTheory.AnalyticSet.image2`,
-  `SetRel.analyticSet_comb_cross`).
-* *Vertex shrinking.* For finite `ι`, a family that is not small has, for any countable cover of
-  `X`, a subfamily that is not small whose members take each coordinate in one prescribed piece
-  of the cover (`SetRel.exists_not_isSmallFamily_inter_pi`). In a separable pseudometric space
-  this gives, for every `ε > 0` and if the original family is analytic, an analytic subfamily
-  that is not small and whose members are uniformly within `ε` of each other at every coordinate
-  (`SetRel.exists_subset_not_isSmallFamily_dist_lt`).
+* _Amalgamation._ Let $`\operatorname{comb} : (\iota \to X) \to (\iota \to X) \to \kappa \to X` take
+  only values of its arguments. If $`\Phi` is not small, neither is the family
+  $`\{\operatorname{comb}(\varphi, \psi) \mid \varphi, \psi \in \Phi\}` ({name}`Set.image2`) of
+  combinations of its members ({forward}`SetRel.not_isSmallFamily_image2`). If moreover $`\iota`
+  is countable and $`X` is a Hausdorff space with its Borel σ-algebra, and $`\Phi` and $`G` are
+  analytic, then neither is the family of combinations of pairs $`\varphi_0, \varphi_1 \in \Phi`
+  joined by an edge $`(\varphi_0 s, \varphi_1 s) \in G` at a designated index $`s`
+  ({forward}`SetRel.not_isSmallFamily_comb_cross`). This is where the Kechris–Solecki–Todorcevic
+  lemma {name}`SetRel.exists_measurableSet_isIndependent_superset` enters. When
+  $`\operatorname{comb}` is jointly continuous both combined families are analytic
+  ({name}`MeasureTheory.AnalyticSet.image2`, {forward}`SetRel.analyticSet_comb_cross`).
+* _Vertex shrinking._ For finite $`\iota`, a family that is not small has, for any countable cover
+  of $`X`, a subfamily that is not small whose members take each coordinate in one prescribed piece
+  of the cover ({forward}`SetRel.exists_not_isSmallFamily_inter_pi`). In a separable pseudometric
+  space this gives, for every $`\varepsilon > 0` and if the original family is analytic, an analytic
+  subfamily that is not small and whose members are uniformly within $`\varepsilon` of each other at
+  every coordinate ({forward}`SetRel.exists_subset_not_isSmallFamily_dist_lt`).
 
 ## Main definitions
 
-* `SetRel.IsSmallFamily G Φ`: countably many measurable `G`-independent sets capture a value of
-  every member of `Φ`.
+* {forward}`SetRel.IsSmallFamily` of $`G` and $`\Phi`: countably many measurable $`G`-independent
+  sets capture a value of every member of $`\Phi`.
 
 ## Main results
 
-* `SetRel.isSmallFamily_iff_exists_countable`: smallness through a countable set of capturing sets.
-* `SetRel.isSmallFamily_iUnion`: small families form a σ-ideal.
-* `SetRel.isSmallFamily_univ_iff`: for nonempty `ι`, all assignments form a small family iff `G`
-  has a countable Borel coloring.
-* `SetRel.IsSmallFamily.of_exists_range_subset`: smallness transfers back along families each of
-  whose members takes all the values of some member of the original family.
-* `SetRel.not_isSmallFamily_image2`, `SetRel.not_isSmallFamily_comb_cross`: amalgamation keeps
-  families from being small.
-* `SetRel.exists_not_isSmallFamily_inter_pi`, `SetRel.exists_subset_not_isSmallFamily_dist_lt`:
-  vertex shrinking.
+* {forward}`SetRel.isSmallFamily_iff_exists_countable`: smallness through a countable set of
+  capturing sets.
+* {forward}`SetRel.isSmallFamily_iUnion`: small families form a σ-ideal.
+* {forward}`SetRel.isSmallFamily_univ_iff`: for nonempty $`\iota`, all assignments form a small
+  family iff $`G` has a countable Borel coloring.
+* {forward}`SetRel.IsSmallFamily.of_exists_range_subset`: smallness transfers back along families
+  each of whose members takes all the values of some member of the original family.
+* {forward}`SetRel.not_isSmallFamily_image2`, {forward}`SetRel.not_isSmallFamily_comb_cross`:
+  amalgamation keeps families from being small.
+* {forward}`SetRel.exists_not_isSmallFamily_inter_pi`,
+  {forward}`SetRel.exists_subset_not_isSmallFamily_dist_lt`: vertex shrinking.
 
 ## References
 
-* B. D. Miller, *The graph-theoretic approach to descriptive set theory*, Bulletin of Symbolic
+* B. D. Miller, _The graph-theoretic approach to descriptive set theory_, Bulletin of Symbolic
   Logic 18 (2012), 554–575: the classical proof of the G₀ dichotomy through this ideal.
-* A. S. Kechris, S. Solecki and S. Todorcevic, *Borel chromatic numbers*, Advances in Mathematics
+* A. S. Kechris, S. Solecki and S. Todorcevic, _Borel chromatic numbers_, Advances in Mathematics
   141 (1999), 1–44: the G₀ dichotomy and the independent-superset lemma.
-* `SetRel.IsSmallFamily` corresponds to `SmallFam` in `InfinitaryLogic/Descriptive/G0Dichotomy.lean`
-  and `InfinitaryLogic/Descriptive/G0Fusion.lean` of `cameronfreer/infinitary-logic`
-  (Apache-2.0), commit `518a366cba97b1ae8c4dc64a297a396939bc3e0b`. Here the ideal is stated for an
-  arbitrary relation on a measurable space, and the amalgamation statements for any combination
-  map whose values are values of its arguments.
+* {forward}`SetRel.IsSmallFamily` corresponds to the source's small-family predicate in
+  [InfinitaryLogic/Descriptive/G0Dichotomy.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/G0Dichotomy.lean)
+  and
+  [InfinitaryLogic/Descriptive/G0Fusion.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/G0Fusion.lean)
+  of [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (Apache-2.0),
+  commit
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b).
+  Here the ideal is stated for an arbitrary
+  relation on a measurable space, and the amalgamation statements for any combination map whose
+  values are values of its arguments.
 -/
 
 public section
@@ -85,13 +98,14 @@ namespace SetRel
 
 variable {X ι κ : Type*} [MeasurableSpace X] {G H : SetRel X X} {Φ Ψ : Set (ι → X)}
 
-/-- A family `Φ` of assignments `ι → X` is **small** for a relation `G` if countably many
-measurable `G`-independent sets capture a value of every member of `Φ`. -/
+/-- A family {lean}`Φ` of assignments $`\iota \to X` is *small* for a relation {lean}`G` if
+countably many measurable {lean}`G`-independent sets capture a value of every member of {lean}`Φ`.
+-/
 def IsSmallFamily (G : SetRel X X) (Φ : Set (ι → X)) : Prop :=
   ∃ B : ℕ → Set X, (∀ n, MeasurableSet (B n) ∧ G.IsIndependent (B n)) ∧
     ∀ φ ∈ Φ, ∃ i n, φ i ∈ B n
 
-/-- Unfolding lemma for `SetRel.IsSmallFamily`. -/
+/-- Unfolding lemma for {name}`SetRel.IsSmallFamily`. -/
 theorem isSmallFamily_iff :
     G.IsSmallFamily Φ ↔ ∃ B : ℕ → Set X, (∀ n, MeasurableSet (B n) ∧ G.IsIndependent (B n)) ∧
       ∀ φ ∈ Φ, ∃ i n, φ i ∈ B n :=
@@ -132,7 +146,7 @@ theorem IsSmallFamily.mono_right (hΨΦ : Ψ ⊆ Φ) (h : G.IsSmallFamily Φ) : 
 theorem isSmallFamily_empty : G.IsSmallFamily (∅ : Set (ι → X)) :=
   ⟨fun _ ↦ ∅, fun _ ↦ ⟨.empty, .empty⟩, fun _ h ↦ h.elim⟩
 
-/-- **Small families form a σ-ideal.** A countable union of families is small iff each of them
+/-- *Small families form a σ-ideal.* A countable union of families is small iff each of them
 is. -/
 @[simp]
 theorem isSmallFamily_iUnion [Countable κ] {Φ : κ → Set (ι → X)} :
@@ -151,7 +165,7 @@ theorem isSmallFamily_union : G.IsSmallFamily (Φ ∪ Ψ) ↔ G.IsSmallFamily Φ
   rw [union_eq_iUnion, isSmallFamily_iUnion, Bool.forall_bool, and_comm, Bool.cond_true,
     Bool.cond_false]
 
-/-- **Pigeonhole for small families.** If a family that is not small is covered by countably
+/-- *Pigeonhole for small families.* If a family that is not small is covered by countably
 many families, its intersection with one of them is not small. -/
 theorem exists_not_isSmallFamily_inter [Countable κ] {Ψ : κ → Set (ι → X)}
     (hΦ : ¬ G.IsSmallFamily Φ) (hcov : Φ ⊆ ⋃ k, Ψ k) : ∃ k, ¬ G.IsSmallFamily (Φ ∩ Ψ k) := by
@@ -164,8 +178,8 @@ theorem exists_not_isSmallFamily_inter [Countable κ] {Ψ : κ → Set (ι → X
 theorem nonempty_of_not_isSmallFamily (hΦ : ¬ G.IsSmallFamily Φ) : Φ.Nonempty :=
   ne_empty_iff_nonempty.1 fun h ↦ hΦ (h ▸ isSmallFamily_empty)
 
-/-- **The seed of the G₀ construction.** For nonempty `ι`, the family of all assignments is small
-iff the relation has a countable Borel coloring. -/
+/-- *The seed of the G₀ construction.* For nonempty {lean}`ι`, the family of all assignments is
+small iff the relation has a countable Borel coloring. -/
 theorem isSmallFamily_univ_iff [Nonempty ι] :
     G.IsSmallFamily (univ : Set (ι → X)) ↔ G.HasCountableBorelColoring := by
   rw [hasCountableBorelColoring_iff_exists_cover]
@@ -177,8 +191,9 @@ theorem isSmallFamily_univ_iff [Nonempty ι] :
   · obtain ⟨n, hn⟩ := iUnion_eq_univ_iff.1 hcov (φ (Classical.arbitrary ι))
     exact ⟨_, n, hn⟩
 
-/-- Smallness transfers back along value inclusion: if `Ψ` is small and every member of `Φ` has
-all values of some member of `Ψ` among its own values, then `Φ` is small. -/
+/-- Smallness transfers back along value inclusion: if {lean}`Ψ` is small and every member of
+{lean}`Φ` has all values of some member of {lean}`Ψ` among its own values, then {lean}`Φ` is small.
+-/
 theorem IsSmallFamily.of_exists_range_subset {Ψ : Set (κ → X)} (hΨ : G.IsSmallFamily Ψ)
     (h : ∀ φ ∈ Φ, ∃ ψ ∈ Ψ, range ψ ⊆ range φ) : G.IsSmallFamily Φ := by
   obtain ⟨B, hB, hcap⟩ := hΨ
@@ -188,18 +203,19 @@ theorem IsSmallFamily.of_exists_range_subset {Ψ : Set (κ → X)} (hΨ : G.IsSm
   obtain ⟨i, hi⟩ := hsub (mem_range_self v)
   exact ⟨i, n, hi ▸ hn⟩
 
-/-- **Amalgamation keeps families from being small.** If `Φ` is not small and `comb φ φ` takes
-only values of `φ`, then the family of combinations `comb φ₀ φ₁` of members of `Φ` is not
-small. -/
+/-- *Amalgamation keeps families from being small.* If {lean}`Φ` is not small and
+$`\operatorname{comb}(\varphi, \varphi)` takes only values of $`\varphi`, then the family of
+combinations $`\operatorname{comb}(\varphi_0, \varphi_1)` of members of {lean}`Φ` is not small. -/
 theorem not_isSmallFamily_image2 (hΦ : ¬ G.IsSmallFamily Φ) {comb : (ι → X) → (ι → X) → κ → X}
     (hcomb : ∀ φ, range (comb φ φ) ⊆ range φ) : ¬ G.IsSmallFamily (image2 comb Φ Φ) :=
   fun h ↦ hΦ <| h.of_exists_range_subset fun φ hφ ↦ ⟨comb φ φ, mem_image2_of_mem hφ hφ, hcomb φ⟩
 
-/-- **Amalgamation across a fresh edge keeps analytic families from being small.** Let `X` be a
-Hausdorff space with its Borel σ-algebra, `G` an analytic relation, `ι` countable, and `Φ` an
-analytic family that is not small. If `comb φ₀ φ₁` takes only values of `φ₀` and `φ₁`, then for
-every index `s` the family of combinations `comb φ₀ φ₁` of members `φ₀, φ₁ ∈ Φ` with
-`(φ₀ s, φ₁ s) ∈ G` is not small. -/
+/-- *Amalgamation across a fresh edge keeps analytic families from being small.* Let {lean}`X` be a
+Hausdorff space with its Borel σ-algebra, {lean}`G` an analytic relation, {lean}`ι` countable, and
+{lean}`Φ` an analytic family that is not small. If $`\operatorname{comb}(\varphi_0, \varphi_1)`
+takes only values of $`\varphi_0` and $`\varphi_1`, then for every index {lean}`s` the family of
+combinations $`\operatorname{comb}(\varphi_0, \varphi_1)` of members
+$`\varphi_0, \varphi_1 \in \Phi` with $`(\varphi_0 s, \varphi_1 s) \in G` is not small. -/
 theorem not_isSmallFamily_comb_cross [TopologicalSpace X] [T2Space X] [BorelSpace X]
     [Countable ι] (hG : AnalyticSet G) (hΦa : AnalyticSet Φ) (hΦ : ¬ G.IsSmallFamily Φ) (s : ι)
     {comb : (ι → X) → (ι → X) → κ → X}
@@ -252,9 +268,9 @@ theorem analyticSet_comb_cross [TopologicalSpace X] [T2Space X] (hG : AnalyticSe
   rw [this]
   exact ((hΦ.prod hΦ).inter_preimage (by fun_prop) hG).image_of_continuous hcomb
 
-/-- **Vertex shrinking.** For finite `ι` and a countable cover `U` of `X`, a family that is not
-small has a subfamily that is not small whose members take each coordinate `i` in one piece
-`U (c i)`. -/
+/-- *Vertex shrinking.* For finite {lean}`ι` and a countable cover {lean}`U` of {lean}`X`, a family
+that is not small has a subfamily that is not small whose members take each coordinate $`i` in one
+piece $`U(c(i))`. -/
 theorem exists_not_isSmallFamily_inter_pi [Finite ι] [Countable κ] {U : κ → Set X}
     (hU : ⋃ k, U k = univ) (hΦ : ¬ G.IsSmallFamily Φ) :
     ∃ c : ι → κ, ¬ G.IsSmallFamily (Φ ∩ univ.pi fun i ↦ U (c i)) :=
@@ -262,9 +278,9 @@ theorem exists_not_isSmallFamily_inter_pi [Finite ι] [Countable κ] {U : κ →
     choose c hc using fun i ↦ iUnion_eq_univ_iff.1 hU (φ i)
     exact mem_iUnion.2 ⟨c, fun i _ ↦ hc i⟩
 
-/-- **Vertex shrinking in a metric.** In a separable pseudometric space, for finite `ι` and
-`ε > 0`, an analytic family that is not small has an analytic subfamily that is not small and
-whose members are within `ε` of each other at every coordinate. -/
+/-- *Vertex shrinking in a metric.* In a separable pseudometric space, for finite {lean}`ι` and
+$`\varepsilon > 0`, an analytic family that is not small has an analytic subfamily that is not small
+and whose members are within {lean}`ε` of each other at every coordinate. -/
 theorem exists_subset_not_isSmallFamily_dist_lt [PseudoMetricSpace X]
     [TopologicalSpace.SeparableSpace X] [Finite ι] (hΦa : AnalyticSet Φ)
     (hΦ : ¬ G.IsSmallFamily Φ) {ε : ℝ} (hε : 0 < ε) :

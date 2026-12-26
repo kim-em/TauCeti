@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.WittVector.Truncated.Basic
 public import TauCeti.RingTheory.WittVector.Teichmuller.Basic
 
+set_option doc.verso true
+
 /-!
 # Teichmüller representatives in finite Witt rings
 
 The finite Teichmüller map is the truncation of the full Witt representative.
-Multiplication by `[a]` scales coordinate `i` by `a ^ p ^ i`.
+Multiplication by $`[a]` scales coordinate $`i` by $`a^{p^i}`.
 -/
 
 public section
@@ -74,7 +76,7 @@ theorem teichmuller_inj {a b : A} :
     teichmuller p (n + 1) a = teichmuller p (n + 1) b ↔ a = b :=
   (teichmuller_injective p (n + 1) (Nat.zero_lt_succ n)).eq_iff
 
-/-- Multiplication by a Teichmüller representative scales coordinate `i` by `a ^ p ^ i`. -/
+/-- Multiplication by a Teichmüller representative scales coordinate {lean}`i` by $`a^{p^i}`. -/
 @[simp]
 theorem teichmuller_mul_coeff (a : A) (x : TruncatedWittVector p n A) (i : Fin n) :
     (teichmuller p n a * x).coeff i = a ^ p ^ i.val * x.coeff i := by

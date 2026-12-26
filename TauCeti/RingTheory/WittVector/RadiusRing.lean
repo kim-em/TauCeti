@@ -14,84 +14,97 @@ public import TauCeti.RingTheory.WittVector.GaussValuation
 public import TauCeti.Topology.MetricSpace.Ultra.Completion
 import TauCeti.Analysis.Normed.Ring.Approximation
 import TauCeti.RingTheory.Valuation.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The radius rings `A^r`, their degree, and Euclidean division
+# The radius rings $`A^r`, their degree, and Euclidean division
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, and let `ϖ ∈ O` be a pseudouniformiser, `0 < v(ϖ) < 1`. Inverting the
-Teichmüller representative `[ϖ]` in `𝕎 O` adjoins the Teichmüller representatives of all elements
-of `K`: the localisation `𝕎 O[1/[ϖ]]` is Kedlaya's ring `A_L = W(𝒪_L)[[x] : x ∈ L]` for
-`L = K`. For `0 < ρ < 1` the Gauss valuation `λ_ρ(∑ₙ [xₙ] pⁿ) = supₙ v(xₙ) ρⁿ`
-(`TauCeti.WittVector.gaussValuation`) does not vanish at `[ϖ]`, so it extends to `𝕎 O[1/[ϖ]]`,
-where it is a multiplicative ultrametric norm. The *radius ring* `A^r` is the completion of
-`𝕎 O[1/[ϖ]]` for this norm. It is a complete Hausdorff Tate ring with a multiplicative norm,
-with pseudouniformiser `[ϖ]`.
+Let $`O` be the ring of integers of a valuation
+$`v : \operatorname{Valuation}(K, \mathbb{R}_{\ge 0})` on a field $`K`, perfect of characteristic
+$`p`, and let $`\varpi \in O` be a pseudouniformiser, $`0 < v(\varpi) < 1`. Inverting the
+Teichmüller representative $`[\varpi]` in $`\mathbb{W} O` adjoins the Teichmüller representatives of
+all elements of $`K`: the localisation $`\mathbb{W} O[1/[\varpi]]` is Kedlaya's ring
+$`A_L = W(\mathcal{O}_L)[[x] : x \in L]` for $`L = K`. For $`0 < \rho < 1` the Gauss valuation
+$`\lambda_\rho(\sum_n [x_n] p^n) = \sup_n v(x_n) \rho^n` ({name}`TauCeti.WittVector.gaussValuation`)
+does not vanish at $`[\varpi]`, so it extends to $`\mathbb{W} O[1/[\varpi]]`, where it is a
+multiplicative ultrametric norm. The _radius ring_ $`A^r` is the completion of
+$`\mathbb{W} O[1/[\varpi]]` for this norm. It is a complete Hausdorff Tate ring with a
+multiplicative norm, with pseudouniformiser $`[\varpi]`.
 
-Kedlaya writes `λ_r(∑ₙ pⁿ [xₙ]) = maxₙ p^(-n) |xₙ|^r` for `r > 0`. This is `λ_ρ ^ r` for
-`ρ = p^(-1/r)`, so both norms define the same completion `A^r`; here the ring is indexed by `ρ`.
+Kedlaya writes $`\lambda_r(\sum_n p^n [x_n]) = \max_n p^{-n} |x_n|^r` for $`r > 0`. This is
+$`\lambda_\rho^r` for $`\rho = p^{-1/r}`, so both norms define the same completion $`A^r`; here the
+ring is indexed by $`\rho`.
 
-The *degree* of a nonzero element of `A^r` extends the degree of a Witt vector for `λ_ρ`
-(`TauCeti.WittVector.gaussDegree`), the largest index at which its Teichmüller expansion attains
-the Gauss norm. Every nonzero `x ∈ A^r` is approximated by some `[ϖ]^(-k) y` with `y ∈ 𝕎 O` up to
-an error smaller than `‖x‖`, and the degree of `x` is the degree of any such `y`. It only depends
-on the leading part of `x` (Kedlaya, Remark 2.7) and is additive on products (Kedlaya,
-Lemma 2.6).
+The _degree_ of a nonzero element of $`A^r` extends the degree of a Witt vector for $`\lambda_\rho`
+({name}`TauCeti.WittVector.gaussDegree`), the largest index at which its Teichmüller expansion
+attains the Gauss norm. Every nonzero $`x \in A^r` is approximated by some $`[\varpi]^{-k} y` with
+$`y \in \mathbb{W} O` up to an error smaller than $`\|x\|`, and the degree of $`x` is the degree of
+any such $`y`. It only depends on the leading part of $`x` (Kedlaya, Remark 2.7) and is additive on
+products (Kedlaya, Lemma 2.6).
 
-`A^r` admits Euclidean division for this degree (Kedlaya, Proposition 2.9): for `x ≠ 0`, every
-`y` is `z x + w` with `‖w‖ ≤ ‖y‖` and either `w = 0` or `deg w < deg x`. Consequently the rings
-`A^r{T₁/ρ₁, …, Tₙ/ρₙ}` of restricted power series are noetherian (Kedlaya, Theorem 3.2,
-`TauCeti.WittVector.RadiusRing.isNoetherianRing_isRestricted_subring` in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.RadiusRing`). This is the input for the strong
-noetherianity of the interval rings `B^I` (`TauCeti.WittVector.IntervalRing`, Kedlaya's
-Theorem 4.10).
+$`A^r` admits Euclidean division for this degree (Kedlaya, Proposition 2.9): for $`x \ne 0`, every
+$`y` is $`z x + w` with $`\|w\| \le \|y\|` and either $`w = 0` or $`\deg w < \deg x`. Consequently
+the rings $`A^r\{T_1/\rho_1, \ldots, T_n/\rho_n\}` of restricted power series are noetherian
+(Kedlaya, Theorem 3.2,
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.RadiusRing")}`TauCeti.WittVector.RadiusRing.isNoetherianRing_isRestricted_subring`
+in {module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.RadiusRing`). This is the input
+for the strong noetherianity of the interval rings $`B^I`
+({name (scope := "TauCeti.RingTheory.WittVector.IntervalRing.Basic")}`TauCeti.WittVector.IntervalRing`,
+Kedlaya's Theorem 4.10).
 
 ## Euclidean division
 
-Let `x ≠ 0` have degree `m`. Up to a power of `[ϖ]`, `x` is close to a Teichmüller sum
-`∑_{l ≤ m} [tₗ] pˡ` whose weighted coefficients `v(tₗ) ρˡ` are at most `v(t_m) ρᵐ`, and the
-error is bounded by `ε v(t_m) ρᵐ` for some `ε < 1` with `ρ ≤ ε`. Given `y` close to a Teichmüller
-sum `∑_{l ≤ n} [aₗ] pˡ` with `n ≥ m`, multiplying by the unit `[t_m]` and
-subtracting `[a_n] p^(n - m) x` cancels the term of index `n`. Witt vector addition only carries
-into higher indices, and its carries are smaller by the factor `ρ ≤ ε`
-(`TauCeti.WittVector.gaussValuation_teichmuller_add_teichmuller_sub_le`), so the result is again
-close to a Teichmüller sum, now of length `n`. Descending to length `m` gives Kedlaya's Lemma 2.8:
-a remainder of norm at most `‖y‖` that either has degree less than `m` or is smaller than
-`ε ‖y‖`. Iterating on the remainders (`TauCeti.subset_idealSpan_of_approx`) gives Proposition 2.9.
+Let $`x \ne 0` have degree $`m`. Up to a power of $`[\varpi]`, $`x` is close to a Teichmüller sum
+$`\sum_{l \le m} [t_l] p^l` whose weighted coefficients $`v(t_l) \rho^l` are at most
+$`v(t_m) \rho^m`, and the error is bounded by $`\varepsilon v(t_m) \rho^m` for some
+$`\varepsilon < 1` with $`\rho \le \varepsilon`. Given $`y` close to a Teichmüller sum
+$`\sum_{l \le n} [a_l] p^l` with $`n \ge m`, multiplying by the unit $`[t_m]` and subtracting
+$`[a_n] p^{n - m} x` cancels the term of index $`n`. Witt vector addition only carries into higher
+indices, and its carries are smaller by the factor $`\rho \le \varepsilon`
+({name}`TauCeti.WittVector.gaussValuation_teichmuller_add_teichmuller_sub_le`), so the result is
+again close to a Teichmüller sum, now of length $`n`. Descending to length $`m` gives Kedlaya's
+Lemma 2.8: a remainder of norm at most $`\|y\|` that either has degree less than $`m` or is smaller
+than $`\varepsilon \|y\|`. Iterating on the remainders ({name}`TauCeti.subset_idealSpan_of_approx`)
+gives Proposition 2.9.
 
 ## Main definitions
 
-* `TauCeti.WittVector.RadiusLocalization` : `𝕎 O[1/[ϖ]]`, normed by the Gauss norm `λ_ρ`.
-* `TauCeti.WittVector.radiusNorm` : the extension of `λ_ρ` to `𝕎 O[1/[ϖ]]`, as an absolute
-  value.
-* `TauCeti.WittVector.RadiusRing` : the radius ring `A^r`, the completion of
-  `RadiusLocalization`.
-* `TauCeti.WittVector.RadiusRing.degree` : Kedlaya's degree on `A^r`.
+* {forward}`TauCeti.WittVector.RadiusLocalization` : $`\mathbb{W} O[1/[\varpi]]`, normed by the
+  Gauss norm $`\lambda_\rho`.
+* {forward}`TauCeti.WittVector.radiusNorm` : the extension of $`\lambda_\rho` to
+  $`\mathbb{W} O[1/[\varpi]]`, as an absolute value.
+* {forward}`TauCeti.WittVector.RadiusRing` : the radius ring $`A^r`, the completion of
+  {forward (full := TauCeti.WittVector.RadiusLocalization)}`RadiusLocalization`.
+* {forward}`TauCeti.WittVector.RadiusRing.degree` : Kedlaya's degree on $`A^r`.
 
 ## Main results
 
-* `TauCeti.WittVector.isNonarchimedean_radiusNorm` : the Gauss norm on `𝕎 O[1/[ϖ]]` is
-  nonarchimedean.
-* `TauCeti.WittVector.norm_algebraMap_radiusRing` : on `𝕎 O`, the norm of `A^r` is `λ_ρ`.
-* `TauCeti.WittVector.RadiusLocalization.instIsTateRing` : `𝕎 O[1/[ϖ]]` is a Tate ring, with
-  pseudouniformiser `[ϖ]`, so its completion `A^r` is a complete Hausdorff Tate ring.
-* `TauCeti.WittVector.RadiusRing.exists_norm_teichmuller_pow_mul_sub_lt` : every nonzero
-  `x ∈ A^r` has some `y ∈ 𝕎 O` with `‖[ϖ]^k x - y‖ < ‖[ϖ]^k x‖`.
-* `TauCeti.WittVector.RadiusRing.degree_eq_gaussDegree` : the degree of `x ∈ A^r` is the degree of
-  any `y ∈ 𝕎 O` with `‖[ϖ]^k x - y‖ < ‖[ϖ]^k x‖`.
-* `TauCeti.WittVector.RadiusRing.degree_eq_of_norm_sub_lt` : if `‖x - y‖ < ‖x‖`, then `x` and `y`
-  have the same degree.
-* `TauCeti.WittVector.RadiusRing.degree_mul` : the degree is additive on products.
-* `TauCeti.WittVector.RadiusRing.exists_eq_mul_add` : Euclidean division in `A^r`.
-* `TauCeti.WittVector.RadiusRing.isUnit_iff_ne_zero_and_degree_eq_zero` : the units of `A^r` are
-  its nonzero elements of degree `0`.
+* {forward}`TauCeti.WittVector.isNonarchimedean_radiusNorm` : the Gauss norm on
+  $`\mathbb{W} O[1/[\varpi]]` is nonarchimedean.
+* {forward}`TauCeti.WittVector.norm_algebraMap_radiusRing` : on $`\mathbb{W} O`, the norm of $`A^r`
+  is $`\lambda_\rho`.
+* {forward}`TauCeti.WittVector.RadiusLocalization.instIsTateRing` : $`\mathbb{W} O[1/[\varpi]]` is a
+  Tate ring, with pseudouniformiser $`[\varpi]`, so its completion $`A^r` is a complete Hausdorff
+  Tate ring.
+* {forward}`TauCeti.WittVector.RadiusRing.exists_norm_teichmuller_pow_mul_sub_lt` : every nonzero
+  $`x \in A^r` has some $`y \in \mathbb{W} O` with $`\|[\varpi]^k x - y\| < \|[\varpi]^k x\|`.
+* {forward}`TauCeti.WittVector.RadiusRing.degree_eq_gaussDegree` : the degree of $`x \in A^r` is the
+  degree of any $`y \in \mathbb{W} O` with $`\|[\varpi]^k x - y\| < \|[\varpi]^k x\|`.
+* {forward}`TauCeti.WittVector.RadiusRing.degree_eq_of_norm_sub_lt` : if $`\|x - y\| < \|x\|`, then
+  $`x` and $`y` have the same degree.
+* {forward}`TauCeti.WittVector.RadiusRing.degree_mul` : the degree is additive on products.
+* {forward}`TauCeti.WittVector.RadiusRing.exists_eq_mul_add` : Euclidean division in $`A^r`.
+* {forward}`TauCeti.WittVector.RadiusRing.isUnit_iff_ne_zero_and_degree_eq_zero` : the units of
+  $`A^r` are its nonzero elements of degree $`0`.
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
   2544–2567; arXiv:1410.5160v3, Definitions 2.2, 2.4 and 2.5, Lemmas 2.6 and 2.8, Remark 2.7,
   Proposition 2.9 and Theorem 3.2.
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017,
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017,
   §3.1.
 -/
 
@@ -111,10 +124,10 @@ local notation "𝕎" => _root_.WittVector p
 variable (hv : v.Integers O) (hϖ : ϖ ≠ 0) (hϖ' : v (algebraMap O K ϖ) < 1) {ρ : ℝ≥0}
   (hρ : ρ ∈ Set.Ioo 0 1)
 
-/-- **`𝕎 O[1/[ϖ]]` with the Gauss norm.** This is the localisation of `𝕎 O` away from the
-Teichmüller representative `[ϖ]` of a pseudouniformiser `ϖ` (`0 < v(ϖ) < 1`), normed by the
-extension of the Gauss valuation `λ_ρ` (`TauCeti.WittVector.radiusNorm`); its completion is the
-radius ring `A^r`. -/
+/-- *$`\mathbb{W} O[1/[\varpi]]` with the Gauss norm.* This is the localisation of $`\mathbb{W} O`
+away from the Teichmüller representative $`[\varpi]` of a pseudouniformiser {lean}`ϖ`
+($`0 < v(\varpi) < 1`), normed by the extension of the Gauss valuation $`\lambda_\rho`
+({forward}`TauCeti.WittVector.radiusNorm`); its completion is the radius ring $`A^r`. -/
 -- The body is exposed because the ring structures below are transferred from
 -- `Localization.Away` along it.
 @[expose]
@@ -133,7 +146,7 @@ noncomputable instance : Algebra (𝕎 O) (RadiusLocalization p hv hϖ hϖ' hρ)
 instance : IsLocalization.Away (teichmuller p ϖ) (RadiusLocalization p hv hϖ hϖ' hρ) :=
   inferInstanceAs (IsLocalization.Away (teichmuller p ϖ) (Localization.Away (teichmuller p ϖ)))
 
-/-- `[ϖ]` is a unit of `𝕎 O[1/[ϖ]]`. -/
+/-- $`[\varpi]` is a unit of $`\mathbb{W} O[1/[\varpi]]`. -/
 theorem isUnit_algebraMap_teichmuller :
     IsUnit (algebraMap (𝕎 O) (RadiusLocalization p hv hϖ hϖ' hρ) (teichmuller p ϖ)) :=
   IsLocalization.Away.algebraMap_isUnit _
@@ -143,13 +156,13 @@ end RadiusLocalization
 variable [CharP O p] [PerfectRing O p]
 
 include hϖ in
-/-- For `ϖ ≠ 0`, the Gauss valuation `λ_ρ` does not vanish at `[ϖ]`. -/
+/-- For $`\varpi \ne 0`, the Gauss valuation $`\lambda_\rho` does not vanish at $`[\varpi]`. -/
 private theorem gaussValuation_teichmuller_ne_zero :
     gaussValuation p hv ρ hρ.2 (teichmuller p ϖ) ≠ 0 := by
   simpa [map_eq_zero_iff _ hv.hom_inj] using hϖ
 
-/-- The extension of the Gauss valuation `λ_ρ` to `𝕎 O[1/[ϖ]]`, which exists because `λ_ρ` does
-not vanish at `[ϖ]`. -/
+/-- The extension of the Gauss valuation $`\lambda_\rho` to $`\mathbb{W} O[1/[\varpi]]`, which
+exists because $`\lambda_\rho` does not vanish at $`[\varpi]`. -/
 private noncomputable def radiusValuation : Valuation (RadiusLocalization p hv hϖ hϖ' hρ) ℝ≥0 :=
   (gaussValuation p hv ρ hρ.2).extendToLocalization
     (Valuation.powers_le_supp_primeCompl (gaussValuation_teichmuller_ne_zero p hv hϖ hρ))
@@ -167,8 +180,9 @@ private theorem radiusValuation_eq_zero_iff {x : RadiusLocalization p hv hϖ hϖ
   exact Valuation.extendToLocalization_eq_zero_iff _ _ fun _ ↦
     (gaussValuation_eq_zero_iff hv hρ.1 hρ.2).mp
 
-/-- **The Gauss norm on `𝕎 O[1/[ϖ]]`**: the extension of the Gauss valuation `λ_ρ` to the
-localisation, an absolute value because `λ_ρ` is a valuation vanishing only at `0`. -/
+/-- *The Gauss norm on $`\mathbb{W} O[1/[\varpi]]`*: the extension of the Gauss valuation
+$`\lambda_\rho` to the localisation, an absolute value because $`\lambda_\rho` is a valuation
+vanishing only at $`0`. -/
 noncomputable def radiusNorm : AbsoluteValue (RadiusLocalization p hv hϖ hϖ' hρ) ℝ where
   toFun x := radiusValuation p hv hϖ hϖ' hρ x
   map_mul' x y := by simp
@@ -181,14 +195,15 @@ private theorem radiusNorm_apply (x : RadiusLocalization p hv hϖ hϖ' hρ) :
     radiusNorm p hv hϖ hϖ' hρ x = radiusValuation p hv hϖ hϖ' hρ x :=
   rfl
 
-/-- The Gauss norm on `𝕎 O[1/[ϖ]]` extends `λ_ρ`. -/
+/-- The Gauss norm on $`\mathbb{W} O[1/[\varpi]]` extends $`\lambda_\rho`. -/
 @[simp]
 theorem radiusNorm_algebraMap (x : 𝕎 O) :
     radiusNorm p hv hϖ hϖ' hρ (algebraMap (𝕎 O) (RadiusLocalization p hv hϖ hϖ' hρ) x) =
       gaussValuation p hv ρ hρ.2 x := by
   rw [radiusNorm_apply, radiusValuation_algebraMap]
 
-/-- The Gauss norm of a fraction `x / s` in `𝕎 O[1/[ϖ]]` is `λ_ρ(x) / λ_ρ(s)`. -/
+/-- The Gauss norm of a fraction $`x / s` in $`\mathbb{W} O[1/[\varpi]]` is
+$`\lambda_\rho(x) / \lambda_\rho(s)`. -/
 @[simp]
 theorem radiusNorm_mk' (x : 𝕎 O) (s : Submonoid.powers (teichmuller p ϖ)) :
     radiusNorm p hv hϖ hϖ' hρ (IsLocalization.mk' (RadiusLocalization p hv hϖ hϖ' hρ) x s) =
@@ -196,7 +211,7 @@ theorem radiusNorm_mk' (x : 𝕎 O) (s : Submonoid.powers (teichmuller p ϖ)) :
   rw [radiusNorm_apply, radiusValuation, Valuation.extendToLocalization_mk', NNReal.coe_mul,
     NNReal.coe_inv]
 
-/-- The Gauss norm on `𝕎 O[1/[ϖ]]` is nonarchimedean. -/
+/-- The Gauss norm on $`\mathbb{W} O[1/[\varpi]]` is nonarchimedean. -/
 theorem isNonarchimedean_radiusNorm : IsNonarchimedean (radiusNorm p hv hϖ hϖ' hρ) := fun x y ↦ by
   simp only [radiusNorm_apply, ← NNReal.coe_max, NNReal.coe_le_coe]
   exact Valuation.map_add _ x y
@@ -207,17 +222,20 @@ noncomputable instance : NormedCommRing (RadiusLocalization p hv hϖ hϖ' hρ) w
   __ := (radiusNorm p hv hϖ hϖ' hρ).toNormedRing
   mul_comm := mul_comm
 
-/-- The norm of `𝕎 O[1/[ϖ]]` is the extension of the Gauss valuation `λ_ρ`. -/
+/-- The norm of $`\mathbb{W} O[1/[\varpi]]` is the extension of the Gauss valuation $`\lambda_\rho`.
+-/
 theorem norm_def (x : RadiusLocalization p hv hϖ hϖ' hρ) : ‖x‖ = radiusNorm p hv hϖ hϖ' hρ x :=
   rfl
 
-/-- On `𝕎 O`, the norm of `𝕎 O[1/[ϖ]]` is the Gauss valuation `λ_ρ`. -/
+/-- On $`\mathbb{W} O`, the norm of $`\mathbb{W} O[1/[\varpi]]` is the Gauss valuation
+$`\lambda_\rho`. -/
 @[simp]
 theorem norm_algebraMap (x : 𝕎 O) :
     ‖algebraMap (𝕎 O) (RadiusLocalization p hv hϖ hϖ' hρ) x‖ = gaussValuation p hv ρ hρ.2 x := by
   rw [norm_def, radiusNorm_algebraMap]
 
-/-- The norm of a fraction `x / s` in `𝕎 O[1/[ϖ]]` is `λ_ρ(x) / λ_ρ(s)`. -/
+/-- The norm of a fraction $`x / s` in $`\mathbb{W} O[1/[\varpi]]` is
+$`\lambda_\rho(x) / \lambda_\rho(s)`. -/
 @[simp]
 theorem norm_mk' (x : 𝕎 O) (s : Submonoid.powers (teichmuller p ϖ)) :
     ‖IsLocalization.mk' (RadiusLocalization p hv hϖ hϖ' hρ) x s‖ =
@@ -235,14 +253,14 @@ instance : NormOneClass (RadiusLocalization p hv hϖ hϖ' hρ) :=
   ⟨by rw [← map_one (algebraMap (𝕎 O) (RadiusLocalization p hv hϖ hϖ' hρ)), norm_algebraMap,
     map_one, NNReal.coe_one]⟩
 
-/-- **`𝕎 O[1/[ϖ]]` with the Gauss norm is a Tate ring**, with pseudouniformiser `[ϖ]`, a unit of
-norm `v(ϖ) < 1`. -/
+/-- *$`\mathbb{W} O[1/[\varpi]]` with the Gauss norm is a Tate ring*, with pseudouniformiser
+$`[\varpi]`, a unit of norm $`v(\varpi) < 1`. -/
 instance instIsTateRing : IsTateRing (RadiusLocalization p hv hϖ hϖ' hρ) :=
   IsTateRing.of_isUnit_norm_lt_one (isUnit_algebraMap_teichmuller p hv hϖ hϖ' hρ)
     (by rw [norm_algebraMap, gaussValuation_teichmuller]; exact_mod_cast hϖ')
 
-/-- Scalar multiplication by `𝕎 O` is uniformly continuous, so that the `𝕎 O`-algebra structure
-extends to the completion `A^r`. -/
+/-- Scalar multiplication by $`\mathbb{W} O` is uniformly continuous, so that the
+$`\mathbb{W} O`-algebra structure extends to the completion $`A^r`. -/
 instance : UniformContinuousConstSMul (𝕎 O) (RadiusLocalization p hv hϖ hϖ' hρ) :=
   ⟨fun c ↦ by
     simp_rw [Algebra.smul_def]
@@ -250,34 +268,36 @@ instance : UniformContinuousConstSMul (𝕎 O) (RadiusLocalization p hv hϖ hϖ'
 
 end RadiusLocalization
 
-/-- **The radius ring `A^r`**: the completion of `𝕎 O[1/[ϖ]]` for the Gauss norm `λ_ρ`, for a
-radius `ρ ∈ (0, 1)` and a pseudouniformiser `ϖ` (`0 < v(ϖ) < 1`). It is a complete Hausdorff
-normed commutative ring with a multiplicative ultrametric norm, and a Tate ring. -/
+/-- *The radius ring $`A^r`*: the completion of $`\mathbb{W} O[1/[\varpi]]` for the Gauss norm
+$`\lambda_\rho`, for a radius $`\rho \in (0, 1)` and a pseudouniformiser {lean}`ϖ`
+($`0 < v(\varpi) < 1`). It is a complete Hausdorff normed commutative ring with a multiplicative
+ultrametric norm, and a Tate ring. -/
 abbrev RadiusRing : Type _ :=
   Completion (RadiusLocalization p hv hϖ hϖ' hρ)
 
-/-- On `𝕎 O`, the norm of `A^r` is the Gauss valuation `λ_ρ`. -/
+/-- On $`\mathbb{W} O`, the norm of $`A^r` is the Gauss valuation $`\lambda_\rho`. -/
 @[simp]
 theorem norm_algebraMap_radiusRing (x : 𝕎 O) :
     ‖algebraMap (𝕎 O) (RadiusRing p hv hϖ hϖ' hρ) x‖ = gaussValuation p hv ρ hρ.2 x := by
   rw [Completion.algebraMap_def, Completion.norm_coe, RadiusLocalization.norm_algebraMap]
 
-/-- On `𝕎 O`, the norm of `A^r` is the Gauss valuation `λ_ρ`, as a nonnegative real. -/
+/-- On $`\mathbb{W} O`, the norm of $`A^r` is the Gauss valuation $`\lambda_\rho`, as a nonnegative
+real. -/
 @[simp]
 theorem nnnorm_algebraMap_radiusRing (x : 𝕎 O) :
     ‖algebraMap (𝕎 O) (RadiusRing p hv hϖ hϖ' hρ) x‖₊ = gaussValuation p hv ρ hρ.2 x :=
   NNReal.eq (norm_algebraMap_radiusRing p hv hϖ hϖ' hρ x)
 
-/-- The norm of `p` in `A^r` is `ρ`. -/
+/-- The norm of {lean}`p` in $`A^r` is {lean}`ρ`. -/
 @[simp]
 theorem norm_natCast_radiusRing : ‖(p : RadiusRing p hv hϖ hϖ' hρ)‖ = ρ := by
   rw [← map_natCast (algebraMap (𝕎 O) (RadiusRing p hv hϖ hϖ' hρ)), norm_algebraMap_radiusRing,
     gaussValuation_p]
 
-/-! `A^r` is a complete Hausdorff Tate ring with a multiplicative ultrametric norm: completeness
-and separatedness hold for every completion, multiplicativity and the ultrametric inequality pass
-to the completion by continuity, and the Tate structure of `𝕎 O[1/[ϖ]]` is carried to the
-completion by `TauCeti.Huber.IsTateRing.completion` (Wedhorn, Remark 6.8). -/
+/-! $`A^r` is a complete Hausdorff Tate ring with a multiplicative ultrametric norm: completeness
+and separatedness hold for every completion, multiplicativity and the ultrametric inequality pass to
+the completion by continuity, and the Tate structure of $`\mathbb{W} O[1/[\varpi]]` is carried to
+the completion by {name}`TauCeti.Huber.IsTateRing.completion` (Wedhorn, Remark 6.8). -/
 
 example : CompleteSpace (RadiusRing p hv hϖ hϖ' hρ) := inferInstance
 
@@ -291,7 +311,7 @@ example : IsTateRing (RadiusRing p hv hϖ hϖ' hρ) := inferInstance
 
 example : NormOneClass (RadiusRing p hv hϖ hϖ' hρ) := inferInstance
 
-/-- `A^r` is nontrivial, as `‖1‖ = 1`. -/
+/-- $`A^r` is nontrivial, as $`\|1\| = 1`. -/
 instance : Nontrivial (RadiusRing p hv hϖ hϖ' hρ) := NormOneClass.nontrivial
 
 namespace RadiusRing
@@ -300,8 +320,8 @@ namespace RadiusRing
 
 local notation "ι" => algebraMap (𝕎 O) (RadiusRing p hv hϖ hϖ' hρ)
 
-/-- The Teichmüller representative `[b]` of a nonzero `b ∈ O` is a unit of `A^r`: it divides a
-power of `[ϖ]`. -/
+/-- The Teichmüller representative $`[b]` of a nonzero $`b \in O` is a unit of $`A^r`: it divides a
+power of $`[\varpi]`. -/
 theorem isUnit_algebraMap_teichmuller {b : O} (hb : b ≠ 0) : IsUnit (ι (teichmuller p b)) := by
   have hb' : 0 < v (algebraMap O K b) :=
     pos_iff_ne_zero.mpr ((map_ne_zero _).mpr ((map_ne_zero_iff _ hv.hom_inj).mpr hb))
@@ -315,27 +335,28 @@ theorem isUnit_algebraMap_teichmuller {b : O} (hb : b ≠ 0) : IsUnit (ι (teich
   rw [← map_mul, ← map_mul, ← hd, map_pow, map_pow]
   exact hu.pow N
 
-/-- The powers of `[ϖ]` have positive norm in `A^r`. -/
+/-- The powers of $`[\varpi]` have positive norm in $`A^r`. -/
 private theorem norm_teichmuller_pow_pos (k : ℕ) : 0 < ‖ι (teichmuller p ϖ ^ k)‖ := by
   have := hv.isDomain
   rw [norm_algebraMap_radiusRing, NNReal.coe_pos, pos_iff_ne_zero, ← map_pow,
     gaussValuation_teichmuller, map_ne_zero, map_ne_zero_iff _ hv.hom_inj]
   exact pow_ne_zero k hϖ
 
-/-- Multiplying a nonzero element of `A^r` by a power of `[ϖ]` keeps its norm positive. -/
+/-- Multiplying a nonzero element of $`A^r` by a power of $`[\varpi]` keeps its norm positive. -/
 private theorem norm_teichmuller_pow_mul_pos (k : ℕ) {a : RadiusRing p hv hϖ hϖ' hρ}
     (ha : a ≠ 0) : 0 < ‖ι (teichmuller p ϖ ^ k) * a‖ := by
   rw [norm_mul]
   exact mul_pos (norm_teichmuller_pow_pos p hv hϖ hϖ' hρ k) (norm_pos_iff.mpr ha)
 
-/-- Multiplying by a power of `[ϖ]` preserves a strict inequality of norms in `A^r`. -/
+/-- Multiplying by a power of $`[\varpi]` preserves a strict inequality of norms in $`A^r`. -/
 private theorem norm_teichmuller_pow_mul_lt (k : ℕ) {a b : RadiusRing p hv hϖ hϖ' hρ}
     (h : ‖a‖ < ‖b‖) : ‖ι (teichmuller p ϖ ^ k) * a‖ < ‖ι (teichmuller p ϖ ^ k) * b‖ := by
   rw [norm_mul, norm_mul]
   exact mul_lt_mul_of_pos_left h (norm_teichmuller_pow_pos p hv hϖ hϖ' hρ k)
 
-/-- Every nonzero `x ∈ A^r` is approximated by some `[ϖ]^(-k) y` with `y ∈ 𝕎 O` up to an
-arbitrarily small relative error `ε`: elements of `𝕎 O[1/[ϖ]]` are dense in `A^r`. -/
+/-- Every nonzero $`x \in A^r` is approximated by some $`[\varpi]^{-k} y` with $`y \in \mathbb{W} O`
+up to an arbitrarily small relative error {lean}`ε`: elements of $`\mathbb{W} O[1/[\varpi]]` are
+dense in $`A^r`. -/
 theorem exists_norm_teichmuller_pow_mul_sub_lt_mul {x : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ (k : ℕ) (y : 𝕎 O),
@@ -352,23 +373,23 @@ theorem exists_norm_teichmuller_pow_mul_sub_lt_mul {x : RadiusRing p hv hϖ hϖ'
   exact mul_lt_mul_of_pos_left (by rwa [← dist_eq_norm])
     (norm_teichmuller_pow_pos p hv hϖ hϖ' hρ k)
 
-/-- Every nonzero `x ∈ A^r` is approximated by some `[ϖ]^(-k) y` with `y ∈ 𝕎 O`, up to an error
-smaller than `‖x‖`. Such an approximation computes the degree of `x`
-(`TauCeti.WittVector.RadiusRing.degree_eq_gaussDegree`). -/
+/-- Every nonzero $`x \in A^r` is approximated by some $`[\varpi]^{-k} y` with
+$`y \in \mathbb{W} O`, up to an error smaller than $`\|x\|`. Such an approximation computes the
+degree of {lean}`x` ({forward}`TauCeti.WittVector.RadiusRing.degree_eq_gaussDegree`). -/
 theorem exists_norm_teichmuller_pow_mul_sub_lt {x : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0) :
     ∃ (k : ℕ) (y : 𝕎 O),
       ‖ι (teichmuller p ϖ ^ k) * x - ι y‖ < ‖ι (teichmuller p ϖ ^ k) * x‖ := by
   simpa using exists_norm_teichmuller_pow_mul_sub_lt_mul p hv hϖ hϖ' hρ hx one_pos
 
-/-- A Witt vector approximating `x ∈ A^r`, as in `exists_norm_teichmuller_pow_mul_sub_lt`, is
-nonzero. -/
+/-- A Witt vector approximating $`x \in A^r`, as in {name}`exists_norm_teichmuller_pow_mul_sub_lt`,
+is nonzero. -/
 private theorem ne_zero_of_norm_sub_lt {x : RadiusRing p hv hϖ hϖ' hρ} {k : ℕ} {y : 𝕎 O}
     (h : ‖ι (teichmuller p ϖ ^ k) * x - ι y‖ < ‖ι (teichmuller p ϖ ^ k) * x‖) : y ≠ 0 := by
   rintro rfl
   simp at h
 
-/-- Two approximations of `x ∈ A^r` by Witt vectors, as in
-`exists_norm_teichmuller_pow_mul_sub_lt`, have the same degree. -/
+/-- Two approximations of $`x \in A^r` by Witt vectors, as in
+{name}`exists_norm_teichmuller_pow_mul_sub_lt`, have the same degree. -/
 private theorem gaussDegree_eq_of_approx {x : RadiusRing p hv hϖ hϖ' hρ} {k l : ℕ} {y z : 𝕎 O}
     (hy : ‖ι (teichmuller p ϖ ^ k) * x - ι y‖ < ‖ι (teichmuller p ϖ ^ k) * x‖)
     (hz : ‖ι (teichmuller p ϖ ^ l) * x - ι z‖ < ‖ι (teichmuller p ϖ ^ l) * x‖) :
@@ -403,18 +424,19 @@ private theorem gaussDegree_eq_of_approx {x : RadiusRing p hv hϖ hϖ' hρ} {k l
     gaussDegree_teichmuller_mul hv hρ.2 (pow_ne_zero l hϖ), eq_comm] at h
 
 open Classical in
-/-- **Kedlaya's degree on `A^r`.** For `x ≠ 0` it is the degree
-(`TauCeti.WittVector.gaussDegree`) of any `y ∈ 𝕎 O` with `‖[ϖ]^k x - y‖ < ‖[ϖ]^k x‖` for some
-`k`, that is, of any approximation `[ϖ]^(-k) y` of `x` with an error smaller than `‖x‖`
-(`TauCeti.WittVector.RadiusRing.degree_eq_gaussDegree`). It is `0` for `x = 0`. -/
+/-- *Kedlaya's degree on $`A^r`.* For $`x \ne 0` it is the degree
+({name}`TauCeti.WittVector.gaussDegree`) of any $`y \in \mathbb{W} O` with
+$`\|[\varpi]^k x - y\| < \|[\varpi]^k x\|` for some $`k`, that is, of any approximation
+$`[\varpi]^{-k} y` of {lean}`x` with an error smaller than $`\|x\|`
+({forward}`TauCeti.WittVector.RadiusRing.degree_eq_gaussDegree`). It is $`0` for $`x = 0`. -/
 noncomputable def degree (x : RadiusRing p hv hϖ hϖ' hρ) : ℕ :=
   if h : ∃ (k : ℕ) (y : 𝕎 O),
       ‖ι (teichmuller p ϖ ^ k) * x - ι y‖ < ‖ι (teichmuller p ϖ ^ k) * x‖
   then gaussDegree p hv ρ hρ.2 h.choose_spec.choose else 0
 
-/-- **The degree of `x ∈ A^r` is the degree of any approximation of `x` by a Witt vector**: if
-`‖[ϖ]^k x - y‖ < ‖[ϖ]^k x‖` with `y ∈ 𝕎 O`, then the degree of `x` is the degree of `y` for
-`λ_ρ`. -/
+/-- *The degree of $`x \in A^r` is the degree of any approximation of {lean}`x` by a Witt vector*:
+if $`\|[\varpi]^k x - y\| < \|[\varpi]^k x\|` with $`y \in \mathbb{W} O`, then the degree of
+{lean}`x` is the degree of {lean}`y` for $`\lambda_\rho`. -/
 theorem degree_eq_gaussDegree {x : RadiusRing p hv hϖ hϖ' hρ} {k : ℕ} {y : 𝕎 O}
     (h : ‖ι (teichmuller p ϖ ^ k) * x - ι y‖ < ‖ι (teichmuller p ϖ ^ k) * x‖) :
     degree p hv hϖ hϖ' hρ x = gaussDegree p hv ρ hρ.2 y := by
@@ -423,12 +445,12 @@ theorem degree_eq_gaussDegree {x : RadiusRing p hv hϖ hϖ' hρ} {k : ℕ} {y : 
   simp only [degree, hex, ↓reduceDIte]
   exact gaussDegree_eq_of_approx p hv hϖ hϖ' hρ hex.choose_spec.choose_spec h
 
-/-- The degree of `0` is `0`. -/
+/-- The degree of $`0` is $`0`. -/
 @[simp]
 theorem degree_zero : degree p hv hϖ hϖ' hρ 0 = 0 := by
   simp [degree]
 
-/-- On a Witt vector, the degree of `A^r` is its degree for the Gauss valuation `λ_ρ`. -/
+/-- On a Witt vector, the degree of $`A^r` is its degree for the Gauss valuation $`\lambda_\rho`. -/
 @[simp]
 theorem degree_algebraMap (y : 𝕎 O) :
     degree p hv hϖ hϖ' hρ (ι y) = gaussDegree p hv ρ hρ.2 y := by
@@ -439,7 +461,7 @@ theorem degree_algebraMap (y : 𝕎 O) :
     pos_iff_ne_zero, ne_eq, gaussValuation_eq_zero_iff hv hρ.1 hρ.2]
   exact hy
 
-/-- The degree of `1` is `0`. -/
+/-- The degree of $`1` is $`0`. -/
 @[simp]
 theorem degree_one : degree p hv hϖ hϖ' hρ 1 = 0 := by
   have := hv.isDomain
@@ -447,7 +469,7 @@ theorem degree_one : degree p hv hϖ hϖ' hρ 1 = 0 := by
   rw [map_one, pow_zero, one_mul] at h
   rw [← map_one ι, degree_algebraMap, h]
 
-/-- The degree of `p` is `1`. -/
+/-- The degree of {lean}`p` is $`1`. -/
 @[simp]
 theorem degree_natCast : degree p hv hϖ hϖ' hρ (p : RadiusRing p hv hϖ hϖ' hρ) = 1 := by
   have := hv.isDomain
@@ -455,8 +477,8 @@ theorem degree_natCast : degree p hv hϖ hϖ' hρ (p : RadiusRing p hv hϖ hϖ' 
   rw [map_one, one_mul, pow_one] at h
   rw [← map_natCast ι, degree_algebraMap, h]
 
-/-- **The degree only depends on the leading part** (Kedlaya, Remark 2.7): if `‖x - y‖ < ‖x‖`,
-then `x` and `y` have the same degree. -/
+/-- *The degree only depends on the leading part* (Kedlaya, Remark 2.7): if $`\|x - y\| < \|x\|`,
+then {lean}`x` and {lean}`y` have the same degree. -/
 theorem degree_eq_of_norm_sub_lt {x y : RadiusRing p hv hϖ hϖ' hρ} (h : ‖x - y‖ < ‖x‖) :
     degree p hv hϖ hϖ' hρ y = degree p hv hϖ hϖ' hρ x := by
   have hxy := IsUltrametricDist.norm_eq_of_norm_sub_lt_left h
@@ -476,7 +498,7 @@ theorem degree_eq_of_norm_sub_lt {x y : RadiusRing p hv hϖ hϖ' hρ} (h : ‖x 
       (max_lt (norm_teichmuller_pow_mul_lt p hv hϖ hϖ' hρ k h) (hnorm ▸ hz))
   rw [degree_eq_gaussDegree p hv hϖ hϖ' hρ hz, degree_eq_gaussDegree p hv hϖ hϖ' hρ hx]
 
-/-- **The degree is additive on products** (Kedlaya, Lemma 2.6). -/
+/-- *The degree is additive on products* (Kedlaya, Lemma 2.6). -/
 theorem degree_mul {x y : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0) (hy : y ≠ 0) :
     degree p hv hϖ hϖ' hρ (x * y) = degree p hv hϖ hϖ' hρ x + degree p hv hϖ hϖ' hρ y := by
   obtain ⟨k, z, hz⟩ := exists_norm_teichmuller_pow_mul_sub_lt p hv hϖ hϖ' hρ hx
@@ -506,7 +528,7 @@ theorem degree_mul {x y : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0) (hy : y �
     gaussDegree_mul hv hρ.2 (ne_zero_of_norm_sub_lt p hv hϖ hϖ' hρ hz)
       (ne_zero_of_norm_sub_lt p hv hϖ hϖ' hρ hw)]
 
-/-- Units of `A^r` have degree `0`. -/
+/-- Units of $`A^r` have degree $`0`. -/
 theorem degree_eq_zero_of_isUnit {x : RadiusRing p hv hϖ hϖ' hρ} (hx : IsUnit x) :
     degree p hv hϖ hϖ' hρ x = 0 := by
   obtain ⟨y, hy⟩ := hx.exists_right_inv
@@ -516,13 +538,13 @@ theorem degree_eq_zero_of_isUnit {x : RadiusRing p hv hϖ hϖ' hρ} (hx : IsUnit
 
 /-! ### Euclidean division -/
 
-/-- The finite Teichmüller sum `∑_{l < n} [aₗ] pˡ`. -/
+/-- The finite Teichmüller sum $`\sum_{l < n} [a_l] p^l`. -/
 private noncomputable def teichSum (a : ℕ → O) (n : ℕ) : 𝕎 O :=
   ∑ l ∈ Finset.range n, teichmuller p (a l) * (p : 𝕎 O) ^ l
 
 variable {p hv} in
-/-- A finite Teichmüller sum whose weighted coefficients are at most `B` has Gauss valuation at
-most `B`. -/
+/-- A finite Teichmüller sum whose weighted coefficients are at most {lean}`B` has Gauss valuation
+at most {lean}`B`. -/
 private theorem gaussValuation_teichSum_le (hρ : ρ < 1) {a : ℕ → O} {n : ℕ} {B : ℝ≥0}
     (h : ∀ l, v (algebraMap O K (a l)) * ρ ^ l ≤ B) :
     gaussValuation p hv ρ hρ (teichSum p a n) ≤ B := by
@@ -531,9 +553,9 @@ private theorem gaussValuation_teichSum_le (hρ : ρ < 1) {a : ℕ → O} {n : �
     (gaussValuation_teichmuller_mul_pow hv hρ _ _).trans_le (h l)
 
 variable {p hv} in
-/-- **Carries of a difference of Teichmüller sums.** If the weighted coefficients of `a` and `b`
-are at most `B`, then `∑_{l < n} ([aₗ] - [bₗ]) pˡ` differs from the Teichmüller sum
-`∑_{l < n} [aₗ - bₗ] pˡ` by at most `ρ B`. -/
+/-- *Carries of a difference of Teichmüller sums.* If the weighted coefficients of {lean}`a` and
+{lean}`b` are at most {lean}`B`, then $`\sum_{l < n} ([a_l] - [b_l]) p^l` differs from the
+Teichmüller sum $`\sum_{l < n} [a_l - b_l] p^l` by at most $`\rho B`. -/
 private theorem gaussValuation_sum_sub_teichSum_le (hρ : ρ < 1) {a b : ℕ → O} {n : ℕ}
     {B : ℝ≥0} (ha : ∀ l, v (algebraMap O K (a l)) * ρ ^ l ≤ B)
     (hb : ∀ l, v (algebraMap O K (b l)) * ρ ^ l ≤ B) :
@@ -559,9 +581,10 @@ private theorem gaussValuation_sum_sub_teichSum_le (hρ : ρ < 1) {a b : ℕ →
         (max_le ((v.comap (algebraMap O K)).map_sub_mul_le (ha l) (hb l)) (hb l))
 
 omit [CharP O p] [PerfectRing O p] in
-/-- The Witt vector identity behind a division step: with `c = t m` and `α = a (m + d)`,
-`[c] ∑_{l ≤ m + d} [aₗ] pˡ - [α] pᵈ ∑_{l ≤ m} [tₗ] pˡ = ∑_{l < m + d} ([c aₗ] - [gₗ]) pˡ`, where
-`[α] pᵈ ∑_{l < m} [tₗ] pˡ = ∑_{l < m + d} [gₗ] pˡ`: the leading terms `[c α] p^(m + d)` cancel. -/
+/-- The Witt vector identity behind a division step: with $`c = t(m)` and $`\alpha = a (m + d)`,
+$`[c] \sum_{l \le m + d} [a_l] p^l - [\alpha] p^d \sum_{l \le m} [t_l] p^l = \sum_{l < m + d} ([c a_l] - [g_l]) p^l`,
+where $`[\alpha] p^d \sum_{l < m} [t_l] p^l = \sum_{l < m + d} [g_l] p^l`: the leading terms
+$`[c \alpha] p^{m + d}` cancel. -/
 private theorem teichmuller_mul_teichSum_sub (m d : ℕ) (t a g : ℕ → O)
     (hg : ∀ l, g l = if d ≤ l then a (m + d) * t (l - d) else 0) :
     teichmuller p (t m) * teichSum p a (m + d + 1) -
@@ -583,8 +606,8 @@ private theorem teichmuller_mul_teichSum_sub (m d : ℕ) (t a g : ℕ → O)
   simp only [mul_assoc]
   ring
 
-/-- An element of `A^r` within `ε B`, `ε ≤ 1`, of a Teichmüller sum whose weighted coefficients are
-at most `B` has norm at most `B`. -/
+/-- An element of $`A^r` within $`\varepsilon B`, $`\varepsilon \le 1`, of a Teichmüller sum whose
+weighted coefficients are at most {lean}`B` has norm at most {lean}`B`. -/
 private theorem nnnorm_le_of_nnnorm_sub_teichSum_le {X : RadiusRing p hv hϖ hϖ' hρ} {a : ℕ → O}
     {n : ℕ} {ε B : ℝ≥0} (hε1 : ε ≤ 1) (ha : ∀ l, v (algebraMap O K (a l)) * ρ ^ l ≤ B)
     (hX : ‖X - ι (teichSum p a n)‖₊ ≤ ε * B) : ‖X‖₊ ≤ B := by
@@ -594,8 +617,8 @@ private theorem nnnorm_le_of_nnnorm_sub_teichSum_le {X : RadiusRing p hv hϖ hϖ
   rw [nnnorm_algebraMap_radiusRing]
   exact gaussValuation_teichSum_le hρ.2 ha
 
-/-- The coefficients `gₗ = a_{m + d} t_{l - d}` (zero for `l < d`) of
-`[a_{m + d}] pᵈ ∑_{l ≤ m} [tₗ] pˡ` have weighted size at most `v(t_m) M`. -/
+/-- The coefficients $`g_l = a_{m + d} t_{l - d}` (zero for $`l < d`) of
+$`[a_{m + d}] p^d \sum_{l \le m} [t_l] p^l` have weighted size at most $`v(t_m) M`. -/
 private theorem shiftCoeff_mul_pow_le {m d : ℕ} {t a : ℕ → O} {M : ℝ≥0}
     (ht : ∀ l, v (algebraMap O K (t l)) * ρ ^ l ≤ v (algebraMap O K (t m)) * ρ ^ m)
     (ha : ∀ l, v (algebraMap O K (a l)) * ρ ^ l ≤ M) (l : ℕ) :
@@ -614,12 +637,12 @@ private theorem shiftCoeff_mul_pow_le {m d : ℕ} {t a : ℕ → O} {M : ℝ≥0
       _ ≤ _ := mul_le_mul' le_rfl (ha _)
   · simp [hl]
 
-/-- **One step of Kedlaya's division.** Let `X` be within `ε L` of `∑_{l ≤ m} [tₗ] pˡ`, whose
-weighted coefficients are at most `L = v(t_m) ρᵐ`, and let `Y` be within `ε M` of
-`∑_{l ≤ m + d} [aₗ] pˡ`, whose weighted coefficients are at most `M`. Subtracting
-`[a_{m + d}] pᵈ X` from `[t_m] Y` cancels the term of index `m + d`, so that the result is within
-`ε v(t_m) M` of a Teichmüller sum of length `m + d`. The carries of Witt vector addition are
-absorbed by `ρ ≤ ε`. -/
+/-- *One step of Kedlaya's division.* Let {lean}`X` be within $`\varepsilon L` of
+$`\sum_{l \le m} [t_l] p^l`, whose weighted coefficients are at most $`L = v(t_m) \rho^m`, and let
+{lean}`Y` be within $`\varepsilon M` of $`\sum_{l \le m + d} [a_l] p^l`, whose weighted coefficients
+are at most {lean}`M`. Subtracting $`[a_{m + d}] p^d X` from $`[t_m] Y` cancels the term of index
+$`m + d`, so that the result is within $`\varepsilon v(t_m) M` of a Teichmüller sum of length
+$`m + d`. The carries of Witt vector addition are absorbed by $`\rho \le \varepsilon`. -/
 private theorem exists_division_step {X Y : RadiusRing p hv hϖ hϖ' hρ} {m d : ℕ} {t a : ℕ → O}
     {ε M : ℝ≥0} (hε : ρ ≤ ε) (hε1 : ε ≤ 1)
     (ht : ∀ l, v (algebraMap O K (t l)) * ρ ^ l ≤ v (algebraMap O K (t m)) * ρ ^ m)
@@ -678,10 +701,11 @@ private theorem exists_division_step {X Y : RadiusRing p hv hϖ hϖ' hρ} {m d :
       _ = ε * (w α * ρ ^ d * (w c * ρ ^ m)) := by ring
       _ ≤ ε * (w c * M) := mul_le_mul' le_rfl (hαM ▸ mul_le_mul' le_rfl (ha _))
 
-/-- **Iterated division steps.** Under the hypotheses on `X` of `exists_division_step`, if `Y` is
-within `ε M` of a Teichmüller sum of length `m + d` whose weighted coefficients are at most `M`,
-then for some `b ≠ 0` and `Q` with `‖Q X‖ ≤ v(b) M`, `[b] Y - Q X` is within `ε v(b) M` of a
-Teichmüller sum of length `m` whose weighted coefficients are at most `v(b) M`. -/
+/-- *Iterated division steps.* Under the hypotheses on {lean}`X` of {name}`exists_division_step`, if
+{lean}`Y` is within $`\varepsilon M` of a Teichmüller sum of length $`m + d` whose weighted
+coefficients are at most {lean}`M`, then for some $`b \ne 0` and $`Q` with $`\|Q X\| \le v(b) M`,
+$`[b] Y - Q X` is within $`\varepsilon v(b) M` of a Teichmüller sum of length {lean}`m` whose
+weighted coefficients are at most $`v(b) M`. -/
 private theorem exists_division {X : RadiusRing p hv hϖ hϖ' hρ} {m : ℕ} {t : ℕ → O}
     {ε : ℝ≥0} (hε : ρ ≤ ε) (hε1 : ε ≤ 1) (hc : t m ≠ 0)
     (ht : ∀ l, v (algebraMap O K (t l)) * ρ ^ l ≤ v (algebraMap O K (t m)) * ρ ^ m)
@@ -717,9 +741,9 @@ private theorem exists_division {X : RadiusRing p hv hϖ hϖ' hρ} {m : ℕ} {t 
       rw [h, hbc]
       exact hY'
 
-/-- A nonzero `x ∈ A^r` of degree `m`, multiplied by a suitable power of `[ϖ]`, is closer to a
-Teichmüller sum `∑_{l ≤ m} [tₗ] pˡ` than `v(t_m) ρᵐ`, which bounds all the weighted coefficients
-`v(tₗ) ρˡ` of the sum. -/
+/-- A nonzero $`x \in A^r` of degree $`m`, multiplied by a suitable power of $`[\varpi]`, is closer
+to a Teichmüller sum $`\sum_{l \le m} [t_l] p^l` than $`v(t_m) \rho^m`, which bounds all the
+weighted coefficients $`v(t_l) \rho^l` of the sum. -/
 private theorem exists_teichSum_degree {x : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0) :
     ∃ (k : ℕ) (t : ℕ → O), t (degree p hv hϖ hϖ' hρ x) ≠ 0 ∧
       (∀ l, v (algebraMap O K (t l)) * ρ ^ l ≤
@@ -753,8 +777,9 @@ private theorem exists_teichSum_degree {x : RadiusRing p hv hϖ hϖ' hρ} (hx : 
     _ ≤ _ := IsUltrametricDist.nnNorm_add_le_max _ _
     _ < L := max_lt h₁ (by rwa [nnnorm_algebraMap_radiusRing])
 
-/-- Every nonzero `y ∈ A^r`, multiplied by a suitable power of `[ϖ]`, is within `ε` times its norm
-of a Teichmüller sum of length at least `n` whose weighted coefficients are at most that norm. -/
+/-- Every nonzero $`y \in A^r`, multiplied by a suitable power of $`[\varpi]`, is within {lean}`ε`
+times its norm of a Teichmüller sum of length at least {lean}`n` whose weighted coefficients are at
+most that norm. -/
 private theorem exists_teichSum_approx {y : RadiusRing p hv hϖ hϖ' hρ} (hy : y ≠ 0) {ε : ℝ≥0}
     (hε0 : 0 < ε) (hε1 : ε ≤ 1) (n : ℕ) :
     ∃ (j N : ℕ) (a : ℕ → O),
@@ -785,8 +810,8 @@ private theorem exists_teichSum_approx {y : RadiusRing p hv hϖ hϖ' hρ} (hy : 
   rw [← sub_add_sub_cancel _ (ι y'), ← map_sub]
   exact (IsUltrametricDist.nnNorm_add_le_max _ _).trans (max_le hy'.le hw')
 
-/-- An element of `A^r` closer to a Teichmüller sum of length `m` than its own norm has degree
-less than `m`. -/
+/-- An element of $`A^r` closer to a Teichmüller sum of length {lean}`m` than its own norm has
+degree less than {lean}`m`. -/
 private theorem degree_lt_of_nnnorm_sub_teichSum_lt {W : RadiusRing p hv hϖ hϖ' hρ} {a : ℕ → O}
     {m : ℕ} (h : ‖W - ι (teichSum p a m)‖₊ < ‖W‖₊) : degree p hv hϖ hϖ' hρ W < m := by
   have hH : teichSum p a m ≠ 0 := by
@@ -797,9 +822,9 @@ private theorem degree_lt_of_nnnorm_sub_teichSum_lt {W : RadiusRing p hv hϖ hϖ
   rw [teichSum] at hH ⊢
   exact gaussDegree_sum_range_teichmuller_mul_pow_lt hv hρ.2 hH
 
-/-- **Kedlaya, Lemma 2.8.** For `x ≠ 0` there is `ε < 1` such that every `y ∈ A^r` can be
-written `y = z x + w` with `‖w‖ ≤ ‖y‖`, where `w` has smaller degree than `x` unless
-`‖w‖ ≤ ε ‖y‖`. -/
+/-- *Kedlaya, Lemma 2.8.* For $`x \ne 0` there is $`\varepsilon < 1` such that every $`y \in A^r`
+can be written $`y = z x + w` with $`\|w\| \le \|y\|`, where $`w` has smaller degree than {lean}`x`
+unless $`\|w\| \le \varepsilon \|y\|`. -/
 private theorem exists_lt_one_forall_exists_eq_mul_add {x : RadiusRing p hv hϖ hϖ' hρ}
     (hx : x ≠ 0) : ∃ ε : ℝ≥0, ε < 1 ∧ ∀ y : RadiusRing p hv hϖ hϖ' hρ, ∃ z w, y = z * x + w ∧
       ‖w‖₊ ≤ ‖y‖₊ ∧ (ε * ‖y‖₊ < ‖w‖₊ → degree p hv hϖ hϖ' hρ w < degree p hv hϖ hϖ' hρ x) := by
@@ -853,8 +878,9 @@ private theorem exists_lt_one_forall_exists_eq_mul_add {x : RadiusRing p hv hϖ 
       degree_eq_zero_of_isUnit p hv hϖ hϖ' hρ (IsUnit.of_mul_eq_one e he'), zero_add]
     exact degree_lt_of_nnnorm_sub_teichSum_lt p hv hϖ hϖ' hρ hWlt
 
-/-- **Euclidean division in `A^r`** (Kedlaya, Proposition 2.9). For `x ≠ 0`, every `y ∈ A^r` can be
-written `y = z x + w` with `‖w‖ ≤ ‖y‖` and either `w = 0` or `w` of smaller degree than `x`. -/
+/-- *Euclidean division in $`A^r`* (Kedlaya, Proposition 2.9). For $`x \ne 0`, every $`y \in A^r`
+can be written $`y = z x + w` with $`\|w\| \le \|y\|` and either $`w = 0` or $`w` of smaller degree
+than {lean}`x`. -/
 theorem exists_eq_mul_add {x : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0)
     (y : RadiusRing p hv hϖ hϖ' hρ) : ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧
       (w = 0 ∨ degree p hv hϖ hϖ' hρ w < degree p hv hϖ hϖ' hρ x) := by
@@ -881,14 +907,15 @@ theorem exists_eq_mul_add {x : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0)
   obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.mp (by simpa using hS hy)
   exact hy ⟨z, 0, by rw [hz, add_zero], by simp, Or.inl rfl⟩
 
-/-- A nonzero element of `A^r` of degree `0` is a unit: dividing `1` by it leaves no remainder. -/
+/-- A nonzero element of $`A^r` of degree $`0` is a unit: dividing $`1` by it leaves no remainder.
+-/
 theorem isUnit_of_degree_eq_zero {x : RadiusRing p hv hϖ hϖ' hρ} (hx : x ≠ 0)
     (hdeg : degree p hv hϖ hϖ' hρ x = 0) : IsUnit x := by
   obtain ⟨z, w, h, -, rfl | hw⟩ := exists_eq_mul_add p hv hϖ hϖ' hρ hx 1
   · exact IsUnit.of_mul_eq_one_right z (by rw [h, add_zero])
   · omega
 
-/-- The units of `A^r` are its nonzero elements of degree `0`. -/
+/-- The units of $`A^r` are its nonzero elements of degree $`0`. -/
 @[simp]
 theorem isUnit_iff_ne_zero_and_degree_eq_zero {x : RadiusRing p hv hϖ hϖ' hρ} :
     IsUnit x ↔ x ≠ 0 ∧ degree p hv hϖ hϖ' hρ x = 0 :=

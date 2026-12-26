@@ -7,24 +7,28 @@ module
 
 public import Mathlib.Data.Set.Card
 public import Mathlib.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Counting the values of a valuation in `[v a, 1)`
+# Counting the values of a valuation in $`[v(a), 1)`
 
-For a valuation `v` on a division ring `K` and `a : K`, the number of values of `v` in `[v a, 1)`
-is the ramification index of `v` relative to `a`: for a p-valuation and `a = p` it is the number `e`
-of Prestel–Roquette (*Formally p-adic fields*, §2). This file characterises the bound `e ≤ n`
-multiplicatively: there are at most `n` values of `v` in `[v a, 1)` exactly when
-`v t ^ n ≤ v a` for every `t` with `v t < 1`. No finiteness or discreteness is assumed: the
-value group may have any rank, and the bound is stated with `Set.encard`, which is `⊤` for an
-infinite set.
+For a valuation $`v` on a division ring $`K` and $`a : K`, the number of values of $`v` in
+$`[v(a), 1)` is the ramification index of $`v` relative to $`a`: for a p-valuation and $`a = p` it
+is the number $`e` of Prestel–Roquette (_Formally p-adic fields_, §2). This file characterises the
+bound $`e \le n` multiplicatively: there are at most $`n` values of $`v` in $`[v(a), 1)` exactly
+when $`v t^n \le v a` for every $`t` with $`v(t) < 1`. No finiteness or discreteness is assumed: the
+value group may have any rank, and the bound is stated with {name}`Set.encard`, which is
+{lean}`(⊤ : ℕ∞)` for an infinite set.
 
 ## Main results
 
-* `Valuation.add_one_le_encard_range_inter_Ico`: if `v t < 1` and `v a < v t ^ n`, then at least
-  `n + 1` values of `v` lie in `[v a, 1)`.
-* `Valuation.encard_range_inter_Ico_le_iff`: `(Set.range v ∩ Set.Ico (v a) 1).encard ≤ n` if and
-  only if `v t ^ n ≤ v a` for every `t` with `v t < 1`.
+* {forward}`Valuation.add_one_le_encard_range_inter_Ico`: if $`v(t) < 1` and $`v a < v t^n`, then at
+  least $`n + 1` values of $`v` lie in $`[v(a), 1)`.
+* {forward}`Valuation.encard_range_inter_Ico_le_iff`:
+  {forward_lean}`(Set.range v ∩ Set.Ico (v a) 1).encard ≤ n` if and only if $`v t^n \le v a` for
+  every $`t` with $`v(t) < 1`.
 -/
 
 public section
@@ -37,8 +41,8 @@ section Ring
 
 variable [LinearOrderedCommMonoidWithZero Γ₀] [Ring K] (v : Valuation K Γ₀)
 
-/-- If `v t < 1` and `v a < v t ^ n`, then `v a` and the `n` values `v t ^ i`, `1 ≤ i ≤ n`, are
-`n + 1` distinct values of `v` in `[v a, 1)`. -/
+/-- If {lean}`v t < 1` and {lean}`v a < v t ^ n`, then {lean}`v a` and the {lean}`n` values
+$`v t^i`, $`1 \le i \le n`, are $`n + 1` distinct values of {lean}`v` in $`[v(a), 1)`. -/
 theorem add_one_le_encard_range_inter_Ico {t : K} (ht : v t < 1) (hlt : v a < v t ^ n) :
     (n + 1 : ℕ∞) ≤ (Set.range v ∩ Set.Ico (v a) 1).encard := by
   have hpow : ∀ i ∈ Set.Icc 1 n, v a < v t ^ i ∧ v t ^ i < 1 := fun i hi ↦
@@ -65,10 +69,11 @@ end Ring
 
 variable [LinearOrderedCommGroupWithZero Γ₀] [DivisionRing K] (v : Valuation K Γ₀)
 
-/-- If `v t ^ n ≤ v a` whenever `v t < 1`, and `γ < 1` is a value of `v` lying below every
-element of a finite set `T` of values in `(γ, 1)`, then `γ ^ n ≤ v a ^ (#T + 1)`: `γ` is the
-product of the largest element of `T ∪ {γ}` and the `#T` ratios of consecutive elements, each of
-which is a value of `v` below `1`. -/
+/-- If $`v t^n \le v a` whenever $`v(t) < 1`, and $`\gamma < 1` is a value of {lean}`v` lying below
+every element of a finite set {lean}`T` of values in $`(\gamma, 1)`, then
+$`\gamma^n \le v(a)^{\#T + 1}`: {lean}`γ` is the product of the largest element of {lean}`T ∪ {γ}`
+and the {lean}`T.card` ratios of consecutive elements, each of which is a value of {lean}`v` below
+$`1`. -/
 private theorem pow_le_pow_card_add_one (h : ∀ t, v t < 1 → v t ^ n ≤ v a) (T : Finset Γ₀) :
     ∀ γ ∈ Set.range v, γ < 1 → (∀ x ∈ T, x ∈ Set.range v ∧ γ < x ∧ x < 1) →
       γ ^ n ≤ v a ^ (T.card + 1) := by
@@ -93,8 +98,8 @@ private theorem pow_le_pow_card_add_one (h : ∀ t, v t < 1 → v t ^ n ≤ v a)
       _ = v a ^ ((insert (v y) T).card + 1) := by
           rw [Finset.card_insert_of_notMem fun hmem ↦ (hbT _ hmem).false, ← pow_succ]
 
-/-- **The ramification bound, multiplicatively.** There are at most `n` values of `v` in
-`[v a, 1)` exactly when `v t ^ n ≤ v a` for every `t : K` with `v t < 1`. -/
+/-- *The ramification bound, multiplicatively.* There are at most {lean}`n` values of {lean}`v` in
+$`[v(a), 1)` exactly when $`v t^n \le v a` for every $`t : K` with $`v(t) < 1`. -/
 theorem encard_range_inter_Ico_le_iff :
     (Set.range v ∩ Set.Ico (v a) 1).encard ≤ n ↔ ∀ t, v t < 1 → v t ^ n ≤ v a := by
   constructor

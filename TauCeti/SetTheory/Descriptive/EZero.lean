@@ -15,64 +15,71 @@ import TauCeti.SetTheory.Descriptive.GenericErgodicity
 import TauCeti.Topology.Baire.KuratowskiUlam
 import TauCeti.Topology.Baire.Perfect
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The equivalence relation `E₀`
+# The equivalence relation $`E_0`
 
-`E₀` is eventual equality on Cantor space `ℕ → Bool`: two sequences are `E₀`-equivalent when they
-agree from some index on, that is, when they differ at only finitely many coordinates. It is
-Mathlib's germ relation `Filter.germSetoid atTop Bool`, so its quotient is the type of germs
-`Filter.Germ atTop Bool`.
+$`E_0` is eventual equality on Cantor space {lean}`ℕ → Bool`: two sequences are $`E_0`-equivalent
+when they agree from some index on, that is, when they differ at only finitely many coordinates. It
+is Mathlib's germ relation {name}`Filter.germSetoid` along {name}`Filter.atTop` on {name}`Bool`, so
+its quotient is the type of germs {name}`Filter.Germ` along {name}`Filter.atTop` with values in
+{name}`Bool`.
 
-`E₀` is the basic example of a Borel equivalence relation that is not smooth: its classes cannot
-be separated by countably many invariant Borel sets. This file proves the facts about `E₀` that
+$`E_0` is the basic example of a Borel equivalence relation that is not smooth: its classes cannot
+be separated by countably many invariant Borel sets. This file proves the facts about $`E_0` that
 make this so and that Borel reducibility arguments use:
 
-* the graph of `E₀` is Fσ (its complement is Gδ), hence Borel, every class is countable and
+* the graph of $`E_0` is Fσ (its complement is Gδ), hence Borel, every class is countable and
   dense, and the graph is meagre in the square;
-* **generic ergodicity**: an `E₀`-invariant set with the Baire property is meagre or comeagre. If
-  such a set is comeagre in the cylinder of a word `s ++ [b]`, the coordinate flip at `s.length`,
-  which changes a point only at one coordinate and so preserves the set, shows that it is comeagre
-  in the cylinder of `s ++ [!b]`, hence in the cylinder of `s`. Shortening the word one letter at
-  a time, it is comeagre;
-* the quotient `Quotient E₀`, with Mathlib's quotient σ-algebra, is not countably separated:
-  countably many invariant Borel sets are, by generic ergodicity, simultaneously constant on one
-  comeagre set, which then lies in a single class, while classes are countable, hence meagre.
-  So `E₀` is not smooth, and neither is any equivalence relation to which `E₀` is Borel reducible;
-* the continuous map `x ↦ (n ↦ x (Nat.unpair n).1)` repeats each coordinate infinitely often, so
-  it sends distinct points to `E₀`-inequivalent points; hence `E₀` has continuum many classes,
-  and equality on Cantor space is Borel reducible to `E₀`. As `E₀` is not smooth, it lies strictly
-  above equality on Cantor space in the Borel reducibility order.
+* *generic ergodicity*: an $`E_0`-invariant set with the Baire property is meagre or comeagre. If
+  such a set is comeagre in the cylinder of a word $`s ++ [b]`, the coordinate flip at
+  {name}`List.length` of $`s`, which changes a point only at one coordinate and so preserves the
+  set, shows that it is comeagre in the cylinder of {forward_lean}`s ++ [!b]`, hence in the cylinder
+  of $`s`. Shortening the word one letter at a time, it is comeagre;
+* the quotient {forward_lean}`Quotient E₀`, with Mathlib's quotient σ-algebra, is not countably
+  separated: countably many invariant Borel sets are, by generic ergodicity, simultaneously constant
+  on one comeagre set, which then lies in a single class, while classes are countable, hence meagre.
+  So $`E_0` is not smooth, and neither is any equivalence relation to which $`E_0` is Borel
+  reducible;
+* the continuous map {lean}`fun (x : ℕ → Bool) ↦ fun (n : ℕ) ↦ x (Nat.unpair n).1` repeats each
+  coordinate infinitely often, so it sends distinct points to $`E_0`-inequivalent points; hence
+  $`E_0` has continuum many classes, and equality on Cantor space is Borel reducible to $`E_0`. As
+  $`E_0` is not smooth, it lies strictly above equality on Cantor space in the Borel reducibility
+  order.
 
 ## Main definitions
 
-* `TauCeti.eZero`: eventual equality on `ℕ → Bool`.
+* {forward}`TauCeti.eZero`: eventual equality on {lean}`ℕ → Bool`.
 
 ## Main results
 
-* `TauCeti.measurableSet_eZero`: the graph of `E₀` is Borel.
-* `TauCeti.countable_setOf_eZero`, `TauCeti.dense_setOf_eZero`: every class is countable and
-  dense.
-* `TauCeti.isMeagre_eZero`: the graph of `E₀` is meagre in the square.
-* `TauCeti.isMeagre_or_mem_residual_of_eZero_invariant`: generic ergodicity of `E₀`.
-* `TauCeti.not_countablySeparated_quotient_eZero`: no countable family of invariant Borel sets
-  separates the classes of `E₀`.
-* `TauCeti.not_isSmooth_eZero`: `E₀` is not smooth, and
-  `TauCeti.not_isSmooth_of_borelReducible_eZero`: nor is any relation above it.
-* `TauCeti.borelReducible_setOf_eZero_diagonal` and
-  `TauCeti.not_forall_borelReducible_of_borelReducible_setOf`: the graph of `E₀` is Borel reducible
-  to the diagonal of Cantor space, so Borel reducibility of graphs does not give Borel
+* {forward}`TauCeti.measurableSet_eZero`: the graph of $`E_0` is Borel.
+* {forward}`TauCeti.countable_setOf_eZero`, {forward}`TauCeti.dense_setOf_eZero`: every class is
+  countable and dense.
+* {forward}`TauCeti.isMeagre_eZero`: the graph of $`E_0` is meagre in the square.
+* {forward}`TauCeti.isMeagre_or_mem_residual_of_eZero_invariant`: generic ergodicity of $`E_0`.
+* {forward}`TauCeti.not_countablySeparated_quotient_eZero`: no countable family of invariant Borel
+  sets separates the classes of $`E_0`.
+* {forward}`TauCeti.not_isSmooth_eZero`: $`E_0` is not smooth, and
+  {forward}`TauCeti.not_isSmooth_of_borelReducible_eZero`: nor is any relation above it.
+* {forward}`TauCeti.borelReducible_setOf_eZero_diagonal` and
+  {forward}`TauCeti.not_forall_borelReducible_of_borelReducible_setOf`: the graph of $`E_0` is Borel
+  reducible to the diagonal of Cantor space, so Borel reducibility of graphs does not give Borel
   reducibility of the relations.
-* `TauCeti.hasCantorAntichainOn_eZero` and `TauCeti.mk_quotient_eZero`: a continuous Cantor
-  antichain, and continuum many classes.
-* `TauCeti.borelReducible_bot_eZero`: equality on Cantor space is Borel reducible to `E₀`.
+* {forward}`TauCeti.hasCantorAntichainOn_eZero` and {forward}`TauCeti.mk_quotient_eZero`: a
+  continuous Cantor antichain, and continuum many classes.
+* {forward}`TauCeti.borelReducible_bot_eZero`: equality on Cantor space is Borel reducible to
+  $`E_0`.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
-  Springer, 1995, Section 8.F (generic ergodicity of `E₀`).
-* S. Gao, *Invariant Descriptive Set Theory*, Chapman & Hall/CRC, 2009, Section 6.1
-  (`E₀` is not smooth).
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
+  Springer, 1995, Section 8.F (generic ergodicity of $`E_0`).
+* S. Gao, _Invariant Descriptive Set Theory_, Chapman & Hall/CRC, 2009, Section 6.1
+  ($`E_0` is not smooth).
 -/
 
 public section
@@ -81,22 +88,22 @@ open Cardinal Filter Set Topology PiNat
 
 namespace TauCeti
 
-/-- **Eventual equality** `E₀` on Cantor space: `x` and `y` are equivalent when `x n = y n` for
-all sufficiently large `n`. It is Mathlib's germ relation along `atTop`. -/
+/-- *Eventual equality* $`E_0` on Cantor space: $`x` and $`y` are equivalent when $`x(n) = y(n)` for
+all sufficiently large $`n`. It is Mathlib's germ relation along {name}`atTop`. -/
 def eZero : Setoid (ℕ → Bool) :=
   Filter.germSetoid atTop Bool
 
 variable {x y : ℕ → Bool} {B : Set (ℕ → Bool)}
 
-/-- Two points are `E₀`-equivalent iff they agree at all sufficiently large coordinates. -/
+/-- Two points are $`E_0`-equivalent iff they agree at all sufficiently large coordinates. -/
 theorem eZero_iff : eZero x y ↔ ∀ᶠ n in atTop, x n = y n :=
   Iff.rfl
 
-/-- On `ℕ`, eventually along `atTop` is eventually along the cofinite filter. -/
+/-- On $`\mathbb{N}`, eventually along {name}`atTop` is eventually along the cofinite filter. -/
 theorem eZero_iff_cofinite : eZero x y ↔ ∀ᶠ n in cofinite, x n = y n := by
   rw [eZero_iff, Nat.cofinite_eq_atTop]
 
-/-- Two points are `E₀`-equivalent iff they differ at only finitely many coordinates. -/
+/-- Two points are $`E_0`-equivalent iff they differ at only finitely many coordinates. -/
 theorem eZero_iff_finite : eZero x y ↔ {n | x n ≠ y n}.Finite := by
   rw [eZero_iff_cofinite, eventually_cofinite]
 
@@ -104,9 +111,9 @@ theorem eZero_iff_finite : eZero x y ↔ {n | x n ≠ y n}.Finite := by
 theorem eZero_flipAt (n : ℕ) (x : ℕ → Bool) : eZero (flipAt n x) x :=
   eZero_iff.2 <| (eventually_gt_atTop n).mono fun _ hm => by simp [hm.ne']
 
-/-! ### Borelness and the classes of `E₀` -/
+/-! ### Borelness and the classes of $`E_0` -/
 
-/-- The graph of `E₀` is Fσ, expressed as a Gδ complement: agreement from any fixed index
+/-- The graph of $`E_0` is Fσ, expressed as a Gδ complement: agreement from any fixed index
 on is a closed condition. -/
 theorem isGδ_compl_eZero :
     IsGδ {p : (ℕ → Bool) × (ℕ → Bool) | eZero p.1 p.2}ᶜ := by
@@ -115,21 +122,21 @@ theorem isGδ_compl_eZero :
     isClosed_eq ((continuous_apply n).comp continuous_fst)
       ((continuous_apply n).comp continuous_snd)).isOpen_compl.isGδ
 
-/-- The graph of `E₀` is Borel. -/
+/-- The graph of $`E_0` is Borel. -/
 theorem measurableSet_eZero :
     MeasurableSet {p : (ℕ → Bool) × (ℕ → Bool) | eZero p.1 p.2} := by
   simpa only [compl_compl] using isGδ_compl_eZero.measurableSet.compl
 
-/-- Every class of `E₀` is countable: a point equivalent to `x` is `x` with the coordinates in a
-finite set negated. -/
+/-- Every class of $`E_0` is countable: a point equivalent to {lean}`x` is {lean}`x` with the
+coordinates in a finite set negated. -/
 theorem countable_setOf_eZero (x : ℕ → Bool) : {y | eZero x y}.Countable := by
   refine (countable_range fun s : Finset ℕ => fun n => if n ∈ s then !x n else x n).mono ?_
   intro y hy
   refine ⟨(eZero_iff_finite.1 hy).toFinset, funext fun n => ?_⟩
   by_cases h : x n = y n <;> cases hx : x n <;> cases hy : y n <;> simp_all
 
-/-- Every class of `E₀` is dense: a point `z` is the limit of the points that agree with `z` on
-the first `N` coordinates and with `x` afterwards. -/
+/-- Every class of $`E_0` is dense: a point $`z` is the limit of the points that agree with $`z` on
+the first $`N` coordinates and with {lean}`x` afterwards. -/
 theorem dense_setOf_eZero (x : ℕ → Bool) : Dense {y | eZero x y} := by
   intro z
   refine mem_closure_of_tendsto (f := fun N n => if n < N then z n else x n)
@@ -137,7 +144,7 @@ theorem dense_setOf_eZero (x : ℕ → Bool) : Dense {y | eZero x y} := by
   · exact tendsto_const_nhds.congr' <| (eventually_gt_atTop n).mono fun N hN => by simp [hN]
   · exact eZero_iff.2 <| (eventually_ge_atTop N).mono fun n hn => by simp [not_lt.2 hn]
 
-/-- The graph of `E₀` is meagre in the square: it has the Baire property and its sections, the
+/-- The graph of $`E_0` is meagre in the square: it has the Baire property and its sections, the
 classes, are countable, hence meagre (Kuratowski–Ulam). -/
 theorem isMeagre_eZero : IsMeagre {p : (ℕ → Bool) × (ℕ → Bool) | eZero p.1 p.2} :=
   measurableSet_eZero.baireMeasurableSet.isMeagre_of_forall_isMeagre_curry_left fun x =>
@@ -145,15 +152,15 @@ theorem isMeagre_eZero : IsMeagre {p : (ℕ → Bool) × (ℕ → Bool) | eZero 
 
 /-! ### Generic ergodicity -/
 
-/-- A point equivalent to a point of an `E₀`-invariant set lies in the set. -/
+/-- A point equivalent to a point of an $`E_0`-invariant set lies in the set. -/
 private theorem mem_of_eZero_invariant
     (hinv : Quotient.mk eZero ⁻¹' (Quotient.mk eZero '' B) = B) (hx : x ∈ B) (h : eZero x y) :
     y ∈ B :=
   hinv ▸ ⟨x, hx, Quotient.sound h⟩
 
-/-- If an `E₀`-invariant set is comeagre in the cylinder of `s ++ [b]`, it is comeagre in the
-cylinder of `s`: the coordinate flip at `s.length` carries the other half of the cylinder of `s`
-onto the cylinder of `s ++ [b]` and preserves the set. -/
+/-- If an $`E_0`-invariant set is comeagre in the cylinder of $`s ++ [b]`, it is comeagre in the
+cylinder of {lean}`s`: the coordinate flip at {lean}`s.length` carries the other half of the
+cylinder of {lean}`s` onto the cylinder of $`s ++ [b]` and preserves the set. -/
 private theorem isMeagre_wordCylinder_diff_of_append
     (hinv : Quotient.mk eZero ⁻¹' (Quotient.mk eZero '' B) = B) (s : List Bool) (b : Bool)
     (h : IsMeagre (wordCylinder (s ++ [b]) \ B)) : IsMeagre (wordCylinder s \ B) := by
@@ -168,7 +175,7 @@ private theorem isMeagre_wordCylinder_diff_of_append
     have := mem_image_of_mem (flipAt s.length) hc
     rwa [image_flipAt_wordCylinder_append_singleton, Bool.not_not] at this
 
-/-- **Generic ergodicity of `E₀`.** An `E₀`-invariant set with the Baire property is meagre or
+/-- *Generic ergodicity of $`E_0`.* An $`E_0`-invariant set with the Baire property is meagre or
 comeagre. -/
 theorem isMeagre_or_mem_residual_of_eZero_invariant (hB : BaireMeasurableSet B)
     (hinv : Quotient.mk eZero ⁻¹' (Quotient.mk eZero '' B) = B) :
@@ -191,9 +198,9 @@ theorem isMeagre_or_mem_residual_of_eZero_invariant (hB : BaireMeasurableSet B)
   | nil => simp [wordCylinder_nil, compl_eq_univ_sdiff]
   | append_singleton s b ih => exact fun h => ih (isMeagre_wordCylinder_diff_of_append hinv s b h)
 
-/-- No countable family of `E₀`-invariant Borel sets separates the classes of `E₀`: the quotient
-`Quotient eZero`, with Mathlib's quotient σ-algebra, is not countably separated. This is the
-non-smoothness of `E₀`. -/
+/-- No countable family of $`E_0`-invariant Borel sets separates the classes of $`E_0`: the quotient
+{lean}`Quotient eZero`, with Mathlib's quotient σ-algebra, is not countably separated. This is the
+non-smoothness of $`E_0`. -/
 theorem not_countablySeparated_quotient_eZero :
     ¬ MeasurableSpace.CountablySeparated (Quotient eZero) :=
   eZero.not_countablySeparated_quotient_of_isMeagre_or_mem_residual
@@ -202,12 +209,12 @@ theorem not_countablySeparated_quotient_eZero :
         (measurableSet_quotient.1 hs).baireMeasurableSet
         (by rw [image_preimage_eq s Quotient.mk_surjective])
 
-/-- **`E₀` is not smooth**: no Borel map into Cantor space has the classes of `E₀` as its
+/-- *$`E_0` is not smooth*: no Borel map into Cantor space has the classes of $`E_0` as its
 fibres. -/
 theorem not_isSmooth_eZero : ¬ eZero.IsSmooth :=
   Setoid.isSmooth_iff_countablySeparated.not.2 not_countablySeparated_quotient_eZero
 
-/-- **The easy half of the Glimm–Effros dichotomy.** An equivalence relation to which `E₀` is
+/-- *The easy half of the Glimm–Effros dichotomy.* An equivalence relation to which $`E_0` is
 Borel reducible is not smooth. -/
 theorem not_isSmooth_of_borelReducible_eZero {X : Type*} [MeasurableSpace X] {E : Setoid X}
     (h : eZero.BorelReducible E) : ¬ E.IsSmooth :=
@@ -215,7 +222,7 @@ theorem not_isSmooth_of_borelReducible_eZero {X : Type*} [MeasurableSpace X] {E 
 
 /-! ### Borel reducibility of the graph -/
 
-/-- The graph of `E₀` is Borel reducible, as a set, to the diagonal of Cantor space. -/
+/-- The graph of $`E_0` is Borel reducible, as a set, to the diagonal of Cantor space. -/
 theorem borelReducible_setOf_eZero_diagonal :
     {p : (ℕ → Bool) × (ℕ → Bool) | eZero p.1 p.2}.BorelReducible (diagonal (ℕ → Bool)) :=
   -- The graph is Borel, and the diagonal contains `(0, 0)` but not `(0, 1)`.
@@ -223,8 +230,8 @@ theorem borelReducible_setOf_eZero_diagonal :
     (y₀ := (fun _ => false, fun _ => true)) (mem_diagonal _)
     fun h => Bool.false_ne_true (congrFun (mem_diagonal_iff.1 h) 0)
 
-/-- **Borel reducibility of graphs does not give Borel reducibility of relations.** The graph of
-`E₀` is Borel reducible to the graph of equality on Cantor space, but `E₀` is not smooth. -/
+/-- *Borel reducibility of graphs does not give Borel reducibility of relations.* The graph of
+$`E_0` is Borel reducible to the graph of equality on Cantor space, but $`E_0` is not smooth. -/
 theorem not_forall_borelReducible_of_borelReducible_setOf :
     ¬ ∀ E F : Setoid (ℕ → Bool), {p : (ℕ → Bool) × (ℕ → Bool) | E p.1 p.2}.BorelReducible
       {p : (ℕ → Bool) × (ℕ → Bool) | F p.1 p.2} → E.BorelReducible F :=
@@ -233,9 +240,9 @@ theorem not_forall_borelReducible_of_borelReducible_setOf :
 
 /-! ### A Cantor antichain -/
 
-/-- `E₀` has a continuous **Cantor antichain**: the map `x ↦ (n ↦ x (Nat.unpair n).1)` repeats
-each coordinate of `x` infinitely often, so distinct points have images that differ at infinitely
-many coordinates. -/
+/-- $`E_0` has a continuous *Cantor antichain*: the map
+{lean}`fun (x : ℕ → Bool) ↦ fun (n : ℕ) ↦ x (Nat.unpair n).1` repeats each coordinate of $`x`
+infinitely often, so distinct points have images that differ at infinitely many coordinates. -/
 theorem hasCantorAntichainOn_eZero : eZero.HasCantorAntichainOn univ := by
   refine Setoid.hasCantorAntichainOn_iff.2 ⟨fun x n => x (Nat.unpair n).1,
     continuous_pi fun _ => continuous_apply _, fun _ => mem_univ _,
@@ -245,12 +252,12 @@ theorem hasCantorAntichainOn_eZero : eZero.HasCantorAntichainOn univ := by
   obtain ⟨k, hk⟩ := (ht.eventually (eZero_iff.1 h)).exists
   simpa using hk
 
-/-- `E₀` has exactly continuum many classes. -/
+/-- $`E_0` has exactly continuum many classes. -/
 theorem mk_quotient_eZero : #(Quotient eZero) = 𝔠 :=
   hasCantorAntichainOn_eZero.mk_quotient_eq_continuum
 
-/-- Equality on Cantor space is Borel reducible to `E₀`, through its Cantor antichain. Since `E₀`
-is not smooth (`TauCeti.not_isSmooth_eZero`), the converse reduction fails. -/
+/-- Equality on Cantor space is Borel reducible to $`E_0`, through its Cantor antichain. Since
+$`E_0` is not smooth ({name}`TauCeti.not_isSmooth_eZero`), the converse reduction fails. -/
 theorem borelReducible_bot_eZero : (⊥ : Setoid (ℕ → Bool)).BorelReducible eZero :=
   hasCantorAntichainOn_eZero.borelReducible_bot
 

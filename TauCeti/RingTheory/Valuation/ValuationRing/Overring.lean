@@ -13,46 +13,51 @@ import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation rings among overrings
 
-An *overring* of a domain `A` with fraction field `K` is a ring between `A` and `K`. This file
-relates the valuation rings among the localizations of `A` at primes to those of its overrings,
+An _overring_ of a domain $`A` with fraction field $`K` is a ring between $`A` and $`K`. This file
+relates the valuation rings among the localizations of $`A` at primes to those of its overrings,
 and to integral closedness of the overrings.
 
-A domain `S` all of whose elements are fractions of a valuation ring `V` mapping to it is a
-valuation ring: of the cross products of two such fractions one divides the other in `V`. So if
-`B` is an overring of `A` and `q` is a prime of `B` lying over `p` in `A`, the localization `B_q`
-is a valuation ring as soon as `A_p` is one, since `A_p` maps to `B_q` and every element of `B_q`
-is a fraction of elements of `A`. When every localization of `A` at a prime is a valuation ring,
-every overring `B` is therefore integrally closed: its localizations at maximal ideals are valuation
-rings.
+A domain $`S` all of whose elements are fractions of a valuation ring $`V` mapping to it is a
+valuation ring: of the cross products of two such fractions one divides the other in $`V`. So if
+$`B` is an overring of $`A` and $`q` is a prime of $`B` lying over $`p` in $`A`, the localization
+$`B_q` is a valuation ring as soon as $`A_p` is one, since $`A_p` maps to $`B_q` and every element
+of $`B_q` is a fraction of elements of $`A`. When every localization of $`A` at a prime is a
+valuation ring, every overring $`B` is therefore integrally closed: its localizations at maximal
+ideals are valuation rings.
 
-Conversely, a local domain `R` all of whose overrings are integrally closed is a valuation ring.
-For `x ∈ K`, the overring `R[x ^ 2]` is integrally closed and contains `x ^ 2`, so it contains `x`:
-`x = q(x ^ 2)` for a polynomial `q` over `R`. Then `x` is a root of `X - q(X ^ 2)`, whose
-coefficient of `X` is `1`, and Kaplansky's criterion
-(`ValuationRing.of_forall_exists_isUnit_coeff_aeval_eq_zero`) applies.
+Conversely, a local domain $`R` all of whose overrings are integrally closed is a valuation ring.
+For $`x \in K`, the overring $`R[x^2]` is integrally closed and contains $`x^2`, so it contains
+$`x`: $`x = q(x^2)` for a polynomial $`q` over $`R`. Then $`x` is a root of $`X - q(X^2)`, whose
+coefficient of $`X` is $`1`, and Kaplansky's criterion
+({name}`ValuationRing.of_forall_exists_isUnit_coeff_aeval_eq_zero`) applies.
 
-The first step is `TauCeti.ValuationRing.of_forall_exists_algebraMap_mul_eq`, which lives with the
-other constructors of valuation rings in `TauCeti.RingTheory.Valuation.ValuationRing.Basic`.
+The first step is {name}`TauCeti.ValuationRing.of_forall_exists_algebraMap_mul_eq`, which lives with
+the other constructors of valuation rings in
+{module}`TauCeti.RingTheory.Valuation.ValuationRing.Basic`.
 
 These are the local steps of the characterization of Prüfer domains as the domains all of whose
 overrings are integrally closed, or Prüfer.
 
 ## Main results
 
-* `Ideal.valuationRing_localizationAtPrime_of_under`: for an overring `B` of `A` and a prime `q`
-  of `B`, if `A` localized at `q ∩ A` is a valuation ring, so is `B` localized at `q`.
-* `TauCeti.isIntegrallyClosed_of_forall_valuationRing_localizationAtPrime`: if every localization
-  of `A` at a prime is a valuation ring, every overring of `A` is integrally closed.
-* `TauCeti.valuationRing_of_forall_isIntegrallyClosed`: a local domain all of whose overrings are
-  integrally closed is a valuation ring.
+* {forward}`Ideal.valuationRing_localizationAtPrime_of_under`: for an overring $`B` of $`A` and a
+  prime $`q` of $`B`, if $`A` localized at $`q \cap A` is a valuation ring, so is $`B` localized at
+  $`q`.
+* {forward}`TauCeti.isIntegrallyClosed_of_forall_valuationRing_localizationAtPrime`: if every
+  localization of $`A` at a prime is a valuation ring, every overring of $`A` is integrally closed.
+* {forward}`TauCeti.valuationRing_of_forall_isIntegrallyClosed`: a local domain all of whose
+  overrings are integrally closed is a valuation ring.
 
 ## References
 
-* F. Gotti, *Ideal theory and Prüfer domains: Prüfer domains II*, lecture notes, MIT,
+* F. Gotti, _Ideal theory and Prüfer domains: Prüfer domains II_, lecture notes, MIT,
   Proposition 4 and Theorem 7.
 -/
 
@@ -62,8 +67,9 @@ open Polynomial
 
 variable {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [Algebra A B]
 
-/-- Let `B` be a domain between `A` and its fraction field `K`, and `q` a prime of `B`. If the
-localization of `A` at `q ∩ A` is a valuation ring, so is the localization of `B` at `q`. -/
+/-- Let {lean}`B` be a domain between {lean}`A` and its fraction field {lean}`K`, and {lean}`q` a
+prime of {lean}`B`. If the localization of {lean}`A` at $`q \cap A` is a valuation ring, so is the
+localization of {lean}`B` at {lean}`q`. -/
 theorem Ideal.valuationRing_localizationAtPrime_of_under [IsDomain B] (q : Ideal B) [q.IsPrime]
     (K : Type*) [Field K] [Algebra A K] [Algebra B K] [IsScalarTower A B K] [IsFractionRing A K]
     [FaithfulSMul B K] [ValuationRing (Localization.AtPrime (q.under A))] :
@@ -102,8 +108,8 @@ theorem Ideal.valuationRing_localizationAtPrime_of_under [IsDomain B] (q : Ideal
 
 namespace TauCeti
 
-/-- If every localization of `A` at a prime is a valuation ring, then every domain `B` between `A`
-and its fraction field `K` is integrally closed. -/
+/-- If every localization of {lean}`A` at a prime is a valuation ring, then every domain {lean}`B`
+between {lean}`A` and its fraction field {lean}`K` is integrally closed. -/
 theorem isIntegrallyClosed_of_forall_valuationRing_localizationAtPrime (K : Type*) [Field K]
     [Algebra A K] [Algebra B K] [IsScalarTower A B K] [IsFractionRing A K] [FaithfulSMul B K]
     (h : ∀ (p : Ideal A) [p.IsPrime], ValuationRing (Localization.AtPrime p)) :
@@ -114,8 +120,8 @@ theorem isIntegrallyClosed_of_forall_valuationRing_localizationAtPrime (K : Type
   have := q.valuationRing_localizationAtPrime_of_under (A := A) K
   infer_instance
 
-/-- A local domain `R` with fraction field `K` all of whose overrings, the subalgebras of `K`, are
-integrally closed is a valuation ring. -/
+/-- A local domain {lean}`R` with fraction field {lean}`K` all of whose overrings, the subalgebras
+of {lean}`K`, are integrally closed is a valuation ring. -/
 theorem valuationRing_of_forall_isIntegrallyClosed {R K : Type*} [CommRing R] [IsDomain R]
     [IsLocalRing R] [Field K] [Algebra R K] [IsFractionRing R K]
     (h : ∀ T : Subalgebra R K, IsIntegrallyClosed T) : ValuationRing R := by

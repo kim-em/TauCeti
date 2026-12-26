@@ -8,37 +8,44 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.SpecialFunctions.Integrals.TruncatedParabola
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodges–Lehmann bound
 
-Let `f` be a probability density on `ℝ` with finite variance `σ²` and `∫ f² < ∞`. Then
-`12 σ² (∫ f²)² ≥ 108 / 125`. When `f` is symmetric about the null value and the usual regularity
-conditions hold, the left side is the asymptotic relative efficiency of the Wilcoxon signed-rank
-test with respect to the one-sample `t` test, for shifts of `f`; so the Wilcoxon test never loses
-more than `13.6 %` in efficiency. That statistical interpretation is not formalized here.
+Let $`f` be a probability density on $`\mathbb{R}` with finite variance $`\sigma^2` and
+$`\int f^2 < \infty`. Then $`12 \sigma^2 (\int f^2)^2 \ge 108 / 125`. When $`f` is symmetric about
+the null value and the usual regularity conditions hold, the left side is the asymptotic relative
+efficiency of the Wilcoxon signed-rank test with respect to the one-sample $`t` test, for shifts of
+$`f`; so the Wilcoxon test never loses more than $`13.6\,\%` in efficiency. That statistical
+interpretation is not formalized here.
 
 The bound is attained by the parabolic, or Epanechnikov, densities
-`x ↦ 3 / (4 a³) (a² - (x - m)²)⁺`.
+$`x \mapsto 3 / (4 a^3) (a^2 - (x - m)^2)^+`.
 
-The proof writes `p` for the parabolic density with the mean `m` of `f` and half-width `a`, and
-integrates the pointwise inequality `2 f(x) · 3 / (4 a³) (a² - (x - m)²) ≤ f(x)² + p(x)²`. This
-gives `9 / (10 a) ≤ ∫ f² + 3 / (2 a³) σ²` for every `a > 0`. Letting `a` be small shows that
-`σ² > 0`, and the choice `a² = 5 σ²` gives the bound.
+The proof writes $`p` for the parabolic density with the mean $`m` of $`f` and half-width $`a`, and
+integrates the pointwise inequality
+$`2 f(x) \cdot 3 / (4 a^3) (a^2 - (x - m)^2) \le f(x)^2 + p(x)^2`. This gives
+$`9 / (10 a) \le \int f^2 + 3 / (2 a^3) \sigma^2` for every $`a > 0`. Letting $`a` be small shows
+that $`\sigma^2 > 0`, and the choice $`a^2 = 5 \sigma^2` gives the bound.
 
-The variance is written as `∫ x² f - (∫ x f)²`, with two separate integrals over `ℝ`.
+The variance is written as $`\int x^2 f - (\int x f)^2`, with two separate integrals over
+$`\mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.le_twelve_mul_variance_mul_sq_integral_sq`: the Hodges–Lehmann bound.
-* `TauCeti.integral_parabola_eq_one`: the parabolic densities have integral `1`.
-* `TauCeti.twelve_mul_variance_mul_sq_integral_sq_parabola`: equality for parabolic densities.
+* {forward}`TauCeti.le_twelve_mul_variance_mul_sq_integral_sq`: the Hodges–Lehmann bound.
+* {forward}`TauCeti.integral_parabola_eq_one`: the parabolic densities have integral $`1`.
+* {forward}`TauCeti.twelve_mul_variance_mul_sq_integral_sq_parabola`: equality for parabolic
+  densities.
 
 ## References
 
 * J. L. Hodges and E. L. Lehmann, "The efficiency of some nonparametric competitors of the
-  `t`-test", *Annals of Mathematical Statistics* 27 (1956), 324–335.
-* E. L. Lehmann, *Elements of Large-Sample Theory*, Springer, 1999, (3.4.17), p. 176.
+  $`t`-test", _Annals of Mathematical Statistics_ 27 (1956), 324–335.
+* E. L. Lehmann, _Elements of Large-Sample Theory_, Springer, 1999, (3.4.17), p. 176.
 -/
 
 public section
@@ -47,8 +54,8 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The Hodges–Lehmann bound before optimization: comparison of a density `f` with the parabolic
-density of the same mean and half-width `a`. -/
+/-- The Hodges–Lehmann bound before optimization: comparison of a density {lean}`f` with the
+parabolic density of the same mean and half-width {lean}`a`. -/
 private theorem nine_div_ten_mul_le {f : ℝ → ℝ} (hf0 : 0 ≤ᵐ[volume] f)
     (hint : ∫ x, f x = 1) (h2 : Integrable (fun x ↦ x ^ 2 * f x))
     (hf2 : Integrable (fun x ↦ f x ^ 2)) {a : ℝ} (ha : 0 < a) :
@@ -85,9 +92,9 @@ private theorem nine_div_ten_mul_le {f : ℝ → ℝ} (hf0 : 0 ≤ᵐ[volume] f)
   rw [h3, h4]
   linarith
 
-/-- **The Hodges–Lehmann bound.** For a probability density `f` on `ℝ` with finite variance `σ²`
-and with `f²` integrable, `12 σ² (∫ f²)² ≥ 108 / 125`. Measurability of `f` follows from the
-hypothesis `∫ f = 1`. -/
+/-- *The Hodges–Lehmann bound.* For a probability density {lean}`f` on $`\mathbb{R}` with finite
+variance $`\sigma^2` and with $`f^2` integrable, $`12 \sigma^2 (\int f^2)^2 \ge 108 / 125`.
+Measurability of {lean}`f` follows from the hypothesis $`\int f = 1`. -/
 theorem le_twelve_mul_variance_mul_sq_integral_sq {f : ℝ → ℝ} (hf0 : 0 ≤ᵐ[volume] f)
     (hint : ∫ x, f x = 1) (h2 : Integrable (fun x ↦ x ^ 2 * f x))
     (hf2 : Integrable (fun x ↦ f x ^ 2)) :
@@ -118,8 +125,8 @@ theorem le_twelve_mul_variance_mul_sq_integral_sq {f : ℝ → ℝ} (hf0 : 0 ≤
         rw [div_pow, mul_pow, ha2]; field_simp; norm_num
     _ ≤ 12 * V * I ^ 2 := by gcongr
 
-/-- The parabolic density `f(x) = 3 / (4 a³) (a² - (x - m)²)⁺` with centre `m` and half-width
-`a > 0` has integral `1`. -/
+/-- The parabolic density $`f(x) = 3 / (4 a^3) (a^2 - (x - m)^2)^+` with centre {lean}`m` and
+half-width $`a > 0` has integral $`1`. -/
 theorem integral_parabola_eq_one (m : ℝ) {a : ℝ} (ha : 0 < a) {f : ℝ → ℝ}
     (hf : f = fun x ↦ 3 / (4 * a ^ 3) * max (a ^ 2 - (x - m) ^ 2) 0) :
     ∫ x, f x = 1 := by
@@ -129,9 +136,9 @@ theorem integral_parabola_eq_one (m : ℝ) {a : ℝ} (ha : 0 < a) {f : ℝ → �
   field_simp
   norm_num
 
-/-- **Equality in the Hodges–Lehmann bound.** The parabolic density with centre `m` and
-half-width `a > 0`, `f(x) = 3 / (4 a³) (a² - (x - m)²)⁺`, has a variance `σ²` with
-`12 σ² (∫ f²)² = 108 / 125`. -/
+/-- *Equality in the Hodges–Lehmann bound.* The parabolic density with centre {lean}`m` and
+half-width $`a > 0`, $`f(x) = 3 / (4 a^3) (a^2 - (x - m)^2)^+`, has a variance $`\sigma^2` with
+$`12 \sigma^2 (\int f^2)^2 = 108 / 125`. -/
 theorem twelve_mul_variance_mul_sq_integral_sq_parabola (m : ℝ) {a : ℝ} (ha : 0 < a)
     {f : ℝ → ℝ} (hf : f = fun x ↦ 3 / (4 * a ^ 3) * max (a ^ 2 - (x - m) ^ 2) 0) :
     12 * ((∫ x, x ^ 2 * f x) - (∫ x, x * f x) ^ 2) * (∫ x, f x ^ 2) ^ 2 = 108 / 125 := by

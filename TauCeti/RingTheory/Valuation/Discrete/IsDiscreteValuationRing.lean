@@ -9,45 +9,49 @@ public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 public import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 import TauCeti.Algebra.GroupWithZero.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation of a discrete valuation ring on its own elements
 
-Let `R` be a discrete valuation ring with fraction field `K`, and let `v` be the valuation on `K`
-attached to the maximal ideal of `R` (`IsDiscreteValuationRing.maximalIdeal`). Mathlib's
-`IsDedekindDomain.HeightOneSpectrum.valuation_lt_one_iff_mem` reads `v r < 1`, for `r : R`, as
-membership in the ideal underlying that height-one prime. This file restates it with the local
-ring's maximal ideal, and with divisibility by a uniformiser. On `R` itself, the `𝔪`-adic
-valuation `intValuation` compares elements by divisibility and vanishes only at `0`.
+Let $`R` be a discrete valuation ring with fraction field $`K`, and let $`v` be the valuation on
+$`K` attached to the maximal ideal of $`R` ({name}`IsDiscreteValuationRing.maximalIdeal`). Mathlib's
+{name}`IsDedekindDomain.HeightOneSpectrum.valuation_lt_one_iff_mem` reads $`v(r) < 1`, for $`r : R`,
+as membership in the ideal underlying that height-one prime. This file restates it with the local
+ring's maximal ideal, and with divisibility by a uniformiser. On $`R` itself, the
+$`\mathfrak{m}`-adic valuation {name}`IsDedekindDomain.HeightOneSpectrum.intValuation` compares
+elements by divisibility and vanishes only at $`0`.
 
-It also compares the valuation of a discrete valuation ring `S` with that of a valued field `K`
-whose valuation ring maps to `S` through a local homomorphism: the valuation of `S`, restricted
-along `K → Frac(S)`, is equivalent to the valuation of `K`.
+It also compares the valuation of a discrete valuation ring $`S` with that of a valued field $`K`
+whose valuation ring maps to $`S` through a local homomorphism: the valuation of $`S`, restricted
+along $`K \to \operatorname{Frac}(S)`, is equivalent to the valuation of $`K`.
 
 Finally, the valuation ring of a surjective valuation from a field into a linearly ordered
 commutative group with zero is a discrete valuation ring once the units of the target form a
-nontrivial cyclic group, as for a normalized `ℤᵐ⁰`-valuation.
+nontrivial cyclic group, as for a normalized $`\mathbb{Z}^{m0}`-valuation.
 
 ## Main results
 
-* `TauCeti.IsDiscreteValuationRing.valuation_algebraMap_lt_one_iff_mem`: `v r < 1` exactly when
-  `r` lies in the maximal ideal.
-* `TauCeti.IsDiscreteValuationRing.intValuation_le_intValuation_iff_dvd`: on `R`, the `𝔪`-adic
-  valuation satisfies `v x ≤ v y` exactly when `y ∣ x`.
-* `IsDedekindDomain.HeightOneSpectrum.supp_intValuation`: the adic valuation of a height-one
-  prime of a Dedekind domain has zero support.
-* `Irreducible.valuation_algebraMap_lt_one_iff_dvd` and
-  `Irreducible.valuation_algebraMap_eq_one_iff_not_dvd`: for a uniformiser `ϖ`, `v r < 1` exactly
-  when `ϖ ∣ r`, and `v r = 1` exactly when `ϖ ∤ r`.
-* `TauCeti.isEquiv_comap_valuation_maximalIdeal_of_isLocalHom`: a discrete valuation ring
-  dominating the valuation ring of `K` restricts to the valuation class of `K`.
-* `Valuation.valuationSubring_isDiscreteValuationRing_of_surjective`: for a surjective valuation
-  from a field into a linearly ordered commutative group with zero `Γ₀` with `Γ₀ˣ` nontrivial and
-  cyclic, the valuation ring is a discrete valuation ring.
-* `ValuationSubring.ne_top_of_isDiscreteValuationRing_comap`: a valuation subring whose pullback
-  along a ring homomorphism of fields is a discrete valuation ring is proper.
-* `Valuation.irreducible_iff_isUniformizer`: for a rank-one discrete valuation on a field, the
-  irreducible elements of its valuation ring are its uniformisers.
+* {forward}`TauCeti.IsDiscreteValuationRing.valuation_algebraMap_lt_one_iff_mem`: $`v(r) < 1`
+  exactly when $`r` lies in the maximal ideal.
+* {forward}`TauCeti.IsDiscreteValuationRing.intValuation_le_intValuation_iff_dvd`: on $`R`, the
+  $`\mathfrak{m}`-adic valuation satisfies $`v x \le v y` exactly when $`y \mid x`.
+* {forward}`IsDedekindDomain.HeightOneSpectrum.supp_intValuation`: the adic valuation of a
+  height-one prime of a Dedekind domain has zero support.
+* {forward}`Irreducible.valuation_algebraMap_lt_one_iff_dvd` and
+  {forward}`Irreducible.valuation_algebraMap_eq_one_iff_not_dvd`: for a uniformiser $`\varpi`,
+  $`v(r) < 1` exactly when $`\varpi \mid r`, and $`v(r) = 1` exactly when $`\varpi \nmid r`.
+* {forward}`TauCeti.isEquiv_comap_valuation_maximalIdeal_of_isLocalHom`: a discrete valuation ring
+  dominating the valuation ring of $`K` restricts to the valuation class of $`K`.
+* {forward}`Valuation.valuationSubring_isDiscreteValuationRing_of_surjective`: for a surjective
+  valuation from a field into a linearly ordered commutative group with zero $`\Gamma_0` with
+  $`\Gamma_0^x` nontrivial and cyclic, the valuation ring is a discrete valuation ring.
+* {forward}`ValuationSubring.ne_top_of_isDiscreteValuationRing_comap`: a valuation subring whose
+  pullback along a ring homomorphism of fields is a discrete valuation ring is proper.
+* {forward}`Valuation.irreducible_iff_isUniformizer`: for a rank-one discrete valuation on a field,
+  the irreducible elements of its valuation ring are its uniformisers.
 -/
 
 public section
@@ -74,8 +78,8 @@ theorem valuation_algebraMap_lt_one_iff_mem (r : R) :
   -- `(maximalIdeal R).asIdeal` is by definition `IsLocalRing.maximalIdeal R`
   valuation_lt_one_iff_mem _ r
 
-/-- **The `𝔪`-adic valuation of a discrete valuation ring compares elements by divisibility**:
-`v x ≤ v y` exactly when `y ∣ x`. -/
+/-- *The $`\mathfrak{m}`-adic valuation of a discrete valuation ring compares elements by
+divisibility*: $`v x \le v y` exactly when $`y \mid x`. -/
 @[simp]
 theorem intValuation_le_intValuation_iff_dvd (x y : R) :
     (_root_.IsDiscreteValuationRing.maximalIdeal R).intValuation x ≤
@@ -91,7 +95,7 @@ end TauCeti.IsDiscreteValuationRing
 
 namespace IsDedekindDomain.HeightOneSpectrum
 
-/-- The adic valuation of a height-one prime of a Dedekind domain vanishes only at `0`. -/
+/-- The adic valuation of a height-one prime of a Dedekind domain vanishes only at $`0`. -/
 @[simp]
 theorem supp_intValuation {A : Type*} [CommRing A] [IsDedekindDomain A]
     (v : HeightOneSpectrum A) : v.intValuation.supp = ⊥ := by
@@ -128,9 +132,9 @@ variable {K : Type*} [Field K] [ValuativeRel K] {M : Type*} [Field M] [Algebra K
   [IsFractionRing S M] [Algebra (ValuativeRel.valuation K).integer S]
   [IsLocalHom (algebraMap (ValuativeRel.valuation K).integer S)]
 
-/-- The valuation of a discrete valuation ring `S` with fraction field `M`, dominating the
-valuation ring of `K`, restricts to the valuation class of `K`: an element of `K` is integral at
-`S` exactly when it lies in the valuation ring of `K`. -/
+/-- The valuation of a discrete valuation ring {lean}`S` with fraction field {lean}`M`, dominating
+the valuation ring of {lean}`K`, restricts to the valuation class of {lean}`K`: an element of
+{lean}`K` is integral at {lean}`S` exactly when it lies in the valuation ring of {lean}`K`. -/
 theorem isEquiv_comap_valuation_maximalIdeal_of_isLocalHom
     (h : (algebraMap S M).comp (algebraMap (ValuativeRel.valuation K).integer S) =
       (algebraMap K M).comp (algebraMap (ValuativeRel.valuation K).integer K)) :
@@ -156,7 +160,7 @@ namespace Valuation
 
 variable {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- The valuation ring of a surjective valuation is a discrete valuation ring once `Γ₀ˣ` is
+/-- The valuation ring of a surjective valuation is a discrete valuation ring once $`\Gamma_0^x` is
 nontrivial and cyclic. -/
 theorem valuationSubring_isDiscreteValuationRing_of_surjective [IsCyclic Γ₀ˣ] [Nontrivial Γ₀ˣ]
     (v : Valuation K Γ₀) (hv : Function.Surjective v) :
@@ -164,9 +168,9 @@ theorem valuationSubring_isDiscreteValuationRing_of_surjective [IsCyclic Γ₀ˣ
   have := v.nontrivial_valueGroup_of_surjective hv
   valuationSubring_isDiscreteValuationRing v
 
-/-- **Uniformisers are the irreducible elements.** For a rank-one discrete valuation `v` on a
-field, an element of the valuation ring of `v` is irreducible exactly when it is a uniformiser
-of `v`. -/
+/-- *Uniformisers are the irreducible elements.* For a rank-one discrete valuation {lean}`v` on a
+field, an element of the valuation ring of {lean}`v` is irreducible exactly when it is a uniformiser
+of {lean}`v`. -/
 theorem irreducible_iff_isUniformizer (v : Valuation K Γ₀) [v.IsRankOneDiscrete]
     (π : v.valuationSubring) : Irreducible π ↔ v.IsUniformizer (π : K) :=
   ⟨fun h ↦ isUniformizer_of_maximalIdeal_eq_span v h.maximalIdeal_eq,
@@ -181,10 +185,10 @@ theorem ne_top_of_isDiscreteValuationRing {K : Type*} [Field K] {V : ValuationSu
     [IsDiscreteValuationRing V] : V ≠ ⊤ :=
   fun h ↦ IsDiscreteValuationRing.not_isField V (h ▸ Field.toIsField (⊤ : ValuationSubring K))
 
-/-- **A valuation subring whose restriction is a discrete valuation ring is proper.** If the
-pullback of `A` along a ring homomorphism `f : K →+* Ω` of fields is a discrete valuation ring,
-then `A` is not all of `Ω`. This applies to the place of a henselian local field datum
-(`TauCeti.IsLocalGaloisGroup`). -/
+/-- *A valuation subring whose restriction is a discrete valuation ring is proper.* If the pullback
+of {lean}`A` along a ring homomorphism {lean}`f : K →+* Ω` of fields is a discrete valuation ring,
+then {lean}`A` is not all of {lean}`Ω`. This applies to the place of a henselian local field datum
+({name (scope := "TauCeti.FieldTheory.Galois.IsLocalGaloisGroup")}`TauCeti.IsLocalGaloisGroup`). -/
 theorem ne_top_of_isDiscreteValuationRing_comap {K Ω : Type*} [Field K] [Field Ω] (f : K →+* Ω)
     {A : ValuationSubring Ω} [IsDiscreteValuationRing (A.comap f)] : A ≠ ⊤ := by
   rintro rfl

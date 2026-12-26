@@ -6,43 +6,48 @@ Authors: Claude
 module
 
 public import Mathlib.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbiased and minimum variance unbiased estimators
 
-For a family of measures `P : Θ → Measure X` and a real function `g` of the parameter, an
-estimator `δ : X → ℝ` is unbiased for `g` if it is measurable and, under every `P θ`, integrable
-with mean `g θ`. Unbiased estimators of `g₁` and `g₂` add to an unbiased estimator of `g₁ + g₂`,
-and scale with `g`.
+For a family of measures $`P : \Theta \to \operatorname{Measure}(X)` and a real function $`g` of the
+parameter, an estimator $`\delta : X \to \mathbb{R}` is unbiased for $`g` if it is measurable and,
+under every $`P \theta`, integrable with mean $`g \theta`. Unbiased estimators of $`g_1` and $`g_2`
+add to an unbiased estimator of $`g_1 + g_2`, and scale with $`g`.
 
-A square-integrable unbiased estimator `W` of `g` is a uniformly minimum variance unbiased
-(UMVU) estimator if at every parameter its variance is at most that of every square-integrable
-unbiased estimator of `g`. For finite measures, `W` is UMVU if and only if it is uncorrelated,
-under every `P θ`, with every square-integrable unbiased estimator of zero: perturbing `W` by
-`a U` for such a `U` changes the variance by `2 a cov[W, U] + a² Var[U]`, which is nonnegative
-for all real `a` exactly when the covariance vanishes. Two UMVU estimators of the same `g` agree
-`P θ`-almost everywhere, since their difference is an unbiased estimator of zero that is
-uncorrelated with both of them and so has variance zero.
+A square-integrable unbiased estimator $`W` of $`g` is a uniformly minimum variance unbiased (UMVU)
+estimator if at every parameter its variance is at most that of every square-integrable unbiased
+estimator of $`g`. For finite measures, $`W` is UMVU if and only if it is uncorrelated, under every
+$`P \theta`, with every square-integrable unbiased estimator of zero: perturbing $`W` by $`a U` for
+such a $`U` changes the variance by $`2 a \operatorname{cov}[W, U] + a^2 \operatorname{Var}[U]`,
+which is nonnegative for all real $`a` exactly when the covariance vanishes. Two UMVU estimators of
+the same $`g` agree $`P \theta`-almost everywhere, since their difference is an unbiased estimator
+of zero that is uncorrelated with both of them and so has variance zero.
 
 ## Main definitions
 
-* `TauCeti.IsUnbiasedEstimator P δ g`: `δ` is an unbiased estimator of `g`.
-* `TauCeti.IsMinimumVarianceUnbiasedEstimator P W g`: `W` is a UMVU estimator of `g`.
+* {forward}`TauCeti.IsUnbiasedEstimator` applied to $`P`, $`δ` and $`g`: $`\delta` is an unbiased
+  estimator of $`g`.
+* {forward}`TauCeti.IsMinimumVarianceUnbiasedEstimator` applied to $`P`, $`W` and $`g`: $`W` is a
+  UMVU estimator of $`g`.
 
 ## Main results
 
-* `TauCeti.isMinimumVarianceUnbiasedEstimator_iff_covariance_eq_zero`: the covariance
+* {forward}`TauCeti.isMinimumVarianceUnbiasedEstimator_iff_covariance_eq_zero`: the covariance
   characterization of UMVU estimators.
-* `TauCeti.IsMinimumVarianceUnbiasedEstimator.ae_eq`: two UMVU estimators of the same function of
-  the parameter agree almost everywhere.
+* {forward}`TauCeti.IsMinimumVarianceUnbiasedEstimator.ae_eq`: two UMVU estimators of the same
+  function of the parameter agree almost everywhere.
 
 The definitions and the covariance characterization are adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), files `CKSD/Inference/Basic.lean`,
-`CKSD/Inference/Model.lean` and `CKSD/Inference/Estimation.lean`.
+({url}`https://github.com/bjbraams/lean-CKSD`), files CKSD/Inference/Basic.lean,
+CKSD/Inference/Model.lean and CKSD/Inference/Estimation.lean.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Definition 5.4 and Theorem 5.9.
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Definition 5.4 and Theorem 5.9.
 -/
 
 public section
@@ -56,8 +61,8 @@ namespace TauCeti
 variable {Θ X : Type*} [MeasurableSpace X] {P : Θ → Measure X} {δ δ₁ δ₂ W W' : X → ℝ}
   {g g₁ g₂ : Θ → ℝ}
 
-/-- `δ` is an unbiased estimator of `g`: it is measurable and, under every `P θ`, integrable with
-mean `g θ`. -/
+/-- {lean}`δ` is an unbiased estimator of {lean}`g`: it is measurable and, under every $`P \theta`,
+integrable with mean $`g \theta`. -/
 def IsUnbiasedEstimator (P : Θ → Measure X) (δ : X → ℝ) (g : Θ → ℝ) : Prop :=
   Measurable δ ∧ ∀ θ, Integrable δ (P θ) ∧ ∫ x, δ x ∂P θ = g θ
 
@@ -76,28 +81,31 @@ theorem mk (hδ : Measurable δ) (hint : ∀ θ, Integrable δ (P θ))
 /-- An unbiased estimator is measurable. -/
 theorem measurable (h : IsUnbiasedEstimator P δ g) : Measurable δ := h.1
 
-/-- An unbiased estimator is integrable under every `P θ`. -/
+/-- An unbiased estimator is integrable under every {lean}`P θ`. -/
 theorem integrable (h : IsUnbiasedEstimator P δ g) (θ : Θ) : Integrable δ (P θ) := (h.2 θ).1
 
-/-- The mean of an unbiased estimator of `g` under `P θ` is `g θ`. -/
+/-- The mean of an unbiased estimator of {lean}`g` under {lean}`P θ` is {lean}`g θ`. -/
 theorem integral_eq (h : IsUnbiasedEstimator P δ g) (θ : Θ) : ∫ x, δ x ∂P θ = g θ := (h.2 θ).2
 
-/-- The sum of unbiased estimators of `g₁` and `g₂` is an unbiased estimator of `g₁ + g₂`. -/
+/-- The sum of unbiased estimators of {lean}`g₁` and {lean}`g₂` is an unbiased estimator of
+$`g_1 + g_2`. -/
 theorem add (h₁ : IsUnbiasedEstimator P δ₁ g₁) (h₂ : IsUnbiasedEstimator P δ₂ g₂) :
     IsUnbiasedEstimator P (fun x ↦ δ₁ x + δ₂ x) (fun θ ↦ g₁ θ + g₂ θ) :=
   .mk (h₁.measurable.add h₂.measurable) (fun θ ↦ (h₁.integrable θ).add (h₂.integrable θ))
     fun θ ↦ by
       rw [integral_add (h₁.integrable θ) (h₂.integrable θ), h₁.integral_eq, h₂.integral_eq]
 
-/-- The difference of unbiased estimators of `g₁` and `g₂` is an unbiased estimator of
-`g₁ - g₂`. -/
+/-- The difference of unbiased estimators of {lean}`g₁` and {lean}`g₂` is an unbiased estimator of
+$`g_1 - g_2`. -/
 theorem sub (h₁ : IsUnbiasedEstimator P δ₁ g₁) (h₂ : IsUnbiasedEstimator P δ₂ g₂) :
     IsUnbiasedEstimator P (fun x ↦ δ₁ x - δ₂ x) (fun θ ↦ g₁ θ - g₂ θ) :=
   .mk (h₁.measurable.sub h₂.measurable) (fun θ ↦ (h₁.integrable θ).sub (h₂.integrable θ))
     fun θ ↦ by
       rw [integral_sub (h₁.integrable θ) (h₂.integrable θ), h₁.integral_eq, h₂.integral_eq]
 
-/-- A multiple `c δ` of an unbiased estimator of `g` is an unbiased estimator of `c g`. -/
+/-- A multiple $`c \delta` of an unbiased estimator of {lean}`g` is an unbiased estimator of
+{lean}`fun θ ↦ c * g θ`.
+-/
 theorem const_mul (h : IsUnbiasedEstimator P δ g) (c : ℝ) :
     IsUnbiasedEstimator P (fun x ↦ c * δ x) (fun θ ↦ c * g θ) :=
   .mk (measurable_const.mul h.measurable) (fun θ ↦ (h.integrable θ).const_mul c)
@@ -105,9 +113,9 @@ theorem const_mul (h : IsUnbiasedEstimator P δ g) (c : ℝ) :
 
 end IsUnbiasedEstimator
 
-/-- `W` is a uniformly minimum variance unbiased estimator of `g`: a square-integrable unbiased
-estimator of `g` whose variance under every `P θ` is at most that of every square-integrable
-unbiased estimator of `g`. -/
+/-- {lean}`W` is a uniformly minimum variance unbiased estimator of {lean}`g`: a square-integrable
+unbiased estimator of {lean}`g` whose variance under every $`P \theta` is at most that of every
+square-integrable unbiased estimator of {lean}`g`. -/
 def IsMinimumVarianceUnbiasedEstimator (P : Θ → Measure X) (W : X → ℝ) (g : Θ → ℝ) : Prop :=
   IsUnbiasedEstimator P W g ∧ (∀ θ, MemLp W 2 (P θ)) ∧
     ∀ W', IsUnbiasedEstimator P W' g → (∀ θ, MemLp W' 2 (P θ)) → ∀ θ, Var[W; P θ] ≤ Var[W'; P θ]
@@ -129,21 +137,21 @@ theorem mk (hW : IsUnbiasedEstimator P W g) (hW2 : ∀ θ, MemLp W 2 (P θ))
     IsMinimumVarianceUnbiasedEstimator P W g :=
   ⟨hW, hW2, hle⟩
 
-/-- A UMVU estimator of `g` is an unbiased estimator of `g`. -/
+/-- A UMVU estimator of {lean}`g` is an unbiased estimator of {lean}`g`. -/
 theorem isUnbiasedEstimator (h : IsMinimumVarianceUnbiasedEstimator P W g) :
     IsUnbiasedEstimator P W g := h.1
 
-/-- A UMVU estimator is square-integrable under every `P θ`. -/
+/-- A UMVU estimator is square-integrable under every {lean}`P θ`. -/
 theorem memLp (h : IsMinimumVarianceUnbiasedEstimator P W g) (θ : Θ) : MemLp W 2 (P θ) := h.2.1 θ
 
 /-- The variance of a UMVU estimator is at most that of every square-integrable unbiased
-estimator of the same `g`. -/
+estimator of the same {lean}`g`. -/
 theorem variance_le (h : IsMinimumVarianceUnbiasedEstimator P W g)
     (hW' : IsUnbiasedEstimator P W' g) (hW'2 : ∀ θ, MemLp W' 2 (P θ)) (θ : Θ) :
     Var[W; P θ] ≤ Var[W'; P θ] :=
   h.2.2 W' hW' hW'2 θ
 
-/-- A UMVU estimator is uncorrelated, under every `P θ`, with every square-integrable unbiased
+/-- A UMVU estimator is uncorrelated, under every {lean}`P θ`, with every square-integrable unbiased
 estimator of zero. -/
 theorem covariance_eq_zero (h : IsMinimumVarianceUnbiasedEstimator P W g) {U : X → ℝ}
     (hU : IsUnbiasedEstimator P U (fun _ ↦ 0)) (hU2 : ∀ θ, MemLp U 2 (P θ)) (θ : Θ)
@@ -161,8 +169,8 @@ theorem covariance_eq_zero (h : IsMinimumVarianceUnbiasedEstimator P W g) {U : X
 end IsMinimumVarianceUnbiasedEstimator
 
 /-- The covariance characterization of UMVU estimators: a square-integrable unbiased estimator
-`W` of `g` is UMVU if and only if it is uncorrelated, under every `P θ`, with every
-square-integrable unbiased estimator of zero. -/
+{lean}`W` of {lean}`g` is UMVU if and only if it is uncorrelated, under every $`P \theta`, with
+every square-integrable unbiased estimator of zero. -/
 theorem isMinimumVarianceUnbiasedEstimator_iff_covariance_eq_zero (P : Θ → Measure X)
     [∀ θ, IsFiniteMeasure (P θ)] (W : X → ℝ) (g : Θ → ℝ) (hW : IsUnbiasedEstimator P W g)
     (hW2 : ∀ θ, MemLp W 2 (P θ)) :
@@ -177,7 +185,8 @@ theorem isMinimumVarianceUnbiasedEstimator_iff_covariance_eq_zero (P : Θ → Me
   rw [hadd, h _ (by simpa using hW'.sub hW) hU2 θ, mul_zero, add_zero]
   exact le_add_of_nonneg_right (variance_nonneg _ _)
 
-/-- Two UMVU estimators of the same function of the parameter agree `P θ`-almost everywhere. -/
+/-- Two UMVU estimators of the same function of the parameter agree {lean}`P θ`-almost everywhere.
+-/
 theorem IsMinimumVarianceUnbiasedEstimator.ae_eq (hW : IsMinimumVarianceUnbiasedEstimator P W g)
     (hW' : IsMinimumVarianceUnbiasedEstimator P W' g) (θ : Θ) [IsFiniteMeasure (P θ)] :
     W =ᵐ[P θ] W' := by

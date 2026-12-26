@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Statistics.DiscriminantAnalysis.Posterior
 public import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binary naive Bayes
 
-For conditionally independent Boolean features, the log odds of the class label are affine
-in the indicators of the features. `isRegressionFunction_sigmoid_naiveBayes` gives the
-posterior with explicit weights and intercept. It allows any finite type of coordinates,
+For conditionally independent Boolean features, the log odds of the class label are affine in the
+indicators of the features.
+{forward (full := TauCeti.Statistics.DiscriminantAnalysis.isRegressionFunction_sigmoid_naiveBayes)}`isRegressionFunction_sigmoid_naiveBayes`
+gives the posterior with explicit weights and intercept. It allows any finite type of coordinates,
 including the empty type, when the posterior is just the prior.
 
 The proof uses the product point masses
-`TauCeti.Probability.measureReal_pi_bernoulliMeasure_singleton` as densities against counting
+{name}`TauCeti.Probability.measureReal_pi_bernoulliMeasure_singleton` as densities against counting
 measure and applies Bayes' formula in log-odds form.
 
 ## References
 
-* C. M. Bishop, *Pattern Recognition and Machine Learning* (2006), §4.2.3,
+* C. M. Bishop, _Pattern Recognition and Machine Learning_ (2006), §4.2.3,
   (4.81)–(4.82), p. 202.
 -/
 
@@ -65,9 +69,9 @@ private theorem naiveBayes_log_odds {p : unitInterval} (hp₀ : 0 < (p : ℝ))
   rw [Finset.sum_add_distrib, Finset.sum_sub_distrib] at hsum
   linarith
 
-/-- **Binary naive Bayes.** With an interior prior and interior Bernoulli parameters,
+/-- *Binary naive Bayes.* With an interior prior and interior Bernoulli parameters,
 conditionally independent Boolean features have a logistic posterior. The coefficient of
-feature `j` is the log of the ratio of its class odds, and the intercept includes the
+feature $`j` is the log of the ratio of its class odds, and the intercept includes the
 log-likelihood ratio of the all-false feature vector. -/
 theorem isRegressionFunction_sigmoid_naiveBayes (p : unitInterval) (hp₀ : 0 < (p : ℝ))
     (hp₁ : (p : ℝ) < 1) (θ : Bool → ι → unitInterval) (hθ₀ : ∀ b j, 0 < (θ b j : ℝ))

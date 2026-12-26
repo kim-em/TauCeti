@@ -10,35 +10,40 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 
 import Mathlib.Data.Multiset.Fintype
 import TauCeti.RingTheory.Spectrum.Prime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility of ideal products in a valuation ring
 
-Let `φ : T →+* V` map a commutative semiring `T` into a cancellative commutative semiring `V`
-with total divisibility (for instance, any valuation domain), and let `x : V` be a non-unit. If
-`∏ l ∈ s, q l ≤ α` and `x ^ (∑ l ∈ s, e l + 1)` divides `φ(α)`, then `x ^ e l` divides `φ(q l)`
-for some `l ∈ s`. Combining this with the Noetherian prime-product containment
-(`PrimeSpectrum.exists_primeSpectrum_prod_le_and_le`) yields a fixed finite multiset of primes `Z`
-above `α`, depending only on `(T, α)`, such that for every homomorphism `φ : T →+* V` into any
-valuation domain `V` and every non-unit `x : V`, divisibility of `φ(α)` by `x ^ (Z.card + 1)`
-forces divisibility of `φ(p)` by `x` for some `p ∈ Z`.
+Let $`\varphi : T \to V` (a ring homomorphism) map a commutative semiring $`T` into a cancellative
+commutative semiring $`V` with total divisibility (for instance, any valuation domain), and let
+$`x : V` be a non-unit. If $`\prod_{l \in s} q(l) \le \alpha` and $`x^{\sum_{l \in s} e(l) + 1}`
+divides $`\varphi(\alpha)`, then $`x^e l` divides $`\varphi(q l)` for some $`l \in s`. Combining
+this with the Noetherian prime-product containment
+({name}`PrimeSpectrum.exists_primeSpectrum_prod_le_and_le`) yields a fixed finite multiset of primes
+$`Z` above $`\alpha`, depending only on $`(T, \alpha)`, such that for every ring
+homomorphism $`\varphi : T \to V` into any valuation domain $`V` and every non-unit $`x : V`,
+divisibility of $`\varphi(\alpha)` by $`x^{\operatorname{card}(Z) + 1}` forces divisibility of
+$`\varphi(p)` by $`x` for some $`p \in Z`.
 
 ## Main results
 
-* `RingHom.exists_mem_forall_pow_dvd`, `RingHom.exists_mem_forall_dvd_of_prod_le`,
-  `RingHom.exists_forall_dvd_of_prod_le`, `RingHom.exists_mem_multiset_forall_dvd`: ideal-product
-  divisibility in a cancellative ring with total divisibility over `Finset`, `Fintype`, and
-  `Multiset`.
-* `RingHom.exists_mem_map_le_span_pow`: ideal-extension formulation for
-  `α.map φ ≤ Ideal.span {x ^ (∑ l ∈ s, e l + 1)}`.
-* `Ideal.exists_primeSpectrum_forall_dvd_of_isNoetherianRing`: uniform finite prime-divisibility
-  bound for maps from a Noetherian ring into arbitrary valuation rings.
+* {forward}`RingHom.exists_mem_forall_pow_dvd`, {forward}`RingHom.exists_mem_forall_dvd_of_prod_le`,
+  {forward}`RingHom.exists_forall_dvd_of_prod_le`,
+  {forward}`RingHom.exists_mem_multiset_forall_dvd`: ideal-product divisibility in a cancellative
+  ring with total divisibility over {name}`Finset`, {name}`Fintype`, and {name}`Multiset`.
+* {forward}`RingHom.exists_mem_map_le_span_pow`: ideal-extension formulation for
+  $`\operatorname{map}_\varphi(\alpha) \le \operatorname{span}\{x^{\sum_{l \in s} e(l) + 1}\}`.
+* {forward}`Ideal.exists_primeSpectrum_forall_dvd_of_isNoetherianRing`: uniform finite
+  prime-divisibility bound for maps from a Noetherian ring into arbitrary valuation rings.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.exists_factor_forall_dvd` and
-`New.Variety.exists_primes_over_prod_le` in `src/Lib/PadicComparison/CrystallineFrobenius.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's factor-divisibility lemma and the source's lemma on primes
+over a product in the source file on crystalline Frobenius comparison of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -50,9 +55,10 @@ section ValuationDvd
 variable {T V J : Type*} [CommSemiring T] [CommSemiring V] [IsCancelMulZero V]
   [PreValuationRing V]
 
-/-- If `φ : T →+* V` maps into a cancellative commutative semiring with total divisibility,
-`x : V` is not a unit, `∏ l ∈ s, q l ≤ α`, and `x ^ (∑ l ∈ s, e l + 1)` divides `φ r` for all
-`r ∈ α`, then `x ^ e l` divides `φ r` for all `r ∈ q l` for some `l ∈ s`. -/
+/-- If {lean}`φ : T →+* V` maps into a cancellative commutative semiring with total divisibility,
+$`x : V` is not a unit, {lean}`∏ l ∈ s, q l ≤ α`, and {lean}`x ^ (∑ l ∈ s, e l + 1)` divides
+$`\varphi r` for all $`r \in \alpha`, then $`x^e l` divides $`\varphi r` for all $`r \in q l` for
+some $`l \in s`. -/
 theorem exists_mem_forall_pow_dvd (φ : T →+* V) {s : Finset J} {α : Ideal T} {q : J → Ideal T}
     (hq : ∏ l ∈ s, q l ≤ α) {x : V} (hx_nonunit : ¬IsUnit x) (e : J → ℕ)
     (hα : ∀ r ∈ α, x ^ (∑ l ∈ s, e l + 1) ∣ φ r) :
@@ -79,16 +85,18 @@ theorem exists_mem_forall_pow_dvd (φ : T →+* V) {s : Finset J} {α : Ideal T}
       (hα _ h_prod_mem).trans h_prod_dvd
     exact Nat.not_succ_le_self _ ((pow_dvd_pow_iff hx_ne hx_nonunit).mp h_pow)
 
-/-- Unit-exponent specialization of `RingHom.exists_mem_forall_pow_dvd`: if `∏ l ∈ s, q l ≤ α` and
-`x ^ (s.card + 1)` divides `φ(α)`, then `x` divides `φ(q l)` for some `l ∈ s`. -/
+/-- Unit-exponent specialization of {name}`RingHom.exists_mem_forall_pow_dvd`: if
+{lean}`∏ l ∈ s, q l ≤ α` and {lean}`x ^ (s.card + 1)` divides $`\varphi(\alpha)`, then {lean}`x`
+divides $`\varphi(q l)` for some $`l \in s`. -/
 theorem exists_mem_forall_dvd_of_prod_le (φ : T →+* V) {s : Finset J} {α : Ideal T}
     {q : J → Ideal T} (hq : ∏ l ∈ s, q l ≤ α) {x : V} (hx_nonunit : ¬IsUnit x)
     (hα : ∀ r ∈ α, x ^ (s.card + 1) ∣ φ r) :
     ∃ l ∈ s, ∀ r ∈ q l, x ∣ φ r := by
   simpa using φ.exists_mem_forall_pow_dvd hq hx_nonunit (fun _ ↦ 1) (by simpa using hα)
 
-/-- `Fintype`-indexed version of `RingHom.exists_mem_forall_dvd_of_prod_le`: if `∏ l : J, q l ≤ α`
-and `x ^ (Fintype.card J + 1)` divides `φ(α)`, then `x` divides `φ(q l)` for some `l : J`. -/
+/-- {name}`Fintype`-indexed version of {name}`RingHom.exists_mem_forall_dvd_of_prod_le`: if
+{lean}`∏ l : J, q l ≤ α` and {lean}`x ^ (Fintype.card J + 1)` divides $`\varphi(\alpha)`, then
+{lean}`x` divides $`\varphi(q l)` for some $`l : J`. -/
 theorem exists_forall_dvd_of_prod_le [Fintype J] (φ : T →+* V) {α : Ideal T} {q : J → Ideal T}
     (hq : ∏ l : J, q l ≤ α) {x : V} (hx_nonunit : ¬IsUnit x)
     (hα : ∀ r ∈ α, x ^ (Fintype.card J + 1) ∣ φ r) :
@@ -96,9 +104,9 @@ theorem exists_forall_dvd_of_prod_le [Fintype J] (φ : T →+* V) {α : Ideal T}
   obtain ⟨l, -, hl⟩ := φ.exists_mem_forall_dvd_of_prod_le hq hx_nonunit (by simpa using hα)
   exact ⟨l, hl⟩
 
-/-- Ideal-extension form of `RingHom.exists_mem_forall_pow_dvd`: if `∏ l ∈ s, q l ≤ α` and
-`α.map φ ≤ Ideal.span {x ^ (∑ l ∈ s, e l + 1)}`, then `(q l).map φ ≤ Ideal.span {x ^ e l}` for
-some `l ∈ s`. -/
+/-- Ideal-extension form of {name}`RingHom.exists_mem_forall_pow_dvd`: if {lean}`∏ l ∈ s, q l ≤ α`
+and {lean}`α.map φ ≤ Ideal.span {x ^ (∑ l ∈ s, e l + 1)}`, then
+$`\operatorname{map}_\varphi(q(l)) \le \operatorname{span}\{x^{e(l)}\}` for some $`l \in s`. -/
 theorem exists_mem_map_le_span_pow (φ : T →+* V) {s : Finset J} {α : Ideal T} {q : J → Ideal T}
     (hq : ∏ l ∈ s, q l ≤ α) {x : V} (hx_nonunit : ¬IsUnit x) (e : J → ℕ)
     (hα : α.map φ ≤ Ideal.span {x ^ (∑ l ∈ s, e l + 1)}) :
@@ -107,8 +115,9 @@ theorem exists_mem_map_le_span_pow (φ : T →+* V) {s : Finset J} {α : Ideal T
     Ideal.mem_span_singleton] at hα ⊢
   exact φ.exists_mem_forall_pow_dvd hq hx_nonunit e hα
 
-/-- `Multiset`-indexed version of `RingHom.exists_mem_forall_dvd_of_prod_le`: if `Z.prod ≤ α` and
-`x ^ (Z.card + 1)` divides `φ(α)`, then `x` divides `φ(q)` for some `q ∈ Z`. -/
+/-- {name}`Multiset`-indexed version of {name}`RingHom.exists_mem_forall_dvd_of_prod_le`: if
+{lean}`Z.prod ≤ α` and {lean}`x ^ (Z.card + 1)` divides $`\varphi(\alpha)`, then {lean}`x` divides
+$`\varphi(q)` for some $`q \in Z`. -/
 theorem exists_mem_multiset_forall_dvd (φ : T →+* V) {Z : Multiset (Ideal T)} {α : Ideal T}
     (hZ : Z.prod ≤ α) {x : V} (hx_nonunit : ¬IsUnit x)
     (hα : ∀ r ∈ α, x ^ (Z.card + 1) ∣ φ r) :
@@ -125,11 +134,12 @@ end RingHom
 
 namespace Ideal
 
-/-- Uniform prime-divisibility bound for maps from a Noetherian ring into arbitrary valuation
-rings: for any ideal `α` of a Noetherian commutative ring `T`, there is a finite multiset `Z` of
-primes above `α` such that for every homomorphism `φ : T →+* V` into a cancellative commutative
-semiring with total divisibility and every non-unit `x : V`, if `x ^ (Z.card + 1)` divides
-`φ(α)`, then `x` divides `φ(p)` for some `p ∈ Z`. -/
+/-- Uniform prime-divisibility bound for maps from a Noetherian ring into arbitrary valuation rings:
+for any ideal {lean}`α` of a Noetherian commutative ring {lean}`T`, there is a finite multiset $`Z`
+of primes above {lean}`α` such that for every ring homomorphism $`\varphi : T \to V` into a
+cancellative commutative semiring with total divisibility and every non-unit $`x : V`, if
+$`x^{\operatorname{card}(Z) + 1}` divides $`\varphi(\alpha)`, then $`x` divides $`\varphi(p)` for
+some $`p \in Z`. -/
 theorem exists_primeSpectrum_forall_dvd_of_isNoetherianRing {T : Type*} [CommRing T]
     [IsNoetherianRing T] (α : Ideal T) :
     ∃ Z : Multiset (PrimeSpectrum T),

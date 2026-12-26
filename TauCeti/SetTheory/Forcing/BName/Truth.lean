@@ -8,58 +8,69 @@ module
 public import TauCeti.ModelTheory.SetTheory
 public import TauCeti.ModelTheory.Syntax
 public import TauCeti.SetTheory.Forcing.BName
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boolean values of formulas of set theory
 
-Given a set `D` of Boolean-weighted names over a complete lattice of truth values `B`, every
-formula of the first-order language of set theory `FirstOrder.Language.set` receives a Boolean
-value once its free and bound variables are assigned names in `D`. Logical equality is
-interpreted by Boolean equality `TauCeti.Forcing.BName.eqVal`, membership by Boolean membership
-`TauCeti.Forcing.BName.memVal`, implication by Heyting implication, and the universal quantifier
-by the infimum over `D`: the quantifiers range over the stated domain `D`, not over all names.
-The Boolean-valued universe of set theory takes `D` to be all names; comparison with forcing over
-a ground model takes it to be the translated ground names.
+Given a set $`D` of Boolean-weighted names over a complete lattice of truth values $`B`, every
+formula of the first-order language of set theory {name}`FirstOrder.Language.set` receives a Boolean
+value once its free and bound variables are assigned names in $`D`. Logical equality is interpreted
+by Boolean equality {name}`TauCeti.Forcing.BName.eqVal`, membership by Boolean membership
+{name}`TauCeti.Forcing.BName.memVal`, implication by Heyting implication, and the universal
+quantifier by the infimum over $`D`: the quantifiers range over the stated domain $`D`, not over all
+names. The Boolean-valued universe of set theory takes $`D` to be all names; comparison with forcing
+over a ground model takes it to be the translated ground names.
 
-As for `TauCeti.Forcing.BName.eqVal`, the definition and the structural lemmas only use that `B` is
-a frame; the derived connectives `⊓`, `⊔`, `⇔` and `∃` take their classical values when `B` is a
-complete Boolean algebra.
+As for {name}`TauCeti.Forcing.BName.eqVal`, the definition and the structural lemmas only use that
+$`B` is a frame; the derived connectives $`\sqcap`, $`\sqcup`, $`\Leftrightarrow` and $`\exists`
+take their classical values when $`B` is a complete Boolean algebra.
 
 The Boolean value commutes with Mathlib's syntactic operations on bounded formulas: relabelling of
-variables (`BoundedFormula.relabel`), lifting of bound variables (`BoundedFormula.liftAt`) and
-capture-avoiding substitution of terms for free variables (`BoundedFormula.subst`). It is
+variables ({name (full := FirstOrder.Language.BoundedFormula.relabel)}`BoundedFormula.relabel`),
+lifting of bound variables
+({name (full := FirstOrder.Language.BoundedFormula.liftAt)}`BoundedFormula.liftAt`) and
+capture-avoiding substitution of terms for free variables
+({name (full := FirstOrder.Language.BoundedFormula.subst)}`BoundedFormula.subst`). It is
 extensional: replacing the assigned names by Boolean-equal ones changes the value by at most the
 value of those equalities.
 
 ## Main declarations
 
-* `TauCeti.Forcing.BName.truth D φ v xs`: the Boolean value of the bounded formula `φ`, with its
-  free variables assigned by `v` and its bound variables by `xs`, the quantifiers ranging over `D`.
-* `TauCeti.Forcing.BName.truth_relabel`, `TauCeti.Forcing.BName.truth_liftAt` and
-  `TauCeti.Forcing.BName.truth_subst`: the Boolean value under relabelling, lifting and
+* {forward}`TauCeti.Forcing.BName.truth` applied to $`D`, $`φ`, $`v` and $`xs`: the Boolean value of
+  the bounded formula $`\varphi`, with its free variables assigned by $`v` and its bound variables
+  by $`xs`, the quantifiers ranging over $`D`.
+* {forward}`TauCeti.Forcing.BName.truth_relabel`, {forward}`TauCeti.Forcing.BName.truth_liftAt` and
+  {forward}`TauCeti.Forcing.BName.truth_subst`: the Boolean value under relabelling, lifting and
   substitution.
-* `TauCeti.Forcing.BName.inf_truth_le_truth`: extensionality of the Boolean value under
-  Boolean-equal assignments; `TauCeti.Forcing.BName.truth_congr` is the case of equality value
-  `⊤`.
-* `TauCeti.Forcing.BName.truth_eq_truth_of_eqVal_eq_top`: two sets of names with the same members
-  up to Boolean equality `⊤` give formulas the same Boolean values.
-* `TauCeti.Forcing.BName.iInf_eqVal_himp_truth`, `TauCeti.Forcing.BName.iSup_eqVal_inf_truth`:
-  the one-point rules `⟦∀ x, x = c → φ(x)⟧ = ⟦φ(c)⟧` and `⟦∃ x, x = c ∧ φ(x)⟧ = ⟦φ(c)⟧` for a
-  name `c` of the domain.
+* {forward}`TauCeti.Forcing.BName.inf_truth_le_truth`: extensionality of the Boolean value under
+  Boolean-equal assignments; {forward}`TauCeti.Forcing.BName.truth_congr` is the case of equality
+  value $`\top`.
+* {forward}`TauCeti.Forcing.BName.truth_eq_truth_of_eqVal_eq_top`: two sets of names with the same
+  members up to Boolean equality $`\top` give formulas the same Boolean values.
+* {forward}`TauCeti.Forcing.BName.iInf_eqVal_himp_truth`,
+  {forward}`TauCeti.Forcing.BName.iSup_eqVal_inf_truth`: the one-point rules
+  $`[\![\forall x,\ x = c \to \varphi(x)]\!] = [\![\varphi(c)]\!]` and
+  $`[\![\exists x,\ x = c \land \varphi(x)]\!] = [\![\varphi(c)]\!]` for a name $`c` of the domain.
 
 ## Implementation notes
 
-The proofs of `TauCeti.Forcing.BName.truth_mapTermRel_add_castLE`,
-`TauCeti.Forcing.BName.truth_liftAt` and `TauCeti.Forcing.BName.truth_subst` follow those of
-Mathlib's `FirstOrder.Language.BoundedFormula.realize_mapTermRel_add_castLe`,
-`FirstOrder.Language.BoundedFormula.realize_liftAt` and
-`FirstOrder.Language.BoundedFormula.realize_subst` for two-valued semantics.
+The proofs of {forward}`TauCeti.Forcing.BName.truth_mapTermRel_add_castLE`,
+{forward}`TauCeti.Forcing.BName.truth_liftAt` and {forward}`TauCeti.Forcing.BName.truth_subst`
+follow those of Mathlib's
+{name (scope := "Mathlib.ModelTheory.Semantics")}`FirstOrder.Language.BoundedFormula.realize_mapTermRel_add_castLe`,
+{name (scope := "Mathlib.ModelTheory.Semantics")}`FirstOrder.Language.BoundedFormula.realize_liftAt`
+and
+{name (scope := "Mathlib.ModelTheory.Semantics")}`FirstOrder.Language.BoundedFormula.realize_subst`
+for two-valued semantics.
 
 ## References
 
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
   Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1.
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 * Jesse Michael Han and Floris van Doorn, *A formal proof of the independence of the continuum
   hypothesis*, CPP 2020: the Flypitch project formalizes Boolean values of first-order formulas
   over Boolean-valued names in Lean 3.
@@ -81,10 +92,10 @@ section Frame
 
 variable [Order.Frame B]
 
-/-- The Boolean value of a bounded formula of set theory, with its free variables assigned names
-by `v` and its bound variables by `xs`, the quantifiers ranging over the set `D` of names. Logical
-equality is Boolean equality, membership is Boolean membership, implication is Heyting implication
-and `∀` is the infimum over `D`. -/
+/-- The Boolean value of a bounded formula of set theory, with its free variables assigned names by
+$`v` and its bound variables by $`xs`, the quantifiers ranging over the set {lean}`D` of names.
+Logical equality is Boolean equality, membership is Boolean membership, implication is Heyting
+implication and $`\forall` is the infimum over {lean}`D`. -/
 def truth : ∀ {n : ℕ}, Language.set.BoundedFormula α n → (α → D) → (Fin n → D) → B
   | _, falsum, _, _ => ⊥
   | _, equal t₁ t₂, v, xs => eqVal (Sum.elim v xs t₁.toVar).val (Sum.elim v xs t₂.toVar).val
@@ -135,7 +146,7 @@ theorem truth_imp (φ ψ : Language.set.BoundedFormula α n) :
     truth D (φ.imp ψ) v xs = truth D φ v xs ⇨ truth D ψ v xs := by
   rw [truth]
 
-/-- The universal quantifier is interpreted by the infimum over the domain `D`. -/
+/-- The universal quantifier is interpreted by the infimum over the domain {lean}`D`. -/
 @[simp]
 theorem truth_all (φ : Language.set.BoundedFormula α (n + 1)) :
     truth D φ.all v xs = ⨅ d : D, truth D φ v (Fin.snoc xs d) := by
@@ -176,7 +187,7 @@ theorem truth_mapTermRel_id
   | imp _ _ ih₁ ih₂ => simp only [mapTermRel, truth_imp, ih₁, ih₂]
   | all _ ih => simp only [mapTermRel, truth_all, id, ih]
 
-/-- The Boolean value of a formula under a map of terms and relation symbols that adds `k` new
+/-- The Boolean value of a formula under a map of terms and relation symbols that adds {lean}`k` new
 bound variables in front, for assignments of free variables that may depend on the names of
 those new bound variables. -/
 theorem truth_mapTermRel_add_castLE {k : ℕ}
@@ -209,7 +220,8 @@ theorem truth_relabel {m : ℕ} (g : α → β ⊕ Fin m) (φ : Language.set.Bou
       rw [Term.toVar_relabel, ← Function.comp_apply (f := Sum.elim v xs), sumElim_comp_relabelAux])
     (fun n xs d ↦ by simp)
 
-/-- The Boolean value of a formula whose bound variables from `m` on are raised by `n'`. -/
+/-- The Boolean value of a formula whose bound variables from {lean}`m` on are raised by {lean}`n'`.
+-/
 theorem truth_liftAt {n' m : ℕ} (φ : Language.set.BoundedFormula α n) (v : α → D)
     (xs : Fin (n + n') → D) (hmn : m ≤ n) :
     truth D (φ.liftAt n' m) v xs =
@@ -258,9 +270,9 @@ private theorem le_eqVal_sumElim {b : B} {v v' : α → D} {xs xs' : Fin n → D
     (x : α ⊕ Fin n) : b ≤ eqVal (Sum.elim v xs x).val (Sum.elim v' xs' x).val := by
   cases x <;> simp only [Sum.elim_inl, Sum.elim_inr, hv, hxs]
 
-/-- The Boolean value of a formula is extensional: if `b` lies below the Boolean equality of the
-names assigned to each variable by two assignments, then together with `b` the value under the
-first assignment lies below the value under the second. -/
+/-- The Boolean value of a formula is extensional: if {lean}`b` lies below the Boolean equality of
+the names assigned to each variable by two assignments, then together with {lean}`b` the value under
+the first assignment lies below the value under the second. -/
 theorem inf_truth_le_truth {b : B} (φ : Language.set.BoundedFormula α n) {v v' : α → D}
     {xs xs' : Fin n → D} (hv : ∀ a, b ≤ eqVal (v a).val (v' a).val)
     (hxs : ∀ i, b ≤ eqVal (xs i).val (xs' i).val) :
@@ -294,7 +306,7 @@ theorem inf_truth_le_truth {b : B} (φ : Language.set.BoundedFormula α n) {v v'
     | last => simp only [Fin.snoc_last, eqVal_self, le_top]
     | cast i => simp only [Fin.snoc_castSucc, hxs]
 
-/-- Assignments whose names are pairwise Boolean-equal with value `⊤` give every formula the
+/-- Assignments whose names are pairwise Boolean-equal with value $`\top` give every formula the
 same Boolean value. -/
 theorem truth_congr (φ : Language.set.BoundedFormula α n) {v v' : α → D} {xs xs' : Fin n → D}
     (hv : ∀ a, eqVal (v a).val (v' a).val = ⊤) (hxs : ∀ i, eqVal (xs i).val (xs' i).val = ⊤) :
@@ -306,10 +318,10 @@ theorem truth_congr (φ : Language.set.BoundedFormula α n) {v v' : α → D} {x
       inf_truth_le_truth (b := ⊤) φ (fun a ↦ (eqVal_comm _ _).trans (hv a) |>.ge)
         fun i ↦ (eqVal_comm _ _).trans (hxs i) |>.ge
 
-/-- **Change of domain.** Let `D` and `D'` be sets of names with the same members up to Boolean
-equality `⊤`: each member of either has Boolean equality `⊤` with a member of the other. Then a
-formula has the same Boolean value over `D` and over `D'`, at assignments whose corresponding
-names have Boolean equality `⊤`. -/
+/-- *Change of domain.* Let {lean}`D` and {lean}`D'` be sets of names with the same members up to
+Boolean equality $`\top`: each member of either has Boolean equality $`\top` with a member of the
+other. Then a formula has the same Boolean value over {lean}`D` and over {lean}`D'`, at assignments
+whose corresponding names have Boolean equality $`\top`. -/
 theorem truth_eq_truth_of_eqVal_eq_top {D D' : Set (BName.{v, w} B)}
     (hD : ∀ x ∈ D, ∃ y ∈ D', eqVal x y = ⊤) (hD' : ∀ y ∈ D', ∃ x ∈ D, eqVal x y = ⊤)
     (φ : Language.set.BoundedFormula α n) {v : α → D} {v' : α → D'} {xs : Fin n → D}
@@ -346,8 +358,8 @@ theorem truth_eq_truth_of_eqVal_eq_top {D D' : Set (BName.{v, w} B)}
     · obtain ⟨d', hd', h⟩ := hD d.val d.property
       exact (iInf_le _ ⟨d', hd'⟩).trans_eq (ih (hsnoc h)).symm
 
-/-- The step shared by the one-point rules: replacing the last name `d` of an assignment by a
-name `c` costs at most the value of `d = c`. -/
+/-- The step shared by the one-point rules: replacing the last name {lean}`d` of an assignment by a
+name {lean}`c` costs at most the value of $`d = c`. -/
 private theorem eqVal_inf_truth_snoc_le (φ : Language.set.BoundedFormula α (n + 1)) (v : α → D)
     (xs : Fin n → D) (c d : D) :
     eqVal d.val c.val ⊓ truth D φ v (Fin.snoc xs d) ≤ truth D φ v (Fin.snoc xs c) := by
@@ -356,8 +368,9 @@ private theorem eqVal_inf_truth_snoc_le (φ : Language.set.BoundedFormula α (n 
   | last => simp only [Fin.snoc_last, le_refl]
   | cast i => simp only [Fin.snoc_castSucc, eqVal_self, le_top]
 
-/-- The one-point rule for the universal quantifier: the value of `∀ x, x = c → φ(x)`, with `x`
-ranging over `D`, is the value of `φ(c)`. -/
+/-- The one-point rule for the universal quantifier: the value of
+$`\forall x,\ x = c \to \varphi(x)`, with $`x` ranging over {lean}`D`, is the value of
+$`\varphi(c)`. -/
 theorem iInf_eqVal_himp_truth (φ : Language.set.BoundedFormula α (n + 1)) (v : α → D)
     (xs : Fin n → D) (c : D) :
     ⨅ d : D, eqVal d.val c.val ⇨ truth D φ v (Fin.snoc xs d) = truth D φ v (Fin.snoc xs c) := by
@@ -366,8 +379,9 @@ theorem iInf_eqVal_himp_truth (φ : Language.set.BoundedFormula α (n + 1)) (v :
   rw [inf_comm, eqVal_comm]
   exact eqVal_inf_truth_snoc_le φ v xs d c
 
-/-- The one-point rule for the existential quantifier: the value of `∃ x, x = c ∧ φ(x)`, with `x`
-ranging over `D`, is the value of `φ(c)`. -/
+/-- The one-point rule for the existential quantifier: the value of
+$`\exists x,\ x = c \land \varphi(x)`, with $`x` ranging over {lean}`D`, is the value of
+$`\varphi(c)`. -/
 theorem iSup_eqVal_inf_truth (φ : Language.set.BoundedFormula α (n + 1)) (v : α → D)
     (xs : Fin n → D) (c : D) :
     ⨆ d : D, eqVal d.val c.val ⊓ truth D φ v (Fin.snoc xs d) = truth D φ v (Fin.snoc xs c) :=
@@ -395,7 +409,7 @@ theorem truth_iff (φ ψ : Language.set.BoundedFormula α n) :
     truth D (φ.iff ψ) v xs = bihimp (truth D φ v xs) (truth D ψ v xs) := by
   simp [BoundedFormula.iff, bihimp, inf_comm]
 
-/-- The existential quantifier is interpreted by the supremum over the domain `D`. -/
+/-- The existential quantifier is interpreted by the supremum over the domain {lean}`D`. -/
 @[simp]
 theorem truth_ex (φ : Language.set.BoundedFormula α (n + 1)) :
     truth D φ.ex v xs = ⨆ d : D, truth D φ v (Fin.snoc xs d) := by

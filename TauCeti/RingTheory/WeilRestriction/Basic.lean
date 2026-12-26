@@ -13,69 +13,90 @@ import Mathlib.RingTheory.Flat.Basic
 import TauCeti.LinearAlgebra.Dual.FiniteProjective
 import TauCeti.RingTheory.Extension.Generators
 import TauCeti.RingTheory.Extension.Presentation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil restriction along a finite projective algebra
 
-Let `A` be a commutative ring, `B` an `A`-algebra that is finitely generated and projective as an
-`A`-module, so that `Spec B → Spec A` is finite locally free, and `C` an arbitrary `B`-algebra.
-The Weil restriction of `C` along `B` is the functor on `A`-algebras sending `T` to
-the set `C →ₐ[B] B ⊗[A] T` of `B`-algebra homomorphisms; geometrically, it sends `Spec T` to the
-set of `Spec B`-morphisms `Spec (B ⊗[A] T) → Spec C`. This file constructs an `A`-algebra
-representing this functor, together with its universal point, makes it functorial in
-`C`, shows that it carries surjections to surjections (closed immersions to closed immersions), and
-shows that its formation commutes with an arbitrary base change `A → A'`. When `C` is finitely
-presented over `B`, the representing algebra is finitely presented over `A`; the analogous
-finite type statement also holds.
+Let $`A` be a commutative ring, $`B` an $`A`-algebra that is finitely generated and projective as an
+$`A`-module, so that $`\operatorname{Spec} B \to \operatorname{Spec} A` is finite locally free, and
+$`C` an arbitrary $`B`-algebra. The Weil restriction of $`C` along $`B` is the functor on
+$`A`-algebras sending $`T` to the set $`\operatorname{Hom}_{B}(C, B \otimes_{A} T)` of $`B`-algebra
+homomorphisms; geometrically, it sends $`\operatorname{Spec} T` to the set of
+$`\operatorname{Spec} B`-morphisms
+$`\operatorname{Spec} (B \otimes_{A} T) \to \operatorname{Spec} C`. This file constructs an
+$`A`-algebra representing this functor, together with its universal point, makes it functorial in
+$`C`, shows that it carries surjections to surjections (closed immersions to closed immersions), and
+shows that its formation commutes with an arbitrary base change $`A \to A'`. When $`C` is finitely
+presented over $`B`, the representing algebra is finitely presented over $`A`; the analogous finite
+type statement also holds.
 
 ## Main definitions
 
-* `TauCeti.Algebra.WeilRestriction A B C`: an `A`-algebra representing `T ↦ (C →ₐ[B] B ⊗[A] T)`.
-* `TauCeti.Algebra.WeilRestriction.universalPoint A B C`: the universal point
-  `C →ₐ[B] B ⊗[A] WeilRestriction A B C`.
-* `TauCeti.Algebra.WeilRestriction.homEquiv A B C T`: the bijection
-  `(WeilRestriction A B C →ₐ[A] T) ≃ (C →ₐ[B] B ⊗[A] T)`, given by composing the universal point
-  with `B ⊗[A] -`.
-* `TauCeti.Algebra.WeilRestriction.map A B φ`: the homomorphism of Weil restrictions induced by a
-  `B`-algebra homomorphism `φ : C →ₐ[B] D`.
-* `TauCeti.Algebra.WeilRestriction.baseChangeAlgEquiv A B C A' B' C'`: for `B' = B ⊗[A] A'` and
-  `C' = C ⊗[B] B'` (expressed through `Algebra.IsPushout`), the `A'`-algebra isomorphism
-  `A' ⊗[A] WeilRestriction A B C ≃ₐ[A'] WeilRestriction A' B' C'`.
-* `TauCeti.Algebra.WeilRestriction.tensorHomEquiv A B D T`: for an `A`-algebra
-  `D`, the Weil restriction of `B ⊗[A] D` represents `T ↦ (D →ₐ[A] T ⊗[A] B)`, the functor of
-  morphisms from `Spec B` to `Spec D` over `Spec A`.
+* {forward}`TauCeti.Algebra.WeilRestriction` applied to $`A`, $`B`, $`C`: an $`A`-algebra
+  representing $`T \mapsto \operatorname{Hom}_{B}(C, B \otimes_{A} T)`.
+* {forward}`TauCeti.Algebra.WeilRestriction.universalPoint` applied to $`A`, $`B`, $`C`: the
+  universal point $`C \to B \otimes_{A} \operatorname{WeilRestriction}(A, B, C)` (a $`B`-algebra
+  homomorphism).
+* {forward}`TauCeti.Algebra.WeilRestriction.homEquiv` applied to $`A`, $`B`, $`C`, $`T`: the
+  bijection
+  $`\operatorname{Hom}_{A}(\operatorname{WeilRestriction}(A, B, C), T) \simeq \operatorname{Hom}_{B}(C, B \otimes_{A} T)`,
+  given by composing the universal point with $`B \otimes_{A} -`.
+* {forward}`TauCeti.Algebra.WeilRestriction.map` applied to $`A`, $`B`, $`\varphi`: the
+  homomorphism of Weil restrictions induced by a $`B`-algebra homomorphism $`\varphi` from $`C` to
+  $`D`.
+* {forward}`TauCeti.Algebra.WeilRestriction.baseChangeAlgEquiv` applied to $`A`, $`B`, $`C`, $`A'`,
+  $`B'`, $`C'`: for $`B' = B \otimes_{A} A'` and $`C' = C \otimes_{B} B'` (expressed through
+  {name}`Algebra.IsPushout`), the $`A'`-algebra isomorphism
+  $`A' \otimes_{A} \operatorname{WeilRestriction}(A, B, C) \simeq_{A'} \operatorname{WeilRestriction}(A', B', C')`.
+* {forward}`TauCeti.Algebra.WeilRestriction.tensorHomEquiv` applied to $`A`, $`B`, $`D`, $`T`: for
+  an $`A`-algebra $`D`, the Weil restriction of $`B \otimes_{A} D` represents
+  $`T \mapsto \operatorname{Hom}_{A}(D, T \otimes_{A} B)`, the functor of morphisms from
+  $`\operatorname{Spec} B` to $`\operatorname{Spec} D` over $`\operatorname{Spec} A`.
 
 ## Main results
 
-* `TauCeti.Algebra.WeilRestriction.homEquiv_comp`: `homEquiv` is natural in the `A`-algebra `T`.
-* `TauCeti.Algebra.WeilRestriction.hom_ext`: homomorphisms out of the Weil restriction are
+* {forward}`TauCeti.Algebra.WeilRestriction.homEquiv_comp`:
+  {forward (full := TauCeti.Algebra.WeilRestriction.homEquiv)}`homEquiv` is natural in the
+  $`A`-algebra $`T`.
+* {forward}`TauCeti.Algebra.WeilRestriction.hom_ext`: homomorphisms out of the Weil restriction are
   determined by their effect on the universal point.
-* `TauCeti.Algebra.WeilRestriction.instFiniteType`: the Weil restriction is of finite type over
-  `A` when `C` is of finite type over `B`.
-* `TauCeti.Algebra.WeilRestriction.instFinitePresentation`: the Weil restriction is of finite
-  presentation over `A` when `C` is finitely presented over `B`.
-* `TauCeti.Algebra.WeilRestriction.range_le_iff_range_homEquiv_le`: a homomorphism out of the Weil
-  restriction takes values in a subalgebra `S` if and only if the point it classifies takes values
-  in `B ⊗[A] S`.
-* `TauCeti.Algebra.WeilRestriction.homEquiv_comp_map`: `homEquiv` is natural in the `B`-algebra `C`.
-* `TauCeti.Algebra.WeilRestriction.universalCoefficient`: coefficients of the universal point,
-  extracted by arbitrary linear functionals; `adjoin_range_universalCoefficient` says they
-  generate the representing algebra, without choosing a basis, and
-  `Module.Basis.sum_tmul_universalCoefficient` recovers the universal point from its coefficients
-  against a basis of `B`.
-* `TauCeti.Algebra.WeilRestriction.map_surjective`: the Weil restriction preserves surjections, that
-  is, closed immersions.
-* `TauCeti.Algebra.WeilRestriction.homEquiv_comp_baseChangeAlgEquiv`: `baseChangeAlgEquiv` is
-  compatible with the universal properties: for `g : WeilRestriction A' B' C' →ₐ[A'] T`, the point
-  of `C` classified by `g ∘ baseChangeAlgEquiv` restricted to `WeilRestriction A B C` is the
-  restriction to `C` of the point of `C'` classified by `g`.
-* `TauCeti.Algebra.WeilRestriction.tensorHomEquiv_comp`: `tensorHomEquiv` is natural in `T`.
+* {forward}`TauCeti.Algebra.WeilRestriction.instFiniteType`: the Weil restriction is of finite type
+  over $`A` when $`C` is of finite type over $`B`.
+* {forward}`TauCeti.Algebra.WeilRestriction.instFinitePresentation`: the Weil restriction is of
+  finite presentation over $`A` when $`C` is finitely presented over $`B`.
+* {forward}`TauCeti.Algebra.WeilRestriction.range_le_iff_range_homEquiv_le`: a homomorphism out of
+  the Weil restriction takes values in a subalgebra $`S` if and only if the point it classifies
+  takes values in $`B \otimes_{A} S`.
+* {forward}`TauCeti.Algebra.WeilRestriction.homEquiv_comp_map`:
+  {forward (full := TauCeti.Algebra.WeilRestriction.homEquiv)}`homEquiv` is natural in the
+  $`B`-algebra $`C`.
+* {forward}`TauCeti.Algebra.WeilRestriction.universalCoefficient`: coefficients of the universal
+  point, extracted by arbitrary linear functionals;
+  {forward (full := TauCeti.Algebra.WeilRestriction.adjoin_range_universalCoefficient)}`adjoin_range_universalCoefficient`
+  says they generate the representing algebra, without choosing a basis, and
+  {forward}`Module.Basis.sum_tmul_universalCoefficient` recovers the universal point from its
+  coefficients against a basis of $`B`.
+* {forward}`TauCeti.Algebra.WeilRestriction.map_surjective`: the Weil restriction preserves
+  surjections, that is, closed immersions.
+* {forward}`TauCeti.Algebra.WeilRestriction.homEquiv_comp_baseChangeAlgEquiv`:
+  {forward (full := TauCeti.Algebra.WeilRestriction.baseChangeAlgEquiv)}`baseChangeAlgEquiv` is
+  compatible with the universal properties: for an $`A'`-algebra homomorphism $`g` from
+  $`\operatorname{WeilRestriction}(A', B', C')` to $`T`, the point of $`C` classified by $`g`
+  composed with {forward}`TauCeti.Algebra.WeilRestriction.baseChangeAlgEquiv` restricted to
+  $`\operatorname{WeilRestriction}(A, B, C)` is the restriction to $`C` of the point of $`C'`
+  classified by $`g`.
+* {forward}`TauCeti.Algebra.WeilRestriction.tensorHomEquiv_comp`:
+  {forward (full := TauCeti.Algebra.WeilRestriction.tensorHomEquiv)}`tensorHomEquiv` is natural in
+  $`T`.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, §7.6.
-* B. Conrad, *Weil and Grothendieck approaches to adelic points*, Exercise 2.4.
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local II*, Publ. Math. IHÉS 60 (1984), §1.5.
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, §7.6.
+* B. Conrad, _Weil and Grothendieck approaches to adelic points_, Exercise 2.4.
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local II_, Publ. Math. IHÉS 60 (1984), §1.5.
 * [The Stacks Project, Section 05Y8](https://stacks.math.columbia.edu/tag/05Y8) (restriction of
   scalars), and [Lemma 05YC](https://stacks.math.columbia.edu/tag/05YC) (base change).
 -/
@@ -238,9 +259,10 @@ end WeilRestriction
 variable (A B C : Type*) [CommRing A] [CommRing B] [CommRing C] [Algebra A B] [Algebra B C]
   [Module.Finite A B] [Module.Projective A B]
 
-/-- The **Weil restriction** of a `B`-algebra `C` along a finite projective
-`A`-algebra `B`: an `A`-algebra representing the functor sending an `A`-algebra `T` to the set
-`C →ₐ[B] B ⊗[A] T`, see `WeilRestriction.homEquiv`. -/
+/-- The *Weil restriction* of a {lean}`B`-algebra {name}`C` along a finite projective
+{lean}`A`-algebra {lean}`B`: an {lean}`A`-algebra representing the functor sending an
+{lean}`A`-algebra $`T` to the set $`\operatorname{Hom}_{B}(C, B \otimes_{A} T)`, see
+{forward}`WeilRestriction.homEquiv`. -/
 def WeilRestriction : Type _ :=
   WeilRestriction.RepresentingAlgebra (Generators.self B C).kerPresentation
     (WeilRestriction.coords A B)
@@ -249,39 +271,41 @@ deriving CommRing, Algebra A
 namespace WeilRestriction
 
 /-- The universal point of the Weil restriction, corresponding to the identity of
-`WeilRestriction A B C` under `WeilRestriction.homEquiv`: for every `A`-algebra `T`, each
-`B`-algebra homomorphism `C →ₐ[B] B ⊗[A] T` is its composite with `B ⊗[A] g` for a unique
-`g : WeilRestriction A B C →ₐ[A] T`. -/
+{lean}`WeilRestriction A B C` under {forward}`WeilRestriction.homEquiv`: for every {lean}`A`-algebra
+$`T`, each {lean}`B`-algebra homomorphism $`\operatorname{Hom}_{B}(C, B \otimes_{A} T)` is its
+composite with $`B \otimes_{A} g` for a unique $`A`-algebra homomorphism $`g` from
+{lean}`WeilRestriction A B C` to $`T`. -/
 def universalPoint : C →ₐ[B] B ⊗[A] WeilRestriction A B C :=
   universalPointOfPresentation (Generators.self B C).kerPresentation (coords A B)
 
 variable (T : Type*) [CommRing T] [Algebra A T]
 
-/-- The universal property of the Weil restriction: the bijection between `A`-algebra homomorphisms
-`g : WeilRestriction A B C →ₐ[A] T` and `B`-algebra homomorphisms `C →ₐ[B] B ⊗[A] T` that sends `g`
-to the composite `C → B ⊗[A] WeilRestriction A B C → B ⊗[A] T` of the universal point with
-`B ⊗[A] g`. It is natural in `T`, see `WeilRestriction.homEquiv_comp`. -/
+/-- The universal property of the Weil restriction: the bijection between {lean}`A`-algebra
+homomorphisms $`A`-algebra homomorphism $`g` from {lean}`WeilRestriction A B C` to $`T` and
+{lean}`B`-algebra homomorphisms {lean}`C →ₐ[B] B ⊗[A] T` that sends $`g` to the composite
+{lean}`C → B ⊗[A] WeilRestriction A B C → B ⊗[A] T` of the universal point with $`B \otimes_{A} g`.
+It is natural in {lean}`T`, see {forward}`WeilRestriction.homEquiv_comp`. -/
 def homEquiv : (WeilRestriction A B C →ₐ[A] T) ≃ (C →ₐ[B] B ⊗[A] T) :=
   homEquivOfPresentation T (Generators.self B C).kerPresentation (coords A B)
 
 variable {A B C T}
 
-/-- `WeilRestriction.homEquiv` sends `g` to the composite of the universal point with
-`B ⊗[A] g`. -/
+/-- {name}`WeilRestriction.homEquiv` sends {lean}`g` to the composite of the universal point with
+$`B \otimes_{A} g`. -/
 @[simp]
 theorem homEquiv_apply (g : WeilRestriction A B C →ₐ[A] T) :
     homEquiv A B C T g = (Algebra.TensorProduct.lTensor B g).comp (universalPoint A B C) := (rfl)
 
-/-- Naturality of `WeilRestriction.homEquiv` in the `A`-algebra `T`: post-composing with
-`h : T →ₐ[A] T'` corresponds to post-composing with `B ⊗[A] h`. -/
+/-- Naturality of {name}`WeilRestriction.homEquiv` in the {lean}`A`-algebra {lean}`T`:
+post-composing with {lean}`h : T →ₐ[A] T'` corresponds to post-composing with $`B \otimes_{A} h`. -/
 theorem homEquiv_comp {T' : Type*} [CommRing T'] [Algebra A T'] (g : WeilRestriction A B C →ₐ[A] T)
     (h : T →ₐ[A] T') : homEquiv A B C T' (h.comp g) =
       (Algebra.TensorProduct.lTensor B h).comp (homEquiv A B C T g) := by
   simp [Algebra.TensorProduct.map_id_comp, AlgHom.comp_assoc]
 
-/-- Two `A`-algebra homomorphisms out of the Weil restriction are equal if they agree on the
-universal point, that is, if they classify the same point `C →ₐ[B] B ⊗[A] T` under
-`WeilRestriction.homEquiv`. See note [partially-applied ext lemmas]. -/
+/-- Two {lean}`A`-algebra homomorphisms out of the Weil restriction are equal if they agree on the
+universal point, that is, if they classify the same point {lean}`C →ₐ[B] B ⊗[A] T` under
+{name}`WeilRestriction.homEquiv`. See note \[partially-applied ext lemmas\]. -/
 @[ext]
 theorem hom_ext {g₁ g₂ : WeilRestriction A B C →ₐ[A] T}
     (h : (Algebra.TensorProduct.lTensor B g₁).comp (universalPoint A B C) =
@@ -312,7 +336,7 @@ private def presentationAlgEquiv {ι σ : Type*} (P : Presentation B C ι σ) (K
         AlgHom.id_comp] using hf)
 
 /-- The Weil restriction of a finitely presented algebra along a finite projective algebra is of
-finite presentation over `A`. -/
+finite presentation over {lean}`A`. -/
 instance instFinitePresentation [FinitePresentation B C] :
     FinitePresentation A (WeilRestriction A B C) := by
   let P := Presentation.ofFinitePresentation B C
@@ -321,11 +345,14 @@ instance instFinitePresentation [FinitePresentation B C] :
     FinitePresentation.quotient <| Submodule.fg_span <| Set.finite_range _
   exact FinitePresentation.equiv (presentationAlgEquiv P K)
 
-/-- An `A`-algebra homomorphism `g` out of the Weil restriction takes values in a subalgebra `S`
-of `T` if and only if the point `homEquiv A B C T g : C →ₐ[B] B ⊗[A] T` it classifies takes values
-in the image of `B ⊗[A] S`. Geometrically, a morphism `Spec T → Res_{B/A} (Spec C)` factors through
-`Spec T → Spec S` exactly when the corresponding morphism `Spec (B ⊗[A] T) → Spec C` factors
-through `Spec (B ⊗[A] T) → Spec (B ⊗[A] S)`. -/
+/-- An {lean}`A`-algebra homomorphism {lean}`g` out of the Weil restriction takes values in a
+subalgebra {lean}`S` of {lean}`T` if and only if the point
+{lean}`homEquiv A B C T g : C →ₐ[B] B ⊗[A] T` it classifies takes values in the image of
+$`B \otimes_{A} S`. Geometrically, a morphism
+$`\operatorname{Spec} T \to \operatorname{Res}_{B/A} (\operatorname{Spec} C)` factors through
+$`\operatorname{Spec} T \to \operatorname{Spec} S` exactly when the corresponding morphism
+$`\operatorname{Spec} (B \otimes_{A} T) \to \operatorname{Spec} C` factors through
+$`\operatorname{Spec} (B \otimes_{A} T) \to \operatorname{Spec} (B \otimes_{A} S)`. -/
 theorem range_le_iff_range_homEquiv_le {g : WeilRestriction A B C →ₐ[A] T} {S : Subalgebra A T} :
     g.range ≤ S ↔
       (homEquiv A B C T g).range ≤ (Algebra.TensorProduct.lTensor (S := B) B S.val).range := by
@@ -352,34 +379,36 @@ section Map
 variable {D E : Type*} [CommRing D] [CommRing E] [Algebra B D] [Algebra B E]
 
 variable (A B) in
-/-- The functoriality of the Weil restriction: a `B`-algebra homomorphism `φ : C →ₐ[B] D` induces
-the `A`-algebra homomorphism `WeilRestriction A B C →ₐ[A] WeilRestriction A B D` classifying the
-point of `C` obtained by composing `φ` with the universal point of `D`, see
-`WeilRestriction.homEquiv_map`. On points it is precomposition with `φ`, see
-`WeilRestriction.homEquiv_comp_map`. -/
+/-- The functoriality of the Weil restriction: a {lean}`B`-algebra homomorphism
+{lean}`φ : C →ₐ[B] D` induces the {lean}`A`-algebra homomorphism
+{lean}`WeilRestriction A B C →ₐ[A] WeilRestriction A B D` classifying the point of {name}`C`
+obtained by composing {lean}`φ` with the universal point of {lean}`D`, see
+{forward}`WeilRestriction.homEquiv_map`. On points it is precomposition with {lean}`φ`, see
+{forward}`WeilRestriction.homEquiv_comp_map`. -/
 def map (φ : C →ₐ[B] D) : WeilRestriction A B C →ₐ[A] WeilRestriction A B D :=
   (homEquiv A B C _).symm ((universalPoint A B D).comp φ)
 
-/-- `WeilRestriction.map φ` classifies the composite of `φ` with the universal point. -/
+/-- {forward_lean}`WeilRestriction.map φ` classifies the composite of {lean}`φ` with the universal
+point. -/
 theorem homEquiv_map (φ : C →ₐ[B] D) :
     homEquiv A B C _ (map A B φ) = (universalPoint A B D).comp φ :=
   Equiv.apply_symm_apply _ _
 
-/-- `WeilRestriction.map φ` carries the universal point of `C` to the universal point of `D`,
-along `φ`. -/
+/-- {forward_lean}`WeilRestriction.map φ` carries the universal point of {name}`C` to the universal
+point of {lean}`D`, along {lean}`φ`. -/
 @[simp]
 theorem lTensor_map_universalPoint (φ : C →ₐ[B] D) (c : C) :
     Algebra.TensorProduct.lTensor (S := B) B (map A B φ) (universalPoint A B C c) =
       universalPoint A B D (φ c) :=
   congr($(homEquiv_map φ) c)
 
-/-- Naturality of `WeilRestriction.homEquiv` in the `B`-algebra `C`: precomposing with
-`WeilRestriction.map φ` corresponds to precomposing with `φ`. -/
+/-- Naturality of {name}`WeilRestriction.homEquiv` in the {lean}`B`-algebra {name}`C`: precomposing
+with {forward_lean}`WeilRestriction.map φ` corresponds to precomposing with {lean}`φ`. -/
 theorem homEquiv_comp_map (φ : C →ₐ[B] D) (g : WeilRestriction A B D →ₐ[A] T) :
     homEquiv A B C T (g.comp (map A B φ)) = (homEquiv A B D T g).comp φ := by
   rw [homEquiv_comp, homEquiv_map, homEquiv_apply, AlgHom.comp_assoc]
 
-/-- The identity of `C` induces the identity of the Weil restriction. -/
+/-- The identity of {name}`C` induces the identity of the Weil restriction. -/
 @[simp]
 theorem map_id : map A B (AlgHom.id B C) = AlgHom.id A (WeilRestriction A B C) := by
   ext c
@@ -391,9 +420,10 @@ theorem map_comp (ψ : D →ₐ[B] E) (φ : C →ₐ[B] D) :
   ext c
   simp [Algebra.TensorProduct.map_id_comp]
 
-/-- **The Weil restriction preserves closed immersions.** If `φ : C →ₐ[B] D` is surjective, so
-that `Spec D → Spec C` is a closed immersion, then so is `Res_{B/A} (Spec D) → Res_{B/A} (Spec C)`:
-`WeilRestriction.map φ` is surjective. -/
+/-- *The Weil restriction preserves closed immersions.* If {lean}`φ : C →ₐ[B] D` is surjective, so
+that $`\operatorname{Spec} D \to \operatorname{Spec} C` is a closed immersion, then so is
+$`\operatorname{Res}_{B/A} (\operatorname{Spec} D) \to \operatorname{Res}_{B/A} (\operatorname{Spec} C)`:
+{forward_lean}`WeilRestriction.map φ` is surjective. -/
 theorem map_surjective {φ : C →ₐ[B] D} (hφ : Function.Surjective φ) :
     Function.Surjective (map A B φ) := by
   -- the identity of `WeilRestriction A B D` takes values in the range `S` of `map φ`, because the
@@ -410,7 +440,7 @@ theorem map_surjective {φ : C →ₐ[B] D} (hφ : Function.Surjective φ) :
 end Map
 
 /-- The Weil restriction of a finite type algebra along a finite projective algebra is of
-finite type over `A`. -/
+finite type over {lean}`A`. -/
 instance instFiniteType [FiniteType B C] : FiniteType A (WeilRestriction A B C) := by
   obtain ⟨n, f, hf⟩ := (FiniteType.iff_quotient_mvPolynomial'').mp
     (inferInstance : FiniteType B C)
@@ -471,13 +501,14 @@ private lemma lTensor_baseChangeLift_comp_baseChangePoint (h : C' →ₐ[B'] B' 
 
 variable (A B C A' B' C')
 
-/-- **The Weil restriction commutes with base change.** If `B' = B ⊗[A] A'` and
-`C' = C ⊗[B] B'`, as expressed by `Algebra.IsPushout A B A' B'` and `Algebra.IsPushout B C B' C'`,
-this is an isomorphism of `A'`-algebras from `A' ⊗[A] WeilRestriction A B C` to the Weil
-restriction of `C'` along `B'`. It is compatible with the universal properties, see
-`WeilRestriction.homEquiv_comp_baseChangeAlgEquiv`. The finite projective hypotheses on `B'` follow
-from its pushout, and are filled in by default with `Module.Finite.of_isPushout` and
-`Module.Projective.of_isPushout`. -/
+/-- *The Weil restriction commutes with base change.* If $`B' = B \otimes_{A} A'` and
+$`C' = C \otimes_{B} B'`, as expressed by {lean}`Algebra.IsPushout A B A' B'` and
+{lean}`Algebra.IsPushout B C B' C'`, this is an isomorphism of {lean}`A'`-algebras from
+{lean}`A' ⊗[A] WeilRestriction A B C` to the Weil restriction of {lean}`C'` along {lean}`B'`. It is
+compatible with the universal properties, see
+{forward}`WeilRestriction.homEquiv_comp_baseChangeAlgEquiv`. The finite projective hypotheses on
+{lean}`B'` follow from its pushout, and are filled in by default with
+{name}`Module.Finite.of_isPushout` and {name}`Module.Projective.of_isPushout`. -/
 def baseChangeAlgEquiv (hfin : Module.Finite A' B' := .of_isPushout A B A' B')
     (hproj : Module.Projective A' B' := .of_isPushout A B A' B') :
     A' ⊗[A] WeilRestriction A B C ≃ₐ[A'] WeilRestriction A' B' C' :=
@@ -505,13 +536,14 @@ private lemma lTensor_baseChangeAlgEquiv_comp_baseChangePoint :
       (baseChangePoint A B C A' B' C') = universalPoint A' B' C' := by
   simp [baseChangeAlgEquiv, AlgEquiv.toAlgHom_ofAlgHom, lTensor_baseChangeLift_comp_baseChangePoint]
 
-/-- Compatibility of `WeilRestriction.baseChangeAlgEquiv` with the universal properties.
-For `g : WeilRestriction A' B' C' →ₐ[A'] T`, let `g₀ : WeilRestriction A B C →ₐ[A] T` be the
-composite of `Algebra.TensorProduct.includeRight`, `baseChangeAlgEquiv` and `g`. Then the point
-`homEquiv A B C T g₀ : C →ₐ[B] B ⊗[A] T` is the composite of `algebraMap C C'`, the point
-`homEquiv A' B' C' T g : C' →ₐ[B'] B' ⊗[A'] T` and the isomorphism
-`Algebra.IsPushout.cancelBaseChangeAlg A B A' B' T : B' ⊗[A'] T ≃ₐ[B] B ⊗[A] T`. Here `T` is an
-`A'`-algebra with a compatible `A`-algebra structure. -/
+/-- Compatibility of {name}`WeilRestriction.baseChangeAlgEquiv` with the universal properties. For
+{lean}`g : WeilRestriction A' B' C' →ₐ[A'] T`, let $`g_0` in {lean}`WeilRestriction A B C →ₐ[A] T`
+be the composite of {name}`Algebra.TensorProduct.includeRight`, {name}`baseChangeAlgEquiv` and
+{lean}`g`. Then the point the image of $`g_0` under {lean}`homEquiv A B C T`, in
+{lean}`C →ₐ[B] B ⊗[A] T`, is the composite of {lean}`algebraMap C C'`, the point
+{lean}`homEquiv A' B' C' T g : C' →ₐ[B'] B' ⊗[A'] T` and the isomorphism
+{lean}`Algebra.IsPushout.cancelBaseChangeAlg A B A' B' T : B' ⊗[A'] T ≃ₐ[B] B ⊗[A] T`. Here
+{lean}`T` is an {lean}`A'`-algebra with a compatible {lean}`A`-algebra structure. -/
 theorem homEquiv_comp_baseChangeAlgEquiv (g : WeilRestriction A' B' C' →ₐ[A'] T) :
     homEquiv A B C T (((g.comp (baseChangeAlgEquiv A B C A' B' C').toAlgHom).restrictScalars A).comp
         Algebra.TensorProduct.includeRight) =
@@ -532,25 +564,27 @@ variable (A B D : Type*) [CommRing A] [CommRing B] [CommRing D] [Algebra A B] [A
   [Module.Finite A B] [Module.Projective A B]
   (T : Type*) [CommRing T] [Algebra A T]
 
-/-- The Weil restriction along `B` of the scalar extension `B ⊗[A] D` represents the functor
-sending an `A`-algebra `T` to the set `D →ₐ[A] T ⊗[A] B`. Geometrically, `Spec` of it is the
-scheme of morphisms from `Spec B` to `Spec D` over `Spec A`: its `T`-points are the morphisms
-`Spec (T ⊗[A] B) → Spec D` over `Spec A`. It is natural in `T`, see
-`WeilRestriction.tensorHomEquiv_comp`. -/
+/-- The Weil restriction along {lean}`B` of the scalar extension $`B \otimes_{A} D` represents the
+functor sending an {lean}`A`-algebra {lean}`T` to the set {lean}`D →ₐ[A] T ⊗[A] B`. Geometrically,
+$`\operatorname{Spec}` of it is the scheme of morphisms from $`\operatorname{Spec} B` to
+$`\operatorname{Spec} D` over $`\operatorname{Spec} A`: its {lean}`T`-points are the morphisms
+$`\operatorname{Spec} (T \otimes_{A} B) \to \operatorname{Spec} D` over $`\operatorname{Spec} A`. It
+is natural in {lean}`T`, see {forward}`WeilRestriction.tensorHomEquiv_comp`. -/
 def tensorHomEquiv : (WeilRestriction A B (B ⊗[A] D) →ₐ[A] T) ≃ (D →ₐ[A] T ⊗[A] B) :=
   (homEquiv A B (B ⊗[A] D) T).trans <| (AlgHom.liftEquiv A B D (B ⊗[A] T)).symm.trans <|
     AlgEquiv.arrowCongr AlgEquiv.refl (Algebra.TensorProduct.comm A B T)
 
 variable {A B D T}
 
-/-- `WeilRestriction.tensorHomEquiv` sends `g` to the point `D → T ⊗[A] B` obtained by evaluating
-the point `homEquiv A B (B ⊗[A] D) T g` of `B ⊗[A] D` on `1 ⊗ d`. -/
+/-- {name}`WeilRestriction.tensorHomEquiv` sends {lean}`g` to the point $`D \to T \otimes_{A} B`
+obtained by evaluating the point {lean}`homEquiv A B (B ⊗[A] D) T g` of $`B \otimes_{A} D` on
+$`1 \otimes d`. -/
 theorem tensorHomEquiv_apply (g : WeilRestriction A B (B ⊗[A] D) →ₐ[A] T) (d : D) :
     tensorHomEquiv A B D T g d =
       Algebra.TensorProduct.comm A B T (homEquiv A B (B ⊗[A] D) T g (1 ⊗ₜ d)) := (rfl)
 
-/-- Naturality of `WeilRestriction.tensorHomEquiv` in the `A`-algebra `T`: post-composing with
-`k : T →ₐ[A] T'` corresponds to post-composing with `k ⊗ B`. -/
+/-- Naturality of {name}`WeilRestriction.tensorHomEquiv` in the {lean}`A`-algebra {lean}`T`:
+post-composing with {lean}`k : T →ₐ[A] T'` corresponds to post-composing with $`k \otimes B`. -/
 theorem tensorHomEquiv_comp {T' : Type*} [CommRing T'] [Algebra A T']
     (g : WeilRestriction A B (B ⊗[A] D) →ₐ[A] T) (k : T →ₐ[A] T') :
     tensorHomEquiv A B D T' (k.comp g) =
@@ -566,8 +600,8 @@ section UniversalCoefficients
 variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   [Algebra A B] [Algebra B C] [Module.Finite A B] [Module.Projective A B]
 
-/-- The coefficient of the universal point at `c`, extracted by the linear functional `φ`
-on the coefficient algebra `B`. -/
+/-- The coefficient of the universal point at {lean}`c`, extracted by the linear functional
+{lean}`φ` on the coefficient algebra {lean}`B`. -/
 def universalCoefficient (φ : Module.Dual A B) (c : C) : WeilRestriction A B C :=
   LinearMap.tensorComponent φ
     (TensorProduct.comm A B (WeilRestriction A B C) (universalPoint A B C c))
@@ -607,8 +641,9 @@ theorem universalCoefficient_add_right (φ : Module.Dual A B) (c d : C) :
     universalCoefficient φ (c + d) = universalCoefficient φ c + universalCoefficient φ d := by
   simp [universalCoefficient_def]
 
-/-- Scaling the source by a scalar from `A` scales its universal coefficients. The scalar is
-mapped through `B`, so no choice of an `A`-algebra structure on `C` is required. -/
+/-- Scaling the source by a scalar from {lean}`A` scales its universal coefficients. The scalar is
+mapped through {lean}`B`, so no choice of an {lean}`A`-algebra structure on {name}`C` is required.
+-/
 @[simp]
 theorem universalCoefficient_smul_right (a : A) (φ : Module.Dual A B) (c : C) :
     universalCoefficient φ (algebraMap A B a • c) = a • universalCoefficient φ c := by
@@ -627,7 +662,7 @@ theorem map_universalCoefficient {T : Type*} [CommRing T] [Algebra A T]
   | tmul b w => simp
   | add z w hz hw => simp only [map_add, hz, hw]
 
-/-- The coefficients of the universal point generate the Weil restriction as an `A`-algebra.
+/-- The coefficients of the universal point generate the Weil restriction as an {lean}`A`-algebra.
 All linear functionals may be used, so no basis or projective splitting is part of the statement. -/
 theorem adjoin_range_universalCoefficient :
     Algebra.adjoin A (Set.range fun p : Module.Dual A B × C ↦
@@ -657,9 +692,9 @@ open TauCeti.Algebra.WeilRestriction
 variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   [Algebra A B] [Algebra B C] [Module.Finite A B] [Module.Projective A B]
 
-/-- The universal point is recovered from its coefficients against a basis `b` of `B`: its value
-at `c` is `∑ᵢ bᵢ ⊗ cᵢ`, where `cᵢ` is the universal coefficient of `c` extracted by the `i`-th
-coordinate functional of `b`. -/
+/-- The universal point is recovered from its coefficients against a basis {lean}`b` of {lean}`B`:
+its value at {lean}`c` is $`\sum_i b_i \otimes c_i`, where $`c_i` is the universal coefficient of
+{lean}`c` extracted by the $`i`-th coordinate functional of {lean}`b`. -/
 theorem sum_tmul_universalCoefficient {ι : Type*} [Fintype ι] (b : Module.Basis ι A B) (c : C) :
     ∑ i, b i ⊗ₜ[A] universalCoefficient (b.coord i) c = universalPoint A B C c := by
   -- contracting the second factor of the commuted point against the dual basis recovers it

@@ -11,26 +11,28 @@ public import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Tactic.FieldSimp
 import TauCeti.RingTheory.Valuation.Basic
 
+set_option doc.verso true
+
 /-!
 # The valuation of a difference of powers
 
-For a valuation `v` on a ring and elements `x`, `y` with `v x ≤ c` and `v y ≤ c`, the identity
-`x ^ (n + 1) - y ^ (n + 1) = x ^ n * (x - y) + (x ^ n - y ^ n) * y`, which needs no
+For a valuation $`v` on a ring and elements $`x`, $`y` with $`v x \le c` and $`v y \le c`, the
+identity $`x^{n + 1} - y^{n + 1} = x^n \cdot (x - y) + (x^n - y^n) \cdot y`, which needs no
 commutativity, and the ultrametric inequality give
 
-`v (x ^ n - y ^ n) ≤ v (x - y) * c ^ (n - 1)`.
+$`v(x^n - y^n) \le v(x - y) \cdot c^{n - 1}`.
 
 This estimate controls the nonlinear terms of a power series on sufficiently deep inputs; for
 instance, it shows that the logarithm is an isometry on the deep units of a local field.
 
-The exact formulas here say that the `n`-th power of a principal unit `1 + x` with
-`v x < v n` has distance `v n * v x` from one, so that powers whose exponent has valuation one
-preserve the distance of a principal unit from one (natural powers over any ring, integer powers
-over any division ring). Conversely, the distance of `x ^ n` from one bounds that of `x` once `x`
-is close enough to one. The formulas also compute differences of integer powers in a field after
-translation by an element of smaller valuation. These give the displacement orders of explicit
-uniformizers in wildly ramified Artin--Schreier extensions. Finally, for `1 < q` the value of
-`x ^ q - x` is `v x` when `v x < 1` and `v x ^ q` when `1 < v x`.
+The exact formulas here say that the $`n`-th power of a principal unit $`1 + x` with $`v(x) < v(n)`
+has distance $`v(n) \cdot v(x)` from one, so that powers whose exponent has valuation one preserve
+the distance of a principal unit from one (natural powers over any ring, integer powers over any
+division ring). Conversely, the distance of $`x^n` from one bounds that of $`x` once $`x` is close
+enough to one. The formulas also compute differences of integer powers in a field after translation
+by an element of smaller valuation. These give the displacement orders of explicit uniformizers in
+wildly ramified Artin--Schreier extensions. Finally, for $`1 < q` the value of $`x^q - x` is $`v(x)`
+when $`v(x) < 1` and $`v x^q` when $`1 < v(x)`.
 -/
 
 public section
@@ -41,7 +43,8 @@ section Ring
 
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- If `v x ≤ c` and `v y ≤ c`, then `v (x ^ n - y ^ n) ≤ v (x - y) * c ^ (n - 1)`. -/
+/-- If {lean}`v x ≤ c` and {lean}`v y ≤ c`, then
+{lean}`v (x ^ n - y ^ n) ≤ v (x - y) * c ^ (n - 1)`. -/
 theorem map_pow_sub_pow_le (v : Valuation R Γ₀) {x y : R} {c : Γ₀} (hx : v x ≤ c)
     (hy : v y ≤ c) (n : ℕ) :
     v (x ^ n - y ^ n) ≤ v (x - y) * c ^ (n - 1) := by
@@ -65,13 +68,13 @@ theorem map_pow_sub_pow_le (v : Valuation R Γ₀) {x y : R} {c : Γ₀} (hx : v
     · rw [map_mul, pow_succ c, ← mul_assoc]
       gcongr
 
-/-- If `v x ≤ 1`, then `v (x ^ n - 1) ≤ v (x - 1)` for every `n : ℕ`. -/
+/-- If {lean}`v x ≤ 1`, then {lean}`v (x ^ n - 1) ≤ v (x - 1)` for every $`n : \mathbb{N}`. -/
 theorem map_pow_sub_one_le (v : Valuation R Γ₀) {x : R} (hx : v x ≤ 1) (n : ℕ) :
     v (x ^ n - 1) ≤ v (x - 1) := by
   simpa only [one_pow, mul_one] using v.map_pow_sub_pow_le (y := 1) hx v.map_one.le n
 
-/-- **The distance from one of a power of a principal unit.** If `v x < v n`, raising `1 + x` to
-the `n`-th power multiplies its distance from one by `v n`. -/
+/-- *The distance from one of a power of a principal unit.* If {lean}`v x < v n`, raising $`1 + x`
+to the {lean}`n`-th power multiplies its distance from one by {lean}`v n`. -/
 theorem map_one_add_pow_sub_one_of_lt (v : Valuation R Γ₀) {x : R} {n : ℕ}
     (hx : v x < v (n : R)) : v ((1 + x) ^ n - 1) = v (n : R) * v x := by
   have ha : v (1 + x) = 1 := v.map_one_add_of_lt (hx.trans_le (v.map_natCast_le_one n))
@@ -96,7 +99,7 @@ from one. -/
     (n : ℕ) (hn : v (n : R) = 1) : v ((1 + x) ^ n - 1) = v x := by
   rw [v.map_one_add_pow_sub_one_of_lt (hx.trans_eq hn.symm), hn, one_mul]
 
-/-- If `1 < q` and `v t < 1`, then `t ^ q - t` has the value of `t`. -/
+/-- If $`1 < q` and {lean}`v t < 1`, then $`t^q - t` has the value of {lean}`t`. -/
 theorem map_pow_sub_self_of_lt_one (v : Valuation R Γ₀) {q : ℕ} (hq : 1 < q) {t : R}
     (ht : v t < 1) : v (t ^ q - t) = v t := by
   -- `t ^ q - t = (t ^ (q - 1) - 1) * t`, where `t ^ (q - 1) - 1` has value `1`.
@@ -108,7 +111,7 @@ theorem map_pow_sub_self_of_lt_one (v : Valuation R Γ₀) {q : ℕ} (hq : 1 < q
     rw [sub_mul, ← pow_succ, Nat.sub_add_cancel hq.le, one_mul]
   rw [hfac, map_mul, h1, one_mul]
 
-/-- If `1 < q` and `1 < v x`, then `x ^ q - x` has the value `v x ^ q`. -/
+/-- If $`1 < q` and {lean}`1 < v x`, then $`x^q - x` has the value {lean}`v x ^ q`. -/
 theorem map_pow_sub_self_of_one_lt (v : Valuation R Γ₀) {x : R} {q : ℕ} (hq : 1 < q)
     (hx : 1 < v x) : v (x ^ q - x) = v x ^ q := by
   -- `x ^ q - x = (x ^ (q - 1) - 1) * x`, where `x ^ (q - 1) - 1` has value `v x ^ (q - 1)`.
@@ -126,8 +129,9 @@ section GroupWithZero
 
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- **Distance from one of an `n`-th root.** If `c ≤ v n` and `v (x - 1) < c`, then a bound
-`v (x ^ n - 1) ≤ c * γ` for the distance of `x ^ n` from one gives the bound `v (x - 1) ≤ γ`. -/
+/-- *Distance from one of an {lean}`n`-th root.* If {lean}`c ≤ v n` and {lean}`v (x - 1) < c`, then
+a bound {lean}`v (x ^ n - 1) ≤ c * γ` for the distance of $`x^n` from one gives the bound
+{lean}`v (x - 1) ≤ γ`. -/
 theorem map_sub_one_le_of_map_pow_sub_one_le (v : Valuation R Γ₀) {x : R} {n : ℕ} {c γ : Γ₀}
     (hc : c ≤ v (n : R)) (hx : v (x - 1) < c) (h : v (x ^ n - 1) ≤ c * γ) : v (x - 1) ≤ γ := by
   have hpow := v.map_one_add_pow_sub_one_of_lt (hx.trans_le hc)

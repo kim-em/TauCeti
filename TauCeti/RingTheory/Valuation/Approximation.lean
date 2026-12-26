@@ -8,30 +8,35 @@ module
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.Data.Int.WithZero
 public import TauCeti.RingTheory.Valuation.AbsoluteValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak approximation for discrete valuations
 
-This file proves weak approximation for a finite family of pairwise inequivalent `ℤᵐ⁰`-valued
-valuations. It first sends such a valuation through the strictly monotone embedding
-`ℤᵐ⁰ → ℝ≥0 → ℝ`, obtaining a real absolute value with exactly the same comparisons. Mathlib's
-abstract weak approximation theorem for real absolute values then supplies simultaneous open-ball
-approximation. For normalized valuations, shifting each target by an element of prescribed value
-gives the equality form with arbitrary integer orders.
+This file proves weak approximation for a finite family of pairwise inequivalent
+$`\mathbb{Z}^{m0}`-valued valuations. It first sends such a valuation through the strictly monotone
+embedding $`\mathbb{Z}^{m0} \to \mathbb{R}\ge0 \to \mathbb{R}`, obtaining a real absolute value with
+exactly the same comparisons. Mathlib's abstract weak approximation theorem for real absolute values
+then supplies simultaneous open-ball approximation. For normalized valuations, shifting each target
+by an element of prescribed value gives the equality form with arbitrary integer orders.
 
-The results below are the finite-family approximation engine for abstract `ℤᵐ⁰`-valued
+The results below are the finite-family approximation engine for abstract $`\mathbb{Z}^{m0}`-valued
 valuations: they mention neither function fields nor places. Weak approximation for places of an
-algebraic function field — Stichtenoth, *Algebraic Function Fields and Codes*, second edition,
-Theorem 1.3.1 — follows from `Valuation.exists_forall_sub_eq_exp` once the place API supplies the
-normalized valuation of a place and the inequivalence of distinct normalized places. The proof
-consumes Mathlib's `AbsoluteValue.denseRange_algebraMap_pi` rather than rebuilding the
-Artin--Whaples approximation argument.
+algebraic function field — Stichtenoth, _Algebraic Function Fields and Codes_, second edition,
+Theorem 1.3.1 — follows from {forward}`Valuation.exists_forall_sub_eq_exp` once the place API
+supplies the normalized valuation of a place and the inequivalence of distinct normalized places.
+The proof consumes Mathlib's {name}`AbsoluteValue.denseRange_algebraMap_pi` rather than rebuilding
+the Artin--Whaples approximation argument.
 
 ## Main results
 
-* `Valuation.toRealAbsoluteValue` realizes a `ℤᵐ⁰`-valued valuation as a real absolute value.
-* `Valuation.exists_forall_sub_lt` gives simultaneous open-ball approximation.
-* `Valuation.exists_forall_sub_eq_exp` gives prescribed integer orders for normalized valuations.
+* {forward}`Valuation.toRealAbsoluteValue` realizes a $`\mathbb{Z}^{m0}`-valued valuation as a real
+  absolute value.
+* {forward}`Valuation.exists_forall_sub_lt` gives simultaneous open-ball approximation.
+* {forward}`Valuation.exists_forall_sub_eq_exp` gives prescribed integer orders for normalized
+  valuations.
 -/
 
 public section
@@ -65,10 +70,10 @@ section DivisionRing
 
 variable {K : Type*} [DivisionRing K]
 
-/-- A `ℤᵐ⁰`-valued valuation, viewed as a real absolute value through the base-two embedding of
-its value group. This changes neither comparisons nor equivalence of valuations.
+/-- A $`\mathbb{Z}^{m0}`-valued valuation, viewed as a real absolute value through the base-two
+embedding of its value group. This changes neither comparisons nor equivalence of valuations.
 
-A division ring is needed already here: an `AbsoluteValue` vanishes only at `0`, whereas a
+A division ring is needed already here: an {name}`AbsoluteValue` vanishes only at $`0`, whereas a
 valuation on a general ring may have nontrivial support. -/
 noncomputable def toRealAbsoluteValue (v : Valuation K ℤᵐ⁰) : AbsoluteValue K ℝ :=
   @toAbsoluteValue K ℝ ℤᵐ⁰ _ _ _ Real.partialOrder (by infer_instance) v
@@ -115,8 +120,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- In the product `(j : ι) → WithAbs (av j)`, the distance from the point `y` of the `i`-th
-factor to the `i`-th component of the diagonal image of `x` is `av i (x - y)`. -/
+/-- In the product {lean}`(j : ι) → WithAbs (av j)`, the distance from the point {lean}`y` of the
+{lean}`i`-th factor to the {lean}`i`-th component of the diagonal image of {lean}`x` is
+{lean}`av i (x - y)`. -/
 private theorem dist_toAbs_algebraMap_pi {ι : Type*} (av : ι → AbsoluteValue K ℝ) (i : ι)
     (x y : K) :
     dist (WithAbs.toAbs (av i) y) (algebraMap K ((j : ι) → WithAbs (av j)) x i) =
@@ -163,8 +169,8 @@ theorem exists_forall_sub_lt {ι : Type*} [Finite ι] (v : ι → Valuation K �
       exact withZeroMulIntToReal_strictMono.lt_iff_lt.mp (hxi.trans_le hiradius)
 
 /-- Equality-form weak approximation for finitely many normalized discrete valuations. The error
-at index `i` has the prescribed valuation `exp (-r i)`, hence the prescribed additive order
-`r i`. -/
+at index $`i` has the prescribed valuation $`\exp(-r(i))`, hence the prescribed additive order
+$`r(i)`. -/
 theorem exists_forall_sub_eq_exp {ι : Type*} [Finite ι] (v : ι → Valuation K ℤᵐ⁰)
     (h_surjective : ∀ i, Function.Surjective (v i))
     (h_inequiv : Pairwise fun i j ↦ ¬(v i).IsEquiv (v j))

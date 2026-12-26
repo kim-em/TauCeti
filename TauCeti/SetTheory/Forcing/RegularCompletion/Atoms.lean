@@ -8,37 +8,41 @@ module
 public import Mathlib.Order.Atoms
 public import TauCeti.SetTheory.Forcing.Atomless
 public import TauCeti.SetTheory.Forcing.RegularCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atoms of the regular-open completion
 
-The atoms of a Boolean algebra `B` into which a preorder `P` of forcing conditions has a completion
-map `e` are read off from `P`. A condition `p` has an atom `e p` as image exactly when any two
-strengthenings of `p` are compatible, and every atom of `B` is such an image. Consequently:
+The atoms of a Boolean algebra $`B` into which a preorder $`P` of forcing conditions has a
+completion map $`e` are read off from $`P`. A condition $`p` has an atom $`e(p)` as image exactly
+when any two strengthenings of $`p` are compatible, and every atom of $`B` is such an image.
+Consequently:
 
-* `B` has no atoms exactly when `P` is atomless in the forcing sense
-  (`TauCeti.Forcing.IsAtomless`): every condition has two incompatible strengthenings.
-* `B` is atomic exactly when every condition can be strengthened to one whose strengthenings are
+* $`B` has no atoms exactly when $`P` is atomless in the forcing sense
+  ({name}`TauCeti.Forcing.IsAtomless`): every condition has two incompatible strengthenings.
+* $`B` is atomic exactly when every condition can be strengthened to one whose strengthenings are
   pairwise compatible.
 
-These characterizations apply in particular to the regular-open completion `RO(P)`.
+These characterizations apply in particular to the regular-open completion $`\operatorname{RO}(P)`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CompletionMap.isAtom_apply_iff`: the image of `p` is an atom exactly when any
-  two strengthenings of `p` are compatible.
-* `TauCeti.Forcing.CompletionMap.exists_apply_eq_of_isAtom`: every atom is the image of a
+* {forward}`TauCeti.Forcing.CompletionMap.isAtom_apply_iff`: the image of $`p` is an atom exactly
+  when any two strengthenings of $`p` are compatible.
+* {forward}`TauCeti.Forcing.CompletionMap.exists_apply_eq_of_isAtom`: every atom is the image of a
   condition.
-* `TauCeti.Forcing.CompletionMap.forall_not_isAtom_iff`: `B` has no atoms exactly when every
-  condition has two incompatible strengthenings.
-* `TauCeti.Forcing.CompletionMap.isAtomic_iff`: `B` is atomic exactly when every condition has a
-  strengthening whose strengthenings are pairwise compatible.
-* `TauCeti.Forcing.forall_not_isAtom_regularCompletion_iff`: atomless forcing has an atomless
-  regular-open completion, and conversely.
+* {forward}`TauCeti.Forcing.CompletionMap.forall_not_isAtom_iff`: $`B` has no atoms exactly when
+  every condition has two incompatible strengthenings.
+* {forward}`TauCeti.Forcing.CompletionMap.isAtomic_iff`: $`B` is atomic exactly when every condition
+  has a strengthening whose strengthenings are pairwise compatible.
+* {forward}`TauCeti.Forcing.forall_not_isAtom_regularCompletion_iff`: atomless forcing has an
+  atomless regular-open completion, and conversely.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 -/
 
 public section
@@ -51,8 +55,8 @@ namespace CompletionMap
 
 variable {B : Type*} [BooleanAlgebra B] (e : CompletionMap P B) {p : P} {b : B}
 
-/-- The image of a condition `p` is an atom exactly when any two strengthenings of `p` are
-compatible. -/
+/-- The image of a condition {lean}`p` is an atom exactly when any two strengthenings of {lean}`p`
+are compatible. -/
 theorem isAtom_apply_iff : IsAtom (e p) ↔ ∀ q ≤ p, ∀ r ≤ p, ∃ s, s ≤ q ∧ s ≤ r := by
   refine ⟨fun h q hq r hr ↦ e.inf_ne_bot_iff.1 ?_, fun h ↦ isAtom_iff_le_of_ge.2
     ⟨e.ne_bot p, fun b hb hbp ↦ ?_⟩⟩
@@ -104,26 +108,27 @@ end CompletionMap
 
 variable {p : P}
 
-/-- The image of a condition `p` in `RO(P)` is an atom exactly when any two strengthenings of `p`
-are compatible. -/
+/-- The image of a condition {lean}`p` in $`\operatorname{RO}(P)` is an atom exactly when any two
+strengthenings of {lean}`p` are compatible. -/
 theorem isAtom_regularCondition_iff :
     IsAtom (regularCondition p) ↔ ∀ q ≤ p, ∀ r ≤ p, ∃ s, s ≤ q ∧ s ≤ r := by
   rw [← regularCompletionMap.isAtom_apply_iff, coe_regularCompletionMap]
 
-/-- `RO(P)` has an atom exactly when some condition has pairwise compatible strengthenings. -/
+/-- $`\operatorname{RO}(P)` has an atom exactly when some condition has pairwise compatible
+strengthenings. -/
 theorem exists_isAtom_regularCompletion_iff :
     (∃ b : RegularCompletion P, IsAtom b) ↔
       ∃ p : P, ∀ q ≤ p, ∀ r ≤ p, ∃ s, s ≤ q ∧ s ≤ r :=
   regularCompletionMap.exists_isAtom_iff
 
-/-- Atomless forcing has an atomless completion: `RO(P)` has no atoms exactly when every condition
-has two incompatible strengthenings. -/
+/-- Atomless forcing has an atomless completion: $`\operatorname{RO}(P)` has no atoms exactly when
+every condition has two incompatible strengthenings. -/
 theorem forall_not_isAtom_regularCompletion_iff :
     (∀ b : RegularCompletion P, ¬IsAtom b) ↔ IsAtomless P :=
   regularCompletionMap.forall_not_isAtom_iff
 
-/-- `RO(P)` is atomic exactly when every condition has a strengthening whose strengthenings are
-pairwise compatible. -/
+/-- $`\operatorname{RO}(P)` is atomic exactly when every condition has a strengthening whose
+strengthenings are pairwise compatible. -/
 theorem isAtomic_regularCompletion_iff :
     IsAtomic (RegularCompletion P) ↔ ∀ p : P, ∃ q ≤ p, ∀ r ≤ q, ∀ s ≤ q, ∃ t, t ≤ r ∧ t ≤ s :=
   regularCompletionMap.isAtomic_iff

@@ -7,96 +7,109 @@ module
 
 public import TauCeti.RingTheory.Huber.RingOfDefinition
 public import TauCeti.RingTheory.WittVector.IntervalRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The window subring of `𝕎 O[1/(p [ϖ])]` and the interval norm
+# The window subring of $`\mathbb{W} O[1/(p [\varpi])]` and the interval norm
 
-Let `O` be the ring of integers of a valuation `v : Valuation K ℝ≥0` on a field `K`, perfect of
-characteristic `p`, and let `ϖ ∈ O` be a pseudouniformiser, `0 < v(ϖ) < 1`. In a localisation `B`
-of `𝕎 O` away from `p [ϖ]`, for nonnegative rationals `q = a / b` and `q' = a' / b'` in lowest
-terms, consider the fractions
+Let $`O` be the ring of integers of a valuation $`v \colon K \to \mathbb{R}_{\ge 0}` on a field
+$`K`, perfect of characteristic $`p`, and let $`\varpi \in O` be a pseudouniformiser,
+$`0 < v(\varpi) < 1`. In a localisation $`B` of $`\mathbb{W} O` away from $`p [\varpi]`, for
+nonnegative rationals $`q = a / b` and $`q' = a' / b'` in lowest terms, consider the fractions
 
-```text
+```
 [ϖ] ^ b / p ^ a,      p ^ a' / [ϖ] ^ b'
 ```
 
-(`TauCeti.WittVector.radiusLowerFrac`, `TauCeti.WittVector.radiusUpperFrac`) and the subring
+({forward}`TauCeti.WittVector.radiusLowerFrac`, {forward}`TauCeti.WittVector.radiusUpperFrac`) and
+the subring
 
-```text
+```
 𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']
 ```
 
-of `B` they generate over `𝕎 O` (`TauCeti.WittVector.windowSubring`). A valuation `w` on `B` is
-at most `1` at the first fraction exactly when `w([ϖ]) ^ b ≤ w(p) ^ a`, the lower radius bound
-`q ≤ κ(w)`, and at the second exactly when `w(p) ^ a' ≤ w([ϖ]) ^ b'`, the upper radius bound
-`κ(w) ≤ q'`. So the window subring is the ring of definition `A₀[T / s]`, for `A₀ = 𝕎 O`, of the
-rational localisation of `𝕎 O` at the window `{q ≤ κ ≤ q'}` of the Fargues–Fontaine curve,
-presented by these two fractions.
+of $`B` they generate over $`\mathbb{W} O` ({forward}`TauCeti.WittVector.windowSubring`). A
+valuation $`w` on $`B` is at most $`1` at the first fraction exactly when
+$`w([\varpi])^b \le w(p)^a`, the lower radius bound $`q \le \kappa(w)`, and at the second exactly
+when $`w(p)^{a'} \le w([\varpi])^{b'}`, the upper radius bound $`\kappa(w) \le q'`. So the window
+subring is the ring of definition $`A_0[T / s]`, for $`A_0 = \mathbb{W} O`, of the rational
+localisation of $`\mathbb{W} O` at the window $`\{q \le \kappa \le q'\}` of the Fargues–Fontaine
+curve, presented by these two fractions.
 
-The interval ring `B^I` is instead the completion of `𝕎 O[1/(p [ϖ])]` for the interval norm
-`λ_I = max(λ_{ρ₁}, λ_{ρ₂})` (`TauCeti.WittVector.IntervalLocalization`). The main theorem compares
-the two topologies. If the radii are the ones matching the window,
+The interval ring $`B^I` is instead the completion of $`\mathbb{W} O[1/(p [\varpi])]` for the
+interval norm $`\lambda_I = \max(\lambda_{\rho_1}, \lambda_{\rho_2})`
+({name}`TauCeti.WittVector.IntervalLocalization`). The main theorem compares the two topologies. If
+the radii are the ones matching the window,
 
-```text
+```
 ρ₁ ^ a = v(ϖ) ^ b,      ρ₂ ^ a' = v(ϖ) ^ b',      ρ₁ ≤ ρ₂,
 ```
 
-that is `ρ₁ = v(ϖ) ^ (1 / q)` and `ρ₂ = v(ϖ) ^ (1 / q')`, then the window subring is open and
-bounded for `λ_I`, hence a ring of definition of `𝕎 O[1/(p [ϖ])]` with the interval norm (Wedhorn,
-Lemma 6.2). This is the analytic input for identifying `B^I` with the completed coordinate ring of
-the window.
+that is $`\rho_1 = v(\varpi)^{1 / q}` and $`\rho_2 = v(\varpi)^{1 / q'}`, then the window subring is
+open and bounded for $`\lambda_I`, hence a ring of definition of $`\mathbb{W} O[1/(p [\varpi])]`
+with the interval norm (Wedhorn, Lemma 6.2). This is the analytic input for identifying $`B^I` with
+the completed coordinate ring of the window.
 
-For the same radii, the integral closure of the window subring in `𝕎 O[1/(p [ϖ])]` is the unit
-ball of `λ_I`, and so the closure of its image in `B^I` is the unit ball `B^{I,+}`. The plus ring
-`A_U⁺` of a rational localisation is the closure of the image of the integral closure of
-`A⁺[T / s]` (`TauCeti.Huber.PairOfDefinition.completedPlusSubring`). With `A⁺ = 𝕎 O`, this
-equality is the analytic input for identifying the plus ring of the window with `B^{I,+}`, which
-transporting it along the isomorphism between the coordinate ring of the window and `B^I`
-achieves (`TauCeti.WittVector.map_completedPlusSubring_windowNumerators`).
+For the same radii, the integral closure of the window subring in $`\mathbb{W} O[1/(p [\varpi])]` is
+the unit ball of $`\lambda_I`, and so the closure of its image in $`B^I` is the unit ball
+$`B^{I,+}`. The plus ring $`A_U^+` of a rational localisation is the closure of the image of the
+integral closure of $`A^+[T / s]`
+({name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Plus")}`TauCeti.Huber.PairOfDefinition.completedPlusSubring`).
+With $`A^+ = \mathbb{W} O`, this equality is the analytic input for identifying the plus ring of the
+window with $`B^{I,+}`, which transporting it along the isomorphism between the coordinate ring of
+the window and $`B^I` achieves
+({name (scope := "TauCeti.RingTheory.WittVector.Window.Localization")}`TauCeti.WittVector.map_completedPlusSubring_windowNumerators`).
 
 ## Proof outline
 
-Boundedness holds because both fractions have interval norm at most `1`. Openness comes from the
-unit ball: every `x` with `λ_I(x) ≤ 1` lies in the window subring after multiplication by
-`[ϖ] ^ (b + b')`. Write `x = y / (p [ϖ]) ^ m` and expand `y = ∑ₙ [yₙ] pⁿ` in Teichmüller
-coordinates. The bound `λ_{ρ₁}(x) ≤ 1` controls the terms with `n < m`, which carry a negative
-power of `p` and are reached through `[ϖ] ^ b / p ^ a`. The bound `λ_{ρ₂}(x) ≤ 1` controls the
-terms with `n ≥ m`, which carry a negative power of `[ϖ]` and are reached through
-`p ^ a' / [ϖ] ^ b'`. In each case the valuation inequality makes a power of `ϖ` divide `yₙ` in
-`O`. The tail `p ^ (M + 1) z` of the expansion is absorbed by a power of `p ^ a' / [ϖ] ^ b'`.
+Boundedness holds because both fractions have interval norm at most $`1`. Openness comes from the
+unit ball: every $`x` with $`\lambda_I(x) \le 1` lies in the window subring after multiplication by
+$`[\varpi]^{b + b'}`. Write $`x = y / (p [\varpi])^m` and expand $`y = \sum_n [y_n] p^n` in
+Teichmüller coordinates. The bound $`\lambda_{\rho_1}(x) \le 1` controls the terms with $`n < m`,
+which carry a negative power of $`p` and are reached through $`[\varpi]^b / p^a`. The bound
+$`\lambda_{\rho_2}(x) \le 1` controls the terms with $`n \ge m`, which carry a negative power of
+$`[\varpi]` and are reached through $`p^{a'} / [\varpi]^{b'}`. In each case the valuation inequality
+makes a power of $`\varpi` divide $`y_n` in $`O`. The tail $`p^{M + 1} z` of the expansion is
+absorbed by a power of $`p^{a'} / [\varpi]^{b'}`.
 
 ## Main definitions
 
-* `TauCeti.WittVector.radiusLowerFrac` : the fraction `[ϖ] ^ b / p ^ a` for `q = a / b`.
-* `TauCeti.WittVector.radiusUpperFrac` : the fraction `p ^ a' / [ϖ] ^ b'` for `q' = a' / b'`.
-* `TauCeti.WittVector.windowSubring` : the subring `𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']`.
+* {forward}`TauCeti.WittVector.radiusLowerFrac` : the fraction $`[\varpi]^b / p^a` for $`q = a / b`.
+* {forward}`TauCeti.WittVector.radiusUpperFrac` : the fraction $`p^{a'} / [\varpi]^{b'}` for
+  $`q' = a' / b'`.
+* {forward}`TauCeti.WittVector.windowSubring` : the subring
+  $`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]`.
 
 ## Main results
 
-* `TauCeti.WittVector.radiusLowerFrac_mul_algebraMap` and
-  `TauCeti.WittVector.radiusUpperFrac_mul_algebraMap` : the defining equations of the fractions.
-* `TauCeti.WittVector.windowSubring_le_iff` : the universal property of the window subring.
-* `TauCeti.WittVector.algebraMap_teichmuller_pow_mul_mem_windowSubring_of_norm_le_one` : the
-  unit ball of `λ_I` lies in `[ϖ] ^ -(b + b')` times the window subring.
-* `TauCeti.WittVector.isOpen_windowSubring` : the window subring is open for `λ_I`.
-* `TauCeti.WittVector.windowSubring_le_powerBoundedSubring` and
-  `TauCeti.WittVector.isBounded_windowSubring` : the window subring lies in the unit ball of `λ_I`,
-  so it is bounded.
-* `TauCeti.WittVector.exists_pairOfDefinition_ringOfDefinition_eq_windowSubring` : for the radii
-  of the window, the window subring is a ring of definition of `𝕎 O[1/(p [ϖ])]` with the interval
-  norm.
-* `TauCeti.WittVector.isIntegral_windowSubring_of_norm_le_one` : the unit ball of `λ_I` is
-  integral over the window subring.
-* `TauCeti.WittVector.integralClosure_windowSubring_eq_powerBoundedSubring` : for the radii of the
-  window, the integral closure of the window subring is the unit ball of `λ_I`.
-* `TauCeti.WittVector.topologicalClosure_map_coeRingHom_integralClosure_windowSubring` : for the
-  radii of the window, the closure in `B^I` of the image of that integral closure is `B^{I,+}`.
+* {forward}`TauCeti.WittVector.radiusLowerFrac_mul_algebraMap` and
+  {forward}`TauCeti.WittVector.radiusUpperFrac_mul_algebraMap` : the defining equations of the
+  fractions.
+* {forward}`TauCeti.WittVector.windowSubring_le_iff` : the universal property of the window subring.
+* {forward}`TauCeti.WittVector.algebraMap_teichmuller_pow_mul_mem_windowSubring_of_norm_le_one` :
+  the unit ball of $`\lambda_I` lies in $`[\varpi]^{-(b + b')}` times the window subring.
+* {forward}`TauCeti.WittVector.isOpen_windowSubring` : the window subring is open for $`\lambda_I`.
+* {forward}`TauCeti.WittVector.windowSubring_le_powerBoundedSubring` and
+  {forward}`TauCeti.WittVector.isBounded_windowSubring` : the window subring lies in the unit ball
+  of $`\lambda_I`, so it is bounded.
+* {forward}`TauCeti.WittVector.exists_pairOfDefinition_ringOfDefinition_eq_windowSubring` : for the
+  radii of the window, the window subring is a ring of definition of $`\mathbb{W} O[1/(p [\varpi])]`
+  with the interval norm.
+* {forward}`TauCeti.WittVector.isIntegral_windowSubring_of_norm_le_one` : the unit ball of
+  $`\lambda_I` is integral over the window subring.
+* {forward}`TauCeti.WittVector.integralClosure_windowSubring_eq_powerBoundedSubring` : for the radii
+  of the window, the integral closure of the window subring is the unit ball of $`\lambda_I`.
+* {forward}`TauCeti.WittVector.topologicalClosure_map_coeRingHom_integralClosure_windowSubring` :
+  for the radii of the window, the closure in $`B^I` of the image of that integral closure is
+  $`B^{I,+}`.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, lecture notes, Arizona Winter School 2017,
-  §3.1, for the interval rings `B^I` and the windows.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Lemma 6.2 and
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, lecture notes, Arizona Winter School 2017,
+  §3.1, for the interval rings $`B^I` and the windows.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Lemma 6.2 and
   Proposition and Definition 5.51, and §8.1 for the plus ring of a rational localisation.
 -/
 
@@ -125,7 +138,8 @@ private theorem isUnit_algebraMap_teichmuller :
     IsUnit (algebraMap (𝕎 O) B (teichmuller p ϖ)) :=
   IsLocalization.Away.isUnit_of_dvd ((p : 𝕎 O) * teichmuller p ϖ) (dvd_mul_left _ _)
 
-/-- The Laurent monomial `[ϖ] ^ α p ^ β` of `B`, for integers `α` and `β`. -/
+/-- The Laurent monomial $`[\varpi]^{\alpha} p^{\beta}` of {lean}`B`, for integers {lean}`α` and
+{lean}`β`. -/
 private noncomputable def mono (α β : ℤ) : B :=
   ((isUnit_algebraMap_teichmuller p ϖ B).unit ^ α *
     (isUnit_algebraMap_natCast p ϖ B).unit ^ β : Bˣ)
@@ -149,22 +163,23 @@ private theorem mono_zero : mono p ϖ B 0 0 = 1 := by
   simp [mono]
 
 variable (p ϖ B) in
-/-- **The fraction `[ϖ] ^ b / p ^ a`** of a localisation `B` of `𝕎 O` away from `p [ϖ]`, for
-`q = a / b` in lowest terms. Since `p` is a unit of `B`, a valuation `w` on `B` has `w(x) ≤ 1` at
-this fraction `x` exactly when `w([ϖ]) ^ b ≤ w(p) ^ a`, the lower radius bound `q ≤ κ(w)`. -/
+/-- *The fraction $`[\varpi]^b / p^a`* of a localisation {lean}`B` of $`\mathbb{W} O` away from
+$`p [\varpi]`, for $`q = a / b` in lowest terms. Since {lean}`p` is a unit of {lean}`B`, a valuation
+$`w` on {lean}`B` has $`w(x) \le 1` at this fraction $`x` exactly when $`w([\varpi])^b \le w(p)^a`,
+the lower radius bound $`q \le \kappa(w)`. -/
 noncomputable def radiusLowerFrac (q : ℚ≥0) : B :=
   mono p ϖ B q.den (-q.num)
 
 variable (p ϖ B) in
-/-- **The fraction `p ^ a' / [ϖ] ^ b'`** of a localisation `B` of `𝕎 O` away from `p [ϖ]`, for
-`q' = a' / b'` in lowest terms. Since `[ϖ]` is a unit of `B`, a valuation `w` on `B` has
-`w(x) ≤ 1` at this fraction `x` exactly when `w(p) ^ a' ≤ w([ϖ]) ^ b'`, the upper radius bound
-`κ(w) ≤ q'`. -/
+/-- *The fraction $`p^{a'} / [\varpi]^{b'}`* of a localisation {lean}`B` of $`\mathbb{W} O` away
+from $`p [\varpi]`, for $`q' = a' / b'` in lowest terms. Since $`[\varpi]` is a unit of {lean}`B`, a
+valuation $`w` on {lean}`B` has $`w(x) \le 1` at this fraction $`x` exactly when
+$`w(p)^{a'} \le w([\varpi])^{b'}`, the upper radius bound $`\kappa(w) \le q'`. -/
 noncomputable def radiusUpperFrac (q' : ℚ≥0) : B :=
   mono p ϖ B (-q'.den) q'.num
 
-/-- **The defining equation of `[ϖ] ^ b / p ^ a`**: its product with `p ^ a` is `[ϖ] ^ b`. It
-determines the fraction, since `p` is a unit of `B`. -/
+/-- *The defining equation of $`[\varpi]^b / p^a`*: its product with $`p^a` is $`[\varpi]^b`. It
+determines the fraction, since {lean}`p` is a unit of {lean}`B`. -/
 theorem radiusLowerFrac_mul_algebraMap (q : ℚ≥0) :
     radiusLowerFrac p ϖ B q * algebraMap (𝕎 O) B ((p : 𝕎 O) ^ q.num) =
       algebraMap (𝕎 O) B (teichmuller p ϖ ^ q.den) := by
@@ -174,8 +189,8 @@ theorem radiusLowerFrac_mul_algebraMap (q : ℚ≥0) :
   rw [radiusLowerFrac, ← h₁, ← h₂, ← mono_add]
   simp
 
-/-- **The defining equation of `p ^ a' / [ϖ] ^ b'`**: its product with `[ϖ] ^ b'` is `p ^ a'`. It
-determines the fraction, since `[ϖ]` is a unit of `B`. -/
+/-- *The defining equation of $`p^{a'} / [\varpi]^{b'}`*: its product with $`[\varpi]^{b'}` is
+$`p^{a'}`. It determines the fraction, since $`[\varpi]` is a unit of {lean}`B`. -/
 theorem radiusUpperFrac_mul_algebraMap (q' : ℚ≥0) :
     radiusUpperFrac p ϖ B q' * algebraMap (𝕎 O) B (teichmuller p ϖ ^ q'.den) =
       algebraMap (𝕎 O) B ((p : 𝕎 O) ^ q'.num) := by
@@ -186,42 +201,43 @@ theorem radiusUpperFrac_mul_algebraMap (q' : ℚ≥0) :
   simp
 
 variable (p ϖ B) in
-/-- **The window subring `𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']`** of a localisation `B` of
-`𝕎 O` away from `p [ϖ]`, for `q = a / b` and `q' = a' / b'` in lowest terms: the subring generated
-over `𝕎 O` by `radiusLowerFrac p ϖ B q` and `radiusUpperFrac p ϖ B q'`. This is the ring
-`A₀[T / s]`, for `A₀ = 𝕎 O`, that the rational localisation of `𝕎 O` at the window
-`{q ≤ κ ≤ q'}`, presented by these two fractions, carries as its ring of definition. -/
+/-- *The window subring $`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]`* of a localisation
+{lean}`B` of $`\mathbb{W} O` away from $`p [\varpi]`, for $`q = a / b` and $`q' = a' / b'` in lowest
+terms: the subring generated over $`\mathbb{W} O` by {lean}`radiusLowerFrac p ϖ B q` and
+{lean}`radiusUpperFrac p ϖ B q'`. This is the ring $`A_0[T / s]`, for $`A_0 = \mathbb{W} O`, that
+the rational localisation of $`\mathbb{W} O` at the window $`\{q \le \kappa \le q'\}`, presented by
+these two fractions, carries as its ring of definition. -/
 noncomputable def windowSubring (q q' : ℚ≥0) : Subring B :=
   (Algebra.adjoin (𝕎 O) {radiusLowerFrac p ϖ B q, radiusUpperFrac p ϖ B q'}).toSubring
 
 variable {q q' : ℚ≥0}
 
-/-- The window subring is the subring generated by the two fractions over `𝕎 O`. -/
+/-- The window subring is the subring generated by the two fractions over $`\mathbb{W} O`. -/
 theorem windowSubring_def :
     windowSubring p ϖ B q q' =
       (Algebra.adjoin (𝕎 O) {radiusLowerFrac p ϖ B q, radiusUpperFrac p ϖ B q'}).toSubring :=
   (rfl)
 
-/-- The image of `𝕎 O` lies in the window subring. -/
+/-- The image of $`\mathbb{W} O` lies in the window subring. -/
 @[simp]
 theorem algebraMap_mem_windowSubring (x : 𝕎 O) :
     algebraMap (𝕎 O) B x ∈ windowSubring p ϖ B q q' :=
   Subalgebra.algebraMap_mem _ x
 
-/-- The fraction `[ϖ] ^ b / p ^ a` lies in the window subring. -/
+/-- The fraction $`[\varpi]^b / p^a` lies in the window subring. -/
 @[simp]
 theorem radiusLowerFrac_mem_windowSubring :
     radiusLowerFrac p ϖ B q ∈ windowSubring p ϖ B q q' :=
   Algebra.subset_adjoin (Set.mem_insert _ _)
 
-/-- The fraction `p ^ a' / [ϖ] ^ b'` lies in the window subring. -/
+/-- The fraction $`p^{a'} / [\varpi]^{b'}` lies in the window subring. -/
 @[simp]
 theorem radiusUpperFrac_mem_windowSubring :
     radiusUpperFrac p ϖ B q' ∈ windowSubring p ϖ B q q' :=
   Algebra.subset_adjoin (Set.mem_insert_of_mem _ rfl)
 
-/-- **The universal property of the window subring**: it lies in a subring `S` of `B` exactly
-when `S` contains the image of `𝕎 O` and the two fractions. -/
+/-- *The universal property of the window subring*: it lies in a subring {lean}`S` of {lean}`B`
+exactly when {lean}`S` contains the image of $`\mathbb{W} O` and the two fractions. -/
 theorem windowSubring_le_iff {S : Subring B} :
     windowSubring p ϖ B q q' ≤ S ↔ (∀ x, algebraMap (𝕎 O) B x ∈ S) ∧
       radiusLowerFrac p ϖ B q ∈ S ∧ radiusUpperFrac p ϖ B q' ∈ S := by
@@ -234,9 +250,11 @@ theorem windowSubring_le_iff {S : Subring B} :
     Algebra.adjoin_le (Set.insert_subset_iff.mpr ⟨hf, Set.singleton_subset_iff.mpr hg⟩)
   exact fun x hx ↦ hle hx
 
-/-- A Laurent monomial `[ϖ] ^ α p ^ β` with `(α, β) = i (b, -a) + j (-b', a') + (k, l)`,
-`i, j, k, l ≥ 0`, times an element of `𝕎 O`, lies in the window subring: it is
-`u (radiusLowerFrac q) ^ i (radiusUpperFrac q') ^ j [ϖ] ^ k p ^ l`. -/
+/-- A Laurent monomial $`[\varpi]^{\alpha} p^{\beta}` with
+$`(\alpha, \beta) = i (b, -a) + j (-b', a') + (k, l)`, $`i, j, k, l \ge 0`, times an element of
+$`\mathbb{W} O`, lies in the window subring: it is
+$`u \cdot \operatorname{radiusLowerFrac}(q)^i \operatorname{radiusUpperFrac}(q')^j [\varpi]^k p^l`.
+-/
 private theorem algebraMap_mul_mono_mem_windowSubring (u : 𝕎 O) (i j k l : ℕ) {α β : ℤ}
     (hα : α = i * q.den - j * q'.den + k) (hβ : β = -(i * q.num) + j * q'.num + l) :
     algebraMap (𝕎 O) B u * mono p ϖ B α β ∈ windowSubring p ϖ B q q' := by
@@ -249,7 +267,7 @@ private theorem algebraMap_mul_mono_mem_windowSubring (u : 𝕎 O) (i j k l : �
     (Subring.mul_mem _ (Subring.pow_mem _ radiusLowerFrac_mem_windowSubring i)
       (Subring.pow_mem _ radiusUpperFrac_mem_windowSubring j)) (algebraMap_mem_windowSubring _))
 
-/-- Every element of `B` is `y / (p [ϖ]) ^ m` for some `y ∈ 𝕎 O`. -/
+/-- Every element of {lean}`B` is $`y / (p [\varpi])^m` for some $`y \in \mathbb{W} O`. -/
 private theorem exists_eq_algebraMap_mul_mono (x : B) :
     ∃ (m : ℕ) (y : 𝕎 O), x * algebraMap (𝕎 O) B (((p : 𝕎 O) * teichmuller p ϖ) ^ m) =
       algebraMap (𝕎 O) B y ∧ x = algebraMap (𝕎 O) B y * mono p ϖ B (-m) (-m) := by
@@ -269,7 +287,8 @@ private theorem mono_natCast_zero_right (α : ℕ) :
     mono p ϖ B α 0 = algebraMap (𝕎 O) B (teichmuller p ϖ ^ α) := by
   simpa using mono_natCast (p := p) (ϖ := ϖ) (B := B) α 0
 
-/-- If `ϖ ^ e` divides `y ϖ ^ c` in `O`, then `[y] = [u] [ϖ] ^ (e - c)` in `B` for some `u ∈ O`. -/
+/-- If $`\varpi^e` divides $`y \varpi^c` in {lean}`O`, then $`[y] = [u] [\varpi]^{e - c}` in
+{lean}`B` for some $`u \in O`. -/
 private theorem exists_algebraMap_teichmuller_eq {y : O} {e c : ℕ}
     (h : ϖ ^ e ∣ y * ϖ ^ c) :
     ∃ u : O, algebraMap (𝕎 O) B (teichmuller p y) =
@@ -288,14 +307,16 @@ private theorem exists_algebraMap_teichmuller_eq {y : O} {e c : ℕ}
         rw [mul_assoc, ← mono_add]; simp [mono_zero]
     _ = _ := by rw [hyu, mul_assoc, ← mono_add]; simp [sub_eq_add_neg]
 
-/-- `[ϖ] ^ N` times `u [ϖ] ^ γ p ^ δ / (p [ϖ]) ^ m` is `u [ϖ] ^ (N + γ - m) p ^ (δ - m)`. -/
+/-- $`[\varpi]^N` times $`u [\varpi]^{\gamma} p^{\delta} / (p [\varpi])^m` is
+$`u [\varpi]^{N + \gamma - m} p^{\delta - m}`. -/
 private theorem mono_mul_algebraMap_mul_mono_mul_mono (N : ℕ) (u : 𝕎 O) (γ δ : ℤ) (m : ℕ) :
     mono p ϖ B N 0 * (algebraMap (𝕎 O) B u * mono p ϖ B γ δ * mono p ϖ B (-m) (-m)) =
       algebraMap (𝕎 O) B u * mono p ϖ B (N + γ - m) (δ - m) := by
   rw [mul_left_comm, mul_assoc, ← mono_add, ← mono_add]
   congr 2 <;> ring
 
-/-- The `N`-th power of a term `[c] pⁱ / (p [ϖ]) ^ m` is `[c ^ N] [ϖ] ^ (-N m) p ^ (N i - N m)`. -/
+/-- The {lean}`N`-th power of a term $`[c] p^i / (p [\varpi])^m` is
+$`[c^N] [\varpi]^{-N m} p^{N i - N m}`. -/
 private theorem pow_algebraMap_teichmuller_mul_pow_mul_mono (c : O) (i m N : ℕ) :
     (algebraMap (𝕎 O) B (teichmuller p c * (p : 𝕎 O) ^ i) * mono p ϖ B (-m) (-m)) ^ N =
       algebraMap (𝕎 O) B (teichmuller p (c ^ N)) * mono p ϖ B (-(N * m)) (N * i - N * m) := by
@@ -303,8 +324,9 @@ private theorem pow_algebraMap_teichmuller_mul_pow_mul_mono (c : O) (i m N : ℕ
     mono_pow, mono_pow, mul_assoc, ← mono_add]
   congr 2 <;> ring
 
-/-- If `ϖ ^ e` divides `c ϖ ^ d` in `O`, then `[c] [ϖ] ^ α p ^ β` lies in the window subring as
-soon as `(α + e - d, β)` is `i (b, -a) + j (-b', a') + (k, l)` with `i, j, k, l ≥ 0`. -/
+/-- If $`\varpi^e` divides $`c \varpi^d` in {lean}`O`, then $`[c] [\varpi]^{\alpha} p^{\beta}` lies
+in the window subring as soon as $`(\alpha + e - d, \beta)` is $`i(b, -a) + j(-b', a') + (k, l)`
+with $`i, j, k, l \ge 0`. -/
 private theorem algebraMap_teichmuller_mul_mono_mem_windowSubring {c : O} {e d : ℕ}
     (h : ϖ ^ e ∣ c * ϖ ^ d) (i j k l : ℕ) {α β : ℤ}
     (hα : α + e - d = i * q.den - j * q'.den + k) (hβ : β = -(i * q.num) + j * q'.num + l) :
@@ -324,8 +346,8 @@ variable {p ϖ} {K : Type*} [Field K] [Algebra O K] {v : Valuation K ℝ≥0}
 variable (hv : v.Integers O) (hϖ : ϖ ≠ 0) (hϖ' : v (algebraMap O K ϖ) < 1) {ρ₁ ρ₂ : ℝ≥0}
   (hρ₁ : ρ₁ ∈ Set.Ioo 0 1) (hρ₂ : ρ₂ ∈ Set.Ioo 0 1)
 
-/-- A bound `λ_ρ(x) ≤ 1` on `x = y / (p [ϖ]) ^ m` bounds the Teichmüller coordinates of `y`:
-`v(yₙ) ρ ^ n ≤ (ρ v(ϖ)) ^ m`. -/
+/-- A bound $`\lambda_\rho(x) \le 1` on $`x = y / (p [\varpi])^m` bounds the Teichmüller coordinates
+of {lean}`y`: $`v(y_n) \rho^n \le (\rho v(\varpi))^m`. -/
 private theorem valuation_teichmullerCoeff_mul_pow_le {B : Type*} [CommRing B]
     [Algebra (𝕎 O) B] [IsLocalization.Away ((p : 𝕎 O) * teichmuller p ϖ) B] {ρ : ℝ≥0}
     (hρ : ρ ∈ Set.Ioo 0 1) {x : B} (hx : gaussValuationAway p hv hϖ ρ hρ B x ≤ 1) {m : ℕ}
@@ -342,7 +364,7 @@ private theorem valuation_teichmullerCoeff_mul_pow_le {B : Type*} [CommRing B]
     _ ≤ (ρ * v (algebraMap O K ϖ)) ^ m := mul_le_of_le_one_left zero_le hx
 
 omit [CharP O p] [PerfectRing O p] in
-/-- Rewriting `[c] = [u] [ϖ] ^ e` in a term `[c] pⁱ / (p [ϖ]) ^ m`. -/
+/-- Rewriting $`[c] = [u] [\varpi]^e` in a term $`[c] p^i / (p [\varpi])^m`. -/
 private theorem algebraMap_teichmuller_mul_pow_mul_mono_eq {B : Type*} [CommRing B]
     [Algebra (𝕎 O) B] [IsLocalization.Away ((p : 𝕎 O) * teichmuller p ϖ) B] {c u : O} {e : ℤ}
     (hu : algebraMap (𝕎 O) B (teichmuller p c) =
@@ -355,10 +377,12 @@ private theorem algebraMap_teichmuller_mul_pow_mul_mono_eq {B : Type*} [CommRing
 
 omit [CharP O p] [PerfectRing O p] in
 include hv hρ₁ in
-/-- **A term with a negative power of `p` lies in the window subring, up to `[ϖ] ^ (b + b')`.**
-If `i < m` and `v(c) ρ₁ ^ i ≤ (ρ₁ v(ϖ)) ^ m`, then writing `m - i = j a + r` with `r < a`, the
-bound makes `ϖ ^ (m + j b)` divide `c = ϖ ^ (m + j b) u`, and
-`[ϖ] ^ (b + b') [c] pⁱ / (p [ϖ]) ^ m = [u] ([ϖ] ^ b / p ^ a) ^ (j + 1) [ϖ] ^ b' p ^ (a - r)`. -/
+/-- *A term with a negative power of {lean}`p` lies in the window subring, up to
+$`[\varpi]^{b + b'}`.* If $`i < m` and $`v(c) \rho_1^i \le (\rho_1 v(\varpi))^m`, then writing
+$`m - i = j a + r` with $`r < a`, the bound makes $`\varpi^{m + j b}` divide
+$`c = \varpi^{m + j b} u`, and
+$`[\varpi]^{b + b'} [c] p^i / (p [\varpi])^m = [u] ([\varpi]^b / p^a)^{j + 1} [\varpi]^{b'} p^{a - r}`.
+-/
 private theorem mono_mul_algebraMap_teichmuller_mul_pow_mem_windowSubring_of_lt {B : Type*}
     [CommRing B] [Algebra (𝕎 O) B] [IsLocalization.Away ((p : 𝕎 O) * teichmuller p ϖ) B]
     (h₁ : ρ₁ ^ q.num ≤ v (algebraMap O K ϖ) ^ q.den) (ha : 0 < q.num) {c : O} {i m : ℕ}
@@ -389,10 +413,11 @@ private theorem mono_mul_algebraMap_teichmuller_mul_pow_mem_windowSubring_of_lt 
 
 omit [CharP O p] [PerfectRing O p] in
 include hv hρ₂ in
-/-- **A term with a nonnegative power of `p` lies in the window subring, up to
-`[ϖ] ^ (b + b')`.** If `m ≤ i` and `v(c) ρ₂ ^ i ≤ (ρ₂ v(ϖ)) ^ m`, then writing `i - m = j a' + r`
-with `r < a'`, the bound makes `ϖ ^ m` divide `c ϖ ^ ((j + 1) b') = ϖ ^ m u`, and
-`[ϖ] ^ (b + b') [c] pⁱ / (p [ϖ]) ^ m = [u] (p ^ a' / [ϖ] ^ b') ^ j [ϖ] ^ b p ^ r`. -/
+/-- *A term with a nonnegative power of {lean}`p` lies in the window subring, up to
+$`[\varpi]^{b + b'}`.* If $`m \le i` and $`v(c) \rho_2^i \le (\rho_2 v(\varpi))^m`, then writing
+$`i - m = j a' + r` with $`r < a'`, the bound makes $`\varpi^m` divide
+$`c \varpi^{(j + 1) b'} = \varpi^m u`, and
+$`[\varpi]^{b + b'} [c] p^i / (p [\varpi])^m = [u] (p^{a'} / [\varpi]^{b'})^j [\varpi]^b p^r`. -/
 private theorem mono_mul_algebraMap_teichmuller_mul_pow_mem_windowSubring_of_le {B : Type*}
     [CommRing B] [Algebra (𝕎 O) B] [IsLocalization.Away ((p : 𝕎 O) * teichmuller p ϖ) B]
     (h₂ : v (algebraMap O K ϖ) ^ q'.den ≤ ρ₂ ^ q'.num) (ha' : 0 < q'.num) {c : O} {i m : ℕ}
@@ -428,10 +453,11 @@ private theorem mono_mul_algebraMap_teichmuller_mul_pow_mem_windowSubring_of_le 
 
 local notation "L" => IntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂
 
-/-- **The unit ball of the interval norm lies in the window subring, up to `[ϖ] ^ (b + b')`.**
-If `ρ₁ ^ a ≤ v(ϖ) ^ b` and `v(ϖ) ^ b' ≤ ρ₂ ^ a'` for `q = a / b` and `q' = a' / b' ≠ 0` in lowest
-terms, then `[ϖ] ^ (b + b') x ∈ 𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']` for every `x` with
-`λ_I(x) ≤ 1`. -/
+/-- *The unit ball of the interval norm lies in the window subring, up to $`[\varpi]^{b + b'}`.* If
+$`\rho_1^a \le v(\varpi)^b` and $`v(\varpi)^{b'} \le \rho_2^{a'}` for $`q = a / b` and
+$`q' = a' / b' \ne 0` in lowest terms, then
+$`[\varpi]^{b + b'} x \in \mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]` for every
+{lean}`x` with $`\lambda_I(x) \le 1`. -/
 theorem algebraMap_teichmuller_pow_mul_mem_windowSubring_of_norm_le_one
     (h₁ : ρ₁ ^ q.num ≤ v (algebraMap O K ϖ) ^ q.den)
     (h₂ : v (algebraMap O K ϖ) ^ q'.den ≤ ρ₂ ^ q'.num) (hq' : q' ≠ 0) {x : L} (hx : ‖x‖ ≤ 1) :
@@ -471,9 +497,9 @@ theorem algebraMap_teichmuller_pow_mul_mem_windowSubring_of_norm_le_one
     · push_cast [Nat.cast_sub q'.den_pos]; ring
     · push_cast; ring
 
-/-- **The window subring is open for the interval norm**, if `ρ₁ ^ a ≤ v(ϖ) ^ b` and
-`v(ϖ) ^ b' ≤ ρ₂ ^ a'` for `q = a / b` and `q' = a' / b' ≠ 0` in lowest terms: it contains every `x`
-with `λ_I(x)` small. -/
+/-- *The window subring is open for the interval norm*, if $`\rho_1^a \le v(\varpi)^b` and
+$`v(\varpi)^{b'} \le \rho_2^{a'}` for $`q = a / b` and $`q' = a' / b' \ne 0` in lowest terms: it
+contains every $`x` with $`\lambda_I(x)` small. -/
 theorem isOpen_windowSubring (h₁ : ρ₁ ^ q.num ≤ v (algebraMap O K ϖ) ^ q.den)
     (h₂ : v (algebraMap O K ϖ) ^ q'.den ≤ ρ₂ ^ q'.num) (hq' : q' ≠ 0) :
     IsOpen (windowSubring p ϖ L q q' : Set L) := by
@@ -518,8 +544,8 @@ theorem isOpen_windowSubring (h₁ : ρ₁ ^ q.num ≤ v (algebraMap O K ϖ) ^ q
   · exact pow_pos (by exact_mod_cast hρ₁.1) k
   · exact pow_pos (by exact_mod_cast hρ₂.1) k
 
-/-- The interval norm of a fraction `x` with `x y' = y` is at most `1` when `λ_{ρᵢ}(y) ≤ λ_{ρᵢ}(y')`
-at both radii. -/
+/-- The interval norm of a fraction {lean}`x` with $`x y' = y` is at most $`1` when
+$`\lambda_{\rho_i}(y) \le \lambda_{\rho_i}(y')` at both radii. -/
 private theorem norm_le_one_of_mul_algebraMap_eq {x : L} {y y' : 𝕎 O}
     (h : x * algebraMap (𝕎 O) L y' = algebraMap (𝕎 O) L y)
     (hy₁ : gaussValuation p hv ρ₁ hρ₁.2 y ≤ gaussValuation p hv ρ₁ hρ₁.2 y')
@@ -536,10 +562,10 @@ private theorem norm_le_one_of_mul_algebraMap_eq {x : L} {y y' : 𝕎 O}
   rw [IntervalLocalization.norm_def]
   exact max_le (by exact_mod_cast hlam hρ₁ hy₁) (by exact_mod_cast hlam hρ₂ hy₂)
 
-/-- **The window subring consists of power-bounded elements**, if `v(ϖ) ^ b ≤ ρᵢ ^ a` and
-`ρᵢ ^ a' ≤ v(ϖ) ^ b'` at both radii, for `q = a / b` and `q' = a' / b'` in lowest terms: both
-fractions, and so the whole window subring, lie in the unit ball of `λ_I`, which is the
-power-bounded subring of `𝕎 O[1/(p [ϖ])]`. -/
+/-- *The window subring consists of power-bounded elements*, if $`v(\varpi)^b \le \rho_i^a` and
+$`\rho_i^{a'} \le v(\varpi)^{b'}` at both radii, for $`q = a / b` and $`q' = a' / b'` in lowest
+terms: both fractions, and so the whole window subring, lie in the unit ball of $`\lambda_I`, which
+is the power-bounded subring of $`\mathbb{W} O[1/(p [\varpi])]`. -/
 theorem windowSubring_le_powerBoundedSubring (hf₁ : v (algebraMap O K ϖ) ^ q.den ≤ ρ₁ ^ q.num)
     (hf₂ : v (algebraMap O K ϖ) ^ q.den ≤ ρ₂ ^ q.num)
     (hg₁ : ρ₁ ^ q'.num ≤ v (algebraMap O K ϖ) ^ q'.den)
@@ -563,9 +589,10 @@ theorem windowSubring_le_powerBoundedSubring (hf₁ : v (algebraMap O K ϖ) ^ q.
     · simpa using hg₂
     · simpa [map_eq_zero_iff _ hv.hom_inj, hϖ] using congrArg (gaussValuation p hv ρ₁ hρ₁.2) h
 
-/-- **The window subring is bounded for the interval norm**, if `v(ϖ) ^ b ≤ ρᵢ ^ a` and
-`ρᵢ ^ a' ≤ v(ϖ) ^ b'` at both radii, for `q = a / b` and `q' = a' / b'` in lowest terms: it lies in
-the unit ball of `λ_I` by `TauCeti.WittVector.windowSubring_le_powerBoundedSubring`. -/
+/-- *The window subring is bounded for the interval norm*, if $`v(\varpi)^b \le \rho_i^a` and
+$`\rho_i^{a'} \le v(\varpi)^{b'}` at both radii, for $`q = a / b` and $`q' = a' / b'` in lowest
+terms: it lies in the unit ball of $`\lambda_I` by
+{name}`TauCeti.WittVector.windowSubring_le_powerBoundedSubring`. -/
 theorem isBounded_windowSubring (hf₁ : v (algebraMap O K ϖ) ^ q.den ≤ ρ₁ ^ q.num)
     (hf₂ : v (algebraMap O K ϖ) ^ q.den ≤ ρ₂ ^ q.num)
     (hg₁ : ρ₁ ^ q'.num ≤ v (algebraMap O K ϖ) ^ q'.den)
@@ -574,11 +601,12 @@ theorem isBounded_windowSubring (hf₁ : v (algebraMap O K ϖ) ^ q.den ≤ ρ₁
   (isBounded_closedBall_zero 1).subset <| IntervalLocalization.coe_powerBoundedSubring p hv hϖ hϖ'
     hρ₁ hρ₂ ▸ windowSubring_le_powerBoundedSubring hv hϖ hϖ' hρ₁ hρ₂ hf₁ hf₂ hg₁ hg₂
 
-/-- **The window subring is a ring of definition for the interval norm.** If the radii are those
-of the window `{q ≤ κ ≤ q'}`, that is `ρ₁ ^ a = v(ϖ) ^ b`, `ρ₂ ^ a' = v(ϖ) ^ b'` and `ρ₁ ≤ ρ₂` for
-`q = a / b` and `q' = a' / b'` in lowest terms, then `𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']` is
-a ring of definition of `𝕎 O[1/(p [ϖ])]` with the interval norm `λ_I`. So `λ_I` defines the
-topology of the rational localisation of `𝕎 O` at the window. -/
+/-- *The window subring is a ring of definition for the interval norm.* If the radii are those of
+the window $`\{q \le \kappa \le q'\}`, that is $`\rho_1^a = v(\varpi)^b`,
+$`\rho_2^{a'} = v(\varpi)^{b'}` and $`\rho_1 \le \rho_2` for $`q = a / b` and $`q' = a' / b'` in
+lowest terms, then $`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]` is a ring of definition
+of $`\mathbb{W} O[1/(p [\varpi])]` with the interval norm $`\lambda_I`. So $`\lambda_I` defines the
+topology of the rational localisation of $`\mathbb{W} O` at the window. -/
 theorem exists_pairOfDefinition_ringOfDefinition_eq_windowSubring
     (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
     (h₂ : ρ₂ ^ q'.num = v (algebraMap O K ϖ) ^ q'.den) (h₁₂ : ρ₁ ≤ ρ₂) :
@@ -596,9 +624,10 @@ theorem exists_pairOfDefinition_ringOfDefinition_eq_windowSubring
 
 omit [CharP O p] [PerfectRing O p] in
 include hv hρ₁ in
-/-- **A power of a term with a negative power of `p` lies in the window subring.** If `i < m`,
-say `m = i + k`, and `v(c) ρ₁ ^ i ≤ (ρ₁ v(ϖ)) ^ m`, then `ϖ ^ (a m + b k)` divides `c ^ a`, and the
-`a`-th power of `[c] pⁱ / (p [ϖ]) ^ m` is `[c ^ a / ϖ ^ (a m + b k)] ([ϖ] ^ b / p ^ a) ^ k`. -/
+/-- *A power of a term with a negative power of {lean}`p` lies in the window subring.* If $`i < m`,
+say $`m = i + k`, and $`v(c) \rho_1^i \le (\rho_1 v(\varpi))^m`, then $`\varpi^{a m + b k}` divides
+$`c^a`, and the $`a`-th power of $`[c] p^i / (p [\varpi])^m` is
+$`[c^a / \varpi^{a m + b k}] ([\varpi]^b / p^a)^k`. -/
 private theorem pow_algebraMap_teichmuller_mul_pow_mul_mono_mem_windowSubring_of_lt {B : Type*}
     [CommRing B] [Algebra (𝕎 O) B] [IsLocalization.Away ((p : 𝕎 O) * teichmuller p ϖ) B]
     (h₁ : ρ₁ ^ q.num ≤ v (algebraMap O K ϖ) ^ q.den) {c : O} {i m : ℕ} (hi : i < m)
@@ -625,10 +654,10 @@ private theorem pow_algebraMap_teichmuller_mul_pow_mul_mono_mem_windowSubring_of
 
 omit [CharP O p] [PerfectRing O p] in
 include hv hρ₂ in
-/-- **A power of a term with a nonnegative power of `p` lies in the window subring.** If
-`m ≤ i`, say `i = m + k`, and `v(c) ρ₂ ^ i ≤ (ρ₂ v(ϖ)) ^ m`, then `ϖ ^ (a' m)` divides
-`c ^ a' ϖ ^ (b' k)`, and the `a'`-th power of `[c] pⁱ / (p [ϖ]) ^ m` is
-`[c ^ a' ϖ ^ (b' k) / ϖ ^ (a' m)] (p ^ a' / [ϖ] ^ b') ^ k`. -/
+/-- *A power of a term with a nonnegative power of {lean}`p` lies in the window subring.* If
+$`m \le i`, say $`i = m + k`, and $`v(c) \rho_2^i \le (\rho_2 v(\varpi))^m`, then $`\varpi^{a' m}`
+divides $`c^{a'} \varpi^{b' k}`, and the $`a'`-th power of $`[c] p^i / (p [\varpi])^m` is
+$`[c^{a'} \varpi^{b' k} / \varpi^{a' m}] (p^{a'} / [\varpi]^{b'})^k`. -/
 private theorem pow_algebraMap_teichmuller_mul_pow_mul_mono_mem_windowSubring_of_le {B : Type*}
     [CommRing B] [Algebra (𝕎 O) B] [IsLocalization.Away ((p : 𝕎 O) * teichmuller p ϖ) B]
     (h₂ : v (algebraMap O K ϖ) ^ q'.den ≤ ρ₂ ^ q'.num) {c : O} {i m : ℕ} (hi : m ≤ i)
@@ -655,10 +684,10 @@ private theorem pow_algebraMap_teichmuller_mul_pow_mul_mono_mem_windowSubring_of
   · push_cast; ring
   · push_cast; ring
 
-/-- **The unit ball of the interval norm is integral over the window subring.** If
-`ρ₁ ^ a ≤ v(ϖ) ^ b` and `v(ϖ) ^ b' ≤ ρ₂ ^ a'` for `q = a / b` and `q' = a' / b' ≠ 0` in lowest
-terms, then every `x ∈ 𝕎 O[1/(p [ϖ])]` with `λ_I(x) ≤ 1` is integral over
-`𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']`. -/
+/-- *The unit ball of the interval norm is integral over the window subring.* If
+$`\rho_1^a \le v(\varpi)^b` and $`v(\varpi)^{b'} \le \rho_2^{a'}` for $`q = a / b` and
+$`q' = a' / b' \ne 0` in lowest terms, then every $`x \in \mathbb{W} O[1/(p [\varpi])]` with
+$`\lambda_I(x) \le 1` is integral over $`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]`. -/
 theorem isIntegral_windowSubring_of_norm_le_one
     (h₁ : ρ₁ ^ q.num ≤ v (algebraMap O K ϖ) ^ q.den)
     (h₂ : v (algebraMap O K ϖ) ^ q'.den ≤ ρ₂ ^ q'.num) (hq' : q' ≠ 0) {x : L} (hx : ‖x‖ ≤ 1) :
@@ -702,11 +731,12 @@ theorem isIntegral_windowSubring_of_norm_le_one
     · push_cast [Nat.cast_sub q'.den_pos]; ring
     · push_cast; ring
 
-/-- **The integral closure of the window subring is the unit ball of the interval norm.** If the
-radii are those of the window `{q ≤ κ ≤ q'}`, that is `ρ₁ ^ a = v(ϖ) ^ b`, `ρ₂ ^ a' = v(ϖ) ^ b'`
-and `ρ₁ ≤ ρ₂` for `q = a / b` and `q' = a' / b'` in lowest terms, then the integral closure of
-`𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']` in `𝕎 O[1/(p [ϖ])]` is the power-bounded subring, the
-set of `x` with `λ_I(x) ≤ 1` (`TauCeti.WittVector.IntervalLocalization.coe_powerBoundedSubring`). -/
+/-- *The integral closure of the window subring is the unit ball of the interval norm.* If the radii
+are those of the window $`\{q \le \kappa \le q'\}`, that is $`\rho_1^a = v(\varpi)^b`,
+$`\rho_2^{a'} = v(\varpi)^{b'}` and $`\rho_1 \le \rho_2` for $`q = a / b` and $`q' = a' / b'` in
+lowest terms, then the integral closure of $`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]`
+in $`\mathbb{W} O[1/(p [\varpi])]` is the power-bounded subring, the set of $`x` with
+$`\lambda_I(x) \le 1` ({name}`TauCeti.WittVector.IntervalLocalization.coe_powerBoundedSubring`). -/
 theorem integralClosure_windowSubring_eq_powerBoundedSubring
     (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
     (h₂ : ρ₂ ^ q'.num = v (algebraMap O K ϖ) ^ q'.den) (h₁₂ : ρ₁ ≤ ρ₂) :
@@ -723,15 +753,16 @@ theorem integralClosure_windowSubring_eq_powerBoundedSubring
     mem_closedBall_zero_iff] at hx
   exact isIntegral_windowSubring_of_norm_le_one hv hϖ hϖ' hρ₁ hρ₂ h₁.le h₂.ge hq' hx
 
-/-- **`B^{I,+}` is the closure of the integral closure of the window subring.** If the radii are
-those of the window `{q ≤ κ ≤ q'}`, as in
-`TauCeti.WittVector.integralClosure_windowSubring_eq_powerBoundedSubring`, then the closure in
-`B^I` of the image of the integral closure of `𝕎 O[[ϖ] ^ b / p ^ a, p ^ a' / [ϖ] ^ b']` in
-`𝕎 O[1/(p [ϖ])]` is the power-bounded subring of `B^I`, its unit ball `B^{I,+}`
-(`TauCeti.WittVector.coe_powerBoundedSubring_intervalRing`). The left-hand side has the shape of
-the plus ring `A_U⁺` of a rational localisation
-(`TauCeti.Huber.PairOfDefinition.completedPlusSubring`), with `A⁺ = 𝕎 O` and `A⁺[T/s]` the window
-subring. -/
+/-- *$`B^{I,+}` is the closure of the integral closure of the window subring.* If the radii are
+those of the window $`\{q \le \kappa \le q'\}`, as in
+{name}`TauCeti.WittVector.integralClosure_windowSubring_eq_powerBoundedSubring`, then the closure in
+$`B^I` of the image of the integral closure of
+$`\mathbb{W} O[[\varpi]^b / p^a, p^{a'} / [\varpi]^{b'}]` in $`\mathbb{W} O[1/(p [\varpi])]` is the
+power-bounded subring of $`B^I`, its unit ball $`B^{I,+}`
+({name}`TauCeti.WittVector.coe_powerBoundedSubring_intervalRing`). The left-hand side has the shape
+of the plus ring $`A_U^+` of a rational localisation
+({name (scope := "TauCeti.RingTheory.Huber.LocalizationTopology.Plus")}`TauCeti.Huber.PairOfDefinition.completedPlusSubring`),
+with $`A^+ = \mathbb{W} O` and $`A^+[T/s]` the window subring. -/
 theorem topologicalClosure_map_coeRingHom_integralClosure_windowSubring
     (h₁ : ρ₁ ^ q.num = v (algebraMap O K ϖ) ^ q.den)
     (h₂ : ρ₂ ^ q'.num = v (algebraMap O K ϖ) ^ q'.den) (h₁₂ : ρ₁ ≤ ρ₂) :

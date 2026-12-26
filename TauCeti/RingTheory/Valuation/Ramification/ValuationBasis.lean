@@ -9,42 +9,46 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.RingTheory.Valuation.Ramification.FundamentalInequality
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.RingTheory.Valuation.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation bases and equality in the fundamental inequality
 
-Let `vL` be a valuation on a field `L` extending a valuation `vK` on a subfield `K`, with `L / K`
-finite, ramification index `e = [Γ_L : Γ_K]` and residue degree `f = [k_L : k_K]`. The fundamental
-inequality says `e · f ≤ [L : K]`. A *valuation basis* is a `K`-basis of `L` that is valuation
-independent (`Valuation.ValuationIndependent`): every combination of it has the largest value of
-its terms. This file proves that equality `e · f = [L : K]` holds exactly when `L` has a valuation
-basis, and that it then has a *standard* one, formed by the products `x q * y j` of elements `x q`
-whose values represent the classes of `Γ_L / Γ_K` with elements `y j` of the valuation ring whose
-residues form a basis of `k_L / k_K`.
+Let $`vL` be a valuation on a field $`L` extending a valuation $`vK` on a subfield $`K`, with
+$`L / K` finite, ramification index $`e = [\Gamma_L : \Gamma_K]` and residue degree
+$`f = [k_L : k_K]`. The fundamental inequality says $`e \cdot f \le [L : K]`. A _valuation basis_ is
+a $`K`-basis of $`L` that is valuation independent ({name}`Valuation.ValuationIndependent`): every
+combination of it has the largest value of its terms. This file proves that equality
+$`e \cdot f = [L : K]` holds exactly when $`L` has a valuation basis, and that it then has a
+_standard_ one, formed by the products $`x(q) \cdot y(j)` of elements $`x(q)` whose values represent
+the classes of $`\Gamma_L / \Gamma_K` with elements $`y(j)` of the valuation ring whose residues
+form a basis of $`k_L / k_K`.
 
-The key step is that a valuation independent family of nonzero elements has at most `e · f`
-members. Sort its members by the classes of their values modulo `Γ_K`. Within one class the values
-differ by values of elements of `K`, so rescaling by elements of `K` and by a common element of `L`
-turns the members of the class into elements of value `1`, still valuation independent; their
-residues are then linearly independent over `k_K`, so each class has at most `f` members, and
-there are at most `e` classes.
+The key step is that a valuation independent family of nonzero elements has at most $`e \cdot f`
+members. Sort its members by the classes of their values modulo $`\Gamma_K`. Within one class the
+values differ by values of elements of $`K`, so rescaling by elements of $`K` and by a common
+element of $`L` turns the members of the class into elements of value $`1`, still valuation
+independent; their residues are then linearly independent over $`k_K`, so each class has at most
+$`f` members, and there are at most $`e` classes.
 
 ## Main results
 
-* `Valuation.ValuationIndependent.natCard_le_ramificationIdx_mul_finrank_residueField`: a valuation
-  independent family of nonzero elements has at most `e · f` members.
-* `Valuation.ValuationIndependent.ramificationIdx_mul_finrank_residueField_eq_finrank`: if `L` has
-  a valuation basis, then `e · f = [L : K]`.
-* `Valuation.HasExtension.exists_basis_mul_of_ramificationIdx_mul_finrank_residueField_eq_finrank`:
-  if `e · f = [L : K]`, then `L` has a standard valuation basis.
-* `Valuation.HasExtension.ramificationIdx_mul_finrank_residueField_eq_finrank_iff`:
-  `e · f = [L : K]` exactly when `L` has a valuation basis.
+* {forward}`Valuation.ValuationIndependent.natCard_le_ramificationIdx_mul_finrank_residueField`: a
+  valuation independent family of nonzero elements has at most $`e \cdot f` members.
+* {forward}`Valuation.ValuationIndependent.ramificationIdx_mul_finrank_residueField_eq_finrank`: if
+  $`L` has a valuation basis, then $`e \cdot f = [L : K]`.
+* {forward}`Valuation.HasExtension.exists_basis_mul_of_ramificationIdx_mul_finrank_residueField_eq_finrank`:
+  if $`e \cdot f = [L : K]`, then $`L` has a standard valuation basis.
+* {forward}`Valuation.HasExtension.ramificationIdx_mul_finrank_residueField_eq_finrank_iff`:
+  $`e \cdot f = [L : K]` exactly when $`L` has a valuation basis.
 
 ## References
 
 * A. Blaszczok, P. Cubides Kovacsics and F.-V. Kuhlmann, *On valuation independence and defectless
   extensions of valued fields*, J. Algebra 587 (2021), Lemma 2.2 and Proposition 3.1.
-* F.-V. Kuhlmann, *Elimination of ramification I: the generalized stability theorem*, Trans. Amer.
+* F.-V. Kuhlmann, _Elimination of ramification I: the generalized stability theorem_, Trans. Amer.
   Math. Soc. 362 (2010), §1.
 -/
 
@@ -64,7 +68,8 @@ local notation "L₀" => vL.valuationSubring
 variable [Module.Finite K L]
 
 /-- A valuation independent family of nonzero elements whose values all lie in the class of the
-value of one element `z` modulo the value group of `K` has at most `[k_L : k_K]` members. -/
+value of one element {lean}`z` modulo the value group of {lean}`K` has at most $`[k_L : k_K]`
+members. -/
 private theorem ValuationIndependent.natCard_le_finrank_residueField {ι : Type*} {b : ι → L}
     (h : vL.ValuationIndependent K b) (hb : ∀ i, b i ≠ 0) (z : L)
     (hz : ∀ i, ∃ a : K, vL (b i) = vL (a • z)) :
@@ -85,9 +90,9 @@ private theorem ValuationIndependent.natCard_le_finrank_residueField {ι : Type*
   rw [Nat.card_eq_fintype_card]
   exact hli.fintype_card_le_finrank
 
-/-- **A valuation independent family has at most `e · f` members.** A valuation independent family
-of nonzero elements of a finite extension `L / K` of valued fields has at most `e · f` members,
-where `e = [Γ_L : Γ_K]` and `f = [k_L : k_K]`. -/
+/-- *A valuation independent family has at most $`e \cdot f` members.* A valuation independent
+family of nonzero elements of a finite extension $`L / K` of valued fields has at most $`e \cdot f`
+members, where $`e = [\Gamma_L : \Gamma_K]` and $`f = [k_L : k_K]`. -/
 theorem ValuationIndependent.natCard_le_ramificationIdx_mul_finrank_residueField {ι : Type*}
     {b : ι → L} (h : vL.ValuationIndependent K b) (hb : ∀ i, b i ≠ 0) :
     Nat.card ι ≤ vL.ramificationIdx K * finrank (ResidueField K₀) (ResidueField L₀) := by
@@ -113,8 +118,8 @@ theorem ValuationIndependent.natCard_le_ramificationIdx_mul_finrank_residueField
     rw [← natCard_quotient_valueGroup_eq_ramificationIdx, Nat.card_eq_fintype_card]
     exact Finset.card_le_univ _
 
-/-- **A valuation basis gives equality in the fundamental inequality.** If a finite extension
-`L / K` of valued fields has a valuation independent basis, then `e · f = [L : K]`. -/
+/-- *A valuation basis gives equality in the fundamental inequality.* If a finite extension
+$`L / K` of valued fields has a valuation independent basis, then $`e \cdot f = [L : K]`. -/
 theorem ValuationIndependent.ramificationIdx_mul_finrank_residueField_eq_finrank {ι : Type*}
     {b : Basis ι K L} (h : vL.ValuationIndependent K b) :
     vL.ramificationIdx K * finrank (ResidueField K₀) (ResidueField L₀) = finrank K L :=
@@ -126,11 +131,11 @@ namespace HasExtension
 
 variable {vK} (vL)
 
-/-- **Equality in the fundamental inequality gives a standard valuation basis.** If a finite
-extension `L / K` of valued fields satisfies `e · f = [L : K]`, then `L` has a valuation
-independent basis formed by the products `x q * y j`, where the values of the `x q` represent the
-classes `q` of `Γ_L / Γ_K` and the residues of the `f` elements `y j` of the valuation ring are
-linearly independent over `k_K`, hence a basis of `k_L / k_K`. -/
+/-- *Equality in the fundamental inequality gives a standard valuation basis.* If a finite extension
+$`L / K` of valued fields satisfies $`e \cdot f = [L : K]`, then {lean}`L` has a valuation
+independent basis formed by the products $`x(q) \cdot y(j)`, where the values of the $`x(q)`
+represent the classes $`q` of $`\Gamma_L / \Gamma_K` and the residues of the $`f` elements $`y(j)`
+of the valuation ring are linearly independent over $`k_K`, hence a basis of $`k_L / k_K`. -/
 theorem exists_basis_mul_of_ramificationIdx_mul_finrank_residueField_eq_finrank
     (heq : vL.ramificationIdx K * finrank (ResidueField K₀) (ResidueField L₀) = finrank K L) :
     ∃ (x : vL.valueGroup ⧸ ((vL.comap (algebraMap K L)).valueGroup).subgroupOf vL.valueGroup → L)
@@ -161,9 +166,9 @@ theorem exists_basis_mul_of_ramificationIdx_mul_finrank_residueField_eq_finrank
   exact ⟨x, y, basisOfLinearIndependentOfCardEqFinrank' (K := K) _ hli hcard,
     fun q ↦ ⟨g q, hg q, hgq q⟩, hyli, hb, by rwa [hb]⟩
 
-/-- **Equality in the fundamental inequality is the existence of a valuation basis.** A finite
-extension `L / K` of valued fields satisfies `e · f = [L : K]` exactly when `L` has a valuation
-independent `K`-basis. -/
+/-- *Equality in the fundamental inequality is the existence of a valuation basis.* A finite
+extension $`L / K` of valued fields satisfies $`e \cdot f = [L : K]` exactly when {lean}`L` has a
+valuation independent {lean}`K`-basis. -/
 theorem ramificationIdx_mul_finrank_residueField_eq_finrank_iff :
     vL.ramificationIdx K * finrank (ResidueField K₀) (ResidueField L₀) = finrank K L ↔
       ∃ b : Basis (Fin (finrank K L)) K L, vL.ValuationIndependent K b := by

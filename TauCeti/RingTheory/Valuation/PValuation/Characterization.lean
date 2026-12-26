@@ -10,40 +10,45 @@ public import TauCeti.RingTheory.Valuation.PValuation.Core
 import Mathlib.RingTheory.Valuation.Algebraic
 import TauCeti.RingTheory.Valuation.PValuation.SameRank
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characterization of p-adically closed fields
 
-A p-valued field `(K, V)` of p-rank `d` is p-adically closed exactly when `V` is henselian and its
-value group is a `ℤ`-group, equivalently when `V` is henselian and the value group of the coarse
-valuation ring `V[1/p]` is divisible (Prestel–Roquette, Theorem 3.1). The forward implication is
-`TauCeti.IsPadicallyClosed.henselianLocalRing` together with
-`TauCeti.IsPadicallyClosed.surjective_pow_valueGroup_away`; this file proves the converse.
+A p-valued field $`(K, V)` of p-rank $`d` is p-adically closed exactly when $`V` is henselian and
+its value group is a $`\mathbb{Z}`-group, equivalently when $`V` is henselian and the value group of
+the coarse valuation ring $`V[1/p]` is divisible (Prestel–Roquette, Theorem 3.1). The forward
+implication is {name}`TauCeti.IsPadicallyClosed.henselianLocalRing` together with
+{name}`TauCeti.IsPadicallyClosed.surjective_pow_valueGroup_away`; this file proves the converse.
 
 The converse rests on Prestel–Roquette's Lemma 3.7,
-`TauCeti.IsPValuation.algebraMap_surjective_of_forall_exists_valuation_eq`: an algebraic
-extension `(L, W)` of the same p-rank of a henselian p-valued field `(K, V)` with the same value
-group is `K` itself.
+{name}`TauCeti.IsPValuation.algebraMap_surjective_of_forall_exists_valuation_eq`: an algebraic
+extension $`(L, W)` of the same p-rank of a henselian p-valued field $`(K, V)` with the same value
+group is $`K` itself.
 
-If the value group of `V` is a `ℤ`-group, every algebraic extension `(L, W)` of the same p-rank
-has the value group of `K`. Some power `|y| ^ N` of a value of `L` is a value of `K`, and the
-`ℤ`-group condition writes it as `|π| ^ (-k) · |t| ^ N` with `0 ≤ k < N`, where `π ∈ K` has
-the largest value below `1`. The value `|π|` stays the largest value below `1` in `L`, because
-`K` and `L` have the same p-rank: every element of `W` is congruent modulo `p` to an element of
-`V`. So `β = |y / t|` satisfies `β ^ N = |π| ^ (-k)`, which forces `β = 1` and `k = 0`.
+If the value group of $`V` is a $`\mathbb{Z}`-group, every algebraic extension $`(L, W)` of the same
+p-rank has the value group of $`K`. Some power $`|y|^N` of a value of $`L` is a value of $`K`, and
+the $`\mathbb{Z}`-group condition writes it as $`|\pi|^{-k} \cdot |t|^N` with $`0 \le k < N`, where
+$`\pi \in K` has the largest value below $`1`. The value $`|\pi|` stays the largest value below $`1`
+in $`L`, because $`K` and $`L` have the same p-rank: every element of $`W` is congruent modulo $`p`
+to an element of $`V`. So $`\beta = |y / t|` satisfies $`\beta^N = |\pi|^{-k}`, which forces
+$`\beta = 1` and $`k = 0`.
 
 ## Main results
 
-* `TauCeti.IsPValuation.exists_valuation_eq_algebraMap_of_isPresburgerGroup`: over a `ℤ`-group,
-  an algebraic extension of the same p-rank adds no values.
-* `TauCeti.IsPadicallyClosed.of_isPresburgerGroup`: a henselian p-valuation whose value group is a
-  `ℤ`-group is p-adically closed.
-* `TauCeti.isPadicallyClosed_iff`, `TauCeti.isPadicallyClosed_iff_forall_surjective_pow`:
-  **the characterization of p-adically closed fields** (Theorem 3.1).
+* {forward}`TauCeti.IsPValuation.exists_valuation_eq_algebraMap_of_isPresburgerGroup`: over a
+  $`\mathbb{Z}`-group, an algebraic extension of the same p-rank adds no values.
+* {forward}`TauCeti.IsPadicallyClosed.of_isPresburgerGroup`: a henselian p-valuation whose value
+  group is a $`\mathbb{Z}`-group is p-adically closed.
+* {forward}`TauCeti.isPadicallyClosed_iff`,
+  {forward}`TauCeti.isPadicallyClosed_iff_forall_surjective_pow`: *the characterization of
+  p-adically closed fields* (Theorem 3.1).
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, Theorem 3.1 (p.34) and Lemma 3.7 (p.48).
 -/
 
@@ -58,9 +63,10 @@ variable {K L : Type*} [Field K] [Field L] [Algebra K L] {p d : ℕ} {V : Valuat
 
 namespace IsPValuation
 
-/-- The `ℤ`-group condition on the value group of `V`, in terms of elements of `K`: there is
-`s ∈ K` with `1 < |s|` such that `|s⁻¹|` is the largest value below `1`, and for each `N > 0`
-every nonzero `r ∈ K` has `|r| = |s ^ k · t ^ N|` for some `k < N` and some nonzero `t ∈ K`. -/
+/-- The $`\mathbb{Z}`-group condition on the value group of {lean}`V`, in terms of elements of
+{lean}`K`: there is $`s \in K` with $`1 < |s|` such that $`|s^{-1}|` is the largest value below
+$`1`, and for each $`N > 0` every nonzero $`r \in K` has $`|r| = |s^k \cdot t^N|` for some $`k < N`
+and some nonzero $`t \in K`. -/
 private theorem exists_valuation_eq_pow_mul_pow (hΓ : IsPresburgerGroup V.ValueGroupˣ) :
     ∃ s : K, 1 < V.valuation s ∧
       (∀ a : K, V.valuation a < 1 → V.valuation a ≤ V.valuation s⁻¹) ∧
@@ -86,9 +92,10 @@ private theorem exists_valuation_eq_pow_mul_pow (hΓ : IsPresburgerGroup V.Value
     obtain ⟨t, ht0, rfl⟩ := ValuationSubring.exists_mk0_valuation_eq δ
     exact ⟨k, hk, t, ht0, by simpa [map_mul, map_pow] using congrArg Units.val hδ⟩
 
-/-- **Over a `ℤ`-group, an extension of the same p-rank adds no values.** Let `(L, W) / (K, V)` be
-an extension of p-valued fields of the same p-rank whose value group `Γ_K` is a `ℤ`-group. Then
-the value of every element of `L` algebraic over `K` is the value of an element of `K`. -/
+/-- *Over a $`\mathbb{Z}`-group, an extension of the same p-rank adds no values.* Let
+$`(L, W) / (K, V)` be an extension of p-valued fields of the same p-rank whose value group
+$`\Gamma_K` is a $`\mathbb{Z}`-group. Then the value of every element of {lean}`L` algebraic over
+{lean}`K` is the value of an element of {lean}`K`. -/
 theorem exists_valuation_eq_algebraMap_of_isPresburgerGroup (hV : IsPValuation p d V)
     (hW : IsPValuation p d W) (hVW : W.comap (algebraMap K L) = V)
     (hΓ : IsPresburgerGroup V.ValueGroupˣ) {y : L} (hy : IsAlgebraic K y) :
@@ -133,7 +140,7 @@ theorem exists_valuation_eq_algebraMap_of_isPresburgerGroup (hV : IsPValuation p
 
 end IsPValuation
 
-/-- **Henselian p-valued fields with a `ℤ`-group as value group are p-adically closed**
+/-- *Henselian p-valued fields with a $`\mathbb{Z}`-group as value group are p-adically closed*
 (Prestel–Roquette, Theorem 3.1, the converse implication). -/
 theorem IsPadicallyClosed.of_isPresburgerGroup (hV : IsPValuation p d V)
     [HenselianRing V (maximalIdeal V)] (hΓ : IsPresburgerGroup V.ValueGroupˣ) :
@@ -142,9 +149,9 @@ theorem IsPadicallyClosed.of_isPresburgerGroup (hV : IsPValuation p d V)
     fun y ↦ hV.exists_valuation_eq_algebraMap_of_isPresburgerGroup hW hVW hΓ
       (Algebra.IsAlgebraic.isAlgebraic y)⟩
 
-/-- **The characterization of p-adically closed fields** (Prestel–Roquette, Theorem 3.1). A
-valuation subring `V` is p-adically closed of p-rank `d` if and only if it is a henselian
-p-valuation of p-rank `d` whose value group is a `ℤ`-group. -/
+/-- *The characterization of p-adically closed fields* (Prestel–Roquette, Theorem 3.1). A valuation
+subring {lean}`V` is p-adically closed of p-rank {lean}`d` if and only if it is a henselian
+p-valuation of p-rank {lean}`d` whose value group is a $`\mathbb{Z}`-group. -/
 theorem isPadicallyClosed_iff : IsPadicallyClosed p d V ↔
     IsPValuation p d V ∧ HenselianLocalRing V ∧ IsPresburgerGroup V.ValueGroupˣ :=
   ⟨fun h ↦ ⟨h.isPValuation, h.henselianLocalRing,
@@ -152,10 +159,10 @@ theorem isPadicallyClosed_iff : IsPadicallyClosed p d V ↔
         fun _ hn ↦ h.surjective_pow_valueGroup_away hn⟩,
     fun ⟨hV, _, hΓ⟩ ↦ .of_isPresburgerGroup hV hΓ⟩
 
-/-- **The characterization of p-adically closed fields by the coarse value group**
-(Prestel–Roquette, Theorem 3.1). A valuation subring `V` is p-adically closed of p-rank `d` if and
-only if it is a henselian p-valuation of p-rank `d` and the value group of the coarse valuation
-subring `V[1/p]` is divisible. -/
+/-- *The characterization of p-adically closed fields by the coarse value group* (Prestel–Roquette,
+Theorem 3.1). A valuation subring {lean}`V` is p-adically closed of p-rank {lean}`d` if and only if
+it is a henselian p-valuation of p-rank {lean}`d` and the value group of the coarse valuation
+subring $`V[1/p]` is divisible. -/
 theorem isPadicallyClosed_iff_forall_surjective_pow : IsPadicallyClosed p d V ↔
     IsPValuation p d V ∧ HenselianLocalRing V ∧
       ∀ n : ℕ, n ≠ 0 →

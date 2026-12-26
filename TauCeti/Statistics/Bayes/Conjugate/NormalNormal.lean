@@ -11,41 +11,45 @@ import TauCeti.Algebra.BigOperators.Finset.SquaredDeviation
 import TauCeti.Probability.Distributions.Gaussian.Pi
 import TauCeti.Probability.Kernel.Posterior
 import TauCeti.Statistics.Bayes.NormalPosterior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal–normal conjugate update
 
-Let a location `θ` have the prior law `N(m, v)` and let `x : Fin n → ℝ` be `n` independent
-observations of law `N(θ, s)` given `θ`, with known variance `s ≠ 0`. Then the posterior law of
-`θ` given `x` is Gaussian: its precision is the sum `1 / v + n / s` of the precisions of the prior
-and of the observations, so its variance is `v s / (n v + s)`, and its mean is
-`m + v / (n v + s) · ∑ i, (x i - m)`, the precision-weighted average of the prior mean and the
+Let a location $`\theta` have the prior law $`N(m, v)` and let
+$`x : \operatorname{Fin}(n) \to \mathbb{R}` be $`n` independent observations of law $`N(\theta, s)`
+given $`\theta`, with known variance $`s \ne 0`. Then the posterior law of $`\theta` given $`x` is
+Gaussian: its precision is the sum $`1 / v + n / s` of the precisions of the prior and of the
+observations, so its variance is $`\frac{v s}{n v + s}`, and its mean is
+$`m + \frac{v}{n v + s} \sum_i (x(i) - m)`, the precision-weighted average of the prior mean and the
 observations.
 
-This file identifies Mathlib's posterior kernel `κ†μ` with this Gaussian law, for almost every
-observation under the marginal law `κ ∘ₘ μ`; at an observation of a null set the posterior kernel
-is not determined. The prior variance `v = 0` is allowed: then prior and posterior are the point
-mass at `m`. For `n = 0` the formula returns the prior.
+This file identifies Mathlib's posterior kernel $`\kappa^{\dagger}\mu` with this Gaussian law, for
+almost every observation under the marginal law $`\kappa \circ_m \mu`; at an observation of a null
+set the posterior kernel is not determined. The prior variance $`v = 0` is allowed: then prior and
+posterior are the point mass at $`m`. For $`n = 0` the formula returns the prior.
 
 ## Main results
 
-* `TauCeti.posterior_gaussianReal_gaussianReal`: the posterior of a Gaussian location under a
-  Gaussian prior, after `n` independent Gaussian observations of known variance.
+* {forward}`TauCeti.posterior_gaussianReal_gaussianReal`: the posterior of a Gaussian location under
+  a Gaussian prior, after $`n` independent Gaussian observations of known variance.
 
 ## Implementation notes
 
-For `v ≠ 0`, the likelihood of `θ` is a function of `x` times `exp (-n (θ - xbar)² / (2s))`,
-with `xbar` the sample mean, so the product of prior density and likelihood is a multiple of the
-posterior density by the completed square of
-`TauCeti.gaussianPDFReal_mul_exp_eq_mul_gaussianPDFReal`.
-Bayes' formula from densities, `ProbabilityTheory.ae_eq_posterior_of_mul_eq_mul`, concludes. For
-`v = 0` the same formula applies with densities taken with respect to the point mass at `m`.
+For $`v \ne 0`, the likelihood of $`\theta` is a function of $`x` times
+$`\exp(-n (\theta - \bar{x})^2 / (2s))`, with $`\bar{x}` the sample mean, so the product of prior
+density and likelihood is a multiple of the posterior density by the completed square of
+{name}`TauCeti.gaussianPDFReal_mul_exp_eq_mul_gaussianPDFReal`. Bayes' formula from densities,
+{name}`ProbabilityTheory.ae_eq_posterior_of_mul_eq_mul`, concludes. For $`v = 0` the same formula
+applies with densities taken with respect to the point mass at $`m`.
 
 ## References
 
 * A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari and D. B. Rubin, *Bayesian Data
   Analysis*, 3rd ed., CRC Press, 2013, §2.5, equations (2.11)–(2.12), pp. 41–42.
-* K. P. Murphy, *Conjugate Bayesian analysis of the Gaussian distribution*, note, 2007, §2.3,
+* K. P. Murphy, _Conjugate Bayesian analysis of the Gaussian distribution_, note, 2007, §2.3,
   equations (20) and (24).
 -/
 
@@ -60,8 +64,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The product of the prior density `N(m, v)` at `θ` and the likelihood of `n` observations
-`N(θ, s)` at `x` is, as a function of `θ`, a nonnegative multiple of the posterior density. -/
+/-- The product of the prior density $`N(m, v)` at $`\theta` and the likelihood of {lean}`n`
+observations $`N(\theta, s)` at {lean}`x` is, as a function of $`\theta`, a nonnegative multiple of
+the posterior density. -/
 private theorem exists_gaussianPDFReal_mul_prod_gaussianPDFReal_eq (m : ℝ) {v s : ℝ≥0}
     (hv : v ≠ 0) (hs : s ≠ 0) (x : Fin n → ℝ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ θ, gaussianPDFReal m v θ * ∏ i, gaussianPDFReal θ s (x i) =
@@ -102,7 +107,8 @@ private theorem exists_gaussianPDFReal_mul_prod_gaussianPDFReal_eq (m : ℝ) {v 
     hmean]
   ring
 
-/-- The `ℝ≥0∞`-valued form of `exists_gaussianPDFReal_mul_prod_gaussianPDFReal_eq`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued form of
+{name}`exists_gaussianPDFReal_mul_prod_gaussianPDFReal_eq`. -/
 private theorem exists_gaussianPDF_mul_prod_gaussianPDF_eq (m : ℝ) {v s : ℝ≥0}
     (hv : v ≠ 0) (hs : s ≠ 0) (x : Fin n → ℝ) :
     ∃ c : ℝ≥0∞, ∀ θ, gaussianPDF m v θ * ∏ i, gaussianPDF θ s (x i) =
@@ -113,8 +119,8 @@ private theorem exists_gaussianPDF_mul_prod_gaussianPDF_eq (m : ℝ) {v s : ℝ�
   rw [← ENNReal.ofReal_prod_of_nonneg fun i _ ↦ gaussianPDFReal_nonneg _ _ _,
     ← ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _), h, ENNReal.ofReal_mul hc]
 
-/-- The claimed posterior kernel: at the observation `x`, the Gaussian law of mean
-`m + v / (n v + s) · ∑ i, (x i - m)` and variance `v s / (n v + s)`. -/
+/-- The claimed posterior kernel: at the observation $`x`, the Gaussian law of mean
+$`m + \frac{v}{n v + s} \sum_i (x(i) - m)` and variance $`\frac{v s}{n v + s}`. -/
 private def normalNormalKernel (m : ℝ) (v s : ℝ≥0) : Kernel (Fin n → ℝ) ℝ where
   toFun x := gaussianReal (m + v / (n * v + s) * ∑ i, (x i - m)) (v * s / (n * v + s))
   measurable' := measurable_gaussianReal.comp
@@ -130,11 +136,12 @@ private theorem normalNormalKernel_apply (m : ℝ) (v s : ℝ≥0) (x : Fin n �
 private instance (m : ℝ) (v s : ℝ≥0) : IsMarkovKernel (normalNormalKernel (n := n) m v s) :=
   ⟨fun x ↦ by rw [normalNormalKernel_apply]; infer_instance⟩
 
-/-- **The normal–normal conjugate update.** Under the prior `N(m, v)` for a location `θ`, after `n`
-independent observations of law `N(θ, s)` with known variance `s ≠ 0`, the posterior law of `θ`
-is `N(m + v / (n v + s) · ∑ i, (x i - m), v s / (n v + s))` for almost every observation `x` under
-the marginal law. The prior variance may be `0`, in which case prior and posterior are the point
-mass at `m`. -/
+/-- *The normal–normal conjugate update.* Under the prior $`N(m, v)` for a location $`\theta`, after
+{lean}`n` independent observations of law $`N(\theta, s)` with known variance $`s \ne 0`, the
+posterior law of $`\theta` is
+$`N\left(m + \frac{v}{n v + s} \sum_i (x(i) - m), \frac{v s}{n v + s}\right)` for almost every
+observation $`x` under the marginal law. The prior variance may be $`0`, in which case prior and
+posterior are the point mass at {lean}`m`. -/
 theorem posterior_gaussianReal_gaussianReal {m : ℝ} {v s : ℝ≥0} (hs : s ≠ 0)
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {κ : Kernel ℝ (Fin n → ℝ)} [IsMarkovKernel κ]
     (hμ : μ = gaussianReal m v) (hκ : ∀ θ, κ θ = Measure.pi fun _ ↦ gaussianReal θ s) :

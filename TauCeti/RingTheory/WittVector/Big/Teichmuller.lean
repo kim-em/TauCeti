@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.WittVector.Big.Frobenius
 public import TauCeti.RingTheory.WittVector.Big.Verschiebung
 
+set_option doc.verso true
+
 /-!
 # Teichmüller representatives of big Witt vectors
 
@@ -17,13 +19,14 @@ another Teichmüller representative. On a finite truncation set every Witt vecto
 of Verschiebung translates of the Teichmüller representatives of its coordinates. On an
 arbitrary truncation set these sums agree with the vector upon every finite restriction.
 
-The construction adapts Johan Commelin's p-typical `WittVector.teichmuller` in
-`Mathlib.RingTheory.WittVector.Teichmuller` to big Witt vectors, comparing ghosts directly
-over integral polynomial rings before specializing through the polynomial counit.
+The construction adapts Johan Commelin's p-typical
+{name (scope := "Mathlib.RingTheory.WittVector.Teichmuller")}`WittVector.teichmuller` in
+{module -checked}`Mathlib.RingTheory.WittVector.Teichmuller` to big Witt vectors, comparing ghosts
+directly over integral polynomial rings before specializing through the polynomial counit.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), §1, Lemma 1.5(i), (v).
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), §1, Lemma 1.5(i), (v).
 -/
 
 public section
@@ -112,7 +115,7 @@ theorem teichmuller_zero : teichmuller S (0 : R) = 0 := by
   ext n
   simp [coeff_teichmuller]
 
-/-- The ghost at index `n` of the Teichmüller representative of `r` is `r ^ n`. -/
+/-- The ghost at index {lean}`n` of the Teichmüller representative of {lean}`r` is $`r^n`. -/
 @[simp]
 theorem ghostMap_teichmuller (r : R) (n : S) : ghostMap (teichmuller S r) n = r ^ (n : ℕ) :=
   ghostMap_teichmullerFun r n

@@ -10,12 +10,14 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Infinite colength in a ring with totally ordered ideals
 
-If `I` lies strictly below an ideal `J` that is not finitely generated, some principal ideal
-between them already has infinite colength. Passing to the smaller ideal `I` gives infinite
-colength for `I`.
+If $`I` lies strictly below an ideal $`J` that is not finitely generated, some principal ideal
+between them already has infinite colength. Passing to the smaller ideal $`I` gives infinite
+colength for $`I`.
 -/
 
 public section

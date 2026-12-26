@@ -10,77 +10,83 @@ public import TauCeti.SetTheory.Forcing.CodedPreorder.Definable
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Name
 public import TauCeti.SetTheory.Forcing.CodedPreorder.RegularCompletion
 public import TauCeti.SetTheory.Forcing.PName.Atomic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic forcing is definable over the ground
 
-Let `P` be a preorder of forcing conditions coded in a transitive model `M` of ZF. The atomic
-forcing relations of poset names, forced equality `TauCeti.Forcing.PName.ForcesEq` and forced
-membership `TauCeti.Forcing.PName.ForcesMem`, are defined by well-founded recursion on pairs of
-names, outside `M`. This file shows that, between the names decoded from elements of `M`, they
-are definable over `M`: the relation between elements `p`, `x` and `y` of `M` saying that `p` is a
-condition forcing the names coded by `x` and `y` equal is definable over `M`
-(`TauCeti.Forcing.CodedPreorder.definable_forcesEq`), and so is the corresponding relation for
-membership (`TauCeti.Forcing.CodedPreorder.definable_forcesMem`). Hence, for two ground names, the
-sets of conditions forcing them equal, or forcing the first to belong to the second, are coded in
-the ground (`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesEq`,
-`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesMem`). This is the atomic case of the
+Let $`P` be a preorder of forcing conditions coded in a transitive model $`M` of ZF. The atomic
+forcing relations of poset names, forced equality {name}`TauCeti.Forcing.PName.ForcesEq` and forced
+membership {name}`TauCeti.Forcing.PName.ForcesMem`, are defined by well-founded recursion on pairs
+of names, outside $`M`. This file shows that, between the names decoded from elements of $`M`, they
+are definable over $`M`: the relation between elements $`p`, $`x` and $`y` of $`M` saying that $`p`
+is a condition forcing the names coded by $`x` and $`y` equal is definable over $`M`
+({forward}`TauCeti.Forcing.CodedPreorder.definable_forcesEq`), and so is the corresponding relation
+for membership ({forward}`TauCeti.Forcing.CodedPreorder.definable_forcesMem`). Hence, for two ground
+names, the sets of conditions forcing them equal, or forcing the first to belong to the second, are
+coded in the ground ({forward}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesEq`,
+{forward}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesMem`). This is the atomic case of the
 definability of forcing over the ground. It is what lets genericity over the ground, which only
-tests the dense sets coded in the ground, act on forcing: for instance the conditions deciding
-an atomic statement about ground names form a coded dense set.
+tests the dense sets coded in the ground, act on forcing: for instance the conditions deciding an
+atomic statement about ground names form a coded dense set.
 
 The proof has three steps.
 
-* **Atomic forcing on codes.** The children of the name coded by `x` are the names coded by the
-  first entries of the pairs `⟨σ, a⟩ ∈ x` with `a` a condition, carrying `a`. So the recursion
-  clauses of forced equality and membership are statements about the codes
-  (`TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_iff`,
-  `TauCeti.Forcing.CodedPreorder.forcesMem_decodeName_iff`), which over a transitive `M` quantify
-  over elements of `M` only.
-* **The recursion in the ground.** Forced equality is a recursion on pairs of names, while the
-  internal recursion theorem `ZFSet.IsTransitive.apply_mem_of_recursion` is an `∈`-recursion on a
-  single set. The two are matched through ranks. For an element `z` of `M`, consider the set of
-  triples `⟨p, ⟨σ, τ⟩⟩` of a condition `p` and two elements `σ` and `τ` of `M` of rank smaller
-  than that of `z` such that `p` forces the names coded by `σ` and `τ` equal. The entries of the
-  pairs of `σ` and `τ` have smaller rank still, hence rank smaller than that of some single
-  element of `z` (`ZFSet.exists_mem_rank_lt_and_rank_lt`), so this set is computed by the
-  recursion clause from the corresponding sets for the elements of `z`. The step of this recursion
-  is definable over `M`, and `M` is closed under it, since `M` contains its rank slices `M ∩ V_α`
-  (`ZFSet.IsTransitive.inter_vonNeumann_rank_mem`) and their products
-  (`ZFSet.IsTransitive.prod_mem`). So `M` contains the set for each `z ∈ M`, and the graph of the
-  map sending `z` to its set is definable over `M`. Given `x` and `y` in `M`, the condition `p`
-  forces the names coded by `x` and `y` equal exactly when `⟨p, ⟨x, y⟩⟩` belongs to the set for
-  `z = ⟨x, y⟩`, an element of `M` of larger rank than `x` and `y`.
-* **Forced membership** is definable from forced equality by its density clause.
+* *Atomic forcing on codes.* The children of the name coded by $`x` are the names coded by the first
+  entries of the pairs $`\langle\sigma, a\rangle \in x` with $`a` a condition, carrying $`a`. So the
+  recursion clauses of forced equality and membership are statements about the codes
+  ({forward}`TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_iff`,
+  {forward}`TauCeti.Forcing.CodedPreorder.forcesMem_decodeName_iff`), which over a transitive $`M`
+  quantify over elements of $`M` only.
+* *The recursion in the ground.* Forced equality is a recursion on pairs of names, while the
+  internal recursion theorem {name}`ZFSet.IsTransitive.apply_mem_of_recursion` is an
+  $`\in`-recursion on a single set. The two are matched through ranks. For an element $`z` of $`M`,
+  consider the set of triples $`\langle p, \langle\sigma, \tau\rangle\rangle` of a condition $`p`
+  and two elements $`\sigma` and $`\tau` of $`M` of rank smaller than that of $`z` such that $`p`
+  forces the names coded by $`\sigma` and $`\tau` equal. The entries of the pairs of $`\sigma` and
+  $`\tau` have smaller rank still, hence rank smaller than that of some single element of $`z`
+  ({name}`ZFSet.exists_mem_rank_lt_and_rank_lt`), so this set is computed by the recursion clause
+  from the corresponding sets for the elements of $`z`. The step of this recursion is definable over
+  $`M`, and $`M` is closed under it, since $`M` contains its rank slices $`M \cap V_{\alpha}`
+  ({name}`ZFSet.IsTransitive.inter_vonNeumann_rank_mem`) and their products
+  ({name}`ZFSet.IsTransitive.prod_mem`). So $`M` contains the set for each $`z \in M`, and the graph
+  of the map sending $`z` to its set is definable over $`M`. Given $`x` and $`y` in $`M`, the
+  condition $`p` forces the names coded by $`x` and $`y` equal exactly when
+  $`\langle p, \langle x, y\rangle\rangle` belongs to the set for $`z = \langle x, y\rangle`, an
+  element of $`M` of larger rank than $`x` and $`y`.
+* *Forced membership* is definable from forced equality by its density clause.
 
 The computation on codes also describes atomic forcing about the canonical names of ground sets,
-built from a condition `o` (`TauCeti.Forcing.checkCode`). A condition forces a name into the
-canonical name of `x` exactly when, densely below it, conditions below `o` force the name equal to
-the canonical name of an element of `x`. A condition compatible with `o` forces the canonical
-names of `x` and `y` equal only when `x = y`. These are the counterparts, for a preorder without a
-weakest condition, of `TauCeti.Forcing.PName.forcesMem_toPName_iff` and
-`TauCeti.Forcing.PName.forcesEq_toPName_toPName_iff`.
+built from a condition $`o` ({name}`TauCeti.Forcing.checkCode`). A condition forces a name into the
+canonical name of $`x` exactly when, densely below it, conditions below $`o` force the name equal to
+the canonical name of an element of $`x`. A condition compatible with $`o` forces the canonical
+names of $`x` and $`y` equal only when $`x = y`. These are the counterparts, for a preorder without
+a weakest condition, of {name}`TauCeti.Forcing.PName.forcesMem_toPName_iff` and
+{name}`TauCeti.Forcing.PName.forcesEq_toPName_toPName_iff`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_iff`,
-  `TauCeti.Forcing.CodedPreorder.forcesMem_decodeName_iff`: atomic forcing computed on codes.
-* `TauCeti.Forcing.CodedPreorder.forcesMem_decodeName_checkCode_iff`,
-  `TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_checkCode_decodeName_checkCode_iff`: forced
-  membership in a canonical name, and rigidity of canonical names under forced equality.
-* `TauCeti.Forcing.CodedPreorder.definable_forcesEq`,
-  `TauCeti.Forcing.CodedPreorder.definable_forcesMem`: over a transitive model of ZF, atomic
-  forcing between names coded in the model is definable over the model.
-* `TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesEq`,
-  `TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesMem`: the sets of conditions forcing an
-  atomic formula between two ground names are coded in the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_iff`,
+  {forward}`TauCeti.Forcing.CodedPreorder.forcesMem_decodeName_iff`: atomic forcing computed on
+  codes.
+* {forward}`TauCeti.Forcing.CodedPreorder.forcesMem_decodeName_checkCode_iff`,
+  {forward}`TauCeti.Forcing.CodedPreorder.forcesEq_decodeName_checkCode_decodeName_checkCode_iff`:
+  forced membership in a canonical name, and rigidity of canonical names under forced equality.
+* {forward}`TauCeti.Forcing.CodedPreorder.definable_forcesEq`,
+  {forward}`TauCeti.Forcing.CodedPreorder.definable_forcesMem`: over a transitive model of ZF,
+  atomic forcing between names coded in the model is definable over the model.
+* {forward}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesEq`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forcesMem`: the sets of conditions forcing
+  an atomic formula between two ground names are coded in the ground.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §3 (the forcing relation for atomic formulas, defined by recursion on names, and
   its definability in the ground model).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (the
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (the
   definability of forcing).
 -/
 
@@ -96,11 +102,11 @@ variable {M : ZFSet.{u}} {P : CodedPreorder M} {x y : ZFSet.{u}} {p : P.Cond}
 
 /-! ### Atomic forcing computed on codes -/
 
-/-- **Forced equality computed on codes.** The condition `p` forces the names coded by `x` and `y`
-equal exactly when, for each pair `⟨σ, a⟩ ∈ x` with `a` a condition, below each common
-strengthening `r` of `p` and `a` lies a condition `q` below the condition `b` of some pair
-`⟨τ, b⟩ ∈ y` that forces the names coded by `σ` and `τ` equal, and symmetrically for the pairs of
-`y`. -/
+/-- *Forced equality computed on codes.* The condition {lean}`p` forces the names coded by {lean}`x`
+and {lean}`y` equal exactly when, for each pair $`\langle\sigma, a\rangle \in x` with $`a` a
+condition, below each common strengthening $`r` of {lean}`p` and $`a` lies a condition $`q` below
+the condition $`b` of some pair $`\langle\tau, b\rangle \in y` that forces the names coded by
+$`\sigma` and $`\tau` equal, and symmetrically for the pairs of {lean}`y`. -/
 theorem forcesEq_decodeName_iff :
     (P.decodeName x).ForcesEq (P.decodeName y) p ↔
       (∀ σ (a : P.Cond), pair σ a.val ∈ x → ∀ r ≤ p, r ≤ a → ∃ q ≤ r, ∃ τ, ∃ b : P.Cond,
@@ -120,10 +126,10 @@ theorem forcesEq_decodeName_iff :
       exists_congr fun q ↦ and_congr_right fun _ ↦ ?_
     exact exists_index_decodeName_iff (φ := fun a σ' ↦ q ≤ a ∧ σ'.ForcesEq (P.decodeName τ) q)
 
-/-- **Forced membership computed on codes.** The condition `p` forces the name coded by `x` to
-belong to the name coded by `y` exactly when below each strengthening `r` of `p` lies a condition
-`q` below the condition `b` of some pair `⟨τ, b⟩ ∈ y` that forces the names coded by `x` and `τ`
-equal. -/
+/-- *Forced membership computed on codes.* The condition {lean}`p` forces the name coded by
+{lean}`x` to belong to the name coded by {lean}`y` exactly when below each strengthening $`r` of
+{lean}`p` lies a condition $`q` below the condition $`b` of some pair $`\langle\tau, b\rangle \in y`
+that forces the names coded by {lean}`x` and $`\tau` equal. -/
 theorem forcesMem_decodeName_iff :
     (P.decodeName x).ForcesMem (P.decodeName y) p ↔
       ∀ r ≤ p, ∃ q ≤ r, ∃ τ, ∃ b : P.Cond,
@@ -134,9 +140,10 @@ theorem forcesMem_decodeName_iff :
 
 /-! ### Canonical names -/
 
-/-- **Membership in a canonical name.** A condition `p` forces a name `σ` to belong to the canonical
-name of `x` built from a condition `o` exactly when, densely below `p`, conditions below `o` force
-`σ` equal to the canonical name of an element of `x`. -/
+/-- *Membership in a canonical name.* A condition {lean}`p` forces a name {lean}`σ` to belong to the
+canonical name of {lean}`x` built from a condition {lean}`o` exactly when, densely below {lean}`p`,
+conditions below {lean}`o` force {lean}`σ` equal to the canonical name of an element of {lean}`x`.
+-/
 theorem forcesMem_decodeName_checkCode_iff {o : P.Cond} {σ : PName.{u + 1, u} P.Cond} :
     σ.ForcesMem (P.decodeName (checkCode o.val x)) p ↔
       ∀ r ≤ p, ∃ q ≤ r, q ≤ o ∧ ∃ z ∈ x, σ.ForcesEq (P.decodeName (checkCode o.val z)) q := by
@@ -151,9 +158,9 @@ theorem forcesMem_decodeName_checkCode_iff {o : P.Cond} {σ : PName.{u + 1, u} P
   · rintro ⟨hqo, z, hz, hq⟩
     exact ⟨checkCode o.val z, o, mem_checkCode.2 ⟨z, hz, rfl⟩, hqo, hq⟩
 
-/-- **Rigidity of canonical names.** A condition `p` compatible with the condition `o` from which
-the canonical names are built forces the canonical names of `x` and `y` equal exactly when
-`x = y`. -/
+/-- *Rigidity of canonical names.* A condition {lean}`p` compatible with the condition {lean}`o`
+from which the canonical names are built forces the canonical names of {lean}`x` and {lean}`y` equal
+exactly when $`x = y`. -/
 theorem forcesEq_decodeName_checkCode_decodeName_checkCode_iff {o : P.Cond}
     (hpo : ∃ r, r ≤ p ∧ r ≤ o) :
     (P.decodeName (checkCode o.val x)).ForcesEq (P.decodeName (checkCode o.val y)) p ↔ x = y := by
@@ -185,8 +192,8 @@ section Transitive
 variable (hM : M.IsTransitive)
 include hM
 
-/-- Over a transitive set, a strengthening `q` of `r` below the condition `b` of a pair
-`⟨τ', b⟩ ∈ τ` can be quantified over the ground. -/
+/-- Over a transitive set, a strengthening $`q` of {lean}`r` below the condition $`b` of a pair
+$`\langle\tau', b\rangle \in \tau` can be quantified over the ground. -/
 private theorem exists_le_exists_pair_mem_iff {τ : ZFSet.{u}} (hτ : τ ∈ M) {r : P.Cond}
     {R : ZFSet.{u} → P.Cond → Prop} {S : ZFSet.{u} → ZFSet.{u} → Prop}
     (h : ∀ τ' b (q : P.Cond), pair τ' b ∈ τ → (R τ' q ↔ S τ' q.val)) :
@@ -233,17 +240,18 @@ end Transitive
 /-! ### The recursion computing atomic forcing in the ground -/
 
 variable (P) in
-/-- The atomic forcing relation for equality restricted to the elements of `M` of rank smaller than
-that of `y`: the triples `⟨p, ⟨σ, τ⟩⟩` such that the condition `p` forces the names coded by `σ`
-and `τ` equal. -/
+/-- The atomic forcing relation for equality restricted to the elements of {lean}`M` of rank smaller
+than that of {lean}`y`: the triples $`\langle p, \langle\sigma, \tau\rangle\rangle` such that the
+condition $`p` forces the names coded by $`\sigma` and $`\tau` equal. -/
 private noncomputable def forcesEqSet (y : ZFSet.{u}) : ZFSet.{u} :=
   (prod P.carrier (prod (M ∩ V_ (rank y)) (M ∩ V_ (rank y)))).sep fun t ↦
     ∃ (p : P.Cond) (σ τ : ZFSet.{u}),
       t = pair p.val (pair σ τ) ∧ (P.decodeName σ).ForcesEq (P.decodeName τ) p
 
-/-- A triple `⟨q, ⟨σ, τ⟩⟩` belongs to the restriction of forced equality to the elements of `M` of
-rank smaller than that of `y` when `q` is a condition forcing the names coded by `σ` and `τ` equal,
-for two such elements `σ` and `τ`. -/
+/-- A triple $`\langle q, \langle\sigma, \tau\rangle\rangle` belongs to the restriction of forced
+equality to the elements of {lean}`M` of rank smaller than that of {lean}`y` when {lean}`q` is a
+condition forcing the names coded by {lean}`σ` and {lean}`τ` equal, for two such elements {lean}`σ`
+and {lean}`τ`. -/
 private theorem pair_mem_forcesEqSet_iff {q σ τ : ZFSet.{u}} :
     pair q (pair σ τ) ∈ forcesEqSet P y ↔ ∃ hq : q ∈ (P.carrier : ZFSet.{u}),
       (σ ∈ M ∧ rank σ < rank y) ∧ (τ ∈ M ∧ rank τ < rank y) ∧
@@ -257,8 +265,9 @@ private theorem pair_mem_forcesEqSet_iff {q σ τ : ZFSet.{u}} :
   · rintro ⟨hq, hσ, hτ, hF⟩
     exact ⟨⟨hq, hσ, hτ⟩, ⟨q, hq⟩, σ, τ, rfl, hF⟩
 
-/-- Membership of a triple `⟨q, ⟨σ, τ⟩⟩` in the restrictions of atomic forcing to the elements of
-`y` is forced equality, when `σ` and `τ` have rank smaller than some element of `y`. -/
+/-- Membership of a triple $`\langle q, \langle\sigma, \tau\rangle\rangle` in the restrictions of
+atomic forcing to the elements of {lean}`y` is forced equality, when {lean}`σ` and {lean}`τ` have
+rank smaller than some element of {lean}`y`. -/
 private theorem pair_mem_sUnion_range_forcesEqSet_iff {q σ τ : ZFSet.{u}} (hσ : σ ∈ M)
     (hτ : τ ∈ M) (h : ∃ z ∈ y, rank σ < rank z ∧ rank τ < rank z) :
     pair q (pair σ τ) ∈ ⋃₀ range (fun z : y ↦ forcesEqSet P z.val) ↔
@@ -273,11 +282,12 @@ private theorem pair_mem_sUnion_range_forcesEqSet_iff {q σ τ : ZFSet.{u}} (hσ
     exact ⟨z, hz, hq, ⟨hσ, hσz⟩, ⟨hτ, hτz⟩, hF⟩
 
 variable (P) in
-/-- Half of the recursion clause of forced equality at a condition `p` and two sets `σ` and `τ`:
-for each pair `⟨σ', a⟩ ∈ σ`, below each common strengthening `r` of `p` and `a` lies a condition `q`
-below the condition `b` of some pair `⟨τ', b⟩ ∈ τ` with `⟨q, ⟨σ', τ'⟩⟩ ∈ E`. The quantifiers range
-over `M`, and the forced equalities between the entries of the pairs are read off the set `E` of
-triples. -/
+/-- Half of the recursion clause of forced equality at a condition {lean}`p` and two sets {lean}`σ`
+and {lean}`τ`: for each pair $`\langle\sigma', a\rangle \in \sigma`, below each common strengthening
+$`r` of {lean}`p` and $`a` lies a condition $`q` below the condition $`b` of some pair
+$`\langle\tau', b\rangle \in \tau` with $`\langle q, \langle\sigma', \tau'\rangle\rangle \in E`. The
+quantifiers range over {lean}`M`, and the forced equalities between the entries of the pairs are
+read off the set {lean}`E` of triples. -/
 private def ForcesEqHalf (p σ τ E : ZFSet.{u}) : Prop :=
   ∀ σ' a r : M, pair (σ' : ZFSet.{u}) a ∈ σ → pair (r : ZFSet.{u}) p ∈ (P.rel : ZFSet.{u}) →
     pair (r : ZFSet.{u}) a ∈ (P.rel : ZFSet.{u}) →
@@ -285,23 +295,25 @@ private def ForcesEqHalf (p σ τ E : ZFSet.{u}) : Prop :=
       pair (q : ZFSet.{u}) b ∈ (P.rel : ZFSet.{u}) ∧ pair (q : ZFSet.{u}) (pair σ' τ') ∈ E
 
 variable (P) in
-/-- The recursion clause of forced equality at a condition `p` and two sets `σ` and `τ`, read off
-a set `E` of triples: its half for the pairs of `σ` and its half for the pairs of `τ`. Each half
-reads `E` with the entry of the pair of its own name first, which is harmless because forced
-equality is symmetric. -/
+/-- The recursion clause of forced equality at a condition {lean}`p` and two sets {lean}`σ` and
+{lean}`τ`, read off a set {lean}`E` of triples: its half for the pairs of {lean}`σ` and its half for
+the pairs of {lean}`τ`. Each half reads {lean}`E` with the entry of the pair of its own name first,
+which is harmless because forced equality is symmetric. -/
 private def ForcesEqClause (p σ τ E : ZFSet.{u}) : Prop :=
   ForcesEqHalf P p σ τ E ∧ ForcesEqHalf P p τ σ E
 
 variable (P) in
-/-- The step of the recursion computing `forcesEqSet`: the triples `⟨p, ⟨σ, τ⟩⟩` of a condition
-and two elements of `M` of rank smaller than that of `y` satisfying the recursion clause of forced
-equality, read off the union of `C`. -/
+/-- The step of the recursion computing {name}`forcesEqSet`: the triples
+$`\langle p, \langle\sigma, \tau\rangle\rangle` of a condition and two elements of {lean}`M` of rank
+smaller than that of {lean}`y` satisfying the recursion clause of forced equality, read off the
+union of {lean}`C`. -/
 private noncomputable def forcesEqStep (y C : ZFSet.{u}) : ZFSet.{u} :=
   (prod P.carrier (prod (M ∩ V_ (rank y)) (M ∩ V_ (rank y)))).sep fun t ↦
     ∃ p σ τ : M, t = pair (p : ZFSet.{u}) (pair σ τ) ∧ ForcesEqClause P p σ τ (⋃₀ C)
 
-/-- Forced equality between names coded in `M` of rank smaller than that of `y` satisfies its
-recursion clause, read off the restrictions of forced equality to the elements of `y`. -/
+/-- Forced equality between names coded in {lean}`M` of rank smaller than that of {lean}`y`
+satisfies its recursion clause, read off the restrictions of forced equality to the elements of
+{lean}`y`. -/
 private theorem forcesEq_iff_forcesEqClause (hM : M.IsTransitive) {σ τ : ZFSet.{u}}
     (hσ : σ ∈ M ∧ rank σ < rank y) (hτ : τ ∈ M ∧ rank τ < rank y) (p : P.Cond) :
     (P.decodeName σ).ForcesEq (P.decodeName τ) p ↔
@@ -328,9 +340,9 @@ private theorem forcesEq_iff_forcesEqClause (hM : M.IsTransitive) {σ τ : ZFSet
       (S := fun τ' σ' q ↦ pair q (pair τ' σ') ∈ ⋃₀ range fun z : y ↦ forcesEqSet P z.val)
       fun _ _ _ _ q hτ' hσ' ↦ PName.forcesEq_comm.trans (hmem hτ hσ hτ' hσ' q))
 
-/-- **The recursion equation of atomic forcing.** The restriction of forced equality to the
-elements of `M` of rank smaller than that of `y` is computed from its restrictions for the
-elements of `y`. -/
+/-- *The recursion equation of atomic forcing.* The restriction of forced equality to the elements
+of {lean}`M` of rank smaller than that of {lean}`y` is computed from its restrictions for the
+elements of {lean}`y`. -/
 private theorem forcesEqSet_eq_forcesEqStep (hM : M.IsTransitive) (y : ZFSet.{u}) :
     forcesEqSet P y = forcesEqStep P y (range fun z : y ↦ forcesEqSet P z.val) := by
   ext t
@@ -487,9 +499,9 @@ section Ground
 variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
-/-- **Definability of forced equality.** Over a transitive model `M` of ZF, the relation that a
-condition `p` forces the names coded by `x` and `y` equal is definable, as a relation between
-elements `p`, `x` and `y` of `M`. -/
+/-- *Definability of forced equality.* Over a transitive model {lean}`M` of ZF, the relation that a
+condition $`p` forces the names coded by $`x` and $`y` equal is definable, as a relation between
+elements $`p`, $`x` and $`y` of {lean}`M`. -/
 theorem definable_forcesEq :
     (Set.univ : Set M).Definable Language.set {v : Fin 3 → M |
       ∃ h : (v 0 : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}),
@@ -519,9 +531,9 @@ theorem definable_forcesEq :
     obtain ⟨h, -, -, hF⟩ := pair_mem_forcesEqSet_iff.1 hmem
     exact ⟨h, hF⟩
 
-/-- **Definability of forced membership.** Over a transitive model `M` of ZF, the relation that a
-condition `p` forces the name coded by `x` to belong to the name coded by `y` is definable, as a
-relation between elements `p`, `x` and `y` of `M`. -/
+/-- *Definability of forced membership.* Over a transitive model {lean}`M` of ZF, the relation that
+a condition $`p` forces the name coded by $`x` to belong to the name coded by $`y` is definable, as
+a relation between elements $`p`, $`x` and $`y` of {lean}`M`. -/
 theorem definable_forcesMem :
     (Set.univ : Set M).Definable Language.set {v : Fin 3 → M |
       ∃ h : (v 0 : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}),
@@ -570,8 +582,8 @@ theorem definable_forcesMem :
     exact ⟨fun h ↦ ⟨q.mem_carrier, h⟩, fun ⟨_, h⟩ ↦ h⟩
   exact ⟨fun ⟨h, hm⟩ ↦ ⟨h, (hiff h).1 hm⟩, fun ⟨h, hm⟩ ↦ ⟨h, (hiff h).2 hm⟩⟩
 
-/-- **Forced equality between ground names is coded in the ground.** For two ground names over a
-transitive model `M` of ZF, the set of conditions forcing them equal is coded in `M`. -/
+/-- *Forced equality between ground names is coded in the ground.* For two ground names over a
+transitive model {lean}`M` of ZF, the set of conditions forcing them equal is coded in {lean}`M`. -/
 theorem isCoded_setOf_forcesEq {σ τ : PName.{u + 1, u} P.Cond} (hσ : σ ∈ P.groundNames)
     (hτ : τ ∈ P.groundNames) : P.IsCoded {p | σ.ForcesEq τ p} := by
   obtain ⟨x, hx, -, rfl⟩ := mem_groundNames_iff.1 hσ
@@ -579,9 +591,9 @@ theorem isCoded_setOf_forcesEq {σ τ : PName.{u + 1, u} P.Cond} (hσ : σ ∈ P
   exact isCoded_setOf_of_definable hM
     (R := fun x y p ↦ (P.decodeName x).ForcesEq (P.decodeName y) p) (definable_forcesEq hM) hx hy
 
-/-- **Forced membership between ground names is coded in the ground.** For two ground names over
-a transitive model `M` of ZF, the set of conditions forcing the first to belong to the second is
-coded in `M`. -/
+/-- *Forced membership between ground names is coded in the ground.* For two ground names over a
+transitive model {lean}`M` of ZF, the set of conditions forcing the first to belong to the second is
+coded in {lean}`M`. -/
 theorem isCoded_setOf_forcesMem {σ τ : PName.{u + 1, u} P.Cond} (hσ : σ ∈ P.groundNames)
     (hτ : τ ∈ P.groundNames) : P.IsCoded {p | σ.ForcesMem τ p} := by
   obtain ⟨x, hx, -, rfl⟩ := mem_groundNames_iff.1 hσ

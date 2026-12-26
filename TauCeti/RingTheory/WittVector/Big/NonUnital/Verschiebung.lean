@@ -7,40 +7,46 @@ module
 
 public import TauCeti.RingTheory.WittVector.Big.NonUnital
 public import TauCeti.RingTheory.WittVector.Big.Verschiebung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big Witt Verschiebung over nonunital rings
 
-For a nonunital commutative ring `R`, the Verschiebung
-`V_n : W_{S/n}(R) → W_S(R)` of `NonUnitalBigWittVector` is the restriction of the Verschiebung of
-the big Witt ring of the integral unitization `ℤ ⊕ R`. The Verschiebung commutes with the
-coefficient map to `W_S(ℤ)`, so it preserves the augmentation kernel. On coordinates it is again
-`(V_n x)_{n e} = x_e`, with zeros at the indices not divisible by `n`, and on ghost components
-`w_{n k}(V_n x) = n • w_k(x)`.
+For a nonunital commutative ring $`R`, the Verschiebung $`V_n : W_{S/n}(R) \to W_S(R)` of
+{forward_lean (ns := TauCeti.NonUnitalBigWittVector)}`NonUnitalBigWittVector` is the restriction of
+the Verschiebung of the big Witt ring of the integral unitization $`\mathbb{Z} \oplus R`. The
+Verschiebung commutes with the coefficient map to $`W_S(\mathbb{Z})`, so it preserves the
+augmentation kernel. On coordinates it is again $`(V_n x)_{n e} = x_e`, with zeros at the indices
+not divisible by $`n`, and on ghost components $`w_{n k}(V_n x) = n \cdot w_k(x)`.
 
 ## Main definitions
 
-* `TauCeti.NonUnitalBigWittVector.verschiebung n`: the additive Verschiebung
-  `W_{S/n}(R) →+ W_S(R)` on nonunital coefficients.
+* {forward}`TauCeti.NonUnitalBigWittVector.verschiebung` applied to $`n`: the additive Verschiebung
+  $`W_{S/n}(R) \to W_S(R)`, an additive map from $`W_{S/n}(R)` to $`W_S(R)`, on nonunital
+  coefficients.
 
 ## Main results
 
-* `TauCeti.NonUnitalBigWittVector.coordinates_verschiebung`: the coordinates of `V_n x`.
-* `TauCeti.NonUnitalBigWittVector.ghostComponent_verschiebung_mul` and
-  `TauCeti.NonUnitalBigWittVector.ghostComponent_verschiebung_of_not_dvd`: its ghost components.
-* `TauCeti.NonUnitalBigWittVector.verschiebung_map`,
-  `TauCeti.NonUnitalBigWittVector.restrict_verschiebung`,
-  `TauCeti.NonUnitalBigWittVector.verschiebung_one` and
-  `TauCeti.NonUnitalBigWittVector.verschiebung_verschiebung`: naturality, restriction,
-  `V_1 = id` and `V_a V_b = V_{a b}`.
-* `TauCeti.NonUnitalBigWittVector.unitalEquiv_verschiebung`: agreement with the Verschiebung of
-  `BigWittVector` on unital rings.
+* {forward}`TauCeti.NonUnitalBigWittVector.coordinates_verschiebung`: the coordinates of $`V_n x`.
+* {forward}`TauCeti.NonUnitalBigWittVector.ghostComponent_verschiebung_mul` and
+  {forward}`TauCeti.NonUnitalBigWittVector.ghostComponent_verschiebung_of_not_dvd`: its ghost
+  components.
+* {forward}`TauCeti.NonUnitalBigWittVector.verschiebung_map`,
+  {forward}`TauCeti.NonUnitalBigWittVector.restrict_verschiebung`,
+  {forward}`TauCeti.NonUnitalBigWittVector.verschiebung_one` and
+  {forward}`TauCeti.NonUnitalBigWittVector.verschiebung_verschiebung`: naturality, restriction,
+  $`V_1 = id` and $`V_a V_b = V_{a b}`.
+* {forward}`TauCeti.NonUnitalBigWittVector.unitalEquiv_verschiebung`: agreement with the
+  Verschiebung of {forward_lean (ns := TauCeti.NonUnitalBigWittVector)}`BigWittVector` on unital
+  rings.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), §1, Lemma 1.5.
-* F. Wagner, *q-Witt vectors and q-Hodge complexes*, §2.6,
-  <https://arxiv.org/abs/2410.23078v5>.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), §1, Lemma 1.5.
+* F. Wagner, _q-Witt vectors and q-Hodge complexes_, §2.6,
+  {url}`https://arxiv.org/abs/2410.23078v5`.
 -/
 
 public section
@@ -68,10 +74,10 @@ private theorem toBigWitt_verschiebungFun (n : ℕ) (x : NonUnitalBigWittVector 
     split_ifs <;> simp
   · rw [BigWittVector.coeff_eq_zero_of_notMem _ m hm, BigWittVector.coeff_eq_zero_of_notMem _ m hm]
 
-/-- The big Witt Verschiebung `V_n : W_{S/n}(R) →+ W_S(R)` over a nonunital commutative ring.
-Its coordinates are `(V_n x)_{n e} = x_e`, with zeros at the indices not divisible by `n`; it is
-the restriction of the Verschiebung of the big Witt ring of the integral unitization
-(`toBigWitt_verschiebung`). -/
+/-- The big Witt Verschiebung $`V_n`, an additive map from $`W_{S/n}(R)` to $`W_S(R)`, over a
+nonunital commutative ring. Its coordinates are $`(V_n x)_{n e} = x_e`, with zeros at the indices
+not divisible by {lean}`n`; it is the restriction of the Verschiebung of the big Witt ring of the
+integral unitization ({forward}`toBigWitt_verschiebung`). -/
 def verschiebung (n : ℕ) : NonUnitalBigWittVector (S / n) R →+ NonUnitalBigWittVector S R where
   toFun := verschiebungFun n
   map_zero' := toBigWitt_injective (by rw [toBigWitt_verschiebungFun, map_zero, map_zero, map_zero])
@@ -94,7 +100,7 @@ theorem coordinates_verschiebung (n : ℕ) (x : NonUnitalBigWittVector (S / n) R
   rw [toBigWitt_verschiebung, BigWittVector.coeff_verschiebung, coordinates_toBigWitt] at h
   split_ifs at h ⊢ <;> simpa using h.symm
 
-/-- The Verschiebung moves the coordinate of index `e` to index `n * e`. -/
+/-- The Verschiebung moves the coordinate of index {lean}`e` to index $`n \cdot e`. -/
 @[simp]
 theorem coeff_verschiebung_mul (n : ℕ) (x : NonUnitalBigWittVector (S / n) R) (e : S / n) :
     coeff (verschiebung n x) ⟨n * e, TruncationSet.mem_div.mp e.property⟩ = coeff x e := by
@@ -102,7 +108,7 @@ theorem coeff_verschiebung_mul (n : ℕ) (x : NonUnitalBigWittVector (S / n) R) 
   rw [← coeff_toBigWitt, ← coeff_toBigWitt, toBigWitt_verschiebung,
     BigWittVector.coeff_verschiebung_mul]
 
-/-- The coordinates of the Verschiebung at indices not divisible by `n` vanish. -/
+/-- The coordinates of the Verschiebung at indices not divisible by {lean}`n` vanish. -/
 @[simp]
 theorem coeff_verschiebung_of_not_dvd (n : ℕ) (x : NonUnitalBigWittVector (S / n) R) {m : S}
     (h : ¬n ∣ m) : coeff (verschiebung n x) m = 0 := by
@@ -110,8 +116,8 @@ theorem coeff_verschiebung_of_not_dvd (n : ℕ) (x : NonUnitalBigWittVector (S /
   rw [← coeff_toBigWitt, toBigWitt_verschiebung,
     BigWittVector.coeff_verschiebung_of_not_dvd n _ h, Unitization.inr_zero]
 
-/-- The ghost components of the Verschiebung at multiples of `n`:
-`w_{n k}(V_n x) = n • w_k(x)`. -/
+/-- The ghost components of the Verschiebung at multiples of {lean}`n`:
+$`w_{n k}(V_n x) = n \cdot w_k(x)`. -/
 @[simp]
 theorem ghostComponent_verschiebung_mul (n : ℕ) (x : NonUnitalBigWittVector (S / n) R)
     (k : S / n) :
@@ -121,7 +127,7 @@ theorem ghostComponent_verschiebung_mul (n : ℕ) (x : NonUnitalBigWittVector (S
   rw [← ghostMap_toBigWitt, toBigWitt_verschiebung, BigWittVector.ghostMap_verschiebung_mul,
     ghostMap_toBigWitt, Unitization.inr_smul, nsmul_eq_mul]
 
-/-- The ghost components of the Verschiebung vanish at indices not divisible by `n`. -/
+/-- The ghost components of the Verschiebung vanish at indices not divisible by {lean}`n`. -/
 @[simp]
 theorem ghostComponent_verschiebung_of_not_dvd (n : ℕ) (x : NonUnitalBigWittVector (S / n) R)
     {m : S} (h : ¬n ∣ m) : ghostComponent m (verschiebung n x) = 0 := by
@@ -145,15 +151,15 @@ theorem restrict_verschiebung (n : ℕ) (h : T ≤ S) (x : NonUnitalBigWittVecto
     rw [toBigWitt_restrict, toBigWitt_verschiebung, toBigWitt_verschiebung, toBigWitt_restrict,
       BigWittVector.restrict_verschiebung])
 
-/-- The Verschiebung at index one is the identity, with its source presented as `S / 1`. -/
+/-- The Verschiebung at index one is the identity, with its source presented as $`S / 1`. -/
 @[simp]
 theorem verschiebung_one (x : NonUnitalBigWittVector (S / 1) R) :
     verschiebung 1 x = restrict (TruncationSet.div_one S).ge x :=
   toBigWitt_injective (by
     rw [toBigWitt_verschiebung, toBigWitt_restrict, BigWittVector.verschiebung_one])
 
-/-- Successive Verschiebung maps multiply their indices: `V_a V_b = V_{a b}`, with the source of
-`V_a V_b` presented as `S / a / b`. -/
+/-- Successive Verschiebung maps multiply their indices: $`V_a V_b = V_{a b}`, with the source of
+$`V_a V_b` presented as $`S / a / b`. -/
 theorem verschiebung_verschiebung (a b : ℕ) (x : NonUnitalBigWittVector (S / a / b) R) :
     verschiebung a (verschiebung b x) =
       verschiebung (a * b) (restrict (TruncationSet.div_div S a b).ge x) :=
@@ -174,8 +180,8 @@ theorem verschiebung_injective (n : ℕ) :
   fun x y h ↦ toBigWitt_injective (BigWittVector.verschiebung_injective (R := Unitization ℤ R) n
     (by rw [← toBigWitt_verschiebung, ← toBigWitt_verschiebung, h]))
 
-/-- On a unital ring, the comparison with `BigWittVector` carries the nonunital Verschiebung to
-the unital one. -/
+/-- On a unital ring, the comparison with {name}`BigWittVector` carries the nonunital Verschiebung
+to the unital one. -/
 @[simp]
 theorem unitalEquiv_verschiebung {C : Type*} [CommRing C] (n : ℕ)
     (x : NonUnitalBigWittVector (S / n) C) :

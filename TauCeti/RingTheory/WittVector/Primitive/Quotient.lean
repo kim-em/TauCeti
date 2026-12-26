@@ -10,52 +10,64 @@ public import TauCeti.RingTheory.AdicCompletion.Principal
 public import TauCeti.RingTheory.AdicCompletion.Quotient
 public import TauCeti.RingTheory.Ideal.Quotient.Frobenius
 public import TauCeti.RingTheory.WittVector.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of the Witt vectors by a distinguished element
 
-Let `S` be a perfect ring of characteristic `p`, let `ϖ ∈ S`, and let `ξ = [ξ₀] + p u ∈ 𝕎 S` be
-distinguished, with `ξ₀` in the radical of `(ϖ)`. For `S = R⁺` the ring of integral elements of
-a perfectoid Tate ring of characteristic `p`, `ϖ` a pseudouniformiser and `ξ` primitive, the
-quotient `A⁺ = 𝕎 S ⧸ (ξ)` is the ring of integral elements of the untilt of `R` along `(ξ)`, and
-this file proves the properties of `A⁺` used to make the untilt a complete Tate ring.
+Let $`S` be a perfect ring of characteristic $`p`, let $`\varpi \in S`, and let
+$`\xi = [\xi_0] + p u \in \mathbb{W} S` be distinguished, with $`\xi_0` in the radical of
+$`(\varpi)`. For $`S = R^+` the ring of integral elements of a perfectoid Tate ring of
+characteristic $`p`, $`\varpi` a pseudouniformiser and $`\xi` primitive, the quotient
+$`A^+ = \mathbb{W} S / (\xi)` is the ring of integral elements of the untilt of $`R` along $`(\xi)`,
+and this file proves the properties of $`A^+` used to make the untilt a complete Tate ring.
 
-* If `S` is `ϖ`-adically complete, then `A⁺` is `[ϖ]`-adically complete and separated. Indeed
-  `𝕎 S` is `(p, [ϖ])`-adically, hence `[ϖ]`-adically, complete, and `ξ` is a nonzerodivisor
-  modulo every power of `[ϖ]`. Since `p ≡ -u⁻¹ [ξ₀]` in `A⁺`, a power of `p` lies in `[ϖ] A⁺`,
-  so `A⁺` is also `p`-adically complete.
-* If `ϖ` divides `ξ₀`, then `p` itself lies in `[ϖ] A⁺`, so the `(p, [ϖ])`-adic and `[ϖ]`-adic
-  topologies on `A⁺` coincide and `A⁺ ⧸ [ϖ] = 𝕎 S ⧸ (p, [ϖ]) = S ⧸ (ϖ)`.
-* If `ϖ` is a nonzerodivisor, then `[ϖ]` is a nonzerodivisor on `A⁺`
-  (`WittVector.IsDistinguished.mk_teichmuller_mem_nonZeroDivisors`), so
-  `ξ 𝕎 S [1/[ϖ]] ∩ 𝕎 S = ξ 𝕎 S` and `A⁺` embeds into `𝕎 S [1/[ϖ]] ⧸ (ξ)`.
+* If $`S` is $`\varpi`-adically complete, then $`A^+` is $`[\varpi]`-adically complete and
+  separated. Indeed $`\mathbb{W} S` is $`(p, [\varpi])`-adically, hence $`[\varpi]`-adically,
+  complete, and $`\xi` is a nonzerodivisor modulo every power of $`[\varpi]`. Since
+  $`p \equiv -u^{-1} [\xi_0]` in $`A^+`, a power of $`p` lies in $`[\varpi] A^+`, so $`A^+` is also
+  $`p`-adically complete.
+* If $`\varpi` divides $`\xi_0`, then $`p` itself lies in $`[\varpi] A^+`, so the
+  $`(p, [\varpi])`-adic and $`[\varpi]`-adic topologies on $`A^+` coincide and
+  $`A^+ / [\varpi] = \mathbb{W} S / (p, [\varpi]) = S / (\varpi)`.
+* If $`\varpi` is a nonzerodivisor, then $`[\varpi]` is a nonzerodivisor on $`A^+`
+  ({name}`WittVector.IsDistinguished.mk_teichmuller_mem_nonZeroDivisors`), so
+  $`\xi \mathbb{W} S [1/[\varpi]] \cap \mathbb{W} S = \xi \mathbb{W} S` and $`A^+` embeds into
+  $`\mathbb{W} S [1/[\varpi]] / (\xi)`.
 
-Every primitive element is a unit multiple of `p + [ϖ] α` with `ϖ` topologically nilpotent, whose
-zeroth Witt coordinate is divisible by `ϖ`; so these results apply to every primitive ideal of
-`𝕎 S` after a suitable choice of `ϖ`.
+Every primitive element is a unit multiple of $`p + [\varpi] \alpha` with $`\varpi` topologically
+nilpotent, whose zeroth Witt coordinate is divisible by $`\varpi`; so these results apply to every
+primitive ideal of $`\mathbb{W} S` after a suitable choice of $`\varpi`.
 
 ## Main results
 
-* `WittVector.IsDistinguished.isAdicComplete_quotient`: `A⁺` is `[ϖ]`-adically complete.
-* `WittVector.IsDistinguished.span_pair_teichmuller_eq`: `(ξ, [ϖ]) = (p, [ϖ])` when `ϖ ∣ ξ₀`.
-* `WittVector.IsDistinguished.map_span_p_teichmuller`: the image of `(p, [ϖ])` in `A⁺` is
-  `([ϖ])`.
-* `WittVector.IsDistinguished.exists_mk_teichmuller_dvd_natCast_pow`: `[ϖ]` divides a power of
-  `p` in `A⁺`.
-* `WittVector.IsDistinguished.isAdicComplete_quotient_natCast`: `A⁺` is `p`-adically complete.
-* `WittVector.IsDistinguished.mk_teichmuller_pow_dvd_natCast`: `[ϖ] ^ p ∣ p` in `A⁺` when
-  `ϖ ^ p ∣ ξ₀`.
-* `WittVector.IsDistinguished.bijective_frobeniusModPow_quotient`: relative Frobenius
-  `A⁺ ⧸ ([ϖ]) → A⁺ ⧸ ([ϖ] ^ p)` is bijective when `ϖ ^ p ∣ ξ₀`.
-* `WittVector.IsDistinguished.exists_mk_teichmuller_sub_mem`: `a ↦ [a]` is uniformly continuous
-  from the `ϖ`-adic topology on `S` to the `[ϖ]`-adic topology on `A⁺`.
-* `WittVector.IsDistinguished.quotientTeichmullerEquiv`: `A⁺ ⧸ ([ϖ]) ≃+* S ⧸ (ϖ)`.
-* `WittVector.IsDistinguished.comap_map_algebraMap`: `ξ 𝕎 S [1/[ϖ]] ∩ 𝕎 S = ξ 𝕎 S`.
+* {forward}`WittVector.IsDistinguished.isAdicComplete_quotient`: $`A^+` is $`[\varpi]`-adically
+  complete.
+* {forward}`WittVector.IsDistinguished.span_pair_teichmuller_eq`: $`(\xi, [\varpi]) = (p, [\varpi])`
+  when $`\varpi \mid \xi_0`.
+* {forward}`WittVector.IsDistinguished.map_span_p_teichmuller`: the image of $`(p, [\varpi])` in
+  $`A^+` is $`([\varpi])`.
+* {forward}`WittVector.IsDistinguished.exists_mk_teichmuller_dvd_natCast_pow`: $`[\varpi]` divides a
+  power of $`p` in $`A^+`.
+* {forward}`WittVector.IsDistinguished.isAdicComplete_quotient_natCast`: $`A^+` is $`p`-adically
+  complete.
+* {forward}`WittVector.IsDistinguished.mk_teichmuller_pow_dvd_natCast`: $`[\varpi]^p \mid p` in
+  $`A^+` when $`\varpi^p \mid \xi_0`.
+* {forward}`WittVector.IsDistinguished.bijective_frobeniusModPow_quotient`: relative Frobenius
+  $`A^+ / ([\varpi]) \to A^+ / ([\varpi]^p)` is bijective when $`\varpi^p \mid \xi_0`.
+* {forward}`WittVector.IsDistinguished.exists_mk_teichmuller_sub_mem`: $`a \mapsto [a]` is uniformly
+  continuous from the $`\varpi`-adic topology on $`S` to the $`[\varpi]`-adic topology on $`A^+`.
+* {forward}`WittVector.IsDistinguished.quotientTeichmullerEquiv`:
+  $`A^+ / ([\varpi]) \simeq_{+*} S / (\varpi)`.
+* {forward}`WittVector.IsDistinguished.comap_map_algebraMap`:
+  $`\xi \mathbb{W} S [1/[\varpi]] \cap \mathbb{W} S = \xi \mathbb{W} S`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.14 and its proof.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.2(ii).
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.14 and its proof.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.2(ii).
 -/
 
 public section
@@ -72,10 +84,11 @@ local notation "𝕎" => WittVector p
 
 namespace IsDistinguished
 
-/-- **The quotient by a distinguished element is `[ϖ]`-adically complete.** Over a perfect ring
-`S` of characteristic `p` which is `ϖ`-adically complete, let `ξ` be distinguished with zeroth
-Witt coordinate in the radical of `(ϖ)`. Then `𝕎 S ⧸ (ξ)` is complete and separated for the ideal
-generated by the image of `[ϖ]`. -/
+/-- *The quotient by a distinguished element is $`[\varpi]`-adically complete.* Over a perfect ring
+{lean}`S` of characteristic {lean}`p` which is {lean}`ϖ`-adically complete, let {lean}`ξ` be
+distinguished with zeroth Witt coordinate in the radical of $`(\varpi)`. Then
+$`\mathbb{W} S / (\xi)` is complete and separated for the ideal generated by the image of
+$`[\varpi]`. -/
 theorem isAdicComplete_quotient (hξ : ξ.IsDistinguished)
     (hξ₀ : ξ.coeff 0 ∈ (span {ϖ}).radical) [IsAdicComplete (span {ϖ}) S] :
     IsAdicComplete (span {Ideal.Quotient.mk (span {ξ}) (teichmuller p ϖ)}) (𝕎 S ⧸ span {ξ}) := by
@@ -87,7 +100,8 @@ theorem isAdicComplete_quotient (hξ : ξ.IsDistinguished)
       exact hξ.teichmuller_pow_dvd_of_dvd_mul hξ₀ hx
   rwa [map_span, Set.image_singleton] at h
 
-/-- If `ξ = [ξ₀] + p u` is distinguished and `ϖ` divides `ξ₀`, then `(ξ, [ϖ]) = (p, [ϖ])`. -/
+/-- If $`\xi = [\xi_0] + p u` is distinguished and {lean}`ϖ` divides $`\xi_0`, then
+$`(\xi, [\varpi]) = (p, [\varpi])`. -/
 theorem span_pair_teichmuller_eq (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.coeff 0) :
     span {ξ, teichmuller p ϖ} = span {(p : 𝕎 S), teichmuller p ϖ} := by
   obtain ⟨u, hu⟩ := isDistinguished_iff_exists_unit.mp hξ
@@ -96,19 +110,19 @@ theorem span_pair_teichmuller_eq (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.
   rw [hu, span_pair_right_mul_add, span_insert, span_singleton_mul_right_unit u.isUnit,
     ← span_insert]
 
-/-- **The `(p, [ϖ])`-adic and `[ϖ]`-adic topologies agree on `𝕎 S ⧸ (ξ)`.** If `ξ` is
-distinguished and `ϖ` divides `ξ₀`, then the image of `(p, [ϖ])` in `𝕎 S ⧸ (ξ)` is generated by
-the image of `[ϖ]`. -/
+/-- *The $`(p, [\varpi])`-adic and $`[\varpi]`-adic topologies agree on $`\mathbb{W} S / (\xi)`.* If
+{lean}`ξ` is distinguished and {lean}`ϖ` divides $`\xi_0`, then the image of $`(p, [\varpi])` in
+$`\mathbb{W} S / (\xi)` is generated by the image of $`[\varpi]`. -/
 theorem map_span_p_teichmuller (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.coeff 0) :
     (span {(p : 𝕎 S), teichmuller p ϖ}).map (Ideal.Quotient.mk (span {ξ})) =
       span {Ideal.Quotient.mk (span {ξ}) (teichmuller p ϖ)} := by
   rw [← hξ.span_pair_teichmuller_eq hξ₀, map_span, Set.image_pair, Ideal.Quotient.mk_singleton_self,
     span_insert_zero]
 
-/-- **A power of `p` is divisible by `[ϖ]` modulo a distinguished element.** If `ξ = [ξ₀] + p u`
-is distinguished with `ξ₀` in the radical of `(ϖ)`, then in `𝕎 S ⧸ (ξ)` the class of `[ϖ]` divides
-a power `p ^ (m + 1)`: there `p u = -[ξ₀]`, and `[ϖ]` divides `[ξ₀] ^ (m + 1)` once `ϖ` divides
-`ξ₀ ^ m`. -/
+/-- *A power of {lean}`p` is divisible by $`[\varpi]` modulo a distinguished element.* If
+$`\xi = [\xi_0] + p u` is distinguished with $`\xi_0` in the radical of $`(\varpi)`, then in
+$`\mathbb{W} S / (\xi)` the class of $`[\varpi]` divides a power $`p^{m + 1}`: there
+$`p u = -[\xi_0]`, and $`[\varpi]` divides $`[\xi_0]^{m + 1}` once {lean}`ϖ` divides $`\xi_0^m`. -/
 theorem exists_mk_teichmuller_dvd_natCast_pow (hξ : ξ.IsDistinguished)
     (hξ₀ : ξ.coeff 0 ∈ (span {ϖ}).radical) :
     ∃ m : ℕ, Ideal.Quotient.mk (span {ξ}) (teichmuller p ϖ) ∣ (p : 𝕎 S ⧸ span {ξ}) ^ (m + 1) := by
@@ -135,9 +149,10 @@ theorem exists_mk_teichmuller_dvd_natCast_pow (hξ : ξ.IsDistinguished)
   congr 1
   linear_combination -(p : 𝕎 S ⧸ span {ξ}) * hu'
 
-/-- **The quotient by a distinguished element is `p`-adically complete.** Over a perfect ring `S`
-of characteristic `p` which is `ϖ`-adically complete, if `ξ` is distinguished with zeroth Witt
-coordinate in the radical of `(ϖ)`, then `𝕎 S ⧸ (ξ)` is `p`-adically complete and separated. -/
+/-- *The quotient by a distinguished element is {lean}`p`-adically complete.* Over a perfect ring
+{lean}`S` of characteristic {lean}`p` which is {lean}`ϖ`-adically complete, if {lean}`ξ` is
+distinguished with zeroth Witt coordinate in the radical of $`(\varpi)`, then
+$`\mathbb{W} S / (\xi)` is {lean}`p`-adically complete and separated. -/
 theorem isAdicComplete_quotient_natCast (hξ : ξ.IsDistinguished)
     (hξ₀ : ξ.coeff 0 ∈ (span {ϖ}).radical) [IsAdicComplete (span {ϖ}) S] :
     IsAdicComplete (span {(p : 𝕎 S ⧸ span {ξ})}) (𝕎 S ⧸ span {ξ}) := by
@@ -148,11 +163,12 @@ theorem isAdicComplete_quotient_natCast (hξ : ξ.IsDistinguished)
     exact .span_singleton_of_dvd hdvd
   exact .of_pow m.succ_ne_zero
 
-/-- **The Teichmüller map `S → 𝕎 S ⧸ (ξ)` is uniformly continuous** from the `ϖ`-adic to the
-`[ϖ]`-adic topology, for `ξ` distinguished with zeroth Witt coordinate in the radical of `(ϖ)`:
-`[a] ≡ [b]` modulo `[ϖ]ⁿ` as soon as `a ≡ b` modulo a suitable power of `ϖ`. Indeed `[a] - [b]`
-lies in `(p, [ϖ]) ^ (k + 1)` when `ϖ ^ p ^ k` divides `a - b`, and modulo `ξ` a power of
-`(p, [ϖ])` lies in `([ϖ])`. -/
+/-- *The Teichmüller map $`S \to \mathbb{W} S / (\xi)` is uniformly continuous* from the
+{lean}`ϖ`-adic to the $`[\varpi]`-adic topology, for {lean}`ξ` distinguished with zeroth Witt
+coordinate in the radical of $`(\varpi)`: $`[a] \equiv [b]` modulo $`[\varpi]^n` as soon as
+$`a \equiv b` modulo a suitable power of {lean}`ϖ`. Indeed $`[a] - [b]` lies in
+$`(p, [\varpi])^{k + 1}` when $`\varpi^{p^k}` divides $`a - b`, and modulo {lean}`ξ` a power of
+$`(p, [\varpi])` lies in $`([\varpi])`. -/
 theorem exists_mk_teichmuller_sub_mem (hξ : ξ.IsDistinguished)
     (hξ₀ : ξ.coeff 0 ∈ (span {ϖ}).radical) (n : ℕ) :
     ∃ N : ℕ, ∀ a b : S, ϖ ^ N ∣ a - b →
@@ -176,7 +192,8 @@ private theorem span_le_ker_mk_comp_constantCoeff (hξ : ξ.IsDistinguished) (h�
   rw [ker_mk_comp_constantCoeff, ← hξ.span_pair_teichmuller_eq hξ₀]
   exact span_mono (by simp)
 
-/-- The map `𝕎 S ⧸ (ξ) → S ⧸ (ϖ)` induced by the zeroth Witt coordinate, when `ϖ ∣ ξ₀`. -/
+/-- The map $`\mathbb{W} S / (\xi) \to S / (\varpi)` induced by the zeroth Witt coordinate, when
+$`\varpi \mid \xi_0`. -/
 private noncomputable def quotientMap (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.coeff 0) :
     𝕎 S ⧸ span {ξ} →+* S ⧸ span {ϖ} :=
   Ideal.Quotient.lift (span {ξ}) ((Ideal.Quotient.mk (span {ϖ})).comp constantCoeff)
@@ -196,16 +213,17 @@ private theorem quotientMap_surjective (hξ : ξ.IsDistinguished) (hξ₀ : ϖ �
   Ideal.Quotient.lift_surjective_of_surjective _ _
     (Ideal.Quotient.mk_surjective.comp (constantCoeff_surjective (p := p)))
 
-/-- **The reduction of `𝕎 S ⧸ (ξ)` modulo `[ϖ]`.** Over a perfect ring `S` of characteristic `p`,
-if `ξ` is distinguished and `ϖ` divides `ξ₀`, then `(𝕎 S ⧸ (ξ)) ⧸ ([ϖ])` is `S ⧸ (ϖ)`, through the
-zeroth Witt coordinate (`quotientTeichmullerEquiv_mk_mk`). -/
+/-- *The reduction of $`\mathbb{W} S / (\xi)` modulo $`[\varpi]`.* Over a perfect ring {lean}`S` of
+characteristic {lean}`p`, if {lean}`ξ` is distinguished and {lean}`ϖ` divides $`\xi_0`, then
+$`(\mathbb{W} S / (\xi)) / ([\varpi])` is $`S / (\varpi)`, through the zeroth Witt coordinate
+({forward}`quotientTeichmullerEquiv_mk_mk`). -/
 noncomputable def quotientTeichmullerEquiv (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.coeff 0) :
     (𝕎 S ⧸ span {ξ}) ⧸ span {Ideal.Quotient.mk (span {ξ}) (teichmuller p ϖ)} ≃+*
       S ⧸ span {ϖ} :=
   (quotEquivOfEq (ker_quotientMap hξ hξ₀).symm).trans
     (RingHom.quotientKerEquivOfSurjective (quotientMap_surjective hξ hξ₀))
 
-/-- `quotientTeichmullerEquiv` is induced by the zeroth Witt coordinate. -/
+/-- {name}`quotientTeichmullerEquiv` is induced by the zeroth Witt coordinate. -/
 @[simp]
 theorem quotientTeichmullerEquiv_mk_mk (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.coeff 0)
     (x : 𝕎 S) :
@@ -214,17 +232,18 @@ theorem quotientTeichmullerEquiv_mk_mk (hξ : ξ.IsDistinguished) (hξ₀ : ϖ �
   rw [quotientTeichmullerEquiv, RingEquiv.trans_apply, quotEquivOfEq_mk,
     RingHom.quotientKerEquivOfSurjective_apply_mk, quotientMap_mk]
 
-/-- The inverse of `quotientTeichmullerEquiv` sends the class of `a` to the class of the
-Teichmüller representative `[a]`. -/
+/-- The inverse of {name}`quotientTeichmullerEquiv` sends the class of {lean}`a` to the class of the
+Teichmüller representative $`[a]`. -/
 @[simp]
 theorem quotientTeichmullerEquiv_symm_mk (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.coeff 0) (a : S) :
     (hξ.quotientTeichmullerEquiv hξ₀).symm (Ideal.Quotient.mk _ a) =
       Ideal.Quotient.mk _ (Ideal.Quotient.mk _ (teichmuller p a)) := by
   rw [RingEquiv.symm_apply_eq, quotientTeichmullerEquiv_mk_mk, teichmuller_coeff_zero]
 
-/-- **`ξ 𝕎 S [1/[ϖ]] ∩ 𝕎 S = ξ 𝕎 S`.** Over a perfect ring `S` of characteristic `p` and for a
-nonzerodivisor `ϖ`, if `ξ` is distinguished with zeroth Witt coordinate in the radical of `(ϖ)`,
-then the ideal generated by `ξ` in the localization `𝕎 S [1/[ϖ]]` contracts to `(ξ)`. -/
+/-- *$`\xi \mathbb{W} S [1/[\varpi]] \cap \mathbb{W} S = \xi \mathbb{W} S`.* Over a perfect ring
+{lean}`S` of characteristic {lean}`p` and for a nonzerodivisor {lean}`ϖ`, if {lean}`ξ` is
+distinguished with zeroth Witt coordinate in the radical of $`(\varpi)`, then the ideal generated by
+{lean}`ξ` in the localization $`\mathbb{W} S [1/[\varpi]]` contracts to $`(\xi)`. -/
 theorem comap_map_algebraMap (hξ : ξ.IsDistinguished) (hξ₀ : ξ.coeff 0 ∈ (span {ϖ}).radical)
     (hϖ : ϖ ∈ S⁰) (L : Type*) [CommRing L] [Algebra (𝕎 S) L]
     [IsLocalization.Away (teichmuller p ϖ) L] :
@@ -238,8 +257,9 @@ theorem comap_map_algebraMap (hξ : ξ.IsDistinguished) (hξ₀ : ξ.coeff 0 ∈
   rw [← Ideal.Quotient.eq_zero_iff_mem]
   exact mem_nonZeroDivisors_iff_left.mp hreg _ hx
 
-/-- For a distinguished element `ξ` over a perfect ring `S` of characteristic `p` and `ϖ ∈ S` with
-`ϖ ^ p ∣ ξ.coeff 0`, we have `(mk [ϖ]) ^ p ∣ p` in `𝕎 S ⧸ (ξ)`. -/
+/-- For a distinguished element {lean}`ξ` over a perfect ring {lean}`S` of characteristic {lean}`p`
+and $`\varpi \in S` with {lean}`ϖ ^ p ∣ ξ.coeff 0`, we have $`(mk [\varpi])^p \mid p` in
+$`\mathbb{W} S / (\xi)`. -/
 theorem mk_teichmuller_pow_dvd_natCast (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ^ p ∣ ξ.coeff 0) :
     Ideal.Quotient.mk (span {ξ}) (teichmuller p ϖ) ^ p ∣ (p : 𝕎 S ⧸ span {ξ}) := by
   obtain ⟨u, hu⟩ := isDistinguished_iff_exists_unit.mp hξ
@@ -259,9 +279,9 @@ theorem mk_teichmuller_pow_dvd_natCast (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ^
   rw [← mul_assoc, hteich]
   linear_combination -(p : 𝕎 S ⧸ J) * hu' + Ideal.Quotient.mk J ↑u⁻¹ * hξ'
 
-/-- Relative Frobenius `A⁺ ⧸ (π) → A⁺ ⧸ (π ^ p)` is bijective on `A⁺ = 𝕎 S ⧸ (ξ)` when `ξ` is
-distinguished over a perfect ring `S` of characteristic `p` and `ϖ ^ p ∣ ξ.coeff 0`, where
-`π = mk [ϖ]`. -/
+/-- Relative Frobenius $`A^+ / (\pi) \to A^+ / (\pi^p)` is bijective on
+$`A^+ = \mathbb{W} S / (\xi)` when {lean}`ξ` is distinguished over a perfect ring {lean}`S` of
+characteristic {lean}`p` and {lean}`ϖ ^ p ∣ ξ.coeff 0`, where $`\pi = mk [\varpi]`. -/
 theorem bijective_frobeniusModPow_quotient (hξ : ξ.IsDistinguished) (hξ₀p : ϖ ^ p ∣ ξ.coeff 0) :
     Function.Bijective
       (TauCeti.frobeniusModPow p (hξ.mk_teichmuller_pow_dvd_natCast hξ₀p)) := by

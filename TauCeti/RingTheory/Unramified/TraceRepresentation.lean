@@ -9,32 +9,36 @@ public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.RingTheory.Unramified.Basic
 import TauCeti.RingTheory.Semisimple.Trace.Basic
 import TauCeti.RingTheory.Unramified.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representations of an unramified algebra are determined by their traces
 
-Let `E` be a formally unramified algebra of essentially finite type over a commutative ring
-`R`, for instance a finite product of number fields over `ℚ`, and let `k` be a field of
-characteristic zero that is an `R`-algebra. A representation of `E` on a finite-dimensional
-`k`-vector space `V` is an `R`-algebra homomorphism `ρ : E → End_k V`. This file proves that
-two such representations with the same trace, `tr_k (ρ a) = tr_k (ρ' a)` for every `a ∈ E`, are
-isomorphic (`TauCeti.exists_linearEquiv_of_trace_eq`).
+Let $`E` be a formally unramified algebra of essentially finite type over a commutative ring $`R`,
+for instance a finite product of number fields over $`\mathbb{Q}`, and let $`k` be a field of
+characteristic zero that is an $`R`-algebra. A representation of $`E` on a finite-dimensional
+$`k`-vector space $`V` is an $`R`-algebra homomorphism $`\rho : E \to \operatorname{End}_k V`. This
+file proves that two such representations with the same trace, $`tr_k(\rho(a)) = tr_k(\rho'(a))` for
+every $`a \in E`, are isomorphic ({forward}`TauCeti.exists_linearEquiv_of_trace_eq`).
 
-A representation of `E` over `k` is a module over `k ⊗[R] E`. That algebra is finite-dimensional
-over `k` and formally unramified, hence reduced, hence semisimple; so every such module is
-semisimple, and finite-dimensional semisimple modules in characteristic zero are determined by
-their traces (`IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`). The trace of `c ⊗ a` is
-`c · tr_k (ρ a)`, so the traces of `ρ` determine those of the whole `k ⊗[R] E`-module.
+A representation of $`E` over $`k` is a module over $`k \otimes_{R} E`. That algebra is
+finite-dimensional over $`k` and formally unramified, hence reduced, hence semisimple; so every such
+module is semisimple, and finite-dimensional semisimple modules in characteristic zero are
+determined by their traces ({name}`IsSemisimpleModule.nonempty_linearEquiv_of_trace_eq`). The trace
+of $`c \otimes a` is $`c \cdot tr_k(\rho(a))`, so the traces of $`\rho` determine those of the whole
+$`k \otimes_{R} E`-module.
 
 ## Main results
 
-* `TauCeti.exists_linearEquiv_of_trace_eq`: representations of a formally unramified
-  `R`-algebra of essentially finite type over a field of characteristic zero with the same traces
+* {forward}`TauCeti.exists_linearEquiv_of_trace_eq`: representations of a formally unramified
+  $`R`-algebra of essentially finite type over a field of characteristic zero with the same traces
   are isomorphic.
 
 ## References
 
-* J. S. Milne, *Complex Multiplication*, §1, proof of Proposition 1.21, p.15.
+* J. S. Milne, _Complex Multiplication_, §1, proof of Proposition 1.21, p.15.
 -/
 
 public section
@@ -47,13 +51,12 @@ variable {R E k V W : Type*} [CommRing R] [CommRing E] [Algebra R E] [Field k]
   [Algebra R k] [AddCommGroup V] [Module k V] [Module R V] [IsScalarTower R k V]
   [AddCommGroup W] [Module k W] [Module R W] [IsScalarTower R k W]
 
-/-- **Representations of an unramified algebra are determined by their traces.** Let `E` be a
-formally unramified algebra of essentially finite type over a commutative ring `R`, such as a
-finite product of number fields over `ℚ`, and `k` a field of characteristic zero that is an
-`R`-algebra. Two
-representations `ρ`, `ρ'` of `E` on finite-dimensional `k`-vector spaces with
-`tr_k (ρ a) = tr_k (ρ' a)` for every `a` are isomorphic: some `k`-linear equivalence intertwines
-them. -/
+/-- *Representations of an unramified algebra are determined by their traces.* Let {lean}`E` be a
+formally unramified algebra of essentially finite type over a commutative ring {lean}`R`, such as a
+finite product of number fields over $`\mathbb{Q}`, and {lean}`k` a field of characteristic zero
+that is an {lean}`R`-algebra. Two representations {lean}`ρ`, {lean}`ρ'` of {lean}`E` on
+finite-dimensional {lean}`k`-vector spaces with $`tr_k(\rho(a)) = tr_k(\rho'(a))` for every $`a` are
+isomorphic: some {lean}`k`-linear equivalence intertwines them. -/
 theorem exists_linearEquiv_of_trace_eq [CharZero k] [Algebra.EssFiniteType R E]
     [Algebra.FormallyUnramified R E] [FiniteDimensional k V] [FiniteDimensional k W]
     (ρ : E →ₐ[R] Module.End k V) (ρ' : E →ₐ[R] Module.End k W)

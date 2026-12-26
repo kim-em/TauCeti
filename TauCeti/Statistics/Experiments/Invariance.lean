@@ -8,31 +8,34 @@ module
 public import Mathlib.Algebra.Ring.Subring.Units
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.GroupTheory.GroupAction.MaximalInvariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scale group and its maximal invariant
 
-The positive scalars act on pairs `(x, s)` with `s > 0` by `(x, s) ↦ (c x, c s)`; the ratio
-`x / s` is a maximal invariant of this action (Ferguson, *Mathematical Statistics: A Decision
+The positive scalars act on pairs $`(x, s)` with $`s > 0` by $`(x, s) \mapsto (c x, c s)`; the ratio
+$`x / s` is a maximal invariant of this action (Ferguson, *Mathematical Statistics: A Decision
 Theoretic Approach*, §5.6, Example 2). So a test on the half plane is invariant under scaling
-exactly when it is a function of `x / s` (`MulAction.IsMaximalInvariant.factorsThrough_iff`).
+exactly when it is a function of $`x / s` ({name}`MulAction.IsMaximalInvariant.factorsThrough_iff`).
 
 ## Main definitions
 
-* `SubMulAction.posHalfPlane K`: the pairs `(x, s)` with `s > 0`, as a set stable under the
-  diagonal scaling by the positive units of an ordered semiring `K`.
+* {forward}`SubMulAction.posHalfPlane` $`K`: the pairs $`(x, s)` with $`s > 0`, as a set stable
+  under the diagonal scaling by the positive units of an ordered semiring $`K`.
 
 ## Main results
 
-* `SubMulAction.isMaximalInvariant_posHalfPlane_div`: `x / s` is a maximal invariant of the scale
-  group acting on pairs `(x, s)` with `s > 0`.
+* {forward}`SubMulAction.isMaximalInvariant_posHalfPlane_div`: $`x / s` is a maximal invariant of
+  the scale group acting on pairs $`(x, s)` with $`s > 0`.
 
-The result is adapted from `CKSD.mean_scale_ratio_eq_iff` in lean-CKSD's
-`CKSD/Inference/InvariantTesting.lean`.
+The result is adapted from the source's lemma characterizing when the mean–scale ratios agree in
+lean-CKSD's the source's invariant-testing file.
 
 ## References
 
-* T. S. Ferguson, *Mathematical Statistics: A Decision Theoretic Approach*, Academic Press, 1967,
+* T. S. Ferguson, _Mathematical Statistics: A Decision Theoretic Approach_, Academic Press, 1967,
   §5.6, pp. 244–246.
 -/
 
@@ -44,15 +47,15 @@ section Semiring
 
 variable (K : Type*) [Semiring K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The pairs `(x, s)` with `s > 0`, stable under the diagonal action `(x, s) ↦ (c x, c s)` of the
-positive units `c` of `K`. -/
+/-- The pairs $`(x, s)` with $`s > 0`, stable under the diagonal action $`(x, s) \mapsto (c x, c s)`
+of the positive units $`c` of {lean}`K`. -/
 def posHalfPlane : SubMulAction (Units.posSubgroup K) (K × K) where
   carrier := {p | 0 < p.2}
   smul_mem' c _ hp := mul_pos c.prop hp
 
 variable {K}
 
-/-- A pair lies in `SubMulAction.posHalfPlane K` if and only if its second coordinate is
+/-- A pair lies in {lean}`SubMulAction.posHalfPlane K` if and only if its second coordinate is
 positive. -/
 @[simp]
 theorem mem_posHalfPlane {p : K × K} : p ∈ posHalfPlane K ↔ 0 < p.2 :=
@@ -62,8 +65,8 @@ end Semiring
 
 variable {K : Type*} [Semifield K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- The ratio `x / s` is a maximal invariant of the scale group of positive units acting on the
-pairs `(x, s)` with `s > 0`. -/
+/-- The ratio $`x / s` is a maximal invariant of the scale group of positive units acting on the
+pairs $`(x, s)` with $`s > 0`. -/
 theorem isMaximalInvariant_posHalfPlane_div :
     MulAction.IsMaximalInvariant (Units.posSubgroup K)
       (fun p : posHalfPlane K ↦ (p : K × K).1 / (p : K × K).2) where

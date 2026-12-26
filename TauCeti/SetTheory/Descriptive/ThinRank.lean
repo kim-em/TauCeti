@@ -8,22 +8,28 @@ module
 public import TauCeti.SetTheory.Descriptive.Antichain
 public import TauCeti.SetTheory.Ordinal.RankBounds
 import TauCeti.SetTheory.Cardinal.AlephOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank analyses of thinness
 
-A rank below `ω₁` can rule out Cantor antichains in two steps. First, if every fixed-rank
+A rank below $`\omega_1` can rule out Cantor antichains in two steps. First, if every fixed-rank
 antichain is countable, then so is any antichain of bounded rank. Second, it suffices to find
 a bounded-rank Cantor subcopy of any proposed Cantor antichain. The rank need not be measurable
 or constant on equivalence classes.
 
-The evidence for these steps is `Setoid.IsThinRankOn`. In a completely metrizable space it
-implies `Setoid.IsThinOn`, since a nonempty perfect antichain would contain a Cantor antichain.
+The evidence for these steps is {forward}`Setoid.IsThinRankOn`. In a completely metrizable space it
+implies {name}`Setoid.IsThinOn`, since a nonempty perfect antichain would contain a Cantor
+antichain.
 
 ## References
 
-* Adapted from Cameron Freer's `cameronfreer/infinitary-logic`,
-  `InfinitaryLogic/Descriptive/RankedThinness.lean` (commit `518a366`, Apache-2.0).
+* Adapted from Cameron Freer's
+  [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic),
+  [InfinitaryLogic/Descriptive/RankedThinness.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366/InfinitaryLogic/Descriptive/RankedThinness.lean)
+  (commit 518a366, Apache-2.0).
 -/
 
 public section
@@ -34,8 +40,8 @@ namespace Setoid
 
 variable {X : Type*} {E : Setoid X} {r : X → Ordinal.{o}} {A B : Set X}
 
-/-- If every fixed-rank antichain in `A` is countable, then so is every antichain in `A` whose
-ranks have a strict bound below `ω₁`. -/
+/-- If every fixed-rank antichain in {lean}`A` is countable, then so is every antichain in {lean}`A`
+whose ranks have a strict bound below $`\omega_1`. -/
 theorem countable_antichain_of_boundedRankOn (E : Setoid X)
     (hfib : ∀ α < ω₁, ∀ ⦃S : Set X⦄, S ⊆ A ∩ r ⁻¹' {α} →
       S.Pairwise (fun x y => ¬ E x y) → S.Countable)
@@ -53,12 +59,12 @@ theorem countable_antichain_of_boundedRankOn (E : Setoid X)
 
 variable [TopologicalSpace X]
 
-/-- Evidence for thinness of `A` with respect to `E`, using a prescribed rank `r`. It suffices
-to bound the rank on a continuously embedded Cantor subcopy of each Cantor antichain. -/
+/-- Evidence for thinness of {lean}`A` with respect to {lean}`E`, using a prescribed rank {name}`r`.
+It suffices to bound the rank on a continuously embedded Cantor subcopy of each Cantor antichain. -/
 structure IsThinRankOn (E : Setoid X) (r : X → Ordinal.{o}) (A : Set X) : Prop where
-  /-- All points of `A` have rank below `ω₁`. -/
+  /-- All points of {lean}`A` have rank below $`\omega_1`. -/
   lt_omega_one : ∀ x ∈ A, r x < ω₁
-  /-- Every antichain contained in a single rank fibre of `A` is countable. -/
+  /-- Every antichain contained in a single rank fibre of {lean}`A` is countable. -/
   countable_antichain : ∀ α < ω₁, ∀ ⦃B : Set X⦄, B ⊆ A ∩ r ⁻¹' {α} →
     B.Pairwise (fun x y => ¬ E x y) → B.Countable
   /-- Any Cantor antichain has a continuously embedded Cantor subcopy with bounded ranks. -/

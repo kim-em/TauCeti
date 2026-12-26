@@ -8,74 +8,81 @@ module
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Forces
 public import TauCeti.SetTheory.Forcing.CodedPreorder.RegularCompletion
 public import TauCeti.SetTheory.Forcing.PName.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ground-internal Boolean values of formulas
 
-Let `P` be a preorder of forcing conditions coded in a transitive model `M` of ZF. For a bounded
-formula `φ` of set theory with finitely many free variables, assigned ground names `τ`, the set of
-conditions forcing `φ(τ)`, the quantifiers ranging over the ground names, is
+Let $`P` be a preorder of forcing conditions coded in a transitive model $`M` of ZF. For a bounded
+formula $`\varphi` of set theory with finitely many free variables, assigned ground names $`\tau`,
+the set of conditions forcing $`\varphi(\tau)`, the quantifiers ranging over the ground names, is
 
-* a lower set, by persistence of forcing (`TauCeti.Forcing.PName.Forces.mono`);
-* a regular cut, since a condition below which the conditions forcing `φ(τ)` are dense forces
-  `φ(τ)` (`TauCeti.Forcing.PName.forces_iff_dense`);
-* coded in `M`, by the definability of forcing formula by formula
-  (`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forces`).
+* a lower set, by persistence of forcing ({name}`TauCeti.Forcing.PName.Forces.mono`);
+* a regular cut, since a condition below which the conditions forcing $`\varphi(\tau)` are dense
+  forces $`\varphi(\tau)` ({name}`TauCeti.Forcing.PName.forces_iff_dense`);
+* coded in $`M`, by the definability of forcing formula by formula
+  ({name}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forces`).
 
-So it is an element of the ground-internal completion `RO(P)^M`
-(`TauCeti.Forcing.CodedPreorder.internalCompletion`), the *ground-internal Boolean value*
-`‖φ(τ)‖ = {p | p ⊩ φ(τ)}` (`TauCeti.Forcing.CodedPreorder.internalTruth`). This file develops it:
+So it is an element of the ground-internal completion $`\operatorname{RO}(P)^M`
+({name}`TauCeti.Forcing.CodedPreorder.internalCompletion`), the _ground-internal Boolean value_
+$`\|\varphi(\tau)\| = \{p \mid p \Vdash \varphi(\tau)\}`
+({forward}`TauCeti.Forcing.CodedPreorder.internalTruth`). This file develops it:
 
-* **Comparison with the external Boolean value.** Under the inclusion of `RO(P)^M` into the
-  external regular completion `RO(P)` of the decoded preorder, `‖φ(τ)‖` is the Boolean value of
-  `φ` in the Boolean-valued universe over `RO(P)`, at the relabelled names, the quantifiers ranging
-  over the relabelled ground names (`TauCeti.Forcing.CodedPreorder.coe_internalTruth`). The same
-  holds in any complete Boolean algebra `B` receiving a completion map of the decoded preorder,
-  through the isomorphism `RO(P) ≃o B` that this map induces
-  (`TauCeti.Forcing.CodedPreorder.regularCompletionOrderIso_internalTruth`). Both are corollaries
-  of the comparison `p ⊩ φ ↔ e p ≤ ⟦φ⟧` between forcing and Boolean values
-  (`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`): an element `b` of `RO(P)` is the set of
-  the conditions `p` whose image lies below `b`. The algebra `RO(P)^M` need not be
-  externally complete, and none of this uses its joins.
-* **The recursive equations.** The Boolean value of `⊥` is `⊥`, an implication has the Heyting
+* *Comparison with the external Boolean value.* Under the inclusion of $`\operatorname{RO}(P)^M`
+  into the external regular completion $`\operatorname{RO}(P)` of the decoded preorder,
+  $`\|\varphi(\tau)\|` is the Boolean value of $`\varphi` in the Boolean-valued universe over
+  $`\operatorname{RO}(P)`, at the relabelled names, the quantifiers ranging over the relabelled
+  ground names ({forward}`TauCeti.Forcing.CodedPreorder.coe_internalTruth`). The same holds in any
+  complete Boolean algebra $`B` receiving a completion map of the decoded preorder, through the
+  isomorphism $`\operatorname{RO}(P) \simeq_{o} B` that this map induces
+  ({forward}`TauCeti.Forcing.CodedPreorder.regularCompletionOrderIso_internalTruth`). Both are
+  corollaries of the comparison $`p \Vdash \varphi \iff e(p) \le [\![ \varphi ]\!]` between forcing
+  and Boolean values ({name}`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`): an element $`b` of
+  $`\operatorname{RO}(P)` is the set of the conditions $`p` whose image lies below $`b`. The algebra
+  $`\operatorname{RO}(P)^M` need not be externally complete, and none of this uses its joins.
+* *The recursive equations.* The Boolean value of $`\bot` is $`\bot`, an implication has the Heyting
   implication of the values, and so on for the other connectives
-  (`TauCeti.Forcing.CodedPreorder.internalTruth_imp` and its neighbours). The value of `∀ x, φ` is
-  the greatest lower bound in `RO(P)^M` of the values of the instances `φ(σ)` at the ground names
-  `σ`, and the value of `∃ x, φ` their least upper bound
-  (`TauCeti.Forcing.CodedPreorder.isGLB_internalTruth_all`,
-  `TauCeti.Forcing.CodedPreorder.isLUB_internalTruth_ex`).
-* **The attained values form a set of the ground.** For fixed names of the other variables, the
-  values `‖φ(τ, σ)‖` at the ground names `σ` are the regular cuts decoded from the members of one
-  element of `M` (`TauCeti.Forcing.CodedPreorder.exists_decodeFamily_eq_range_internalTruth`). It
-  is obtained by Separation from the set of the regular cuts of `M`, the defining property being
-  definable over `M` by the definability of forcing
-  (`TauCeti.Forcing.CodedPreorder.definable_forces_snoc`). So the bounds of the previous item are
-  the meet and the join of a family coded in the ground, which `RO(P)^M` has by
-  `TauCeti.Forcing.CodedPreorder.isGLB_decodeFamily` and
-  `TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`.
+  ({forward}`TauCeti.Forcing.CodedPreorder.internalTruth_imp` and its neighbours). The value of
+  {forward_lean}`∀ x, φ` is the greatest lower bound in $`\operatorname{RO}(P)^M` of the values of
+  the instances $`\varphi(\sigma)` at the ground names $`\sigma`, and the value of
+  {forward_lean}`∃ x, φ` their least upper bound
+  ({forward}`TauCeti.Forcing.CodedPreorder.isGLB_internalTruth_all`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isLUB_internalTruth_ex`).
+* *The attained values form a set of the ground.* For fixed names of the other variables, the values
+  $`\|\varphi(\tau, \sigma)\|` at the ground names $`\sigma` are the regular cuts decoded from the
+  members of one element of $`M`
+  ({forward}`TauCeti.Forcing.CodedPreorder.exists_decodeFamily_eq_range_internalTruth`). It is
+  obtained by Separation from the set of the regular cuts of $`M`, the defining property being
+  definable over $`M` by the definability of forcing
+  ({name}`TauCeti.Forcing.CodedPreorder.definable_forces_snoc`). So the bounds of the previous item
+  are the meet and the join of a family coded in the ground, which $`\operatorname{RO}(P)^M` has by
+  {name}`TauCeti.Forcing.CodedPreorder.isGLB_decodeFamily` and
+  {name}`TauCeti.Forcing.CodedPreorder.isLUB_decodeFamily`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.internalTruth`: the ground-internal Boolean value of a formula,
-  with `TauCeti.Forcing.CodedPreorder.mem_internalTruth_iff` and
-  `TauCeti.Forcing.CodedPreorder.internalCompletionMap_le_internalTruth_iff`.
-* `TauCeti.Forcing.CodedPreorder.coe_internalTruth`,
-  `TauCeti.Forcing.CodedPreorder.regularCompletionOrderIso_internalTruth`: it is the external
-  Boolean value over the relabelled ground names.
-* `TauCeti.Forcing.CodedPreorder.isGLB_internalTruth_all`,
-  `TauCeti.Forcing.CodedPreorder.isLUB_internalTruth_ex`: the quantifier equations in
-  `RO(P)^M`.
-* `TauCeti.Forcing.CodedPreorder.exists_decodeFamily_eq_range_internalTruth`: the values of the
-  instances of a formula form a family coded in the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.internalTruth`: the ground-internal Boolean value of a
+  formula, with {forward}`TauCeti.Forcing.CodedPreorder.mem_internalTruth_iff` and
+  {forward}`TauCeti.Forcing.CodedPreorder.internalCompletionMap_le_internalTruth_iff`.
+* {forward}`TauCeti.Forcing.CodedPreorder.coe_internalTruth`,
+  {forward}`TauCeti.Forcing.CodedPreorder.regularCompletionOrderIso_internalTruth`: it is the
+  external Boolean value over the relabelled ground names.
+* {forward}`TauCeti.Forcing.CodedPreorder.isGLB_internalTruth_all`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isLUB_internalTruth_ex`: the quantifier equations in
+  $`\operatorname{RO}(P)^M`.
+* {forward}`TauCeti.Forcing.CodedPreorder.exists_decodeFamily_eq_range_internalTruth`: the values of
+  the instances of a formula form a family coded in the ground.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §7 (the Boolean value of a formula in the regular-open completion computed in the
   ground model, as the regular open set of the conditions forcing it).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (the Boolean
-  values of the forcing language and the forcing relation, `p ⊩ φ` exactly when the image of `p`
-  lies below `‖φ‖`).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (the Boolean
+  values of the forcing language and the forcing relation, $`p \Vdash \varphi` exactly when the
+  image of $`p` lies below $`\|\varphi\|`).
 -/
 
 public section
@@ -93,10 +100,11 @@ section Ground
 variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 
 variable (P) in
-/-- The **ground-internal Boolean value** `‖φ(v, xs)‖` of a bounded formula `φ` of set theory,
-with finitely many free variables, at ground names `v` and `xs` assigned to its free and bound
-variables: the regular cut of the conditions forcing `φ`, the quantifiers ranging over the ground
-names, as an element of the ground-internal completion `RO(P)^M`. -/
+/-- The *ground-internal Boolean value* $`\|\varphi(v, xs)\|` of a bounded formula {lean}`φ` of set
+theory, with finitely many free variables, at ground names {lean}`v` and {lean}`xs` assigned to its
+free and bound variables: the regular cut of the conditions forcing {lean}`φ`, the quantifiers
+ranging over the ground names, as an element of the ground-internal completion
+$`\operatorname{RO}(P)^M`. -/
 def internalTruth (φ : Language.set.BoundedFormula α n) (v : α → P.groundNames)
     (xs : Fin n → P.groundNames) : P.internalCompletion hM :=
   ⟨⟨⟨{p | PName.Forces P.groundNames φ v xs p}, fun _ _ hqp hp ↦ hp.mono hqp⟩,
@@ -106,15 +114,16 @@ def internalTruth (φ : Language.set.BoundedFormula α n) (v : α → P.groundNa
 variable {φ : Language.set.BoundedFormula α n} {v : α → P.groundNames}
   {xs : Fin n → P.groundNames} {p : P.Cond}
 
-/-- The conditions in the ground-internal Boolean value of `φ` are the conditions forcing `φ`. -/
+/-- The conditions in the ground-internal Boolean value of {lean}`φ` are the conditions forcing
+{lean}`φ`. -/
 @[simp]
 theorem mem_internalTruth_iff :
     p ∈ ((P.internalTruth hM φ v xs : RegularCompletion P.Cond) : LowerSet P.Cond) ↔
       PName.Forces P.groundNames φ v xs p :=
   Iff.rfl
 
-/-- A condition forces `φ` exactly when its image in the ground-internal completion lies below the
-ground-internal Boolean value of `φ`. -/
+/-- A condition forces {lean}`φ` exactly when its image in the ground-internal completion lies below
+the ground-internal Boolean value of {lean}`φ`. -/
 @[simp]
 theorem internalCompletionMap_le_internalTruth_iff :
     P.internalCompletionMap hM p ≤ P.internalTruth hM φ v xs ↔
@@ -122,11 +131,12 @@ theorem internalCompletionMap_le_internalTruth_iff :
   rw [← Subtype.coe_le_coe, coe_internalCompletionMap_apply, regularCondition_le_iff,
     mem_internalTruth_iff]
 
-/-- **The ground-internal Boolean value in any completion.** Let `e` be a completion map of the
-decoded preorder into a complete Boolean algebra `B`. The isomorphism `RO(P) ≃o B` induced by `e`
-sends the ground-internal Boolean value of `φ` to the Boolean value of `φ` in the Boolean-valued
-universe over `B`, the quantifiers ranging over the relabellings along `e` of the ground names and
-the variables being assigned the relabellings of `v` and `xs`. -/
+/-- *The ground-internal Boolean value in any completion.* Let {lean}`e` be a completion map of the
+decoded preorder into a complete Boolean algebra {lean}`B`. The isomorphism
+$`\operatorname{RO}(P) \simeq_{o} B` induced by {lean}`e` sends the ground-internal Boolean value of
+{lean}`φ` to the Boolean value of {lean}`φ` in the Boolean-valued universe over {lean}`B`, the
+quantifiers ranging over the relabellings along {lean}`e` of the ground names and the variables
+being assigned the relabellings of {lean}`v` and {lean}`xs`. -/
 theorem regularCompletionOrderIso_internalTruth {B : Type v} [CompleteBooleanAlgebra B]
     (e : CompletionMap P.Cond B) (φ : Language.set.BoundedFormula α n) (v : α → P.groundNames)
     (xs : Fin n → P.groundNames) :
@@ -144,11 +154,12 @@ theorem regularCompletionOrderIso_internalTruth {B : Type v} [CompleteBooleanAlg
   · exact (e.forces_iff_le_truth φ v xs).1 ((h p).1 hp)
   · exact (h p).2 ((e.forces_iff_le_truth φ v xs).2 hp)
 
-/-- **The ground-internal Boolean value is the external Boolean value.** Under the inclusion of the
-ground-internal completion into the regular completion `RO(P)` of the decoded preorder, the
-ground-internal Boolean value of `φ` is the Boolean value of `φ` in the Boolean-valued universe
-over `RO(P)`, the quantifiers ranging over the relabellings of the ground names and the variables
-being assigned the relabellings of `v` and `xs`. -/
+/-- *The ground-internal Boolean value is the external Boolean value.* Under the inclusion of the
+ground-internal completion into the regular completion $`\operatorname{RO}(P)` of the decoded
+preorder, the ground-internal Boolean value of {lean}`φ` is the Boolean value of {lean}`φ` in the
+Boolean-valued universe over $`\operatorname{RO}(P)`, the quantifiers ranging over the relabellings
+of the ground names and the variables being assigned the relabellings of {lean}`v` and {lean}`xs`.
+-/
 theorem coe_internalTruth (φ : Language.set.BoundedFormula α n) (v : α → P.groundNames)
     (xs : Fin n → P.groundNames) :
     (P.internalTruth hM φ v xs : RegularCompletion P.Cond) =
@@ -161,18 +172,18 @@ theorem coe_internalTruth (φ : Language.set.BoundedFormula α n) (v : α → P.
 
 /-! ### The recursive equations -/
 
-/-- No condition forces `⊥`: its ground-internal Boolean value is `⊥`. -/
+/-- No condition forces $`\bot`: its ground-internal Boolean value is $`\bot`. -/
 @[simp]
 theorem internalTruth_falsum :
     P.internalTruth hM (falsum : Language.set.BoundedFormula α n) v xs = ⊥ :=
   Subtype.ext <| by simp [coe_internalTruth, BName.truth_falsum]
 
-/-- The ground-internal Boolean value of `⊥` is `⊥`. -/
+/-- The ground-internal Boolean value of $`\bot` is $`\bot`. -/
 @[simp]
 theorem internalTruth_bot : P.internalTruth hM (⊥ : Language.set.BoundedFormula α n) v xs = ⊥ :=
   internalTruth_falsum hM
 
-/-- The ground-internal Boolean value of `⊤` is `⊤`. -/
+/-- The ground-internal Boolean value of $`\top` is $`\top`. -/
 @[simp]
 theorem internalTruth_top : P.internalTruth hM (⊤ : Language.set.BoundedFormula α n) v xs = ⊤ :=
   Subtype.ext <| by simp [coe_internalTruth, BName.truth_top]
@@ -209,8 +220,8 @@ theorem internalTruth_iff (φ ψ : Language.set.BoundedFormula α n) :
       bihimp (P.internalTruth hM φ v xs) (P.internalTruth hM ψ v xs) := by
   simp [BoundedFormula.iff, bihimp, inf_comm]
 
-/-- In `RO(P)`, the Boolean value of a universal formula is the meet of the Boolean values of its
-instances at the ground names. -/
+/-- In $`\operatorname{RO}(P)`, the Boolean value of a universal formula is the meet of the Boolean
+values of its instances at the ground names. -/
 @[simp]
 theorem coe_internalTruth_all (φ : Language.set.BoundedFormula α (n + 1)) :
     (P.internalTruth hM φ.all v xs : RegularCompletion P.Cond) =
@@ -219,8 +230,8 @@ theorem coe_internalTruth_all (φ : Language.set.BoundedFormula α (n + 1)) :
   exact (imageFactorization_surjective.iInf_comp (g := fun d ↦ BName.truth _ φ _
     (Fin.snoc (imageFactorization (PName.relabel regularCompletionMap) _ ∘ xs) d))).symm
 
-/-- In `RO(P)`, the Boolean value of an existential formula is the join of the Boolean values of
-its instances at the ground names. -/
+/-- In $`\operatorname{RO}(P)`, the Boolean value of an existential formula is the join of the
+Boolean values of its instances at the ground names. -/
 @[simp]
 theorem coe_internalTruth_ex (φ : Language.set.BoundedFormula α (n + 1)) :
     (P.internalTruth hM φ.ex v xs : RegularCompletion P.Cond) =
@@ -229,9 +240,9 @@ theorem coe_internalTruth_ex (φ : Language.set.BoundedFormula α (n + 1)) :
   exact (imageFactorization_surjective.iSup_comp (g := fun d ↦ BName.truth _ φ _
     (Fin.snoc (imageFactorization (PName.relabel regularCompletionMap) _ ∘ xs) d))).symm
 
-/-- **The universal quantifier in the ground-internal completion.** The ground-internal Boolean
-value of `∀ x, φ` is the greatest lower bound in `RO(P)^M` of the values of the instances of `φ` at
-the ground names. -/
+/-- *The universal quantifier in the ground-internal completion.* The ground-internal Boolean value
+of {forward_lean}`∀ x, φ` is the greatest lower bound in $`\operatorname{RO}(P)^M` of the values of
+the instances of {lean}`φ` at the ground names. -/
 theorem isGLB_internalTruth_all (φ : Language.set.BoundedFormula α (n + 1)) :
     IsGLB (range fun σ ↦ P.internalTruth hM φ v (Fin.snoc xs σ))
       (P.internalTruth hM φ.all v xs) := by
@@ -240,9 +251,9 @@ theorem isGLB_internalTruth_all (φ : Language.set.BoundedFormula α (n + 1)) :
   rw [← range_comp, coe_internalTruth_all]
   exact isGLB_iInf
 
-/-- **The existential quantifier in the ground-internal completion.** The ground-internal Boolean
-value of `∃ x, φ` is the least upper bound in `RO(P)^M` of the values of the instances of `φ` at
-the ground names. -/
+/-- *The existential quantifier in the ground-internal completion.* The ground-internal Boolean
+value of {forward_lean}`∃ x, φ` is the least upper bound in $`\operatorname{RO}(P)^M` of the values
+of the instances of {lean}`φ` at the ground names. -/
 theorem isLUB_internalTruth_ex (φ : Language.set.BoundedFormula α (n + 1)) :
     IsLUB (range fun σ ↦ P.internalTruth hM φ v (Fin.snoc xs σ))
       (P.internalTruth hM φ.ex v xs) := by
@@ -253,10 +264,10 @@ theorem isLUB_internalTruth_ex (φ : Language.set.BoundedFormula α (n + 1)) :
 
 /-! ### The values of the instances of a formula form a set of the ground -/
 
-/-- **The values of the instances of a formula are coded in the ground.** For ground names `v` and
-`xs` assigned to the free variables and the first `n` bound variables of `φ`, some element `F` of
-the ground has as decoded regular cuts exactly the ground-internal Boolean values of `φ` at `v`,
-`xs` and a ground name for the last bound variable. -/
+/-- *The values of the instances of a formula are coded in the ground.* For ground names {lean}`v`
+and {lean}`xs` assigned to the free variables and the first {lean}`n` bound variables of {lean}`φ`,
+some element $`F` of the ground has as decoded regular cuts exactly the ground-internal Boolean
+values of {lean}`φ` at {lean}`v`, {lean}`xs` and a ground name for the last bound variable. -/
 theorem exists_decodeFamily_eq_range_internalTruth (φ : Language.set.BoundedFormula α (n + 1))
     (v : α → P.groundNames) (xs : Fin n → P.groundNames) :
     ∃ F : M, P.decodeFamily F =

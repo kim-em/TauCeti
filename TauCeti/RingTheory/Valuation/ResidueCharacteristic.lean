@@ -10,53 +10,56 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 import TauCeti.Algebra.CharP.LocalRing
 import TauCeti.Algebra.Field.Subfield.Basic
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic of the residue field of a valuation subring
 
-The residue field of a valuation subring `O` of a field `K` has the characteristic of `K` exactly
-when `O` contains the prime subfield of `K`. Since a valuation subring containing a subfield
-contains every element algebraic over it, this happens exactly when `O` contains the constant
-field `algebraicClosure (⊥ : Subfield K) K` of `K`. For instance the `p`-adic valuation ring
-`ℤ_(p)` of `ℚ` has residue field `𝔽_p`, of characteristic `p ≠ 0`, and indeed it does not contain
-`1 / p`. In positive characteristic, on the other hand, the residue characteristic is always that
-of `K`.
+The residue field of a valuation subring $`O` of a field $`K` has the characteristic of $`K` exactly
+when $`O` contains the prime subfield of $`K`. Since a valuation subring containing a subfield
+contains every element algebraic over it, this happens exactly when $`O` contains the constant field
+of $`K`, the {name}`algebraicClosure` in $`K` of its prime subfield. For instance the $`p`-adic
+valuation ring $`\mathbb{Z}_p` of $`\mathbb{Q}` has residue field $`\mathbb{F}_p`, of
+characteristic $`p \ne 0`, and indeed it does not contain $`1 / p`. In positive characteristic, on
+the other hand, the residue characteristic is always that of $`K`.
 
 The residue of an element of the prime subfield lies in the prime subfield of the residue field.
-Hence a valuation subring of a prime field, such as `ℚ`, has a residue field algebraic over its
-prime subfield.
+Hence a valuation subring of a prime field, such as $`\mathbb{Q}`, has a residue field algebraic
+over its prime subfield.
 
-Refining a valuation keeps a positive residue characteristic: if `O ⊆ B` and the residue field of
-`B` has characteristic `q > 0`, then so does that of `O`. For the composite valuation on
-`ℚ_p((t))` the coarse `t`-adic valuation has residue characteristic `0` while the fine one has
-residue characteristic `p`, so residue characteristic `0` does not persist.
+Refining a valuation keeps a positive residue characteristic: if $`O \subseteq B` and the residue
+field of $`B` has characteristic $`q > 0`, then so does that of $`O`. For the composite valuation on
+$`\mathbb{Q}_p((t))` the coarse $`t`-adic valuation has residue characteristic $`0` while the fine
+one has residue characteristic $`p`, so residue characteristic $`0` does not persist.
 
 ## Main results
 
-* `ValuationSubring.ringChar_residueField_eq_iff_bot_subset`: the residue field of `O` has the
-  characteristic of `K` exactly when `O` contains the prime subfield of `K`.
-* `ValuationSubring.ringChar_residueField_eq_iff_algebraicClosure_subset`: equivalently, when `O`
-  contains the constant field of `K`.
-* `ValuationSubring.valuation_natCast_eq_one_iff`: a natural number has valuation `1` at `O`
-  exactly when the residue characteristic does not divide it.
-* `ValuationSubring.ringChar_residueField_of_ringChar_ne_zero`: in positive characteristic the
-  residue field always has the characteristic of the field.
-* `ValuationSubring.residue_mem_bot`: the residue of an element of the prime subfield lies in the
-  prime subfield of the residue field.
-* `ValuationSubring.isAlgebraic_residueField_of_subsingleton`: the residue field of a valuation
-  subring of a prime field is algebraic over its prime subfield.
-* `ValuationSubring.ringChar_residueField_comap`: pulling a valuation subring back along a field
-  isomorphism does not change the characteristic of its residue field.
-* `ValuationSubring.ringChar_residueField_eq_of_le`,
-  `ValuationSubring.ringExpChar_residueField_eq_of_le`: a coarsening with residue characteristic
-  `q > 0` forces residue characteristic `q`.
+* {forward}`ValuationSubring.ringChar_residueField_eq_iff_bot_subset`: the residue field of $`O` has
+  the characteristic of $`K` exactly when $`O` contains the prime subfield of $`K`.
+* {forward}`ValuationSubring.ringChar_residueField_eq_iff_algebraicClosure_subset`: equivalently,
+  when $`O` contains the constant field of $`K`.
+* {forward}`ValuationSubring.valuation_natCast_eq_one_iff`: a natural number has valuation $`1` at
+  $`O` exactly when the residue characteristic does not divide it.
+* {forward}`ValuationSubring.ringChar_residueField_of_ringChar_ne_zero`: in positive characteristic
+  the residue field always has the characteristic of the field.
+* {forward}`ValuationSubring.residue_mem_bot`: the residue of an element of the prime subfield lies
+  in the prime subfield of the residue field.
+* {forward}`ValuationSubring.isAlgebraic_residueField_of_subsingleton`: the residue field of a
+  valuation subring of a prime field is algebraic over its prime subfield.
+* {forward}`ValuationSubring.ringChar_residueField_comap`: pulling a valuation subring back along a
+  field isomorphism does not change the characteristic of its residue field.
+* {forward}`ValuationSubring.ringChar_residueField_eq_of_le`,
+  {forward}`ValuationSubring.ringExpChar_residueField_eq_of_le`: a coarsening with residue
+  characteristic $`q > 0` forces residue characteristic $`q`.
 
 ## References
 
-* P. Dittmann and F. Pop, *Characterizing finitely generated fields by a single field axiom*,
-  Ann. of Math. (2) **198** (2023), no. 3, 1203–1227,
+* P. Dittmann and F. Pop, _Characterizing finitely generated fields by a single field axiom_,
+  Ann. of Math. (2) *198* (2023), no. 3, 1203–1227,
   [arXiv:2012.01307](https://arxiv.org/abs/2012.01307), §1.
-* M. Temkin, *Tame distillation and desingularization by p-alterations*, Ann. of Math. 186
+* M. Temkin, _Tame distillation and desingularization by p-alterations_, Ann. of Math. 186
   (2017), §2.6.2, for residue characteristics along a chain of coarsenings.
 -/
 
@@ -68,15 +71,15 @@ namespace ValuationSubring
 
 variable {K : Type*} [Field K] (O : ValuationSubring K)
 
-/-- **Natural numbers prime to the residue characteristic.** A natural number `n` has valuation
-`1` at a valuation subring `O` exactly when the characteristic of the residue field of `O` does
-not divide `n`. -/
+/-- *Natural numbers prime to the residue characteristic.* A natural number {lean}`n` has valuation
+$`1` at a valuation subring {lean}`O` exactly when the characteristic of the residue field of
+{lean}`O` does not divide {lean}`n`. -/
 theorem valuation_natCast_eq_one_iff {n : ℕ} :
     O.valuation n = 1 ↔ ¬ ringChar (ResidueField O) ∣ n := by
   rw [← isUnit_natCast_iff_not_dvd, O.valuation_eq_one_iff, ← map_natCast O.subtype, coe_subtype]
 
-/-- The residue field of a valuation subring `O` of `K` has the characteristic of `K` exactly
-when `O` contains the prime subfield of `K`. -/
+/-- The residue field of a valuation subring {lean}`O` of {lean}`K` has the characteristic of
+{lean}`K` exactly when {lean}`O` contains the prime subfield of {lean}`K`. -/
 theorem ringChar_residueField_eq_iff_bot_subset :
     ringChar (ResidueField O) = ringChar K ↔ ((⊥ : Subfield K) : Set K) ⊆ O := by
   constructor
@@ -115,8 +118,9 @@ theorem ringChar_residueField_eq_iff_bot_subset :
       push_cast
       exact mul_inv_cancel₀ hdvd
 
-/-- The residue field of a valuation subring `O` of `K` has the characteristic of `K` exactly
-when `O` contains the constant field of `K`, the elements algebraic over the prime subfield. -/
+/-- The residue field of a valuation subring {lean}`O` of {lean}`K` has the characteristic of
+{lean}`K` exactly when {lean}`O` contains the constant field of {lean}`K`, the elements algebraic
+over the prime subfield. -/
 theorem ringChar_residueField_eq_iff_algebraicClosure_subset :
     ringChar (ResidueField O) = ringChar K ↔
       (algebraicClosure (⊥ : Subfield K) K : Set K) ⊆ O := by
@@ -158,8 +162,8 @@ theorem residue_mem_bot {x : O} (hx : (x : K) ∈ (⊥ : Subfield K)) :
   rw [hres]
   exact div_mem (intCast_mem _ _) (intCast_mem _ _)
 
-/-- The residue field of a valuation subring of a prime field, such as the residue field `𝔽_p` of
-`ℤ_(p) ⊆ ℚ`, is algebraic over its prime subfield. -/
+/-- The residue field of a valuation subring of a prime field, such as the residue field
+$`\mathbb{F}_p` of $`\mathbb{Z}_p \subseteq \mathbb{Q}`, is algebraic over its prime subfield. -/
 theorem isAlgebraic_residueField_of_subsingleton [Subsingleton (Subfield K)] :
     Algebra.IsAlgebraic (⊥ : Subfield (ResidueField O)) (ResidueField O) := by
   refine ⟨fun z ↦ ?_⟩
@@ -169,17 +173,18 @@ theorem isAlgebraic_residueField_of_subsingleton [Subsingleton (Subfield K)] :
     exact Subfield.mem_top _
   exact isAlgebraic_algebraMap (⟨_, O.residue_mem_bot hx⟩ : (⊥ : Subfield (ResidueField O)))
 
-/-- The residue fields of `O.comap e` and of `O` have the same characteristic, for a field
-isomorphism `e : K ≃+* L` and a valuation subring `O` of `L`. -/
+/-- The residue fields of {lean}`O.comap (e : K →+* L)` and of {lean}`O` have the same
+characteristic, for a field isomorphism {lean}`e : K ≃+* L` and a valuation subring {lean}`O` of
+{lean}`L`. -/
 theorem ringChar_residueField_comap {L : Type*} [Field L] (e : K ≃+* L) (O : ValuationSubring L) :
     ringChar (ResidueField (O.comap (e : K →+* L))) = ringChar (ResidueField O) :=
   letI := (ResidueField.mapEquiv (e.valuationSubringComap O)).toRingHom.toAlgebra
   Algebra.ringChar_eq _ _
 
-/-- **A positive residue characteristic persists under refinement.** If `B` is a coarsening of a
-valuation subring `O` and the residue field of `B` has positive characteristic `q`, then so does
-the residue field of `O`. So along the chain of coarsenings of a valuation of finite height the
-residue characteristic is `0` up to some step and constant from there on. -/
+/-- *A positive residue characteristic persists under refinement.* If {lean}`B` is a coarsening of a
+valuation subring {lean}`O` and the residue field of {lean}`B` has positive characteristic $`q`,
+then so does the residue field of {lean}`O`. So along the chain of coarsenings of a valuation of
+finite height the residue characteristic is $`0` up to some step and constant from there on. -/
 theorem ringChar_residueField_eq_of_le {B : ValuationSubring K} (h : O ≤ B)
     (hB : ringChar (ResidueField B) ≠ 0) :
     ringChar (ResidueField O) = ringChar (ResidueField B) := by
@@ -192,8 +197,8 @@ theorem ringChar_residueField_eq_of_le {B : ValuationSubring K} (h : O ≤ B)
     exact coe_mem_nonunits_iff.mp hmem)
   exact (hq.eq_one_or_self_of_dvd _ hdvd).resolve_left CharP.ringChar_ne_one
 
-/-- The residue fields of a valuation subring `O` and of a coarsening `B` have the same
-characteristic exponent, unless that of `B` is `1`. -/
+/-- The residue fields of a valuation subring {lean}`O` and of a coarsening {lean}`B` have the same
+characteristic exponent, unless that of {lean}`B` is $`1`. -/
 theorem ringExpChar_residueField_eq_of_le {B : ValuationSubring K} (h : O ≤ B)
     (hB : ringExpChar (ResidueField B) ≠ 1) :
     ringExpChar (ResidueField O) = ringExpChar (ResidueField B) := by

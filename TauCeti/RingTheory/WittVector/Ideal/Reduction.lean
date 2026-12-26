@@ -8,36 +8,43 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.QuotSMulTop
 public import TauCeti.RingTheory.WittVector.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Reduction modulo `p` of Witt ideals
+# Reduction modulo $`p` of Witt ideals
 
-For a perfect ring `A` of characteristic `p` and a radical ideal `I` of `A`, restricting the zeroth
-Witt coordinate `constantCoeff : W(A) →+* A` to the Witt ideal `W(I) = WittVector.ideal p I` yields
-a surjective additive homomorphism `WittVector.idealConstantCoeff p I : W(I) →+ I` (defined in
-`TauCeti.RingTheory.WittVector.Ideal.Basic`) whose kernel is `p • W(I)`, inducing an additive
-equivalence `W(I) / p W(I) ≃+ I` (`WittVector.idealQuotSMulTopPEquiv`).
+For a perfect ring $`A` of characteristic $`p` and a radical ideal $`I` of $`A`, restricting the
+zeroth Witt coordinate the ring homomorphism $`\operatorname{constantCoeff} : W(A) \to A` to the
+Witt ideal $`W(I)`, i.e. {name}`WittVector.ideal` applied to $`p` and $`I` yields a surjective
+additive homomorphism $`W(I) \to_{+} I`, namely {name}`WittVector.idealConstantCoeff` applied to
+$`p` and $`I` (defined in {module}`TauCeti.RingTheory.WittVector.Ideal.Basic`), whose kernel is
+$`p \cdot W(I)`, inducing an
+additive equivalence $`W(I) / p W(I) \simeq_{+} I` ({forward}`WittVector.idealQuotSMulTopPEquiv`).
 
 ## Main definitions
 
-* `WittVector.idealQuotSMulTopPEquiv`: for a perfect ring `A` of characteristic `p` and a radical
-  ideal `I` of `A`, the additive equivalence `QuotSMulTop (p : WittVector p A) (ideal p I) ≃+ I`
-  sending `Submodule.Quotient.mk x` to its zeroth coordinate
-  (`WittVector.idealQuotSMulTopPEquiv_mk`) and `a ∈ I` to the class of its Teichmüller lift
-  (`WittVector.idealQuotSMulTopPEquiv_symm_apply`).
+* {forward}`WittVector.idealQuotSMulTopPEquiv`: for a perfect ring $`A` of characteristic $`p` and a
+  radical ideal $`I` of $`A`, the additive equivalence {name}`QuotSMulTop` of $`p` (as an element of
+  {name}`WittVector` $`p` $`A`) and {name (full := WittVector.ideal)}`ideal` $`p` $`I`, additively
+  equivalent to $`I` sending {name}`Submodule.Quotient.mk` $`x` to its zeroth coordinate
+  ({forward}`WittVector.idealQuotSMulTopPEquiv_mk`) and $`a \in I` to the class of its Teichmüller
+  lift ({forward}`WittVector.idealQuotSMulTopPEquiv_symm_apply`).
 
 ## Main results
 
-* `WittVector.idealConstantCoeff_eq_zero_iff`, `WittVector.ker_idealConstantCoeff`: for perfect
-  `A` of characteristic `p` and radical `I`, the kernel of `idealConstantCoeff p I` is `p • W(I)`.
+* {forward}`WittVector.idealConstantCoeff_eq_zero_iff`,
+  {forward}`WittVector.ker_idealConstantCoeff`: for perfect $`A` of characteristic $`p` and radical
+  $`I`, the kernel of $`\operatorname{idealConstantCoeff}(p, I)` is $`p \cdot W(I)`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
+Adapted and generalized from grh-lean
+(https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
 Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean`
-(`New.Variety.exists_isReductionMod_wittOfMaxIdeal`).
+src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+(the source's lemma on the existence of a reduction modulo the Witt vectors of a maximal ideal).
 -/
 
 public section
@@ -52,8 +59,9 @@ variable (p : ℕ) [hp : Fact p.Prime] {A : Type*} [CommRing A] [CharP A p] [Per
 
 @[inherit_doc] local notation "𝕎" => WittVector p
 
-/-- Over a perfect ring `A` of characteristic `p`, an element of the Witt ideal `W(I)` of a
-radical ideal `I` has zero zeroth coordinate if and only if it is `p • y` for some `y ∈ W(I)`. -/
+/-- Over a perfect ring {lean}`A` of characteristic {lean}`p`, an element of the Witt ideal $`W(I)`
+of a radical ideal {lean}`I` has zero zeroth coordinate if and only if it is $`p \cdot y` for some
+$`y \in W(I)`. -/
 theorem idealConstantCoeff_eq_zero_iff {I : Ideal A} (hI : I.IsRadical) (x : ideal p I) :
     idealConstantCoeff p I x = 0 ↔ ∃ y : ideal p I, p • y = x := by
   constructor
@@ -71,8 +79,8 @@ theorem idealConstantCoeff_eq_zero_iff {I : Ideal A} (hI : I.IsRadical) (x : ide
     simpa only [idealConstantCoeff_apply, ZeroMemClass.coe_zero] using
       (mem_span_p_iff_coeff_zero_eq_zero _).mp hmem
 
-/-- Over a perfect ring `A` of characteristic `p`, the kernel of `idealConstantCoeff p I` for a
-radical ideal `I` is the subgroup `p • W(I)`. -/
+/-- Over a perfect ring {lean}`A` of characteristic {lean}`p`, the kernel of
+{lean}`idealConstantCoeff p I` for a radical ideal {lean}`I` is the subgroup $`p \cdot W(I)`. -/
 theorem ker_idealConstantCoeff {I : Ideal A} (hI : I.IsRadical) :
     (idealConstantCoeff p I).ker =
       ((p : 𝕎 A) • (⊤ : Submodule (𝕎 A) (ideal p I))).toAddSubgroup := by
@@ -83,9 +91,9 @@ theorem ker_idealConstantCoeff {I : Ideal A} (hI : I.IsRadical) :
   rintro ⟨y, -, hy⟩
   exact ⟨y, by rw [← Nat.cast_smul_eq_nsmul (𝕎 A), hy]⟩
 
-/-- **Reduction modulo `p` of a Witt ideal.** For a perfect ring `A` of characteristic `p` and a
-radical ideal `I` of `A`, the zeroth Witt coordinate induces an additive equivalence
-`W(I) / p W(I) ≃+ I`. -/
+/-- *Reduction modulo {lean}`p` of a Witt ideal.* For a perfect ring {lean}`A` of characteristic
+{lean}`p` and a radical ideal {lean}`I` of {lean}`A`, the zeroth Witt coordinate induces an additive
+equivalence $`W(I) / p W(I) \simeq_{+} I`. -/
 def idealQuotSMulTopPEquiv (I : Ideal A) (hI : I.IsRadical) :
     QuotSMulTop (p : 𝕎 A) (ideal p I) ≃+ I :=
   (QuotientAddGroup.quotientAddEquivOfEq (ker_idealConstantCoeff p hI).symm).trans

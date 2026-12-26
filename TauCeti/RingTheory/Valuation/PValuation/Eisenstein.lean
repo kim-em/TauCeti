@@ -14,43 +14,49 @@ import TauCeti.RingTheory.Valuation.Henselian
 import TauCeti.RingTheory.Valuation.Orthogonality
 import TauCeti.RingTheory.Valuation.PValuation.Invariants
 import TauCeti.RingTheory.Valuation.PrincipalMaximalIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prime elements algebraic over a subfield with the same residue field
 
-Let `W` be a henselian p-valuation on a field `L`, with ramification index `e`, the number of
-values of `W` in `[|p|, 1)`, and let `K → L` be a field extension such that every element of `W`
-is congruent modulo the maximal ideal to an element of `K`: the residue field of `K` is that of
-`L`. Then some prime element `π` of `W` is a root of an *Eisenstein polynomial for `L` with
-coefficients in `K`*: a monic `E ∈ K[X]` of degree `e` whose lower coefficients have value at most
-`|p|` and whose constant coefficient has value exactly `|p| = |π| ^ e`. In particular, if `K` is
-algebraically closed in `L`, then `K` contains a prime element of `L`: the Teichmüller
-representatives (`TauCeti.bijOn_residue_setOf_pow_card_residueField_eq_self`) are algebraic over
-every subfield, so such a `K` has the residue field of `L`. A subfield containing a prime element
-of `L` and having its residue field has the ramification index and the p-rank of `L`; this is the
-input for Prestel–Roquette's theorem that an algebraically closed subfield of a p-adically closed
-field is p-adically closed.
+Let $`W` be a henselian p-valuation on a field $`L`, with ramification index $`e`, the number of
+values of $`W` in $`[|p|, 1)`, and let $`K \to L` be a field extension such that every element of
+$`W` is congruent modulo the maximal ideal to an element of $`K`: the residue field of $`K` is that
+of $`L`. Then some prime element $`\pi` of $`W` is a root of an *Eisenstein polynomial for $`L` with
+coefficients in $`K`*: a monic $`E \in K[X]` of degree $`e` whose lower coefficients have value at
+most $`|p|` and whose constant coefficient has value exactly $`|p| = |\pi|^e`. In particular, if
+$`K` is algebraically closed in $`L`, then $`K` contains a prime element of $`L`: the Teichmüller
+representatives ({name}`TauCeti.bijOn_residue_setOf_pow_card_residueField_eq_self`) are algebraic
+over every subfield, so such a $`K` has the residue field of $`L`. A subfield containing a prime
+element of $`L` and having its residue field has the ramification index and the p-rank of $`L`; this
+is the input for Prestel–Roquette's theorem that an algebraically closed subfield of a p-adically
+closed field is p-adically closed.
 
-The polynomial is found by approximation. Fix a prime element `ϖ`, so that `|p| = |ϖ| ^ e`.
-Because the residue fields agree, every element of `W` is congruent modulo `p ^ M` to a sum
-`∑_{i < e} bᵢ ϖ ^ i` with `bᵢ ∈ K`, each `bᵢ` zero or of value a power of `|p|`. Applied to the unit
-`ϖ ^ e / p`, this gives `E = X ^ e - ∑_{i < e} p bᵢ X ^ i` with `|E(ϖ)| ≤ |p| ^ (M + 1)`. The terms
-of `E'(ϖ) = e ϖ ^ (e - 1) - ∑ i p bᵢ ϖ ^ (i - 1)` have values `|ϖ| ^ n` with `n ≡ i - 1` modulo
-`e`, pairwise distinct, so `|E'(ϖ)| ≥ |e| |ϖ| ^ (e - 1)`, a bound independent of `M`. For `M`
-large, Newton's lemma (`ValuationSubring.exists_isRoot_of_valuation_eval_lt_sq`) moves `ϖ` to a
-root `π` of `E` with `|π - ϖ| < |ϖ|`, so `π` is again a prime element.
+The polynomial is found by approximation. Fix a prime element $`\varpi`, so that
+$`|p| = |\varpi|^e`. Because the residue fields agree, every element of $`W` is congruent modulo
+$`p^M` to a sum $`\sum_{i < e} b_i \varpi^i` with $`b_i \in K`, each $`b_i` zero or of value a power
+of $`|p|`. Applied to the unit $`\varpi^e / p`, this gives $`E = X^e - \sum_{i < e} p b_i X^i` with
+$`|E(\varpi)| \le |p|^{M + 1}`. The terms of
+$`E'(\varpi) = e \varpi^{e - 1} - \sum_i p b_i \varpi^{i - 1}` have values $`|\varpi|^n` with
+$`n \equiv i - 1` modulo $`e`, pairwise distinct, so $`|E'(\varpi)| \ge |e| |\varpi|^{e - 1}`, a
+bound independent of $`M`. For $`M` large, Newton's lemma
+({name}`ValuationSubring.exists_isRoot_of_valuation_eval_lt_sq`) moves $`\varpi` to a root $`\pi` of
+$`E` with $`|\pi - \varpi| < |\varpi|`, so $`\pi` is again a prime element.
 
 ## Main results
 
-* `TauCeti.IsPValuation.exists_span_eq_maximalIdeal_aeval_eq_zero`: if `W` is a henselian
-  p-valuation and every element of `W` is congruent modulo the maximal ideal to an element of
-  `K`, some prime element of `W` is a root of an Eisenstein polynomial of degree `e` over `K`.
-* `TauCeti.IsPValuation.exists_span_eq_maximalIdeal_mem_range_algebraMap`: if `W` is a henselian
-  p-valuation and `K` is algebraically closed in `L`, then `K` contains a prime element of `W`.
+* {forward}`TauCeti.IsPValuation.exists_span_eq_maximalIdeal_aeval_eq_zero`: if $`W` is a henselian
+  p-valuation and every element of $`W` is congruent modulo the maximal ideal to an element of
+  $`K`, some prime element of $`W` is a root of an Eisenstein polynomial of degree $`e` over $`K`.
+* {forward}`TauCeti.IsPValuation.exists_span_eq_maximalIdeal_mem_range_algebraMap`: if $`W` is a
+  henselian p-valuation and $`K` is algebraically closed in $`L`, then $`K` contains a prime element
+  of $`W`.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, §3, Lemma 3.5.
 -/
 
@@ -62,8 +68,8 @@ open IsLocalRing Polynomial
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {p d : ℕ} {W : ValuationSubring L}
 
-/-- A prime element `ϖ` of a p-valuation `W`, read in `L`: `|ϖ|` is the largest value below `1`,
-and `|p| = |ϖ| ^ e` for the ramification index `e`. -/
+/-- A prime element $`\varpi` of a p-valuation {lean}`W`, read in {lean}`L`: $`|\varpi|` is the
+largest value below $`1`, and $`|p| = |\varpi|^e` for the ramification index $`e`. -/
 private theorem exists_valuation_natCast_eq_pow_ncard (hW : IsPValuation p d W) :
     ∃ ϖ : L, ϖ ≠ 0 ∧ W.valuation ϖ < 1 ∧
       (∀ y : L, W.valuation y < 1 → W.valuation y ≤ W.valuation ϖ) ∧
@@ -81,7 +87,7 @@ private theorem exists_valuation_natCast_eq_pow_ncard (hW : IsPValuation p d W) 
   exact ⟨ϖ, hϖ0, W.valuation.map_lt_one_of_maximalIdeal_eq_span hϖ.symm,
     fun y hy ↦ W.valuation.map_le_of_maximalIdeal_eq_span hϖ.symm hy, hpe⟩
 
-/-- An element of `K` that is zero or of value a power of `|p|` lies in `W`. -/
+/-- An element of {lean}`K` that is zero or of value a power of $`|p|` lies in {lean}`W`. -/
 private theorem valuation_algebraMap_le_one (hp : W.valuation (p : L) < 1) {b : K}
     (hb : algebraMap K L b = 0 ∨
       ∃ k : ℕ, W.valuation (algebraMap K L b) = W.valuation (p : L) ^ k) :
@@ -90,10 +96,10 @@ private theorem valuation_algebraMap_le_one (hp : W.valuation (p : L) < 1) {b : 
   · simp [h]
   · exact hk ▸ pow_le_one₀ zero_le hp.le
 
-/-- **The derivative bound.** Let `|p| = |ϖ| ^ e` and let `bᵢ ∈ K` be zero or of value a power of
-`|p|`. Then `e ϖ ^ (e - 1) - ∑_{i < e} p bᵢ i ϖ ^ (i - 1)` has value at least `|e ϖ ^ (e - 1)|`:
-every nonzero term has value `|ϖ| ^ n` with `n ≡ i - 1` modulo `e`, so the values are pairwise
-distinct. -/
+/-- *The derivative bound.* Let $`|p| = |\varpi|^e` and let $`b_i \in K` be zero or of value a power
+of $`|p|`. Then $`e \varpi^{e - 1} - \sum_{i < e} p b_i i \varpi^{i - 1}` has value at least
+$`|e \varpi^{e - 1}|`: every nonzero term has value $`|\varpi|^n` with $`n \equiv i - 1` modulo
+{lean}`e`, so the values are pairwise distinct. -/
 private theorem valuation_le_valuation_sub_sum (hW : IsPValuation p d W) {ϖ : L} (hϖ0 : ϖ ≠ 0)
     (hϖ1 : W.valuation ϖ < 1) {e : ℕ} (he : 0 < e)
     (hpe : W.valuation (p : L) = W.valuation ϖ ^ e) {b : Fin e → K}
@@ -151,10 +157,10 @@ private theorem valuation_le_valuation_sub_sum (hW : IsPValuation p d W) {ϖ : L
   rw [sub_eq_add_neg, v.map_add_of_distinct_val (by rwa [v.map_neg, ne_comm]), v.map_neg]
   exact le_max_left _ _
 
-/-- **The Newton step.** Let `W` be a henselian p-valuation, `|p| = |ϖ| ^ e` with `e > 0`,
-`|e| = |p| ^ k`, and let `bᵢ ∈ K` be zero or of value a power of `|p|` with
-`ϖ ^ e / p = ∑_{i < e} bᵢ ϖ ^ i + p ^ (2 k + 1) z` for some `z ∈ W`. Then there is `π ∈ W` with
-`|π| = |ϖ|` and `π ^ e = ∑_{i < e} p bᵢ π ^ i`. -/
+/-- *The Newton step.* Let {lean}`W` be a henselian p-valuation, $`|p| = |\varpi|^e` with $`e > 0`,
+$`|e| = |p|^k`, and let $`b_i \in K` be zero or of value a power of $`|p|` with
+$`\varpi^e / p = \sum_{i < e} b_i \varpi^i + p^{2 k + 1} z` for some $`z \in W`. Then there is
+$`\pi \in W` with $`|\pi| = |\varpi|` and $`\pi^e = \sum_{i < e} p b_i \pi^i`. -/
 private theorem exists_valuation_eq_pow_eq_sum [HenselianLocalRing W] (hW : IsPValuation p d W)
     {ϖ : L} (hϖ0 : ϖ ≠ 0) (hϖ1 : W.valuation ϖ < 1) {e k : ℕ} (he : 0 < e)
     (hpe : W.valuation (p : L) = W.valuation ϖ ^ e)
@@ -226,8 +232,8 @@ variable {ϖ : L} (hϖ0 : ϖ ≠ 0)
   (hgap : ∀ y : L, W.valuation y < 1 → W.valuation y ≤ W.valuation ϖ)
 include hϖ0 hgap
 
-/-- Every `y ∈ W` is congruent modulo `p ^ M` to `∑_{i < e} bᵢ ϖ ^ i` with `bᵢ ∈ K`, each `bᵢ` zero
-or of value a power of `|p|`, where `|p| = |ϖ| ^ e`. -/
+/-- Every $`y \in W` is congruent modulo $`p^M` to $`\sum_{i < e} b_i \varpi^i` with $`b_i \in K`,
+each $`b_i` zero or of value a power of $`|p|`, where $`|p| = |\varpi|^e`. -/
 private theorem exists_eq_sum_fin_add_pow_mul {e : ℕ}
     (hpe : W.valuation (p : L) = W.valuation ϖ ^ e) (hp : W.valuation (p : L) < 1) (M : ℕ)
     {y : L} (hy : W.valuation y ≤ 1) :
@@ -272,12 +278,12 @@ private theorem exists_eq_sum_fin_add_pow_mul {e : ℕ}
 
 end Expansion
 
-/-- **Prime elements as roots of Eisenstein polynomials** (Prestel–Roquette, Lemma 3.5). Let `W`
-be a henselian p-valuation on `L`, with ramification index `e`, the number of values of `W` in
-`[|p|, 1)`, and let `L / K` be an extension such that every element of `W` is congruent modulo the
-maximal ideal to an element of `K`. Then some prime element `π` of `W` is a root of a monic
-polynomial `E ∈ K[X]` of degree `e` whose coefficients below the leading one have value at most
-`|p|`, the constant coefficient having value exactly `|p|`. -/
+/-- *Prime elements as roots of Eisenstein polynomials* (Prestel–Roquette, Lemma 3.5). Let {lean}`W`
+be a henselian p-valuation on {lean}`L`, with ramification index $`e`, the number of values of
+{lean}`W` in $`[|p|, 1)`, and let $`L / K` be an extension such that every element of {lean}`W` is
+congruent modulo the maximal ideal to an element of {lean}`K`. Then some prime element $`\pi` of
+{lean}`W` is a root of a monic polynomial $`E \in K[X]` of degree $`e` whose coefficients below the
+leading one have value at most $`|p|`, the constant coefficient having value exactly $`|p|`. -/
 theorem exists_span_eq_maximalIdeal_aeval_eq_zero [HenselianLocalRing W] (hW : IsPValuation p d W)
     (hres : ∀ y : L, W.valuation y ≤ 1 → ∃ x : K, W.valuation (y - algebraMap K L x) < 1) :
     ∃ π : W, Ideal.span {π} = maximalIdeal W ∧ ∃ E : K[X], E.Monic ∧
@@ -332,9 +338,9 @@ theorem exists_span_eq_maximalIdeal_aeval_eq_zero [HenselianLocalRing W] (hW : I
         mul_lt_of_lt_one_right (pos_iff_ne_zero.mpr (W.valuation.ne_zero_iff.mpr hp0))
           (pow_lt_one₀ zero_le (hπ ▸ hϖ1) hi0)
 
-/-- **Algebraically closed subfields contain a prime element** (Prestel–Roquette, Lemma 3.5). If
-`W` is a henselian p-valuation on `L` and `K` is algebraically closed in `L`, then some prime
-element of `W` lies in `K`. -/
+/-- *Algebraically closed subfields contain a prime element* (Prestel–Roquette, Lemma 3.5). If
+{lean}`W` is a henselian p-valuation on {lean}`L` and {lean}`K` is algebraically closed in
+{lean}`L`, then some prime element of {lean}`W` lies in {lean}`K`. -/
 theorem exists_span_eq_maximalIdeal_mem_range_algebraMap [HenselianLocalRing W]
     (hW : IsPValuation p d W) (halg : algebraicClosure K L = ⊥) :
     ∃ π : W, Ideal.span {π} = maximalIdeal W ∧ (π : L) ∈ Set.range (algebraMap K L) := by

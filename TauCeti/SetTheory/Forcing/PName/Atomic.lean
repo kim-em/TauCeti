@@ -7,27 +7,29 @@ module
 
 public import TauCeti.SetTheory.Forcing.PName
 
+set_option doc.verso true
+
 /-!
 # Atomic forcing for poset names
 
-Equality is forced at `p` when each child of either name can be matched by a forced equal child
-of the other, densely among the common strengthenings of `p` and its attached condition.
+Equality is forced at $`p` when each child of either name can be matched by a forced equal child
+of the other, densely among the common strengthenings of $`p` and its attached condition.
 Membership is forced when conditions witnessing equality with a child of the right-hand name
-are dense below `p`.
+are dense below $`p`.
 
 The definitions work over any preorder of conditions, with smaller conditions stronger. Persistence
 and density characterize the behavior under strengthening, while the equality and substitution laws
 give the interpretation of logical equality for first-order forcing.
 
-When the preorder has a weakest condition, the canonical names `x.toPName` of pre-sets are rigid:
-equality and membership between canonical names are forced at a condition exactly when they hold
-between the pre-sets, so forcing does not change atomic facts about ground sets. Membership of a
-name in a canonical name `x.toPName` is forced at `p` exactly when, densely below `p`, the name is
-forced equal to the canonical name of a member of `x`.
+When the preorder has a weakest condition, the canonical names {name}`PSet.toPName` of pre-sets
+$`x` are rigid: equality and membership between canonical names are forced at a condition exactly
+when they hold between the pre-sets, so forcing does not change atomic facts about ground sets.
+Membership of a name in a canonical name {name}`PSet.toPName` of $`x` is forced at $`p` exactly
+when, densely below $`p`, the name is forced equal to the canonical name of a member of $`x`.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §3.
 -/
 
@@ -59,8 +61,8 @@ theorem forcesEq_iff : σ.ForcesEq τ p ↔
   cases τ
   simp only [ForcesEq, Index, child_mk, cond_mk]
 
-/-- The order-theoretic forcing relation for membership. Below `p`, conditions that activate a
-child of `τ` and force it equal to `σ` are dense. -/
+/-- The order-theoretic forcing relation for membership. Below {lean}`p`, conditions that activate a
+child of {lean}`τ` and force it equal to {lean}`σ` are dense. -/
 def ForcesMem (σ τ : PName.{u, w} P) (p : P) : Prop :=
   ∀ r ≤ p, ∃ q ≤ r, ∃ j, q ≤ τ.cond j ∧ σ.ForcesEq (τ.child j) q
 
@@ -97,7 +99,8 @@ theorem forcesMem_iff_dense : σ.ForcesMem τ p ↔ ∀ r ≤ p, ∃ q ≤ r, σ
   obtain ⟨s, hsq, j, hj, heq⟩ := forcesMem_iff.mp hmem q le_rfl
   exact ⟨s, hsq.trans hqr, j, hj, heq⟩
 
-/-- Below a condition not forcing `σ ∈ τ` lies a condition below which no condition forces it. -/
+/-- Below a condition not forcing $`\sigma \in \tau` lies a condition below which no condition
+forces it. -/
 theorem exists_le_forall_not_forcesMem_of_not_forcesMem (h : ¬σ.ForcesMem τ p) :
     ∃ r ≤ p, ∀ q ≤ r, ¬σ.ForcesMem τ q := by
   rw [forcesMem_iff_dense] at h
@@ -177,8 +180,9 @@ section toPName
 
 variable [OrderTop P] {x y : PSet.{w}}
 
-/-- Membership in the canonical name of a pre-set `x` is forced at `p` exactly when, densely below
-`p`, conditions force the name equal to the canonical name of a member of `x`. -/
+/-- Membership in the canonical name of a pre-set {lean}`x` is forced at {lean}`p` exactly when,
+densely below {lean}`p`, conditions force the name equal to the canonical name of a member of
+{lean}`x`. -/
 theorem forcesMem_toPName_iff : σ.ForcesMem x.toPName p ↔
     ∀ r ≤ p, ∃ q ≤ r, ∃ a, σ.ForcesEq (x.Func a).toPName q := by
   rw [forcesMem_iff, PSet.toPName_def]
@@ -187,7 +191,7 @@ theorem forcesMem_toPName_iff : σ.ForcesMem x.toPName p ↔
   -- left, which is `x.Type` by definition (`PName.index_mk`).
   rfl
 
-/-- **Rigidity of canonical names under equality.** Equality of the canonical names of two
+/-- *Rigidity of canonical names under equality.* Equality of the canonical names of two
 pre-sets is forced at a condition exactly when the pre-sets are equivalent. -/
 @[simp]
 theorem forcesEq_toPName_toPName_iff :
@@ -206,7 +210,7 @@ theorem forcesEq_toPName_toPName_iff :
     · obtain ⟨q, -, i, -, hq⟩ := h p le_rfl le_top
       exact ⟨i, (ih i).1 hq⟩
 
-/-- **Rigidity of canonical names under membership.** Membership between the canonical names of
+/-- *Rigidity of canonical names under membership.* Membership between the canonical names of
 two pre-sets is forced at a condition exactly when it holds between the pre-sets. -/
 @[simp]
 theorem forcesMem_toPName_toPName_iff :
@@ -214,8 +218,9 @@ theorem forcesMem_toPName_toPName_iff :
   simp only [forcesMem_toPName_iff, forcesEq_toPName_toPName_iff, PSet.mem_def]
   exact ⟨fun h ↦ (h p le_rfl).elim fun _ hq ↦ hq.2, fun h r _ ↦ ⟨r, le_rfl, h⟩⟩
 
-/-- Membership in canonical names is monotone in the pre-set: if `p` forces `σ` to belong to the
-canonical name of `x`, it forces `σ` to belong to the canonical name of every `y` with `x ⊆ y`. -/
+/-- Membership in canonical names is monotone in the pre-set: if {lean}`p` forces {lean}`σ` to
+belong to the canonical name of {lean}`x`, it forces {lean}`σ` to belong to the canonical name of
+every {lean}`y` with $`x \subseteq y`. -/
 theorem ForcesMem.toPName_mono (h : σ.ForcesMem x.toPName p) (hxy : x ⊆ y) :
     σ.ForcesMem y.toPName p := by
   refine forcesMem_toPName_iff.2 fun r hr ↦ ?_

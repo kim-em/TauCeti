@@ -10,52 +10,61 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 public import Mathlib.RingTheory.Valuation.ValuativeRel.Basic
 import TauCeti.RingTheory.IntegralClosure.Quotient
 import TauCeti.RingTheory.Valuation.ValuativeRel.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuative criterion for integrality
 
-If every valuation of `R` that is bounded by `1` on a subring `B` is also bounded by `1` at
-`x`, then `x` is integral over `B`.
+If every valuation of $`R` that is bounded by $`1` on a subring $`B` is also bounded by $`1` at
+$`x`, then $`x` is integral over $`B`.
 
-This is the hard direction of the correspondence Wedhorn records as Proposition 7.18, for
-which he gives only the citation [Hu2, Lemma 3.3]. Its strengthening to continuous valuations,
-Wedhorn's Proposition 7.18(1), is `TauCeti.Huber.isIntegral_of_forall_continuous_valuation_le_one`;
+This is the hard direction of the correspondence Wedhorn records as Proposition 7.18, for which he
+gives only the citation \[Hu2, Lemma 3.3\]. Its strengthening to continuous valuations, Wedhorn's
+Proposition 7.18(1), is
+{name (scope := "TauCeti.RingTheory.Huber.Continuous.ValuativeCriterion")}`TauCeti.Huber.isIntegral_of_forall_continuous_valuation_le_one`;
 that form is the one the comparison between two presentations of a rational subset uses.
 
 ## Method
 
-The proof has two steps, and `R` is an arbitrary commutative ring in the statement.
+The proof has two steps, and $`R` is an arbitrary commutative ring in the statement.
 
-For a **domain** the argument is by contraposition through the fraction field. If `x` is not
-integral over `B` then its image is outside the integral closure of `B` in `Frac R`, so
-`Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn` — the Stacks project's 090P(1) —
-produces a valuation subring `V` containing that closure and missing the image of `x`.
-Pulling `V.valuation` back along the inclusion gives a valuation of `R` bounded by `1` on `B`
-but not at `x`, contradicting the hypothesis.
+For a *domain* the argument is by contraposition through the fraction field. If $`x` is not integral
+over $`B` then its image is outside the integral closure of $`B` in $`\operatorname{Frac} R`, so
+{name}`Subring.exists_le_valuationSubring_of_isIntegrallyClosedIn` — the Stacks project's 090P(1) —
+produces a valuation subring $`V` containing that closure and missing the image of $`x`. Pulling
+{name}`ValuationSubring.valuation` of $`V` back along the inclusion gives a valuation of $`R`
+bounded by $`1` on $`B` but not at $`x`, contradicting the hypothesis.
 
-Routing through `Frac R` needs `R` to be a domain, which is a hypothesis Wedhorn's statement
-does not carry. It is removed by **reducing modulo a prime**: by
-`TauCeti.isIntegral_of_forall_isMinimalPrime_map` it is enough to be integral over the image of
-`B` in `R ⧸ J` for every minimal prime `J`, and each `R ⧸ J` is a domain, so the domain case
-applies there. Its hypothesis is met because a valuation of `R ⧸ J` pulls back along
-`Ideal.Quotient.mk J`, by `ValuativeRel.comap`, to one of `R`, which the hypothesis on `R` bounds.
-So the criterion holds for `R` in general.
+Routing through $`\operatorname{Frac} R` needs $`R` to be a domain, which is a hypothesis Wedhorn's
+statement does not carry. It is removed by *reducing modulo a prime*: by
+{name}`TauCeti.isIntegral_of_forall_isMinimalPrime_map` it is enough to be integral over the image
+of $`B` in $`R / J` for every minimal prime $`J`, and each $`R / J` is a domain, so the domain case
+applies there. Its hypothesis is met because a valuation of $`R / J` pulls back along
+{name}`Ideal.Quotient.mk` of $`J`, by {name}`ValuativeRel.comap`, to one of $`R`, which the
+hypothesis on $`R` bounds. So the criterion holds for $`R` in general.
 
 ## Main results
 
-* `TauCeti.isIntegral_of_forall_valuation_le_one`: the criterion.
+* {forward}`TauCeti.isIntegral_of_forall_valuation_le_one`: the criterion.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 7.18, stated
-  there with the proof given as the citation [Hu2, Lemma 3.3].
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), commit `37bbdaeb9`,
-  `projects/AdicSpaces/Adic spaces/Presheaf.lean`, `isIntegral_of_forall_valuation_le_one` — the
-  proof route followed in the domain step. **Adapted, not copied**: that declaration carries an
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 7.18, stated
+  there with the proof given as the citation \[Hu2, Lemma 3.3\].
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), commit
+  [37bbdaeb9][AINTLIB-37bbdae], [projects/AdicSpaces/Adic
+  spaces/Presheaf.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9/projects/AdicSpaces/Adic%20spaces/Presheaf.lean),
+  {forward (full := TauCeti.isIntegral_of_forall_valuation_le_one)}`isIntegral_of_forall_valuation_le_one`
+  — the proof route followed in the domain step. *Adapted, not copied*: that declaration carries an
   openness hypothesis its own underscore marks as unused, so the topology is dropped and the
-  statement here is purely algebraic, which is why this file sits under `RingTheory/Valuation/`.
-  It also assumes `[IsDomain R]`, as every version of this criterion in that development does;
-  the reduction to a prime quotient that removes the hypothesis has no counterpart there.
+  statement here is purely algebraic, which is why this file sits under the RingTheory/Valuation
+  directory. It also assumes an {name}`IsDomain` instance on $`R`, as every version of this
+  criterion in that development does; the reduction to a prime quotient that removes the hypothesis
+  has no counterpart there.
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -64,15 +73,16 @@ namespace TauCeti
 
 open _root_.ValuativeRel
 
-/-- `ValuativeRel.ofValuation v` compares by `v`: this is how the relation is defined, and the
-only step of the proof below that is definitional rather than lemma-driven. Naming it confines
-that unfolding to one place; the `comap` layer goes through `Valuation.comap_apply` instead. -/
+/-- {lean}`ValuativeRel.ofValuation v` compares by {lean}`v`: this is how the relation is defined,
+and the only step of the proof below that is definitional rather than lemma-driven. Naming it
+confines that unfolding to one place; the {name}`comap` layer goes through
+{name}`Valuation.comap_apply` instead. -/
 private theorem vle_ofValuation {S Γ : Type*} [Ring S] [LinearOrderedCommGroupWithZero Γ]
     (v : Valuation S Γ) (x y : S) : (ofValuation v).vle x y ↔ v x ≤ v y := Iff.rfl
 
-/-- **The valuative criterion for integrality, for a domain.** This is the step of
-`isIntegral_of_forall_valuation_le_one` that passes through `Frac R`; the general statement is
-reduced to it modulo a prime ideal, so it is not part of the interface. -/
+/-- *The valuative criterion for integrality, for a domain.* This is the step of
+{forward}`isIntegral_of_forall_valuation_le_one` that passes through $`\operatorname{Frac} R`; the
+general statement is reduced to it modulo a prime ideal, so it is not part of the interface. -/
 private theorem isIntegral_of_forall_valuation_le_one_of_isDomain {R : Type*} [CommRing R]
     [IsDomain R] {B : Subring R} {x : R}
     (hvle : ∀ v : ValuativeRel R, (∀ b ∈ B, v.vle b 1) → v.vle x 1) : IsIntegral B x := by
@@ -102,13 +112,13 @@ private theorem isIntegral_of_forall_valuation_le_one_of_isDomain {R : Type*} [C
   rw [← V.valuation_le_one_iff]
   simpa only [map_one] using (hvle_iff x 1).mp (hvle _ hB)
 
-/-- **The valuative criterion for integrality.** If `v x ≤ 1` for every valuation `v` of `R`
-satisfying `v b ≤ 1` for all `b ∈ B`, then `x` is integral over `B`.
+/-- *The valuative criterion for integrality.* If $`v x \le 1` for every valuation $`v` of {lean}`R`
+satisfying $`v b \le 1` for all $`b \in B`, then {lean}`x` is integral over {lean}`B`.
 
-This is the hard direction of Wedhorn's Proposition 7.18, for an arbitrary commutative ring —
-the generality he states it in. The proof of the domain case goes through `Frac R`, and the
-general case is reduced to it by `isIntegral_of_forall_isMinimalPrime_map`, which asks only that
-`x` become integral in every minimal prime quotient. -/
+This is the hard direction of Wedhorn's Proposition 7.18, for an arbitrary commutative ring — the
+generality he states it in. The proof of the domain case goes through $`\operatorname{Frac} R`, and
+the general case is reduced to it by {name}`isIntegral_of_forall_isMinimalPrime_map`, which asks
+only that {lean}`x` become integral in every minimal prime quotient. -/
 theorem isIntegral_of_forall_valuation_le_one {R : Type*} [CommRing R] {B : Subring R} {x : R}
     (hvle : ∀ v : ValuativeRel R, (∀ b ∈ B, v.vle b 1) → v.vle x 1) : IsIntegral B x := by
   -- it is enough to be integral in each prime quotient, and `R ⧸ J` is then a domain

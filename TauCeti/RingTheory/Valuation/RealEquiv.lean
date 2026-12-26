@@ -10,34 +10,39 @@ public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.RingTheory.Valuation.Basic
 public import TauCeti.Algebra.Order.Archimedean.Basic
 public import TauCeti.RingTheory.Valuation.AddValuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalent real additive valuations differ by a positive factor
 
-Two additive valuations are equivalent (`AddValuation.IsEquiv`) when they induce the same preorder
-on the ring. For additive valuations with values in `WithTop ℝ` this order determines the valuation
-only up to scale: `v` and `w` are equivalent exactly when `w = c • v` for some real `c > 0`, read
-in `WithTop ℝ` with `⊤` fixed (`AddValuation.isEquiv_iff_exists_map_mul_eq`). So the class of a
-real additive valuation does not determine its scale; fixing the scale requires an extra datum,
-such as a norm together with a base (`AddValuation.eq_of_norm_eq_rpow`).
+Two additive valuations are equivalent ({name}`AddValuation.IsEquiv`) when they induce the same
+preorder on the ring. For additive valuations with values in {lean}`WithTop ℝ` this order determines
+the valuation only up to scale: $`v` and $`w` are equivalent exactly when $`w = c \cdot v` for some
+real $`c > 0`, read in {lean}`WithTop ℝ` with {lean}`(⊤ : WithTop ℝ)` fixed
+({forward}`AddValuation.isEquiv_iff_exists_map_mul_eq`). So the class of a real additive valuation
+does not determine its scale; fixing the scale requires an extra datum, such as a norm together with
+a base
+({name (scope := "TauCeti.RingTheory.Valuation.NormNormalization")}`AddValuation.eq_of_norm_eq_rpow`).
 
 This is the additive form of Mathlib's comparison of equivalent real absolute values on a field,
-`AbsoluteValue.isEquiv_iff_exists_rpow_eq`, whose rational-approximation argument is adapted here.
-It holds on every ring: equivalent valuations compare the integer multiples `p * v x` and
-`q * v y` of their values in the same way (`AddValuation.IsEquiv.intCast_mul_untop₀_le_iff`), and
-this already forces a common ratio, with no inverses needed
-(`TauCeti.mul_eq_mul_of_forall_intCast_mul_le_iff`).
+{name (scope := "Mathlib.Analysis.AbsoluteValue.Equivalence")}`AbsoluteValue.isEquiv_iff_exists_rpow_eq`,
+whose rational-approximation argument is adapted here. It holds on every ring: equivalent valuations
+compare the integer multiples $`p \cdot v(x)` and $`q \cdot v(y)` of their values in the same way
+({forward}`AddValuation.IsEquiv.intCast_mul_untop₀_le_iff`), and this already forces a common ratio,
+with no inverses needed ({name}`TauCeti.mul_eq_mul_of_forall_intCast_mul_le_iff`).
 
 ## Main results
 
-* `AddValuation.IsEquiv.intCast_mul_untop₀_le_iff`: equivalent real additive valuations compare
-  integer multiples of their values in the same way.
-* `AddValuation.isEquiv_iff_exists_map_mul_eq`: two real additive valuations are equivalent if and
-  only if one is a positive real multiple of the other.
+* {forward}`AddValuation.IsEquiv.intCast_mul_untop₀_le_iff`: equivalent real additive valuations
+  compare integer multiples of their values in the same way.
+* {forward}`AddValuation.isEquiv_iff_exists_map_mul_eq`: two real additive valuations are equivalent
+  if and only if one is a positive real multiple of the other.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, Proposition 3.3 (equivalent valuations).
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, Proposition 3.3 (equivalent valuations).
 -/
 
 public section
@@ -46,7 +51,7 @@ namespace AddValuation
 
 variable {R : Type*} [Ring R] {v w : AddValuation R (WithTop ℝ)}
 
-/-- The value of a monomial `x ^ a * y ^ b` in two elements of finite value. -/
+/-- The value of a monomial $`x^a \cdot y^b` in two elements of finite value. -/
 private theorem map_pow_mul_pow (u : AddValuation R (WithTop ℝ)) {x y : R} (hx : u x ≠ ⊤)
     (hy : u y ≠ ⊤) (a b : ℕ) :
     u (x ^ a * y ^ b) = ((a * (u x).untop₀ + b * (u y).untop₀ : ℝ) : WithTop ℝ) := by
@@ -55,9 +60,9 @@ private theorem map_pow_mul_pow (u : AddValuation R (WithTop ℝ)) {x y : R} (hx
   rw [u.map_mul, u.map_pow, u.map_pow, ← hs, ← ht, WithTop.untop₀_coe, WithTop.untop₀_coe,
     ← WithTop.coe_nsmul, ← WithTop.coe_nsmul, ← WithTop.coe_add, nsmul_eq_mul, nsmul_eq_mul]
 
-/-- For elements of finite value, comparing the integer multiples `p * u x` and `q * u y` amounts to
-comparing the values of two monomials in `x` and `y`, one for each side after splitting `p` and
-`q` into positive and negative parts. -/
+/-- For elements of finite value, comparing the integer multiples $`p \cdot u(x)` and
+$`q \cdot u(y)` amounts to comparing the values of two monomials in {lean}`x` and {lean}`y`, one for
+each side after splitting {lean}`p` and {lean}`q` into positive and negative parts. -/
 private theorem intCast_mul_untop₀_le_iff_map_le_map (u : AddValuation R (WithTop ℝ)) {x y : R}
     (hx : u x ≠ ⊤) (hy : u y ≠ ⊤) (p q : ℤ) :
     p * (u x).untop₀ ≤ q * (u y).untop₀ ↔
@@ -72,7 +77,7 @@ private theorem intCast_mul_untop₀_le_iff_map_le_map (u : AddValuation R (With
   constructor <;> intro hle <;> linarith
 
 /-- Equivalent real additive valuations compare integer multiples of their values in the same way,
-values `⊤` being read as zero through `WithTop.untop₀`. -/
+values {lean}`(⊤ : WithTop ℝ)` being read as zero through {name}`WithTop.untop₀`. -/
 theorem IsEquiv.intCast_mul_untop₀_le_iff (h : v.IsEquiv w) (x y : R) (p q : ℤ) :
     p * (v x).untop₀ ≤ q * (v y).untop₀ ↔ p * (w x).untop₀ ≤ q * (w y).untop₀ := by
   have htop : ∀ {z : R}, v z = ⊤ → w z = ⊤ := fun {z} hz ↦ by
@@ -102,8 +107,8 @@ private theorem IsEquiv.untop₀_nonpos_iff_and_nonneg_iff (h : v.IsEquiv w) (x 
     neg_nonpos] at h₁ h₂
   exact ⟨h₁, h₂⟩
 
-/-- Equivalent real additive valuations differ by a positive factor, values `⊤` being read as zero
-through `WithTop.untop₀`. -/
+/-- Equivalent real additive valuations differ by a positive factor, values {lean}`(⊤ : WithTop ℝ)`
+being read as zero through {name}`WithTop.untop₀`. -/
 private theorem IsEquiv.exists_pos_untop₀_eq_mul (h : v.IsEquiv w) :
     ∃ c : ℝ, 0 < c ∧ ∀ x, (w x).untop₀ = c * (v x).untop₀ := by
   have hsign := h.untop₀_nonpos_iff_and_nonneg_iff
@@ -126,9 +131,9 @@ private theorem IsEquiv.exists_pos_untop₀_eq_mul (h : v.IsEquiv w) :
   rw [div_mul_eq_mul_div, eq_div_iff hy0]
   exact TauCeti.mul_eq_mul_of_forall_intCast_mul_le_iff (h.intCast_mul_untop₀_le_iff x y)
 
-/-- **Class and scale.** Two real additive valuations are equivalent, that is, induce the same
+/-- *Class and scale.* Two real additive valuations are equivalent, that is, induce the same
 order on the ring, if and only if one is a positive real multiple of the other. The multiple acts
-on finite values and fixes `⊤`. -/
+on finite values and fixes {lean}`(⊤ : WithTop ℝ)`. -/
 theorem isEquiv_iff_exists_map_mul_eq :
     v.IsEquiv w ↔ ∃ c : ℝ, 0 < c ∧ ∀ x, WithTop.map (c * ·) (v x) = w x := by
   constructor

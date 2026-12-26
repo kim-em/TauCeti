@@ -8,19 +8,22 @@ module
 public import Mathlib.Algebra.Polynomial.Coeff
 public import Mathlib.RingTheory.Valuation.ValuationRing
 import Mathlib.Algebra.Polynomial.Degree.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing a polynomial over a valuation ring
 
-Let `A` be a commutative ring in which any two elements are comparable for divisibility
-(`PreValuationRing A`), for example a valuation ring. Then a nonzero polynomial over `A` is a
-nonzero constant times a polynomial with a coefficient equal to `1`: divide by a coefficient that
-divides all the others.
+Let $`A` be a commutative ring in which any two elements are comparable for divisibility
+({name}`PreValuationRing` $`A`), for example a valuation ring. Then a nonzero polynomial over $`A`
+is a nonzero constant times a polynomial with a coefficient equal to $`1`: divide by a coefficient
+that divides all the others.
 
 ## Main statements
 
-* `ValuationRing.exists_coeff_eq_one_and_eq_C_mul`: over such a ring, a nonzero polynomial is a
-  nonzero constant times a polynomial with a coefficient equal to `1`.
+* {forward}`ValuationRing.exists_coeff_eq_one_and_eq_C_mul`: over such a ring, a nonzero polynomial
+  is a nonzero constant times a polynomial with a coefficient equal to $`1`.
 -/
 
 public section
@@ -29,9 +32,9 @@ open Polynomial
 
 namespace ValuationRing
 
-/-- **Normalizing a polynomial over a valuation ring.** Over a commutative ring `A` with
-`PreValuationRing A`, a nonzero polynomial `p` is `C c * q` for a nonzero `c ∈ A` and a polynomial
-`q` one of whose coefficients is `1`. -/
+/-- *Normalizing a polynomial over a valuation ring.* Over a commutative ring {lean}`A` with
+{lean}`PreValuationRing A`, a nonzero polynomial {lean}`p` is $`C(c) \cdot q` for a nonzero
+$`c \in A` and a polynomial $`q` one of whose coefficients is $`1`. -/
 theorem exists_coeff_eq_one_and_eq_C_mul {A : Type*} [CommRing A] [PreValuationRing A]
     {p : A[X]} (hp : p ≠ 0) : ∃ c ≠ 0, ∃ q : A[X], (∃ i, q.coeff i = 1) ∧ p = C c * q := by
   classical

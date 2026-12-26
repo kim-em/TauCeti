@@ -10,35 +10,39 @@ public import TauCeti.RingTheory.Valuation.PValuation.Basic
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.RingTheory.Valuation.PValuation.Henselian
 import TauCeti.RingTheory.Valuation.PValuation.Henselization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # p-adically closed fields
 
-A p-valued field `(K, V)` of p-rank `d` is *p-adically closed* when it has no proper algebraic
-extension `(L, W)`, with `W` pulling back to `V`, that is again p-valued of p-rank `d`. This is the
-p-adic analogue of a real closed field, with the p-valuation in place of the ordering. The
-extensions `L` range over the universe of `K`.
+A p-valued field $`(K, V)` of p-rank $`d` is _p-adically closed_ when it has no proper algebraic
+extension $`(L, W)`, with $`W` pulling back to $`V`, that is again p-valued of p-rank $`d`. This is
+the p-adic analogue of a real closed field, with the p-valuation in place of the ordering. The
+extensions $`L` range over the universe of $`K`.
 
-The basic examples are the finite extensions of henselian discretely p-valued fields: if `V₀` is a
-henselian p-valuation of p-rank `d` on `K₀` in which every ideal is principal, and `V` prolongs
-`V₀` to a finite extension `K`, then `(K, V)` is p-adically closed of p-rank `d · [K : K₀]`.
-Indeed, for `x` in an algebraic extension `(L, W)` of p-rank `d · [K : K₀]`, the valuation
-subring of `K(x)` induced by `W` prolongs `V₀`, so it has p-rank `d · [K(x) : K₀]`; the p-rank
-does not drop from `K(x)` to `L`, which forces `[K(x) : K] = 1`.
+The basic examples are the finite extensions of henselian discretely p-valued fields: if $`V_0` is a
+henselian p-valuation of p-rank $`d` on $`K_0` in which every ideal is principal, and $`V` prolongs
+$`V_0` to a finite extension $`K`, then $`(K, V)` is p-adically closed of p-rank
+$`d \cdot [K : K_0]`. Indeed, for $`x` in an algebraic extension $`(L, W)` of p-rank
+$`d \cdot [K : K_0]`, the valuation subring of $`K(x)` induced by $`W` prolongs $`V_0`, so it has
+p-rank $`d \cdot [K(x) : K_0]`; the p-rank does not drop from $`K(x)` to $`L`, which forces
+$`[K(x) : K] = 1`.
 
 ## Main definitions and results
 
-* `TauCeti.IsPadicallyClosed p d V`: the valuation subring `V` is a p-valuation of p-rank `d`
-  with no proper algebraic extension of the same p-rank.
-* `TauCeti.IsPadicallyClosed.of_comap_eq`: a valuation subring prolonging a henselian p-valuation
-  of p-rank `d` with every ideal principal to a finite extension `K / K₀` is p-adically closed of
-  p-rank `d · [K : K₀]`.
-* `TauCeti.IsPadicallyClosed.henselianLocalRing`: a p-adically closed valuation subring is
+* {forward}`TauCeti.IsPadicallyClosed` applied to $`p`, $`d` and $`V`: the valuation subring $`V` is
+  a p-valuation of p-rank $`d` with no proper algebraic extension of the same p-rank.
+* {forward}`TauCeti.IsPadicallyClosed.of_comap_eq`: a valuation subring prolonging a henselian
+  p-valuation of p-rank $`d` with every ideal principal to a finite extension $`K / K_0` is
+  p-adically closed of p-rank $`d \cdot [K : K_0]`.
+* {forward}`TauCeti.IsPadicallyClosed.henselianLocalRing`: a p-adically closed valuation subring is
   henselian, since the henselization is an algebraic extension of the same p-rank.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, §3 (p.33) and Thm. 3.1 (p.34).
 -/
 
@@ -53,23 +57,23 @@ universe u
 variable {K : Type u} [Field K] {p d : ℕ} {V : ValuationSubring K}
 
 variable (p d V) in
-/-- A valuation subring `V` of `K` is *p-adically closed of p-rank `d`* when it is a p-valuation of
-p-rank `d` and every algebraic extension `L` of `K`, in the universe of `K`, carrying a
-p-valuation `W` of p-rank `d` that pulls back to `V`, is `K` itself: `algebraMap K L` is
-surjective. -/
+/-- A valuation subring {lean}`V` of {lean}`K` is _p-adically closed of p-rank {lean}`d`_ when it is
+a p-valuation of p-rank {lean}`d` and every algebraic extension $`L` of {lean}`K`, in the universe
+of {lean}`K`, carrying a p-valuation $`W` of p-rank {lean}`d` that pulls back to {lean}`V`, is
+{lean}`K` itself: {name}`algebraMap` from {lean}`K` to $`L` is surjective. -/
 structure IsPadicallyClosed : Prop where
   /-- A p-adically closed valuation subring is a p-valuation of the given p-rank. -/
   isPValuation : IsPValuation p d V
-  /-- An algebraic extension carrying a p-valuation of the same p-rank prolonging `V` is
+  /-- An algebraic extension carrying a p-valuation of the same p-rank prolonging {lean}`V` is
   trivial. -/
   algebraMap_surjective_of_comap_eq (L : Type u) [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] (W : ValuationSubring L) :
     W.comap (algebraMap K L) = V → IsPValuation p d W → Function.Surjective (algebraMap K L)
 
-/-- **Finite extensions of henselian discretely p-valued fields are p-adically closed.** Let `V₀`
-be a p-valuation of p-rank `d` on `K₀` whose ring is henselian with every ideal principal, and let
-`V` prolong `V₀` to a finite extension `K / K₀`. Then `V` is p-adically closed of p-rank
-`d · [K : K₀]`. -/
+/-- *Finite extensions of henselian discretely p-valued fields are p-adically closed.* Let
+{lean}`V₀` be a p-valuation of p-rank {lean}`d` on {lean}`K₀` whose ring is henselian with every
+ideal principal, and let {lean}`V` prolong {lean}`V₀` to a finite extension $`K / K_0`. Then
+{lean}`V` is p-adically closed of p-rank $`d \cdot [K : K_0]`. -/
 theorem IsPadicallyClosed.of_comap_eq {K₀ : Type*} [Field K₀] [Algebra K₀ K]
     [FiniteDimensional K₀ K] {V₀ : ValuationSubring K₀} (h : IsPValuation p d V₀)
     [HenselianRing V₀ (maximalIdeal V₀)] [IsPrincipalIdealRing V₀]
@@ -94,8 +98,8 @@ theorem IsPadicallyClosed.of_comap_eq {K₀ : Type*} [Field K₀] [Algebra K₀ 
     le_antisymm ((mul_le_iff_le_one_right hpos).mp hle) finrank_pos
   exact IntermediateField.mem_bot.mp (IntermediateField.finrank_adjoin_simple_eq_one_iff.mp hM)
 
-/-- **p-adically closed fields are henselian** (Prestel–Roquette, Thm. 3.1). If `V` is p-adically
-closed of p-rank `d`, then `V` is a henselian local ring. -/
+/-- *p-adically closed fields are henselian* (Prestel–Roquette, Thm. 3.1). If {lean}`V` is
+p-adically closed of p-rank {lean}`d`, then {lean}`V` is a henselian local ring. -/
 theorem IsPadicallyClosed.henselianLocalRing (h : IsPadicallyClosed p d V) :
     HenselianLocalRing V :=
   V.henselianLocalRing_iff_bijective_algebraMap.mpr ⟨(algebraMap K _).injective,

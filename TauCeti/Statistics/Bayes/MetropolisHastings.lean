@@ -8,45 +8,52 @@ module
 public import TauCeti.Probability.Kernel.Matrix.AcceptReject
 public import TauCeti.Probability.Kernel.Matrix.Invariance
 import TauCeti.Basic.ENNReal.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Metropolis–Hastings kernel on a finite state space
 
-Let `ι` be a finite state space, `q` a proposal matrix and `π : ι → ℝ` a family of weights. The
-**Metropolis acceptance** of a move from `x` to `y` is `min 1 (π y q y x / (π x q x y))`, and `1`
-when `π x q x y = 0`. The **Metropolis–Hastings kernel** is the accept–reject kernel
-`TauCeti.acceptRejectKernel` (in `TauCeti.Probability.Kernel.Matrix.AcceptReject`) of `q` and this
-acceptance.
+Let $`\iota` be a finite state space, $`q` a proposal matrix and $`\pi : \iota \to \mathbb{R}` a
+family of weights. The *Metropolis acceptance* of a move from $`x` to $`y` is
+$`\min 1 (\pi y q y x / (\pi x q x y))`, and $`1` when $`\pi x q x y = 0`. The *Metropolis–Hastings
+kernel* is the accept–reject kernel {name}`TauCeti.acceptRejectKernel` (in
+{module}`TauCeti.Probability.Kernel.Matrix.AcceptReject`) of $`q` and this acceptance.
 
-For nonnegative weights and a nonnegative proposal whose rows sum to at most `1`, the kernel is
-Markov. For a nonnegative proposal it satisfies detailed balance with respect to the weight
-measure `∑ x, ofReal (π x) • δ_x` of the positive parts of the weights, in Mathlib's form
-`Kernel.IsReversible`. The key identity is that
-for nonnegative weights the probability flux `π x q x y` times the acceptance is
-`min (π x q x y) (π y q y x)`, which is symmetric in `x` and `y`. States of negative weight
-have mass `0` in the weight measure and receive no flux from states of nonnegative weight.
-Invariance of the weight measure then follows from Mathlib's `Kernel.IsReversible.invariant`.
+For nonnegative weights and a nonnegative proposal whose rows sum to at most $`1`, the kernel is
+Markov. For a nonnegative proposal it satisfies detailed balance with respect to the weight measure
+$`\sum_x \operatorname{ofReal}(\pi(x)) \cdot \delta_x` of the positive parts of the weights, in
+Mathlib's form {name (full := ProbabilityTheory.Kernel.IsReversible)}`Kernel.IsReversible`. The key
+identity is that for nonnegative weights the probability flux $`\pi x q x y` times the acceptance is
+$`\min(\pi(x, q, x, y), \pi(y, q, y, x))`, which is symmetric in $`x` and $`y`. States of negative
+weight have mass $`0` in the weight measure and receive no flux from states of nonnegative weight.
+Invariance of the weight measure then follows from Mathlib's
+{name (full := ProbabilityTheory.Kernel.IsReversible.invariant)}`Kernel.IsReversible.invariant`.
 
 ## Main definitions
 
-* `TauCeti.metropolisAcceptance π q x y`: the acceptance probability of a move from `x` to `y`.
-* `TauCeti.metropolisHastingsMatrix π q`, `TauCeti.metropolisHastingsKernel π q`: the
-  accept–reject matrix and kernel of `q` and the Metropolis acceptance.
+* {forward_lean}`TauCeti.metropolisAcceptance π q x y`: the acceptance probability of a move from
+  $`x` to $`y`.
+* {forward}`TauCeti.metropolisHastingsMatrix` and {forward}`TauCeti.metropolisHastingsKernel`
+  of $`\pi` and $`q`: the accept–reject matrix and kernel of $`q` and the Metropolis acceptance.
 
 ## Main results
 
-* `TauCeti.isSymm_diagonal_mul_metropolisHastingsMatrix`: detailed balance in matrix form.
-* `TauCeti.isMarkovKernel_metropolisHastingsKernel`: the Metropolis–Hastings kernel is Markov.
-* `TauCeti.isReversible_metropolisHastingsKernel`: the kernel is reversible for the weight
+* {forward}`TauCeti.isSymm_diagonal_mul_metropolisHastingsMatrix`: detailed balance in matrix form.
+* {forward}`TauCeti.isMarkovKernel_metropolisHastingsKernel`: the Metropolis–Hastings kernel is
+  Markov.
+* {forward}`TauCeti.isReversible_metropolisHastingsKernel`: the kernel is reversible for the weight
   measure.
 
 The definitions and the matrix computations are adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), files `CKSD/Bayes/Basic.lean` and
-`CKSD/Bayes/MonteCarlo/MetropolisHastings.lean`.
+({url}`https://github.com/bjbraams/lean-CKSD`), files
+[CKSD/Bayes/Basic.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Bayes/Basic.lean) and
+[CKSD/Bayes/MonteCarlo/MetropolisHastings.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Bayes/MonteCarlo/MetropolisHastings.lean).
 
 ## References
 
-* C. P. Robert and G. Casella, *Monte Carlo Statistical Methods*, 2nd ed., Springer (2004),
+* C. P. Robert and G. Casella, _Monte Carlo Statistical Methods_, 2nd ed., Springer (2004),
   Theorem 7.2.
 -/
 
@@ -61,8 +68,9 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- The **Metropolis acceptance** probability `min 1 (π y q y x / (π x q x y))` of a move from
-`x` to `y`, for weights `π` and a proposal `q`; it is `1` when `π x q x y = 0`. -/
+/-- The *Metropolis acceptance* probability $`\min 1 (\pi y q y x / (\pi x q x y))` of a move from
+{lean}`x` to {lean}`y`, for weights {lean}`π` and a proposal {lean}`q`; it is $`1` when
+$`\pi x q x y = 0`. -/
 def metropolisAcceptance (π : ι → ℝ) (q : Matrix ι ι ℝ) (x y : ι) : ℝ :=
   if π x * q x y = 0 then 1 else min 1 (π y * q y x / (π x * q x y))
 
@@ -80,22 +88,23 @@ theorem metropolisAcceptance_of_mul_ne_zero {π : ι → ℝ} {q : Matrix ι ι 
     metropolisAcceptance π q x y = min 1 (π y * q y x / (π x * q x y)) := by
   simp [metropolisAcceptance_def, h]
 
-/-- For a proposal with `q y x = q x y ≠ 0` and `π x ≠ 0`, the acceptance is
-`min 1 (π y / π x)`. -/
+/-- For a proposal with $`q y x = q x y \ne 0` and {lean}`π x ≠ 0`, the acceptance is
+{lean}`min 1 (π y / π x)`. -/
 theorem metropolisAcceptance_of_eq {π : ι → ℝ} {q : Matrix ι ι ℝ} {x y : ι}
     (hq : q y x = q x y) (hqxy : q x y ≠ 0) (hπ : π x ≠ 0) :
     metropolisAcceptance π q x y = min 1 (π y / π x) := by
   rw [metropolisAcceptance_of_mul_ne_zero (mul_ne_zero hπ hqxy), hq,
     mul_div_mul_right _ _ hqxy]
 
-/-- The acceptance is at most `1`. -/
+/-- The acceptance is at most $`1`. -/
 theorem metropolisAcceptance_le_one (π : ι → ℝ) (q : Matrix ι ι ℝ) (x y : ι) :
     metropolisAcceptance π q x y ≤ 1 := by
   rw [metropolisAcceptance_def]
   split_ifs
   exacts [le_rfl, min_le_left _ _]
 
-/-- For nonnegative weights and proposal at `x` and `y`, the acceptance is nonnegative. -/
+/-- For nonnegative weights and proposal at {lean}`x` and {lean}`y`, the acceptance is nonnegative.
+-/
 theorem metropolisAcceptance_nonneg {π : ι → ℝ} {q : Matrix ι ι ℝ} {x y : ι} (hx : 0 ≤ π x)
     (hy : 0 ≤ π y) (hxy : 0 ≤ q x y) (hyx : 0 ≤ q y x) : 0 ≤ metropolisAcceptance π q x y := by
   rw [metropolisAcceptance_def]
@@ -103,8 +112,8 @@ theorem metropolisAcceptance_nonneg {π : ι → ℝ} {q : Matrix ι ι ℝ} {x 
   · exact zero_le_one
   · exact le_min zero_le_one (div_nonneg (mul_nonneg hy hyx) (mul_nonneg hx hxy))
 
-/-- The accepted flux `π x q x y` times the acceptance is `min (π x q x y) (π y q y x)`, for
-nonnegative weights and proposal. -/
+/-- The accepted flux $`\pi x q x y` times the acceptance is
+$`\min(\pi(x, q, x, y), \pi(y, q, y, x))`, for nonnegative weights and proposal. -/
 theorem mul_mul_metropolisAcceptance_eq_min {π : ι → ℝ} {q : Matrix ι ι ℝ} {x y : ι}
     (hx : 0 ≤ π x) (hy : 0 ≤ π y) (hxy : 0 ≤ q x y) (hyx : 0 ≤ q y x) :
     π x * q x y * metropolisAcceptance π q x y = min (π x * q x y) (π y * q y x) := by
@@ -114,7 +123,7 @@ theorem mul_mul_metropolisAcceptance_eq_min {π : ι → ℝ} {q : Matrix ι ι 
       mul_one, mul_div_cancel₀ _ h]
 
 /-- From a state of nonnegative weight, a move towards a state of negative weight has
-nonpositive accepted flux `π x q x y` times the acceptance, for a nonnegative proposal. -/
+nonpositive accepted flux $`\pi x q x y` times the acceptance, for a nonnegative proposal. -/
 theorem mul_mul_metropolisAcceptance_nonpos {π : ι → ℝ} {q : Matrix ι ι ℝ} {x y : ι}
     (hx : 0 ≤ π x) (hy : π y < 0) (hxy : 0 ≤ q x y) (hyx : 0 ≤ q y x) :
     π x * q x y * metropolisAcceptance π q x y ≤ 0 := by
@@ -126,12 +135,12 @@ theorem mul_mul_metropolisAcceptance_nonpos {π : ι → ℝ} {q : Matrix ι ι 
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The **Metropolis–Hastings transition matrix**: the accept–reject matrix of the proposal `q`
+/-- The *Metropolis–Hastings transition matrix*: the accept–reject matrix of the proposal {lean}`q`
 and the Metropolis acceptance. -/
 abbrev metropolisHastingsMatrix (π : ι → ℝ) (q : Matrix ι ι ℝ) : Matrix ι ι ℝ :=
   acceptRejectMatrix q (metropolisAcceptance π q)
 
-/-- For nonnegative weights and a nonnegative proposal with rows summing to at most `1`, the
+/-- For nonnegative weights and a nonnegative proposal with rows summing to at most $`1`, the
 entries of the Metropolis–Hastings matrix are nonnegative. -/
 theorem metropolisHastingsMatrix_nonneg {π : ι → ℝ} {q : Matrix ι ι ℝ} (hπ : 0 ≤ π)
     (hq : ∀ x y, 0 ≤ q x y) (hq₁ : ∀ x, ∑ y, q x y ≤ 1) (x y : ι) :
@@ -140,8 +149,8 @@ theorem metropolisHastingsMatrix_nonneg {π : ι → ℝ} {q : Matrix ι ι ℝ}
     (fun z ↦ metropolisAcceptance_nonneg (hπ x) (hπ z) (hq x z) (hq z x))
     (metropolisAcceptance_le_one π q x) y
 
-/-- **Detailed balance** at a pair of states: for nonnegative weights and proposal at `x` and
-`y`, `π x P x y = π y P y x`. -/
+/-- *Detailed balance* at a pair of states: for nonnegative weights and proposal at {lean}`x` and
+{lean}`y`, $`\pi x P x y = \pi y P y x`. -/
 theorem mul_metropolisHastingsMatrix_comm {π : ι → ℝ} {q : Matrix ι ι ℝ} {x y : ι}
     (hx : 0 ≤ π x) (hy : 0 ≤ π y) (hxy : 0 ≤ q x y) (hyx : 0 ≤ q y x) :
     π x * metropolisHastingsMatrix π q x y = π y * metropolisHastingsMatrix π q y x := by
@@ -151,8 +160,8 @@ theorem mul_metropolisHastingsMatrix_comm {π : ι → ℝ} {q : Matrix ι ι �
   rw [← mul_assoc, ← mul_assoc, mul_mul_metropolisAcceptance_eq_min hx hy hxy hyx,
     mul_mul_metropolisAcceptance_eq_min hy hx hyx hxy, min_comm]
 
-/-- **Detailed balance**: for nonnegative weights and proposal,
-`π x P x y = π y P y x`, that is, `diagonal π * P` is symmetric. -/
+/-- *Detailed balance*: for nonnegative weights and proposal,
+$`\pi x P x y = \pi y P y x`, that is, $`\operatorname{diagonal}(\pi) \cdot P` is symmetric. -/
 theorem isSymm_diagonal_mul_metropolisHastingsMatrix {π : ι → ℝ} {q : Matrix ι ι ℝ}
     (hπ : 0 ≤ π) (hq : ∀ x y, 0 ≤ q x y) :
     (Matrix.diagonal π * metropolisHastingsMatrix π q).IsSymm :=
@@ -184,12 +193,12 @@ theorem toNNReal_mul_toNNReal_metropolisHastingsMatrix_comm {π : ι → ℝ} {q
 
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
-/-- The **Metropolis–Hastings kernel**: the accept–reject kernel of the proposal `q` and the
-Metropolis acceptance, with transition matrix `metropolisHastingsMatrix π q`. -/
+/-- The *Metropolis–Hastings kernel*: the accept–reject kernel of the proposal {lean}`q` and the
+Metropolis acceptance, with transition matrix {lean}`metropolisHastingsMatrix π q`. -/
 abbrev metropolisHastingsKernel (π : ι → ℝ) (q : Matrix ι ι ℝ) : Kernel ι ι :=
   acceptRejectKernel q (metropolisAcceptance π q)
 
-/-- For nonnegative weights and a nonnegative proposal whose rows sum to at most `1`, the
+/-- For nonnegative weights and a nonnegative proposal whose rows sum to at most $`1`, the
 Metropolis–Hastings kernel is Markov. -/
 theorem isMarkovKernel_metropolisHastingsKernel {π : ι → ℝ} {q : Matrix ι ι ℝ} (hπ : 0 ≤ π)
     (hq : ∀ x y, 0 ≤ q x y) (hq₁ : ∀ x, ∑ y, q x y ≤ 1) :
@@ -198,9 +207,9 @@ theorem isMarkovKernel_metropolisHastingsKernel {π : ι → ℝ} {q : Matrix ι
     (fun x y ↦ metropolisAcceptance_nonneg (hπ x) (hπ y) (hq x y) (hq y x))
     (metropolisAcceptance_le_one π q)
 
-/-- **Reversibility** of the Metropolis–Hastings kernel: for a nonnegative proposal, the kernel
-satisfies detailed balance with respect to the weight measure `∑ x, ofReal (π x) • δ_x` of the
-positive parts of the weights. -/
+/-- *Reversibility* of the Metropolis–Hastings kernel: for a nonnegative proposal, the kernel
+satisfies detailed balance with respect to the weight measure
+$`\sum_x \operatorname{ofReal}(\pi(x)) \cdot \delta_x` of the positive parts of the weights. -/
 theorem isReversible_metropolisHastingsKernel {π : ι → ℝ} {q : Matrix ι ι ℝ}
     (hq : ∀ x y, 0 ≤ q x y) :
     (metropolisHastingsKernel π q).IsReversible

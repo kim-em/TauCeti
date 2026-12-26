@@ -9,28 +9,32 @@ public import TauCeti.MeasureTheory.Measure.WithDensity.Mode
 public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.Statistics.Bayes.Posterior
 import Mathlib.Probability.Distributions.Gaussian.Fernique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The posterior of a Gaussian prior in finite dimension and its modes
 
-For the Gaussian prior `N(m, C)` on `ℝⁿ` with positive definite covariance `C` and a continuous
-potential `Φ(·; y)` with the lower bound `Φ(u; y) ≥ M(ε) - ε ‖u‖²` for every `ε > 0`, the
-posterior `μʸ` has the Lebesgue density `k exp(-I(u))` with `k > 0` and the Onsager–Machlup
-functional `I(u) = ½ ⟪u - m, C⁻¹ (u - m)⟫ + Φ(u; y)`. The evidence is finite by Fernique's
-theorem for the prior and the lower bound on `Φ`. The density is continuous, so the modes of the
-posterior (`MeasureTheory.Measure.IsMode`) are exactly the minimizers of `I`: the maximum a
-posteriori estimators.
+For the Gaussian prior $`N(m, C)` on $`\mathbb{R}^n` with positive definite covariance $`C` and a
+continuous potential $`\Phi(\cdot; y)` with the lower bound
+$`\Phi(u; y) \ge M(\varepsilon) - \varepsilon \|u\|^2` for every $`\varepsilon > 0`, the posterior
+$`\mu^y` has the Lebesgue density $`k \exp(-I(u))` with $`k > 0` and the Onsager–Machlup functional
+$`I(u) = \tfrac{1}{2} \langle u - m, C^{-1} (u - m) \rangle + \Phi(u; y)`. The evidence is finite by
+Fernique's theorem for the prior and the lower bound on $`\Phi`. The density is continuous, so the
+modes of the posterior ({name}`MeasureTheory.Measure.IsMode`) are exactly the minimizers of $`I`:
+the maximum a posteriori estimators.
 
 ## Main results
 
-* `TauCeti.bayesPosterior_multivariateGaussian_eq_withDensity`: the posterior has Lebesgue
-  density `k exp(-I)` with `k > 0` for a measurable potential with the stated lower bound.
-* `TauCeti.bayesPosterior_isMode_iff`: for continuous `Φ(·; y)`, the modes of the posterior
-  are exactly the minimizers of `I`.
+* {forward}`TauCeti.bayesPosterior_multivariateGaussian_eq_withDensity`: the posterior has Lebesgue
+  density $`k \exp(-I)` with $`k > 0` for a measurable potential with the stated lower bound.
+* {forward}`TauCeti.bayesPosterior_isMode_iff`: for continuous $`\Phi(\cdot; y)`, the modes of the
+  posterior are exactly the minimizers of $`I`.
 
 ## References
 
-* A. M. Stuart, *Inverse problems: a Bayesian perspective*, Acta Numerica 19 (2010), 451–559,
+* A. M. Stuart, _Inverse problems: a Bayesian perspective_, Acta Numerica 19 (2010), 451–559,
   (2.10)–(2.12), p. 460, and §5.3, p. 513.
 -/
 
@@ -44,8 +48,10 @@ namespace TauCeti
 variable {ι Y : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The posterior of a Gaussian prior with positive definite covariance has Lebesgue density
-`k exp(-I)` for some `k > 0`, where `I(u) = ½ ⟪u - m, C⁻¹ (u - m)⟫ + Φ(u; y)`, provided the
-potential is measurable and bounded below by `M(ε) - ε ‖u‖²` for every `ε > 0`. -/
+$`k \exp(-I)` for some $`k > 0`, where
+$`I(u) = \tfrac{1}{2} \langle u - m, C^{-1} (u - m) \rangle + \Phi(u; y)`, provided the potential is
+measurable and bounded below by $`M(\varepsilon) - \varepsilon \|u\|^2` for every
+$`\varepsilon > 0`. -/
 theorem bayesPosterior_multivariateGaussian_eq_withDensity (C : Matrix ι ι ℝ) (hC : C.PosDef)
     (m : EuclideanSpace ℝ ι) (Φ : EuclideanSpace ℝ ι → Y → ℝ) (y : Y)
     (hΦ : Measurable fun u ↦ Φ u y) (hlow : ∀ ε > 0, ∃ M, ∀ u, M - ε * ‖u‖ ^ 2 ≤ Φ u y) :
@@ -78,9 +84,10 @@ theorem bayesPosterior_multivariateGaussian_eq_withDensity (C : Matrix ι ι ℝ
   rw [neg_add, ← neg_div, Real.exp_add]
   ring
 
-/-- For the prior `N(m, C)` with `C` positive definite and a continuous potential `Φ(·; y)`
-bounded below by `M(ε) - ε ‖u‖²` for every `ε > 0`, the modes of the posterior are exactly the
-minimizers of `I(u) = ½ ⟪u - m, C⁻¹ (u - m)⟫ + Φ(u; y)`. -/
+/-- For the prior $`N(m, C)` with {lean}`C` positive definite and a continuous potential
+$`\Phi(\cdot; y)` bounded below by $`M(\varepsilon) - \varepsilon \|u\|^2` for every
+$`\varepsilon > 0`, the modes of the posterior are exactly the minimizers of
+$`I(u) = \tfrac{1}{2} \langle u - m, C^{-1} (u - m) \rangle + \Phi(u; y)`. -/
 theorem bayesPosterior_isMode_iff (C : Matrix ι ι ℝ) (hC : C.PosDef) (m : EuclideanSpace ℝ ι)
     (Φ : EuclideanSpace ℝ ι → Y → ℝ) (y : Y) (hΦ : Continuous fun u ↦ Φ u y)
     (hlow : ∀ ε > 0, ∃ M, ∀ u, M - ε * ‖u‖ ^ 2 ≤ Φ u y) (u : EuclideanSpace ℝ ι) :

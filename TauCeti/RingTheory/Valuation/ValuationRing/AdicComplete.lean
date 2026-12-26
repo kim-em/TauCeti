@@ -9,33 +9,37 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.RingTheory.Valuation.ValuationRing
 public import TauCeti.RingTheory.AdicCompletion.BoundedQuotient
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of adically complete valuation rings
 
-Let `V` be a valuation ring and `a ∈ V` such that `V` is `a`-adically complete. For a prime
-`𝔮 ∋ a`, every element outside `𝔮` divides every element of `𝔮`, in particular `a`. So
-multiplication by `a` maps the localization `V_𝔮` into `V`, and `V_𝔮` is again `a`-adically
-complete. The prime `𝔮 = 0` must be excluded when `a ≠ 0`: the fraction field is not
-`a`-adically separated.
+Let $`V` be a valuation ring and $`a \in V` such that $`V` is $`a`-adically complete. For a prime
+$`\mathfrak{q} \ni a`, every element outside $`\mathfrak{q}` divides every element of
+$`\mathfrak{q}`, in particular $`a`. So multiplication by $`a` maps the localization
+$`V_{\mathfrak{q}}` into $`V`, and $`V_{\mathfrak{q}}` is again $`a`-adically complete. The prime
+$`\mathfrak{q} = 0` must be excluded when $`a \ne 0`: the fraction field is not $`a`-adically
+separated.
 
-Conversely, if `V` is `π`-adically separated then every nonzero prime of `V` contains `π`: an
-element outside a prime `𝔮` has all its powers outside `𝔮`, so they all divide every element of
-`𝔮`.
+Conversely, if $`V` is $`\pi`-adically separated then every nonzero prime of $`V` contains $`\pi`:
+an element outside a prime $`\mathfrak{q}` has all its powers outside $`\mathfrak{q}`, so they all
+divide every element of $`\mathfrak{q}`.
 
 These are the completeness statements needed to localize integral perfectoid valuation rings at
-their nonzero primes, for instance at the height-one prime `√(pV)`.
+their nonzero primes, for instance at the height-one prime $`\sqrt{pV}`.
 
 ## Main results
 
-* `TauCeti.ValuationRing.isAdicComplete_of_isLocalization_atPrime`: the localization of an
-  `a`-adically complete valuation ring at a prime containing `a` is `a`-adically complete.
-* `TauCeti.PreValuationRing.mem_of_isHausdorff_of_ne_bot`: in a `π`-adically separated
-  valuation ring, every nonzero prime contains `π`.
+* {forward}`TauCeti.ValuationRing.isAdicComplete_of_isLocalization_atPrime`: the localization of an
+  $`a`-adically complete valuation ring at a prime containing $`a` is $`a`-adically complete.
+* {forward}`TauCeti.PreValuationRing.mem_of_isHausdorff_of_ne_bot`: in a $`\pi`-adically separated
+  valuation ring, every nonzero prime contains $`\pi`.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, proof of Proposition 2.1.9, last
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, proof of Proposition 2.1.9, last
   paragraph and footnote 8.
 -/
 
@@ -49,8 +53,9 @@ namespace ValuationRing
 
 variable {V : Type*} [CommRing V] [IsDomain V] [_root_.ValuationRing V]
 
-/-- **Localizations of complete valuation rings are complete.** If a valuation ring `V` is
-`a`-adically complete, then so is its localization at any prime `𝔮` containing `a`. -/
+/-- *Localizations of complete valuation rings are complete.* If a valuation ring {lean}`V` is
+{lean}`a`-adically complete, then so is its localization at any prime $`\mathfrak{q}` containing
+{lean}`a`. -/
 theorem isAdicComplete_of_isLocalization_atPrime {a : V} [IsAdicComplete (span {a}) V]
     {q : Ideal V} [q.IsPrime] (ha : a ∈ q) (S : Type*) [CommRing S] [Algebra V S]
     [IsLocalization.AtPrime S q] : IsAdicComplete (span {algebraMap V S a}) S :=
@@ -63,8 +68,8 @@ namespace PreValuationRing
 
 variable {R : Type*} [CommRing R] [PreValuationRing R]
 
-/-- In a ring with total divisibility which is `π`-adically separated, every nonzero prime
-contains `π`. -/
+/-- In a ring with total divisibility which is {lean}`π`-adically separated, every nonzero prime
+contains {lean}`π`. -/
 theorem mem_of_isHausdorff_of_ne_bot {π : R} [IsHausdorff (span {π}) R] {q : Ideal R}
     [q.IsPrime] (hq : q ≠ ⊥) : π ∈ q := by
   by_contra hπ

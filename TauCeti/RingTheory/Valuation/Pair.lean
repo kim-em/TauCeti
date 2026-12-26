@@ -12,55 +12,70 @@ public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation pairs of commutative rings
 
-A subring `R` of a commutative ring `A` is a *valuation pair* (`Subring.IsValuationPair R`) if
-for all `a b : A` there exists an idempotent `e : R` such that both `a` and `b` are `R`-multiples
-of `a - e * (a - b) = (1 - e) * a + e * b`.
+A subring $`R` of a commutative ring $`A` is a _valuation pair_ ({forward}`Subring.IsValuationPair`
+of $`R`) if for all $`a, b \in A` there exists an idempotent $`e : R` such that both $`a` and $`b`
+are $`R`-multiples of $`a - e \cdot (a - b) = (1 - e) \cdot a + e \cdot b`.
 
-Every `PreValuationRing A` (in particular every `ValuationRing A`) is a valuation pair inside
-itself (`Subring.isValuationPair_top`), and every `ValuationSubring F` of a field `F` is a
-valuation pair inside `F` (`ValuationSubring.isValuationPair_toSubring`).
+Every {name}`PreValuationRing` $`A` (in particular every {name}`ValuationRing` $`A`) is a valuation
+pair inside itself ({forward}`Subring.isValuationPair_top`), and every {name}`ValuationSubring` $`F`
+of a field $`F` is a valuation pair inside $`F`
+({forward}`ValuationSubring.isValuationPair_toSubring`).
 
 ## Main definitions and results
 
-* `Subring.IsValuationPair`: valuation-pair condition on a subring `R` of a commutative ring `A`.
-* `Subring.isValuationPair_iff`: characterization of `Subring.IsValuationPair`.
-* `Subring.isValuationPair_of_mem_or_mem`: sufficient condition when `R`-spans of singletons are
-  totally ordered (no nontrivial idempotents needed).
-* `Subring.IsValuationPair.top_subring`: if `R ⊆ A` is a valuation pair, then `⊤ : Subring R` is a
-  valuation pair.
-* `Subring.IsValuationPair.exists_unit_mul_mem_iff`: over a valuation pair, the conductor
-  `{c ∈ R | a * c ∈ R}` of any `a : A` is `η⁻¹ R` for a unit `η` of `A`.
-* `Subring.IsValuationPair.isPrincipal_of_fg`: over a valuation pair, every finitely generated
-  `R`-submodule of `A` is principal.
-* `Subring.IsValuationPair.exists_unit_forall_mul_mem_iff`: a vector with a unit entry has a
-  content, a unit `t` such that `c` times the vector has entries in `R` exactly when `t * c ∈ R`.
-* `Subring.isValuationPair_top`: every `PreValuationRing A` is a valuation pair inside itself.
-* `Subring.IsValuationPair.pi`: the product `⨅ w, (R w).comap (Pi.evalRingHom B w)` of valuation
-  pairs `R w ⊆ B w` is a valuation pair in `∀ w, B w`.
-* `Subring.IsValuationPair.comap`: a valuation pair `R ⊆ B` pulls back along an injective ring
-  homomorphism `A →+* B` whose range contains `R`; for instance, the integral finite adeles of a
-  Dedekind domain form a valuation pair, as the pullback of the full product of local integers.
-* `ValuationSubring.isValuationPair_toSubring`: every valuation subring of a field is a valuation
-  pair inside that field.
+* {forward}`Subring.IsValuationPair`: valuation-pair condition on a subring $`R` of a commutative
+  ring $`A`.
+* {forward}`Subring.isValuationPair_iff`: characterization of {forward}`Subring.IsValuationPair`.
+* {forward}`Subring.isValuationPair_of_mem_or_mem`: sufficient condition when $`R`-spans of
+  singletons are totally ordered (no nontrivial idempotents needed).
+* {forward}`Subring.IsValuationPair.top_subring`: if $`R \subseteq A` is a valuation pair, then
+  the top subring $`\top` of $`R` is a valuation pair.
+* {forward}`Subring.IsValuationPair.exists_unit_mul_mem_iff`: over a valuation pair, the conductor
+  $`\{c \in R \mid a \cdot c \in R\}` of any $`a : A` is $`\eta^{-1} R` for a unit $`\eta` of $`A`.
+* {forward}`Subring.IsValuationPair.isPrincipal_of_fg`: over a valuation pair, every finitely
+  generated $`R`-submodule of $`A` is principal.
+* {forward}`Subring.IsValuationPair.exists_unit_forall_mul_mem_iff`: a vector with a unit entry has
+  a content, a unit $`t` such that $`c` times the vector has entries in $`R` exactly when
+  $`t \cdot c \in R`.
+* {forward}`Subring.isValuationPair_top`: every {name}`PreValuationRing` $`A` is a valuation pair
+  inside itself.
+* {forward}`Subring.IsValuationPair.pi`: the product
+  $`\bigcap_w \operatorname{ev}_w^{-1}(R(w))` (preimages under {name}`Pi.evalRingHom`) of
+  valuation pairs $`R w \subseteq B w` is a valuation pair in $`\prod_w B(w)`.
+* {forward}`Subring.IsValuationPair.comap`: a valuation pair $`R \subseteq B` pulls back along an
+  injective ring homomorphism from $`A` to $`B` whose range contains $`R`; for instance, the
+  integral finite adeles of a Dedekind domain form a valuation pair, as the pullback of the full
+  product of local integers.
+* {forward}`ValuationSubring.isValuationPair_toSubring`: every valuation subring of a field is a
+  valuation pair inside that field.
 
 ## References
 
 * L. Alpöge and L. Sernau, Lean formalization of the generalized Riemann hypothesis for Dirichlet
-  `L`-functions (`Lib/General/LinearAlgebra/IntegralLattices.lean`, `New.IsValuationPair`),
-  <https://github.com/lsernau/grh-lean> (Apache 2.0). The conductor lemma
-  `Subring.IsValuationPair.exists_unit_mul_mem_iff` follows
-  `New.Floors.IntegralPlace.exists_unit_sub_mem` in
-  `Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean` of the same repository, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`. The content of a vector,
-  `Subring.IsValuationPair.exists_unit_forall_mul_mem_iff`, is
-  `New.Floors.IntegralPlace.exists_content` in `Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean`
-  of the same commit, where it is derived from the Hermite form of the vector; here it is derived
-  from `Subring.IsValuationPair.isPrincipal_of_fg`.
-* N. Bourbaki, *Commutative Algebra*, Chapter VI (valuation rings and finitely generated ideals).
+  $`L`-functions ([Lib/General/LinearAlgebra/IntegralLattices.lean][IntegralLattices], the source's
+  valuation-pair definition), {url}`https://github.com/lsernau/grh-lean` (Apache 2.0). The conductor
+  lemma {forward}`Subring.IsValuationPair.exists_unit_mul_mem_iff` follows the source's conductor
+  lemma for integral places in
+  [Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean][SemilocalDensityBounds] of the same
+  repository, commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1]. The content of a
+  vector, {forward}`Subring.IsValuationPair.exists_unit_forall_mul_mem_iff`, is the source's content
+  lemma for integral places in
+  [Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean][FinitePlaceDensity] of the same commit, where
+  it is derived from the Hermite form of the vector; here it is derived from
+  {forward}`Subring.IsValuationPair.isPrincipal_of_fg`.
+* N. Bourbaki, _Commutative Algebra_, Chapter VI (valuation rings and finitely generated ideals).
+
+[IntegralLattices]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/IntegralLattices.lean
+[SemilocalDensityBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/SemilocalDensityBounds.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FinitePlaceDensity]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/SiegelWeil/OneVector/FinitePlaceDensity.lean
 -/
 
 public section
@@ -71,18 +86,20 @@ namespace Subring
 
 variable {A : Type*} [CommRing A]
 
-/-- A subring `R` of a commutative ring `A` is a valuation pair if for all `a b : A` there exists
-an idempotent `e : R` such that `a` and `b` are `R`-multiples of `a - e * (a - b)`. -/
+/-- A subring {lean}`R` of a commutative ring {lean}`A` is a valuation pair if for all $`a, b \in A`
+there exists an idempotent $`e : R` such that $`a` and $`b` are {lean}`R`-multiples of
+$`a - e \cdot (a - b)`. -/
 def IsValuationPair (R : Subring A) : Prop :=
   ∀ a b : A, ∃ e : R, IsIdempotentElem e ∧ R ∙ a ⊔ R ∙ b ≤ R ∙ (a - e * (a - b))
 
-/-- Characterization of `Subring.IsValuationPair`. -/
+/-- Characterization of {name}`Subring.IsValuationPair`. -/
 theorem isValuationPair_iff {R : Subring A} :
     R.IsValuationPair ↔
       ∀ a b : A, ∃ e : R, IsIdempotentElem e ∧ R ∙ a ⊔ R ∙ b ≤ R ∙ (a - e * (a - b)) :=
   Iff.rfl
 
-/-- If for all `a b : A` either `a ∈ R ∙ b` or `b ∈ R ∙ a`, then `R` is a valuation pair. -/
+/-- If for all $`a, b \in A` either $`a \in R \cdot b` or $`b \in R \cdot a`, then {lean}`R` is a
+valuation pair. -/
 theorem isValuationPair_of_mem_or_mem {R : Subring A} (h : ∀ a b : A, a ∈ R ∙ b ∨ b ∈ R ∙ a) :
     R.IsValuationPair := by
   refine isValuationPair_iff.2 fun a b ↦ ?_
@@ -92,19 +109,19 @@ theorem isValuationPair_of_mem_or_mem {R : Subring A} (h : ∀ a b : A, a ∈ R 
   · refine ⟨0, IsIdempotentElem.zero, ?_⟩
     simpa [sup_le_iff, span_singleton_le_iff_mem] using hba
 
-/-- Every `PreValuationRing A` (in particular every `ValuationRing A`) is a valuation pair inside
-itself. -/
+/-- Every {lean}`PreValuationRing A` (in particular every {name}`ValuationRing` $`A`) is a valuation
+pair inside itself. -/
 theorem isValuationPair_top [PreValuationRing A] : (⊤ : Subring A).IsValuationPair :=
   isValuationPair_of_mem_or_mem fun a b ↦ by
     obtain ⟨c, hc | hc⟩ := PreValuationRing.cond a b
     · exact Or.inr (mem_span_singleton.2 ⟨⟨c, trivial⟩, by simp [Subring.smul_def, mul_comm, hc]⟩)
     · exact Or.inl (mem_span_singleton.2 ⟨⟨c, trivial⟩, by simp [Subring.smul_def, mul_comm, hc]⟩)
 
-/-- **Conductors over a valuation pair are principal.** If `R ⊆ A` is a valuation pair, then for
-every `a : A` there is a unit `η` of `A` such that `η * c ∈ R` exactly when `c ∈ R` and
-`a * c ∈ R`. So the conductor `{c ∈ R | a * c ∈ R}` of `a` is the set `η⁻¹ R` of the multiples of
-`η⁻¹`, which lies in `R`. For an element `e` given by the valuation-pair condition at `1` and `a`,
-the unit is `1 - e * (1 - a)`. -/
+/-- *Conductors over a valuation pair are principal.* If $`R \subseteq A` is a valuation pair, then
+for every $`a : A` there is a unit $`\eta` of {lean}`A` such that $`\eta \cdot c \in R` exactly when
+$`c \in R` and $`a \cdot c \in R`. So the conductor {lean}`{c ∈ R | a * c ∈ R}` of {lean}`a` is the
+set $`\eta^{-1} R` of the multiples of $`\eta^{-1}`, which lies in {lean}`R`. For an element $`e`
+given by the valuation-pair condition at $`1` and {lean}`a`, the unit is $`1 - e \cdot (1 - a)`. -/
 theorem IsValuationPair.exists_unit_mul_mem_iff {R : Subring A} (hR : R.IsValuationPair) (a : A) :
     ∃ η : Aˣ, ∀ c : A, (η : A) * c ∈ R ↔ c ∈ R ∧ a * c ∈ R := by
   obtain ⟨e, -, hle⟩ := hR 1 a
@@ -120,10 +137,10 @@ theorem IsValuationPair.exists_unit_mul_mem_iff {R : Subring A} (hR : R.IsValuat
     rw [h_eq]
     exact R.add_mem (R.mul_mem (R.sub_mem R.one_mem e.property) hc) (R.mul_mem e.property hac)
 
-/-- **Finitely generated submodules over a valuation pair are principal.** If `R ⊆ A` is a
-valuation pair, every finitely generated `R`-submodule of `A` is generated by one element. The
-valuation-pair condition makes `R ∙ a ⊔ R ∙ b` the span of `a - e * (a - b)`, for an idempotent
-`e : R` depending on `a` and `b`. -/
+/-- *Finitely generated submodules over a valuation pair are principal.* If $`R \subseteq A` is a
+valuation pair, every finitely generated {lean}`R`-submodule of {lean}`A` is generated by one
+element. The valuation-pair condition makes $`R \cdot a \sqcup R \cdot b` the span of
+$`a - e \cdot (a - b)`, for an idempotent $`e : R` depending on $`a` and $`b`. -/
 theorem IsValuationPair.isPrincipal_of_fg {R : Subring A} (hR : R.IsValuationPair)
     {M : Submodule R A} (hM : M.FG) : M.IsPrincipal := by
   induction M, hM using Submodule.fg_induction with
@@ -141,10 +158,10 @@ theorem IsValuationPair.isPrincipal_of_fg {R : Subring A} (hR : R.IsValuationPai
     exact add_mem (mem_sup_left (smul_mem _ _ (mem_span_singleton_self a)))
       (mem_sup_right (smul_mem _ _ (mem_span_singleton_self b)))
 
-/-- **The content of a vector over a valuation pair.** Let `R ⊆ A` be a valuation pair and let
-`p` be a vector over a finite index type with a unit entry `p i`. There is a unit `t` of `A`
-such that `c * p j ∈ R` for every `j` exactly when `t * c ∈ R`: the `R`-span of the entries of
-`p` is `R ∙ t`. -/
+/-- *The content of a vector over a valuation pair.* Let $`R \subseteq A` be a valuation pair and
+let {lean}`p` be a vector over a finite index type with a unit entry {lean}`p i`. There is a unit
+$`t` of {lean}`A` such that $`c \cdot p(j) \in R` for every $`j` exactly when $`t \cdot c \in R`:
+the {lean}`R`-span of the entries of {lean}`p` is $`R \cdot t`. -/
 theorem IsValuationPair.exists_unit_forall_mul_mem_iff {R : Subring A} (hR : R.IsValuationPair)
     {ι : Type*} [Finite ι] {p : ι → A} {i : ι} (hp : IsUnit (p i)) :
     ∃ t : Aˣ, ∀ c : A, (∀ j, c * p j ∈ R) ↔ (t : A) * c ∈ R := by
@@ -172,10 +189,11 @@ section Pi
 
 variable {σ : Type*} {B : σ → Type*} [∀ w, CommRing (B w)]
 
-/-- If every `R w ⊆ B w` is a valuation pair, then so is the product subring
-`⨅ w, (R w).comap (Pi.evalRingHom B w)` of `∀ w, B w`, the families `x` with `x w ∈ R w` for all
-`w`. For instance, the integers `∏ w, O w` of a product of fields `∏ w, F w` with valuation
-subrings `O w` form a valuation pair (with `ValuationSubring.isValuationPair_toSubring`). -/
+/-- If every $`R w \subseteq B w` is a valuation pair, then so is the product subring
+{lean}`⨅ w, (R w).comap (Pi.evalRingHom B w)` of {lean}`∀ w, B w`, the families $`x` with
+$`x w \in R w` for all $`w`. For instance, the integers $`\prod_w O(w)` of a product of fields
+$`\prod_w F(w)` with valuation subrings $`O(w)` form a valuation pair (with
+{forward}`ValuationSubring.isValuationPair_toSubring`). -/
 theorem IsValuationPair.pi {R : ∀ w, Subring (B w)} (hR : ∀ w, (R w).IsValuationPair) :
     (⨅ w, (R w).comap (Pi.evalRingHom B w)).IsValuationPair := by
   set S := ⨅ w, (R w).comap (Pi.evalRingHom B w)
@@ -200,9 +218,10 @@ section Comap
 
 variable {B : Type*} [CommRing B]
 
-/-- A valuation pair `R ⊆ B` pulls back along an injective ring homomorphism `f : A →+* B` whose
-range contains `R`: then `R.comap f` is a valuation pair in `A`. The idempotent and the
-multipliers that witness the condition in `B` lie in `R`, hence come from `A`. -/
+/-- A valuation pair $`R \subseteq B` pulls back along an injective ring homomorphism
+{lean}`f : A →+* B` whose range contains {lean}`R`: then {lean}`R.comap f` is a valuation pair in
+{lean}`A`. The idempotent and the multipliers that witness the condition in {lean}`B` lie in
+{lean}`R`, hence come from {lean}`A`. -/
 theorem IsValuationPair.comap {R : Subring B} (hR : R.IsValuationPair) {f : A →+* B}
     (hf : Function.Injective f) (hRf : R ≤ f.range) : (R.comap f).IsValuationPair := by
   have lift (x : R) : ∃ y : R.comap f, f y = x := by
@@ -225,8 +244,8 @@ theorem IsValuationPair.comap {R : Subring B} (hR : R.IsValuationPair) {f : A �
   · exact mem_of_mem (le_sup_left.trans hle (mem_span_singleton_self _))
   · exact mem_of_mem (le_sup_right.trans hle (mem_span_singleton_self _))
 
-/-- If `R ⊆ A` is a valuation pair, then `R` is a valuation pair inside itself: `⊤ : Subring R` is
-the pullback of `R` along the inclusion `R.subtype`. -/
+/-- If $`R \subseteq A` is a valuation pair, then {lean}`R` is a valuation pair inside itself:
+{lean}`⊤ : Subring R` is the pullback of {lean}`R` along the inclusion {lean}`R.subtype`. -/
 theorem IsValuationPair.top_subring {R : Subring A} (hR : R.IsValuationPair) :
     (⊤ : Subring R).IsValuationPair := by
   have h : R.comap R.subtype = ⊤ := eq_top_iff.2 fun x _ ↦ x.property
@@ -240,7 +259,7 @@ namespace ValuationSubring
 
 variable {F : Type*} [Field F]
 
-/-- Every valuation subring `O` of a field `F` is a valuation pair inside `F`. -/
+/-- Every valuation subring {lean}`O` of a field {lean}`F` is a valuation pair inside {lean}`F`. -/
 theorem isValuationPair_toSubring (O : ValuationSubring F) : O.toSubring.IsValuationPair :=
   Subring.isValuationPair_of_mem_or_mem fun a b ↦ (le_total (O.valuation a) (O.valuation b)).imp
     (fun h ↦ let ⟨y, hy⟩ := (O.valuation_le_iff a b).1 h

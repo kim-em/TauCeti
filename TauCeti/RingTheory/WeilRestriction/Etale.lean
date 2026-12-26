@@ -10,23 +10,29 @@ public import Mathlib.RingTheory.Etale.Basic
 
 import TauCeti.Algebra.TensorProduct.Ideal
 
+set_option doc.verso true
+
 /-!
 # Unramifiedness and étaleness of Weil restrictions
 
-Weil restriction along a finite projective algebra preserves formal unramifiedness. Combined
-with preservation of finite type (`WeilRestriction.instFiniteType`), finite presentation
-(`WeilRestriction.instFinitePresentation`), and formal smoothness
-(`WeilRestriction.instFormallySmooth`), this shows that Weil restriction preserves
-unramifiedness, formal étaleness, and étaleness.
+Weil restriction along a finite projective algebra preserves formal unramifiedness. Combined with
+preservation of finite type
+({name (full := TauCeti.Algebra.WeilRestriction.instFiniteType)}`WeilRestriction.instFiniteType`),
+finite presentation
+({name (full := TauCeti.Algebra.WeilRestriction.instFinitePresentation)}`WeilRestriction.instFinitePresentation`),
+and formal smoothness
+({name (full := TauCeti.Algebra.WeilRestriction.instFormallySmooth)}`WeilRestriction.instFormallySmooth`),
+this shows that Weil restriction preserves unramifiedness, formal étaleness, and étaleness.
 
-For uniqueness of infinitesimal lifts through `WeilRestriction.homEquiv`, tensoring a quotient map
-by a square-zero ideal with the base algebra yields a homomorphism whose kernel is again
-square-zero (`Ideal.ker_tensorProduct_map_id_quotient`).
+For uniqueness of infinitesimal lifts through
+{name (full := TauCeti.Algebra.WeilRestriction.homEquiv)}`WeilRestriction.homEquiv`, tensoring a
+quotient map by a square-zero ideal with the base algebra yields a homomorphism whose kernel is
+again square-zero ({name}`Ideal.ker_tensorProduct_map_id_quotient`).
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, §7.6, Proposition 5.
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local II*, §1.5.9, p. 28.
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, §7.6, Proposition 5.
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local II_, §1.5.9, p. 28.
 -/
 
 public section

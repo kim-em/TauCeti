@@ -21,34 +21,37 @@ import TauCeti.RingTheory.QuotSMulTop
 import TauCeti.RingTheory.Valuation.AlgebraicExtension
 import TauCeti.RingTheory.Valuation.Ramification.Group
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselian valuation subrings
 
-A henselian valuation subring `A` of `K` admits a unique prolongation to each algebraic
-extension `L / K`: the unique valuation subring whose pullback to `K` is `A` is the
-integral closure of `A` in `L`. Uniqueness means equality of valuation subrings, independent
-of value groups or normalizations. This applies in particular to complete discrete valuation
-rings. In a finite extension, the trace maps the prolongation into `A`
-(`ValuationSubring.trace_mem_of_comap_eq`). Every `K`-automorphism of `L` preserves the
-prolongation, so the decomposition group for its ramification action is the full group. When
-every ideal of `A` is principal and `L / K` is finite separable, the prolongation is free of rank
-`[L : K]` over `A`, so its quotient by the image of `a ∈ A` has `#(A / (a)) ^ [L : K]` elements
-(`ValuationSubring.natCard_quotient_span_singleton_of_comap_eq`).
+A henselian valuation subring $`A` of $`K` admits a unique prolongation to each algebraic extension
+$`L / K`: the unique valuation subring whose pullback to $`K` is $`A` is the integral closure of
+$`A` in $`L`. Uniqueness means equality of valuation subrings, independent of value groups or
+normalizations. This applies in particular to complete discrete valuation rings. In a finite
+extension, the trace maps the prolongation into $`A`
+({forward}`ValuationSubring.trace_mem_of_comap_eq`). Every $`K`-automorphism of $`L` preserves the
+prolongation, so the decomposition group for its ramification action is the full group. When every
+ideal of $`A` is principal and $`L / K` is finite separable, the prolongation is free of rank
+$`[L : K]` over $`A`, so its quotient by the image of $`a \in A` has $`\#(A / (a))^{[L : K]}`
+elements ({forward}`ValuationSubring.natCard_quotient_span_singleton_of_comap_eq`).
 
-If a natural number `q` is invertible in the residue field of `A`, every principal unit of `A`
-is the `q`-th power of a principal unit, by Hensel's lemma for `X ^ q - a`
-(`ValuationSubring.exists_pow_eq_of_mem_principalUnitGroup`). Thus the principal units become
-trivial in `Kˣ / (Kˣ) ^ q`, the input to the rigidity of Milnor K-theory modulo `q`.
+If a natural number $`q` is invertible in the residue field of $`A`, every principal unit of $`A` is
+the $`q`-th power of a principal unit, by Hensel's lemma for $`X^q - a`
+({forward}`ValuationSubring.exists_pow_eq_of_mem_principalUnitGroup`). Thus the principal units
+become trivial in $`K^x / (K^x)^q`, the input to the rigidity of Milnor K-theory modulo $`q`.
 
-Newton's lemma holds in a henselian valuation subring: a polynomial `f` over `A` with
-`|f(a)| < |f'(a)| ^ 2` has a root `b` with `|b - a| |f'(a)| ≤ |f(a)|`
-(`ValuationSubring.exists_isRoot_of_valuation_eval_lt_sq`).
+Newton's lemma holds in a henselian valuation subring: a polynomial $`f` over $`A` with
+$`|f(a)| < |f'(a)|^2` has a root $`b` with $`|b - a| |f'(a)| \le |f(a)|`
+({forward}`ValuationSubring.exists_isRoot_of_valuation_eval_lt_sq`).
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Chapter II, §2, Proposition 3 (the discrete case).
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §4.1.
+* J.-P. Serre, _Local Fields_, Chapter II, §2, Proposition 3 (the discrete case).
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §4.1.
 -/
 
 public section
@@ -104,8 +107,8 @@ private theorem isIntegral_of_mem_of_comap_eq {B : ValuationSubring L} {A : Valu
   have huB' : IsUnit (⟨u, hCB huC⟩ : B) := hunit.map (Subring.inclusion hCB)
   exact notMem_maximalIdeal.mpr huB' (coe_mem_nonunits_iff.mp huB)
 
-/-- An element algebraic over `K` belongs to a prolongation `B` of a henselian valuation
-subring `A` of `K` exactly when it is integral over `A`. -/
+/-- An element algebraic over {lean}`K` belongs to a prolongation {lean}`B` of a henselian valuation
+subring {lean}`A` of {lean}`K` exactly when it is integral over {lean}`A`. -/
 theorem mem_iff_isIntegral_of_comap_eq {B : ValuationSubring L} {A : ValuationSubring K}
     [HenselianRing A (maximalIdeal A)] (hB : B.comap (algebraMap K L) = A)
     {x : L} (hx : IsAlgebraic K x) : x ∈ B ↔ IsIntegral A x := by
@@ -131,8 +134,8 @@ theorem toSubring_eq_integralClosure_of_comap_eq {B : ValuationSubring L} {A : V
   simpa only [mem_toSubring, Subalgebra.mem_toSubring, mem_integralClosure_iff] using
     mem_iff_isIntegral_of_comap_eq hB (Algebra.IsAlgebraic.isAlgebraic x)
 
-/-- In a finite extension `L / K`, the trace of an element of a prolongation `B` of a henselian
-valuation subring `A` of `K` lies in `A`. -/
+/-- In a finite extension $`L / K`, the trace of an element of a prolongation {lean}`B` of a
+henselian valuation subring {lean}`A` of {lean}`K` lies in {lean}`A`. -/
 theorem trace_mem_of_comap_eq [FiniteDimensional K L] {B : ValuationSubring L}
     {A : ValuationSubring K} [HenselianRing A (maximalIdeal A)]
     (hB : B.comap (algebraMap K L) = A) {x : L} (hx : x ∈ B) : Algebra.trace K L x ∈ A := by
@@ -150,9 +153,9 @@ theorem existsUnique_comap_eq_of_henselianRing (A : ValuationSubring K)
     ((W.toSubring_eq_integralClosure_of_comap_eq hW).trans
       (B.toSubring_eq_integralClosure_of_comap_eq hB).symm)⟩
 
-/-- Every `K`-automorphism of an algebraic extension `L / K` preserves a valuation subring `B`
-that prolongs a henselian valuation subring of `K`. Thus its decomposition group is the whole
-`K`-automorphism group. -/
+/-- Every {lean}`K`-automorphism of an algebraic extension $`L / K` preserves a valuation subring
+{lean}`B` that prolongs a henselian valuation subring of {lean}`K`. Thus its decomposition group is
+the whole {lean}`K`-automorphism group. -/
 theorem decompositionSubgroup_eq_top_of_comap_eq {B : ValuationSubring L} {A : ValuationSubring K}
     [HenselianRing A (maximalIdeal A)] [Algebra.IsAlgebraic K L]
     (hB : B.comap (algebraMap K L) = A) : B.decompositionSubgroup K = ⊤ := by
@@ -165,8 +168,9 @@ theorem decompositionSubgroup_eq_top_of_comap_eq {B : ValuationSubring L} {A : V
   simpa only [AlgEquiv.restrictScalars_apply] using
     isIntegral_algEquiv (σ.restrictScalars A) (x := x)
 
-/-- In a henselian valuation subring `A`, every principal unit is the `q`-th power of a principal
-unit, for every natural number `q` that is invertible in the residue field of `A`. -/
+/-- In a henselian valuation subring {lean}`A`, every principal unit is the {lean}`q`-th power of a
+principal unit, for every natural number {lean}`q` that is invertible in the residue field of
+{lean}`A`. -/
 theorem exists_pow_eq_of_mem_principalUnitGroup (A : ValuationSubring K)
     [HenselianRing A (maximalIdeal A)] {q : ℕ} (hq : (q : ResidueField A) ≠ 0) {a : Kˣ}
     (ha : a ∈ A.principalUnitGroup) : ∃ b ∈ A.principalUnitGroup, b ^ q = a := by
@@ -182,8 +186,8 @@ theorem exists_pow_eq_of_mem_principalUnitGroup (A : ValuationSubring K)
   refine ⟨Units.mk0 _ (ne_zero_pow hq0 (hcK ▸ a.ne_zero)), ?_, Units.ext (by simpa using hcK)⟩
   simpa [mem_principalUnitGroup_iff] using (A.valuation_lt_one_iff _).1 hc1
 
-/-- **Newton's lemma for a henselian valuation subring.** If `f ∈ A[X]` and `a ∈ A` satisfy
-`|f(a)| < |f'(a)| ^ 2`, then `f` has a root `b ∈ A` with `|b - a| |f'(a)| ≤ |f(a)|`. -/
+/-- *Newton's lemma for a henselian valuation subring.* If $`f \in A[X]` and $`a \in A` satisfy
+$`|f(a)| < |f'(a)|^2`, then {lean}`f` has a root $`b \in A` with $`|b - a| |f'(a)| \le |f(a)|`. -/
 theorem exists_isRoot_of_valuation_eval_lt_sq (A : ValuationSubring K)
     [HenselianRing A (maximalIdeal A)] {f : A[X]} {a : A}
     (h : A.valuation ((f.eval a : A) : K) < A.valuation ((f.derivative.eval a : A) : K) ^ 2) :
@@ -214,10 +218,11 @@ theorem exists_isRoot_of_valuation_eval_lt_sq (A : ValuationSubring K)
     (A.valuation.ne_zero_iff.mpr hD0)]
   exact mul_le_of_le_one_right' ((A.valuation_le_one_iff _).mpr s.property)
 
-/-- **Reduction of a henselian prolongation.** Let `A` be a henselian valuation subring of `K` in
-which every ideal is principal, `L / K` a finite separable extension, and `B` the valuation subring
-of `L` prolonging `A`. If `b ∈ B` is the image of `a ∈ A`, then `B ⧸ (b)` has
-`#(A ⧸ (a)) ^ [L : K]` elements: `B` is the integral closure of `A`, free of rank `[L : K]`. -/
+/-- *Reduction of a henselian prolongation.* Let {lean}`A` be a henselian valuation subring of
+{lean}`K` in which every ideal is principal, $`L / K` a finite separable extension, and {lean}`B`
+the valuation subring of {lean}`L` prolonging {lean}`A`. If $`b \in B` is the image of $`a \in A`,
+then $`B / (b)` has $`\#(A / (a))^{[L : K]}` elements: {lean}`B` is the integral closure of
+{lean}`A`, free of rank $`[L : K]`. -/
 theorem natCard_quotient_span_singleton_of_comap_eq (B : ValuationSubring L)
     {A : ValuationSubring K} [HenselianRing A (maximalIdeal A)] [IsPrincipalIdealRing A]
     [FiniteDimensional K L] [Algebra.IsSeparable K L] (hB : B.comap (algebraMap K L) = A)

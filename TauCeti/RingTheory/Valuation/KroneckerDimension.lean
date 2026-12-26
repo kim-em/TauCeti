@@ -15,62 +15,65 @@ import TauCeti.FieldTheory.FunctionField.Place.OfValuationSubring
 import TauCeti.RingTheory.Valuation.Abhyankar
 import TauCeti.RingTheory.Valuation.ResidueCharacteristic
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kronecker dimension of a residue field
 
-Let `O ≠ K` be a proper valuation subring of a field `K`. The Kronecker dimension of its residue
-field is at least one less than that of `K`:
-`kroneckerDimension (ResidueField O) + 1 ≤ kroneckerDimension K`. Thus in a field of finite
-Kronecker dimension, such as a finitely generated field, the residue field of every proper
-valuation subring has strictly smaller Kronecker dimension, and the prime divisors
-(`ValuationSubring.IsPrimeDivisor`) are the discrete valuation rings for which the drop is exactly
-one. For instance the `p`-adic valuation ring of `ℚ` and the
-`t`-adic valuation ring of `ℚ(t)` drop the Kronecker dimension by one, from `1` to `0` and from
-`2` to `1`.
+Let $`O \ne K` be a proper valuation subring of a field $`K`. The Kronecker dimension of its residue
+field is at least one less than that of $`K`:
+$`\operatorname{kroneckerDimension}(\operatorname{ResidueField}(O)) + 1 \le \operatorname{kroneckerDimension}(K)`.
+Thus in a field of finite Kronecker dimension, such as a finitely generated field, the residue field
+of every proper valuation subring has strictly smaller Kronecker dimension, and the prime divisors
+({name}`ValuationSubring.IsPrimeDivisor`) are the discrete valuation rings for which the drop is
+exactly one. For instance the $`p`-adic valuation ring of $`\mathbb{Q}` and the $`t`-adic valuation
+ring of $`\mathbb{Q}(t)` drop the Kronecker dimension by one, from $`1` to $`0` and from $`2` to
+$`1`.
 
-Both cases come from Abhyankar's independence lemma over the prime subfield `F` of `K`
-(`Valuation.HasExtension.algebraicIndependent_sumElim`). Lift a transcendence basis of the residue
-field of `O` over the residue field of `F` to elements `y` of `O`. The residue field of a valuation
-subring of a prime field is algebraic over its prime subfield
-(`ValuationSubring.isAlgebraic_residueField_of_subsingleton`), so these elements count the
+Both cases come from Abhyankar's independence lemma over the prime subfield $`F` of $`K`
+({name}`Valuation.HasExtension.algebraicIndependent_sumElim`). Lift a transcendence basis of the
+residue field of $`O` over the residue field of $`F` to elements $`y` of $`O`. The residue field of
+a valuation subring of a prime field is algebraic over its prime subfield
+({name}`ValuationSubring.isAlgebraic_residueField_of_subsingleton`), so these elements count the
 Kronecker dimension of the residue field, up to the characteristic-zero term.
 
-* If `O` contains `F`, equivalently if the residue field has the characteristic of `K`, then any
-  `z ∉ O` has a value that is not a value of `F`, so `(z, y)` is algebraically independent over `F`
-  and the transcendence degree drops by one.
-* Otherwise `K` has characteristic zero and positive residue characteristic, and `y` alone is
-  algebraically independent over `F`. The drop by one comes from the characteristic-zero term.
+* If $`O` contains $`F`, equivalently if the residue field has the characteristic of $`K`, then any
+  $`z \notin O` has a value that is not a value of $`F`, so $`(z, y)` is algebraically independent
+  over $`F` and the transcendence degree drops by one.
+* Otherwise $`K` has characteristic zero and positive residue characteristic, and $`y` alone is
+  algebraically independent over $`F`. The drop by one comes from the characteristic-zero term.
 
-When `K` is finitely generated and `O` contains `F`, equality forces `O` to be a discrete valuation
-ring. In that case no element outside `O` is algebraic over `E = F(y)`, so `O` contains `E`, and `K`
-has transcendence degree one over `E`. Thus `K` is an algebraic function field of one variable over
-`E` and `O` is the valuation ring of one of its places. Hence, among the valuation subrings of a
-finitely generated field, the geometric prime divisors are characterized by the residue
-characteristic and the Kronecker dimension alone.
+When $`K` is finitely generated and $`O` contains $`F`, equality forces $`O` to be a discrete
+valuation ring. In that case no element outside $`O` is algebraic over $`E = F(y)`, so $`O` contains
+$`E`, and $`K` has transcendence degree one over $`E`. Thus $`K` is an algebraic function field of
+one variable over $`E` and $`O` is the valuation ring of one of its places. Hence, among the
+valuation subrings of a finitely generated field, the geometric prime divisors are characterized by
+the residue characteristic and the Kronecker dimension alone.
 
 ## Main results
 
-* `ValuationSubring.kroneckerDimension_residueField_add_one_le`: a proper valuation subring has a
-  residue field of Kronecker dimension at least one less than the field.
-* `ValuationSubring.kroneckerDimension_residueField_lt`: when the Kronecker dimension is finite, it
-  drops strictly under passage to the residue field of a proper valuation subring.
-* `ValuationSubring.kroneckerDimension_residueField_top`: the trivial valuation subring does not
-  change the Kronecker dimension.
-* `ValuationSubring.isDiscreteValuationRing_of_kroneckerDimension_residueField_add_one_eq`: in a
-  finitely generated field, a valuation subring with residue field of the same characteristic
+* {forward}`ValuationSubring.kroneckerDimension_residueField_add_one_le`: a proper valuation subring
+  has a residue field of Kronecker dimension at least one less than the field.
+* {forward}`ValuationSubring.kroneckerDimension_residueField_lt`: when the Kronecker dimension is
+  finite, it drops strictly under passage to the residue field of a proper valuation subring.
+* {forward}`ValuationSubring.kroneckerDimension_residueField_top`: the trivial valuation subring
+  does not change the Kronecker dimension.
+* {forward}`ValuationSubring.isDiscreteValuationRing_of_kroneckerDimension_residueField_add_one_eq`:
+  in a finitely generated field, a valuation subring with residue field of the same characteristic
   whose Kronecker dimension drops by exactly one is a discrete valuation ring.
-* `ValuationSubring.isGeometricPrimeDivisor_iff_of_fg`: hence the geometric prime divisors of a
-  finitely generated field are the valuation subrings whose residue fields keep the
+* {forward}`ValuationSubring.isGeometricPrimeDivisor_iff_of_fg`: hence the geometric prime divisors
+  of a finitely generated field are the valuation subrings whose residue fields keep the
   characteristic and drop the Kronecker dimension by exactly one.
 
 ## References
 
-* P. Dittmann and F. Pop, *Characterizing finitely generated fields by a single field axiom*,
-  Ann. of Math. (2) **198** (2023), no. 3, 1203–1227,
+* P. Dittmann and F. Pop, _Characterizing finitely generated fields by a single field axiom_,
+  Ann. of Math. (2) *198* (2023), no. 3, 1203–1227,
   [arXiv:2012.01307](https://arxiv.org/abs/2012.01307), §1, p. 2, and the proof of
   Proposition 3.2(3), p. 7.
-* S. Abhyankar, *On the valuations centered in a local domain*, Amer. J. Math. 78 (1956),
+* S. Abhyankar, _On the valuations centered in a local domain_, Amer. J. Math. 78 (1956),
   321–348.
 -/
 
@@ -88,9 +91,9 @@ section Valuation
 
 variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] (v : Valuation K Γ)
 
-/-- If the valuation ring of `v` contains the prime subfield and `z` lies outside it, then no
-nonzero power of `z` has the value of an element of the prime subfield: those values are `0` and
-`1`, while `v z > 1`. -/
+/-- If the valuation ring of {lean}`v` contains the prime subfield and {lean}`z` lies outside it,
+then no nonzero power of {lean}`z` has the value of an element of the prime subfield: those values
+are $`0` and $`1`, while {lean}`v z > 1`. -/
 private lemma map_prod_ne_of_bot_subset
     (hF : ((⊥ : Subfield K) : Set K) ⊆ v.valuationSubring) {z : K}
     (hz : z ∉ v.valuationSubring) (n : PUnit.{u + 1} →₀ ℤ) (hn : n ≠ 0)
@@ -110,10 +113,10 @@ private lemma map_prod_ne_of_bot_subset
     zpow_eq_one_iff_right₀ hz0.le hz1.ne']
   exact hn'
 
-/-- The common input of both Kronecker dimension estimates: a family `y` in the valuation ring of
-`v` that counts the Kronecker dimension of its residue field, up to the characteristic-zero term,
-and stays algebraically independent over the prime subfield together with any family whose values
-are independent modulo the values of the prime subfield. -/
+/-- The common input of both Kronecker dimension estimates: a family $`y` in the valuation ring of
+{lean}`v` that counts the Kronecker dimension of its residue field, up to the characteristic-zero
+term, and stays algebraically independent over the prime subfield together with any family whose
+values are independent modulo the values of the prime subfield. -/
 private lemma exists_algebraicIndependent_sumElim :
     ∃ (s : Set (ResidueField v.valuationSubring)) (y : s → K),
       kroneckerDimension (ResidueField v.valuationSubring) =
@@ -137,8 +140,8 @@ private lemma exists_algebraicIndependent_sumElim :
     rw [show (fun j ↦ residue _ (y j)) = ((↑) : s → kL) from funext hy]
     exact hs.1
 
-/-- The Abhyankar bound `kroneckerDimension_residueField_add_one_le`, stated for the valuation
-ring of a valuation. -/
+/-- The Abhyankar bound {forward}`kroneckerDimension_residueField_add_one_le`, stated for the
+valuation ring of a valuation. -/
 private lemma kroneckerDimension_residueField_valuationSubring_add_one_le
     (hv : v.valuationSubring ≠ ⊤) :
     kroneckerDimension (ResidueField v.valuationSubring) + 1 ≤ kroneckerDimension K := by
@@ -165,8 +168,9 @@ private lemma kroneckerDimension_residueField_valuationSubring_add_one_le
     rw [ite_eq_right hchar, ite_eq_left h0, zero_add]
     gcongr
 
-/-- The equality case `isDiscreteValuationRing_of_kroneckerDimension_residueField_add_one_eq`,
-stated for the valuation ring of a valuation. -/
+/-- The equality case
+{forward}`isDiscreteValuationRing_of_kroneckerDimension_residueField_add_one_eq`, stated for the
+valuation ring of a valuation. -/
 private lemma isDiscreteValuationRing_valuationSubring [Field.FG K]
     (hv : v.valuationSubring ≠ ⊤)
     (hchar : ringChar (ResidueField v.valuationSubring) = ringChar K)
@@ -212,8 +216,8 @@ private lemma isDiscreteValuationRing_valuationSubring [Field.FG K]
 
 end Valuation
 
-/-- The trivial valuation subring `⊤` of `K` has residue field `K`, so it does not change the
-Kronecker dimension. -/
+/-- The trivial valuation subring {lean}`(⊤ : ValuationSubring K)` of {lean}`K` has residue field
+{lean}`K`, so it does not change the Kronecker dimension. -/
 @[simp]
 theorem kroneckerDimension_residueField_top :
     kroneckerDimension (ResidueField (⊤ : ValuationSubring K)) = kroneckerDimension K := by
@@ -229,15 +233,16 @@ theorem kroneckerDimension_residueField_top :
 
 variable {O : ValuationSubring K}
 
-/-- **The Abhyankar bound on residue fields.** The residue field of a proper valuation subring `O`
-of `K` has Kronecker dimension at least one less than `K` (Dittmann–Pop, §1, p. 2). -/
+/-- *The Abhyankar bound on residue fields.* The residue field of a proper valuation subring
+{lean}`O` of {lean}`K` has Kronecker dimension at least one less than {lean}`K` (Dittmann–Pop, §1,
+p. 2). -/
 theorem kroneckerDimension_residueField_add_one_le (hO : O ≠ ⊤) :
     kroneckerDimension (ResidueField O) + 1 ≤ kroneckerDimension K := by
   have := kroneckerDimension_residueField_valuationSubring_add_one_le O.valuation
     (by rwa [valuationSubring_valuation])
   rwa [valuationSubring_valuation] at this
 
-/-- When `K` has finite Kronecker dimension, for instance when it is finitely generated, the
+/-- When {lean}`K` has finite Kronecker dimension, for instance when it is finitely generated, the
 residue field of a proper valuation subring has strictly smaller Kronecker dimension. -/
 theorem kroneckerDimension_residueField_lt (hO : O ≠ ⊤)
     (hK : kroneckerDimension K < Cardinal.aleph0) :

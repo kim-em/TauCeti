@@ -11,36 +11,50 @@ public import Mathlib.RingTheory.NonUnitalSubring.Basic
 public import TauCeti.Algebra.Algebra.NonUnitalHom
 public import TauCeti.Algebra.Algebra.Unitization
 public import TauCeti.RingTheory.WittVector.Big.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Big Witt vectors over nonunital commutative rings
 
-For a nonunital commutative ring `R`, `NonUnitalBigWittVector S R` is the kernel of the map
-`W_S(ℤ ⊕ R) → W_S(ℤ)` induced by the canonical projection of the unitization. Its ring
-operations are inherited from this kernel. Its coordinates lie in `R`, and every family
-of such coordinates determines a unique nonunital Witt vector.
+For a nonunital commutative ring $`R`, {forward}`NonUnitalBigWittVector` applied to $`S` and $`R` is
+the kernel of the map $`W_S(\mathbb{Z} \oplus R) \to W_S(\mathbb{Z})` induced by the canonical
+projection of the unitization. Its ring operations are inherited from this kernel. Its coordinates
+lie in $`R`, and every family of such coordinates determines a unique nonunital Witt vector.
 
 ## Main definitions
 
-* `NonUnitalBigWittVector`: the kernel of the big Witt map induced by the unitization projection.
-* `NonUnitalBigWittVector.toBigWitt`: the inclusion into the big Witt ring of the unitization.
-* `NonUnitalBigWittVector.coeff`: the coordinate of a nonunital Witt vector at a given index.
-* `NonUnitalBigWittVector.mk`: the nonunital Witt vector with a prescribed family of coordinates.
-* `NonUnitalBigWittVector.ghostComponent` and `NonUnitalBigWittVector.ghostMap`:
+* {forward (full := TauCeti.NonUnitalBigWittVector)}`NonUnitalBigWittVector`: the kernel of the big
+  Witt map induced by the unitization projection.
+* {forward (full := TauCeti.NonUnitalBigWittVector.toBigWitt)}`NonUnitalBigWittVector.toBigWitt`:
+  the inclusion into the big Witt ring of the unitization.
+* {forward (full := TauCeti.NonUnitalBigWittVector.coeff)}`NonUnitalBigWittVector.coeff`: the
+  coordinate of a nonunital Witt vector at a given index.
+* {forward (full := TauCeti.NonUnitalBigWittVector.mk)}`NonUnitalBigWittVector.mk`: the nonunital
+  Witt vector with a prescribed family of coordinates.
+* {forward (full := TauCeti.NonUnitalBigWittVector.ghostComponent)}`NonUnitalBigWittVector.ghostComponent`
+  and {forward (full := TauCeti.NonUnitalBigWittVector.ghostMap)}`NonUnitalBigWittVector.ghostMap`:
   the ghost homomorphisms.
-* `NonUnitalBigWittVector.restrict`: restriction to a smaller truncation set.
-* `NonUnitalBigWittVector.map`: functoriality in the nonunital coefficient ring.
-* `NonUnitalBigWittVector.unitalEquiv`: agreement with `BigWittVector` on unital rings.
+* {forward (full := TauCeti.NonUnitalBigWittVector.restrict)}`NonUnitalBigWittVector.restrict`:
+  restriction to a smaller truncation set.
+* {forward (full := TauCeti.NonUnitalBigWittVector.map)}`NonUnitalBigWittVector.map`: functoriality
+  in the nonunital coefficient ring.
+* {forward (full := TauCeti.NonUnitalBigWittVector.unitalEquiv)}`NonUnitalBigWittVector.unitalEquiv`:
+  agreement with {forward_lean (ns := TauCeti.BigWittVector)}`BigWittVector` on unital rings.
 
 ## Main results
 
-* `NonUnitalBigWittVector.coeff_add`, `NonUnitalBigWittVector.coeff_mul`, and
-  `NonUnitalBigWittVector.coeff_neg`: coordinate formulas for the ring operations.
+* {forward (full := TauCeti.NonUnitalBigWittVector.coeff_add)}`NonUnitalBigWittVector.coeff_add`,
+  {forward (full := TauCeti.NonUnitalBigWittVector.coeff_mul)}`NonUnitalBigWittVector.coeff_mul`,
+  and
+  {forward (full := TauCeti.NonUnitalBigWittVector.coeff_neg)}`NonUnitalBigWittVector.coeff_neg`:
+  coordinate formulas for the ring operations.
 
 ## References
 
-* F. Wagner, *q-Witt vectors and q-Hodge complexes*, §2.6,
-  <https://arxiv.org/abs/2410.23078v5>.
+* F. Wagner, _q-Witt vectors and q-Hodge complexes_, §2.6,
+  {url}`https://arxiv.org/abs/2410.23078v5`.
 -/
 
 public section
@@ -49,11 +63,11 @@ namespace TauCeti
 
 open BigWitt MvPolynomial
 
-/-- Supplies the ambient ring structure for the `NonUnitalSubring.comap` defining
-`NonUnitalBigWittVector`. The carrier `BigWittVector S (Unitization ℤ R)` uses the standalone
-`Unitization.instZero` as a type parameter. The generic Witt ring instance uses the zero
-projected from the coefficient ring, and typeclass search does not match the two in the
-kernel declaration. This specialization registers the same ring structure on that carrier. -/
+/-- Supplies the ambient ring structure for the {name}`NonUnitalSubring.comap` defining
+{forward}`NonUnitalBigWittVector`. The carrier {lean}`BigWittVector S (Unitization ℤ R)` uses the
+standalone {name}`Unitization.instZero` as a type parameter. The generic Witt ring instance uses the
+zero projected from the coefficient ring, and typeclass search does not match the two in the kernel
+declaration. This specialization registers the same ring structure on that carrier. -/
 @[instance_reducible]
 noncomputable instance BigWittVector.unitizationCommRing {S : TruncationSet} {R : Type*}
     [NonUnitalCommRing R] : CommRing (BigWittVector S (Unitization ℤ R)) :=
@@ -153,7 +167,7 @@ theorem coeff_toBigWitt (x : NonUnitalBigWittVector S R) (n : S) :
   · exact fst_toBigWitt_coeff x n
   · rfl
 
-/-- A family of coordinates in `R` determines a nonunital Witt vector. -/
+/-- A family of coordinates in {lean}`R` determines a nonunital Witt vector. -/
 noncomputable def mk (x : S → R) : NonUnitalBigWittVector S R := by
   classical
   refine ⟨BigWittVector.mk' (fun n ↦ if h : n ∈ S then

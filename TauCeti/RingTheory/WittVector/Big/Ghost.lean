@@ -14,49 +14,53 @@ import TauCeti.Data.Nat.Factorization.Basic
 import TauCeti.NumberTheory.Basic
 import TauCeti.NumberTheory.Divisors
 import TauCeti.RingTheory.Coprime.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Big Witt ghost polynomials and Dwork's ghost-image criterion
 
-For a commutative ring `R`, a sequence of Witt coordinates `x : ℕ → R` and a positive integer `n`,
-the `n`-th big Witt ghost polynomial is `w_n(x) = ∑_{d ∣ n} d * x_d ^ (n / d)`. On a truncation
-set `S`, the ghost map sends `(x_n)_{n ∈ S}` to `(w_n(x))_{n ∈ S}`; the big Witt ring `W_S(R)` is
-the ring structure on `R ^ S` that makes it a ring homomorphism. This file proves the two facts
-about the ghost map that the construction of `W_S(R)` rests on.
+For a commutative ring $`R`, a sequence of Witt coordinates $`x : \mathbb{N} \to R` and a positive
+integer $`n`, the $`n`-th big Witt ghost polynomial is
+$`w_n(x) = \sum_{d \mid n} d \cdot x_d^{n / d}`. On a truncation set $`S`, the ghost map sends
+$`(x_n)_{n \in S}` to $`(w_n(x))_{n \in S}`; the big Witt ring $`W_S(R)` is the ring structure on
+$`R^S` that makes it a ring homomorphism. This file proves the two facts about the ghost map that
+the construction of $`W_S(R)` rests on.
 
-The first is Dwork's lemma, which describes the image of the ghost map. Suppose that for every
-prime `p ∈ S` the ring `R` carries a ring endomorphism `φ_p` lifting the `p`-th power map modulo
-`p`. Then a sequence `b` is a ghost sequence on `S` if and only if
-`b_n ≡ φ_p(b_{n/p})` modulo `p ^ v_p(n)` for every `n ∈ S` and every prime `p ∣ n`. The
-endomorphisms `φ_p` need not commute with each other.
+The first is Dwork's lemma, which describes the image of the ghost map. Suppose that for every prime
+$`p \in S` the ring $`R` carries a ring endomorphism $`\varphi_p` lifting the $`p`-th power map
+modulo $`p`. Then a sequence $`b` is a ghost sequence on $`S` if and only if
+$`b_n \equiv \varphi_p(b_{n/p})` modulo $`p^v_p(n)` for every $`n \in S` and every prime
+$`p \mid n`. The endomorphisms $`\varphi_p` need not commute with each other.
 
-The second is injectivity: if no prime in `S` is a zero-divisor of `R`, then the Witt coordinates
-on `S` are determined by their ghost components on `S`. Over a ring in which every element of `S`
-is a unit, every sequence is the ghost sequence of a unique coordinate sequence on `S`.
+The second is injectivity: if no prime in $`S` is a zero-divisor of $`R`, then the Witt coordinates
+on $`S` are determined by their ghost components on $`S`. Over a ring in which every element of $`S`
+is a unit, every sequence is the ghost sequence of a unique coordinate sequence on $`S`.
 
 ## Main definitions
 
-* `TauCeti.BigWitt.ghostPolynomial n x`: the ghost component `∑_{d ∣ n} d * x_d ^ (n / d)`, also
-  over nonunital semirings.
+* {forward}`TauCeti.BigWitt.ghostPolynomial` applied to $`n` and $`x`: the ghost component
+  $`\sum_{d \mid n} d \cdot x_d^{n / d}`, also over nonunital semirings.
 
 ## Main results
 
-* `TauCeti.BigWitt.ghostPolynomial_ite_dvd`: the ghost components of a coordinate sequence
-  spread out along the multiples of `n`.
-* `TauCeti.BigWitt.ghostPolynomial_sub_map_ghostPolynomial_div_mem`: for every sequence `x`,
-  `w_n(x) ≡ φ_p(w_{n/p}(x))` modulo `p ^ v_p(n)`.
-* `TauCeti.BigWitt.ghost_image`: Dwork's lemma, the congruence description of the image of the
-  ghost map on a truncation set.
-* `TauCeti.BigWitt.eqOn_ghostPolynomial_iff`: injectivity of the ghost map on a truncation set
-  whose primes are non-zero-divisors.
-* `TauCeti.BigWitt.eqOn_of_ghostPolynomial_eq_of_prime_nsmul_injective`: the same injectivity over
-  nonunital semirings.
-* `TauCeti.BigWitt.exists_ghostPolynomial_eq_of_isUnit`: surjectivity of the ghost map on a
+* {forward}`TauCeti.BigWitt.ghostPolynomial_ite_dvd`: the ghost components of a coordinate sequence
+  spread out along the multiples of $`n`.
+* {forward}`TauCeti.BigWitt.ghostPolynomial_sub_map_ghostPolynomial_div_mem`: for every sequence
+  $`x`, $`w_n(x) \equiv \varphi_p(w_{n/p}(x))` modulo $`p^v_p(n)`.
+* {forward}`TauCeti.BigWitt.ghost_image`: Dwork's lemma, the congruence description of the image of
+  the ghost map on a truncation set.
+* {forward}`TauCeti.BigWitt.eqOn_ghostPolynomial_iff`: injectivity of the ghost map on a truncation
+  set whose primes are non-zero-divisors.
+* {forward}`TauCeti.BigWitt.eqOn_of_ghostPolynomial_eq_of_prime_nsmul_injective`: the same
+  injectivity over nonunital semirings.
+* {forward}`TauCeti.BigWitt.exists_ghostPolynomial_eq_of_isUnit`: surjectivity of the ghost map on a
   truncation set whose elements are units.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), Lemma 1.1.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), Lemma 1.1.
 -/
 
 public section
@@ -71,11 +75,11 @@ section NonUnitalSemiring
 
 variable [NonUnitalSemiring R] {n : ℕ} {x y : ℕ → R}
 
-/-- The `n`-th big Witt ghost polynomial `w_n(x) = ∑_{d ∣ n} d * x_d ^ (n / d)`, evaluated on the
-coordinates `x`. It is `0` for `n = 0`; only its values at positive `n` are meaningful. Every
-exponent `n / d` is positive, so the power is written as iterated multiplication starting at
-`x_d`: the same polynomial evaluates on nonunital coefficients. Over a unital semiring it is the
-usual divisor sum (`ghostPolynomial_eq_sum`). -/
+/-- The {lean}`n`-th big Witt ghost polynomial $`w_n(x) = \sum_{d \mid n} d \cdot x_d^{n / d}`,
+evaluated on the coordinates {lean}`x`. It is $`0` for $`n = 0`; only its values at positive
+{lean}`n` are meaningful. Every exponent $`n / d` is positive, so the power is written as iterated
+multiplication starting at $`x_d`: the same polynomial evaluates on nonunital coefficients. Over a
+unital semiring it is the usual divisor sum ({forward}`ghostPolynomial_eq_sum`). -/
 def ghostPolynomial (n : ℕ) (x : ℕ → R) : R :=
   ∑ d ∈ n.divisors, d • (· * x d)^[n / d - 1] (x d)
 
@@ -109,7 +113,7 @@ theorem ghostPolynomial_single_one_eq_iterate (hn : n ≠ 0) (r : R) :
   · simp [hn]
 
 /-- The ghost polynomial separates its top coordinate, over a nonunital semiring:
-`w_n(x) = ∑_{d ∣ n, d < n} d • x_d ^ (n / d) + n • x_n`. -/
+$`w_n(x) = \sum_{d \mid n, d < n} d \cdot x_d^{n / d} + n \cdot x_n`. -/
 theorem ghostPolynomial_eq_sum_properDivisors_nsmul_add (hn : n ≠ 0) (x : ℕ → R) :
     ghostPolynomial n x =
       ∑ d ∈ n.properDivisors, d • (· * x d)^[n / d - 1] (x d) + n • x n := by
@@ -117,7 +121,7 @@ theorem ghostPolynomial_eq_sum_properDivisors_nsmul_add (hn : n ≠ 0) (x : ℕ 
     Nat.div_self (Nat.pos_of_ne_zero hn)]
   rfl
 
-/-- The ghost polynomial `w_n` only depends on the coordinates indexed by divisors of `n`. -/
+/-- The ghost polynomial $`w_n` only depends on the coordinates indexed by divisors of {lean}`n`. -/
 theorem ghostPolynomial_congr (h : ∀ d, d ∣ n → x d = y d) :
     ghostPolynomial n x = ghostPolynomial n y :=
   sum_congr rfl fun d hd ↦ by rw [h d (Nat.dvd_of_mem_divisors hd)]
@@ -133,14 +137,15 @@ theorem map_ghostPolynomial {R' F : Type*} [NonUnitalSemiring R'] [FunLike F R R
   rw [map_nsmul]
   exact congrArg (d • ·) (h.iterate_right (n / d - 1) (x d))
 
-/-- If two coordinate sequences agree on a truncation set `S`, so do their ghost components. -/
+/-- If two coordinate sequences agree on a truncation set {lean}`S`, so do their ghost components.
+-/
 theorem eqOn_ghostPolynomial {S : TruncationSet} (h : Set.EqOn x y S) :
     Set.EqOn (ghostPolynomial · x) (ghostPolynomial · y) S :=
   fun _ hn ↦ ghostPolynomial_congr fun _ hd ↦ h (S.mem_of_dvd hn hd)
 
-/-- **Injectivity of the ghost map, nonunital form.** If multiplication by every element of the
-truncation set `S` is injective, then coordinate sequences with the same ghost components on `S`
-agree on `S`. -/
+/-- *Injectivity of the ghost map, nonunital form.* If multiplication by every element of the
+truncation set {lean}`S` is injective, then coordinate sequences with the same ghost components on
+{lean}`S` agree on {lean}`S`. -/
 theorem eqOn_of_ghostPolynomial_eq [IsLeftCancelAdd R] (S : TruncationSet)
     (hS : ∀ n ∈ S, Function.Injective (n • · : R → R))
     (h : ∀ n ∈ S, ghostPolynomial n x = ghostPolynomial n y) : Set.EqOn x y S := by
@@ -158,9 +163,9 @@ theorem eqOn_of_ghostPolynomial_eq [IsLeftCancelAdd R] (S : TruncationSet)
     ghostPolynomial_eq_sum_properDivisors_nsmul_add (S.ne_zero_of_mem hn), hs] at hg
   exact add_left_cancel hg
 
-/-- **Injectivity of the ghost map, nonunital form.** Injectivity of multiplication by the primes
-in the truncation set `S` suffices for coordinates to be determined on `S` by their ghost
-components on `S`. -/
+/-- *Injectivity of the ghost map, nonunital form.* Injectivity of multiplication by the primes in
+the truncation set {lean}`S` suffices for coordinates to be determined on {lean}`S` by their ghost
+components on {lean}`S`. -/
 theorem eqOn_of_ghostPolynomial_eq_of_prime_nsmul_injective [IsLeftCancelAdd R]
     (S : TruncationSet) (hS : ∀ p, p.Prime → p ∈ S → Function.Injective (p • · : R → R))
     (h : ∀ n ∈ S, ghostPolynomial n x = ghostPolynomial n y) : Set.EqOn x y S := by
@@ -180,7 +185,7 @@ section Semiring
 variable [Semiring R] {n : ℕ}
 
 /-- Over a unital semiring, the ghost polynomial is the divisor sum
-`w_n(x) = ∑_{d ∣ n} d * x_d ^ (n / d)`. -/
+$`w_n(x) = \sum_{d \mid n} d \cdot x_d^{n / d}`. -/
 theorem ghostPolynomial_eq_sum (n : ℕ) (x : ℕ → R) :
     ghostPolynomial n x = ∑ d ∈ n.divisors, (d : R) * x d ^ (n / d) := by
   refine sum_congr rfl fun d hd ↦ ?_
@@ -189,29 +194,29 @@ theorem ghostPolynomial_eq_sum (n : ℕ) (x : ℕ → R) :
     (Nat.pos_of_mem_divisors hd)
   rw [nsmul_eq_mul, mul_right_iterate_apply_self, Nat.sub_add_cancel hquot]
 
-/-- The coordinate sequence `1, 0, 0, …` has all its ghost components at positive indices equal
-to `1`. -/
+/-- The coordinate sequence $`1, 0, 0, \ldots` has all its ghost components at positive indices
+equal to $`1`. -/
 @[simp]
 theorem ghostPolynomial_single_one (hn : n ≠ 0) :
     ghostPolynomial n (Pi.single 1 1 : ℕ → R) = 1 := by
   rw [ghostPolynomial_single_one_eq_iterate hn, mul_right_iterate_apply_self, one_pow]
 
-/-- For a prime `p`, `w_p(x) = x_1 ^ p + p * x_p`. -/
+/-- For a prime {lean}`p`, $`w_p(x) = x_1^p + p \cdot x_p`. -/
 theorem ghostPolynomial_prime {p : ℕ} (hp : p.Prime) (x : ℕ → R) :
     ghostPolynomial p x = x 1 ^ p + p * x p := by
   simp [ghostPolynomial_eq_sum, Nat.Prime.sum_divisors hp, Nat.div_self hp.pos, add_comm]
 
 /-- The ghost polynomial separates its top coordinate:
-`w_n(x) = ∑_{d ∣ n, d < n} d * x_d ^ (n / d) + n * x_n`. -/
+$`w_n(x) = \sum_{d \mid n, d < n} d \cdot x_d^{n / d} + n \cdot x_n`. -/
 theorem ghostPolynomial_eq_sum_properDivisors_add (hn : n ≠ 0) (x : ℕ → R) :
     ghostPolynomial n x = ∑ d ∈ n.properDivisors, (d : R) * x d ^ (n / d) + n * x n := by
   rw [ghostPolynomial_eq_sum, ← Nat.cons_self_properDivisors hn, sum_cons, add_comm,
     Nat.div_self (Nat.pos_of_ne_zero hn), pow_one]
 
-/-- **Ghost components of a spread-out sequence.** Moving the coordinate of index `e` to index
-`n * e` and putting zeros at the indices not divisible by `n` multiplies the ghost components by
-`n` and spreads them out the same way:
-`w_m(x') = n * w_{m/n}(x)` if `n ∣ m` and `w_m(x') = 0` otherwise. -/
+/-- *Ghost components of a spread-out sequence.* Moving the coordinate of index $`e` to index
+$`n \cdot e` and putting zeros at the indices not divisible by {lean}`n` multiplies the ghost
+components by {lean}`n` and spreads them out the same way: $`w_m(x') = n \cdot w_{m/n}(x)` if
+$`n \mid m` and $`w_m(x') = 0` otherwise. -/
 theorem ghostPolynomial_ite_dvd (n m : ℕ) (x : ℕ → R) :
     ghostPolynomial m (fun k ↦ if n ∣ k then x (k / n) else 0) =
       if n ∣ m then n * ghostPolynomial (m / n) x else 0 := by
@@ -239,8 +244,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **The ghost congruence.** If `φ` is a ring endomorphism lifting the `p`-th power map modulo
-`p`, then for every coordinate sequence `x`, `w_n(x) ≡ φ(w_{n/p}(x))` modulo `p ^ v_p(n)`. -/
+/-- *The ghost congruence.* If {lean}`φ` is a ring endomorphism lifting the {lean}`p`-th power map
+modulo {lean}`p`, then for every coordinate sequence {lean}`x`, $`w_n(x) \equiv \varphi(w_{n/p}(x))`
+modulo $`p^v_p(n)`. -/
 theorem ghostPolynomial_sub_map_ghostPolynomial_div_mem {p : ℕ} (hp : p.Prime) (φ : R →+* R)
     (hφ : ∀ a : R, φ a - a ^ p ∈ Ideal.span {(p : R)}) (n : ℕ) (x : ℕ → R) :
     ghostPolynomial n x - φ (ghostPolynomial (n / p) x) ∈
@@ -283,8 +289,9 @@ theorem ghostPolynomial_sub_map_ghostPolynomial_div_mem {p : ℕ} (hp : p.Prime)
     exact mul_dvd_mul (natCast_pow_multiplicity_dvd p d) key
 
 open scoped Classical in
-/-- Coordinates chosen in divisor order: the `n`-th coordinate solves
-`n * x_n = b_n - ∑_{d ∣ n, d < n} d * x_d ^ (n / d)` whenever this equation has a solution. -/
+/-- Coordinates chosen in divisor order: the {lean}`n`-th coordinate solves
+$`n \cdot x_n = b_n - \sum_{d \mid n, d < n} d \cdot x_d^{n / d}` whenever this equation has a
+solution. -/
 private noncomputable def ghostPreimage (b : ℕ → R) (n : ℕ) : R :=
   if h : ∃ y : R, (n : R) * y =
       b n - ∑ d ∈ n.properDivisors.attach, (d.val : R) * ghostPreimage b d.val ^ (n / d.val) then
@@ -293,8 +300,8 @@ private noncomputable def ghostPreimage (b : ℕ → R) (n : ℕ) : R :=
 termination_by n
 decreasing_by exact (Nat.mem_properDivisors.1 d.property).2
 
-/-- If, at each `n ∈ S`, the coordinates chosen below `n` leave a remainder divisible by `n`,
-then `ghostPreimage b` has ghost components `b` on `S`. -/
+/-- If, at each $`n \in S`, the coordinates chosen below {lean}`n` leave a remainder divisible by
+{lean}`n`, then {lean}`ghostPreimage b` has ghost components {lean}`b` on {lean}`S`. -/
 private theorem ghostPolynomial_ghostPreimage {S : TruncationSet} {b : ℕ → R}
     (h : ∀ n ∈ S, (∀ d ∈ n.properDivisors, ghostPolynomial d (ghostPreimage b) = b d) →
       (n : R) ∣ b n - ∑ d ∈ n.properDivisors, (d : R) * ghostPreimage b d ^ (n / d)) :
@@ -315,11 +322,11 @@ private theorem ghostPolynomial_ghostPreimage {S : TruncationSet} {b : ℕ → R
   rw [ghostPolynomial_eq_sum_properDivisors_add (S.ne_zero_of_mem hn), hn',
     sum_attach n.properDivisors fun d ↦ (d : R) * ghostPreimage b d ^ (n / d), add_sub_cancel]
 
-/-- **Dwork's lemma.** Let `S` be a truncation set and, for every prime `p ∈ S`, let `φ p` be a
-ring endomorphism of `R` lifting the `p`-th power map modulo `p`. A sequence `b` is the sequence
-of ghost components on `S` of some Witt coordinates if and only if
-`b_n ≡ φ_p(b_{n/p})` modulo `p ^ v_p(n)` for every `n ∈ S` and every prime `p ∣ n`.
-The endomorphisms `φ p` need not commute. -/
+/-- *Dwork's lemma.* Let {lean}`S` be a truncation set and, for every prime $`p \in S`, let
+$`\varphi p` be a ring endomorphism of {lean}`R` lifting the $`p`-th power map modulo $`p`. A
+sequence {lean}`b` is the sequence of ghost components on {lean}`S` of some Witt coordinates if and
+only if $`b_n \equiv \varphi_p(b_{n/p})` modulo $`p^v_p(n)` for every $`n \in S` and every prime
+$`p \mid n`. The endomorphisms $`\varphi p` need not commute. -/
 theorem ghost_image (S : TruncationSet) (φ : ℕ → R →+* R)
     (hφ : ∀ p, p.Prime → p ∈ S → ∀ a : R, φ p a - a ^ p ∈ Ideal.span {(p : R)})
     (b : ℕ → R) :
@@ -353,17 +360,17 @@ theorem ghost_image (S : TruncationSet) (φ : ℕ → R →+* R)
     exact dvd_add (dvd_sub (Ideal.mem_span_singleton.1 (hb p hp' n hn hpn))
       (Ideal.mem_span_singleton.1 hghost)) hdiv
 
-/-- Over a ring in which every element of the truncation set `S` is a unit, every sequence is the
-sequence of ghost components on `S` of some Witt coordinates. These are unique on `S` by
-`eqOn_ghostPolynomial_iff`. -/
+/-- Over a ring in which every element of the truncation set {lean}`S` is a unit, every sequence is
+the sequence of ghost components on {lean}`S` of some Witt coordinates. These are unique on
+{lean}`S` by {forward}`eqOn_ghostPolynomial_iff`. -/
 theorem exists_ghostPolynomial_eq_of_isUnit {S : TruncationSet}
     (hS : ∀ n ∈ S, IsUnit (n : R)) (b : ℕ → R) :
     ∃ x : ℕ → R, ∀ n ∈ S, ghostPolynomial n x = b n :=
   ⟨ghostPreimage b, ghostPolynomial_ghostPreimage fun n hn _ ↦ (hS n hn).dvd⟩
 
-/-- **Injectivity of the ghost map.** If every prime in the truncation set `S` is a
-non-zero-divisor of `R`, then two coordinate sequences agree on `S` if and only if their ghost
-components agree on `S`. -/
+/-- *Injectivity of the ghost map.* If every prime in the truncation set {lean}`S` is a
+non-zero-divisor of {lean}`R`, then two coordinate sequences agree on {lean}`S` if and only if their
+ghost components agree on {lean}`S`. -/
 theorem eqOn_ghostPolynomial_iff {S : TruncationSet}
     (hS : ∀ p ∈ S, p.Prime → IsSMulRegular R (p : R)) {x y : ℕ → R} :
     Set.EqOn (ghostPolynomial · x) (ghostPolynomial · y) S ↔ Set.EqOn x y S := by

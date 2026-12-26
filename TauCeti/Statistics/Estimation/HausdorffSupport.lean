@@ -11,44 +11,50 @@ public import Mathlib.Topology.MetricSpace.HausdorffDistance
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi.MissedSet
 import TauCeti.MeasureTheory.Covering.PackingNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimating the support of a standard law in the Hausdorff distance
 
-Let `μ` be a probability measure carried by a set `S` (`μ Sᶜ = 0`; for instance the support of
-`μ`). The law `μ` is `(a, b)`-standard on `S` if `μ (closedBall x r) ≥ min 1 (a r^b)` for every
-`x ∈ S` and `r > 0`. The sample `X₁, …, Xₙ` of `n` independent draws from `μ` estimates `S` by
-the finite set `{X₁, …, Xₙ}`, and this file bounds the Hausdorff distance `hausdorffDist` between
-the two.
+Let $`\mu` be a probability measure carried by a set $`S` ($`\mu S^c = 0`; for instance the support
+of $`\mu`). The law $`\mu` is $`(a, b)`-standard on $`S` if
+$`\mu(\operatorname{closedBall}(x, r)) \ge \min(1, a(r)^b)` for every $`x \in S` and $`r > 0`. The
+sample $`X_1, \ldots, X_n` of $`n` independent draws from $`\mu` estimates $`S` by the finite set
+$`\{X_1, \ldots, X_n\}`, and this file bounds the Hausdorff distance {name}`Metric.hausdorffDist`
+between the two.
 
-The sampling bound: for `ε > 0`,
-`P(d_H({X₁, …, Xₙ}, S) > ε) ≤ max(1, 4^b / (a ε^b)) · exp(-n min(1, a ε^b / 2^b))`.
-For `a > 0`, a maximal `ε/2`-separated subset of `S` has at most `max(1, 4^b / (a ε^b))` points. The
-disjoint balls of radius `ε/4` about them each carry mass at least `min(1, a (ε/4)^b)`. If each
-ball of radius `ε/2` about these points contains a sample point, every point of `S` is within `ε`
-of the sample, and the sample lies in `S` almost surely; a union bound and `(1 - u)^n ≤ e^{-nu}`
-give the bound.
+The sampling bound: for $`\varepsilon > 0`,
+$`P(d_H(\{X_1, \ldots, X_n\}, S) > \varepsilon) \le \max(1, 4^b / (a \varepsilon^b)) \cdot \exp(-n \min(1, a \varepsilon^b / 2^b))`.
+For $`a > 0`, a maximal $`\varepsilon/2`-separated subset of $`S` has at most
+$`\max(1, 4^b / (a \varepsilon^b))` points. The disjoint balls of radius $`\varepsilon/4` about them
+each carry mass at least $`\min(1, a (\varepsilon/4)^b)`. If each ball of radius $`\varepsilon/2`
+about these points contains a sample point, every point of $`S` is within $`\varepsilon` of the
+sample, and the sample lies in $`S` almost surely; a union bound and $`(1 - u)^n \le e^{-nu}` give
+the bound.
 
-For `a > 0` and `b > 0`, there is a constant `C > 0` depending only on `a` and `b` such that
-`E d_H({X₁, …, Xₙ}, S) ≤ C (log n / n)^{1/b}` for every `(a, b)`-standard law and every `n ≥ 2`.
-The expectation is the lower Lebesgue integral, so no measurability of the Hausdorff distance is
-needed. Almost surely the distance is at most `2 a^{-1/b}`, since the balls of radius `a^{-1/b}`
-about the points of `S` have mass `1`; split the expectation at `ε_n` with
-`a ε_n^b / 2^b = (1 + 1/b) log n / n` and apply the sampling bound.
+For $`a > 0` and $`b > 0`, there is a constant $`C > 0` depending only on $`a` and $`b` such that
+$`E\, d_H(\{X_1, \ldots, X_n\}, S) \le C (\log n / n)^{1/b}` for every $`(a, b)`-standard law and
+every $`n \ge 2`. The expectation is the lower Lebesgue integral, so no measurability of the
+Hausdorff distance is needed. Almost surely the distance is at most $`2 a^{-1/b}`, since the balls
+of radius $`a^{-1/b}` about the points of $`S` have mass $`1`; split the expectation at
+$`\varepsilon_n` with $`a \varepsilon_n^b / 2^b = (1 + 1/b) \log n / n` and apply the sampling
+bound.
 
-Neither compactness nor closedness of `S` is used. For `a > 0`, standardness implies that `S` is
-totally bounded. The sampling bound holds for every real `a` and `b` (for `a ≤ 0` the right side
-is at least `1`).
+Neither compactness nor closedness of $`S` is used. For $`a > 0`, standardness implies that $`S` is
+totally bounded. The sampling bound holds for every real $`a` and $`b` (for $`a \le 0` the right
+side is at least $`1`).
 
 ## Main results
 
-* `TauCeti.measure_hausdorffDist_gt_le`: the sampling bound.
-* `TauCeti.lintegral_hausdorffDist_le`: the rate `C (log n / n)^{1/b}`.
+* {forward}`TauCeti.measure_hausdorffDist_gt_le`: the sampling bound.
+* {forward}`TauCeti.lintegral_hausdorffDist_le`: the rate $`C (\log n / n)^{1/b}`.
 
 ## References
 
 * F. Chazal, M. Glisse, C. Labruère and B. Michel, *Convergence rates for persistence diagram
-  estimation in topological data analysis*, J. Mach. Learn. Res. **16** (2015), 3603–3635.
+  estimation in topological data analysis*, J. Mach. Learn. Res. *16* (2015), 3603–3635.
 -/
 
 public section
@@ -64,8 +70,8 @@ variable {E : Type*} [MeasurableSpace E] {μ : Measure E} [IsProbabilityMeasure 
 
 variable [PseudoMetricSpace E] [OpensMeasurableSpace E] {S : Set E} {a b : ℝ}
 
-/-- For a law that is `(a, b)`-standard on `S` with `a > 0` and every `r > 0`, the set `S` has a
-finite `2 r`-net inside `S` with at most `1 / min(1, a r^b)` points. -/
+/-- For a law that is $`(a, b)`-standard on {lean}`S` with $`a > 0` and every $`r > 0`, the set
+{lean}`S` has a finite $`2 r`-net inside {lean}`S` with at most $`1 / \min(1, a r^b)` points. -/
 private theorem exists_finset_net
     (hstd : ∀ x ∈ S, ∀ r > 0, ENNReal.ofReal (min 1 (a * r ^ b)) ≤ μ (closedBall x r))
     (ha : 0 < a) {r : ℝ} (hr : 0 < r) :
@@ -81,7 +87,8 @@ private theorem exists_finset_net
     exact hcard.trans prob_le_one
   · simpa using hcov.subset_iUnion_closedBall hx
 
-/-- The packing count of the sampling bound: `1 / min(1, a (ε/4)^b) = max(1, 4^b / (a ε^b))`. -/
+/-- The packing count of the sampling bound:
+$`1 / \min(1, a (\varepsilon/4)^b) = \max(1, 4^b / (a \varepsilon^b))`. -/
 private theorem one_div_min_one_mul_div_four_rpow (ha : 0 < a) {ε : ℝ} (hε : 0 < ε) :
     1 / min 1 (a * (ε / 4) ^ b) = max 1 (4 ^ b / (a * ε ^ b)) := by
   rw [Real.div_rpow hε.le (by norm_num), ← mul_div_assoc, one_div]
@@ -94,8 +101,9 @@ private theorem one_div_min_one_mul_div_four_rpow (ha : 0 < a) {ε : ℝ} (hε :
     rwa [div_le_one (by positivity)] at h
 
 omit [MeasurableSpace E] [OpensMeasurableSpace E] in
-/-- Outside the null event that some draw leaves `S`, a sample at Hausdorff distance more than
-`ε` from `S` misses the ball of radius `ε / 2` about some point of an `ε / 2`-net of `S`. -/
+/-- Outside the null event that some draw leaves {lean}`S`, a sample at Hausdorff distance more than
+{lean}`ε` from {lean}`S` misses the ball of radius $`\varepsilon / 2` about some point of an
+$`\varepsilon / 2`-net of {lean}`S`. -/
 private theorem setOf_lt_hausdorffDist_subset {T : Finset E} {ε : ℝ} (hε : 0 ≤ ε)
     (hcov : ∀ x ∈ S, ∃ p ∈ T, dist x p ≤ ε / 2) (n : ℕ) :
     {X : Fin n → E | ε < hausdorffDist (range X) S} ⊆
@@ -117,10 +125,11 @@ private theorem setOf_lt_hausdorffDist_subset {T : Finset E} {ε : ℝ} (hε : 0
     rw [mem_closedBall, dist_comm] at hi
     linarith
 
-/-- **The sampling bound** for the Hausdorff estimator of a set `S` carrying a probability measure
-`μ` that is `(a, b)`-standard on `S`: for `ε > 0` and `n` independent draws,
-`P(d_H({X₁, …, Xₙ}, S) > ε) ≤ max(1, 4^b / (a ε^b)) · exp(-n min(1, a ε^b / 2^b))`. No sign
-condition on `a` or `b` is needed. -/
+/-- *The sampling bound* for the Hausdorff estimator of a set {lean}`S` carrying a probability
+measure {lean}`μ` that is $`(a, b)`-standard on {lean}`S`: for $`\varepsilon > 0` and {lean}`n`
+independent draws,
+$`P(d_H(\{X_1, \ldots, X_n\}, S) > \varepsilon) \le \max(1, 4^b / (a \varepsilon^b)) \cdot \exp(-n \min(1, a \varepsilon^b / 2^b))`.
+No sign condition on {lean}`a` or {lean}`b` is needed. -/
 theorem measure_hausdorffDist_gt_le (hμS : μ Sᶜ = 0)
     (hstd : ∀ x ∈ S, ∀ r > 0, ENNReal.ofReal (min 1 (a * r ^ b)) ≤ μ (closedBall x r))
     {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
@@ -162,8 +171,9 @@ theorem measure_hausdorffDist_gt_le (hμS : μ Sᶜ = 0)
         rw [Finset.sum_const, nsmul_eq_mul, ENNReal.ofReal_mul (by positivity)]
         exact mul_le_mul_left (ENNReal.ofReal_natCast _ ▸ ENNReal.ofReal_le_ofReal hcard) _
 
-/-- The real inequality behind the rate: with `a ε^b / 2^b = c t` for `t = log n / n` and
-`c = 1 + 1/b`, the sampling bound gives `ε + D · max(1, 4^b / (a ε^b)) e^{-n c t} ≤ C t^{1/b}`. -/
+/-- The real inequality behind the rate: with $`a \varepsilon^b / 2^b = c t` for $`t = \log n / n`
+and $`c = 1 + 1/b`, the sampling bound gives
+$`\varepsilon + D \cdot \max(1, 4^b / (a \varepsilon^b)) e^{-n c t} \le C t^{1/b}`. -/
 private theorem add_mul_sampling_bound_le {c L D : ℝ} (ha : 0 < a) (hb : 0 < b)
     (hc : c = 1 + b⁻¹) (hD : 0 ≤ D) {n : ℕ} (hn : 2 ≤ n) (hL : L = Real.log n)
     (hct : c * (L / n) ≤ 1) {ε : ℝ} (hε : ε = 2 * (c * (L / n) / a) ^ b⁻¹) :
@@ -218,8 +228,9 @@ private theorem add_mul_sampling_bound_le {c L D : ℝ} (ha : 0 < a) (hb : 0 < b
         exact le_mul_of_one_le_left hy.le hlog
     _ = _ := by rw [htb]; ring
 
-/-- The constant of the rate: `2 (c/a)^{1/b} + D (1 + 2^b / (c log 2)) (log 2)^{-1/b} + D c^{1/b}`
-with `c = 1 + 1/b` and `D = 2 a^{-1/b}`. -/
+/-- The constant of the rate:
+$`2 (c/a)^{1/b} + D (1 + 2^b / (c \log 2)) (\log 2)^{-1/b} + D c^{1/b}` with $`c = 1 + 1/b` and
+$`D = 2 a^{-1/b}`. -/
 private noncomputable def rateConst (a b : ℝ) : ℝ :=
   2 * ((1 + b⁻¹) / a) ^ b⁻¹ + 2 * (a⁻¹) ^ b⁻¹ * (1 + 2 ^ b / ((1 + b⁻¹) * Real.log 2)) *
     (Real.log 2)⁻¹ ^ b⁻¹ + 2 * (a⁻¹) ^ b⁻¹ * (1 + b⁻¹) ^ b⁻¹
@@ -229,9 +240,10 @@ private theorem rateConst_pos (ha : 0 < a) (hb : 0 < b) : 0 < rateConst a b := b
   rw [rateConst]
   positivity
 
-/-- Almost surely the Hausdorff distance of the sample to `S` is at most `2 a^{-1/b}`: the balls
-of radius `a^{-1/b}` about the points of `S` have mass `1`, so almost surely the sample lies in all
-the balls of this radius about the points of a finite `a^{-1/b}`-net of `S`. -/
+/-- Almost surely the Hausdorff distance of the sample to {lean}`S` is at most $`2 a^{-1/b}`: the
+balls of radius $`a^{-1/b}` about the points of {lean}`S` have mass $`1`, so almost surely the
+sample lies in all the balls of this radius about the points of a finite $`a^{-1/b}`-net of
+{lean}`S`. -/
 private theorem ae_hausdorffDist_le
     (hstd : ∀ x ∈ S, ∀ r > 0, ENNReal.ofReal (min 1 (a * r ^ b)) ≤ μ (closedBall x r))
     (ha : 0 < a) (hb : 0 < b) (n : ℕ) :
@@ -258,8 +270,9 @@ private theorem ae_hausdorffDist_le
     refine ⟨X i₀, mem_range_self _, (dist_triangle s p (X i₀)).trans ?_⟩
     linarith [mem_closedBall'.1 (hX i₀ p hp)]
 
-/-- Splitting the expectation at a level `ε > 0`:
-`E d_H ≤ ε + 2 a^{-1/b} · P(d_H > ε)`, with the sampling bound for the probability. -/
+/-- Splitting the expectation at a level $`\varepsilon > 0`:
+$`E d_H \le \varepsilon + 2 a^{-1/b} \cdot P(d_H > \varepsilon)`, with the sampling bound for the
+probability. -/
 private theorem lintegral_hausdorffDist_le_add (hμS : μ Sᶜ = 0)
     (hstd : ∀ x ∈ S, ∀ r > 0, ENNReal.ofReal (min 1 (a * r ^ b)) ≤ μ (closedBall x r))
     (ha : 0 < a) (hb : 0 < b) (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
@@ -285,7 +298,7 @@ private theorem lintegral_hausdorffDist_le_add (hμS : μ Sᶜ = 0)
         exact measure_hausdorffDist_gt_le hμS hstd hε n
     _ = _ := by rw [← ENNReal.ofReal_mul hD0, ← ENNReal.ofReal_add hε.le (by positivity)]
 
-/-- The rate with the explicit constant `rateConst a b`. -/
+/-- The rate with the explicit constant {lean}`rateConst a b`. -/
 private theorem lintegral_hausdorffDist_le_rateConst (hμS : μ Sᶜ = 0)
     (hstd : ∀ x ∈ S, ∀ r > 0, ENNReal.ofReal (min 1 (a * r ^ b)) ≤ μ (closedBall x r))
     (ha : 0 < a) (hb : 0 < b) {n : ℕ} (hn : 2 ≤ n) :
@@ -324,9 +337,11 @@ private theorem lintegral_hausdorffDist_le_rateConst (hμS : μ Sᶜ = 0)
           rw [mul_assoc]
           exact le_mul_of_one_le_right hD0 h1
 
-/-- **The rate of the Hausdorff estimator**: for `a, b > 0` there is `C > 0` with
-`E d_H({X₁, …, Xₙ}, S) ≤ C (log n / n)^{1/b}` for every probability measure carried by a set `S`
-and `(a, b)`-standard on it, and every `n ≥ 2`. The expectation is the lower Lebesgue integral. -/
+/-- *The rate of the Hausdorff estimator*: for $`a, b > 0` there is $`C > 0` with
+$`E\, d_H(\{X_1, \ldots, X_n\}, S) \le C (\log n / n)^{1/b}` for every probability measure carried
+by a set $`S` and $`(a, b)`-standard on it, and every $`n \ge 2`. The expectation is the lower
+Lebesgue integral.
+-/
 theorem lintegral_hausdorffDist_le (ha : 0 < a) (hb : 0 < b) :
     ∃ C > 0, ∀ (E : Type u) [PseudoMetricSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
       (μ : Measure E) [IsProbabilityMeasure μ] (S : Set E), μ Sᶜ = 0 →

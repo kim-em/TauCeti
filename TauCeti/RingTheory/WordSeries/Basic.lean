@@ -10,25 +10,29 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 public import Mathlib.Algebra.Algebra.Defs
 public import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncommutative formal power series on words
 
-`TauCeti.WordSeries ι R` consists of arbitrary coefficient functions on `FreeMonoid ι`.
-Multiplication sums over concatenation factorizations of a word; it never permutes letters.
-The empty word indexes the constant coefficient. Coefficients may lie in a noncommutative
-semiring, and the alphabet need not be finite.
+{forward_lean}`TauCeti.WordSeries ι R` consists of arbitrary coefficient functions on
+{forward_lean}`FreeMonoid ι`. Multiplication sums over concatenation factorizations of a word; it
+never permutes letters. The empty word indexes the constant coefficient. Coefficients may lie in a
+noncommutative semiring, and the alphabet need not be finite.
 
 The coefficient, monomial, constant-series and variable APIs describe the resulting semiring.
 This is the algebra in which joint free cumulant series can retain the order of their inputs.
 No summability or analytic convergence is involved.
 
-The construction of the semiring follows Mathlib's `MvPowerSeries` construction, replacing
+The construction of the semiring follows Mathlib's
+{name (scope := "Mathlib.RingTheory.MvPowerSeries.Basic")}`MvPowerSeries` construction, replacing
 commutative exponent addition by word concatenation and using the finite word antidiagonal.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 16.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 16.
 -/
 
 public section
@@ -37,7 +41,7 @@ noncomputable section
 
 namespace TauCeti
 
-/-- Formal series in noncommuting letters `ι`, with coefficients in `R`.
+/-- Formal series in noncommuting letters {lean}`ι`, with coefficients in {lean}`R`.
 The carrier is exposed so the inherited pointwise additive and module instances remain
 definitionally coherent with the semiring structure. -/
 @[expose] def WordSeries (ι R : Type*) := FreeMonoid ι → R
@@ -56,7 +60,7 @@ instance {S : Type*} [Semiring S] [AddCommMonoid R] [Module S R] :
 instance [Nontrivial R] : Nontrivial (WordSeries ι R) :=
   inferInstanceAs (Nontrivial (FreeMonoid ι → R))
 
-/-- The coefficient of the word `w`. -/
+/-- The coefficient of the word {lean}`w`. -/
 def coeff (w : FreeMonoid ι) (f : WordSeries ι R) : R := f w
 
 /-- Form a series from its word coefficients. -/

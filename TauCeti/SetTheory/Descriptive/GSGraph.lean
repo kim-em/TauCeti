@@ -13,60 +13,72 @@ public import TauCeti.SetTheory.Descriptive.BorelColoring
 public import TauCeti.Topology.Instances.CantorSpace
 import Mathlib.Algebra.Ring.BooleanRing
 import Mathlib.Topology.Baire.LocallyCompactRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The graphs G_S and G₀ on Cantor space
+# The graphs $`G_S` and $`G_0` on Cantor space
 
-For a set `S` of finite binary words, `orientedGS S` joins `s ⌢ false ⌢ x` to
-`s ⌢ true ⌢ x`, for `s ∈ S` and a common infinite tail `x`. Its symmetrization is the
-simple graph `gSGraph S`. Each word contributes a compact set of edges, so both edge
-relations are Fσ and Borel. The endpoints differ at coordinate `s.length`, so
-symmetrization removes no edges.
+For a set $`S` of finite binary words, {forward}`TauCeti.orientedGS` of $`S` joins
+$`s \frown \mathrm{false} \frown x` to $`s \frown \mathrm{true} \frown x`, for $`s \in S` and a
+common infinite tail $`x`. Its symmetrization is the simple graph {forward}`TauCeti.gSGraph` of
+$`S`. Each word contributes a compact set of edges, so both edge relations are Fσ and Borel. The
+endpoints differ at coordinate $`\operatorname{length}(s)`, so symmetrization removes no edges.
 
-`DenseWords S` means that every word extends to a word of `S`; `SparseWords S` means
-that `S` has at most one word of each length. Density is the hypothesis in Miller's
-independence lemma, while sparseness permits a fusion construction to add at most one
-new edge at each level. The explicit `canonicalWords` has both properties, and
-`gZero` is its graph, the Kechris–Solecki–Todorcevic graph G₀.
+{forward}`TauCeti.DenseWords` $`S` means that every word extends to a word of $`S`;
+{forward}`TauCeti.SparseWords` $`S` means that $`S` has at most one word of each length. Density
+is the hypothesis in Miller's independence lemma, while sparseness permits a fusion construction
+to add at most one new edge at each level. The explicit {forward}`TauCeti.canonicalWords` has both
+properties, and {forward}`TauCeti.gZero` is its graph, the Kechris–Solecki–Todorcevic graph G₀.
 
-Miller's independence lemma `exists_mem_orientedGS_of_not_isMeagre` says that for dense `S`
-every non-meagre subset of Cantor space with the Baire property contains an oriented edge.
-Consequently, for dense `S`:
+Miller's independence lemma {forward}`TauCeti.exists_mem_orientedGS_of_not_isMeagre` says that
+for dense $`S` every non-meagre subset of Cantor space with the Baire property contains an
+oriented edge. Consequently, for dense $`S`:
 
-* `isMeagre_of_isIndepSet_gSGraph`: independent sets with the Baire property are meagre;
-* `exists_not_baireMeasurableSet_colorClass`: a coloring of `gSGraph S` by countably many colors
-  has a color class without the Baire property, so `orientedGS S` has no countable Borel
-  coloring (`not_hasCountableBorelColoring_orientedGS`) and `gSGraph S` has no measurable
-  coloring by `ℕ`; and no relation `G` receiving a measurable map that sends the oriented edges
-  of `orientedGS S` to pairs of `G` has a countable Borel coloring
-  (`not_hasCountableBorelColoring_of_orientedGS_hom`);
-* `isMeagre_setOf_comp_of_forall_gSGraph_adj`: if a measurable map `φ` sends the edges of
-  `gSGraph S` to inequivalent pairs of an equivalence relation `E` with measurable classes, then
-  every section `{b | E (φ a) (φ b)}` of the pulled-back relation is meagre.
+* {forward}`TauCeti.isMeagre_of_isIndepSet_gSGraph`: independent sets with the Baire property
+  are meagre;
+* {forward}`TauCeti.exists_not_baireMeasurableSet_colorClass`: a coloring of
+  {forward}`TauCeti.gSGraph` $`S` by countably many colors has a color class without the Baire
+  property, so {forward}`TauCeti.orientedGS` $`S` has no countable Borel coloring
+  ({forward}`TauCeti.not_hasCountableBorelColoring_orientedGS`) and {forward}`TauCeti.gSGraph`
+  $`S` has no measurable coloring by {lean}`ℕ`; and no relation $`G` receiving a measurable map
+  that sends the oriented edges of {forward}`TauCeti.orientedGS` $`S` to pairs of $`G` has a
+  countable Borel coloring
+  ({forward}`TauCeti.not_hasCountableBorelColoring_of_orientedGS_hom`);
+* {forward}`TauCeti.isMeagre_setOf_comp_of_forall_gSGraph_adj`: if a measurable map $`\varphi`
+  sends the edges of {forward}`TauCeti.gSGraph` $`S` to inequivalent pairs of an equivalence
+  relation $`E` with measurable classes, then every section
+  $`\{b \mid E(\varphi(a), \varphi(b))\}` of the pulled-back relation is meagre.
 
 The last statement is what makes pulled-back relations meagre, through the Kuratowski–Ulam
 theorem, in the category proof of Silver's theorem. For the canonical words, G₀ itself has no
-measurable coloring by `ℕ` (`not_exists_measurable_coloring_gZero`).
+measurable coloring by {lean}`ℕ` ({forward}`TauCeti.not_exists_measurable_coloring_gZero`).
 
 Density cannot be dropped. A dense word set has words of infinitely many lengths
-(`DenseWords.infinite_image_length`), and when the words of `S` have only finitely many lengths,
-the parity of the coordinates at those lengths changes along every edge. So `gSGraph S` then has
-a continuous coloring by `Bool` (`exists_continuous_coloring_gSGraph`), and `orientedGS S` has a
-countable Borel coloring (`hasCountableBorelColoring_orientedGS`). For `S = {[]}`, which is
-sparse, this coloring is the first coordinate.
+({forward}`TauCeti.DenseWords.infinite_image_length`), and when the words of $`S` have only
+finitely many lengths, the parity of the coordinates at those lengths changes along every edge.
+So {forward}`TauCeti.gSGraph` $`S` then has a continuous coloring by {lean}`Bool`
+({forward}`TauCeti.exists_continuous_coloring_gSGraph`), and {forward}`TauCeti.orientedGS` $`S`
+has a countable Borel coloring ({forward}`TauCeti.hasCountableBorelColoring_orientedGS`). For
+$`S = \{[\,]\}`, which is sparse, this coloring is the first coordinate.
 
 ## References
 
-* A. S. Kechris, S. Solecki and S. Todorcevic, *Borel chromatic numbers*, Advances in
+* A. S. Kechris, S. Solecki and S. Todorcevic, _Borel chromatic numbers_, Advances in
   Mathematics 141 (1999), 1–44.
-* B. D. Miller, *The graph-theoretic approach to descriptive set theory*, Bulletin of
+* B. D. Miller, _The graph-theoretic approach to descriptive set theory_, Bulletin of
   Symbolic Logic 18 (2012), 554–575.
 
 The word-and-common-tail description also appears in
-`InfinitaryLogic/Descriptive/GSGraph.lean` of `cameronfreer/infinitary-logic`
-(Apache-2.0), checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`.
+[InfinitaryLogic/Descriptive/GSGraph.lean][ilfile] of
+[cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (Apache-2.0),
+checkpoint [518a366cba97b1ae8c4dc64a297a396939bc3e0b][ilcommit].
 Here the oriented relation and Mathlib simple graph are separate, and the canonical
 words have every natural number as a length.
+
+[ilfile]: https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/GSGraph.lean
+[ilcommit]: https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b
 -/
 
 public section
@@ -75,8 +87,8 @@ open Set PiNat
 
 namespace TauCeti
 
-/-- The oriented graph associated to binary words `S`: change the bit just after a word
-of `S` from `false` to `true`, keeping the same tail. -/
+/-- The oriented graph associated to binary words {lean}`S`: change the bit just after a word
+of {lean}`S` from {name}`false` to {name}`true`, keeping the same tail. -/
 def orientedGS (S : Set (List Bool)) : Set ((ℕ → Bool) × (ℕ → Bool)) :=
   {p | ∃ s ∈ S, ∃ x : ℕ → Bool,
     p = (prependWord (s ++ [false]) x, prependWord (s ++ [true]) x)}
@@ -89,7 +101,7 @@ theorem mem_orientedGS_iff : (a, b) ∈ orientedGS S ↔
       a = prependWord (s ++ [false]) x ∧ b = prependWord (s ++ [true]) x := by
   simp [orientedGS, Prod.mk.injEq]
 
-/-- Every word of `S` and every tail give an oriented edge. -/
+/-- Every word of {lean}`S` and every tail give an oriented edge. -/
 theorem prependWord_mem_orientedGS {s : List Bool} (hs : s ∈ S) (x : ℕ → Bool) :
     (prependWord (s ++ [false]) x, prependWord (s ++ [true]) x) ∈ orientedGS S :=
   ⟨s, hs, x, rfl⟩
@@ -101,7 +113,7 @@ theorem ne_of_mem_orientedGS (h : (a, b) ∈ orientedGS S) : a ≠ b := by
   have := congrFun heq s.length
   simp [prependWord_apply_of_lt] at this
 
-/-- An oriented edge is the graph of a coordinate flip restricted to the `false` half
+/-- An oriented edge is the graph of a coordinate flip restricted to the {name}`false` half
 of a word cylinder. -/
 theorem mem_orientedGS_iff_exists_flipAt : (a, b) ∈ orientedGS S ↔
     ∃ s ∈ S, a ∈ wordCylinder (s ++ [false]) ∧ flipAt s.length a = b := by
@@ -126,7 +138,7 @@ theorem orientedGS_empty : orientedGS ∅ = ∅ := by
   ext p
   simp [orientedGS]
 
-/-- The simple graph obtained by forgetting the orientation of `orientedGS S`. -/
+/-- The simple graph obtained by forgetting the orientation of {lean}`orientedGS S`. -/
 def gSGraph (S : Set (List Bool)) : SimpleGraph (ℕ → Bool) :=
   SimpleGraph.fromRel fun a b => (a, b) ∈ orientedGS S
 
@@ -192,7 +204,7 @@ theorem measurableSet_gSGraph (S : Set (List Bool)) :
     MeasurableSet {p : (ℕ → Bool) × (ℕ → Bool) | (gSGraph S).Adj p.1 p.2} := by
   simpa only [compl_compl] using (isGδ_compl_gSGraph S).measurableSet.compl
 
-/-! ## Dense and sparse words -/
+/-! # Dense and sparse words -/
 
 /-- A word set is dense if every word is a prefix of some member. -/
 def DenseWords (S : Set (List Bool)) : Prop :=
@@ -229,14 +241,14 @@ theorem DenseWords.infinite_image_length (h : DenseWords S) : (List.length '' S)
   have := hrs.length_le.trans (hN (mem_image_of_mem _ hs))
   simp at this
 
-/-- Decode the first component of `Nat.unpair n`, then pad the decoded word with `false`
-to length `n`. If decoding fails or the word is too long, use the all-`false` word. -/
+/-- Decode the first component of {lean}`Nat.unpair n`, then pad the decoded word with {name}`false`
+to length {lean}`n`. If decoding fails or the word is too long, use the all-{name}`false` word. -/
 def canonicalWord (n : ℕ) : List Bool :=
   let r := (Encodable.decode (α := List Bool) (Nat.unpair n).1).getD []
   if r.length ≤ n then r ++ List.replicate (n - r.length) false
   else List.replicate n false
 
-/-- The canonical word at stage `n` has length exactly `n`. -/
+/-- The canonical word at stage {lean}`n` has length exactly {lean}`n`. -/
 @[simp]
 theorem length_canonicalWord (n : ℕ) : (canonicalWord n).length = n := by
   simp only [canonicalWord]
@@ -285,7 +297,7 @@ theorem exists_unique_mem_canonicalWords_length (n : ℕ) :
   exact sparseWords_canonicalWords hs.1 (canonicalWord_mem_canonicalWords n)
     (hs.2.trans (length_canonicalWord n).symm)
 
-/-- The unique canonical word of length `n` is `canonicalWord n`. -/
+/-- The unique canonical word of length $`n` is {forward_lean}`canonicalWord n`. -/
 theorem mem_canonicalWords_iff_eq_canonicalWord {s : List Bool} :
     s ∈ canonicalWords ↔ s = canonicalWord s.length := by
   constructor
@@ -303,15 +315,15 @@ theorem gZero_adj_iff : gZero.Adj a b ↔
     (a, b) ∈ orientedGS canonicalWords ∨ (b, a) ∈ orientedGS canonicalWords :=
   gSGraph_adj_iff
 
-/-! ## Miller's independence lemma -/
+/-! # Miller's independence lemma -/
 
 section Independence
 
 variable {A : Set (ℕ → Bool)}
 
-/-- **Miller's independence lemma.** If every word extends to a word of `S`, then every
+/-- *Miller's independence lemma.* If every word extends to a word of {lean}`S`, then every
 non-meagre subset of Cantor space with the Baire property contains both ends of an oriented
-edge of `orientedGS S`. -/
+edge of {lean}`orientedGS S`. -/
 theorem exists_mem_orientedGS_of_not_isMeagre (hS : DenseWords S) (hA : BaireMeasurableSet A)
     (hn : ¬ IsMeagre A) : ∃ a ∈ A, ∃ b ∈ A, (a, b) ∈ orientedGS S := by
   -- `A` differs from an open set `u` by a meagre set, so `u` is nonempty.
@@ -344,24 +356,24 @@ theorem exists_mem_orientedGS_of_not_isMeagre (hS : DenseWords S) (hA : BaireMea
   · by_contra haA
     exact haM.2 ⟨hsu (hf (mem_image_of_mem f ha)), haA⟩
 
-/-- **Miller's independence lemma**, for the simple graph: if `S` is dense, then every
+/-- *Miller's independence lemma*, for the simple graph: if {lean}`S` is dense, then every
 non-meagre subset of Cantor space with the Baire property contains two adjacent points of
-`gSGraph S`. -/
+{lean}`gSGraph S`. -/
 theorem exists_gSGraph_adj_of_not_isMeagre (hS : DenseWords S) (hA : BaireMeasurableSet A)
     (hn : ¬ IsMeagre A) : ∃ a ∈ A, ∃ b ∈ A, (gSGraph S).Adj a b :=
   let ⟨a, ha, b, hb, hab⟩ := exists_mem_orientedGS_of_not_isMeagre hS hA hn
   ⟨a, ha, b, hb, gSGraph_adj_iff.2 (.inl hab)⟩
 
-/-- If `S` is dense, then every independent set of `gSGraph S` with the Baire property is
-meagre. -/
+/-- If {lean}`S` is dense, then every independent set of {lean}`gSGraph S` with the Baire property
+is meagre. -/
 theorem isMeagre_of_isIndepSet_gSGraph (hS : DenseWords S) (hA : BaireMeasurableSet A)
     (hind : (gSGraph S).IsIndepSet A) : IsMeagre A := by
   by_contra hn
   obtain ⟨a, ha, b, hb, hab⟩ := exists_gSGraph_adj_of_not_isMeagre hS hA hn
   exact hind ha hb hab.ne hab
 
-/-- If `S` is dense, then every coloring of `gSGraph S` by countably many colors has a color
-class without the Baire property. -/
+/-- If {lean}`S` is dense, then every coloring of {lean}`gSGraph S` by countably many colors has a
+color class without the Baire property. -/
 theorem exists_not_baireMeasurableSet_colorClass (hS : DenseWords S) {ι : Type*} [Countable ι]
     (c : (gSGraph S).Coloring ι) : ∃ i, ¬ BaireMeasurableSet (c.colorClass i) := by
   by_contra! h
@@ -371,7 +383,8 @@ theorem exists_not_baireMeasurableSet_colorClass (hS : DenseWords S) {ι : Type*
     isMeagre_of_isIndepSet_gSGraph hS (h i) (c.isIndepSet_colorClass i)).mono fun x _ ↦ ?_
   exact mem_iUnion.2 ⟨c x, c.mem_colorClass x⟩
 
-/-- If `S` is dense, then the oriented graph `orientedGS S` has no countable Borel coloring. -/
+/-- If {lean}`S` is dense, then the oriented graph {lean}`orientedGS S` has no countable Borel
+coloring. -/
 theorem not_hasCountableBorelColoring_orientedGS (hS : DenseWords S) :
     ¬ SetRel.HasCountableBorelColoring (orientedGS S) := by
   intro h
@@ -382,32 +395,33 @@ theorem not_hasCountableBorelColoring_orientedGS (hS : DenseWords S) :
   -- The color class `c'.colorClass n` is `{x | c x = n}`, which is the preimage `c ⁻¹' {n}`.
   exact hn (hc (measurableSet_singleton n)).baireMeasurableSet
 
-/-- If every word extends to a word of `S` and a measurable map of Cantor space sends every
-oriented edge of `orientedGS S` to a pair of `G`, then `G` has no countable Borel coloring. This
-is the exclusivity half of the G₀ dichotomy. -/
+/-- If every word extends to a word of {lean}`S` and a measurable map of Cantor space sends every
+oriented edge of {lean}`orientedGS S` to a pair of {lean}`G`, then {lean}`G` has no countable Borel
+coloring. This is the exclusivity half of the G₀ dichotomy. -/
 theorem not_hasCountableBorelColoring_of_orientedGS_hom {X : Type*} [MeasurableSpace X]
     {G : SetRel X X} (hS : DenseWords S) {φ : (ℕ → Bool) → X} (hφ : Measurable φ)
     (hφG : ∀ ⦃y z⦄, (y, z) ∈ orientedGS S → (φ y, φ z) ∈ G) :
     ¬ G.HasCountableBorelColoring := fun h ↦
   not_hasCountableBorelColoring_orientedGS hS ((h.preimage hφ).mono fun _ hp ↦ hφG hp)
 
-/-- If `S` is dense, then `gSGraph S` has no measurable coloring by `ℕ`. -/
+/-- If {lean}`S` is dense, then {lean}`gSGraph S` has no measurable coloring by $`\mathbb{N}`. -/
 theorem not_exists_measurable_coloring_gSGraph (hS : DenseWords S) :
     ¬ ∃ c : (gSGraph S).Coloring ℕ, Measurable c := fun h ↦
   not_hasCountableBorelColoring_orientedGS hS <|
     ((SimpleGraph.hasCountableBorelColoring_adj_iff _).2 h).mono fun _ hp ↦
       gSGraph_adj_iff.2 (.inl hp)
 
-/-- If `S` is dense and no edge of `gSGraph S` joins two `E`-equivalent points, then every
-class of `E` with the Baire property is meagre. -/
+/-- If {lean}`S` is dense and no edge of {lean}`gSGraph S` joins two {lean}`E`-equivalent points,
+then every class of {lean}`E` with the Baire property is meagre. -/
 theorem isMeagre_setOf_of_forall_gSGraph_adj (hS : DenseWords S) {E : Setoid (ℕ → Bool)}
     (hE : ∀ ⦃a b⦄, (gSGraph S).Adj a b → ¬ E a b) {a : ℕ → Bool}
     (ha : BaireMeasurableSet {b | E a b}) : IsMeagre {b | E a b} :=
   isMeagre_of_isIndepSet_gSGraph hS ha fun _ hb _ hc _ hbc ↦ hE hbc (E.trans (E.symm hb) hc)
 
-/-- Let `E` be an equivalence relation with measurable classes and `φ` a measurable map from
-Cantor space sending the edges of `gSGraph S` to `E`-inequivalent pairs. If `S` is dense, then
-every section `{b | E (φ a) (φ b)}` of the pulled-back relation is meagre. -/
+/-- Let {lean}`E` be an equivalence relation with measurable classes and {lean}`φ` a measurable map
+from Cantor space sending the edges of {lean}`gSGraph S` to {lean}`E`-inequivalent pairs. If
+{lean}`S` is dense, then every section {lean}`{b | E (φ a) (φ b)}` of the pulled-back relation is
+meagre. -/
 theorem isMeagre_setOf_comp_of_forall_gSGraph_adj (hS : DenseWords S) {X : Type*}
     [MeasurableSpace X] {E : Setoid X} (hE : ∀ x, MeasurableSet {y | E x y})
     {φ : (ℕ → Bool) → X} (hφ : Measurable φ)
@@ -416,17 +430,17 @@ theorem isMeagre_setOf_comp_of_forall_gSGraph_adj (hS : DenseWords S) {X : Type*
   isMeagre_of_isIndepSet_gSGraph hS (hφ (hE (φ a))).baireMeasurableSet
     fun _ hb _ hc _ hbc ↦ hφE hbc (E.trans (E.symm hb) hc)
 
-/-- The Kechris–Solecki–Todorcevic graph G₀ has no measurable coloring by `ℕ`. -/
+/-- The Kechris–Solecki–Todorcevic graph G₀ has no measurable coloring by $`\mathbb{N}`. -/
 theorem not_exists_measurable_coloring_gZero : ¬ ∃ c : gZero.Coloring ℕ, Measurable c :=
   not_exists_measurable_coloring_gSGraph denseWords_canonicalWords
 
 end Independence
 
-/-! ## Word sets with finitely many lengths -/
+/-! # Word sets with finitely many lengths -/
 
-/-- If the words of `S` have only finitely many lengths, then `gSGraph S` has a continuous
-coloring by `Bool`: the parity of the coordinates at those lengths. In particular, `gSGraph S` is
-two-colorable, although `S` may be sparse. -/
+/-- If the words of {lean}`S` have only finitely many lengths, then {lean}`gSGraph S` has a
+continuous coloring by {name}`Bool`: the parity of the coordinates at those lengths. In particular,
+{lean}`gSGraph S` is two-colorable, although {lean}`S` may be sparse. -/
 theorem exists_continuous_coloring_gSGraph (hS : (List.length '' S).Finite) :
     ∃ c : (gSGraph S).Coloring Bool, Continuous c := by
   set L := hS.toFinset
@@ -441,10 +455,10 @@ theorem exists_continuous_coloring_gSGraph (hS : (List.length '' S).Finite) :
     continuous_finsetSum _ fun n _ ↦ continuous_apply n⟩
   exact (gSGraph_adj_iff.1 hab).elim hedge fun h ↦ (hedge h).symm
 
-/-- If the words of `S` have only finitely many lengths, then the oriented graph `orientedGS S`
-has a countable Borel coloring. Since `{[]}` is such a word set and is sparse, the density
-hypothesis of `not_hasCountableBorelColoring_orientedGS` cannot be dropped, even for sparse word
-sets. -/
+/-- If the words of {lean}`S` have only finitely many lengths, then the oriented graph
+{lean}`orientedGS S` has a countable Borel coloring. Since {lean}`({[]} : Set (List Bool))` is such
+a word set and is sparse, the density hypothesis of {name}`not_hasCountableBorelColoring_orientedGS`
+cannot be dropped, even for sparse word sets. -/
 theorem hasCountableBorelColoring_orientedGS (hS : (List.length '' S).Finite) :
     SetRel.HasCountableBorelColoring (orientedGS S) := by
   obtain ⟨c, hc⟩ := exists_continuous_coloring_gSGraph hS

@@ -11,81 +11,85 @@ import TauCeti.Analysis.Normed.Group.Real
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.Average.WeightedMean
 import TauCeti.Statistics.Experiments.Location
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pitman estimator of location
 
-Let `x = (xᵢ)_{i ∈ ι}` be a sample, indexed by a finite type `ι`, from the location family with
-density `f(· - θ)`. An estimator `δ : ℝ^ι → ℝ` is *location equivariant*
-(`TauCeti.IsLocationEquivariant`) if `δ (x + a·1) = δ x + a` for every shift `a`. The
-**Pitman estimator** is
+Let $`x = (x_i)_{i \in \iota}` be a sample, indexed by a finite type $`\iota`, from the location
+family with density $`f(\cdot - \theta)`. An estimator $`\delta : \mathbb{R}^{\iota} \to \mathbb{R}`
+is _location equivariant_ ({name}`TauCeti.IsLocationEquivariant`) if
+$`\delta (x + a\cdot1) = \delta x + a` for every shift $`a`. The *Pitman estimator* is
 
-`pitmanEstimator f x = ∫ u ∏ f(xᵢ - u) du / ∫ ∏ f(xᵢ - u) du`.
+$`\operatorname{pitmanEstimator}(f, x) = \int u \prod_i f(x_i - u)\,du \Big/ \int \prod_i f(x_i - u)\,du`.
 
 The samples at which both integrals exist and the denominator is positive form the
-translation-invariant set `pitmanGoodSet f`, which is measurable when `f` is a.e. measurable.
-For a density `f`, at a sample in the good set the
-Pitman estimator is the posterior mean of `θ` under the improper uniform prior, and on the good
-set it is equivariant. Outside the good set the posterior mean does not exist and the definition
-still returns a real number (the junk value of a division or of a non-integrable integral).
+translation-invariant set {forward}`TauCeti.pitmanGoodSet` $`f`, which is measurable when $`f` is
+a.e. measurable. For a density $`f`, at a sample in the good set the Pitman estimator is the
+posterior mean of $`\theta` under the improper uniform prior, and on the good set it is equivariant.
+Outside the good set the posterior mean does not exist and the definition still returns a real
+number (the junk value of a division or of a non-integrable integral).
 
-The main theorem compares squared-error risks at `θ = 0`, where the sample has law `Pⁿ` for the
-law `P` with density `f`: the risk of the Pitman estimator is at most that of every
-square-integrable location-equivariant estimator, and the Pitman estimator is square integrable
-as soon as one such competitor exists. This comparison is proved only at `θ = 0`. The Pitman
-estimator itself need not be equivariant: it is equivariant on the good set. When the good set
-has full `Pⁿ`-measure, it has full measure under every shifted law as well (it is invariant under
+The main theorem compares squared-error risks at $`\theta = 0`, where the sample has law $`P^n` for
+the law $`P` with density $`f`: the risk of the Pitman estimator is at most that of every
+square-integrable location-equivariant estimator, and the Pitman estimator is square integrable as
+soon as one such competitor exists. This comparison is proved only at $`\theta = 0`. The Pitman
+estimator itself need not be equivariant: it is equivariant on the good set. When the good set has
+full $`P^n`-measure, it has full measure under every shifted law as well (it is invariant under
 diagonal translations), so the Pitman estimator is almost surely equivariant, its risk does not
-depend on `θ`, and the comparison then holds at every `θ`, since the risks of the equivariant
-competitors do not depend on `θ` either. The proof decomposes Lebesgue measure on `ℝ^ι` along
-the diagonal lines `u ↦ z - u·1`. On each line an equivariant estimator is
-`u ↦ c - u` for a constant `c`, and its contribution to the risk is the weighted quadratic
-`∫⁻ (c - u)² ∏ f(zᵢ - u) du`. On a line through a sample of the good set, this is minimal at the
-weighted mean, which is the value of the Pitman estimator; on the other lines the Pitman
-estimator vanishes, so its contribution at `θ = 0` is zero.
+depend on $`\theta`, and the comparison then holds at every $`\theta`, since the risks of the
+equivariant competitors do not depend on $`\theta` either. The proof decomposes Lebesgue measure on
+$`\mathbb{R}^{\iota}` along the diagonal lines $`u \mapsto z - u\cdot1`. On each line an equivariant
+estimator is $`u \mapsto c - u` for a constant $`c`, and its contribution to the risk is the
+weighted quadratic $`\int^{-} (c - u)^2 \prod_i f(z_i - u)\,du`. On a line through a sample of the
+good set, this is minimal at the weighted mean, which is the value of the Pitman estimator; on the
+other lines the Pitman estimator vanishes, so its contribution at $`\theta = 0` is zero.
 
 ## Main definitions
 
-* `TauCeti.pitmanEstimator f`: the Pitman estimator for the density `f`.
-* `TauCeti.pitmanGoodSet f`: the samples at which the Pitman estimator is well defined.
+* {forward}`TauCeti.pitmanEstimator` $`f`: the Pitman estimator for the density $`f`.
+* {forward}`TauCeti.pitmanGoodSet` $`f`: the samples at which the Pitman estimator is well defined.
 
 ## Main results
 
-* `TauCeti.measurableSet_pitmanGoodSet`, `TauCeti.measurable_pitmanEstimator`: for an a.e.
-  measurable `f`, the good set is measurable and the Pitman estimator is measurable on all of
-  `ℝ^ι`.
-* `TauCeti.add_const_mem_pitmanGoodSet_iff`, `TauCeti.pitmanEstimator_add_const`: with no
-  measurability hypothesis, the good set is invariant under diagonal translations and the Pitman
-  estimator is equivariant on it; `TauCeti.sub_const_mem_pitmanGoodSet_iff` and
-  `TauCeti.pitmanEstimator_sub_const` are the subtraction forms.
-* `TauCeti.ae_pitmanEstimator_add_const`: when the good set has full measure, the Pitman
+* {forward}`TauCeti.measurableSet_pitmanGoodSet`, {forward}`TauCeti.measurable_pitmanEstimator`: for
+  an a.e. measurable $`f`, the good set is measurable and the Pitman estimator is measurable on all
+  of $`\mathbb{R}^{\iota}`.
+* {forward}`TauCeti.add_const_mem_pitmanGoodSet_iff`, {forward}`TauCeti.pitmanEstimator_add_const`:
+  with no measurability hypothesis, the good set is invariant under diagonal translations and the
+  Pitman estimator is equivariant on it; {forward}`TauCeti.sub_const_mem_pitmanGoodSet_iff` and
+  {forward}`TauCeti.pitmanEstimator_sub_const` are the subtraction forms.
+* {forward}`TauCeti.ae_pitmanEstimator_add_const`: when the good set has full measure, the Pitman
   estimator is almost surely equivariant.
-* `TauCeti.pitmanEstimator_congr_ae`, `TauCeti.pitmanGoodSet_congr_ae`: both depend on the
-  density only up to a Lebesgue-null set.
-* `TauCeti.pitmanEstimator_risk_zero_le_of_equivariant`: given a square-integrable
-  location-equivariant estimator `δ`, the Pitman estimator is square integrable and its
-  squared-error risk at `θ = 0` is at most that of `δ`.
+* {forward}`TauCeti.pitmanEstimator_congr_ae`, {forward}`TauCeti.pitmanGoodSet_congr_ae`: both
+  depend on the density only up to a Lebesgue-null set.
+* {forward}`TauCeti.pitmanEstimator_risk_zero_le_of_equivariant`: given a square-integrable
+  location-equivariant estimator $`\delta`, the Pitman estimator is square integrable and its
+  squared-error risk at $`\theta = 0` is at most that of $`\delta`.
 
 ## Implementation notes
 
 The density is nonnegative only almost everywhere, so its likelihood on each diagonal line is
-nonnegative at almost every location (`TauCeti.prod_apply_sub_ae_nonneg`), which is all that the
-comparison on one line uses.
+nonnegative at almost every location ({name}`TauCeti.prod_apply_sub_ae_nonneg`), which is all that
+the comparison on one line uses.
 
 The optimality theorem does not assume that the good set has full measure. Off the good set of an
-a.e. nonnegative density the Pitman estimator takes the value `0`
-(`TauCeti.pitmanEstimator_eq_zero_of_notMem`): either the numerator is the junk value `0` of a
-non-integrable integral, or the denominator is `0`, as the junk value of a non-integrable integral
-or as a vanishing integral. Since `0` is the true location, such samples add nothing to the risk
-at `θ = 0`.
+a.e. nonnegative density the Pitman estimator takes the value $`0`
+({forward}`TauCeti.pitmanEstimator_eq_zero_of_notMem`): either the numerator is the junk value $`0`
+of a non-integrable integral, or the denominator is $`0`, as the junk value of a non-integrable
+integral or as a vanishing integral. Since $`0` is the true location, such samples add nothing to
+the risk at $`\theta = 0`.
 
-The proofs are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Inference/Families.lean`.
+The proofs are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file
+[CKSD/Inference/Families.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/Families.lean).
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Theorem 6.10.
-* T. S. Ferguson, *Mathematical Statistics: A Decision Theoretic Approach*, Academic Press
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Theorem 6.10.
+* T. S. Ferguson, _Mathematical Statistics: A Decision Theoretic Approach_, Academic Press
   (1967), Section 4.7.
 -/
 
@@ -102,27 +106,28 @@ variable {ι : Type*}
 
 variable [Fintype ι]
 
-/-- The **Pitman estimator** of location for the density `f`: the ratio
-`(∫ u ∏ i, f (x i - u) du) / ∫ ∏ i, f (x i - u) du`. On `TauCeti.pitmanGoodSet f` it is the mean
-of `u` weighted by the likelihood `∏ i, f (x i - u)`, that is, the posterior mean under the
-improper uniform prior; off that set it is still a real number, given by Lean's conventions for
-non-integrable integrals and division by zero, but not a posterior mean. -/
+/-- The *Pitman estimator* of location for the density {lean}`f`: the ratio
+$`\left(\int u \prod_i f(x_i - u)\,du\right) \Big/ \int \prod_i f(x_i - u)\,du`. On
+{forward}`TauCeti.pitmanGoodSet` $`f` it is the mean of $`u` weighted by the likelihood
+{lean}`fun u : ℝ ↦ ∏ i, f (x i - u)`, that is, the posterior mean under the improper uniform prior;
+off that set it is still a real number, given by Lean's conventions for non-integrable integrals and
+division by zero, but not a posterior mean. -/
 def pitmanEstimator (f : ℝ → ℝ) (x : ι → ℝ) : ℝ :=
   (∫ u, u * ∏ i, f (x i - u)) / ∫ u, ∏ i, f (x i - u)
 
-/-- Unfolding `TauCeti.pitmanEstimator`. -/
+/-- Unfolding {name}`TauCeti.pitmanEstimator`. -/
 theorem pitmanEstimator_def (f : ℝ → ℝ) (x : ι → ℝ) :
     pitmanEstimator f x = (∫ u, u * ∏ i, f (x i - u)) / ∫ u, ∏ i, f (x i - u) := by
   rw [pitmanEstimator]
 
 /-- The samples at which the Pitman estimator is well defined: the likelihood
-`u ↦ ∏ i, f (x i - u)` and the first-moment integrand `u ↦ u * ∏ i, f (x i - u)` are
+$`u \mapsto \prod_i f(x_i - u)` and the first-moment integrand $`u \mapsto u \prod_i f(x_i - u)` are
 integrable, and the integral of the likelihood is positive. -/
 def pitmanGoodSet (f : ℝ → ℝ) : Set (ι → ℝ) :=
   {x | Integrable (fun u ↦ u * ∏ i, f (x i - u)) ∧ Integrable (fun u ↦ ∏ i, f (x i - u)) ∧
     0 < ∫ u, ∏ i, f (x i - u)}
 
-/-- Membership in `TauCeti.pitmanGoodSet`. -/
+/-- Membership in {name}`TauCeti.pitmanGoodSet`. -/
 theorem mem_pitmanGoodSet {f : ℝ → ℝ} {x : ι → ℝ} :
     x ∈ pitmanGoodSet f ↔ Integrable (fun u ↦ u * ∏ i, f (x i - u)) ∧
       Integrable (fun u ↦ ∏ i, f (x i - u)) ∧ 0 < ∫ u, ∏ i, f (x i - u) :=
@@ -210,15 +215,16 @@ theorem pitmanEstimator_sub_const {x : ι → ℝ} (hx : x ∈ pitmanGoodSet f) 
   simpa only [← sub_eq_add_neg] using pitmanEstimator_add_const hx (-a)
 
 /-- If almost every sample lies in the good set, the Pitman estimator is almost surely location
-equivariant: almost every sample `x` satisfies `δ (x + a·1) = δ x + a` for every shift `a`. -/
+equivariant: almost every sample $`x` satisfies $`\delta (x + a\cdot1) = \delta x + a` for every
+shift $`a`. -/
 theorem ae_pitmanEstimator_add_const {μ : Measure (ι → ℝ)}
     (h : ∀ᵐ x ∂μ, x ∈ pitmanGoodSet f) :
     ∀ᵐ x ∂μ, ∀ a, pitmanEstimator f (fun i ↦ x i + a) = pitmanEstimator f x + a :=
   h.mono fun _ hx ↦ pitmanEstimator_add_const hx
 
-/-- Off the good set of an a.e. nonnegative `f` the Pitman estimator takes the junk value `0`:
-one of its two integrals is the junk value `0` of a non-integrable function, or the denominator
-is `0`. -/
+/-- Off the good set of an a.e. nonnegative {lean}`f` the Pitman estimator takes the junk value
+$`0`: one of its two integrals is the junk value $`0` of a non-integrable function, or the
+denominator is $`0`. -/
 @[simp]
 theorem pitmanEstimator_eq_zero_of_notMem (hf0 : 0 ≤ᵐ[volume] f) {x : ι → ℝ}
     (hx : x ∉ pitmanGoodSet f) : pitmanEstimator f x = 0 := by
@@ -229,9 +235,9 @@ theorem pitmanEstimator_eq_zero_of_notMem (hf0 : 0 ≤ᵐ[volume] f) {x : ι →
   · rw [integral_undef hl, div_zero]
   · rw [le_antisymm hpos (integral_nonneg_of_ae (prod_apply_sub_ae_nonneg hf0 x)), div_zero]
 
-/-- For a density `f` of `P`, the lower integral of `g²` against `Pⁿ` is the integral of the
-likelihood-weighted `g²`, decomposed along the diagonal lines: the squared-loss case of
-`TauCeti.HasDensity.lintegral_pi_eq_lintegral_indicator_mul_lintegral_sub_const`. -/
+/-- For a density {lean}`f` of {lean}`P`, the lower integral of $`g^2` against $`P^n` is the
+integral of the likelihood-weighted $`g^2`, decomposed along the diagonal lines: the squared-loss
+case of {name}`TauCeti.HasDensity.lintegral_pi_eq_lintegral_indicator_mul_lintegral_sub_const`. -/
 private theorem lintegral_ofReal_sq_pi_eq {P : Measure ℝ} (i₀ : ι)
     (hf : HasDensity P volume f) {g : (ι → ℝ) → ℝ}
     (hg : AEMeasurable g (Measure.pi fun _ : ι ↦ P)) :
@@ -246,7 +252,7 @@ private theorem lintegral_ofReal_sq_pi_eq {P : Measure ℝ} (i₀ : ι)
   rw [ENNReal.ofReal_mul (sq_nonneg _), mul_comm]
 
 /-- On each diagonal line, the likelihood-weighted squared error of the Pitman estimator of an
-a.e. nonnegative `f` is at most that of any location-equivariant `δ`. -/
+a.e. nonnegative {lean}`f` is at most that of any location-equivariant {lean}`δ`. -/
 private theorem lintegral_ofReal_pitmanEstimator_sq_mul_le (hf0 : 0 ≤ᵐ[volume] f)
     {δ : (ι → ℝ) → ℝ} (heq : IsLocationEquivariant δ) (z : ι → ℝ) :
     ∫⁻ u : ℝ, ENNReal.ofReal (pitmanEstimator f (fun i ↦ z i - u) ^ 2 * ∏ i, f (z i - u)) ≤
@@ -259,7 +265,7 @@ private theorem lintegral_ofReal_pitmanEstimator_sq_mul_le (hf0 : 0 ≤ᵐ[volum
       pitmanEstimator_eq_zero_of_notMem hf0 (by simpa using hz)
     simp [hpit]
 
-/-- The lower integral of the squared error of the Pitman estimator under `Pⁿ` is at most that of
+/-- The lower integral of the squared error of the Pitman estimator under $`P^n` is at most that of
 every a.e. measurable location-equivariant estimator. -/
 private theorem lintegral_ofReal_pitmanEstimator_sq_le {P : Measure ℝ}
     (hf : HasDensity P volume f) {δ : (ι → ℝ) → ℝ}
@@ -273,9 +279,10 @@ private theorem lintegral_ofReal_pitmanEstimator_sq_le {P : Measure ℝ}
   exact lintegral_mono fun z ↦
     mul_le_mul_right (lintegral_ofReal_pitmanEstimator_sq_mul_le hf.ae_nonneg heq z) _
 
-/-- **Optimality of the Pitman estimator.** Let `f` be a density of `P`. If `δ` is a
-square-integrable location-equivariant estimator under `Pⁿ`, then the Pitman estimator is square
-integrable under `Pⁿ`, and its squared-error risk at `θ = 0` is at most that of `δ`. -/
+/-- *Optimality of the Pitman estimator.* Let {lean}`f` be a density of {lean}`P`. If {lean}`δ` is a
+square-integrable location-equivariant estimator under $`P^n`, then the Pitman estimator is square
+integrable under $`P^n`, and its squared-error risk at $`\theta = 0` is at most that of {lean}`δ`.
+-/
 theorem pitmanEstimator_risk_zero_le_of_equivariant (P : Measure ℝ) (f : ℝ → ℝ)
     (hf : HasDensity P volume f) (δ : (ι → ℝ) → ℝ) (heq : IsLocationEquivariant δ)
     (h2 : MemLp δ 2 (Measure.pi fun _ : ι ↦ P)) :

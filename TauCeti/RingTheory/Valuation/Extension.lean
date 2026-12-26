@@ -17,12 +17,15 @@ import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Valuation.Ideal.Map
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of valuation domains
 
-An *extension* of a valuation domain `V` is an injective local homomorphism `e : V →+* W` into a
-valuation domain `W`. Such extensions are the enlargements of test rings allowed in the
+An _extension_ of a valuation domain $`V` is an injective local homomorphism $`e \colon V \to W`
+into a valuation domain $`W`. Such extensions are the enlargements of test rings allowed in the
 valuative lifting conditions defining v-covers and arc-covers. This file proves two facts about
 them.
 
@@ -30,33 +33,35 @@ First, an injective local homomorphism from a valuation domain to a local domain
 flat: over a valuation domain torsion-free modules are flat, and a flat local homomorphism of
 local rings is faithfully flat.
 
-Second, extensions of valuation domains of rank at most one can be cut down to rank at most one.
-If `V` is a domain of Krull dimension at most one and `e : V →+* W` is an injective local
-homomorphism to a local ring, then there is a homomorphism `g : W →+* W'` to a valuation domain
-`W'` of Krull dimension at most one such that `g ∘ e` is again injective and local. One may first
-replace `W` by a valuation domain dominating a prime of `W` over `0` and the maximal ideal of `W`.
-When `V` is a field one takes for `W'` the residue field of `W`. Otherwise fix a nonzero nonunit
-`t` of `V`, let `q` be the largest ideal of `W` meeting the image of `V` only in zero, and let `r`
-be the radical of `t (W ⧸ q)`; then `W' = (W ⧸ q)_r`, whose spectrum is the interval between `q`
-and `r` in `Spec W`. Every nonzero prime of `W ⧸ q` meets `V` in a nonzero prime, hence in the
-maximal ideal of `V`, and so contains `r`. Thus `W'` has only the two primes `0` and `r W'`.
+Second, extensions of valuation domains of rank at most one can be cut down to rank at most one. If
+$`V` is a domain of Krull dimension at most one and $`e \colon V \to W` is an injective local
+homomorphism to a local ring, then there is a homomorphism $`g \colon W \to W'` to a valuation
+domain $`W'` of Krull dimension at most one such that $`g \circ e` is again injective and local. One
+may first replace $`W` by a valuation domain dominating a prime of $`W` over $`0` and the maximal
+ideal of $`W`. When $`V` is a field one takes for $`W'` the residue field of $`W`. Otherwise fix a
+nonzero nonunit $`t` of $`V`, let $`q` be the largest ideal of $`W` meeting the image of $`V` only
+in zero, and let $`r` be the radical of $`t (W / q)`; then $`W' = (W / q)_r`, whose spectrum is the
+interval between $`q` and $`r` in $`\operatorname{Spec} W`. Every nonzero prime of $`W / q` meets
+$`V` in a nonzero prime, hence in the maximal ideal of $`V`, and so contains $`r`. Thus $`W'` has
+only the two primes $`0` and $`r W'`.
 
 The second fact shows that every v-cover is an arc-cover; the first shows that over a valuation
 domain of rank at most one every arc-cover is a v-cover.
 
 ## Main results
 
-* `RingHom.FaithfullyFlat.of_injective_of_isLocalHom`: an injective local homomorphism from a
-  valuation domain to a local domain is faithfully flat.
-* `RingHom.FaithfullyFlat.kerLift_of_isLocalHom`: a local homomorphism from a valuation domain
-  to a local domain is faithfully flat modulo its kernel.
-* `RingHom.exists_krullDimLE_one_injective_isLocalHom_comp`: an injective local homomorphism from
-  a domain of Krull dimension at most one to a local ring is followed by a homomorphism to a
-  valuation domain of rank at most one whose composite with it is again injective and local.
+* {forward}`RingHom.FaithfullyFlat.of_injective_of_isLocalHom`: an injective local homomorphism from
+  a valuation domain to a local domain is faithfully flat.
+* {forward}`RingHom.FaithfullyFlat.kerLift_of_isLocalHom`: a local homomorphism from a valuation
+  domain to a local domain is faithfully flat modulo its kernel.
+* {forward}`RingHom.exists_krullDimLE_one_injective_isLocalHom_comp`: an injective local
+  homomorphism from a domain of Krull dimension at most one to a local ring is followed by a
+  homomorphism to a valuation domain of rank at most one whose composite with it is again injective
+  and local.
 
 ## References
 
-* B. Bhatt and A. Mathew, *The arc-topology*, Forum Math. Pi 9 (2021), proof of
+* B. Bhatt and A. Mathew, _The arc-topology_, Forum Math. Pi 9 (2021), proof of
   Proposition 2.1.
 * [Stacks Project, Tag 0539](https://stacks.math.columbia.edu/tag/0539) (torsion-free modules
   over valuation rings are flat).
@@ -79,8 +84,8 @@ theorem FaithfullyFlat.of_injective_of_isLocalHom {V W : Type*} [CommRing V] [Is
   have : Module.Flat V W := Module.Flat.of_algebraMap_injective_of_isBezout he
   exact Module.FaithfullyFlat.of_flat_of_isLocalHom
 
-/-- A local homomorphism `f` from a valuation domain to a local domain is faithfully flat
-modulo its kernel: `f.kerLift : V ⧸ ker f →+* W` is faithfully flat. -/
+/-- A local homomorphism {lean}`f` from a valuation domain to a local domain is faithfully flat
+modulo its kernel: {lean}`f.kerLift : V ⧸ ker f →+* W` is faithfully flat. -/
 theorem FaithfullyFlat.kerLift_of_isLocalHom {V W : Type*} [CommRing V] [IsDomain V]
     [ValuationRing V] [CommRing W] [IsDomain W] [IsLocalRing W] (f : V →+* W) [IsLocalHom f] :
     f.kerLift.FaithfullyFlat := by
@@ -94,8 +99,8 @@ theorem FaithfullyFlat.kerLift_of_isLocalHom {V W : Type*} [CommRing V] [IsDomai
     exact (isUnit_of_map_unit f x hx).map _⟩
   exact of_injective_of_isLocalHom f.kerLift_injective
 
-/-- The case of `RingHom.exists_krullDimLE_one_injective_isLocalHom_comp` in which `V` is a
-field: the residue field of `W` is a valuation domain of rank zero. -/
+/-- The case of {forward}`RingHom.exists_krullDimLE_one_injective_isLocalHom_comp` in which
+{lean}`V` is a field: the residue field of {lean}`W` is a valuation domain of rank zero. -/
 private theorem exists_krullDimLE_one_injective_isLocalHom_comp_of_forall_isUnit {V : Type*}
     [CommRing V] {W : Type u} [CommRing W] [IsLocalRing W] (e : V →+* W)
     (hV : ∀ t : V, t ≠ 0 → IsUnit t) :
@@ -110,9 +115,10 @@ private theorem exists_krullDimLE_one_injective_isLocalHom_comp_of_forall_isUnit
     · simp [h0] at hx
     · exact hV x h0
 
-/-- The case of `RingHom.exists_krullDimLE_one_injective_isLocalHom_comp` in which `V` has a
-nonzero nonunit `t`: the valuation domain `W'` is the localization of `W ⧸ q` at the radical of
-the ideal generated by `t`, where `q` is the largest ideal of `W` meeting `V` only in zero. -/
+/-- The case of {forward}`RingHom.exists_krullDimLE_one_injective_isLocalHom_comp` in which
+{lean}`V` has a nonzero nonunit {lean}`t`: the valuation domain $`W'` is the localization of
+$`W / q` at the radical of the ideal generated by {lean}`t`, where $`q` is the largest ideal of
+{lean}`W` meeting {lean}`V` only in zero. -/
 private theorem exists_krullDimLE_one_injective_isLocalHom_comp_of_ne_zero {V : Type*}
     [CommRing V] [IsDomain V] [IsLocalRing V] [Ring.KrullDimLE 1 V] {W : Type u} [CommRing W]
     [IsDomain W] [ValuationRing W] (e : V →+* W) (he : Function.Injective e) [IsLocalHom e]
@@ -168,10 +174,10 @@ private theorem exists_krullDimLE_one_injective_isLocalHom_comp_of_ne_zero {V : 
   exact (IsLocalization.AtPrime.isUnit_to_map_iff W' r (e₁ x)).mp hx
     (hr.ge ((mem_maximalIdeal x).mpr hxu))
 
-/-- Let `e : V →+* W` be an injective local homomorphism from a domain `V` of Krull dimension at
-most one, such as a valuation domain of rank at most one, to a local ring `W`. Then there is a
-homomorphism `g : W →+* W'` to a valuation domain of Krull dimension at most one such that
-`g ∘ e` is again injective and local. -/
+/-- Let {lean}`e : V →+* W` be an injective local homomorphism from a domain {lean}`V` of Krull
+dimension at most one, such as a valuation domain of rank at most one, to a local ring {lean}`W`.
+Then there is a homomorphism $`g \colon W \to W'` to a valuation domain of Krull dimension at most
+one such that $`g \circ e` is again injective and local. -/
 theorem exists_krullDimLE_one_injective_isLocalHom_comp {V : Type*} [CommRing V] [IsDomain V]
     [Ring.KrullDimLE 1 V] {W : Type u} [CommRing W] [IsLocalRing W] (e : V →+* W)
     (he : Function.Injective e) [IsLocalHom e] :

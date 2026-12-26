@@ -14,62 +14,67 @@ import TauCeti.Order.KrullDimension
 import TauCeti.RingTheory.Valuation.Height
 import TauCeti.RingTheory.Valuation.LinearIndependent
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Abhyankar inequality and the height bound
 
-Let `vL` be a valuation on a field `L` extending a valuation `vK` on a subfield `K`. If the values
-of `x : ι → L` are independent modulo the value group of `K`, in the sense that no monomial
-`∏ x_i ^ n_i` with `n ≠ 0` has the value of an element of `K`, and the residues of
-`y : κ → 𝒪_L` are algebraically independent over the residue field of `K`, then the family
-`(x, y)` is algebraically independent over `K`.
+Let $`vL` be a valuation on a field $`L` extending a valuation $`vK` on a subfield $`K`. If the
+values of $`x : \iota \to L` are independent modulo the value group of $`K`, in the sense that no
+monomial $`\prod_i x_i^{n_i}` with $`n \ne 0` has the value of an element of $`K`, and the residues
+of $`y : \kappa \to \mathcal{O}_L` are algebraically independent over the residue field of $`K`,
+then the family $`(x, y)` is algebraically independent over $`K`.
 
-Consequently the number of elements of `x` plus the number of elements of `y` is at most the
-transcendence degree of `L / K`, and passing to suprema gives the Abhyankar inequality
-`rr(Γ_L / Γ_K) + trdeg(κ_L / κ_K) ≤ trdeg(L / K)`. Here `Γ_L` is the value group of `vL`, `Γ_K`
-the subgroup of values of elements of `K`, `κ_K` and `κ_L` the residue fields, and the rational
-rank `rr` of an abelian group is its rank as a `ℤ`-module.
+Consequently the number of elements of $`x` plus the number of elements of $`y` is at most the
+transcendence degree of $`L / K`, and passing to suprema gives the Abhyankar inequality
+$`rr(\Gamma_L / \Gamma_K) + \operatorname{trdeg}(\kappa_L / \kappa_K) \le \operatorname{trdeg}(L / K)`.
+Here $`\Gamma_L` is the value group of $`vL`, $`\Gamma_K` the subgroup of values of elements of
+$`K`, $`\kappa_K` and $`\kappa_L` the residue fields, and the rational rank $`\operatorname{rr}` of
+an abelian group is its rank as a $`\mathbb{Z}`-module.
 
-It also bounds heights: the height `ringKrullDim W` of a valuation subring `W` of `L` is at most
-the height of its pullback `W ∩ K` plus `trdeg(L / K)`. The coarsenings of `W` form a chain, and
-pulling them back to `K` gives a monotone map onto coarsenings of `W ∩ K`. Along a strict chain of
-coarsenings of `W`, the steps at which the pullback grows are at most the height of `W ∩ K` in
-number. At each of the other steps choose an element of the larger coarsening outside the smaller
-one. If a monomial in these elements had the value of an element `a` of `K`, then at the last step
-it involves, `a` would be a unit of the larger coarsening and so, since the pullbacks agree, of the
-smaller one, which forces the chosen element to be a unit of the smaller coarsening. So their
-values are independent modulo the value group of `K`, and Abhyankar's lemma bounds their number
-by `trdeg(L / K)`. Hence a valuation on a field of finite transcendence degree over `K` has finite
-height when its restriction to `K` does.
+It also bounds heights: the height $`\operatorname{ringKrullDim}(W)` of a valuation subring $`W` of
+$`L` is at most the height of its pullback $`W \cap K` plus $`\operatorname{trdeg}(L / K)`. The
+coarsenings of $`W` form a chain, and pulling them back to $`K` gives a monotone map onto
+coarsenings of $`W \cap K`. Along a strict chain of coarsenings of $`W`, the steps at which the
+pullback grows are at most the height of $`W \cap K` in number. At each of the other steps choose an
+element of the larger coarsening outside the smaller one. If a monomial in these elements had the
+value of an element $`a` of $`K`, then at the last step it involves, $`a` would be a unit of the
+larger coarsening and so, since the pullbacks agree, of the smaller one, which forces the chosen
+element to be a unit of the smaller coarsening. So their values are independent modulo the value
+group of $`K`, and Abhyankar's lemma bounds their number by $`\operatorname{trdeg}(L / K)`. Hence a
+valuation on a field of finite transcendence degree over $`K` has finite height when its restriction
+to $`K` does.
 
 ## Main results
 
-* `Valuation.HasExtension.algebraicIndependent_sumElim`: values independent modulo the value
-  group of `K` together with algebraically independent residues give an algebraically independent
-  family over `K`.
-* `Valuation.HasExtension.lift_cardinalMk_add_le_trdeg`: the resulting bound on the numbers of
-  such elements.
-* `Valuation.HasExtension.lift_rank_add_lift_trdeg_le`: the Abhyankar inequality
-  `rr(Γ_L / Γ_K) + trdeg(κ_L / κ_K) ≤ trdeg(L / K)`.
-* `ValuationSubring.ringKrullDim_le_ringKrullDim_comap_add`: the height bound
-  `ht W ≤ ht (W ∩ K) + trdeg(L / K)`.
+* {forward}`Valuation.HasExtension.algebraicIndependent_sumElim`: values independent modulo the
+  value group of $`K` together with algebraically independent residues give an algebraically
+  independent family over $`K`.
+* {forward}`Valuation.HasExtension.lift_cardinalMk_add_le_trdeg`: the resulting bound on the numbers
+  of such elements.
+* {forward}`Valuation.HasExtension.lift_rank_add_lift_trdeg_le`: the Abhyankar inequality
+  $`rr(\Gamma_L / \Gamma_K) + \operatorname{trdeg}(\kappa_L / \kappa_K) \le \operatorname{trdeg}(L / K)`.
+* {forward}`ValuationSubring.ringKrullDim_le_ringKrullDim_comap_add`: the height bound
+  $`ht(W) \le ht(W \cap K) + \operatorname{trdeg}(L / K)`.
 
 ## Implementation notes
 
-In a polynomial relation among the `x_i` and `y_j`, the monomials of largest value, ignoring the
-`y_j` (which have value at most one), all carry the same exponent of `x`, because the values of
-the `x_i` are independent modulo `Γ_K`. Divided by one of them, these monomials give an element
-whose residue is a nonzero polynomial in the residues of the `y_j`, so it has value one, and the
-remaining monomials have strictly smaller value. Hence the relation cannot vanish.
+In a polynomial relation among the $`x_i` and $`y_j`, the monomials of largest value, ignoring the
+$`y_j` (which have value at most one), all carry the same exponent of $`x`, because the values of
+the $`x_i` are independent modulo $`\Gamma_K`. Divided by one of them, these monomials give an
+element whose residue is a nonzero polynomial in the residues of the $`y_j`, so it has value one,
+and the remaining monomials have strictly smaller value. Hence the relation cannot vanish.
 
 ## References
 
 * F.-V. Kuhlmann, K. Kuhlmann and C. Visan, *Valuations on rational function fields that are
   invariant under permutation of the variables*, J. Algebra 464 (2016), 279–296, Lemma 2.1 and
   inequality (12).
-* S. Abhyankar, *On the valuations centered in a local domain*, Amer. J. Math. 78 (1956),
+* S. Abhyankar, _On the valuations centered in a local domain_, Amer. J. Math. 78 (1956),
   321–348.
-* M. Temkin, *Tame distillation and desingularization by p-alterations*, Ann. of Math. 186
+* M. Temkin, _Tame distillation and desingularization by p-alterations_, Ann. of Math. 186
   (2017), 97–126, proof of Theorem 2.6.6, for the height bound.
 -/
 
@@ -92,8 +97,8 @@ section Monomial
 
 variable {ι : Type*} {x : ι → L}
 
-/-- If no monomial `∏ x_i ^ n_i` with `n ≠ 0` has the value of an element of `K`, then every
-`x_i` is nonzero. -/
+/-- If no monomial $`\prod_i x_i^{n_i}` with $`n \ne 0` has the value of an element of {lean}`K`,
+then every $`x_i` is nonzero. -/
 private lemma ne_zero_of_forall_map_prod_ne
     (hx : ∀ n : ι →₀ ℤ, n ≠ 0 → ∀ a : K, vL (n.prod fun i k ↦ x i ^ k) ≠ vL (algebraMap K L a))
     (i : ι) : x i ≠ 0 := by
@@ -101,8 +106,9 @@ private lemma ne_zero_of_forall_map_prod_ne
   apply hx (Finsupp.single i 1) (by simp) 0
   simp [h]
 
-/-- If the values of the `x_i` are independent modulo the value group of `K`, then two terms
-`a · x^α` and `b · x^β` with `a, b ∈ K` and `a ≠ 0` of the same value have the same exponent. -/
+/-- If the values of the $`x_i` are independent modulo the value group of {lean}`K`, then two terms
+$`a \cdot x^{\alpha}` and $`b \cdot x^{\beta}` with $`a, b \in K` and $`a \ne 0` of the same value
+have the same exponent. -/
 private lemma eq_of_map_mul_prod_eq
     (hx : ∀ n : ι →₀ ℤ, n ≠ 0 → ∀ a : K, vL (n.prod fun i k ↦ x i ^ k) ≠ vL (algebraMap K L a))
     {a b : K} (ha : a ≠ 0) {α β : ι →₀ ℕ}
@@ -125,9 +131,9 @@ end Monomial
 
 variable [vK.HasExtension vL]
 
-/-- A sum `∑ c_i · y^{β_i}` with coefficients `c_i` in the valuation ring of `K`, one of them
-equal to `1`, and pairwise distinct exponents `β_i` has value one, when the residues of the `y_j`
-are algebraically independent over the residue field of `K`. -/
+/-- A sum $`\sum_i c_i \cdot y^{\beta_i}` with coefficients $`c_i` in the valuation ring of
+{lean}`K`, one of them equal to $`1`, and pairwise distinct exponents $`\beta_i` has value one, when
+the residues of the $`y_j` are algebraically independent over the residue field of {lean}`K`. -/
 private lemma map_sum_algebraMap_mul_prod_eq_one {κ σ : Type*} {y : κ → L₀}
     (hy : AlgebraicIndependent (ResidueField K₀) fun j ↦ residue L₀ (y j)) {s : Finset σ}
     {β : σ → κ →₀ ℕ} (hβ : Set.InjOn β s) {c : σ → K} (hc : ∀ i ∈ s, vK (c i) ≤ 1)
@@ -147,10 +153,11 @@ private lemma map_sum_algebraMap_mul_prod_eq_one {κ σ : Type*} {y : κ → L�
   refine le_antisymm (Finset.sup_le fun i hi ↦ (val_map_le_one_iff vK vL _).2 (hc i hi)) ?_
   simpa [hc₀] using Finset.le_sup (f := fun i ↦ vL (algebraMap K L (c i))) hi₀
 
-/-- The key estimate: under the hypotheses of `algebraicIndependent_sumElim`, a nonempty sum
-`∑ c_i · x^{α_i} · y^{β_i}` with nonzero coefficients `c_i ∈ K` and pairwise distinct exponent
-pairs `(α_i, β_i)` does not vanish. The terms whose value ignoring `y` is largest all share one
-`x`-exponent and add up to a term of that value; every other term has smaller value. -/
+/-- The key estimate: under the hypotheses of {forward}`algebraicIndependent_sumElim`, a nonempty
+sum $`\sum_i c_i \cdot x^{\alpha_i} \cdot y^{\beta_i}` with nonzero coefficients $`c_i \in K` and
+pairwise distinct exponent pairs $`(\alpha_i, \beta_i)` does not vanish. The terms whose value
+ignoring {lean}`y` is largest all share one {lean}`x`-exponent and add up to a term of that value;
+every other term has smaller value. -/
 private lemma sum_ne_zero {ι κ σ : Type*} {x : ι → L}
     (hx : ∀ n : ι →₀ ℤ, n ≠ 0 → ∀ a : K, vL (n.prod fun i k ↦ x i ^ k) ≠ vL (algebraMap K L a))
     {y : κ → L₀} (hy : AlgebraicIndependent (ResidueField K₀) fun j ↦ residue L₀ (y j))
@@ -202,10 +209,11 @@ private lemma sum_ne_zero {ι κ σ : Type*} {x : ι → L}
   refine (Valuation.ne_zero_iff vL).1 ?_
   rwa [Valuation.map_add_eq_of_lt_left vL (by rwa [hvT']), hvT']
 
-/-- **Abhyankar's lemma on independence.** Let `vL` extend `vK`. If the values of `x : ι → L`
-are independent modulo the value group of `K` (no monomial `∏ x_i ^ n_i` with `n ≠ 0` has the
-value of an element of `K`), and the residues of `y : κ → 𝒪_L` are algebraically independent over
-the residue field of `K`, then the family `(x, y)` is algebraically independent over `K`. -/
+/-- *Abhyankar's lemma on independence.* Let {lean}`vL` extend {lean}`vK`. If the values of
+$`x : \iota \to L` are independent modulo the value group of {lean}`K` (no monomial
+$`\prod_i x_i^{n_i}` with $`n \ne 0` has the value of an element of {lean}`K`), and the residues of
+$`y : \kappa \to \mathcal{O}_L` are algebraically independent over the residue field of {lean}`K`,
+then the family $`(x, y)` is algebraically independent over {lean}`K`. -/
 theorem algebraicIndependent_sumElim {ι κ : Type*} {x : ι → L}
     (hx : ∀ n : ι →₀ ℤ, n ≠ 0 → ∀ a : K, vL (n.prod fun i k ↦ x i ^ k) ≠ vL (algebraMap K L a))
     {y : κ → L₀} (hy : AlgebraicIndependent (ResidueField K₀) fun j ↦ residue L₀ (y j)) :
@@ -231,9 +239,9 @@ theorem algebraicIndependent_sumElim {ι κ : Type*} {x : ι → L}
     Finsupp.prod_sumElim]
   simp [hcoe, a, b, mul_assoc, Function.comp_def]
 
-/-- **The Abhyankar inequality, elementwise.** Under the hypotheses of
-`Valuation.HasExtension.algebraicIndependent_sumElim`, the number of elements of `x` plus the
-number of elements of `y` is at most the transcendence degree of `L / K`. -/
+/-- *The Abhyankar inequality, elementwise.* Under the hypotheses of
+{name}`Valuation.HasExtension.algebraicIndependent_sumElim`, the number of elements of {lean}`x`
+plus the number of elements of {lean}`y` is at most the transcendence degree of $`L / K`. -/
 theorem lift_cardinalMk_add_le_trdeg {ι : Type w₁} {κ : Type w₂} {x : ι → L}
     (hx : ∀ n : ι →₀ ℤ, n ≠ 0 → ∀ a : K, vL (n.prod fun i k ↦ x i ^ k) ≠ vL (algebraMap K L a))
     {y : κ → L₀} (hy : AlgebraicIndependent (ResidueField K₀) fun j ↦ residue L₀ (y j)) :
@@ -242,8 +250,9 @@ theorem lift_cardinalMk_add_le_trdeg {ι : Type w₁} {κ : Type w₂} {x : ι �
   have := (algebraicIndependent_sumElim vK vL hx hy).lift_cardinalMk_le_trdeg
   simpa [Cardinal.mk_sum] using this
 
-/-- Elements of `Γ_L / Γ_K` that are linearly independent over `ℤ`, lifted to elements of `L`,
-satisfy the hypothesis of `Valuation.HasExtension.algebraicIndependent_sumElim` on values. -/
+/-- Elements of $`\Gamma_L / \Gamma_K` that are linearly independent over $`\mathbb{Z}`, lifted to
+elements of {lean}`L`, satisfy the hypothesis of
+{name}`Valuation.HasExtension.algebraicIndependent_sumElim` on values. -/
 private lemma map_prod_ne_of_linearIndependent {ι : Type*}
     {q : ι → Additive (vL.valueGroup ⧸ (vL.comap (algebraMap K L)).valueGroup.subgroupOf
       vL.valueGroup)}
@@ -267,10 +276,11 @@ private lemma map_prod_ne_of_linearIndependent {ι : Type*}
   simpa only [Finsupp.linearCombination_apply, Finsupp.sum, ← hg, ofMul_prod, ofMul_zpow,
     ofMul_one] using congrArg Additive.ofMul hmem
 
-/-- **The Abhyankar inequality.** If `vL` extends `vK`, then the rational rank of `Γ_L / Γ_K`
-plus the transcendence degree of the residue field extension is at most the transcendence degree
-of `L / K`. Here `Γ_L` is the value group of `vL`, `Γ_K` its subgroup of values of elements of
-`K`, and the rational rank of an abelian group is its rank as a `ℤ`-module. -/
+/-- *The Abhyankar inequality.* If {lean}`vL` extends {lean}`vK`, then the rational rank of
+$`\Gamma_L / \Gamma_K` plus the transcendence degree of the residue field extension is at most the
+transcendence degree of $`L / K`. Here $`\Gamma_L` is the value group of {lean}`vL`, $`\Gamma_K` its
+subgroup of values of elements of {lean}`K`, and the rational rank of an abelian group is its rank
+as a $`\mathbb{Z}`-module. -/
 theorem lift_rank_add_lift_trdeg_le :
     Cardinal.lift.{v} (Module.rank ℤ (Additive (vL.valueGroup ⧸
       (vL.comap (algebraMap K L)).valueGroup.subgroupOf vL.valueGroup))) +
@@ -302,17 +312,19 @@ namespace ValuationSubring
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] (W : ValuationSubring L)
 
-/-- The pullback to `K` of a coarsening of `W` is a coarsening of `W.comap (algebraMap K L)`. -/
+/-- The pullback to {lean}`K` of a coarsening of {lean}`W` is a coarsening of
+{lean}`W.comap (algebraMap K L)`. -/
 private def comapIci (S : Set.Ici W) : Set.Ici (W.comap (algebraMap K L)) :=
   ⟨S.val.comap (algebraMap K L), fun _ hx ↦ S.property hx⟩
 
 private theorem comapIci_mono : Monotone (comapIci (K := K) W) :=
   fun _ _ h _ hx ↦ h hx
 
-/-- **Values along a chain of coarsenings.** Let `S` be a chain of coarsenings of `W` and `s` a
-set of steps of the chain at which the pullback to `K` does not grow. Elements `x i` of `S i.succ`
-outside `S i.castSucc`, for `i ∈ s`, have values independent modulo the value group of `K`: no
-monomial `∏ x_i ^ n_i` with `n ≠ 0` has the value of an element of `K`. -/
+/-- *Values along a chain of coarsenings.* Let {lean}`S` be a chain of coarsenings of {lean}`W` and
+{lean}`s` a set of steps of the chain at which the pullback to {lean}`K` does not grow. Elements
+$`x(i)` of {lean}`fun i : Fin m => S i.succ` outside {lean}`fun i : Fin m => S i.castSucc`, for
+$`i \in s`, have values independent modulo the value group of {lean}`K`: no monomial
+$`\prod_i x_i^{n_i}` with $`n \ne 0` has the value of an element of {lean}`K`. -/
 private theorem valuation_prod_ne_of_comap_eq {m : ℕ} {S : Fin (m + 1) → ValuationSubring L}
     (hS : Monotone S) (hWS : ∀ k, W ≤ S k) {s : Set (Fin m)}
     (hcomap : ∀ i ∈ s, (S i.castSucc).comap (algebraMap K L) = (S i.succ).comap (algebraMap K L))
@@ -366,11 +378,11 @@ private theorem valuation_prod_ne_of_comap_eq {m : ℕ} {S : Fin (m + 1) → Val
   refine Finsupp.mem_support_iff.mp hj ((zpow_eq_one_iff_right₀ zero_le fun h1 ↦ ?_).mp hxj)
   exact hxS' j ((valuation_le_one_iff _ _).mp h1.le)
 
-/-- Along a strict chain `p` of coarsenings of `W`, the steps at which the pullback to `K` does
-not grow are at most `trdeg(L / K)` in number: choosing at each such step an element of the
-larger coarsening outside the smaller one gives elements whose values are independent modulo the
-value group of `K` (`valuation_prod_ne_of_comap_eq`), and these are algebraically independent
-over `K` by Abhyankar's lemma. -/
+/-- Along a strict chain {lean}`p` of coarsenings of {lean}`W`, the steps at which the pullback to
+{lean}`K` does not grow are at most $`\operatorname{trdeg}(L / K)` in number: choosing at each such
+step an element of the larger coarsening outside the smaller one gives elements whose values are
+independent modulo the value group of {lean}`K` ({name}`valuation_prod_ne_of_comap_eq`), and these
+are algebraically independent over {lean}`K` by Abhyankar's lemma. -/
 private theorem natCard_le_toENat_trdeg (p : LTSeries (Set.Ici W)) :
     (Nat.card {i : Fin p.length // ¬comapIci (K := K) W (p i.castSucc) < comapIci W (p i.succ)} :
       ℕ∞) ≤ (Algebra.trdeg K L).toENat := by
@@ -386,9 +398,10 @@ private theorem natCard_le_toENat_trdeg (p : LTSeries (Set.Ici W)) :
     (algebraMap K L)) W.valuation hx (y := (Empty.elim : Empty → _)) algebraicIndependent_empty_type
   simpa [Cardinal.mk_eq_zero, Fintype.card_subtype, s] using OrderHomClass.mono Cardinal.toENat hle
 
-/-- **The height bound.** The height of a valuation subring `W` of `L` is at most the height of
-its pullback to `K` plus the transcendence degree of `L / K`. In particular a valuation on a field
-of finite transcendence degree over `K` has finite height when its restriction to `K` does. -/
+/-- *The height bound.* The height of a valuation subring {lean}`W` of {lean}`L` is at most the
+height of its pullback to {lean}`K` plus the transcendence degree of $`L / K`. In particular a
+valuation on a field of finite transcendence degree over {lean}`K` has finite height when its
+restriction to {lean}`K` does. -/
 theorem ringKrullDim_le_ringKrullDim_comap_add :
     ringKrullDim W ≤ ringKrullDim (W.comap (algebraMap K L)) + (Algebra.trdeg K L).toENat := by
   rw [ringKrullDim_eq_krullDim_overring, ringKrullDim_eq_krullDim_overring]

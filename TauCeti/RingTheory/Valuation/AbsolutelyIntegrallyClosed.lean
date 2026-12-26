@@ -13,6 +13,9 @@ public import TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import TauCeti.FieldTheory.IsAlgClosed.Cardinal
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely integrally closed valuation rings
@@ -21,38 +24,39 @@ Absolutely integrally closed valuation domains are the test objects for descent 
 arc-topologies. This file shows that there are enough of them, and that they can be chosen small:
 
 * every local domain, in particular every valuation domain, has an injective local homomorphism
-  `V →+* W` to an absolutely integrally closed valuation domain `W` in the same universe;
-* every subset `s` of an absolutely integrally closed valuation domain `V` lies in an absolutely
-  integrally closed valuation subring `V₀ ⊆ V` of cardinality at most `max #s ℵ₀` whose inclusion
-  into `V` is a local homomorphism; so every ring homomorphism `A →+* V` factors through such a
-  `V₀` with `#V₀ ≤ max #A ℵ₀`.
+  $`V \to W` to an absolutely integrally closed valuation domain $`W` in the same universe;
+* every subset $`s` of an absolutely integrally closed valuation domain $`V` lies in an absolutely
+  integrally closed valuation subring $`V_0 \subseteq V` of cardinality at most
+  $`\max(\#s, \aleph_0)` whose inclusion into $`V` is a local homomorphism; so every ring
+  homomorphism $`A \to V` factors through such a $`V_0` with $`\#V_0 \le \max(\#A, \aleph_0)`.
 
 The second result bounds the size of the test valuation rings, which keeps quantification over
 them within a fixed universe.
 
-The subring `V₀` is the trace `V ∩ L` of `V` on an algebraically closed subfield `L` of the
-fraction field of `V`. For any subfield `L` of a field containing `V`, this trace is a valuation
-ring whose inclusion into `V` is local (`Subfield.valuationRing_comap` and
-`Subfield.isLocalHom_subtype_comap`, in `TauCeti.RingTheory.Valuation.ValuationRing.Basic`). It is
-absolutely integrally closed when `L` is algebraically closed and contained in the fraction field
-(`Subfield.isAbsolutelyIntegrallyClosed_comap`, in
-`TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed`); this only uses that `V` is
-integrally closed.
+The subring $`V_0` is the trace $`V \cap L` of $`V` on an algebraically closed subfield $`L` of the
+fraction field of $`V`. For any subfield $`L` of a field containing $`V`, this trace is a valuation
+ring whose inclusion into $`V` is local ({name}`Subfield.valuationRing_comap` and
+{name}`Subfield.isLocalHom_subtype_comap`, in
+{module}`TauCeti.RingTheory.Valuation.ValuationRing.Basic`). It is absolutely integrally closed when
+$`L` is algebraically closed and contained in the fraction field
+({name}`Subfield.isAbsolutelyIntegrallyClosed_comap`, in
+{module}`TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed`); this only uses that $`V`
+is integrally closed.
 
 ## Main results
 
-* `ValuationSubring.isAbsolutelyIntegrallyClosed`: a valuation subring of an algebraically closed
-  field is absolutely integrally closed.
-* `TauCeti.exists_injective_isLocalHom_isAbsolutelyIntegrallyClosed`: every local domain has an
-  injective local homomorphism to an absolutely integrally closed valuation domain.
-* `TauCeti.exists_subset_valuationRing_subring_cardinalMk_le`: a small absolutely integrally closed
-  valuation subring containing a given subset.
-* `RingHom.exists_range_le_valuationRing_subring_lift_cardinalMk_le`: the factorization of a ring
-  homomorphism through a small absolutely integrally closed valuation subring.
+* {forward}`ValuationSubring.isAbsolutelyIntegrallyClosed`: a valuation subring of an algebraically
+  closed field is absolutely integrally closed.
+* {forward}`TauCeti.exists_injective_isLocalHom_isAbsolutelyIntegrallyClosed`: every local domain
+  has an injective local homomorphism to an absolutely integrally closed valuation domain.
+* {forward}`TauCeti.exists_subset_valuationRing_subring_cardinalMk_le`: a small absolutely
+  integrally closed valuation subring containing a given subset.
+* {forward}`RingHom.exists_range_le_valuationRing_subring_lift_cardinalMk_le`: the factorization of
+  a ring homomorphism through a small absolutely integrally closed valuation subring.
 
 ## References
 
-* B. Bhatt, A. Mathew, *The arc-topology*, Forum Math. Pi 9 (2021), Lemmas 3.28 and 3.29.
+* B. Bhatt, A. Mathew, _The arc-topology_, Forum Math. Pi 9 (2021), Lemmas 3.28 and 3.29.
 -/
 
 public section
@@ -73,10 +77,10 @@ end ValuationSubring
 
 namespace TauCeti
 
-/-- Every local domain `V`, in particular every valuation domain, has an injective local
-homomorphism `V →+* W` to an absolutely integrally closed valuation domain `W` in the same
-universe. One can take for `W` a valuation subring of an algebraic closure of the fraction field of
-`V` dominating `V`. -/
+/-- Every local domain {lean}`V`, in particular every valuation domain, has an injective local
+homomorphism $`V \to W` to an absolutely integrally closed valuation domain $`W` in the same
+universe. One can take for $`W` a valuation subring of an algebraic closure of the fraction field of
+{lean}`V` dominating {lean}`V`. -/
 theorem exists_injective_isLocalHom_isAbsolutelyIntegrallyClosed (V : Type u) [CommRing V]
     [IsDomain V] [IsLocalRing V] :
     ∃ (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : ValuationRing W)
@@ -88,10 +92,11 @@ theorem exists_injective_isLocalHom_isAbsolutelyIntegrallyClosed (V : Type u) [C
   exact ⟨W, inferInstance, inferInstance, inferInstance, inferInstance,
     f.codRestrict W.toSubring hW, fun x y h ↦ hf congr(($h).val), hloc⟩
 
-/-- Every subset `s` of an absolutely integrally closed valuation domain `V` lies in an absolutely
-integrally closed valuation subring `V₀` of `V` with `#V₀ ≤ max #s ℵ₀`, whose inclusion into `V` is
-a local homomorphism. The subring is the trace of `V` on an algebraically closed subfield of the
-fraction field of `V` containing `s`. -/
+/-- Every subset {lean}`s` of an absolutely integrally closed valuation domain {lean}`V` lies in an
+absolutely integrally closed valuation subring $`V_0` of {lean}`V` with
+{forward_lean}`#V₀ ≤ max #s ℵ₀`, whose inclusion into {lean}`V` is a local homomorphism. The subring
+is the trace of {lean}`V` on an algebraically closed subfield of the fraction field of {lean}`V`
+containing {lean}`s`. -/
 theorem exists_subset_valuationRing_subring_cardinalMk_le (V : Type*) [CommRing V] [IsDomain V]
     [ValuationRing V] [IsAbsolutelyIntegrallyClosed V] (s : Set V) :
     ∃ V₀ : Subring V, s ⊆ V₀ ∧ ValuationRing V₀ ∧ IsAbsolutelyIntegrallyClosed V₀ ∧
@@ -116,9 +121,9 @@ namespace RingHom
 
 open TauCeti
 
-/-- Every ring homomorphism `f : A →+* V` to an absolutely integrally closed valuation domain
-factors through an absolutely integrally closed valuation subring `V₀` of `V` with
-`#V₀ ≤ max #A ℵ₀`, whose inclusion into `V` is a local homomorphism. -/
+/-- Every ring homomorphism {lean}`f : A →+* V` to an absolutely integrally closed valuation domain
+factors through an absolutely integrally closed valuation subring $`V_0` of {lean}`V` with
+{forward_lean}`#V₀ ≤ max #A ℵ₀`, whose inclusion into {lean}`V` is a local homomorphism. -/
 theorem exists_range_le_valuationRing_subring_lift_cardinalMk_le {A : Type u} {V : Type v}
     [CommRing A] [CommRing V] [IsDomain V] [ValuationRing V] [IsAbsolutelyIntegrallyClosed V]
     (f : A →+* V) :

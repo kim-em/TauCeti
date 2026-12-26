@@ -8,59 +8,66 @@ module
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Forces
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Generic
 public import TauCeti.SetTheory.Forcing.PName.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truth lemma for filters generic over a ground
 
-Let `P` be a preorder of forcing conditions coded in a transitive model `M` of ZF, and `G` a
-filter of conditions generic over `M`, that is meeting every dense set of conditions coded in `M`
-(`TauCeti.Forcing.CodedPreorder.codedDenseSets`). This file proves the **truth lemma** for the
-extension of `M` by `G`, whose sets are the valuations at `G` of the ground names
-`TauCeti.Forcing.CodedPreorder.groundNames`: for a bounded formula `φ` of set theory with finitely
-many free variables, assigned ground names `τ`,
+Let $`P` be a preorder of forcing conditions coded in a transitive model $`M` of ZF, and $`G` a
+filter of conditions generic over $`M`, that is meeting every dense set of conditions coded in $`M`
+({name}`TauCeti.Forcing.CodedPreorder.codedDenseSets`). This file proves the *truth lemma* for the
+extension of $`M` by $`G`, whose sets are the valuations at $`G` of the ground names
+{name}`TauCeti.Forcing.CodedPreorder.groundNames`: for a bounded formula $`\varphi` of set theory
+with finitely many free variables, assigned ground names $`\tau`,
 
-`M[G] ⊨ φ(τ[G]) ↔ ∃ p ∈ G, p ⊩ φ(τ)`,
+$`M[G] \models \varphi(\tau[G]) \leftrightarrow \exists p \in G,\ p \Vdash \varphi(\tau)`,
 
 the quantifiers ranging over the extension on the left and over the ground names in the forcing
-relation on the right (`TauCeti.Forcing.CodedPreorder.realize_toExtension_iff_exists_forces`).
-Over a countable ground, every condition lies in a filter generic over the ground, so a condition
-forces a formula exactly when the formula holds in the extension by every filter generic over the
-ground containing it (`TauCeti.Forcing.CodedPreorder.forces_iff_forall_realize_toExtension`).
+relation on the right
+({forward}`TauCeti.Forcing.CodedPreorder.realize_toExtension_iff_exists_forces`). Over a countable
+ground, every condition lies in a filter generic over the ground, so a condition forces a formula
+exactly when the formula holds in the extension by every filter generic over the ground containing
+it ({forward}`TauCeti.Forcing.CodedPreorder.forces_iff_forall_realize_toExtension`).
 
-The truth lemma `TauCeti.Forcing.PName.realize_toExtension_iff_exists_forces` holds for every
-subname-closed family of names and every filter meeting the *truth tests* of the formula
-(`TauCeti.Forcing.PName.truthTests`), which are dense. The ground names are subname-closed, so it
-suffices that, over the ground names, the truth tests are coded in the ground
-(`TauCeti.Forcing.CodedPreorder.isCoded_of_mem_truthTests`): a filter generic over the ground then
-meets them. They are
+The truth lemma {name}`TauCeti.Forcing.PName.realize_toExtension_iff_exists_forces` holds for every
+subname-closed family of names and every filter meeting the _truth tests_ of the formula
+({name}`TauCeti.Forcing.PName.truthTests`), which are dense. The ground names are subname-closed, so
+it suffices that, over the ground names, the truth tests are coded in the ground
+({forward}`TauCeti.Forcing.CodedPreorder.isCoded_of_mem_truthTests`): a filter generic over the
+ground then meets them. They are
 
 * the atomic tests, built from atomic forcing between ground names and between the children of
   ground names, which are coded in the ground by the definability of atomic forcing
-  (`TauCeti.Forcing.CodedPreorder.isCoded_memTest`, `TauCeti.Forcing.CodedPreorder.isCoded_eqTest`);
+  ({forward}`TauCeti.Forcing.CodedPreorder.isCoded_memTest`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isCoded_eqTest`);
 * the sets of conditions deciding a formula, or forcing a universal formula or the negation of one
   of its instances, which are coded in the ground by the definability of forcing formula by
-  formula (`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forces`,
-  `TauCeti.Forcing.CodedPreorder.isCoded_setOf_exists_forces`).
+  formula ({name}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_forces`,
+  {name}`TauCeti.Forcing.CodedPreorder.isCoded_setOf_exists_forces`).
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.isCoded_memTest`, `TauCeti.Forcing.CodedPreorder.isCoded_eqTest`,
-  `TauCeti.Forcing.CodedPreorder.isCoded_of_mem_atomicTests`: the atomic tests of the ground names
-  are coded in the ground.
-* `TauCeti.Forcing.CodedPreorder.isCoded_of_mem_truthTests`: so are the truth tests of a formula.
-* `TauCeti.Forcing.CodedPreorder.isGeneric_truthTests`: a filter generic over the ground meets
-  them.
-* `TauCeti.Forcing.CodedPreorder.realize_toExtension_iff_exists_forces`: the truth lemma for
-  filters generic over the ground.
-* `TauCeti.Forcing.CodedPreorder.forces_iff_forall_realize_toExtension`: over a countable ground,
-  forcing is truth in every extension by a filter generic over the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.isCoded_memTest`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isCoded_eqTest`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isCoded_of_mem_atomicTests`: the atomic tests of the
+  ground names are coded in the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.isCoded_of_mem_truthTests`: so are the truth tests of a
+  formula.
+* {forward}`TauCeti.Forcing.CodedPreorder.isGeneric_truthTests`: a filter generic over the ground
+  meets them.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_toExtension_iff_exists_forces`: the truth lemma
+  for filters generic over the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.forces_iff_forall_realize_toExtension`: over a countable
+  ground, forcing is truth in every extension by a filter generic over the ground.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §3 (the forcing theorem for a countable transitive model, derived from the
   definability of forcing in the ground model).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14, the forcing
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14, the forcing
   theorem (Theorem 14.7).
 -/
 
@@ -81,9 +88,10 @@ include hM
 
 /-! ### The atomic tests are coded in the ground -/
 
-/-- The conditions lying below the condition of a child of the name coded by an element `x` of the
-ground, and related to that child by `S`, form a set coded in the ground, as soon as `S`, between a
-condition and the name coded by an element of the ground, is definable over the ground. -/
+/-- The conditions lying below the condition of a child of the name coded by an element {lean}`x` of
+the ground, and related to that child by {lean}`S`, form a set coded in the ground, as soon as
+{lean}`S`, between a condition and the name coded by an element of the ground, is definable over the
+ground. -/
 private theorem isCoded_setOf_exists_le_cond {x : ZFSet.{u}} (hx : x ∈ M)
     {S : P.Cond → PName.{u + 1, u} P.Cond → Prop}
     (hS : (Set.univ : Set M).Definable Language.set {v : Fin 2 → M |
@@ -120,8 +128,8 @@ private theorem isCoded_setOf_exists_le_cond {x : ZFSet.{u}} (hx : x ∈ M)
       (φ := fun a τ' ↦ (⟨v 0, hc⟩ : P.Cond) ≤ a ∧ S ⟨v 0, hc⟩ τ')).2
       ⟨σ, ⟨a, (P.mem_carrier_of_pair_mem_rel hrel).2⟩, hσ, Cond.le_def.2 hrel, hS⟩⟩
 
-/-- Forced equality with the name coded by an element `x` of the ground, as a relation between a
-condition and the name coded by an element of the ground, is definable over the ground. -/
+/-- Forced equality with the name coded by an element {lean}`x` of the ground, as a relation between
+a condition and the name coded by an element of the ground, is definable over the ground. -/
 private theorem definable_forcesEq_left {x : ZFSet.{u}} (hx : x ∈ M) :
     (Set.univ : Set M).Definable Language.set {v : Fin 2 → M |
       ∃ hc : (v 0 : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}),
@@ -134,9 +142,9 @@ private theorem definable_forcesEq_left {x : ZFSet.{u}} (hx : x ∈ M) :
     ∃ hc : (v 0 : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}),
       (P.decodeName X).ForcesEq (P.decodeName (v 1)) ⟨v 0, hc⟩) h (Set.mem_univ ⟨x, hx⟩)
 
-/-- That no strengthening of a condition forces the name coded by an element of the ground to
-belong to the name coded by an element `y` of the ground, as a relation between the condition and
-the first element, is definable over the ground. -/
+/-- That no strengthening of a condition forces the name coded by an element of the ground to belong
+to the name coded by an element {lean}`y` of the ground, as a relation between the condition and the
+first element, is definable over the ground. -/
 private theorem definable_forall_le_not_forcesMem {y : ZFSet.{u}} (hy : y ∈ M) :
     (Set.univ : Set M).Definable Language.set {v : Fin 2 → M |
       ∃ hc : (v 0 : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}),
@@ -173,9 +181,9 @@ private theorem definable_forall_le_not_forcesMem {y : ZFSet.{u}} (hy : y ∈ M)
       fun r ↦ ⟨fun h ⟨_, hr⟩ ↦ h hr, fun h hr ↦ h ⟨r.mem_carrier, hr⟩⟩
   exact ⟨fun ⟨hc, h⟩ ↦ ⟨hc, (key hc).1 h⟩, fun ⟨hc, h⟩ ↦ ⟨hc, (key hc).2 h⟩⟩
 
-/-- **The membership tests of the ground names are coded in the ground.** Over a transitive model
-of ZF, for ground names `σ` and `τ`, the conditions deciding through a child of `τ` whether `σ`
-belongs to `τ` form a set coded in the ground. -/
+/-- *The membership tests of the ground names are coded in the ground.* Over a transitive model of
+ZF, for ground names {lean}`σ` and {lean}`τ`, the conditions deciding through a child of {lean}`τ`
+whether {lean}`σ` belongs to {lean}`τ` form a set coded in the ground. -/
 theorem isCoded_memTest {σ τ : PName.{u + 1, u} P.Cond} (hσ : σ ∈ P.groundNames)
     (hτ : τ ∈ P.groundNames) : P.IsCoded (PName.memTest σ τ) := by
   obtain ⟨y, hy, -, rfl⟩ := mem_groundNames_iff.1 hτ
@@ -191,9 +199,9 @@ theorem isCoded_memTest {σ τ : PName.{u + 1, u} P.Cond} (hσ : σ ∈ P.ground
   ext p
   exact PName.mem_memTest
 
-/-- **The equality tests of the ground names are coded in the ground.** Over a transitive model of
-ZF, for ground names `σ` and `τ`, the conditions deciding through a child whether `σ` equals `τ`
-form a set coded in the ground. -/
+/-- *The equality tests of the ground names are coded in the ground.* Over a transitive model of ZF,
+for ground names {lean}`σ` and {lean}`τ`, the conditions deciding through a child whether {lean}`σ`
+equals {lean}`τ` form a set coded in the ground. -/
 theorem isCoded_eqTest {σ τ : PName.{u + 1, u} P.Cond} (hσ : σ ∈ P.groundNames)
     (hτ : τ ∈ P.groundNames) : P.IsCoded (PName.eqTest σ τ) := by
   have h₁ := isCoded_setOf_forcesEq hM hσ hτ
@@ -207,7 +215,7 @@ theorem isCoded_eqTest {σ τ : PName.{u + 1, u} P.Cond} (hσ : σ ∈ P.groundN
   ext p
   exact PName.mem_eqTest
 
-/-- **The atomic tests of the ground names are coded in the ground.** -/
+/-- *The atomic tests of the ground names are coded in the ground.* -/
 theorem isCoded_of_mem_atomicTests {D : Set P.Cond} (hD : D ∈ PName.atomicTests P.groundNames) :
     P.IsCoded D := by
   obtain ⟨σ, hσ, τ, hτ, rfl | rfl⟩ := PName.mem_atomicTests.1 hD
@@ -215,9 +223,9 @@ theorem isCoded_of_mem_atomicTests {D : Set P.Cond} (hD : D ∈ PName.atomicTest
 
 /-! ### The truth tests are coded in the ground -/
 
-/-- **The truth tests are coded in the ground.** Over a transitive model `M` of ZF, every truth
+/-- *The truth tests are coded in the ground.* Over a transitive model {lean}`M` of ZF, every truth
 test of a bounded formula of set theory with finitely many free variables, assigned ground names,
-over the ground names, is coded in `M`. -/
+over the ground names, is coded in {lean}`M`. -/
 theorem isCoded_of_mem_truthTests [Finite α] {v : α → P.groundNames}
     {φ : Language.set.BoundedFormula α n} {D : Set P.Cond}
     (hD : D ∈ PName.truthTests P.groundNames v φ) : P.IsCoded D := by
@@ -236,8 +244,9 @@ theorem isCoded_of_mem_truthTests [Finite α] {v : α → P.groundNames}
     exacts [ih hD,
       (isCoded_setOf_forces hM φ.all v xs).union hM (isCoded_setOf_exists_forces hM φ.not v xs)]
 
-/-- A filter generic over a transitive model `M` of ZF meets the truth tests, over the ground names,
-of every bounded formula of set theory with finitely many free variables, assigned ground names. -/
+/-- A filter generic over a transitive model {lean}`M` of ZF meets the truth tests, over the ground
+names, of every bounded formula of set theory with finitely many free variables, assigned ground
+names. -/
 theorem isGeneric_truthTests [Finite α] {G : PFilter P.Cond} (hG : G.IsGeneric P.codedDenseSets)
     (v : α → P.groundNames) (φ : Language.set.BoundedFormula α n) :
     G.IsGeneric (PName.truthTests P.groundNames v φ) :=
@@ -246,12 +255,13 @@ theorem isGeneric_truthTests [Finite α] {G : PFilter P.Cond} (hG : G.IsGeneric 
 
 /-! ### The truth lemma -/
 
-/-- **The truth lemma for filters generic over the ground.** Let `M` be a transitive model of ZF,
-`P` a preorder coded in `M`, and `G` a filter generic over `M`. For a bounded formula `φ` of set
-theory whose free variables, indexed by a finite type, are assigned ground names `v`, and ground
-names `xs` assigned to its bound variables, `φ` holds in the extension `M[G]` of the valuations
-of the ground names at the valuations of `v` and `xs` exactly when some condition of `G` forces
-`φ` at `v` and `xs`, the quantifiers of the forcing relation ranging over the ground names. -/
+/-- *The truth lemma for filters generic over the ground.* Let {lean}`M` be a transitive model of
+ZF, {lean}`P` a preorder coded in {lean}`M`, and {lean}`G` a filter generic over {lean}`M`. For a
+bounded formula {lean}`φ` of set theory whose free variables, indexed by a finite type, are assigned
+ground names {lean}`v`, and ground names {lean}`xs` assigned to its bound variables, {lean}`φ` holds
+in the extension $`M[G]` of the valuations of the ground names at the valuations of {lean}`v` and
+{lean}`xs` exactly when some condition of {lean}`G` forces {lean}`φ` at {lean}`v` and {lean}`xs`,
+the quantifiers of the forcing relation ranging over the ground names. -/
 theorem realize_toExtension_iff_exists_forces [Finite α] {G : PFilter P.Cond}
     (hG : G.IsGeneric P.codedDenseSets) (φ : Language.set.BoundedFormula α n)
     (v : α → P.groundNames) (xs : Fin n → P.groundNames) :
@@ -261,11 +271,12 @@ theorem realize_toExtension_iff_exists_forces [Finite α] {G : PFilter P.Cond}
   PName.realize_toExtension_iff_exists_forces (subnameClosed_groundNames hM)
     (isGeneric_truthTests hM hG v φ) xs
 
-/-- **Forcing is truth in the generic extensions of a countable ground.** Let `M` be a countable
-transitive model of ZF and `P` a preorder coded in `M`. A condition `p` forces a bounded formula
-`φ` of set theory, whose free variables, indexed by a finite type, are assigned ground names `v`,
-at ground names `xs` assigned to its bound variables, exactly when `φ` holds at the valuations of
-`v` and `xs` in the extension `M[G]` by every filter `G` generic over `M` containing `p`. -/
+/-- *Forcing is truth in the generic extensions of a countable ground.* Let {lean}`M` be a countable
+transitive model of ZF and {lean}`P` a preorder coded in {lean}`M`. A condition {lean}`p` forces a
+bounded formula {lean}`φ` of set theory, whose free variables, indexed by a finite type, are
+assigned ground names {lean}`v`, at ground names {lean}`xs` assigned to its bound variables, exactly
+when {lean}`φ` holds at the valuations of {lean}`v` and {lean}`xs` in the extension $`M[G]` by every
+filter $`G` generic over {lean}`M` containing {lean}`p`. -/
 theorem forces_iff_forall_realize_toExtension [Finite α] [Countable M]
     {φ : Language.set.BoundedFormula α n} {v : α → P.groundNames} {xs : Fin n → P.groundNames}
     {p : P.Cond} :

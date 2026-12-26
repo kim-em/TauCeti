@@ -8,36 +8,39 @@ module
 public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Defs
 import Mathlib.Algebra.Polynomial.Eval.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nontriviality survives restriction along an integral algebra
 
-A valuation of `L` restricts along `algebraMap K L` to a valuation of `K`, and this file records
-that the restriction of a nontrivial valuation is again nontrivial as soon as `L` is integral
-over `K`.
+A valuation of $`L` restricts along $`\operatorname{algebraMap}(K, L)` to a valuation of $`K`, and
+this file records that the restriction of a nontrivial valuation is again nontrivial as soon as $`L`
+is integral over $`K`.
 
 Integrality is what makes this true, and it is sharp: without it the restriction can collapse.
-The valuation of `K(t)` reading the `t`-adic order restricts to the trivial valuation on `K`.
+The valuation of $`K(t)` reading the $`t`-adic order restricts to the trivial valuation on $`K`.
 
-This is restriction of the *domain*, along a ring map. It is unrelated to
-`Valuation.RankOne.isNontrivial_restrict`, which restricts the *value group* of a valuation to its
-value subgroup and leaves the domain alone.
+This is restriction of the _domain_, along a ring map. It is unrelated to
+{name (scope := "Mathlib.RingTheory.Valuation.RankOne")}`Valuation.RankOne.isNontrivial_restrict`,
+which restricts the _value group_ of a valuation to its value subgroup and leaves the domain alone.
 
 ## Main results
 
-* `Valuation.isNontrivial_comap_algebraMap`: the restriction of a nontrivial valuation along an
-  integral algebra is nontrivial.
+* {forward}`Valuation.isNontrivial_comap_algebraMap`: the restriction of a nontrivial valuation
+  along an integral algebra is nontrivial.
 
 ## Implementation notes
 
 The proof adapts the vanishing-sum argument of Aaron Liu's
-`Valuation.exists_map_pow_eq_map_algebraMap_of_isAlgebraic` in
-`Mathlib.RingTheory.Valuation.Algebraic`. That lemma cannot be applied directly, since it needs
-the base `K` to be a field, while here `K` is only a commutative ring.
+{name (scope := "Mathlib.RingTheory.Valuation.Algebraic")}`Valuation.exists_map_pow_eq_map_algebraMap_of_isAlgebraic`
+in {module -checked}`Mathlib.RingTheory.Valuation.Algebraic`. That lemma cannot be applied directly,
+since it needs the base $`K` to be a field, while here $`K` is only a commutative ring.
 
 ## References
 
-* [A. J. Engler and A. Prestel, *Valued Fields*][engler2005].
+* {cite "engler2005"}[A. J. Engler and A. Prestel, _Valued Fields_].
 -/
 
 public section
@@ -47,7 +50,7 @@ namespace Valuation
 variable {K L Γ₀ : Type*} [CommRing K] [Ring L] [Algebra K L]
   [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- **The restriction of a nontrivial valuation along an integral algebra is nontrivial.** -/
+/-- *The restriction of a nontrivial valuation along an integral algebra is nontrivial.* -/
 theorem isNontrivial_comap_algebraMap [Algebra.IsIntegral K L] (v : Valuation L Γ₀)
     [v.IsNontrivial] : (v.comap (algebraMap K L)).IsNontrivial := by
   by_contra hcon

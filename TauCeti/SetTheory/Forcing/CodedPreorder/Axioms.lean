@@ -7,77 +7,86 @@ module
 
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Name
 public import TauCeti.SetTheory.Forcing.PName.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first axioms of set theory in the generic extension
 
-Let `P` be a preorder of forcing conditions coded in a transitive model `M` of ZF, and let `G` be
-a set of conditions. The generic extension `M[G]` is the extension
-`TauCeti.Forcing.PName.extension P.groundNames G` by the canonical ground-name domain: the
-valuations at `G` of the names coded in `M`, a substructure of the universe of sets. This file
-proves that `M[G]` satisfies the axioms of Extensionality, Empty Set, Pairing, Union, Infinity and
-Foundation, and constructs ground names for the empty set, unordered pairs, unions and an inductive
-set, with their valuation equations. None of the axioms needs `G` to be a filter, let alone
-generic over `M`, and Pairing and Union need of `M` only transitivity, the Separation schema, and
-Pairing or Union respectively.
+Let $`P` be a preorder of forcing conditions coded in a transitive model $`M` of ZF, and let $`G` be
+a set of conditions. The generic extension $`M[G]` is the extension
+{name}`TauCeti.Forcing.PName.extension` of {name}`TauCeti.Forcing.CodedPreorder.groundNames` of $`P`
+at $`G` by the canonical ground-name domain: the valuations at $`G` of the names coded in $`M`, a
+substructure of the universe of sets. This file proves that $`M[G]` satisfies the axioms of
+Extensionality, Empty Set, Pairing, Union, Infinity and Foundation, and constructs ground names for
+the empty set, unordered pairs, unions and an inductive set, with their valuation equations. None of
+the axioms needs $`G` to be a filter, let alone generic over $`M`, and Pairing and Union need of
+$`M` only transitivity, the Separation schema, and Pairing or Union respectively.
 
-* **Extensionality and Foundation.** The extension by a subname-closed family is transitive
-  (`TauCeti.Forcing.PName.SubnameClosed.mem_extension_of_mem`), hence extensional, and the ground
-  names are subname-closed over a transitive `M`. Every substructure of the universe of sets
-  satisfies Foundation (`ZFSet.realize_foundation_substructure`).
-* **Empty Set.** The empty set is a name code whose name has empty valuation at every `G`
-  (`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_empty`).
-* **Pairing.** For ground names `σ` coded by `x` and `τ` coded by `y`, and a condition `q ∈ G`, the
-  set `{⟨x, q⟩, ⟨y, q⟩}` belongs to `M` by Separation and Pairing in `M`, and codes a ground name
-  with valuation exactly `{σ[G], τ[G]}`
-  (`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_insert_singleton`).
-* **Union.** For a ground name `τ` coded by `x`, the set of the elements of the first entries of
-  the pairs in `x` belongs to `M` by Separation and Union in `M`, and codes a ground name whose
-  valuation contains the union of `τ[G]` for every `G`
-  (`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_sUnion_subset`); this suffices for the
-  Union axiom. Kunen's union name, coded by `TauCeti.Forcing.CodedPreorder.sUnionCode x`, codes
-  each grandchild `⟨σ, p⟩ ∈ π` of `⟨π, q⟩ ∈ x` at every common strengthening `r` of `p` and `q`;
-  its valuation is exactly the union of `τ[G]` at every upward closed, downward directed `G`, such
-  as a filter (`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sUnionCode`), and over a model of
-  ZF it is a ground name (`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_sUnion`).
-* **Infinity.** For nonempty `G`, the ground is contained in the extension
-  (`TauCeti.Forcing.CodedPreorder.mem_extension_of_mem`), and Infinity passes from a transitive set
-  to every substructure of the universe of sets containing it
-  (`ZFSet.IsTransitive.realize_infinity_substructure`). The check name of an inductive set of `M`
-  built from a condition `q` has that set as valuation at every `G` containing `q`
-  (`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_inductive`).
+* *Extensionality and Foundation.* The extension by a subname-closed family is transitive
+  ({name}`TauCeti.Forcing.PName.SubnameClosed.mem_extension_of_mem`), hence extensional, and the
+  ground names are subname-closed over a transitive $`M`. Every substructure of the universe of sets
+  satisfies Foundation ({name}`ZFSet.realize_foundation_substructure`).
+* *Empty Set.* The empty set is a name code whose name has empty valuation at every $`G`
+  ({forward}`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_empty`).
+* *Pairing.* For ground names $`\sigma` coded by $`x` and $`\tau` coded by $`y`, and a condition
+  $`q \in G`, the set $`\{\langle x, q\rangle, \langle y, q\rangle\}` belongs to $`M` by Separation
+  and Pairing in $`M`, and codes a ground name with valuation exactly $`\{\sigma[G], \tau[G]\}`
+  ({forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_insert_singleton`).
+* *Union.* For a ground name $`\tau` coded by $`x`, the set of the elements of the first entries of
+  the pairs in $`x` belongs to $`M` by Separation and Union in $`M`, and codes a ground name whose
+  valuation contains the union of $`\tau[G]` for every $`G`
+  ({forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_sUnion_subset`); this suffices for
+  the Union axiom. Kunen's union name, coded by
+  {forward_lean}`TauCeti.Forcing.CodedPreorder.sUnionCode x`, codes each grandchild
+  $`\langle\sigma, p\rangle \in \pi` of $`\langle\pi, q\rangle \in x` at every common strengthening
+  $`r` of $`p` and $`q`; its valuation is exactly the union of $`\tau[G]` at every upward closed,
+  downward directed $`G`, such as a filter
+  ({forward}`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sUnionCode`), and over a model of ZF it
+  is a ground name
+  ({forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_sUnion`).
+* *Infinity.* For nonempty $`G`, the ground is contained in the extension
+  ({forward}`TauCeti.Forcing.CodedPreorder.mem_extension_of_mem`), and Infinity passes from a
+  transitive set to every substructure of the universe of sets containing it
+  ({name}`ZFSet.IsTransitive.realize_infinity_substructure`). The check name of an inductive set of
+  $`M` built from a condition $`q` has that set as valuation at every $`G` containing $`q`
+  ({forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_inductive`).
 
-Pairing and Infinity need `G` to be nonempty: at the empty set of conditions every name has empty
-valuation, and the extension `{∅}` satisfies neither.
+Pairing and Infinity need $`G` to be nonempty: at the empty set of conditions every name has empty
+valuation, and the extension $`\{\emptyset\}` satisfies neither.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.realize_extensionality_extension`,
-  `TauCeti.Forcing.CodedPreorder.realize_foundation_extension`,
-  `TauCeti.Forcing.CodedPreorder.realize_emptySet_extension`,
-  `TauCeti.Forcing.CodedPreorder.realize_pairing_extension`,
-  `TauCeti.Forcing.CodedPreorder.realize_union_extension`,
-  `TauCeti.Forcing.CodedPreorder.realize_infinity_extension`: the generic extension of a
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_extensionality_extension`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_foundation_extension`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_emptySet_extension`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_pairing_extension`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_union_extension`,
+  {forward}`TauCeti.Forcing.CodedPreorder.realize_infinity_extension`: the generic extension of a
   transitive model of ZF satisfies Extensionality, Foundation, Empty Set, Pairing, Union and
-  Infinity; all but Infinity are proved from the particular properties of `M` they use.
-* `TauCeti.Forcing.CodedPreorder.mk_val_decodeName_empty`,
-  `TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_insert_singleton`,
-  `TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_sUnion_subset`,
-  `TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_sUnion`,
-  `TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_inductive`: the ground names for
-  the empty set, pairs, unions and an inductive set, with their valuations.
-* `TauCeti.Forcing.CodedPreorder.sUnionCode`, `TauCeti.Forcing.CodedPreorder.sUnionCode_mem`,
-  `TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sUnionCode`: the code of Kunen's union name, an
-  element of a transitive model of ZF containing the code it is built from, and its valuation.
-* `TauCeti.Forcing.CodedPreorder.mem_extension_of_mem`: the ground is contained in the extension.
+  Infinity; all but Infinity are proved from the particular properties of $`M` they use.
+* {forward}`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_empty`,
+  {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_insert_singleton`,
+  {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_sUnion_subset`,
+  {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_sUnion`,
+  {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_inductive`: the ground
+  names for the empty set, pairs, unions and an inductive set, with their valuations.
+* {forward}`TauCeti.Forcing.CodedPreorder.sUnionCode`,
+  {forward}`TauCeti.Forcing.CodedPreorder.sUnionCode_mem`,
+  {forward}`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sUnionCode`: the code of Kunen's union
+  name, an element of a transitive model of ZF containing the code it is built from, and its
+  valuation.
+* {forward}`TauCeti.Forcing.CodedPreorder.mem_extension_of_mem`: the ground is contained in the
+  extension.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII (the names `up(σ, τ)` of unordered pairs, the union name built from the domains of
-  the names in the domain of a name, and the verification of the axioms in `M[G]` from its
-  transitivity and from `M ⊆ M[G]`).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (the proof of
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980), Chapter
+  VII (the names $`up(\sigma, \tau)` of unordered pairs, the union name built from the domains of
+  the names in the domain of a name, and the verification of the axioms in $`M[G]` from its
+  transitivity and from $`M \subseteq M[G]`).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (the proof of
   the Generic Model Theorem).
 -/
 
@@ -91,26 +100,26 @@ open ZFSet FirstOrder Language
 
 variable {M : ZFSet.{u}} {P : CodedPreorder M} {G : Set P.Cond} {σ τ : PName.{u + 1, u} P.Cond}
 
-/-- **Extensionality in the extension.** Over a transitive set `M`, the extension by the ground
+/-- *Extensionality in the extension.* Over a transitive set {lean}`M`, the extension by the ground
 names at any set of conditions satisfies Extensionality. -/
 theorem realize_extensionality_extension (hM : M.IsTransitive) (G : Set P.Cond) :
     PName.extension P.groundNames G ⊨ set.extensionality :=
   (subnameClosed_groundNames hM).realize_extensionality_extension
 
-/-- **Foundation in the extension.** The extension by the ground names at any set of conditions
+/-- *Foundation in the extension.* The extension by the ground names at any set of conditions
 satisfies Foundation. -/
 theorem realize_foundation_extension (G : Set P.Cond) :
     PName.extension P.groundNames G ⊨ set.foundation :=
   realize_foundation_substructure _
 
-/-- **The empty name.** The name coded by the empty set has empty valuation at every set of
+/-- *The empty name.* The name coded by the empty set has empty valuation at every set of
 conditions. -/
 @[simp]
 theorem mk_val_decodeName_empty (G : Set P.Cond) : ZFSet.mk ((P.decodeName ∅).val G) = ∅ :=
   (eq_empty _).2 fun _ h ↦ by simpa using mem_mk_val_decodeName_iff.1 h
 
-/-- **Empty Set in the extension.** When the empty set belongs to `M`, the extension by the ground
-names at any set of conditions satisfies the Empty Set Axiom. -/
+/-- *Empty Set in the extension.* When the empty set belongs to {lean}`M`, the extension by the
+ground names at any set of conditions satisfies the Empty Set Axiom. -/
 theorem realize_emptySet_extension (h : (∅ : ZFSet.{u}) ∈ M) (G : Set P.Cond) :
     PName.extension P.groundNames G ⊨ set.emptySet :=
   realize_emptySet_substructure
@@ -122,10 +131,10 @@ variable (hM : M.IsTransitive)
   (hsep : ∀ n (φ : Language.set.Formula (Fin n ⊕ Fin 1)), M ⊨ set.separation φ)
 include hM hsep
 
-/-- **The pair name.** Over a transitive set `M` satisfying Separation and Pairing, at a nonempty
-set `G` of conditions, the unordered pair of the valuations of two ground names is the valuation of
-a ground name: the name coded by `{⟨x, q⟩, ⟨y, q⟩}`, for codes `x` and `y` of the two names and a
-condition `q ∈ G`. -/
+/-- *The pair name.* Over a transitive set {lean}`M` satisfying Separation and Pairing, at a
+nonempty set {lean}`G` of conditions, the unordered pair of the valuations of two ground names is
+the valuation of a ground name: the name coded by $`\{\langle x, q\rangle, \langle y, q\rangle\}`,
+for codes $`x` and $`y` of the two names and a condition $`q \in G`. -/
 theorem exists_mem_groundNames_mk_val_eq_insert_singleton (hP : M ⊨ set.pairing)
     (hσ : σ ∈ P.groundNames) (hτ : τ ∈ P.groundNames) (hG : G.Nonempty) :
     ∃ ρ ∈ P.groundNames, ZFSet.mk (ρ.val G) = {ZFSet.mk (σ.val G), ZFSet.mk (τ.val G)} := by
@@ -148,10 +157,10 @@ theorem exists_mem_groundNames_mk_val_eq_insert_singleton (hP : M ⊨ set.pairin
     · rintro (rfl | rfl)
       exacts [⟨x, q, hq, mem_pair.2 (.inl rfl), rfl⟩, ⟨y, q, hq, mem_pair.2 (.inr rfl), rfl⟩]
 
-/-- **A union name.** Over a transitive set `M` satisfying Separation and Union, at any set `G` of
-conditions, the union of the valuation of a ground name `τ` is contained in the valuation of a
-ground name: the name coded by the set of the elements of the first entries of the pairs in a code
-of `τ`. -/
+/-- *A union name.* Over a transitive set {lean}`M` satisfying Separation and Union, at any set
+{lean}`G` of conditions, the union of the valuation of a ground name {lean}`τ` is contained in the
+valuation of a ground name: the name coded by the set of the elements of the first entries of the
+pairs in a code of {lean}`τ`. -/
 theorem exists_mem_groundNames_sUnion_subset (hU : M ⊨ set.union) (hτ : τ ∈ P.groundNames)
     (G : Set P.Cond) :
     ∃ ρ ∈ P.groundNames, ⋃₀ ZFSet.mk (τ.val G) ⊆ ZFSet.mk (ρ.val G) := by
@@ -190,8 +199,8 @@ theorem exists_mem_groundNames_sUnion_subset (hU : M ⊨ set.union) (hτ : τ �
     obtain ⟨σ, r, hr, hσ, rfl⟩ := mem_mk_val_decodeName_iff.1 hz
     exact mem_mk_val_decodeName_iff.2 ⟨σ, r, hr, hmem.2 ⟨π, q.val, hπ, hσ⟩, rfl⟩
 
-/-- **Pairing in the extension.** Over a transitive set `M` satisfying Separation and Pairing, the
-extension by the ground names at a nonempty set of conditions satisfies the Axiom of Pairing. -/
+/-- *Pairing in the extension.* Over a transitive set {lean}`M` satisfying Separation and Pairing,
+the extension by the ground names at a nonempty set of conditions satisfies the Axiom of Pairing. -/
 theorem realize_pairing_extension (hP : M ⊨ set.pairing) (hG : G.Nonempty) :
     PName.extension P.groundNames G ⊨ set.pairing := by
   rw [set.realize_pairing]
@@ -201,7 +210,7 @@ theorem realize_pairing_extension (hP : M ⊨ set.pairing) (hG : G.Nonempty) :
   obtain ⟨ρ, hρ, he⟩ := exists_mem_groundNames_mk_val_eq_insert_singleton hM hsep hP hσ hτ hG
   exact ⟨⟨_, PName.mem_extension_iff.2 ⟨ρ, hρ, rfl⟩⟩, by simp [he], by simp [he]⟩
 
-/-- **Union in the extension.** Over a transitive set `M` satisfying Separation and Union, the
+/-- *Union in the extension.* Over a transitive set {lean}`M` satisfying Separation and Union, the
 extension by the ground names at any set of conditions satisfies the Axiom of Union. -/
 theorem realize_union_extension (hU : M ⊨ set.union) (G : Set P.Cond) :
     PName.extension P.groundNames G ⊨ set.union := by
@@ -222,16 +231,17 @@ section SUnionCode
 variable {x : ZFSet.{u}}
 
 variable (P) in
-/-- The *union code* of a set `x`: the set of pairs `⟨σ, r⟩` for which `x` contains a pair
-`⟨π, q⟩`, `π` contains a pair `⟨σ, p⟩`, and `r` is a condition with `r ≤ q` and `r ≤ p`. When `x`
-codes a name `τ`, it codes Kunen's union name of `τ`, whose valuation at a filter is the union of
-that of `τ` (`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sUnionCode`). -/
+/-- The _union code_ of a set {lean}`x`: the set of pairs $`\langle\sigma, r\rangle` for which
+{lean}`x` contains a pair $`\langle\pi, q\rangle`, $`\pi` contains a pair
+$`\langle\sigma, p\rangle`, and $`r` is a condition with $`r \le q` and $`r \le p`. When {lean}`x`
+codes a name $`\tau`, it codes Kunen's union name of $`\tau`, whose valuation at a filter is the
+union of that of $`\tau` ({forward}`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sUnionCode`). -/
 noncomputable def sUnionCode (x : ZFSet.{u}) : ZFSet.{u} :=
   (prod (⋃₀ ⋃₀ ⋃₀ ⋃₀ ⋃₀ x) P.carrier).sep fun w ↦ ∃ σ r π q p, w = pair σ r ∧ pair π q ∈ x ∧
     pair σ p ∈ π ∧ pair r q ∈ (P.rel : ZFSet.{u}) ∧ pair r p ∈ (P.rel : ZFSet.{u})
 
-/-- The elements of the union code of `x` are the pairs `⟨σ, r⟩` with `⟨σ, p⟩ ∈ π`, `⟨π, q⟩ ∈ x`,
-`r ≤ q` and `r ≤ p`. -/
+/-- The elements of the union code of {lean}`x` are the pairs $`\langle\sigma, r\rangle` with
+$`\langle\sigma, p\rangle \in \pi`, $`\langle\pi, q\rangle \in x`, $`r \le q` and $`r \le p`. -/
 @[simp]
 theorem mem_sUnionCode {w : ZFSet.{u}} : w ∈ P.sUnionCode x ↔ ∃ σ r π q p, w = pair σ r ∧
     pair π q ∈ x ∧ pair σ p ∈ π ∧ pair r q ∈ (P.rel : ZFSet.{u}) ∧
@@ -251,9 +261,9 @@ theorem isNameCode_sUnionCode (hx : P.IsNameCode x) : P.IsNameCode (P.sUnionCode
   exact ⟨σ, r, (P.mem_carrier_of_pair_mem_rel hrq).1, rfl,
     ((hx.of_pair_mem hπ).1.of_pair_mem hσ).1⟩
 
-/-- **The valuation of the union name.** At an upward closed, downward directed set `G` of
-conditions, such as a filter, the valuation of the name coded by the union code of `x` is the union
-of the valuation of the name coded by `x`. -/
+/-- *The valuation of the union name.* At an upward closed, downward directed set {lean}`G` of
+conditions, such as a filter, the valuation of the name coded by the union code of {lean}`x` is the
+union of the valuation of the name coded by {lean}`x`. -/
 theorem mk_val_decodeName_sUnionCode {G : Set P.Cond} (hu : IsUpperSet G)
     (hd : DirectedOn (· ≥ ·) G) :
     ZFSet.mk ((P.decodeName (P.sUnionCode x)).val G) = ⋃₀ ZFSet.mk ((P.decodeName x).val G) := by
@@ -275,8 +285,8 @@ theorem mk_val_decodeName_sUnionCode {G : Set P.Cond} (hu : IsUpperSet G)
     exact ⟨σ, r, hr, mem_sUnionCode.2 ⟨σ, r.val, π, q.val, p.val, rfl, hπ, hσ, Cond.le_def.1 hrq,
       Cond.le_def.1 hrp⟩, rfl⟩
 
-/-- **The union code in a transitive model of ZF.** The union code of an element of a transitive
-model `M` of ZF is an element of `M`. -/
+/-- *The union code in a transitive model of ZF.* The union code of an element of a transitive
+model {lean}`M` of ZF is an element of {lean}`M`. -/
 theorem sUnionCode_mem (hM : M.IsTransitive) [M ⊨ Theory.zf] (hxM : x ∈ M) :
     P.sUnionCode x ∈ M := by
   refine hM.sep_mem_of_definable ?_ (hM.prod_mem (hM.sUnion_mem (hM.sUnion_mem (hM.sUnion_mem
@@ -320,15 +330,16 @@ section Ground
 variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
-/-- **The ground lies in the extension.** Over a transitive model `M` of ZF, at a nonempty set of
-conditions, every element of `M` belongs to the extension by the ground names. -/
+/-- *The ground lies in the extension.* Over a transitive model {lean}`M` of ZF, at a nonempty set
+of conditions, every element of {lean}`M` belongs to the extension by the ground names. -/
 theorem mem_extension_of_mem (hG : G.Nonempty) {y : ZFSet.{u}} (hy : y ∈ M) :
     y ∈ PName.extension P.groundNames G :=
   PName.mem_extension_iff.2 (P.exists_mem_groundNames_mk_val_eq hM hG hy)
 
-/-- **The union name.** Over a transitive model `M` of ZF, the union of the valuation of a ground
-name `τ` is the valuation of a single ground name at every upward closed, downward directed set of
-conditions, such as a filter: the name coded by the union code of a code of `τ`. -/
+/-- *The union name.* Over a transitive model {lean}`M` of ZF, the union of the valuation of a
+ground name {lean}`τ` is the valuation of a single ground name at every upward closed, downward
+directed set of conditions, such as a filter: the name coded by the union code of a code of
+{lean}`τ`. -/
 theorem exists_mem_groundNames_mk_val_eq_sUnion (hτ : τ ∈ P.groundNames) :
     ∃ ρ ∈ P.groundNames, ∀ G : Set P.Cond, IsUpperSet G → DirectedOn (· ≥ ·) G →
       ZFSet.mk (ρ.val G) = ⋃₀ ZFSet.mk (τ.val G) := by
@@ -336,9 +347,9 @@ theorem exists_mem_groundNames_mk_val_eq_sUnion (hτ : τ ∈ P.groundNames) :
   exact ⟨_, decodeName_mem_groundNames (sUnionCode_mem hM hxM) (isNameCode_sUnionCode hx),
     fun _ ↦ mk_val_decodeName_sUnionCode⟩
 
-/-- **An inductive name.** Over a transitive model `M` of ZF, for a condition `q`, some set
-`I ∈ M` containing `∅` and closed under `y ↦ y ∪ {y}` is the valuation of a ground name at every
-set of conditions containing `q`. -/
+/-- *An inductive name.* Over a transitive model {lean}`M` of ZF, for a condition {lean}`q`, some
+set $`I \in M` containing {lean}`(∅ : ZFSet)` and closed under $`y \mapsto y \cup \{y\}` is the
+valuation of a ground name at every set of conditions containing {lean}`q`. -/
 theorem exists_mem_groundNames_mk_val_eq_inductive (q : P.Cond) :
     ∃ ρ ∈ P.groundNames, ∃ I ∈ M, ∅ ∈ I ∧ (∀ y ∈ I, insert y y ∈ I) ∧
       ∀ G : Set P.Cond, q ∈ G → ZFSet.mk (ρ.val G) = I := by
@@ -347,8 +358,8 @@ theorem exists_mem_groundNames_mk_val_eq_inductive (q : P.Cond) :
   exact ⟨_, decodeName_checkCode_mem_groundNames hM q.mem_carrier hIM, I, hIM, h0, hs,
     fun _ hq ↦ mk_val_decodeName_checkCode hq I⟩
 
-/-- **Infinity in the extension.** Over a transitive model `M` of ZF, the extension by the ground
-names at a nonempty set of conditions satisfies the Axiom of Infinity. -/
+/-- *Infinity in the extension.* Over a transitive model {lean}`M` of ZF, the extension by the
+ground names at a nonempty set of conditions satisfies the Axiom of Infinity. -/
 theorem realize_infinity_extension (hG : G.Nonempty) :
     PName.extension P.groundNames G ⊨ set.infinity :=
   -- The extension contains `M`, whose witness of Infinity is one for the extension.

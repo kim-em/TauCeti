@@ -9,44 +9,57 @@ public import TauCeti.Algebra.Order.GroupWithZero.NegLog
 public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.Algebra.Order.Monoid.TypeTags
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive valuations attached to multiplicative valuations
 
-A valuation with values in `Mᵐ⁰ = WithZero (Multiplicative M)` carries the same information as an
-additive valuation with values in `WithTop M = M ∪ {∞}`, the dictionary between the two being
-`WithZero.negLog`, which sends `WithZero.exp m` to `-m` and `0` to `∞`. This file records that
-translation, in both directions.
+A valuation with values in $`M^{m0}` $`=` {forward_lean}`WithZero (Multiplicative M)` carries the
+same information as an additive valuation with values in
+$`\operatorname{WithTop}(M) = M \cup \{\infty\}`, the dictionary between the two being
+{name}`WithZero.negLog`, which sends {forward_lean}`WithZero.exp m` to $`-m` and $`0` to $`\infty`.
+This file records that translation, in both directions.
 
-`Valuation.toAddValuation` already exhibits the bijection
-`Valuation R Γ₀ ≃ AddValuation R (Additive Γ₀)ᵒᵈ`, but its codomain is a type synonym for `Γ₀`
-itself, whereas an additive valuation is usually taken to have values in a type of the shape
-`M ∪ {∞}`. Composing it with the order-and-additive isomorphism `WithZero.orderAddIsoWithTop`
-lands in `WithTop M`.
+{name}`Valuation.toAddValuation` already exhibits the bijection
+$`\operatorname{Valuation}(R, \Gamma_0) \simeq \operatorname{AddValuation}(R, \operatorname{Additive}(\Gamma_0)^{\mathrm{od}})`,
+but its codomain is a type synonym for $`\Gamma_0` itself, whereas an additive valuation is usually
+taken to have values in a type of the shape $`M \cup \{\infty\}`. Composing it with the
+order-and-additive isomorphism {name}`WithZero.orderAddIsoWithTop` lands in
+{forward_lean}`WithTop M`.
 
-Adapted from William Coram's [Mathlib PR #43580](https://github.com/leanprover-community/mathlib4/pull/43580),
-revision `d87db7956b7510870d514f10da52a0f22a5e54a6`.
+Adapted from William Coram's [Mathlib PR
+#43580](https://github.com/leanprover-community/mathlib4/pull/43580), revision
+[d87db7956b7510870d514f10da52a0f22a5e54a6][mathlib4-d87db79].
 
 ## Main definitions
 
-* `Valuation.addVal`: the additive valuation `R → WithTop M` attached to a valuation
-  `v : Valuation R Mᵐ⁰`, sending `x` to `WithZero.negLog (v x)`.
-* `Valuation.addValValueGroup`: the additive valuation attached to an arbitrary valuation
-  `v : Valuation R Γ₀`, with values in `WithTop` of the value group of `v` written additively.
-* `AddValuation.expNeg`: the inverse conversion, sending an additive valuation
-  `v : R → WithTop M` to the valuation `x ↦ exp (-v x)` with values in `Mᵐ⁰`, such as the order of
-  vanishing of meromorphic functions to a normalized discrete valuation `R → ℤᵐ⁰`.
+* {forward}`Valuation.addVal`: the additive valuation {forward_lean}`R → WithTop M` attached to a
+  valuation $`v : \operatorname{Valuation}(R, M^{m0})`, sending $`x` to {name}`WithZero.negLog` of
+  $`v(x)`.
+* {forward}`Valuation.addValValueGroup`: the additive valuation attached to an arbitrary valuation
+  $`v : \operatorname{Valuation}(R, \Gamma_0)`, with values in {name}`WithTop` of the value group of
+  $`v` written additively.
+* {forward}`AddValuation.expNeg`: the inverse conversion, sending an additive valuation
+  $`v : R \to \operatorname{WithTop}(M)` to the valuation $`x \mapsto \exp(-v(x))` with values in
+  $`M^{m0}`, such as the order of vanishing of meromorphic functions to a normalized discrete
+  valuation $`R \to \mathbb{Z}^{m0}`.
 
 ## Main results
 
-* `Valuation.addVal_apply` and `Valuation.addVal_eq_coe`: the characteristic equations
-  of the conversion. In particular, `simp` gives `v.addVal x = ∞ ↔ v x = 0`.
-* `Valuation.addVal_map`: `Valuation.addVal` is natural in `M`, in the sense that pushing `v`
-  forward along the multiplicative form of `f` pushes `v.addVal` forward along `f`.
-* `AddValuation.addVal_expNeg` and `Valuation.expNeg_addVal`: `AddValuation.expNeg` and
-  `Valuation.addVal` are inverse to each other.
-* `AddValuation.expNeg_le_expNeg_iff`: `AddValuation.expNeg` reverses the order, so that `simp`
-  gives `v.expNeg x ≤ 1 ↔ 0 ≤ v x`.
+* {forward}`Valuation.addVal_apply` and {forward}`Valuation.addVal_eq_coe`: the characteristic
+  equations of the conversion. In particular, {tactic}`simp` gives
+  $`\operatorname{addVal}(v)(x) = \infty \iff v(x) = 0`.
+* {forward}`Valuation.addVal_map`: {forward}`Valuation.addVal` is natural in $`M`, in the sense that
+  pushing $`v` forward along the multiplicative form of $`f` pushes {forward}`Valuation.addVal` of
+  $`v` forward along $`f`.
+* {forward}`AddValuation.addVal_expNeg` and {forward}`Valuation.expNeg_addVal`:
+  {forward}`AddValuation.expNeg` and {forward}`Valuation.addVal` are inverse to each other.
+* {forward}`AddValuation.expNeg_le_expNeg_iff`: {forward}`AddValuation.expNeg` reverses the order,
+  so that {tactic}`simp` gives $`\operatorname{expNeg}(v)(x) \le 1 \iff 0 \le v(x)`.
+
+[mathlib4-d87db79]: https://github.com/leanprover-community/mathlib4/tree/d87db7956b7510870d514f10da52a0f22a5e54a6
 -/
 
 public section
@@ -60,15 +73,15 @@ open WithZero
 variable {R M N : Type*} [Ring R] [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
   [AddCommGroup N] [LinearOrder N] [IsOrderedAddMonoid N]
 
-/-- The additive valuation with values in `WithTop M = M ∪ {∞}` attached to a valuation `v` with
-values in `Mᵐ⁰`: it sends `x` to `WithZero.negLog (v x)`, so that `WithZero.exp m ↦ -m` and
-`0 ↦ ∞`. -/
+/-- The additive valuation with values in $`\operatorname{WithTop}(M) = M \cup \{\infty\}` attached
+to a valuation {lean}`v` with values in $`M^{m0}`: it sends $`x` to {name}`WithZero.negLog` of
+$`v(x)`, so that $`\operatorname{exp}(m) \mapsto -m` and $`0 \mapsto \infty`. -/
 def addVal (v : Valuation R Mᵐ⁰) : AddValuation R (WithTop M) :=
   v.toAddValuation.map (OrderAddMonoidHom.ofClass (orderAddIsoWithTop M))
     ((orderAddIsoWithTop_apply _).trans negLog_zero)
 
 /-- The conversion is the existing type-tagged additive valuation, followed by the
-order-additive isomorphism to `WithTop M`. -/
+order-additive isomorphism to {lean}`WithTop M`. -/
 lemma addVal_def (v : Valuation R Mᵐ⁰) :
     v.addVal = v.toAddValuation.map (OrderAddMonoidHom.ofClass (orderAddIsoWithTop M))
       ((orderAddIsoWithTop_apply _).trans negLog_zero) := (rfl)
@@ -98,8 +111,8 @@ open MonoidWithZeroHom
 
 variable {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀)
 
-/-- The additive valuation attached to an arbitrary valuation `v : Valuation R Γ₀`, with values in
-`WithTop` of the value group of `v` written additively. -/
+/-- The additive valuation attached to an arbitrary valuation {lean}`v : Valuation R Γ₀`, with
+values in {name}`WithTop` of the value group of {lean}`v` written additively. -/
 noncomputable def addValValueGroup :
     AddValuation R (WithTop (Additive (valueGroup (v : R →*₀ Γ₀)))) :=
   addVal (M := Additive (valueGroup (v : R →*₀ Γ₀))) v.restrict
@@ -128,16 +141,18 @@ open WithZero
 
 variable {R M : Type*} [Ring R] [AddCommGroup M] [LinearOrder M] [IsOrderedAddMonoid M]
 
-/-- The valuation with values in `Mᵐ⁰` attached to an additive valuation `v` with values in
-`WithTop M = M ∪ {∞}`: it sends `x` to `exp (-v x)`, and to `0` when `v x = ∞`. This is the
-inverse of `Valuation.addVal`, defined through the inverse of `WithZero.orderAddIsoWithTop`. -/
+/-- The valuation with values in $`M^{m0}` attached to an additive valuation {lean}`v` with values
+in $`\operatorname{WithTop}(M) = M \cup \{\infty\}`: it sends $`x` to $`\exp(-v(x))`, and to $`0`
+when $`v x = \infty`. This is the inverse of {name}`Valuation.addVal`, defined through the inverse
+of {name}`WithZero.orderAddIsoWithTop`. -/
 def expNeg (v : AddValuation R (WithTop M)) : Valuation R Mᵐ⁰ :=
   Valuation.ofAddValuation
     (v.map (OrderAddMonoidHom.ofClass (orderAddIsoWithTop M).symm)
       ((orderAddIsoWithTop M).symm.toOrderIso.map_top))
 
-/-- The conversion is the inverse of the order-additive isomorphism `WithZero.orderAddIsoWithTop`,
-applied to the values of `v`, read as a multiplicative valuation. -/
+/-- The conversion is the inverse of the order-additive isomorphism
+{name}`WithZero.orderAddIsoWithTop`, applied to the values of {lean}`v`, read as a multiplicative
+valuation. -/
 lemma expNeg_def (v : AddValuation R (WithTop M)) :
     v.expNeg = Valuation.ofAddValuation
       (v.map (OrderAddMonoidHom.ofClass (orderAddIsoWithTop M).symm)
@@ -163,7 +178,8 @@ lemma expNeg_eq_zero_iff : v.expNeg x = 0 ↔ v x = ⊤ := by
 lemma expNeg_eq_one_iff : v.expNeg x = 1 ↔ v x = 0 := by
   simpa using expNeg_eq_exp_iff (v := v) (x := x) (m := 0)
 
-/-- `AddValuation.expNeg` reverses the order: a larger additive value means a smaller valuation. -/
+/-- {name}`AddValuation.expNeg` reverses the order: a larger additive value means a smaller
+valuation. -/
 lemma expNeg_le_expNeg_iff : v.expNeg x ≤ v.expNeg y ↔ v y ≤ v x := by
   rw [← negLog_le_negLog, negLog_expNeg, negLog_expNeg]
 
@@ -178,14 +194,14 @@ lemma expNeg_le_one_iff : v.expNeg x ≤ 1 ↔ 0 ≤ v x := by
 lemma expNeg_lt_one_iff : v.expNeg x < 1 ↔ 0 < v x := by
   simpa using expNeg_lt_expNeg_iff (v := v) (x := x) (y := 1)
 
-/-- `AddValuation.expNeg` is a left inverse of `Valuation.addVal`. -/
+/-- {name}`AddValuation.expNeg` is a left inverse of {name}`Valuation.addVal`. -/
 @[simp]
 lemma addVal_expNeg (v : AddValuation R (WithTop M)) : v.expNeg.addVal = v :=
   AddValuation.ext fun x ↦ by rw [Valuation.addVal_apply, negLog_expNeg]
 
 end AddValuation
 
-/-- `AddValuation.expNeg` is a right inverse of `Valuation.addVal`. -/
+/-- {name}`AddValuation.expNeg` is a right inverse of {name}`Valuation.addVal`. -/
 @[simp]
 lemma Valuation.expNeg_addVal {R M : Type*} [Ring R] [AddCommGroup M] [LinearOrder M]
     [IsOrderedAddMonoid M] (v : Valuation R Mᵐ⁰) : v.addVal.expNeg = v :=

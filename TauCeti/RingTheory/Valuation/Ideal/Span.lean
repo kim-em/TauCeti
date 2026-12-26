@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Valuation.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements of a span in a ring with total divisibility
 
 In a commutative semiring in which any two elements are comparable for divisibility
-(`PreValuationRing`, for instance a valuation ring), the ideal spanned by a nonempty set `s`
-consists of the multiples of members of `s`: each of its elements is divisible by some member
-of `s`.
+({name}`PreValuationRing`, for instance a valuation ring), the ideal spanned by a nonempty set $`s`
+consists of the multiples of members of $`s`: each of its elements is divisible by some member
+of $`s`.
 
 ## Main results
 
-* `Ideal.exists_mem_dvd_of_mem_span`: over a commutative semiring with total divisibility, each
-  element of the ideal spanned by a nonempty set `s` is divisible by a member of `s`.
+* {forward}`Ideal.exists_mem_dvd_of_mem_span`: over a commutative semiring with total divisibility,
+  each element of the ideal spanned by a nonempty set $`s` is divisible by a member of $`s`.
 -/
 
 public section
@@ -26,7 +29,8 @@ public section
 namespace Ideal
 
 /-- Over a commutative semiring with total divisibility, for instance a valuation ring, every
-element of the ideal spanned by a nonempty set `s` is divisible by some member of `s`. -/
+element of the ideal spanned by a nonempty set {lean}`s` is divisible by some member of {lean}`s`.
+-/
 theorem exists_mem_dvd_of_mem_span {R : Type*} [CommSemiring R] [PreValuationRing R]
     {s : Set R} (hs : s.Nonempty) {x : R} (hx : x ∈ span s) : ∃ y ∈ s, y ∣ x := by
   induction hx using Submodule.span_induction with

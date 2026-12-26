@@ -14,19 +14,22 @@ import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Valuation.Integral
 import TauCeti.RingTheory.Valuation.Ideal.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation extensions from valuative relations
 
-Mathlib has two compatible notions of one valuation extending another. `ValuativeExtension A B`
-states the relation intrinsically, without choosing value groups, while
-`Valuation.HasExtension vA vB` states that the pullback of `vB` is equivalent to `vA`.
+Mathlib has two compatible notions of one valuation extending another. {name}`ValuativeExtension`
+$`A` $`B` states the relation intrinsically, without choosing value groups, while
+{name}`Valuation.HasExtension` $`vA` $`vB` states that the pullback of $`vB` is equivalent to $`vA`.
 
 This file supplies the canonical bridge for the valuations attached to valuative relations. It
 allows Mathlib's valuation-extension API, including its algebra maps between valuation rings and
-residue fields, to be used directly from a `ValuativeExtension` hypothesis: through it, Mathlib's
-instance `Valuation.HasExtension.instAlgebraInteger` provides the algebra structure on the
-valuation rings.
+residue fields, to be used directly from a {name}`ValuativeExtension` hypothesis: through it,
+Mathlib's instance {name}`Valuation.HasExtension.instAlgebraInteger` provides the algebra structure
+on the valuation rings.
 
 In an algebraic field extension, the nonzero values of the base field are coinitial among the
 nonzero values of the extension. This provides the small base-field elements needed to compare
@@ -34,32 +37,34 @@ the two valuative topologies.
 
 ## Main results
 
-* `ValuativeExtension.trans`: compatibility of valuative relations in an algebra tower.
-* `ValuativeExtension.of_tower_top`: compatibility of the bottom step of a tower whose
+* {forward}`ValuativeExtension.trans`: compatibility of valuative relations in an algebra tower.
+* {forward}`ValuativeExtension.of_tower_top`: compatibility of the bottom step of a tower whose
   top step and composite are compatible.
-* `ValuativeExtension.valuationHasExtension`: the canonical valuation on `B` extends the
-  canonical valuation on `A`.
-* `ValuativeRel.IsNontrivial.of_valuativeExtension`: a compatible extension of a nontrivial
+* {forward}`ValuativeExtension.valuationHasExtension`: the canonical valuation on $`B` extends the
+  canonical valuation on $`A`.
+* {forward}`ValuativeRel.IsNontrivial.of_valuativeExtension`: a compatible extension of a nontrivial
   valuative relation is nontrivial.
-* `TauCeti.residueFieldAlgebra`: the induced algebra structure on the residue fields.
-* `TauCeti.algebraMap_comp_algebraMap_integerRing`: the structure maps of the valuation rings and
-  of the fields form a commuting square.
-* `TauCeti.algebraMap_integerRing_dvd_iff`: the map of valuation rings reflects divisibility.
-* `Ideal.comap_map_algebraMap_integerRing`: every ideal of the valuation ring of `K` is the
-  contraction of its extension to the valuation ring of `L`.
-* `TauCeti.aroots_eq_map_roots_integerRing`: the roots in `L` of a monic polynomial over the
-  valuation ring of `K` are its roots in the valuation ring of `L`.
-* `ValuativeExtension.valuation_algebraMap_le_one_iff` and
-  `ValuativeExtension.valuation_algebraMap_lt_one_iff`: a compatible extension preserves and
-  reflects `valuation · ≤ 1` and `valuation · < 1`.
-* `ValuativeExtension.residueField_algebraMap_residue`: the induced map on residue fields
+* {forward}`TauCeti.residueFieldAlgebra`: the induced algebra structure on the residue fields.
+* {forward}`TauCeti.algebraMap_comp_algebraMap_integerRing`: the structure maps of the valuation
+  rings and of the fields form a commuting square.
+* {forward}`TauCeti.algebraMap_integerRing_dvd_iff`: the map of valuation rings reflects
+  divisibility.
+* {forward}`Ideal.comap_map_algebraMap_integerRing`: every ideal of the valuation ring of $`K` is
+  the contraction of its extension to the valuation ring of $`L`.
+* {forward}`TauCeti.aroots_eq_map_roots_integerRing`: the roots in $`L` of a monic polynomial over
+  the valuation ring of $`K` are its roots in the valuation ring of $`L`.
+* {forward}`ValuativeExtension.valuation_algebraMap_le_one_iff` and
+  {forward}`ValuativeExtension.valuation_algebraMap_lt_one_iff`: a compatible extension preserves
+  and reflects $`\operatorname{valuation}(\cdot) \le 1` and $`\operatorname{valuation}(\cdot) < 1`.
+* {forward}`ValuativeExtension.residueField_algebraMap_residue`: the induced map on residue fields
   intertwines the residue maps.
-* `IsAlgebraic.exists_ne_zero_vle`: a nonzero algebraic element has value at least that of some
-  nonzero base-field element.
-* `AlgHom.aeval_residue_minpoly_eq_zero`: a residue embedding sends the residue of an integer to a
-  root of the reduction of its minimal polynomial.
-* `AlgEquiv.integerAlgEquivOfMemInteger`: restriction of a valuation-ring-preserving field
-  automorphism `L ≃ₐ[K] L` to an integer-ring automorphism `𝒪[L] ≃ₐ[𝒪[K]] 𝒪[L]`.
+* {forward}`IsAlgebraic.exists_ne_zero_vle`: a nonzero algebraic element has value at least that of
+  some nonzero base-field element.
+* {forward}`AlgHom.aeval_residue_minpoly_eq_zero`: a residue embedding sends the residue of an
+  integer to a root of the reduction of its minimal polynomial.
+* {forward}`AlgEquiv.integerAlgEquivOfMemInteger`: restriction of a valuation-ring-preserving field
+  automorphism of $`L` over $`K` (a $`K`-algebra automorphism) to an integer-ring automorphism
+  of $`\mathcal{O}[L]` as an $`\mathcal{O}[K]`-algebra.
 -/
 
 public section
@@ -101,7 +106,7 @@ instance valuationHasExtension :
 
 variable (A) in
 /-- A compatible extension of a nontrivial valuative relation is nontrivial: the map of value
-groups is strictly monotone, so it carries a value other than `0` and `1` to another such value.
+groups is strictly monotone, so it carries a value other than $`0` and $`1` to another such value.
 -/
 theorem _root_.ValuativeRel.IsNontrivial.of_valuativeExtension [IsNontrivial A] :
     IsNontrivial B := by
@@ -110,13 +115,13 @@ theorem _root_.ValuativeRel.IsNontrivial.of_valuativeExtension [IsNontrivial A] 
   exact ⟨mapValueGroupWithZero A B γ, by rwa [← map_zero (mapValueGroupWithZero A B), hinj.ne_iff],
     by rwa [← map_one (mapValueGroupWithZero A B), hinj.ne_iff]⟩
 
-/-- A compatible extension preserves and reflects `valuation · ≤ 1`. -/
+/-- A compatible extension preserves and reflects $`\operatorname{valuation}(\cdot) \le 1`. -/
 theorem valuation_algebraMap_le_one_iff (x : A) :
     valuation B (algebraMap A B x) ≤ 1 ↔ valuation A x ≤ 1 := by
   rw [← mapValueGroupWithZero_valuation, ← map_one (mapValueGroupWithZero A B),
     (mapValueGroupWithZero_strictMono (A := A) (B := B)).le_iff_le]
 
-/-- A compatible extension preserves and reflects `valuation · < 1`. -/
+/-- A compatible extension preserves and reflects $`\operatorname{valuation}(\cdot) < 1`. -/
 theorem valuation_algebraMap_lt_one_iff (x : A) :
     valuation B (algebraMap A B x) < 1 ↔ valuation A x < 1 := by
   rw [← mapValueGroupWithZero_valuation, ← map_one (mapValueGroupWithZero A B),
@@ -143,23 +148,24 @@ theorem isScalarTower_integerRing (K L M : Type*) [CommRing K] [ValuativeRel K]
 
 /-- The local map on rings of integers induces the residue-field extension.
 
-This is Mathlib's `IsLocalRing.ResidueField.instAlgebra`, which would also be found directly.
-Declaring it here fixes its `IsLocalHom` witness once, in a context with no further hypotheses,
-so the residue-field algebra elaborates to the same term whatever else is in context (an
-`IsGalois K L` hypothesis, for instance, would otherwise enter the proof that the map of rings of
-integers is local). -/
+This is Mathlib's {name}`IsLocalRing.ResidueField.instAlgebra`, which would also be found directly.
+Declaring it here fixes its {name}`IsLocalHom` witness once, in a context with no further
+hypotheses, so the residue-field algebra elaborates to the same term whatever else is in context (an
+{lean}`IsGalois K L` hypothesis, for instance, would otherwise enter the proof that the map of rings
+of integers is local). -/
 noncomputable instance residueFieldAlgebra : Algebra 𝓀ᵥ[K] 𝓀ᵥ[L] :=
   IsLocalRing.ResidueField.instAlgebra
 
-/-- The square from `𝒪ᵥ[K]` to `L` through `𝒪ᵥ[L]` and through `K` commutes. -/
+/-- The square from $`\mathcal{O}_v[K]` to {lean}`L` through $`\mathcal{O}_v[L]` and through
+{lean}`K` commutes. -/
 theorem algebraMap_comp_algebraMap_integerRing :
     (algebraMap 𝒪ᵥ[L] L).comp (algebraMap 𝒪ᵥ[K] 𝒪ᵥ[L]) =
       (algebraMap K L).comp (algebraMap 𝒪ᵥ[K] K) := by
   rw [← IsScalarTower.algebraMap_eq, ← IsScalarTower.algebraMap_eq]
 
-/-- The integer-ring structure map reflects divisibility: an integer of `K` divides another in the
-integers of `L` exactly when it does in the integers of `K`, since both say that its value is
-at least the other's. -/
+/-- The integer-ring structure map reflects divisibility: an integer of {lean}`K` divides another in
+the integers of {lean}`L` exactly when it does in the integers of {lean}`K`, since both say that its
+value is at least the other's. -/
 theorem algebraMap_integerRing_dvd_iff {x y : 𝒪ᵥ[K]} :
     algebraMap 𝒪ᵥ[K] 𝒪ᵥ[L] x ∣ algebraMap 𝒪ᵥ[K] 𝒪ᵥ[L] y ↔ x ∣ y := by
   rw [(Valuation.integer.integers _).dvd_iff_le, (Valuation.integer.integers _).dvd_iff_le,
@@ -167,8 +173,8 @@ theorem algebraMap_integerRing_dvd_iff {x y : 𝒪ᵥ[K]} :
   simp only [IsScalarTower.algebraMap_apply 𝒪ᵥ[K] K L]
   exact Valuation.HasExtension.val_map_le_iff (vR := valuation K) (vA := valuation L) _ _
 
-/-- **An ideal of `𝒪ᵥ[K]` is the contraction of its extension to `𝒪ᵥ[L]`**: an element of
-`𝒪ᵥ[K]` lying in `I 𝒪ᵥ[L]` lies in `I`. -/
+/-- *An ideal of $`\mathcal{O}_v[K]` is the contraction of its extension to $`\mathcal{O}_v[L]`*: an
+element of $`\mathcal{O}_v[K]` lying in $`I \mathcal{O}_v[L]` lies in {lean}`I`. -/
 @[simp]
 theorem _root_.Ideal.comap_map_algebraMap_integerRing (I : Ideal 𝒪ᵥ[K]) :
     (I.map (algebraMap 𝒪ᵥ[K] 𝒪ᵥ[L])).comap (algebraMap 𝒪ᵥ[K] 𝒪ᵥ[L]) = I := by
@@ -178,8 +184,8 @@ theorem _root_.Ideal.comap_map_algebraMap_integerRing (I : Ideal 𝒪ᵥ[K]) :
 
 open Polynomial in
 variable (L) in
-/-- The roots in `L` of a monic polynomial over `𝒪ᵥ[K]` are integral, so they are the images of
-its roots in `𝒪ᵥ[L]`, with the same multiplicities. -/
+/-- The roots in {lean}`L` of a monic polynomial over $`\mathcal{O}_v[K]` are integral, so they are
+the images of its roots in $`\mathcal{O}_v[L]`, with the same multiplicities. -/
 theorem aroots_eq_map_roots_integerRing {p : 𝒪ᵥ[K][X]} (hp : p.Monic) :
     (p.map (algebraMap 𝒪ᵥ[K] K)).aroots L =
       (p.map (algebraMap 𝒪ᵥ[K] 𝒪ᵥ[L])).roots.map (algebraMap 𝒪ᵥ[L] L) := by
@@ -227,8 +233,8 @@ variable {K L M : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L] [
 local notation "𝒪ᵥ[" K "]" => Valuation.integer (valuation K)
 local notation "𝓀ᵥ[" K "]" => IsLocalRing.ResidueField ↥𝒪ᵥ[K]
 
-/-- The image under a residue embedding `φ` of the residue of `z ∈ 𝒪ᵥ[L]` is a root of the
-reduction of the minimal polynomial of `z` over `𝒪ᵥ[K]`. -/
+/-- The image under a residue embedding {lean}`φ` of the residue of $`z \in \mathcal{O}_v[L]` is a
+root of the reduction of the minimal polynomial of {lean}`z` over $`\mathcal{O}_v[K]`. -/
 @[simp]
 theorem aeval_residue_minpoly_eq_zero (φ : 𝓀ᵥ[L] →ₐ[𝓀ᵥ[K]] 𝓀ᵥ[M]) (z : 𝒪ᵥ[L]) :
     Polynomial.aeval (φ (IsLocalRing.residue 𝒪ᵥ[L] z)) (minpoly 𝒪ᵥ[K] (z : L)) = 0 := by
@@ -250,7 +256,8 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [Field L] [ValuativeRel L]
 local notation "𝒪ᵥ[" K "]" => Valuation.integer (valuation K)
 local notation "𝓀ᵥ[" K "]" => IsLocalRing.ResidueField ↥𝒪ᵥ[K]
 
-/-- The induced map on residue fields of a `ValuativeExtension` intertwines the residue maps. -/
+/-- The induced map on residue fields of a {name}`ValuativeExtension` intertwines the residue maps.
+-/
 theorem ValuativeExtension.residueField_algebraMap_residue (x : 𝒪ᵥ[K]) :
     algebraMap 𝓀ᵥ[K] 𝓀ᵥ[L] (IsLocalRing.residue 𝒪ᵥ[K] x) =
       IsLocalRing.residue 𝒪ᵥ[L] (algebraMap 𝒪ᵥ[K] 𝒪ᵥ[L] x) :=
@@ -258,8 +265,9 @@ theorem ValuativeExtension.residueField_algebraMap_residue (x : 𝒪ᵥ[K]) :
 
 namespace AlgEquiv
 
-/-- Restriction of a `K`-algebra automorphism `σ : L ≃ₐ[K] L` preserving `𝒪[L]` in both directions
-to an `𝒪[K]`-algebra automorphism of `𝒪[L]`. -/
+/-- Restriction of a {lean}`K`-algebra automorphism {lean}`σ : L ≃ₐ[K] L` preserving
+$`\mathcal{O}[L]` in both directions to an $`\mathcal{O}[K]`-algebra automorphism of
+$`\mathcal{O}[L]`. -/
 noncomputable def integerAlgEquivOfMemInteger (σ : L ≃ₐ[K] L)
     (hσ : ∀ z : L, σ z ∈ 𝒪ᵥ[L] ↔ z ∈ 𝒪ᵥ[L]) :
     𝒪ᵥ[L] ≃ₐ[𝒪ᵥ[K]] 𝒪ᵥ[L] where

@@ -8,72 +8,80 @@ module
 public import TauCeti.SetTheory.Forcing.BName.FilterQuotient
 public import TauCeti.SetTheory.Forcing.PName
 public import TauCeti.SetTheory.Forcing.RegularCompletion.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomic Boolean values of poset names at a generic filter, and the generic quotient
 
-Let `f : P → B` be a map of conditions into a frame `B`, let `G` be a set of conditions, and let
-`U` be a filter of `B`. A poset name `τ` is translated into the Boolean-weighted name
-`τ̂ = τ.relabel f`. This file compares the Boolean values of membership and equality between
-translated names with the valuations of the poset names at `G`:
+Let $`f : P \to B` be a map of conditions into a frame $`B`, let $`G` be a set of conditions, and
+let $`U` be a filter of $`B`. A poset name $`\tau` is translated into the Boolean-weighted name
+$`\hat{\tau} = \operatorname{relabel}(\tau, f)`. This file compares the Boolean values of membership
+and equality between translated names with the valuations of the poset names at $`G`:
 
-`⟦τ̂ ∈ σ̂⟧ ∈ U ↔ τ.val G ∈ σ.val G` and `⟦τ̂ = σ̂⟧ ∈ U ↔ τ.val G ≈ σ.val G`,
+$`[\![\hat{\tau} \in \hat{\sigma}]\!] \in U \iff \operatorname{val}(\tau, G) \in \operatorname{val}(\sigma, G)`
+and
+$`[\![\hat{\tau} = \hat{\sigma}]\!] \in U \iff \operatorname{val}(\tau, G) \approx \operatorname{val}(\sigma, G)`,
 
-for `τ` and `σ` in a subname-closed family `N` of poset names. These are the preservation of
-membership and the injectivity modulo `U`-equality of the map sending the class of `τ̂` to the
-valuation `τ.val G`. Two hypotheses are needed:
+for $`\tau` and $`\sigma` in a subname-closed family $`N` of poset names. These are the preservation
+of membership and the injectivity modulo $`U`-equality of the map sending the class of $`\hat{\tau}`
+to the valuation $`\operatorname{val}(\tau, G)`. Two hypotheses are needed:
 
-* `U` recovers `G`, that is `f p ∈ U ↔ p ∈ G`; then the valuation of `τ̂` at `U` is the
-  valuation of `τ` at `G` (`TauCeti.Forcing.PName.val_relabel_of_forall_mem_iff`).
-* `U` is generic over the translated family (`TauCeti.Forcing.BName.IsGeneric`).
+* $`U` recovers $`G`, that is $`f p \in U \leftrightarrow p \in G`; then the valuation of
+  $`\hat{\tau}` at $`U` is the valuation of $`\tau` at $`G`
+  ({name}`TauCeti.Forcing.PName.val_relabel_of_forall_mem_iff`).
+* $`U` is generic over the translated family ({name}`TauCeti.Forcing.BName.IsGeneric`).
 
-In forcing, `f = e` is a completion map `e : CompletionMap P B` into a complete Boolean algebra,
-`G` is a filter of conditions and `U = U_G` is the filter `G.map e` of `B` it generates
-(`Order.PFilter.map`). Each hypothesis is then met by every filter
-meeting the corresponding dense sets of conditions:
+In forcing, $`f = e` is a completion map $`e`, a {name}`TauCeti.Forcing.CompletionMap` from $`P` to
+$`B` into a complete Boolean algebra, $`G` is a filter of conditions and $`U = U_G` is the filter
+$`\operatorname{map}(G, e)` of $`B` it generates ({name}`Order.PFilter.map`). Each hypothesis is
+then met by every filter meeting the corresponding dense sets of conditions:
 
-* `U_G` recovers `G` for a separative `P`, and for a filter meeting the dense sets
-  `{r | r ≤ q ∨ ¬∃ s, s ≤ r ∧ s ≤ q}`
-  (`Order.PFilter.apply_mem_map_iff` with
-  `TauCeti.Forcing.CompletionMap.apply_le_apply_iff_of_separative`, and
-  `TauCeti.Forcing.CompletionMap.apply_mem_map_iff_of_forall_exists`).
-* `U_G` is generic over a family `D` when `G` meets, for every pair of names `x` and `y` of `D`,
-  the dense sets of conditions `TauCeti.Forcing.CompletionMap.memTest e x y` and
-  `TauCeti.Forcing.CompletionMap.eqTest e x y`
-  (`TauCeti.Forcing.CompletionMap.isGeneric_map`): conditions deciding `⟦x ∈ y⟧`
-  through a child of `y`, and conditions forcing `⟦x = y⟧` or refuting it through a child.
+* $`U_G` recovers $`G` for a separative $`P`, and for a filter meeting the dense sets
+  $`\{r \mid r \le q \lor \neg\exists s,\ s \le r \land s \le q\}`
+  ({name}`Order.PFilter.apply_mem_map_iff` with
+  {name}`TauCeti.Forcing.CompletionMap.apply_le_apply_iff_of_separative`, and
+  {name}`TauCeti.Forcing.CompletionMap.apply_mem_map_iff_of_forall_exists`).
+* $`U_G` is generic over a family $`D` when $`G` meets, for every pair of names $`x` and $`y` of
+  $`D`, the dense sets of conditions {forward}`TauCeti.Forcing.CompletionMap.memTest` and
+  {forward}`TauCeti.Forcing.CompletionMap.eqTest` of $`e`, $`x` and $`y`
+  ({forward}`TauCeti.Forcing.CompletionMap.isGeneric_map`): conditions deciding $`[\![x \in y]\!]`
+  through a child of $`y`, and conditions forcing {forward_lean}`⟦x = y⟧` or refuting it through a
+  child.
 
-Under the same two hypotheses, the quotient of the translated family by equality in `U`
-(`TauCeti.Forcing.BName.FilterQuotient`) is the extension `N[G]`, the set of valuations at `G` of
-the names of `N`: the valuation embedding of the quotient into `ZFSet` sends the class of `τ̂` to
-the valuation of `τ` at `G`, its image is exactly `N[G]`, and a formula holds in the quotient at
-the classes of translated names exactly when it holds in `N[G]` at their valuations. For a filter
-`G` of conditions meeting the dense sets above, this identifies the quotient by `U_G` with `N[G]`.
-`U_G` need not be an ultrafilter, so Łoś's theorem does not apply to this quotient.
+Under the same two hypotheses, the quotient of the translated family by equality in $`U`
+({name}`TauCeti.Forcing.BName.FilterQuotient`) is the extension $`N[G]`, the set of valuations at
+$`G` of the names of $`N`: the valuation embedding of the quotient into {name}`ZFSet` sends the
+class of $`\hat{\tau}` to the valuation of $`\tau` at $`G`, its image is exactly $`N[G]`, and a
+formula holds in the quotient at the classes of translated names exactly when it holds in $`N[G]` at
+their valuations. For a filter $`G` of conditions meeting the dense sets above, this identifies the
+quotient by $`U_G` with $`N[G]`. $`U_G` need not be an ultrafilter, so Łoś's theorem does not apply
+to this quotient.
 
 The forcing relation is not used: the statements are about Boolean values and valuations only.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CompletionMap.memTest`, `TauCeti.Forcing.CompletionMap.eqTest`: the dense sets
-  of conditions that make the generated filter generic.
-* `TauCeti.Forcing.CompletionMap.isGeneric_map`: a filter of conditions meeting them
+* {forward}`TauCeti.Forcing.CompletionMap.memTest`, {forward}`TauCeti.Forcing.CompletionMap.eqTest`:
+  the dense sets of conditions that make the generated filter generic.
+* {forward}`TauCeti.Forcing.CompletionMap.isGeneric_map`: a filter of conditions meeting them
   generates a generic filter.
-* `TauCeti.Forcing.PName.memVal_relabel_mem_iff`, `TauCeti.Forcing.PName.eqVal_relabel_mem_iff`:
-  the atomic comparison.
-* `TauCeti.Forcing.PName.valEmbedding_mk_imageFactorization`,
-  `TauCeti.Forcing.PName.range_valEmbedding_relabel`: the valuation embedding of the quotient sends
-  the class of `τ̂` to the valuation of `τ`, and is onto the extension.
-* `TauCeti.Forcing.PName.realize_mk_imageFactorization_iff`: truth in the quotient is truth in the
-  extension; `TauCeti.Forcing.CompletionMap.realize_mk_imageFactorization_iff` is its form for the
-  filter generated by a filter of conditions meeting the dense sets above.
+* {forward}`TauCeti.Forcing.PName.memVal_relabel_mem_iff`,
+  {forward}`TauCeti.Forcing.PName.eqVal_relabel_mem_iff`: the atomic comparison.
+* {forward}`TauCeti.Forcing.PName.valEmbedding_mk_imageFactorization`,
+  {forward}`TauCeti.Forcing.PName.range_valEmbedding_relabel`: the valuation embedding of the
+  quotient sends the class of $`\hat{\tau}` to the valuation of $`\tau`, and is onto the extension.
+* {forward}`TauCeti.Forcing.PName.realize_mk_imageFactorization_iff`: truth in the quotient is truth
+  in the extension; {forward}`TauCeti.Forcing.CompletionMap.realize_mk_imageFactorization_iff` is
+  its form for the filter generated by a filter of conditions meeting the dense sets above.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (the
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (the
   correspondence between generic filters on a separative partial order and on its completion, and
-  between `P`-names and `B`-valued names).
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+  between $`P`-names and $`B`-valued names).
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII.
 -/
 
@@ -94,14 +102,15 @@ open BName
 variable [Preorder P] [CompleteBooleanAlgebra B] (e : CompletionMap P B) {x y : BName.{v, w} B}
   {p : P}
 
-/-- The conditions deciding through a child of `y` whether `x` belongs to `y`: those whose image
-lies below `⟦x ∈ y⟧ᶜ`, or below `w_y j ⊓ ⟦x = y_j⟧` for a child `y_j` of `y`. -/
+/-- The conditions deciding through a child of {lean}`y` whether {lean}`x` belongs to {lean}`y`:
+those whose image lies below $`[\![x \in y]\!]^c`, or below $`w_y(j) \sqcap [\![x = y_j]\!]` for a
+child $`y_j` of {lean}`y`. -/
 def memTest (x y : BName.{v, w} B) : Set P :=
   {p | e p ≤ (memVal x y)ᶜ ∨ ∃ j, e p ≤ y.weight j ⊓ eqVal x (y.child j)}
 
-/-- The conditions deciding through a child whether `x` equals `y`: those whose image lies below
-`⟦x = y⟧`, or below `wₓ i \ ⟦xᵢ ∈ y⟧` for a child `xᵢ` of `x`, or below `w_y j \ ⟦y_j ∈ x⟧` for a
-child `y_j` of `y`. -/
+/-- The conditions deciding through a child whether {lean}`x` equals {lean}`y`: those whose image
+lies below {lean}`⟦x = y⟧`, or below $`w_x(i) \setminus [\![x_i \in y]\!]` for a child $`x_i` of
+{lean}`x`, or below $`w_y(j) \setminus [\![y_j \in x]\!]` for a child $`y_j` of {lean}`y`. -/
 def eqTest (x y : BName.{v, w} B) : Set P :=
   {p | e p ≤ eqVal x y ∨ (∃ i, e p ≤ x.weight i \ memVal (x.child i) y) ∨
     ∃ j, e p ≤ y.weight j \ memVal (y.child j) x}
@@ -117,13 +126,14 @@ theorem mem_eqTest :
       ∃ j, e p ≤ y.weight j \ memVal (y.child j) x :=
   Iff.rfl
 
-/-- The conditions deciding membership through a child are dense, because `⟦x ∈ y⟧` is the join
-of the values `w_y j ⊓ ⟦x = y_j⟧`. -/
+/-- The conditions deciding membership through a child are dense, because $`[\![x \in y]\!]` is the
+join of the values $`w_y(j) \sqcap [\![x = y_j]\!]`. -/
 theorem isCoinitial_memTest (x y : BName.{v, w} B) : IsCoinitial (e.memTest x y) :=
   e.isCoinitial_setOf_le_or_exists_le (by rw [compl_compl, memVal_def])
 
 /-- The conditions deciding equality through a child are dense, because the complement of
-`⟦x = y⟧` is the join of the values `wₓ i \ ⟦xᵢ ∈ y⟧` and `w_y j \ ⟦y_j ∈ x⟧`. -/
+{forward_lean}`⟦x = y⟧` is the join of the values $`w_x(i) \setminus [\![x_i \in y]\!]` and
+$`w_y(j) \setminus [\![y_j \in x]\!]`. -/
 theorem isCoinitial_eqTest (x y : BName.{v, w} B) : IsCoinitial (e.eqTest x y) := fun q ↦ by
   obtain ⟨p, hp | ⟨i | j, hp⟩, hpq⟩ := e.isCoinitial_setOf_le_or_exists_le (b := eqVal x y)
     (c := Sum.elim (fun i ↦ x.weight i \ memVal (x.child i) y)
@@ -131,8 +141,9 @@ theorem isCoinitial_eqTest (x y : BName.{v, w} B) : IsCoinitial (e.eqTest x y) :
     (by simp only [compl_eqVal, iSup_sum, Sum.elim_inl, Sum.elim_inr, le_refl]) q
   exacts [⟨p, .inl hp, hpq⟩, ⟨p, .inr (.inl ⟨i, hp⟩), hpq⟩, ⟨p, .inr (.inr ⟨j, hp⟩), hpq⟩]
 
-/-- If a filter `G` of conditions meets the sets `memTest e x y` and `eqTest e x y` for all names
-`x` and `y` of a family `D`, then the filter of `B` it generates is generic over `D`. -/
+/-- If a filter {lean}`G` of conditions meets the sets {name}`memTest` and {name}`eqTest` of
+{lean}`e` at all names $`x` and $`y` of a family {lean}`D`, then the filter of {lean}`B` it
+generates is generic over {lean}`D`. -/
 theorem isGeneric_map {D : Set (BName.{v, w} B)} {G : PFilter P}
     (hmem : ∀ x ∈ D, ∀ y ∈ D, ∃ p ∈ G, p ∈ e.memTest x y)
     (heq : ∀ x ∈ D, ∀ y ∈ D, ∃ p ∈ G, p ∈ e.eqTest x y) :
@@ -160,19 +171,21 @@ variable [Order.Frame B] (f : P → B) {N : Set (PName.{u, w} P)} {U : PFilter B
   (hgen : BName.IsGeneric U (relabel f '' N))
 include hN hG hgen
 
-/-- **Preservation of membership.** For poset names `τ` and `σ` of a subname-closed family `N`,
-the Boolean membership value of their relabellings along `f` lies in a filter `U` of truth values
-exactly when the valuation of `τ` at `G` is a member of that of `σ`, provided `f` sends exactly the
-conditions of `G` into `U` and `U` is generic over the relabelled family. -/
+/-- *Preservation of membership.* For poset names {lean}`τ` and {lean}`σ` of a subname-closed family
+{lean}`N`, the Boolean membership value of their relabellings along {lean}`f` lies in a filter
+{lean}`U` of truth values exactly when the valuation of {lean}`τ` at {lean}`G` is a member of that
+of {lean}`σ`, provided {lean}`f` sends exactly the conditions of {lean}`G` into {lean}`U` and
+{lean}`U` is generic over the relabelled family. -/
 theorem memVal_relabel_mem_iff (hτ : τ ∈ N) (hσ : σ ∈ N) :
     BName.memVal (τ.relabel f) (σ.relabel f) ∈ U ↔ τ.val G ∈ σ.val G := by
   rw [hgen.memVal_mem_iff_val_mem (fun _ hx ↦ hN.child_mem_image_relabel f hx) ⟨τ, hτ, rfl⟩
     ⟨σ, hσ, rfl⟩, val_relabel_of_forall_mem_iff hG, val_relabel_of_forall_mem_iff hG]
 
-/-- **Injectivity modulo equality in the filter.** For poset names `τ` and `σ` of a subname-closed
-family `N`, the Boolean equality value of their relabellings along `f` lies in a filter `U` of
-truth values exactly when their valuations at `G` are extensionally equivalent, provided `f` sends
-exactly the conditions of `G` into `U` and `U` is generic over the relabelled family. -/
+/-- *Injectivity modulo equality in the filter.* For poset names {lean}`τ` and {lean}`σ` of a
+subname-closed family {lean}`N`, the Boolean equality value of their relabellings along {lean}`f`
+lies in a filter {lean}`U` of truth values exactly when their valuations at {lean}`G` are
+extensionally equivalent, provided {lean}`f` sends exactly the conditions of {lean}`G` into
+{lean}`U` and {lean}`U` is generic over the relabelled family. -/
 theorem eqVal_relabel_mem_iff (hτ : τ ∈ N) (hσ : σ ∈ N) :
     BName.eqVal (τ.relabel f) (σ.relabel f) ∈ U ↔ (τ.val G).Equiv (σ.val G) := by
   rw [hgen.eqVal_mem_iff_val_equiv (fun _ hx ↦ hN.child_mem_image_relabel f hx) ⟨τ, hτ, rfl⟩
@@ -189,8 +202,9 @@ open BName.FilterQuotient FirstOrder Language Set
 variable [Order.Frame B] (f : P → B) {N : Set (PName.{u, w} P)} {U : PFilter B} {G : Set P}
   {α : Type*} {n : ℕ}
 
-/-- If `f` sends exactly the conditions of `G` into `U`, the valuations at `U` of the relabellings
-of the names of `N` are the valuations at `G` of the names of `N`. -/
+/-- If {lean}`f` sends exactly the conditions of {lean}`G` into {lean}`U`, the valuations at
+{lean}`U` of the relabellings of the names of {lean}`N` are the valuations at {lean}`G` of the names
+of {lean}`N`. -/
 private theorem image_mk_val_relabel (hG : ∀ p, f p ∈ U ↔ p ∈ G) :
     (fun x : BName.{v, w} B ↦ ZFSet.mk (x.val U)) '' (relabel f '' N) =
       (fun τ : PName.{u, w} P ↦ ZFSet.mk (τ.val G)) '' N := by
@@ -201,8 +215,8 @@ variable (hN : SubnameClosed N) (hG : ∀ p, f p ∈ U ↔ p ∈ G)
   (hgen : BName.IsGeneric U (relabel f '' N))
 include hG
 
-/-- The valuation embedding of the quotient of the relabelled family by `U` sends the class of the
-relabelling of a name `τ` of `N` to the valuation of `τ` at `G`. -/
+/-- The valuation embedding of the quotient of the relabelled family by {lean}`U` sends the class of
+the relabelling of a name {lean}`τ` of {lean}`N` to the valuation of {lean}`τ` at {lean}`G`. -/
 theorem valEmbedding_mk_imageFactorization (τ : N) :
     valEmbedding (fun _ hx ↦ hN.child_mem_image_relabel f hx) hgen
       (BName.FilterQuotient.mk U (imageFactorization (relabel f) N τ)) =
@@ -210,20 +224,22 @@ theorem valEmbedding_mk_imageFactorization (τ : N) :
   rw [valEmbedding_mk]
   exact congrArg ZFSet.mk (val_relabel_of_forall_mem_iff hG τ.val)
 
-/-- **Surjectivity onto the extension.** The image of the quotient of the relabelled family by `U`
-under the valuation embedding is the set of valuations at `G` of the names of `N`. -/
+/-- *Surjectivity onto the extension.* The image of the quotient of the relabelled family by
+{lean}`U` under the valuation embedding is the set of valuations at {lean}`G` of the names of
+{lean}`N`. -/
 theorem range_valEmbedding_relabel :
     range (valEmbedding (fun _ hx ↦ hN.child_mem_image_relabel f hx) hgen) =
       (fun τ : PName.{u, w} P ↦ ZFSet.mk (τ.val G)) '' N :=
   (range_valEmbedding _ hgen).trans (image_mk_val_relabel f hG)
 
 include hN hgen in
-/-- **Truth in the quotient is truth in the extension.** Let `N` be a subname-closed family of
-poset names, `f` a map of conditions into a frame sending exactly the conditions of `G` into the
-filter `U`, and `U` generic over the relabelled family. Let `S` be a substructure of `ZFSet` whose
-elements are the valuations at `G` of the names of `N`, the extension `N[G]`. Then the classes of
-the relabellings of names of `N` satisfy a formula of set theory in the quotient of the relabelled
-family by `U` exactly when the valuations of the names satisfy it in `S`. -/
+/-- *Truth in the quotient is truth in the extension.* Let {lean}`N` be a subname-closed family of
+poset names, {lean}`f` a map of conditions into a frame sending exactly the conditions of {lean}`G`
+into the filter {lean}`U`, and {lean}`U` generic over the relabelled family. Let {lean}`S` be a
+substructure of {name}`ZFSet` whose elements are the valuations at {lean}`G` of the names of
+{lean}`N`, the extension $`N[G]`. Then the classes of the relabellings of names of {lean}`N` satisfy
+a formula of set theory in the quotient of the relabelled family by {lean}`U` exactly when the
+valuations of the names satisfy it in {lean}`S`. -/
 theorem realize_mk_imageFactorization_iff {S : Language.set.Substructure ZFSet.{w}}
     (hS : (S : Set ZFSet.{w}) = (fun τ : PName.{u, w} P ↦ ZFSet.mk (τ.val G)) '' N)
     (φ : Language.set.BoundedFormula α n) {v : α → N} {xs : Fin n → N} {v' : α → S}
@@ -245,14 +261,15 @@ open BName.FilterQuotient FirstOrder Language Set
 variable [Preorder P] [CompleteBooleanAlgebra B] (e : CompletionMap P B) {N : Set (PName.{u, w} P)}
   {G : PFilter P} {α : Type*} {n : ℕ}
 
-/-- **The quotient by the generated filter is the extension by valuation.** Let `N` be a
-subname-closed family of poset names and `G` a filter of conditions meeting, for every condition
-`q`, the dense set of conditions that strengthen `q` or are incompatible with it, and, for every
-pair of relabelled names of `N`, the dense sets `TauCeti.Forcing.CompletionMap.memTest` and
-`TauCeti.Forcing.CompletionMap.eqTest`. Let `S` be a substructure of `ZFSet` whose elements are
-the valuations at `G` of the names of `N`. Then the quotient of the relabelled family by the
-filter `U_G` generated by `G` satisfies a formula at the classes of relabelled names exactly when
-`S` satisfies it at their valuations. -/
+/-- *The quotient by the generated filter is the extension by valuation.* Let {lean}`N` be a
+subname-closed family of poset names and {lean}`G` a filter of conditions meeting, for every
+condition $`q`, the dense set of conditions that strengthen $`q` or are incompatible with it, and,
+for every pair of relabelled names of {lean}`N`, the dense sets
+{name}`TauCeti.Forcing.CompletionMap.memTest` and {name}`TauCeti.Forcing.CompletionMap.eqTest`. Let
+{lean}`S` be a substructure of {name}`ZFSet` whose elements are the valuations at {lean}`G` of the
+names of {lean}`N`. Then the quotient of the relabelled family by the filter $`U_G` generated by
+{lean}`G` satisfies a formula at the classes of relabelled names exactly when {lean}`S` satisfies it
+at their valuations. -/
 theorem realize_mk_imageFactorization_iff (hN : PName.SubnameClosed N)
     (hdec : ∀ q, ∃ r ∈ G, r ≤ q ∨ ¬∃ s, s ≤ r ∧ s ≤ q)
     (hmem : ∀ x ∈ PName.relabel e '' N, ∀ y ∈ PName.relabel e '' N, ∃ p ∈ G, p ∈ e.memTest x y)

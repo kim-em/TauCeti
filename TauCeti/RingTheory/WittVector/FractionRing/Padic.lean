@@ -9,22 +9,25 @@ public import TauCeti.RingTheory.WittVector.FractionRing
 public import TauCeti.RingTheory.WittVector.PadicConstants
 import TauCeti.RingTheory.Localization.FractionRing
 import TauCeti.RingTheory.Perfect.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Frobenius-fixed subfield of `K(p, k)` is `ℚ_[p]`
+# The Frobenius-fixed subfield of $`K(p, k)` is $`\mathbb{Q}_p`
 
-Let `k` be a domain of prime characteristic `p`.
-Let `K(p, k)` be the fraction field of the Witt vectors `W(k)`.
-The integral constants `ℤ_[p] → W(k)` extend to a ring map `ℚ_[p] → K(p, k)`.
-When `k` is perfect, the image of this map is the fixed subfield of the Frobenius `φ(p, k)`.
-This gives the fixed coefficient embedding for finite isocrystals over `K(p, k)`.
+Let $`k` be a domain of prime characteristic $`p`.
+Let $`K(p, k)` be the fraction field of the Witt vectors $`W(k)`.
+The integral constants $`\mathbb{Z}_p \to W(k)` extend to a ring map $`\mathbb{Q}_p \to K(p, k)`.
+When $`k` is perfect, the image of this map is the fixed subfield of the Frobenius $`\varphi(p, k)`.
+This gives the fixed coefficient embedding for finite isocrystals over $`K(p, k)`.
 
 ## Main results
 
-* `TauCeti.WittVector.FractionRing.padicMap` extends the integral `p`-adic constants.
-* `TauCeti.WittVector.FractionRing.frobenius_padicMap` shows that Frobenius fixes the
-  image of `padicMap`.
-* `TauCeti.WittVector.FractionRing.frobenius_eq_self_iff_mem_range_padicMap`
+* {forward}`TauCeti.WittVector.FractionRing.padicMap` extends the integral $`p`-adic constants.
+* {forward}`TauCeti.WittVector.FractionRing.frobenius_padicMap` shows that Frobenius fixes the
+  image of {forward (full := TauCeti.WittVector.FractionRing.padicMap)}`padicMap`.
+* {forward}`TauCeti.WittVector.FractionRing.frobenius_eq_self_iff_mem_range_padicMap`
   characterizes the Frobenius-fixed elements over a perfect domain.
 -/
 
@@ -40,20 +43,21 @@ section Domain
 
 variable (p : ℕ) [Fact p.Prime] (k : Type*) [CommRing k] [IsDomain k] [CharP k p]
 
-/-- The ring map `ℚ_[p] → K(p, k)` that extends the `p`-adic constants `ℤ_[p] → W(k)`. -/
+/-- The ring map $`\mathbb{Q}_p \to K(p, k)` that extends the {lean}`p`-adic constants
+$`\mathbb{Z}_p \to W(k)`. -/
 noncomputable def padicMap : ℚ_[p] →+* K(p, k) :=
   IsFractionRing.map (j := padicConstants p k) padicConstants_injective
 
 variable {p k}
 
-/-- `padicMap` sends a `p`-adic integer to the corresponding Witt vector constant. -/
+/-- {name}`padicMap` sends a {lean}`p`-adic integer to the corresponding Witt vector constant. -/
 @[simp]
 theorem padicMap_coe (z : ℤ_[p]) :
     padicMap p k (z : ℚ_[p]) =
       algebraMap (WittVector p k) K(p, k) (padicConstants p k z) := by
   rw [← PadicInt.algebraMap_apply, padicMap, TauCeti.IsFractionRing.map_algebraMap]
 
-/-- The Frobenius of `K(p, k)` fixes the image of `ℚ_[p]`. -/
+/-- The Frobenius of $`K(p, k)` fixes the image of $`\mathbb{Q}_p`. -/
 @[simp]
 theorem frobenius_padicMap [PerfectRing k p] (q : ℚ_[p]) :
     φ(p, k) (padicMap p k q) = padicMap p k q := by
@@ -66,7 +70,7 @@ theorem frobenius_padicMap [PerfectRing k p] (q : ℚ_[p]) :
 
 variable {L : Type*} [CommRing L] [IsDomain L] [CharP L p]
 
-/-- The map of fraction fields preserves the `p`-adic constant embedding. -/
+/-- The map of fraction fields preserves the {lean}`p`-adic constant embedding. -/
 @[simp]
 theorem map_comp_padicMap (i : k →+* L) (hi : Function.Injective i) :
     (TauCeti.WittVector.FractionRing.map (p := p) i hi).comp (padicMap p k) = padicMap p L := by
@@ -75,7 +79,7 @@ theorem map_comp_padicMap (i : k →+* L) (hi : Function.Injective i) :
   simp only [RingHom.comp_apply, PadicInt.algebraMap_apply, padicMap_coe,
     TauCeti.WittVector.FractionRing.map_algebraMap, map_padicConstants]
 
-/-- The map of fraction fields sends `padicMap p k q` to `padicMap p L q`. -/
+/-- The map of fraction fields sends {lean}`padicMap p k q` to {lean}`padicMap p L q`. -/
 @[simp]
 theorem map_padicMap (i : k →+* L) (hi : Function.Injective i) (q : ℚ_[p]) :
     TauCeti.WittVector.FractionRing.map (p := p) i hi (padicMap p k q) = padicMap p L q :=
@@ -87,8 +91,8 @@ section Field
 
 variable {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [CharP k p] [PerfectRing k p]
 
-/-- Over a perfect field, every Frobenius-fixed element of `K(p, k)` lies in the image of
-`padicMap`. -/
+/-- Over a perfect field, every Frobenius-fixed element of $`K(p, k)` lies in the image of
+{name}`padicMap`. -/
 private theorem exists_padicMap_eq_of_frobenius_eq_self_field {x : K(p, k)}
     (h : φ(p, k) x = x) : ∃ q : ℚ_[p], padicMap p k q = x := by
   by_cases hx : x = 0
@@ -114,8 +118,8 @@ section DomainFixed
 variable {p : ℕ} [Fact p.Prime] {k : Type*} [CommRing k] [IsDomain k] [CharP k p]
   [PerfectRing k p]
 
-/-- Over a perfect domain of characteristic `p`, an element of `K(p, k)` is fixed by Frobenius
-if and only if it is in the image of `ℚ_[p]`. -/
+/-- Over a perfect domain of characteristic {lean}`p`, an element of $`K(p, k)` is fixed by
+Frobenius if and only if it is in the image of $`\mathbb{Q}_p`. -/
 theorem frobenius_eq_self_iff_mem_range_padicMap {x : K(p, k)} :
     φ(p, k) x = x ↔ x ∈ (padicMap p k).range := by
   refine ⟨fun h => ?_, fun ⟨q, hq⟩ => hq ▸ frobenius_padicMap q⟩

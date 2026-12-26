@@ -16,53 +16,59 @@ import TauCeti.RingTheory.Invariant.Basic
 import TauCeti.RingTheory.Invariant.Galois
 import TauCeti.RingTheory.Valuation.AlgebraicExtension
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of the extensions of a valuation subring to an infinite Galois extension
 
-Let `L / K` be a Galois extension, possibly infinite, and `O` a valuation subring of `K`. This
-file shows that `Gal(L/K)` acts transitively on the valuation subrings of `L` lying over `O`
-(`ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq_of_isGalois`). The finite case, for any
-finite group whose fixed field is purely inseparable over `K`, is
-`ValuationSubring.exists_smul_eq_of_comap_eq`; here no finiteness is assumed, but the whole
-automorphism group is needed. A countable dense subgroup `G` of `Gal(ℚ^alg/ℚ)` has fixed field `ℚ`,
-but its orbits are countable, while `ℚ^alg` has uncountably many valuation subrings over each
-`p`-adic valuation subring of `ℚ`. A group `G` acting on `L` and mapping onto `Gal(L/K)` is
-transitive as well (`ValuationSubring.exists_smul_eq_of_comap_eq_of_surjective`).
+Let $`L / K` be a Galois extension, possibly infinite, and $`O` a valuation subring of $`K`. This
+file shows that $`\operatorname{Gal}(L/K)` acts transitively on the valuation subrings of $`L` lying
+over $`O` ({forward}`ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq_of_isGalois`). The finite
+case, for any finite group whose fixed field is purely inseparable over $`K`, is
+{name (scope := "TauCeti.RingTheory.Valuation.Galois")}`ValuationSubring.exists_smul_eq_of_comap_eq`;
+here no finiteness is assumed, but the whole automorphism group is needed. A countable dense
+subgroup $`G` of $`\operatorname{Gal}(\overline{\mathbb{Q}}/\mathbb{Q})` has fixed field
+$`\mathbb{Q}`, but its orbits are countable, while $`\overline{\mathbb{Q}}` has uncountably many
+valuation subrings over each $`p`-adic valuation subring of $`\mathbb{Q}`. A group $`G` acting on
+$`L` and mapping onto $`\operatorname{Gal}(L/K)` is transitive as well
+({forward}`ValuationSubring.exists_smul_eq_of_comap_eq_of_surjective`).
 
 ## Method
 
-Let `B` be the integral closure of `O` in `L`. Every valuation subring `A` of `L` over `O`
-contains `B` and has a centre `P_A` on `B`, a prime lying over the maximal ideal of `O`.
+Let $`B` be the integral closure of $`O` in $`L`. Every valuation subring $`A` of $`L` over $`O`
+contains $`B` and has a centre $`P_A` on $`B`, a prime lying over the maximal ideal of $`O`.
 
-* Two valuation subrings over `O` with the same centre are equal
-  (`ValuationSubring.eq_of_comap_eq_of_isCenteredAt`). If `A ≠ A'`, the separation lemma
-  `ValuationSubring.exists_mem_nonunits_valuation_eq_one` gives `u`, a nonunit of `A` and a unit
-  of `A'`, lying in every valuation subring over `O`; so `u` is integral over `O`, lies in `B`,
-  and belongs to `P_A` but not to `P_{A'}`.
-* `Gal(L/K)` is profinite, acts continuously on `B` with the discrete topology (stabilizers of
-  algebraic elements are open, `TauCeti.InfiniteGalois.continuousSMul_integralClosure`), and the
-  invariants of `B` are `O`, since `O` is integrally closed in `K`
-  (`TauCeti.Algebra.isInvariant_integralClosure`). Mathlib's
-  `Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite` then moves `P_A` to `P_{A'}`, and the
-  first point moves `A` to `A'`.
+* Two valuation subrings over $`O` with the same centre are equal
+  ({forward}`ValuationSubring.eq_of_comap_eq_of_isCenteredAt`). If $`A \ne A'`, the separation lemma
+  {name}`ValuationSubring.exists_mem_nonunits_valuation_eq_one` gives $`u`, a nonunit of $`A` and a
+  unit of $`A'`, lying in every valuation subring over $`O`; so $`u` is integral over $`O`, lies in
+  $`B`, and belongs to $`P_A` but not to $`P_{A'}`.
+* $`\operatorname{Gal}(L/K)` is profinite, acts continuously on $`B` with the discrete topology
+  (stabilizers of algebraic elements are open,
+  {name}`TauCeti.InfiniteGalois.continuousSMul_integralClosure`), and the invariants of $`B` are
+  $`O`, since $`O` is integrally closed in $`K`
+  ({name}`TauCeti.Algebra.isInvariant_integralClosure`). Mathlib's
+  {name}`Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite` then moves $`P_A` to $`P_{A'}`,
+  and the first point moves $`A` to $`A'`.
 
 ## Main results
 
-* `ValuationSubring.eq_of_comap_eq_of_isCenteredAt`: the valuation subrings of an algebraic
-  extension over `O` are determined by their centres on the integral closure of `O`.
-* `ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq_of_isGalois`: **conjugacy of the
-  extensions** under `Gal(L/K)` for a Galois extension `L / K` of any degree.
-* `ValuationSubring.comap_eq_comap_iff_exists_algEquiv_smul_eq`: the extensions of `O` form one
-  orbit.
-* `ValuationSubring.exists_smul_eq_of_comap_eq_of_surjective`: the same for a group mapping onto
-  `Gal(L/K)`.
+* {forward}`ValuationSubring.eq_of_comap_eq_of_isCenteredAt`: the valuation subrings of an algebraic
+  extension over $`O` are determined by their centres on the integral closure of $`O`.
+* {forward}`ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq_of_isGalois`: *conjugacy of the
+  extensions* under $`\operatorname{Gal}(L/K)` for a Galois extension $`L / K` of any degree.
+* {forward}`ValuationSubring.comap_eq_comap_iff_exists_algEquiv_smul_eq`: the extensions of $`O`
+  form one orbit.
+* {forward}`ValuationSubring.exists_smul_eq_of_comap_eq_of_surjective`: the same for a group mapping
+  onto $`\operatorname{Gal}(L/K)`.
 
 ## References
 
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005,
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005,
   Theorem 3.2.15, for the conjugacy of the extensions of a valuation to a normal extension.
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter I, §9, and Chapter II, §9.
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Chapter I, §9, and Chapter II, §9.
 -/
 
 public section
@@ -73,9 +79,9 @@ namespace ValuationSubring
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **Extensions of a valuation subring are determined by their centres.** Two valuation subrings
-of an algebraic extension `L / K` with the same restriction `O` to `K`, centred at the same ideal
-of the integral closure of `O` in `L`, are equal. -/
+/-- *Extensions of a valuation subring are determined by their centres.* Two valuation subrings of
+an algebraic extension $`L / K` with the same restriction {lean}`O` to {lean}`K`, centred at the
+same ideal of the integral closure of {lean}`O` in {lean}`L`, are equal. -/
 theorem eq_of_comap_eq_of_isCenteredAt [Algebra.IsAlgebraic K L] {O : ValuationSubring K}
     {A A' : ValuationSubring L} (hA : A.comap (algebraMap K L) = O)
     (hA' : A'.comap (algebraMap K L) = O) {P : Ideal (integralClosure O L)}
@@ -89,8 +95,8 @@ theorem eq_of_comap_eq_of_isCenteredAt [Algebra.IsAlgebraic K L] {O : ValuationS
   rw [← hcA'.algebraMap_mem_nonunits_iff, mem_nonunits_iff] at hb
   exact hb.ne huA'
 
-/-- The centre of a valuation subring `A` of `L` on the integral closure of `O = A ∩ K` lies over
-the maximal ideal of `O`. -/
+/-- The centre of a valuation subring {lean}`A` of {lean}`L` on the integral closure of
+$`O = A \cap K` lies over the maximal ideal of {lean}`O`. -/
 private theorem mem_centerIdeal_algebraMap_iff {O : ValuationSubring K} {A : ValuationSubring L}
     (hA : O = A.comap (algebraMap K L)) {P : Ideal (integralClosure O L)} (hP : A.IsCenteredAt P)
     (o : O) : algebraMap O (integralClosure O L) o ∈ P ↔ o ∈ IsLocalRing.maximalIdeal O := by
@@ -101,9 +107,9 @@ private theorem mem_centerIdeal_algebraMap_iff {O : ValuationSubring K} {A : Val
 
 variable [IsGalois K L]
 
-/-- **The extensions of a valuation subring to a Galois extension are conjugate.** Let `L / K` be
-a Galois extension, possibly infinite. Two valuation subrings of `L` with the same restriction to
-`K` are conjugate under `Gal(L/K)`. -/
+/-- *The extensions of a valuation subring to a Galois extension are conjugate.* Let $`L / K` be a
+Galois extension, possibly infinite. Two valuation subrings of {lean}`L` with the same restriction
+to {lean}`K` are conjugate under $`\operatorname{Gal}(L/K)`. -/
 theorem exists_algEquiv_smul_eq_of_comap_eq_of_isGalois {A A' : ValuationSubring L}
     (h : A.comap (algebraMap K L) = A'.comap (algebraMap K L)) :
     ∃ σ : Gal(L/K), σ • A = A' := by
@@ -132,18 +138,18 @@ theorem exists_algEquiv_smul_eq_of_comap_eq_of_isGalois {A A' : ValuationSubring
   rw [← hσ]
   exact hc'
 
-/-- **The extensions of a valuation subring to a Galois extension form one orbit.** For a Galois
-extension `L / K`, possibly infinite, two valuation subrings of `L` have the same restriction to
-`K` exactly when they are conjugate under `Gal(L/K)`. -/
+/-- *The extensions of a valuation subring to a Galois extension form one orbit.* For a Galois
+extension $`L / K`, possibly infinite, two valuation subrings of {lean}`L` have the same restriction
+to {lean}`K` exactly when they are conjugate under $`\operatorname{Gal}(L/K)`. -/
 theorem comap_eq_comap_iff_exists_algEquiv_smul_eq {A A' : ValuationSubring L} :
     A.comap (algebraMap K L) = A'.comap (algebraMap K L) ↔ ∃ σ : Gal(L/K), σ • A = A' :=
   ⟨exists_algEquiv_smul_eq_of_comap_eq_of_isGalois,
     fun ⟨σ, hσ⟩ ↦ hσ ▸ (comap_algebraMap_pointwise_smul σ A).symm⟩
 
-/-- **Conjugacy under a group mapping onto the Galois group.** Let `L / K` be Galois and `G` a
-group acting on `L` by automorphisms fixing `K`, such that every `K`-automorphism of `L` is the
-action of an element of `G`. Two valuation subrings of `L` with the same restriction to `K` are
-conjugate under `G`. -/
+/-- *Conjugacy under a group mapping onto the Galois group.* Let $`L / K` be Galois and {lean}`G` a
+group acting on {lean}`L` by automorphisms fixing {lean}`K`, such that every {lean}`K`-automorphism
+of {lean}`L` is the action of an element of {lean}`G`. Two valuation subrings of {lean}`L` with the
+same restriction to {lean}`K` are conjugate under {lean}`G`. -/
 theorem exists_smul_eq_of_comap_eq_of_surjective {G : Type*} [Group G] [MulSemiringAction G L]
     [SMulCommClass G K L] (hG : Function.Surjective (MulSemiringAction.toAlgAut G K L))
     {A A' : ValuationSubring L} (h : A.comap (algebraMap K L) = A'.comap (algebraMap K L)) :

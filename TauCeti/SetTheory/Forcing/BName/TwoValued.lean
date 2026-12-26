@@ -9,62 +9,66 @@ public import TauCeti.ModelTheory.SetTheory.ZFSet
 public import TauCeti.SetTheory.Forcing.BName.Check
 public import TauCeti.SetTheory.Forcing.BName.FilterQuotient
 public import TauCeti.SetTheory.Forcing.BName.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-valued universe of names is the universe of sets
 
-Over the two-element algebra `Prop`, a Boolean-weighted name `x` denotes the set
-`x.toZFSet = ZFSet.mk (x.val {⊤})` (`TauCeti.Forcing.BName.toZFSet`), and Boolean equality and
-membership of names are equality and membership of the sets they denote. This file extends that
-atomic agreement to all formulas of set theory.
+Over the two-element algebra {lean}`Prop`, a Boolean-weighted name $`x` denotes the set
+{lean}`∀ x : TauCeti.Forcing.BName.{0, 0} Prop, x.toZFSet = ZFSet.mk (x.val {⊤})`
+({name}`TauCeti.Forcing.BName.toZFSet`), and Boolean equality and membership of names are equality
+and membership of the sets they denote. This file extends that atomic agreement to all formulas of
+set theory.
 
-Every nonempty domain `D` of two-valued names is full, since a supremum in `Prop` is attained
-(`TauCeti.Forcing.BName.isFull_of_nonempty`), and the principal filter of `⊤`, written
-`Order.PFilter.principal True` throughout, is an ultrafilter of `Prop`. So Łoś's theorem
-(`TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem`) applies to the quotient of `D`
-by this filter, which is the quotient by Boolean equality. Sending the class of a name to the set
-it denotes embeds this quotient into `ZFSet`, with image the sets denoted by the names of `D`.
-Hence the Boolean value of a formula, which is a proposition, holds exactly when the formula is
-satisfied in the substructure of `ZFSet` on the sets denoted by `D`, at the sets denoted by the
-assigned names. When `D` denotes every set, for example when it contains the canonical names, this
-is satisfaction in `ZFSet` itself; in particular the Boolean value of every axiom of ZFC is true.
-The universe of sets is that of the child-index universe `w` of the names.
+Every nonempty domain $`D` of two-valued names is full, since a supremum in {lean}`Prop` is attained
+({name}`TauCeti.Forcing.BName.isFull_of_nonempty`), and the principal filter of $`\top`, written
+{lean}`Order.PFilter.principal True` throughout, is an ultrafilter of {lean}`Prop`. So Łoś's theorem
+({name}`TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem`) applies to the quotient of
+$`D` by this filter, which is the quotient by Boolean equality. Sending the class of a name to the
+set it denotes embeds this quotient into {name}`ZFSet`, with image the sets denoted by the names of
+$`D`. Hence the Boolean value of a formula, which is a proposition, holds exactly when the formula
+is satisfied in the substructure of {name}`ZFSet` on the sets denoted by $`D`, at the sets denoted
+by the assigned names. When $`D` denotes every set, for example when it contains the canonical
+names, this is satisfaction in {name}`ZFSet` itself; in particular the Boolean value of every axiom
+of ZFC is true. The universe of sets is that of the child-index universe $`w` of the names.
 
-The separated quotient of the two-valued universe, by Boolean equality `⊤`, is therefore the
-universe of sets: `TauCeti.Forcing.SeparatedBName.equivZFSet` identifies the two, and turns the
-Boolean values of formulas over separated names into satisfaction in `ZFSet`. In general the
-separated quotient still carries the intermediate truth values of the algebra, when it has any
-(`TauCeti.Forcing.SeparatedBName.exists_eqVal_eq`): separation identifies names of Boolean
-equality `⊤` but does not make the Boolean values two-valued, unlike the quotient by an
-ultrafilter of `TauCeti.Forcing.BName.FilterQuotient`. In `Prop` there are no intermediate values,
-and the descended Boolean values are already satisfaction in `ZFSet`.
+The separated quotient of the two-valued universe, by Boolean equality $`\top`, is therefore the
+universe of sets: {forward}`TauCeti.Forcing.SeparatedBName.equivZFSet` identifies the two, and turns
+the Boolean values of formulas over separated names into satisfaction in {name}`ZFSet`. In general
+the separated quotient still carries the intermediate truth values of the algebra, when it has any
+({name}`TauCeti.Forcing.SeparatedBName.exists_eqVal_eq`): separation identifies names of Boolean
+equality $`\top` but does not make the Boolean values two-valued, unlike the quotient by an
+ultrafilter of {name}`TauCeti.Forcing.BName.FilterQuotient`. In {lean}`Prop` there are no
+intermediate values, and the descended Boolean values are already satisfaction in {name}`ZFSet`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.BName.FilterQuotient.toZFSet`: the embedding of the quotient of a domain by
-  the ultrafilter `{⊤}` into the universe of sets.
-* `TauCeti.Forcing.BName.truth_iff_realize_closure`: agreement of the two-valued Boolean value of
-  a formula over an arbitrary nonempty domain with its satisfaction in the substructure of the
-  sets the domain denotes.
-* `TauCeti.Forcing.BName.truth_iff_realize`: agreement of the two-valued Boolean value of a
-  formula over a domain denoting every set with its satisfaction in `ZFSet`, with the forms
-  `TauCeti.Forcing.BName.truth_iff_realize_formula` and
-  `TauCeti.Forcing.BName.truth_iff_realize_sentence` for formulas and sentences, and
-  `TauCeti.Forcing.BName.truth_of_mem_zfc` for the axioms of ZFC.
-* `TauCeti.Forcing.SeparatedBName.equivZFSet`: the separated two-valued universe is the universe
-  of sets, carrying Boolean equality and membership to equality and membership
-  (`TauCeti.Forcing.SeparatedBName.eqVal_iff_equivZFSet_eq`,
-  `TauCeti.Forcing.SeparatedBName.memVal_iff_equivZFSet_mem`), with
-  `TauCeti.Forcing.SeparatedBName.truth_iff_realize` and its forms for formulas and
-  sentences, and `TauCeti.Forcing.SeparatedBName.truth_iff_realize_closure` for an arbitrary
-  nonempty domain of separated names.
+* {forward}`TauCeti.Forcing.BName.FilterQuotient.toZFSet`: the embedding of the quotient of a domain
+  by the ultrafilter $`\{\top\}` into the universe of sets.
+* {forward}`TauCeti.Forcing.BName.truth_iff_realize_closure`: agreement of the two-valued Boolean
+  value of a formula over an arbitrary nonempty domain with its satisfaction in the substructure of
+  the sets the domain denotes.
+* {forward}`TauCeti.Forcing.BName.truth_iff_realize`: agreement of the two-valued Boolean value of a
+  formula over a domain denoting every set with its satisfaction in {name}`ZFSet`, with the forms
+  {forward}`TauCeti.Forcing.BName.truth_iff_realize_formula` and
+  {forward}`TauCeti.Forcing.BName.truth_iff_realize_sentence` for formulas and sentences, and
+  {forward}`TauCeti.Forcing.BName.truth_of_mem_zfc` for the axioms of ZFC.
+* {forward}`TauCeti.Forcing.SeparatedBName.equivZFSet`: the separated two-valued universe is the
+  universe of sets, carrying Boolean equality and membership to equality and membership
+  ({forward}`TauCeti.Forcing.SeparatedBName.eqVal_iff_equivZFSet_eq`,
+  {forward}`TauCeti.Forcing.SeparatedBName.memVal_iff_equivZFSet_mem`), with
+  {forward}`TauCeti.Forcing.SeparatedBName.truth_iff_realize` and its forms for formulas and
+  sentences, and {forward}`TauCeti.Forcing.SeparatedBName.truth_iff_realize_closure` for an
+  arbitrary nonempty domain of separated names.
 
 ## References
 
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
   Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1 (the two-valued case of the
   Boolean-valued universe).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 -/
 
 public section
@@ -84,11 +88,11 @@ namespace FilterQuotient
 
 variable (D : Set (BName.{0, w} Prop))
 
-/-- The quotient of a domain `D` of two-valued names by the ultrafilter `{⊤}`, that is by Boolean
-equality, embeds into the universe of sets: the class of a name is sent to the set it denotes.
-The filter is written `Order.PFilter.principal True`, the simp normal form of
-`Order.PFilter.principal ⊤`, so that `toZFSet_mk` applies as a simp lemma; the whole file uses
-this form. -/
+/-- The quotient of a domain {lean}`D` of two-valued names by the ultrafilter $`\{\top\}`, that is
+by Boolean equality, embeds into the universe of sets: the class of a name is sent to the set it
+denotes. The filter is written {lean}`Order.PFilter.principal True`, the simp normal form of
+{lean}`Order.PFilter.principal (⊤ : Prop)`, so that {forward}`toZFSet_mk` applies as a simp lemma;
+the whole file uses this form. -/
 def toZFSet : FilterQuotient D (.principal True) ↪[Language.set] ZFSet.{w} where
   toFun := lift (fun x ↦ x.val.toZFSet) fun _ _ h ↦
     toZFSet_eq_toZFSet_iff.2 (mem_principal_true.1 h)
@@ -112,7 +116,7 @@ variable {D}
 theorem toZFSet_mk (x : D) : toZFSet D (mk _ x) = x.val.toZFSet :=
   lift_mk _ _ x
 
-/-- The sets denoted by the names of `D` are the image of the quotient. -/
+/-- The sets denoted by the names of {lean}`D` are the image of the quotient. -/
 theorem range_toZFSet : range (toZFSet D) = BName.toZFSet '' D := by
   rw [← mk_surjective.range_comp, image_eq_range]
   exact congrArg range (funext toZFSet_mk)
@@ -125,7 +129,7 @@ variable {D : Set (BName.{0, w} Prop)} {α : Type*} {n : ℕ}
 
 /-- Over a nonempty domain, the two-valued Boolean value of a formula is its satisfaction at the
 images of the classes of the assigned names under any surjective embedding of the quotient by
-`{⊤}`. -/
+$`\{\top\}`. -/
 private theorem truth_iff_realize_embedding {M : Type*} [Language.set.Structure M]
     (hD : D.Nonempty) (f : FilterQuotient D (.principal True) ↪[Language.set] M)
     (hf : Function.Surjective f) (φ : Language.set.BoundedFormula α n) (v : α → D)
@@ -137,10 +141,10 @@ private theorem truth_iff_realize_embedding {M : Type*} [Language.set.Structure 
   rw [← FilterQuotient.realize_mk_iff_truth_mem (isFull_of_nonempty hD) isPrime_principal_true]
   exact (StrongHomClass.realize_boundedFormula e φ).symm
 
-/-- **The two-valued Boolean value is truth in the sets denoted by the domain.** Over a nonempty
-domain `D` of two-valued names, the Boolean value of a bounded formula of set theory holds exactly
-when the formula is satisfied in the substructure of `ZFSet` on the sets denoted by the names of
-`D`, at the sets denoted by the assigned names. -/
+/-- *The two-valued Boolean value is truth in the sets denoted by the domain.* Over a nonempty
+domain {lean}`D` of two-valued names, the Boolean value of a bounded formula of set theory holds
+exactly when the formula is satisfied in the substructure of {name}`ZFSet` on the sets denoted by
+the names of {lean}`D`, at the sets denoted by the assigned names. -/
 theorem truth_iff_realize_closure (hD : D.Nonempty) (φ : Language.set.BoundedFormula α n)
     (v : α → D) (xs : Fin n → D) :
     truth D φ v xs ↔ φ.Realize (M := closure Language.set (toZFSet '' D))
@@ -157,9 +161,9 @@ theorem truth_iff_realize_closure (hD : D.Nonempty) (φ : Language.set.BoundedFo
     exact ⟨q, Subtype.ext (Embedding.codRestrict_apply _ _ q)⟩
   · congr 1 <;> funext <;> exact Subtype.ext (FilterQuotient.toZFSet_mk _)
 
-/-- **The two-valued Boolean value is truth in the universe of sets.** Over a domain `D` of
+/-- *The two-valued Boolean value is truth in the universe of sets.* Over a domain {lean}`D` of
 two-valued names denoting every set, the Boolean value of a bounded formula of set theory holds
-exactly when the formula is satisfied in `ZFSet` at the sets denoted by the assigned names. -/
+exactly when the formula is satisfied in {name}`ZFSet` at the sets denoted by the assigned names. -/
 theorem truth_iff_realize (hD : SurjOn toZFSet D univ) (φ : Language.set.BoundedFormula α n)
     (v : α → D) (xs : Fin n → D) :
     truth D φ v xs ↔ φ.Realize (fun a ↦ (v a).val.toZFSet) fun i ↦ (xs i).val.toZFSet := by
@@ -170,17 +174,17 @@ theorem truth_iff_realize (hD : SurjOn toZFSet D univ) (φ : Language.set.Bounde
     exact hD.image_eq_of_mapsTo (mapsTo_univ _ _)
   · congr 1 <;> funext <;> exact FilterQuotient.toZFSet_mk _
 
-/-- **The two-valued Boolean value is truth in the universe of sets**, for formulas: over a
+/-- *The two-valued Boolean value is truth in the universe of sets*, for formulas: over a
 domain of two-valued names denoting every set, the Boolean value of a formula holds exactly when
-the formula is satisfied in `ZFSet` at the sets denoted by the assigned names. -/
+the formula is satisfied in {name}`ZFSet` at the sets denoted by the assigned names. -/
 theorem truth_iff_realize_formula (hD : SurjOn toZFSet D univ) (φ : Language.set.Formula α)
     (v : α → D) : truth D φ v finZeroElim ↔ φ.Realize fun a ↦ (v a).val.toZFSet := by
   rw [Formula.Realize, truth_iff_realize hD]
   exact iff_of_eq (congrArg _ (Subsingleton.elim _ _))
 
-/-- **The two-valued Boolean value is truth in the universe of sets**, for sentences: over a
+/-- *The two-valued Boolean value is truth in the universe of sets*, for sentences: over a
 domain of two-valued names denoting every set, the Boolean value of a sentence holds exactly when
-the sentence holds in `ZFSet`. -/
+the sentence holds in {name}`ZFSet`. -/
 theorem truth_iff_realize_sentence (hD : SurjOn toZFSet D univ) (φ : Language.set.Sentence) :
     truth D φ isEmptyElim finZeroElim ↔ ZFSet.{w} ⊨ φ := by
   rw [Sentence.Realize, truth_iff_realize_formula hD]
@@ -198,9 +202,9 @@ end BName
 
 namespace SeparatedBName
 
-/-- In the two-element algebra, separated names are sets: the separated name of a name `x`
-corresponds to the set `x.toZFSet` it denotes, and a set `ZFSet.mk y` to the separated name of the
-canonical name of `y`. -/
+/-- In the two-element algebra, separated names are sets: the separated name of a name $`x`
+corresponds to the set {name}`TauCeti.Forcing.BName.toZFSet` of $`x` it denotes, and a set
+{forward_lean}`ZFSet.mk y` to the separated name of the canonical name of $`y`. -/
 noncomputable def equivZFSet : SeparatedBName.{0, w} Prop ≃ ZFSet.{w} where
   toFun := lift BName.toZFSet fun _ _ h ↦ BName.toZFSet_eq_toZFSet_iff.2 (by simpa using h)
   invFun z := mk z.out.toBName
@@ -245,8 +249,8 @@ theorem _root_.PSet.equivZFSet_symm_mk (y : PSet.{w}) :
 
 variable {S : Set (SeparatedBName.{0, w} Prop)} {α : Type*} {n : ℕ}
 
-/-- The sets denoted by the names whose separated names lie in `S` are the sets corresponding to
-the members of `S`. -/
+/-- The sets denoted by the names whose separated names lie in {lean}`S` are the sets corresponding
+to the members of {lean}`S`. -/
 private theorem image_toZFSet_preimage_mk :
     BName.toZFSet '' (mk ⁻¹' S) = equivZFSet '' S := by
   rw [← equivZFSet_comp_mk, image_comp, image_preimage_eq S mk_surjective]
@@ -261,10 +265,10 @@ private theorem realize_closure_congr {T T' : Set ZFSet.{w}} (h : T = T')
   subst h
   rfl
 
-/-- **Two-valued truth over separated names is truth in the sets they correspond to.** Over a
-nonempty domain `S` of separated two-valued names, the Boolean value of a bounded formula of set
-theory holds exactly when the formula is satisfied in the substructure of `ZFSet` on the sets
-corresponding to the members of `S`, at the sets corresponding to the assigned separated
+/-- *Two-valued truth over separated names is truth in the sets they correspond to.* Over a nonempty
+domain {lean}`S` of separated two-valued names, the Boolean value of a bounded formula of set theory
+holds exactly when the formula is satisfied in the substructure of {name}`ZFSet` on the sets
+corresponding to the members of {lean}`S`, at the sets corresponding to the assigned separated
 names. -/
 theorem truth_iff_realize_closure (hS : S.Nonempty) (φ : Language.set.BoundedFormula α n)
     (v : α → S) (xs : Fin n → S) :
@@ -279,9 +283,9 @@ theorem truth_iff_realize_closure (hS : S.Nonempty) (φ : Language.set.BoundedFo
   simp only [Function.comp_apply, restrictPreimage_coe, equivZFSet_mk]
   exact realize_closure_congr image_toZFSet_preimage_mk φ _ _ _ _
 
-/-- **The separated two-valued universe is the universe of sets**: the Boolean value of a bounded
+/-- *The separated two-valued universe is the universe of sets*: the Boolean value of a bounded
 formula of set theory over all separated names holds exactly when the formula is satisfied in
-`ZFSet` at the corresponding sets. -/
+{name}`ZFSet` at the corresponding sets. -/
 theorem truth_iff_realize (φ : Language.set.BoundedFormula α n)
     (v : α → (univ : Set (SeparatedBName.{0, w} Prop))) (xs : Fin n → univ) :
     truth univ φ v xs ↔
@@ -293,8 +297,8 @@ theorem truth_iff_realize (φ : Language.set.BoundedFormula α n)
   rw [BName.truth_iff_realize (BName.surjOn_toZFSet fun _ _ ↦ mem_preimage.2 (mem_univ _))]
   simp only [Function.comp_apply, restrictPreimage_coe, equivZFSet_mk]
 
-/-- **The separated two-valued universe is the universe of sets**, for formulas: the Boolean value
-of a formula over all separated names holds exactly when the formula is satisfied in `ZFSet` at
+/-- *The separated two-valued universe is the universe of sets*, for formulas: the Boolean value of
+a formula over all separated names holds exactly when the formula is satisfied in {name}`ZFSet` at
 the corresponding sets. -/
 theorem truth_iff_realize_formula (φ : Language.set.Formula α)
     (v : α → (univ : Set (SeparatedBName.{0, w} Prop))) :
@@ -302,8 +306,8 @@ theorem truth_iff_realize_formula (φ : Language.set.Formula α)
   rw [Formula.Realize, truth_iff_realize]
   exact iff_of_eq (congrArg _ (Subsingleton.elim _ _))
 
-/-- **The separated two-valued universe is the universe of sets**, for sentences: the Boolean value
-of a sentence over all separated names holds exactly when the sentence holds in `ZFSet`. -/
+/-- *The separated two-valued universe is the universe of sets*, for sentences: the Boolean value
+of a sentence over all separated names holds exactly when the sentence holds in {name}`ZFSet`. -/
 theorem truth_iff_realize_sentence (φ : Language.set.Sentence) :
     truth (univ : Set (SeparatedBName.{0, w} Prop)) φ isEmptyElim finZeroElim ↔ ZFSet.{w} ⊨ φ := by
   rw [Sentence.Realize, truth_iff_realize_formula]

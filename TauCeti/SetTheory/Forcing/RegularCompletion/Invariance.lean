@@ -9,52 +9,56 @@ public import TauCeti.SetTheory.Forcing.ChainCondition
 public import TauCeti.SetTheory.Forcing.Distributive
 public import TauCeti.SetTheory.Forcing.RegularCompletion.Atoms
 public import TauCeti.SetTheory.Forcing.RegularCompletion.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain conditions, distributivity and atomlessness under forcing equivalence
 
-A preorder `P` of forcing conditions with a completion map `e : P → B` into a Boolean algebra is,
-through `e`, a dense map into the nonzero elements of `B`
-(`TauCeti.Forcing.CompletionMap.toSubtypeNeBot`). Properties of `P` which are invariant under
-dense maps are therefore properties of `B` alone, and hence invariants of forcing equivalence:
+A preorder $`P` of forcing conditions with a completion map $`e : P \to B` into a Boolean algebra
+is, through $`e`, a dense map into the nonzero elements of $`B`
+({name}`TauCeti.Forcing.CompletionMap.toSubtypeNeBot`). Properties of $`P` which are invariant under
+dense maps are therefore properties of $`B` alone, and hence invariants of forcing equivalence:
 
-* the countable chain condition, the Knaster property, σ-linkedness and σ-centeredness hold for
-  `P` exactly when they hold for the nonzero elements of `B`, and so they hold for `P` exactly when
-  they hold for any preorder forcing equivalent to `P`;
-* atomlessness holds for `P` exactly when `B` has no atoms, so it is an invariant of forcing
+* the countable chain condition, the Knaster property, σ-linkedness and σ-centeredness hold for $`P`
+  exactly when they hold for the nonzero elements of $`B`, and so they hold for $`P` exactly when
+  they hold for any preorder forcing equivalent to $`P`;
+* atomlessness holds for $`P` exactly when $`B` has no atoms, so it is an invariant of forcing
   equivalence; in particular adjoining a weakest condition to a nonempty preorder preserves it;
-* `<κ`-distributivity passes from `P` to the nonzero elements of `B`, and back when `P` is
-  separative. So among separative preorders, `<κ`-distributivity is an invariant of forcing
+* $`<\kappa`-distributivity passes from $`P` to the nonzero elements of $`B`, and back when $`P` is
+  separative. So among separative preorders, $`<\kappa`-distributivity is an invariant of forcing
   equivalence, and a distributive preorder makes every separative preorder forcing equivalent to
   it distributive.
 
-Separativity cannot be dropped in the second item: the tails preorder `ℕᵒᵈ` is forcing
-equivalent to the one-condition order (`TauCeti.Forcing.forcingEquivalent_orderDual_nat_punit`),
-which is countably closed and hence countably distributive, while `ℕᵒᵈ` is not countably
-distributive (`TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`).
+Separativity cannot be dropped in the second item: the tails preorder $`\mathbb{N}^{od}` is forcing
+equivalent to the one-condition order
+({forward}`TauCeti.Forcing.forcingEquivalent_orderDual_nat_punit`), which is countably closed and
+hence countably distributive, while $`\mathbb{N}^{od}` is not countably distributive
+({name}`TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`).
 
 ## Main declarations
 
-* `TauCeti.Forcing.CompletionMap.isCCC_subtypeNeBot_iff` and its analogues for the Knaster
-  property, σ-linkedness and σ-centeredness: the width properties of `P` are those of the nonzero
-  elements of `B`.
-* `TauCeti.Forcing.CompletionMap.isLtDistributive_subtypeNeBot`,
-  `TauCeti.Forcing.CompletionMap.isLtDistributive_subtypeNeBot_iff`: distributivity of `P` and of
-  the nonzero elements of `B`.
-* `TauCeti.Forcing.ForcingEquivalent.isCCC_iff` and its analogues: invariance of the width
+* {forward}`TauCeti.Forcing.CompletionMap.isCCC_subtypeNeBot_iff` and its analogues for the Knaster
+  property, σ-linkedness and σ-centeredness: the width properties of $`P` are those of the nonzero
+  elements of $`B`.
+* {forward}`TauCeti.Forcing.CompletionMap.isLtDistributive_subtypeNeBot`,
+  {forward}`TauCeti.Forcing.CompletionMap.isLtDistributive_subtypeNeBot_iff`: distributivity of $`P`
+  and of the nonzero elements of $`B`.
+* {forward}`TauCeti.Forcing.ForcingEquivalent.isCCC_iff` and its analogues: invariance of the width
   properties under forcing equivalence.
-* `TauCeti.Forcing.ForcingEquivalent.isAtomless_iff`: invariance of atomlessness under forcing
-  equivalence.
-* `TauCeti.Forcing.isAtomless_withTop_iff`: adjoining a weakest condition preserves atomlessness
-  exactly for nonempty preorders.
-* `TauCeti.Forcing.ForcingEquivalent.isLtDistributive`,
-  `TauCeti.Forcing.ForcingEquivalent.isLtDistributive_iff`: distributivity under forcing
+* {forward}`TauCeti.Forcing.ForcingEquivalent.isAtomless_iff`: invariance of atomlessness under
+  forcing equivalence.
+* {forward}`TauCeti.Forcing.isAtomless_withTop_iff`: adjoining a weakest condition preserves
+  atomlessness exactly for nonempty preorders.
+* {forward}`TauCeti.Forcing.ForcingEquivalent.isLtDistributive`,
+  {forward}`TauCeti.Forcing.ForcingEquivalent.isLtDistributive_iff`: distributivity under forcing
   equivalence, for separative preorders.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapters 14 and 15.
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapters 14 and 15.
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII.
 -/
 
@@ -97,15 +101,15 @@ theorem isSigmaCentered_subtypeNeBot_iff (e : CompletionMap P B) :
   (isSigmaCentered_iff_of_isCoinitial_range e.toSubtypeNeBot.monotone
     (fun _ _ ↦ e.exists_le_le_of_toSubtypeNeBot) e.isCoinitial_range_toSubtypeNeBot).symm
 
-/-- If a preorder of conditions is `<κ`-distributive, so are the nonzero elements of every Boolean
-algebra it has a completion map into. No separativity is needed. -/
+/-- If a preorder of conditions is $`<\kappa`-distributive, so are the nonzero elements of every
+Boolean algebra it has a completion map into. No separativity is needed. -/
 theorem isLtDistributive_subtypeNeBot (e : CompletionMap P B) (h : IsLtDistributive κ P) :
     IsLtDistributive κ {b : B // b ≠ ⊥} :=
   h.of_isCoinitial_range ⟨e.toSubtypeNeBot.monotone, e.exists_le_toSubtypeNeBot_le⟩
     e.isCoinitial_range_toSubtypeNeBot
 
-/-- A separative preorder of conditions is `<κ`-distributive exactly when the nonzero elements of a
-Boolean algebra it has a completion map into are. -/
+/-- A separative preorder of conditions is $`<\kappa`-distributive exactly when the nonzero elements
+of a Boolean algebra it has a completion map into are. -/
 theorem isLtDistributive_subtypeNeBot_iff (e : CompletionMap P B)
     (hsep : ∀ p q : P, (∀ r ≤ p, ∃ s, s ≤ r ∧ s ≤ q) → p ≤ q) :
     IsLtDistributive κ {b : B // b ≠ ⊥} ↔ IsLtDistributive κ P :=
@@ -147,9 +151,9 @@ protected theorem isAtomless_iff (h : ForcingEquivalent P Q) : IsAtomless P ↔ 
   obtain ⟨e⟩ := forcingEquivalent_iff_nonempty_completionMap.1 h
   rw [← e.forall_not_isAtom_iff, regularCompletionMap.forall_not_isAtom_iff]
 
-/-- A separative preorder forcing equivalent to a `<κ`-distributive preorder is `<κ`-distributive.
-The tails preorder `ℕᵒᵈ` shows that separativity cannot be dropped
-(`TauCeti.Forcing.forcingEquivalent_orderDual_nat_punit`). -/
+/-- A separative preorder forcing equivalent to a $`<\kappa`-distributive preorder is
+$`<\kappa`-distributive. The tails preorder $`\mathbb{N}^{od}` shows that separativity cannot be
+dropped ({forward}`TauCeti.Forcing.forcingEquivalent_orderDual_nat_punit`). -/
 theorem isLtDistributive (h : ForcingEquivalent P Q)
     (hsep : ∀ p q : Q, (∀ r ≤ p, ∃ s, s ≤ r ∧ s ≤ q) → p ≤ q) (hP : IsLtDistributive κ P) :
     IsLtDistributive κ Q := by
@@ -157,7 +161,7 @@ theorem isLtDistributive (h : ForcingEquivalent P Q)
   exact (regularCompletionMap.isLtDistributive_subtypeNeBot_iff hsep).1
     (e.isLtDistributive_subtypeNeBot hP)
 
-/-- Among separative preorders, `<κ`-distributivity is invariant under forcing equivalence. -/
+/-- Among separative preorders, $`<\kappa`-distributivity is invariant under forcing equivalence. -/
 protected theorem isLtDistributive_iff (h : ForcingEquivalent P Q)
     (hsepP : ∀ p q : P, (∀ r ≤ p, ∃ s, s ≤ r ∧ s ≤ q) → p ≤ q)
     (hsepQ : ∀ p q : Q, (∀ r ≤ p, ∃ s, s ≤ r ∧ s ≤ q) → p ≤ q) :
@@ -166,8 +170,9 @@ protected theorem isLtDistributive_iff (h : ForcingEquivalent P Q)
 
 end ForcingEquivalent
 
-/-- Adjoining a weakest condition to a preorder gives an atomless preorder exactly when the
-preorder is nonempty and atomless. For empty `P`, the only condition of `WithTop P` is `⊤`. -/
+/-- Adjoining a weakest condition to a preorder gives an atomless preorder exactly when the preorder
+is nonempty and atomless. For empty {lean}`P`, the only condition of {lean}`WithTop P` is
+{lean}`(⊤ : WithTop P)`. -/
 theorem isAtomless_withTop_iff : IsAtomless (WithTop P) ↔ Nonempty P ∧ IsAtomless P := by
   refine ⟨fun h ↦ ?_, fun ⟨hne, hP⟩ ↦ (forcingEquivalent_withTop_iff.2 hne).isAtomless_iff.1 hP⟩
   -- Two incompatible conditions of `WithTop P` cannot both be `⊤`.
@@ -181,10 +186,10 @@ theorem isAtomless_withTop_iff : IsAtomless (WithTop P) ↔ Nonempty P ∧ IsAto
     | coe q => exact ⟨q⟩
   exact ⟨hne, (forcingEquivalent_withTop_iff.2 hne).isAtomless_iff.2 h⟩
 
-/-- The tails preorder `ℕᵒᵈ`, with larger numbers stronger, is forcing equivalent to the
-one-condition order: any two of its conditions are compatible. The one-condition order is
-countably distributive while `ℕᵒᵈ` is not
-(`TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`), so distributivity is not an
+/-- The tails preorder $`\mathbb{N}^{od}`, with larger numbers stronger, is forcing equivalent to
+the one-condition order: any two of its conditions are compatible. The one-condition order is
+countably distributive while $`\mathbb{N}^{od}` is not
+({name}`TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`), so distributivity is not an
 invariant of forcing equivalence for non-separative preorders. -/
 theorem forcingEquivalent_orderDual_nat_punit : ForcingEquivalent ℕᵒᵈ PUnit.{w + 1} :=
   forcingEquivalent_punit_iff.2 ⟨inferInstance, fun p q ↦ ⟨min p q, min_le_left p q,

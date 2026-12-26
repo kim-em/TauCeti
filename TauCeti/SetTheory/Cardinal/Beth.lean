@@ -6,32 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.SetTheory.Cardinal.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Beth numbers: cofinality and iterated exponentials
 
-The beth function `o ↦ ℶ_ o` is normal (`Cardinal.isNormal_beth`), and so is its composite with
-`Cardinal.ord`. A normal function preserves the cofinality of limit ordinals, so at a limit
-ordinal `o` the cofinality of `ℶ_ o` is that of `o`. In particular, indexing by the initial
-ordinal of a regular cardinal `c` produces a strong limit cardinal `ℶ_ c.ord` of cofinality
-exactly `c`; this is the standard way of producing strong limit cardinals of prescribed
-cofinality, which is what size-bounding arguments with cutoff cardinals need.
+The beth function $`o \mapsto \beth_o` is normal ({name}`Cardinal.isNormal_beth`), and so is its
+composite with {name}`Cardinal.ord`. A normal function preserves the cofinality of limit ordinals,
+so at a limit ordinal $`o` the cofinality of $`\beth_o` is that of $`o`. In particular, indexing by
+the initial ordinal of a regular cardinal $`c` produces a strong limit cardinal
+$`\beth_{\operatorname{ord}(c)}` of cofinality exactly $`c`; this is the standard way of producing
+strong limit cardinals of prescribed cofinality, which is what size-bounding arguments with cutoff
+cardinals need.
 
-The iterated exponential `ℶₙ(κ)`, with `ℶ₀(κ) = κ` and `ℶₙ₊₁(κ) = 2 ^ ℶₙ(κ)`, generalises the
-finite steps of the beth function: `ℶₙ(ℶ_ o) = ℶ_ (o + n)`.
+The iterated exponential $`\beth_n(\kappa)`, with $`\beth_0(\kappa) = \kappa` and
+$`\beth_{n+1}(\kappa) = 2^{\beth_n(\kappa)}`, generalises the finite steps of the beth function:
+$`\beth_n(\beth_o) = \beth_{o + n}`.
 
 ## Main definitions
 
-* `Cardinal.iteratedTwoPow κ n`: the iterated exponential `ℶₙ(κ)`.
+* {forward_lean}`Cardinal.iteratedTwoPow κ n`: the iterated exponential $`\beth_n(\kappa)`.
 
 ## Main results
 
-* `Cardinal.isNormal_ord_beth`: `o ↦ (ℶ_ o).ord` is a normal function.
-* `Cardinal.cof_ord_beth`: at a limit ordinal `o`, `(ℶ_ o).ord.cof = o.cof`.
-* `Cardinal.IsRegular.cof_ord_beth_ord`: for a regular cardinal `c`, `(ℶ_ c.ord).ord.cof = c`.
-* `Cardinal.isStrongLimit_beth_ord`: for an infinite cardinal `c`, `ℶ_ c.ord` is a strong limit.
-* `Cardinal.le_iteratedTwoPow`: `κ ≤ ℶₙ(κ)`.
-* `Cardinal.iteratedTwoPow_beth`: `ℶₙ(ℶ_ o) = ℶ_ (o + n)`.
+* {forward}`Cardinal.isNormal_ord_beth`: $`o \mapsto \operatorname{ord}(\beth_o)` is a normal
+  function.
+* {forward}`Cardinal.cof_ord_beth`: at a limit ordinal $`o`,
+  $`\operatorname{cof}(\operatorname{ord}(\beth_o)) = \operatorname{cof}(o)`.
+* {forward}`Cardinal.IsRegular.cof_ord_beth_ord`: for a regular cardinal $`c`,
+  $`\operatorname{cof}(\operatorname{ord}(\beth_{\operatorname{ord}(c)})) = c`.
+* {forward}`Cardinal.isStrongLimit_beth_ord`: for an infinite cardinal $`c`,
+  $`\beth_{\operatorname{ord}(c)}` is a strong limit.
+* {forward}`Cardinal.le_iteratedTwoPow`: $`\kappa \le \beth_n(\kappa)`.
+* {forward}`Cardinal.iteratedTwoPow_beth`: $`\beth_n(\beth_o) = \beth_{o + n}`.
 -/
 
 public section
@@ -42,26 +51,28 @@ open Ordinal Order
 
 namespace Cardinal
 
-/-- The ordinal-valued beth function `o ↦ (ℶ_ o).ord` is normal. -/
+/-- The ordinal-valued beth function {lean}`fun o : Ordinal ↦ (ℶ_ o).ord` is normal. -/
 theorem isNormal_ord_beth : IsNormal fun o : Ordinal.{u} ↦ (ℶ_ o).ord :=
   isNormal_ord.comp isNormal_beth
 
-/-- At a limit ordinal `o`, the beth number `ℶ_ o` has the same cofinality as `o`. -/
+/-- At a limit ordinal {lean}`o`, the beth number {lean}`ℶ_ o` has the same cofinality as {lean}`o`.
+-/
 theorem cof_ord_beth {o : Ordinal.{u}} (ho : IsSuccLimit o) : (ℶ_ o).ord.cof = o.cof :=
   cof_map_of_isNormal isNormal_ord_beth ho
 
-/-- For a regular cardinal `c`, the beth number indexed by the initial ordinal of `c` has
-cofinality exactly `c`. -/
+/-- For a regular cardinal {lean}`c`, the beth number indexed by the initial ordinal of {lean}`c`
+has cofinality exactly {lean}`c`. -/
 theorem IsRegular.cof_ord_beth_ord {c : Cardinal.{u}} (hc : c.IsRegular) :
     (ℶ_ c.ord).ord.cof = c := by
   rw [cof_ord_beth (isSuccLimit_ord hc.aleph0_le), hc.cof_ord]
 
-/-- For an infinite cardinal `c`, the beth number indexed by the initial ordinal of `c` is a strong
-limit cardinal. -/
+/-- For an infinite cardinal {lean}`c`, the beth number indexed by the initial ordinal of {lean}`c`
+is a strong limit cardinal. -/
 theorem isStrongLimit_beth_ord {c : Cardinal.{u}} (hc : ℵ₀ ≤ c) : IsStrongLimit (ℶ_ c.ord) :=
   isStrongLimit_beth.2 (isSuccLimit_ord hc).isSuccPrelimit
 
-/-- The iterated exponential `ℶₙ(κ)`: `ℶ₀(κ) = κ` and `ℶₙ₊₁(κ) = 2 ^ ℶₙ(κ)`. -/
+/-- The iterated exponential $`\beth_n(\kappa)`: $`\beth_0(\kappa) = \kappa` and
+$`\beth_{n+1}(\kappa) = 2^{\beth_n(\kappa)}`. -/
 noncomputable def iteratedTwoPow (κ : Cardinal.{u}) : ℕ → Cardinal.{u}
   | 0 => κ
   | n + 1 => 2 ^ iteratedTwoPow κ n
@@ -75,13 +86,13 @@ theorem iteratedTwoPow_succ (κ : Cardinal.{u}) (n : ℕ) :
     iteratedTwoPow κ (n + 1) = 2 ^ iteratedTwoPow κ n :=
   (rfl)
 
-/-- The iterated exponential `ℶₙ(κ)` is at least `κ`. -/
+/-- The iterated exponential $`\beth_n(\kappa)` is at least {lean}`κ`. -/
 theorem le_iteratedTwoPow (κ : Cardinal.{u}) (n : ℕ) : κ ≤ iteratedTwoPow κ n := by
   induction n with
   | zero => simp
   | succ n ih => exact ih.trans (by simpa using (cantor _).le)
 
-/-- Iterating the exponential `n` times from `ℶ_ o` gives `ℶ_ (o + n)`. -/
+/-- Iterating the exponential {lean}`n` times from {lean}`ℶ_ o` gives {lean}`ℶ_ (o + n)`. -/
 theorem iteratedTwoPow_beth (o : Ordinal.{u}) (n : ℕ) : iteratedTwoPow (ℶ_ o) n = ℶ_ (o + n) := by
   induction n with
   | zero => simp

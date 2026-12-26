@@ -11,36 +11,43 @@ public import TauCeti.Statistics.ExponentialFamily.Basic
 import Mathlib.Analysis.Convex.Continuous
 import TauCeti.Analysis.Convex.Integral
 import TauCeti.Analysis.Convex.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugate priors for natural exponential families
 
-Let `ν` be a measure on `E = EuclideanSpace ℝ ι`, the reference measure of the natural exponential
-family with the identity statistic, with natural parameter space `Θ` and log partition function
-`M`. For hyperparameters `n₀ : ℝ` and `x₀ : E`, the **conjugate measure** `conjugatePriorMeasure ν
-n₀ x₀` is Lebesgue measure with the density
+Let $`\nu` be a measure on {forward_lean}`E = EuclideanSpace ℝ ι`, the reference measure of the
+natural exponential family with the identity statistic, with natural parameter space $`\Theta` and
+log partition function $`M`. For hyperparameters $`n_0 : \mathbb{R}` and $`x_0 : E`, the *conjugate
+measure* {forward}`TauCeti.conjugatePriorMeasure` of $`\nu`, $`n_0`, $`x_0` is Lebesgue measure with
+the density
 
-`f_{n₀, x₀}(θ) = exp (n₀ ⟪x₀, θ⟫ - n₀ M(θ))`
+$`f_{n_0, x_0}(\theta) = \exp(n_0 \langle x_0, \theta\rangle - n_0 M(\theta))`
 
-on `Θ` and `0` off `Θ`. When its total mass is positive and finite, the normalized measure is the
-conjugate prior of Diaconis and Ylvisaker. If `Θ = E` and `E` has positive dimension, a finite
-conjugate measure has `n₀ > 0`: for `n₀ ≤ 0` the exponent is a convex function on `E`, and the
-exponential of a convex function has infinite integral (`ConvexOn.lintegral_exp_eq_top`).
+on $`\Theta` and $`0` off $`\Theta`. When its total mass is positive and finite, the normalized
+measure is the conjugate prior of Diaconis and Ylvisaker. If $`\Theta = E` and $`E` has positive
+dimension, a finite conjugate measure has $`n_0 > 0`: for $`n_0 \le 0` the exponent is a convex
+function on $`E`, and the exponential of a convex function has infinite integral
+({name}`ConvexOn.lintegral_exp_eq_top`).
 
 ## Main definitions
 
-* `TauCeti.conjugatePriorMeasure ν n₀ x₀`: the unnormalized conjugate prior.
+* {forward}`TauCeti.conjugatePriorMeasure` of $`\nu`, $`n_0`, $`x_0`: the unnormalized conjugate
+  prior.
 
 ## Main results
 
-* `TauCeti.conjugatePriorMeasure_apply`, `TauCeti.lintegral_conjugatePriorMeasure`: the conjugate
-  measure of a set, and integrals against it, as integrals over `Θ` for Lebesgue measure.
-* `TauCeti.pos_of_conjugatePriorMeasure_lt_top`: if `Θ = E` and `ι` is nonempty, a finite
-  conjugate measure has `n₀ > 0`.
+* {forward}`TauCeti.conjugatePriorMeasure_apply`,
+  {forward}`TauCeti.lintegral_conjugatePriorMeasure`: the conjugate measure of a set, and integrals
+  against it, as integrals over $`\Theta` for Lebesgue measure.
+* {forward}`TauCeti.pos_of_conjugatePriorMeasure_lt_top`: if $`\Theta = E` and $`\iota` is nonempty,
+  a finite conjugate measure has $`n_0 > 0`.
 
 ## References
 
-* P. Diaconis and D. Ylvisaker, *Conjugate priors for exponential families*, Ann. Statist. **7**
+* P. Diaconis and D. Ylvisaker, _Conjugate priors for exponential families_, Ann. Statist. *7*
   (1979), 269–281, equation (2.3) and Theorem 1, pp. 271–272.
 -/
 
@@ -55,10 +62,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **unnormalized conjugate prior** of the natural exponential family of `ν` with the identity
-statistic, with hyperparameters `n₀` and `x₀`: Lebesgue measure with the density
-`exp (n₀ ⟪x₀, θ⟫ - n₀ M(θ))` on the natural parameter space and `0` off it, where `M` is the log
-partition function. -/
+/-- The *unnormalized conjugate prior* of the natural exponential family of {lean}`ν` with the
+identity statistic, with hyperparameters {lean}`n₀` and {lean}`x₀`: Lebesgue measure with the
+density $`\exp(n_0 \langle x_0, \theta\rangle - n_0 M(\theta))` on the natural parameter space and
+$`0` off it, where $`M` is the log partition function. -/
 def conjugatePriorMeasure (ν : Measure (EuclideanSpace ℝ ι)) (n₀ : ℝ)
     (x₀ : EuclideanSpace ℝ ι) : Measure (EuclideanSpace ℝ ι) :=
   volume.withDensity ((naturalParameterSpace ν id).indicator fun θ ↦
@@ -80,7 +87,7 @@ theorem conjugatePriorMeasure_absolutelyContinuous :
   withDensity_absolutelyContinuous _ _
 
 /-- The conjugate measure is Lebesgue measure on the natural parameter space with the density
-`exp (n₀ ⟪x₀, θ⟫ - n₀ M(θ))`. -/
+$`\exp(n_0 \langle x_0, \theta\rangle - n_0 M(\theta))`. -/
 theorem conjugatePriorMeasure_eq_withDensity_restrict :
     conjugatePriorMeasure ν n₀ x₀ =
       (volume.restrict (naturalParameterSpace ν id)).withDensity fun θ ↦
@@ -92,8 +99,9 @@ theorem conjugatePriorMeasure_eq_withDensity_restrict :
     Measure.restrict_restrict₀ (hΘ.mono_ac Measure.restrict_le_self.absolutelyContinuous),
     Measure.restrict_restrict hs, inter_comm]
 
-/-- The conjugate measure of a set `s` is the Lebesgue integral of `exp (n₀ ⟪x₀, θ⟫ - n₀ M(θ))`
-over the part of `s` in the natural parameter space. The set `s` need not be measurable. -/
+/-- The conjugate measure of a set {lean}`s` is the Lebesgue integral of
+$`\exp(n_0 \langle x_0, \theta\rangle - n_0 M(\theta))` over the part of {lean}`s` in the natural
+parameter space. The set {lean}`s` need not be measurable. -/
 @[simp]
 theorem conjugatePriorMeasure_apply (s : Set (EuclideanSpace ℝ ι)) :
     conjugatePriorMeasure ν n₀ x₀ s = ∫⁻ θ in s ∩ naturalParameterSpace ν id,
@@ -103,8 +111,8 @@ theorem conjugatePriorMeasure_apply (s : Set (EuclideanSpace ℝ ι)) :
     Measure.restrict_restrict₀' hΘ]
 
 /-- An integral against the conjugate measure is an integral over the natural parameter space for
-Lebesgue measure, weighted by `exp (n₀ ⟪x₀, θ⟫ - n₀ M(θ))`. The integrand `f` need not be
-measurable. -/
+Lebesgue measure, weighted by $`\exp(n_0 \langle x_0, \theta\rangle - n_0 M(\theta))`. The integrand
+{lean}`f` need not be measurable. -/
 theorem lintegral_conjugatePriorMeasure (f : EuclideanSpace ℝ ι → ℝ≥0∞) :
     ∫⁻ θ, f θ ∂conjugatePriorMeasure ν n₀ x₀ = ∫⁻ θ in naturalParameterSpace ν id,
       ENNReal.ofReal (exp (n₀ * ⟪x₀, θ⟫ - n₀ * logPartition ν id θ)) * f θ := by
@@ -118,15 +126,16 @@ theorem lintegral_conjugatePriorMeasure (f : EuclideanSpace ℝ ι → ℝ≥0�
   simp only [Pi.mul_apply]
 
 /-- When the natural parameter space is the whole space, the conjugate measure is Lebesgue measure
-with the density `exp (n₀ ⟪x₀, θ⟫ - n₀ M(θ))`. -/
+with the density $`\exp(n_0 \langle x_0, \theta\rangle - n_0 M(\theta))`. -/
 theorem conjugatePriorMeasure_of_naturalParameterSpace_eq_univ
     (hΘ : naturalParameterSpace ν id = univ) :
     conjugatePriorMeasure ν n₀ x₀ = volume.withDensity fun θ ↦
       ENNReal.ofReal (exp (n₀ * ⟪x₀, θ⟫ - n₀ * logPartition ν id θ)) := by
   rw [conjugatePriorMeasure_def, hΘ, indicator_univ]
 
-/-- **The sign of `n₀`.** When the natural parameter space is the whole space `EuclideanSpace ℝ ι`
-of positive dimension, a conjugate measure of finite mass has `n₀ > 0`. -/
+/-- *The sign of {lean}`n₀`.* When the natural parameter space is the whole space
+{lean}`EuclideanSpace ℝ ι` of positive dimension, a conjugate measure of finite mass has $`n_0 > 0`.
+-/
 theorem pos_of_conjugatePriorMeasure_lt_top [Nonempty ι] (hΘ : naturalParameterSpace ν id = univ)
     (h : conjugatePriorMeasure ν n₀ x₀ univ < ∞) : 0 < n₀ := by
   by_contra hn₀

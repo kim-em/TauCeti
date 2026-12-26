@@ -6,28 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.WittVector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt vectors of a ring isomorphism
 
-A ring isomorphism `e : R ≃+* S` induces a ring isomorphism `WittVector p R ≃+* WittVector p S`,
-acting on Witt coordinates by `e`, with inverse induced by `e.symm`. It upgrades Mathlib's
-`WittVector.map` to ring isomorphisms. Alongside Mathlib's `WittVector.map_id`, it records that
-`WittVector.map` respects composition and commutes with the ghost components.
+A ring isomorphism $`e : R \simeq_{+*} S` induces a ring isomorphism
+$`\operatorname{WittVector}(p, R) \simeq_{+*} \operatorname{WittVector}(p, S)`, acting on Witt
+coordinates by $`e`, with inverse induced by {name}`RingEquiv.symm` of $`e`. It upgrades Mathlib's
+{name}`WittVector.map` to ring isomorphisms. Alongside Mathlib's {name}`WittVector.map_id`, it
+records that {name}`WittVector.map` respects composition and commutes with the ghost components.
 
 ## Main definitions
 
-* `WittVector.mapEquiv`: the ring isomorphism of Witt vectors induced by a ring isomorphism.
-* `RingHom.wittVectorMapAlgHom`, `RingHom.wittVectorMapAlgHom_apply`: promote `WittVector.map f`
-  to an `R`-algebra homomorphism when it commutes with the `R`-algebra structure maps.
+* {forward}`WittVector.mapEquiv`: the ring isomorphism of Witt vectors induced by a ring
+  isomorphism.
+* {forward}`RingHom.wittVectorMapAlgHom`, {forward}`RingHom.wittVectorMapAlgHom_apply`: promote
+  {name}`WittVector.map` $`f` to an $`R`-algebra homomorphism when it commutes with the $`R`-algebra
+  structure maps.
 
 ## Main results
 
-* `WittVector.map_comp`: `W(g ∘ f) = W(g) ∘ W(f)`.
-* `WittVector.map_map_algebraMap`: an `R`-algebra map `S → T` carries the Witt vectors coming
-  from `R` over `S` to the same Witt vectors over `T`.
-* `WittVector.ghostComponent_map`: `W(f)` commutes with the ghost components.
-* `WittVector.toRingHom_mapEquiv`: the underlying ring homomorphism of `mapEquiv e` is `map e`.
+* {forward}`WittVector.map_comp`: $`W(g \circ f) = W(g) \circ W(f)`.
+* {forward}`WittVector.map_map_algebraMap`: an $`R`-algebra map $`S \to T` carries the Witt vectors
+  coming from $`R` over $`S` to the same Witt vectors over $`T`.
+* {forward}`WittVector.ghostComponent_map`: $`W(f)` commutes with the ghost components.
+* {forward}`WittVector.toRingHom_mapEquiv`: the underlying ring homomorphism of
+  {forward}`WittVector.mapEquiv` $`e` is {name}`WittVector.map` $`e`.
 -/
 
 public section
@@ -36,13 +43,14 @@ namespace WittVector
 
 variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
-/-- `WittVector.map` respects composition: `W(g ∘ f) = W(g) ∘ W(f)`. -/
+/-- {name}`WittVector.map` respects composition: $`W(g \circ f) = W(g) \circ W(f)`. -/
 theorem map_comp {T : Type*} [CommRing T] (f : R →+* S) (g : S →+* T) :
     map (p := p) (g.comp f) = (map g).comp (map f) :=
   RingHom.ext fun _ ↦ ext fun _ ↦ by simp only [map_coeff, RingHom.comp_apply]
 
-/-- An `R`-algebra map `S → T` sends the Witt vectors coming from `R` over `S` to the same Witt
-vectors over `T`; in particular an `R`-algebra automorphism of `S` fixes them. -/
+/-- An {lean}`R`-algebra map $`S \to T` sends the Witt vectors coming from {lean}`R` over {lean}`S`
+to the same Witt vectors over {lean}`T`; in particular an {lean}`R`-algebra automorphism of
+{lean}`S` fixes them. -/
 @[simp]
 theorem map_map_algebraMap {T F : Type*} [CommRing T] [Algebra R S] [Algebra R T]
     [FunLike F S T] [AlgHomClass F R S T] (σ : F) (a : WittVector p R) :
@@ -50,7 +58,7 @@ theorem map_map_algebraMap {T F : Type*} [CommRing T] [Algebra R S] [Algebra R T
   ext n
   simp [AlgHomClass.commutes]
 
-/-- `WittVector.map` commutes with the ghost components: `w_n(W(f) x) = f (w_n(x))`. -/
+/-- {name}`WittVector.map` commutes with the ghost components: $`w_n(W(f) x) = f (w_n(x))`. -/
 @[simp]
 theorem ghostComponent_map (f : R →+* S) (n : ℕ) (x : WittVector p R) :
     ghostComponent n (map f x) = f (ghostComponent n x) := by
@@ -58,8 +66,8 @@ theorem ghostComponent_map (f : R →+* S) (n : ℕ) (x : WittVector p R) :
   simpa only [RingHom.toIntAlgHom_apply] using
     (MvPolynomial.comp_aeval_apply x.coeff f.toIntAlgHom (wittPolynomial p ℤ n)).symm
 
-/-- The ring isomorphism `WittVector p R ≃+* WittVector p S` induced by a ring isomorphism
-`e : R ≃+* S`, acting on Witt coordinates by `e`. -/
+/-- The ring isomorphism {lean}`WittVector p R ≃+* WittVector p S` induced by a ring isomorphism
+{lean}`e : R ≃+* S`, acting on Witt coordinates by {lean}`e`. -/
 noncomputable def mapEquiv (e : R ≃+* S) : WittVector p R ≃+* WittVector p S where
   __ := map (e : R →+* S)
   invFun := map (e.symm : S →+* R)
@@ -88,8 +96,8 @@ end WittVector
 
 namespace RingHom
 
-/-- The functorial Witt-vector map `WittVector p K →+* WittVector p L` promoted to an `R`-algebra
-homomorphism when it commutes with the `R`-algebra structure maps. -/
+/-- The functorial Witt-vector map {lean}`WittVector p K →+* WittVector p L` promoted to an
+{lean}`R`-algebra homomorphism when it commutes with the {lean}`R`-algebra structure maps. -/
 noncomputable def wittVectorMapAlgHom {p : ℕ} [Fact p.Prime] {R K L : Type*} [CommRing R]
     [CommRing K] [CommRing L] [Algebra R (WittVector p K)] [Algebra R (WittVector p L)]
     (f : K →+* L)
@@ -99,7 +107,7 @@ noncomputable def wittVectorMapAlgHom {p : ℕ} [Fact p.Prime] {R K L : Type*} [
   toRingHom := WittVector.map f
   commutes' := hf
 
-/-- Applying `RingHom.wittVectorMapAlgHom` agrees with `WittVector.map`. -/
+/-- Applying {name}`RingHom.wittVectorMapAlgHom` agrees with {name}`WittVector.map`. -/
 @[simp]
 theorem wittVectorMapAlgHom_apply {p : ℕ} [Fact p.Prime] {R K L : Type*} [CommRing R]
     [CommRing K] [CommRing L] [Algebra R (WittVector p K)] [Algebra R (WittVector p L)]

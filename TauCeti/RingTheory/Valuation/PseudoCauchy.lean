@@ -9,39 +9,45 @@ public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Data.Finset.Order
 public import Mathlib.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-Cauchy sequences and pseudolimits
 
-Let `v` be a valuation on a ring `R`, written multiplicatively, and let `a : ι → R` be a family
-indexed by a linear order. The family is *pseudo-Cauchy* (`Valuation.IsPseudoCauchy`) when
-eventually `v (a k - a j) < v (a j - a i)` for `i < j < k`, and `x` is a *pseudolimit* of it
-(`Valuation.IsPseudoLimit`) when `v (x - a i)` is eventually strictly decreasing. These are the
-sequences of Kaplansky's theory of immediate extensions of valued fields: where Cauchy sequences
-detect completeness, pseudo-Cauchy sequences detect maximality.
+Let $`v` be a valuation on a ring $`R`, written multiplicatively, and let $`a : \iota \to R` be a
+family indexed by a linear order. The family is _pseudo-Cauchy_
+({forward}`Valuation.IsPseudoCauchy`) when eventually $`v(a(k) - a(j)) < v(a(j) - a(i))` for
+$`i < j < k`, and $`x` is a _pseudolimit_ of it ({forward}`Valuation.IsPseudoLimit`) when
+$`v(x - a(i))` is eventually strictly decreasing. These are the sequences of Kaplansky's theory of
+immediate extensions of valued fields: where Cauchy sequences detect completeness, pseudo-Cauchy
+sequences detect maximality.
 
 ## Main results
 
-* `Valuation.IsPseudoLimit.isPseudoCauchy`: a family with a pseudolimit is pseudo-Cauchy.
-* `Valuation.IsPseudoLimit.isPseudoLimit_iff`: if `x` is a pseudolimit of `a`, then `y` is one
-  exactly when `v (x - y)` is eventually below every distance `v (x - a i)`.
-* `Valuation.IsPseudoCauchy.exists_valuation_eq_or_isPseudoLimit_zero`: the values `v (a i)` of
-  a pseudo-Cauchy family are eventually constant, or eventually strictly decreasing.
-* `Valuation.IsPseudoLimit.exists_valuation_eval_sub_eval_eq`: if `x` is a pseudolimit of `a` in a
-  valued field and `f` is a nonconstant polynomial, then eventually
-  `v (f (a i) - f x) = v ((hasseDeriv k f).eval x) * v (a i - x) ^ k` for a fixed `k ≥ 1`, provided
-  the index order has no largest element. Here `hasseDeriv k f` is the `k`-th Hasse derivative,
-  which is `f⁽ᵏ⁾ / k!` in characteristic `0`.
-* `Valuation.IsPseudoLimit.polynomial_eval`: consequently `f x` is a pseudolimit of `f (a i)`.
-* `Valuation.isPseudoLimit_geom_sum`: for `0 < v t < 1`, the partial sums of `∑ tⁿ` have the
-  pseudolimit `(1 - t)⁻¹`.
+* {forward}`Valuation.IsPseudoLimit.isPseudoCauchy`: a family with a pseudolimit is pseudo-Cauchy.
+* {forward}`Valuation.IsPseudoLimit.isPseudoLimit_iff`: if $`x` is a pseudolimit of $`a`, then $`y`
+  is one exactly when $`v(x - y)` is eventually below every distance $`v(x - a(i))`.
+* {forward}`Valuation.IsPseudoCauchy.exists_valuation_eq_or_isPseudoLimit_zero`: the values
+  $`v(a(i))` of a pseudo-Cauchy family are eventually constant, or eventually strictly decreasing.
+* {forward}`Valuation.IsPseudoLimit.exists_valuation_eval_sub_eval_eq`: if $`x` is a pseudolimit of
+  $`a` in a valued field and $`f` is a nonconstant polynomial, then eventually
+  $`v(f(a(i)) - f(x)) = v(\operatorname{hasseDeriv}(k, f)(x)) \cdot v(a(i) - x)^k` for a fixed
+  $`k \ge 1`, provided the index order has no largest element. Here
+  $`\operatorname{hasseDeriv}(k, f)` is the $`k`-th Hasse derivative, which is $`f^{(k)} / k!` in
+  characteristic $`0`.
+* {forward}`Valuation.IsPseudoLimit.polynomial_eval`: consequently $`f(x)` is a pseudolimit of
+  $`f(a(i))`.
+* {forward}`Valuation.isPseudoLimit_geom_sum`: for $`0 < v(t) < 1`, the partial sums of $`\sum t^n`
+  have the pseudolimit $`(1 - t)^{-1}`.
 
 ## References
 
-* L. van den Dries, *Lectures on the model theory of valued fields*, in *Model Theory in Algebra,
+* L. van den Dries, _Lectures on the model theory of valued fields_, in *Model Theory in Algebra,
   Analysis and Arithmetic*, Lecture Notes in Math. 2111, Springer, 2014, §4.1 (Lemma 4.1,
   Corollary 4.4 and the proof of Proposition 4.7).
-* I. Kaplansky, *Maximal fields with valuations*, Duke Math. J. 9 (1942), 303–321.
+* I. Kaplansky, _Maximal fields with valuations_, Duke Math. J. 9 (1942), 303–321.
 -/
 
 public section
@@ -53,36 +59,37 @@ namespace Valuation
 variable {R Γ₀ ι : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀] [LinearOrder ι]
   (v : Valuation R Γ₀)
 
-/-- A family `a` is *pseudo-Cauchy* for `v` when, from some index on, `v (a k - a j)` is strictly
-less than `v (a j - a i)` whenever `i < j < k`. -/
+/-- A family {lean}`a` is _pseudo-Cauchy_ for {lean}`v` when, from some index on, $`v(a(k) - a(j))`
+is strictly less than $`v(a(j) - a(i))` whenever $`i < j < k`. -/
 def IsPseudoCauchy (a : ι → R) : Prop :=
   ∃ i₀, ∀ i j k, i₀ ≤ i → i < j → j < k → v (a k - a j) < v (a j - a i)
 
-/-- An element `x` is a *pseudolimit* of a family `a` for `v` when the distances `v (x - a i)` are
-eventually strictly decreasing. -/
+/-- An element {lean}`x` is a _pseudolimit_ of a family {lean}`a` for {lean}`v` when the distances
+$`v(x - a(i))` are eventually strictly decreasing. -/
 def IsPseudoLimit (a : ι → R) (x : R) : Prop :=
   ∃ i₀, ∀ i j, i₀ ≤ i → i < j → v (x - a j) < v (x - a i)
 
 variable {v} {a : ι → R} {x : R}
 
-/-- Unfolding lemma for `Valuation.IsPseudoCauchy`. -/
+/-- Unfolding lemma for {name}`Valuation.IsPseudoCauchy`. -/
 theorem isPseudoCauchy_def :
     v.IsPseudoCauchy a ↔ ∃ i₀, ∀ i j k, i₀ ≤ i → i < j → j < k → v (a k - a j) < v (a j - a i) :=
   .rfl
 
-/-- Unfolding lemma for `Valuation.IsPseudoLimit`. -/
+/-- Unfolding lemma for {name}`Valuation.IsPseudoLimit`. -/
 theorem isPseudoLimit_def :
     v.IsPseudoLimit a x ↔ ∃ i₀, ∀ i j, i₀ ≤ i → i < j → v (x - a j) < v (x - a i) :=
   .rfl
 
-/-- `0` is a pseudolimit of `a` exactly when the values `v (a i)` are eventually strictly
+/-- $`0` is a pseudolimit of {lean}`a` exactly when the values $`v(a(i))` are eventually strictly
 decreasing. -/
 theorem isPseudoLimit_zero_iff :
     v.IsPseudoLimit a 0 ↔ ∃ i₀, ∀ i j, i₀ ≤ i → i < j → v (a j) < v (a i) := by
   simp [isPseudoLimit_def]
 
-/-- Translating a family and a candidate pseudolimit by the same element does not change whether
-it is a pseudolimit: `x` is a pseudolimit of `a` exactly when `0` is one of `a i - x`. -/
+/-- Translating a family and a candidate pseudolimit by the same element does not change whether it
+is a pseudolimit: {lean}`x` is a pseudolimit of {lean}`a` exactly when $`0` is one of
+{lean}`fun i ↦ a i - x`. -/
 @[simp]
 theorem isPseudoLimit_sub_const_zero_iff :
     v.IsPseudoLimit (fun i ↦ a i - x) 0 ↔ v.IsPseudoLimit a x := by
@@ -95,8 +102,8 @@ theorem isPseudoCauchy_comap_iff {S : Type*} [Ring S] (f : S →+* R) {b : ι �
     (v.comap f).IsPseudoCauchy b ↔ v.IsPseudoCauchy (fun i ↦ f (b i)) := by
   simp [isPseudoCauchy_def]
 
-/-- Pulling a valuation back along a ring homomorphism: `y` is a pseudolimit of `b` for the
-pulled-back valuation exactly when `f y` is a pseudolimit of the image of `b`. -/
+/-- Pulling a valuation back along a ring homomorphism: {lean}`y` is a pseudolimit of {lean}`b` for
+the pulled-back valuation exactly when {lean}`f y` is a pseudolimit of the image of {lean}`b`. -/
 @[simp]
 theorem isPseudoLimit_comap_iff {S : Type*} [Ring S] (f : S →+* R) {b : ι → S} {y : S} :
     (v.comap f).IsPseudoLimit b y ↔ v.IsPseudoLimit (fun i ↦ f (b i)) (f y) := by
@@ -112,8 +119,8 @@ theorem IsEquiv.isPseudoLimit_iff {Γ'₀ : Type*} [LinearOrderedCommMonoidWithZ
     {v' : Valuation R Γ'₀} (h : v.IsEquiv v') : v.IsPseudoLimit a x ↔ v'.IsPseudoLimit a x := by
   simp only [isPseudoLimit_def, h.lt_iff_lt]
 
-/-- For a pseudolimit `x` of `a`, eventually the distance from `a i` to any later term `a j` is the
-distance `v (x - a i)` from `a i` to `x`. -/
+/-- For a pseudolimit {lean}`x` of {lean}`a`, eventually the distance from $`a(i)` to any later term
+$`a(j)` is the distance $`v(x - a(i))` from $`a(i)` to {lean}`x`. -/
 theorem IsPseudoLimit.exists_valuation_sub_eq (hx : v.IsPseudoLimit a x) :
     ∃ i₀, ∀ i j, i₀ ≤ i → i < j → v (a j - a i) = v (x - a i) := by
   obtain ⟨i₀, h⟩ := isPseudoLimit_def.mp hx
@@ -132,8 +139,8 @@ theorem IsPseudoLimit.isPseudoCauchy (hx : v.IsPseudoLimit a x) : v.IsPseudoCauc
   rw [he j k hj.2 hjk, he i j hi.2 hij]
   exact h i j hi.1 hij
 
-/-- In a pseudo-Cauchy family, eventually the distance `v (a j - a i)` from `a i` to a later term
-`a j` does not depend on `j`. -/
+/-- In a pseudo-Cauchy family, eventually the distance $`v(a(j) - a(i))` from $`a(i)` to a later
+term $`a(j)` does not depend on $`j`. -/
 theorem IsPseudoCauchy.exists_valuation_sub_eq (ha : v.IsPseudoCauchy a) :
     ∃ i₀, ∀ i j k, i₀ ≤ i → i < j → i < k → v (a j - a i) = v (a k - a i) := by
   obtain ⟨i₀, h⟩ := isPseudoCauchy_def.mp ha
@@ -148,9 +155,9 @@ theorem IsPseudoCauchy.exists_valuation_sub_eq (ha : v.IsPseudoCauchy a) :
   · rfl
   · exact key i k j hi hik hkj
 
-/-- **Lemma 4.1 of van den Dries.** Let `x` be a pseudolimit of a family `a` indexed by a linear
-order without a largest element. Then `y` is also a pseudolimit of `a` exactly when `v (x - y)` is
-eventually below `v (x - a i)`. -/
+/-- *Lemma 4.1 of van den Dries.* Let {lean}`x` be a pseudolimit of a family {lean}`a` indexed by a
+linear order without a largest element. Then {lean}`y` is also a pseudolimit of {lean}`a` exactly
+when {lean}`v (x - y)` is eventually below $`v(x - a(i))`. -/
 theorem IsPseudoLimit.isPseudoLimit_iff [NoMaxOrder ι] (hx : v.IsPseudoLimit a x) (y : R) :
     v.IsPseudoLimit a y ↔ ∃ i₀, ∀ i, i₀ ≤ i → v (x - y) < v (x - a i) := by
   obtain ⟨i₁, he⟩ := hx.exists_valuation_sub_eq
@@ -177,9 +184,9 @@ theorem IsPseudoLimit.isPseudoLimit_iff [NoMaxOrder ι] (hx : v.IsPseudoLimit a 
     rw [hyx i hi.2, hyx j (hi.2.trans hij.le)]
     exact h i j hi.1 hij
 
-/-- If `x` is a pseudolimit of `a`, indexed by a linear order without a largest element, then
-for every `g`, the distances `v (x - a i)` are eventually all below `g` or eventually all
-above it. -/
+/-- If {lean}`x` is a pseudolimit of {lean}`a`, indexed by a linear order without a largest element,
+then for every {lean}`g`, the distances $`v(x - a(i))` are eventually all below {lean}`g` or
+eventually all above it. -/
 theorem IsPseudoLimit.exists_forall_lt_or_forall_gt [NoMaxOrder ι] (hx : v.IsPseudoLimit a x)
     (g : Γ₀) :
     ∃ i₀, (∀ i, i₀ ≤ i → v (x - a i) < g) ∨ ∀ i, i₀ ≤ i → g < v (x - a i) := by
@@ -195,8 +202,8 @@ theorem IsPseudoLimit.exists_forall_lt_or_forall_gt [NoMaxOrder ι] (hx : v.IsPs
     obtain ⟨j, hij⟩ := exists_gt i
     exact (hc j (hi.trans hij.le)).trans_lt (h i j hi hij)
 
-/-- **Corollary 4.4 of van den Dries.** The values `v (a i)` of a pseudo-Cauchy family are
-eventually constant, or eventually strictly decreasing, that is, `0` is a pseudolimit. -/
+/-- *Corollary 4.4 of van den Dries.* The values $`v(a(i))` of a pseudo-Cauchy family are
+eventually constant, or eventually strictly decreasing, that is, $`0` is a pseudolimit. -/
 theorem IsPseudoCauchy.exists_valuation_eq_or_isPseudoLimit_zero (ha : v.IsPseudoCauchy a) :
     (∃ i₀, ∀ i, i₀ ≤ i → v (a i) = v (a i₀)) ∨ v.IsPseudoLimit a 0 := by
   obtain ⟨i₁, he⟩ := ha.exists_valuation_sub_eq
@@ -231,9 +238,9 @@ namespace Valuation
 variable {K Γ₀ ι : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [LinearOrder ι]
   {v : Valuation K Γ₀}
 
-/-- For `t ≠ 0` with `v t < 1`, the partial sums of the geometric series `∑ tⁿ` have the
-pseudolimit `(1 - t)⁻¹`. For the `p`-adic valuation on `ℚ` and `t = p` this is the pseudo-Cauchy
-sequence of partial sums of `∑ pⁿ`. -/
+/-- For $`t \ne 0` with {lean}`v t < 1`, the partial sums of the geometric series $`\sum t^n` have
+the pseudolimit $`(1 - t)^{-1}`. For the $`p`-adic valuation on $`\mathbb{Q}` and $`t = p` this is
+the pseudo-Cauchy sequence of partial sums of $`\sum p^n`. -/
 theorem isPseudoLimit_geom_sum {t : K} (ht₀ : t ≠ 0) (ht : v t < 1) :
     v.IsPseudoLimit (fun n : ℕ ↦ ∑ m ∈ range n, t ^ m) (1 - t)⁻¹ := by
   have h1 : v (1 - t) = 1 := v.map_one_sub_of_lt ht
@@ -251,8 +258,9 @@ theorem isPseudoLimit_geom_sum {t : K} (ht₀ : t ≠ 0) (ht : v t < 1) :
 
 variable {a : ι → K} {x : K}
 
-/-- If `0` is a pseudolimit of `y`, then for nonzero `c`, `d` and `m < n`, the term `d * y i ^ n`
-is eventually always smaller, or eventually always larger, than `c * y i ^ m`. -/
+/-- If $`0` is a pseudolimit of {lean}`y`, then for nonzero {lean}`c`, {lean}`d` and $`m < n`, the
+term $`d \cdot y(i)^n` is eventually always smaller, or eventually always larger, than
+$`c \cdot y(i)^m`. -/
 private theorem exists_forall_valuation_monomial_lt_or_gt [NoMaxOrder ι] {y : ι → K}
     (hy : v.IsPseudoLimit y 0) {c d : K} (hc : c ≠ 0) (hd : d ≠ 0) {m n : ℕ} (hmn : m < n) :
     ∃ t, (∀ i, t ≤ i → v (d * y i ^ n) < v (c * y i ^ m)) ∨
@@ -288,9 +296,10 @@ private theorem exists_forall_valuation_monomial_lt_or_gt [NoMaxOrder ι] {y : �
   · exact mul_lt_of_lt_one_left (hpos i hi.2) (ht i hi.1)
   · exact lt_mul_of_one_lt_left (hpos i hi.2) (ht i hi.1)
 
-/-- If `0` is a pseudolimit of `y`, indexed by a linear order without a largest element, then for
-every nonzero polynomial `g` one monomial of `g` eventually dominates: for some `k` in the support
-of `g`, eventually `v (g (y i)) = v (g.coeff k) * v (y i) ^ k`. -/
+/-- If $`0` is a pseudolimit of {lean}`y`, indexed by a linear order without a largest element, then
+for every nonzero polynomial {lean}`g` one monomial of {lean}`g` eventually dominates: for some $`k`
+in the support of {lean}`g`, eventually
+$`v(g(y(i))) = v(\operatorname{coeff}(g, k)) \cdot v(y(i))^k`. -/
 theorem IsPseudoLimit.exists_valuation_eval_eq [NoMaxOrder ι] {y : ι → K}
     (hy : v.IsPseudoLimit y 0) {g : K[X]} (hg : g ≠ 0) :
     ∃ k ∈ g.support, ∃ i₀, ∀ i, i₀ ≤ i → v (g.eval (y i)) = v (g.coeff k) * v (y i) ^ k := by
@@ -329,11 +338,12 @@ theorem IsPseudoLimit.exists_valuation_eval_eq [NoMaxOrder ι] {y : ι → K}
     rw [mem_sdiff, mem_singleton] at hm
     exact hdom m hm.1 hm.2 i hi
 
-/-- The dominant term of a polynomial along a pseudo-convergent family. Let `x` be a pseudolimit
-of `a`, indexed by a linear order without a largest element, and let `f` be a nonconstant
-polynomial. Then for some `k ≥ 1` whose Hasse derivative `hasseDeriv k f` does not vanish at `x`,
-eventually `v (f (a i) - f x) = v ((hasseDeriv k f).eval x) * v (a i - x) ^ k`. In
-characteristic `0`, `hasseDeriv k f` is `f⁽ᵏ⁾ / k!`. -/
+/-- The dominant term of a polynomial along a pseudo-convergent family. Let {lean}`x` be a
+pseudolimit of {lean}`a`, indexed by a linear order without a largest element, and let {lean}`f` be
+a nonconstant polynomial. Then for some $`k \ge 1` whose Hasse derivative
+$`\operatorname{hasseDeriv}(k, f)` does not vanish at {lean}`x`, eventually
+$`v(f(a(i)) - f(x)) = v(\operatorname{hasseDeriv}(k, f)(x)) \cdot v(a(i) - x)^k`. In characteristic
+$`0`, $`\operatorname{hasseDeriv}(k, f)` is $`f^{(k)} / k!`. -/
 theorem IsPseudoLimit.exists_valuation_eval_sub_eval_eq [NoMaxOrder ι]
     (hx : v.IsPseudoLimit a x) {f : K[X]} (hf : 0 < f.natDegree) :
     ∃ k, 0 < k ∧ (hasseDeriv k f).eval x ≠ 0 ∧ ∃ i₀, ∀ i, i₀ ≤ i →
@@ -359,9 +369,9 @@ theorem IsPseudoLimit.exists_valuation_eval_sub_eval_eq [NoMaxOrder ι]
   refine ⟨k, hk0, hgk k hk0 ▸ mem_support_iff.mp hk, i₀, fun i hi ↦ ?_⟩
   rw [← hgeval, h i hi, hgk k hk0]
 
-/-- If `x` is a pseudolimit of `a`, indexed by a linear order without a largest element, then
-`f x` is a pseudolimit of `f (a i)` for every nonconstant polynomial `f`. In particular the family
-`f (a i)` is pseudo-Cauchy. -/
+/-- If {lean}`x` is a pseudolimit of {lean}`a`, indexed by a linear order without a largest element,
+then $`f(x)` is a pseudolimit of $`f(a(i))` for every nonconstant polynomial {lean}`f`. In
+particular the family $`f(a(i))` is pseudo-Cauchy. -/
 theorem IsPseudoLimit.polynomial_eval [NoMaxOrder ι] (hx : v.IsPseudoLimit a x) {f : K[X]}
     (hf : 0 < f.natDegree) : v.IsPseudoLimit (fun i ↦ f.eval (a i)) (f.eval x) := by
   obtain ⟨k, hk, hc, i₀, h⟩ := hx.exists_valuation_eval_sub_eval_eq hf

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.WeilRestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil restriction preserves products of affine schemes
 
-For a finite projective algebra `B` over `A`, the Weil restriction of a product of
-affine `B`-schemes is the product of their Weil restrictions. On coordinate rings,
-`tensorAlgEquiv` identifies the Weil restriction of `C ⊗[B] D` with the tensor product over `A`
-of the Weil restrictions of `C` and `D`.
+For a finite projective algebra $`B` over $`A`, the Weil restriction of a product of affine
+$`B`-schemes is the product of their Weil restrictions. On coordinate rings,
+{forward (full := TauCeti.Algebra.WeilRestriction.tensorAlgEquiv)}`tensorAlgEquiv` identifies the
+Weil restriction of $`C \otimes_{B} D` with the tensor product over $`A` of the Weil restrictions of
+$`C` and $`D`.
 
 The comparison respects the two inclusions of coordinate algebras, is natural in both factors,
 and commutes with exchanging the factors. Its point formula identifies a point with the pair of
-points obtained by restriction to `C` and `D`; thus the comparison fixes the projections, not just
+points obtained by restriction to $`C` and $`D`; thus the comparison fixes the projections, not just
 the isomorphism class of the representing algebra. This is the product comparison used when
 transporting multiplication maps through restriction of scalars.
 
 ## References
 
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local. II*, §1.5.3–1.5.4.
-* J. S. Milne, *Algebraic Groups*, version 2.00 (2015), §2, 2.38–2.41.
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local. II_, §1.5.3–1.5.4.
+* J. S. Milne, _Algebraic Groups_, version 2.00 (2015), §2, 2.38–2.41.
 -/
 
 public noncomputable section

@@ -10,93 +10,101 @@ public import TauCeti.SetTheory.Forcing.ChainCondition
 public import TauCeti.SetTheory.Forcing.FinitePartialFunction
 public import TauCeti.SetTheory.Forcing.LtPartialFunction
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic unions of finite partial functions
 
-A set `G` of finite partial functions, with values in `β : ι → Type v`, determines the partial
-function `sUnion G : (i : ι) → Option (β i)` that takes at `i` the value some member of `G`
-assigns to `i`, and is undefined at the coordinates no member of `G` decides. When the members of
-`G` are pairwise compatible, as in a filter, they never assign two values to one coordinate, and
-`sUnion G` is the union of their graphs. This is how a generic filter of finite conditions produces
-a generic object: for Cohen forcing, a generic real. The union is that of the corresponding
-partial functions of size less than `ℵ₀`, `TauCeti.Forcing.LtPartialFunction.sUnion`, and its
-basic lemmas are transported from there.
+A set $`G` of finite partial functions, with values in $`\beta : \iota \to \operatorname{Type} v`,
+determines the partial function
+$`\operatorname{sUnion}(G) : (i : \iota) \to \operatorname{Option}(\beta(i))` that takes at $`i` the
+value some member of $`G` assigns to $`i`, and is undefined at the coordinates no member of $`G`
+decides. When the members of $`G` are pairwise compatible, as in a filter, they never assign two
+values to one coordinate, and $`\operatorname{sUnion}(G)` is the union of their graphs. This is how
+a generic filter of finite conditions produces a generic object: for Cohen forcing, a generic real.
+The union is that of the corresponding partial functions of size less than {forward_lean}`ℵ₀`,
+{name}`TauCeti.Forcing.LtPartialFunction.sUnion`, and its basic lemmas are transported from there.
 
-Conversely, the finite restrictions of a partial function `f`, the conditions all of whose values
-are values of `f`, form a filter `restrictionFilter f`. A filter contains exactly the finite
-restrictions of its union: a condition all of whose values are assigned by members of `G` lies
-below a single member of `G`, since `G` is downward directed and the condition has finitely many
-values. So filters of finite partial functions correspond to partial functions
-(`TauCeti.Forcing.FinitePartialFunction.filterEquiv`), the filter `G` corresponding to its union.
+Conversely, the finite restrictions of a partial function $`f`, the conditions all of whose values
+are values of $`f`, form a filter $`\operatorname{restrictionFilter}(f)`. A filter contains exactly
+the finite restrictions of its union: a condition all of whose values are assigned by members of
+$`G` lies below a single member of $`G`, since $`G` is downward directed and the condition has
+finitely many values. So filters of finite partial functions correspond to partial functions
+({forward}`TauCeti.Forcing.FinitePartialFunction.filterEquiv`), the filter $`G` corresponding to its
+union.
 
-Genericity controls the shape of the union. When `β i` is nonempty, the conditions deciding `i`
-are dense, and a filter meets all these coordinate requirements exactly when its union is total.
-Totality only reflects these requirements: it says nothing about the other dense sets. For
-constant values `A` over an infinite set of coordinates, two further families of requirements are
+Genericity controls the shape of the union. When $`\beta i` is nonempty, the conditions deciding
+$`i` are dense, and a filter meets all these coordinate requirements exactly when its union is
+total. Totality only reflects these requirements: it says nothing about the other dense sets. For
+constant values $`A` over an infinite set of coordinates, two further families of requirements are
 dense: taking a prescribed value somewhere, and disagreeing somewhere with a prescribed total
-function, as soon as `A` has two elements. A filter meeting the range requirements has a union
-taking every value, and a filter meeting the disagreement requirement of `f` has a union differing
-from `f` at a coordinate where it is defined.
+function, as soon as $`A` has two elements. A filter meeting the range requirements has a union
+taking every value, and a filter meeting the disagreement requirement of $`f` has a union differing
+from $`f` at a coordinate where it is defined.
 
-With the Rasiowa–Sikorski lemma these give total functions extending any condition: for a
-countable nonempty `A`, a surjection onto `A`, and for a countable family `F` of total functions, a
-function outside `F`. The coordinate set may be uncountable, in which case the coordinate
+With the Rasiowa–Sikorski lemma these give total functions extending any condition: for a countable
+nonempty $`A`, a surjection onto $`A`, and for a countable family $`F` of total functions, a
+function outside $`F`. The coordinate set may be uncountable, in which case the coordinate
 requirements are too many for the Rasiowa–Sikorski lemma: only the countably many range or
 disagreement requirements are met, and the union is completed by an arbitrary value at the
-coordinates where it is undefined. Every value and disagreement witnessed by the union survives
-the completion. These statements concern the given family `F` only, not reals of a model.
+coordinates where it is undefined. Every value and disagreement witnessed by the union survives the
+completion. These statements concern the given family $`F` only, not reals of a model.
 
-On a product `I × J` of coordinate sets, the union of a filter has coordinate functions
-`n ↦ sUnion G (α, n)`, one for each `α : I`: for Cohen forcing `Fn(κ × ℕ, 2)`, the coordinate reals.
-With at least two values, the requirement to assign different values to `f n` and `g n` for some
-`n` is dense for any two families of coordinates `f` and `g` indexed by an infinite type, with `g`
-injective, that never meet at the same index; in particular for `(α, ·)` and `(β, ·)` with
-`α ≠ β` and `J` infinite. A filter meeting these separation
-requirements has pairwise distinct coordinate functions, and if it also meets the coordinate
-requirements, its coordinate functions are total and form an injective family `I → J → A`.
+On a product $`I \times J` of coordinate sets, the union of a filter has coordinate functions
+$`n \mapsto \operatorname{sUnion}(G)(\alpha, n)`, one for each $`\alpha : I`: for Cohen forcing
+$`\operatorname{Fn}(\kappa \times \mathbb{N}, 2)`, the coordinate reals. With at least two values,
+the requirement to assign different values to $`f(n)` and $`g(n)` for some $`n` is dense for any two
+families of coordinates $`f` and $`g` indexed by an infinite type, with $`g` injective, that never
+meet at the same index; in particular for $`(\alpha, \cdot)` and $`(\beta, \cdot)` with
+$`\alpha \ne \beta` and $`J` infinite. A filter meeting these separation requirements has pairwise
+distinct coordinate functions, and if it also meets the coordinate requirements, its coordinate
+functions are total and form an injective family $`I \to J \to A`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.FinitePartialFunction.sUnion`: the union of a set of conditions, characterized
-  for a linked set by `TauCeti.Forcing.FinitePartialFunction.sUnion_eq_some_iff`.
-* `TauCeti.Forcing.FinitePartialFunction.restrictionFilter`: the filter of finite restrictions of
-  a partial function.
-* `TauCeti.Forcing.FinitePartialFunction.exists_mem_le_of_forall_mem_entries`: a condition whose
-  entries are entries of members of a downward directed set lies below one of its members.
-* `TauCeti.Forcing.FinitePartialFunction.mem_iff_forall_lookup_eq_some`: a filter contains exactly
-  the finite restrictions of its union.
-* `TauCeti.Forcing.FinitePartialFunction.filterEquiv`: filters of finite partial functions
+* {forward}`TauCeti.Forcing.FinitePartialFunction.sUnion`: the union of a set of conditions,
+  characterized for a linked set by
+  {forward}`TauCeti.Forcing.FinitePartialFunction.sUnion_eq_some_iff`.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.restrictionFilter`: the filter of finite
+  restrictions of a partial function.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.exists_mem_le_of_forall_mem_entries`: a condition
+  whose entries are entries of members of a downward directed set lies below one of its members.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.mem_iff_forall_lookup_eq_some`: a filter contains
+  exactly the finite restrictions of its union.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.filterEquiv`: filters of finite partial functions
   correspond to partial functions, and
-  `TauCeti.Forcing.FinitePartialFunction.le_iff_forall_sUnion_eq_some` compares their orders.
-* `TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_mem_keys`,
-  `TauCeti.Forcing.FinitePartialFunction.isGeneric_range_setOf_mem_keys_iff`: the coordinate
-  requirements are dense, and a filter meets them all exactly when its union is total.
-* `TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_exists_lookup_eq_some`,
-  `TauCeti.Forcing.FinitePartialFunction.exists_sUnion_eq_some_of_isGeneric`: the range
+  {forward}`TauCeti.Forcing.FinitePartialFunction.le_iff_forall_sUnion_eq_some` compares their
+  orders.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_mem_keys`,
+  {forward}`TauCeti.Forcing.FinitePartialFunction.isGeneric_range_setOf_mem_keys_iff`: the
+  coordinate requirements are dense, and a filter meets them all exactly when its union is total.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_exists_lookup_eq_some`,
+  {forward}`TauCeti.Forcing.FinitePartialFunction.exists_sUnion_eq_some_of_isGeneric`: the range
   requirements are dense, and a filter meeting them all has a union taking every value.
-* `TauCeti.Forcing.FinitePartialFunction.exists_surjective_forall_lookup_eq_some`: every condition
-  extends to a surjection onto a countable nonempty set of values.
-* `TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_exists_lookup_eq_some_ne`,
-  `TauCeti.Forcing.FinitePartialFunction.exists_forall_ne_forall_lookup_eq_some`: the
+* {forward}`TauCeti.Forcing.FinitePartialFunction.exists_surjective_forall_lookup_eq_some`: every
+  condition extends to a surjection onto a countable nonempty set of values.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_exists_lookup_eq_some_ne`,
+  {forward}`TauCeti.Forcing.FinitePartialFunction.exists_forall_ne_forall_lookup_eq_some`: the
   disagreement requirements are dense, and every condition extends to a total function outside a
   given countable family.
-* `TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_exists_lookup_eq_some_lookup_eq_some_ne`,
-  `TauCeti.Forcing.FinitePartialFunction.sUnion_comp_ne_sUnion_comp`: the separation requirements
-  of two families of coordinates are dense, and a linked set meeting one has a union differing
-  along the two families.
-* `Order.PFilter.sUnion_comp_prodMk_injective_of_isGeneric`,
-  `Order.PFilter.exists_injective_forall_sUnion_eq_some_of_isGeneric`: a
-  filter on the coordinates `I × J` meeting the separation requirements has pairwise distinct
+* {forward}`TauCeti.Forcing.FinitePartialFunction.isCoinitial_setOf_exists_lookup_eq_some_lookup_eq_some_ne`,
+  {forward}`TauCeti.Forcing.FinitePartialFunction.sUnion_comp_ne_sUnion_comp`: the separation
+  requirements of two families of coordinates are dense, and a linked set meeting one has a union
+  differing along the two families.
+* {forward}`Order.PFilter.sUnion_comp_prodMk_injective_of_isGeneric`,
+  {forward}`Order.PFilter.exists_injective_forall_sUnion_eq_some_of_isGeneric`: a
+  filter on the coordinates $`I \times J` meeting the separation requirements has pairwise distinct
   coordinate functions, which are total when it also meets the coordinate requirements.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §5 (forcing with finite partial functions: the union of a generic filter, the
   density arguments for totality, surjectivity and new functions, and the distinct coordinate
-  functions of `Fn(κ × ω, 2)`).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (Cohen forcing
+  functions of $`\operatorname{Fn}(\kappa \times \omega, 2)`).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (Cohen forcing
   and its generic function).
 -/
 
@@ -112,8 +120,9 @@ variable {ι : Type u} {β : ι → Type v}
 
 /-! ### Directed sets of conditions -/
 
-/-- **Finite-directed closure.** If every entry of a condition `p` is an entry of some member of a
-nonempty downward directed set `G` of conditions, then some member of `G` strengthens `p`. -/
+/-- *Finite-directed closure.* If every entry of a condition {lean}`p` is an entry of some member of
+a nonempty downward directed set {lean}`G` of conditions, then some member of {lean}`G` strengthens
+{lean}`p`. -/
 theorem exists_mem_le_of_forall_mem_entries {G : Set (FinitePartialFunction β)}
     (hne : G.Nonempty) (hG : DirectedOn (· ≥ ·) G) {p : FinitePartialFunction β}
     (h : ∀ x ∈ p.toFinmap.entries, ∃ q ∈ G, x ∈ q.toFinmap.entries) : ∃ q ∈ G, q ≤ p := by
@@ -139,11 +148,11 @@ variable [DecidableEq ι]
 
 /-! ### The union of a set of conditions -/
 
-/-- The **union** of a set `G` of conditions, as a partial function: its value at `i` is a value
-that some member of `G` assigns to `i`, and it is undefined at `i` when no member of `G` decides
-`i`. When the members of `G` are pairwise compatible, for instance when `G` is a filter, this
-value is unique (`sUnion_eq_some_iff`). It is the union of the corresponding partial functions of
-size less than `ℵ₀`. -/
+/-- The *union* of a set {lean}`G` of conditions, as a partial function: its value at {lean}`i` is a
+value that some member of {lean}`G` assigns to {lean}`i`, and it is undefined at {lean}`i` when no
+member of {lean}`G` decides {lean}`i`. When the members of {lean}`G` are pairwise compatible, for
+instance when {lean}`G` is a filter, this value is unique ({forward}`sUnion_eq_some_iff`). It is the
+union of the corresponding partial functions of size less than {forward_lean}`ℵ₀`. -/
 noncomputable def sUnion (G : Set (FinitePartialFunction β)) (i : ι) : Option (β i) :=
   LtPartialFunction.sUnion (orderIsoLtPartialFunction '' G) i
 
@@ -161,8 +170,9 @@ theorem isSome_sUnion_iff : (sUnion G i).isSome ↔ ∃ p ∈ G, i ∈ p.keys :=
   rw [← not_iff_not, Option.not_isSome_iff_eq_none, sUnion_eq_none_iff]
   simp
 
-/-- **The union of a linked set of conditions.** When the members of `G` are pairwise compatible,
-the union of `G` assigns `b` to `i` exactly when some member of `G` does. -/
+/-- *The union of a linked set of conditions.* When the members of {lean}`G` are pairwise
+compatible, the union of {lean}`G` assigns {lean}`b` to {lean}`i` exactly when some member of
+{lean}`G` does. -/
 theorem sUnion_eq_some_iff (hG : G.IsLinked) :
     sUnion G i = some b ↔ ∃ p ∈ G, p.lookup i = some b := by
   rw [sUnion, LtPartialFunction.sUnion_eq_some_iff
@@ -189,18 +199,19 @@ private theorem isPFilter_restrictions (f : (i : ι) → Option (β i)) :
   rcases lookup_union_eq_some_iff.1 h with h | ⟨-, h⟩
   exacts [hp h, hq h]
 
-/-- The **filter of finite restrictions** of a partial function `f`: the conditions all of whose
-values are values of `f`. -/
+/-- The *filter of finite restrictions* of a partial function {lean}`f`: the conditions all of whose
+values are values of {lean}`f`. -/
 def restrictionFilter (f : (i : ι) → Option (β i)) : PFilter (FinitePartialFunction β) :=
   (isPFilter_restrictions f).toPFilter
 
-/-- A condition is a finite restriction of `f` when all of its values are values of `f`. -/
+/-- A condition is a finite restriction of {lean}`f` when all of its values are values of {lean}`f`.
+-/
 @[simp]
 theorem mem_restrictionFilter {f : (i : ι) → Option (β i)} :
     p ∈ restrictionFilter f ↔ ∀ ⦃i⦄ ⦃b : β i⦄, p.lookup i = some b → f i = some b :=
   Iff.rfl
 
-/-- A single value of a partial function `f` is a finite restriction of `f`. -/
+/-- A single value of a partial function {lean}`f` is a finite restriction of {lean}`f`. -/
 theorem empty_insert_mem_restrictionFilter {f : (i : ι) → Option (β i)} (h : f i = some b) :
     (∅ : FinitePartialFunction β).insert i b ∈ restrictionFilter f := by
   refine mem_restrictionFilter.2 fun j c hc => ?_
@@ -223,9 +234,9 @@ theorem sUnion_restrictionFilter (f : (i : ι) → Option (β i)) :
     exact sUnion_eq_some_of_mem (restrictionFilter f).isCentered.isLinked
       (empty_insert_mem_restrictionFilter hfi) lookup_insert_self
 
-/-- **A filter consists of the finite restrictions of its union.** A condition belongs to a filter
-`G` exactly when each of its values is assigned by some member of `G`, that is, when it is a
-finite restriction of the union of `G`. -/
+/-- *A filter consists of the finite restrictions of its union.* A condition belongs to a filter
+{lean}`G` exactly when each of its values is assigned by some member of {lean}`G`, that is, when it
+is a finite restriction of the union of {lean}`G`. -/
 theorem mem_iff_forall_lookup_eq_some (G : PFilter (FinitePartialFunction β)) :
     p ∈ G ↔ ∀ ⦃i⦄ ⦃b : β i⦄, p.lookup i = some b → sUnion (G : Set _) i = some b := by
   refine ⟨fun hp i b h => sUnion_eq_some_of_mem G.isCentered.isLinked hp h, fun h => ?_⟩
@@ -240,7 +251,7 @@ theorem restrictionFilter_sUnion (G : PFilter (FinitePartialFunction β)) :
     restrictionFilter (sUnion (G : Set (FinitePartialFunction β))) = G :=
   SetLike.ext fun _ => (mem_iff_forall_lookup_eq_some G).symm
 
-/-- **Filters of finite partial functions are partial functions.** A filter corresponds to its
+/-- *Filters of finite partial functions are partial functions.* A filter corresponds to its
 union, and a partial function to the filter of its finite restrictions. -/
 noncomputable def filterEquiv :
     PFilter (FinitePartialFunction β) ≃ ((i : ι) → Option (β i)) where
@@ -286,8 +297,8 @@ theorem isLowerSet_setOf_mem_keys (i : ι) :
   fun _ _ hqp hp => keys_anti hqp hp
 
 omit [DecidableEq ι] in
-/-- **Coordinate requirements are dense.** When `β i` is nonempty, every condition has a
-strengthening deciding `i`. -/
+/-- *Coordinate requirements are dense.* When {lean}`β i` is nonempty, every condition has a
+strengthening deciding {lean}`i`. -/
 theorem isCoinitial_setOf_mem_keys (i : ι) [Nonempty (β i)] :
     IsCoinitial {p : FinitePartialFunction β | i ∈ p.keys} := by
   classical
@@ -297,7 +308,7 @@ theorem isCoinitial_setOf_mem_keys (i : ι) [Nonempty (β i)] :
   · refine ⟨p.insert i (Classical.arbitrary _), ?_, insert_le_self_of_notMem hi⟩
     simp
 
-/-- **Generic unions are total.** A filter is generic for the coordinate requirements exactly when
+/-- *Generic unions are total.* A filter is generic for the coordinate requirements exactly when
 its union is total. -/
 theorem isGeneric_range_setOf_mem_keys_iff (G : PFilter (FinitePartialFunction β)) :
     G.IsGeneric (range fun i : ι => {p : FinitePartialFunction β | i ∈ p.keys}) ↔
@@ -315,7 +326,7 @@ theorem isLowerSet_setOf_exists_lookup_eq_some (a : A) :
     IsLowerSet {p : FinitePartialFunction (fun _ : ι => A) | ∃ i, p.lookup i = some a} :=
   fun _ _ hqp ⟨i, hi⟩ => ⟨i, le_def.1 hqp hi⟩
 
-/-- **Range requirements are dense.** Over infinitely many coordinates, every condition has a
+/-- *Range requirements are dense.* Over infinitely many coordinates, every condition has a
 strengthening taking a prescribed value somewhere. -/
 theorem isCoinitial_setOf_exists_lookup_eq_some [Infinite ι] (a : A) :
     IsCoinitial {p : FinitePartialFunction (fun _ : ι => A) | ∃ i, p.lookup i = some a} := by
@@ -323,7 +334,7 @@ theorem isCoinitial_setOf_exists_lookup_eq_some [Infinite ι] (a : A) :
   obtain ⟨i, hi⟩ := p.exists_notMem_keys
   exact ⟨p.insert i a, ⟨i, lookup_insert_self⟩, insert_le_self_of_notMem hi⟩
 
-/-- **Generic unions take every value.** A filter generic for the range requirements has a union
+/-- *Generic unions take every value.* A filter generic for the range requirements has a union
 taking every value. -/
 theorem exists_sUnion_eq_some_of_isGeneric (G : PFilter (FinitePartialFunction fun _ : ι => A))
     (hG : G.IsGeneric (range fun a : A =>
@@ -332,9 +343,9 @@ theorem exists_sUnion_eq_some_of_isGeneric (G : PFilter (FinitePartialFunction f
   obtain ⟨p, hp, i, hi⟩ := PFilter.isGeneric_range.1 hG a
   exact ⟨i, sUnion_eq_some_of_mem G.isCentered.isLinked hp hi⟩
 
-/-- **Generic surjections.** Over infinitely many coordinates, for a countable nonempty set of
-values `A`, every condition is extended by a surjection onto `A`, even when the coordinate set `ι`
-is uncountable. -/
+/-- *Generic surjections.* Over infinitely many coordinates, for a countable nonempty set of values
+{lean}`A`, every condition is extended by a surjection onto {lean}`A`, even when the coordinate set
+{lean}`ι` is uncountable. -/
 theorem exists_surjective_forall_lookup_eq_some [Infinite ι] [Countable A] [Nonempty A]
     (p : FinitePartialFunction fun _ : ι => A) :
     ∃ g : ι → A, Function.Surjective g ∧
@@ -352,15 +363,16 @@ theorem exists_surjective_forall_lookup_eq_some [Infinite ι] [Countable A] [Non
 
 /-! ### Disagreement requirements and diagonalization -/
 
-/-- The conditions disagreeing with a total function `f` at some coordinate form a lower set. -/
+/-- The conditions disagreeing with a total function {lean}`f` at some coordinate form a lower set.
+-/
 theorem isLowerSet_setOf_exists_lookup_eq_some_ne (f : ι → A) :
     IsLowerSet {p : FinitePartialFunction (fun _ : ι => A) |
       ∃ i a, p.lookup i = some a ∧ a ≠ f i} :=
   fun _ _ hqp ⟨i, a, hi, ha⟩ => ⟨i, a, le_def.1 hqp hi, ha⟩
 
-/-- **Disagreement requirements are dense.** Over infinitely many coordinates and with at least two
-values, every condition has a strengthening disagreeing with a prescribed total function `f` at
-some coordinate. -/
+/-- *Disagreement requirements are dense.* Over infinitely many coordinates and with at least two
+values, every condition has a strengthening disagreeing with a prescribed total function {lean}`f`
+at some coordinate. -/
 theorem isCoinitial_setOf_exists_lookup_eq_some_ne [Infinite ι] [Nontrivial A] (f : ι → A) :
     IsCoinitial {p : FinitePartialFunction (fun _ : ι => A) |
       ∃ i a, p.lookup i = some a ∧ a ≠ f i} := by
@@ -369,9 +381,9 @@ theorem isCoinitial_setOf_exists_lookup_eq_some_ne [Infinite ι] [Nontrivial A] 
   obtain ⟨a, ha⟩ := exists_ne (f i)
   exact ⟨p.insert i a, ⟨i, a, lookup_insert_self, ha⟩, insert_le_self_of_notMem hi⟩
 
-/-- **Diagonalization.** Over infinitely many coordinates and with at least two values, every
-condition is extended by a total function differing from each member of a countable family `F`,
-even when the coordinate set `ι` is uncountable. -/
+/-- *Diagonalization.* Over infinitely many coordinates and with at least two values, every
+condition is extended by a total function differing from each member of a countable family
+{lean}`F`, even when the coordinate set {lean}`ι` is uncountable. -/
 theorem exists_forall_ne_forall_lookup_eq_some [Infinite ι] [Nontrivial A] {F : Set (ι → A)}
     (hF : F.Countable) (p : FinitePartialFunction fun _ : ι => A) :
     ∃ g : ι → A, (∀ f ∈ F, g ≠ f) ∧
@@ -401,17 +413,17 @@ section Separation
 
 variable {A : Type v} {J : Type*}
 
-/-- The conditions separating two families of coordinates `f` and `g`, by assigning different
-values to `f n` and `g n` for some index `n`, form a lower set. -/
+/-- The conditions separating two families of coordinates {lean}`f` and {lean}`g`, by assigning
+different values to $`f(n)` and $`g(n)` for some index $`n`, form a lower set. -/
 theorem isLowerSet_setOf_exists_lookup_eq_some_lookup_eq_some_ne (f g : J → ι) :
     IsLowerSet {p : FinitePartialFunction (fun _ : ι => A) |
       ∃ n a b, p.lookup (f n) = some a ∧ p.lookup (g n) = some b ∧ a ≠ b} :=
   fun _ _ hqp ⟨n, a, b, ha, hb, hab⟩ => ⟨n, a, b, le_def.1 hqp ha, le_def.1 hqp hb, hab⟩
 
-/-- **Separation requirements are dense.** For two families of coordinates `f` and `g` over an
-infinite index type, with `g` injective and `f n ≠ g n` for every `n`, and with at least two
-values, every condition has a strengthening assigning different values to `f n` and `g n` for some
-`n`. -/
+/-- *Separation requirements are dense.* For two families of coordinates {lean}`f` and {lean}`g`
+over an infinite index type, with {lean}`g` injective and $`f n \ne g n` for every $`n`, and with at
+least two values, every condition has a strengthening assigning different values to $`f(n)` and
+$`g(n)` for some $`n`. -/
 theorem isCoinitial_setOf_exists_lookup_eq_some_lookup_eq_some_ne [Infinite J] [Nontrivial A]
     {f g : J → ι} (hg : g.Injective) (hfg : ∀ n, f n ≠ g n) :
     IsCoinitial {p : FinitePartialFunction (fun _ : ι => A) |
@@ -432,9 +444,9 @@ theorem isCoinitial_setOf_exists_lookup_eq_some_lookup_eq_some_ne [Infinite J] [
   exact ⟨q.insert (g n) b, ⟨n, a, b, by rw [lookup_insert_of_ne (hfg n), hqa], lookup_insert_self,
     hb.symm⟩, (insert_le_self_of_notMem hq).trans hqp⟩
 
-/-- **Separated unions.** If a linked set `G` of conditions, for instance a filter, contains a
-condition assigning different values to `f n` and `g n` for some `n`, then the union of `G` differs
-along `f` and along `g`. -/
+/-- *Separated unions.* If a linked set {lean}`G` of conditions, for instance a filter, contains a
+condition assigning different values to $`f(n)` and $`g(n)` for some $`n`, then the union of
+{lean}`G` differs along {lean}`f` and along {lean}`g`. -/
 theorem sUnion_comp_ne_sUnion_comp {G : Set (FinitePartialFunction fun _ : ι => A)}
     (hG : G.IsLinked) {f g : J → ι}
     (h : ∃ p ∈ G, ∃ n a b, p.lookup (f n) = some a ∧ p.lookup (g n) = some b ∧ a ≠ b) :
@@ -446,10 +458,11 @@ theorem sUnion_comp_ne_sUnion_comp {G : Set (FinitePartialFunction fun _ : ι =>
 
 variable {I : Type*} [DecidableEq (I × J)]
 
-/-- **Generic coordinate functions are distinct.** On the coordinates `I × J`, a filter generic for
-the separation requirements of the families `(α, ·)` and `(β, ·)`, for all distinct `α` and `β`, has
-pairwise distinct coordinate functions `n ↦ sUnion G (α, n)`. For Cohen forcing `Fn(κ × ℕ, 2)`,
-these are the coordinate reals. -/
+/-- *Generic coordinate functions are distinct.* On the coordinates $`I \times J`, a filter generic
+for the separation requirements of the families $`(\alpha, \cdot)` and $`(\beta, \cdot)`, for all
+distinct $`\alpha` and $`\beta`, has pairwise distinct coordinate functions
+$`n \mapsto \operatorname{sUnion}(G)(\alpha, n)`. For Cohen forcing
+$`\operatorname{Fn}(\kappa \times \mathbb{N}, 2)`, these are the coordinate reals. -/
 theorem _root_.Order.PFilter.sUnion_comp_prodMk_injective_of_isGeneric
     (G : PFilter (FinitePartialFunction fun _ : I × J => A))
     (hG : G.IsGeneric ((fun x : I × I => {p : FinitePartialFunction (fun _ : I × J => A) |
@@ -463,11 +476,11 @@ theorem _root_.Order.PFilter.sUnion_comp_prodMk_injective_of_isGeneric
   exact sUnion_comp_ne_sUnion_comp (f := Prod.mk α) (g := Prod.mk β) G.isCentered.isLinked
     ⟨p, hp, hpαβ⟩ hαβ
 
-/-- **Generic coordinate functions are total and distinct.** On the coordinates `I × J`, a filter
-generic for the coordinate requirements and for the separation requirements of all pairs of
-distinct `α` and `β` has a union whose coordinate functions are total and pairwise distinct: they
-form an injective family `r : I → J → A`. For Cohen forcing `Fn(κ × ℕ, 2)`, this gives `κ` distinct
-total reals. -/
+/-- *Generic coordinate functions are total and distinct.* On the coordinates $`I \times J`, a
+filter generic for the coordinate requirements and for the separation requirements of all pairs of
+distinct $`\alpha` and $`\beta` has a union whose coordinate functions are total and pairwise
+distinct: they form an injective family $`r : I \to J \to A`. For Cohen forcing
+$`\operatorname{Fn}(\kappa \times \mathbb{N}, 2)`, this gives $`\kappa` distinct total reals. -/
 theorem _root_.Order.PFilter.exists_injective_forall_sUnion_eq_some_of_isGeneric
     (G : PFilter (FinitePartialFunction fun _ : I × J => A))
     (hkeys : G.IsGeneric (range fun i : I × J =>

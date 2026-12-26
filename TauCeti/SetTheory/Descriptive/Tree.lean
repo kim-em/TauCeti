@@ -12,74 +12,88 @@ public import Mathlib.SetTheory.Ordinal.Rank
 import Mathlib.Data.Fin.Tuple.Take
 import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Topology.MetricSpace.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Well-founded descriptive trees, ordinal ranks, and analytic boundedness
 
-A descriptive tree `T : Descriptive.tree A` (a prefix-closed set of finite sequences in `List A`) is
-**well-founded** (`Descriptive.Tree.IsWellFounded T`) when its immediate-extension relation
-`Descriptive.Tree.ChildRel T` has no infinite descending chain—equivalently, when `T` has no
-infinite branch `f : ℕ → A` all of whose initial segments `List.ofFn (fun i : Fin n => f i)` lie in
-`T`.
+A descriptive tree {forward_lean}`(T : Descriptive.tree A)` (a prefix-closed set of finite sequences
+in {forward_lean}`List A`) is *well-founded* ({forward_lean}`Descriptive.Tree.IsWellFounded T`) when
+its immediate-extension relation {forward_lean}`Descriptive.Tree.ChildRel T` has no infinite
+descending chain—equivalently, when $`T` has no infinite branch $`f : \mathbb{N} \to A` all of whose
+initial segments $`(f(0), \ldots, f(n-1))` lie in $`T`.
 
-Each well-founded tree carries a canonical ordinal rank `Descriptive.Tree.rank T` in the universe
-of `A`, defined from `Acc.rank` under `T.ChildRel` as `⨆ u : T, Order.succ (h.apply u).rank` (and
-`0` on `⊥` or on ill-founded trees). When `[] ∈ T`, the root has the largest node rank in `T`,
-yielding the standard
-subtree recursion
-`rank T = Order.succ (⨆ a : A, rank (subAt T [a]))`
-(`Descriptive.Tree.IsWellFounded.rank_eq_succ_iSup`), and more generally at any node `x ∈ T` via
-Mathlib's residual tree `Descriptive.Tree.subAt T x`. Over a countable alphabet `A`, every
-well-founded tree on `A` has countable rank (`rank T < ω₁`).
+Each well-founded tree carries a canonical ordinal rank {forward_lean}`Descriptive.Tree.rank T` in
+the universe of $`A`, defined from {name}`Acc.rank` under {forward}`Descriptive.Tree.ChildRel` on
+$`T` as $`\sup_{u \in T} \operatorname{succ}(\operatorname{rank}(h(u)))` (and $`0` on
+{forward_lean}`(⊥ : Descriptive.tree A)` or on ill-founded trees). When $`[] \in T`, the root has
+the largest node rank in $`T`, yielding the standard subtree recursion
+$`\operatorname{rank}(T) = \operatorname{succ}(\sup_{a \in A} \operatorname{rank}(\operatorname{subAt}(T, [a])))`
+({forward}`Descriptive.Tree.IsWellFounded.rank_eq_succ_iSup`), and more generally at any node
+$`x \in T` via Mathlib's residual tree {forward_lean}`Descriptive.Tree.subAt T x`. Over a countable
+alphabet $`A`, every well-founded tree on $`A` has countable rank
+($`\operatorname{rank} T < \omega_1`).
 
-The main theorem is the **Lusin–Sierpiński / Kunen–Martin boundedness theorem** for analytic
-families of well-founded trees (`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one`): if
-`s ⊆ X` is analytic and `F : X → Descriptive.tree A` over a countable alphabet `A` assigns a
-well-founded tree to each `x ∈ s` so that `{x : s | u ∈ F x.1}` is closed in `s` for every finite
-sequence `u : List A`, then some countable ordinal `β < ω₁` strictly bounds `rank (F x)` across all
-`x ∈ s`. Only relative closedness of node membership (upper semicontinuity), not clopenness, is
-needed: pulling an unbounded family back along a continuous surjection `(ℕ → ℕ) → s` produces
-nested Baire cylinders and a sequence `f : ℕ → A` whose initial segments belong to trees at
-parameters converging to a limit `z*`, so closedness places the entire infinite branch in the tree
-at `z*`.
+The main theorem is the *Lusin–Sierpiński / Kunen–Martin boundedness theorem* for analytic families
+of well-founded trees ({forward}`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one`): if
+$`s \subseteq X` is analytic and {forward_lean}`(F : X → Descriptive.tree A)` over a countable
+alphabet $`A` assigns a well-founded tree to each $`x \in s` so that $`\{x \in s \mid u \in F(x)\}`
+is closed in $`s` for every finite sequence {forward_lean}`(u : List A)`, then some countable
+ordinal $`\beta < \omega_1` strictly bounds $`\operatorname{rank}(F(x))` across all $`x \in s`. Only
+relative closedness of node membership (upper semicontinuity), not clopenness, is needed: pulling an
+unbounded family back along a continuous surjection $`(\mathbb{N} \to \mathbb{N}) \to s` produces
+nested Baire cylinders and a sequence $`f : \mathbb{N} \to A` whose initial segments belong to trees
+at parameters converging to a limit $`z^*`, so closedness places the entire infinite branch in the
+tree at $`z^*`.
 
 ## Main definitions
 
-* `Descriptive.Tree.ChildRel`: immediate one-element extension on the nodes of a descriptive tree.
-* `Descriptive.Tree.IsWellFounded`: well-foundedness of `ChildRel` on a descriptive tree.
-* `Descriptive.Tree.rank`: ordinal rank of a descriptive tree (`0` on `⊥` and on ill-founded trees).
-* `Descriptive.Tree.StrictExt`: proper extension on the nodes of a descriptive tree.
+* {forward}`Descriptive.Tree.ChildRel`: immediate one-element extension on the nodes of a
+  descriptive tree.
+* {forward}`Descriptive.Tree.IsWellFounded`: well-foundedness of
+  {forward (full := Descriptive.Tree.ChildRel)}`ChildRel` on a descriptive tree.
+* {forward}`Descriptive.Tree.rank`: ordinal rank of a descriptive tree ($`0` on
+  {forward_lean}`(⊥ : Descriptive.tree A)` and on ill-founded trees).
+* {forward}`Descriptive.Tree.StrictExt`: proper extension on the nodes of a descriptive tree.
 
 ## Main results
 
-* `Descriptive.Tree.isWellFounded_iff_forall_exists_notMem` and
-  `Descriptive.Tree.not_isWellFounded_iff`: a tree is well-founded iff every `f : ℕ → A` has a
-  finite prefix outside `T`.
-* `Descriptive.Tree.IsWellFounded.rank_eq_succ_iSup` and
-  `Descriptive.Tree.IsWellFounded.rank_subAt_eq_succ_iSup`: the subtree recursion for `rank`.
-* `Descriptive.Tree.IsWellFounded.rank_lt_omega_one`: on a countable alphabet, every well-founded
-  tree has rank strictly below `ω₁`.
-* `Descriptive.Tree.IsWellFounded.wellFounded_strictExt` and
-  `Descriptive.Tree.IsWellFounded.rank_eq_iSup_strictExt`: on a well-founded tree strict extension
-  is well-founded, and the rank is the strict supremum of the strict-extension ranks of the nodes.
-* `Descriptive.Tree.IsWellFounded.rank_le_of_relHom`: rank is monotone along homomorphisms of
-  strict extension, between trees on possibly different alphabets.
-* `Descriptive.Tree.exists_rank_lt_omega_one_of_nat_nat`: boundedness below `ω₁` for families of
-  well-founded trees indexed by Baire space `ℕ → ℕ` with closed node-membership sets.
-* `MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one` and
-  `MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one_of_isClosed`: boundedness below `ω₁` for
-  analytic families of well-founded trees.
+* {forward}`Descriptive.Tree.isWellFounded_iff_forall_exists_notMem` and
+  {forward}`Descriptive.Tree.not_isWellFounded_iff`: a tree is well-founded iff every
+  $`f : \mathbb{N} \to A` has a finite prefix outside $`T`.
+* {forward}`Descriptive.Tree.IsWellFounded.rank_eq_succ_iSup` and
+  {forward}`Descriptive.Tree.IsWellFounded.rank_subAt_eq_succ_iSup`: the subtree recursion for
+  {forward (full := Descriptive.Tree.rank)}`rank`.
+* {forward}`Descriptive.Tree.IsWellFounded.rank_lt_omega_one`: on a countable alphabet, every
+  well-founded tree has rank strictly below $`\omega_1`.
+* {forward}`Descriptive.Tree.IsWellFounded.wellFounded_strictExt` and
+  {forward}`Descriptive.Tree.IsWellFounded.rank_eq_iSup_strictExt`: on a well-founded tree strict
+  extension is well-founded, and the rank is the strict supremum of the strict-extension ranks of
+  the nodes.
+* {forward}`Descriptive.Tree.IsWellFounded.rank_le_of_relHom`: rank is monotone along homomorphisms
+  of strict extension, between trees on possibly different alphabets.
+* {forward}`Descriptive.Tree.exists_rank_lt_omega_one_of_nat_nat`: boundedness below $`\omega_1` for
+  families of well-founded trees indexed by Baire space $`\mathbb{N} \to \mathbb{N}` with closed
+  node-membership sets.
+* {forward}`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one` and
+  {forward}`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one_of_isClosed`: boundedness below
+  $`\omega_1` for analytic families of well-founded trees.
 
 ## References
 
-* Alexander S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* Alexander S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Sections 2.B and 2.E (well-founded trees and their ranks) and Theorem 31.1
   (boundedness for analytic sets of well-founded trees).
 * The Baire-cylinder descent for analytic families of well-founded trees also appears in Cameron
-  Freer's `cameronfreer/infinitary-logic` (checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`,
-  Apache-2.0), `InfinitaryLogic/Descriptive/BFSeparation.lean`; here it is proved as a general
-  theorem for `Descriptive.tree A` over an arbitrary countable alphabet `A` assuming only relative
-  closedness of node-membership sets.
+  Freer's [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic)
+  (checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b),
+  Apache-2.0),
+  [InfinitaryLogic/Descriptive/BFSeparation.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/BFSeparation.lean);
+  here it is proved as a general theorem for {forward_lean}`Descriptive.tree A` over an arbitrary
+  countable alphabet $`A` assuming only relative closedness of node-membership sets.
 -/
 
 public section
@@ -94,26 +108,27 @@ variable {A : Type u} {S T : tree A}
 
 /-! ### Immediate extensions and well-foundedness -/
 
-/-- Immediate one-element extension on the nodes of a descriptive tree `T`: `ChildRel T v u` holds
-when `v` is obtained by appending a single symbol to `u`. -/
+/-- Immediate one-element extension on the nodes of a descriptive tree {lean}`T`:
+{lean}`ChildRel T v u` holds when {lean}`v` is obtained by appending a single symbol to {lean}`u`.
+-/
 def ChildRel (T : tree A) (v u : T) : Prop :=
   ∃ a : A, v.val = u.val ++ [a]
 
-/-- Unfolding lemma for `Descriptive.Tree.ChildRel`. -/
+/-- Unfolding lemma for {name}`Descriptive.Tree.ChildRel`. -/
 @[simp]
 theorem childRel_iff {v u : T} : ChildRel T v u ↔ ∃ a : A, v.val = u.val ++ [a] :=
   Iff.rfl
 
-/-- A descriptive tree `T` is **well-founded** when its immediate-extension relation `ChildRel T`
-is well-founded (equivalently, `T` has no infinite branch). -/
+/-- A descriptive tree {lean}`T` is *well-founded* when its immediate-extension relation
+{lean}`ChildRel T` is well-founded (equivalently, {lean}`T` has no infinite branch). -/
 def IsWellFounded (T : tree A) : Prop :=
   WellFounded (ChildRel T)
 
-/-- Unfolding lemma for `Descriptive.Tree.IsWellFounded`. -/
+/-- Unfolding lemma for {name}`Descriptive.Tree.IsWellFounded`. -/
 theorem isWellFounded_iff : IsWellFounded T ↔ WellFounded (ChildRel T) :=
   Iff.rfl
 
-/-- Every node of a well-founded descriptive tree is accessible under `ChildRel`. -/
+/-- Every node of a well-founded descriptive tree is accessible under {name}`ChildRel`. -/
 theorem IsWellFounded.apply (hT : IsWellFounded T) (u : T) : Acc (ChildRel T) u :=
   WellFounded.apply hT u
 
@@ -128,7 +143,7 @@ theorem IsWellFounded.mono (hST : S ≤ T) (hT : IsWellFounded T) : IsWellFounde
   exact Subrelation.wf (r := InvImage (ChildRel T) incl) (fun ⟨a, h⟩ => ⟨a, h⟩)
     (InvImage.wf incl hT)
 
-/-- Every residual subtree `Tree.subAt T x` of a well-founded tree is well-founded. -/
+/-- Every residual subtree {lean}`Tree.subAt T x` of a well-founded tree is well-founded. -/
 theorem IsWellFounded.subAt (hT : IsWellFounded T) (x : List A) :
     IsWellFounded (Tree.subAt T x) := by
   let push : Tree.subAt T x → T := fun u => ⟨x ++ u.val, u.property⟩
@@ -136,7 +151,7 @@ theorem IsWellFounded.subAt (hT : IsWellFounded T) (x : List A) :
   rintro v u ⟨a, h⟩
   exact ⟨a, by simp [push, h, List.append_assoc]⟩
 
-/-- Any inaccessible node of `T` propagates inaccessibility back to all of its prefixes. -/
+/-- Any inaccessible node of {lean}`T` propagates inaccessibility back to all of its prefixes. -/
 private theorem not_acc_of_append {x l : List A} (hxl : x ++ l ∈ T)
     (h : ¬ Acc (ChildRel T) ⟨x ++ l, hxl⟩) :
     ¬ Acc (ChildRel T) ⟨x, mem_of_append hxl⟩ := by
@@ -148,8 +163,8 @@ private theorem not_acc_of_append {x l : List A} (hxl : x ++ l ∈ T)
       ih hxl' (by simpa [List.append_assoc] using h)
     exact fun hx => hxa (hx.inv ⟨a, rfl⟩)
 
-/-- A well-founded tree admits no infinite branch: every sequence `f : ℕ → A` has a finite initial
-segment outside `T`. -/
+/-- A well-founded tree admits no infinite branch: every sequence $`f : \mathbb{N} \to A` has a
+finite initial segment outside {lean}`T`. -/
 theorem IsWellFounded.exists_notMem (hT : IsWellFounded T) (f : ℕ → A) :
     ∃ n, List.ofFn (fun i : Fin n => f i) ∉ T := by
   by_contra! hmem
@@ -161,8 +176,9 @@ theorem IsWellFounded.exists_notMem (hT : IsWellFounded T) (f : ℕ → A) :
     simp
   exact (wellFounded_iff_isEmpty_descending_chain.mp hT).false ⟨u, hstep⟩
 
-/-- **Infinite-branch characterization of ill-foundedness.** A descriptive tree fails to be
-well-founded precisely when some `f : ℕ → A` has every finite initial segment in `T`. -/
+/-- *Infinite-branch characterization of ill-foundedness.* A descriptive tree fails to be
+well-founded precisely when some $`f : \mathbb{N} \to A` has every finite initial segment in
+{lean}`T`. -/
 theorem not_isWellFounded_iff :
     ¬ IsWellFounded T ↔ ∃ f : ℕ → A, ∀ n, List.ofFn (fun i : Fin n => f i) ∈ T := by
   refine ⟨fun hnot => ?_, fun ⟨f, hf⟩ hT => ?_⟩
@@ -185,8 +201,8 @@ theorem not_isWellFounded_iff :
   · obtain ⟨n, hn⟩ := hT.exists_notMem f
     exact hn (hf n)
 
-/-- **Infinite-branch characterization of well-foundedness.** A descriptive tree is well-founded
-precisely when every `f : ℕ → A` has a finite initial segment outside `T`. -/
+/-- *Infinite-branch characterization of well-foundedness.* A descriptive tree is well-founded
+precisely when every $`f : \mathbb{N} \to A` has a finite initial segment outside {lean}`T`. -/
 theorem isWellFounded_iff_forall_exists_notMem :
     IsWellFounded T ↔ ∀ f : ℕ → A, ∃ n, List.ofFn (fun i : Fin n => f i) ∉ T := by
   rw [← not_iff_not, not_isWellFounded_iff]
@@ -196,32 +212,33 @@ theorem isWellFounded_iff_forall_exists_notMem :
 /-! ### Ordinal rank of a descriptive tree -/
 
 open scoped Classical in
-/-- The **ordinal rank** of a descriptive tree `T` on `A`: for a well-founded tree, the supremum of
-`Order.succ` of the `ChildRel`-ranks of its nodes (`0` when `T = ⊥`), and `0` if `T` is not
-well-founded. -/
+/-- The *ordinal rank* of a descriptive tree {lean}`T` on {lean}`A`: for a well-founded tree, the
+supremum of {name}`Order.succ` of the {name}`ChildRel`-ranks of its nodes ($`0` when $`T = \bot`),
+and $`0` if {lean}`T` is not well-founded. -/
 noncomputable def rank (T : tree A) : Ordinal.{u} :=
   if h : IsWellFounded T then ⨆ u : T, Order.succ (h.apply u).rank else 0
 
-/-- An ill-founded tree has rank `0` by convention. -/
+/-- An ill-founded tree has rank $`0` by convention. -/
 theorem rank_of_not_isWellFounded (h : ¬ IsWellFounded T) : rank T = 0 := by
   simp [rank, h]
 
-/-- On a well-founded tree, `rank T` unfolds to the supremum of successor node ranks. -/
+/-- On a well-founded tree, {lean}`rank T` unfolds to the supremum of successor node ranks. -/
 theorem IsWellFounded.rank_eq_iSup (hT : IsWellFounded T) :
     rank T = ⨆ u : T, Order.succ (hT.apply u).rank := by
   simp [rank, hT]
 
-/-- The empty tree has rank `0`. -/
+/-- The empty tree has rank $`0`. -/
 @[simp]
 theorem rank_bot : rank (⊥ : tree A) = 0 := by
   rw [isWellFounded_bot.rank_eq_iSup]
   exact le_antisymm (Ordinal.iSup_le fun u => False.elim u.property) zero_le
 
-/-- Any tree not containing the root `[]` is empty and therefore has rank `0`. -/
+/-- Any tree not containing the root {lean}`[]` is empty and therefore has rank $`0`. -/
 theorem rank_eq_zero_of_notMem (h : [] ∉ T) : rank T = 0 := by
   rw [tree_eq_bot.mpr h, rank_bot]
 
-/-- A residual subtree `Tree.subAt T x` at a sequence `x ∉ T` is empty and therefore has rank `0`.
+/-- A residual subtree {lean}`Tree.subAt T x` at a sequence $`x \notin T` is empty and therefore has
+rank $`0`.
 -/
 theorem rank_subAt_eq_zero_of_notMem {x : List A} (h : x ∉ T) : rank (Tree.subAt T x) = 0 :=
   rank_eq_zero_of_notMem (by simpa using h)
@@ -232,20 +249,20 @@ theorem IsWellFounded.rank_pos (hT : IsWellFounded T) (h : [] ∈ T) : 0 < rank 
   exact zero_le.trans_lt ((Order.lt_succ _).trans_le
     (Ordinal.le_iSup (fun u : T => Order.succ (hT.apply u).rank) ⟨[], h⟩))
 
-/-- At any node `x ∈ T` of a well-founded tree, the residual subtree `Tree.subAt T x` has positive
-rank. -/
+/-- At any node $`x \in T` of a well-founded tree, the residual subtree {lean}`Tree.subAt T x` has
+positive rank. -/
 theorem IsWellFounded.rank_subAt_pos (hT : IsWellFounded T) {x : List A} (hx : x ∈ T) :
     0 < rank (Tree.subAt T x) :=
   (hT.subAt x).rank_pos (by simpa using hx)
 
-/-- A well-founded tree has rank `0` iff it is empty. -/
+/-- A well-founded tree has rank $`0` iff it is empty. -/
 @[simp]
 theorem IsWellFounded.rank_eq_zero_iff (hT : IsWellFounded T) : rank T = 0 ↔ T = ⊥ := by
   refine ⟨fun h0 => ?_, fun hbot => hbot ▸ rank_bot⟩
   rw [tree_eq_bot]
   exact fun h => (hT.rank_pos h).ne' h0
 
-/-- Deeper nodes in a well-founded tree have smaller or equal `ChildRel`-rank. -/
+/-- Deeper nodes in a well-founded tree have smaller or equal {name}`ChildRel`-rank. -/
 private theorem nodeRank_le_of_append (hT : IsWellFounded T) {x l : List A} (hxl : x ++ l ∈ T) :
     (hT.apply ⟨x ++ l, hxl⟩).rank ≤ (hT.apply ⟨x, mem_of_append hxl⟩).rank := by
   induction l generalizing x with
@@ -260,7 +277,8 @@ private theorem nodeRank_le_of_append (hT : IsWellFounded T) {x l : List A} (hxl
       (hT.apply ⟨x, mem_of_append hxl⟩).rank_lt_of_rel ⟨a, rfl⟩
     exact hle.trans hlt.le
 
-/-- On a nonempty well-founded tree, `rank T` is the successor of the root's `ChildRel`-rank. -/
+/-- On a nonempty well-founded tree, {lean}`rank T` is the successor of the root's
+{name}`ChildRel`-rank. -/
 private theorem rank_eq_succ_root (hT : IsWellFounded T) (h : [] ∈ T) :
     rank T = Order.succ (hT.apply ⟨[], h⟩).rank := by
   rw [hT.rank_eq_iSup]
@@ -268,7 +286,8 @@ private theorem rank_eq_succ_root (hT : IsWellFounded T) (h : [] ∈ T) :
     (Ordinal.le_iSup (fun u : T => Order.succ (hT.apply u).rank) ⟨[], h⟩)
   simpa using nodeRank_le_of_append hT (x := []) (l := u.val) (by simp)
 
-/-- Node rank in the residual tree `Tree.subAt T x` equals node rank at the shifted node in `T`. -/
+/-- Node rank in the residual tree {lean}`Tree.subAt T x` equals node rank at the shifted node in
+{lean}`T`. -/
 private theorem nodeRank_subAt_eq (hT : IsWellFounded T) (x : List A) (u : Tree.subAt T x) :
     ((hT.subAt x).apply u).rank = (hT.apply ⟨x ++ u.val, u.property⟩).rank := by
   induction u using (hT.subAt x).induction with
@@ -302,8 +321,9 @@ private theorem nodeRank_subAt_eq (hT : IsWellFounded T) (x : List A) (u : Tree.
         simpa only [hweq] using ih v hv
       exact hih ▸ hle
 
-/-- **Subtree recursion at the root.** On a nonempty well-founded tree `T`, the rank of `T` is the
-successor of the supremum of the ranks of its immediate residual subtrees `Tree.subAt T [a]`. -/
+/-- *Subtree recursion at the root.* On a nonempty well-founded tree {lean}`T`, the rank of
+{lean}`T` is the successor of the supremum of the ranks of its immediate residual subtrees
+{forward_lean}`Tree.subAt T [a]`. -/
 theorem IsWellFounded.rank_eq_succ_iSup (hT : IsWellFounded T) (h : [] ∈ T) :
     rank T = Order.succ (⨆ a : A, rank (Tree.subAt T [a])) := by
   rw [rank_eq_succ_root hT h, Order.succ_eq_succ_iff, (hT.apply ⟨[], h⟩).rank_eq]
@@ -326,8 +346,9 @@ theorem IsWellFounded.rank_eq_succ_iSup (hT : IsWellFounded T) (h : [] ∈ T) :
     · rw [rank_subAt_eq_zero_of_notMem ha]
       exact zero_le
 
-/-- **Subtree recursion at any node.** On a well-founded tree `T`, for every `x ∈ T` the rank of
-`Tree.subAt T x` is the successor of the supremum of the ranks of `Tree.subAt T (x ++ [a])`. -/
+/-- *Subtree recursion at any node.* On a well-founded tree {lean}`T`, for every $`x \in T` the rank
+of {lean}`Tree.subAt T x` is the successor of the supremum of the ranks of
+{forward_lean}`Tree.subAt T (x ++ [a])`. -/
 theorem IsWellFounded.rank_subAt_eq_succ_iSup (hT : IsWellFounded T) {x : List A} (hx : x ∈ T) :
     rank (Tree.subAt T x) = Order.succ (⨆ a : A, rank (Tree.subAt T (x ++ [a]))) := by
   have hnil : [] ∈ Tree.subAt T x := by simpa using hx
@@ -352,8 +373,8 @@ theorem IsWellFounded.rank_mono (hST : S ≤ T) (hT : IsWellFounded T) : rank S 
   exact Ordinal.iSup_le fun u => (Order.succ_le_succ (hnode u)).trans
     (Ordinal.le_iSup (fun w : T => Order.succ (hT.apply w).rank) ⟨u.val, hST u.property⟩)
 
-/-- **Countable-alphabet bound.** Every well-founded descriptive tree over a countable alphabet `A`
-has ordinal rank strictly below `ω₁`. -/
+/-- *Countable-alphabet bound.* Every well-founded descriptive tree over a countable alphabet
+{lean}`A` has ordinal rank strictly below $`\omega_1`. -/
 theorem IsWellFounded.rank_lt_omega_one [Countable A] (hT : IsWellFounded T) : rank T < ω₁ := by
   have hnode : ∀ u : T, (hT.apply u).rank < ω₁ := by
     intro u
@@ -368,12 +389,12 @@ theorem IsWellFounded.rank_lt_omega_one [Countable A] (hT : IsWellFounded T) : r
 
 /-! ### Strict extension -/
 
-/-- Strict extension on the nodes of a tree: `StrictExt T y x` holds when `y` properly extends
-`x`. -/
+/-- Strict extension on the nodes of a tree: {lean}`StrictExt T y x` holds when {lean}`y` properly
+extends {lean}`x`. -/
 def StrictExt (T : tree A) (y x : T) : Prop :=
   (x : List A) <+: y ∧ (x : List A) ≠ y
 
-/-- Unfolding lemma for `Descriptive.Tree.StrictExt`. -/
+/-- Unfolding lemma for {name}`Descriptive.Tree.StrictExt`. -/
 theorem strictExt_iff {y x : T} : StrictExt T y x ↔ (x : List A) <+: y ∧ (x : List A) ≠ y :=
   Iff.rfl
 
@@ -432,7 +453,7 @@ theorem IsWellFounded.of_relHom {B : Type*} {S : tree B} (hT : IsWellFounded T)
   isWellFounded_iff.2 <| Subrelation.wf (fun h => ChildRel.strictExt h)
     (RelHomClass.wellFounded f hT.wellFounded_strictExt)
 
-/-- **Monotonicity of rank.** A homomorphism of strict extension into a well-founded tree, possibly
+/-- *Monotonicity of rank.* A homomorphism of strict extension into a well-founded tree, possibly
 on another alphabet, injective or not, does not increase the rank. -/
 theorem IsWellFounded.rank_le_of_relHom {B : Type u} {S : tree B} (hT : IsWellFounded T)
     (f : StrictExt S →r StrictExt T) : rank S ≤ rank T := by
@@ -450,14 +471,15 @@ theorem IsWellFounded.rank_le_of_relHom {B : Type u} {S : tree B} (hT : IsWellFo
 
 /-! ### Boundedness for Baire-indexed and analytic families of well-founded trees -/
 
-/-- Unboundedness of subtree ranks at a node `u` across a Baire-space cylinder `PiNat.cylinder z n`.
+/-- Unboundedness of subtree ranks at a node {lean}`u` across a Baire-space cylinder
+{lean}`PiNat.cylinder z n`.
 -/
 private def RankUnboundedOnCylinder (F : (ℕ → ℕ) → tree A) (z : ℕ → ℕ) (n : ℕ) (u : List A) :
     Prop :=
   ∀ β : Ordinal.{u}, β < ω₁ → ∃ w ∈ PiNat.cylinder z n, β ≤ rank (Tree.subAt (F w) u)
 
-/-- Refining a cylinder of length `n` to length `n + 1` preserves unboundedness at `u` for at least
-one next coordinate `k : ℕ`, by regularity of `ω₁`. -/
+/-- Refining a cylinder of length {lean}`n` to length $`n + 1` preserves unboundedness at {lean}`u`
+for at least one next coordinate $`k : \mathbb{N}`, by regularity of $`\omega_1`. -/
 private theorem exists_cylinder_succ_unbounded {F : (ℕ → ℕ) → tree A} {z : ℕ → ℕ} {n : ℕ}
     {u : List A} (hunb : RankUnboundedOnCylinder F z n u) :
     ∃ k : ℕ, RankUnboundedOnCylinder F (Function.update z n k) (n + 1) u := by
@@ -471,8 +493,8 @@ private theorem exists_cylinder_succ_unbounded {F : (ℕ → ℕ) → tree A} {z
   obtain ⟨k, hwk⟩ := hw
   exact (hlt k w hwk).not_ge ((Ordinal.le_iSup β k).trans hle)
 
-/-- Extending the node `u` by one symbol `a : A` preserves unboundedness on a fixed cylinder for at
-least one `a`, by the subtree rank recursion and regularity of `ω₁`. -/
+/-- Extending the node {lean}`u` by one symbol $`a : A` preserves unboundedness on a fixed cylinder
+for at least one $`a`, by the subtree rank recursion and regularity of $`\omega_1`. -/
 private theorem exists_append_unbounded [Countable A] {F : (ℕ → ℕ) → tree A}
     (hwf : ∀ z, IsWellFounded (F z)) {z : ℕ → ℕ} {n : ℕ} {u : List A}
     (hunb : RankUnboundedOnCylinder F z n u) :
@@ -495,10 +517,10 @@ private theorem exists_append_unbounded [Countable A] {F : (ℕ → ℕ) → tre
     exact (Order.lt_succ (0 : Ordinal.{u})).not_ge
       (hle.trans' (Order.succ_le_succ zero_le))
 
-/-- **A branch with unbounded witnesses.** If the subtree ranks of a family of well-founded trees
-are unbounded on the whole Baire space at the root, there are a point `zStar` and a branch `branch`
-such that, for every `m`, the `m`-th cylinder of `zStar` contains a point whose tree holds the
-`m`-th prefix of `branch`. -/
+/-- *A branch with unbounded witnesses.* If the subtree ranks of a family of well-founded trees are
+unbounded on the whole Baire space at the root, there are a point $`\mathit{zStar}` and a branch
+$`\mathit{branch}` such that, for every $`m`, the $`m`-th cylinder of $`\mathit{zStar}` contains a
+point whose tree holds the $`m`-th prefix of $`\mathit{branch}`. -/
 private theorem exists_branch_of_rankUnboundedOnCylinder [Countable A] {F : (ℕ → ℕ) → tree A}
     (hwf : ∀ z, IsWellFounded (F z)) (hroot : RankUnboundedOnCylinder F (fun _ => 0) 0 []) :
     ∃ (zStar : ℕ → ℕ) (branch : ℕ → A), ∀ m : ℕ,
@@ -557,10 +579,11 @@ private theorem exists_branch_of_rankUnboundedOnCylinder [Countable A] {F : (ℕ
       exact zero_lt_one.not_ge hle
   exact ⟨zStar, branch, hwit⟩
 
-/-- **Boundedness on Baire space.** Let `F : (ℕ → ℕ) → tree A` be a family of well-founded trees
-over a countable alphabet `A` such that `{z | u ∈ F z}` is closed in `ℕ → ℕ` for every finite
-sequence `u : List A`. Then some countable ordinal `β < ω₁` strictly bounds `rank (F z)` across all
-`z : ℕ → ℕ`. -/
+/-- *Boundedness on Baire space.* Let {lean}`F : (ℕ → ℕ) → tree A` be a family of well-founded trees
+over a countable alphabet {lean}`A` such that $`\{z \mid u \in F(z)\}` is closed in
+$`\mathbb{N} \to \mathbb{N}` for every finite sequence {forward_lean}`(u : List A)`. Then some
+countable ordinal $`\beta < \omega_1` strictly bounds $`\operatorname{rank}(F(z))` across all
+$`z : \mathbb{N} \to \mathbb{N}`. -/
 theorem exists_rank_lt_omega_one_of_nat_nat [Countable A] (F : (ℕ → ℕ) → tree A)
     (hwf : ∀ z, IsWellFounded (F z)) (hcl : ∀ u : List A, IsClosed {z : ℕ → ℕ | u ∈ F z}) :
     ∃ β : Ordinal.{u}, β < ω₁ ∧ ∀ z, rank (F z) < β := by
@@ -587,11 +610,12 @@ namespace MeasureTheory
 
 open Descriptive Descriptive.Tree
 
-/-- **Lusin–Sierpiński / Kunen–Martin boundedness theorem** (relative form). Let `s` be an analytic
-subset of a topological space `X` and `F : X → Descriptive.tree A` a family of descriptive trees
-over a countable alphabet `A : Type u`. Suppose `F x` is well-founded for every `x ∈ s` and
-`{x : s | u ∈ F x.1}` is closed in the subspace `s` for every finite sequence `u : List A`. Then
-some countable ordinal `β < ω₁` strictly bounds `rank (F x)` across all `x ∈ s`. -/
+/-- *Lusin–Sierpiński / Kunen–Martin boundedness theorem* (relative form). Let {lean}`s` be an
+analytic subset of a topological space {lean}`X` and {lean}`F : X → Descriptive.tree A` a family of
+descriptive trees over a countable alphabet {lean}`A : Type u`. Suppose $`F(x)` is well-founded for
+every $`x \in s` and $`\{x \in s \mid u \in F(x)\}` is closed in the subspace {lean}`s` for every
+finite sequence {forward_lean}`(u : List A)`. Then some countable ordinal $`\beta < \omega_1`
+strictly bounds $`\operatorname{rank}(F(x))` across all $`x \in s`. -/
 theorem AnalyticSet.exists_treeRank_lt_omega_one {X : Type*} [TopologicalSpace X] {A : Type u}
     [Countable A] {s : Set X} (hs : AnalyticSet s) (F : X → tree A)
     (hwf : ∀ x ∈ s, IsWellFounded (F x))
@@ -613,10 +637,10 @@ theorem AnalyticSet.exists_treeRank_lt_omega_one {X : Type*} [TopologicalSpace X
     obtain ⟨z, rfl⟩ := hsurj y
     exact hb z
 
-/-- **Lusin–Sierpiński / Kunen–Martin boundedness theorem** (ambient-closed form). If `s ⊆ X` is
-analytic, `F x` is well-founded for every `x ∈ s`, and `{x : X | u ∈ F x}` is closed in `X` for
-every finite sequence `u : List A`, then some countable ordinal `β < ω₁` strictly bounds
-`rank (F x)` across all `x ∈ s`. -/
+/-- *Lusin–Sierpiński / Kunen–Martin boundedness theorem* (ambient-closed form). If $`s \subseteq X`
+is analytic, $`F(x)` is well-founded for every $`x \in s`, and $`\{x \in X \mid u \in F(x)\}` is
+closed in {lean}`X` for every finite sequence {forward_lean}`(u : List A)`, then some countable
+ordinal $`\beta < \omega_1` strictly bounds $`\operatorname{rank}(F(x))` across all $`x \in s`. -/
 theorem AnalyticSet.exists_treeRank_lt_omega_one_of_isClosed {X : Type*} [TopologicalSpace X]
     {A : Type u} [Countable A] {s : Set X} (hs : AnalyticSet s) (F : X → tree A)
     (hwf : ∀ x ∈ s, IsWellFounded (F x))

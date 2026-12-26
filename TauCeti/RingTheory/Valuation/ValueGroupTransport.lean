@@ -10,13 +10,16 @@ public import Mathlib.Algebra.Order.Hom.MonoidWithZero
 public import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Algebra.Order.Monoid.Submonoid
 import TauCeti.Algebra.GroupWithZero.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting the value group along an equivalence of valuations
 
-Mathlib's `Valuation.IsEquiv.orderMonoidIso` transports value groups along an equivalence
+Mathlib's {name}`Valuation.IsEquiv.orderMonoidIso` transports value groups along an equivalence
 of valuations. This file records its functoriality, using the corresponding results for
-`Valuation.IsEquiv.orderMonoidIso₀` on value groups with zero adjoined, its compatibility with
+{name}`Valuation.IsEquiv.orderMonoidIso₀` on value groups with zero adjoined, its compatibility with
 restricting a valuation along a ring homomorphism, and its rigidity for cyclic value groups: two
 equivalent valuations into a linearly ordered commutative group with zero whose value groups are
 the same cyclic subgroup of the units of the target are equal. That the value groups are
@@ -24,18 +27,19 @@ isomorphic as ordered groups is not enough: equivalence always provides such an 
 
 ## Main results
 
-* `Valuation.IsEquiv.orderMonoidIso_symm_eq`,
-  `Valuation.IsEquiv.orderMonoidIso_self` and
-  `Valuation.IsEquiv.orderMonoidIso_trans_eq` : the transport respects inverses, identities
+* {forward}`Valuation.IsEquiv.orderMonoidIso_symm_eq`,
+  {forward}`Valuation.IsEquiv.orderMonoidIso_self` and
+  {forward}`Valuation.IsEquiv.orderMonoidIso_trans_eq` : the transport respects inverses, identities
   and composition.
-* `Valuation.valueMonoid_comap_le`, `Valuation.valueGroup_comap_le`,
-  `Valuation.valueGroup_comap_eq_of_surjective`, `Valuation.val_valueGroup_mk_comap`, and
-  `Valuation.IsEquiv.map_orderMonoidIso_subgroupOf_valueGroup_comap` : restriction of value
+* {forward}`Valuation.valueMonoid_comap_le`, {forward}`Valuation.valueGroup_comap_le`,
+  {forward}`Valuation.valueGroup_comap_eq_of_surjective`,
+  {forward}`Valuation.val_valueGroup_mk_comap`, and
+  {forward}`Valuation.IsEquiv.map_orderMonoidIso_subgroupOf_valueGroup_comap` : restriction of value
   monoids and value groups along ring homomorphisms, and transport of restricted value subgroups
   under valuation equivalence.
-* `Valuation.eq_of_isEquiv_of_valueGroup_eq`: two equivalent valuations into a linearly ordered
-  commutative group with zero `Γ₀` whose value groups are equal and cyclic, as subgroups of `Γ₀ˣ`,
-  are equal.
+* {forward}`Valuation.eq_of_isEquiv_of_valueGroup_eq`: two equivalent valuations into a linearly
+  ordered commutative group with zero $`\Gamma_0` whose value groups are equal and cyclic, as
+  subgroups of $`\Gamma_0^x`, are equal.
 
 -/
 
@@ -79,14 +83,14 @@ variable {A : Type*} [Ring A] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ
   {Γ₀' : Type*} [LinearOrderedCommGroupWithZero Γ₀']
 
 /-- Transport along the inverse equivalence is the inverse transport. Mirrors Mathlib's
-`Valuation.IsEquiv.orderMonoidIso₀_symm`. -/
+{name}`Valuation.IsEquiv.orderMonoidIso₀_symm`. -/
 theorem IsEquiv.orderMonoidIso_symm_eq {v : Valuation A Γ₀}
     {w : Valuation A Γ₀'} (h : v.IsEquiv w) (h' : w.IsEquiv v) :
     h.orderMonoidIso.symm = h'.orderMonoidIso :=
   (rfl)
 
 /-- Transport along a valuation's equivalence with itself is the identity. Mirrors Mathlib's
-`Valuation.IsEquiv.orderMonoidIso₀_eq_refl`. -/
+{name}`Valuation.IsEquiv.orderMonoidIso₀_eq_refl`. -/
 @[simp]
 theorem IsEquiv.orderMonoidIso_self {v : Valuation A Γ₀}
     (h : v.IsEquiv v) : h.orderMonoidIso = .refl _ := by
@@ -96,7 +100,7 @@ theorem IsEquiv.orderMonoidIso_self {v : Valuation A Γ₀}
     congrArg (fun e : v.ValueGroup₀ ≃*o v.ValueGroup₀ ↦ e γ) h.orderMonoidIso₀_eq_refl
 
 /-- Transport along a composite equivalence is the composite transport. Mirrors Mathlib's
-`Valuation.IsEquiv.orderMonoidIso₀_trans`. -/
+{name}`Valuation.IsEquiv.orderMonoidIso₀_trans`. -/
 @[simp]
 theorem IsEquiv.orderMonoidIso_trans_eq {Γ₀'' : Type*}
     [LinearOrderedCommGroupWithZero Γ₀''] {v : Valuation A Γ₀} {w : Valuation A Γ₀'}
@@ -107,8 +111,9 @@ theorem IsEquiv.orderMonoidIso_trans_eq {Γ₀'' : Type*}
   simpa only [OrderMonoidIso.trans_apply, Valuation.IsEquiv.orderMonoidIso₀_coe] using
     congrArg (fun e : v.ValueGroup₀ ≃*o u.ValueGroup₀ ↦ e γ) (h.orderMonoidIso₀_trans h')
 
-/-- An element `valueGroup.mk (w.comap f) r s` of `(w.comap f).valueGroup` has the same
-underlying unit as `valueGroup.mk w (f r) (f s)` in `w.valueGroup`. -/
+/-- An element {lean}`valueGroup.mk (w.comap f : R →*₀ Γ₁) r s hr hs` of
+{lean}`(w.comap f).valueGroup` has the same underlying unit as
+{lean}`valueGroup.mk (w : L →*₀ Γ₁) (f r) (f s)` in {lean}`w.valueGroup`. -/
 theorem val_valueGroup_mk_comap {R L Γ₁ : Type*} [Ring R] [Ring L]
     [LinearOrderedCommGroupWithZero Γ₁] (w : Valuation L Γ₁) (f : R →+* L)
     {r s : R} (hr : (w.comap f : R →*₀ Γ₁) r ≠ 0) (hs : (w.comap f : R →*₀ Γ₁) s ≠ 0) :
@@ -154,16 +159,16 @@ theorem IsEquiv.map_orderMonoidIso_subgroupOf_valueGroup_comap {R L Γ₁ Γ₂ 
   exact ⟨_, map_orderMonoidIso_subgroupOf_valueGroup_comap_le h.symm f ⟨γ, hγ, rfl⟩,
     h.orderMonoidIso.apply_symm_apply γ⟩
 
-/-- **Equivalent valuations with equal cyclic value groups are equal**, for valuations into a
-linearly ordered commutative group with zero `Γ₀`. The value groups must be equal as subgroups of
-`Γ₀ˣ`. Equivalence always induces an order-preserving isomorphism between
-them, so isomorphic value groups would not suffice: the `p`-adic valuation and its square are
-equivalent and not equal. When the two subgroups are equal and cyclic, that isomorphism is an
-order-preserving automorphism of a cyclic group. It fixes the generator below one, hence every
-element, so the two valuations agree.
+/-- *Equivalent valuations with equal cyclic value groups are equal*, for valuations into a linearly
+ordered commutative group with zero {lean}`Γ₀`. The value groups must be equal as subgroups of
+$`\Gamma_0^x`. Equivalence always induces an order-preserving isomorphism between them, so
+isomorphic value groups would not suffice: the $`p`-adic valuation and its square are equivalent and
+not equal. When the two subgroups are equal and cyclic, that isomorphism is an order-preserving
+automorphism of a cyclic group. It fixes the generator below one, hence every element, so the two
+valuations agree.
 
 Cyclicity cannot be dropped: a valuation and its square are equivalent and, for a surjective
-valuation onto `ℝ≥0`, share the value group, without being equal. -/
+valuation onto $`\mathbb{R}\ge0`, share the value group, without being equal. -/
 theorem eq_of_isEquiv_of_valueGroup_eq {v w : Valuation A Γ₀} [IsCyclic v.valueGroup]
     (h : v.IsEquiv w) (hvw : v.valueGroup = w.valueGroup) : v = w := by
   -- An order-preserving isomorphism between two equal cyclic subgroups of `Γ₀ˣ` fixes the

@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Valuation.ValuationRing
 
+set_option doc.verso true
+
 /-!
 # Quotients under surjections from valuation rings
 

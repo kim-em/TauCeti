@@ -25,19 +25,26 @@ import TauCeti.RingTheory.AdicCompletion.ValuationRing
 import TauCeti.RingTheory.Valuation.AbsolutelyIntegrallyClosed
 import TauCeti.RingTheory.Valuation.AdicSeparated
 
+set_option doc.verso true
+
 /-!
 # Complete absolutely integrally closed valuation rings over primes
 
-Constructs an `a`-adically complete, absolutely integrally closed valuation domain `W` and a ring
-homomorphism `y : B →+* W` with `y a ≠ 0` sending a prime ideal `q ∋ a` into non-units whenever
-`a` is not nilpotent in `B_q` (in particular, for any regular `a` in a proper ideal `q`).
+Constructs an $`a`-adically complete, absolutely integrally closed valuation domain $`W` and a ring
+homomorphism $`y` from $`B` to $`W` with $`y a \ne 0` sending a prime ideal $`q \ni a` into
+non-units whenever $`a` is not nilpotent in $`B_q` (in particular, for any regular $`a` in a proper
+ideal $`q`).
 
 ## References
 
-* Adapted from `New.Variety.exists_cell_over` in
-  `src/Lib/PadicComparison/Descent/TestCovers.lean` of
+* Adapted from the source's cell-existence lemma in
+  [src/Lib/PadicComparison/Descent/TestCovers.lean][TestCovers] of
   [grh-lean](https://github.com/lsernau/grh-lean) (commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
+
+[TestCovers]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCovers.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,9 +52,10 @@ open Filter Ideal
 universe u
 namespace TauCeti
 
-/-- Given a prime ideal `q` containing `a` such that `a` is not nilpotent in `B_q`, there exist an
-`a`-adically complete, absolutely integrally closed valuation domain `W` in the same universe as
-`B` and a ring homomorphism `y : B →+* W` with `y a ≠ 0` sending `q` into non-units. -/
+/-- Given a prime ideal {lean}`q` containing {lean}`a` such that {lean}`a` is not nilpotent in
+$`B_q`, there exist an {lean}`a`-adically complete, absolutely integrally closed valuation domain
+$`W` in the same universe as {lean}`B` and a ring homomorphism $`y` from $`B` to $`W` with
+$`y a \ne 0` sending {lean}`q` into non-units. -/
 theorem exists_isAdicComplete_valuationRing_of_not_isNilpotent {B : Type u} [CommRing B] {a : B}
     {q : Ideal B} [q.IsPrime] (ha : a ∈ q)
     (ha_nil : ¬IsNilpotent (algebraMap B (Localization.AtPrime q) a)) :
@@ -100,9 +108,10 @@ theorem exists_isAdicComplete_valuationRing_of_not_isNilpotent {B : Type u} [Com
     (π.comp ι).comp φ₀, inferInstance, hG_reg.adicCompletion.ne_zero,
     fun z hz hu ↦ hφ₀_nu z hz (isUnit_of_map_unit (π.comp ι) (φ₀ z) hu)⟩
 
-/-- Given a regular element `a ∈ B` in a proper ideal `q`, there exist an `a`-adically complete,
-absolutely integrally closed valuation domain `W` in the same universe as `B` and a ring
-homomorphism `y : B →+* W` with `y a ≠ 0` sending `q` into non-units. -/
+/-- Given a regular element $`a \in B` in a proper ideal {lean}`q`, there exist an
+{lean}`a`-adically complete, absolutely integrally closed valuation domain $`W` in the same universe
+as {lean}`B` and a ring homomorphism $`y` from $`B` to $`W` with $`y a \ne 0` sending {lean}`q` into
+non-units. -/
 theorem exists_isAdicComplete_valuationRing_of_isRegular {B : Type u} [CommRing B] {a : B}
     {q : Ideal B} (hq : q ≠ ⊤) (ha_reg : IsRegular a) (ha : a ∈ q) :
     ∃ (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : ValuationRing W)
@@ -117,9 +126,9 @@ theorem exists_isAdicComplete_valuationRing_of_isRegular {B : Type u} [CommRing 
     exists_isAdicComplete_valuationRing_of_not_isNilpotent (hqm ha) ha_nil
   exact ⟨W, h1, h2, h3, h4, y, hcomp, hne, fun z hz ↦ hnu z (hqm hz)⟩
 
-/-- Any local ring `U` with a regular non-unit `u` admits a local ring homomorphism
-`φ : U →+* W` into a `(φ u)`-adically complete, absolutely integrally closed valuation domain `W`
-in the same universe with `φ u ≠ 0`. -/
+/-- Any local ring {lean}`U` with a regular non-unit {lean}`u` admits a local ring homomorphism
+$`\varphi` from $`U` to $`W` into a $`(\varphi u)`-adically complete, absolutely integrally closed
+valuation domain $`W` in the same universe with $`\varphi u \ne 0`. -/
 theorem exists_isAdicComplete_of_isLocalRing {U : Type u} [CommRing U] [IsLocalRing U]
     {u : U} (hu_reg : IsRegular u) (hu : ¬IsUnit u) :
     ∃ (W : Type u) (_ : CommRing W) (_ : IsDomain W) (_ : ValuationRing W)

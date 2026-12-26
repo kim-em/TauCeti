@@ -14,91 +14,103 @@ import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Fintype.Option
 import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.SetTheory.Cardinal.NatCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite and extended cardinalities
 
-Mathlib's `Nat.card_pi` computes the cardinality of a product `∀ i, X i` over a finite index type.
-This file allows an arbitrary index type, provided that all factors outside a finite set `s` have
-exactly one element: the product then has the cardinality of its factors over `s`. Such products
-arise as restricted-product-like objects, for instance a cohomology group of a product of modules
-in which only finitely many factors contribute.
+Mathlib's {name}`Nat.card_pi` computes the cardinality of a product $`\prod_i X(i)` over a finite
+index type. This file allows an arbitrary index type, provided that all factors outside a finite set
+$`s` have exactly one element: the product then has the cardinality of its factors over $`s`. Such
+products arise as restricted-product-like objects, for instance a cohomology group of a product of
+modules in which only finitely many factors contribute.
 
-The file also compares the ranges of two maps `f` and `f'` with `e' ∘ f = f' ∘ e`, where `e` is
-surjective and `e'` is injective on the range of `f`: `e'` maps the range of `f` bijectively onto
-the range of `f'`.
-For instance, two linear maps intertwined by linear equivalences on the source and on the target
-have ranges of the same cardinality; this is a counting step of exact-sequence arguments.
+The file also compares the ranges of two maps $`f` and $`f'` with $`e' \circ f = f' \circ e`, where
+$`e` is surjective and $`e'` is injective on the range of $`f`: $`e'` maps the range of $`f`
+bijectively onto the range of $`f'`. For instance, two linear maps intertwined by linear
+equivalences on the source and on the target have ranges of the same cardinality; this is a counting
+step of exact-sequence arguments.
 
-For countable types, equality of extended natural cardinalities also gives an equivalence,
-including when both types are infinite. A finite nonempty power `κ → ι` of an infinite type `ι`
-has the cardinality of `ι`, so it is equivalent to `ι`; for instance, for a cover indexed by an
-infinite type, the index tuples of a Čech term are in bijection with the indices.
+For countable types, equality of extended natural cardinalities also gives an equivalence, including
+when both types are infinite. A finite nonempty power $`\kappa \to \iota` of an infinite type
+$`\iota` has the cardinality of $`\iota`, so it is equivalent to $`\iota`; for instance, for a cover
+indexed by an infinite type, the index tuples of a Čech term are in bijection with the indices.
 
-Finally, the cardinality `Nat.card` of an infinite type is `0`, and `0` is coprime only to `1`, so a
-type whose cardinality is coprime to that of an infinite type has `Nat.card` equal to `1`, and in
-particular is a subsingleton. For the same reason a type whose `Nat.card` is a power `q ^ k` of a
-nonzero `q` is finite, with no finiteness assumed; this is how a field given by `Nat.card K = q ^ 2`
-is shown finite.
+Finally, the cardinality {name}`Nat.card` of an infinite type is $`0`, and $`0` is coprime only to
+$`1`, so a type whose cardinality is coprime to that of an infinite type has {name}`Nat.card` equal
+to $`1`, and in particular is a subsingleton. For the same reason a type whose {name}`Nat.card` is a
+power $`q^k` of a nonzero $`q` is finite, with no finiteness assumed; this is how a field given by
+{forward_lean}`Nat.card K = q ^ 2` is shown finite.
 
-Mathlib's `Cardinal.sum` is the cardinal sum over an arbitrary index type; over a finite index
-type it agrees with the `Finset` sum, as needed to read `rank_directSum` as a finite sum of ranks.
+Mathlib's {name}`Cardinal.sum` is the cardinal sum over an arbitrary index type; over a finite index
+type it agrees with the {name}`Finset` sum, as needed to read
+{name (scope := "Mathlib.LinearAlgebra.Dimension.Constructions")}`rank_directSum` as a finite sum of
+ranks.
 
 Mathlib counts the strictly increasing pairs of a finite linear order with
-`Fintype.card_product_filter_lt`; `Fintype.natCard_subtype_lt` records the same count as a
-`Nat.card`, as needed to count by `Nat.card` the entries above the diagonal of a matrix over a
-ring.
+{name}`Fintype.card_product_filter_lt`; {forward}`Fintype.natCard_subtype_lt` records the same count
+as a {name}`Nat.card`, as needed to count by {name}`Nat.card` the entries above the diagonal of a
+matrix over a ring.
 
 ## Main results
 
-* `ENat.card_subtype_natCast_lt`: the naturals strictly below `k : ℕ∞` have extended
-  cardinality `k`.
-* `Finite.eq_or_eq_of_card_le_two`: two distinct elements exhaust a finite type of
+* {forward}`ENat.card_subtype_natCast_lt`: the naturals strictly below {forward_lean}`(k : ℕ∞)` have
+  extended cardinality $`k`.
+* {forward}`Finite.eq_or_eq_of_card_le_two`: two distinct elements exhaust a finite type of
   cardinality at most two.
-* `Fintype.sum_eq_add_of_natCard_le_two`: so a sum over such a type is the sum of the values at
-  the two elements.
+* {forward}`Fintype.sum_eq_add_of_natCard_le_two`: so a sum over such a type is the sum of the
+  values at the two elements.
 
-* `TauCeti.natCard_fun_le`: `Nat.card (α → β) ≤ Nat.card β ^ Nat.card α` for arbitrary types,
-  extending Mathlib's `Nat.card_fun` beyond a finite domain.
-* `TauCeti.natCard_apply_eq`: for a finite type `ι` and `i : ι`, the functions `w : ι → k` with a
-  prescribed value `w i = x` number `Nat.card k ^ (Fintype.card ι - 1)`, for arbitrary `k`.
-* `Nat.card_pi_eq_prod_of_card_eq_one`: `Nat.card (∀ i, X i) = ∏ i ∈ s, Nat.card (X i)` when every
-  factor outside `s` has cardinality one.
-* `Nat.card_sigma_eq_finsum`: `Nat.card (Σ i, β i) = ∑ᶠ i, Nat.card (β i)` for finite fibres, where
-  both sides are `0` if infinitely many fibres are nonempty.
-* `Nat.card_sigma_of_forall_card_eq`: `Nat.card (Sigma β) = d * Nat.card α` when every fibre has
-  `Nat.card` equal to `d`, for arbitrary (possibly infinite) types, where `Nat.card` of an infinite
-  type is `0`.
-* `Nat.card_subtype_of_forall_eq`: on a type with a single member `a`, a subtype `{b // P b}` has
-  cardinality `1` or `0` according as `P a` holds.
-* `Nat.card_range_eq_card_range_of_comp_eq`: `Nat.card (Set.range f) = Nat.card (Set.range f')`
-  when `e' ∘ f = f' ∘ e` with `e` surjective and `e'` injective on the range of `f`.
-* `TauCeti.nonempty_pi_equiv_of_infinite`: for infinite `ι` and finite nonempty `κ`, the type
-  `κ → ι` is equivalent to `ι`.
-* `TauCeti.finite_iff_of_natCard_eq`: nonempty types with equal `Nat.card` are either both finite or
-  both infinite.
-* `TauCeti.finite_of_natCast_card_ne_zero`: a type whose cardinality has a nonzero cast in an
-  additive monoid with one is finite, since `Nat.card` vanishes on infinite types.
-* `TauCeti.isUnit_natCard_pi_iff`: the cardinality of a product `∀ i, X i` over a finite index
-  type is a unit of a commutative semiring exactly when the cardinality of every factor is.
-* `TauCeti.finite_of_natCard_eq_pow` and `TauCeti.one_lt_of_natCard_eq_pow`: a type `α` with
-  `Nat.card α = q ^ k` for some `q ≠ 0` is finite, and if it is nontrivial then `1 < q`. Neither
-  assumes `[Finite α]`.
-* `Nat.card_lt_card_of_injective_of_notMem`: an injective map into a finite type that misses a
-  point has a domain of smaller cardinality.
-* `Nat.Coprime.subsingleton_of_infinite`: if `Nat.card α` and `Nat.card β` are coprime and `α` is
-  infinite, then `β` is a subsingleton.
-* `Fintype.natCard_subtype_lt`: the strictly increasing pairs of a finite linear order `α` are
-  `(Fintype.card α).choose 2` many, as a `Nat.card`.
-* `Cardinal.sum_eq_finsetSum`: `Cardinal.sum f = ∑ i, f i` over a finite index type.
+* {forward}`TauCeti.natCard_fun_le`: {forward_lean}`Nat.card (α → β) ≤ Nat.card β ^ Nat.card α` for
+  arbitrary types, extending Mathlib's {name}`Nat.card_fun` beyond a finite domain.
+* {forward}`TauCeti.natCard_apply_eq`: for a finite type $`\iota` and $`i : \iota`, the functions
+  $`w : \iota \to k` with a prescribed value $`w(i) = x` number
+  $`\operatorname{card}(k)^{\operatorname{card}(\iota) - 1}`, for arbitrary $`k`.
+* {forward}`Nat.card_pi_eq_prod_of_card_eq_one`:
+  $`\operatorname{card}(\prod_i X(i)) = \prod_{i \in s} \operatorname{card}(X(i))` when every
+  factor outside $`s` has cardinality one.
+* {forward}`Nat.card_sigma_eq_finsum`:
+  $`\operatorname{card}(\Sigma_i \beta(i)) = \sum_i \operatorname{card}(\beta(i))`, the sum a
+  {name}`finsum`, for finite fibres, where both sides are $`0` if infinitely many fibres are
+  nonempty.
+* {forward}`Nat.card_sigma_of_forall_card_eq`: {forward_lean}`Nat.card (Sigma β) = d * Nat.card α`
+  when every fibre has {name}`Nat.card` equal to $`d`, for arbitrary (possibly infinite) types,
+  where {name}`Nat.card` of an infinite type is $`0`.
+* {forward}`Nat.card_subtype_of_forall_eq`: on a type with a single member $`a`, a subtype
+  $`\{b \mid P(b)\}` has cardinality $`1` or $`0` according as $`P(a)` holds.
+* {forward}`Nat.card_range_eq_card_range_of_comp_eq`:
+  {forward_lean}`Nat.card (Set.range f) = Nat.card (Set.range f')` when $`e' \circ f = f' \circ e`
+  with $`e` surjective and $`e'` injective on the range of $`f`.
+* {forward}`TauCeti.nonempty_pi_equiv_of_infinite`: for infinite $`\iota` and finite nonempty
+  $`\kappa`, the type $`\kappa \to \iota` is equivalent to $`\iota`.
+* {forward}`TauCeti.finite_iff_of_natCard_eq`: nonempty types with equal {name}`Nat.card` are either
+  both finite or both infinite.
+* {forward}`TauCeti.finite_of_natCast_card_ne_zero`: a type whose cardinality has a nonzero cast in
+  an additive monoid with one is finite, since {name}`Nat.card` vanishes on infinite types.
+* {forward}`TauCeti.isUnit_natCard_pi_iff`: the cardinality of a product $`\prod_i X(i)` over a
+  finite index type is a unit of a commutative semiring exactly when the cardinality of every factor
+  is.
+* {forward}`TauCeti.finite_of_natCard_eq_pow` and {forward}`TauCeti.one_lt_of_natCard_eq_pow`: a
+  type $`\alpha` with {forward_lean}`Nat.card α = q ^ k` for some $`q \ne 0` is finite, and if it is
+  nontrivial then $`1 < q`. Neither assumes {forward_lean}`[Finite α]`.
+* {forward}`Nat.card_lt_card_of_injective_of_notMem`: an injective map into a finite type that
+  misses a point has a domain of smaller cardinality.
+* {forward}`Nat.Coprime.subsingleton_of_infinite`: if {forward_lean}`Nat.card α` and
+  {forward_lean}`Nat.card β` are coprime and $`\alpha` is infinite, then $`\beta` is a subsingleton.
+* {forward}`Fintype.natCard_subtype_lt`: the strictly increasing pairs of a finite linear order
+  $`\alpha` are $`\binom{\operatorname{card}(\alpha)}{2}` many, as a {name}`Nat.card`.
+* {forward}`Cardinal.sum_eq_finsetSum`: {name}`Cardinal.sum` of $`f` is $`\sum_i f(i)` over a
+  finite index type.
 -/
 
 public section
 
 namespace Nat
 
-/-- The cardinality of a product over an arbitrary index type is the product of the
-cardinalities of the factors over a finite set `s`, when every factor outside `s` has exactly one
+/-- The cardinality of a product over an arbitrary index type is the product of the cardinalities of
+the factors over a finite set {lean}`s`, when every factor outside {lean}`s` has exactly one
 element. -/
 theorem card_pi_eq_prod_of_card_eq_one {ι : Type*} {X : ι → Type*} (s : Finset ι)
     (hX : ∀ i ∉ s, Nat.card (X i) = 1) :
@@ -112,7 +124,7 @@ theorem card_pi_eq_prod_of_card_eq_one {ι : Type*} {X : ι → Type*} (s : Fins
   exact Finset.prod_coe_sort s fun i ↦ Nat.card (X i)
 
 /-- The cardinality of a sigma type of finite fibres is the finite sum of the fibre cardinalities:
-if infinitely many fibres are nonempty, both sides are `0`. -/
+if infinitely many fibres are nonempty, both sides are $`0`. -/
 theorem card_sigma_eq_finsum {ι : Type*} (β : ι → Type*) [∀ i, Finite (β i)] :
     Nat.card (Σ i, β i) = ∑ᶠ i, Nat.card (β i) := by
   set s := Function.support fun i ↦ Nat.card (β i)
@@ -127,10 +139,11 @@ theorem card_sigma_eq_finsum {ι : Type*} (β : ι → Type*) [∀ i, Finite (β
     have (i : s) : Nonempty (β i) := (Nat.card_ne_zero.mp i.property).1
     rw [Nat.card_eq_zero_of_infinite, finsum_of_infinite_support hs]
 
-/-- **A sigma type with constant fibre cardinality.** If every fibre `β a` has `Nat.card` equal to
-`d`, then `Nat.card (Sigma β) = d * Nat.card α`. This holds for arbitrary types, with `Nat.card` of
-an infinite type equal to `0`: an infinite fibre forces `d = 0`, and with `d = 0` the fibres are
-empty or infinite, while with `d > 0` an infinite base makes the sigma type infinite. -/
+/-- *A sigma type with constant fibre cardinality.* If every fibre $`\beta a` has {name}`Nat.card`
+equal to {lean}`d`, then {lean}`Nat.card (Sigma β) = d * Nat.card α`. This holds for arbitrary
+types, with {name}`Nat.card` of an infinite type equal to $`0`: an infinite fibre forces $`d = 0`,
+and with $`d = 0` the fibres are empty or infinite, while with $`d > 0` an infinite base makes the
+sigma type infinite. -/
 theorem card_sigma_of_forall_card_eq {α : Type*} {β : α → Type*} {d : ℕ}
     (h : ∀ a, Nat.card (β a) = d) : Nat.card (Sigma β) = d * Nat.card α := by
   by_cases hfib : ∀ a, Finite (β a)
@@ -156,18 +169,18 @@ theorem card_sigma_of_forall_card_eq {α : Type*} {β : α → Type*} {d : ℕ}
     rw [hd0, zero_mul]
     exact Nat.card_eq_zero_of_infinite
 
-/-- Two maps `f` and `f'` with `e' ∘ f = f' ∘ e`, where `e` is surjective and `e'` is injective
-on the range of `f`, have ranges of the same cardinality. -/
+/-- Two maps {lean}`f` and {lean}`f'` with $`e' \circ f = f' \circ e`, where {lean}`e` is surjective
+and {lean}`e'` is injective on the range of {lean}`f`, have ranges of the same cardinality. -/
 theorem card_range_eq_card_range_of_comp_eq {α β γ δ : Type*} {f : α → β} {f' : γ → δ}
     {e : α → γ} {e' : β → δ} (he : Function.Surjective e) (he' : Set.InjOn e' (Set.range f))
     (h : e' ∘ f = f' ∘ e) :
     Nat.card (Set.range f) = Nat.card (Set.range f') := by
   rw [← he.range_comp f', ← h, Set.range_comp, Nat.card_image_of_injOn he']
 
-/-- An injective map from `α` to a finite type `β` that misses a point of `β` shows that `α` has
-fewer elements than `β`. This is the `Nat.card` form of `Fintype.card_lt_of_injective_of_notMem`.
-For instance, injective nonzero points in a finite field with `q` elements exist for at most
-`q - 1` indices. -/
+/-- An injective map from {lean}`α` to a finite type {lean}`β` that misses a point of {lean}`β`
+shows that {lean}`α` has fewer elements than {lean}`β`. This is the {name}`Nat.card` form of
+{name}`Fintype.card_lt_of_injective_of_notMem`. For instance, injective nonzero points in a finite
+field with $`q` elements exist for at most $`q - 1` indices. -/
 theorem card_lt_card_of_injective_of_notMem {α β : Type*} [Finite β] (f : α → β)
     (hf : Function.Injective f) {b : β} (hb : b ∉ Set.range f) : Nat.card α < Nat.card β := by
   have : Finite α := .of_injective f hf
@@ -175,15 +188,15 @@ theorem card_lt_card_of_injective_of_notMem {α β : Type*} [Finite β] (f : α 
   have := Fintype.ofFinite β
   simpa only [Fintype.card_eq_nat_card] using Fintype.card_lt_of_injective_of_notMem f hf hb
 
-/-- If the cardinalities of `α` and `β` are coprime and `α` is infinite, then `β` is a
-subsingleton. -/
+/-- If the cardinalities of {lean}`α` and {lean}`β` are coprime and {lean}`α` is infinite, then
+{lean}`β` is a subsingleton. -/
 theorem Coprime.subsingleton_of_infinite {α β : Type*} [Infinite α]
     (h : (Nat.card α).Coprime (Nat.card β)) : Subsingleton β := by
   rw [Nat.card_eq_zero_of_infinite, Nat.coprime_zero_left] at h
   exact (Nat.card_eq_one_iff_unique.mp h).1
 
-/-- If every member of `α` equals `a`, the members satisfying `P` are counted by whether `a`
-does. -/
+/-- If every member of {lean}`α` equals {lean}`a`, the members satisfying {lean}`P` are counted by
+whether {lean}`a` does. -/
 theorem card_subtype_of_forall_eq {α : Type*} {a : α} (ha : ∀ b, b = a) (P : α → Prop)
     [Decidable (P a)] : Nat.card {b // P b} = if P a then 1 else 0 := by
   split_ifs with h
@@ -207,8 +220,9 @@ theorem natCard_fun_le {α β : Type*} : Nat.card (α → β) ≤ Nat.card β ^ 
     · rw [Nat.card_eq_zero_of_infinite]
       exact Nat.zero_le _
 
-/-- **The affine slice `w i = x`** of `ι → k` has `|k|^{|ι| - 1}` elements: a vector in it is
-determined by its coordinates off `i`. As an identity of `Nat.card`s it holds for every `k`. -/
+/-- *The affine slice $`w(i) = x`* of $`\iota \to k` has $`|k|^{|\iota| - 1}` elements: a vector in
+it is determined by its coordinates off {lean}`i`. As an identity of {name}`Nat.card`s it holds for
+every {lean}`k`. -/
 theorem natCard_apply_eq {ι k : Type*} [Fintype ι] (i : ι) (x : k) :
     Nat.card {w : ι → k // w i = x} = Nat.card k ^ (Fintype.card ι - 1) := by
   classical
@@ -219,7 +233,7 @@ theorem natCard_apply_eq {ι k : Type*} [Fintype ι] (i : ι) (x : k) :
     Nat.card_eq_fintype_card (α := {j // j ≠ i}), Fintype.card_subtype_compl,
     Fintype.card_subtype_eq]
 
-/-- The extended cardinality of the natural numbers strictly below `k` is `k`. -/
+/-- The extended cardinality of the natural numbers strictly below {lean}`k` is {lean}`k`. -/
 theorem _root_.ENat.card_subtype_natCast_lt (k : ℕ∞) :
     ENat.card {n : ℕ // (n : ℕ∞) < k} = k := by
   induction k using ENat.recTopCoe with
@@ -257,7 +271,7 @@ theorem nonempty_pi_equiv_of_infinite (ι κ : Type*) [Infinite ι] [Finite κ] 
       Fintype.card_pos
   exact Cardinal.lift_mk_eq'.mp (by rw [hcard, Cardinal.lift_lift])
 
-/-- Nonempty types with equal `Nat.card` are either both finite or both infinite. -/
+/-- Nonempty types with equal {name}`Nat.card` are either both finite or both infinite. -/
 theorem finite_iff_of_natCard_eq {α β : Type*} [Nonempty α] [Nonempty β]
     (h : Nat.card α = Nat.card β) : Finite α ↔ Finite β :=
   ⟨fun _ ↦ Nat.finite_of_card_ne_zero (h ▸ Nat.card_pos.ne'),
@@ -268,23 +282,24 @@ theorem finite_of_natCast_card_ne_zero {α R : Type*} [AddMonoidWithOne R]
     (h : (Nat.card α : R) ≠ 0) : Finite α :=
   Nat.finite_of_card_ne_zero fun hcard ↦ h (by simp [hcard])
 
-/-- A type `α` with `Nat.card α = q ^ k` for some `q ≠ 0` is finite, since `Nat.card` of an
-infinite type is `0`. No `[Finite α]` is assumed: the `Nat.card` equation and `q ≠ 0` together
-give it. -/
+/-- A type {lean}`α` with {lean}`Nat.card α = q ^ k` for some $`q \ne 0` is finite, since
+{name}`Nat.card` of an infinite type is $`0`. No {lean}`[Finite α]` is assumed: the {name}`Nat.card`
+equation and $`q \ne 0` together give it. -/
 theorem finite_of_natCard_eq_pow {α : Type*} {q k : ℕ} (hq : q ≠ 0) (h : Nat.card α = q ^ k) :
     Finite α :=
   Nat.finite_of_card_ne_zero (h ▸ pow_ne_zero k hq)
 
-/-- A nontrivial type `α` with `Nat.card α = q ^ k` for some `q ≠ 0` has `1 < q`. No `[Finite α]`
-is assumed: `finite_of_natCard_eq_pow` gives it, and then `1 < Nat.card α = q ^ k`. -/
+/-- A nontrivial type {lean}`α` with {lean}`Nat.card α = q ^ k` for some $`q \ne 0` has $`1 < q`. No
+{lean}`[Finite α]` is assumed: {name}`finite_of_natCard_eq_pow` gives it, and then
+{lean}`1 < Nat.card α` with {lean}`Nat.card α = q ^ k`. -/
 theorem one_lt_of_natCard_eq_pow {α : Type*} [Nontrivial α] {q k : ℕ} (hq : q ≠ 0)
     (h : Nat.card α = q ^ k) : 1 < q := by
   have := finite_of_natCard_eq_pow hq h
   exact lt_of_pow_lt_pow_left₀ k q.zero_le (by rw [one_pow, ← h]; exact Finite.one_lt_card)
 
-/-- **The order of a finite product is a unit exactly when the orders of its factors are**: the
-cardinality of `∀ i, X i` over a finite index type is the product of the cardinalities of the
-factors (`Nat.card_pi`), and a finite product in a commutative semiring is a unit exactly when
+/-- *The order of a finite product is a unit exactly when the orders of its factors are*: the
+cardinality of {lean}`∀ i, X i` over a finite index type is the product of the cardinalities of the
+factors ({name}`Nat.card_pi`), and a finite product in a commutative semiring is a unit exactly when
 every factor is. -/
 theorem isUnit_natCard_pi_iff {ι : Type*} [Finite ι] {X : ι → Type*} {R : Type*}
     [CommSemiring R] : IsUnit (Nat.card (∀ i, X i) : R) ↔ ∀ i, IsUnit (Nat.card (X i) : R) := by
@@ -311,18 +326,18 @@ end Finite
 namespace Fintype
 
 /-- Over a finite type of cardinality at most two, a product is the product of the values at any
-two distinct elements `i` and `j`. -/
+two distinct elements {lean}`i` and {lean}`j`. -/
 @[to_additive /-- Over a finite type of cardinality at most two, a sum is the sum of the values at
-any two distinct elements `i` and `j`. -/]
+any two distinct elements {lean}`i` and {lean}`j`. -/]
 theorem prod_eq_mul_of_natCard_le_two {K M : Type*} [Fintype K] [CommMonoid M]
     (hK : Nat.card K ≤ 2) {i j : K} (hij : i ≠ j) (f : K → M) :
     ∏ k, f k = f i * f j :=
   prod_eq_mul i j hij fun k hk ↦
     ((Finite.eq_or_eq_of_card_le_two hK hij k).elim hk.1 hk.2).elim
 
-/-- The number of strictly increasing pairs of a finite linear order `α` is
-`(Fintype.card α).choose 2`, as a `Nat.card`; this is `Fintype.card_product_filter_lt` read off
-the subtype. -/
+/-- The number of strictly increasing pairs of a finite linear order {lean}`α` is
+{lean}`(Fintype.card α).choose 2`, as a {name}`Nat.card`; this is
+{name}`Fintype.card_product_filter_lt` read off the subtype. -/
 theorem natCard_subtype_lt {α : Type*} [Fintype α] [LinearOrder α] :
     Nat.card {p : α × α // p.1 < p.2} = (Fintype.card α).choose 2 := by
   rw [Nat.card_eq_fintype_card, Fintype.card_subtype, Fintype.card_product_filter_lt]
@@ -333,7 +348,8 @@ namespace Cardinal
 
 universe u v
 
-/-- Over a finite index type, the cardinal sum `Cardinal.sum f` is the `Finset` sum `∑ i, f i`. -/
+/-- Over a finite index type, the cardinal sum {lean}`Cardinal.sum f` is the {name}`Finset` sum
+{lean}`∑ i, f i`. -/
 theorem sum_eq_finsetSum {ι : Type u} [Fintype ι] (f : ι → Cardinal.{max u v}) :
     sum f = ∑ i, f i := by
   classical

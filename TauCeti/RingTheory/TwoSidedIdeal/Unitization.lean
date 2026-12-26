@@ -16,8 +16,10 @@ set_option doc.verso true
 # Left {name}`Unitization` module actions on two-sided ideals
 
 Left {forward_lean}`Unitization R A`-module structure $`(r, a) \cdot x = r \cdot x + a \cdot x` on
-$`R`-invariant two-sided ideals $`I`, a {name}`TwoSidedIdeal` of $`A` and identification of
-`I.annihilator` as a pullback of `(Module.annihilator (Unitization R A) I).toTwoSided`.
+$`R`-invariant two-sided ideals $`I`, a {name}`TwoSidedIdeal` of $`A` and identification of the
+{name}`TwoSidedIdeal.annihilator` of $`I` as a pullback of the two-sided ideal
+({name}`Ideal.toTwoSided`) given by the {name}`Module.annihilator` of $`I` over
+{forward_lean}`Unitization R A`.
 -/
 
 public section
@@ -62,8 +64,9 @@ theorem mem_annihilator_unitizationOfSMulMem_iff (I : TwoSidedIdeal A)
 end CommSemiring
 
 /-- For an {lean}`R`-invariant two-sided ideal {lean}`I` of a nonunital {lean}`R`-algebra {lean}`A`,
-{lean}`I.annihilator` is the preimage of `(Module.annihilator (Unitization R A) I).toTwoSided` under
-{lean}`Unitization.inrNonUnitalAlgHom R A`. -/
+{lean}`I.annihilator` is the preimage under {lean}`Unitization.inrNonUnitalAlgHom R A` of the
+two-sided ideal ({name}`Ideal.toTwoSided`) given by the {name}`Module.annihilator` of {lean}`I`
+over {lean}`Unitization R A`. -/
 theorem annihilator_eq_comap_annihilator_unitization_of_smul_mem {R A : Type*} [CommRing R]
     [NonUnitalRing A] [Module R A] [IsScalarTower R A A] [SMulCommClass R A A]
     (I : TwoSidedIdeal A) (hsmul : ∀ (r : R) {x : A}, x ∈ I → r • x ∈ I) :

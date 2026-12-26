@@ -10,37 +10,41 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import TauCeti.Analysis.Calculus.SecondOrderExpansion
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.IsLittleO
 import TauCeti.MeasureTheory.Function.TendstoInDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second-order delta method
 
-Let `Tᵢ` be statistics with values in a real normed space `E`, and let `rᵢ → ∞` be rates with
-`rᵢ (Tᵢ - θ) → Z` in distribution. The first-order delta method gives the limit law
-`Dg(θ) Z` of `rᵢ (g(Tᵢ) - g(θ))` for a map `g` differentiable at `θ`. When `Dg(θ) = 0` that limit
-is degenerate, and the right scale is `rᵢ²`: if `g` is differentiable near `θ` and its derivative
-has derivative `D₂` at `θ`, then `rᵢ² (g(Tᵢ) - g(θ)) → ½ D₂(Z, Z)` in distribution.
+Let $`T_i` be statistics with values in a real normed space $`E`, and let $`r_i \to \infty` be rates
+with $`r_i (T_i - \theta) \to Z` in distribution. The first-order delta method gives the limit law
+$`Dg(\theta) Z` of $`r_i (g(T_i) - g(\theta))` for a map $`g` differentiable at $`\theta`. When
+$`Dg(\theta) = 0` that limit is degenerate, and the right scale is $`r_i^2`: if $`g` is
+differentiable near $`\theta` and its derivative has derivative $`D_2` at $`\theta`, then
+$`r_i^2 (g(T_i) - g(\theta)) \to \tfrac{1}{2} D_2(Z, Z)` in distribution.
 
-The proof expands `g` to second order at `θ` with Peano remainder
-(`TauCeti.isLittleO_sub_taylor_two_of_hasFDerivAt`). Since `rᵢ (Tᵢ - θ)` converges in
+The proof expands $`g` to second order at $`\theta` with Peano remainder
+({name}`TauCeti.isLittleO_sub_taylor_two_of_hasFDerivAt`). Since $`r_i (T_i - \theta)` converges in
 distribution it is bounded in probability
-(`MeasureTheory.TendstoInDistribution.exists_measure_nnnorm_ge_le`), so the rescaled remainder
-tends to `0` in probability (`TauCeti.tendstoInMeasure_pow_smul_of_isLittleO`).
+({name}`MeasureTheory.TendstoInDistribution.exists_measure_nnnorm_ge_le`), so the rescaled remainder
+tends to $`0` in probability ({name}`TauCeti.tendstoInMeasure_pow_smul_of_isLittleO`).
 The quadratic term converges by the continuous mapping theorem, and Slutsky's lemma
-(`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`) concludes.
+({name}`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`) concludes.
 
-A typical use is a statistic `g(Mₙ)` of a sample mean `Mₙ` whose gradient vanishes at the
-true mean, such as `n Mₙ²` at mean `0`, whose limit is a multiple of a chi-squared law.
+A typical use is a statistic $`g(M_n)` of a sample mean $`M_n` whose gradient vanishes at the
+true mean, such as $`n M_n^2` at mean $`0`, whose limit is a multiple of a chi-squared law.
 
 ## Main results
 
-* `TauCeti.tendstoInDistribution_sq_smul_sub_of_fderiv_eq_zero`: the second-order delta method
-  for rates `rᵢ → ∞` along a countably generated filter.
-* `TauCeti.tendstoInDistribution_second_order_delta_method`: the case `rₙ = √n`, in which
-  `n (g(Tₙ) - g(θ)) → ½ D₂(Z, Z)`.
+* {forward}`TauCeti.tendstoInDistribution_sq_smul_sub_of_fderiv_eq_zero`: the second-order delta
+  method for rates $`r_i \to \infty` along a countably generated filter.
+* {forward}`TauCeti.tendstoInDistribution_second_order_delta_method`: the case $`r_n = \sqrt{n}`, in
+  which $`n (g(T_n) - g(\theta)) \to \tfrac{1}{2} D_2(Z, Z)`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Theorem 3.1
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Theorem 3.1
   and Section 3.4.
 -/
 
@@ -57,9 +61,10 @@ variable {ι Ω Ω' E F : Type*} {l : Filter ι} {mΩ : MeasurableSpace Ω} {μ 
   [IsProbabilityMeasure μ] [IsProbabilityMeasure μ'] [MeasurableSpace E]
   [OpensMeasurableSpace E] [MeasurableSpace F] [BorelSpace F] [SecondCountableTopology F]
 
-/-- **The second-order delta method.** Let `rᵢ → ∞` along a countably generated filter, and let
-`rᵢ (Tᵢ - θ) → Z` in distribution. If `g` is differentiable near `θ` with `Dg(θ) = 0`, and its
-derivative has derivative `D₂` at `θ`, then `rᵢ² (g(Tᵢ) - g(θ)) → ½ D₂(Z, Z)` in distribution. -/
+/-- *The second-order delta method.* Let $`r_i \to \infty` along a countably generated filter, and
+let $`r_i (T_i - \theta) \to Z` in distribution. If {lean}`g` is differentiable near {lean}`θ` with
+$`Dg(\theta) = 0`, and its derivative has derivative {lean}`D₂` at {lean}`θ`, then
+$`r_i^2 (g(T_i) - g(\theta)) \to \tfrac{1}{2} D_2(Z, Z)` in distribution. -/
 theorem tendstoInDistribution_sq_smul_sub_of_fderiv_eq_zero [l.IsCountablyGenerated]
     {r : ι → ℝ} (hr : Tendsto r l atTop) {T : ι → Ω → E} {θ : E} {Z : Ω' → E} {g : E → F}
     (hgT : ∀ i, AEMeasurable (fun ω ↦ g (T i ω)) μ)
@@ -83,9 +88,10 @@ theorem tendstoInDistribution_sq_smul_sub_of_fderiv_eq_zero [l.IsCountablyGenera
   rw [hrem]
   exact tendstoInMeasure_pow_smul_of_isLittleO hr hφ fun _ ↦ hlim.exists_measure_nnnorm_ge_le
 
-/-- **The second-order delta method at rate `√n`.** If `√n (Tₙ - θ) → Z` in distribution, `g` is
-differentiable near `θ` with `Dg(θ) = 0`, and its derivative has derivative `D₂` at `θ`, then
-`n (g(Tₙ) - g(θ)) → ½ D₂(Z, Z)` in distribution. -/
+/-- *The second-order delta method at rate $`\sqrt{n}`.* If $`\sqrt{n} (T_n - \theta) \to Z` in
+distribution, {lean}`g` is differentiable near {lean}`θ` with $`Dg(\theta) = 0`, and its derivative
+has derivative {lean}`D₂` at {lean}`θ`, then $`n (g(T_n) - g(\theta)) \to \tfrac{1}{2} D_2(Z, Z)` in
+distribution. -/
 theorem tendstoInDistribution_second_order_delta_method {T : ℕ → Ω → E} {θ : E} {Z : Ω' → E}
     {g : E → F} (hgT : ∀ n, AEMeasurable (fun ω ↦ g (T n ω)) μ)
     (hdiff : ∀ᶠ x in 𝓝 θ, DifferentiableAt ℝ g x) (h0 : fderiv ℝ g θ = 0)

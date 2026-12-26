@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
 public import Mathlib.RingTheory.Localization.Defs
 
+set_option doc.verso true
+
 /-!
 # Valuative comparisons in a localization
 

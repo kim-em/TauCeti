@@ -12,25 +12,29 @@ import Mathlib.Order.Zorn
 import TauCeti.SetTheory.Cardinal.AlephOne
 import TauCeti.SetTheory.Cardinal.Arithmetic
 import TauCeti.SetTheory.Cardinal.Partition.Pigeonhole
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Δ-system lemma
 
-A family of sets `f i` indexed by a set `s` is a *Δ-system with root `r`* if any two of its
-members with distinct indices intersect exactly in `r`. The *Δ-system lemma* says that a family of
-finite sets indexed by a set of regular uncountable cardinality `κ` has a Δ-subsystem with `κ`
-indices; in particular every uncountable family of finite sets has an uncountable Δ-subsystem.
+A family of sets $`f(i)` indexed by a set $`s` is a _Δ-system with root $`r`_ if any two of its
+members with distinct indices intersect exactly in $`r`. The _Δ-system lemma_ says that a family of
+finite sets indexed by a set of regular uncountable cardinality $`\kappa` has a Δ-subsystem with
+$`\kappa` indices; in particular every uncountable family of finite sets has an uncountable
+Δ-subsystem.
 
-The proof is by induction on the common size `n` of the sets, which may be assumed after a first
-application of the pigeonhole principle. If some point lies in `κ` of the sets, remove it from
-them and apply the induction hypothesis, putting the point back into the root. Otherwise every
-point lies in fewer than `κ` of the sets, and a maximal pairwise disjoint subfamily has `κ`
-indices: a smaller one would meet fewer than `κ` of the sets, and any other set could be added to
-it. Only the first pigeonhole step uses the uncountability of `κ`: for sets of a fixed size `n`,
-the lemma also holds for `κ = ℵ₀`.
+The proof is by induction on the common size $`n` of the sets, which may be assumed after a first
+application of the pigeonhole principle. If some point lies in $`\kappa` of the sets, remove it from
+them and apply the induction hypothesis, putting the point back into the root. Otherwise every point
+lies in fewer than $`\kappa` of the sets, and a maximal pairwise disjoint subfamily has $`\kappa`
+indices: a smaller one would meet fewer than $`\kappa` of the sets, and any other set could be added
+to it. Only the first pigeonhole step uses the uncountability of $`\kappa`: for sets of a fixed size
+$`n`, the lemma also holds for {forward_lean}`κ = ℵ₀`.
 
 A further application of the pigeonhole principle, at each point of the finite root, thins a
-Δ-system so that given functions `g i`, whose values at each point range over fewer than `κ`
+Δ-system so that given functions $`g(i)`, whose values at each point range over fewer than $`\kappa`
 elements, agree on the root. Then any two of them agree on the common points of their domains.
 This is the combinatorial core of the proof that finite partial functions with countable values,
 ordered by extension, have the Knaster property: among uncountably many of them, uncountably many
@@ -38,27 +42,29 @@ are pairwise compatible.
 
 ## Main declarations
 
-* `TauCeti.IsDeltaSystem`: a family of sets is a Δ-system with a given root on a set of indices.
-* `TauCeti.exists_pairwiseDisjoint_of_forall_mk_lt`: a family of finite sets indexed by a set of
-  regular cardinality `κ`, each point lying in fewer than `κ` of them, has a pairwise disjoint
-  subfamily with `κ` indices.
-* `TauCeti.exists_isDeltaSystem_of_encard_eq`: the Δ-system lemma for sets of a fixed finite size
-  and any regular cardinal.
-* `TauCeti.exists_isDeltaSystem`: the Δ-system lemma for a regular uncountable cardinal.
-* `TauCeti.exists_isDeltaSystem_of_not_countable`: the Δ-system lemma for uncountable families.
-* `TauCeti.exists_isDeltaSystem_forall_apply_eq` and
-  `TauCeti.exists_isDeltaSystem_forall_apply_eq_of_not_countable`: a Δ-system along which given
-  functions agree on the root, when their values at each point range over fewer than `κ`
+* {forward}`TauCeti.IsDeltaSystem`: a family of sets is a Δ-system with a given root on a set of
+  indices.
+* {forward}`TauCeti.exists_pairwiseDisjoint_of_forall_mk_lt`: a family of finite sets indexed by a
+  set of regular cardinality $`\kappa`, each point lying in fewer than $`\kappa` of them, has a
+  pairwise disjoint subfamily with $`\kappa` indices.
+* {forward}`TauCeti.exists_isDeltaSystem_of_encard_eq`: the Δ-system lemma for sets of a fixed
+  finite size and any regular cardinal.
+* {forward}`TauCeti.exists_isDeltaSystem`: the Δ-system lemma for a regular uncountable cardinal.
+* {forward}`TauCeti.exists_isDeltaSystem_of_not_countable`: the Δ-system lemma for uncountable
+  families.
+* {forward}`TauCeti.exists_isDeltaSystem_forall_apply_eq` and
+  {forward}`TauCeti.exists_isDeltaSystem_forall_apply_eq_of_not_countable`: a Δ-system along which
+  given functions agree on the root, when their values at each point range over fewer than $`\kappa`
   elements, respectively over countably many.
-* `TauCeti.IsDeltaSystem.apply_eq_apply_of_mem_inter`: functions agreeing on the root of a
+* {forward}`TauCeti.IsDeltaSystem.apply_eq_apply_of_mem_inter`: functions agreeing on the root of a
   Δ-system agree on the common points of any two members.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, Studies in Logic and the
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, Studies in Logic and the
   Foundations of Mathematics 102, North-Holland (1980), Chapter II, Theorem 1.5 (the Δ-system
   lemma) and Chapter VII, Lemma 5.4 (the countable chain condition of Cohen forcing).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Theorem 9.18.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Theorem 9.18.
 -/
 
 public section
@@ -73,14 +79,15 @@ variable {ι : Type u} {α : Type v}
 
 /-! ### Δ-systems -/
 
-/-- The family of sets `f` is a *Δ-system with root `r`* on the set of indices `s`: any two
-members `f i` and `f j` with distinct indices `i, j ∈ s` intersect exactly in `r`. -/
+/-- The family of sets {lean}`f` is a _Δ-system with root {lean}`r`_ on the set of indices
+{lean}`s`: any two members $`f(i)` and $`f(j)` with distinct indices $`i, j \in s` intersect exactly
+in {lean}`r`. -/
 def IsDeltaSystem (f : ι → Set α) (s : Set ι) (r : Set α) : Prop :=
   s.Pairwise fun i j ↦ f i ∩ f j = r
 
 variable {f g : ι → Set α} {s t : Set ι} {r : Set α} {i j : ι}
 
-/-- Unfolding `TauCeti.IsDeltaSystem`. -/
+/-- Unfolding {name}`TauCeti.IsDeltaSystem`. -/
 theorem isDeltaSystem_iff :
     IsDeltaSystem f s r ↔ ∀ i ∈ s, ∀ j ∈ s, i ≠ j → f i ∩ f j = r :=
   Iff.rfl
@@ -133,9 +140,9 @@ theorem IsDeltaSystem.apply_eq_apply_of_mem_inter {β : α → Type w} {g : ι �
 
 variable {κ : Cardinal.{u}} {A : Set ι}
 
-/-- A family of finite sets indexed by a set `A` of cardinality at least a regular cardinal `κ`,
-each point lying in fewer than `κ` of them, is pairwise disjoint on some `B ⊆ A` of cardinality
-`κ`. -/
+/-- A family of finite sets indexed by a set {lean}`A` of cardinality at least a regular cardinal
+{lean}`κ`, each point lying in fewer than {lean}`κ` of them, is pairwise disjoint on some
+$`B \subseteq A` of cardinality {lean}`κ`. -/
 theorem exists_pairwiseDisjoint_of_forall_mk_lt (hκ : κ.IsRegular) (hf : ∀ i ∈ A, (f i).Finite)
     (hA : κ ≤ #A) (h : ∀ x, #{i ∈ A | x ∈ f i} < κ) :
     ∃ B ⊆ A, #B = κ ∧ B.PairwiseDisjoint f := by
@@ -160,9 +167,10 @@ theorem exists_pairwiseDisjoint_of_forall_mk_lt (hκ : κ.IsRegular) (hf : ∀ i
     (subset_insert j S) (mem_insert j S))
   exact disjoint_left.2 fun x hxj hxi ↦ hj.2 (mem_biUnion hi (mem_biUnion hxi ⟨hjA, hxj⟩))
 
-/-- **The Δ-system lemma for sets of a fixed size.** If `κ` is a regular cardinal, every family
-of sets with `n` elements each, indexed by a set `A` of cardinality at least `κ`, is a Δ-system on
-some `B ⊆ A` of cardinality `κ`. Here `κ` may be `ℵ₀`. -/
+/-- *The Δ-system lemma for sets of a fixed size.* If {lean}`κ` is a regular cardinal, every family
+of sets with {lean}`n` elements each, indexed by a set {lean}`A` of cardinality at least {lean}`κ`,
+is a Δ-system on some $`B \subseteq A` of cardinality {lean}`κ`. Here {lean}`κ` may be {lean}`ℵ₀`.
+-/
 theorem exists_isDeltaSystem_of_encard_eq (hκ : κ.IsRegular) :
     ∀ {n : ℕ} {A : Set ι} {f : ι → Set α}, (∀ i ∈ A, (f i).encard = n) → κ ≤ #A →
       ∃ B ⊆ A, #B = κ ∧ ∃ r, IsDeltaSystem f B r
@@ -187,9 +195,9 @@ theorem exists_isDeltaSystem_of_encard_eq (hκ : κ.IsRegular) :
         (fun i hi ↦ finite_of_encard_eq_coe (hf i hi)) hA hx
       exact ⟨B, hBA, hB, ∅, isDeltaSystem_empty_iff.2 hd⟩
 
-/-- **The Δ-system lemma.** If `κ` is a regular uncountable cardinal, every family of finite sets
-indexed by a set `A` of cardinality at least `κ` is a Δ-system on some `B ⊆ A` of cardinality
-`κ`. -/
+/-- *The Δ-system lemma.* If {lean}`κ` is a regular uncountable cardinal, every family of finite
+sets indexed by a set {lean}`A` of cardinality at least {lean}`κ` is a Δ-system on some
+$`B \subseteq A` of cardinality {lean}`κ`. -/
 theorem exists_isDeltaSystem (hκ : κ.IsRegular) (hκ₀ : ℵ₀ < κ) (hf : ∀ i ∈ A, (f i).Finite)
     (hA : κ ≤ #A) : ∃ B ⊆ A, #B = κ ∧ ∃ r, IsDeltaSystem f B r := by
   -- Some size `n` is shared by at least `κ` of the sets.
@@ -199,19 +207,19 @@ theorem exists_isDeltaSystem (hκ : κ.IsRegular) (hκ₀ : ℵ₀ < κ) (hf : �
     (fun i (hi : i ∈ A ∩ _) ↦ (hf i hi.1).cast_ncard_eq.symm.trans (congrArg _ hi.2)) hn
   exact ⟨B, hBA.trans inter_subset_left, hB, hr⟩
 
-/-- **The Δ-system lemma for uncountable families.** Every family of finite sets indexed by an
-uncountable set `A` is a Δ-system on some uncountable `B ⊆ A`. -/
+/-- *The Δ-system lemma for uncountable families.* Every family of finite sets indexed by an
+uncountable set {lean}`A` is a Δ-system on some uncountable $`B \subseteq A`. -/
 theorem exists_isDeltaSystem_of_not_countable (hf : ∀ i ∈ A, (f i).Finite) (hA : ¬A.Countable) :
     ∃ B ⊆ A, ¬B.Countable ∧ ∃ r, IsDeltaSystem f B r := by
   obtain ⟨B, hBA, hB, hr⟩ :=
     exists_isDeltaSystem isRegular_aleph_one aleph0_lt_aleph_one hf (aleph_one_le_mk_iff.2 hA)
   exact ⟨B, hBA, aleph_one_le_mk_iff.1 hB.ge, hr⟩
 
-/-- **The Δ-system lemma with agreement on the root.** Let `κ` be a regular uncountable cardinal,
-`f i` finite sets indexed by a set `A` of cardinality at least `κ`, and `g i` functions whose
-values at each point `a` range over a type of cardinality less than `κ`. Then `f` is a Δ-system
-on some `B ⊆ A` of cardinality `κ` with a root `r` on which the functions `g i` for `i ∈ B` all
-agree. -/
+/-- *The Δ-system lemma with agreement on the root.* Let {lean}`κ` be a regular uncountable
+cardinal, $`f(i)` finite sets indexed by a set {lean}`A` of cardinality at least {lean}`κ`, and
+$`g(i)` functions whose values at each point $`a` range over a type of cardinality less than
+{lean}`κ`. Then {lean}`f` is a Δ-system on some $`B \subseteq A` of cardinality {lean}`κ` with a
+root $`r` on which the functions $`g(i)` for $`i \in B` all agree. -/
 theorem exists_isDeltaSystem_forall_apply_eq {β : α → Type w} (hκ : κ.IsRegular) (hκ₀ : ℵ₀ < κ)
     (hf : ∀ i ∈ A, (f i).Finite) (g : ι → ∀ a, β a) (hβ : ∀ a, lift.{u} #(β a) < lift.{w} κ)
     (hA : κ ≤ #A) :
@@ -227,10 +235,10 @@ theorem exists_isDeltaSystem_forall_apply_eq {β : α → Type w} (hκ : κ.IsRe
   exact ⟨D, hDC.trans (hCB.trans hBA), hD, r, hr.mono (hDC.trans hCB),
     fun i hi j hj ↦ hCg i (hDC hi) j (hDC hj)⟩
 
-/-- **The Δ-system lemma for uncountable families, with agreement on the root.** If `f i` are
-finite sets indexed by an uncountable set `A` and `g i` are functions with countable values, then
-`f` is a Δ-system on some uncountable `B ⊆ A` with a root `r` on which the functions `g i` for
-`i ∈ B` all agree. -/
+/-- *The Δ-system lemma for uncountable families, with agreement on the root.* If $`f(i)` are finite
+sets indexed by an uncountable set {lean}`A` and $`g(i)` are functions with countable values, then
+{lean}`f` is a Δ-system on some uncountable $`B \subseteq A` with a root $`r` on which the functions
+$`g(i)` for $`i \in B` all agree. -/
 theorem exists_isDeltaSystem_forall_apply_eq_of_not_countable {β : α → Type w}
     [∀ a, Countable (β a)] (hf : ∀ i ∈ A, (f i).Finite) (g : ι → ∀ a, β a) (hA : ¬A.Countable) :
     ∃ B ⊆ A, ¬B.Countable ∧ ∃ r, IsDeltaSystem f B r ∧

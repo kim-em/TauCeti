@@ -20,12 +20,14 @@ import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Topology.Sion
 
+set_option doc.verso true
+
 /-!
 # Finite statistical games
 
 For finitely many actions and parameters, the risk vectors of the randomized rules form a
 compact convex set, even for an arbitrary measurable observation space. To see compactness,
-represent the rules by simplex-valued functions in `L²` of the sum of the sampling laws.
+represent the rules by simplex-valued functions in $`L^2` of the sum of the sampling laws.
 The feasible set is weakly compact. Integrating against the loss and the Radon–Nikodym
 densities is a weakly continuous linear map to the space of risk vectors.
 
@@ -35,9 +37,9 @@ average.
 
 ## References
 
-* T. S. Ferguson, *Mathematical Statistics: A Decision Theoretic Approach*, Academic Press
+* T. S. Ferguson, _Mathematical Statistics: A Decision Theoretic Approach_, Academic Press
   (1967), Lemma 1.7.1 and Theorem 2.9.1.
-* J. O. Berger, *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Springer
+* J. O. Berger, _Statistical Decision Theory and Bayesian Analysis_, 2nd ed., Springer
   (1985), Theorem 15 and Lemmas 9–10.
 -/
 
@@ -203,7 +205,7 @@ theorem isCompact_convex_range_risk [Finite Θ] [Finite A] (P : Θ → Measure X
 
 variable [MeasurableSpace Θ] [MeasurableSingletonClass Θ]
 
-/-- **Finite-game minimax theorem.** With finite sampling measures and finite nonempty parameter
+/-- *Finite-game minimax theorem.* With finite sampling measures and finite nonempty parameter
 and action sets, there is a saddle point consisting of a randomized Bayes rule and a probability
 prior. The risk of the rule at every parameter is at most its average risk under that prior. -/
 theorem exists_statistical_game_saddle_point [Finite Θ] [Finite A] [Nonempty Θ] [Nonempty A]

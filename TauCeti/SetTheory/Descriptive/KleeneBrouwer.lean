@@ -6,32 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Descriptive.WellFoundedTree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kleene–Brouwer order
 
-The **Kleene–Brouwer order** `Descriptive.KBLT` on finite sequences of natural numbers puts a
-proper extension before the sequence it extends, and otherwise lets the first difference decide.
-It is a strict total order on `List ℕ`, and it is well-founded on the nodes of a descriptive tree
-`T : Descriptive.tree ℕ` exactly when `T` has no infinite branch. On a well-founded tree the rank
-of the tree is at most the order type of the Kleene–Brouwer order on its nodes.
+The *Kleene–Brouwer order* {forward}`Descriptive.KBLT` on finite sequences of natural numbers puts a
+proper extension before the sequence it extends, and otherwise lets the first difference decide. It
+is a strict total order on {lean}`List ℕ`, and it is well-founded on the nodes of a descriptive tree
+{forward_lean}`(T : Descriptive.tree ℕ)` exactly when $`T` has no infinite branch. On a well-founded
+tree the rank of the tree is at most the order type of the Kleene–Brouwer order on its nodes.
 
 ## Main definitions
 
-* `Descriptive.KBLT`: the Kleene–Brouwer order on `List ℕ`.
+* {forward}`Descriptive.KBLT`: the Kleene–Brouwer order on {lean}`List ℕ`.
 
 ## Main results
 
-* `Descriptive.isStrictTotalOrder_kbLT`: the Kleene–Brouwer order is a strict total order.
-* `Descriptive.wellFounded_kbLT_iff`: the Kleene–Brouwer order is well-founded on the nodes of a
-  tree exactly when the tree has empty body.
-* `Descriptive.rank_le_type_kbLT`: the rank of a well-founded tree is at most the order type of
-  the Kleene–Brouwer order on its nodes.
+* {forward}`Descriptive.isStrictTotalOrder_kbLT`: the Kleene–Brouwer order is a strict total order.
+* {forward}`Descriptive.wellFounded_kbLT_iff`: the Kleene–Brouwer order is well-founded on the nodes
+  of a tree exactly when the tree has empty body.
+* {forward}`Descriptive.rank_le_type_kbLT`: the rank of a well-founded tree is at most the order
+  type of the Kleene–Brouwer order on its nodes.
 
 ## References
 
-* David Marker, *Lectures on infinitary model theory*, Definition 9.38 and Exercise 9.39.
-* Alexander S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* David Marker, _Lectures on infinitary model theory_, Definition 9.38 and Exercise 9.39.
+* Alexander S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Section 2.G.
 -/
 
@@ -43,14 +46,14 @@ namespace Descriptive
 
 open _root_.Descriptive.Tree
 
-/-- The **Kleene–Brouwer order** on finite sequences of natural numbers: `KBLT x y` holds when `x`
-properly extends `y`, or when at the first position where they differ the entry of `x` is
-smaller. -/
+/-- The *Kleene–Brouwer order* on finite sequences of natural numbers: {lean}`KBLT x y` holds when
+{lean}`x` properly extends {lean}`y`, or when at the first position where they differ the entry of
+{lean}`x` is smaller. -/
 def KBLT (x y : List ℕ) : Prop :=
   (y <+: x ∧ x ≠ y) ∨
     ∃ (p : List ℕ) (a b : ℕ) (x' y' : List ℕ), a < b ∧ x = p ++ a :: x' ∧ y = p ++ b :: y'
 
-/-- Unfolding lemma for `Descriptive.KBLT`. -/
+/-- Unfolding lemma for {name}`Descriptive.KBLT`. -/
 theorem kbLT_iff {x y : List ℕ} :
     KBLT x y ↔ (y <+: x ∧ x ≠ y) ∨
       ∃ (p : List ℕ) (a b : ℕ) (x' y' : List ℕ), a < b ∧ x = p ++ a :: x' ∧ y = p ++ b :: y' :=
@@ -95,7 +98,8 @@ theorem kbLT_cons_cons_iff {a b : ℕ} {x y : List ℕ} :
     · exact Or.inl ⟨List.cons_prefix_cons.2 ⟨rfl, h⟩, fun h' => hne (List.cons.inj h').2⟩
     · exact Or.inr ⟨a :: p, c, d, _, _, hcd, rfl, rfl⟩
 
-/-- The sort key of a sequence for the Kleene–Brouwer order: its entries followed by `⊤`. -/
+/-- The sort key of a sequence for the Kleene–Brouwer order: its entries followed by
+{lean}`(⊤ : WithTop ℕ)`. -/
 private def kbKey (x : List ℕ) : List (WithTop ℕ) :=
   x.map WithTop.some ++ [⊤]
 
@@ -125,15 +129,15 @@ instance isStrictTotalOrder_kbLT : IsStrictTotalOrder (List ℕ) KBLT := by
   rw [h]
   exact InvImage.isStrictTotalOrder kbKey_injective
 
-/-- `LeftmostPrefix S p`: some element of `S` extends `p`, and no element of `S` branches off to
-the left of `p`. -/
+/-- {lean}`LeftmostPrefix S p`: some element of {lean}`S` extends {lean}`p`, and no element of
+{lean}`S` branches off to the left of {lean}`p`. -/
 private def LeftmostPrefix {T : tree ℕ} (S : Set T) (p : List ℕ) : Prop :=
   (∃ s ∈ S, p <+: (s : List ℕ)) ∧
     ∀ s ∈ S, ∀ (q : List ℕ) (c d : ℕ) (x' y' : List ℕ),
       c < d → (s : List ℕ) = q ++ c :: x' → p = q ++ d :: y' → False
 
-/-- If `S` has no Kleene–Brouwer-minimal element, every leftmost prefix of `S` extends by one
-entry to a longer leftmost prefix: the least entry continuing it inside `S`. -/
+/-- If {lean}`S` has no Kleene–Brouwer-minimal element, every leftmost prefix of {lean}`S` extends
+by one entry to a longer leftmost prefix: the least entry continuing it inside {lean}`S`. -/
 private theorem LeftmostPrefix.exists_append {T : tree ℕ} {S : Set T}
     (hmin : ∀ m ∈ S, ∃ x ∈ S, KBLT x m) {p : List ℕ} (hp : LeftmostPrefix S p) :
     ∃ a, LeftmostPrefix S (p ++ [a]) := by
@@ -161,7 +165,7 @@ private theorem LeftmostPrefix.exists_append {T : tree ℕ} {S : Set T}
       simpa [List.concat_eq_append] using hpq
     exact hleft t ht q c d x' y'' hcd htq (List.append_inj_left' h2 rfl)
 
-/-- **Kleene–Brouwer and bodies.** The Kleene–Brouwer order is well-founded on the nodes of a tree
+/-- *Kleene–Brouwer and bodies.* The Kleene–Brouwer order is well-founded on the nodes of a tree
 exactly when the tree has no infinite branch. -/
 theorem wellFounded_kbLT_iff (T : tree ℕ) :
     WellFounded (fun x y : T => KBLT x y) ↔ body T = ∅ := by
@@ -194,7 +198,7 @@ theorem isWellOrder_kbLT {T : tree ℕ} (hT : body T = ∅) :
   { InvImage.isStrictTotalOrder (r := KBLT) (Subtype.val_injective (p := (· ∈ T))) with
     wf := (wellFounded_kbLT_iff T).2 hT }
 
-/-- **Height and the Kleene–Brouwer order.** The rank of a well-founded tree is at most the order
+/-- *Height and the Kleene–Brouwer order.* The rank of a well-founded tree is at most the order
 type of the Kleene–Brouwer order on its nodes. -/
 theorem rank_le_type_kbLT (T : tree ℕ) [hT : IsWellOrder T (fun x y : T => KBLT x y)] :
     rank T ≤ Ordinal.type (fun x y : T => KBLT x y) := by

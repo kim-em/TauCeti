@@ -10,66 +10,70 @@ public import TauCeti.Algebra.Colimit.Ring.Iterate
 public import TauCeti.RingTheory.WittVector.Frobenius.Basic
 public import TauCeti.RingTheory.WittVector.Ideal.Basic
 public import TauCeti.RingTheory.WittVector.MapEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-inverted Witt vectors
 
-For a commutative ring `A`, the ring `W(A)[1/F]` of *Frobenius-inverted Witt vectors* is the
-colimit of `W(A) → W(A) → ⋯` along the Witt vector Frobenius `F`
-(`TauCeti.WittVector.FrobeniusInverted p A`, an instance of `RingHom.IterateColimit`). It is the
-ring of sections over an affine open of the sheaf `W(𝒪_X)[1/F]` of a scheme `X` of
-characteristic `p`, whose cohomology is the Frobenius-inverted Witt vector cohomology of Bhatt and
-Scholze. A ring map `f : A →+* B` induces `W(f)[1/F]`
-(`TauCeti.WittVector.FrobeniusInverted.map`), and `F` acts on `W(A)[1/F]` as the automorphism
-`RingHom.IterateColimit.ringEquiv`.
+For a commutative ring $`A`, the ring $`W(A)[1/F]` of _Frobenius-inverted Witt vectors_ is the
+colimit of $`W(A) \to W(A) \to \cdots` along the Witt vector Frobenius $`F`
+({forward}`TauCeti.WittVector.FrobeniusInverted` of $`p` and $`A`, an instance of
+{name}`RingHom.IterateColimit`). It is the ring of sections over an affine open of the sheaf
+$`W(\mathcal{O}_X)[1/F]` of a scheme $`X` of characteristic $`p`, whose cohomology is the
+Frobenius-inverted Witt vector cohomology of Bhatt and Scholze. A ring map $`f` from $`A` to $`B`
+induces $`W(f)[1/F]` ({forward}`TauCeti.WittVector.FrobeniusInverted.map`), and $`F` acts on
+$`W(A)[1/F]` as the automorphism {name}`RingHom.IterateColimit.ringEquiv`.
 
-In characteristic `p` the Frobenius raises every Witt coordinate to its `p`-th power. Inverting it
+In characteristic $`p` the Frobenius raises every Witt coordinate to its $`p`-th power. Inverting it
 therefore forgets exactly the nil phenomena of bounded exponent:
 
-* `W(f)[1/F]` is injective exactly when the kernel of `f` is a nil ideal of bounded exponent, that
-  is `a ^ p ^ c = 0` for all `a ∈ ker f` and a single `c`;
-* `W(f)[1/F]` is surjective exactly when a uniform `p`-power `b ^ p ^ c` of every element of `B`
-  lies in the image of `f`.
+* $`W(f)[1/F]` is injective exactly when the kernel of $`f` is a nil ideal of bounded exponent, that
+  is $`a^{p^c} = 0` for all $`a \in \ker f` and a single $`c`;
+* $`W(f)[1/F]` is surjective exactly when a uniform $`p`-power $`b^{p^c}` of every element of $`B`
+  lies in the image of $`f`.
 
-These are the same conditions under which `W(f)` is an isomorphism up to bounded torsion
-(`WittVector.isoModSerre_isBoundedTorsion_map_iff`). The uniform exponent cannot be dropped: an
-element of `W(A)` dies in `W(A)[1/F]` only if one power of `F` kills all of its coordinates at once.
-Consequently `W(A)[1/F] → W(A ⧸ I)[1/F]` is an isomorphism for a nilpotent ideal `I`, for instance
-the nilradical of a noetherian ring, and `W(f)[1/F]` is an isomorphism whenever `f` has an inverse
-up to a power of the Frobenius: a ring map `g` in the other direction with `g ∘ f` and `f ∘ g` both
-equal to `x ↦ x ^ p ^ N`. A universal homeomorphism need not have such an inverse: the quotient by
-a nil ideal of unbounded exponent is one, yet its `W(f)[1/F]` is not injective. For a perfect ring
-`A`, inverting `F` changes nothing, and this characterizes perfect rings. Finally, since
-`F ∘ V = p`, the Frobenius becomes invertible once `p` is: the localization `W(A)[1/F][1/p]` is
-`W(A)[1/p]`.
+These are the same conditions under which $`W(f)` is an isomorphism up to bounded torsion
+({name (scope := "TauCeti.RingTheory.WittVector.BoundedTorsion")}`TauCeti.WittVector.isoModSerre_isBoundedTorsion_map_iff`).
+The uniform exponent cannot be dropped: an element of $`W(A)` dies in $`W(A)[1/F]` only if one power
+of $`F` kills all of its coordinates at once. Consequently $`W(A)[1/F] \to W(A / I)[1/F]` is an
+isomorphism for a nilpotent ideal $`I`, for instance the nilradical of a noetherian ring, and
+$`W(f)[1/F]` is an isomorphism whenever $`f` has an inverse up to a power of the Frobenius: a ring
+map $`g` in the other direction with $`g \circ f` and $`f \circ g` both equal to
+$`x \mapsto x^{p^N}`. A universal homeomorphism need not have such an inverse: the quotient by a nil
+ideal of unbounded exponent is one, yet its $`W(f)[1/F]` is not injective. For a perfect ring $`A`,
+inverting $`F` changes nothing, and this characterizes perfect rings. Finally, since
+$`F \circ V = p`, the Frobenius becomes invertible once $`p` is: the localization $`W(A)[1/F][1/p]`
+is $`W(A)[1/p]`.
 
 ## Main definitions
 
-* `TauCeti.WittVector.FrobeniusInverted p A`: the ring `W(A)[1/F]`.
-* `TauCeti.WittVector.FrobeniusInverted.map f`: the ring map `W(A)[1/F] → W(B)[1/F]` induced
-  by `f`.
+* {forward}`TauCeti.WittVector.FrobeniusInverted` of $`p` and $`A`: the ring $`W(A)[1/F]`.
+* {forward}`TauCeti.WittVector.FrobeniusInverted.map` applied to $`f`: the ring map
+  $`W(A)[1/F] \to W(B)[1/F]` induced by $`f`.
 
 ## Main results
 
-* `TauCeti.WittVector.FrobeniusInverted.of_eq_zero_iff_coeff_pow`: a Witt vector vanishes in
-  `W(A)[1/F]` iff one power `p ^ k` kills all of its coordinates.
-* `TauCeti.WittVector.FrobeniusInverted.of_bijective_iff_perfectRing`: `W(A) → W(A)[1/F]` is
-  bijective iff `A` is perfect.
-* `TauCeti.WittVector.FrobeniusInverted.map_injective_iff`,
-  `TauCeti.WittVector.FrobeniusInverted.map_surjective_iff`,
-  `TauCeti.WittVector.FrobeniusInverted.map_bijective_iff`: the criteria above.
-* `TauCeti.WittVector.FrobeniusInverted.map_bijective_of_isNilpotent`: inverting `F` does not see
-  a nilpotent ideal.
-* `TauCeti.WittVector.FrobeniusInverted.map_bijective_of_comp_eq_pow`: `W(f)[1/F]` is bijective
-  if `f` has an inverse up to the `p ^ N`-th power map.
-* `TauCeti.WittVector.FrobeniusInverted.isLocalization_away_natCast`: inverting `p` in
-  `W(A)[1/F]` inverts `p` in `W(A)`.
+* {forward}`TauCeti.WittVector.FrobeniusInverted.of_eq_zero_iff_coeff_pow`: a Witt vector vanishes
+  in $`W(A)[1/F]` iff one power $`p^k` kills all of its coordinates.
+* {forward}`TauCeti.WittVector.FrobeniusInverted.of_bijective_iff_perfectRing`:
+  $`W(A) \to W(A)[1/F]` is bijective iff $`A` is perfect.
+* {forward}`TauCeti.WittVector.FrobeniusInverted.map_injective_iff`,
+  {forward}`TauCeti.WittVector.FrobeniusInverted.map_surjective_iff`,
+  {forward}`TauCeti.WittVector.FrobeniusInverted.map_bijective_iff`: the criteria above.
+* {forward}`TauCeti.WittVector.FrobeniusInverted.map_bijective_of_isNilpotent`: inverting $`F` does
+  not see a nilpotent ideal.
+* {forward}`TauCeti.WittVector.FrobeniusInverted.map_bijective_of_comp_eq_pow`: $`W(f)[1/F]` is
+  bijective if $`f` has an inverse up to the $`p^N`-th power map.
+* {forward}`TauCeti.WittVector.FrobeniusInverted.isLocalization_away_natCast`: inverting $`p` in
+  $`W(A)[1/F]` inverts $`p` in $`W(A)`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), §11.5, Proposition 11.41 and its proof, Notation 11.42, Lemma 11.43.
-* P. Berthelot, S. Bloch and H. Esnault, *On Witt vector cohomology for singular varieties*,
+* P. Berthelot, S. Bloch and H. Esnault, _On Witt vector cohomology for singular varieties_,
   Compos. Math. 143 (2007), Proposition 2.1.
 -/
 
@@ -83,8 +87,8 @@ variable (p : ℕ) [hp : Fact p.Prime] (A : Type*) [CommRing A]
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- The ring `W(A)[1/F]` of *Frobenius-inverted Witt vectors*: the colimit of
-`W(A) → W(A) → ⋯` along the Witt vector Frobenius `F`. -/
+/-- The ring $`W(A)[1/F]` of _Frobenius-inverted Witt vectors_: the colimit of
+$`W(A) \to W(A) \to \cdots` along the Witt vector Frobenius $`F`. -/
 abbrev FrobeniusInverted : Type _ :=
   (frobenius : 𝕎 A →+* 𝕎 A).IterateColimit
 
@@ -96,12 +100,13 @@ variable {p A} {B C : Type*} [CommRing B] [CommRing C]
 
 /-! ### Functoriality -/
 
-/-- The ring map `W(f)[1/F] : W(A)[1/F] → W(B)[1/F]` induced by a ring map `f : A →+* B`. -/
+/-- The ring map $`W(f)[1/F] : W(A)[1/F] \to W(B)[1/F]` induced by a ring map {lean}`f : A →+* B`.
+-/
 def map (f : A →+* B) : FrobeniusInverted p A →+* FrobeniusInverted p B :=
   RingHom.IterateColimit.map frobenius frobenius (WittVector.map (p := p) f)
     fun x ↦ map_frobenius f x
 
-/-- `W(f)[1/F]` is the map of iterate colimits induced by `W(f)`, which commutes with `F`. -/
+/-- $`W(f)[1/F]` is the map of iterate colimits induced by $`W(f)`, which commutes with $`F`. -/
 theorem map_eq_iterateColimit_map (f : A →+* B) :
     map (p := p) f = RingHom.IterateColimit.map frobenius frobenius (WittVector.map f)
       fun x ↦ map_frobenius f x :=
@@ -128,32 +133,32 @@ theorem map_comp (f : A →+* B) (g : B →+* C) :
   simp only [map, _root_.WittVector.map_comp]
   exact RingHom.IterateColimit.map_comp _ _ _ _
 
-/-- `W(f)[1/F]` commutes with the Frobenius automorphisms of `W(A)[1/F]` and `W(B)[1/F]`. -/
+/-- $`W(f)[1/F]` commutes with the Frobenius automorphisms of $`W(A)[1/F]` and $`W(B)[1/F]`. -/
 theorem map_ringEquiv (f : A →+* B) (z : FrobeniusInverted p A) :
     map f (ringEquiv frobenius z) = ringEquiv frobenius (map f z) :=
   RingHom.IterateColimit.map_ringEquiv _ _ z
 
-/-- `W(f)[1/F]` is surjective when `f` is. -/
+/-- $`W(f)[1/F]` is surjective when {lean}`f` is. -/
 theorem map_surjective (f : A →+* B) (hf : Function.Surjective f) :
     Function.Surjective (map (p := p) f) := by
   rw [map_eq_iterateColimit_map]
   exact RingHom.IterateColimit.map_surjective _ (WittVector.map_surjective f hf)
 
-/-! ### Characteristic `p` -/
+/-! ### Characteristic $`p` -/
 
 section CharP
 
-/-- **Vanishing in `W(A)[1/F]`.** In characteristic `p`, a Witt vector becomes zero after
-inverting the Frobenius exactly when a single power `p ^ k` kills all of its coordinates. -/
+/-- *Vanishing in $`W(A)[1/F]`.* In characteristic {lean}`p`, a Witt vector becomes zero after
+inverting the Frobenius exactly when a single power $`p^k` kills all of its coordinates. -/
 theorem of_eq_zero_iff_coeff_pow [CharP A p] {x : 𝕎 A} :
     of frobenius x = 0 ↔ ∃ k : ℕ, ∀ n, x.coeff n ^ p ^ k = 0 := by
   simp only [RingHom.IterateColimit.of_eq_zero_iff, WittVector.ext_iff, iterate_frobenius_coeff,
     zero_coeff]
 
 variable (p A) in
-/-- **Inverting the Frobenius of a perfect ring changes nothing**, and only perfect rings have this
-property: in characteristic `p`, the map `W(A) → W(A)[1/F]` is bijective exactly when `A` is
-perfect. -/
+/-- *Inverting the Frobenius of a perfect ring changes nothing*, and only perfect rings have this
+property: in characteristic {lean}`p`, the map $`W(A) \to W(A)[1/F]` is bijective exactly when
+{lean}`A` is perfect. -/
 theorem of_bijective_iff_perfectRing [CharP A p] :
     Function.Bijective (of (frobenius : 𝕎 A →+* 𝕎 A)) ↔ PerfectRing A p := by
   rw [RingHom.IterateColimit.of_bijective_iff, frobenius_eq_map_frobenius]
@@ -168,9 +173,9 @@ theorem of_bijective_iff_perfectRing [CharP A p] :
   · exact ⟨WittVector.map_injective _ h.bijective_frobenius.1,
       WittVector.map_surjective _ h.bijective_frobenius.2⟩
 
-/-- **Injectivity of `W(f)[1/F]`.** For a map `f : A →+* B` with `A` of characteristic `p`,
-`W(f)[1/F]` is injective exactly when the kernel of `f` is a nil ideal of bounded exponent:
-`a ^ p ^ c = 0` for a single `c` and all `a ∈ ker f`. -/
+/-- *Injectivity of $`W(f)[1/F]`.* For a map {lean}`f : A →+* B` with {lean}`A` of characteristic
+{lean}`p`, $`W(f)[1/F]` is injective exactly when the kernel of {lean}`f` is a nil ideal of bounded
+exponent: $`a^{p^c} = 0` for a single $`c` and all $`a \in \ker f`. -/
 theorem map_injective_iff [CharP A p] (f : A →+* B) :
     Function.Injective (map (p := p) f) ↔ ∃ c : ℕ, ∀ a ∈ RingHom.ker f, a ^ p ^ c = 0 := by
   refine (RingHom.IterateColimit.map_injective_iff _ _).trans
@@ -193,9 +198,9 @@ theorem map_injective_iff [CharP A p] (f : A →+* B) :
     rw [ideal_bot, Ideal.mem_bot, iterate_map_sub, sub_eq_zero] at this
     rwa [Function.iterate_add_apply, Function.iterate_add_apply]
 
-/-- **Surjectivity of `W(f)[1/F]`.** For a map `f : A →+* B` with `B` of characteristic `p`,
-`W(f)[1/F]` is surjective exactly when a uniform `p`-power of every element of `B` lies in the
-image of `f`. -/
+/-- *Surjectivity of $`W(f)[1/F]`.* For a map {lean}`f : A →+* B` with {lean}`B` of characteristic
+{lean}`p`, $`W(f)[1/F]` is surjective exactly when a uniform {lean}`p`-power of every element of
+{lean}`B` lies in the image of {lean}`f`. -/
 theorem map_surjective_iff [CharP B p] (f : A →+* B) :
     Function.Surjective (map (p := p) f) ↔ ∃ c : ℕ, ∀ b, b ^ p ^ c ∈ f.range := by
   refine (RingHom.IterateColimit.map_surjective_iff _ _).trans ⟨fun h ↦ ?_, fun ⟨c, hc⟩ y ↦ ?_⟩
@@ -214,17 +219,18 @@ theorem map_surjective_iff [CharP B p] (f : A →+* B) :
       exact hc _
     exact ⟨c, x, hx.symm⟩
 
-/-- **Bijectivity of `W(f)[1/F]`.** For a map `f : A →+* B` of rings of characteristic `p`,
-`W(f)[1/F]` is an isomorphism exactly when the kernel of `f` is a nil ideal of bounded exponent and
-a uniform `p`-power of every element of `B` lies in the image of `f`. -/
+/-- *Bijectivity of $`W(f)[1/F]`.* For a map {lean}`f : A →+* B` of rings of characteristic
+{lean}`p`, $`W(f)[1/F]` is an isomorphism exactly when the kernel of {lean}`f` is a nil ideal of
+bounded exponent and a uniform {lean}`p`-power of every element of {lean}`B` lies in the image of
+{lean}`f`. -/
 theorem map_bijective_iff [CharP A p] [CharP B p] (f : A →+* B) :
     Function.Bijective (map (p := p) f) ↔
       (∃ c : ℕ, ∀ a ∈ RingHom.ker f, a ^ p ^ c = 0) ∧ ∃ c : ℕ, ∀ b, b ^ p ^ c ∈ f.range := by
   rw [Function.Bijective, map_injective_iff, map_surjective_iff]
 
-/-- **Inverting the Frobenius does not see nilpotents.** In characteristic `p`, for a nilpotent
-ideal `I` (for instance the nilradical of a noetherian ring), the map
-`W(A)[1/F] → W(A ⧸ I)[1/F]` is an isomorphism. -/
+/-- *Inverting the Frobenius does not see nilpotents.* In characteristic {lean}`p`, for a nilpotent
+ideal {lean}`I` (for instance the nilradical of a noetherian ring), the map
+$`W(A)[1/F] \to W(A / I)[1/F]` is an isomorphism. -/
 theorem map_bijective_of_isNilpotent [CharP A p] {I : Ideal A} (hI : IsNilpotent I) :
     Function.Bijective (map (p := p) (Ideal.Quotient.mk I)) := by
   refine ⟨(map_injective_iff _).2 ?_, map_surjective _ Ideal.Quotient.mk_surjective⟩
@@ -233,11 +239,12 @@ theorem map_bijective_of_isNilpotent [CharP A p] {I : Ideal A} (hI : IsNilpotent
   exact ⟨m, fun a ha ↦ Ideal.pow_eq_zero_of_mem hm (Nat.lt_pow_self hp.out.one_lt).le
     ((Ideal.mk_ker (I := I)).le ha)⟩
 
-/-- **Maps invertible up to Frobenius.** If `f : A →+* B` has an inverse `g` up to the
-`p ^ N`-th power map, `g (f a) = a ^ p ^ N` and `f (g b) = b ^ p ^ N`, then `W(f)[1/F]` is an
-isomorphism. The hypothesis supplies the uniform exponent `N` that `map_bijective_iff` requires. A
-ring map inducing a universal homeomorphism of spectra need not have such an inverse, for instance
-the quotient by a nil ideal of unbounded exponent (see `map_injective_iff`). -/
+/-- *Maps invertible up to Frobenius.* If {lean}`f : A →+* B` has an inverse {lean}`g` up to the
+$`p^N`-th power map, {lean}`∀ a, g (f a) = a ^ p ^ N` and {lean}`∀ b, f (g b) = b ^ p ^ N`, then
+$`W(f)[1/F]` is an isomorphism. The hypothesis supplies the uniform exponent {lean}`N` that
+{name}`map_bijective_iff` requires. A ring map inducing a universal homeomorphism of spectra need
+not have such an inverse, for instance the quotient by a nil ideal of unbounded exponent (see
+{name}`map_injective_iff`). -/
 theorem map_bijective_of_comp_eq_pow [CharP A p] [CharP B p] (f : A →+* B) (g : B →+* A) (N : ℕ)
     (hgf : ∀ a, g (f a) = a ^ p ^ N) (hfg : ∀ b, f (g b) = b ^ p ^ N) :
     Function.Bijective (map (p := p) f) :=
@@ -246,17 +253,18 @@ theorem map_bijective_of_comp_eq_pow [CharP A p] [CharP B p] (f : A →+* B) (g 
 
 end CharP
 
-/-! ### Inverting `p` -/
+/-! ### Inverting $`p` -/
 
-/-- `p ^ n` times `F⁻ⁿ x` is the image of the Witt vector `Vⁿ x`. -/
+/-- $`p^n` times $`F^{-n} x` is the image of the Witt vector $`V^n x`. -/
 theorem mk_mul_natCast_pow (n : ℕ) (x : 𝕎 A) :
     RingHom.IterateColimit.mk frobenius n x * (p : FrobeniusInverted p A) ^ n =
       of frobenius (verschiebung^[n] x) := by
   rw [of_eq_mk n, iterate_frobenius_iterate_verschiebung, map_mul, map_pow, map_natCast]
 
-/-- **Inverting `p` after `F`.** In characteristic `p`, a localization of `W(A)[1/F]` away from
-`p` is a localization of `W(A)` away from `p`: since `F ∘ V = V ∘ F = p`, the Frobenius is
-already invertible on `W(A)[1/p]`, so `W(A)[1/p] = W(A)[1/F][1/p]`. -/
+/-- *Inverting {lean}`p` after $`F`.* In characteristic {lean}`p`, a localization of $`W(A)[1/F]`
+away from {lean}`p` is a localization of $`W(A)` away from {lean}`p`: since
+$`F \circ V = V \circ F = p`, the Frobenius is already invertible on $`W(A)[1/p]`, so
+$`W(A)[1/p] = W(A)[1/F][1/p]`. -/
 theorem isLocalization_away_natCast [CharP A p] (L : Type*) [CommRing L]
     [Algebra (FrobeniusInverted p A) L] [IsLocalization.Away (p : FrobeniusInverted p A) L] :
     letI := ((algebraMap (FrobeniusInverted p A) L).comp (of frobenius)).toAlgebra

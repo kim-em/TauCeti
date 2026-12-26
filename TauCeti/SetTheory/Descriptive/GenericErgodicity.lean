@@ -9,22 +9,25 @@ public import Mathlib.Dynamics.Transitive
 public import Mathlib.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import Mathlib.Topology.Algebra.Monoid
 public import Mathlib.Topology.Baire.BaireMeasurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic ergodicity
 
-An equivalence relation on a topological space is *generically ergodic* when every invariant set
+An equivalence relation on a topological space is _generically ergodic_ when every invariant set
 with the Baire property is meagre or comeagre. This file proves the standard source of generic
 ergodicity and its main consequence.
 
-* **Topologically transitive actions.** If a countable group acts by homeomorphisms and
+* *Topologically transitive actions.* If a countable group acts by homeomorphisms and
   topologically transitively, every invariant set with the Baire property is meagre or comeagre.
-  Such a set agrees with an open set `U` up to a meagre set. If `U` is nonempty, the translates
-  of `U` cover a dense open set, and since the set is invariant, it agrees with each translate of
-  `U` up to a meagre set; so its complement is meagre. In particular, the cosets of a countable
+  Such a set agrees with an open set $`U` up to a meagre set. If $`U` is nonempty, the translates
+  of $`U` cover a dense open set, and since the set is invariant, it agrees with each translate of
+  $`U` up to a meagre set; so its complement is meagre. In particular, the cosets of a countable
   dense subgroup of a group with continuous multiplication (for the Vitali relation, the cosets
-  of `ℚ` in `ℝ`) form a generically ergodic equivalence relation.
-* **Non-smoothness.** On a nonempty Baire space, an equivalence relation with meagre classes for
+  of $`\mathbb{Q}` in $`\mathbb{R}`) form a generically ergodic equivalence relation.
+* *Non-smoothness.* On a nonempty Baire space, an equivalence relation with meagre classes for
   which the preimages of the measurable sets of the quotient σ-algebra are meagre or comeagre has a
   quotient that is not countably separated: no countable family of invariant measurable sets
   separates its classes. Countably many such sets are simultaneously constant on one comeagre
@@ -32,19 +35,20 @@ ergodicity and its main consequence.
 
 ## Main results
 
-* `MulAction.isMeagre_or_mem_residual_of_orbitRel_invariant`: generic ergodicity of the orbit
-  relation of a countable group acting topologically transitively by homeomorphisms.
-* `QuotientGroup.isMeagre_or_mem_residual_of_leftRel_invariant`: generic ergodicity of the
+* {forward}`MulAction.isMeagre_or_mem_residual_of_orbitRel_invariant`: generic ergodicity of the
+  orbit relation of a countable group acting topologically transitively by homeomorphisms.
+* {forward}`QuotientGroup.isMeagre_or_mem_residual_of_leftRel_invariant`: generic ergodicity of the
   relation of lying in the same left coset of a countable dense subgroup.
-* `Setoid.not_countablySeparated_quotient_of_isMeagre_or_mem_residual`: an equivalence relation
-  with meagre classes on a nonempty Baire space, for which the preimage of every measurable set of
-  the quotient σ-algebra is meagre or comeagre, has a quotient that is not countably separated.
+* {forward}`Setoid.not_countablySeparated_quotient_of_isMeagre_or_mem_residual`: an equivalence
+  relation with meagre classes on a nonempty Baire space, for which the preimage of every measurable
+  set of the quotient σ-algebra is meagre or comeagre, has a quotient that is not countably
+  separated.
 
 ## References
 
-* A. S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* A. S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Theorem 8.46 (generic ergodicity of topologically transitive actions).
-* S. Gao, *Invariant Descriptive Set Theory*, Chapman & Hall/CRC, 2009, Section 6.1 (generically
+* S. Gao, _Invariant Descriptive Set Theory_, Chapman & Hall/CRC, 2009, Section 6.1 (generically
   ergodic relations with meagre classes are not smooth).
 -/
 
@@ -60,10 +64,10 @@ namespace MulAction
 variable {G : Type*} [Group G] [Countable G] [MulAction G X] [ContinuousConstSMul G X]
   [IsTopologicallyTransitive G X] {B : Set X}
 
-/-- **Generic ergodicity of topologically transitive actions.** If a countable group acts by
+/-- *Generic ergodicity of topologically transitive actions.* If a countable group acts by
 homeomorphisms and topologically transitively, every invariant set with the Baire property is
 meagre or comeagre. -/
-@[to_additive /-- **Generic ergodicity of topologically transitive actions.** If a countable
+@[to_additive /-- *Generic ergodicity of topologically transitive actions.* If a countable
 additive group acts by homeomorphisms and topologically transitively, every invariant set with the
 Baire property is meagre or comeagre. -/]
 theorem isMeagre_or_mem_residual_of_orbitRel_invariant (hB : BaireMeasurableSet B)
@@ -97,12 +101,12 @@ namespace QuotientGroup
 variable {G : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] {H : Subgroup G}
   [Countable H] {B : Set G}
 
-/-- **Generic ergodicity of the cosets of a countable dense subgroup.** If `H` is a countable
-dense subgroup of a group `G` with continuous multiplication, every set with the Baire property
-that is a union of left cosets of `H` is meagre or comeagre. -/
-@[to_additive /-- **Generic ergodicity of the cosets of a countable dense subgroup.** If `H` is a
-countable dense subgroup of an additive group `G` with continuous addition, every set with the
-Baire property that is a union of left cosets of `H` is meagre or comeagre. -/]
+/-- *Generic ergodicity of the cosets of a countable dense subgroup.* If {lean}`H` is a countable
+dense subgroup of a group {lean}`G` with continuous multiplication, every set with the Baire
+property that is a union of left cosets of {lean}`H` is meagre or comeagre. -/
+@[to_additive /-- *Generic ergodicity of the cosets of a countable dense subgroup.* If {lean}`H` is
+a countable dense subgroup of an additive group {lean}`G` with continuous addition, every set with
+the Baire property that is a union of left cosets of {lean}`H` is meagre or comeagre. -/]
 theorem isMeagre_or_mem_residual_of_leftRel_invariant (hH : Dense (H : Set G))
     (hB : BaireMeasurableSet B)
     (hinv : Quotient.mk (leftRel H) ⁻¹' (Quotient.mk (leftRel H) '' B) = B) :
@@ -122,10 +126,10 @@ end QuotientGroup
 
 namespace Setoid
 
-/-- A **generically ergodic** equivalence relation with meagre classes on a nonempty Baire space
-has a quotient that is not countably separated: if every class of `E` is meagre and the preimage
-of every measurable set of the quotient σ-algebra is meagre or comeagre, then no countable family
-of `E`-invariant measurable sets separates the classes of `E`. -/
+/-- A *generically ergodic* equivalence relation with meagre classes on a nonempty Baire space has a
+quotient that is not countably separated: if every class of {lean}`E` is meagre and the preimage of
+every measurable set of the quotient σ-algebra is meagre or comeagre, then no countable family of
+{lean}`E`-invariant measurable sets separates the classes of {lean}`E`. -/
 theorem not_countablySeparated_quotient_of_isMeagre_or_mem_residual [BaireSpace X] [Nonempty X]
     [MeasurableSpace X] (E : Setoid X) (hclass : ∀ x, IsMeagre {y | E x y})
     (herg : ∀ s : Set (Quotient E), MeasurableSet s →

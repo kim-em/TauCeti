@@ -14,54 +14,59 @@ import TauCeti.Data.Fintype.Card.Embedding
 import TauCeti.Data.Nat.Factorial.Basic
 import TauCeti.MeasureTheory.Function.Lp.Pi
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hájek projection of a U-statistic
 
-Let `h` be a symmetric kernel of order `m + 1`, square integrable under `Pᵐ⁺¹`, with mean
-`θ = ∫ h d(Pᵐ⁺¹)` and first projection `g(a) = ∫ h(a, y) dPᵐ(y) - θ`. For a sample of size `n`
-from `P`, the remainder `Uₙ - θ - ((m + 1)/n) ∑ᵢ g(xᵢ)` of the Hájek projection of the
-U-statistic `Uₙ` has second moment `O(n⁻²)` under `Pⁿ`; in particular
-`√n (Uₙ - θ - ((m + 1)/n) ∑ᵢ g(xᵢ)) → 0` in `L²`.
+Let $`h` be a symmetric kernel of order $`m + 1`, square integrable under $`P^{m+1}`, with mean
+$`\theta = \int h \, d(P^{m+1})` and first projection $`g(a) = \int h(a, y) \, dP^m(y) - \theta`.
+For a sample of size $`n` from $`P`, the remainder $`U_n - \theta - \frac{m + 1}{n} \sum_i g(x_i)`
+of the Hájek projection of the U-statistic $`U_n` has second moment $`O(n^{-2})` under $`P^n`; in
+particular $`\sqrt{n} \left(U_n - \theta - \frac{m + 1}{n} \sum_i g(x_i)\right) \to 0` in $`L^2`.
 
-The remainder is the U-statistic of the kernel `r(z) = h(z) - θ - ∑ⱼ g(zⱼ)`, all of whose
-one-coordinate conditional means vanish (`r` is *degenerate*). Two terms `r(x ∘ f)` and
-`r(x ∘ f')` whose index sets share at most one index are orthogonal: integrate out the
-coordinates of `f` other than the shared one. At most `(n)ₖ k³ (k - 1) n^(k - 2)` ordered pairs of
-injections share two indices (`TauCeti.card_filter_exists_ne_apply_mem_range_le`), which gives the
-bound. The general facts about the partial integral `a ↦ ∫ h(a, y) dPᵐ(y)` of a square-integrable
-kernel are `TauCeti.memLp_integral_finCons`, `TauCeti.integral_integral_finCons` and
-`TauCeti.ae_integrable_finCons`.
+The remainder is the U-statistic of the kernel $`r(z) = h(z) - \theta - \sum_j g(z_j)`, all of whose
+one-coordinate conditional means vanish ($`r` is _degenerate_). Two terms $`r(x \circ f)` and
+$`r(x \circ f')` whose index sets share at most one index are orthogonal: integrate out the
+coordinates of $`f` other than the shared one. At most $`(n)_k k^3 (k - 1) n^{k - 2}` ordered pairs
+of injections share two indices ({name}`TauCeti.card_filter_exists_ne_apply_mem_range_le`), which
+gives the bound. The general facts about the partial integral $`a \mapsto \int h(a, y) \, dP^m(y)`
+of a square-integrable kernel are {name}`TauCeti.memLp_integral_finCons`,
+{name}`TauCeti.integral_integral_finCons` and {name}`TauCeti.ae_integrable_finCons`.
 
 ## Main results
 
-* `MeasureTheory.Measure.integral_comp_mul_comp_eq_zero_of_degenerate`: orthogonality of the terms
-  of a degenerate kernel whose index sets share at most one index;
-  `MeasureTheory.Measure.integral_comp_mul_comp_le_of_degenerate` bounds every product term, and
-  `MeasureTheory.Measure.integral_sq_sum_comp_le_of_degenerate` the second moment of their sum.
-* `MeasureTheory.Measure.memLp_and_degenerate_uStatistic_kernel`: `r` is square integrable and
-  degenerate.
-* `MeasureTheory.Measure.hajekProjection_uStatistic_sub_integral_ae_eq`: for `n ≥ m + 1`,
-  `((m + 1)/n) ∑ᵢ g(xᵢ)` is the Hájek projection `TauCeti.hajekProjection` of `Uₙ - θ`, almost
-  everywhere; here `h` need only be integrable.
-* `MeasureTheory.Measure.exists_integral_sq_uStatistic_sub_sub_mul_sum_integral_finCons_le`: the
-  second moment of the remainder is at most `C/n²` for `n ≥ 2 (m + 1)`.
-* `MeasureTheory.Measure.tendsto_integral_sq_sqrt_mul_uStatistic_sub_sub_mul_sum_integral_finCons`:
-  `√n (Uₙ - θ - ((m + 1)/n) ∑ᵢ g(xᵢ)) → 0` in `L²`.
+* {forward}`MeasureTheory.Measure.integral_comp_mul_comp_eq_zero_of_degenerate`: orthogonality of
+  the terms of a degenerate kernel whose index sets share at most one index;
+  {forward}`MeasureTheory.Measure.integral_comp_mul_comp_le_of_degenerate` bounds every product
+  term, and {forward}`MeasureTheory.Measure.integral_sq_sum_comp_le_of_degenerate` the second moment
+  of their sum.
+* {forward}`MeasureTheory.Measure.memLp_and_degenerate_uStatistic_kernel`: $`r` is square integrable
+  and degenerate.
+* {forward}`MeasureTheory.Measure.hajekProjection_uStatistic_sub_integral_ae_eq`: for
+  $`n \ge m + 1`, $`\frac{m + 1}{n} \sum_i g(x_i)` is the Hájek projection
+  {name}`TauCeti.hajekProjection` of $`U_n - \theta`, almost everywhere; here $`h` need only be
+  integrable.
+* {forward}`MeasureTheory.Measure.exists_integral_sq_uStatistic_sub_sub_mul_sum_integral_finCons_le`:
+  the second moment of the remainder is at most $`C/n^2` for $`n \ge 2 (m + 1)`.
+* {forward}`MeasureTheory.Measure.tendsto_integral_sq_sqrt_mul_uStatistic_sub_sub_mul_sum_integral_finCons`:
+  $`\sqrt{n} \left(U_n - \theta - \frac{m + 1}{n} \sum_i g(x_i)\right) \to 0` in $`L^2`.
 
-That the remainder is the U-statistic of `r`, and square integrable for every `n`, is
-`TauCeti.uStatistic_sub_sub_mul_sum_eq_uStatistic` and
-`TauCeti.memLp_uStatistic_sub_sub_mul_sum`.
+That the remainder is the U-statistic of $`r`, and square integrable for every $`n`, is
+{name}`TauCeti.uStatistic_sub_sub_mul_sum_eq_uStatistic` and
+{name}`TauCeti.memLp_uStatistic_sub_sub_mul_sum`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §12.1,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §12.1,
   Theorem 12.3, p. 162.
-* W. Hoeffding, *A class of statistics with asymptotically normal distribution*, Ann. Math.
+* W. Hoeffding, _A class of statistics with asymptotically normal distribution_, Ann. Math.
   Statist. 19 (1948), 293–325.
 
-The proofs are adapted from B. Braams, `lean-CKSD` (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Asymptotics/UStatistics/Projection.lean`.
+The proofs are adapted from B. Braams, [bjbraams/lean-CKSD](https://github.com/bjbraams/lean-CKSD)
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Asymptotics/UStatistics/Projection.lean.
 -/
 
 public section
@@ -77,10 +82,11 @@ variable {E : Type*} [MeasurableSpace E]
 
 /-! ### Orthogonality of the terms of a degenerate kernel -/
 
-/-- Terms `r(x ∘ f)` and `r(x ∘ f')` of a degenerate kernel `r` (all of whose one-coordinate
-partial integrals vanish almost everywhere) are orthogonal under `Pⁿ` when `f` is injective and
-at most one coordinate of `f'` takes a value in the range of `f`. No integrability of `r` is
-assumed: if the product is not integrable, its Bochner integral is `0` by definition. -/
+/-- Terms $`r(x \circ f)` and $`r(x \circ f')` of a degenerate kernel {lean}`r` (all of whose
+one-coordinate partial integrals vanish almost everywhere) are orthogonal under $`P^n` when
+{lean}`f` is injective and at most one coordinate of {lean}`f'` takes a value in the range of
+{lean}`f`. No integrability of {lean}`r` is assumed: if the product is not integrable, its Bochner
+integral is $`0` by definition. -/
 theorem integral_comp_mul_comp_eq_zero_of_degenerate
     (P : Measure E) [IsProbabilityMeasure P] {m n : ℕ} (r : (Fin (m + 1) → E) → ℝ)
     (hdeg : ∀ j₀ : Fin (m + 1), ∀ᵐ a ∂P,
@@ -127,9 +133,10 @@ theorem integral_comp_mul_comp_eq_zero_of_degenerate
   funext j'
   exact MeasurableEquiv.piCongrLeft_apply_apply (β := fun _ ↦ E) τ z j'
 
-/-- The kernel `r(z) = h(z) - θ - ∑ⱼ g(zⱼ)` of a symmetric square-integrable kernel `h`, with
-`θ = ∫ h` and `g(a) = ∫ h(a, y) dPᵐ(y) - θ`, is square integrable and degenerate: integrating out
-all coordinates but any one gives `0` almost everywhere. -/
+/-- The kernel $`r(z) = h(z) - \theta - \sum_j g(z_j)` of a symmetric square-integrable kernel
+{lean}`h`, with $`\theta = \int h` and $`g(a) = \int h(a, y) \, dP^m(y) - \theta`, is square
+integrable and degenerate: integrating out all coordinates but any one gives $`0` almost everywhere.
+-/
 theorem memLp_and_degenerate_uStatistic_kernel (P : Measure E)
     [IsProbabilityMeasure P] {m : ℕ} (h : (Fin (m + 1) → E) → ℝ)
     (hsym : ∀ (σ : Equiv.Perm (Fin (m + 1))) x, h (x ∘ σ) = h x)
@@ -175,10 +182,10 @@ theorem memLp_and_degenerate_uStatistic_kernel (P : Measure E)
 
 /-! ### The Hájek projection -/
 
-/-- For a symmetric kernel `h` of order `m + 1`, an embedding `f` and a point `a` at which the
-partial integral `∫ h(a, y) dPᵐ(y)` exists, integrate `h(x ∘ f)` over the sample with the `i`-th
-observation fixed to `a`. This gives `∫ h`, corrected by `∫ h(a, y) dPᵐ(y) - ∫ h` when `i` is in
-the range of `f`. -/
+/-- For a symmetric kernel {lean}`h` of order $`m + 1`, an embedding {lean}`f` and a point {lean}`a`
+at which the partial integral $`\int h(a, y) \, dP^m(y)` exists, integrate $`h(x \circ f)` over the
+sample with the {lean}`i`-th observation fixed to {lean}`a`. This gives $`\int h`, corrected by
+$`\int h(a, y) \, dP^m(y) - \int h` when {lean}`i` is in the range of {lean}`f`. -/
 private theorem integrable_and_integral_comp_update_embedding (P : Measure E)
     [IsProbabilityMeasure P] {m n : ℕ} {h : (Fin (m + 1) → E) → ℝ}
     (hsym : ∀ (σ : Equiv.Perm (Fin (m + 1))) x, h (x ∘ σ) = h x)
@@ -211,9 +218,10 @@ private theorem integrable_and_integral_comp_update_embedding (P : Measure E)
     simp only [hpt, hi', ite_false, sum_const_zero, add_zero]
     exact ⟨hmp.integrable_comp_of_integrable hh, hmp.hasLaw.integral_comp hh.aestronglyMeasurable⟩
 
-/-- **The Hájek projection of a U-statistic.** For a symmetric integrable kernel `h` of order
-`m + 1`, with mean `θ`, and a sample of size `n ≥ m + 1` from `P`, the Hájek projection of
-`Uₙ - θ` is `((m + 1)/n) ∑ᵢ (∫ h(xᵢ, y) dPᵐ(y) - θ)`, almost everywhere. -/
+/-- *The Hájek projection of a U-statistic.* For a symmetric integrable kernel {lean}`h` of order
+$`m + 1`, with mean $`\theta`, and a sample of size $`n \ge m + 1` from {lean}`P`, the Hájek
+projection of $`U_n - \theta` is
+$`\frac{m + 1}{n} \sum_i \left(\int h(x_i, y) \, dP^m(y) - \theta\right)`, almost everywhere. -/
 theorem hajekProjection_uStatistic_sub_integral_ae_eq (P : Measure E)
     [IsProbabilityMeasure P] {m n : ℕ} (hmn : m + 1 ≤ n) {h : (Fin (m + 1) → E) → ℝ}
     (hsym : ∀ (σ : Equiv.Perm (Fin (m + 1))) x, h (x ∘ σ) = h x)
@@ -258,8 +266,9 @@ theorem hajekProjection_uStatistic_sub_integral_ae_eq (P : Measure E)
 
 /-! ### The second moment of the remainder -/
 
-/-- A product of two terms of a degenerate kernel `r` over injections `f`, `f'` has integral at
-most `∫ r²`, and `0` unless `f'` takes two distinct values in the range of `f`. -/
+/-- A product of two terms of a degenerate kernel {lean}`r` over injections {lean}`f`, {lean}`f'`
+has integral at most $`\int r^2`, and $`0` unless {lean}`f'` takes two distinct values in the range
+of {lean}`f`. -/
 theorem integral_comp_mul_comp_le_of_degenerate
     (P : Measure E) [IsProbabilityMeasure P] {m n : ℕ} (r : (Fin (m + 1) → E) → ℝ)
     (hr : MemLp r 2 (Measure.pi fun _ ↦ P))
@@ -293,7 +302,7 @@ theorem integral_comp_mul_comp_le_of_degenerate
     exact hb ⟨a, b, hab, ha, hb'⟩
 
 /-- The second moment of a sum of degenerate kernel terms over the injections: only the pairs of
-injections sharing at least two indices contribute, each at most `∫ r²`. -/
+injections sharing at least two indices contribute, each at most $`\int r^2`. -/
 theorem integral_sq_sum_comp_le_of_degenerate (P : Measure E)
     [IsProbabilityMeasure P] {m n : ℕ} (r : (Fin (m + 1) → E) → ℝ)
     (hr : MemLp r 2 (Measure.pi fun _ ↦ P))
@@ -344,10 +353,11 @@ theorem integral_sq_sum_comp_le_of_degenerate (P : Measure E)
         push_cast
         ring
 
-/-- **Second moment of the Hájek remainder.** For a symmetric square-integrable kernel `h` of
-order `m + 1` under `P`, with mean `θ` and first projection `g(a) = ∫ h(a, y) dPᵐ(y) - θ`, the
-remainder `Uₙ - θ - ((m + 1)/n) ∑ᵢ g(xᵢ)` has second moment at most `C / n²` under `Pⁿ` for
-`n ≥ 2 (m + 1)`. -/
+/-- *Second moment of the Hájek remainder.* For a symmetric square-integrable kernel {lean}`h` of
+order $`m + 1` under {lean}`P`, with mean $`\theta` and first projection
+$`g(a) = \int h(a, y) \, dP^m(y) - \theta`, the remainder
+$`U_n - \theta - \frac{m + 1}{n} \sum_i g(x_i)` has second moment at most $`C / n^2` under $`P^n`
+for $`n \ge 2 (m + 1)`. -/
 theorem exists_integral_sq_uStatistic_sub_sub_mul_sum_integral_finCons_le
     (P : Measure E) [IsProbabilityMeasure P] {m : ℕ} (h : (Fin (m + 1) → E) → ℝ)
     (hsym : ∀ (σ : Equiv.Perm (Fin (m + 1))) x, h (x ∘ σ) = h x)
@@ -401,9 +411,10 @@ theorem exists_integral_sq_uStatistic_sub_sub_mul_sum_integral_finCons_le
     _ = _ := by
         field_simp
 
-/-- **The remainder of the Hájek projection tends to `0` in `L²`**: for a symmetric
-square-integrable kernel `h` of order `m + 1`, with mean `θ` and first projection
-`g(a) = ∫ h(a, y) dPᵐ(y) - θ`, `√n (Uₙ - θ - ((m + 1)/n) ∑ᵢ g(xᵢ)) → 0` in `L²(Pⁿ)`. -/
+/-- *The remainder of the Hájek projection tends to $`0` in $`L^2`*: for a symmetric
+square-integrable kernel {lean}`h` of order $`m + 1`, with mean $`\theta` and first projection
+$`g(a) = \int h(a, y) \, dP^m(y) - \theta`,
+$`\sqrt{n} \left(U_n - \theta - \frac{m + 1}{n} \sum_i g(x_i)\right) \to 0` in $`L^2(P^n)`. -/
 theorem tendsto_integral_sq_sqrt_mul_uStatistic_sub_sub_mul_sum_integral_finCons
     (P : Measure E) [IsProbabilityMeasure P] {m : ℕ} (h : (Fin (m + 1) → E) → ℝ)
     (hsym : ∀ (σ : Equiv.Perm (Fin (m + 1))) x, h (x ∘ σ) = h x)

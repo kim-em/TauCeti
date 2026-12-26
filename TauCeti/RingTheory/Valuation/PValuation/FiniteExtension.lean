@@ -13,37 +13,43 @@ import TauCeti.RingTheory.Valuation.PrincipalMaximalIdeal
 import TauCeti.RingTheory.Valuation.QuotientCard
 import TauCeti.RingTheory.Valuation.Ramification.FundamentalInequality
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # p-valuations in finite extensions
 
-Let `V` be a p-valuation of p-rank `d` on a field `K`, let `L / K` be a finite extension, and let
-`W` be a valuation subring of `L` prolonging `V`. Then `W` is again a p-valuation, of p-rank
-`d · n` for some `1 ≤ n ≤ [L : K]`. No henselian or discreteness hypothesis is needed.
+Let $`V` be a p-valuation of p-rank $`d` on a field $`K`, let $`L / K` be a finite extension, and
+let $`W` be a valuation subring of $`L` prolonging $`V`. Then $`W` is again a p-valuation, of p-rank
+$`d \cdot n` for some $`1 \le n \le [L : K]`. No henselian or discreteness hypothesis is needed.
 
-In Prestel–Roquette's notation `n = i · r`, where `r = [k_L : k_K]` is the residue degree and `i` is
-the number of values of `W` in `[|ϖ|, 1)` for a prime element `ϖ` of `V`, Prestel–Roquette's initial
-index `i[Γ_L : Γ_K]`. The values in `[|ϖ|, 1)` lie in distinct cosets of the value group of `K`
-(`Valuation.ncard_range_inter_Ico_le_ramificationIdx`), so `i ≤ [Γ_L : Γ_K]`, and the fundamental
-inequality `[Γ_L : Γ_K] · r ≤ [L : K]` bounds `i · r`. The formula `d_L = i · r · d_K` itself is
-`Valuation.natCard_quotient_span_singleton_eq_natCard_comap_pow`.
+In Prestel–Roquette's notation $`n = i \cdot r`, where $`r = [k_L : k_K]` is the residue degree and
+$`i` is the number of values of $`W` in $`[|\varpi|, 1)` for a prime element $`\varpi` of $`V`,
+Prestel–Roquette's initial index $`i[\Gamma_L : \Gamma_K]`. The values in $`[|\varpi|, 1)` lie in
+distinct cosets of the value group of $`K`
+({name}`Valuation.ncard_range_inter_Ico_le_ramificationIdx`), so $`i \le [\Gamma_L : \Gamma_K]`, and
+the fundamental inequality $`[\Gamma_L : \Gamma_K] \cdot r \le [L : K]` bounds $`i \cdot r`. The
+formula $`d_L = i \cdot r \cdot d_K` itself is
+{name}`Valuation.natCard_quotient_span_singleton_eq_natCard_comap_pow`.
 
-In particular `W` has the same p-rank `d` as `V` when `i = r = 1`. This holds if
-`[Γ_L : Γ_K] = [L : K]`, which forces `r = 1` by the fundamental inequality, and every value of `W`
-in `[|p|, 1)` is the value of an element of `K`, which forces `i = 1` since `|p| ≤ |ϖ|`.
+In particular $`W` has the same p-rank $`d` as $`V` when $`i = r = 1`. This holds if
+$`[\Gamma_L : \Gamma_K] = [L : K]`, which forces $`r = 1` by the fundamental inequality, and every
+value of $`W` in $`[|p|, 1)` is the value of an element of $`K`, which forces $`i = 1` since
+$`|p| \le |\varpi|`.
 
 ## Main results
 
-* `TauCeti.IsPValuation.exists_isPValuation_mul_of_comap_eq`: a prolongation of a p-valuation of
-  p-rank `d` to a finite extension `L / K` is a p-valuation of p-rank `d · n` for some
-  `0 < n ≤ [L : K]`.
-* `TauCeti.IsPValuation.of_comap_eq_of_ramificationIdx_eq_finrank`: if `[Γ_L : Γ_K] = [L : K]`
-  and every value of `W` in `[|p|, 1)` is the value of an element of `K`, then `W` is a
-  p-valuation of the same p-rank `d`.
+* {forward}`TauCeti.IsPValuation.exists_isPValuation_mul_of_comap_eq`: a prolongation of a
+  p-valuation of p-rank $`d` to a finite extension $`L / K` is a p-valuation of p-rank $`d \cdot n`
+  for some $`0 < n \le [L : K]`.
+* {forward}`TauCeti.IsPValuation.of_comap_eq_of_ramificationIdx_eq_finrank`: if
+  $`[\Gamma_L : \Gamma_K] = [L : K]` and every value of $`W` in $`[|p|, 1)` is the value of an
+  element of $`K`, then $`W` is a p-valuation of the same p-rank $`d`.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, Lemma 2.7.
 -/
 
@@ -56,10 +62,11 @@ namespace TauCeti.IsPValuation
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {p d : ℕ} {V : ValuationSubring K}
   {W : ValuationSubring L}
 
-/-- The common core of the results below. For a prolongation `W` of a p-valuation `V` of p-rank `d`
-to a finite extension `L / K`, there is `ϖ ∈ K` whose value is the greatest value of `K` strictly
-below `1`, and `W` is a p-valuation of p-rank `d * (i * r)`, where `i` is the number of values of
-`W` in `[|ϖ|, 1)` and `r > 0` satisfies `[Γ_L : Γ_K] · r ≤ [L : K]` (`r` is the residue degree). -/
+/-- The common core of the results below. For a prolongation {lean}`W` of a p-valuation {lean}`V` of
+p-rank {lean}`d` to a finite extension $`L / K`, there is $`\varpi \in K` whose value is the
+greatest value of {lean}`K` strictly below $`1`, and {lean}`W` is a p-valuation of p-rank
+$`d \cdot (i \cdot r)`, where $`i` is the number of values of {lean}`W` in $`[|\varpi|, 1)` and
+$`r > 0` satisfies $`[\Gamma_L : \Gamma_K] \cdot r \le [L : K]` ($`r` is the residue degree). -/
 private theorem exists_isPValuation_mul_ncard_mul (h : IsPValuation p d V) [FiniteDimensional K L]
     (hW : W.comap (algebraMap K L) = V) :
     ∃ ϖ : K, ϖ ≠ 0 ∧ W.valuation (algebraMap K L ϖ) < 1 ∧
@@ -112,10 +119,10 @@ private theorem exists_isPValuation_mul_ncard_mul (h : IsPValuation p d V) [Fini
       Nat.mul_pos h.rank_pos (Nat.mul_pos hi hr), by rw [hcard, h.card_quotient, ← pow_mul]⟩
   rwa [ValuationSubring.valuationSubring_valuation] at hW'
 
-/-- **p-valuations in finite extensions** (Prestel–Roquette, Lemma 2.7). If `V` is a p-valuation of
-p-rank `d` on `K`, `L / K` is a finite extension, and `W` is a valuation subring of `L` with
-`W.comap (algebraMap K L) = V`, then `W` is a p-valuation of p-rank `d * n` for some natural number
-`n` with `0 < n ≤ [L : K]`. -/
+/-- *p-valuations in finite extensions* (Prestel–Roquette, Lemma 2.7). If {lean}`V` is a p-valuation
+of p-rank {lean}`d` on {lean}`K`, $`L / K` is a finite extension, and {lean}`W` is a valuation
+subring of {lean}`L` with {lean}`W.comap (algebraMap K L) = V`, then {lean}`W` is a p-valuation of
+p-rank $`d \cdot n` for some natural number $`n` with $`0 < n \le [L : K]`. -/
 theorem exists_isPValuation_mul_of_comap_eq (h : IsPValuation p d V) [FiniteDimensional K L]
     (hW : W.comap (algebraMap K L) = V) :
     ∃ n, 0 < n ∧ n ≤ finrank K L ∧ IsPValuation p (d * n) W := by
@@ -125,10 +132,11 @@ theorem exists_isPValuation_mul_of_comap_eq (h : IsPValuation p d V) [FiniteDime
     (Nat.mul_le_mul_right r (Valuation.ncard_range_inter_Ico_le_ramificationIdx hϖ0 hgap)).trans
       hle, hW'⟩
 
-/-- **Extensions of the same p-rank.** Let `V` be a p-valuation of p-rank `d` on `K`, `L / K` a
-finite extension, and `W` a valuation subring of `L` with `W.comap (algebraMap K L) = V`. If the
-value group of `K` has index `[L : K]` in that of `W`, and every value of `W` in `[|p|, 1)` is the
-value of an element of `K`, then `W` is a p-valuation of the same p-rank `d`. -/
+/-- *Extensions of the same p-rank.* Let {lean}`V` be a p-valuation of p-rank {lean}`d` on
+{lean}`K`, $`L / K` a finite extension, and {lean}`W` a valuation subring of {lean}`L` with
+{lean}`W.comap (algebraMap K L) = V`. If the value group of {lean}`K` has index $`[L : K]` in that
+of {lean}`W`, and every value of {lean}`W` in $`[|p|, 1)` is the value of an element of {lean}`K`,
+then {lean}`W` is a p-valuation of the same p-rank {lean}`d`. -/
 theorem of_comap_eq_of_ramificationIdx_eq_finrank (h : IsPValuation p d V)
     [FiniteDimensional K L] (hW : W.comap (algebraMap K L) = V)
     (hram : W.valuation.ramificationIdx K = finrank K L)

@@ -9,34 +9,38 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.RingTheory.Valuation.PValuation.PadicallyClosed
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.RingTheory.Valuation.PValuation.SameRank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of p-adic closures
 
-A *p-adic closure* of a p-valued field `(K, V)` of p-rank `d` is an algebraic extension `(M, W)`
-of valued fields, `W.comap (algebraMap K M) = V`, that is p-adically closed of the same p-rank
-`d`. Every p-valued field has one, inside any algebraically closed extension `Ω` of `K`.
+A _p-adic closure_ of a p-valued field $`(K, V)` of p-rank $`d` is an algebraic extension $`(M, W)`
+of valued fields, $`W` restricts to $`V`, i.e. {name}`Valuation.comap` of $`W` along
+{name}`algebraMap` from $`K` to $`M` is $`V`, that is p-adically closed of the same p-rank $`d`.
+Every p-valued field has one, inside any algebraically closed extension $`\Omega` of $`K`.
 
-The proof is by Zorn's lemma. Consider the pairs `(M, W)` of an intermediate field `M` of `Ω / K`,
-algebraic over `K`, and a p-valuation `W` of p-rank `d` on `M` prolonging `V`, ordered by
-prolongation. A nonempty chain has an upper bound: the union of its fields, with the union of its
-valuation rings, which is a p-valuation of p-rank `d` because every element of it is congruent
-modulo `p` to an element of the valuation ring of any fixed member of the chain
-(`TauCeti.IsPValuation.exists_eq_algebraMap_add_pow_mul_of_comap_eq` and its converse
-`TauCeti.IsPValuation.of_comap_eq_of_forall_exists_eq_algebraMap_add_mul`). A maximal pair is
-p-adically closed: an algebraic extension `L` of `M` embeds into `Ω` over `M` since `Ω` is
-algebraically closed, and a p-valuation of p-rank `d` on `L` prolonging `W` transports to the
-image of `L`, which by maximality is `M` itself.
+The proof is by Zorn's lemma. Consider the pairs $`(M, W)` of an intermediate field $`M` of
+$`\Omega / K`, algebraic over $`K`, and a p-valuation $`W` of p-rank $`d` on $`M` prolonging $`V`,
+ordered by prolongation. A nonempty chain has an upper bound: the union of its fields, with the
+union of its valuation rings, which is a p-valuation of p-rank $`d` because every element of it is
+congruent modulo $`p` to an element of the valuation ring of any fixed member of the chain
+({name}`TauCeti.IsPValuation.exists_eq_algebraMap_add_pow_mul_of_comap_eq` and its converse
+{name}`TauCeti.IsPValuation.of_comap_eq_of_forall_exists_eq_algebraMap_add_mul`). A maximal pair is
+p-adically closed: an algebraic extension $`L` of $`M` embeds into $`\Omega` over $`M` since
+$`\Omega` is algebraically closed, and a p-valuation of p-rank $`d` on $`L` prolonging $`W`
+transports to the image of $`L`, which by maximality is $`M` itself.
 
 ## Main results
 
-* `TauCeti.IsPValuation.exists_isPadicallyClosed`: a p-valuation `V` of p-rank `d` on `K` has, in
-  every algebraically closed extension `Ω` of `K`, an intermediate field `M` algebraic over `K`
-  with a p-valuation prolonging `V` that is p-adically closed of p-rank `d`.
+* {forward}`TauCeti.IsPValuation.exists_isPadicallyClosed`: a p-valuation $`V` of p-rank $`d` on
+  $`K` has, in every algebraically closed extension $`\Omega` of $`K`, an intermediate field $`M`
+  algebraic over $`K` with a p-valuation prolonging $`V` that is p-adically closed of p-rank $`d`.
 
 ## References
 
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, §3 (p.33), where the existence of p-adic closures is derived from Zorn's lemma.
 -/
 
@@ -52,11 +56,11 @@ variable {K : Type u} [Field K] {Ω : Type v} [Field Ω] [Algebra K Ω] {p d : �
   {V : ValuationSubring K}
 
 variable (K Ω) in
-/-- An intermediate field of `Ω / K` together with a valuation subring of it. -/
+/-- An intermediate field of $`\Omega / K` together with a valuation subring of it. -/
 private abbrev Pair := Σ M : IntermediateField K Ω, ValuationSubring M
 
-/-- `y` prolongs `x`: the field of `x` lies in that of `y`, and the valuation subring of `y`
-pulls back to that of `x`. -/
+/-- {lean}`y` prolongs {lean}`x`: the field of {lean}`x` lies in that of {lean}`y`, and the
+valuation subring of {lean}`y` pulls back to that of {lean}`x`. -/
 private def Prolongs (x y : Pair K Ω) : Prop :=
   ∃ h : x.1 ≤ y.1, y.2.comap (inclusion h : x.1 →+* y.1) = x.2
 
@@ -72,7 +76,7 @@ private theorem Prolongs.trans {x y z : Pair K Ω} (hxy : Prolongs x y) (hyz : P
   ext
   simp
 
-/-- The valuation subring of a pair, as a subring of `Ω`. -/
+/-- The valuation subring of a pair, as a subring of {lean}`Ω`. -/
 private def toSubring (x : Pair K Ω) : Subring Ω :=
   x.2.toSubring.map (x.1.val : x.1 →+* Ω)
 
@@ -100,7 +104,7 @@ private theorem Prolongs.comap_algebraMap {x y : Pair K Ω} (h : Prolongs x y) :
   rw [← hc, ValuationSubring.comap_comap, AlgHom.comp_algebraMap]
 
 variable (p d V) in
-/-- A pair is an algebraic extension of `(K, V)` carrying a p-valuation of p-rank `d`. -/
+/-- A pair is an algebraic extension of $`(K, V)` carrying a p-valuation of p-rank {lean}`d`. -/
 private def IsAlgebraicPExtension (x : Pair K Ω) : Prop :=
   Algebra.IsAlgebraic K x.1 ∧ x.2.comap (algebraMap K x.1) = V ∧ IsPValuation p d x.2
 
@@ -151,8 +155,8 @@ private theorem prolongs_supPair
   obtain ⟨k, hik, hjk⟩ := ht i j
   exact hik.mem_iff.mpr (hjk.toSubring_le hj)
 
-/-- The union of a nonempty directed family of algebraic extensions of `(K, V)` carrying
-p-valuations of p-rank `d` is again one. -/
+/-- The union of a nonempty directed family of algebraic extensions of $`(K, V)` carrying
+p-valuations of p-rank {lean}`d` is again one. -/
 private theorem isAlgebraicPExtension_supPair
     {t : ι → Pair K Ω} (ht : Directed Prolongs t) [Nonempty ι]
     (hv : ∀ i, IsAlgebraicPExtension p d V (t i)) : IsAlgebraicPExtension p d V (supPair ht) := by
@@ -178,8 +182,8 @@ end Chain
 
 /-! ### Maximal pairs -/
 
-/-- A pair that no algebraic extension of `(K, V)` with a p-valuation of p-rank `d` properly
-prolongs is p-adically closed of p-rank `d`. -/
+/-- A pair that no algebraic extension of $`(K, V)` with a p-valuation of p-rank {lean}`d` properly
+prolongs is p-adically closed of p-rank {lean}`d`. -/
 private theorem isPadicallyClosed_of_forall_prolongs [IsAlgClosed Ω] {x : Pair K Ω}
     (hx : IsAlgebraicPExtension p d V x)
     (hmax : ∀ y, IsAlgebraicPExtension p d V y → Prolongs x y → y.1 ≤ x.1) :
@@ -206,10 +210,10 @@ private theorem isPadicallyClosed_of_forall_prolongs [IsAlgClosed Ω] {x : Pair 
   -- By maximality `φ(L) ⊆ M`, so `M → L` is onto.
   exact fun l ↦ ⟨⟨φ l, hL (φ.mem_fieldRange.mpr ⟨l, rfl⟩)⟩, φ.toRingHom.injective (hφ _)⟩
 
-/-- **Existence of p-adic closures** (Prestel–Roquette, §3). Let `V` be a p-valuation of p-rank
-`d` on `K`, and `Ω` an algebraically closed field containing `K`. Then some intermediate field `M`
-of `Ω / K`, algebraic over `K`, carries a valuation subring `W` prolonging `V` that is p-adically
-closed of p-rank `d`. -/
+/-- *Existence of p-adic closures* (Prestel–Roquette, §3). Let {lean}`V` be a p-valuation of p-rank
+{lean}`d` on {lean}`K`, and {lean}`Ω` an algebraically closed field containing {lean}`K`. Then some
+intermediate field $`M` of $`\Omega / K`, algebraic over {lean}`K`, carries a valuation subring $`W`
+prolonging {lean}`V` that is p-adically closed of p-rank {lean}`d`. -/
 theorem IsPValuation.exists_isPadicallyClosed (hV : IsPValuation p d V) (Ω : Type v) [Field Ω]
     [Algebra K Ω] [IsAlgClosed Ω] :
     ∃ (M : IntermediateField K Ω) (W : ValuationSubring M), Algebra.IsAlgebraic K M ∧

@@ -10,42 +10,47 @@ public import TauCeti.RingTheory.WittVector.Big.Basic
 import Mathlib.Algebra.Module.Torsion.Free
 import Mathlib.Algebra.MvPolynomial.Counit
 import Mathlib.RingTheory.MvPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big Witt Verschiebung
 
-For a truncation set `S` and a natural number `n`, the Verschiebung
-`V_n : W_{S/n}(R) → W_S(R)` moves the coordinate of index `e` to index `n * e` and puts zeros
-at the indices not divisible by `n`: `(V_n x)_{n e} = x_e`. It is additive, although it is not
-multiplicative, and on ghost components it is given by
-`w_m(V_n x) = n * w_{m/n}(x)` when `n ∣ m` and `w_m(V_n x) = 0` otherwise.
+For a truncation set $`S` and a natural number $`n`, the Verschiebung $`V_n : W_{S/n}(R) \to W_S(R)`
+moves the coordinate of index $`e` to index $`n \cdot e` and puts zeros at the indices not divisible
+by $`n`: $`(V_n x)_{n e} = x_e`. It is additive, although it is not multiplicative, and on ghost
+components it is given by $`w_m(V_n(x)) = n \cdot w_{m/n}(x)` when $`n \mid m` and $`w_m(V_n x) = 0`
+otherwise.
 
-Additivity is proved by comparing ghost components over an integral polynomial ring, where the
-ghost map is injective, and specialising along the coordinatewise map induced by
-`MvPolynomial.counit`; the ghost formula itself is the divisor-sum identity
-`TauCeti.BigWitt.ghostPolynomial_ite_dvd` of `TauCeti.RingTheory.WittVector.Big.Ghost`.
+Additivity is proved by comparing ghost components over an integral polynomial ring, where the ghost
+map is injective, and specialising along the coordinatewise map induced by
+{name}`MvPolynomial.counit`; the ghost formula itself is the divisor-sum identity
+{name}`TauCeti.BigWitt.ghostPolynomial_ite_dvd` of
+{module}`TauCeti.RingTheory.WittVector.Big.Ghost`.
 
 ## Main definitions
 
-* `TauCeti.BigWittVector.verschiebung n`: the additive Verschiebung
-  `W_{S/n}(R) →+ W_S(R)`.
+* {forward}`TauCeti.BigWittVector.verschiebung` $`n`: the additive Verschiebung
+  from $`W_{S/n}(R)` to $`W_S(R)`, an additive map.
 
 ## Main results
 
-* `TauCeti.BigWittVector.coeff_verschiebung`: the coordinates of `V_n x`.
-* `TauCeti.BigWittVector.ghostMap_verschiebung`: the ghost components of `V_n x`, with the
-  special cases `TauCeti.BigWittVector.ghostMap_verschiebung_mul` and
-  `TauCeti.BigWittVector.ghostMap_verschiebung_of_not_dvd`.
-* `TauCeti.BigWittVector.verschiebung_map` and `TauCeti.BigWittVector.restrict_verschiebung`:
-  the Verschiebung commutes with coefficient maps and with restriction.
-* `TauCeti.BigWittVector.verschiebung_one` and
-  `TauCeti.BigWittVector.verschiebung_verschiebung`: `V_1` is the identity and
-  `V_a V_b = V_{a b}`.
-* `TauCeti.BigWittVector.verschiebung_injective`: every Verschiebung is injective.
+* {forward}`TauCeti.BigWittVector.coeff_verschiebung`: the coordinates of $`V_n x`.
+* {forward}`TauCeti.BigWittVector.ghostMap_verschiebung`: the ghost components of $`V_n x`, with the
+  special cases {forward}`TauCeti.BigWittVector.ghostMap_verschiebung_mul` and
+  {forward}`TauCeti.BigWittVector.ghostMap_verschiebung_of_not_dvd`.
+* {forward}`TauCeti.BigWittVector.verschiebung_map` and
+  {forward}`TauCeti.BigWittVector.restrict_verschiebung`: the Verschiebung commutes with coefficient
+  maps and with restriction.
+* {forward}`TauCeti.BigWittVector.verschiebung_one` and
+  {forward}`TauCeti.BigWittVector.verschiebung_verschiebung`: $`V_1` is the identity and
+  $`V_a V_b = V_{a b}`.
+* {forward}`TauCeti.BigWittVector.verschiebung_injective`: every Verschiebung is injective.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), §1, Lemma 1.5.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), §1, Lemma 1.5.
 -/
 
 public section
@@ -97,8 +102,8 @@ private theorem verschiebungFun_add (n : ℕ) (x y : BigWittVector (S / n) R) :
     rw [hadd, mul_add]
   · rw [add_zero]
 
-/-- The big Witt Verschiebung `V_n : W_{S/n}(R) →+ W_S(R)`, given on coordinates by
-`(V_n x)_{n e} = x_e` and `(V_n x)_m = 0` when `n ∤ m`. -/
+/-- The big Witt Verschiebung $`V_n`, an additive map from $`W_{S/n}(R)` to $`W_S(R)`, given on
+coordinates by $`(V_n x)_{n e} = x_e` and $`(V_n x)_m = 0` when $`n \nmid m`. -/
 def verschiebung (n : ℕ) : BigWittVector (S / n) R →+ BigWittVector S R where
   toFun := verschiebungFun n
   map_zero' := ext fun m ↦ by simp [coeff_verschiebungFun]
@@ -109,7 +114,7 @@ theorem coeff_verschiebung (n : ℕ) (x : BigWittVector (S / n) R) (m : ℕ) :
     (verschiebung n x).coeff m = if n ∣ m then x.coeff (m / n) else 0 :=
   (rfl)
 
-/-- The Verschiebung moves the coordinate of index `e` to index `n * e`. -/
+/-- The Verschiebung moves the coordinate of index {lean}`e` to index $`n \cdot e`. -/
 @[simp]
 theorem coeff_verschiebung_mul (n : ℕ) (x : BigWittVector (S / n) R) (e : ℕ) :
     (verschiebung n x).coeff (n * e) = x.coeff e := by
@@ -119,20 +124,20 @@ theorem coeff_verschiebung_mul (n : ℕ) (x : BigWittVector (S / n) R) (e : ℕ)
   · rw [coeff_verschiebung, ite_eq_left (dvd_mul_right n e),
       Nat.mul_div_cancel_left e (Nat.pos_of_ne_zero hn)]
 
-/-- The coordinates of the Verschiebung at indices not divisible by `n` vanish. -/
+/-- The coordinates of the Verschiebung at indices not divisible by {lean}`n` vanish. -/
 @[simp]
 theorem coeff_verschiebung_of_not_dvd (n : ℕ) (x : BigWittVector (S / n) R) {m : ℕ}
     (h : ¬n ∣ m) : (verschiebung n x).coeff m = 0 := by
   rw [coeff_verschiebung, ite_eq_right h]
 
 /-- The ghost components of the Verschiebung:
-`w_m(V_n x) = n * w_{m/n}(x)` if `n ∣ m` and `w_m(V_n x) = 0` otherwise. -/
+$`w_m(V_n(x)) = n \cdot w_{m/n}(x)` if $`n \mid m` and $`w_m(V_n x) = 0` otherwise. -/
 theorem ghostMap_verschiebung (n : ℕ) (x : BigWittVector (S / n) R) (m : S) :
     ghostMap (verschiebung n x) m = if n ∣ m then n * ghostPolynomial (m / n) x.coeff else 0 := by
   rw [ghostMap_apply, funext (coeff_verschiebung n x), ghostPolynomial_ite_dvd]
 
-/-- The ghost components of the Verschiebung at multiples of `n`:
-`w_{n k}(V_n x) = n * w_k(x)`. -/
+/-- The ghost components of the Verschiebung at multiples of {lean}`n`:
+$`w_{n k}(V_n x) = n \cdot w_k(x)`. -/
 @[simp]
 theorem ghostMap_verschiebung_mul (n : ℕ) (x : BigWittVector (S / n) R) (k : S / n) :
     ghostMap (verschiebung n x) ⟨n * k, TruncationSet.mem_div.mp k.property⟩ =
@@ -141,7 +146,7 @@ theorem ghostMap_verschiebung_mul (n : ℕ) (x : BigWittVector (S / n) R) (k : S
   rw [ghostMap_verschiebung, ite_eq_left (dvd_mul_right n k), Nat.mul_div_cancel_left _ hn,
     ghostMap_apply]
 
-/-- The ghost components of the Verschiebung vanish at indices not divisible by `n`. -/
+/-- The ghost components of the Verschiebung vanish at indices not divisible by {lean}`n`. -/
 @[simp]
 theorem ghostMap_verschiebung_of_not_dvd (n : ℕ) (x : BigWittVector (S / n) R) {m : S}
     (h : ¬n ∣ m) : ghostMap (verschiebung n x) m = 0 := by
@@ -165,7 +170,7 @@ theorem restrict_verschiebung (n : ℕ) (h : T ≤ S) (x : BigWittVector (S / n)
     · rfl
   · rw [coeff_eq_zero_of_notMem _ m hm, coeff_eq_zero_of_notMem _ m hm]
 
-/-- The Verschiebung at index one is the identity, with its source presented as `S / 1`. -/
+/-- The Verschiebung at index one is the identity, with its source presented as $`S / 1`. -/
 @[simp]
 theorem verschiebung_one (x : BigWittVector (S / 1) R) :
     verschiebung 1 x = restrict (TruncationSet.div_one S).ge x := by
@@ -174,8 +179,8 @@ theorem verschiebung_one (x : BigWittVector (S / 1) R) :
   · rw [coeff_restrict_of_mem _ _ hm, coeff_verschiebung, ite_eq_left (one_dvd m), Nat.div_one]
   · rw [coeff_eq_zero_of_notMem _ m hm, coeff_eq_zero_of_notMem _ m hm]
 
-/-- Successive Verschiebung maps multiply their indices: `V_a V_b = V_{a b}`, with the source of
-`V_a V_b` presented as `S / a / b`. -/
+/-- Successive Verschiebung maps multiply their indices: $`V_a V_b = V_{a b}`, with the source of
+$`V_a V_b` presented as $`S / a / b`. -/
 theorem verschiebung_verschiebung (a b : ℕ) (x : BigWittVector (S / a / b) R) :
     verschiebung a (verschiebung b x) =
       verschiebung (a * b) (restrict (TruncationSet.div_div S a b).ge x) := by

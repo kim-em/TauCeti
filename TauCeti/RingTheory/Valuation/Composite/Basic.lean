@@ -8,42 +8,50 @@ module
 public import Mathlib.Order.Hom.Set
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composite valuation subrings
 
-Let `A` be a valuation subring of a field `K` with residue field `κ(A)`. For a valuation subring
-`U` of `κ(A)`, the elements of `A` whose residue lies in `U` form a valuation subring
-`A.comapResidue U` of `K`, the composite of `A` with `U`. It lies between the nonunits of `A` and
-`A`, and it is `A` exactly when `U = κ(A)`.
+Let $`A` be a valuation subring of a field $`K` with residue field $`\kappa(A)`. For a valuation
+subring $`U` of $`\kappa(A)`, the elements of $`A` whose residue lies in $`U` form a valuation
+subring {forward}`ValuationSubring.comapResidue` of $`K`, the composite of $`A` with $`U`. It
+lies between the nonunits of $`A` and $`A`, and it is $`A` exactly when $`U = \kappa(A)`.
 
-Every valuation subring of `K` contained in `A` arises this way from exactly one `U`: the
-valuation subrings of `K` contained in `A` are ordered like the valuation subrings of `κ(A)`.
-This is the counterpart, for valuation subrings below `A`, of
-`ValuationSubring.primeSpectrumOrderEquiv`, which describes those above `A` by the prime ideals
-of `A`.
+Every valuation subring of $`K` contained in $`A` arises this way from exactly one $`U`: the
+valuation subrings of $`K` contained in $`A` are ordered like the valuation subrings of
+$`\kappa(A)`. This is the counterpart, for valuation subrings below $`A`, of
+{name}`ValuationSubring.primeSpectrumOrderEquiv`, which describes those above $`A` by the prime
+ideals of $`A`.
 
 ## Main definitions and results
 
-* `ValuationSubring.comapResidue`: the composite of `A` with a valuation subring of `κ(A)`.
-* `ValuationSubring.residue_inv`: residues of `x` and `x⁻¹` in `κ(A)` are inverse.
-* `ValuationSubring.eq_of_le_of_surjective_residue`: a valuation subring `B ⊆ A` taking every
-  residue in `κ(A)` is `A`.
-* `ValuationSubring.mem_comapResidue_iff`: its elements are those of `A` with residue in `U`.
-* `ValuationSubring.nonunits_subset_comapResidue`, `ValuationSubring.comapResidue_le`: it lies
-  between the nonunits of `A` and `A`.
-* `ValuationSubring.coe_mem_nonunits_comapResidue_iff`: an element of `A` is a nonunit of the
-  composite exactly when its residue is a nonunit of `U`.
-* `ValuationSubring.algebraMap_residueField_mem_of_isTrivialOn`: if the composite contains a field
-  `k`, then `U` contains the residues of the elements of `k`.
-* `ValuationSubring.comapResidue_eq_self_iff`: it equals `A` exactly when `U = ⊤`.
-* `ValuationSubring.mapResidue`: the image in `κ(A)` of a valuation subring contained in `A`.
-* `ValuationSubring.residue_mem_mapResidue_iff`: a residue lies in that image exactly when the
-  element lies in the subring.
-* `ValuationSubring.comapResidue_mapResidue`: every valuation subring contained in `A` is the
-  composite of `A` with its image in `κ(A)`.
-* `ValuationSubring.comapResidueOrderIso`: the order isomorphism between valuation subrings of
-  `κ(A)` and valuation subrings of `K` contained in `A`, with inverse `mapResidue`.
+* {forward}`ValuationSubring.comapResidue`: the composite of $`A` with a valuation subring of
+  $`\kappa(A)`.
+* {forward}`ValuationSubring.residue_inv`: residues of $`x` and $`x^{-1}` in $`\kappa(A)` are
+  inverse.
+* {forward}`ValuationSubring.eq_of_le_of_surjective_residue`: a valuation subring $`B \subseteq A`
+  taking every residue in $`\kappa(A)` is $`A`.
+* {forward}`ValuationSubring.mem_comapResidue_iff`: its elements are those of $`A` with residue in
+  $`U`.
+* {forward}`ValuationSubring.nonunits_subset_comapResidue`,
+  {forward}`ValuationSubring.comapResidue_le`: it lies between the nonunits of $`A` and $`A`.
+* {forward}`ValuationSubring.coe_mem_nonunits_comapResidue_iff`: an element of $`A` is a nonunit of
+  the composite exactly when its residue is a nonunit of $`U`.
+* {forward}`ValuationSubring.algebraMap_residueField_mem_of_isTrivialOn`: if the composite contains
+  a field $`k`, then $`U` contains the residues of the elements of $`k`.
+* {forward}`ValuationSubring.comapResidue_eq_self_iff`: it equals $`A` exactly when $`U = \top`.
+* {forward}`ValuationSubring.mapResidue`: the image in $`\kappa(A)` of a valuation subring contained
+  in $`A`.
+* {forward}`ValuationSubring.residue_mem_mapResidue_iff`: a residue lies in that image exactly when
+  the element lies in the subring.
+* {forward}`ValuationSubring.comapResidue_mapResidue`: every valuation subring contained in $`A` is
+  the composite of $`A` with its image in $`\kappa(A)`.
+* {forward}`ValuationSubring.comapResidueOrderIso`: the order isomorphism between valuation subrings
+  of $`\kappa(A)` and valuation subrings of $`K` contained in $`A`, with inverse
+  {forward (full := ValuationSubring.mapResidue)}`mapResidue`.
 -/
 
 public section
@@ -54,7 +62,8 @@ namespace ValuationSubring
 
 variable {K : Type*} [Field K] (A : ValuationSubring K)
 
-/-- The elements of a valuation subring `A` whose residue in `κ(A)` lies in `U`, as a subring. -/
+/-- The elements of a valuation subring {lean}`A` whose residue in $`\kappa(A)` lies in {lean}`U`,
+as a subring. -/
 private def comapResidueSubring (U : ValuationSubring (ResidueField A)) : Subring K :=
   (U.toSubring.comap (residue A)).map A.subtype
 
@@ -67,7 +76,8 @@ private theorem mem_comapResidueSubring_iff {U : ValuationSubring (ResidueField 
   · rintro ⟨h, hU⟩
     exact ⟨⟨x, h⟩, hU, rfl⟩
 
-/-- The residue of `x⁻¹` is the inverse of the residue of `x` when both lie in `A`. -/
+/-- The residue of $`x^{-1}` is the inverse of the residue of {lean}`x` when both lie in {lean}`A`.
+-/
 theorem residue_inv {x : K} (hx : x ∈ A) (hx' : x⁻¹ ∈ A) :
     residue A ⟨x⁻¹, hx'⟩ = (residue A ⟨x, hx⟩)⁻¹ := by
   rcases eq_or_ne x 0 with rfl | h0
@@ -77,13 +87,14 @@ theorem residue_inv {x : K} (hx : x ∈ A) (hx' : x⁻¹ ∈ A) :
   congr 1
   exact Subtype.ext (inv_mul_cancel₀ h0)
 
-/-- A nonunit of `A` has residue `0` in `κ(A)`. -/
+/-- A nonunit of {lean}`A` has residue $`0` in $`\kappa(A)`. -/
 theorem residue_eq_zero_of_mem_nonunits {x : K} (h : x ∈ A.nonunits) :
     residue A ⟨x, nonunits_subset h⟩ = 0 :=
   (residue_eq_zero_iff _).mpr (coe_mem_nonunits_iff.mp h)
 
-/-- Let `B ⊆ A`. An element of `A` with the same residue in `κ(A)` as an element of `B` lies in
-`B`: their difference is a nonunit of `A`, hence of `B`. -/
+/-- Let $`B \subseteq A`. An element of {lean}`A` with the same residue in $`\kappa(A)` as an
+element of {lean}`B` lies in {lean}`B`: their difference is a nonunit of {lean}`A`, hence of
+{lean}`B`. -/
 theorem mem_of_le_of_residue_eq {B : ValuationSubring K} (hBA : B ≤ A) {x b : K} (hx : x ∈ A)
     (hb : b ∈ B) (h : residue A ⟨x, hx⟩ = residue A ⟨b, hBA hb⟩) : x ∈ B := by
   have hsub : x - b ∈ A.nonunits := by
@@ -92,15 +103,16 @@ theorem mem_of_le_of_residue_eq {B : ValuationSubring K} (hBA : B ≤ A) {x b : 
     exact coe_mem_nonunits_iff.mpr this
   simpa using B.add_mem _ _ (nonunits_subset (nonunits_le_nonunits.mpr hBA hsub)) hb
 
-/-- A valuation subring `B ⊆ A` whose elements take every residue in `κ(A)` is `A` itself. -/
+/-- A valuation subring $`B \subseteq A` whose elements take every residue in $`\kappa(A)` is
+{lean}`A` itself. -/
 theorem eq_of_le_of_surjective_residue {B : ValuationSubring K} (hBA : B ≤ A)
     (h : Function.Surjective ((residue A).comp (inclusion B A hBA))) : B = A := by
   refine le_antisymm hBA fun x hx ↦ ?_
   obtain ⟨b, hb⟩ := h (residue A ⟨x, hx⟩)
   exact A.mem_of_le_of_residue_eq hBA hx b.property hb.symm
 
-/-- The **composite** of a valuation subring `A` of `K` with a valuation subring `U` of its
-residue field: the elements of `A` whose residue lies in `U`. -/
+/-- The *composite* of a valuation subring {lean}`A` of {lean}`K` with a valuation subring {lean}`U`
+of its residue field: the elements of {lean}`A` whose residue lies in {lean}`U`. -/
 noncomputable def comapResidue (U : ValuationSubring (ResidueField A)) : ValuationSubring K :=
   ofSubring (comapResidueSubring A U) fun x ↦ by
     simp only [mem_comapResidueSubring_iff]
@@ -129,12 +141,12 @@ theorem coe_mem_comapResidue_iff {a : A} : (a : K) ∈ A.comapResidue U ↔ resi
 theorem comapResidue_le : A.comapResidue U ≤ A :=
   fun _ hx ↦ (mem_comapResidue_iff.mp hx).1
 
-/-- The composite contains every nonunit of `A`: their residues are `0`. -/
+/-- The composite contains every nonunit of {lean}`A`: their residues are $`0`. -/
 theorem nonunits_subset_comapResidue : (A.nonunits : Set K) ⊆ A.comapResidue U := fun x hx ↦
   mem_comapResidue_iff.mpr ⟨nonunits_subset hx, by simp [residue_eq_zero_of_mem_nonunits A hx]⟩
 
-/-- An element of `A` is a nonunit of the composite of `A` with `U` exactly when its residue is a
-nonunit of `U`. -/
+/-- An element of {lean}`A` is a nonunit of the composite of {lean}`A` with {lean}`U` exactly when
+its residue is a nonunit of {lean}`U`. -/
 @[simp]
 theorem coe_mem_nonunits_comapResidue_iff {a : A} :
     (a : K) ∈ (A.comapResidue U).nonunits ↔ residue A a ∈ U.nonunits := by
@@ -153,8 +165,8 @@ theorem coe_mem_nonunits_comapResidue_iff {a : A} :
     simp only [ha0, hres, false_or]
     exact not_congr ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨hinv, h⟩⟩
 
-/-- If the composite of `A` with `U` contains a field `k`, then `U` contains the residues of the
-elements of `k`. -/
+/-- If the composite of {lean}`A` with {lean}`U` contains a field {lean}`k`, then {lean}`U` contains
+the residues of the elements of {lean}`k`. -/
 theorem algebraMap_residueField_mem_of_isTrivialOn {k : Type*} [CommRing k] [Algebra k K]
     [A.valuation.IsTrivialOn k] [(A.comapResidue U).valuation.IsTrivialOn k] (c : k) :
     algebraMap k (ResidueField A) c ∈ U := by
@@ -186,8 +198,9 @@ theorem comapResidue_eq_self_iff : A.comapResidue U = A ↔ U = ⊤ :=
   comapResidue_injective.eq_iff' comapResidue_top
 
 variable (A) in
-/-- The image in `κ(A)` of a valuation subring `B` contained in `A`, as a valuation subring of
-`κ(A)`. Its composite with `A` is `B` again (`ValuationSubring.comapResidue_mapResidue`). -/
+/-- The image in $`\kappa(A)` of a valuation subring {lean}`B` contained in {lean}`A`, as a
+valuation subring of $`\kappa(A)`. Its composite with {lean}`A` is {lean}`B` again
+({forward}`ValuationSubring.comapResidue_mapResidue`). -/
 noncomputable def mapResidue {B : ValuationSubring K} (hBA : B ≤ A) :
     ValuationSubring (ResidueField A) :=
   ofSubring ((B.toSubring.comap A.subtype).map (residue A)) fun y ↦ by
@@ -197,13 +210,15 @@ noncomputable def mapResidue {B : ValuationSubring K} (hBA : B ≤ A) :
     · exact .inl ⟨a, h, rfl⟩
     · exact .inr ⟨⟨_, hBA h⟩, h, residue_inv A a.property (hBA h)⟩
 
-/-- The elements of the image of `B` in `κ(A)` are the residues of elements of `B`. -/
+/-- The elements of the image of {lean}`B` in $`\kappa(A)` are the residues of elements of
+{lean}`B`. -/
 theorem mem_mapResidue_iff {B : ValuationSubring K} {hBA : B ≤ A} {y : ResidueField A} :
     y ∈ A.mapResidue hBA ↔ ∃ (b : K) (hb : b ∈ B), residue A ⟨b, hBA hb⟩ = y := by
   simp only [mapResidue, mem_ofSubring, Subring.mem_map, Subring.mem_comap, mem_toSubring]
   exact ⟨fun ⟨a, ha, hy⟩ ↦ ⟨a, ha, hy⟩, fun ⟨b, hb, hy⟩ ↦ ⟨⟨b, hBA hb⟩, hb, hy⟩⟩
 
-/-- An element of `A` has its residue in the image of `B ⊆ A` exactly when it lies in `B`. -/
+/-- An element of {lean}`A` has its residue in the image of $`B \subseteq A` exactly when it lies in
+{lean}`B`. -/
 @[simp]
 theorem residue_mem_mapResidue_iff {B : ValuationSubring K} {hBA : B ≤ A} {a : A} :
     residue A a ∈ A.mapResidue hBA ↔ (a : K) ∈ B := by
@@ -211,8 +226,8 @@ theorem residue_mem_mapResidue_iff {B : ValuationSubring K} {hBA : B ≤ A} {a :
   obtain ⟨b, hb, hba⟩ := mem_mapResidue_iff.mp h
   exact A.mem_of_le_of_residue_eq hBA a.property hb hba.symm
 
-/-- Every valuation subring `B` contained in `A` is the composite of `A` with its image in
-`κ(A)`. -/
+/-- Every valuation subring {lean}`B` contained in {lean}`A` is the composite of {lean}`A` with its
+image in $`\kappa(A)`. -/
 @[simp]
 theorem comapResidue_mapResidue {B : ValuationSubring K} (hBA : B ≤ A) :
     A.comapResidue (A.mapResidue hBA) = B := by
@@ -222,28 +237,28 @@ theorem comapResidue_mapResidue {B : ValuationSubring K} (hBA : B ≤ A) :
     exact A.mem_of_le_of_residue_eq hBA hxA hb hbx.symm
   · exact mem_comapResidue_iff.mpr ⟨hBA hx, mem_mapResidue_iff.mpr ⟨x, hx, rfl⟩⟩
 
-/-- The image in `κ(A)` of the composite of `A` with `U` is `U`. -/
+/-- The image in $`\kappa(A)` of the composite of {lean}`A` with {lean}`U` is {lean}`U`. -/
 @[simp]
 theorem mapResidue_comapResidue (U : ValuationSubring (ResidueField A)) :
     A.mapResidue (comapResidue_le (U := U)) = U :=
   comapResidue_injective (comapResidue_mapResidue _)
 
-/-- The image of `A` itself in `κ(A)` is all of `κ(A)`. -/
+/-- The image of {lean}`A` itself in $`\kappa(A)` is all of $`\kappa(A)`. -/
 @[simp]
 theorem mapResidue_self : A.mapResidue le_rfl = ⊤ :=
   comapResidue_eq_self_iff.mp (comapResidue_mapResidue _)
 
-/-- Every valuation subring `B` contained in `A` is the composite of `A` with a valuation subring
-of `κ(A)`, namely the image of `B` in `κ(A)`. -/
+/-- Every valuation subring {lean}`B` contained in {lean}`A` is the composite of {lean}`A` with a
+valuation subring of $`\kappa(A)`, namely the image of {lean}`B` in $`\kappa(A)`. -/
 theorem exists_comapResidue_eq {B : ValuationSubring K} (hBA : B ≤ A) :
     ∃ U : ValuationSubring (ResidueField A), A.comapResidue U = B :=
   ⟨_, comapResidue_mapResidue hBA⟩
 
 variable (A) in
-/-- The valuation subrings of `K` contained in a valuation subring `A` correspond, preserving
-order, to the valuation subrings of the residue field `κ(A)`: a valuation subring `U` of `κ(A)`
-goes to the composite `A.comapResidue U`, and a valuation subring `B ⊆ A` to its image
-`A.mapResidue _` in `κ(A)`. -/
+/-- The valuation subrings of {lean}`K` contained in a valuation subring {lean}`A` correspond,
+preserving order, to the valuation subrings of the residue field $`\kappa(A)`: a valuation subring
+$`U` of $`\kappa(A)` goes to the composite {name}`comapResidue` of $`A` with $`U`, and a
+valuation subring $`B \subseteq A` to its image {lean}`A.mapResidue _` in $`\kappa(A)`. -/
 noncomputable def comapResidueOrderIso : ValuationSubring (ResidueField A) ≃o Set.Iic A where
   toFun U := ⟨A.comapResidue U, comapResidue_le⟩
   invFun B := A.mapResidue B.property

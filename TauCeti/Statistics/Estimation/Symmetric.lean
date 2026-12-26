@@ -11,45 +11,53 @@ public import TauCeti.Statistics.Samples.UStatistic
 import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric UMVU estimators and U-statistics
 
-Let `C` be a set of probability laws on `X` that is closed under binary mixtures and for which the
-identity statistic is complete, and consider the nonparametric `n`-sample model
-`{Pⁿ | P ∈ C}`. In this model every square-integrable unbiased estimator that is a symmetric
-function of the observations is a uniformly minimum variance unbiased (UMVU) estimator. In
-particular, a square-integrable U-statistic `uStatistic m n h` with `m ≤ n` is the UMVU estimator
-of `P ↦ ∫ h dPᵐ`. For instance, for real observations the U-statistic with kernel `x₁` (the sample
-mean) is the UMVU estimator of the mean in such a model whose laws have finite second moments, and
-the U-statistic with kernel `(x₁ - x₂)² / 2` (which is the sample variance with divisor `n - 1`)
-is the UMVU estimator of the variance in such a model whose laws have finite fourth moments; these
-moment conditions are what make the estimators square-integrable under every `Pⁿ`. This file
-does not prove these identifications of the U-statistics with the sample mean and variance.
+Let $`C` be a set of probability laws on $`X` that is closed under binary mixtures and for which the
+identity statistic is complete, and consider the nonparametric $`n`-sample model
+$`\{P^n \mid P \in C\}`. In this model every square-integrable unbiased estimator that is a
+symmetric function of the observations is a uniformly minimum variance unbiased (UMVU) estimator. In
+particular, a square-integrable U-statistic {forward_lean (ns := TauCeti)}`uStatistic m n h` with
+$`m \le n` is the UMVU estimator of $`P \mapsto \int h \, dP^m`. For instance, for real observations
+the U-statistic with kernel $`x_1` (the sample mean) is the UMVU estimator of the mean in such a
+model whose laws have finite second moments, and the U-statistic with kernel $`(x_1 - x_2)^2 / 2`
+(which is the sample variance with divisor $`n - 1`) is the UMVU estimator of the variance in such a
+model whose laws have finite fourth moments; these moment conditions are what make the estimators
+square-integrable under every $`P^n`. This file does not prove these identifications of the
+U-statistics with the sample mean and variance.
 
 ## Main results
 
-* `TauCeti.integral_mul_eq_zero_of_isCompleteStatistic_of_convex`: a symmetric function of the
-  observations is orthogonal in `L²(Pⁿ)` to every function of mean `0` under all `Pⁿ`, `P ∈ C`.
-* `TauCeti.isMinimumVarianceUnbiasedEstimator_pi_of_isCompleteStatistic_of_convex`: a symmetric
-  square-integrable unbiased estimator is UMVU.
-* `TauCeti.isMinimumVarianceUnbiasedEstimator_uStatistic`: a square-integrable U-statistic is the
-  UMVU estimator of `P ↦ ∫ h dPᵐ`.
+* {forward}`TauCeti.integral_mul_eq_zero_of_isCompleteStatistic_of_convex`: a symmetric function of
+  the observations is orthogonal in $`L^2(P^n)` to every function of mean $`0` under all $`P^n`,
+  $`P \in C`.
+* {forward}`TauCeti.isMinimumVarianceUnbiasedEstimator_pi_of_isCompleteStatistic_of_convex`: a
+  symmetric square-integrable unbiased estimator is UMVU.
+* {forward}`TauCeti.isMinimumVarianceUnbiasedEstimator_uStatistic`: a square-integrable U-statistic
+  is the UMVU estimator of $`P \mapsto \int h \, dP^m`.
 
 ## Implementation notes
 
 The UMVU property is proved through the covariance characterization
-`TauCeti.isMinimumVarianceUnbiasedEstimator_iff_covariance_eq_zero`. Let `W` be symmetric and let
-`U` be a square-integrable unbiased estimator of `0`. Since `Pⁿ` is invariant under permuting the
-observations and `W` is symmetric, `∫ W · (U ∘ σ) dPⁿ = ∫ W · U dPⁿ` for every permutation `σ`, so
-`∫ W · U dPⁿ` equals `∫ W · Ū dPⁿ` for the average `Ū` of the `U ∘ σ` over all permutations. The
-average `Ū` is symmetric with mean `0` under every `Pⁿ`, so it vanishes `Pⁿ`-almost everywhere by
-the completeness of symmetric statistics, `TauCeti.ae_eq_zero_pi_of_isCompleteStatistic_of_convex`.
-Hence `W` and `U` are uncorrelated.
+{name}`TauCeti.isMinimumVarianceUnbiasedEstimator_iff_covariance_eq_zero`. Let $`W` be symmetric and
+let $`U` be a square-integrable unbiased estimator of $`0`. Since $`P^n` is invariant under
+permuting the observations and $`W` is symmetric,
+$`\int W \cdot (U \circ \sigma) \, dP^n = \int W \cdot U \, dP^n` for every permutation $`\sigma`,
+so $`\int W \cdot U \, dP^n` equals $`\int W \cdot \bar{U} \, dP^n` for the average
+{forward_lean}`Ū` of the $`U \circ \sigma` over all permutations. The average {forward_lean}`Ū` is
+symmetric with mean $`0` under every $`P^n`, so it vanishes $`P^n`-almost everywhere by the
+completeness of symmetric statistics,
+{name}`TauCeti.ae_eq_zero_pi_of_isCompleteStatistic_of_convex`. Hence $`W` and $`U` are
+uncorrelated.
 
 ## References
 
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Theorem 3.2.7.
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Theorem 3.2.7.
 -/
 
 public section
@@ -62,11 +70,12 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {C : Set (ProbabilityMeasure X)} {n : ℕ}
 
-/-- **Orthogonality to estimators of zero.** Let `C` be a set of probability laws on `X` that is
-closed under binary mixtures and for which the identity statistic is complete. Let `W` be a
-symmetric function of `n` observations and `U` a measurable function that is integrable with
-mean `0` under every `Qⁿ`, `Q ∈ C`. Then `∫ W · U dPⁿ = 0` for every `P ∈ C` under which `W · U`
-is integrable, for instance when `W` and `U` are square-integrable. -/
+/-- *Orthogonality to estimators of zero.* Let {lean}`C` be a set of probability laws on {lean}`X`
+that is closed under binary mixtures and for which the identity statistic is complete. Let {lean}`W`
+be a symmetric function of {lean}`n` observations and {lean}`U` a measurable function that is
+integrable with mean $`0` under every $`Q^n`, $`Q \in C`. Then $`\int W \cdot U \, dP^n = 0` for
+every $`P \in C` under which $`W \cdot U` is integrable, for instance when {lean}`W` and {lean}`U`
+are square-integrable. -/
 theorem integral_mul_eq_zero_of_isCompleteStatistic_of_convex
     (hc : IsCompleteStatistic (fun P : C ↦ ((P : ProbabilityMeasure X) : Measure X)) id)
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →
@@ -119,11 +128,11 @@ theorem integral_mul_eq_zero_of_isCompleteStatistic_of_convex
         simp_rw [hUbar, Finset.mul_expect, integral_expect fun σ _ ↦ hint σ]
     _ = 0 := integral_eq_zero_of_ae (hUbar0.mono fun x hx ↦ by simp [hx])
 
-/-- **Symmetric unbiased estimators are UMVU.** Let `C` be a set of probability laws on `X` that
-is closed under binary mixtures and for which the identity statistic is complete. In the
-`n`-sample model `P ↦ Pⁿ`, `P ∈ C`, every unbiased estimator `W` of `g` that is a symmetric
-function of the observations and is square-integrable under every `Pⁿ` is a uniformly minimum
-variance unbiased estimator of `g`. -/
+/-- *Symmetric unbiased estimators are UMVU.* Let {lean}`C` be a set of probability laws on
+{lean}`X` that is closed under binary mixtures and for which the identity statistic is complete. In
+the {lean}`n`-sample model $`P \mapsto P^n`, $`P \in C`, every unbiased estimator {lean}`W` of
+{lean}`g` that is a symmetric function of the observations and is square-integrable under every
+$`P^n` is a uniformly minimum variance unbiased estimator of {lean}`g`. -/
 theorem isMinimumVarianceUnbiasedEstimator_pi_of_isCompleteStatistic_of_convex
     (hc : IsCompleteStatistic (fun P : C ↦ ((P : ProbabilityMeasure X) : Measure X)) id)
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →
@@ -143,11 +152,12 @@ theorem isMinimumVarianceUnbiasedEstimator_pi_of_isCompleteStatistic_of_convex
     (fun Q hQ ↦ hU.integrable ⟨Q, hQ⟩) (fun Q hQ ↦ hU.integral_eq ⟨Q, hQ⟩) P.property
     ((hW2 P).integrable_mul (hU2 P))
 
-/-- **U-statistics are UMVU.** Let `C` be a set of probability laws on `X` that is closed under
-binary mixtures and for which the identity statistic is complete, and let `h` be a measurable
-kernel of `m ≤ n` arguments that is integrable under every `Pᵐ`, `P ∈ C`. If the U-statistic
-`uStatistic m n h` is square-integrable under every `Pⁿ`, `P ∈ C`, then it is the uniformly
-minimum variance unbiased estimator of `P ↦ ∫ h dPᵐ` in the `n`-sample model `P ↦ Pⁿ`. -/
+/-- *U-statistics are UMVU.* Let {lean}`C` be a set of probability laws on {lean}`X` that is closed
+under binary mixtures and for which the identity statistic is complete, and let {lean}`h` be a
+measurable kernel of $`m \le n` arguments that is integrable under every $`P^m`, $`P \in C`. If the
+U-statistic {lean}`uStatistic m n h` is square-integrable under every $`P^n`, $`P \in C`, then it is
+the uniformly minimum variance unbiased estimator of $`P \mapsto \int h \, dP^m` in the
+{lean}`n`-sample model $`P \mapsto P^n`. -/
 theorem isMinimumVarianceUnbiasedEstimator_uStatistic
     (hc : IsCompleteStatistic (fun P : C ↦ ((P : ProbabilityMeasure X) : Measure X)) id)
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →

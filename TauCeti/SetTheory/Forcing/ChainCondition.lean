@@ -12,21 +12,25 @@ public import Mathlib.Order.UpperLower.Closure
 public import Mathlib.SetTheory.Cardinal.Basic
 public import TauCeti.Data.Set.Countable
 public import TauCeti.Order.Cofinal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linked and centered sets, the Knaster property and the countable chain condition
 
-Let `P` be a preorder of forcing conditions, smaller conditions being stronger. Two conditions are
-*compatible* when they have a common strengthening, `∃ r, r ≤ p ∧ r ≤ q`. This file develops the
-external width properties of `P` which control antichains, and the implications between them:
+Let $`P` be a preorder of forcing conditions, smaller conditions being stronger. Two conditions are
+_compatible_ when they have a common strengthening, $`\exists r, r \le p \wedge r \le q`. This file
+develops the external width properties of $`P` which control antichains, and the implications
+between them:
 
-* a set of conditions is *linked* when any two of its members are compatible, and *centered* when
+* a set of conditions is _linked_ when any two of its members are compatible, and _centered_ when
   every nonempty finite subfamily has a common strengthening;
-* `P` is *σ-centered* (respectively *σ-linked*) when it is the union of countably many centered
+* $`P` is _σ-centered_ (respectively _σ-linked_) when it is the union of countably many centered
   (respectively linked) sets;
-* `P` has the *Knaster property* when every uncountable set of conditions has an uncountable linked
+* $`P` has the _Knaster property_ when every uncountable set of conditions has an uncountable linked
   subset;
-* `P` has the *countable chain condition* (is *ccc*) when every antichain of pairwise incompatible
+* $`P` has the _countable chain condition_ (is _ccc_) when every antichain of pairwise incompatible
   conditions is countable.
 
 Then σ-centered implies σ-linked, which implies Knaster, which implies ccc. A countable preorder is
@@ -34,42 +38,45 @@ Then σ-centered implies σ-linked, which implies Knaster, which implies ccc. A 
 sets and cardinalities here are external: these properties say nothing on their own about the
 chain conditions a ground model sees.
 
-All four properties transfer along a monotone map `f : P → Q` with dense range, and back along any
-map reflecting compatibility (for σ-centeredness, also monotone with dense range). In particular
-they are invariant under order isomorphisms and under dense embeddings in the forcing sense, such
-as the passage to the separative quotient. The backward transfer of σ-centeredness rests on
-`TauCeti.Forcing.exists_le_forall_le_of_forall_le_exists_le`: a condition separatively below
-finitely many conditions has a strengthening genuinely below all of them.
+All four properties transfer along a monotone map $`f : P \to Q` with dense range, and back along
+any map reflecting compatibility (for σ-centeredness, also monotone with dense range). In particular
+they are invariant under order isomorphisms and under dense embeddings in the forcing sense, such as
+the passage to the separative quotient. The backward transfer of σ-centeredness rests on
+{forward}`TauCeti.Forcing.exists_le_forall_le_of_forall_le_exists_le`: a condition separatively
+below finitely many conditions has a strengthening genuinely below all of them.
 
 ## Main declarations
 
-* `Set.IsLinked`, `Set.IsCentered`: linked and centered sets of conditions.
-* `Order.PFilter.isCentered`: a filter of conditions is centered.
-* `Set.IsLinked.image`, `Set.IsCentered.upperClosure`, `Set.IsCentered.preimage` and their
-  analogues: linked and centered sets under monotone maps, upward closures and preimages along
-  compatibility-reflecting maps; `OrderIso.isCentered_image` and its analogues.
-* `TauCeti.Forcing.IsSigmaCentered`, `TauCeti.Forcing.IsSigmaLinked`, `TauCeti.Forcing.IsKnaster`,
-  `TauCeti.Forcing.IsCCC`: the width properties of a preorder.
-* `TauCeti.Forcing.IsSigmaCentered.isSigmaLinked`, `TauCeti.Forcing.IsSigmaLinked.isKnaster`,
-  `TauCeti.Forcing.IsKnaster.isCCC`: the implication diagram.
-* `TauCeti.Forcing.isSigmaCentered_of_countable`: a countable preorder is σ-centered.
-* `TauCeti.Forcing.isSigmaCentered_of_iUnion_eq_univ`,
-  `TauCeti.Forcing.isSigmaLinked_of_iUnion_eq_univ`: σ-centeredness and σ-linkedness from a cover
-  indexed by any countable type.
-* `TauCeti.Forcing.IsKnaster.exists_not_countable_subset`,
-  `TauCeti.Forcing.IsCCC.countable_of_pairwise`: the Knaster property and the countable chain
-  condition for indexed families of conditions.
-* `TauCeti.Forcing.IsCCC.forall_isAntichain_small`, `TauCeti.Forcing.forall_isAntichain_small`:
-  antichains are small in every universe under the countable chain condition, and in the universe
-  `w` when `P` is `w`-small.
-* `TauCeti.Forcing.isCCC_iff_of_isCoinitial_range` and its analogues: invariance under dense
-  compatibility-reflecting monotone maps, and `OrderIso.isCCC_iff` and its analogues.
+* {forward}`Set.IsLinked`, {forward}`Set.IsCentered`: linked and centered sets of conditions.
+* {forward}`Order.PFilter.isCentered`: a filter of conditions is centered.
+* {forward}`Set.IsLinked.image`, {forward}`Set.IsCentered.upperClosure`,
+  {forward}`Set.IsCentered.preimage` and their analogues: linked and centered sets under monotone
+  maps, upward closures and preimages along compatibility-reflecting maps;
+  {forward}`OrderIso.isCentered_image` and its analogues.
+* {forward}`TauCeti.Forcing.IsSigmaCentered`, {forward}`TauCeti.Forcing.IsSigmaLinked`,
+  {forward}`TauCeti.Forcing.IsKnaster`, {forward}`TauCeti.Forcing.IsCCC`: the width properties of a
+  preorder.
+* {forward}`TauCeti.Forcing.IsSigmaCentered.isSigmaLinked`,
+  {forward}`TauCeti.Forcing.IsSigmaLinked.isKnaster`, {forward}`TauCeti.Forcing.IsKnaster.isCCC`:
+  the implication diagram.
+* {forward}`TauCeti.Forcing.isSigmaCentered_of_countable`: a countable preorder is σ-centered.
+* {forward}`TauCeti.Forcing.isSigmaCentered_of_iUnion_eq_univ`,
+  {forward}`TauCeti.Forcing.isSigmaLinked_of_iUnion_eq_univ`: σ-centeredness and σ-linkedness from a
+  cover indexed by any countable type.
+* {forward}`TauCeti.Forcing.IsKnaster.exists_not_countable_subset`,
+  {forward}`TauCeti.Forcing.IsCCC.countable_of_pairwise`: the Knaster property and the countable
+  chain condition for indexed families of conditions.
+* {forward}`TauCeti.Forcing.IsCCC.forall_isAntichain_small`,
+  {forward}`TauCeti.Forcing.forall_isAntichain_small`: antichains are small in every universe under
+  the countable chain condition, and in the universe $`w` when $`P` is $`w`-small.
+* {forward}`TauCeti.Forcing.isCCC_iff_of_isCoinitial_range` and its analogues: invariance under
+  dense compatibility-reflecting monotone maps, and {forward}`OrderIso.isCCC_iff` and its analogues.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter II, §2 (Martin's axiom), and Chapter VII.
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 16 (Martin's
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 16 (Martin's
   axiom).
 -/
 
@@ -87,23 +94,24 @@ section LE
 
 variable [LE P]
 
-/-- A set of forcing conditions is *linked* when any two of its members are compatible, that is,
+/-- A set of forcing conditions is _linked_ when any two of its members are compatible, that is,
 have a common strengthening. -/
 def IsLinked (A : Set P) : Prop :=
   ∀ p ∈ A, ∀ q ∈ A, ∃ r, r ≤ p ∧ r ≤ q
 
-/-- A set of forcing conditions is *centered* when every nonempty finite subfamily has a common
+/-- A set of forcing conditions is _centered_ when every nonempty finite subfamily has a common
 strengthening (in the ambient preorder). The empty set is centered, even in an empty preorder. -/
 def IsCentered (A : Set P) : Prop :=
   ∀ s : Finset P, s.Nonempty → (s : Set P) ⊆ A → ∃ p, ∀ q ∈ s, p ≤ q
 
 variable {A B : Set P}
 
-/-- Linkedness, restated. The body of `Set.IsLinked` is not exposed outside this module. -/
+/-- Linkedness, restated. The body of {name}`Set.IsLinked` is not exposed outside this module. -/
 theorem isLinked_iff : A.IsLinked ↔ ∀ p ∈ A, ∀ q ∈ A, ∃ r, r ≤ p ∧ r ≤ q :=
   Iff.rfl
 
-/-- Centeredness, restated. The body of `Set.IsCentered` is not exposed outside this module. -/
+/-- Centeredness, restated. The body of {name}`Set.IsCentered` is not exposed outside this module.
+-/
 theorem isCentered_iff :
     A.IsCentered ↔ ∀ s : Finset P, s.Nonempty → (s : Set P) ⊆ A → ∃ p, ∀ q ∈ s, p ≤ q :=
   Iff.rfl
@@ -231,48 +239,48 @@ variable [LE P]
 /-! ### The width properties -/
 
 variable (P) in
-/-- A preorder of conditions is *σ-centered* when it is the union of countably many centered sets.
+/-- A preorder of conditions is _σ-centered_ when it is the union of countably many centered sets.
 -/
 def IsSigmaCentered : Prop :=
   ∃ A : ℕ → Set P, (∀ n, (A n).IsCentered) ∧ ∀ p, ∃ n, p ∈ A n
 
 variable (P) in
-/-- A preorder of conditions is *σ-linked* when it is the union of countably many linked sets. -/
+/-- A preorder of conditions is _σ-linked_ when it is the union of countably many linked sets. -/
 def IsSigmaLinked : Prop :=
   ∃ A : ℕ → Set P, (∀ n, (A n).IsLinked) ∧ ∀ p, ∃ n, p ∈ A n
 
 variable (P) in
-/-- A preorder of conditions has the (`ℵ₁`-)*Knaster property* when every uncountable set of
-conditions has an uncountable linked subset. -/
+/-- A preorder of conditions has the ({forward_lean}`ℵ₁`-)_Knaster property_ when every uncountable
+set of conditions has an uncountable linked subset. -/
 def IsKnaster : Prop :=
   ∀ A : Set P, ¬A.Countable → ∃ B ⊆ A, ¬B.Countable ∧ B.IsLinked
 
 variable (P) in
-/-- A preorder of conditions has the *countable chain condition* (is *ccc*) when every antichain
+/-- A preorder of conditions has the _countable chain condition_ (is _ccc_) when every antichain
 of pairwise incompatible conditions is countable. Countability is external. -/
 def IsCCC : Prop :=
   ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → A.Countable
 
-/-- σ-centeredness, restated. The body of `TauCeti.Forcing.IsSigmaCentered` is not exposed outside
-this module. -/
+/-- σ-centeredness, restated. The body of {name}`TauCeti.Forcing.IsSigmaCentered` is not exposed
+outside this module. -/
 theorem isSigmaCentered_iff :
     IsSigmaCentered P ↔ ∃ A : ℕ → Set P, (∀ n, (A n).IsCentered) ∧ ∀ p, ∃ n, p ∈ A n :=
   Iff.rfl
 
-/-- σ-linkedness, restated. The body of `TauCeti.Forcing.IsSigmaLinked` is not exposed outside
+/-- σ-linkedness, restated. The body of {name}`TauCeti.Forcing.IsSigmaLinked` is not exposed outside
 this module. -/
 theorem isSigmaLinked_iff :
     IsSigmaLinked P ↔ ∃ A : ℕ → Set P, (∀ n, (A n).IsLinked) ∧ ∀ p, ∃ n, p ∈ A n :=
   Iff.rfl
 
-/-- The Knaster property, restated. The body of `TauCeti.Forcing.IsKnaster` is not exposed outside
-this module. -/
+/-- The Knaster property, restated. The body of {name}`TauCeti.Forcing.IsKnaster` is not exposed
+outside this module. -/
 theorem isKnaster_iff :
     IsKnaster P ↔ ∀ A : Set P, ¬A.Countable → ∃ B ⊆ A, ¬B.Countable ∧ B.IsLinked :=
   Iff.rfl
 
-/-- The countable chain condition, restated. The body of `TauCeti.Forcing.IsCCC` is not exposed
-outside this module. -/
+/-- The countable chain condition, restated. The body of {name}`TauCeti.Forcing.IsCCC` is not
+exposed outside this module. -/
 theorem isCCC_iff :
     IsCCC P ↔ ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → A.Countable :=
   Iff.rfl
@@ -309,9 +317,9 @@ end LE
 
 variable [Preorder P] [Preorder Q]
 
-/-- A condition `p` which is separatively below each member of a finite set `s` of conditions
-(every strengthening of `p` is compatible with each member of `s`) has a strengthening below every
-member of `s`. -/
+/-- A condition {lean}`p` which is separatively below each member of a finite set {lean}`s` of
+conditions (every strengthening of {lean}`p` is compatible with each member of {lean}`s`) has a
+strengthening below every member of {lean}`s`. -/
 theorem exists_le_forall_le_of_forall_le_exists_le (s : Finset P) {p : P}
     (h : ∀ a ∈ s, ∀ r ≤ p, ∃ t, t ≤ r ∧ t ≤ a) : ∃ u ≤ p, ∀ a ∈ s, u ≤ a := by
   classical
@@ -336,10 +344,10 @@ theorem isSigmaCentered_of_iUnion_eq_univ {ι : Sort*} [Countable ι] (A : ι �
     ⟨range A, countable_range A, forall_mem_range.2 hA, by rwa [sUnion_range]⟩
   exact ⟨B, hB, fun p ↦ mem_iUnion.1 (hBU ▸ mem_univ p)⟩
 
-/-- If `f : P → Q` is monotone and `g : Q → P` satisfies `f (g q) ≤ q` for every `q : Q`, then
-`g` reflects compatibility: whenever `g q` and `g q'` are compatible in `P`, so are `q` and `q'`.
-For a monotone `f` with dense range, choosing for every `q : Q` some `g q` with `f (g q) ≤ q` gives
-such a map. -/
+/-- If $`f : P \to Q` is monotone and $`g : Q \to P` satisfies {lean}`f (g q) ≤ q` for every
+$`q : Q`, then {lean}`g` reflects compatibility: whenever {lean}`g q` and {lean}`g q'` are
+compatible in {lean}`P`, so are {lean}`q` and {lean}`q'`. For a monotone {lean}`f` with dense range,
+choosing for every $`q : Q` some {lean}`g q` with {lean}`f (g q) ≤ q` gives such a map. -/
 theorem reflect_compatible_of_map_le {f : P → Q} (hf : Monotone f) {g : Q → P}
     (hg : ∀ q, f (g q) ≤ q) (q q' : Q) (h : ∃ r, r ≤ g q ∧ r ≤ g q') : ∃ r, r ≤ q ∧ r ≤ q' :=
   let ⟨r, hr, hr'⟩ := h
@@ -354,7 +362,7 @@ theorem isSigmaCentered_of_countable [Countable P] : IsSigmaCentered P := by
 
 /-! ### Indexed families -/
 
-/-- **The Knaster property for indexed families.** Under the Knaster property, every uncountable
+/-- *The Knaster property for indexed families.* Under the Knaster property, every uncountable
 family of conditions, possibly with repetitions, has an uncountable subfamily of pairwise
 compatible conditions. -/
 theorem IsKnaster.exists_not_countable_subset (h : IsKnaster P) {ι : Type*} {s : Set ι}
@@ -373,7 +381,7 @@ theorem IsKnaster.exists_not_countable_subset (h : IsKnaster P) {ι : Type*} {s 
     rw [← inter_eq_right.2 hBs, ← image_inter_preimage]
     exact hc.image g
 
-/-- **The countable chain condition for indexed families.** Under the countable chain condition,
+/-- *The countable chain condition for indexed families.* Under the countable chain condition,
 a family of conditions which are pairwise incompatible at distinct indices has countably many
 indices. -/
 theorem IsCCC.countable_of_pairwise (h : IsCCC P) {ι : Type*} {s : Set ι} (g : ι → P)
@@ -393,21 +401,21 @@ theorem IsCCC.forall_isAntichain_small (h : IsCCC P) :
 
 open Cardinal in
 /-- Under the countable chain condition, every antichain of conditions has cardinality at most
-`ℵ₀`, lifted to any universe. -/
+{lean}`ℵ₀`, lifted to any universe. -/
 theorem IsCCC.lift_mk_le_aleph0 (h : IsCCC P) {A : Set P}
     (hA : IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A) : lift.{w} #A ≤ ℵ₀ :=
   lift_le_aleph0.2 (le_aleph0_iff_set_countable.2 (h A hA))
 
-/-- When the type of conditions is `w`-small, so is every antichain of conditions. -/
+/-- When the type of conditions is $`w`-small, so is every antichain of conditions. -/
 theorem forall_isAntichain_small [Small.{w} P] :
     ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → Small.{w} A :=
   fun _ _ ↦ inferInstance
 
 /-! ### Transfer along dense maps
 
-A monotone map `f : P → Q` with dense (coinitial) range carries each width property from `P` to
-`Q`. A map reflecting compatibility carries the countable chain condition, the Knaster property
-and σ-linkedness back from `Q` to `P`, and σ-centeredness too when it is also monotone with dense
+A monotone map $`f : P \to Q` with dense (coinitial) range carries each width property from $`P` to
+$`Q`. A map reflecting compatibility carries the countable chain condition, the Knaster property
+and σ-linkedness back from $`Q` to $`P`, and σ-centeredness too when it is also monotone with dense
 range. -/
 
 section Transfer
@@ -415,8 +423,8 @@ section Transfer
 variable {f : P → Q}
 
 omit [Preorder P] in
-/-- If the sets `A n` cover `P` and `f` has dense range, then the upward closures of the images
-`f '' A n` cover `Q`. -/
+/-- If the sets $`A(n)` cover {lean}`P` and {lean}`f` has dense range, then the upward closures of
+the images $`f[A(n)]` cover {lean}`Q`. -/
 private theorem exists_mem_le_of_isCoinitial_range {A : ℕ → Set P}
     (hd : IsCoinitial (range f)) (hcov : ∀ p, ∃ n, p ∈ A n) (q : Q) : ∃ n, ∃ p ∈ A n, f p ≤ q :=
   let ⟨p, hp⟩ := exists_range_iff.1 (hd q)

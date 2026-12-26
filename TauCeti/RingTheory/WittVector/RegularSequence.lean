@@ -10,27 +10,31 @@ public import Mathlib.RingTheory.WittVector.Complete
 
 import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
 import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Regular pairs `(p, x)` in Witt vectors of a perfect ring
+# Regular pairs $`(p, x)` in Witt vectors of a perfect ring
 
-Let `R` be a perfect ring of characteristic `p`. Then `𝕎 R` is `p`-torsion free with
-`𝕎 R ⧸ (p) ≅ R` through the zeroth Witt coordinate. Hence `p, x` is a regular sequence in `𝕎 R`
-as soon as the zeroth coordinate `x₀` of `x` is a nonzerodivisor and a nonunit of `R`: `x` acts
-on `𝕎 R ⧸ (p)` as multiplication by `x₀`, and `1 ∈ (p, x)` would make `x₀` a unit. In the other
-order, `p` is a nonzerodivisor on `𝕎 R ⧸ (x)` whenever `x₀` is a nonzerodivisor.
+Let $`R` be a perfect ring of characteristic $`p`. Then $`\mathbb{W} R` is $`p`-torsion free with
+$`\mathbb{W} R / (p) \cong R` through the zeroth Witt coordinate. Hence $`p, x` is a regular
+sequence in $`\mathbb{W} R` as soon as the zeroth coordinate $`x_0` of $`x` is a nonzerodivisor and
+a nonunit of $`R`: $`x` acts on $`\mathbb{W} R / (p)` as multiplication by $`x_0`, and
+$`1 \in (p, x)` would make $`x_0` a unit. In the other order, $`p` is a nonzerodivisor on
+$`\mathbb{W} R / (x)` whenever $`x_0` is a nonzerodivisor.
 
-This is the regular-sequence input for the regularity of the cyclotomic periods of `A_inf`
-(Bhatt–Morrow–Scholze, *Integral p-adic Hodge theory*, Lemma 3.23 and Proposition 3.17).
+This is the regular-sequence input for the regularity of the cyclotomic periods of $`A_{\inf}`
+(Bhatt–Morrow–Scholze, _Integral p-adic Hodge theory_, Lemma 3.23 and Proposition 3.17).
 
 ## Main results
 
-* `WittVector.isRegular_natCast_cons_singleton`: if `x₀ ∈ R⁰` is not a unit, then `p, x` is a
-  regular sequence in `𝕎 R`.
-* `WittVector.isRegular_natCast_cons_singleton_of_map_eq_zero`: the same when `x₀ ∈ R⁰` and `x`
-  is killed by a ring homomorphism to a nontrivial ring.
-* `WittVector.mk_natCast_mem_nonZeroDivisors`: if `x₀ ∈ R⁰`, then `p` is a nonzerodivisor on
-  `𝕎 R ⧸ (x)`.
+* {forward}`WittVector.isRegular_natCast_cons_singleton`: if $`x_0 \in R^0` is not a unit, then
+  $`p, x` is a regular sequence in $`\mathbb{W} R`.
+* {forward}`WittVector.isRegular_natCast_cons_singleton_of_map_eq_zero`: the same when
+  $`x_0 \in R^0` and $`x` is killed by a ring homomorphism to a nontrivial ring.
+* {forward}`WittVector.mk_natCast_mem_nonZeroDivisors`: if $`x_0 \in R^0`, then $`p` is a
+  nonzerodivisor on $`\mathbb{W} R / (x)`.
 -/
 
 public section
@@ -44,9 +48,9 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R] [CharP R p] [Per
 
 local notation "𝕎" => WittVector p
 
-/-- **Regular pairs `(p, x)`.** Over a perfect ring `R` of characteristic `p`, if the zeroth Witt
-coordinate of `x : 𝕎 R` is a nonzerodivisor and not a unit, then `p, x` is a regular sequence in
-`𝕎 R`. -/
+/-- *Regular pairs $`(p, x)`.* Over a perfect ring {lean}`R` of characteristic {lean}`p`, if the
+zeroth Witt coordinate of $`x : \mathbb{W} R` is a nonzerodivisor and not a unit, then $`p, x` is a
+regular sequence in $`\mathbb{W} R`. -/
 theorem isRegular_natCast_cons_singleton (x : 𝕎 R) (hx : x.coeff 0 ∈ R⁰)
     (hu : ¬IsUnit (x.coeff 0)) : IsRegular (𝕎 R) [(p : 𝕎 R), x] := by
   rw [isRegular_iff, isWeaklyRegular_cons_iff, isWeaklyRegular_singleton_iff]
@@ -68,8 +72,9 @@ theorem isRegular_natCast_cons_singleton (x : 𝕎 R) (hx : x.coeff 0 ∈ R⁰)
     have := congrArg (fun z : 𝕎 R ↦ z.coeff 0) hab
     simpa [add_coeff_zero, mul_coeff_zero, mul_charP_coeff_zero, mul_comm] using this
 
-/-- If the zeroth Witt coordinate of `x : 𝕎 R` is a nonzerodivisor and `x` is killed by a ring
-homomorphism to a nontrivial ring, then `p, x` is a regular sequence in `𝕎 R`. -/
+/-- If the zeroth Witt coordinate of $`x : \mathbb{W} R` is a nonzerodivisor and {lean}`x` is killed
+by a ring homomorphism to a nontrivial ring, then $`p, x` is a regular sequence in $`\mathbb{W} R`.
+-/
 theorem isRegular_natCast_cons_singleton_of_map_eq_zero (x : 𝕎 R) (hx : x.coeff 0 ∈ R⁰)
     {B : Type*} [CommRing B] [Nontrivial B] (f : 𝕎 R →+* B) (hf : f x = 0) :
     IsRegular (𝕎 R) [(p : 𝕎 R), x] := by
@@ -78,8 +83,8 @@ theorem isRegular_natCast_cons_singleton_of_map_eq_zero (x : 𝕎 R) (hx : x.coe
   rw [hf] at this
   exact not_isUnit_zero this
 
-/-- If the zeroth Witt coordinate of `x : 𝕎 R` is a nonzerodivisor, then `p` is a nonzerodivisor on
-`𝕎 R ⧸ (x)`. -/
+/-- If the zeroth Witt coordinate of $`x : \mathbb{W} R` is a nonzerodivisor, then {lean}`p` is a
+nonzerodivisor on $`\mathbb{W} R / (x)`. -/
 theorem mk_natCast_mem_nonZeroDivisors (x : 𝕎 R) (hx : x.coeff 0 ∈ R⁰) :
     Ideal.Quotient.mk (span {x}) (p : 𝕎 R) ∈ (𝕎 R ⧸ span {x})⁰ := by
   refine mem_nonZeroDivisors_iff_left.mpr fun y hy ↦ ?_

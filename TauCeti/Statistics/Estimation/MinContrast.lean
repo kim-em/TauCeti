@@ -6,31 +6,37 @@ Authors: Claude
 module
 
 public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consistency of minimum contrast estimators
 
-Let `Θ` be a compact set of parameters in a pseudometric space, `θ₀` the true parameter and
-`U n α ω` a contrast process on a measure space `(Ω, μ)`, usually a probability space, indexed
-by `α ∈ Θ` and by `n` in an index type along a filter `l`, usually `n : ℕ` along `atTop`.
-Suppose that some contrast function `K`, positive on `Θ` away from `θ₀`, asymptotically separates
-every `α ≠ θ₀` from `θ₀`: for every `ε > 0` the measure of `U n α - U n θ₀ ≤ K α - ε` tends to `0`
-along `l` (the subergodicity condition). Suppose also that the modulus of continuity of
-`α ↦ U n α` on `Θ` is small outside events of measure tending to `0`. Then every family of random
-parameters `θhat n` in `Θ` whose contrast is at most that at `θ₀` tends to `θ₀` in measure along
-`l`; when `θ₀ ∈ Θ`, this includes every family of minimizers of the contrast over `Θ`.
+Let $`\Theta` be a compact set of parameters in a pseudometric space, $`\theta_0` the true parameter
+and $`U n \alpha \omega` a contrast process on a measure space $`(\Omega, \mu)`, usually a
+probability space, indexed by $`\alpha \in \Theta` and by $`n` in an index type along a filter $`l`,
+usually $`n : \mathbb{N}` along {name}`Filter.atTop`. Suppose that some contrast function $`K`,
+positive on $`\Theta` away from $`\theta_0`, asymptotically separates every $`\alpha \ne \theta_0`
+from $`\theta_0`: for every $`\varepsilon > 0` the measure of
+$`U n \alpha - U n \theta_0 \le K \alpha - \varepsilon` tends to $`0` along $`l` (the subergodicity
+condition). Suppose also that the modulus of continuity of $`\alpha \mapsto U n \alpha` on $`\Theta`
+is small outside events of measure tending to $`0`. Then every family of random parameters
+$`\hat\theta_n` in $`\Theta` whose contrast is at most that at $`\theta_0` tends to $`\theta_0` in
+measure along $`l`; when $`\theta_0 \in \Theta`, this includes every family of minimizers of the
+contrast over $`\Theta`.
 
-No measurability is asked of `U` or `θhat`: the measures of the events are outer measures. The
-contrast function `K` need not be continuous, and the contrasts `α ↦ U n α` need not be
-continuous either.
+No measurability is asked of $`U` or $`\hat\theta`: the measures of the events are outer measures.
+The contrast function $`K` need not be continuous, and the contrasts $`\alpha \mapsto U n \alpha`
+need not be continuous either.
 
 ## Main results
 
-* `TauCeti.tendstoInMeasure_of_isMinContrast`: minimum contrast estimators are consistent.
+* {forward}`TauCeti.tendstoInMeasure_of_isMinContrast`: minimum contrast estimators are consistent.
 
 ## References
 
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer (2010), Appendix C,
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer (2010), Appendix C,
   condition (C.1), p. 264, Theorem C.1, p. 269, and Corollary C.1, p. 270.
 -/
 
@@ -40,13 +46,15 @@ open MeasureTheory Filter Set Topology
 
 namespace TauCeti
 
-/-- **Consistency of minimum contrast estimators.** On a compact parameter set `Θ`, let the
-contrast process `U` separate every `α ∈ Θ` other than `θ₀` from `θ₀` asymptotically by
-`K α > 0` (for every `ε > 0` the measure of `U n α - U n θ₀ ≤ K α - ε` tends to `0`), and let its
-modulus of continuity on `Θ` be small outside events whose measure tends to `0`, all along
-a filter `l` on the index type. Then every family `θhat` that lies almost everywhere in `Θ`
-with contrast at most that at `θ₀` tends to `θ₀` in measure along `l`. When `θ₀ ∈ Θ`, this applies
-to every family of minimizers of the contrast over `Θ`; the usual case is `n : ℕ` along `atTop`. -/
+/-- *Consistency of minimum contrast estimators.* On a compact parameter set {lean}`Θ`, let the
+contrast process {lean}`U` separate every $`\alpha \in \Theta` other than {lean}`θ₀` from {lean}`θ₀`
+asymptotically by $`K \alpha > 0` (for every $`\varepsilon > 0` the measure of
+$`U n \alpha - U n \theta_0 \le K \alpha - \varepsilon` tends to $`0`), and let its modulus of
+continuity on {lean}`Θ` be small outside events whose measure tends to $`0`, all along a filter
+{lean}`l` on the index type. Then every family {lean}`θhat` that lies almost everywhere in {lean}`Θ`
+with contrast at most that at {lean}`θ₀` tends to {lean}`θ₀` in measure along {lean}`l`. When
+$`\theta_0 \in \Theta`, this applies to every family of minimizers of the contrast over {lean}`Θ`;
+the usual case is $`n : \mathbb{N}` along {name}`atTop`. -/
 theorem tendstoInMeasure_of_isMinContrast {ι Ω E : Type*} [MeasurableSpace Ω]
     [PseudoMetricSpace E] {l : Filter ι} {μ : Measure Ω} {Θ : Set E} (hΘ : IsCompact Θ) {θ₀ : E}
     (U : ι → E → Ω → ℝ) (K : E → ℝ) (hK : ∀ α ∈ Θ, α ≠ θ₀ → 0 < K α)

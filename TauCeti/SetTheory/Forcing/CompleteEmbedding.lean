@@ -8,60 +8,66 @@ module
 public import TauCeti.Order.Cofinal
 public import TauCeti.Order.PFilter.Generic
 public import TauCeti.SetTheory.Forcing.RegularCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete embeddings of preorders of forcing conditions
 
-Let `P` and `Q` be preorders of forcing conditions, smaller conditions being stronger, and call two
-conditions compatible when they have a common strengthening. A map `f : P → Q` is a *complete
-embedding* when it is monotone, two conditions are compatible as soon as their images are, and
-every condition `q` of `Q` has a *reduction* to `P`: a condition `p` such that the image of every
-strengthening of `p` is compatible with `q`. Forcing with `Q` then includes forcing with `P`:
-every generic filter `H` of `Q` pulls back to a generic filter `f ⁻¹' H` of `P`. Dense embeddings
-are complete embeddings, and so is the inclusion `p ↦ (p, 1)` of a factor `P` into a product
-`P × Q` whose other factor has a weakest condition `1`.
+Let $`P` and $`Q` be preorders of forcing conditions, smaller conditions being stronger, and call
+two conditions compatible when they have a common strengthening. A map $`f : P \to Q` is a *complete
+embedding* when it is monotone, two conditions are compatible as soon as their images are, and every
+condition $`q` of $`Q` has a _reduction_ to $`P`: a condition $`p` such that the image of every
+strengthening of $`p` is compatible with $`q`. Forcing with $`Q` then includes forcing with $`P`:
+every generic filter $`H` of $`Q` pulls back to a generic filter {forward_lean}`f ⁻¹' H` of $`P`.
+Dense embeddings are complete embeddings, and so is the inclusion $`p \mapsto (p, 1)` of a factor
+$`P` into a product $`P \times Q` whose other factor has a weakest condition $`1`.
 
 On the side of Boolean completions, complete embeddings are exactly the maps that extend to a
-complete homomorphism of the completions. For completion maps `e : P → B` and `e' : Q → C` into
-complete Boolean algebras, a complete embedding `f` induces the complete homomorphism
-`b ↦ ⨆ {e' (f p) | e p ≤ b}` from `B` to `C`; it sends `e p` to `e' (f p)`, it is injective, so
-it identifies `B` with a complete subalgebra of `C`, and it is the only `sSup`-preserving map
-sending each `e p` to `e' (f p)`. Conversely, a monotone map `f` admitting a complete homomorphism
-`φ : B → C` with `φ (e p) = e' (f p)` for every `p` is a complete embedding.
+complete homomorphism of the completions. For completion maps $`e : P \to B` and $`e' : Q \to C`
+into complete Boolean algebras, a complete embedding $`f` induces the complete homomorphism
+$`b \mapsto \bigsqcup \{e'(f(p)) \mid e(p) \le b\}` from $`B` to $`C`; it sends $`e(p)` to
+$`e'(f(p))`, it is injective, so it identifies $`B` with a complete subalgebra of $`C`, and it is
+the only {name}`sSup`-preserving map sending each $`e(p)` to $`e'(f(p))`. Conversely, a monotone map
+$`f` admitting a complete homomorphism $`\varphi : B \to C` with $`\varphi(e(p)) = e'(f(p))` for
+every $`p` is a complete embedding.
 
-The pullback of generic filters is stated for an arbitrary family `𝒟` of tests of `P`, as needed
-over a ground model where only the dense sets of the ground are tests: `H` has to meet the
-downward closures of the images of the tests, and `𝒟` has to contain the dense *pair tests*
-deciding the compatibility of two conditions.
+The pullback of generic filters is stated for an arbitrary family $`\mathcal{D}` of tests of $`P`,
+as needed over a ground model where only the dense sets of the ground are tests: $`H` has to meet
+the downward closures of the images of the tests, and $`\mathcal{D}` has to contain the dense _pair
+tests_ deciding the compatibility of two conditions.
 
 ## Main declarations
 
-* `TauCeti.Forcing.IsCompleteEmbedding`: complete embeddings of preorders of conditions.
-* `TauCeti.Forcing.isCompleteEmbedding_id`, `TauCeti.Forcing.IsCompleteEmbedding.comp`,
-  `TauCeti.Forcing.isCompleteEmbedding_of_isCoinitial_range`,
-  `TauCeti.Forcing.isCompleteEmbedding_prodMk_left_of_isTop`,
-  `TauCeti.Forcing.isCompleteEmbedding_prodMk_right_of_isTop`: identities, composites, dense
-  embeddings and the factor inclusions of a product.
-* `TauCeti.Forcing.IsCompleteEmbedding.isCoinitialFor_lowerClosure_image`,
-  `TauCeti.Forcing.IsCompleteEmbedding.isCoinitial_lowerClosure_image`: a set dense below `p` is
-  sent to a set predense below `f p`, and a dense set to a predense set.
-* `TauCeti.Forcing.IsCompleteEmbedding.sepLE_apply_apply`: complete embeddings preserve the
+* {forward}`TauCeti.Forcing.IsCompleteEmbedding`: complete embeddings of preorders of conditions.
+* {forward}`TauCeti.Forcing.isCompleteEmbedding_id`,
+  {forward}`TauCeti.Forcing.IsCompleteEmbedding.comp`,
+  {forward}`TauCeti.Forcing.isCompleteEmbedding_of_isCoinitial_range`,
+  {forward}`TauCeti.Forcing.isCompleteEmbedding_prodMk_left_of_isTop`,
+  {forward}`TauCeti.Forcing.isCompleteEmbedding_prodMk_right_of_isTop`: identities, composites,
+  dense embeddings and the factor inclusions of a product.
+* {forward}`TauCeti.Forcing.IsCompleteEmbedding.isCoinitialFor_lowerClosure_image`,
+  {forward}`TauCeti.Forcing.IsCompleteEmbedding.isCoinitial_lowerClosure_image`: a set dense below
+  $`p` is sent to a set predense below $`f(p)`, and a dense set to a predense set.
+* {forward}`TauCeti.Forcing.IsCompleteEmbedding.sepLE_apply_apply`: complete embeddings preserve the
   separative preorder.
-* `TauCeti.Forcing.IsCompleteEmbedding.exists_coe_eq_preimage_and_isGeneric`,
-  `TauCeti.Forcing.IsCompleteEmbedding.exists_coe_eq_preimage_and_isGeneric_setOf_isCoinitial`:
+* {forward}`TauCeti.Forcing.IsCompleteEmbedding.exists_coe_eq_preimage_and_isGeneric`,
+  {forward}`TauCeti.Forcing.IsCompleteEmbedding.exists_coe_eq_preimage_and_isGeneric_setOf_isCoinitial`:
   the preimage of a generic filter is a generic filter.
-* `TauCeti.Forcing.IsCompleteEmbedding.completeLatticeHom`: the induced complete homomorphism of
-  completions, with `TauCeti.Forcing.IsCompleteEmbedding.completeLatticeHom_apply_apply`,
-  `TauCeti.Forcing.IsCompleteEmbedding.injective_completeLatticeHom` and the uniqueness statement
-  `TauCeti.Forcing.IsCompleteEmbedding.eq_completeLatticeHom`.
-* `TauCeti.Forcing.isCompleteEmbedding_iff_exists_completeLatticeHom`: a monotone map is a
+* {forward}`TauCeti.Forcing.IsCompleteEmbedding.completeLatticeHom`: the induced complete
+  homomorphism of completions, with
+  {forward}`TauCeti.Forcing.IsCompleteEmbedding.completeLatticeHom_apply_apply`,
+  {forward}`TauCeti.Forcing.IsCompleteEmbedding.injective_completeLatticeHom` and the uniqueness
+  statement {forward}`TauCeti.Forcing.IsCompleteEmbedding.eq_completeLatticeHom`.
+* {forward}`TauCeti.Forcing.isCompleteEmbedding_iff_exists_completeLatticeHom`: a monotone map is a
   complete embedding exactly when it extends to a complete homomorphism of completions.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §7 (complete embeddings, reductions, and the preimage of a generic filter).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapters 7 and 14 (complete
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapters 7 and 14 (complete
   subalgebras and complete embeddings).
 -/
 
@@ -75,17 +81,17 @@ variable {P Q R : Type*} [Preorder P] [Preorder Q] [Preorder R] {f : P → Q}
 
 /-! ### Complete embeddings -/
 
-/-- A map `f : P → Q` between preorders of forcing conditions is a *complete embedding* when it is
-monotone, two conditions are compatible (have a common strengthening) as soon as their images are,
-and every condition `q` of `Q` has a *reduction* to `P`: a condition `p` such that the image of
-every strengthening of `p` is compatible with `q`. -/
+/-- A map $`f : P \to Q` between preorders of forcing conditions is a _complete embedding_ when it
+is monotone, two conditions are compatible (have a common strengthening) as soon as their images
+are, and every condition $`q` of {lean}`Q` has a _reduction_ to {lean}`P`: a condition $`p` such
+that the image of every strengthening of $`p` is compatible with $`q`. -/
 structure IsCompleteEmbedding (f : P → Q) : Prop where
   /-- A complete embedding is monotone. -/
   monotone : Monotone f
   /-- Two conditions whose images are compatible are compatible. -/
   exists_le_le_of_exists_le_le_apply {p p' : P} :
     (∃ s, s ≤ f p ∧ s ≤ f p') → ∃ r, r ≤ p ∧ r ≤ p'
-  /-- Every condition of `Q` has a reduction to `P`. -/
+  /-- Every condition of {lean}`Q` has a reduction to {lean}`P`. -/
   exists_reduction (q : Q) : ∃ p, ∀ p' ≤ p, ∃ s, s ≤ f p' ∧ s ≤ q
 
 namespace IsCompleteEmbedding
@@ -99,9 +105,10 @@ theorem exists_le_le_apply_iff :
   ⟨hf.exists_le_le_of_exists_le_le_apply, fun ⟨r, hrp, hrp'⟩ ↦
     ⟨f r, hf.monotone hrp, hf.monotone hrp'⟩⟩
 
-/-- **Complete embeddings send sets dense below `p` to sets predense below `f p`.** If a set `D`
-of conditions is dense below `p`, then every strengthening of `f p` is compatible with the image of
-a member of `D`, that is, the downward closure of `f '' D` is dense below `f p`. -/
+/-- *Complete embeddings send sets dense below {lean}`p` to sets predense below {lean}`f p`.* If a
+set {lean}`D` of conditions is dense below {lean}`p`, then every strengthening of {lean}`f p` is
+compatible with the image of a member of {lean}`D`, that is, the downward closure of $`f '' D` is
+dense below {lean}`f p`. -/
 theorem isCoinitialFor_lowerClosure_image {D : Set P} (hD : IsCoinitialFor (Iic p) D) :
     IsCoinitialFor (Iic (f p)) (lowerClosure (f '' D) : Set Q) := by
   refine TauCeti.isCoinitialFor_lowerClosure_iff.2 fun s hs ↦ ?_
@@ -113,9 +120,9 @@ theorem isCoinitialFor_lowerClosure_image {D : Set P} (hD : IsCoinitialFor (Iic 
   obtain ⟨t, htd, hts⟩ := hp₀ d (hdr.trans hrp₀)
   exact ⟨f d, mem_image_of_mem f hdD, t, hts, htd⟩
 
-/-- **Complete embeddings send dense sets to predense sets.** If `D` is a dense set of conditions,
-then every condition of `Q` is compatible with the image of a member of `D`, that is, the downward
-closure of `f '' D` is dense. -/
+/-- *Complete embeddings send dense sets to predense sets.* If {lean}`D` is a dense set of
+conditions, then every condition of {lean}`Q` is compatible with the image of a member of {lean}`D`,
+that is, the downward closure of $`f '' D` is dense. -/
 theorem isCoinitial_lowerClosure_image {D : Set P} (hD : IsCoinitial D) :
     IsCoinitial (lowerClosure (f '' D) : Set Q) := by
   refine TauCeti.isCoinitial_lowerClosure_iff.2 fun q ↦ ?_
@@ -124,8 +131,9 @@ theorem isCoinitial_lowerClosure_image {D : Set P} (hD : IsCoinitial D) :
   obtain ⟨s, hsd, hsq⟩ := hp₀ d hdp₀
   exact ⟨f d, mem_image_of_mem f hdD, s, hsq, hsd⟩
 
-/-- **Complete embeddings preserve the separative preorder.** If every strengthening of `p` is
-compatible with `p'`, then every strengthening of `f p` is compatible with `f p'`. -/
+/-- *Complete embeddings preserve the separative preorder.* If every strengthening of {lean}`p` is
+compatible with {lean}`p'`, then every strengthening of {lean}`f p` is compatible with {lean}`f p'`.
+-/
 theorem sepLE_apply_apply (h : SepLE p p') : SepLE (f p) (f p') := by
   refine sepLE_iff.2 fun s hs ↦ ?_
   obtain ⟨_, ⟨d, hdp', rfl⟩, t, hts, htd⟩ := TauCeti.isCoinitialFor_lowerClosure_iff.1
@@ -156,7 +164,7 @@ theorem IsCompleteEmbedding.comp {g : Q → R} (hg : IsCompleteEmbedding g)
     obtain ⟨t, hts, htr⟩ := hq s hsq
     exact ⟨t, hts.trans (hg.monotone hsf), htr⟩
 
-/-- A *dense embedding*, a monotone map with dense range such that two conditions are compatible
+/-- A _dense embedding_, a monotone map with dense range such that two conditions are compatible
 as soon as their images are, is a complete embedding. This applies in particular to a monotone
 order-reflecting map with dense range. -/
 theorem isCompleteEmbedding_of_isCoinitial_range (hf : Monotone f)
@@ -168,8 +176,8 @@ theorem isCompleteEmbedding_of_isCoinitial_range (hf : Monotone f)
     obtain ⟨_, ⟨p, rfl⟩, hpq⟩ := hd q
     exact ⟨p, fun p' hp' ↦ ⟨f p', le_rfl, (hf hp').trans hpq⟩⟩
 
-/-- If `q₀` is a weakest condition of `Q`, then `p ↦ (p, q₀)` is a complete embedding of `P` into
-the product `P × Q`. -/
+/-- If {lean}`q₀` is a weakest condition of {lean}`Q`, then $`p \mapsto (p, q_0)` is a complete
+embedding of {lean}`P` into the product $`P \times Q`. -/
 theorem isCompleteEmbedding_prodMk_left_of_isTop {q₀ : Q} (hq₀ : IsTop q₀) :
     IsCompleteEmbedding (fun p : P ↦ (p, q₀)) where
   monotone _ _ h := Prod.mk_le_mk.2 ⟨h, le_rfl⟩
@@ -177,8 +185,8 @@ theorem isCompleteEmbedding_prodMk_left_of_isTop {q₀ : Q} (hq₀ : IsTop q₀)
   exists_reduction x := ⟨x.1, fun p' hp' ↦
     ⟨(p', x.2), Prod.mk_le_mk.2 ⟨le_rfl, hq₀ _⟩, Prod.mk_le_mk.2 ⟨hp', le_rfl⟩⟩⟩
 
-/-- If `p₀` is a weakest condition of `P`, then `q ↦ (p₀, q)` is a complete embedding of `Q` into
-the product `P × Q`. -/
+/-- If {lean}`p₀` is a weakest condition of {lean}`P`, then $`q \mapsto (p_0, q)` is a complete
+embedding of {lean}`Q` into the product $`P \times Q`. -/
 theorem isCompleteEmbedding_prodMk_right_of_isTop {p₀ : P} (hp₀ : IsTop p₀) :
     IsCompleteEmbedding (Prod.mk p₀ : Q → P × Q) where
   monotone _ _ h := Prod.mk_le_mk.2 ⟨le_rfl, h⟩
@@ -193,11 +201,11 @@ namespace IsCompleteEmbedding
 variable (hf : IsCompleteEmbedding f)
 include hf
 
-/-- **Generic filters pull back along complete embeddings, for families of tests.** Let `𝒟` be a
-family of subsets of `P` containing, for all conditions `p` and `p'`, the pair test of the
-conditions lying below both or incompatible with one of them. If a filter `H` of `Q` meets the
-downward closure of the image of every test of `𝒟`, then the preimage `f ⁻¹' H` is a filter of `P`
-meeting every test of `𝒟`. -/
+/-- *Generic filters pull back along complete embeddings, for families of tests.* Let {lean}`𝒟` be a
+family of subsets of {lean}`P` containing, for all conditions $`p` and $`p'`, the pair test of the
+conditions lying below both or incompatible with one of them. If a filter {lean}`H` of {lean}`Q`
+meets the downward closure of the image of every test of {lean}`𝒟`, then the preimage
+{lean}`f ⁻¹' H` is a filter of {lean}`P` meeting every test of {lean}`𝒟`. -/
 theorem exists_coe_eq_preimage_and_isGeneric {H : PFilter Q} {𝒟 : Set (Set P)}
     (h𝒟 : ∀ p p' : P,
       {r | (r ≤ p ∧ r ≤ p') ∨ (¬∃ s, s ≤ r ∧ s ≤ p) ∨ ¬∃ s, s ≤ r ∧ s ≤ p'} ∈ 𝒟)
@@ -227,9 +235,9 @@ theorem exists_coe_eq_preimage_and_isGeneric {H : PFilter Q} {𝒟 : Set (Set P)
   obtain ⟨p, hp, hpH⟩ := key D hD
   exact ⟨p, hF.mem_toPFilter.2 hpH, hp⟩
 
-/-- **Generic filters pull back along complete embeddings.** If a filter `H` of `Q` meets every
-dense set of `Q`, then the preimage `f ⁻¹' H` is a filter of `P` meeting every dense set of
-`P`. -/
+/-- *Generic filters pull back along complete embeddings.* If a filter {lean}`H` of {lean}`Q` meets
+every dense set of {lean}`Q`, then the preimage {lean}`f ⁻¹' H` is a filter of {lean}`P` meeting
+every dense set of {lean}`P`. -/
 theorem exists_coe_eq_preimage_and_isGeneric_setOf_isCoinitial {H : PFilter Q}
     (hH : H.IsGeneric {D | IsCoinitial D}) :
     ∃ G : PFilter P, (G : Set P) = f ⁻¹' H ∧ G.IsGeneric {D | IsCoinitial D} :=
@@ -249,8 +257,9 @@ namespace IsCompleteEmbedding
 variable (hf : IsCompleteEmbedding f)
 include hf
 
-/-- Let `e' : Q → C` be a completion map. The image of `f p` lies below `c` as soon as every
-strengthening of `p` can be strengthened to a condition `d` with the image of `f d` below `c`. -/
+/-- Let $`e' : Q \to C` be a completion map. The image of {lean}`f p` lies below {lean}`c` as soon
+as every strengthening of {lean}`p` can be strengthened to a condition $`d` with the image of
+$`f(d)` below {lean}`c`. -/
 theorem le_of_forall_le_exists_le [BooleanAlgebra C] (e' : CompletionMap Q C) {p : P} {c : C}
     (h : ∀ r ≤ p, ∃ d ≤ r, e' (f d) ≤ c) : e' (f p) ≤ c := by
   refine e'.le_of_forall_le_exists_le fun s hs ↦ ?_
@@ -300,11 +309,11 @@ private theorem iSup₂_iInf {ι : Sort*} (b : ι → B) :
   rw [← compl_compl (⨅ i, b i), compl_iInf, iSup₂_compl hf e e', iSup₂_iSup hf e e', compl_iSup]
   simp only [iSup₂_compl hf e e', compl_compl]
 
-/-- The complete homomorphism of completions induced by a complete embedding `f : P → Q`, for
-completion maps `e : P → B` and `e' : Q → C` into complete Boolean algebras: an element `b` is sent
-to the supremum of the images `e' (f p)` of the conditions `p` with `e p ≤ b`
-(`TauCeti.Forcing.IsCompleteEmbedding.completeLatticeHom_apply`). It sends `e p` to `e' (f p)`,
-it is injective, and it is the only `sSup`-preserving map doing so. -/
+/-- The complete homomorphism of completions induced by a complete embedding $`f : P \to Q`, for
+completion maps $`e : P \to B` and $`e' : Q \to C` into complete Boolean algebras: an element $`b`
+is sent to the supremum of the images $`e'(f(p))` of the conditions $`p` with $`e p \le b`
+({forward}`TauCeti.Forcing.IsCompleteEmbedding.completeLatticeHom_apply`). It sends $`e(p)` to
+$`e'(f(p))`, it is injective, and it is the only {name}`sSup`-preserving map doing so. -/
 def completeLatticeHom : CompleteLatticeHom B C where
   toFun b := ⨆ (p) (_ : e p ≤ b), e' (f p)
   map_sSup' s := by
@@ -316,7 +325,8 @@ theorem completeLatticeHom_apply (b : B) :
     (hf.completeLatticeHom e e') b = ⨆ (p) (_ : e p ≤ b), e' (f p) :=
   (rfl)
 
-/-- The complete homomorphism induced by a complete embedding `f` sends `e p` to `e' (f p)`. -/
+/-- The complete homomorphism induced by a complete embedding {lean}`f` sends {lean}`e p` to
+{lean}`e' (f p)`. -/
 @[simp]
 theorem completeLatticeHom_apply_apply (p : P) : (hf.completeLatticeHom e e') (e p) = e' (f p) := by
   rw [completeLatticeHom_apply]
@@ -329,8 +339,8 @@ theorem injective_completeLatticeHom : Function.Injective ⇑(hf.completeLattice
     rw [completeLatticeHom_apply_apply]
     exact e'.ne_bot (f p)
 
-/-- **Uniqueness of the induced homomorphism.** A map `B → C` preserving suprema and sending each
-`e p` to `e' (f p)` is the complete homomorphism induced by the complete embedding `f`. -/
+/-- *Uniqueness of the induced homomorphism.* A map $`B \to C` preserving suprema and sending each
+$`e(p)` to $`e'(f(p))` is the complete homomorphism induced by the complete embedding {lean}`f`. -/
 theorem eq_completeLatticeHom {F : Type*} [FunLike F B C] [sSupHomClass F B C] {φ : F}
     (h : ∀ p, φ (e p) = e' (f p)) : ⇑φ = ⇑(hf.completeLatticeHom e e') := by
   ext b
@@ -342,10 +352,10 @@ end IsCompleteEmbedding
 variable [CompleteBooleanAlgebra B] [CompleteBooleanAlgebra C] (e : CompletionMap P B)
   (e' : CompletionMap Q C)
 
-/-- **Complete homomorphisms of completions give complete embeddings.** Let `e : P → B` and
-`e' : Q → C` be completion maps into complete Boolean algebras. A monotone map `f : P → Q` is a
-complete embedding as soon as some complete homomorphism `φ : B → C` sends each `e p` to
-`e' (f p)`. -/
+/-- *Complete homomorphisms of completions give complete embeddings.* Let $`e : P \to B` and
+$`e' : Q \to C` be completion maps into complete Boolean algebras. A monotone map $`f : P \to Q` is
+a complete embedding as soon as some complete homomorphism $`\varphi : B \to C` sends each $`e(p)`
+to $`e'(f(p))`. -/
 theorem isCompleteEmbedding_of_apply_eq {F : Type*} [FunLike F B C]
     [CompleteLatticeHomClass F B C] (hf : Monotone f) (φ : F) (h : ∀ p, φ (e p) = e' (f p)) :
     IsCompleteEmbedding f where
@@ -368,12 +378,12 @@ theorem isCompleteEmbedding_of_apply_eq {F : Type*} [FunLike F B C]
       exact (e'.disjoint_iff.2 hc).le_compl_left
     exact ((OrderHomClass.mono e hp').trans hp).trans (sInf_le hqp')
 
-/-- **Complete embeddings are the maps extending to complete homomorphisms of completions.** Let
-`e : P → B` and `e' : Q → C` be completion maps into complete Boolean algebras. A map `f : P → Q`
-is a complete embedding exactly when it is monotone and some complete homomorphism `φ : B → C`
-sends each `e p` to `e' (f p)`; such a `φ` is then injective
-(`TauCeti.Forcing.IsCompleteEmbedding.injective_completeLatticeHom`) and unique
-(`TauCeti.Forcing.IsCompleteEmbedding.eq_completeLatticeHom`). -/
+/-- *Complete embeddings are the maps extending to complete homomorphisms of completions.* Let
+$`e : P \to B` and $`e' : Q \to C` be completion maps into complete Boolean algebras. A map
+$`f : P \to Q` is a complete embedding exactly when it is monotone and some complete homomorphism
+$`\varphi : B \to C` sends each $`e(p)` to $`e'(f(p))`; such a $`\varphi` is then injective
+({name}`TauCeti.Forcing.IsCompleteEmbedding.injective_completeLatticeHom`) and unique
+({name}`TauCeti.Forcing.IsCompleteEmbedding.eq_completeLatticeHom`). -/
 theorem isCompleteEmbedding_iff_exists_completeLatticeHom :
     IsCompleteEmbedding f ↔
       Monotone f ∧ ∃ φ : CompleteLatticeHom B C, ∀ p, φ (e p) = e' (f p) :=

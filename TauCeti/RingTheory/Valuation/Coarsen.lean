@@ -8,53 +8,65 @@ module
 public import Mathlib.RingTheory.Valuation.Basic
 public import TauCeti.Algebra.Order.Group.Cofinal
 public import TauCeti.RingTheory.Valuation.CharacteristicGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coarsening a valuation by a convex subgroup
 
-Collapsing a convex subgroup `H` of the value units of `Γ₀` coarsens any `Γ₀`-valued
-valuation: values are pushed along `Γ₀ ≃ WithZero Γ₀ˣ → WithZero (Γ₀ˣ ⧸ H)`, which is
-monotone precisely because `H` is convex. The support is unchanged, bounds by `1` survive,
-and a value that is at most `1` whose unit avoids `H` lands strictly below `1` — the three
-facts the height-one generization of Wedhorn's Lemma 7.45 consumes.
+Collapsing a convex subgroup $`H` of the value units of $`\Gamma_0` coarsens any $`\Gamma_0`-valued
+valuation: values are pushed along
+$`\Gamma_0 \simeq \operatorname{WithZero}(\Gamma_0^\times) \to \operatorname{WithZero}(\Gamma_0^\times / H)`,
+which is monotone precisely because $`H` is convex. The support is unchanged, bounds by $`1`
+survive, and a value that is at most $`1` whose unit avoids $`H` lands strictly below $`1` — the
+three facts the height-one generization of Wedhorn's Lemma 7.45 consumes.
 
 ## Main definitions
 
-* `TauCeti.coarsenMapOfValueGroup` : the monoid-with-zero map
-  `Γ₀ → WithZero (Γ₀ˣ ⧸ H.toSubgroup)`.
-* `Valuation.coarsenByUnits` : the coarsened valuation.
+* {forward}`TauCeti.coarsenMapOfValueGroup` : the monoid-with-zero map
+  $`\Gamma_0 \to \operatorname{WithZero}(\Gamma_0^\times / H)`.
+* {forward}`Valuation.coarsenByUnits` : the coarsened valuation.
 
 ## Main results
 
-* `TauCeti.coarsenMapOfValueGroup_le_iff` : two nonzero values compare after coarsening iff they
-  already compare or their quotient lies in `H`.
-* `Valuation.coarsenByUnits_supp` : coarsening preserves the support.
-* `Valuation.coarsenByUnits_lt_one_of_notMem` : the collapse detects non-membership — a value
-  at most `1` whose unit avoids `H` drops strictly below `1`. (Bounds by `1` come from
-  `coarsenMapOfValueGroup_monotone` directly; no specialization is exported for them.)
-* `Valuation.cofinalValue_coarsenByUnits_restrict` : coarsening by a proper convex subgroup
-  preserves cofinality of a value. This needs no topology on `A`.
+* {forward}`TauCeti.coarsenMapOfValueGroup_le_iff` : two nonzero values compare after coarsening iff
+  they already compare or their quotient lies in $`H`.
+* {forward}`Valuation.coarsenByUnits_supp` : coarsening preserves the support.
+* {forward}`Valuation.coarsenByUnits_lt_one_of_notMem` : the collapse detects non-membership — a
+  value at most $`1` whose unit avoids $`H` drops strictly below $`1`. (Bounds by $`1` come from
+  {forward (full := TauCeti.coarsenMapOfValueGroup_monotone)}`coarsenMapOfValueGroup_monotone`
+  directly; no specialization is exported for them.)
+* {forward}`Valuation.cofinalValue_coarsenByUnits_restrict` : coarsening by a proper convex subgroup
+  preserves cofinality of a value. This needs no topology on $`A`.
 
 ## Provenance
 
 The coarsening construction itself is adapted from AINTLIB (see References),
-`projects/AdicSpaces/Adic spaces/ValuationCoarsening.lean`: `TauCeti.coarsenMapOfValueGroup`,
-`Valuation.coarsenByUnits` and the collapse statements about them are that file's, with its local
-`WithZero.mapMonoidWithZeroHom` block replaced by Mathlib's `WithZero.map'` and the composite
-shaped as in Mathlib's own `LinearOrderedCommGroupWithZero` locally-finite instance.
+[projects/AdicSpaces/Adic
+spaces/ValuationCoarsening.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/ValuationCoarsening.lean):
+{forward}`TauCeti.coarsenMapOfValueGroup`, {forward}`Valuation.coarsenByUnits` and the collapse
+statements about them are that file's, with its local WithZero.mapMonoidWithZeroHom block replaced
+by Mathlib's {name}`WithZero.map'` and the composite shaped as in Mathlib's own
+{name}`LinearOrderedCommGroupWithZero` locally-finite instance.
 
-`Valuation.cofinalValue_coarsenByUnits_restrict` is not from that development. It is the
+{forward}`Valuation.cofinalValue_coarsenByUnits_restrict` is not from that development. It is the
 topology-free cofinality ingredient of Wedhorn's Remark 7.11(2), not the remark itself: the
-continuity statement the remark makes is `Valuation.IsContinuous.coarsenByUnits_restrict` in
-`TauCeti.RingTheory.Huber.Continuous.Coarsen`, which consumes this one. The order-level step it
-rests on is `TauCeti.IsCofinalElement.quotientMk`, which is Wedhorn Corollary 1.21 and already on
-hand; nothing about strictness is redone here.
+continuity statement the remark makes is
+{name (scope := "TauCeti.RingTheory.Huber.Continuous.Coarsen")}`Valuation.IsContinuous.coarsenByUnits_restrict`
+in {module -checked}`TauCeti.RingTheory.Huber.Continuous.Coarsen`, which consumes this one. The
+order-level step it rests on is {name}`TauCeti.IsCofinalElement.quotientMk`, which is Wedhorn
+Corollary 1.21 and already on hand; nothing about strictness is redone here.
 
 ## References
 
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), around Lemma 7.45.
-* [C. Birkbeck, *AINTLIB*](https://github.com/CBirkbeck/AINTLIB), branch `dev/adic-spaces`,
-  commit `37bbdaeb`, `projects/AdicSpaces/Adic spaces/ValuationCoarsening.lean`.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), around Lemma 7.45.
+* [C. Birkbeck, _AINTLIB_](https://github.com/CBirkbeck/AINTLIB), branch
+  [dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces), commit
+  [37bbdaeb][AINTLIB-37bbdae], [projects/AdicSpaces/Adic
+  spaces/ValuationCoarsening.lean](https://github.com/CBirkbeck/AINTLIB/blob/dev/adic-spaces/projects/AdicSpaces/Adic%20spaces/ValuationCoarsening.lean).
+
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 namespace TauCeti
@@ -66,15 +78,15 @@ open TauCeti.ConvexSubgroup
 variable {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
 open Classical in
-/-- The coarsening map `Γ₀ → WithZero (Γ₀ˣ ⧸ H.toSubgroup)`: identify `Γ₀` with
-`WithZero Γ₀ˣ` and collapse `H`. -/
+/-- The coarsening map {lean}`Γ₀ → WithZero (Γ₀ˣ ⧸ H.toSubgroup)`: identify {lean}`Γ₀` with
+{lean}`WithZero Γ₀ˣ` and collapse {lean}`H`. -/
 noncomputable def coarsenMapOfValueGroup (H : ConvexSubgroup Γ₀ˣ) :
     Γ₀ →*₀ WithZero (Γ₀ˣ ⧸ H.toSubgroup) :=
   (WithZero.map' (QuotientGroup.mk' H.toSubgroup)).comp
     (OrderMonoidIso.withZeroUnits (α := Γ₀)).symm.toMonoidWithZeroHom
 
 open Classical in
-/-- The coarsening map is monotone; convexity of `H` is what orders the quotient. -/
+/-- The coarsening map is monotone; convexity of {lean}`H` is what orders the quotient. -/
 theorem coarsenMapOfValueGroup_monotone (H : ConvexSubgroup Γ₀ˣ) :
     Monotone (coarsenMapOfValueGroup H) :=
   (WithZero.map'_mono H.quotientMk_monotone).comp
@@ -90,8 +102,9 @@ theorem coarsenMapOfValueGroup_apply_coe (H : ConvexSubgroup Γ₀ˣ) (g : Γ₀
   rw [coarsenMapOfValueGroup, MonoidWithZeroHom.comp_apply, h, WithZero.map'_coe]
 
 open Classical in
-/-- **Comparison after coarsening.** Two nonzero values `a` and `b` compare after collapsing `H`
-exactly when `a ≤ b` already holds or the quotient `b⁻¹ * a` of their units lies in `H`. -/
+/-- *Comparison after coarsening.* Two nonzero values {lean}`a` and {lean}`b` compare after
+collapsing {lean}`H` exactly when $`a \le b` already holds or the quotient $`b^{-1} \cdot a` of
+their units lies in {lean}`H`. -/
 theorem coarsenMapOfValueGroup_le_iff (H : ConvexSubgroup Γ₀ˣ) {a b : Γ₀} (ha : a ≠ 0)
     (hb : b ≠ 0) :
     coarsenMapOfValueGroup H a ≤ coarsenMapOfValueGroup H b ↔
@@ -102,7 +115,7 @@ theorem coarsenMapOfValueGroup_le_iff (H : ConvexSubgroup Γ₀ˣ) {a b : Γ₀}
     mem_toSubgroup, ← Units.val_le_val, Units.val_mk0, Units.val_mk0]
 
 open Classical in
-/-- The coarsening map collapses a unit to `1` exactly when the unit lies in `H`. -/
+/-- The coarsening map collapses a unit to $`1` exactly when the unit lies in {lean}`H`. -/
 theorem coarsenMapOfValueGroup_coe_eq_one_iff (H : ConvexSubgroup Γ₀ˣ) (g : Γ₀ˣ) :
     coarsenMapOfValueGroup H (g : Γ₀) = 1 ↔ g ∈ H := by
   rw [coarsenMapOfValueGroup_apply_coe, ← WithZero.coe_one, WithZero.coe_inj,
@@ -133,8 +146,8 @@ theorem coarsenByUnits_apply (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ
     v.coarsenByUnits H r = coarsenMapOfValueGroup H (v r) :=
   Valuation.map_apply _ _ _
 
-/-- If `v(p) / v(q)` is the unit `u`, then the coarsened values satisfy `v/H(p) / v/H(q) = [u]`,
-the class of `u` in `Γ₀ˣ ⧸ H`. -/
+/-- If $`v(p) / v(q)` is the unit {lean}`u`, then the coarsened values satisfy
+$`v/H(p) / v/H(q) = [u]`, the class of {lean}`u` in $`\Gamma_0^x / H`. -/
 theorem coarsenByUnits_div_eq_coe_mk (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ) {u : Γ₀ˣ}
     {p q : R} (hu : v p / v q = u) :
     v.coarsenByUnits H p / v.coarsenByUnits H q =
@@ -142,7 +155,7 @@ theorem coarsenByUnits_div_eq_coe_mk (v : Valuation R Γ₀) (H : ConvexSubgroup
   rw [coarsenByUnits_apply, coarsenByUnits_apply, ← map_div₀, hu, coarsenMapOfValueGroup_apply_coe,
     QuotientGroup.mk'_apply]
 
-/-- A value at most `1` whose unit avoids `H` lands strictly below `1` after coarsening. -/
+/-- A value at most $`1` whose unit avoids {lean}`H` lands strictly below $`1` after coarsening. -/
 theorem coarsenByUnits_lt_one_of_notMem (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     {a : R} (ha_ne : v a ≠ 0) (ha_le : v a ≤ 1)
     (hm : Units.mk0 (v a) ha_ne ∉ H) : v.coarsenByUnits H a < 1 := by
@@ -170,16 +183,17 @@ theorem coarsenByUnits_supp (v : Valuation S Γ₀) (H : ConvexSubgroup Γ₀ˣ)
 end Supp
 
 open MonoidWithZeroHom in
-/-- **Coarsening by a proper convex subgroup preserves cofinality of a value.** This is the half of
+/-- *Coarsening by a proper convex subgroup preserves cofinality of a value.* This is the half of
 Wedhorn Remark 7.11(2) that properness is needed for: the coarsening map is monotone but not
 strictly so, and properness is exactly what supplies the room to recover a strict inequality.
 
-The recovery itself is not redone here. Cofinality of `v a` says that the powers of the unit
-`v a` fall below every element of the value group, which is `TauCeti.IsCofinalElement` for that
-group; `TauCeti.IsCofinalElement.quotientMk` — Wedhorn Corollary 1.21 — carries that to the
-quotient by `H`, and properness is the hypothesis it asks for. What is left is bookkeeping: the
-coarsened value monoid embeds in `WithZero (Γˣ ⧸ H)`, so a cofinal element of the *whole*
-quotient group is in particular below every value the coarsened valuation attains. -/
+The recovery itself is not redone here. Cofinality of {lean}`v a` says that the powers of the unit
+{lean}`v a` fall below every element of the value group, which is {name}`TauCeti.IsCofinalElement`
+for that group; {name}`TauCeti.IsCofinalElement.quotientMk` — Wedhorn Corollary 1.21 — carries that
+to the quotient by {lean}`H`, and properness is the hypothesis it asks for. What is left is
+bookkeeping: the coarsened value monoid embeds in $`\operatorname{WithZero}(\Gamma^\times / H)`, so
+a cofinal element of the _whole_ quotient group is in particular below every value the coarsened
+valuation attains. -/
 theorem cofinalValue_coarsenByUnits_restrict {A : Type*} [Ring A] {v : Valuation A Γ₀}
     {H : ConvexSubgroup (v.ValueGroup₀)ˣ} (hH : H ≠ ⊤) {a : A}
     (hcof : CofinalValue v a) : CofinalValue (v.restrict.coarsenByUnits H) a := by

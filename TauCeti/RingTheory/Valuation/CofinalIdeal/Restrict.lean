@@ -9,71 +9,88 @@ public import TauCeti.RingTheory.Valuation.CofinalIdeal.Greatest
 public import TauCeti.RingTheory.Valuation.Continuous.Basic
 public import TauCeti.RingTheory.Valuation.RestrictToConvex
 import TauCeti.Algebra.Order.Hom.MonoidWithZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting a valuation to `cΓ_v(I)`
+# Restricting a valuation to $`c\Gamma_v(I)`
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), §7.1.2.**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), §7.1.2.*
 
-`Valuation.restrictToConvex` restricts a valuation to an arbitrary convex subgroup of the units
-of its value monoid. This file specialises it to the convex subgroup that matters for
-`Spv (A, I)`: the characteristic subgroup `cΓ_v(I)` of an ideal, from Wedhorn's Definition 7.3.
+{name}`Valuation.restrictToConvex` restricts a valuation to an arbitrary convex subgroup of the
+units of its value monoid. This file specialises it to the convex subgroup that matters for
+$`\operatorname{Spv}(A, I)`: the characteristic subgroup $`c\Gamma_v(I)` of an ideal, from Wedhorn's
+Definition 7.3.
 
-Two things have to be arranged. `cΓ_v(I)` lives in the value *group*, so it is transported onto
-the units of the value monoid by `ConvexSubgroup.comapUnitsWithZero`; and the restriction needs
-`cΓ_v(I)` to absorb every attained value `≥ 1`, which holds because it contains `cΓ_v`.
+Two things have to be arranged. $`c\Gamma_v(I)` lives in the value _group_, so it is transported
+onto the units of the value monoid by
+{name (full := TauCeti.ConvexSubgroup.comapUnitsWithZero)}`ConvexSubgroup.comapUnitsWithZero`; and
+the restriction needs $`c\Gamma_v(I)` to absorb every attained value $`\ge 1`, which holds because
+it contains $`c\Gamma_v`.
 
-The point-level map on `Spv A` that Wedhorn's retraction `r_I` is built from lives in
-`TauCeti.AlgebraicGeometry.AdicSpace.RestrictToIdeal`.
+The point-level map on $`\operatorname{Spv}(A)` that Wedhorn's retraction $`r_I` is built from lives
+in {module -checked}`TauCeti.AlgebraicGeometry.AdicSpace.RestrictToIdeal`.
 
 ## Main definitions
 
-* `Valuation.RestrictedValues` : the value monoid the restriction lands in.
-* `Valuation.restrictToIdeal` : the restricted valuation `v|cΓ_v(I)`.
+* {forward}`Valuation.RestrictedValues` : the value monoid the restriction lands in.
+* {forward}`Valuation.restrictToIdeal` : the restricted valuation $`v|c\Gamma_v(I)`.
 
 ## Main results
 
-* `Valuation.restrictToIdeal_apply_of_notMem`,
-  `Valuation.restrictToIdeal_apply_of_eq_zero` : the two vanishing branches.
-* `Valuation.restrictToIdeal_eq_zero_iff` : where the restriction vanishes, totally.
-* `Valuation.restrictToIdeal_le_iff` : how restricted values compare, totally.
-* `Valuation.restrictToIdeal_ne_zero_of_le` : the restriction keeps every value above a
+* {forward}`Valuation.restrictToIdeal_apply_of_notMem`,
+  {forward}`Valuation.restrictToIdeal_apply_of_eq_zero` : the two vanishing branches.
+* {forward}`Valuation.restrictToIdeal_eq_zero_iff` : where the restriction vanishes, totally.
+* {forward}`Valuation.restrictToIdeal_le_iff` : how restricted values compare, totally.
+* {forward}`Valuation.restrictToIdeal_ne_zero_of_le` : the restriction keeps every value above a
   kept value.
-* `Valuation.restrictToIdeal_lt_restrictToIdeal_iff` : below a kept value, the restriction
-  compares exactly as `v` does.
-* `Valuation.IsContinuous.restrictToIdeal` : the restriction of a continuous valuation is
+* {forward}`Valuation.restrictToIdeal_lt_restrictToIdeal_iff` : below a kept value, the restriction
+  compares exactly as $`v` does.
+* {forward}`Valuation.IsContinuous.restrictToIdeal` : the restriction of a continuous valuation is
   continuous.
-* `Valuation.exists_mem_restrictToIdeal_ne_zero` : **Wedhorn Lemma 7.5(3)**, that the
-  restriction does not vanish identically on `I` unless `v` does.
-* `Valuation.restrictToIdeal_ne_zero_of_isAdmissible` : it does not kill a denominator
+* {forward}`Valuation.exists_mem_restrictToIdeal_ne_zero` : *Wedhorn Lemma 7.5(3)*, that the
+  restriction does not vanish identically on $`I` unless $`v` does.
+* {forward}`Valuation.restrictToIdeal_ne_zero_of_isAdmissible` : it does not kill a denominator
   dominating an admissible numerator set.
 
-The *characterisation* lemmas — the vanishing branches, `restrictToIdeal_eq_zero_iff` and
-`restrictToIdeal_le_iff` — are phrased through `cΓ_v(I)` itself or through vanishing of the
-restriction, so a consumer of them never names the transport. `one_le_restrictToIdeal` mentions
-neither, being an order fact about `v.restrict`.
+The _characterisation_ lemmas — the vanishing branches,
+{forward (full := Valuation.restrictToIdeal_eq_zero_iff)}`restrictToIdeal_eq_zero_iff` and
+{forward (full := Valuation.restrictToIdeal_le_iff)}`restrictToIdeal_le_iff` — are phrased through
+$`c\Gamma_v(I)` itself or through vanishing of the restriction, so a consumer of them never names
+the transport. {forward (full := Valuation.one_le_restrictToIdeal)}`one_le_restrictToIdeal` mentions
+neither, being an order fact about {name}`Valuation.restrict` of $`v`.
 
-The transport is named by four declarations, each unavoidably. `RestrictedValues` *is* the
-transported subgroup with a zero adjoined, and the private `restrictToIdeal_def` is the
-definitional unfolding and so carries the boundedness hypothesis over it. The two comparison
-lemmas against an abstract bound, `coe_le_restrictToIdeal_iff` and `restrictToIdeal_lt_coe_iff`,
-quantify over a member of that subgroup: their whole point is to compare a restricted value
-against a bound arriving from the value group rather than from a ring element, and such a bound
-*is* an element of the transported subgroup. A cofinality argument needs them in that form.
+The transport is named by four declarations, each unavoidably.
+{forward (full := Valuation.RestrictedValues)}`RestrictedValues` _is_ the transported subgroup with
+a zero adjoined, and the private {forward}`Valuation.restrictToIdeal_def` is the definitional
+unfolding and so carries the boundedness hypothesis over it. The two comparison lemmas against an
+abstract bound, {forward (full := Valuation.coe_le_restrictToIdeal_iff)}`coe_le_restrictToIdeal_iff`
+and {forward (full := Valuation.restrictToIdeal_lt_coe_iff)}`restrictToIdeal_lt_coe_iff`, quantify
+over a member of that subgroup: their whole point is to compare a restricted value against a bound
+arriving from the value group rather than from a ring element, and such a bound _is_ an element of
+the transported subgroup. A cofinality argument needs them in that form.
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §7.1.2
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §7.1.2
 
 ## Provenance
 
-The construction is the one called `restrictIdeal` in AINTLIB
-(`github.com/CBirkbeck/AINTLIB`, Apache-2.0), branch `dev/adic-spaces` at commit
-`37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, project `projects/AdicSpaces/`, file
-`Adic spaces/CharacteristicSubgroup.lean`, built there on `restrictToConvexBounded`. The
-port was checked against that source rather than copied: AINTLIB's `cGammaIdeal` is already
-phrased on `Γ₀ˣ` and so needs no transport, whereas `cΓ_v(I)` here lives in the value group and
-is carried across by `ConvexSubgroup.comapUnitsWithZero`.
+The construction is the one called restrictIdeal in AINTLIB
+([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces) at commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], project
+[projects/AdicSpaces/](https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces),
+file [Adic
+spaces/CharacteristicSubgroup.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/CharacteristicSubgroup.lean),
+built there on restrictToConvexBounded. The port was checked against that source rather than copied:
+AINTLIB's cGammaIdeal is already phrased on $`\Gamma_0^x` and so needs no transport, whereas
+$`c\Gamma_v(I)` here lives in the value group and is carried across by
+{name (full := TauCeti.ConvexSubgroup.comapUnitsWithZero)}`ConvexSubgroup.comapUnitsWithZero`.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
 -/
 
 public section
@@ -86,8 +103,8 @@ variable {A : Type*} [CommRing A] {Γ₀ : Type*} [LinearOrderedCommGroupWithZer
 
 /-- The units identification takes the unit of a restricted value to the value-group element it
 names. This is the bridge between membership in a transported convex subgroup, which is phrased
-through `OrderMonoidIso.unitsWithZero`, and the introduction rules for `cΓ_v(I)`, which are
-phrased through `valueGroup.mk`. -/
+through {name}`OrderMonoidIso.unitsWithZero`, and the introduction rules for $`c\Gamma_v(I)`, which
+are phrased through {name}`valueGroup.mk`. -/
 private theorem unitsWithZero_mk0_restrict (v : Valuation A Γ₀) {a : A}
     (h0 : v a ≠ 0) (ha : v.restrict a ≠ 0) :
     OrderMonoidIso.unitsWithZero (Units.mk0 (v.restrict a) ha) =
@@ -95,9 +112,9 @@ private theorem unitsWithZero_mk0_restrict (v : Valuation A Γ₀) {a : A}
   rw [← WithZero.coe_inj, ← v.restrict_eq_mk h0]
   exact OrderMonoidIso.coe_unitsWithZero_apply _
 
-/-- `cΓ_v(I)`, transported onto the units of the value monoid, absorbs every attained value
-`≥ 1`. This is exactly the hypothesis `Valuation.restrictToConvex` needs, and it holds because
-`cΓ_v(I)` contains `cΓ_v`, which contains every attained value `≥ 1`. -/
+/-- $`c\Gamma_v(I)`, transported onto the units of the value monoid, absorbs every attained value
+$`\ge 1`. This is exactly the hypothesis {name}`Valuation.restrictToConvex` needs, and it holds
+because $`c\Gamma_v(I)` contains $`c\Gamma_v`, which contains every attained value $`\ge 1`. -/
 private theorem mk0_restrict_mem_comapUnitsWithZero (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
     (a : A) (ha : v.restrict a ≠ 0) (h1 : 1 ≤ v.restrict a) :
@@ -110,7 +127,7 @@ private theorem mk0_restrict_mem_comapUnitsWithZero (v : Valuation A Γ₀) (I :
   have hr : v.restrict 1 ≤ v.restrict a := by simpa using h1
   simpa using v.restrict_le_iff.mp hr
 
-/-- The value monoid of the restricted valuation: `cΓ_v(I)`, transported onto the units of the
+/-- The value monoid of the restricted valuation: $`c\Gamma_v(I)`, transported onto the units of the
 value monoid, with a zero adjoined. -/
 -- Named rather than written inline because downstream statements need it as a
 -- `LinearOrderedCommGroupWithZero`. `Valuation` asks only for the monoid class, so an inline
@@ -121,7 +138,7 @@ abbrev RestrictedValues (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) : Type _ :=
   WithZero (ConvexSubgroup.comapUnitsWithZero (characteristicSubgroupOfIdeal v I hfg)).toSubgroup
 
-/-- `RestrictedValues` is a linearly ordered commutative group with zero. -/
+/-- {name}`RestrictedValues` is a linearly ordered commutative group with zero. -/
 -- Registered explicitly so downstream statements find this instance rather than `WithZero`'s
 -- monoid instance: without it the abbreviation unfolds and the monoid instance wins.
 noncomputable instance instLinearOrderedCommGroupWithZeroRestrictedValues (v : Valuation A Γ₀)
@@ -129,19 +146,19 @@ noncomputable instance instLinearOrderedCommGroupWithZeroRestrictedValues (v : V
     LinearOrderedCommGroupWithZero (RestrictedValues v I hfg) :=
   inferInstance
 
-/-- **Wedhorn §7.1.2: the restriction `v ↦ v|cΓ_v(I)`.** Values whose unit lies in `cΓ_v(I)` are
-kept; every other value is sent to `0`. -/
+/-- *Wedhorn §7.1.2: the restriction $`v \mapsto v|c\Gamma_v(I)`.* Values whose unit lies in
+$`c\Gamma_v(I)` are kept; every other value is sent to $`0`. -/
 noncomputable def restrictToIdeal (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     Valuation A (RestrictedValues v I hfg) :=
   (v.restrict).restrictToConvex _ (mk0_restrict_mem_comapUnitsWithZero v I hfg)
 
-/-- **The defining unfolding**, so that the lemmas below rewrite through it rather than relying
-on `restrictToIdeal` unfolding implicitly. The boundedness hypothesis is taken as an argument;
+/-- *The defining unfolding*, so that the lemmas below rewrite through it rather than relying
+on {name}`restrictToIdeal` unfolding implicitly. The boundedness hypothesis is taken as an argument;
 by proof irrelevance any proof of it gives the same restriction.
 
-Private: it is stated against the `restrictToConvex` representation and makes the caller supply a
-transport-level boundedness proof, neither of which a consumer should have to see. The
+Private: it is stated against the {name}`restrictToConvex` representation and makes the caller
+supply a transport-level boundedness proof, neither of which a consumer should have to see. The
 characterisation lemmas below are the public interface. -/
 private theorem restrictToIdeal_def (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
@@ -151,18 +168,19 @@ private theorem restrictToIdeal_def (v : Valuation A Γ₀) (I : Ideal A)
     v.restrictToIdeal I hfg = (v.restrict).restrictToConvex _ hH :=
   (rfl)
 
-/-! ### The restriction, characterised through `cΓ_v(I)`
+/-! ### The restriction, characterised through $`c\Gamma_v(I)`
 
-`restrictToIdeal` keeps or discards a value according to membership in the *transported*
-`cΓ_v(I)`, which is not the form a consumer holds: the introduction rules for `cΓ_v(I)` speak
-about the value group. The bridge below converts between the two, and the lemmas after it are
+{forward}`restrictToIdeal` keeps or discards a value according to membership in the _transported_
+$`c\Gamma_v(I)`, which is not the form a consumer holds: the introduction rules for $`c\Gamma_v(I)`
+speak about the value group. The bridge below converts between the two, and the lemmas after it are
 stated so that no consumer has to unfold the definition or mention the transport. -/
 
-/-- **The bridge.** A value's unit lies in the transported `cΓ_v(I)` exactly when the value,
-read in the value group, lies in `cΓ_v(I)` itself.
+/-- *The bridge.* A value's unit lies in the transported $`c\Gamma_v(I)` exactly when the value,
+read in the value group, lies in $`c\Gamma_v(I)` itself.
 
-Private: it is the units-transport implementation, and every lemma below applies it internally,
-so no consumer has to name `comapUnitsWithZero`. -/
+Private: it is the units-transport implementation, and every lemma below applies it internally, so
+no consumer has to name
+{name (full := TauCeti.ConvexSubgroup.comapUnitsWithZero)}`comapUnitsWithZero`. -/
 private theorem mk0_restrict_mem_comapUnitsWithZero_iff (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a : A}
     (h0 : v a ≠ 0) :
@@ -171,11 +189,11 @@ private theorem mk0_restrict_mem_comapUnitsWithZero_iff (v : Valuation A Γ₀) 
       valueGroup.mk (v : A →*₀ Γ₀) 1 a (by simp) h0 ∈ characteristicSubgroupOfIdeal v I hfg := by
   rw [ConvexSubgroup.mem_comapUnitsWithZero, unitsWithZero_mk0_restrict v h0 _]
 
-/-- Off `cΓ_v(I)`, the restriction vanishes. The hypothesis is non-membership in `cΓ_v(I)`
-itself; the transport is applied internally.
+/-- Off $`c\Gamma_v(I)`, the restriction vanishes. The hypothesis is non-membership in
+$`c\Gamma_v(I)` itself; the transport is applied internally.
 
-Not `@[simp]`: `restrictToIdeal_eq_zero_iff` is the simp-normal form for a vanishing
-restriction, and it rewrites this lemma's left-hand side, which `simpNF` rejects. -/
+Not {attr}`@[simp]`: {forward}`restrictToIdeal_eq_zero_iff` is the simp-normal form for a vanishing
+restriction, and it rewrites this lemma's left-hand side, which the simpNF linter rejects. -/
 theorem restrictToIdeal_apply_of_notMem (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a : A}
     (h0 : v a ≠ 0)
@@ -186,7 +204,7 @@ by
   exact restrictToConvex_apply_of_notMem _ _ _ _
     (fun hmem => hm ((mk0_restrict_mem_comapUnitsWithZero_iff v I hfg h0).mp hmem))
 
-/-- The restriction vanishes wherever `v` does. -/
+/-- The restriction vanishes wherever {lean}`v` does. -/
 @[simp]
 theorem restrictToIdeal_apply_of_eq_zero (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a : A}
@@ -195,9 +213,10 @@ by
   rw [restrictToIdeal_def v I hfg (mk0_restrict_mem_comapUnitsWithZero v I hfg)]
   exact restrictToConvex_apply_of_eq_zero _ _ _ (v.restrict_eq_zero_iff.mpr h0)
 
-/-- **Where the restriction vanishes at a nonzero value**, stated through `cΓ_v(I)` itself.
-`restrictToIdeal_eq_zero_iff` is the total form, and is the `@[simp]` one: tagging this
-branch too makes its left-hand side reducible by that lemma, which `simpNF` rejects. -/
+/-- *Where the restriction vanishes at a nonzero value*, stated through $`c\Gamma_v(I)` itself.
+{forward}`restrictToIdeal_eq_zero_iff` is the total form, and is the {attr}`@[simp]` one: tagging
+this branch too makes its left-hand side reducible by that lemma, which the simpNF linter rejects.
+-/
 theorem restrictToIdeal_eq_zero_iff_of_ne (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a : A}
     (h0 : v a ≠ 0) :
@@ -209,9 +228,9 @@ theorem restrictToIdeal_eq_zero_iff_of_ne (v : Valuation A Γ₀) (I : Ideal A)
       (fun h => h0 (v.restrict_eq_zero_iff.mp h))).trans
     (not_congr (mk0_restrict_mem_comapUnitsWithZero_iff v I hfg h0))
 
-/-- **Where the restriction vanishes, totally**: at the zeros of `v`, and where `v` is nonzero
-but its value escapes `cΓ_v(I)`. `restrictToIdeal_eq_zero_iff_of_ne` is the nonzero branch, in
-the form consumers holding a nonvanishing hypothesis want. -/
+/-- *Where the restriction vanishes, totally*: at the zeros of {lean}`v`, and where {lean}`v` is
+nonzero but its value escapes $`c\Gamma_v(I)`. {name}`restrictToIdeal_eq_zero_iff_of_ne` is the
+nonzero branch, in the form consumers holding a nonvanishing hypothesis want. -/
 @[simp]
 theorem restrictToIdeal_eq_zero_iff (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) (a : A) :
@@ -230,10 +249,10 @@ theorem restrictToIdeal_eq_zero_iff (v : Valuation A Γ₀) (I : Ideal A)
       exact (mk0_restrict_mem_comapUnitsWithZero_iff v I hfg h0).mp hmem
 
 /-- On values kept by the restriction, the order is both preserved and reflected — stated
-through membership in `cΓ_v(I)` itself.
+through membership in $`c\Gamma_v(I)` itself.
 
-Not `@[simp]`: `restrictToIdeal_le_iff` is the simp-normal form for a comparison of restricted
-values, and it rewrites this lemma's left-hand side, which `simpNF` rejects. -/
+Not {attr}`@[simp]`: {forward}`restrictToIdeal_le_iff` is the simp-normal form for a comparison of
+restricted values, and it rewrites this lemma's left-hand side, which the simpNF linter rejects. -/
 theorem restrictToIdeal_le_iff_of_mem (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a b : A}
     (h0a : v a ≠ 0) (h0b : v b ≠ 0)
@@ -247,14 +266,14 @@ by
       ((mk0_restrict_mem_comapUnitsWithZero_iff v I hfg h0b).mpr hmb),
     restrict_le_iff]
 
-/-- **Comparison after restriction, totally**: a value discarded by the restriction is below
-everything, a kept value is below only kept values, and two kept values compare exactly as they
-did under `v`. `restrictToIdeal_le_iff_of_mem` is the both-kept branch, in the form consumers
-holding membership hypotheses want.
+/-- *Comparison after restriction, totally*: a value discarded by the restriction is below
+everything, a kept value is below only kept values, and two kept values compare exactly as they did
+under {lean}`v`. {name}`restrictToIdeal_le_iff_of_mem` is the both-kept branch, in the form
+consumers holding membership hypotheses want.
 
 The side conditions are stated as vanishing of the restriction, which
-`restrictToIdeal_eq_zero_iff` turns into membership in `cΓ_v(I)`; so a caller never has to name
-the transported subgroup. -/
+{name}`restrictToIdeal_eq_zero_iff` turns into membership in $`c\Gamma_v(I)`; so a caller never has
+to name the transported subgroup. -/
 @[simp]
 theorem restrictToIdeal_le_iff (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) (a b : A) :
@@ -264,7 +283,7 @@ by
   rw [restrictToIdeal_def v I hfg (mk0_restrict_mem_comapUnitsWithZero v I hfg),
     restrictToConvex_le_iff, restrict_le_iff]
 
-/-- The companion of `restrictToIdeal_lt_coe_iff` with the member on the left. -/
+/-- The companion of {forward}`restrictToIdeal_lt_coe_iff` with the member on the left. -/
 theorem coe_le_restrictToIdeal_iff (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) (a : A)
     (u : (ConvexSubgroup.comapUnitsWithZero
@@ -273,8 +292,8 @@ theorem coe_le_restrictToIdeal_iff (v : Valuation A Γ₀) (I : Ideal A)
       ((u : (v.ValueGroup₀)ˣ) : v.ValueGroup₀) ≤ v.restrict a :=
   coe_le_restrictToConvex_iff _ _ _ a u
 
-/-- Comparing a restricted value against an abstract member of the transported `cΓ_v(I)`,
-back in the value monoid of `v`. This is the form a cofinality argument needs, where the
+/-- Comparing a restricted value against an abstract member of the transported $`c\Gamma_v(I)`,
+back in the value monoid of {lean}`v`. This is the form a cofinality argument needs, where the
 bound comes from the value group rather than from a ring element. -/
 theorem restrictToIdeal_lt_coe_iff (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) (a : A)
@@ -284,18 +303,19 @@ theorem restrictToIdeal_lt_coe_iff (v : Valuation A Γ₀) (I : Ideal A)
       v.restrict a < ((u : (v.ValueGroup₀)ˣ) : v.ValueGroup₀) :=
   restrictToConvex_lt_coe_iff _ _ _ a u
 
-/-- A value at least `1` stays at least `1`: `cΓ_v(I)` keeps every attained value `≥ 1`. -/
+/-- A value at least $`1` stays at least $`1`: $`c\Gamma_v(I)` keeps every attained value $`\ge 1`.
+-/
 theorem one_le_restrictToIdeal (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a : A} (h1 : 1 ≤ v.restrict a) :
     1 ≤ v.restrictToIdeal I hfg a := by
   rw [restrictToIdeal_def v I hfg (mk0_restrict_mem_comapUnitsWithZero v I hfg)]
   exact one_le_restrictToConvex _ _ _ h1
 
-/-- The **meets** branch of `characteristicSubgroupOfIdeal_restrictToIdeal_eq_top`. When `I`
-meets `cΓ_v`, Wedhorn's
-`cΓ_v(I)` collapses to `cΓ_v` itself, so every element of the restricted value group is bracketed
-by a characteristic generator `g ≥ 1` and its inverse; the ring element realising `g` is then the
-witness that the restricted valuation has full characteristic group. -/
+/-- The *meets* branch of {forward}`characteristicSubgroupOfIdeal_restrictToIdeal_eq_top`. When
+{lean}`I` meets $`c\Gamma_v`, Wedhorn's $`c\Gamma_v(I)` collapses to $`c\Gamma_v` itself, so every
+element of the restricted value group is bracketed by a characteristic generator $`g \ge 1` and its
+inverse; the ring element realising $`g` is then the witness that the restricted valuation has full
+characteristic group. -/
 private theorem characteristicSubgroup_restrictToIdeal_eq_top_of_meets (w : Valuation A Γ₀)
     (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
@@ -332,11 +352,11 @@ private theorem characteristicSubgroup_restrictToIdeal_eq_top_of_meets (w : Valu
     rw [← OrderMonoidIso.coe_unitsWithZero_apply, WithZero.coe_le_coe]
     exact hgle
 
-/-- The **not-meets** branch of `characteristicSubgroupOfIdeal_restrictToIdeal_eq_top`. When
-`I` does not meet `cΓ_v`,
-`cΓ_v(I)` is the *greatest* ideal-cofinal convex subgroup, so each `a ∈ I` is already cofinal
-below every member of it — and the members are exactly the nonzero values the restriction keeps,
-so cofinality transfers to the restricted valuation. -/
+/-- The *not-meets* branch of {forward}`characteristicSubgroupOfIdeal_restrictToIdeal_eq_top`. When
+{lean}`I` does not meet $`c\Gamma_v`, $`c\Gamma_v(I)` is the _greatest_ ideal-cofinal convex
+subgroup, so each $`a \in I` is already cofinal below every member of it — and the members are
+exactly the nonzero values the restriction keeps, so cofinality transfers to the restricted
+valuation. -/
 private theorem cofinalValue_restrictToIdeal_of_not_meets (w : Valuation A Γ₀)
     (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
@@ -361,12 +381,12 @@ private theorem cofinalValue_restrictToIdeal_of_not_meets (w : Valuation A Γ₀
     restrictToIdeal_lt_coe_iff, map_pow]
   rwa [OrderMonoidIso.coe_unitsWithZero_apply] at hn
 
-/-- **Wedhorn §7.1.2: the restricted valuation has full characteristic subgroup for `I`.** This
-is the valuation-level content of the landing law — the restriction `v|cΓ_v(I)` satisfies the very
-condition that cuts out `Spv (A, I)`. The point-level statement is
-`TauCeti.ValuationSpectrum.restrictToIdeal_mem_spvOfIdeal`.
+/-- *Wedhorn §7.1.2: the restricted valuation has full characteristic subgroup for {lean}`I`.* This
+is the valuation-level content of the landing law — the restriction $`v|c\Gamma_v(I)` satisfies the
+very condition that cuts out $`\operatorname{Spv}(A, I)`. The point-level statement is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.RestrictToIdeal")}`TauCeti.ValuationSpectrum.restrictToIdeal_mem_spvOfIdeal`.
 
-The proof is Wedhorn's case split on whether `I` meets `cΓ_v`, each branch above. -/
+The proof is Wedhorn's case split on whether {lean}`I` meets $`c\Gamma_v`, each branch above. -/
 theorem characteristicSubgroupOfIdeal_restrictToIdeal_eq_top (w : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     characteristicSubgroupOfIdeal (w.restrictToIdeal I hfg) I hfg = ⊤ := by
@@ -375,9 +395,9 @@ theorem characteristicSubgroupOfIdeal_restrictToIdeal_eq_top (w : Valuation A Γ
   · exact Or.inr (characteristicSubgroup_restrictToIdeal_eq_top_of_meets w I hfg hm)
   · exact Or.inl (cofinalValue_restrictToIdeal_of_not_meets w I hfg hm)
 
-/-- **A value whose class lies in `cΓ_v(I)` is kept by the restriction.** The contrapositive of
-the nonzero branch of `restrictToIdeal_eq_zero_iff`, in the form a consumer holding a membership
-proof wants. -/
+/-- *A value whose class lies in $`c\Gamma_v(I)` is kept by the restriction.* The contrapositive of
+the nonzero branch of {name}`restrictToIdeal_eq_zero_iff`, in the form a consumer holding a
+membership proof wants. -/
 theorem restrictToIdeal_ne_zero_of_mem (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a : A}
     (h0 : v a ≠ 0)
@@ -386,12 +406,12 @@ theorem restrictToIdeal_ne_zero_of_mem (v : Valuation A Γ₀) (I : Ideal A)
     v.restrictToIdeal I hfg a ≠ 0 :=
   fun h ↦ (restrictToIdeal_eq_zero_iff_of_ne v I hfg h0).mp h hmem
 
-/-- **The restriction keeps every value above a kept value.** A value discarded by `v|cΓ_v(I)`
-cannot dominate a kept one: the kept value's class lies in `cΓ_v(I)`, and a larger class is
-either below `1`, so convexity puts it in, or above `1`, so it is an attained characteristic
-value and `cΓ_v ≤ cΓ_v(I)` puts it in.
+/-- *The restriction keeps every value above a kept value.* A value discarded by $`v|c\Gamma_v(I)`
+cannot dominate a kept one: the kept value's class lies in $`c\Gamma_v(I)`, and a larger class is
+either below $`1`, so convexity puts it in, or above $`1`, so it is an attained characteristic
+value and $`c\Gamma_v \le c\Gamma_v(I)` puts it in.
 
-This is the monotonicity that makes `r_I` a *horizontal* specialisation; Wedhorn uses it
+This is the monotonicity that makes $`r_I` a _horizontal_ specialisation; Wedhorn uses it
 without comment in the proof of Lemma 7.5(iii). -/
 theorem restrictToIdeal_ne_zero_of_le (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a b : A}
@@ -418,9 +438,9 @@ theorem restrictToIdeal_ne_zero_of_le (v : Valuation A Γ₀) (I : Ideal A)
       ⟨_, mem_characteristicGenerators.mpr ⟨h1.le, a, v.restrict_eq_mk ha0⟩,
         Left.inv_le_self h1.le, le_rfl⟩
 
-/-- **Strict comparison below a kept value.** If the restriction keeps `b`, then `a` lies strictly
-below `b` after restriction exactly when it does under `v`: a value discarded by the restriction
-was already below `v b`, by `restrictToIdeal_ne_zero_of_le`. -/
+/-- *Strict comparison below a kept value.* If the restriction keeps {lean}`b`, then {lean}`a` lies
+strictly below {lean}`b` after restriction exactly when it does under {lean}`v`: a value discarded
+by the restriction was already below {lean}`v b`, by {name}`restrictToIdeal_ne_zero_of_le`. -/
 theorem restrictToIdeal_lt_restrictToIdeal_iff (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {a b : A}
     (hb : v.restrictToIdeal I hfg b ≠ 0) :
@@ -431,9 +451,9 @@ theorem restrictToIdeal_lt_restrictToIdeal_iff (v : Valuation A Γ₀) (I : Idea
   · exact hb h0
   · exact h hba
 
-/-- **Wedhorn Lemma 7.5(3).** If `v` does not vanish identically on `I`, neither does its
-restriction: `v(I) ≠ 0` implies `r_I(v)(I) ≠ 0`, so `I` is not contained in the support of the
-restricted valuation. This is the form Wedhorn's Theorem 7.10 consumes. -/
+/-- *Wedhorn Lemma 7.5(3).* If {lean}`v` does not vanish identically on {lean}`I`, neither does its
+restriction: $`v(I) \ne 0` implies $`r_I(v)(I) \ne 0`, so {lean}`I` is not contained in the support
+of the restricted valuation. This is the form Wedhorn's Theorem 7.10 consumes. -/
 theorem exists_mem_restrictToIdeal_ne_zero (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical)
     (hne : ∃ a ∈ I, v a ≠ 0) :
@@ -449,12 +469,14 @@ theorem exists_mem_restrictToIdeal_ne_zero (v : Valuation A Γ₀) (I : Ideal A)
     rw [← v.restrict_eq_mk ha0, hav]
   rwa [WithZero.coe_inj.mp hcoe]
 
-/-- **The restriction does not kill an admissible denominator.** If `u` dominates a set
-`T` with `I ⊆ √((T ∪ {u}) · A)` and `v u ≠ 0`, then `v|cΓ_v(I)` keeps `u`.
+/-- *The restriction does not kill an admissible denominator.* If {lean}`u` dominates a set
+{lean}`T` with $`I \subseteq \sqrt{(T \cup \{u\}) \cdot A}` and {lean}`v u ≠ 0`, then
+$`v|c\Gamma_v(I)` keeps {lean}`u`.
 
-This is one of the auxiliary claims in Wedhorn's proof of Lemma 7.5(1) — step (iii) there — and
-it is what lets `restrictToIdealCodRestrict_preimage` compute the preimage of a rational
-subset. -/
+This is one of the auxiliary claims in Wedhorn's proof of Lemma 7.5(1) — step (iii) there — and it
+is what lets
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.SpvOfIdeal.Spectral")}`TauCeti.ValuationSpectrum.restrictToIdealCodRestrict_preimage`
+compute the preimage of a rational subset. -/
 theorem restrictToIdeal_ne_zero_of_isAdmissible (v : Valuation A Γ₀) (I : Ideal A)
     (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) {T : Set A} {u : A}
     (hadm : I ≤ (Ideal.span (insert u T)).radical)
@@ -483,10 +505,10 @@ theorem restrictToIdeal_ne_zero_of_isAdmissible (v : Valuation A Γ₀) (I : Ide
         (Or.inl fun a ha ↦ cofinalValueFor_top_iff.mp (cofinalValueFor_of_eq_zero (hne a ha)))
     exact restrictToIdeal_ne_zero_of_mem v I hfg hu0 (htop ▸ ConvexSubgroup.mem_top) hRu
 
-/-- **The restriction of a continuous valuation is continuous.** Below a kept value the
-restriction compares exactly as `v` does (`restrictToIdeal_lt_restrictToIdeal_iff`), so each set
-`{a | v|cΓ_v(I) (a) < v|cΓ_v(I) (b)}` cutting out continuity is the open set
-`{a | v a < v b}`. -/
+/-- *The restriction of a continuous valuation is continuous.* Below a kept value the restriction
+compares exactly as {lean}`v` does ({name}`restrictToIdeal_lt_restrictToIdeal_iff`), so each set
+$`\{a \mid v|c\Gamma_v(I)(a) < v|c\Gamma_v(I)(b)\}` cutting out continuity is the open set
+{lean}`{a | v a < v b}`. -/
 theorem IsContinuous.restrictToIdeal [TopologicalSpace A] {v : Valuation A Γ₀}
     (hv : v.IsContinuous) (I : Ideal A) (hfg : ∃ J : Ideal A, J.FG ∧ I.radical = J.radical) :
     (v.restrictToIdeal I hfg).IsContinuous := by

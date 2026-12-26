@@ -12,45 +12,49 @@ import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.RingTheory.Valuation.AlgebraicExtension
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of the extensions of a valuation subring
 
-Let `L / K` be a field extension and `G` a finite group acting on `L` by automorphisms fixing `K`,
-whose fixed field is purely inseparable over `K`. This file shows that `G` acts transitively on
-the valuation subrings of `L` lying over a given valuation subring `O` of `K`: two valuation
-subrings `A` and `B` of `L` with `A ∩ K = B ∩ K` satisfy `g • A = B` for some `g ∈ G`. No
-assumption is made on the rank of the valuations or on the order of `G`.
+Let $`L / K` be a field extension and $`G` a finite group acting on $`L` by automorphisms fixing
+$`K`, whose fixed field is purely inseparable over $`K`. This file shows that $`G` acts transitively
+on the valuation subrings of $`L` lying over a given valuation subring $`O` of $`K`: two valuation
+subrings $`A` and $`B` of $`L` with $`A \cap K = B \cap K` satisfy $`g \cdot A = B` for some
+$`g \in G`. No assumption is made on the rank of the valuations or on the order of $`G`.
 
-The two standard instances of the hypothesis are a finite Galois group (the fixed field is `K`)
-and the automorphism group `Gal(L/K)` of a normal extension, when finite: its fixed field is the
-relative perfect closure `perfectClosure K L` (`TauCeti.mem_perfectClosure_iff_fixed`). Along a
-purely inseparable extension a valuation subring extends uniquely
-(`ValuationSubring.comap_injective_of_isPurelyInseparable`), so `O` has a unique extension to the
-fixed field, and the extensions of `O` to `L` all lie over it and are permuted transitively by `G`.
+The two standard instances of the hypothesis are a finite Galois group (the fixed field is $`K`) and
+the automorphism group $`\operatorname{Gal}(L/K)` of a normal extension, when finite: its fixed
+field is the relative perfect closure $`\operatorname{perfectClosure}(K, L)`
+({name}`TauCeti.mem_perfectClosure_iff_fixed`). Along a purely inseparable extension a valuation
+subring extends uniquely ({name}`ValuationSubring.comap_injective_of_isPurelyInseparable`), so $`O`
+has a unique extension to the fixed field, and the extensions of $`O` to $`L` all lie over it and
+are permuted transitively by $`G`.
 
 ## Method
 
-Suppose `B` is not conjugate to `A`. The finitely many conjugates of `A` and of `B` all lie over
-`O`, and `L / K` is algebraic, so `ValuationSubring.exists_valuation_eq_one_and_lt_one` gives an
-element `x` that is a unit of every conjugate of `A` and a nonunit of every conjugate of `B`. Its
-orbit product `N = ∏_{g ∈ G} g • x` is `G`-invariant, so a `p`-power `N ^ q` lies in `K`. Then
-`N ^ q` is a unit of `A`, while it is a nonunit of `B`; these two conditions on an element of `K`
-depend only on `O = A ∩ K = B ∩ K`, a contradiction.
+Suppose $`B` is not conjugate to $`A`. The finitely many conjugates of $`A` and of $`B` all lie over
+$`O`, and $`L / K` is algebraic, so {name}`ValuationSubring.exists_valuation_eq_one_and_lt_one`
+gives an element $`x` that is a unit of every conjugate of $`A` and a nonunit of every conjugate of
+$`B`. Its orbit product $`N = \prod_{g \in G} g \cdot x` is $`G`-invariant, so a $`p`-power $`N^q`
+lies in $`K`. Then $`N^q` is a unit of $`A`, while it is a nonunit of $`B`; these two conditions on
+an element of $`K` depend only on $`O = A \cap K = B \cap K`, a contradiction.
 
 ## Main results
 
-* `ValuationSubring.exists_smul_eq_of_comap_eq` and
-  `ValuationSubring.comap_eq_comap_iff_exists_smul_eq`: **the extensions of a valuation subring
-  are conjugate** under a finite group whose fixed field is purely inseparable over `K`.
-* `ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq`: the case of a normal extension with
-  finite automorphism group.
+* {forward}`ValuationSubring.exists_smul_eq_of_comap_eq` and
+  {forward}`ValuationSubring.comap_eq_comap_iff_exists_smul_eq`: *the extensions of a valuation
+  subring are conjugate* under a finite group whose fixed field is purely inseparable over $`K`.
+* {forward}`ValuationSubring.exists_algEquiv_smul_eq_of_comap_eq`: the case of a normal extension
+  with finite automorphism group.
 
 ## References
 
-* D. Hansen, *Quotients of adic spaces by finite groups*, Math. Res. Lett. 28 (2021), proof of
+* D. Hansen, _Quotients of adic spaces by finite groups_, Math. Res. Lett. 28 (2021), proof of
   Theorem 3.1, Step 1.
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §3.2,
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §3.2,
   for the conjugacy of the extensions of a valuation to a normal extension.
 -/
 
@@ -63,9 +67,10 @@ namespace ValuationSubring
 variable {K L G : Type*} [Field K] [Field L] [Algebra K L] [Group G] [MulSemiringAction G L]
   [SMulCommClass G K L] [Finite G]
 
-/-- **Separating two orbits of extensions.** If no conjugate of `A` is a conjugate of `B`, and
-`A` and `B` restrict to the same valuation subring of `K`, then some element of `L` is a unit of
-every conjugate of `A` and a nonunit of every conjugate of `B`. -/
+/-- *Separating two orbits of extensions.* If no conjugate of {lean}`A` is a conjugate of {lean}`B`,
+and {lean}`A` and {lean}`B` restrict to the same valuation subring of {lean}`K`, then some element
+of {lean}`L` is a unit of every conjugate of {lean}`A` and a nonunit of every conjugate of
+{lean}`B`. -/
 private theorem exists_forall_valuation_smul_eq_one_and_mem_nonunits [Algebra.IsAlgebraic K L]
     {A B : ValuationSubring L} (h : A.comap (algebraMap K L) = B.comap (algebraMap K L))
     (hdisj : ∀ g g' : G, g • A ≠ g' • B) :
@@ -94,10 +99,11 @@ private theorem exists_forall_valuation_smul_eq_one_and_mem_nonunits [Algebra.Is
     obtain ⟨g', -, rfl⟩ := Finset.mem_image.mp hC
     exact (hdisj g' g).symm
 
-/-- **The extensions of a valuation subring are conjugate.** Let `G` be a finite group acting on
-`L` by automorphisms fixing `K`, whose fixed field is purely inseparable over `K` (for instance a
-finite Galois group, whose fixed field is `K`). If two valuation subrings `A` and `B` of `L` have
-the same restriction to `K`, then `g • A = B` for some `g ∈ G`. -/
+/-- *The extensions of a valuation subring are conjugate.* Let {lean}`G` be a finite group acting on
+{lean}`L` by automorphisms fixing {lean}`K`, whose fixed field is purely inseparable over {lean}`K`
+(for instance a finite Galois group, whose fixed field is {lean}`K`). If two valuation subrings
+{lean}`A` and {lean}`B` of {lean}`L` have the same restriction to {lean}`K`, then $`g \cdot A = B`
+for some $`g \in G`. -/
 theorem exists_smul_eq_of_comap_eq
     (hG : FixedPoints.intermediateField (F := K) G ≤ perfectClosure K L)
     {A B : ValuationSubring L} (h : A.comap (algebraMap K L) = B.comap (algebraMap K L)) :
@@ -131,9 +137,9 @@ theorem exists_smul_eq_of_comap_eq
   rw [← h, mem_nonunits_comap, ha, mem_nonunits_iff, map_pow, hNA, one_pow] at haB
   exact lt_irrefl _ haB
 
-/-- **The extensions of a valuation subring form one orbit.** Under a finite group whose fixed
-field is purely inseparable over `K`, two valuation subrings of `L` have the same restriction to
-`K` exactly when they are conjugate. -/
+/-- *The extensions of a valuation subring form one orbit.* Under a finite group whose fixed field
+is purely inseparable over {lean}`K`, two valuation subrings of {lean}`L` have the same restriction
+to {lean}`K` exactly when they are conjugate. -/
 theorem comap_eq_comap_iff_exists_smul_eq
     (hG : FixedPoints.intermediateField (F := K) G ≤ perfectClosure K L)
     {A B : ValuationSubring L} :
@@ -141,9 +147,9 @@ theorem comap_eq_comap_iff_exists_smul_eq
   ⟨exists_smul_eq_of_comap_eq hG, fun ⟨g, hg⟩ ↦ hg ▸ (comap_algebraMap_pointwise_smul g A).symm⟩
 
 omit [Group G] [MulSemiringAction G L] [SMulCommClass G K L] [Finite G] in
-/-- **The extensions of a valuation subring to a normal extension are conjugate.** If `L / K` is
-normal with finitely many automorphisms, two valuation subrings of `L` with the same restriction
-to `K` are conjugate under `Gal(L/K)`. -/
+/-- *The extensions of a valuation subring to a normal extension are conjugate.* If $`L / K` is
+normal with finitely many automorphisms, two valuation subrings of {lean}`L` with the same
+restriction to {lean}`K` are conjugate under $`\operatorname{Gal}(L/K)`. -/
 theorem exists_algEquiv_smul_eq_of_comap_eq [Normal K L] [Finite Gal(L/K)]
     {A B : ValuationSubring L} (h : A.comap (algebraMap K L) = B.comap (algebraMap K L)) :
     ∃ σ : Gal(L/K), σ • A = B :=

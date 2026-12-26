@@ -11,52 +11,60 @@ public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centres of valuations on subrings
 
-A valuation of a ring `K` that is bounded by `1` on the image of a commutative `R`-algebra map
-`R → K` determines a prime ideal of `R`: the elements whose images have value strictly below `1`.
-When `K` is the fraction field of `R` and the valuation is nontrivial, this centre is nonzero. The
-value group may be any linearly ordered commutative group with zero.
+A valuation of a ring $`K` that is bounded by $`1` on the image of a commutative $`R`-algebra map
+$`R \to K` determines a prime ideal of $`R`: the elements whose images have value strictly below
+$`1`. When $`K` is the fraction field of $`R` and the valuation is nontrivial, this centre is
+nonzero. The value group may be any linearly ordered commutative group with zero.
 
-For a valuation subring `A` of a field `L` containing the image of `B`, the centre is the ideal of
-the elements of `B` that are nonunits of `A`; write `A.IsCenteredAt P` when `A` contains `B` with
-centre `P`. For a group acting compatibly on `B` and `L`, the centre of `g • A` is `g • P`; for a
-ring automorphism `c` of `L` restricting to an automorphism `τ` of `B`, which need not fix `B`, the
-centre of `c • A` is `τ(P)`.
+For a valuation subring $`A` of a field $`L` containing the image of $`B`, the centre is the ideal
+of the elements of $`B` that are nonunits of $`A`; write {forward}`ValuationSubring.IsCenteredAt`
+$`A` $`P` when $`A` contains $`B` with centre $`P`. For a group acting compatibly on $`B` and $`L`,
+the centre of $`g \cdot A` is $`g \cdot P`; for a ring automorphism $`c` of $`L` restricting to an
+automorphism $`\tau` of $`B`, which need not fix $`B`, the centre of $`c \cdot A` is $`\tau(P)`.
 
 ## Main definitions and results
 
-* `Valuation.centerIdeal`: the prime centre of a valuation bounded by `1` on `R`.
-* `Valuation.mem_centerIdeal`: membership is equivalent to valuation strictly below `1`.
-* `Valuation.notMem_centerIdeal_iff`: off the centre, the valuation takes the value `1`.
-* `Valuation.centerIdeal_ne_bot`: a nontrivial valuation of the fraction field has nonzero centre.
-* `Valuation.heightOneSpectrum`: the nonzero prime centre bundled as `HeightOneSpectrum R`.
-  This structure records a nonzero prime ideal; it is a height one prime when `R` is Dedekind.
-* `Valuation.asIdeal_heightOneSpectrum`: the underlying ideal is the centre ideal.
-* `ValuationSubring.IsCenteredAt A P`: `A` contains `B` and `P` is its centre on `B`; it is
-  `Valuation.centerIdeal` of the valuation of `A` (`ValuationSubring.IsCenteredAt.eq_centerIdeal`).
-* `ValuationSubring.IsCenteredAt.ne_top_of_ne_bot`: a valuation subring with nonzero centre on a
-  subring is proper.
-* `ValuationSubring.IsCenteredAt.comap`: pulling back a valuation subring along a field map in a
-  scalar tower preserves its centre.
-* `ValuationSubring.IsCenteredAt.smul`: the centre of `g • A` is `g • P`.
-* `ValuationSubring.IsCenteredAt.ringEquiv_smul`: for a ring automorphism `c` of `L` restricting
-  to `τ` on `B`, the centre of `c • A` is `τ(P)`.
+* {forward}`Valuation.centerIdeal`: the prime centre of a valuation bounded by $`1` on $`R`.
+* {forward}`Valuation.mem_centerIdeal`: membership is equivalent to valuation strictly below $`1`.
+* {forward}`Valuation.notMem_centerIdeal_iff`: off the centre, the valuation takes the value $`1`.
+* {forward}`Valuation.centerIdeal_ne_bot`: a nontrivial valuation of the fraction field has nonzero
+  centre.
+* {forward}`Valuation.heightOneSpectrum`: the nonzero prime centre bundled as
+  {name}`IsDedekindDomain.HeightOneSpectrum` $`R`. This structure records a nonzero prime ideal; it
+  is a height one prime when $`R` is Dedekind.
+* {forward}`Valuation.asIdeal_heightOneSpectrum`: the underlying ideal is the centre ideal.
+* {forward}`ValuationSubring.IsCenteredAt` $`A` $`P`: $`A` contains $`B` and $`P` is its centre on
+  $`B`; it is {forward}`Valuation.centerIdeal` of the valuation of $`A`
+  ({forward}`ValuationSubring.IsCenteredAt.eq_centerIdeal`).
+* {forward}`ValuationSubring.IsCenteredAt.ne_top_of_ne_bot`: a valuation subring with nonzero centre
+  on a subring is proper.
+* {forward}`ValuationSubring.IsCenteredAt.comap`: pulling back a valuation subring along a field map
+  in a scalar tower preserves its centre.
+* {forward}`ValuationSubring.IsCenteredAt.smul`: the centre of $`g \cdot A` is $`g \cdot P`.
+* {forward}`ValuationSubring.IsCenteredAt.ringEquiv_smul`: for a ring automorphism $`c` of $`L`
+  restricting to $`\tau` on $`B`, the centre of $`c \cdot A` is $`\tau(P)`.
 
 The comparison of a valuation subring with the localization at its centre is in
-`TauCeti/RingTheory/Valuation/LocalizationAtCenter.lean`.
+{module -checked}`TauCeti.RingTheory.Valuation.LocalizationAtCenter`.
 
 ## Provenance
 
-`ValuationSubring.IsCenteredAt.smul_sub_pow_mem_of_forall`, which restricts a `q`-power
-congruence from a valuation subring to its centre, is adapted from the restriction argument of
-the `riemann-hypothesis` formalisation (https://github.com/leanprover-community/riemann-hypothesis,
-branch `tc-galois-5-frobenius`, commit `c62bdab14fd`,
-`src/Lib/ClassField/Places/FrobeniusComparison.lean`, declaration `New.IsFrob.isArithFrobAt`).
-**Adapted, not copied**: it is stated here for any ring `B`, any group acting compatibly on `B`
-and `L`, and any exponent `q`, in terms of `ValuationSubring.IsCenteredAt`.
+{forward}`ValuationSubring.IsCenteredAt.smul_sub_pow_mem_of_forall`, which restricts a $`q`-power
+congruence from a valuation subring to its centre, is adapted from the restriction argument of the
+riemann-hypothesis formalisation (https://github.com/leanprover-community/riemann-hypothesis, branch
+[tc-galois-5-frobenius](https://github.com/leanprover-community/riemann-hypothesis/tree/tc-galois-5-frobenius),
+commit [c62bdab14fd](https://github.com/leanprover-community/riemann-hypothesis/commit/c62bdab14fd),
+[src/Lib/ClassField/Places/FrobeniusComparison.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/c62bdab14fd/src/Lib/ClassField/Places/FrobeniusComparison.lean),
+declaration New.IsFrob.isArithFrobAt). *Adapted, not copied*: it is stated here for any ring $`B`,
+any group acting compatibly on $`B` and $`L`, and any exponent $`q`, in terms of
+{forward}`ValuationSubring.IsCenteredAt`.
 -/
 
 public section
@@ -74,10 +82,11 @@ section CenterIdeal
 variable {K : Type*} [Ring K] [Algebra R K] {w : _root_.Valuation K Γ₀}
 
 variable (R) in
-/-- The **centre** on `R` of a valuation `w` of `K` that is bounded by `1` on the image of `R`:
-the ideal of elements of `R` whose images have valuation strictly below `1`. It is prime
-(`Valuation.isPrime_centerIdeal`), and it is nonzero as soon as `w` is nontrivial and `K` is the
-fraction field of `R` (`Valuation.centerIdeal_ne_bot`). -/
+/-- The *centre* on {lean}`R` of a valuation {lean}`w` of {lean}`K` that is bounded by $`1` on the
+image of {lean}`R`: the ideal of elements of {lean}`R` whose images have valuation strictly below
+$`1`. It is prime ({forward}`Valuation.isPrime_centerIdeal`), and it is nonzero as soon as {lean}`w`
+is nontrivial and {lean}`K` is the fraction field of {lean}`R`
+({forward}`Valuation.centerIdeal_ne_bot`). -/
 def centerIdeal (w : _root_.Valuation K Γ₀) (hR : ∀ r : R, w (algebraMap R K r) ≤ 1) :
     Ideal R where
   carrier := {r | w (algebraMap R K r) < 1}
@@ -88,18 +97,19 @@ def centerIdeal (w : _root_.Valuation K Γ₀) (hR : ∀ r : R, w (algebraMap R 
     simpa only [Set.mem_ofPred_eq, smul_eq_mul, map_mul] using
       (mul_le_of_le_one_left' (hR c)).trans_lt hr
 
-/-- An element belongs to the centre ideal exactly when its valuation is strictly below `1`. -/
+/-- An element belongs to the centre ideal exactly when its valuation is strictly below $`1`. -/
 @[simp]
 theorem mem_centerIdeal {r : R} {hR : ∀ r : R, w (algebraMap R K r) ≤ 1} :
     r ∈ centerIdeal R w hR ↔ w (algebraMap R K r) < 1 :=
   Iff.rfl
 
-/-- Off its centre, and only there, a valuation bounded by `1` on `R` takes the value `1`. -/
+/-- Off its centre, and only there, a valuation bounded by $`1` on {lean}`R` takes the value $`1`.
+-/
 theorem notMem_centerIdeal_iff {r : R} {hR : ∀ r : R, w (algebraMap R K r) ≤ 1} :
     r ∉ centerIdeal R w hR ↔ w (algebraMap R K r) = 1 := by
   rw [mem_centerIdeal, not_lt, le_antisymm_iff, and_iff_right (hR r)]
 
-/-- The centre of a valuation bounded by `1` on `R` is a prime ideal of `R`. -/
+/-- The centre of a valuation bounded by $`1` on {lean}`R` is a prime ideal of {lean}`R`. -/
 theorem isPrime_centerIdeal (hR : ∀ r : R, w (algebraMap R K r) ≤ 1) :
     (centerIdeal R w hR).IsPrime := by
   refine Ideal.isPrime_iff.mpr ⟨fun h ↦ ?_, fun {x y} hxy ↦ ?_⟩
@@ -113,9 +123,9 @@ end CenterIdeal
 
 variable {K : Type*} [Field K] [Algebra R K] {w : _root_.Valuation K Γ₀}
 
-/-- The centre of a nontrivial valuation of the fraction field `K` of `R` is a nonzero ideal of
-`R`: an element of `K` of value below `1` is a fraction `a / b` whose numerator `a` is a nonzero
-element of the centre. -/
+/-- The centre of a nontrivial valuation of the fraction field {lean}`K` of {lean}`R` is a nonzero
+ideal of {lean}`R`: an element of {lean}`K` of value below $`1` is a fraction $`a / b` whose
+numerator $`a` is a nonzero element of the centre. -/
 theorem centerIdeal_ne_bot [IsFractionRing R K] [w.IsNontrivial]
     (hR : ∀ r : R, w (algebraMap R K r) ≤ 1) : centerIdeal R w hR ≠ ⊥ := by
   obtain ⟨y, hy0, hy1⟩ := IsNontrivial.exists_lt_one (v := w)
@@ -129,8 +139,9 @@ theorem centerIdeal_ne_bot [IsFractionRing R K] [w.IsNontrivial]
 variable [IsFractionRing R K]
 
 variable (R) in
-/-- The nonzero prime centre of a nontrivial valuation of `K` bounded by `1` on `R`, bundled
-as a `HeightOneSpectrum R`. This is a height one prime when `R` is a Dedekind domain. -/
+/-- The nonzero prime centre of a nontrivial valuation of {lean}`K` bounded by $`1` on {lean}`R`,
+bundled as a {lean}`HeightOneSpectrum R`. This is a height one prime when {lean}`R` is a Dedekind
+domain. -/
 def heightOneSpectrum (w : _root_.Valuation K Γ₀) [w.IsNontrivial]
     (hR : ∀ r : R, w (algebraMap R K r) ≤ 1) : HeightOneSpectrum R where
   asIdeal := centerIdeal R w hR
@@ -138,7 +149,7 @@ def heightOneSpectrum (w : _root_.Valuation K Γ₀) [w.IsNontrivial]
   ne_bot := centerIdeal_ne_bot hR
 
 -- Parenthesize `rfl` to avoid inferred `@[defeq]`, which would require exposing the definition.
-/-- The underlying ideal of `heightOneSpectrum` is the centre ideal. -/
+/-- The underlying ideal of {name}`heightOneSpectrum` is the centre ideal. -/
 @[simp]
 theorem asIdeal_heightOneSpectrum [w.IsNontrivial]
     (hR : ∀ r : R, w (algebraMap R K r) ≤ 1) :
@@ -152,17 +163,18 @@ namespace ValuationSubring
 
 variable {B L : Type*} [CommRing B] [Field L] [Algebra B L]
 
-/-- **A valuation subring centred at a prime.** The valuation subring `A` of `L` contains the
-image of `B`, and the elements of `B` that are nonunits of `A` form the ideal `P`. Then `P` is
-prime (`ValuationSubring.IsCenteredAt.isPrime`); it is Tau Ceti's `Valuation.centerIdeal` of the
-valuation of `A` (`ValuationSubring.IsCenteredAt.eq_centerIdeal`). -/
+/-- *A valuation subring centred at a prime.* The valuation subring {lean}`A` of {lean}`L` contains
+the image of {lean}`B`, and the elements of {lean}`B` that are nonunits of {lean}`A` form the ideal
+{lean}`P`. Then {lean}`P` is prime ({forward}`ValuationSubring.IsCenteredAt.isPrime`); it is Tau
+Ceti's {name}`Valuation.centerIdeal` of the valuation of {lean}`A`
+({forward}`ValuationSubring.IsCenteredAt.eq_centerIdeal`). -/
 structure IsCenteredAt (A : ValuationSubring L) (P : Ideal B) : Prop where
-  /-- The valuation subring contains the image of `B`. -/
+  /-- The valuation subring contains the image of {lean}`B`. -/
   algebraMap_mem (b : B) : algebraMap B L b ∈ A
-  /-- An element of `B` lies in `P` exactly when its image is a nonunit of `A`. -/
+  /-- An element of {lean}`B` lies in {lean}`P` exactly when its image is a nonunit of {lean}`A`. -/
   algebraMap_mem_nonunits_iff (b : B) : algebraMap B L b ∈ A.nonunits ↔ b ∈ P
 
-/-- A valuation subring containing the image of `B` is centred at the centre ideal of its
+/-- A valuation subring containing the image of {lean}`B` is centred at the centre ideal of its
 valuation. -/
 theorem isCenteredAt_centerIdeal (A : ValuationSubring L)
     (hA : ∀ b : B, A.valuation (algebraMap B L b) ≤ 1) :
@@ -174,28 +186,28 @@ namespace IsCenteredAt
 
 variable {A : ValuationSubring L} {P Q : Ideal B}
 
-/-- The valuation of `A` is at most `1` on the image of `B`. -/
+/-- The valuation of {lean}`A` is at most $`1` on the image of {lean}`B`. -/
 theorem valuation_algebraMap_le_one (h : A.IsCenteredAt P) (b : B) :
     A.valuation (algebraMap B L b) ≤ 1 :=
   (A.valuation_le_one_iff _).mpr (h.algebraMap_mem b)
 
-/-- The valuation of `A` is below `1` exactly on the image of `P`. -/
+/-- The valuation of {lean}`A` is below $`1` exactly on the image of {lean}`P`. -/
 theorem valuation_algebraMap_lt_one_iff (h : A.IsCenteredAt P) (b : B) :
     A.valuation (algebraMap B L b) < 1 ↔ b ∈ P := by
   rw [← mem_nonunits_iff, h.algebraMap_mem_nonunits_iff]
 
-/-- The valuation of `A` is `1` exactly on the image of the complement of `P`. -/
+/-- The valuation of {lean}`A` is $`1` exactly on the image of the complement of {lean}`P`. -/
 theorem valuation_algebraMap_eq_one_iff (h : A.IsCenteredAt P) (b : B) :
     A.valuation (algebraMap B L b) = 1 ↔ b ∉ P := by
   rw [← h.valuation_algebraMap_lt_one_iff, not_lt, le_antisymm_iff,
     and_iff_right (h.valuation_algebraMap_le_one b)]
 
-/-- The image of a natural number has valuation `1` exactly when it is outside the centre. -/
+/-- The image of a natural number has valuation $`1` exactly when it is outside the centre. -/
 theorem valuation_natCast_eq_one_iff (h : A.IsCenteredAt P) (n : ℕ) :
     A.valuation (n : L) = 1 ↔ (n : B) ∉ P := by
   rw [← map_natCast (algebraMap B L) n, h.valuation_algebraMap_eq_one_iff]
 
-/-- The centre is Tau Ceti's `Valuation.centerIdeal` of the valuation of `A`. -/
+/-- The centre is Tau Ceti's {name}`Valuation.centerIdeal` of the valuation of {lean}`A`. -/
 theorem eq_centerIdeal (h : A.IsCenteredAt P) :
     P = A.valuation.centerIdeal B h.valuation_algebraMap_le_one := by
   ext b
@@ -210,8 +222,8 @@ theorem unique (h : A.IsCenteredAt P) (h' : A.IsCenteredAt Q) : P = Q := by
   ext b
   rw [← h.algebraMap_mem_nonunits_iff, h'.algebraMap_mem_nonunits_iff]
 
-/-- A valuation subring centred at a nonzero ideal of a ring embedded in `L` is not `L`: a nonzero
-element of the centre is a nonzero nonunit. -/
+/-- A valuation subring centred at a nonzero ideal of a ring embedded in {lean}`L` is not {lean}`L`:
+a nonzero element of the centre is a nonzero nonunit. -/
 theorem ne_top_of_ne_bot (h : A.IsCenteredAt P) (hB : Function.Injective (algebraMap B L))
     (hP : P ≠ ⊥) : A ≠ ⊤ := by
   rintro rfl
@@ -220,9 +232,10 @@ theorem ne_top_of_ne_bot (h : A.IsCenteredAt P) (hB : Function.Injective (algebr
   rw [mem_nonunits_iff_or, or_iff_left (not_not.mpr (mem_top _)), map_eq_zero_iff _ hB] at hb
   exact hb0 hb
 
-/-- **The centre along a semilinear ring automorphism**: if `A` is centred at `P` and a ring
-automorphism `c` of `L` restricts on `B` to a ring automorphism `τ`, then the translate `c • A` is
-centred at the image `τ(P)`. Here `c` need not fix `B`. -/
+/-- *The centre along a semilinear ring automorphism*: if {lean}`A` is centred at {lean}`P` and a
+ring automorphism {lean}`c` of {lean}`L` restricts on {lean}`B` to a ring automorphism {lean}`τ`,
+then the translate $`c \cdot A` is centred at the image $`\tau(P)`. Here {lean}`c` need not fix
+{lean}`B`. -/
 theorem ringEquiv_smul (h : A.IsCenteredAt P) {c : L ≃+* L} {τ : B ≃+* B}
     (hc : ∀ b, c (algebraMap B L b) = algebraMap B L (τ b)) :
     (c • A).IsCenteredAt (P.map (τ : B →+* B)) where
@@ -243,8 +256,8 @@ theorem comap {K : Type*} [Field K] [Algebra B K] [Algebra K L] [IsScalarTower B
     rw [mem_nonunits_comap, ← IsScalarTower.algebraMap_apply B K L]
     exact h.algebraMap_mem_nonunits_iff b
 
-/-- A valuation subring centred at a prime of `C` is centred at the prime of `B` below it, for a
-scalar tower `B → C → L`. -/
+/-- A valuation subring centred at a prime of {lean}`C` is centred at the prime of {lean}`B` below
+it, for a scalar tower $`B \to C \to L`. -/
 theorem under {C : Type*} [CommRing C] [Algebra B C] [Algebra C L] [IsScalarTower B C L]
     {Q : Ideal C} (h : A.IsCenteredAt Q) : A.IsCenteredAt (Q.under B) where
   algebraMap_mem b := by
@@ -253,8 +266,8 @@ theorem under {C : Type*} [CommRing C] [Algebra B C] [Algebra C L] [IsScalarTowe
   algebraMap_mem_nonunits_iff b := by
     rw [IsScalarTower.algebraMap_apply B C L, h.algebraMap_mem_nonunits_iff, Ideal.mem_under]
 
-/-- A translate of a valuation subring centred at `P` by a map fixing the image of `B` is still
-centred at `P`. -/
+/-- A translate of a valuation subring centred at {lean}`P` by a map fixing the image of {lean}`B`
+is still centred at {lean}`P`. -/
 theorem smul_of_forall_smul_algebraMap {G : Type*} [Group G] [MulSemiringAction G L]
     (h : A.IsCenteredAt P) {g : G} (hg : ∀ b, g • algebraMap B L b = algebraMap B L b) :
     (g • A).IsCenteredAt P where
@@ -270,8 +283,8 @@ section Action
 variable {G : Type*} [Group G] [MulSemiringAction G B] [MulSemiringAction G L]
   [SMulDistribClass G B L]
 
-/-- **Equivariance of the centre**: if `A` is centred at `P`, then `g • A` is centred at
-`g • P`. -/
+/-- *Equivariance of the centre*: if {lean}`A` is centred at {lean}`P`, then $`g \cdot A` is centred
+at $`g \cdot P`. -/
 theorem smul (h : A.IsCenteredAt P) (g : G) : (g • A).IsCenteredAt (g • P) where
   algebraMap_mem b := by
     rw [mem_pointwise_smul_iff_inv_smul_mem, ← algebraMap.smul']
@@ -286,8 +299,8 @@ theorem stabilizer_le (h : A.IsCenteredAt P) :
     MulAction.stabilizer G A ≤ MulAction.stabilizer G P := fun g hg ↦
   ((MulAction.mem_stabilizer_iff.mp hg ▸ h.smul g).unique h)
 
-/-- If `g` raises every element of `A` to the `q`-th power modulo the nonunits of `A`, it raises
-every element of `B` to the `q`-th power modulo the centre. -/
+/-- If {lean}`g` raises every element of {lean}`A` to the {lean}`q`-th power modulo the nonunits of
+{lean}`A`, it raises every element of {lean}`B` to the {lean}`q`-th power modulo the centre. -/
 theorem smul_sub_pow_mem_of_forall (h : A.IsCenteredAt P) {g : G} {q : ℕ}
     (hg : ∀ x ∈ A, g • x - x ^ q ∈ A.nonunits) (b : B) : g • b - b ^ q ∈ P := by
   rw [← h.algebraMap_mem_nonunits_iff, map_sub, map_pow, algebraMap.smul']

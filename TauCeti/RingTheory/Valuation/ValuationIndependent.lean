@@ -11,54 +11,60 @@ public import Mathlib.RingTheory.Valuation.Basic
 public import Mathlib.RingTheory.Valuation.Extension
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 import TauCeti.RingTheory.Valuation.LinearIndependent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation independent families
 
-Let `v` be a valuation on an algebra `L` over a commutative ring `K`. A family `b` of elements of
-`L` is *valuation independent* over `K` (`Valuation.ValuationIndependent`) when every finite
-combination `∑ cᵢ • bᵢ` with coefficients in `K` has the largest of the values `v (cᵢ • bᵢ)` of
-its terms: no cancellation can lower the value of a combination. In additive notation this is
-`v(∑ cᵢbᵢ) = minᵢ v(cᵢbᵢ)`. A basis of a finite extension of valued fields that is valuation
-independent is a *valuation basis*; such bases detect equality in the fundamental inequality
-`e · f ≤ [L : K]`.
+Let $`v` be a valuation on an algebra $`L` over a commutative ring $`K`. A family $`b` of elements
+of $`L` is _valuation independent_ over $`K` ({forward}`Valuation.ValuationIndependent`) when every
+finite combination $`\sum_i c_i \cdot b_i` with coefficients in $`K` has the largest of the values
+$`v (c_i \cdot b_i)` of its terms: no cancellation can lower the value of a combination. In additive
+notation this is $`v(\sum_i c_i b_i) = \min_i v(c_i b_i)`. A basis of a finite extension of valued
+fields that is valuation independent is a _valuation basis_; such bases detect equality in the
+fundamental inequality $`e \cdot f \le [L : K]`.
 
 Valuation independence of nonzero vectors over a field implies linear independence. It is
 preserved by injective reindexing, by multiplying the members by scalars, and by multiplying them
-all on the left by a common element of `L`; it is unchanged by reindexing along an equivalence and
-by scaling by units of `K`, in particular by nonzero elements when `K` is a field. For elements
-of the valuation ring of an extension of valued fields that all have value `1`, valuation
-independence over `K` is linear independence of the residues over the residue field of `K`;
-elements with linearly independent residues automatically have value `1`.
+all on the left by a common element of $`L`; it is unchanged by reindexing along an equivalence and
+by scaling by units of $`K`, in particular by nonzero elements when $`K` is a field. For elements
+of the valuation ring of an extension of valued fields that all have value $`1`, valuation
+independence over $`K` is linear independence of the residues over the residue field of $`K`;
+elements with linearly independent residues automatically have value $`1`.
 
 ## Main definitions
 
-* `Valuation.ValuationIndependent v K b`: the family `b` is valuation independent over `K`.
+* {forward}`Valuation.ValuationIndependent` $`v` $`K` $`b`: the family $`b` is valuation independent
+  over $`K`.
 
 ## Main results
 
-* `Valuation.ValuationIndependent.linearIndependent`: a valuation independent family of nonzero
-  elements of a division ring is linearly independent over a field.
-* `Valuation.valuationIndependent_of_exists_superset`: valuation independence can be tested on
-  index sets containing any given finite one.
-* `Valuation.ValuationIndependent.comp`, `Valuation.valuationIndependent_equiv`: reindexing.
-* `Valuation.ValuationIndependent.smul`, `Valuation.valuationIndependent_units_smul_iff`,
-  `Valuation.valuationIndependent_smul_iff`: scaling the members by elements of `K`.
-* `Valuation.ValuationIndependent.mul_left`: multiplying the members on the left by an element of
-  `L`.
-* `Valuation.HasExtension.valuationIndependent_iff_linearIndependent_residue`: elements of value
-  `1` are valuation independent over `K` exactly when their residues are linearly independent over
-  the residue field of `K`.
-* `Valuation.HasExtension.map_eq_one_of_linearIndependent_residue`,
-  `Valuation.HasExtension.valuationIndependent_of_linearIndependent_residue`: elements of the
-  valuation ring with residues linearly independent over the residue field of `K` have value `1`
-  and are valuation independent over `K`.
+* {forward}`Valuation.ValuationIndependent.linearIndependent`: a valuation independent family of
+  nonzero elements of a division ring is linearly independent over a field.
+* {forward}`Valuation.valuationIndependent_of_exists_superset`: valuation independence can be tested
+  on index sets containing any given finite one.
+* {forward}`Valuation.ValuationIndependent.comp`, {forward}`Valuation.valuationIndependent_equiv`:
+  reindexing.
+* {forward}`Valuation.ValuationIndependent.smul`,
+  {forward}`Valuation.valuationIndependent_units_smul_iff`,
+  {forward}`Valuation.valuationIndependent_smul_iff`: scaling the members by elements of $`K`.
+* {forward}`Valuation.ValuationIndependent.mul_left`: multiplying the members on the left by an
+  element of $`L`.
+* {forward}`Valuation.HasExtension.valuationIndependent_iff_linearIndependent_residue`: elements of
+  value $`1` are valuation independent over $`K` exactly when their residues are linearly
+  independent over the residue field of $`K`.
+* {forward}`Valuation.HasExtension.map_eq_one_of_linearIndependent_residue`,
+  {forward}`Valuation.HasExtension.valuationIndependent_of_linearIndependent_residue`: elements of
+  the valuation ring with residues linearly independent over the residue field of $`K` have value
+  $`1` and are valuation independent over $`K`.
 
 ## References
 
 * A. Blaszczok, P. Cubides Kovacsics and F.-V. Kuhlmann, *On valuation independence and defectless
   extensions of valued fields*, J. Algebra 587 (2021), Definition 1.1.
-* F.-V. Kuhlmann, *Elimination of ramification I: the generalized stability theorem*, Trans. Amer.
+* F.-V. Kuhlmann, _Elimination of ramification I: the generalized stability theorem_, Trans. Amer.
   Math. Soc. 362 (2010), §1.
 -/
 
@@ -73,9 +79,10 @@ section Algebra
 variable {L Γ : Type*} [Ring L] [LinearOrderedCommMonoidWithZero Γ] (v : Valuation L Γ)
   {ι ι' : Type*}
 
-/-- A family `b` in a `K`-algebra `L` is **valuation independent** over `K` for a valuation `v` on
-`L` when every finite combination `∑ i ∈ s, c i • b i` with coefficients in `K` has the largest of
-the values `v (c i • b i)` of its terms; additively, `v(∑ cᵢbᵢ) = minᵢ v(cᵢbᵢ)`. -/
+/-- A family {lean}`b` in a {lean}`K`-algebra {lean}`L` is *valuation independent* over {lean}`K`
+for a valuation {lean}`v` on {lean}`L` when every finite combination
+$`\sum_{i \in s} c(i) \cdot b(i)` with coefficients in {lean}`K` has the largest of the values
+$`v(c(i) \cdot b(i))` of its terms; additively, $`v(\sum_i c_i b_i) = \min_i v(c_i b_i)`. -/
 def ValuationIndependent (K : Type*) [CommRing K] [Algebra K L] (b : ι → L) : Prop :=
   ∀ (s : Finset ι) (c : ι → K), v (∑ i ∈ s, c i • b i) = s.sup fun i ↦ v (c i • b i)
 
@@ -92,9 +99,9 @@ theorem ValuationIndependent.map_sum (h : v.ValuationIndependent K b) (s : Finse
     (c : ι → K) : v (∑ i ∈ s, c i • b i) = s.sup fun i ↦ v (c i • b i) :=
   h s c
 
-/-- **Valuation independence can be tested on large index sets.** If every finite set of indices
-lies in a finite set `t` on which every combination `∑ i ∈ t, c i • b i` has the largest value of
-its terms, then `b` is valuation independent. -/
+/-- *Valuation independence can be tested on large index sets.* If every finite set of indices lies
+in a finite set $`t` on which every combination $`\sum_{i \in t} c(i) \cdot b(i)` has the largest
+value of its terms, then {lean}`b` is valuation independent. -/
 theorem valuationIndependent_of_exists_superset
     (h : ∀ s : Finset ι, ∃ t, s ⊆ t ∧
       ∀ c : ι → K, v (∑ i ∈ t, c i • b i) = t.sup fun i ↦ v (c i • b i)) :
@@ -138,7 +145,7 @@ theorem ValuationIndependent.smul (h : v.ValuationIndependent K b) (a : ι → K
   intro s c
   simpa only [smul_smul] using h.map_sum s fun i ↦ c i * a i
 
-/-- Valuation independence is unchanged by multiplying the members by units of `K`. -/
+/-- Valuation independence is unchanged by multiplying the members by units of {lean}`K`. -/
 theorem valuationIndependent_units_smul_iff (a : ι → Kˣ) :
     v.ValuationIndependent K (fun i ↦ a i • b i) ↔ v.ValuationIndependent K b := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simpa only [Units.smul_def] using h.smul fun i ↦ (a i : K)⟩
@@ -146,7 +153,7 @@ theorem valuationIndependent_units_smul_iff (a : ι → Kˣ) :
     one_smul] using h.smul fun i ↦ (((a i)⁻¹ : Kˣ) : K)
 
 /-- Multiplying all members of a valuation independent family on the left by a common element of
-`L` keeps it valuation independent. -/
+{lean}`L` keeps it valuation independent. -/
 theorem ValuationIndependent.mul_left (h : v.ValuationIndependent K b) (z : L) :
     v.ValuationIndependent K fun i ↦ z * b i := by
   intro s c
@@ -162,7 +169,7 @@ variable {K L Γ : Type*} [Field K] [Ring L] [Algebra K L] [LinearOrderedCommMon
   {v : Valuation L Γ} {ι : Type*} {b : ι → L}
 
 /-- Valuation independence is unchanged by multiplying the members by nonzero elements of a
-field `K`. -/
+field {lean}`K`. -/
 theorem valuationIndependent_smul_iff {a : ι → K} (ha : ∀ i, a i ≠ 0) :
     v.ValuationIndependent K (fun i ↦ a i • b i) ↔ v.ValuationIndependent K b := by
   simpa only [Units.smul_def, Units.val_mk0] using
@@ -197,9 +204,9 @@ variable {K L Γ₀ Γ₁ : Type*} [Field K] [Field L] [Algebra K L]
 local notation "K₀" => vK.valuationSubring
 local notation "L₀" => vL.valuationSubring
 
-/-- **Valuation independence of units is residual independence.** Elements `y i` of the valuation
-ring of `L` of value `1` are valuation independent over `K` exactly when their residues are
-linearly independent over the residue field of `K`. -/
+/-- *Valuation independence of units is residual independence.* Elements $`y(i)` of the valuation
+ring of {lean}`L` of value $`1` are valuation independent over {lean}`K` exactly when their residues
+are linearly independent over the residue field of {lean}`K`. -/
 theorem valuationIndependent_iff_linearIndependent_residue {ι : Type*} {y : ι → L₀}
     (hy : ∀ i, vL (y i : L) = 1) :
     vL.ValuationIndependent K (fun i ↦ (y i : L)) ↔
@@ -229,16 +236,16 @@ theorem valuationIndependent_iff_linearIndependent_residue {ι : Type*} {y : ι 
   · rw [map_sum_smul_eq_sup vK vL (h.linearIndepOn _) c]
     simp only [hsmul]
 
-/-- Elements of `L₀` whose residues are linearly independent over the residue field of `K` have
-value `1`. -/
+/-- Elements of $`L_0` whose residues are linearly independent over the residue field of {lean}`K`
+have value $`1`. -/
 theorem map_eq_one_of_linearIndependent_residue {ι : Type*} {y : ι → L₀}
     (hy : LinearIndependent (ResidueField K₀) fun i ↦ residue L₀ (y i)) (i : ι) :
     vL (y i : L) = 1 := by
   simpa using map_sum_smul_eq_sup vK vL (s := {i}) (hy.linearIndepOn _) 1
 
-/-- **Residually independent elements are valuation independent.** Elements of `L₀` whose
-residues are linearly independent over the residue field of `K` are valuation independent over
-`K`. -/
+/-- *Residually independent elements are valuation independent.* Elements of $`L_0` whose
+residues are linearly independent over the residue field of {lean}`K` are valuation independent over
+{lean}`K`. -/
 theorem valuationIndependent_of_linearIndependent_residue {ι : Type*} {y : ι → L₀}
     (hy : LinearIndependent (ResidueField K₀) fun i ↦ residue L₀ (y i)) :
     vL.ValuationIndependent K (fun i ↦ (y i : L)) :=

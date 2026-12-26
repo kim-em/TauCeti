@@ -8,15 +8,18 @@ module
 public import TauCeti.RingTheory.WordSeries.Basic
 public import Mathlib.RingTheory.PowerSeries.Basic
 import Mathlib.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-letter word series and ordinary power series
 
 For a one-element alphabet, a word is determined by its length. The ring equivalence
-`TauCeti.WordSeries.powerSeriesEquiv` identifies its coefficient with the coefficient of that
-degree in Mathlib's `PowerSeries`. It preserves constant series and sends the ordinary
-indeterminate to the unique letter. The multiplication comparison identifies the cuts of a
-word with the natural-number antidiagonal, so it respects the formal Cauchy product.
+{forward}`TauCeti.WordSeries.powerSeriesEquiv` identifies its coefficient with the coefficient of
+that degree in Mathlib's {name}`PowerSeries`. It preserves constant series and sends the ordinary
+indeterminate to the unique letter. The multiplication comparison identifies the cuts of a word with
+the natural-number antidiagonal, so it respects the formal Cauchy product.
 -/
 
 public section

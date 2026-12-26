@@ -17,32 +17,35 @@ import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 import TauCeti.RingTheory.LaurentSeries.Ramified
 import TauCeti.RingTheory.WittVector.Units
 
+set_option doc.verso true
+
 /-!
 # Reduced Artin–Schreier–Witt classes of Laurent series
 
-For a finite field `k` of characteristic `p`, the length-`n` classes over `k((X))` have a
-constant coordinate in `ℤ/pⁿ` and finitely many nonzero polar coefficients in `Wₙ(k)`. We index
-the polar terms by negative exponents prime to `p`. A constant of nonzero absolute trace fixes
-the generator for the constant coordinate. The additive map `TauCeti.aswReduced` reassembles
-the class from these data. The inverse of `TauCeti.aswReducedEquiv` recovers the unique
-coefficients of each class (`TauCeti.aswReduced_exists_unique_length`).
-The map `TauCeti.aswReducedTransition` reduces the constant and truncates each polar
-coefficient. Both reassembly (`TauCeti.aswQuotient.truncate_aswReduced`) and coefficient
-extraction (`TauCeti.aswReducedEquiv_symm_truncate`) commute with truncation. By
-`TauCeti.aswReduced_truncate`, any full Witt lifts of the coefficients give the same class via
-`TauCeti.aswLaurentSum`. This is the finite-length statement only.
+For a finite field $`k` of characteristic $`p`, the length-$`n` classes over $`k(\!(X)\!)`
+have a constant coordinate in $`\mathbb{Z}/p^n` and finitely many nonzero polar coefficients in
+$`W_n(k)`. We index the polar terms by negative exponents prime to $`p`. A constant of nonzero
+absolute trace fixes the generator for the constant coordinate. The additive map
+{forward}`TauCeti.aswReduced` reassembles the class from these data. The inverse of
+{forward}`TauCeti.aswReducedEquiv` recovers the unique coefficients of each class
+({forward}`TauCeti.aswReduced_exists_unique_length`).
+The map {forward}`TauCeti.aswReducedTransition` reduces the constant and truncates each polar
+coefficient. Both reassembly ({forward}`TauCeti.aswQuotient.truncate_aswReduced`) and coefficient
+extraction ({forward}`TauCeti.aswReducedEquiv_symm_truncate`) commute with truncation. By
+{forward}`TauCeti.aswReduced_truncate`, any full Witt lifts of the coefficients give the same
+class via {forward}`TauCeti.aswLaurentSum`. This is the finite-length statement only.
 
-The first Witt coordinate of `TauCeti.aswLaurentSum` has constant term given by
-`TauCeti.coeff_zero_coeff_zero_aswLaurentSum` and polar coefficients given by
-`TauCeti.coeff_val_coeff_zero_aswLaurentSum`.
+The first Witt coordinate of {forward}`TauCeti.aswLaurentSum` has constant term given by
+{forward}`TauCeti.coeff_zero_coeff_zero_aswLaurentSum` and polar coefficients given by
+{forward}`TauCeti.coeff_val_coeff_zero_aswLaurentSum`.
 
 The proof proceeds by induction on length. The constant term of the first Witt coordinate
 is reduced by the field trace and its poles by ordinary Artin–Schreier reduction. On the
-remaining digits Verschiebung acts as multiplication by `p` in the quotient.
+remaining digits Verschiebung acts as multiplication by $`p` in the quotient.
 
 ## References
 
-* M. Kosters and D. Wan, *On the arithmetic of ℤ_p-extensions*, Proposition 4.3 and Lemma 4.13.
+* M. Kosters and D. Wan, _On the arithmetic of ℤ\_p-extensions_, Proposition 4.3 and Lemma 4.13.
 -/
 
 public section
@@ -67,7 +70,7 @@ abbrev aswExponents (p : ℕ) := {i : ℤ // i < 0 ∧ ¬(p : ℤ) ∣ i}
 variable (p)
 
 /-- Reassemble a constant and a finite family of polar coefficients using Witt addition.
-The first component multiplies the Teichmüller lift of `α`. -/
+The first component multiplies the Teichmüller lift of {lean}`α`. -/
 def aswLaurentSum (α : k) :
     𝕎 p (ZMod p) × (aswExponents p →₀ 𝕎 p k) →+ 𝕎 p k⸨X⸩ :=
   AddMonoidHom.coprod
@@ -117,7 +120,8 @@ theorem aswReduced_zero_apply (α : k) (d : ZMod (p ^ 0) × (aswExponents p →�
     aswReduced p α 0 d = 0 :=
   Subsingleton.elim _ _
 
-/-- Reassembly at length `n` agrees with the class of the sum formed from any full Witt lifts. -/
+/-- Reassembly at length {lean}`n` agrees with the class of the sum formed from any full Witt lifts.
+-/
 @[simp↓]
 theorem aswReduced_truncate (α : k) (n : ℕ)
     (a : 𝕎 p (ZMod p)) (b : aswExponents p →₀ 𝕎 p k) :
@@ -135,21 +139,21 @@ section Transition
 omit [Algebra (ZMod p) k]
 variable {m n : ℕ}
 
-/-- Restrict finite reduced coefficients from length `n` to length `m`. -/
+/-- Restrict finite reduced coefficients from length {lean}`n` to length {lean}`m`. -/
 def aswReducedTransition (h : m ≤ n) :
     ZMod (p ^ n) × (aswExponents p →₀ Wₙ p n k) →+
       ZMod (p ^ m) × (aswExponents p →₀ Wₙ p m k) :=
   (ZMod.castHom (pow_dvd_pow p h) (ZMod (p ^ m))).toAddMonoidHom.prodMap
     (Finsupp.mapRange.addMonoidHom (TruncatedWittVector.truncate h).toAddMonoidHom)
 
-/-- The transition reduces the constant modulo `p ^ m`. -/
+/-- The transition reduces the constant modulo $`p^m`. -/
 @[simp↓] -- Match before pow_zero changes the coefficient type at length zero.
 theorem aswReducedTransition_fst (h : m ≤ n)
     (d : ZMod (p ^ n) × (aswExponents p →₀ Wₙ p n k)) :
     (aswReducedTransition h d).1 = ZMod.castHom (pow_dvd_pow p h) _ d.1 := by
   simp [aswReducedTransition]
 
-/-- The transition truncates each polar coefficient to length `m`. -/
+/-- The transition truncates each polar coefficient to length {lean}`m`. -/
 @[simp↓]
 theorem aswReducedTransition_snd (h : m ≤ n)
     (d : ZMod (p ^ n) × (aswExponents p →₀ Wₙ p n k)) :
@@ -166,7 +170,7 @@ theorem aswReducedTransition_mk (h : m ≤ n) (c : ZMod (p ^ n))
   Prod.ext (aswReducedTransition_fst h (c, f)) (aswReducedTransition_snd h (c, f))
 
 -- Match before pow_zero changes the coefficient type and after extraction exposes transitions.
-/-- The transition from length `n` to itself fixes every reduced coefficient. -/
+/-- The transition from length {lean}`n` to itself fixes every reduced coefficient. -/
 @[simp, simp↓]
 theorem aswReducedTransition_refl (d : ZMod (p ^ n) × (aswExponents p →₀ Wₙ p n k)) :
     aswReducedTransition (le_refl n) d = d := by
@@ -185,8 +189,8 @@ theorem aswReducedTransition_aswReducedTransition {l : ℕ} (hlm : l ≤ m) (hmn
 
 end Transition
 
-/-- Reassembling the reduced coefficients at length `m` gives the projection of the
-length-`n` class. -/
+/-- Reassembling the reduced coefficients at length {lean}`m` gives the projection of the
+length-{lean}`n` class. -/
 @[simp]
 theorem aswQuotient.truncate_aswReduced (α : k) {m n : ℕ} (h : m ≤ n)
     (d : ZMod (p ^ n) × (aswExponents p →₀ Wₙ p n k)) :
@@ -218,7 +222,8 @@ theorem coeff_coeff_zero_aswLaurentSum (α : k)
   · rw [Finsupp.sum]
     exact Finset.sum_eq_zero fun i _ ↦ coeff_single_of_ne fun h ↦ hj (h.symm ▸ i.property)
 
-/-- The constant term of the first Witt coordinate is the first digit of the scalar times `α`. -/
+/-- The constant term of the first Witt coordinate is the first digit of the scalar times {lean}`α`.
+-/
 @[simp]
 theorem coeff_zero_coeff_zero_aswLaurentSum (α : k)
     (d : 𝕎 p (ZMod p) × (aswExponents p →₀ 𝕎 p k)) :
@@ -355,10 +360,11 @@ private theorem exists_aswLaurentSum (hα : Algebra.trace (ZMod p) k α ≠ 0) (
         aswQuotient p k⸨X⸩ (n + 1)) = 0 := (aswQuotient.mk_eq_zero_iff _).mpr ⟨_, rfl⟩
     simp [QuotientAddGroup.mk_add, h, z, QuotientAddGroup.mk_sub, hb]
 
-/-- Let `k` be a field over `𝔽_p` and `α` an element of nonzero absolute trace, which implies
-that `k` is finite. Every length-`n` Artin–Schreier–Witt class over `k((X))` has a unique
-reduced expansion. The first component multiplies `[α]`, and the finitely supported second
-component gives the coefficients of `[Xⁱ]` for negative `i` prime to `p`. This includes `n = 0`. -/
+/-- Let {lean}`k` be a field over $`\mathbb{F}_p` and {lean}`α` an element of nonzero absolute
+trace, which implies that {lean}`k` is finite. Every length-{lean}`n` Artin–Schreier–Witt class over
+$`k((X))` has a unique reduced expansion. The first component multiplies $`[\alpha]`, and the
+finitely supported second component gives the coefficients of $`[X^i]` for negative $`i` prime to
+{lean}`p`. This includes $`n = 0`. -/
 theorem aswReduced_exists_unique_length (hα : Algebra.trace (ZMod p) k α ≠ 0) (n : ℕ)
     (x : aswQuotient p k⸨X⸩ n) :
     ∃! d : ZMod (p ^ n) × (aswExponents p →₀ Wₙ p n k), aswReduced p α n d = x := by
@@ -382,7 +388,7 @@ theorem aswReduced_exists_unique_length (hα : Algebra.trace (ZMod p) k α ≠ 0
       obtain ⟨⟨a, b⟩, hd⟩ := exists_aswLaurentSum hα n u
       exact ⟨_, (aswReduced_truncate α n a b).trans hd⟩
 
-/-- For `α` of nonzero absolute trace, reassembly is an additive equivalence. Its inverse
+/-- For {lean}`α` of nonzero absolute trace, reassembly is an additive equivalence. Its inverse
 returns the constant coordinate and the finitely supported family of polar coefficients. -/
 def aswReducedEquiv (hα : Algebra.trace (ZMod p) k α ≠ 0) (n : ℕ) :
     ZMod (p ^ n) × (aswExponents p →₀ Wₙ p n k) ≃+ aswQuotient p k⸨X⸩ n :=
@@ -410,7 +416,8 @@ theorem aswReducedEquiv_symm_aswReduced (hα : Algebra.trace (ZMod p) k α ≠ 0
     (aswReducedEquiv hα n).symm (aswReduced p α n d) = d := by
   rw [← aswReducedEquiv_apply hα, AddEquiv.symm_apply_apply]
 
-/-- For `α` of nonzero absolute trace, extracting reduced coefficients commutes with truncation. -/
+/-- For {lean}`α` of nonzero absolute trace, extracting reduced coefficients commutes with
+truncation. -/
 @[simp↓] -- Match before pow_zero changes the codomain at length zero.
 theorem aswReducedEquiv_symm_truncate (hα : Algebra.trace (ZMod p) k α ≠ 0)
     {m n : ℕ} (h : m ≤ n) (x : aswQuotient p k⸨X⸩ n) :

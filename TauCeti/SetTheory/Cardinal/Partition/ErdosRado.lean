@@ -10,43 +10,55 @@ public import TauCeti.SetTheory.Cardinal.Partition.Pigeonhole
 public import TauCeti.SetTheory.Cardinal.Beth
 import TauCeti.Order.Fin.Tuple
 import TauCeti.Order.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Erdős–Rado theorem
 
-For an infinite cardinal `κ`, write `ℶₙ(κ)` for the `n`-fold iterated exponential,
-`ℶ₀(κ) = κ` and `ℶₙ₊₁(κ) = 2 ^ ℶₙ(κ)` (`Cardinal.iteratedTwoPow`, from
-`TauCeti.SetTheory.Cardinal.Beth`). The Erdős–Rado theorem is the partition relation
-`ℶₙ(κ)⁺ → (κ⁺)ⁿ⁺¹_κ`: every colouring of the increasing `(n + 1)`-tuples of a
-linear order of cardinality `ℶₙ(κ)⁺` by at most `κ` colours has a homogeneous set of cardinality
-`κ⁺`. At `n = 1` it is `(2 ^ κ)⁺ → (κ⁺)²_κ`.
+For an infinite cardinal $`\kappa`, write $`\beth_n(\kappa)` for the $`n`-fold iterated exponential,
+$`\beth_0(\kappa) = \kappa` and $`\beth_{n+1}(\kappa) = 2^{\beth_n(\kappa)}`
+({name}`Cardinal.iteratedTwoPow`, from {module}`TauCeti.SetTheory.Cardinal.Beth`). The Erdős–Rado
+theorem is the partition relation $`\beth_n(\kappa)^+ \to (\kappa^+)^{n+1}_{\kappa}`: every
+colouring of the increasing $`(n + 1)`-tuples of a linear order of cardinality $`\beth_n(\kappa)^+`
+by at most $`\kappa` colours has a homogeneous set of cardinality $`\kappa^+`. At $`n = 1` it is
+$`(2^{\kappa})^+ \to (\kappa^+)^2_{\kappa}`.
 
-Indexed by beth numbers, `ℶ_ (α + n) = ℶₙ(ℶ_ α)` (`Cardinal.iteratedTwoPow_beth`), the theorem
-reads `ℶ_ (α + n)⁺ → (ℶ_ α⁺)ⁿ⁺¹_ℶ_α`; since `ℶ_ (α + n)⁺ ≤ ℶ_ (α + n + 1)`, it then also holds from
-`ℶ_ (α + n + 1)` (`Cardinal.erdos_rado_beth_add_one`). Weakening the target to `ℶ_ α` gives
-`ℶ_ (α + n) → (ℶ_ α)ⁿ_ℶ_α` uniformly in `n ≥ 0` (`Cardinal.partitionRel_beth_add`), the form in
-which Morley's proof of the Hanf number bound for `Lω₁ω` applies it at every level `α`.
+Indexed by beth numbers, $`\beth_{\alpha + n} = \beth_n(\beth_\alpha)`
+({name}`Cardinal.iteratedTwoPow_beth`), the theorem reads
+$`\beth_{\alpha + n}^+ \to (\beth_\alpha^+)^{n+1}_{\beth_\alpha}`; since
+$`\beth_{\alpha + n}^+ \le \beth_{\alpha + n + 1}`, it then also holds from
+$`\beth_{\alpha + n + 1}` ({forward}`Cardinal.erdos_rado_beth_add_one`). Weakening the target to
+$`\beth_\alpha` gives $`\beth_{\alpha + n} \to (\beth_\alpha)^{n}_{\beth_\alpha}` uniformly in
+$`n \ge 0` ({forward}`Cardinal.partitionRel_beth_add`), the form in which Morley's proof of the Hanf
+number bound for $`L_{\omega_1\omega}` applies it at every level $`\alpha`.
 
 ## Main results
 
-* `Cardinal.erdos_rado`: `ℶₙ(κ)⁺ → (κ⁺)ⁿ⁺¹_κ` for infinite `κ`.
-* `Cardinal.erdos_rado_beth`: `ℶ_ (α + n)⁺ → (ℶ_ α⁺)ⁿ⁺¹_ℶ_α`.
-* `Cardinal.erdos_rado_beth_add_one`: `ℶ_ (α + n + 1) → (ℶ_ α⁺)ⁿ⁺¹_ℶ_α`.
-* `Cardinal.partitionRel_beth_add`: `ℶ_ (α + n) → (ℶ_ α)ⁿ_ℶ_α` for every `n`, including `n = 0`.
+* {forward}`Cardinal.erdos_rado`: $`\beth_n(\kappa)^+ \to (\kappa^+)^{n+1}_{\kappa}` for infinite
+  $`\kappa`.
+* {forward}`Cardinal.erdos_rado_beth`:
+  $`\beth_{\alpha + n}^+ \to (\beth_\alpha^+)^{n+1}_{\beth_\alpha}`.
+* {forward}`Cardinal.erdos_rado_beth_add_one`:
+  $`\beth_{\alpha + n + 1} \to (\beth_\alpha^+)^{n+1}_{\beth_\alpha}`.
+* {forward}`Cardinal.partitionRel_beth_add`:
+  $`\beth_{\alpha + n} \to (\beth_\alpha)^{n}_{\beth_\alpha}` for every $`n`, including $`n = 0`.
 
 ## Implementation notes
 
-The proof is by induction on `n`, starting from the pigeonhole principle `κ⁺ → (κ⁺)¹_κ`
-(`Cardinal.partitionRel_succ_one`). For the step, a colouring of the increasing `(n + 2)`-tuples
-of a well-order of cardinality `(2 ^ ℶₙ(κ))⁺` has an end-homogeneous set `H` of cardinality
-`ℶₙ(κ)⁺` (`TauCeti.exists_isEndHomogeneousOn`). On the points of `H` below some other point of `H`,
-the colour of an `(n + 2)`-tuple is a function of its first `n + 1` entries, and the induction
-hypothesis applies to that induced colouring of `(n + 1)`-tuples.
+The proof is by induction on $`n`, starting from the pigeonhole principle
+$`\kappa^+ \to (\kappa^+)^1_{\kappa}` ({name}`Cardinal.partitionRel_succ_one`). For the step, a
+colouring of the increasing $`(n + 2)`-tuples of a well-order of cardinality
+$`(2^{\beth_n(\kappa)})^+` has an end-homogeneous set $`H` of cardinality $`\beth_n(\kappa)^+`
+({name}`TauCeti.exists_isEndHomogeneousOn`). On the points of $`H` below some other point of $`H`,
+the colour of an $`(n + 2)`-tuple is a function of its first $`n + 1` entries, and the induction
+hypothesis applies to that induced colouring of $`(n + 1)`-tuples.
 
 ## References
 
-* P. Erdős and R. Rado, *A partition calculus in set theory*, Bull. Amer. Math. Soc. 62 (1956).
-* D. Marker, *Lectures on Infinitary Model Theory*, Lecture Notes in Logic 46 (2016), Theorem 5.5
+* P. Erdős and R. Rado, _A partition calculus in set theory_, Bull. Amer. Math. Soc. 62 (1956).
+* D. Marker, _Lectures on Infinitary Model Theory_, Lecture Notes in Logic 46 (2016), Theorem 5.5
   and Corollary 5.6.
 -/
 
@@ -58,10 +70,10 @@ open Cardinal Set TauCeti
 
 namespace Cardinal
 
-/-- **From end-homogeneous to homogeneous sets.** Let `H` be end-homogeneous for a colouring `c`
-of increasing `(n + 2)`-tuples, and `H'` the points of `H` below some other point of `H`. On `H'`
-the colour of a tuple is determined by its first `n + 1` entries, so a partition relation for
-`(n + 1)`-tuples on `H'` gives a homogeneous set for `c`. -/
+/-- *From end-homogeneous to homogeneous sets.* Let {lean}`H` be end-homogeneous for a colouring
+{lean}`c` of increasing $`(n + 2)`-tuples, and $`H'` the points of {lean}`H` below some other point
+of {lean}`H`. On $`H'` the colour of a tuple is determined by its first $`n + 1` entries, so a
+partition relation for $`(n + 1)`-tuples on $`H'` gives a homogeneous set for {lean}`c`. -/
 private theorem exists_isHomogeneousOn_of_isEndHomogeneousOn {J D : Type u} [LinearOrder J]
     {n : ℕ} {c : (Fin (n + 2) ↪o J) → D} {H : Set J} (hc : IsEndHomogeneousOn c H)
     {lam μ : Cardinal.{u}} (h : PartitionRel #{x ∈ H | ∃ y ∈ H, x < y} lam (n + 1) μ)
@@ -95,9 +107,10 @@ private theorem exists_isHomogeneousOn_of_isEndHomogeneousOn {J D : Type u} [Lin
   rw [hs₀, ht₀]
   exact isHomogeneousOn_def.1 hd s₀ t₀ hs₀G ht₀G
 
-/-- **The Erdős–Rado theorem**, `ℶₙ(κ)⁺ → (κ⁺)ⁿ⁺¹_κ` for infinite `κ`: every colouring of the
-increasing `(n + 1)`-tuples of a linear order of cardinality `ℶₙ(κ)⁺` by at most `κ` colours has a
-homogeneous set of cardinality at least `κ⁺`. -/
+/-- *The Erdős–Rado theorem*, $`\beth_n(\kappa)^+ \to (\kappa^+)^{n+1}_{\kappa}` for infinite
+{lean}`κ`: every colouring of the increasing $`(n + 1)`-tuples of a linear order of cardinality
+$`\beth_n(\kappa)^+` by at most {lean}`κ` colours has a homogeneous set of cardinality at least
+$`\kappa^+`. -/
 theorem erdos_rado {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) :
     ∀ n : ℕ, PartitionRel (Order.succ (iteratedTwoPow κ n)) (Order.succ κ) (n + 1) κ
   | 0 => by simpa using partitionRel_succ_one hκ
@@ -123,21 +136,23 @@ theorem erdos_rado {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) :
     rw [add_comm, add_one_eq hlam] at hle
     exact (Order.lt_succ lam).not_ge (hH.trans hle)
 
-/-- **The Erdős–Rado theorem for beth numbers**, `ℶ_ (α + n)⁺ → (ℶ_ α⁺)ⁿ⁺¹_ℶ_α`. -/
+/-- *The Erdős–Rado theorem for beth numbers*,
+$`\beth_{\alpha + n}^+ \to (\beth_\alpha^+)^{n+1}_{\beth_\alpha}`. -/
 theorem erdos_rado_beth (α : Ordinal.{u}) (n : ℕ) :
     PartitionRel (Order.succ (ℶ_ (α + n))) (Order.succ (ℶ_ α)) (n + 1) (ℶ_ α) := by
   simpa [iteratedTwoPow_beth] using erdos_rado (aleph0_le_beth α) n
 
-/-- **The Erdős–Rado theorem for beth numbers**, from a set of cardinality at least
-`ℶ_ (α + n + 1)`: `ℶ_ (α + n + 1) → (ℶ_ α⁺)ⁿ⁺¹_ℶ_α`. -/
+/-- *The Erdős–Rado theorem for beth numbers*, from a set of cardinality at least
+{lean}`ℶ_ (α + n + 1)`: $`\beth_{\alpha + n + 1} \to (\beth_\alpha^+)^{n+1}_{\beth_\alpha}`. -/
 theorem erdos_rado_beth_add_one (α : Ordinal.{u}) (n : ℕ) :
     PartitionRel (ℶ_ (α + n + 1)) (Order.succ (ℶ_ α)) (n + 1) (ℶ_ α) :=
   (erdos_rado_beth α n).mono (Order.succ_le_of_lt (beth_lt_beth.2 (lt_add_one _))) le_rfl le_rfl
 
-/-- **The Erdős–Rado theorem for beth numbers at every exponent**, `ℶ_ (α + n) → (ℶ_ α)ⁿ_ℶ_α`
-for every `n : ℕ`, including `n = 0`: every colouring of the increasing `n`-tuples of a linear
-order of cardinality `ℶ_ (α + n)` by at most `ℶ_ α` colours has a homogeneous set of cardinality
-at least `ℶ_ α`. -/
+/-- *The Erdős–Rado theorem for beth numbers at every exponent*,
+$`\beth_{\alpha + n} \to (\beth_\alpha)^{n}_{\beth_\alpha}` for every $`n : \mathbb{N}`, including
+$`n = 0`: every colouring of the increasing {lean}`n`-tuples of a linear order of cardinality
+{lean}`ℶ_ (α + n)` by at most {lean}`ℶ_ α` colours has a homogeneous set of cardinality at least
+{lean}`ℶ_ α`. -/
 theorem partitionRel_beth_add (α : Ordinal.{u}) :
     ∀ n : ℕ, PartitionRel (ℶ_ (α + n)) (ℶ_ α) n (ℶ_ α)
   | 0 => partitionRel_zero (by simp)

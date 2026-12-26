@@ -7,19 +7,22 @@ module
 
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blowup chains in valuation rings
 
-Suppose each subring `R n` of a DVR `V` contains the inverses of its elements that are units
-in `V`. Suppose also that at each step some nonzero nonunit in `R n` divides every nonunit
-of `V` in `R n` with quotient in `R (n + 1)`. If every element of `V` is a quotient of two
-elements of `R 0` with nonzero denominator, then `⨆ n, R n = V`
-(`ValuationSubring.iSup_eq_toSubring_of_exists_div_mem_succ`).
+Suppose each subring $`R(n)` of a DVR $`V` contains the inverses of its elements that are units
+in $`V`. Suppose also that at each step some nonzero nonunit in $`R(n)` divides every nonunit
+of $`V` in $`R(n)` with quotient in $`R(n + 1)`. If every element of $`V` is a quotient of two
+elements of $`R(0)` with nonzero denominator, then $`\sup_{n} R(n) = V`
+({forward}`ValuationSubring.iSup_eq_toSubring_of_exists_div_mem_succ`).
 
 ## References
 
-* J. Kollár and S. Mori, *Birational Geometry of Algebraic Varieties*, proof of Lemma 2.45.
+* J. Kollár and S. Mori, _Birational Geometry of Algebraic Varieties_, proof of Lemma 2.45.
 -/
 
 public section
@@ -32,19 +35,19 @@ open IsDiscreteValuationRing
 
 variable {K : Type*} [Field K]
 
-/-- A subring contains inverses of all its elements that are units in `V`. -/
+/-- A subring contains inverses of all its elements that are units in {lean}`V`. -/
 abbrev ClosedUnderUnitInverses (V : ValuationSubring K) {R : Subring K}
     (h : R ≤ V.toSubring) : Prop :=
   ∀ x (hx : x ∈ R), IsUnit (⟨x, h hx⟩ : V) → x⁻¹ ∈ R
 
-/-- Some nonzero `t ∈ R` that is a nonunit of `V` divides every nonunit of `V` in `R` with
-quotient in `S`. -/
+/-- Some nonzero $`t \in R` that is a nonunit of {lean}`V` divides every nonunit of {lean}`V` in
+{lean}`R` with quotient in {lean}`S`. -/
 abbrev HasDivisionStep (V : ValuationSubring K) {R : Subring K} (h : R ≤ V.toSubring)
     (S : Subring K) : Prop :=
   ∃ (t : K) (ht : t ∈ R), t ≠ 0 ∧ ¬ IsUnit (⟨t, h ht⟩ : V) ∧
     ∀ b (hb : b ∈ R), ¬ IsUnit (⟨b, h hb⟩ : V) → b / t ∈ S
 
-/-- Valuation-order reduction step along a blowup chain in a DVR `V`. -/
+/-- Valuation-order reduction step along a blowup chain in a DVR {lean}`V`. -/
 private theorem div_mem_of_addVal_eq (V : ValuationSubring K) [IsDiscreteValuationRing V]
     (R : ℕ → Subring K) (hle : ∀ n, R n ≤ V.toSubring)
     (hlocal : ∀ n, V.ClosedUnderUnitInverses (hle n))
@@ -81,11 +84,11 @@ private theorem div_mem_of_addVal_eq (V : ValuationSubring K) [IsDiscreteValuati
       simpa [div_div_div_cancel_right₀ ht0 a b] using ih m' (by omega) (n + 1) (a / t) hat (b / t)
         hbt (div_ne_zero hb0 ht0) ((div_div_div_cancel_right₀ ht0 a b).symm ▸ hab) hm'.symm
 
-/-- **Blowup chain exhaustion.** Suppose each `R n` contains the inverse of every element
-of `R n` that is a unit in the DVR `V`. Suppose also that some nonzero `t ∈ R n` is a nonunit
-of `V` and satisfies `b / t ∈ R (n + 1)` for every `b ∈ R n` that is a nonunit of `V`, at each
-stage `n`. Then `⨆ n, R n = V` if every element of `V` is a quotient of two elements of `R 0`
-with nonzero denominator. -/
+/-- *Blowup chain exhaustion.* Suppose each $`R(n)` contains the inverse of every element of $`R(n)`
+that is a unit in the DVR {lean}`V`. Suppose also that some nonzero $`t \in R n` is a nonunit of
+{lean}`V` and satisfies $`b / t \in R (n + 1)` for every $`b \in R n` that is a nonunit of
+{lean}`V`, at each stage $`n`. Then $`\sup_{n} R(n) = V` if every element of {lean}`V` is a quotient
+of two elements of {lean}`R 0` with nonzero denominator. -/
 theorem iSup_eq_toSubring_of_exists_div_mem_succ (V : ValuationSubring K)
     [IsDiscreteValuationRing V]
     (R : ℕ → Subring K) (hle : ∀ n, R n ≤ V.toSubring)

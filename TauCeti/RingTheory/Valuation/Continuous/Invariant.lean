@@ -11,37 +11,42 @@ public import TauCeti.RingTheory.Valuation.Continuous.Basic
 import TauCeti.RingTheory.Invariant.Basic
 import TauCeti.RingTheory.Valuation.Root.Monic
 import TauCeti.Topology.Algebra.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of valuations over the invariants of a finite group
 
-Let a finite group `G` act on a topological ring `A` by continuous ring automorphisms, and let
-`R → A` be an inducing ring map whose image contains every invariant (`Algebra.IsInvariant R A G`),
-for instance the inclusion of the fixed subring `Aᴳ` with the subspace topology. This file shows
-that a valuation `v` on `A` is continuous as soon as its restriction to `R` is
-(`Valuation.isContinuous_of_isContinuous_comap_of_isInvariant`). Nothing is assumed about the
-order of `G` or the characteristic of `A`.
+Let a finite group $`G` act on a topological ring $`A` by continuous ring automorphisms, and let
+$`R \to A` be an inducing ring map whose image contains every invariant
+({name}`Algebra.IsInvariant` for $`R`, $`A`, $`G`), for instance the inclusion of the fixed
+subring $`A^G` with the subspace topology. This file shows that a valuation $`v` on $`A` is
+continuous as soon as its restriction to $`R` is
+({forward}`Valuation.isContinuous_of_isContinuous_comap_of_isInvariant`).
+Nothing is assumed about the order of $`G` or the characteristic of $`A`.
 
-Each `x ∈ A` is a root of its orbit polynomial `∏_{g ∈ G} (X - g • x)`, of degree `n = #G`, whose
-coefficients are invariant, so come from `R`, and depend continuously on `x`. Fix `a` with
-`v a ≠ 0`. A lower bound for `v a` by values on `R` comes from the orbit polynomial of `a`: for
-two of its coefficients `c = ι r` and `d = ι s` and some `k ≥ 1`, `0 ≠ v c ≤ v d * v a ^ k`
-(`Valuation.exists_map_coeff_le_mul_pow_of_root`). If `v a ≤ v x`, then some coefficient `e` of
-the orbit polynomial of `x` has `v x ^ (n - l) ≤ v e` for some `l < n`
-(`Valuation.exists_pow_le_map_coeff_of_root_monic`), hence
-`v c ^ (n - l) ≤ v (e ^ k * d ^ (n - l))`. Continuity of the restriction to `R` makes the reverse
-strict inequality an open condition on `x`, true at `x = 0`, so `{x | v x < v a}` contains a
-neighbourhood of `0`, and hence is open.
+Each $`x \in A` is a root of its orbit polynomial $`\prod_{g \in G} (X - g \cdot x)`, of degree
+$`n = \#G`, whose coefficients are invariant, so come from $`R`, and depend continuously on $`x`.
+Fix $`a` with $`v a \ne 0`. A lower bound for $`v a` by values on $`R` comes from the orbit
+polynomial of $`a`: for two of its coefficients $`c = \iota r` and $`d = \iota s` and some
+$`k \ge 1`, $`0 \ne v(c) \le v(d) \cdot v(a)^k`
+({name}`Valuation.exists_map_coeff_le_mul_pow_of_root`). If $`v a \le v x`, then some coefficient
+$`e` of the orbit polynomial of $`x` has $`v x^{n - l} \le v e` for some $`l < n`
+({name}`Valuation.exists_pow_le_map_coeff_of_root_monic`), hence
+$`v(c)^{n - l} \le v(e^k \cdot d^{n - l})`. Continuity of the restriction to $`R` makes the reverse
+strict inequality an open condition on $`x`, true at $`x = 0`, so $`\{x \mid v x < v a\}` contains a
+neighbourhood of $`0`, and hence is open.
 
 ## Main results
 
-* `Valuation.isContinuous_of_isContinuous_comap_of_isInvariant`: a valuation on `A` whose
+* {forward}`Valuation.isContinuous_of_isContinuous_comap_of_isInvariant`: a valuation on $`A` whose
   restriction to the invariants is continuous is continuous.
 
 ## References
 
-* D. Hansen, *Quotients of adic spaces by finite groups*, Math. Res. Lett. 28 (2021), proof of
-  Theorem 3.1, Step 1, on continuous valuations of `A` and of `Aᴳ`.
+* D. Hansen, _Quotients of adic spaces by finite groups_, Math. Res. Lett. 28 (2021), proof of
+  Theorem 3.1, Step 1, on continuous valuations of $`A` and of $`A^G`.
 -/
 
 public section
@@ -55,8 +60,9 @@ section Charpoly
 variable {A : Type*} [CommRing A] (G : Type*) [Group G] [Fintype G] [MulSemiringAction G A]
   {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- If `v c ≤ v d * v a ^ k` and `v a ≤ v x`, then some coefficient `e` of index `l < #G` of the
-orbit polynomial of `x` has `v c ^ (#G - l) ≤ v e ^ k * v d ^ (#G - l)`. -/
+/-- If {lean}`v c ≤ v d * v a ^ k` and {lean}`v a ≤ v x`, then some coefficient $`e` of index
+$`l < \#G` of the orbit polynomial of {lean}`x` has
+$`v(c)^{\#G - l} \le v(e)^k \cdot v(d)^{\#G - l}`. -/
 private theorem exists_pow_le_map_coeff_charpoly {v : Valuation A Γ₀} {a c d x : A} {k : ℕ}
     (hle : v c ≤ v d * v a ^ k) (hax : v a ≤ v x) :
     ∃ l < Fintype.card G, v c ^ (Fintype.card G - l) ≤
@@ -81,8 +87,8 @@ variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] [TopologicalSpace
   {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
 
 include G in
-/-- If the restriction of `v` to the invariants is continuous, then `{x | v x < v a}` is a
-neighbourhood of `0` for every `a` with `v a ≠ 0`. -/
+/-- If the restriction of {lean}`v` to the invariants is continuous, then {lean}`{x | v x < v a}` is
+a neighbourhood of $`0` for every {lean}`a` with {lean}`v a ≠ 0`. -/
 private theorem setOf_lt_mem_nhds_zero (hι : Topology.IsInducing (algebraMap R A))
     {v : Valuation A Γ₀} (hv : (v.comap (algebraMap R A)).IsContinuous) {a : A} (ha : v a ≠ 0) :
     {x | v x < v a} ∈ 𝓝 (0 : A) := by
@@ -136,10 +142,11 @@ private theorem setOf_lt_mem_nhds_zero (hι : Topology.IsInducing (algebraMap R 
   exact hmem.not_ge hle'
 
 include G in
-/-- **A valuation is continuous when its restriction to the invariants is.** Let a finite group
-`G` act on a topological ring `A` by continuous ring automorphisms, and let `R → A` be an
-inducing ring map such that every `G`-invariant element of `A` comes from `R`. If the restriction
-of a valuation `v` on `A` to `R` is continuous, then `v` is continuous. -/
+/-- *A valuation is continuous when its restriction to the invariants is.* Let a finite group
+{lean}`G` act on a topological ring {lean}`A` by continuous ring automorphisms, and let $`R \to A`
+be an inducing ring map such that every {lean}`G`-invariant element of {lean}`A` comes from
+{lean}`R`. If the restriction of a valuation {lean}`v` on {lean}`A` to {lean}`R` is continuous, then
+{lean}`v` is continuous. -/
 theorem isContinuous_of_isContinuous_comap_of_isInvariant
     (hι : Topology.IsInducing (algebraMap R A)) {v : Valuation A Γ₀}
     (hv : (v.comap (algebraMap R A)).IsContinuous) : v.IsContinuous := by

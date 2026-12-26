@@ -18,21 +18,24 @@ import TauCeti.Algebra.Module.Projective.Complement
 import TauCeti.Algebra.Module.Submodule.Finite
 import TauCeti.RingTheory.Coherent.Bezout
 import TauCeti.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite torsion-free modules over valuation rings
 
 Over a valuation ring, finitely generated torsion-free modules are free
-(`Module.free_of_finite_of_isTorsionFree_of_valuationRing`), as are finitely generated submodules
-of torsion-free modules (`Submodule.free_of_fg_of_valuationRing`). These results are useful
-for studying Fitting ideals over valuation rings. Consequently the torsion submodule of a finitely
-generated module is a direct summand, hence finitely generated
-(`Submodule.finite_torsion_of_valuationRing`).
-More generally, the kernel of a linear map from a finitely generated module to a torsion-free
-module is a direct summand (`LinearMap.isComplemented_ker_of_valuationRing`).
-In a torsion-free module, the intersection of two finitely generated submodules `S` and `T` is
-finitely generated (`Submodule.FG.inf_of_valuationRing`), and `S ⧸ (S ⊓ T)` is finitely presented
-(`Submodule.finitePresentation_quotient_comap_subtype_of_valuationRing`).
+({forward}`Module.free_of_finite_of_isTorsionFree_of_valuationRing`), as are finitely generated
+submodules of torsion-free modules ({forward}`Submodule.free_of_fg_of_valuationRing`). These results
+are useful for studying Fitting ideals over valuation rings. Consequently the torsion submodule of a
+finitely generated module is a direct summand, hence finitely generated
+({forward}`Submodule.finite_torsion_of_valuationRing`). More generally, the kernel of a linear map
+from a finitely generated module to a torsion-free module is a direct summand
+({forward}`LinearMap.isComplemented_ker_of_valuationRing`). In a torsion-free module, the
+intersection of two finitely generated submodules $`S` and $`T` is finitely generated
+({forward}`Submodule.FG.inf_of_valuationRing`), and $`S / (S \sqcap T)` is finitely presented
+({forward}`Submodule.finitePresentation_quotient_comap_subtype_of_valuationRing`).
 -/
 
 public section
@@ -81,8 +84,8 @@ instance Submodule.finite_torsion_of_valuationRing {N : Type*} [AddCommGroup N] 
   exact .of_surjective q fun t ↦ ⟨t, Subtype.ext <| by
     simp [q, (Submodule.Quotient.mk_eq_zero T).mpr t.property]⟩
 
-/-- Over a valuation ring, the intersection of two finitely generated submodules `S` and `T` of a
-torsion-free module is finitely generated. -/
+/-- Over a valuation ring, the intersection of two finitely generated submodules {lean}`S` and
+{lean}`T` of a torsion-free module is finitely generated. -/
 theorem Submodule.FG.inf_of_valuationRing {N : Type*} [AddCommGroup N] [Module R N]
     [Module.IsTorsionFree R N] {S T : Submodule R N} (hS : S.FG) (hT : T.FG) : (S ⊓ T).FG := by
   -- `S ⊔ T` is finitely generated and free, hence finitely presented, hence coherent over the
@@ -103,8 +106,8 @@ theorem Submodule.FG.inf_of_valuationRing {N : Type*} [AddCommGroup N] [Module R
   rw [← comap_inf] at h
   rwa [fg_comap_subtype_iff, inf_eq_right.2 (le_trans inf_le_left le_sup_left)] at h
 
-/-- Over a valuation ring, for finitely generated submodules `S` and `T` of a torsion-free module,
-the quotient `S ⧸ (S ⊓ T)` is finitely presented. -/
+/-- Over a valuation ring, for finitely generated submodules {lean}`S` and {lean}`T` of a
+torsion-free module, the quotient $`S / (S \sqcap T)` is finitely presented. -/
 theorem Submodule.finitePresentation_quotient_comap_subtype_of_valuationRing {N : Type*}
     [AddCommGroup N] [Module R N] [Module.IsTorsionFree R N] {S T : Submodule R N} (hS : S.FG)
     (hT : T.FG) : Module.FinitePresentation R (S ⧸ T.comap S.subtype) := by

@@ -6,48 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Forcing.BName.Truth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The separated quotient of the Boolean-valued universe
 
-Two Boolean-weighted names over a frame `B` are identified when their Boolean equality is `⊤`.
+Two Boolean-weighted names over a frame $`B` are identified when their Boolean equality is $`\top`.
 This is an equivalence relation, by reflexivity, symmetry and transitivity of
-`TauCeti.Forcing.BName.eqVal`, and Boolean equality and membership respect it. The quotient
-`TauCeti.Forcing.SeparatedBName B` is the separated Boolean-valued universe: it carries the
-descended Boolean equality and membership, in which Lean equality of two separated names is
-exactly Boolean equality `⊤`.
+{name}`TauCeti.Forcing.BName.eqVal`, and Boolean equality and membership respect it. The quotient
+{forward}`TauCeti.Forcing.SeparatedBName` over $`B` is the separated Boolean-valued universe: it
+carries the descended Boolean equality and membership, in which Lean equality of two separated names
+is exactly Boolean equality $`\top`.
 
-The quotient is still Boolean-valued. Only equality value `⊤` is collapsed: two separated names
-can have any Boolean equality value, and the value of a formula is an element of `B`, not a
-proposition. The Boolean value of a formula of set theory over a set `S` of separated names,
-`TauCeti.Forcing.SeparatedBName.truth`, is the descent of `TauCeti.Forcing.BName.truth`, from
-which it inherits its recursive equations: for a set `D` of names whose classes are exactly `S`,
-the value of a formula at the classes of an assignment in `D` is its value at that assignment
-(`TauCeti.Forcing.SeparatedBName.truth_restrict`). This quotient is distinct from the quotient by
-membership of the equality value in an ultrafilter, which is an ordinary two-valued structure.
+The quotient is still Boolean-valued. Only equality value $`\top` is collapsed: two separated names
+can have any Boolean equality value, and the value of a formula is an element of $`B`, not a
+proposition. The Boolean value of a formula of set theory over a set $`S` of separated names,
+{forward}`TauCeti.Forcing.SeparatedBName.truth`, is the descent of
+{name}`TauCeti.Forcing.BName.truth`, from which it inherits its recursive equations: for a set $`D`
+of names whose classes are exactly $`S`, the value of a formula at the classes of an assignment in
+$`D` is its value at that assignment ({forward}`TauCeti.Forcing.SeparatedBName.truth_restrict`).
+This quotient is distinct from the quotient by membership of the equality value in an ultrafilter,
+which is an ordinary two-valued structure.
 
 ## Main declarations
 
-* `TauCeti.Forcing.BName.separatedSetoid`: names are equivalent when their Boolean equality is
-  `⊤`.
-* `TauCeti.Forcing.SeparatedBName B`: the separated quotient, with the class map
-  `TauCeti.Forcing.SeparatedBName.mk`.
-* `TauCeti.Forcing.SeparatedBName.eqVal`, `TauCeti.Forcing.SeparatedBName.memVal`: the descended
-  Boolean equality and membership.
-* `TauCeti.Forcing.SeparatedBName.eqVal_eq_top_iff`: Lean equality of separated names is Boolean
-  equality `⊤`.
-* `TauCeti.Forcing.SeparatedBName.exists_eqVal_eq`: every element of `B` is the Boolean equality
-  of two separated names.
-* `TauCeti.Forcing.SeparatedBName.truth`: Boolean values of formulas of set theory over a set of
-  separated names.
-* `TauCeti.Forcing.SeparatedBName.truth_restrict`: the descent of the Boolean values of formulas
-  from names to separated names.
-* `TauCeti.Forcing.SeparatedBName.inf_truth_le_truth`: extensionality of the Boolean value of a
-  formula under Boolean-equal assignments of separated names.
+* {forward}`TauCeti.Forcing.BName.separatedSetoid`: names are equivalent when their Boolean equality
+  is $`\top`.
+* {forward}`TauCeti.Forcing.SeparatedBName` over $`B`: the separated quotient, with the class map
+  {forward}`TauCeti.Forcing.SeparatedBName.mk`.
+* {forward}`TauCeti.Forcing.SeparatedBName.eqVal`, {forward}`TauCeti.Forcing.SeparatedBName.memVal`:
+  the descended Boolean equality and membership.
+* {forward}`TauCeti.Forcing.SeparatedBName.eqVal_eq_top_iff`: Lean equality of separated names is
+  Boolean equality $`\top`.
+* {forward}`TauCeti.Forcing.SeparatedBName.exists_eqVal_eq`: every element of $`B` is the Boolean
+  equality of two separated names.
+* {forward}`TauCeti.Forcing.SeparatedBName.truth`: Boolean values of formulas of set theory over a
+  set of separated names.
+* {forward}`TauCeti.Forcing.SeparatedBName.truth_restrict`: the descent of the Boolean values of
+  formulas from names to separated names.
+* {forward}`TauCeti.Forcing.SeparatedBName.inf_truth_le_truth`: extensionality of the Boolean value
+  of a formula under Boolean-equal assignments of separated names.
 
 ## References
 
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
   Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1, on separated Boolean-valued
   models.
 * Jesse Michael Han and Floris van Doorn, *A formal proof of the independence of the continuum
@@ -67,8 +71,8 @@ namespace BName
 
 variable {B : Type v} [Order.Frame B]
 
-/-- The equivalence relation on names identifying two names when their Boolean equality is `⊤`.
-It is not an instance, so that `≈` on names is not fixed to this relation: names also have
+/-- The equivalence relation on names identifying two names when their Boolean equality is $`\top`.
+It is not an instance, so that $`\approx` on names is not fixed to this relation: names also have
 coarser quotients, such as by membership of the equality value in an ultrafilter. -/
 def separatedSetoid : Setoid (BName.{v, w} B) where
   r x y := eqVal x y = ⊤
@@ -79,8 +83,8 @@ def separatedSetoid : Setoid (BName.{v, w} B) where
 
 end BName
 
-/-- The separated quotient of the Boolean-valued universe over a frame `B`: Boolean-weighted names
-up to Boolean equality `⊤`. Its elements are the separated names. -/
+/-- The separated quotient of the Boolean-valued universe over a frame {lean}`B`: Boolean-weighted
+names up to Boolean equality $`\top`. Its elements are the separated names. -/
 def SeparatedBName (B : Type v) [Order.Frame B] : Type (max v (w + 1)) :=
   Quotient (BName.separatedSetoid : Setoid (BName.{v, w} B))
 
@@ -90,14 +94,14 @@ section Frame
 
 variable {B : Type v} [Order.Frame B] {x y : BName.{v, w} B} {a b c : SeparatedBName.{v, w} B}
 
-/-- The separated name of a name: its class up to Boolean equality `⊤`. -/
+/-- The separated name of a name: its class up to Boolean equality $`\top`. -/
 def mk : BName.{v, w} B → SeparatedBName.{v, w} B :=
   Quotient.mk BName.separatedSetoid
 
 theorem mk_surjective : Function.Surjective (mk : BName.{v, w} B → SeparatedBName.{v, w} B) :=
   Quotient.mk_surjective
 
-/-- Two names have the same separated name exactly when their Boolean equality is `⊤`. -/
+/-- Two names have the same separated name exactly when their Boolean equality is $`\top`. -/
 @[simp]
 theorem mk_eq_mk : mk x = mk y ↔ BName.eqVal x y = ⊤ :=
   Quotient.eq
@@ -108,7 +112,7 @@ theorem ind {motive : SeparatedBName.{v, w} B → Prop} (h : ∀ x, motive (mk x
     (a : SeparatedBName.{v, w} B) : motive a :=
   Quotient.ind h a
 
-/-- A function on names that takes the same value on names with Boolean equality `⊤` descends to
+/-- A function on names that takes the same value on names with Boolean equality $`\top` descends to
 a function on separated names. -/
 def lift {γ : Sort*} (f : BName.{v, w} B → γ) (h : ∀ x y, BName.eqVal x y = ⊤ → f x = f y) :
     SeparatedBName.{v, w} B → γ :=
@@ -119,8 +123,8 @@ theorem lift_mk {γ : Sort*} (f : BName.{v, w} B → γ)
     (h : ∀ x y, BName.eqVal x y = ⊤ → f x = f y) (x : BName.{v, w} B) : lift f h (mk x) = f x :=
   (rfl)
 
-/-- A function of two names that takes the same value on pairs of names with Boolean equality `⊤`
-descends to a function of two separated names. -/
+/-- A function of two names that takes the same value on pairs of names with Boolean equality
+$`\top` descends to a function of two separated names. -/
 def lift₂ {γ : Sort*} (f : BName.{v, w} B → BName.{v, w} B → γ)
     (h : ∀ x₁ y₁ x₂ y₂, BName.eqVal x₁ x₂ = ⊤ → BName.eqVal y₁ y₂ = ⊤ → f x₁ y₁ = f x₂ y₂) :
     SeparatedBName.{v, w} B → SeparatedBName.{v, w} B → γ :=
@@ -148,7 +152,7 @@ theorem eqVal_mk_mk (x y : BName.{v, w} B) : eqVal (mk x) (mk y) = BName.eqVal x
 theorem memVal_mk_mk (x y : BName.{v, w} B) : memVal (mk x) (mk y) = BName.memVal x y :=
   (rfl)
 
-/-- Lean equality of separated names is Boolean equality `⊤`. -/
+/-- Lean equality of separated names is Boolean equality $`\top`. -/
 @[simp]
 theorem eqVal_eq_top_iff : eqVal a b = ⊤ ↔ a = b := by
   induction a using ind
@@ -186,9 +190,9 @@ theorem memVal_congr_right (a b c : SeparatedBName.{v, w} B) :
   induction c using ind
   exact BName.memVal_congr_right _ _ _
 
-/-- The separated quotient is still Boolean-valued: every element `b` of `B` is the Boolean
-equality of two separated names, namely of the names with the single child the empty name,
-weighted `⊤` and `b` respectively. -/
+/-- The separated quotient is still Boolean-valued: every element {lean}`b` of {lean}`B` is the
+Boolean equality of two separated names, namely of the names with the single child the empty name,
+weighted $`\top` and {lean}`b` respectively. -/
 theorem exists_eqVal_eq (b : B) : ∃ a c : SeparatedBName.{v, w} B, eqVal a c = b := by
   let e : BName.{v, w} B := .mk PEmpty PEmpty.elim PEmpty.elim
   refine ⟨mk (.mk PUnit (fun _ ↦ e) fun _ ↦ ⊤), mk (.mk PUnit (fun _ ↦ e) fun _ ↦ b), ?_⟩
@@ -198,7 +202,7 @@ theorem exists_eqVal_eq (b : B) : ∃ a c : SeparatedBName.{v, w} B, eqVal a c =
 
 variable (S : Set (SeparatedBName.{v, w} B)) {α β : Type*} {n : ℕ}
 
-/-- A name whose separated name is the given member of `S`. -/
+/-- A name whose separated name is the given member of {lean}`S`. -/
 private noncomputable def out (a : S) : mk ⁻¹' S :=
   ⟨Quotient.out a.val, (congrArg (· ∈ S) (Quotient.out_eq a.val)).mpr a.property⟩
 
@@ -206,22 +210,24 @@ private theorem mk_out (a : S) : mk (out S a).val = a.val :=
   Quotient.out_eq a.val
 
 /-- The Boolean value of a bounded formula of set theory over separated names, with its free
-variables assigned separated names by `v` and its bound variables by `xs`, the quantifiers ranging
-over the set `S`. It is the value `TauCeti.Forcing.BName.truth` over the names whose separated
-names lie in `S`, at names representing the assignment; it does not depend on the representatives
-or on the set of names chosen (`TauCeti.Forcing.SeparatedBName.truth_restrict`). Logical equality
-is Boolean equality, membership is Boolean membership, implication is Heyting implication and `∀`
-is the infimum over `S`. -/
+variables assigned separated names by {lean}`v` and its bound variables by {lean}`xs`, the
+quantifiers ranging over the set {lean}`S`. It is the value {name}`TauCeti.Forcing.BName.truth` over
+the names whose separated names lie in {lean}`S`, at names representing the assignment; it does not
+depend on the representatives or on the set of names chosen
+({forward}`TauCeti.Forcing.SeparatedBName.truth_restrict`). Logical equality is Boolean equality,
+membership is Boolean membership, implication is Heyting implication and $`\forall` is the infimum
+over {lean}`S`. -/
 noncomputable def truth {n : ℕ} (φ : Language.set.BoundedFormula α n) (v : α → S)
     (xs : Fin n → S) : B :=
   BName.truth (mk ⁻¹' S) φ (out S ∘ v) (out S ∘ xs)
 
 variable {S} {v : α → S} {xs : Fin n → S}
 
-/-- **Descent of the Boolean values of formulas.** Let `D` be a set of names whose separated names
-are exactly the members of `S`. Then the Boolean value over `S` of a formula at the separated names
-of an assignment in `D` is the Boolean value over `D` at that assignment. In particular this holds
-for `S` the image of `D`, and for `D` the preimage of `S`. -/
+/-- *Descent of the Boolean values of formulas.* Let {lean}`D` be a set of names whose separated
+names are exactly the members of {lean}`S`. Then the Boolean value over {lean}`S` of a formula at
+the separated names of an assignment in {lean}`D` is the Boolean value over {lean}`D` at that
+assignment. In particular this holds for {lean}`S` the image of {lean}`D`, and for {lean}`D` the
+preimage of {lean}`S`. -/
 theorem truth_restrict {D : Set (BName.{v, w} B)} (hD : MapsTo mk D S) (hS : SurjOn mk D S)
     (φ : Language.set.BoundedFormula α n) (v : α → D) (xs : Fin n → D) :
     truth S φ (hD.restrict mk D S ∘ v) (hD.restrict mk D S ∘ xs) = BName.truth D φ v xs :=
@@ -230,8 +236,8 @@ theorem truth_restrict {D : Set (BName.{v, w} B)} (hD : MapsTo mk D S) (hS : Sur
     (fun y hy ↦ ⟨y, hD hy, BName.eqVal_self y⟩) φ (fun _ ↦ mk_eq_mk.1 (mk_out S _))
     fun _ ↦ mk_eq_mk.1 (mk_out S _)
 
-/-- Every assignment of separated names in `S` is the assignment of the separated names of an
-assignment of names whose separated names lie in `S`. -/
+/-- Every assignment of separated names in {lean}`S` is the assignment of the separated names of an
+assignment of names whose separated names lie in {lean}`S`. -/
 private theorem exists_restrict_comp_eq {γ : Type*} (v : γ → S) :
     ∃ v₀ : γ → mk ⁻¹' S, (mapsTo_preimage mk S).restrict mk (mk ⁻¹' S) S ∘ v₀ = v :=
   ((mapsTo_preimage mk S).restrict_surjective_iff.2 mk_surjective.surjOn_preimage).comp_left v
@@ -281,7 +287,7 @@ theorem truth_imp (φ ψ : Language.set.BoundedFormula α n) :
     truth S (φ.imp ψ) v xs = truth S φ v xs ⇨ truth S ψ v xs :=
   BName.truth_imp φ ψ
 
-/-- The universal quantifier is interpreted by the infimum over the domain `S`. -/
+/-- The universal quantifier is interpreted by the infimum over the domain {lean}`S`. -/
 @[simp]
 theorem truth_all (φ : Language.set.BoundedFormula α (n + 1)) :
     truth S φ.all v xs = ⨅ d : S, truth S φ v (Fin.snoc xs d) := by
@@ -304,9 +310,9 @@ theorem truth_top : truth S (⊤ : Language.set.BoundedFormula α n) v xs = ⊤ 
 
 /-! ### Extensionality -/
 
-/-- The Boolean value of a formula over separated names is extensional: if `b` lies below the
+/-- The Boolean value of a formula over separated names is extensional: if {lean}`b` lies below the
 Boolean equality of the separated names assigned to each variable by two assignments, then together
-with `b` the value under the first assignment lies below the value under the second. -/
+with {lean}`b` the value under the first assignment lies below the value under the second. -/
 theorem inf_truth_le_truth {b : B} (φ : Language.set.BoundedFormula α n) {v v' : α → S}
     {xs xs' : Fin n → S} (hv : ∀ a, b ≤ eqVal (v a).val (v' a).val)
     (hxs : ∀ i, b ≤ eqVal (xs i).val (xs' i).val) :
@@ -335,7 +341,8 @@ theorem truth_relabel {m : ℕ} (g : α → β ⊕ Fin m) (φ : Language.set.Bou
   rw [truth_restrict _ hS, BName.truth_relabel, ← truth_restrict (mapsTo_preimage mk S) hS]
   simp only [← Function.comp_assoc, Sum.comp_elim]
 
-/-- The Boolean value of a formula whose bound variables from `m` on are raised by `n'`. -/
+/-- The Boolean value of a formula whose bound variables from {lean}`m` on are raised by {lean}`n'`.
+-/
 theorem truth_liftAt {n' m : ℕ} (φ : Language.set.BoundedFormula α n) (v : α → S)
     (xs : Fin (n + n') → S) (hmn : m ≤ n) :
     truth S (φ.liftAt n' m) v xs =
@@ -390,7 +397,7 @@ theorem truth_iff (φ ψ : Language.set.BoundedFormula α n) :
     truth S (φ.iff ψ) v xs = bihimp (truth S φ v xs) (truth S ψ v xs) := by
   simp [BoundedFormula.iff, bihimp, inf_comm]
 
-/-- The existential quantifier is interpreted by the supremum over the domain `S`. -/
+/-- The existential quantifier is interpreted by the supremum over the domain {lean}`S`. -/
 @[simp]
 theorem truth_ex (φ : Language.set.BoundedFormula α (n + 1)) :
     truth S φ.ex v xs = ⨆ d : S, truth S φ v (Fin.snoc xs d) := by

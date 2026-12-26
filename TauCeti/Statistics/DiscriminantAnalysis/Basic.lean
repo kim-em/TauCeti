@@ -8,17 +8,22 @@ module
 public import Mathlib.MeasureTheory.MeasurableSpace.Instances
 public import Mathlib.MeasureTheory.MeasurableSpace.Prod
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Labelled two-class models
 
-`classModel p Q` models the joint law of a feature and its Boolean class label, with prior
-`p` on `true` and class-conditional measures `Q`. When the class measures are probabilities,
-`map_fst_classModel` gives the feature marginal against which to integrate a posterior
-probability of `true`, and `classModel_prod_true` gives the mass that integral must match on
-each measurable feature set.
+{forward (full := TauCeti.Statistics.DiscriminantAnalysis.classModel)}`classModel` applied to $`p`
+and $`Q` models the joint law of a feature and its Boolean class label, with prior $`p` on
+{name}`true` and class-conditional measures $`Q`. When the class measures are probabilities,
+{forward (full := TauCeti.Statistics.DiscriminantAnalysis.map_fst_classModel)}`map_fst_classModel`
+gives the feature marginal against which to integrate a posterior probability of {name}`true`, and
+{forward (full := TauCeti.Statistics.DiscriminantAnalysis.classModel_prod_true)}`classModel_prod_true`
+gives the mass that integral must match on each measurable feature set.
 
-The construction uses `MeasureTheory.Measure.map` to attach labels before mixing the measures.
+The construction uses {name}`MeasureTheory.Measure.map` to attach labels before mixing the measures.
 -/
 
 public section
@@ -30,8 +35,9 @@ namespace TauCeti.Statistics.DiscriminantAnalysis
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The labelled measure for prior `p` and class measures `Q`: the `true` class is weighted by `p`
-and the `false` class by `1 - p`. The class measures need not be normalized. -/
+/-- The labelled measure for prior {lean}`p` and class measures {lean}`Q`: the {name}`true` class is
+weighted by {lean}`p` and the {name}`false` class by $`1 - p`. The class measures need not be
+normalized. -/
 noncomputable def classModel (p : unitInterval) (Q : Bool → Measure X) : Measure (X × Bool) :=
   unitInterval.toNNReal p • (Q true).map (fun x ↦ (x, true)) +
     unitInterval.toNNReal (unitInterval.symm p) • (Q false).map (fun x ↦ (x, false))
@@ -55,8 +61,8 @@ theorem classModel_apply (p : unitInterval) (Q : Bool → Measure X) (s : Set (X
     (measurableEmbedding_prod_mk_right true).map_apply,
     (measurableEmbedding_prod_mk_right false).map_apply]
 
-/-- The feature marginal of `classModel p Q` is the mixture of `Q true` and `Q false`
-with weights `p` and `1 - p`. -/
+/-- The feature marginal of {lean}`classModel p Q` is the mixture of {lean}`Q true` and
+{lean}`Q false` with weights {lean}`p` and $`1 - p`. -/
 @[simp]
 theorem map_fst_classModel (p : unitInterval) (Q : Bool → Measure X) :
     (classModel p Q).map Prod.fst =
@@ -82,8 +88,9 @@ instance isProbabilityMeasure_classModel (p : unitInterval) (Q : Bool → Measur
     simp only [classModel_apply, Set.preimage_univ, measure_univ, mul_one,
       ← ENNReal.coe_add, unitInterval.toNNReal_add_toNNReal_symm, ENNReal.coe_one]
 
-/-- In `classModel p Q`, the mass of the features in `A` labelled `true` is `p` times
-the mass of `A` under `Q true`, even when `A` is not measurable. -/
+/-- In {lean}`classModel p Q`, the mass of the features in {lean}`A` labelled {name}`true` is
+{lean}`p` times the mass of {lean}`A` under {lean}`Q true`, even when {lean}`A` is not measurable.
+-/
 @[simp]
 theorem classModel_prod_true (p : unitInterval) (Q : Bool → Measure X) (A : Set X) :
     classModel p Q (A ×ˢ ({true} : Set Bool)) = (unitInterval.toNNReal p : ℝ≥0∞) * Q true A := by

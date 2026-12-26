@@ -8,25 +8,31 @@ module
 public import Mathlib.RingTheory.WittVector.Basic
 
 import TauCeti.RingTheory.WittVector.MapEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt vectors of products
 
-Witt vectors are computed coordinatewise: for an arbitrary family of commutative rings `R i`,
-the Witt vectors of the projections give a ring isomorphism `W(∏ R i) ≃+* ∏ W(R i)`, under which
-the `n`-th Witt coordinate of a family is the family of `n`-th Witt coordinates.
+Witt vectors are computed coordinatewise: for an arbitrary family of commutative rings $`R(i)`, the
+Witt vectors of the projections give a ring isomorphism $`W(\prod R(i)) \simeq_{+*} \prod W(R(i))`,
+under which the $`n`-th Witt coordinate of a family is the family of $`n`-th Witt coordinates.
 
 ## Main definitions
 
-* `WittVector.piEquiv`: `WittVector p (∀ i, R i) ≃+* ∀ i, WittVector p (R i)`.
-* `WittVector.prodEquiv`: `WittVector p (A × B) ≃+* WittVector p A × WittVector p B`.
+* {forward}`WittVector.piEquiv`:
+  $`\operatorname{WittVector}(p, \prod_i R(i)) \simeq_{+*} \prod_i \operatorname{WittVector}(p, R(i))`.
+* {forward}`WittVector.prodEquiv`:
+  $`\operatorname{WittVector}(p, A \times B) \simeq_{+*} \operatorname{WittVector}(p, A) \times \operatorname{WittVector}(p, B)`.
 
 ## Main results
 
-* `WittVector.coeff_piEquiv_apply`, `WittVector.coeff_piEquiv_symm`: Witt coordinates under
-  `WittVector.piEquiv`.
-* `WittVector.bijective_prod_map`: if `x ↦ (f₁ x, f₂ x)` is bijective, then
-  `x ↦ (WittVector.map f₁ x, WittVector.map f₂ x)` is bijective.
+* {forward}`WittVector.coeff_piEquiv_apply`, {forward}`WittVector.coeff_piEquiv_symm`: Witt
+  coordinates under {forward}`WittVector.piEquiv`.
+* {forward}`WittVector.bijective_prod_map`: if $`x \mapsto (f_1 x, f_2 x)` is bijective, then
+  $`x \mapsto (\operatorname{map}(f_1, x), \operatorname{map}(f_2, x))`, with {name}`WittVector.map`
+  is bijective.
 -/
 
 public section
@@ -37,8 +43,8 @@ namespace WittVector
 
 variable (p : ℕ) [Fact p.Prime] {R : ι → Type*} [∀ i, CommRing (R i)]
 
-/-- **Witt vectors commute with products**: `W(∏ R i) ≃+* ∏ W(R i)`, by the Witt vectors of the
-projections; Witt coordinates are taken coordinatewise. -/
+/-- *Witt vectors commute with products*: $`W(\prod R(i)) \simeq_{+*} \prod W(R(i))`, by the Witt
+vectors of the projections; Witt coordinates are taken coordinatewise. -/
 noncomputable def piEquiv : WittVector p (∀ i, R i) ≃+* ∀ i, WittVector p (R i) :=
   RingEquiv.ofBijective (RingHom.pi fun i ↦ map (Pi.evalRingHom R i)) <| by
     refine ⟨fun x y hxy ↦ ext fun n ↦ funext fun i ↦ ?_, fun y ↦
@@ -62,8 +68,8 @@ theorem coeff_piEquiv_symm (y : ∀ i, WittVector p (R i)) (n : ℕ) :
     ((piEquiv p).symm y).coeff n = fun i ↦ (y i).coeff n :=
   funext fun i ↦ by rw [← coeff_piEquiv_apply, RingEquiv.apply_symm_apply]
 
-/-- **Witt vectors commute with binary products**: `W(A × B) ≃+* W(A) × W(B)`, by the Witt vectors
-of the two projections. -/
+/-- *Witt vectors commute with binary products*: $`W(A \times B) \simeq_{+*} W(A) \times W(B)`, by
+the Witt vectors of the two projections. -/
 noncomputable def prodEquiv (p : ℕ) [Fact p.Prime] {A B : Type*} [CommRing A] [CommRing B] :
     WittVector p (A × B) ≃+* WittVector p A × WittVector p B :=
   RingEquiv.ofBijective ((map (RingHom.fst A B)).prod (map (RingHom.snd A B))) <| by
@@ -88,9 +94,10 @@ theorem coeff_prodEquiv_symm {p : ℕ} [Fact p.Prime] {A B : Type*} [CommRing A]
   rw [prodEquiv_apply, map_coeff] at h1 h2
   exact Prod.ext h1 h2
 
-/-- If two ring homomorphisms `f₁ : A →+* B₁` and `f₂ : A →+* B₂` identify `A` with `B₁ × B₂`,
-then `WittVector.map f₁` and `WittVector.map f₂` identify `WittVector p A` with
-`WittVector p B₁ × WittVector p B₂`. -/
+/-- If two ring homomorphisms {lean}`f₁ : A →+* B₁` and {lean}`f₂ : A →+* B₂` identify {lean}`A`
+with $`B_1 \times B_2`, then {lean}`(WittVector.map f₁ : WittVector p A →+* WittVector p B₁)` and
+{lean}`(WittVector.map f₂ : WittVector p A →+* WittVector p B₂)` identify {lean}`WittVector p A`
+with {lean}`WittVector p B₁ × WittVector p B₂`. -/
 theorem bijective_prod_map {p : ℕ} [Fact p.Prime] {A B₁ B₂ : Type*} [CommRing A] [CommRing B₁]
     [CommRing B₂] (f₁ : A →+* B₁) (f₂ : A →+* B₂)
     (h : Function.Bijective fun x : A ↦ (f₁ x, f₂ x)) :

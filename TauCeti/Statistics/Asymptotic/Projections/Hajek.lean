@@ -9,45 +9,53 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Function.Lp.Pi
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hájek projection
 
-Let `T` be a real statistic of independent coordinates `Xᵢ` with laws `P i`, indexed by a finite
-type `ι`. Its Hájek projection is
-`T̂ x = ∑ᵢ Tᵢ (xᵢ) - (|ι| - 1) ∫ T`,
-where the partial integral `Tᵢ a` is the Bochner integral of `y ↦ T (Function.update y i a)`
-under the product law, that is with the coordinates other than `i` integrated out. The definition
-takes any `T` and any measures. When `T` is integrable and every `P i` is a probability measure,
-`Tᵢ (Xᵢ)` is almost everywhere a version of the conditional expectation `E(T | Xᵢ)`, so
-`T̂ = ∑ᵢ E(T | Xᵢ) - (|ι| - 1) E T` almost everywhere.
+Let $`T` be a real statistic of independent coordinates $`X_i` with laws $`P_i`, indexed by a finite
+type $`\iota`. Its Hájek projection is
+$`\hat{T}(x) = \sum_i T_i(x_i) - (|\iota| - 1) \int T`,
+where the partial integral $`T_i a` is the Bochner integral of
+$`y \mapsto T(\operatorname{update}(y, i, a))` (see {name}`Function.update`) under the product law,
+that is with the coordinates other than $`i` integrated out. The definition takes any $`T` and any
+measures. When $`T` is integrable and every $`P_i` is a probability measure, $`T_i (X_i)` is almost
+everywhere a version of the conditional expectation $`E(T | X_i)`, so
+$`\hat{T} = \sum_i E(T \mid X_i) - (|\iota| - 1) E T` almost everywhere.
 
-For square-integrable `T`, the residual `T - T̂` is orthogonal in `L²` to every sum `∑ᵢ gᵢ(Xᵢ)`
-of square-integrable functions of one coordinate each. For nonempty `ι` these sums contain the
-constants and `T̂` is one of them, so `T̂` is the `L²` projection of `T` onto the closed space of
-such sums. For empty `ι` that space is `{0}` while the formula gives `T̂ = E T`, so the
-projection statement needs a nonempty index type; the orthogonality holds in all cases.
+For square-integrable $`T`, the residual $`T - \hat{T}` is orthogonal in $`L^2` to every sum
+$`\sum_i g_i(X_i)` of square-integrable functions of one coordinate each. For nonempty $`\iota`
+these sums contain the constants and $`\hat{T}` is one of them, so $`\hat{T}` is the $`L^2`
+projection of $`T` onto the closed space of such sums. For empty $`\iota` that space is $`\{0\}`
+while the formula gives $`\hat{T} = E T`, so the projection statement needs a nonempty index type;
+the orthogonality holds in all cases.
 
 ## Main results
 
-* `TauCeti.hajekProjection`: the Hájek projection.
-* `TauCeti.hajekProjection_eq_integral_add_sum`: `T̂ x = ∫ T + ∑ᵢ (Tᵢ (xᵢ) - ∫ T)`.
-* `TauCeti.hajekProjection_const`, `TauCeti.hajekProjection_const_mul`,
-  `TauCeti.hajekProjection_neg`: the projection of a constant, and homogeneity in the statistic.
-* `TauCeti.hajekProjection_add`, `TauCeti.hajekProjection_sub`, `TauCeti.hajekProjection_sub_const`:
-  additivity on integrable statistics, almost everywhere (the partial integrals at a point are
-  integrals of sections, which are integrable only almost everywhere).
-* `TauCeti.integral_hajekProjection`: `E T̂ = E T` for integrable `T`.
-* `TauCeti.hajekProjection_sum_comp_eval`: a sum of integrable functions of one coordinate each
-  is its own Hájek projection.
-* `TauCeti.integral_hajekProjection_mul_comp_eval`: `T` and `T̂` have the same inner product with
-  every function `g` of one coordinate, for integrable `T`, `g` and `T g(Xᵢ)`.
-* `TauCeti.integral_sub_hajekProjection_mul_eq_zero`: the residual `T - T̂` is orthogonal to
-  every sum of square-integrable functions of one coordinate each.
+* {forward}`TauCeti.hajekProjection`: the Hájek projection.
+* {forward}`TauCeti.hajekProjection_eq_integral_add_sum`:
+  $`\hat{T}(x) = \int T + \sum_i (T_i(x_i) - \int T)`.
+* {forward}`TauCeti.hajekProjection_const`, {forward}`TauCeti.hajekProjection_const_mul`,
+  {forward}`TauCeti.hajekProjection_neg`: the projection of a constant, and homogeneity in the
+  statistic.
+* {forward}`TauCeti.hajekProjection_add`, {forward}`TauCeti.hajekProjection_sub`,
+  {forward}`TauCeti.hajekProjection_sub_const`: additivity on integrable statistics, almost
+  everywhere (the partial integrals at a point are integrals of sections, which are integrable only
+  almost everywhere).
+* {forward}`TauCeti.integral_hajekProjection`: $`E \hat{T} = E T` for integrable $`T`.
+* {forward}`TauCeti.hajekProjection_sum_comp_eval`: a sum of integrable functions of one coordinate
+  each is its own Hájek projection.
+* {forward}`TauCeti.integral_hajekProjection_mul_comp_eval`: $`T` and $`\hat{T}` have the same inner
+  product with every function $`g` of one coordinate, for integrable $`T`, $`g` and $`T g(X_i)`.
+* {forward}`TauCeti.integral_sub_hajekProjection_mul_eq_zero`: the residual $`T - \hat{T}` is
+  orthogonal to every sum of square-integrable functions of one coordinate each.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 11.10.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 11.10.
 -/
 
 public section
@@ -59,25 +67,27 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {α : ι → Type*} [∀ i, MeasurableSpace (α i)]
 
-/-- The **Hájek projection** of a statistic `T` of independent coordinates with laws `P i`:
-`T̂ x = ∑ᵢ Tᵢ (xᵢ) - (|ι| - 1) ∫ T`, where the partial integral `Tᵢ a` is the Bochner integral of
-`y ↦ T (Function.update y i a)` under `Measure.pi P`. For integrable `T` under probability laws
-`P i`, `Tᵢ (Xᵢ)` is almost everywhere a version of `E(T | Xᵢ)`, and then
-`T̂ = ∑ᵢ E(T | Xᵢ) - (|ι| - 1) E T` almost everywhere. -/
+/-- The *Hájek projection* of a statistic {lean}`T` of independent coordinates with laws $`P_i`:
+$`\hat{T}(x) = \sum_i T_i(x_i) - (|\iota| - 1) \int T`, where the partial integral $`T_i a` is the
+Bochner integral of $`y \mapsto T(\operatorname{update}(y, i, a))` (see {name}`Function.update`)
+under {lean}`Measure.pi P`. For integrable {lean}`T` under probability laws $`P_i`, $`T_i (X_i)` is
+almost everywhere a version of $`E(T | X_i)`, and then
+$`\hat{T} = \sum_i E(T \mid X_i) - (|\iota| - 1) E T` almost everywhere. -/
 noncomputable def hajekProjection (P : ∀ i, Measure (α i)) (T : (∀ i, α i) → ℝ)
     (x : ∀ i, α i) : ℝ :=
   ∑ i, ∫ y, T (update y i (x i)) ∂(Measure.pi P) -
     (Fintype.card ι - 1 : ℝ) * ∫ y, T y ∂(Measure.pi P)
 
-/-- The defining formula of `hajekProjection`. -/
+/-- The defining formula of {name}`hajekProjection`. -/
 theorem hajekProjection_def (P : ∀ i, Measure (α i)) (T : (∀ i, α i) → ℝ) (x : ∀ i, α i) :
     hajekProjection P T x = ∑ i, ∫ y, T (update y i (x i)) ∂(Measure.pi P) -
       (Fintype.card ι - 1 : ℝ) * ∫ y, T y ∂(Measure.pi P) :=
   (rfl)
 
-/-- The centred form of the Hájek projection: `T̂ x = ∫ T + ∑ᵢ (Tᵢ (xᵢ) - ∫ T)`, with the
-partial integrals `Tᵢ a = ∫ y, T (update y i a) ∂(Measure.pi P)`. For integrable `T` under
-probability laws this is `T̂ = E T + ∑ᵢ (E(T | Xᵢ) - E T)` almost everywhere. -/
+/-- The centred form of the Hájek projection: $`\hat{T}(x) = \int T + \sum_i (T_i(x_i) - \int T)`,
+with the partial integrals $`T_i(a) = \int T(\operatorname{update}(y, i, a)) \, dy` under
+{lean}`Measure.pi P`. For integrable {lean}`T` under probability laws this is
+$`\hat{T} = E T + \sum_i (E(T \mid X_i) - E T)` almost everywhere. -/
 theorem hajekProjection_eq_integral_add_sum (P : ∀ i, Measure (α i)) (T : (∀ i, α i) → ℝ)
     (x : ∀ i, α i) :
     hajekProjection P T x = ∫ y, T y ∂(Measure.pi P) +
@@ -86,14 +96,14 @@ theorem hajekProjection_eq_integral_add_sum (P : ∀ i, Measure (α i)) (T : (�
     nsmul_eq_mul]
   ring
 
-/-- For an empty index type the Hájek projection is the constant `E T`. -/
+/-- For an empty index type the Hájek projection is the constant $`E T`. -/
 @[simp]
 theorem hajekProjection_of_isEmpty [IsEmpty ι] (P : ∀ i, Measure (α i)) (T : (∀ i, α i) → ℝ)
     (x : ∀ i, α i) : hajekProjection P T x = ∫ y, T y ∂(Measure.pi P) := by
   simp [hajekProjection_eq_integral_add_sum]
 
-/-- The Hájek projection of a constant `c` is the constant `∫ c d(Measure.pi P)`; under
-probability laws this is `c`. -/
+/-- The Hájek projection of a constant {lean}`c` is the constant
+{lean}`∫ _, c ∂(Measure.pi P)`; under probability laws this is {lean}`c`. -/
 @[simp]
 theorem hajekProjection_const (P : ∀ i, Measure (α i)) (c : ℝ) (x : ∀ i, α i) :
     hajekProjection P (fun _ ↦ c) x = (Measure.pi P).real Set.univ * c := by
@@ -132,8 +142,9 @@ theorem hajekProjection_sub (P : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasure 
   filter_upwards [hajekProjection_add P hT hS.neg] with x hx
   rw [sub_eq_add_neg T S, hx, Pi.add_apply, hajekProjection_neg, Pi.sub_apply, sub_eq_add_neg]
 
-/-- Centring an integrable statistic by a constant `c` centres its Hájek projection by `c`, almost
-everywhere: the Hájek projection of `Uₙ - θ` is that of `Uₙ`, minus `θ`. -/
+/-- Centring an integrable statistic by a constant {lean}`c` centres its Hájek projection by
+{lean}`c`, almost everywhere: the Hájek projection of $`U_n - \theta` is that of $`U_n`, minus
+$`\theta`. -/
 theorem hajekProjection_sub_const (P : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (P i)]
     {T : (∀ i, α i) → ℝ} (hT : Integrable T (Measure.pi P)) (c : ℝ) :
     hajekProjection P (fun y ↦ T y - c) =ᵐ[Measure.pi P] fun x ↦ hajekProjection P T x - c := by
@@ -141,8 +152,8 @@ theorem hajekProjection_sub_const (P : ∀ i, Measure (α i)) [∀ i, IsProbabil
   rw [Pi.sub_apply, hajekProjection_const, probReal_univ, one_mul] at hx
   exact hx
 
-/-- **The mean of the Hájek projection.** For an integrable statistic `T` of independent
-coordinates, `E T̂ = E T`. -/
+/-- *The mean of the Hájek projection.* For an integrable statistic {lean}`T` of independent
+coordinates, $`E \hat{T} = E T`. -/
 theorem integral_hajekProjection (P : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (P i)]
     {T : (∀ i, α i) → ℝ} (hT : Integrable T (Measure.pi P)) :
     ∫ x, hajekProjection P T x ∂(Measure.pi P) = ∫ x, T x ∂(Measure.pi P) := by
@@ -184,8 +195,8 @@ theorem hajekProjection_sum_comp_eval (P : ∀ i, Measure (α i))
     integral_comp_eval (hf _).aestronglyMeasurable]
   simp [Finset.sum_sub_distrib]
 
-/-- For `1 ≤ p`, the Hájek projection of a statistic in `Lᵖ` of a product of finite measures is
-in `Lᵖ`; for `p = 2`, the projection of a square-integrable statistic is square-integrable. -/
+/-- For $`1 \le p`, the Hájek projection of a statistic in $`L^p` of a product of finite measures is
+in $`L^p`; for $`p = 2`, the projection of a square-integrable statistic is square-integrable. -/
 theorem memLp_hajekProjection (P : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasure (P i)]
     {p : ℝ≥0∞} (hp : 1 ≤ p) {T : (∀ i, α i) → ℝ} (hT : MemLp T p (Measure.pi P)) :
     MemLp (hajekProjection P T) p (Measure.pi P) := by
@@ -200,9 +211,10 @@ theorem memLp_hajekProjection (P : ∀ i, Measure (α i)) [∀ i, IsFiniteMeasur
   ext x
   simp [hajekProjection_eq_integral_add_sum]
 
-/-- `T` and its Hájek projection have the same inner product with every function of one
-coordinate: `E(T̂ g(Xᵢ)) = E(T g(Xᵢ))`, for integrable `T` and `g` with `T g(Xᵢ)` integrable (for
-instance square-integrable `T` and `g`, or integrable `T` and bounded measurable `g`). -/
+/-- {lean}`T` and its Hájek projection have the same inner product with every function of one
+coordinate: $`E(\hat{T} g(X_i)) = E(T g(X_i))`, for integrable {lean}`T` and {lean}`g` with
+$`T g(X_i)` integrable (for instance square-integrable {lean}`T` and {lean}`g`, or integrable
+{lean}`T` and bounded measurable {lean}`g`). -/
 theorem integral_hajekProjection_mul_comp_eval (P : ∀ i, Measure (α i))
     [∀ i, IsProbabilityMeasure (P i)] {T : (∀ i, α i) → ℝ} (hT : Integrable T (Measure.pi P))
     (i : ι) {g : α i → ℝ} (hg : Integrable g (P i))
@@ -253,11 +265,11 @@ theorem integral_hajekProjection_mul_comp_eval (P : ∀ i, Measure (α i))
           integral_const_mul, hsum, integral_comp_eval hg.aestronglyMeasurable]
         ring
 
-/-- **Orthogonality of the Hájek projection** (van der Vaart, Lemma 11.10). For a
-square-integrable statistic `T` of independent coordinates, the residual `T - T̂` is orthogonal
-in `L²` to every sum `∑ᵢ gᵢ(Xᵢ)` of square-integrable functions of one coordinate each. For a
-nonempty index type these sums contain the constants and `T̂` is one of them, so `T̂` is the `L²`
-projection of `T` onto their closed span. -/
+/-- *Orthogonality of the Hájek projection* (van der Vaart, Lemma 11.10). For a square-integrable
+statistic {lean}`T` of independent coordinates, the residual $`T - \hat{T}` is orthogonal in $`L^2`
+to every sum $`\sum_i g_i(X_i)` of square-integrable functions of one coordinate each. For a
+nonempty index type these sums contain the constants and $`\hat{T}` is one of them, so $`\hat{T}` is
+the $`L^2` projection of {lean}`T` onto their closed span. -/
 theorem integral_sub_hajekProjection_mul_eq_zero (P : ∀ i, Measure (α i))
     [∀ i, IsProbabilityMeasure (P i)] (T : (∀ i, α i) → ℝ) (hT : MemLp T 2 (Measure.pi P))
     (g : ∀ i, α i → ℝ) (hg : ∀ i, MemLp (g i) 2 (P i)) :

@@ -9,35 +9,40 @@ public import Mathlib.RingTheory.Valuation.Discrete.Basic
 public import Mathlib.RingTheory.Valuation.Extension
 import TauCeti.Algebra.GroupWithZero.Range
 import TauCeti.Algebra.Order.GroupWithZero.WithZeroInt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additive orders of discrete valuations
 
-This file packages the additive order attached to a `ℤᵐ⁰`-valued valuation and develops the
-facts that do not depend on a choice of constant field. The convention is
-`ord_v f = -log (v f)`, so a uniformizer of a surjective valuation has order one.
+This file packages the additive order attached to a $`\mathbb{Z}^{m0}`-valued valuation and develops
+the facts that do not depend on a choice of constant field. The convention is
+$`\operatorname{ord}_v f = -\log(v(f))`, so a uniformizer of a surjective valuation has order one.
 The definition, characteristic lemmas, multiplication and addition laws apply to valuations on
 rings, using nonzero valuation values to exclude the support where necessary. Finite products
-require commutativity. Equivalence comparisons and the characterization of uniformizers also
-apply to rings: for a rank-one discrete valuation, a uniformizer is an element of order `-log γ`,
-where `γ` is the generator below `1` of the value group. On a ring the valuation need not attain
-`γ` (the `t`-adic valuation on `k[t², t³]`), so a uniformizer need not exist. Inverse and
-quotient laws are stated on division rings; valuation-subring results are stated on fields.
-When the value group is all of `ℤᵐ⁰ˣ`, for instance for a valuation onto `ℤᵐ⁰`, its generator
-below `1` is `exp (-1)`, so uniformizers are the elements of order one; the valuation need not
-attain `exp (-1)` for this. A valuation from a division ring that attains `exp (-1)` is onto
-`ℤᵐ⁰`, as `exp (-1)` generates `ℤᵐ⁰ˣ`. The underlying facts about monoid-with-zero homomorphisms
-are in `TauCeti.Algebra.GroupWithZero.Range`. The facts about surjective valuations that do not
-involve the order are in `TauCeti.RingTheory.Valuation.Surjective` and the files it points to.
-As `WithZero.log 0 = 0`, the order has the junk value `ord_v f = 0` whenever `v f = 0`.
-On a division ring, `v f = 0` is equivalent to `f = 0`; hypotheses excluding zero are
-included where necessary.
-Along a field extension, a ramification formula `ord_w = e · ord_v` with `e > 0` makes `w` an
-extension of `v` in the sense of `Valuation.HasExtension`
-(`Valuation.HasExtension.of_ord_algebraMap_eq_mul`).
-The file also defines the valuation-power character `Valuation.powChar v u : Fˣ →* A`,
-`x ↦ u ^ WithZero.log (v x) = u ^ (-ord_v x)` (with simp lemma `Valuation.powChar_apply`),
-used to build modulus characters of the diagonal torus.
+require commutativity. Equivalence comparisons and the characterization of uniformizers also apply
+to rings: for a rank-one discrete valuation, a uniformizer is an element of order $`-\log \gamma`,
+where $`\gamma` is the generator below $`1` of the value group. On a ring the valuation need not
+attain $`\gamma` (the $`t`-adic valuation on $`k[t^2, t^3]`), so a uniformizer need not exist.
+Inverse and quotient laws are stated on division rings; valuation-subring results are stated on
+fields. When the value group is all of $`\mathbb{Z}^{m0x}`, for instance for a valuation onto
+$`\mathbb{Z}^{m0}`, its generator below $`1` is $`\exp (-1)`, so uniformizers are the elements of
+order one; the valuation need not attain $`\exp (-1)` for this. A valuation from a division ring
+that attains $`\exp (-1)` is onto $`\mathbb{Z}^{m0}`, as $`\exp (-1)` generates $`\mathbb{Z}^{m0x}`.
+The underlying facts about monoid-with-zero homomorphisms are in
+{module}`TauCeti.Algebra.GroupWithZero.Range`. The facts about surjective valuations that do not
+involve the order are in {module -checked}`TauCeti.RingTheory.Valuation.Surjective` and the files it
+points to. As {lean}`WithZero.log 0 = 0`, the order has the junk value $`\operatorname{ord}_v f = 0`
+whenever $`v(f) = 0`. On a division ring, $`v(f) = 0` is equivalent to $`f = 0`; hypotheses
+excluding zero are included where necessary. Along a field extension, a ramification formula
+$`\operatorname{ord}_w = e \cdot \operatorname{ord}_v` with $`e > 0` makes $`w` an extension of $`v`
+in the sense of {name}`Valuation.HasExtension`
+({forward}`Valuation.HasExtension.of_ord_algebraMap_eq_mul`). The file also defines the
+valuation-power character {forward}`Valuation.powChar` of $`v` at $`u`, a monoid hom
+$`F^\times \to A`,
+$`x \mapsto u^{\log(v(x))} = u^{-\operatorname{ord}_v(x)}` (with simp lemma
+{forward}`Valuation.powChar_apply`), used to build modulus characters of the diagonal torus.
 -/
 
 public section
@@ -52,8 +57,8 @@ section Ring
 
 variable {F : Type*} [Ring F]
 
-/-- The additive order attached to a `ℤᵐ⁰`-valued valuation, given by its negative logarithm.
-A uniformizer of a surjective valuation has order one. The order has the junk value zero
+/-- The additive order attached to a $`\mathbb{Z}^{m0}`-valued valuation, given by its negative
+logarithm. A uniformizer of a surjective valuation has order one. The order has the junk value zero
 whenever the valuation vanishes, in particular at zero. -/
 noncomputable def ord (v : _root_.Valuation F ℤᵐ⁰) (f : F) : ℤ :=
   -WithZero.log (v f)
@@ -100,26 +105,28 @@ theorem ord_neg (v : _root_.Valuation F ℤᵐ⁰) (f : F) : ord v (-f) = ord v 
   simp [ord_def, _root_.Valuation.map_neg]
 
 /-- Outside the valuation support, the valuation is recovered from the order as
-`exp (-ord v f)`. -/
+$`\exp(-\operatorname{ord}(v, f))`. -/
 theorem valuation_eq_exp_neg_ord (v : _root_.Valuation F ℤᵐ⁰) {f : F} (hf : v f ≠ 0) :
     v f = WithZero.exp (-ord v f) := by
   rw [ord_def, neg_neg, WithZero.exp_log hf]
 
-/-- Outside the valuation support, `ord v f = n` exactly when `v f = exp (-n)`. -/
+/-- Outside the valuation support, {lean}`ord v f = n` exactly when {lean}`v f = WithZero.exp (-n)`.
+-/
 theorem ord_eq_iff_valuation_eq_exp_neg (v : _root_.Valuation F ℤᵐ⁰) {f : F}
     (hf : v f ≠ 0) {n : ℤ} : ord v f = n ↔ v f = WithZero.exp (-n) := by
   rw [valuation_eq_exp_neg_ord v hf, WithZero.exp_inj, neg_inj]
 
-/-- **Every integer is an order** when the valuation is surjective onto `ℤᵐ⁰`: an element of
-valuation `exp (-n)` has order `n`. -/
+/-- *Every integer is an order* when the valuation is surjective onto $`\mathbb{Z}^{m0}`: an element
+of valuation $`\exp (-n)` has order $`n`. -/
 theorem ord_surjective (v : _root_.Valuation F ℤᵐ⁰) (hv : Function.Surjective v) :
     Function.Surjective (ord v) := fun n => by
   obtain ⟨f, hf⟩ := hv (WithZero.exp (-n))
   exact ⟨f, by simp [ord_def, hf]⟩
 
-/-- **Uniformizers are the elements of order `-log γ`** for a rank-one discrete
-`ℤᵐ⁰`-valuation, where `γ` is the generator below `1` of its value group. As `γ < 1`, this order
-is positive, so elements of the valuation support, of junk order zero, do not qualify. -/
+/-- *Uniformizers are the elements of order $`-\log \gamma`* for a rank-one discrete
+$`\mathbb{Z}^{m0}`-valuation, where $`\gamma` is the generator below $`1` of its value group. As
+$`\gamma < 1`, this order is positive, so elements of the valuation support, of junk order zero, do
+not qualify. -/
 theorem isUniformizer_iff_ord_eq_neg_log_generator (v : _root_.Valuation F ℤᵐ⁰)
     [v.IsRankOneDiscrete] {t : F} :
     v.IsUniformizer t ↔ ord v t = -WithZero.log (IsRankOneDiscrete.generator v : ℤᵐ⁰) := by
@@ -132,10 +139,11 @@ theorem isUniformizer_iff_ord_eq_neg_log_generator (v : _root_.Valuation F ℤ�
   have ht0 : v t ≠ 0 := valuation_ne_zero_of_ord_ne_zero v (ht ▸ hpos.ne')
   rwa [ord_eq_iff_valuation_eq_exp_neg v ht0, neg_neg, WithZero.exp_log hg] at ht
 
-/-- **The generator of a full value group is `exp (-1)`**: for a discrete `ℤᵐ⁰`-valuation whose
-value group is all of `ℤᵐ⁰ˣ`, the generator below `1` is the generator `exp (-1)` of `ℤᵐ⁰ˣ` below
-`1`. Unlike Mathlib's `IsRankOneDiscrete.generator_eq_exp_neg_one_of_mem_range`, the valuation
-need not attain `exp (-1)`, which on a ring it may not (the `t`-adic valuation on `k[t², t³]`). -/
+/-- *The generator of a full value group is $`\exp (-1)`*: for a discrete
+$`\mathbb{Z}^{m0}`-valuation whose value group is all of $`\mathbb{Z}^{m0x}`, the generator below
+$`1` is the generator $`\exp (-1)` of $`\mathbb{Z}^{m0x}` below $`1`. Unlike Mathlib's
+{name}`IsRankOneDiscrete.generator_eq_exp_neg_one_of_mem_range`, the valuation need not attain
+$`\exp (-1)`, which on a ring it may not (the $`t`-adic valuation on $`k[t^2, t^3]`). -/
 theorem IsRankOneDiscrete.generator_eq_exp_neg_one_of_valueGroup_eq_top
     {v : _root_.Valuation F ℤᵐ⁰} [v.IsRankOneDiscrete] (hv : v.valueGroup = ⊤) :
     IsRankOneDiscrete.generator v = Units.mk0 (WithZero.exp (-1)) WithZero.exp_ne_zero := by
@@ -143,9 +151,9 @@ theorem IsRankOneDiscrete.generator_eq_exp_neg_one_of_valueGroup_eq_top
   exact (LinearOrderedCommGroup.Subgroup.genLTOne_unique _ (Units.val_lt_val.mp <| by simp)
     (TauCeti.zpowers_mk0_exp_neg_one_eq_top.trans hv.symm)).symm
 
-/-- **Uniformizers are the elements of order one** for a discrete `ℤᵐ⁰`-valuation with full value
-group: the generator below `1` of its value group is then `exp (-1)`. The valuation need not attain
-`exp (-1)`; on a ring it may not, and then neither side holds for any element. -/
+/-- *Uniformizers are the elements of order one* for a discrete $`\mathbb{Z}^{m0}`-valuation with
+full value group: the generator below $`1` of its value group is then $`\exp (-1)`. The valuation
+need not attain $`\exp (-1)`; on a ring it may not, and then neither side holds for any element. -/
 theorem isUniformizer_iff_ord_eq_one_of_valueGroup_eq_top (v : _root_.Valuation F ℤᵐ⁰)
     [v.IsRankOneDiscrete] (hv : v.valueGroup = ⊤) {t : F} :
     v.IsUniformizer t ↔ ord v t = 1 := by
@@ -164,11 +172,13 @@ theorem ord_units_mul (v : _root_.Valuation F ℤᵐ⁰) (f g : Fˣ) :
     ord v ((f : F) * (g : F)) = ord v (f : F) + ord v (g : F) :=
   ord_mul v (f.isUnit.map v.toMonoidHom).ne_zero (g.isUnit.map v.toMonoidHom).ne_zero
 
-/-- The valuation-power character `Fˣ →* A` sending a unit `x` to `u ^ WithZero.log (v x)`
-(equivalently `u ^ (-v.ord x)`).
+/-- The valuation-power character {lean}`Fˣ →* A` sending a unit $`x` to $`u^{\log(v(x))}`
+(equivalently $`u^{-\operatorname{ord}_v(x)}`).
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC): `New.normAbsChar` (`src/Lib/LocalGL/Iwahori/ParahoricStructure.lean`). -/
+PBC): the source's normalized absolute-value character
+([src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean)).
+-/
 def powChar {A : Type*} [Group A] (v : _root_.Valuation F ℤᵐ⁰) (u : A) : Fˣ →* A where
   toFun x := u ^ WithZero.log (v (x : F))
   map_one' := by simp
@@ -200,7 +210,7 @@ theorem ord_lt_ord_iff_valuation_gt (v : _root_.Valuation F ℤᵐ⁰) {f g : F}
     (hg : v g ≠ 0) : ord v f < ord v g ↔ v g < v f := by
   rw [ord_def, ord_def, neg_lt_neg_iff, WithZero.log_lt_log hg hf]
 
-/-- **The order of a sum of summands of distinct orders.** If both summands lie outside the
+/-- *The order of a sum of summands of distinct orders.* If both summands lie outside the
 valuation support and have distinct orders, the order of their sum is the smaller order. -/
 theorem ord_add_eq_min_of_ord_ne (v : _root_.Valuation F ℤᵐ⁰) {f g : F}
     (hf : v f ≠ 0) (hg : v g ≠ 0) (h : ord v f ≠ ord v g) :
@@ -212,7 +222,7 @@ theorem ord_add_eq_min_of_ord_ne (v : _root_.Valuation F ℤᵐ⁰) {f g : F}
   rw [ord_def, v.map_add_of_distinct_val fun hfg ↦ h (by rw [ord_def, ord_def, hfg])]
   exact hanti.map_max hf hg
 
-/-- If `r + s = 1` and `r` has positive order, then `s` has order zero. -/
+/-- If $`r + s = 1` and {lean}`r` has positive order, then {lean}`s` has order zero. -/
 theorem ord_eq_zero_of_add_eq_one_of_ord_pos (v : _root_.Valuation F ℤᵐ⁰) {r s : F}
     (h : r + s = 1) (hr : 0 < ord v r) : ord v s = 0 := by
   rw [eq_sub_of_add_eq' h, sub_eq_add_neg, ord_add_eq_min_of_ord_ne v (by simp)
@@ -222,8 +232,8 @@ theorem ord_eq_zero_of_add_eq_one_of_ord_pos (v : _root_.Valuation F ℤᵐ⁰) 
 
 /-- The valuation of a finite sum with a strict minimum of orders: the summand of least order
 dominates.  It is stated on the valuation because both
-`Valuation.map_sum_ne_zero_of_forall_ord_lt` and
-`Valuation.ord_sum_eq_of_forall_lt` read off from it. -/
+{forward}`Valuation.map_sum_ne_zero_of_forall_ord_lt` and
+{forward}`Valuation.ord_sum_eq_of_forall_lt` read off from it. -/
 private theorem valuation_sum_eq_of_forall_ord_lt (v : _root_.Valuation F ℤᵐ⁰) {ι : Type*}
     {s : Finset ι} {f : ι → F} {j : ι} (hj : j ∈ s) (hfj : v (f j) ≠ 0)
     (hlt : ∀ i ∈ s, i ≠ j → v (f i) ≠ 0 → ord v (f j) < ord v (f i)) :
@@ -245,19 +255,19 @@ theorem map_sum_ne_zero_of_forall_ord_lt (v : _root_.Valuation F ℤᵐ⁰) {ι 
   rw [valuation_sum_eq_of_forall_ord_lt v hj hfj hlt]
   exact hfj
 
-/-- **The order of a finite sum with a strict minimum**: if one summand has strictly smaller
-order than each other summand with nonzero valuation, the sum has that order. This is the
-`Finset.sum` form of `Valuation.ord_add_eq_min_of_ord_ne`; only the distinguished summand
-must have nonzero valuation. Summands in the valuation support impose no order condition. -/
+/-- *The order of a finite sum with a strict minimum*: if one summand has strictly smaller order
+than each other summand with nonzero valuation, the sum has that order. This is the
+{name}`Finset.sum` form of {name}`Valuation.ord_add_eq_min_of_ord_ne`; only the distinguished
+summand must have nonzero valuation. Summands in the valuation support impose no order condition. -/
 theorem ord_sum_eq_of_forall_lt (v : _root_.Valuation F ℤᵐ⁰) {ι : Type*} {s : Finset ι}
     {f : ι → F} {j : ι} (hj : j ∈ s) (hfj : v (f j) ≠ 0)
     (hlt : ∀ i ∈ s, i ≠ j → v (f i) ≠ 0 → ord v (f j) < ord v (f i)) :
     ord v (∑ i ∈ s, f i) = ord v (f j) := by
   rw [ord_def, ord_def, valuation_sum_eq_of_forall_ord_lt v hj hfj hlt]
 
-/-- If some `A j₁` has nonzero valuation and each term `A j` with nonzero valuation has order
-congruent to `j` modulo `e`, then `∑ j, A j` has the same valuation as a term `A j₀` of nonzero
-valuation and order at most `ord v (A j₁)`. -/
+/-- If some {lean}`A j₁` has nonzero valuation and each term $`A(j)` with nonzero valuation has
+order congruent to $`j` modulo {lean}`e`, then {lean}`∑ j, A j` has the same valuation as a term
+$`A j_0` of nonzero valuation and order at most {lean}`ord v (A j₁)`. -/
 private theorem exists_valuation_sum_eq_of_ord_eq_mul_add_natCast (v : _root_.Valuation F ℤᵐ⁰)
     {e : ℕ} (A : Fin e → F)
     (hAord : ∀ j, v (A j) ≠ 0 → ∃ m : ℤ, ord v (A j) = (e : ℤ) * m + (j : ℕ))
@@ -285,10 +295,12 @@ private theorem exists_valuation_sum_eq_of_ord_eq_mul_add_natCast (v : _root_.Va
   exact ⟨j₀, hj₀A, hj₀ j₁ (by simp [hJdef, hj₁]),
     valuation_sum_eq_of_forall_ord_lt v (Finset.mem_univ j₀) hj₀A hlt⟩
 
-/-- **A sum with a term outside the valuation support whose terms outside the support have orders
-congruent to their indices modulo `e` lies outside the valuation support**: if `v (A j₁) ≠ 0` and
-each `A j` with `v (A j) ≠ 0` satisfies `ord v (A j) = e * m + j` for some `m : ℤ`, then the
-nonzero-valuation terms have pairwise distinct orders and cannot cancel. -/
+/-- *A sum with a term outside the valuation support whose terms outside the support have orders
+congruent to their indices modulo {lean}`e` lies outside the valuation support*: if
+{lean}`v (A j₁) ≠ 0` and each $`A(j)` with $`v(A(j)) \ne 0` satisfies
+$`\operatorname{ord}_v(A(j)) = e \cdot m + j` for some $`m : \mathbb{Z}`, then the nonzero-valuation
+terms have pairwise distinct orders and cannot cancel.
+-/
 theorem map_sum_ne_zero_of_ord_eq_mul_add_natCast (v : _root_.Valuation F ℤᵐ⁰) {e : ℕ}
     (A : Fin e → F)
     (hAord : ∀ j, v (A j) ≠ 0 → ∃ m : ℤ, ord v (A j) = (e : ℤ) * m + (j : ℕ))
@@ -296,9 +308,10 @@ theorem map_sum_ne_zero_of_ord_eq_mul_add_natCast (v : _root_.Valuation F ℤᵐ
   obtain ⟨j₀, hj₀A, -, hval⟩ := exists_valuation_sum_eq_of_ord_eq_mul_add_natCast v A hAord hj₁
   rwa [hval]
 
-/-- **Upper bound on the order of a sum whose terms outside the valuation support have orders
-congruent to their indices modulo `e`**: if `v (A j₁) ≠ 0` and each `A j` with `v (A j) ≠ 0`
-satisfies `ord v (A j) = e * m + j` for some `m : ℤ`, then `ord v (∑ j, A j) ≤ ord v (A j₁)`. -/
+/-- *Upper bound on the order of a sum whose terms outside the valuation support have orders
+congruent to their indices modulo {lean}`e`*: if {lean}`v (A j₁) ≠ 0` and each $`A(j)` with
+$`v(A(j)) \ne 0` satisfies $`\operatorname{ord}_v(A(j)) = e \cdot m + j` for some $`m : \mathbb{Z}`,
+then {lean}`ord v (∑ j, A j) ≤ ord v (A j₁)`. -/
 theorem ord_sum_le_of_ord_eq_mul_add_natCast (v : _root_.Valuation F ℤᵐ⁰) {e : ℕ}
     (A : Fin e → F)
     (hAord : ∀ j, v (A j) ≠ 0 → ∃ m : ℤ, ord v (A j) = (e : ℤ) * m + (j : ℕ))
@@ -307,8 +320,8 @@ theorem ord_sum_le_of_ord_eq_mul_add_natCast (v : _root_.Valuation F ℤᵐ⁰) 
   calc ord v (∑ j, A j) = ord v (A j₀) := by simp only [ord_def, hval]
     _ ≤ ord v (A j₁) := hle
 
-/-- **Equivalent valuations agree on which elements have nonnegative order.** Equivalence
-identifies the valuation support and preserves comparison with `1` away from the support.
+/-- *Equivalent valuations agree on which elements have nonnegative order.* Equivalence
+identifies the valuation support and preserves comparison with $`1` away from the support.
 
 Only equivalence is needed; neither valuation has to be surjective. -/
 theorem IsEquiv.ord_nonneg_iff {v w : _root_.Valuation F ℤᵐ⁰} (h : v.IsEquiv w)
@@ -320,8 +333,8 @@ theorem IsEquiv.ord_nonneg_iff {v w : _root_.Valuation F ℤᵐ⁰} (h : v.IsEqu
     WithZero.log_le_iff_le_exp hw, WithZero.exp_zero]
   exact h.le_one_iff_le_one
 
-/-- **Equivalent valuations agree on which elements have order zero.** Outside their common
-support, order zero says the valuation is `1`; within the support, both orders have junk value
+/-- *Equivalent valuations agree on which elements have order zero.* Outside their common
+support, order zero says the valuation is $`1`; within the support, both orders have junk value
 zero.
 
 Only equivalence is needed; neither valuation has to be surjective. -/
@@ -377,8 +390,9 @@ theorem ord_div_zpow (v : _root_.Valuation F ℤᵐ⁰) {f t : F} (hf : f ≠ 0)
     (n : ℤ) : ord v (f / t ^ n) = ord v f - n * ord v t := by
   rw [ord_div v hf (zpow_ne_zero _ ht), ord_zpow]
 
-/-- **A valuation that takes the value `exp (-1)` is surjective onto `ℤᵐ⁰`**: `exp (-1)` generates
-the units of `ℤᵐ⁰`, and on a division ring a valuation attaining a generator is surjective. -/
+/-- *A valuation that takes the value $`\exp (-1)` is surjective onto $`\mathbb{Z}^{m0}`*:
+$`\exp (-1)` generates the units of $`\mathbb{Z}^{m0}`, and on a division ring a valuation attaining
+a generator is surjective. -/
 theorem surjective_of_map_eq_exp_neg_one (v : _root_.Valuation F ℤᵐ⁰) {t : F}
     (ht : v t = WithZero.exp (-1)) : Function.Surjective v :=
   (v : F →*₀ ℤᵐ⁰).surjective_of_mem_range_of_zpowers_eq_top ⟨t, ht⟩
@@ -398,9 +412,10 @@ theorem mem_valuationSubring_iff_ord_nonneg (v : _root_.Valuation F ℤᵐ⁰) {
       valuation_eq_exp_neg_ord v (v.ne_zero_iff.mpr hf), ← WithZero.exp_zero, WithZero.exp_le_exp]
     omega
 
-/-- **A valuation extension from a ramification formula.** Let `L / K` be a field extension and
-`v`, `w` be `ℤᵐ⁰`-valued valuations on `K` and `L` with `ord_w r = e · ord_v r` for every `r ∈ K`
-and some `e > 0`. Then `w` extends `v` in the sense of `Valuation.HasExtension`; this supplies the
+/-- *A valuation extension from a ramification formula.* Let $`L / K` be a field extension and
+{lean}`v`, {lean}`w` be $`\mathbb{Z}^{m0}`-valued valuations on $`K` and {lean}`L` with
+$`\operatorname{ord}_w r = e \cdot \operatorname{ord}_v r` for every $`r \in K` and some $`e > 0`.
+Then {lean}`w` extends {lean}`v` in the sense of {name}`Valuation.HasExtension`; this supplies the
 local map between the valuation rings and the induced embedding of residue fields. -/
 theorem HasExtension.of_ord_algebraMap_eq_mul {L : Type*} [Field L] [Algebra F L]
     {v : _root_.Valuation F ℤᵐ⁰} {w : _root_.Valuation L ℤᵐ⁰} {e : ℤ} (he : 0 < e)
@@ -410,8 +425,8 @@ theorem HasExtension.of_ord_algebraMap_eq_mul {L : Type*} [Field L] [Algebra F L
       mem_valuationSubring_iff_ord_nonneg, mem_valuationSubring_iff_ord_nonneg, h,
       mul_nonneg_iff_of_pos_left he]
 
-/-- For a `ℤᵐ⁰`-valued valuation, any integer of valuation `exp (-1)` generates the maximal ideal
-of the valuation ring. -/
+/-- For a $`\mathbb{Z}^{m0}`-valued valuation, any integer of valuation $`\exp (-1)` generates the
+maximal ideal of the valuation ring. -/
 theorem maximalIdeal_eq_span_of_map_eq_exp_neg_one (v : _root_.Valuation F ℤᵐ⁰)
     {π : v.valuationSubring} (hπ : v π = WithZero.exp (-1)) :
     IsLocalRing.maximalIdeal v.valuationSubring = Ideal.span {π} := by
@@ -450,7 +465,8 @@ theorem mem_maximalIdeal_iff_ord_pos (v : _root_.Valuation F ℤᵐ⁰)
     ← WithZero.exp_zero, WithZero.exp_lt_exp]
   omega
 
-/-- A unit `u` of the valuation ring with `0 < ord_v (u - 1)` has residue one. -/
+/-- A unit {lean}`u` of the valuation ring with $`0 < \operatorname{ord}_v (u - 1)` has residue one.
+-/
 theorem unitGroupToResidueFieldUnits_eq_one_of_ord_sub_one_pos (v : _root_.Valuation F ℤᵐ⁰)
     (u : v.valuationSubring.unitGroup) (h : 0 < ord v (((u : Fˣ) : F) - 1)) :
     v.valuationSubring.unitGroupToResidueFieldUnits u = 1 := by
@@ -462,8 +478,8 @@ theorem unitGroupToResidueFieldUnits_eq_one_of_ord_sub_one_pos (v : _root_.Valua
   exact (v.valuationSubring.valuation_lt_one_iff ⟨_, hmem⟩).1
     ((mem_maximalIdeal_iff_ord_pos v (f := ⟨_, hmem⟩) hne).2 h)
 
-/-- If `r + s = 1` with `r` of positive order and `s` a unit of the valuation ring, then the
-residue of `s` is one. -/
+/-- If $`r + s = 1` with {lean}`r` of positive order and {lean}`s` a unit of the valuation ring,
+then the residue of {lean}`s` is one. -/
 theorem unitGroupToResidueFieldUnits_eq_one_of_add_eq_one (v : _root_.Valuation F ℤᵐ⁰) {r : F}
     {s : v.valuationSubring.unitGroup} (h : r + ((s : Fˣ) : F) = 1) (hr : 0 < ord v r) :
     v.valuationSubring.unitGroupToResidueFieldUnits s = 1 :=

@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.WittVector.Big.Frobenius
 public import TauCeti.RingTheory.WittVector.Big.NonUnital
 
+set_option doc.verso true
+
 /-!
 # Frobenius on nonunital big Witt vectors
 
@@ -18,8 +20,8 @@ are inherited from the unital construction.
 
 ## References
 
-* F. Wagner, *q-Witt vectors and q-Hodge complexes*, §2.6,
-  <https://arxiv.org/abs/2410.23078v5>.
+* F. Wagner, _q-Witt vectors and q-Hodge complexes_, §2.6,
+  {url}`https://arxiv.org/abs/2410.23078v5`.
 -/
 
 public section
@@ -72,7 +74,7 @@ theorem frobenius_restrict (n : ℕ) (h : T ≤ S) (x : NonUnitalBigWittVector S
   apply toBigWitt_injective
   simp only [toBigWitt_frobenius, toBigWitt_restrict, BigWittVector.frobenius_restrict]
 
-/-- Frobenius at index one is the identity, with its target presented as `S / 1`. -/
+/-- Frobenius at index one is the identity, with its target presented as $`S / 1`. -/
 @[simp]
 theorem frobenius_one (x : NonUnitalBigWittVector S R) :
     frobenius 1 x = restrict (le_of_eq (TruncationSet.div_one S)) x := by

@@ -13,30 +13,33 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Measure.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural exponential families
 
 The natural parameter space consists of the parameters at which the exponential weight is
-integrable. It is convex. The associated law is Mathlib's exponential tilt. Pushing the
-reference measure forward by the statistic preserves the parameter space and the log
-partition function, and gives the law of the statistic under each tilt. On the natural parameter
-space, integrability and a vanishing Bochner integral under the law are integrability and a
-vanishing Bochner integral of the exponentially weighted observable under the reference measure;
-for integrable observables the former is a zero mean. The log partition function is convex on the
-natural parameter space (`TauCeti.convexOn_logPartition`), by Hölder's inequality for the weights
+integrable. It is convex. The associated law is Mathlib's exponential tilt. Pushing the reference
+measure forward by the statistic preserves the parameter space and the log partition function, and
+gives the law of the statistic under each tilt. On the natural parameter space, integrability and a
+vanishing Bochner integral under the law are integrability and a vanishing Bochner integral of the
+exponentially weighted observable under the reference measure; for integrable observables the former
+is a zero mean. The log partition function is convex on the natural parameter space
+({forward}`TauCeti.convexOn_logPartition`), by Hölder's inequality for the weights
 `exp (a ⟪η, T x⟫) = (exp ⟪η, T x⟫) ^ a`. In a minimal family it is strictly midpoint convex
-(`TauCeti.IsMinimalExponentialFamily.logPartition_midpoint_lt`), by the equality case of the
-Cauchy–Schwarz inequality. For a real statistic, integrals under the law are reference integrals
+({forward}`TauCeti.IsMinimalExponentialFamily.logPartition_midpoint_lt`), by the equality case of
+the Cauchy–Schwarz inequality. For a real statistic, integrals under the law are reference integrals
 divided by the moment-generating function. Off the natural parameter space the family is the zero
-measure (`TauCeti.exponentialFamilyMeasure_of_notMem`), and off its interior the family vanishes at
-parameters arbitrarily close by. Changing the natural parameter is an
-exponential tilt by the parameter difference (`TauCeti.exponentialFamilyMeasure_eq_tilted`), whose
-exponential is integrable (`TauCeti.integrable_exp_inner_sub_exponentialFamilyMeasure`).
+measure ({forward}`TauCeti.exponentialFamilyMeasure_of_notMem`), and off its interior the family
+vanishes at parameters arbitrarily close by. Changing the natural parameter is an exponential tilt
+by the parameter difference ({forward}`TauCeti.exponentialFamilyMeasure_eq_tilted`), whose
+exponential is integrable ({forward}`TauCeti.integrable_exp_inner_sub_exponentialFamilyMeasure`).
 
 ## References
 
-* L. D. Brown, *Fundamentals of Statistical Exponential Families* (1986), Definition 1.1 and
+* L. D. Brown, _Fundamentals of Statistical Exponential Families_ (1986), Definition 1.1 and
   Theorem 1.13.
 
 The strict midpoint convexity is adapted from `CKSD/Inference/ExponentialFamilyMLE.lean` in the
@@ -75,15 +78,15 @@ theorem logPartition_zero_measure (T : X → E) :
   funext η
   simp [logPartition_def]
 
-/-- The exponential-family measure with reference measure `ν` and statistic `T`. -/
+/-- The exponential-family measure with reference measure {lean}`ν` and statistic {lean}`T`. -/
 def exponentialFamilyMeasure (ν : Measure X) (T : X → E) (η : E) : Measure X :=
   ν.tilted fun x ↦ ⟪η, T x⟫
 
 theorem exponentialFamilyMeasure_def (ν : Measure X) (T : X → E) (η : E) :
     exponentialFamilyMeasure ν T η = ν.tilted (fun x ↦ ⟪η, T x⟫) := (rfl)
 
-/-- **Change of natural parameter.** The exponential family at any parameter `p` is the family at
-a parameter `p₁` of the natural parameter space tilted by `⟪p - p₁, T ·⟫`. -/
+/-- *Change of natural parameter.* The exponential family at any parameter {lean}`p` is the family
+at a parameter {lean}`p₁` of the natural parameter space tilted by `⟪p - p₁, T ·⟫`. -/
 theorem exponentialFamilyMeasure_eq_tilted {p₁ : E}
     (hp₁ : p₁ ∈ naturalParameterSpace ν T) (p : E) :
     exponentialFamilyMeasure ν T p =
@@ -113,7 +116,7 @@ theorem integrable_exponentialFamilyMeasure_iff {F : Type*} [NormedAddCommGroup 
   rw [exponentialFamilyMeasure_def, integrable_tilted_iff (mem_naturalParameterSpace.mp hη)]
 
 /-- The likelihood ratio `exp ⟪p - p₀, T ·⟫` of two natural parameters is integrable under the
-law at `p₀`. -/
+law at {lean}`p₀`. -/
 theorem integrable_exp_inner_sub_exponentialFamilyMeasure {p₀ p : E}
     (hp₀ : p₀ ∈ naturalParameterSpace ν T) (hp : p ∈ naturalParameterSpace ν T) :
     Integrable (fun x ↦ exp ⟪p - p₀, T x⟫) (exponentialFamilyMeasure ν T p₀) := by
@@ -125,7 +128,7 @@ theorem integrable_exp_inner_sub_exponentialFamilyMeasure {p₀ p : E}
 /-- On the natural parameter space, an observable with values in a real normed space has
 vanishing Bochner integral under the exponential-family measure iff its product with the
 exponential weight has vanishing Bochner integral under the reference measure. This is
-`TauCeti.integral_tilted_eq_zero_iff` for the tilt by `x ↦ ⟪η, T x⟫`. -/
+{name}`TauCeti.integral_tilted_eq_zero_iff` for the tilt by `x ↦ ⟪η, T x⟫`. -/
 theorem integral_exponentialFamilyMeasure_eq_zero_iff {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (hη : η ∈ naturalParameterSpace ν T) {g : X → F} :
     ∫ x, g x ∂exponentialFamilyMeasure ν T η = 0 ↔ ∫ x, exp ⟪η, T x⟫ • g x ∂ν = 0 := by
@@ -197,7 +200,8 @@ theorem naturalParameterSpace_eq_integrableExpSet (T : X → ℝ) :
   ext t
   simp [mem_naturalParameterSpace, integrableExpSet, mul_comm]
 
-/-- At a natural parameter `η` of a real statistic `T` the weight `exp (η T)` is integrable. -/
+/-- At a natural parameter {lean}`η` of a real statistic {lean}`T` the weight $`\exp(\eta(T))` is
+integrable. -/
 theorem integrable_exp_mul_of_mem_naturalParameterSpace {T : X → ℝ} {η : ℝ}
     (hη : η ∈ naturalParameterSpace ν T) : Integrable (fun x ↦ exp (η * T x)) ν := by
   rwa [naturalParameterSpace_eq_integrableExpSet] at hη
@@ -207,10 +211,11 @@ theorem logPartition_eq_cgf (T : X → ℝ) : logPartition ν T = cgf T ν := by
   funext t
   simp [logPartition_def, cgf, mgf, mul_comm]
 
-/-- **Strict Cauchy–Schwarz inequality for the partition function** of a minimal family: at two
-distinct natural parameters `ζ ≠ η`, the square of the normalizing integral at the midpoint is
-strictly less than the product of the normalizing integrals at `ζ` and `η`. This is the equality
-case of the Cauchy–Schwarz inequality for `exp (⟪ζ, T x⟫ / 2)` and `exp (⟪η, T x⟫ / 2)`. -/
+/-- *Strict Cauchy–Schwarz inequality for the partition function* of a minimal family: at two
+distinct natural parameters $`\zeta \ne \eta`, the square of the normalizing integral at the
+midpoint is strictly less than the product of the normalizing integrals at {lean}`ζ` and {lean}`η`.
+This is the equality case of the Cauchy–Schwarz inequality for `exp (⟪ζ, T x⟫ / 2)` and
+`exp (⟪η, T x⟫ / 2)`. -/
 theorem IsMinimalExponentialFamily.sq_integral_exp_inner_midpoint_lt
     (hmin : IsMinimalExponentialFamily ν T) {ζ : E} (hζ : ζ ∈ naturalParameterSpace ν T)
     (hη : η ∈ naturalParameterSpace ν T) (hζη : ζ ≠ η) :
@@ -260,9 +265,9 @@ theorem IsMinimalExponentialFamily.sq_integral_exp_inner_midpoint_lt
   rw [hI, sub_pos, div_lt_iff₀ hA] at hpos
   linarith
 
-/-- **Strict midpoint convexity of the log partition function** in a minimal family: at two
-distinct natural parameters `ζ ≠ η`, the log partition function at the midpoint lies strictly
-below the average of its values at `ζ` and `η`. -/
+/-- *Strict midpoint convexity of the log partition function* in a minimal family: at two distinct
+natural parameters $`\zeta \ne \eta`, the log partition function at the midpoint lies strictly below
+the average of its values at {lean}`ζ` and {lean}`η`. -/
 theorem IsMinimalExponentialFamily.logPartition_midpoint_lt (hmin : IsMinimalExponentialFamily ν T)
     {ζ : E} (hζ : ζ ∈ naturalParameterSpace ν T) (hη : η ∈ naturalParameterSpace ν T)
     (hζη : ζ ≠ η) :
@@ -276,7 +281,7 @@ theorem IsMinimalExponentialFamily.logPartition_midpoint_lt (hmin : IsMinimalExp
   push_cast at hlog
   linarith
 
-/-- **Convexity of the log partition function:** the log partition function is convex on the
+/-- *Convexity of the log partition function:* the log partition function is convex on the
 natural parameter space. -/
 theorem convexOn_logPartition (ν : Measure X) (T : X → E) :
     ConvexOn ℝ (naturalParameterSpace ν T) (logPartition ν T) := by

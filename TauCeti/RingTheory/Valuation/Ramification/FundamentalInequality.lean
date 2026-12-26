@@ -15,55 +15,59 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import TauCeti.RingTheory.Algebraic.LinearIndependent
 import TauCeti.RingTheory.Valuation.LinearIndependent
 import TauCeti.RingTheory.Valuation.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental inequality for an extension of valued fields
 
-Let `vL` be a valuation on a field `L` extending a valuation `vK` on a subfield `K`, with valuation
-rings `K₀` and `L₀`. Elements of `L₀` whose residues are linearly independent over the residue
-field of `K` behave like an orthonormal family: a combination `∑ cᵢ yᵢ` with `cᵢ ∈ K` has the
-value of its largest coefficient (`Valuation.HasExtension.map_sum_smul_eq_sup`). Hence such elements
-are linearly independent over `K`, and the residue degree `[k_L : k_K]` is at most the degree
-`[L : K]`.
+Let $`v_L` be a valuation on a field $`L` extending a valuation $`v_K` on a subfield $`K`, with
+valuation rings $`K_0` and $`L_0`. Elements of $`L_0` whose residues are linearly independent over
+the residue field of $`K` behave like an orthonormal family: a combination $`\sum c_i y_i` with
+$`c_i \in K` has the value of its largest coefficient
+({name}`Valuation.HasExtension.map_sum_smul_eq_sup`). Hence such elements are linearly independent
+over $`K`, and the residue degree $`[k_L : k_K]` is at most the degree $`[L : K]`.
 
-Multiplying them by elements whose values lie in distinct cosets of the value group of `K` keeps
-the products valuation independent, hence linearly independent: in a combination, group the terms
-by the first factor; each group has the largest value of its terms, which is the value of an
-element of `K` times the value of its first factor, so the nonzero groups have pairwise distinct
-values and the combination has the largest of them. This gives the **fundamental inequality**
-`[Γ_L : Γ_K] · [k_L : k_K] ≤ [L : K]` for a finite extension, where `Γ_K` is the subgroup of values
-of elements of `K` in the value group `Γ_L` of `vL`.
+Multiplying them by elements whose values lie in distinct cosets of the value group of $`K` keeps
+the products valuation independent, hence linearly independent: in a combination, group the terms by
+the first factor; each group has the largest value of its terms, which is the value of an element of
+$`K` times the value of its first factor, so the nonzero groups have pairwise distinct values and
+the combination has the largest of them. This gives the *fundamental inequality*
+$`[\Gamma_L : \Gamma_K] \cdot [k_L : k_K] \le [L : K]` for a finite extension, where $`\Gamma_K` is
+the subgroup of values of elements of $`K` in the value group $`\Gamma_L` of $`v_L`.
 
-For an algebraic extension `L / K` the residue extension `k_L / k_K` is algebraic by the
-independence statements above: if the residue of `y ∈ L₀` were transcendental over `k_K`, then
-arbitrarily many powers of `y` would be linearly independent over `K`. The companion statement
-that `Γ_L / Γ_K` is torsion, `Valuation.isMulTorsion_quotient_valueGroup`, is in
-`TauCeti.RingTheory.Valuation.Ramification.Idx`.
+For an algebraic extension $`L / K` the residue extension $`k_L / k_K` is algebraic by the
+independence statements above: if the residue of $`y \in L_0` were transcendental over $`k_K`, then
+arbitrarily many powers of $`y` would be linearly independent over $`K`. The companion statement
+that $`\Gamma_L / \Gamma_K` is torsion, {name}`Valuation.isMulTorsion_quotient_valueGroup`, is in
+{module}`TauCeti.RingTheory.Valuation.Ramification.Idx`.
 
 ## Main results
 
-* `Valuation.HasExtension.rank_residueField_le_rank`: `rank_{k_K} k_L ≤ rank_K L`, and
-  `Valuation.HasExtension.finrank_residueField_le_finrank`: `[k_L : k_K] ≤ [L : K]` when `L / K`
-  is finite.
-* `Valuation.HasExtension.valuationIndependent_mul_of_linearIndependent_residue`: products of
-  elements with values in distinct cosets of `Γ_K` with elements of `L₀` whose residues are
-  linearly independent over the residue field of `K` are valuation independent.
-* `Valuation.HasExtension.linearIndependent_mul_of_linearIndependent_residue`: products of
-  elements with values in distinct cosets of `Γ_K` with elements of `L₀` whose residues are
-  linearly independent over the residue field of `K` are linearly independent.
-* `Valuation.HasExtension.ramificationIdx_mul_finrank_residueField_le_finrank`: the fundamental
-  inequality `[Γ_L : Γ_K] · [k_L : k_K] ≤ [L : K]`.
-* `Valuation.HasExtension.isAlgebraic_residue` and the instance
-  `Valuation.HasExtension.isAlgebraic_residueField`: for `L / K` algebraic, `k_L / k_K` is
-  algebraic.
+* {forward}`Valuation.HasExtension.rank_residueField_le_rank`:
+  $`\operatorname{rank}_{k_K} k_L \le \operatorname{rank}_K L`, and
+  {forward}`Valuation.HasExtension.finrank_residueField_le_finrank`: $`[k_L : k_K] \le [L : K]` when
+  $`L / K` is finite.
+* {forward}`Valuation.HasExtension.valuationIndependent_mul_of_linearIndependent_residue`: products
+  of elements with values in distinct cosets of $`\Gamma_K` with elements of $`L_0` whose residues
+  are linearly independent over the residue field of $`K` are valuation independent.
+* {forward}`Valuation.HasExtension.linearIndependent_mul_of_linearIndependent_residue`: products of
+  elements with values in distinct cosets of $`\Gamma_K` with elements of $`L_0` whose residues are
+  linearly independent over the residue field of $`K` are linearly independent.
+* {forward}`Valuation.HasExtension.ramificationIdx_mul_finrank_residueField_le_finrank`: the
+  fundamental inequality $`[\Gamma_L : \Gamma_K] \cdot [k_L : k_K] \le [L : K]`.
+* {forward}`Valuation.HasExtension.isAlgebraic_residue` and the instance
+  {forward}`Valuation.HasExtension.isAlgebraic_residueField`: for $`L / K` algebraic, $`k_L / k_K`
+  is algebraic.
 
 ## References
 
-* L. van den Dries, *Lectures on the model theory of valued fields*, in *Model Theory in Algebra,
+* L. van den Dries, _Lectures on the model theory of valued fields_, in *Model Theory in Algebra,
   Analysis and Arithmetic*, Lecture Notes in Mathematics 2111, Springer, 2014, Proposition 3.19.
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005,
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005,
   Corollary 3.2.3.
-* N. Bourbaki, *Commutative Algebra*, Chapter VI, §8, no. 1.
+* N. Bourbaki, _Commutative Algebra_, Chapter VI, §8, no. 1.
 -/
 
 public section
@@ -79,8 +83,8 @@ variable {K L Γ₀ Γ₁ : Type*} [Field K] [Field L] [Algebra K L]
 local notation "K₀" => vK.valuationSubring
 local notation "L₀" => vL.valuationSubring
 
-/-- **The residue degree is at most the degree**, as cardinals:
-`rank_{k_K} k_L ≤ rank_K L`. -/
+/-- *The residue degree is at most the degree*, as cardinals:
+$`\operatorname{rank}_{k_K} k_L \le \operatorname{rank}_K L`. -/
 theorem rank_residueField_le_rank :
     Module.rank (ResidueField K₀) (ResidueField L₀) ≤ Module.rank K L := by
   let b := Module.Free.chooseBasis (ResidueField K₀) (ResidueField L₀)
@@ -94,17 +98,17 @@ instance finite_residueField [Module.Finite K L] :
     Module.Finite (ResidueField K₀) (ResidueField L₀) :=
   rank_lt_aleph0_iff.1 ((rank_residueField_le_rank vK vL).trans_lt (rank_lt_aleph0 K L))
 
-/-- **The residue degree is at most the degree**: `[k_L : k_K] ≤ [L : K]`. -/
+/-- *The residue degree is at most the degree*: $`[k_L : k_K] \le [L : K]`. -/
 theorem finrank_residueField_le_finrank [Module.Finite K L] :
     finrank (ResidueField K₀) (ResidueField L₀) ≤ finrank K L := by
   have h := rank_residueField_le_rank vK vL
   rw [← finrank_eq_rank, ← finrank_eq_rank] at h
   exact_mod_cast h
 
-/-- **Value-coset representatives times residually independent elements are valuation
-independent.** Let `x k ∈ L` have nonzero values `g k` whose classes modulo the value group of `K`
-are pairwise distinct, and let the residues of `y i ∈ L₀` be linearly independent over the
-residue field of `K`. Then the products `x k * y i` are valuation independent over `K`: a
+/-- *Value-coset representatives times residually independent elements are valuation independent.*
+Let $`x k \in L` have nonzero values $`g(k)` whose classes modulo the value group of {lean}`K` are
+pairwise distinct, and let the residues of $`y i \in L_0` be linearly independent over the residue
+field of {lean}`K`. Then the products $`x(k) \cdot y(i)` are valuation independent over {lean}`K`: a
 combination of them has the largest value of its terms. -/
 theorem valuationIndependent_mul_of_linearIndependent_residue {κ ι : Type*} {x : κ → L}
     {g : κ → vL.valueGroup} (hx : ∀ k, vL (x k) = ((g k : Γ₁ˣ) : Γ₁))
@@ -146,10 +150,10 @@ theorem valuationIndependent_mul_of_linearIndependent_residue {κ ι : Type*} {x
   · rwa [hak', zero_smul, map_zero, ← ha]
   exact vL.map_smul_ne_of_quotient_valueGroup hx hg hne hak hak'
 
-/-- **Value-coset representatives times residually independent elements are linearly
-independent.** Let `x k ∈ L` have nonzero values `g k` whose classes modulo the value group of
-`K` are pairwise distinct, and let the residues of `y i ∈ L₀` be linearly independent over the
-residue field of `K`. Then the products `x k * y i` are linearly independent over `K`. -/
+/-- *Value-coset representatives times residually independent elements are linearly independent.*
+Let $`x k \in L` have nonzero values $`g(k)` whose classes modulo the value group of {lean}`K` are
+pairwise distinct, and let the residues of $`y i \in L_0` be linearly independent over the residue
+field of {lean}`K`. Then the products $`x(k) \cdot y(i)` are linearly independent over {lean}`K`. -/
 theorem linearIndependent_mul_of_linearIndependent_residue {κ ι : Type*} {x : κ → L}
     {g : κ → vL.valueGroup} (hx : ∀ k, vL (x k) = ((g k : Γ₁ˣ) : Γ₁))
     (hg : Function.Injective fun k ↦
@@ -162,8 +166,9 @@ theorem linearIndependent_mul_of_linearIndependent_residue {κ ι : Type*} {x : 
   rw [← vL.ne_zero_iff, map_mul, hx, map_eq_one_of_linearIndependent_residue vK vL hy, mul_one]
   exact Units.ne_zero _
 
-/-- **The fundamental inequality**: for a finite extension of valued fields,
-`[Γ_L : Γ_K] · [k_L : k_K] ≤ [L : K]`, where `[Γ_L : Γ_K]` is `vL.ramificationIdx K`. -/
+/-- *The fundamental inequality*: for a finite extension of valued fields,
+$`[\Gamma_L : \Gamma_K] \cdot [k_L : k_K] \le [L : K]`, where $`[\Gamma_L : \Gamma_K]` is
+{lean}`vL.ramificationIdx K`. -/
 theorem ramificationIdx_mul_finrank_residueField_le_finrank [Module.Finite K L] :
     vL.ramificationIdx K * finrank (ResidueField K₀) (ResidueField L₀) ≤ finrank K L := by
   obtain ⟨e, -, he⟩ := vL.exists_linearIndependent_quotient_valueGroup (K := K)
@@ -180,8 +185,8 @@ theorem ramificationIdx_mul_finrank_residueField_le_finrank [Module.Finite K L] 
     ← Fintype.card_fin (finrank _ _), ← Fintype.card_prod]
   exact hli.fintype_card_le_finrank
 
-/-- **Residues of algebraic elements are algebraic.** If `y ∈ L₀` is algebraic over `K`, its
-residue is algebraic over the residue field of `K`. -/
+/-- *Residues of algebraic elements are algebraic.* If $`y \in L_0` is algebraic over {lean}`K`, its
+residue is algebraic over the residue field of {lean}`K`. -/
 theorem isAlgebraic_residue {y : L₀} (hy : IsAlgebraic K (y : L)) :
     IsAlgebraic (ResidueField K₀) (residue L₀ y) := by
   by_contra h

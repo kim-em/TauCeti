@@ -9,36 +9,44 @@ public import Mathlib.Algebra.Star.Basic
 public import TauCeti.RingTheory.Valuation.Pair
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Valuation pairs in commutative star rings
 
-Let `A` be a commutative ring with an involution in which `2` is a unit, and `S` a valuation pair
-in `A` (`Subring.IsValuationPair`). Then for every `x : A` there are `a` and `b = 1 + x a` with the
-same norm, `conj a * a = conj b * b`. The valuation pair gives an idempotent `e` such that
-`d = x (1 - x) - e (x (1 - x) - (1 + x))` divides both `x (1 - x)` and `1 + x`; as
-`(2 - x) (1 + x) - x (1 - x) = 2` is a unit, so is `d`, and `a = d⁻¹ (x (1 - e) - e*)` works.
+Let $`A` be a commutative ring with an involution in which $`2` is a unit, and $`S` a valuation
+pair in $`A` ({name}`Subring.IsValuationPair`). Then for every $`x \in A` there are $`a` and
+$`b = 1 + x a` with the same norm,
+$`\operatorname{conj}(a) \cdot a = \operatorname{conj}(b) \cdot b`. The valuation pair gives an
+idempotent $`e` such that $`d = x (1 - x) - e (x (1 - x) - (1 + x))` divides both
+$`x (1 - x)` and $`1 + x`; as $`(2 - x) (1 + x) - x (1 - x) = 2` is a unit, so is $`d`, and
+$`a = d^{-1} (x (1 - e) - e^*)` works.
 
 This is the norm step of Landherr's theorem, applied over the adeles of a CM field, where both the
 infinite and the finite components have a valuation pair.
 
 ## Main results
 
-* `Subring.IsValuationPair.exists_one_add_mul_eq_and_star_mul_self_eq`: over a valuation pair in
-  a commutative star ring with `2` a unit, every `x` admits `a` and `b = 1 + x a` of equal norm.
+* {forward}`Subring.IsValuationPair.exists_one_add_mul_eq_and_star_mul_self_eq`: over a valuation
+  pair in a commutative star ring with $`2` a unit, every $`x` admits $`a` and $`b = 1 + x a` of
+  equal norm.
 
 ## Provenance
 
-Adapted from `New.Core.exists_norm_eq_norm_one_add_mul` in
-[grh-lean’s Landherr file at `72fead1`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean)
+Adapted from [New.Core.exists\_norm\_eq\_norm\_one\_add\_mul][Landherr-202] in [grh-lean’s Landherr
+file at 72fead1](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[Landherr-202]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/Landherr.lean#L202
 -/
 
 public section
 
 namespace Subring.IsValuationPair
 
-/-- In a commutative ring `A` with involution in which `2` is a unit and which has a valuation
-pair `S`, for every `x` there are `a` and `b = 1 + x a` with `conj a * a = conj b * b`. -/
+/-- In a commutative ring {lean}`A` with involution in which $`2` is a unit and which has a
+valuation pair {lean}`S`, for every {lean}`x` there are $`a` and $`b = 1 + x a` with
+$`\operatorname{conj}(a) \cdot a = \operatorname{conj}(b) \cdot b`. -/
 theorem exists_one_add_mul_eq_and_star_mul_self_eq {A : Type*} [CommRing A] [StarRing A]
     {S : Subring A} (hS : S.IsValuationPair) (h2 : IsUnit (2 : A)) (x : A) :
     ∃ a b : A, 1 + x * a = b ∧ star a * a = star b * b := by

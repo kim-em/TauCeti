@@ -21,55 +21,71 @@ import TauCeti.RingTheory.Jacobson.Finite
 import TauCeti.RingTheory.WittVector.ArtinSchreier.Basic
 import TauCeti.RingTheory.WittVector.Complete
 import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lang's equation and unramified periods over Witt vectors
 
-Let `k` be a perfect, absolutely integrally closed ring of characteristic `p`, and let `T` be a
-finite projective `ℤ_[p]`-algebra. Equipping `W(k)` with its unique `ℤ_[p]`-algebra structure
-(given by `padicConstants p k`), we solve the rank-one multiplicative Lang equation
-`(1 ⊗ a) * φ(y) = y` in `(W(k) ⊗[ℤ_[p]] T)ˣ` whenever `1 - a` is nilpotent modulo `p`, and deduce
-stability of the `T`-line of `y` under `φ^n ∘ W(f)` for ring endomorphisms `f` of `k` (for `k` a
-domain), together with the Weil-pair action.
+Let $`k` be a perfect, absolutely integrally closed ring of characteristic $`p`, and let $`T` be a
+finite projective $`\mathbb{Z}_p`-algebra. Equipping $`W(k)` with its unique $`\mathbb{Z}_p`-algebra
+structure (given by $`\operatorname{padicConstants}(p, k)`), we solve the rank-one multiplicative
+Lang equation $`(1 \otimes a) \cdot \varphi(y) = y` in $`(W(k) \otimes_{\mathbb{Z}_p} T)^\times`
+whenever $`1 - a` is nilpotent modulo $`p`, and deduce stability of the $`T`-line of $`y` under
+$`\varphi^n \circ W(f)` for ring endomorphisms $`f` of $`k` (for $`k` a domain), together with the
+Weil-pair action.
 
 ## Main results
 
-The base-changed maps `TauCeti.WittVector.frobeniusTensor` and `TauCeti.WittVector.mapTensor` are
-defined in `TauCeti/RingTheory/WittVector/TensorMap.lean`.
+The base-changed maps {name}`TauCeti.WittVector.frobeniusTensor` and
+{name}`TauCeti.WittVector.mapTensor` are defined in
+{module}`TauCeti.RingTheory.WittVector.TensorMap`.
 
-* `TauCeti.WittVector.exists_one_tmul_eq_of_frobeniusTensor_eq`: over a domain `k` and flat `T`,
-  every Frobenius-fixed element of `W(k) ⊗[ℤ_[p]] T` lies in `1 ⊗ T`.
-* `TauCeti.WittVector.mapTensor_frobeniusTensor_pow_mapTensor_eq`: a Weil pair `(f, n)` acts
-  trivially on `W(k) ⊗[ℤ_[p]] T` after reduction to `W(k₀) ⊗[ℤ_[p]] T`.
-* `TauCeti.WittVector.one_tmul_pow_mul_frobeniusTensor_pow_mapTensor_eq_of_mul_frobeniusTensor_eq`:
-  any solution of `(1 ⊗ a) * φ(y) = y` satisfies `(1 ⊗ a)^n * φ^n(W(f) y) = W(f) y`.
-* `TauCeti.WittVector.exists_one_tmul_mul_eq_of_mul_frobeniusTensor_eq`: any unit solution of
-  `(1 ⊗ a) * φ(y) = y` over a domain `k` and flat `T` has its `T`-line preserved by `φ^n ∘ W(f)`.
-* `TauCeti.WittVector.one_sub_one_tmul_mem_jacobson`: `1 - 1 ⊗ a` lies in the Jacobson radical of
-  `W(k) ⊗[ℤ_[p]] T` when `T` is a finite `ℤ_[p]`-algebra and `1 - a` is nilpotent modulo `p`.
-* `TauCeti.WittVector.surjective_frobeniusTensor_sub_id`: `φ ⊗ id - id` is surjective on
-  `W(k) ⊗[ℤ_[p]] T` when `k` is perfect and absolutely integrally closed.
-* `TauCeti.WittVector.surjective_mul_frobeniusTensor_sub_id`: `(1 ⊗ a) * (φ ⊗ id) - id` is
-  surjective on `W(k) ⊗[ℤ_[p]] T` when `1 - a` is nilpotent modulo `p`.
-* `TauCeti.WittVector.exists_isUnit_mul_frobeniusTensor_eq`: Lang's equation `(1 ⊗ a) * φ(y) = y`
-  has a unit solution in `W(k) ⊗[ℤ_[p]] T` when `1 - a` is nilpotent modulo `p`.
-* `TauCeti.WittVector.exists_unramified_period`: existence of an unramified period unit in
-  `W(k) ⊗[ℤ_[p]] T` with line stability and Weil-pair action.
+* {forward}`TauCeti.WittVector.exists_one_tmul_eq_of_frobeniusTensor_eq`: over a domain $`k` and
+  flat $`T`, every Frobenius-fixed element of $`W(k) \otimes_{\mathbb{Z}_p} T` lies in
+  $`1 \otimes T`.
+* {forward}`TauCeti.WittVector.mapTensor_frobeniusTensor_pow_mapTensor_eq`: a Weil pair $`(f, n)`
+  acts trivially on $`W(k) \otimes_{\mathbb{Z}_p} T` after reduction to
+  $`W(k_0) \otimes_{\mathbb{Z}_p} T`.
+* {forward}`TauCeti.WittVector.one_tmul_pow_mul_frobeniusTensor_pow_mapTensor_eq_of_mul_frobeniusTensor_eq`:
+  any solution of $`(1 \otimes a) \cdot \varphi(y) = y` satisfies
+  $`(1 \otimes a)^n \cdot \varphi^n(W(f)(y)) = W(f)(y)`.
+* {forward}`TauCeti.WittVector.exists_one_tmul_mul_eq_of_mul_frobeniusTensor_eq`: any unit solution
+  of $`(1 \otimes a) \cdot \varphi(y) = y` over a domain $`k` and flat $`T` has its $`T`-line
+  preserved by $`\varphi^n \circ W(f)`.
+* {forward}`TauCeti.WittVector.one_sub_one_tmul_mem_jacobson`: $`1 - 1 \otimes a` lies in the
+  Jacobson radical of $`W(k) \otimes_{\mathbb{Z}_p} T` when $`T` is a finite $`\mathbb{Z}_p`-algebra
+  and $`1 - a` is nilpotent modulo $`p`.
+* {forward}`TauCeti.WittVector.surjective_frobeniusTensor_sub_id`: $`\varphi \otimes id - id` is
+  surjective on $`W(k) \otimes_{\mathbb{Z}_p} T` when $`k` is perfect and absolutely integrally
+  closed.
+* {forward}`TauCeti.WittVector.surjective_mul_frobeniusTensor_sub_id`:
+  $`(1 \otimes a) \cdot (\varphi \otimes id) - id` is surjective on $`W(k) \otimes_{\mathbb{Z}_p} T`
+  when $`1 - a` is nilpotent modulo $`p`.
+* {forward}`TauCeti.WittVector.exists_isUnit_mul_frobeniusTensor_eq`: Lang's equation
+  $`(1 \otimes a) \cdot \varphi(y) = y` has a unit solution in $`W(k) \otimes_{\mathbb{Z}_p} T` when
+  $`1 - a` is nilpotent modulo $`p`.
+* {forward}`TauCeti.WittVector.exists_unramified_period`: existence of an unramified period unit in
+  $`W(k) \otimes_{\mathbb{Z}_p} T` with line stability and Weil-pair action.
 
 ## References
 
-* B. Conrad, *Lifting global representations with local properties*, 2011, Appendix B.
-* J.-P. Serre, *Abelian `ℓ`-adic Representations and Elliptic Curves*, Benjamin, 1968, Chapter III,
-  Appendix.
+* B. Conrad, _Lifting global representations with local properties_, 2011, Appendix B.
+* J.-P. Serre, _Abelian $`\mathcal{l}`-adic Representations and Elliptic Curves_, Benjamin, 1968,
+  Chapter III, Appendix.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Characters.lean` (`New.Period.exists_frobenius_smul_sub_eq`,
-`New.Period.exists_one_tmul_eq_of_frobenius_smul_eq`,
-`New.Period.map_toWittResidue_smul_of_isWeilPair`,
-`New.Period.exists_isUnit_mul_frobenius_smul_eq`, `New.Period.exists_unramified_period`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/Characters.lean][Characters] (the source's surjectivity lemma for
+Frobenius minus the identity, the source's lemma on Frobenius-fixed elements, the source's Weil-pair
+residue lemma, the source's lemma giving a unit solution of Lang's equation, the source's existence
+theorem for unramified periods).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
 -/
 
 public section
@@ -86,8 +102,8 @@ variable {p : ℕ} [Fact p.Prime] {k : Type*} [CommRing k] [CharP k p]
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- The base-changed linear map `(φ - id) ⊗ id` acts on `W(k) ⊗[ℤ_[p]] T` as
-`frobeniusTensor - id`. -/
+/-- The base-changed linear map $`(\varphi - id) \otimes id` acts on
+$`W(k) \otimes_{\mathbb{Z}_p} T` as {name}`frobeniusTensor` $`- \operatorname{id}`. -/
 theorem rTensor_frobeniusSubId_apply [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] (z : 𝕎 k ⊗[ℤ_[p]] T) :
     (frobeniusSubId p k).rTensor T z =
@@ -96,8 +112,9 @@ theorem rTensor_frobeniusSubId_apply [Algebra ℤ_[p] (𝕎 k)]
   | tmul w t => simp [TensorProduct.sub_tmul]
   | add x y hx hy => simp only [map_add, hx, hy]; ring
 
-/-- Over a domain `k` of characteristic `p` and a flat `ℤ_[p]`-algebra `T`, every element of
-`W(k) ⊗[ℤ_[p]] T` fixed by `φ ⊗ id` has the form `1 ⊗ o` for some `o : T`. -/
+/-- Over a domain {lean}`k` of characteristic {lean}`p` and a flat $`\mathbb{Z}_p`-algebra
+{lean}`T`, every element of $`W(k) \otimes_{\mathbb{Z}_p} T` fixed by $`\varphi \otimes id` has the
+form $`1 \otimes o` for some $`o : T`. -/
 theorem exists_one_tmul_eq_of_frobeniusTensor_eq [IsDomain k] [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] [Module.Flat ℤ_[p] T]
     {z : 𝕎 k ⊗[ℤ_[p]] T} (hz : frobeniusTensor p k T z = z) :
@@ -113,8 +130,8 @@ theorem exists_one_tmul_eq_of_frobeniusTensor_eq [IsDomain k] [Algebra ℤ_[p] (
   obtain ⟨o, rfl⟩ := (TensorProduct.lid ℤ_[p] T).symm.surjective u
   exact ⟨o, by simpa using hu⟩
 
-/-- A Weil pair `(f, n)` (meaning `(π (f x)) ^ (p ^ n) = π x` for all `x ∈ k`) acts trivially on
-`W(k) ⊗[ℤ_[p]] T` after base-changing `W(π) : W(k) → W(k₀)`. -/
+/-- A Weil pair $`(f, n)` (meaning $`(\pi (f x))^{p^n} = \pi x` for all $`x \in k`) acts trivially
+on $`W(k) \otimes_{\mathbb{Z}_p} T` after base-changing $`W(\pi) : W(k) \to W(k_0)`. -/
 theorem mapTensor_frobeniusTensor_pow_mapTensor_eq [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T]
     {k₀ : Type*} [CommRing k₀] [CharP k₀ p] [Algebra ℤ_[p] (𝕎 k₀)] (π : k →+* k₀)
@@ -132,7 +149,8 @@ theorem mapTensor_frobeniusTensor_pow_mapTensor_eq [Algebra ℤ_[p] (𝕎 k)]
   ext i
   simp [iterate_frobenius_coeff, hweil]
 
-/-- Any solution `y` of `(1 ⊗ a) * φ(y) = y` satisfies `(1 ⊗ a)^n * φ^n(W(f) y) = W(f) y`. -/
+/-- Any solution {lean}`y` of $`(1 \otimes a) \cdot \varphi(y) = y` satisfies
+$`(1 \otimes a)^n \cdot \varphi^n(W(f)(y)) = W(f)(y)`. -/
 theorem one_tmul_pow_mul_frobeniusTensor_pow_mapTensor_eq_of_mul_frobeniusTensor_eq
     [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] {a : T} {y : 𝕎 k ⊗[ℤ_[p]] T}
@@ -152,8 +170,9 @@ theorem one_tmul_pow_mul_frobeniusTensor_pow_mapTensor_eq_of_mul_frobeniusTensor
   simpa only [Function.IsFixedPt, hcomm.comp_iterate n, Function.comp_apply, mul_left_iterate,
     ← AlgHom.coe_pow] using hfix.iterate n
 
-/-- Any unit solution `y` of `(1 ⊗ a) * φ(y) = y` over a domain `k` and flat `ℤ_[p]`-algebra `T`
-has its `T`-line preserved by `φ^n ∘ W(f)`: `φ^n(W(f) y) ∈ (1 ⊗ T) · y`. -/
+/-- Any unit solution {lean}`y` of $`(1 \otimes a) \cdot \varphi(y) = y` over a domain {lean}`k` and
+flat $`\mathbb{Z}_p`-algebra {lean}`T` has its {lean}`T`-line preserved by $`\varphi^n \circ W(f)`:
+$`\varphi^n(W(f) y) \in (1 \otimes T) \cdot y`. -/
 theorem exists_one_tmul_mul_eq_of_mul_frobeniusTensor_eq [IsDomain k] [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] [Module.Flat ℤ_[p] T]
     {a : T} {y : 𝕎 k ⊗[ℤ_[p]] T} (hy : IsUnit y)
@@ -182,8 +201,8 @@ theorem exists_one_tmul_mul_eq_of_mul_frobeniusTensor_eq [IsDomain k] [Algebra �
   obtain ⟨o, ho⟩ := exists_one_tmul_eq_of_frobeniusTensor_eq hz_fix
   exact ⟨o, by rw [hz, ho, mul_comm]⟩
 
-/-- If `T` is a finite `ℤ_[p]`-algebra and `1 - a` is nilpotent modulo `p`, then `1 - 1 ⊗ a` lies
-in the Jacobson radical of `W(k) ⊗[ℤ_[p]] T`. -/
+/-- If {lean}`T` is a finite $`\mathbb{Z}_p`-algebra and $`1 - a` is nilpotent modulo {lean}`p`,
+then $`1 - 1 \otimes a` lies in the Jacobson radical of $`W(k) \otimes_{\mathbb{Z}_p} T`. -/
 theorem one_sub_one_tmul_mem_jacobson [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] [Module.Finite ℤ_[p] T] (a : T)
     (h_nilp : ∃ e : ℕ, (p : T) ∣ (1 - a) ^ e) :
@@ -206,8 +225,8 @@ section Perfect
 
 variable [PerfectRing k p]
 
-/-- The map `φ ⊗ id - id` is surjective on `W(k) ⊗[ℤ_[p]] T` whenever `k` is perfect and
-absolutely integrally closed. -/
+/-- The map $`\varphi \otimes id - id` is surjective on $`W(k) \otimes_{\mathbb{Z}_p} T` whenever
+{lean}`k` is perfect and absolutely integrally closed. -/
 theorem surjective_frobeniusTensor_sub_id [IsAbsolutelyIntegrallyClosed k]
     [Algebra ℤ_[p] (𝕎 k)] (T : Type*) [CommRing T] [Algebra ℤ_[p] T] :
     Function.Surjective fun z : 𝕎 k ⊗[ℤ_[p]] T ↦
@@ -218,9 +237,10 @@ theorem surjective_frobeniusTensor_sub_id [IsAbsolutelyIntegrallyClosed k]
   intro v; obtain ⟨x, hx⟩ := (frobeniusSubId p k).rTensor_surjective T hd v
   exact ⟨x, by simpa only [← rTensor_frobeniusSubId_apply] using hx⟩
 
-/-- If `k` is perfect and absolutely integrally closed, `T` is a finite projective `ℤ_[p]`-algebra,
-and `1 - a` is nilpotent modulo `p`, then `x ↦ (1 ⊗ a) * φ(x) - x` is surjective on
-`W(k) ⊗[ℤ_[p]] T`. -/
+/-- If {lean}`k` is perfect and absolutely integrally closed, {lean}`T` is a finite projective
+$`\mathbb{Z}_p`-algebra, and $`1 - a` is nilpotent modulo {lean}`p`, then
+$`x \mapsto (1 \otimes a) \cdot \varphi(x) - x` is surjective on $`W(k) \otimes_{\mathbb{Z}_p} T`.
+-/
 theorem surjective_mul_frobeniusTensor_sub_id [IsAbsolutelyIntegrallyClosed k]
     [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] [Module.Projective ℤ_[p] T]
@@ -273,9 +293,10 @@ theorem surjective_mul_frobeniusTensor_sub_id [IsAbsolutelyIntegrallyClosed k]
     exact ⟨x, (Submodule.Quotient.eq _).mpr (by simpa [sub_add_cancel_left] using neg_mem hw)⟩
   exact fun v ↦ let ⟨x, hx⟩ := hP_surj v; ⟨x, by simpa only [φ, α, ← hPz] using hx⟩
 
-/-- **Lang's equation in `W(k) ⊗[ℤ_[p]] T`.** If `k` is perfect and absolutely integrally closed,
-`T` is a finite projective `ℤ_[p]`-algebra, and `1 - a` is nilpotent modulo `p`, then there exists
-a unit `y ∈ (W(k) ⊗[ℤ_[p]] T)ˣ` such that `(1 ⊗ a) * φ(y) = y`. -/
+/-- *Lang's equation in $`W(k) \otimes_{\mathbb{Z}_p} T`.* If {lean}`k` is perfect and absolutely
+integrally closed, {lean}`T` is a finite projective $`\mathbb{Z}_p`-algebra, and $`1 - a` is
+nilpotent modulo {lean}`p`, then there exists a unit $`y \in (W(k) \otimes_{\mathbb{Z}_p} T)^\times`
+such that $`(1 \otimes a) \cdot \varphi(y) = y`. -/
 theorem exists_isUnit_mul_frobeniusTensor_eq [IsAbsolutelyIntegrallyClosed k]
     [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] [Module.Projective ℤ_[p] T]
@@ -292,12 +313,14 @@ theorem exists_isUnit_mul_frobeniusTensor_eq [IsAbsolutelyIntegrallyClosed k]
 
 end Perfect
 
-/-- **Existence of unramified periods (Lang's equation with group and Weil-pair actions).**
-Under the hypotheses of `exists_isUnit_mul_frobeniusTensor_eq` with `k` a domain, given a
-ring-endomorphism action of a monoid `G` on `k` and a residual map `π : k →+* k₀` to a ring of
-characteristic `p`, there is a unit `y ∈ (W(k) ⊗[ℤ_[p]] T)ˣ` such that `(1 ⊗ a) * φ(y) = y`,
-every `(n, g) ∈ ℕ × G` preserves the `T`-line `(1 ⊗ T) · y`, and every Weil pair `(g, n)` satisfies
-`φ^n (g • y) = y` and `g • y = (1 ⊗ a^n) * y`. -/
+/-- *Existence of unramified periods (Lang's equation with group and Weil-pair actions).* Under the
+hypotheses of {name}`exists_isUnit_mul_frobeniusTensor_eq` with {lean}`k` a domain, given a
+ring-endomorphism action of a monoid {lean}`G` on {lean}`k` and a residual map {lean}`π : k →+* k₀`
+to a ring of characteristic {lean}`p`, there is a unit
+$`y \in (W(k) \otimes_{\mathbb{Z}_p} T)^\times` such that $`(1 \otimes a) \cdot \varphi(y) = y`,
+every $`(n, g) \in \mathbb{N} \times G` preserves the {lean}`T`-line $`(1 \otimes T) \cdot y`, and
+every Weil pair $`(g, n)` satisfies $`\varphi^n (g \cdot y) = y` and
+$`g \cdot y = (1 \otimes a^n) \cdot y`. -/
 theorem exists_unramified_period [IsDomain k] [IsAbsolutelyIntegrallyClosed k]
     [Algebra ℤ_[p] (𝕎 k)]
     {T : Type*} [CommRing T] [Algebra ℤ_[p] T] [Module.Projective ℤ_[p] T]

@@ -8,61 +8,66 @@ module
 public import TauCeti.Order.PFilter.Generic
 public import TauCeti.SetTheory.Forcing.CodedPreorder.RegularCompletion
 public import TauCeti.SetTheory.Forcing.RegularCompletion.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filters generic over a ground
 
-Let `P` be a preorder of forcing conditions coded in a set `M` (smaller conditions are stronger).
-A filter `G` of conditions is *generic over the ground* `M` when it meets every dense set of
-conditions coded in `M`: it is generic, in the sense of `Order.PFilter.IsGeneric`, for the family
-`TauCeti.Forcing.CodedPreorder.codedDenseSets` of these tests. Genericity is defined without any
-countability assumption; countability of the ground enters only to construct generic filters.
+Let $`P` be a preorder of forcing conditions coded in a set $`M` (smaller conditions are stronger).
+A filter $`G` of conditions is _generic over the ground_ $`M` when it meets every dense set of
+conditions coded in $`M`: it is generic, in the sense of {name}`Order.PFilter.IsGeneric`, for the
+family {forward}`TauCeti.Forcing.CodedPreorder.codedDenseSets` of these tests. Genericity is defined
+without any countability assumption; countability of the ground enters only to construct generic
+filters.
 
-* **Existence.** When `M` is countable, there are only countably many coded tests, and the
+* *Existence.* When $`M` is countable, there are only countably many coded tests, and the
   Rasiowa–Sikorski lemma gives a filter generic over the ground through every condition. Neither
   transitivity nor any axiom of set theory is needed for this.
-* **Consequences of genericity.** When `M` is a transitive model of ZF, the tests are closed under
+* *Consequences of genericity.* When $`M` is a transitive model of ZF, the tests are closed under
   the constructions of the usual density arguments, so a filter generic over the ground also meets:
   every set coded in the ground and dense below one of its members; every coded predense set; and,
-  for every coded set `D`, either `D` itself or the set of conditions incompatible with every
-  member of `D`. Conversely, meeting the coded dense lower sets is enough for genericity. If every
+  for every coded set $`D`, either $`D` itself or the set of conditions incompatible with every
+  member of $`D`. Conversely, meeting the coded dense lower sets is enough for genericity. If every
   condition has two incompatible strengthenings, a filter generic over the ground is not coded in
   the ground: its complement would be a coded dense set.
-* **The generated ultrafilter.** A filter `G` generates the filter
-  `U_G = G.map regularCompletionMap` of the regular-open completion `RO(P)` along the canonical map
-  (`Order.PFilter.map`). For a filter generic over a transitive model of ZF, `U_G` decides every
-  element of the ground-internal completion `RO(P)^M`
-  (`TauCeti.Forcing.CodedPreorder.internalCompletion`), so the filter that `G` generates in
-  `RO(P)^M` is an ultrafilter. Moreover `U_G` contains the join of the regular cuts in a member of
-  the ground exactly when it contains one of them. On the whole external completion `RO(P)`, `U_G`
-  need not be an ultrafilter: only the elements coded in the ground are decided by coded tests.
+* *The generated ultrafilter.* A filter $`G` generates the filter
+  $`U_G = \operatorname{map}(\operatorname{regularCompletionMap}, G)` of the regular-open completion
+  $`\operatorname{RO}(P)` along the canonical map ({name}`Order.PFilter.map`). For a filter generic
+  over a transitive model of ZF, $`U_G` decides every element of the ground-internal completion
+  $`\operatorname{RO}(P)^M` ({name}`TauCeti.Forcing.CodedPreorder.internalCompletion`), so the
+  filter that $`G` generates in $`\operatorname{RO}(P)^M` is an ultrafilter. Moreover $`U_G`
+  contains the join of the regular cuts in a member of the ground exactly when it contains one of
+  them. On the whole external completion $`\operatorname{RO}(P)`, $`U_G` need not be an ultrafilter:
+  only the elements coded in the ground are decided by coded tests.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.codedDenseSets`: the dense sets of conditions coded in the
+* {forward}`TauCeti.Forcing.CodedPreorder.codedDenseSets`: the dense sets of conditions coded in the
   ground, the tests of genericity over the ground.
-* `TauCeti.Forcing.CodedPreorder.exists_mem_isGeneric_codedDenseSets`: over a countable ground,
-  every condition lies in a filter generic over the ground.
-* `TauCeti.Forcing.CodedPreorder.exists_mem_of_isGeneric_of_isCoinitialFor`: a filter generic over
-  the ground meets every coded set dense below one of its members.
-* `TauCeti.Forcing.CodedPreorder.exists_mem_of_isGeneric_of_predense`: it meets every coded
+* {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_isGeneric_codedDenseSets`: over a countable
+  ground, every condition lies in a filter generic over the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_of_isGeneric_of_isCoinitialFor`: a filter
+  generic over the ground meets every coded set dense below one of its members.
+* {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_of_isGeneric_of_predense`: it meets every coded
   predense set.
-* `TauCeti.Forcing.CodedPreorder.exists_mem_or_exists_mem_forall_not_compatible_of_isGeneric`: it
-  meets every coded set or contains a condition incompatible with all its members.
-* `TauCeti.Forcing.CodedPreorder.isGeneric_codedDenseSets_iff_forall_isLowerSet`: genericity over
-  the ground is meeting every coded dense lower set.
-* `TauCeti.Forcing.CodedPreorder.not_isCoded_of_isGeneric`: for atomless forcing, a filter generic
-  over the ground is not coded in the ground.
-* `TauCeti.Forcing.CodedPreorder.mem_or_compl_mem_map_of_mem_internalCompletion`,
-  `TauCeti.Forcing.CodedPreorder.isPrime_map_internalCompletionMap`: the generated
+* {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_or_exists_mem_forall_not_compatible_of_isGeneric`:
+  it meets every coded set or contains a condition incompatible with all its members.
+* {forward}`TauCeti.Forcing.CodedPreorder.isGeneric_codedDenseSets_iff_forall_isLowerSet`:
+  genericity over the ground is meeting every coded dense lower set.
+* {forward}`TauCeti.Forcing.CodedPreorder.not_isCoded_of_isGeneric`: for atomless forcing, a filter
+  generic over the ground is not coded in the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.mem_or_compl_mem_map_of_mem_internalCompletion`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isPrime_map_internalCompletionMap`: the generated
   filter decides the ground-internal completion, on which it is an ultrafilter.
-* `TauCeti.Forcing.CodedPreorder.sSup_decodeFamily_mem_map_iff`: the generated filter
+* {forward}`TauCeti.Forcing.CodedPreorder.sSup_decodeFamily_mem_map_iff`: the generated filter
   contains the join of a ground-coded family of regular cuts exactly when it contains a member of
   the family.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §2: generic filters over a countable transitive model, their existence (Lemma 2.3),
   the fact that for atomless forcing they are not in the ground (Lemma 2.4), and the density
   arguments for sets in the ground.
@@ -85,8 +90,9 @@ variable {M : ZFSet.{u}} {P : CodedPreorder M} {G : PFilter P.Cond} {D : Set P.C
 
 variable (P) in
 /-- The dense sets of conditions coded in the ground. They are the tests of genericity over the
-ground: a filter `G` of conditions is generic over the ground when
-`G.IsGeneric P.codedDenseSets`, that is, when it meets every dense set coded in the ground. -/
+ground: a filter $`G` of conditions is generic over the ground when it satisfies
+{name}`Order.PFilter.IsGeneric` for these sets, that is, when it meets every dense set coded in the
+ground. -/
 def codedDenseSets : Set (Set P.Cond) :=
   {D | P.IsCoded D ∧ IsCoinitial D}
 
@@ -100,9 +106,9 @@ theorem countable_codedDenseSets [Countable M] : P.codedDenseSets.Countable :=
   (Set.countable_range fun X : M ↦ P.decode X).mono fun _ hD ↦ isCoded_iff.1 hD.1
 
 variable (P) in
-/-- **Generic filters over a countable ground.** If the ground `M` is countable, every condition
-lies in a filter meeting every dense set of conditions coded in `M`. Neither transitivity of `M`
-nor any axiom of set theory in `M` is needed. -/
+/-- *Generic filters over a countable ground.* If the ground {lean}`M` is countable, every condition
+lies in a filter meeting every dense set of conditions coded in {lean}`M`. Neither transitivity of
+{lean}`M` nor any axiom of set theory in {lean}`M` is needed. -/
 theorem exists_mem_isGeneric_codedDenseSets [Countable M] (p : P.Cond) :
     ∃ G : PFilter P.Cond, p ∈ G ∧ G.IsGeneric P.codedDenseSets :=
   PFilter.exists_mem_isGeneric_of_isCoinitial (P.countable_codedDenseSets) (fun _ hD ↦ hD.2) p
@@ -115,7 +121,8 @@ variable (hM : M.IsTransitive) [M ⊨ Theory.zf]
 include hM
 
 /-- In a transitive model of ZF, a filter generic over the ground meets every set of conditions
-`D` coded in the ground, or contains a condition incompatible with every member of `D`. -/
+{lean}`D` coded in the ground, or contains a condition incompatible with every member of {lean}`D`.
+-/
 theorem exists_mem_or_exists_mem_forall_not_compatible_of_isGeneric
     (hG : G.IsGeneric P.codedDenseSets) (hD : P.IsCoded D) :
     (∃ q ∈ G, q ∈ D) ∨ ∃ q ∈ G, ∀ r ∈ D, ¬∃ s, s ≤ q ∧ s ≤ r := by
@@ -160,7 +167,7 @@ theorem isGeneric_codedDenseSets_iff_forall_isLowerSet :
   obtain ⟨q, hq, hqp⟩ := hDd p
   exact ⟨q, subset_lowerClosure hq, hqp⟩
 
-/-- **Generic filters are not in the ground.** If every condition has two incompatible
+/-- *Generic filters are not in the ground.* If every condition has two incompatible
 strengthenings, a filter generic over a transitive model of ZF is not coded in the ground: its
 complement would be a dense set coded in the ground, which the filter cannot meet. -/
 theorem not_isCoded_of_isGeneric (hG : G.IsGeneric P.codedDenseSets)
@@ -171,9 +178,9 @@ theorem not_isCoded_of_isGeneric (hG : G.IsGeneric P.codedDenseSets)
 
 /-! ### The ultrafilter generated on the ground-internal completion -/
 
-/-- In a transitive model of ZF, the filter of the regular-open completion `RO(P)` generated by a
-filter generic over the ground decides every element of the ground-internal completion: it
-contains the element or its complement. -/
+/-- In a transitive model of ZF, the filter of the regular-open completion $`\operatorname{RO}(P)`
+generated by a filter generic over the ground decides every element of the ground-internal
+completion: it contains the element or its complement. -/
 theorem mem_or_compl_mem_map_of_mem_internalCompletion
     (hG : G.IsGeneric P.codedDenseSets) {b : RegularCompletion P.Cond}
     (hb : b ∈ P.internalCompletion hM) :
@@ -191,9 +198,9 @@ theorem mem_or_compl_mem_map_of_mem_internalCompletion
   exact ((mem_internalCompletion hM).1 hb).union hM
     ((mem_internalCompletion hM).1 ((P.internalCompletion hM).compl_mem hb))
 
-/-- The filter that a filter `G` of conditions generates in the ground-internal completion consists
-of the elements whose image in the regular-open completion `RO(P)` lies in the filter that `G`
-generates there. -/
+/-- The filter that a filter {lean}`G` of conditions generates in the ground-internal completion
+consists of the elements whose image in the regular-open completion $`\operatorname{RO}(P)` lies in
+the filter that {lean}`G` generates there. -/
 theorem mem_map_internalCompletionMap {b : P.internalCompletion hM} :
     b ∈ G.map (P.internalCompletionMap hM) ↔
       (b : RegularCompletion P.Cond) ∈ G.map regularCompletionMap := by
@@ -212,9 +219,9 @@ theorem isPrime_map_internalCompletionMap (hG : G.IsGeneric P.codedDenseSets) :
   simpa only [mem_map_internalCompletionMap, BooleanSubalgebra.val_compl] using
     mem_or_compl_mem_map_of_mem_internalCompletion hM hG b.prop
 
-/-- In a transitive model of ZF, the filter of the regular-open completion `RO(P)` generated by a
-filter generic over the ground contains the join of the regular cuts in a member `F` of the ground
-exactly when it contains one of these regular cuts. -/
+/-- In a transitive model of ZF, the filter of the regular-open completion $`\operatorname{RO}(P)`
+generated by a filter generic over the ground contains the join of the regular cuts in a member
+{lean}`F` of the ground exactly when it contains one of these regular cuts. -/
 theorem sSup_decodeFamily_mem_map_iff (hG : G.IsGeneric P.codedDenseSets) (F : M) :
     sSup (P.decodeFamily F) ∈ G.map regularCompletionMap ↔
       ∃ b ∈ P.decodeFamily F, b ∈ G.map regularCompletionMap := by

@@ -8,54 +8,64 @@ module
 public import TauCeti.Topology.Algebra.Valued.NormedValued
 public import TauCeti.RingTheory.Valuation.NormNormalization
 public import TauCeti.RingTheory.Valuation.RealEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real additive valuation of a rank-one valuation
 
-A valuation `v : Valuation R Γ₀` of rank at most one (`Valuation.RankLeOne`) comes with a strictly
-monotone embedding `RankLeOne.hom' v` of its value group into `ℝ≥0`, and so with the real-valued
-function `Valuation.norm v x`, the image of `v x` under this embedding. This file attaches to it
-the real additive valuation
+A valuation $`v : \operatorname{Valuation}(R, \Gamma_0)` of rank at most one
+({name}`Valuation.RankLeOne`) comes with a strictly monotone embedding $`\operatorname{hom'}(v)` of
+its value group into $`\mathbb{R}\ge0`, and so with the real-valued function {name}`Valuation.norm`
+of $`v` at $`x`, the image of $`v(x)` under this embedding. This file attaches to it the real
+additive valuation
 
-  `Valuation.realAddVal v x = -Real.log (Valuation.norm v x)`, with `x ↦ ⊤` when `v x = 0`,
+  $`\operatorname{realAddVal}(v, x) = -\log(\operatorname{norm}(v, x))`, with $`x \mapsto \top` when
+  $`v(x) = 0`,
 
-which is the form in which valuations enter the Newton polygon and other additive constructions.
-It reverses the order of `v` (`Valuation.realAddVal_le_realAddVal_iff`), so its multiplicative
-form is equivalent to `v` (`Valuation.isEquiv_toValuation_realAddVal`), and it recovers the norm
-from its finite values: for `t : ℝ`, `realAddVal v x = t ↔ Valuation.norm v x = Real.exp (-t)`
-(`Valuation.realAddVal_eq_coe_iff`), while `realAddVal v x = ⊤` exactly when `v x = 0`
-(`Valuation.realAddVal_eq_top_iff`). On a normed ring whose norm is `Valuation.norm v` it is the
-base-`e` valuation `AddValuation.ofNorm` of the norm (`Valuation.realAddVal_eq_ofNorm`); this
-applies to the normed field `Valued.toNormedField` that a rank-one valued field carries
-(`Valued.realAddVal_eq_ofNorm`) and to the valuation `NormedField.valuation` of an ultrametric
-normed field (`NormedField.realAddVal_valuation`).
+which is the form in which valuations enter the Newton polygon and other additive constructions. It
+reverses the order of $`v` ({forward}`Valuation.realAddVal_le_realAddVal_iff`), so its
+multiplicative form is equivalent to $`v` ({forward}`Valuation.isEquiv_toValuation_realAddVal`), and
+it recovers the norm from its finite values: for $`t : \mathbb{R}`,
+$`\operatorname{realAddVal}(v, x) = t \iff \operatorname{norm}(v, x) = \exp(-t)`
+({forward}`Valuation.realAddVal_eq_coe_iff`), while $`\operatorname{realAddVal}(v, x) = \top`
+exactly when $`v(x) = 0` ({forward}`Valuation.realAddVal_eq_top_iff`). On a normed ring whose norm
+is {name}`Valuation.norm` of $`v` it is the base-$`e` valuation {name}`AddValuation.ofNorm` of the
+norm ({forward}`Valuation.realAddVal_eq_ofNorm`); this applies to the normed field
+{name}`Valued.toNormedField` that a rank-one valued field carries
+({forward}`Valued.realAddVal_eq_ofNorm`) and to the valuation {name}`NormedField.valuation` of an
+ultrametric normed field ({forward}`NormedField.realAddVal_valuation`).
 
-The embedding into `ℝ≥0` is part of the rank-one structure, and it fixes the scale of
-`Valuation.realAddVal`: the real additive valuations inducing the same order as `v` are exactly the
-positive real multiples of `Valuation.realAddVal v`
-(`Valuation.isEquiv_toValuation_iff_exists_map_mul_realAddVal_eq`).
+The embedding into $`\mathbb{R}\ge0` is part of the rank-one structure, and it fixes the scale of
+{forward}`Valuation.realAddVal`: the real additive valuations inducing the same order as $`v` are
+exactly the positive real multiples of $`\operatorname{realAddVal}(v)`
+({forward}`Valuation.isEquiv_toValuation_iff_exists_map_mul_realAddVal_eq`).
 
 ## Main definitions
 
-* `Valuation.realAddVal`: the real additive valuation `-log (Valuation.norm v x)` of a valuation
-  of rank at most one.
+* {forward}`Valuation.realAddVal`: the real additive valuation $`-\log(\operatorname{norm}(v, x))`
+  of a valuation of rank at most one.
 
 ## Main results
 
-* `Valuation.realAddVal_eq_top_iff`, `Valuation.realAddVal_of_ne_zero` and
-  `Valuation.untop₀_realAddVal`: the values of `Valuation.realAddVal`.
-* `Valuation.realAddVal_eq_coe_iff`: norm recovery from finite values, `realAddVal v x = t ↔
-  v.norm x = exp (-t)` for `t : ℝ`.
-* `Valuation.realAddVal_le_realAddVal_iff` and `Valuation.isEquiv_toValuation_realAddVal`:
-  `Valuation.realAddVal v` induces the order of `v`.
-* `Valuation.realAddVal_eq_ofNorm`, `Valued.realAddVal_eq_ofNorm` and
-  `NormedField.realAddVal_valuation`: comparison with `AddValuation.ofNorm (Real.exp 1)`.
-* `Valuation.isEquiv_toValuation_iff_exists_map_mul_realAddVal_eq`: the real additive
-  valuations equivalent to `v` are the positive multiples of `Valuation.realAddVal v`.
+* {forward}`Valuation.realAddVal_eq_top_iff`, {forward}`Valuation.realAddVal_of_ne_zero` and
+  {forward}`Valuation.untop₀_realAddVal`: the values of {forward}`Valuation.realAddVal`.
+* {forward}`Valuation.realAddVal_eq_coe_iff`: norm recovery from finite values,
+  $`\operatorname{realAddVal}(v, x) = t \iff \operatorname{norm}(v, x) = \exp(-t)` for
+  $`t : \mathbb{R}`.
+* {forward}`Valuation.realAddVal_le_realAddVal_iff` and
+  {forward}`Valuation.isEquiv_toValuation_realAddVal`: {forward}`Valuation.realAddVal` of $`v`
+  induces the order of $`v`.
+* {forward}`Valuation.realAddVal_eq_ofNorm`, {forward}`Valued.realAddVal_eq_ofNorm` and
+  {forward}`NormedField.realAddVal_valuation`: comparison with {name}`AddValuation.ofNorm` applied
+  to {lean}`Real.exp 1`.
+* {forward}`Valuation.isEquiv_toValuation_iff_exists_map_mul_realAddVal_eq`: the real additive
+  valuations equivalent to $`v` are the positive multiples of $`\operatorname{realAddVal}(v)`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §§3–4.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §§3–4.
 -/
 
 public section
@@ -71,8 +81,8 @@ section RankLeOne
 variable (v : Valuation R Γ₀) [RankLeOne v]
 
 open scoped Classical in
-/-- The function `x ↦ -log (v.norm x)`, with `⊤` where `v` vanishes, underlying
-`Valuation.realAddVal`. -/
+/-- The function $`x \mapsto -\log(\operatorname{norm}(v, x))`, with $`\top` where {lean}`v`
+vanishes, underlying {forward}`Valuation.realAddVal`. -/
 private noncomputable def negLogNorm (x : R) : WithTop ℝ :=
   if v x = 0 then ⊤ else ((-Real.log (v.norm x) : ℝ) : WithTop ℝ)
 
@@ -105,9 +115,10 @@ private theorem negLogNorm_mul (x y : R) :
     Real.log_mul ((v.norm_pos_iff).2 hx).ne' ((v.norm_pos_iff).2 hy).ne', neg_add,
     WithTop.coe_add]
 
-/-- The **real additive valuation** of a valuation `v` of rank at most one: it sends `x` to
-`-Real.log (v.norm x)`, the negated natural logarithm of the image of `v x` under the embedding
-`RankLeOne.hom' v` of the value group into `ℝ≥0`, and sends the elements with `v x = 0` to `⊤`. -/
+/-- The *real additive valuation* of a valuation {lean}`v` of rank at most one: it sends $`x` to
+$`-\log(\operatorname{norm}(v, x))`, the negated natural logarithm of the image of $`v(x)` under the
+embedding {lean}`RankLeOne.hom' v` of the value group into $`\mathbb{R}\ge0`, and sends the elements
+with $`v(x) = 0` to $`\top`. -/
 noncomputable def realAddVal : AddValuation R (WithTop ℝ) :=
   AddValuation.of (negLogNorm v) (negLogNorm_of_eq_zero v v.map_zero)
     (by rw [negLogNorm_of_ne_zero v (by simp), norm_one, Real.log_one, neg_zero,
@@ -117,7 +128,7 @@ noncomputable def realAddVal : AddValuation R (WithTop ℝ) :=
       (fun h ↦ min_le_of_right_le (negLogNorm_antitone v h)))
     (negLogNorm_mul v)
 
-/-- `Valuation.realAddVal` is `⊤` exactly where the valuation vanishes. -/
+/-- {name}`Valuation.realAddVal` is $`\top` exactly where the valuation vanishes. -/
 @[simp]
 theorem realAddVal_eq_top_iff {x : R} : v.realAddVal x = ⊤ ↔ v x = 0 := by
   by_cases hx : v x = 0
@@ -125,13 +136,14 @@ theorem realAddVal_eq_top_iff {x : R} : v.realAddVal x = ⊤ ↔ v x = 0 := by
   · simp only [realAddVal, AddValuation.of_apply, negLogNorm_of_ne_zero v hx, hx,
       WithTop.coe_ne_top]
 
-/-- Where the valuation does not vanish, `Valuation.realAddVal` is `-Real.log (v.norm x)`. -/
+/-- Where the valuation does not vanish, {name}`Valuation.realAddVal` is
+{lean}`-Real.log (v.norm x)`. -/
 theorem realAddVal_of_ne_zero {x : R} (hx : v x ≠ 0) :
     v.realAddVal x = ((-Real.log (v.norm x) : ℝ) : WithTop ℝ) :=
   negLogNorm_of_ne_zero v hx
 
-/-- `WithTop.untop₀` of `Valuation.realAddVal` is `-Real.log (v.norm x)` for every `x`, including
-the elements where `v` vanishes and both sides are zero. -/
+/-- {name}`WithTop.untop₀` of {name}`Valuation.realAddVal` is {lean}`-Real.log (v.norm x)` for every
+{lean}`x`, including the elements where {lean}`v` vanishes and both sides are zero. -/
 @[simp]
 theorem untop₀_realAddVal (x : R) : (v.realAddVal x).untop₀ = -Real.log (v.norm x) := by
   by_cases hx : v x = 0
@@ -139,8 +151,8 @@ theorem untop₀_realAddVal (x : R) : (v.realAddVal x).untop₀ = -Real.log (v.n
       WithTop.untop₀_top]
   · rw [v.realAddVal_of_ne_zero hx, WithTop.untop₀_coe]
 
-/-- **Norm recovery**: `Valuation.realAddVal v x` is the finite value `t` exactly when
-`v.norm x = Real.exp (-t)`. -/
+/-- *Norm recovery*: {lean}`Valuation.realAddVal v x` is the finite value {lean}`t` exactly when
+{lean}`v.norm x = Real.exp (-t)`. -/
 theorem realAddVal_eq_coe_iff {x : R} {t : ℝ} :
     v.realAddVal x = t ↔ v.norm x = Real.exp (-t) := by
   by_cases hx : v x = 0
@@ -153,7 +165,7 @@ theorem realAddVal_eq_coe_iff {x : R} {t : ℝ} :
   · intro h
     rw [h, Real.log_exp]
 
-/-- `Valuation.realAddVal v` reverses the order of `v`. -/
+/-- {lean}`Valuation.realAddVal v` reverses the order of {lean}`v`. -/
 @[simp]
 theorem realAddVal_le_realAddVal_iff {x y : R} :
     v.realAddVal x ≤ v.realAddVal y ↔ v y ≤ v x := by
@@ -169,13 +181,14 @@ theorem realAddVal_le_realAddVal_iff {x y : R} :
     v.norm_le_norm_iff] at h
   exact hlt.not_ge h
 
-/-- The multiplicative form of `Valuation.realAddVal v` is equivalent to `v`. -/
+/-- The multiplicative form of {lean}`Valuation.realAddVal v` is equivalent to {lean}`v`. -/
 theorem isEquiv_toValuation_realAddVal :
     (AddValuation.toValuation v.realAddVal).IsEquiv v := fun x y ↦ by
   rw [AddValuation.toValuation_le_toValuation_iff, realAddVal_le_realAddVal_iff]
 
-/-- **Class and scale for rank-one valuations.** The real additive valuations whose multiplicative
-forms are equivalent to `v` are exactly the positive real multiples of `Valuation.realAddVal v`. -/
+/-- *Class and scale for rank-one valuations.* The real additive valuations whose multiplicative
+forms are equivalent to {lean}`v` are exactly the positive real multiples of
+{lean}`Valuation.realAddVal v`. -/
 theorem isEquiv_toValuation_iff_exists_map_mul_realAddVal_eq (w : AddValuation R (WithTop ℝ)) :
     (AddValuation.toValuation w).IsEquiv v ↔
       ∃ c : ℝ, 0 < c ∧ ∀ x, WithTop.map (c * ·) (v.realAddVal x) = w x := by
@@ -190,9 +203,9 @@ section Norm
 
 variable {S : Type*} [SeminormedRing S] [IsUltrametricDist S] [NormMulClass S] [NormOneClass S]
 
-/-- If a valuation `v` of rank at most one on a normed ring has `Valuation.norm v` as its norm, then
-`Valuation.realAddVal v` is the base-`e` valuation `AddValuation.ofNorm (Real.exp 1)` of the
-norm. -/
+/-- If a valuation {lean}`v` of rank at most one on a normed ring has {lean}`Valuation.norm v` as
+its norm, then {lean}`Valuation.realAddVal v` is the base-$`e` valuation
+{name}`AddValuation.ofNorm` applied to {lean}`Real.exp 1` of the norm. -/
 theorem realAddVal_eq_ofNorm (v : Valuation S Γ₀) [RankLeOne v] (hv : ∀ x, v.norm x = ‖x‖) :
     v.realAddVal = AddValuation.ofNorm (Real.exp 1) (Real.one_lt_exp_iff.2 one_pos) := by
   ext x
@@ -211,9 +224,9 @@ namespace Valued
 
 open scoped Valued
 
-/-- On a field with a rank-one valuation, the real additive valuation `Valuation.realAddVal` of the
-valuation is `-Real.log ‖x‖` for the norm `Valued.toNormedField` that the rank-one structure
-defines. -/
+/-- On a field with a rank-one valuation, the real additive valuation {name}`Valuation.realAddVal`
+of the valuation is $`-\log \lVert x \rVert` for the norm {name}`Valued.toNormedField` that the
+rank-one structure defines. -/
 theorem realAddVal_eq_ofNorm {L Γ₀ : Type*} [Field L] [LinearOrderedCommGroupWithZero Γ₀]
     [Valued L Γ₀] [Valuation.RankOne (Valued.v : Valuation L Γ₀)] :
     (Valued.v : Valuation L Γ₀).realAddVal =
@@ -226,8 +239,8 @@ end Valued
 namespace NormedField
 
 /-- On an ultrametric normed field, the real additive valuation of the valuation
-`NormedField.valuation` is the base-`e` valuation `AddValuation.ofNorm (Real.exp 1)` of the
-norm. -/
+{name}`NormedField.valuation` is the base-$`e` valuation {name}`AddValuation.ofNorm` applied to
+{lean}`Real.exp 1` of the norm. -/
 theorem realAddVal_valuation {K : Type*} [NormedField K] [IsUltrametricDist K] :
     (valuation : Valuation K ℝ≥0).realAddVal =
       AddValuation.ofNorm (Real.exp 1) (Real.one_lt_exp_iff.2 one_pos) :=

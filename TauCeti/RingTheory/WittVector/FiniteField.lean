@@ -22,65 +22,83 @@ import TauCeti.RingTheory.Perfect.Basic
 import TauCeti.RingTheory.WittVector.Quotient
 import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
 import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt vectors of a finite field
 
-Let `k` be a finite perfect ring of characteristic `p`, for instance a finite field `𝔽_q`. Then
-`𝕎 k` is a free `ℤ_p`-module of finite rank, and `p ^ rank = #k`; for `k = 𝔽_{p^a}` the rank is
-`a`. The proof only uses that `𝕎 k` is `p`-adically separated and `p`-torsion-free
-(`TauCeti.WittVector.instIsTorsionFreePadicInt`) with `𝕎 k ⧸ p ≃ k`
-(`WittVector.quotSMulTopPEquiv`): complete Nakayama
-(`Module.Finite.of_finite_quotient_smul_top`) gives finiteness, `ℤ_p` is a principal ideal domain,
-and the rank is read off from the reduction modulo `p`
-(`TauCeti.natCard_quotient_padicInt_smul_top`).
+Let $`k` be a finite perfect ring of characteristic $`p`, for instance a finite field
+$`\mathbb{F}_q`. Then $`\mathbb{W} k` is a free $`\mathbb{Z}_p`-module of finite rank, and
+$`p^{\operatorname{rank}} = \#k`; for $`k = \mathbb{F}_{p^a}` the rank is $`a`. The proof only uses
+that $`\mathbb{W} k` is $`p`-adically separated and $`p`-torsion-free
+({name}`TauCeti.WittVector.instIsTorsionFreePadicInt`) with $`\mathbb{W} k / p \simeq k`
+({name}`WittVector.quotSMulTopPEquiv`): complete Nakayama
+({name}`Module.Finite.of_finite_quotient_smul_top`) gives finiteness, $`\mathbb{Z}_p` is a principal
+ideal domain, and the rank is read off from the reduction modulo $`p`
+({name}`TauCeti.natCard_quotient_padicInt_smul_top`).
 
-The `ℤ_p`-module structure is that of an arbitrary `ℤ_[p]`-algebra structure on `𝕎 k`, given as
-an instance argument (as Mathlib states results about finite fields for an arbitrary
-`Algebra (ZMod p) K`); no instance is declared here. The canonical one is
-`(TauCeti.WittVector.padicIntHom p k).toAlgebra`.
+The $`\mathbb{Z}_p`-module structure is that of an arbitrary $`\mathbb{Z}_p`-algebra structure on
+$`\mathbb{W} k`, given as an instance argument (as Mathlib states results about finite fields for an
+arbitrary {name}`Algebra` structure on $`K` over {name}`ZMod` $`p`); no instance is declared here.
+The canonical one is {name}`RingHom.toAlgebra` of {name}`TauCeti.WittVector.padicIntHom` $`p` $`k`.
 
-For a finite field `k` with `q` elements, the Teichmüller representatives of the nonzero elements
-of `k` are exactly the roots of `y ^ (q - 1) = 1`, under any ring homomorphism `φ` from `𝕎 k` to
-a domain, for instance an embedding of `W(𝔽_q)` into an algebraic closure of `ℚ_p`: the map
-`x ↦ φ [x]` is injective on `k` (`RingHom.injective_comp_teichmuller`), its values on `kˣ` are
-roots, and there are at most `q - 1` roots.
+For a finite field $`k` with $`q` elements, the Teichmüller representatives of the nonzero elements
+of $`k` are exactly the roots of $`y^{q - 1} = 1`, under any ring homomorphism $`\varphi` from
+$`\mathbb{W} k` to a domain, for instance an embedding of $`W(\mathbb{F}_q)` into an algebraic
+closure of $`\mathbb{Q}_p`: the map $`x \mapsto \varphi [x]` is injective on $`k`
+({name}`RingHom.injective_comp_teichmuller`), its values on $`k^x` are roots, and there are at most
+$`q - 1` roots.
 
 ## Main results
 
-* `TauCeti.WittVector.instFinitePadicInt`: for finite `k`, `𝕎 k` is a finite `ℤ_p`-module, hence
-  free by Mathlib's instance `Module.free_of_finite_type_torsion_free'`.
-* `TauCeti.WittVector.natCard_eq_pow_finrank_padicInt`: `#k = p ^ rank_{ℤ_p} 𝕎 k`.
-* `TauCeti.WittVector.finrank_padicInt_eq_of_natCard_eq`: if `#k = p ^ a`, the rank is `a`.
-* `RingHom.exists_lift_of_comp_padicIntHom`: any ring map `χ : 𝕎 k →+* L` into a domain
-  such that `ι.comp ψ = χ.comp (padicIntHom p k)` for a supplied `ψ : ℤ_[p] →+* K` (with `K`
-  algebraically closed and `ι : K →+* L`) takes values in `ι.range`.
-* `RingHom.pow_natCard_sub_one_eq_one_iff_exists_teichmuller`: for a finite field `k` and a ring
-  homomorphism `φ` from `𝕎 k` to a domain, `y ^ (#k - 1) = 1` if and only if `y` is `φ [x]` for a
-  unit `x` of `k`.
-* `RingHom.fixes_roots_iff_map_map_eq`: for a finite field `k`, a ring homomorphism
-  `s : k →+* S`, a ring homomorphism `φ : 𝕎 k →+* R` into a domain, and compatible endomorphisms
-  `τ : S →+* S` and `g : R →+* R`, `g` fixes `(#k - 1)`-th roots of unity in `R` if and only if
-  `WittVector.map τ` fixes `WittVector.map s (𝕎 k)` pointwise.
-* `RingHom.eq_id_iff_forall_pow_natCard_sub_one_eq_one_imp_apply_eq_self`,
-  `RingHom.forall_smul_eq_self_iff_forall_pow_natCard_sub_one_eq_one_imp_smul_eq_self`:
-  root-of-unity rigidity for endomorphisms and monoid actions on `𝕎 k`.
-* `WittVector.isUnit_natCard_units`, `WittVector.isUnit_card_units`: for a finite field `k` of
-  characteristic `p`, `#kˣ` is a unit of `𝕎 k`.
+* {forward}`TauCeti.WittVector.instFinitePadicInt`: for finite $`k`, $`\mathbb{W} k` is a finite
+  $`\mathbb{Z}_p`-module, hence free by Mathlib's instance
+  {name}`Module.free_of_finite_type_torsion_free'`.
+* {forward}`TauCeti.WittVector.natCard_eq_pow_finrank_padicInt`:
+  $`\#k = p^{\operatorname{rank}_{\mathbb{Z}_p} \mathbb{W} k}`.
+* {forward}`TauCeti.WittVector.finrank_padicInt_eq_of_natCard_eq`: if $`\#k = p^a`, the rank is
+  $`a`.
+* {forward}`RingHom.exists_lift_of_comp_padicIntHom`: any ring map $`\chi`, a ring homomorphism from
+  $`\mathbb{W} k` to $`L`, into a domain such that
+  $`\iota \circ \psi = \chi \circ \operatorname{padicIntHom}(p, k)` for a supplied ring homomorphism
+  $`\psi` from $`\mathbb{Z}_p` to $`K` (with $`K` algebraically closed and $`\iota` a ring
+  homomorphism from $`K` to $`L`) takes values in the range of $`\iota`.
+* {forward}`RingHom.pow_natCard_sub_one_eq_one_iff_exists_teichmuller`: for a finite field $`k` and
+  a ring homomorphism $`\varphi` from $`\mathbb{W} k` to a domain, $`y^{\#k - 1} = 1` if and only if
+  $`y` is $`\varphi [x]` for a unit $`x` of $`k`.
+* {forward}`RingHom.fixes_roots_iff_map_map_eq`: for a finite field $`k`, a ring homomorphism $`s`
+  from $`k` to $`S`, a ring homomorphism $`\varphi` from $`\mathbb{W} k` to $`R` into a domain, and
+  compatible endomorphisms $`\tau` of $`S` and $`g` of $`R`, $`g` fixes $`(\#k - 1)`-th roots of
+  unity in $`R` if and only if {name}`WittVector.map` $`\tau` fixes the image of $`\mathbb{W} k`
+  under {name}`WittVector.map` $`s` pointwise.
+* {forward}`RingHom.eq_id_iff_forall_pow_natCard_sub_one_eq_one_imp_apply_eq_self`,
+  {forward}`RingHom.forall_smul_eq_self_iff_forall_pow_natCard_sub_one_eq_one_imp_smul_eq_self`:
+  root-of-unity rigidity for endomorphisms and monoid actions on $`\mathbb{W} k`.
+* {forward}`WittVector.isUnit_natCard_units`, {forward}`WittVector.isUnit_card_units`: for a finite
+  field $`k` of characteristic $`p`, $`\#k^\times` is a unit of $`\mathbb{W} k`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979, Chapter II, §§4–6.
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer, 1979, Chapter II, §§4–6.
 * From https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC):
-  `grh/src/Lib/PadicHodge/Kisin/Modules.lean` (`New.Lift.KummerChart.JumpLattice.finrank_wittFq`)
-  and `grh/src/Lib/PadicHodge/Kisin/KummerChartExistence.lean`
-  (`New.Lift.exists_flatFq_teichmuller_eq`, `New.Lift.wittToQpBar`,
-  `New.Lift.smul_algebraMap_wittFq_eq_iff`, and `New.Lift.fixes_roots_iff_fixesLambda`).
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+  PBC): [grh/src/Lib/PadicHodge/Kisin/Modules.lean][Modules] (the source's rank lemma for Witt
+  vectors of a finite field) and
+  [grh/src/Lib/PadicHodge/Kisin/KummerChartExistence.lean][KummerChartExistence] (the source's
+  Teichmüller lemma for flat lifts, the source's map from Witt vectors to
+  $`\overline{\mathbb{Q}}_p`, the source's lemma on fixed points of algebra maps on Witt vectors,
+  and the source's lemma on fixing roots of unity).
 
-The analogous description of the Teichmüller lift of a local field, as the `q`-th-power-fixed
-lift of the residue field, is `TauCeti.eq_teichmullerLift_iff`
-(`TauCeti.NumberTheory.LocalField.Teichmuller`).
+The analogous description of the Teichmüller lift of a local field, as the $`q`-th-power-fixed lift
+of the residue field, is
+{name (scope := "TauCeti.NumberTheory.LocalField.Teichmuller")}`TauCeti.eq_teichmullerLift_iff`
+({module -checked}`TauCeti.NumberTheory.LocalField.Teichmuller`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Modules]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Modules.lean
+[KummerChartExistence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/KummerChartExistence.lean
 -/
 
 public section
@@ -101,8 +119,9 @@ variable (k : Type*) [CommRing k] [CharP k p] [PerfectRing k p]
 
 variable [Finite k]
 
-/-- **The Witt vectors of a finite perfect ring are a finite `ℤ_p`-module**, by complete Nakayama:
-`𝕎 k` is `p`-adically separated and its reduction modulo `p` is `k`, which is finite. -/
+/-- *The Witt vectors of a finite perfect ring are a finite $`\mathbb{Z}_p`-module*, by complete
+Nakayama: $`\mathbb{W} k` is {lean}`p`-adically separated and its reduction modulo {lean}`p` is
+{lean}`k`, which is finite. -/
 instance instFinitePadicInt : Module.Finite ℤ_[p] (𝕎 k) := by
   -- `p`-adic separatedness over `ℤ_p` is that over `𝕎 k`, as `(p)` extends to `(p)`
   have : IsHausdorff (Ideal.span {(p : ℤ_[p])}) (𝕎 k) := by
@@ -117,16 +136,17 @@ instance instFinitePadicInt : Module.Finite ℤ_[p] (𝕎 k) := by
     infer_instance
   exact .of_finite_quotient_smul_top (Ideal.span {(p : ℤ_[p])}) (𝕎 k)
 
-/-- **The rank of `𝕎 k` over `ℤ_p`**: a finite perfect ring `k` of characteristic `p` has
-`p ^ r` elements, where `r` is the rank of the free `ℤ_p`-module `𝕎 k`. -/
+/-- *The rank of $`\mathbb{W} k` over $`\mathbb{Z}_p`*: a finite perfect ring {lean}`k` of
+characteristic {lean}`p` has $`p^r` elements, where $`r` is the rank of the free
+$`\mathbb{Z}_p`-module $`\mathbb{W} k`. -/
 theorem natCard_eq_pow_finrank_padicInt : Nat.card k = p ^ finrank ℤ_[p] (𝕎 k) := by
   -- `k` is reduced, so `𝕎 k` is torsion-free, hence free, over `ℤ_p`
   have := isReduced_of_perfectRing k p
   rw [← Nat.card_congr (quotSMulTopPEquiv p k ℤ_[p]).toEquiv, natCard_quotient_padicInt_smul_top]
 
 omit [Finite k] in
-/-- **`W(𝔽_{p^a})` is free of rank `a` over `ℤ_p`**: if `k` has `p ^ a` elements, the rank of
-`𝕎 k` over `ℤ_p` is `a`. -/
+/-- *$`W(\mathbb{F}_{p^a})` is free of rank {lean}`a` over $`\mathbb{Z}_p`*: if {lean}`k` has $`p^a`
+elements, the rank of $`\mathbb{W} k` over $`\mathbb{Z}_p` is {lean}`a`. -/
 theorem finrank_padicInt_eq_of_natCard_eq {a : ℕ} (h : Nat.card k = p ^ a) :
     finrank ℤ_[p] (𝕎 k) = a := by
   -- `k` is finite, as `p ^ a ≠ 0`
@@ -142,9 +162,11 @@ namespace RingHom
 
 open WittVector
 
-/-- Every element of `𝕎 k` (for a finite perfect ring `k` of characteristic `p`) maps under
-`χ : 𝕎 k →+* L` into the image of `ι : K →+* L` when `K` is algebraically closed, `L` is a domain,
-and `ι.comp ψ = χ.comp (TauCeti.WittVector.padicIntHom p k)` for a supplied `ψ : ℤ_[p] →+* K`. -/
+/-- Every element of $`\mathbb{W} k` (for a finite perfect ring {lean}`k` of characteristic
+{lean}`p`) maps under $`\chi`, a ring homomorphism from $`\mathbb{W} k` to $`L`, into the image of
+{lean}`ι : K →+* L` when {lean}`K` is algebraically closed, {lean}`L` is a domain, and
+{lean}`ι.comp ψ = χ.comp (TauCeti.WittVector.padicIntHom p k)` for a supplied
+{lean}`ψ : ℤ_[p] →+* K`. -/
 theorem exists_lift_of_comp_padicIntHom {p : ℕ} [Fact p.Prime] {k K L : Type*} [CommRing k]
     [_root_.Finite k] [CharP k p] [PerfectRing k p] [Field K] [IsAlgClosed K] [CommRing L]
     [IsDomain L] (ι : K →+* L) (χ : WittVector p k →+* L) (ψ : ℤ_[p] →+* K)
@@ -158,10 +180,11 @@ theorem exists_lift_of_comp_padicIntHom {p : ℕ} [Fact p.Prime] {k K L : Type*}
   exact (TauCeti.isIntegrallyClosedIn_of_isAlgClosed (k := K) (A := L)).algebraMap_eq_of_integral
     hint
 
-/-- **Roots of `y ^ (q - 1) = 1` are Teichmüller representatives.** Let `k` be a finite field with
-`q` elements and `φ` a ring homomorphism from `𝕎 k` to a domain `K`, for instance an embedding of
-`W(𝔽_q)` into an algebraic closure of `ℚ_p`. Then `y ∈ K` satisfies `y ^ (q - 1) = 1` exactly
-when `y = φ [x]` for a unit `x` of `k`. -/
+/-- *Roots of $`y^{q - 1} = 1` are Teichmüller representatives.* Let {lean}`k` be a finite field
+with $`q` elements and {lean}`φ` a ring homomorphism from $`\mathbb{W} k` to a domain {lean}`K`, for
+instance an embedding of $`W(\mathbb{F}_q)` into an algebraic closure of $`\mathbb{Q}_p`. Then
+$`y \in K` satisfies $`y^{q - 1} = 1` exactly when $`y = \varphi [x]` for a unit $`x` of {lean}`k`.
+-/
 theorem pow_natCard_sub_one_eq_one_iff_exists_teichmuller {p : ℕ} [Fact p.Prime] {k : Type*}
     [Field k] [CharP k p] {K : Type*} [_root_.Finite k] [CommRing K]
     [IsDomain K] (φ : WittVector p k →+* K) (y : K) :
@@ -169,11 +192,13 @@ theorem pow_natCard_sub_one_eq_one_iff_exists_teichmuller {p : ℕ} [Fact p.Prim
   (φ.toMonoidHom.comp (teichmuller p)).pow_natCard_sub_one_eq_one_iff_exists
     φ.injective_comp_teichmuller y
 
-/-- **Fixing `𝕎 k` pointwise vs. fixing `(#k - 1)`-th roots of unity.** For a finite field `k`,
-a ring homomorphism `s : k →+* S`, a ring homomorphism `φ : 𝕎 k →+* R` into a domain, and
-endomorphisms `τ : S →+* S` and `g : R →+* R` such that `WittVector.map τ` fixes
-`WittVector.map s c` iff `g` fixes `φ c`, `g` fixes all `(#k - 1)`-th roots of unity in `R` iff
-`WittVector.map τ` fixes `WittVector.map s c` for every `c : 𝕎 k`. -/
+/-- *Fixing $`\mathbb{W} k` pointwise vs. fixing $`(\#k - 1)`-th roots of unity.* For a finite field
+{lean}`k`, a ring homomorphism {lean}`s : k →+* S`, a ring homomorphism $`\varphi` from
+$`\mathbb{W} k` to $`R` into a domain, and endomorphisms {lean}`τ : S →+* S` and {lean}`g : R →+* R`
+such that {lean}`WittVector.map (p := p) τ` fixes {name}`WittVector.map` $`s` applied to $`c` iff
+{lean}`g` fixes $`\varphi c`, {lean}`g` fixes all $`(\#k - 1)`-th roots of unity in {lean}`R` iff
+{lean}`WittVector.map (p := p) τ` fixes {name}`WittVector.map` $`s` applied to $`c` for every
+$`c : \mathbb{W} k`. -/
 theorem fixes_roots_iff_map_map_eq {p : ℕ} [Fact p.Prime] {k S R : Type*} [Field k]
     [_root_.Finite k] [CommRing S] [CommRing R] [IsDomain R] (s : k →+* S) (τ : S →+* S)
     (φ : WittVector p k →+* R) (g : R →+* R)
@@ -205,10 +230,11 @@ theorem fixes_roots_iff_map_map_eq {p : ℕ} [Fact p.Prime] {k S R : Type*} [Fie
         ((φ.comp ψ).toMonoidHom.pow_natCard_sub_one_eq_one_iff_exists (φ.comp ψ).injective ζ).mp hζ
       exact (hcomm (ψ (x : k))).mp (hfix _)
 
-/-- **Root-of-unity rigidity for endomorphisms of `𝕎 k`.** If `φ : 𝕎 k →+* K` is any ring
-homomorphism from `𝕎 k` (`k` a finite field of characteristic `p`) to a domain `K` intertwining
-`ψ : 𝕎 k →+* 𝕎 k` with `σ : K →+* K` (`σ ∘ φ = φ ∘ ψ`), then `ψ = id` iff `σ` fixes every
-`(#k - 1)`-th root of unity in `K`. -/
+/-- *Root-of-unity rigidity for endomorphisms of $`\mathbb{W} k`.* If the ring homomorphism
+$`\varphi` from $`\mathbb{W} k` to $`K` is any ring homomorphism from $`\mathbb{W} k` ({lean}`k` a
+finite field of characteristic {lean}`p`) to a domain {lean}`K` intertwining the ring endomorphism
+$`\psi` of $`\mathbb{W} k` with {lean}`σ : K →+* K` ($`\sigma \circ \varphi = \varphi \circ \psi`),
+then $`\psi = id` iff {lean}`σ` fixes every $`(\#k - 1)`-th root of unity in {lean}`K`. -/
 theorem eq_id_iff_forall_pow_natCard_sub_one_eq_one_imp_apply_eq_self {p : ℕ} [Fact p.Prime]
     {k K : Type*} [Field k] [CharP k p] [_root_.Finite k] [CommRing K] [IsDomain K]
     (φ : WittVector p k →+* K)
@@ -235,9 +261,11 @@ theorem eq_id_iff_forall_pow_natCard_sub_one_eq_one_imp_apply_eq_self {p : ℕ} 
           hfix _ ((φ.pow_natCard_sub_one_eq_one_iff_exists_teichmuller _).mpr ⟨u, rfl⟩)]
       simpa [u, φ.injective_comp_teichmuller hφ_eq] using hv.symm
 
-/-- **Root-of-unity rigidity for `MulSemiringAction` on `𝕎 k`.** If a monoid `M` acts on `𝕎 k`
-and on a domain `K` compatibly with `φ : 𝕎 k →+* K`, then `g : M` fixes `𝕎 k` pointwise iff `g`
-fixes every `(#k - 1)`-th root of unity in `K`. -/
+/-- *Root-of-unity rigidity for {name}`MulSemiringAction` on $`\mathbb{W} k`.* If a monoid {lean}`M`
+acts on $`\mathbb{W} k` and on a domain {lean}`K` compatibly with the ring homomorphism $`\varphi`
+from $`\mathbb{W} k` to $`K`, then $`g : M` fixes $`\mathbb{W} k` pointwise iff {lean}`g` fixes
+every $`(\#k - 1)`-th root of unity in {lean}`K`.
+-/
 theorem forall_smul_eq_self_iff_forall_pow_natCard_sub_one_eq_one_imp_smul_eq_self
     {p : ℕ} [Fact p.Prime] {k K : Type*} [Field k] [CharP k p] [_root_.Finite k] {M : Type*}
     [Monoid M] [CommRing K] [IsDomain K]
@@ -257,14 +285,15 @@ variable {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [CharP k p]
 
 local notation "𝕎" => WittVector p
 
-/-- For a finite field `k` of characteristic `p`, `Nat.card kˣ = Nat.card k - 1` is a unit of
-`𝕎 k`. -/
+/-- For a finite field {lean}`k` of characteristic {lean}`p`, {lean}`Nat.card kˣ = Nat.card k - 1`
+is a unit of $`\mathbb{W} k`. -/
 theorem isUnit_natCard_units [Finite k] : IsUnit (Nat.card kˣ : 𝕎 k) := by
   rw [Nat.card_units, isUnit_iff_isUnit_coeff_zero, ← constantCoeff_apply, map_natCast,
     TauCeti.natCast_natCard_sub_one_eq_neg_one]
   exact isUnit_one.neg
 
-/-- For a finite field `k` of characteristic `p`, `Fintype.card kˣ` is a unit of `𝕎 k`. -/
+/-- For a finite field {lean}`k` of characteristic {lean}`p`, {lean}`Fintype.card kˣ` is a unit of
+$`\mathbb{W} k`. -/
 theorem isUnit_card_units [Fintype kˣ] : IsUnit (Fintype.card kˣ : 𝕎 k) := by
   classical
   have : Finite {a : k // a ≠ 0} := Finite.of_equiv kˣ unitsEquivNeZero

@@ -15,46 +15,52 @@ import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of symmetric statistics
 
-Let `C` be a set of probability laws on `X` that is closed under binary mixtures and for which the
-identity statistic is complete. In the `n`-sample model `{Pⁿ | P ∈ C}`, the order of the
+Let $`C` be a set of probability laws on $`X` that is closed under binary mixtures and for which the
+identity statistic is complete. In the $`n`-sample model $`\{P^n \mid P \in C\}`, the order of the
 observations carries no information, and the symmetric statistics are complete: a measurable
-function `g` of `n` observations that is invariant under every permutation of the observations and
-is integrable with mean `0` under every `Pⁿ`, `P ∈ C`, vanishes `Pⁿ`-almost everywhere for every
-`P ∈ C`. This is the nonparametric completeness behind the optimality of U-statistics: two
+function $`g` of $`n` observations that is invariant under every permutation of the observations and
+is integrable with mean $`0` under every $`P^n`, $`P \in C`, vanishes $`P^n`-almost everywhere for
+every $`P \in C`. This is the nonparametric completeness behind the optimality of U-statistics: two
 symmetric unbiased estimators of the same quantity agree almost everywhere in such a model.
 
 The hypothesis of closure under mixtures cannot be dropped: for the Gaussian location family
-`{N(θ, 1)}` the symmetric function `(x₀ - x₁)² - 2` has mean `0` under every `N(θ, 1)²` without
-vanishing.
+$`\{N(\theta, 1)\}` the symmetric function $`(x_0 - x_1)^2 - 2` has mean $`0` under every
+$`N(\theta, 1)^2` without vanishing.
 
 ## Main results
 
-* `TauCeti.ae_eq_zero_pi_of_isCompleteStatistic_of_convex`: completeness of symmetric statistics.
+* {forward}`TauCeti.ae_eq_zero_pi_of_isCompleteStatistic_of_convex`: completeness of symmetric
+  statistics.
 
 ## Implementation notes
 
 The proof follows Pfanzagl.
 
-* For laws `Q₀, …, Qₙ₋₁ ∈ C` and a nonempty set `s` of indices, the uniform mixture of the `Qᵢ`,
-  `i ∈ s`, lies in `C`. Expanding the `n`-th power of this mixture multilinearly
-  (`MeasureTheory.Measure.pi_finsetSum`) shows that the integrals of `g` against the products
-  `Q_{f 0} ⊗ ⋯ ⊗ Q_{f (n - 1)}` sum to `0` over the maps `f` with values in `s`.
-* Inclusion–exclusion over `s` (`Finset.inclusion_exclusion_sum_inf_compl`) isolates the
-  surjective maps `f`, which are permutations; by symmetry each of them contributes the integral of
-  `g` against `Q₀ ⊗ ⋯ ⊗ Qₙ₋₁`, which therefore vanishes.
-* Completeness is then applied one coordinate at a time, by induction on `n`: integrating out all
-  coordinates but the first shows that the integral of `g` over `A ×ˢ (Fin n → X)` against
-  `P ⊗ Qⁿ` vanishes, so the function of the other coordinates obtained by integrating the first
-  over `A` against `P` is symmetric of mean `0`, hence `0` by induction. The integrals of `g` over
-  all rectangles then vanish, and so does `g`.
+* For laws $`Q_0, \ldots, Q_{n-1} \in C` and a nonempty set $`s` of indices, the uniform mixture of
+  the $`Q_i`, $`i \in s`, lies in $`C`. Expanding the $`n`-th power of this mixture multilinearly
+  ({name}`MeasureTheory.Measure.pi_finsetSum`) shows that the integrals of $`g` against the products
+  $`Q_{f 0} \otimes \cdots \otimes Q_{f (n - 1)}` sum to $`0` over the maps $`f` with values in
+  $`s`.
+* Inclusion–exclusion over $`s` ({name}`Finset.inclusion_exclusion_sum_inf_compl`) isolates the
+  surjective maps $`f`, which are permutations; by symmetry each of them contributes the integral of
+  $`g` against $`Q_0 \otimes \cdots \otimes Q_{n-1}`, which therefore vanishes.
+* Completeness is then applied one coordinate at a time, by induction on $`n`: integrating out all
+  coordinates but the first shows that the integral of $`g` over
+  $`A \times (\operatorname{Fin}(n) \to X)` against $`P \otimes Q^n` vanishes, so the function of
+  the other coordinates obtained by integrating the first over $`A` against $`P` is symmetric of
+  mean $`0`, hence $`0` by induction. The integrals of $`g` over all rectangles then vanish, and so
+  does $`g`.
 
 ## References
 
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Definition 1.5.4 and
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Definition 1.5.4 and
   Theorem 1.5.10.
 -/
 
@@ -68,9 +74,9 @@ namespace TauCeti
 
 variable {X : Type*} [MeasurableSpace X] {C : Set (ProbabilityMeasure X)} {n : ℕ}
 
-/-- **Expansion step.** If the uniform mixture of the `Q i`, `i ∈ s`, is in `C`, then `g` is
-integrable against each product `Q_{f 0} ⊗ ⋯ ⊗ Q_{f (n - 1)}` with `f` taking values in `s`, and
-these integrals sum to `0`. -/
+/-- *Expansion step.* If the uniform mixture of the $`Q_i`, $`i \in s`, is in {lean}`C`, then
+{lean}`g` is integrable against each product $`Q_{f 0} \otimes \cdots \otimes Q_{f (n - 1)}` with
+$`f` taking values in {lean}`s`, and these integrals sum to $`0`. -/
 private lemma integrable_and_sum_integral_eq_zero {g : (Fin n → X) → ℝ}
     (hint : ∀ P ∈ C, Integrable g (Measure.pi fun _ : Fin n ↦ (P : Measure X)) ∧
       ∫ x, g x ∂(Measure.pi fun _ : Fin n ↦ (P : Measure X)) = 0)
@@ -97,8 +103,9 @@ private lemma integrable_and_sum_integral_eq_zero {g : (Fin n → X) → ℝ}
   rw [integral_smul_nnreal_measure, integral_finsetSum_measure hgi] at hg0
   exact (smul_eq_zero.mp hg0).resolve_left hc
 
-/-- **Distinct factors.** For laws `Q₀, …, Qₙ₋₁ ∈ C`, a symmetric `g` with mean `0` under every
-`Pⁿ`, `P ∈ C`, is integrable with mean `0` under `Q₀ ⊗ ⋯ ⊗ Qₙ₋₁`. -/
+/-- *Distinct factors.* For laws $`Q_0, \ldots, Q_{n-1} \in C`, a symmetric {lean}`g` with mean $`0`
+under every $`P^n`, $`P \in C`, is integrable with mean $`0` under
+$`Q_0 \otimes \cdots \otimes Q_{n-1}`. -/
 private lemma integrable_and_integral_pi_eq_zero [NeZero n]
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →
       ∃ R ∈ C, (R : Measure X) = (a : ℝ≥0∞) • (P : Measure X) +
@@ -143,8 +150,9 @@ private lemma integrable_and_integral_pi_eq_zero [NeZero n]
   refine (smul_eq_zero.mp hie).resolve_left ?_
   exact card_ne_zero.mpr ⟨id, by simp [Function.surjective_id]⟩
 
-/-- **Two laws.** For `R, Q ∈ C`, a symmetric `g` of `n + 1` observations with mean `0` under every
-`Pⁿ⁺¹`, `P ∈ C`, composed with `Fin.cons`, is integrable with mean `0` under `R ⊗ Qⁿ`. -/
+/-- *Two laws.* For $`R, Q \in C`, a symmetric {lean}`g` of $`n + 1` observations with mean $`0`
+under every $`P^{n+1}`, $`P \in C`, composed with {name}`Fin.cons`, is integrable with mean $`0`
+under $`R \otimes Q^n`. -/
 private lemma integrable_and_integral_prod_eq_zero
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →
       ∃ R ∈ C, (R : Measure X) = (a : ℝ≥0∞) • (P : Measure X) +
@@ -170,8 +178,8 @@ private lemma integrable_and_integral_prod_eq_zero
   refine ⟨hmp.integrable_comp_of_integrable hi, ?_⟩
   rw [← h0, ← hmp.map_eq, integral_map hmp.measurable.aemeasurable hgm.aestronglyMeasurable]
 
-/-- **Induction step.** Completeness of symmetric statistics of `n` observations gives it for
-`n + 1` observations: completeness of the identity removes the first coordinate. -/
+/-- *Induction step.* Completeness of symmetric statistics of {lean}`n` observations gives it for
+$`n + 1` observations: completeness of the identity removes the first coordinate. -/
 private lemma ae_eq_zero_pi_succ
     (hc : IsCompleteStatistic (fun P : C ↦ ((P : ProbabilityMeasure X) : Measure X)) id)
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →
@@ -235,11 +243,11 @@ private lemma ae_eq_zero_pi_succ
     ae_map_iff hmp.measurable.aemeasurable (measurableSet_eq_fun hgm measurable_zero)]
   exact hG0
 
-/-- **Completeness of symmetric statistics.** Let `C` be a set of probability laws on `X` that is
-closed under binary mixtures and for which the identity statistic is complete. If a measurable
-function `g` of `n` observations is invariant under every permutation of the observations and is
-integrable with mean `0` under the product law `Pⁿ` of every `P ∈ C`, then `g` vanishes
-`Pⁿ`-almost everywhere for every `P ∈ C`. -/
+/-- *Completeness of symmetric statistics.* Let {lean}`C` be a set of probability laws on {lean}`X`
+that is closed under binary mixtures and for which the identity statistic is complete. If a
+measurable function {lean}`g` of {lean}`n` observations is invariant under every permutation of the
+observations and is integrable with mean $`0` under the product law $`P^n` of every $`P \in C`, then
+{lean}`g` vanishes $`P^n`-almost everywhere for every $`P \in C`. -/
 theorem ae_eq_zero_pi_of_isCompleteStatistic_of_convex
     (hc : IsCompleteStatistic (fun P : C ↦ ((P : ProbabilityMeasure X) : Measure X)) id)
     (hconv : ∀ P ∈ C, ∀ Q ∈ C, ∀ a : ℝ≥0, a ≤ 1 →

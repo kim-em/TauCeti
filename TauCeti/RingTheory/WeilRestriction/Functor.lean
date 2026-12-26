@@ -7,17 +7,24 @@ module
 
 public import TauCeti.Algebra.Category.CommAlgCat.BaseChange
 public import TauCeti.RingTheory.WeilRestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of an affine Weil restriction
 
-`WeilRestriction.functor` evaluates the affine point functor after `CommAlgCat.extendScalars`,
-with points identified by `WeilRestriction.functorObjEquiv`.
-`WeilRestriction.functorMap` gives contravariance in the coordinate algebra. These constructions
-do not require the scalar extension to be finite or projective. For a finite projective extension
-and a commutative coordinate algebra, `WeilRestriction.coyonedaIsoFunctor` identifies the point
-functor with the one corepresented by `WeilRestriction`, using `WeilRestriction.homEquiv`.
-See Stacks Project, Tag 05Y8.
+{forward (full := TauCeti.Algebra.WeilRestriction.functor)}`WeilRestriction.functor` evaluates the
+affine point functor after {name}`CommAlgCat.extendScalars`, with points identified by
+{forward (full := TauCeti.Algebra.WeilRestriction.functorObjEquiv)}`WeilRestriction.functorObjEquiv`.
+{forward (full := TauCeti.Algebra.WeilRestriction.functorMap)}`WeilRestriction.functorMap` gives
+contravariance in the coordinate algebra. These constructions do not require the scalar extension to
+be finite or projective. For a finite projective extension and a commutative coordinate algebra,
+{forward (full := TauCeti.Algebra.WeilRestriction.coyonedaIsoFunctor)}`WeilRestriction.coyonedaIsoFunctor`
+identifies the point functor with the one corepresented by
+{forward_lean (ns := TauCeti.Algebra.WeilRestriction)}`WeilRestriction`, using
+{name (full := TauCeti.Algebra.WeilRestriction.homEquiv)}`WeilRestriction.homEquiv`. See Stacks
+Project, Tag 05Y8.
 -/
 
 public section
@@ -32,9 +39,9 @@ namespace TauCeti.Algebra.WeilRestriction
 variable (k : Type u) (K : Type v) [CommRing k] [CommRing K] [Algebra k K]
 variable (A : Type z) [Semiring A] [Algebra K A]
 
-/-- The functor sending a test algebra `R` to the `K`-algebra homomorphisms
-from `A` to `K ⊗[k] R`. For commutative `A`, these are the `R`-points of
-the affine Weil restriction of `Spec A` along `k → K`. -/
+/-- The functor sending a test algebra $`R` to the {lean}`K`-algebra homomorphisms
+from {lean}`A` to $`K \otimes_{k} R`. For commutative {lean}`A`, these are the $`R`-points of
+the affine Weil restriction of $`\operatorname{Spec} A` along $`k \to K`. -/
 noncomputable def functor : CommAlgCat.{w} k ⥤ Type (max v w z) where
   obj R := A →ₐ[K] K ⊗[k] R
   map f := TypeCat.ofHom fun x ↦ ((CommAlgCat.extendScalars k K).map f).hom.comp x
@@ -42,8 +49,9 @@ noncomputable def functor : CommAlgCat.{w} k ⥤ Type (max v w z) where
   map_comp _ _ := ConcreteCategory.hom_ext _ _ fun _ ↦ by
     simp [Algebra.TensorProduct.map_id_comp, AlgHom.comp_assoc]
 
-/-- The points of `WeilRestriction.functor` at `R` are definitionally the type of
-`K`-algebra homomorphisms from `A` to `K ⊗[k] R`, so this equivalence is the identity. -/
+/-- The points of {name}`WeilRestriction.functor` at {lean}`R` are definitionally the type of
+{lean}`K`-algebra homomorphisms from {lean}`A` to $`K \otimes_{k} R`, so this equivalence is the
+identity. -/
 noncomputable def functorObjEquiv {R : CommAlgCat.{w} k} :
     (functor k K A).obj R ≃ (A →ₐ[K] K ⊗[k] R) :=
   Equiv.refl (A →ₐ[K] K ⊗[k] R)
@@ -54,8 +62,8 @@ noncomputable def functorObjEquiv {R : CommAlgCat.{w} k} :
     functorObjEquiv k K A ((functor k K A).map f x) =
       (Algebra.TensorProduct.lTensor K f.hom).comp (functorObjEquiv k K A x) := (rfl)
 
-/-- Mapping the point built from a `K`-algebra homomorphism is the same as
-building the point from its postcomposition with the scalar extension of `f`. -/
+/-- Mapping the point built from a {lean}`K`-algebra homomorphism is the same as
+building the point from its postcomposition with the scalar extension of {lean}`f`. -/
 @[simp] theorem functorObjEquiv_symm_map {R S : CommAlgCat.{w} k} (f : R ⟶ S)
     (x : A →ₐ[K] K ⊗[k] R) :
     (functor k K A).map f ((functorObjEquiv k K A (R := R)).symm x) =
@@ -66,7 +74,7 @@ section CoordinateMaps
 
 variable {K A} {B C : Type z} [Semiring B] [Algebra K B] [Semiring C] [Algebra K C]
 
-/-- A coordinate algebra map `φ : B →ₐ[K] A` induces a map of affine Weil restriction
+/-- A coordinate algebra map {lean}`φ : B →ₐ[K] A` induces a map of affine Weil restriction
 point functors in the opposite direction. -/
 noncomputable def functorMap (φ : B →ₐ[K] A) : functor.{u, v, w, z} k K A ⟶ functor k K B where
   app R := TypeCat.ofHom fun x : (functor k K A).obj R ↦
@@ -76,14 +84,14 @@ noncomputable def functorMap (φ : B →ₐ[K] A) : functor.{u, v, w, z} k K A �
       simp only [types_comp_apply, TypeCat.ofHom_apply, functor_map_apply,
         Equiv.apply_symm_apply, AlgHom.comp_assoc])
 
-/-- The component of `WeilRestriction.functorMap` at `R` precomposes with `φ`. -/
+/-- The component of {name}`WeilRestriction.functorMap` at {lean}`R` precomposes with {lean}`φ`. -/
 @[simp] theorem functorMap_app (φ : B →ₐ[K] A) (R : CommAlgCat.{w} k)
     (x : (functor k K A).obj R) :
     functorObjEquiv k K B ((functorMap k φ).app R x) =
       (functorObjEquiv k K A x).comp φ := (rfl)
 
-/-- The coordinate map acts on the point built from `y` by building the point from
-the precomposition of `y` with `φ`. -/
+/-- The coordinate map acts on the point built from {lean}`y` by building the point from
+the precomposition of {lean}`y` with {lean}`φ`. -/
 @[simp] theorem functorObjEquiv_symm_functorMap_app (φ : B →ₐ[K] A) (R : CommAlgCat.{w} k)
     (y : A →ₐ[K] K ⊗[k] R) :
     (functorMap k φ).app R ((functorObjEquiv k K A (R := R)).symm y) =
@@ -92,7 +100,7 @@ the precomposition of `y` with `φ`. -/
     simp only [functorMap_app, Equiv.apply_symm_apply])
 
 /-- The identity on a coordinate algebra induces the identity on its Weil restriction
-point functor `WeilRestriction.functor`. -/
+point functor {name}`WeilRestriction.functor`. -/
 @[simp] theorem functorMap_id : functorMap k (AlgHom.id K A) = 𝟙 (functor.{u, v, w, z} k K A) := by
   ext : 1
   funext R
@@ -117,7 +125,8 @@ variable (A₀ : Type (max v z)) [CommRing A₀] [Algebra K A₀]
 variable [Module.Finite k K] [Module.Projective k K]
 
 /-- For a finite projective scalar extension, the point functor of the commutative coordinate
-algebra `A₀` is corepresented by `WeilRestriction k K A₀`, via `WeilRestriction.homEquiv`. -/
+algebra {lean}`A₀` is corepresented by {lean}`WeilRestriction k K A₀`, via
+{name}`WeilRestriction.homEquiv`. -/
 noncomputable def coyonedaIsoFunctor :
     coyoneda.obj (Opposite.op (CommAlgCat.of k (WeilRestriction k K A₀))) ≅
       functor.{u, v, max u v z, max v z} k K A₀ :=

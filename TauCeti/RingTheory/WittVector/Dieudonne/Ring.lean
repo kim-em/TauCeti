@@ -9,44 +9,52 @@ public import Mathlib.Algebra.Ring.Action.End
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 public import Mathlib.RingTheory.WittVector.Complete
 public import TauCeti.RingTheory.WittVector.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dieudonné ring
 
-Let `k` be a perfect ring of characteristic `p`, let `W = W(k)` be its ring of Witt vectors and
-let `σ` be the Frobenius automorphism of `W`. The *Dieudonné ring* `E = D_k` is the ring
-generated over `W` by two elements `F` and `V` subject to
-`F ξ = σ(ξ) F`, `V σ(ξ) = ξ V` (for `ξ ∈ W`) and `F V = V F = p`.
-Left `E`-modules are the Dieudonné modules which classify finite commutative `p`-group schemes
-and `p`-divisible groups over a perfect field.
+Let $`k` be a perfect ring of characteristic $`p`, let $`W = W(k)` be its ring of Witt vectors and
+let $`\sigma` be the Frobenius automorphism of $`W`. The _Dieudonné ring_ $`E = D_k` is the ring
+generated over $`W` by two elements {forward (full := TauCeti.DieudonneRing.F)}`F` and
+{forward (full := TauCeti.DieudonneRing.V)}`V` subject to $`F \xi = \sigma(\xi) F`,
+$`V \sigma(\xi) = \xi V` (for $`\xi \in W`) and $`F V = V F = p`. Left $`E`-modules are the
+Dieudonné modules which classify finite commutative $`p`-group schemes and $`p`-divisible groups
+over a perfect field.
 
-We construct `E` concretely inside the skew Laurent polynomial ring `W[F, F⁻¹; σ]`, as the
-subring of those `∑ aₙ Fⁿ` with `pⁿ ∣ a₋ₙ` for every `n ≥ 0`, with `V = p F⁻¹`.
-Since `p` is a non-zero-divisor on `W`, this ring is spanned freely as a left `W`-module by
-`…, V², V, 1, F, F², …`.
+We construct $`E` concretely inside the skew Laurent polynomial ring $`W[F, F^{-1}; \sigma]`, as the
+subring of those $`\sum a_n F^n` with $`p^n \mid a_{-n}` for every $`n \ge 0`, with $`V = p F^{-1}`.
+Since $`p` is a non-zero-divisor on $`W`, this ring is spanned freely as a left $`W`-module by
+$`\ldots, V^2, V, 1, F, F^2, \ldots`.
 
 ## Main definitions and results
 
-* `TauCeti.DieudonneRing p k`: the Dieudonné ring of `k`.
-* `TauCeti.DieudonneRing.C`, `TauCeti.DieudonneRing.F`, `TauCeti.DieudonneRing.V`: the
-  scalars and the two generators.
-* `TauCeti.DieudonneRing.F_mul_C`, `TauCeti.DieudonneRing.V_mul_C_frobenius`,
-  `TauCeti.DieudonneRing.F_mul_V`, `TauCeti.DieudonneRing.V_mul_F`: the defining relations.
-* `TauCeti.DieudonneRing.val`: the embedding into `W[F, F⁻¹; σ]`, with image
-  `TauCeti.DieudonneRing.subring` (`TauCeti.DieudonneRing.mem_subring`,
-  `TauCeti.DieudonneRing.val_mem`, `TauCeti.DieudonneRing.mk`).
-* `TauCeti.DieudonneRing.basis`: the basis `n ↦ Fⁿ` (`n ≥ 0`), `n ↦ V⁻ⁿ` (`n ≤ 0`) of `E` as a
-  free left `W`-module; `TauCeti.DieudonneRing.coeff_val` reads its coordinates off `val`.
-* `TauCeti.DieudonneRing.lift`: the universal property: a ring homomorphism `g : W → R` with
-  elements `f v : R` satisfying the defining relations extends uniquely
-  (`TauCeti.DieudonneRing.ringHom_ext`) to a ring homomorphism `E → R`.
-* `TauCeti.DieudonneRing.induction_on`: `E` is generated as a ring by the scalars, `F` and `V`.
+* {forward}`TauCeti.DieudonneRing` of $`p` and $`k`: the Dieudonné ring of $`k`.
+* {forward}`TauCeti.DieudonneRing.C`, {forward}`TauCeti.DieudonneRing.F`,
+  {forward}`TauCeti.DieudonneRing.V`: the scalars and the two generators.
+* {forward}`TauCeti.DieudonneRing.F_mul_C`, {forward}`TauCeti.DieudonneRing.V_mul_C_frobenius`,
+  {forward}`TauCeti.DieudonneRing.F_mul_V`, {forward}`TauCeti.DieudonneRing.V_mul_F`: the defining
+  relations.
+* {forward}`TauCeti.DieudonneRing.val`: the embedding into $`W[F, F^{-1}; \sigma]`, with image
+  {forward}`TauCeti.DieudonneRing.subring` ({forward}`TauCeti.DieudonneRing.mem_subring`,
+  {forward}`TauCeti.DieudonneRing.val_mem`, {forward}`TauCeti.DieudonneRing.mk`).
+* {forward}`TauCeti.DieudonneRing.basis`: the basis $`n \mapsto F^n` ($`n \ge 0`),
+  $`n \mapsto V^{-n}` ($`n \le 0`) of $`E` as a free left $`W`-module;
+  {forward}`TauCeti.DieudonneRing.coeff_val` reads its coordinates off
+  {forward (full := TauCeti.DieudonneRing.val)}`val`.
+* {forward}`TauCeti.DieudonneRing.lift`: the universal property: a ring homomorphism $`g : W \to R`
+  with elements $`f, v \in R` satisfying the defining relations extends uniquely
+  ({forward}`TauCeti.DieudonneRing.ringHom_ext`) to a ring homomorphism $`E \to R`.
+* {forward}`TauCeti.DieudonneRing.induction_on`: $`E` is generated as a ring by the scalars,
+  {forward (full := TauCeti.DieudonneRing.F)}`F` and {forward (full := TauCeti.DieudonneRing.V)}`V`.
 
 ## References
 
-* R. Pink, *Finite group schemes*, lecture course WS 2004/05, ETH Zürich lecture notes,
-  §23, Definition, p. 54, <https://people.math.ethz.ch/~pink/ftp/FGS/CompleteNotes.pdf>.
-* C.-F. Yu, *Introduction to Dieudonné modules and supersingular abelian varieties revisited*,
+* R. Pink, _Finite group schemes_, lecture course WS 2004/05, ETH Zürich lecture notes,
+  §23, Definition, p. 54, {url}`https://people.math.ethz.ch/~pink/ftp/FGS/CompleteNotes.pdf`.
+* C.-F. Yu, _Introduction to Dieudonné modules and supersingular abelian varieties revisited_,
   arXiv:2603.11506, §2.1, Definition 1.
 -/
 
@@ -64,20 +72,24 @@ local notation "𝕎" => WittVector p
 
 namespace DieudonneRing
 
-/-- The action of `Multiplicative ℤ` on `𝕎 k` in which `ofAdd n` acts by the `n`-th power of
-the Frobenius automorphism `σ`; the integer analogue of `RingHom.powersMulSemiringAction`. It is
-not an instance; it is the twist defining the skew Laurent polynomial ring `𝕎 k [F, F⁻¹; σ]`. -/
+/-- The action of {lean}`Multiplicative ℤ` on $`\mathbb{W} k` in which $`\operatorname{ofAdd}(n)`
+acts by the $`n`-th power of the Frobenius automorphism $`\sigma`; the integer analogue of
+{name (scope := "TauCeti.Algebra.OreExtension.SkewPolynomial")}`RingHom.powersMulSemiringAction`. It
+is not an instance; it is the twist defining the skew Laurent polynomial ring
+$`\mathbb{W} k [F, F^{-1}; \sigma]`. -/
 abbrev frobeniusZPowAction : MulSemiringAction (Multiplicative ℤ) (𝕎 k) :=
   MulSemiringAction.compHom (𝕎 k) (zpowersHom (RingAut (𝕎 k)) (frobeniusEquiv p k))
 
 attribute [local instance] frobeniusZPowAction
 
-/-- The skew Laurent polynomial ring `𝕎 k [F, F⁻¹; σ]`, in which `F ξ = σ(ξ) F`. -/
+/-- The skew Laurent polynomial ring $`\mathbb{W} k [F, F^{-1}; \sigma]`, in which
+$`F \xi = \sigma(\xi) F`. -/
 abbrev SkewLaurent := SkewMonoidAlgebra (𝕎 k) (Multiplicative ℤ)
 
 variable {p k}
 
-/-- In `TauCeti.DieudonneRing.frobeniusZPowAction`, `ofAdd n` acts by `σⁿ`. -/
+/-- In {name}`TauCeti.DieudonneRing.frobeniusZPowAction`, $`\operatorname{ofAdd}(n)` acts by
+$`\sigma^n`. -/
 theorem frobeniusZPowAction_smul_def (a : Multiplicative ℤ) (ξ : 𝕎 k) :
     a • ξ = (frobeniusEquiv p k ^ a.toAdd) ξ :=
   rfl
@@ -87,8 +99,9 @@ private lemma zpow_frobeniusEquiv_dvd (m : ℤ) {ξ : 𝕎 k} {j : ℕ} (h : (p 
   simpa using map_dvd (frobeniusEquiv p k ^ m) h
 
 variable (p k) in
-/-- The subring of `𝕎 k [F, F⁻¹; σ]` of those `∑ aₙ Fⁿ` with `pⁿ ∣ a₋ₙ` for `n ≥ 0`; it is the
-underlying ring of the Dieudonné ring, with `V = p F⁻¹`. -/
+/-- The subring of $`\mathbb{W} k [F, F^{-1}; \sigma]` of those $`\sum a_n F^n` with
+$`p^n \mid a_{-n}` for $`n \ge 0`; it is the underlying ring of the Dieudonné ring, with
+$`V = p F^{-1}`. -/
 def subring : Subring (SkewLaurent p k) where
   carrier := {f | ∀ a, (p : 𝕎 k) ^ (-a.toAdd).toNat ∣ f.coeff a}
   mul_mem' {f g} hf hg a := by
@@ -119,8 +132,8 @@ def subring : Subring (SkewLaurent p k) where
     rw [SkewMonoidAlgebra.coeff_neg, neg_apply]
     exact (hf a).neg_right
 
-/-- Membership in `TauCeti.DieudonneRing.subring`: the coefficient of `F⁻ⁿ` is divisible by `pⁿ`
-for every `n ≥ 0`. -/
+/-- Membership in {name}`TauCeti.DieudonneRing.subring`: the coefficient of $`F^{-n}` is divisible
+by $`p^n` for every $`n \ge 0`. -/
 theorem mem_subring {x : SkewLaurent p k} :
     x ∈ subring p k ↔ ∀ a, (p : 𝕎 k) ^ (-a.toAdd).toNat ∣ x.coeff a :=
   Iff.rfl
@@ -138,9 +151,10 @@ private lemma single_mem_subring (n : ℤ) {ξ : 𝕎 k} (h : (p : 𝕎 k) ^ (-n
 end DieudonneRing
 
 open DieudonneRing in
-/-- The **Dieudonné ring** `D_k` of a perfect ring `k` of characteristic `p`: the ring generated
-over the Witt vectors `𝕎 k` by elements `F` and `V` subject to `F ξ = σ(ξ) F`, `V σ(ξ) = ξ V` and
-`F V = V F = p`, where `σ` is the Frobenius of `𝕎 k`. -/
+/-- The *Dieudonné ring* $`D_k` of a perfect ring {lean}`k` of characteristic {lean}`p`: the ring
+generated over the Witt vectors $`\mathbb{W} k` by elements {forward}`F` and {forward}`V` subject to
+$`F \xi = \sigma(\xi) F`, $`V \sigma(\xi) = \xi V` and $`F V = V F = p`, where $`\sigma` is the
+Frobenius of $`\mathbb{W} k`. -/
 def DieudonneRing : Type _ :=
   subring p k
 
@@ -153,8 +167,8 @@ instance : Ring (DieudonneRing p k) :=
 
 variable {p k}
 
-/-- The embedding of the Dieudonné ring into the skew Laurent polynomial ring `𝕎 k [F, F⁻¹; σ]`;
-its image is `TauCeti.DieudonneRing.subring`. -/
+/-- The embedding of the Dieudonné ring into the skew Laurent polynomial ring
+$`\mathbb{W} k [F, F^{-1}; \sigma]`; its image is {name}`TauCeti.DieudonneRing.subring`. -/
 def val : DieudonneRing p k →+* SkewLaurent p k :=
   (subring p k).subtype
 
@@ -181,7 +195,7 @@ theorem mk_val (x : DieudonneRing p k) : mk (val x) (val_mem x) = x :=
   val_injective (val_mk _ _)
 
 variable (p k) in
-/-- The Witt vectors `𝕎 k` as the scalars of the Dieudonné ring. -/
+/-- The Witt vectors $`\mathbb{W} k` as the scalars of the Dieudonné ring. -/
 def C : 𝕎 k →+* DieudonneRing p k :=
   SkewMonoidAlgebra.singleOneRingHom.codRestrict (subring p k) fun ξ ↦
     single_mem_subring 0 (by simp)
@@ -195,12 +209,12 @@ theorem C_injective : Function.Injective (C p k) := fun _ _ h ↦
   SkewMonoidAlgebra.single_injective _ (congrArg val h)
 
 variable (p k) in
-/-- The Frobenius generator `F` of the Dieudonné ring. -/
+/-- The Frobenius generator {name}`F` of the Dieudonné ring. -/
 def F : DieudonneRing p k :=
   mk (SkewMonoidAlgebra.single (Multiplicative.ofAdd 1) 1) (single_mem_subring 1 (by simp))
 
 variable (p k) in
-/-- The Verschiebung generator `V` of the Dieudonné ring. -/
+/-- The Verschiebung generator {name}`V` of the Dieudonné ring. -/
 def V : DieudonneRing p k :=
   mk (SkewMonoidAlgebra.single (Multiplicative.ofAdd (-1)) (p : 𝕎 k))
     (single_mem_subring (-1) (by simp))
@@ -214,19 +228,19 @@ theorem val_V :
     val (V p k) = SkewMonoidAlgebra.single (Multiplicative.ofAdd (-1)) (p : 𝕎 k) := by
   rfl
 
-/-- `F ξ = σ(ξ) F`. -/
+/-- $`F \xi = \sigma(\xi) F`. -/
 theorem F_mul_C (ξ : 𝕎 k) : F p k * C p k ξ = C p k (frobenius ξ) * F p k := by
   apply val_injective
   simp [frobeniusZPowAction_smul_def]
 
-/-- `V σ(ξ) = ξ V`. -/
+/-- $`V \sigma(\xi) = \xi V`. -/
 theorem V_mul_C_frobenius (ξ : 𝕎 k) : V p k * C p k (frobenius ξ) = C p k ξ * V p k := by
   apply val_injective
   simp only [map_mul, val_V, val_C, SkewMonoidAlgebra.single_mul_single,
     frobeniusZPowAction_smul_def, toAdd_ofAdd, zpow_neg, zpow_one, RingAut.inv_apply,
     frobeniusEquiv_symm_frobenius, one_mul, one_smul, mul_comm]
 
-/-- `F V = p`. -/
+/-- {lean}`F p k * V p k = (p : DieudonneRing p k)`. -/
 @[simp]
 theorem F_mul_V : F p k * V p k = p := by
   apply val_injective
@@ -235,7 +249,7 @@ theorem F_mul_V : F p k * V p k = p := by
   congr 1
   simp [frobeniusZPowAction_smul_def]
 
-/-- `V F = p`. -/
+/-- {lean}`V p k * F p k = (p : DieudonneRing p k)`. -/
 @[simp]
 theorem V_mul_F : V p k * F p k = p := by
   apply val_injective
@@ -250,8 +264,8 @@ section Words
 
 variable {R : Type*} [Ring R]
 
-/-- The word `fⁿ` for `n ≥ 0` and `v⁻ⁿ` for `n < 0`; for `f = F` and `v = V` these are the
-basis vectors of the Dieudonné ring. -/
+/-- The word $`f^n` for $`n \ge 0` and $`v^{-n}` for $`n < 0`; for $`f = F` and $`v = V` these are
+the basis vectors of the Dieudonné ring. -/
 private def zpowFV (f v : R) (n : ℤ) : R :=
   if 0 ≤ n then f ^ n.toNat else v ^ (-n).toNat
 
@@ -280,19 +294,19 @@ private lemma map_zpowFV {S : Type*} [Ring S] (g : R →+* S) (f v : R) (n : ℤ
   split_ifs <;> simp
 
 omit [Fact p.Prime] in
-/-- If `x y = y x = p`, then `xᵃ yᵃ⁺ᶜ = pᵃ yᶜ`. -/
+/-- If {lean}`x * y = p ∧ y * x = p`, then $`x^a y^{a+c} = p^a y^c`. -/
 private lemma pow_mul_pow_add {x y : R} (hxy : x * y = p) (hyx : y * x = p) (a c : ℕ) :
     x ^ a * y ^ (a + c) = (p : R) ^ a * y ^ c := by
   rw [pow_add, ← mul_assoc, ← (show Commute x y from hxy.trans hyx.symm).mul_pow, hxy]
 
 omit [Fact p.Prime] in
-/-- If `x y = y x = p`, then `xᶜ⁺ᵇ yᵇ = pᵇ xᶜ`. -/
+/-- If {lean}`x * y = p ∧ y * x = p`, then $`x^{c+b} y^b = p^b x^c`. -/
 private lemma pow_add_mul_pow {x y : R} (hxy : x * y = p) (hyx : y * x = p) (b c : ℕ) :
     x ^ (c + b) * y ^ b = (p : R) ^ b * x ^ c := by
   rw [pow_add, mul_assoc, ← (show Commute x y from hxy.trans hyx.symm).mul_pow, hxy]
   exact ((Nat.cast_commute p _).pow_left _).eq.symm
 
-/-- The power of `p` in the product of two basis words. -/
+/-- The power of $`p` in the product of two basis words. -/
 private def wordExp (m n : ℤ) : ℕ :=
   min m.toNat (-n).toNat + min (-m).toNat n.toNat
 
@@ -358,24 +372,25 @@ private lemma zpowFV_mul_map_mul_zpowFV {g : 𝕎 k →+* R} {f v : R}
 
 end Words
 
-/-! ### The Dieudonné ring as a free left `𝕎 k`-module -/
+/-! ### The Dieudonné ring as a free left $`\mathbb{W} k`-module -/
 
 /-- The Witt vectors act on the Dieudonné ring by left multiplication by scalars. -/
 instance : Module (𝕎 k) (DieudonneRing p k) :=
   Module.compHom _ (C p k)
 
-/-- Scalar multiplication by `ξ` is left multiplication by `C ξ`. -/
+/-- Scalar multiplication by {lean}`ξ` is left multiplication by $`C \xi`. -/
 theorem smul_def (ξ : 𝕎 k) (x : DieudonneRing p k) : ξ • x = C p k ξ * x :=
   rfl
 
 instance : IsScalarTower (𝕎 k) (DieudonneRing p k) (DieudonneRing p k) :=
   ⟨fun ξ x y ↦ by simp only [smul_def, smul_eq_mul, mul_assoc]⟩
 
-/-- The basis word `Fⁿ` for `n ≥ 0` and `V⁻ⁿ` for `n < 0`. -/
+/-- The basis word $`F^n` for $`n \ge 0` and $`V^{-n}` for $`n < 0`. -/
 private def word (n : ℤ) : DieudonneRing p k :=
   zpowFV (F p k) (V p k) n
 
-/-- The product of two basis words: `wₘ (η wₙ) = (σᵐ(η) pᵉ) wₘ₊ₙ`, with `e = wordExp m n`. -/
+/-- The product of two basis words: $`w_m (\eta w_n) = (\sigma^m(\eta) p^e) w_{m+n}`, with
+$`e = \operatorname{wordExp}(m, n)`. -/
 private lemma word_mul_smul_word (m n : ℤ) (η : 𝕎 k) :
     (word m : DieudonneRing p k) * (η • word n) =
       (((frobeniusEquiv p k : RingAut (𝕎 k)) ^ m) η * (p : 𝕎 k) ^ wordExp m n) •
@@ -447,8 +462,9 @@ private lemma mem_span_word (x : DieudonneRing p k) :
   exact Submodule.sum_mem _ fun a _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩)
 
 variable (p k) in
-/-- The Dieudonné ring is a free left `𝕎 k`-module with basis `…, V², V, 1, F, F², …`:
-`basis n = Fⁿ` for `n ≥ 0` and `basis (-n) = Vⁿ`. -/
+/-- The Dieudonné ring is a free left $`\mathbb{W} k`-module with basis
+$`\ldots, V^2, V, 1, F, F^2, \ldots`: $`\operatorname{basis}(n) = F^n` for $`n \ge 0` and
+$`\operatorname{basis}(-n) = V^n`. -/
 def basis : Module.Basis ℤ (𝕎 k) (DieudonneRing p k) :=
   .mk linearIndependent_word fun x _ ↦ mem_span_word x
 
@@ -475,8 +491,9 @@ theorem basis_one : basis p k 1 = F p k := by
 theorem basis_neg_one : basis p k (-1) = V p k := by
   simpa using basis_neg_natCast (p := p) (k := k) 1
 
-/-- The coefficient of `Fⁿ` in the image of `x` in `𝕎 k [F, F⁻¹; σ]` is the `n`-th coordinate of
-`x` in `TauCeti.DieudonneRing.basis`, times `p⁻ⁿ` when `n ≤ 0`. -/
+/-- The coefficient of $`F^n` in the image of {lean}`x` in $`\mathbb{W} k [F, F^{-1}; \sigma]` is
+the {lean}`n`-th coordinate of {lean}`x` in {name}`TauCeti.DieudonneRing.basis`, times $`p^{-n}`
+when $`n \le 0`. -/
 theorem coeff_val (x : DieudonneRing p k) (n : ℤ) :
     (val x).coeff (Multiplicative.ofAdd n) = (basis p k).repr x n * (p : 𝕎 k) ^ (-n).toNat := by
   have h : ⇑(basis p k) = word := funext basis_eq_word
@@ -488,7 +505,8 @@ instance : Module.Free (𝕎 k) (DieudonneRing p k) :=
 
 /-! ### The universal property -/
 
-/-- Two additive maps out of the Dieudonné ring agree once they agree on every `ξ • basis n`. -/
+/-- Two additive maps out of the Dieudonné ring agree once they agree on every
+$`\xi \cdot \operatorname{basis}(n)`. -/
 private lemma addHom_ext {M : Type*} [AddCommMonoid M] {a b : DieudonneRing p k →+ M}
     (h : ∀ (ξ : 𝕎 k) (n : ℤ), a (ξ • basis p k n) = b (ξ • basis p k n)) : a = b := by
   ext x
@@ -500,8 +518,8 @@ section Lift
 
 variable {R : Type*} [Ring R]
 
-/-- The additive map `∑ ξₙ • basis n ↦ ∑ g(ξₙ) wₙ` underlying `lift`, where `wₙ = fⁿ` for
-`n ≥ 0` and `wₙ = v⁻ⁿ` for `n < 0`. -/
+/-- The additive map $`\sum \xi_n \cdot \operatorname{basis}(n) \mapsto \sum g(\xi_n) w_n`
+underlying {forward}`lift`, where $`w_n = f^n` for $`n \ge 0` and $`w_n = v^{-n}` for $`n < 0`. -/
 private def liftAddHom (g : 𝕎 k →+* R) (f v : R) : DieudonneRing p k →+ R :=
   (Finsupp.liftAddHom fun n ↦ (AddMonoidHom.mulRight (zpowFV f v n)).comp g.toAddMonoidHom).comp
     (basis p k).repr.toLinearMap.toAddMonoidHom
@@ -546,10 +564,11 @@ private lemma liftAddHom_mul (hF : ∀ ξ : 𝕎 k, f * g ξ = g (frobenius ξ) 
   exact DFunLike.congr_fun this x
 
 variable (g f v) in
-/-- The **universal property of the Dieudonné ring**: a ring homomorphism `g : 𝕎 k →+* R`
-together with elements `f v : R` satisfying `f g(ξ) = g(σ ξ) f`, `v g(σ ξ) = g(ξ) v` and
-`f v = v f = p` extend to a ring homomorphism `D_k →+* R` sending `F ↦ f` and `V ↦ v`.
-It is unique by `TauCeti.DieudonneRing.ringHom_ext`. -/
+/-- The *universal property of the Dieudonné ring*: a ring homomorphism $`g` from $`\mathbb{W} k` to
+$`R` together with elements $`f, v \in R` satisfying $`f g(\xi) = g(\sigma \xi) f`,
+$`v g(\sigma \xi) = g(\xi) v` and {lean}`f * v = p ∧ v * f = p` extend to a ring homomorphism from
+$`D_k` to $`R` sending $`F \mapsto f` and $`V \mapsto v`. It is unique by
+{forward}`TauCeti.DieudonneRing.ringHom_ext`. -/
 def lift (hF : ∀ ξ : 𝕎 k, f * g ξ = g (frobenius ξ) * f)
     (hV : ∀ ξ : 𝕎 k, v * g (frobenius ξ) = g ξ * v) (hfv : f * v = p) (hvf : v * f = p) :
     DieudonneRing p k →+* R where
@@ -582,7 +601,7 @@ theorem lift_comp_C : (lift g f v hF hV hfv hvf).comp (C p k) = g :=
 end Lift
 
 /-- A ring homomorphism out of the Dieudonné ring is determined by its values on the scalars and
-on the generators `F` and `V`. -/
+on the generators {name}`F` and {name}`V`. -/
 @[ext]
 theorem ringHom_ext {R : Type*} [Ring R] {a b : DieudonneRing p k →+* R}
     (hC : a.comp (C p k) = b.comp (C p k)) (hF : a (F p k) = b (F p k))
@@ -592,9 +611,9 @@ theorem ringHom_ext {R : Type*} [Ring R] {a b : DieudonneRing p k →+* R}
   rw [smul_def, map_mul, map_mul, basis_eq_word, word, map_zpowFV, map_zpowFV, hF, hV,
     ← RingHom.comp_apply, hC, RingHom.comp_apply]
 
-/-- **Induction principle for the Dieudonné ring**: a property of elements of `D_k` that holds
-for the scalars `C ξ` and the generators `F` and `V`, and is closed under sums and products,
-holds for every element. -/
+/-- *Induction principle for the Dieudonné ring*: a property of elements of $`D_k` that holds for
+the scalars $`C \xi` and the generators {name}`F` and {name}`V`, and is closed under sums and
+products, holds for every element. -/
 @[elab_as_elim]
 theorem induction_on {P : DieudonneRing p k → Prop} (x : DieudonneRing p k)
     (hC : ∀ ξ : 𝕎 k, P (C p k ξ)) (hF : P (F p k)) (hV : P (V p k))

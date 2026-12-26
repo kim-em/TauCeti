@@ -8,39 +8,46 @@ module
 public import TauCeti.RingTheory.Valuation.Composite.Basic
 public import TauCeti.RingTheory.Valuation.ValuationSubring.ResidueFieldMap
 import TauCeti.RingTheory.Valuation.ValuationRing.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue field of a composite valuation subring
 
-Let `A` be a valuation subring of a field `K` and `U` a valuation subring of its residue field
-`κ(A)`. The residue map of `A` sends the composite `A.comapResidue U` onto `U`, and the maximal
-ideal of the composite onto the maximal ideal of `U`. So the composite has the residue field of
-`U`: composing a valuation with a valuation of its residue field keeps the residue field of the
-second one. With this identification, composing three valuations is associative.
+Let $`A` be a valuation subring of a field $`K` and $`U` a valuation subring of its residue field
+$`\kappa(A)`. The residue map of $`A` sends the composite {name}`ValuationSubring.comapResidue` of
+$`A` and $`U` onto $`U`, and the maximal ideal of the composite onto the maximal ideal of $`U`. So
+the composite has the residue field of $`U`: composing a valuation with a valuation of its residue
+field keeps the residue field of the second one. With this identification, composing three
+valuations is associative.
 
-Restriction along a ring homomorphism `f : k →+* K` commutes with passing to residue fields: for a
-valuation subring `V` contained in `A`, the image of `V.comap f` in `κ(A.comap f)` is the pullback
-of the image of `V` in `κ(A)` along the induced map `κ(A.comap f) → κ(A)`
-(`ValuationSubring.residueFieldMapComap`).
+Restriction along a ring homomorphism $`f` from $`k` to $`K` commutes with passing to residue
+fields: for a valuation subring $`V` contained in $`A`, the image of $`\operatorname{comap}(f, V)`
+in the residue field of {name}`ValuationSubring.comap` of $`A` along $`f` is the pullback of the
+image of $`V` in $`\kappa(A)` along the induced map
+$`\kappa(\operatorname{comap}(f, A)) \to \kappa(A)` ({name}`ValuationSubring.residueFieldMapComap`).
 
 ## Main definitions and results
 
-* `ValuationSubring.residueComapResidue`: the residue map of `A`, restricted to the composite, as a
-  ring homomorphism onto `U`.
-* `ValuationSubring.residueFieldComapResidueEquiv`: the residue field of `A.comapResidue U` is
-  that of `U`.
-* `ValuationSubring.comapResidue_comapResidue`: composing `A` with `U`, then with a valuation
-  subring `R` of `κ(U)`, is composing `A` with the composite `U.comapResidue R`.
-* `ValuationSubring.natCard_quotient_span_residueComapResidue`: reduction preserves the size of
-  the quotient by a principal ideal whose generator is a unit in `A`.
-* `ValuationSubring.comap_mapResidue`: the image of `V.comap f` in `κ(A.comap f)` is the pullback of
-  the image of `V` in `κ(A)`.
+* {forward}`ValuationSubring.residueComapResidue`: the residue map of $`A`, restricted to the
+  composite, as a ring homomorphism onto $`U`.
+* {forward}`ValuationSubring.residueFieldComapResidueEquiv`: the residue field of
+  $`\operatorname{comapResidue}(A, U)` is that of $`U`.
+* {forward}`ValuationSubring.comapResidue_comapResidue`: composing $`A` with $`U`, then with a
+  valuation subring $`R` of $`\kappa(U)`, is composing $`A` with the composite
+  {name}`ValuationSubring.comapResidue` of $`U` and $`R`.
+* {forward}`ValuationSubring.natCard_quotient_span_residueComapResidue`: reduction preserves the
+  size of the quotient by a principal ideal whose generator is a unit in $`A`.
+* {forward}`ValuationSubring.comap_mapResidue`: the image of $`\operatorname{comap}(f, V)` in the
+  residue field of {name}`ValuationSubring.comap` of $`A` along $`f` is the pullback of the image of
+  $`V` in $`\kappa(A)`.
 
 ## References
 
-* M. Temkin, *Tame distillation and desingularization by p-alterations*, Ann. of Math. 186
+* M. Temkin, _Tame distillation and desingularization by p-alterations_, Ann. of Math. 186
   (2017), §2.6.1.
-* A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in Mathematics 1050,
+* A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in Mathematics 1050,
   Springer, 1984, pp. 25–27.
 -/
 
@@ -52,8 +59,8 @@ namespace ValuationSubring
 
 variable {K : Type*} [Field K] {A : ValuationSubring K} (U : ValuationSubring (ResidueField A))
 
-/-- The residue map of `A`, restricted to the composite `A.comapResidue U`, as a ring homomorphism
-onto `U`. -/
+/-- The residue map of {lean}`A`, restricted to the composite {lean}`A.comapResidue U`, as a ring
+homomorphism onto {lean}`U`. -/
 noncomputable def residueComapResidue : A.comapResidue U →+* U :=
   ((residue A).comp (inclusion _ _ comapResidue_le)).codRestrict U
     fun c ↦ coe_mem_comapResidue_iff.mp c.property
@@ -68,19 +75,21 @@ theorem residueComapResidue_surjective : Function.Surjective (residueComapResidu
   obtain ⟨a, ha⟩ := residue_surjective (u : ResidueField A)
   exact ⟨⟨a, coe_mem_comapResidue_iff.mpr (ha ▸ u.property)⟩, Subtype.ext ha⟩
 
-/-- An element of the composite has nonzero residue in `U` exactly when it is a unit in
-the coarser ring `A`. -/
+/-- An element of the composite has nonzero residue in {lean}`U` exactly when it is a unit in
+the coarser ring {lean}`A`. -/
 theorem residueComapResidue_ne_zero_iff_isUnit (a : A.comapResidue U) :
     residueComapResidue U a ≠ 0 ↔ IsUnit (inclusion _ A comapResidue_le a) := by
   rw [← Subtype.val_injective.ne_iff, coe_residueComapResidue_apply]
   exact residue_ne_zero_iff_isUnit _
 
-/-- An element of the composite whose residue in `κ(A)` is a unit of `U` is a unit of the
-composite, so `isUnit_map_iff` characterizes the units of the composite through their residues. -/
+/-- An element of the composite whose residue in $`\kappa(A)` is a unit of {lean}`U` is a unit of
+the composite, so {name}`isUnit_map_iff` characterizes the units of the composite through their
+residues. -/
 instance : IsLocalHom (residueComapResidue U) :=
   .of_surjective _ (residueComapResidue_surjective U)
 
-/-- The residue field of the composite `A.comapResidue U` is the residue field of `U`. -/
+/-- The residue field of the composite {lean}`A.comapResidue U` is the residue field of {lean}`U`.
+-/
 noncomputable def residueFieldComapResidueEquiv :
     ResidueField (A.comapResidue U) ≃+* ResidueField U :=
   RingEquiv.ofBijective (ResidueField.map (residueComapResidue U))
@@ -94,9 +103,10 @@ theorem residueFieldComapResidueEquiv_residue (c : A.comapResidue U) :
     residueFieldComapResidueEquiv U (residue _ c) = residue U (residueComapResidue U c) :=
   ResidueField.map_residue _ c
 
-/-- **Associativity of composition.** Composing `A` with `U` and then with a valuation subring `R`
-of `κ(U)`, carried to the residue field of the composite by `residueFieldComapResidueEquiv`, is
-composing `A` with the composite of `U` and `R`. -/
+/-- *Associativity of composition.* Composing {lean}`A` with {lean}`U` and then with a valuation
+subring {lean}`R` of $`\kappa(U)`, carried to the residue field of the composite by
+{name}`residueFieldComapResidueEquiv`, is composing {lean}`A` with the composite of {lean}`U` and
+{lean}`R`. -/
 theorem comapResidue_comapResidue (R : ValuationSubring (ResidueField U)) :
     (A.comapResidue U).comapResidue (R.comap (residueFieldComapResidueEquiv U).toRingHom) =
       A.comapResidue (U.comapResidue R) := by
@@ -144,8 +154,10 @@ section Comap
 
 variable {k : Type*} [Field k]
 
-/-- For a valuation subring `V ⊆ A` and a ring homomorphism `f : k →+* K`, the image of `V.comap f`
-in `κ(A.comap f)` is the pullback along `κ(A.comap f) → κ(A)` of the image of `V` in `κ(A)`. -/
+/-- For a valuation subring $`V \subseteq A` and a ring homomorphism {lean}`f : k →+* K`, the image
+of {lean}`V.comap f` in the residue field of {name}`ValuationSubring.comap` of $`A` along $`f` is
+the pullback along $`\kappa(\operatorname{comap}(f, A)) \to \kappa(A)` of the image of {lean}`V` in
+$`\kappa(A)`. -/
 theorem comap_mapResidue (f : k →+* K) :
     (A.mapResidue h).comap (A.residueFieldMapComap f) =
       (A.comap f).mapResidue (B := V.comap f) fun _ hx ↦ mem_comap.mpr (h (mem_comap.mp hx)) := by

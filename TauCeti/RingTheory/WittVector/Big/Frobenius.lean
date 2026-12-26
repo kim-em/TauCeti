@@ -9,16 +9,18 @@ public import TauCeti.RingTheory.WittVector.Big.Basic
 
 import TauCeti.RingTheory.MvPolynomial.Expand
 
+set_option doc.verso true
+
 /-!
 # Big Witt Frobenius
 
-The Frobenius `F_n : W_S(R) → W_{S/n}(R)` shifts ghost components by multiplication
-of the index by `n`. Integral universal polynomials construct it over every commutative
+The Frobenius $`F_n : W_S(R) \to W_{S/n}(R)` shifts ghost components by multiplication
+of the index by $`n`. Integral universal polynomials construct it over every commutative
 ring, including rings with torsion. It commutes with coefficient maps and restriction.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), Lemma 1.4.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), Lemma 1.4.
 -/
 
 public section
@@ -113,7 +115,7 @@ private theorem frobeniusFun_mul (n : ℕ) (x y : BigWittVector S R) :
     frobeniusFun n (x * y) = frobeniusFun n x * frobeniusFun n y :=
   frobeniusFun_map₂ n (· * ·) map_mul x y
 
-/-- The big Witt Frobenius, satisfying `w_k(F_n(x)) = w_{n*k}(x)`. -/
+/-- The big Witt Frobenius, satisfying $`w_k(F_n(x)) = w_{n\cdot k}(x)`. -/
 def frobenius (n : ℕ) : BigWittVector S R →+* BigWittVector (S / n) R :=
   RingHom.mk'
     { toFun := frobeniusFun n
@@ -151,7 +153,7 @@ theorem frobenius_restrict (n : ℕ) (h : T ≤ S) (x : BigWittVector S R) :
     (fun a e ↦ by simpa only [← frobenius_map, map_restrict] using e)
     (fun a ↦ by ext k; simp) x
 
-/-- Frobenius at index one is the identity, with its target presented as `S / 1`. -/
+/-- Frobenius at index one is the identity, with its target presented as $`S / 1`. -/
 @[simp]
 theorem frobenius_one (x : BigWittVector S R) :
     frobenius 1 x = restrict (le_of_eq (TruncationSet.div_one S)) x :=

@@ -14,37 +14,42 @@ import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Probability.Distributions.Gaussian.Density
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Multivariate
 import TauCeti.Probability.Distributions.Gaussian.Isotropic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The James–Stein estimator
 
-For `X ~ N(θ, I)` on `ℝ^p` with `p ≥ 3`, the James–Stein estimator
-`δ(X) = (1 - (p - 2) / ‖X‖²) X` has squared-error risk
+For $`X \sim N(\theta, I)` on $`\mathbb{R}^p` with $`p \ge 3`, the James–Stein estimator
+$`\delta(X) = \left(1 - \frac{p - 2}{\|X\|^2}\right) X` has squared-error risk
 
-`E‖δ(X) - θ‖² = p - (p - 2)² E‖X‖⁻²`,
+$`E\|\delta(X) - \theta\|^2 = p - (p - 2)^2 E\|X\|^{-2}`,
 
-which is strictly less than the risk `p` of `X` itself, at every `θ`. So `X` is inadmissible
-for the mean of a Gaussian vector in dimension at least `3`.
+which is strictly less than the risk $`p` of $`X` itself, at every $`\theta`. So $`X` is
+inadmissible for the mean of a Gaussian vector in dimension at least $`3`.
 
-The proof applies Stein's identity (`TauCeti.Probability.gaussian_integration_by_parts`) to the
-bounded fields `x ↦ (‖x‖² + ε)⁻¹ x`, which gives the risk of `x - c (‖x‖² + ε)⁻¹ x` for every
-`ε > 0`, and lets `ε → 0` by dominated convergence. The dominating function is integrable
-because `‖x‖⁻²` is (`TauCeti.Probability.integrable_inv_norm_sq_multivariateGaussian`).
+The proof applies Stein's identity ({name}`TauCeti.Probability.gaussian_integration_by_parts`) to
+the bounded fields $`x \mapsto (\|x\|^2 + \varepsilon)^{-1} x`, which gives the risk of
+$`x - c (\|x\|^2 + \varepsilon)^{-1} x` for every $`\varepsilon > 0`, and lets $`\varepsilon \to 0`
+by dominated convergence. The dominating function is integrable because $`\|x\|^{-2}` is
+({name}`TauCeti.Probability.integrable_inv_norm_sq_multivariateGaussian`).
 
 ## Main results
 
-* `TauCeti.james_stein_risk_eq_and_lt`: the risk of the James–Stein estimator, and its strict
-  domination of `X`.
+* {forward}`TauCeti.james_stein_risk_eq_and_lt`: the risk of the James–Stein estimator, and its
+  strict domination of $`X`.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer, 1995, Theorem 3.50, p. 163, and (3.54),
+* M. J. Schervish, _Theory of Statistics_, Springer, 1995, Theorem 3.50, p. 163, and (3.54),
   pp. 164–165.
-* W. James and C. Stein, *Estimation with quadratic loss*, Proc. Fourth Berkeley Symp. Math.
+* W. James and C. Stein, _Estimation with quadratic loss_, Proc. Fourth Berkeley Symp. Math.
   Statist. Probab. 1 (1961), 361–379.
 
-The proofs are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Inference/Gaussian.lean`.
+The proofs are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file
+[CKSD/Inference/Gaussian.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/Gaussian.lean).
 -/
 
 public section
@@ -58,8 +63,9 @@ namespace TauCeti
 
 variable {p : ℕ}
 
-/-- The regularized shrinkage field `y ↦ (‖y‖² + ε)⁻¹ y`, `ε > 0`, is differentiable, and its
-diagonal partial derivatives are `∂ᵢ gᵢ(x) = (‖x‖² + ε)⁻¹ - 2 xᵢ² / (‖x‖² + ε)²`. -/
+/-- The regularized shrinkage field $`y \mapsto (\|y\|^2 + \varepsilon)^{-1} y`, $`\varepsilon > 0`,
+is differentiable, and its diagonal partial derivatives are
+$`\partial_i g_i(x) = (\|x\|^2 + \varepsilon)^{-1} - \frac{2 x_i^2}{(\|x\|^2 + \varepsilon)^2}`. -/
 private theorem differentiable_and_fderiv_inv_norm_sq_add_smul {ε : ℝ} (hε : 0 < ε) :
     Differentiable ℝ (fun y : EuclideanSpace ℝ (Fin p) ↦ (‖y‖ ^ 2 + ε)⁻¹ • y) ∧
       ∀ (i : Fin p) (x : EuclideanSpace ℝ (Fin p)),
@@ -81,7 +87,8 @@ private theorem differentiable_and_fderiv_inv_norm_sq_add_smul {ε : ℝ} (hε :
     PiLp.neg_apply]
   ring
 
-/-- The diagonal partial derivatives of the regularized shrinkage field are bounded by `3 / ε`. -/
+/-- The diagonal partial derivatives of the regularized shrinkage field are bounded by
+$`3 / \varepsilon`. -/
 private theorem abs_inv_norm_sq_add_sub_le {ε : ℝ} (hε : 0 < ε) (x : EuclideanSpace ℝ (Fin p))
     (i : Fin p) : |(‖x‖ ^ 2 + ε)⁻¹ - 2 * x i ^ 2 / (‖x‖ ^ 2 + ε) ^ 2| ≤ 3 / ε := by
   have h1 : x i ^ 2 ≤ ‖x‖ ^ 2 := by
@@ -98,7 +105,8 @@ private theorem abs_inv_norm_sq_add_sub_le {ε : ℝ} (hε : 0 < ε) (x : Euclid
   rw [abs_le, h3]
   constructor <;> linarith
 
-/-- The regularized shrinkage field `y ↦ (‖y‖² + ε)⁻¹ y`, `ε > 0`, is in `L²` of `N(θ, I)`. -/
+/-- The regularized shrinkage field $`y \mapsto (\|y\|^2 + \varepsilon)^{-1} y`, $`\varepsilon > 0`,
+is in $`L^2` of $`N(\theta, I)`. -/
 private theorem memLp_inv_norm_sq_add_smul (θ : EuclideanSpace ℝ (Fin p)) {ε : ℝ} (hε : 0 < ε) :
     MemLp (fun y : EuclideanSpace ℝ (Fin p) ↦ (‖y‖ ^ 2 + ε)⁻¹ • y) 2
       (multivariateGaussian θ 1) := by
@@ -110,13 +118,15 @@ private theorem memLp_inv_norm_sq_add_smul (θ : EuclideanSpace ℝ (Fin p)) {ε
   exact mul_le_mul_of_nonneg_right (inv_anti₀ hε (by linarith [sq_nonneg ‖x‖])) (norm_nonneg _)
 
 /-- The squared norm of the regularized shrinkage field:
-`‖(‖x‖² + e)⁻¹ x‖² = ‖x‖² / (‖x‖² + e)²`. -/
+$`\|(\|x\|^2 + e)^{-1} x\|^2 = \frac{\|x\|^2}{(\|x\|^2 + e)^2}`. -/
 private theorem norm_inv_norm_sq_add_smul_sq (x : EuclideanSpace ℝ (Fin p)) (e : ℝ) :
     ‖(‖x‖ ^ 2 + e)⁻¹ • x‖ ^ 2 = ‖x‖ ^ 2 / (‖x‖ ^ 2 + e) ^ 2 := by
   rw [norm_smul, Real.norm_eq_abs, mul_pow, sq_abs, inv_pow, div_eq_mul_inv, mul_comm]
 
-/-- Stein's identity for the regularized shrinkage field `g(x) = (‖x‖² + ε)⁻¹ x` under
-`N(θ, I)`: `E⟪X - θ, g X⟫ = E[p (‖X‖² + ε)⁻¹ - 2 ‖X‖² / (‖X‖² + ε)²]`. -/
+/-- Stein's identity for the regularized shrinkage field $`g(x) = (\|x\|^2 + \varepsilon)^{-1} x`
+under $`N(\theta, I)`:
+$`E\langle X - \theta, g(X)\rangle = E\left[p (\|X\|^2 + \varepsilon)^{-1} - \frac{2 \|X\|^2}{(\|X\|^2 + \varepsilon)^2}\right]`.
+-/
 private theorem integral_inner_sub_inv_norm_sq_add_smul (θ : EuclideanSpace ℝ (Fin p)) {ε : ℝ}
     (hε : 0 < ε) :
     ∫ x, inner ℝ (x - θ) ((‖x‖ ^ 2 + ε)⁻¹ • x) ∂multivariateGaussian θ 1 =
@@ -151,7 +161,8 @@ private theorem integral_inner_sub_inv_norm_sq_add_smul (θ : EuclideanSpace ℝ
     integral_finsetSum _ fun i _ ↦ hdint i]
   exact Finset.sum_congr rfl fun i _ ↦ hstein i
 
-/-- The risk of the regularized James–Stein rule `x - c (‖x‖² + ε)⁻¹ x` under `N(θ, I)`. -/
+/-- The risk of the regularized James–Stein rule $`x - c (\|x\|^2 + \varepsilon)^{-1} x` under
+$`N(\theta, I)`. -/
 private theorem integral_norm_sub_sub_smul_inv_norm_sq_add_smul_sq
     (θ : EuclideanSpace ℝ (Fin p)) {ε : ℝ} (hε : 0 < ε) (c : ℝ) :
     ∫ x, ‖x - θ - c • ((‖x‖ ^ 2 + ε)⁻¹ • x)‖ ^ 2 ∂multivariateGaussian θ 1 =
@@ -186,7 +197,8 @@ private theorem integral_norm_sub_sub_smul_inv_norm_sq_add_smul_sq
 
 variable {ε : ℕ → ℝ}
 
-/-- The regularized weights `(‖x‖² + εₙ)⁻¹` converge to `‖x‖⁻²` at every `x ≠ 0`. -/
+/-- The regularized weights $`(\|x\|^2 + \varepsilon_n)^{-1}` converge to $`\|x\|^{-2}` at every
+$`x \ne 0`. -/
 private theorem tendsto_inv_norm_sq_add (hεlim : Tendsto ε atTop (𝓝 0))
     {x : EuclideanSpace ℝ (Fin p)} (hx : x ≠ 0) :
     Tendsto (fun n ↦ (‖x‖ ^ 2 + ε n)⁻¹) atTop (𝓝 (‖x‖ ^ 2)⁻¹) := by
@@ -194,8 +206,9 @@ private theorem tendsto_inv_norm_sq_add (hεlim : Tendsto ε atTop (𝓝 0))
   rw [add_zero] at h
   exact h.inv₀ (by positivity)
 
-/-- The risks of the regularized rules `x - c (‖x‖² + εₙ)⁻¹ x` converge to the risk of the
-rule `(1 - c / ‖x‖²) x` as `εₙ → 0`, given that `‖x‖⁻²` is integrable. -/
+/-- The risks of the regularized rules $`x - c (\|x\|^2 + \varepsilon_n)^{-1} x` converge to the
+risk of the rule $`\left(1 - \frac{c}{\|x\|^2}\right) x` as $`\varepsilon_n \to 0`, given that
+$`\|x\|^{-2}` is integrable. -/
 private theorem tendsto_integral_norm_sub_sub_smul_inv_norm_sq_add_smul_sq
     (θ : EuclideanSpace ℝ (Fin p)) (c : ℝ) (hε0 : ∀ n, 0 < ε n)
     (hεlim : Tendsto ε atTop (𝓝 0))
@@ -230,7 +243,8 @@ private theorem tendsto_integral_norm_sub_sub_smul_inv_norm_sq_add_smul_sq
     exact ((continuous_norm.tendsto _).comp ((tendsto_const_nhds (x := x - θ)).sub
       (((tendsto_inv_norm_sq_add hεlim hx).smul_const x).const_smul c))).pow 2
 
-/-- The two regularized integrals in the risk converge, to `E‖X‖⁻²` and `(p - 2) E‖X‖⁻²`. -/
+/-- The two regularized integrals in the risk converge, to $`E\|X\|^{-2}` and
+$`(p - 2) E\|X\|^{-2}`. -/
 private theorem tendsto_integrals_inv_norm_sq_add [Nonempty (Fin p)] (θ : EuclideanSpace ℝ (Fin p))
     (hε0 : ∀ n, 0 < ε n) (hεlim : Tendsto ε atTop (𝓝 0))
     (hJi : Integrable (fun x : EuclideanSpace ℝ (Fin p) ↦ (‖x‖ ^ 2)⁻¹) (multivariateGaussian θ 1)) :
@@ -272,9 +286,9 @@ private theorem tendsto_integrals_inv_norm_sq_add [Nonempty (Fin p)] (θ : Eucli
   simp_rw [heq, sub_mul]
   exact (hA.const_mul _).sub (hB.const_mul 2)
 
-/-- **The James–Stein estimator.** For `X ~ N(θ, I)` on `ℝ^p` with `p ≥ 3`, the estimator
-`(1 - (p - 2) / ‖X‖²) X` has risk `p - (p - 2)² E‖X‖⁻²`, which is strictly less than the risk
-`p` of `X`. -/
+/-- *The James–Stein estimator.* For $`X \sim N(\theta, I)` on $`\mathbb{R}^p` with $`p \ge 3`, the
+estimator $`\left(1 - \frac{p - 2}{\|X\|^2}\right) X` has risk $`p - (p - 2)^2 E\|X\|^{-2}`, which
+is strictly less than the risk {lean}`p` of $`X`. -/
 theorem james_stein_risk_eq_and_lt (hp : 3 ≤ p) (θ : EuclideanSpace ℝ (Fin p)) :
     ∫ x, ‖(1 - ((p : ℝ) - 2) / ‖x‖ ^ 2) • x - θ‖ ^ 2 ∂multivariateGaussian θ 1 =
         p - ((p : ℝ) - 2) ^ 2 * ∫ x, (‖x‖ ^ 2)⁻¹ ∂multivariateGaussian θ 1 ∧

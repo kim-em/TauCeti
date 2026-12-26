@@ -9,19 +9,22 @@ public import Mathlib.Algebra.Ring.Action.Invariant
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.Topology.Algebra.Valued.ValuativeRel
 import TauCeti.RingTheory.DiscreteValuationRing.Uniformizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Group actions preserving the valuation of a valued field
 
-A group acting on a field `L` with a valuative relation and preserving the integer ring `𝒪[L]`
-preserves the valuation of every element, as soon as `𝒪[L]` is a discrete valuation ring: the
-action carries irreducible elements of `𝒪[L]` to irreducible elements, which are associated to
-them, and units have valuation one.
+A group acting on a field $`L` with a valuative relation and preserving the integer ring
+$`\mathcal{O}[L]` preserves the valuation of every element, as soon as $`\mathcal{O}[L]` is a
+discrete valuation ring: the action carries irreducible elements of $`\mathcal{O}[L]` to irreducible
+elements, which are associated to them, and units have valuation one.
 
 ## Main results
 
-* `TauCeti.coe_smul_integer`: the action on `𝒪[L]` read in `L`.
-* `TauCeti.valuation_smul`: the action preserves the valuation of every element of `L`.
+* {forward}`TauCeti.coe_smul_integer`: the action on $`\mathcal{O}[L]` read in $`L`.
+* {forward}`TauCeti.valuation_smul`: the action preserves the valuation of every element of $`L`.
 -/
 
 public section
@@ -36,14 +39,14 @@ section ValuationSMul
 variable {L : Type*} [Field L] [ValuativeRel L]
 variable {G : Type*} [Group G] [MulSemiringAction G L] [IsInvariantSubring G 𝒪[L]]
 
-/-- The image of an integer of `L` under the action, read in `L`. This is `map_smul` for the
-equivariant inclusion `IsInvariantSubring.subtypeHom`. -/
+/-- The image of an integer of {lean}`L` under the action, read in {lean}`L`. This is
+{name}`map_smul` for the equivariant inclusion {name}`IsInvariantSubring.subtypeHom`. -/
 @[simp]
 theorem coe_smul_integer (σ : G) (y : 𝒪[L]) : ((σ • y : 𝒪[L]) : L) = σ • (y : L) :=
   map_smul (IsInvariantSubring.subtypeHom G 𝒪[L]) σ y
 
 variable [IsDiscreteValuationRing 𝒪[L]] in
-/-- The action preserves the valuation of every integer of `L`. -/
+/-- The action preserves the valuation of every integer of {lean}`L`. -/
 private theorem valuation_smul_integer (σ : G) (x : 𝒪[L]) :
     valuation L (σ • (x : L)) = valuation L (x : L) := by
   have hirr (π : 𝒪[L]) (hπ : Irreducible π) :
@@ -69,7 +72,7 @@ private theorem valuation_smul_integer (σ : G) (x : 𝒪[L]) :
   rw [coe_smul_integer, hirr π hπ]
 
 variable [IsDiscreteValuationRing 𝒪[L]] in
-/-- The action preserves the valuation of every element of `L`. -/
+/-- The action preserves the valuation of every element of {lean}`L`. -/
 @[simp]
 theorem valuation_smul (σ : G) (x : L) : valuation L (σ • x) = valuation L x := by
   by_cases hx : valuation L x ≤ 1

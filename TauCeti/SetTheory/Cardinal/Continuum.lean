@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting and the continuum
 
-A companion to the comparison lemmas of `Mathlib.SetTheory.Cardinal.Continuum`
-(`Cardinal.lift_le_continuum`, `Cardinal.lift_lt_continuum` and their mirror images).
+A companion to the comparison lemmas of {module}`Mathlib.SetTheory.Cardinal.Continuum`
+({name}`Cardinal.lift_le_continuum`, {name}`Cardinal.lift_lt_continuum` and their mirror images).
 
 ## Main results
 
-* `Cardinal.lift_eq_continuum`: a lifted cardinal equals `𝔠` if and only if the cardinal does.
+* {forward}`Cardinal.lift_eq_continuum`: a lifted cardinal equals $`\mathfrak{c}` if and only if the
+  cardinal does.
 -/
 
 public section

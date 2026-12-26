@@ -8,47 +8,51 @@ module
 public import TauCeti.SetTheory.Forcing.PName.Completion
 public import TauCeti.SetTheory.Forcing.PName.Map
 public import TauCeti.SetTheory.Forcing.RegularCompletion.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forcing along dense maps of conditions
 
-Let `f : P →o Q` be a *dense map* of preorders of forcing conditions: a monotone map that reflects
-compatibility (if `f p` and `f p'` have a common strengthening, so do `p` and `p'`) and whose range
-is dense (every condition of `Q` lies above some `f p`). It acts on poset names by mapping their
-conditions (`TauCeti.Forcing.PName.map`). This file proves that forcing is invariant under this
-action: a condition `p` forces a formula of set theory, with its quantifiers ranging over a family
-`N` of `P`-names, exactly when `f p` forces it with the quantifiers ranging over the mapped family
-and the variables assigned the mapped names. Every order isomorphism is a dense map, so in
-particular forcing is equivariant under automorphisms of the forcing notion, the symmetry behind
-weak homogeneity (`TauCeti.Forcing.IsWeaklyHomogeneous`).
+Let $`f : P \to o Q` be a _dense map_ of preorders of forcing conditions: a monotone map that
+reflects compatibility (if $`f(p)` and $`f(p')` have a common strengthening, so do $`p` and $`p'`)
+and whose range is dense (every condition of $`Q` lies above some $`f(p)`). It acts on poset names
+by mapping their conditions ({name}`TauCeti.Forcing.PName.map`). This file proves that forcing is
+invariant under this action: a condition $`p` forces a formula of set theory, with its quantifiers
+ranging over a family $`N` of $`P`-names, exactly when $`f(p)` forces it with the quantifiers
+ranging over the mapped family and the variables assigned the mapped names. Every order isomorphism
+is a dense map, so in particular forcing is equivariant under automorphisms of the forcing notion,
+the symmetry behind weak homogeneity
+({name (scope := "TauCeti.SetTheory.Forcing.Homogeneous")}`TauCeti.Forcing.IsWeaklyHomogeneous`).
 
 ## Implementation notes
 
-A dense map followed by a completion map of `Q` is a completion map of `P`
-(`TauCeti.Forcing.CompletionMap.comp`), and mapping conditions and then relabelling is relabelling
-along the composite (`TauCeti.Forcing.PName.relabel_map`). So, by
-`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`, forcing at `f p` and forcing at `p` both
-compare with the same Boolean value in the regular completion of `Q`, taken over the same family
-of relabelled names; no separate induction on formulas is needed.
+A dense map followed by a completion map of $`Q` is a completion map of $`P`
+({name}`TauCeti.Forcing.CompletionMap.comp`), and mapping conditions and then relabelling is
+relabelling along the composite ({name}`TauCeti.Forcing.PName.relabel_map`). So, by
+{name}`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`, forcing at $`f(p)` and forcing at $`p`
+both compare with the same Boolean value in the regular completion of $`Q`, taken over the same
+family of relabelled names; no separate induction on formulas is needed.
 
-The quantifier domains are related as in `TauCeti.Forcing.BName.truth_map`: a surjection `g` from
-`N` onto the family `M` of `Q`-names sends each name to its image, which covers both the image of
-`N` and, for an automorphism `π`, a family `N` closed under `π` and its inverse (equivalently, one
-that `π` maps onto itself, as a family closed under all automorphisms is).
+The quantifier domains are related as in {name}`TauCeti.Forcing.BName.truth_map`: a surjection $`g`
+from $`N` onto the family $`M` of $`Q`-names sends each name to its image, which covers both the
+image of $`N` and, for an automorphism $`\pi`, a family $`N` closed under $`\pi` and its inverse
+(equivalently, one that $`\pi` maps onto itself, as a family closed under all automorphisms is).
 
 ## Main declarations
 
-* `TauCeti.Forcing.PName.forcesEq_map_iff`, `TauCeti.Forcing.PName.forcesMem_map_iff`: atomic
-  forcing along a dense map.
-* `TauCeti.Forcing.PName.forces_map_iff`: forcing of formulas along a dense map.
-* `TauCeti.Forcing.PName.forces_map_orderIso_iff`: equivariance of forcing under order
+* {forward}`TauCeti.Forcing.PName.forcesEq_map_iff`,
+  {forward}`TauCeti.Forcing.PName.forcesMem_map_iff`: atomic forcing along a dense map.
+* {forward}`TauCeti.Forcing.PName.forces_map_iff`: forcing of formulas along a dense map.
+* {forward}`TauCeti.Forcing.PName.forces_map_orderIso_iff`: equivariance of forcing under order
   isomorphisms.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §7 (dense embeddings, and forcing transferred along them).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (automorphisms
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (automorphisms
   of forcing notions acting on names).
 -/
 
@@ -70,25 +74,26 @@ variable (f : P →o Q) (hf : ∀ p p', (∃ s, s ≤ f p ∧ s ≤ f p') → �
 
 include hf hd
 
-/-- Atomic forcing of equality along a dense map: `f p` forces the mapped names equal exactly when
-`p` forces the names equal. -/
+/-- Atomic forcing of equality along a dense map: {lean}`f p` forces the mapped names equal exactly
+when {lean}`p` forces the names equal. -/
 theorem forcesEq_map_iff : (σ.map f).ForcesEq (τ.map f) (f p) ↔ σ.ForcesEq τ p := by
   -- Both sides compare with the same Boolean value in the regular completion of `Q`.
   rw [regularCompletionMap.forcesEq_iff_le_eqVal_relabel,
     (regularCompletionMap.comp f hf hd).forcesEq_iff_le_eqVal_relabel, relabel_map, relabel_map,
     CompletionMap.coe_comp, Function.comp_apply]
 
-/-- Atomic forcing of membership along a dense map: `f p` forces membership between the mapped
-names exactly when `p` forces membership between the names. -/
+/-- Atomic forcing of membership along a dense map: {lean}`f p` forces membership between the mapped
+names exactly when {lean}`p` forces membership between the names. -/
 theorem forcesMem_map_iff : (σ.map f).ForcesMem (τ.map f) (f p) ↔ σ.ForcesMem τ p := by
   rw [regularCompletionMap.forcesMem_iff_le_memVal_relabel,
     (regularCompletionMap.comp f hf hd).forcesMem_iff_le_memVal_relabel, relabel_map, relabel_map,
     CompletionMap.coe_comp, Function.comp_apply]
 
-/-- **Forcing along a dense map.** Let `g` map a family `N` of `P`-names onto a family `M` of
-`Q`-names, sending each name to its image under `f`. Then `f p` forces a formula of set theory,
-with its quantifiers ranging over `M` and its variables assigned the images of the names assigned
-by `v` and `xs`, exactly when `p` forces it with the quantifiers ranging over `N`. -/
+/-- *Forcing along a dense map.* Let {lean}`g` map a family {lean}`N` of {lean}`P`-names onto a
+family {lean}`M` of {lean}`Q`-names, sending each name to its image under {lean}`f`. Then
+{lean}`f p` forces a formula of set theory, with its quantifiers ranging over {lean}`M` and its
+variables assigned the images of the names assigned by {lean}`v` and {lean}`xs`, exactly when
+{lean}`p` forces it with the quantifiers ranging over {lean}`N`. -/
 theorem forces_map_iff {N : Set (PName.{u, w} P)} {M : Set (PName.{u', w} Q)} {g : N → M}
     (hg : Function.Surjective g) (hgf : ∀ τ, (g τ).val = τ.val.map f)
     (φ : Language.set.BoundedFormula α n) (v : α → N) (xs : Fin n → N) :
@@ -120,10 +125,10 @@ theorem forces_map_iff {N : Set (PName.{u, w} P)} {M : Set (PName.{u', w} Q)} {g
 
 end DenseMap
 
-/-- **Equivariance of forcing.** Let `g` map a family `N` of `P`-names onto a family `M` of
-`Q`-names, sending each name to its image under the order isomorphism `π`. Then `π p` forces a
-formula over `M` with the mapped names assigned to its variables exactly when `p` forces it over
-`N`. -/
+/-- *Equivariance of forcing.* Let {lean}`g` map a family {lean}`N` of {lean}`P`-names onto a family
+{lean}`M` of {lean}`Q`-names, sending each name to its image under the order isomorphism {lean}`π`.
+Then {lean}`π p` forces a formula over {lean}`M` with the mapped names assigned to its variables
+exactly when {lean}`p` forces it over {lean}`N`. -/
 theorem forces_map_orderIso_iff (π : P ≃o Q) {N : Set (PName.{u, w} P)}
     {M : Set (PName.{u', w} Q)} {g : N → M} (hg : Function.Surjective g)
     (hgπ : ∀ τ, (g τ).val = τ.val.map π) (φ : Language.set.BoundedFormula α n) (v : α → N)

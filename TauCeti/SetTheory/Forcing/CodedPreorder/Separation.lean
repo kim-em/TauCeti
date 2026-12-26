@@ -6,49 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Truth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separation in the generic extension
 
-Let `P` be a preorder of forcing conditions coded in a transitive model `M` of ZF, and `G` a filter
-of conditions generic over `M`. This file proves that the extension `M[G]`, the valuations at `G`
-of the ground names (`TauCeti.Forcing.CodedPreorder.groundNames`), satisfies every instance of the
-Separation schema (`TauCeti.Forcing.CodedPreorder.realize_separation_extension`).
+Let $`P` be a preorder of forcing conditions coded in a transitive model $`M` of ZF, and $`G` a
+filter of conditions generic over $`M`. This file proves that the extension $`M[G]`, the valuations
+at $`G` of the ground names ({name}`TauCeti.Forcing.CodedPreorder.groundNames`), satisfies every
+instance of the Separation schema
+({forward}`TauCeti.Forcing.CodedPreorder.realize_separation_extension`).
 
-The subset of a set `σ[G]` of the extension cut out by a formula `φ` with parameters `τ[G]` is the
-valuation of the *separation name*
-`{⟨π, p⟩ | ⟨π, q⟩ ∈ σ for some condition q ≥ p, and p ⊩ φ(π, τ)}`.
-For a general predicate `Φ` between a set `π` and a condition `p` in place of forcing, the name
-code with these pairs is `TauCeti.Forcing.CodedPreorder.sepCode`. It is a name code when `σ` is
-one, and its valuation at any set `G` of conditions consists of the valuations of the `π` with
-`⟨π, q⟩ ∈ σ` for some `q`, and some `p ∈ G` below `q` with `Φ π p`. When `Φ` is definable over `M`
-it is an element of `M`, by Separation in `M`; for forcing this is the definability of forcing over
-the ground (`TauCeti.Forcing.CodedPreorder.definable_forces_sumElim`). For a filter generic over
-`M`, the truth lemma (`TauCeti.Forcing.CodedPreorder.realize_toExtension_iff_exists_forces`)
-identifies the valuation with the elements of `σ[G]` satisfying `φ` in `M[G]`
-(`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sepCode_forces`). No Choice is needed in `M`.
+The subset of a set $`\sigma[G]` of the extension cut out by a formula $`\varphi` with parameters
+$`\tau[G]` is the valuation of the _separation name_
+$`\{\langle\pi, p\rangle \mid \langle\pi, q\rangle \in \sigma \text{ for some condition } q \ge p, \text{ and } p \Vdash \varphi(\pi, \tau)\}`.
+For a general predicate $`\Phi` between a set $`\pi` and a condition $`p` in place of forcing, the
+name code with these pairs is {forward}`TauCeti.Forcing.CodedPreorder.sepCode`. It is a name code
+when $`\sigma` is one, and its valuation at any set $`G` of conditions consists of the valuations of
+the $`\pi` with $`\langle\pi, q\rangle \in \sigma` for some $`q`, and some $`p \in G` below $`q`
+with $`\Phi \pi p`. When $`\Phi` is definable over $`M` it is an element of $`M`, by Separation in
+$`M`; for forcing this is the definability of forcing over the ground
+({name}`TauCeti.Forcing.CodedPreorder.definable_forces_sumElim`). For a filter generic over $`M`,
+the truth lemma ({name}`TauCeti.Forcing.CodedPreorder.realize_toExtension_iff_exists_forces`)
+identifies the valuation with the elements of $`\sigma[G]` satisfying $`\varphi` in $`M[G]`
+({forward}`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sepCode_forces`). No Choice is needed in
+$`M`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.sepCode`: the name code of the pairs `⟨π, p⟩` with `⟨π, q⟩ ∈ x`,
-  `p ≤ q` and `Φ π p`.
-* `TauCeti.Forcing.CodedPreorder.mem_sepCode`, `TauCeti.Forcing.CodedPreorder.isNameCode_sepCode`,
-  `TauCeti.Forcing.CodedPreorder.sepCode_mem`,
-  `TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_sepCode`: its elements, that it is a name
-  code, that it belongs to the ground for a definable `Φ`, and its valuations.
-* `TauCeti.Forcing.CodedPreorder.sepCode_forces_mem`,
-  `TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sepCode_forces`: the separation name of forcing
-  lies in the ground, and its valuation equation at a filter generic over the ground.
-* `TauCeti.Forcing.CodedPreorder.realize_separation_extension`: the generic extension satisfies
-  the Separation schema.
+* {forward}`TauCeti.Forcing.CodedPreorder.sepCode`: the name code of the pairs
+  $`\langle\pi, p\rangle` with $`\langle\pi, q\rangle \in x`, $`p \le q` and $`\Phi \pi p`.
+* {forward}`TauCeti.Forcing.CodedPreorder.mem_sepCode`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isNameCode_sepCode`,
+  {forward}`TauCeti.Forcing.CodedPreorder.sepCode_mem`,
+  {forward}`TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_sepCode`: its elements, that it is a
+  name code, that it belongs to the ground for a definable $`\Phi`, and its valuations.
+* {forward}`TauCeti.Forcing.CodedPreorder.sepCode_forces_mem`,
+  {forward}`TauCeti.Forcing.CodedPreorder.mk_val_decodeName_sepCode_forces`: the separation name of
+  forcing lies in the ground, and its valuation equation at a filter generic over the ground.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_separation_extension`: the generic extension
+  satisfies the Separation schema.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII, §4 (the name `{⟨π, p⟩ | π ∈ dom σ, p ⊩ π ∈ σ ∧ φ(π, τ)}` witnessing Separation in
-  `M[G]`, whose membership in `M` is the definability of forcing). The name used here is a variant:
-  asking `p` to lie below the condition of a pair `⟨π, q⟩ ∈ σ` replaces forcing `π ∈ σ`.
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14, the Separation
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980), Chapter
+  VII, §4 (the name
+  $`\{\langle\pi, p\rangle \mid \pi \in \operatorname{dom} \sigma, p \Vdash \pi \in \sigma \land \varphi(\pi, \tau)\}`
+  witnessing Separation in $`M[G]`, whose membership in $`M` is the definability of forcing). The
+  name used here is a variant: asking $`p` to lie below the condition of a pair
+  $`\langle\pi, q\rangle \in \sigma` replaces forcing $`\pi \in \sigma`.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14, the Separation
   part of the proof of the Generic Model Theorem (Theorem 14.5), that the generic extension
   satisfies ZF.
 -/
@@ -67,15 +76,15 @@ variable {M : ZFSet.{u}} {P : CodedPreorder M} {x z : ZFSet.{u}}
 /-! ### The separation name of a predicate -/
 
 variable (P) in
-/-- The **separation name** of a name code `x` by a predicate `Φ` between sets and conditions: the
-set of pairs `⟨π, p⟩` of a set `π` and a condition `p` such that `x` contains a pair `⟨π, q⟩` with
-`p ≤ q` and `Φ π p`. -/
+/-- The *separation name* of a name code {lean}`x` by a predicate {lean}`Φ` between sets and
+conditions: the set of pairs $`\langle\pi, p\rangle` of a set $`\pi` and a condition $`p` such that
+{lean}`x` contains a pair $`\langle\pi, q\rangle` with $`p \le q` and $`\Phi \pi p`. -/
 noncomputable def sepCode (x : ZFSet.{u}) (Φ : ZFSet.{u} → P.Cond → Prop) : ZFSet.{u} :=
   (prod (⋃₀ ⋃₀ x) (P.carrier : ZFSet.{u})).sep fun w ↦
     ∃ π, ∃ p q : P.Cond, w = pair π p.val ∧ pair π q.val ∈ x ∧ p ≤ q ∧ Φ π p
 
-/-- The elements of the separation name of `x` by `Φ` are the pairs `⟨π, p⟩` with `⟨π, q⟩ ∈ x`,
-`p ≤ q` and `Φ π p`. -/
+/-- The elements of the separation name of {lean}`x` by {lean}`Φ` are the pairs
+$`\langle\pi, p\rangle` with $`\langle\pi, q\rangle \in x`, $`p \le q` and $`\Phi \pi p`. -/
 theorem mem_sepCode {w : ZFSet.{u}} : w ∈ P.sepCode x Φ ↔
     ∃ π, ∃ p q : P.Cond, w = pair π p.val ∧ pair π q.val ∈ x ∧ p ≤ q ∧ Φ π p := by
   rw [sepCode, mem_sep, and_iff_right_iff_imp]
@@ -84,8 +93,9 @@ theorem mem_sepCode {w : ZFSet.{u}} : w ∈ P.sepCode x Φ ↔
   exact mem_prod.2 ⟨π, mem_sUnion_of_mem (mem_singleton.2 rfl)
     (mem_sUnion_of_mem (singleton_mem_pair π q.val) hπ), p.val, p.mem_carrier, rfl⟩
 
-/-- A pair `⟨π, p⟩` with `p` a condition belongs to the separation name of `x` by `Φ` exactly when
-`⟨π, q⟩ ∈ x` for some condition `q ≥ p`, and `Φ π p`. -/
+/-- A pair $`\langle\pi, p\rangle` with {lean}`p` a condition belongs to the separation name of
+{lean}`x` by {lean}`Φ` exactly when $`\langle\pi, q\rangle \in x` for some condition $`q \ge p`, and
+{lean}`Φ π p`. -/
 @[simp]
 theorem pair_mem_sepCode {π : ZFSet.{u}} {p : P.Cond} :
     pair π p.val ∈ P.sepCode x Φ ↔ (∃ q : P.Cond, pair π q.val ∈ x ∧ p ≤ q) ∧ Φ π p := by
@@ -104,18 +114,19 @@ theorem isNameCode_sepCode (hx : P.IsNameCode x) : P.IsNameCode (P.sepCode x Φ)
   obtain ⟨π, p, q, rfl, hπ, -, -⟩ := mem_sepCode.1 hw
   exact ⟨π, p.val, p.mem_carrier, rfl, (hx.of_pair_mem hπ).1⟩
 
-/-- **Valuations of a separation name.** A set belongs to the valuation at `G` of the separation
-name of `x` by `Φ` exactly when it is the valuation of the name coded by `π`, for some pairs
-`⟨π, q⟩ ∈ x` and `p ∈ G` with `p ≤ q` and `Φ π p`. -/
+/-- *Valuations of a separation name.* A set belongs to the valuation at {lean}`G` of the separation
+name of {lean}`x` by {lean}`Φ` exactly when it is the valuation of the name coded by $`\pi`, for
+some pairs $`\langle\pi, q\rangle \in x` and $`p \in G` with $`p \le q` and $`\Phi \pi p`. -/
 theorem mem_mk_val_decodeName_sepCode {G : Set P.Cond} :
     z ∈ ZFSet.mk ((P.decodeName (P.sepCode x Φ)).val G) ↔
       ∃ π, ∃ p ∈ G, (∃ q : P.Cond, pair π q.val ∈ x ∧ p ≤ q) ∧ Φ π p ∧
         z = ZFSet.mk ((P.decodeName π).val G) := by
   simp only [mem_mk_val_decodeName_iff, pair_mem_sepCode, and_assoc]
 
-/-- **The separation name of a definable predicate lies in the ground.** Over a transitive model
-`M` of ZF, the separation name of an element `x` of `M` by a predicate `Φ` is an element of `M`, as
-soon as `Φ`, between a condition and an element of `M`, is definable over `M`. -/
+/-- *The separation name of a definable predicate lies in the ground.* Over a transitive model
+{lean}`M` of ZF, the separation name of an element {lean}`x` of {lean}`M` by a predicate {lean}`Φ`
+is an element of {lean}`M`, as soon as {lean}`Φ`, between a condition and an element of {lean}`M`,
+is definable over {lean}`M`. -/
 theorem sepCode_mem (hM : M.IsTransitive) [M ⊨ Theory.zf] (hx : x ∈ M)
     (hΦ : (Set.univ : Set M).Definable Language.set {v : Fin 2 → M |
       ∃ hc : (v 0 : ZFSet.{u}) ∈ (P.carrier : ZFSet.{u}), Φ (v 1) ⟨v 0, hc⟩}) :
@@ -160,7 +171,7 @@ variable (hM : M.IsTransitive) [M ⊨ Theory.zf] {α : Type*} [Finite α]
 include hM
 
 /-- The truth lemma at a formula with parameters and one further variable, assigned the ground
-names `v` and `τ`. -/
+names {lean}`v` and {lean}`τ`. -/
 private theorem realize_toExtension_sumElim_iff {G : PFilter P.Cond}
     (hG : G.IsGeneric P.codedDenseSets) (φ : Language.set.Formula (α ⊕ Fin 1))
     (v : α → P.groundNames) (τ : P.groundNames) :
@@ -177,9 +188,9 @@ private theorem realize_toExtension_sumElim_iff {G : PFilter P.Cond}
   rw [← realize_toExtension_iff_exists_forces hM hG, h, Formula.Realize]
   exact iff_of_eq (congrArg _ (Subsingleton.elim _ _))
 
-/-- Forcing of a formula with parameters assigned the ground names `v`, as a relation between a
-condition and the code of the name assigned to the further variable, is definable over the
-ground. -/
+/-- Forcing of a formula with parameters assigned the ground names {lean}`v`, as a relation between
+a condition and the code of the name assigned to the further variable, is definable over the ground.
+-/
 private theorem definable_forces_sepCode (φ : Language.set.Formula (α ⊕ Fin 1))
     (v : α → P.groundNames) :
     (Set.univ : Set M).Definable Language.set {w : Fin 2 → M |
@@ -201,24 +212,24 @@ private theorem definable_forces_sepCode (φ : Language.set.Formula (α ⊕ Fin 
   rw [Fin.fin_one_eq_zero i]
   rfl
 
-/-- **The separation name of forcing lies in the ground.** Over a transitive model `M` of ZF, the
-separation name of an element `x` of `M` by forcing of a formula `φ`, with parameters assigned the
-ground names `v` and the further variable assigned the ground name coded by `π`, is an element of
-`M`. -/
+/-- *The separation name of forcing lies in the ground.* Over a transitive model {lean}`M` of ZF,
+the separation name of an element {lean}`x` of {lean}`M` by forcing of a formula {lean}`φ`, with
+parameters assigned the ground names {lean}`v` and the further variable assigned the ground name
+coded by $`\pi`, is an element of {lean}`M`. -/
 theorem sepCode_forces_mem (hxM : x ∈ M) (φ : Language.set.Formula (α ⊕ Fin 1))
     (v : α → P.groundNames) :
     P.sepCode x (fun π p ↦ ∃ τ : P.groundNames, (P.IsNameCode π ∧ P.decodeName π = τ) ∧
       PName.Forces P.groundNames φ (Sum.elim v ![τ]) Fin.elim0 p) ∈ M :=
   sepCode_mem hM hxM (definable_forces_sepCode hM φ v)
 
-/-- **The valuation equation of the separation name.** Let `M` be a transitive model of ZF, `P` a
-preorder coded in `M`, and `G` a filter generic over `M`. Let `x ∈ M` be a name code and `φ` a
-formula of set theory with one distinguished variable and parameters indexed by a finite type,
-assigned ground names `v`. Take the separation name of `x` by the predicate saying that `π` is a
-name code and the condition `p` forces `φ` at `v` and the ground name coded by `π`, the
-quantifiers ranging over the ground names. Its valuation at `G` consists of the elements `z` of
-the valuation of the name coded by `x` such that `φ(z)` holds in the extension `M[G]` at the
-valuations of `v`. -/
+/-- *The valuation equation of the separation name.* Let {lean}`M` be a transitive model of ZF,
+{lean}`P` a preorder coded in {lean}`M`, and {lean}`G` a filter generic over {lean}`M`. Let
+$`x \in M` be a name code and {lean}`φ` a formula of set theory with one distinguished variable and
+parameters indexed by a finite type, assigned ground names {lean}`v`. Take the separation name of
+{lean}`x` by the predicate saying that $`\pi` is a name code and the condition $`p` forces {lean}`φ`
+at {lean}`v` and the ground name coded by $`\pi`, the quantifiers ranging over the ground names. Its
+valuation at {lean}`G` consists of the elements $`z` of the valuation of the name coded by {lean}`x`
+such that $`\varphi(z)` holds in the extension $`M[G]` at the valuations of {lean}`v`. -/
 theorem mk_val_decodeName_sepCode_forces {G : PFilter P.Cond}
     (hG : G.IsGeneric P.codedDenseSets) (hxM : x ∈ M) (hx : P.IsNameCode x)
     (φ : Language.set.Formula (α ⊕ Fin 1)) (v : α → P.groundNames) :
@@ -247,10 +258,10 @@ theorem mk_val_decodeName_sepCode_forces {G : PFilter P.Cond}
     obtain ⟨r, hr, hrp, hrq⟩ := G.directed p hp q hq
     exact ⟨π, r, hr, ⟨q, hπ, hrq⟩, ⟨τ, ⟨hπ', rfl⟩, hF.mono hrp⟩, rfl⟩
 
-/-- **The generic extension satisfies Separation.** Let `M` be a transitive model of ZF, `P` a
-preorder coded in `M`, and `G` a filter generic over `M`. The extension `M[G]`, the valuations at
-`G` of the ground names, satisfies the instance of the Separation schema for every formula of set
-theory whose parameters are indexed by a finite type. -/
+/-- *The generic extension satisfies Separation.* Let {lean}`M` be a transitive model of ZF,
+{lean}`P` a preorder coded in {lean}`M`, and {lean}`G` a filter generic over {lean}`M`. The
+extension $`M[G]`, the valuations at {lean}`G` of the ground names, satisfies the instance of the
+Separation schema for every formula of set theory whose parameters are indexed by a finite type. -/
 theorem realize_separation_extension {G : PFilter P.Cond} (hG : G.IsGeneric P.codedDenseSets)
     (φ : Language.set.Formula (α ⊕ Fin 1)) :
     PName.extension P.groundNames G ⊨ set.separation φ := by

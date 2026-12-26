@@ -10,28 +10,33 @@ import Mathlib.FieldTheory.Finiteness
 import Mathlib.FieldTheory.Minpoly.Field
 import Mathlib.FieldTheory.Minpoly.Finite
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue fields of valued field extensions and roots of reduced polynomials
 
-Let `W` be a valuation subring of a field `L` lying over a valuation subring `V` of a subfield
-`K`, that is `W.comap (algebraMap K L) = V`. A root `x ∈ L` of a monic polynomial `g` over `V` is
-integral over `V`, so it lies in `W`, and its residue is a root of the reduction of `g` modulo the
-maximal ideal of `V`, read in the residue field of `W`. When this reduction is irreducible, it is
-the minimal polynomial of the residue of `x` over the residue field `k_V`, so the residue degree
-`[k_W : k_V]` is at least the degree of `g`. With finite residue fields this is a lower bound for
-the order of `k_W`. It is the standard way of exhibiting unramified extensions, for instance the
-unramified extensions of `ℚ_p` obtained from lifts of irreducible polynomials over `𝔽_p`.
+Let $`W` be a valuation subring of a field $`L` lying over a valuation subring $`V` of a subfield
+$`K`, that is $`W` comapped along $`\operatorname{algebraMap}(K, L)` equals $`V`, i.e.
+{name}`ValuationSubring.comap` of $`W` along {name}`algebraMap` $`K\ L`. A root $`x \in L` of a
+monic polynomial $`g` over $`V` is integral over $`V`, so it lies in $`W`, and its residue is a root
+of the reduction of $`g` modulo the maximal ideal of $`V`, read in the residue field of $`W`. When
+this reduction is irreducible, it is the minimal polynomial of the residue of $`x` over the residue
+field $`k_V`, so the residue degree $`[k_W : k_V]` is at least the degree of $`g`. With finite
+residue fields this is a lower bound for the order of $`k_W`. It is the standard way of exhibiting
+unramified extensions, for instance the unramified extensions of $`\mathbb{Q}_p` obtained from lifts
+of irreducible polynomials over $`\mathbb{F}_p`.
 
 ## Main results
 
-* `ValuationSubring.natCard_pow_natDegree_le_natCard_residueField`: if `k_W` is finite, `g` is a
-  monic polynomial over `V` with irreducible reduction, and `g` has a root in `L`, then
-  `#k_V ^ deg g ≤ #k_W`.
+* {forward}`ValuationSubring.natCard_pow_natDegree_le_natCard_residueField`: if $`k_W` is finite,
+  $`g` is a monic polynomial over $`V` with irreducible reduction, and $`g` has a root in $`L`, then
+  $`\#k_V^{\deg g} \le \#k_W`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer, 1979, Chapter I, §6.
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer, 1979, Chapter I, §6.
 -/
 
 public section
@@ -42,11 +47,12 @@ namespace ValuationSubring
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **A root of a monic polynomial with irreducible reduction bounds the residue field from
-below.** Let `W` be a valuation subring of `L` with finite residue field, lying over the valuation
-subring `V` of `K`. If `g` is a monic polynomial over `V` whose reduction modulo the maximal ideal
-of `V` is irreducible, and `g` has a root in `L`, then the residue field of `W` has at least
-`#k_V ^ deg g` elements, where `k_V` is the residue field of `V`. -/
+/-- *A root of a monic polynomial with irreducible reduction bounds the residue field from below.*
+Let {lean}`W` be a valuation subring of {lean}`L` with finite residue field, lying over the
+valuation subring {lean}`V` of {lean}`K`. If {lean}`g` is a monic polynomial over {lean}`V` whose
+reduction modulo the maximal ideal of {lean}`V` is irreducible, and {lean}`g` has a root in
+{lean}`L`, then the residue field of {lean}`W` has at least $`\#k_V^{\deg g}` elements, where $`k_V`
+is the residue field of {lean}`V`. -/
 theorem natCard_pow_natDegree_le_natCard_residueField (W : ValuationSubring L)
     {V : ValuationSubring K} (hW : W.comap (algebraMap K L) = V) [Finite (ResidueField W)]
     {g : V[X]} (hg : g.Monic) (hirr : Irreducible (g.map (residue V))) {x : L}

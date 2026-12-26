@@ -10,16 +10,18 @@ public import Mathlib.RingTheory.WittVector.Truncated
 import TauCeti.RingTheory.WittVector.Ramified.PTypical
 import TauCeti.RingTheory.WittVector.Units
 
+set_option doc.verso true
+
 /-!
 # Ghost components of truncated Witt vectors
 
-The first `n` ghost components of a Witt vector depend only on its truncation
-to length `n`. When multiplication by `p` on the coefficient ring is injective,
+The first $`n` ghost components of a Witt vector depend only on its truncation
+to length $`n`. When multiplication by $`p` on the coefficient ring is injective,
 these components determine the entire truncated vector.
 
 ## References
 
-* Langer and Zink, *De Rham–Witt cohomology for a proper and smooth morphism*,
+* Langer and Zink, _De Rham–Witt cohomology for a proper and smooth morphism_,
   §1.1.
 -/
 
@@ -31,7 +33,7 @@ open scoped nonZeroDivisors
 
 variable {p n : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
 
-/-- The `i`th ghost component of a Witt vector truncated to length `n`. -/
+/-- The {lean}`i`th ghost component of a Witt vector truncated to length {lean}`n`. -/
 noncomputable def ghostComponent (i : Fin n) : TruncatedWittVector p n R →+* R :=
   (WittVector.truncate n).liftOfRightInverse out truncateFun_out
     ⟨WittVector.ghostComponent i.val, by
@@ -72,14 +74,15 @@ theorem ghostComponent_zero (x : TruncatedWittVector p (n + 1) R) :
   simp only [ghostComponent_wittVector_truncate, WittVector.ghostComponent_apply,
     WittVector.coeff_truncate, Fin.val_zero, wittPolynomial_zero, MvPolynomial.aeval_X]
 
-/-- At every length at least two, the first ghost component is `x₀ ^ p + p * x₁`. -/
+/-- At every length at least two, the first ghost component is $`x_0^p + p \cdot x_1`. -/
 theorem ghostComponent_one (x : TruncatedWittVector p (n + 2) R) :
     ghostComponent 1 x = x.coeff 0 ^ p + p * x.coeff 1 := by
   obtain ⟨x, rfl⟩ := WittVector.truncate_surjective p (n + 2) R x
   simp only [ghostComponent_wittVector_truncate, WittVector.ghostComponent_one,
     WittVector.coeff_truncate, Fin.val_zero, Fin.val_one]
 
-/-- If `p` is a nonzerodivisor, the retained ghost components determine a truncated Witt vector. -/
+/-- If {lean}`p` is a nonzerodivisor, the retained ghost components determine a truncated Witt
+vector. -/
 theorem ghostComponents_injective (hp : (p : R) ∈ R⁰) :
     Function.Injective fun (x : TruncatedWittVector p n R) (i : Fin n) ↦ ghostComponent i x := by
   intro x y h

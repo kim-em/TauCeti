@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.WeilRestriction.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 
+set_option doc.verso true
+
 /-!
 # Finiteness of Weil restriction along a split finite algebra
 
-If `B` is a finite product of copies of `A`, Weil restriction along `B/A` takes a finite
-`B`-algebra to a finite `A`-algebra. In particular, the scheme of maps from
+If $`B` is a finite product of copies of $`A`, Weil restriction along $`B/A` takes a finite
+$`B`-algebra to a finite $`A`-algebra. In particular, the scheme of maps from
 a finite constant scheme to a finite affine scheme is finite. This gives finiteness of the
 schemes of homomorphisms from finite constant monoid schemes to finite
 affine monoid schemes, and of Katz–Mazur generator schemes for finite free affine monoid schemes.
@@ -24,7 +26,7 @@ of these evaluations.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §§1.6 and 1.10.
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §§1.6 and 1.10.
 -/
 
 open scoped TensorProduct

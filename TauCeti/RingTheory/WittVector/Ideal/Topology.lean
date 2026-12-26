@@ -9,30 +9,38 @@ public import Mathlib.Topology.Algebra.Ring.Basic
 public import TauCeti.RingTheory.WittVector.Ideal.Basic
 
 import Mathlib.Topology.ContinuousMap.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Continuity of Witt-vector actions modulo `W(𝔪) + p^m W(K)`
+# Continuity of Witt-vector actions modulo $`W(\mathfrak{m}) + p^m W(K)`
 
-For a monoid `G` with a topology acting on a perfect topological ring `K` of characteristic `p` by
-ring endomorphisms with continuous orbit maps `g ↦ g • x`, and an ideal `𝔪` of a subring `O ⊆ K`
-whose image is a neighbourhood of `0` in `K`, the induced action on Witt vectors satisfies
-`(W(g)(a) - a) * d ∈ W(𝔪) + p^m W(K)` for all `g` near `1`.
+For a monoid $`G` with a topology acting on a perfect topological ring $`K` of characteristic $`p`
+by ring endomorphisms with continuous orbit maps $`g \mapsto g \cdot x`, and an ideal
+$`\mathfrak{m}` of a subring $`O \subseteq K` whose image is a neighbourhood of $`0` in $`K`, the
+induced action on Witt vectors satisfies $`(W(g)(a) - a) \cdot d \in W(\mathfrak{m}) + p^m W(K)` for
+all $`g` near $`1`.
 
 ## Main results
 
-* `TauCeti.WittVector.eventually_map_sub_mul_mem_idealModPow`: `(W(g)(a) - a) * d ∈ W(𝔪) + p^m W(K)`
-  eventually as `g → 1`.
+* {forward}`TauCeti.WittVector.eventually_map_sub_mul_mem_idealModPow`:
+  $`(W(g)(a) - a) \cdot d \in W(\mathfrak{m}) + p^m W(K)` eventually as $`g \to 1`.
 
 ## References
 
-* L. Herr, *Sur la cohomologie galoisienne des corps p-adiques*, Bull. Soc. Math. France **126**
+* L. Herr, _Sur la cohomologie galoisienne des corps p-adiques_, Bull. Soc. Math. France *126*
   (1998), 563–600.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/ArtinSchreierSequence.lean` (`New.Lift.WittCFlat.eventually_smul_sub_mem`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/ArtinSchreierSequence.lean][ArtinSchreierSequence]
+(the source's lemma on eventual membership of $`g \cdot x - x`).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ArtinSchreierSequence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/ArtinSchreierSequence.lean
 -/
 
 public section
@@ -47,9 +55,10 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [CommRing K] {O : Subring K} {𝔪
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- For a monoid `G` with a topology acting on a perfect topological ring `K` of characteristic `p`
-by ring endomorphisms with continuous orbit maps `g ↦ g • x`, if the image of `𝔪` is a
-neighbourhood of `0` in `K`, then `(W(g)(a) - a) * d ∈ W(𝔪) + p^m W(K)` for all `g` near `1`. -/
+/-- For a monoid {lean}`G` with a topology acting on a perfect topological ring {lean}`K` of
+characteristic {lean}`p` by ring endomorphisms with continuous orbit maps $`g \mapsto g \cdot x`, if
+the image of {lean}`𝔪` is a neighbourhood of $`0` in {lean}`K`, then
+$`(W(g)(a) - a) \cdot d \in W(\mathfrak{m}) + p^m W(K)` for all $`g` near $`1`. -/
 theorem eventually_map_sub_mul_mem_idealModPow [CharP K p] [PerfectRing K p]
     [TopologicalSpace K] [IsTopologicalRing K] {G : Type*} [Monoid G] [TopologicalSpace G]
     [MulSemiringAction G K] (hcont : ∀ x : K, Continuous fun g : G ↦ g • x)

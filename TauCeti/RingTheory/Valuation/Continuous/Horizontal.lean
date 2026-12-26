@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Valuation.CofinalIdeal.Restrict
 public import TauCeti.RingTheory.Valuation.Continuous.TopologicallyNilpotent
 
+set_option doc.verso true
+
 /-!
 # Continuous horizontal restrictions
 
@@ -19,8 +21,8 @@ valuations on Tate rings can be made continuous without changing either factor v
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §7.1.2 and Theorem 7.10.
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §7.1.2 and Theorem 7.10.
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), proof of Lemma 3.9(i).
 -/
 

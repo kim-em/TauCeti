@@ -6,15 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality for valuations
 
 A finite sum of elements with pairwise distinct finite additive valuations has valuation equal to
-the least valuation of its terms (`AddValuation.map_sum_eq_inf_of_ne`). Terms of infinite
+the least valuation of its terms ({forward}`AddValuation.map_sum_eq_inf_of_ne`). Terms of infinite
 valuation, such as zero terms, cause no exception, so the same formula also covers a family all of
 whose terms have infinite valuation. Multiplicatively, a finite sum whose nonzero terms have
-pairwise distinct values has the largest of these values (`Valuation.map_sum_eq_sup_of_ne`).
+pairwise distinct values has the largest of these values
+({forward}`Valuation.map_sum_eq_sup_of_ne`).
 
 This is the elementary nonarchimedean orthogonality principle used, for the additive valuation of
 a discrete valuation ring, for power bases whose terms have valuations in distinct congruence
@@ -51,8 +55,8 @@ namespace Valuation
 
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀)
 
-/-- **A sum of terms with distinct values has the largest value.** If the nonzero values of the
-terms `f i`, `i ∈ s`, are pairwise distinct, then `v (∑ i ∈ s, f i)` is the largest of them. -/
+/-- *A sum of terms with distinct values has the largest value.* If the nonzero values of the terms
+$`f(i)`, $`i \in s`, are pairwise distinct, then {lean}`v (∑ i ∈ s, f i)` is the largest of them. -/
 theorem map_sum_eq_sup_of_ne {ι : Type*} {s : Finset ι} {f : ι → R}
     (hf : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → v (f i) ≠ 0 → v (f i) ≠ v (f j)) :
     v (∑ i ∈ s, f i) = s.sup fun i ↦ v (f i) := by

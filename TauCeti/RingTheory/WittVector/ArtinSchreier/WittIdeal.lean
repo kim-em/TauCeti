@@ -10,39 +10,44 @@ public import TauCeti.RingTheory.WittVector.Ideal.Basic
 import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin–Schreier sequence modulo a Witt ideal
 
-Let `K` be a perfect ring of characteristic `p`, `O ⊆ K` a subring and `𝔪` an ideal of `O`.
-Inside `W(K)` we consider the additive subgroup `W(𝔪) + p^n W(K)`
-(`TauCeti.WittVector.idealModPow p 𝔪 n`, defined in
-`TauCeti.RingTheory.WittVector.Ideal.Basic`): the Witt vectors that are congruent modulo `p^n` to a
-Witt vector all of whose coordinates lie in `𝔪`.
-Since `K` is perfect, these are exactly the Witt vectors whose first `n` coordinates lie in `𝔪`
-(`TauCeti.WittVector.mem_idealModPow_iff`).
+Let $`K` be a perfect ring of characteristic $`p`, $`O \subseteq K` a subring and $`\mathfrak{m}` an
+ideal of $`O`. Inside $`W(K)` we consider the additive subgroup $`W(\mathfrak{m}) + p^n W(K)`
+({name}`TauCeti.WittVector.idealModPow` applied to $`p`, $`𝔪` and $`n`, defined in
+{module}`TauCeti.RingTheory.WittVector.Ideal.Basic`): the Witt vectors that are congruent modulo
+$`p^n` to a Witt vector all of whose coordinates lie in $`\mathfrak{m}`. Since $`K` is perfect,
+these are exactly the Witt vectors whose first $`n` coordinates lie in $`\mathfrak{m}`
+({name}`TauCeti.WittVector.mem_idealModPow_iff`).
 
-For `K = C♭` the fraction field of the tilt of `𝒪_{ℂ_p}`, `O = O♭` and `𝔪` its maximal ideal,
-this is the subgroup `W(𝔪♭) + p^n W(C♭)` modulo which the Artin–Schreier step `φ - 1` on
-`W(C♭)/p^n` is studied. Over an algebraically closed field `φ - 1` is onto `W(K)/p^n`
-(`TauCeti.WittVector.artinSchreierMod_surjective`); here we show that modulo `W(𝔪)` its kernel is
-still exactly the finite constants:
+For $`K = C^\flat` the fraction field of the tilt of $`\mathcal{O}_{\mathbb{C}_p}`, $`O = O^\flat`
+and $`\mathfrak{m}` its maximal ideal, this is the subgroup
+$`W(\mathfrak{m}^\flat) + p^n W(C^\flat)` modulo which the Artin–Schreier step $`\varphi - 1` on
+$`W(C^\flat)/p^n` is studied. Over an algebraically closed field $`\varphi - 1` is onto $`W(K)/p^n`
+({name (scope := "TauCeti.RingTheory.WittVector.ArtinSchreier.Basic")}`TauCeti.WittVector.artinSchreierMod_surjective`);
+here we show that modulo $`W(\mathfrak{m})` its kernel is still exactly the finite constants:
 
-* `TauCeti.WittVector.exists_sub_intCast_mem_idealModPow`: if `O` is closed under the roots of
-  the Artin–Schreier equations `z ^ p - z = a` with `a ∈ O` (for instance if `O` is integrally
-  closed in `K`) and `𝔪` is prime, then `φ(x) - x ∈ W(𝔪) + p^n W(K)` forces
-  `x - c ∈ W(𝔪) + p^n W(K)` for an integer `c`;
-* `TauCeti.WittVector.intCast_mem_idealModPow_iff`: an integer `c` lies in `W(𝔪) + p^n W(K)`
-  only when `p^n ∣ c`, for any proper ideal `𝔪`.
+* {forward}`TauCeti.WittVector.exists_sub_intCast_mem_idealModPow`: if $`O` is closed under the
+  roots of the Artin–Schreier equations $`z^p - z = a` with $`a \in O` (for instance if $`O` is
+  integrally closed in $`K`) and $`\mathfrak{m}` is prime, then
+  $`\varphi(x) - x \in W(\mathfrak{m}) + p^n W(K)` forces $`x - c \in W(\mathfrak{m}) + p^n W(K)`
+  for an integer $`c`;
+* {forward}`TauCeti.WittVector.intCast_mem_idealModPow_iff`: an integer $`c` lies in
+  $`W(\mathfrak{m}) + p^n W(K)` only when $`p^n \mid c`, for any proper ideal $`\mathfrak{m}`.
 
-The proof works one coordinate at a time: modulo `W(𝔪) + p^n W(K)` the `n`-th coordinate `z` of
-`x - c` satisfies `z ^ p - z ∈ 𝔪`, so `z` lies in `O` and its residue modulo `𝔪` is a root of
-`X ^ p - X`, hence lies in `𝔽_p`.
+The proof works one coordinate at a time: modulo $`W(\mathfrak{m}) + p^n W(K)` the $`n`-th
+coordinate $`z` of $`x - c` satisfies $`z^p - z \in \mathfrak{m}`, so $`z` lies in $`O` and its
+residue modulo $`\mathfrak{m}` is a root of $`X^p - X`, hence lies in $`\mathbb{F}_p`.
 
 ## References
 
-* L. Herr, *Sur la cohomologie galoisienne des corps p-adiques*, Bull. Soc. Math. France 126
-  (1998), on Artin–Schreier–Witt sequences over the tilt of `ℂ_p`.
+* L. Herr, _Sur la cohomologie galoisienne des corps p-adiques_, Bull. Soc. Math. France 126
+  (1998), on Artin–Schreier–Witt sequences over the tilt of $`\mathbb{C}_p`.
 -/
 
 public section
@@ -58,8 +63,8 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [CommRing K] [CharP K p] [PerfectR
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- **The constants modulo `W(𝔪)`.** For a proper ideal `𝔪`, an integer `c` lies in
-`W(𝔪) + p^n W(K)` exactly when `p^n ∣ c`. -/
+/-- *The constants modulo $`W(\mathfrak{m})`.* For a proper ideal {lean}`𝔪`, an integer {lean}`c`
+lies in $`W(\mathfrak{m}) + p^n W(K)` exactly when $`p^n \mid c`. -/
 theorem intCast_mem_idealModPow_iff (h𝔪 : 𝔪 ≠ ⊤) {n : ℕ} {c : ℤ} :
     (c : 𝕎 K) ∈ idealModPow p 𝔪 n ↔ (p : ℤ) ^ n ∣ c := by
   refine ⟨fun hc ↦ ?_, fun ⟨d, hd⟩ ↦ mem_idealModPow_of_mem_span
@@ -84,10 +89,11 @@ theorem intCast_mem_idealModPow_iff (h𝔪 : 𝔪 ≠ ⊤) {n : ℕ} {c : ℤ} :
     rw [pow_succ']
     exact mul_dvd_mul_left _ (ih hc)
 
-/-- **The Artin–Schreier sequence modulo `W(𝔪)`.** Let `K` be a perfect ring of characteristic
-`p`, `O ⊆ K` a subring that contains every root `z ∈ K` of an equation `z ^ p - z = a` with
-`a ∈ O` (for instance a subring integrally closed in `K`), and `𝔪` a prime ideal of `O`. If
-`φ(x) - x ∈ W(𝔪) + p^n W(K)`, then `x` is congruent to an integer modulo `W(𝔪) + p^n W(K)`. -/
+/-- *The Artin–Schreier sequence modulo $`W(\mathfrak{m})`.* Let {lean}`K` be a perfect ring of
+characteristic {lean}`p`, $`O \subseteq K` a subring that contains every root $`z \in K` of an
+equation $`z^p - z = a` with $`a \in O` (for instance a subring integrally closed in {lean}`K`), and
+{lean}`𝔪` a prime ideal of {lean}`O`. If $`\varphi(x) - x \in W(\mathfrak{m}) + p^n W(K)`, then
+{lean}`x` is congruent to an integer modulo $`W(\mathfrak{m}) + p^n W(K)`. -/
 theorem exists_sub_intCast_mem_idealModPow [𝔪.IsPrime] (hO : ∀ z : K, z ^ p - z ∈ O → z ∈ O)
     {n : ℕ} {x : 𝕎 K} (hx : frobenius x - x ∈ idealModPow p 𝔪 n) :
     ∃ c : ℤ, x - c ∈ idealModPow p 𝔪 n := by

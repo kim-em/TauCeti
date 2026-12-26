@@ -6,35 +6,40 @@ Authors: Bastiaan Braams, Claude
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The posterior of a normal location
 
-For `n` observations from `N(θ, v)` with known variance `v` and sample mean `m`, the likelihood
-of the location `θ` is proportional to `exp (-n (θ - m)² / (2v))`. The posterior under a prior
-density `prior` is the normalized measure with density the positive part of
-`prior θ · exp (-n (θ - m)² / (2v))` with respect to Lebesgue measure. It is a probability
-measure as soon as this density has a positive finite integral. For a Gaussian prior
-`N(μ₀, v₀)` of variance `v₀ ≠ 0` the posterior is Gaussian, with precision
-`n / v + 1 / v₀` (the sum of the precisions of the sample mean and of the prior) and the
-precision-weighted mean `(n m / v + μ₀ / v₀) / (n / v + 1 / v₀)`.
+For $`n` observations from $`N(\theta, v)` with known variance $`v` and sample mean $`m`, the
+likelihood of the location $`\theta` is proportional to $`\exp (-n (\theta - m)^2 / (2v))`. The
+posterior under a prior density $`\operatorname{prior}` is the normalized measure with density the
+positive part of $`\operatorname{prior}(\theta) \cdot \exp(-n (\theta - m)^2 / (2v))` with respect
+to Lebesgue measure. It is a probability measure as soon as this density has a positive finite
+integral. For a Gaussian prior $`N(\mu_0, v_0)` of variance $`v_0 \ne 0` the posterior is Gaussian,
+with precision $`n / v + 1 / v_0` (the sum of the precisions of the sample mean and of the prior)
+and the precision-weighted mean $`(n m / v + \mu_0 / v_0) / (n / v + 1 / v_0)`.
 
 ## Main definitions
 
-* `TauCeti.normalPosterior prior v n m`: the posterior of a normal location.
+* {forward_lean}`fun (prior : ℝ → ℝ) (v : NNReal) (n : ℕ) (m : ℝ) => TauCeti.normalPosterior prior v n m`:
+  the posterior of a normal location.
 
 ## Main results
 
-* `TauCeti.isProbabilityMeasure_normalPosterior`: the posterior is a probability measure when
-  the unnormalized density has positive finite integral.
-* `TauCeti.normalPosterior_gaussianPDFReal`: the posterior under a Gaussian prior is Gaussian.
+* {forward}`TauCeti.isProbabilityMeasure_normalPosterior`: the posterior is a probability measure
+  when the unnormalized density has positive finite integral.
+* {forward}`TauCeti.normalPosterior_gaussianPDFReal`: the posterior under a Gaussian prior is
+  Gaussian.
 
-The definition is adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Bayes/Basic.lean`.
+The definition is adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file CKSD/Bayes/Basic.lean.
 
 ## References
 
-* G. Casella and R. L. Berger, *Statistical Inference*, 2nd ed., Duxbury (2002), Example 7.2.16.
+* G. Casella and R. L. Berger, _Statistical Inference_, 2nd ed., Duxbury (2002), Example 7.2.16.
 -/
 
 public section
@@ -46,13 +51,13 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The **posterior of a normal location** with known variance `v`, after `n` observations with
-sample mean `m`, under the prior density `prior`: the measure with density the positive part of
-`prior θ · exp (-n (θ - m)² / (2v))` with respect to Lebesgue measure, divided by its total
-mass. It has mass `1` exactly when that total mass is positive and finite, and is the zero
-measure otherwise. Factors of the likelihood that do not depend on `θ` cancel in the
-normalization. For `v = 0` the convention `n / 0 = 0` makes the likelihood constant, so the
-posterior is the normalized prior. -/
+/-- The *posterior of a normal location* with known variance {lean}`v`, after {lean}`n` observations
+with sample mean {lean}`m`, under the prior density {lean}`prior`: the measure with density the
+positive part of $`\operatorname{prior}(\theta) \cdot \exp(-n (\theta - m)^2 / (2v))` with respect
+to Lebesgue measure, divided by its total mass. It has mass $`1` exactly when that total mass is
+positive and finite, and is the zero measure otherwise. Factors of the likelihood that do not depend
+on $`\theta` cancel in the normalization. For $`v = 0` the convention $`n / 0 = 0` makes the
+likelihood constant, so the posterior is the normalized prior. -/
 def normalPosterior (prior : ℝ → ℝ) (v : ℝ≥0) (n : ℕ) (m : ℝ) : Measure ℝ :=
   let ν := volume.withDensity fun θ ↦ ENNReal.ofReal (prior θ * exp (-n * (θ - m) ^ 2 / (2 * v)))
   (ν Set.univ)⁻¹ • ν
@@ -74,9 +79,9 @@ theorem isProbabilityMeasure_normalPosterior {prior : ℝ → ℝ} {v : ℝ≥0}
   rw [normalPosterior_def, smul_apply, withDensity_apply _ MeasurableSet.univ,
     Measure.restrict_univ, smul_eq_mul, ENNReal.inv_mul_cancel h₀ h_top]
 
-/-- Completing the square: the Gaussian prior density of mean `μ₀` and variance `v₀ ≠ 0` times
-the normal likelihood is a positive constant times the Gaussian density with precision
-`n / v + 1 / v₀` and the precision-weighted mean. -/
+/-- Completing the square: the Gaussian prior density of mean {lean}`μ₀` and variance $`v_0 \ne 0`
+times the normal likelihood is a positive constant times the Gaussian density with precision
+$`n / v + 1 / v_0` and the precision-weighted mean. -/
 theorem gaussianPDFReal_mul_exp_eq_mul_gaussianPDFReal (μ₀ m : ℝ) {v₀ : ℝ≥0} (hv₀ : v₀ ≠ 0)
     (v : ℝ≥0) (n : ℕ) (θ : ℝ) :
     gaussianPDFReal μ₀ v₀ θ * exp (-n * (θ - m) ^ 2 / (2 * v)) =
@@ -108,9 +113,9 @@ theorem gaussianPDFReal_mul_exp_eq_mul_gaussianPDFReal (μ₀ m : ℝ) {v₀ : �
   generalize √(2 * π * (a + (v₀ : ℝ)⁻¹)⁻¹) = S at hs ⊢
   field_simp
 
-/-- **Conjugacy of the Gaussian prior**: under a prior `N(μ₀, v₀)` of variance `v₀ ≠ 0`, the
-posterior of a normal location is Gaussian with precision `n / v + 1 / v₀` and mean
-`(n m / v + μ₀ / v₀) / (n / v + 1 / v₀)`. -/
+/-- *Conjugacy of the Gaussian prior*: under a prior $`N(\mu_0, v_0)` of variance $`v_0 \ne 0`, the
+posterior of a normal location is Gaussian with precision $`n / v + 1 / v_0` and mean
+$`(n m / v + \mu_0 / v_0) / (n / v + 1 / v_0)`. -/
 theorem normalPosterior_gaussianPDFReal (μ₀ m : ℝ) {v₀ : ℝ≥0} (hv₀ : v₀ ≠ 0) (v : ℝ≥0) (n : ℕ) :
     normalPosterior (gaussianPDFReal μ₀ v₀) v n m =
       gaussianReal (((n : ℝ) / v * m + μ₀ / v₀) / ((n : ℝ) / v + (v₀ : ℝ)⁻¹))

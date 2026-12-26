@@ -12,52 +12,58 @@ import Mathlib.RingTheory.Localization.Integral
 import TauCeti.RingTheory.Valuation.LinearIndependent
 import TauCeti.RingTheory.Valuation.ValuationRing.Polynomial
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of a valuation subring to an algebraic extension
 
-Let `L / K` be an algebraic field extension and `O` a valuation subring of `K`. The valuation
-subrings `A` of `L` lying over `O`, in the sense that `A ∩ K = O`, are pairwise incomparable, and
-any finitely many of them can be told apart by elements of `L` that lie in all of them: for each
-`A` there is an element that is a unit of `A` and a nonunit of every other one.
+Let $`L / K` be an algebraic field extension and $`O` a valuation subring of $`K`. The valuation
+subrings $`A` of $`L` lying over $`O`, in the sense that $`A \cap K = O`, are pairwise incomparable,
+and any finitely many of them can be told apart by elements of $`L` that lie in all of them: for
+each $`A` there is an element that is a unit of $`A` and a nonunit of every other one.
 
-Every element algebraic over `K` is a root of a polynomial over `O` with a coefficient equal to
-`1`: clear the denominators of a relation over `K`, then divide by a coefficient that divides all
-the others (`ValuationRing.exists_coeff_eq_one_and_eq_C_mul`).
+Every element algebraic over $`K` is a root of a polynomial over $`O` with a coefficient equal to
+$`1`: clear the denominators of a relation over $`K`, then divide by a coefficient that divides all
+the others ({name}`ValuationRing.exists_coeff_eq_one_and_eq_C_mul`).
 
-The engine is a single polynomial manipulation. Let `x ∈ A ∖ B` and put `t = x⁻¹`, a nonunit of
-`B`. Scale a nonzero polynomial relation `∑ aᵢ tⁱ = 0` over `K` so that every `aᵢ` lies in `O`
-and some `aᵢ` is a unit of `O`, and let `j` be the least such index. Then
-`u = ∑_{i ≥ j} aᵢ t^{i - j}` is congruent to the unit `aⱼ` modulo the nonunits of `B`, while
-`u = -∑_{i < j} aᵢ x^{j - i}` is a nonunit of `A`. Every valuation subring of `L` containing `O`
-contains `x` or `t`, so it contains `u` by one of the two expressions; that is, `u` is integral
-over `O`.
+The engine is a single polynomial manipulation. Let $`x \in A \setminus B` and put $`t = x^{-1}`, a
+nonunit of $`B`. Scale a nonzero polynomial relation $`\sum a_i t^i = 0` over $`K` so that every
+$`a_i` lies in $`O` and some $`a_i` is a unit of $`O`, and let $`j` be the least such index. Then
+$`u = \sum_{i \ge j} a_i t^{i - j}` is congruent to the unit $`a_j` modulo the nonunits of $`B`,
+while $`u = -\sum_{i < j} a_i x^{j - i}` is a nonunit of $`A`. Every valuation subring of $`L`
+containing $`O` contains $`x` or $`t`, so it contains $`u` by one of the two expressions; that is,
+$`u` is integral over $`O`.
 
 Separating elements turn into a bound on the number of such extensions through the linear
-independence criterion `Valuation.linearIndependent_of_map_lt`, so for `L / K` finite there are at
-most `[L : K]` extensions of `O` to `L`. Together these bound the number of points of a valuation
-spectrum lying over a given point along a finite ring map by the dimension of the fibre. Along a
-purely inseparable extension there is at most one extension, since some `p`-power of each element
-of `L` lies in `K`.
+independence criterion {name}`Valuation.linearIndependent_of_map_lt`, so for $`L / K` finite there
+are at most $`[L : K]` extensions of $`O` to $`L`. Together these bound the number of points of a
+valuation spectrum lying over a given point along a finite ring map by the dimension of the fibre.
+Along a purely inseparable extension there is at most one extension, since some $`p`-power of each
+element of $`L` lies in $`K`.
 
 ## Main results
 
-* `ValuationSubring.exists_coeff_eq_one_and_aeval_eq_zero`: an algebraic element is a root of a
-  polynomial over `O` with a coefficient equal to `1`.
-* `ValuationSubring.comap_injective_of_isPurelyInseparable`: along a purely inseparable extension
-  a valuation subring is determined by its restriction.
-* `ValuationSubring.eq_of_le_of_comap_eq`: two comparable valuation subrings of an algebraic
-  extension with the same restriction to the base are equal.
-* `ValuationSubring.exists_mem_nonunits_valuation_eq_one`: two distinct valuation subrings with
-  the same restriction `O` are separated by an element lying in every valuation subring over `O`.
-* `ValuationSubring.exists_valuation_eq_one_and_lt_one`: finitely many distinct valuation subrings
-  over `O` admit a family of elements, each a unit for its own subring and a nonunit for the others.
-* `ValuationSubring.finite_setOf_comap_eq`, `ValuationSubring.ncard_setOf_comap_eq_le_finrank`:
-  for `L / K` finite, `O` has finitely many, indeed at most `[L : K]`, extensions to `L`.
+* {forward}`ValuationSubring.exists_coeff_eq_one_and_aeval_eq_zero`: an algebraic element is a root
+  of a polynomial over $`O` with a coefficient equal to $`1`.
+* {forward}`ValuationSubring.comap_injective_of_isPurelyInseparable`: along a purely inseparable
+  extension a valuation subring is determined by its restriction.
+* {forward}`ValuationSubring.eq_of_le_of_comap_eq`: two comparable valuation subrings of an
+  algebraic extension with the same restriction to the base are equal.
+* {forward}`ValuationSubring.exists_mem_nonunits_valuation_eq_one`: two distinct valuation subrings
+  with the same restriction $`O` are separated by an element lying in every valuation subring over
+  $`O`.
+* {forward}`ValuationSubring.exists_valuation_eq_one_and_lt_one`: finitely many distinct valuation
+  subrings over $`O` admit a family of elements, each a unit for its own subring and a nonunit for
+  the others.
+* {forward}`ValuationSubring.finite_setOf_comap_eq`,
+  {forward}`ValuationSubring.ncard_setOf_comap_eq_le_finrank`: for $`L / K` finite, $`O` has
+  finitely many, indeed at most $`[L : K]`, extensions to $`L`.
 
 ## References
 
-* A. J. Engler and A. Prestel, *Valued Fields*, Springer Monographs in Mathematics, 2005, §3.2,
+* A. J. Engler and A. Prestel, _Valued Fields_, Springer Monographs in Mathematics, 2005, §3.2,
   for the extensions of a valuation to an algebraic extension, their incomparability and the
   bound on their number by the degree.
 -/
@@ -70,9 +76,9 @@ namespace ValuationSubring
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- **A normalized algebraic relation.** An element `x` algebraic over `K` is a root of a
-polynomial with coefficients in a valuation subring `O` of `K` one of whose coefficients is
-`1`. -/
+/-- *A normalized algebraic relation.* An element {lean}`x` algebraic over {lean}`K` is a root of a
+polynomial with coefficients in a valuation subring {lean}`O` of {lean}`K` one of whose coefficients
+is $`1`. -/
 theorem exists_coeff_eq_one_and_aeval_eq_zero (O : ValuationSubring K) {E : Type*} [Ring E]
     [Algebra K E] {x : E} (hx : IsAlgebraic K x) :
     ∃ p : O[X], (∃ i, p.coeff i = 1) ∧ aeval x p = 0 := by
@@ -87,9 +93,10 @@ theorem exists_coeff_eq_one_and_aeval_eq_zero (O : ValuationSubring K) {E : Type
       congrArg (aeval x) hb
   exact (smul_eq_zero.mp h).resolve_left (by simpa using hc)
 
-/-- **Normalizing a polynomial relation.** An element `t` algebraic over `K` satisfies a relation
-`∑_{i ≤ n} aᵢ tⁱ = 0` whose coefficients all lie in `O`, with some `aᵢ`, `i ≤ n`, a unit of `O`:
-the relation `exists_coeff_eq_one_and_aeval_eq_zero`, written as a sum. -/
+/-- *Normalizing a polynomial relation.* An element {lean}`t` algebraic over {lean}`K` satisfies a
+relation $`\sum_{i \le n} a_i t^i = 0` whose coefficients all lie in {lean}`O`, with some $`a_i`,
+$`i \le n`, a unit of {lean}`O`: the relation {name}`exists_coeff_eq_one_and_aeval_eq_zero`, written
+as a sum. -/
 private theorem exists_sum_eq_zero_of_isAlgebraic (O : ValuationSubring K) {t : L}
     (ht : IsAlgebraic K t) :
     ∃ (n : ℕ) (a : ℕ → K), (∀ i, a i ∈ O) ∧ (∃ i ≤ n, O.valuation (a i) = 1) ∧
@@ -100,8 +107,9 @@ private theorem exists_sum_eq_zero_of_isAlgebraic (O : ValuationSubring K) {t : 
   rw [aeval_eq_sum_range] at hp
   simpa [Algebra.smul_def, IsScalarTower.algebraMap_apply O K L] using hp
 
-/-- **Two expressions for the tail of a relation.** If `t * x = 1` and `∑_{i ≤ n} cᵢ tⁱ = 0`, then
-for `j ≤ n` the tail `∑_{j ≤ i ≤ n} cᵢ t^{i - j}` equals `-∑_{i < j} cᵢ x^{j - i}`. -/
+/-- *Two expressions for the tail of a relation.* If $`t \cdot x = 1` and
+$`\sum_{i \le n} c_i t^i = 0`, then for $`j \le n` the tail $`\sum_{j \le i \le n} c_i t^{i - j}`
+equals $`-\sum_{i < j} c_i x^{j - i}`. -/
 private theorem sum_Ico_mul_pow_eq_neg_sum_range {t x : L} (htx : t * x = 1) {c : ℕ → L}
     {n j : ℕ} (hjn : j ≤ n) (hrel : ∑ i ∈ Finset.range (n + 1), c i * t ^ i = 0) :
     ∑ i ∈ Finset.Ico j (n + 1), c i * t ^ (i - j) =
@@ -118,9 +126,10 @@ private theorem sum_Ico_mul_pow_eq_neg_sum_range {t x : L} (htx : t * x = 1) {c 
   · refine Finset.sum_congr rfl fun i hi ↦ ?_
     rw [mul_left_comm, ← pow_add, Nat.add_sub_cancel' (Finset.mem_Ico.mp hi).1]
 
-/-- **The separating element.** If `A` and `B` are valuation subrings of `L` with
-`A ∩ K ⊆ O ⊆ B ∩ K`, an algebraic element `x ∈ A ∖ B` produces a nonunit `u` of `A` that is a
-unit of `B` and lies in every valuation subring of `L` whose restriction to `K` contains `O`. -/
+/-- *The separating element.* If {lean}`A` and {lean}`B` are valuation subrings of {lean}`L` with
+$`A \cap K \subseteq O \subseteq B \cap K`, an algebraic element $`x \in A \setminus B` produces a
+nonunit $`u` of {lean}`A` that is a unit of {lean}`B` and lies in every valuation subring of
+{lean}`L` whose restriction to {lean}`K` contains {lean}`O`. -/
 private theorem exists_of_mem_of_notMem {O : ValuationSubring K} {A B : ValuationSubring L}
     (hA : A.comap (algebraMap K L) ≤ O) (hB : O ≤ B.comap (algebraMap K L)) {x : L}
     (hx : IsAlgebraic K x) (hxA : x ∈ A) (hxB : x ∉ B) :
@@ -175,9 +184,9 @@ private theorem exists_of_mem_of_notMem {O : ValuationSubring K} {A B : Valuatio
       exact W.neg_mem _ (W.sum_mem fun i _ ↦ W.mul_mem _ _ (hW (haO' i)) (W.pow_mem hxW _))
     · exact W.sum_mem fun i _ ↦ W.mul_mem _ _ (hW (haO' i)) (W.pow_mem htW _)
 
-/-- **A valuation subring extends at most once along a purely inseparable extension**: valuation
-subrings of `L` are determined by their restrictions to `K`, since some `p`-power of each element
-of `L` lies in `K`. -/
+/-- *A valuation subring extends at most once along a purely inseparable extension*: valuation
+subrings of {lean}`L` are determined by their restrictions to {lean}`K`, since some $`p`-power of
+each element of {lean}`L` lies in {lean}`K`. -/
 theorem comap_injective_of_isPurelyInseparable [IsPurelyInseparable K L] :
     Function.Injective fun A : ValuationSubring L ↦ A.comap (algebraMap K L) := by
   intro A B h
@@ -194,8 +203,8 @@ section Algebraic
 
 variable [Algebra.IsAlgebraic K L]
 
-/-- **Extensions of a valuation subring to an algebraic extension are incomparable.** If `A ≤ B`
-are valuation subrings of `L` with the same restriction to `K`, then `A = B`. -/
+/-- *Extensions of a valuation subring to an algebraic extension are incomparable.* If $`A \le B`
+are valuation subrings of {lean}`L` with the same restriction to {lean}`K`, then $`A = B`. -/
 theorem eq_of_le_of_comap_eq {A B : ValuationSubring L} (hAB : A ≤ B)
     (h : A.comap (algebraMap K L) = B.comap (algebraMap K L)) : A = B := by
   by_contra hne
@@ -204,10 +213,11 @@ theorem eq_of_le_of_comap_eq {A B : ValuationSubring L} (hAB : A ≤ B)
     h.ge (Algebra.IsAlgebraic.isAlgebraic x) hxB hxA
   exact ((A.mem_nonunits_iff).mp (nonunits_le_nonunits.mpr hAB hu)).ne hu1
 
-/-- **Separating two extensions of a valuation subring.** Let `A ≠ B` be valuation subrings of an
-algebraic extension `L` of `K` with the same restriction `O` to `K`. Some `u ∈ L` is a nonunit
-of `A` and a unit of `B`, and lies in every valuation subring of `L` whose restriction to `K`
-contains `O` (equivalently, `u` is integral over `O`). -/
+/-- *Separating two extensions of a valuation subring.* Let $`A \ne B` be valuation subrings of an
+algebraic extension {lean}`L` of {lean}`K` with the same restriction $`O` to {lean}`K`. Some
+$`u \in L` is a nonunit of {lean}`A` and a unit of {lean}`B`, and lies in every valuation subring of
+{lean}`L` whose restriction to {lean}`K` contains $`O` (equivalently, $`u` is integral over $`O`).
+-/
 theorem exists_mem_nonunits_valuation_eq_one {A B : ValuationSubring L} (hAB : A ≠ B)
     (h : A.comap (algebraMap K L) = B.comap (algebraMap K L)) :
     ∃ u : L, u ∈ A.nonunits ∧ B.valuation u = 1 ∧
@@ -216,10 +226,10 @@ theorem exists_mem_nonunits_valuation_eq_one {A B : ValuationSubring L} (hAB : A
     not_le_iff_exists_mem_notMem.mp fun hle ↦ hAB (eq_of_le_of_comap_eq hle h)
   exact exists_of_mem_of_notMem le_rfl h.le (Algebra.IsAlgebraic.isAlgebraic x) hxA hxB
 
-/-- **Separating finitely many extensions of a valuation subring.** For a finite set `S` of
-valuation subrings of an algebraic extension `L` of `K`, all restricting to `O`, there is a family
-`e` of elements of `L` such that `e A` is a unit of `A` and a nonunit of every other member of
-`S`. -/
+/-- *Separating finitely many extensions of a valuation subring.* For a finite set {lean}`S` of
+valuation subrings of an algebraic extension {lean}`L` of {lean}`K`, all restricting to {lean}`O`,
+there is a family $`e` of elements of {lean}`L` such that $`e(A)` is a unit of $`A` and a nonunit of
+every other member of {lean}`S`. -/
 theorem exists_valuation_eq_one_and_lt_one (O : ValuationSubring K)
     (S : Finset (ValuationSubring L)) (hS : ∀ A ∈ S, A.comap (algebraMap K L) = O) :
     ∃ e : ValuationSubring L → L,
@@ -256,7 +266,7 @@ section Finite
 
 variable {O : ValuationSubring K} [FiniteDimensional K L]
 
-/-- Distinct extensions of `O` to `L` number at most `[L : K]`. -/
+/-- Distinct extensions of {lean}`O` to {lean}`L` number at most $`[L : K]`. -/
 private theorem card_le_finrank_of_forall_comap_eq {S : Finset (ValuationSubring L)}
     (hS : ∀ W ∈ S, W.comap (algebraMap K L) = O) : S.card ≤ Module.finrank K L := by
   obtain ⟨e, he⟩ := exists_valuation_eq_one_and_lt_one O S hS
@@ -273,7 +283,7 @@ private theorem card_le_finrank_of_forall_comap_eq {S : Finset (ValuationSubring
 
 variable (O)
 
-/-- **A valuation subring has finitely many extensions to a finite extension.** -/
+/-- *A valuation subring has finitely many extensions to a finite extension.* -/
 theorem finite_setOf_comap_eq :
     {W : ValuationSubring L | W.comap (algebraMap K L) = O}.Finite := by
   by_contra hinf
@@ -281,7 +291,7 @@ theorem finite_setOf_comap_eq :
   have := card_le_finrank_of_forall_comap_eq fun W hW ↦ hS hW
   omega
 
-/-- **A valuation subring has at most `[L : K]` extensions to a finite extension `L`.** -/
+/-- *A valuation subring has at most $`[L : K]` extensions to a finite extension {lean}`L`.* -/
 theorem ncard_setOf_comap_eq_le_finrank :
     {W : ValuationSubring L | W.comap (algebraMap K L) = O}.ncard ≤ Module.finrank K L := by
   rw [Set.ncard_eq_toFinset_card _ (finite_setOf_comap_eq O)]

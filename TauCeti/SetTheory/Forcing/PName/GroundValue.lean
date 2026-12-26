@@ -10,65 +10,69 @@ public import TauCeti.SetTheory.Forcing.Antichain
 public import TauCeti.SetTheory.Forcing.ChainCondition
 public import TauCeti.SetTheory.Forcing.PName.Forces
 public import TauCeti.SetTheory.ZFC.PSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deciding antichain of a name forced into a ground set
 
-Let `P` be a preorder of forcing conditions with a weakest condition, `x` a pre-set, a ground set
-through its canonical name `x.toPName`, and `τ` a poset name. If a condition `p` forces
-`τ ∈ x.toPName`, then the conditions forcing `τ` equal to the canonical name of some member of `x`
-are dense below `p` (`TauCeti.Forcing.PName.forcesMem_toPName_iff`). Refining them to an antichain
-gives the *deciding antichain* of `τ` below `p`: an antichain `A` of conditions below `p`, predense
-below `p`, each of whose conditions `a` forces `τ` equal to the canonical name of a chosen member
-`x.Func (g a)` of `x`. The chosen members are the *possible values* of `τ` below `p`: they form a
-sub-pre-set `y ⊆ x` with at most as many members as `A` has conditions, and `p` already forces
-`τ ∈ y.toPName`.
+Let $`P` be a preorder of forcing conditions with a weakest condition, $`x` a pre-set, a ground set
+through its canonical name {name}`PSet.toPName` of $`x`, and $`\tau` a poset name. If a condition
+$`p` forces $`\tau \in \operatorname{toPName}(x)`, then the conditions forcing $`\tau` equal to the
+canonical name of some member of $`x` are dense below $`p`
+({name}`TauCeti.Forcing.PName.forcesMem_toPName_iff`). Refining them to an antichain gives the
+_deciding antichain_ of $`\tau` below $`p`: an antichain $`A` of conditions below $`p`, predense
+below $`p`, each of whose conditions $`a` forces $`\tau` equal to the canonical name of a chosen
+member $`\operatorname{Func}(x, g(a))` of $`x`. The chosen members are the _possible values_ of
+$`\tau` below $`p`: they form a sub-pre-set $`y \subseteq x` with at most as many members as $`A`
+has conditions, and $`p` already forces $`\tau \in \operatorname{toPName}(y)`.
 
-A chain condition on `P` therefore bounds the possible values: when every antichain of
-conditions has cardinality less than `κ`, `y` has fewer than `κ` members, and when `P` is ccc, `y`
-is countable.
-For a family of names indexed by `ι`, the union of these covers bounds the possible values of all
-of them at once: by `#ι * μ` when antichains have cardinality at most `μ`, and by less than `κ`
-when `κ` is regular, antichains have cardinality less than `κ` and `ι` has fewer than `κ` members.
+A chain condition on $`P` therefore bounds the possible values: when every antichain of conditions
+has cardinality less than $`\kappa`, $`y` has fewer than $`\kappa` members, and when $`P` is ccc,
+$`y` is countable. For a family of names indexed by $`\iota`, the union of these covers bounds the
+possible values of all of them at once: by $`\#\iota \cdot \mu` when antichains have cardinality at
+most $`\mu`, and by less than $`\kappa` when $`\kappa` is regular, antichains have cardinality less
+than $`\kappa` and $`\iota` has fewer than $`\kappa` members.
 
-The same argument applies to an existential statement over a ground set, for the forcing relation
-of formulas over a family `N` of names containing the canonical names of the members of `x`: if
-`p` forces `∃ y, y ∈ x.toPName ∧ φ(y)`, then densely below `p` conditions force `φ` of the canonical
-name of a member of `x` drawn from a set of members no larger than an antichain. This is the form
-in which the argument bounds the values of a function forced to map into a ground set, a step
-towards the preservation of cardinals and cofinalities at least `κ` by a forcing with the
-`κ`-chain condition, for `κ` regular. Countability and the chain conditions are external here, so
-these bounds alone do not give preservation over a material ground model: that needs the chain
-condition to hold inside the ground and the covers to be coded in the ground. The Boolean-valued
-form of these bounds is
-`TauCeti.Forcing.CompletionMap.exists_subset_lift_mk_lt_forall_le_exists_le_eqVal`.
+The same argument applies to an existential statement over a ground set, for the forcing relation of
+formulas over a family $`N` of names containing the canonical names of the members of $`x`: if $`p`
+forces $`\exists y,\ y \in \operatorname{toPName}(x) \land \varphi(y)`, then densely below $`p`
+conditions force $`\varphi` of the canonical name of a member of $`x` drawn from a set of members no
+larger than an antichain. This is the form in which the argument bounds the values of a function
+forced to map into a ground set, a step towards the preservation of cardinals and cofinalities at
+least $`\kappa` by a forcing with the $`\kappa`-chain condition, for $`\kappa` regular. Countability
+and the chain conditions are external here, so these bounds alone do not give preservation over a
+material ground model: that needs the chain condition to hold inside the ground and the covers to be
+coded in the ground. The Boolean-valued form of these bounds is
+{name (scope := "TauCeti.SetTheory.Forcing.BName.GroundValue")}`TauCeti.Forcing.CompletionMap.exists_subset_lift_mk_lt_forall_le_exists_le_eqVal`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.PName.ForcesMem.exists_isAntichain_forcesEq_toPName`: the deciding antichain of
-  a name forced into the canonical name of a pre-set.
-* `TauCeti.Forcing.PName.ForcesMem.exists_subset_forcesMem_toPName_lift_mk_le`: the possible
-  values form a sub-pre-set no larger than an antichain.
-* `TauCeti.Forcing.PName.ForcesMem.exists_subset_lift_mk_lt_forcesMem_toPName`,
-  `TauCeti.Forcing.PName.ForcesMem.exists_subset_lift_mk_le_forcesMem_toPName`,
-  `TauCeti.Forcing.IsCCC.exists_subset_countable_forcesMem_toPName`: a chain condition bounds the
-  number of possible values.
-* `TauCeti.Forcing.PName.exists_subset_lift_mk_le_forall_forcesMem_toPName`,
-  `TauCeti.Forcing.PName.exists_subset_lift_mk_lt_forall_forcesMem_toPName`,
-  `TauCeti.Forcing.IsCCC.exists_subset_mk_le_forall_forcesMem_toPName`: a single cover of the
-  possible values of a family of names.
-* `TauCeti.Forcing.PName.exists_isAntichain_lift_mk_le_forall_le_exists_le_forces`,
-  `TauCeti.Forcing.PName.exists_lift_mk_lt_forall_le_exists_le_forces`,
-  `TauCeti.Forcing.IsCCC.exists_countable_forall_le_exists_le_forces`: the possible witnesses of an
-  existential statement over a ground set.
+* {forward}`TauCeti.Forcing.PName.ForcesMem.exists_isAntichain_forcesEq_toPName`: the deciding
+  antichain of a name forced into the canonical name of a pre-set.
+* {forward}`TauCeti.Forcing.PName.ForcesMem.exists_subset_forcesMem_toPName_lift_mk_le`: the
+  possible values form a sub-pre-set no larger than an antichain.
+* {forward}`TauCeti.Forcing.PName.ForcesMem.exists_subset_lift_mk_lt_forcesMem_toPName`,
+  {forward}`TauCeti.Forcing.PName.ForcesMem.exists_subset_lift_mk_le_forcesMem_toPName`,
+  {forward}`TauCeti.Forcing.IsCCC.exists_subset_countable_forcesMem_toPName`: a chain condition
+  bounds the number of possible values.
+* {forward}`TauCeti.Forcing.PName.exists_subset_lift_mk_le_forall_forcesMem_toPName`,
+  {forward}`TauCeti.Forcing.PName.exists_subset_lift_mk_lt_forall_forcesMem_toPName`,
+  {forward}`TauCeti.Forcing.IsCCC.exists_subset_mk_le_forall_forcesMem_toPName`: a single cover of
+  the possible values of a family of names.
+* {forward}`TauCeti.Forcing.PName.exists_isAntichain_lift_mk_le_forall_le_exists_le_forces`,
+  {forward}`TauCeti.Forcing.PName.exists_lift_mk_lt_forall_le_exists_le_forces`,
+  {forward}`TauCeti.Forcing.IsCCC.exists_countable_forall_le_exists_le_forces`: the possible
+  witnesses of an existential statement over a ground set.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII, Lemma 5.5 (a forcing with the `κ`-chain condition approximates functions into the
-  ground by sets of fewer than `κ` possible values) and Theorem 5.10 (preservation of cardinals and
-  cofinalities).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980), Chapter
+  VII, Lemma 5.5 (a forcing with the $`\kappa`-chain condition approximates functions into the
+  ground by sets of fewer than $`\kappa` possible values) and Theorem 5.10 (preservation of
+  cardinals and cofinalities).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 -/
 
 public section
@@ -85,11 +89,11 @@ variable {P : Type u} [Preorder P] [OrderTop P] {τ : PName.{u, w} P} {x : PSet.
 
 /-! ### The deciding antichain of a name forced into a ground set -/
 
-/-- **The deciding antichain.** If `p` forces a name `τ` to belong to the canonical name of a
-pre-set `x`, there is an antichain `A` of conditions below `p`, predense below `p`, and an
-assignment `g` of a member of `x` to each condition of `A`, such that each `a ∈ A` forces `τ` equal
-to the canonical name of `x.Func (g a)`, and the conditions forcing `τ` equal to one of these
-canonical names are dense below `p`. -/
+/-- *The deciding antichain.* If {lean}`p` forces a name {lean}`τ` to belong to the canonical name
+of a pre-set {lean}`x`, there is an antichain $`A` of conditions below {lean}`p`, predense below
+{lean}`p`, and an assignment $`g` of a member of {lean}`x` to each condition of $`A`, such that each
+$`a \in A` forces {lean}`τ` equal to the canonical name of $`\operatorname{Func}(x, g(a))`, and the
+conditions forcing {lean}`τ` equal to one of these canonical names are dense below {lean}`p`. -/
 theorem ForcesMem.exists_isAntichain_forcesEq_toPName (h : τ.ForcesMem x.toPName p) :
     ∃ A ⊆ Iic p, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A ∧
       (∀ q ≤ p, ∃ a ∈ A, ∃ r, r ≤ q ∧ r ≤ a) ∧
@@ -99,10 +103,10 @@ theorem ForcesMem.exists_isAntichain_forcesEq_toPName (h : τ.ForcesMem x.toPNam
     (R := fun a ↦ {q | τ.ForcesEq (x.Func a).toPName q}) (fun _ _ _ hba ha ↦ ha.mono hba)
     (forcesMem_toPName_iff.1 h)
 
-/-- **The possible values of a name forced into a ground set.** If `p` forces `τ` to belong to the
-canonical name of a pre-set `x`, there is a sub-pre-set `y ⊆ x` such that `p` forces `τ` to belong
-to the canonical name of `y`, together with an antichain of conditions with at least as many
-conditions as `y` has members. -/
+/-- *The possible values of a name forced into a ground set.* If {lean}`p` forces {lean}`τ` to
+belong to the canonical name of a pre-set {lean}`x`, there is a sub-pre-set $`y \subseteq x` such
+that {lean}`p` forces {lean}`τ` to belong to the canonical name of $`y`, together with an antichain
+of conditions with at least as many conditions as $`y` has members. -/
 theorem ForcesMem.exists_subset_forcesMem_toPName_lift_mk_le (h : τ.ForcesMem x.toPName p) :
     ∃ y : PSet.{w}, y ⊆ x ∧ τ.ForcesMem y.toPName p ∧
       ∃ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A ∧
@@ -113,9 +117,10 @@ theorem ForcesMem.exists_subset_forcesMem_toPName_lift_mk_le (h : τ.ForcesMem x
   obtain ⟨q, hqr, a, hq⟩ := hg r hr
   exact ⟨q, hqr, ⟨g a, mem_range_self a⟩, hq⟩
 
-/-- If every antichain of conditions has cardinality less than `κ`, a name `τ` forced at `p` into
-the canonical name of a pre-set `x` has fewer than `κ` possible values: there is a sub-pre-set
-`y ⊆ x` with fewer than `κ` members such that `p` forces `τ` into the canonical name of `y`. -/
+/-- If every antichain of conditions has cardinality less than {lean}`κ`, a name {lean}`τ` forced at
+{lean}`p` into the canonical name of a pre-set {lean}`x` has fewer than {lean}`κ` possible values:
+there is a sub-pre-set $`y \subseteq x` with fewer than {lean}`κ` members such that {lean}`p` forces
+{lean}`τ` into the canonical name of $`y`. -/
 theorem ForcesMem.exists_subset_lift_mk_lt_forcesMem_toPName {κ : Cardinal.{max u w}}
     (hP : ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → lift.{w} #A < κ)
     (h : τ.ForcesMem x.toPName p) :
@@ -123,9 +128,10 @@ theorem ForcesMem.exists_subset_lift_mk_lt_forcesMem_toPName {κ : Cardinal.{max
   obtain ⟨y, hyx, hy, A, hA, hyA⟩ := h.exists_subset_forcesMem_toPName_lift_mk_le
   exact ⟨y, hyx, hyA.trans_lt (hP A hA), hy⟩
 
-/-- If every antichain of conditions has cardinality at most `μ`, a name `τ` forced at `p` into the
-canonical name of a pre-set `x` has at most `μ` possible values: there is a sub-pre-set `y ⊆ x`
-with at most `μ` members such that `p` forces `τ` into the canonical name of `y`. -/
+/-- If every antichain of conditions has cardinality at most {lean}`μ`, a name {lean}`τ` forced at
+{lean}`p` into the canonical name of a pre-set {lean}`x` has at most {lean}`μ` possible values:
+there is a sub-pre-set $`y \subseteq x` with at most {lean}`μ` members such that {lean}`p` forces
+{lean}`τ` into the canonical name of $`y`. -/
 theorem ForcesMem.exists_subset_lift_mk_le_forcesMem_toPName {μ : Cardinal.{max u w}}
     (hP : ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → lift.{w} #A ≤ μ)
     (h : τ.ForcesMem x.toPName p) :
@@ -133,10 +139,11 @@ theorem ForcesMem.exists_subset_lift_mk_le_forcesMem_toPName {μ : Cardinal.{max
   obtain ⟨y, hyx, hy, A, hA, hyA⟩ := h.exists_subset_forcesMem_toPName_lift_mk_le
   exact ⟨y, hyx, hyA.trans (hP A hA), hy⟩
 
-/-- If every antichain of conditions has cardinality at most `μ`, a family `τ` of names indexed by
-`ι`, each forced at `p` into the canonical name of a pre-set `x`, has at most `#ι * μ` possible
-values: there is a sub-pre-set `y ⊆ x` with at most `#ι * μ` members such that `p` forces each
-`τ i` into the canonical name of `y`. -/
+/-- If every antichain of conditions has cardinality at most {lean}`μ`, a family {lean}`τ` of names
+indexed by {lean}`ι`, each forced at {lean}`p` into the canonical name of a pre-set {lean}`x`, has
+at most {forward_lean}`#ι * μ` possible values: there is a sub-pre-set $`y \subseteq x` with at most
+{forward_lean}`#ι * μ` members such that {lean}`p` forces each $`\tau i` into the canonical name of
+$`y`. -/
 theorem exists_subset_lift_mk_le_forall_forcesMem_toPName {ι : Type w}
     (τ : ι → PName.{u, w} P) {μ : Cardinal.{max u w}}
     (hP : ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → lift.{w} #A ≤ μ)
@@ -147,10 +154,11 @@ theorem exists_subset_lift_mk_le_forall_forcesMem_toPName {ι : Type w}
   exact ⟨⋃₀ PSet.mk ι y, PSet.sUnion_subset hyx, PSet.lift_mk_sUnion_mk_le hy,
     fun i ↦ (hτy i).toPName_mono (PSet.func_subset_sUnion (PSet.mk ι y) i)⟩
 
-/-- If `κ` is regular and every antichain of conditions has cardinality less than `κ`, a family
-`τ` of fewer than `κ` names, each forced at `p` into the canonical name of a pre-set `x`, has fewer
-than `κ` possible values: there is a sub-pre-set `y ⊆ x` with fewer than `κ` members such that `p`
-forces each `τ i` into the canonical name of `y`. -/
+/-- If {lean}`κ` is regular and every antichain of conditions has cardinality less than {lean}`κ`, a
+family {lean}`τ` of fewer than {lean}`κ` names, each forced at {lean}`p` into the canonical name of
+a pre-set {lean}`x`, has fewer than {lean}`κ` possible values: there is a sub-pre-set
+$`y \subseteq x` with fewer than {lean}`κ` members such that {lean}`p` forces each $`\tau i` into
+the canonical name of $`y`. -/
 theorem exists_subset_lift_mk_lt_forall_forcesMem_toPName {ι : Type w}
     (τ : ι → PName.{u, w} P) {κ : Cardinal.{max u w}} (hκ : κ.IsRegular) (hι : lift.{u} #ι < κ)
     (hP : ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → lift.{w} #A < κ)
@@ -164,11 +172,11 @@ theorem exists_subset_lift_mk_lt_forall_forcesMem_toPName {ι : Type w}
 
 variable {N : Set (PName.{u, w} P)} {α : Type*} {n : ℕ} {v : α → N} {xs : Fin n → N}
 
-/-- **The possible witnesses of an existential statement over a ground set.** Let `c` be a free
-variable assigned the canonical name of a pre-set `x`, whose members have their canonical names in
-the family `N`. If `p` forces `∃ y, y ∈ c ∧ φ(y)`, there is a set `S` of members of `x`, no larger
-than an antichain of conditions, such that conditions forcing `φ` of the canonical name of a member
-of `S` are dense below `p`. -/
+/-- *The possible witnesses of an existential statement over a ground set.* Let {lean}`c` be a free
+variable assigned the canonical name of a pre-set {lean}`x`, whose members have their canonical
+names in the family {lean}`N`. If {lean}`p` forces $`\exists y,\ y \in c \land \varphi(y)`, there is
+a set $`S` of members of {lean}`x`, no larger than an antichain of conditions, such that conditions
+forcing {lean}`φ` of the canonical name of a member of $`S` are dense below {lean}`p`. -/
 theorem exists_isAntichain_lift_mk_le_forall_le_exists_le_forces
     {φ : Language.set.BoundedFormula α (n + 1)} (hx : ∀ a, (x.Func a).toPName ∈ N) {c : α}
     (hc : (v c).val = x.toPName)
@@ -193,10 +201,10 @@ theorem exists_isAntichain_lift_mk_le_forall_le_exists_le_forces
   obtain ⟨q, hqr, a, hq⟩ := hg r hr
   exact ⟨q, hqr, g a, mem_range_self a, hq⟩
 
-/-- If every antichain of conditions has cardinality less than `κ` and `p` forces
-`∃ y, y ∈ c ∧ φ(y)`, with `c` assigned the canonical name of a pre-set `x`, there is a set `S` of
-fewer than `κ` members of `x` such that conditions forcing `φ` of the canonical name of a member of
-`S` are dense below `p`. -/
+/-- If every antichain of conditions has cardinality less than {lean}`κ` and {lean}`p` forces
+$`\exists y,\ y \in c \land \varphi(y)`, with {lean}`c` assigned the canonical name of a pre-set
+{lean}`x`, there is a set $`S` of fewer than {lean}`κ` members of {lean}`x` such that conditions
+forcing {lean}`φ` of the canonical name of a member of $`S` are dense below {lean}`p`. -/
 theorem exists_lift_mk_lt_forall_le_exists_le_forces {κ : Cardinal.{max u w}}
     (hP : ∀ A : Set P, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A → lift.{w} #A < κ)
     {φ : Language.set.BoundedFormula α (n + 1)} (hx : ∀ a, (x.Func a).toPName ∈ N) {c : α}
@@ -213,9 +221,10 @@ end PName
 
 variable {P : Type u} [Preorder P] [OrderTop P] {x : PSet.{w}} {p : P}
 
-/-- For a ccc preorder of conditions, a name `τ` forced at `p` into the canonical name of a pre-set
-`x` has countably many possible values: there is a countable sub-pre-set `y ⊆ x` such that `p`
-forces `τ` into the canonical name of `y`. Countability is external. -/
+/-- For a ccc preorder of conditions, a name {lean}`τ` forced at {lean}`p` into the canonical name
+of a pre-set {lean}`x` has countably many possible values: there is a countable sub-pre-set
+$`y \subseteq x` such that {lean}`p` forces {lean}`τ` into the canonical name of $`y`. Countability
+is external. -/
 theorem IsCCC.exists_subset_countable_forcesMem_toPName (hP : IsCCC P) {τ : PName.{u, w} P}
     (h : τ.ForcesMem x.toPName p) :
     ∃ y : PSet.{w}, y ⊆ x ∧ Countable y.Type ∧ τ.ForcesMem y.toPName p := by
@@ -223,10 +232,10 @@ theorem IsCCC.exists_subset_countable_forcesMem_toPName (hP : IsCCC P) {τ : PNa
     h.exists_subset_lift_mk_le_forcesMem_toPName fun _ hA ↦ hP.lift_mk_le_aleph0 hA
   exact ⟨y, hyx, mk_le_aleph0_iff.1 (lift_le_aleph0.1 hy), hτy⟩
 
-/-- For a ccc preorder of conditions, a family `τ` of names indexed by `ι`, each forced at `p` into
-the canonical name of a pre-set `x`, has at most `#ι * ℵ₀` possible values: there is a sub-pre-set
-`y ⊆ x` with at most `#ι * ℵ₀` members such that `p` forces each `τ i` into the canonical name of
-`y`. Countability is external. -/
+/-- For a ccc preorder of conditions, a family {lean}`τ` of names indexed by {lean}`ι`, each forced
+at {lean}`p` into the canonical name of a pre-set {lean}`x`, has at most {lean}`#ι * ℵ₀` possible
+values: there is a sub-pre-set $`y \subseteq x` with at most {lean}`#ι * ℵ₀` members such that
+{lean}`p` forces each $`\tau i` into the canonical name of $`y`. Countability is external. -/
 theorem IsCCC.exists_subset_mk_le_forall_forcesMem_toPName (hP : IsCCC P) {ι : Type w}
     (τ : ι → PName.{u, w} P) (h : ∀ i, (τ i).ForcesMem x.toPName p) :
     ∃ y : PSet.{w}, y ⊆ x ∧ #y.Type ≤ #ι * ℵ₀ ∧ ∀ i, (τ i).ForcesMem y.toPName p := by
@@ -235,10 +244,10 @@ theorem IsCCC.exists_subset_mk_le_forall_forcesMem_toPName (hP : IsCCC P) {ι : 
   rw [← lift_aleph0.{u, w}, ← lift_mul, lift_le] at hy
   exact ⟨y, hyx, hy, hτy⟩
 
-/-- For a ccc preorder of conditions, if `p` forces `∃ y, y ∈ c ∧ φ(y)`, with `c` assigned the
-canonical name of a pre-set `x`, there is a countable set `S` of members of `x` such that
-conditions forcing `φ` of the canonical name of a member of `S` are dense below `p`. Countability
-is external. -/
+/-- For a ccc preorder of conditions, if {lean}`p` forces $`\exists y,\ y \in c \land \varphi(y)`,
+with {lean}`c` assigned the canonical name of a pre-set {lean}`x`, there is a countable set $`S` of
+members of {lean}`x` such that conditions forcing {lean}`φ` of the canonical name of a member of
+$`S` are dense below {lean}`p`. Countability is external. -/
 theorem IsCCC.exists_countable_forall_le_exists_le_forces (hP : IsCCC P)
     {N : Set (PName.{u, w} P)} {α : Type*} {n : ℕ} {v : α → N} {xs : Fin n → N}
     {φ : Language.set.BoundedFormula α (n + 1)} (hx : ∀ a, (x.Func a).toPName ∈ N) {c : α}

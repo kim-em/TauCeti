@@ -11,38 +11,42 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 
 import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.PowerSeries.Derivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite big Witt power-series comparison
 
-For a commutative ring `R` and `N : ℕ`, `TauCeti.BigWitt.truncatedPowerSeriesEquiv` is the group
-isomorphism from the additive group of big Witt vectors indexed by `{1, …, N}` to the
-multiplicative group of constant-one units of `R[X]/(X ^ (N + 1))`, sending `(a_d)` to the class
-of `∏_{d = 1}^N (1 - a_d X ^ d)⁻¹`.
+For a commutative ring $`R` and $`N : \mathbb{N}`,
+{forward}`TauCeti.BigWitt.truncatedPowerSeriesEquiv` is the group isomorphism from the additive
+group of big Witt vectors indexed by $`\{1, \ldots, N\}` to the multiplicative group of constant-one
+units of $`R[X]/(X^{N + 1})`, sending $`(a_d)` to the class of
+$`\prod_{d = 1}^N (1 - a_d X^d)^{-1}`.
 
-The coordinates are recovered from the product one degree at a time, which gives the bijection
-over every ring. Witt addition becomes multiplication because `X` times the logarithmic
-derivative of the Euler product `∏_{d = 1}^N (1 - a_d X ^ d)` is, below degree `N + 1`, minus the
-ghost series `∑_{n = 1}^N w_n(a) X ^ n`, and ghost components turn Witt addition into addition.
-Over the integral polynomial ring `ℤ[X_r : r ∈ R]` a constant-one series is determined below
-degree `N + 1` by its logarithmic derivative there, so the multiplicativity holds there, and it
-specializes to `R` along `MvPolynomial.counit`. No hypothesis on `R` is needed.
+The coordinates are recovered from the product one degree at a time, which gives the bijection over
+every ring. Witt addition becomes multiplication because $`X` times the logarithmic derivative of
+the Euler product $`\prod_{d = 1}^N (1 - a_d X^d)` is, below degree $`N + 1`, minus the ghost series
+$`\sum_{n = 1}^N w_n(a) X^n`, and ghost components turn Witt addition into addition. Over the
+integral polynomial ring $`\mathbb{Z}[X_r : r \in R]` a constant-one series is determined below
+degree $`N + 1` by its logarithmic derivative there, so the multiplicativity holds there, and it
+specializes to $`R` along {name}`MvPolynomial.counit`. No hypothesis on $`R` is needed.
 
 ## Main results
 
-* `TauCeti.BigWitt.X_pow_dvd_X_mul_derivative_prodOneSubCMulXPow_add_mul`:
-  `X E' ≡ -E ∑_{n = 1}^N w_n(a) X ^ n` modulo `X ^ (N + 1)` for the Euler product
-  `E = ∏_{d = 1}^N (1 - a_d X ^ d)`.
-* `TauCeti.BigWitt.jet_prodOneSubCMulXPow_add`: the Euler product of a sum of big Witt vectors is
-  the product of their Euler products modulo `X ^ (N + 1)`.
-* `TauCeti.BigWitt.truncatedPowerSeriesEquiv`: the group isomorphism
-  `(W_{{1, …, N}}(R), +) ≃ (1 + X R[X]/(X ^ (N + 1)))ˣ`.
-* `TauCeti.BigWitt.truncatedPowerSeriesEquiv_teichmuller_inv`: the Teichmüller representative of
-  `r` corresponds to `(1 - r X)⁻¹`.
+* {forward}`TauCeti.BigWitt.X_pow_dvd_X_mul_derivative_prodOneSubCMulXPow_add_mul`:
+  $`X E' \equiv -E \sum_{n = 1}^N w_n(a) X^n` modulo $`X^{N + 1}` for the Euler product
+  $`E = \prod_{d = 1}^N (1 - a_d X^d)`.
+* {forward}`TauCeti.BigWitt.jet_prodOneSubCMulXPow_add`: the Euler product of a sum of big Witt
+  vectors is the product of their Euler products modulo $`X^{N + 1}`.
+* {forward}`TauCeti.BigWitt.truncatedPowerSeriesEquiv`: the group isomorphism
+  $`(W_{\{1, \ldots, N\}}(R), +) \simeq (1 + X R[X]/(X^{N + 1}))^\times`.
+* {forward}`TauCeti.BigWitt.truncatedPowerSeriesEquiv_teichmuller_inv`: the Teichmüller
+  representative of $`r` corresponds to $`(1 - r X)^{-1}`.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, arXiv:1006.3125v3, Proposition 1.14, pp. 14–15.
+* L. Hesselholt, _The big de Rham–Witt complex_, arXiv:1006.3125v3, Proposition 1.14, pp. 14–15.
 -/
 
 public section
@@ -56,8 +60,8 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The logarithmic derivative of the Euler product -/
 
-/-- `X` times the derivative of one Euler denominator `1 - c X ^ d`, plus the denominator times
-`∑_{i = 1}^N d c^i X^(d i)`, is the single term `-d (c X ^ d) ^ (N + 1)`. -/
+/-- {name}`X` times the derivative of one Euler denominator $`1 - c X^d`, plus the denominator times
+$`\sum_{i = 1}^N d c^i X^{d i}`, is the single term $`-d (c X^d)^{N + 1}`. -/
 private theorem X_mul_derivative_one_sub_C_mul_X_pow_add (N : ℕ) {d : ℕ} (hd : 0 < d) (c : R) :
     X * d⁄dX (1 - C c * X ^ d) + (1 - C c * X ^ d) *
         ∑ i ∈ Ioc 0 N, C ((d : R) * c ^ i) * X ^ (d * i) =
@@ -78,8 +82,8 @@ private theorem X_mul_derivative_one_sub_C_mul_X_pow_add (N : ℕ) {d : ℕ} (hd
   rw [map_sub, Derivation.map_one_eq_zero, zero_sub, mul_neg, hX, hsum]
   ring
 
-/-- Below degree `N + 1`, the sum over `d` of the geometric series `∑_{i = 1}^N d a_d^i X^(d i)`
-is the ghost series `∑_{n = 1}^N w_n(a) X ^ n`. -/
+/-- Below degree $`N + 1`, the sum over $`d` of the geometric series
+$`\sum_{i = 1}^N d a_d^i X^{d i}` is the ghost series $`\sum_{n = 1}^N w_n(a) X^n`. -/
 private theorem coeff_sum_sum_C_mul_X_pow {N n : ℕ} (hn : n ≤ N) (a : ℕ → R) :
     coeff n (∑ d ∈ Ioc 0 N, ∑ i ∈ Ioc 0 N, C ((d : R) * a d ^ i) * X ^ (d * i)) =
       coeff n (∑ m ∈ Ioc 0 N, C (ghostPolynomial m a) * X ^ m) := by
@@ -108,9 +112,9 @@ private theorem coeff_sum_sum_C_mul_X_pow {N n : ℕ} (hn : n ≤ N) (a : ℕ �
   · intro d hd
     exact sum_eq_zero fun i _ ↦ ite_eq_right_iff.mpr fun h ↦ absurd ⟨i, h⟩ (mem_filter.mp hd).2
 
-/-- **The logarithmic derivative of the Euler product.** Below degree `N + 1`, `X` times the
-derivative of `E = ∏_{d = 1}^N (1 - a_d X ^ d)` is `-E` times the ghost series
-`∑_{n = 1}^N w_n(a) X ^ n`, over every commutative ring. -/
+/-- *The logarithmic derivative of the Euler product.* Below degree $`N + 1`, {name}`X` times the
+derivative of $`E = \prod_{d = 1}^N (1 - a_d X^d)` is $`-E` times the ghost series
+$`\sum_{n = 1}^N w_n(a) X^n`, over every commutative ring. -/
 theorem X_pow_dvd_X_mul_derivative_prodOneSubCMulXPow_add_mul (N : ℕ) (a : ℕ → R) :
     X ^ (N + 1) ∣ X * d⁄dX (prodOneSubCMulXPow N a) +
       prodOneSubCMulXPow N a * ∑ n ∈ Ioc 0 N, C (ghostPolynomial n a) * X ^ n := by
@@ -146,7 +150,7 @@ private theorem sum_C_ghostPolynomial_add {N : ℕ} (x y : BigWittVector (Trunca
   rw [h, map_add, add_mul]
 
 /-- The group law over a ring with unique division by positive integers, where a constant-one
-series is determined below degree `N + 1` by its logarithmic derivative there. -/
+series is determined below degree $`N + 1` by its logarithmic derivative there. -/
 private theorem jet_prodOneSubCMulXPow_add_of_hasUniqueDiv [HasUniqueDiv R] (N : ℕ)
     (x y : BigWittVector (TruncationSet.Ioc N) R) :
     jet R (N + 1) (prodOneSubCMulXPow N (x + y).coeff) =
@@ -173,9 +177,9 @@ private theorem jet_prodOneSubCMulXPow_add_of_hasUniqueDiv [HasUniqueDiv R] (N :
     rw [X_mul_derivative_mul]
     ring
 
-/-- **The group law of the Euler product.** Modulo `X ^ (N + 1)`, the Euler product
-`∏_{d = 1}^N (1 - a_d X ^ d)` of the coordinates of a sum of big Witt vectors is the product of the
-Euler products of the summands, over every commutative ring. -/
+/-- *The group law of the Euler product.* Modulo $`X^{N + 1}`, the Euler product
+$`\prod_{d = 1}^N (1 - a_d X^d)` of the coordinates of a sum of big Witt vectors is the product of
+the Euler products of the summands, over every commutative ring. -/
 theorem jet_prodOneSubCMulXPow_add (N : ℕ) (x y : BigWittVector (TruncationSet.Ioc N) R) :
     jet R (N + 1) (prodOneSubCMulXPow N (x + y).coeff) = jet R (N + 1)
       (prodOneSubCMulXPow N x.coeff) * jet R (N + 1) (prodOneSubCMulXPow N y.coeff) := by
@@ -228,7 +232,7 @@ private theorem eulerUnit_add (N : ℕ) (x y : BigWittVector (TruncationSet.Ioc 
   Subtype.ext (Units.ext (by
     simp only [Subgroup.coe_mul, Units.val_mul, coe_eulerUnit, jet_prodOneSubCMulXPow_add]))
 
-/-- The map `(a_d) ↦ ∏_{d = 1}^N (1 - a_d X ^ d)⁻¹`, as an additive homomorphism. -/
+/-- The map $`(a_d) \mapsto \prod_{d = 1}^N (1 - a_d X^d)^{-1}`, as an additive homomorphism. -/
 private noncomputable def eulerHom (N : ℕ) :
     BigWittVector (TruncationSet.Ioc N) R →+ Additive (jetOneUnits R N) :=
   AddMonoidHom.mk' (fun x ↦ Additive.ofMul (eulerUnit N x)⁻¹)
@@ -249,9 +253,9 @@ private theorem eulerHom_bijective (N : ℕ) :
   rw [coe_eulerUnit, prodOneSubCMulXPow_congr N (fun d hd ↦
     BigWittVector.coeff_mk'_of_mem _ (TruncationSet.mem_Ioc.mpr (mem_Ioc.mp hd))), ha, hf]
 
-/-- **The big Witt power-series comparison.** The group isomorphism from the additive group of big
-Witt vectors indexed by `{1, …, N}` to the multiplicative group of constant-one units of
-`R[X]/(X ^ (N + 1))`, sending `(a_d)` to the class of `∏_{d = 1}^N (1 - a_d X ^ d)⁻¹`
+/-- *The big Witt power-series comparison.* The group isomorphism from the additive group of big
+Witt vectors indexed by $`\{1, \ldots, N\}` to the multiplicative group of constant-one units of
+$`R[X]/(X^{N + 1})`, sending $`(a_d)` to the class of $`\prod_{d = 1}^N (1 - a_d X^d)^{-1}`
 (Hesselholt, Proposition 1.14). -/
 noncomputable def truncatedPowerSeriesEquiv (R : Type*) [CommRing R] (N : ℕ) :
     BigWittVector (TruncationSet.Ioc N) R ≃+ Additive (jetOneUnits R N) :=
@@ -264,7 +268,7 @@ private theorem truncatedPowerSeriesEquiv_eq_inv_eulerUnit (N : ℕ)
   rw [truncatedPowerSeriesEquiv, AddEquiv.ofBijective_apply, eulerHom, AddMonoidHom.mk'_apply,
     toMul_ofMul]
 
-/-- The reciprocal of the image under `truncatedPowerSeriesEquiv` is the product of the
+/-- The reciprocal of the image under {name}`truncatedPowerSeriesEquiv` is the product of the
 Euler denominators in the jet algebra. -/
 @[simp] theorem truncatedPowerSeriesEquiv_apply_inv (N : ℕ)
     (x : BigWittVector (TruncationSet.Ioc N) R) :
@@ -275,7 +279,8 @@ Euler denominators in the jet algebra. -/
     rw [truncatedPowerSeriesEquiv_eq_inv_eulerUnit, Subgroup.coe_inv, inv_inv]
   rw [hinv, coe_eulerUnit, jet_prodOneSubCMulXPow]
 
-/-- The image under `truncatedPowerSeriesEquiv` cancels the product of its Euler denominators. -/
+/-- The image under {name}`truncatedPowerSeriesEquiv` cancels the product of its Euler denominators.
+-/
 @[simp] theorem truncatedPowerSeriesEquiv_apply_mul_prod (N : ℕ)
     (x : BigWittVector (TruncationSet.Ioc N) R) :
     (↑(truncatedPowerSeriesEquiv R N x).toMul.val : AdjoinRoot (Polynomial.X ^ (N + 1) : R[X])) *
@@ -284,7 +289,7 @@ Euler denominators in the jet algebra. -/
   exact Units.mul_inv _
 
 -- Keep the product criterion out of simp: `AddEquiv.symm_apply_eq` gives a shorter normal form.
-/-- The inverse of `truncatedPowerSeriesEquiv` recovers exactly the coordinates whose Euler
+/-- The inverse of {name}`truncatedPowerSeriesEquiv` recovers exactly the coordinates whose Euler
 denominators multiply to the reciprocal of the given unit. -/
 theorem truncatedPowerSeriesEquiv_symm_apply_eq_iff {N : ℕ} {u : Additive (jetOneUnits R N)}
     {x : BigWittVector (TruncationSet.Ioc N) R} :
@@ -295,9 +300,9 @@ theorem truncatedPowerSeriesEquiv_symm_apply_eq_iff {N : ℕ} {u : Additive (jet
   exact ⟨fun h ↦ by rw [h], fun h ↦
     Additive.toMul.injective (Subtype.ext (inv_injective (Units.ext h)))⟩
 
-/-- **The power series of a Teichmüller representative.** The Teichmüller representative of `r`
-corresponds to `(1 - r X)⁻¹`. It is not a `simp` lemma: `truncatedPowerSeriesEquiv_apply_inv`
-already rewrites its left-hand side. -/
+/-- *The power series of a Teichmüller representative.* The Teichmüller representative of {lean}`r`
+corresponds to $`(1 - r X)^{-1}`. It is not a {tactic}`simp` lemma:
+{name}`truncatedPowerSeriesEquiv_apply_inv` already rewrites its left-hand side. -/
 theorem truncatedPowerSeriesEquiv_teichmuller_inv (N : ℕ) (r : R) :
     (↑((truncatedPowerSeriesEquiv R N (BigWittVector.teichmuller _ r)).toMul.val⁻¹) :
       AdjoinRoot (Polynomial.X ^ (N + 1) : R[X])) = 1 - AdjoinRoot.of _ r * AdjoinRoot.root _ := by

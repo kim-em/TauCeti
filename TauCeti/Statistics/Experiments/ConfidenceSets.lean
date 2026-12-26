@@ -6,47 +6,56 @@ Authors: Claude
 module
 
 public import TauCeti.Statistics.Experiments.Tests
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Confidence sets and their duality with tests
 
-A confidence set for a family of laws `P : Θ → Measure X` assigns to each observation `x` a set
-`C x` of parameters. It has coverage `1 - α` when for every `θ` the event `{x | θ ∈ C x}` is
-measurable and has `P θ`-probability at least `1 - α`.
+A confidence set for a family of laws $`P : \Theta \to \operatorname{Measure}(X)` assigns to each
+observation $`x` a set $`C(x)` of parameters. It has coverage $`1 - \alpha` when for every $`\theta`
+the event $`\{x \mid \theta \in C(x)\}` is measurable and has $`P \theta`-probability at least
+$`1 - \alpha`.
 
-Confidence sets and tests are dual. Given for each `θ` a nonrandomized test of the point null
-hypothesis `{θ}`, with rejection region `reject θ`, the set of parameters that are not rejected
-at `x` is a confidence set; it has coverage `1 - α` exactly when every test has level `α`.
-Conversely a confidence set `C` gives the tests rejecting `θ` on `{x | θ ∉ C x}`.
+Confidence sets and tests are dual. Given for each $`\theta` a nonrandomized test of the point null
+hypothesis $`\{\theta\}`, with rejection region $`\operatorname{reject}(\theta)`, the set of
+parameters that are not rejected at $`x` is a confidence set; it has coverage $`1 - \alpha` exactly
+when every test has level $`\alpha`. Conversely a confidence set $`C` gives the tests rejecting
+$`\theta` on $`\{x \mid \theta \notin C(x)\}`.
 
 ## Main definitions
 
-* `TauCeti.HasConfidenceCoverage P C α`: `C` has coverage `1 - α`.
-  It is used through `TauCeti.hasConfidenceCoverage_iff`, the constructor
-  `TauCeti.HasConfidenceCoverage.mk` and the accessors `TauCeti.HasConfidenceCoverage.measurableSet`
-  and `TauCeti.HasConfidenceCoverage.le_measureReal`.
-* `TauCeti.confidenceSetOfTests reject`: the confidence set `x ↦ {θ | x ∉ reject θ}`.
+* `TauCeti.HasConfidenceCoverage P C α`: $`C` has coverage $`1 - \alpha`. It is used through
+  {forward}`TauCeti.hasConfidenceCoverage_iff`, the constructor
+  {forward}`TauCeti.HasConfidenceCoverage.mk` and the accessors
+  {forward}`TauCeti.HasConfidenceCoverage.measurableSet` and
+  {forward}`TauCeti.HasConfidenceCoverage.le_measureReal`.
+* {forward}`TauCeti.confidenceSetOfTests` applied to a family of rejection regions
+  $`\operatorname{reject}`: the confidence set
+  $`x \mapsto \{\theta \mid x \notin \operatorname{reject}(\theta)\}`.
 
 ## Main results
 
-* `TauCeti.hasConfidenceCoverage_iff_forall_hasTestLevel`: `C` has coverage `1 - α` iff for
-  every `θ` the indicator of `{x | θ ∉ C x}` is a test of level `α` for `{θ}`.
-* `TauCeti.HasConfidenceCoverage.hasTestLevel`: a confidence set of coverage `1 - α` gives
-  level-`α` tests.
-* `TauCeti.hasConfidenceCoverage_confidenceSetOfTests`: inverting level-`α` tests gives a
-  confidence set of coverage `1 - α`.
-* `TauCeti.HasConfidenceCoverage.mono`, `TauCeti.hasConfidenceCoverage_empty_iff`,
-  `TauCeti.hasConfidenceCoverage_univ_iff`: coverage `1 - α` implies coverage `1 - β` for
-  `α ≤ β`; the empty confidence set has coverage `1 - α` iff `1 ≤ α`, and the trivial one iff
-  `0 ≤ α`.
+* {forward}`TauCeti.hasConfidenceCoverage_iff_forall_hasTestLevel`: $`C` has coverage $`1 - \alpha`
+  iff for every $`\theta` the indicator of $`\{x \mid \theta \notin C(x)\}` is a test of level
+  $`\alpha` for $`\{\theta\}`.
+* {forward}`TauCeti.HasConfidenceCoverage.hasTestLevel`: a confidence set of coverage $`1 - \alpha`
+  gives level-$`\alpha` tests.
+* {forward}`TauCeti.hasConfidenceCoverage_confidenceSetOfTests`: inverting level-$`\alpha` tests
+  gives a confidence set of coverage $`1 - \alpha`.
+* {forward}`TauCeti.HasConfidenceCoverage.mono`, {forward}`TauCeti.hasConfidenceCoverage_empty_iff`,
+  {forward}`TauCeti.hasConfidenceCoverage_univ_iff`: coverage $`1 - \alpha` implies coverage
+  $`1 - \beta` for $`\alpha \le \beta`; the empty confidence set has coverage $`1 - \alpha` iff
+  $`1 \le \alpha`, and the trivial one iff $`0 \le \alpha`.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Definition 5.47 and
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Definition 5.47 and
   Proposition 5.48.
 
 The definitions and the test-to-confidence-set direction are adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Inference/Model.lean`.
+({url}`https://github.com/bjbraams/lean-CKSD`), file CKSD/Inference/Model.lean.
 -/
 
 public section
@@ -59,8 +68,9 @@ namespace TauCeti
 
 variable {Θ X : Type*} [MeasurableSpace X] {P : Θ → Measure X}
 
-/-- The confidence set `C` has **coverage** `1 - α`: for every `θ` the event `{x | θ ∈ C x}` is
-measurable and has `P θ`-probability at least `1 - α`. -/
+/-- The confidence set {lean}`C` has *coverage* $`1 - \alpha`: for every $`\theta` the event
+$`\{x \mid \theta \in C(x)\}` is measurable and has $`P \theta`-probability at least $`1 - \alpha`.
+-/
 def HasConfidenceCoverage (P : Θ → Measure X) (C : X → Set Θ) (α : ℝ) : Prop :=
   ∀ θ, MeasurableSet {x | θ ∈ C x} ∧ 1 - α ≤ (P θ).real {x | θ ∈ C x}
 
@@ -68,42 +78,44 @@ section API
 
 variable {C : X → Set Θ} {α β : ℝ}
 
-/-- The defining property of `HasConfidenceCoverage`. -/
+/-- The defining property of {name}`HasConfidenceCoverage`. -/
 theorem hasConfidenceCoverage_iff :
     HasConfidenceCoverage P C α ↔
       ∀ θ, MeasurableSet {x | θ ∈ C x} ∧ 1 - α ≤ (P θ).real {x | θ ∈ C x} := Iff.rfl
 
 namespace HasConfidenceCoverage
 
-/-- Coverage `1 - α` from measurability and the probability bound at every `θ`. -/
+/-- Coverage $`1 - \alpha` from measurability and the probability bound at every {lean}`θ`. -/
 theorem mk (hm : ∀ θ, MeasurableSet {x | θ ∈ C x})
     (hle : ∀ θ, 1 - α ≤ (P θ).real {x | θ ∈ C x}) : HasConfidenceCoverage P C α :=
   hasConfidenceCoverage_iff.2 fun θ ↦ ⟨hm θ, hle θ⟩
 
-/-- For a confidence set with coverage, the event that it covers `θ` is measurable. -/
+/-- For a confidence set with coverage, the event that it covers {lean}`θ` is measurable. -/
 theorem measurableSet (h : HasConfidenceCoverage P C α) (θ : Θ) :
     MeasurableSet {x | θ ∈ C x} :=
   (hasConfidenceCoverage_iff.1 h θ).1
 
-/-- A confidence set of coverage `1 - α` covers `θ` with `P θ`-probability at least `1 - α`. -/
+/-- A confidence set of coverage $`1 - \alpha` covers {lean}`θ` with {lean}`P θ`-probability at
+least $`1 - \alpha`. -/
 theorem le_measureReal (h : HasConfidenceCoverage P C α) (θ : Θ) :
     1 - α ≤ (P θ).real {x | θ ∈ C x} :=
   (hasConfidenceCoverage_iff.1 h θ).2
 
-/-- Coverage `1 - α` implies coverage `1 - β` for every `β ≥ α`. -/
+/-- Coverage $`1 - \alpha` implies coverage $`1 - \beta` for every $`\beta \ge \alpha`. -/
 theorem mono (h : HasConfidenceCoverage P C α) (hαβ : α ≤ β) : HasConfidenceCoverage P C β :=
   .mk h.measurableSet fun θ ↦ (sub_le_sub_left hαβ 1).trans (h.le_measureReal θ)
 
 end HasConfidenceCoverage
 
-/-- The empty confidence set has coverage `1 - α` iff `1 ≤ α`, for a nonempty parameter type. -/
+/-- The empty confidence set has coverage $`1 - \alpha` iff $`1 \le \alpha`, for a nonempty
+parameter type. -/
 @[simp]
 theorem hasConfidenceCoverage_empty_iff [Nonempty Θ] :
     HasConfidenceCoverage P (fun _ ↦ ∅) α ↔ 1 ≤ α := by
   simp [hasConfidenceCoverage_iff]
 
-/-- The confidence set of all parameters has coverage `1 - α` iff `0 ≤ α`, for a nonempty
-parameter type and probability laws. -/
+/-- The confidence set of all parameters has coverage $`1 - \alpha` iff $`0 \le \alpha`, for a
+nonempty parameter type and probability laws. -/
 @[simp]
 theorem hasConfidenceCoverage_univ_iff [Nonempty Θ] [∀ θ, IsProbabilityMeasure (P θ)] :
     HasConfidenceCoverage P (fun _ ↦ univ) α ↔ 0 ≤ α := by
@@ -111,19 +123,22 @@ theorem hasConfidenceCoverage_univ_iff [Nonempty Θ] [∀ θ, IsProbabilityMeasu
 
 end API
 
-/-- The confidence set obtained by **inverting tests** with rejection regions `reject θ`: at `x`
-it contains the parameters `θ` whose test does not reject. -/
+/-- The confidence set obtained by *inverting tests* with rejection regions
+$`\operatorname{reject}(\theta)`: at {lean}`x` it contains the parameters $`\theta` whose test does
+not reject. -/
 def confidenceSetOfTests (reject : Θ → Set X) (x : X) : Set Θ :=
   {θ | x ∉ reject θ}
 
 omit [MeasurableSpace X] in
-/-- A parameter lies in the inverted confidence set at `x` iff its test does not reject at `x`. -/
+/-- A parameter lies in the inverted confidence set at {lean}`x` iff its test does not reject at
+{lean}`x`. -/
 @[simp]
 theorem mem_confidenceSetOfTests {reject : Θ → Set X} {x : X} {θ : Θ} :
     θ ∈ confidenceSetOfTests reject x ↔ x ∉ reject θ := Iff.rfl
 
-/-- **Duality of confidence sets and tests**: `C` has coverage `1 - α` iff for every `θ` the
-nonrandomized test rejecting on `{x | θ ∉ C x}` has level `α` for the null hypothesis `{θ}`. -/
+/-- *Duality of confidence sets and tests*: {lean}`C` has coverage $`1 - \alpha` iff for every
+$`\theta` the nonrandomized test rejecting on $`\{x \mid \theta \notin C(x)\}` has level {lean}`α`
+for the null hypothesis $`\{\theta\}`. -/
 theorem hasConfidenceCoverage_iff_forall_hasTestLevel [∀ θ, IsProbabilityMeasure (P θ)]
     {C : X → Set Θ} {α : ℝ} :
     HasConfidenceCoverage P C α ↔
@@ -135,9 +150,10 @@ theorem hasConfidenceCoverage_iff_forall_hasTestLevel [∀ θ, IsProbabilityMeas
   refine and_congr_right fun hm ↦ ?_
   rw [testPower_indicator_one hm.compl, measureReal_compl hm, probReal_univ, sub_le_comm]
 
-/-- A confidence set `C` of coverage `1 - α` gives, at every `θ` whose law `P θ` is a probability
-measure, the nonrandomized test of level `α` for the null hypothesis `{θ}` that rejects on
-`{x | θ ∉ C x}`. Only the law at `θ` needs to be normalized. -/
+/-- A confidence set {lean}`C` of coverage $`1 - \alpha` gives, at every {lean}`θ` whose law
+{lean}`P θ` is a probability measure, the nonrandomized test of level {lean}`α` for the null
+hypothesis $`\{\theta\}` that rejects on {lean}`{x | θ ∉ C x}`. Only the law at {lean}`θ` needs to
+be normalized. -/
 theorem HasConfidenceCoverage.hasTestLevel {C : X → Set Θ} {α : ℝ}
     (h : HasConfidenceCoverage P C α) (θ : Θ) [IsProbabilityMeasure (P θ)] :
     HasTestLevel P {θ} α ({x | θ ∉ C x}.indicator 1) := by
@@ -149,9 +165,9 @@ theorem HasConfidenceCoverage.hasTestLevel {C : X → Set Θ} {α : ℝ}
     probReal_univ]
   linarith [h.le_measureReal θ]
 
-/-- **Inverting level-`α` tests**: if for every `θ` the nonrandomized test with rejection region
-`reject θ` has level `α` for the null hypothesis `{θ}`, then the parameters not rejected at `x`
-form a confidence set of coverage `1 - α`. -/
+/-- *Inverting level-{lean}`α` tests*: if for every {lean}`θ` the nonrandomized test with rejection
+region {lean}`reject θ` has level {lean}`α` for the null hypothesis $`\{\theta\}`, then the
+parameters not rejected at $`x` form a confidence set of coverage $`1 - \alpha`. -/
 theorem hasConfidenceCoverage_confidenceSetOfTests [∀ θ, IsProbabilityMeasure (P θ)]
     {reject : Θ → Set X} {α : ℝ} (h : ∀ θ, HasTestLevel P {θ} α ((reject θ).indicator 1)) :
     HasConfidenceCoverage P (confidenceSetOfTests reject) α :=

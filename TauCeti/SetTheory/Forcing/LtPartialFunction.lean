@@ -10,80 +10,93 @@ public import TauCeti.Order.PFilter.Generic
 public import TauCeti.SetTheory.Forcing.ChainCondition
 public import TauCeti.SetTheory.Forcing.Distributive
 public import TauCeti.SetTheory.Forcing.FinitePartialFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Partial functions of size less than `κ` and collapse forcing
+# Partial functions of size less than $`\kappa` and collapse forcing
 
-For a cardinal `κ` and values `β : ι → Type v`, a **partial function of size less than `κ`**
-assigns a value in `β i` to each coordinate `i` of a domain with fewer than `κ` coordinates. Ordered
-by reverse extension these form a forcing preorder, Kunen's `Fn(I, J, κ)`. The case `κ = ℵ₀` is
-the forcing of finite partial functions, presented by finite maps in
-`TauCeti.Forcing.FinitePartialFunction`; the two presentations are order isomorphic
-(`TauCeti.Forcing.FinitePartialFunction.orderIsoLtPartialFunction`). The **collapse**
-`Col(κ, λ)`, for a regular infinite cardinal `κ` and a set `λ`, is the case of the coordinates
-`κ.ord.ToType` and the constant values `λ`: partial functions from `κ` to `λ` whose domains have
-cardinality less than `κ`. This is the convention used here.
+For a cardinal $`\kappa` and values $`\beta : \iota \to \operatorname{Type} v`, a *partial function
+of size less than $`\kappa`* assigns a value in $`\beta i` to each coordinate $`i` of a domain with
+fewer than $`\kappa` coordinates. Ordered by reverse extension these form a forcing preorder,
+Kunen's $`\operatorname{Fn}(I, J, \kappa)`. The case {forward_lean}`κ = ℵ₀` is the forcing of finite
+partial functions, presented by finite maps in {name}`TauCeti.Forcing.FinitePartialFunction`; the
+two presentations are order isomorphic
+({forward}`TauCeti.Forcing.FinitePartialFunction.orderIsoLtPartialFunction`). The *collapse*
+$`\operatorname{Col}(\kappa, \lambda)`, for a regular infinite cardinal $`\kappa` and a set
+$`\lambda`, is the case of the coordinates
+{forward_lean (ns := TauCeti.Forcing)}`(κ : Cardinal).ord.ToType` and the constant values
+$`\lambda`: partial functions from $`\kappa` to $`\lambda` whose domains have cardinality less than
+$`\kappa`. This is the convention used here.
 
-As for finite conditions, `q ≤ p` means that `q` extends `p`: every value `p` assigns is assigned
-by `q`. Two conditions **agree** when they take the same value at every coordinate both decide.
-Conditions with a common strengthening agree, and for infinite `κ` agreeing conditions have one,
-their union.
+As for finite conditions, $`q \le p` means that $`q` extends $`p`: every value $`p` assigns is
+assigned by $`q`. Two conditions *agree* when they take the same value at every coordinate both
+decide. Conditions with a common strengthening agree, and for infinite $`\kappa` agreeing conditions
+have one, their union.
 
-The point of the size bound is **closure**. For a regular `κ`, the union of fewer than `κ` domains
-each of size less than `κ` again has size less than `κ`. So fewer than `κ` pairwise compatible
-conditions have a greatest lower bound, their union, and the forcing is `<κ`-closed. By
-`TauCeti.Forcing.IsLtClosed.isLtDistributive` it is then `<κ`-distributive. Through a completion
-map, `TauCeti.Forcing.CompletionMap.exists_le_forall_le_eqVal_toBName` turns this into the
-statement that the forcing adds no new sequences of ground objects of length less than `κ`: below
-a condition forcing fewer than `κ` names into ground sets, the conditions deciding all of them are
-dense.
+The point of the size bound is *closure*. For a regular $`\kappa`, the union of fewer than $`\kappa`
+domains each of size less than $`\kappa` again has size less than $`\kappa`. So fewer than $`\kappa`
+pairwise compatible conditions have a greatest lower bound, their union, and the forcing is
+$`<\kappa`-closed. By {name}`TauCeti.Forcing.IsLtClosed.isLtDistributive` it is then
+$`<\kappa`-distributive. Through a completion map,
+{name (scope := "TauCeti.SetTheory.Forcing.BName.Distributive")}`TauCeti.Forcing.CompletionMap.exists_le_forall_le_eqVal_toBName`
+turns this into the statement that the forcing adds no new sequences of ground objects of length
+less than $`\kappa`: below a condition forcing fewer than $`\kappa` names into ground sets, the
+conditions deciding all of them are dense.
 
-The union of a filter of conditions is a partial function. Two families of requirements control
-its shape. For infinite `κ`, the requirement to decide a coordinate with a nonempty set of values
-is dense, and a filter meets all of them exactly when its union is total. With constant values `A`
-and at least `κ` coordinates, the requirement to take a prescribed value somewhere is also dense,
-and a filter meeting these has a union onto `A`. For the collapse `Col(κ, λ)` the union of a filter
-meeting both families is a surjection from `κ` onto `λ`. When the cardinality of `λ` exceeds `κ`
-no such filter exists, since its union would map `κ` onto `λ`; for an ordinal `λ ≥ κ` this is a
-comparison of cardinalities, not of ordinals. So these theorems are about filters that are generic
-only over a ground model `M`: there `κ` and `λ` are compared by the cardinals of `M`, and when the
-cardinality of `λ` in `M` exceeds `κ` the generic filter collapses `λ` to `κ`. The theorems assume
-only that the filter meets the stated tests, with no model or countability assumption.
+The union of a filter of conditions is a partial function. Two families of requirements control its
+shape. For infinite $`\kappa`, the requirement to decide a coordinate with a nonempty set of values
+is dense, and a filter meets all of them exactly when its union is total. With constant values $`A`
+and at least $`\kappa` coordinates, the requirement to take a prescribed value somewhere is also
+dense, and a filter meeting these has a union onto $`A`. For the collapse
+$`\operatorname{Col}(\kappa, \lambda)` the union of a filter meeting both families is a surjection
+from $`\kappa` onto $`\lambda`. When the cardinality of $`\lambda` exceeds $`\kappa` no such filter
+exists, since its union would map $`\kappa` onto $`\lambda`; for an ordinal $`\lambda \ge \kappa`
+this is a comparison of cardinalities, not of ordinals. So these theorems are about filters that are
+generic only over a ground model $`M`: there $`\kappa` and $`\lambda` are compared by the cardinals
+of $`M`, and when the cardinality of $`\lambda` in $`M` exceeds $`\kappa` the generic filter
+collapses $`\lambda` to $`\kappa`. The theorems assume only that the filter meets the stated tests,
+with no model or countability assumption.
 
 ## Main definitions
 
-* `TauCeti.Forcing.LtPartialFunction κ β`: partial functions of size less than `κ`.
-* `TauCeti.Forcing.LtPartialFunction.lookup` and `dom`: the value at a coordinate and the domain.
-* `TauCeti.Forcing.LtPartialFunction.Agree`: agreement on the common domain.
-* `TauCeti.Forcing.LtPartialFunction.sUnion`: the union of a set of conditions, as a partial
-  function.
+* {forward_lean}`TauCeti.Forcing.LtPartialFunction κ β`: partial functions of size less than
+  $`\kappa`.
+* {forward}`TauCeti.Forcing.LtPartialFunction.lookup` and
+  {forward (full := TauCeti.Forcing.LtPartialFunction.dom)}`dom`: the value at a coordinate and the
+  domain.
+* {forward}`TauCeti.Forcing.LtPartialFunction.Agree`: agreement on the common domain.
+* {forward}`TauCeti.Forcing.LtPartialFunction.sUnion`: the union of a set of conditions, as a
+  partial function.
 
 ## Main results
 
-* `TauCeti.Forcing.LtPartialFunction.le_def`: the forcing order by lookups.
-* `TauCeti.Forcing.LtPartialFunction.exists_le_le_iff_agree`: for infinite `κ`, two conditions are
-  compatible exactly when they agree.
-* `TauCeti.Forcing.LtPartialFunction.exists_isGLB_range`: for regular `κ`, fewer than `κ` pairwise
-  compatible conditions have a greatest lower bound.
-* `TauCeti.Forcing.LtPartialFunction.isLtClosed`,
-  `TauCeti.Forcing.LtPartialFunction.isLtDistributive`: for regular `κ`, the forcing is
-  `<κ`-closed, hence `<κ`-distributive.
-* `TauCeti.Forcing.LtPartialFunction.isCoinitial_setOf_mem_dom`,
-  `TauCeti.Forcing.LtPartialFunction.isGeneric_range_setOf_mem_dom_iff`: the coordinate
+* {forward}`TauCeti.Forcing.LtPartialFunction.le_def`: the forcing order by lookups.
+* {forward}`TauCeti.Forcing.LtPartialFunction.exists_le_le_iff_agree`: for infinite $`\kappa`, two
+  conditions are compatible exactly when they agree.
+* {forward}`TauCeti.Forcing.LtPartialFunction.exists_isGLB_range`: for regular $`\kappa`, fewer than
+  $`\kappa` pairwise compatible conditions have a greatest lower bound.
+* {forward}`TauCeti.Forcing.LtPartialFunction.isLtClosed`,
+  {forward}`TauCeti.Forcing.LtPartialFunction.isLtDistributive`: for regular $`\kappa`, the forcing
+  is $`<\kappa`-closed, hence $`<\kappa`-distributive.
+* {forward}`TauCeti.Forcing.LtPartialFunction.isCoinitial_setOf_mem_dom`,
+  {forward}`TauCeti.Forcing.LtPartialFunction.isGeneric_range_setOf_mem_dom_iff`: the coordinate
   requirements are dense, and a filter meets them all exactly when its union is total.
-* `TauCeti.Forcing.LtPartialFunction.isCoinitial_setOf_exists_lookup_eq_some`,
-  `TauCeti.Forcing.LtPartialFunction.exists_surjective_sUnion_eq_some`: the range requirements are
-  dense, and a filter meeting them and the coordinate requirements has a union onto the values.
-* `TauCeti.Forcing.FinitePartialFunction.orderIsoLtPartialFunction`: finite partial functions are
-  the partial functions of size less than `ℵ₀`.
+* {forward}`TauCeti.Forcing.LtPartialFunction.isCoinitial_setOf_exists_lookup_eq_some`,
+  {forward}`TauCeti.Forcing.LtPartialFunction.exists_surjective_sUnion_eq_some`: the range
+  requirements are dense, and a filter meeting them and the coordinate requirements has a union onto
+  the values.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.orderIsoLtPartialFunction`: finite partial
+  functions are the partial functions of size less than {forward_lean}`ℵ₀`.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII, §6 (the forcings `Fn(I, J, κ)` of partial functions of size less than `κ`, and
-  their closure for regular `κ`).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 15 (`κ`-closed
-  forcing and the collapse `Col(κ, λ)`).
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980), Chapter
+  VII, §6 (the forcings $`\operatorname{Fn}(I, J, \kappa)` of partial functions of size less than
+  $`\kappa`, and their closure for regular $`\kappa`).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 15 ($`\kappa`-closed
+  forcing and the collapse $`\operatorname{Col}(\kappa, \lambda)`).
 -/
 
 public section
@@ -94,12 +107,12 @@ universe u v
 
 namespace TauCeti.Forcing
 
-/-- A **partial function of size less than `κ`**: an assignment of a value in `β i` to each
-coordinate `i` of a domain with fewer than `κ` coordinates, as a forcing condition. -/
+/-- A *partial function of size less than {lean}`κ`*: an assignment of a value in $`\beta i` to each
+coordinate $`i` of a domain with fewer than {lean}`κ` coordinates, as a forcing condition. -/
 structure LtPartialFunction (κ : Cardinal.{u}) {ι : Type u} (β : ι → Type v) where
-  /-- The value at each coordinate: `some b` on the domain, `none` off it. -/
+  /-- The value at each coordinate: {forward_lean}`some b` on the domain, {name}`none` off it. -/
   lookup : (i : ι) → Option (β i)
-  /-- The domain has fewer than `κ` coordinates. -/
+  /-- The domain has fewer than {lean}`κ` coordinates. -/
   mk_lt : #{i | (lookup i).isSome} < κ
 
 namespace LtPartialFunction
@@ -116,7 +129,7 @@ theorem ext (h : ∀ i, p.lookup i = q.lookup i) : p = q := by
 
 /-! ### The domain -/
 
-/-- The **domain** of a condition: the coordinates it decides. -/
+/-- The *domain* of a condition: the coordinates it decides. -/
 def dom (p : LtPartialFunction κ β) : Set ι :=
   {i | (p.lookup i).isSome}
 
@@ -134,11 +147,12 @@ theorem mem_dom_iff_exists : i ∈ p.dom ↔ ∃ b, p.lookup i = some b :=
 theorem lookup_eq_none_iff : p.lookup i = none ↔ i ∉ p.dom := by
   simp
 
-/-- The domain of a condition has fewer than `κ` coordinates. -/
+/-- The domain of a condition has fewer than {lean}`κ` coordinates. -/
 theorem mk_dom_lt (p : LtPartialFunction κ β) : #p.dom < κ :=
   p.mk_lt
 
-/-- When there are at least `κ` coordinates, every condition leaves some coordinate undecided. -/
+/-- When there are at least {lean}`κ` coordinates, every condition leaves some coordinate undecided.
+-/
 theorem exists_notMem_dom (hι : κ ≤ #ι) (p : LtPartialFunction κ β) : ∃ i, i ∉ p.dom := by
   by_contra! h
   refine (p.mk_dom_lt.trans_le hι).ne ?_
@@ -146,8 +160,8 @@ theorem exists_notMem_dom (hι : κ ≤ #ι) (p : LtPartialFunction κ β) : ∃
 
 /-! ### The forcing order -/
 
-/-- The **forcing order**, reverse extension: `q ≤ p` when every value `p` assigns is assigned by
-`q`. -/
+/-- The *forcing order*, reverse extension: $`q \le p` when every value $`p` assigns is assigned by
+$`q`. -/
 instance instPartialOrder : PartialOrder (LtPartialFunction κ β) where
   le q p := ∀ ⦃i⦄ ⦃b : β i⦄, p.lookup i = some b → q.lookup i = some b
   le_refl _ _ _ h := h
@@ -160,7 +174,8 @@ instance instPartialOrder : PartialOrder (LtPartialFunction κ β) where
       | none => rfl
       | some b => exact absurd (h₁ hq) (by simp [hp])
 
-/-- The forcing order by lookups: `q ≤ p` when every value `p` assigns is assigned by `q`. -/
+/-- The forcing order by lookups: $`q \le p` when every value {lean}`p` assigns is assigned by
+{lean}`q`. -/
 theorem le_def : q ≤ p ↔ ∀ ⦃i⦄ ⦃b : β i⦄, p.lookup i = some b → q.lookup i = some b :=
   Iff.rfl
 
@@ -176,7 +191,7 @@ theorem lookup_eq_of_le (h : q ≤ p) (hi : i ∈ p.dom) : q.lookup i = p.lookup
 
 /-! ### Agreement -/
 
-/-- Two conditions **agree** when they assign the same value at every coordinate both decide. -/
+/-- Two conditions *agree* when they assign the same value at every coordinate both decide. -/
 def Agree (p q : LtPartialFunction κ β) : Prop :=
   ∀ ⦃i⦄ ⦃b b' : β i⦄, p.lookup i = some b → q.lookup i = some b' → b = b'
 
@@ -201,10 +216,11 @@ theorem agree_of_le_of_le (hp : r ≤ p) (hq : r ≤ q) : p.Agree q :=
 /-! ### Unions -/
 
 open Classical in
-/-- The **union** of a set `G` of conditions, as a partial function: its value at `i` is a value
-that some member of `G` assigns to `i`, and it is undefined at `i` when no member of `G` decides
-`i`. When the members of `G` agree pairwise, for instance when `G` is a filter, this value is
-unique (`TauCeti.Forcing.LtPartialFunction.sUnion_eq_some_iff`). -/
+/-- The *union* of a set {lean}`G` of conditions, as a partial function: its value at {lean}`i` is a
+value that some member of {lean}`G` assigns to {lean}`i`, and it is undefined at {lean}`i` when no
+member of {lean}`G` decides {lean}`i`. When the members of {lean}`G` agree pairwise, for instance
+when {lean}`G` is a filter, this value is unique
+({forward}`TauCeti.Forcing.LtPartialFunction.sUnion_eq_some_iff`). -/
 noncomputable def sUnion (G : Set (LtPartialFunction κ β)) (i : ι) : Option (β i) :=
   if h : ∃ b : β i, ∃ p ∈ G, p.lookup i = some b then some h.choose else none
 
@@ -232,8 +248,8 @@ theorem sUnion_eq_none_iff : sUnion G i = none ↔ ∀ p ∈ G, i ∉ p.dom := b
   rw [← Option.not_isSome_iff_eq_none, isSome_sUnion_iff]
   simp
 
-/-- **The union of an agreeing set of conditions.** When the members of `G` agree pairwise, the
-union of `G` assigns `b` to `i` exactly when some member of `G` does. -/
+/-- *The union of an agreeing set of conditions.* When the members of {lean}`G` agree pairwise, the
+union of {lean}`G` assigns {lean}`b` to {lean}`i` exactly when some member of {lean}`G` does. -/
 theorem sUnion_eq_some_iff (hG : ∀ p ∈ G, ∀ q ∈ G, p.Agree q) :
     sUnion G i = some b ↔ ∃ p ∈ G, p.lookup i = some b := by
   rw [sUnion]
@@ -254,8 +270,8 @@ theorem sUnion_eq_some_of_mem (hG : G.IsLinked) (hp : p ∈ G) (h : p.lookup i =
     sUnion G i = some b :=
   (sUnion_eq_some_iff (agree_of_isLinked hG)).2 ⟨p, hp, h⟩
 
-/-- A pairwise agreeing set of conditions whose union has a domain of size less than `κ` has its
-union as greatest lower bound. -/
+/-- A pairwise agreeing set of conditions whose union has a domain of size less than {lean}`κ` has
+its union as greatest lower bound. -/
 private theorem isGLB_of_mk_lt (hG : ∀ p ∈ G, ∀ q ∈ G, p.Agree q)
     (hlt : #{i | (sUnion G i).isSome} < κ) : IsGLB G ⟨sUnion G, hlt⟩ :=
   ⟨fun _ hp => le_def.2 fun _ _ hb => (sUnion_eq_some_iff hG).2 ⟨_, hp, hb⟩,
@@ -263,7 +279,7 @@ private theorem isGLB_of_mk_lt (hG : ∀ p ∈ G, ∀ q ∈ G, p.Agree q)
       obtain ⟨p, hp, hpb⟩ := (sUnion_eq_some_iff hG).1 hb
       exact le_def.1 (hr hp) hpb⟩
 
-/-- **Compatibility is agreement.** For infinite `κ`, two conditions have a common strengthening
+/-- *Compatibility is agreement.* For infinite {lean}`κ`, two conditions have a common strengthening
 exactly when they agree; their union is then one. -/
 theorem exists_le_le_iff_agree (hκ : ℵ₀ ≤ κ) : (∃ r, r ≤ p ∧ r ≤ q) ↔ p.Agree q := by
   refine ⟨fun ⟨r, hrp, hrq⟩ => agree_of_le_of_le hrp hrq, fun h => ?_⟩
@@ -277,9 +293,9 @@ theorem exists_le_le_iff_agree (hκ : ℵ₀ ≤ κ) : (∃ r, r ≤ p ∧ r ≤
   have hglb := isGLB_of_mk_lt hG hlt
   exact ⟨_, hglb.1 (mem_insert p _), hglb.1 (mem_insert_of_mem p rfl)⟩
 
-/-- **Fewer than `κ` compatible conditions have a greatest lower bound.** For a regular cardinal
-`κ`, a pairwise compatible family of fewer than `κ` conditions has a greatest lower bound, the
-union of its members. -/
+/-- *Fewer than {lean}`κ` compatible conditions have a greatest lower bound.* For a regular cardinal
+{lean}`κ`, a pairwise compatible family of fewer than {lean}`κ` conditions has a greatest lower
+bound, the union of its members. -/
 theorem exists_isGLB_range (hκ : κ.IsRegular) {J : Type u} (hJ : #J < κ)
     {f : J → LtPartialFunction κ β} (hf : (range f).IsLinked) : ∃ q, IsGLB (range f) q := by
   -- The domain of the union is the union of fewer than `κ` domains of size less than `κ`.
@@ -288,8 +304,9 @@ theorem exists_isGLB_range (hκ : κ.IsRegular) {J : Type u} (hJ : #J < κ)
     exact fun j => (f j).mk_dom_lt
   exact ⟨_, isGLB_of_mk_lt (agree_of_isLinked hf) hlt⟩
 
-/-- **Closure.** For a regular cardinal `κ`, partial functions of size less than `κ` form a
-`<κ`-closed forcing: every descending sequence of fewer than `κ` conditions has a lower bound. -/
+/-- *Closure.* For a regular cardinal {lean}`κ`, partial functions of size less than {lean}`κ` form
+a $`<\kappa`-closed forcing: every descending sequence of fewer than {lean}`κ` conditions has a
+lower bound. -/
 theorem isLtClosed (hκ : κ.IsRegular) : IsLtClosed κ (LtPartialFunction κ β) := by
   refine isLtClosed_iff.2 fun J _ _ _ hJ f hf => ?_
   -- Members of a descending sequence are comparable, hence compatible.
@@ -301,15 +318,16 @@ theorem isLtClosed (hκ : κ.IsRegular) : IsLtClosed κ (LtPartialFunction κ β
   obtain ⟨q, hq⟩ := exists_isGLB_range hκ hJ hlinked
   exact ⟨q, fun j => hq.1 (mem_range_self j)⟩
 
-/-- **Distributivity.** For a regular cardinal `κ`, partial functions of size less than `κ` form a
-`<κ`-distributive forcing: the intersection of fewer than `κ` dense lower sets is dense. -/
+/-- *Distributivity.* For a regular cardinal {lean}`κ`, partial functions of size less than
+{lean}`κ` form a $`<\kappa`-distributive forcing: the intersection of fewer than {lean}`κ` dense
+lower sets is dense. -/
 theorem isLtDistributive (hκ : κ.IsRegular) : IsLtDistributive κ (LtPartialFunction κ β) :=
   (isLtClosed hκ).isLtDistributive
 
 /-! ### Extension at a fresh coordinate -/
 
-/-- For infinite `κ`, a condition extends to one taking any prescribed value at a coordinate it
-leaves undecided. -/
+/-- For infinite {lean}`κ`, a condition extends to one taking any prescribed value at a coordinate
+it leaves undecided. -/
 theorem exists_le_lookup_eq_some (hκ : ℵ₀ ≤ κ) (hi : i ∉ p.dom) (b : β i) :
     ∃ q ≤ p, q.lookup i = some b := by
   classical
@@ -330,8 +348,8 @@ theorem exists_le_lookup_eq_some (hκ : ℵ₀ ≤ κ) (hi : i ∉ p.dom) (b : �
 theorem isLowerSet_setOf_mem_dom (i : ι) : IsLowerSet {p : LtPartialFunction κ β | i ∈ p.dom} :=
   fun _ _ hqp hp => dom_anti hqp hp
 
-/-- **Coordinate requirements are dense.** For infinite `κ` and nonempty `β i`, every condition
-has a strengthening deciding `i`. -/
+/-- *Coordinate requirements are dense.* For infinite {lean}`κ` and nonempty {lean}`β i`, every
+condition has a strengthening deciding {lean}`i`. -/
 theorem isCoinitial_setOf_mem_dom (hκ : ℵ₀ ≤ κ) (i : ι) [Nonempty (β i)] :
     IsCoinitial {p : LtPartialFunction κ β | i ∈ p.dom} := by
   intro p
@@ -340,7 +358,7 @@ theorem isCoinitial_setOf_mem_dom (hκ : ℵ₀ ≤ κ) (i : ι) [Nonempty (β i
   · obtain ⟨q, hqp, hq⟩ := exists_le_lookup_eq_some hκ hi (Classical.arbitrary (β i))
     exact ⟨q, by simp [hq], hqp⟩
 
-/-- **Generic unions are total.** A filter is generic for the coordinate requirements exactly when
+/-- *Generic unions are total.* A filter is generic for the coordinate requirements exactly when
 its union is total. -/
 theorem isGeneric_range_setOf_mem_dom_iff (G : PFilter (LtPartialFunction κ β)) :
     G.IsGeneric (range fun i : ι => {p : LtPartialFunction κ β | i ∈ p.dom}) ↔
@@ -353,12 +371,12 @@ section Range
 
 variable {A : Type v}
 
-/-- The conditions taking the value `a` at some coordinate form a lower set. -/
+/-- The conditions taking the value {lean}`a` at some coordinate form a lower set. -/
 theorem isLowerSet_setOf_exists_lookup_eq_some (a : A) :
     IsLowerSet {p : LtPartialFunction κ (fun _ : ι => A) | ∃ i, p.lookup i = some a} :=
   fun _ _ hqp ⟨i, hi⟩ => ⟨i, le_def.1 hqp hi⟩
 
-/-- **Range requirements are dense.** For infinite `κ` and at least `κ` coordinates, every
+/-- *Range requirements are dense.* For infinite {lean}`κ` and at least {lean}`κ` coordinates, every
 condition has a strengthening taking a prescribed value somewhere. -/
 theorem isCoinitial_setOf_exists_lookup_eq_some (hκ : ℵ₀ ≤ κ) (hι : κ ≤ #ι) (a : A) :
     IsCoinitial {p : LtPartialFunction κ (fun _ : ι => A) | ∃ i, p.lookup i = some a} := by
@@ -367,7 +385,7 @@ theorem isCoinitial_setOf_exists_lookup_eq_some (hκ : ℵ₀ ≤ κ) (hι : κ 
   obtain ⟨q, hqp, hq⟩ := exists_le_lookup_eq_some hκ hi a
   exact ⟨q, ⟨i, hq⟩, hqp⟩
 
-/-- **Generic unions take every value.** A filter generic for the range requirements has a union
+/-- *Generic unions take every value.* A filter generic for the range requirements has a union
 taking every value. -/
 theorem exists_sUnion_eq_some_of_isGeneric (G : PFilter (LtPartialFunction κ fun _ : ι => A))
     (hG : G.IsGeneric (range fun a : A =>
@@ -376,9 +394,9 @@ theorem exists_sUnion_eq_some_of_isGeneric (G : PFilter (LtPartialFunction κ fu
   obtain ⟨p, hp, i, hi⟩ := PFilter.isGeneric_range.1 hG a
   exact ⟨i, sUnion_eq_some_of_mem G.isCentered.isLinked hp hi⟩
 
-/-- **Generic surjections.** A filter generic for the coordinate and the range requirements has as
-union a total function onto the values. For the collapse, with coordinates `κ.ord.ToType`, this is
-a surjection from `κ` onto the set of values. -/
+/-- *Generic surjections.* A filter generic for the coordinate and the range requirements has as
+union a total function onto the values. For the collapse, with coordinates {lean}`κ.ord.ToType`,
+this is a surjection from {lean}`κ` onto the set of values. -/
 theorem exists_surjective_sUnion_eq_some (G : PFilter (LtPartialFunction κ fun _ : ι => A))
     (hdom : G.IsGeneric (range fun i : ι =>
       {p : LtPartialFunction κ (fun _ : ι => A) | i ∈ p.dom}))
@@ -402,7 +420,7 @@ namespace FinitePartialFunction
 
 variable {ι : Type u} {β : ι → Type v} [DecidableEq ι]
 
-/-- **Finite partial functions are the partial functions of size less than `ℵ₀`.** The two
+/-- *Finite partial functions are the partial functions of size less than {lean}`ℵ₀`.* The two
 presentations of the finite conditions, by finite maps and by lookups, are order isomorphic. -/
 noncomputable def orderIsoLtPartialFunction :
     FinitePartialFunction β ≃o LtPartialFunction ℵ₀ β where
@@ -415,21 +433,21 @@ noncomputable def orderIsoLtPartialFunction :
   map_rel_iff' {p q} := by
     simp only [Equiv.coe_fn_mk, LtPartialFunction.le_def, le_def]
 
-/-- The partial function of size less than `ℵ₀` of a finite partial function has the same
+/-- The partial function of size less than {lean}`ℵ₀` of a finite partial function has the same
 lookups. -/
 @[simp]
 theorem lookup_orderIsoLtPartialFunction (p : FinitePartialFunction β) (i : ι) :
     (orderIsoLtPartialFunction p).lookup i = p.lookup i :=
   (rfl)
 
-/-- The finite partial function of a partial function of size less than `ℵ₀` has the same
+/-- The finite partial function of a partial function of size less than {lean}`ℵ₀` has the same
 lookups. -/
 @[simp]
 theorem lookup_orderIsoLtPartialFunction_symm (q : LtPartialFunction ℵ₀ β) (i : ι) :
     (orderIsoLtPartialFunction.symm q).lookup i = q.lookup i := by
   simp [orderIsoLtPartialFunction]
 
-/-- The partial function of size less than `ℵ₀` of a finite partial function has the same
+/-- The partial function of size less than {lean}`ℵ₀` of a finite partial function has the same
 domain. -/
 @[simp]
 theorem dom_orderIsoLtPartialFunction (p : FinitePartialFunction β) :
@@ -437,7 +455,7 @@ theorem dom_orderIsoLtPartialFunction (p : FinitePartialFunction β) :
   ext i
   simp [mem_keys]
 
-/-- The finite partial function of a partial function of size less than `ℵ₀` has the same
+/-- The finite partial function of a partial function of size less than {lean}`ℵ₀` has the same
 domain. -/
 @[simp]
 theorem coe_keys_orderIsoLtPartialFunction_symm (q : LtPartialFunction ℵ₀ β) :

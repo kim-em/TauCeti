@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.WordSeries.Basic
 public import Mathlib.RingTheory.Ideal.Maps
 
+set_option doc.verso true
+
 /-!
 # The degree filtration of word series
 
-The `n`-th filtration ideal consists of series whose coefficients vanish on words of length
-less than `n`. Multiplication adds filtration degrees, and the filtration is separated.
-In particular, the `n`-th power of a series with zero constant coefficient vanishes in all
-degrees below `n`. This is the finiteness property needed for formal substitution into such
+The $`n`-th filtration ideal consists of series whose coefficients vanish on words of length
+less than $`n`. Multiplication adds filtration degrees, and the filtration is separated.
+In particular, the $`n`-th power of a series with zero constant coefficient vanishes in all
+degrees below $`n`. This is the finiteness property needed for formal substitution into such
 series.
 -/
 
@@ -26,7 +28,8 @@ namespace TauCeti.WordSeries
 
 variable {ι R : Type*} [Semiring R]
 
-/-- If the factors vanish below degrees `m` and `n`, their product vanishes below `m + n`. -/
+/-- If the factors vanish below degrees {lean}`m` and {lean}`n`, their product vanishes below
+$`m + n`. -/
 theorem coeff_mul_eq_zero_of_length_lt {f g : WordSeries ι R} {m n : ℕ}
     (hf : ∀ w, w.toList.length < m → coeff w f = 0)
     (hg : ∀ w, w.toList.length < n → coeff w g = 0)
@@ -42,7 +45,7 @@ theorem coeff_mul_eq_zero_of_length_lt {f g : WordSeries ι R} {m n : ℕ}
   · have h' : p.2.toList.length < n := by omega
     simp [hg _ h']
 
-/-- The ideal of series vanishing on all words of length less than `n`. -/
+/-- The ideal of series vanishing on all words of length less than {lean}`n`. -/
 def filtration (n : ℕ) : Ideal (WordSeries ι R) where
   carrier := {f | ∀ w, w.toList.length < n → coeff w f = 0}
   zero_mem' := by simp
@@ -99,8 +102,8 @@ theorem pow_mem_filtration {f : WordSeries ι R} {m : ℕ} (hf : f ∈ filtratio
   | zero => simp
   | succ n ih => simpa [pow_succ, Nat.succ_mul] using mul_mem_filtration ih hf
 
-/-- The `n`-th power of a series with zero constant coefficient has no terms below degree `n`.
-This gives coefficientwise local finiteness for substitution by zero-constant series. -/
+/-- The {lean}`n`-th power of a series with zero constant coefficient has no terms below degree
+{lean}`n`. This gives coefficientwise local finiteness for substitution by zero-constant series. -/
 theorem coeff_pow_eq_zero_of_length_lt {f : WordSeries ι R} (hf : constantCoeff f = 0)
     {w : FreeMonoid ι} {n : ℕ} (hw : w.toList.length < n) : coeff w (f ^ n) = 0 := by
   have h : f ∈ filtration 1 := by rwa [filtration_one, RingHom.mem_ker]

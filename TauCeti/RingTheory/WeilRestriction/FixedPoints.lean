@@ -12,47 +12,66 @@ public import TauCeti.RingTheory.WeilRestriction.Semilinear
 public import TauCeti.RingTheory.WeilRestriction.Smooth
 import TauCeti.RingTheory.Invariant.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed-point subschemes of Weil restrictions and Edixhoven's tame descent
 
-Let `B` be a finite projective `A`-algebra, `C` a `B`-algebra, and `Γ` a monoid
-acting on `B` (`ρB : Γ →* (B ≃ₐ[A] B)`) and `ρB`-semilinearly on `C` (`ρC : Γ →* RingAut C`). Via
-`mulSemiringActionOfInduced`, `Γ` acts on `WeilRestriction A B C` by `A`-algebra automorphisms.
-This file studies `(Res_{B/A} Spec C)^Γ` with coordinate ring
-`WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h`:
+Let $`B` be a finite projective $`A`-algebra, $`C` a $`B`-algebra, and $`\Gamma` a monoid acting on
+$`B` ($`\rho_B`, a monoid homomorphism from $`\Gamma` to the $`A`-algebra automorphisms of $`B`) and
+$`\rho_B`-semilinearly on $`C` ($`\rho_C`, a monoid homomorphism from $`\Gamma` to the ring
+automorphisms of $`C`). Via {forward}`TauCeti.Algebra.WeilRestriction.mulSemiringActionOfInduced`,
+$`\Gamma` acts on $`\operatorname{WeilRestriction}(A, B, C)` by $`A`-algebra automorphisms. This
+file studies $`(\operatorname{Res}_{B/A} \operatorname{Spec} C)^{\Gamma}` with coordinate ring
+$`\operatorname{WeilRestriction}(A, B, C) / \operatorname{fixedPointIdealOfInduced}(\rho_B, \rho_C, h)`:
 
-1. **Functor of points (`fixedPointQuotientHomEquiv`)**: `A`-algebra maps into `T` correspond to
-   `Γ`-equivariant `B`-algebra maps `C →ₐ[B] B ⊗[A] T`.
-2. **Trivial action (`fixedPointIdealOfInduced_eq_bot`, `fixedPointQuotientAlgEquivOfTrivial`)**:
-   when `ρB = 1` and `ρC = 1`, the quotient is canonically `WeilRestriction A B C`.
-3. **Edixhoven's smoothness theorem (`formallySmooth_quotient_fixedPointIdealOfInduced`,
-   `smooth_quotient_fixedPointIdealOfInduced`)**: when `Γ` is a group with `(Nat.card Γ : A)`
-   invertible in `A` and `C` is formally smooth (resp. smooth) over `B`, the fixed-point quotient is
-   formally smooth (resp. smooth) over `A`. Since `B` need only be finite projective (not étale),
-   this covers Galois extensions of DVRs whose Galois group has order invertible in `A` (e.g.
-   totally tamely ramified Galois extensions).
-4. **Tame Galois descent (`counitFixedPointQuotient`,
-   `fixedPointQuotientBaseChangeAlgEquivOfTraceOne`, `fixedPointQuotientBaseChangeAlgEquiv`)**:
-   when `A → B` is injective with `B^Γ = A` and `|Γ|` is invertible in `A` (or `B` has a trace-`1`
-   element), `(Res_{B/A} (B ⊗[A] D))^Γ ≃ D` for every `A`-algebra `D`. The
-   affine-line specialization lives in `TauCeti.RingTheory.WeilRestriction.Polynomial`.
+1. *Functor of points
+   ({forward}`fixedPointQuotientHomEquiv`)*:
+   $`A`-algebra maps into $`T` correspond to $`\Gamma`-equivariant $`B`-algebra maps from $`C` to
+   $`B \otimes_{A} T`.
+2. *Trivial action
+   ({forward (full := TauCeti.Algebra.WeilRestriction.fixedPointIdealOfInduced_eq_bot)}`fixedPointIdealOfInduced_eq_bot`,
+   {forward}`fixedPointQuotientAlgEquivOfTrivial`)*:
+   when $`\rho_B = 1` and $`\rho_C = 1`, the quotient is canonically
+   $`\operatorname{WeilRestriction}(A, B, C)`.
+3. *Edixhoven's smoothness theorem
+   ({forward (full := TauCeti.Algebra.WeilRestriction.formallySmooth_quotient_fixedPointIdealOfInduced)}`formallySmooth_quotient_fixedPointIdealOfInduced`,
+   {forward}`smooth_quotient_fixedPointIdealOfInduced`)*:
+   when $`\Gamma` is a group with $`|\Gamma|` invertible in $`A` and $`C` is formally smooth (resp.
+   smooth) over $`B`, the fixed-point quotient is formally smooth (resp. smooth) over $`A`. Since
+   $`B` need only be finite projective (not étale), this covers Galois extensions of DVRs whose
+   Galois group has order invertible in $`A` (e.g. totally tamely ramified Galois extensions).
+4. *Tame Galois descent
+   ({forward (full := TauCeti.Algebra.WeilRestriction.counitFixedPointQuotient)}`counitFixedPointQuotient`,
+   {forward (full := TauCeti.Algebra.WeilRestriction.fixedPointQuotientBaseChangeAlgEquivOfTraceOne)}`fixedPointQuotientBaseChangeAlgEquivOfTraceOne`,
+   {forward}`fixedPointQuotientBaseChangeAlgEquiv`)*:
+   when $`A \to B` is injective with $`B^{\Gamma} = A` and $`|\Gamma|` is invertible in $`A` (or
+   $`B` has a trace-$`1` element), $`(\operatorname{Res}_{B/A} (B \otimes_{A} D))^{\Gamma} \simeq D`
+   for every $`A`-algebra $`D`. The affine-line specialization lives in
+   {module -checked}`TauCeti.RingTheory.WeilRestriction.Polynomial`.
 
 ## Main declarations
 
-* `TauCeti.Algebra.WeilRestriction.fixedPointIdealOfInduced`, `fixedPointQuotientHomEquiv`,
-  `fixedPointQuotientAlgEquivOfTrivial`, `mapFixedPointQuotient`, and
-  `mapFixedPointQuotientAlgEquiv`.
-* `TauCeti.Algebra.WeilRestriction.formallySmooth_quotient_fixedPointIdealOfInduced` and
-  `smooth_quotient_fixedPointIdealOfInduced`.
-* `TauCeti.Algebra.WeilRestriction.counitFixedPointQuotient`,
-  `fixedPointQuotientBaseChangeAlgEquivOfTraceOne`, and `fixedPointQuotientBaseChangeAlgEquiv`.
+* {forward}`TauCeti.Algebra.WeilRestriction.fixedPointIdealOfInduced`,
+  {forward (full := TauCeti.Algebra.WeilRestriction.fixedPointQuotientHomEquiv)}`fixedPointQuotientHomEquiv`,
+  {forward (full := TauCeti.Algebra.WeilRestriction.fixedPointQuotientAlgEquivOfTrivial)}`fixedPointQuotientAlgEquivOfTrivial`,
+  {forward (full := TauCeti.Algebra.WeilRestriction.mapFixedPointQuotient)}`mapFixedPointQuotient`,
+  and
+  {forward (full := TauCeti.Algebra.WeilRestriction.mapFixedPointQuotientAlgEquiv)}`mapFixedPointQuotientAlgEquiv`.
+* {forward}`TauCeti.Algebra.WeilRestriction.formallySmooth_quotient_fixedPointIdealOfInduced` and
+  {forward (full := TauCeti.Algebra.WeilRestriction.smooth_quotient_fixedPointIdealOfInduced)}`smooth_quotient_fixedPointIdealOfInduced`.
+* {forward}`TauCeti.Algebra.WeilRestriction.counitFixedPointQuotient`,
+  {forward (full := TauCeti.Algebra.WeilRestriction.fixedPointQuotientBaseChangeAlgEquivOfTraceOne)}`fixedPointQuotientBaseChangeAlgEquivOfTraceOne`,
+  and
+  {forward (full := TauCeti.Algebra.WeilRestriction.fixedPointQuotientBaseChangeAlgEquiv)}`fixedPointQuotientBaseChangeAlgEquiv`.
 
 ## References
 
-* B. Edixhoven, *Néron models and tame ramification*, Compositio Math. 81 (1992), §2.4, p. 292 and
+* B. Edixhoven, _Néron models and tame ramification_, Compositio Math. 81 (1992), §2.4, p. 292 and
   Propositions 3.1 and 3.4, pp. 293–295.
-* M. Kisin, G. Pappas, *Integral models of Shimura varieties with parahoric level structure*,
+* M. Kisin, G. Pappas, _Integral models of Shimura varieties with parahoric level structure_,
   Publ. Math. IHÉS 128 (2018), Proposition 1.3.3, pp. 142–143.
 -/
 
@@ -70,20 +89,21 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   {Γ : Type*} [Monoid Γ] (ρB : Γ →* (B ≃ₐ[A] B)) (ρC : Γ →* RingAut C)
   (h : ∀ γ b, ρC γ (algebraMap B C b) = algebraMap B C (ρB γ b))
 
-/-- The **fixed-point ideal** of `WeilRestriction A B C` under the semilinearly induced `Γ`-action,
-cutting out `(Res_{B/A} Spec C)^Γ`. -/
+/-- The *fixed-point ideal* of {lean}`WeilRestriction A B C` under the semilinearly induced
+{lean}`Γ`-action, cutting out $`(\operatorname{Res}_{B/A} \operatorname{Spec} C)^{\Gamma}`. -/
 def fixedPointIdealOfInduced : Ideal (WeilRestriction A B C) :=
   letI := mulSemiringActionOfInduced ρB ρC h
   MulSemiringAction.fixedPointIdeal Γ (WeilRestriction A B C)
 
-/-- Unfolding `fixedPointIdealOfInduced` as `MulSemiringAction.fixedPointIdeal`. -/
+/-- Unfolding {name}`fixedPointIdealOfInduced` as {name}`MulSemiringAction.fixedPointIdeal`. -/
 theorem fixedPointIdealOfInduced_def :
     fixedPointIdealOfInduced ρB ρC h =
       @MulSemiringAction.fixedPointIdeal Γ (WeilRestriction A B C) _ _
         (mulSemiringActionOfInduced ρB ρC h) := (rfl)
 
-/-- **Universal property on points.** An `A`-algebra map `g : WeilRestriction A B C →ₐ[A] T` kills
-`fixedPointIdealOfInduced ρB ρC h` iff `homEquiv A B C T g` is `Γ`-equivariant. -/
+/-- *Universal property on points.* An {lean}`A`-algebra map
+{lean}`g : WeilRestriction A B C →ₐ[A] T` kills {lean}`fixedPointIdealOfInduced ρB ρC h` iff
+{lean}`homEquiv A B C T g` is {lean}`Γ`-equivariant. -/
 theorem fixedPointIdealOfInduced_le_ker_algHom_iff {T : Type*} [CommRing T] [Algebra A T]
     (g : WeilRestriction A B C →ₐ[A] T) :
     fixedPointIdealOfInduced ρB ρC h ≤ RingHom.ker (g : WeilRestriction A B C →+* T) ↔
@@ -94,8 +114,9 @@ theorem fixedPointIdealOfInduced_le_ker_algHom_iff {T : Type*} [CommRing T] [Alg
   rw [fixedPointIdealOfInduced_def, MulSemiringAction.fixedPointIdeal_le_ker_algHom_iff]
   exact forall_congr' fun γ ↦ by rw [toAlgHom_mulSemiringActionOfInduced, comp_inducedAction_eq_iff]
 
-/-- **Functor of points of `(Res_{B/A} Spec C)^Γ`.** `A`-algebra maps into `T` correspond to
-`Γ`-equivariant `B`-algebra maps `C →ₐ[B] B ⊗[A] T`. -/
+/-- *Functor of points of $`(\operatorname{Res}_{B/A} \operatorname{Spec} C)^{\Gamma}`.*
+{lean}`A`-algebra maps into {lean}`T` correspond to {lean}`Γ`-equivariant {lean}`B`-algebra maps
+{lean}`C →ₐ[B] B ⊗[A] T`. -/
 def fixedPointQuotientHomEquiv (T : Type*) [CommRing T] [Algebra A T] :
     ((WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) →ₐ[A] T) ≃
       {y : C →ₐ[B] B ⊗[A] T // ∀ (γ : Γ) (c : C),
@@ -106,7 +127,8 @@ def fixedPointQuotientHomEquiv (T : Type*) [CommRing T] [Algebra A T] :
     ((homEquiv A B C T).subtypeEquiv fun _ ↦ forall_congr' fun _ ↦ by
       rw [toAlgHom_mulSemiringActionOfInduced, comp_inducedAction_eq_iff])
 
-/-- Evaluating `fixedPointQuotientHomEquiv` precomposes with `mkₐ` before applying `homEquiv`. -/
+/-- Evaluating {name}`fixedPointQuotientHomEquiv` precomposes with $`mk_a` before applying
+{name}`homEquiv`. -/
 @[simp]
 theorem fixedPointQuotientHomEquiv_apply {T : Type*} [CommRing T] [Algebra A T]
     (ψ : (WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) →ₐ[A] T) :
@@ -117,8 +139,8 @@ theorem fixedPointQuotientHomEquiv_apply {T : Type*} [CommRing T] [Algebra A T]
   exact congrArg (homEquiv A B C T)
     (MulSemiringAction.fixedPointQuotientAlgHomEquiv_apply (R := A) (Γ := Γ) ψ)
 
-/-- Precomposing `(fixedPointQuotientHomEquiv ...).symm y` with `mkₐ` recovers
-`(homEquiv A B C T).symm y.1`. -/
+/-- Precomposing {lean}`(fixedPointQuotientHomEquiv ρB ρC h T).symm y` with $`mk_a` recovers
+{lean}`(homEquiv A B C T).symm y.1`. -/
 @[simp]
 theorem fixedPointQuotientHomEquiv_symm_comp_mk {T : Type*} [CommRing T] [Algebra A T]
     (y : {y : C →ₐ[B] B ⊗[A] T // ∀ (γ : Γ) (c : C),
@@ -129,7 +151,8 @@ theorem fixedPointQuotientHomEquiv_symm_comp_mk {T : Type*} [CommRing T] [Algebr
   refine (homEquiv A B C T).injective ?_
   rw [← fixedPointQuotientHomEquiv_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- **Trivial action check.** When `ρB = 1` and `ρC = 1`, `fixedPointIdealOfInduced` vanishes. -/
+/-- *Trivial action check.* When {lean}`ρB = 1` and {lean}`ρC = 1`, {name}`fixedPointIdealOfInduced`
+vanishes. -/
 theorem fixedPointIdealOfInduced_eq_bot (hB : ρB = 1) (hC : ρC = 1) :
     fixedPointIdealOfInduced ρB ρC h = ⊥ := by
   let _ := mulSemiringActionOfInduced ρB ρC h
@@ -138,21 +161,21 @@ theorem fixedPointIdealOfInduced_eq_bot (hB : ρB = 1) (hC : ρC = 1) :
   rw [smul_mulSemiringActionOfInduced, inducedAction_eq_one ρB ρC h hB hC,
     MonoidHom.one_apply, AlgEquiv.one_apply]
 
-/-- **Trivial action equivalence.** When `ρB = 1` and `ρC = 1`, the fixed-point quotient is
-canonically isomorphic to `WeilRestriction A B C`. -/
+/-- *Trivial action equivalence.* When {lean}`ρB = 1` and {lean}`ρC = 1`, the fixed-point quotient
+is canonically isomorphic to {lean}`WeilRestriction A B C`. -/
 def fixedPointQuotientAlgEquivOfTrivial (hB : ρB = 1) (hC : ρC = 1) :
     (WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) ≃ₐ[A] WeilRestriction A B C :=
   (Ideal.quotientEquivAlgOfEq A (fixedPointIdealOfInduced_eq_bot ρB ρC h hB hC)).trans
     (AlgEquiv.quotientBot A (WeilRestriction A B C))
 
-/-- Under `fixedPointQuotientAlgEquivOfTrivial`, the coset of `x` maps to `x`. -/
+/-- Under {name}`fixedPointQuotientAlgEquivOfTrivial`, the coset of {lean}`x` maps to {lean}`x`. -/
 @[simp]
 theorem fixedPointQuotientAlgEquivOfTrivial_mk (hB : ρB = 1) (hC : ρC = 1)
     (x : WeilRestriction A B C) :
     fixedPointQuotientAlgEquivOfTrivial ρB ρC h hB hC
         (Ideal.Quotient.mk (fixedPointIdealOfInduced ρB ρC h) x) = x := (rfl)
 
-/-- The inverse of `fixedPointQuotientAlgEquivOfTrivial` is the quotient map. -/
+/-- The inverse of {name}`fixedPointQuotientAlgEquivOfTrivial` is the quotient map. -/
 @[simp]
 theorem fixedPointQuotientAlgEquivOfTrivial_symm_apply (hB : ρB = 1) (hC : ρC = 1)
     (x : WeilRestriction A B C) :
@@ -161,8 +184,9 @@ theorem fixedPointQuotientAlgEquivOfTrivial_symm_apply (hB : ρB = 1) (hC : ρC 
   (fixedPointQuotientAlgEquivOfTrivial ρB ρC h hB hC).symm_apply_eq.mpr
     (fixedPointQuotientAlgEquivOfTrivial_mk ρB ρC h hB hC x).symm
 
-/-- For finite `Γ` and finitely presented `C`,
-`WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h` is finitely presented over `A`. -/
+/-- For finite {lean}`Γ` and finitely presented {lean}`C`,
+{lean}`WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h` is finitely presented over
+{lean}`A`. -/
 instance finitePresentation_quotient_fixedPointIdealOfInduced [FinitePresentation B C] [Finite Γ] :
     FinitePresentation A (WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) := by
   let _ := mulSemiringActionOfInduced ρB ρC h
@@ -178,7 +202,7 @@ variable {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   {Γ : Type*} [Group Γ] (ρB : Γ →* (B ≃ₐ[A] B)) (ρC : Γ →* RingAut C)
   (h : ∀ γ b, ρC γ (algebraMap B C b) = algebraMap B C (ρB γ b))
 
-/-- **Edixhoven's formal smoothness theorem for Weil restrictions.** -/
+/-- *Edixhoven's formal smoothness theorem for Weil restrictions.* -/
 theorem formallySmooth_quotient_fixedPointIdealOfInduced [FormallySmooth B C]
     (hΓ : IsUnit (Nat.card Γ : A)) :
     FormallySmooth A (WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) := by
@@ -186,7 +210,7 @@ theorem formallySmooth_quotient_fixedPointIdealOfInduced [FormallySmooth B C]
   have _ := smulCommClass_mulSemiringActionOfInduced ρB ρC h
   exact MulSemiringAction.formallySmooth_quotient_fixedPointIdeal hΓ
 
-/-- **Edixhoven's smoothness theorem for Weil restrictions.** -/
+/-- *Edixhoven's smoothness theorem for Weil restrictions.* -/
 theorem smooth_quotient_fixedPointIdealOfInduced [Smooth B C] (hΓ : IsUnit (Nat.card Γ : A)) :
     Smooth A (WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) := by
   let _ := mulSemiringActionOfInduced ρB ρC h
@@ -204,8 +228,8 @@ variable {A B C C' C'' : Type*} [CommRing A] [CommRing B] [CommRing C] [CommRing
   (ρC : Γ →* RingAut C) (h : ∀ γ b, ρC γ (algebraMap B C b) = algebraMap B C (ρB γ b))
   (ρC' : Γ →* RingAut C') (h' : ∀ γ b, ρC' γ (algebraMap B C' b) = algebraMap B C' (ρB γ b))
 
-/-- A `Γ`-equivariant `B`-algebra map `φ : C →ₐ[B] C'` induces an `A`-algebra map between
-fixed-point quotients of Weil restrictions. -/
+/-- A {lean}`Γ`-equivariant {lean}`B`-algebra map {lean}`φ : C →ₐ[B] C'` induces an
+{lean}`A`-algebra map between fixed-point quotients of Weil restrictions. -/
 def mapFixedPointQuotient (φ : C →ₐ[B] C') (hφ : ∀ (γ : Γ) (c : C), φ (ρC γ c) = ρC' γ (φ c)) :
     (WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) →ₐ[A]
       (WeilRestriction A B C' ⧸ fixedPointIdealOfInduced ρB ρC' h') :=
@@ -220,7 +244,7 @@ def mapFixedPointQuotient (φ : C →ₐ[B] C') (hφ : ∀ (γ : Γ) (c : C), φ
         simp only [fixedPointQuotientHomEquiv_apply, AlgHom.id_comp] at hmk
         rw [homEquiv_comp_map, AlgHom.comp_apply, AlgHom.comp_apply, hφ, hmk]) hx
 
-/-- `mapFixedPointQuotient` acts on cosets through `WeilRestriction.map`. -/
+/-- {name}`mapFixedPointQuotient` acts on cosets through {name}`WeilRestriction.map`. -/
 @[simp]
 theorem mapFixedPointQuotient_mk (φ : C →ₐ[B] C')
     (hφ : ∀ (γ : Γ) (c : C), φ (ρC γ c) = ρC' γ (φ c)) (x : WeilRestriction A B C) :
@@ -228,7 +252,8 @@ theorem mapFixedPointQuotient_mk (φ : C →ₐ[B] C')
         (Ideal.Quotient.mk (fixedPointIdealOfInduced ρB ρC h) x) =
       Ideal.Quotient.mk (fixedPointIdealOfInduced ρB ρC' h') (map A B φ x) := (rfl)
 
-/-- `mapFixedPointQuotient` sends `AlgHom.id B C` to the identity `A`-algebra map. -/
+/-- {name}`mapFixedPointQuotient` sends {lean}`AlgHom.id B C` to the identity {lean}`A`-algebra map.
+-/
 @[simp]
 theorem mapFixedPointQuotient_id
     (hid : ∀ (γ : Γ) (c : C), AlgHom.id B C (ρC γ c) = ρC γ (AlgHom.id B C c) := fun _ _ ↦ rfl) :
@@ -238,7 +263,8 @@ theorem mapFixedPointQuotient_id
     simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, AlgHom.id_apply,
       mapFixedPointQuotient_mk, map_id]
 
-/-- `mapFixedPointQuotient` respects composition of `Γ`-equivariant `B`-algebra maps. -/
+/-- {name}`mapFixedPointQuotient` respects composition of {lean}`Γ`-equivariant {lean}`B`-algebra
+maps. -/
 theorem mapFixedPointQuotient_comp
     (ρC'' : Γ →* RingAut C'') (h'' : ∀ γ b, ρC'' γ (algebraMap B C'' b) = algebraMap B C'' (ρB γ b))
     (φ : C →ₐ[B] C') (hφ : ∀ (γ : Γ) (c : C), φ (ρC γ c) = ρC' γ (φ c))
@@ -256,8 +282,9 @@ private theorem mapFixedPointQuotient_congr {φ φ' : C →ₐ[B] C'} (heq : φ 
     mapFixedPointQuotient ρB ρC h ρC' h' φ hφ =
       mapFixedPointQuotient ρB ρC h ρC' h' φ' (heq ▸ hφ) := by subst heq; rfl
 
-/-- A `Γ`-equivariant `B`-algebra isomorphism `e : C ≃ₐ[B] C'` induces an `A`-algebra isomorphism
-between the fixed-point quotients of `WeilRestriction A B C` and `WeilRestriction A B C'`. -/
+/-- A {lean}`Γ`-equivariant {lean}`B`-algebra isomorphism {lean}`e : C ≃ₐ[B] C'` induces an
+{lean}`A`-algebra isomorphism between the fixed-point quotients of {lean}`WeilRestriction A B C` and
+{lean}`WeilRestriction A B C'`. -/
 def mapFixedPointQuotientAlgEquiv (e : C ≃ₐ[B] C')
     (he : ∀ (γ : Γ) (c : C), e (ρC γ c) = ρC' γ (e c)) :
     (WeilRestriction A B C ⧸ fixedPointIdealOfInduced ρB ρC h) ≃ₐ[A]
@@ -275,7 +302,7 @@ def mapFixedPointQuotientAlgEquiv (e : C ≃ₐ[B] C')
           (AlgHom.ext e.symm_apply_apply : e.symm.toAlgHom.comp e.toAlgHom = AlgHom.id B C),
           mapFixedPointQuotient_id])
 
-/-- The forward map of `mapFixedPointQuotientAlgEquiv` is `mapFixedPointQuotient`. -/
+/-- The forward map of {name}`mapFixedPointQuotientAlgEquiv` is {name}`mapFixedPointQuotient`. -/
 @[simp]
 theorem mapFixedPointQuotientAlgEquiv_apply (e : C ≃ₐ[B] C')
     (he : ∀ (γ : Γ) (c : C), e (ρC γ c) = ρC' γ (e c))
@@ -284,15 +311,18 @@ theorem mapFixedPointQuotientAlgEquiv_apply (e : C ≃ₐ[B] C')
       mapFixedPointQuotient ρB ρC h ρC' h' e.toAlgHom
         (fun γ c ↦ by rw [AlgEquiv.coe_toAlgHom]; exact he γ c) q := (rfl)
 
-/-- On cosets, `mapFixedPointQuotientAlgEquiv` applies `WeilRestriction.map A B e.toAlgHom`.
-Not `@[simp]` because `_apply` and `mapFixedPointQuotient_mk` already simplify the LHS. -/
+/-- On cosets, {name}`mapFixedPointQuotientAlgEquiv` applies
+{lean}`WeilRestriction.map A B e.toAlgHom`. Not {attr}`@[simp]` because
+{name}`mapFixedPointQuotientAlgEquiv_apply` and {name}`mapFixedPointQuotient_mk` already simplify
+the LHS. -/
 theorem mapFixedPointQuotientAlgEquiv_mk (e : C ≃ₐ[B] C')
     (he : ∀ (γ : Γ) (c : C), e (ρC γ c) = ρC' γ (e c)) (x : WeilRestriction A B C) :
     mapFixedPointQuotientAlgEquiv ρB ρC h ρC' h' e he
         (Ideal.Quotient.mk (fixedPointIdealOfInduced ρB ρC h) x) =
       Ideal.Quotient.mk (fixedPointIdealOfInduced ρB ρC' h') (map A B e.toAlgHom x) := (rfl)
 
-/-- The inverse of `mapFixedPointQuotientAlgEquiv` is `mapFixedPointQuotientAlgEquiv` of `e.symm`.
+/-- The inverse of {name}`mapFixedPointQuotientAlgEquiv` is {name}`mapFixedPointQuotientAlgEquiv` of
+{lean}`e.symm`.
 -/
 @[simp]
 theorem mapFixedPointQuotientAlgEquiv_symm (e : C ≃ₐ[B] C')
@@ -320,8 +350,9 @@ private abbrev baseChangeFixedPointIdeal : Ideal (WeilRestriction A B (B ⊗[A] 
 private abbrev BaseChangeQuotient : Type _ :=
   WeilRestriction A B (B ⊗[A] D) ⧸ baseChangeFixedPointIdeal A B D Γ
 
-/-- The canonical `A`-algebra map `(Res_{B/A} Spec (B ⊗[A] D))^Γ →ₐ[A] D` classified under
-`fixedPointQuotientHomEquiv` by `AlgHom.id B (B ⊗[A] D)`. -/
+/-- The canonical {lean}`A`-algebra map from
+$`(\operatorname{Res}_{B/A} \operatorname{Spec} (B \otimes_{A} D))^{\Gamma}` to $`D` classified
+under {name}`fixedPointQuotientHomEquiv` by {lean}`AlgHom.id B (B ⊗[A] D)`. -/
 def counitFixedPointQuotient :
     (WeilRestriction A B (B ⊗[A] D) ⧸
         fixedPointIdealOfInduced (MulSemiringAction.toAlgAut Γ A B)
@@ -334,9 +365,9 @@ def counitFixedPointQuotient :
       | tmul b d => simp
       | add x y hx hy => simp only [AlgHom.id_apply, map_add] at hx hy ⊢; rw [hx, hy]⟩
 
-/-- Under `fixedPointQuotientHomEquiv`, `counitFixedPointQuotient` classifies `AlgHom.id`.
-Not `@[simp]` because `fixedPointQuotientHomEquiv_apply` and `counitFixedPointQuotient_comp_mk`
-already simplify the LHS. -/
+/-- Under {name}`fixedPointQuotientHomEquiv`, {name}`counitFixedPointQuotient` classifies
+{name}`AlgHom.id`. Not {attr}`@[simp]` because {name}`fixedPointQuotientHomEquiv_apply` and
+{forward}`counitFixedPointQuotient_comp_mk` already simplify the LHS. -/
 theorem fixedPointQuotientHomEquiv_counitFixedPointQuotient :
     (fixedPointQuotientHomEquiv (MulSemiringAction.toAlgAut Γ A B)
       (baseChangeSemilinearAction A B D Γ) (baseChangeSemilinearAction_algebraMap A B D Γ) D
@@ -344,7 +375,7 @@ theorem fixedPointQuotientHomEquiv_counitFixedPointQuotient :
       AlgHom.id B (B ⊗[A] D) := by
   rw [counitFixedPointQuotient, Equiv.apply_symm_apply]
 
-/-- Precomposing `counitFixedPointQuotient` with `mkₐ` gives the adjunction counit. -/
+/-- Precomposing {name}`counitFixedPointQuotient` with $`mk_a` gives the adjunction counit. -/
 @[simp]
 theorem counitFixedPointQuotient_comp_mk :
     (counitFixedPointQuotient A B D Γ).comp
@@ -468,7 +499,7 @@ private theorem unitFixedPointQuotient_comp_counitFixedPointQuotient
       simp [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.tmul_mul_tmul]
     rw [hbd, map_mul, map_mul, AlgHom.commutes, AlgHom.commutes, h1]
 
-/-- **Galois descent of base-changed Weil restrictions (trace-`1` form).** -/
+/-- *Galois descent of base-changed Weil restrictions (trace-$`1` form).* -/
 def fixedPointQuotientBaseChangeAlgEquivOfTraceOne (hc : ∃ c : B, ∑ γ : Γ, γ • c = 1) :
     (WeilRestriction A B (B ⊗[A] D) ⧸
         fixedPointIdealOfInduced (MulSemiringAction.toAlgAut Γ A B)
@@ -478,8 +509,8 @@ def fixedPointQuotientBaseChangeAlgEquivOfTraceOne (hc : ∃ c : B, ∑ γ : Γ,
     (counitFixedPointQuotient_comp_unitFixedPointQuotient A B D Γ hc)
     (unitFixedPointQuotient_comp_counitFixedPointQuotient A B D Γ hc)
 
-/-- The forward map of `fixedPointQuotientBaseChangeAlgEquivOfTraceOne` is
-`counitFixedPointQuotient`. -/
+/-- The forward map of {name}`fixedPointQuotientBaseChangeAlgEquivOfTraceOne` is
+{name}`counitFixedPointQuotient`. -/
 @[simp]
 theorem fixedPointQuotientBaseChangeAlgEquivOfTraceOne_apply (hc : ∃ c : B, ∑ γ : Γ, γ • c = 1)
     (q : WeilRestriction A B (B ⊗[A] D) ⧸
@@ -489,16 +520,17 @@ theorem fixedPointQuotientBaseChangeAlgEquivOfTraceOne_apply (hc : ∃ c : B, �
     fixedPointQuotientBaseChangeAlgEquivOfTraceOne A B D Γ hc q =
       counitFixedPointQuotient A B D Γ q := (rfl)
 
-/-- The underlying `AlgHom` of `fixedPointQuotientBaseChangeAlgEquivOfTraceOne` is
-`counitFixedPointQuotient`. -/
+/-- The underlying {name}`AlgHom` of {name}`fixedPointQuotientBaseChangeAlgEquivOfTraceOne` is
+{name}`counitFixedPointQuotient`. -/
 @[simp]
 theorem fixedPointQuotientBaseChangeAlgEquivOfTraceOne_toAlgHom
     (hc : ∃ c : B, ∑ γ : Γ, γ • c = 1) :
     (fixedPointQuotientBaseChangeAlgEquivOfTraceOne A B D Γ hc).toAlgHom =
       counitFixedPointQuotient A B D Γ := (rfl)
 
-/-- Under `fixedPointQuotientHomEquiv`, `fixedPointQuotientBaseChangeAlgEquivOfTraceOne` classifies
-`AlgHom.id B (B ⊗[A] D)`. Not `@[simp]` because `_toAlgHom` already reduces the LHS. -/
+/-- Under {name}`fixedPointQuotientHomEquiv`, {name}`fixedPointQuotientBaseChangeAlgEquivOfTraceOne`
+classifies {lean}`AlgHom.id B (B ⊗[A] D)`. Not {attr}`@[simp]` because
+{name}`fixedPointQuotientBaseChangeAlgEquivOfTraceOne_toAlgHom` already reduces the LHS. -/
 theorem fixedPointQuotientHomEquiv_fixedPointQuotientBaseChangeAlgEquivOfTraceOne
     (hc : ∃ c : B, ∑ γ : Γ, γ • c = 1) :
     (fixedPointQuotientHomEquiv (MulSemiringAction.toAlgAut Γ A B)
@@ -506,7 +538,8 @@ theorem fixedPointQuotientHomEquiv_fixedPointQuotientBaseChangeAlgEquivOfTraceOn
       (fixedPointQuotientBaseChangeAlgEquivOfTraceOne A B D Γ hc).toAlgHom :
         B ⊗[A] D →ₐ[B] B ⊗[A] D) = AlgHom.id B (B ⊗[A] D) := by simp
 
-/-- Characterizes `(fixedPointQuotientBaseChangeAlgEquivOfTraceOne ...).symm` via `1 ⊗ₜ ·`. -/
+/-- Characterizes {lean}`(fixedPointQuotientBaseChangeAlgEquivOfTraceOne A B D Γ hc).symm` via
+$`1 \otimes \cdot`. -/
 @[simp]
 theorem one_tmul_fixedPointQuotientBaseChangeAlgEquivOfTraceOne_symm
     (hc : ∃ c : B, ∑ γ : Γ, γ • c = 1) (d : D) :
@@ -538,9 +571,10 @@ private theorem bijective_counitFixedPointQuotient (hΓ : IsUnit (Nat.card Γ : 
     exact (fixedPointQuotientBaseChangeAlgEquivOfTraceOne A B D Γ
       (MulSemiringAction.exists_sum_smul_eq_one_of_isUnit_card hΓ)).bijective
 
-/-- **Tame Galois descent of base-changed Weil restrictions.** When `A → B` is injective with
-`B^Γ = A` and `(Nat.card Γ : A)` is invertible in `A`, `(Res_{B/A} (B ⊗[A] D))^Γ ≃ D` for every
-`A`-algebra `D`. -/
+/-- *Tame Galois descent of base-changed Weil restrictions.* When $`A \to B` is injective with
+$`B^{\Gamma} = A` and {lean}`(Nat.card Γ : A)` is invertible in {lean}`A`,
+$`(\operatorname{Res}_{B/A} (B \otimes_{A} D))^{\Gamma} \simeq D` for every {lean}`A`-algebra
+{lean}`D`. -/
 def fixedPointQuotientBaseChangeAlgEquiv (hΓ : IsUnit (Nat.card Γ : A)) :
     (WeilRestriction A B (B ⊗[A] D) ⧸
         fixedPointIdealOfInduced (MulSemiringAction.toAlgAut Γ A B)
@@ -549,7 +583,8 @@ def fixedPointQuotientBaseChangeAlgEquiv (hΓ : IsUnit (Nat.card Γ : A)) :
   AlgEquiv.ofBijective (counitFixedPointQuotient A B D Γ)
     (bijective_counitFixedPointQuotient A B D Γ hΓ)
 
-/-- The forward map of `fixedPointQuotientBaseChangeAlgEquiv` is `counitFixedPointQuotient`. -/
+/-- The forward map of {name}`fixedPointQuotientBaseChangeAlgEquiv` is
+{name}`counitFixedPointQuotient`. -/
 @[simp]
 theorem fixedPointQuotientBaseChangeAlgEquiv_apply (hΓ : IsUnit (Nat.card Γ : A))
     (q : WeilRestriction A B (B ⊗[A] D) ⧸
@@ -558,15 +593,17 @@ theorem fixedPointQuotientBaseChangeAlgEquiv_apply (hΓ : IsUnit (Nat.card Γ : 
         (baseChangeSemilinearAction_algebraMap A B D Γ)) :
     fixedPointQuotientBaseChangeAlgEquiv A B D Γ hΓ q = counitFixedPointQuotient A B D Γ q := (rfl)
 
-/-- The underlying `AlgHom` of `fixedPointQuotientBaseChangeAlgEquiv` is `counitFixedPointQuotient`.
+/-- The underlying {name}`AlgHom` of {name}`fixedPointQuotientBaseChangeAlgEquiv` is
+{name}`counitFixedPointQuotient`.
 -/
 @[simp]
 theorem fixedPointQuotientBaseChangeAlgEquiv_toAlgHom (hΓ : IsUnit (Nat.card Γ : A)) :
     (fixedPointQuotientBaseChangeAlgEquiv A B D Γ hΓ).toAlgHom =
       counitFixedPointQuotient A B D Γ := AlgHom.ext fun _ ↦ rfl
 
-/-- Under `fixedPointQuotientHomEquiv`, `fixedPointQuotientBaseChangeAlgEquiv` classifies
-`AlgHom.id B (B ⊗[A] D)`. Not `@[simp]` because `_toAlgHom` already reduces the LHS. -/
+/-- Under {name}`fixedPointQuotientHomEquiv`, {name}`fixedPointQuotientBaseChangeAlgEquiv`
+classifies {lean}`AlgHom.id B (B ⊗[A] D)`. Not {attr}`@[simp]` because
+{name}`fixedPointQuotientBaseChangeAlgEquiv_toAlgHom` already reduces the LHS. -/
 theorem fixedPointQuotientHomEquiv_fixedPointQuotientBaseChangeAlgEquiv
     (hΓ : IsUnit (Nat.card Γ : A)) :
     (fixedPointQuotientHomEquiv (MulSemiringAction.toAlgAut Γ A B)
@@ -574,7 +611,8 @@ theorem fixedPointQuotientHomEquiv_fixedPointQuotientBaseChangeAlgEquiv
       (fixedPointQuotientBaseChangeAlgEquiv A B D Γ hΓ).toAlgHom :
         B ⊗[A] D →ₐ[B] B ⊗[A] D) = AlgHom.id B (B ⊗[A] D) := by simp
 
-/-- Characterizes `(fixedPointQuotientBaseChangeAlgEquiv ...).symm` via `1 ⊗ₜ ·`. -/
+/-- Characterizes {lean}`(fixedPointQuotientBaseChangeAlgEquiv A B D Γ hΓ).symm` via
+$`1 \otimes \cdot`. -/
 @[simp]
 theorem one_tmul_fixedPointQuotientBaseChangeAlgEquiv_symm
     (hΓ : IsUnit (Nat.card Γ : A)) (d : D) :

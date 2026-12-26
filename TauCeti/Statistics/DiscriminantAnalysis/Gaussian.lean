@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.Statistics.DiscriminantAnalysis.Posterior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian discriminant analysis
 
-For two nondegenerate Gaussian classes with positive prior weights, `qdaScore` gives the
-log odds of the label `true`. The determinant term accounts for the different normalizations
-of the two densities.
-`isRegressionFunction_sigmoid_qdaScore` identifies the posterior using
-`TauCeti.Probability.multivariateGaussian_eq_withDensity` and Bayes' formula.
+For two nondegenerate Gaussian classes with positive prior weights,
+{forward (full := TauCeti.Statistics.DiscriminantAnalysis.qdaScore)}`qdaScore` gives the log odds of
+the label {name}`true`. The determinant term accounts for the different normalizations of the two
+densities.
+{forward (full := TauCeti.Statistics.DiscriminantAnalysis.isRegressionFunction_sigmoid_qdaScore)}`isRegressionFunction_sigmoid_qdaScore`
+identifies the posterior using {name}`TauCeti.Probability.multivariateGaussian_eq_withDensity` and
+Bayes' formula.
 
-For a common covariance the quadratic terms cancel: `isRegressionFunction_sigmoid_linear`
-gives the resulting logistic model with the inverse-covariance weighted difference of means
-as its weight vector.
+For a common covariance the quadratic terms cancel:
+{forward (full := TauCeti.Statistics.DiscriminantAnalysis.isRegressionFunction_sigmoid_linear)}`isRegressionFunction_sigmoid_linear`
+gives the resulting logistic model with the inverse-covariance weighted difference of means as its
+weight vector.
 
 ## References
 
-* C. M. Bishop, *Pattern Recognition and Machine Learning* (2006), §4.2.1, (4.64)–(4.67)
+* C. M. Bishop, _Pattern Recognition and Machine Learning_ (2006), §4.2.1, (4.64)–(4.67)
   and the discussion following (4.70), pp. 198–199.
 -/
 
@@ -38,9 +44,10 @@ namespace TauCeti.Statistics.DiscriminantAnalysis
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The quadratic discriminant score for prior `p` on `true`, with means `μ₀`, `μ₁` and
-covariances `S₀`, `S₁` indexed by `false`, `true` respectively. For positive definite
-covariances and an interior prior, a positive score favors `true`. -/
+/-- The quadratic discriminant score for prior {lean}`p` on {name}`true`, with means {lean}`μ₀`,
+{lean}`μ₁` and covariances {lean}`S₀`, {lean}`S₁` indexed by {name}`false`, {name}`true`
+respectively. For positive definite covariances and an interior prior, a positive score favors
+{name}`true`. -/
 def qdaScore (p : unitInterval) (μ₀ μ₁ : EuclideanSpace ℝ ι) (S₀ S₁ : Matrix ι ι ℝ)
     (x : EuclideanSpace ℝ ι) : ℝ :=
   log ((p : ℝ) / (1 - p)) - (log S₁.det - log S₀.det) / 2 -
@@ -67,8 +74,8 @@ theorem qdaScore_eq_log_sub_log {p : unitInterval} (hp₀ : 0 < (p : ℝ)) (hp�
   simp (disch := positivity) only [multivariateGaussianPDFReal_def, log_mul, log_exp, log_rpow]
   ring
 
-/-- **Quadratic discriminant analysis.** For positive definite class covariances and an
-interior prior, the sigmoid of the quadratic score gives the posterior probability of `true`. -/
+/-- *Quadratic discriminant analysis.* For positive definite class covariances and an interior
+prior, the sigmoid of the quadratic score gives the posterior probability of {name}`true`. -/
 theorem isRegressionFunction_sigmoid_qdaScore (p : unitInterval) (hp₀ : 0 < (p : ℝ))
     (hp₁ : (p : ℝ) < 1) (μ₀ μ₁ : EuclideanSpace ℝ ι) {S₀ S₁ : Matrix ι ι ℝ}
     (hS₀ : S₀.PosDef) (hS₁ : S₁.PosDef) :
@@ -97,8 +104,8 @@ theorem qdaScore_eq_inner_add (p : unitInterval) (μ₀ μ₁ : EuclideanSpace �
     real_inner_comm x (S⁻¹.toEuclideanLin μ₁)]
   ring
 
-/-- **Linear discriminant analysis.** For an interior prior and a common positive definite
-covariance `S`, the posterior is logistic with weight vector `S⁻¹ (μ₁ - μ₀)`. -/
+/-- *Linear discriminant analysis.* For an interior prior and a common positive definite
+covariance {lean}`S`, the posterior is logistic with weight vector $`S^{-1} (\mu_1 - \mu_0)`. -/
 theorem isRegressionFunction_sigmoid_linear (p : unitInterval) (hp₀ : 0 < (p : ℝ))
     (hp₁ : (p : ℝ) < 1) (μ₀ μ₁ : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ} (hS : S.PosDef) :
     IsRegressionFunction (classModel p fun b ↦ multivariateGaussian (cond b μ₁ μ₀) S)

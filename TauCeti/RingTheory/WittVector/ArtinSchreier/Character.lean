@@ -15,58 +15,65 @@ import TauCeti.RingTheory.WittVector.Frobenius.Basic
 import TauCeti.RingTheory.WittVector.MapEquiv
 import TauCeti.RingTheory.WittVector.Units
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin–Schreier–Witt solution pairing
 
-Let `F` be a field of characteristic `p` and `Ω` an algebraic closure of `F`. For `x ∈ W(F)`,
-choose a Witt vector `y` over `Ω` with `℘ y = x`, where `℘ = F - 1` is the Artin–Schreier–Witt
-operator; such a `y` exists because `℘` is onto over `Ω`. For an automorphism `σ` of `Ω` over
-`F`, the difference `σ y - y` is killed by `℘`, so its first `n` coordinates lie in `𝔽_p`: at
-length `n` it is the image of an integer `m`, well defined modulo `p ^ n`. The *solution pairing*
-sends `σ` to `m ∈ ℤ/p^n`. It does not depend on the choice of `y`, it is a continuous
-homomorphism for the Krull topology, and it vanishes for `x ∈ ℘ W(F) + ker (W(F) → W_n(F))`. So
-it defines a homomorphism
+Let $`F` be a field of characteristic $`p` and $`\Omega` an algebraic closure of $`F`. For
+$`x \in W(F)`, choose a Witt vector $`y` over $`\Omega` with $`\wp(y) = x`, where
+$`\wp = F - 1` is the Artin–Schreier–Witt operator; such a $`y` exists because $`\wp` is onto
+over $`\Omega`. For an automorphism $`\sigma` of $`\Omega` over $`F`, the difference
+$`\sigma(y) - y` is killed by $`\wp`, so its first $`n` coordinates lie in $`\mathbb{F}_p`: at
+length $`n` it is the image of an integer $`m`, well defined modulo $`p^n`. The _solution
+pairing_ sends $`\sigma` to $`m \in \mathbb{Z}/p^n`. It does not depend on the choice of $`y`,
+it is a continuous homomorphism for the Krull topology, and it vanishes for
+$`x \in \wp(W(F)) + \ker(W(F) \to W_n(F))`. So it defines a homomorphism
 
-```text
-Q_n(F) → Hom_cont(Gal(Ω/F), ℤ/p^n)
-```
+$$`Q_n(F) \to \operatorname{Hom}_{\mathrm{cont}}(\operatorname{Gal}(\Omega/F), \mathbb{Z}/p^n)`
 
-on the Artin–Schreier–Witt group of length `n`, and we prove that this homomorphism is injective.
-If every `σ` fixes the first `n` coordinates of `y`, these coordinates lie in `F`: one at a time,
-after subtracting the vector over `F` already found, the next coordinate of the difference is a
-root of a separable Artin–Schreier polynomial `X ^ p - X - c` over `F`, and is fixed by every
-automorphism of the normal extension `Ω / F`. Only the length-`n` equation
-`℘ y ≡ x` is used, so `y` may be any solution at length `n`.
+on the Artin–Schreier–Witt group of length $`n`, and we prove that this homomorphism is
+injective. If every $`\sigma` fixes the first $`n` coordinates of $`y`, these coordinates lie in
+$`F`: one at a time, after subtracting the vector over $`F` already found, the next coordinate of
+the difference is a root of a separable Artin–Schreier polynomial $`X^p - X - c` over $`F`, and
+is fixed by every automorphism of the normal extension $`\Omega / F`. Only the length-$`n`
+equation $`\wp(y) \equiv x` is used, so $`y` may be any solution at length $`n`.
 
-Artin–Schreier–Witt duality states that the homomorphism is also surjective, so that `Q_n(F)`
-classifies the cyclic extensions of `F` of degree dividing `p ^ n`; the pairing here is
-normalized as in that statement, by `σ ↦ σ y - y` rather than its negative.
+Artin–Schreier–Witt duality states that the homomorphism is also surjective, so that $`Q_n(F)`
+classifies the cyclic extensions of $`F` of degree dividing $`p^n`; the pairing here is
+normalized as in that statement, by $`\sigma \mapsto \sigma(y) - y` rather than its negative.
 
-The same pairing, without continuity, is `TauCeti.aswQuotient.character` in
-`TauCeti.RingTheory.WittVector.ArtinSchreier.Galois`, for a separably closed `Ω`; there it is
-shown injective when `Ω / F` is Galois. Here `Ω` is an algebraic closure, so `Ω / F` is only
-normal when `F` is imperfect, and injectivity comes from the Galois descent below.
+The same pairing, without continuity, is
+{name (scope := "TauCeti.RingTheory.WittVector.ArtinSchreier.Galois")}`TauCeti.aswQuotient.character`
+in {module -checked}`TauCeti.RingTheory.WittVector.ArtinSchreier.Galois`, for a separably closed
+$`\Omega`; there it is shown injective when $`\Omega / F` is Galois. Here $`\Omega` is an
+algebraic closure, so $`\Omega / F` is only normal when $`F` is imperfect, and injectivity comes
+from the Galois descent below.
 
 ## Main definitions
 
-* `TauCeti.aswQuotient.continuousCharacter Ω`: the solution pairing
-  `Q_n(F) →+ Hom_cont(Gal(Ω/F), ℤ/p^n)`, for an algebraic closure `Ω` of `F`.
+* {forward}`TauCeti.aswQuotient.continuousCharacter` applied to $`\Omega`: the solution pairing
+  $`Q_n(F) \to_+ \operatorname{Hom}_{\mathrm{cont}}(\operatorname{Gal}(\Omega/F), \mathbb{Z}/p^n)`,
+  for an algebraic closure $`\Omega` of $`F`.
 
 ## Main results
 
-* `TauCeti.exists_truncate_map_sub_eq_intCast`: for a solution `y` of `℘ y ≡ x` at length `n`
-  and an automorphism `σ` of `Ω` over `F`, the difference `σ y - y` is an integer at length `n`.
-* `TauCeti.exists_truncate_map_eq_of_forall_truncate_map_eq`: over a normal extension `Ω / F`, a
-  solution of `℘ y ≡ x` at length `n` whose first `n` coordinates are fixed by every
-  automorphism comes from `F` at length `n`.
-* `TauCeti.aswQuotient.continuousCharacter_mk_apply`: the value of the pairing at `σ` is the
-  integer `σ y - y`, for any solution `y` at length `n`.
-* `TauCeti.aswQuotient.continuousCharacter_injective`: the solution pairing is injective.
+* {forward}`TauCeti.exists_truncate_map_sub_eq_intCast`: for a solution $`y` of
+  $`\wp(y) \equiv x` at length $`n` and an automorphism $`\sigma` of $`\Omega` over $`F`, the
+  difference $`\sigma(y) - y` is an integer at length $`n`.
+* {forward}`TauCeti.exists_truncate_map_eq_of_forall_truncate_map_eq`: over a normal extension
+  $`\Omega / F`, a solution of $`\wp(y) \equiv x` at length $`n` whose first $`n` coordinates
+  are fixed by every automorphism comes from $`F` at length $`n`.
+* {forward}`TauCeti.aswQuotient.continuousCharacter_mk_apply`: the value of the pairing at
+  $`\sigma` is the integer $`\sigma(y) - y`, for any solution $`y` at length $`n`.
+* {forward}`TauCeti.aswQuotient.continuousCharacter_injective`: the solution pairing is
+  injective.
 
 ## References
 
-* M. Kosters and D. Wan, *On the arithmetic of ℤ_p-extensions*, §3 (Theorem 3.4 and its
+* M. Kosters and D. Wan, _On the arithmetic of ℤ\_p-extensions_, §3 (Theorem 3.4 and its
   proof).
 -/
 
@@ -80,9 +87,9 @@ local notation "𝕎" => _root_.WittVector
 
 variable {p : ℕ} [Fact p.Prime] {F Ω : Type*} [Field F] [CharP F p] [Field Ω] [Algebra F Ω]
 
-/-- Let `y` be a Witt vector over `Ω` solving `℘ y = x` at length `n`, for some `x` over `F`.
-For every automorphism `σ` of `Ω` over `F`, the difference `σ y - y` agrees at length `n` with an
-integer. -/
+/-- Let {lean}`y` be a Witt vector over {lean}`Ω` solving $`\mathcal{P} y = x` at length {lean}`n`,
+for some {lean}`x` over {lean}`F`. For every automorphism {lean}`σ` of {lean}`Ω` over {lean}`F`, the
+difference $`\sigma y - y` agrees at length {lean}`n` with an integer. -/
 theorem exists_truncate_map_sub_eq_intCast {n : ℕ} {x : 𝕎 p F} {y : 𝕎 p Ω}
     (hy : _root_.WittVector.truncate n (artinSchreierWitt p Ω y) =
       _root_.WittVector.truncate n (_root_.WittVector.map (algebraMap F Ω) x))
@@ -100,9 +107,9 @@ theorem exists_truncate_map_sub_eq_intCast {n : ℕ} {x : 𝕎 p F} {y : 𝕎 p 
   obtain ⟨m, hm⟩ := h
   exact ⟨m, by rw [← hm, map_intCast, Int.coe_castAddHom]⟩
 
-/-- Two solutions of `℘ y ≡ x` at length `n` give the same difference `σ y - y` at length `n`:
-they differ by a vector killed by `℘` at length `n`, which is an integer and so is fixed by
-`σ`. -/
+/-- Two solutions of $`\mathcal{P} y \equiv x` at length {lean}`n` give the same difference
+$`\sigma y - y` at length {lean}`n`: they differ by a vector killed by {forward_lean}`℘` at length
+{lean}`n`, which is an integer and so is fixed by {lean}`σ`. -/
 private theorem truncate_map_sub_eq {n : ℕ} {y y' : 𝕎 p Ω}
     (h : _root_.WittVector.truncate n (artinSchreierWitt p Ω y) =
       _root_.WittVector.truncate n (artinSchreierWitt p Ω y'))
@@ -125,10 +132,11 @@ section Descent
 
 variable [Normal F Ω]
 
-/-- One step of the descent: if a solution `y` of `℘ y ≡ x` at length `n` has Galois-invariant
-first `n` coordinates and agrees with a vector over `F` below `k < n`, then it agrees with a
-vector over `F` below `k + 1`. Writing `y - z = V^k e`, the coordinate `e₀` is Galois-invariant
-and a root of `X ^ p - X - c` for the `k`-th coordinate `c` of `x - ℘ z`, so it lies in `F`. -/
+/-- One step of the descent: if a solution {lean}`y` of $`\mathcal{P} y \equiv x` at length
+{lean}`n` has Galois-invariant first {lean}`n` coordinates and agrees with a vector over {lean}`F`
+below $`k < n`, then it agrees with a vector over {lean}`F` below $`k + 1`. Writing
+$`y - z = V^k e`, the coordinate $`e_0` is Galois-invariant and a root of $`X^p - X - c` for the
+{lean}`k`-th coordinate $`c` of $`x - \mathcal{P} z`, so it lies in {lean}`F`. -/
 private theorem exists_truncate_succ_map_eq {n k : ℕ} {x : 𝕎 p F} {y : 𝕎 p Ω}
     (hy : _root_.WittVector.truncate n (artinSchreierWitt p Ω y) =
       _root_.WittVector.truncate n (_root_.WittVector.map (algebraMap F Ω) x))
@@ -186,10 +194,11 @@ private theorem exists_truncate_succ_map_eq {n k : ℕ} {x : 𝕎 p F} {y : 𝕎
   · rw [_root_.WittVector.iterate_verschiebung_coeff_self, _root_.WittVector.sub_coeff_zero,
       _root_.WittVector.teichmuller_coeff_zero, sub_self]
 
-/-- **Galois descent for solutions of the Artin–Schreier–Witt equation.** Let `Ω / F` be a
-normal extension and `y` a Witt vector over `Ω` solving `℘ y = x` at length `n`, for some `x`
-over `F`. If every automorphism of `Ω` over `F` fixes the first `n` coordinates of `y`, then
-these coordinates are those of a Witt vector over `F`. -/
+/-- *Galois descent for solutions of the Artin–Schreier–Witt equation.* Let $`\Omega / F` be a
+normal extension and {lean}`y` a Witt vector over {lean}`Ω` solving $`\mathcal{P} y = x` at length
+{lean}`n`, for some {lean}`x` over {lean}`F`. If every automorphism of {lean}`Ω` over {lean}`F`
+fixes the first {lean}`n` coordinates of {lean}`y`, then these coordinates are those of a Witt
+vector over {lean}`F`. -/
 theorem exists_truncate_map_eq_of_forall_truncate_map_eq {n : ℕ} {x : 𝕎 p F} {y : 𝕎 p Ω}
     (hy : _root_.WittVector.truncate n (artinSchreierWitt p Ω y) =
       _root_.WittVector.truncate n (_root_.WittVector.map (algebraMap F Ω) x))
@@ -215,7 +224,7 @@ section Character
 
 variable [IsAlgClosure F Ω]
 
-/-- A solution over `Ω` of the Artin–Schreier–Witt equation `℘ y = x`. -/
+/-- A solution over {lean}`Ω` of the Artin–Schreier–Witt equation $`\mathcal{P} y = x`. -/
 private def solution (x : 𝕎 p F) : 𝕎 p Ω := by
   have := charP_of_injective_algebraMap (algebraMap F Ω).injective p
   have := IsAlgClosure.isAlgClosed F (K := Ω)
@@ -230,12 +239,12 @@ private theorem truncate_artinSchreierWitt_solution (n : ℕ) (x : 𝕎 p F) :
     (artinSchreierWitt_surjective (_root_.WittVector.map (algebraMap F Ω) x)).choose_spec
 
 variable (Ω) in
-/-- The value at `σ` of the solution pairing of `x` at length `n`. -/
+/-- The value at {lean}`σ` of the solution pairing of {lean}`x` at length {lean}`n`. -/
 private def pairingValue (n : ℕ) (x : 𝕎 p F) (σ : Ω ≃ₐ[F] Ω) : ZMod (p ^ n) :=
   ((exists_truncate_map_sub_eq_intCast (truncate_artinSchreierWitt_solution (Ω := Ω) n x)
     σ).choose : ZMod (p ^ n))
 
-/-- The solution pairing is computed by any solution at length `n`. -/
+/-- The solution pairing is computed by any solution at length {lean}`n`. -/
 private theorem pairingValue_eq {n : ℕ} {x : 𝕎 p F} {y : 𝕎 p Ω}
     (hy : _root_.WittVector.truncate n (artinSchreierWitt p Ω y) =
       _root_.WittVector.truncate n (_root_.WittVector.map (algebraMap F Ω) x))
@@ -251,8 +260,8 @@ private theorem pairingValue_eq {n : ℕ} {x : 𝕎 p F} {y : 𝕎 p Ω}
     CharP.intCast_eq_intCast (TruncatedWittVector p n Ω) (p ^ n)] at h
   exact ((ZMod.intCast_eq_intCast_iff _ _ _).2 (by exact_mod_cast h)).symm
 
-/-- The solution pairing vanishes at `σ` exactly when `σ` fixes the first `n` coordinates of a
-solution at length `n`. -/
+/-- The solution pairing vanishes at {lean}`σ` exactly when {lean}`σ` fixes the first {lean}`n`
+coordinates of a solution at length {lean}`n`. -/
 private theorem pairingValue_eq_zero_iff {n : ℕ} {x : 𝕎 p F} {y : 𝕎 p Ω}
     (hy : _root_.WittVector.truncate n (artinSchreierWitt p Ω y) =
       _root_.WittVector.truncate n (_root_.WittVector.map (algebraMap F Ω) x))
@@ -266,7 +275,8 @@ private theorem pairingValue_eq_zero_iff {n : ℕ} {x : 𝕎 p F} {y : 𝕎 p Ω
     map_intCast, CharP.intCast_eq_zero_iff (TruncatedWittVector p n Ω) (p ^ n)]
 
 variable (Ω) in
-/-- The solution pairing of `x` at length `n`, as a homomorphism on `Gal(Ω/F)`. -/
+/-- The solution pairing of {lean}`x` at length {lean}`n`, as a homomorphism on
+$`\operatorname{Gal}(\Omega/F)`. -/
 private def pairing (n : ℕ) (x : 𝕎 p F) : (Ω ≃ₐ[F] Ω) →* Multiplicative (ZMod (p ^ n)) where
   toFun σ := Multiplicative.ofAdd (pairingValue Ω n x σ)
   map_one' := by
@@ -300,7 +310,7 @@ private theorem pairing_apply (n : ℕ) (x : 𝕎 p F) (σ : Ω ≃ₐ[F] Ω) :
     pairing Ω n x σ = Multiplicative.ofAdd (pairingValue Ω n x σ) :=
   (rfl)
 
-/-- The solution pairing is trivial on the automorphisms fixing the first `n` coordinates of a
+/-- The solution pairing is trivial on the automorphisms fixing the first {lean}`n` coordinates of a
 solution, which form an open subgroup; so it is continuous for the Krull topology. -/
 private theorem continuous_pairing (n : ℕ) (x : 𝕎 p F) : Continuous (pairing Ω n x) := by
   have hs := truncate_artinSchreierWitt_solution (Ω := Ω) n x
@@ -318,7 +328,7 @@ private theorem continuous_pairing (n : ℕ) (x : 𝕎 p F) : Continuous (pairin
   rw [MonoidHom.mem_ker, pairing_apply, ofAdd_eq_one, pairingValue_eq_zero_iff hs, hfix]
 
 variable (Ω) in
-/-- The solution pairing on `W(F)`, before passing to the quotient `Q_n(F)`. -/
+/-- The solution pairing on $`W(F)`, before passing to the quotient $`Q_n(F)`. -/
 private def characterHom (n : ℕ) :
     𝕎 p F →+ Additive ((Ω ≃ₐ[F] Ω) →ₜ* Multiplicative (ZMod (p ^ n))) where
   toFun x := Additive.ofMul ⟨pairing Ω n x, continuous_pairing n x⟩
@@ -351,11 +361,12 @@ private theorem characterHom_apply (n : ℕ) (x : 𝕎 p F) (σ : Ω ≃ₐ[F] �
   (rfl)
 
 variable (Ω) in
-/-- The **Artin–Schreier–Witt solution pairing** of length `n`, for an algebraic closure `Ω` of
-a field `F` of characteristic `p`: the class of `x` in `Q_n(F)` goes to the continuous character
-of `Gal(Ω/F)` with values in `ℤ/p^n` sending `σ` to `σ y - y`, for any `y` over `Ω` with
-`℘ y = x` at length `n` (`TauCeti.aswQuotient.continuousCharacter_mk_apply`). It is injective
-(`TauCeti.aswQuotient.continuousCharacter_injective`). -/
+/-- The *Artin–Schreier–Witt solution pairing* of length {lean}`n`, for an algebraic closure
+{lean}`Ω` of a field {lean}`F` of characteristic {lean}`p`: the class of $`x` in $`Q_n(F)` goes to
+the continuous character of $`\operatorname{Gal}(\Omega/F)` with values in $`\mathbb{Z}/p^n` sending
+$`\sigma` to $`\sigma y - y`, for any $`y` over {lean}`Ω` with $`\mathcal{P} y = x` at length
+{lean}`n` ({forward}`TauCeti.aswQuotient.continuousCharacter_mk_apply`). It is injective
+({forward}`TauCeti.aswQuotient.continuousCharacter_injective`). -/
 def continuousCharacter {n : ℕ} :
     aswQuotient p F n →+ Additive ((Ω ≃ₐ[F] Ω) →ₜ* Multiplicative (ZMod (p ^ n))) :=
   QuotientAddGroup.lift _ (characterHom Ω n) fun x hx ↦ by
@@ -371,9 +382,9 @@ def continuousCharacter {n : ℕ} :
     rw [characterHom_apply, _root_.one_apply, ofAdd_eq_one, pairingValue_eq_zero_iff hy,
       _root_.WittVector.map_map_algebraMap]
 
-/-- The solution pairing at `σ` of the class of `x` is the integer `σ y - y` modulo `p ^ n`,
-for any Witt vector `y` over `Ω` solving `℘ y = x` at length `n`. Such an integer exists by
-`TauCeti.exists_truncate_map_sub_eq_intCast`. -/
+/-- The solution pairing at {lean}`σ` of the class of {lean}`x` is the integer $`\sigma y - y`
+modulo $`p^n`, for any Witt vector {lean}`y` over {lean}`Ω` solving $`\mathcal{P} y = x` at length
+{lean}`n`. Such an integer exists by {name}`TauCeti.exists_truncate_map_sub_eq_intCast`. -/
 theorem continuousCharacter_mk_apply {n : ℕ} (x : 𝕎 p F) {y : 𝕎 p Ω}
     (hy : _root_.WittVector.truncate n (artinSchreierWitt p Ω y) =
       _root_.WittVector.truncate n (_root_.WittVector.map (algebraMap F Ω) x))
@@ -385,8 +396,8 @@ theorem continuousCharacter_mk_apply {n : ℕ} (x : 𝕎 p F) {y : 𝕎 p Ω}
   rw [continuousCharacter, QuotientAddGroup.lift_mk, characterHom_apply, toAdd_ofAdd,
     pairingValue_eq hy σ hm]
 
-/-- The **Artin–Schreier–Witt solution pairing is injective**: a class in `Q_n(F)` whose
-character on `Gal(Ω/F)` is trivial is zero. -/
+/-- The *Artin–Schreier–Witt solution pairing is injective*: a class in $`Q_n(F)` whose
+character on $`\operatorname{Gal}(\Omega/F)` is trivial is zero. -/
 theorem continuousCharacter_injective {n : ℕ} :
     Function.Injective (continuousCharacter Ω : aswQuotient p F n →+ _) := by
   have := charP_of_injective_algebraMap (algebraMap F Ω).injective p

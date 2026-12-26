@@ -15,76 +15,93 @@ import TauCeti.RingTheory.AdicCompletion.Pow
 import TauCeti.RingTheory.Ideal.Quotient.Frobenius
 import TauCeti.RingTheory.Ideal.Quotient.Nilpotent
 import TauCeti.RingTheory.Perfect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ring homomorphisms out of the Witt vectors of a perfect ring
 
-Let `k` be a perfect ring of characteristic `p`, and let `A` be a commutative ring which is
-`I`-adically complete for an ideal `I` containing `p`. Every ring homomorphism `φ : k →+* A ⧸ I`
-lifts to a unique ring homomorphism `TauCeti.WittVector.adicLift I φ : 𝕎 k →+* A` whose reduction
-modulo `I` is `φ` applied to the `0`-th Witt coordinate. Thus ring homomorphisms `𝕎 k →+* A`
-correspond to ring homomorphisms `k →+* A ⧸ I` (`TauCeti.WittVector.adicLiftEquiv`).
+Let $`k` be a perfect ring of characteristic $`p`, and let $`A` be a commutative ring which is
+$`I`-adically complete for an ideal $`I` containing $`p`. Every ring homomorphism $`\varphi` from
+$`k` to $`A / I` lifts to a unique ring homomorphism from $`\mathbb{W} k` to $`A`,
+{forward}`TauCeti.WittVector.adicLift` applied to $`I` and $`\varphi`, whose reduction modulo $`I`
+is $`\varphi` applied to the $`0`-th Witt coordinate. Thus ring
+homomorphisms from $`\mathbb{W} k` to $`A` correspond to ring homomorphisms from $`k` to $`A / I`
+({forward}`TauCeti.WittVector.adicLiftEquiv`).
 
-In particular, if `π : A →+* k` is surjective and `A` is complete for the ideal `ker π`, for
-instance a complete local ring with residue field `k`, then there is exactly one ring homomorphism
-`𝕎 k →+* A` over `k` (`TauCeti.WittVector.existsUnique_comp_eq_constantCoeff`). This is the
-canonical `𝕎 k`-algebra structure on such a ring, used for instance to compare deformations over
-complete local rings with residue field `k` with maps out of power series rings over `𝕎 k`.
+In particular, if a ring homomorphism $`\pi` from $`A` to $`k` is surjective and $`A` is complete
+for the ideal $`\ker \pi`, for instance a complete local ring with residue field $`k`, then there is
+exactly one ring homomorphism from $`\mathbb{W} k` to $`A` over $`k`
+({forward}`TauCeti.WittVector.existsUnique_comp_eq_constantCoeff`). This is the canonical
+$`\mathbb{W} k`-algebra structure on such a ring, used for instance to compare deformations over
+complete local rings with residue field $`k` with maps out of power series rings over
+$`\mathbb{W} k`.
 
-The construction follows that of Fontaine's map in `Mathlib.RingTheory.Perfectoid.FontaineTheta`,
-which is the case of the ideal `(p)`. If `p ∈ I` and the Witt coordinates of `x : 𝕎 A` lie in `I`,
-then its `n`-th ghost component lies in `I ^ (n + 1)`
-(`TauCeti.WittVector.ghostComponent_mem_pow_of_coeff_mem`). Hence the `n`-th ghost component,
-reduced modulo `I ^ (n + 1)`, descends to
-`TauCeti.WittVector.ghostComponentModPow I hpI n : 𝕎 (A ⧸ I) →+* A ⧸ I ^ (n + 1)`. Precomposing with
-`𝕎` of `φ` and of the inverse of the `n`-th power of Frobenius on `k` gives compatible ring
-homomorphisms `𝕎 k →+* A ⧸ I ^ (n + 1)`, whose limit is `adicLift I φ`. On a Teichmüller
-representative `[x]` it is the limit of the powers `aₙ ^ p ^ n` of lifts `aₙ` of
-`φ (x ^ (1 / p ^ n))` (`TauCeti.WittVector.adicLift_teichmuller_sModEq`), that is, Mathlib's
-multiplicative Teichmüller map `Perfection.teichmuller₀`
-(`TauCeti.WittVector.adicLift_teichmuller`).
+The construction follows that of Fontaine's map in
+{module -checked}`Mathlib.RingTheory.Perfectoid.FontaineTheta`, which is the case of the ideal
+$`(p)`. If $`p \in I` and the Witt coordinates of $`x : \mathbb{W} A` lie in $`I`, then its $`n`-th
+ghost component lies in $`I^{n + 1}`
+({forward}`TauCeti.WittVector.ghostComponent_mem_pow_of_coeff_mem`). Hence the $`n`-th ghost
+component, reduced modulo $`I^{n + 1}`, descends to a ring homomorphism from $`\mathbb{W} (A / I)`
+to $`A / I^{n + 1}`, {forward}`TauCeti.WittVector.ghostComponentModPow` applied to $`I`, hpI and
+$`n`. Precomposing with
+$`\mathbb{W}` of $`\varphi` and of the inverse of the $`n`-th power of Frobenius on $`k` gives
+compatible ring homomorphisms from $`\mathbb{W} k` to $`A / I^{n + 1}`, whose limit is
+{forward}`TauCeti.WittVector.adicLift` applied to $`I` and φ. On a Teichmüller representative $`[x]`
+it is the limit of the powers $`a_n^{p^n}` of lifts $`a_n` of $`\varphi (x^{1 / p^n})`
+({forward}`TauCeti.WittVector.adicLift_teichmuller_sModEq`), that is, Mathlib's multiplicative
+Teichmüller map {name}`Perfection.teichmuller₀`
+({forward}`TauCeti.WittVector.adicLift_teichmuller`).
 
-The ideal `I` may be enlarged to an ideal `J ⊇ I` with `x ^ p ∈ I` for every `x ∈ J`: ring maps
-`k →+* A ⧸ I` correspond to ring maps `k →+* A ⧸ J`, since Frobenius factors through
-`A ⧸ I → A ⧸ J` (`Ideal.bijective_factor_comp_ringHom`). So every ring homomorphism
-`k →+* A ⧸ J` still has exactly one lift `𝕎 k →+* A`
-(`TauCeti.WittVector.existsUnique_mk_comp_eq_comp_constantCoeff`), giving a bijection
-`(𝕎 k →+* A) ≃ (k →+* A ⧸ J)` (`TauCeti.WittVector.residueHomEquiv`) with forward map
-`TauCeti.WittVector.residueHom`. Here `p ∈ I` is not needed:
-`p ∈ J`, so `p ^ p ∈ I`, and `A` is also complete along `I ⊔ (p)`
-(`IsAdicComplete.sup_span_singleton_of_pow_mem`).
-For `I = (p)`, an example of such a `J` is the ideal of elements with divided powers.
+The ideal $`I` may be enlarged to an ideal $`J \supseteq I` with $`x^p \in I` for every $`x \in J`:
+ring maps from $`k` to $`A / I` correspond to ring maps from $`k` to $`A / J`, since Frobenius
+factors through $`A / I \to A / J` ({name}`Ideal.bijective_factor_comp_ringHom`). So every ring
+homomorphism from $`k` to $`A / J` still has exactly one lift from $`\mathbb{W} k` to $`A`
+({forward}`TauCeti.WittVector.existsUnique_mk_comp_eq_comp_constantCoeff`), giving a bijection
+between ring homomorphisms from $`\mathbb{W} k` to $`A` and ring homomorphisms from $`k` to $`A / J`
+({forward}`TauCeti.WittVector.residueHomEquiv`) with forward map
+{forward}`TauCeti.WittVector.residueHom`. Here $`p \in I` is not needed: $`p \in J`, so
+$`p^p \in I`, and $`A` is also complete along $`I \sqcup (p)`
+({name}`IsAdicComplete.sup_span_singleton_of_pow_mem`). For $`I = (p)`, an example of such a $`J` is
+the ideal of elements with divided powers.
 
-Uniqueness holds under the weaker hypothesis that `A` is `I`-adically Hausdorff: two ring
-homomorphisms `𝕎 k →+* A` which agree modulo `I` agree on `[x] = [x ^ (1 / p ^ n)] ^ p ^ n` modulo
-`I ^ (n + 1)`, and Teichmüller expansions then show that they agree modulo `I ^ (n + 1)` everywhere
-(`TauCeti.WittVector.eq_of_mk_comp_eq`).
+Uniqueness holds under the weaker hypothesis that $`A` is $`I`-adically Hausdorff: two ring
+homomorphisms from $`\mathbb{W} k` to $`A` which agree modulo $`I` agree on
+$`[x] = [x^{1 / p^n}]^{p^n}` modulo $`I^{n + 1}`, and Teichmüller expansions then show that they
+agree modulo $`I^{n + 1}` everywhere ({forward}`TauCeti.WittVector.eq_of_mk_comp_eq`).
 
 ## Main definitions
 
-* `TauCeti.WittVector.ghostComponentModPow I hpI n`: the `n`-th ghost component `𝕎 (A ⧸ I) →+*
-  A ⧸ I ^ (n + 1)`, for `p ∈ I`.
-* `TauCeti.WittVector.adicLift I φ`: the lift `𝕎 k →+* A` of `φ : k →+* A ⧸ I`.
-* `TauCeti.WittVector.adicLiftEquiv I hpI`: the bijection `(k →+* A ⧸ I) ≃ (𝕎 k →+* A)`.
+* {forward}`TauCeti.WittVector.ghostComponentModPow` applied to $`I`, hpI and $`n`: the $`n`-th
+  ghost component (a ring homomorphism from $`\mathbb{W} (A / I)` to $`A / I^{n + 1}`), for
+  $`p \in I`.
+* {forward}`TauCeti.WittVector.adicLift` applied to $`I` and φ: the lift from $`\mathbb{W} k` to
+  $`A` of $`\varphi` from $`k` to $`A / I`.
+* {forward}`TauCeti.WittVector.adicLiftEquiv` applied to $`I` and hpI: the bijection between ring
+  homomorphisms from $`k` to $`A / I` and ring homomorphisms from $`\mathbb{W} k` to $`A`.
 
 ## Main results
 
-* `TauCeti.WittVector.mk_comp_adicLift`: `adicLift I φ` reduces to `φ ∘ constantCoeff` modulo `I`.
-* `TauCeti.WittVector.eq_adicLift`: it is the only ring homomorphism with this property.
-* `TauCeti.WittVector.eq_of_mk_comp_eq`: ring homomorphisms `𝕎 k →+* A` to an `I`-adically
-  Hausdorff ring are determined by their reductions modulo `I`.
-* `TauCeti.WittVector.comp_adicLift`, `TauCeti.WittVector.adicLift_comp_map`: naturality in `A`
-  and in `k`.
-* `TauCeti.WittVector.existsUnique_mk_comp_eq_comp_constantCoeff`: existence and uniqueness of a
-  lift `𝕎 k →+* A` of a ring homomorphism `k →+* A ⧸ J`, for `J ⊇ I` with `x ^ p ∈ I` for `x ∈ J`.
-* `TauCeti.WittVector.existsUnique_comp_eq_constantCoeff`: existence and uniqueness of a ring
-  homomorphism `𝕎 k →+* A` over `k`, for `A` complete along the kernel of `π : A →+* k`.
+* {forward}`TauCeti.WittVector.mk_comp_adicLift`: {forward}`TauCeti.WittVector.adicLift` applied to
+  $`I` and φ reduces to $`\varphi` composed with {name}`WittVector.constantCoeff` modulo $`I`.
+* {forward}`TauCeti.WittVector.eq_adicLift`: it is the only ring homomorphism with this property.
+* {forward}`TauCeti.WittVector.eq_of_mk_comp_eq`: ring homomorphisms from $`\mathbb{W} k`
+  to an $`I`-adically Hausdorff ring are determined by their reductions modulo $`I`.
+* {forward}`TauCeti.WittVector.comp_adicLift`, {forward}`TauCeti.WittVector.adicLift_comp_map`:
+  naturality in $`A` and in $`k`.
+* {forward}`TauCeti.WittVector.existsUnique_mk_comp_eq_comp_constantCoeff`: existence and uniqueness
+  of a lift from $`\mathbb{W} k` to $`A` of a ring homomorphism from $`k` to $`A / J`, for
+  $`J \supseteq I` with $`x^p \in I` for $`x \in J`.
+* {forward}`TauCeti.WittVector.existsUnique_comp_eq_constantCoeff`: existence and uniqueness of a
+  ring homomorphism from $`\mathbb{W} k` to $`A` over $`k`, for $`A` complete along the kernel of a
+  ring homomorphism $`\pi` from $`A` to $`k`.
 
 ## References
 
-* J.-P. Serre, *Local Fields*, Graduate Texts in Mathematics 67, Springer (1979), Chapter II,
+* J.-P. Serre, _Local Fields_, Graduate Texts in Mathematics 67, Springer (1979), Chapter II,
   §§4–5 (multiplicative representatives, and Proposition 10 on lifting homomorphisms of residue
-  rings to `p`-rings).
+  rings to $`p`-rings).
 -/
 
 public section
@@ -99,10 +116,11 @@ variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] {I : Ideal A}
 
 local notation "𝕎" => WittVector p
 
-/-! ### Ghost components modulo powers of an ideal containing `p` -/
+/-! ### Ghost components modulo powers of an ideal containing $`p` -/
 
-/-- If `p ∈ I` and the first `n + 1` Witt coordinates of `x` lie in `I`, then the `n`-th ghost
-component `∑_{i ≤ n} pⁱ xᵢ ^ p ^ (n - i)` of `x` lies in `I ^ (n + 1)`. -/
+/-- If $`p \in I` and the first $`n + 1` Witt coordinates of {lean}`x` lie in {lean}`I`, then the
+{lean}`n`-th ghost component $`\sum_{i \le n} p^i x_i^{p^{n - i}}` of {lean}`x` lies in
+$`I^{n + 1}`. -/
 theorem ghostComponent_mem_pow_of_coeff_mem (hpI : (p : A) ∈ I) {x : 𝕎 A} {n : ℕ}
     (hx : ∀ i ≤ n, x.coeff i ∈ I) : ghostComponent n x ∈ I ^ (n + 1) := by
   rw [ghostComponent_apply, wittPolynomial, MvPolynomial.aeval_sum]
@@ -115,9 +133,11 @@ theorem ghostComponent_mem_pow_of_coeff_mem (hpI : (p : A) ∈ I) {x : 𝕎 A} {
     Ideal.pow_le_pow_right (Nat.lt_pow_self hp.out.one_lt) (Ideal.pow_mem_pow (hx i hi) _)
 
 variable (I) in
-/-- For `p ∈ I`, the `n`-th ghost component `𝕎 A →+* A`, reduced modulo `I ^ (n + 1)`, factors
-through the coordinatewise reduction `𝕎 A →+* 𝕎 (A ⧸ I)`. For `I = (p)` this is Mathlib's
-`WittVector.ghostComponentModPPow`. -/
+/-- For $`p \in I`, the {lean}`n`-th ghost component from $`\mathbb{W} A` to $`A`, reduced modulo
+$`I^{n + 1}`, factors through the coordinatewise reduction from $`\mathbb{W} A` to
+$`\mathbb{W} (A / I)`. For $`I = (p)` this is Mathlib's
+{name (scope := "Mathlib.RingTheory.Perfectoid.FontaineTheta")}`WittVector.ghostComponentModPPow`.
+-/
 def ghostComponentModPow (hpI : (p : A) ∈ I) (n : ℕ) : 𝕎 (A ⧸ I) →+* A ⧸ I ^ (n + 1) :=
   RingHom.liftOfSurjective (map (Ideal.Quotient.mk I))
     (map_surjective _ Ideal.Quotient.mk_surjective)
@@ -145,8 +165,9 @@ theorem ghostComponentModPow_teichmuller_mk (hpI : (p : A) ∈ I) (n : ℕ) (a :
 variable {k : Type*} [CommRing k] [CharP k p] [PerfectRing k p]
 
 variable (I) in
-/-- The reduction of `adicLift I φ` modulo `I ^ (n + 1)`: the composite of `𝕎` of `φ` after the
-inverse of the `n`-th power of Frobenius with `ghostComponentModPow I _ n`. -/
+/-- The reduction of {forward}`TauCeti.WittVector.adicLift` applied to $`I` and φ modulo
+$`I^{n + 1}`: the composite of $`\mathbb{W}` of {lean}`φ` after the inverse of the {lean}`n`-th
+power of Frobenius with {lean}`ghostComponentModPow (p := p) I _ n`. -/
 private def adicLiftModPow (φ : k →+* A ⧸ I) (n : ℕ) : 𝕎 k →+* A ⧸ I ^ (n + 1) :=
   (ghostComponentModPow I (Ideal.natCast_mem_of_ringHom_charP p φ) n).comp
     (map (φ.comp (iterateFrobeniusEquiv k p n).symm.toRingHom))
@@ -174,10 +195,10 @@ open IsAdicComplete
 
 variable (I) [IsAdicComplete I A]
 
-/-- The lift `𝕎 k →+* A` of a ring homomorphism `φ : k →+* A ⧸ I`, for a perfect ring `k` of
-characteristic `p` and an `I`-adically complete ring `A`. It is the unique ring homomorphism
-whose reduction modulo `I` is `φ` applied to the `0`-th Witt coordinate (`mk_comp_adicLift` and
-`eq_adicLift`). -/
+/-- The lift from $`\mathbb{W} k` to $`A` of a ring homomorphism {lean}`φ : k →+* A ⧸ I`, for a
+perfect ring {lean}`k` of characteristic {lean}`p` and an {lean}`I`-adically complete ring
+{lean}`A`. It is the unique ring homomorphism whose reduction modulo {lean}`I` is {lean}`φ` applied
+to the $`0`-th Witt coordinate ({forward}`mk_comp_adicLift` and {forward}`eq_adicLift`). -/
 def adicLift (φ : k →+* A ⧸ I) : 𝕎 k →+* A :=
   Order.succ_strictMono.liftRingHom I _ (factorPowSucc_comp_adicLiftModPow φ _)
 
@@ -187,14 +208,15 @@ private theorem mk_pow_adicLift (φ : k →+* A ⧸ I) (n : ℕ) (x : 𝕎 k) :
     Ideal.Quotient.mk (I ^ (n + 1)) (adicLift I φ x) = adicLiftModPow I φ n x :=
   Order.succ_strictMono.mk_liftRingHom I _ (factorPowSucc_comp_adicLiftModPow φ _) x
 
-/-- On a Teichmüller representative `[x]`, `adicLift I φ` is congruent modulo `I ^ (n + 1)` to
-`a ^ p ^ n` for every lift `a` of `φ (x ^ (1 / p ^ n))`. -/
+/-- On a Teichmüller representative $`[x]`, {lean}`adicLift I φ` is congruent modulo $`I^{n + 1}` to
+$`a^{p^n}` for every lift {lean}`a` of {lean}`φ (x ^ (1 / p ^ n))`. -/
 theorem adicLift_teichmuller_sModEq (φ : k →+* A ⧸ I) {n : ℕ} {x : k} {a : A}
     (ha : Ideal.Quotient.mk I a = φ ((iterateFrobeniusEquiv k p n).symm x)) :
     adicLift I φ (teichmuller p x) ≡ a ^ p ^ n [SMOD I ^ (n + 1)] := by
   rw [SModEq.idealQuotientMk, mk_pow_adicLift, adicLiftModPow_teichmuller φ n x ha]
 
-/-- `adicLift I φ` reduces modulo `I` to `φ` applied to the `0`-th Witt coordinate. -/
+/-- {lean}`adicLift I φ` reduces modulo {lean}`I` to {lean}`φ` applied to the $`0`-th Witt
+coordinate. -/
 @[simp]
 theorem mk_adicLift (φ : k →+* A ⧸ I) (x : 𝕎 k) :
     Ideal.Quotient.mk I (adicLift I φ x) = φ (x.coeff 0) := by
@@ -210,15 +232,15 @@ theorem mk_adicLift (φ : k →+* A ⧸ I) (x : 𝕎 k) :
   rw [zero_add, pow_one, pow_zero, pow_one, SModEq.idealQuotientMk] at h
   simp [h, ha]
 
-/-- The reduction of `adicLift I φ` modulo `I` is `φ.comp constantCoeff`; this is the bundled form
-of `mk_adicLift`. -/
+/-- The reduction of {lean}`adicLift I φ` modulo {lean}`I` is
+{lean}`φ.comp (constantCoeff (p := p))`; this is the bundled form of {name}`mk_adicLift`. -/
 theorem mk_comp_adicLift (φ : k →+* A ⧸ I) :
     (Ideal.Quotient.mk I).comp (adicLift I φ) = φ.comp constantCoeff :=
   RingHom.ext (mk_adicLift φ)
 
 omit [IsAdicComplete I A] in
-/-- Two ring homomorphisms from `𝕎 k` to an `I`-adically Hausdorff ring, with `p ∈ I`, are
-equal as soon as they agree modulo `I`. -/
+/-- Two ring homomorphisms from $`\mathbb{W} k` to an {lean}`I`-adically Hausdorff ring, with
+$`p \in I`, are equal as soon as they agree modulo {lean}`I`. -/
 theorem eq_of_mk_comp_eq [IsHausdorff I A] (hpI : (p : A) ∈ I) {f g : 𝕎 k →+* A}
     (h : (Ideal.Quotient.mk I).comp f = (Ideal.Quotient.mk I).comp g) : f = g := by
   ext x
@@ -240,15 +262,15 @@ theorem eq_of_mk_comp_eq [IsHausdorff I A] (hpI : (p : A) ∈ I) {f g : 𝕎 k �
   rw [SModEq.idealQuotientMk] at this
   simpa [hx] using this
 
-/-- `adicLift I φ` is the only ring homomorphism `𝕎 k →+* A` whose reduction modulo `I` is `φ`
-applied to the `0`-th Witt coordinate. -/
+/-- {lean}`adicLift I φ` is the only ring homomorphism from $`\mathbb{W} k` to $`A` whose reduction
+modulo {lean}`I` is {lean}`φ` applied to the $`0`-th Witt coordinate. -/
 theorem eq_adicLift (φ : k →+* A ⧸ I) {f : 𝕎 k →+* A}
     (hf : (Ideal.Quotient.mk I).comp f = φ.comp constantCoeff) : f = adicLift I φ :=
   eq_of_mk_comp_eq (Ideal.natCast_mem_of_ringHom_charP p φ) (hf.trans (mk_comp_adicLift φ).symm)
 
-/-- `adicLift I φ` sends a Teichmüller representative `[x]` to Mathlib's multiplicative
-Teichmüller lift of `Perfection.lift p k (A ⧸ I) φ x`, the element of `Perfection (A ⧸ I) p` whose
-`n`-th coordinate is `φ (x ^ (1 / p ^ n))`. -/
+/-- {lean}`adicLift I φ` sends a Teichmüller representative $`[x]` to Mathlib's multiplicative
+Teichmüller lift of {lean}`Perfection.lift p k (A ⧸ I) φ x`, the element of
+{lean}`Perfection (A ⧸ I) p` whose $`n`-th coordinate is $`\varphi (x^{1 / p^n})`. -/
 theorem adicLift_teichmuller [CharP (A ⧸ I) p] (φ : k →+* A ⧸ I) (x : k) :
     adicLift I φ (teichmuller p x) =
       Perfection.teichmuller₀ p I (Perfection.lift p k (A ⧸ I) φ x) := by
@@ -257,8 +279,8 @@ theorem adicLift_teichmuller [CharP (A ⧸ I) p] (φ : k →+* A ⧸ I) (x : k) 
   exact ⟨a, by rw [ha, Perfection.coeff_lift_apply], (adicLift_teichmuller_sModEq φ ha).symm⟩
 
 omit [IsAdicComplete I A] in
-/-- The reduction modulo `I` of a ring homomorphism `f : 𝕎 k →+* A`, which factors through the
-`0`-th Witt coordinate since its kernel is `(p)`. -/
+/-- The reduction modulo {lean}`I` of a ring homomorphism $`f` from $`\mathbb{W} k` to $`A`, which
+factors through the $`0`-th Witt coordinate since its kernel is $`(p)`. -/
 def residueHom (hpI : (p : A) ∈ I) (f : 𝕎 k →+* A) : k →+* A ⧸ I :=
   RingHom.liftOfSurjective constantCoeff (constantCoeff_surjective p)
     ⟨(Ideal.Quotient.mk I).comp f, fun x hx ↦ by
@@ -268,15 +290,15 @@ def residueHom (hpI : (p : A) ∈ I) (f : 𝕎 k →+* A) : k →+* A ⧸ I :=
         Ideal.Quotient.eq_zero_iff_mem.mpr hpI, mul_zero]⟩
 
 omit [IsAdicComplete I A] in
-/-- Precomposing `residueHom hpI f` with `WittVector.constantCoeff` recovers `f` reduced modulo
-`I`. -/
+/-- Precomposing {lean}`residueHom hpI f` with {name}`WittVector.constantCoeff` recovers {lean}`f`
+reduced modulo {lean}`I`. -/
 theorem residueHom_comp_constantCoeff (hpI : (p : A) ∈ I) (f : 𝕎 k →+* A) :
     (residueHom hpI f).comp constantCoeff = (Ideal.Quotient.mk I).comp f :=
   RingHom.liftOfSurjective_comp ..
 
 omit [IsAdicComplete I A] in
-/-- Evaluating `residueHom hpI f` on `x : k` agrees with applying `f` to the Teichmüller
-representative `[x]` and reducing modulo `I`. -/
+/-- Evaluating {lean}`residueHom hpI f` on $`x : k` agrees with applying {lean}`f` to the
+Teichmüller representative $`[x]` and reducing modulo {lean}`I`. -/
 @[simp]
 theorem residueHom_apply (hpI : (p : A) ∈ I) (f : 𝕎 k →+* A) (x : k) :
     residueHom hpI f x = Ideal.Quotient.mk I (f (teichmuller p x)) := by
@@ -285,10 +307,10 @@ theorem residueHom_apply (hpI : (p : A) ∈ I) (f : 𝕎 k →+* A) (x : k) :
   rw [← RingHom.comp_apply, ← residueHom_comp_constantCoeff hpI f, RingHom.comp_apply, hx]
 
 variable (I) in
-/-- **The universal property of `𝕎 k`**: for a perfect ring `k` of characteristic `p` and an
-`I`-adically complete ring `A` with `p ∈ I`, ring homomorphisms `𝕎 k →+* A` correspond to ring
-homomorphisms `k →+* A ⧸ I`. The inverse sends `f` to `x ↦ f [x]` modulo `I`
-(`adicLiftEquiv_symm_apply`). -/
+/-- *The universal property of $`\mathbb{W} k`*: for a perfect ring {lean}`k` of characteristic
+{lean}`p` and an {lean}`I`-adically complete ring {lean}`A` with $`p \in I`, ring homomorphisms from
+$`\mathbb{W} k` to $`A` correspond to ring homomorphisms {lean}`k →+* A ⧸ I`. The inverse sends $`f`
+to $`x \mapsto f [x]` modulo {lean}`I` ({forward}`adicLiftEquiv_symm_apply`). -/
 def adicLiftEquiv (hpI : (p : A) ∈ I) : (k →+* A ⧸ I) ≃ (𝕎 k →+* A) where
   toFun := adicLift I
   invFun := residueHom hpI
@@ -305,9 +327,9 @@ theorem adicLiftEquiv_symm_apply (hpI : (p : A) ∈ I) (f : 𝕎 k →+* A) (x :
     (adicLiftEquiv I hpI).symm f x = Ideal.Quotient.mk I (f (teichmuller p x)) :=
   residueHom_apply hpI f x
 
-/-- `adicLift` is natural in the complete ring: a ring homomorphism `g : A →+* B` with
-`g (I) ⊆ J` carries `adicLift I φ` to the lift along `J` of `φ` followed by the map
-`A ⧸ I →+* B ⧸ J` induced by `g`. -/
+/-- {name}`adicLift` is natural in the complete ring: a ring homomorphism {lean}`g : A →+* B` with
+$`g (I) \subseteq J` carries {lean}`adicLift I φ` to the lift along {lean}`J` of {lean}`φ` followed
+by the map {lean}`A ⧸ I →+* B ⧸ J` induced by {lean}`g`. -/
 theorem comp_adicLift {B : Type*} [CommRing B] (J : Ideal B) [IsAdicComplete J B]
     (g : A →+* B) (hg : I ≤ J.comap g) (φ : k →+* A ⧸ I) :
     g.comp (adicLift I φ) = adicLift J ((Ideal.quotientMap J g hg).comp φ) := by
@@ -315,15 +337,15 @@ theorem comp_adicLift {B : Type*} [CommRing B] (J : Ideal B) [IsAdicComplete J B
   rw [← RingHom.comp_assoc, ← Ideal.quotientMap_comp_mk hg, RingHom.comp_assoc,
     mk_comp_adicLift, RingHom.comp_assoc]
 
-/-- `adicLift` is natural in the perfect ring: precomposing `adicLift I φ` with `𝕎 ψ` gives the
-lift of `φ ∘ ψ`. -/
+/-- {name}`adicLift` is natural in the perfect ring: precomposing {lean}`adicLift I φ` with
+$`\mathbb{W} \psi` gives the lift of $`\varphi \circ \psi`. -/
 theorem adicLift_comp_map {k' : Type*} [CommRing k'] [CharP k' p] [PerfectRing k' p]
     (ψ : k' →+* k) (φ : k →+* A ⧸ I) :
     (adicLift I φ).comp (map ψ) = adicLift I (φ.comp ψ) := by
   refine eq_adicLift _ (RingHom.ext fun x ↦ ?_)
   simp [map_coeff]
 
-/-- The case `p ∈ I` of `existsUnique_mk_comp_eq_comp_constantCoeff`. -/
+/-- The case $`p \in I` of {forward}`existsUnique_mk_comp_eq_comp_constantCoeff`. -/
 private theorem existsUnique_mk_comp_eq_comp_constantCoeff_of_mem (hpI : (p : A) ∈ I)
     {J : Ideal A} (hIJ : I ≤ J) (hJ : ∀ x ∈ J, x ^ p ∈ I) (φ : k →+* A ⧸ J) :
     ∃! g : 𝕎 k →+* A, (Ideal.Quotient.mk J).comp g = φ.comp constantCoeff := by
@@ -344,10 +366,12 @@ private theorem existsUnique_mk_comp_eq_comp_constantCoeff_of_mem (hpI : (p : A)
   simp only [RingHom.comp_apply, constantCoeff_apply, teichmuller_coeff_zero] at hx
   simp [hx]
 
-/-- **Lifting modulo an ideal killed by Frobenius.** Let `A` be `I`-adically complete, and let
-`J ⊇ I` be an ideal with `x ^ p ∈ I` for every `x ∈ J`. For a perfect ring `k` of characteristic
-`p`, every ring homomorphism `φ : k →+* A ⧸ J` has exactly one lift `g : 𝕎 k →+* A` whose reduction
-modulo `J` is `φ` applied to the `0`-th Witt coordinate. For `J = I` the lift is `adicLift I φ`. -/
+/-- *Lifting modulo an ideal killed by Frobenius.* Let {lean}`A` be {lean}`I`-adically complete, and
+let $`J \supseteq I` be an ideal with $`x^p \in I` for every $`x \in J`. For a perfect ring
+{lean}`k` of characteristic {lean}`p`, every ring homomorphism {lean}`φ : k →+* A ⧸ J` has exactly
+one lift $`g` from $`\mathbb{W} k` to $`A` whose reduction modulo {lean}`J` is {lean}`φ` applied to
+the $`0`-th Witt coordinate. For $`J = I` the lift is {forward}`TauCeti.WittVector.adicLift` applied
+to $`I` and φ. -/
 theorem existsUnique_mk_comp_eq_comp_constantCoeff {J : Ideal A} (hIJ : I ≤ J)
     (hJ : ∀ x ∈ J, x ^ p ∈ I) (φ : k →+* A ⧸ J) :
     ∃! g : 𝕎 k →+* A, (Ideal.Quotient.mk J).comp g = φ.comp constantCoeff := by
@@ -360,10 +384,11 @@ theorem existsUnique_mk_comp_eq_comp_constantCoeff {J : Ideal A} (hIJ : I ≤ J)
     (sup_le hIJ ((Ideal.span_singleton_le_iff_mem _).mpr hpJ))
     (fun x hx ↦ Ideal.mem_sup_left (hJ x hx)) φ
 
-/-- **Universal property of `𝕎 k` modulo an ideal killed by Frobenius.** Let `A` be `I`-adically
-complete, and let `J ⊇ I` be an ideal with `p ∈ J` and `x ^ p ∈ I` for every `x ∈ J`. For a
-perfect ring `k` of characteristic `p`, reduction modulo `J` (`residueHom`) gives a bijection
-`(𝕎 k →+* A) ≃ (k →+* A ⧸ J)`. -/
+/-- *Universal property of $`\mathbb{W} k` modulo an ideal killed by Frobenius.* Let {lean}`A` be
+{lean}`I`-adically complete, and let $`J \supseteq I` be an ideal with $`p \in J` and $`x^p \in I`
+for every $`x \in J`. For a perfect ring {lean}`k` of characteristic {lean}`p`, reduction modulo
+{lean}`J` ({name}`residueHom`) gives a bijection between ring homomorphisms from $`\mathbb{W} k` to
+$`A` and ring homomorphisms from $`k` to $`A / J`. -/
 def residueHomEquiv {J : Ideal A} (hpJ : (p : A) ∈ J) (hIJ : I ≤ J) (hJ : ∀ x ∈ J, x ^ p ∈ I) :
     (𝕎 k →+* A) ≃ (k →+* A ⧸ J) where
   toFun := residueHom hpJ
@@ -383,25 +408,25 @@ theorem residueHomEquiv_apply {J : Ideal A} (hpJ : (p : A) ∈ J) (hIJ : I ≤ J
     residueHomEquiv hpJ hIJ hJ g = residueHom hpJ g := by
   rfl
 
-/-- Reducing the unique lift `(residueHomEquiv hpJ hIJ hJ).symm φ` modulo `J` recovers
-`φ.comp WittVector.constantCoeff`. -/
+/-- Reducing the unique lift {lean}`(residueHomEquiv hpJ hIJ hJ).symm φ` modulo {lean}`J` recovers
+{lean}`φ.comp (WittVector.constantCoeff (p := p))`. -/
 theorem mk_comp_residueHomEquiv_symm {J : Ideal A} (hpJ : (p : A) ∈ J) (hIJ : I ≤ J)
     (hJ : ∀ x ∈ J, x ^ p ∈ I) (φ : k →+* A ⧸ J) :
     (Ideal.Quotient.mk J).comp ((residueHomEquiv hpJ hIJ hJ).symm φ) = φ.comp constantCoeff :=
   (existsUnique_mk_comp_eq_comp_constantCoeff hIJ hJ φ).choose_spec.left
 
-/-- On a Teichmüller representative `[x]`, the unique lift `(residueHomEquiv hpJ hIJ hJ).symm φ`
-reduces modulo `J` to `φ x`. -/
+/-- On a Teichmüller representative $`[x]`, the unique lift
+{lean}`(residueHomEquiv hpJ hIJ hJ).symm φ` reduces modulo {lean}`J` to {lean}`φ x`. -/
 @[simp]
 theorem mk_residueHomEquiv_symm_teichmuller {J : Ideal A} (hpJ : (p : A) ∈ J) (hIJ : I ≤ J)
     (hJ : ∀ x ∈ J, x ^ p ∈ I) (φ : k →+* A ⧸ J) (x : k) :
     Ideal.Quotient.mk J ((residueHomEquiv hpJ hIJ hJ).symm φ (teichmuller p x)) = φ x := by
   rw [← residueHom_apply hpJ, ← residueHomEquiv_apply hpJ hIJ hJ, Equiv.apply_symm_apply]
 
-/-- **The `𝕎 k`-algebra structure over `k`**: if `π : A →+* k` is surjective and `A` is complete
-for the ideal `ker π` (for instance, a complete local ring with residue field `k` and residue map
-`π`), there is exactly one ring homomorphism `𝕎 k →+* A` lifting the reduction `𝕎 k →+* k`
-through `π`. -/
+/-- *The $`\mathbb{W} k`-algebra structure over {lean}`k`*: if {lean}`π : A →+* k` is surjective and
+{lean}`A` is complete for the ideal $`\ker \pi` (for instance, a complete local ring with residue
+field {lean}`k` and residue map {lean}`π`), there is exactly one ring homomorphism from
+$`\mathbb{W} k` to $`A` lifting the reduction from $`\mathbb{W} k` to $`k` through {lean}`π`. -/
 theorem existsUnique_comp_eq_constantCoeff {π : A →+* k} (hπ : Function.Surjective π)
     [IsAdicComplete (RingHom.ker π) A] :
     ∃! f : 𝕎 k →+* A, π.comp f = constantCoeff := by

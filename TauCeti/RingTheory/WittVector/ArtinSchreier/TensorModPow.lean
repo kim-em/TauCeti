@@ -13,44 +13,53 @@ public import TauCeti.RingTheory.WittVector.MapEquiv
 import TauCeti.RingTheory.TensorProduct.Quotient
 import TauCeti.RingTheory.WittVector.ArtinSchreier.Basic
 import TauCeti.RingTheory.WittVector.ArtinSchreier.WittIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor-module Artin–Schreier sequence modulo a Witt ideal
 
-For a commutative ring `K`, a subring `O ⊆ K`, an ideal `𝔪` of `O`, and a commutative ring `R`
-with an algebra map `R →+* W(K)`, we study the Artin–Schreier–Witt sequence on
-`M = W(K) ⊗[R] (R ⧸ p^m R)` modulo the additive subgroup `S_m = W(𝔪) · (1 ⊗ 1)`
-(`TauCeti.WittVector.tensorIdealModPow p R 𝔪 m`).
+For a commutative ring $`K`, a subring $`O \subseteq K`, an ideal $`\mathfrak{m}` of $`O`, and a
+commutative ring $`R` with an algebra map (a ring homomorphism from $`R` to $`W(K)`), we study the
+Artin–Schreier–Witt sequence on $`M = W(K) \otimes_{R} (R / p^m R)` modulo the additive subgroup
+$`S_m = W(\mathfrak{m}) \cdot (1 \otimes 1)`
+($`\operatorname{tensorIdealModPow}(p, R, \mathfrak{m}, m)`).
 
 ## Main results
 
-* `TauCeti.WittVector.surjective_rTensor_frobenius_sub_id`: `φ - 1` is surjective on `M` when `K`
-  is perfect of characteristic `p` and absolutely integrally closed, and Frobenius fixes the image
-  of `R`.
-* `TauCeti.WittVector.exists_sub_one_tmul_intCast_mem_tensorIdealModPow`,
-  `TauCeti.WittVector.intCast_eq_zero_of_one_tmul_mem_tensorIdealModPow`: when `K` is perfect of
-  characteristic `p`, `𝔪` is prime, `O` is closed under roots of `z ^ p - z = a` (`a ∈ O`), and
-  Frobenius fixes the image of `R`, the kernel of `φ - 1` modulo `S_m` consists of integer
-  constants `1 ⊗ c`; for a proper ideal `𝔪` (`𝔪 ≠ ⊤`), `1 ⊗ c ∈ S_m` forces `c = 0` in
-  `R ⧸ p^m R`.
-* `TauCeti.WittVector.eventually_apply_tensorProductMap_sub_mem_tensorIdealModPow`: for a family
-  `(σ g, ρ g)` with `W(σ g)` fixing the image of `R`, `(W(σ g)(a) - a) * d ∈ W(𝔪) + p^m W(K)` and
-  `ρ g y - y ∈ p^m T` along a filter `F`, and any `W(K)`-linear `L`,
-  `L ((W(σ g) ⊗ ρ g) v - v) ∈ S_m` along `F`.
+* {forward}`TauCeti.WittVector.surjective_rTensor_frobenius_sub_id`: $`\varphi - 1` is surjective on
+  $`M` when $`K` is perfect of characteristic $`p` and absolutely integrally closed, and Frobenius
+  fixes the image of $`R`.
+* {forward}`TauCeti.WittVector.exists_sub_one_tmul_intCast_mem_tensorIdealModPow`,
+  {forward}`TauCeti.WittVector.intCast_eq_zero_of_one_tmul_mem_tensorIdealModPow`: when $`K` is
+  perfect of characteristic $`p`, $`\mathfrak{m}` is prime, $`O` is closed under roots of
+  $`z^p - z = a` ($`a \in O`), and Frobenius fixes the image of $`R`, the kernel of $`\varphi - 1`
+  modulo $`S_m` consists of integer constants $`1 \otimes c`; for a proper ideal $`\mathfrak{m}`
+  ($`\mathfrak{m} \ne \top`), $`1 \otimes c \in S_m` forces $`c = 0` in $`R / p^m R`.
+* {forward}`TauCeti.WittVector.eventually_apply_tensorProductMap_sub_mem_tensorIdealModPow`: for a
+  family $`(\sigma g, \rho g)` with $`W(\sigma g)` fixing the image of $`R`,
+  $`(W(\sigma g)(a) - a) \cdot d \in W(\mathfrak{m}) + p^m W(K)` and $`\rho g y - y \in p^m T` along
+  a filter $`F`, and any $`W(K)`-linear $`L`, $`L ((W(\sigma g) \otimes \rho g) v - v) \in S_m`
+  along $`F`.
 
 ## References
 
-* L. Herr, *Sur la cohomologie galoisienne des corps p-adiques*, Bull. Soc. Math. France **126**
+* L. Herr, _Sur la cohomologie galoisienne des corps p-adiques_, Bull. Soc. Math. France *126*
   (1998), 563–600.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/ArtinSchreierSequence.lean` (`New.Lift.TateTwist.exists_eq_phi_smul_sub`,
-`New.Lift.TateTwist.exists_sub_mk_one_mem_smallPart_of_phi_smul_sub_mem`,
-`New.Lift.TateTwist.eq_zero_of_mk_one_mem_smallPart`,
-`New.Lift.TateTwist.eventually_map_smul_sub_mem_smallPart`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/ArtinSchreierSequence.lean][ArtinSchreierSequence]
+(the source's surjectivity lemma for $`\varphi - 1`,
+the source's lemma describing the kernel of $`\varphi - 1` modulo the small part,
+the source's vanishing lemma for constants in the small part,
+the source's lemma on eventual membership in the small part).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ArtinSchreierSequence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/ArtinSchreierSequence.lean
 -/
 
 public section
@@ -68,8 +77,9 @@ variable {R : Type*} [CommRing R] [Algebra R (_root_.WittVector p K)]
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- When `K` is perfect, absolutely integrally closed of characteristic `p`, and Frobenius fixes
-the image of `R`, `φ - 1` is surjective on `W(K) ⊗[R] (R ⧸ p^m R)`. -/
+/-- When {lean}`K` is perfect, absolutely integrally closed of characteristic {lean}`p`, and
+Frobenius fixes the image of {lean}`R`, $`\varphi - 1` is surjective on
+$`W(K) \otimes_{R} (R / p^m R)`. -/
 theorem surjective_rTensor_frobenius_sub_id [CharP K p] [PerfectRing K p]
     [IsAbsolutelyIntegrallyClosed K]
     (hφ : ∀ r : R, frobenius (algebraMap R (𝕎 K) r) = algebraMap R (𝕎 K) r) (m : ℕ) :
@@ -83,8 +93,9 @@ theorem surjective_rTensor_frobenius_sub_id [CharP K p] [PerfectRing K p]
   exact ⟨y ⊗ₜ[R] 1, by simp only [LinearMap.rTensor_tmul, AlgHom.toLinearMap_apply,
     frobeniusAlgHom_apply, ← TensorProduct.sub_tmul, hy]⟩
 
-/-- If `φ(d) - d ∈ W(𝔪) · (1 ⊗ 1)`, where `𝔪` is prime and `O` is closed under roots of
-`z ^ p - z = a` (`a ∈ O`), then `d - 1 ⊗ c ∈ W(𝔪) · (1 ⊗ 1)` for some `c : ℤ`. -/
+/-- If $`\varphi(d) - d \in W(\mathfrak{m}) \cdot (1 \otimes 1)`, where {lean}`𝔪` is prime and
+{lean}`O` is closed under roots of $`z^p - z = a` ($`a \in O`), then
+$`d - 1 \otimes c \in W(\mathfrak{m}) \cdot (1 \otimes 1)` for some $`c : \mathbb{Z}`. -/
 theorem exists_sub_one_tmul_intCast_mem_tensorIdealModPow [CharP K p] [PerfectRing K p]
     [𝔪.IsPrime] (hO : ∀ z : K, z ^ p - z ∈ O → z ∈ O)
     (hφ : ∀ r : R, frobenius (algebraMap R (𝕎 K) r) = algebraMap R (𝕎 K) r) {m : ℕ}
@@ -103,8 +114,8 @@ theorem exists_sub_one_tmul_intCast_mem_tensorIdealModPow [CharP K p] [PerfectRi
     ← TensorProduct.sub_tmul, tmul_one_mem_tensorIdealModPow_iff]
   exact hc
 
-/-- For a proper ideal `𝔪`, `1 ⊗ c ∈ W(𝔪) · (1 ⊗ 1)` in `W(K) ⊗[R] (R ⧸ p^m R)` forces
-`c = 0` in `R ⧸ p^m R`. -/
+/-- For a proper ideal {lean}`𝔪`, $`1 \otimes c \in W(\mathfrak{m}) \cdot (1 \otimes 1)` in
+$`W(K) \otimes_{R} (R / p^m R)` forces $`c = 0` in $`R / p^m R`. -/
 theorem intCast_eq_zero_of_one_tmul_mem_tensorIdealModPow [CharP K p] [PerfectRing K p]
     (h𝔪 : 𝔪 ≠ ⊤) {m : ℕ} {c : ℤ}
     (hc : (1 : 𝕎 K) ⊗ₜ[R] (c : R ⧸ Ideal.span {(p : R) ^ m}) ∈
@@ -118,10 +129,12 @@ theorem intCast_eq_zero_of_one_tmul_mem_tensorIdealModPow [CharP K p] [PerfectRi
     exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_singleton _))
   simpa using (Ideal.Quotient.eq_zero_iff_mem).mpr hmem
 
-/-- If `σ g : K →+* K` fixes the image of `R` in `W(K)` with `(W(σ g)(a) - a) * d ∈ W(𝔪) + p^m W(K)`
-along a filter `F`, and `ρ g : T →ₗ[R] T` satisfies `ρ g y - y ∈ p^m T` along `F`, then for every
-`W(K)`-linear `L : W(K) ⊗[R] T → W(K) ⊗[R] (R ⧸ p^m R)` and `v`, `L ((W(σ g) ⊗ ρ g) v - v)` lies
-in `W(𝔪) · (1 ⊗ 1)` along `F`. -/
+/-- If $`\sigma g`, a ring endomorphism of $`K`, fixes the image of {lean}`R` in $`W(K)` with
+$`(W(\sigma g)(a) - a) \cdot d \in W(\mathfrak{m}) + p^m W(K)` along a filter {lean}`F`, and
+$`\rho g`, an $`R`-linear endomorphism of $`T`, satisfies $`\rho g y - y \in p^m T` along {lean}`F`,
+then for every $`W(K)`-linear $`L : W(K) \otimes_{R} T \to W(K) \otimes_{R} (R / p^m R)` and
+{lean}`v`, $`L ((W(\sigma g) \otimes \rho g) v - v)` lies in $`W(\mathfrak{m}) \cdot (1 \otimes 1)`
+along {lean}`F`. -/
 theorem eventually_apply_tensorProductMap_sub_mem_tensorIdealModPow {G T : Type*}
     [AddCommGroup T] [Module R T] (σ : G → K →+* K)
     (hR : ∀ (g : G) (r : R), _root_.WittVector.map (σ g) (algebraMap R (𝕎 K) r) =

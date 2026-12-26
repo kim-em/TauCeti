@@ -9,55 +9,64 @@ public import Mathlib.SetTheory.ZFC.Ordinal
 public import TauCeti.SetTheory.Forcing.BName.Check
 public import TauCeti.SetTheory.Forcing.BName.Mixing
 public import TauCeti.SetTheory.Forcing.Distributive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distributive laws decide ground-valued names
 
-A name `x` with `b ≤ ⟦x ∈ y.toBName⟧` is forced by `b` to be one of the members of the ground set
-`y`, but it need not be any particular member: `⟦x ∈ y.toBName⟧` is the join of the values
-`⟦x = (y.Func a).toBName⟧`, and no single one of them need lie above `b`. A family of such names
-is a name for a sequence of ground objects. The distributive laws of a complete Boolean algebra `B`
-are exactly what is needed to decide such families all at once: under the `<κ`-distributive law,
-for fewer than `κ` names `x i`, each forced into a ground set `y i`,
+A name $`x` with $`b \le [\![x \in \operatorname{toBName}(y)]\!]` is forced by $`b` to be one of the
+members of the ground set $`y`, but it need not be any particular member:
+$`[\![x \in \operatorname{toBName}(y)]\!]` is the join of the values
+$`[\![x = \operatorname{toBName}(\operatorname{Func}(y, a))]\!]`, and no single one of them need lie
+above $`b`. A family of such names is a name for a sequence of ground objects. The distributive laws
+of a complete Boolean algebra $`B` are exactly what is needed to decide such families all at once:
+under the $`<\kappa`-distributive law, for fewer than $`\kappa` names $`x(i)`, each forced into a
+ground set $`y(i)`,
 
-`⨅ i, ⟦x i ∈ (y i).toBName⟧ = ⨆ f, ⨅ i, ⟦x i = ((y i).Func (f i)).toBName⟧`,
+$`\bigwedge_i [\![x(i) \in \operatorname{toBName}(y(i))]\!] = \bigvee_f \bigwedge_i [\![x(i) = \operatorname{toBName}(\operatorname{Func}(y(i), f(i)))]\!]`,
 
-the join ranging over the ground sequences `f`. This is the Boolean-valued form of the statement
-that a `<κ`-distributive forcing adds no new sequences of length less than `κ` of ground objects.
-Conversely, if every such family is decided, `B` satisfies the `<κ`-distributive law; so the law is
-equivalent to the absence of new short ground sequences. For subsets the corresponding statement
-is that under the `<κ`-distributive law every name forced to be a subset of a ground set with fewer
-than `κ` members is a join of canonical names of ground subsets; with countable distributivity and
-the ground set `ω` this says that no new reals are added.
+the join ranging over the ground sequences $`f`. This is the Boolean-valued form of the statement
+that a $`<\kappa`-distributive forcing adds no new sequences of length less than $`\kappa` of ground
+objects. Conversely, if every such family is decided, $`B` satisfies the $`<\kappa`-distributive
+law; so the law is equivalent to the absence of new short ground sequences. For subsets the
+corresponding statement is that under the $`<\kappa`-distributive law every name forced to be a
+subset of a ground set with fewer than $`\kappa` members is a join of canonical names of ground
+subsets; with countable distributivity and the ground set $`\omega` this says that no new reals are
+added.
 
-Through a completion map `e : P → B` these become statements about forcing with an arbitrary
-preorder `P`: a `<κ`-distributive `P`, separative or not, gives the distributive law of `B`
-(`TauCeti.Forcing.CompletionMap.isLtDistributiveLaw`), and below every condition forcing the names
-into ground sets, densely many conditions decide all of them at once. For a separative `P` the
-distributive law of `B` is in turn equivalent to the distributivity of `P`
-(`TauCeti.Forcing.CompletionMap.isLtDistributiveLaw_iff_isLtDistributive`).
+Through a completion map $`e : P \to B` these become statements about forcing with an arbitrary
+preorder $`P`: a $`<\kappa`-distributive $`P`, separative or not, gives the distributive law of $`B`
+({name}`TauCeti.Forcing.CompletionMap.isLtDistributiveLaw`), and below every condition forcing the
+names into ground sets, densely many conditions decide all of them at once. For a separative $`P`
+the distributive law of $`B` is in turn equivalent to the distributivity of $`P`
+({name}`TauCeti.Forcing.CompletionMap.isLtDistributiveLaw_iff_isLtDistributive`).
 
 ## Main declarations
 
-* `TauCeti.Forcing.IsLtDistributiveLaw.iInf_memVal_toBName_eq_iSup`: under the `<κ`-distributive
-  law, fewer than `κ` names forced into ground sets are decided simultaneously.
-* `TauCeti.Forcing.isLtDistributiveLaw_iff_iInf_memVal_toBName_le`: conversely, if all such
-  families are decided, the `<κ`-distributive law holds.
-* `TauCeti.Forcing.BName.iSup_inf_eqVal_mix_toBName`: the name mixing pairwise inequivalent
+* {forward}`TauCeti.Forcing.IsLtDistributiveLaw.iInf_memVal_toBName_eq_iSup`: under the
+  $`<\kappa`-distributive law, fewer than $`\kappa` names forced into ground sets are decided
+  simultaneously.
+* {forward}`TauCeti.Forcing.isLtDistributiveLaw_iff_iInf_memVal_toBName_le`: conversely, if all such
+  families are decided, the $`<\kappa`-distributive law holds.
+* {forward}`TauCeti.Forcing.BName.iSup_inf_eqVal_mix_toBName`: the name mixing pairwise inequivalent
   canonical names along a pairwise disjoint family takes the value of each canonical name exactly
   on its coefficient.
-* `TauCeti.Forcing.IsLtDistributiveLaw.iInf_himp_memVal_toBName_le_iSup_eqVal` and its countable
-  case `TauCeti.Forcing.IsLtDistributiveLaw.iInf_himp_memVal_toBName_le_iSup_eqVal_of_countable`:
+* {forward}`TauCeti.Forcing.IsLtDistributiveLaw.iInf_himp_memVal_toBName_le_iSup_eqVal` and its
+  countable case
+  {forward}`TauCeti.Forcing.IsLtDistributiveLaw.iInf_himp_memVal_toBName_le_iSup_eqVal_of_countable`:
   no new subsets of small ground sets.
-* `TauCeti.Forcing.CompletionMap.exists_le_forall_le_eqVal_toBName`: for a `<κ`-distributive
-  preorder, conditions deciding fewer than `κ` ground-valued names are dense.
+* {forward}`TauCeti.Forcing.CompletionMap.exists_le_forall_le_eqVal_toBName`: for a
+  $`<\kappa`-distributive preorder, conditions deciding fewer than $`\kappa` ground-valued names are
+  dense.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (the
-  Boolean-valued model `V^B` and canonical names) and Chapter 15 (distributivity: a
-  `κ`-distributive forcing adds no new functions from smaller ordinals into the ground model, and
-  conversely; the distributive laws of complete Boolean algebras).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (the
+  Boolean-valued model $`V^B` and canonical names) and Chapter 15 (distributivity: a
+  $`\kappa`-distributive forcing adds no new functions from smaller ordinals into the ground model,
+  and conversely; the distributive laws of complete Boolean algebras).
 -/
 
 public section
@@ -76,10 +85,10 @@ open BName
 
 namespace IsLtDistributiveLaw
 
-/-- **Fewer than `κ` ground-valued names are decided simultaneously.** Under the
-`<κ`-distributive law, the value of the statement that each of fewer than `κ` names `x i` is a
-member of the ground set `y i` is the join, over the ground sequences `f`, of the values of
-`x i = (y i).Func (f i)` for all `i` at once. -/
+/-- *Fewer than {lean}`κ` ground-valued names are decided simultaneously.* Under the
+$`<\kappa`-distributive law, the value of the statement that each of fewer than {lean}`κ` names
+$`x(i)` is a member of the ground set $`y(i)` is the join, over the ground sequences $`f`, of the
+values of $`x(i) = \operatorname{Func}(y(i), f(i))` for all $`i` at once. -/
 theorem iInf_memVal_toBName_eq_iSup [Order.Frame B] {κ : Cardinal.{u}}
     (h : IsLtDistributiveLaw κ B) {ι : Type u} (hι : #ι < κ) (x : ι → BName.{v, w} B)
     (y : ι → PSet.{w}) :
@@ -92,8 +101,9 @@ end IsLtDistributiveLaw
 
 namespace BName
 
-/-- The name mixing pairwise inequivalent canonical names `(c a).toBName` along a pairwise disjoint
-family `b` is, within `⨆ a, b a`, equal to `(c a).toBName` exactly to the extent `b a`. -/
+/-- The name mixing pairwise inequivalent canonical names $`\operatorname{toBName}(c(a))` along a
+pairwise disjoint family {lean}`b` is, within {lean}`⨆ a, b a`, equal to
+$`\operatorname{toBName}(c(a))` exactly to the extent {lean}`b a`. -/
 theorem iSup_inf_eqVal_mix_toBName [Order.Frame B] {α : Type w} {b : α → B}
     (hb : Pairwise (Disjoint on b)) {c : α → PSet.{w}}
     (hc : Pairwise fun a a' ↦ ¬(c a).Equiv (c a')) (a : α) :
@@ -115,11 +125,11 @@ theorem iSup_inf_eqVal_mix_toBName [Order.Frame B] {α : Type w} {b : α → B}
 
 end BName
 
-/-- **The distributive law is the absence of new short ground sequences.** A complete Boolean
-algebra `B`, no larger than the child-index universe, satisfies the `<κ`-distributive law exactly
-when, for fewer than `κ` names `x i` forced into ground sets `y i`, the value of the statement
-that each `x i` is a member of `y i` lies below the join, over the ground sequences `f`, of the
-values of `x i = (y i).Func (f i)` for all `i` at once. -/
+/-- *The distributive law is the absence of new short ground sequences.* A complete Boolean algebra
+{lean}`B`, no larger than the child-index universe, satisfies the $`<\kappa`-distributive law
+exactly when, for fewer than {lean}`κ` names $`x(i)` forced into ground sets $`y(i)`, the value of
+the statement that each $`x(i)` is a member of $`y(i)` lies below the join, over the ground
+sequences $`f`, of the values of $`x(i) = \operatorname{Func}(y(i), f(i))` for all $`i` at once. -/
 theorem isLtDistributiveLaw_iff_iInf_memVal_toBName_le [CompleteBooleanAlgebra B] [Small.{w} B]
     {κ : Cardinal.{u}} :
     IsLtDistributiveLaw κ B ↔ ∀ (ι : Type u), #ι < κ →
@@ -165,10 +175,11 @@ namespace IsLtDistributiveLaw
 
 variable [CompleteBooleanAlgebra B]
 
-/-- **No new subsets of small ground sets.** Under the `<κ`-distributive law, a name `x` forced to
-be a subset of a ground set `a` with fewer than `κ` members is a join of canonical names of ground
-subsets of `a`: the value `⨅ j, x.weight j ⇨ ⟦x.child j ∈ a.toBName⟧` of `x ⊆ a.toBName` lies
-below `⨆ z ⊆ a, ⟦x = z.toBName⟧`. -/
+/-- *No new subsets of small ground sets.* Under the $`<\kappa`-distributive law, a name {lean}`x`
+forced to be a subset of a ground set {lean}`a` with fewer than {lean}`κ` members is a join of
+canonical names of ground subsets of {lean}`a`: the value
+{lean}`⨅ j, x.weight j ⇨ memVal (x.child j) a.toBName` of $`x \subseteq \operatorname{toBName}(a)`
+lies below {lean}`⨆ (z : PSet) (_ : z ⊆ a), eqVal x z.toBName`. -/
 theorem iInf_himp_memVal_toBName_le_iSup_eqVal {κ : Cardinal.{w}} (h : IsLtDistributiveLaw κ B)
     {a : PSet.{w}} (ha : #a.Type < κ) (x : BName.{v, w} B) :
     ⨅ j, x.weight j ⇨ memVal (x.child j) a.toBName ≤
@@ -209,10 +220,11 @@ theorem iInf_himp_memVal_toBName_le_iSup_eqVal {κ : Cardinal.{w}} (h : IsLtDist
       (iInf_le _ i.val))).trans_eq ?_
     simp only [child_mk, i.property, Bool.cond_true, m, z]
 
-/-- **No new subsets of countable ground sets**, the countable case of
-`TauCeti.Forcing.IsLtDistributiveLaw.iInf_himp_memVal_toBName_le_iSup_eqVal`. Under the countable
-distributive law, a name forced to be a subset of a countable ground set is a join of canonical
-names of ground subsets; for the ground set `ω` this says that no new reals are added. -/
+/-- *No new subsets of countable ground sets*, the countable case of
+{name}`TauCeti.Forcing.IsLtDistributiveLaw.iInf_himp_memVal_toBName_le_iSup_eqVal`. Under the
+countable distributive law, a name forced to be a subset of a countable ground set is a join of
+canonical names of ground subsets; for the ground set $`\omega` this says that no new reals are
+added. -/
 theorem iInf_himp_memVal_toBName_le_iSup_eqVal_of_countable
     (h : IsLtDistributiveLaw (ℵ₁ : Cardinal.{w}) B) {a : PSet.{w}} [Countable a.Type]
     (x : BName.{v, w} B) :
@@ -229,11 +241,11 @@ namespace CompletionMap
 
 variable [CompleteBooleanAlgebra B] {P : Type u'} [Preorder P]
 
-/-- **A distributive forcing decides short ground sequences densely.** Let `e` be a completion
-map of a `<κ`-distributive preorder `P`, which need not be separative. If a condition `p` forces
-each of fewer than `κ` names `x i` into the ground set `y i`, then every strengthening `r` of `p`
-has a further strengthening `s` deciding all of them: for some ground sequence `f`, `s` forces
-`x i = (y i).Func (f i)` for every `i`. -/
+/-- *A distributive forcing decides short ground sequences densely.* Let {lean}`e` be a completion
+map of a $`<\kappa`-distributive preorder {lean}`P`, which need not be separative. If a condition
+{lean}`p` forces each of fewer than {lean}`κ` names $`x(i)` into the ground set $`y(i)`, then every
+strengthening {lean}`r` of {lean}`p` has a further strengthening $`s` deciding all of them: for some
+ground sequence $`f`, $`s` forces $`x(i) = \operatorname{Func}(y(i), f(i))` for every $`i`. -/
 theorem exists_le_forall_le_eqVal_toBName (e : CompletionMap P B) {κ : Cardinal.{u}}
     (hP : IsLtDistributive κ P) {ι : Type u} (hι : #ι < κ) (x : ι → BName.{v, w} B)
     (y : ι → PSet.{w}) {p r : P} (hp : ∀ i, e p ≤ memVal (x i) (y i).toBName) (hr : r ≤ p) :

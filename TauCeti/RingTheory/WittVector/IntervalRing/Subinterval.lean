@@ -7,59 +7,68 @@ module
 
 public import TauCeti.RingTheory.WittVector.IntervalRing.Presentation
 public import TauCeti.Topology.MetricSpace.Ultra.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval rings of subintervals
 
-Let `B^{[ρ₁, ρ₂]}` be the interval ring of the Fargues–Fontaine curve
-(`TauCeti.WittVector.IntervalRing`): the completion of `𝕎 O[1/(p [ϖ])]` for the norm
-`λ_{[ρ₁, ρ₂]} = max(λ_{ρ₁}, λ_{ρ₂})`, in the normalisation `λ_ρ(p) = ρ`, `λ_ρ([x]) = v(x)` of the
-Gauss valuations. This file compares interval rings of nested intervals.
+Let $`B^{[\rho_1, \rho_2]}` be the interval ring of the Fargues–Fontaine curve
+({name}`TauCeti.WittVector.IntervalRing`): the completion of $`\mathbb{W} O[1/(p [\varpi])]` for the
+norm $`\lambda_{[\rho_1, \rho_2]} = \max(\lambda_{\rho_1}, \lambda_{\rho_2})`, in the normalisation
+$`\lambda_\rho(p) = \rho`, $`\lambda_\rho([x]) = v(x)` of the Gauss valuations. This file compares
+interval rings of nested intervals.
 
-On `𝕎 O[1/(p [ϖ])]` every term `v(xₙ) ρ^(n - m)` of `λ_ρ(x / pᵐ)` is monotone in `ρ`, so the Gauss
-valuation at a radius inside `[ρ₁, ρ₂]` is at most `λ_{[ρ₁, ρ₂]}` (the Hadamard three circles
-inequality, Kedlaya's Lemma 4.4). Hence for `[ρ₁', ρ₂'] ⊆ [ρ₁, ρ₂]` the identity of
-`𝕎 O[1/(p [ϖ])]` extends to the restriction map `B^{[ρ₁, ρ₂]} → B^{[ρ₁', ρ₂']}` of Kedlaya's
+On $`\mathbb{W} O[1/(p [\varpi])]` every term $`v(x_n) \rho^{n - m}` of $`\lambda_\rho(x / p^m)` is
+monotone in $`\rho`, so the Gauss valuation at a radius inside $`[\rho_1, \rho_2]` is at most
+$`\lambda_{[\rho_1, \rho_2]}` (the Hadamard three circles inequality, Kedlaya's Lemma 4.4). Hence
+for $`[\rho_1', \rho_2'] \subseteq [\rho_1, \rho_2]` the identity of $`\mathbb{W} O[1/(p [\varpi])]`
+extends to the restriction map $`B^{[\rho_1, \rho_2]} \to B^{[\rho_1', \rho_2']}` of Kedlaya's
 Corollary 4.6.
 
-The main result presents the interval ring of a smaller left endpoint `ρ₁ ≤ ρ₁' ≤ ρ₂` as a
-quotient of a ring of restricted power series over the larger one: the evaluation
+The main result presents the interval ring of a smaller left endpoint
+$`\rho_1 \le \rho_1' \le \rho_2` as a quotient of a ring of restricted power series over the larger
+one: the evaluation
 
-```text
+```
 B^{[ρ₁, ρ₂]}{T/c, U/ρ₁'⁻¹} → B^{[ρ₁', ρ₂]}{T/c},    T ↦ T,  U ↦ p⁻¹,
 ```
 
 is surjective. This is the form taken here by the first isomorphism of Kedlaya's Lemma 4.9, which
-fixes the left endpoint of the interval. Kedlaya normalises the Gauss norms so that `p` has a
-fixed norm and evaluates at a Teichmüller representative `[z]`; here the Teichmüller
-representatives have norms independent of the radius, and the variable is sent to `p⁻¹`, of norm
-`ρ₁'⁻¹` on `B^{[ρ₁', ρ₂]}`. The evaluation is already surjective on the series with coefficients
-in the radius ring `A^{ρ₂}` (`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`),
-since restricting to the subinterval is compatible with the coefficient maps from `A^{ρ₂}`.
+fixes the left endpoint of the interval. Kedlaya normalises the Gauss norms so that $`p` has a fixed
+norm and evaluates at a Teichmüller representative $`[z]`; here the Teichmüller representatives have
+norms independent of the radius, and the variable is sent to $`p^{-1}`, of norm $`{\rho_1'}^{-1}` on
+$`B^{[\rho_1', \rho_2]}`. The evaluation is already surjective on the series with coefficients in
+the radius ring $`A^{\rho_2}`
+({name}`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`), since restricting to
+the subinterval is compatible with the coefficient maps from $`A^{\rho_2}`.
 
 ## Main definitions
 
-* `TauCeti.WittVector.intervalRingRestrict`: the restriction `B^{[ρ₁, ρ₂]} → B^{[ρ₁', ρ₂']}` to a
-  subinterval.
-* `TauCeti.WittVector.intervalRingRestrictedEval`: the evaluation
-  `B^{[ρ₁, ρ₂]}{T/c, U/ρ₁'⁻¹} → B^{[ρ₁', ρ₂]}{T/c}`, `U ↦ p⁻¹`.
+* {forward}`TauCeti.WittVector.intervalRingRestrict`: the restriction
+  $`B^{[\rho_1, \rho_2]} \to B^{[\rho_1', \rho_2']}` to a subinterval.
+* {forward}`TauCeti.WittVector.intervalRingRestrictedEval`: the evaluation
+  $`B^{[\rho_1, \rho_2]}\{T/c, U/{\rho_1'}^{-1}\} \to B^{[\rho_1', \rho_2]}\{T/c\}`,
+  $`U \mapsto p^{-1}`.
 
 ## Main results
 
-* `TauCeti.WittVector.gaussValuationAway_le_max`: the Hadamard three circles inequality on
-  `𝕎 O[1/(p [ϖ])]`.
-* `TauCeti.WittVector.norm_intervalRingRestrict_le`: restriction to a subinterval does not
+* {forward}`TauCeti.WittVector.gaussValuationAway_le_max`: the Hadamard three circles inequality on
+  $`\mathbb{W} O[1/(p [\varpi])]`.
+* {forward}`TauCeti.WittVector.norm_intervalRingRestrict_le`: restriction to a subinterval does not
   increase the norm.
-* `TauCeti.WittVector.intervalRingRestrict_self` and
-  `TauCeti.WittVector.intervalRingRestrict_intervalRingRestrict`: restriction is functorial.
-* `TauCeti.WittVector.intervalRingRestrict_toIntervalRing`: restriction to a subinterval is
+* {forward}`TauCeti.WittVector.intervalRingRestrict_self` and
+  {forward}`TauCeti.WittVector.intervalRingRestrict_intervalRingRestrict`: restriction is
+  functorial.
+* {forward}`TauCeti.WittVector.intervalRingRestrict_toIntervalRing`: restriction to a subinterval is
   compatible with the coefficient maps from the radius ring.
-* `TauCeti.WittVector.intervalRingRestrictedEval_surjective`: the evaluation at `p⁻¹` is
-  surjective.
+* {forward}`TauCeti.WittVector.intervalRingRestrictedEval_surjective`: the evaluation at $`p^{-1}`
+  is surjective.
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
   2544–2567; arXiv:1410.5160v3, Lemma 4.4, Corollaries 4.5 and 4.6 and Lemma 4.9.
 -/
 
@@ -84,9 +93,11 @@ section Away
 variable {B : Type*} [CommRing B] [Algebra (_root_.WittVector p O) B]
   [IsLocalization.Away ((p : _root_.WittVector p O) * teichmuller p ϖ) B]
 
-/-- **The Hadamard three circles inequality on `𝕎 O[1/(p [ϖ])]`.** For radii
-`ρ₁ ≤ ρ ≤ ρ₂`, the Gauss valuation `λ_ρ` is bounded by the larger of `λ_{ρ₁}` and `λ_{ρ₂}`, so
-the interval norm of an interval dominates every Gauss valuation at a radius inside it. -/
+/-- *The Hadamard three circles inequality on $`\mathbb{W} O[1/(p [\varpi])]`.* For radii
+$`\rho_1 \le \rho \le \rho_2`, the Gauss valuation $`\lambda_\rho` is bounded by the larger of
+$`\lambda_{\rho_1}` and $`\lambda_{\rho_2}`, so the interval norm of an interval dominates every
+Gauss valuation at a radius inside it.
+-/
 theorem gaussValuationAway_le_max (hv : v.Integers O) (hϖ : ϖ ≠ 0) {ρ ρ₁ ρ₂ : ℝ≥0}
     (hρ : ρ ∈ Set.Ioo 0 1) (hρ₁ : ρ₁ ∈ Set.Ioo 0 1) (hρ₂ : ρ₂ ∈ Set.Ioo 0 1) (h₁ : ρ₁ ≤ ρ)
     (h₂ : ρ ≤ ρ₂) (x : B) :
@@ -109,14 +120,15 @@ variable (hv : v.Integers O) (hϖ : ϖ ≠ 0) (hϖ' : v (algebraMap O K ϖ) < 1)
   (hρ₂' : ρ₂' ∈ Set.Ioo 0 1)
 
 variable (p) in
-/-- The canonical isomorphism between `𝕎 O[1/(p [ϖ])]` normed by two interval norms. -/
+/-- The canonical isomorphism between $`\mathbb{W} O[1/(p [\varpi])]` normed by two interval norms.
+-/
 private noncomputable def intervalLocalizationEquiv :
     IntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂ ≃ₐ[𝕎 O] IntervalLocalization p hv hϖ hϖ' hρ₁' hρ₂' :=
   IsLocalization.algEquiv (Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)) _ _
 
 variable {hρ₁ hρ₂ hρ₁' hρ₂'} in
-/-- For a subinterval `[ρ₁', ρ₂'] ⊆ [ρ₁, ρ₂]`, the interval norm of the subinterval is at most
-that of the interval. -/
+/-- For a subinterval $`[\rho_1', \rho_2'] \subseteq [\rho_1, \rho_2]`, the interval norm of the
+subinterval is at most that of the interval. -/
 private theorem norm_intervalLocalizationEquiv_le (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂')
     (h₂ : ρ₂' ≤ ρ₂) (x : IntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂) :
     ‖intervalLocalizationEquiv p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' hρ₂' x‖ ≤ ‖x‖ := by
@@ -135,10 +147,11 @@ private theorem continuous_intervalLocalizationEquiv (h₁ : ρ₁ ≤ ρ₁') (
     fun x ↦ by simpa using norm_intervalLocalizationEquiv_le hv hϖ hϖ' h₁ h₁₂ h₂ x
 
 variable (p) in
-/-- **Restriction to a subinterval** (Kedlaya, Corollary 4.6). For a subinterval
-`[ρ₁', ρ₂'] ⊆ [ρ₁, ρ₂]`, the identity of `𝕎 O[1/(p [ϖ])]` does not increase the interval norm,
-by the Hadamard three circles inequality, so it extends to a `𝕎 O`-algebra homomorphism
-`B^{[ρ₁, ρ₂]} → B^{[ρ₁', ρ₂']}` of the completions. -/
+/-- *Restriction to a subinterval* (Kedlaya, Corollary 4.6). For a subinterval
+$`[\rho_1', \rho_2'] \subseteq [\rho_1, \rho_2]`, the identity of $`\mathbb{W} O[1/(p [\varpi])]`
+does not increase the interval norm, by the Hadamard three circles inequality, so it extends to a
+$`\mathbb{W} O`-algebra homomorphism $`B^{[\rho_1, \rho_2]} \to B^{[\rho_1', \rho_2']}` of the
+completions. -/
 noncomputable def intervalRingRestrict (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂') (h₂ : ρ₂' ≤ ρ₂) :
     IntervalRing p hv hϖ hϖ' hρ₁ hρ₂ →ₐ[𝕎 O] IntervalRing p hv hϖ hϖ' hρ₁' hρ₂' where
   toRingHom := Completion.mapRingHom _ (continuous_intervalLocalizationEquiv hv hϖ hϖ' h₁ h₁₂ h₂)
@@ -149,16 +162,16 @@ noncomputable def intervalRingRestrict (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ�
 
 variable {hv hϖ hϖ' hρ₁ hρ₂ hρ₁' hρ₂'}
 
-/-- Restriction to a subinterval is the extension of the identity of `𝕎 O[1/(p [ϖ])]` to the
-completions. -/
+/-- Restriction to a subinterval is the extension of the identity of $`\mathbb{W} O[1/(p [\varpi])]`
+to the completions. -/
 private theorem coe_intervalRingRestrict (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂') (h₂ : ρ₂' ≤ ρ₂) :
     ⇑(intervalRingRestrict p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' hρ₂' h₁ h₁₂ h₂) =
       Completion.mapRingHom (intervalLocalizationEquiv p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' hρ₂').toRingHom
         (continuous_intervalLocalizationEquiv hv hϖ hϖ' h₁ h₁₂ h₂) :=
   rfl
 
-/-- Restriction to a subinterval is the identity on fractions `x / s` with `x ∈ 𝕎 O` and `s` a
-power of `p [ϖ]`. -/
+/-- Restriction to a subinterval is the identity on fractions $`x / s` with $`x \in \mathbb{W} O`
+and {lean}`s` a power of $`p [\varpi]`. -/
 @[simp]
 theorem intervalRingRestrict_coe_mk' (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂') (h₂ : ρ₂' ≤ ρ₂)
     (x : 𝕎 O) (s : Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)) :
@@ -169,7 +182,7 @@ theorem intervalRingRestrict_coe_mk' (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁'
   rw [coe_intervalRingRestrict, Completion.mapRingHom_coe]
   simp [intervalLocalizationEquiv]
 
-/-- Restriction to a subinterval on `𝕎 O[1/(p [ϖ])]`. -/
+/-- Restriction to a subinterval on $`\mathbb{W} O[1/(p [\varpi])]`. -/
 private theorem intervalRingRestrict_coe (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂') (h₂ : ρ₂' ≤ ρ₂)
     (x : IntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂) :
     intervalRingRestrict p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' hρ₂' h₁ h₁₂ h₂ x =
@@ -183,7 +196,7 @@ theorem continuous_intervalRingRestrict (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ�
   rw [coe_intervalRingRestrict, Completion.coe_mapRingHom]
   exact Completion.continuous_map
 
-/-- **Restriction to a subinterval does not increase the interval norm.** -/
+/-- *Restriction to a subinterval does not increase the interval norm.* -/
 theorem norm_intervalRingRestrict_le (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂') (h₂ : ρ₂' ≤ ρ₂)
     (x : IntervalRing p hv hϖ hϖ' hρ₁ hρ₂) :
     ‖intervalRingRestrict p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' hρ₂' h₁ h₁₂ h₂ x‖ ≤ ‖x‖ := by
@@ -273,17 +286,19 @@ variable (hv : v.Integers O) (hϖ : ϖ ≠ 0) (hϖ' : v (algebraMap O K ϖ) < 1)
 variable {k : ℕ} (c : Fin k → ℝ) [∀ i, Fact (0 < c i)]
 
 variable (p) in
-/-- **Evaluation at `p⁻¹` onto a smaller left endpoint.** For `ρ₁ ≤ ρ₁' ≤ ρ₂`, the ring
-homomorphism
+/-- *Evaluation at $`p^{-1}` onto a smaller left endpoint.* For $`\rho_1 \le \rho_1' \le \rho_2`,
+the ring homomorphism
 
-```text
+```
 B^{[ρ₁, ρ₂]}{T/c, U/ρ₁'⁻¹} → B^{[ρ₁', ρ₂]}{T/c},    T ↦ T,  U ↦ p⁻¹,
 ```
 
-restricting the coefficients to the subinterval. Here `U = X 0` and `T i = X i.succ`, and `U` has
-radius `ρ₁'⁻¹`, the norm of `p⁻¹` in `B^{[ρ₁', ρ₂]}`. It is surjective
-(`TauCeti.WittVector.intervalRingRestrictedEval_surjective`): this is the form of Kedlaya's
-Lemma 4.9 that moves the left endpoint of an interval in the normalisation `λ_ρ(p) = ρ`. -/
+restricting the coefficients to the subinterval. Here $`U = X(0)` and
+$`T_i = X(\operatorname{succ}(i))`, and $`U` has radius {lean}`ρ₁'⁻¹`, the norm of $`p^{-1}` in
+$`B^{[\rho_1', \rho_2]}`. It is surjective
+({forward}`TauCeti.WittVector.intervalRingRestrictedEval_surjective`): this is the form of Kedlaya's
+Lemma 4.9 that moves the left endpoint of an interval in the normalisation
+$`\lambda_\rho(p) = \rho`. -/
 noncomputable def intervalRingRestrictedEval (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂) :
     IsRestricted.subring (R := IntervalRing p hv hϖ hϖ' hρ₁ hρ₂)
         (Fin.cons (ρ₁' : ℝ)⁻¹ c : Fin (k + 1) → ℝ) →+*
@@ -310,7 +325,7 @@ theorem intervalRingRestrictedEval_algebraMap (h₁ : ρ₁ ≤ ρ₁') (h₁₂
       algebraMap _ _ (intervalRingRestrict p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' hρ₂ h₁ h₁₂ le_rfl b) :=
   restrictedEval₂_algebraMap _ _ _ _ b
 
-/-- The presentation sends the variable `U = X 0` to `p⁻¹`. -/
+/-- The presentation sends the variable $`U = X(0)` to $`p^{-1}`. -/
 @[simp]
 theorem intervalRingRestrictedEval_X_zero (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂) :
     intervalRingRestrictedEval p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' c h₁ h₁₂
@@ -318,7 +333,7 @@ theorem intervalRingRestrictedEval_X_zero (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : �
       algebraMap _ _ (Ring.inverse (p : IntervalRing p hv hϖ hϖ' hρ₁' hρ₂)) :=
   restrictedEval₂_X _ _ _ _ 0
 
-/-- The presentation sends each variable `T i = X i.succ` to `X i`. -/
+/-- The presentation sends each variable $`T_i = X(\operatorname{succ}(i))` to $`X(i)`. -/
 @[simp]
 theorem intervalRingRestrictedEval_X_succ (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂) (i : Fin k) :
     intervalRingRestrictedEval p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' c h₁ h₁₂
@@ -340,15 +355,17 @@ theorem continuous_intervalRingRestrictedEval (h₁ : ρ₁ ≤ ρ₁') (h₁₂
     Continuous (intervalRingRestrictedEval p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' c h₁ h₁₂) :=
   continuous_restrictedEval₂ _ _ _ _
 
-/-- **Kedlaya's Lemma 4.9, moving the left endpoint.** For `ρ₁ ≤ ρ₁' ≤ ρ₂`, the evaluation
+/-- *Kedlaya's Lemma 4.9, moving the left endpoint.* For $`\rho_1 \le \rho_1' \le \rho_2`, the
+evaluation
 
-```text
+```
 B^{[ρ₁, ρ₂]}{T/c, U/ρ₁'⁻¹} → B^{[ρ₁', ρ₂]}{T/c},    T ↦ T,  U ↦ p⁻¹,
 ```
 
-is surjective, so `B^{[ρ₁', ρ₂]}{T/c}` is a quotient of a ring of restricted power series over
-`B^{[ρ₁, ρ₂]}` with one more variable. It is already surjective on the series with coefficients in
-the radius ring `A^{ρ₂}` (`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`). -/
+is surjective, so $`B^{[\rho_1', \rho_2]}\{T/c\}` is a quotient of a ring of restricted power series
+over $`B^{[\rho_1, \rho_2]}` with one more variable. It is already surjective on the series with
+coefficients in the radius ring $`A^{\rho_2}`
+({name}`TauCeti.WittVector.RadiusRing.restrictedEvalIntervalRing_surjective`). -/
 theorem intervalRingRestrictedEval_surjective (h₁ : ρ₁ ≤ ρ₁') (h₁₂ : ρ₁' ≤ ρ₂) :
     Function.Surjective (intervalRingRestrictedEval p hv hϖ hϖ' hρ₁ hρ₂ hρ₁' c h₁ h₁₂) := by
   have : ∀ j, Fact (0 < (Fin.cons (ρ₁' : ℝ)⁻¹ c : Fin (k + 1) → ℝ) j) :=

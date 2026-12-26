@@ -12,28 +12,37 @@ public import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.Valuation.Integers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Valuation bounds on polynomial coefficients via Lagrange interpolation
 
-Over a field `K` equipped with a valuation `v : Valuation K Γ₀`, if `s : Finset ι` is a finite set
-of integral nodes (`v (x i) ≤ 1`) whose pairwise differences are units (`v (x i - x j) = 1` for
-`i ≠ j`), then every Lagrange basis polynomial `Lagrange.basis s x i` has integral coefficients
-(`Valuation.coeff_lagrangeBasis_le_one`), and consequently any polynomial `P : Polynomial K` of
-degree strictly less than `s.card` satisfies `v (P.coeff n) ≤ C` whenever `v (P.eval (x i)) ≤ C`
-for all `i ∈ s` (`Valuation.coeff_le_of_eval_le`).
+Over a field $`K` equipped with a valuation $`v`, a {name}`Valuation` on $`K` with values in
+$`\Gamma_0`, if $`s`, a {name}`Finset` of $`\iota` is a finite set of integral nodes
+($`v(x(i)) \le 1`) whose pairwise differences are units ($`v(x(i) - x(j)) = 1` for $`i \ne j`), then
+every Lagrange basis polynomial {name}`Lagrange.basis` of $`s`, $`x`, $`i` has integral coefficients
+({forward}`Valuation.coeff_lagrangeBasis_le_one`), and consequently any polynomial $`P`, a
+{name}`Polynomial` over $`K` of degree strictly less than {name}`Finset.card` of $`s` satisfies
+$`v(\operatorname{coeff}(P, n)) \le C` whenever $`v(\operatorname{eval}(x(i), P)) \le C` for all
+$`i \in s` ({forward}`Valuation.coeff_le_of_eval_le`).
 
 For ultrametric normed fields, the corresponding norm bound is the special case of
-`Polynomial.norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le` with all multiplicities `1` and
-separation radius `1`.
+{name (scope := "TauCeti.Analysis.Polynomial.HermiteInterpolation")}`Polynomial.norm_coeff_le_of_norm_eval_hasseDeriv_mul_pow_le`
+with all multiplicities $`1` and separation radius $`1`.
 
 ## Provenance
 
-Adapted and generalized from `New.norm_coeff_le_one_of_norm_eval_le_one` in `grh-lean`
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-file `grh/src/Lib/CM/Integrality/IntegralSections.lean`), generalized from `ℕ → ℂ_[p]` with
-bound `1` to arbitrary valuations `Valuation K Γ₀`, arbitrary finite node sets `s : Finset ι` with
-`P.degree < s.card`, and arbitrary upper bounds `C`.
+Adapted and generalized from
+[New.norm\_coeff\_le\_one\_of\_norm\_eval\_le\_one][grh-lemma] in grh-lean
+(commit [72fead1][grh-commit], file grh/src/Lib/CM/Integrality/IntegralSections.lean),
+generalized from $`\mathbb{N} \to \mathbb{C}_p` with bound $`1` to arbitrary valuations
+$`\operatorname{Valuation}(K, \Gamma_0)`, arbitrary finite node sets $`s`, a {name}`Finset` of
+$`\iota` with $`\deg P < \#s`, and arbitrary upper bounds $`C`.
+
+[grh-lemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/IntegralSections.lean#L49
+[grh-commit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -44,9 +53,9 @@ namespace Valuation
 
 variable {K Γ₀ ι : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀]
 
-/-- **Integrality of the Lagrange basis**: if the nodes `x j` (`j ∈ s`) are `v`-integral and their
-pairwise differences are `v`-units, then every coefficient of the Lagrange basis polynomial
-`Lagrange.basis s x i` (for `i ∈ s`) is `v`-integral. -/
+/-- *Integrality of the Lagrange basis*: if the nodes $`x(j)` ($`j \in s`) are {lean}`v`-integral
+and their pairwise differences are {lean}`v`-units, then every coefficient of the Lagrange basis
+polynomial {lean}`Lagrange.basis s x i` (for $`i \in s`) is {lean}`v`-integral. -/
 theorem coeff_lagrangeBasis_le_one [DecidableEq ι] (v : Valuation K Γ₀) {s : Finset ι}
     {x : ι → K} (hx : ∀ i ∈ s, v (x i) ≤ 1)
     (hsub : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → v (x i - x j) = 1) {i : ι} (hi : i ∈ s) (n : ℕ) :
@@ -67,9 +76,10 @@ theorem coeff_lagrangeBasis_le_one [DecidableEq ι] (v : Valuation K Γ₀) {s :
   rw [← hc]
   exact (v.mem_integer_iff _).mp c.property
 
-/-- **Lagrange interpolation valuation bound**: if `s` is a finite set of `v`-integral nodes whose
-pairwise differences are `v`-units, and `P` has degree `< s.card` with `v (P.eval (x i)) ≤ C` for
-every `i ∈ s`, then `v (P.coeff n) ≤ C` for every `n`. -/
+/-- *Lagrange interpolation valuation bound*: if {lean}`s` is a finite set of {lean}`v`-integral
+nodes whose pairwise differences are {lean}`v`-units, and {lean}`P` has degree less than
+{lean}`s.card` with $`v(\operatorname{eval}(x(i), P)) \le C` for every $`i \in s`, then
+{lean}`v (P.coeff n) ≤ C` for every {lean}`n`. -/
 theorem coeff_le_of_eval_le (v : Valuation K Γ₀) {s : Finset ι} {x : ι → K}
     (hx : ∀ i ∈ s, v (x i) ≤ 1) (hsub : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → v (x i - x j) = 1)
     {P : Polynomial K} (hdeg : P.degree < s.card) {C : Γ₀}

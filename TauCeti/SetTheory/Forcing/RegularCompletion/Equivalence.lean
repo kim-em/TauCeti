@@ -9,78 +9,83 @@ public import Mathlib.Order.Antisymmetrization
 public import Mathlib.Order.Atoms
 public import TauCeti.SetTheory.Forcing.RegularCompletion
 public import TauCeti.SetTheory.Forcing.SeparativeQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forcing equivalence
 
-Two preorders of forcing conditions are *forcing equivalent* when their regular-open completions
+Two preorders of forcing conditions are _forcing equivalent_ when their regular-open completions
 are isomorphic. This holds as soon as both preorders have completion maps into one Boolean algebra,
 complete or not.
 
-Completion maps are stable under precomposition with a *dense map*: a monotone map `f : P → Q`
-whose range is dense (every condition of `Q` is strengthened by some `f p`) and which reflects
-compatibility (if `f p` and `f p'` are compatible, so are `p` and `p'`). They are also stable
+Completion maps are stable under precomposition with a _dense map_: a monotone map $`f : P \to Q`
+whose range is dense (every condition of $`Q` is strengthened by some $`f(p)`) and which reflects
+compatibility (if $`f(p)` and $`f(p')` are compatible, so are $`p` and $`p'`). They are also stable
 under postcomposition with an order isomorphism of Boolean algebras. Consequently a dense map
 induces a forcing equivalence, and so do the following constructions:
 
 * an order isomorphism;
 * passing to the antisymmetrization of a preorder;
 * passing to the separative quotient of a preorder;
-* adjoining a weakest condition to a nonempty preorder, `P ↦ WithTop P`;
-* passing from `P` to the nonzero elements of a Boolean algebra into which `P` has a completion
-  map, in particular to the nonzero elements of `RO(P)`: forcing with `P` is forcing
-  with these nonzero elements, ordered as in the Boolean algebra.
+* adjoining a weakest condition to a nonempty preorder, $`P \mapsto \operatorname{WithTop}(P)`;
+* passing from $`P` to the nonzero elements of a Boolean algebra into which $`P` has a completion
+  map, in particular to the nonzero elements of $`\operatorname{RO}(P)`: forcing with $`P` is
+  forcing with these nonzero elements, ordered as in the Boolean algebra.
 
 The nonzero elements of a Boolean algebra form a separative partial order, so a completion map
-`e : P → B` factors through the separative quotient of `P` as an order embedding into the nonzero
-elements of `B` with dense range. For `B = RO(P)`, this embeds the separative quotient densely into
-the positive cone of the completion.
+$`e : P \to B` factors through the separative quotient of $`P` as an order embedding into the
+nonzero elements of $`B` with dense range. For $`B = \operatorname{RO}(P)`, this embeds the
+separative quotient densely into the positive cone of the completion.
 
 An order isomorphism of preorders extends uniquely to an order isomorphism of their completions
 compatible with given completion maps into complete Boolean algebras. In particular every
 automorphism of a preorder extends to an automorphism of its completion.
 
 Finally, a preorder is forcing equivalent to the one-condition order, whose completion is the
-two-element algebra `Prop`, exactly when it is nonempty and any two of its conditions are
+two-element algebra {lean}`Prop`, exactly when it is nonempty and any two of its conditions are
 compatible.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CompletionMap.comp`: precomposition of a completion map with a dense map.
-* `TauCeti.Forcing.CompletionMap.compOrderIso`: precomposition of a completion map with an order
+* {forward}`TauCeti.Forcing.CompletionMap.comp`: precomposition of a completion map with a dense
+  map.
+* {forward}`TauCeti.Forcing.CompletionMap.compOrderIso`: precomposition of a completion map with an
+  order isomorphism.
+* {forward}`TauCeti.Forcing.CompletionMap.trans`: postcomposition of a completion map with an order
   isomorphism.
-* `TauCeti.Forcing.CompletionMap.trans`: postcomposition of a completion map with an order
-  isomorphism.
-* `TauCeti.Forcing.CompletionMap.subtypeNeBot`: the inclusion of the nonzero elements of a Boolean
-  algebra is a completion map.
-* `TauCeti.Forcing.CompletionMap.toSubtypeNeBot`: a completion map as a dense map into the nonzero
-  elements of the Boolean algebra.
-* `TauCeti.Forcing.CompletionMap.toProp`: the completion map into the two-element algebra `Prop`
-  of a nonempty preorder whose conditions are pairwise compatible.
-* `TauCeti.Forcing.CompletionMap.separativeQuotientEmbedding`: the order embedding of the
-  separative quotient into the nonzero elements of `B` induced by a completion map, with dense range
-  (`TauCeti.Forcing.CompletionMap.exists_separativeQuotientEmbedding_le`).
-* `TauCeti.Forcing.CompletionMap.orderIsoOfOrderIso`,
-  `TauCeti.Forcing.CompletionMap.eq_orderIsoOfOrderIso`: the order isomorphism of completions
-  induced by an order isomorphism of preorders, and its uniqueness.
-* `TauCeti.Forcing.ForcingEquivalent`: isomorphism of regular-open completions.
-* `TauCeti.Forcing.nonempty_regularCompletion_orderIso_iff`: `RO(P)` is isomorphic to a complete
-  Boolean algebra exactly when `P` has a completion map into it.
-* `TauCeti.Forcing.forcingEquivalent_iff_nonempty_completionMap`: `P` is forcing equivalent to `Q`
-  exactly when `P` has a completion map into `RO(Q)`.
-* `TauCeti.Forcing.forcingEquivalent_of_dense`: a dense map induces a forcing equivalence.
-* `TauCeti.Forcing.forcingEquivalent_separativeQuotient`: a preorder is forcing equivalent to its
-  separative quotient.
-* `TauCeti.Forcing.forcingEquivalent_withTop_iff`: adjoining a weakest condition is a forcing
-  equivalence exactly for nonempty preorders.
-* `TauCeti.Forcing.nonempty_regularCompletion_orderIso_prop_iff`: the preorders whose completion
-  is the two-element algebra.
-* `TauCeti.Forcing.forcingEquivalent_punit_iff`: forcing equivalence to the one-condition order.
+* {forward}`TauCeti.Forcing.CompletionMap.subtypeNeBot`: the inclusion of the nonzero elements of a
+  Boolean algebra is a completion map.
+* {forward}`TauCeti.Forcing.CompletionMap.toSubtypeNeBot`: a completion map as a dense map into the
+  nonzero elements of the Boolean algebra.
+* {forward}`TauCeti.Forcing.CompletionMap.toProp`: the completion map into the two-element algebra
+  {lean}`Prop` of a nonempty preorder whose conditions are pairwise compatible.
+* {forward}`TauCeti.Forcing.CompletionMap.separativeQuotientEmbedding`: the order embedding of the
+  separative quotient into the nonzero elements of $`B` induced by a completion map, with dense
+  range ({forward}`TauCeti.Forcing.CompletionMap.exists_separativeQuotientEmbedding_le`).
+* {forward}`TauCeti.Forcing.CompletionMap.orderIsoOfOrderIso`,
+  {forward}`TauCeti.Forcing.CompletionMap.eq_orderIsoOfOrderIso`: the order isomorphism of
+  completions induced by an order isomorphism of preorders, and its uniqueness.
+* {forward}`TauCeti.Forcing.ForcingEquivalent`: isomorphism of regular-open completions.
+* {forward}`TauCeti.Forcing.nonempty_regularCompletion_orderIso_iff`: $`\operatorname{RO}(P)` is
+  isomorphic to a complete Boolean algebra exactly when $`P` has a completion map into it.
+* {forward}`TauCeti.Forcing.forcingEquivalent_iff_nonempty_completionMap`: $`P` is forcing
+  equivalent to $`Q` exactly when $`P` has a completion map into $`\operatorname{RO}(Q)`.
+* {forward}`TauCeti.Forcing.forcingEquivalent_of_dense`: a dense map induces a forcing equivalence.
+* {forward}`TauCeti.Forcing.forcingEquivalent_separativeQuotient`: a preorder is forcing equivalent
+  to its separative quotient.
+* {forward}`TauCeti.Forcing.forcingEquivalent_withTop_iff`: adjoining a weakest condition is a
+  forcing equivalence exactly for nonempty preorders.
+* {forward}`TauCeti.Forcing.nonempty_regularCompletion_orderIso_prop_iff`: the preorders whose
+  completion is the two-element algebra.
+* {forward}`TauCeti.Forcing.forcingEquivalent_punit_iff`: forcing equivalence to the one-condition
+  order.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII.
 -/
 
@@ -98,8 +103,8 @@ section BooleanAlgebra
 
 variable [BooleanAlgebra B] [BooleanAlgebra C]
 
-/-- Precomposition of a completion map `e` of `Q` with a dense map `f : P →o Q`, that is, a
-monotone map reflecting compatibility and with dense range. -/
+/-- Precomposition of a completion map {lean}`e` of {lean}`Q` with a dense map $`f : P \to o Q`,
+that is, a monotone map reflecting compatibility and with dense range. -/
 def comp (e : CompletionMap Q B) (f : P →o Q)
     (hf : ∀ p p', (∃ s, s ≤ f p ∧ s ≤ f p') → ∃ r, r ≤ p ∧ r ≤ p')
     (hd : ∀ q, ∃ p, f p ≤ q) : CompletionMap P B where
@@ -117,7 +122,8 @@ theorem coe_comp (e : CompletionMap Q B) (f : P →o Q)
     ⇑(e.comp f hf hd) = e ∘ f :=
   (rfl)
 
-/-- Precomposition of a completion map of `Q` with an order isomorphism `φ : P ≃o Q`. -/
+/-- Precomposition of a completion map of {lean}`Q` with an order isomorphism
+$`\varphi : P \simeq o Q`. -/
 def compOrderIso (e : CompletionMap Q B) (φ : P ≃o Q) : CompletionMap P B :=
   e.comp φ.toOrderHom
     (fun _ _ ⟨s, hsp, hsp'⟩ ↦ ⟨φ.symm s, φ.symm_apply_le.2 hsp, φ.symm_apply_le.2 hsp'⟩)
@@ -144,9 +150,9 @@ theorem coe_trans (e : CompletionMap P B) (φ : B ≃o C) : ⇑(e.trans φ) = φ
 
 variable (B) in
 /-- The inclusion of the nonzero elements of a Boolean algebra, ordered as in the algebra, is a
-completion map. For a complete Boolean algebra `B`, its
-`TauCeti.Forcing.CompletionMap.regularCompletionOrderIso` identifies the regular-open completion of
-the nonzero elements of `B` with `B`. -/
+completion map. For a complete Boolean algebra {lean}`B`, its
+{name}`TauCeti.Forcing.CompletionMap.regularCompletionOrderIso` identifies the regular-open
+completion of the nonzero elements of {lean}`B` with {lean}`B`. -/
 def subtypeNeBot : CompletionMap {b : B // b ≠ ⊥} B where
   toFun := Subtype.val
   monotone' _ _ h := h
@@ -158,10 +164,10 @@ def subtypeNeBot : CompletionMap {b : B // b ≠ ⊥} B where
 theorem coe_subtypeNeBot : ⇑(subtypeNeBot B) = Subtype.val :=
   (rfl)
 
-/-- A completion map `e : P → B`, viewed as a map into the nonzero elements of `B`. It is a dense
-map: monotone, reflecting compatibility
-(`TauCeti.Forcing.CompletionMap.exists_le_le_of_toSubtypeNeBot`) and with dense range
-(`TauCeti.Forcing.CompletionMap.exists_toSubtypeNeBot_le`). -/
+/-- A completion map $`e : P \to B`, viewed as a map into the nonzero elements of {lean}`B`. It is a
+dense map: monotone, reflecting compatibility
+({forward}`TauCeti.Forcing.CompletionMap.exists_le_le_of_toSubtypeNeBot`) and with dense range
+({forward}`TauCeti.Forcing.CompletionMap.exists_toSubtypeNeBot_le`). -/
 def toSubtypeNeBot (e : CompletionMap P B) : P →o {b : B // b ≠ ⊥} where
   toFun p := ⟨e p, e.ne_bot p⟩
   monotone' _ _ h := OrderHomClass.mono e h
@@ -175,36 +181,36 @@ theorem toSubtypeNeBot_le_toSubtypeNeBot_iff (e : CompletionMap P B) {p q : P} :
     e.toSubtypeNeBot p ≤ e.toSubtypeNeBot q ↔ e p ≤ e q :=
   Subtype.coe_le_coe
 
-/-- Conditions whose images in the nonzero elements of `B` are compatible are compatible. -/
+/-- Conditions whose images in the nonzero elements of {lean}`B` are compatible are compatible. -/
 theorem exists_le_le_of_toSubtypeNeBot (e : CompletionMap P B) {p p' : P}
     (h : ∃ s, s ≤ e.toSubtypeNeBot p ∧ s ≤ e.toSubtypeNeBot p') : ∃ r, r ≤ p ∧ r ≤ p' :=
   let ⟨s, hsp, hsp'⟩ := h
   e.inf_ne_bot_iff.1 (ne_bot_of_le_ne_bot s.property (le_inf hsp hsp'))
 
-/-- Every nonzero element of `B` lies above the image of a condition. -/
+/-- Every nonzero element of {lean}`B` lies above the image of a condition. -/
 theorem exists_toSubtypeNeBot_le (e : CompletionMap P B) (b : {b : B // b ≠ ⊥}) :
     ∃ p, e.toSubtypeNeBot p ≤ b :=
   e.exists_le b.property
 
-/-- The range of `TauCeti.Forcing.CompletionMap.toSubtypeNeBot` is dense. -/
+/-- The range of {name}`TauCeti.Forcing.CompletionMap.toSubtypeNeBot` is dense. -/
 theorem isCoinitial_range_toSubtypeNeBot (e : CompletionMap P B) :
     IsCoinitial (Set.range e.toSubtypeNeBot) := fun b ↦
   let ⟨p, hp⟩ := e.exists_toSubtypeNeBot_le b
   ⟨_, Set.mem_range_self p, hp⟩
 
-/-- The local range condition: every nonzero element below the image of `p` lies above the image
-of a strengthening of `p`. -/
+/-- The local range condition: every nonzero element below the image of {lean}`p` lies above the
+image of a strengthening of {lean}`p`. -/
 theorem exists_le_toSubtypeNeBot_le (e : CompletionMap P B) (p : P) (b : {b : B // b ≠ ⊥})
     (hb : b ≤ e.toSubtypeNeBot p) : ∃ r ≤ p, e.toSubtypeNeBot r ≤ b :=
   e.exists_le_apply_le_of_inf_ne_bot <| by
     rw [← coe_toSubtypeNeBot, inf_eq_right.2 (Subtype.coe_le_coe.2 hb)]
     exact b.property
 
-/-- A completion map `e : P → B` factors through the separative quotient of `P` as an order
-embedding into the nonzero elements of `B`; its range is dense
-(`TauCeti.Forcing.CompletionMap.exists_separativeQuotientEmbedding_le`). For the canonical map
-into `RO(P)`, this is the dense embedding of the separative quotient into the positive cone of the
-completion. -/
+/-- A completion map $`e : P \to B` factors through the separative quotient of {lean}`P` as an order
+embedding into the nonzero elements of {lean}`B`; its range is dense
+({forward}`TauCeti.Forcing.CompletionMap.exists_separativeQuotientEmbedding_le`). For the canonical
+map into $`\operatorname{RO}(P)`, this is the dense embedding of the separative quotient into the
+positive cone of the completion. -/
 def separativeQuotientEmbedding (e : CompletionMap P B) :
     SeparativeQuotient P ↪o {b : B // b ≠ ⊥} :=
   SeparativeQuotient.lift e.toSubtypeNeBot (fun _ _ ↦ e.exists_le_le_of_toSubtypeNeBot)
@@ -217,7 +223,8 @@ theorem coe_separativeQuotientEmbedding_mk (e : CompletionMap P B) (p : P) :
     (e.separativeQuotientEmbedding (SeparativeQuotient.mk p) : B) = e p :=
   congrArg Subtype.val (SeparativeQuotient.lift_mk _ _ _ _ p)
 
-/-- The embedding of the separative quotient into the nonzero elements of `B` has dense range. -/
+/-- The embedding of the separative quotient into the nonzero elements of {lean}`B` has dense range.
+-/
 theorem exists_separativeQuotientEmbedding_le (e : CompletionMap P B) {b : B} (hb : b ≠ ⊥) :
     ∃ a, (e.separativeQuotientEmbedding a : B) ≤ b :=
   let ⟨p, hp⟩ := e.exists_le hb
@@ -231,15 +238,16 @@ variable {R : Type*} {E : Type*} [Preorder R] [CompleteBooleanAlgebra B] [Comple
   [CompleteBooleanAlgebra E]
 
 /-- The order isomorphism of completions induced by an order isomorphism of conditions: for
-completion maps `e : P → B` and `f : Q → C` into complete Boolean algebras, an order isomorphism
-`π : P ≃o Q` extends to the unique order isomorphism `B ≃o C` sending `e p` to `f (π p)`
-(`TauCeti.Forcing.CompletionMap.eq_orderIsoOfOrderIso`). For an automorphism of `P`, this is the
-automorphism of its completion through which it acts on Boolean-valued names. Being an order
-isomorphism, it preserves arbitrary suprema and infima and the Boolean operations. -/
+completion maps $`e : P \to B` and $`f : Q \to C` into complete Boolean algebras, an order
+isomorphism $`\pi : P \simeq o Q` extends to the unique order isomorphism $`B \simeq o C` sending
+$`e(p)` to $`f(\pi(p))` ({forward}`TauCeti.Forcing.CompletionMap.eq_orderIsoOfOrderIso`). For an
+automorphism of {lean}`P`, this is the automorphism of its completion through which it acts on
+Boolean-valued names. Being an order isomorphism, it preserves arbitrary suprema and infima and the
+Boolean operations. -/
 def orderIsoOfOrderIso (e : CompletionMap P B) (f : CompletionMap Q C) (π : P ≃o Q) : B ≃o C :=
   e.regularCompletionOrderIso.symm.trans (f.compOrderIso π).regularCompletionOrderIso
 
-/-- The induced isomorphism sends the image of `p` to the image of `π p`. -/
+/-- The induced isomorphism sends the image of {lean}`p` to the image of {lean}`π p`. -/
 @[simp]
 theorem orderIsoOfOrderIso_apply (e : CompletionMap P B) (f : CompletionMap Q C) (π : P ≃o Q)
     (p : P) : e.orderIsoOfOrderIso f π (e p) = f (π p) := by
@@ -247,8 +255,8 @@ theorem orderIsoOfOrderIso_apply (e : CompletionMap P B) (f : CompletionMap Q C)
     OrderIso.symm_apply_apply, regularCompletionOrderIso_regularCondition, coe_compOrderIso,
     Function.comp_apply]
 
-/-- Uniqueness of the induced isomorphism: it is the only order isomorphism `B ≃o C` sending
-`e p` to `f (π p)` for every condition `p`. -/
+/-- Uniqueness of the induced isomorphism: it is the only order isomorphism $`B \simeq o C` sending
+$`e(p)` to $`f(\pi(p))` for every condition $`p`. -/
 theorem eq_orderIsoOfOrderIso {e : CompletionMap P B} {f : CompletionMap Q C} {π : P ≃o Q}
     {ψ : B ≃o C} (hψ : ∀ p, ψ (e p) = f (π p)) : ψ = e.orderIsoOfOrderIso f π := by
   have h : e.regularCompletionOrderIso.trans ψ = (f.compOrderIso π).regularCompletionOrderIso :=
@@ -280,8 +288,8 @@ theorem orderIsoOfOrderIso_trans (e : CompletionMap P B) (f : CompletionMap Q C)
 
 end CompleteBooleanAlgebra
 
-/-- The constant map with value `⊤` from a nonempty preorder in which any two conditions are
-compatible into the two-element algebra `Prop` is a completion map. -/
+/-- The constant map with value {lean}`(⊤ : Prop)` from a nonempty preorder in which any two
+conditions are compatible into the two-element algebra {lean}`Prop` is a completion map. -/
 def toProp [Nonempty P] (h : ∀ p q : P, ∃ r, r ≤ p ∧ r ≤ q) : CompletionMap P Prop where
   toFun _ := ⊤
   monotone' _ _ _ := le_rfl
@@ -358,7 +366,8 @@ theorem forcingEquivalent_separativeQuotient : ForcingEquivalent P (SeparativeQu
       ⟨p, hp.le⟩
 
 /-- Adjoining a weakest condition to a preorder is a forcing equivalence exactly when the preorder
-is nonempty. For empty `P`, the completion of `P` is trivial while that of `WithTop P` is not. -/
+is nonempty. For empty {lean}`P`, the completion of {lean}`P` is trivial while that of
+{lean}`WithTop P` is not. -/
 theorem forcingEquivalent_withTop_iff : ForcingEquivalent P (WithTop P) ↔ Nonempty P := by
   refine ⟨fun ⟨φ⟩ ↦ ?_, fun ⟨p₀⟩ ↦ ?_⟩
   · rw [← nontrivial_regularCompletion_iff]
@@ -372,9 +381,10 @@ theorem forcingEquivalent_withTop_iff : ForcingEquivalent P (WithTop P) ↔ None
       | top => exact ⟨p₀, le_top⟩
       | coe q => exact ⟨q, le_rfl⟩
 
-/-- A preorder with a completion map into a Boolean algebra `B` is forcing equivalent to the nonzero
-elements of `B`, ordered as in `B`: the completion map is a dense map into them. In particular,
-a preorder is forcing equivalent to the nonzero elements of its regular-open completion. -/
+/-- A preorder with a completion map into a Boolean algebra {lean}`B` is forcing equivalent to the
+nonzero elements of {lean}`B`, ordered as in {lean}`B`: the completion map is a dense map into them.
+In particular, a preorder is forcing equivalent to the nonzero elements of its regular-open
+completion. -/
 theorem CompletionMap.forcingEquivalent_subtypeNeBot {B : Type*} [BooleanAlgebra B]
     (e : CompletionMap P B) : ForcingEquivalent P {b : B // b ≠ ⊥} :=
   forcingEquivalent_of_dense e.toSubtypeNeBot (fun _ _ ↦ e.exists_le_le_of_toSubtypeNeBot)
@@ -386,19 +396,20 @@ theorem CompletionMap.forcingEquivalent {B : Type*} [BooleanAlgebra B]
     (e : CompletionMap P B) (e' : CompletionMap Q B) : ForcingEquivalent P Q :=
   e.forcingEquivalent_subtypeNeBot.trans e'.forcingEquivalent_subtypeNeBot.symm
 
-/-- The regular-open completion of `P` is isomorphic to a complete Boolean algebra `B` exactly when
-`P` has a completion map into `B`. -/
+/-- The regular-open completion of {lean}`P` is isomorphic to a complete Boolean algebra {lean}`B`
+exactly when {lean}`P` has a completion map into {lean}`B`. -/
 theorem nonempty_regularCompletion_orderIso_iff {B : Type*} [CompleteBooleanAlgebra B] :
     Nonempty (RegularCompletion P ≃o B) ↔ Nonempty (CompletionMap P B) :=
   ⟨fun ⟨φ⟩ ↦ ⟨regularCompletionMap.trans φ⟩, fun ⟨e⟩ ↦ ⟨e.regularCompletionOrderIso⟩⟩
 
-/-- `P` is forcing equivalent to `Q` exactly when `P` has a completion map into `RO(Q)`. -/
+/-- {lean}`P` is forcing equivalent to {lean}`Q` exactly when {lean}`P` has a completion map into
+$`\operatorname{RO}(Q)`. -/
 theorem forcingEquivalent_iff_nonempty_completionMap :
     ForcingEquivalent P Q ↔ Nonempty (CompletionMap P (RegularCompletion Q)) :=
   nonempty_regularCompletion_orderIso_iff
 
-/-- A preorder has a completion map into the two-element algebra `Prop` exactly when it is nonempty
-and any two of its conditions are compatible. -/
+/-- A preorder has a completion map into the two-element algebra {lean}`Prop` exactly when it is
+nonempty and any two of its conditions are compatible. -/
 theorem nonempty_completionMap_prop_iff :
     Nonempty (CompletionMap P Prop) ↔ Nonempty P ∧ ∀ p q : P, ∃ r, r ≤ p ∧ r ≤ q := by
   refine ⟨fun ⟨e⟩ ↦ ⟨?_, fun p q ↦ e.inf_ne_bot_iff.1 ?_⟩, fun ⟨_, h⟩ ↦ ⟨CompletionMap.toProp h⟩⟩
@@ -408,9 +419,9 @@ theorem nonempty_completionMap_prop_iff :
       (eq_bot_or_eq_top (e q)).resolve_left (e.ne_bot q), inf_top_eq]
     exact top_ne_bot
 
-/-- The regular-open completion of a preorder is the two-element algebra `Prop` exactly when the
-preorder is nonempty and any two of its conditions are compatible. In particular, the completion of
-the one-condition order is `Prop`. -/
+/-- The regular-open completion of a preorder is the two-element algebra {lean}`Prop` exactly when
+the preorder is nonempty and any two of its conditions are compatible. In particular, the completion
+of the one-condition order is {lean}`Prop`. -/
 theorem nonempty_regularCompletion_orderIso_prop_iff :
     Nonempty (RegularCompletion P ≃o Prop) ↔ Nonempty P ∧ ∀ p q : P, ∃ r, r ≤ p ∧ r ≤ q := by
   rw [nonempty_regularCompletion_orderIso_iff, nonempty_completionMap_prop_iff]

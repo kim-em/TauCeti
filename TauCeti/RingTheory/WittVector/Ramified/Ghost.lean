@@ -11,61 +11,69 @@ public import Mathlib.Algebra.Ring.NonZeroDivisors
 public import TauCeti.RingTheory.WittVector.Ramified.Twisted.Ghost
 
 import TauCeti.RingTheory.LocalRing.ResidueField.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ramified ghost components and the ramified Dwork criterion
 
-Let `O` be a commutative ring, `π ∈ O` and `q` a natural number. In the main application `O` is
-the ring of integers of a nonarchimedean local field, `π` is a uniformizer and `q` is the
-cardinality of the residue field. For an `O`-algebra `A`, the `n`-th ramified ghost component of a
-sequence `x : ℕ → A` is
+Let $`O` be a commutative ring, $`\pi \in O` and $`q` a natural number. In the main application $`O`
+is the ring of integers of a nonarchimedean local field, $`\pi` is a uniformizer and $`q` is the
+cardinality of the residue field. For an $`O`-algebra $`A`, the $`n`-th ramified ghost component of
+a sequence $`x : \mathbb{N} \to A` is
 
-`w_n(x) = ∑_{i ≤ n} π ^ i * x_i ^ (q ^ (n - i))`.
+$`w_n(x) = \sum_{i \le n} \pi^i \cdot x_i^{q^{n - i}}`.
 
-These are the ghost components of the ramified Witt vectors `W_O(A)` of Fargues and Fontaine, and
-for `π = q = p` they are the ghost components of Mathlib's `p`-typical Witt vectors. They are the
-evaluations of the ramified Witt polynomials `ramifiedWittPolynomial π q n`, and they are natural in
-the `O`-algebra `A`.
+These are the ghost components of the ramified Witt vectors $`W_O(A)` of Fargues and Fontaine, and
+for $`\pi = q = p` they are the ghost components of Mathlib's $`p`-typical Witt vectors. They are
+the evaluations of the ramified Witt polynomials
+{forward_lean (ns := TauCeti)}`ramifiedWittPolynomial (π : ℤ) q n`, and they are natural in the
+$`O`-algebra $`A`.
 
-The ramified Dwork criterion describes the ghost image. Suppose `π ∣ q` in `A` and `σ` is an
-`O`-algebra endomorphism of `A` lifting `a ↦ a ^ q` modulo `π`. Then a sequence `y` is the sequence
-of ghost components of some `x` exactly when `y (n + 1) ≡ σ (y n)` modulo `π ^ (n + 1)` for every
-`n`. No completeness of `A` is needed, and neither is torsion-freeness. When `π` is moreover a
-nonzerodivisor of `A`, the ghost map is injective, so each such `y` has exactly one preimage.
-Torsion-freeness cannot be dropped from injectivity: if `π` maps to `0`, as in the residue field,
-then `w_n(x) = x_0 ^ (q ^ n)` forgets every coordinate but the first.
+The ramified Dwork criterion describes the ghost image. Suppose $`\pi \mid q` in $`A` and $`\sigma`
+is an $`O`-algebra endomorphism of $`A` lifting $`a \mapsto a^q` modulo $`\pi`. Then a sequence $`y`
+is the sequence of ghost components of some $`x` exactly when $`y(n + 1) \equiv \sigma(y(n))` modulo
+$`\pi^{n + 1}` for every $`n`. No completeness of $`A` is needed, and neither is torsion-freeness.
+When $`\pi` is moreover a nonzerodivisor of $`A`, the ghost map is injective, so each such $`y` has
+exactly one preimage. Torsion-freeness cannot be dropped from injectivity: if $`\pi` maps to $`0`,
+as in the residue field, then $`w_n(x) = x_0^{q^n}` forgets every coordinate but the first.
 
-The ramified ghost components are the `Q`-twisted ghost components `TauCeti.twistedGhost` for
-`Q = X ^ q` (`TauCeti.twistedGhost_X_pow`), and the congruence, injectivity and Dwork results here
-are the case `Q = X ^ q` of those in `TauCeti.RingTheory.WittVector.Ramified.Twisted.Ghost`.
+The ramified ghost components are the $`Q`-twisted ghost components {name}`TauCeti.twistedGhost` for
+$`Q = X^q` ({forward}`TauCeti.twistedGhost_X_pow`), and the congruence, injectivity and Dwork
+results here are the case $`Q = X^q` of those in
+{module}`TauCeti.RingTheory.WittVector.Ramified.Twisted.Ghost`.
 
 ## Main definitions
 
-* `TauCeti.ramifiedGhost π q n x`: the ramified ghost component `w_n(x)`.
-* `TauCeti.ramifiedWittPolynomial π q n`: the polynomial `∑_{i ≤ n} π ^ i X_i ^ (q ^ (n - i))`.
+* {forward}`TauCeti.ramifiedGhost` of π, q, n and x: the ramified ghost component $`w_n(x)`.
+* {forward_lean (ns := TauCeti)}`TauCeti.ramifiedWittPolynomial (π : ℤ) q n`: the polynomial
+  $`\sum_{i \le n} \pi^i X_i^{q^{n - i}}`.
 
 ## Main results
 
-* `TauCeti.ramifiedGhost_succ`: `w_{n+1}(x) = w_n(x ^ q) + π ^ (n + 1) x_{n+1}`.
-* `TauCeti.twistedGhost_X_pow`: they are the twisted ghost components for `Q = X ^ q`.
-* `TauCeti.map_ramifiedGhost`: ghost components commute with `O`-algebra maps.
-* `TauCeti.aeval_ramifiedWittPolynomial`: `w_n` is the evaluation of the ramified Witt polynomial.
-* `TauCeti.ramifiedGhost_injective`: the ghost map is injective when `π` is a nonzerodivisor.
-* `TauCeti.not_injective_ramifiedGhost_of_algebraMap_eq_zero`: it is not injective when `π` maps
-  to `0` in a nontrivial algebra.
-* `TauCeti.dvd_sub_of_forall_le_pow_succ_dvd_ramifiedGhost_sub`: if `π ∣ q` and `π` is a
-  nonzerodivisor, ghost components congruent modulo `π ^ (k + 1)` for `k ≤ n` force the
-  coordinates up to `n` to be congruent modulo `π`.
-* `TauCeti.exists_ramifiedGhost_eq_iff`: the ramified Dwork criterion for the ghost image.
-* `TauCeti.exists_ramifiedGhost_natCard_residueField_eq_iff`: the criterion over a local ring
-  whose maximal ideal lies in `(π)`, with `q = Nat.card` of the residue field. This is zero when
-  the residue field is infinite.
-* `TauCeti.existsUnique_ramifiedGhost_natCard_residueField_eq`: the preimage is unique when `π`
-  is moreover a nonzerodivisor.
+* {forward}`TauCeti.ramifiedGhost_succ`: $`w_{n+1}(x) = w_n(x^q) + \pi^{n + 1} x_{n+1}`.
+* {forward}`TauCeti.twistedGhost_X_pow`: they are the twisted ghost components for $`Q = X^q`.
+* {forward}`TauCeti.map_ramifiedGhost`: ghost components commute with $`O`-algebra maps.
+* {forward}`TauCeti.aeval_ramifiedWittPolynomial`: $`w_n` is the evaluation of the ramified Witt
+  polynomial.
+* {forward}`TauCeti.ramifiedGhost_injective`: the ghost map is injective when $`\pi` is a
+  nonzerodivisor.
+* {forward}`TauCeti.not_injective_ramifiedGhost_of_algebraMap_eq_zero`: it is not injective when
+  $`\pi` maps to $`0` in a nontrivial algebra.
+* {forward}`TauCeti.dvd_sub_of_forall_le_pow_succ_dvd_ramifiedGhost_sub`: if $`\pi \mid q` and
+  $`\pi` is a nonzerodivisor, ghost components congruent modulo $`\pi^{k + 1}` for $`k \le n` force
+  the coordinates up to $`n` to be congruent modulo $`\pi`.
+* {forward}`TauCeti.exists_ramifiedGhost_eq_iff`: the ramified Dwork criterion for the ghost image.
+* {forward}`TauCeti.exists_ramifiedGhost_natCard_residueField_eq_iff`: the criterion over a local
+  ring whose maximal ideal lies in $`(\pi)`, with {forward_lean}`q = Nat.card` of the residue field.
+  This is zero when the residue field is infinite.
+* {forward}`TauCeti.existsUnique_ramifiedGhost_natCard_residueField_eq`: the preimage is unique when
+  $`\pi` is moreover a nonzerodivisor.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge `p`-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge $`p`-adique_,
   Astérisque 406 (2018), §1.2.1 and Lemme 1.2.1.
 -/
 
@@ -80,8 +88,8 @@ section Ghost
 variable {O : Type*} [CommRing O] {A B : Type*} [CommRing A] [Algebra O A] [CommRing B]
   [Algebra O B]
 
-/-- The `n`-th ramified ghost component `w_n(x) = ∑_{i ≤ n} π ^ i * x_i ^ (q ^ (n - i))` of a
-sequence `x` in an `O`-algebra `A`. -/
+/-- The {lean}`n`-th ramified ghost component $`w_n(x) = \sum_{i \le n} \pi^i \cdot x_i^{q^{n - i}}`
+of a sequence {lean}`x` in an {lean}`O`-algebra {lean}`A`. -/
 def ramifiedGhost (π : O) (q n : ℕ) (x : ℕ → A) : A :=
   ∑ i ∈ range (n + 1), algebraMap O A π ^ i * x i ^ q ^ (n - i)
 
@@ -95,7 +103,7 @@ theorem ramifiedGhost_def (n : ℕ) (x : ℕ → A) :
 theorem ramifiedGhost_zero (x : ℕ → A) : ramifiedGhost π q 0 x = x 0 := by
   simp [ramifiedGhost_def]
 
-/-- The ghost recursion `w_{n+1}(x) = w_n(x ^ q) + π ^ (n + 1) x_{n+1}`. -/
+/-- The ghost recursion $`w_{n+1}(x) = w_n(x^q) + \pi^{n + 1} x_{n+1}`. -/
 theorem ramifiedGhost_succ (n : ℕ) (x : ℕ → A) :
     ramifiedGhost π q (n + 1) x =
       ramifiedGhost π q n (fun i ↦ x i ^ q) + algebraMap O A π ^ (n + 1) * x (n + 1) := by
@@ -109,7 +117,7 @@ theorem ramifiedGhost_one (x : ℕ → A) :
     ramifiedGhost π q 1 x = x 0 ^ q + algebraMap O A π * x 1 := by
   simp [ramifiedGhost_succ]
 
-/-- The ghost component `w_n(x)` only depends on the coordinates `x_0, …, x_n`. -/
+/-- The ghost component $`w_n(x)` only depends on the coordinates $`x_0, \ldots, x_n`. -/
 theorem ramifiedGhost_congr {n : ℕ} {x y : ℕ → A} (h : ∀ i ≤ n, x i = y i) :
     ramifiedGhost π q n x = ramifiedGhost π q n y :=
   sum_congr rfl fun i hi ↦ by rw [h i (Nat.lt_succ_iff.1 (mem_range.1 hi))]
@@ -120,7 +128,7 @@ theorem map_ramifiedGhost (f : A →ₐ[O] B) (n : ℕ) (x : ℕ → A) :
     f (ramifiedGhost π q n x) = ramifiedGhost π q n (fun i ↦ f (x i)) := by
   simp [ramifiedGhost_def]
 
-/-- For `Q = X ^ q` the twisted ghost components are the ramified ghost components. -/
+/-- For $`Q = X^q` the twisted ghost components are the ramified ghost components. -/
 @[simp]
 theorem twistedGhost_X_pow (q n : ℕ) (x : ℕ → A) :
     twistedGhost π (Polynomial.X ^ q) n x = ramifiedGhost π q n x := by
@@ -128,8 +136,8 @@ theorem twistedGhost_X_pow (q n : ℕ) (x : ℕ → A) :
     funext fun a ↦ by simp
   simp only [twistedGhost_def, ramifiedGhost_def, h, pow_iterate]
 
-/-- If `π` maps to `0` in `A`, the ghost components only see the first coordinate:
-`w_n(x) = x_0 ^ (q ^ n)`. -/
+/-- If {lean}`π` maps to $`0` in {lean}`A`, the ghost components only see the first coordinate:
+$`w_n(x) = x_0^{q^n}`. -/
 theorem ramifiedGhost_of_algebraMap_eq_zero (hπ : algebraMap O A π = 0) (n : ℕ) (x : ℕ → A) :
     ramifiedGhost π q n x = x 0 ^ q ^ n := by
   simp [ramifiedGhost_def, sum_range_succ', hπ]
@@ -140,8 +148,9 @@ section Polynomial
 
 variable {O : Type*} [CommRing O]
 
-/-- The ramified Witt polynomial `∑_{i ≤ n} π ^ i X_i ^ (q ^ (n - i))` over `O`; its evaluation at
-a sequence is the ramified ghost component `ramifiedGhost π q n`. -/
+/-- The ramified Witt polynomial $`\sum_{i \le n} \pi^i X_i^{q^{n - i}}` over {lean}`O`; its
+evaluation at a sequence is the ramified ghost component {forward}`TauCeti.ramifiedGhost` of π, q
+and n. -/
 noncomputable def ramifiedWittPolynomial (π : O) (q n : ℕ) : MvPolynomial ℕ O :=
   ∑ i ∈ range (n + 1), C (π ^ i) * X i ^ q ^ (n - i)
 
@@ -166,28 +175,28 @@ section Dwork
 
 variable {O : Type*} [CommRing O] {A : Type*} [CommRing A] [Algebra O A] {π : O} {q : ℕ}
 
-/-- `X ^ q` reduces to `X ^ q` modulo `π`, so the twisted results apply to `Q = X ^ q`. -/
+/-- $`X^q` reduces to $`X^q` modulo {lean}`π`, so the twisted results apply to $`Q = X^q`. -/
 private theorem map_X_pow_eq_X_pow :
     (Polynomial.X ^ q : Polynomial O).map (Ideal.Quotient.mk (Ideal.span {π})) =
       Polynomial.X ^ q := by
   simp
 
-/-- If `π` is a nonzerodivisor of `A`, the ghost components `w_0, …, w_n` of a sequence determine
-its coordinates `x_0, …, x_n`. -/
+/-- If {lean}`π` is a nonzerodivisor of {lean}`A`, the ghost components $`w_0, \ldots, w_n` of a
+sequence determine its coordinates $`x_0, \ldots, x_n`. -/
 theorem eq_of_forall_le_ramifiedGhost_eq (hπ : algebraMap O A π ∈ nonZeroDivisors A) {n : ℕ}
     {x y : ℕ → A} (h : ∀ k ≤ n, ramifiedGhost π q k x = ramifiedGhost π q k y) :
     ∀ k ≤ n, x k = y k :=
   eq_of_forall_le_twistedGhost_eq (Q := Polynomial.X ^ q) hπ
     (by simpa only [twistedGhost_X_pow] using h)
 
-/-- If `π` is a nonzerodivisor of `A`, a sequence is determined by its ramified ghost
+/-- If {lean}`π` is a nonzerodivisor of {lean}`A`, a sequence is determined by its ramified ghost
 components. -/
 theorem ramifiedGhost_injective (hπ : algebraMap O A π ∈ nonZeroDivisors A) :
     Function.Injective fun (x : ℕ → A) n ↦ ramifiedGhost π q n x := by
   simpa only [twistedGhost_X_pow] using twistedGhost_injective (Q := Polynomial.X ^ q) hπ
 
-/-- If `π` maps to `0` in a nontrivial `O`-algebra, the ghost map is not injective: the
-sequences `(0, 0, 0, …)` and `(0, 1, 0, …)` have the same ghost components. -/
+/-- If {lean}`π` maps to $`0` in a nontrivial {lean}`O`-algebra, the ghost map is not injective: the
+sequences $`(0, 0, 0, \ldots)` and $`(0, 1, 0, \ldots)` have the same ghost components. -/
 theorem not_injective_ramifiedGhost_of_algebraMap_eq_zero [Nontrivial A]
     (hπ : algebraMap O A π = 0) :
     ¬ Function.Injective fun (x : ℕ → A) n ↦ ramifiedGhost π q n x := fun h ↦ by
@@ -195,16 +204,17 @@ theorem not_injective_ramifiedGhost_of_algebraMap_eq_zero [Nontrivial A]
     simp [ramifiedGhost_of_algebraMap_eq_zero hπ])) 1
   simp at this
 
-/-- If `π ∣ q` and `x_i ≡ y_i` modulo `π` for every `i ≤ n`, then `w_n(x) ≡ w_n(y)` modulo
-`π ^ (n + 1)`. -/
+/-- If $`\pi \mid q` and $`x_i \equiv y_i` modulo {lean}`π` for every $`i \le n`, then
+$`w_n(x) \equiv w_n(y)` modulo $`\pi^{n + 1}`. -/
 theorem pow_succ_dvd_ramifiedGhost_sub_ramifiedGhost (hq : algebraMap O A π ∣ (q : A)) {n : ℕ}
     {x y : ℕ → A} (h : ∀ i ≤ n, algebraMap O A π ∣ x i - y i) :
     algebraMap O A π ^ (n + 1) ∣ ramifiedGhost π q n x - ramifiedGhost π q n y := by
   simpa only [twistedGhost_X_pow] using
     pow_succ_dvd_twistedGhost_sub_twistedGhost hq map_X_pow_eq_X_pow h
 
-/-- Conversely, if `π ∣ q`, `π` is a nonzerodivisor of `A`, and `w_k(x) ≡ w_k(y)` modulo
-`π ^ (k + 1)` for every `k ≤ n`, then `x_k ≡ y_k` modulo `π` for every `k ≤ n`. -/
+/-- Conversely, if $`\pi \mid q`, {lean}`π` is a nonzerodivisor of {lean}`A`, and
+$`w_k(x) \equiv w_k(y)` modulo $`\pi^{k + 1}` for every $`k \le n`, then $`x_k \equiv y_k` modulo
+{lean}`π` for every $`k \le n`. -/
 theorem dvd_sub_of_forall_le_pow_succ_dvd_ramifiedGhost_sub (hq : algebraMap O A π ∣ (q : A))
     (hπ : algebraMap O A π ∈ nonZeroDivisors A) {n : ℕ} {x y : ℕ → A}
     (h : ∀ k ≤ n, algebraMap O A π ^ (k + 1) ∣ ramifiedGhost π q k x - ramifiedGhost π q k y) :
@@ -212,20 +222,22 @@ theorem dvd_sub_of_forall_le_pow_succ_dvd_ramifiedGhost_sub (hq : algebraMap O A
   dvd_sub_of_forall_le_pow_succ_dvd_twistedGhost_sub (Q := Polynomial.X ^ q) hq
     map_X_pow_eq_X_pow hπ (by simpa only [twistedGhost_X_pow] using h)
 
-/-- If `π ∣ q` and `σ` lifts `a ↦ a ^ q` modulo `π`, then every sequence of ghost components
-satisfies Dwork's congruence `w_{n+1}(x) ≡ σ (w_n(x))` modulo `π ^ (n + 1)`. -/
+/-- If $`\pi \mid q` and {lean}`σ` lifts $`a \mapsto a^q` modulo {lean}`π`, then every sequence of
+ghost components satisfies Dwork's congruence $`w_{n+1}(x) \equiv \sigma (w_n(x))` modulo
+$`\pi^{n + 1}`. -/
 theorem pow_succ_dvd_ramifiedGhost_succ_sub (hq : algebraMap O A π ∣ (q : A)) (σ : A →ₐ[O] A)
     (hσ : ∀ a, algebraMap O A π ∣ σ a - a ^ q) (n : ℕ) (x : ℕ → A) :
     algebraMap O A π ^ (n + 1) ∣ ramifiedGhost π q (n + 1) x - σ (ramifiedGhost π q n x) := by
   simpa only [twistedGhost_X_pow] using
     pow_succ_dvd_twistedGhost_succ_sub hq map_X_pow_eq_X_pow σ hσ n x
 
-/-- **The ramified Dwork criterion.** Suppose `π ∣ q` in `A` and `σ` is an `O`-algebra
-endomorphism of `A` lifting `a ↦ a ^ q` modulo `π`. A sequence `y` is the sequence of ramified
-ghost components of some `x` if and only if `y (n + 1) ≡ σ (y n)` modulo `π ^ (n + 1)` for every
-`n`. Neither completeness nor `π`-torsion-freeness of `A` is needed; the latter gives uniqueness of
-`x`, by `ramifiedGhost_injective`. This is the case `Q = X ^ q` of the twisted Dwork criterion
-`exists_twistedGhost_eq_iff`. -/
+/-- *The ramified Dwork criterion.* Suppose $`\pi \mid q` in {lean}`A` and {lean}`σ` is an
+{lean}`O`-algebra endomorphism of {lean}`A` lifting $`a \mapsto a^q` modulo {lean}`π`. A sequence
+{lean}`y` is the sequence of ramified ghost components of some $`x` if and only if
+$`y(n + 1) \equiv \sigma(y(n))` modulo $`\pi^{n + 1}` for every $`n`. Neither completeness nor
+{lean}`π`-torsion-freeness of {lean}`A` is needed; the latter gives uniqueness of $`x`, by
+{name}`ramifiedGhost_injective`. This is the case $`Q = X^q` of the twisted Dwork criterion
+{name}`exists_twistedGhost_eq_iff`. -/
 theorem exists_ramifiedGhost_eq_iff (hq : algebraMap O A π ∣ (q : A)) (σ : A →ₐ[O] A)
     (hσ : ∀ a, algebraMap O A π ∣ σ a - a ^ q) (y : ℕ → A) :
     (∃ x : ℕ → A, ∀ n, ramifiedGhost π q n x = y n) ↔
@@ -233,9 +245,10 @@ theorem exists_ramifiedGhost_eq_iff (hq : algebraMap O A π ∣ (q : A)) (σ : A
   simpa only [twistedGhost_X_pow] using
     exists_twistedGhost_eq_iff hq map_X_pow_eq_X_pow σ hσ y
 
-/-- The ramified Dwork criterion over a local ring `O` whose maximal ideal is contained in `(π)`
-(for instance a discrete valuation ring with uniformizer `π`), with `q = Nat.card` of the residue
-field. If the residue field is infinite, this specializes the criterion to `q = 0`. -/
+/-- The ramified Dwork criterion over a local ring {lean}`O` whose maximal ideal is contained in
+$`(\pi)` (for instance a discrete valuation ring with uniformizer {lean}`π`), with
+{forward_lean}`q = Nat.card` of the residue field. If the residue field is infinite, this
+specializes the criterion to $`q = 0`. -/
 theorem exists_ramifiedGhost_natCard_residueField_eq_iff [IsLocalRing O]
     (hπ : IsLocalRing.maximalIdeal O ≤ Ideal.span {π})
     (σ : A →ₐ[O] A)
@@ -245,8 +258,8 @@ theorem exists_ramifiedGhost_natCard_residueField_eq_iff [IsLocalRing O]
       ∀ n, algebraMap O A π ^ (n + 1) ∣ y (n + 1) - σ (y n) := by
   exact exists_ramifiedGhost_eq_iff (algebraMap_dvd_natCard_residueField hπ) σ hσ y
 
-/-- If moreover `π` is a nonzerodivisor of `A`, the ghost preimage in
-`exists_ramifiedGhost_natCard_residueField_eq_iff` is unique. -/
+/-- If moreover {lean}`π` is a nonzerodivisor of {lean}`A`, the ghost preimage in
+{name}`exists_ramifiedGhost_natCard_residueField_eq_iff` is unique. -/
 theorem existsUnique_ramifiedGhost_natCard_residueField_eq [IsLocalRing O]
     (hπ : IsLocalRing.maximalIdeal O ≤ Ideal.span {π})
     (hπA : algebraMap O A π ∈ nonZeroDivisors A) (σ : A →ₐ[O] A)

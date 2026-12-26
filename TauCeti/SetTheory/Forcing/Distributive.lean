@@ -10,63 +10,71 @@ public import Mathlib.SetTheory.Cardinal.Aleph
 public import TauCeti.Order.Cofinal
 public import TauCeti.SetTheory.Forcing.Projection
 public import TauCeti.SetTheory.Forcing.RegularCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure and distributivity of forcing preorders
 
-For a preorder `P` of forcing conditions (smaller conditions are stronger) and a cardinal `κ`:
+For a preorder $`P` of forcing conditions (smaller conditions are stronger) and a cardinal
+$`\kappa`:
 
-* `P` is `<κ`-closed when every nonempty descending sequence of conditions, indexed by a
-  well-order of size less than `κ`, has a lower bound;
-* `P` is `<κ`-distributive when the intersection of fewer than `κ` dense lower sets is dense.
+* $`P` is $`<\kappa`-closed when every nonempty descending sequence of conditions, indexed by a
+  well-order of size less than $`\kappa`, has a lower bound;
+* $`P` is $`<\kappa`-distributive when the intersection of fewer than $`\kappa` dense lower sets is
+  dense.
 
-Distributivity is the property consumed by the extension: a `<κ`-distributive forcing adds no new
-sequences of ground objects of length less than `κ`. Closure is the usual way to establish it. The
-main theorem, `TauCeti.Forcing.IsLtClosed.isLtDistributive`, proves that closure implies
-distributivity by a transfinite construction. It needs choice, but no regularity of `κ`, and holds
-for an arbitrary cardinal. The countable case is spelled out with `ℕ`-indexed sequences and
-families (`TauCeti.Forcing.IsCountablyClosed`, `TauCeti.Forcing.IsCountablyDistributive`), which
-are the `κ = ℵ₁` instances.
+Distributivity is the property consumed by the extension: a $`<\kappa`-distributive forcing adds no
+new sequences of ground objects of length less than $`\kappa`. Closure is the usual way to establish
+it. The main theorem, {forward}`TauCeti.Forcing.IsLtClosed.isLtDistributive`, proves that closure
+implies distributivity by a transfinite construction. It needs choice, but no regularity of
+$`\kappa`, and holds for an arbitrary cardinal. The countable case is spelled out with
+$`\mathbb{N}`-indexed sequences and families ({forward}`TauCeti.Forcing.IsCountablyClosed`,
+{forward}`TauCeti.Forcing.IsCountablyDistributive`), which are the {forward_lean}`κ = ℵ₁` instances.
 
-Distributivity passes along a monotone map `f : P → Q` with dense range satisfying the local range
-condition (every condition below `f p` lies above the image of a strengthening of `p`), and back
-along one reflecting the order. So it is invariant under order isomorphisms and under passing to a
-dense subset, and a preorder with a dense `<κ`-closed subset is `<κ`-distributive. Closure itself is
-a property of the presentation and is not invariant under dense maps.
+Distributivity passes along a monotone map $`f : P \to Q` with dense range satisfying the local
+range condition (every condition below $`f(p)` lies above the image of a strengthening of $`p`), and
+back along one reflecting the order. So it is invariant under order isomorphisms and under passing
+to a dense subset, and a preorder with a dense $`<\kappa`-closed subset is $`<\kappa`-distributive.
+Closure itself is a property of the presentation and is not invariant under dense maps.
 
-For a complete Boolean algebra `B` the corresponding notion is the `<κ`-distributive law
-`⨅ i, sSup (S i) = ⨆ f, ⨅ i, f i` for fewer than `κ` sets `S i`, the supremum ranging over choice
-functions. For any completion map `P → B`, distributivity of `P` gives the law in `B`, and for a
-separative `P` the converse holds as well. Separativity cannot be dropped: on `ℕ`, with larger
-numbers stronger, the tails are dense lower sets with empty intersection, while any two conditions
-are compatible, so the completion is the two-element algebra, which satisfies every distributive
-law (`TauCeti.Forcing.isLtDistributiveLaw_of_completelyDistribLattice`).
+For a complete Boolean algebra $`B` the corresponding notion is the $`<\kappa`-distributive law
+$`\inf_i \operatorname{sSup}(S(i)) = \sup_f \inf_i f(i)` for fewer than $`\kappa` sets $`S(i)`, the
+supremum ranging over choice functions. For any completion map $`P \to B`, distributivity of $`P`
+gives the law in $`B`, and for a separative $`P` the converse holds as well. Separativity cannot be
+dropped: on $`\mathbb{N}`, with larger numbers stronger, the tails are dense lower sets with empty
+intersection, while any two conditions are compatible, so the completion is the two-element algebra,
+which satisfies every distributive law
+({forward}`TauCeti.Forcing.isLtDistributiveLaw_of_completelyDistribLattice`).
 
 ## Main declarations
 
-* `TauCeti.Forcing.IsLtClosed`, `TauCeti.Forcing.IsLtDistributive`: `<κ`-closure and
-  `<κ`-distributivity.
-* `TauCeti.Forcing.IsLtClosed.isLtDistributive`: closure implies distributivity.
-* `TauCeti.Forcing.isLtClosed_aleph_one_iff`, `TauCeti.Forcing.isLtDistributive_aleph_one_iff`:
-  the `<ℵ₁` notions are countable closure and countable distributivity.
-* `TauCeti.Forcing.IsLtDistributive.of_isCoinitial_range`,
-  `TauCeti.Forcing.IsLtDistributive.of_reflect_le`,
-  `TauCeti.Forcing.isLtDistributive_iff_of_isCoinitial_range`: transfer of distributivity along
-  dense maps, with the countable analogues and `OrderIso.isLtDistributive_iff`.
-* `TauCeti.Forcing.isLtDistributive_of_isCoinitial_of_isLtClosed`: a dense closed subset gives
-  distributivity.
-* `TauCeti.Forcing.IsLtDistributiveLaw`: the `<κ`-distributive law of a complete lattice.
-* `TauCeti.Forcing.CompletionMap.isLtDistributiveLaw`: a distributive preorder has a completion
-  satisfying the distributive law.
-* `TauCeti.Forcing.CompletionMap.isLtDistributiveLaw_iff_isLtDistributive`: for a separative
-  preorder, distributivity is the distributive law of its completion.
-* `TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`: the tails example.
+* {forward}`TauCeti.Forcing.IsLtClosed`, {forward}`TauCeti.Forcing.IsLtDistributive`:
+  $`<\kappa`-closure and $`<\kappa`-distributivity.
+* {forward}`TauCeti.Forcing.IsLtClosed.isLtDistributive`: closure implies distributivity.
+* {forward}`TauCeti.Forcing.isLtClosed_aleph_one_iff`,
+  {forward}`TauCeti.Forcing.isLtDistributive_aleph_one_iff`: the $`<\aleph_1` notions are countable
+  closure and countable distributivity.
+* {forward}`TauCeti.Forcing.IsLtDistributive.of_isCoinitial_range`,
+  {forward}`TauCeti.Forcing.IsLtDistributive.of_reflect_le`,
+  {forward}`TauCeti.Forcing.isLtDistributive_iff_of_isCoinitial_range`: transfer of distributivity
+  along dense maps, with the countable analogues and {forward}`OrderIso.isLtDistributive_iff`.
+* {forward}`TauCeti.Forcing.isLtDistributive_of_isCoinitial_of_isLtClosed`: a dense closed subset
+  gives distributivity.
+* {forward}`TauCeti.Forcing.IsLtDistributiveLaw`: the $`<\kappa`-distributive law of a complete
+  lattice.
+* {forward}`TauCeti.Forcing.CompletionMap.isLtDistributiveLaw`: a distributive preorder has a
+  completion satisfying the distributive law.
+* {forward}`TauCeti.Forcing.CompletionMap.isLtDistributiveLaw_iff_isLtDistributive`: for a
+  separative preorder, distributivity is the distributive law of its completion.
+* {forward}`TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`: the tails example.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 15
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 15
   (distributivity and the distributive laws).
-* Asaf Karagila, *Forcing and Symmetric Extensions*, §4.1, Definition 4.1 and Theorem 4.2
+* Asaf Karagila, _Forcing and Symmetric Extensions_, §4.1, Definition 4.1 and Theorem 4.2
   (closure implies distributivity).
 -/
 
@@ -82,64 +90,64 @@ variable {P : Type u} [Preorder P]
 
 /-! ### Closure and distributivity -/
 
-/-- A preorder `P` of conditions is `<κ`-closed when every nonempty descending sequence of
-conditions indexed by a well-order of cardinality less than `κ` has a lower bound. -/
+/-- A preorder {lean}`P` of conditions is $`<\kappa`-closed when every nonempty descending sequence
+of conditions indexed by a well-order of cardinality less than {lean}`κ` has a lower bound. -/
 def IsLtClosed (κ : Cardinal.{w}) (P : Type u) [Preorder P] : Prop :=
   ∀ (ι : Type w) [LinearOrder ι] [WellFoundedLT ι] [Nonempty ι], #ι < κ →
     ∀ f : ι → P, Antitone f → ∃ q, ∀ i, q ≤ f i
 
-/-- A preorder `P` of conditions is `<κ`-distributive when the intersection of fewer than `κ`
-dense lower sets of conditions is dense. -/
+/-- A preorder {lean}`P` of conditions is $`<\kappa`-distributive when the intersection of fewer
+than {lean}`κ` dense lower sets of conditions is dense. -/
 def IsLtDistributive (κ : Cardinal.{w}) (P : Type u) [Preorder P] : Prop :=
   ∀ (ι : Type w), #ι < κ → ∀ D : ι → Set P, (∀ i, IsCoinitial (D i)) →
     (∀ i, IsLowerSet (D i)) → IsCoinitial (⋂ i, D i)
 
-/-- A preorder `P` of conditions is countably closed when every descending sequence of conditions
-indexed by `ℕ` has a lower bound. -/
+/-- A preorder {lean}`P` of conditions is countably closed when every descending sequence of
+conditions indexed by $`\mathbb{N}` has a lower bound. -/
 def IsCountablyClosed (P : Type u) [Preorder P] : Prop :=
   ∀ f : ℕ → P, Antitone f → ∃ q, ∀ n, q ≤ f n
 
-/-- A preorder `P` of conditions is countably distributive when the intersection of a sequence of
-dense lower sets of conditions is dense. -/
+/-- A preorder {lean}`P` of conditions is countably distributive when the intersection of a sequence
+of dense lower sets of conditions is dense. -/
 def IsCountablyDistributive (P : Type u) [Preorder P] : Prop :=
   ∀ D : ℕ → Set P, (∀ n, IsCoinitial (D n)) → (∀ n, IsLowerSet (D n)) → IsCoinitial (⋂ n, D n)
 
 variable {κ κ' : Cardinal.{w}}
 
-/-- `<κ`-closure, restated. The body of `TauCeti.Forcing.IsLtClosed` is not exposed outside this
-module, so this is the interface through which closure is both proved and used. -/
+/-- $`<\kappa`-closure, restated. The body of {name}`TauCeti.Forcing.IsLtClosed` is not exposed
+outside this module, so this is the interface through which closure is both proved and used. -/
 theorem isLtClosed_iff : IsLtClosed κ P ↔ ∀ (ι : Type w) [LinearOrder ι] [WellFoundedLT ι]
     [Nonempty ι], #ι < κ → ∀ f : ι → P, Antitone f → ∃ q, ∀ i, q ≤ f i :=
   (Iff.rfl)
 
-/-- `<κ`-distributivity, restated. The body of `TauCeti.Forcing.IsLtDistributive` is not exposed
-outside this module, so this is the interface through which distributivity is both proved and
-used. -/
+/-- $`<\kappa`-distributivity, restated. The body of {name}`TauCeti.Forcing.IsLtDistributive` is not
+exposed outside this module, so this is the interface through which distributivity is both proved
+and used. -/
 theorem isLtDistributive_iff : IsLtDistributive κ P ↔ ∀ (ι : Type w), #ι < κ →
     ∀ D : ι → Set P, (∀ i, IsCoinitial (D i)) → (∀ i, IsLowerSet (D i)) →
       IsCoinitial (⋂ i, D i) :=
   (Iff.rfl)
 
-/-- Countable closure, restated. The body of `TauCeti.Forcing.IsCountablyClosed` is not exposed
-outside this module. -/
+/-- Countable closure, restated. The body of {name}`TauCeti.Forcing.IsCountablyClosed` is not
+exposed outside this module. -/
 theorem isCountablyClosed_iff :
     IsCountablyClosed P ↔ ∀ f : ℕ → P, Antitone f → ∃ q, ∀ n, q ≤ f n :=
   (Iff.rfl)
 
-/-- Countable distributivity, restated. The body of `TauCeti.Forcing.IsCountablyDistributive` is
-not exposed outside this module. -/
+/-- Countable distributivity, restated. The body of {name}`TauCeti.Forcing.IsCountablyDistributive`
+is not exposed outside this module. -/
 theorem isCountablyDistributive_iff : IsCountablyDistributive P ↔ ∀ D : ℕ → Set P,
     (∀ n, IsCoinitial (D n)) → (∀ n, IsLowerSet (D n)) → IsCoinitial (⋂ n, D n) :=
   (Iff.rfl)
 
-/-- A descending sequence indexed by a nonempty well-order of size less than `κ` in a `<κ`-closed
-preorder has a lower bound. -/
+/-- A descending sequence indexed by a nonempty well-order of size less than {lean}`κ` in a
+$`<\kappa`-closed preorder has a lower bound. -/
 theorem IsLtClosed.exists_le (h : IsLtClosed κ P) {ι : Type w} [LinearOrder ι] [WellFoundedLT ι]
     [Nonempty ι] (hι : #ι < κ) {f : ι → P} (hf : Antitone f) : ∃ q, ∀ i, q ≤ f i :=
   h ι hι f hf
 
-/-- In a `<κ`-distributive preorder, the intersection of fewer than `κ` dense lower sets is
-dense. -/
+/-- In a $`<\kappa`-distributive preorder, the intersection of fewer than {lean}`κ` dense lower sets
+is dense. -/
 theorem IsLtDistributive.isCoinitial_iInter (h : IsLtDistributive κ P) {ι : Type w}
     (hι : #ι < κ) {D : ι → Set P} (hD : ∀ i, IsCoinitial (D i)) (hD' : ∀ i, IsLowerSet (D i)) :
     IsCoinitial (⋂ i, D i) :=
@@ -153,8 +161,8 @@ theorem IsLtClosed.mono (h : IsLtClosed κ P) (hκ : κ' ≤ κ) : IsLtClosed κ
 theorem IsLtDistributive.mono (h : IsLtDistributive κ P) (hκ : κ' ≤ κ) : IsLtDistributive κ' P :=
   fun _ hι ↦ h _ (hι.trans_le hκ)
 
-/-- In a `<κ`-closed preorder, every condition has a strengthening lying in each of fewer than `κ`
-dense lower sets indexed by a well-order. -/
+/-- In a $`<\kappa`-closed preorder, every condition has a strengthening lying in each of fewer than
+{lean}`κ` dense lower sets indexed by a well-order. -/
 private theorem IsLtClosed.exists_le_forall_mem (h : IsLtClosed κ P) {ι : Type w} [LinearOrder ι]
     [WellFoundedLT ι] (hι : #ι < κ) {D : ι → Set P} (hD : ∀ i, IsCoinitial (D i))
     (hD' : ∀ i, IsLowerSet (D i)) (p : P) : ∃ q ≤ p, ∀ i, q ∈ D i := by
@@ -190,8 +198,9 @@ private theorem IsLtClosed.exists_le_forall_mem (h : IsLtClosed κ P) {ι : Type
       (antitone_iff_forall_lt.2 fun j k hjk ↦ (key k).2.2 j hjk)
     exact ⟨r, (hr i₀).trans (key i₀).2.1, fun i ↦ hD' i (hr i) (key i).1⟩
 
-/-- **Closure implies distributivity.** In a `<κ`-closed preorder of conditions, the intersection
-of fewer than `κ` dense lower sets is dense. No regularity of `κ` is needed. -/
+/-- *Closure implies distributivity.* In a $`<\kappa`-closed preorder of conditions, the
+intersection of fewer than {lean}`κ` dense lower sets is dense. No regularity of {lean}`κ` is
+needed. -/
 theorem IsLtClosed.isLtDistributive (h : IsLtClosed κ P) : IsLtDistributive κ P := by
   intro ι hι D hD hD' p
   -- Reindex the family by the initial well-order of cardinality `#ι`.
@@ -202,8 +211,8 @@ theorem IsLtClosed.isLtDistributive (h : IsLtClosed κ P) : IsLtDistributive κ 
 
 /-! ### The countable case -/
 
-/-- `<ℵ₁`-closure is countable closure: a descending sequence indexed by a countable well-order
-has a lower bound as soon as every descending `ℕ`-sequence does. -/
+/-- $`<\aleph_1`-closure is countable closure: a descending sequence indexed by a countable
+well-order has a lower bound as soon as every descending $`\mathbb{N}`-sequence does. -/
 theorem isLtClosed_aleph_one_iff : IsLtClosed (ℵ₁ : Cardinal.{w}) P ↔ IsCountablyClosed P := by
   refine ⟨fun h f hf ↦ ?_, fun h ι _ _ _ hι f hf ↦ ?_⟩
   · obtain ⟨q, hq⟩ := h.exists_le (ι := ULift.{w} ℕ) (by simp) (f := fun n ↦ f n.down)
@@ -218,7 +227,7 @@ theorem isLtClosed_aleph_one_iff : IsLtClosed (ℵ₁ : Cardinal.{w}) P ↔ IsCo
     obtain ⟨n, rfl⟩ := hg i
     exact (hq n).trans (hf (le_partialSups g n))
 
-/-- `<ℵ₁`-distributivity is countable distributivity. -/
+/-- $`<\aleph_1`-distributivity is countable distributivity. -/
 theorem isLtDistributive_aleph_one_iff :
     IsLtDistributive (ℵ₁ : Cardinal.{w}) P ↔ IsCountablyDistributive P := by
   refine ⟨fun h D hD hD' ↦ ?_, fun h ι hι D hD hD' ↦ ?_⟩
@@ -240,9 +249,10 @@ theorem IsCountablyClosed.isCountablyDistributive (h : IsCountablyClosed P) :
   isLtDistributive_aleph_one_iff.1
     ((isLtClosed_aleph_one_iff.2 h : IsLtClosed (ℵ₁ : Cardinal.{0}) P).isLtDistributive)
 
-/-- The tails example: on `ℕ`, with larger numbers stronger, the tails `{m | n ≤ m}` are dense
-lower sets with empty intersection, so this preorder is not countably distributive. Any two of its
-conditions are compatible, so its regular completion is the two-element algebra. -/
+/-- The tails example: on $`\mathbb{N}`, with larger numbers stronger, the tails
+$`\{m \mid n \le m\}` are dense lower sets with empty intersection, so this preorder is not
+countably distributive. Any two of its conditions are compatible, so its regular completion is the
+two-element algebra. -/
 theorem not_isCountablyDistributive_orderDual_nat : ¬IsCountablyDistributive ℕᵒᵈ := by
   intro h
   obtain ⟨q, hq, -⟩ := h (fun n ↦ {m | n ≤ OrderDual.ofDual m})
@@ -253,22 +263,23 @@ theorem not_isCountablyDistributive_orderDual_nat : ¬IsCountablyDistributive �
 
 /-! ### Transfer along dense maps
 
-Let `f : P → Q` be a monotone map with dense (coinitial) range. Distributivity passes from `P` to
-`Q` as soon as `f` is a projection (`TauCeti.Forcing.IsProjection`): everything below an image `f p`
-lies above the image of a strengthening of `p`. It passes back from `Q` to `P` when `f` reflects the
-order, which also makes `f` a projection (`TauCeti.Forcing.isProjection_of_isCoinitial_range`). The
-backward transfer fails for maps that only reflect compatibility: the tails preorder `ℕᵒᵈ` maps
-densely and compatibility-reflectingly onto the one-condition order, which is distributive, while
-`ℕᵒᵈ` is not (`TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`). Closure, by contrast, is
-a property of the presentation and is not invariant under dense maps; a dense `<κ`-closed subset is
-enough to make a preorder `<κ`-distributive. -/
+Let $`f : P \to Q` be a monotone map with dense (coinitial) range. Distributivity passes from $`P`
+to $`Q` as soon as $`f` is a projection ({name}`TauCeti.Forcing.IsProjection`): everything below an
+image $`f(p)` lies above the image of a strengthening of $`p`. It passes back from $`Q` to $`P` when
+$`f` reflects the order, which also makes $`f` a projection
+({name}`TauCeti.Forcing.isProjection_of_isCoinitial_range`). The backward transfer fails for maps
+that only reflect compatibility: the tails preorder $`\mathbb{N}^{od}` maps densely and
+compatibility-reflectingly onto the one-condition order, which is distributive, while
+$`\mathbb{N}^{od}` is not ({forward}`TauCeti.Forcing.not_isCountablyDistributive_orderDual_nat`).
+Closure, by contrast, is a property of the presentation and is not invariant under dense maps; a
+dense $`<\kappa`-closed subset is enough to make a preorder $`<\kappa`-distributive. -/
 
 section Transfer
 
 variable {Q : Type v} [Preorder Q] {f : P → Q}
 
-/-- Distributivity passes along a projection `f` with dense range: every condition below `f p` lies
-above `f r` for some strengthening `r` of `p`. -/
+/-- Distributivity passes along a projection {lean}`f` with dense range: every condition below
+$`f(p)` lies above $`f(r)` for some strengthening $`r` of $`p`. -/
 theorem IsLtDistributive.of_isCoinitial_range (h : IsLtDistributive κ P) (hf : IsProjection f)
     (hd : IsCoinitial (Set.range f)) : IsLtDistributive κ Q := by
   intro ι hι E hE hE' q
@@ -282,7 +293,7 @@ theorem IsLtDistributive.of_isCoinitial_range (h : IsLtDistributive κ P) (hf : 
   rw [← Set.preimage_iInter] at hr
   exact ⟨f r, hr, (hf.monotone hrp).trans hp⟩
 
-/-- Distributivity passes back along a monotone map `f` with dense range which reflects the
+/-- Distributivity passes back along a monotone map {lean}`f` with dense range which reflects the
 order. -/
 theorem IsLtDistributive.of_reflect_le (h : IsLtDistributive κ Q) (hf : Monotone f)
     (hr : ∀ p p', f p ≤ f p' → p ≤ p') (hd : IsCoinitial (Set.range f)) :
@@ -306,7 +317,7 @@ theorem isLtDistributive_iff_of_isCoinitial_range (hf : Monotone f)
   ⟨(·.of_isCoinitial_range (isProjection_of_isCoinitial_range hf hr hd) hd),
     (·.of_reflect_le hf hr hd)⟩
 
-/-- Countable distributivity passes along a projection `f` with dense range. -/
+/-- Countable distributivity passes along a projection {lean}`f` with dense range. -/
 theorem IsCountablyDistributive.of_isCoinitial_range (h : IsCountablyDistributive P)
     (hf : IsProjection f) (hd : IsCoinitial (Set.range f)) : IsCountablyDistributive Q :=
   isLtDistributive_aleph_one_iff.1 <|
@@ -331,14 +342,14 @@ theorem isCountablyDistributive_iff_of_isCoinitial_range (hf : Monotone f)
     (isLtDistributive_iff_of_isCoinitial_range (κ := (ℵ₁ : Cardinal.{0})) hf hr hd).trans
       isLtDistributive_aleph_one_iff
 
-/-- A preorder of conditions is `<κ`-distributive if and only if a dense subset of it is. -/
+/-- A preorder of conditions is $`<\kappa`-distributive if and only if a dense subset of it is. -/
 theorem isLtDistributive_subtype_iff {S : Set P} (hS : IsCoinitial S) :
     IsLtDistributive κ S ↔ IsLtDistributive κ P :=
   isLtDistributive_iff_of_isCoinitial_range (Subtype.val_monotone _) (fun _ _ h ↦ h)
     (by rwa [Subtype.range_coe])
 
-/-- **A dense closed presentation gives distributivity.** A preorder of conditions with a dense
-`<κ`-closed subset is `<κ`-distributive. -/
+/-- *A dense closed presentation gives distributivity.* A preorder of conditions with a dense
+$`<\kappa`-closed subset is $`<\kappa`-distributive. -/
 theorem isLtDistributive_of_isCoinitial_of_isLtClosed {S : Set P} (hS : IsCoinitial S)
     (h : IsLtClosed κ S) : IsLtDistributive κ P :=
   (isLtDistributive_subtype_iff hS).1 h.isLtDistributive
@@ -347,9 +358,9 @@ end Transfer
 
 /-! ### The distributive law of the completion -/
 
-/-- A complete lattice `B` satisfies the `<κ`-distributive law when meets of fewer than `κ`
-suprema distribute over them: `⨅ i, sSup (S i) = ⨆ f, ⨅ i, f i`, the supremum ranging over choice
-functions `f` with `f i ∈ S i`. -/
+/-- A complete lattice {lean}`B` satisfies the $`<\kappa`-distributive law when meets of fewer than
+{lean}`κ` suprema distribute over them: $`\inf_i \operatorname{sSup}(S(i)) = \sup_f \inf_i f(i)`,
+the supremum ranging over choice functions $`f` with $`f i \in S i`. -/
 def IsLtDistributiveLaw (κ : Cardinal.{w}) (B : Type v) [CompleteLattice B] : Prop :=
   ∀ (ι : Type w), #ι < κ → ∀ S : ι → Set B, ⨅ i, sSup (S i) = ⨆ f : ∀ i, S i, ⨅ i, (f i : B)
 
@@ -357,23 +368,23 @@ section Law
 
 variable {B : Type v}
 
-/-- The `<κ`-distributive law, restated. The body of `TauCeti.Forcing.IsLtDistributiveLaw` is not
-exposed outside this module. -/
+/-- The $`<\kappa`-distributive law, restated. The body of
+{name}`TauCeti.Forcing.IsLtDistributiveLaw` is not exposed outside this module. -/
 theorem isLtDistributiveLaw_iff [CompleteLattice B] : IsLtDistributiveLaw κ B ↔
     ∀ (ι : Type w), #ι < κ → ∀ S : ι → Set B, ⨅ i, sSup (S i) = ⨆ f : ∀ i, S i, ⨅ i, (f i : B) :=
   (Iff.rfl)
 
-/-- Under the `<κ`-distributive law, a meet of fewer than `κ` suprema is the supremum, over choice
-functions, of the corresponding meets. -/
+/-- Under the $`<\kappa`-distributive law, a meet of fewer than {lean}`κ` suprema is the supremum,
+over choice functions, of the corresponding meets. -/
 theorem IsLtDistributiveLaw.iInf_sSup_eq [CompleteLattice B] (h : IsLtDistributiveLaw κ B)
     {ι : Type w} (hι : #ι < κ) (S : ι → Set B) :
     ⨅ i, sSup (S i) = ⨆ f : ∀ i, S i, ⨅ i, (f i : B) :=
   h ι hι S
 
-/-- Under the `<κ`-distributive law, a meet of fewer than `κ` indexed suprema is the supremum, over
-choice functions, of the corresponding meets. This is the indexed form of
-`TauCeti.Forcing.IsLtDistributiveLaw.iInf_sSup_eq`, and the analogue of `iInf_iSup_eq` for
-completely distributive lattices. -/
+/-- Under the $`<\kappa`-distributive law, a meet of fewer than {lean}`κ` indexed suprema is the
+supremum, over choice functions, of the corresponding meets. This is the indexed form of
+{name}`TauCeti.Forcing.IsLtDistributiveLaw.iInf_sSup_eq`, and the analogue of {name}`iInf_iSup_eq`
+for completely distributive lattices. -/
 theorem IsLtDistributiveLaw.iInf_iSup_eq [CompleteLattice B] (h : IsLtDistributiveLaw κ B)
     {ι : Type w} (hι : #ι < κ) {β : ι → Sort*} (g : ∀ i, β i → B) :
     ⨅ i, ⨆ j, g i j = ⨆ f : ∀ i, β i, ⨅ i, g i (f i) := by
@@ -404,9 +415,9 @@ namespace CompletionMap
 
 variable {B : Type v} [CompleteBooleanAlgebra B]
 
-/-- **A distributive forcing has a distributive completion.** If a preorder of conditions is
-`<κ`-distributive, every complete Boolean algebra it has a completion map into satisfies the
-`<κ`-distributive law. No separativity is needed. -/
+/-- *A distributive forcing has a distributive completion.* If a preorder of conditions is
+$`<\kappa`-distributive, every complete Boolean algebra it has a completion map into satisfies the
+$`<\kappa`-distributive law. No separativity is needed. -/
 theorem isLtDistributiveLaw (e : CompletionMap P B) (h : IsLtDistributive κ P) :
     IsLtDistributiveLaw κ B := by
   intro ι hι S
@@ -433,9 +444,9 @@ theorem isLtDistributiveLaw (e : CompletionMap P B) (h : IsLtDistributive κ P) 
   choose f hfS hf using hsS
   exact ⟨s, hsr, (le_iInf hf).trans (le_iSup_of_le (fun i ↦ ⟨f i, hfS i⟩) le_rfl)⟩
 
-/-- **A separative forcing with a distributive completion is distributive.** If the conditions
+/-- *A separative forcing with a distributive completion is distributive.* If the conditions
 form a separative preorder, and some completion map lands in a complete Boolean algebra satisfying
-the `<κ`-distributive law, then the conditions are `<κ`-distributive. -/
+the $`<\kappa`-distributive law, then the conditions are $`<\kappa`-distributive. -/
 theorem isLtDistributive_of_isLtDistributiveLaw (e : CompletionMap P B)
     (hsep : ∀ p q : P, (∀ r ≤ p, ∃ s, s ≤ r ∧ s ≤ q) → p ≤ q) (h : IsLtDistributiveLaw κ B) :
     IsLtDistributive κ P := by
@@ -459,9 +470,9 @@ theorem isLtDistributive_of_isLtDistributiveLaw (e : CompletionMap P B)
   exact hD' i ((e.apply_le_apply_iff_of_separative hsep).1 ((hs.trans inf_le_right).trans
     ((iInf_le _ i).trans hfd.ge))) hd
 
-/-- **Distributivity is the distributive law of the completion.** A separative preorder of
-conditions is `<κ`-distributive if and only if a complete Boolean algebra it has a completion map
-into satisfies the `<κ`-distributive law. -/
+/-- *Distributivity is the distributive law of the completion.* A separative preorder of conditions
+is $`<\kappa`-distributive if and only if a complete Boolean algebra it has a completion map into
+satisfies the $`<\kappa`-distributive law. -/
 theorem isLtDistributiveLaw_iff_isLtDistributive (e : CompletionMap P B)
     (hsep : ∀ p q : P, (∀ r ≤ p, ∃ s, s ≤ r ∧ s ≤ q) → p ≤ q) :
     IsLtDistributiveLaw κ B ↔ IsLtDistributive κ P :=
@@ -479,7 +490,7 @@ open TauCeti.Forcing
 
 variable {P : Type u} {Q : Type v} [Preorder P] [Preorder Q] {κ : Cardinal.{w}}
 
-/-- `<κ`-distributivity is invariant under order isomorphisms. -/
+/-- $`<\kappa`-distributivity is invariant under order isomorphisms. -/
 theorem isLtDistributive_iff (e : P ≃o Q) : IsLtDistributive κ P ↔ IsLtDistributive κ Q :=
   isLtDistributive_iff_of_isCoinitial_range e.monotone (fun _ _ ↦ e.le_iff_le.1)
     (e.range_eq ▸ .univ)

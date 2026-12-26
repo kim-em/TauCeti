@@ -12,79 +12,93 @@ import Mathlib.Data.Fintype.Vector
 import Mathlib.Topology.Metrizable.CompletelyMetrizable
 import TauCeti.Data.Vector.Basic
 import TauCeti.MeasureTheory.Constructions.Polish.Analytic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kechris–Solecki–Todorcevic G₀ dichotomy
 
-Let `X` be a Polish space with its Borel σ-algebra and `G : SetRel X X` an analytic relation,
-read as a directed graph in which loops are allowed. The **G₀ dichotomy** says that exactly one
-of the following holds:
+Let $`X` be a Polish space with its Borel σ-algebra and
+{forward_lean (ns := TauCeti)}`(G : SetRel X X)` an analytic relation, read as a directed graph in
+which loops are allowed. The *G₀ dichotomy* says that exactly one of the following holds:
 
-* `G` has a countable Borel coloring (`SetRel.HasCountableBorelColoring`);
-* there is a continuous map `φ` of Cantor space into `X` sending every oriented edge of
-  `orientedGS canonicalWords` to a pair of `G`.
+* $`G` has a countable Borel coloring ({name}`SetRel.HasCountableBorelColoring`);
+* there is a continuous map $`\varphi` of Cantor space into $`X` sending every oriented edge of
+  {forward_lean (ns := TauCeti.Stage)}`orientedGS canonicalWords` to a pair of $`G`.
 
-The homomorphism half, `exists_continuous_orientedGS_hom`, says that the second alternative
-holds when the first fails, and it does so for every sparse word set `S` (at most one word
-of each length) in place of `canonicalWords`; neither symmetry nor irreflexivity of `G` is
-assumed. The two alternatives exclude each other
-whenever `S` is dense (`not_hasCountableBorelColoring_of_orientedGS_hom`, in
-`TauCeti.SetTheory.Descriptive.GSGraph`): a coloring of `G`
-would pull back to a countable Borel coloring of `orientedGS S`, which Miller's independence
-lemma forbids. For a simple graph `G` on `X` with analytic edge relation, the dichotomy reads:
-either `G` has a measurable coloring by `ℕ`, or there is a continuous homomorphism
-`gZero →g G` (`SimpleGraph.g0_dichotomy`).
+The homomorphism half,
+{forward (full := TauCeti.exists_continuous_orientedGS_hom)}`exists_continuous_orientedGS_hom`, says
+that the second alternative holds when the first fails, and it does so for every sparse word set
+$`S` (at most one word of each length) in place of
+{forward_lean (ns := TauCeti.Stage)}`canonicalWords`; neither symmetry nor irreflexivity of $`G` is
+assumed. The two alternatives exclude each other whenever $`S` is dense
+({name (full := TauCeti.not_hasCountableBorelColoring_of_orientedGS_hom)}`not_hasCountableBorelColoring_of_orientedGS_hom`,
+in {module}`TauCeti.SetTheory.Descriptive.GSGraph`): a coloring of $`G` would pull back to a
+countable Borel coloring of {forward_lean (ns := TauCeti.Stage)}`orientedGS S`, which Miller's
+independence lemma forbids. For a simple graph $`G` on $`X` with analytic edge relation, the
+dichotomy reads: either $`G` has a measurable coloring by $`\mathbb{N}`, or there is a continuous
+homomorphism {forward_lean (ns := TauCeti.Stage)}`gZero →g G` ({forward}`SimpleGraph.g0_dichotomy`).
 
-Applied to the inequivalence relation of a Borel equivalence relation `E` with uncountably many
-classes, the homomorphism half gives a continuous map sending `gZero`-adjacent points to
-`E`-inequivalent points, and more generally adjacent points of `gSGraph S` for every sparse `S`
-(`Setoid.exists_continuous_forall_gSGraph_adj_not`). This is the input to the category proof of
-Silver's theorem.
+Applied to the inequivalence relation of a Borel equivalence relation $`E` with uncountably many
+classes, the homomorphism half gives a continuous map sending
+{forward_lean (ns := TauCeti.Stage)}`gZero`-adjacent points to $`E`-inequivalent points, and more
+generally adjacent points of {forward_lean (ns := TauCeti.Stage)}`gSGraph S` for every sparse $`S`
+({forward}`Setoid.exists_continuous_forall_gSGraph_adj_not`). This is the input to the category
+proof of Silver's theorem.
 
 ## The fusion construction
 
 The homomorphism half is proved by B. D. Miller's fusion argument through the σ-ideal of small
-families of assignments (`SetRel.IsSmallFamily`). Choose a complete metric on `X` and write `G`
-as the range of a continuous `g : (ℕ → ℕ) → X × X`. The vertices of level `n` are the binary
-words of length `n`, recorded newest letter first as in `PiNat.res`. A *level edge* is the
-level-`n` trace of an oriented edge of `orientedGS S`, a pair `r ++ false :: s.reverse` and
-`r ++ true :: s.reverse` with `s ∈ S`. A stage of level `n` is an analytic family of maps from
-the vertices of level `n` to `X` that is not small, whose members are uniformly within `2⁻ⁿ` of
-each other at every vertex, together with a word of naturals for every level edge through whose
-cylinder `g` witnesses the values of every member at the two ends of that edge.
+families of assignments ({name}`SetRel.IsSmallFamily`). Choose a complete metric on $`X` and write
+$`G` as the range of a continuous $`g : (\mathbb{N} \to \mathbb{N}) \to X \times X`. The vertices of
+level $`n` are the binary words of length $`n`, recorded newest letter first as in
+{name}`PiNat.res`. A _level edge_ is the level-$`n` trace of an oriented edge of
+{forward_lean (ns := TauCeti.Stage)}`orientedGS S`, a pair
+{forward_lean (ns := TauCeti)}`r ++ false :: (s : List Bool).reverse` and
+{forward_lean (ns := TauCeti)}`r ++ true :: (s : List Bool).reverse` with $`s \in S`. A stage of
+level $`n` is an analytic family of maps from the vertices of level $`n` to $`X` that is not small,
+whose members are uniformly within $`2^{-n}` of each other at every vertex, together with a word of
+naturals for every level edge through whose cylinder $`g` witnesses the values of every member at
+the two ends of that edge.
 
-A stage of level `n + 1` is obtained by combining two members of a stage of level `n` according
-to the newest letter. When `S` has a word `s` of length `n`, the two combined members are
-required to form a pair of `G` at `s.reverse`, which creates the one fresh level edge
-`(false :: s.reverse, true :: s.reverse)` (`SetRel.not_isSmallFamily_comb_cross`); sparseness is
-what makes the fresh edge unique. Every witness word is then extended by one letter
-(`SetRel.exists_subset_not_isSmallFamily_witness_extension`) and the vertices are shrunk
-(`SetRel.exists_subset_not_isSmallFamily_dist_lt`). Picking one member per stage, the values
-along a branch of Cantor space form a Cauchy sequence whose limit is the continuous map `φ`.
-Along an oriented edge the witness words grow and nest, and so define a point of Baire space
-whose image under `g` is the pair of limit values.
+A stage of level $`n + 1` is obtained by combining two members of a stage of level $`n` according to
+the newest letter. When $`S` has a word $`s` of length $`n`, the two combined members are required
+to form a pair of $`G` at {forward_lean (ns := TauCeti)}`(s : List Bool).reverse`, which creates the
+one fresh level edge
+{forward_lean (ns := TauCeti)}`(false :: (s : List Bool).reverse, true :: (s : List Bool).reverse)`
+({name}`SetRel.not_isSmallFamily_comb_cross`); sparseness is what makes the fresh edge unique. Every
+witness word is then extended by one letter
+({name}`SetRel.exists_subset_not_isSmallFamily_witness_extension`) and the vertices are shrunk
+({name}`SetRel.exists_subset_not_isSmallFamily_dist_lt`). Picking one member per stage, the values
+along a branch of Cantor space form a Cauchy sequence whose limit is the continuous map $`\varphi`.
+Along an oriented edge the witness words grow and nest, and so define a point of Baire space whose
+image under $`g` is the pair of limit values.
 
 ## Main results
 
-* `TauCeti.exists_continuous_orientedGS_hom`: the homomorphism half, for every sparse `S`.
-* `TauCeti.g0_dichotomy_oriented`: the G₀ dichotomy for analytic relations.
-* `SimpleGraph.g0_dichotomy`: the G₀ dichotomy for simple graphs.
-* `Setoid.exists_continuous_forall_gSGraph_adj_not`: a Borel equivalence relation with
-  uncountably many classes receives, for every sparse `S`, a continuous map sending adjacent
-  points of `gSGraph S` to inequivalent points.
+* {forward}`TauCeti.exists_continuous_orientedGS_hom`: the homomorphism half, for every sparse $`S`.
+* {forward}`TauCeti.g0_dichotomy_oriented`: the G₀ dichotomy for analytic relations.
+* {forward}`SimpleGraph.g0_dichotomy`: the G₀ dichotomy for simple graphs.
+* {forward}`Setoid.exists_continuous_forall_gSGraph_adj_not`: a Borel equivalence relation with
+  uncountably many classes receives, for every sparse $`S`, a continuous map sending adjacent
+  points of {forward_lean (ns := TauCeti.Stage)}`gSGraph S` to inequivalent points.
 
 ## References
 
-* A. S. Kechris, S. Solecki and S. Todorcevic, *Borel chromatic numbers*, Advances in
+* A. S. Kechris, S. Solecki and S. Todorcevic, _Borel chromatic numbers_, Advances in
   Mathematics 141 (1999), 1–44, Theorem 6.3.
-* B. D. Miller, *The graph-theoretic approach to descriptive set theory*, Bulletin of Symbolic
+* B. D. Miller, _The graph-theoretic approach to descriptive set theory_, Bulletin of Symbolic
   Logic 18 (2012), 554–575, the classical proof of the G₀ dichotomy through small families.
-* The fusion follows `FusionStage`, `exists_fusionStage_succ` and `exists_gsGraph_hom` in
-  `InfinitaryLogic/Descriptive/G0Fusion.lean` of `cameronfreer/infinitary-logic` (Apache-2.0),
-  checkpoint `518a366cba97b1ae8c4dc64a297a396939bc3e0b`. There the homomorphism half is proved
-  for one fixed word set and symmetric relations; here it is proved for every sparse word set and
-  every analytic relation, with vertices recorded newest letter first, and exclusivity and both
-  forms of the dichotomy are added.
+* The fusion follows the source's fusion-stage structure, its successor-stage lemma and its
+  graph-homomorphism lemma in
+  [InfinitaryLogic/Descriptive/G0Fusion.lean](https://github.com/cameronfreer/infinitary-logic/blob/518a366cba97b1ae8c4dc64a297a396939bc3e0b/InfinitaryLogic/Descriptive/G0Fusion.lean)
+  of [cameronfreer/infinitary-logic](https://github.com/cameronfreer/infinitary-logic) (Apache-2.0),
+  checkpoint
+  [518a366cba97b1ae8c4dc64a297a396939bc3e0b](https://github.com/cameronfreer/infinitary-logic/commit/518a366cba97b1ae8c4dc64a297a396939bc3e0b).
+  There the homomorphism half is proved for one fixed word set and symmetric relations; here it is
+  proved for every sparse word set and every analytic relation, with vertices recorded newest letter
+  first, and exclusivity and both forms of the dichotomy are added.
 -/
 
 public section
@@ -99,8 +113,9 @@ section LevelEdges
 
 variable {S : Set (List Bool)} {n : ℕ}
 
-/-- The level-`n` traces of the oriented edges of `orientedGS S`, with vertices recorded newest
-letter first: the pairs `r ++ false :: s.reverse` and `r ++ true :: s.reverse` with `s ∈ S`. -/
+/-- The level-{lean}`n` traces of the oriented edges of {lean}`orientedGS S`, with vertices recorded
+newest letter first: the pairs {forward_lean (ns := TauCeti)}`r ++ false :: (s : List Bool).reverse`
+and {forward_lean (ns := TauCeti)}`r ++ true :: (s : List Bool).reverse` with $`s \in S`. -/
 private def levelEdges (S : Set (List Bool)) (n : ℕ) :
     Set (List.Vector Bool n × List.Vector Bool n) :=
   {p | ∃ s ∈ S, ∃ r : List Bool,
@@ -117,8 +132,8 @@ private theorem cons_mem_levelEdges {p : List.Vector Bool n × List.Vector Bool 
   obtain ⟨s, hs, r, h₁, h₂⟩ := hp
   exact ⟨s, hs, b :: r, by simp [h₁], by simp [h₂]⟩
 
-/-- A level edge of level `n + 1` is either fresh, coming from a word of `S` of length `n`, or
-obtained from a level edge of level `n` by prepending a common letter. -/
+/-- A level edge of level $`n + 1` is either fresh, coming from a word of {lean}`S` of length
+{lean}`n`, or obtained from a level edge of level {lean}`n` by prepending a common letter. -/
 private theorem mem_levelEdges_succ {p : List.Vector Bool (n + 1) × List.Vector Bool (n + 1)}
     (hp : p ∈ levelEdges S (n + 1)) :
     (∃ s ∈ S, s.length = n ∧ p.1.toList = false :: s.reverse ∧
@@ -134,8 +149,8 @@ private theorem mem_levelEdges_succ {p : List.Vector Bool (n + 1) × List.Vector
     obtain ⟨hb₂, ht₂⟩ := List.Vector.toList_eq_cons_iff.1 h₂
     exact .inr ⟨hb₁.trans hb₂.symm, s, hs, r, ht₁, ht₂⟩
 
-/-- The first `n` coordinates of a point of Cantor space, newest first, as a vertex of level
-`n`. -/
+/-- The first {lean}`n` coordinates of a point of Cantor space, newest first, as a vertex of level
+{lean}`n`. -/
 private def resVec (n : ℕ) (y : ℕ → Bool) : List.Vector Bool n :=
   ⟨res y n, res_length y n⟩
 
@@ -154,7 +169,7 @@ section Stage
 
 variable {X : Type*}
 
-/-- Combine two assignments of level `n` into one of level `n + 1`, choosing by the newest
+/-- Combine two assignments of level {lean}`n` into one of level $`n + 1`, choosing by the newest
 letter. -/
 private def comb {n : ℕ} (φ₀ φ₁ : List.Vector Bool n → X) (v : List.Vector Bool (n + 1)) : X :=
   (bif v.head then φ₁ else φ₀) v.tail
@@ -180,9 +195,10 @@ private theorem continuous_comb [TopologicalSpace X] {n : ℕ} :
 variable [MetricSpace X] [MeasurableSpace X]
 
 variable (X) in
-/-- A stage of level `n` of the fusion: an analytic family of assignments of level `n` that is
-not small, whose members are uniformly within `2⁻ⁿ` at every vertex, with a word for each level
-edge through whose cylinder `g` witnesses the values of every member at the ends of the edge. -/
+/-- A stage of level {lean}`n` of the fusion: an analytic family of assignments of level {lean}`n`
+that is not small, whose members are uniformly within $`2^{-n}` at every vertex, with a word for
+each level edge through whose cylinder {lean}`g` witnesses the values of every member at the ends of
+the edge. -/
 private structure Stage (G : SetRel X X) (g : (ℕ → ℕ) → X × X) (S : Set (List Bool)) (n : ℕ)
     where
   fam : Set (List.Vector Bool n → X)
@@ -207,8 +223,8 @@ private theorem comb_mem_image (T : Stage X G g S n) {φ₀ φ₁ : List.Vector 
 
 variable [BorelSpace X]
 
-/-- **The combined family.** Combining members of a stage gives an analytic family that is not
-small, and whose members send every edge of the next level into the range of `g` along the word of
+/-- *The combined family.* Combining members of a stage gives an analytic family that is not small,
+and whose members send every edge of the next level into the range of {lean}`g` along the word of
 its parent edge, or along the empty word for a fresh edge. -/
 private theorem exists_comb_family (hS : SparseWords S) (hG : AnalyticSet G)
     (hgG : range g = G) (T : Stage X G g S n) :
@@ -254,9 +270,9 @@ private theorem exists_comb_family (hS : SparseWords S) (hG : AnalyticSet G)
 
 variable [SecondCountableTopology X]
 
-/-- **The one-step extension.** Every stage of level `n` extends to a stage of level `n + 1` whose
-members take, at each vertex `b ::ᵥ u`, the value at `u` of a member of the given stage, and
-whose words properly extend the words of the level edges they come from. -/
+/-- *The one-step extension.* Every stage of level {lean}`n` extends to a stage of level $`n + 1`
+whose members take, at each vertex {forward_lean}`b ::ᵥ u`, the value at $`u` of a member of the
+given stage, and whose words properly extend the words of the level edges they come from. -/
 private theorem exists_stage_succ (hS : SparseWords S) (hG : AnalyticSet G) (hg : Continuous g)
     (hgG : range g = G) (T : Stage X G g S n) :
     ∃ T' : Stage X G g S (n + 1),
@@ -292,10 +308,10 @@ private theorem exists_stage_succ (hS : SparseWords S) (hG : AnalyticSet G) (hg 
     exact ⟨hpre', by omega⟩
 
 omit [SecondCountableTopology X] [BorelSpace X] in
-/-- **Edges in the fusion limit.** Let a tower of stages have words cohering as in
-`exists_stage_succ`, and pick a member `ψ n` of each stage. If the values of `ψ n` along every
-branch of Cantor space converge to `φ`, then `φ` sends every oriented edge of `orientedGS S` into
-the range of `g`. -/
+/-- *Edges in the fusion limit.* Let a tower of stages have words cohering as in
+{name}`exists_stage_succ`, and pick a member $`\psi n` of each stage. If the values of $`\psi n`
+along every branch of Cantor space converge to {lean}`φ`, then {lean}`φ` sends every oriented edge
+of {lean}`orientedGS S` into the range of {lean}`g`. -/
 private theorem mem_range_of_stages (hg : Continuous g) (T : ∀ n, Stage X G g S n)
     (hword : ∀ n, ∀ p ∈ levelEdges S n, ∀ b,
       (T n).word p <+: (T (n + 1)).word (b ::ᵥ p.1, b ::ᵥ p.2) ∧
@@ -343,9 +359,9 @@ private theorem mem_range_of_stages (hg : Continuous g) (T : ∀ n, Stage X G g 
   exact ⟨β, tendsto_nhds_unique ((hg.tendsto β).comp hγβ) hpair⟩
 
 omit [SecondCountableTopology X] [BorelSpace X] in
-/-- **The fusion limit.** A tower of stages whose members and words cohere as in
-`exists_stage_succ` yields a continuous map of Cantor space sending every oriented edge of
-`orientedGS S` into the range of `g`. -/
+/-- *The fusion limit.* A tower of stages whose members and words cohere as in
+{name}`exists_stage_succ` yields a continuous map of Cantor space sending every oriented edge of
+{lean}`orientedGS S` into the range of {lean}`g`. -/
 private theorem exists_continuous_of_stages [CompleteSpace X] (hg : Continuous g)
     (T : ∀ n, Stage X G g S n)
     (hval : ∀ n, ∀ ψ ∈ (T (n + 1)).fam, ∀ b u, ∃ φ ∈ (T n).fam, ψ (b ::ᵥ u) = φ u)
@@ -381,10 +397,10 @@ section Dichotomy
 
 variable {X : Type*} [TopologicalSpace X] [PolishSpace X] [MeasurableSpace X] [BorelSpace X]
 
-/-- **The homomorphism half of the G₀ dichotomy.** Let `G` be an analytic relation on a Polish
-space with no countable Borel coloring. For every set `S` of words with at most one word of each
-length, some continuous map of Cantor space into the space sends every oriented edge of
-`orientedGS S` to a pair of `G`. -/
+/-- *The homomorphism half of the G₀ dichotomy.* Let {lean}`G` be an analytic relation on a Polish
+space with no countable Borel coloring. For every set {lean}`S` of words with at most one word of
+each length, some continuous map of Cantor space into the space sends every oriented edge of
+{lean}`orientedGS S` to a pair of {lean}`G`. -/
 theorem exists_continuous_orientedGS_hom {G : SetRel X X} (hG : AnalyticSet G)
     {S : Set (List Bool)} (hS : SparseWords S) (hcol : ¬ G.HasCountableBorelColoring) :
     ∃ φ : (ℕ → Bool) → X, Continuous φ ∧ ∀ ⦃y z⦄, (y, z) ∈ orientedGS S → (φ y, φ z) ∈ G := by
@@ -414,9 +430,9 @@ theorem exists_continuous_orientedGS_hom {G : SetRel X X} (hG : AnalyticSet G)
   exact exists_continuous_of_stages hg tower (fun n ↦ (hnext n (tower n)).1)
     (fun n ↦ (hnext n (tower n)).2)
 
-/-- **The G₀ dichotomy**, oriented form. An analytic relation `G` on a Polish space has a
+/-- *The G₀ dichotomy*, oriented form. An analytic relation {lean}`G` on a Polish space has a
 countable Borel coloring, or there is a continuous map of Cantor space sending every oriented
-edge of `orientedGS canonicalWords` to a pair of `G`, and not both. -/
+edge of {lean}`orientedGS canonicalWords` to a pair of {lean}`G`, and not both. -/
 theorem g0_dichotomy_oriented {G : SetRel X X} (hG : AnalyticSet G) :
     Xor G.HasCountableBorelColoring (∃ φ : (ℕ → Bool) → X, Continuous φ ∧
       ∀ ⦃y z⦄, (y, z) ∈ orientedGS canonicalWords → (φ y, φ z) ∈ G) := by
@@ -431,9 +447,9 @@ end Dichotomy
 end TauCeti
 
 open TauCeti in
-/-- **The Kechris–Solecki–Todorcevic G₀ dichotomy.** A simple graph on a Polish space whose edge
-relation is analytic has a measurable coloring by `ℕ`, or receives a continuous homomorphism from
-`gZero`, and not both. -/
+/-- *The Kechris–Solecki–Todorcevic G₀ dichotomy.* A simple graph on a Polish space whose edge
+relation is analytic has a measurable coloring by $`\mathbb{N}`, or receives a continuous
+homomorphism from {name}`gZero`, and not both. -/
 theorem SimpleGraph.g0_dichotomy {X : Type*} [TopologicalSpace X] [PolishSpace X]
     [MeasurableSpace X] [BorelSpace X] (G : SimpleGraph X)
     (hG : AnalyticSet {p : X × X | G.Adj p.1 p.2}) :
@@ -446,9 +462,10 @@ theorem SimpleGraph.g0_dichotomy {X : Type*} [TopologicalSpace X] [PolishSpace X
   rw [← G.hasCountableBorelColoring_adj_iff, this]
   exact g0_dichotomy_oriented hG
 
-/-- Let `E` be a Borel equivalence relation on a Polish space with uncountably many classes. For
-every set `S` of words with at most one word of each length, some continuous map of Cantor space
-sends adjacent points of `gSGraph S` to `E`-inequivalent points. -/
+/-- Let {lean}`E` be a Borel equivalence relation on a Polish space with uncountably many classes.
+For every set {lean}`S` of words with at most one word of each length, some continuous map of Cantor
+space sends adjacent points of {forward_lean (ns := TauCeti.Stage)}`gSGraph S` to
+{lean}`E`-inequivalent points. -/
 theorem Setoid.exists_continuous_forall_gSGraph_adj_not {X : Type*} [TopologicalSpace X]
     [PolishSpace X] [MeasurableSpace X] [BorelSpace X] (E : Setoid X)
     (hE : MeasurableSet {p : X × X | E p.1 p.2}) (hc : ¬ Countable (Quotient E))

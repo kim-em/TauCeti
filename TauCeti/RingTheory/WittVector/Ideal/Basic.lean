@@ -8,96 +8,107 @@ module
 public import Mathlib.GroupTheory.Exponent
 public import Mathlib.RingTheory.WittVector.TeichmullerSeries
 public import TauCeti.RingTheory.WittVector.Truncated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt vectors of an ideal
 
-For an ideal `I` of a commutative ring `A`, the *Witt ideal* `W(I) ⊆ W(A)` is the kernel of
-`W(A) → W(A ⧸ I)`: the Witt vectors all of whose coordinates lie in `I`. Its truncated analogue
-`W_n(I) ⊆ W_n(A)` is the kernel of `W_n(A) → W_n(A ⧸ I)`. These are the sections over an affine
-open of the Witt ideal sheaves `W I` and `W_n I` attached to a quasi-coherent ideal sheaf `I` of
-a scheme of characteristic `p`, whose cohomology defines Witt vector cohomology with ideal
-coefficients.
+For an ideal $`I` of a commutative ring $`A`, the _Witt ideal_ $`W(I) \subseteq W(A)` is the kernel
+of $`W(A) \to W(A / I)`: the Witt vectors all of whose coordinates lie in $`I`. Its truncated
+analogue $`W_n(I) \subseteq W_n(A)` is the kernel of $`W_n(A) \to W_n(A / I)`. These are the
+sections over an affine open of the Witt ideal sheaves $`W I` and $`W_n I` attached to a
+quasi-coherent ideal sheaf $`I` of a scheme of characteristic $`p`, whose cohomology defines Witt
+vector cohomology with ideal coefficients.
 
-We record the characterizing API: membership is coordinatewise, the kernel of `W(f)` is the Witt
-ideal of the kernel of `f` and its image is described coordinatewise, Witt ideals commute with
-sums and intersections of ideals and are compatible with preimages and with images under
-surjections, `W(A) ⧸ W(I) ≃ W(A ⧸ I)`, and the Witt ideal is stable under Teichmüller lifts of
-`I`, Frobenius and Verschiebung. Truncation maps `W(I)` onto `W_n(I)` and `W_m(I)` onto `W_n(I)`
-for `n ≤ m`, and the Witt vectors in `W(I)` whose first `n` coordinates vanish are exactly the
-`V^n y` with `y ∈ W(I)`. These are the affine forms of the exact sequences of Witt ideal sheaves.
+We record the characterizing API: membership is coordinatewise, the kernel of $`W(f)` is the Witt
+ideal of the kernel of $`f` and its image is described coordinatewise, Witt ideals commute with sums
+and intersections of ideals and are compatible with preimages and with images under surjections,
+$`W(A) / W(I) \simeq W(A / I)`, and the Witt ideal is stable under Teichmüller lifts of $`I`,
+Frobenius and Verschiebung. Truncation maps $`W(I)` onto $`W_n(I)` and $`W_m(I)` onto $`W_n(I)` for
+$`n \le m`, and the Witt vectors in $`W(I)` whose first $`n` coordinates vanish are exactly the
+$`V^n y` with $`y \in W(I)`. These are the affine forms of the exact sequences of Witt ideal
+sheaves.
 
-In characteristic `p` the Frobenius raises each coordinate to its `p`-th power and `V ∘ F = p`.
-Hence if `a ^ p ^ c ∈ I` for every `a ∈ J`, then `F^c` and multiplication by `p ^ c` carry `W(J)`
-into `W(I)` (`WittVector.mul_p_pow_mem_ideal`). For a nil ideal `N` of uniform exponent `p ^ c`,
-for instance any ideal of a noetherian ring contained in the nilradical, `p ^ c` kills `W(N)`, so
-`W(N)` has bounded `p`-power torsion. This is why rational Witt vector cohomology does not see
-nilpotents.
+In characteristic $`p` the Frobenius raises each coordinate to its $`p`-th power and
+$`V \circ F = p`. Hence if $`a^{p^c} \in I` for every $`a \in J`, then $`F^c` and multiplication by
+$`p^c` carry $`W(J)` into $`W(I)` ({forward}`WittVector.mul_p_pow_mem_ideal`). For a nil ideal $`N`
+of uniform exponent $`p^c`, for instance any ideal of a noetherian ring contained in the nilradical,
+$`p^c` kills $`W(N)`, so $`W(N)` has bounded $`p`-power torsion. This is why rational Witt vector
+cohomology does not see nilpotents.
 
-For an ideal `𝔪` of a subring `O` of a ring `K`, we also consider the additive subgroup
-`W(𝔪) + p^n W(K)` of `W(K)` (`TauCeti.WittVector.idealModPow`), the image of `W(𝔪)` plus the
-multiples of `p^n`. When `K` is perfect of characteristic `p`, it consists of the Witt vectors
-whose first `n` coordinates lie in `𝔪`.
+For an ideal $`\mathfrak{m}` of a subring $`O` of a ring $`K`, we also consider the additive
+subgroup $`W(\mathfrak{m}) + p^n W(K)` of $`W(K)` ({forward}`TauCeti.WittVector.idealModPow`), the
+image of $`W(\mathfrak{m})` plus the multiples of $`p^n`. When $`K` is perfect of characteristic
+$`p`, it consists of the Witt vectors whose first $`n` coordinates lie in $`\mathfrak{m}`.
 
 ## Main definitions
 
-* `WittVector.ideal p I`: the Witt ideal `W(I) = ker (W(A) → W(A ⧸ I))`.
-* `TruncatedWittVector.ideal p n I`: the truncated Witt ideal `W_n(I)`.
-* `TauCeti.WittVector.idealModPow p 𝔪 n`: for an ideal `𝔪` of a subring `O ⊆ K`, the additive
-  subgroup `W(𝔪) + p^n W(K)` of `W(K)`.
-* `WittVector.quotientIdealEquiv p I`: the isomorphism `W(A) ⧸ W(I) ≃+* W(A ⧸ I)`, and its
-  truncated analogue `TruncatedWittVector.quotientIdealEquiv p n I`.
-* `WittVector.idealConstantCoeff p I`: the restriction of the zeroth Witt coordinate to an
-  additive homomorphism `W(I) →+ I`.
+* {forward}`WittVector.ideal` applied to $`p` and $`I`: the Witt ideal
+  $`W(I) = \ker (W(A) \to W(A / I))`.
+* {forward}`TruncatedWittVector.ideal` applied to $`p`, $`n` and $`I`: the truncated Witt ideal
+  $`W_n(I)`.
+* {forward}`TauCeti.WittVector.idealModPow` applied to $`p`, $`\mathfrak{m}` and $`n`: for an
+  ideal $`\mathfrak{m}` of a subring $`O \subseteq K`, the additive subgroup
+  $`W(\mathfrak{m}) + p^n W(K)` of $`W(K)`.
+* {forward}`WittVector.quotientIdealEquiv` applied to $`p` and $`I`: the isomorphism
+  $`W(A) / W(I) \simeq_{+*} W(A / I)`, and its truncated analogue
+  {forward}`TruncatedWittVector.quotientIdealEquiv` applied to $`p`, $`n` and $`I`.
+* {forward}`WittVector.idealConstantCoeff` applied to $`p` and $`I`: the restriction of the zeroth
+  Witt coordinate to an additive homomorphism from $`W(I)` to $`I`.
 
 ## Main results
 
-* `WittVector.mem_ideal_iff`: `x ∈ W(I)` iff every coordinate of `x` lies in `I`.
-* `WittVector.ker_map`: the kernel of `W(f)` is `W(ker f)`.
-* `WittVector.mem_range_map_iff`: a Witt vector lies in the image of `W(f)` iff every coordinate
-  lies in the image of `f`.
-* `WittVector.ideal_sup`, `WittVector.ideal_inf`: `W(I + J) = W(I) + W(J)` and
-  `W(I ∩ J) = W(I) ∩ W(J)`.
-* `TruncatedWittVector.ideal_sup`, `TruncatedWittVector.ideal_inf`: the same for `W_n`.
-* `WittVector.mem_ideal_inf_ker_truncate_iff`: the elements of `W(I)` with vanishing first `n`
-  coordinates are the `V^n y`, `y ∈ W(I)`.
-* `WittVector.idealConstantCoeff_surjective`: `idealConstantCoeff p I` is surjective via
-  Teichmüller lifts.
-* `TruncatedWittVector.map_wittVector_truncate_ideal`: truncation maps `W(I)` onto `W_n(I)`.
-* `WittVector.mul_p_pow_mem_ideal`: in characteristic `p`, if `a ^ p ^ c ∈ I` for all `a ∈ J`,
-  then `x * p ^ c ∈ W(I)` for all `x ∈ W(J)`.
-* `WittVector.exponentExists_ideal`: in characteristic `p`, the Witt ideal of a nil ideal `N`
-  with `a ^ p ^ c = 0` for all `a ∈ N` has an additive exponent.
-* `WittVector.frobenius_mem_ideal_iff_of_isRadical`,
-  `WittVector.p_mul_mem_ideal_iff_of_isRadical`,
-  `WittVector.p_pow_mul_mem_ideal_iff_of_isRadical`: in characteristic `p`, Frobenius and
-  multiplication by `p` (or `p ^ n`) reflect membership in `W(I)` when `I` is radical.
-* `TauCeti.WittVector.mem_idealModPow_iff`: over a perfect ring `K` of characteristic `p`,
-  `x ∈ W(𝔪) + p^n W(K)` iff each of the first `n` coordinates of `x` lies in `𝔪`; this subgroup
-  is stable under Frobenius, and `V^k x` lies in `W(𝔪) + p^(n+k) W(K)` iff `x` lies in
-  `W(𝔪) + p^n W(K)`.
-* `WittVector.forall_mem_ideal_mul_p_pow_mem_ideal_iff`: in characteristic `p`, `p ^ c` carries
-  `W(J)` into `W(I)` exactly when `a ^ p ^ c ∈ I` for all `a ∈ J`; for `I = 0`
-  (`WittVector.forall_mem_ideal_mul_p_pow_eq_zero_iff`), `p ^ c` kills `W(N)` exactly when
-  `a ^ p ^ c = 0` for all `a ∈ N`.
+* {forward}`WittVector.mem_ideal_iff`: $`x \in W(I)` iff every coordinate of $`x` lies in $`I`.
+* {forward}`WittVector.ker_map`: the kernel of $`W(f)` is $`W(\ker f)`.
+* {forward}`WittVector.mem_range_map_iff`: a Witt vector lies in the image of $`W(f)` iff every
+  coordinate lies in the image of $`f`.
+* {forward}`WittVector.ideal_sup`, {forward}`WittVector.ideal_inf`: $`W(I + J) = W(I) + W(J)` and
+  $`W(I \cap J) = W(I) \cap W(J)`.
+* {forward}`TruncatedWittVector.ideal_sup`, {forward}`TruncatedWittVector.ideal_inf`: the same for
+  $`W_n`.
+* {forward}`WittVector.mem_ideal_inf_ker_truncate_iff`: the elements of $`W(I)` with vanishing first
+  $`n` coordinates are the $`V^n y`, $`y \in W(I)`.
+* {forward}`WittVector.idealConstantCoeff_surjective`: {forward}`WittVector.idealConstantCoeff`
+  applied to $`p` and $`I` is surjective via Teichmüller lifts.
+* {forward}`TruncatedWittVector.map_wittVector_truncate_ideal`: truncation maps $`W(I)` onto
+  $`W_n(I)`.
+* {forward}`WittVector.mul_p_pow_mem_ideal`: in characteristic $`p`, if $`a^{p^c} \in I` for all
+  $`a \in J`, then $`x \cdot p^c \in W(I)` for all $`x \in W(J)`.
+* {forward}`WittVector.exponentExists_ideal`: in characteristic $`p`, the Witt ideal of a nil ideal
+  $`N` with $`a^{p^c} = 0` for all $`a \in N` has an additive exponent.
+* {forward}`WittVector.frobenius_mem_ideal_iff_of_isRadical`,
+  {forward}`WittVector.p_mul_mem_ideal_iff_of_isRadical`,
+  {forward}`WittVector.p_pow_mul_mem_ideal_iff_of_isRadical`: in characteristic $`p`, Frobenius and
+  multiplication by $`p` (or $`p^n`) reflect membership in $`W(I)` when $`I` is radical.
+* {forward}`TauCeti.WittVector.mem_idealModPow_iff`: over a perfect ring $`K` of characteristic
+  $`p`, $`x \in W(\mathfrak{m}) + p^n W(K)` iff each of the first $`n` coordinates of $`x` lies in
+  $`\mathfrak{m}`; this subgroup is stable under Frobenius, and $`V^k x` lies in
+  $`W(\mathfrak{m}) + p^{n+k} W(K)` iff $`x` lies in $`W(\mathfrak{m}) + p^n W(K)`.
+* {forward}`WittVector.forall_mem_ideal_mul_p_pow_mem_ideal_iff`: in characteristic $`p`, $`p^c`
+  carries $`W(J)` into $`W(I)` exactly when $`a^{p^c} \in I` for all $`a \in J`; for $`I = 0`
+  ({forward}`WittVector.forall_mem_ideal_mul_p_pow_eq_zero_iff`), $`p^c` kills $`W(N)` exactly when
+  $`a^{p^c} = 0` for all $`a \in N`.
 
 ## References
 
-* [P. Berthelot, S. Bloch, H. Esnault, *On Witt vector cohomology for singular varieties*,
-  Compositio Math. 143 (2007)], §2, opening paragraphs, and Propositions 2.1 and 2.2 with their
+* \[P. Berthelot, S. Bloch, H. Esnault, _On Witt vector cohomology for singular varieties_,
+  Compositio Math. 143 (2007)\], §2, opening paragraphs, and Propositions 2.1 and 2.2 with their
   proofs.
-* [A. Chatzistamatiou, K. Rülling, *Hodge–Witt cohomology and Witt-rational singularities*,
-  Doc. Math. 17 (2012)], Lemma 4.6.2.
+* \[A. Chatzistamatiou, K. Rülling, _Hodge–Witt cohomology and Witt-rational singularities_,
+  Doc. Math. 17 (2012)\], Lemma 4.6.2.
 
 ## Provenance
 
-The radical-ideal saturation lemmas (`WittVector.frobenius_mem_ideal_iff_of_isRadical`,
-`WittVector.p_mul_mem_ideal_iff_of_isRadical`, `WittVector.p_pow_mul_mem_ideal_iff_of_isRadical`)
-and `WittVector.idealConstantCoeff` were adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean`
-(`New.Variety.exists_isReductionMod_wittOfMaxIdeal`).
+The radical-ideal saturation lemmas ({forward}`WittVector.frobenius_mem_ideal_iff_of_isRadical`,
+{forward}`WittVector.p_mul_mem_ideal_iff_of_isRadical`,
+{forward}`WittVector.p_pow_mul_mem_ideal_iff_of_isRadical`) and
+{forward}`WittVector.idealConstantCoeff` were adapted and generalized from grh-lean
+(https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0,
+Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean)
+(the source's theorem New.Variety.exists_isReductionMod_wittOfMaxIdeal).
 -/
 
 public section
@@ -110,27 +121,29 @@ variable (p : ℕ) [hp : Fact p.Prime] {A B : Type*} [CommRing A] [CommRing B]
 
 @[inherit_doc] local notation "𝕎" => WittVector p
 
-/-- The *Witt ideal* `W(I)` of an ideal `I ⊆ A`: the kernel of `W(A) → W(A ⧸ I)`, that is, the
-Witt vectors all of whose coordinates lie in `I` (`WittVector.mem_ideal_iff`). -/
+/-- The _Witt ideal_ $`W(I)` of an ideal $`I \subseteq A`: the kernel of $`W(A) \to W(A / I)`, that
+is, the Witt vectors all of whose coordinates lie in {lean}`I`
+({forward}`WittVector.mem_ideal_iff`). -/
 def ideal (I : Ideal A) : Ideal (𝕎 A) :=
   RingHom.ker (map (Ideal.Quotient.mk I))
 
 variable {p}
 
-/-- A Witt vector lies in the Witt ideal `W(I)` exactly when all of its coordinates lie in `I`. -/
+/-- A Witt vector lies in the Witt ideal $`W(I)` exactly when all of its coordinates lie in
+{lean}`I`. -/
 theorem mem_ideal_iff {I : Ideal A} {x : 𝕎 A} : x ∈ ideal p I ↔ ∀ n, x.coeff n ∈ I := by
   simp only [ideal, RingHom.mem_ker, WittVector.ext_iff, map_coeff, zero_coeff,
     Ideal.Quotient.eq_zero_iff_mem]
 
-/-- The kernel of the map of Witt vectors induced by a ring homomorphism `f` is the Witt ideal of
-the kernel of `f`. -/
+/-- The kernel of the map of Witt vectors induced by a ring homomorphism {lean}`f` is the Witt ideal
+of the kernel of {lean}`f`. -/
 @[simp]
 theorem ker_map (f : A →+* B) : RingHom.ker (map (p := p) f) = ideal p (RingHom.ker f) := by
   ext x
   simp only [RingHom.mem_ker, WittVector.ext_iff, map_coeff, zero_coeff, mem_ideal_iff]
 
-/-- A Witt vector lies in the image of `WittVector.map f` if and only if each of its coordinates
-lies in the image of `f`. -/
+/-- A Witt vector lies in the image of {lean}`WittVector.map (p := p) f` if and only if each of its
+coordinates lies in the image of {lean}`f`. -/
 theorem mem_range_map_iff (f : A →+* B) (x : 𝕎 B) :
     x ∈ Set.range (map f) ↔ ∀ n, x.coeff n ∈ Set.range f := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -143,7 +156,7 @@ theorem mem_range_map_iff (f : A →+* B) (x : 𝕎 B) :
 theorem ideal_mono {I J : Ideal A} (h : I ≤ J) : ideal p I ≤ ideal p J := fun _ hx ↦
   mem_ideal_iff.mpr fun n ↦ h (mem_ideal_iff.mp hx n)
 
-/-- A Teichmüller representative `[a]` lies in `W(I)` exactly when `a ∈ I`. -/
+/-- A Teichmüller representative $`[a]` lies in $`W(I)` exactly when $`a \in I`. -/
 @[simp]
 theorem teichmuller_mem_ideal_iff {I : Ideal A} {a : A} : teichmuller p a ∈ ideal p I ↔ a ∈ I := by
   refine ⟨fun h ↦ teichmuller_coeff_zero p a ▸ mem_ideal_iff.mp h 0, fun ha ↦ ?_⟩
@@ -180,16 +193,16 @@ theorem ideal_inf (I J : Ideal A) : ideal p (I ⊓ J) = ideal p I ⊓ ideal p J 
   ext x
   simp only [mem_ideal_iff, Ideal.mem_inf, forall_and]
 
-/-- Two Witt vectors are congruent modulo `W(I)` exactly when they are coordinatewise congruent
-modulo `I`. -/
+/-- Two Witt vectors are congruent modulo $`W(I)` exactly when they are coordinatewise congruent
+modulo {lean}`I`. -/
 theorem sub_mem_ideal_iff {I : Ideal A} {x y : 𝕎 A} :
     x - y ∈ ideal p I ↔ ∀ n, x.coeff n - y.coeff n ∈ I := by
   simp only [ideal, RingHom.mem_ker, map_sub, sub_eq_zero, WittVector.ext_iff, map_coeff,
     Ideal.Quotient.eq]
 
-/-- Witt ideals commute with sums: `W(I + J) = W(I) + W(J)`. Together with `WittVector.ideal_inf`
-and the surjectivity of `W(A) → W(A ⧸ I)`, this gives the exactness of
-`0 → W(A ⧸ I ∩ J) → W(A ⧸ I) × W(A ⧸ J) → W(A ⧸ (I + J)) → 0`. -/
+/-- Witt ideals commute with sums: $`W(I + J) = W(I) + W(J)`. Together with
+{name}`WittVector.ideal_inf` and the surjectivity of $`W(A) \to W(A / I)`, this gives the exactness
+of $`0 \to W(A / I \cap J) \to W(A / I) \times W(A / J) \to W(A / (I + J)) \to 0`. -/
 @[simp]
 theorem ideal_sup (I J : Ideal A) : ideal p (I ⊔ J) = ideal p I ⊔ ideal p J := by
   refine le_antisymm (fun x hx ↦ ?_) (sup_le (ideal_mono le_sup_left) (ideal_mono le_sup_right))
@@ -201,14 +214,14 @@ theorem ideal_sup (I J : Ideal A) : ideal p (I ⊔ J) = ideal p I ⊔ ideal p J 
   rw [coeff_mk, ← hab, add_sub_cancel_left]
   exact hb n
 
-/-- The preimage of a Witt ideal under `W(f)` is the Witt ideal of the preimage. -/
+/-- The preimage of a Witt ideal under $`W(f)` is the Witt ideal of the preimage. -/
 @[simp]
 theorem comap_map_ideal (f : A →+* B) (J : Ideal B) :
     (ideal p J).comap (map f) = ideal p (J.comap f) := by
   ext x
   simp only [Ideal.mem_comap, mem_ideal_iff, map_coeff]
 
-/-- The image of a Witt ideal under the map of Witt vectors induced by a surjection `f` is the
+/-- The image of a Witt ideal under the map of Witt vectors induced by a surjection {lean}`f` is the
 Witt ideal of the image. -/
 theorem map_map_ideal_of_surjective (f : A →+* B) (hf : Function.Surjective f) (I : Ideal A) :
     (ideal p I).map (map f) = ideal p (I.map f) := by
@@ -225,11 +238,13 @@ theorem map_map_ideal_of_surjective (f : A →+* B) (hf : Function.Surjective f)
     exact Ideal.mem_map_of_mem _ (mem_ideal_iff.mpr ha)
 
 variable (p) in
-/-- The Witt vectors of a quotient: `W(A) ⧸ W(I) ≃+* W(A ⧸ I)`, induced by `W(A) → W(A ⧸ I)`. -/
+/-- The Witt vectors of a quotient: $`W(A) / W(I) \simeq_{+*} W(A / I)`, induced by
+$`W(A) \to W(A / I)`. -/
 def quotientIdealEquiv (I : Ideal A) : 𝕎 A ⧸ ideal p I ≃+* 𝕎 (A ⧸ I) :=
   RingHom.quotientKerEquivOfSurjective (map_surjective _ Ideal.Quotient.mk_surjective)
 
-/-- The isomorphism `W(A) ⧸ W(I) ≃+* W(A ⧸ I)` reduces every coordinate modulo `I`. -/
+/-- The isomorphism $`W(A) / W(I) \simeq_{+*} W(A / I)` reduces every coordinate modulo {lean}`I`.
+-/
 @[simp]
 theorem quotientIdealEquiv_mk (I : Ideal A) (x : 𝕎 A) :
     quotientIdealEquiv p I (Ideal.Quotient.mk _ x) = map (Ideal.Quotient.mk I) x :=
@@ -241,7 +256,7 @@ theorem frobenius_mem_ideal {I : Ideal A} {x : 𝕎 A} (hx : x ∈ ideal p I) :
   rw [ideal, RingHom.mem_ker] at hx ⊢
   rw [(frobenius_isPoly p).map, hx, map_zero]
 
-/-- A Verschiebung `V x` lies in the Witt ideal `W(I)` exactly when `x` does. -/
+/-- A Verschiebung $`V(x)` lies in the Witt ideal $`W(I)` exactly when {lean}`x` does. -/
 @[simp]
 theorem verschiebung_mem_ideal_iff {I : Ideal A} {x : 𝕎 A} :
     verschiebung x ∈ ideal p I ↔ x ∈ ideal p I := by
@@ -251,7 +266,7 @@ theorem verschiebung_mem_ideal_iff {I : Ideal A} {x : 𝕎 A} :
   | zero => simpa only [verschiebung_coeff_zero] using I.zero_mem
   | succ n => simpa only [verschiebung_coeff_succ] using h n
 
-/-- An iterated Verschiebung `V^n x` lies in `W(I)` exactly when `x` does. -/
+/-- An iterated Verschiebung $`V^n x` lies in $`W(I)` exactly when {lean}`x` does. -/
 @[simp]
 theorem iterate_verschiebung_mem_ideal_iff {I : Ideal A} {x : 𝕎 A} (n : ℕ) :
     verschiebung^[n] x ∈ ideal p I ↔ x ∈ ideal p I := by
@@ -259,8 +274,8 @@ theorem iterate_verschiebung_mem_ideal_iff {I : Ideal A} {x : 𝕎 A} (n : ℕ) 
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', verschiebung_mem_ideal_iff, ih]
 
-/-- The elements of `W(I)` whose first `n` Witt coordinates vanish are exactly the iterated
-Verschiebungs `V^n y` of elements `y ∈ W(I)`. -/
+/-- The elements of $`W(I)` whose first {lean}`n` Witt coordinates vanish are exactly the iterated
+Verschiebungs $`V^n y` of elements $`y \in W(I)`. -/
 theorem mem_ideal_inf_ker_truncate_iff {I : Ideal A} {x : 𝕎 A} (n : ℕ) :
     x ∈ ideal p I ⊓ RingHom.ker (truncate n) ↔ ∃ y ∈ ideal p I, verschiebung^[n] y = x := by
   rw [Submodule.mem_inf, mem_ker_truncate]
@@ -273,7 +288,7 @@ theorem mem_ideal_inf_ker_truncate_iff {I : Ideal A} {x : 𝕎 A} (n : ℕ) :
     exact ⟨(iterate_verschiebung_mem_ideal_iff n).mpr hy,
       fun i hi ↦ iterate_verschiebung_coeff_eq_zero y hi⟩
 
-/-- The zeroth coordinate maps the Witt ideal `W(I)` onto `I`. -/
+/-- The zeroth coordinate maps the Witt ideal $`W(I)` onto {lean}`I`. -/
 @[simp]
 theorem map_constantCoeff_ideal (I : Ideal A) : (ideal p I).map constantCoeff = I := by
   refine le_antisymm (Ideal.map_le_iff_le_comap.mpr fun x hx ↦ ?_) fun a ha ↦ ?_
@@ -285,7 +300,7 @@ section ConstantCoeff
 
 variable (p)
 
-/-- The zeroth Witt coordinate restricted to an additive homomorphism `W(I) →+ I`. -/
+/-- The zeroth Witt coordinate restricted to an additive homomorphism from $`W(I)` to $`I`. -/
 def idealConstantCoeff (I : Ideal A) : ideal p I →+ I where
   toFun x := ⟨x.val.coeff 0, mem_ideal_iff.mp x.property 0⟩
   map_zero' := Subtype.ext (zero_coeff p A 0)
@@ -296,8 +311,8 @@ theorem idealConstantCoeff_apply (I : Ideal A) (x : ideal p I) :
     (idealConstantCoeff p I x : A) = x.val.coeff 0 := by
   rfl
 
-/-- The zeroth Witt coordinate `W(I) →+ I` is surjective: every `a ∈ I` is lifted by its
-Teichmüller representative `[a] ∈ W(I)`. -/
+/-- The zeroth Witt coordinate from $`W(I)` to $`I` is surjective: every $`a \in I` is lifted by its
+Teichmüller representative $`[a] \in W(I)`. -/
 theorem idealConstantCoeff_surjective (I : Ideal A) :
     Function.Surjective (idealConstantCoeff p I) := fun a ↦
   ⟨⟨teichmuller p a.val, teichmuller_mem_ideal_iff.mpr a.property⟩,
@@ -309,24 +324,24 @@ section CharP
 
 variable [CharP A p]
 
-/-- In characteristic `p`, Frobenius reflects membership in the Witt ideal `W(I)` whenever `I` is
-a radical ideal. -/
+/-- In characteristic {lean}`p`, Frobenius reflects membership in the Witt ideal $`W(I)` whenever
+{lean}`I` is a radical ideal. -/
 @[simp]
 theorem frobenius_mem_ideal_iff_of_isRadical {I : Ideal A} (hI : I.IsRadical) {x : 𝕎 A} :
     frobenius x ∈ ideal p I ↔ x ∈ ideal p I := by
   refine ⟨fun hx ↦ mem_ideal_iff.mpr fun n ↦ hI ⟨p, ?_⟩, frobenius_mem_ideal⟩
   simpa only [coeff_frobenius_charP] using mem_ideal_iff.mp hx n
 
-/-- In characteristic `p`, multiplication by `p` reflects membership in the Witt ideal `W(I)`
-whenever `I` is a radical ideal. -/
+/-- In characteristic {lean}`p`, multiplication by {lean}`p` reflects membership in the Witt ideal
+$`W(I)` whenever {lean}`I` is a radical ideal. -/
 @[simp]
 theorem p_mul_mem_ideal_iff_of_isRadical {I : Ideal A} (hI : I.IsRadical) {x : 𝕎 A} :
     (p : 𝕎 A) * x ∈ ideal p I ↔ x ∈ ideal p I := by
   rw [mul_comm, ← verschiebung_frobenius, verschiebung_mem_ideal_iff,
     frobenius_mem_ideal_iff_of_isRadical hI]
 
-/-- In characteristic `p`, multiplication by `p ^ n` reflects membership in the Witt ideal `W(I)`
-whenever `I` is a radical ideal. -/
+/-- In characteristic {lean}`p`, multiplication by $`p^n` reflects membership in the Witt ideal
+$`W(I)` whenever {lean}`I` is a radical ideal. -/
 @[simp]
 theorem p_pow_mul_mem_ideal_iff_of_isRadical {I : Ideal A} (hI : I.IsRadical) (n : ℕ) {x : 𝕎 A} :
     (p : 𝕎 A) ^ n * x ∈ ideal p I ↔ x ∈ ideal p I := by
@@ -335,36 +350,36 @@ theorem p_pow_mul_mem_ideal_iff_of_isRadical {I : Ideal A} (hI : I.IsRadical) (n
   | succ n ih =>
     rw [pow_succ', mul_assoc, p_mul_mem_ideal_iff_of_isRadical hI, ih]
 
-/-- In characteristic `p`, if `a ^ p ^ c ∈ I` for every `a ∈ J`, then the iterated Frobenius
-`F^c` carries `W(J)` into `W(I)`. -/
+/-- In characteristic {lean}`p`, if $`a^{p^c} \in I` for every $`a \in J`, then the iterated
+Frobenius $`F^c` carries $`W(J)` into $`W(I)`. -/
 theorem iterate_frobenius_mem_ideal {I J : Ideal A} {c : ℕ} (h : ∀ a ∈ J, a ^ p ^ c ∈ I)
     {x : 𝕎 A} (hx : x ∈ ideal p J) : frobenius^[c] x ∈ ideal p I :=
   mem_ideal_iff.mpr fun n ↦ iterate_frobenius_coeff x c n ▸ h _ (mem_ideal_iff.mp hx n)
 
-/-- In characteristic `p`, if `a ^ p ^ c ∈ I` for every `a ∈ J`, then multiplication by `p ^ c`
-carries `W(J)` into `W(I)`. -/
+/-- In characteristic {lean}`p`, if $`a^{p^c} \in I` for every $`a \in J`, then multiplication by
+$`p^c` carries $`W(J)` into $`W(I)`. -/
 theorem mul_p_pow_mem_ideal {I J : Ideal A} {c : ℕ} (h : ∀ a ∈ J, a ^ p ^ c ∈ I)
     {x : 𝕎 A} (hx : x ∈ ideal p J) : x * (p : 𝕎 A) ^ c ∈ ideal p I := by
   rw [← iterate_verschiebung_iterate_frobenius, iterate_verschiebung_mem_ideal_iff]
   exact iterate_frobenius_mem_ideal h hx
 
-/-- In characteristic `p`, if `a ^ p ^ c = 0` for every `a ∈ N`, then `p ^ c` kills the Witt
-ideal `W(N)`. -/
+/-- In characteristic {lean}`p`, if $`a^{p^c} = 0` for every $`a \in N`, then $`p^c` kills the Witt
+ideal $`W(N)`. -/
 theorem mul_p_pow_eq_zero_of_mem_ideal {N : Ideal A} {c : ℕ} (h : ∀ a ∈ N, a ^ p ^ c = 0)
     {x : 𝕎 A} (hx : x ∈ ideal p N) : x * (p : 𝕎 A) ^ c = 0 := by
   simpa only [ideal_bot, Ideal.mem_bot] using
     mul_p_pow_mem_ideal (I := ⊥) (fun a ha ↦ (Ideal.mem_bot).mpr (h a ha)) hx
 
-/-- In characteristic `p`, the Witt ideal of a nil ideal of bounded exponent, one in which a
-single power `a ^ p ^ c` of every element vanishes, has an additive exponent: one positive
-integer kills all of `W(N)`. -/
+/-- In characteristic {lean}`p`, the Witt ideal of a nil ideal of bounded exponent, one in which a
+single power $`a^{p^c}` of every element vanishes, has an additive exponent: one positive
+integer kills all of $`W(N)`. -/
 theorem exponentExists_ideal {N : Ideal A} {c : ℕ} (h : ∀ a ∈ N, a ^ p ^ c = 0) :
     AddMonoid.ExponentExists (ideal p N) := by
   refine ⟨p ^ c, pow_pos hp.out.pos c, fun x ↦ Subtype.ext ?_⟩
   simpa [← Nat.cast_pow, Nat.cast_comm] using mul_p_pow_eq_zero_of_mem_ideal h x.property
 
-/-- In characteristic `p`, multiplication by `p ^ c` carries `W(J)` into `W(I)` exactly when
-`a ^ p ^ c ∈ I` for every `a ∈ J`. -/
+/-- In characteristic {lean}`p`, multiplication by $`p^c` carries $`W(J)` into $`W(I)` exactly when
+$`a^{p^c} \in I` for every $`a \in J`. -/
 theorem forall_mem_ideal_mul_p_pow_mem_ideal_iff {I J : Ideal A} {c : ℕ} :
     (∀ x ∈ ideal p J, x * (p : 𝕎 A) ^ c ∈ ideal p I) ↔ ∀ a ∈ J, a ^ p ^ c ∈ I := by
   refine ⟨fun h a ha ↦ ?_, fun h _ ↦ mul_p_pow_mem_ideal h⟩
@@ -372,8 +387,8 @@ theorem forall_mem_ideal_mul_p_pow_mem_ideal_iff {I J : Ideal A} {c : ℕ} :
   rw [← teichmuller_mul_pow_coeff]
   exact mem_ideal_iff.mp (h _ (teichmuller_mem_ideal_iff.mpr ha)) c
 
-/-- In characteristic `p`, `p ^ c` kills the Witt ideal `W(N)` exactly when `a ^ p ^ c = 0` for
-every `a ∈ N`. -/
+/-- In characteristic {lean}`p`, $`p^c` kills the Witt ideal $`W(N)` exactly when $`a^{p^c} = 0` for
+every $`a \in N`. -/
 theorem forall_mem_ideal_mul_p_pow_eq_zero_iff {N : Ideal A} {c : ℕ} :
     (∀ x ∈ ideal p N, x * (p : 𝕎 A) ^ c = 0) ↔ ∀ a ∈ N, a ^ p ^ c = 0 := by
   simpa only [ideal_bot, Ideal.mem_bot] using
@@ -391,37 +406,38 @@ variable (p : ℕ) [hp : Fact p.Prime] {A B : Type*} [CommRing A] [CommRing B]
 
 @[inherit_doc] local notation "𝕎" => WittVector p
 
-/-- The *truncated Witt ideal* `W_n(I)` of an ideal `I ⊆ A`: the kernel of
-`W_n(A) → W_n(A ⧸ I)`, that is, the truncated Witt vectors all of whose coordinates lie in `I`
-(`TruncatedWittVector.mem_ideal_iff`). -/
+/-- The _truncated Witt ideal_ $`W_n(I)` of an ideal $`I \subseteq A`: the kernel of
+$`W_n(A) \to W_n(A / I)`, that is, the truncated Witt vectors all of whose coordinates lie in
+{lean}`I` ({forward}`TruncatedWittVector.mem_ideal_iff`). -/
 def ideal (n : ℕ) (I : Ideal A) : Ideal (TruncatedWittVector p n A) :=
   RingHom.ker (map n (Ideal.Quotient.mk I))
 
 variable {p}
 
-/-- A truncated Witt vector lies in `W_n(I)` exactly when all of its coordinates lie in `I`. -/
+/-- A truncated Witt vector lies in $`W_n(I)` exactly when all of its coordinates lie in {lean}`I`.
+-/
 @[simp]
 theorem mem_ideal_iff {n : ℕ} {I : Ideal A} {x : TruncatedWittVector p n A} :
     x ∈ ideal p n I ↔ ∀ i, x.coeff i ∈ I := by
   simp only [ideal, RingHom.mem_ker, TruncatedWittVector.ext_iff, map_coeff, coeff_zero,
     Ideal.Quotient.eq_zero_iff_mem]
 
-/-- The kernel of the map of truncated Witt vectors induced by `f` is the truncated Witt ideal of
-the kernel of `f`. -/
+/-- The kernel of the map of truncated Witt vectors induced by {lean}`f` is the truncated Witt ideal
+of the kernel of {lean}`f`. -/
 @[simp]
 theorem ker_map (n : ℕ) (f : A →+* B) :
     RingHom.ker (map (p := p) n f) = ideal p n (RingHom.ker f) := by
   ext x
   simp only [RingHom.mem_ker, TruncatedWittVector.ext_iff, map_coeff, coeff_zero, mem_ideal_iff]
 
-/-- Two truncated Witt vectors are congruent modulo `W_n(I)` exactly when they are
-coordinatewise congruent modulo `I`. -/
+/-- Two truncated Witt vectors are congruent modulo $`W_n(I)` exactly when they are
+coordinatewise congruent modulo {lean}`I`. -/
 theorem sub_mem_ideal_iff {n : ℕ} {I : Ideal A} {x y : TruncatedWittVector p n A} :
     x - y ∈ ideal p n I ↔ ∀ i, x.coeff i - y.coeff i ∈ I := by
   simp only [ideal, RingHom.mem_ker, map_sub, sub_eq_zero, TruncatedWittVector.ext_iff,
     map_coeff, Ideal.Quotient.eq]
 
-/-- The preimage of a truncated Witt ideal under `W_n(f)` is the truncated Witt ideal of the
+/-- The preimage of a truncated Witt ideal under $`W_n(f)` is the truncated Witt ideal of the
 preimage. -/
 @[simp]
 theorem comap_map_ideal (n : ℕ) (f : A →+* B) (J : Ideal B) :
@@ -430,19 +446,20 @@ theorem comap_map_ideal (n : ℕ) (f : A →+* B) (J : Ideal B) :
   simp only [Ideal.mem_comap, mem_ideal_iff, map_coeff]
 
 variable (p) in
-/-- The truncated Witt vectors of a quotient: `W_n(A) ⧸ W_n(I) ≃+* W_n(A ⧸ I)`. -/
+/-- The truncated Witt vectors of a quotient: $`W_n(A) / W_n(I) \simeq_{+*} W_n(A / I)`. -/
 def quotientIdealEquiv (n : ℕ) (I : Ideal A) :
     TruncatedWittVector p n A ⧸ ideal p n I ≃+* TruncatedWittVector p n (A ⧸ I) :=
   RingHom.quotientKerEquivOfSurjective (map_surjective n _ Ideal.Quotient.mk_surjective)
 
-/-- The isomorphism `W_n(A) ⧸ W_n(I) ≃+* W_n(A ⧸ I)` reduces every coordinate modulo `I`. -/
+/-- The isomorphism $`W_n(A) / W_n(I) \simeq_{+*} W_n(A / I)` reduces every coordinate modulo
+{lean}`I`. -/
 @[simp]
 theorem quotientIdealEquiv_mk (n : ℕ) (I : Ideal A) (x : TruncatedWittVector p n A) :
     quotientIdealEquiv p n I (Ideal.Quotient.mk _ x) = map n (Ideal.Quotient.mk I) x :=
   RingHom.quotientKerEquivOfSurjective_apply_mk _ x
 
-/-- Truncation `W(A) → W_n(A)` maps the Witt ideal `W(I)` onto the truncated Witt ideal
-`W_n(I)`. -/
+/-- Truncation $`W(A) \to W_n(A)` maps the Witt ideal $`W(I)` onto the truncated Witt ideal
+$`W_n(I)`. -/
 @[simp]
 theorem map_wittVector_truncate_ideal (n : ℕ) (I : Ideal A) :
     (WittVector.ideal p I).map (WittVector.truncate n) = ideal p n I := by
@@ -457,7 +474,7 @@ theorem map_wittVector_truncate_ideal (n : ℕ) (I : Ideal A) :
     · rw [coeff_out_eq_zero_of_le y hk]
       exact I.zero_mem
 
-/-- For `m ≤ n`, truncation `W_n(A) → W_m(A)` maps `W_n(I)` onto `W_m(I)`. -/
+/-- For $`m \le n`, truncation $`W_n(A) \to W_m(A)` maps $`W_n(I)` onto $`W_m(I)`. -/
 @[simp]
 theorem map_truncate_ideal {m n : ℕ} (hm : m ≤ n) (I : Ideal A) :
     (ideal p n I).map (truncate hm) = ideal p m I := by
@@ -465,7 +482,7 @@ theorem map_truncate_ideal {m n : ℕ} (hm : m ≤ n) (I : Ideal A) :
     map_wittVector_truncate_ideal]
 
 /-- The image of a truncated Witt ideal under the map of truncated Witt vectors induced by a
-surjection `f` is the truncated Witt ideal of the image. -/
+surjection {lean}`f` is the truncated Witt ideal of the image. -/
 theorem map_map_ideal_of_surjective (n : ℕ) (f : A →+* B) (hf : Function.Surjective f)
     (I : Ideal A) : (ideal p n I).map (map n f) = ideal p n (I.map f) := by
   have hcomp : (map n f).comp (WittVector.truncate n) =
@@ -496,7 +513,7 @@ theorem ideal_inf (n : ℕ) (I J : Ideal A) : ideal p n (I ⊓ J) = ideal p n I 
   ext x
   simp only [mem_ideal_iff, Ideal.mem_inf, forall_and]
 
-/-- Truncated Witt ideals commute with sums: `W_n(I + J) = W_n(I) + W_n(J)`. -/
+/-- Truncated Witt ideals commute with sums: $`W_n(I + J) = W_n(I) + W_n(J)`. -/
 @[simp]
 theorem ideal_sup (n : ℕ) (I J : Ideal A) : ideal p n (I ⊔ J) = ideal p n I ⊔ ideal p n J := by
   simp only [← map_wittVector_truncate_ideal, WittVector.ideal_sup, Ideal.map_sup]
@@ -505,7 +522,8 @@ end TruncatedWittVector
 
 namespace TauCeti.WittVector
 
-/-! ### The subgroups `W(𝔪) + p^n W(K)` for an ideal `𝔪` of a subring `O ⊆ K` -/
+/-! ### The subgroups $`W(\mathfrak{m}) + p^n W(K)` for an ideal $`\mathfrak{m}` of a subring
+$`O \subseteq K` -/
 
 open _root_.WittVector
 
@@ -513,49 +531,51 @@ variable (p : ℕ) [hp : Fact p.Prime] {K : Type*} [CommRing K]
 
 @[inherit_doc] local notation "𝕎" => _root_.WittVector p
 
-/-- For an ideal `𝔪` of a subring `O ⊆ K`, the additive subgroup `W(𝔪) + p^n W(K)` of `W(K)`:
-the Witt vectors over `K` congruent modulo `p^n` to the image of a Witt vector all of whose
-coordinates lie in `𝔪`. Over a perfect ring of characteristic `p` these are the Witt vectors
-whose first `n` coordinates lie in `𝔪` (`TauCeti.WittVector.mem_idealModPow_iff`). -/
+/-- For an ideal {lean}`𝔪` of a subring $`O \subseteq K`, the additive subgroup
+$`W(\mathfrak{m}) + p^n W(K)` of $`W(K)`: the Witt vectors over {lean}`K` congruent modulo $`p^n` to
+the image of a Witt vector all of whose coordinates lie in {lean}`𝔪`. Over a perfect ring of
+characteristic {lean}`p` these are the Witt vectors whose first {lean}`n` coordinates lie in
+{lean}`𝔪` ({forward}`TauCeti.WittVector.mem_idealModPow_iff`). -/
 def idealModPow {O : Subring K} (𝔪 : Ideal O) (n : ℕ) : AddSubgroup (𝕎 K) :=
   (ideal p 𝔪).toAddSubgroup.map (map O.subtype).toAddMonoidHom ⊔
     (Ideal.span {(p : 𝕎 K) ^ n}).toAddSubgroup
 
 variable {p} {O : Subring K} {𝔪 : Ideal O}
 
-/-- `idealModPow p 𝔪 n` is the sum of the image of `W(𝔪)` and the ideal `p^n W(K)`. -/
+/-- {lean}`idealModPow p 𝔪 n` is the sum of the image of $`W(\mathfrak{m})` and the ideal
+$`p^n W(K)`. -/
 theorem idealModPow_def (n : ℕ) : idealModPow p 𝔪 n =
     (ideal p 𝔪).toAddSubgroup.map (map O.subtype).toAddMonoidHom ⊔
       (Ideal.span {(p : 𝕎 K) ^ n}).toAddSubgroup :=
   (rfl)
 
-/-- A Witt vector lies in `W(𝔪) + p^n W(K)` exactly when it is the sum of the image of an element
-of `W(𝔪)` and a multiple of `p^n`. -/
+/-- A Witt vector lies in $`W(\mathfrak{m}) + p^n W(K)` exactly when it is the sum of the image of
+an element of $`W(\mathfrak{m})` and a multiple of $`p^n`. -/
 theorem mem_idealModPow {n : ℕ} {x : 𝕎 K} : x ∈ idealModPow p 𝔪 n ↔
     ∃ w ∈ ideal p 𝔪, ∃ y ∈ Ideal.span {(p : 𝕎 K) ^ n}, map O.subtype w + y = x := by
   simp [idealModPow, AddSubgroup.mem_sup]
 
-/-- The image of the Witt ideal `W(𝔪)` lies in `W(𝔪) + p^n W(K)`. -/
+/-- The image of the Witt ideal $`W(\mathfrak{m})` lies in $`W(\mathfrak{m}) + p^n W(K)`. -/
 theorem map_mem_idealModPow {w : 𝕎 O} (hw : w ∈ ideal p 𝔪) (n : ℕ) :
     map O.subtype w ∈ idealModPow p 𝔪 n :=
   AddSubgroup.mem_sup_left ⟨w, hw, rfl⟩
 
-/-- The multiples of `p^n` lie in `W(𝔪) + p^n W(K)`. -/
+/-- The multiples of $`p^n` lie in $`W(\mathfrak{m}) + p^n W(K)`. -/
 theorem mem_idealModPow_of_mem_span {n : ℕ} {x : 𝕎 K}
     (hx : x ∈ Ideal.span {(p : 𝕎 K) ^ n}) : x ∈ idealModPow p 𝔪 n :=
   AddSubgroup.mem_sup_right hx
 
-/-- Every Witt vector lies in `W(𝔪) + p^0 W(K)`. -/
+/-- Every Witt vector lies in $`W(\mathfrak{m}) + p^0 W(K)`. -/
 @[simp]
 theorem idealModPow_zero : idealModPow p 𝔪 0 = ⊤ :=
   eq_top_iff.mpr fun _ _ ↦ mem_idealModPow_of_mem_span (by simp)
 
-/-- The subgroups `W(𝔪) + p^n W(K)` decrease as `n` grows. -/
+/-- The subgroups $`W(\mathfrak{m}) + p^n W(K)` decrease as $`n` grows. -/
 theorem idealModPow_antitone : Antitone (idealModPow p 𝔪) := fun _ _ h ↦
   sup_le_sup_left (Submodule.toAddSubgroup_mono
     (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow _ h))) _
 
-/-- `W(𝔪) + p^n W(K)` is stable under the Witt vector Frobenius. -/
+/-- $`W(\mathfrak{m}) + p^n W(K)` is stable under the Witt vector Frobenius. -/
 theorem frobenius_mem_idealModPow {n : ℕ} {x : 𝕎 K} (hx : x ∈ idealModPow p 𝔪 n) :
     frobenius x ∈ idealModPow p 𝔪 n := by
   obtain ⟨w, hw, y, hy, rfl⟩ := mem_idealModPow.mp hx
@@ -567,8 +587,8 @@ theorem frobenius_mem_idealModPow {n : ℕ} {x : 𝕎 K} (hx : x ∈ idealModPow
 
 variable [CharP K p] [PerfectRing K p]
 
-/-- Over a perfect ring of characteristic `p`, a Witt vector lies in `W(𝔪) + p^n W(K)` exactly
-when its first `n` coordinates lie in `𝔪`. -/
+/-- Over a perfect ring of characteristic {lean}`p`, a Witt vector lies in
+$`W(\mathfrak{m}) + p^n W(K)` exactly when its first {lean}`n` coordinates lie in {lean}`𝔪`. -/
 theorem mem_idealModPow_iff {n : ℕ} {x : 𝕎 K} :
     x ∈ idealModPow p 𝔪 n ↔ ∀ i < n, ∃ a ∈ 𝔪, (a : K) = x.coeff i := by
   constructor
@@ -594,13 +614,14 @@ theorem mem_idealModPow_iff {n : ℕ} {x : 𝕎 K} :
       simpa [w, hi] using (h i hi).choose_spec.2.symm
     simpa using add_mem (map_mem_idealModPow hw n) (mem_idealModPow_of_mem_span hsub)
 
-/-- A Witt vector lies in `W(𝔪) + p W(K)` exactly when its zeroth coordinate lies in `𝔪`. -/
+/-- A Witt vector lies in $`W(\mathfrak{m}) + p W(K)` exactly when its zeroth coordinate lies in
+{lean}`𝔪`. -/
 theorem mem_idealModPow_one_iff {x : 𝕎 K} :
     x ∈ idealModPow p 𝔪 1 ↔ ∃ a ∈ 𝔪, (a : K) = x.coeff 0 := by
   simp [mem_idealModPow_iff]
 
-/-- A Verschiebung `V x` lies in `W(𝔪) + p^(n+1) W(K)` exactly when `x` lies in
-`W(𝔪) + p^n W(K)`. -/
+/-- A Verschiebung $`V(x)` lies in $`W(\mathfrak{m}) + p^{n+1} W(K)` exactly when {lean}`x` lies in
+$`W(\mathfrak{m}) + p^n W(K)`. -/
 @[simp]
 theorem verschiebung_mem_idealModPow_succ_iff {n : ℕ} {x : 𝕎 K} :
     verschiebung x ∈ idealModPow p 𝔪 (n + 1) ↔ x ∈ idealModPow p 𝔪 n := by
@@ -612,8 +633,8 @@ theorem verschiebung_mem_idealModPow_succ_iff {n : ℕ} {x : 𝕎 K} :
     · exact ⟨0, 𝔪.zero_mem, by simp⟩
     · simpa only [verschiebung_coeff_succ] using h i (Nat.succ_lt_succ_iff.mp hi)
 
-/-- An iterated Verschiebung `V^k x` lies in `W(𝔪) + p^(n+k) W(K)` exactly when `x` lies in
-`W(𝔪) + p^n W(K)`. -/
+/-- An iterated Verschiebung $`V^k x` lies in $`W(\mathfrak{m}) + p^{n+k} W(K)` exactly when
+{lean}`x` lies in $`W(\mathfrak{m}) + p^n W(K)`. -/
 @[simp]
 theorem iterate_verschiebung_mem_idealModPow_add_iff {n k : ℕ} {x : 𝕎 K} :
     verschiebung^[k] x ∈ idealModPow p 𝔪 (n + k) ↔ x ∈ idealModPow p 𝔪 n := by

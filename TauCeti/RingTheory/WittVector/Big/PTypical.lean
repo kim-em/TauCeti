@@ -12,50 +12,59 @@ public import TauCeti.RingTheory.WittVector.Truncated.Verschiebung
 
 import TauCeti.Algebra.Regular.NatCast
 import TauCeti.RingTheory.WittVector.Ramified.PTypical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Big Witt vectors indexed by powers of a prime
 
-For a prime `p`, the ghost polynomial `w_{p ^ n} = ∑_{i ≤ n} p ^ i * x_{p ^ i} ^ (p ^ (n - i))`
-of the big Witt vectors is the `n`-th `p`-typical Witt polynomial in the coordinates
-`x_{p ^ i}`. Reindexing coordinates by `p ^ i ↦ i` therefore identifies the big Witt vectors
-indexed by the powers of `p` with Mathlib's `p`-typical Witt vectors, and the big Witt vectors
-indexed by the divisors of `p ^ a` with the truncated Witt vectors of length `a + 1`. These
+For a prime $`p`, the ghost polynomial $`w_{p^n} = \sum_{i \le n} p^i \cdot x_{p^i}^{p^{n - i}}`
+of the big Witt vectors is the $`n`-th $`p`-typical Witt polynomial in the coordinates
+$`x_{p^i}`. Reindexing coordinates by $`p^i \mapsto i` therefore identifies the big Witt vectors
+indexed by the powers of $`p` with Mathlib's $`p`-typical Witt vectors, and the big Witt vectors
+indexed by the divisors of $`p^a` with the truncated Witt vectors of length $`a + 1`. These
 identifications match the ghost components, the Teichmüller representatives, the Verschiebung
-`V_p` and the Frobenius `F_p`, and they turn restriction of truncation sets into truncation.
+$`V_p` and the Frobenius $`F_p`, and they turn restriction of truncation sets into truncation.
 
-More generally, for every truncation set `S` containing the powers of `p` (for instance the set
-of all positive integers), remembering the coordinates at the powers of `p` is a ring
-homomorphism `W_S(R) →+* W(R)`, and similarly for truncated Witt vectors.
+More generally, for every truncation set $`S` containing the powers of $`p` (for instance the set
+of all positive integers), remembering the coordinates at the powers of $`p` is a ring
+homomorphism from $`W_S(R)` to $`W(R)`, and similarly for truncated Witt vectors.
 
 ## Main definitions
 
-* `TauCeti.BigWittVector.toWittVector`: the ring homomorphism `W_S(R) →+* W(R)` remembering the
-  coordinates at the powers of `p`.
-* `TauCeti.BigWittVector.wittVectorEquiv`: the ring isomorphism between the big Witt vectors
-  indexed by the powers of `p` and the `p`-typical Witt vectors.
-* `TauCeti.BigWittVector.toTruncatedWittVector`: the ring homomorphism
-  `W_S(R) →+* W_{a+1}(R)` remembering the coordinates at `1, p, …, p ^ a`.
-* `TauCeti.BigWittVector.truncatedWittVectorEquiv`: the ring isomorphism
-  `W_{Div(p ^ a)}(R) ≃+* W_{a+1}(R)`.
+* {forward}`TauCeti.BigWittVector.toWittVector`: the ring homomorphism from $`W_S(R)` to $`W(R)`
+  remembering the coordinates at the powers of $`p`.
+* {forward}`TauCeti.BigWittVector.wittVectorEquiv`: the ring isomorphism between the big Witt
+  vectors indexed by the powers of $`p` and the $`p`-typical Witt vectors.
+* {forward}`TauCeti.BigWittVector.toTruncatedWittVector`: the ring homomorphism
+  from $`W_S(R)` to $`W_{a+1}(R)` remembering the coordinates at $`1, p, \ldots, p^a`.
+* {forward}`TauCeti.BigWittVector.truncatedWittVectorEquiv`: the ring isomorphism
+  $`W_{\operatorname{Div}(p^a)}(R) \simeq_{+*} W_{a+1}(R)`.
 
 ## Main results
 
-* `TauCeti.BigWittVector.ghostComponent_toWittVector`: the `n`-th `p`-typical ghost component is
-  the big ghost component at `p ^ n`.
-* `TauCeti.BigWittVector.toWittVector_teichmuller`, `toWittVector_verschiebung` and
-  `toWittVector_frobenius`: compatibility with `τ`, `V_p` and `F_p`.
-* `TauCeti.BigWittVector.truncate_toWittVector` and `truncate_toTruncatedWittVector`: restriction
-  of truncation sets corresponds to truncation of Witt vectors.
-* `TauCeti.BigWittVector.ghostComponent_toTruncatedWittVector`,
-  `toTruncatedWittVector_teichmuller`, `toTruncatedWittVector_verschiebung` and
-  `toTruncatedWittVector_frobenius`: the same compatibilities for truncated Witt vectors, where
-  `V_p` raises and `F_p` lowers the length by one.
+* {forward}`TauCeti.BigWittVector.ghostComponent_toWittVector`: the $`n`-th $`p`-typical ghost
+  component is the big ghost component at $`p^n`.
+* {forward}`TauCeti.BigWittVector.toWittVector_teichmuller`,
+  {forward (full := TauCeti.BigWittVector.toWittVector_verschiebung)}`toWittVector_verschiebung` and
+  {forward (full := TauCeti.BigWittVector.toWittVector_frobenius)}`toWittVector_frobenius`:
+  compatibility with $`\tau`, $`V_p` and $`F_p`.
+* {forward}`TauCeti.BigWittVector.truncate_toWittVector` and
+  {forward (full := TauCeti.BigWittVector.truncate_toTruncatedWittVector)}`truncate_toTruncatedWittVector`:
+  restriction of truncation sets corresponds to truncation of Witt vectors.
+* {forward}`TauCeti.BigWittVector.ghostComponent_toTruncatedWittVector`,
+  {forward (full := TauCeti.BigWittVector.toTruncatedWittVector_teichmuller)}`toTruncatedWittVector_teichmuller`,
+  {forward (full := TauCeti.BigWittVector.toTruncatedWittVector_verschiebung)}`toTruncatedWittVector_verschiebung`
+  and
+  {forward (full := TauCeti.BigWittVector.toTruncatedWittVector_frobenius)}`toTruncatedWittVector_frobenius`:
+  the same compatibilities for truncated Witt vectors, where $`V_p` raises and $`F_p` lowers the
+  length by one.
 
 ## References
 
-* F. Wagner, *q-Witt vectors and q-Hodge complexes*, arXiv:2410.23078v5, Remark 2.7.
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), §1.
+* F. Wagner, _q-Witt vectors and q-Hodge complexes_, arXiv:2410.23078v5, Remark 2.7.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), §1.
 -/
 
 public section
@@ -71,11 +80,12 @@ universe u
 variable {p : ℕ} [hp : Fact p.Prime] {S T : TruncationSet} {R R' : Type*} [CommRing R]
   [CommRing R']
 
-/-! ### The `p`-typical coordinates -/
+/-! ### The $`p`-typical coordinates -/
 
 section WittVector
 
-/-- The `p`-typical Witt vector with coordinates `x_{p ^ i}`, before the ring structure is used. -/
+/-- The {lean}`p`-typical Witt vector with coordinates $`x_{p^i}`, before the ring structure is
+used. -/
 private def toWittVectorFun (x : BigWittVector S R) : _root_.WittVector p R :=
   _root_.WittVector.mk p fun i ↦ x.coeff (p ^ i)
 
@@ -130,9 +140,11 @@ private theorem toWittVectorFun_map₂ {A : Type u} [CommRing A] (h : powers p �
   exact (congrFun (hop ghostMap d.1 d.2) _).trans
     (hop (Pi.evalRingHom (fun _ : S ↦ MvPolynomial A ℤ) ⟨p ^ n, h (pow_mem_powers p n)⟩) _ _)
 
-/-- For a truncation set `S` containing the powers of the prime `p`, the ring homomorphism
-`W_S(R) →+* W(R)` to the `p`-typical Witt vectors that remembers the coordinates at the powers of
-`p`: the `i`-th `p`-typical coordinate of `toWittVector h x` is the coordinate `x_{p ^ i}`. -/
+/-- For a truncation set {lean}`S` containing the powers of the prime {lean}`p`, the ring
+homomorphism $`W_S(R) \to W(R)` to the {lean}`p`-typical Witt vectors that remembers the coordinates
+at the powers of {lean}`p`: the $`i`-th {lean}`p`-typical coordinate of
+{name}`TauCeti.BigWittVector.toWittVector` applied to {lean}`h` and $`x` is the coordinate
+$`x_{p^i}`. -/
 def toWittVector (h : powers p ≤ S) : BigWittVector S R →+* _root_.WittVector p R where
   toFun := toWittVectorFun
   map_zero' := by ext; simp [toWittVectorFun]
@@ -149,29 +161,30 @@ theorem coeff_toWittVector (h : powers p ≤ S) (x : BigWittVector S R) (i : ℕ
     (toWittVector h x).coeff i = x.coeff (p ^ i) :=
   congrFun (_root_.WittVector.coeff_mk p _) i
 
-/-- The `n`-th `p`-typical ghost component of `toWittVector h x` is the big ghost component of
-`x` at `p ^ n`. -/
+/-- The {lean}`n`-th {lean}`p`-typical ghost component of {lean}`toWittVector h x` is the big ghost
+component of {lean}`x` at $`p^n`. -/
 @[simp]
 theorem ghostComponent_toWittVector (h : powers p ≤ S) (x : BigWittVector S R) (n : ℕ) :
     _root_.WittVector.ghostComponent n (toWittVector h x) =
       ghostMap x ⟨p ^ n, h (pow_mem_powers p n)⟩ :=
   ghostComponent_toWittVectorFun h x n
 
-/-- The `p`-typical coordinates are natural in the coefficient ring. -/
+/-- The {lean}`p`-typical coordinates are natural in the coefficient ring. -/
 @[simp]
 theorem toWittVector_map (h : powers p ≤ S) (f : R →+* R') (x : BigWittVector S R) :
     toWittVector h (map f x) = _root_.WittVector.map f (toWittVector h x) :=
   toWittVectorFun_map f x
 
-/-- The `p`-typical coordinates only depend on a restriction containing the powers of `p`. -/
+/-- The {lean}`p`-typical coordinates only depend on a restriction containing the powers of
+{lean}`p`. -/
 @[simp]
 theorem toWittVector_restrict (hT : powers p ≤ T) (h : T ≤ S) (x : BigWittVector S R) :
     toWittVector hT (restrict h x) = toWittVector (hT.trans h) x := by
   ext i
   simp [coeff_restrict_of_mem h x (hT (pow_mem_powers p i))]
 
-/-- Big Teichmüller representatives have `p`-typical coordinates the `p`-typical Teichmüller
-representatives. -/
+/-- Big Teichmüller representatives have {lean}`p`-typical coordinates the {lean}`p`-typical
+Teichmüller representatives. -/
 @[simp]
 theorem toWittVector_teichmuller (h : powers p ≤ S) (r : R) :
     toWittVector h (teichmuller S r) = _root_.WittVector.teichmuller p r := by
@@ -180,7 +193,7 @@ theorem toWittVector_teichmuller (h : powers p ≤ S) (r : R) :
   · simp [h (mem_powers.2 ⟨0, pow_zero p⟩)]
   · simp [_root_.WittVector.teichmuller_coeff_pos, hp.out.ne_one]
 
-/-- The big Verschiebung `V_p` corresponds to the `p`-typical Verschiebung. -/
+/-- The big Verschiebung $`V_p` corresponds to the {lean}`p`-typical Verschiebung. -/
 @[simp]
 theorem toWittVector_verschiebung (h : powers p ≤ S) (x : BigWittVector (S / p) R) :
     toWittVector h (verschiebung p x) =
@@ -188,7 +201,7 @@ theorem toWittVector_verschiebung (h : powers p ≤ S) (x : BigWittVector (S / p
   ext i
   rcases i with _ | i <;> simp [pow_succ', hp.out.not_dvd_one]
 
-/-- The big Frobenius `F_p` corresponds to the `p`-typical Frobenius. -/
+/-- The big Frobenius $`F_p` corresponds to the {lean}`p`-typical Frobenius. -/
 @[simp]
 theorem toWittVector_frobenius (h : powers p ≤ S) (x : BigWittVector S R) :
     toWittVector (powers_le_div h) (frobenius p x) =
@@ -201,9 +214,9 @@ theorem toWittVector_frobenius (h : powers p ≤ S) (x : BigWittVector S R) :
   simp [_root_.WittVector.ghostComponent_frobenius, pow_succ']
 
 variable (p R) in
-/-- The big Witt vectors indexed by the powers of a prime `p` are the `p`-typical Witt vectors:
-the ring isomorphism `W_{powers p}(R) ≃+* W(R)` sending the coordinate `x_{p ^ i}` to the
-`i`-th `p`-typical coordinate. -/
+/-- The big Witt vectors indexed by the powers of a prime {lean}`p` are the {lean}`p`-typical Witt
+vectors: the ring isomorphism $`W_{\operatorname{powers}(p)}(R) \simeq_{+*} W(R)` sending the
+coordinate $`x_{p^i}` to the $`i`-th {lean}`p`-typical coordinate. -/
 def wittVectorEquiv : BigWittVector (powers p) R ≃+* _root_.WittVector p R where
   __ := toWittVector le_rfl
   invFun x := mk' fun n ↦ x.coeff (Nat.log p n)
@@ -230,13 +243,13 @@ theorem coeff_wittVectorEquiv_symm_pow (x : _root_.WittVector p R) (i : ℕ) :
 
 end WittVector
 
-/-! ### Truncated `p`-typical coordinates -/
+/-! ### Truncated $`p`-typical coordinates -/
 
 section Truncated
 
 variable {a b : ℕ}
 
-/-- The truncated Witt vector with coordinates `x_1, x_p, …, x_{p ^ a}`, before the ring
+/-- The truncated Witt vector with coordinates $`x_1, x_p, \ldots, x_{p^a}`, before the ring
 structure is used. -/
 private def toTruncatedWittVectorFun (a : ℕ) (x : BigWittVector S R) :
     TruncatedWittVector p (a + 1) R :=
@@ -256,9 +269,10 @@ private theorem toTruncatedWittVectorFun_restrict_powers (x : BigWittVector (pow
   ext i
   simp [toTruncatedWittVectorFun]
 
-/-- A vector whose restriction to `Div(p ^ a)` agrees with that of a vector `z` indexed by all
-powers of `p` has the truncation of the `p`-typical coordinates of `z`. Every vector has such a
-lift, extending its coordinates by zero (`restrict_mk'_coeff`). -/
+/-- A vector whose restriction to $`\operatorname{Div}(p^a)` agrees with that of a vector {lean}`z`
+indexed by all powers of {lean}`p` has the truncation of the {lean}`p`-typical coordinates of
+{lean}`z`. Every vector has such a lift, extending its coordinates by zero
+({name}`restrict_mk'_coeff`). -/
 private theorem toTruncatedWittVectorFun_eq_truncate (h : divisors (p ^ a) ≤ S)
     {x : BigWittVector S R} {z : BigWittVector (powers p) R}
     (hz : restrict (divisors_pow_le_powers p a) z = restrict h x) :
@@ -285,9 +299,9 @@ private theorem toTruncatedWittVectorFun_map₂ {A : Type u} [CommRing A]
     toTruncatedWittVectorFun_eq_truncate h hy, hop (toWittVector le_rfl),
     hop (_root_.WittVector.truncate (a + 1))]
 
-/-- For a truncation set `S` containing the divisors of `p ^ a`, the ring homomorphism
-`W_S(R) →+* W_{a+1}(R)` to the truncated `p`-typical Witt vectors of length `a + 1` that remembers
-the coordinates `x_1, x_p, …, x_{p ^ a}`. -/
+/-- For a truncation set {lean}`S` containing the divisors of $`p^a`, the ring homomorphism
+$`W_S(R) \to W_{a+1}(R)` to the truncated {lean}`p`-typical Witt vectors of length $`a + 1` that
+remembers the coordinates $`x_1, x_p, \ldots, x_{p^a}`. -/
 def toTruncatedWittVector (a : ℕ) (h : divisors (p ^ a) ≤ S) :
     BigWittVector S R →+* TruncatedWittVector p (a + 1) R where
   toFun := toTruncatedWittVectorFun a
@@ -300,9 +314,9 @@ def toTruncatedWittVector (a : ℕ) (h : divisors (p ^ a) ≤ S) :
   map_add' := toTruncatedWittVectorFun_map₂ h (· + ·) map_add
   map_mul' := toTruncatedWittVectorFun_map₂ h (· * ·) map_mul
 
-/-- Every vector has a lift `z` indexed by all powers of `p` with the same restriction to
-`Div(p ^ a)` (extend the coordinates by zero), and then its truncated coordinates are the
-truncation of the `p`-typical coordinates of `z`. -/
+/-- Every vector has a lift $`z` indexed by all powers of {lean}`p` with the same restriction to
+$`\operatorname{Div}(p^a)` (extend the coordinates by zero), and then its truncated coordinates are
+the truncation of the {lean}`p`-typical coordinates of $`z`. -/
 private theorem exists_toTruncatedWittVector_eq_truncate (h : divisors (p ^ a) ≤ S)
     (x : BigWittVector S R) :
     ∃ z : BigWittVector (powers p) R, restrict (divisors_pow_le_powers p a) z = restrict h x ∧
@@ -317,8 +331,8 @@ theorem coeff_toTruncatedWittVector (h : divisors (p ^ a) ≤ S) (x : BigWittVec
     (toTruncatedWittVector a h x).coeff i = x.coeff (p ^ (i : ℕ)) :=
   TruncatedWittVector.coeff_mk _ i
 
-/-- Truncating the `p`-typical coordinates to length `a + 1` gives the coordinates at the
-divisors of `p ^ a`. -/
+/-- Truncating the {lean}`p`-typical coordinates to length $`a + 1` gives the coordinates at the
+divisors of $`p^a`. -/
 @[simp]
 theorem truncate_toWittVector (a : ℕ) (h : powers p ≤ S) (x : BigWittVector S R) :
     _root_.WittVector.truncate (a + 1) (toWittVector h x) =
@@ -326,7 +340,7 @@ theorem truncate_toWittVector (a : ℕ) (h : powers p ≤ S) (x : BigWittVector 
   ext i
   simp
 
-/-- Truncating from length `b + 1` to length `a + 1` forgets the coordinates beyond `p ^ a`. -/
+/-- Truncating from length $`b + 1` to length $`a + 1` forgets the coordinates beyond $`p^a`. -/
 @[simp]
 theorem truncate_toTruncatedWittVector (hab : a ≤ b) (h : divisors (p ^ b) ≤ S)
     (x : BigWittVector S R) :
@@ -335,8 +349,8 @@ theorem truncate_toTruncatedWittVector (hab : a ≤ b) (h : divisors (p ^ b) ≤
   ext i
   simp
 
-/-- The truncated `p`-typical coordinates only depend on a restriction containing the divisors
-of `p ^ a`. -/
+/-- The truncated {lean}`p`-typical coordinates only depend on a restriction containing the divisors
+of $`p^a`. -/
 @[simp]
 theorem toTruncatedWittVector_restrict (hT : divisors (p ^ a) ≤ T) (h : T ≤ S)
     (x : BigWittVector S R) :
@@ -344,7 +358,7 @@ theorem toTruncatedWittVector_restrict (hT : divisors (p ^ a) ≤ T) (h : T ≤ 
   ext i
   simp [coeff_restrict_of_mem h x (hT (pow_mem_divisors_pow hp.out.ne_zero i.is_le))]
 
-/-- The truncated `p`-typical coordinates are natural in the coefficient ring. -/
+/-- The truncated {lean}`p`-typical coordinates are natural in the coefficient ring. -/
 @[simp]
 theorem toTruncatedWittVector_map (h : divisors (p ^ a) ≤ S) (f : R →+* R')
     (x : BigWittVector S R) :
@@ -353,8 +367,8 @@ theorem toTruncatedWittVector_map (h : divisors (p ^ a) ≤ S) (f : R →+* R')
   ext i
   simp
 
-/-- The `i`-th ghost component of `toTruncatedWittVector a h x` is the big ghost component of
-`x` at `p ^ i`. -/
+/-- The {lean}`i`-th ghost component of {lean}`toTruncatedWittVector a h x` is the big ghost
+component of {lean}`x` at $`p^i`. -/
 @[simp]
 theorem ghostComponent_toTruncatedWittVector (h : divisors (p ^ a) ≤ S) (x : BigWittVector S R)
     (i : Fin (a + 1)) :
@@ -367,7 +381,7 @@ theorem ghostComponent_toTruncatedWittVector (h : divisors (p ^ a) ≤ S) (x : B
   rw [hx, TruncatedWittVector.ghostComponent_wittVector_truncate, ghostComponent_toWittVector]
   exact hghost.symm
 
-/-- Big Teichmüller representatives have truncated `p`-typical coordinates the truncated
+/-- Big Teichmüller representatives have truncated {lean}`p`-typical coordinates the truncated
 Teichmüller representatives. -/
 @[simp]
 theorem toTruncatedWittVector_teichmuller (h : divisors (p ^ a) ≤ S) (r : R) :
@@ -378,7 +392,7 @@ theorem toTruncatedWittVector_teichmuller (h : divisors (p ^ a) ≤ S) (r : R) :
       (S.one_mem_of_mem (h (pow_mem_divisors_pow hp.out.ne_zero (Nat.zero_le a))))]
   · simp [hp.out.ne_one]
 
-/-- The big Verschiebung `V_p` corresponds to the length-increasing truncated Verschiebung. -/
+/-- The big Verschiebung $`V_p` corresponds to the length-increasing truncated Verschiebung. -/
 @[simp]
 theorem toTruncatedWittVector_verschiebung (h : divisors (p ^ (a + 1)) ≤ S)
     (x : BigWittVector (S / p) R) :
@@ -388,7 +402,7 @@ theorem toTruncatedWittVector_verschiebung (h : divisors (p ^ (a + 1)) ≤ S)
   ext i
   induction i using Fin.cases <;> simp [Fin.val_succ, pow_succ', hp.out.not_dvd_one]
 
-/-- The big Frobenius `F_p` corresponds to the length-reducing truncated Frobenius. -/
+/-- The big Frobenius $`F_p` corresponds to the length-reducing truncated Frobenius. -/
 @[simp]
 theorem toTruncatedWittVector_frobenius (h : divisors (p ^ (a + 1)) ≤ S) (x : BigWittVector S R) :
     toTruncatedWittVector a (divisors_pow_le_div hp.out.ne_zero h) (frobenius p x) =
@@ -405,9 +419,10 @@ theorem toTruncatedWittVector_frobenius (h : divisors (p ^ (a + 1)) ≤ S) (x : 
     TruncatedWittVector.frobenius_wittVector_truncate, ← toWittVector_frobenius,
     truncate_toWittVector]
 
-/-- The big Witt vectors indexed by the divisors of `p ^ a` are the truncated `p`-typical Witt
-vectors of length `a + 1`: the ring isomorphism `W_{Div(p ^ a)}(R) ≃+* W_{a+1}(R)` sending the
-coordinate `x_{p ^ i}` to the `i`-th truncated coordinate. -/
+/-- The big Witt vectors indexed by the divisors of $`p^a` are the truncated {lean}`p`-typical Witt
+vectors of length $`a + 1`: the ring isomorphism
+$`W_{\operatorname{Div}(p^a)}(R) \simeq_{+*} W_{a+1}(R)` sending the coordinate $`x_{p^i}` to the
+$`i`-th truncated coordinate. -/
 def truncatedWittVectorEquiv (p : ℕ) [hp : Fact p.Prime] (a : ℕ) (R : Type*) [CommRing R] :
     BigWittVector (divisors (p ^ a)) R ≃+* TruncatedWittVector p (a + 1) R where
   __ := toTruncatedWittVector a le_rfl

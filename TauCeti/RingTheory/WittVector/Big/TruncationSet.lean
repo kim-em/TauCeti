@@ -8,34 +8,40 @@ module
 public import Mathlib.Basic.SetLike.Basic
 public import Mathlib.Data.Set.Card
 public import Mathlib.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncation sets
 
-A *truncation set* is a set `S` of positive natural numbers that is closed under taking divisors.
-Truncation sets index the coordinates of big Witt vectors: the big Witt ring `W_S(R)` has
-underlying set `R ^ S`, and its ring structure is the one making the ghost components `w_n`,
-`n ∈ S`, ring homomorphisms. The divisors of `p ^ (k - 1)` give the `p`-typical Witt vectors of
-length `k`, and the set of all positive integers gives the full big Witt ring.
+A _truncation set_ is a set $`S` of positive natural numbers that is closed under taking divisors.
+Truncation sets index the coordinates of big Witt vectors: the big Witt ring $`W_S(R)` has
+underlying set $`R^S`, and its ring structure is the one making the ghost components $`w_n`,
+$`n \in S`, ring homomorphisms. The divisors of $`p^{k - 1}` give the $`p`-typical Witt vectors of
+length $`k`, and the set of all positive integers gives the full big Witt ring.
 
-The empty set is a truncation set; a nonempty truncation set contains `1`.
+The empty set is a truncation set; a nonempty truncation set contains $`1`.
 
 ## Main definitions
 
-* `TauCeti.BigWitt.TruncationSet`: sets of positive integers closed under divisors.
-* `TauCeti.BigWitt.TruncationSet.divisors m`: the finite truncation set `Div(m)` of divisors of
-  `m`, the smallest truncation set containing `m` when `m ≠ 0`.
-* `TauCeti.BigWitt.TruncationSet.powers p`: the truncation set of powers of a prime `p`, which
-  indexes the `p`-typical Witt vectors.
-* `TauCeti.BigWitt.TruncationSet.FiniteSubtruncation S`: the finite truncation sets contained
-  in `S`.
-* `S / n`: the truncation set `{e | n * e ∈ S}`, the indexing set for the target of the
-  Frobenius `F_n : W_S(R) → W_{S/n}(R)`.
-* `⊥` and `⊤`: the empty truncation set and the set of all positive integers.
+* {forward}`TauCeti.BigWitt.TruncationSet`: sets of positive integers closed under divisors.
+* {forward_lean}`TauCeti.BigWitt.TruncationSet.divisors m`: the finite truncation set
+  $`\operatorname{Div}(m)` of divisors of $`m`, the smallest truncation set containing $`m` when
+  $`m \ne 0`.
+* {forward}`TauCeti.BigWitt.TruncationSet.powers` $`p`: the truncation set of powers of a prime
+  $`p`, which indexes the $`p`-typical Witt vectors.
+* {forward_lean}`TauCeti.BigWitt.TruncationSet.FiniteSubtruncation S`: the finite truncation sets
+  contained in $`S`.
+* $`S / n`: the truncation set $`\{e \mid n \cdot e \in S\}`, the indexing set for the target of the
+  Frobenius $`F_n : W_S(R) \to W_{S/n}(R)`.
+* {forward_lean}`(⊥ : TauCeti.BigWitt.TruncationSet)` and
+  {forward_lean}`(⊤ : TauCeti.BigWitt.TruncationSet)`: the empty truncation set and the set of all
+  positive integers.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), §1.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), §1.
 -/
 
 public section
@@ -92,7 +98,7 @@ theorem zero_notMem (S : TruncationSet) : 0 ∉ S :=
 theorem mem_of_dvd (hn : n ∈ S) (hd : d ∣ n) : d ∈ S :=
   S.divisor_closed hn (Nat.pos_of_dvd_of_pos hd (S.pos_of_mem hn)) hd
 
-/-- A nonempty truncation set contains `1`. -/
+/-- A nonempty truncation set contains $`1`. -/
 theorem one_mem_of_mem (hn : n ∈ S) : 1 ∈ S :=
   S.mem_of_dvd hn (one_dvd n)
 
@@ -132,30 +138,30 @@ instance : OrderTop TruncationSet where
 theorem eq_bot_iff_one_notMem : S = ⊥ ↔ 1 ∉ S := by
   rw [one_mem_iff_nonempty, Set.not_nonempty_iff_eq_empty, ← coe_bot, SetLike.coe_set_eq]
 
-/-- The truncation set of positive indices at most `N`. -/
+/-- The truncation set of positive indices at most {lean}`N`. -/
 def Ioc (N : ℕ) : TruncationSet where
   carrier := Set.Ioc 0 N
   positive _ h := h.1
   divisor_closed hn hd h := ⟨hd, (Nat.le_of_dvd hn.1 h).trans hn.2⟩
 
-/-- Membership in `Ioc N` is bounded positivity. -/
+/-- Membership in {lean}`Ioc N` is bounded positivity. -/
 @[simp] theorem mem_Ioc {N : ℕ} : n ∈ Ioc N ↔ 0 < n ∧ n ≤ N := Iff.rfl
 
-/-- The carrier of `Ioc N` is the interval `(0, N]`. -/
+/-- The carrier of {lean}`Ioc N` is the interval $`(0, N]`. -/
 @[simp] theorem coe_Ioc (N : ℕ) : (Ioc N : Set ℕ) = Set.Ioc 0 N :=
   Set.ext fun _ ↦ mem_Ioc.trans Set.mem_Ioc.symm
 
-/-- The interval `Ioc 0` is empty. -/
+/-- The interval {lean}`Ioc 0` is empty. -/
 @[simp] theorem Ioc_zero : Ioc 0 = ⊥ := SetLike.coe_injective (by simp)
 
-/-- Increasing the upper bound enlarges `Ioc`. -/
+/-- Increasing the upper bound enlarges {name}`Ioc`. -/
 theorem monotone_Ioc : Monotone Ioc := fun _ _ h _ hn ↦
   mem_Ioc.mpr ⟨(mem_Ioc.mp hn).1, (mem_Ioc.mp hn).2.trans h⟩
 
 /-! ### Divisors -/
 
-/-- The finite truncation set `Div(m)` of divisors of `m`. Following `Nat.divisors`, it is empty
-for `m = 0`. -/
+/-- The finite truncation set $`\operatorname{Div}(m)` of divisors of {lean}`m`. Following
+{name}`Nat.divisors`, it is empty for $`m = 0`. -/
 def divisors (m : ℕ) : TruncationSet where
   carrier := m.divisors
   positive _ h := Nat.pos_of_mem_divisors h
@@ -177,7 +183,7 @@ theorem mem_divisors_self (hm : m ≠ 0) : m ∈ divisors m :=
 theorem divisors_zero : divisors 0 = ⊥ := by
   ext; simp
 
-/-- For `m ≠ 0`, `Div(m)` is the smallest truncation set containing `m`. -/
+/-- For $`m \ne 0`, $`\operatorname{Div}(m)` is the smallest truncation set containing {lean}`m`. -/
 theorem divisors_le_iff (hm : m ≠ 0) : divisors m ≤ S ↔ m ∈ S :=
   ⟨fun h ↦ h (mem_divisors_self hm), fun h _ hd ↦ S.mem_of_dvd h (mem_divisors.1 hd).1⟩
 
@@ -190,8 +196,8 @@ section Powers
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-/-- For a prime `p`, the infinite truncation set `{1, p, p ^ 2, …}` of powers of `p`. It indexes
-the `p`-typical Witt vectors. -/
+/-- For a prime {lean}`p`, the infinite truncation set $`\{1, p, p^2, \ldots\}` of powers of
+{lean}`p`. It indexes the {lean}`p`-typical Witt vectors. -/
 def powers : TruncationSet where
   carrier := Set.range (p ^ ·)
   positive := by
@@ -213,7 +219,7 @@ theorem pow_mem_powers (i : ℕ) : p ^ i ∈ powers p :=
   ⟨i, rfl⟩
 
 variable (p) in
-/-- The divisors of `p ^ a` are powers of `p`. -/
+/-- The divisors of $`p^a` are powers of {lean}`p`. -/
 theorem divisors_pow_le_powers (a : ℕ) : divisors (p ^ a) ≤ powers p :=
   (divisors_le_iff (pow_ne_zero a hp.out.ne_zero)).2 (pow_mem_powers p a)
 
@@ -222,34 +228,36 @@ end Powers
 theorem pow_mem_divisors_pow {p i a : ℕ} (hp : p ≠ 0) (h : i ≤ a) : p ^ i ∈ divisors (p ^ a) :=
   mem_divisors.2 ⟨pow_dvd_pow p h, pow_ne_zero a hp⟩
 
-/-- `Div(p ^ a)` is contained in `Div(p ^ b)` for `a ≤ b`. -/
+/-- $`\operatorname{Div}(p^a)` is contained in $`\operatorname{Div}(p^b)` for $`a \le b`. -/
 theorem divisors_pow_le_divisors_pow {p a b : ℕ} (hp : p ≠ 0) (h : a ≤ b) :
     divisors (p ^ a) ≤ divisors (p ^ b) :=
   divisors_le_divisors_of_dvd (pow_ne_zero b hp) (pow_dvd_pow p h)
 
 /-! ### Finite subtruncations -/
 
-/-- The finite truncation sets contained in `S`. -/
+/-- The finite truncation sets contained in {lean}`S`. -/
 abbrev FiniteSubtruncation (S : TruncationSet) :=
   {T : TruncationSet // T ≤ S ∧ (T : Set ℕ).Finite}
 
-/-- The smallest finite subtruncation of `S` containing the index `n`. -/
+/-- The smallest finite subtruncation of {lean}`S` containing the index {lean}`n`. -/
 abbrev divisorStage (n : S) : FiniteSubtruncation S :=
   ⟨divisors n, (divisors_le_iff (S.ne_zero_of_mem n.property)).2 n.property,
     by simpa only [coe_divisors] using n.val.divisors.finite_toSet⟩
 
-/-- If two coordinate functions agree on every finite subtruncation of `S`,
-they agree at each index of `S`. -/
+/-- If two coordinate functions agree on every finite subtruncation of {lean}`S`,
+they agree at each index of {lean}`S`. -/
 theorem apply_eq_of_finiteSubtruncations {R : Type*} {x y : S → R}
     (h : ∀ (T : FiniteSubtruncation S) (n : T.val),
       x ⟨n, T.property.1 n.property⟩ = y ⟨n, T.property.1 n.property⟩) (n : S) :
     x n = y n :=
   h (divisorStage n) ⟨n, mem_divisors_self (S.ne_zero_of_mem n.property)⟩
 
-/-! ### Quotients `S / n` -/
+/-! ### Quotients $`S / n` -/
 
-/-- The truncation set `S / n = {e | n * e ∈ S}`. It indexes the target of the big Witt Frobenius
-`F_n : W_S(R) → W_{S/n}(R)` and the source of the Verschiebung `V_n`. For `n = 0` it is empty. -/
+/-- The truncation set $`S / n = \{e \mid n \cdot e \in S\}`. It indexes the target of the big Witt
+Frobenius $`F_n : W_S(R) \to W_{S/n}(R)` and the source of the Verschiebung $`V_n`. For $`n = 0` it
+is empty.
+-/
 instance : HDiv TruncationSet ℕ TruncationSet where
   hDiv S n :=
     { carrier := {e | n * e ∈ S}
@@ -270,8 +278,8 @@ theorem div_div (S : TruncationSet) (n k : ℕ) : S / n / k = S / (n * k) := by
 theorem div_right_comm (S : TruncationSet) (a b : ℕ) : S / a / b = S / b / a := by
   rw [div_div, div_div, mul_comm]
 
-/-- For `c = gcd(a, b)`, the truncation sets `S / a / (b / c)` and `S / b / (a / c)` agree: both
-are the quotient of `S` by the least common multiple of `a` and `b`. -/
+/-- For $`c = \gcd(a, b)`, the truncation sets $`S / a / (b / c)` and $`S / b / (a / c)` agree: both
+are the quotient of {lean}`S` by the least common multiple of {lean}`a` and {lean}`b`. -/
 theorem div_div_gcd (S : TruncationSet) (a b : ℕ) :
     S / a / (b / a.gcd b) = S / b / (a / a.gcd b) := by
   rw [div_div, div_div, ← Nat.mul_div_assoc a (Nat.gcd_dvd_right a b),
@@ -292,11 +300,11 @@ theorem bot_div (n : ℕ) : (⊥ : TruncationSet) / n = ⊥ := by
 theorem div_le_div (h : S ≤ T) (n : ℕ) : S / n ≤ T / n :=
   fun _ he ↦ h (mem_div.1 he)
 
-/-- If `n` divides an element `m` of `S`, then `m / n` lies in `S / n`. -/
+/-- If {lean}`n` divides an element {lean}`m` of {lean}`S`, then $`m / n` lies in $`S / n`. -/
 theorem div_mem_div (hm : m ∈ S) (h : n ∣ m) : m / n ∈ S / n := by
   rwa [mem_div, Nat.mul_div_cancel' h]
 
-/-- Multiplication by `n` maps `S / n` onto the multiples of `n` in `S`. -/
+/-- Multiplication by {lean}`n` maps $`S / n` onto the multiples of {lean}`n` in {lean}`S`. -/
 theorem image_mul_coe_div (S : TruncationSet) (n : ℕ) :
     (n * ·) '' ((S / n : TruncationSet) : Set ℕ) = {m | m ∈ S ∧ n ∣ m} := by
   ext m
@@ -306,7 +314,7 @@ theorem image_mul_coe_div (S : TruncationSet) (n : ℕ) :
   · rintro ⟨hm, e, rfl⟩
     exact ⟨e, hm, rfl⟩
 
-/-- `S / n` has as many elements as there are multiples of `n` in `S`. -/
+/-- $`S / n` has as many elements as there are multiples of {lean}`n` in {lean}`S`. -/
 theorem ncard_coe_div :
     ((S / n : TruncationSet) : Set ℕ).ncard = {m | m ∈ S ∧ n ∣ m}.ncard := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -315,7 +323,7 @@ theorem ncard_coe_div :
     simp
   rw [← image_mul_coe_div, Set.ncard_image_of_injective _ (mul_right_injective₀ hn)]
 
-/-- `S / n` is nonempty exactly when `n ∈ S`. -/
+/-- $`S / n` is nonempty exactly when $`n \in S`. -/
 theorem one_mem_div_iff : 1 ∈ S / n ↔ n ∈ S := by
   simp
 
@@ -327,7 +335,7 @@ theorem divisors_div (h : n ∣ m) : divisors m / n = divisors (m / n) := by
   simp [Nat.mul_div_cancel_left c (Nat.pos_of_ne_zero hn), Nat.mul_dvd_mul_iff_left
     (Nat.pos_of_ne_zero hn), hn]
 
-/-- Dividing the powers of a prime `p` by `p` gives the powers of `p` again. -/
+/-- Dividing the powers of a prime {lean}`p` by {lean}`p` gives the powers of {lean}`p` again. -/
 @[simp]
 theorem powers_div_self (p : ℕ) [hp : Fact p.Prime] : powers p / p = powers p := by
   ext e
@@ -339,11 +347,11 @@ theorem powers_div_self (p : ℕ) [hp : Fact p.Prime] : powers p / p = powers p 
   · rintro ⟨i, rfl⟩
     exact ⟨i + 1, pow_succ' p i⟩
 
-/-- A truncation set containing the powers of a prime `p` has `S / p` containing them too. -/
+/-- A truncation set containing the powers of a prime {lean}`p` has $`S / p` containing them too. -/
 theorem powers_le_div {p : ℕ} [Fact p.Prime] (h : powers p ≤ S) : powers p ≤ S / p :=
   (powers_div_self p).ge.trans (div_le_div h p)
 
-/-- If `S` contains the divisors of `p ^ (a + 1)`, then `S / p` contains those of `p ^ a`. -/
+/-- If {lean}`S` contains the divisors of $`p^{a + 1}`, then $`S / p` contains those of $`p^a`. -/
 theorem divisors_pow_le_div {p a : ℕ} (hp : p ≠ 0) (h : divisors (p ^ (a + 1)) ≤ S) :
     divisors (p ^ a) ≤ S / p := by
   have hdiv := divisors_div (m := p ^ (a + 1)) (dvd_pow_self p a.succ_ne_zero)

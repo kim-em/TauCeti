@@ -9,28 +9,36 @@ public import Mathlib.Algebra.Polynomial.GroupRingAction
 public import Mathlib.RingTheory.PolynomialAlgebra
 public import TauCeti.RingTheory.WeilRestriction.FixedPoints
 import TauCeti.RingTheory.TensorProduct.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tame Galois descent of the affine line under Weil restriction
 
-For a group `Γ` acting on a finite projective faithful `A`-algebra `B` with `B^Γ = A` and
-`(Nat.card Γ : A)` invertible in `A`, specializing `fixedPointQuotientBaseChangeAlgEquiv` along
-`polyEquivTensor' A B : B[X] ≃ₐ[B] B ⊗[A] A[X]` gives the canonical `A`-algebra isomorphism
-`(WeilRestriction A B B[X] ⧸ fixedPointIdealOfInduced ...) ≃ₐ[A] A[X]`, descending
-`(Res_{B/A} 𝔸¹_B)^Γ` to `𝔸¹_A`.
+For a group $`\Gamma` acting on a finite projective faithful $`A`-algebra $`B` with
+$`B^{\Gamma} = A` and the cardinality of $`\Gamma`, viewed in $`A`, invertible in $`A`, specializing
+{forward_lean (ns := TauCeti.Algebra.WeilRestriction)}`fixedPointQuotientBaseChangeAlgEquiv` along
+the $`B`-algebra isomorphism {name}`polyEquivTensor'` from $`B[X]` to $`B \otimes_A A[X]` gives
+the canonical $`A`-algebra isomorphism from
+the quotient of $`\operatorname{WeilRestriction}(A, B, B[X])` by
+{name}`TauCeti.Algebra.WeilRestriction.fixedPointIdealOfInduced` to $`A[X]`, descending
+$`(\operatorname{Res}_{B/A} \mathbb{A}^1_B)^{\Gamma}` to $`\mathbb{A}^1_A`.
 
 ## Main declarations
 
-* `TauCeti.Algebra.WeilRestriction.fixedPointQuotientPolynomialAlgEquiv`:
-  `(Res_{B/A} 𝔸¹_B)^Γ ≃ 𝔸¹_A`.
-* `TauCeti.Algebra.WeilRestriction.fixedPointQuotientHomEquiv_fixedPointQuotientPolynomialAlgEquiv`
-  and `one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm`: point and inverse characterizations.
+* {forward}`TauCeti.Algebra.WeilRestriction.fixedPointQuotientPolynomialAlgEquiv`:
+  $`(\operatorname{Res}_{B/A} \mathbb{A}^1_B)^{\Gamma} \simeq \mathbb{A}^1_A`.
+* {forward}`TauCeti.Algebra.WeilRestriction.fixedPointQuotientHomEquiv_fixedPointQuotientPolynomialAlgEquiv`
+  and
+  {forward (full := TauCeti.Algebra.WeilRestriction.one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm)}`one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm`:
+  point and inverse characterizations.
 
 ## References
 
-* B. Edixhoven, *Néron models and tame ramification*, Compositio Math. 81 (1992), §2.4, p. 292 and
+* B. Edixhoven, _Néron models and tame ramification_, Compositio Math. 81 (1992), §2.4, p. 292 and
   Propositions 3.1 and 3.4, pp. 293–295.
-* M. Kisin, G. Pappas, *Integral models of Shimura varieties with parahoric level structure*,
+* M. Kisin, G. Pappas, _Integral models of Shimura varieties with parahoric level structure_,
   Publ. Math. IHÉS 128 (2018), Proposition 1.3.3, pp. 142–143.
 -/
 
@@ -46,8 +54,9 @@ variable (A B Γ : Type*) [CommRing A] [CommRing B] [Algebra A B]
   [Module.Finite A B] [Module.Projective A B]
   [FaithfulSMul A B] [Algebra.IsInvariant A B Γ]
 
-/-- **Tame descent of the affine line.** Under the hypotheses of
-`fixedPointQuotientBaseChangeAlgEquiv`, `(Res_{B/A} 𝔸¹_B)^Γ` is canonically isomorphic to `A[X]`. -/
+/-- *Tame descent of the affine line.* Under the hypotheses of
+{name}`fixedPointQuotientBaseChangeAlgEquiv`, $`(\operatorname{Res}_{B/A} \mathbb{A}^1_B)^{\Gamma}`
+is canonically isomorphic to $`A[X]`. -/
 def fixedPointQuotientPolynomialAlgEquiv (hΓ : IsUnit (Nat.card Γ : A)) :
     (WeilRestriction A B B[X] ⧸
         fixedPointIdealOfInduced (MulSemiringAction.toAlgAut Γ A B)
@@ -58,8 +67,8 @@ def fixedPointQuotientPolynomialAlgEquiv (hΓ : IsUnit (Nat.card Γ : A)) :
     (polyEquivTensor' A B) (polyEquivTensor'_toRingAut A B Γ)).trans
     (fixedPointQuotientBaseChangeAlgEquiv A B A[X] Γ hΓ)
 
-/-- On cosets, `fixedPointQuotientPolynomialAlgEquiv` maps via `polyEquivTensor'` and
-`counitFixedPointQuotient`. -/
+/-- On cosets, {name}`fixedPointQuotientPolynomialAlgEquiv` maps via {name}`polyEquivTensor'` and
+{name}`counitFixedPointQuotient`. -/
 @[simp]
 theorem fixedPointQuotientPolynomialAlgEquiv_mk (hΓ : IsUnit (Nat.card Γ : A))
     (x : WeilRestriction A B B[X]) :
@@ -76,8 +85,9 @@ theorem fixedPointQuotientPolynomialAlgEquiv_mk (hΓ : IsUnit (Nat.card Γ : A))
   rw [fixedPointQuotientPolynomialAlgEquiv, AlgEquiv.trans_apply,
     mapFixedPointQuotientAlgEquiv_mk, fixedPointQuotientBaseChangeAlgEquiv_apply]
 
-/-- Under `fixedPointQuotientHomEquiv`, `fixedPointQuotientPolynomialAlgEquiv` classifies
-`polyEquivTensor' A B`. Not `@[simp]` because `fixedPointQuotientHomEquiv_apply` simplifies. -/
+/-- Under {name}`fixedPointQuotientHomEquiv`, {name}`fixedPointQuotientPolynomialAlgEquiv`
+classifies {lean}`polyEquivTensor' A B`. Not {attr}`@[simp]` because
+{name}`fixedPointQuotientHomEquiv_apply` simplifies. -/
 theorem fixedPointQuotientHomEquiv_fixedPointQuotientPolynomialAlgEquiv
     (hΓ : IsUnit (Nat.card Γ : A)) :
     (fixedPointQuotientHomEquiv (MulSemiringAction.toAlgAut Γ A B)
@@ -97,7 +107,8 @@ theorem fixedPointQuotientHomEquiv_fixedPointQuotientPolynomialAlgEquiv
   rw [fixedPointQuotientHomEquiv_apply, hcomp, homEquiv_comp_map, Equiv.apply_symm_apply,
     AlgHom.id_comp]
 
-/-- Characterizes `(fixedPointQuotientPolynomialAlgEquiv A B Γ hΓ).symm` via `1 ⊗ₜ ·`. -/
+/-- Characterizes {lean}`(fixedPointQuotientPolynomialAlgEquiv A B Γ hΓ).symm` via
+{lean}`((1 : B) ⊗ₜ[A] · : A[X] → B ⊗[A] A[X])`. -/
 @[simp]
 theorem one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm
     (hΓ : IsUnit (Nat.card Γ : A)) (p : A[X]) :
@@ -133,15 +144,17 @@ theorem one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm
             AlgHom.id_comp]
           exact congrArg _ (by simp)
 
-/-- Specializes `one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm` to `X : A[X]`.
-Not `@[simp]` because `one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm` already simplifies. -/
+/-- Specializes {name}`one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm` to $`X : A[X]`. Not
+{attr}`@[simp]` because {name}`one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm` already
+simplifies. -/
 theorem one_tmul_fixedPointQuotientPolynomialAlgEquiv_symm_X (hΓ : IsUnit (Nat.card Γ : A)) :
     (1 : B) ⊗ₜ[A] (fixedPointQuotientPolynomialAlgEquiv A B Γ hΓ).symm X =
       (fixedPointQuotientHomEquiv (MulSemiringAction.toAlgAut Γ A B)
         (MulSemiringAction.toRingAut Γ B[X]) (fun γ b ↦ by simp) _ (AlgHom.id A _)).val X := by
   simp
 
-/-- `(fixedPointQuotientPolynomialAlgEquiv A B Γ hΓ).symm` sends constants `C a` to scalars. -/
+/-- {lean}`(fixedPointQuotientPolynomialAlgEquiv A B Γ hΓ).symm` sends constants {lean}`C a` to
+scalars. -/
 @[simp]
 theorem fixedPointQuotientPolynomialAlgEquiv_symm_C (hΓ : IsUnit (Nat.card Γ : A)) (a : A) :
     (fixedPointQuotientPolynomialAlgEquiv A B Γ hΓ).symm (C a) = algebraMap A _ a := by

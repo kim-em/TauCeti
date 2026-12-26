@@ -9,50 +9,54 @@ public import TauCeti.Order.Cofinal
 public import Mathlib.Order.Max
 public import TauCeti.Order.PFilter.Iic
 import TauCeti.SetTheory.Forcing.ChainCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Atomless preorders of forcing conditions
 
-A preorder `P` of forcing conditions, smaller conditions being stronger, is *atomless* when every
-condition has two incompatible strengthenings (`TauCeti.Forcing.IsAtomless`). This is the
+A preorder $`P` of forcing conditions, smaller conditions being stronger, is _atomless_ when every
+condition has two incompatible strengthenings ({forward}`TauCeti.Forcing.IsAtomless`). This is the
 property that makes forcing add something new: in an atomless preorder no filter meets every dense
 set, because the conditions outside a filter are dense
-(`TauCeti.Forcing.IsAtomless.isCoinitial_compl`). Conversely, if some condition `p` has pairwise
-compatible strengthenings, the conditions above `p` in the separative sense form a filter meeting
-every dense set. So `P` is atomless exactly when no filter is generic for all of its dense sets
-(`TauCeti.Forcing.isAtomless_iff_forall_not_isGeneric`).
+({forward}`TauCeti.Forcing.IsAtomless.isCoinitial_compl`). Conversely, if some condition $`p` has
+pairwise compatible strengthenings, the conditions above $`p` in the separative sense form a filter
+meeting every dense set. So $`P` is atomless exactly when no filter is generic for all of its dense
+sets ({forward}`TauCeti.Forcing.isAtomless_iff_forall_not_isGeneric`).
 
 Atomlessness is invariant under the constructions that do not change the forcing:
 
 * along a dense map, that is a monotone map with dense range reflecting compatibility, a preorder
   is atomless exactly when its target is; in particular atomlessness is invariant under order
   isomorphisms;
-* `P` is atomless exactly when its restriction `Set.Iic p` below every condition `p` is.
+* $`P` is atomless exactly when its restriction {name}`Set.Iic` of $`p` below every condition $`p`
+  is.
 
-Equivalently, the pairs of incompatible conditions are dense in `P × P`; in product forcing this
-dense set keeps the two coordinates of a generic filter apart. An atomless preorder has no minimal
-condition. The converse fails: in the tails preorder `ℕᵒᵈ`,
-with larger numbers stronger, no condition is minimal, yet any two conditions are compatible.
+Equivalently, the pairs of incompatible conditions are dense in $`P \times P`; in product forcing
+this dense set keeps the two coordinates of a generic filter apart. An atomless preorder has no
+minimal condition. The converse fails: in the tails preorder $`\mathbb{N}^{od}`, with larger numbers
+stronger, no condition is minimal, yet any two conditions are compatible.
 
 ## Main declarations
 
-* `TauCeti.Forcing.IsAtomless`: every condition has two incompatible strengthenings.
-* `TauCeti.Forcing.IsAtomless.noMinOrder`: an atomless preorder has no minimal condition.
-* `TauCeti.Forcing.isAtomless_iff_isCoinitial_setOf_not_compatible`: atomlessness as density of
-  the incompatible pairs in `P × P`.
-* `TauCeti.Forcing.isAtomless_iff_of_isCoinitial_range`, `OrderIso.isAtomless_iff`: invariance
-  under dense maps and order isomorphisms.
-* `TauCeti.Forcing.isAtomless_Iic_iff`, `TauCeti.Forcing.isAtomless_iff_forall_isAtomless_Iic`:
-  atomlessness below a condition.
-* `TauCeti.Forcing.IsAtomless.isCoinitial_compl`,
-  `TauCeti.Forcing.isAtomless_iff_forall_not_isGeneric`: atomlessness and filters meeting every
-  dense set.
+* {forward}`TauCeti.Forcing.IsAtomless`: every condition has two incompatible strengthenings.
+* {forward}`TauCeti.Forcing.IsAtomless.noMinOrder`: an atomless preorder has no minimal condition.
+* {forward}`TauCeti.Forcing.isAtomless_iff_isCoinitial_setOf_not_compatible`: atomlessness as
+  density of the incompatible pairs in $`P \times P`.
+* {forward}`TauCeti.Forcing.isAtomless_iff_of_isCoinitial_range`,
+  {forward}`OrderIso.isAtomless_iff`: invariance under dense maps and order isomorphisms.
+* {forward}`TauCeti.Forcing.isAtomless_Iic_iff`,
+  {forward}`TauCeti.Forcing.isAtomless_iff_forall_isAtomless_Iic`: atomlessness below a condition.
+* {forward}`TauCeti.Forcing.IsAtomless.isCoinitial_compl`,
+  {forward}`TauCeti.Forcing.isAtomless_iff_forall_not_isGeneric`: atomlessness and filters meeting
+  every dense set.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §2 (no filter of an atomless preorder meets every dense set).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 -/
 
 public section
@@ -64,26 +68,26 @@ namespace TauCeti.Forcing
 variable {P Q : Type*} [Preorder P] [Preorder Q]
 
 variable (P) in
-/-- A preorder of forcing conditions is *atomless* when every condition has two incompatible
+/-- A preorder of forcing conditions is _atomless_ when every condition has two incompatible
 strengthenings, that is, two strengthenings with no common strengthening. -/
 def IsAtomless : Prop :=
   ∀ p : P, ∃ q ≤ p, ∃ r ≤ p, ¬∃ s, s ≤ q ∧ s ≤ r
 
-/-- Atomlessness, restated. The body of `TauCeti.Forcing.IsAtomless` is not exposed outside this
-module. -/
+/-- Atomlessness, restated. The body of {name}`TauCeti.Forcing.IsAtomless` is not exposed outside
+this module. -/
 theorem isAtomless_iff : IsAtomless P ↔ ∀ p : P, ∃ q ≤ p, ∃ r ≤ p, ¬∃ s, s ≤ q ∧ s ≤ r :=
   Iff.rfl
 
 /-- An atomless preorder has no minimal condition. The converse fails for the tails preorder
-`ℕᵒᵈ`, in which any two conditions are compatible. -/
+$`\mathbb{N}^{od}`, in which any two conditions are compatible. -/
 theorem IsAtomless.noMinOrder (h : IsAtomless P) : NoMinOrder P where
   exists_lt p := by
     obtain ⟨q, hqp, r, hrp, hqr⟩ := h p
     exact ⟨q, lt_of_le_not_ge hqp fun hpq ↦ hqr ⟨r, hrp.trans hpq, le_rfl⟩⟩
 
-/-- A preorder is atomless exactly when the pairs of incompatible conditions are dense in `P × P`.
-In product forcing this dense set separates the two coordinates
-(`Order.PFilter.not_isGeneric_prod_self`). -/
+/-- A preorder is atomless exactly when the pairs of incompatible conditions are dense in
+$`P \times P`. In product forcing this dense set separates the two coordinates
+({name (scope := "TauCeti.Order.PFilter.Prod")}`Order.PFilter.not_isGeneric_prod_self`). -/
 theorem isAtomless_iff_isCoinitial_setOf_not_compatible :
     IsAtomless P ↔ IsCoinitial {x : P × P | ¬∃ r, r ≤ x.1 ∧ r ≤ x.2} := by
   refine ⟨fun h x ↦ ?_, fun h p ↦ ?_⟩
@@ -97,8 +101,8 @@ theorem isAtomless_iff_isCoinitial_setOf_not_compatible :
 
 /-! ### Invariance -/
 
-/-- **Atomlessness along a dense map.** For a monotone map `f : P → Q` with dense range which
-reflects compatibility, `P` is atomless exactly when `Q` is. -/
+/-- *Atomlessness along a dense map.* For a monotone map $`f : P \to Q` with dense range which
+reflects compatibility, {lean}`P` is atomless exactly when {lean}`Q` is. -/
 theorem isAtomless_iff_of_isCoinitial_range {f : P → Q} (hf : Monotone f)
     (hc : ∀ p q, (∃ r, r ≤ f p ∧ r ≤ f q) → ∃ r, r ≤ p ∧ r ≤ q)
     (hd : IsCoinitial (range f)) : IsAtomless P ↔ IsAtomless Q := by
@@ -127,8 +131,8 @@ theorem _root_.OrderIso.isAtomless_iff (e : P ≃o Q) : IsAtomless P ↔ IsAtoml
 
 /-! ### Atomlessness below a condition -/
 
-/-- The restriction of `P` below `p` is atomless exactly when every condition below `p` has two
-incompatible strengthenings. -/
+/-- The restriction of {lean}`P` below {lean}`p` is atomless exactly when every condition below
+{lean}`p` has two incompatible strengthenings. -/
 theorem isAtomless_Iic_iff {p : P} :
     IsAtomless (Iic p) ↔ ∀ q ≤ p, ∃ r ≤ q, ∃ s ≤ q, ¬∃ t, t ≤ r ∧ t ≤ s := by
   refine ⟨fun h q hq ↦ ?_, fun h q ↦ ?_⟩
@@ -167,10 +171,10 @@ theorem IsAtomless.not_isGeneric (h : IsAtomless P) (G : PFilter P) :
   let ⟨_, hp, hpG⟩ := hG.exists_mem (h.isCoinitial_compl G)
   hpG hp
 
-/-- **Atomlessness and generic filters.** A preorder is atomless exactly when no filter meets every
-dense set. If a condition `p` has pairwise compatible strengthenings, the conditions `q` such that
-every strengthening of `p` is compatible with `q` form a filter, and it contains every condition
-below `p`, so it meets every dense set. -/
+/-- *Atomlessness and generic filters.* A preorder is atomless exactly when no filter meets every
+dense set. If a condition $`p` has pairwise compatible strengthenings, the conditions $`q` such that
+every strengthening of $`p` is compatible with $`q` form a filter, and it contains every condition
+below $`p`, so it meets every dense set. -/
 theorem isAtomless_iff_forall_not_isGeneric :
     IsAtomless P ↔ ∀ G : PFilter P, ¬G.IsGeneric {D | IsCoinitial D} := by
   refine ⟨fun h G ↦ h.not_isGeneric G, fun h ↦ by_contra fun hP ↦ ?_⟩

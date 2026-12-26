@@ -11,37 +11,43 @@ public import TauCeti.Statistics.Bayes.Stability
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.TwoVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Well-posedness for finite data with Gaussian noise
 
-For finite data `y = G u + η` with Gaussian noise `η ~ N(0, Γ)` and positive definite
-covariance `Γ`, the negative log-likelihood up to an additive constant is
-`Φ(u; y) = ½ ⟪y - G u, Γ⁻¹ (y - G u)⟫`. If the observation map `G` grows at most like
-`exp(ε ‖u‖² + M(ε))` for every `ε > 0` and is Lipschitz on bounded sets, then the potential is
-nonnegative (a lower bound with `M = 0`), bounded on bounded sets, Lipschitz in `u` on bounded
-sets, and Lipschitz in the data with constant `exp(ε ‖u‖² + C(ε, r))`. With a Gaussian prior,
-Fernique's theorem supplies the Gaussian tail `∫ exp(α ‖u‖²) dμ₀ < ∞`, so the posterior is a
-probability measure for every datum and depends locally Lipschitz continuously on the data in the
-Hellinger distance.
+For finite data $`y = G u + \eta` with Gaussian noise $`\eta \sim N(0, \Gamma)` and positive
+definite covariance $`\Gamma`, the negative log-likelihood up to an additive constant is
+$`\Phi(u; y) = \tfrac{1}{2} \langle y - G u, \Gamma^{-1} (y - G u) \rangle`. If the observation map
+$`G` grows at most like $`\exp(\varepsilon \|u\|^2 + M(\varepsilon))` for every $`\varepsilon > 0`
+and is Lipschitz on bounded sets, then the potential is nonnegative (a lower bound with $`M = 0`),
+bounded on bounded sets, Lipschitz in $`u` on bounded sets, and Lipschitz in the data with constant
+$`\exp(\varepsilon \|u\|^2 + C(\varepsilon, r))`. With a Gaussian prior, Fernique's theorem supplies
+the Gaussian tail $`\int \exp(\alpha \|u\|^2) \, d\mu_0 < \infty`, so the posterior is a probability
+measure for every datum and depends locally Lipschitz continuously on the data in the Hellinger
+distance.
 
-The bounds rest on the identity `⟪a, T a⟫ - ⟪b, T b⟫ = ⟪a - b, T a⟫ + ⟪b, T (a - b)⟫` for the
-linear map `T` of `Γ⁻¹` on the data space. The bounds also hold for positive semidefinite
-`Γ`. For singular `Γ`, Lean's matrix inverse is zero, so the formal potential vanishes and the
-normalized measure is the prior. It need not be the conditional law given the data.
+The bounds rest on the identity
+$`\langle a, T a \rangle - \langle b, T b \rangle = \langle a - b, T a \rangle + \langle b, T (a - b) \rangle`
+for the linear map $`T` of $`\Gamma^{-1}` on the data space. The bounds also hold for positive
+semidefinite $`\Gamma`. For singular $`\Gamma`, Lean's matrix inverse is zero, so the formal
+potential vanishes and the normalized measure is the prior. It need not be the conditional law given
+the data.
 
 ## Main results
 
-* `Matrix.gaussianPotential_assumptions`: the lower bound, the bound on bounded sets, the
-  Lipschitz bound in `u` and the Lipschitz bound in the data for the Gaussian potential.
-* `MeasureTheory.Measure.bayesPosterior_gaussian_wellPosed`: for a Gaussian prior on a
+* {forward}`Matrix.gaussianPotential_assumptions`: the lower bound, the bound on bounded sets, the
+  Lipschitz bound in $`u` and the Lipschitz bound in the data for the Gaussian potential.
+* {forward}`MeasureTheory.Measure.bayesPosterior_gaussian_wellPosed`: for a Gaussian prior on a
   separable Banach space, the normalized measure is a probability measure and its squared
   Hellinger distance between two data points is bounded locally by their squared distance
   times a constant.
 
 ## References
 
-* A. M. Stuart, *Inverse problems: a Bayesian perspective*, Acta Numerica 19 (2010), 451–559,
+* A. M. Stuart, _Inverse problems: a Bayesian perspective_, Acta Numerica 19 (2010), 451–559,
   Assumption 2.7 and Lemma 2.8, pp. 471–472, and Corollary 4.4, p. 503.
 -/
 
@@ -54,9 +60,10 @@ open TauCeti
 
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
-/-- The Gaussian potential is half a bounded quadratic form of the residual `y - G u`: for some
-`c ≥ 0`, `2 Φ(u; y) ≤ c ‖y - G u‖²` and
-`2 |Φ(u₁; y₁) - Φ(u₂; y₂)| ≤ c ‖r₁ - r₂‖ (‖r₁‖ + ‖r₂‖)` for the residuals `rᵢ = yᵢ - G uᵢ`. -/
+/-- The Gaussian potential is half a bounded quadratic form of the residual $`y - G u`: for some
+$`c \ge 0`, $`2 \Phi(u; y) \le c \|y - G u\|^2` and
+$`2 |\Phi(u_1; y_1) - \Phi(u_2; y_2)| \le c \|r_1 - r_2\| (\|r_1\| + \|r_2\|)` for the residuals
+$`r_i = y_i - G u_i`. -/
 private theorem exists_gaussianPotential_bounds {X : Type*} (Γ : Matrix κ κ ℝ)
     (G : X → EuclideanSpace ℝ κ) :
     ∃ c, 0 ≤ c ∧ (∀ u y, 2 * gaussianPotential Γ G u y ≤ c * ‖y - G u‖ ^ 2) ∧
@@ -75,12 +82,13 @@ private theorem exists_gaussianPotential_bounds {X : Type*} (Γ : Matrix κ κ �
     rw [gaussianPotential_def, gaussianPotential_def, ← sub_div, abs_div, abs_two]
     linarith
 
-/-- **The conditions for the Gaussian potential** (Stuart, Lemma 2.8). If the observation map `G`
-satisfies `‖G u‖ ≤ exp(ε ‖u‖² + M(ε))` for every `ε > 0` and is Lipschitz on bounded sets, then
-the formal potential for positive semidefinite `Γ` satisfies the lower bound
-`Φ(u; y) ≥ M - ε ‖u‖²` (with `M = 0`), is bounded on bounded sets, is Lipschitz in `u` on bounded
-sets, and is Lipschitz in the data `y` with constant `exp(ε ‖u‖² + C)` for data in a ball.
-For positive definite `Γ` this is the potential of the Gaussian noise model. -/
+/-- *The conditions for the Gaussian potential* (Stuart, Lemma 2.8). If the observation map
+{lean}`G` satisfies $`\|G u\| \le \exp(\varepsilon \|u\|^2 + M(\varepsilon))` for every
+$`\varepsilon > 0` and is Lipschitz on bounded sets, then the formal potential for positive
+semidefinite {lean}`Γ` satisfies the lower bound $`\Phi(u; y) \ge M - \varepsilon \|u\|^2` (with
+$`M = 0`), is bounded on bounded sets, is Lipschitz in $`u` on bounded sets, and is Lipschitz in the
+data $`y` with constant $`\exp(\varepsilon \|u\|^2 + C)` for data in a ball. For positive definite
+{lean}`Γ` this is the potential of the Gaussian noise model. -/
 theorem Matrix.gaussianPotential_assumptions {X : Type*} [SeminormedAddCommGroup X]
     (Γ : Matrix κ κ ℝ) (hΓ : Γ.PosSemidef) (G : X → EuclideanSpace ℝ κ)
     (hG₁ : ∀ ε > 0, ∃ M, ∀ u, ‖G u‖ ≤ Real.exp (ε * ‖u‖ ^ 2 + M))
@@ -138,12 +146,12 @@ theorem Matrix.gaussianPotential_assumptions {X : Type*} [SeminormedAddCommGroup
     rw [hexp]
     nlinarith [mul_le_mul_of_nonneg_left key (norm_nonneg (y₁ - y₂))]
 
-/-- **Well-posedness for a Gaussian prior and finite data** (Stuart, Corollary 4.4). For a
-Gaussian prior on a separable Banach space and `G` as in `Matrix.gaussianPotential_assumptions`,
-normalizing the exponential of the negative potential gives a probability measure for every
-datum. On bounded sets the squared Hellinger distance is bounded by a constant times the squared
-distance between data. For positive definite `Γ` this measure is the Gaussian-noise posterior.
-For singular `Γ` the conclusion concerns only the formally normalized measure. -/
+/-- *Well-posedness for a Gaussian prior and finite data* (Stuart, Corollary 4.4). For a Gaussian
+prior on a separable Banach space and {lean}`G` as in {name}`Matrix.gaussianPotential_assumptions`,
+normalizing the exponential of the negative potential gives a probability measure for every datum.
+On bounded sets the squared Hellinger distance is bounded by a constant times the squared distance
+between data. For positive definite {lean}`Γ` this measure is the Gaussian-noise posterior. For
+singular {lean}`Γ` the conclusion concerns only the formally normalized measure. -/
 theorem MeasureTheory.Measure.bayesPosterior_gaussian_wellPosed {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X]
     [CompleteSpace X] [SecondCountableTopology X] [MeasurableSpace X] [BorelSpace X]

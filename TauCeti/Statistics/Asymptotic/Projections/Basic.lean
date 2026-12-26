@@ -8,35 +8,44 @@ module
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection theorem for standardized statistics
 
-Let `S` be the `L²` projection of a statistic `T` onto a closed linear space of statistics
-containing the constants. Then the residual `T - S` is orthogonal to `S` and to `1`, that is
-`E((T - S) S) = 0` and `E(T - S) = 0`. For square-integrable `T` and `S` these two relations
-give `cov(T, S) = Var S` and the Pythagorean identity `Var T = Var(T - S) + Var S`, and, when
-`Var S ≠ 0`, `E((T - E T)/sd T - (S - E S)/sd S)² = 2 - 2 sd S / sd T`.
+Let $`S` be the $`L^2` projection of a statistic $`T` onto a closed linear space of statistics
+containing the constants. Then the residual $`T - S` is orthogonal to $`S` and to $`1`, that is
+$`E((T - S) S) = 0` and $`E(T - S) = 0`. For square-integrable $`T` and $`S` these two relations
+give $`\operatorname{cov}(T, S) = \operatorname{Var} S` and the Pythagorean identity
+$`\operatorname{Var} T = \operatorname{Var}(T - S) + \operatorname{Var} S`, and, when
+$`\operatorname{Var} S \ne 0`, $`E((T - E T)/sd T - (S - E S)/sd S)^2 = 2 - 2 sd S / sd T`.
 
-Consequently, if `Var Tₙ / Var Sₙ → 1` along a filter, then the standardized statistics are
-asymptotically equivalent in `L²`: `(Tₙ - E Tₙ)/sd Tₙ - (Sₙ - E Sₙ)/sd Sₙ → 0` in squared `L²`
-norm (van der Vaart, Theorem 11.2).
+Consequently, if $`\operatorname{Var} T_n / \operatorname{Var} S_n \to 1` along a filter, then the
+standardized statistics are asymptotically equivalent in $`L^2`:
+$`(T_n - E T_n)/sd T_n - (S_n - E S_n)/sd S_n \to 0` in squared $`L^2` norm (van der Vaart, Theorem
+11.2).
 
 The identities need only a finite measure, with integrals in place of expectations and
-`Var`, `cov` as in Mathlib; for a probability measure they are the statements above.
+$`\operatorname{Var}` ({name}`ProbabilityTheory.variance`), $`\operatorname{cov}`
+({name}`ProbabilityTheory.covariance`) as in Mathlib; for a probability measure they are the
+statements above.
 
 ## Main results
 
-* `TauCeti.covariance_eq_variance_of_isProjection`: `cov(T, S) = Var S`.
-* `TauCeti.variance_eq_variance_sub_add_variance_of_isProjection`:
-  `Var T = Var(T - S) + Var S`.
-* `TauCeti.integral_sq_standardized_sub_of_isProjection`: the squared `L²` distance of the
-  standardized statistics is `2 - 2 √(Var S / Var T)` when `Var S ≠ 0`.
-* `TauCeti.tendsto_integral_sq_standardized_sub_of_isProjection`: the projection theorem.
+* {forward}`TauCeti.covariance_eq_variance_of_isProjection`:
+  $`\operatorname{cov}(T, S) = \operatorname{Var} S`.
+* {forward}`TauCeti.variance_eq_variance_sub_add_variance_of_isProjection`:
+  $`\operatorname{Var} T = \operatorname{Var}(T - S) + \operatorname{Var} S`.
+* {forward}`TauCeti.integral_sq_standardized_sub_of_isProjection`: the squared $`L^2` distance of
+  the standardized statistics is $`2 - 2 \sqrt{\operatorname{Var} S / \operatorname{Var} T}` when
+  $`\operatorname{Var} S \ne 0`.
+* {forward}`TauCeti.tendsto_integral_sq_standardized_sub_of_isProjection`: the projection theorem.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Theorem 11.2.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Theorem 11.2.
 -/
 
 public section
@@ -49,8 +58,8 @@ section Projection
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ] {T S : Ω → ℝ}
 
-/-- If the residual `T - S` is orthogonal to `S` and to the constants, then the covariance of `T`
-and `S` is the variance of `S`. -/
+/-- If the residual $`T - S` is orthogonal to {lean}`S` and to the constants, then the covariance of
+{lean}`T` and {lean}`S` is the variance of {lean}`S`. -/
 theorem covariance_eq_variance_of_isProjection (hT : MemLp T 2 μ) (hS : MemLp S 2 μ)
     (horth : ∫ ω, (T ω - S ω) * S ω ∂μ = 0) (hconst : ∫ ω, (T ω - S ω) ∂μ = 0) :
     cov[T, S; μ] = Var[S; μ] := by
@@ -61,8 +70,8 @@ theorem covariance_eq_variance_of_isProjection (hT : MemLp T 2 μ) (hS : MemLp S
   rw [covariance_sub_left hT hS hS, covariance_self hS.aemeasurable] at h
   linarith
 
-/-- **Pythagoras for a projection.** If the residual `T - S` is orthogonal to `S` and to the
-constants, then `Var T = Var(T - S) + Var S`. -/
+/-- *Pythagoras for a projection.* If the residual $`T - S` is orthogonal to {lean}`S` and to the
+constants, then $`\operatorname{Var} T = \operatorname{Var}(T - S) + \operatorname{Var} S`. -/
 theorem variance_eq_variance_sub_add_variance_of_isProjection (hT : MemLp T 2 μ)
     (hS : MemLp S 2 μ) (horth : ∫ ω, (T ω - S ω) * S ω ∂μ = 0)
     (hconst : ∫ ω, (T ω - S ω) ∂μ = 0) :
@@ -70,10 +79,11 @@ theorem variance_eq_variance_sub_add_variance_of_isProjection (hT : MemLp T 2 μ
   rw [variance_sub hT hS, covariance_eq_variance_of_isProjection hT hS horth hconst]
   ring
 
-/-- **The standardized distance to a projection.** If the residual `T - S` of a square-integrable
-`T` is orthogonal to `S` and to the constants, and `S` has nonzero variance, then
-`E((T - E T)/sd T - (S - E S)/sd S)² = 2 - 2 √(Var S / Var T)`. The variance of `S` is nonzero
-and `S` is almost everywhere strongly measurable, so `S` is square-integrable. -/
+/-- *The standardized distance to a projection.* If the residual $`T - S` of a square-integrable
+{lean}`T` is orthogonal to {lean}`S` and to the constants, and {lean}`S` has nonzero variance, then
+$`E((T - E T)/\operatorname{sd} T - (S - E S)/\operatorname{sd} S)^2 = 2 - 2 \sqrt{\operatorname{Var} S / \operatorname{Var} T}`.
+The variance of {lean}`S` is nonzero and {lean}`S` is almost everywhere strongly measurable, so
+{lean}`S` is square-integrable. -/
 theorem integral_sq_standardized_sub_of_isProjection (hT : MemLp T 2 μ)
     (hS : AEStronglyMeasurable S μ) (horth : ∫ ω, (T ω - S ω) * S ω ∂μ = 0)
     (hconst : ∫ ω, (T ω - S ω) ∂μ = 0) (hS0 : Var[S; μ] ≠ 0) :
@@ -116,13 +126,14 @@ theorem integral_sq_standardized_sub_of_isProjection (hT : MemLp T 2 μ)
 
 end Projection
 
-/-- **The projection theorem** (van der Vaart, Theorem 11.2). Let `Sₙ` be the projection of `Tₙ`
-onto a closed subspace of `L²` containing the constants, so that `Tₙ - Sₙ` is orthogonal to `Sₙ`
-and to `1`. If `Var Tₙ / Var Sₙ → 1`, then the standardized statistics are asymptotically
-equivalent: `E((Tₙ - E Tₙ)/sd Tₙ - (Sₙ - E Sₙ)/sd Sₙ)² → 0`. The measurability and orthogonality
+/-- *The projection theorem* (van der Vaart, Theorem 11.2). Let $`S_n` be the projection of $`T_n`
+onto a closed subspace of $`L^2` containing the constants, so that $`T_n - S_n` is orthogonal to
+$`S_n` and to $`1`. If $`\operatorname{Var} T_n / \operatorname{Var} S_n \to 1`, then the
+standardized statistics are asymptotically equivalent:
+$`E((T_n - E T_n)/sd T_n - (S_n - E S_n)/sd S_n)^2 \to 0`. The measurability and orthogonality
 hypotheses are needed only eventually along the filter, and only almost everywhere strong
-measurability of `Tₙ` and `Sₙ` is assumed: since the variance ratio tends to `1`, both variances
-are eventually nonzero, so both statistics are eventually square-integrable. -/
+measurability of $`T_n` and $`S_n` is assumed: since the variance ratio tends to $`1`, both
+variances are eventually nonzero, so both statistics are eventually square-integrable. -/
 theorem tendsto_integral_sq_standardized_sub_of_isProjection {κ : Type*} {l : Filter κ}
     {Ωn : κ → Type*} [∀ n, MeasurableSpace (Ωn n)] (μ : ∀ n, Measure (Ωn n))
     [∀ n, IsFiniteMeasure (μ n)] (T S : ∀ n, Ωn n → ℝ)

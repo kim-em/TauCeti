@@ -12,97 +12,108 @@ public import TauCeti.Order.PrimeIdeal
 public import TauCeti.SetTheory.Forcing.BName.Generic
 public import TauCeti.SetTheory.Forcing.BName.Mixing
 public import TauCeti.SetTheory.Forcing.BName.Truth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of the Boolean-valued universe by a filter, and Łoś's theorem
 
-Let `D` be a set of Boolean-weighted names over a frame `B` and `F` a filter of `B`. Two names of
-`D` are identified when their Boolean equality lies in `F`; this is an equivalence relation by the
-equality laws of `TauCeti.Forcing.BName.eqVal`. The quotient `TauCeti.Forcing.BName.FilterQuotient`
-is an ordinary structure for the language of set theory, in which one class is a member of another
-when the Boolean membership of representatives lies in `F`. It is well defined because Boolean
-membership respects Boolean equality.
+Let $`D` be a set of Boolean-weighted names over a frame $`B` and $`F` a filter of $`B`. Two names
+of $`D` are identified when their Boolean equality lies in $`F`; this is an equivalence relation by
+the equality laws of {name}`TauCeti.Forcing.BName.eqVal`. The quotient
+{forward}`TauCeti.Forcing.BName.FilterQuotient` is an ordinary structure for the language of set
+theory, in which one class is a member of another when the Boolean membership of representatives
+lies in $`F`. It is well defined because Boolean membership respects Boolean equality.
 
 For an atomic formula, a tuple of classes satisfies the formula exactly when the Boolean value of
-the formula at representatives lies in `F`; this holds for every filter. For arbitrary formulas
-this is **Łoś's theorem**, which needs two further hypotheses:
+the formula at representatives lies in $`F`; this holds for every filter. For arbitrary formulas
+this is *Łoś's theorem*, which needs two further hypotheses:
 
-* `B` is a complete Boolean algebra and `F` is a prime filter, that is an ultrafilter, so that the
-  propositional connectives are interpreted classically (`Order.PFilter.IsPrime.himp_mem_iff`);
-* the domain `D` is *full* (`TauCeti.Forcing.BName.IsFull`): the Boolean value of every
-  existential formula with parameters from `D` is attained by a witness in `D`.
+* $`B` is a complete Boolean algebra and $`F` is a prime filter, that is an ultrafilter, so that the
+  propositional connectives are interpreted classically
+  ({name}`Order.PFilter.IsPrime.himp_mem_iff`);
+* the domain $`D` is _full_ ({forward}`TauCeti.Forcing.BName.IsFull`): the Boolean value of every
+  existential formula with parameters from $`D` is attained by a witness in $`D`.
 
 Fullness is what makes the quantifier step work: an ultrafilter that contains a supremum
-`⨆ d, b d` need not contain any of the `b d`, because nothing forces it to select a witness from an
-infinite join, but if the supremum equals one of its terms `b d₀` then `b d₀` is in the filter.
+$`\bigsqcup_{d} b(d)` need not contain any of the $`b(d)`, because nothing forces it to select a
+witness from an infinite join, but if the supremum equals one of its terms $`b d_0` then $`b d_0` is
+in the filter.
 
-Fullness is supplied by the maximum principle (`TauCeti.Forcing.BName.exists_mem_eq_biSup`): when
-`B` is no larger than the child-index universe, every domain of names closed under mixtures along
-disjoint coefficients is full, the witness of an existential formula being constructed as a
+Fullness is supplied by the maximum principle ({name}`TauCeti.Forcing.BName.exists_mem_eq_biSup`):
+when $`B` is no larger than the child-index universe, every domain of names closed under mixtures
+along disjoint coefficients is full, the witness of an existential formula being constructed as a
 mixture. In particular the universe of all names is full.
 
-For an ultrafilter and a full domain, the filter quotient turns a Boolean-valued model of set
-theory into an ordinary structure satisfying exactly the sentences whose Boolean values lie in the
+For an ultrafilter and a full domain, the filter quotient turns a Boolean-valued model of set theory
+into an ordinary structure satisfying exactly the sentences whose Boolean values lie in the
 ultrafilter. For a filter that is not prime, the quotient structure and the atomic case
-(`TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem_of_isAtomic`) hold in general.
+({forward}`TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem_of_isAtomic`) hold in
+general.
 
-A filter `F` that is generic over `D` (`TauCeti.Forcing.BName.IsGeneric`), for `D` closed under
-children, need not be prime, but its quotient is an ordinary structure of a familiar kind: by the
-atomic truth lemma, sending the class of a name to its valuation at `F` is a well-defined embedding
-into `ZFSet` (`TauCeti.Forcing.BName.FilterQuotient.valEmbedding`), so the quotient is isomorphic to
-the substructure of `ZFSet` on the valuations at `F` of the names of `D`, and satisfies the same
-formulas at corresponding elements. In forcing, `F` is the filter generated by a generic filter of
-conditions, and this substructure is the generic extension. This quotient by equality in `F`
-differs from the separated quotient by equality value `⊤` (`TauCeti.Forcing.SeparatedBName`),
-which is still Boolean-valued, and a class is a member of another when the membership value lies
-in `F`, not only when it is `⊤`. Over `Prop` the filter `{⊤}` is generic over every domain, and
-there the embedding `TauCeti.Forcing.BName.FilterQuotient.toZFSet` needs no closure under
-children.
+A filter $`F` that is generic over $`D` ({name}`TauCeti.Forcing.BName.IsGeneric`), for $`D` closed
+under children, need not be prime, but its quotient is an ordinary structure of a familiar kind: by
+the atomic truth lemma, sending the class of a name to its valuation at $`F` is a well-defined
+embedding into {name}`ZFSet` ({forward}`TauCeti.Forcing.BName.FilterQuotient.valEmbedding`), so the
+quotient is isomorphic to the substructure of {name}`ZFSet` on the valuations at $`F` of the names
+of $`D`, and satisfies the same formulas at corresponding elements. In forcing, $`F` is the filter
+generated by a generic filter of conditions, and this substructure is the generic extension. This
+quotient by equality in $`F` differs from the separated quotient by equality value $`\top`
+({name (scope := "TauCeti.SetTheory.Forcing.BName.Separated")}`TauCeti.Forcing.SeparatedBName`),
+which is still Boolean-valued, and a class is a member of another when the membership value lies in
+$`F`, not only when it is $`\top`. Over {lean}`Prop` the filter $`\{\top\}` is generic over every
+domain, and there the embedding
+{name (scope := "TauCeti.SetTheory.Forcing.BName.TwoValued")}`TauCeti.Forcing.BName.FilterQuotient.toZFSet`
+needs no closure under children.
 
 ## Main declarations
 
-* `TauCeti.Forcing.BName.FilterQuotient D F`: the quotient of `D` by Boolean equality in `F`, with
-  its projection `TauCeti.Forcing.BName.FilterQuotient.mk` and
-  `TauCeti.Forcing.BName.FilterQuotient.mk_eq_mk`, and the descent of functions
-  `TauCeti.Forcing.BName.FilterQuotient.lift`.
-* The structure `TauCeti.Forcing.BName.FilterQuotient.instStructure` for the language of set
-  theory, characterized by `TauCeti.Forcing.BName.FilterQuotient.relMap_mk`.
-* `TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem_of_isAtomic`: Łoś's theorem for
-  atomic formulas and an arbitrary filter.
-* `TauCeti.Forcing.BName.IsFull D`: fullness of a domain of names, with
-  `TauCeti.Forcing.BName.IsFull.exists_truth_eq_iSup` and
-  `TauCeti.Forcing.BName.IsFull.exists_truth_eq_iInf` for formulas with arbitrary free variables,
-  and `TauCeti.Forcing.BName.isFull_of_nonempty`: over `Prop` every nonempty domain is full.
-* `TauCeti.Forcing.BName.isFull_of_forall_mix_mem`: over a small complete Boolean algebra, a
-  domain closed under mixtures along disjoint coefficients is full, by the maximum principle; in
-  particular the universe of all names is full (`TauCeti.Forcing.BName.isFull_univ`).
-* `TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem`: **Łoś's theorem**, for a full
-  domain and a prime filter of a complete Boolean algebra, formula by formula; its forms for
-  formulas and sentences are `TauCeti.Forcing.BName.FilterQuotient.realize_formula_mk_iff` and
-  `TauCeti.Forcing.BName.FilterQuotient.realize_sentence_iff`.
-* `TauCeti.Forcing.BName.FilterQuotient.valEmbedding`: for a generic filter over a domain closed
-  under children, the embedding of the filter quotient into `ZFSet` by valuation, with image
-  `TauCeti.Forcing.BName.FilterQuotient.range_valEmbedding`.
-* `TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_realize`: for such a filter, satisfaction
-  in the quotient is satisfaction in the substructure of `ZFSet` on the valuations.
+* {forward}`TauCeti.Forcing.BName.FilterQuotient` $`D` $`F`: the quotient of $`D` by Boolean
+  equality in $`F`, with its projection {forward}`TauCeti.Forcing.BName.FilterQuotient.mk` and
+  {forward}`TauCeti.Forcing.BName.FilterQuotient.mk_eq_mk`, and the descent of functions
+  {forward}`TauCeti.Forcing.BName.FilterQuotient.lift`.
+* The structure {forward}`TauCeti.Forcing.BName.FilterQuotient.instStructure` for the language of
+  set theory, characterized by {forward}`TauCeti.Forcing.BName.FilterQuotient.relMap_mk`.
+* {forward}`TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem_of_isAtomic`: Łoś's
+  theorem for atomic formulas and an arbitrary filter.
+* {forward}`TauCeti.Forcing.BName.IsFull` $`D`: fullness of a domain of names, with
+  {forward}`TauCeti.Forcing.BName.IsFull.exists_truth_eq_iSup` and
+  {forward}`TauCeti.Forcing.BName.IsFull.exists_truth_eq_iInf` for formulas with arbitrary free
+  variables, and {forward}`TauCeti.Forcing.BName.isFull_of_nonempty`: over {lean}`Prop` every
+  nonempty domain is full.
+* {forward}`TauCeti.Forcing.BName.isFull_of_forall_mix_mem`: over a small complete Boolean algebra,
+  a domain closed under mixtures along disjoint coefficients is full, by the maximum principle; in
+  particular the universe of all names is full ({forward}`TauCeti.Forcing.BName.isFull_univ`).
+* {forward}`TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_truth_mem`: *Łoś's theorem*, for a
+  full domain and a prime filter of a complete Boolean algebra, formula by formula; its forms for
+  formulas and sentences are {forward}`TauCeti.Forcing.BName.FilterQuotient.realize_formula_mk_iff`
+  and {forward}`TauCeti.Forcing.BName.FilterQuotient.realize_sentence_iff`.
+* {forward}`TauCeti.Forcing.BName.FilterQuotient.valEmbedding`: for a generic filter over a domain
+  closed under children, the embedding of the filter quotient into {name}`ZFSet` by valuation, with
+  image {forward}`TauCeti.Forcing.BName.FilterQuotient.range_valEmbedding`.
+* {forward}`TauCeti.Forcing.BName.FilterQuotient.realize_mk_iff_realize`: for such a filter,
+  satisfaction in the quotient is satisfaction in the substructure of {name}`ZFSet` on the
+  valuations.
 
 ## Implementation notes
 
-The structure is built with Mathlib's `FirstOrder.Language.Prestructure` and
-`FirstOrder.Language.quotientStructure`, as Mathlib's ultraproducts
-(`FirstOrder.Language.Ultraproduct`) are; the proof of Łoś's theorem follows the induction of
-`FirstOrder.Language.Ultraproduct.boundedFormula_realize_cast`, with fullness replacing the choice
-of witnesses coordinatewise.
+The structure is built with Mathlib's {name}`FirstOrder.Language.Prestructure` and
+{name}`FirstOrder.Language.quotientStructure`, as Mathlib's ultraproducts
+({name (scope := "Mathlib.ModelTheory.Ultraproducts")}`FirstOrder.Language.Ultraproduct`) are; the
+proof of Łoś's theorem follows the induction of
+{name (scope := "Mathlib.ModelTheory.Ultraproducts")}`FirstOrder.Language.Ultraproduct.boundedFormula_realize_cast`,
+with fullness replacing the choice of witnesses coordinatewise.
 
 ## References
 
-* John L. Bell, *Set Theory: Boolean-Valued Models and Independence Proofs*, third edition,
+* John L. Bell, _Set Theory: Boolean-Valued Models and Independence Proofs_, third edition,
   Oxford Logic Guides 47, Oxford University Press (2005), Chapter 1 (fullness and quotients of
   Boolean-valued models by ultrafilters).
 * Joel David Hamkins and Daniel E. Seabold, *Well-founded Boolean ultrapowers as large cardinal
   embeddings*, arXiv:1206.6075 (2012), §§1–2 (fullness and Łoś's theorem for the quotient of a
   Boolean-valued model by an ultrafilter).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 -/
 
 public section
@@ -121,7 +132,8 @@ section Frame
 
 variable [Order.Frame B] (D : Set (BName.{v, w} B)) (F : Order.PFilter B)
 
-/-- Names of `D` are equivalent modulo the filter `F` when their Boolean equality lies in `F`. -/
+/-- Names of {lean}`D` are equivalent modulo the filter {lean}`F` when their Boolean equality lies
+in {lean}`F`. -/
 private def filterSetoid : Setoid D where
   r x y := eqVal x.val y.val ∈ F
   iseqv :=
@@ -129,10 +141,10 @@ private def filterSetoid : Setoid D where
       symm {x y} h := by rwa [eqVal_comm]
       trans h₁ h₂ := F.mem_of_le (eqVal_trans _ _ _) (F.inf_mem h₁ h₂) }
 
-/-- The quotient of a set `D` of names by the filter `F` of truth values: two names are identified
-when their Boolean equality lies in `F`. With the membership of
-`TauCeti.Forcing.BName.FilterQuotient.instStructure` it is an ordinary structure for the language
-of set theory. -/
+/-- The quotient of a set {lean}`D` of names by the filter {lean}`F` of truth values: two names are
+identified when their Boolean equality lies in {lean}`F`. With the membership of
+{forward}`TauCeti.Forcing.BName.FilterQuotient.instStructure` it is an ordinary structure for the
+language of set theory. -/
 def FilterQuotient : Type (max v (w + 1)) :=
   Quotient (filterSetoid D F)
 
@@ -140,7 +152,7 @@ namespace FilterQuotient
 
 variable {D} {F}
 
-/-- The class of a name modulo the filter `F`. -/
+/-- The class of a name modulo the filter {lean}`F`. -/
 def mk (F : Order.PFilter B) (x : D) : FilterQuotient D F :=
   Quotient.mk (filterSetoid D F) x
 
@@ -162,8 +174,8 @@ theorem ind {motive : FilterQuotient D F → Prop} (h : ∀ x, motive (mk F x))
 theorem forall_mk {p : FilterQuotient D F → Prop} : (∀ q, p q) ↔ ∀ x, p (mk F x) :=
   ⟨fun h x ↦ h (mk F x), fun h q ↦ ind h q⟩
 
-/-- A function on `D` taking the same value on names whose Boolean equality lies in `F` descends
-to the filter quotient. -/
+/-- A function on {lean}`D` taking the same value on names whose Boolean equality lies in {lean}`F`
+descends to the filter quotient. -/
 def lift {γ : Sort*} (f : D → γ) (hf : ∀ x y : D, eqVal x.val y.val ∈ F → f x = f y) :
     FilterQuotient D F → γ :=
   Quotient.lift (s := filterSetoid D F) f hf
@@ -174,8 +186,8 @@ theorem lift_mk {γ : Sort*} (f : D → γ) (hf : ∀ x y : D, eqVal x.val y.val
   (rfl)
 
 variable (D F) in
-/-- The structure for the language of set theory on `D` whose membership is Boolean membership
-in `F`; it descends to the filter quotient because Boolean membership respects Boolean
+/-- The structure for the language of set theory on {lean}`D` whose membership is Boolean membership
+in {lean}`F`; it descends to the filter quotient because Boolean membership respects Boolean
 equality. -/
 @[instance_reducible]
 private def prestructure : Language.set.Prestructure (filterSetoid D F) where
@@ -197,7 +209,7 @@ private def prestructure : Language.set.Prestructure (filterSetoid D F) where
 variable (D F) in
 /-- The filter quotient is a structure for the language of set theory: a class is a member of
 another when the Boolean membership of representatives lies in the filter
-(`TauCeti.Forcing.BName.FilterQuotient.relMap_mk`). -/
+({forward}`TauCeti.Forcing.BName.FilterQuotient.relMap_mk`). -/
 @[instance_reducible]
 def instStructure : Language.set.Structure (FilterQuotient D F) :=
   quotientStructure (ps := prestructure D F)
@@ -218,9 +230,9 @@ theorem realize_mk {β : Type*} (t : Language.set.Term β) (e : β → D) :
     t.realize (fun b ↦ mk F (e b)) = mk F (e t.toVar) := by
   rw [← Term.var_toVar t, Term.realize_var, Term.toVar_var]
 
-/-- **Łoś's theorem for atomic formulas**: for an arbitrary filter `F`, classes of names satisfy
+/-- *Łoś's theorem for atomic formulas*: for an arbitrary filter {lean}`F`, classes of names satisfy
 an atomic formula in the filter quotient exactly when its Boolean value at the names lies
-in `F`. -/
+in {lean}`F`. -/
 theorem realize_mk_iff_truth_mem_of_isAtomic {φ : Language.set.BoundedFormula α n}
     (hφ : φ.IsAtomic) (v : α → D) (xs : Fin n → D) :
     φ.Realize (mk F ∘ v) (mk F ∘ xs) ↔ truth D φ v xs ∈ F := by
@@ -237,13 +249,14 @@ end FilterQuotient
 
 /-! ### Fullness -/
 
-/-- A set `D` of names is *full* if it attains the Boolean value of each existential formula with
-parameters from `D`: for every formula `φ` whose free variables are names of `D` (assigned to
-themselves) and whose last bound variable is the quantified one, and every assignment `xs` of the
-other bound variables, some `d ∈ D` has `⟦φ(xs, d)⟧ = ⨆ d' ∈ D, ⟦φ(xs, d')⟧`. Over a complete
-Boolean algebra this supremum is the Boolean value of `∃ x, φ(xs, x)`
-(`TauCeti.Forcing.BName.truth_ex`).
-`TauCeti.Forcing.BName.IsFull.exists_truth_eq_iSup` extends the attainment to formulas with
+/-- A set {lean}`D` of names is _full_ if it attains the Boolean value of each existential formula
+with parameters from {lean}`D`: for every formula $`\varphi` whose free variables are names of
+{lean}`D` (assigned to themselves) and whose last bound variable is the quantified one, and every
+assignment $`\mathit{xs}` of the other bound variables, some $`d \in D` has
+$`[\![\varphi(\mathit{xs}, d)]\!] = \bigsqcup_{d' \in D} [\![\varphi(\mathit{xs}, d')]\!]`. Over a
+complete Boolean algebra this supremum is the Boolean value of $`\exists x, \varphi(\mathit{xs}, x)`
+({name}`TauCeti.Forcing.BName.truth_ex`).
+{forward}`TauCeti.Forcing.BName.IsFull.exists_truth_eq_iSup` extends the attainment to formulas with
 arbitrary free variables. -/
 def IsFull (D : Set (BName.{v, w} B)) : Prop :=
   ∀ ⦃n : ℕ⦄ (φ : Language.set.BoundedFormula D (n + 1)) (xs : Fin n → D),
@@ -251,16 +264,17 @@ def IsFull (D : Set (BName.{v, w} B)) : Prop :=
 
 variable {D}
 
-/-- A formula with free variables assigned names of `D` has the same Boolean values as a formula
-with parameters from `D`: its relabelling along the assignment. -/
+/-- A formula with free variables assigned names of {lean}`D` has the same Boolean values as a
+formula with parameters from {lean}`D`: its relabelling along the assignment. -/
 private theorem exists_truth_id_eq (φ : Language.set.BoundedFormula α n) (v : α → D) :
     ∃ ψ : Language.set.BoundedFormula D n, ∀ xs, truth D ψ id xs = truth D φ v xs := by
   refine ⟨(φ.relabel (Sum.inl ∘ v : α → D ⊕ Fin 0)).castLE (zero_add n).le, fun xs ↦ ?_⟩
   rw [truth_castLE_of_eq (zero_add n), truth_relabel]
   exact congrArg₂ (truth D φ) (funext fun a ↦ by simp) (funext fun i ↦ by simp)
 
-/-- In a full domain, the Boolean value of an existential formula with arbitrary free variables
-is attained: some `d ∈ D` has `⟦φ(v, xs, d)⟧ = ⨆ d' ∈ D, ⟦φ(v, xs, d')⟧`. -/
+/-- In a full domain, the Boolean value of an existential formula with arbitrary free variables is
+attained: some $`d \in D` has
+$`[\![\varphi(v, \mathit{xs}, d)]\!] = \bigsqcup_{d' \in D} [\![\varphi(v, \mathit{xs}, d')]\!]`. -/
 theorem IsFull.exists_truth_eq_iSup (hD : IsFull D) (φ : Language.set.BoundedFormula α (n + 1))
     (v : α → D) (xs : Fin n → D) :
     ∃ d : D, truth D φ v (Fin.snoc xs d) = ⨆ d' : D, truth D φ v (Fin.snoc xs d') := by
@@ -273,8 +287,9 @@ section CompleteBooleanAlgebra
 
 variable [CompleteBooleanAlgebra B] {D : Set (BName.{v, w} B)}
 
-/-- In a full domain over a complete Boolean algebra, the Boolean value of a universal formula
-is attained: some `d ∈ D` has `⟦φ(v, xs, d)⟧ = ⨅ d' ∈ D, ⟦φ(v, xs, d')⟧`. -/
+/-- In a full domain over a complete Boolean algebra, the Boolean value of a universal formula is
+attained: some $`d \in D` has
+$`[\![\varphi(v, xs, d)]\!] = \inf_{d' \in D} [\![\varphi(v, xs, d')]\!]`. -/
 theorem IsFull.exists_truth_eq_iInf (hD : IsFull D) (φ : Language.set.BoundedFormula α (n + 1))
     (v : α → D) (xs : Fin n → D) :
     ∃ d : D, truth D φ v (Fin.snoc xs d) = ⨅ d' : D, truth D φ v (Fin.snoc xs d') := by
@@ -293,9 +308,9 @@ theorem isFull_of_nonempty {D : Set (BName.{0, w} Prop)} (hD : D.Nonempty) : IsF
   · exact ⟨⟨_, hD.some_mem⟩, eq_iff_iff.2 (iff_of_false (fun hd ↦ h ⟨_, hd⟩) h)⟩
 
 open Function in
-/-- **Fullness from the maximum principle.** Over a `w`-small complete Boolean algebra, a set `D`
-of names that contains the mixtures of its members along pairwise disjoint coefficients is full:
-it attains the Boolean value of each existential formula with parameters from `D`. -/
+/-- *Fullness from the maximum principle.* Over a $`w`-small complete Boolean algebra, a set
+{lean}`D` of names that contains the mixtures of its members along pairwise disjoint coefficients is
+full: it attains the Boolean value of each existential formula with parameters from {lean}`D`. -/
 theorem isFull_of_forall_mix_mem [Small.{w} B]
     (hD : ∀ (ι : Type w) (b : ι → B) (x : ι → BName.{v, w} B),
       Pairwise (Disjoint on b) → (∀ i, x i ∈ D) → mix b x ∈ D) : IsFull D := by
@@ -310,7 +325,7 @@ theorem isFull_of_forall_mix_mem [Small.{w} B]
   rw [← hψ, hmax, iSup_subtype']
   exact iSup_congr hψ
 
-/-- Over a `w`-small complete Boolean algebra, the universe of all names is full. -/
+/-- Over a $`w`-small complete Boolean algebra, the universe of all names is full. -/
 theorem isFull_univ [Small.{w} B] : IsFull (Set.univ : Set (BName.{v, w} B)) :=
   isFull_of_forall_mix_mem fun _ _ _ _ _ ↦ Set.mem_univ _
 
@@ -318,10 +333,10 @@ namespace FilterQuotient
 
 variable {F : Order.PFilter B}
 
-/-- **Łoś's theorem**, formula by formula: for a full domain `D` of names over a complete Boolean
-algebra and a prime filter `F`, that is an ultrafilter, classes of names satisfy a formula of set
-theory in the filter quotient exactly when the Boolean value of the formula at the names lies
-in `F`. -/
+/-- *Łoś's theorem*, formula by formula: for a full domain {lean}`D` of names over a complete
+Boolean algebra and a prime filter {lean}`F`, that is an ultrafilter, classes of names satisfy a
+formula of set theory in the filter quotient exactly when the Boolean value of the formula at the
+names lies in {lean}`F`. -/
 theorem realize_mk_iff_truth_mem (hD : IsFull D) (hF : F.IsPrime)
     (φ : Language.set.BoundedFormula α n) (v : α → D) (xs : Fin n → D) :
     φ.Realize (mk F ∘ v) (mk F ∘ xs) ↔ truth D φ v xs ∈ F := by
@@ -340,14 +355,14 @@ theorem realize_mk_iff_truth_mem (hD : IsFull D) (hF : F.IsPrime)
     obtain ⟨d, hd⟩ := hD.exists_truth_eq_iInf φ v xs
     exact ⟨fun h ↦ hd ▸ h d, fun h d' ↦ F.mem_of_le (iInf_le _ d') h⟩
 
-/-- **Łoś's theorem** for formulas: for a full domain and a prime filter, classes of names
+/-- *Łoś's theorem* for formulas: for a full domain and a prime filter, classes of names
 satisfy a formula in the filter quotient exactly when its Boolean value lies in the filter. -/
 theorem realize_formula_mk_iff (hD : IsFull D) (hF : F.IsPrime) (φ : Language.set.Formula α)
     (v : α → D) : φ.Realize (mk F ∘ v) ↔ truth D φ v finZeroElim ∈ F := by
   rw [Formula.Realize, ← realize_mk_iff_truth_mem hD hF φ v finZeroElim]
   exact iff_of_eq (congrArg _ (Subsingleton.elim _ _))
 
-/-- **Łoś's theorem** for sentences: for a full domain and a prime filter, a sentence of set
+/-- *Łoś's theorem* for sentences: for a full domain and a prime filter, a sentence of set
 theory holds in the filter quotient exactly when its Boolean value lies in the filter. -/
 theorem realize_sentence_iff (hD : IsFull D) (hF : F.IsPrime) (φ : Language.set.Sentence) :
     FilterQuotient D F ⊨ φ ↔ truth D φ isEmptyElim finZeroElim ∈ F := by
@@ -369,12 +384,12 @@ namespace FilterQuotient
 
 open Set
 
-/-- For a filter `F` generic over a family `D` of names closed under children, the filter quotient
-embeds into the universe of sets: the class of a name is sent to its valuation at `F`. It is well
-defined and injective by the atomic truth lemma for equality
-(`TauCeti.Forcing.BName.IsGeneric.eqVal_mem_iff_val_equiv`), and it preserves and reflects
+/-- For a filter {lean}`F` generic over a family {lean}`D` of names closed under children, the
+filter quotient embeds into the universe of sets: the class of a name is sent to its valuation at
+{lean}`F`. It is well defined and injective by the atomic truth lemma for equality
+({name}`TauCeti.Forcing.BName.IsGeneric.eqVal_mem_iff_val_equiv`), and it preserves and reflects
 membership by the atomic truth lemma for membership
-(`TauCeti.Forcing.BName.IsGeneric.memVal_mem_iff_val_mem`). -/
+({name}`TauCeti.Forcing.BName.IsGeneric.memVal_mem_iff_val_mem`). -/
 def valEmbedding : FilterQuotient D F ↪[Language.set] ZFSet.{w} where
   toFun := lift (fun x ↦ ZFSet.mk (x.val.val F)) fun x y h ↦
     ZFSet.sound ((hF.eqVal_mem_iff_val_equiv hD x.prop y.prop).1 h)
@@ -396,19 +411,22 @@ def valEmbedding : FilterQuotient D F ↪[Language.set] ZFSet.{w} where
 theorem valEmbedding_mk (x : D) : valEmbedding hD hF (mk F x) = ZFSet.mk (x.val.val F) :=
   (rfl)
 
-/-- The image of the filter quotient is the set of valuations at `F` of the names of `D`. -/
+/-- The image of the filter quotient is the set of valuations at {lean}`F` of the names of
+{lean}`D`. -/
 theorem range_valEmbedding :
     range (valEmbedding hD hF) = (fun x : BName.{v, w} B ↦ ZFSet.mk (x.val F)) '' D := by
   rw [← mk_surjective.range_comp, image_eq_range]
   exact congrArg range (funext (valEmbedding_mk hD hF))
 
 include hD hF in
-/-- **Truth in the filter quotient is truth in the valuations.** Let `F` be a filter generic over a
-family `D` of names closed under children, and `S` a substructure of `ZFSet` whose elements are
-the valuations at `F` of the names of `D`, such as the closure of the set of these valuations
-(`FirstOrder.Language.Substructure.closure_eq_of_isRelational`). Classes of names satisfy a formula
-of set theory in the quotient of `D` by `F` exactly when the valuations of the names satisfy it in
-`S`. The filter need not be an ultrafilter: the quotient is isomorphic to `S` by valuation. -/
+/-- *Truth in the filter quotient is truth in the valuations.* Let {lean}`F` be a filter generic
+over a family {lean}`D` of names closed under children, and {lean}`S` a substructure of
+{name}`ZFSet` whose elements are the valuations at {lean}`F` of the names of {lean}`D`, such as the
+closure of the set of these valuations
+({name}`FirstOrder.Language.Substructure.closure_eq_of_isRelational`). Classes of names satisfy a
+formula of set theory in the quotient of {lean}`D` by {lean}`F` exactly when the valuations of the
+names satisfy it in {lean}`S`. The filter need not be an ultrafilter: the quotient is isomorphic to
+{lean}`S` by valuation. -/
 theorem realize_mk_iff_realize {S : Language.set.Substructure ZFSet.{w}}
     (hS : (S : Set ZFSet.{w}) = (fun x : BName.{v, w} B ↦ ZFSet.mk (x.val F)) '' D)
     (φ : Language.set.BoundedFormula α n) {v : α → D} {xs : Fin n → D} {v' : α → S}

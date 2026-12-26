@@ -14,24 +14,28 @@ import TauCeti.Data.Finmap
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Basic.Countable.Basic
 import Mathlib.Logic.Equiv.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite partial functions as forcing conditions
 
-A **finite partial function** with values in `β : ι → Type v` assigns a value in `β i` to each
-coordinate `i` of a finite domain. Ordered by reverse extension, finite partial functions form a
-forcing poset; Cohen forcing is the case `β := fun _ : ℕ => Bool`.
+A *finite partial function* with values in $`\beta : \iota \to \operatorname{Type} v` assigns a
+value in $`\beta i` to each coordinate $`i` of a finite domain. Ordered by reverse extension, finite
+partial functions form a forcing poset; Cohen forcing is the case $`\beta` equal to
+{lean}`fun _ : ℕ => Bool`.
 
-Following the forcing convention, smaller conditions are stronger: `q ≤ p` means that every entry
-of `p` is an entry of `q`, so `q` decides every coordinate that `p` decides, in the same way. The
-empty condition decides nothing and is the weakest condition `⊤`. The order and `⊤` are defined
-from the entries of the underlying finite map, and need no decidable equality on `ι`.
+Following the forcing convention, smaller conditions are stronger: $`q \le p` means that every entry
+of $`p` is an entry of $`q`, so $`q` decides every coordinate that $`p` decides, in the same way.
+The empty condition decides nothing and is the weakest condition $`\top`. The order and $`\top` are
+defined from the entries of the underlying finite map, and need no decidable equality on $`\iota`.
 
-Conditions wrap Mathlib's `Finmap`, so the forcing order is an instance on the wrapper and not on
-`Finmap` itself. Inserting a value at a coordinate replaces any value already there, so insertion
-strengthens a condition only when the coordinate is fresh or the value agrees.
+Conditions wrap Mathlib's {name}`Finmap`, so the forcing order is an instance on the wrapper and not
+on {name}`Finmap` itself. Inserting a value at a coordinate replaces any value already there, so
+insertion strengthens a condition only when the coordinate is fresh or the value agrees.
 
-Two conditions **agree** when they assign the same value at every coordinate both decide. They
+Two conditions *agree* when they assign the same value at every coordinate both decide. They
 have a common strengthening exactly when they agree. Their left-biased union strengthens the left
 condition always, and is the greatest lower bound of an agreeing pair; a conflicting pair has no
 common lower bound at all.
@@ -45,41 +49,51 @@ permutations of the coordinates.
 
 ## Main definitions
 
-* `TauCeti.Forcing.FinitePartialFunction β`: finite partial functions with values in `β`.
-* `TauCeti.Forcing.FinitePartialFunction.lookup`, `keys`, `insert` and `union`: the value at a
-  coordinate, the finite domain, insertion at one coordinate, and the left-biased union.
-* `TauCeti.Forcing.FinitePartialFunction.Agree`: agreement on the common domain.
-* `TauCeti.Forcing.FinitePartialFunction.map`: transport along an injective map of coordinates
-  and maps of values.
-* `TauCeti.Forcing.FinitePartialFunction.congrRight` and `congrLeft`: the actions of bijections
-  of the values and of equivalences of the coordinates, as order isomorphisms.
+* {forward_lean}`TauCeti.Forcing.FinitePartialFunction β`: finite partial functions with values in
+  $`\beta`.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.lookup`,
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.keys)}`keys`, {name}`insert` and
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.union)}`union`: the value at a coordinate,
+  the finite domain, insertion at one coordinate, and the left-biased union.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.Agree`: agreement on the common domain.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.map`: transport along an injective map of
+  coordinates and maps of values.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.congrRight` and
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.congrLeft)}`congrLeft`: the actions of
+  bijections of the values and of equivalences of the coordinates, as order isomorphisms.
 
 ## Main results
 
-* `TauCeti.Forcing.FinitePartialFunction.instPartialOrder` and `instOrderTop`: the forcing order,
-  with the empty condition as `⊤`; `le_def` describes it by lookups.
-* `TauCeti.Forcing.FinitePartialFunction.insert_le_self_iff`: insertion at a coordinate
+* {forward}`TauCeti.Forcing.FinitePartialFunction.instPartialOrder` and
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.instOrderTop)}`instOrderTop`: the forcing
+  order, with the empty condition as $`\top`;
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.le_def)}`le_def` describes it by lookups.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.insert_le_self_iff`: insertion at a coordinate
   strengthens a condition exactly when the coordinate is fresh or the value agrees.
-* `TauCeti.Forcing.FinitePartialFunction.le_union_iff`: the union of agreeing conditions is their
-  greatest lower bound.
-* `TauCeti.Forcing.FinitePartialFunction.exists_lookup_eq_none`: over an infinite index type, every
-  condition leaves some coordinate undecided.
-* `TauCeti.Forcing.FinitePartialFunction.exists_le_le_iff_agree`: two conditions have a common
-  strengthening exactly when they agree.
-* `TauCeti.Forcing.FinitePartialFunction.exists_keys_eq_iff`: the finite sets of coordinates which
-  are domains of conditions.
-* `TauCeti.Forcing.FinitePartialFunction.isAtomless_iff`: the conditions form an atomless
+* {forward}`TauCeti.Forcing.FinitePartialFunction.le_union_iff`: the union of agreeing conditions is
+  their greatest lower bound.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.exists_lookup_eq_none`: over an infinite index
+  type, every condition leaves some coordinate undecided.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.exists_le_le_iff_agree`: two conditions have a
+  common strengthening exactly when they agree.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.exists_keys_eq_iff`: the finite sets of
+  coordinates which are domains of conditions.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.isAtomless_iff`: the conditions form an atomless
   preorder, every condition having two incompatible strengthenings, exactly when infinitely many
   coordinates have two values.
 
 ## References
 
-* Ported from `cameronfreer/forcing` at commit `5d77761d`, `Forcing/FinitePartialFunction.lean`.
+* Ported from [cameronfreer/forcing](https://github.com/cameronfreer/forcing) at commit
+  [5d77761d](https://github.com/cameronfreer/forcing/commit/5d77761d),
+  {module}`TauCeti.SetTheory.Forcing.FinitePartialFunction`.
 * Divergences from that source: the order is lifted from the entries of the finite map, so the
-  order, `⊤`, agreement and compatibility need no decidable equality; extensionality is stated by
-  lookups; there is no membership instance, the domain being `keys`; the universal property of
+  order, $`\top`, agreement and compatibility need no decidable equality; extensionality is stated
+  by lookups; there is no membership instance, the domain being
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.keys)}`keys`; the universal property of
   the union and the domain lemmas are added; the common strengthening is stated directly as
-  `∃ r, r ≤ p ∧ r ≤ q`, without the source's compatibility predicate.
+  {forward_lean (ns := TauCeti.Forcing)}`∃ r : FinitePartialFunction β, r ≤ p ∧ r ≤ q`, without the
+  source's compatibility predicate.
 -/
 
 public section
@@ -88,7 +102,7 @@ universe u v
 
 namespace TauCeti.Forcing
 
-/-- A **finite partial function**: an assignment of a value in `β i` to each coordinate `i` of a
+/-- A *finite partial function*: an assignment of a value in $`\beta i` to each coordinate $`i` of a
 finite domain, as a forcing condition. -/
 structure FinitePartialFunction {ι : Type u} (β : ι → Type v) where
   /-- The underlying finite map. -/
@@ -101,7 +115,8 @@ variable {p q r : FinitePartialFunction β} {i j : ι} {b : β i}
 
 /-! ### The forcing order -/
 
-/-- The **forcing order**, reverse extension: `q ≤ p` when every entry of `p` is an entry of `q`. -/
+/-- The *forcing order*, reverse extension: $`q \le p` when every entry of $`p` is an entry of $`q`.
+-/
 instance instPartialOrder : PartialOrder (FinitePartialFunction β) :=
   PartialOrder.lift (fun p => OrderDual.toDual p.toFinmap.entries) fun p q h => by
     cases p; cases q
@@ -120,7 +135,7 @@ instance : EmptyCollection (FinitePartialFunction β) :=
 theorem toFinmap_empty : (∅ : FinitePartialFunction β).toFinmap = ∅ :=
   rfl
 
-/-- The empty condition is the weakest condition `⊤`: every condition strengthens it. -/
+/-- The empty condition is the weakest condition $`\top`: every condition strengthens it. -/
 instance instOrderTop : OrderTop (FinitePartialFunction β) where
   top := ∅
   le_top p := le_iff_entries.2 (Multiset.zero_le p.toFinmap.entries)
@@ -148,7 +163,7 @@ theorem keys_empty : (∅ : FinitePartialFunction β).keys = ∅ :=
 theorem keys_top : (⊤ : FinitePartialFunction β).keys = ∅ :=
   keys_empty
 
-/-- **Finite domain.** Over an infinite index type, every condition leaves some coordinate out of
+/-- *Finite domain.* Over an infinite index type, every condition leaves some coordinate out of
 its domain. -/
 theorem exists_notMem_keys [Infinite ι] (p : FinitePartialFunction β) : ∃ i, i ∉ p.keys :=
   Infinite.exists_notMem_finset p.keys
@@ -168,12 +183,13 @@ def lookup (p : FinitePartialFunction β) (i : ι) : Option (β i) :=
 theorem lookup_mk (m : Finmap β) (i : ι) : (⟨m⟩ : FinitePartialFunction β).lookup i = m.lookup i :=
   (rfl)
 
-/-- A condition assigns `b` to `i` exactly when `⟨i, b⟩` is an entry of its finite map. -/
+/-- A condition assigns {lean}`b` to {lean}`i` exactly when $`\langle i, b\rangle` is an entry of
+its finite map. -/
 theorem lookup_eq_some_iff : p.lookup i = some b ↔ (⟨i, b⟩ : Σ i, β i) ∈ p.toFinmap.entries := by
   rw [lookup]
   exact Finmap.lookup_eq_some_iff
 
-/-- **Extensionality.** Conditions with the same lookups are equal. -/
+/-- *Extensionality.* Conditions with the same lookups are equal. -/
 @[ext (iff := false)]
 theorem ext (h : ∀ i, p.lookup i = q.lookup i) : p = q := by
   cases p; cases q
@@ -211,8 +227,8 @@ theorem lookup_empty : (∅ : FinitePartialFunction β).lookup i = none := by
 theorem lookup_top : (⊤ : FinitePartialFunction β).lookup i = none :=
   lookup_empty
 
-/-- The forcing order by lookups: `q ≤ p` means that `q` decides every coordinate that `p`
-decides, in the same way. -/
+/-- The forcing order by lookups: $`q \le p` means that {lean}`q` decides every coordinate that
+{lean}`p` decides, in the same way. -/
 theorem le_def : q ≤ p ↔ ∀ ⦃i⦄ ⦃b : β i⦄, p.lookup i = some b → q.lookup i = some b := by
   rw [le_iff_entries, Multiset.le_iff_subset p.toFinmap.nodup_entries]
   refine ⟨fun h i b hb => lookup_eq_some_iff.2 (h (lookup_eq_some_iff.1 hb)), fun h x hx => ?_⟩
@@ -220,8 +236,8 @@ theorem le_def : q ≤ p ↔ ∀ ⦃i⦄ ⦃b : β i⦄, p.lookup i = some b →
 
 /-! ### Insertion -/
 
-/-- **Insert** a value at one coordinate, replacing any value already there. This strengthens the
-condition only when the coordinate is fresh or the value agrees (`insert_le_self_iff`). -/
+/-- *Insert* a value at one coordinate, replacing any value already there. This strengthens the
+condition only when the coordinate is fresh or the value agrees ({forward}`insert_le_self_iff`). -/
 def insert (p : FinitePartialFunction β) (i : ι) (b : β i) : FinitePartialFunction β :=
   ⟨p.toFinmap.insert i b⟩
 
@@ -248,7 +264,7 @@ theorem keys_insert : (p.insert i b).keys = Insert.insert i p.keys := by
   ext j
   simp only [keys, toFinmap_insert, Finmap.mem_keys, Finmap.mem_insert, Finset.mem_insert]
 
-/-- **Insertion at a coordinate** strengthens a condition exactly when the coordinate is fresh or
+/-- *Insertion at a coordinate* strengthens a condition exactly when the coordinate is fresh or
 the value agrees. -/
 theorem insert_le_self_iff : p.insert i b ≤ p ↔ p.lookup i = none ∨ p.lookup i = some b := by
   rw [le_def]
@@ -281,7 +297,7 @@ theorem le_insert_iff_of_notMem (h : i ∉ p.keys) :
     exact Option.some.inj hj ▸ hri
   · exact le_def.1 hrp (by rwa [lookup_insert_of_ne hne] at hj)
 
-/-- **Finite domain.** Over an infinite index type, every condition leaves some coordinate
+/-- *Finite domain.* Over an infinite index type, every condition leaves some coordinate
 undecided. -/
 theorem exists_lookup_eq_none [Infinite ι] (p : FinitePartialFunction β) :
     ∃ i, p.lookup i = none :=
@@ -298,7 +314,7 @@ theorem keys_anti (h : q ≤ p) : p.keys ⊆ q.keys := fun i hi => by
 
 /-! ### Agreement and union -/
 
-/-- Two conditions **agree** when they assign the same value at every coordinate both decide. -/
+/-- Two conditions *agree* when they assign the same value at every coordinate both decide. -/
 def Agree (p q : FinitePartialFunction β) : Prop :=
   ∀ ⦃i⦄ ⦃b b' : β i⦄, (⟨i, b⟩ : Σ i, β i) ∈ p.toFinmap.entries →
     (⟨i, b'⟩ : Σ i, β i) ∈ q.toFinmap.entries → b = b'
@@ -327,8 +343,8 @@ section Union
 
 variable [DecidableEq ι]
 
-/-- The **left-biased union** of two conditions: the values of `p`, then those of `q` at the
-coordinates `p` leaves undecided. -/
+/-- The *left-biased union* of two conditions: the values of {lean}`p`, then those of {lean}`q` at
+the coordinates {lean}`p` leaves undecided. -/
 def union (p q : FinitePartialFunction β) : FinitePartialFunction β :=
   ⟨p.toFinmap ∪ q.toFinmap⟩
 
@@ -342,7 +358,7 @@ theorem toFinmap_union : (p.union q).toFinmap = p.toFinmap ∪ q.toFinmap :=
 theorem keys_union : (p.union q).keys = p.keys ∪ q.keys := by
   rw [keys, toFinmap_union, Finmap.keys_union, ← keys, ← keys]
 
-/-- The union takes the values of `p`, and those of `q` where `p` is undecided. -/
+/-- The union takes the values of {lean}`p`, and those of {lean}`q` where {lean}`p` is undecided. -/
 @[simp]
 theorem lookup_union_eq_some_iff :
     (p.union q).lookup i = some b ↔ p.lookup i = some b ∨ (i ∉ p.keys ∧ q.lookup i = some b) := by
@@ -386,15 +402,16 @@ theorem le_union (hp : r ≤ p) (hq : r ≤ q) : r ≤ p.union q :=
   le_def.2 fun _ _ hb =>
     (lookup_union_eq_some_iff.1 hb).elim (fun h => le_def.1 hp h) fun h => le_def.1 hq h.2
 
-/-- **Greatest lower bound.** The union of agreeing conditions is their greatest lower bound. -/
+/-- *Greatest lower bound.* The union of agreeing conditions is their greatest lower bound. -/
 theorem le_union_iff (h : p.Agree q) : r ≤ p.union q ↔ r ≤ p ∧ r ≤ q :=
   ⟨fun hr => ⟨hr.trans (union_le_left p q), hr.trans (union_le_right_of_agree h)⟩,
     fun ⟨hp, hq⟩ => le_union hp hq⟩
 
 end Union
 
-/-- **Compatibility is agreement.** Two conditions have a common strengthening exactly when they
-agree. When they agree, their union is one (`union_le_left` and `union_le_right_of_agree`). -/
+/-- *Compatibility is agreement.* Two conditions have a common strengthening exactly when they
+agree. When they agree, their union is one ({name}`union_le_left` and
+{name}`union_le_right_of_agree`). -/
 theorem exists_le_le_iff_agree : (∃ r, r ≤ p ∧ r ≤ q) ↔ p.Agree q := by
   classical
   refine ⟨fun ⟨r, hrp, hrq⟩ => agree_iff.2 fun _ _ _ hp hq =>
@@ -418,7 +435,7 @@ end Union
 
 /-! ### Domains -/
 
-/-- **Prescribed domains.** A finite set of coordinates is the domain of some condition exactly
+/-- *Prescribed domains.* A finite set of coordinates is the domain of some condition exactly
 when every coordinate in it has a possible value. -/
 theorem exists_keys_eq_iff (s : Finset ι) :
     (∃ p : FinitePartialFunction β, p.keys = s) ↔ ∀ i ∈ s, Nonempty (β i) := by
@@ -433,9 +450,9 @@ theorem exists_keys_eq_iff (s : Finset ι) :
 
 /-! ### Atomlessness -/
 
-/-- **Atomlessness.** Every condition has two incompatible strengthenings exactly when infinitely
+/-- *Atomlessness.* Every condition has two incompatible strengthenings exactly when infinitely
 many coordinates have at least two possible values. In particular, finite partial functions from
-an infinite set to `Bool` form an atomless forcing notion. -/
+an infinite set to {name}`Bool` form an atomless forcing notion. -/
 theorem isAtomless_iff :
     IsAtomless (FinitePartialFunction β) ↔ {i | Nontrivial (β i)}.Infinite := by
   classical
@@ -467,9 +484,9 @@ section Map
 
 variable {ι' : Type*} {β' : ι' → Type*} {γ : ι → Type*}
 
-/-- Transport a condition along an injective map `f` of coordinates, applying `g i` to the value
-at each coordinate `i`: the image assigns `g i b` to `f i` when the condition assigns `b` to `i`,
-and leaves the coordinates outside the range of `f` undecided. -/
+/-- Transport a condition along an injective map {lean}`f` of coordinates, applying $`g(i)` to the
+value at each coordinate $`i`: the image assigns $`g(i, b)` to $`f(i)` when the condition assigns
+$`b` to $`i`, and leaves the coordinates outside the range of {lean}`f` undecided. -/
 def map (f : ι ↪ ι') (g : ∀ i, β i → β' (f i)) (p : FinitePartialFunction β) :
     FinitePartialFunction β' :=
   ⟨⟨p.toFinmap.entries.map (Sigma.map f g), p.toFinmap.nodupKeys.map_sigmaMap f.injective g⟩⟩
@@ -521,7 +538,7 @@ theorem lookup_map_refl [DecidableEq ι] (g : ∀ i, β i → γ i) (p : FiniteP
   lookup_map_apply (.refl ι) g p i
 
 /-- Transport along an equivalence of coordinates, with values in a fixed type, reads the value at
-a coordinate `j` from the coordinate `e.symm j`. -/
+a coordinate {lean}`j` from the coordinate {lean}`e.symm j`. -/
 @[simp]
 theorem lookup_map_toEmbedding [DecidableEq ι] [DecidableEq ι'] {α : Type*} (e : ι ≃ ι')
     (g : ∀ i, β i → α) (p : FinitePartialFunction β) (j : ι') :
@@ -530,9 +547,9 @@ theorem lookup_map_toEmbedding [DecidableEq ι] [DecidableEq ι'] {α : Type*} (
   rw [e.symm_apply_apply]
   exact lookup_map_apply (β' := fun _ => α) e.toEmbedding g p i
 
-/-- **The action on values.** Applying a bijection `σ i` to the value at each coordinate `i` is an
-order isomorphism of conditions. For finite partial functions to `Bool`, flipping the values at a
-set of coordinates is such an isomorphism. -/
+/-- *The action on values.* Applying a bijection $`\sigma i` to the value at each coordinate $`i` is
+an order isomorphism of conditions. For finite partial functions to {name}`Bool`, flipping the
+values at a set of coordinates is such an isomorphism. -/
 def congrRight (σ : ∀ i, β i ≃ γ i) : FinitePartialFunction β ≃o FinitePartialFunction γ :=
   Equiv.toOrderIso
     { toFun := map (.refl ι) fun i => σ i
@@ -559,7 +576,7 @@ theorem congrRight_refl : congrRight (fun i => Equiv.refl (β i)) = OrderIso.ref
   classical
   exact OrderIso.ext (funext fun p => ext fun i => by simp)
 
-/-- The inverse of the action of `σ` is the action of the inverse bijections. -/
+/-- The inverse of the action of {lean}`σ` is the action of the inverse bijections. -/
 @[simp]
 theorem congrRight_symm (σ : ∀ i, β i ≃ γ i) :
     (congrRight σ).symm = congrRight fun i => (σ i).symm :=
@@ -574,9 +591,9 @@ theorem congrRight_trans {δ : ι → Type*} (σ : ∀ i, β i ≃ γ i) (τ : �
 
 variable {α : Type*}
 
-/-- **The action on coordinates.** Reindexing finite partial functions with values in a fixed type
-`α` along an equivalence of coordinates is an order isomorphism of conditions. For finite partial
-functions to `Bool`, permuting the coordinates is such an isomorphism. -/
+/-- *The action on coordinates.* Reindexing finite partial functions with values in a fixed type
+{lean}`α` along an equivalence of coordinates is an order isomorphism of conditions. For finite
+partial functions to {name}`Bool`, permuting the coordinates is such an isomorphism. -/
 def congrLeft (e : ι ≃ ι') :
     FinitePartialFunction (fun _ : ι => α) ≃o FinitePartialFunction (fun _ : ι' => α) :=
   Equiv.toOrderIso
@@ -588,14 +605,15 @@ def congrLeft (e : ι ≃ ι') :
         classical exact ext fun i => by simpa using congrArg p.lookup (e.apply_symm_apply i) }
     (map_mono _ _) (map_mono _ _)
 
-/-- Reindexing along `e` reads the value at a coordinate `j` from the coordinate `e.symm j`. -/
+/-- Reindexing along {lean}`e` reads the value at a coordinate {lean}`j` from the coordinate
+{lean}`e.symm j`. -/
 @[simp]
 theorem lookup_congrLeft [DecidableEq ι] [DecidableEq ι'] (e : ι ≃ ι')
     (p : FinitePartialFunction fun _ : ι => α) (j : ι') :
     (congrLeft e p).lookup j = p.lookup (e.symm j) :=
   (lookup_map_toEmbedding e _ p j).trans (congrFun Option.map_id _)
 
-/-- Reindexing along `e` maps the domain along `e`. -/
+/-- Reindexing along {lean}`e` maps the domain along {lean}`e`. -/
 @[simp]
 theorem keys_congrLeft (e : ι ≃ ι') (p : FinitePartialFunction fun _ : ι => α) :
     (congrLeft e p).keys = p.keys.map e.toEmbedding :=
@@ -607,7 +625,7 @@ theorem congrLeft_refl : congrLeft (α := α) (Equiv.refl ι) = OrderIso.refl _ 
   classical
   exact OrderIso.ext (funext fun p => ext fun i => by simp)
 
-/-- The inverse of reindexing along `e` is reindexing along `e.symm`. -/
+/-- The inverse of reindexing along {lean}`e` is reindexing along {lean}`e.symm`. -/
 @[simp]
 theorem congrLeft_symm (e : ι ≃ ι') : (congrLeft (α := α) e).symm = congrLeft e.symm :=
   (rfl)

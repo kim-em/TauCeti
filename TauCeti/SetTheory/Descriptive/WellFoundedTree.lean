@@ -6,47 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Descriptive.Tree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bodies of descriptive trees, strict extension and the tree representation of analytic sets
 
-For a descriptive tree `T : Descriptive.tree A`, the **body** `Descriptive.Tree.body T` is the set
-of infinite branches `x : ℕ → A`, the sequences all of whose initial segments
-`Descriptive.Tree.initialSegment x n` lie in `T`.
+For a descriptive tree {forward_lean}`(T : Descriptive.tree A)`, the *body*
+{forward_lean}`Descriptive.Tree.body T` is the set of infinite branches $`x : \mathbb{N} \to A`, the
+sequences all of whose initial segments {forward_lean}`Descriptive.Tree.initialSegment x n` lie in
+$`T`.
 
-A tree is well-founded (`Descriptive.Tree.IsWellFounded`, defined through immediate extension in
-`TauCeti.SetTheory.Descriptive.Tree`) exactly when its body is empty, and exactly when **strict
-extension** `Descriptive.Tree.StrictExt T` (also defined there) is well-founded on its nodes; no
-finiteness of the branching is needed.
+A tree is well-founded ({name}`Descriptive.Tree.IsWellFounded`, defined through immediate extension
+in {module}`TauCeti.SetTheory.Descriptive.Tree`) exactly when its body is empty, and exactly when
+*strict extension* {forward_lean}`Descriptive.Tree.StrictExt T` (also defined there) is well-founded
+on its nodes; no finiteness of the branching is needed.
 
-For a discrete alphabet the body of a tree is closed in `ℕ → A`, and the body of the tree of
-initial segments of the points of a set `C` is the closure of `C`, so every closed subset of
-`ℕ → A` is a body. Consequently every analytic subset of Cantor space `ℕ → Bool` is the projection
-of the body of a tree on `Bool × ℕ`.
+For a discrete alphabet the body of a tree is closed in $`\mathbb{N} \to A`, and the body of the
+tree of initial segments of the points of a set $`C` is the closure of $`C`, so every closed subset
+of $`\mathbb{N} \to A` is a body. Consequently every analytic subset of Cantor space
+{lean}`ℕ → Bool` is the projection of the body of a tree on {lean}`Bool × ℕ`.
 
 ## Main definitions
 
-* `Descriptive.Tree.initialSegment x n`: the list of the first `n` values of `x : ℕ → A`.
-* `Descriptive.Tree.IsBranch T x` and `Descriptive.Tree.body T`: infinite branches and the body.
-* `Descriptive.Tree.initialSegmentTree C`: the tree of initial segments of the points of `C`.
+* {forward_lean}`Descriptive.Tree.initialSegment x n`: the list of the first $`n` values of
+  $`x : \mathbb{N} \to A`.
+* {forward_lean}`Descriptive.Tree.IsBranch T x` and {forward_lean}`Descriptive.Tree.body T`:
+  infinite branches and the body.
+* {forward_lean}`Descriptive.Tree.initialSegmentTree C`: the tree of initial segments of the points
+  of $`C`.
 
 ## Main results
 
-* `Descriptive.Tree.isWellFounded_iff_body_eq_empty` and
-  `Descriptive.Tree.wellFounded_strictExt_iff`: a tree is well-founded iff its body is empty iff
-  strict extension is well-founded on its nodes.
-* `Descriptive.Tree.isClosed_body` and `Descriptive.Tree.body_initialSegmentTree`: bodies are
-  closed, and the body of the tree of initial segments of a set is its closure.
-* `MeasureTheory.exists_tree_of_analyticSet_cantor`: the tree representation of analytic subsets
-  of Cantor space.
+* {forward}`Descriptive.Tree.isWellFounded_iff_body_eq_empty` and
+  {forward}`Descriptive.Tree.wellFounded_strictExt_iff`: a tree is well-founded iff its body is
+  empty iff strict extension is well-founded on its nodes.
+* {forward}`Descriptive.Tree.isClosed_body` and {forward}`Descriptive.Tree.body_initialSegmentTree`:
+  bodies are closed, and the body of the tree of initial segments of a set is its closure.
+* {forward}`MeasureTheory.exists_tree_of_analyticSet_cantor`: the tree representation of analytic
+  subsets of Cantor space.
 
 ## References
 
-* Alexander S. Kechris, *Classical Descriptive Set Theory*, Graduate Texts in Mathematics 156,
+* Alexander S. Kechris, _Classical Descriptive Set Theory_, Graduate Texts in Mathematics 156,
   Springer, 1995, Sections 2.A, 2.B, 2.E and 25.A.
-* David Marker, *Lectures on infinitary model theory*, Chapter 9.
-* The names and statements of `initialSegment`, `IsBranch` and `body` are those of
-  [Mathlib PR 41946](https://github.com/leanprover-community/mathlib4/pull/41946).
+* David Marker, _Lectures on infinitary model theory_, Chapter 9.
+* The names and statements of {forward (full := Descriptive.Tree.initialSegment)}`initialSegment`,
+  {forward (full := Descriptive.Tree.IsBranch)}`IsBranch` and
+  {forward (full := Descriptive.Tree.body)}`body` are those of [Mathlib PR
+  41946](https://github.com/leanprover-community/mathlib4/pull/41946).
 -/
 
 public section
@@ -61,11 +70,11 @@ variable {A : Type u} {S T : tree A}
 
 /-! ### Initial segments, branches and bodies -/
 
-/-- The list of the first `n` values of an infinite sequence. -/
+/-- The list of the first {lean}`n` values of an infinite sequence. -/
 def initialSegment (x : ℕ → A) (n : ℕ) : List A :=
   List.ofFn fun i : Fin n ↦ x i
 
-/-- Unfolding lemma for `Descriptive.Tree.initialSegment`. -/
+/-- Unfolding lemma for {name}`Descriptive.Tree.initialSegment`. -/
 theorem initialSegment_def (x : ℕ → A) (n : ℕ) :
     initialSegment x n = List.ofFn fun i : Fin n ↦ x i :=
   (rfl)
@@ -76,7 +85,7 @@ theorem initialSegment_def (x : ℕ → A) (n : ℕ) :
 @[simp] lemma length_initialSegment (x : ℕ → A) (n : ℕ) : (initialSegment x n).length = n := by
   simp [initialSegment]
 
-/-- Passing from length `n` to length `n + 1` appends the next coordinate. -/
+/-- Passing from length {lean}`n` to length $`n + 1` appends the next coordinate. -/
 lemma initialSegment_succ (x : ℕ → A) (n : ℕ) :
     initialSegment x (n + 1) = initialSegment x n ++ [x n] := by
   simpa [initialSegment] using List.ofFn_succ' (fun i : Fin (n + 1) ↦ x i)
@@ -88,7 +97,8 @@ theorem initialSegment_prefix_initialSegment (x : ℕ → A) {m n : ℕ} (h : m 
   | base => exact List.prefix_refl _
   | succ n _ ih => exact ih.trans (initialSegment_succ x n ▸ List.prefix_append _ _)
 
-/-- Two sequences have the same initial segment of length `n` iff they agree below `n`. -/
+/-- Two sequences have the same initial segment of length {lean}`n` iff they agree below {lean}`n`.
+-/
 theorem initialSegment_eq_initialSegment_iff {x y : ℕ → A} {n : ℕ} :
     initialSegment x n = initialSegment y n ↔ ∀ i < n, x i = y i := by
   simp only [initialSegment, List.ofFn_inj, funext_iff, Fin.forall_iff]
@@ -97,7 +107,7 @@ theorem initialSegment_eq_initialSegment_iff {x y : ℕ → A} {n : ℕ} :
 def IsBranch (T : tree A) (x : ℕ → A) : Prop :=
   ∀ n, initialSegment x n ∈ T
 
-/-- Unfolding lemma for `Descriptive.Tree.IsBranch`. -/
+/-- Unfolding lemma for {name}`Descriptive.Tree.IsBranch`. -/
 theorem isBranch_iff {x : ℕ → A} : IsBranch T x ↔ ∀ n, initialSegment x n ∈ T :=
   Iff.rfl
 
@@ -145,7 +155,7 @@ theorem isClosed_body [TopologicalSpace A] [DiscreteTopology A] (T : tree A) :
 
 /-! ### The tree of initial segments of a set -/
 
-/-- The tree of initial segments of the points of a set `C` of sequences. -/
+/-- The tree of initial segments of the points of a set {lean}`C` of sequences. -/
 def initialSegmentTree (C : Set (ℕ → A)) : tree A :=
   ⟨{l | ∃ x ∈ C, initialSegment x l.length = l}, by
     rintro l a ⟨x, hx, hxl⟩
@@ -153,13 +163,13 @@ def initialSegmentTree (C : Set (ℕ → A)) : tree A :=
     rw [List.length_append, List.length_singleton, initialSegment_succ] at hxl
     exact List.append_inj_left' hxl rfl⟩
 
-/-- Membership in `Descriptive.Tree.initialSegmentTree`. -/
+/-- Membership in {name}`Descriptive.Tree.initialSegmentTree`. -/
 @[simp]
 theorem mem_initialSegmentTree {C : Set (ℕ → A)} {l : List A} :
     l ∈ initialSegmentTree C ↔ ∃ x ∈ C, initialSegment x l.length = l :=
   Iff.rfl
 
-/-- Every point of `C` is a branch of the tree of initial segments of `C`. -/
+/-- Every point of {lean}`C` is a branch of the tree of initial segments of {lean}`C`. -/
 theorem subset_body_initialSegmentTree (C : Set (ℕ → A)) : C ⊆ body (initialSegmentTree C) :=
   fun x hx n => ⟨x, hx, by rw [length_initialSegment]⟩
 
@@ -184,7 +194,7 @@ theorem _root_.IsClosed.body_initialSegmentTree [TopologicalSpace A] [DiscreteTo
 
 /-! ### Strict extension and bodies -/
 
-/-- **Strict extension and bodies.** A tree has no infinite branch exactly when strict extension
+/-- *Strict extension and bodies.* A tree has no infinite branch exactly when strict extension
 is well-founded on its nodes. No finiteness of the branching is needed. -/
 theorem wellFounded_strictExt_iff (T : tree A) : WellFounded (StrictExt T) ↔ body T = ∅ := by
   refine ⟨fun hwf => eq_empty_of_forall_notMem fun x hx => ?_, fun h =>
@@ -201,9 +211,10 @@ namespace MeasureTheory
 
 open Descriptive Descriptive.Tree
 
-/-- **Tree representation of analytic sets in Cantor space.** Every analytic set `A ⊆ ℕ → Bool` is
-the projection of the body of a tree on `Bool × ℕ`: `x ∈ A` iff some `y : ℕ → ℕ` makes the paired
-sequence `n ↦ (x n, y n)` a branch. -/
+/-- *Tree representation of analytic sets in Cantor space.* Every analytic set
+{lean}`A : Set (ℕ → Bool)` is the projection of the body of a tree on {lean}`Bool × ℕ`: $`x \in A`
+iff some $`y : \mathbb{N} \to \mathbb{N}` makes the paired sequence $`n \mapsto (x n, y n)` a
+branch. -/
 theorem exists_tree_of_analyticSet_cantor {A : Set (ℕ → Bool)} (hA : AnalyticSet A) :
     ∃ T : tree (Bool × ℕ), A = {x | ∃ y : ℕ → ℕ, (fun n => (x n, y n)) ∈ body T} := by
   obtain ⟨β, _, _, f₀, hf₀, rfl⟩ := analyticSet_iff_exists_polishSpace_range.1 hA

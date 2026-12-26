@@ -7,50 +7,55 @@ module
 
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import TauCeti.Algebra.Order.Group.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Huber score
 
-The Huber score `ψₖ(x) = max (-k) (min k x)` is the identity clipped to `[-k, k]`, the score of
-Huber's location M-estimator (van der Vaart, *Asymptotic Statistics*, Examples 5.4 and 5.28).
+The Huber score $`\psi_k(x) = \max (-k) (\min k x)` is the identity clipped to $`[-k, k]`, the score
+of Huber's location M-estimator (van der Vaart, _Asymptotic Statistics_, Examples 5.4 and 5.28).
 
 ## Main definitions
 
-* `TauCeti.huberScore k x`: the Huber score `max (-k) (min k x)`.
+* {forward_lean}`TauCeti.huberScore k x`: the Huber score {forward_lean}`max (-k) (min k x)`.
 
 ## Main results
 
-* `TauCeti.abs_huberScore_le`: for `k ≥ 0`, `|ψₖ(x)| ≤ k`.
-* `TauCeti.sub_huberScore_mul_huberScore_sub_nonneg`: for `|y| ≤ k`,
-  `(y - ψₖ(x)) (ψₖ(x) - x) ≥ 0`, the variational inequality of `ψₖ(x)` as the nearest point of
-  `[-k, k]` to `x`.
+* {forward}`TauCeti.abs_huberScore_le`: for $`k \ge 0`, $`|\psi_k(x)| \le k`.
+* {forward}`TauCeti.sub_huberScore_mul_huberScore_sub_nonneg`: for $`|y| \le k`,
+  $`(y - \psi_k(x)) (\psi_k(x) - x) \ge 0`, the variational inequality of $`\psi_k(x)` as the
+  nearest point of $`[-k, k]` to $`x`.
 
-The definition and its basic bounds are adapted from the project `lean-CKSD`
-(`https://github.com/bjbraams/lean-CKSD`), files `CKSD/Asymptotics/Basic.lean` and
-`CKSD/Asymptotics/Robustness.lean`.
+The definition and its basic bounds are adapted from the project lean-CKSD
+([https://github.com/bjbraams/lean-CKSD][leanCKSD]), files CKSD/Asymptotics/Basic.lean and
+CKSD/Asymptotics/Robustness.lean.
+
+[leanCKSD]: https://github.com/bjbraams/lean-CKSD
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The **Huber score** `ψₖ(x) = max (-k) (min k x)`: the identity clipped to `[-k, k]` when
-`k ≥ 0`. For `k < 0` it is the constant `-k`. -/
+/-- The *Huber score* $`\psi_k(x) = \max (-k) (\min k x)`: the identity clipped to $`[-k, k]` when
+$`k \ge 0`. For $`k < 0` it is the constant $`-k`. -/
 noncomputable def huberScore (k x : ℝ) : ℝ := max (-k) (min k x)
 
 /-- The defining formula of the Huber score. -/
 theorem huberScore_def (k x : ℝ) : huberScore k x = max (-k) (min k x) := (rfl)
 
-/-- The Huber score is the identity on `[-k, k]`. -/
+/-- The Huber score is the identity on $`[-k, k]`. -/
 theorem huberScore_of_abs_le {k x : ℝ} (h : |x| ≤ k) : huberScore k x = x := by
   rw [huberScore_def]
   exact max_neg_min_eq_self_of_abs_le h
 
-/-- The Huber score is `-k` at and below `-k`. -/
+/-- The Huber score is $`-k` at and below $`-k`. -/
 theorem huberScore_of_le_neg {k x : ℝ} (h : x ≤ -k) : huberScore k x = -k :=
   max_eq_left (min_le_of_right_le h)
 
-/-- For `k ≥ 0`, the Huber score is `k` at and above `k`. -/
+/-- For $`k \ge 0`, the Huber score is {lean}`k` at and above {lean}`k`. -/
 theorem huberScore_of_ge {k x : ℝ} (hk : 0 ≤ k) (h : k ≤ x) : huberScore k x = k := by
   rw [huberScore_def, min_eq_left h, max_eq_right (by linarith)]
 
@@ -69,8 +74,9 @@ theorem continuous_huberScore (k : ℝ) : Continuous (huberScore k) := by
 theorem measurable_huberScore (k : ℝ) : Measurable (huberScore k) :=
   (continuous_huberScore k).measurable
 
-/-- The variational inequality of the clipping: for every `y` with `|y| ≤ k`,
-`(y - ψₖ(x)) (ψₖ(x) - x) ≥ 0`, that is, `ψₖ(x)` is the nearest point of `[-k, k]` to `x`. -/
+/-- The variational inequality of the clipping: for every {lean}`y` with $`|y| \le k`,
+$`(y - \psi_k(x)) (\psi_k(x) - x) \ge 0`, that is, $`\psi_k(x)` is the nearest point of $`[-k, k]`
+to {lean}`x`. -/
 theorem sub_huberScore_mul_huberScore_sub_nonneg {k y : ℝ} (hy : |y| ≤ k) (x : ℝ) :
     0 ≤ (y - huberScore k x) * (huberScore k x - x) := by
   have hk : 0 ≤ k := (abs_nonneg y).trans hy

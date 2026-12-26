@@ -8,62 +8,76 @@ module
 public import TauCeti.ModelTheory.SetTheory
 public import TauCeti.ModelTheory.Syntax
 public import TauCeti.SetTheory.Forcing.PName.Atomic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forcing formulas of set theory over a family of poset names
 
-Given a preorder `P` of forcing conditions, smaller conditions being stronger, and a set `N` of
-poset names, this file defines when a condition `p` forces a bounded formula `φ` of the
-first-order language of set theory `FirstOrder.Language.set`, with its free variables assigned
-names of `N` by `v` and its bound variables by `xs`. Atomic formulas are forced by the atomic
-forcing relations `TauCeti.Forcing.PName.ForcesEq` and `TauCeti.Forcing.PName.ForcesMem`;
-falsity is never forced; an implication is forced at `p` when every strengthening of `p` forcing
-its hypothesis forces its conclusion; and `∀ x, φ(x)` is forced at `p` when `φ(τ)` is forced at
-`p` for every name `τ` of `N`. The quantifiers range over the stated family `N`, not over all
-names: the forcing theorem takes `N` to be the names of a ground model.
+Given a preorder $`P` of forcing conditions, smaller conditions being stronger, and a set $`N` of
+poset names, this file defines when a condition $`p` forces a bounded formula $`\varphi` of the
+first-order language of set theory {name}`FirstOrder.Language.set`, with its free variables assigned
+names of $`N` by $`v` and its bound variables by $`\mathit{xs}`. Atomic formulas are forced by the
+atomic forcing relations {name}`TauCeti.Forcing.PName.ForcesEq` and
+{name}`TauCeti.Forcing.PName.ForcesMem`; falsity is never forced; an implication is forced at $`p`
+when every strengthening of $`p` forcing its hypothesis forces its conclusion; and
+$`\forall x, \varphi(x)` is forced at $`p` when $`\varphi(\tau)` is forced at $`p` for every name
+$`\tau` of $`N`. The quantifiers range over the stated family $`N`, not over all names: the forcing
+theorem takes $`N` to be the names of a ground model.
 
 The relation satisfies the laws on which the forcing theorem rests:
 
-* persistence: a formula forced at `p` is forced at every strengthening of `p`;
-* density regularity: a formula is forced at `p` once it is forced densely below `p`;
-* the rules for the derived connectives `¬`, `⊓`, `⊔`, `⇔` and `∃` of Mathlib's syntax, the
-  existential rule asking for densely available witnesses rather than a single one;
+* persistence: a formula forced at $`p` is forced at every strengthening of $`p`;
+* density regularity: a formula is forced at $`p` once it is forced densely below $`p`;
+* the rules for the derived connectives $`\neg`, $`\sqcap`, $`\sqcup`, $`\Leftrightarrow` and
+  $`\exists` of Mathlib's syntax, the existential rule asking for densely available witnesses rather
+  than a single one;
 * density of the conditions deciding a formula;
 * substitution of names forced to be equal.
 
 Forcing also commutes with Mathlib's syntactic operations on bounded formulas: relabelling of
-variables (`BoundedFormula.relabel`), lifting of bound variables (`BoundedFormula.liftAt`) and
-capture-avoiding substitution of terms for free variables (`BoundedFormula.subst`).
+variables ({name (full := FirstOrder.Language.BoundedFormula.relabel)}`BoundedFormula.relabel`),
+lifting of bound variables
+({name (full := FirstOrder.Language.BoundedFormula.liftAt)}`BoundedFormula.liftAt`) and
+capture-avoiding substitution of terms for free variables
+({name (full := FirstOrder.Language.BoundedFormula.subst)}`BoundedFormula.subst`).
 
 The comparison with the Boolean values of formulas over the relabelled names in a completion is
-`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`, and the truth lemma, relating forcing to
-truth in the extension by a filter meeting suitable dense sets, is
-`TauCeti.Forcing.PName.realize_toExtension_iff_exists_forces`.
+{name (scope := "TauCeti.SetTheory.Forcing.PName.Completion")}`TauCeti.Forcing.CompletionMap.forces_iff_le_truth`,
+and the truth lemma, relating forcing to truth in the extension by a filter meeting suitable dense
+sets, is
+{name (scope := "TauCeti.SetTheory.Forcing.PName.Extension")}`TauCeti.Forcing.PName.realize_toExtension_iff_exists_forces`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.PName.Forces N φ v xs p`: the condition `p` forces `φ`, with its free
-  variables assigned by `v` and its bound variables by `xs`, the quantifiers ranging over `N`.
-* `TauCeti.Forcing.PName.Forces.mono`, `TauCeti.Forcing.PName.forces_iff_dense`: persistence and
-  density regularity.
-* `TauCeti.Forcing.PName.forces_relabel`, `TauCeti.Forcing.PName.forces_liftAt` and
-  `TauCeti.Forcing.PName.forces_subst`: forcing under relabelling, lifting and substitution.
-* `TauCeti.Forcing.PName.forces_not`, `TauCeti.Forcing.PName.forces_inf`,
-  `TauCeti.Forcing.PName.forces_sup`, `TauCeti.Forcing.PName.forces_iff`,
-  `TauCeti.Forcing.PName.forces_ex`: the rules for the derived connectives.
-* `TauCeti.Forcing.PName.isCoinitial_setOf_forces_or_forces_not`: the conditions deciding a
-  formula are dense; `TauCeti.Forcing.PName.isCoinitial_setOf_forces_all_or_exists_forces_not`:
-  so are the conditions forcing a universal formula or the negation of one of its instances.
-* `TauCeti.Forcing.PName.Forces.of_forall_forcesEq`: substitution of names forced to be equal.
+* {forward}`TauCeti.Forcing.PName.Forces`, applied to $`N`, $`\varphi`, $`v`, $`\mathit{xs}` and
+  $`p`: the condition $`p` forces $`\varphi`, with its free variables assigned by $`v` and its
+  bound variables by $`\mathit{xs}`, the quantifiers ranging over $`N`.
+* {forward}`TauCeti.Forcing.PName.Forces.mono`, {forward}`TauCeti.Forcing.PName.forces_iff_dense`:
+  persistence and density regularity.
+* {forward}`TauCeti.Forcing.PName.forces_relabel`, {forward}`TauCeti.Forcing.PName.forces_liftAt`
+  and {forward}`TauCeti.Forcing.PName.forces_subst`: forcing under relabelling, lifting and
+  substitution.
+* {forward}`TauCeti.Forcing.PName.forces_not`, {forward}`TauCeti.Forcing.PName.forces_inf`,
+  {forward}`TauCeti.Forcing.PName.forces_sup`, {forward}`TauCeti.Forcing.PName.forces_iff`,
+  {forward}`TauCeti.Forcing.PName.forces_ex`: the rules for the derived connectives.
+* {forward}`TauCeti.Forcing.PName.isCoinitial_setOf_forces_or_forces_not`: the conditions deciding a
+  formula are dense;
+  {forward}`TauCeti.Forcing.PName.isCoinitial_setOf_forces_all_or_exists_forces_not`: so are the
+  conditions forcing a universal formula or the negation of one of its instances.
+* {forward}`TauCeti.Forcing.PName.Forces.of_forall_forcesEq`: substitution of names forced to be
+  equal.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §3 (the definition of the forcing relation by recursion on formulas, and its
   persistence, density and connective laws).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
-* Cameron Freer, `forcing` (Lean 4, https://github.com/cameronfreer/forcing): a formula forcing
-  relation `ForcesFormula` whose quantifiers range over a stated family of names.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
+* Cameron Freer, [cameronfreer/forcing](https://github.com/cameronfreer/forcing) (Lean 4,
+  https://github.com/cameronfreer/forcing): a formula forcing relation ForcesFormula whose
+  quantifiers range over a stated family of names.
 -/
 
 public section
@@ -76,11 +90,11 @@ open FirstOrder Language BoundedFormula
 
 variable {P : Type u} [Preorder P] (N : Set (PName.{u, w} P)) {α β : Type*} {n : ℕ}
 
-/-- The condition `p` forces the bounded formula `φ` of set theory, with its free variables
-assigned names by `v` and its bound variables by `xs`, the quantifiers ranging over the family
-`N` of names. Logical equality and membership are forced by atomic forcing, falsity is never
-forced, an implication is forced when every strengthening forcing the hypothesis forces the
-conclusion, and `∀` is forced when every instance by a name of `N` is forced. -/
+/-- The condition $`p` forces the bounded formula $`\varphi` of set theory, with its free variables
+assigned names by $`v` and its bound variables by $`\mathit{xs}`, the quantifiers ranging over the
+family {lean}`N` of names. Logical equality and membership are forced by atomic forcing, falsity is
+never forced, an implication is forced when every strengthening forcing the hypothesis forces the
+conclusion, and $`\forall` is forced when every instance by a name of {lean}`N` is forced. -/
 def Forces : ∀ {n : ℕ}, Language.set.BoundedFormula α n → (α → N) → (Fin n → N) → P → Prop
   | _, falsum, _, _, _ => False
   | _, equal t₁ t₂, v, xs, p =>
@@ -128,20 +142,22 @@ theorem forces_mem_boundedFormula₂ (t₁ t₂ : Language.set.Term (α ⊕ Fin 
       (Sum.elim v xs t₁.toVar).val.ForcesMem (Sum.elim v xs t₂.toVar).val p :=
   forces_rel _ _
 
-/-- An implication is forced at `p` when every strengthening of `p` forcing the hypothesis forces
-the conclusion. -/
+/-- An implication is forced at {lean}`p` when every strengthening of {lean}`p` forcing the
+hypothesis forces the conclusion. -/
 @[simp]
 theorem forces_imp (φ ψ : Language.set.BoundedFormula α n) :
     Forces N (φ.imp ψ) v xs p ↔ ∀ q ≤ p, Forces N φ v xs q → Forces N ψ v xs q := by
   rw [Forces]
 
-/-- The universal quantifier is forced when each of its instances by a name of `N` is forced. -/
+/-- The universal quantifier is forced when each of its instances by a name of {lean}`N` is forced.
+-/
 @[simp]
 theorem forces_all (φ : Language.set.BoundedFormula α (n + 1)) :
     Forces N φ.all v xs p ↔ ∀ τ : N, Forces N φ v (Fin.snoc xs τ) p := by
   rw [Forces]
 
-/-- A negation is forced at `p` when no strengthening of `p` forces the negated formula. -/
+/-- A negation is forced at {lean}`p` when no strengthening of {lean}`p` forces the negated formula.
+-/
 @[simp]
 theorem forces_not (φ : Language.set.BoundedFormula α n) :
     Forces N φ.not v xs p ↔ ∀ q ≤ p, ¬Forces N φ v xs q := by
@@ -177,7 +193,7 @@ theorem forces_mapTermRel_id
   | imp _ _ ih₁ ih₂ => simp only [mapTermRel, forces_imp, ih₁, ih₂]
   | all _ ih => simp only [mapTermRel, forces_all, id, ih]
 
-/-- Forcing of a formula under a map of terms and relation symbols that adds `k` new bound
+/-- Forcing of a formula under a map of terms and relation symbols that adds {lean}`k` new bound
 variables in front, for assignments of free variables that may depend on the names of those new
 bound variables. -/
 theorem forces_mapTermRel_add_castLE {k : ℕ}
@@ -210,7 +226,7 @@ theorem forces_relabel {m : ℕ} (g : α → β ⊕ Fin m) (φ : Language.set.Bo
       rw [Term.toVar_relabel, ← Function.comp_apply (f := Sum.elim v xs), sumElim_comp_relabelAux])
     (fun n xs τ ↦ by simp)
 
-/-- Forcing of a formula whose bound variables from `m` on are raised by `n'`. -/
+/-- Forcing of a formula whose bound variables from {lean}`m` on are raised by {lean}`n'`. -/
 theorem forces_liftAt {n' m : ℕ} (φ : Language.set.BoundedFormula α n) (v : α → N)
     (xs : Fin (n + n') → N) (hmn : m ≤ n) :
     Forces N (φ.liftAt n' m) v xs p ↔
@@ -251,7 +267,7 @@ theorem forces_subst (φ : Language.set.BoundedFormula α n) (tf : α → Langua
 
 /-! ### Persistence and density -/
 
-/-- **Persistence.** A formula forced at a condition is forced at every strengthening of it. -/
+/-- *Persistence.* A formula forced at a condition is forced at every strengthening of it. -/
 theorem Forces.mono {φ : Language.set.BoundedFormula α n} (h : Forces N φ v xs p) (hq : q ≤ p) :
     Forces N φ v xs q := by
   induction φ generalizing p q with
@@ -264,8 +280,8 @@ theorem Forces.mono {φ : Language.set.BoundedFormula α n} (h : Forces N φ v x
     exact (forces_imp _ _).mpr fun r hr ↦ (forces_imp _ _).mp h r (hr.trans hq)
   | all _ ih => exact (forces_all _).mpr fun τ ↦ ih ((forces_all _).mp h τ) hq
 
-/-- **Density regularity.** A formula is forced at `p` exactly when it is forced densely below
-`p`, that is, every strengthening of `p` has a strengthening forcing it. -/
+/-- *Density regularity.* A formula is forced at {lean}`p` exactly when it is forced densely below
+{lean}`p`, that is, every strengthening of {lean}`p` has a strengthening forcing it. -/
 theorem forces_iff_dense {φ : Language.set.BoundedFormula α n} :
     Forces N φ v xs p ↔ ∀ r ≤ p, ∃ q ≤ r, Forces N φ v xs q := by
   refine ⟨fun h r hr ↦ ⟨r, le_rfl, h.mono hr⟩, fun h ↦ ?_⟩
@@ -306,7 +322,7 @@ theorem forces_not_not (φ : Language.set.BoundedFormula α n) :
   simp only [forces_not, not_forall, not_not, exists_prop]
   exact forces_iff_dense.symm
 
-/-- **Density of decision.** The conditions forcing a formula or its negation are dense. -/
+/-- *Density of decision.* The conditions forcing a formula or its negation are dense. -/
 theorem isCoinitial_setOf_forces_or_forces_not (φ : Language.set.BoundedFormula α n)
     (v : α → N) (xs : Fin n → N) :
     IsCoinitial {p | Forces N φ v xs p ∨ Forces N φ.not v xs p} := by
@@ -326,7 +342,7 @@ theorem exists_le_forces_not_of_not_forces {φ : Language.set.BoundedFormula α 
   exact ⟨q, hqp, (forces_not φ).mpr hq⟩
 
 /-- The conditions forcing a universal formula, or the negation of one of its instances by a name
-of `N`, are dense. -/
+of {lean}`N`, are dense. -/
 theorem isCoinitial_setOf_forces_all_or_exists_forces_not
     (φ : Language.set.BoundedFormula α (n + 1)) (v : α → N) (xs : Fin n → N) :
     IsCoinitial {p | Forces N φ.all v xs p ∨ ∃ τ : N, Forces N φ.not v (Fin.snoc xs τ) p} := by
@@ -359,8 +375,8 @@ theorem forces_inf (φ ψ : Language.set.BoundedFormula α n) :
   · rintro ⟨hφ, hψ⟩ q hq
     exact ⟨q, le_rfl, hφ.mono hq, q, le_rfl, hψ.mono hq⟩
 
-/-- A disjunction is forced at `p` exactly when the conditions forcing one of the disjuncts are
-dense below `p`. -/
+/-- A disjunction is forced at {lean}`p` exactly when the conditions forcing one of the disjuncts
+are dense below {lean}`p`. -/
 @[simp]
 theorem forces_sup (φ ψ : Language.set.BoundedFormula α n) :
     Forces N (φ ⊔ ψ) v xs p ↔
@@ -379,8 +395,8 @@ theorem forces_sup (φ ψ : Language.set.BoundedFormula α n) :
     · exact ((forces_not φ).mp hnφ s (hsr.trans hr) hs).elim
     · exact ⟨s, hsr, hs⟩
 
-/-- A biconditional is forced at `p` exactly when every strengthening of `p` forces one side
-if and only if it forces the other. -/
+/-- A biconditional is forced at {lean}`p` exactly when every strengthening of {lean}`p` forces one
+side if and only if it forces the other. -/
 @[simp]
 theorem forces_iff (φ ψ : Language.set.BoundedFormula α n) :
     Forces N (φ.iff ψ) v xs p ↔ ∀ q ≤ p, (Forces N φ v xs q ↔ Forces N ψ v xs q) := by
@@ -388,8 +404,9 @@ theorem forces_iff (φ ψ : Language.set.BoundedFormula α n) :
   exact ⟨fun h q hq ↦ ⟨h.1 q hq, h.2 q hq⟩,
     fun h ↦ ⟨fun q hq ↦ (h q hq).mp, fun q hq ↦ (h q hq).mpr⟩⟩
 
-/-- **The existential rule.** `∃ x, φ(x)` is forced at `p` exactly when the conditions forcing
-`φ(τ)` for some name `τ` of `N` are dense below `p`. The witness may depend on the condition. -/
+/-- *The existential rule.* $`\exists x, \varphi(x)` is forced at {lean}`p` exactly when the
+conditions forcing $`\varphi(\tau)` for some name $`\tau` of {lean}`N` are dense below {lean}`p`.
+The witness may depend on the condition. -/
 @[simp]
 theorem forces_ex (φ : Language.set.BoundedFormula α (n + 1)) :
     Forces N φ.ex v xs p ↔ ∀ r ≤ p, ∃ q ≤ r, ∃ τ : N, Forces N φ v (Fin.snoc xs τ) q := by
@@ -418,9 +435,9 @@ theorem forcesEq_snoc {xs xs' : Fin n → N} {σ σ' : N}
   | last => simpa only [Fin.snoc_last] using hσ
   | cast i => simpa only [Fin.snoc_castSucc] using hxs i
 
-/-- **Equality substitution.** If `p` forces the names assigned to each variable by two
-assignments to be equal, then `p` forces a formula under the second assignment whenever it forces
-it under the first. -/
+/-- *Equality substitution.* If {lean}`p` forces the names assigned to each variable by two
+assignments to be equal, then {lean}`p` forces a formula under the second assignment whenever it
+forces it under the first. -/
 theorem Forces.of_forall_forcesEq {φ : Language.set.BoundedFormula α n} {v' : α → N}
     {xs' : Fin n → N} (h : Forces N φ v xs p) (hv : ∀ a, (v a).val.ForcesEq (v' a).val p)
     (hxs : ∀ i, (xs i).val.ForcesEq (xs' i).val p) : Forces N φ v' xs' p := by

@@ -7,25 +7,28 @@ module
 
 public import TauCeti.RingTheory.WittVector.Ideal.Basic
 public import TauCeti.RingTheory.WittVector.Truncated.Verschiebung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Verschiebung on truncated Witt ideals
 
-For an ideal `I` of a commutative ring `A`, the finite Verschiebung `V : W_n(A) → W_{n+1}(A)`
+For an ideal $`I` of a commutative ring $`A`, the finite Verschiebung $`V : W_n(A) \to W_{n+1}(A)`
 shifts the Witt coordinates one place to the right and inserts a zero, so it carries the truncated
-Witt ideal `W_n(I)` into `W_{n+1}(I)` and reflects membership. The elements of `W_{n+k}(I)` whose
-first `k` coordinates vanish are exactly the iterated Verschiebungs `V^k y` with `y ∈ W_n(I)`.
+Witt ideal $`W_n(I)` into $`W_{n+1}(I)` and reflects membership. The elements of $`W_{n+k}(I)` whose
+first $`k` coordinates vanish are exactly the iterated Verschiebungs $`V^k y` with $`y \in W_n(I)`.
 This is the affine form of the exactness of the Verschiebung sequences
-`0 → W_nI → W_{n+k}I → W_kI → 0` of Witt ideal sheaves; the analogue for full Witt vectors is
-`WittVector.mem_ideal_inf_ker_truncate_iff`.
+$`0 \to W_n I \to W_{n+k} I \to W_k I \to 0` of Witt ideal sheaves; the analogue for full Witt
+vectors is {name}`WittVector.mem_ideal_inf_ker_truncate_iff`.
 
 ## Main results
 
-* `TruncatedWittVector.verschiebung_mem_ideal_iff`,
-  `TruncatedWittVector.iterateVerschiebung_mem_ideal_iff`: `V x ∈ W_{n+1}(I)` iff `x ∈ W_n(I)`,
-  and `V^k x ∈ W_{n+k}(I)` iff `x ∈ W_n(I)`.
-* `TruncatedWittVector.mem_ideal_inf_ker_truncate_iff`: the elements of `W_{n+k}(I)` with
-  vanishing first `k` coordinates are the `V^k y`, `y ∈ W_n(I)`.
+* {forward}`TruncatedWittVector.verschiebung_mem_ideal_iff`,
+  {forward}`TruncatedWittVector.iterateVerschiebung_mem_ideal_iff`: $`V x \in W_{n+1}(I)` iff
+  $`x \in W_n(I)`, and $`V^k x \in W_{n+k}(I)` iff $`x \in W_n(I)`.
+* {forward}`TruncatedWittVector.mem_ideal_inf_ker_truncate_iff`: the elements of $`W_{n+k}(I)` with
+  vanishing first $`k` coordinates are the $`V^k y`, $`y \in W_n(I)`.
 -/
 
 public section
@@ -34,7 +37,7 @@ namespace TruncatedWittVector
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A]
 
-/-- A finite Verschiebung `V x` lies in `W_{n+1}(I)` exactly when `x` lies in `W_n(I)`. -/
+/-- A finite Verschiebung $`V x` lies in $`W_{n+1}(I)` exactly when {lean}`x` lies in $`W_n(I)`. -/
 theorem verschiebung_mem_ideal_iff {n : ℕ} {I : Ideal A} {x : TruncatedWittVector p n A} :
     verschiebung n x ∈ ideal p (n + 1) I ↔ x ∈ ideal p n I := by
   simp only [mem_ideal_iff]
@@ -43,8 +46,8 @@ theorem verschiebung_mem_ideal_iff {n : ℕ} {I : Ideal A} {x : TruncatedWittVec
   | zero => simpa only [verschiebung_coeff_zero] using I.zero_mem
   | succ i => simpa only [verschiebung_coeff_succ] using h i
 
-/-- An iterated finite Verschiebung `V^k x` lies in `W_{n+k}(I)` exactly when `x` lies in
-`W_n(I)`. -/
+/-- An iterated finite Verschiebung $`V^k x` lies in $`W_{n+k}(I)` exactly when {lean}`x` lies in
+$`W_n(I)`. -/
 theorem iterateVerschiebung_mem_ideal_iff {n : ℕ} {I : Ideal A} {x : TruncatedWittVector p n A}
     (k : ℕ) : iterateVerschiebung n k x ∈ ideal p (n + k) I ↔ x ∈ ideal p n I := by
   induction k with
@@ -53,8 +56,8 @@ theorem iterateVerschiebung_mem_ideal_iff {n : ℕ} {I : Ideal A} {x : Truncated
     rw [iterateVerschiebung_succ, AddMonoidHom.comp_apply, ← ih]
     exact verschiebung_mem_ideal_iff
 
-/-- The elements of `W_{n+k}(I)` whose first `k` coordinates vanish are exactly the iterated
-Verschiebungs `V^k y` of elements `y ∈ W_n(I)`. -/
+/-- The elements of $`W_{n+k}(I)` whose first {lean}`k` coordinates vanish are exactly the iterated
+Verschiebungs $`V^k y` of elements $`y \in W_n(I)`. -/
 theorem mem_ideal_inf_ker_truncate_iff {n k : ℕ} {I : Ideal A}
     {x : TruncatedWittVector p (n + k) A} :
     x ∈ ideal p (n + k) I ⊓ RingHom.ker (truncate (Nat.le_add_left k n)) ↔

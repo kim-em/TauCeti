@@ -13,12 +13,14 @@ import Mathlib.FieldTheory.Galois.Infinite
 import TauCeti.RingTheory.WittVector.Ideal.Basic
 import TauCeti.RingTheory.WittVector.Units
 
+set_option doc.verso true
+
 /-!
 # Galois traces of Witt vectors
 
-For a finite Galois extension `L/K`, the sum of the conjugates of a Witt vector over `L`
-descends uniquely to a Witt vector over `K`. This trace is surjective in characteristic `p`,
-including when `K` is imperfect and when `p` divides the extension degree. It commutes with
+For a finite Galois extension $`L/K`, the sum of the conjugates of a Witt vector over $`L`
+descends uniquely to a Witt vector over $`K`. This trace is surjective in characteristic $`p`,
+including when $`K` is imperfect and when $`p` divides the extension degree. It commutes with
 every finite truncation. All sums use Witt addition, rather than coordinatewise addition.
 
 Trace surjectivity is one of the exactness assertions in additive Hilbert 90 for Witt vectors.
@@ -27,7 +29,7 @@ so is a unit, and multiplication by its inverse normalizes the lift.
 
 ## References
 
-* M. Kosters and D. Wan, *On the arithmetic of ℤ_p-extensions*, Proposition 3.1.
+* M. Kosters and D. Wan, _On the arithmetic of $`\mathbb{Z}_p`-extensions_, Proposition 3.1.
 -/
 
 public section
@@ -130,8 +132,8 @@ theorem galoisTrace_iterate_verschiebung (x : WittVector p L) (n : ℕ) :
     galoisTrace K L (verschiebung^[n] x) = verschiebung^[n] (galoisTrace K L x) :=
   Function.Semiconj.iterate_right (galoisTrace_verschiebung K L) n x
 
-/-- The Witt trace is onto for a finite Galois extension in characteristic `p`.
-No perfectness or prime-to-`p` degree hypothesis is needed. -/
+/-- The Witt trace is onto for a finite Galois extension in characteristic {lean}`p`.
+No perfectness or prime-to-{lean}`p` degree hypothesis is needed. -/
 theorem galoisTrace_surjective [CharP L p] :
     Function.Surjective (galoisTrace (p := p) K L) := by
   have : CharP K p := (algebraMap K L).charP (algebraMap K L).injective p
@@ -184,7 +186,7 @@ private theorem map_truncate_galoisTrace_out (n : ℕ) (x : TruncatedWittVector 
   ext i
   rw [WittVector.coeff_truncate, coeff_out]
 
-/-- The Galois trace on length-`n` Witt vectors. -/
+/-- The Galois trace on length-{lean}`n` Witt vectors. -/
 def galoisTrace (n : ℕ) : TruncatedWittVector p n L →+ TruncatedWittVector p n K where
   toFun x := WittVector.truncate n (WittVector.galoisTrace K L x.out)
   map_zero' := by
@@ -241,7 +243,7 @@ theorem galoisTrace_map (n : ℕ) (σ : L ≃ₐ[K] L) (x : TruncatedWittVector 
   obtain ⟨x, rfl⟩ := WittVector.truncate_surjective p n L x
   simp only [map_wittVector_truncate, galoisTrace_wittVector_truncate, WittVector.galoisTrace_map]
 
-/-- The truncated Witt trace is onto in characteristic `p`, at every length. -/
+/-- The truncated Witt trace is onto in characteristic {lean}`p`, at every length. -/
 theorem galoisTrace_surjective [CharP L p] (n : ℕ) :
     Function.Surjective (galoisTrace (p := p) K L n) := by
   intro y

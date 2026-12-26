@@ -9,45 +9,55 @@ public import Mathlib.Algebra.Polynomial.Splits
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.RingTheory.Valuation.Basic
 import Mathlib.Data.Finset.Lattice.Fold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Root extraction near `1` with controlled valuation
+# Root extraction near $`1` with controlled valuation
 
-Let `R` be a commutative ring equipped with a valuation `v : Valuation R Γ₀`. For any `x : R` and
-`j ≠ 0`, whenever the monic polynomial `g(X) = (X + 1) ^ j - (1 + x)` splits over `R`, it factors
-into `j` linear factors whose roots have product `(-1) ^ j * (-x)`, so the product of their
-valuations equals `v x`. Selecting a root `y` of minimum valuation yields `(1 + y) ^ j = 1 + x`
-with `v y ^ j ≤ v x` (`Valuation.exists_one_add_pow_eq_and_pow_le_of_splits`).
+Let $`R` be a commutative ring equipped with a valuation
+$`v : \operatorname{Valuation}(R, \Gamma_0)`. For any $`x : R` and $`j \ne 0`, whenever the monic
+polynomial $`g(X) = (X + 1)^j - (1 + x)` splits over $`R`, it factors into $`j` linear factors whose
+roots have product $`(-1)^j \cdot (-x)`, so the product of their valuations equals $`v(x)`.
+Selecting a root $`y` of minimum valuation yields $`(1 + y)^j = 1 + x` with $`v y^j \le v x`
+({forward}`Valuation.exists_one_add_pow_eq_and_pow_le_of_splits`).
 
-When `v x ≤ 1` and `1 ≤ j ≤ m`, this automatically gives `v y ≤ 1` and `v y ^ m ≤ v x`
-(`Valuation.exists_one_add_pow_eq_and_pow_le_of_le_of_splits`). Over an algebraically closed field
-`K`, the splitting hypothesis holds automatically (`Valuation.exists_one_add_pow_eq_and_pow_le`,
-`Valuation.exists_one_add_pow_eq_and_pow_le_of_le`), and each result has an `AddValuation`
-counterpart.
+When $`v x \le 1` and $`1 \le j \le m`, this automatically gives $`v y \le 1` and $`v y^m \le v x`
+({forward}`Valuation.exists_one_add_pow_eq_and_pow_le_of_le_of_splits`). Over an algebraically
+closed field $`K`, the splitting hypothesis holds automatically
+({forward}`Valuation.exists_one_add_pow_eq_and_pow_le`,
+{forward}`Valuation.exists_one_add_pow_eq_and_pow_le_of_le`), and each result has an
+{name}`AddValuation` counterpart.
 
 ## Main results
 
-* `Valuation.exists_one_add_pow_eq_and_pow_le_of_splits`:
-  for `j ≠ 0` and `x : R` with `((X + 1 : R[X]) ^ j - C (1 + x)).Splits`, there exists `y : R`
-  with `(1 + y) ^ j = 1 + x` and `v y ^ j ≤ v x`.
-* `Valuation.exists_one_add_pow_eq_and_pow_le_of_le_of_splits`:
-  for `1 ≤ j ≤ m`, `v x ≤ 1`, and the same splitting hypothesis, there exists `y : R` with
-  `(1 + y) ^ j = 1 + x`, `v y ≤ 1`, and `v y ^ m ≤ v x`.
-* `Valuation.exists_one_add_pow_eq_and_pow_le` and
-  `Valuation.exists_one_add_pow_eq_and_pow_le_of_le`: specializations to an algebraically closed
-  field `K`.
-* `AddValuation.exists_one_add_pow_eq_and_le_nsmul_of_splits`,
-  `AddValuation.exists_one_add_pow_eq_and_le_nsmul_of_le_of_splits`,
-  `AddValuation.exists_one_add_pow_eq_and_le_nsmul`, and
-  `AddValuation.exists_one_add_pow_eq_and_le_nsmul_of_le`: additive-valuation counterparts.
+* {forward}`Valuation.exists_one_add_pow_eq_and_pow_le_of_splits`: for $`j \ne 0` and $`x : R` with
+  the polynomial $`(X + 1)^j - C(1 + x) \in R[X]` splitting, there exists $`y : R` with
+  $`(1 + y)^j = 1 + x` and $`v y^j \le v x`.
+* {forward}`Valuation.exists_one_add_pow_eq_and_pow_le_of_le_of_splits`:
+  for $`1 \le j \le m`, $`v x \le 1`, and the same splitting hypothesis, there exists $`y : R` with
+  $`(1 + y)^j = 1 + x`, $`v y \le 1`, and $`v y^m \le v x`.
+* {forward}`Valuation.exists_one_add_pow_eq_and_pow_le` and
+  {forward}`Valuation.exists_one_add_pow_eq_and_pow_le_of_le`: specializations to an algebraically
+  closed field $`K`.
+* {forward}`AddValuation.exists_one_add_pow_eq_and_le_nsmul_of_splits`,
+  {forward}`AddValuation.exists_one_add_pow_eq_and_le_nsmul_of_le_of_splits`,
+  {forward}`AddValuation.exists_one_add_pow_eq_and_le_nsmul`, and
+  {forward}`AddValuation.exists_one_add_pow_eq_and_le_nsmul_of_le`: additive-valuation counterparts.
 
 ## Provenance
 
-Adapted from `New.Selmer.exists_one_add_pow_eq` in
-`grh/src/Lib/General/NumberTheory/GaussValuation.lean` of https://github.com/lsernau/grh-lean
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `intQpBar ℓ` to arbitrary valuations and additive valuations on commutative rings
-(when `(X + 1) ^ j - C (1 + x)` splits) and algebraically closed fields.
+Adapted from the source's lemma on extracting $`j`-th roots of $`1 + x` in
+[grh/src/Lib/General/NumberTheory/GaussValuation.lean][GaussValuation] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from $`\operatorname{intQpBar}(\mathcal{l})` to arbitrary valuations and additive
+valuations on commutative rings (when $`(X + 1)^j - C (1 + x)` splits) and algebraically closed
+fields.
+
+[GaussValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/GaussValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,8 +70,9 @@ section CommRing
 
 variable {R Γ₀ : Type*} [CommRing R] [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- In a commutative ring `R` with a valuation `v`, if `j ≠ 0` and `(X + 1) ^ j - C (1 + x)` splits
-over `R`, then there exists `y : R` such that `(1 + y) ^ j = 1 + x` and `v y ^ j ≤ v x`. -/
+/-- In a commutative ring {lean}`R` with a valuation {lean}`v`, if $`j \ne 0` and
+{lean}`(X + 1) ^ j - C (1 + x)` splits over {lean}`R`, then there exists $`y : R` such that
+$`(1 + y)^j = 1 + x` and $`v y^j \le v x`. -/
 theorem exists_one_add_pow_eq_and_pow_le_of_splits (v : Valuation R Γ₀) {j : ℕ} (hj : j ≠ 0)
     {x : R} (hs : ((X + 1 : R[X]) ^ j - C (1 + x)).Splits) :
     ∃ y : R, (1 + y) ^ j = 1 + x ∧ v y ^ j ≤ v x := by
@@ -109,9 +120,9 @@ theorem exists_one_add_pow_eq_and_pow_le_of_splits (v : Valuation R Γ₀) {j : 
   simpa only [g, eval_sub, eval_pow, eval_add, eval_X, eval_one, eval_C, sub_eq_zero,
     add_comm y 1] using hroot
 
-/-- In a commutative ring `R` with a valuation `v`, for `1 ≤ j ≤ m` and `x : R` with `v x ≤ 1`, if
-`(X + 1) ^ j - C (1 + x)` splits over `R`, then there exists `y : R` such that
-`(1 + y) ^ j = 1 + x`, `v y ≤ 1`, and `v y ^ m ≤ v x`. -/
+/-- In a commutative ring {lean}`R` with a valuation {lean}`v`, for $`1 \le j \le m` and $`x : R`
+with {lean}`v x ≤ 1`, if {lean}`(X + 1) ^ j - C (1 + x)` splits over {lean}`R`, then there exists
+$`y : R` such that $`(1 + y)^j = 1 + x`, $`v y \le 1`, and $`v y^m \le v x`. -/
 theorem exists_one_add_pow_eq_and_pow_le_of_le_of_splits (v : Valuation R Γ₀) {j m : ℕ}
     (hj : 1 ≤ j) (hjm : j ≤ m) {x : R} (hx : v x ≤ 1)
     (hs : ((X + 1 : R[X]) ^ j - C (1 + x)).Splits) :
@@ -128,14 +139,15 @@ section IsAlgClosed
 
 variable {K Γ₀ : Type*} [Field K] [IsAlgClosed K] [LinearOrderedCommMonoidWithZero Γ₀]
 
-/-- In an algebraically closed field `K` with a valuation `v`, for every `j ≠ 0` and `x : K` there
-exists `y : K` such that `(1 + y) ^ j = 1 + x` and `v y ^ j ≤ v x`. -/
+/-- In an algebraically closed field {lean}`K` with a valuation {lean}`v`, for every $`j \ne 0` and
+$`x : K` there exists $`y : K` such that $`(1 + y)^j = 1 + x` and $`v y^j \le v x`. -/
 theorem exists_one_add_pow_eq_and_pow_le (v : Valuation K Γ₀) {j : ℕ} (hj : j ≠ 0) (x : K) :
     ∃ y : K, (1 + y) ^ j = 1 + x ∧ v y ^ j ≤ v x :=
   v.exists_one_add_pow_eq_and_pow_le_of_splits hj (IsAlgClosed.splits _)
 
-/-- In an algebraically closed field `K` with a valuation `v`, for `1 ≤ j ≤ m` and `x : K` with
-`v x ≤ 1`, there exists `y : K` such that `(1 + y) ^ j = 1 + x`, `v y ≤ 1`, and `v y ^ m ≤ v x`. -/
+/-- In an algebraically closed field {lean}`K` with a valuation {lean}`v`, for $`1 \le j \le m` and
+$`x : K` with {lean}`v x ≤ 1`, there exists $`y : K` such that $`(1 + y)^j = 1 + x`, $`v y \le 1`,
+and $`v y^m \le v x`. -/
 theorem exists_one_add_pow_eq_and_pow_le_of_le (v : Valuation K Γ₀) {j m : ℕ} (hj : 1 ≤ j)
     (hjm : j ≤ m) {x : K} (hx : v x ≤ 1) :
     ∃ y : K, (1 + y) ^ j = 1 + x ∧ v y ≤ 1 ∧ v y ^ m ≤ v x :=
@@ -154,17 +166,17 @@ section CommRing
 
 variable {R Γ₀ : Type*} [CommRing R] [LinearOrderedAddCommMonoidWithTop Γ₀]
 
-/-- Additive-valuation form of `Valuation.exists_one_add_pow_eq_and_pow_le_of_splits`: if `j ≠ 0`
-and `(X + 1) ^ j - C (1 + x)` splits over `R`, there exists `y : R` with `(1 + y) ^ j = 1 + x` and
-`v x ≤ j • v y`. -/
+/-- Additive-valuation form of {name}`Valuation.exists_one_add_pow_eq_and_pow_le_of_splits`: if
+$`j \ne 0` and {lean}`(X + 1) ^ j - C (1 + x)` splits over {lean}`R`, there exists $`y : R` with
+$`(1 + y)^j = 1 + x` and $`v x \le j \cdot v y`. -/
 theorem exists_one_add_pow_eq_and_le_nsmul_of_splits (v : AddValuation R Γ₀) {j : ℕ} (hj : j ≠ 0)
     {x : R} (hs : ((X + 1 : R[X]) ^ j - C (1 + x)).Splits) :
     ∃ y : R, (1 + y) ^ j = 1 + x ∧ v x ≤ j • v y :=
   v.toValuation.exists_one_add_pow_eq_and_pow_le_of_splits hj hs
 
-/-- Additive-valuation form of `Valuation.exists_one_add_pow_eq_and_pow_le_of_le_of_splits`: for
-`1 ≤ j ≤ m`, `0 ≤ v x`, and `((X + 1) ^ j - C (1 + x)).Splits`, there exists `y : R` with
-`(1 + y) ^ j = 1 + x`, `0 ≤ v y`, and `v x ≤ m • v y`. -/
+/-- Additive-valuation form of {name}`Valuation.exists_one_add_pow_eq_and_pow_le_of_le_of_splits`:
+for $`1 \le j \le m`, {lean}`0 ≤ v x`, and {lean}`((X + 1) ^ j - C (1 + x)).Splits`, there exists
+$`y : R` with $`(1 + y)^j = 1 + x`, $`0 \le v y`, and $`v x \le m \cdot v y`. -/
 theorem exists_one_add_pow_eq_and_le_nsmul_of_le_of_splits (v : AddValuation R Γ₀) {j m : ℕ}
     (hj : 1 ≤ j) (hjm : j ≤ m) {x : R} (hx : 0 ≤ v x)
     (hs : ((X + 1 : R[X]) ^ j - C (1 + x)).Splits) :
@@ -177,14 +189,15 @@ section IsAlgClosed
 
 variable {K Γ₀ : Type*} [Field K] [IsAlgClosed K] [LinearOrderedAddCommMonoidWithTop Γ₀]
 
-/-- Additive-valuation form of `Valuation.exists_one_add_pow_eq_and_pow_le`: for `j ≠ 0` and
-`x : K`, there exists `y : K` with `(1 + y) ^ j = 1 + x` and `v x ≤ j • v y`. -/
+/-- Additive-valuation form of {name}`Valuation.exists_one_add_pow_eq_and_pow_le`: for $`j \ne 0`
+and $`x : K`, there exists $`y : K` with $`(1 + y)^j = 1 + x` and $`v x \le j \cdot v y`. -/
 theorem exists_one_add_pow_eq_and_le_nsmul (v : AddValuation K Γ₀) {j : ℕ} (hj : j ≠ 0) (x : K) :
     ∃ y : K, (1 + y) ^ j = 1 + x ∧ v x ≤ j • v y :=
   v.toValuation.exists_one_add_pow_eq_and_pow_le hj x
 
-/-- Additive-valuation form of `Valuation.exists_one_add_pow_eq_and_pow_le_of_le`: for `1 ≤ j ≤ m`
-and `0 ≤ v x`, there exists `y : K` with `(1 + y) ^ j = 1 + x`, `0 ≤ v y`, and `v x ≤ m • v y`. -/
+/-- Additive-valuation form of {name}`Valuation.exists_one_add_pow_eq_and_pow_le_of_le`: for
+$`1 \le j \le m` and {lean}`0 ≤ v x`, there exists $`y : K` with $`(1 + y)^j = 1 + x`, $`0 \le v y`,
+and $`v x \le m \cdot v y`. -/
 theorem exists_one_add_pow_eq_and_le_nsmul_of_le (v : AddValuation K Γ₀) {j m : ℕ} (hj : 1 ≤ j)
     (hjm : j ≤ m) {x : K} (hx : 0 ≤ v x) :
     ∃ y : K, (1 + y) ^ j = 1 + x ∧ 0 ≤ v y ∧ v x ≤ m • v y :=

@@ -12,27 +12,33 @@ import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.RingTheory.WittVector.Domain
 import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.RingTheory.WittVector.Teichmuller.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of Teichmüller characters on Witt vectors
 
-For a finite field `k` of characteristic `p` with `q = #k` elements, `kˣ` is cyclic of order
-`q - 1` and `𝕎 k` is an integral domain (`WittVector.instIsDomain`), so Teichmüller characters
-obey row and column orthogonality inside `𝕎 k`.
+For a finite field $`k` of characteristic $`p` with $`q = \#k` elements, $`k^x` is cyclic of order
+$`q - 1` and $`\mathbb{W} k` is an integral domain ({name}`WittVector.instIsDomain`), so Teichmüller
+characters obey row and column orthogonality inside $`\mathbb{W} k`.
 
 ## Main results
 
-* `WittVector.sum_teichmuller_units_zpow`, `WittVector.sum_teichmuller_units_pow`,
-  `WittVector.sum_teichmuller_units_inv_pow`: row orthogonality of Teichmüller character powers in
-  `𝕎 k`.
-* `WittVector.sum_range_teichmuller_mul_inv_pow`: column orthogonality in `𝕎 k`.
+* {forward}`WittVector.sum_teichmuller_units_zpow`, {forward}`WittVector.sum_teichmuller_units_pow`,
+  {forward}`WittVector.sum_teichmuller_units_inv_pow`: row orthogonality of Teichmüller character
+  powers in $`\mathbb{W} k`.
+* {forward}`WittVector.sum_range_teichmuller_mul_inv_pow`: column orthogonality in $`\mathbb{W} k`.
 
 ## References
 
-* Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicHodge/Kisin/Modules.lean`
-  (`New.Lift.KummerChart.JumpLattice.sum_letterTeich_inv_pow`).
+* Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/PadicHodge/Kisin/Modules.lean][Modules] (the source's lemma on power sums of
+  inverse Teichmüller letters in its Kummer-chart jump-lattice development).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Modules]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Modules.lean
 -/
 
 public section
@@ -43,8 +49,9 @@ variable {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [CharP k p]
 
 local notation "𝕎" => WittVector p
 
-/-- **Teichmüller character power sum (integer exponents).** In `𝕎 k` for a finite field `k` of
-characteristic `p`, `∑ u : kˣ, [(u ^ r : kˣ)]` equals `#kˣ` if `#kˣ ∣ r`, and `0` otherwise. -/
+/-- *Teichmüller character power sum (integer exponents).* In $`\mathbb{W} k` for a finite field
+{lean}`k` of characteristic {lean}`p`, {lean}`∑ u : kˣ, teichmuller p ((u ^ r : kˣ) : k)` equals
+{lean}`Fintype.card kˣ` if {lean}`(Fintype.card kˣ : ℤ) ∣ r`, and $`0` otherwise. -/
 theorem sum_teichmuller_units_zpow [Fintype kˣ] (r : ℤ) :
     ∑ u : kˣ, teichmuller p ((u ^ r : kˣ) : k) =
       if (Fintype.card kˣ : ℤ) ∣ r then (Fintype.card kˣ : 𝕎 k) else 0 := by
@@ -66,23 +73,27 @@ theorem sum_teichmuller_units_zpow [Fintype kˣ] (r : ℤ) :
   rw [if_congr hf rfl rfl] at hsum
   simpa [f] using hsum
 
-/-- **Teichmüller character power sum (natural exponents).** For a finite field `k` of
-characteristic `p` and `r : ℕ`, `∑ u : kˣ, [u] ^ r` equals `#kˣ` if `#kˣ ∣ r`, and `0` otherwise. -/
+/-- *Teichmüller character power sum (natural exponents).* For a finite field {lean}`k` of
+characteristic {lean}`p` and $`r : \mathbb{N}`, {lean}`∑ u : kˣ, teichmuller p (u : k) ^ r` equals
+{lean}`Fintype.card kˣ` if {lean}`(Fintype.card kˣ : ℤ) ∣ r`, and $`0` otherwise. -/
 theorem sum_teichmuller_units_pow [Fintype kˣ] (r : ℕ) :
     ∑ u : kˣ, teichmuller p (u : k) ^ r =
       if Fintype.card kˣ ∣ r then (Fintype.card kˣ : 𝕎 k) else 0 := by
   simpa [← map_pow, Int.ofNat_dvd] using sum_teichmuller_units_zpow (p := p) (k := k) (r : ℤ)
 
-/-- **Inverse Teichmüller character power sum.** For a finite field `k` of characteristic `p` and
-`r : ℕ`, `∑ u : kˣ, [u⁻¹] ^ r` equals `#kˣ` if `#kˣ ∣ r`, and `0` otherwise. -/
+/-- *Inverse Teichmüller character power sum.* For a finite field {lean}`k` of characteristic
+{lean}`p` and $`r : \mathbb{N}`, {lean}`∑ u : kˣ, teichmuller p ((u⁻¹ : kˣ) : k) ^ r` equals
+{lean}`Fintype.card kˣ` if {lean}`(Fintype.card kˣ : ℤ) ∣ r`, and $`0` otherwise. -/
 theorem sum_teichmuller_units_inv_pow [Fintype kˣ] (r : ℕ) :
     ∑ u : kˣ, teichmuller p ((u⁻¹ : kˣ) : k) ^ r =
       if Fintype.card kˣ ∣ r then (Fintype.card kˣ : 𝕎 k) else 0 := by
   simpa [← map_pow, inv_pow, Int.ofNat_dvd] using
     sum_teichmuller_units_zpow (p := p) (k := k) (-(r : ℤ))
 
-/-- **Dual orthogonality of Teichmüller characters.** For `a, b ∈ kˣ` over a finite field `k` of
-characteristic `p`, `∑ n ∈ Finset.range #kˣ, [a] ^ n * [b⁻¹] ^ n` is `#kˣ` if `a = b`, else `0`. -/
+/-- *Dual orthogonality of Teichmüller characters.* For $`a, b \in k^x` over a finite field
+{lean}`k` of characteristic {lean}`p`,
+{lean}`∑ n ∈ Finset.range (Fintype.card kˣ), teichmuller p (a : k) ^ n * teichmuller p ((b⁻¹ : kˣ) : k) ^ n`
+is {lean}`Fintype.card kˣ` if $`a = b`, else $`0`. -/
 theorem sum_range_teichmuller_mul_inv_pow [Fintype kˣ] [DecidableEq k] (a b : kˣ) :
     ∑ n ∈ Finset.range (Fintype.card kˣ),
         teichmuller p (a : k) ^ n * teichmuller p ((b⁻¹ : kˣ) : k) ^ n =

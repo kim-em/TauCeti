@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Valuation.Basic
 
+set_option doc.verso true
+
 /-!
 # Valuations preserved by ring isomorphisms
 
@@ -21,7 +23,7 @@ namespace Valuation
 variable {K K' : Type*} [Ring K] [Ring K'] {Γ₀ : Type*}
   [LinearOrderedCommMonoidWithZero Γ₀] {v : Valuation K Γ₀} {w : Valuation K' Γ₀}
 
-/-- The inverse of an isomorphism carrying `v` to `w` carries `w` to `v`. -/
+/-- The inverse of an isomorphism carrying {lean}`v` to {lean}`w` carries {lean}`w` to {lean}`v`. -/
 theorem apply_symm_eq_of_apply_eq {σ : K ≃+* K'} (hσ : ∀ x, w (σ x) = v x) (y : K') :
     v (σ.symm y) = w y := by
   rw [← hσ, RingEquiv.apply_symm_apply]

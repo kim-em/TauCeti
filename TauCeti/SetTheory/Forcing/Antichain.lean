@@ -10,63 +10,70 @@ public import Mathlib.Order.Antichain
 public import Mathlib.Order.Zorn
 public import TauCeti.Order.Cofinal
 public import TauCeti.Order.PFilter.Generic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal antichains of forcing conditions and genericity
 
-Let `P` be a preorder of forcing conditions, smaller conditions being stronger. Two conditions are
-*compatible* when they have a common strengthening, `∃ r, r ≤ p ∧ r ≤ q`, and an *antichain* is a
-set of pairwise incompatible conditions, that is, an antichain for the compatibility relation in
-the sense of Mathlib's `IsAntichain`. A set `A` of conditions is *predense* when every condition is
-compatible with a member of `A`, equivalently when the downward closure of `A` is dense
-(`TauCeti.isCoinitial_lowerClosure_iff`).
+Let $`P` be a preorder of forcing conditions, smaller conditions being stronger. Two conditions are
+_compatible_ when they have a common strengthening, $`\exists r, r \le p \land r \le q`, and an
+_antichain_ is a set of pairwise incompatible conditions, that is, an antichain for the
+compatibility relation in the sense of Mathlib's {name}`IsAntichain`. A set $`A` of conditions is
+_predense_ when every condition is compatible with a member of $`A`, equivalently when the downward
+closure of $`A` is dense ({name}`TauCeti.isCoinitial_lowerClosure_iff`).
 
 This file proves the combinatorial facts relating antichains, predense sets and dense sets, and
 the resulting equivalence between genericity for dense sets and genericity for maximal antichains:
 
-* an antichain is maximal (Mathlib's `IsMaxAntichain` for compatibility) exactly when it is
+* an antichain is maximal (Mathlib's {name}`IsMaxAntichain` for compatibility) exactly when it is
   predense, so the downward closure of a maximal antichain is a dense lower set;
-* every antichain inside a set `S` of conditions extends, by Zorn's lemma, to an antichain inside
-  `S` with which every member of `S` is compatible; hence every dense set contains a maximal
-  antichain, and every set dense below a condition `p` contains an antichain of conditions below
-  `p` which is predense below `p`;
-* if each of a family of lower sets `R x` collects the conditions deciding the value `x` of some
-  object, and the conditions deciding some value are dense below `p`, then a predense antichain
-  below `p` selects, for each of its conditions, a value that condition decides, such that the
-  conditions deciding one of the selected values are still dense below `p`; there are at most as
+* every antichain inside a set $`S` of conditions extends, by Zorn's lemma, to an antichain inside
+  $`S` with which every member of $`S` is compatible; hence every dense set contains a maximal
+  antichain, and every set dense below a condition $`p` contains an antichain of conditions below
+  $`p` which is predense below $`p`;
+* if each of a family of lower sets $`R(x)` collects the conditions deciding the value $`x` of some
+  object, and the conditions deciding some value are dense below $`p`, then a predense antichain
+  below $`p` selects, for each of its conditions, a value that condition decides, such that the
+  conditions deciding one of the selected values are still dense below $`p`; there are at most as
   many selected values as the antichain has conditions (the deciding-antichain argument);
 * a filter meets an antichain in at most one condition, so a filter generic for an antichain meets
   it in exactly one;
 * a filter meets every dense set exactly when it meets every maximal antichain, and exactly when
   it meets every dense lower set, by the transport of genericity
-  `Order.PFilter.isGeneric_iff_of_forall_exists_subset_lowerClosure`.
+  {name}`Order.PFilter.isGeneric_iff_of_forall_exists_subset_lowerClosure`.
 
 Predense sets need not be dense: on the natural numbers with their usual order every condition is
-compatible with `1`, but `{1}` is not dense. So genericity for dense tests reaches a maximal
-antichain through its downward closure, which is dense, rather than through the antichain itself.
+compatible with $`1`, but {lean}`({1} : Set ℕ)` is not dense. So genericity for dense tests reaches
+a maximal antichain through its downward closure, which is dense, rather than through the antichain
+itself.
 
 ## Main declarations
 
-* `TauCeti.Forcing.isMaxAntichain_iff`: the maximal antichains are the predense antichains.
-* `IsMaxAntichain.isCoinitial_lowerClosure`: the downward closure of a maximal antichain is dense.
-* `TauCeti.Forcing.exists_superset_isAntichain_forall_compatible`: maximal antichain refinements
-  inside a set of conditions, extending a given antichain.
-* `TauCeti.Forcing.exists_isMaxAntichain_subset`: every dense set contains a maximal antichain.
-* `TauCeti.Forcing.exists_isAntichain_subset_inter_Iic`: every set dense below a condition `p`
-  contains an antichain of conditions below `p` which is predense below `p`.
-* `TauCeti.Forcing.exists_isAntichain_forall_mem_forall_le_exists_le_mem`: a deciding antichain
-  below a condition, with the values it decides.
-* `Order.PFilter.inter_subsingleton_of_isAntichain`, `Order.PFilter.IsGeneric.existsUnique_mem`:
-  a filter meets an antichain at most once, and a generic one exactly once.
-* `Order.PFilter.isGeneric_setOf_isMaxAntichain_iff_isCoinitial`,
-  `Order.PFilter.isGeneric_setOf_isMaxAntichain_iff_isCoinitial_and_isLowerSet`: meeting every
-  maximal antichain, every dense set and every dense lower set are equivalent.
+* {forward}`TauCeti.Forcing.isMaxAntichain_iff`: the maximal antichains are the predense antichains.
+* {forward}`IsMaxAntichain.isCoinitial_lowerClosure`: the downward closure of a maximal antichain is
+  dense.
+* {forward}`TauCeti.Forcing.exists_superset_isAntichain_forall_compatible`: maximal antichain
+  refinements inside a set of conditions, extending a given antichain.
+* {forward}`TauCeti.Forcing.exists_isMaxAntichain_subset`: every dense set contains a maximal
+  antichain.
+* {forward}`TauCeti.Forcing.exists_isAntichain_subset_inter_Iic`: every set dense below a condition
+  $`p` contains an antichain of conditions below $`p` which is predense below $`p`.
+* {forward}`TauCeti.Forcing.exists_isAntichain_forall_mem_forall_le_exists_le_mem`: a deciding
+  antichain below a condition, with the values it decides.
+* {forward}`Order.PFilter.inter_subsingleton_of_isAntichain`,
+  {forward}`Order.PFilter.IsGeneric.existsUnique_mem`: a filter meets an antichain at most once, and
+  a generic one exactly once.
+* {forward}`Order.PFilter.isGeneric_setOf_isMaxAntichain_iff_isCoinitial`,
+  {forward}`Order.PFilter.isGeneric_setOf_isMaxAntichain_iff_isCoinitial_and_isLowerSet`: meeting
+  every maximal antichain, every dense set and every dense lower set are equivalent.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII, §2 (antichains, predense sets and the equivalent forms of genericity).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14.
 -/
 
 public section
@@ -79,9 +86,9 @@ namespace TauCeti.Forcing
 
 /-! ### Maximal antichains and refinements -/
 
-/-- **Maximal antichain refinements.** Every antichain `A₀` of conditions inside a set `S` of
-conditions extends to an antichain `A` inside `S` with which every member of `S` is compatible; in
-other words, `A` is maximal among the antichains inside `S`. -/
+/-- *Maximal antichain refinements.* Every antichain {lean}`A₀` of conditions inside a set {lean}`S`
+of conditions extends to an antichain $`A` inside {lean}`S` with which every member of {lean}`S` is
+compatible; in other words, $`A` is maximal among the antichains inside {lean}`S`. -/
 theorem exists_superset_isAntichain_forall_compatible {A₀ S : Set P}
     (hA₀ : IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A₀) (hA₀S : A₀ ⊆ S) :
     ∃ A, A₀ ⊆ A ∧ A ⊆ S ∧ IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A ∧
@@ -102,7 +109,7 @@ theorem exists_superset_isAntichain_forall_compatible {A₀ S : Set P}
   have hqA : q ∈ A := hA.eq_of_subset hins (subset_insert q A) ▸ mem_insert q A
   exact h q hqA q le_rfl le_rfl
 
-/-- **Maximal antichains are the predense antichains.** An antichain of pairwise incompatible
+/-- *Maximal antichains are the predense antichains.* An antichain of pairwise incompatible
 conditions is maximal exactly when every condition is compatible with one of its members. -/
 theorem isMaxAntichain_iff :
     IsMaxAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A ↔
@@ -116,9 +123,9 @@ theorem isMaxAntichain_iff :
     obtain ⟨a, ha, r, hrx, hra⟩ := hd x
     exact ht.eq hx (hAt ha) ⟨r, hrx, hra⟩ ▸ ha
 
-/-- Every set `D` of conditions such that each condition of `s` lies above a member of `D` contains
-an antichain of conditions below members of `s`, such that every condition of `s` is compatible
-with a member of the antichain. -/
+/-- Every set {lean}`D` of conditions such that each condition of {lean}`s` lies above a member of
+{lean}`D` contains an antichain of conditions below members of {lean}`s`, such that every condition
+of {lean}`s` is compatible with a member of the antichain. -/
 theorem exists_isAntichain_subset_inter_lowerClosure {s : Set P} (hD : IsCoinitialFor s D) :
     ∃ A ⊆ D ∩ lowerClosure s, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A ∧
       ∀ q ∈ s, ∃ a ∈ A, ∃ r, r ≤ q ∧ r ≤ a := by
@@ -129,7 +136,7 @@ theorem exists_isAntichain_subset_inter_lowerClosure {s : Set P} (hD : IsCoiniti
   obtain ⟨a, ha, r, hrd, hra⟩ := hcompat d ⟨hd, q, hq, hdq⟩
   exact ⟨a, ha, r, hrd.trans hdq, hra⟩
 
-/-- **Maximal antichain refinement of a dense set.** Every dense set of conditions contains a
+/-- *Maximal antichain refinement of a dense set.* Every dense set of conditions contains a
 maximal antichain. -/
 theorem exists_isMaxAntichain_subset (hD : IsCoinitial D) :
     ∃ A ⊆ D, IsMaxAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A := by
@@ -138,9 +145,9 @@ theorem exists_isMaxAntichain_subset (hD : IsCoinitial D) :
   exact ⟨A, hAD.trans inter_subset_left,
     isMaxAntichain_iff.2 ⟨hA, fun q ↦ hcompat q (mem_univ q)⟩⟩
 
-/-- **Antichain refinement below a condition.** Every set of conditions dense below the condition
-`p` contains an antichain of conditions below `p` which is predense below `p`: every strengthening
-of `p` is compatible with one of its members. -/
+/-- *Antichain refinement below a condition.* Every set of conditions dense below the condition
+{lean}`p` contains an antichain of conditions below {lean}`p` which is predense below {lean}`p`:
+every strengthening of {lean}`p` is compatible with one of its members. -/
 theorem exists_isAntichain_subset_inter_Iic (hD : IsCoinitialFor (Iic p) D) :
     ∃ A ⊆ D ∩ Iic p, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A ∧
       ∀ q ≤ p, ∃ a ∈ A, ∃ r, r ≤ q ∧ r ≤ a := by
@@ -149,13 +156,13 @@ theorem exists_isAntichain_subset_inter_Iic (hD : IsCoinitialFor (Iic p) D) :
   obtain ⟨q, hq, haq⟩ := (hAD ha).2
   exact haq.trans hq
 
-/-- **Deciding antichain.** Let `R x`, for `x : X`, be a lower set of conditions, read as the
-conditions deciding the value `x` of some object. If the conditions deciding some value are dense
-below the condition `p`, there is an antichain `A` of conditions below `p`, predense below `p`, and
-an assignment `g` of a value to each condition of `A` that decides it, such that the conditions
-deciding one of the values `g a` are dense below `p`. The sets `R x` may overlap, so this is a
-dense selection of values rather than a list of every value decided below `p`; the selected values
-`g a` are at most as many as the antichain has conditions. -/
+/-- *Deciding antichain.* Let $`R(x)`, for $`x : X`, be a lower set of conditions, read as the
+conditions deciding the value $`x` of some object. If the conditions deciding some value are dense
+below the condition {lean}`p`, there is an antichain $`A` of conditions below {lean}`p`, predense
+below {lean}`p`, and an assignment $`g` of a value to each condition of $`A` that decides it, such
+that the conditions deciding one of the values $`g(a)` are dense below {lean}`p`. The sets $`R(x)`
+may overlap, so this is a dense selection of values rather than a list of every value decided below
+{lean}`p`; the selected values $`g(a)` are at most as many as the antichain has conditions. -/
 theorem exists_isAntichain_forall_mem_forall_le_exists_le_mem {X : Type*} {R : X → Set P}
     (hR : ∀ x, IsLowerSet (R x)) (hp : ∀ r ≤ p, ∃ q ≤ r, ∃ x, q ∈ R x) :
     ∃ A ⊆ Iic p, IsAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A ∧
@@ -198,7 +205,7 @@ theorem IsGeneric.existsUnique_mem (hG : G.IsGeneric 𝒟) (hA𝒟 : A ∈ 𝒟)
 
 /-! ### Dense tests and antichain tests -/
 
-/-- **Genericity through maximal antichains.** A filter of conditions meets every maximal antichain
+/-- *Genericity through maximal antichains.* A filter of conditions meets every maximal antichain
 exactly when it meets every dense set. -/
 theorem isGeneric_setOf_isMaxAntichain_iff_isCoinitial :
     G.IsGeneric {A | IsMaxAntichain (fun p q ↦ ∃ r, r ≤ p ∧ r ≤ q) A} ↔

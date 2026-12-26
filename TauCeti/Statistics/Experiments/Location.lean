@@ -10,50 +10,55 @@ public import Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue
 public import TauCeti.Statistics.Experiments.Density
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.MeasureTheory.Measure.Lebesgue.DiagonalSlices
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Location laws and likelihoods
 
-`TauCeti.locationLaw η θ` has density `η (· - θ)` for nonnegative measurable `η`.
-If `η` has integral one, each translate is a probability measure. The second moment of
-the location score is the same Fisher integral at every location.
+{forward_lean}`TauCeti.locationLaw η θ` has density $`\eta (\cdot - \theta)` for nonnegative
+measurable $`\eta`. If $`\eta` has integral one, each translate is a probability measure. The second
+moment of the location score is the same Fisher integral at every location.
 
-For a density `f` on `ℝ`, the location family has the densities `f (· - θ)`, and a sample
-`x : ι → ℝ` indexed by a finite type has the likelihood `L(x, u) = ∏ i, f (x i - u)` at the
-location `u`. This file describes the translated laws and the likelihood identities used in
-location-equivariant estimation. For measurable `f` the likelihood is jointly measurable in
-the sample and the location. Shifting the sample by `a` shifts the likelihood by `a` and changes
-the first-moment integrand `u * L(x, u)` correspondingly. Changing `f` on a null set changes the
-likelihood only on a Lebesgue-null set of locations, and the likelihood is almost everywhere
-nonnegative when `f` is. For a density `f` of `P`, the lower integral of any loss
-against the i.i.d. law `Pⁿ` decomposes along the diagonal lines `u ↦ z - u·1`, as the integral of
-the likelihood-weighted loss on each line.
+For a density $`f` on $`\mathbb{R}`, the location family has the densities $`f (\cdot - \theta)`,
+and a sample $`x : \iota \to \mathbb{R}` indexed by a finite type has the likelihood
+$`L(x, u) = \prod_i f(x_i - u)` at the location $`u`. This file describes the translated laws and
+the likelihood identities used in location-equivariant estimation. For measurable $`f` the
+likelihood is jointly measurable in the sample and the location. Shifting the sample by $`a` shifts
+the likelihood by $`a` and changes the first-moment integrand $`u \cdot L(x, u)` correspondingly.
+Changing $`f` on a null set changes the likelihood only on a Lebesgue-null set of locations, and the
+likelihood is almost everywhere nonnegative when $`f` is. For a density $`f` of $`P`, the lower
+integral of any loss against the i.i.d. law $`P^n` decomposes along the diagonal lines
+$`u \mapsto z - u\cdot1`, as the integral of the likelihood-weighted loss on each line.
 
 ## Main results
 
-* `TauCeti.locationLaw_apply` and `AEMeasurable.lintegral_locationLaw` evaluate sets and
-  lower integrals under `TauCeti.locationLaw`.
-* `TauCeti.map_add_right_locationLaw` identifies the translate by `t` with the law at `θ + t`.
-* `TauCeti.measurePreserving_sub_left_locationLaw`: for an even density, the reflection
-  `x ↦ 2 * θ - x` preserves the law at `θ`.
-* `Filter.EventuallyLE.isProbabilityMeasure_locationLaw` gives a probability measure at
+* {forward}`TauCeti.locationLaw_apply` and {forward}`AEMeasurable.lintegral_locationLaw` evaluate
+  sets and lower integrals under {forward}`TauCeti.locationLaw`.
+* {forward}`TauCeti.map_add_right_locationLaw` identifies the translate by $`t` with the law at
+  $`\theta + t`.
+* {forward}`TauCeti.measurePreserving_sub_left_locationLaw`: for an even density, the reflection
+  $`x \mapsto 2 \cdot \theta - x` preserves the law at $`\theta`.
+* {forward}`Filter.EventuallyLE.isProbabilityMeasure_locationLaw` gives a probability measure at
   every location for an a.e. nonnegative density of integral one.
-* `AEMeasurable.toReal_rnDeriv_locationLaw` recovers the translated density a.e., and
-  `AEMeasurable.integral_sq_locationScore` identifies the score's second moment with the
+* {forward}`AEMeasurable.toReal_rnDeriv_locationLaw` recovers the translated density a.e., and
+  {forward}`AEMeasurable.integral_sq_locationScore` identifies the score's second moment with the
   Fisher integral.
-* `TauCeti.measurable_prod_apply_sub`: for measurable `f`, `(x, u) ↦ ∏ i, f (x i - u)` is
-  measurable.
-* `TauCeti.prod_apply_add_sub`, `TauCeti.mul_prod_apply_add_sub`: the likelihood and the
-  first-moment integrand `u * L(x, u)` at a shifted sample, pointwise in `u`.
-* `TauCeti.prod_apply_sub_ae_eq`, `TauCeti.prod_apply_sub_ae_nonneg`: the likelihood of a.e.
-  equal, resp. a.e. nonnegative, densities.
-* `TauCeti.HasDensity.lintegral_pi_eq_lintegral_indicator_mul_lintegral_sub_const`: the lower
-  integral of an a.e. measurable `ℝ≥0∞`-valued loss against `Pⁿ`, decomposed along the diagonal
-  lines and weighted by the likelihood.
+* {forward}`TauCeti.measurable_prod_apply_sub`: for measurable $`f`,
+  $`(x, u) \mapsto \prod_i f(x_i - u)` is measurable.
+* {forward}`TauCeti.prod_apply_add_sub`, {forward}`TauCeti.mul_prod_apply_add_sub`: the likelihood
+  and the first-moment integrand $`u \cdot L(x, u)` at a shifted sample, pointwise in $`u`.
+* {forward}`TauCeti.prod_apply_sub_ae_eq`, {forward}`TauCeti.prod_apply_sub_ae_nonneg`: the
+  likelihood of a.e. equal, resp. a.e. nonnegative, densities.
+* {forward}`TauCeti.HasDensity.lintegral_pi_eq_lintegral_indicator_mul_lintegral_sub_const`: the
+  lower integral of an a.e. measurable $`\mathbb{R}\ge0\infty`-valued loss against $`P^n`,
+  decomposed along the diagonal lines and weighted by the likelihood.
 
 The joint measurability is adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Inference/Families.lean`
-(`measurable_prod_sub`, for samples indexed by `Fin n`); the other proofs are new.
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/Families.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Inference/Families.lean)
+(`measurable_prod_sub`, for samples indexed by {forward_lean}`Fin n`); the other proofs are new.
 -/
 
 public section
@@ -69,7 +74,7 @@ open MeasureTheory.Measure
 
 variable {η : ℝ → ℝ}
 
-/-- The location law with density `η (x - θ)` with respect to Lebesgue measure.
+/-- The location law with density $`\eta (x - \theta)` with respect to Lebesgue measure.
 Negative values of the supplied function are clipped to zero. -/
 noncomputable def locationLaw (η : ℝ → ℝ) (θ : ℝ) : Measure ℝ :=
   volume.withDensity fun x ↦ ENNReal.ofReal (η (x - θ))
@@ -105,11 +110,12 @@ theorem map_add_right_locationLaw (η : ℝ → ℝ) (θ t : ℝ) :
     (locationLaw η θ).map (· + t) = locationLaw η (θ + t) := by
   simp only [locationLaw_def, map_add_right_withDensity, sub_sub, add_comm t θ]
 
-/-- If the density `η` is symmetric about `0`, the reflection `x ↦ 2 * θ - x` about `θ` preserves
-the location law at `θ`.
+/-- If the density {lean}`η` is symmetric about $`0`, the reflection $`x \mapsto 2 \cdot \theta - x`
+about {lean}`θ` preserves the location law at {lean}`θ`.
 
-Adapted from B. Braams, `lean-CKSD`, `CKSD/Asymptotics/Semiparametric.lean`
-(`measurePreserving_reflect_locationLaw`). -/
+Adapted from B. Braams, [lean-CKSD](https://github.com/bjbraams/lean-CKSD),
+[CKSD/Asymptotics/Semiparametric.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Asymptotics/Semiparametric.lean)
+(the source's lemma that the reflection preserves the location law). -/
 theorem measurePreserving_sub_left_locationLaw (hsymm : ∀ᵐ x, η (-x) = η x) (θ : ℝ) :
     MeasurePreserving (2 * θ - ·) (locationLaw η θ) (locationLaw η θ) := by
   have hρ : MeasurePreserving (fun x : ℝ ↦ 2 * θ - x) volume volume :=
@@ -167,23 +173,23 @@ end
 
 variable {ι : Type*} [Fintype ι] {f : ℝ → ℝ}
 
-/-- The location likelihood `(x, u) ↦ ∏ i, f (x i - u)` of a measurable `f` is jointly
-measurable. -/
+/-- The location likelihood $`(x, u) \mapsto \prod_i f(x_i - u)` of a measurable {lean}`f` is
+jointly measurable. -/
 @[fun_prop]
 theorem measurable_prod_apply_sub (hf : Measurable f) :
     Measurable fun p : (ι → ℝ) × ℝ ↦ ∏ i, f (p.1 i - p.2) :=
   Finset.measurable_prod _ fun i _ ↦
     hf.comp (((measurable_pi_apply i).comp measurable_fst).sub measurable_snd)
 
-/-- The likelihood of the sample shifted by `a`, at the location `u`, is the likelihood of the
-sample at `u - a`. -/
+/-- The likelihood of the sample shifted by {lean}`a`, at the location {lean}`u`, is the likelihood
+of the sample at $`u - a`. -/
 theorem prod_apply_add_sub (x : ι → ℝ) (a u : ℝ) :
     ∏ i, f (x i + a - u) = ∏ i, f (x i - (u - a)) :=
   Finset.prod_congr rfl fun i _ ↦ by rw [sub_sub_eq_add_sub]
 
-/-- The first-moment integrand `u * L(x + a·1, u)` of the likelihood of the sample shifted by `a`,
-at the location `u`: pointwise, it is the first-moment integrand of the likelihood of the sample
-at `u - a` plus `a` times that likelihood. -/
+/-- The first-moment integrand $`u \cdot L(x + a\cdot1, u)` of the likelihood of the sample shifted
+by {lean}`a`, at the location {lean}`u`: pointwise, it is the first-moment integrand of the
+likelihood of the sample at $`u - a` plus {lean}`a` times that likelihood. -/
 theorem mul_prod_apply_add_sub (x : ι → ℝ) (a u : ℝ) :
     u * ∏ i, f (x i + a - u) =
       (u - a) * ∏ i, f (x i - (u - a)) + a * ∏ i, f (x i - (u - a)) := by
@@ -203,10 +209,12 @@ theorem prod_apply_sub_ae_nonneg (hf0 : 0 ≤ᵐ[volume] f) (x : ι → ℝ) :
   filter_upwards [ae_all_iff.2 fun i ↦ (quasiMeasurePreserving_sub_left volume (x i)).ae hf0]
     with u hu using Finset.prod_nonneg fun i _ ↦ hu i
 
-/-- **The i.i.d. law of a density, sliced along the diagonal lines.** For a density `f` of `P` and
-an a.e. measurable loss `L : (ι → ℝ) → ℝ≥0∞`, the lower integral of `L` against `Pⁿ` is the
-integral, against the indicator of `z i₀ ∈ [0, 1]`, of the likelihood-weighted integrals
-`∫⁻ u, ofReal (∏ i, f (z i - u)) * L (z - u·1)` along the lines `u ↦ z - u·1`. -/
+/-- *The i.i.d. law of a density, sliced along the diagonal lines.* For a density {lean}`f` of
+{lean}`P` and an a.e. measurable loss $`L : (\iota \to \mathbb{R}) \to \mathbb{R}\ge0\infty`, the
+lower integral of {lean}`L` against $`P^n` is the integral, against the indicator of
+$`z i_0 \in [0, 1]`, of the likelihood-weighted integrals
+{lean}`fun z : ι → ℝ ↦ ∫⁻ u, ENNReal.ofReal (∏ i, f (z i - u)) * L (fun i ↦ z i - u)` along the
+lines $`u \mapsto z - u\cdot1`. -/
 theorem HasDensity.lintegral_pi_eq_lintegral_indicator_mul_lintegral_sub_const {P : Measure ℝ}
     (hf : HasDensity P volume f) (i₀ : ι) {L : (ι → ℝ) → ℝ≥0∞}
     (hL : AEMeasurable L (Measure.pi fun _ : ι ↦ P)) :

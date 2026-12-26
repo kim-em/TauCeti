@@ -7,30 +7,41 @@ module
 
 public import TauCeti.SecondOrderArithmetic.Syntax.L2
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Arithmetical formula hierarchy for `L₂`
+# Arithmetical formula hierarchy for $`L_2`
 
-This file defines the syntactic quantifier hierarchy over `TauCeti.SecondOrder.BoundedFormula`
-and negation duality for the language `L₂` of second-order arithmetic:
+This file defines the syntactic quantifier hierarchy over {name}`TauCeti.SecondOrder.BoundedFormula`
+and negation duality for the language $`L_2` of second-order arithmetic:
 
-* `TauCeti.SecondOrder.BoundedFormula.IsArithmetical`: specialization of the generic
-  `TauCeti.SecondOrder.BoundedFormula.IsSetQF` (from `TauCeti.SecondOrderArithmetic.Syntax.Basic`)
-  to `L2`.
-* `TauCeti.SecondOrder.BoundedFormula.IsSigma00`: bounded (`Σ⁰₀`) formulas of `L₂`, built from
-  atomic formulas and `⊥` via propositional connectives and bounded number quantifiers `L2.allLtN`
-  (equivalently `L2.exLtN`).
-* `TauCeti.SecondOrder.BoundedFormula.IsArithLevel`, `IsSigma0`, and `IsPi0`: unified
-  polarity-indexed inductive for the arithmetical hierarchy `Σ⁰ₖ` (`isSigma = true`) and `Π⁰ₖ`
-  (`isSigma = false`) of alternating unbounded number-quantifier blocks over a `Σ⁰₀` matrix.
-* `TauCeti.SecondOrder.BoundedFormula.pushNot`: negation-pushing syntactic duality between
-  `IsSigma0 k` and `IsPi0 k` preserving `IsSigma00` and bounded quantifiers.
+* {forward}`TauCeti.SecondOrder.BoundedFormula.IsArithmetical`: specialization of the generic
+  {name}`TauCeti.SecondOrder.BoundedFormula.IsSetQF` (from
+  {module}`TauCeti.SecondOrderArithmetic.Syntax.Basic`) to $`L_2`.
+* {forward}`TauCeti.SecondOrder.BoundedFormula.IsSigma00`: bounded ($`\Sigma^0_0`) formulas of
+  $`L_2`, built from atomic formulas and $`\bot` via propositional connectives and bounded number
+  quantifiers {name (full := TauCeti.SecondOrderArithmetic.L2.allLtN)}`L2.allLtN` (equivalently
+  {name (full := TauCeti.SecondOrderArithmetic.L2.exLtN)}`L2.exLtN`).
+* {forward}`TauCeti.SecondOrder.BoundedFormula.IsArithLevel`,
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.IsSigma0)}`IsSigma0`, and
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.IsPi0)}`IsPi0`: unified polarity-indexed
+  inductive for the arithmetical hierarchy $`\Sigma^0_k` (polarity
+  $`\mathrm{isSigma} = \mathrm{true}`) and $`\Pi^0_k` (polarity
+  $`\mathrm{isSigma} = \mathrm{false}`) of alternating unbounded number-quantifier blocks over a
+  $`\Sigma^0_0` matrix.
+* {forward}`TauCeti.SecondOrder.BoundedFormula.pushNot`: negation-pushing syntactic duality between
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`IsSigma0 k` and
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`IsPi0 k` preserving
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.IsSigma00)}`IsSigma00` and bounded
+  quantifiers.
 
 ## References
 
-* S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Perspectives in Logic,
+* S. G. Simpson, _Subsystems of Second Order Arithmetic_, 2nd ed., Perspectives in Logic,
   Cambridge University Press, 2009, §§I.3.1, II.1.2, III.1.1, III.1.3.
-* D. D. Dzhafarov and C. Mummert, *Reverse Mathematics: Problems, Reductions, and Proofs*,
+* D. D. Dzhafarov and C. Mummert, _Reverse Mathematics: Problems, Reductions, and Proofs_,
   Springer, 2022, §5.2.1.
 -/
 
@@ -49,7 +60,7 @@ open TauCeti.SecondOrderArithmetic
 
 variable {α : Type u'} {β : Type v'} {α' : Type u''} {β' : Type v''}
 
-/-- Arithmetical formulas of `L₂` (no set quantifiers; free and bound set variables allowed). -/
+/-- Arithmetical formulas of $`L_2` (no set quantifiers; free and bound set variables allowed). -/
 abbrev IsArithmetical {n s : ℕ} (φ : BoundedFormula L2 α β n s) : Prop :=
   φ.IsSetQF
 
@@ -72,8 +83,8 @@ abbrev IsArithmetical {n s : ℕ} (φ : BoundedFormula L2 α β n s) : Prop :=
     (L2.exLtN t φ).IsSetQF ↔ φ.IsSetQF := by
   simp [L2.exLtN_def]
 
-/-- Bounded (`Σ⁰₀`) formulas of `L₂`, built from atomic formulas and `⊥` via propositional
-connectives and bounded number quantifiers `L2.allLtN`. -/
+/-- Bounded ($`\Sigma^0_0`) formulas of $`L_2`, built from atomic formulas and $`\bot` via
+propositional connectives and bounded number quantifiers {name}`L2.allLtN`. -/
 inductive IsSigma00 : {n s : ℕ} → BoundedFormula L2 α β n s → Prop
   | falsum {n s : ℕ} : IsSigma00 (.falsum : BoundedFormula L2 α β n s)
   | equal {n s : ℕ} (t₁ t₂ : L2.Term (α ⊕ Fin n)) :
@@ -157,8 +168,10 @@ inductive IsSigma00 : {n s : ℕ} → BoundedFormula L2 α β n s → Prop
 @[simp] theorem not_isSigma00_exS {n s : ℕ} (φ : BoundedFormula L2 α β n (s + 1)) :
     ¬ (∃ˢ φ).IsSigma00 := by simp [exS_def]
 
-/-- Characterization of `IsSigma00` on a universal number quantifier `∀ⁿ ψ`: `ψ` must be a
-bounded implication `&(Fin.last n) < t.liftAt 1 n ⟹ χ` with `χ.IsSigma00`. -/
+/-- Characterization of {name}`IsSigma00` on a universal number quantifier {lean}`∀ⁿ ψ`: {lean}`ψ`
+must be a bounded implication $`\&(\operatorname{last}(n)) < t' \Rightarrow \chi`, built with
+{name}`L2.ltFormula` from a term $`t` lifted to $`t'` past the new variable, with $`\chi`
+satisfying {name}`IsSigma00`. -/
 theorem isSigma00_allN_iff {n s : ℕ} {ψ : BoundedFormula L2 α β (n + 1) s} :
     (∀ⁿ ψ).IsSigma00 ↔
       ∃ (t : L2.Term (α ⊕ Fin n)) (χ : BoundedFormula L2 α β (n + 1) s),
@@ -182,47 +195,47 @@ theorem IsSigma00.exLtN {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
     {φ : BoundedFormula L2 α β (n + 1) s} (h : φ.IsSigma00) :
     (L2.exLtN t φ).IsSigma00 := (isSigma00_exLtN_iff t).mpr h
 
-/-- Every `Σ⁰₀` formula is arithmetical (`IsSetQF`). -/
+/-- Every $`\Sigma^0_0` formula is arithmetical ({name}`IsSetQF`). -/
 theorem IsSigma00.isSetQF {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00) :
     φ.IsSetQF := by
   induction h <;> simp [*]
 
-/-- Free-variable relabelling preserves `IsSigma00`. -/
+/-- Free-variable relabelling preserves {name}`IsSigma00`. -/
 theorem IsSigma00.relabel {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00)
     (f : α → α') (g : β → β') : (φ.relabel f g).IsSigma00 := by
   induction h <;> simp [*]
 
-/-- Free number-variable substitution preserves `IsSigma00`. -/
+/-- Free number-variable substitution preserves {name}`IsSigma00`. -/
 theorem IsSigma00.subst {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00)
     (σ : α → L2.Term α') : (φ.subst σ).IsSigma00 := by
   induction h <;> simp [*]
 
-/-- Simultaneous bound number-variable substitution preserves `IsSigma00`. -/
+/-- Simultaneous bound number-variable substitution preserves {name}`IsSigma00`. -/
 theorem IsSigma00.substBoundN {m n s : ℕ} {φ : BoundedFormula L2 α β m s} (h : φ.IsSigma00)
     (σ : Fin m → L2.Term (α ⊕ Fin n)) : (φ.substBoundN σ).IsSigma00 := by
   induction h generalizing n <;> simp [*]
 
-/-- Substituting a term for `Fin.last n` preserves `IsSigma00`. -/
+/-- Substituting a term for {lean}`Fin.last n` preserves {name}`IsSigma00`. -/
 theorem IsSigma00.substLast {n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s} (h : φ.IsSigma00)
     (t : L2.Term (α ⊕ Fin n)) : (φ.substLast t).IsSigma00 := by
   rw [substLast_def]; exact h.substBoundN _
 
-/-- Substituting a shifted term for `Fin.last n` preserves `IsSigma00`. -/
+/-- Substituting a shifted term for {lean}`Fin.last n` preserves {name}`IsSigma00`. -/
 theorem IsSigma00.substLastShift {n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s}
     (h : φ.IsSigma00) (t : L2.Term (α ⊕ Fin (n + 1))) : (φ.substLastShift t).IsSigma00 := by
   rw [substLastShift_def]; exact h.substBoundN _
 
-/-- Weakening bound number variables preserves `IsSigma00`. -/
+/-- Weakening bound number variables preserves {name}`IsSigma00`. -/
 theorem IsSigma00.liftN {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00) :
     φ.liftN.IsSigma00 := by
   rw [liftN_def]; exact h.substBoundN _
 
-/-- Bound set-variable renaming preserves `IsSigma00`. -/
+/-- Bound set-variable renaming preserves {name}`IsSigma00`. -/
 theorem IsSigma00.renameS {n s s' : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00)
     (τ : Fin s → Fin s') : (φ.renameS τ).IsSigma00 := by
   induction h generalizing s' with | mem t X => cases X <;> simp | _ => simp [*]
 
-/-- Weakening bound set variables preserves `IsSigma00`. -/
+/-- Weakening bound set variables preserves {name}`IsSigma00`. -/
 theorem IsSigma00.liftS {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00) :
     φ.liftS.IsSigma00 := by
   rw [liftS_def]; exact h.renameS Fin.castSucc
@@ -244,7 +257,7 @@ private theorem isSigma00_allN_imp_lt_iff {n s : ℕ}
       fin_cases j <;> simp [h0, ht]
     exact ⟨t, χ, by rw [hts, L2.ltFormula_def, L2.ltRel], hχ⟩
 
-/-- Decidability of `IsSigma00` (requiring no `DecidableEq` instances). -/
+/-- Decidability of {name}`IsSigma00` (requiring no {name}`DecidableEq` instances). -/
 instance decidableIsSigma00 : {n s : ℕ} → (φ : BoundedFormula L2 α β n s) → Decidable φ.IsSigma00
   | _, _, .falsum => isTrue .falsum
   | _, _, .equal _ _ => isTrue (.equal _ _)
@@ -287,9 +300,10 @@ open TauCeti.SecondOrderArithmetic
 
 variable {α : Type u'} {β : Type v'} {α' : Type u''} {β' : Type v''}
 
-/-- Alternating quantifier levels `Σ⁰ₖ` (`true`) and `Π⁰ₖ` (`false`) over a `Σ⁰₀` matrix,
-closed under inclusion of the dual class at the previous level (`Π⁰ₖ ⊆ Σ⁰ₖ₊₁`, `Σ⁰ₖ ⊆ Π⁰ₖ₊₁`)
-and under matching unbounded number quantifiers (`∃ⁿ` for `Σ`, `∀ⁿ` for `Π`). -/
+/-- Alternating quantifier levels $`\Sigma^0_k` ({name}`true`) and $`\Pi^0_k` ({name}`false`) over a
+$`\Sigma^0_0` matrix, closed under inclusion of the dual class at the previous level
+($`\Pi^0_k \subseteq \Sigma^0_{k+1}`, $`\Sigma^0_k \subseteq \Pi^0_{k+1}`) and under matching
+unbounded number quantifiers ($`\exists^n` for $`\Sigma`, $`\forall^n` for $`\Pi`). -/
 inductive IsArithLevel :
     Bool → ℕ → {n s : ℕ} → BoundedFormula L2 α β n s → Prop
   | sigma00 {b : Bool} {n s : ℕ} {φ : BoundedFormula L2 α β n s} :
@@ -301,11 +315,11 @@ inductive IsArithLevel :
   | allN {k n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s} :
       IsArithLevel false (k + 1) φ → IsArithLevel false (k + 1) φ.allN
 
-/-- `Σ⁰ₖ` formulas of `L₂`. -/
+/-- $`\Sigma^0_k` formulas of $`L_2`. -/
 abbrev IsSigma0 (k : ℕ) {n s : ℕ} (φ : BoundedFormula L2 α β n s) : Prop :=
   φ.IsArithLevel true k
 
-/-- `Π⁰ₖ` formulas of `L₂`. -/
+/-- $`\Pi^0_k` formulas of $`L_2`. -/
 abbrev IsPi0 (k : ℕ) {n s : ℕ} (φ : BoundedFormula L2 α β n s) : Prop :=
   φ.IsArithLevel false k
 
@@ -314,7 +328,7 @@ abbrev IsPi0 (k : ℕ) {n s : ℕ} (φ : BoundedFormula L2 α β n s) : Prop :=
     φ.IsArithLevel b 0 ↔ φ.IsSigma00 :=
   ⟨fun h => by cases h with | sigma00 h => exact h, IsArithLevel.sigma00⟩
 
-/-- Same-polarity weakening: `IsArithLevel b k → IsArithLevel b (k + 1)`. -/
+/-- Same-polarity weakening: {lean}`IsArithLevel b k φ → IsArithLevel b (k + 1) φ`. -/
 theorem IsArithLevel.lift_same {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) : φ.IsArithLevel b (k + 1) := by
   induction h with
@@ -323,14 +337,14 @@ theorem IsArithLevel.lift_same {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 
   | exN _ ih => exact .exN ih
   | allN _ ih => exact .allN ih
 
-/-- A `Σ⁰₀` formula belongs to every level `IsArithLevel b k`. -/
+/-- A $`\Sigma^0_0` formula belongs to every level {lean}`IsArithLevel b k`. -/
 theorem IsArithLevel.of_isSigma00 {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsSigma00) : φ.IsArithLevel b k := by
   induction k with
   | zero => exact .sigma00 h
   | succ _ ih => exact ih.lift_same
 
-/-- Monotonicity of `IsArithLevel` in the quantifier level `k` (preserving polarity). -/
+/-- Monotonicity of {name}`IsArithLevel` in the quantifier level {lean}`k` (preserving polarity). -/
 theorem IsArithLevel.of_le {b : Bool} {k k' n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) (hk : k ≤ k') : φ.IsArithLevel b k' := by
   induction hk with
@@ -346,7 +360,7 @@ theorem IsArithLevel.of_lt {b b' : Bool} {k k' n s : ℕ} {φ : BoundedFormula L
   · exact (IsArithLevel.lift (by simpa using h)).of_le hk
   · exact h.of_le hk.le
 
-/-- Every formula in `IsArithLevel b k` is arithmetical (`IsSetQF`). -/
+/-- Every formula in {lean}`IsArithLevel b k` is arithmetical ({name}`IsSetQF`). -/
 theorem IsArithLevel.isSetQF {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) : φ.IsArithmetical := by
   induction h with
@@ -363,7 +377,7 @@ theorem IsArithLevel.isSetQF {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α
     (φ : BoundedFormula L2 α β n (s + 1)) : ¬ (∃ˢ φ).IsArithLevel b k :=
   fun h => not_isSetQF_exS φ h.isSetQF
 
-/-- Free-variable relabelling preserves `IsArithLevel`. -/
+/-- Free-variable relabelling preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.relabel {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) (f : α → α') (g : β → β') :
     (φ.relabel f g).IsArithLevel b k := by
@@ -373,7 +387,7 @@ theorem IsArithLevel.relabel {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α
   | exN _ ih => simpa using .exN ih
   | allN _ ih => simpa using .allN ih
 
-/-- Free number-variable substitution preserves `IsArithLevel`. -/
+/-- Free number-variable substitution preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.subst {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) (σ : α → L2.Term α') : (φ.subst σ).IsArithLevel b k := by
   induction h with
@@ -382,7 +396,7 @@ theorem IsArithLevel.subst {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α �
   | exN _ ih => simpa using .exN ih
   | allN _ ih => simpa using .allN ih
 
-/-- Simultaneous bound number-variable substitution preserves `IsArithLevel`. -/
+/-- Simultaneous bound number-variable substitution preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.substBoundN {b : Bool} {k m n s : ℕ} {φ : BoundedFormula L2 α β m s}
     (h : φ.IsArithLevel b k) (σ : Fin m → L2.Term (α ⊕ Fin n)) :
     (φ.substBoundN σ).IsArithLevel b k := by
@@ -392,24 +406,24 @@ theorem IsArithLevel.substBoundN {b : Bool} {k m n s : ℕ} {φ : BoundedFormula
   | exN _ ih => simpa using .exN (ih (Term.liftSubst σ))
   | allN _ ih => simpa using .allN (ih (Term.liftSubst σ))
 
-/-- Substituting a term for `Fin.last n` preserves `IsArithLevel`. -/
+/-- Substituting a term for {lean}`Fin.last n` preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.substLast {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s}
     (h : φ.IsArithLevel b k) (t : L2.Term (α ⊕ Fin n)) :
     (φ.substLast t).IsArithLevel b k := by
   rw [substLast_def]; exact h.substBoundN _
 
-/-- Substituting a shifted term for `Fin.last n` preserves `IsArithLevel`. -/
+/-- Substituting a shifted term for {lean}`Fin.last n` preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.substLastShift {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s}
     (h : φ.IsArithLevel b k) (t : L2.Term (α ⊕ Fin (n + 1))) :
     (φ.substLastShift t).IsArithLevel b k := by
   rw [substLastShift_def]; exact h.substBoundN _
 
-/-- Weakening bound number variables preserves `IsArithLevel`. -/
+/-- Weakening bound number variables preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.liftN {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) : φ.liftN.IsArithLevel b k := by
   rw [liftN_def]; exact h.substBoundN _
 
-/-- Bound set-variable renaming preserves `IsArithLevel`. -/
+/-- Bound set-variable renaming preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.renameS {b : Bool} {k n s s' : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) (τ : Fin s → Fin s') : (φ.renameS τ).IsArithLevel b k := by
   induction h generalizing s' with
@@ -418,19 +432,19 @@ theorem IsArithLevel.renameS {b : Bool} {k n s s' : ℕ} {φ : BoundedFormula L2
   | exN _ ih => simpa using .exN (ih τ)
   | allN _ ih => simpa using .allN (ih τ)
 
-/-- Weakening bound set variables preserves `IsArithLevel`. -/
+/-- Weakening bound set variables preserves {name}`IsArithLevel`. -/
 theorem IsArithLevel.liftS {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) : φ.liftS.IsArithLevel b k := by
   rw [liftS_def]; exact h.renameS Fin.castSucc
 
-/-- Existential number closure preserves `IsSigma0 (k + 1)`. -/
+/-- Existential number closure preserves {lean}`IsSigma0 (k + 1)`. -/
 theorem IsArithLevel.exsN {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsSigma0 (k + 1)) : φ.exsN.IsSigma0 (k + 1) := by
   induction n with
   | zero => simpa using h
   | succ _ ih => simpa using ih (.exN h)
 
-/-- Universal number closure preserves `IsPi0 (k + 1)`. -/
+/-- Universal number closure preserves {lean}`IsPi0 (k + 1)`. -/
 theorem IsArithLevel.allsN {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsPi0 (k + 1)) : φ.allsN.IsPi0 (k + 1) := by
   induction n with
@@ -455,7 +469,7 @@ private theorem isArithLevel_of_exN_aux {b : Bool} {k n s : ℕ}
   | exN h' _ => intro φ hχ; rw [exN_injective hχ] at h'; exact h'
   | allN _ _ => intro φ hχ; rw [exN_def, not_def] at hχ; cases hχ
 
-/-- If `∃ⁿ φ` is in `IsArithLevel b k`, then `φ` is in `Σ⁰ₖ`. -/
+/-- If {lean}`∃ⁿ φ` is in {lean}`IsArithLevel b k`, then {lean}`φ` is in $`\Sigma^0_k`. -/
 theorem isArithLevel_of_exN {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s}
     (h : (∃ⁿ φ).IsArithLevel b k) : φ.IsArithLevel true k :=
   isArithLevel_of_exN_aux h rfl
@@ -472,12 +486,13 @@ private theorem isArithLevel_of_allN_aux {b : Bool} {k n s : ℕ}
   | exN _ _ => intro φ hχ; rw [exN_def, not_def] at hχ; cases hχ
   | allN h' _ => intro φ hχ; rw [allN.injEq] at hχ; rw [hχ] at h'; exact h'
 
-/-- If `∀ⁿ φ` is in `IsArithLevel b k`, then `φ` is in `Π⁰ₖ`. -/
+/-- If {lean}`∀ⁿ φ` is in {lean}`IsArithLevel b k`, then {lean}`φ` is in $`\Pi^0_k`. -/
 theorem isArithLevel_of_allN {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s}
     (h : (∀ⁿ φ).IsArithLevel b k) : φ.IsArithLevel false k :=
   isArithLevel_of_allN_aux h rfl
 
-/-- A `Σ⁰_{k+1}` formula that is not of the form `∃ⁿ ψ` is already `Π⁰ₖ`. -/
+/-- A $`\Sigma^0_{k+1}` formula that is not of the form {forward_lean}`∃ⁿ ψ` is already $`\Pi^0_k`.
+-/
 theorem isArithLevel_false_of_not_exN {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel true (k + 1)) (hne : ∀ ψ, φ ≠ ∃ⁿ ψ) :
     φ.IsArithLevel false k := by
@@ -485,7 +500,8 @@ theorem isArithLevel_false_of_not_exN {k n s : ℕ} {φ : BoundedFormula L2 α �
   | lift h' => exact h'
   | exN _ => exact absurd rfl (hne _)
 
-/-- A `Π⁰_{k+1}` formula that is not of the form `∀ⁿ ψ` is already `Σ⁰ₖ`. -/
+/-- A $`\Pi^0_{k+1}` formula that is not of the form {forward_lean}`∀ⁿ ψ` is already $`\Sigma^0_k`.
+-/
 theorem isArithLevel_true_of_not_allN {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel false (k + 1)) (hne : ∀ ψ, φ ≠ ∀ⁿ ψ) :
     φ.IsArithLevel true k := by
@@ -501,8 +517,9 @@ open TauCeti.SecondOrderArithmetic
 
 variable {α : Type u'} {β : Type v'}
 
-/-- Push a single outer negation past unbounded `∃ⁿ` and `∀ⁿ` quantifiers while preserving `Σ⁰₀`
-subformulas (including bounded quantifiers `L2.allLtN` and `L2.exLtN`). -/
+/-- Push a single outer negation past unbounded $`\exists^n` and $`\forall^n` quantifiers while
+preserving $`\Sigma^0_0` subformulas (including bounded quantifiers {name}`L2.allLtN` and
+{name}`L2.exLtN`). -/
 def pushNot {n s : ℕ} : BoundedFormula L2 α β n s → BoundedFormula L2 α β n s
   | φ@(.imp (.allN (.imp ψ .falsum)) .falsum) =>
     if φ.IsSigma00 then ∼φ else ∀ⁿ (pushNot ψ)
@@ -510,39 +527,45 @@ def pushNot {n s : ℕ} : BoundedFormula L2 α β n s → BoundedFormula L2 α �
     if φ.IsSigma00 then ∼φ else ∃ⁿ (pushNot ψ)
   | φ => ∼φ
 
-/-- On a `Σ⁰₀` formula, `pushNot` simply prepends syntactic negation. -/
+/-- On a $`\Sigma^0_0` formula, {name}`pushNot` simply prepends syntactic negation. -/
 @[simp] theorem pushNot_of_isSigma00 {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00) :
     φ.pushNot = ∼φ := by
   unfold pushNot
   split <;> simp [h]
 
-/-- On a bounded universal quantifier over a `Σ⁰₀` body, `pushNot` prepends negation. -/
+/-- On a bounded universal quantifier over a $`\Sigma^0_0` body, {name}`pushNot` prepends negation.
+-/
 theorem pushNot_allLtN {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
     {φ : BoundedFormula L2 α β (n + 1) s} (h : φ.IsSigma00) :
     (L2.allLtN t φ).pushNot = ∼(L2.allLtN t φ) :=
   pushNot_of_isSigma00 (.allLtN t h)
 
-/-- On a bounded existential quantifier over a `Σ⁰₀` body, `pushNot` prepends negation. -/
+/-- On a bounded existential quantifier over a $`\Sigma^0_0` body, {name}`pushNot` prepends
+negation. -/
 theorem pushNot_exLtN {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
     {φ : BoundedFormula L2 α β (n + 1) s} (h : φ.IsSigma00) :
     (L2.exLtN t φ).pushNot = ∼(L2.exLtN t φ) :=
   pushNot_of_isSigma00 (h.exLtN t)
 
-/-- On a non-`Σ⁰₀` existential number quantifier, `pushNot` dualizes it to `∀ⁿ` and recurses. -/
+/-- On a non-$`\Sigma^0_0` existential number quantifier, {name}`pushNot` dualizes it to
+$`\forall^n` and recurses. -/
 @[simp] theorem pushNot_exN_of_not_isSigma00 {n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s}
     (h : ¬ (∃ⁿ φ).IsSigma00) :
     (∃ⁿ φ).pushNot = ∀ⁿ φ.pushNot := by
   conv_lhs => rw [exN_eq_imp_allN]; unfold pushNot
   simp [← exN_eq_imp_allN, h]
 
-/-- On a non-`Σ⁰₀` universal number quantifier, `pushNot` dualizes it to `∃ⁿ` and recurses. -/
+/-- On a non-$`\Sigma^0_0` universal number quantifier, {name}`pushNot` dualizes it to $`\exists^n`
+and recurses. -/
 @[simp] theorem pushNot_allN_of_not_isSigma00 {n s : ℕ} {φ : BoundedFormula L2 α β (n + 1) s}
     (h : ¬ (∀ⁿ φ).IsSigma00) :
     (∀ⁿ φ).pushNot = ∃ⁿ φ.pushNot := by
   conv_lhs => unfold pushNot
   simp [h]
 
-/-- On a formula that is neither `∃ⁿ` nor `∀ⁿ`, `pushNot` simply prepends syntactic negation. -/
+/-- On a formula that is neither $`\exists^n` nor $`\forall^n`, {name}`pushNot` simply prepends
+syntactic negation.
+-/
 theorem pushNot_of_ne_quant {n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (hne1 : ∀ ψ, φ ≠ ∃ⁿ ψ) (hne2 : ∀ ψ, φ ≠ ∀ⁿ ψ) : φ.pushNot = ∼φ := by
   unfold pushNot
@@ -576,7 +599,7 @@ private theorem pushNotInduction {P : ∀ {n s : ℕ}, BoundedFormula L2 α β n
         exact other hsig hex hall
 termination_by sizeOf φ
 
-/-- `pushNot φ` is semantically equivalent to `∼φ` in every `L2`-model. -/
+/-- {lean}`pushNot φ` is semantically equivalent to $`\sim\varphi` in every {name}`L2`-model. -/
 @[simp] theorem realize_pushNot {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     {n s : ℕ} (φ : BoundedFormula L2 α β n s) {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M} :
@@ -587,13 +610,14 @@ termination_by sizeOf φ
   | allN hsig ih => simp [hsig, ih]
   | other _ hex hall => simp [pushNot_of_ne_quant hex hall]
 
-/-- `pushNot` preserves `IsSigma00`. -/
+/-- {name}`pushNot` preserves {name}`IsSigma00`. -/
 theorem IsSigma00.pushNot {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00) :
     φ.pushNot.IsSigma00 := by
   rw [pushNot_of_isSigma00 h]
   exact h.not
 
-/-- Syntactic duality: `pushNot` sends `IsArithLevel b k` to `IsArithLevel (!b) k`. -/
+/-- Syntactic duality: {name}`pushNot` sends {lean}`IsArithLevel b k` to
+{lean}`IsArithLevel (!b) k`. -/
 theorem IsArithLevel.pushNot {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsArithLevel b k) : φ.pushNot.IsArithLevel (!b) k := by
   induction h with
@@ -612,7 +636,7 @@ theorem IsArithLevel.pushNot {b : Bool} {k n s : ℕ} {φ : BoundedFormula L2 α
     · rw [pushNot_allN_of_not_isSigma00 h0]
       exact .exN ih
 
-/-- `pushNot` preserves `IsSetQF`. -/
+/-- {name}`pushNot` preserves {name}`IsSetQF`. -/
 theorem IsSetQF.pushNot {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSetQF) :
     φ.pushNot.IsSetQF := by
   induction φ using pushNotInduction with

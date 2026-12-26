@@ -36,7 +36,8 @@ Nagata.
 
 ## Main definitions and results
 
-* {forward}`TauCeti.Ring.IsUniversallyJapanese` applied to $`R`: the ring $`R` is universally Japanese.
+* {forward}`TauCeti.Ring.IsUniversallyJapanese` applied to $`R`: the ring $`R` is universally
+  Japanese.
 * {forward}`TauCeti.Ring.IsUniversallyJapanese.isJapanese`: a domain of finite type over a
   universally Japanese ring, in any universe, is Japanese.
 * {forward}`TauCeti.Ring.IsUniversallyJapanese.of_finiteType`: an algebra of finite type over a

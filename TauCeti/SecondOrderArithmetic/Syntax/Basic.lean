@@ -7,38 +7,54 @@ module
 
 public import TauCeti.ModelTheory.Term.Substitution
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monadic second-order syntax over first-order languages
 
-This file defines monadic second-order bounded formulas over an arbitrary first-order language `L`,
-reusing Mathlib's `FirstOrder.Language.Term` for number terms and extending `L` with atomic
-membership `t ∈ X` and universal set quantification `∀ˢ φ` alongside equality, `⊥`, implication,
-and universal number quantification `∀ⁿ φ`.
+This file defines monadic second-order bounded formulas over an arbitrary first-order language $`L`,
+reusing Mathlib's {name}`FirstOrder.Language.Term` for number terms and extending $`L` with atomic
+membership $`t \in X` and universal set quantification
+{forward_lean (ns := TauCeti.SecondOrder)}`∀ˢ φ` alongside equality, $`\bot`, implication, and
+universal number quantification {forward_lean (ns := TauCeti.SecondOrder)}`∀ⁿ φ`.
 
 ## Main definitions
 
-* `TauCeti.SecondOrder.BoundedFormula`: monadic second-order bounded formulas with free number
-  variables in `α`, free set variables in `β`, `n` bound number variables, and `s` bound set
-  variables.
-* `TauCeti.SecondOrder.Formula`, `TauCeti.SecondOrder.BareFormula`, and
-  `TauCeti.SecondOrder.Sentence`: parameter-only, parameter-free, and closed formula
+* {forward}`TauCeti.SecondOrder.BoundedFormula`: monadic second-order bounded formulas with free
+  number variables in $`\alpha`, free set variables in $`\beta`, $`n` bound number variables, and
+  $`s` bound set variables.
+* {forward}`TauCeti.SecondOrder.Formula`, {forward}`TauCeti.SecondOrder.BareFormula`, and
+  {forward}`TauCeti.SecondOrder.Sentence`: parameter-only, parameter-free, and closed formula
   specializations.
-* `TauCeti.SecondOrder.Theory`: sets of second-order sentences.
-* `TauCeti.SecondOrder.BoundedFormula.relabel`, `subst`, `substBoundN`, `substLast`,
-  `substLastShift`, `liftN`, `renameS`, `liftS`, `allsN`, `allsS`, `alls`, `exsN`, `exsS`, and
-  `exs`: variable-management combinators and quantifier closures.
-* `TauCeti.SecondOrder.BoundedFormula.IsSetQF`: language-polymorphic predicate for formulas
+* {forward}`TauCeti.SecondOrder.Theory`: sets of second-order sentences.
+* {forward}`TauCeti.SecondOrder.BoundedFormula.relabel`, {tactic}`subst`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`substBoundN`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`substLast`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`substLastShift`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`liftN`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`renameS`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`liftS`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`allsN`,
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.allsS)}`allsS`,
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.alls)}`alls`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`exsN`,
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.exsS)}`exsS`, and
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.exs)}`exs`: variable-management combinators
+  and quantifier closures.
+* {forward}`TauCeti.SecondOrder.BoundedFormula.IsSetQF`: language-polymorphic predicate for formulas
   containing no set quantifiers (allowing free and bound set variables).
-* `FirstOrder.Language.BoundedFormula.toSecondOrder` and `FirstOrder.Language.Theory.toSecondOrder`:
-  canonical embeddings of first-order syntax into second-order syntax.
-* `FirstOrder.Language.LHom.onSecondOrderBoundedFormula` and
-  `FirstOrder.Language.LHom.onSecondOrderTheory`: functorial actions of first-order language
-  homomorphisms on second-order formulas and theories.
+* {forward}`FirstOrder.Language.BoundedFormula.toSecondOrder` and
+  {forward}`FirstOrder.Language.Theory.toSecondOrder`: canonical embeddings of first-order syntax
+  into second-order syntax.
+* {forward}`FirstOrder.Language.LHom.onSecondOrderBoundedFormula` and
+  {forward}`FirstOrder.Language.LHom.onSecondOrderTheory`: functorial actions of first-order
+  language homomorphisms on second-order formulas and theories.
 
 ## References
 
-* S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Perspectives in Logic,
+* S. G. Simpson, _Subsystems of Second Order Arithmetic_, 2nd ed., Perspectives in Logic,
   Cambridge University Press, 2009, §I.2.1.
 -/
 
@@ -51,39 +67,42 @@ namespace TauCeti.SecondOrder
 open FirstOrder.Language
 open scoped FirstOrder
 
-/-- Monadic second-order bounded formulas over a first-order language `L`, with free number
-variables in `α`, free set variables in `β`, `n` bound number variables (`Fin n`), and `s` bound
-set variables (`Fin s`), paralleling `FirstOrder.Language.BoundedFormula`. Quantifier constructors
-append the newly bound variable at `Fin.last`. -/
+/-- Monadic second-order bounded formulas over a first-order language {lean}`L`, with free number
+variables in {lean}`α`, free set variables in {lean}`β`, $`n` bound number variables
+({forward_lean}`Fin n`), and $`s` bound set variables ({forward_lean}`Fin s`), paralleling
+{name}`FirstOrder.Language.BoundedFormula`. Quantifier constructors append the newly bound variable
+at {name}`Fin.last`. -/
 inductive BoundedFormula (L : FirstOrder.Language.{u, v}) (α : Type u') (β : Type v') :
     ℕ → ℕ → Type max u v u' v'
-  /-- Falsity `⊥`. -/
+  /-- Falsity $`\bot`. -/
   | falsum {n s : ℕ} : BoundedFormula L α β n s
-  /-- Equality `t₁ =' t₂` between two number terms. -/
+  /-- Equality $`t_1 =' t_2` between two number terms. -/
   | equal {n s : ℕ} (t₁ t₂ : L.Term (α ⊕ Fin n)) : BoundedFormula L α β n s
-  /-- Atomic relation `R ts`. -/
+  /-- Atomic relation $`R(\mathit{ts})`. -/
   | rel {n s l : ℕ} (R : L.Relations l) (ts : Fin l → L.Term (α ⊕ Fin n)) :
       BoundedFormula L α β n s
-  /-- Membership `t ∈ X` of a number term in a free (`.inl`) or bound (`.inr`) set variable. -/
+  /-- Membership $`t \in X` of a number term in a free ({name}`Sum.inl`) or bound ({name}`Sum.inr`)
+  set variable. -/
   | mem {n s : ℕ} (t : L.Term (α ⊕ Fin n)) (X : β ⊕ Fin s) : BoundedFormula L α β n s
-  /-- Material implication `φ ⟹ ψ`. -/
+  /-- Material implication {lean}`φ ⟹ ψ`. -/
   | imp {n s : ℕ} (φ ψ : BoundedFormula L α β n s) : BoundedFormula L α β n s
-  /-- Universal quantification `∀ⁿ φ` over first-order number elements. -/
+  /-- Universal quantification {lean}`∀ⁿ φ` over first-order number elements. -/
   | allN {n s : ℕ} (φ : BoundedFormula L α β (n + 1) s) : BoundedFormula L α β n s
-  /-- Universal quantification `∀ˢ φ` over second-order set elements. -/
+  /-- Universal quantification {lean}`∀ˢ φ` over second-order set elements. -/
   | allS {n s : ℕ} (φ : BoundedFormula L α β n (s + 1)) : BoundedFormula L α β n s
 
-/-- `Formula L α β` has free variables in `α` and `β` and no bound variables in scope. -/
+/-- {lean}`Formula L α β` has free variables in {lean}`α` and {lean}`β` and no bound variables in
+scope. -/
 abbrev Formula (L : FirstOrder.Language.{u, v}) (α : Type u') (β : Type v') :
     Type max u v u' v' :=
   BoundedFormula L α β 0 0
 
-/-- Bare de Bruijn bounded formulas with no free variables, `n` bound number variables, and `s`
-bound set variables. -/
+/-- Bare de Bruijn bounded formulas with no free variables, {lean}`n` bound number variables, and
+{lean}`s` bound set variables. -/
 abbrev BareFormula (L : FirstOrder.Language.{u, v}) (n s : ℕ) : Type max u v :=
   BoundedFormula L Empty Empty n s
 
-/-- Closed second-order sentences over `L`. -/
+/-- Closed second-order sentences over {lean}`L`. -/
 abbrev Sentence (L : FirstOrder.Language.{u, v}) : Type max u v :=
   Formula L Empty Empty
 
@@ -91,19 +110,19 @@ abbrev Sentence (L : FirstOrder.Language.{u, v}) : Type max u v :=
 abbrev Theory (L : FirstOrder.Language.{u, v}) : Type max u v :=
   Set (Sentence L)
 
-/-- Negation `∼φ` as `φ ⟹ ⊥`. -/
+/-- Negation $`\sim\varphi` as {lean}`φ ⟹ ⊥`. -/
 @[expose, match_pattern]
 protected def BoundedFormula.not {L : FirstOrder.Language.{u, v}} {α : Type u'} {β : Type v'}
     {n s : ℕ} (φ : BoundedFormula L α β n s) : BoundedFormula L α β n s :=
   .imp φ .falsum
 
-/-- Existential number quantifier `∃ⁿ φ` as `∼∀ⁿ ∼φ`. -/
+/-- Existential number quantifier {lean}`∃ⁿ φ` as {lean}`∼(∀ⁿ (∼φ))`. -/
 @[expose, match_pattern]
 protected def BoundedFormula.exN {L : FirstOrder.Language.{u, v}} {α : Type u'} {β : Type v'}
     {n s : ℕ} (φ : BoundedFormula L α β (n + 1) s) : BoundedFormula L α β n s :=
   φ.not.allN.not
 
-/-- Existential set quantifier `∃ˢ φ` as `∼∀ˢ ∼φ`. -/
+/-- Existential set quantifier {lean}`∃ˢ φ` as {lean}`∼(∀ˢ (∼φ))`. -/
 @[expose, match_pattern]
 protected def BoundedFormula.exS {L : FirstOrder.Language.{u, v}} {α : Type u'} {β : Type v'}
     {n s : ℕ} (φ : BoundedFormula L α β n (s + 1)) : BoundedFormula L α β n s :=
@@ -129,7 +148,7 @@ instance {L : FirstOrder.Language.{u, v}} {α : Type u'} {β : Type v'} {n s : �
     Max (BoundedFormula L α β n s) :=
   ⟨fun φ ψ => φ.not.imp ψ⟩
 
-/-- Biconditional `φ ⇔ ψ`. -/
+/-- Biconditional $`\varphi \Leftrightarrow \psi`. -/
 protected def BoundedFormula.iff {L : FirstOrder.Language.{u, v}} {α : Type u'} {β : Type v'}
     {n s : ℕ} (φ ψ : BoundedFormula L α β n s) : BoundedFormula L α β n s :=
   φ.imp ψ ⊓ ψ.imp φ
@@ -156,28 +175,29 @@ namespace BoundedFormula
 variable {L : FirstOrder.Language.{u, v}} {α : Type u'} {β : Type v'}
   {α' : Type u''} {β' : Type v''}
 
-/-- Membership `t ∈ X` for a bound set variable `X : Fin s`. -/
+/-- Membership $`t \in X` for a bound set variable {lean}`X : Fin s`. -/
 def bdMem {n s : ℕ} (t : L.Term (α ⊕ Fin n)) (X : Fin s) : BoundedFormula L α β n s :=
   .mem t (.inr X)
 
-/-- `⊥` on second-order bounded formulas is `BoundedFormula.falsum`. -/
+/-- $`\bot` on second-order bounded formulas is {name}`BoundedFormula.falsum`. -/
 theorem bot_def {n s : ℕ} : (⊥ : BoundedFormula L α β n s) = .falsum :=
   (rfl)
 
-/-- `∼φ` is `φ ⟹ ⊥`. -/
+/-- $`\sim\varphi` is {lean}`φ ⟹ ⊥`. -/
 theorem not_def {n s : ℕ} (φ : BoundedFormula L α β n s) : ∼φ = φ.imp ⊥ :=
   (rfl)
 
-/-- `∃ⁿ φ` is `∼∀ⁿ ∼φ`. -/
+/-- {lean}`∃ⁿ φ` is {lean}`∼(∀ⁿ (∼φ))`. -/
 theorem exN_def {n s : ℕ} (φ : BoundedFormula L α β (n + 1) s) : ∃ⁿ φ = ∼(∀ⁿ (∼φ)) :=
   (rfl)
 
-/-- `∃ⁿ φ` expanded directly to constructors `.imp (.allN (.imp φ .falsum)) .falsum`. -/
+/-- {lean}`∃ⁿ φ` expanded directly to constructors
+{lean}`(.imp (.allN (.imp φ .falsum)) .falsum : BoundedFormula L α β n s)`. -/
 theorem exN_eq_imp_allN {n s : ℕ} (φ : BoundedFormula L α β (n + 1) s) :
     (∃ⁿ φ) = .imp (.allN (.imp φ .falsum)) .falsum :=
   (rfl)
 
-/-- Existential number quantification `BoundedFormula.exN` is injective. -/
+/-- Existential number quantification {name}`BoundedFormula.exN` is injective. -/
 theorem exN_injective {n s : ℕ} :
     Function.Injective (BoundedFormula.exN :
       BoundedFormula L α β (n + 1) s → BoundedFormula L α β n s) := by
@@ -185,44 +205,46 @@ theorem exN_injective {n s : ℕ} :
   simp only [exN_def, not_def, imp.injEq, allN.injEq, and_true] at h
   exact h
 
-/-- `φ` is strictly smaller than `∃ⁿ φ` under `sizeOf`. -/
+/-- {lean}`φ` is strictly smaller than {lean}`∃ⁿ φ` under {name}`sizeOf`. -/
 theorem sizeOf_lt_sizeOf_exN {n s : ℕ} (φ : BoundedFormula L α β (n + 1) s) :
     sizeOf φ < sizeOf (∃ⁿ φ) := by
   simp [exN_eq_imp_allN]
   omega
 
-/-- `φ` is strictly smaller than `∀ⁿ φ` under `sizeOf`. -/
+/-- {lean}`φ` is strictly smaller than {lean}`∀ⁿ φ` under {name}`sizeOf`. -/
 theorem sizeOf_lt_sizeOf_allN {n s : ℕ} (φ : BoundedFormula L α β (n + 1) s) :
     sizeOf φ < sizeOf (∀ⁿ φ) := by
   simp
   omega
 
-/-- `∃ˢ φ` is `∼∀ˢ ∼φ`. -/
+/-- {lean}`∃ˢ φ` is {lean}`∼(∀ˢ (∼φ))`. -/
 theorem exS_def {n s : ℕ} (φ : BoundedFormula L α β n (s + 1)) : ∃ˢ φ = ∼(∀ˢ (∼φ)) :=
   (rfl)
 
-/-- `⊤` on second-order bounded formulas is `∼⊥`. -/
+/-- {lean}`(⊤ : BoundedFormula L α β n s)` on second-order bounded formulas is
+{lean}`(∼⊥ : BoundedFormula L α β n s)`. -/
 theorem top_def {n s : ℕ} : (⊤ : BoundedFormula L α β n s) = (∼(⊥ : BoundedFormula L α β n s)) :=
   (rfl)
 
-/-- `φ ⊓ ψ` is `∼(φ ⟹ ∼ψ)`. -/
+/-- $`\varphi \sqcap \psi` is {lean}`∼(φ ⟹ ∼ψ)`. -/
 theorem inf_def {n s : ℕ} (φ ψ : BoundedFormula L α β n s) : φ ⊓ ψ = ∼(φ.imp (∼ψ)) :=
   (rfl)
 
-/-- `φ ⊔ ψ` is `∼φ ⟹ ψ`. -/
+/-- $`\varphi \sqcup \psi` is {lean}`∼φ ⟹ ψ`. -/
 theorem sup_def {n s : ℕ} (φ ψ : BoundedFormula L α β n s) : φ ⊔ ψ = (∼φ).imp ψ :=
   (rfl)
 
-/-- `φ ⇔ ψ` is `(φ ⟹ ψ) ⊓ (ψ ⟹ φ)`. -/
+/-- $`\varphi \Leftrightarrow \psi` is {lean}`(φ ⟹ ψ) ⊓ (ψ ⟹ φ)`. -/
 theorem iff_def {n s : ℕ} (φ ψ : BoundedFormula L α β n s) : φ ⇔ ψ = (φ.imp ψ) ⊓ (ψ.imp φ) :=
   (rfl)
 
-/-- `bdMem t X` is `.mem t (.inr X)`. -/
+/-- {lean}`bdMem t X` is {lean}`(.mem t (.inr X) : BoundedFormula L α β n s)`. -/
 theorem bdMem_def {n s : ℕ} (t : L.Term (α ⊕ Fin n)) (X : Fin s) :
     (bdMem t X : BoundedFormula L α β n s) = .mem t (.inr X) :=
   (rfl)
 
-/-- Relabel free number variables along `f : α → α'` and free set variables along `g : β → β'`. -/
+/-- Relabel free number variables along $`f : \alpha \to \alpha'` and free set variables along
+$`g : \beta \to \beta'`. -/
 def relabel (f : α → α') (g : β → β') :
     {n s : ℕ} → BoundedFormula L α β n s → BoundedFormula L α' β' n s
   | _, _, .falsum => .falsum
@@ -300,8 +322,8 @@ variable (f : α → α') (g : β → β')
   | allN _ ih => simp [ih]
   | allS _ ih => simp [ih]
 
-/-- Relabelling first by `f, g` and then by `f', g'` agrees with relabelling by the composites
-`f' ∘ f` and `g' ∘ g`. -/
+/-- Relabelling first by $`f, g` and then by $`f', g'` agrees with relabelling by the composites
+$`f' \circ f` and $`g' \circ g`. -/
 theorem relabel_comp {α'' : Type*} {β'' : Type*} (f' : α' → α'') (g' : β' → β'')
     {n s : ℕ} (φ : BoundedFormula L α β n s) :
     (φ.relabel f g).relabel f' g' = φ.relabel (f' ∘ f) (g' ∘ g) := by
@@ -316,8 +338,8 @@ theorem relabel_comp {α'' : Type*} {β'' : Type*} (f' : α' → α'') (g' : β'
 
 end RelabelSimp
 
-/-- Substitute free number variables along `σ : α → L.Term α'`, leaving bound variables and free
-set variables unchanged. -/
+/-- Substitute free number variables along {lean}`σ : α → L.Term α'`, leaving bound variables and
+free set variables unchanged. -/
 def subst (σ : α → L.Term α') :
     {n s : ℕ} → BoundedFormula L α β n s → BoundedFormula L α' β n s
   | _, _, .falsum => .falsum
@@ -407,7 +429,8 @@ variable (σ : α → L.Term α')
 
 end SubstSimp
 
-/-- Simultaneous substitution on bound number variables via `FirstOrder.Language.Term.subst`. -/
+/-- Simultaneous substitution on bound number variables via {name}`FirstOrder.Language.Term.subst`.
+-/
 def substBoundN {m n s : ℕ} (σ : Fin m → L.Term (α ⊕ Fin n)) :
     BoundedFormula L α β m s → BoundedFormula L α β n s
   | .falsum => .falsum
@@ -503,19 +526,19 @@ section SubstBoundNSimp
 
 end SubstBoundNSimp
 
-/-- Substitute `t` for the most recently bound number variable (`Fin.last n`). -/
+/-- Substitute {lean}`t` for the most recently bound number variable ({lean}`Fin.last n`). -/
 def substLast {n s : ℕ} (t : L.Term (α ⊕ Fin n)) (φ : BoundedFormula L α β (n + 1) s) :
     BoundedFormula L α β n s :=
   φ.substBoundN (Fin.snoc (fun i => &i) t)
 
-/-- Replace the last bound number variable `Fin.last n` of `φ` with `t`, a term over the same
-`n + 1` bound variables, keeping the other bound variables in place. -/
+/-- Replace the last bound number variable {lean}`Fin.last n` of {lean}`φ` with {lean}`t`, a term
+over the same $`n + 1` bound variables, keeping the other bound variables in place. -/
 def substLastShift {n s : ℕ} (t : L.Term (α ⊕ Fin (n + 1)))
     (φ : BoundedFormula L α β (n + 1) s) : BoundedFormula L α β (n + 1) s :=
   φ.substBoundN (Fin.snoc (fun i => &(i.castSucc)) t)
 
-/-- Weaken a formula by appending an unused final bound number variable (`Fin.last n`) while
-preserving all existing bound variable indices (`Fin.castSucc`). -/
+/-- Weaken a formula by appending an unused final bound number variable ({lean}`Fin.last n`) while
+preserving all existing bound variable indices ({name}`Fin.castSucc`). -/
 def liftN {n s : ℕ} (φ : BoundedFormula L α β n s) : BoundedFormula L α β (n + 1) s :=
   φ.substBoundN (fun i => &(i.castSucc))
 
@@ -622,8 +645,8 @@ section RenameSSimp
       simpa [Fin.init_def] using Fin.snoc_init_self (id : Fin (s + 1) → Fin (s + 1))
     rw [hsnoc, ih]
 
-/-- Renaming bound set variables first by `τ` and then by `τ'` agrees with renaming by the
-composite `τ' ∘ τ`. -/
+/-- Renaming bound set variables first by {lean}`τ` and then by {lean}`τ'` agrees with renaming by
+the composite $`\tau' \circ \tau`. -/
 theorem renameS_comp {n s s' s'' : ℕ} (τ : Fin s → Fin s') (τ' : Fin s' → Fin s'')
     (φ : BoundedFormula L α β n s) :
     (φ.renameS τ).renameS τ' = φ.renameS (τ' ∘ τ) := by
@@ -641,8 +664,8 @@ theorem renameS_comp {n s s' s'' : ℕ} (τ : Fin s → Fin s') (τ' : Fin s' �
 
 end RenameSSimp
 
-/-- Weaken a formula by appending an unused final bound set variable (`Fin.last s`) while
-preserving all existing bound variable indices (`Fin.castSucc`). -/
+/-- Weaken a formula by appending an unused final bound set variable ({lean}`Fin.last s`) while
+preserving all existing bound variable indices ({name}`Fin.castSucc`). -/
 def liftS {n s : ℕ} (φ : BoundedFormula L α β n s) : BoundedFormula L α β n (s + 1) :=
   φ.renameS Fin.castSucc
 
@@ -650,12 +673,12 @@ theorem liftS_def {n s : ℕ} (φ : BoundedFormula L α β n s) :
     φ.liftS = φ.renameS Fin.castSucc :=
   (rfl)
 
-/-- Universally close all `n` bound number variables. -/
+/-- Universally close all {lean}`n` bound number variables. -/
 def allsN : {n s : ℕ} → BoundedFormula L α β n s → BoundedFormula L α β 0 s
   | 0, _, φ => φ
   | _ + 1, _, φ => allsN (.allN φ)
 
-/-- Universally close all `s` bound set variables. -/
+/-- Universally close all {lean}`s` bound set variables. -/
 def allsS : {n s : ℕ} → BoundedFormula L α β n s → BoundedFormula L α β n 0
   | _, 0, φ => φ
   | _, _ + 1, φ => allsS (.allS φ)
@@ -664,12 +687,12 @@ def allsS : {n s : ℕ} → BoundedFormula L α β n s → BoundedFormula L α �
 def alls {n s : ℕ} (φ : BoundedFormula L α β n s) : Formula L α β :=
   allsS (allsN φ)
 
-/-- Existentially close all `n` bound number variables. -/
+/-- Existentially close all {lean}`n` bound number variables. -/
 def exsN : {n s : ℕ} → BoundedFormula L α β n s → BoundedFormula L α β 0 s
   | 0, _, φ => φ
   | _ + 1, _, φ => exsN (∃ⁿ φ)
 
-/-- Existentially close all `s` bound set variables. -/
+/-- Existentially close all {lean}`s` bound set variables. -/
 def exsS : {n s : ℕ} → BoundedFormula L α β n s → BoundedFormula L α β n 0
   | _, 0, φ => φ
   | _, _ + 1, φ => exsS (∃ˢ φ)
@@ -710,7 +733,7 @@ theorem exs_def {n s : ℕ} (φ : BoundedFormula L α β n s) :
 
 section SetQF
 
-/-- Second-order quantifier-free formulas over `L` (no set quantifiers; free and bound set
+/-- Second-order quantifier-free formulas over {lean}`L` (no set quantifiers; free and bound set
 variables allowed). -/
 inductive IsSetQF : {n s : ℕ} → BoundedFormula L α β n s → Prop
   | falsum {n s : ℕ} : IsSetQF (.falsum : BoundedFormula L α β n s)
@@ -778,61 +801,61 @@ theorem IsSetQF.iff {n s : ℕ} {φ ψ : BoundedFormula L α β n s}
 theorem IsSetQF.exN {n s : ℕ} {φ : BoundedFormula L α β (n + 1) s}
     (h : φ.IsSetQF) : (∃ⁿ φ).IsSetQF := isSetQF_exN_iff.mpr h
 
-/-- Universal number closure preserves `IsSetQF`. -/
+/-- Universal number closure preserves {name}`IsSetQF`. -/
 theorem IsSetQF.allsN {n s : ℕ} {φ : BoundedFormula L α β n s} (h : φ.IsSetQF) :
     φ.allsN.IsSetQF := by
   induction n with
   | zero => simpa using h
   | succ _ ih => simpa using ih h.allN
 
-/-- Existential number closure preserves `IsSetQF`. -/
+/-- Existential number closure preserves {name}`IsSetQF`. -/
 theorem IsSetQF.exsN {n s : ℕ} {φ : BoundedFormula L α β n s} (h : φ.IsSetQF) :
     φ.exsN.IsSetQF := by
   induction n with
   | zero => simpa using h
   | succ _ ih => simpa using ih h.exN
 
-/-- Free-variable relabelling preserves `IsSetQF`. -/
+/-- Free-variable relabelling preserves {name}`IsSetQF`. -/
 theorem IsSetQF.relabel {n s : ℕ} {φ : BoundedFormula L α β n s} (h : φ.IsSetQF)
     (f : α → α') (g : β → β') : (φ.relabel f g).IsSetQF := by
   induction h <;> simp [*]
 
-/-- Free number-variable substitution preserves `IsSetQF`. -/
+/-- Free number-variable substitution preserves {name}`IsSetQF`. -/
 theorem IsSetQF.subst {n s : ℕ} {φ : BoundedFormula L α β n s} (h : φ.IsSetQF)
     (σ : α → L.Term α') : (φ.subst σ).IsSetQF := by
   induction h <;> simp [*]
 
-/-- Simultaneous bound number-variable substitution preserves `IsSetQF`. -/
+/-- Simultaneous bound number-variable substitution preserves {name}`IsSetQF`. -/
 theorem IsSetQF.substBoundN {m n s : ℕ} {φ : BoundedFormula L α β m s} (h : φ.IsSetQF)
     (σ : Fin m → L.Term (α ⊕ Fin n)) : (φ.substBoundN σ).IsSetQF := by
   induction h generalizing n <;> simp [*]
 
-/-- Substituting a term for `Fin.last n` preserves `IsSetQF`. -/
+/-- Substituting a term for {lean}`Fin.last n` preserves {name}`IsSetQF`. -/
 theorem IsSetQF.substLast {n s : ℕ} {φ : BoundedFormula L α β (n + 1) s} (h : φ.IsSetQF)
     (t : L.Term (α ⊕ Fin n)) : (φ.substLast t).IsSetQF := by
   rw [substLast_def]; exact h.substBoundN _
 
-/-- Substituting a shifted term for `Fin.last n` preserves `IsSetQF`. -/
+/-- Substituting a shifted term for {lean}`Fin.last n` preserves {name}`IsSetQF`. -/
 theorem IsSetQF.substLastShift {n s : ℕ} {φ : BoundedFormula L α β (n + 1) s} (h : φ.IsSetQF)
     (t : L.Term (α ⊕ Fin (n + 1))) : (φ.substLastShift t).IsSetQF := by
   rw [substLastShift_def]; exact h.substBoundN _
 
-/-- Weakening bound number variables preserves `IsSetQF`. -/
+/-- Weakening bound number variables preserves {name}`IsSetQF`. -/
 theorem IsSetQF.liftN {n s : ℕ} {φ : BoundedFormula L α β n s} (h : φ.IsSetQF) :
     φ.liftN.IsSetQF := by
   rw [liftN_def]; exact h.substBoundN _
 
-/-- Bound set-variable renaming preserves `IsSetQF`. -/
+/-- Bound set-variable renaming preserves {name}`IsSetQF`. -/
 theorem IsSetQF.renameS {n s s' : ℕ} {φ : BoundedFormula L α β n s} (h : φ.IsSetQF)
     (τ : Fin s → Fin s') : (φ.renameS τ).IsSetQF := by
   induction h generalizing s' with | mem t X => cases X <;> simp | _ => simp [*]
 
-/-- Weakening bound set variables preserves `IsSetQF`. -/
+/-- Weakening bound set variables preserves {name}`IsSetQF`. -/
 theorem IsSetQF.liftS {n s : ℕ} {φ : BoundedFormula L α β n s} (h : φ.IsSetQF) :
     φ.liftS.IsSetQF := by
   rw [liftS_def]; exact h.renameS Fin.castSucc
 
-/-- Decidability of `IsSetQF`. -/
+/-- Decidability of {name}`IsSetQF`. -/
 instance decidableIsSetQF :
     {n s : ℕ} → (φ : BoundedFormula L α β n s) → Decidable φ.IsSetQF
   | _, _, .falsum => isTrue .falsum
@@ -859,8 +882,8 @@ open scoped TauCeti.SecondOrder
 
 namespace BoundedFormula
 
-/-- Embed a first-order bounded formula into monadic second-order bounded formulas with `s` bound
-set variables and free set variables in `β`. -/
+/-- Embed a first-order bounded formula into monadic second-order bounded formulas with {lean}`s`
+bound set variables and free set variables in {lean}`β`. -/
 def toSecondOrder {L : Language.{u, v}} {α : Type u'} {β : Type v'} {s : ℕ} :
     {n : ℕ} → L.BoundedFormula α n → TauCeti.SecondOrder.BoundedFormula L α β n s
   | _, .falsum => .falsum
@@ -924,7 +947,7 @@ variable {L : Language.{u, v}} {α : Type u'} {β : Type v'} {s : ℕ}
   | zero => rfl
   | succ n ih => simp [BoundedFormula.exs, ih]
 
-/-- `toSecondOrder` is injective on first-order bounded formulas. -/
+/-- {name}`toSecondOrder` is injective on first-order bounded formulas. -/
 theorem toSecondOrder_injective {n : ℕ} :
     Function.Injective (toSecondOrder (L := L) (α := α) (β := β) (s := s) (n := n)) := by
   intro φ ψ h
@@ -960,12 +983,13 @@ theorem toSecondOrder_injective {n : ℕ} :
       rw [ih h]
     | _ => simp at h
 
-/-- Cancellation law for `BoundedFormula.toSecondOrder`. -/
+/-- Cancellation law for {name}`BoundedFormula.toSecondOrder`. -/
 @[simp] theorem toSecondOrder_inj {n : ℕ} {φ ψ : L.BoundedFormula α n} :
     φ.toSecondOrder (β := β) (s := s) = ψ.toSecondOrder (β := β) (s := s) ↔ φ = ψ :=
   toSecondOrder_injective.eq_iff
 
-/-- Every embedded first-order bounded formula is second-order quantifier-free (`IsSetQF`). -/
+/-- Every embedded first-order bounded formula is second-order quantifier-free
+({name (full := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`IsSetQF`). -/
 @[simp] theorem isSetQF_toSecondOrder {n : ℕ} (φ : L.BoundedFormula α n) :
     (φ.toSecondOrder (β := β) (s := s)).IsSetQF := by
   induction φ <;> simp [*]
@@ -976,16 +1000,16 @@ end BoundedFormula
 
 namespace Theory
 
-/-- Embed a first-order theory into monadic second-order theories over `L`. -/
+/-- Embed a first-order theory into monadic second-order theories over {lean}`L`. -/
 def toSecondOrder {L : Language.{u, v}} (T : L.Theory) : TauCeti.SecondOrder.Theory L :=
   (fun φ : L.Sentence => φ.toSecondOrder) '' T
 
-/-- `Theory.toSecondOrder` is injective on first-order theories. -/
+/-- {name}`Theory.toSecondOrder` is injective on first-order theories. -/
 theorem toSecondOrder_injective {L : Language.{u, v}} :
     Function.Injective (toSecondOrder (L := L)) :=
   Set.image_injective.mpr BoundedFormula.toSecondOrder_injective
 
-/-- Cancellation law for `Theory.toSecondOrder`. -/
+/-- Cancellation law for {name}`Theory.toSecondOrder`. -/
 @[simp] theorem toSecondOrder_inj {L : Language.{u, v}} {T₁ T₂ : L.Theory} :
     T₁.toSecondOrder = T₂.toSecondOrder ↔ T₁ = T₂ :=
   toSecondOrder_injective.eq_iff
@@ -1213,7 +1237,8 @@ variable (g : L →ᴸ L') {α β : Type*}
     g.onSecondOrderBoundedFormula φ.exs = (g.onSecondOrderBoundedFormula φ).exs := by
   simp [TauCeti.SecondOrder.BoundedFormula.exs_def]
 
-/-- First-order language homomorphisms preserve `IsSetQF`. -/
+/-- First-order language homomorphisms preserve
+{name (full := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`IsSetQF`. -/
 theorem isSetQF_onSecondOrderBoundedFormula {n s : ℕ}
     {φ : TauCeti.SecondOrder.BoundedFormula L α β n s} (h : φ.IsSetQF) :
     (g.onSecondOrderBoundedFormula φ).IsSetQF := by

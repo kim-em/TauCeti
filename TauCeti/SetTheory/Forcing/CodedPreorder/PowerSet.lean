@@ -6,55 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Forcing.CodedPreorder.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power Set in the generic extension
 
-Let `P` be a preorder of forcing conditions coded in a transitive model `M` of ZF, and `G` a filter
-of conditions generic over `M`. This file proves that the extension `M[G]`, the valuations at `G`
-of the ground names (`TauCeti.Forcing.CodedPreorder.groundNames`), satisfies the Power Set Axiom
-(`TauCeti.Forcing.CodedPreorder.realize_powerSet_extension`), and constructs for each ground name
-`τ` a ground name whose valuation is the power set of `τ[G]` computed in `M[G]`
-(`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_powerset`).
+Let $`P` be a preorder of forcing conditions coded in a transitive model $`M` of ZF, and $`G` a
+filter of conditions generic over $`M`. This file proves that the extension $`M[G]`, the valuations
+at $`G` of the ground names ({name}`TauCeti.Forcing.CodedPreorder.groundNames`), satisfies the Power
+Set Axiom ({forward}`TauCeti.Forcing.CodedPreorder.realize_powerSet_extension`), and constructs for
+each ground name $`\tau` a ground name whose valuation is the power set of $`\tau[G]` computed in
+$`M[G]` ({forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_powerset`).
 
-Every subset of `τ[G]` in `M[G]` is the valuation of a ground name drawn from a set of candidate
-names in the ground. For a code `x` of `τ`, let `b` be the separation name of `x` by the true
-predicate: the pairs `⟨π, p⟩` with `⟨π, q⟩ ∈ x` and `p ≤ q`. If a subset of `τ[G]` is the
-valuation of a ground name `μ`, it is also the valuation of the separation name of `x` by forcing
-`π ∈ μ`, which lies in `M` by the definability of forcing and is contained in `b`. The candidate
-names are therefore the elements of `M ∩ 𝒫(b)`, a set of `M` by Power Set in `M`, and the
-*power code* `TauCeti.Forcing.CodedPreorder.powerCode x`, the product of `M ∩ 𝒫(b)` with the set of
-conditions, codes a ground name whose valuation at a nonempty `G` consists of the valuations of
-these candidates. That valuation contains every subset of `τ[G]` in `M[G]`; it can contain other
-sets, since a candidate `σ ⊆ b` need not have valuation inside `τ[G]`. Separating it by the formula
-`σ ⊆ τ` gives a ground name whose valuation is exactly the power set of `τ[G]` in `M[G]`.
+Every subset of $`\tau[G]` in $`M[G]` is the valuation of a ground name drawn from a set of
+candidate names in the ground. For a code $`x` of $`\tau`, let $`b` be the separation name of $`x`
+by the true predicate: the pairs $`\langle\pi, p\rangle` with $`\langle\pi, q\rangle \in x` and
+$`p \le q`. If a subset of $`\tau[G]` is the valuation of a ground name $`\mu`, it is also the
+valuation of the separation name of $`x` by forcing $`\pi \in \mu`, which lies in $`M` by the
+definability of forcing and is contained in $`b`. The candidate names are therefore the elements of
+$`M \cap \mathcal{P}(b)`, a set of $`M` by Power Set in $`M`, and the _power code_
+{forward_lean}`TauCeti.Forcing.CodedPreorder.powerCode x`, the product of $`M \cap \mathcal{P}(b)`
+with the set of conditions, codes a ground name whose valuation at a nonempty $`G` consists of the
+valuations of these candidates. That valuation contains every subset of $`\tau[G]` in $`M[G]`; it
+can contain other sets, since a candidate $`\sigma \subseteq b` need not have valuation inside
+$`\tau[G]`. Separating it by the formula $`\sigma \subseteq \tau` gives a ground name whose
+valuation is exactly the power set of $`\tau[G]` in $`M[G]`.
 
 ## Main declarations
 
-* `TauCeti.Forcing.CodedPreorder.powerCode`: the power code of a set `x`.
-* `TauCeti.Forcing.CodedPreorder.pair_mem_powerCode`,
-  `TauCeti.Forcing.CodedPreorder.isNameCode_powerCode`,
-  `TauCeti.Forcing.CodedPreorder.powerCode_mem`,
-  `TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_powerCode`: its elements, that it is a name
-  code, that it belongs to a transitive model of ZF containing `x`, and its valuations.
-* `TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_powerCode_of_subset`: every subset of
-  `τ[G]` in the extension belongs to the valuation of the power name.
-* `TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_powerset`: the power set of
-  `τ[G]` in the extension is the valuation of a ground name, the same for every generic `G`.
-* `TauCeti.Forcing.CodedPreorder.realize_powerSet_extension`: the generic extension satisfies the
-  Power Set Axiom.
+* {forward}`TauCeti.Forcing.CodedPreorder.powerCode`: the power code of a set $`x`.
+* {forward}`TauCeti.Forcing.CodedPreorder.pair_mem_powerCode`,
+  {forward}`TauCeti.Forcing.CodedPreorder.isNameCode_powerCode`,
+  {forward}`TauCeti.Forcing.CodedPreorder.powerCode_mem`,
+  {forward}`TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_powerCode`: its elements, that it is
+  a name code, that it belongs to a transitive model of ZF containing $`x`, and its valuations.
+* {forward}`TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_powerCode_of_subset`: every subset
+  of $`\tau[G]` in the extension belongs to the valuation of the power name.
+* {forward}`TauCeti.Forcing.CodedPreorder.exists_mem_groundNames_mk_val_eq_powerset`: the power set
+  of $`\tau[G]` in the extension is the valuation of a ground name, the same for every generic $`G`.
+* {forward}`TauCeti.Forcing.CodedPreorder.realize_powerSet_extension`: the generic extension
+  satisfies the Power Set Axiom.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII, §4 (the name `S × {1}`, for `S` the set of names in `M` contained in
-  `dom(σ) × P`, witnessing Power Set in `M[G]`, each subset of `σ[G]` being the valuation of such a
-  name by the definability of forcing). The candidate names used here are contained in the
-  separation name of `σ` by the true predicate instead of in `dom(σ) × P`, and every condition is
-  used in place of the weakest condition `1`.
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14, the Power Set
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980), Chapter
+  VII, §4 (the name $`S \times \{1\}`, for $`S` the set of names in $`M` contained in
+  $`\operatorname{dom}(\sigma) \times P`, witnessing Power Set in $`M[G]`, each subset of
+  $`\sigma[G]` being the valuation of such a name by the definability of forcing). The candidate
+  names used here are contained in the separation name of $`\sigma` by the true predicate instead of
+  in $`\operatorname{dom}(\sigma) \times P`, and every condition is used in place of the weakest
+  condition $`1`.
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14, the Power Set
   part of the proof of the Generic Model Theorem (Theorem 14.5).
-* Asaf Karagila, *Forcing and Symmetric Extensions*, version of 24 August 2026, Theorem 2.22, the
+* Asaf Karagila, _Forcing and Symmetric Extensions_, version of 24 August 2026, Theorem 2.22, the
   Power Set part of its proof.
 -/
 
@@ -71,21 +77,24 @@ variable {M : ZFSet.{u}} {P : CodedPreorder M} {x : ZFSet.{u}}
 /-! ### The power name -/
 
 variable (P) in
-/-- The *power code* of a set `x`: the set of pairs `⟨σ, p⟩` of an element `σ` of `M` contained in
-the separation name of `x` by the true predicate, and a condition `p`. When `x` codes a ground name
-`τ`, the valuation of the name it codes contains every subset of `τ[G]` in the generic extension
-(`TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_powerCode_of_subset`). -/
+/-- The _power code_ of a set {lean}`x`: the set of pairs $`\langle\sigma, p\rangle` of an element
+$`\sigma` of {lean}`M` contained in the separation name of {lean}`x` by the true predicate, and a
+condition $`p`. When {lean}`x` codes a ground name $`\tau`, the valuation of the name it codes
+contains every subset of $`\tau[G]` in the generic extension
+({forward}`TauCeti.Forcing.CodedPreorder.mem_mk_val_decodeName_powerCode_of_subset`). -/
 noncomputable def powerCode (x : ZFSet.{u}) : ZFSet.{u} :=
   prod (M ∩ powerset (P.sepCode x fun _ _ ↦ True)) P.carrier
 
-/-- The elements of the power code of `x` are the pairs `⟨σ, p⟩` of an element `σ` of `M`
-contained in the separation name of `x` by the true predicate, and a condition `p`. -/
+/-- The elements of the power code of {lean}`x` are the pairs $`\langle\sigma, p\rangle` of an
+element $`\sigma` of {lean}`M` contained in the separation name of {lean}`x` by the true predicate,
+and a condition $`p`. -/
 theorem mem_powerCode {w : ZFSet.{u}} : w ∈ P.powerCode x ↔
     ∃ σ ∈ M, σ ⊆ P.sepCode x (fun _ _ ↦ True) ∧ ∃ p : P.Cond, w = pair σ p.val := by
   simp only [powerCode, mem_prod, mem_inter, mem_powerset, Cond.exists_mem_carrier_iff, and_assoc]
 
-/-- A pair `⟨σ, p⟩` with `p` a condition belongs to the power code of `x` exactly when `σ` is an
-element of `M` contained in the separation name of `x` by the true predicate. -/
+/-- A pair $`\langle\sigma, p\rangle` with {lean}`p` a condition belongs to the power code of
+{lean}`x` exactly when {lean}`σ` is an element of {lean}`M` contained in the separation name of
+{lean}`x` by the true predicate. -/
 @[simp]
 theorem pair_mem_powerCode {σ : ZFSet.{u}} {p : P.Cond} :
     pair σ p.val ∈ P.powerCode x ↔ σ ∈ M ∧ σ ⊆ P.sepCode x fun _ _ ↦ True := by
@@ -97,9 +106,10 @@ theorem isNameCode_powerCode (hx : P.IsNameCode x) : P.IsNameCode (P.powerCode x
   obtain ⟨σ, -, hσ, p, rfl⟩ := mem_powerCode.1 hw
   exact ⟨σ, p.val, p.mem_carrier, rfl, (isNameCode_sepCode hx).mono hσ⟩
 
-/-- **Valuations of the power name.** At a nonempty set `G` of conditions, a set belongs to the
-valuation of the name coded by the power code of `x` exactly when it is the valuation of the name
-coded by an element `σ` of `M` contained in the separation name of `x` by the true predicate. -/
+/-- *Valuations of the power name.* At a nonempty set {lean}`G` of conditions, a set belongs to the
+valuation of the name coded by the power code of {lean}`x` exactly when it is the valuation of the
+name coded by an element $`\sigma` of {lean}`M` contained in the separation name of {lean}`x` by the
+true predicate. -/
 theorem mem_mk_val_decodeName_powerCode {G : Set P.Cond} (hG : G.Nonempty) {z : ZFSet.{u}} :
     z ∈ ZFSet.mk ((P.decodeName (P.powerCode x)).val G) ↔
       ∃ σ ∈ M, σ ⊆ P.sepCode x (fun _ _ ↦ True) ∧ z = ZFSet.mk ((P.decodeName σ).val G) := by
@@ -111,8 +121,8 @@ theorem mem_mk_val_decodeName_powerCode {G : Set P.Cond} (hG : G.Nonempty) {z : 
     obtain ⟨q, hq⟩ := hG
     exact ⟨σ, q, hq, ⟨hσM, hσ⟩, rfl⟩
 
-/-- **The power code in a transitive model of ZF.** The power code of an element of a transitive
-model `M` of ZF is an element of `M`. -/
+/-- *The power code in a transitive model of ZF.* The power code of an element of a transitive
+model {lean}`M` of ZF is an element of {lean}`M`. -/
 theorem powerCode_mem (hM : M.IsTransitive) [M ⊨ Theory.zf] (hxM : x ∈ M) :
     P.powerCode x ∈ M := by
   refine hM.prod_mem (hM.inter_powerset_mem (sepCode_mem hM hxM ?_)) P.carrier.prop
@@ -126,7 +136,8 @@ variable (hM : M.IsTransitive) [M ⊨ Theory.zf] {G : PFilter P.Cond}
   (hG : G.IsGeneric P.codedDenseSets)
 include hM hG
 
-/-- The formula `x ∈ a` of set theory, for the distinguished variable `x` and the parameter `a`. -/
+/-- The formula $`x \in a` of set theory, for the distinguished variable $`x` and the parameter
+$`a`. -/
 private abbrev memFormula : Language.set.Formula (Fin 1 ⊕ Fin 1) :=
   mem.formula₂ (Term.var (Sum.inr 0)) (Term.var (Sum.inl 0))
 
@@ -135,7 +146,8 @@ private theorem realize_memFormula {S : Language.set.Substructure ZFSet.{u}} (v 
     (z : S) : memFormula.Realize (Sum.elim v ![z]) ↔ (z : ZFSet.{u}) ∈ (v 0 : ZFSet.{u}) := by
   simp [memFormula]
 
-/-- The formula `x ⊆ a` of set theory, for the distinguished variable `x` and the parameter `a`. -/
+/-- The formula $`x \subseteq a` of set theory, for the distinguished variable $`x` and the
+parameter $`a`. -/
 private abbrev subsetFormula : Language.set.Formula (Fin 1 ⊕ Fin 1) :=
   ∀' (mem.boundedFormula₂ &0 (Term.var (Sum.inl (Sum.inr 0))) ⟹
     mem.boundedFormula₂ &0 (Term.var (Sum.inl (Sum.inl 0))))
@@ -146,10 +158,10 @@ private theorem realize_subsetFormula {S : Language.set.Substructure ZFSet.{u}} 
       ∀ w : S, (w : ZFSet.{u}) ∈ (z : ZFSet.{u}) → (w : ZFSet.{u}) ∈ (v 0 : ZFSet.{u}) := by
   simp [subsetFormula, Formula.Realize, Matrix.empty_eq (default : Fin 0 → S)]
 
-/-- **Subsets of a ground name are captured by the power name.** Let `M` be a transitive model of
-ZF, `P` a preorder coded in `M`, and `G` a filter generic over `M`. For a name code `x ∈ M`, every
-element of the extension `M[G]` contained in the valuation of the name coded by `x` belongs to the
-valuation of the name coded by the power code of `x`. -/
+/-- *Subsets of a ground name are captured by the power name.* Let {lean}`M` be a transitive model
+of ZF, {lean}`P` a preorder coded in {lean}`M`, and {lean}`G` a filter generic over {lean}`M`. For a
+name code $`x \in M`, every element of the extension $`M[G]` contained in the valuation of the name
+coded by {lean}`x` belongs to the valuation of the name coded by the power code of {lean}`x`. -/
 theorem mem_mk_val_decodeName_powerCode_of_subset (hxM : x ∈ M) (hx : P.IsNameCode x)
     {z : ZFSet.{u}} (hz : z ∈ PName.extension P.groundNames G)
     (hzx : z ⊆ ZFSet.mk ((P.decodeName x).val G)) :
@@ -171,10 +183,10 @@ theorem mem_mk_val_decodeName_powerCode_of_subset (hxM : x ∈ M) (hx : P.IsName
       fun ⟨_, _, hw⟩ ↦ hw⟩
 
 omit hG in
-/-- **The power-set name.** Let `M` be a transitive model of ZF and `P` a preorder coded in `M`.
-For every ground name `τ` there is a ground name whose valuation at each filter `G` generic over
-`M` is the power set of `τ[G]` computed in the extension `M[G]`: the subsets of `τ[G]` that are
-elements of `M[G]`. -/
+/-- *The power-set name.* Let {lean}`M` be a transitive model of ZF and {lean}`P` a preorder coded
+in {lean}`M`. For every ground name {lean}`τ` there is a ground name whose valuation at each filter
+$`G` generic over {lean}`M` is the power set of $`\tau[G]` computed in the extension $`M[G]`: the
+subsets of $`\tau[G]` that are elements of $`M[G]`. -/
 theorem exists_mem_groundNames_mk_val_eq_powerset {τ : PName.{u + 1, u} P.Cond}
     (hτ : τ ∈ P.groundNames) :
     ∃ ρ ∈ P.groundNames, ∀ G : PFilter P.Cond, G.IsGeneric P.codedDenseSets →
@@ -195,9 +207,10 @@ theorem exists_mem_groundNames_mk_val_eq_powerset {τ : PName.{u + 1, u} P.Cond}
     exact ⟨mem_mk_val_decodeName_powerCode_of_subset hM hG hxM hx hz hsub, hz,
       fun w hw ↦ hsub hw⟩
 
-/-- **The generic extension satisfies Power Set.** Let `M` be a transitive model of ZF, `P` a
-preorder coded in `M`, and `G` a filter generic over `M`. The extension `M[G]`, the valuations at
-`G` of the ground names, satisfies the Power Set Axiom. -/
+/-- *The generic extension satisfies Power Set.* Let {lean}`M` be a transitive model of ZF,
+{lean}`P` a preorder coded in {lean}`M`, and {lean}`G` a filter generic over {lean}`M`. The
+extension $`M[G]`, the valuations at {lean}`G` of the ground names, satisfies the Power Set Axiom.
+-/
 theorem realize_powerSet_extension : PName.extension P.groundNames G ⊨ set.powerSet := by
   rw [set.realize_powerSet]
   rintro ⟨_, hy⟩

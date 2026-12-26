@@ -11,34 +11,39 @@ public import Mathlib.Order.RelIso.Set
 public import Mathlib.Data.Set.Finite.Lemmas
 public import TauCeti.Order.RelCovBy
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tree orders and trees of finite sequences
 
-A **tree order** is a partial order with a least element in which every principal down-set
-`{y | y ≤ x}` is a finite chain. This file shows that tree orders and trees of finite sequences in
-the sense of descriptive set theory (`Descriptive.tree`) present the same orders: the prefix order
-of a nonempty tree of finite sequences is a tree order, and a tree order is isomorphic to the
-prefix order of the tree of its paths from the least element.
+A *tree order* is a partial order with a least element in which every principal down-set
+$`\{y \mid y \le x\}` is a finite chain. This file shows that tree orders and trees of finite
+sequences in the sense of descriptive set theory ({name}`Descriptive.tree`) present the same orders:
+the prefix order of a nonempty tree of finite sequences is a tree order, and a tree order is
+isomorphic to the prefix order of the tree of its paths from the least element.
 
 ## Main definitions
 
-* `TauCeti.IsTreeOrder r`: `r` is a partial order with a least element whose principal down-sets
-  are finite chains.
+* {forward_lean}`TauCeti.IsTreeOrder r`: $`r` is a partial order with a least element whose
+  principal down-sets are finite chains.
 
 ## Main results
 
-* `TauCeti.IsTreeOrder.of_relIso`: being a tree order is transported along relation isomorphisms.
-* `TauCeti.IsTreeOrder.ncard_lt_ncard_of_rel_of_not_rel`, `TauCeti.IsTreeOrder.wellFounded`: a
-  strict predecessor has strictly fewer predecessors, so the strict order of a tree order is
-  well-founded.
-* `TauCeti.isTreeOrder_of_injective`: the order pulled back from `ℕ` along an injection is a tree
-  order.
-* `TauCeti.IsTreeOrder.exists_relCovBy`, `TauCeti.IsTreeOrder.rel_of_relCovBy`: every element
-  with a strict predecessor covers its *parent*, the largest of its strict predecessors.
-* `TauCeti.IsTreeOrder.eq_of_relCovBy`: every element covers at most one element.
-* `TauCeti.isTreeOrder_isPrefix`, `TauCeti.IsTreeOrder.exists_relIso_tree`: tree orders are the
-  prefix orders of nonempty trees of finite sequences, up to isomorphism.
+* {forward}`TauCeti.IsTreeOrder.of_relIso`: being a tree order is transported along relation
+  isomorphisms.
+* {forward}`TauCeti.IsTreeOrder.ncard_lt_ncard_of_rel_of_not_rel`,
+  {forward}`TauCeti.IsTreeOrder.wellFounded`: a strict predecessor has strictly fewer predecessors,
+  so the strict order of a tree order is well-founded.
+* {forward}`TauCeti.isTreeOrder_of_injective`: the order pulled back from $`\mathbb{N}` along an
+  injection is a tree order.
+* {forward}`TauCeti.IsTreeOrder.exists_relCovBy`, {forward}`TauCeti.IsTreeOrder.rel_of_relCovBy`:
+  every element with a strict predecessor covers its _parent_, the largest of its strict
+  predecessors.
+* {forward}`TauCeti.IsTreeOrder.eq_of_relCovBy`: every element covers at most one element.
+* {forward}`TauCeti.isTreeOrder_isPrefix`, {forward}`TauCeti.IsTreeOrder.exists_relIso_tree`: tree
+  orders are the prefix orders of nonempty trees of finite sequences, up to isomorphism.
 -/
 
 public section
@@ -49,8 +54,8 @@ namespace TauCeti
 
 variable {V W : Type*}
 
-/-- A binary relation `r` is a **tree order** when it is a partial order with a least element in
-which every principal down-set `{y | r y x}` is finite and linearly ordered by `r`. -/
+/-- A binary relation {lean}`r` is a *tree order* when it is a partial order with a least element in
+which every principal down-set $`\{y \mid r(y, x)\}` is finite and linearly ordered by {lean}`r`. -/
 structure IsTreeOrder (r : V → V → Prop) : Prop where
   /-- A tree order is a partial order. -/
   isPartialOrder : IsPartialOrder V r
@@ -79,7 +84,8 @@ theorem IsTreeOrder.of_relIso {r : V → V → Prop} {s : W → W → Prop} (e :
   · rw [hdown]
     exact (h.isChain_setOf _).image e
 
-/-- In a tree order a strict predecessor `x` of `y` has strictly fewer predecessors than `y`. -/
+/-- In a tree order a strict predecessor {lean}`x` of {lean}`y` has strictly fewer predecessors than
+{lean}`y`. -/
 theorem IsTreeOrder.ncard_lt_ncard_of_rel_of_not_rel {r : V → V → Prop} (h : IsTreeOrder r)
     {x y : V} (hxy : r x y) (hyx : ¬ r y x) : {w | r w x}.ncard < {w | r w y}.ncard := by
   have := h.isPartialOrder
@@ -93,8 +99,8 @@ theorem IsTreeOrder.wellFounded {r : V → V → Prop} (h : IsTreeOrder r) :
   Subrelation.wf (fun {_ _} hxy => h.ncard_lt_ncard_of_rel_of_not_rel hxy.1 hxy.2)
     (measure fun x => {y | r y x}.ncard).wf
 
-/-- The order pulled back from `ℕ` along an injection, from a nonempty type, is a tree order: a
-well-order of type at most `ω`. -/
+/-- The order pulled back from $`\mathbb{N}` along an injection, from a nonempty type, is a tree
+order: a well-order of type at most $`\omega`. -/
 theorem isTreeOrder_of_injective [Nonempty V] {f : V → ℕ} (hf : Function.Injective f) :
     IsTreeOrder fun x y => f x ≤ f y := by
   refine ⟨?_, ?_, fun x => ?_, fun x => ?_⟩
@@ -110,7 +116,8 @@ namespace IsTreeOrder
 variable {r : V → V → Prop} (h : IsTreeOrder r)
 include h
 
-/-- If `p` is covered by `y` in a tree order, every strict predecessor of `y` lies below `p`. -/
+/-- If {lean}`p` is covered by {lean}`y` in a tree order, every strict predecessor of {lean}`y` lies
+below {lean}`p`. -/
 theorem rel_of_relCovBy {p y z : V} (hpy : RelCovBy r p y) (hz : r z y) (hzy : z ≠ y) :
     r z p := by
   have := h.isPartialOrder
@@ -119,8 +126,8 @@ theorem rel_of_relCovBy {p y z : V} (hpy : RelCovBy r p y) (hz : r z y) (hzy : z
   refine ((h.isChain_setOf y).total hz hpy.1.1).elim hzp fun hpz => ?_
   exact hpy.2 z ⟨⟨hpz, hzp⟩, hz, fun hyz => hzy (antisymm_of r hz hyz)⟩
 
-/-- In a tree order every element with a strict predecessor `z` covers some element: the largest
-of its strict predecessors. -/
+/-- In a tree order every element with a strict predecessor {lean}`z` covers some element: the
+largest of its strict predecessors. -/
 theorem exists_relCovBy {y z : V} (hz : r z y) (hzy : z ≠ y) : ∃ p, RelCovBy r p y := by
   have := h.isPartialOrder
   let S := {z | r z y} \ {y}
@@ -256,9 +263,9 @@ private theorem exists_path_eq_of_prefix {l : List V} {y : V} (hl : l <+: path h
 
 end Path
 
-/-- **A tree order is a tree of finite sequences**: every tree order on `V` is isomorphic to the
-prefix order of a tree of finite sequences of elements of `V`, by sending a node to the increasing
-list of the nodes above the least element and below or equal to it. -/
+/-- *A tree order is a tree of finite sequences*: every tree order on {lean}`V` is isomorphic to the
+prefix order of a tree of finite sequences of elements of {lean}`V`, by sending a node to the
+increasing list of the nodes above the least element and below or equal to it. -/
 theorem IsTreeOrder.exists_relIso_tree {r : V → V → Prop} (h : IsTreeOrder r) :
     ∃ T : tree V, Nonempty (r ≃r fun x y : T => (x : List V) <+: y) := by
   have := h.isPartialOrder

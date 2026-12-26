@@ -8,19 +8,23 @@ module
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Valuation.LocalSubring
 import TauCeti.RingTheory.Valuation.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial evaluation at nonunits of a valuation subring
 
 For the tautological valuation of a valuation subring containing a field of constants, a polynomial
-with nonzero constant term evaluated at an element of value less than `1` has value exactly `1`:
+with nonzero constant term evaluated at an element of value less than $`1` has value exactly $`1`:
 the constant term strictly dominates all the others. This is the constant-term estimate used in
 Stichtenoth's proof that valuation rings of algebraic function fields are discrete (Lemma 1.1.7).
 
 ## Main results
 
-* `TauCeti.valuation_aeval_eq_one`: a polynomial with nonzero constant term has value `1` when
-  evaluated at an element of the maximal ideal of a valuation subring containing the coefficients.
+* {forward}`TauCeti.valuation_aeval_eq_one`: a polynomial with nonzero constant term has value $`1`
+  when evaluated at an element of the maximal ideal of a valuation subring containing the
+  coefficients.
 -/
 
 public section

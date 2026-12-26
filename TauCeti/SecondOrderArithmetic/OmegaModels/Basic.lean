@@ -7,22 +7,29 @@ module
 
 public import TauCeti.SecondOrderArithmetic.Syntax.Semantics
 import TauCeti.SecondOrderArithmetic.Syntax.L2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `ω`-models of second-order arithmetic
+# $`\omega`-models of second-order arithmetic
 
-This file defines the `ω`-model constructor `omegaModel` pairing `ℕ` with a nonempty collection
-`S : Set (Set ℕ)` of subsets of `ℕ`, together with the full standard model `stdModel` `(ℕ, P(ℕ))`.
+This file defines the $`\omega`-model constructor
+{forward (full := TauCeti.SecondOrderArithmetic.omegaModel)}`omegaModel` pairing $`\mathbb{N}` with
+a nonempty collection {forward_lean (ns := TauCeti.SecondOrderArithmetic)}`S : Set (Set ℕ)` of
+subsets of $`\mathbb{N}`, together with the full standard model
+{forward (full := TauCeti.SecondOrderArithmetic.stdModel)}`stdModel` $`(\mathbb{N}, P(\mathbb{N}))`.
 
 ## Main definitions
 
-* `TauCeti.SecondOrderArithmetic.omegaModel`: the `ω`-model `(ℕ, S)` for a nonempty
-  `S : Set (Set ℕ)`.
-* `TauCeti.SecondOrderArithmetic.stdModel`: the standard model `(ℕ, P(ℕ))`.
+* {forward}`TauCeti.SecondOrderArithmetic.omegaModel`: the $`\omega`-model $`(\mathbb{N}, S)` for a
+  nonempty {forward_lean (ns := TauCeti.SecondOrderArithmetic)}`S : Set (Set ℕ)`.
+* {forward}`TauCeti.SecondOrderArithmetic.stdModel`: the standard model
+  $`(\mathbb{N}, P(\mathbb{N}))`.
 
 ## References
 
-* S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Perspectives in Logic,
+* S. G. Simpson, _Subsystems of Second Order Arithmetic_, 2nd ed., Perspectives in Logic,
   Cambridge University Press, 2009, §I.2.2.
 -/
 
@@ -32,9 +39,11 @@ namespace TauCeti.SecondOrderArithmetic
 
 section OmegaModels
 
-/-- The ω-model `(ℕ, S)` for any nonempty collection `S : Set (Set ℕ)`. This determines only the
-second-order domain; interpreting `L2`-sentences with standard arithmetic on `ℕ` requires the
-scoped `L2.instCompatibleArithNat` instance (`open scoped L2`). -/
+/-- The ω-model $`(\mathbb{N}, S)` for any nonempty collection {lean}`S : Set (Set ℕ)`. This
+determines only the second-order domain; interpreting {name}`L2`-sentences with standard arithmetic
+on $`\mathbb{N}` requires the scoped {name}`L2.instCompatibleArithNat` instance
+({syntax command}`open scoped L2`).
+-/
 def omegaModel (S : Set (Set ℕ)) (hS : S.Nonempty) : SecondOrder.Model ℕ where
   sets := S
   nonempty_sets := hS
@@ -47,9 +56,10 @@ theorem mem_sets_omegaModel (S : Set (Set ℕ)) (hS : S.Nonempty) {X : Set ℕ} 
     X ∈ (omegaModel S hS).sets ↔ X ∈ S :=
   (Iff.rfl)
 
-/-- The intended standard model `(ℕ, P(ℕ))`. This determines only the second-order domain;
-interpreting `L2`-sentences with standard arithmetic on `ℕ` requires the scoped
-`L2.instCompatibleArithNat` instance (`open scoped L2`). -/
+/-- The intended standard model $`(\mathbb{N}, P(\mathbb{N}))`. This determines only the
+second-order domain; interpreting {name}`L2`-sentences with standard arithmetic on $`\mathbb{N}`
+requires the scoped {name}`L2.instCompatibleArithNat` instance
+({syntax command}`open scoped L2`). -/
 def stdModel : SecondOrder.Model ℕ :=
   omegaModel Set.univ ⟨∅, Set.mem_univ _⟩
 
@@ -66,7 +76,7 @@ section Witness
 
 open scoped FirstOrder SecondOrder L2
 
-/-- In `stdModel`, every number less than `2` equals `0` or `1`. -/
+/-- In {name}`stdModel`, every number less than $`2` equals $`0` or $`1`. -/
 private theorem stdModel_models_forall_lt_two_eq_zero_or_eq_one :
     stdModel ⊨
       (L2.allLtN (L2.numTerm 2)

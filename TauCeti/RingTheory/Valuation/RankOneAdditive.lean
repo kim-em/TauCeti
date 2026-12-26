@@ -8,15 +8,18 @@ module
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import TauCeti.Analysis.SpecialFunctions.Log.WithZero
 public import TauCeti.RingTheory.Valuation.ToAdditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real additive valuations from valuations of rank at most one
 
-`Valuation.normAddValuation` uses the real embedding in `Valuation.RankLeOne` and the
-conversion `Valuation.addVal`. Its finite values are the negative logarithms of the associated
+{forward}`Valuation.normAddValuation` uses the real embedding in {name}`Valuation.RankLeOne` and the
+conversion {name}`Valuation.addVal`. Its finite values are the negative logarithms of the associated
 norm, and its infinite values occur exactly on the support of the valuation.
 
-For the rank-one construction over a field, see Neukirch, *Algebraic Number Theory*,
+For the rank-one construction over a field, see Neukirch, _Algebraic Number Theory_,
 Chapter II, §3.
 -/
 
@@ -30,7 +33,7 @@ variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommGroupWithZero Γ₀]
   (v : Valuation R Γ₀) [v.RankLeOne]
 
 /-- The real additive valuation given by the negative logarithm of the chosen rank-at-most-one
-norm, with value `⊤` at elements of norm zero. -/
+norm, with value {lean}`(⊤ : WithTop ℝ)` at elements of norm zero. -/
 noncomputable def normAddValuation : AddValuation R (WithTop ℝ) :=
   let f : ℝ≥0 →*₀o ℝᵐ⁰ := .ofClass Real.expOrderMonoidIsoWithZero.symm
   let g : v.ValueGroup₀ →*₀o NNReal :=
@@ -39,7 +42,7 @@ noncomputable def normAddValuation : AddValuation R (WithTop ℝ) :=
 
 /-- Evaluation via the inverse exponential and the additive value-group dictionary.
 This expansion stays out of the simp set so that support and comparison lemmas can match
-applications of `normAddValuation`. -/
+applications of {name}`normAddValuation`. -/
 theorem normAddValuation_apply (x : R) :
     v.normAddValuation x =
       WithZero.negLog (Real.expOrderMonoidIsoWithZero.symm (RankLeOne.hom' v (v.restrict x))) := by

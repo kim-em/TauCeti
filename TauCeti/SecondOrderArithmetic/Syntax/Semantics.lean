@@ -9,22 +9,30 @@ public import TauCeti.SecondOrderArithmetic.Syntax.Basic
 public import Mathlib.ModelTheory.Semantics
 import TauCeti.ModelTheory.Semantics
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensional semantics for monadic second-order logic
 
-This file defines extensional (Henkin) second-order models `TauCeti.SecondOrder.Model N` pairing a
-nonempty first-order carrier `N` with a nonempty collection `sets : Set (Set N)`, the `SetLike`
-internal-set wrapper `TauCeti.SecondOrder.CodedSet M`, satisfaction `Realize` for bounded formulas,
-bare formulas, sentences, and theories, and semantic satisfiability and entailment.
+This file defines extensional (Henkin) second-order models
+{forward_lean}`TauCeti.SecondOrder.Model N` pairing a nonempty first-order carrier $`N` with a
+nonempty collection {forward}`TauCeti.SecondOrder.Model.sets` :
+$`\operatorname{Set}(\operatorname{Set}(N))`, the {name}`SetLike` internal-set wrapper
+{forward_lean}`TauCeti.SecondOrder.CodedSet M`, satisfaction
+{forward_lean (ns := FirstOrder.Language.Sentence)}`Realize` for bounded formulas, bare formulas,
+sentences, and theories, and semantic satisfiability and entailment.
 
 It also proves structural realization laws for all variable-management combinators and quantifier
-closures, together with compatibility with the first-order embedding `toSecondOrder` and
-first-order language homomorphisms `LHom.onSecondOrderBoundedFormula`.
+closures, together with compatibility with the first-order embedding
+{forward_lean (ns := FirstOrder.Language.BoundedFormula)}`toSecondOrder` and first-order language
+homomorphisms
+{name (full := FirstOrder.Language.LHom.onSecondOrderBoundedFormula)}`LHom.onSecondOrderBoundedFormula`.
 
 ## References
 
-* S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Perspectives in Logic,
+* S. G. Simpson, _Subsystems of Second Order Arithmetic_, 2nd ed., Perspectives in Logic,
   Cambridge University Press, 2009, §§I.2.2–I.2.3.
 -/
 
@@ -37,23 +45,26 @@ namespace TauCeti.SecondOrder
 open FirstOrder.Language
 open scoped FirstOrder
 
-/-- Extensional second-order domain pairing a nonempty carrier `N : Type w` with a nonempty
-collection `sets : Set (Set N)`. -/
+/-- Extensional second-order domain pairing a nonempty carrier {lean}`N : Type w` with a nonempty
+collection {forward}`TauCeti.SecondOrder.Model.sets` : $`\operatorname{Set}(\operatorname{Set}(N))`.
+-/
 @[ext]
 structure Model (N : Type w) where
-  /-- The collection of coded subsets of `N` in this model. -/
+  /-- The collection of coded subsets of {lean}`N` in this model. -/
   sets : Set (Set N)
-  /-- The carrier `N` is nonempty (inferred from a `Nonempty N` instance by default). -/
+  /-- The carrier {lean}`N` is nonempty (inferred from a {lean}`Nonempty N` instance by default). -/
   nonempty_carrier : Nonempty N := by infer_instance
-  /-- The collection `sets` of coded subsets is nonempty. -/
+  /-- The collection {name (full := TauCeti.SecondOrder.Model.sets)}`sets` of coded subsets is
+  nonempty. -/
   nonempty_sets : sets.Nonempty
 
-/-- Wrapper for an internal set `X ∈ M.sets` of a second-order model `M`, providing `SetLike`
-membership (`x ∈ X`) and extensionality without ambient-subset leakage. -/
+/-- Wrapper for an internal set $`X` in {lean}`M.sets` of a second-order model {lean}`M`, providing
+{name}`SetLike` membership ($`x \in X`) and extensionality without ambient-subset leakage. -/
 structure CodedSet {N : Type w} (M : Model N) where
-  /-- The underlying subset of `N` represented by this internal set. -/
+  /-- The underlying subset of {lean}`N` represented by this internal set. -/
   carrier : Set N
-  /-- Proof that `carrier` belongs to `M.sets`. -/
+  /-- Proof that {name (full := TauCeti.SecondOrder.CodedSet.carrier)}`carrier` belongs to
+  {lean}`M.sets`. -/
   mem_sets : carrier ∈ M.sets
 
 namespace CodedSet
@@ -72,7 +83,7 @@ instance : SetLike (CodedSet M) N where
     simp only [CodedSet.mk.injEq]
     exact h
 
-/-- Structural set extensionality for internal sets of a model `M`. -/
+/-- Structural set extensionality for internal sets of a model {lean}`M`. -/
 @[ext]
 theorem ext {X Y : CodedSet M} (h : ∀ x : N, x ∈ X ↔ x ∈ Y) : X = Y :=
   SetLike.ext h
@@ -87,12 +98,13 @@ theorem coe_mk {s : Set N} (hs : s ∈ M.sets) :
     ((⟨s, hs⟩ : CodedSet M) : Set N) = s :=
   (rfl)
 
-/-- Membership in the underlying `carrier` coincides with `SetLike` membership. -/
+/-- Membership in the underlying {name}`carrier` coincides with {name}`SetLike` membership. -/
 @[simp]
 theorem mem_carrier {X : CodedSet M} {x : N} : x ∈ X.carrier ↔ x ∈ X :=
   (Iff.rfl)
 
-/-- Coercing an internal set `X : CodedSet M` to `Set N` yields a member of `M.sets`. -/
+/-- Coercing an internal set {lean}`X : CodedSet M` to {lean}`Set N` yields a member of
+{lean}`M.sets`. -/
 @[simp]
 theorem coe_mem_sets (X : CodedSet M) : (X : Set N) ∈ M.sets :=
   X.mem_sets
@@ -104,8 +116,8 @@ namespace BoundedFormula
 variable {L : FirstOrder.Language.{u, v}} {α : Type u'} {β : Type v'}
   {α' : Type u''} {β' : Type v''}
 
-/-- Satisfaction of a monadic second-order bounded `L`-formula in an extensional model `M` over
-`[L.Structure N]`, taking `CodedSet M` valuations directly. -/
+/-- Satisfaction of a monadic second-order bounded {lean}`L`-formula in an extensional model
+{lean}`M` over {lean}`[L.Structure N]`, taking {lean}`CodedSet M` valuations directly. -/
 def Realize {N : Type w} [L.Structure N] :
     ∀ {n s : ℕ}, BoundedFormula L α β n s → (M : Model N) →
       (α → N) → (Fin n → N) → (β → CodedSet M) → (Fin s → CodedSet M) → Prop
@@ -213,8 +225,8 @@ variable {N : Type w} [L.Structure N] {M : Model N}
   rw [exS_def, realize_not, realize_allS]
   simp
 
-/-- Realizing a relabelled formula under `v` and `V` agrees with realizing the original formula
-under `v ∘ f` and `V ∘ g`. -/
+/-- Realizing a relabelled formula under {lean}`v` and {lean}`V` agrees with realizing the original
+formula under $`v \circ f` and $`V \circ g`. -/
 @[simp] theorem realize_relabel {n s : ℕ} (f : α → α') (g : β → β')
     {v : α' → N} {xs : Fin n → N} {V : β' → CodedSet M} {Xs : Fin s → CodedSet M}
     (φ : BoundedFormula L α β n s) :
@@ -228,8 +240,8 @@ under `v ∘ f` and `V ∘ g`. -/
   | allN _ ih => simp [ih]
   | allS _ ih => simp [ih]
 
-/-- Realizing a formula after free number-variable substitution `σ` evaluates each substituted
-term under `v` in place of the free-variable valuation. -/
+/-- Realizing a formula after free number-variable substitution {lean}`σ` evaluates each substituted
+term under {lean}`v` in place of the free-variable valuation. -/
 @[simp] theorem realize_subst {n s : ℕ} (σ : α → L.Term α')
     {v : α' → N} {xs : Fin n → N} {V : β → CodedSet M} {Xs : Fin s → CodedSet M}
     (φ : BoundedFormula L α β n s) :
@@ -244,8 +256,8 @@ term under `v` in place of the free-variable valuation. -/
   | allN _ ih => simp [ih]
   | allS _ ih => simp [ih]
 
-/-- Realizing a formula after bound number-variable substitution `σ` evaluates each substituted
-term under `Sum.elim v xs` in place of the bound-variable valuation. -/
+/-- Realizing a formula after bound number-variable substitution {lean}`σ` evaluates each
+substituted term under {lean}`Sum.elim v xs` in place of the bound-variable valuation. -/
 @[simp] theorem realize_substBoundN {m n s : ℕ} {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M} (σ : Fin m → L.Term (α ⊕ Fin n))
     (φ : BoundedFormula L α β m s) :
@@ -263,8 +275,8 @@ term under `Sum.elim v xs` in place of the bound-variable valuation. -/
     rw [ih, Term.realize_liftSubst]
   | allS _ ih => simp [ih σ]
 
-/-- Realizing `φ.substBoundN (Fin.snoc σ t)` evaluates `φ` with `t.realize (Sum.elim v xs)`
-appended to the realized prefix substitution `σ`. -/
+/-- Realizing {lean}`φ.substBoundN (Fin.snoc σ t)` evaluates {lean}`φ` with
+{lean}`t.realize (Sum.elim v xs)` appended to the realized prefix substitution {lean}`σ`. -/
 theorem realize_substBoundN_snoc {m n s : ℕ} {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M}
     (σ : Fin m → L.Term (α ⊕ Fin n)) (t : L.Term (α ⊕ Fin n))
@@ -277,8 +289,8 @@ theorem realize_substBoundN_snoc {m n s : ℕ} {v : α → N} {xs : Fin n → N}
   exact iff_of_eq (congrArg (fun ys => φ.Realize M v ys V Xs)
     (Fin.comp_snoc (Term.realize (Sum.elim v xs)) σ t))
 
-/-- Realizing `φ.substLast t` evaluates `φ` with `t.realize (Sum.elim v xs)` appended at the
-last bound number position. -/
+/-- Realizing {lean}`φ.substLast t` evaluates {lean}`φ` with {lean}`t.realize (Sum.elim v xs)`
+appended at the last bound number position. -/
 @[simp] theorem realize_substLast {n s : ℕ} {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M} (t : L.Term (α ⊕ Fin n))
     (φ : BoundedFormula L α β (n + 1) s) :
@@ -287,8 +299,9 @@ last bound number position. -/
   simp only [substLast_def, realize_substBoundN_snoc, Function.comp_apply,
     Term.realize_var, Sum.elim_inr]
 
-/-- Realizing `φ.substLastShift t` evaluates `φ` with `fun i => xs i.castSucc` and
-`t.realize (Sum.elim v xs)` appended at the last bound number position. -/
+/-- Realizing {lean}`φ.substLastShift t` evaluates {lean}`φ` with
+{lean}`fun i : Fin n => xs i.castSucc` and {lean}`t.realize (Sum.elim v xs)` appended at the last
+bound number position. -/
 @[simp] theorem realize_substLastShift {n s : ℕ} {v : α → N} {xs : Fin (n + 1) → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M} (t : L.Term (α ⊕ Fin (n + 1)))
     (φ : BoundedFormula L α β (n + 1) s) :
@@ -297,16 +310,16 @@ last bound number position. -/
   simp only [substLastShift_def, realize_substBoundN_snoc, Function.comp_apply,
     Term.realize_var, Sum.elim_inr]
 
-/-- Realizing a number-weakened formula `φ.liftN` drops the last bound number coordinate,
-evaluating `φ` at `fun i => xs i.castSucc`. -/
+/-- Realizing a number-weakened formula {lean}`φ.liftN` drops the last bound number coordinate,
+evaluating {lean}`φ` at {lean}`fun i : Fin n => xs i.castSucc`. -/
 @[simp] theorem realize_liftN {n s : ℕ} {v : α → N} {xs : Fin (n + 1) → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M} (φ : BoundedFormula L α β n s) :
     φ.liftN.Realize M v xs V Xs ↔ φ.Realize M v (fun i => xs i.castSucc) V Xs := by
   simp only [liftN_def, realize_substBoundN, Function.comp_apply, Term.realize_var,
     Sum.elim_inr]
 
-/-- Realizing a formula after bound set-variable renaming `τ` evaluates `φ` at the reindexed
-set valuation `fun i => Xs (τ i)`. -/
+/-- Realizing a formula after bound set-variable renaming {lean}`τ` evaluates {lean}`φ` at the
+reindexed set valuation {lean}`fun i => Xs (τ i)`. -/
 @[simp] theorem realize_renameS {n s s' : ℕ} {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs : Fin s' → CodedSet M} (τ : Fin s → Fin s')
     (φ : BoundedFormula L α β n s) :
@@ -324,15 +337,15 @@ set valuation `fun i => Xs (τ i)`. -/
     rw [ih]
     exact iff_of_eq (congrArg (Realize _ M v xs V) (Fin.snoc_comp_snoc_castSucc_comp Xs X τ))
 
-/-- Realizing a set-weakened formula `φ.liftS` drops the last bound set coordinate, evaluating
-`φ` at `fun i => Xs i.castSucc`. -/
+/-- Realizing a set-weakened formula {lean}`φ.liftS` drops the last bound set coordinate, evaluating
+{lean}`φ` at {lean}`fun i : Fin s => Xs i.castSucc`. -/
 @[simp] theorem realize_liftS {n s : ℕ} {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs : Fin (s + 1) → CodedSet M} (φ : BoundedFormula L α β n s) :
     φ.liftS.Realize M v xs V Xs ↔ φ.Realize M v xs V (fun i => Xs i.castSucc) := by
   rw [liftS_def, realize_renameS]
 
-/-- Realizing the universal number closure `φ.allsN` holds iff `φ` is realized at every tuple
-`xs : Fin n → N`. -/
+/-- Realizing the universal number closure {lean}`φ.allsN` holds iff {lean}`φ` is realized at every
+tuple $`xs` of type {lean}`Fin n → N`. -/
 @[simp] theorem realize_allsN {n s : ℕ} {v : α → N} {xs₀ : Fin 0 → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M} (φ : BoundedFormula L α β n s) :
     (allsN φ).Realize M v xs₀ V Xs ↔ ∀ xs : Fin n → N, φ.Realize M v xs V Xs := by
@@ -344,8 +357,8 @@ set valuation `fun i => Xs (τ i)`. -/
     simp only [realize_allN, Fin.snocEquiv_apply]
     exact forall_comm
 
-/-- Realizing the universal set closure `φ.allsS` holds iff `φ` is realized at every tuple
-`Xs : Fin s → CodedSet M`. -/
+/-- Realizing the universal set closure {lean}`φ.allsS` holds iff {lean}`φ` is realized at every
+tuple $`Xs` of type {lean}`Fin s → CodedSet M`. -/
 @[simp] theorem realize_allsS {n s : ℕ} {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs₀ : Fin 0 → CodedSet M} (φ : BoundedFormula L α β n s) :
     (allsS φ).Realize M v xs V Xs₀ ↔
@@ -358,8 +371,8 @@ set valuation `fun i => Xs (τ i)`. -/
     simp only [realize_allS, Fin.snocEquiv_apply]
     exact forall_comm
 
-/-- Realizing the full universal closure `φ.alls` holds iff `φ` is realized at all bound number
-and set tuples `xs` and `Xs`. -/
+/-- Realizing the full universal closure {lean}`φ.alls` holds iff {lean}`φ` is realized at all bound
+number and set tuples $`xs` and $`Xs`. -/
 @[simp] theorem realize_alls {n s : ℕ} {v : α → N} {xs₀ : Fin 0 → N}
     {V : β → CodedSet M} {Xs₀ : Fin 0 → CodedSet M} (φ : BoundedFormula L α β n s) :
     φ.alls.Realize M v xs₀ V Xs₀ ↔
@@ -368,8 +381,8 @@ and set tuples `xs` and `Xs`. -/
   simp only [realize_allsN]
   exact forall_comm
 
-/-- Realizing the existential number closure `φ.exsN` holds iff `φ` is realized at some tuple
-`xs : Fin n → N`. -/
+/-- Realizing the existential number closure {lean}`φ.exsN` holds iff {lean}`φ` is realized at some
+tuple $`xs` of type {lean}`Fin n → N`. -/
 @[simp] theorem realize_exsN {n s : ℕ} {v : α → N} {xs₀ : Fin 0 → N}
     {V : β → CodedSet M} {Xs : Fin s → CodedSet M} (φ : BoundedFormula L α β n s) :
     (exsN φ).Realize M v xs₀ V Xs ↔ ∃ xs : Fin n → N, φ.Realize M v xs V Xs := by
@@ -381,8 +394,8 @@ and set tuples `xs` and `Xs`. -/
     simp only [realize_exN, Fin.snocEquiv_apply]
     exact exists_comm
 
-/-- Realizing the existential set closure `φ.exsS` holds iff `φ` is realized at some tuple
-`Xs : Fin s → CodedSet M`. -/
+/-- Realizing the existential set closure {lean}`φ.exsS` holds iff {lean}`φ` is realized at some
+tuple $`Xs` of type {lean}`Fin s → CodedSet M`. -/
 @[simp] theorem realize_exsS {n s : ℕ} {v : α → N} {xs : Fin n → N}
     {V : β → CodedSet M} {Xs₀ : Fin 0 → CodedSet M} (φ : BoundedFormula L α β n s) :
     (exsS φ).Realize M v xs V Xs₀ ↔
@@ -395,8 +408,8 @@ and set tuples `xs` and `Xs`. -/
     simp only [realize_exS, Fin.snocEquiv_apply]
     exact exists_comm
 
-/-- Realizing the full existential closure `φ.exs` holds iff `φ` is realized at some bound number
-and set tuples `xs` and `Xs`. -/
+/-- Realizing the full existential closure {lean}`φ.exs` holds iff {lean}`φ` is realized at some
+bound number and set tuples $`xs` and $`Xs`. -/
 @[simp] theorem realize_exs {n s : ℕ} {v : α → N} {xs₀ : Fin 0 → N}
     {V : β → CodedSet M} {Xs₀ : Fin 0 → CodedSet M} (φ : BoundedFormula L α β n s) :
     φ.exs.Realize M v xs₀ V Xs₀ ↔
@@ -409,13 +422,13 @@ end RealizeSimp
 
 end BoundedFormula
 
-/-- Satisfaction of a bare bounded formula (no free variables) in `M`. -/
+/-- Satisfaction of a bare bounded formula (no free variables) in {lean}`M`. -/
 abbrev BareFormula.Realize {L : FirstOrder.Language.{u, v}} {N : Type w} [L.Structure N]
     {n s : ℕ} (φ : BareFormula L n s) (M : Model N) (xs : Fin n → N)
     (Xs : Fin s → CodedSet M) : Prop :=
   BoundedFormula.Realize φ M Empty.elim xs Empty.elim Xs
 
-/-- Sentence satisfaction `M ⊨ φ`. -/
+/-- Sentence satisfaction {lean}`M ⊨ φ`. -/
 def Sentence.Realize {L : FirstOrder.Language.{u, v}} {N : Type w} [L.Structure N]
     (M : Model N) (φ : Sentence L) : Prop :=
   BoundedFormula.Realize φ M Empty.elim Fin.elim0 Empty.elim Fin.elim0
@@ -475,24 +488,24 @@ theorem realize_def (M : Model N) (φ : Sentence L) :
   simp only [BoundedFormula.exS_def, realize_not, realize_allS, BareFormula.Realize,
     BoundedFormula.realize_not, not_forall, Classical.not_not]
 
-/-- A universally closed bare formula holds in `M` iff its body is realized at all bound number
-and set tuples. -/
+/-- A universally closed bare formula holds in {lean}`M` iff its body is realized at all bound
+number and set tuples. -/
 @[simp] theorem realize_alls {n s : ℕ} (φ : BareFormula L n s) :
     (M ⊨ φ.alls) ↔ ∀ (xs : Fin n → N) (Xs : Fin s → CodedSet M), φ.Realize M xs Xs :=
   BoundedFormula.realize_alls φ
 
-/-- An existentially closed bare formula holds in `M` iff its body is realized at some bound number
-and set tuples. -/
+/-- An existentially closed bare formula holds in {lean}`M` iff its body is realized at some bound
+number and set tuples. -/
 @[simp] theorem realize_exs {n s : ℕ} (φ : BareFormula L n s) :
     (M ⊨ φ.exs) ↔ ∃ (xs : Fin n → N) (Xs : Fin s → CodedSet M), φ.Realize M xs Xs :=
   BoundedFormula.realize_exs φ
 
 end Sentence
 
-/-- A model of a second-order theory `T` satisfies every sentence in `T`. -/
+/-- A model of a second-order theory {lean}`T` satisfies every sentence in {lean}`T`. -/
 class Theory.Model {L : FirstOrder.Language.{u, v}} {N : Type w} [L.Structure N]
     (M : Model N) (T : Theory L) : Prop where
-  /-- Every sentence in `T` is realized in `M`. -/
+  /-- Every sentence in {lean}`T` is realized in {lean}`M`. -/
   realize_of_mem : ∀ φ ∈ T, Sentence.Realize M φ
 
 @[inherit_doc Theory.Model]
@@ -502,7 +515,7 @@ namespace Theory
 
 variable {L : FirstOrder.Language.{u, v}} {N : Type w} [L.Structure N]
 
-/-- A model satisfies a theory `T` iff it satisfies every sentence in `T`. -/
+/-- A model satisfies a theory {lean}`T` iff it satisfies every sentence in {lean}`T`. -/
 @[simp default - 10]
 theorem model_iff (M : SecondOrder.Model N) (T : Theory L) : M ⊨ T ↔ ∀ φ ∈ T, M ⊨ φ :=
   ⟨fun h => h.realize_of_mem, fun h => ⟨h⟩⟩
@@ -511,7 +524,7 @@ theorem realize_sentence_of_mem {M : SecondOrder.Model N} (T : Theory L) [M ⊨ 
     {φ : Sentence L} (h : φ ∈ T) : M ⊨ φ :=
   Theory.Model.realize_of_mem φ h
 
-/-- Every model trivially satisfies the empty theory `∅`. -/
+/-- Every model trivially satisfies the empty theory {lean}`(∅ : Theory L)`. -/
 instance model_empty (M : SecondOrder.Model N) : M ⊨ (∅ : Theory L) :=
   ⟨fun _ h => absurd h (Set.notMem_empty _)⟩
 
@@ -537,19 +550,22 @@ theorem Model.union {M : SecondOrder.Model N} {T T' : Theory L} (h : M ⊨ T) (h
     M ⊨ T ∪ T' :=
   (model_union_iff M T T').mpr ⟨h, h'⟩
 
-/-- A second-order theory `T` is **satisfiable** if it has an extensional model in minimal
-universe `max u v` (matching `FirstOrder.Language.Theory.IsSatisfiable`). -/
+/-- A second-order theory {lean}`T` is *satisfiable* if it has an extensional model in minimal
+universe $`\max(u, v)` (matching
+{name (scope := "Mathlib.ModelTheory.Satisfiability")}`FirstOrder.Language.Theory.IsSatisfiable`).
+-/
 def IsSatisfiable (T : Theory L) : Prop :=
   ∃ (N : Type (max u v)) (_ : L.Structure N) (M : SecondOrder.Model N), M ⊨ T
 
-/-- Semantic entailment `T.Entails φ` (mathematically written `T ⊨ φ`) over extensional
-second-order models in minimal universe `max u v`
-(matching `FirstOrder.Language.Theory.ModelsBoundedFormula`). -/
+/-- Semantic entailment {lean}`T.Entails φ` (mathematically written $`T \models \varphi`) over
+extensional second-order models in minimal universe $`\max(u, v)` (matching
+{name (scope := "Mathlib.ModelTheory.Satisfiability")}`FirstOrder.Language.Theory.ModelsBoundedFormula`).
+-/
 def Entails (T : Theory L) (φ : Sentence L) : Prop :=
   ∀ (N : Type (max u v)) [L.Structure N] (M : SecondOrder.Model N), M ⊨ T → M ⊨ φ
 
-/-- Semantic theory entailment `T₁.EntailsTheory T₂` (mathematically written `T₁ ⊨ T₂`) over
-extensional second-order models in minimal universe `max u v`. -/
+/-- Semantic theory entailment {lean}`T₁.EntailsTheory T₂` (mathematically written
+$`T_1 \models T_2`) over extensional second-order models in minimal universe $`\max(u, v)`. -/
 def EntailsTheory (T₁ T₂ : Theory L) : Prop :=
   ∀ (N : Type (max u v)) [L.Structure N] (M : SecondOrder.Model N), M ⊨ T₁ → M ⊨ T₂
 
@@ -580,7 +596,8 @@ theorem IsSatisfiable.mono {T T' : Theory L} (h : T'.IsSatisfiable) (hs : T ⊆ 
   let ⟨N, inst, M, hM⟩ := h
   ⟨N, inst, M, hM.mono hs⟩
 
-/-- `T.Entails φ` holds iff `insert (∼φ) T` has no extensional model in universe `max u v`. -/
+/-- {lean}`T.Entails φ` holds iff {lean}`insert (∼φ) T` has no extensional model in universe
+$`\max(u, v)`. -/
 theorem entails_iff_not_isSatisfiable (T : Theory L) (φ : Sentence L) :
     T.Entails φ ↔ ¬ (insert (∼φ) T).IsSatisfiable := by
   simp only [Entails, IsSatisfiable, Theory.model_insert_iff, Sentence.realize_not, not_exists,
@@ -596,18 +613,18 @@ theorem entails_iff_not_isSatisfiable (T : Theory L) (φ : Sentence L) :
 theorem entails_of_mem {T : Theory L} {φ : Sentence L} (hφ : φ ∈ T) : T.Entails φ :=
   fun _ _ _ hM => hM.realize_of_mem φ hφ
 
-/-- Semantic entailment is monotone in the theory: if `T ⊆ T'` and `T.Entails φ`, then
-`T'.Entails φ`. -/
+/-- Semantic entailment is monotone in the theory: if $`T \subseteq T'` and {lean}`T.Entails φ`,
+then {lean}`T'.Entails φ`. -/
 theorem Entails.mono {T T' : Theory L} {φ : Sentence L} (h : T.Entails φ) (hs : T ⊆ T') :
     T'.Entails φ :=
   fun N _ M hM => h N M (hM.mono hs)
 
-/-- Semantic modus ponens for `Theory.Entails`. -/
+/-- Semantic modus ponens for {name}`Theory.Entails`. -/
 theorem Entails.mp {T : Theory L} {φ ψ : Sentence L} (h₁ : T.Entails (φ ⟹ ψ))
     (h₂ : T.Entails φ) : T.Entails ψ :=
   fun N _ M hM => Sentence.realize_imp.mp (h₁ N M hM) (h₂ N M hM)
 
-/-- `T₁.EntailsTheory T₂` holds iff `T₁.Entails φ` for every `φ ∈ T₂`. -/
+/-- {lean}`T₁.EntailsTheory T₂` holds iff $`T_1 \models \varphi` for every $`\varphi \in T_2`. -/
 theorem entailsTheory_iff {T₁ T₂ : Theory L} :
     T₁.EntailsTheory T₂ ↔ ∀ φ ∈ T₂, T₁.Entails φ := by
   refine ⟨fun h φ hφ N _ M hM => (h N M hM).realize_of_mem φ hφ,
@@ -626,7 +643,7 @@ theorem EntailsTheory.trans {T₁ T₂ T₃ : Theory L} (h₁₂ : T₁.EntailsT
 theorem EntailsTheory.of_subset {T₁ T₂ : Theory L} (hs : T₂ ⊆ T₁) : T₁.EntailsTheory T₂ :=
   fun _ _ _ hM => hM.mono hs
 
-/-- If `T₁.EntailsTheory T₂` and `T₂.Entails φ`, then `T₁.Entails φ`. -/
+/-- If {lean}`T₁.EntailsTheory T₂` and {lean}`T₂.Entails φ`, then {lean}`T₁.Entails φ`. -/
 theorem Entails.of_entailsTheory {T₁ T₂ : Theory L} {φ : Sentence L}
     (h₁₂ : T₁.EntailsTheory T₂) (hφ : T₂.Entails φ) : T₁.Entails φ :=
   fun N _ M hM => hφ N M (h₁₂ N M hM)
@@ -642,8 +659,8 @@ open scoped TauCeti.SecondOrder
 
 namespace BoundedFormula
 
-/-- Realizing an embedded first-order bounded formula in `M` agrees with its first-order
-realization in the carrier `N`. -/
+/-- Realizing an embedded first-order bounded formula in {lean}`M` agrees with its first-order
+realization in the carrier {lean}`N`. -/
 @[simp] theorem realize_toSecondOrder {L : Language.{u, v}} {α : Type u'} {β : Type v'}
     {N : Type w} [L.Structure N] {M : TauCeti.SecondOrder.Model N} {n s : ℕ}
     {v : α → N} {xs : Fin n → N} {V : β → CodedSet M} {Xs : Fin s → CodedSet M}
@@ -660,8 +677,8 @@ end BoundedFormula
 
 namespace Formula
 
-/-- Realizing an embedded first-order formula in `M` agrees with its first-order realization
-in `N`. -/
+/-- Realizing an embedded first-order formula in {lean}`M` agrees with its first-order realization
+in {lean}`N`. -/
 theorem realize_toSecondOrder {L : Language.{u, v}} {α : Type u'} {β : Type v'}
     {N : Type w} [L.Structure N] {M : TauCeti.SecondOrder.Model N}
     {v : α → N} {V : β → CodedSet M} (φ : L.Formula α) :
@@ -673,7 +690,8 @@ end Formula
 
 namespace Sentence
 
-/-- A second-order model `M` over `N` satisfies `φ.toSecondOrder` iff `N ⊨ φ`. -/
+/-- A second-order model {lean}`M` over {lean}`N` satisfies {lean}`φ.toSecondOrder` iff
+{lean}`N ⊨ φ`. -/
 @[simp] theorem realize_toSecondOrder {L : Language.{u, v}} {N : Type w} [L.Structure N]
     {M : TauCeti.SecondOrder.Model N} (φ : L.Sentence) :
     M ⊨ φ.toSecondOrder ↔ N ⊨ φ := by
@@ -686,7 +704,8 @@ end Sentence
 
 namespace Theory
 
-/-- A second-order model `M` over `N` satisfies `T.toSecondOrder` iff `N ⊨ T`. -/
+/-- A second-order model {lean}`M` over {lean}`N` satisfies {lean}`T.toSecondOrder` iff
+{lean}`N ⊨ T`. -/
 @[simp] theorem model_toSecondOrder_iff {L : Language.{u, v}} {N : Type w} [L.Structure N]
     (M : TauCeti.SecondOrder.Model N) (T : L.Theory) :
     M ⊨ T.toSecondOrder ↔ N ⊨ T := by
@@ -698,8 +717,8 @@ namespace LHom
 
 variable {L : Language.{u, v}} {L' : Language.{u', v'}}
 
-/-- Along an expansion `g.IsExpansionOn N`, the image of a second-order bounded formula under `g`
-is realized iff the original formula is realized. -/
+/-- Along an expansion {lean}`g.IsExpansionOn N`, the image of a second-order bounded formula under
+{lean}`g` is realized iff the original formula is realized. -/
 @[simp] theorem realize_onSecondOrderBoundedFormula (g : L →ᴸ L') {α β : Type*}
     {N : Type w} [L.Structure N] [L'.Structure N] [g.IsExpansionOn N]
     {M : TauCeti.SecondOrder.Model N} {n s : ℕ} {v : α → N} {xs : Fin n → N}
@@ -715,16 +734,16 @@ is realized iff the original formula is realized. -/
   | allN _ ih => simp [ih]
   | allS _ ih => simp [ih]
 
-/-- Along an expansion `g.IsExpansionOn N`, a model `M` satisfies `g.onSecondOrderBoundedFormula φ`
-iff it satisfies `φ`. -/
+/-- Along an expansion {lean}`g.IsExpansionOn N`, a model {lean}`M` satisfies
+{lean}`g.onSecondOrderBoundedFormula φ` iff it satisfies {lean}`φ`. -/
 @[simp] theorem realize_sentence_onSecondOrderBoundedFormula (g : L →ᴸ L') {N : Type w}
     [L.Structure N] [L'.Structure N] [g.IsExpansionOn N] {M : TauCeti.SecondOrder.Model N}
     (φ : TauCeti.SecondOrder.Sentence L) :
     M ⊨ g.onSecondOrderBoundedFormula φ ↔ M ⊨ φ :=
   g.realize_onSecondOrderBoundedFormula φ
 
-/-- Along an expansion `g.IsExpansionOn N`, a model `M` satisfies `g.onSecondOrderTheory T`
-iff it satisfies `T`. -/
+/-- Along an expansion {lean}`g.IsExpansionOn N`, a model {lean}`M` satisfies
+{lean}`g.onSecondOrderTheory T` iff it satisfies {lean}`T`. -/
 @[simp] theorem model_onSecondOrderTheory_iff (g : L →ᴸ L') {N : Type w} [L.Structure N]
     [L'.Structure N] [g.IsExpansionOn N] (M : TauCeti.SecondOrder.Model N)
     (T : TauCeti.SecondOrder.Theory L) :

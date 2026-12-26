@@ -6,55 +6,70 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Forcing.FinitePartialFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sequences as finite conditions
 
-A finite sequence `l : List A` determines the finite partial function `ofList l` on `ℕ` that assigns
-`l[i]` to each `i < l.length`: a condition whose domain is an initial segment of `ℕ`. Extending a
-sequence strengthens its condition, and conversely, so `ofList` embeds finite sequences ordered by
-reverse prefix into finite partial functions ordered by reverse extension. The embedding also
-preserves incompatibility: the conditions of two sequences have a common strengthening exactly
+A finite sequence {forward_lean (ns := TauCeti.Forcing.FinitePartialFunction)}`(l : List A)`
+determines the finite partial function
+{forward_lean (ns := TauCeti.Forcing.FinitePartialFunction)}`ofList l` on $`\mathbb{N}` that assigns
+$`l[i]` to each $`i < \operatorname{length}(l)`: a condition whose domain is an initial segment of
+$`\mathbb{N}`. Extending a sequence strengthens its condition, and conversely, so
+{forward (full := TauCeti.Forcing.FinitePartialFunction.ofList)}`ofList` embeds finite sequences
+ordered by reverse prefix into finite partial functions ordered by reverse extension. The embedding
+also preserves incompatibility: the conditions of two sequences have a common strengthening exactly
 when one sequence is a prefix of the other.
 
-The image is dense, so `ofList` is a dense embedding in the sense of forcing: every condition `p`
-is strengthened by the condition of a sequence,
-obtained by filling the gaps of the domain of `p` below its largest coordinate with any value. A
-condition whose domain has a gap is not the condition of a sequence, so for nonempty `A` the image
-is not all conditions. For Cohen forcing, `A := Bool`, this compares finite binary sequences with
-the finite conditions of `Fn(ℕ, 2)`.
+The image is dense, so {forward (full := TauCeti.Forcing.FinitePartialFunction.ofList)}`ofList` is a
+dense embedding in the sense of forcing: every condition $`p` is strengthened by the condition of a
+sequence, obtained by filling the gaps of the domain of $`p` below its largest coordinate with any
+value. A condition whose domain has a gap is not the condition of a sequence, so for nonempty $`A`
+the image is not all conditions. For Cohen forcing, $`A` equal to {lean}`Bool`, this compares finite
+binary sequences with the finite conditions of $`\operatorname{Fn}(\mathbb{N}, 2)`.
 
-To speak of filters of sequences, the type `FiniteSequence A` wraps a finite sequence as a forcing
-condition, ordered by reverse prefix, so that `ofList` becomes the order embedding
-`FiniteSequence.toFinitePartialFunction`. Two sequences have a common strengthening exactly when
-one is a prefix of the other.
+To speak of filters of sequences, the type
+{forward_lean (ns := TauCeti.Forcing.FinitePartialFunction)}`FiniteSequence A` wraps a finite
+sequence as a forcing condition, ordered by reverse prefix, so that
+{forward (full := TauCeti.Forcing.FinitePartialFunction.ofList)}`ofList` becomes the order embedding
+{forward (full := TauCeti.Forcing.FiniteSequence.toFinitePartialFunction)}`FiniteSequence.toFinitePartialFunction`.
+Two sequences have a common strengthening exactly when one is a prefix of the other.
 
 ## Main definitions
 
-* `TauCeti.Forcing.FinitePartialFunction.ofList`: the condition of a finite sequence.
-* `TauCeti.Forcing.FiniteSequence`: finite sequences as forcing conditions in their own right,
-  ordered by reverse prefix; for `A := Bool` these are the conditions of Cohen forcing by finite
-  binary sequences.
-* `TauCeti.Forcing.FiniteSequence.toFinitePartialFunction`: `ofList` as an order embedding of
-  finite sequences into finite partial functions on `ℕ`.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.ofList`: the condition of a finite sequence.
+* {forward}`TauCeti.Forcing.FiniteSequence`: finite sequences as forcing conditions in their own
+  right, ordered by reverse prefix; for $`A` equal to {lean}`Bool` these are the conditions of Cohen
+  forcing by finite binary sequences.
+* {forward}`TauCeti.Forcing.FiniteSequence.toFinitePartialFunction`:
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.ofList)}`ofList` as an order embedding of
+  finite sequences into finite partial functions on $`\mathbb{N}`.
 
 ## Main results
 
-* `TauCeti.Forcing.FinitePartialFunction.ofList_le_ofList_iff`: the condition of `l₂` strengthens
-  that of `l₁` exactly when `l₁` is a prefix of `l₂`.
-* `TauCeti.Forcing.FinitePartialFunction.agree_ofList_iff` and `exists_le_ofList_le_ofList_iff`:
+* {forward}`TauCeti.Forcing.FinitePartialFunction.ofList_le_ofList_iff`: the condition of $`l_2`
+  strengthens that of $`l_1` exactly when $`l_1` is a prefix of $`l_2`.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.agree_ofList_iff` and
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.exists_le_ofList_le_ofList_iff)}`exists_le_ofList_le_ofList_iff`:
   the conditions of two sequences agree, equivalently have a common strengthening, exactly when one
   sequence is a prefix of the other.
-* `TauCeti.Forcing.FinitePartialFunction.ofList_injective` and `ofList_inj`: distinct sequences
-  give distinct conditions.
-* `TauCeti.Forcing.FinitePartialFunction.ofList_nil` and `ofList_append_singleton`: the empty
-  sequence gives the empty condition, and appending a value inserts it at the next coordinate.
-* `TauCeti.Forcing.FinitePartialFunction.exists_ofList_le`: every condition is strengthened by the
-  condition of a sequence.
-* `TauCeti.Forcing.FiniteSequence.exists_le_le_iff`: two finite sequences are compatible exactly
-  when they are comparable.
-* `TauCeti.Forcing.FiniteSequence.isCoinitial_range_toFinitePartialFunction`: the order embedding
-  `toFinitePartialFunction` has dense range.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.ofList_injective` and
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.ofList_inj)}`ofList_inj`: distinct
+  sequences give distinct conditions.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.ofList_nil` and
+  {forward (full := TauCeti.Forcing.FinitePartialFunction.ofList_append_singleton)}`ofList_append_singleton`:
+  the empty sequence gives the empty condition, and appending a value inserts it at the next
+  coordinate.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.exists_ofList_le`: every condition is strengthened
+  by the condition of a sequence.
+* {forward}`TauCeti.Forcing.FiniteSequence.exists_le_le_iff`: two finite sequences are compatible
+  exactly when they are comparable.
+* {forward}`TauCeti.Forcing.FiniteSequence.isCoinitial_range_toFinitePartialFunction`: the order
+  embedding
+  {forward (full := TauCeti.Forcing.FiniteSequence.toFinitePartialFunction)}`toFinitePartialFunction`
+  has dense range.
 -/
 
 public section
@@ -67,8 +82,8 @@ variable {A : Type v}
 
 namespace FinitePartialFunction
 
-/-- The **condition of a finite sequence** `l`: it assigns `l[i]` to each coordinate
-`i < l.length`, so its domain is an initial segment of `ℕ`. -/
+/-- The *condition of a finite sequence* {lean}`l`: it assigns $`l[i]` to each coordinate
+$`i < \operatorname{length}(l)`, so its domain is an initial segment of $`\mathbb{N}`. -/
 def ofList (l : List A) : FinitePartialFunction (fun _ : ℕ => A) :=
   ⟨Finmap.keysLookupEquiv.symm ⟨(Finset.range l.length, fun i => l[i]?), fun i => by simp⟩⟩
 
@@ -97,8 +112,8 @@ theorem ofList_append_singleton (l : List A) (a : A) :
   · simp only [lookup_insert_of_ne hi, lookup_ofList, List.getElem?_append]
     split_ifs <;> grind
 
-/-- **Order embedding.** The condition of `l₂` strengthens that of `l₁` exactly when `l₁` is a
-prefix of `l₂`. -/
+/-- *Order embedding.* The condition of {lean}`l₂` strengthens that of {lean}`l₁` exactly when
+{lean}`l₁` is a prefix of {lean}`l₂`. -/
 @[simp]
 theorem ofList_le_ofList_iff {l₁ l₂ : List A} : ofList l₂ ≤ ofList l₁ ↔ l₁ <+: l₂ := by
   rw [le_def, List.prefix_iff_getElem?]
@@ -122,7 +137,7 @@ theorem agree_ofList_iff {l₁ l₂ : List A} :
     · rw [List.getElem?_eq_getElem hi₁, List.getElem?_eq_getElem hi₂, h.getElem hi₁]
     · rw [List.getElem?_eq_getElem hi₁, List.getElem?_eq_getElem hi₂, h.getElem hi₂]
 
-/-- **Incompatibility is preserved.** The conditions of two sequences have a common strengthening
+/-- *Incompatibility is preserved.* The conditions of two sequences have a common strengthening
 exactly when one sequence is a prefix of the other. -/
 theorem exists_le_ofList_le_ofList_iff {l₁ l₂ : List A} :
     (∃ r, r ≤ ofList l₁ ∧ r ≤ ofList l₂) ↔ l₁ <+: l₂ ∨ l₂ <+: l₁ :=
@@ -137,7 +152,7 @@ theorem ofList_injective : Function.Injective (ofList : List A → FinitePartial
 theorem ofList_inj {l₁ l₂ : List A} : ofList l₁ = ofList l₂ ↔ l₁ = l₂ :=
   ofList_injective.eq_iff
 
-/-- **Density.** Every condition is strengthened by the condition of some finite sequence. -/
+/-- *Density.* Every condition is strengthened by the condition of some finite sequence. -/
 theorem exists_ofList_le (p : FinitePartialFunction (fun _ : ℕ => A)) :
     ∃ l : List A, ofList l ≤ p := by
   -- when `A` is empty, the only condition is the empty one, strengthened by the empty sequence
@@ -154,9 +169,9 @@ theorem exists_ofList_le (p : FinitePartialFunction (fun _ : ℕ => A)) :
 
 end FinitePartialFunction
 
-/-- A **finite sequence** of values in `A`, as a forcing condition. The forcing order is reverse
-prefix: `s ≤ t` when `t` is a prefix of `s`, so longer sequences are stronger conditions. For
-`A := Bool` these are the conditions of Cohen forcing by finite binary sequences. -/
+/-- A *finite sequence* of values in {lean}`A`, as a forcing condition. The forcing order is reverse
+prefix: $`s \le t` when $`t` is a prefix of $`s`, so longer sequences are stronger conditions. For
+$`A` equal to {lean}`Bool` these are the conditions of Cohen forcing by finite binary sequences. -/
 structure FiniteSequence (A : Type v) where
   /-- The underlying finite sequence. -/
   toList : List A
@@ -169,12 +184,12 @@ variable {s t : FiniteSequence A}
 theorem toList_injective : Function.Injective (toList : FiniteSequence A → List A) :=
   fun ⟨_⟩ ⟨_⟩ h => congrArg mk h
 
-/-- **Extensionality.** Finite sequence conditions with the same underlying sequence are equal. -/
+/-- *Extensionality.* Finite sequence conditions with the same underlying sequence are equal. -/
 @[ext]
 theorem ext (h : s.toList = t.toList) : s = t :=
   toList_injective h
 
-/-- The **forcing order**, reverse prefix: `s ≤ t` when `t` is a prefix of `s`. -/
+/-- The *forcing order*, reverse prefix: $`s \le t` when $`t` is a prefix of $`s`. -/
 instance instPartialOrder : PartialOrder (FiniteSequence A) where
   le s t := t.toList <+: s.toList
   le_refl s := List.prefix_refl s.toList
@@ -190,14 +205,14 @@ theorem le_def : s ≤ t ↔ t.toList <+: s.toList :=
 theorem mk_le_mk {l₁ l₂ : List A} : (⟨l₂⟩ : FiniteSequence A) ≤ ⟨l₁⟩ ↔ l₁ <+: l₂ :=
   Iff.rfl
 
-/-- **Compatibility is comparability.** Two finite sequences have a common strengthening exactly
+/-- *Compatibility is comparability.* Two finite sequences have a common strengthening exactly
 when one is a prefix of the other. -/
 theorem exists_le_le_iff : (∃ r, r ≤ s ∧ r ≤ t) ↔ s ≤ t ∨ t ≤ s :=
   ⟨fun ⟨_, hs, ht⟩ => List.prefix_or_prefix_of_prefix (le_def.1 ht) (le_def.1 hs),
     fun h => h.elim (fun h => ⟨s, le_rfl, h⟩) fun h => ⟨t, h, le_rfl⟩⟩
 
-/-- The condition of a finite sequence, as an **order embedding** of finite sequences ordered by
-reverse prefix into finite partial functions on `ℕ` ordered by reverse extension. -/
+/-- The condition of a finite sequence, as an *order embedding* of finite sequences ordered by
+reverse prefix into finite partial functions on $`\mathbb{N}` ordered by reverse extension. -/
 def toFinitePartialFunction : FiniteSequence A ↪o FinitePartialFunction (fun _ : ℕ => A) :=
   OrderEmbedding.ofMapLEIff (fun s => FinitePartialFunction.ofList s.toList) fun _ _ =>
     FinitePartialFunction.ofList_le_ofList_iff
@@ -208,8 +223,8 @@ theorem toFinitePartialFunction_apply (s : FiniteSequence A) :
     toFinitePartialFunction s = FinitePartialFunction.ofList s.toList :=
   (rfl)
 
-/-- **Dense embedding.** Every finite partial function on `ℕ` is strengthened by the condition of
-a finite sequence. -/
+/-- *Dense embedding.* Every finite partial function on $`\mathbb{N}` is strengthened by the
+condition of a finite sequence. -/
 theorem isCoinitial_range_toFinitePartialFunction :
     IsCoinitial (Set.range (toFinitePartialFunction : FiniteSequence A → _)) := fun p =>
   let ⟨l, hl⟩ := FinitePartialFunction.exists_ofList_le p

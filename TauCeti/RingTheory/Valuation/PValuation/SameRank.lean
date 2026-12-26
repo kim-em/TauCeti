@@ -15,60 +15,64 @@ import TauCeti.RingTheory.Valuation.Basic
 import TauCeti.RingTheory.Valuation.Henselian
 import TauCeti.RingTheory.Valuation.PValuation.Comap
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subfields of the same p-rank
 
-Let `(L, W) / (K, V)` be an extension of valued fields, `W.comap (algebraMap K L) = V`, in which
-`V` and `W` are p-valuations of the same p-rank `d`. Then `V / pV` embeds into `W / pW`, and both
-have `p ^ d` elements, so every element of `W` is congruent modulo `p` to an element of `V`, and
-by induction modulo every power `p ^ m`. Conversely, if `V` is a p-valuation of p-rank `d` and
-every element of `W` is congruent modulo `p` to an element of `V`, the embedding is onto, so `W`
-is a p-valuation of p-rank `d` as well.
+Let $`(L, W) / (K, V)` be an extension of valued fields,
+$`\operatorname{comap}(\operatorname{algebraMap}(K, L), W) = V`, in which $`V` and $`W` are
+p-valuations of the same p-rank $`d`. Then $`V / pV` embeds into $`W / pW`, and both have $`p^d`
+elements, so every element of $`W` is congruent modulo $`p` to an element of $`V`, and by induction
+modulo every power $`p^m`. Conversely, if $`V` is a p-valuation of p-rank $`d` and every element of
+$`W` is congruent modulo $`p` to an element of $`V`, the embedding is onto, so $`W` is a p-valuation
+of p-rank $`d` as well.
 
-When `W` is moreover henselian, Hensel's lemma makes every element of `1 + n² 𝔪_W` an `n`-th
-power (`TauCeti.HenselianRing.exists_pow_eq_one_add_sq_mul_of_mem`). Write `n = p ^ k n'` with
-`n'` prime to `p`, so that `n'` is a unit of `W`; approximating a unit `w` of `W` modulo
-`p ^ (2k + 1)` by some `x ∈ V` then makes `w / x` an `n`-th power. Hence every nonzero `b ∈ L`
-whose value `|b|` is the value of an element of `K` factors as `b = c · uⁿ` with `c ∈ K` and `u` a
-unit of `W`, for each `n ≥ 1`, and every value `α` of `L` with `αⁿ` a value of `K` is the value
-of some `t ∈ L` with `tⁿ ∈ K`. These radicals are what Prestel–Roquette's study of algebraically
-closed subfields of p-adically closed fields, and of the radical structure of their algebraic
-extensions, is built from.
+When $`W` is moreover henselian, Hensel's lemma makes every element of $`1 + n^2 \mathfrak{m}_W` an
+$`n`-th power ({name}`TauCeti.HenselianRing.exists_pow_eq_one_add_sq_mul_of_mem`). Write
+$`n = p^k n'` with $`n'` prime to $`p`, so that $`n'` is a unit of $`W`; approximating a unit $`w`
+of $`W` modulo $`p^{2k + 1}` by some $`x \in V` then makes $`w / x` an $`n`-th power. Hence every
+nonzero $`b \in L` whose value $`|b|` is the value of an element of $`K` factors as
+$`b = c \cdot u^n` with $`c \in K` and $`u` a unit of $`W`, for each $`n \ge 1`, and every value
+$`\alpha` of $`L` with $`\alpha^n` a value of $`K` is the value of some $`t \in L` with
+$`t^n \in K`. These radicals are what Prestel–Roquette's study of algebraically closed subfields of
+p-adically closed fields, and of the radical structure of their algebraic extensions, is built from.
 
-Over a henselian `V`, an algebraic extension `(L, W)` of the same p-rank with the same value group
-is `K` itself (Lemma 3.7). For a finite extension of degree `n`, an element `x` of trace zero is
-`0`. Otherwise `x = c z` with `c ∈ K` and `z` a unit of `W`. Since `K` and `L` have the same
-p-rank, `z = a + p ^ m w` with `a ∈ V`, `w ∈ W` and `m` one more than the exponent of `p` in `n`.
-As `V` is henselian, `W` is the integral closure of `V` in `L`, so the trace of `w` lies in `V`,
-and taking traces gives `0 = n a + p ^ m Tr(w)`. Here `a` is a unit, so
-`|p| ^ (m - 1) = |n| ≤ |p| ^ m`, which is absurd. Every `x ∈ L` is then the element `Tr(x) / n`
-of `K` plus an element of trace zero. An algebraic extension reduces to the finite extensions
-`K(x)`.
+Over a henselian $`V`, an algebraic extension $`(L, W)` of the same p-rank with the same value group
+is $`K` itself (Lemma 3.7). For a finite extension of degree $`n`, an element $`x` of trace zero is
+$`0`. Otherwise $`x = c z` with $`c \in K` and $`z` a unit of $`W`. Since $`K` and $`L` have the
+same p-rank, $`z = a + p^m w` with $`a \in V`, $`w \in W` and $`m` one more than the exponent of
+$`p` in $`n`. As $`V` is henselian, $`W` is the integral closure of $`V` in $`L`, so the trace of
+$`w` lies in $`V`, and taking traces gives $`0 = n a + p^m \operatorname{Tr}(w)`. Here $`a` is a
+unit, so $`|p|^{m - 1} = |n| \le |p|^m`, which is absurd. Every $`x \in L` is then the element
+$`\operatorname{Tr}(x) / n` of $`K` plus an element of trace zero. An algebraic extension reduces to
+the finite extensions $`K(x)`.
 
 ## Main results
 
-* `TauCeti.IsPValuation.exists_eq_algebraMap_add_pow_mul_of_comap_eq`: if `V` and `W` have the
-  same p-rank, every element of `W` is congruent to an element of `V` modulo `p ^ m`, for every
-  `m`.
-* `TauCeti.IsPValuation.of_comap_eq_of_forall_exists_eq_algebraMap_add_mul`: conversely, if every
-  element of `W` is congruent modulo `p` to an element of `V`, then `W` is a p-valuation of the
-  p-rank of `V`.
-* `TauCeti.IsPValuation.exists_eq_algebraMap_mul_pow_of_comap_eq`: if moreover `W` is henselian,
-  every `b ∈ L` with `|b| = |c|` for some `c ∈ K` is `c' · uⁿ` with `c' ∈ K` and `|u| = 1`, for
-  every `n ≠ 0`.
-* `TauCeti.IsPValuation.exists_valuation_eq_and_pow_eq_algebraMap_of_comap_eq`: under the same
-  hypotheses, if `|sⁿ| = |c|` with `c ∈ K` and `n ≠ 0`, then `|s| = |t|` for some `t ∈ L` with
-  `tⁿ ∈ K`.
-* `TauCeti.IsPValuation.valuation_le_valuation_algebraMap_of_comap_eq`: an element of `K` with
-  the largest value below `1` in `K` has the largest value below `1` in `L`.
-* `TauCeti.IsPValuation.algebraMap_surjective_of_forall_exists_valuation_eq`: an algebraic
+* {forward}`TauCeti.IsPValuation.exists_eq_algebraMap_add_pow_mul_of_comap_eq`: if $`V` and $`W`
+  have the same p-rank, every element of $`W` is congruent to an element of $`V` modulo $`p^m`, for
+  every $`m`.
+* {forward}`TauCeti.IsPValuation.of_comap_eq_of_forall_exists_eq_algebraMap_add_mul`: conversely, if
+  every element of $`W` is congruent modulo $`p` to an element of $`V`, then $`W` is a p-valuation
+  of the p-rank of $`V`.
+* {forward}`TauCeti.IsPValuation.exists_eq_algebraMap_mul_pow_of_comap_eq`: if moreover $`W` is
+  henselian, every $`b \in L` with $`|b| = |c|` for some $`c \in K` is $`c' \cdot u^n` with
+  $`c' \in K` and $`|u| = 1`, for every $`n \ne 0`.
+* {forward}`TauCeti.IsPValuation.exists_valuation_eq_and_pow_eq_algebraMap_of_comap_eq`: under the
+  same hypotheses, if $`|s^n| = |c|` with $`c \in K` and $`n \ne 0`, then $`|s| = |t|` for some
+  $`t \in L` with $`t^n \in K`.
+* {forward}`TauCeti.IsPValuation.valuation_le_valuation_algebraMap_of_comap_eq`: an element of $`K`
+  with the largest value below $`1` in $`K` has the largest value below $`1` in $`L`.
+* {forward}`TauCeti.IsPValuation.algebraMap_surjective_of_forall_exists_valuation_eq`: an algebraic
   extension of the same p-rank of a henselian p-valued field, with the same value group, is
   trivial (Lemma 3.7).
 
 ## References
 
-The proofs follow A. Prestel and P. Roquette, *Formally p-adic Fields*, Lecture Notes in
+The proofs follow A. Prestel and P. Roquette, _Formally p-adic Fields_, Lecture Notes in
 Mathematics 1050, Springer, 1984, §3: Lemma 3.6, the last step of Lemma 3.5, and Lemma 3.7
 (p.48).
 -/
@@ -82,9 +86,9 @@ open IsLocalRing Module
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {p d : ℕ} {V : ValuationSubring K}
   {W : ValuationSubring L}
 
-/-- **Approximation by a subfield of the same p-rank.** Let `W` prolong `V` along `K → L`, both
-p-valuations of p-rank `d`. Then every `y ∈ W` is `x + p ^ m z` with `x ∈ V` and `z ∈ W`, for
-every natural number `m`. -/
+/-- *Approximation by a subfield of the same p-rank.* Let {lean}`W` prolong {lean}`V` along
+$`K \to L`, both p-valuations of p-rank {lean}`d`. Then every $`y \in W` is $`x + p^m z` with
+$`x \in V` and $`z \in W`, for every natural number {lean}`m`. -/
 theorem exists_eq_algebraMap_add_pow_mul_of_comap_eq (hV : IsPValuation p d V)
     (hW : IsPValuation p d W) (hVW : W.comap (algebraMap K L) = V) (m : ℕ) {y : L} (hy : y ∈ W) :
     ∃ x ∈ V, ∃ z ∈ W, y = algebraMap K L x + (p : L) ^ m * z := by
@@ -115,11 +119,11 @@ theorem exists_eq_algebraMap_add_pow_mul_of_comap_eq (hV : IsPValuation p d V)
     simp only [map_add, map_mul, map_pow, map_natCast]
     ring
 
-/-- **The same p-rank from approximation by a subfield.** Let `W` prolong `V` along `K → L`, with
-`V` a p-valuation of p-rank `d`. If every `y ∈ W` is `x + p z` with `x ∈ V` and `z ∈ W`, then `W`
-is a p-valuation of p-rank `d`: the embedding of `V / pV` into `W / pW` is onto. This is the
-converse of the case `m = 1` of
-`TauCeti.IsPValuation.exists_eq_algebraMap_add_pow_mul_of_comap_eq`. -/
+/-- *The same p-rank from approximation by a subfield.* Let {lean}`W` prolong {lean}`V` along
+$`K \to L`, with {lean}`V` a p-valuation of p-rank {lean}`d`. If every $`y \in W` is $`x + p z` with
+$`x \in V` and $`z \in W`, then {lean}`W` is a p-valuation of p-rank {lean}`d`: the embedding of
+$`V / pV` into $`W / pW` is onto. This is the converse of the case $`m = 1` of
+{name}`TauCeti.IsPValuation.exists_eq_algebraMap_add_pow_mul_of_comap_eq`. -/
 theorem of_comap_eq_of_forall_exists_eq_algebraMap_add_mul (hV : IsPValuation p d V)
     (hVW : W.comap (algebraMap K L) = V)
     (h : ∀ y ∈ W, ∃ x ∈ V, ∃ z ∈ W, y = algebraMap K L x + p * z) : IsPValuation p d W := by
@@ -139,10 +143,10 @@ theorem of_comap_eq_of_forall_exists_eq_algebraMap_add_mul (hV : IsPValuation p 
     push_cast [RingHom.coe_restrict_apply]
     linear_combination hyxz)⟩
 
-/-- **Radical factorization over a subfield of the same p-rank** (Prestel–Roquette, Lemma 3.6).
-Let `W` be henselian and prolong `V` along `K → L`, both p-valuations of p-rank `d`, and let
-`n ≠ 0`. If `b ∈ L` has the value of some `c ∈ K`, then `b = c' · uⁿ` for some `c' ∈ K` and some
-`u ∈ L` of value `1`. -/
+/-- *Radical factorization over a subfield of the same p-rank* (Prestel–Roquette, Lemma 3.6). Let
+{lean}`W` be henselian and prolong {lean}`V` along $`K \to L`, both p-valuations of p-rank
+{lean}`d`, and let $`n \ne 0`. If $`b \in L` has the value of some $`c \in K`, then
+$`b = c' \cdot u^n` for some $`c' \in K` and some $`u \in L` of value $`1`. -/
 theorem exists_eq_algebraMap_mul_pow_of_comap_eq (hV : IsPValuation p d V)
     (hW : IsPValuation p d W) [HenselianRing W (maximalIdeal W)]
     (hVW : W.comap (algebraMap K L) = V) {n : ℕ} (hn : n ≠ 0) {b : L} {c : K}
@@ -189,10 +193,10 @@ theorem exists_eq_algebraMap_mul_pow_of_comap_eq (hV : IsPValuation p d V)
   simp only [hw_def, MulMemClass.coe_mul, SubmonoidClass.coe_pow] at this
   rw [map_mul, mul_assoc, ← this, mul_div_cancel₀ _ hc']
 
-/-- **Values of radicals over a subfield of the same p-rank** (Prestel–Roquette, last step of
-Lemma 3.5). Let `W` be henselian and prolong `V` along `K → L`, both p-valuations of p-rank `d`,
-and let `n ≠ 0`. If `sⁿ` has the value of some element of `K`, then `s` has the value of some
-`t ∈ L` with `tⁿ ∈ K`. -/
+/-- *Values of radicals over a subfield of the same p-rank* (Prestel–Roquette, last step of Lemma
+3.5). Let {lean}`W` be henselian and prolong {lean}`V` along $`K \to L`, both p-valuations of p-rank
+{lean}`d`, and let $`n \ne 0`. If $`s^n` has the value of some element of {lean}`K`, then {lean}`s`
+has the value of some $`t \in L` with $`t^n \in K`. -/
 theorem exists_valuation_eq_and_pow_eq_algebraMap_of_comap_eq (hV : IsPValuation p d V)
     (hW : IsPValuation p d W) [HenselianRing W (maximalIdeal W)]
     (hVW : W.comap (algebraMap K L) = V) {n : ℕ} (hn : n ≠ 0) {s : L} {c : K}
@@ -205,10 +209,10 @@ theorem exists_valuation_eq_and_pow_eq_algebraMap_of_comap_eq (hV : IsPValuation
   refine ⟨s / u, by rw [map_div₀, hu, div_one], c', ?_⟩
   rw [div_pow, hsu, mul_div_cancel_right₀ _ (pow_ne_zero n hu0)]
 
-/-- **The largest value below `1` does not change in an extension of the same p-rank.** Let
-`(L, W) / (K, V)` be an extension of p-valued fields of the same p-rank, and let `π ∈ K` have the
-largest value below `1` among the values of `K`. Then every value of `L` below `1` is at most
-`|π|`. -/
+/-- *The largest value below $`1` does not change in an extension of the same p-rank.* Let
+$`(L, W) / (K, V)` be an extension of p-valued fields of the same p-rank, and let $`\pi \in K` have
+the largest value below $`1` among the values of {lean}`K`. Then every value of {lean}`L` below $`1`
+is at most $`|\pi|`. -/
 theorem valuation_le_valuation_algebraMap_of_comap_eq (hV : IsPValuation p d V)
     (hW : IsPValuation p d W) (hVW : W.comap (algebraMap K L) = V) {π : K}
     (hπ : ∀ a : K, V.valuation a < 1 → V.valuation a ≤ V.valuation π) {z : L}
@@ -235,8 +239,9 @@ theorem valuation_le_valuation_algebraMap_of_comap_eq (hV : IsPValuation p d V)
   rw [← W.valuation.map_one, ← map_one (algebraMap K L), hlt_iff, Valuation.map_one] at hz
   exact ((hlt_iff _ _).mp hlt).not_ge (hπ a hz)
 
-/-- The key step of `TauCeti.IsPValuation.algebraMap_surjective_of_forall_exists_valuation_eq`:
-in a finite extension satisfying its hypotheses, an element of trace zero is zero. -/
+/-- The key step of
+{forward}`TauCeti.IsPValuation.algebraMap_surjective_of_forall_exists_valuation_eq`: in a finite
+extension satisfying its hypotheses, an element of trace zero is zero. -/
 private theorem eq_zero_of_trace_eq_zero [FiniteDimensional K L] (hV : IsPValuation p d V)
     (hW : IsPValuation p d W) [HenselianRing V (maximalIdeal V)]
     (hVW : W.comap (algebraMap K L) = V)
@@ -305,10 +310,11 @@ private theorem algebraMap_surjective_of_finiteDimensional [FiniteDimensional K 
     (eq_zero_of_trace_eq_zero hV hW hVW hval ?_)).symm⟩
   rw [map_sub, Algebra.trace_algebraMap, nsmul_eq_mul, mul_div_cancel₀ _ hn, sub_self]
 
-/-- **An algebraic extension of the same p-rank with the same value group is trivial**
-(Prestel–Roquette, Lemma 3.7). Let `V` be a henselian p-valuation of p-rank `d` on `K`, and
-`L / K` an algebraic extension with a p-valuation `W` of p-rank `d` prolonging `V`. If every value
-of `W` is the value of an element of `K`, then `L = K`. -/
+/-- *An algebraic extension of the same p-rank with the same value group is trivial*
+(Prestel–Roquette, Lemma 3.7). Let {lean}`V` be a henselian p-valuation of p-rank {lean}`d` on
+{lean}`K`, and $`L / K` an algebraic extension with a p-valuation {lean}`W` of p-rank {lean}`d`
+prolonging {lean}`V`. If every value of {lean}`W` is the value of an element of {lean}`K`, then
+$`L = K`. -/
 theorem algebraMap_surjective_of_forall_exists_valuation_eq [Algebra.IsAlgebraic K L]
     (hV : IsPValuation p d V) (hW : IsPValuation p d W) [HenselianRing V (maximalIdeal V)]
     (hVW : W.comap (algebraMap K L) = V)

@@ -7,58 +7,64 @@ module
 
 public import TauCeti.Algebra.Category.FilteredFrobeniusModule.Basic
 public import TauCeti.RingTheory.Valuation.PeriodTruncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fontaine's truncated valuation ring as a filtered Frobenius module
 
-Let `E` be a field with a valuation `v`, let `p` be a prime with `0 < v p < 1`, and let `r` be a
-natural number with `r < p - 1`. Fontaine's truncation `A = Valuation.PeriodTruncation v p r` of
-the integers of `v` carries the filtration `Filⁱ A = Valuation.periodFiltration v p r i` and the
-divided Frobenius maps `φᵢ [x] = [x ^ p / (-p) ^ i]` (`Valuation.periodFrobenius`).
+Let $`E` be a field with a valuation $`v`, let $`p` be a prime with $`0 < v(p) < 1`, and let $`r` be
+a natural number with $`r < p - 1`. Fontaine's truncation $`A` of the integers of $`v`
+({name}`Valuation.PeriodTruncation` of $`v`, $`p`, $`r`) carries the filtration
+$`\operatorname{Fil}^i A` ({name}`Valuation.periodFiltration` of $`v`, $`p`, $`r`, $`i`) and the
+divided Frobenius maps $`\varphi_i [x] = [x^p / (-p)^i]` ({name}`Valuation.periodFrobenius`).
 
-Let `Λ` be a commutative ring with a Frobenius lift `σ` acting on the integers of `v`, such as
-`W(k)` with its Witt-vector Frobenius when `E` is an algebraic extension of `K = Frac W(k)`. This
-file makes `A` an object of the category `TauCeti.FilteredFrobeniusModule σ p` of filtered
-Frobenius modules over `(Λ, σ, p)`, in which Fontaine–Laffaille modules live: the filtration is
-`Filⁱ A` for `i ≥ 0` and all of `A` for `i ≤ 0`, the divided Frobenius map in degree `i ≥ 0` is
-`φᵢ`, and in negative degrees it is zero, as it must be in a ring killed by `p`. The relation
-`φᵢ = p • φᵢ₊₁` on `Filⁱ⁺¹ A` holds because both sides vanish. A field map `E → E'` along which
-the valuations are equivalent and which is compatible with the actions of `Λ` induces a morphism
-of these objects, functorially.
+Let $`\Lambda` be a commutative ring with a Frobenius lift $`\sigma` acting on the integers of $`v`,
+such as $`W(k)` with its Witt-vector Frobenius when $`E` is an algebraic extension of
+$`K = \operatorname{Frac} W(k)`. This file makes $`A` an object of the category
+{name}`TauCeti.FilteredFrobeniusModule` of filtered Frobenius modules over
+$`(\Lambda, \sigma, p)`, in which Fontaine–Laffaille modules live: the filtration is
+$`\operatorname{Fil}^i A` for $`i \ge 0` and all of $`A` for $`i \le 0`, the divided Frobenius
+map in degree $`i \ge 0` is $`\varphi_i`, and in negative degrees it is zero, as it must be in a
+ring killed by $`p`. The relation $`\varphi_i = p \cdot \varphi_{i+1}` on
+$`\operatorname{Fil}^{i+1} A` holds because both sides vanish. A field map $`E \to E'` along
+which the valuations are equivalent and which is compatible with the actions of $`\Lambda` induces
+a morphism of these objects, functorially.
 
-Morphisms from a Fontaine–Laffaille module `M` killed by `p` into this object form Fontaine's
-group of period solutions `J(M, E)`; over an algebraic closure of `K` it is the torsion
-crystalline representation attached to `M`, and counting it over smaller fields bounds the
+Morphisms from a Fontaine–Laffaille module $`M` killed by $`p` into this object form Fontaine's
+group of period solutions $`J(M, E)`; over an algebraic closure of $`K` it is the torsion
+crystalline representation attached to $`M`, and counting it over smaller fields bounds the
 ramification of the splitting field of that representation.
 
 The underlying module need not have finite length, so the object lies in the ambient category
-`TauCeti.FilteredFrobeniusModule σ p` rather than in Fontaine and Laffaille's torsion
-subcategory.
+{name}`TauCeti.FilteredFrobeniusModule` over $`(\Lambda, \sigma, p)` rather than in Fontaine and
+Laffaille's torsion subcategory.
 
 ## Main definitions
 
-* `Valuation.PeriodTruncation.filteredFrobeniusModule`: the truncation `A` as a filtered
-  Frobenius module over `(Λ, σ, p)`.
-* `Valuation.PeriodTruncation.filteredFrobeniusModuleMap`: the `Λ`-algebra map of truncations
-  `Valuation.PeriodTruncation.mapAlgHom` induced by a field map compatible with the valuations
-  and the actions of `Λ`, as a morphism of filtered Frobenius modules.
+* {forward}`Valuation.PeriodTruncation.filteredFrobeniusModule`: the truncation $`A` as a filtered
+  Frobenius module over $`(\Lambda, \sigma, p)`.
+* {forward}`Valuation.PeriodTruncation.filteredFrobeniusModuleMap`: the $`\Lambda`-algebra map of
+  truncations {name}`Valuation.PeriodTruncation.mapAlgHom` induced by a field map compatible with
+  the valuations and the actions of $`\Lambda`, as a morphism of filtered Frobenius modules.
 
 ## Main results
 
-* `Valuation.PeriodTruncation.filteredFrobeniusModule_phi_natCast`,
-  `Valuation.PeriodTruncation.filteredFrobeniusModule_phi_of_neg`: the divided Frobenius maps of
-  the object are `φᵢ` in degree `i ≥ 0` and zero in negative degrees.
-* `Valuation.PeriodTruncation.isSupportedIn_filteredFrobeniusModule`: the filtration is
-  supported in `[0, r]`.
-* `Valuation.PeriodTruncation.filteredFrobeniusModuleMap_id`,
-  `Valuation.PeriodTruncation.filteredFrobeniusModuleMap_comp`: the induced morphisms are
+* {forward}`Valuation.PeriodTruncation.filteredFrobeniusModule_phi_natCast`,
+  {forward}`Valuation.PeriodTruncation.filteredFrobeniusModule_phi_of_neg`: the divided Frobenius
+  maps of the object are $`\varphi_i` in degree $`i \ge 0` and zero in negative degrees.
+* {forward}`Valuation.PeriodTruncation.isSupportedIn_filteredFrobeniusModule`: the filtration is
+  supported in $`[0, r]`.
+* {forward}`Valuation.PeriodTruncation.filteredFrobeniusModuleMap_id`,
+  {forward}`Valuation.PeriodTruncation.filteredFrobeniusModuleMap_comp`: the induced morphisms are
   functorial.
 
 ## References
 
-* J.-M. Fontaine, *Schémas propres et lisses sur Z*, Proceedings of the Indo-French Conference on
+* J.-M. Fontaine, _Schémas propres et lisses sur Z_, Proceedings of the Indo-French Conference on
   Geometry (Bombay, 1989), Hindustan Book Agency (1993), 43–56; §3.2.
-* J.-M. Fontaine and G. Laffaille, *Construction de représentations p-adiques*, Ann. Sci. École
+* J.-M. Fontaine and G. Laffaille, _Construction de représentations p-adiques_, Ann. Sci. École
   Norm. Sup. (4) 15 (1982), §0.4.
 -/
 
@@ -77,11 +83,12 @@ variable {E : Type u} {Γ₀ : Type*} [Field E] [LinearOrderedCommGroupWithZero 
 namespace PeriodTruncation
 
 variable (v p r) in
-/-- **Fontaine's truncated valuation ring as a filtered Frobenius module** over `(Λ, σ, p)`: the
-truncation `A = Valuation.PeriodTruncation v p r` with `Filⁱ A = Valuation.periodFiltration v p r i`
-for `i ≥ 0` and `Filⁱ A = A` for `i ≤ 0`, and with divided Frobenius maps `φᵢ` in degrees
-`i ≥ 0` and zero in negative degrees. The ring `Λ`, such as `W(k)`, acts through the integers of
-`v`, and `σ` is a Frobenius lift on `Λ`. -/
+/-- *Fontaine's truncated valuation ring as a filtered Frobenius module* over
+$`(\Lambda, \sigma, p)`: the truncation $`A` = {name}`Valuation.PeriodTruncation` of $`v`, $`p` and
+$`r` with $`\operatorname{Fil}^i A` = {name}`Valuation.periodFiltration` of $`v`, $`p`, $`r` and
+$`i` for $`i \ge 0` and $`\operatorname{Fil}^i A = A` for $`i \le 0`, and with divided Frobenius
+maps $`\varphi_i` in degrees $`i \ge 0` and zero in negative degrees. The ring {lean}`Λ`, such as
+$`W(k)`, acts through the integers of {lean}`v`, and {lean}`σ` is a Frobenius lift on {lean}`Λ`. -/
 @[expose] noncomputable def filteredFrobeniusModule (hσ : DeltaRing.IsFrobeniusLift p σ)
     (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1) (hr : r + 1 < p) :
     FilteredFrobeniusModule σ (p : Λ) where
@@ -105,27 +112,28 @@ for `i ≥ 0` and `Filⁱ A = A` for `i ≤ 0`, and with divided Frobenius maps 
 variable (hσ : DeltaRing.IsFrobeniusLift p σ) (hp0 : (p : E) ≠ 0) (hp1 : v (p : E) < 1)
   (hr : r + 1 < p)
 
-/-- The filtration step of the object in degree `i` is `Filⁱ A` for `i ≥ 0`, read through
-`Int.toNat`, so it is `Fil⁰ A = A` for `i ≤ 0`. -/
+/-- The filtration step of the object in degree {lean}`i` is $`\operatorname{Fil}^i A` for
+$`i \ge 0`, read through {name}`Int.toNat`, so it is $`\operatorname{Fil}^0 A = A` for $`i \le 0`.
+-/
 theorem filteredFrobeniusModule_fil (i : ℤ) :
     (filteredFrobeniusModule v p r hσ hp0 hp1 hr).fil i =
       (v.periodFiltration p r i.toNat).restrictScalars Λ :=
   (rfl)
 
-/-- Membership in the filtration step of the object in degree `i`. -/
+/-- Membership in the filtration step of the object in degree {lean}`i`. -/
 theorem mem_filteredFrobeniusModule_fil {i : ℤ} {x : v.PeriodTruncation p r} :
     x ∈ (filteredFrobeniusModule v p r hσ hp0 hp1 hr).fil i ↔
       x ∈ v.periodFiltration p r i.toNat :=
   Iff.rfl
 
-/-- In degree `i ≥ 0`, the filtration step of the object is `Filⁱ A`. -/
+/-- In degree $`i \ge 0`, the filtration step of the object is $`\operatorname{Fil}^i A`. -/
 @[simp]
 theorem filteredFrobeniusModule_fil_natCast (i : ℕ) :
     (filteredFrobeniusModule v p r hσ hp0 hp1 hr).fil i =
       (v.periodFiltration p r i).restrictScalars Λ := by
   rw [filteredFrobeniusModule_fil, Int.toNat_natCast]
 
-/-- In degree `i ≤ 0`, the filtration step of the object is all of `A`. -/
+/-- In degree $`i \le 0`, the filtration step of the object is all of $`A`. -/
 theorem filteredFrobeniusModule_fil_of_nonpos {i : ℤ} (hi : i ≤ 0) :
     (filteredFrobeniusModule v p r hσ hp0 hp1 hr).fil i = ⊤ := by
   rw [filteredFrobeniusModule_fil, Int.toNat_of_nonpos hi, periodFiltration_zero,
@@ -133,8 +141,8 @@ theorem filteredFrobeniusModule_fil_of_nonpos {i : ℤ} (hi : i ≤ 0) :
   -- The two tops differ only in the instance path to the module structure of the carrier.
   rfl
 
-/-- The divided Frobenius map of the object in degree `i` is `φᵢ` for `i ≥ 0`, read through
-`Int.toNat`, and zero for `i < 0`. -/
+/-- The divided Frobenius map of the object in degree {lean}`i` is $`\varphi_i` for $`i \ge 0`, read
+through {name}`Int.toNat`, and zero for $`i < 0`. -/
 theorem filteredFrobeniusModule_phi (i : ℤ)
     (x : (filteredFrobeniusModule v p r hσ hp0 hp1 hr).fil i) :
     (filteredFrobeniusModule v p r hσ hp0 hp1 hr).phi i x =
@@ -146,7 +154,8 @@ theorem filteredFrobeniusModule_phi (i : ℤ)
   · simp only [filteredFrobeniusModule, hi, ↓reduceIte]
     exact LinearMap.zero_apply x
 
-/-- In degree `i ≥ 0`, the divided Frobenius map of the object is `φᵢ [x] = [x ^ p / (-p) ^ i]`. -/
+/-- In degree $`i \ge 0`, the divided Frobenius map of the object is
+$`\varphi_i [x] = [x^p / (-p)^i]`. -/
 @[simp]
 theorem filteredFrobeniusModule_phi_natCast (i : ℕ) (x : v.PeriodTruncation p r)
     (hx : x ∈ v.periodFiltration p r i) :
@@ -167,7 +176,7 @@ theorem filteredFrobeniusModule_phi_of_neg {i : ℤ} (hi : i < 0)
     (filteredFrobeniusModule v p r hσ hp0 hp1 hr).phi i x = 0 := by
   simp [filteredFrobeniusModule_phi, not_le.2 hi]
 
-/-- The filtration of the truncation is supported in `[0, r]`. -/
+/-- The filtration of the truncation is supported in $`[0, r]`. -/
 theorem isSupportedIn_filteredFrobeniusModule :
     (filteredFrobeniusModule v p r hσ hp0 hp1 hr).IsSupportedIn 0 r :=
   (FilteredFrobeniusModule.isSupportedIn_iff _ _ _).2
@@ -186,10 +195,10 @@ variable {E' E'' : Type u} {Γ₀' Γ₀'' : Type*} [Field E'] [Field E'']
 
 variable (hp0' : (p : E') ≠ 0) (hp1' : v' (p : E') < 1)
 
-/-- The morphism of filtered Frobenius modules `A(E) → A(E')` induced by a field map
-`g : E → E'` along which the valuations are equivalent and which is compatible with the actions
-of `Λ` on the integers; for instance a `K`-embedding of algebraic extensions of
-`K = Frac W(k)`, with `Λ = W(k)`. -/
+/-- The morphism of filtered Frobenius modules $`A(E) \to A(E')` induced by a field map
+$`g : E \to E'` along which the valuations are equivalent and which is compatible with the actions
+of {lean}`Λ` on the integers; for instance a $`K`-embedding of algebraic extensions of
+$`K = \operatorname{Frac} W(k)`, with $`\Lambda = W(k)`. -/
 noncomputable def filteredFrobeniusModuleMap (g : E →+* E') (hg : (v'.comap g).IsEquiv v)
     (hgΛ : ∀ c : Λ, g (algebraMap Λ v.integer c) = algebraMap Λ v'.integer c) :
     filteredFrobeniusModule v p r hσ hp0 hp1 hr ⟶
@@ -221,7 +230,7 @@ theorem filteredFrobeniusModuleMap_hom_apply (g : E →+* E') (hg : (v'.comap g)
     (filteredFrobeniusModuleMap hσ hp0 hp1 hr hp0' hp1' g hg hgΛ).hom x = map p r g hg x :=
   congrFun (coe_mapAlgHom hg hgΛ) x
 
-/-- The identity of `E` induces the identity morphism of the truncation. -/
+/-- The identity of {lean}`E` induces the identity morphism of the truncation. -/
 @[simp]
 theorem filteredFrobeniusModuleMap_id (hg : (v.comap (RingHom.id E)).IsEquiv v)
     (hgΛ : ∀ c : Λ, RingHom.id E (algebraMap Λ v.integer c) = algebraMap Λ v.integer c) :

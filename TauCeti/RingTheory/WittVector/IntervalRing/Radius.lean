@@ -9,35 +9,42 @@ public import TauCeti.RingTheory.WittVector.IntervalRing.Basic
 public import TauCeti.RingTheory.WittVector.RadiusRing
 public import TauCeti.RingTheory.Huber.WeightedEval.UniversalProperty
 
+set_option doc.verso true
+
 /-!
 # Radius rings inside interval rings
 
-For `0 < ρ₁ ≤ ρ₂ < 1`, the radius ring with Gauss norm `λ_{ρ₂}` embeds isometrically in
-the interval ring with norm `max(λ_{ρ₁}, λ_{ρ₂})`. On Witt vectors, and hence after inverting
-`[ϖ]`, the maximum is `λ_{ρ₂}`. Completing therefore gives a closed coefficient ring in
-the interval ring. Adjoining the inverse of `p` to this coefficient ring gives a dense subring.
+For $`0 < \rho_1 \le \rho_2 < 1`, the radius ring with Gauss norm $`\lambda_{\rho_2}` embeds
+isometrically in the interval ring with norm $`\max(\lambda_{\rho_1}, \lambda_{\rho_2})`. On Witt
+vectors, and hence after inverting $`[\varpi]`, the maximum is $`\lambda_{\rho_2}`. Completing
+therefore gives a closed coefficient ring in the interval ring. Adjoining the inverse of $`p` to
+this coefficient ring gives a dense subring.
 These maps are the coefficient maps used in restricted-series presentations of interval rings.
-Quantitatively, every element of `𝕎 O[1/(p [ϖ])]` is a polynomial in `p⁻¹` with coefficients in
-`𝕎 O[1/[ϖ]]` whose weighted norms are bounded by its interval norm (Kedlaya's estimate (4.9.1)).
-If `v(ϖ)^b ≤ ρ₁^a` with `a ≠ 0`, evaluation at `[ϖ]^b/p^a` defines a continuous map from the
-one-variable restricted series ring over the radius ring with dense image in the interval ring.
-The constructions use Mathlib’s `UniformSpace.Completion.mapRingHom` and
-`TauCeti.Huber.existsUnique_continuous_ringHom_weightedRestrictedSubring`.
+Quantitatively, every element of $`\mathbb{W} O[1/(p [\varpi])]` is a polynomial in $`p^{-1}`
+with coefficients in $`\mathbb{W} O[1/[\varpi]]` whose weighted norms are bounded by its interval
+norm (Kedlaya's estimate (4.9.1)).
+If $`v(\varpi)^b \le \rho_1^a` with $`a \ne 0`, evaluation at $`[\varpi]^b/p^a` defines a
+continuous map from the one-variable restricted series ring over the radius ring with dense
+image in the interval ring.
+The constructions use Mathlib’s {name}`UniformSpace.Completion.mapRingHom` and
+{name}`TauCeti.Huber.existsUnique_continuous_ringHom_weightedRestrictedSubring`.
 
-The parameters are the coefficient weights in `λ_ρ(∑ [xₙ] pⁿ) = supₙ v(xₙ) ρⁿ`; they
-are related to Kedlaya's parameter `r` by `ρ = p^(-1/r)`.
+The parameters are the coefficient weights in
+$`\lambda_\rho(\sum [x_n] p^n) = \sup_n v(x_n) \rho^n`; they are related to Kedlaya's
+parameter $`r` by $`\rho = p^{-1/r}`.
 
 ## Main results
 
-* `TauCeti.WittVector.RadiusRing.isometry_toIntervalRing` : the radius ring embeds isometrically
-  in the interval ring.
-* `TauCeti.WittVector.RadiusRing.existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing`
-  : evaluation at `[ϖ]^b/p^a` out of `A^{ρ₂}⟨X⟩` has dense image.
-* `TauCeti.WittVector.IntervalLocalization.exists_sum_eq_mul_inv_pow` : Kedlaya's estimate (4.9.1).
+* {name}`TauCeti.WittVector.RadiusRing.isometry_toIntervalRing`: the radius ring embeds
+  isometrically in the interval ring.
+* Evaluation at $`[\varpi]^b/p^a` out of $`A^{\rho_2}\langle X \rangle` has dense image:
+  {forward}`RadiusRing.existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing`
+* {name}`TauCeti.WittVector.IntervalLocalization.exists_sum_eq_mul_inv_pow`: Kedlaya's
+  estimate (4.9.1).
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016,
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016,
   arXiv:1410.5160v3, Definitions 2.4 and 4.2 and Lemma 4.9.
 -/
 
@@ -64,7 +71,7 @@ local notation "B" => IntervalRing p hv hϖ hϖ' hρ₁ hρ₂
 
 namespace RadiusLocalization
 
-/-- The map `W(O)[1/[ϖ]] → W(O)[1/(p[ϖ])]`, before completion. -/
+/-- The map $`W(O)[1/[\varpi]] \to W(O)[1/(p[\varpi])]`, before completion. -/
 def toIntervalLocalization : A₀ →ₐ[𝕎 O] B₀ :=
   IsLocalization.Away.liftAlgHom (teichmuller p ϖ)
     (f := Algebra.ofId (𝕎 O) B₀)
@@ -82,7 +89,7 @@ private theorem gaussValuationAway_toIntervalLocalization_mk'
     IsLocalization.lift_mk', map_mul, map_units_inv]
   simp [IsUnit.coe_liftRight, gaussValuationAway_algebraMap]
 
-/-- For ordered radii, inverting `[ϖ]` preserves the radius norm in the interval norm. -/
+/-- For ordered radii, inverting $`[\varpi]` preserves the radius norm in the interval norm. -/
 @[simp]
 theorem norm_toIntervalLocalization (hρ : ρ₁ ≤ ρ₂) (x : A₀) :
     ‖toIntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂ x‖ = ‖x‖ := by
@@ -106,8 +113,9 @@ end RadiusLocalization
 
 namespace IntervalLocalization
 
-/-- The coefficient bound in Kedlaya's estimate: the coefficient `t i / [ϖ] ^ m` of the expansion
-of `y / s`, where `s = (p [ϖ]) ^ m`, satisfies `‖t i / [ϖ] ^ m‖ ρ₁⁻¹ ^ (m - i) ≤ ‖y / s‖`. -/
+/-- The coefficient bound in Kedlaya's estimate: the coefficient $`t i / [\varpi]^m` of the
+expansion of $`y / s`, where $`s = (p [\varpi])^m`, satisfies
+$`\|t i / [\varpi]^m\| {\rho_1^{-1}}^{m - i} \le \|y / s\|`. -/
 private theorem norm_mk'_mul_inv_pow_le
     (y : 𝕎 O) (s : Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)) {m : ℕ}
     (hm : ((p : 𝕎 O) * teichmuller p ϖ) ^ m = s) {b : 𝕎 O}
@@ -153,8 +161,8 @@ private theorem norm_mk'_mul_inv_pow_le
       (gaussValuation_mul_pow_le_of_eq_sum_add_pow_mul hv hρ₂.2 hb)
 
 
-/-- The expansion in Kedlaya's estimate: with `s = (p [ϖ]) ^ m`, the quotient `y / s` equals
-`∑ i ≤ m, (t i / [ϖ] ^ m) p⁻¹ ^ (m - i)`. -/
+/-- The expansion in Kedlaya's estimate: with $`s = (p [\varpi])^m`, the quotient $`y / s` equals
+$`\sum_{i \le m} (t(i) / [\varpi]^m) (p^{-1})^{m - i}`. -/
 private theorem mk'_eq_sum_mul_inv_pow
     (y : 𝕎 O) (s : Submonoid.powers ((p : 𝕎 O) * teichmuller p ϖ)) {m : ℕ}
     (hm : ((p : 𝕎 O) * teichmuller p ϖ) ^ m = s) {b : 𝕎 O}
@@ -195,11 +203,12 @@ private theorem mk'_eq_sum_mul_inv_pow
   · simp [ht₂, mul_comm]
 
 
-/-- **Kedlaya's estimate (4.9.1)** in the normalisation `λ_ρ(p) = ρ`. Every
-`d ∈ 𝕎 O[1/(p [ϖ])]` is a polynomial `∑_{i ≤ m} zᵢ p^(-(m - i))` in `p⁻¹` whose coefficients `zᵢ`
-lie in `𝕎 O[1/[ϖ]]` and satisfy `λ_{ρ₂}(zᵢ) ρ₁^(-(m - i)) ≤ λ_{[ρ₁, ρ₂]}(d)`. Writing
-`d = y / (p [ϖ]) ^ m` and splitting `y = ∑_{i < m} [yᵢ] pⁱ + pᵐ b`, one takes `zᵢ = [yᵢ] / [ϖ] ^ m`
-for `i < m` and `zₘ = b / [ϖ] ^ m`. -/
+/-- *Kedlaya's estimate (4.9.1)* in the normalisation $`\lambda_\rho(p) = \rho`. Every
+$`d \in \mathbb{W} O[1/(p [\varpi])]` is a polynomial $`\sum_{i \le m} z_i p^{-(m - i)}` in
+$`p^{-1}` whose coefficients $`z_i` lie in $`\mathbb{W} O[1/[\varpi]]` and satisfy
+$`\lambda_{\rho_2}(z_i) \rho_1^{-(m - i)} \le \lambda_{[\rho_1, \rho_2]}(d)`. Writing
+$`d = y / (p [\varpi])^m` and splitting $`y = \sum_{i < m} [y_i] p^i + p^m b`, one takes
+$`z_i = [y_i] / [\varpi]^m` for $`i < m` and $`z_m = b / [\varpi]^m`. -/
 theorem exists_sum_eq_mul_inv_pow (d : B₀) :
     ∃ (m : ℕ) (z : ℕ → A₀),
       (∀ i ≤ m, ‖z i‖ * (ρ₁ : ℝ)⁻¹ ^ (m - i) ≤ ‖d‖) ∧
@@ -222,8 +231,8 @@ end IntervalLocalization
 
 namespace RadiusRing
 
-/-- The coefficient map from the radius ring with weight `ρ₂` to the interval ring with
-endpoint weights `ρ₁ ≤ ρ₂`, obtained by completing the localisation map. -/
+/-- The coefficient map from the radius ring with weight {lean}`ρ₂` to the interval ring with
+endpoint weights $`\rho_1 \le \rho_2`, obtained by completing the localisation map. -/
 def toIntervalRing (hρ : ρ₁ ≤ ρ₂) : A →+* B :=
   Completion.mapRingHom (RadiusLocalization.toIntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂).toRingHom
     (RadiusLocalization.isometry_toIntervalLocalization p hv hϖ hϖ' hρ₁ hρ₂ hρ).continuous
@@ -261,7 +270,7 @@ theorem isClosed_range_toIntervalRing (hρ : ρ₁ ≤ ρ₂) :
   (isometry_toIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ hρ).isClosedEmbedding.isClosed_range
 
 /-- Every element of the uncompleted interval localisation becomes a coefficient after
-multiplication by a power of `p`. -/
+multiplication by a power of {lean}`p`. -/
 theorem exists_coe_mul_natCast_pow_eq_toIntervalRing (hρ : ρ₁ ≤ ρ₂) (x : B₀) :
     ∃ (n : ℕ) (a : A),
       (x : B) * (p : B) ^ n = toIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ hρ a := by
@@ -287,9 +296,9 @@ theorem exists_coe_mul_natCast_pow_eq_toIntervalRing (hρ : ρ₁ ≤ ρ₂) (x 
   -- Mathlib does not expose an application lemma for `Completion.coeRingHom`.
   convert h using 1 <;> rfl
 
-/-- Adjoining `p⁻¹` to the image of the radius ring gives a dense subring of the interval
+/-- Adjoining $`p^{-1}` to the image of the radius ring gives a dense subring of the interval
 ring. Equivalently, elements which become coefficients after multiplication by some power
-of `p` are dense. -/
+of {lean}`p` are dense. -/
 theorem dense_setOf_exists_mul_natCast_pow_eq_toIntervalRing (hρ : ρ₁ ≤ ρ₂) :
     Dense {x : B | ∃ (n : ℕ) (a : A),
       x * (p : B) ^ n = toIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ hρ a} := by
@@ -298,10 +307,10 @@ theorem dense_setOf_exists_mul_natCast_pow_eq_toIntervalRing (hρ : ρ₁ ≤ ρ
   exact exists_coe_mul_natCast_pow_eq_toIntervalRing p hv hϖ hϖ' hρ₁ hρ₂ hρ x
 
 open TauCeti.Huber in
-/-- Evaluation at `[ϖ]^b/p^a`, for `a ≠ 0`, gives a unique continuous map with dense image from
-the one-variable restricted series ring over the radius ring to the interval ring, whenever the
-variable has norm at most one at both endpoints, that is, `v(ϖ)^b ≤ ρ₁^a`. Uniqueness requires
-only continuity and the coefficient and variable equations. -/
+/-- Evaluation at $`[\varpi]^b/p^a`, for $`a \ne 0`, gives a unique continuous map with dense image
+from the one-variable restricted series ring over the radius ring to the interval ring, whenever the
+variable has norm at most one at both endpoints, that is, $`v(\varpi)^b \le \rho_1^a`. Uniqueness
+requires only continuity and the coefficient and variable equations. -/
 theorem existsUnique_continuous_denseRange_restrictedSeries_toIntervalRing (hρ : ρ₁ ≤ ρ₂)
     {a b : ℕ} (ha : a ≠ 0) (hab : v (algebraMap O K ϖ) ^ b ≤ ρ₁ ^ a) :
     ∃ ψ : weightedRestrictedSubring (fun _ : Fin 1 ↦ ({1} : Set A))

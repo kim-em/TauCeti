@@ -10,6 +10,8 @@ public import TauCeti.Probability.Quantile
 import TauCeti.Analysis.InnerProductSpace.Projection.DualNorm
 import TauCeti.Probability.Distributions.FisherSnedecor.Quantile
 
+set_option doc.verso true
+
 /-!
 # Scheffé's simultaneous confidence intervals
 
@@ -20,7 +22,7 @@ and the corresponding ratio of mean squares has Fisher–Snedecor law.
 
 ## References
 
-* G. A. F. Seber and A. J. Lee, *Linear Regression Analysis*, 2nd ed., §5.1.1 and A.4.11.
+* G. A. F. Seber and A. J. Lee, _Linear Regression Analysis_, 2nd ed., §5.1.1 and A.4.11.
 -/
 
 public section
@@ -63,9 +65,10 @@ private theorem scheffe_event_iff {f : ℝ} (hf : 0 ≤ f) (hSL : S ≤ L) (hm :
     Real.sq_sqrt (by positivity), div_le_iff₀ (div_pos hy hd'), div_le_iff₀ hr']
   rw [mul_comm _ (Module.finrank ℝ S : ℝ), ← mul_assoc]
 
-/-- Scheffé's intervals for all contrasts in `S` simultaneously cover their true values
-with probability `1 - α`. The model mean belongs to `L`, the residual degrees of freedom are
-`finrank ℝ Lᗮ`, and the contrast degrees of freedom are `finrank ℝ S`. -/
+/-- Scheffé's intervals for all contrasts in {lean}`S` simultaneously cover their true values with
+probability $`1 - \alpha`. The model mean belongs to {lean}`L`, the residual degrees of freedom are
+{lean}`Module.finrank ℝ Lᗮ`, and the contrast degrees of freedom are
+$`\operatorname{finrank}(\mathbb{R}, S)`. -/
 theorem measureReal_scheffe_event_eq_one_sub [DecidableEq ι] (hSL : S ≤ L) (hm : m ∈ L)
     (hr : 0 < Module.finrank ℝ S) (hd : 0 < Module.finrank ℝ Lᗮ) {σ α : ℝ}
     (hσ : σ ≠ 0) (hα : α ∈ Ioc 0 1) :

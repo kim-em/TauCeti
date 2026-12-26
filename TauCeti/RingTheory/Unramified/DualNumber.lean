@@ -10,54 +10,61 @@ public import TauCeti.RingTheory.TotallySplit
 import Mathlib.Algebra.TrivSqZeroExt.Ideal
 import TauCeti.RingTheory.Derivation.TrivSqZeroExt
 import TauCeti.RingTheory.FiniteType.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual-number criterion for unramified algebras over an algebraically closed field
 
-A point of a `k`-algebra `A` with values in the dual numbers `k[ε]` is *constant* if it is the
-composite of its base point `A → k[ε] → k` with the inclusion `k → k[ε]`. Over an algebraically
-closed field `k`, a `k`-algebra of finite type all of whose `k[ε]`-points are constant is
-formally unramified, hence a finite product of copies of `k`.
+A point of a $`k`-algebra $`A` with values in the dual numbers $`k[\varepsilon]` is _constant_ if it
+is the composite of its base point $`A \to k[\varepsilon] \to k` with the inclusion
+$`k \to k[\varepsilon]`. Over an algebraically closed field $`k`, a $`k`-algebra of finite type all
+of whose $`k[\varepsilon]`-points are constant is formally unramified, hence a finite product of
+copies of $`k`.
 
-The relative criterion compares two `k[ε]`-points of a finite-type `k`-algebra `B` that
-reduce to the same `k`-point `x` and agree on the base algebra `A`. If `Ω[B⁄A]` were
-nonzero, it would surject onto a nonzero cyclic `B`-module `B ⧸ I`. By the Nullstellensatz
-some `k`-point `x` kills `I`, and the composite `Ω[B⁄A] → B ⧸ I → k` is a nonzero
-`B`-linear map. Its composite with the universal derivation gives a nonzero `A`-derivation
-`B → k`, so the dual-number lifts `x + ε D` and `x` are distinct. The absolute criterion
-is the case `A = k`.
+The relative criterion compares two $`k[\varepsilon]`-points of a finite-type $`k`-algebra $`B` that
+reduce to the same $`k`-point $`x` and agree on the base algebra $`A`. If $`\Omega[B/A]` were
+nonzero, it would surject onto a nonzero cyclic $`B`-module $`B / I`. By the Nullstellensatz some
+$`k`-point $`x` kills $`I`, and the composite $`\Omega[B/A] \to B / I \to k` is a nonzero
+$`B`-linear map. Its composite with the universal derivation gives a nonzero $`A`-derivation
+$`B \to k`, so the dual-number lifts $`x + \varepsilon D` and $`x` are distinct. The absolute
+criterion is the case $`A = k`.
 
-Conversely, every `R`-algebra map from a formally unramified `R`-algebra into a trivial
-square-zero extension `TrivSqZeroExt R M` (for instance `R[ε]`) is constant, because the
-kernel of `TrivSqZeroExt R M → R` has square zero.
+Conversely, every $`R`-algebra map from a formally unramified $`R`-algebra into a trivial
+square-zero extension {forward_lean}`TrivSqZeroExt R M` (for instance $`R[\varepsilon]`) is
+constant, because the kernel of {forward_lean}`TrivSqZeroExt R M → R` has square zero.
 
-Once `A` is formally unramified, Mathlib's structure theory over a separably closed field gives
-`Algebra.IsFiniteSplit k A`: `A` is isomorphic to `Fin n → k`. Consequently `A` is finite and
-reduced, it has finitely many `k`-points (`Finite.algHom`), evaluation at them is an isomorphism
-onto `(A →ₐ[k] k) → k` (`Algebra.IsFiniteSplit.pi_id_bijective`), and every `k`-algebra map
-from `A` into a field over `k` factors through one of them
-(`AlgHom.exists_eq_ofId_comp_of_isFiniteSplit`).
+Once $`A` is formally unramified, Mathlib's structure theory over a separably closed field gives
+{name}`Algebra.IsFiniteSplit` for $`k` and $`A`: $`A` is isomorphic to {forward_lean}`Fin n → k`.
+Consequently $`A` is finite and reduced, it has finitely many $`k`-points ({name}`Finite.algHom`),
+evaluation at them is an isomorphism onto the functions from the set of $`k`-algebra homomorphisms
+from $`A` to $`k` into $`k` ({name}`Algebra.IsFiniteSplit.pi_id_bijective`), and every $`k`-algebra
+map from $`A` into a field over $`k` factors through one of them
+({name}`AlgHom.exists_eq_ofId_comp_of_isFiniteSplit`).
 
 ## Main results
 
-* `AlgHom.eq_ofId_comp_fstHom_comp_of_formallyUnramified`: every `R`-algebra map from a formally
-  unramified `R`-algebra into a trivial square-zero extension of `R` is constant.
-* `TauCeti.formallyUnramified_of_forall_dualNumber`: a finite-type algebra over an algebraically
-  closed field whose `k[ε]`-points are all constant is formally unramified.
-* `TauCeti.formallyUnramified_iff_forall_dualNumber`: the two statements combined, over an
+* {forward}`AlgHom.eq_ofId_comp_fstHom_comp_of_formallyUnramified`: every $`R`-algebra map from a
+  formally unramified $`R`-algebra into a trivial square-zero extension of $`R` is constant.
+* {forward}`TauCeti.formallyUnramified_of_forall_dualNumber`: a finite-type algebra over an
+  algebraically closed field whose $`k[\varepsilon]`-points are all constant is formally unramified.
+* {forward}`TauCeti.formallyUnramified_iff_forall_dualNumber`: the two statements combined, over an
   algebraically closed field and for an algebra of finite type.
-* `TauCeti.isFiniteSplit_of_forall_dualNumber`: such an algebra is a finite product of copies
-  of `k`.
-* `Algebra.FormallyUnramified.of_injective_tangent`: the relative test compares dual-number
+* {forward}`TauCeti.isFiniteSplit_of_forall_dualNumber`: such an algebra is a finite product of
+  copies of $`k`.
+* {forward}`Algebra.FormallyUnramified.of_injective_tangent`: the relative test compares dual-number
   points with the same reduction and the same restriction to the base algebra.
 
 ## References
 
-* The Stacks Project, Tag 00UM (formally unramified ring maps; `Ω = 0`).
-* Corresponding statements in a formal proof: the folder `grh` of
+* The Stacks Project, Tag 00UM (formally unramified ring maps; $`\Omega = 0`).
+* Corresponding statements in a formal proof: the folder grh of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  `Lib/Cohomology/Hodge/FixedPointFormula` (`New.Variety.ConstIfCoincident`,
-  `New.Variety.exists_isCoincidenceSet`).
+  Lib/Cohomology/Hodge/FixedPointFormula (the source's declaration New.Variety.ConstIfCoincident,
+  [New.Variety.exists\_isCoincidenceSet][FixedPointFormula-110]).
+
+[FixedPointFormula-110]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Hodge/FixedPointFormula.lean#L110
 -/
 
 public section
@@ -68,11 +75,12 @@ open Algebra
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
 
-/-- **Maps into a trivial square-zero extension of the base are constant on a formally unramified
-algebra.** Let `A` be a formally unramified `R`-algebra and `M` an `R`-module. Every `R`-algebra
-map `ψ : A → TrivSqZeroExt R M` (for instance `ψ : A → R[ε]`, where `M = R`) is the
-composite of its base point `fst ∘ ψ : A → R` with the inclusion `R → TrivSqZeroExt R M`: the
-kernel of `fst` has square zero. -/
+/-- *Maps into a trivial square-zero extension of the base are constant on a formally unramified
+algebra.* Let {lean}`A` be a formally unramified {lean}`R`-algebra and {lean}`M` an
+{lean}`R`-module. Every {lean}`R`-algebra map {lean}`ψ : A → TrivSqZeroExt R M` (for instance
+$`\psi : A \to R[\varepsilon]`, where $`M = R`) is the composite of its base point
+{lean}`fst ∘ ψ : A → R` with the inclusion {lean}`R → TrivSqZeroExt R M`: the kernel of {name}`fst`
+has square zero. -/
 theorem AlgHom.eq_ofId_comp_fstHom_comp_of_formallyUnramified [FormallyUnramified R A]
     {M : Type*} [AddCommGroup M] [Module R M] [Module Rᵐᵒᵖ M] [IsCentralScalar R M]
     (ψ : A →ₐ[R] TrivSqZeroExt R M) :
@@ -128,9 +136,10 @@ namespace TauCeti
 
 variable {k : Type*} [Field k]
 
-/-- **The dual-number criterion.** Let `k` be algebraically closed and `A` a `k`-algebra of
-finite type. If every `k`-algebra map `ψ : A → k[ε]` is constant, that is, equals its base point
-`A → k` followed by `k → k[ε]`, then `A` is formally unramified over `k`. -/
+/-- *The dual-number criterion.* Let {lean}`k` be algebraically closed and {lean}`A` a
+{lean}`k`-algebra of finite type. If every {lean}`k`-algebra map $`\psi : A \to k[\varepsilon]` is
+constant, that is, equals its base point $`A \to k` followed by $`k \to k[\varepsilon]`, then
+{lean}`A` is formally unramified over {lean}`k`. -/
 theorem formallyUnramified_of_forall_dualNumber [IsAlgClosed k] [Algebra k A] [FiniteType k A]
     (h : ∀ ψ : A →ₐ[k] DualNumber k, ψ = (ofId k (DualNumber k)).comp ((fstHom k k k).comp ψ)) :
     FormallyUnramified k A := by
@@ -141,8 +150,8 @@ theorem formallyUnramified_of_forall_dualNumber [IsAlgClosed k] [Algebra k A] [F
     _ = (ofId k (DualNumber k)).comp ((fstHom k k k).comp φ) := by rw [heq]
     _ = φ := (h φ).symm
 
-/-- **The dual-number criterion, as an equivalence.** A finite-type algebra over an
-algebraically closed field `k` is formally unramified if and only if all its `k[ε]`-points are
+/-- *The dual-number criterion, as an equivalence.* A finite-type algebra over an algebraically
+closed field {lean}`k` is formally unramified if and only if all its $`k[\varepsilon]`-points are
 constant. -/
 theorem formallyUnramified_iff_forall_dualNumber [IsAlgClosed k] [Algebra k A] [FiniteType k A] :
     FormallyUnramified k A ↔
@@ -150,11 +159,12 @@ theorem formallyUnramified_iff_forall_dualNumber [IsAlgClosed k] [Algebra k A] [
   ⟨fun _ ↦ AlgHom.eq_ofId_comp_fstHom_comp_of_formallyUnramified,
     formallyUnramified_of_forall_dualNumber⟩
 
-/-- **An algebra with only constant dual-number points is a product of copies of the field.**
-Let `k` be algebraically closed and `A` a `k`-algebra of finite type all of whose
-`k[ε]`-points are constant. Then `A` is isomorphic to `Fin n → k` for some `n`; in particular
-`A` is finite and reduced, has finitely many `k`-points, and every `k`-algebra map from `A` into
-a field over `k` factors through one of them (`AlgHom.exists_eq_ofId_comp_of_isFiniteSplit`). -/
+/-- *An algebra with only constant dual-number points is a product of copies of the field.* Let
+{lean}`k` be algebraically closed and {lean}`A` a {lean}`k`-algebra of finite type all of whose
+$`k[\varepsilon]`-points are constant. Then {lean}`A` is isomorphic to {forward_lean}`Fin n → k` for
+some $`n`; in particular {lean}`A` is finite and reduced, has finitely many {lean}`k`-points, and
+every {lean}`k`-algebra map from {lean}`A` into a field over {lean}`k` factors through one of them
+({name}`AlgHom.exists_eq_ofId_comp_of_isFiniteSplit`). -/
 theorem isFiniteSplit_of_forall_dualNumber [IsAlgClosed k] [Algebra k A] [FiniteType k A]
     (h : ∀ ψ : A →ₐ[k] DualNumber k, ψ = (ofId k (DualNumber k)).comp ((fstHom k k k).comp ψ)) :
     IsFiniteSplit k A :=

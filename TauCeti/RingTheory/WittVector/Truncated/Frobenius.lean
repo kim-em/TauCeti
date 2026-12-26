@@ -10,17 +10,19 @@ public import TauCeti.RingTheory.WittVector.Truncated.Basic
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
 import TauCeti.RingTheory.WittVector.Units
 
+set_option doc.verso true
+
 /-!
 # Frobenius on truncated Witt vectors
 
-The Witt Frobenius takes length `n + 1` to length `n` over any commutative
-coefficient ring. Its output coordinate `i` only uses input coordinates through
-`i + 1`. This yields a transition map compatible with restriction and with
+The Witt Frobenius takes length $`n + 1` to length $`n` over any commutative
+coefficient ring. Its output coordinate $`i` only uses input coordinates through
+$`i + 1`. This yields a transition map compatible with restriction and with
 changing the coefficient ring.
 
 ## References
 
-* Bhatt, Morrow and Scholze, *Integral p-adic Hodge theory*, arXiv:1602.03148v3,
+* Bhatt, Morrow and Scholze, _Integral p-adic Hodge theory_, arXiv:1602.03148v3,
   Lemma 3.2 and the discussion preceding it.
 -/
 
@@ -30,7 +32,7 @@ namespace TruncatedWittVector
 
 variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The length-reducing Witt Frobenius `W_(n+1)(R) → W_n(R)`. -/
+/-- The length-reducing Witt Frobenius $`W_{n+1}(R) \to W_n(R)`. -/
 noncomputable def frobenius (n : ℕ) :
     TruncatedWittVector p (n + 1) R →+* TruncatedWittVector p n R :=
   (WittVector.truncate (n + 1)).liftOfRightInverse out truncateFun_out
@@ -94,7 +96,8 @@ theorem coeff_frobenius_zero (n : ℕ) (x : TruncatedWittVector p (n + 2) R) :
   simp only [frobenius_wittVector_truncate, WittVector.coeff_truncate,
     WittVector.coeff_frobenius_zero, Fin.val_zero, Fin.val_one]
 
-/-- In characteristic `p`, finite Frobenius raises the retained coordinates to the `p`th power. -/
+/-- In characteristic {lean}`p`, finite Frobenius raises the retained coordinates to the {lean}`p`th
+power. -/
 @[simp]
 theorem coeff_frobenius_charP [CharP R p] (n : ℕ) (x : TruncatedWittVector p (n + 1) R)
     (i : Fin n) : (frobenius n x).coeff i = x.coeff i.castSucc ^ p := by

@@ -6,16 +6,20 @@ Authors: Chris Birkbeck
 module
 
 public import TauCeti.RingTheory.Valuation.ValuativeRel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comap for valuative relations
 
-We define the pullback (comap) of a `ValuativeRel` along a ring homomorphism.
+We define the pullback (comap) of a {name}`ValuativeRel` along a ring homomorphism.
 
 ## Main definitions
 
-* `ValuativeRel.comap φ v` : Given `φ : A →+* B` and a valuative relation `v` on `B`,
-  the induced `ValuativeRel A` defined by `a₁ ≤ᵥ a₂ ↔ φ(a₁) ≤ᵥ φ(a₂)`.
+* {name}`ValuativeRel.comap` (applied to $`\varphi` and $`v`): Given a ring homomorphism
+  $`\varphi` from $`A` to $`B` and a valuative relation $`v` on $`B`, the induced
+  {name}`ValuativeRel` on $`A` defined by $`a_1 \le_v a_2 \iff \varphi(a_1) \le_v \varphi(a_2)`.
 
 ## References
 
@@ -31,8 +35,10 @@ section
 
 variable {A B : Type*} [Semiring A] [Semiring B]
 
-/-- The pullback of a `ValuativeRel` along `φ : A →+* B`:
-`a₁ ≤ᵥ a₂ ↔ φ(a₁) ≤ᵥ φ(a₂)`. Use `comap_vle` and `comap_vlt` to compute with it. -/
+/-- The pullback of a {name}`ValuativeRel` along {lean}`φ : A →+* B`:
+$`a_1 \le_v a_2 \iff \varphi(a_1) \le_v \varphi(a_2)`. Use
+{forward (full := ValuativeRel.comap_vle)}`comap_vle` and
+{forward (full := ValuativeRel.comap_vlt)}`comap_vlt` to compute with it. -/
 -- `instance_reducible` is the minimum reducibility the `classDefReducibility` check accepts
 -- for a definition of class type; the body is deliberately not exposed.
 @[instance_reducible]
@@ -48,12 +54,12 @@ def _root_.ValuativeRel.comap (φ : A →+* B) (v : ValuativeRel B) : ValuativeR
   not_vle_one_zero := by simp [v.not_vle_one_zero]
   vle_mul_comm := by simp only [map_mul]; exact v.vle_mul_comm
 
-/-- The relation pulled back along `φ` compares images under `φ`. -/
+/-- The relation pulled back along {lean}`φ` compares images under {lean}`φ`. -/
 @[simp]
 theorem _root_.ValuativeRel.comap_vle (φ : A →+* B) (v : ValuativeRel B) (a₁ a₂ : A) :
     (ValuativeRel.comap φ v).vle a₁ a₂ ↔ v.vle (φ a₁) (φ a₂) := Iff.rfl
 
-/-- The strict relation pulled back along `φ` compares images under `φ`. -/
+/-- The strict relation pulled back along {lean}`φ` compares images under {lean}`φ`. -/
 @[simp]
 theorem _root_.ValuativeRel.comap_vlt (φ : A →+* B) (v : ValuativeRel B) (a₁ a₂ : A) :
     (ValuativeRel.comap φ v).vlt a₁ a₂ ↔ v.vlt (φ a₁) (φ a₂) := Iff.rfl

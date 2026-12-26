@@ -6,22 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.WittVector.Big.NonUnital
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Big Witt vectors as an inverse limit
 
-For every truncation set `S`, its big Witt ring is the inverse limit of the rings indexed by
-finite subtruncations of `S`. The universal property is expressed by `BigWittVector.liftEquiv`:
-compatible families of ring homomorphisms into the finite stages correspond to ring
-homomorphisms into `BigWittVector S R`. The nonunital version is `NonUnitalBigWittVector.liftEquiv`.
+For every truncation set $`S`, its big Witt ring is the inverse limit of the rings indexed by finite
+subtruncations of $`S`. The universal property is expressed by
+{forward (full := TauCeti.BigWittVector.liftEquiv)}`BigWittVector.liftEquiv`: compatible families of
+ring homomorphisms into the finite stages correspond to ring homomorphisms into
+{name (full := TauCeti.BigWittVector)}`BigWittVector` of $`S` and $`R`. The nonunital version is
+{forward (full := TauCeti.NonUnitalBigWittVector.liftEquiv)}`NonUnitalBigWittVector.liftEquiv`.
 
-The homomorphism formulation follows the p-typical analogue `WittVector.liftEquiv` in
-`Mathlib.RingTheory.WittVector.Truncated`. Both versions share the coordinate assembly: the
-coordinate of index `n` is read from the finite stage `TruncationSet.divisors n`.
+The homomorphism formulation follows the p-typical analogue
+{name (scope := "Mathlib.RingTheory.WittVector.Truncated")}`WittVector.liftEquiv` in
+{module -checked}`Mathlib.RingTheory.WittVector.Truncated`. Both versions share the coordinate
+assembly: the coordinate of index $`n` is read from the finite stage
+{name (full := TauCeti.BigWitt.TruncationSet.divisors)}`TruncationSet.divisors` of $`n`.
 
 ## References
 
-* L. Hesselholt, *The big de Rham–Witt complex*, Acta Math. 214 (2015), §1.
+* L. Hesselholt, _The big de Rham–Witt complex_, Acta Math. 214 (2015), §1.
 -/
 
 public section
@@ -111,7 +118,7 @@ theorem restrict_lift (T : FiniteSubtruncation S) (a : A) :
     restrict T.property.1 (lift f hf a) = f T a :=
   liftFun_restrict f hf T a
 
-/-- The coordinate of a lift at `n` is read from the finite stage of divisors of `n`. -/
+/-- The coordinate of a lift at {lean}`n` is read from the finite stage of divisors of {lean}`n`. -/
 theorem coeff_lift (a : A) (n : S) :
     (lift f hf a).coeff n = (f (divisorStage n) a).coeff n := by
   have hn := TruncationSet.mem_divisors_self (S.ne_zero_of_mem n.property)
@@ -219,7 +226,8 @@ private theorem liftFun_restrict (T : FiniteSubtruncation S) (a : A) :
     (DFunLike.congr_fun (hf T U h) a)
   simpa only [NonUnitalRingHom.comp_apply, coeff_restrict] using he
 
-/-- Lift a compatible family of nonunital ring homomorphisms to `NonUnitalBigWittVector S R`. -/
+/-- Lift a compatible family of nonunital ring homomorphisms to {lean}`NonUnitalBigWittVector S R`.
+-/
 noncomputable def lift : A →ₙ+* NonUnitalBigWittVector S R where
   toFun := liftFun f
   map_zero' := eq_of_restrict_eq fun T ↦ by
@@ -237,7 +245,7 @@ theorem restrict_lift (T : FiniteSubtruncation S) (a : A) :
     restrict T.property.1 (lift f hf a) = f T a :=
   liftFun_restrict f hf T a
 
-/-- The coordinate of a lift at `n` is read from the finite stage of divisors of `n`. -/
+/-- The coordinate of a lift at {lean}`n` is read from the finite stage of divisors of {lean}`n`. -/
 theorem coeff_lift (a : A) (n : S) :
     (lift f hf a).coeff n = (f (divisorStage n) a).coeff
       ⟨n, TruncationSet.mem_divisors_self (S.ne_zero_of_mem n.property)⟩ := by
@@ -292,7 +300,7 @@ theorem liftEquiv_symm_apply (g : A →ₙ+* NonUnitalBigWittVector S R) (T : Fi
     (liftEquiv.symm g).val T = (restrict T.property.1).comp g := by
   rfl
 
-/-- Nonunital ring homomorphisms into `NonUnitalBigWittVector S R` agree if their finite
+/-- Nonunital ring homomorphisms into {lean}`NonUnitalBigWittVector S R` agree if their finite
 restrictions agree. -/
 theorem hom_ext (g h : A →ₙ+* NonUnitalBigWittVector S R)
     (hgh : ∀ T : FiniteSubtruncation S,

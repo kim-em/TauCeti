@@ -7,25 +7,36 @@ module
 
 public import TauCeti.SecondOrderArithmetic.Syntax.Hierarchy
 import TauCeti.ModelTheory.Semantics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Prenex normal form and definability combinators for `L₂`
+# Prenex normal form and definability combinators for $`L_2`
 
 This file provides level-preserving prenex combinators and a prenex normal form conversion for
-arithmetical `L₂`-formulas over `TauCeti.SecondOrderArithmetic.Syntax.Hierarchy`:
+arithmetical $`L_2`-formulas over {module}`TauCeti.SecondOrderArithmetic.Syntax.Hierarchy`:
 
-* `TauCeti.SecondOrder.BoundedFormula.prenexInf`, `prenexSup`, `prenexImp`, `prenexExLtN`, and
-  `prenexAllLtN`: level-preserving prenex combinators for conjunction, disjunction, implication,
-  and bounded number quantifiers (inspired by `Mathlib.ModelTheory.Complexity`).
-* `TauCeti.SecondOrder.BoundedFormula.toPrenex` and `prenexLevel`: prenex normal form converting
-  every `IsArithmetical` formula into a semantically equivalent `IsSigma0` formula while
-  preserving `Σ⁰₀` formulas verbatim.
+* {forward}`TauCeti.SecondOrder.BoundedFormula.prenexInf`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`prenexSup`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`prenexImp`,
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`prenexExLtN`, and
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`prenexAllLtN`: level-preserving
+  prenex combinators for conjunction, disjunction, implication, and bounded number quantifiers
+  (inspired by {module -checked}`Mathlib.ModelTheory.Complexity`).
+* {forward}`TauCeti.SecondOrder.BoundedFormula.toPrenex` and
+  {forward (full := TauCeti.SecondOrder.BoundedFormula.prenexLevel)}`prenexLevel`: prenex normal
+  form converting every
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`IsArithmetical` formula into a
+  semantically equivalent
+  {forward_lean (ns := TauCeti.SecondOrder.BoundedFormula.IsSetQF)}`IsSigma0` formula while
+  preserving $`\Sigma^0_0` formulas verbatim.
 
 ## References
 
-* S. G. Simpson, *Subsystems of Second Order Arithmetic*, 2nd ed., Perspectives in Logic,
+* S. G. Simpson, _Subsystems of Second Order Arithmetic_, 2nd ed., Perspectives in Logic,
   Cambridge University Press, 2009, §§I.3.1, II.1.2, III.1.1, III.1.3.
-* D. D. Dzhafarov and C. Mummert, *Reverse Mathematics: Problems, Reductions, and Proofs*,
+* D. D. Dzhafarov and C. Mummert, _Reverse Mathematics: Problems, Reductions, and Proofs_,
   Springer, 2022, §5.2.1.
 -/
 
@@ -359,33 +370,35 @@ private theorem isArithLevel_prenexCombine (isAnd : Bool) :
     isArithLevel_peelLeft b _ (fun {n} _ _ hφ' hψ' =>
       isArithLevel_prenexCombine isAnd (!b) k hφ' hψ') φ ψ hφ hψ
 
-/-- Level-preserving prenex conjunction of `φ` and `ψ` at class `(b, k)`. -/
+/-- Level-preserving prenex conjunction of {lean}`φ` and {lean}`ψ` at class $`(b, k)`. -/
 def prenexInf (b : Bool) (k : ℕ) {n s : ℕ} (φ ψ : BoundedFormula L2 α β n s) :
     BoundedFormula L2 α β n s :=
   prenexCombine true b k φ ψ
 
-/-- Level-preserving prenex disjunction of `φ` and `ψ` at class `(b, k)`. -/
+/-- Level-preserving prenex disjunction of {lean}`φ` and {lean}`ψ` at class $`(b, k)`. -/
 def prenexSup (b : Bool) (k : ℕ) {n s : ℕ} (φ ψ : BoundedFormula L2 α β n s) :
     BoundedFormula L2 α β n s :=
   prenexCombine false b k φ ψ
 
-/-- Level-preserving prenex implication `φ ⟹ ψ` at class `(b, k)` (assuming `φ` has dual class
-`(!b, k)` and `ψ` has class `(b, k)`). -/
+/-- Level-preserving prenex implication {lean}`φ ⟹ ψ` at class $`(b, k)` (assuming {lean}`φ` has
+dual class {lean}`(!b, k)` and {lean}`ψ` has class $`(b, k)`). -/
 def prenexImp (b : Bool) (k : ℕ) {n s : ℕ} (φ ψ : BoundedFormula L2 α β n s) :
     BoundedFormula L2 α β n s :=
   prenexSup b k φ.pushNot ψ
 
-/-- Level-preserving bounded existential quantifier `(∃ x < t) φ` in `Σ⁰_{k+1}`. -/
+/-- Level-preserving bounded existential quantifier $`(\exists x < t)\, \varphi` in
+$`\Sigma^0_{k+1}`. -/
 def prenexExLtN (k : ℕ) {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
     (φ : BoundedFormula L2 α β (n + 1) s) : BoundedFormula L2 α β n s :=
   ∃ⁿ (prenexInf true (k + 1) (L2.ltFormula (&(Fin.last n)) (t.liftAt 1 n)) φ)
 
-/-- Level-preserving bounded universal quantifier `(∀ x < t) φ` in `Π⁰_{k+1}`. -/
+/-- Level-preserving bounded universal quantifier $`(\forall x < t)\, \varphi` in $`\Pi^0_{k+1}`. -/
 def prenexAllLtN (k : ℕ) {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
     (φ : BoundedFormula L2 α β (n + 1) s) : BoundedFormula L2 α β n s :=
   ∀ⁿ (prenexSup false (k + 1) (∼(L2.ltFormula (&(Fin.last n)) (t.liftAt 1 n))) φ)
 
-/-- `prenexInf b k φ ψ` is semantically equivalent to `φ ∧ ψ` in every `L₂`-model. -/
+/-- {lean}`prenexInf b k φ ψ` is semantically equivalent to $`\varphi \land \psi` in every
+$`L_2`-model. -/
 @[simp] theorem realize_prenexInf {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     (b : Bool) (k : ℕ) {n s : ℕ} {v : α → N} {xs : Fin n → N} {V : β → CodedSet M}
     {Xs : Fin s → CodedSet M} (φ ψ : BoundedFormula L2 α β n s) :
@@ -393,7 +406,8 @@ def prenexAllLtN (k : ℕ) {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
       φ.Realize M v xs V Xs ∧ ψ.Realize M v xs V Xs := by
   simpa [prenexInf, opProp] using realize_prenexCombine true b k φ ψ
 
-/-- `prenexSup b k φ ψ` is semantically equivalent to `φ ∨ ψ` in every `L₂`-model. -/
+/-- {lean}`prenexSup b k φ ψ` is semantically equivalent to $`\varphi \lor \psi` in every
+$`L_2`-model. -/
 @[simp] theorem realize_prenexSup {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     (b : Bool) (k : ℕ) {n s : ℕ} {v : α → N} {xs : Fin n → N} {V : β → CodedSet M}
     {Xs : Fin s → CodedSet M} (φ ψ : BoundedFormula L2 α β n s) :
@@ -401,7 +415,8 @@ def prenexAllLtN (k : ℕ) {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
       φ.Realize M v xs V Xs ∨ ψ.Realize M v xs V Xs := by
   simpa [prenexSup, opProp] using realize_prenexCombine false b k φ ψ
 
-/-- `prenexImp b k φ ψ` is semantically equivalent to `φ → ψ` in every `L₂`-model. -/
+/-- {lean}`prenexImp b k φ ψ` is semantically equivalent to $`\varphi \to \psi` in every
+$`L_2`-model. -/
 @[simp] theorem realize_prenexImp {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     (b : Bool) (k : ℕ) {n s : ℕ} {v : α → N} {xs : Fin n → N} {V : β → CodedSet M}
     {Xs : Fin s → CodedSet M} (φ ψ : BoundedFormula L2 α β n s) :
@@ -409,7 +424,8 @@ def prenexAllLtN (k : ℕ) {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
       (φ.Realize M v xs V Xs → ψ.Realize M v xs V Xs) := by
   simp [prenexImp, imp_iff_not_or]
 
-/-- `prenexExLtN k t φ` is semantically equivalent to `(∃ x < t) φ` in every `L₂`-model. -/
+/-- {lean}`prenexExLtN k t φ` is semantically equivalent to $`(\exists x < t)\, \varphi` in every
+$`L_2`-model. -/
 @[simp] theorem realize_prenexExLtN {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     (k : ℕ) {n s : ℕ} {v : α → N} {xs : Fin n → N} {V : β → CodedSet M}
     {Xs : Fin s → CodedSet M} (t : L2.Term (α ⊕ Fin n))
@@ -418,7 +434,8 @@ def prenexAllLtN (k : ℕ) {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
       ∃ x : N, L2.lt x (t.realize (Sum.elim v xs)) ∧ φ.Realize M v (Fin.snoc xs x) V Xs := by
   simp [prenexExLtN]
 
-/-- `prenexAllLtN k t φ` is semantically equivalent to `(∀ x < t) φ` in every `L₂`-model. -/
+/-- {lean}`prenexAllLtN k t φ` is semantically equivalent to $`(\forall x < t)\, \varphi` in every
+$`L_2`-model. -/
 @[simp] theorem realize_prenexAllLtN {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     (k : ℕ) {n s : ℕ} {v : α → N} {xs : Fin n → N} {V : β → CodedSet M}
     {Xs : Fin s → CodedSet M} (t : L2.Term (α ⊕ Fin n))
@@ -427,39 +444,41 @@ def prenexAllLtN (k : ℕ) {n s : ℕ} (t : L2.Term (α ⊕ Fin n))
       ∀ x : N, L2.lt x (t.realize (Sum.elim v xs)) → φ.Realize M v (Fin.snoc xs x) V Xs := by
   simp [prenexAllLtN, imp_iff_not_or]
 
-/-- `prenexInf b k` preserves membership in `IsArithLevel b k`. -/
+/-- {lean}`prenexInf b k` preserves membership in {lean}`IsArithLevel b k`. -/
 theorem IsArithLevel.prenexInf {b : Bool} {k n s : ℕ} {φ ψ : BoundedFormula L2 α β n s}
     (hφ : φ.IsArithLevel b k) (hψ : ψ.IsArithLevel b k) :
     (prenexInf b k φ ψ).IsArithLevel b k :=
   isArithLevel_prenexCombine true b k hφ hψ
 
-/-- `prenexSup b k` preserves membership in `IsArithLevel b k`. -/
+/-- {lean}`prenexSup b k` preserves membership in {lean}`IsArithLevel b k`. -/
 theorem IsArithLevel.prenexSup {b : Bool} {k n s : ℕ} {φ ψ : BoundedFormula L2 α β n s}
     (hφ : φ.IsArithLevel b k) (hψ : ψ.IsArithLevel b k) :
     (prenexSup b k φ ψ).IsArithLevel b k :=
   isArithLevel_prenexCombine false b k hφ hψ
 
-/-- `prenexImp b k φ ψ` lies in `IsArithLevel b k` when the antecedent `φ` has dual class
-`IsArithLevel (!b) k` and the consequent `ψ` has class `IsArithLevel b k`. -/
+/-- {lean}`prenexImp b k φ ψ` lies in {lean}`IsArithLevel b k` when the antecedent {lean}`φ` has
+dual class {lean}`IsArithLevel (!b) k` and the consequent {lean}`ψ` has class
+{lean}`IsArithLevel b k`. -/
 theorem IsArithLevel.prenexImp {b : Bool} {k n s : ℕ} {φ ψ : BoundedFormula L2 α β n s}
     (hφ : φ.IsArithLevel (!b) k) (hψ : ψ.IsArithLevel b k) :
     (prenexImp b k φ ψ).IsArithLevel b k := by
   have hφ' : φ.pushNot.IsArithLevel b k := by simpa using hφ.pushNot
   exact hφ'.prenexSup hψ
 
-/-- `prenexExLtN k t` preserves membership in `IsSigma0 (k + 1)`. -/
+/-- {lean}`prenexExLtN k t` preserves membership in {lean}`IsSigma0 (k + 1)`. -/
 theorem IsArithLevel.prenexExLtN {k n s : ℕ} (t : L2.Term (α ⊕ Fin n))
     {φ : BoundedFormula L2 α β (n + 1) s} (hφ : φ.IsSigma0 (k + 1)) :
     (prenexExLtN k t φ).IsSigma0 (k + 1) :=
   .exN ((IsArithLevel.of_isSigma00 (isSigma00_ltFormula _ _)).prenexInf hφ)
 
-/-- `prenexAllLtN k t` preserves membership in `IsPi0 (k + 1)`. -/
+/-- {lean}`prenexAllLtN k t` preserves membership in {lean}`IsPi0 (k + 1)`. -/
 theorem IsArithLevel.prenexAllLtN {k n s : ℕ} (t : L2.Term (α ⊕ Fin n))
     {φ : BoundedFormula L2 α β (n + 1) s} (hφ : φ.IsPi0 (k + 1)) :
     (prenexAllLtN k t φ).IsPi0 (k + 1) :=
   .allN ((IsArithLevel.of_isSigma00 (isSigma00_ltFormula _ _).not).prenexSup hφ)
 
-/-- Convert an arithmetical `L₂` formula to a `(k, φ')` pair with `φ'.IsSigma0 k`. -/
+/-- Convert an arithmetical $`L_2` formula to a $`(k, \varphi')` pair with {name}`IsSigma0` holding
+for φ' at level k. -/
 private def toPrenexPair : {n s : ℕ} → BoundedFormula L2 α β n s → ℕ × BoundedFormula L2 α β n s
   | _, _, φ@(.imp φ₁ φ₂) =>
     if φ.IsSigma00 then (0, φ)
@@ -475,58 +494,62 @@ private def toPrenexPair : {n s : ℕ} → BoundedFormula L2 α β n s → ℕ �
       (p₁.1 + 2, ∀ⁿ p₁.2)
   | _, _, φ => (0, φ)
 
-/-- A level `k` such that `φ.toPrenex.IsSigma0 k` when `φ` is arithmetical (an upper bound, not
-necessarily minimal; meaningless for non-arithmetical `φ`). -/
+/-- A level $`k` such that {lean}`φ.toPrenex.IsSigma0` holds at level k when {lean}`φ` is
+arithmetical (an upper bound, not necessarily minimal; meaningless for non-arithmetical {lean}`φ`).
+-/
 def prenexLevel {n s : ℕ} (φ : BoundedFormula L2 α β n s) : ℕ :=
   (toPrenexPair φ).1
 
-/-- Prenex normal form of an arithmetical `L₂`-formula, preserving `Σ⁰₀` formulas verbatim. -/
+/-- Prenex normal form of an arithmetical $`L_2`-formula, preserving $`\Sigma^0_0` formulas
+verbatim. -/
 def toPrenex {n s : ℕ} (φ : BoundedFormula L2 α β n s) : BoundedFormula L2 α β n s :=
   (toPrenexPair φ).2
 
-/-- On a `Σ⁰₀` formula, `prenexLevel` returns `0`. -/
+/-- On a $`\Sigma^0_0` formula, {name}`prenexLevel` returns $`0`. -/
 @[simp] theorem prenexLevel_of_isSigma00 {n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (h : φ.IsSigma00) : φ.prenexLevel = 0 := by
   cases φ with
   | imp _ _ | allN _ => simp [prenexLevel, toPrenexPair, h]
   | _ => rfl
 
-/-- On a `Σ⁰₀` formula, `toPrenex` is the identity. -/
+/-- On a $`\Sigma^0_0` formula, {name}`toPrenex` is the identity. -/
 @[simp] theorem toPrenex_of_isSigma00 {n s : ℕ} {φ : BoundedFormula L2 α β n s} (h : φ.IsSigma00) :
     φ.toPrenex = φ := by
   cases φ with
   | imp _ _ | allN _ => simp [toPrenex, toPrenexPair, h]
   | _ => rfl
 
-/-- On a non-`Σ⁰₀` implication `φ₁ ⟹ φ₂`, `prenexLevel` takes
-`max (φ₁.prenexLevel + 1) φ₂.prenexLevel`. -/
+/-- On a non-$`\Sigma^0_0` implication {lean}`φ₁ ⟹ φ₂`, {name}`prenexLevel` takes
+{lean}`max (φ₁.prenexLevel + 1) φ₂.prenexLevel`. -/
 theorem prenexLevel_imp_of_not_isSigma00 {n s : ℕ} {φ₁ φ₂ : BoundedFormula L2 α β n s}
     (h : ¬ (φ₁ ⟹ φ₂).IsSigma00) :
     (φ₁ ⟹ φ₂).prenexLevel = max (φ₁.prenexLevel + 1) φ₂.prenexLevel := by
   simp [prenexLevel, toPrenexPair, h]
 
-/-- On a non-`Σ⁰₀` implication `φ₁ ⟹ φ₂`, `toPrenex` combines the normalized subformulas with
-`prenexImp` at level `max (φ₁.prenexLevel + 1) φ₂.prenexLevel`. -/
+/-- On a non-$`\Sigma^0_0` implication {lean}`φ₁ ⟹ φ₂`, {name}`toPrenex` combines the normalized
+subformulas with {name}`prenexImp` at level {lean}`max (φ₁.prenexLevel + 1) φ₂.prenexLevel`. -/
 theorem toPrenex_imp_of_not_isSigma00 {n s : ℕ} {φ₁ φ₂ : BoundedFormula L2 α β n s}
     (h : ¬ (φ₁ ⟹ φ₂).IsSigma00) :
     (φ₁ ⟹ φ₂).toPrenex =
       prenexImp true (max (φ₁.prenexLevel + 1) φ₂.prenexLevel) φ₁.toPrenex φ₂.toPrenex := by
   simp [toPrenex, prenexLevel, toPrenexPair, h]
 
-/-- On a non-`Σ⁰₀` universal number quantifier `∀ⁿ φ₁`, `prenexLevel` adds `2` to
-`φ₁.prenexLevel`. -/
+/-- On a non-$`\Sigma^0_0` universal number quantifier {lean}`∀ⁿ φ₁`, {name}`prenexLevel` adds $`2`
+to {lean}`φ₁.prenexLevel`. -/
 theorem prenexLevel_allN_of_not_isSigma00 {n s : ℕ} {φ₁ : BoundedFormula L2 α β (n + 1) s}
     (h : ¬ (∀ⁿ φ₁).IsSigma00) :
     (∀ⁿ φ₁).prenexLevel = φ₁.prenexLevel + 2 := by
   simp [prenexLevel, toPrenexPair, h]
 
-/-- On a non-`Σ⁰₀` universal number quantifier `∀ⁿ φ₁`, `toPrenex` normalizes under `∀ⁿ`. -/
+/-- On a non-$`\Sigma^0_0` universal number quantifier {lean}`∀ⁿ φ₁`, {name}`toPrenex` normalizes
+under $`\forall^n`. -/
 theorem toPrenex_allN_of_not_isSigma00 {n s : ℕ} {φ₁ : BoundedFormula L2 α β (n + 1) s}
     (h : ¬ (∀ⁿ φ₁).IsSigma00) :
     (∀ⁿ φ₁).toPrenex = ∀ⁿ φ₁.toPrenex := by
   simp [toPrenex, toPrenexPair, h]
 
-/-- Every arithmetical formula `φ` is sent by `toPrenex` to a `Σ⁰_{φ.prenexLevel}` formula. -/
+/-- Every arithmetical formula {lean}`φ` is sent by {name}`toPrenex` to a $`\Sigma^0_k` (with $`k` =
+{lean}`φ.prenexLevel`) formula. -/
 theorem IsSetQF.isSigma0_toPrenex {n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (hφ : φ.IsArithmetical) : φ.toPrenex.IsSigma0 φ.prenexLevel := by
   induction hφ with
@@ -548,7 +571,7 @@ theorem IsSetQF.isSigma0_toPrenex {n s : ℕ} {φ : BoundedFormula L2 α β n s}
     · rw [prenexLevel_allN_of_not_isSigma00 hsig, toPrenex_allN_of_not_isSigma00 hsig]
       exact .lift (.allN (.lift (by simpa using ih₁)))
 
-/-- `φ.toPrenex` is semantically equivalent to `φ` in every `L₂`-model. -/
+/-- {lean}`φ.toPrenex` is semantically equivalent to {lean}`φ` in every $`L_2`-model. -/
 @[simp] theorem realize_toPrenex {N : Type w} [L2.Structure N] {M : SecondOrder.Model N}
     {n s : ℕ} {v : α → N} {xs : Fin n → N} {V : β → CodedSet M} {Xs : Fin s → CodedSet M}
     (φ : BoundedFormula L2 α β n s) :
@@ -565,7 +588,7 @@ theorem IsSetQF.isSigma0_toPrenex {n s : ℕ} {φ : BoundedFormula L2 α β n s}
     · simp [toPrenex_allN_of_not_isSigma00 hsig, ih₁]
   | allS φ₁ _ => rfl
 
-/-- `toPrenex` preserves `IsArithmetical`. -/
+/-- {name}`toPrenex` preserves {name}`IsArithmetical`. -/
 theorem IsSetQF.isSetQF_toPrenex {n s : ℕ} {φ : BoundedFormula L2 α β n s}
     (hφ : φ.IsArithmetical) : φ.toPrenex.IsArithmetical :=
   hφ.isSigma0_toPrenex.isSetQF

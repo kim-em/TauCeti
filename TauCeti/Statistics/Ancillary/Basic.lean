@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ancillary statistics
 
-A statistic `T : X → S` is **ancillary** for a family of laws `P : Θ → Measure X` when it is
-measurable and its law `(P θ).map T` does not depend on the parameter `θ`: on its own, `T` carries
-no information about `θ`. Basu's theorem states that a boundedly complete sufficient statistic is
-independent of every ancillary statistic.
+A statistic $`T : X \to S` is *ancillary* for a family of laws
+$`P : \Theta \to \operatorname{Measure}(X)` when it is measurable and its law
+$`\operatorname{map}(T, P(\theta))` does not depend on the parameter $`\theta`: on its own, $`T`
+carries no information about $`\theta`. Basu's theorem states that a boundedly complete sufficient
+statistic is independent of every ancillary statistic.
 
 ## Main definitions
 
-* `TauCeti.IsAncillaryStatistic P T`: the statistic `T` is ancillary for the family `P`.
+* {forward}`TauCeti.IsAncillaryStatistic` applied to $`P` and $`T`: the statistic $`T` is ancillary
+  for the family $`P`.
 
 ## Main results
 
-* `TauCeti.IsAncillaryStatistic.map_eq`, `TauCeti.IsAncillaryStatistic.integral_comp_eq`: the
-  law of an ancillary statistic, and hence every mean of a function of it, is the same under all
-  laws of the family.
-* `TauCeti.IsAncillaryStatistic.comp`: a measurable function of an ancillary statistic is
+* {forward}`TauCeti.IsAncillaryStatistic.map_eq`,
+  {forward}`TauCeti.IsAncillaryStatistic.integral_comp_eq`: the law of an ancillary statistic, and
+  hence every mean of a function of it, is the same under all laws of the family.
+* {forward}`TauCeti.IsAncillaryStatistic.comp`: a measurable function of an ancillary statistic is
   ancillary.
-* `TauCeti.isAncillaryStatistic_const_iff`, `TauCeti.isAncillaryStatistic_const`: a constant
-  statistic is ancillary exactly when all laws of the family have the same total mass, for
-  instance for a family of probability measures.
-* `TauCeti.isAncillaryStatistic_of_forall_eq`: for a family consisting of a single law, every
-  measurable statistic is ancillary.
+* {forward}`TauCeti.isAncillaryStatistic_const_iff`, {forward}`TauCeti.isAncillaryStatistic_const`:
+  a constant statistic is ancillary exactly when all laws of the family have the same total mass,
+  for instance for a family of probability measures.
+* {forward}`TauCeti.isAncillaryStatistic_of_forall_eq`: for a family consisting of a single law,
+  every measurable statistic is ancillary.
 
-The definition is that of `CKSD.IsAncillaryStatistic` in `CKSD/Inference/Model.lean` of
-lean-CKSD.
+The definition is that of the source's ancillary-statistic predicate CKSD.IsAncillaryStatistic in
+the file CKSD/Inference/Model.lean of lean-CKSD.
 
 ## References
 
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Definition 1.8.1, p. 44.
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Definition 1.8.1, p. 44.
 -/
 
 public section
@@ -49,12 +54,13 @@ namespace TauCeti
 variable {Θ X S S' E : Type*} [MeasurableSpace X] [MeasurableSpace S] [MeasurableSpace S']
   {P : Θ → Measure X} {T : X → S}
 
-/-- The statistic `T : X → S` is **ancillary** for the family of laws `P : Θ → Measure X`: it is
-measurable and its law `(P θ).map T` is the same for every parameter `θ`. -/
+/-- The statistic $`T : X \to S` is *ancillary* for the family of laws {lean}`P : Θ → Measure X`: it
+is measurable and its law $`\operatorname{map}(T, P(\theta))` is the same for every parameter
+$`\theta`. -/
 def IsAncillaryStatistic (P : Θ → Measure X) (T : X → S) : Prop :=
   Measurable T ∧ ∀ θ θ', (P θ).map T = (P θ').map T
 
-/-- Unfolding `TauCeti.IsAncillaryStatistic`. -/
+/-- Unfolding {name}`TauCeti.IsAncillaryStatistic`. -/
 theorem isAncillaryStatistic_iff :
     IsAncillaryStatistic P T ↔ Measurable T ∧ ∀ θ θ', (P θ).map T = (P θ').map T :=
   Iff.rfl

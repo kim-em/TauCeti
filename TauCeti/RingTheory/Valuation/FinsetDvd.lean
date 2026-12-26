@@ -6,11 +6,14 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Valuation.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite family in a semigroup with total divisibility has a member dividing all others
 
-In a semigroup with total divisibility, for instance a valuation ring or the `p`-adic integers,
+In a semigroup with total divisibility, for instance a valuation ring or the $`p`-adic integers,
 any two elements are comparable for divisibility. Consequently a finite nonempty family of elements
 has a member that divides every member of the family: the divisibility preorder restricted to the
 family is total, and a finite nonempty totally preordered set has a least element.
@@ -20,13 +23,13 @@ minimal valuation, which then divides all the other coordinates.
 
 ## Main results
 
-* `TauCeti.PreValuationRing.exists_mem_forall_dvd`: a finite nonempty family in a semigroup
+* {forward}`TauCeti.PreValuationRing.exists_mem_forall_dvd`: a finite nonempty family in a semigroup
   with total divisibility has a member dividing every member.
-* `TauCeti.PreValuationRing.exists_forall_dvd`: the same for a family indexed by a finite nonempty
-  type.
-* `TauCeti.ValuationRing.exists_ne_zero_forall_isInteger_div`: over the fraction field of a
-  valuation ring, a nonzero finite family `x` has a nonzero member `x j` such that every quotient
-  `x i / x j` is integral.
+* {forward}`TauCeti.PreValuationRing.exists_forall_dvd`: the same for a family indexed by a finite
+  nonempty type.
+* {forward}`TauCeti.ValuationRing.exists_ne_zero_forall_isInteger_div`: over the fraction field of a
+  valuation ring, a nonzero finite family $`x` has a nonzero member $`x(j)` such that every quotient
+  $`x(i) / x(j)` is integral.
 -/
 
 public section
@@ -66,8 +69,8 @@ namespace ValuationRing
 variable {R K : Type*} [CommRing R] [IsDomain R] [_root_.ValuationRing R] [Field K] [Algebra R K]
   [IsFractionRing R K] {ι : Type*} [Finite ι]
 
-/-- Over the fraction field of a valuation ring, a nonzero finite family `x` has a nonzero member
-`x j` such that every quotient `x i / x j` is integral. -/
+/-- Over the fraction field of a valuation ring, a nonzero finite family {lean}`x` has a nonzero
+member $`x(j)` such that every quotient $`x(i) / x(j)` is integral. -/
 theorem exists_ne_zero_forall_isInteger_div {x : ι → K} (hx : x ≠ 0) :
     ∃ j, x j ≠ 0 ∧ ∀ i, IsLocalization.IsInteger R (x i / x j) := by
   let v := _root_.ValuationRing.valuation R K

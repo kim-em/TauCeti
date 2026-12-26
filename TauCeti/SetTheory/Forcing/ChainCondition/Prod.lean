@@ -8,19 +8,22 @@ module
 public import TauCeti.Order.Pi
 public import TauCeti.Order.Prod
 public import TauCeti.SetTheory.Forcing.ChainCondition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain conditions of finite products of forcing preorders
 
-The product `P × Q` of two preorders of forcing conditions carries the componentwise order:
-`(p, q) ≤ (p', q')` when `p ≤ p'` and `q ≤ q'`, so two conditions of the product are compatible
-exactly when their components are. The same holds for the product `∀ i, P i` of a family of
-preorders, with the pointwise order. Product forcing uses these preorders: a generic filter for
-`P × Q` adds a generic filter for `P` together with one for `Q`.
+The product $`P \times Q` of two preorders of forcing conditions carries the componentwise order:
+$`(p, q) \le (p', q')` when $`p \le p'` and $`q \le q'`, so two conditions of the product are
+compatible exactly when their components are. The same holds for the product $`\forall i, P(i)` of a
+family of preorders, with the pointwise order. Product forcing uses these preorders: a generic
+filter for $`P \times Q` adds a generic filter for $`P` together with one for $`Q`.
 
-This file shows how the width properties of `TauCeti.Forcing.IsSigmaCentered`,
-`TauCeti.Forcing.IsSigmaLinked`, `TauCeti.Forcing.IsKnaster` and `TauCeti.Forcing.IsCCC` behave
-under such products:
+This file shows how the width properties of {name}`TauCeti.Forcing.IsSigmaCentered`,
+{name}`TauCeti.Forcing.IsSigmaLinked`, {name}`TauCeti.Forcing.IsKnaster` and
+{name}`TauCeti.Forcing.IsCCC` behave under such products:
 
 * products of linked (respectively centered) sets are linked (respectively centered);
 * σ-centeredness, σ-linkedness and the Knaster property are preserved by products of two
@@ -37,25 +40,26 @@ antichain of the size of the continuum. All sets and cardinalities are external.
 
 ## Main declarations
 
-* `Set.IsLinked.prod`, `Set.IsCentered.prod`, `Set.IsLinked.pi`, `Set.IsCentered.pi`:
-  products of linked and centered sets.
-* `TauCeti.Forcing.IsSigmaCentered.prod`, `TauCeti.Forcing.IsSigmaLinked.prod`,
-  `TauCeti.Forcing.IsKnaster.prod`: products of two preorders.
-* `TauCeti.Forcing.isSigmaCentered_pi`, `TauCeti.Forcing.isSigmaLinked_pi`,
-  `TauCeti.Forcing.isKnaster_pi`: products of finitely many preorders.
-* `TauCeti.Forcing.isCCC_prod_of_isKnaster_of_isCCC`,
-  `TauCeti.Forcing.isCCC_prod_of_isCCC_of_isKnaster`: a Knaster preorder times a ccc preorder is
-  ccc.
-* `TauCeti.Forcing.IsCCC.of_prod_left`, `TauCeti.Forcing.IsCCC.of_pi` and their analogues: the
-  factors inherit each property from the product.
-* `TauCeti.Forcing.isKnaster_prod_iff`, `TauCeti.Forcing.isKnaster_pi_iff` and their analogues.
+* {forward}`Set.IsLinked.prod`, {forward}`Set.IsCentered.prod`, {forward}`Set.IsLinked.pi`,
+  {forward}`Set.IsCentered.pi`: products of linked and centered sets.
+* {forward}`TauCeti.Forcing.IsSigmaCentered.prod`, {forward}`TauCeti.Forcing.IsSigmaLinked.prod`,
+  {forward}`TauCeti.Forcing.IsKnaster.prod`: products of two preorders.
+* {forward}`TauCeti.Forcing.isSigmaCentered_pi`, {forward}`TauCeti.Forcing.isSigmaLinked_pi`,
+  {forward}`TauCeti.Forcing.isKnaster_pi`: products of finitely many preorders.
+* {forward}`TauCeti.Forcing.isCCC_prod_of_isKnaster_of_isCCC`,
+  {forward}`TauCeti.Forcing.isCCC_prod_of_isCCC_of_isKnaster`: a Knaster preorder times a ccc
+  preorder is ccc.
+* {forward}`TauCeti.Forcing.IsCCC.of_prod_left`, {forward}`TauCeti.Forcing.IsCCC.of_pi` and their
+  analogues: the factors inherit each property from the product.
+* {forward}`TauCeti.Forcing.isKnaster_prod_iff`, {forward}`TauCeti.Forcing.isKnaster_pi_iff` and
+  their analogues.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter II, §2 (the Knaster property and the countable chain condition), and Chapter VIII, §1
   (product forcing).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 15 (product
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 15 (product
   forcing) and Chapter 16 (Martin's axiom and the Knaster property).
 -/
 
@@ -146,7 +150,7 @@ theorem IsSigmaLinked.prod (hP : IsSigmaLinked P) (hQ : IsSigmaLinked Q) :
   obtain ⟨m, hm⟩ := hcovB x.2
   exact ⟨(n, m), hn, hm⟩
 
-/-- **The Knaster property is productive.** A product of two preorders with the Knaster property
+/-- *The Knaster property is productive.* A product of two preorders with the Knaster property
 has the Knaster property. -/
 theorem IsKnaster.prod (hP : IsKnaster P) (hQ : IsKnaster Q) : IsKnaster (P × Q) := by
   refine isKnaster_iff.2 fun A hA ↦ ?_
@@ -157,8 +161,9 @@ theorem IsKnaster.prod (hP : IsKnaster P) (hQ : IsKnaster Q) : IsKnaster (P × Q
   exact ⟨C, hCB.trans hBA, hC, isLinked_iff.2 fun x hx y hy ↦
     Prod.exists_le_le_iff.2 ⟨hBP x (hCB hx) y (hCB hy), hCQ x hx y hy⟩⟩
 
-/-- **A Knaster preorder times a ccc preorder is ccc.** If `P` has the Knaster property and `Q`
-has the countable chain condition, then `P × Q` has the countable chain condition. -/
+/-- *A Knaster preorder times a ccc preorder is ccc.* If {lean}`P` has the Knaster property and
+{lean}`Q` has the countable chain condition, then $`P \times Q` has the countable chain condition.
+-/
 theorem isCCC_prod_of_isKnaster_of_isCCC (hP : IsKnaster P) (hQ : IsCCC Q) : IsCCC (P × Q) := by
   refine isCCC_iff.2 fun A hA ↦ ?_
   by_contra hAc
@@ -168,8 +173,8 @@ theorem isCCC_prod_of_isKnaster_of_isCCC (hP : IsKnaster P) (hQ : IsCCC Q) : IsC
   exact hB (hQ.countable_of_pairwise Prod.snd fun x hx y hy hxy hq ↦
     hA (hBA hx) (hBA hy) hxy (Prod.exists_le_le_iff.2 ⟨hBP x hx y hy, hq⟩))
 
-/-- **A ccc preorder times a Knaster preorder is ccc.** If `P` has the countable chain condition
-and `Q` has the Knaster property, then `P × Q` has the countable chain condition. -/
+/-- *A ccc preorder times a Knaster preorder is ccc.* If {lean}`P` has the countable chain condition
+and {lean}`Q` has the Knaster property, then $`P \times Q` has the countable chain condition. -/
 theorem isCCC_prod_of_isCCC_of_isKnaster (hP : IsCCC P) (hQ : IsKnaster Q) : IsCCC (P × Q) :=
   (OrderIso.prodComm.isCCC_iff).1 (isCCC_prod_of_isKnaster_of_isCCC hQ hP)
 
@@ -273,7 +278,7 @@ private theorem exists_not_countable_subset_forall_mem_finset (h : ∀ i, IsKnas
     simp only [Finset.mem_insert, forall_eq_or_imp]
     exact ⟨ht'j, fun i hi a ha b hb ↦ htF i hi a (ht't ha) b (ht't hb)⟩
 
-/-- **The Knaster property is finitely productive.** A product of finitely many preorders with the
+/-- *The Knaster property is finitely productive.* A product of finitely many preorders with the
 Knaster property has the Knaster property. -/
 theorem isKnaster_pi [Finite ι] (h : ∀ i, IsKnaster (P i)) : IsKnaster (∀ i, P i) := by
   have := Fintype.ofFinite ι

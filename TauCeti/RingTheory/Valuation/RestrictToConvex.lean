@@ -8,74 +8,96 @@ module
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.RingTheory.Valuation.Basic
 public import TauCeti.Algebra.Order.Group.ConvexSubgroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a valuation to a convex subgroup
 
-**Wedhorn, *Adic Spaces* (arXiv:1910.05934v1), §7.1.2.**
+*Wedhorn, _Adic Spaces_ (arXiv:1910.05934v1), §7.1.2.*
 
-Given a valuation `v` and a convex subgroup `H` of the units of its value monoid, the
-**restriction of `v` to `H`** keeps those values whose unit lies in `H` and sends every other
-value to `0`. It is the construction underlying the retraction `r_I : Spv A → Spv (A, I)`.
+Given a valuation $`v` and a convex subgroup $`H` of the units of its value monoid, the *restriction
+of $`v` to $`H`* keeps those values whose unit lies in $`H` and sends every other value to $`0`. It
+is the construction underlying the retraction
+$`r_I \colon \operatorname{Spv}(A) \to \operatorname{Spv}(A, I)`.
 
 That this is again a valuation is not formal: multiplicativity fails for an arbitrary subgroup,
-because two units outside `H` can have a product inside it. Convexity of `H` together with the
-hypothesis that `H` absorbs every attained value `≥ 1` is what rules that out: a unit outside
-`H` must lie below `1`, so a product of two such is below each factor.
+because two units outside $`H` can have a product inside it. Convexity of $`H` together with the
+hypothesis that $`H` absorbs every attained value $`\ge 1` is what rules that out: a unit outside
+$`H` must lie below $`1`, so a product of two such is below each factor.
 
 ## Main definitions
 
-* `Valuation.restrictToConvex` : the restricted valuation, with codomain
-  `WithZero H.toSubgroup`.
+* {forward}`Valuation.restrictToConvex` : the restricted valuation, with codomain
+  {name}`WithZero` of {name}`TauCeti.ConvexSubgroup.toSubgroup` of $`H`.
 
 ## Main results
 
-* `Valuation.restrictToConvex_apply_of_mem`, `Valuation.restrictToConvex_apply_of_notMem` and
-  `Valuation.restrictToConvex_apply_of_eq_zero` : the three branches, which are the intended
-  interface — the definition itself is a `dite` chain and is not meant to be unfolded.
-* `Valuation.restrictToConvex_eq_zero_iff` : where the restriction vanishes, totally.
-* `Valuation.restrictToConvex_le_iff` : how restricted values compare, totally.
-* `Valuation.restrictToConvex_lt_coe_iff` and `Valuation.coe_le_restrictToConvex_iff` : a
-  restricted value compared against an abstract member of `H`.
-* `Valuation.one_le_restrictToConvex` : a value at least `1` stays at least `1`. The converse
-  bounds are the general `restrictToConvex_le_iff` and `restrictToConvex_lt_coe_iff` at `1`.
-* `Valuation.restrictToConvex_mul_inv_le_one` and `Valuation.one_lt_restrictToConvex_mul_inv` :
-  the two directions of the quotient bound, and they are not the same comparison. Dividing by a
-  kept value that dominates the numerator (`v a ≤ v b`) lands at or below `1`; the quotient is
-  strictly *above* `1` in the opposite case, when the numerator strictly dominates the kept
-  divisor (`v b < v a`). Wedhorn's Lemma 7.44 extension indexes its divisor by a power, and
-  instantiates these at `b = t ^ n` — `pow_mem` supplies the membership, `map_pow` and `inv_pow`
-  the rewriting.
-* `Valuation.supp_le_restrictToConvex_supp` : the support can only grow.
-* `Valuation.mk0_mem_of_inv_le_of_le` : `H` keeps every value bracketed by an attained value
-  `≥ 1` and its inverse — so the characteristic values of `v` all survive the restriction.
-* `Valuation.mk0_mem_closure_iff_exists_le` : for `v` bounded by `1`, the convex subgroup
+* {forward}`Valuation.restrictToConvex_apply_of_mem`,
+  {forward}`Valuation.restrictToConvex_apply_of_notMem` and
+  {forward}`Valuation.restrictToConvex_apply_of_eq_zero` : the three branches, which are the
+  intended interface — the definition itself is a {name}`dite` chain and is not meant to be
+  unfolded.
+* {forward}`Valuation.restrictToConvex_eq_zero_iff` : where the restriction vanishes, totally.
+* {forward}`Valuation.restrictToConvex_le_iff` : how restricted values compare, totally.
+* {forward}`Valuation.restrictToConvex_lt_coe_iff` and
+  {forward}`Valuation.coe_le_restrictToConvex_iff` : a restricted value compared against an abstract
+  member of $`H`.
+* {forward}`Valuation.one_le_restrictToConvex` : a value at least $`1` stays at least $`1`. The
+  converse bounds are the general
+  {forward (full := Valuation.restrictToConvex_le_iff)}`restrictToConvex_le_iff` and
+  {forward (full := Valuation.restrictToConvex_lt_coe_iff)}`restrictToConvex_lt_coe_iff` at $`1`.
+* {forward}`Valuation.restrictToConvex_mul_inv_le_one` and
+  {forward}`Valuation.one_lt_restrictToConvex_mul_inv` : the two directions of the quotient bound,
+  and they are not the same comparison. Dividing by a kept value that dominates the numerator
+  ($`v a \le v b`) lands at or below $`1`; the quotient is strictly _above_ $`1` in the opposite
+  case, when the numerator strictly dominates the kept divisor ($`v(b) < v(a)`). Wedhorn's Lemma
+  7.44 extension indexes its divisor by a power, and instantiates these at $`b = t^n` —
+  {name}`pow_mem` supplies the membership, {name}`map_pow` and {name}`inv_pow` the rewriting.
+* {forward}`Valuation.supp_le_restrictToConvex_supp` : the support can only grow.
+* {forward}`Valuation.mk0_mem_of_inv_le_of_le` : $`H` keeps every value bracketed by an attained
+  value $`\ge 1` and its inverse — so the characteristic values of $`v` all survive the restriction.
+* {forward}`Valuation.mk0_mem_closure_iff_exists_le` : for $`v` bounded by $`1`, the convex subgroup
   generated by the values on a submonoid consists of the values lying above one of them.
-(A convex subgroup of a *value group* has to be carried onto the units of the value monoid
+(A convex subgroup of a _value group_ has to be carried onto the units of the value monoid
 before it can be restricted to; that transport ships with the retraction that needs it.)
 
 ## References
 
-* T. Wedhorn, *Adic Spaces*, arXiv:1910.05934v1, §7.1.2
+* T. Wedhorn, _Adic Spaces_, arXiv:1910.05934v1, §7.1.2
 
 ## Provenance
 
-Ported from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0), branch `dev/adic-spaces` at commit
-`37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c`, project `projects/AdicSpaces/`,
-file `Adic spaces/ValuationContinuity.lean`, declarations `convexRestrictFun` and
-`restrictToConvexBounded`, together with the bound and support lemmas ported here:
-`supp_le_restrictToConvex_supp` (:724). The source's `restrictToConvex_mul_inv_pow_le_one` (:814)
-and `one_lt_restrictToConvex_mul_inv_pow` (:839) are **generalised rather than ported**: their
-content is here as `restrictToConvex_mul_inv_le_one` and
-`one_lt_restrictToConvex_mul_inv`, stated for an arbitrary kept divisor, of which the
-source's power forms are the case `b = t ^ n`. That file's `restrictToConvex_le_one` (:733) and
-`restrictToConvex_lt_one_of_val_lt_one` (:786) are deliberately **not** ported: here they are
-one-line specializations of `restrictToConvex_le_iff` and `restrictToConvex_lt_coe_iff` at `1`,
-so a caller applies those directly. That development carries
-`set_option backward.isDefEq.respectTransparency false` on the definition and several proofs;
-TauCeti's CI forbids `set_option`, and it turns out not to be needed — stating the `dite` chain
-as `restrictToConvexFun_unfold` and rewriting through it, rather than unfolding the definition in
-place, lets the instances be synthesised in the consumer's context.
+Ported from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0), branch
+[dev/adic-spaces](https://github.com/CBirkbeck/AINTLIB/tree/dev/adic-spaces) at commit
+[37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c][AINTLIB-37bbdae], project
+[projects/AdicSpaces/](https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces),
+file [Adic
+spaces/ValuationContinuity.lean](https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/ValuationContinuity.lean),
+declarations the source's convex restriction function and the source's bounded restricted valuation,
+together with the bound and support lemmas ported here:
+{forward (full := Valuation.supp_le_restrictToConvex_supp)}`supp_le_restrictToConvex_supp` (:724).
+The source's [restrictToConvex\_mul\_inv\_pow\_le\_one][AINTLIB-814] (:814) and the source's
+strict lower bound for division by a power (:839) are
+*generalised rather than ported*: their content is here as
+{forward (full := Valuation.restrictToConvex_mul_inv_le_one)}`restrictToConvex_mul_inv_le_one` and
+{forward (full := Valuation.one_lt_restrictToConvex_mul_inv)}`one_lt_restrictToConvex_mul_inv`,
+stated for an arbitrary kept divisor, of which the source's power forms are the case $`b = t^n`.
+That file's the source's bound by $`1` (:733) and the source's strict bound by $`1` for values below
+$`1` (:786) are deliberately *not* ported: here they are one-line specializations of
+{forward (full := Valuation.restrictToConvex_le_iff)}`restrictToConvex_le_iff` and
+{forward (full := Valuation.restrictToConvex_lt_coe_iff)}`restrictToConvex_lt_coe_iff` at $`1`, so a
+caller applies those directly. That development carries
+{option}`set_option backward.isDefEq.respectTransparency false` on the definition and several
+proofs; TauCeti's CI forbids {tactic}`set_option`, and it turns out not to be needed — stating the
+{name}`dite` chain as {forward}`Valuation.restrictToConvexFun_unfold` and rewriting through it,
+rather than unfolding the definition in place, lets the instances be synthesised in the consumer's
+context.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-37bbdae]: https://github.com/CBirkbeck/AINTLIB/tree/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c
+[AINTLIB-814]: https://github.com/CBirkbeck/AINTLIB/blob/37bbdaeb9ad9e3bc9f0d660feadc2779e455a91c/projects/AdicSpaces/Adic%20spaces/ValuationContinuity.lean#L814
 -/
 
 public section
@@ -87,8 +109,8 @@ variable {R : Type*} [Ring R] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ
 open TauCeti
 
 open Classical in
-/-- The underlying function of `Valuation.restrictToConvex`: keep a value when its unit lies in
-`H`, and send everything else to `0`. -/
+/-- The underlying function of {forward}`Valuation.restrictToConvex`: keep a value when its unit
+lies in {lean}`H`, and send everything else to $`0`. -/
 private noncomputable def restrictToConvexFun (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (r : R) : WithZero H.toSubgroup :=
   if h : v r = 0 then 0
@@ -105,9 +127,9 @@ private theorem restrictToConvexFun_unfold (v : Valuation R Γ₀) (H : ConvexSu
             else 0) :=
   rfl
 
-/-- If `H` absorbs every attained value `≥ 1`, then a unit outside `H` is below `1`. This is
-what makes the restriction multiplicative: it forces both factors below `1`, and convexity then
-keeps their product outside `H` too. -/
+/-- If {lean}`H` absorbs every attained value $`\ge 1`, then a unit outside {lean}`H` is below $`1`.
+This is what makes the restriction multiplicative: it forces both factors below $`1`, and convexity
+then keeps their product outside {lean}`H` too. -/
 private theorem lt_one_of_unit_notMem {v : Valuation R Γ₀} {H : ConvexSubgroup Γ₀ˣ}
     {r : R} (hr : v r ≠ 0) (hH : 1 ≤ v r → Units.mk0 (v r) hr ∈ H)
     (hm : Units.mk0 (v r) hr ∉ H) : v r < 1 := by
@@ -115,8 +137,8 @@ private theorem lt_one_of_unit_notMem {v : Valuation R Γ₀} {H : ConvexSubgrou
   push Not at hge
   exact hm (hH hge)
 
-/-- The nonzero branch: on a value that does not vanish, the restriction is `0` at `r` exactly
-when the unit of `v r` avoids `H`. -/
+/-- The nonzero branch: on a value that does not vanish, the restriction is $`0` at {lean}`r`
+exactly when the unit of {lean}`v r` avoids {lean}`H`. -/
 private theorem restrictToConvexFun_eq_zero_iff (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     {r : R} (hr : v r ≠ 0) :
     restrictToConvexFun v H r = 0 ↔ Units.mk0 (v r) hr ∉ H := by
@@ -126,16 +148,16 @@ private theorem restrictToConvexFun_eq_zero_iff (v : Valuation R Γ₀) (H : Con
   · simp [hm]
   · simp [hm]
 
-/-- On a value whose unit lies in `H`, the restriction is that unit. -/
+/-- On a value whose unit lies in {lean}`H`, the restriction is that unit. -/
 private theorem restrictToConvexFun_of_mem (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     {r : R} (hr : v r ≠ 0) (hm : Units.mk0 (v r) hr ∈ H) :
     restrictToConvexFun v H r = ((⟨Units.mk0 (v r) hr, hm⟩ : H.toSubgroup) : WithZero _) := by
   classical
   rw [restrictToConvexFun_unfold, dite_eq_right hr, dite_eq_left hm]
 
-/-- Units outside `H` are absorbing for the product, given that `H` takes every attained value
-`≥ 1`. Two units outside a general subgroup can multiply back into it; convexity is what rules
-that out here. -/
+/-- Units outside {lean}`H` are absorbing for the product, given that {lean}`H` takes every attained
+value $`\ge 1`. Two units outside a general subgroup can multiply back into it; convexity is what
+rules that out here. -/
 private theorem mul_notMem_of_notMem {v : Valuation R Γ₀} {H : ConvexSubgroup Γ₀ˣ}
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     {x y : R} (hx : v x ≠ 0) (hy : v y ≠ 0) (hm : Units.mk0 (v x) hx ∉ H) :
@@ -153,8 +175,8 @@ private theorem mul_notMem_of_notMem {v : Valuation R Γ₀} {H : ConvexSubgroup
     exact H.notMem_of_notMem_of_le_le_one hm hx1
       (mul_le_of_le_one_right' (a := Units.mk0 (v x) hx) hy1)
 
-/-- `H` is closed upwards along attained values: a member below an attained unit forces that
-unit in too, whether it sits below `1` (by convexity) or above (by hypothesis). -/
+/-- {lean}`H` is closed upwards along attained values: a member below an attained unit forces that
+unit in too, whether it sits below $`1` (by convexity) or above (by hypothesis). -/
 private theorem mem_of_mem_of_le {v : Valuation R Γ₀} {H : ConvexSubgroup Γ₀ˣ}
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     {x : R} (hx : v x ≠ 0) {u : Γ₀ˣ} (hu : u ∈ H) (hle : u ≤ Units.mk0 (v x) hx) :
@@ -209,8 +231,9 @@ private theorem restrictToConvexFun_map_mul (v : Valuation R Γ₀) (H : ConvexS
     rw [(restrictToConvexFun_eq_zero_iff v H hxy).mpr hmxy,
       (restrictToConvexFun_eq_zero_iff v H hx).mpr hmx, zero_mul]
 
-/-- The dominating side of `v (x + y) ≤ max (v x) (v y)` bounds the restriction. Stated for one
-side so that `map_add_le_max` can apply it to whichever side achieves the maximum. -/
+/-- The dominating side of $`v(x + y) \le \max(v(x), v(y))` bounds the restriction. Stated for one
+side so that {name}`ValuationClass.map_add_le_max` can apply it to whichever side achieves the
+maximum. -/
 private theorem restrictToConvexFun_le_of_le (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     {z x : R} (hz : v z ≠ 0) (hmz : Units.mk0 (v z) hz ∈ H) (hle : v z ≤ v x) :
@@ -246,11 +269,12 @@ private theorem restrictToConvexFun_map_add_le_max (v : Valuation R Γ₀)
   · rw [(restrictToConvexFun_eq_zero_iff v H hxy).mpr hmxy]
     exact zero_le
 
-/-- **The restriction of `v` to a convex subgroup `H` of its value units.** Values whose unit
-lies in `H` are kept; every other value is sent to `0`.
+/-- *The restriction of {lean}`v` to a convex subgroup {lean}`H` of its value units.* Values whose
+unit lies in {lean}`H` are kept; every other value is sent to $`0`.
 
-The hypothesis says that `H` absorbs each attained value `≥ 1`. It cannot be dropped: without it
-the result is not multiplicative, since two units outside `H` may have a product inside it. -/
+The hypothesis says that {lean}`H` absorbs each attained value $`\ge 1`. It cannot be dropped:
+without it the result is not multiplicative, since two units outside {lean}`H` may have a product
+inside it. -/
 noncomputable def restrictToConvex (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H) :
     Valuation R (WithZero H.toSubgroup) where
@@ -260,7 +284,7 @@ noncomputable def restrictToConvex (v : Valuation R Γ₀) (H : ConvexSubgroup �
   map_mul' := restrictToConvexFun_map_mul v H hH
   map_add_le_max' := restrictToConvexFun_map_add_le_max v H hH
 
-/-- On a value whose unit lies in `H`, the restriction keeps that unit. -/
+/-- On a value whose unit lies in {lean}`H`, the restriction keeps that unit. -/
 -- Deliberately not `@[simp]`, unlike its three siblings: its right-hand side is a coercion of a
 -- subtype element, which is not a normal form. Tagging it rewrites `v.restrictToConvex H hH 1`
 -- to `↑⟨1, _⟩` instead of to `1`, which breaks `one_le_restrictToConvex` below.
@@ -270,7 +294,7 @@ theorem restrictToConvex_apply_of_mem (v : Valuation R Γ₀) (H : ConvexSubgrou
     v.restrictToConvex H hH r = ((⟨Units.mk0 (v r) hr, hm⟩ : H.toSubgroup) : WithZero _) :=
   restrictToConvexFun_of_mem v H hr hm
 
-/-- Off `H`, the restriction vanishes. -/
+/-- Off {lean}`H`, the restriction vanishes. -/
 @[simp]
 theorem restrictToConvex_apply_of_notMem (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
@@ -278,7 +302,7 @@ theorem restrictToConvex_apply_of_notMem (v : Valuation R Γ₀) (H : ConvexSubg
     v.restrictToConvex H hH r = 0 :=
   (restrictToConvexFun_eq_zero_iff v H hr).mpr hm
 
-/-- The restriction vanishes wherever `v` does. -/
+/-- The restriction vanishes wherever {lean}`v` does. -/
 @[simp]
 theorem restrictToConvex_apply_of_eq_zero (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
@@ -286,12 +310,13 @@ theorem restrictToConvex_apply_of_eq_zero (v : Valuation R Γ₀) (H : ConvexSub
   classical
   exact (restrictToConvexFun_unfold v H r).trans (dite_eq_left hr)
 
-/-- On values whose units lie in `H`, the restriction both preserves and reflects the order.
-This is what lets an order fact about `v` be moved to the restricted valuation without
+/-- On values whose units lie in {lean}`H`, the restriction both preserves and reflects the order.
+This is what lets an order fact about {lean}`v` be moved to the restricted valuation without
 unfolding either.
 
-Not `@[simp]`: `restrictToConvex_le_iff` is the simp-normal form for a comparison of restricted
-values, and it rewrites this lemma's left-hand side, which `simpNF` rejects. -/
+Not {attr}`@[simp]`: {forward}`restrictToConvex_le_iff` is the simp-normal form for a comparison of
+restricted values, and it rewrites this lemma's left-hand side, which the
+{name (full := Batteries.Linter.simpNF)}`simpNF` linter rejects. -/
 theorem restrictToConvex_le_iff_of_mem (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     {r s : R} (hr : v r ≠ 0) (hs : v s ≠ 0)
@@ -301,13 +326,14 @@ theorem restrictToConvex_le_iff_of_mem (v : Valuation R Γ₀) (H : ConvexSubgro
     WithZero.coe_le_coe]
   simp [← Units.val_le_val]
 
-/-- **Comparison after restriction, totally.** A discarded value sits at the bottom, so it is
-below everything; a kept value is below only kept values; and two kept values compare exactly
-as they did under `v`. `restrictToConvex_le_iff_of_mem` is the both-kept branch, in the form
+/-- *Comparison after restriction, totally.* A discarded value sits at the bottom, so it is below
+everything; a kept value is below only kept values; and two kept values compare exactly as they did
+under {lean}`v`. {name}`restrictToConvex_le_iff_of_mem` is the both-kept branch, in the form
 consumers holding membership hypotheses want.
 
-The side conditions are stated as vanishing of the restriction rather than as membership in `H`,
-so that `restrictToConvex_eq_zero_iff` discharges them without the caller naming `H`. -/
+The side conditions are stated as vanishing of the restriction rather than as membership in
+{lean}`H`, so that {forward}`restrictToConvex_eq_zero_iff` discharges them without the caller naming
+{lean}`H`. -/
 @[simp]
 theorem restrictToConvex_le_iff (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H) (r s : R) :
@@ -325,8 +351,8 @@ theorem restrictToConvex_le_iff (v : Valuation R Γ₀) (H : ConvexSubgroup Γ�
     by_contra hm; exact hy (restrictToConvex_apply_of_notMem v H hH hs hm)
   simp [hx, hy, restrictToConvex_le_iff_of_mem v H hH hr hs hmr hms]
 
-/-- A value at least `1` stays at least `1` under the restriction. Such a value is always kept,
-since `H` absorbs the attained values `≥ 1` by hypothesis. -/
+/-- A value at least $`1` stays at least $`1` under the restriction. Such a value is always kept,
+since {lean}`H` absorbs the attained values $`\ge 1` by hypothesis. -/
 theorem one_le_restrictToConvex (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     {c : R} (h1 : 1 ≤ v c) : 1 ≤ v.restrictToConvex H hH c := by
@@ -338,10 +364,10 @@ theorem one_le_restrictToConvex (v : Valuation R Γ₀) (H : ConvexSubgroup Γ�
   have := (restrictToConvex_le_iff_of_mem v H hH hone hc hmone (hH c hc h1)).mpr (by simpa using h1)
   simpa using this
 
-/-- **A valuation bounded by `1` satisfies the absorption hypothesis vacuously.** If `v r ≤ 1`
-for every `r`, then an attained value that is also `≥ 1` equals `1`, so its unit is `1` and lies
-in *every* convex subgroup. This is what lets `restrictToConvex` be applied to a valuation of a
-ring of definition without first choosing `H`. -/
+/-- *A valuation bounded by $`1` satisfies the absorption hypothesis vacuously.* If $`v r \le 1` for
+every $`r`, then an attained value that is also $`\ge 1` equals $`1`, so its unit is $`1` and lies
+in _every_ convex subgroup. This is what lets {name}`restrictToConvex` be applied to a valuation of
+a ring of definition without first choosing {lean}`H`. -/
 theorem mk0_mem_of_forall_le_one (v : Valuation R Γ₀) (h : ∀ r, v r ≤ 1)
     (H : ConvexSubgroup Γ₀ˣ) (a : R) (ha : v a ≠ 0) (h1 : 1 ≤ v a) :
     Units.mk0 (v a) ha ∈ H := by
@@ -349,9 +375,9 @@ theorem mk0_mem_of_forall_le_one (v : Valuation R Γ₀) (h : ∀ r, v r ≤ 1)
   rw [heq]
   exact one_mem H
 
-/-- `H` keeps every value sandwiched between an attained value `≥ 1` and its inverse. Since
-`H` absorbs the attained values `≥ 1`, and is convex, it absorbs everything they bracket —
-which is exactly the characteristic values of `v`. -/
+/-- {lean}`H` keeps every value sandwiched between an attained value $`\ge 1` and its inverse. Since
+{lean}`H` absorbs the attained values $`\ge 1`, and is convex, it absorbs everything they bracket —
+which is exactly the characteristic values of {lean}`v`. -/
 theorem mk0_mem_of_inv_le_of_le (v : Valuation R Γ₀) {H : ConvexSubgroup Γ₀ˣ}
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     {b c : R} (hb : v b ≠ 0) (hlo : (v c)⁻¹ ≤ v b) (hhi : v b ≤ v c) :
@@ -366,9 +392,9 @@ theorem mk0_mem_of_inv_le_of_le (v : Valuation R Γ₀) {H : ConvexSubgroup Γ�
   · simpa [← Units.val_le_val] using hlo
   · simpa [← Units.val_le_val] using hhi
 
-/-- **The convex subgroup generated by the values on a submonoid.** Let `v` be bounded by `1` and
-nonzero on a submonoid `T`. A nonzero value `v r` lies in the convex subgroup generated by the
-values `v t`, `t ∈ T`, exactly when it lies above one of them. -/
+/-- *The convex subgroup generated by the values on a submonoid.* Let {lean}`v` be bounded by $`1`
+and nonzero on a submonoid {lean}`T`. A nonzero value {lean}`v r` lies in the convex subgroup
+generated by the values $`v(t)`, $`t \in T`, exactly when it lies above one of them. -/
 theorem mk0_mem_closure_iff_exists_le (v : Valuation R Γ₀) (hv : ∀ r, v r ≤ 1) (T : Submonoid R)
     (hT : ∀ t ∈ T, v t ≠ 0) {r : R} (hr : v r ≠ 0) :
     Units.mk0 (v r) hr ∈ ConvexSubgroup.closure
@@ -396,9 +422,9 @@ theorem mk0_mem_closure_iff_exists_le (v : Valuation R Γ₀) (hv : ∀ r, v r �
     rw [one_le_inv, ← Units.val_le_val, Units.val_mk0, Units.val_one]
     exact hv t
 
-/-- The restriction vanishes at a nonzero value exactly when its unit avoids `H`.
+/-- The restriction vanishes at a nonzero value exactly when its unit avoids {lean}`H`.
 
-Not `@[simp]`: `restrictToConvex_eq_zero_iff` is the simp-normal form for a vanishing
+Not {attr}`@[simp]`: {forward}`restrictToConvex_eq_zero_iff` is the simp-normal form for a vanishing
 restriction, and tagging this branch too would make normalisation depend on whether a
 nonvanishing proof happens to be available. -/
 theorem restrictToConvex_eq_zero_iff_of_ne (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
@@ -407,15 +433,15 @@ theorem restrictToConvex_eq_zero_iff_of_ne (v : Valuation R Γ₀) (H : ConvexSu
     v.restrictToConvex H hH r = 0 ↔ Units.mk0 (v r) hr ∉ H :=
   restrictToConvexFun_eq_zero_iff v H hr
 
-/-- Comparing a restricted value against an arbitrary element of `H`, back in `Γ₀`.
+/-- Comparing a restricted value against an arbitrary element of {lean}`H`, back in {lean}`Γ₀`.
 
-Unlike `restrictToConvex_le_iff`, which relates two restricted values, this compares a
-restricted value with an abstract member of `H` — the form a cofinality argument needs, where
+Unlike {name}`restrictToConvex_le_iff`, which relates two restricted values, this compares a
+restricted value with an abstract member of {lean}`H` — the form a cofinality argument needs, where
 the bound comes from the value group rather than from a ring element.
 
-The discarded branch is the interesting one: a unit outside `H` lies below `1`, and convexity
-then puts it strictly below *every* member of `H`, since otherwise `H` would have to contain
-it. -/
+The discarded branch is the interesting one: a unit outside {lean}`H` lies below $`1`, and convexity
+then puts it strictly below _every_ member of {lean}`H`, since otherwise {lean}`H` would have to
+contain it. -/
 theorem restrictToConvex_lt_coe_iff (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     (r : R) (u : H.toSubgroup) :
@@ -435,10 +461,10 @@ theorem restrictToConvex_lt_coe_iff (v : Valuation R Γ₀) (H : ConvexSubgroup 
       simp only [pos_iff_ne_zero, ne_eq, WithZero.coe_ne_zero, not_false_eq_true, true_iff]
       simpa [← Units.val_lt_val] using hlt
 
-/-- The companion of `restrictToConvex_lt_coe_iff` with the member of `H` on the left.
+/-- The companion of {name}`restrictToConvex_lt_coe_iff` with the member of {lean}`H` on the left.
 
 Both discarded branches work the same way: a value the restriction throws away sits strictly
-below every member of `H`, so no member of `H` is below it. -/
+below every member of {lean}`H`, so no member of {lean}`H` is below it. -/
 theorem coe_le_restrictToConvex_iff (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H)
     (r : R) (u : H.toSubgroup) :
@@ -446,9 +472,9 @@ theorem coe_le_restrictToConvex_iff (v : Valuation R Γ₀) (H : ConvexSubgroup 
   rw [← not_lt, ← not_lt, not_iff_not]
   exact restrictToConvex_lt_coe_iff v H hH r u
 
-/-- **Where the restriction vanishes, totally**: at the zeros of `v`, and where `v` is nonzero
-but its unit avoids `H`. `restrictToConvex_eq_zero_iff_of_ne` is the nonzero branch, in the form
-consumers holding a nonvanishing hypothesis want. -/
+/-- *Where the restriction vanishes, totally*: at the zeros of {lean}`v`, and where {lean}`v` is
+nonzero but its unit avoids {lean}`H`. {name}`restrictToConvex_eq_zero_iff_of_ne` is the nonzero
+branch, in the form consumers holding a nonvanishing hypothesis want. -/
 @[simp]
 theorem restrictToConvex_eq_zero_iff (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H) (r : R) :
@@ -459,8 +485,8 @@ theorem restrictToConvex_eq_zero_iff (v : Valuation R Γ₀) (H : ConvexSubgroup
     simp only [hr, false_or]
     exact ⟨fun h ↦ ⟨hr, h⟩, fun ⟨_, h⟩ ↦ h⟩
 
-/-- **Dividing a restricted value by a value that dominates it lands at or below `1`.**
-Only the order comparison is used (when the divisor is discarded, the quotient is `0`); nothing
+/-- *Dividing a restricted value by a value that dominates it lands at or below $`1`.*
+Only the order comparison is used (when the divisor is discarded, the quotient is $`0`); nothing
 here is special to a power. -/
 theorem restrictToConvex_mul_inv_le_one (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H) {a b : R}
@@ -473,9 +499,9 @@ theorem restrictToConvex_mul_inv_le_one (v : Valuation R Γ₀) (H : ConvexSubgr
     exact Or.inr ⟨hbr, hab⟩
   simpa using mul_inv_le_one_of_le₀ hle zero_le
 
-/-- **A restricted value strictly dominating a kept value stays strictly above `1` after
-dividing by it.** Unlike the `≤` form, this needs the divisor to be kept: only the comparison
-and the divisor's membership in `H` matter. -/
+/-- *A restricted value strictly dominating a kept value stays strictly above $`1` after
+dividing by it.* Unlike the $`\le` form, this needs the divisor to be kept: only the comparison
+and the divisor's membership in {lean}`H` matter. -/
 theorem one_lt_restrictToConvex_mul_inv (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H) {a b : R}
     (hb : v b ≠ 0) (hmem : Units.mk0 (v b) hb ∈ H) (hlt : v b < v a) :
@@ -489,9 +515,9 @@ theorem one_lt_restrictToConvex_mul_inv (v : Valuation R Γ₀) (H : ConvexSubgr
     simpa [← Units.val_lt_val] using hlt
   rwa [← div_eq_mul_inv, one_lt_div₀ (pos_iff_ne_zero.mpr hbr)]
 
-/-- **Dividing a restricted value by a kept value is at most `1` exactly when the quotient is.**
-If `v a = v b * g` with `v b` a kept nonzero value, then `v.restrictToConvex a` divided by
-`v.restrictToConvex b` is at most `1` if and only if `g ≤ 1`. -/
+/-- *Dividing a restricted value by a kept value is at most $`1` exactly when the quotient is.* If
+{lean}`v a = v b * g` with {lean}`v b` a kept nonzero value, then {lean}`v.restrictToConvex H hH a`
+divided by {lean}`v.restrictToConvex H hH b` is at most $`1` if and only if $`g \le 1`. -/
 theorem restrictToConvex_mul_inv_le_one_iff (v : Valuation R Γ₀) (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : R, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H) {a b : R}
     (hb : v b ≠ 0) (hmem : Units.mk0 (v b) hb ∈ H) {g : Γ₀} (hg : v a = v b * g) :
@@ -505,9 +531,9 @@ theorem restrictToConvex_mul_inv_le_one_iff (v : Valuation R Γ₀) (H : ConvexS
   · intro hg1
     exact restrictToConvex_mul_inv_le_one v H hH (hg ▸ mul_le_of_le_one_right' hg1)
 
-/-- The support can only grow under the restriction: every zero of `v` is a zero of the
+/-- The support can only grow under the restriction: every zero of {lean}`v` is a zero of the
 restricted valuation, alongside the discarded values. Stated over a commutative ring because
-`Valuation.supp` is. -/
+{name}`Valuation.supp` is. -/
 theorem supp_le_restrictToConvex_supp {S : Type*} [CommRing S] (v : Valuation S Γ₀)
     (H : ConvexSubgroup Γ₀ˣ)
     (hH : ∀ a : S, ∀ ha : v a ≠ 0, 1 ≤ v a → Units.mk0 (v a) ha ∈ H) :

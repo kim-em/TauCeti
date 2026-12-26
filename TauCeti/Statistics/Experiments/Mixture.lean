@@ -8,44 +8,51 @@ module
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import TauCeti.Statistics.Experiments.Density
 import TauCeti.Probability.Kernel.Disintegration.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable mixtures and the Halmos–Savage lemma
 
-For a family of measures `P : Θ → Measure X` and a sequence of parameters `θs : ℕ → Θ`, the
-countable mixture `countableMixture P θs` is `∑ₙ 2^{-(n+1)} • P (θs n)`. Its weights
-`mixtureWeight n = 2^{-(n+1)}` are positive and sum to `1`, so a mixture of probability measures
-is a probability measure and a set is null for the mixture iff it is null for every component.
+For a family of measures $`P : \Theta \to \operatorname{Measure}(X)` and a sequence of parameters
+$`\theta_s : \mathbb{N} \to \Theta`, the countable mixture
+$`\operatorname{countableMixture}(P, \theta_s)` is $`\sum_n 2^{-(n+1)} \cdot P(\theta_s(n))`. Its
+weights $`\operatorname{mixtureWeight}(n) = 2^{-(n+1)}` are positive and sum to $`1`, so a mixture
+of probability measures is a probability measure and a set is null for the mixture iff it is null
+for every component.
 
-The **Halmos–Savage lemma** says that a family dominated by an s-finite (in particular, a
+The *Halmos–Savage lemma* says that a family dominated by an s-finite (in particular, a
 σ-finite) measure is dominated by one of its own countable mixtures. This is the form of
 domination used throughout statistics: the factorization theorem and the theory of sufficiency
 work with a dominating measure that is itself a mixture of the laws of the model.
 
 ## Main definitions
 
-* `TauCeti.mixtureWeight n`: the weight `2^{-(n+1)}`.
-* `TauCeti.countableMixture P θs`: the mixture `∑ₙ mixtureWeight n • P (θs n)`.
+* {forward_lean}`TauCeti.mixtureWeight n`: the weight $`2^{-(n+1)}`.
+* $`\operatorname{countableMixture}(P, \theta_s)`: the mixture
+  $`\sum_n \operatorname{mixtureWeight}(n) \cdot P(\theta_s(n))`.
 
 ## Main results
 
-* `TauCeti.tsum_mixtureWeight`: the weights sum to `1`.
-* `TauCeti.countableMixture_apply_eq_zero_iff`: a set is null for a mixture iff it is null for
-  every component.
-* `TauCeti.map_countableMixture`, `TauCeti.countableMixture_compProd`,
-  `TauCeti.map_prodMk_countableMixture_eq_compProd`: pushforwards, composition products, and
-  disintegrations commute with countable mixtures.
-* `TauCeti.countableMixture_eq_withDensity`, `TauCeti.countableMixture_eq_withDensity_mul`,
-  `TauCeti.HasDensity.countableMixture`: a mixture of measures with densities has the mixed
+* {forward}`TauCeti.tsum_mixtureWeight`: the weights sum to $`1`.
+* {forward}`TauCeti.countableMixture_apply_eq_zero_iff`: a set is null for a mixture iff it is null
+  for every component.
+* {forward}`TauCeti.map_countableMixture`, {forward}`TauCeti.countableMixture_compProd`,
+  {forward}`TauCeti.map_prodMk_countableMixture_eq_compProd`: pushforwards, composition products,
+  and disintegrations commute with countable mixtures.
+* {forward}`TauCeti.countableMixture_eq_withDensity`,
+  {forward}`TauCeti.countableMixture_eq_withDensity_mul`,
+  {forward}`TauCeti.HasDensity.countableMixture`: a mixture of measures with densities has the mixed
   density.
-* `TauCeti.exists_absolutelyContinuous_countableMixture`: the Halmos–Savage lemma.
+* {forward}`TauCeti.exists_absolutelyContinuous_countableMixture`: the Halmos–Savage lemma.
 
 ## References
 
 * P. R. Halmos and L. J. Savage, *Application of the Radon–Nikodym theorem to the theory of
   sufficient statistics*, Ann. Math. Statist. 20 (1949), 225–241.
-* J. Pfanzagl, *Parametric Statistical Theory*, de Gruyter (1994), Lemma 1.2.1.
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Theorem A.78.
+* J. Pfanzagl, _Parametric Statistical Theory_, de Gruyter (1994), Lemma 1.2.1.
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Theorem A.78.
 -/
 
 public section
@@ -60,7 +67,7 @@ namespace TauCeti
 
 variable {Θ X : Type*} [MeasurableSpace X] {P : Θ → Measure X} {θs : ℕ → Θ} {μ : Measure X}
 
-/-- The weight `2^{-(n+1)}` of the `n`-th component of a countable mixture. -/
+/-- The weight $`2^{-(n+1)}` of the {lean}`n`-th component of a countable mixture. -/
 def mixtureWeight (n : ℕ) : ℝ≥0∞ := (2 ^ (n + 1))⁻¹
 
 theorem mixtureWeight_def (n : ℕ) : mixtureWeight n = (2 ^ (n + 1))⁻¹ := (rfl)
@@ -73,15 +80,15 @@ theorem mixtureWeight_ne_zero (n : ℕ) : mixtureWeight n ≠ 0 := by
 theorem mixtureWeight_ne_top (n : ℕ) : mixtureWeight n ≠ ∞ := by
   simp [mixtureWeight_def]
 
-/-- The mixture weights sum to `1`. -/
+/-- The mixture weights sum to $`1`. -/
 @[simp]
 theorem tsum_mixtureWeight : ∑' n, mixtureWeight n = 1 := by
   simp_rw [mixtureWeight_def, ENNReal.inv_pow, pow_succ, ENNReal.tsum_mul_right,
     ENNReal.tsum_geometric_two]
   exact ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top
 
-/-- The **countable mixture** `∑ₙ 2^{-(n+1)} • P (θs n)` of the members `P (θs n)` of a family
-of measures. -/
+/-- The *countable mixture* $`\sum_n 2^{-(n+1)} \cdot P(\theta_s(n))` of the members
+$`P(\theta_s(n))` of a family of measures. -/
 def countableMixture (P : Θ → Measure X) (θs : ℕ → Θ) : Measure X :=
   Measure.sum fun n ↦ mixtureWeight n • P (θs n)
 
@@ -103,7 +110,7 @@ theorem countableMixture_apply_eq_zero_iff {s : Set X} :
 theorem absolutelyContinuous_countableMixture (n : ℕ) : P (θs n) ≪ countableMixture P θs :=
   fun _ hs ↦ countableMixture_apply_eq_zero_iff.mp hs n
 
-/-- A mixture of measures dominated by `μ` is dominated by `μ`. -/
+/-- A mixture of measures dominated by {lean}`μ` is dominated by {lean}`μ`. -/
 theorem countableMixture_absolutelyContinuous (h : ∀ n, P (θs n) ≪ μ) :
     countableMixture P θs ≪ μ :=
   fun _ hs ↦ countableMixture_apply_eq_zero_iff.mpr fun n ↦ h n hs
@@ -139,8 +146,9 @@ theorem countableMixture_compProd {Y : Type*} [MeasurableSpace Y] [∀ n, SFinit
   rw [countableMixture_def, countableMixture_def, Measure.compProd_sum_left]
   exact Measure.sum_congr fun n ↦ Measure.compProd_smul_left _
 
-/-- If an s-finite kernel `K` disintegrates each component `P (θs n)` along a measurable map `T`,
-then `K` also disintegrates the countable mixture `countableMixture P θs` along `T`. -/
+/-- If an s-finite kernel {lean}`K` disintegrates each component $`P(\theta_s(n))` along a
+measurable map {lean}`T`, then {lean}`K` also disintegrates the countable mixture
+{lean}`countableMixture P θs` along {lean}`T`. -/
 theorem map_prodMk_countableMixture_eq_compProd {S : Type*} [MeasurableSpace S]
     {T : X → S} (hT : Measurable T)
     {K : ProbabilityTheory.Kernel S X} [ProbabilityTheory.IsSFiniteKernel K]
@@ -160,8 +168,8 @@ theorem map_prodMk_countableMixture_eq_compProd {S : Type*} [MeasurableSpace S]
         (countableMixture_compProd K).symm
     _ = (countableMixture P θs).map T ⊗ₘ K := by rw [← map_countableMixture hT.aemeasurable]
 
-/-- A countable mixture of measures with densities `g n` in `ℝ≥0∞` has the mixed density
-`∑ₙ mixtureWeight n * g n`. -/
+/-- A countable mixture of measures with densities $`g(n)` in $`\mathbb{R}\ge0\infty` has the mixed
+density $`\sum_n \operatorname{mixtureWeight}(n) \cdot g(n)`. -/
 theorem countableMixture_eq_withDensity {g : ℕ → X → ℝ≥0∞} (hg : ∀ n, Measurable (g n))
     (hP : ∀ n, P (θs n) = μ.withDensity (g n)) :
     countableMixture P θs = μ.withDensity fun x ↦ ∑' n, mixtureWeight n * g n x := by
@@ -170,8 +178,8 @@ theorem countableMixture_eq_withDensity {g : ℕ → X → ℝ≥0∞} (hg : ∀
   congr with x
   simp [ENNReal.tsum_apply]
 
-/-- A countable mixture of measures whose densities share a measurable factor `h` has the mixed
-density `(∑ₙ mixtureWeight n * g n) * h`. -/
+/-- A countable mixture of measures whose densities share a measurable factor {lean}`h` has the
+mixed density $`\left(\sum_n \operatorname{mixtureWeight}(n) \cdot g(n)\right) \cdot h`. -/
 theorem countableMixture_eq_withDensity_mul {g : ℕ → X → ℝ≥0∞} {h : X → ℝ≥0∞}
     (hg : ∀ n, Measurable (g n)) (hh : Measurable h)
     (hP : ∀ n, P (θs n) = μ.withDensity fun x ↦ g n x * h x) :
@@ -182,10 +190,11 @@ theorem countableMixture_eq_withDensity_mul {g : ℕ → X → ℝ≥0∞} {h : 
   funext x
   rw [ENNReal.tsum_mul_right]
 
-/-- A countable mixture that is a finite measure, of measures with real densities `f n`, has the
-real density `(∑ₙ mixtureWeight n * ofReal (f n)).toReal`. That sum is finite
-`μ`-almost everywhere because the mixture is finite; the hypothesis is needed, since for densities
-`f n = 4 ^ n` on a set of positive measure the sum is infinite there. -/
+/-- A countable mixture that is a finite measure, of measures with real densities $`f(n)`, has the
+real density
+$`\operatorname{toReal}\left(\sum_n \operatorname{mixtureWeight}(n) \cdot \operatorname{ofReal}(f(n))\right)`.
+That sum is finite {lean}`μ`-almost everywhere because the mixture is finite; the hypothesis is
+needed, since for densities $`f n = 4^n` on a set of positive measure the sum is infinite there. -/
 theorem HasDensity.countableMixture {f : ℕ → X → ℝ} [IsFiniteMeasure (countableMixture P θs)]
     (hf : ∀ n, HasDensity (P (θs n)) μ (f n)) :
     HasDensity (countableMixture P θs) μ
@@ -205,9 +214,9 @@ theorem HasDensity.countableMixture {f : ℕ → X → ℝ} [IsFiniteMeasure (co
   filter_upwards [hfin] with x hx
   rw [ENNReal.ofReal_toReal hx.ne]
 
-/-- **The Halmos–Savage lemma.** A nonempty family of measures dominated by an s-finite measure
-`μ` is dominated by one of its countable mixtures. A family with real densities with respect to
-`μ` is dominated by `μ`, by `TauCeti.HasDensity.absolutelyContinuous`. -/
+/-- *The Halmos–Savage lemma.* A nonempty family of measures dominated by an s-finite measure
+{lean}`μ` is dominated by one of its countable mixtures. A family with real densities with respect
+to {lean}`μ` is dominated by {lean}`μ`, by {name}`TauCeti.HasDensity.absolutelyContinuous`. -/
 theorem exists_absolutelyContinuous_countableMixture [Nonempty Θ] (P : Θ → Measure X)
     (μ : Measure X) [SFinite μ] (hP : ∀ θ, P θ ≪ μ) :
     ∃ θs : ℕ → Θ, ∀ θ, P θ ≪ countableMixture P θs := by

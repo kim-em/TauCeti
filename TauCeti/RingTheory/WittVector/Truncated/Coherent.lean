@@ -7,31 +7,35 @@ module
 
 public import TauCeti.RingTheory.Coherent.Basic
 public import TauCeti.RingTheory.WittVector.Truncated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of truncated Witt vectors of a perfect ring
 
-Let `A` be a perfect ring of characteristic `p`. Then `p` is a nonzerodivisor of `W(A)`, the
-quotient `W(A) ⧸ (p)` is `A`, and the truncation identifies `W_n(A)` with `W(A) ⧸ (p ^ n)`. So
-`W_n(A)` is built from `n` copies of `A` by square-zero extensions, and if `A` is a coherent ring,
-then so is `W_n(A)`, for every finite length `n`.
+Let $`A` be a perfect ring of characteristic $`p`. Then $`p` is a nonzerodivisor of $`W(A)`, the
+quotient $`W(A) / (p)` is $`A`, and the truncation identifies $`W_n(A)` with $`W(A) / (p^n)`. So
+$`W_n(A)` is built from $`n` copies of $`A` by square-zero extensions, and if $`A` is a coherent
+ring, then so is $`W_n(A)`, for every finite length $`n`.
 
-The main example is the tilt `O_C♭` of the ring of integers of a complete algebraically closed
-extension `C` of `ℚ_p`: it is a perfect valuation ring whose valuation is not discrete, hence
-coherent although not noetherian, so every `W_n(O_C♭)` is coherent. Over these rings finitely
-presented modules form an abelian category, which is what the module theory of finitely presented
-modules over `W_n(O_C♭)` and `A_inf = W(O_C♭)` rests on. The statement is about finite lengths
-only: `A_inf` itself is not coherent in general.
+The main example is the tilt $`O_{C^\flat}` of the ring of integers of a complete algebraically
+closed extension $`C` of $`\mathbb{Q}_p`: it is a perfect valuation ring whose valuation is not
+discrete, hence coherent although not noetherian, so every $`W_n(O_{C^\flat})` is coherent. Over
+these rings finitely presented modules form an abelian category, which is what the module theory of
+finitely presented modules over $`W_n(O_{C^\flat})` and $`A_{\operatorname{inf}} = W(O_{C^\flat})`
+rests on. The statement is about finite lengths only: $`A_{\operatorname{inf}}` itself is not
+coherent in general.
 
 ## Main results
 
-* `TruncatedWittVector.isCoherentRing`: if `A` is a coherent perfect ring of characteristic `p`,
-  then `W_n(A)` is a coherent ring for every `n`.
+* {forward}`TruncatedWittVector.isCoherentRing`: if $`A` is a coherent perfect ring of
+  characteristic $`p`, then $`W_n(A)` is a coherent ring for every $`n`.
 
 ## References
 
-* B. Bhatt, M. Morrow and P. Scholze, *Integral `p`-adic Hodge theory*,
-  Publ. Math. IHÉS 128 (2018), Proposition 3.24 (the case of characteristic `p`).
+* B. Bhatt, M. Morrow and P. Scholze, _Integral $`p`-adic Hodge theory_,
+  Publ. Math. IHÉS 128 (2018), Proposition 3.24 (the case of characteristic $`p`).
 -/
 
 public section
@@ -40,10 +44,10 @@ namespace TruncatedWittVector
 
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [CharP A p] [PerfectRing A p]
 
-/-- **Truncated Witt vectors of a coherent perfect ring are coherent.** If `A` is a perfect ring of
-characteristic `p` and a coherent ring, then `W_n(A)` is a coherent ring for every `n`
-(Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, Proposition 3.24, in characteristic
-`p`). -/
+/-- *Truncated Witt vectors of a coherent perfect ring are coherent.* If {lean}`A` is a perfect ring
+of characteristic {lean}`p` and a coherent ring, then $`W_n(A)` is a coherent ring for every
+{lean}`n` (Bhatt–Morrow–Scholze, _Integral {lean}`p`-adic Hodge theory_, Proposition 3.24, in
+characteristic {lean}`p`). -/
 instance isCoherentRing [TauCeti.IsCoherentRing A] (n : ℕ) :
     TauCeti.IsCoherentRing (TruncatedWittVector p n A) := by
   have : TauCeti.IsCoherentRing (WittVector p A ⧸ Ideal.span {(p : WittVector p A)}) :=

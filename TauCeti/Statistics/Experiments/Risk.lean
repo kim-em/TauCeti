@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Bind
 import Mathlib.Probability.Kernel.MeasurableIntegral
 
+set_option doc.verso true
+
 /-!
 # Real risk and garblings of statistical experiments
 
@@ -20,8 +22,8 @@ action law and hence its risk at every parameter.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), §3.1.
-* T. S. Ferguson, *Mathematical Statistics: A Decision Theoretic Approach*, Academic Press
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), §3.1.
+* T. S. Ferguson, _Mathematical Statistics: A Decision Theoretic Approach_, Academic Press
   (1967), §1.5.
 -/
 
@@ -35,8 +37,8 @@ namespace TauCeti
 variable {Θ X Y Z A : Type*} [MeasurableSpace X] [MeasurableSpace Y]
   [MeasurableSpace Z] [MeasurableSpace A]
 
-/-- The expected real loss of a randomized rule at parameter `θ`, integrated against the
-distribution of its action under the sampling law `P θ`. -/
+/-- The expected real loss of a randomized rule at parameter {lean}`θ`, integrated against the
+distribution of its action under the sampling law {lean}`P θ`. -/
 noncomputable def risk (P : Θ → Measure X) (L : Θ → A → ℝ) (κ : Kernel X A) (θ : Θ) : ℝ :=
   ∫ a, L θ a ∂(κ ∘ₘ P θ)
 
@@ -75,8 +77,8 @@ theorem ofReal_risk_eq_lintegral (hL : Integrable (L θ) (κ ∘ₘ P θ))
     ENNReal.ofReal (risk P L κ θ) = ∫⁻ a, ENNReal.ofReal (L θ a) ∂(κ ∘ₘ P θ) := by
   simpa only [risk_def] using ofReal_integral_eq_lintegral_ofReal hL h₀
 
-/-- The average of real risks is Mathlib's average risk after conversion to `ℝ≥0∞` for a
-nonnegative loss with integrable fibres and integrable real risk. -/
+/-- The average of real risks is Mathlib's average risk after conversion to $`\mathbb{R}\ge0\infty`
+for a nonnegative loss with integrable fibres and integrable real risk. -/
 theorem ofReal_integral_risk_eq_avgRisk [MeasurableSpace Θ] (P : Kernel Θ X) (π : Measure Θ)
     (hr : Integrable (risk P L κ) π)
     (hL : ∀ᵐ θ ∂π, Integrable (L θ) ((κ ∘ₖ P) θ) ∧ 0 ≤ᵐ[(κ ∘ₖ P) θ] L θ) :
@@ -91,8 +93,8 @@ theorem ofReal_integral_risk_eq_avgRisk [MeasurableSpace Θ] (P : Kernel Θ X) (
   simp only [Kernel.comp_apply] at hθ ⊢
   exact ofReal_risk_eq_lintegral hθ.1 hθ.2
 
-/-- `Q` is a garbling of `P` if one Markov kernel transforms every sampling law of `P` into the
-corresponding sampling law of `Q`. -/
+/-- {lean}`Q` is a garbling of {lean}`P` if one Markov kernel transforms every sampling law of
+{lean}`P` into the corresponding sampling law of {lean}`Q`. -/
 def IsGarbling (P : Θ → Measure X) (Q : Θ → Measure Y) : Prop :=
   ∃ K : Kernel X Y, IsMarkovKernel K ∧ ∀ θ, Q θ = K ∘ₘ P θ
 

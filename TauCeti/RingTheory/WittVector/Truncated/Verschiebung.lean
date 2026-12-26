@@ -11,16 +11,18 @@ import Mathlib.Algebra.Group.Subgroup.Basic
 import Mathlib.RingTheory.WittVector.Identities
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
 
+set_option doc.verso true
+
 /-!
 # Verschiebung on truncated Witt vectors
 
 The additive Verschiebung inserts a zero at the start of the coordinate list,
-taking length `n` to length `n + 1`. Repeated Verschiebung identifies the kernel
+taking length $`n` to length $`n + 1`. Repeated Verschiebung identifies the kernel
 of restriction with the additive group of the discarded Witt coordinates.
 
 ## References
 
-* Langer and Zink, *De Rham–Witt cohomology for a proper and smooth morphism*,
+* Langer and Zink, _De Rham–Witt cohomology for a proper and smooth morphism_,
   Introduction and §1.2.
 -/
 
@@ -30,7 +32,7 @@ namespace TruncatedWittVector
 
 variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The length-increasing Witt Verschiebung `W_n(R) → W_(n+1)(R)`. -/
+/-- The length-increasing Witt Verschiebung $`W_n(R) \to W_{n+1}(R)`. -/
 noncomputable def verschiebung (n : ℕ) :
     TruncatedWittVector p n R →+ TruncatedWittVector p (n + 1) R :=
   (WittVector.truncate n).toAddMonoidHom.liftOfRightInverse out (fun x ↦ by
@@ -74,7 +76,7 @@ theorem verschiebung_coeff_succ (n : ℕ) (x : TruncatedWittVector p n R) (i : F
   simp only [verschiebung_wittVector_truncate, WittVector.coeff_truncate, Fin.val_succ,
     WittVector.verschiebung_coeff_succ]
 
-/-- Verschiebung shifts the ghost components and multiplies them by `p`. -/
+/-- Verschiebung shifts the ghost components and multiplies them by {lean}`p`. -/
 @[simp]
 theorem ghostComponent_succ_verschiebung (n : ℕ) (x : TruncatedWittVector p n R) (i : Fin n) :
     ghostComponent i.succ (verschiebung n x) = p * ghostComponent i x := by
@@ -105,7 +107,7 @@ theorem verschiebung_mul_frobenius (n : ℕ) (x : TruncatedWittVector p n R)
   simp only [frobenius_wittVector_truncate, ← map_mul, verschiebung_wittVector_truncate,
     WittVector.verschiebung_mul_frobenius]
 
-/-- The composite of Verschiebung followed by Frobenius is multiplication by `p`. -/
+/-- The composite of Verschiebung followed by Frobenius is multiplication by {lean}`p`. -/
 @[simp]
 theorem frobenius_verschiebung (n : ℕ) (x : TruncatedWittVector p n R) :
     frobenius n (verschiebung n x) = x * p := by
@@ -113,20 +115,21 @@ theorem frobenius_verschiebung (n : ℕ) (x : TruncatedWittVector p n R) :
   simp only [verschiebung_wittVector_truncate, frobenius_wittVector_truncate,
     WittVector.frobenius_verschiebung, map_mul, map_natCast]
 
-/-- The composite of Frobenius followed by Verschiebung is multiplication by `V(1)`. -/
+/-- The composite of Frobenius followed by Verschiebung is multiplication by $`V(1)`. -/
 theorem verschiebung_frobenius_eq_verschiebung_one_mul (n : ℕ)
     (x : TruncatedWittVector p (n + 1) R) :
     verschiebung n (frobenius n x) = verschiebung n 1 * x := by
   simpa only [one_mul] using verschiebung_mul_frobenius n 1 x
 
-/-- In characteristic `p`, Frobenius followed by Verschiebung is multiplication by `p`. -/
+/-- In characteristic {lean}`p`, Frobenius followed by Verschiebung is multiplication by {lean}`p`.
+-/
 theorem verschiebung_frobenius [CharP R p] (n : ℕ) (x : TruncatedWittVector p (n + 1) R) :
     verschiebung n (frobenius n x) = x * p := by
   obtain ⟨x, rfl⟩ := WittVector.truncate_surjective p (n + 1) R x
   simp only [frobenius_wittVector_truncate, verschiebung_wittVector_truncate,
     WittVector.verschiebung_frobenius, map_mul, map_natCast]
 
-/-- The additive map which shifts Witt coordinates up by `k` positions. -/
+/-- The additive map which shifts Witt coordinates up by {lean}`k` positions. -/
 noncomputable def iterateVerschiebung (n : ℕ) :
     (k : ℕ) → TruncatedWittVector p n R →+ TruncatedWittVector p (n + k) R
   | 0 => AddMonoidHom.id _
@@ -187,7 +190,7 @@ theorem iterateVerschiebung_coeff_addNat (n k : ℕ) (x : TruncatedWittVector p 
   simpa only [iterateVerschiebung_wittVector_truncate, WittVector.coeff_truncate,
     Fin.val_addNat, Nat.add_comm] using WittVector.iterate_verschiebung_coeff x k i.val
 
-/-- Every iterated Verschiebung is injective, including over rings with `p`-torsion. -/
+/-- Every iterated Verschiebung is injective, including over rings with {lean}`p`-torsion. -/
 theorem iterateVerschiebung_injective (n k : ℕ) :
     Function.Injective (iterateVerschiebung (p := p) (R := R) n k) := by
   intro x y h
@@ -203,7 +206,8 @@ theorem verschiebung_injective (n : ℕ) :
   simpa only [verschiebung_coeff_succ] using
     congrArg (fun z : TruncatedWittVector p (n + 1) R ↦ z.coeff i.succ) h
 
-/-- The kernel of restriction to length `k` is the image of the `k`-fold Verschiebung. -/
+/-- The kernel of restriction to length {lean}`k` is the image of the {lean}`k`-fold Verschiebung.
+-/
 theorem ker_truncate_eq_range_iterateVerschiebung (n k : ℕ) :
     (RingHom.ker (truncate (p := p) (R := R) (Nat.le_add_left k n)) :
       Set (TruncatedWittVector p (n + k) R)) = Set.range (iterateVerschiebung n k) := by

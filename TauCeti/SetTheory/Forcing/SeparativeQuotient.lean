@@ -10,76 +10,82 @@ public import TauCeti.Order.Cofinal
 public import TauCeti.Order.PFilter
 public import TauCeti.Order.PFilter.Generic
 public import TauCeti.SetTheory.Forcing.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The separative quotient of a preorder of conditions
 
-Let `P` be a preorder of forcing conditions, smaller conditions being stronger. Two conditions are
-*compatible* when they have a common strengthening, `∃ r, r ≤ p ∧ r ≤ q`. The condition `p` lies
-below `q` in the *separative preorder*, `TauCeti.Forcing.SepLE p q`, when every strengthening of
-`p` is compatible with `q`; equivalently, every condition compatible with `p` is compatible with
-`q`. It extends the order of `P`, and `P` is *separative* when the two agree. Forcing only sees
-compatibility, so it cannot tell apart conditions that are equivalent in the separative preorder.
+Let $`P` be a preorder of forcing conditions, smaller conditions being stronger. Two conditions are
+_compatible_ when they have a common strengthening, $`\exists r,\ r \le p \land r \le q`. The
+condition $`p` lies below $`q` in the _separative preorder_, {forward}`TauCeti.Forcing.SepLE`
+applied to $`p` and $`q`, when every strengthening of $`p` is compatible with $`q`; equivalently,
+every condition compatible with $`p` is compatible with $`q`. It extends the order of $`P`, and $`P`
+is _separative_ when the two agree. Forcing only sees compatibility, so it cannot tell apart
+conditions that are equivalent in the separative preorder.
 
-The *separative quotient* `TauCeti.Forcing.SeparativeQuotient P` is the antisymmetrization of the
-separative preorder: the partial order of conditions up to separative equivalence. The quotient map
-`SeparativeQuotient.mk` is monotone and surjective, it preserves and reflects compatibility, and
-the quotient is separative. It is characterised by a universal property: a dense map of `P` into a
-separative partial order `Q`, that is a monotone map which reflects compatibility and whose range
-is dense, factors uniquely through the quotient, and the factorisation is an order embedding
-(`TauCeti.Forcing.SeparativeQuotient.lift`). The key fact is that dense maps preserve and reflect
-the separative preorder (`TauCeti.Forcing.sepLE_apply_apply_iff`). For a separative partial order,
-the quotient map is an order isomorphism.
+The _separative quotient_ {forward}`TauCeti.Forcing.SeparativeQuotient` of $`P` is the
+antisymmetrization of the separative preorder: the partial order of conditions up to separative
+equivalence. The quotient map
+{forward (full := TauCeti.Forcing.SeparativeQuotient.mk)}`SeparativeQuotient.mk` is monotone and
+surjective, it preserves and reflects compatibility, and the quotient is separative. It is
+characterised by a universal property: a dense map of $`P` into a separative partial order $`Q`,
+that is a monotone map which reflects compatibility and whose range is dense, factors uniquely
+through the quotient, and the factorisation is an order embedding
+({forward}`TauCeti.Forcing.SeparativeQuotient.lift`). The key fact is that dense maps preserve and
+reflect the separative preorder ({forward}`TauCeti.Forcing.sepLE_apply_apply_iff`). For a separative
+partial order, the quotient map is an order isomorphism.
 
-Filters of conditions correspond to filters of the quotient, but only up to explicit dense tests.
-A filter `G` of `P` generates the filter of classes lying above the class of a member of `G`. To
-recover `G` from it, `G` has to meet, for every condition `q`, the *single test* of the conditions
-that strengthen `q` or are incompatible with `q`: if `p < q` are the only conditions, both have
-the same class, and the filter `{q}` generates the filter containing the class of `p`. In the other
-direction, the conditions whose class lies in a filter `H` of the quotient form a filter as soon as
-`H` contains, for all conditions `p` and `q`, the class of a member of the *pair test* of `p` and
-`q`, the conditions that strengthen both or are incompatible with one of them. This test is needed:
-if the only conditions are two incomparable conditions `p` and `q` and two incompatible conditions
-`r₀` and `r₁` below both, then `p` and `q` have the same class, and the filter of the quotient
-consisting of this class alone has the preimage `{p, q}`, which is not directed. Both kinds of
-tests are dense, so filters meeting every dense set of `P` correspond exactly to filters meeting
-every dense set of the quotient.
+Filters of conditions correspond to filters of the quotient, but only up to explicit dense tests. A
+filter $`G` of $`P` generates the filter of classes lying above the class of a member of $`G`. To
+recover $`G` from it, $`G` has to meet, for every condition $`q`, the _single test_ of the
+conditions that strengthen $`q` or are incompatible with $`q`: if $`p < q` are the only conditions,
+both have the same class, and the filter $`\{q\}` generates the filter containing the class of $`p`.
+In the other direction, the conditions whose class lies in a filter $`H` of the quotient form a
+filter as soon as $`H` contains, for all conditions $`p` and $`q`, the class of a member of the
+_pair test_ of $`p` and $`q`, the conditions that strengthen both or are incompatible with one of
+them. This test is needed: if the only conditions are two incomparable conditions $`p` and $`q` and
+two incompatible conditions $`r_0` and $`r_1` below both, then $`p` and $`q` have the same class,
+and the filter of the quotient consisting of this class alone has the preimage $`\{p, q\}`, which is
+not directed. Both kinds of tests are dense, so filters meeting every dense set of $`P` correspond
+exactly to filters meeting every dense set of the quotient.
 
 ## Main declarations
 
-* `TauCeti.Forcing.SepLE`: the separative preorder, characterised by compatibility tests in
-  `TauCeti.Forcing.sepLE_iff_forall_exists_le_le`.
-* `TauCeti.Forcing.sepLE_apply_apply_iff`: a dense map preserves and reflects the separative
-  preorder.
-* `TauCeti.Forcing.SeparativeQuotient`: the separative quotient, with the quotient map
-  `TauCeti.Forcing.SeparativeQuotient.mk`.
-* `TauCeti.Forcing.SeparativeQuotient.mk_le_mk`, `TauCeti.Forcing.SeparativeQuotient.mk_eq_mk`:
-  the order and equality of classes.
-* `TauCeti.Forcing.SeparativeQuotient.exists_le_mk_and_le_mk_iff`: the quotient map preserves and
-  reflects compatibility.
-* `TauCeti.Forcing.SeparativeQuotient.isProjection_mk`: the quotient map is a projection.
-* `TauCeti.Forcing.SeparativeQuotient.le_of_forall_le_exists_le_and_le`: the quotient is
+* {forward}`TauCeti.Forcing.SepLE`: the separative preorder, characterised by compatibility tests in
+  {forward}`TauCeti.Forcing.sepLE_iff_forall_exists_le_le`.
+* {forward}`TauCeti.Forcing.sepLE_apply_apply_iff`: a dense map preserves and reflects the
+  separative preorder.
+* {forward}`TauCeti.Forcing.SeparativeQuotient`: the separative quotient, with the quotient map
+  {forward}`TauCeti.Forcing.SeparativeQuotient.mk`.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.mk_le_mk`,
+  {forward}`TauCeti.Forcing.SeparativeQuotient.mk_eq_mk`: the order and equality of classes.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.exists_le_mk_and_le_mk_iff`: the quotient map
+  preserves and reflects compatibility.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.isProjection_mk`: the quotient map is a projection.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.le_of_forall_le_exists_le_and_le`: the quotient is
   separative.
-* `TauCeti.Forcing.SeparativeQuotient.lift`: the universal property, with uniqueness
-  `TauCeti.Forcing.SeparativeQuotient.eq_lift`.
-* `TauCeti.Forcing.SeparativeQuotient.mkOrderIso`: for a separative partial order, the quotient map
-  is an order isomorphism.
-* `TauCeti.Forcing.SeparativeQuotient.generatedFilter`,
-  `TauCeti.Forcing.SeparativeQuotient.preimageFilter`: the two transports of filters, and
-  `TauCeti.Forcing.SeparativeQuotient.generatedFilterOrderIso`, the order isomorphism between the
-  filters of `P` meeting the single tests and the filters of the quotient meeting the images of the
-  pair tests.
-* `TauCeti.Forcing.SeparativeQuotient.isGeneric_generatedFilter_iff`,
-  `TauCeti.Forcing.SeparativeQuotient.isGeneric_preimageFilter_iff`: transport of genericity for
-  arbitrary families of tests.
-* `TauCeti.Forcing.SeparativeQuotient.genericFilterOrderIso`: the filters meeting every dense set
-  of `P` correspond to the filters meeting every dense set of the quotient.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.lift`: the universal property, with uniqueness
+  {forward}`TauCeti.Forcing.SeparativeQuotient.eq_lift`.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.mkOrderIso`: for a separative partial order, the
+  quotient map is an order isomorphism.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.generatedFilter`,
+  {forward}`TauCeti.Forcing.SeparativeQuotient.preimageFilter`: the two transports of filters, and
+  {forward}`TauCeti.Forcing.SeparativeQuotient.generatedFilterOrderIso`, the order isomorphism
+  between the filters of $`P` meeting the single tests and the filters of the quotient meeting the
+  images of the pair tests.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.isGeneric_generatedFilter_iff`,
+  {forward}`TauCeti.Forcing.SeparativeQuotient.isGeneric_preimageFilter_iff`: transport of
+  genericity for arbitrary families of tests.
+* {forward}`TauCeti.Forcing.SeparativeQuotient.genericFilterOrderIso`: the filters meeting every
+  dense set of $`P` correspond to the filters meeting every dense set of the quotient.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14: separative
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14: separative
   partial orders, the separative quotient, and dense embeddings.
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
   Chapter VII: dense embeddings and generic filters.
 -/
 
@@ -93,8 +99,8 @@ variable {P Q : Type*} [Preorder P] {p q r : P}
 
 /-! ### The separative preorder -/
 
-/-- The *separative preorder*: `p` lies below `q` when every strengthening of `p` is compatible
-with `q`. -/
+/-- The _separative preorder_: {lean}`p` lies below {lean}`q` when every strengthening of {lean}`p`
+is compatible with {lean}`q`. -/
 def SepLE (p q : P) : Prop :=
   ∀ r ≤ p, ∃ s, s ≤ r ∧ s ≤ q
 
@@ -112,7 +118,8 @@ theorem SepLE.refl (p : P) : SepLE p p :=
 theorem SepLE.rfl : SepLE p p :=
   .refl p
 
-/-- A condition compatible with `p` is compatible with every `q` separatively above `p`. -/
+/-- A condition compatible with {lean}`p` is compatible with every {lean}`q` separatively above
+{lean}`p`. -/
 theorem SepLE.exists_le_le (h : SepLE p q) (hr : ∃ s, s ≤ r ∧ s ≤ p) : ∃ s, s ≤ r ∧ s ≤ q := by
   obtain ⟨s, hsr, hsp⟩ := hr
   obtain ⟨t, hts, htq⟩ := h s hsp
@@ -122,8 +129,9 @@ theorem SepLE.exists_le_le (h : SepLE p q) (hr : ∃ s, s ≤ r ∧ s ≤ p) : �
 theorem SepLE.trans (hpq : SepLE p q) (hqr : SepLE q r) : SepLE p r :=
   fun _ hs ↦ hqr.exists_le_le (hpq _ hs)
 
-/-- **The separative preorder by compatibility tests.** `p` lies below `q` in the separative
-preorder exactly when every condition compatible with `p` is compatible with `q`. -/
+/-- *The separative preorder by compatibility tests.* {lean}`p` lies below {lean}`q` in the
+separative preorder exactly when every condition compatible with {lean}`p` is compatible with
+{lean}`q`. -/
 theorem sepLE_iff_forall_exists_le_le :
     SepLE p q ↔ ∀ r, (∃ s, s ≤ r ∧ s ≤ p) → ∃ s, s ≤ r ∧ s ≤ q :=
   ⟨fun h _ ↦ h.exists_le_le, fun h r hr ↦ h r ⟨r, le_rfl, hr⟩⟩
@@ -163,9 +171,9 @@ end Dense
 /-! ### The separative quotient -/
 
 variable (P) in
-/-- The *separative quotient* of a preorder of conditions: the antisymmetrization of the separative
-preorder `TauCeti.Forcing.SepLE`, a separative partial order. Its definition is exposed so that
-it can carry Mathlib's order on the antisymmetrization. -/
+/-- The _separative quotient_ of a preorder of conditions: the antisymmetrization of the separative
+preorder {name}`TauCeti.Forcing.SepLE`, a separative partial order. Its definition is exposed so
+that it can carry Mathlib's order on the antisymmetrization. -/
 @[expose]
 def SeparativeQuotient : Type _ :=
   Antisymmetrization P SepLE
@@ -191,15 +199,15 @@ theorem mk_eq_mk : mk p = mk q ↔ SepLE p q ∧ SepLE q p :=
   toAntisymmetrization_eq (r := SepLE) p q
 
 /-- The order of the separative quotient is Mathlib's order on the antisymmetrization, for the
-separative preorder taken as the order of `P`. -/
+separative preorder taken as the order of {lean}`P`. -/
 instance : PartialOrder (SeparativeQuotient P) :=
   letI : Preorder P :=
     { le := SepLE, lt p q := SepLE p q ∧ ¬SepLE q p, le_refl := SepLE.refl,
       le_trans _ _ _ := SepLE.trans, lt_iff_le_not_ge _ _ := Iff.rfl }
   instPartialOrderAntisymmetrization
 
-/-- The class of `p` lies below the class of `q` exactly when `p` lies below `q` in the separative
-preorder. -/
+/-- The class of {lean}`p` lies below the class of {lean}`q` exactly when {lean}`p` lies below
+{lean}`q` in the separative preorder. -/
 @[simp]
 theorem mk_le_mk : mk p ≤ mk q ↔ SepLE p q :=
   (Iff.rfl)
@@ -207,8 +215,8 @@ theorem mk_le_mk : mk p ≤ mk q ↔ SepLE p q :=
 theorem mk_mono : Monotone (mk : P → SeparativeQuotient P) :=
   fun _ _ h ↦ mk_le_mk.2 (sepLE_of_le h)
 
-/-- The quotient map preserves and reflects compatibility: the classes of `p` and `q` have a
-common lower bound exactly when `p` and `q` are compatible. -/
+/-- The quotient map preserves and reflects compatibility: the classes of {lean}`p` and {lean}`q`
+have a common lower bound exactly when {lean}`p` and {lean}`q` are compatible. -/
 theorem exists_le_mk_and_le_mk_iff : (∃ c, c ≤ mk p ∧ c ≤ mk q) ↔ ∃ r, r ≤ p ∧ r ≤ q := by
   refine ⟨fun ⟨c, hcp, hcq⟩ ↦ ?_, fun ⟨r, hrp, hrq⟩ ↦ ⟨mk r, mk_mono hrp, mk_mono hrq⟩⟩
   obtain ⟨r, rfl⟩ := mk_surjective c
@@ -216,8 +224,8 @@ theorem exists_le_mk_and_le_mk_iff : (∃ c, c ≤ mk p ∧ c ≤ mk q) ↔ ∃ 
   obtain ⟨t, hts, htq⟩ := mk_le_mk.1 hcq s hsr
   exact ⟨t, hts.trans hsp, htq⟩
 
-/-- The separative quotient is separative: `a ≤ b` as soon as every lower bound of `a` is
-compatible with `b`. -/
+/-- The separative quotient is separative: $`a \le b` as soon as every lower bound of {lean}`a` is
+compatible with {lean}`b`. -/
 theorem le_of_forall_le_exists_le_and_le {a b : SeparativeQuotient P}
     (h : ∀ c ≤ a, ∃ d, d ≤ c ∧ d ≤ b) : a ≤ b := by
   obtain ⟨p, rfl⟩ := mk_surjective a
@@ -232,9 +240,9 @@ variable [PartialOrder Q] (f : P →o Q)
   (hf : ∀ p p', (∃ s, s ≤ f p ∧ s ≤ f p') → ∃ r, r ≤ p ∧ r ≤ p') (hd : ∀ q, ∃ p, f p ≤ q)
   (hsep : ∀ a b : Q, (∀ c ≤ a, ∃ d, d ≤ c ∧ d ≤ b) → a ≤ b)
 
-/-- **The universal property of the separative quotient.** A dense map `f` of `P` into a
-separative partial order `Q`, that is a monotone map reflecting compatibility and with dense range,
-factors through the separative quotient, and the factorisation is an order embedding. -/
+/-- *The universal property of the separative quotient.* A dense map {lean}`f` of {lean}`P` into a
+separative partial order {lean}`Q`, that is a monotone map reflecting compatibility and with dense
+range, factors through the separative quotient, and the factorisation is an order embedding. -/
 def lift : SeparativeQuotient P ↪o Q :=
   OrderEmbedding.ofMapLEIff
     (Quotient.lift f fun _ _ h ↦ le_antisymm (hsep _ _ ((sepLE_apply_apply_iff hf hd).2 h.1))
@@ -255,8 +263,8 @@ theorem exists_lift_le (b : Q) : ∃ a, lift f hf hd hsep a ≤ b :=
   let ⟨p, hp⟩ := hd b
   ⟨mk p, (lift_mk f hf hd hsep p).trans_le hp⟩
 
-/-- Uniqueness in the universal property: `TauCeti.Forcing.SeparativeQuotient.lift` is the only map
-on the separative quotient agreeing with `f` on classes. -/
+/-- Uniqueness in the universal property: {name}`TauCeti.Forcing.SeparativeQuotient.lift` is the
+only map on the separative quotient agreeing with {lean}`f` on classes. -/
 theorem eq_lift {φ : SeparativeQuotient P → Q} (hφ : ∀ p, φ (mk p) = f p) :
     φ = lift f hf hd hsep :=
   funext fun a ↦ by
@@ -288,9 +296,9 @@ theorem isCoinitial_image_mk {D : Set P} (hD : IsCoinitial D) : IsCoinitial (mk 
   obtain ⟨d, hd, hdp⟩ := hD p
   exact ⟨mk d, mem_image_of_mem mk hd, mk_mono hdp⟩
 
-/-- The quotient map is a projection: every class below the class of `p` lies above the class of a
-strengthening of `p`. So the conditions whose class lies below a member of a dense subset of the
-quotient are dense (`TauCeti.Forcing.IsProjection.isCoinitial_preimage_lowerClosure`). -/
+/-- The quotient map is a projection: every class below the class of $`p` lies above the class of a
+strengthening of $`p`. So the conditions whose class lies below a member of a dense subset of the
+quotient are dense ({name}`TauCeti.Forcing.IsProjection.isCoinitial_preimage_lowerClosure`). -/
 theorem isProjection_mk : IsProjection (mk : P → SeparativeQuotient P) := by
   refine ⟨mk_mono, fun p a hap ↦ ?_⟩
   obtain ⟨r, rfl⟩ := mk_surjective a
@@ -301,8 +309,8 @@ theorem isProjection_mk : IsProjection (mk : P → SeparativeQuotient P) := by
 
 variable {G H : PFilter P} {F : PFilter (SeparativeQuotient P)} {a : SeparativeQuotient P}
 
-/-- The filter of the separative quotient generated by a filter `G` of conditions: the classes
-lying above the class of a member of `G`. -/
+/-- The filter of the separative quotient generated by a filter {lean}`G` of conditions: the classes
+lying above the class of a member of {lean}`G`. -/
 def generatedFilter (G : PFilter P) : PFilter (SeparativeQuotient P) :=
   IsPFilter.toPFilter (F := {a | ∃ p ∈ G, mk p ≤ a}) <| .of_def
     (G.nonempty.elim fun p hp ↦ ⟨mk p, p, hp, le_rfl⟩)
@@ -319,7 +327,7 @@ theorem mk_mem_generatedFilter (hp : p ∈ G) : mk p ∈ generatedFilter G :=
   mem_generatedFilter.2 ⟨p, hp, le_rfl⟩
 
 /-- The universal property of the generated filter: it is the least filter of the quotient
-containing the classes of the members of `G`. -/
+containing the classes of the members of {lean}`G`. -/
 theorem generatedFilter_le_iff : generatedFilter G ≤ F ↔ ∀ p ∈ G, mk p ∈ F := by
   refine ⟨fun h p hp ↦ h (mk_mem_generatedFilter hp), fun h a ha ↦ ?_⟩
   obtain ⟨p, hp, hpa⟩ := mem_generatedFilter.1 ha
@@ -328,10 +336,11 @@ theorem generatedFilter_le_iff : generatedFilter G ≤ F ↔ ∀ p ∈ G, mk p �
 theorem generatedFilter_mono : Monotone (generatedFilter : PFilter P → _) := fun _ _ hGH ↦
   generatedFilter_le_iff.2 fun _ hp ↦ mk_mem_generatedFilter (hGH hp)
 
-/-- If `G` meets, for every condition `q`, the single test of the conditions that strengthen `q`
-or are incompatible with `q`, then the filter generated by `G` contains the class of exactly the
-members of `G`. Some such hypothesis is needed: if `p < q` are the only conditions, they have the
-same class, and the filter `{q}` generates a filter containing the class of `p`. -/
+/-- If {lean}`G` meets, for every condition $`q`, the single test of the conditions that strengthen
+$`q` or are incompatible with $`q`, then the filter generated by {lean}`G` contains the class of
+exactly the members of {lean}`G`. Some such hypothesis is needed: if $`p < q` are the only
+conditions, they have the same class, and the filter $`\{q\}` generates a filter containing the
+class of {lean}`p`. -/
 theorem mk_mem_generatedFilter_iff (hG : ∀ q, ∃ r ∈ G, r ≤ q ∨ ¬∃ s, s ≤ r ∧ s ≤ q) :
     mk p ∈ generatedFilter G ↔ p ∈ G := by
   refine ⟨fun h ↦ ?_, mk_mem_generatedFilter⟩
@@ -344,22 +353,22 @@ theorem mk_mem_generatedFilter_iff (hG : ∀ q, ∃ r ∈ G, r ≤ q ∨ ¬∃ s
     obtain ⟨u, hut, hup⟩ := mk_le_mk.1 hqp t htq
     exact absurd ⟨u, hut.trans htr, hup⟩ hrp
 
-/-- If the filter generated by `H` contains the class of exactly the members of `H`, then the
-filter generated by `G` lies below it exactly when `G ≤ H`. -/
+/-- If the filter generated by {lean}`H` contains the class of exactly the members of {lean}`H`,
+then the filter generated by {lean}`G` lies below it exactly when $`G \le H`. -/
 theorem generatedFilter_le_generatedFilter_iff_of_forall_mk_mem_iff
     (hH : ∀ p, mk p ∈ generatedFilter H ↔ p ∈ H) :
     generatedFilter G ≤ generatedFilter H ↔ G ≤ H := by
   rw [generatedFilter_le_iff]
   exact forall₂_congr fun p _ ↦ hH p
 
-/-- If a filter `F` of the separative quotient contains, for all conditions `p` and `q`, the class
-of a member of their pair test (a condition that strengthens both or is incompatible with one of
-them), then the conditions whose class lies in `F` form a filter. The images of the pair tests are
-dense (`TauCeti.Forcing.SeparativeQuotient.isCoinitial_image_mk` and
-`isCoinitial_setOf_le_and_le_or_not_compatible`). Some such hypothesis is needed: if `r₀` and `r₁`
-are incompatible conditions below both of the incomparable conditions `p` and `q`, and there are no
-other conditions, then `p` and `q` have the same class, and the filter consisting of this class
-alone has the preimage `{p, q}`, which is not directed. -/
+/-- If a filter {lean}`F` of the separative quotient contains, for all conditions $`p` and $`q`, the
+class of a member of their pair test (a condition that strengthens both or is incompatible with one
+of them), then the conditions whose class lies in {lean}`F` form a filter. The images of the pair
+tests are dense ({name}`TauCeti.Forcing.SeparativeQuotient.isCoinitial_image_mk` and
+{name}`isCoinitial_setOf_le_and_le_or_not_compatible`). Some such hypothesis is needed: if $`r_0`
+and $`r_1` are incompatible conditions below both of the incomparable conditions $`p` and $`q`, and
+there are no other conditions, then $`p` and $`q` have the same class, and the filter consisting of
+this class alone has the preimage $`\{p, q\}`, which is not directed. -/
 theorem isPFilter_preimage_mk (hF : ∀ p q, ∃ r, mk r ∈ F ∧
     ((r ≤ p ∧ r ≤ q) ∨ (¬∃ s, s ≤ r ∧ s ≤ p) ∨ ¬∃ s, s ≤ r ∧ s ≤ q)) :
     IsPFilter (mk ⁻¹' (F : Set (SeparativeQuotient P))) := by
@@ -375,8 +384,8 @@ theorem isPFilter_preimage_mk (hF : ∀ p q, ∃ r, mk r ∈ F ∧
   · exact absurd (hcomp hr hp) hrp
   · exact absurd (hcomp hr hq) hrq
 
-/-- The filter of conditions whose class lies in a filter `F` of the separative quotient meeting
-the images of the pair tests. -/
+/-- The filter of conditions whose class lies in a filter {lean}`F` of the separative quotient
+meeting the images of the pair tests. -/
 def preimageFilter (F : PFilter (SeparativeQuotient P)) (hF : ∀ p q, ∃ r, mk r ∈ F ∧
     ((r ≤ p ∧ r ≤ q) ∨ (¬∃ s, s ≤ r ∧ s ≤ p) ∨ ¬∃ s, s ≤ r ∧ s ≤ q)) : PFilter P :=
   (isPFilter_preimage_mk hF).toPFilter
@@ -397,13 +406,13 @@ theorem generatedFilter_preimageFilter (hF : ∀ p q, ∃ r, mk r ∈ F ∧
   obtain ⟨p, rfl⟩ := mk_surjective a
   exact mk_mem_generatedFilter (mem_preimageFilter.2 ha)
 
-/-- **The filter correspondence for the separative quotient.** Generating filters is an order
-isomorphism from the filters of conditions meeting, for every condition `q`, the single test of the
-conditions that strengthen `q` or are incompatible with `q`, onto the filters of the separative
-quotient containing, for all conditions `p` and `q`, the class of a member of their pair test. The
-inverse is `TauCeti.Forcing.SeparativeQuotient.preimageFilter`. Every filter meeting every dense
-set of conditions belongs to the domain, and both kinds of tests are needed for the correspondence
-to be invertible. -/
+/-- *The filter correspondence for the separative quotient.* Generating filters is an order
+isomorphism from the filters of conditions meeting, for every condition $`q`, the single test of the
+conditions that strengthen $`q` or are incompatible with $`q`, onto the filters of the separative
+quotient containing, for all conditions $`p` and $`q`, the class of a member of their pair test. The
+inverse is {name}`TauCeti.Forcing.SeparativeQuotient.preimageFilter`. Every filter meeting every
+dense set of conditions belongs to the domain, and both kinds of tests are needed for the
+correspondence to be invertible. -/
 def generatedFilterOrderIso :
     {G : PFilter P // ∀ q, ∃ r ∈ G, r ≤ q ∨ ¬∃ s, s ≤ r ∧ s ≤ q} ≃o
       {F : PFilter (SeparativeQuotient P) // ∀ p q, ∃ r, mk r ∈ F ∧
@@ -437,8 +446,9 @@ theorem coe_generatedFilterOrderIso_symm_apply
 
 /-! ### Genericity -/
 
-/-- The filter generated by `G` is generic for a family `𝒟` of sets of classes exactly when `G`
-meets, for each `D ∈ 𝒟`, the conditions whose class lies below a member of `D`. -/
+/-- The filter generated by {lean}`G` is generic for a family {lean}`𝒟` of sets of classes exactly
+when {lean}`G` meets, for each $`D \in \mathcal{D}`, the conditions whose class lies below a member
+of $`D`. -/
 theorem isGeneric_generatedFilter_iff {𝒟 : Set (Set (SeparativeQuotient P))} :
     (generatedFilter G).IsGeneric 𝒟 ↔
       G.IsGeneric ((fun D ↦ mk ⁻¹' (lowerClosure D : Set (SeparativeQuotient P))) '' 𝒟) := by
@@ -447,8 +457,8 @@ theorem isGeneric_generatedFilter_iff {𝒟 : Set (Set (SeparativeQuotient P))} 
   exact forall₂_congr fun D _ ↦ ⟨fun ⟨a, ⟨p, hp, hpa⟩, ha⟩ ↦ ⟨p, hp, a, ha, hpa⟩,
     fun ⟨p, hp, a, ha, hpa⟩ ↦ ⟨a, ⟨p, hp, hpa⟩, ha⟩⟩
 
-/-- The filter of conditions whose class lies in `F` is generic for a family `𝒟` of sets of
-conditions exactly when `F` is generic for their images. -/
+/-- The filter of conditions whose class lies in {lean}`F` is generic for a family {lean}`𝒟` of sets
+of conditions exactly when {lean}`F` is generic for their images. -/
 theorem isGeneric_preimageFilter_iff {hF : ∀ p q, ∃ r, mk r ∈ F ∧
     ((r ≤ p ∧ r ≤ q) ∨ (¬∃ s, s ≤ r ∧ s ≤ p) ∨ ¬∃ s, s ≤ r ∧ s ≤ q)} {𝒟 : Set (Set P)} :
     (preimageFilter F hF).IsGeneric 𝒟 ↔ F.IsGeneric (image mk '' 𝒟) := by
@@ -461,18 +471,18 @@ theorem exists_mem_le_or_not_compatible_of_isGeneric (hG : G.IsGeneric {D | IsCo
     (q : P) : ∃ r ∈ G, r ≤ q ∨ ¬∃ s, s ≤ r ∧ s ≤ q :=
   hG.exists_mem (isCoinitial_setOf_le_or_not_compatible q)
 
-/-- A filter of the separative quotient meeting every dense set contains, for all conditions `p`
-and `q`, the class of a member of their pair test. -/
+/-- A filter of the separative quotient meeting every dense set contains, for all conditions
+{lean}`p` and {lean}`q`, the class of a member of their pair test. -/
 theorem exists_mk_mem_of_isGeneric (hF : F.IsGeneric {D | IsCoinitial D}) (p q : P) :
     ∃ r, mk r ∈ F ∧ ((r ≤ p ∧ r ≤ q) ∨ (¬∃ s, s ≤ r ∧ s ≤ p) ∨ ¬∃ s, s ≤ r ∧ s ≤ q) := by
   obtain ⟨_, hr, r, hr', rfl⟩ :=
     hF.exists_mem (isCoinitial_image_mk (isCoinitial_setOf_le_and_le_or_not_compatible p q))
   exact ⟨r, hr, hr'⟩
 
-/-- **Generic filters and the separative quotient.** Generating filters is an order isomorphism
+/-- *Generic filters and the separative quotient.* Generating filters is an order isomorphism
 from the filters meeting every dense set of conditions onto the filters meeting every dense subset
 of the separative quotient. The inverse takes a filter to the conditions whose class lies in it
-(`TauCeti.Forcing.SeparativeQuotient.mem_genericFilterOrderIso_symm_apply`). -/
+({forward}`TauCeti.Forcing.SeparativeQuotient.mem_genericFilterOrderIso_symm_apply`). -/
 def genericFilterOrderIso :
     {G : PFilter P // G.IsGeneric {D | IsCoinitial D}} ≃o
       {F : PFilter (SeparativeQuotient P) // F.IsGeneric {D | IsCoinitial D}} where

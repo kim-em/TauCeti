@@ -12,65 +12,71 @@ public import TauCeti.RingTheory.WittVector.Truncated.Ghost
 import TauCeti.Algebra.Ring.Divisibility
 import TauCeti.RingTheory.WittVector.MapEquiv
 import TauCeti.RingTheory.WittVector.Ramified.PTypical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dwork's criterion at finite length, divisibility by `p`, and the Dwork lift
+# Dwork's criterion at finite length, divisibility by $`p`, and the Dwork lift
 
-Let `σ` be a ring endomorphism of a commutative ring `R` lifting the `p`-th power map modulo `p`.
-Dwork's criterion `TauCeti.WittVector.mem_range_ghostMap_iff` says that a sequence `(y_k)` is the
-ghost sequence of a Witt vector over `R` exactly when `y_(k+1) ≡ σ(y_k)` modulo `p ^ (k + 1)` for
-every `k`. This file proves the corresponding statement for the Witt vectors `W_n(R)` of length
-`n`: a family `(y_i)_(i < n)` is the family of ghost components of an element of `W_n(R)` exactly
-when the congruences hold for `k + 1 < n`. As at infinite length no torsion hypothesis is needed,
-and when `p` is a nonzerodivisor of `R` the element of `W_n(R)` is unique
-(`TruncatedWittVector.ghostComponents_injective`). The proof extends the family by iterating `σ`,
-which preserves the congruences, and truncates a preimage of the extension.
+Let $`\sigma` be a ring endomorphism of a commutative ring $`R` lifting the $`p`-th power map modulo
+$`p`. Dwork's criterion {name}`TauCeti.WittVector.mem_range_ghostMap_iff` says that a sequence
+$`(y_k)` is the ghost sequence of a Witt vector over $`R` exactly when $`y_{k+1} \equiv \sigma(y_k)`
+modulo $`p^{k + 1}` for every $`k`. This file proves the corresponding statement for the Witt
+vectors $`W_n(R)` of length $`n`: a family $`(y_i)_{i < n}` is the family of ghost components of an
+element of $`W_n(R)` exactly when the congruences hold for $`k + 1 < n`. As at infinite length no
+torsion hypothesis is needed, and when $`p` is a nonzerodivisor of $`R` the element of $`W_n(R)` is
+unique ({name}`TruncatedWittVector.ghostComponents_injective`). The proof extends the family by
+iterating $`\sigma`, which preserves the congruences, and truncates a preimage of the extension.
 
-When `p` is a nonzerodivisor of `R`, divisibility by `p` in `W(R)` can be read off the ghost
-components: `x ∈ p W(R)` exactly when the ghost components of `x` are `p` times those of a Witt
-vector, that is, every ghost component `w_k(x)` is divisible by `p` and the quotients `w_k(x) / p`
-lie in the image of the ghost map. Through Dwork's criterion this says that `p ∣ w_0(x)` and
-`w_(k+1)(x) ≡ σ(w_k(x))` modulo `p ^ (k + 2)` for every `k`. The same holds in `W_n(R)` for its
-ghost components `w_0, …, w_(n-1)`. That a multiple of `p` satisfies these conditions holds over
-every ring.
+When $`p` is a nonzerodivisor of $`R`, divisibility by $`p` in $`W(R)` can be read off the ghost
+components: $`x \in p W(R)` exactly when the ghost components of $`x` are $`p` times those of a Witt
+vector, that is, every ghost component $`w_k(x)` is divisible by $`p` and the quotients
+$`w_k(x) / p` lie in the image of the ghost map. Through Dwork's criterion this says that
+$`p \mid w_0(x)` and $`w_{k+1}(x) \equiv \sigma(w_k(x))` modulo $`p^{k + 2}` for every $`k`. The
+same holds in $`W_n(R)` for its ghost components $`w_0, \ldots, w_{n-1}`. That a multiple of $`p`
+satisfies these conditions holds over every ring.
 
-Divisibility by `p` is not detected by the ghost components without the hypothesis on `p`: over
-`R = 𝔽_p[t] / (t ^ 2)` the element `V(t) = (0, t)` of `W_2(R)` has both ghost components zero, but
-`p W_2(R)` consists of the vectors `(0, a ^ p)` and `t` is not a `p`-th power.
+Divisibility by $`p` is not detected by the ghost components without the hypothesis on $`p`: over
+$`R = \mathbb{F}_p[t] / (t^2)` the element $`V(t) = (0, t)` of $`W_2(R)` has both ghost components
+zero, but $`p W_2(R)` consists of the vectors $`(0, a^p)` and $`t` is not a $`p`-th power.
 
-When `p` is a nonzerodivisor of `R`, the sequence `(σ^[n] a)_n` satisfies Dwork's criterion with
-equalities, and the Witt vectors with these ghost components assemble into a ring homomorphism
-`R → W(R)`, the *Dwork lift* of `σ`. Its zeroth coordinate is the identity, and it intertwines `σ`
-with the Witt vector Frobenius. For `R = W(k)`, with `k` perfect of characteristic `p` and `σ` the
-Witt vector Frobenius, it is the coefficient diagonal `W(k) → W(W(k))`, which sends `[a]` to
-`[[a]]`.
+When $`p` is a nonzerodivisor of $`R`, the sequence $`(\sigma^n a)_n` satisfies Dwork's criterion
+with equalities, and the Witt vectors with these ghost components assemble into a ring homomorphism
+$`R \to W(R)`, the _Dwork lift_ of $`\sigma`. Its zeroth coordinate is the identity, and it
+intertwines $`\sigma` with the Witt vector Frobenius. For $`R = W(k)`, with $`k` perfect of
+characteristic $`p` and $`\sigma` the Witt vector Frobenius, it is the coefficient diagonal
+$`W(k) \to W(W(k))`, which sends $`[a]` to $`[[a]]`.
 
 ## Main results
 
-* `TruncatedWittVector.exists_ghostComponent_eq_iff`: Dwork's criterion for Witt vectors of
-  length `n`.
-* `WittVector.natCast_dvd_iff_exists_ghostComponent_eq`,
-  `TruncatedWittVector.natCast_dvd_iff_exists_ghostComponent_eq`: `p ∣ x` exactly when the ghost
-  components of `x` are `p` times those of another Witt vector, in `W(R)` and in `W_n(R)`.
-* `WittVector.natCast_dvd_iff_dvd_ghostComponent`: divisibility by `p` in `W(R)` through
+* {forward}`TruncatedWittVector.exists_ghostComponent_eq_iff`: Dwork's criterion for Witt vectors of
+  length $`n`.
+* {forward}`WittVector.natCast_dvd_iff_exists_ghostComponent_eq`,
+  {forward}`TruncatedWittVector.natCast_dvd_iff_exists_ghostComponent_eq`: $`p \mid x` exactly when
+  the ghost components of $`x` are $`p` times those of another Witt vector, in $`W(R)` and in
+  $`W_n(R)`.
+* {forward}`WittVector.natCast_dvd_iff_dvd_ghostComponent`: divisibility by $`p` in $`W(R)` through
   congruences between the ghost components, whose forward implication is
-  `WittVector.dvd_ghostComponent_of_natCast_dvd`.
-* `TruncatedWittVector.natCast_dvd_iff_dvd_ghostComponent`: the same in `W_(n+1)(R)`, whose forward
-  implication is `TruncatedWittVector.dvd_ghostComponent_of_natCast_dvd`.
-* `TauCeti.WittVector.dworkLift`, `TauCeti.WittVector.ghostComponent_dworkLift`: the Dwork lift
-  `R →+* W(R)` of a Frobenius lift `σ` on a `p`-torsion-free ring, with `n`-th ghost component
-  `σ^[n]`; it is unique with this property (`TauCeti.WittVector.dworkLift_unique`), satisfies
-  `F ∘ s = s ∘ σ` (`TauCeti.WittVector.frobenius_dworkLift`) and is natural
-  (`TauCeti.WittVector.map_dworkLift`); it is the Teichmüller representative on every `a` with
-  `σ a = a ^ p` (`TauCeti.WittVector.dworkLift_eq_teichmuller`).
+  {forward}`WittVector.dvd_ghostComponent_of_natCast_dvd`.
+* {forward}`TruncatedWittVector.natCast_dvd_iff_dvd_ghostComponent`: the same in $`W_{n+1}(R)`,
+  whose forward implication is {forward}`TruncatedWittVector.dvd_ghostComponent_of_natCast_dvd`.
+* {forward}`TauCeti.WittVector.dworkLift`, {forward}`TauCeti.WittVector.ghostComponent_dworkLift`:
+  the Dwork lift from $`R` to $`W(R)` of a Frobenius lift $`\sigma` on a $`p`-torsion-free ring,
+  with $`n`-th ghost component $`\sigma^n`; it is unique with this property
+  ({forward}`TauCeti.WittVector.dworkLift_unique`), satisfies $`F \circ s = s \circ \sigma`
+  ({forward}`TauCeti.WittVector.frobenius_dworkLift`) and is natural
+  ({forward}`TauCeti.WittVector.map_dworkLift`); it is the Teichmüller representative on every $`a`
+  with $`\sigma a = a^p` ({forward}`TauCeti.WittVector.dworkLift_eq_teichmuller`).
 
 ## References
 
-* L. Hesselholt and I. Madsen, *On the K-theory of local fields*, Ann. of Math. 158 (2003),
+* L. Hesselholt and I. Madsen, _On the K-theory of local fields_, Ann. of Math. 158 (2003),
   §3.1.
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge p-adique*,
-  §1.2.1, Lemma 1.2.3, for the Dwork lift; `TauCeti.RamifiedWittVector.dworkLift` is its ramified
-  analogue.
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge p-adique_,
+  §1.2.1, Lemma 1.2.3, for the Dwork lift;
+  {name (scope := "TauCeti.RingTheory.WittVector.Ramified.DworkLift")}`TauCeti.RamifiedWittVector.dworkLift`
+  is its ramified analogue.
 -/
 
 public section
@@ -81,10 +87,10 @@ namespace TruncatedWittVector
 
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
 
-/-- **Dwork's criterion at finite length.** Let `σ` be a ring endomorphism of `R` lifting the
-`p`-th power map modulo `p`. A family `y` indexed by `Fin n` is the family of ghost components of a
-Witt vector of length `n` if and only if `y (k + 1) ≡ σ (y k)` modulo `p ^ (k + 1)` whenever
-`k + 1 < n`. -/
+/-- *Dwork's criterion at finite length.* Let {lean}`σ` be a ring endomorphism of {lean}`R` lifting
+the {lean}`p`-th power map modulo {lean}`p`. A family {lean}`y` indexed by {lean}`Fin n` is the
+family of ghost components of a Witt vector of length {lean}`n` if and only if
+$`y(k + 1) \equiv \sigma(y(k))` modulo $`p^{k + 1}` whenever $`k + 1 < n`. -/
 theorem exists_ghostComponent_eq_iff (σ : R →+* R) (hσ : ∀ a, (p : R) ∣ σ a - a ^ p) {n : ℕ}
     (y : Fin n → R) :
     (∃ x : TruncatedWittVector p n R, ∀ i, ghostComponent i x = y i) ↔
@@ -123,18 +129,21 @@ variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
 
 local notation "𝕎" => WittVector p
 
-/-- **Divisibility by `p` through ghost components.** Let `p` be a nonzerodivisor of `R`. A Witt
-vector `x` over `R` is divisible by `p` if and only if its ghost components are `p` times those of a
-Witt vector, that is, the quotients `w_k(x) / p` lie in the image of the ghost map. -/
+/-- *Divisibility by {lean}`p` through ghost components.* Let {lean}`p` be a nonzerodivisor of
+{lean}`R`. A Witt vector {lean}`x` over {lean}`R` is divisible by {lean}`p` if and only if its ghost
+components are {lean}`p` times those of a Witt vector, that is, the quotients $`w_k(x) / p` lie in
+the image of the ghost map. -/
 theorem natCast_dvd_iff_exists_ghostComponent_eq (hp : (p : R) ∈ R⁰) (x : 𝕎 R) :
     (p : 𝕎 R) ∣ x ↔ ∃ z : 𝕎 R, ∀ i, ghostComponent i x = p * ghostComponent i z := by
   refine ⟨fun ⟨z, hz⟩ ↦ ⟨z, fun i ↦ by rw [hz, map_mul, map_natCast]⟩, fun ⟨z, hz⟩ ↦ ⟨z, ?_⟩⟩
   exact TauCeti.WittVector.ghostMap_injective hp (funext fun i ↦ by simp [ghostMap_apply, hz])
 
-/-- **The ghost components of a multiple of `p`.** Let `σ` be a ring endomorphism of `R` lifting the
-`p`-th power map modulo `p`. If a Witt vector `x` over `R` is divisible by `p`, then `p` divides its
-zeroth ghost component and `w_(k+1)(x) ≡ σ(w_k(x))` modulo `p ^ (k + 2)` for every `k`. Unlike the
-converse (`WittVector.natCast_dvd_iff_dvd_ghostComponent`), this needs no hypothesis on `p`. -/
+/-- *The ghost components of a multiple of {lean}`p`.* Let {lean}`σ` be a ring endomorphism of
+{lean}`R` lifting the {lean}`p`-th power map modulo {lean}`p`. If a Witt vector {lean}`x` over
+{lean}`R` is divisible by {lean}`p`, then {lean}`p` divides its zeroth ghost component and
+$`w_{k+1}(x) \equiv \sigma(w_k(x))` modulo $`p^{k + 2}` for every $`k`. Unlike the converse
+({forward}`WittVector.natCast_dvd_iff_dvd_ghostComponent`), this needs no hypothesis on {lean}`p`.
+-/
 theorem dvd_ghostComponent_of_natCast_dvd (σ : R →+* R) (hσ : ∀ a, (p : R) ∣ σ a - a ^ p)
     {x : 𝕎 R} (hx : (p : 𝕎 R) ∣ x) :
     (p : R) ∣ ghostComponent 0 x ∧
@@ -146,12 +155,13 @@ theorem dvd_ghostComponent_of_natCast_dvd (σ : R →+* R) (hσ : ∀ a, (p : R)
   refine mul_dvd_mul_left _ ?_
   simpa only [ghostMap_apply] using (TauCeti.WittVector.mem_range_ghostMap_iff σ hσ _).1 ⟨z, rfl⟩ k
 
-/-- **Divisibility by `p` through congruences of ghost components.** Let `p` be a nonzerodivisor of
-`R` and `σ` a ring endomorphism of `R` lifting the `p`-th power map modulo `p`. A Witt vector `x`
-over `R` is divisible by `p` if and only if `p` divides its zeroth ghost component and
-`w_(k+1)(x) ≡ σ(w_k(x))` modulo `p ^ (k + 2)` for every `k`. These conditions say that every ghost
-component of `x` is divisible by `p` and that the quotients satisfy Dwork's criterion
-`TauCeti.WittVector.mem_range_ghostMap_iff`. -/
+/-- *Divisibility by {lean}`p` through congruences of ghost components.* Let {lean}`p` be a
+nonzerodivisor of {lean}`R` and {lean}`σ` a ring endomorphism of {lean}`R` lifting the {lean}`p`-th
+power map modulo {lean}`p`. A Witt vector {lean}`x` over {lean}`R` is divisible by {lean}`p` if and
+only if {lean}`p` divides its zeroth ghost component and $`w_{k+1}(x) \equiv \sigma(w_k(x))` modulo
+$`p^{k + 2}` for every $`k`. These conditions say that every ghost component of {lean}`x` is
+divisible by {lean}`p` and that the quotients satisfy Dwork's criterion
+{name}`TauCeti.WittVector.mem_range_ghostMap_iff`. -/
 theorem natCast_dvd_iff_dvd_ghostComponent (hp : (p : R) ∈ R⁰) (σ : R →+* R)
     (hσ : ∀ a, (p : R) ∣ σ a - a ^ p) (x : 𝕎 R) :
     (p : 𝕎 R) ∣ x ↔ (p : R) ∣ ghostComponent 0 x ∧
@@ -171,9 +181,9 @@ namespace TruncatedWittVector
 
 variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **Divisibility by `p` through ghost components in `W_n(R)`.** Let `p` be a nonzerodivisor of
-`R`. An element `x` of `W_n(R)` is divisible by `p` if and only if its ghost components are `p`
-times those of an element of `W_n(R)`. -/
+/-- *Divisibility by {lean}`p` through ghost components in $`W_n(R)`.* Let {lean}`p` be a
+nonzerodivisor of {lean}`R`. An element {lean}`x` of $`W_n(R)` is divisible by {lean}`p` if and only
+if its ghost components are {lean}`p` times those of an element of $`W_n(R)`. -/
 theorem natCast_dvd_iff_exists_ghostComponent_eq (hp : (p : R) ∈ R⁰)
     (x : TruncatedWittVector p n R) :
     (p : TruncatedWittVector p n R) ∣ x ↔
@@ -181,11 +191,12 @@ theorem natCast_dvd_iff_exists_ghostComponent_eq (hp : (p : R) ∈ R⁰)
   refine ⟨fun ⟨z, hz⟩ ↦ ⟨z, fun i ↦ by rw [hz, map_mul, map_natCast]⟩, fun ⟨z, hz⟩ ↦ ⟨z, ?_⟩⟩
   exact ghostComponents_injective hp (funext fun i ↦ by simp [hz])
 
-/-- **The ghost components of a multiple of `p` in `W_(n+1)(R)`.** Let `σ` be a ring endomorphism of
-`R` lifting the `p`-th power map modulo `p`. If `x ∈ W_(n+1)(R)` is divisible by `p`, then `p`
-divides its zeroth ghost component and `w_(k+1)(x) ≡ σ(w_k(x))` modulo `p ^ (k + 2)` for every
-`k < n`. Unlike the converse (`TruncatedWittVector.natCast_dvd_iff_dvd_ghostComponent`), this needs
-no hypothesis on `p`. -/
+/-- *The ghost components of a multiple of {lean}`p` in $`W_{n+1}(R)`.* Let {lean}`σ` be a ring
+endomorphism of {lean}`R` lifting the {lean}`p`-th power map modulo {lean}`p`. If
+$`x \in W_{n+1}(R)` is divisible by {lean}`p`, then {lean}`p` divides its zeroth ghost component and
+$`w_{k+1}(x) \equiv \sigma(w_k(x))` modulo $`p^{k + 2}` for every $`k < n`. Unlike the converse
+({forward}`TruncatedWittVector.natCast_dvd_iff_dvd_ghostComponent`), this needs no hypothesis on
+{lean}`p`. -/
 theorem dvd_ghostComponent_of_natCast_dvd (σ : R →+* R) (hσ : ∀ a, (p : R) ∣ σ a - a ^ p)
     {x : TruncatedWittVector p (n + 1) R} (hx : (p : TruncatedWittVector p (n + 1) R) ∣ x) :
     (p : R) ∣ ghostComponent 0 x ∧ ∀ k : Fin n,
@@ -198,10 +209,11 @@ theorem dvd_ghostComponent_of_natCast_dvd (σ : R →+* R) (hσ : ∀ a, (p : R)
     Fin.val_castSucc] at h ⊢
   exact ⟨h.1, fun k ↦ h.2 k⟩
 
-/-- **Divisibility by `p` through congruences of ghost components in `W_(n+1)(R)`.** Let `p` be a
-nonzerodivisor of `R` and `σ` a ring endomorphism of `R` lifting the `p`-th power map modulo `p`.
-An element `x` of `W_(n+1)(R)` is divisible by `p` if and only if `p` divides its zeroth ghost
-component and `w_(k+1)(x) ≡ σ(w_k(x))` modulo `p ^ (k + 2)` for every `k < n`. -/
+/-- *Divisibility by {lean}`p` through congruences of ghost components in $`W_{n+1}(R)`.* Let
+{lean}`p` be a nonzerodivisor of {lean}`R` and {lean}`σ` a ring endomorphism of {lean}`R` lifting
+the {lean}`p`-th power map modulo {lean}`p`. An element {lean}`x` of $`W_{n+1}(R)` is divisible by
+{lean}`p` if and only if {lean}`p` divides its zeroth ghost component and
+$`w_{k+1}(x) \equiv \sigma(w_k(x))` modulo $`p^{k + 2}` for every $`k < n`. -/
 theorem natCast_dvd_iff_dvd_ghostComponent (hp : (p : R) ∈ R⁰) (σ : R →+* R)
     (hσ : ∀ a, (p : R) ∣ σ a - a ^ p) (x : TruncatedWittVector p (n + 1) R) :
     (p : TruncatedWittVector p (n + 1) R) ∣ x ↔ (p : R) ∣ ghostComponent 0 x ∧ ∀ k : Fin n,
@@ -236,7 +248,7 @@ variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S]
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- Dwork's criterion supplies a Witt vector with ghost components `σ^[n] a`: its successive
+/-- Dwork's criterion supplies a Witt vector with ghost components $`\sigma^n a`: its successive
 congruences are equalities. -/
 private theorem exists_ghostComponent_eq_iterate (σ : R →+* R)
     (hσ : ∀ a, (p : R) ∣ σ a - a ^ p) (a : R) : ∃ x : 𝕎 R, ∀ n, ghostComponent n x = σ^[n] a := by
@@ -244,8 +256,8 @@ private theorem exists_ghostComponent_eq_iterate (σ : R →+* R)
     simp [Function.iterate_succ_apply']
   exact ⟨x, fun n ↦ by rw [← ghostMap_apply, hx]⟩
 
-/-- A choice of the Witt vector with ghost components `σ^[n] a`, before torsion-freeness makes the
-choice a ring homomorphism. -/
+/-- A choice of the Witt vector with ghost components $`\sigma^n a`, before torsion-freeness makes
+the choice a ring homomorphism. -/
 private noncomputable def dworkFun (σ : R →+* R) (hσ : ∀ a, (p : R) ∣ σ a - a ^ p) (a : R) : 𝕎 R :=
   (exists_ghostComponent_eq_iterate σ hσ a).choose
 
@@ -253,11 +265,12 @@ private theorem ghostComponent_dworkFun (σ : R →+* R) (hσ : ∀ a, (p : R) �
     (n : ℕ) : ghostComponent n (dworkFun σ hσ a) = σ^[n] a :=
   (exists_ghostComponent_eq_iterate σ hσ a).choose_spec n
 
-/-- **The Dwork lift** of a Frobenius lift. Let `p` be a nonzerodivisor of `R` and `σ` a ring
-endomorphism of `R` lifting the `p`-th power map modulo `p`. The Dwork lift is the ring
-homomorphism `R →+* W(R)` whose `n`-th ghost component is `σ^[n]`; its zeroth coordinate is the
-identity. For `R = W(k)` with `k` perfect of characteristic `p` and `σ` the Witt vector Frobenius,
-it is the coefficient diagonal `W(k) → W(W(k))`. -/
+/-- *The Dwork lift* of a Frobenius lift. Let {lean}`p` be a nonzerodivisor of {lean}`R` and
+{lean}`σ` a ring endomorphism of {lean}`R` lifting the {lean}`p`-th power map modulo {lean}`p`. The
+Dwork lift is the ring homomorphism from $`R` to $`W(R)` whose $`n`-th ghost component is
+$`\sigma^n`; its zeroth coordinate is the identity. For $`R = W(k)` with $`k` perfect of
+characteristic {lean}`p` and {lean}`σ` the Witt vector Frobenius, it is the coefficient diagonal
+$`W(k) \to W(W(k))`. -/
 noncomputable def dworkLift (hp : (p : R) ∈ R⁰) (σ : R →+* R)
     (hσ : ∀ a, (p : R) ∣ σ a - a ^ p) : R →+* 𝕎 R where
   toFun := dworkFun σ hσ
@@ -272,7 +285,8 @@ noncomputable def dworkLift (hp : (p : R) ∈ R⁰) (σ : R →+* R)
 
 variable (hp : (p : R) ∈ R⁰) (σ : R →+* R) (hσ : ∀ a, (p : R) ∣ σ a - a ^ p)
 
-/-- The `n`-th ghost component of the Dwork lift is the `n`-th iterate of the Frobenius lift. -/
+/-- The {lean}`n`-th ghost component of the Dwork lift is the {lean}`n`-th iterate of the Frobenius
+lift. -/
 @[simp]
 theorem ghostComponent_dworkLift (a : R) (n : ℕ) :
     ghostComponent n (dworkLift hp σ hσ a) = σ^[n] a :=
@@ -283,21 +297,23 @@ theorem ghostComponent_dworkLift (a : R) (n : ℕ) :
 theorem coeff_zero_dworkLift (a : R) : (dworkLift hp σ hσ a).coeff 0 = a := by
   simpa [ghostComponent_apply, wittPolynomial_zero] using ghostComponent_dworkLift hp σ hσ a 0
 
-/-- The Dwork lift is the only ring homomorphism `R →+* W(R)` whose `n`-th ghost component is the
-`n`-th iterate of `σ`. -/
+/-- The Dwork lift is the only ring homomorphism from $`R` to $`W(R)` whose $`n`-th ghost component
+is the $`n`-th iterate of {lean}`σ`. -/
 theorem dworkLift_unique (f : R →+* 𝕎 R) (hf : ∀ a n, ghostComponent n (f a) = σ^[n] a) :
     f = dworkLift hp σ hσ :=
   RingHom.ext fun a ↦ ghostMap_injective hp <| funext fun n ↦ by
     rw [ghostMap_apply, ghostMap_apply, hf, ghostComponent_dworkLift]
 
-/-- The Dwork lift intertwines `σ` with the Witt vector Frobenius: `F (s a) = s (σ a)`. -/
+/-- The Dwork lift intertwines {lean}`σ` with the Witt vector Frobenius: $`F(s(a)) = s(\sigma(a))`.
+-/
 @[simp]
 theorem frobenius_dworkLift (a : R) : frobenius (dworkLift hp σ hσ a) = dworkLift hp σ hσ (σ a) :=
   ghostMap_injective hp <| funext fun n ↦ by
     rw [ghostMap_apply, ghostMap_apply, ghostComponent_frobenius, ghostComponent_dworkLift,
       ghostComponent_dworkLift, Function.iterate_succ_apply]
 
-/-- On an element `a` with `σ a = a ^ p`, the Dwork lift is the Teichmüller representative. -/
+/-- On an element {lean}`a` with {lean}`σ a = a ^ p`, the Dwork lift is the Teichmüller
+representative. -/
 theorem dworkLift_eq_teichmuller {a : R} (ha : σ a = a ^ p) :
     dworkLift hp σ hσ a = teichmuller p a :=
   ghostMap_injective hp <| funext fun n ↦ by

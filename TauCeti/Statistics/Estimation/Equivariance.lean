@@ -7,24 +7,29 @@ module
 
 public import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Location-equivariant estimators
 
-An estimator `δ : ℝ^ι → ℝ` on samples indexed by `ι` is *location equivariant* if shifting every
-observation by `a` shifts the estimate by `a`: `δ (x + a·1) = δ x + a`. At `θ = 0`, the
-squared-error risk of the Pitman estimator is at most that of every square-integrable
-location-equivariant estimator (`TauCeti.pitmanEstimator_risk_zero_le_of_equivariant`); the
-theorem compares the risks at `θ = 0` only.
+An estimator $`\delta : \mathbb{R}^{\iota} \to \mathbb{R}` on samples indexed by $`\iota` is
+_location equivariant_ if shifting every observation by $`a` shifts the estimate by $`a`:
+$`\delta (x + a\cdot1) = \delta x + a`. At $`\theta = 0`, the squared-error risk of the Pitman
+estimator is at most that of every square-integrable location-equivariant estimator
+({name (scope := "TauCeti.Statistics.Estimation.Pitman")}`TauCeti.pitmanEstimator_risk_zero_le_of_equivariant`);
+the theorem compares the risks at $`\theta = 0` only.
 
 ## Main definitions
 
-* `TauCeti.IsLocationEquivariant δ`: `δ (x + a·1) = δ x + a` for all `x` and `a`.
+* {forward_lean}`TauCeti.IsLocationEquivariant δ`: $`\delta (x + a\cdot1) = \delta x + a` for all
+  $`x` and $`a`.
 
 ## Main results
 
-* `TauCeti.IsLocationEquivariant.apply_sub_const`: the subtraction form of the definition.
-* `TauCeti.IsLocationEquivariant.nonempty`: location-equivariant estimators exist only for
+* {forward}`TauCeti.IsLocationEquivariant.apply_sub_const`: the subtraction form of the definition.
+* {forward}`TauCeti.IsLocationEquivariant.nonempty`: location-equivariant estimators exist only for
   nonempty samples.
 -/
 
@@ -34,12 +39,12 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- An estimator `δ` on samples indexed by `ι` is **location equivariant** if shifting every
-observation by `a` shifts the estimate by `a`. -/
+/-- An estimator {lean}`δ` on samples indexed by {lean}`ι` is *location equivariant* if shifting
+every observation by $`a` shifts the estimate by $`a`. -/
 def IsLocationEquivariant (δ : (ι → ℝ) → ℝ) : Prop :=
   ∀ x a, δ (fun i ↦ x i + a) = δ x + a
 
-/-- Unfolding `TauCeti.IsLocationEquivariant`. -/
+/-- Unfolding {name}`TauCeti.IsLocationEquivariant`. -/
 theorem isLocationEquivariant_iff {δ : (ι → ℝ) → ℝ} :
     IsLocationEquivariant δ ↔ ∀ x a, δ (fun i ↦ x i + a) = δ x + a :=
   Iff.rfl
@@ -51,7 +56,7 @@ theorem IsLocationEquivariant.apply_sub_const {δ : (ι → ℝ) → ℝ} (h : I
   simpa only [← sub_eq_add_neg] using h x (-a)
 
 /-- A location-equivariant estimator exists only for a nonempty sample: on the empty sample the
-shift by `1` changes nothing. -/
+shift by $`1` changes nothing. -/
 theorem IsLocationEquivariant.nonempty {δ : (ι → ℝ) → ℝ} (h : IsLocationEquivariant δ) :
     Nonempty ι := by
   by_contra hι

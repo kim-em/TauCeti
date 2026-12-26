@@ -13,42 +13,46 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.RingTheory.Subsemiring.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Valuation rings: squares `1 + 4c`, integrality under domination, and divisibility
+# Valuation rings: squares $`1 + 4c`, integrality under domination, and divisibility
 
-In a commutative ring `R` with total divisibility and regular `2`, the element `1 + 4c` is a square
-exactly when `c` has the form `t ^ 2 + t`, the witness being `1 + 2t`. One direction is an identity
-valid in every commutative ring. The other says that every square root `y` of `1 + 4c` satisfies
-`2 ∣ y - 1`, using total divisibility and cancellation by `2`.
+In a commutative ring $`R` with total divisibility and regular $`2`, the element $`1 + 4c` is a
+square exactly when $`c` has the form $`t^2 + t`, the witness being $`1 + 2t`. One direction is an
+identity valid in every commutative ring. The other says that every square root $`y` of $`1 + 4c`
+satisfies $`2 \mid y - 1`, using total divisibility and cancellation by $`2`.
 
 Over the integer ring of a dyadic local field this reduces the question whether a unit of depth
-`2 v(2)` is a square to the residue field, where `t ↦ t ^ 2 + t` is the Artin–Schreier map. This
-is how the depth of the local square theorem is shown to be sharp.
+$`2 v(2)` is a square to the residue field, where $`t \mapsto t^2 + t` is the Artin–Schreier map.
+This is how the depth of the local square theorem is shown to be sharp.
 
-A valuation ring `R` with fraction field `K` is also integrally closed against every ring that
-dominates it: if `R → S` is a local homomorphism and `K` maps compatibly into a commutative ring `L`
-containing `S`, an element of `K` whose image lies in `S` already lies in `R`. Over a discrete
-valuation ring this is what lets an integrality statement proved after a ramified extension of
-the base descend to the base itself.
+A valuation ring $`R` with fraction field $`K` is also integrally closed against every ring that
+dominates it: if $`R \to S` is a local homomorphism and $`K` maps compatibly into a commutative ring
+$`L` containing $`S`, an element of $`K` whose image lies in $`S` already lies in $`R`. Over a
+discrete valuation ring this is what lets an integrality statement proved after a ramified extension
+of the base descend to the base itself.
 
-In a valuation ring an irreducible element `ϖ` generates the maximal ideal, with no discreteness
-hypothesis; so for a valuation subring `s` of a commutative ring the powers of the maximal ideal
-are, inside that ring, the scaled copies `ϖ ^ k • s`.
+In a valuation ring an irreducible element $`\varpi` generates the maximal ideal, with no
+discreteness hypothesis; so for a valuation subring $`s` of a commutative ring the powers of the
+maximal ideal are, inside that ring, the scaled copies $`\varpi^k \cdot s`.
 
 In a valuation ring a proper radical ideal is prime, since of two elements one divides the other.
 
-For a subfield `L` of a field `K` containing a commutative ring `V`, the trace `V ∩ L` (the preimage
-of `L` in `V`) is a valuation ring when `V` is one, and its inclusion into `V` is always a local
-homomorphism. Traces on algebraically closed subfields give small absolutely integrally closed
-valuation subrings.
+For a subfield $`L` of a field $`K` containing a commutative ring $`V`, the trace $`V \cap L` (the
+preimage of $`L` in $`V`) is a valuation ring when $`V` is one, and its inclusion into $`V` is
+always a local homomorphism. Traces on algebraically closed subfields give small absolutely
+integrally closed valuation subrings.
 
 Finally, on a monoid with total divisibility, a multiplicative map preserving zero and one is
-determined by divisibility when it is at most `1` everywhere, below `1` on the nonunits and zero
-only at `0`: then `v x ≤ v y` exactly when `y ∣ x`. This describes the `𝔪`-adic valuation of a
-discrete valuation ring on its own elements, and the points with zero support of its adic spectrum.
-For Mathlib's valuation of a valuation ring on its fraction field, the same comparison reads: the
-fraction `x / y` has value at most that of `x' / y'` exactly when `x' y ∣ x y'`.
+determined by divisibility when it is at most $`1` everywhere, below $`1` on the nonunits and zero
+only at $`0`: then $`v x \le v y` exactly when $`y \mid x`. This describes the $`\mathfrak{m}`-adic
+valuation of a discrete valuation ring on its own elements, and the points with zero support of its
+adic spectrum. For Mathlib's valuation of a valuation ring on its fraction field, the same
+comparison reads: the fraction $`x / y` has value at most that of $`x' / y'` exactly when
+$`x' y \mid x y'`.
 
 Total divisibility passes to localizations and quotients: an element outside an ideal divides
 every element of it, and so localizations and quotients of a valuation ring are valuation rings
@@ -57,48 +61,54 @@ divisibility by its nonzerodivisors is a (pre-)valuation ring.
 
 ## Main results
 
-* `TauCeti.ValuationRing.isSquare_one_add_four_mul_iff`: `1 + 4c` is a square if and only if
-  `c = t ^ 2 + t` for some `t`.
-* `IsRegular.isSquare_sq_mul_iff`: in a commutative monoid with total divisibility, multiplying by
-  the square of a regular element preserves and reflects being a square.
-* `TauCeti.ValuationRing.isInteger_of_isInteger_algebraMap`: an element of `K` whose image in `L`
-  lies in a ring `S` dominating `R` already lies in `R`.
-* `Irreducible.maximalIdeal_eq_of_preValuationRing`: an irreducible element
+* {forward}`TauCeti.ValuationRing.isSquare_one_add_four_mul_iff`: $`1 + 4c` is a square if and only
+  if $`c = t^2 + t` for some $`t`.
+* {forward}`IsRegular.isSquare_sq_mul_iff`: in a commutative monoid with total divisibility,
+  multiplying by the square of a regular element preserves and reflects being a square.
+* {forward}`TauCeti.ValuationRing.isInteger_of_isInteger_algebraMap`: an element of $`K` whose image
+  in $`L` lies in a ring $`S` dominating $`R` already lies in $`R`.
+* {forward}`Irreducible.maximalIdeal_eq_of_preValuationRing`: an irreducible element
   of a valuation ring generates its maximal ideal.
-* `Irreducible.image_maximalIdeal_pow_eq_smul`: for an irreducible `ϖ` of a valuation subring `s`
-  of a commutative ring, the image of the `k`-th power of the maximal ideal is `ϖ ^ k • s`.
-* `Ideal.IsRadical.isPrime_of_ne_top`: a proper radical ideal of a valuation ring is prime.
-* `Subfield.valuationRing_comap`, `Subfield.isLocalHom_subtype_comap`: the trace of a ring on a
-  subfield of a field containing it is a valuation ring if the ring is, and its inclusion is local.
-* `Irreducible.setOf_valuation_eq_one_eq_sdiff`: for an irreducible `ϖ` of the ring of integers
-  of a valuation on a field, the elements of valuation one are `v.integer \ ϖ • v.integer`.
-* `MonoidWithZeroHom.le_iff_dvd`: a multiplicative map at most `1`, below `1` on the nonunits
-  and zero only at `0` compares elements by divisibility.
-* `ValuationRing.valuation_surjective`, `ValuationRing.valuation_div_le_valuation_div_iff_dvd`:
-  every element of the value group of a valuation ring is a value, and values of fractions compare
-  by divisibility of cross products.
-* `TauCeti.PreValuationRing.dvd_of_mem_of_notMem`: an element outside an ideal divides every
-  element of the ideal.
-* `TauCeti.PreValuationRing.of_isLocalization` and `TauCeti.ValuationRing.of_isLocalization`:
-  localizations of (pre)valuation rings are (pre)valuation rings. There are instances for
-  `Localization M` and for quotients `R ⧸ I`.
-* `TauCeti.ValuationRing.of_forall_exists_algebraMap_mul_eq`: a domain whose elements are fractions
-  of elements of a valuation ring mapping to it is a valuation ring.
-* `Subalgebra.preValuationRing_saturation` and `Subalgebra.valuationRing_saturation`: the
-  saturation of a subalgebra with totally ordered divisibility in an ambient cancellative semiring
-  (or integral domain) by its nonzerodivisors is a pre-valuation (resp. valuation) ring.
+* {forward}`Irreducible.image_maximalIdeal_pow_eq_smul`: for an irreducible $`\varpi` of a valuation
+  subring $`s` of a commutative ring, the image of the $`k`-th power of the maximal ideal is
+  $`\varpi^k \cdot s`.
+* {forward}`Ideal.IsRadical.isPrime_of_ne_top`: a proper radical ideal of a valuation ring is prime.
+* {forward}`Subfield.valuationRing_comap`, {forward}`Subfield.isLocalHom_subtype_comap`: the trace
+  of a ring on a subfield of a field containing it is a valuation ring if the ring is, and its
+  inclusion is local.
+* {forward}`Irreducible.setOf_valuation_eq_one_eq_sdiff`: for an irreducible $`\varpi` of the ring
+  of integers of a valuation on a field, the elements of valuation one are
+  $`\operatorname{integer}(v) \setminus \varpi \cdot \operatorname{integer}(v)`.
+* {forward}`MonoidWithZeroHom.le_iff_dvd`: a multiplicative map at most $`1`, below $`1` on the
+  nonunits and zero only at $`0` compares elements by divisibility.
+* {forward}`ValuationRing.valuation_surjective`,
+  {forward}`ValuationRing.valuation_div_le_valuation_div_iff_dvd`: every element of the value group
+  of a valuation ring is a value, and values of fractions compare by divisibility of cross products.
+* {forward}`TauCeti.PreValuationRing.dvd_of_mem_of_notMem`: an element outside an ideal divides
+  every element of the ideal.
+* {forward}`TauCeti.PreValuationRing.of_isLocalization` and
+  {forward}`TauCeti.ValuationRing.of_isLocalization`: localizations of (pre)valuation rings are
+  (pre)valuation rings. There are instances for {name}`Localization` $`M` and for quotients
+  $`R / I`.
+* {forward}`TauCeti.ValuationRing.of_forall_exists_algebraMap_mul_eq`: a domain whose elements are
+  fractions of elements of a valuation ring mapping to it is a valuation ring.
+* {forward}`Subalgebra.preValuationRing_saturation` and
+  {forward}`Subalgebra.valuationRing_saturation`: the saturation of a subalgebra with totally
+  ordered divisibility in an ambient cancellative semiring (or integral domain) by its
+  nonzerodivisors is a pre-valuation (resp. valuation) ring.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Chapter II, §5.
-* O. T. O'Meara, *Introduction to Quadratic Forms*, §63A.
+* J. Neukirch, _Algebraic Number Theory_, Chapter II, §5.
+* O. T. O'Meara, _Introduction to Quadratic Forms_, §63A.
 
 ## Provenance
 
-`Subalgebra.preValuationRing_saturation` and `Subalgebra.valuationRing_saturation` are adapted from
-`grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Descent/AlmostDescent.lean` (`valuationRing_saturation_range`).
+{forward}`Subalgebra.preValuationRing_saturation` and {forward}`Subalgebra.valuationRing_saturation`
+are adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Descent/AlmostDescent.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/Descent/AlmostDescent.lean)
+(the source's saturation lemma).
 -/
 
 public section
@@ -109,8 +119,8 @@ namespace ValuationRing
 
 variable {R : Type*} [CommRing R] [PreValuationRing R]
 
-/-- In a commutative ring with total divisibility and regular `2`, the element `1 + 4c` is a
-square if and only if `c` lies in the image of the quadratic map `t ↦ t ^ 2 + t`. -/
+/-- In a commutative ring with total divisibility and regular $`2`, the element $`1 + 4c` is a
+square if and only if {lean}`c` lies in the image of the quadratic map $`t \mapsto t^2 + t`. -/
 theorem isSquare_one_add_four_mul_iff (h2 : IsRegular (2 : R)) {c : R} :
     IsSquare (1 + 4 * c) ↔ ∃ t, t ^ 2 + t = c := by
   refine ⟨fun ⟨y, hy⟩ ↦ ?_, fun ⟨t, ht⟩ ↦ ⟨1 + 2 * t, by rw [← ht]; ring⟩⟩
@@ -149,10 +159,11 @@ variable {R S K L : Type*} [CommRing R] [IsDomain R] [_root_.ValuationRing R] [F
   [Algebra R K] [IsFractionRing R K] [CommRing S] [CommRing L] [Algebra S L] [Algebra K L]
   [Algebra R S] [IsLocalHom (algebraMap R S)]
 
-/-- **A valuation ring is integrally closed against every ring dominating it.** Let `R` be a
-valuation ring with fraction field `K`, let `R → S` be a local homomorphism, and let `S` and `K`
-map compatibly into a commutative ring `L`, with `S → L` injective. An element of `K` whose image
-in `L` comes from `S` already comes from `R`. -/
+/-- *A valuation ring is integrally closed against every ring dominating it.* Let {lean}`R` be a
+valuation ring with fraction field {lean}`K`, let $`R \to S` be a local homomorphism, and let
+{lean}`S` and {lean}`K` map compatibly into a commutative ring {lean}`L`, with $`S \to L` injective.
+An element of {lean}`K` whose image in {lean}`L` comes from {lean}`S` already comes from {lean}`R`.
+-/
 theorem isInteger_of_isInteger_algebraMap (hS : Function.Injective (algebraMap S L))
     (h : (algebraMap S L).comp (algebraMap R S) = (algebraMap K L).comp (algebraMap R K))
     {x : K} (hx : IsLocalization.IsInteger S (algebraMap K L x)) :
@@ -178,7 +189,8 @@ theorem isInteger_of_isInteger_algebraMap (hS : Function.Injective (algebraMap S
 end Domination
 
 /-- In a valuation ring, an irreducible element generates the maximal ideal. No discrete valuation
-ring hypothesis is needed (compare `Irreducible.maximalIdeal_eq`). -/
+ring hypothesis is needed (compare
+{name (scope := "Mathlib.RingTheory.DiscreteValuationRing.Basic")}`Irreducible.maximalIdeal_eq`). -/
 theorem _root_.Irreducible.maximalIdeal_eq_of_preValuationRing {R : Type*} [CommRing R]
     [Nontrivial R] [PreValuationRing R] {ϖ : R} (hϖ : Irreducible ϖ) :
     IsLocalRing.maximalIdeal R = Ideal.span {ϖ} := by
@@ -190,9 +202,10 @@ theorem _root_.Irreducible.maximalIdeal_eq_of_preValuationRing {R : Type*} [Comm
   · exact h
 
 open Pointwise in
-/-- For an irreducible element `ϖ` of a subring `s` of a commutative ring `A` that is a valuation
-ring, the image in `A` of the power `𝓂 ^ k` of the maximal ideal of `s` is the scaled copy
-`ϖ ^ k • s`. For instance `s` can be the ring of integers of a valuation on a field. -/
+/-- For an irreducible element {lean}`ϖ` of a subring {lean}`s` of a commutative ring {lean}`A` that
+is a valuation ring, the image in {lean}`A` of the power $`\mathcal{m}^k` of the maximal ideal of
+{lean}`s` is the scaled copy $`\varpi^k \cdot s`. For instance {lean}`s` can be the ring of integers
+of a valuation on a field. -/
 theorem _root_.Irreducible.image_maximalIdeal_pow_eq_smul {A S : Type*} [CommRing A] [SetLike S A]
     [SubringClass S A] {s : S} [Nontrivial s] [PreValuationRing s] {ϖ : s} (hϖ : Irreducible ϖ)
     (k : ℕ) :
@@ -201,9 +214,9 @@ theorem _root_.Irreducible.image_maximalIdeal_pow_eq_smul {A S : Type*} [CommRin
   exact SubsemiringClass.image_coe_span_singleton_pow s ϖ.property k
 
 open Pointwise in
-/-- For an irreducible element `ϖ` of the ring of integers of a valuation `v` on a field, the
-elements of valuation one are the complement in `v.integer` of the maximal ideal
-`ϖ • v.integer`. -/
+/-- For an irreducible element {lean}`ϖ` of the ring of integers of a valuation {lean}`v` on a
+field, the elements of valuation one are the complement in {lean}`v.integer` of the maximal ideal
+{lean}`(ϖ : K) • (v.integer : Set K)`. -/
 theorem _root_.Irreducible.setOf_valuation_eq_one_eq_sdiff {K Γ₀ : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation K Γ₀} {ϖ : v.integer} (hϖ : Irreducible ϖ) :
     {x : K | v x = 1} = (v.integer : Set K) \ (ϖ : K) • (v.integer : Set K) := by
@@ -250,7 +263,7 @@ theorem of_isLocalization (M : Submonoid R) (S : Type*) [CommSemiring S] [Algebr
     congr 1
     ring
 
-/-- `Localization M` of a ring with total divisibility has total divisibility. -/
+/-- {lean}`Localization M` of a ring with total divisibility has total divisibility. -/
 instance (M : Submonoid R) : PreValuationRing (Localization M) :=
   of_isLocalization M _
 
@@ -268,16 +281,16 @@ namespace ValuationRing
 
 /-- A localization of a ring with total divisibility is a valuation ring as soon as it is a
 domain. For a valuation domain this applies to every localization at a submonoid not
-containing `0`. -/
+containing $`0`. -/
 theorem of_isLocalization {R : Type*} [CommSemiring R] [PreValuationRing R] (M : Submonoid R)
     (S : Type*) [CommRing S] [IsDomain S] [Algebra R S] [IsLocalization M S] :
     _root_.ValuationRing S :=
   have := PreValuationRing.of_isLocalization M S
   {}
 
-/-- A domain `S` all of whose elements are fractions `a / b` of elements of a valuation ring `V`
-mapping to it, with `b` nonzero in `S`, is a valuation ring. For instance every ring between a
-valuation ring and its fraction field is one. -/
+/-- A domain {lean}`S` all of whose elements are fractions $`a / b` of elements of a valuation ring
+{lean}`V` mapping to it, with $`b` nonzero in {lean}`S`, is a valuation ring. For instance every
+ring between a valuation ring and its fraction field is one. -/
 theorem of_forall_exists_algebraMap_mul_eq {V S : Type*} [CommSemiring V]
     [PreValuationRing V] [CommRing S] [IsDomain S] [Algebra V S]
     (h : ∀ s : S, ∃ a b : V, algebraMap V S b ≠ 0 ∧ algebraMap V S b * s = algebraMap V S a) :
@@ -297,13 +310,13 @@ theorem of_forall_exists_algebraMap_mul_eq {V S : Type*} [CommSemiring V]
     refine .inr ⟨algebraMap V S e, mul_left_cancel₀ (mul_ne_zero hb hd) ?_⟩
     linear_combination algebraMap V S d * hs - algebraMap V S b * algebraMap V S e * ht + he'
 
-/-- `Localization M` of a ring with total divisibility is a valuation ring when it is a domain;
-for instance `Localization.AtPrime p` for a prime `p` of a valuation domain. -/
+/-- {lean}`Localization M` of a ring with total divisibility is a valuation ring when it is a
+domain; for instance the localization at a prime $`p` for a prime $`p` of a valuation domain. -/
 instance {R : Type*} [CommRing R] [PreValuationRing R] (M : Submonoid R)
     [IsDomain (Localization M)] : _root_.ValuationRing (Localization M) where
 
 /-- A quotient of a ring with total divisibility is a valuation ring when it is a domain;
-for instance `R ⧸ p` for a prime `p` of a valuation domain `R`. -/
+for instance $`R / p` for a prime $`p` of a valuation domain {lean}`R`. -/
 instance {R : Type*} [CommRing R] [PreValuationRing R] (I : Ideal R) [IsDomain (R ⧸ I)] :
     _root_.ValuationRing (R ⧸ I) where
 
@@ -354,8 +367,8 @@ namespace ValuationRing
 variable {A K : Type*} [CommRing A] [IsDomain A] [ValuationRing A] [Field K] [Algebra A K]
   [IsFractionRing A K]
 
-/-- The valuation of a valuation ring sends `z` to its class in the value group
-`Kˣ / Aˣ`. -/
+/-- The valuation of a valuation ring sends {lean}`z` to its class in the value group
+$`K^x / A^x`. -/
 theorem valuation_apply (z : K) : valuation A K z = Quotient.mk'' z :=
   rfl
 
@@ -363,8 +376,8 @@ theorem valuation_apply (z : K) : valuation A K z = Quotient.mk'' z :=
 theorem valuation_surjective : Function.Surjective (valuation A K) :=
   fun a ↦ Quotient.inductionOn a fun z ↦ ⟨z, (valuation_apply z).symm⟩
 
-/-- In a valuation ring `A` with fraction field `K`, the fraction `x / y` has value at most that of
-`x' / y'` exactly when `x' y` divides `x y'`. -/
+/-- In a valuation ring {lean}`A` with fraction field {lean}`K`, the fraction $`x / y` has value at
+most that of $`x' / y'` exactly when {lean}`x' * y` divides {lean}`x * y'`. -/
 theorem valuation_div_le_valuation_div_iff_dvd {x y x' y' : A} (hy : y ≠ 0) (hy' : y' ≠ 0) :
     valuation A K (algebraMap A K x / algebraMap A K y) ≤
         valuation A K (algebraMap A K x' / algebraMap A K y') ↔ x' * y ∣ x * y' := by
@@ -380,8 +393,8 @@ namespace Subfield
 
 variable {V K : Type*} [CommRing V] [Field K] [Algebra V K] (L : Subfield K)
 
-/-- If `a * c = b` in `V` with `a ≠ 0`, and `a` and `b` lie in the trace of `V` on a subfield `L` of
-a field containing `V`, then so does `c`. -/
+/-- If $`a \cdot c = b` in {lean}`V` with $`a \ne 0`, and {lean}`a` and {lean}`b` lie in the trace
+of {lean}`V` on a subfield {lean}`L` of a field containing {lean}`V`, then so does {lean}`c`. -/
 private theorem mem_comap_of_mul_eq [FaithfulSMul V K] {a b c : V}
     (ha : a ∈ L.toSubring.comap (algebraMap V K)) (hb : b ∈ L.toSubring.comap (algebraMap V K))
     (ha0 : a ≠ 0) (h : a * c = b) : c ∈ L.toSubring.comap (algebraMap V K) := by
@@ -393,8 +406,8 @@ private theorem mem_comap_of_mul_eq [FaithfulSMul V K] {a b c : V}
   rw [hc]
   exact L.div_mem hb ha
 
-/-- The trace `V ∩ L` of a valuation ring `V` on a subfield `L` of a field containing `V` is a
-valuation ring. -/
+/-- The trace $`V \cap L` of a valuation ring {lean}`V` on a subfield {lean}`L` of a field
+containing {lean}`V` is a valuation ring. -/
 instance valuationRing_comap [IsDomain V] [ValuationRing V] [FaithfulSMul V K] :
     ValuationRing (L.toSubring.comap (algebraMap V K)) where
   cond' a b := by
@@ -406,8 +419,9 @@ instance valuationRing_comap [IsDomain V] [ValuationRing V] [FaithfulSMul V K] :
       · exact ⟨0, .inr (Subtype.ext (by simp [← hc, hb]))⟩
       · exact ⟨⟨c, mem_comap_of_mul_eq L b.property a.property hb hc⟩, .inr (Subtype.ext hc)⟩
 
-/-- The inclusion into `V` of the trace `V ∩ L` of `V` on a subfield `L` of a field `K` is a local
-homomorphism: an element of `V ∩ L` invertible in `V` has its inverse in `L`. -/
+/-- The inclusion into {lean}`V` of the trace $`V \cap L` of {lean}`V` on a subfield {lean}`L` of a
+field {lean}`K` is a local homomorphism: an element of $`V \cap L` invertible in {lean}`V` has its
+inverse in {lean}`L`. -/
 instance isLocalHom_subtype_comap : IsLocalHom (L.toSubring.comap (algebraMap V K)).subtype where
   map_nonunit x hx := by
     obtain ⟨y, hy⟩ := isUnit_iff_exists_inv.mp hx
@@ -426,8 +440,8 @@ namespace MonoidWithZeroHom
 variable {R Γ₀ : Type*} [MonoidWithZero R] [PreValuationRing R] [LinearOrderedCommMonoidWithZero Γ₀]
 
 /-- A multiplicative map preserving zero and one on a monoid with total divisibility compares
-elements by divisibility when it is at most `1` everywhere, strictly below `1` on the nonunits,
-and zero only at `0`: then `v x ≤ v y` exactly when `y ∣ x`. -/
+elements by divisibility when it is at most $`1` everywhere, strictly below $`1` on the nonunits,
+and zero only at $`0`: then {lean}`v x ≤ v y` exactly when $`y \mid x`. -/
 theorem le_iff_dvd (v : R →*₀ Γ₀) (hle : ∀ x, v x ≤ 1) (hlt : ∀ x, ¬ IsUnit x → v x < 1)
     (hsupp : ∀ x, v x = 0 → x = 0) {x y : R} : v x ≤ v y ↔ y ∣ x := by
   refine ⟨fun h ↦ ?_, fun ⟨z, hz⟩ ↦ ?_⟩

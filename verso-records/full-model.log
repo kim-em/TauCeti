@@ -4478,3 +4478,5 @@
 2026-12-26 10:32:49 chunk 26: 500 files from TauCeti/RingTheory/PowerSeries/HasseDeriv/GaussNorm.lean to TauCeti/RingTheory/Spectrum/Primitive/Basic.lean
 2026-12-26 10:56:31 chunk 26 done in 1422s: 500 files, chunk cost $29.83, escalated 96, errors 0; total 73473 files, $4860.15
 2026-12-26 10:56:32 chunk 27: 500 files from TauCeti/RingTheory/Splinter/Basic.lean to TauCeti/SetTheory/Cardinal/Finite.lean
+2026-12-26 11:26:20 chunk 27 done in 1787s: 500 files, chunk cost $39.40, escalated 132, errors 0; total 73973 files, $4899.56
+2026-12-26 11:26:21 chunk 28: 500 files from TauCeti/SetTheory/Cardinal/Partition/Basic.lean to TauCeti/Topology/Algebra/Group/Hom.lean

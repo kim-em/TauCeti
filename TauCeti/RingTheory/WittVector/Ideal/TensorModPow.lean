@@ -8,28 +8,38 @@ module
 public import TauCeti.RingTheory.WittVector.Ideal.Basic
 
 import Mathlib.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Witt ideals in tensor products modulo powers of `p`
+# Witt ideals in tensor products modulo powers of $`p`
 
-For a commutative ring `K`, a subring `O ⊆ K`, an ideal `𝔪` of `O`, and a commutative ring `R`
-with an algebra map `R →+* W(K)`, we define the additive subgroup `S_m = W(𝔪) · (1 ⊗ 1)`
-(`TauCeti.WittVector.tensorIdealModPow p R 𝔪 m`) of `W(K) ⊗[R] (R ⧸ p^m R)` and characterize its
+For a commutative ring $`K`, a subring $`O \subseteq K`, an ideal $`\mathfrak{m}` of $`O`, and a
+commutative ring $`R` with an algebra map from $`R` to $`W(K)`, we define the additive subgroup
+$`S_m = W(\mathfrak{m}) \cdot (1 \otimes 1)` ({forward}`TauCeti.WittVector.tensorIdealModPow`
+applied to $`p`, $`R`, $`𝔪` and $`m`) of $`W(K) \otimes_{R} (R / p^m R)` and characterize its
 membership.
 
 ## Main definitions and results
 
-* `TauCeti.WittVector.tensorIdealModPow`, `tensorIdealModPow_def`, `mem_tensorIdealModPow`:
-  the additive subgroup `S_m = W(𝔪) · (1 ⊗ 1)` of `W(K) ⊗[R] (R ⧸ p^m R)` and its membership
-  characterization.
-* `TauCeti.WittVector.tmul_one_mem_tensorIdealModPow_iff`:
-  `x ⊗ 1 ∈ S_m ↔ x ∈ W(𝔪) + p^m W(K)`.
+* {forward}`TauCeti.WittVector.tensorIdealModPow`,
+  {forward (full := TauCeti.WittVector.tensorIdealModPow_def)}`tensorIdealModPow_def`,
+  {forward (full := TauCeti.WittVector.mem_tensorIdealModPow)}`mem_tensorIdealModPow`: the additive
+  subgroup $`S_m = W(\mathfrak{m}) \cdot (1 \otimes 1)` of $`W(K) \otimes_{R} (R / p^m R)` and its
+  membership characterization.
+* {forward}`TauCeti.WittVector.tmul_one_mem_tensorIdealModPow_iff`:
+  $`x \otimes 1 \in S_m \leftrightarrow x \in W(\mathfrak{m}) + p^m W(K)`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/ArtinSchreierSequence.lean` (`New.Lift.smallPart`).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/ArtinSchreierSequence.lean][ArtinSchreierSequence]
+(the source's small-part definition).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ArtinSchreierSequence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/ArtinSchreierSequence.lean
 -/
 
 public section
@@ -46,8 +56,9 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [CommRing K] {O : Subring K} {𝔪
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- The additive subgroup `W(𝔪) · (1 ⊗ 1)` of `W(K) ⊗[R] (R ⧸ p^m R)`, obtained as the image of
-`W(𝔪)` under `w ↦ W(O.subtype)(w) ⊗ 1`. -/
+/-- The additive subgroup $`W(\mathfrak{m}) \cdot (1 \otimes 1)` of $`W(K) \otimes_{R} (R / p^m R)`,
+obtained as the image of $`W(\mathfrak{m})` under $`w \mapsto W(\iota)(w) \otimes 1` (where $`\iota`
+is {lean}`O.subtype`). -/
 def tensorIdealModPow (p : ℕ) [Fact p.Prime] {K : Type*} [CommRing K] {O : Subring K}
     (R : Type*) [CommRing R] [Algebra R (_root_.WittVector p K)] (𝔪 : Ideal O) (m : ℕ) :
     AddSubgroup (_root_.WittVector p K ⊗[R] (R ⧸ Ideal.span {(p : R) ^ m})) :=
@@ -60,7 +71,7 @@ section TensorIdealModPow
 
 variable {R : Type*} [CommRing R] [Algebra R (_root_.WittVector p K)]
 
-/-- Definitional unfolding of `tensorIdealModPow`. -/
+/-- Definitional unfolding of {name}`tensorIdealModPow`. -/
 theorem tensorIdealModPow_def (m : ℕ) :
     tensorIdealModPow p R 𝔪 m =
       (ideal p 𝔪).toAddSubgroup.map
@@ -68,15 +79,17 @@ theorem tensorIdealModPow_def (m : ℕ) :
           (_root_.WittVector.map O.subtype).toAddMonoidHom) := by
   rfl
 
-/-- Membership in `tensorIdealModPow p R 𝔪 m`: an element lies in `W(𝔪) · (1 ⊗ 1)` iff it is
-`W(O.subtype)(w) ⊗ 1` for some `w ∈ W(𝔪)`. -/
+/-- Membership in {lean}`tensorIdealModPow p R 𝔪 m`: an element lies in
+$`W(\mathfrak{m}) \cdot (1 \otimes 1)` iff it is $`W(\iota)(w) \otimes 1`, with $`\iota` the
+inclusion of $`O` into $`K`, for some $`w \in W(\mathfrak{m})`. -/
 theorem mem_tensorIdealModPow {m : ℕ} {y : 𝕎 K ⊗[R] (R ⧸ Ideal.span {(p : R) ^ m})} :
     y ∈ tensorIdealModPow p R 𝔪 m ↔
       ∃ w ∈ ideal p 𝔪,
         _root_.WittVector.map O.subtype w ⊗ₜ[R] (1 : R ⧸ Ideal.span {(p : R) ^ m}) = y := by
   simp [tensorIdealModPow, AddSubgroup.mem_map]
 
-/-- `x ⊗ 1 ∈ W(𝔪) · (1 ⊗ 1)` in `W(K) ⊗[R] (R ⧸ p^m R)` iff `x ∈ W(𝔪) + p^m W(K)`. -/
+/-- $`x \otimes 1 \in W(\mathfrak{m}) \cdot (1 \otimes 1)` in $`W(K) \otimes_{R} (R / p^m R)` iff
+$`x \in W(\mathfrak{m}) + p^m W(K)`. -/
 @[simp]
 theorem tmul_one_mem_tensorIdealModPow_iff {m : ℕ} {x : 𝕎 K} :
     x ⊗ₜ[R] (1 : R ⧸ Ideal.span {(p : R) ^ m}) ∈ tensorIdealModPow p R 𝔪 m ↔

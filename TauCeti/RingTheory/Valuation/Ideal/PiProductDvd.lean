@@ -12,33 +12,44 @@ import Mathlib.Algebra.Divisibility.Prod
 import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Data.Multiset.Fintype
 import TauCeti.RingTheory.Spectrum.Prime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local ideal-product divisibility in products of valuation rings
 
-This file lifts `TauCeti.RingTheory.Valuation.Ideal.ProductDvd` to products `∀ i, V i` of
-cancellative commutative semirings with total divisibility. Given `β : T →+* ∀ i, V i`,
-`∏ l ∈ s, q l ≤ α`, and a non-unit `z` with `z ^ (∑ l ∈ s, e l + 1) ∣ β r` for all `r ∈ α`,
-`RingHom.exists_mem_forall_pow_dvd` picks `τ i ∈ s` at each non-unit coordinate `i` (and reuses
-a default index from a non-unit coordinate at every unit coordinate), and the indicator idempotents
-`ε l i = if τ i = l then 1 else 0` sum to `1`. Any proper ideal `m ≠ ⊤` avoids some `ε l`, giving
-`z ^ e l ∣ ε l * β r` for all `r ∈ q l`.
+This file lifts {module}`TauCeti.RingTheory.Valuation.Ideal.ProductDvd` to products $`\prod_i V_i`
+of cancellative commutative semirings with total divisibility. Given ring homomorphism $`\beta` from
+$`T` to $`\prod_i V_i`, $`\prod_{l \in s} q(l) \le \alpha`, and a non-unit $`z` with
+{forward_lean}`z ^ (∑ l ∈ s, e l + 1) ∣ β r` for all $`r \in \alpha`,
+{name}`RingHom.exists_mem_forall_pow_dvd` picks $`\tau i \in s` at each non-unit coordinate $`i`
+(and reuses a default index from a non-unit coordinate at every unit coordinate), and the indicator
+idempotents $`\varepsilon(l, i) = \text{if } \tau(i) = l \text{ then } 1 \text{ else } 0` sum to
+$`1`. Any proper ideal $`m \ne \top` avoids some $`\varepsilon l`, giving
+$`z^{e(l)} \mid \varepsilon(l) \cdot \beta(r)` for all $`r \in q l`.
 
 ## Main results
 
-* `RingHom.exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul`: general `Finset`/exponent form.
-* `RingHom.exists_mem_isIdempotentElem_notMem_forall_dvd_mul`: unit-exponent specialization.
-* `RingHom.exists_mem_isIdempotentElem_notMem_span_mul_map_le`: ideal-extension formulation.
-* `RingHom.exists_mem_multiset_isIdempotentElem_notMem_forall_dvd_mul`: `Multiset`-indexed form.
-* `Ideal.exists_primeSpectrum_pi_forall_dvd_mul_of_isNoetherianRing`: uniform Noetherian bound.
-* `Ideal.exists_primeSpectrum_pi_le_ker_comp_of_isNoetherianRing`: homomorphism-kernel form.
+* {forward}`RingHom.exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul`: general
+  {name}`Finset`/exponent form.
+* {forward}`RingHom.exists_mem_isIdempotentElem_notMem_forall_dvd_mul`: unit-exponent
+  specialization.
+* {forward}`RingHom.exists_mem_isIdempotentElem_notMem_span_mul_map_le`: ideal-extension
+  formulation.
+* {forward}`RingHom.exists_mem_multiset_isIdempotentElem_notMem_forall_dvd_mul`:
+  {name}`Multiset`-indexed form.
+* {forward}`Ideal.exists_primeSpectrum_pi_forall_dvd_mul_of_isNoetherianRing`: uniform Noetherian
+  bound.
+* {forward}`Ideal.exists_primeSpectrum_pi_le_ker_comp_of_isNoetherianRing`: homomorphism-kernel
+  form.
 
 ## Provenance
 
-Adapted and generalized from `exists_ite_notMem_of_isMaximal`,
-`map_eq_zero_of_dvd_of_isUnit_ite`, and `New.Variety.exists_cancels_frobPow_locally` in
-`src/Lib/PadicComparison/CrystallineFrobenius.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's lemma that some indicator element avoids a maximal ideal,
+the source's lemma that a map vanishes under divisibility with a unit indicator, and the source's
+local Frobenius-power cancellation lemma in src/Lib/PadicComparison/CrystallineFrobenius.lean of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -48,10 +59,11 @@ namespace RingHom
 variable {T J ι : Type*} {V : ι → Type*} [CommSemiring T] [∀ i, CommSemiring (V i)]
   [∀ i, IsCancelMulZero (V i)] [∀ i, PreValuationRing (V i)]
 
-/-- If `β : T →+* ∀ i, V i` maps into a product of cancellative commutative semirings with total
-divisibility, `∏ l ∈ s, q l ≤ α`, `z` is a non-unit, and
-`z ^ (∑ l ∈ s, e l + 1) ∣ β r` for all `r ∈ α`, then for every proper ideal `m ≠ ⊤` of `∀ i, V i`,
-there exist `l ∈ s` and an idempotent `ε ∉ m` such that `z ^ e l ∣ ε * β r` for all `r ∈ q l`. -/
+/-- If {lean}`β : T →+* ∀ i, V i` maps into a product of cancellative commutative semirings with
+total divisibility, {lean}`∏ l ∈ s, q l ≤ α`, {lean}`z` is a non-unit, and
+$`z^{\sum_{l \in s} e(l) + 1} \mid \beta(r)` for all $`r \in \alpha`, then for every proper ideal
+$`m \ne \top` of {lean}`∀ i, V i`, there exist $`l \in s` and an idempotent $`\varepsilon \notin m`
+such that $`z^{e(l)} \mid \varepsilon \cdot \beta(r)` for all $`r \in q l`. -/
 theorem exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul (β : T →+* ∀ i, V i)
     {s : Finset J} {α : Ideal T} {q : J → Ideal T} (hq : ∏ l ∈ s, q l ≤ α)
     {z : ∀ i, V i} (hz : ¬IsUnit z) (e : J → ℕ)
@@ -85,7 +97,7 @@ theorem exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul (β : T →+* ∀ 
     · simp [ε, hi]
 
 /-- Unit-exponent specialization of
-`RingHom.exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul`. -/
+{name}`RingHom.exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul`. -/
 theorem exists_mem_isIdempotentElem_notMem_forall_dvd_mul (β : T →+* ∀ i, V i)
     {s : Finset J} {α : Ideal T} {q : J → Ideal T} (hq : ∏ l ∈ s, q l ≤ α)
     {z : ∀ i, V i} (hz : ¬IsUnit z) (hα : ∀ r ∈ α, z ^ (s.card + 1) ∣ β r)
@@ -94,9 +106,11 @@ theorem exists_mem_isIdempotentElem_notMem_forall_dvd_mul (β : T →+* ∀ i, V
   simpa using β.exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul hq hz (fun _ ↦ 1)
     (by simpa using hα) hm
 
-/-- Ideal-extension form of `RingHom.exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul`:
-if `α.map β ≤ Ideal.span {z ^ (∑ l ∈ s, e l + 1)}`, then for every proper ideal `m ≠ ⊤` there exist
-`l ∈ s` and an idempotent `ε ∉ m` with `Ideal.span {ε} * (q l).map β ≤ Ideal.span {z ^ e l}`. -/
+/-- Ideal-extension form of {name}`RingHom.exists_mem_isIdempotentElem_notMem_forall_pow_dvd_mul`:
+if {lean}`α.map β ≤ Ideal.span {z ^ (∑ l ∈ s, e l + 1)}`, then for every proper ideal $`m \ne \top`
+there exist $`l \in s` and an idempotent $`\varepsilon \notin m` with
+$`\operatorname{span}\{\varepsilon\} \cdot \operatorname{map}(\beta, q(l)) \le \operatorname{span}\{z^{e(l)}\}`.
+-/
 theorem exists_mem_isIdempotentElem_notMem_span_mul_map_le (β : T →+* ∀ i, V i)
     {s : Finset J} {α : Ideal T} {q : J → Ideal T} (hq : ∏ l ∈ s, q l ≤ α)
     {z : ∀ i, V i} (hz : ¬IsUnit z) (e : J → ℕ)
@@ -112,7 +126,8 @@ theorem exists_mem_isIdempotentElem_notMem_span_mul_map_le (β : T →+* ∀ i, 
   rintro _ ⟨_, rfl, _, ⟨r, hr, rfl⟩, rfl⟩
   exact Ideal.mem_span_singleton.mpr (hdvd r hr)
 
-/-- `Multiset`-indexed version of `RingHom.exists_mem_isIdempotentElem_notMem_forall_dvd_mul`. -/
+/-- {name}`Multiset`-indexed version of
+{name}`RingHom.exists_mem_isIdempotentElem_notMem_forall_dvd_mul`. -/
 theorem exists_mem_multiset_isIdempotentElem_notMem_forall_dvd_mul (β : T →+* ∀ i, V i)
     {Z : Multiset (Ideal T)} {α : Ideal T} (hZ : Z.prod ≤ α)
     {z : ∀ i, V i} (hz : ¬IsUnit z) (hα : ∀ r ∈ α, z ^ (Z.card + 1) ∣ β r)
@@ -130,11 +145,12 @@ end RingHom
 namespace Ideal
 
 /-- Uniform local prime-divisibility bound for maps from a Noetherian ring into arbitrary products
-of valuation rings: for any ideal `α` of a Noetherian ring `T`, there is a finite multiset `Z` of
-primes above `α` such that for every `β : T →+* ∀ i, V i` into a product of cancellative
-commutative semirings with total divisibility, every non-unit `z` with
-`z ^ (Z.card + 1) ∣ β(α)`, and every proper ideal `m ≠ ⊤`, there exist `p ∈ Z` and an idempotent
-`ε ∉ m` such that `z ∣ ε * β r` for all `r ∈ p.asIdeal`. -/
+of valuation rings: for any ideal {lean}`α` of a Noetherian ring {lean}`T`, there is a finite
+multiset $`Z` of primes above {lean}`α` such that for every ring homomorphism $`\beta` from $`T` to
+$`\prod_i V_i` into a product of cancellative commutative semirings with total divisibility, every
+non-unit $`z` with $`z^{\operatorname{card}(Z) + 1} \mid \beta(\alpha)`, and every proper ideal
+$`m \ne \top`, there exist $`p \in Z` and an idempotent $`\varepsilon \notin m` such that
+$`z \mid \varepsilon \cdot \beta(r)` for all $`r \in \operatorname{asIdeal}(p)`. -/
 theorem exists_primeSpectrum_pi_forall_dvd_mul_of_isNoetherianRing {T : Type*} [CommRing T]
     [IsNoetherianRing T] (α : Ideal T) :
     ∃ Z : Multiset (PrimeSpectrum T),
@@ -152,9 +168,10 @@ theorem exists_primeSpectrum_pi_forall_dvd_mul_of_isNoetherianRing {T : Type*} [
   obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.mp hq
   exact ⟨p, hp, ε, hε_idem, hε_notMem, hdvd⟩
 
-/-- Homomorphism-kernel form of `Ideal.exists_primeSpectrum_pi_forall_dvd_mul_of_isNoetherianRing`:
-every `ρ : (∀ i, V i) →+* D` inverting `ε` and killing `z` satisfies
-`p.asIdeal ≤ RingHom.ker (ρ.comp β)`. -/
+/-- Homomorphism-kernel form of
+{name}`Ideal.exists_primeSpectrum_pi_forall_dvd_mul_of_isNoetherianRing`: every ring homomorphism
+$`\rho` from $`\prod_i V_i` to $`D` inverting $`\varepsilon` and killing $`z` satisfies
+$`\operatorname{asIdeal}(p) \le \ker(\rho \circ \beta)`. -/
 theorem exists_primeSpectrum_pi_le_ker_comp_of_isNoetherianRing {T : Type*} [CommRing T]
     [IsNoetherianRing T] (α : Ideal T) :
     ∃ Z : Multiset (PrimeSpectrum T),

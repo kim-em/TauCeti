@@ -19,43 +19,51 @@ import TauCeti.MeasureTheory.Integral.Pi
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Probability.ProductMeasure
 import TauCeti.Statistics.Asymptotic.UStatistics.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic normality of nondegenerate U-statistics
 
-For a measurable symmetric kernel `h` of order `m + 1`, square integrable under `Pᵐ⁺¹`, with
-mean `θ = ∫ h d(Pᵐ⁺¹)` and first projection `g(a) = ∫ h(a, y) dPᵐ(y)`, the U-statistic `Uₙ` of a
-sample of size `n` from `P` satisfies `√n (Uₙ - θ) → N(0, (m + 1)² Var g)` in distribution
-(`MeasureTheory.Measure.tendstoInDistribution_uStatistic`). In the degenerate case `Var g = 0` the
-limit is the point mass at `0`.
+For a measurable symmetric kernel $`h` of order $`m + 1`, square integrable under $`P^{m+1}`, with
+mean $`\theta = \int h \, d(P^{m+1})` and first projection $`g(a) = \int h(a, y) \, dP^m(y)`, the
+U-statistic $`U_n` of a sample of size $`n` from $`P` satisfies
+$`\sqrt{n} (U_n - \theta) \to N(0, (m + 1)^2 \operatorname{Var} g)` in distribution
+({forward}`MeasureTheory.Measure.tendstoInDistribution_uStatistic`). In the degenerate case
+$`\operatorname{Var} g = 0` the limit is the point mass at $`0`.
 
 ## Proof
 
-All samples are realised on the single space `ℕ → X` with the product law
-`Measure.infinitePi (fun _ ↦ P)`, whose first `n` coordinates have law `Pⁿ`. There the
-central limit theorem (Mathlib's `ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub`)
-applies to the i.i.d. variables `(m + 1) g(xₖ)`, and the difference from `√n (Uₙ - θ)` is
-`√n` times the remainder of the Hájek projection, which tends to `0` in `L²`
-(`MeasureTheory.Measure.tendsto_integral_sq_sqrt_mul_uStatistic_sub_sub_mul_sum_integral_finCons`),
-hence in probability.
-Slutsky's lemma (`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`) gives the limit
-on `ℕ → X`, and the laws on the sample spaces `Fin n → X` are the same.
+All samples are realised on the single space $`\mathbb{N} \to X` with the product law
+{forward_lean (ns := MeasureTheory.Measure)}`Measure.infinitePi (fun _ ↦ P)`, whose first $`n`
+coordinates have law $`P^n`. There the central limit theorem (Mathlib's
+{name}`ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum_sub`) applies to the i.i.d.
+variables $`(m + 1) g(x_k)`, and the difference from $`\sqrt{n} (U_n - \theta)` is $`\sqrt{n}` times
+the remainder of the Hájek projection, which tends to $`0` in $`L^2`
+({name}`MeasureTheory.Measure.tendsto_integral_sq_sqrt_mul_uStatistic_sub_sub_mul_sum_integral_finCons`),
+hence in probability. Slutsky's lemma
+({name}`MeasureTheory.tendstoInDistribution_of_tendstoInMeasure_sub`) gives the limit on
+$`\mathbb{N} \to X`, and the laws on the sample spaces {forward_lean}`Fin n → X` are the same.
 
 ## Main results
 
-* `MeasureTheory.Measure.tendstoInDistribution_uStatistic`: `√n (Uₙ - θ) → N(0, (m + 1)² Var g)`.
-* `MeasureTheory.Measure.tendstoInDistribution_sum_integral_finCons_infinitePi`: the central limit
-  theorem for the first projection on `ℕ → X`.
+* {forward}`MeasureTheory.Measure.tendstoInDistribution_uStatistic`:
+  $`\sqrt{n} (U_n - \theta) \to N(0, (m + 1)^2 \operatorname{Var} g)`.
+* {forward}`MeasureTheory.Measure.tendstoInDistribution_sum_integral_finCons_infinitePi`: the
+  central limit theorem for the first projection on $`\mathbb{N} \to X`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §12.1,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §12.1,
   Theorem 12.3, p. 162.
-* W. Hoeffding, *A class of statistics with asymptotically normal distribution*, Ann. Math.
+* W. Hoeffding, _A class of statistics with asymptotically normal distribution_, Ann. Math.
   Statist. 19 (1948), 293–325.
 
-The argument is adapted from `CKSD.tendstoInDistribution_uStatistic` of B. Braams, `lean-CKSD`
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Asymptotics/UStatistics/Limits.lean`.
+The argument is adapted from the source's theorem CKSD.tendstoInDistribution\_uStatistic of B.
+Braams, [bjbraams/lean-CKSD](https://github.com/bjbraams/lean-CKSD)
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Asymptotics/UStatistics/Limits.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Asymptotics/UStatistics/Limits.lean).
 -/
 
 public section
@@ -69,8 +77,10 @@ namespace MeasureTheory.Measure
 variable {X : Type*} [MeasurableSpace X]
 
 /-- The central limit theorem for the first projection of a kernel, on the sample space
-`ℕ → X` with the product law: for `g(a) = ∫ h(a, y) dPᵐ(y)` and `θ = ∫ h d(Pᵐ⁺¹)`, the
-normalized sums `n^(-1/2) ∑_{i < n} (m + 1) (g(xᵢ) - θ)` tend to `N(0, (m + 1)² Var g)`. -/
+$`\mathbb{N} \to X` with the product law: for $`g(a) = \int h(a, y) \, dP^m(y)` and
+$`\theta = \int h \, d(P^{m+1})`, the normalized sums
+$`n^{-1/2} \sum_{i < n} (m + 1) (g(x_i) - \theta)` tend to $`N(0, (m + 1)^2 \operatorname{Var} g)`.
+-/
 theorem tendstoInDistribution_sum_integral_finCons_infinitePi
     (P : Measure X) [IsProbabilityMeasure P] (m : ℕ) (h : (Fin (m + 1) → X) → ℝ)
     (hmeas : Measurable h)
@@ -110,11 +120,12 @@ theorem tendstoInDistribution_sum_integral_finCons_infinitePi
       fun _ ↦ hgm.const_mul k)
     fun i ↦ (hident i).comp (hgm.const_mul k)
 
-/-- **Asymptotic normality of a U-statistic** (van der Vaart, Theorem 12.3). For a measurable
-symmetric kernel `h` of order `m + 1`, square integrable under `Pᵐ⁺¹`, with mean `θ` and first
-projection `g(a) = ∫ h(a, y) dPᵐ(y)`, the U-statistic of a sample of size `n` from `P` satisfies
-`√n (Uₙ - θ) → N(0, (m + 1)² Var g)` in distribution. For `Var g = 0` the limit is the point mass
-at `0`. -/
+/-- *Asymptotic normality of a U-statistic* (van der Vaart, Theorem 12.3). For a measurable
+symmetric kernel {lean}`h` of order $`m + 1`, square integrable under $`P^{m+1}`, with mean
+$`\theta` and first projection $`g(a) = \int h(a, y) \, dP^m(y)`, the U-statistic of a sample of
+size $`n` from {lean}`P` satisfies
+$`\sqrt{n} (U_n - \theta) \to N(0, (m + 1)^2 \operatorname{Var} g)` in distribution. For
+$`\operatorname{Var} g = 0` the limit is the point mass at $`0`. -/
 theorem tendstoInDistribution_uStatistic (P : Measure X)
     [IsProbabilityMeasure P] (m : ℕ) (h : (Fin (m + 1) → X) → ℝ)
     (hmeas : Measurable h)

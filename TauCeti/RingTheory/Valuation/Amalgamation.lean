@@ -13,36 +13,40 @@ import TauCeti.RingTheory.Flat.NonZeroDivisors
 import TauCeti.RingTheory.Flat.TensorProduct
 import TauCeti.RingTheory.TensorProduct.LocalRing
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amalgamating valuation rings over a common subfield
 
-Let `K₁` and `K₂` be field extensions of `K₀`, and let `V₁ ⊆ K₁`, `V₂ ⊆ K₂` be valuation subrings
-with `V₁ ∩ K₀ = V₂ ∩ K₀`. Then some residue field `κ(P)` of `K₁ ⊗[K₀] K₂` has a valuation subring
-`W` with `W ∩ K₁ = V₁` and `W ∩ K₂ = V₂`
-(`ValuationSubring.exists_comap_eq_of_comap_eq`). This is the field case of amalgamating two
-points of valuation spectra that agree on a common subring, which is how points of fibre products
-of adic spaces are produced.
+Let $`K_1` and $`K_2` be field extensions of $`K_0`, and let $`V_1 \subseteq K_1`,
+$`V_2 \subseteq K_2` be valuation subrings with $`V_1 \cap K_0 = V_2 \cap K_0`. Then some residue
+field $`\kappa(P)` of $`K_1 \otimes_{K_0} K_2` has a valuation subring $`W` with $`W \cap K_1 = V_1`
+and $`W \cap K_2 = V_2` ({forward}`ValuationSubring.exists_comap_eq_of_comap_eq`). This is the field
+case of amalgamating two points of valuation spectra that agree on a common subring, which is how
+points of fibre products of adic spaces are produced.
 
-Write `V₀ = V₁ ∩ K₀`. Both `V₁` and `V₂` are torsion-free, hence flat, over the valuation ring `V₀`,
-so `b ⊗ 1` and `1 ⊗ c` are nonzerodivisors of `V₁ ⊗[V₀] V₂` for nonzero `b` and `c`. The
-extensions of the two maximal ideals generate a proper ideal, contained in a prime `Q`, and a
-minimal prime `P₀ ⊆ Q` consists of zerodivisors. Hence `V₁` and `V₂`, and so `K₁` and `K₂`, embed
-in the fraction field `L` of `(V₁ ⊗[V₀] V₂) ⧸ P₀`. A valuation subring of `L` whose nonunits contain
-the image of `Q` dominates the images of `V₁` and `V₂`, so it restricts to them.
+Write $`V_0 = V_1 \cap K_0`. Both $`V_1` and $`V_2` are torsion-free, hence flat, over the valuation
+ring $`V_0`, so $`b \otimes 1` and $`1 \otimes c` are nonzerodivisors of $`V_1 \otimes_{V_0} V_2`
+for nonzero $`b` and $`c`. The extensions of the two maximal ideals generate a proper ideal,
+contained in a prime $`Q`, and a minimal prime $`P_0 \subseteq Q` consists of zerodivisors. Hence
+$`V_1` and $`V_2`, and so $`K_1` and $`K_2`, embed in the fraction field $`L` of
+$`(V_1 \otimes_{V_0} V_2) / P_0`. A valuation subring of $`L` whose nonunits contain the image of
+$`Q` dominates the images of $`V_1` and $`V_2`, so it restricts to them.
 
 ## Main results
 
-* `ValuationSubring.exists_residueField_of_ringHom`: two embeddings into a field `L` agreeing on
-  `K₀` factor through a residue field of `K₁ ⊗[K₀] K₂`, which carries the pullback of any
-  valuation subring of `L`.
-* `ValuationSubring.exists_comap_eq_of_comap_eq`: the amalgamation of valuation subrings.
+* {forward}`ValuationSubring.exists_residueField_of_ringHom`: two embeddings into a field $`L`
+  agreeing on $`K_0` factor through a residue field of $`K_1 \otimes_{K_0} K_2`, which carries the
+  pullback of any valuation subring of $`L`.
+* {forward}`ValuationSubring.exists_comap_eq_of_comap_eq`: the amalgamation of valuation subrings.
 
 ## References
 
-* R. Huber, *Étale cohomology of rigid analytic varieties and adic spaces*, Aspects of
+* R. Huber, _Étale cohomology of rigid analytic varieties and adic spaces_, Aspects of
   Mathematics E30, Vieweg, 1996, (1.1.14)(f).
-* R. Huber, *A generalization of formal schemes and rigid analytic varieties*, Math. Z. 217
+* R. Huber, _A generalization of formal schemes and rigid analytic varieties_, Math. Z. 217
   (1994), proof of Lemma 3.9(i).
 * [Stacks Project, Tag 0539](https://stacks.math.columbia.edu/tag/0539) (torsion-free modules
   over valuation rings are flat) and [Tag 00IA](https://stacks.math.columbia.edu/tag/00IA)
@@ -61,9 +65,10 @@ section Amalgamation
 
 variable {K₀ K₁ K₂ : Type*} [Field K₀] [Field K₁] [Field K₂] [Algebra K₀ K₁] [Algebra K₀ K₂]
 
-/-- Two embeddings of `K₁` and `K₂` into a field `L`, agreeing on `K₀`, factor through a residue
-field of `K₁ ⊗[K₀] K₂`; a valuation subring of `L` therefore pulls back to one of that residue field
-with the same restrictions to `K₁` and `K₂`. -/
+/-- Two embeddings of {lean}`K₁` and {lean}`K₂` into a field {lean}`L`, agreeing on {lean}`K₀`,
+factor through a residue field of $`K_1 \otimes_{K_0} K_2`; a valuation subring of {lean}`L`
+therefore pulls back to one of that residue field with the same restrictions to {lean}`K₁` and
+{lean}`K₂`. -/
 theorem exists_residueField_of_ringHom {L : Type*} [Field L] (W : ValuationSubring L)
     (g₁ : K₁ →+* L) (g₂ : K₂ →+* L) (hg : g₁.comp (algebraMap K₀ K₁) = g₂.comp (algebraMap K₀ K₂)) :
     ∃ (P : Ideal (K₁ ⊗[K₀] K₂)) (_ : P.IsPrime) (W' : ValuationSubring P.ResidueField),
@@ -88,10 +93,11 @@ theorem exists_residueField_of_ringHom {L : Type*} [Field L] (W : ValuationSubri
     rw [RingHom.comp_apply, RingHom.comp_apply, hΦ]
     simp [Φ, G₁, G₂]
 
-/-- **Amalgamation of valuation rings.** Let `K₁` and `K₂` be field extensions of `K₀`, with
-valuation subrings `V₁ ⊆ K₁` and `V₂ ⊆ K₂` cutting out the same valuation subring of `K₀`. Then
-some residue field `κ(P)` of `K₁ ⊗[K₀] K₂` carries a valuation subring `W` whose restrictions to
-`K₁` and `K₂` are `V₁` and `V₂`. -/
+/-- *Amalgamation of valuation rings.* Let {lean}`K₁` and {lean}`K₂` be field extensions of
+{lean}`K₀`, with valuation subrings $`V_1 \subseteq K_1` and $`V_2 \subseteq K_2` cutting out the
+same valuation subring of {lean}`K₀`. Then some residue field $`\kappa(P)` of
+$`K_1 \otimes_{K_0} K_2` carries a valuation subring $`W` whose restrictions to {lean}`K₁` and
+{lean}`K₂` are {lean}`V₁` and {lean}`V₂`. -/
 theorem exists_comap_eq_of_comap_eq (V₁ : ValuationSubring K₁) (V₂ : ValuationSubring K₂)
     (h : V₁.comap (algebraMap K₀ K₁) = V₂.comap (algebraMap K₀ K₂)) :
     ∃ (P : Ideal (K₁ ⊗[K₀] K₂)) (_ : P.IsPrime) (W : ValuationSubring P.ResidueField),

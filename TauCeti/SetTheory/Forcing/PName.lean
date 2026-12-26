@@ -6,25 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.SetTheory.Forcing.BName.Check
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poset names and their valuations
 
-A name over a preorder `P` of forcing conditions is a well-founded tree whose children carry
-conditions: the name `mk ι child cond` has the children `child i` for `i : ι`, and `cond i` is
-the condition under which `child i` is asserted to belong to it. These are the names of set
-forcing (the `P`-names of the literature) from which a generic extension is built: the valuation
-`τ.val G` of a name `τ` at a set `G` of conditions, in practice a generic filter, is the pre-set of
-the valuations of the children whose condition lies in `G`. Child indices live in a universe `w`
-separate from the universe of `P`, as in Mathlib's pre-sets `PSet`. Nothing in this file uses the
-order on `P`, so the declarations are stated for an arbitrary type of conditions.
+A name over a preorder $`P` of forcing conditions is a well-founded tree whose children carry
+conditions: the name {forward}`TauCeti.Forcing.PName.mk` ι child cond has the children
+{forward_lean (ns := TauCeti.Forcing.PName.SubnameClosed)}`child i` for $`i : \iota`, and
+{forward_lean}`cond i` is the condition under which
+{forward_lean (ns := TauCeti.Forcing.PName.SubnameClosed)}`child i` is asserted to belong to it.
+These are the names of set forcing (the $`P`-names of the literature) from which a generic extension
+is built: the valuation {forward_lean (ns := TauCeti.Forcing)}`PName.val τ G` of a name $`\tau` at a
+set $`G` of conditions, in practice a generic filter, is the pre-set of the valuations of the
+children whose condition lies in $`G`. Child indices live in a universe $`w` separate from the
+universe of $`P`, as in Mathlib's pre-sets {name}`PSet`. Nothing in this file uses the order on
+$`P`, so the declarations are stated for an arbitrary type of conditions.
 
-Poset names have the same shape as the Boolean-weighted names `TauCeti.Forcing.BName`, but the
+Poset names have the same shape as the Boolean-weighted names {name}`TauCeti.Forcing.BName`, but the
 labels play different roles: a condition is a strengthening requirement on the generic filter,
 while a weight is a truth value. Relabelling a poset name along a map of conditions into a Boolean
 algebra, in practice a completion map, turns it into a Boolean-weighted name, and valuation commutes
 with this translation once sets of truth values are pulled back to sets of conditions
-(`TauCeti.Forcing.PName.val_relabel`).
+({forward}`TauCeti.Forcing.PName.val_relabel`).
 
 The file develops:
 
@@ -32,48 +38,49 @@ The file develops:
   of a family of names under subnames; the valuations of the members of a subname-closed family
   form a transitive family of pre-sets;
 * the valuation of a name at a set of conditions;
-* the canonical name `x.toPName` of a pre-set `x` (the check name of the literature), whose
-  children carry the weakest condition `⊤`, and whose valuation at any set of conditions
-  containing `⊤` is equivalent to `x`;
+* the canonical name {forward}`PSet.toPName` of a pre-set $`x` (the check name of the literature),
+  whose children carry the weakest condition $`\top`, and whose valuation at any set of conditions
+  containing $`\top` is equivalent to $`x`;
 * the generic name of a coded family of conditions, whose valuation at a set of conditions
-  containing `⊤` consists of the codes of the conditions in that set;
+  containing $`\top` consists of the codes of the conditions in that set;
 * the relabelling of poset names as Boolean-weighted names;
 * the ordinal rank of a name, the rank of its relabelling along the identity, which bounds the rank
   of its valuation at any set of conditions.
 
 ## Main declarations
 
-* `TauCeti.Forcing.PName P`: names over the conditions `P`, with the accessors
-  `TauCeti.Forcing.PName.Index`, `TauCeti.Forcing.PName.child` and
-  `TauCeti.Forcing.PName.cond`.
-* `TauCeti.Forcing.PName.IsChild`, `TauCeti.Forcing.PName.wellFounded_isChild`: the
-  immediate-subname relation and its well-foundedness.
-* `TauCeti.Forcing.PName.SubnameClosed`, `TauCeti.Forcing.PName.subnameClosure`: families of
-  names closed under subnames, and the least such family containing a given one.
-* `TauCeti.Forcing.PName.val`: the valuation of a name at a set of conditions, characterised by
-  `TauCeti.Forcing.PName.mem_val_iff`.
-* `TauCeti.Forcing.PName.SubnameClosed.exists_mem_equiv_val_of_mem_val`,
-  `TauCeti.Forcing.PName.SubnameClosed.exists_mem_eq_mk_val_of_mem_mk_val`: the valuations of a
-  subname-closed family form a transitive family of pre-sets, and of sets.
-* `PSet.toPName`, `PSet.toPName_val_equiv`: the canonical name of a pre-set and its valuation;
-  `TauCeti.Forcing.PName.subnameClosed_range_toPName`: canonical names form a subname-closed
-  family.
-* `TauCeti.Forcing.PName.generic`, `TauCeti.Forcing.PName.mem_val_generic_iff`: the generic name
-  and its valuation.
-* `TauCeti.Forcing.PName.relabel`, `TauCeti.Forcing.PName.val_relabel`,
-  `TauCeti.Forcing.PName.val_relabel_of_forall_mem_iff`: relabelling along a map into a Boolean
-  algebra, and its valuation.
-* `TauCeti.Forcing.PName.rank`: the ordinal rank of a name, with
-  `TauCeti.Forcing.PName.rank_lt_of_isChild`, its preservation by relabelling
-  (`TauCeti.Forcing.PName.rank_relabel`), and `PSet.rank_toPName`; by
-  `TauCeti.Forcing.PName.rank_val_le` the rank of a valuation is at most the rank of the name.
+* {forward_lean}`TauCeti.Forcing.PName P`: names over the conditions $`P`, with the accessors
+  {forward}`TauCeti.Forcing.PName.Index`, {forward}`TauCeti.Forcing.PName.child` and
+  {forward}`TauCeti.Forcing.PName.cond`.
+* {forward}`TauCeti.Forcing.PName.IsChild`, {forward}`TauCeti.Forcing.PName.wellFounded_isChild`:
+  the immediate-subname relation and its well-foundedness.
+* {forward}`TauCeti.Forcing.PName.SubnameClosed`, {forward}`TauCeti.Forcing.PName.subnameClosure`:
+  families of names closed under subnames, and the least such family containing a given one.
+* {forward}`TauCeti.Forcing.PName.val`: the valuation of a name at a set of conditions,
+  characterised by {forward}`TauCeti.Forcing.PName.mem_val_iff`.
+* {forward}`TauCeti.Forcing.PName.SubnameClosed.exists_mem_equiv_val_of_mem_val`,
+  {forward}`TauCeti.Forcing.PName.SubnameClosed.exists_mem_eq_mk_val_of_mem_mk_val`: the valuations
+  of a subname-closed family form a transitive family of pre-sets, and of sets.
+* {forward}`PSet.toPName`, {forward}`PSet.toPName_val_equiv`: the canonical name of a pre-set and
+  its valuation; {forward}`TauCeti.Forcing.PName.subnameClosed_range_toPName`: canonical names form
+  a subname-closed family.
+* {forward}`TauCeti.Forcing.PName.generic`, {forward}`TauCeti.Forcing.PName.mem_val_generic_iff`:
+  the generic name and its valuation.
+* {forward}`TauCeti.Forcing.PName.relabel`, {forward}`TauCeti.Forcing.PName.val_relabel`,
+  {forward}`TauCeti.Forcing.PName.val_relabel_of_forall_mem_iff`: relabelling along a map into a
+  Boolean algebra, and its valuation.
+* {forward}`TauCeti.Forcing.PName.rank`: the ordinal rank of a name, with
+  {forward}`TauCeti.Forcing.PName.rank_lt_of_isChild`, its preservation by relabelling
+  ({forward}`TauCeti.Forcing.PName.rank_relabel`), and {forward}`PSet.rank_toPName`; by
+  {forward}`TauCeti.Forcing.PName.rank_val_le` the rank of a valuation is at most the rank of the
+  name.
 
 ## References
 
-* Kenneth Kunen, *Set Theory: An Introduction to Independence Proofs*, North-Holland (1980),
-  Chapter VII, §2 (`P`-names, their valuations and the rank bound for valuations, the canonical
-  names of ground sets and the name `Γ` of the generic filter).
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (`P`-names
+* Kenneth Kunen, _Set Theory: An Introduction to Independence Proofs_, North-Holland (1980),
+  Chapter VII, §2 ($`P`-names, their valuations and the rank bound for valuations, the canonical
+  names of ground sets and the name $`\Gamma` of the generic filter).
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 ($`P`-names
   and their interpretation by a generic filter).
 -/
 
@@ -83,10 +90,13 @@ universe u v w
 
 namespace TauCeti.Forcing
 
-/-- Well-founded names over a type `P` of forcing conditions: a name `mk ι child cond` has the
-children `child i` for `i : ι`, and `cond i` is the condition under which `child i` is asserted to
-belong to the name. Its valuation at a set of conditions `G` keeps the children whose condition
-lies in `G` (`TauCeti.Forcing.PName.val`). -/
+/-- Well-founded names over a type {lean}`P` of forcing conditions: a name
+{forward}`TauCeti.Forcing.PName.mk` ι child cond has the children
+{forward_lean (ns := TauCeti.Forcing.PName.SubnameClosed)}`child i` for $`i : \iota`, and
+{forward_lean}`cond i` is the condition under which
+{forward_lean (ns := TauCeti.Forcing.PName.SubnameClosed)}`child i` is asserted to belong to the
+name. Its valuation at a set of conditions $`G` keeps the children whose condition lies in $`G`
+({forward}`TauCeti.Forcing.PName.val`). -/
 inductive PName (P : Type u) : Type (max u (w + 1))
   | mk (ι : Type w) (child : ι → PName P) (cond : ι → P)
 
@@ -134,7 +144,7 @@ theorem eta (τ : PName.{u, w} P) : mk τ.Index τ.child τ.cond = τ := by
 
 /-! ### Subnames -/
 
-/-- `σ` is an immediate subname of `τ`: it is one of the children of `τ`. -/
+/-- {lean}`σ` is an immediate subname of {lean}`τ`: it is one of the children of {lean}`τ`. -/
 def IsChild (σ τ : PName.{u, w} P) : Prop :=
   ∃ i, τ.child i = σ
 
@@ -199,7 +209,7 @@ theorem SubnameClosed.mem_of_reflTransGen (hN : SubnameClosed N) (hτ : τ ∈ N
     obtain ⟨i, rfl⟩ := hab
     exact hN.child_mem ih i
 
-/-- The subname closure of `N` is the least subname-closed family containing `N`. -/
+/-- The subname closure of {lean}`N` is the least subname-closed family containing {lean}`N`. -/
 theorem SubnameClosed.subnameClosure_subset (hM : SubnameClosed M) (h : N ⊆ M) :
     subnameClosure N ⊆ M := by
   rintro σ ⟨τ, hτ, hστ⟩
@@ -217,8 +227,8 @@ theorem subnameClosure_mono (h : N ⊆ M) : subnameClosure N ⊆ subnameClosure 
 
 /-! ### Valuations -/
 
-/-- The valuation of a name at a set `G` of conditions, in practice a generic filter: the pre-set
-of the valuations of the children whose condition lies in `G`. -/
+/-- The valuation of a name at a set $`G` of conditions, in practice a generic filter: the pre-set
+of the valuations of the children whose condition lies in $`G`. -/
 def val : PName.{u, w} P → Set P → PSet.{w}
   | mk _ c p, G => ⟨{i // p i ∈ G}, fun i ↦ val (c i.val) G⟩
 
@@ -227,21 +237,22 @@ theorem val_mk (ι : Type w) (c : ι → PName.{u, w} P) (p : ι → P) (G : Set
     (mk ι c p).val G = ⟨{i // p i ∈ G}, fun i ↦ (c i.val).val G⟩ := by
   rw [val]
 
-/-- The valuation of `τ` at `G` is the pre-set of the valuations of the children of `τ` whose
-condition lies in `G`. -/
+/-- The valuation of {lean}`τ` at {lean}`G` is the pre-set of the valuations of the children of
+{lean}`τ` whose condition lies in {lean}`G`. -/
 theorem val_def (τ : PName.{u, w} P) (G : Set P) :
     τ.val G = ⟨{i : τ.Index // τ.cond i ∈ G}, fun i ↦ (τ.child i.val).val G⟩ := by
   cases τ
   exact val_mk _ _ _ _
 
-/-- A pre-set belongs to the valuation of `τ` at `G` exactly when it is equivalent to the
-valuation of a child of `τ` whose condition lies in `G`. -/
+/-- A pre-set belongs to the valuation of {lean}`τ` at {lean}`G` exactly when it is equivalent to
+the valuation of a child of {lean}`τ` whose condition lies in {lean}`G`. -/
 theorem mem_val_iff {G : Set P} {z : PSet.{w}} :
     z ∈ τ.val G ↔ ∃ i, τ.cond i ∈ G ∧ z.Equiv ((τ.child i).val G) := by
   rw [val_def, PSet.mem_def]
   simp only [Subtype.exists, exists_prop]
 
-/-- The valuation of a child whose condition lies in `G` belongs to the valuation of the name. -/
+/-- The valuation of a child whose condition lies in {lean}`G` belongs to the valuation of the name.
+-/
 theorem val_child_mem_val {G : Set P} {i : τ.Index} (h : τ.cond i ∈ G) :
     (τ.child i).val G ∈ τ.val G :=
   mem_val_iff.2 ⟨i, h, PSet.Equiv.refl _⟩
@@ -274,8 +285,9 @@ open TauCeti.Forcing
 
 variable {P : Type u}
 
-/-- The canonical name of a pre-set `x`, the check name of the literature: the poset name whose
-children are the canonical names of the members of `x`, each with the weakest condition `⊤`. -/
+/-- The canonical name of a pre-set $`x`, the check name of the literature: the poset name whose
+children are the canonical names of the members of $`x`, each with the weakest condition
+{lean}`(⊤ : P)`. -/
 def toPName [Top P] : PSet.{w} → PName.{u, w} P
   | ⟨α, A⟩ => .mk α (fun a ↦ toPName (A a)) fun _ ↦ ⊤
 
@@ -284,16 +296,17 @@ theorem toPName_mk [Top P] (α : Type w) (A : α → PSet.{w}) :
     (mk α A).toPName = PName.mk α (fun a ↦ (A a).toPName) (fun _ ↦ (⊤ : P)) := by
   rw [toPName]
 
-/-- The canonical name of `x` has the canonical names of the members of `x` as children, each
-with the condition `⊤`. -/
+/-- The canonical name of {lean}`x` has the canonical names of the members of {lean}`x` as children,
+each with the condition {lean}`(⊤ : P)`. -/
 theorem toPName_def [Top P] (x : PSet.{w}) :
     (x.toPName : PName.{u, w} P) =
       PName.mk x.Type (fun a ↦ (x.Func a).toPName) (fun _ ↦ ⊤) := by
   cases x
   exact toPName_mk _ _
 
-/-- The valuation of the canonical name `x.toPName` at a set of conditions containing `⊤`, such as
-any filter of a preorder with a greatest element, is equivalent to `x`. -/
+/-- The valuation of the canonical name {lean}`(x.toPName : PName P)` at a set of conditions
+containing {lean}`(⊤ : P)`, such as any filter of a preorder with a greatest element, is equivalent
+to {lean}`x`. -/
 @[simp]
 theorem toPName_val_equiv [Top P] (x : PSet.{w}) {G : Set P} (hG : ⊤ ∈ G) :
     ((x.toPName : PName.{u, w} P).val G).Equiv x := by
@@ -308,8 +321,8 @@ namespace TauCeti.Forcing.PName
 
 variable {P : Type u}
 
-/-- The canonical names of pre-sets form a subname-closed family: the children of `x.toPName` are
-the canonical names of the members of `x`. -/
+/-- The canonical names of pre-sets form a subname-closed family: the children of
+{name}`PSet.toPName` of $`x` are the canonical names of the members of $`x`. -/
 theorem subnameClosed_range_toPName [Top P] :
     SubnameClosed (Set.range (PSet.toPName : PSet.{w} → PName.{u, w} P)) := by
   rintro _ ⟨x, rfl⟩ a
@@ -320,12 +333,13 @@ theorem subnameClosed_range_toPName [Top P] :
 
 /-! ### The generic name -/
 
-/-- The generic name of a family of conditions `cond i`, coded by the pre-sets `code i`: the name
-whose children are the canonical names of the codes, the child `(code i).toPName` carrying the
-condition `cond i`. For a forcing poset coded in a ground model, with `code` listing the codes of
-its conditions and `cond` decoding them, this is the canonical name of the generic filter: its
-valuation at a set of conditions containing `⊤` consists of the codes of the conditions in that set
-(`TauCeti.Forcing.PName.mem_val_generic_iff`). -/
+/-- The generic name of a family of conditions {forward_lean}`cond i`, coded by the pre-sets
+{forward_lean}`code i`: the name whose children are the canonical names of the codes, the child
+{name}`PSet.toPName` of $`\operatorname{code}(i)` carrying the condition {forward_lean}`cond i`. For
+a forcing poset coded in a ground model, with {name}`code` listing the codes of its conditions and
+{name}`cond` decoding them, this is the canonical name of the generic filter: its valuation at a set
+of conditions containing {lean}`(⊤ : P)` consists of the codes of the conditions in that set
+({forward}`TauCeti.Forcing.PName.mem_val_generic_iff`). -/
 -- Exposed so that the statements of `child_generic` and `cond_generic`, which identify
 -- `(generic cond code).Index` with `ι`, typecheck in downstream modules.
 @[expose]
@@ -351,8 +365,8 @@ theorem cond_generic [Top P] {ι : Type w} (p : ι → P) (code : ι → PSet.{w
     (generic p code).cond = p :=
   (rfl)
 
-/-- The valuation of the generic name at a set `G` of conditions containing `⊤` consists of the
-codes of the conditions in `G`. -/
+/-- The valuation of the generic name at a set {lean}`G` of conditions containing {lean}`(⊤ : P)`
+consists of the codes of the conditions in {lean}`G`. -/
 theorem mem_val_generic_iff [Top P] {ι : Type w} {cond : ι → P} {code : ι → PSet.{w}} {G : Set P}
     (hG : ⊤ ∈ G) {z : PSet.{w}} :
     z ∈ (generic cond code).val G ↔ ∃ i, cond i ∈ G ∧ z.Equiv (code i) := by
@@ -365,9 +379,10 @@ theorem mem_val_generic_iff [Top P] {ι : Type w} {cond : ι → P} {code : ι �
 
 variable {B : Type v}
 
-/-- The relabelling of a poset name along a map `f` of conditions into a type of truth values, in
-practice a completion map into a complete Boolean algebra: the Boolean-weighted name with the same
-children, relabelled recursively, in which the child labelled `p` carries the weight `f p`. -/
+/-- The relabelling of a poset name along a map {lean}`f` of conditions into a type of truth values,
+in practice a completion map into a complete Boolean algebra: the Boolean-weighted name with the
+same children, relabelled recursively, in which the child labelled $`p` carries the weight $`f(p)`.
+-/
 def relabel (f : P → B) : PName.{u, w} P → BName.{v, w} B
   | mk ι c p => .mk ι (fun i ↦ relabel f (c i)) fun i ↦ f (p i)
 
@@ -376,17 +391,17 @@ theorem relabel_mk (f : P → B) (ι : Type w) (c : ι → PName.{u, w} P) (p : 
     (mk ι c p).relabel f = .mk ι (fun i ↦ (c i).relabel f) fun i ↦ f (p i) := by
   rw [relabel]
 
-/-- The relabelling of `τ` has the relabelled children of `τ` as children, the child labelled `p`
-carrying the weight `f p`. -/
+/-- The relabelling of {lean}`τ` has the relabelled children of {lean}`τ` as children, the child
+labelled $`p` carrying the weight $`f(p)`. -/
 theorem relabel_def (f : P → B) (τ : PName.{u, w} P) :
     τ.relabel f = .mk τ.Index (fun i ↦ (τ.child i).relabel f) fun i ↦ f (τ.cond i) := by
   cases τ
   exact relabel_mk _ _ _ _
 
-/-- A poset name and its relabelling along `f` have the same valuation once a set `U` of truth
-values is pulled back to the set of conditions `f ⁻¹' U`: a child labelled `p` is kept on one side
-exactly when the child labelled `f p` is kept on the other. The preimage of a filter of truth
-values along a completion map need not be a filter of conditions. -/
+/-- A poset name and its relabelling along {lean}`f` have the same valuation once a set {lean}`U` of
+truth values is pulled back to the set of conditions {lean}`f ⁻¹' U`: a child labelled $`p` is kept
+on one side exactly when the child labelled $`f(p)` is kept on the other. The preimage of a filter
+of truth values along a completion map need not be a filter of conditions. -/
 theorem val_relabel (f : P → B) (U : Set B) (τ : PName.{u, w} P) :
     (τ.relabel f).val U = τ.val (f ⁻¹' U) := by
   induction τ with
@@ -398,8 +413,9 @@ theorem val_relabel (f : P → B) (U : Set B) (τ : PName.{u, w} P) :
     -- `simp` cannot rewrite it, as the family of children depends on the index type.
     rfl
 
-/-- If the map `f` sends exactly the conditions of `G` into the set `U` of truth values, the
-valuation of the relabelling of a poset name at `U` is the valuation of the poset name at `G`. -/
+/-- If the map {lean}`f` sends exactly the conditions of {lean}`G` into the set {lean}`U` of truth
+values, the valuation of the relabelling of a poset name at {lean}`U` is the valuation of the poset
+name at {lean}`G`. -/
 theorem val_relabel_of_forall_mem_iff {f : P → B} {U : Set B} {G : Set P}
     (hG : ∀ p, f p ∈ U ↔ p ∈ G) (τ : PName.{u, w} P) : (τ.relabel f).val U = τ.val G := by
   rw [val_relabel]
@@ -407,8 +423,8 @@ theorem val_relabel_of_forall_mem_iff {f : P → B} {U : Set B} {G : Set P}
   ext p
   exact hG p
 
-/-- Relabelling along a map preserving `⊤` sends the canonical poset name of a pre-set to its
-canonical Boolean-weighted name. -/
+/-- Relabelling along a map preserving {lean}`(⊤ : P)` sends the canonical poset name of a pre-set
+to its canonical Boolean-weighted name. -/
 @[simp]
 theorem relabel_toPName [Top P] [Top B] {f : P → B} (hf : f ⊤ = ⊤) (x : PSet.{w}) :
     (x.toPName : PName.{u, w} P).relabel f = x.toBName := by
@@ -418,7 +434,8 @@ theorem relabel_toPName [Top P] [Top B] {f : P → B} (hf : f ⊤ = ⊤) (x : PS
     simp only [ih, hf]
 
 /-- The relabellings of the members of a subname-closed family of poset names are closed under
-children: the children of `τ.relabel f` are the relabellings of the children of `τ`. -/
+children: the children of $`\operatorname{relabel}(\tau, f)` are the relabellings of the children of
+$`\tau`. -/
 theorem SubnameClosed.child_mem_image_relabel {N : Set (PName.{u, w} P)} (hN : SubnameClosed N)
     (f : P → B) {x : BName.{v, w} B} (hx : x ∈ relabel f '' N) (i : x.Index) :
     x.child i ∈ relabel f '' N := by
@@ -429,20 +446,22 @@ theorem SubnameClosed.child_mem_image_relabel {N : Set (PName.{u, w} P)} (hN : S
 
 /-! ### Rank
 
-The rank of a poset name is the rank `TauCeti.Forcing.BName.rank` of its relabelling along the
+The rank of a poset name is the rank {name}`TauCeti.Forcing.BName.rank` of its relabelling along the
 identity, which has the same branching structure, so the recursion defining the rank is not
-repeated. The constructor equation `TauCeti.Forcing.PName.rank_mk` is transferred from
-`TauCeti.Forcing.BName.rank_mk` through `TauCeti.Forcing.PName.relabel_mk`, and the remaining
-lemmas, which mirror `TauCeti.Forcing.BName.rank_def`, `TauCeti.Forcing.BName.rank_le_iff`,
-`TauCeti.Forcing.BName.lt_rank_iff` and `TauCeti.Forcing.BName.rank_child_lt`, follow from it. -/
+repeated. The constructor equation {forward}`TauCeti.Forcing.PName.rank_mk` is transferred from
+{name}`TauCeti.Forcing.BName.rank_mk` through {forward}`TauCeti.Forcing.PName.relabel_mk`, and the
+remaining lemmas, which mirror {name}`TauCeti.Forcing.BName.rank_def`,
+{name}`TauCeti.Forcing.BName.rank_le_iff`, {name}`TauCeti.Forcing.BName.lt_rank_iff` and
+{name}`TauCeti.Forcing.BName.rank_child_lt`, follow from it. -/
 
 /-- The ordinal rank of a name: the least ordinal strictly above the ranks of its children
-(`TauCeti.Forcing.PName.rank_def`). It is the rank of the Boolean-weighted name obtained by
+({forward}`TauCeti.Forcing.PName.rank_def`). It is the rank of the Boolean-weighted name obtained by
 relabelling along the identity. -/
 noncomputable def rank (τ : PName.{u, w} P) : Ordinal.{w} :=
   (τ.relabel id).rank
 
-/-- The rank of `mk ι c p` is the supremum of the successors of the ranks of the children `c i`. -/
+/-- The rank of {lean}`mk ι c p` is the supremum of the successors of the ranks of the children
+$`c(i)`. -/
 @[simp]
 theorem rank_mk (ι : Type w) (c : ι → PName.{u, w} P) (p : ι → P) :
     rank (mk ι c p) = ⨆ i, Order.succ (rank (c i)) := by
@@ -453,7 +472,8 @@ theorem rank_def (τ : PName.{u, w} P) : rank τ = ⨆ i, Order.succ (rank (τ.c
   cases τ
   exact rank_mk _ _ _
 
-/-- The rank of a name is at most `o` exactly when every child has rank smaller than `o`. -/
+/-- The rank of a name is at most {lean}`o` exactly when every child has rank smaller than
+{lean}`o`. -/
 theorem rank_le_iff {τ : PName.{u, w} P} {o : Ordinal.{w}} :
     rank τ ≤ o ↔ ∀ i, rank (τ.child i) < o := by
   rw [rank_def τ, Ordinal.iSup_le_iff]
@@ -482,7 +502,7 @@ theorem rank_relabel (f : P → B) (τ : PName.{u, w} P) : (τ.relabel f).rank =
   induction τ with
   | mk ι c p ih => simp only [relabel_mk, BName.rank_mk, rank_mk, ih]
 
-/-- **Rank bound for valuations.** The valuation of a name at any set of conditions has rank at
+/-- *Rank bound for valuations.* The valuation of a name at any set of conditions has rank at
 most the rank of the name. -/
 theorem rank_val_le (τ : PName.{u, w} P) (G : Set P) : (τ.val G).rank ≤ τ.rank := by
   -- Relabelling along the identity is rank-preserving and does not change the valuation.

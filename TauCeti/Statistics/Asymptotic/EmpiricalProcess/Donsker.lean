@@ -12,40 +12,47 @@ public import TauCeti.Statistics.Asymptotic.EmpiricalProcess.BrownianBridge
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Probability.CentralLimitTheorem.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The empirical process and Donsker classes
 
-Let `P` be a probability measure on `X` and `f : T → X → ℝ` a class of functions indexed by `T`.
-For a sample `x : Fin n → X` the empirical process is the path
-`t ↦ √n (ℙₙ f_t - P f_t)`, where `ℙₙ f_t = n⁻¹ ∑ᵢ f_t (xᵢ)` and `P f_t = ∫ f_t dP`, viewed as an
-element of the space `ℓ^∞(T)` of bounded functions on `T`. It is in general not a measurable map
-into `ℓ^∞(T)`, so its convergence is weak convergence in the sense of Hoffmann-Jørgensen. The
-class is Donsker when this convergence holds with a tight limit.
+Let $`P` be a probability measure on $`X` and $`f : T \to X \to \mathbb{R}` a class of functions
+indexed by $`T`. For a sample $`x : \operatorname{Fin}(n) \to X` the empirical process is the path
+$`t \mapsto \sqrt{n}\,(\mathbb{P}_n f_t - P f_t)`, where
+$`\mathbb{P}_n f_t = n^{-1} \sum_i f_t(x_i)` and $`P f_t = \int f_t \, dP`, viewed as an element of
+the space $`\mathcal{l}^{\infty}(T)` of bounded functions on $`T`. It is in general not a measurable
+map into $`\mathcal{l}^{\infty}(T)`, so its convergence is weak convergence in the sense of
+Hoffmann-Jørgensen. The class is Donsker when this convergence holds with a tight limit.
 
 ## Main definitions
 
-* `TauCeti.empiricalProcess P f n x`: the empirical process of the sample `x` of size `n`.
-* `TauCeti.IsDonsker P f`: the centred values `t ↦ f t x - P f_t` are bounded at every point, and
-  the empirical process under the product measures `Pⁿ` converges weakly in `ℓ^∞(T)` to a tight
-  Borel probability measure.
+* {forward}`TauCeti.empiricalProcess` applied to $`P`, $`f`, $`n` and $`x`: the empirical process of
+  the sample $`x` of size $`n`.
+* {forward}`TauCeti.IsDonsker` applied to $`P` and $`f`: the centred values
+  $`t \mapsto f t x - P f_t` are bounded at every point, and the empirical process under the product
+  measures $`P^n` converges weakly in $`\mathcal{l}^{\infty}(T)` to a tight Borel probability
+  measure.
 
 ## Main results
 
-* `TauCeti.marginal_empiricalProcess`: at finitely many points `t₁, …, tₘ` the empirical process
-  is the normalized sum `n^{-1/2} ∑ᵢ (f_{tₐ} (xᵢ) - P f_{tₐ})ₐ`.
-* `TauCeti.tendstoInOuterDistribution_marginal_empiricalProcess`: for square-integrable classes
-  these marginals converge weakly to the centred Gaussian law with the covariance of the class.
-* `TauCeti.IsDonsker.isBrownianBridgeLaw`: the weak limit of the empirical process of a Donsker
-  class of square-integrable functions is its Brownian bridge law.
-* `TauCeti.IsDonsker.tendstoInProbability_iSup_abs`: a Donsker class is Glivenko–Cantelli in outer
-  probability, `sup_t |ℙₙ f_t - P f_t| → 0`.
+* {forward}`TauCeti.marginal_empiricalProcess`: at finitely many points $`t_1, \ldots, t_m` the
+  empirical process is the normalized sum $`n^{-1/2} \sum_i (f_{t_a}(x_i) - P f_{t_a})_a`.
+* {forward}`TauCeti.tendstoInOuterDistribution_marginal_empiricalProcess`: for square-integrable
+  classes these marginals converge weakly to the centred Gaussian law with the covariance of the
+  class.
+* {forward}`TauCeti.IsDonsker.isBrownianBridgeLaw`: the weak limit of the empirical process of a
+  Donsker class of square-integrable functions is its Brownian bridge law.
+* {forward}`TauCeti.IsDonsker.tendstoInProbability_iSup_abs`: a Donsker class is Glivenko–Cantelli
+  in outer probability, $`\sup_t |\mathbb{P}_n f_t - P f_t| \to 0`.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §19.2,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §19.2,
   pp. 269–270.
-* A. W. van der Vaart and J. A. Wellner, *Weak Convergence and Empirical Processes*, 2nd ed.,
+* A. W. van der Vaart and J. A. Wellner, _Weak Convergence and Empirical Processes_, 2nd ed.,
   Springer, 2023, §2.1.
 -/
 
@@ -58,15 +65,16 @@ namespace TauCeti
 
 variable {X T : Type*} [MeasurableSpace X] {P : Measure X} {f : T → X → ℝ}
 
-/-- The empirical process `t ↦ √n (ℙₙ f_t - P f_t)` of a sample `x` of size `n`, with
-`ℙₙ f_t = n⁻¹ ∑ᵢ f_t (xᵢ)` and `P f_t = ∫ f_t dP`, as an element of `ℓ^∞(T)`. When its path is
-unbounded it is the junk value `0`; under the boundedness clause of `TauCeti.IsDonsker` it is
-the path itself (`TauCeti.empiricalProcess_apply`). -/
+/-- The empirical process $`t \mapsto \sqrt{n}\,(\mathbb{P}_n f_t - P f_t)` of a sample {lean}`x` of
+size {lean}`n`, with $`\mathbb{P}_n f_t = n^{-1} \sum_i f_t(x_i)` and $`P f_t = \int f_t \, dP`, as
+an element of $`\mathcal{l}^{\infty}(T)`. When its path is unbounded it is the junk value $`0`;
+under the boundedness clause of {forward}`TauCeti.IsDonsker` it is the path itself
+({forward}`TauCeti.empiricalProcess_apply`). -/
 noncomputable def empiricalProcess (P : Measure X) (f : T → X → ℝ) (n : ℕ) (x : Fin n → X) :
     BoundedFn T :=
   BoundedFn.lift fun t ↦ √(n : ℝ) * ((n : ℝ)⁻¹ * ∑ i, f t (x i) - ∫ y, f t y ∂P)
 
-/-- Unfolding lemma for `TauCeti.empiricalProcess`. -/
+/-- Unfolding lemma for {name}`TauCeti.empiricalProcess`. -/
 theorem empiricalProcess_def (P : Measure X) (f : T → X → ℝ) (n : ℕ) (x : Fin n → X) :
     empiricalProcess P f n x =
       BoundedFn.lift fun t ↦ √(n : ℝ) * ((n : ℝ)⁻¹ * ∑ i, f t (x i) - ∫ y, f t y ∂P) :=
@@ -87,14 +95,14 @@ private theorem memℓp_empiricalProcess
   exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ ↦ hC i ⟨t, rfl⟩)
 
 /-- When the centred values of the class are bounded at every point, the empirical process at
-`t` is `√n (ℙₙ f_t - P f_t)`. -/
+{lean}`t` is $`\sqrt{n}\,(\mathbb{P}_n f_t - P f_t)`. -/
 theorem empiricalProcess_apply (hbdd : ∀ x, BddAbove (range fun t ↦ |f t x - ∫ y, f t y ∂P|))
     (n : ℕ) (x : Fin n → X) (t : T) :
     empiricalProcess P f n x t = √(n : ℝ) * ((n : ℝ)⁻¹ * ∑ i, f t (x i) - ∫ y, f t y ∂P) := by
   rw [empiricalProcess_def, BoundedFn.coe_lift (memℓp_empiricalProcess hbdd n x)]
 
 /-- When the centred values of the class are bounded at every point, the norm of the empirical
-process is `√n sup_t |ℙₙ f_t - P f_t|`. -/
+process is $`\sqrt{n} \sup_t |\mathbb{P}_n f_t - P f_t|`. -/
 theorem norm_empiricalProcess (hbdd : ∀ x, BddAbove (range fun t ↦ |f t x - ∫ y, f t y ∂P|))
     (n : ℕ) (x : Fin n → X) :
     ‖empiricalProcess P f n x‖ =
@@ -104,7 +112,8 @@ theorem norm_empiricalProcess (hbdd : ∀ x, BddAbove (range fun t ↦ |f t x - 
   exact (Real.mul_iSup_of_nonneg (Real.sqrt_nonneg _) _).symm
 
 /-- When the centred values of the class are bounded at every point, the marginal of the empirical
-process at points `t a` is the normalized sum `n^{-1/2} ∑ᵢ (f_{t a} (xᵢ) - P f_{t a})ₐ`. -/
+process at points $`t(a)` is the normalized sum $`n^{-1/2} \sum_i (f_{t(a)}(x_i) - P f_{t(a)})_a`.
+-/
 theorem marginal_empiricalProcess
     (hbdd : ∀ x, BddAbove (range fun t ↦ |f t x - ∫ y, f t y ∂P|)) {ι : Type*} (t : ι → T)
     (n : ℕ) (x : Fin n → X) :
@@ -114,11 +123,11 @@ theorem marginal_empiricalProcess
   ext a
   simp [empiricalProcess_apply hbdd, Real.sqrt_mul_inv_mul_sum_sub]
 
-/-- The class `f` is `P`-Donsker: its centred values `t ↦ f t x - P f_t` are bounded at every
-point `x`, and its empirical process under the product measures `Pⁿ` converges weakly in the sense
-of Hoffmann-Jørgensen to a tight Borel probability measure on `ℓ^∞(T)`. The boundedness clause
-makes the empirical process its own path, and it holds for every class with a finite envelope and
-bounded means `P f_t`. -/
+/-- The class {lean}`f` is {lean}`P`-Donsker: its centred values $`t \mapsto f t x - P f_t` are
+bounded at every point $`x`, and its empirical process under the product measures $`P^n` converges
+weakly in the sense of Hoffmann-Jørgensen to a tight Borel probability measure on
+$`\mathcal{l}^{\infty}(T)`. The boundedness clause makes the empirical process its own path, and it
+holds for every class with a finite envelope and bounded means $`P f_t`. -/
 structure IsDonsker (P : Measure X) (f : T → X → ℝ) : Prop where
   /-- The centred values of a Donsker class are bounded at every point. -/
   bddAbove : ∀ x, BddAbove (range fun t ↦ |f t x - ∫ y, f t y ∂P|)
@@ -128,10 +137,10 @@ structure IsDonsker (P : Measure X) (f : T → X → ℝ) : Prop where
       TendstoInOuterDistribution (empiricalProcess P f) atTop L
         (fun n ↦ Measure.pi fun _ : Fin n ↦ P)
 
-/-- **Marginal central limit theorem for the empirical process.** For a class of
-square-integrable functions, bounded after centring at every point, the marginal of the empirical
-process at finitely many points `t₁, …, tₘ` converges weakly under the product measures `Pⁿ` to
-the centred Gaussian law with covariance matrix `(cov[f_{t a}, f_{t b}; P])_{a b}`. -/
+/-- *Marginal central limit theorem for the empirical process.* For a class of square-integrable
+functions, bounded after centring at every point, the marginal of the empirical process at finitely
+many points $`t_1, \ldots, t_m` converges weakly under the product measures $`P^n` to the centred
+Gaussian law with covariance matrix $`(\operatorname{cov}[f_{t(a)}, f_{t(b)}; P])_{a b}`. -/
 theorem tendstoInOuterDistribution_marginal_empiricalProcess [IsProbabilityMeasure P]
     (hbdd : ∀ x, BddAbove (range fun t ↦ |f t x - ∫ y, f t y ∂P|)) (hf : ∀ t, MemLp (f t) 2 P)
     {m : ℕ} (t : Fin m → T) :
@@ -155,9 +164,9 @@ theorem tendstoInOuterDistribution_marginal_empiricalProcess [IsProbabilityMeasu
   rw [hmean, hcov] at hclt
   simpa only [marginal_empiricalProcess hbdd] using hclt
 
-/-- **The limit of a Donsker class is its Brownian bridge.** If `f` is a Donsker class of
-square-integrable functions, then every weak limit of its empirical process is the `P`-Brownian
-bridge law of `f`. -/
+/-- *The limit of a Donsker class is its Brownian bridge.* If {lean}`f` is a Donsker class of
+square-integrable functions, then every weak limit of its empirical process is the
+{lean}`P`-Brownian bridge law of {lean}`f`. -/
 theorem IsDonsker.isBrownianBridgeLaw [IsProbabilityMeasure P] (hD : IsDonsker P f)
     (hf : ∀ t, MemLp (f t) 2 P) {L : Measure (BoundedFn T)}
     (h : TendstoInOuterDistribution (empiricalProcess P f) atTop L
@@ -170,9 +179,9 @@ theorem IsDonsker.isBrownianBridgeLaw [IsProbabilityMeasure P] (hD : IsDonsker P
     (h.comp (BoundedFn.marginal t).continuous)
     (tendstoInOuterDistribution_marginal_empiricalProcess hD.bddAbove hf t)⟩
 
-/-- **A Donsker class is Glivenko–Cantelli in outer probability**: the uniform deviation
-`sup_t |ℙₙ f_t - P f_t|` of the empirical means from the means tends to `0` in outer probability
-under the product measures `Pⁿ`. -/
+/-- *A Donsker class is Glivenko–Cantelli in outer probability*: the uniform deviation
+$`\sup_t |\mathbb{P}_n f_t - P f_t|` of the empirical means from the means tends to $`0` in outer
+probability under the product measures $`P^n`. -/
 theorem IsDonsker.tendstoInProbability_iSup_abs [IsProbabilityMeasure P] (hD : IsDonsker P f) :
     TendstoInProbability (fun n ↦ Measure.pi fun _ : Fin n ↦ P)
       (fun n x ↦ ⨆ t, |(n : ℝ)⁻¹ * ∑ i, f t (x i) - ∫ y, f t y ∂P|) atTop 0 := by

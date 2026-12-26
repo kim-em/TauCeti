@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.Smooth.Basic
 
 import TauCeti.Algebra.TensorProduct.Ideal
 
+set_option doc.verso true
+
 /-!
 # Smoothness of Weil restrictions
 
@@ -18,14 +20,15 @@ preservation of finite presentation, this also shows that it preserves smoothnes
 instances allow smooth affine schemes, and in particular smooth affine groups, to be restricted
 to the smaller base ring.
 
-The infinitesimal lifting property passes through `WeilRestriction.homEquiv`: tensoring a
+The infinitesimal lifting property passes through
+{name (full := TauCeti.Algebra.WeilRestriction.homEquiv)}`WeilRestriction.homEquiv`: tensoring a
 surjection with square-zero kernel gives another surjection with square-zero kernel.
-`Ideal.ker_tensorProduct_map_id_quotient` supplies the kernel calculation from Mathlib's
+{name}`Ideal.ker_tensorProduct_map_id_quotient` supplies the kernel calculation from Mathlib's
 tensor-product right exactness; no flatness assumption is needed for that calculation.
 
 ## References
 
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local II*, §1.5.9, p. 28.
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local II_, §1.5.9, p. 28.
 -/
 
 public section

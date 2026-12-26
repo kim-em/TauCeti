@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Probability.Distributions.Gamma.Poisson
 public import TauCeti.Probability.Kernel.Posterior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gamma–Poisson conjugate update
 
-Let the rate `r` of a Poisson law have the Gamma prior of shape `α > 0` and rate `β > 0`, and
-observe independent Poisson counts `k i` of rate `r`, for `i` in a finite type `ι` (the usual
-choice is `ι = Fin n`). Then the posterior law of the rate, in the sense of Mathlib's posterior
-kernel `κ†π`, is the Gamma law of shape `α + ∑ i, k i` and rate `β + card ι`, at every count
-vector `k`. The count space is countable and every count vector has positive marginal mass, so
-the identity holds pointwise rather than almost everywhere.
+Let the rate $`r` of a Poisson law have the Gamma prior of shape $`\alpha > 0` and rate
+$`\beta > 0`, and observe independent Poisson counts $`k(i)` of rate $`r`, for $`i` in a finite type
+$`\iota` (the usual choice is {forward_lean}`ι = Fin n`). Then the posterior law of the rate, in the
+sense of Mathlib's posterior kernel $`\kappa^{\dagger}\pi`, is the Gamma law of shape
+$`\alpha + \sum_{i} k(i)` and rate $`\beta + \operatorname{card} \iota`, at every count vector $`k`.
+The count space is countable and every count vector has positive marginal mass, so the identity
+holds pointwise rather than almost everywhere.
 
 The proof evaluates the posterior at an atom of the observation as the prior weighted by the
 likelihood of that observation, normalized by its marginal mass
-(`ProbabilityTheory.posterior_apply_of_ne_zero`), and computes the weighted prior with
-`TauCeti.Probability.withDensity_pi_poissonMeasure_singleton_gammaMeasure`.
+({name}`ProbabilityTheory.posterior_apply_of_ne_zero`), and computes the weighted prior with
+{name}`TauCeti.Probability.withDensity_pi_poissonMeasure_singleton_gammaMeasure`.
 
 Combined with the Gamma mixture of Poisson laws,
-`TauCeti.Probability.bind_gammaMeasure_poissonMeasure_mul_toNNReal`, the update identifies the
+{name}`TauCeti.Probability.bind_gammaMeasure_poissonMeasure_mul_toNNReal`, the update identifies the
 posterior predictive law of a further count as negative binomial.
 
 ## Main results
 
-* `TauCeti.posterior_poisson_gammaMeasure`: the posterior of a Gamma prior after independent
-  Poisson counts `k` is `gammaMeasure (α + ∑ i, k i) (β + card ι)`.
-* `TauCeti.bind_posterior_poisson_gammaMeasure`: the posterior predictive law of a further
-  count is negative binomial with shape `α + ∑ i, k i` and success probability
-  `(β + card ι) / (β + card ι + 1)`.
+* {forward}`TauCeti.posterior_poisson_gammaMeasure`: the posterior of a Gamma prior after
+  independent Poisson counts $`k` is
+  $`\operatorname{gammaMeasure}(\alpha + \sum_{i} k(i), \beta + \operatorname{card} \iota)`.
+* {forward}`TauCeti.bind_posterior_poisson_gammaMeasure`: the posterior predictive law of a further
+  count is negative binomial with shape $`\alpha + \sum_{i} k(i)` and success probability
+  $`(\beta + \operatorname{card} \iota) / (\beta + \operatorname{card} \iota + 1)`.
 
 ## References
 
@@ -53,10 +58,11 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] {α β : ℝ} {π : Measure ℝ} [IsFiniteMeasure π]
   {κ : Kernel ℝ (ι → ℕ)} [IsFiniteKernel κ]
 
-/-- **The Gamma–Poisson conjugate update.** Under the Gamma prior of shape `α` and rate `β`, and
-independent Poisson counts of the common rate indexed by `ι`, the posterior after the counts `k`
-is the Gamma law of shape `α + ∑ i, k i` and rate `β + card ι`. It holds at every `k`, since
-every count vector has positive marginal mass. -/
+/-- *The Gamma–Poisson conjugate update.* Under the Gamma prior of shape {lean}`α` and rate
+{lean}`β`, and independent Poisson counts of the common rate indexed by {lean}`ι`, the posterior
+after the counts {lean}`k` is the Gamma law of shape {lean}`α + ∑ i, k i` and rate
+$`\beta + \operatorname{card} \iota`. It holds at every {lean}`k`, since every count vector has
+positive marginal mass. -/
 theorem posterior_poisson_gammaMeasure (hα : 0 < α) (hβ : 0 < β) (hπ : π = gammaMeasure α β)
     (hκ : ∀ r, κ r = Measure.pi fun _ : ι ↦ poissonMeasure r.toNNReal) (k : ι → ℕ) :
     (κ†π) k = gammaMeasure (α + ∑ i, (k i : ℝ)) (β + Fintype.card ι) := by
@@ -85,10 +91,10 @@ theorem posterior_poisson_gammaMeasure (hα : 0 < α) (hβ : 0 < β) (hπ : π =
     smul_smul, ENNReal.inv_mul_cancel (ENNReal.ofReal_pos.2 hc).ne' ENNReal.ofReal_ne_top,
     one_smul]
 
-/-- **The Gamma–Poisson posterior predictive law.** Under the Gamma prior of shape `α` and rate
-`β`, after independent Poisson counts `k` indexed by `ι`, a further Poisson count drawn at a rate
-from the posterior is negative binomial with shape `α + ∑ i, k i` and success probability
-`(β + card ι) / (β + card ι + 1)`. -/
+/-- *The Gamma–Poisson posterior predictive law.* Under the Gamma prior of shape {lean}`α` and rate
+{lean}`β`, after independent Poisson counts {lean}`k` indexed by {lean}`ι`, a further Poisson count
+drawn at a rate from the posterior is negative binomial with shape {lean}`α + ∑ i, k i` and success
+probability $`(\beta + \operatorname{card} \iota) / (\beta + \operatorname{card} \iota + 1)`. -/
 theorem bind_posterior_poisson_gammaMeasure (hα : 0 < α) (hβ : 0 < β)
     (hπ : π = gammaMeasure α β)
     (hκ : ∀ r, κ r = Measure.pi fun _ : ι ↦ poissonMeasure r.toNNReal) (k : ι → ℕ) :

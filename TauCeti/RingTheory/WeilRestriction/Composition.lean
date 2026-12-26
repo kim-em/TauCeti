@@ -7,23 +7,29 @@ module
 
 public import Mathlib.Algebra.Module.Projective
 public import TauCeti.RingTheory.WeilRestriction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of Weil restrictions
 
-For a tower `A → B → C` of finite projective algebras, restricting an arbitrary
-`C`-algebra first to `B` and then to `A` gives the same algebra as restricting directly
-to `A`. The comparison is fixed by its effect on points: apply the two point adjunctions
-and cancel `C ⊗[B] (B ⊗[A] T)` to `C ⊗[A] T`. It is natural in the algebra being restricted.
+For a tower $`A \to B \to C` of finite projective algebras, restricting an arbitrary $`C`-algebra
+first to $`B` and then to $`A` gives the same algebra as restricting directly to $`A`. The
+comparison is fixed by its effect on points: apply the two point adjunctions and cancel
+$`C \otimes_{B} (B \otimes_{A} T)` to $`C \otimes_{A} T`. It is natural in the algebra being
+restricted.
 
-The construction uses `WeilRestriction.homEquiv` and its naturality, together with Mathlib
-tensor-product cancellation. Finiteness and projectivity of `C` over `A` follow by
-transitivity; the comparison allows these instances to be supplied explicitly when needed.
+The construction uses
+{name (full := TauCeti.Algebra.WeilRestriction.homEquiv)}`WeilRestriction.homEquiv` and its
+naturality, together with Mathlib tensor-product cancellation. Finiteness and projectivity of $`C`
+over $`A` follow by transitivity; the comparison allows these instances to be supplied explicitly
+when needed.
 
 ## References
 
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local II*, §1.5.3–1.5.4, p. 27.
-* J. S. Milne, *Algebraic Groups*, version 2.00 (2015), §2, 2.40–2.41, p. 51.
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local II_, §1.5.3–1.5.4, p. 27.
+* J. S. Milne, _Algebraic Groups_, version 2.00 (2015), §2, 2.40–2.41, p. 51.
 -/
 
 public noncomputable section
@@ -59,7 +65,7 @@ private theorem compHomEquiv_comp (g : WeilRestriction A B (WeilRestriction B C 
 variable (A B C D)
 
 /-- Restriction of scalars along a tower of finite projective algebras is the composite
-of the two restrictions. Its effect on points is `homEquiv_compAlgEquiv`. The default
+of the two restrictions. Its effect on points is {forward}`homEquiv_compAlgEquiv`. The default
 instances on the direct extension are obtained by transitivity. -/
 def compAlgEquiv
     (hfin : Module.Finite A C := Module.Finite.trans B C)

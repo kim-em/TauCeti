@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Order.Hom.Lex
 public import Mathlib.SetTheory.Ordinal.Principal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility by additively principal ordinals
 
-An ordinal `a` is additively principal when it is closed under addition, as are the powers
-`ω ^ c`. Divisibility of ordinals is left divisibility, `a ∣ b` meaning `b = a * θ` for some `θ`.
-If `a` is additively principal and divides `b + c`, then it divides `c`: every final segment of a
-multiple of `a` is again a multiple of `a`. For instance, a final segment of a well-order of type
-`ω ^ c * δ` has order type a multiple of `ω ^ c`, as the order type of a well-order is the type of
-the initial segment `Set.Iic x` plus the type of the final segment `Set.Ioi x`.
+An ordinal $`a` is additively principal when it is closed under addition, as are the powers
+$`\omega^c`. Divisibility of ordinals is left divisibility, $`a \mid b` meaning
+$`b = a \cdot \theta` for some $`\theta`. If $`a` is additively principal and divides $`b + c`, then
+it divides $`c`: every final segment of a multiple of $`a` is again a multiple of $`a`. For
+instance, a final segment of a well-order of type $`\omega^c \cdot \delta` has order type a multiple
+of $`\omega^c`, as the order type of a well-order is the type of the initial segment {name}`Set.Iic`
+$`x` plus the type of the final segment {name}`Set.Ioi` $`x`.
 
 ## Main results
 
-* `Ordinal.IsPrincipal.dvd_of_dvd_add`: an additively principal ordinal dividing `b + c` divides
-  `c`.
-* `Ordinal.type_lt_Iic_add_type_lt_Ioi`: the order type of a well-order is the type of
-  `Set.Iic x` plus the type of `Set.Ioi x`.
-* `Ordinal.IsPrincipal.dvd_type_lt_Ioi`: an additively principal ordinal dividing the order type
-  of a well-order divides the type of each final segment `Set.Ioi x`.
+* {forward}`Ordinal.IsPrincipal.dvd_of_dvd_add`: an additively principal ordinal dividing $`b + c`
+  divides $`c`.
+* {forward}`Ordinal.type_lt_Iic_add_type_lt_Ioi`: the order type of a well-order is the type of
+  {name}`Set.Iic` $`x` plus the type of {name}`Set.Ioi` $`x`.
+* {forward}`Ordinal.IsPrincipal.dvd_type_lt_Ioi`: an additively principal ordinal dividing the order
+  type of a well-order divides the type of each final segment {name}`Set.Ioi` $`x`.
 -/
 
 public section
@@ -36,7 +40,7 @@ namespace Ordinal
 
 variable {a b c : Ordinal.{u}}
 
-/-- An additively principal ordinal that divides `b + c` divides `c`. -/
+/-- An additively principal ordinal that divides $`b + c` divides {lean}`c`. -/
 theorem IsPrincipal.dvd_of_dvd_add (ha : IsPrincipal (· + ·) a) (h : a ∣ b + c) : a ∣ c := by
   rcases eq_or_ne a 0 with rfl | ha0
   · rw [zero_dvd_iff, add_eq_zero] at h
@@ -55,14 +59,14 @@ section WellOrder
 
 variable {α : Type u} [LinearOrder α] [WellFoundedLT α]
 
-/-- The order type of a well-order is the type of the initial segment `Set.Iic x` plus the type of
-the final segment `Set.Ioi x`. -/
+/-- The order type of a well-order is the type of the initial segment {lean}`Set.Iic x` plus the
+type of the final segment {lean}`Set.Ioi x`. -/
 theorem type_lt_Iic_add_type_lt_Ioi (x : α) :
     typeLT (Set.Iic x) + typeLT (Set.Ioi x) = typeLT α := by
   rw [← type_lt_sum_lex, (OrderIso.sumLexIicIoi x).ordinalType_congr]
 
 /-- An additively principal ordinal dividing the order type of a well-order divides the type of
-each final segment `Set.Ioi x`. -/
+each final segment {lean}`Set.Ioi x`. -/
 theorem IsPrincipal.dvd_type_lt_Ioi (ha : IsPrincipal (· + ·) a) (h : a ∣ typeLT α) (x : α) :
     a ∣ typeLT (Set.Ioi x) :=
   ha.dvd_of_dvd_add (b := typeLT (Set.Iic x)) (by rwa [type_lt_Iic_add_type_lt_Ioi])

@@ -7,47 +7,52 @@ module
 
 public import Mathlib.SetTheory.Ordinal.FixedPoint
 public import TauCeti.SetTheory.Cardinal.Beth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutoff cardinals
 
 Sites of perfectoid spaces, such as the pro-étale and v-sites underlying diamonds, are not small.
-They are made small by bounding the size of the spaces involved by a cardinal `κ`, and this bound
-must survive the constructions performed on the site: power sets, countable unions, and limits of
-fewer than `κ` stages of uniformly bounded size. Scholze isolates the cardinals for which this
-works ([ECD] Lemma 4.1): a *cutoff cardinal* is an uncountable strong limit cardinal `κ` of
-uncountable cofinality such that for every `c < κ` there is a strong limit cardinal `μ < κ` of
-cofinality larger than `c`. The last clause supplies, between any cardinal below `κ` and `κ`,
-a strong limit whose cofinality exceeds any prescribed size below `κ`; this bounds limits of
-diagrams with fewer than `κ` arrows.
+They are made small by bounding the size of the spaces involved by a cardinal $`\kappa`, and this
+bound must survive the constructions performed on the site: power sets, countable unions, and limits
+of fewer than $`\kappa` stages of uniformly bounded size. Scholze isolates the cardinals for which
+this works (\[ECD\] Lemma 4.1): a _cutoff cardinal_ is an uncountable strong limit cardinal
+$`\kappa` of uncountable cofinality such that for every $`c < \kappa` there is a strong limit
+cardinal $`\mu < \kappa` of cofinality larger than $`c`. The last clause supplies, between any
+cardinal below $`\kappa` and $`\kappa`, a strong limit whose cofinality exceeds any prescribed size
+below $`\kappa`; this bounds limits of diagrams with fewer than $`\kappa` arrows.
 
 The cutoff cardinals form a cofinal class: above every cardinal there is one
-(`Cardinal.exists_isCutoff_gt`). They exist in ZFC, with no large-cardinal axiom: every fixed
-point `κ = ℶ_κ` of the beth function of uncountable cofinality is a cutoff cardinal
-(`Cardinal.isCutoff_of_beth_ord_eq`), and such fixed points occur above every cardinal.
+({forward}`Cardinal.exists_isCutoff_gt`). They exist in ZFC, with no large-cardinal axiom: every
+fixed point $`\kappa = \beth_\kappa` of the beth function of uncountable cofinality is a cutoff
+cardinal ({forward}`Cardinal.isCutoff_of_beth_ord_eq`), and such fixed points occur above every
+cardinal.
 
 ## Main definitions
 
-* `Cardinal.IsCutoff κ`: `κ` is a cutoff cardinal.
+* {forward_lean}`Cardinal.IsCutoff κ`: $`\kappa` is a cutoff cardinal.
 
 ## Main results
 
-* `Cardinal.IsStrongPrelimit.prod_lt_of_le`: a product of fewer than `κ` factors uniformly
-  bounded by a cardinal below `κ` is below the strong prelimit cardinal `κ`.
-* `Cardinal.IsCutoff.aleph0_lt`: a cutoff cardinal is uncountable.
-* `Cardinal.IsCutoff.iSup_lt_of_countable`: the supremum of countably many cardinals below a cutoff
-  cardinal is below it.
-* `Cardinal.IsCutoff.exists_isStrongLimit_mem_Ico`: between any `a < κ` and a cutoff cardinal `κ`
-  there is a strong limit cardinal whose cofinality exceeds any given `c < κ`.
-* `Cardinal.isCutoff_of_beth_ord_eq`: a beth fixed point of uncountable cofinality is a cutoff
-  cardinal.
-* `Cardinal.exists_isCutoff_gt`: above every cardinal there is a cutoff cardinal.
-* `Cardinal.not_isCutoff_aleph0`, `Cardinal.not_isCutoff_beth_omega0`: `ℵ₀` and `ℶ_ω` are strong
-  limit cardinals that are not cutoff cardinals.
+* {forward}`Cardinal.IsStrongPrelimit.prod_lt_of_le`: a product of fewer than $`\kappa` factors
+  uniformly bounded by a cardinal below $`\kappa` is below the strong prelimit cardinal $`\kappa`.
+* {forward}`Cardinal.IsCutoff.aleph0_lt`: a cutoff cardinal is uncountable.
+* {forward}`Cardinal.IsCutoff.iSup_lt_of_countable`: the supremum of countably many cardinals below
+  a cutoff cardinal is below it.
+* {forward}`Cardinal.IsCutoff.exists_isStrongLimit_mem_Ico`: between any $`a < \kappa` and a cutoff
+  cardinal $`\kappa` there is a strong limit cardinal whose cofinality exceeds any given
+  $`c < \kappa`.
+* {forward}`Cardinal.isCutoff_of_beth_ord_eq`: a beth fixed point of uncountable cofinality is a
+  cutoff cardinal.
+* {forward}`Cardinal.exists_isCutoff_gt`: above every cardinal there is a cutoff cardinal.
+* {forward}`Cardinal.not_isCutoff_aleph0`, {forward}`Cardinal.not_isCutoff_beth_omega0`:
+  {forward_lean}`ℵ₀` and $`\beth_\omega` are strong limit cardinals that are not cutoff cardinals.
 
 ## References
 
-* [ECD] P. Scholze, *Étale cohomology of diamonds*, arXiv:1709.07343, §4, Lemma 4.1 and the
+* \[ECD\] P. Scholze, _Étale cohomology of diamonds_, arXiv:1709.07343, §4, Lemma 4.1 and the
   discussion following it.
 -/
 
@@ -59,9 +64,9 @@ open Ordinal Order
 
 namespace Cardinal
 
-/-- A product of fewer than `κ` factors, all bounded by a single cardinal `a < κ`, is below
-the strong prelimit cardinal `κ`. This gives the product bound used for cutoff cardinals in
-[ECD] §4, in the discussion following Lemma 4.1. -/
+/-- A product of fewer than {lean}`κ` factors, all bounded by a single cardinal $`a < \kappa`, is
+below the strong prelimit cardinal {lean}`κ`. This gives the product bound used for cutoff cardinals
+in \[ECD\] §4, in the discussion following Lemma 4.1. -/
 theorem IsStrongPrelimit.prod_lt_of_le {κ a : Cardinal.{u}} (hκ : IsStrongPrelimit κ)
     {ι : Type u} {f : ι → Cardinal.{u}} (hι : Cardinal.mk ι < κ) (ha : a < κ)
     (hf : ∀ i, f i ≤ a) : prod f < κ := by
@@ -75,13 +80,15 @@ theorem IsStrongPrelimit.prod_lt_of_le {κ a : Cardinal.{u}} (hκ : IsStrongPrel
     _ = 2 ^ (a * Cardinal.mk ι) := power_mul.symm
     _ < κ := hκ hmul
 
-/-- A *cutoff cardinal* ([ECD] Lemma 4.1): a strong limit cardinal `κ` of uncountable cofinality
-such that below `κ` there are strong limit cardinals of arbitrarily large cofinality: for every
-`c < κ` there is a strong limit cardinal `μ < κ` whose cofinality exceeds `c`.
+/-- A _cutoff cardinal_ (\[ECD\] Lemma 4.1): a strong limit cardinal {lean}`κ` of uncountable
+cofinality such that below {lean}`κ` there are strong limit cardinals of arbitrarily large
+cofinality: for every $`c < \kappa` there is a strong limit cardinal $`\mu < \kappa` whose
+cofinality exceeds $`c`.
 
-Uncountable cofinality says that a countable family of cardinals below `κ` has its supremum below
-`κ` (`Cardinal.IsCutoff.iSup_lt_of_countable`). The uncountability of `κ` itself, which [ECD]
-lists as a separate clause, follows (`Cardinal.IsCutoff.aleph0_lt`). -/
+Uncountable cofinality says that a countable family of cardinals below {lean}`κ` has its supremum
+below {lean}`κ` ({forward}`Cardinal.IsCutoff.iSup_lt_of_countable`). The uncountability of {lean}`κ`
+itself, which \[ECD\] lists as a separate clause, follows ({forward}`Cardinal.IsCutoff.aleph0_lt`).
+-/
 @[mk_iff]
 structure IsCutoff (κ : Cardinal.{u}) : Prop where
   /-- A cutoff cardinal is a strong limit cardinal. -/
@@ -106,8 +113,8 @@ theorem iSup_lt_of_countable (h : IsCutoff κ) {ι : Type*} [Countable ι] {f : 
   rw [← lift_ord, ← lift_cof]
   exact (lift_le_aleph0.2 mk_le_aleph0).trans_lt (aleph0_lt_lift.2 h.aleph0_lt_cof_ord)
 
-/-- Between any cardinal `a < κ` and a cutoff cardinal `κ` there is a strong limit cardinal whose
-cofinality exceeds any given `c < κ`. -/
+/-- Between any cardinal $`a < \kappa` and a cutoff cardinal {lean}`κ` there is a strong limit
+cardinal whose cofinality exceeds any given $`c < \kappa`. -/
 theorem exists_isStrongLimit_mem_Ico (h : IsCutoff κ) {a c : Cardinal.{u}} (ha : a < κ)
     (hc : c < κ) : ∃ μ ∈ Set.Ico a κ, IsStrongLimit μ ∧ c < μ.ord.cof := by
   obtain ⟨μ, hμκ, hμ, hcof⟩ := h.exists_isStrongLimit_lt_cof (max a c) (max_lt ha hc)
@@ -116,27 +123,27 @@ theorem exists_isStrongLimit_mem_Ico (h : IsCutoff κ) {a c : Cardinal.{u}} (ha 
 
 end IsCutoff
 
-/-- `0` is not a cutoff cardinal. -/
+/-- $`0` is not a cutoff cardinal. -/
 @[simp]
 theorem not_isCutoff_zero : ¬ IsCutoff 0 :=
   fun h ↦ h.isStrongLimit.ne_zero rfl
 
-/-- `ℵ₀` is a strong limit cardinal but not a cutoff cardinal, since it is countable. -/
+/-- {lean}`ℵ₀` is a strong limit cardinal but not a cutoff cardinal, since it is countable. -/
 @[simp]
 theorem not_isCutoff_aleph0 : ¬ IsCutoff ℵ₀ :=
   fun h ↦ h.aleph0_lt.false
 
-/-- `ℶ_ω` is an uncountable strong limit cardinal but not a cutoff cardinal, since its cofinality
-is countable. -/
+/-- $`\beth_\omega` is an uncountable strong limit cardinal but not a cutoff cardinal, since its
+cofinality is countable. -/
 theorem not_isCutoff_beth_omega0 : ¬ IsCutoff (ℶ_ ω) := by
   intro h
   have := h.aleph0_lt_cof_ord
   rw [cof_ord_beth isSuccLimit_omega0, cof_omega0] at this
   exact this.false
 
-/-- **Beth fixed points of uncountable cofinality are cutoff cardinals.** If `κ = ℶ_κ`, where `κ`
-indexes the beth function through its initial ordinal, and `κ` has uncountable cofinality, then
-`κ` is a cutoff cardinal. -/
+/-- *Beth fixed points of uncountable cofinality are cutoff cardinals.* If $`\kappa = \beth_\kappa`,
+where {lean}`κ` indexes the beth function through its initial ordinal, and {lean}`κ` has uncountable
+cofinality, then {lean}`κ` is a cutoff cardinal. -/
 theorem isCutoff_of_beth_ord_eq {κ : Cardinal.{u}} (hκ : ℶ_ κ.ord = κ) (hcof : ℵ₀ < κ.ord.cof) :
     IsCutoff κ := by
   have hlim : IsSuccLimit κ.ord := isSuccLimit_ord (hκ ▸ aleph0_le_beth _)
@@ -153,7 +160,7 @@ theorem isCutoff_of_beth_ord_eq {κ : Cardinal.{u}} (hκ : ℶ_ κ.ord = κ) (hc
   · rw [hreg.cof_ord_beth_ord]
     exact (le_max_left c ℵ₀).trans_lt (lt_succ _)
 
-/-- **Cutoff cardinals are cofinal** ([ECD] Lemma 4.1): above every cardinal there is a cutoff
+/-- *Cutoff cardinals are cofinal* (\[ECD\] Lemma 4.1): above every cardinal there is a cutoff
 cardinal. -/
 theorem exists_isCutoff_gt (c : Cardinal.{u}) : ∃ κ, c < κ ∧ IsCutoff κ := by
   -- Take the fixed point of `o ↦ (ℶ_ o).ord` enumerated at the initial ordinal `a` of the

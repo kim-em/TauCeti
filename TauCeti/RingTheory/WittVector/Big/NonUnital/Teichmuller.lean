@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.WittVector.Big.NonUnital.Frobenius
 public import TauCeti.RingTheory.WittVector.Big.NonUnital.Verschiebung
 public import TauCeti.RingTheory.WittVector.Big.Teichmuller
 
+set_option doc.verso true
+
 /-!
 # Teichmüller representatives over nonunital rings
 
@@ -19,8 +21,8 @@ inherit the corresponding formulas for unital rings.
 
 ## References
 
-* F. Wagner, *q-Witt vectors and q-Hodge complexes*, §2.6,
-  <https://arxiv.org/abs/2410.23078v5>.
+* F. Wagner, _q-Witt vectors and q-Hodge complexes_, §2.6,
+  {url}`https://arxiv.org/abs/2410.23078v5`.
 -/
 
 public section
@@ -76,7 +78,7 @@ theorem teichmuller_zero : teichmuller S (0 : R) = 0 := by
   apply toBigWitt_injective
   simp
 
-/-- The ghost at index `n` is the positive power of the coefficient, computed by repeated
+/-- The ghost at index {lean}`n` is the positive power of the coefficient, computed by repeated
 multiplication in the nonunital ring. -/
 @[simp]
 theorem ghostComponent_teichmuller (r : R) (n : S) :

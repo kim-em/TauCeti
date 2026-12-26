@@ -9,24 +9,36 @@ public import TauCeti.RingTheory.WittVector.MapEquiv
 public import TauCeti.RingTheory.WittVector.PadicConstants
 
 import Mathlib.RingTheory.WittVector.Identities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Base-changed Frobenius and functorial maps on `W(k) ⊗[ℤ_[p]] T`
+# Base-changed Frobenius and functorial maps on $`W(k) \otimes_{\mathbb{Z}_p} T`
 
-For a characteristic-`p` ring `k` with `W(k)` carrying its canonical `ℤ_[p]`-algebra structure
-and any `ℤ_[p]`-algebra `T`, this file defines:
+For a characteristic-$`p` ring $`k` with $`W(k)` carrying its canonical $`\mathbb{Z}_p`-algebra
+structure and any $`\mathbb{Z}_p`-algebra $`T`, this file defines:
 
-* `TauCeti.WittVector.frobeniusTensor`: the Frobenius `ℤ_[p]`-algebra endomorphism `φ ⊗ id` on
-  `W(k) ⊗[ℤ_[p]] T`, with iterate lemma `frobeniusTensor_pow_tmul`.
-* `TauCeti.WittVector.mapTensor`: the base-changed map `W(f) ⊗ id` on `W(k) ⊗[ℤ_[p]] T` induced by
-  a ring homomorphism `f : k →+* k'`, with functoriality (`mapTensor_id`, `mapTensor_comp`) and
-  Frobenius-commutation lemmas (`frobeniusTensor_comp_mapTensor`, `frobeniusTensor_mapTensor`).
+* {forward}`TauCeti.WittVector.frobeniusTensor`: the Frobenius $`\mathbb{Z}_p`-algebra endomorphism
+  $`\varphi \otimes id` on $`W(k) \otimes_{\mathbb{Z}_p} T`, with iterate lemma
+  {forward (full := TauCeti.WittVector.frobeniusTensor_pow_tmul)}`frobeniusTensor_pow_tmul`.
+* {forward}`TauCeti.WittVector.mapTensor`: the base-changed map $`W(f) \otimes id` on
+  $`W(k) \otimes_{\mathbb{Z}_p} T` induced by a ring homomorphism $`f \colon k \to k'`, with
+  functoriality ({forward (full := TauCeti.WittVector.mapTensor_id)}`mapTensor_id`,
+  {forward (full := TauCeti.WittVector.mapTensor_comp)}`mapTensor_comp`) and Frobenius-commutation
+  lemmas
+  ({forward (full := TauCeti.WittVector.frobeniusTensor_comp_mapTensor)}`frobeniusTensor_comp_mapTensor`,
+  {forward (full := TauCeti.WittVector.frobeniusTensor_mapTensor)}`frobeniusTensor_mapTensor`).
 
 ## Provenance
 
-Adapted from `src/Lib/PadicHodge/Characters.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from [src/Lib/PadicHodge/Characters.lean][Characters] of grh-lean
+(https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,7 +55,8 @@ variable {p : ℕ} [Fact p.Prime] {k : Type*} [CommRing k] [CharP k p]
 
 local notation "𝕎" => _root_.WittVector p
 
-/-- The Witt Frobenius extended to a `ℤ_[p]`-algebra endomorphism `φ ⊗ id` of `W(k) ⊗[ℤ_[p]] T`. -/
+/-- The Witt Frobenius extended to a $`\mathbb{Z}_p`-algebra endomorphism $`\varphi \otimes id` of
+$`W(k) \otimes_{\mathbb{Z}_p} T`. -/
 def frobeniusTensor (p : ℕ) [Fact p.Prime] (k : Type*) [CommRing k] [CharP k p]
     [Algebra ℤ_[p] (_root_.WittVector p k)] (T : Type*) [CommRing T] [Algebra ℤ_[p] T] :
     _root_.WittVector p k ⊗[ℤ_[p]] T →ₐ[ℤ_[p]] _root_.WittVector p k ⊗[ℤ_[p]] T :=
@@ -69,8 +82,8 @@ theorem frobeniusTensor_pow_tmul [Algebra ℤ_[p] (𝕎 k)]
     fun w' ↦ (frobeniusTensor_tmul T w' t).symm
   exact (hsc.iterate_right r w).symm
 
-/-- The `ℤ_[p]`-algebra map `W(f) ⊗ id` from `W(k) ⊗[ℤ_[p]] T` to `W(k') ⊗[ℤ_[p]] T` induced by
-a ring homomorphism `f : k →+* k'`. -/
+/-- The $`\mathbb{Z}_p`-algebra map $`W(f) \otimes id` from $`W(k) \otimes_{\mathbb{Z}_p} T` to
+$`W(k') \otimes_{\mathbb{Z}_p} T` induced by a ring homomorphism {lean}`f : k →+* k'`. -/
 def mapTensor (p : ℕ) [Fact p.Prime] {k k' : Type*} [CommRing k] [CharP k p] [CommRing k']
     [CharP k' p] [Algebra ℤ_[p] (_root_.WittVector p k)] [Algebra ℤ_[p] (_root_.WittVector p k')]
     (T : Type*) [CommRing T] [Algebra ℤ_[p] T] (f : k →+* k') :
@@ -100,7 +113,7 @@ theorem mapTensor_comp {k' k'' : Type*} [CommRing k'] [CharP k' p] [CommRing k''
   intro w t
   simp [_root_.WittVector.map_comp]
 
-/-- `frobeniusTensor` commutes with `mapTensor`. -/
+/-- {name}`frobeniusTensor` commutes with {name}`mapTensor`. -/
 theorem frobeniusTensor_comp_mapTensor {k' : Type*} [CommRing k'] [CharP k' p]
     [Algebra ℤ_[p] (𝕎 k)] [Algebra ℤ_[p] (𝕎 k')]
     (T : Type*) [CommRing T] [Algebra ℤ_[p] T] (f : k →+* k') :

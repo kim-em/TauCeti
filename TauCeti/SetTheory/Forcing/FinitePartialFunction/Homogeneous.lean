@@ -7,33 +7,37 @@ module
 
 public import TauCeti.SetTheory.Forcing.FinitePartialFunction
 public import TauCeti.SetTheory.Forcing.Homogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homogeneity of finite partial functions
 
 Finite partial functions, ordered by reverse extension, form a weakly homogeneous forcing notion,
-whatever the coordinates and the values. Given conditions `p` and `q`, swap at each coordinate
-decided by both the value of `p` with the value of `q`. This bijection of values acts as an order
-automorphism (`TauCeti.Forcing.FinitePartialFunction.congrRight`), and it moves `p` to a condition
-agreeing with `q`, hence compatible with it. For finite partial functions to `Bool`, Cohen
-forcing, the swaps are flips of the values at the coordinates where `p` and `q` disagree.
+whatever the coordinates and the values. Given conditions $`p` and $`q`, swap at each coordinate
+decided by both the value of $`p` with the value of $`q`. This bijection of values acts as an order
+automorphism ({name}`TauCeti.Forcing.FinitePartialFunction.congrRight`), and it moves $`p` to a
+condition agreeing with $`q`, hence compatible with it. For finite partial functions to
+{name}`Bool`, Cohen forcing, the swaps are flips of the values at the coordinates where $`p` and
+$`q` disagree.
 
 Consequently, in every completion of finite partial functions, a formula of set theory whose
-parameters are canonical names of ground sets has Boolean value `⊥` or `⊤`, by
-`TauCeti.Forcing.IsWeaklyHomogeneous.truth_univ_toBName_eq_bot_or_eq_top`: it is decided by every
-condition. Likewise, for the forcing relation over all poset names, such a formula is forced at
-every condition or its negation is, by
-`TauCeti.Forcing.IsWeaklyHomogeneous.forall_forces_univ_toPName_or_forall_forces_not`; in
+parameters are canonical names of ground sets has Boolean value $`\bot` or $`\top`, by
+{name}`TauCeti.Forcing.IsWeaklyHomogeneous.truth_univ_toBName_eq_bot_or_eq_top`: it is decided by
+every condition. Likewise, for the forcing relation over all poset names, such a formula is forced
+at every condition or its negation is, by
+{name}`TauCeti.Forcing.IsWeaklyHomogeneous.forall_forces_univ_toPName_or_forall_forces_not`; in
 particular the empty condition, the weakest one, decides it.
 
 ## Main results
 
-* `TauCeti.Forcing.FinitePartialFunction.isWeaklyHomogeneous`: finite partial functions are weakly
-  homogeneous.
+* {forward}`TauCeti.Forcing.FinitePartialFunction.isWeaklyHomogeneous`: finite partial functions are
+  weakly homogeneous.
 
 ## References
 
-* Thomas Jech, *Set Theory*, third millennium edition, Springer (2003), Chapter 14 (automorphisms
+* Thomas Jech, _Set Theory_, third millennium edition, Springer (2003), Chapter 14 (automorphisms
   of forcing notions and weak homogeneity).
 -/
 
@@ -43,8 +47,9 @@ namespace TauCeti.Forcing.FinitePartialFunction
 
 variable {ι : Type*} {β : ι → Type*}
 
-/-- **Weak homogeneity.** Finite partial functions are weakly homogeneous: for any conditions `p`
-and `q`, some action of bijections of the values moves `p` to a condition compatible with `q`. -/
+/-- *Weak homogeneity.* Finite partial functions are weakly homogeneous: for any conditions
+{lean}`p` and {lean}`q`, some action of bijections of the values moves {lean}`p` to a condition
+compatible with {lean}`q`. -/
 theorem isWeaklyHomogeneous : IsWeaklyHomogeneous (FinitePartialFunction β) := by
   classical
   refine isWeaklyHomogeneous_iff.2 fun p q => ?_

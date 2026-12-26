@@ -7,11 +7,13 @@ module
 
 public import Mathlib.RingTheory.WittVector.Defs
 
+set_option doc.verso true
+
 /-!
 # Witt vectors over the zero ring
 
-A Witt vector over `R` is a sequence of coordinates in `R`, so the Witt vectors over a ring with
-at most one element have at most one element: `WittVector p R` is the zero ring when `R` is.
+A Witt vector over $`R` is a sequence of coordinates in $`R`, so the Witt vectors over a ring with
+at most one element have at most one element: $`\mathbb{W}(R)` is the zero ring when $`R` is.
 -/
 
 public section
