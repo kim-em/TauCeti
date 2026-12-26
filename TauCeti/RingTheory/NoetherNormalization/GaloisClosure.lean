@@ -16,49 +16,67 @@ import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import TauCeti.RingTheory.IntegralClosure.ExtendAlgHom
 import TauCeti.RingTheory.IntegralClosure.FiniteInvariantSubalgebra
 import TauCeti.RingTheory.Invariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois closure of a Noether normalization of a cone
 
-Let `k` be a field of characteristic zero, `L` a field over `k`, `g : ι → L` a finite tuple and
-`Λ` a Noether normalization of `g` by linear forms (`TauCeti.IsNoetherNormalization`). A *Galois
-closure* of `Λ` (`TauCeti.IsNoetherNormalization.GaloisClosure`) consists of a finite group `G`,
-a finite injective `k`-algebra map `f : MvPolynomial κ k →ₐ[k] B` and tuples `b σ : ι → B`,
-`σ ∈ G`, on the cone of `g` (`TauCeti.LiesOnCone`) that the forms take to the variables,
-`∑ i, Λ j i • b σ i = f (X j)`, such that: whenever two `k`-algebra maps `φ ψ : B →ₐ[k] K` to an
-algebraically closed field satisfy `ψ (f (X j)) = u * φ (f (X j))` for all `j`, there is `τ ∈ G`
-with `ψ (b σ i) = u * φ (b (τ * σ) i)` for all `σ` and `i`.
+Let $`k` be a field of characteristic zero, $`L` a field over $`k`, $`g : \iota \to L` a finite
+tuple and $`\Lambda` a Noether normalization of $`g` by linear forms
+({name}`TauCeti.IsNoetherNormalization`). A *Galois closure* of $`\Lambda`
+({forward}`TauCeti.IsNoetherNormalization.GaloisClosure`) consists of a finite group
+{forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`, a finite injective
+$`k`-algebra map $`f` from the polynomial ring {name}`MvPolynomial` over $`k` in variables indexed
+by $`\kappa` to $`B` and tuples $`b \sigma : \iota \to B`, $`\sigma \in G`, on the cone of $`g`
+({name}`TauCeti.LiesOnCone`) that the forms take to the variables,
+$`\sum_i \Lambda(j, i) \cdot b(\sigma, i) = f(X(j))`, such that: whenever two $`k`-algebra maps
+$`\varphi, \psi` from $`B` to an algebraically closed field $`K` satisfy
+$`\psi(f(X(j))) = u \cdot \varphi(f(X(j)))` for all $`j`, there is $`\tau \in G` with
+$`\psi(b(\sigma, i)) = u \cdot \varphi(b(\tau \cdot \sigma, i))` for all $`\sigma` and $`i`.
 
 Every Noether normalization in characteristic zero has a Galois closure
-(`TauCeti.IsNoetherNormalization.nonempty_galoisClosure`). For `t` transcendental over `L`, the
-values of the forms at `t • g` embed `A = MvPolynomial κ k` in an algebraically closed field `Ω`
-over `L`, and the entries of `t • g` are integral over `A`. One takes for `B` a finite
-`A`-subalgebra of `Ω` containing them with finite automorphism group `G = B ≃ₐ[A] B` and invariant
-ring `A` (`Set.Finite.exists_subalgebra_finite_isInvariant_of_isIntegral`), and for `b σ` the
-conjugates `σ (t • g)`. The shift property comes from lifting `u • φ` along the integral map
-`aeval b` (`AlgHom.exists_algHom_comp_eq_of_isIntegral`) and from the transitivity of `G` on the
-maps out of `B` that agree on `A`
-(`TauCeti.Algebra.IsInvariant.exists_comp_eq_of_comp_algebraMap_eq`).
+({forward}`TauCeti.IsNoetherNormalization.nonempty_galoisClosure`). For $`t` transcendental over
+$`L`, the values of the forms at $`t \cdot g` embed the polynomial ring $`A` over $`k` in
+variables indexed by $`\kappa` in an algebraically closed field $`\Omega` over $`L`, and the
+entries of $`t \cdot g` are integral over $`A`. One takes
+for {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.B)}`B` a finite $`A`-subalgebra
+of $`\Omega` containing them with finite automorphism group $`G` of $`A`-algebra automorphisms of
+$`B` ({name}`AlgEquiv`) and invariant ring $`A`
+({name}`Set.Finite.exists_subalgebra_finite_isInvariant_of_isIntegral`), and for $`b \sigma` the
+conjugates $`\sigma (t \cdot g)`. The shift property comes from lifting $`u \cdot \varphi` along the
+integral map {name}`MvPolynomial.aeval` of $`b` ({name}`AlgHom.exists_algHom_comp_eq_of_isIntegral`)
+and from the transitivity of {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`
+on the maps out of {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.B)}`B` that agree
+on $`A` ({name}`TauCeti.Algebra.IsInvariant.exists_comp_eq_of_comp_algebraMap_eq`).
 
 ## Main definitions
 
-* `TauCeti.IsNoetherNormalization.GaloisClosure k Λ g`: Galois closures of the Noether
-  normalization `Λ` of `g`.
+* {forward}`TauCeti.IsNoetherNormalization.GaloisClosure`: Galois closures of the Noether
+  normalization $`\Lambda` of $`g`.
 
 ## Main results
 
-* `TauCeti.IsNoetherNormalization.nonempty_galoisClosure`: in characteristic zero, every Noether
-  normalization has a Galois closure.
+* {forward}`TauCeti.IsNoetherNormalization.nonempty_galoisClosure`: in characteristic zero, every
+  Noether normalization has a Galois closure.
 
 ## Provenance
 
-Ported from `New.Variety.CutsOutLocus.IsNoetherNormalization.GaloisClosure` and
-`New.Variety.CutsOutLocus.IsNoetherNormalization.nonempty_galoisClosure`, with their helper
-lemmas, in `src/Lib/Cohomology/PointClass/NoetherNormalization.lean` (lines 246 to 443) of
-https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6` (Apache 2.0,
-descended from https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC), restated on
-Tau Ceti's `LiesOnCone` and `IsNoetherNormalization`. The formulation follows the closed Tau Ceti
-PR https://github.com/TauCetiProject/TauCeti/pull/51930.
+Ported from the source's Galois closure structure
+(New.Variety.CutsOutLocus.IsNoetherNormalization.GaloisClosure) and the source's existence theorem
+for Galois closures (New.Variety.CutsOutLocus.IsNoetherNormalization.nonempty\_galoisClosure), with
+their helper lemmas, in
+[src/Lib/Cohomology/PointClass/NoetherNormalization.lean][NoetherNormalization] (lines 246 to 443)
+of https://github.com/leanprover-community/riemann-hypothesis at
+[bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0, descended from
+https://github.com/lsernau/grh-lean, Copyright 2026 Anthropic, PBC), restated on Tau Ceti's
+{forward_lean (ns := TauCeti.IsNoetherNormalization.GaloisClosure)}`LiesOnCone` and
+{forward_lean (ns := TauCeti.IsNoetherNormalization.GaloisClosure)}`IsNoetherNormalization`. The
+formulation follows the closed Tau Ceti PR https://github.com/TauCetiProject/TauCeti/pull/51930.
+
+[NoetherNormalization]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Cohomology/PointClass/NoetherNormalization.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -67,11 +85,13 @@ open MvPolynomial IsScalarTower
 
 namespace TauCeti
 
-/-- Over an invariant finite `MvPolynomial κ k`-algebra `B` with a `G`-equivariant family `b`
-embedded by an injective map `j : B →ₐ[k] Ω` such that `t⁻¹ * j (b σ i)` is integral over `L` for
-transcendental `t : Ω` and `Λ` sends `b 1` to `algebraMap (MvPolynomial κ k) B (X l)`, any two
-maps `φ ψ : B →ₐ[k] K` into an algebraically closed field `K` differing by `u` on the images of
-`X l` in `B` differ on `b` by `u` and a left shift in `G`. -/
+/-- Over an invariant finite {lean}`MvPolynomial κ k`-algebra {lean}`B` with a {lean}`G`-equivariant
+family {lean}`b` embedded by an injective map {lean}`j : B →ₐ[k] Ω` such that
+$`t^{-1} \cdot j(b(\sigma, i))` is integral over {lean}`L` for transcendental $`t : \Omega` and
+{lean}`Λ` sends {lean}`b 1` to {lean}`fun l => algebraMap (MvPolynomial κ k) B (X l)`, any two maps
+$`\varphi` and $`\psi` from $`B` to $`K` into an algebraically closed field {lean}`K` differing by
+{lean}`u` on the images of $`X(l)` in {lean}`B` differ on {lean}`b` by {lean}`u` and a left shift in
+{lean}`G`. -/
 private theorem exists_shift_of_isInvariant {k κ ι G B K L Ω : Type*} [CommRing k] [Fintype ι]
     [Group G] [Finite G] [CommRing B] [Algebra k B] [Algebra (MvPolynomial κ k) B]
     [IsScalarTower k (MvPolynomial κ k) B] [MulSemiringAction G B]
@@ -116,40 +136,54 @@ private theorem exists_shift_of_isInvariant {k κ ι G B K L Ω : Type*} [CommRi
   exact ⟨τ, fun σ i ↦ (RingHom.congr_fun hτ (b σ i)).symm.trans
     (by simpa [hb_smul] using hχb (τ * σ) i)⟩
 
-/-- A *Galois closure* of a Noether normalization `Λ` of a finite tuple `g` over `k`: a finite
-group `G`, a finite injective `k`-algebra map `f : MvPolynomial κ k →ₐ[k] B`, and a `G`-indexed
-family of tuples `b : G → ι → B` lying on the cone of `g` whose images under `Λ` are `f ∘ X`, with
-the Galois shift property that any two `k`-algebra maps `B →ₐ[k] K` into an algebraically closed
-field `K : Type w` differing by a scalar `u` on `f (X j)` differ on `b` by `u` and a left shift in
-`G`. -/
+/-- A _Galois closure_ of a Noether normalization {lean}`Λ` of a finite tuple {lean}`g` over
+{lean}`k`: a finite group {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`, a
+finite injective {lean}`k`-algebra map $`f` from the polynomial ring {name}`MvPolynomial` over $`k`
+in variables indexed by $`\kappa` to $`B`, and a
+{forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`-indexed family of tuples
+$`b : G \to \iota \to B` lying on the cone of {lean}`g` whose images under {lean}`Λ` are
+$`f \circ X`, with the Galois shift property that any two {lean}`k`-algebra maps from $`B` to $`K`
+into an algebraically closed field $`K` in universe $`w` differing by a scalar $`u` on $`f(X(j))`
+differ on {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.b)}`b` by $`u` and a left
+shift in {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`. -/
 structure IsNoetherNormalization.GaloisClosure.{u, w} (k : Type*) {κ ι : Type*} {L : Type u}
     [CommRing k] [Fintype ι] [CommRing L] [Algebra k L] (Λ : κ → ι → k) (g : ι → L) where
-  /-- A finite group indexing the cone tuples (no action on `B` is recorded). -/
+  /-- A finite group indexing the cone tuples (no action on
+  {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.B)}`B` is recorded). -/
   G : Type u
-  /-- The group structure on `G`. -/
+  /-- The group structure on {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`. -/
   [group : Group G]
-  /-- Finiteness of the group `G`. -/
+  /-- Finiteness of the group {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`. -/
   [finiteG : Finite G]
-  /-- The `k`-algebra receiving the finite injective map `f`. -/
+  /-- The {lean}`k`-algebra receiving the finite injective map
+  {forward (full := TauCeti.IsNoetherNormalization.GaloisClosure.f)}`f`. -/
   B : Type u
-  /-- The commutative ring structure on `B`. -/
+  /-- The commutative ring structure on
+  {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.B)}`B`. -/
   [commRingB : CommRing B]
-  /-- The `k`-algebra structure on `B`. -/
+  /-- The {lean}`k`-algebra structure on
+  {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.B)}`B`. -/
   [algebraB : Algebra k B]
   /-- The finite injective structure map from the polynomial ring in the linear forms. -/
   f : MvPolynomial κ k →ₐ[k] B
-  /-- The `G`-indexed family of tuples in `B` lying on the cone of `g`. -/
+  /-- The {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.G)}`G`-indexed family of
+  tuples in {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.B)}`B` lying on the cone of
+  {lean}`g`. -/
   b : G → ι → B
-  /-- Each tuple `b σ` lies on the cone of `g` over `k`. -/
+  /-- Each tuple $`b \sigma` lies on the cone of {lean}`g` over {lean}`k`. -/
   liesOnCone (σ : G) : LiesOnCone k g (b σ)
-  /-- Applying the linear forms `Λ` to any tuple `b σ` recovers `f (X j)`. -/
+  /-- Applying the linear forms {lean}`Λ` to any tuple $`b \sigma` recovers $`f(X(j))`. -/
   eval_forms (σ : G) (j : κ) : ∑ i, Λ j i • b σ i = f (X j)
-  /-- The algebra map `f` is finite. -/
+  /-- The algebra map {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.f)}`f` is finite.
+-/
   finite : f.toRingHom.Finite
-  /-- The algebra map `f` is injective. -/
+  /-- The algebra map {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.f)}`f` is
+  injective. -/
   injective : Function.Injective f
-  /-- Two `k`-algebra maps into an algebraically closed field `K : Type w` that agree up to a
-  scalar `u` on `f (X j)` agree on the tuples `b` up to `u` and a left shift by some `τ : G`. -/
+  /-- Two {lean}`k`-algebra maps into an algebraically closed field $`K` in universe $`w` that agree
+  up to a scalar {lean}`u` on $`f(X(j))` agree on the tuples
+  {name (full := TauCeti.IsNoetherNormalization.GaloisClosure.b)}`b` up to {lean}`u` and a left
+  shift by some $`\tau : G`. -/
   exists_shift {K : Type w} [Field K] [IsAlgClosed K] [Algebra k K] (φ ψ : B →ₐ[k] K) (u : K)
     (h : ∀ j, u * φ (f (X j)) = ψ (f (X j))) :
     ∃ τ : G, ∀ (σ : G) (i : ι), ψ (b σ i) = u * φ (b (τ * σ) i)
@@ -159,8 +193,9 @@ attribute [instance] IsNoetherNormalization.GaloisClosure.group
   IsNoetherNormalization.GaloisClosure.commRingB
   IsNoetherNormalization.GaloisClosure.algebraB
 
-/-- Every Noether normalization `Λ` of a finite tuple `g` over a field `k` of characteristic zero
-admits a Galois closure (`TauCeti.IsNoetherNormalization.GaloisClosure`). -/
+/-- Every Noether normalization {lean}`Λ` of a finite tuple {lean}`g` over a field {lean}`k` of
+characteristic zero admits a Galois closure ({name}`TauCeti.IsNoetherNormalization.GaloisClosure`).
+-/
 theorem IsNoetherNormalization.nonempty_galoisClosure.{u, w} {k κ ι : Type*} {L : Type u}
     [Field k] [CharZero k] [Fintype ι] [Field L] [Algebra k L] {Λ : κ → ι → k} {g : ι → L}
     (hΛ : IsNoetherNormalization.{u} k Λ g) :

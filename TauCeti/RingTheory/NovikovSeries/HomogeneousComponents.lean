@@ -8,31 +8,36 @@ module
 public import TauCeti.RingTheory.NovikovSeries.Grading
 public import TauCeti.RingTheory.NovikovSeries.Topology
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous components of Novikov series
 
-Let `f : H → ι` be a degree function on the exponents of Novikov series. The homogeneous pieces
-`TauCeti.NovikovSeries.gradeBy R N f i` are independent, but the Novikov ring is in general not
-their direct sum: a series whose support meets infinitely many degrees is not a finite sum of
-homogeneous series. This file shows that the completion is nevertheless recovered from the
-homogeneous pieces through the period topology of `TauCeti.RingTheory.NovikovSeries.Topology`.
+Let $`f : H \to \iota` be a degree function on the exponents of Novikov series. The homogeneous
+pieces {name}`TauCeti.NovikovSeries.gradeBy` with arguments $`R`, $`N`, $`f` and $`i` are
+independent, but the Novikov ring is in general not their direct sum: a series whose support meets
+infinitely many degrees is not a finite sum of homogeneous series. This file shows that the
+completion is nevertheless recovered from the homogeneous pieces through the period topology of
+{module}`TauCeti.RingTheory.NovikovSeries.Topology`.
 
-* Taking the **homogeneous component** of degree `i` (`TauCeti.NovikovSeries.gradeProj`) is
-  continuous (`TauCeti.NovikovSeries.continuous_gradeProj`), and every homogeneous piece is closed
-  (`TauCeti.NovikovSeries.isClosed_gradeBy`).
+* Taking the *homogeneous component* of degree $`i` ({name}`TauCeti.NovikovSeries.gradeProj`) is
+  continuous ({forward}`TauCeti.NovikovSeries.continuous_gradeProj`), and every homogeneous piece is
+  closed ({forward}`TauCeti.NovikovSeries.isClosed_gradeBy`).
 * Every series is the sum, convergent in the period topology, of its homogeneous components
-  (`TauCeti.NovikovSeries.hasSum_gradeProj`), and this is its only decomposition into a convergent
-  sum of homogeneous series (`TauCeti.NovikovSeries.hasSum_iff_eq_gradeProj`). Hence the sum of
-  the homogeneous pieces is dense (`TauCeti.NovikovSeries.dense_iSup_gradeBy`).
+  ({forward}`TauCeti.NovikovSeries.hasSum_gradeProj`), and this is its only decomposition into a
+  convergent sum of homogeneous series ({forward}`TauCeti.NovikovSeries.hasSum_iff_eq_gradeProj`).
+  Hence the sum of the homogeneous pieces is dense
+  ({forward}`TauCeti.NovikovSeries.dense_iSup_gradeBy`).
 * A series is a finite sum of homogeneous series exactly when its support meets finitely many
-  degrees (`TauCeti.NovikovSeries.mem_iSup_gradeBy_iff_finite`). So the sum of the homogeneous
+  degrees ({name}`TauCeti.NovikovSeries.mem_iSup_gradeBy_iff_finite`). So the sum of the homogeneous
   pieces is closed exactly when it is everything, that is, exactly when the Novikov ring is the
   internal direct sum of its homogeneous pieces
-  (`TauCeti.NovikovSeries.isClosed_iSup_gradeBy_iff`,
-  `TauCeti.NovikovSeries.isInternal_gradeBy_iff`). For an additive degree with values in a
+  ({forward}`TauCeti.NovikovSeries.isClosed_iSup_gradeBy_iff`,
+  {name}`TauCeti.NovikovSeries.isInternal_gradeBy_iff`). For an additive degree with values in a
   torsion-free group and nontrivial coefficients, this happens exactly when the period or the
-  degree vanishes (`TauCeti.NovikovSeries.isInternal_gradeBy_iff_eq_zero_or_eq_zero`).
+  degree vanishes ({name}`TauCeti.NovikovSeries.isInternal_gradeBy_iff_eq_zero_or_eq_zero`).
 
 For the Floer Novikov ring, graded by twice the first Chern number, the last statement says that,
 for nontrivial coefficients, the integer direct sum of the homogeneous pieces is the whole ring
@@ -42,9 +47,9 @@ homogeneous components.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 11.1, on the
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 11.1, on the
   Novikov ring and its grading.
 -/
 
@@ -74,7 +79,7 @@ section Proj
 
 variable [DecidableEq ι]
 
-/-- Taking a homogeneous component preserves every subgroup `U_C` of the period filtration. -/
+/-- Taking a homogeneous component preserves every subgroup $`U_C` of the period filtration. -/
 theorem gradeProj_mem_periodFiltration (f : H → ι) (i : ι) {C : ℝ} {a : NovikovSeries R H N}
     (ha : a ∈ periodFiltration R N C) : gradeProj R N f i a ∈ periodFiltration R N C :=
   mem_periodFiltration.2 fun h hh => by
@@ -88,7 +93,7 @@ theorem continuous_gradeProj (f : H → ι) (i : ι) :
     exact (hasBasis_nhds_zero.tendsto_iff hasBasis_nhds_zero).2 fun C _ =>
       ⟨C, trivial, fun _ ha => gradeProj_mem_periodFiltration f i ha⟩
 
-/-- **Every Novikov series is the sum of its homogeneous components**, convergent in the period
+/-- *Every Novikov series is the sum of its homogeneous components*, convergent in the period
 topology: below any period cutoff only finitely many degrees occur in the support. -/
 theorem hasSum_gradeProj (f : H → ι) (a : NovikovSeries R H N) :
     HasSum (fun i => gradeProj R N f i a) a := by
@@ -101,8 +106,8 @@ theorem hasSum_gradeProj (f : H → ι) (a : NovikovSeries R H N) :
   · by_contra hne
     exact hhs (hs (Finset.mem_image_of_mem f ((a.finite_lt C).mem_toFinset.2 ⟨Ne.symm hne, hh⟩)))
 
-/-- **Uniqueness of the homogeneous decomposition.** A family of series of the respective degrees
-sums to `a` exactly when it is the family of homogeneous components of `a`. -/
+/-- *Uniqueness of the homogeneous decomposition.* A family of series of the respective degrees
+sums to {lean}`a` exactly when it is the family of homogeneous components of {lean}`a`. -/
 theorem hasSum_iff_eq_gradeProj {f : H → ι} {b : ι → NovikovSeries R H N}
     (hb : ∀ i, b i ∈ gradeBy R N f i) {a : NovikovSeries R H N} :
     HasSum b a ↔ ∀ i, b i = gradeProj R N f i a := by

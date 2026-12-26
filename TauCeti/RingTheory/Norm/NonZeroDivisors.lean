@@ -8,34 +8,38 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.LinearAlgebra.Matrix.Nonsingular
 public import Mathlib.RingTheory.Norm.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of non-zero-divisors and units in finite free algebras
 
-Let `S` be a commutative `R`-algebra that is free of finite rank as an `R`-module. The norm
-`Algebra.norm R x` is the determinant of multiplication by `x` in a basis. By the theorem of
-McCoy, as proved in Mathlib (`Matrix.isLeftRegular_iff_nonsingular`,
-`Matrix.nonsingular_iff_det_mem_nonZeroDivisors`), a square matrix over a commutative ring is
-injective exactly when its determinant is a non-zero-divisor. Hence `x` is a non-zero-divisor of
-`S` exactly when its norm is a non-zero-divisor of `R` (`Algebra.norm_mem_nonZeroDivisors_iff`),
-with no domain hypothesis on `R` or `S`.
+Let $`S` be a commutative $`R`-algebra that is free of finite rank as an $`R`-module. The norm
+{name}`Algebra.norm` of $`x` over $`R` is the determinant of multiplication by $`x` in a basis. By
+the theorem of McCoy, as proved in Mathlib ({name}`Matrix.isLeftRegular_iff_nonsingular`,
+{name}`Matrix.nonsingular_iff_det_mem_nonZeroDivisors`), a square matrix over a commutative ring is
+injective exactly when its determinant is a non-zero-divisor. Hence $`x` is a non-zero-divisor of
+$`S` exactly when its norm is a non-zero-divisor of $`R`
+({forward}`Algebra.norm_mem_nonZeroDivisors_iff`), with no domain hypothesis on $`R` or $`S`.
 
-By the Cayley–Hamilton theorem `x` divides the image of its norm in `S`
-(`Algebra.dvd_algebraMap_norm`). The first two results together say that every non-zero-divisor of
-`S` divides the image of a non-zero-divisor of `R`, which identifies the total ring of fractions
-of `S` with a localization of `S` at non-zero-divisors of `R`
-(`TauCeti.RingTheory.Localization.FiniteFree`).
+By the Cayley–Hamilton theorem $`x` divides the image of its norm in $`S`
+({forward}`Algebra.dvd_algebraMap_norm`). The first two results together say that every
+non-zero-divisor of $`S` divides the image of a non-zero-divisor of $`R`, which identifies the total
+ring of fractions of $`S` with a localization of $`S` at non-zero-divisors of $`R`
+({module -checked}`TauCeti.RingTheory.Localization.FiniteFree`).
 
-The determinant criterion for units (`Algebra.isUnit_norm_iff`) also holds for associative
+The determinant criterion for units ({forward}`Algebra.isUnit_norm_iff`) also holds for associative
 algebras, since left multiplication by an element is invertible exactly when the element is.
 
 ## Main results
 
-* `Algebra.isLeftRegular_leftMulMatrix_iff`: the matrix of left multiplication by `x` in a basis
-  is left regular exactly when `x` is.
-* `Algebra.norm_mem_nonZeroDivisors_iff`: `x` is a non-zero-divisor exactly when its norm is.
-* `Algebra.dvd_algebraMap_norm`: `x` divides the image of its norm.
-* `Algebra.isUnit_norm_iff`: `x` is a unit exactly when its norm is.
+* {forward}`Algebra.isLeftRegular_leftMulMatrix_iff`: the matrix of left multiplication by $`x` in a
+  basis is left regular exactly when $`x` is.
+* {forward}`Algebra.norm_mem_nonZeroDivisors_iff`: $`x` is a non-zero-divisor exactly when its norm
+  is.
+* {forward}`Algebra.dvd_algebraMap_norm`: $`x` divides the image of its norm.
+* {forward}`Algebra.isUnit_norm_iff`: $`x` is a unit exactly when its norm is.
 -/
 
 public section
@@ -48,8 +52,9 @@ section Commutative
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- Left multiplication by `x` is injective exactly when its matrix in a basis is left regular,
-since the coordinates of `x * y` are that matrix applied to the coordinates of `y`. -/
+/-- Left multiplication by {lean}`x` is injective exactly when its matrix in a basis is left
+regular, since the coordinates of $`x \cdot y` are that matrix applied to the coordinates of $`y`.
+-/
 theorem isLeftRegular_leftMulMatrix_iff {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι R S) (x : S) : IsLeftRegular (leftMulMatrix b x) ↔ IsLeftRegular x := by
   have hcomp : (leftMulMatrix b x).mulVec ∘ b.equivFun = b.equivFun ∘ (x * ·) := by

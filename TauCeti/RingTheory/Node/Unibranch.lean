@@ -8,13 +8,16 @@ module
 public import TauCeti.RingTheory.LocalRing.Unibranch
 public import TauCeti.RingTheory.Node.Branches
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split node is not unibranch
 
-Over a domain `R`, the local ring of the split node `xy = 0` at its origin is not unibranch: the
+Over a domain $`R`, the local ring of the split node $`xy = 0` at its origin is not unibranch: the
 two coordinates multiply to zero and neither is nilpotent, so the reduction of the local ring is
-not a domain. Geometrically, the two branches `x = 0` and `y = 0` both pass through
+not a domain. Geometrically, the two branches $`x = 0` and $`y = 0` both pass through
 the origin.
 
 The non-nilpotence is detected on the two branches: the restriction of a coordinate to its own
@@ -23,8 +26,8 @@ origin of each branch.
 
 ## Main results
 
-* `TauCeti.NodeAlgebra.not_isUnibranch_localization_ker_origin`: the local ring of the split node
-  at the origin is not unibranch.
+* {forward}`TauCeti.NodeAlgebra.not_isUnibranch_localization_ker_origin`: the local ring of the
+  split node at the origin is not unibranch.
 
 ## References
 
@@ -59,7 +62,7 @@ theorem not_isNilpotent_algebraMap_coord (i : Fin 2) :
   · have h2 : (branchMap R s).2 = 0 := by simpa [X_ne_zero] using hzero.2
     simp [← hval.2, h2]
 
-/-- The local ring of the split node `xy = 0` over a domain at its origin is not unibranch: its
+/-- The local ring of the split node $`xy = 0` over a domain at its origin is not unibranch: its
 reduction is not a domain, since the two coordinates multiply to zero and neither is nilpotent.
 -/
 theorem not_isUnibranch_localization_ker_origin :

@@ -7,62 +7,67 @@ module
 
 public import TauCeti.LinearAlgebra.Basis.SMul
 public import TauCeti.RingTheory.NovikovModule.NovikovComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrices of Novikov complexes in reference bases and the change of reference lifts
 
-Let the generators be a finite disjoint union `Σ i, P i` of torsors under a group `H` of periods,
-with an equivariant potential, and let `Λ = NovikovSeries R H N` be the Novikov ring. A choice of
-one reference lift `r i` in each orbit is a basis of the completed module over `Λ`
-(`TauCeti.NovikovModule.basis`), and of each homogeneous piece of the Novikov complex of a Laurent
-differential (`TauCeti.NovikovModule.novikovComplexBasis`). This file reads the maps of Laurent
-kernels, the differential of a Novikov complex, its chain maps and its homotopies as matrices of
-Novikov series in these bases, and computes how these matrices change with the reference lifts.
+Let the generators be a finite disjoint union $`\Sigma i, P i` of torsors under a group $`H` of
+periods, with an equivariant potential, and let $`\Lambda` = {name}`TauCeti.NovikovSeries` $`R`,
+$`H`, $`N` be the Novikov ring. A choice of one reference lift $`r(i)` in each orbit is a basis of
+the completed module over $`\Lambda` ({name}`TauCeti.NovikovModule.basis`), and of each homogeneous
+piece of the Novikov complex of a Laurent differential
+({name}`TauCeti.NovikovModule.novikovComplexBasis`). This file reads the maps of Laurent kernels,
+the differential of a Novikov complex, its chain maps and its homotopies as matrices of Novikov
+series in these bases, and computes how these matrices change with the reference lifts.
 
-In the reference bases, the entry of the map of a Laurent kernel `m` in the column of the orbit `i`
-and the row of the orbit `k` is the series `∑ₕ m(r i, h +ᵥ r k) e^h` of the coefficients of the
-output of `m` at the reference generator of `i`
-(`TauCeti.NovikovModule.IsLaurentKernel.toMatrix_novikovMap`).
-The same holds for the differential of a Novikov complex between its terms of degrees `a` and
-`a + 1` (`TauCeti.NovikovModule.toMatrix_novikovComplex_d`), for the components of the chain map
-of a Laurent chain map (`TauCeti.NovikovModule.toMatrix_novikovComplexHom_f`) and for those of the
-homotopy of a Laurent homotopy (`TauCeti.NovikovModule.toMatrix_novikovComplexHomotopy_hom`).
+In the reference bases, the entry of the map of a Laurent kernel $`m` in the column of the orbit
+$`i` and the row of the orbit $`k` is the series $`\sum_h m(r(i), h +_v r(k)) e^h` of the
+coefficients of the output of $`m` at the reference generator of $`i`
+({forward}`TauCeti.NovikovModule.IsLaurentKernel.toMatrix_novikovMap`). The same holds for the
+differential of a Novikov complex between its terms of degrees $`a` and $`a + 1`
+({forward}`TauCeti.NovikovModule.toMatrix_novikovComplex_d`), for the components of the chain map of
+a Laurent chain map ({forward}`TauCeti.NovikovModule.toMatrix_novikovComplexHom_f`) and for those of
+the homotopy of a Laurent homotopy
+({forward}`TauCeti.NovikovModule.toMatrix_novikovComplexHomotopy_hom`).
 
-Moving the reference lifts from `r` to `r'` rescales the basis vector of the orbit `i` by the
-monomial unit `e^(r' i -ᵥ r i)` (`TauCeti.NovikovModule.basis_eq_unitsSMul`,
-`TauCeti.NovikovModule.novikovComplexBasis_eq_unitsSMul`). So it multiplies the matrix of every
-Novikov-linear map on the left and on the right by diagonal matrices of monomials
-(`TauCeti.NovikovModule.toMatrix_basis_basis_eq_diagonal_mul_mul_diagonal`, and
-`TauCeti.NovikovModule.toMatrix_novikovComplexBasis_eq_diagonal_mul_mul_diagonal` between terms of
-Novikov complexes), as the matrix of any linear map does when both bases are rescaled by units
-(`LinearMap.toMatrix_unitsSMul_unitsSMul`). These diagonal monomial maps shift the potential
-filtration by the periods of their exponents
-(`TauCeti.NovikovModule.smul_mem_potentialFiltration_sub`).
+Moving the reference lifts from $`r` to $`r'` rescales the basis vector of the orbit $`i` by the
+monomial unit $`e^{r'(i) -_v r(i)}` ({name}`TauCeti.NovikovModule.basis_eq_unitsSMul`,
+{forward}`TauCeti.NovikovModule.novikovComplexBasis_eq_unitsSMul`). So it multiplies the matrix of
+every Novikov-linear map on the left and on the right by diagonal matrices of monomials
+({forward}`TauCeti.NovikovModule.toMatrix_basis_basis_eq_diagonal_mul_mul_diagonal`, and
+{forward}`TauCeti.NovikovModule.toMatrix_novikovComplexBasis_eq_diagonal_mul_mul_diagonal` between
+terms of Novikov complexes), as the matrix of any linear map does when both bases are rescaled by
+units ({name}`LinearMap.toMatrix_unitsSMul_unitsSMul`). These diagonal monomial maps shift the
+potential filtration by the periods of their exponents
+({name}`TauCeti.NovikovModule.smul_mem_potentialFiltration_sub`).
 
-In capped Floer theory the generators are capped periodic orbits, the reference lifts are
-reference caps, and the entries of the matrices are the generating series of the counts of Floer
-cylinders between reference capped orbits. A change of reference caps by classes `g i` multiplies
-the `(i, k)` entry of the count matrix by `e^(g i - g k)`, which is the cap-change compatibility of
+In capped Floer theory the generators are capped periodic orbits, the reference lifts are reference
+caps, and the entries of the matrices are the generating series of the counts of Floer cylinders
+between reference capped orbits. A change of reference caps by classes $`g(i)` multiplies the
+$`(i, k)` entry of the count matrix by $`e^{g i - g k}`, which is the cap-change compatibility of
 the completed Floer complex.
 
 ## Main results
 
-* `TauCeti.NovikovModule.novikovComplexBasis_eq_unitsSMul`: changing the reference lifts rescales
-  the bases of the terms of a Novikov complex by monomial units.
-* `TauCeti.NovikovModule.toMatrix_basis_basis_eq_diagonal_mul_mul_diagonal`,
-  `TauCeti.NovikovModule.toMatrix_novikovComplexBasis_eq_diagonal_mul_mul_diagonal`: the change of
-  the matrix of a Novikov-linear map, between completed modules or between terms of Novikov
-  complexes, under a change of reference lifts.
-* `TauCeti.NovikovModule.IsLaurentKernel.toMatrix_novikovMap`: the matrix of the map of a Laurent
-  kernel.
-* `TauCeti.NovikovModule.toMatrix_novikovComplex_d`,
-  `TauCeti.NovikovModule.toMatrix_novikovComplexHom_f`,
-  `TauCeti.NovikovModule.toMatrix_novikovComplexHomotopy_hom`: the matrices of the differential,
-  of a chain map and of a homotopy of Novikov complexes in reference bases.
+* {forward}`TauCeti.NovikovModule.novikovComplexBasis_eq_unitsSMul`: changing the reference lifts
+  rescales the bases of the terms of a Novikov complex by monomial units.
+* {forward}`TauCeti.NovikovModule.toMatrix_basis_basis_eq_diagonal_mul_mul_diagonal`,
+  {forward}`TauCeti.NovikovModule.toMatrix_novikovComplexBasis_eq_diagonal_mul_mul_diagonal`: the
+  change of the matrix of a Novikov-linear map, between completed modules or between terms of
+  Novikov complexes, under a change of reference lifts.
+* {forward}`TauCeti.NovikovModule.IsLaurentKernel.toMatrix_novikovMap`: the matrix of the map of a
+  Laurent kernel.
+* {forward}`TauCeti.NovikovModule.toMatrix_novikovComplex_d`,
+  {forward}`TauCeti.NovikovModule.toMatrix_novikovComplexHom_f`,
+  {forward}`TauCeti.NovikovModule.toMatrix_novikovComplexHomotopy_hom`: the matrices of the
+  differential, of a chain map and of a homotopy of Novikov complexes in reference bases.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524.
 -/
 
@@ -88,8 +93,9 @@ variable {R H A ι₁ ι₀ : Type*} [Semiring R] [AddGroup H] {N : H →+ ℝ}
 
 namespace IsLaurentKernel
 
-/-- In the lift coordinates of `r₀`, the image under the map of a Laurent kernel `m` of the basis
-vector of the reference lift `r₁ i` is the output of `m` at the reference generator `r₁ i`. -/
+/-- In the lift coordinates of {lean}`r₀`, the image under the map of a Laurent kernel {lean}`m` of
+the basis vector of the reference lift {lean}`r₁ i` is the output of {lean}`m` at the reference
+generator {lean}`r₁ i`. -/
 theorem coordinates_novikovMap_basis [Finite ι₁] [Finite ι₀] (hm : IsLaurentKernel d₁ d₀ c m)
     (r₁ : ∀ i, P₁ i) (r₀ : ∀ k, P₀ k) (i : ι₁) (k : ι₀) :
     letI := module (R := R) hF₁
@@ -118,11 +124,11 @@ variable {R H A ι₁ ι₀ : Type*} [CommSemiring R] [AddCommGroup H] {N : H �
   [Add A] {d₁ : (Σ i, P₁ i) → A} {d₀ : (Σ k, P₀ k) → A} {c : A}
   {m : (Σ i, P₁ i) → (Σ k, P₀ k) → R}
 
-/-- **Change of reference lifts for matrices.** Moving the reference lifts from `r₁` and `r₀` to
-`r₁'` and `r₀'` multiplies the matrix of a Novikov-linear map on the left by the diagonal matrix
-of the monomials `e^(r₀ k -ᵥ r₀' k)` and on the right by that of the monomials `e^(r₁' i -ᵥ r₁ i)`:
-the entry in the column of `i` and the row of `k` is multiplied by `e^(r₁' i -ᵥ r₁ i)` and by
-`e^(r₀ k -ᵥ r₀' k)`. -/
+/-- *Change of reference lifts for matrices.* Moving the reference lifts from {lean}`r₁` and
+{lean}`r₀` to {lean}`r₁'` and {lean}`r₀'` multiplies the matrix of a Novikov-linear map on the left
+by the diagonal matrix of the monomials $`e^{r_0(k) -_v r_0'(k)}` and on the right by that of the
+monomials $`e^{r_1'(i) -_v r_1(i)}`: the entry in the column of $`i` and the row of $`k` is
+multiplied by $`e^{r_1'(i) -_v r_1(i)}` and by $`e^{r_0(k) -_v r_0'(k)}`. -/
 theorem toMatrix_basis_basis_eq_diagonal_mul_mul_diagonal (r₁ r₁' : ∀ i, P₁ i)
     (r₀ r₀' : ∀ k, P₀ k) :
     letI := module (R := R) hF₁
@@ -141,10 +147,11 @@ theorem toMatrix_basis_basis_eq_diagonal_mul_mul_diagonal (r₁ r₁' : ∀ i, P
     Units.val_one, neg_vsub_eq_vsub_rev]
 
 omit [Fintype ι₀] [DecidableEq ι₀] in
-/-- **The matrix of the map of a Laurent kernel.** In the bases of the reference lifts `r₁` and
-`r₀`, the entry of the map of a Laurent kernel `m` in the column of the orbit `i` and the row of
-the orbit `k` is the Novikov series `∑ₕ m(r₁ i, h +ᵥ r₀ k) e^h` of the coefficients, in the orbit
-`k`, of the output of `m` at the reference generator `r₁ i`. -/
+/-- *The matrix of the map of a Laurent kernel.* In the bases of the reference lifts {lean}`r₁` and
+{lean}`r₀`, the entry of the map of a Laurent kernel {lean}`m` in the column of the orbit {lean}`i`
+and the row of the orbit {lean}`k` is the Novikov series $`\sum_h m(r_1(i), h +_v r_0(k)) e^h` of
+the coefficients, in the orbit {lean}`k`, of the output of {lean}`m` at the reference generator
+{lean}`r₁ i`. -/
 theorem IsLaurentKernel.toMatrix_novikovMap [Finite ι₀] (hm : IsLaurentKernel d₁ d₀ c m)
     (r₁ : ∀ i, P₁ i) (r₀ : ∀ k, P₀ k) (k : ι₀) (i : ι₁) :
     letI := module (R := R) hF₁
@@ -169,9 +176,9 @@ variable {R : Type u} [Ring R] {H A : Type*} [AddGroup H] {N : H →+ ℝ}
   {hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = d ⟨i, p⟩} {δ : (Σ i, P i) → (Σ i, P i) → R}
   {hδ : IsLaurentKernel d d 1 δ} {hδδ : ∀ p q, kernelComp δ δ p q = 0}
 
-/-- **Change of reference lifts in a Novikov complex.** The basis of the term of degree `a` given by
-the reference lifts `r'` is the one given by `r` with the vector of the orbit `i` rescaled by the
-monomial unit `e^(r' i -ᵥ r i)`. -/
+/-- *Change of reference lifts in a Novikov complex.* The basis of the term of degree {lean}`a`
+given by the reference lifts {lean}`r'` is the one given by {lean}`r` with the vector of the orbit
+$`i` rescaled by the monomial unit $`e^{r'(i) -_v r(i)}`. -/
 theorem novikovComplexBasis_eq_unitsSMul (r r' : ∀ i, P i) (a : A) :
     novikovComplexBasis R hF d hd δ hδ hδδ r' a =
       (novikovComplexBasis R hF d hd δ hδ hδδ r a).unitsSMul
@@ -201,11 +208,11 @@ variable {R : Type*} [CommRing R] {H A : Type*} [AddCommGroup H] {N : H →+ ℝ
   {δ₀ : (Σ k, P₀ k) → (Σ k, P₀ k) → R} {hδ₀ : IsLaurentKernel d₀ d₀ 1 δ₀}
   {hδδ₀ : ∀ p q, kernelComp δ₀ δ₀ p q = 0}
 
-/-- **Change of reference lifts for matrices between Novikov complexes.** Moving the reference
-lifts from `r₁` and `r₀` to `r₁'` and `r₀'` multiplies the matrix of a linear map from the term of
-degree `a` of one Novikov complex to the term of degree `b` of another on the left by the diagonal
-matrix of the monomials `e^(r₀ k -ᵥ r₀' k)` and on the right by that of the monomials
-`e^(r₁' i -ᵥ r₁ i)`. -/
+/-- *Change of reference lifts for matrices between Novikov complexes.* Moving the reference lifts
+from {lean}`r₁` and {lean}`r₀` to {lean}`r₁'` and {lean}`r₀'` multiplies the matrix of a linear map
+from the term of degree {lean}`a` of one Novikov complex to the term of degree {lean}`b` of another
+on the left by the diagonal matrix of the monomials $`e^{r_0(k) -_v r_0'(k)}` and on the right by
+that of the monomials $`e^{r_1'(i) -_v r_1(i)}`. -/
 theorem toMatrix_novikovComplexBasis_eq_diagonal_mul_mul_diagonal (r₁ r₁' : ∀ i, P₁ i)
     (r₀ r₀' : ∀ k, P₀ k) (a b : A)
     (f : (novikovComplex R hF₁ d₁ hd₁ δ₁ hδ₁ hδδ₁).X a →ₗ[NovikovSeries R H N]
@@ -236,10 +243,11 @@ variable {R : Type u} [CommRing R] {H A : Type*} [AddCommGroup H] {N : H →+ �
   {hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = d ⟨i, p⟩} {δ : (Σ i, P i) → (Σ i, P i) → R}
   {hδ : IsLaurentKernel d d 1 δ} {hδδ : ∀ p q, kernelComp δ δ p q = 0}
 
-/-- **The matrix of the differential of a Novikov complex.** In the bases of the reference lifts
-`r`, the entry of the differential from degree `a` to degree `a + 1` in the column of the orbit
-`i` and the row of the orbit `k` is the Novikov series of the coefficients, in the orbit `k`, of
-the output of the Laurent differential `δ` at the reference generator `r i`. -/
+/-- *The matrix of the differential of a Novikov complex.* In the bases of the reference lifts
+{lean}`r`, the entry of the differential from degree {lean}`a` to degree $`a + 1` in the column of
+the orbit {lean}`i` and the row of the orbit {lean}`k` is the Novikov series of the coefficients, in
+the orbit {lean}`k`, of the output of the Laurent differential {lean}`δ` at the reference generator
+{lean}`r i`. -/
 theorem toMatrix_novikovComplex_d (r : ∀ i, P i) {a b : A} (h : a + 1 = b)
     (k : {i // orbitDegree d i = b}) (i : {i // orbitDegree d i = a}) :
     LinearMap.toMatrix (novikovComplexBasis R hF d hd δ hδ hδδ r a)
@@ -269,10 +277,11 @@ variable {R : Type u} [CommRing R] {H A : Type*} [AddCommGroup H] {N : H →+ �
   {δ₀ : (Σ k, P₀ k) → (Σ k, P₀ k) → R} {hδ₀ : IsLaurentKernel d₀ d₀ 1 δ₀}
   {hδδ₀ : ∀ p q, kernelComp δ₀ δ₀ p q = 0}
 
-/-- **The matrix of the chain map of a Laurent chain map.** In the bases of the reference lifts
-`r₁` and `r₀`, the entry of the component of degree `a` of the chain map of `Φ` in the column of
-the orbit `i` and the row of the orbit `k` is the Novikov series of the coefficients, in the orbit
-`k`, of the output of `Φ` at the reference generator `r₁ i`. -/
+/-- *The matrix of the chain map of a Laurent chain map.* In the bases of the reference lifts
+{lean}`r₁` and {lean}`r₀`, the entry of the component of degree {lean}`a` of the chain map of
+{lean}`Φ` in the column of the orbit {lean}`i` and the row of the orbit {lean}`k` is the Novikov
+series of the coefficients, in the orbit {lean}`k`, of the output of {lean}`Φ` at the reference
+generator {lean}`r₁ i`. -/
 theorem toMatrix_novikovComplexHom_f (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R)
     (hΦ : IsLaurentKernel d₁ d₀ 0 Φ) (hΦδ : ∀ p q, kernelComp δ₁ Φ p q = kernelComp Φ δ₀ p q)
     (r₁ : ∀ i, P₁ i) (r₀ : ∀ k, P₀ k) (a : A) (k : {k // orbitDegree d₀ k = a})
@@ -286,11 +295,11 @@ theorem toMatrix_novikovComplexHom_f (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) →
     coe_novikovComplexXEquiv_novikovComplexBasis]
   exact hΦ.coordinates_novikovMap_basis hF₁ hF₀ r₁ r₀ i k
 
-/-- **The matrix of the homotopy of a Laurent homotopy.** In the bases of the reference lifts
-`r₁`, the entry of the component from degree `a` to degree `a - 1` of the homotopy given by a
-Laurent homotopy `K` in the column of the orbit `i` and the row of the orbit `k` is the Novikov
-series of the coefficients, in the orbit `k`, of the output of `K` at the reference generator
-`r₁ i`. -/
+/-- *The matrix of the homotopy of a Laurent homotopy.* In the bases of the reference lifts
+{lean}`r₁`, the entry of the component from degree {lean}`a` to degree $`a - 1` of the homotopy
+given by a Laurent homotopy {lean}`K` in the column of the orbit {lean}`i` and the row of the orbit
+{lean}`k` is the Novikov series of the coefficients, in the orbit {lean}`k`, of the output of
+{lean}`K` at the reference generator {lean}`r₁ i`. -/
 theorem toMatrix_novikovComplexHomotopy_hom [DecidableEq (Σ i, P₁ i)]
     (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R) (Ψ : (Σ k, P₀ k) → (Σ i, P₁ i) → R)
     (K : (Σ i, P₁ i) → (Σ i, P₁ i) → R) (hΦ : IsLaurentKernel d₁ d₀ 0 Φ)

@@ -11,10 +11,12 @@ public import TauCeti.Analysis.Normed.Group.Quotient
 public import TauCeti.Topology.MetricSpace.Algebra
 import TauCeti.Analysis.Normed.Group.OpenMapping
 
+set_option doc.verso true
+
 /-!
 # Quotients of module-valued restricted series
 
-For a closed coefficient submodule `N ≤ E`, the native quotient map `E → E ⧸ N` has bounded
+For a closed coefficient submodule $`N \le E`, the native quotient map $`E \to E / N` has bounded
 lifts. Restricted families therefore preserve its short exact sequence, and Gauss families
 carry the quotient topology. Neither completeness nor finitely many variables is required.
 These results supply exact quotient sequences before choosing finite module presentations;

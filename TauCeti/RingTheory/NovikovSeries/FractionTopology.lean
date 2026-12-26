@@ -9,11 +9,13 @@ public import Mathlib.Topology.Algebra.Valued.WithVal
 public import Mathlib.Topology.UniformSpace.CompleteSeparated
 public import TauCeti.RingTheory.NovikovSeries.Valuation
 
+set_option doc.verso true
+
 /-!
 # The period topology on fraction fields of Novikov rings
 
 Equip a fraction field of a domain Novikov ring with the extended period valuation,
-using Mathlib's `WithVal` carrier. The group-ring domain hypothesis allows tied leading
+using Mathlib's {name}`WithVal` carrier. The group-ring domain hypothesis allows tied leading
 coefficients and does not require an injective or discrete period map.
 
 The coefficient-preserving inclusion of Novikov series is a uniform embedding for
@@ -27,7 +29,7 @@ inversion away from zero on the fraction field use the native valued-field API.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*,
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_,
   Forum Math. 14 (2002), Definition 2.6 and Lemma 2.8.
 -/
 

@@ -12,6 +12,9 @@ public import TauCeti.RingTheory.MvPowerSeries.Ideal.Basic
 import Mathlib.RingTheory.MvPowerSeries.Trunc
 import TauCeti.RingTheory.Derivation.FormallyEtale
 import TauCeti.RingTheory.Derivation.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations of multivariate formal power series
@@ -23,14 +26,16 @@ a linear equivalence, whose inverse is the linear combination of the formal part
 
 ## Main declarations
 
-* `MvPowerSeries.derivation_ext_of_C_X`: uniqueness from the coefficients and variables.
-* `MvPowerSeries.derivationEquivPi`: the linear equivalence given by evaluation on variables.
-* `MvPowerSeries.derivationBasis`: the basis of partial derivatives.
+* {forward}`MvPowerSeries.derivation_ext_of_C_X`: uniqueness from the coefficients and variables.
+* {forward}`MvPowerSeries.derivationEquivPi`: the linear equivalence given by evaluation on
+  variables.
+* {forward}`MvPowerSeries.derivationBasis`: the basis of partial derivatives.
 
 ## References
 
-* J. Kollár, *Lectures on Resolution of Singularities*, 3.74(5) and 3.94.
-* [Axiom Math, MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/PowerSeries/Derivations.lean#L210-L252)
+* J. Kollár, _Lectures on Resolution of Singularities_, 3.74(5) and 3.94.
+* [Axiom Math,
+  MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/PowerSeries/Derivations.lean#L210-L252)
   gives the separable-field basis proof. The extensionality argument here uses the native
   variable-ideal powers and truncation.
 -/

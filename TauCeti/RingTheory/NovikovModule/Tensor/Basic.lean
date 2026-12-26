@@ -8,91 +8,104 @@ module
 public import TauCeti.RingTheory.NovikovModule.Grading
 public import Mathlib.Algebra.Ring.NegOnePow
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed tensor products of Novikov modules
 
-Let `F₁ : S₁ → ℝ` and `F₂ : S₂ → ℝ` be potentials. The *completed tensor product* of the
-completed combinations `NovikovModule R F₁` and `NovikovModule R F₂` is the module of completed
-combinations of pairs of generators, `NovikovModule R (fun q : S₁ × S₂ => F₁ q.1 + F₂ q.2)`, for
-the sum of the two potentials. The tensor product of `a` and `b` is the combination
-`(p₁, p₂) ↦ a(p₁) b(p₂)` (`NovikovModule.tensor`). It is finite above every threshold of the
-summed potential because the potentials are bounded above on the supports of `a` and `b`.
+Let $`F_1 : S_1 \to \mathbb{R}` and $`F_2 : S_2 \to \mathbb{R}` be potentials. The _completed tensor
+product_ of the completed combinations $`\operatorname{NovikovModule}(R, F_1)` and
+$`\operatorname{NovikovModule}(R, F_2)` is the module of completed combinations of pairs of
+generators, $`\operatorname{NovikovModule}(R, (q_1, q_2) \mapsto F_1(q_1) + F_2(q_2))`, for the sum
+of the two potentials. The tensor product of $`a` and $`b` is the combination
+$`(p_1, p_2) \mapsto a(p_1) b(p_2)`
+({forward (full := TauCeti.NovikovModule.tensor)}`NovikovModule.tensor`). It is finite above every
+threshold of the summed potential because the potentials are bounded above on the supports of $`a`
+and $`b`.
 
-This is not the algebraic tensor product: an element of the completed tensor product is in
-general an infinite sum of tensor products. Its universal property concerns supported kernels.
-A product kernel `n : S₁ → S₂ → S₀ → R` with potential bound
-`F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C` is the same datum as a one-input kernel on pairs of generators with
-potential bound `C`. The bilinear product of `n` is the kernel map of that kernel precomposed with
-the tensor product (`NovikovModule.kernelProduct_eq_kernelMap_tensor`), and a kernel map out of
-the completed tensor product is determined by its values on tensor products
-(`NovikovModule.kernelMap_tensor_ext`). Kernel maps act on both factors by the tensor product of
-kernels, `m₁(p₁, q₁) m₂(p₂, q₂)` (`NovikovModule.kernelMap_kernelTensor_tensor`).
+This is not the algebraic tensor product: an element of the completed tensor product is in general
+an infinite sum of tensor products. Its universal property concerns supported kernels. A product
+kernel $`n : S_1 \to S_2 \to S_0 \to R` with potential bound $`F_0 p_0 \le F_1 p_1 + F_2 p_2 + C` is
+the same datum as a one-input kernel on pairs of generators with potential bound $`C`. The bilinear
+product of $`n` is the kernel map of that kernel precomposed with the tensor product
+({forward (full := TauCeti.NovikovModule.kernelProduct_eq_kernelMap_tensor)}`NovikovModule.kernelProduct_eq_kernelMap_tensor`),
+and a kernel map out of the completed tensor product is determined by its values on tensor products
+({forward (full := TauCeti.NovikovModule.kernelMap_tensor_ext)}`NovikovModule.kernelMap_tensor_ext`).
+Kernel maps act on both factors by the tensor product of kernels, $`m_1(p_1, q_1) m_2(p_2, q_2)`
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelTensor_tensor)}`NovikovModule.kernelMap_kernelTensor_tensor`).
 
-For differentials `δ₁`, `δ₂` given by kernels and a degree function `d₁` on the generators of the
-first factor, the tensor differential has the Koszul kernel
-`δ₁ ⊗ 1 + (-1)^(d₁) ⊗ δ₂` (`NovikovModule.tensorDifferential`). On homogeneous combinations it
-obeys the Leibniz rule `D (a ⊗ b) = δ₁ a ⊗ b + (-1)^i a ⊗ δ₂ b`
-(`NovikovModule.kernelMap_tensorDifferential_tensor`), and if `δ₁` raises degree by one and both
-differentials square to zero then so does `D`
-(`NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero`). The sign is
-needed for this: the unsigned differential `δ₁ ⊗ 1 + 1 ⊗ δ₂`, which is the tensor differential of
-the zero degree function, applied twice to `a ⊗ b` gives
-`δ₁ δ₁ a ⊗ b + 2 (δ₁ a ⊗ δ₂ b) + a ⊗ δ₂ δ₂ b`
-(`kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor`, in the namespace
-`TauCeti.NovikovModule`), which is `2 (δ₁ a ⊗ δ₂ b) ≠ 0` when `δ₁ δ₁ a = 0`, `δ₂ δ₂ b = 0`,
-`δ₁ a ≠ 0`, `δ₂ b ≠ 0` and the ground ring has no zero divisors and `2 ≠ 0`
-(`kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor_ne_zero`).
+For differentials $`\delta_1`, $`\delta_2` given by kernels and a degree function $`d_1` on the
+generators of the first factor, the tensor differential has the Koszul kernel
+$`\delta_1 \otimes 1 + (-1)^{d_1} \otimes \delta_2`
+({forward (full := TauCeti.NovikovModule.tensorDifferential)}`NovikovModule.tensorDifferential`). On
+homogeneous combinations it obeys the Leibniz rule
+$`D (a \otimes b) = \delta_1 a \otimes b + (-1)^i a \otimes \delta_2 b`
+({forward (full := TauCeti.NovikovModule.kernelMap_tensorDifferential_tensor)}`NovikovModule.kernelMap_tensorDifferential_tensor`),
+and if $`\delta_1` raises degree by one and both differentials square to zero then so does $`D`
+({forward (full := TauCeti.NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero)}`NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero`).
+The sign is needed for this: the unsigned differential $`\delta_1 \otimes 1 + 1 \otimes \delta_2`,
+which is the tensor differential of the zero degree function, applied twice to $`a \otimes b` gives
+$`\delta_1 \delta_1 a \otimes b + 2 (\delta_1 a \otimes \delta_2 b) + a \otimes \delta_2 \delta_2 b`
+({forward (full := TauCeti.NovikovModule.kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor)}`kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor`,
+in the namespace {name}`TauCeti.NovikovModule`), which is $`2 (\delta_1 a \otimes \delta_2 b) \ne 0`
+when $`\delta_1 \delta_1 a = 0`, $`\delta_2 \delta_2 b = 0`, $`\delta_1 a \ne 0`,
+$`\delta_2 b \ne 0` and the ground ring has no zero divisors and $`2 \ne 0`
+({forward (full := TauCeti.NovikovModule.kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor_ne_zero)}`kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor_ne_zero`).
 
-Since a bilinear product is a kernel map out of the completed tensor product, a chain-level
-identity such as the Leibniz rule `δ₀ (a ⋆ b) = δ₁ a ⋆ b + (-1)^i a ⋆ δ₂ b` of a pair-of-pants
-product, or a chain homotopy `f ∘ g - h = δ₀ ∘ K + K ∘ D` for a degree `-1` map `K` out of the
-tensor product, is an identity between kernel maps on that module, and so follows from the
-corresponding identity between kernels (`NovikovModule.kernelMap_kernelMap`). The universal
-property of the completed tensor product for continuous maps with potential shifts, and its
-continuity, are in `TauCeti.RingTheory.NovikovModule.Tensor.Topology`.
+Since a bilinear product is a kernel map out of the completed tensor product, a chain-level identity
+such as the Leibniz rule $`\delta_0(a \star b) = \delta_1 a \star b + (-1)^i a \star \delta_2 b` of
+a pair-of-pants product, or a chain homotopy $`f \circ g - h = \delta_0 \circ K + K \circ D` for a
+degree $`-1` map $`K` out of the tensor product, is an identity between kernel maps on that module,
+and so follows from the corresponding identity between kernels
+({name (full := TauCeti.NovikovModule.kernelMap_kernelMap)}`NovikovModule.kernelMap_kernelMap`). The
+universal property of the completed tensor product for continuous maps with potential shifts, and
+its continuity, are in {module -checked}`TauCeti.RingTheory.NovikovModule.Tensor.Topology`.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.tensor`: the completed tensor product of two completed combinations.
-* `TauCeti.NovikovModule.kernelTensor`: the tensor product of two kernels.
-* `TauCeti.NovikovModule.tensorDifferential`: the Koszul kernel of the tensor differential.
+* {forward}`TauCeti.NovikovModule.tensor`: the completed tensor product of two completed
+  combinations.
+* {forward}`TauCeti.NovikovModule.kernelTensor`: the tensor product of two kernels.
+* {forward}`TauCeti.NovikovModule.tensorDifferential`: the Koszul kernel of the tensor differential.
 
 ## Main results
 
-* `TauCeti.NovikovModule.kernelProduct_eq_kernelMap_tensor`,
-  `TauCeti.NovikovModule.kernelMap_tensor_ext`: kernel products are the kernel maps out of the
-  completed tensor product, composed with the tensor product.
-* `TauCeti.NovikovModule.kernelMap_tensor_single_ext`: a kernel map out of the completed tensor
-  product is determined by its values on tensor products of point masses.
-* `TauCeti.NovikovModule.kernelMap_kernelTensor_tensor`: kernel maps act factorwise on tensor
-  products.
-* `TauCeti.NovikovModule.kernelComp_tensorDifferential`: composing the tensor differential with a
-  kernel out of the tensor product gives the Koszul sum of the two composites.
-* `TauCeti.NovikovModule.tensor_mem_gradeBy`,
-  `TauCeti.NovikovModule.degree_eq_of_tensorDifferential_ne_zero`: the tensor product adds degrees,
-  and the tensor differential raises the total degree by one.
-* `TauCeti.NovikovModule.kernelMap_tensorDifferential_eq_add`: the map of the tensor differential
-  is the sum of the maps of its two Koszul summands.
-* `TauCeti.NovikovModule.kernelMap_tensorDifferential_tensor`: the Leibniz rule for the tensor
-  differential.
-* `TauCeti.NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_tensor`,
-  `TauCeti.NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero`: on
-  tensor products the cross terms of the twice-applied tensor differential cancel, so it squares
+* {forward}`TauCeti.NovikovModule.kernelProduct_eq_kernelMap_tensor`,
+  {forward}`TauCeti.NovikovModule.kernelMap_tensor_ext`: kernel products are the kernel maps out of
+  the completed tensor product, composed with the tensor product.
+* {forward}`TauCeti.NovikovModule.kernelMap_tensor_single_ext`: a kernel map out of the completed
+  tensor product is determined by its values on tensor products of point masses.
+* {forward}`TauCeti.NovikovModule.kernelMap_kernelTensor_tensor`: kernel maps act factorwise on
+  tensor products.
+* {forward}`TauCeti.NovikovModule.kernelComp_tensorDifferential`: composing the tensor differential
+  with a kernel out of the tensor product gives the Koszul sum of the two composites.
+* {forward}`TauCeti.NovikovModule.tensor_mem_gradeBy`,
+  {forward}`TauCeti.NovikovModule.degree_eq_of_tensorDifferential_ne_zero`: the tensor product adds
+  degrees, and the tensor differential raises the total degree by one.
+* {forward}`TauCeti.NovikovModule.kernelMap_tensorDifferential_eq_add`: the map of the tensor
+  differential is the sum of the maps of its two Koszul summands.
+* {forward}`TauCeti.NovikovModule.kernelMap_tensorDifferential_tensor`: the Leibniz rule for the
+  tensor differential.
+* {forward}`TauCeti.NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_tensor`,
+  {forward}`TauCeti.NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero`:
+  on tensor products the cross terms of the twice-applied tensor differential cancel, so it squares
   to zero.
-* `kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor` and
-  `kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor_ne_zero`, in the
-  namespace `TauCeti.NovikovModule`: without the Koszul sign the cross terms add up, and the tensor
-  differential does not square to zero.
-* `TauCeti.NovikovModule.tensor_eq_zero_iff`: over a ring without zero divisors, a tensor product
-  vanishes exactly when one of its factors does.
+* {forward (full := TauCeti.NovikovModule.kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor)}`kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor`
+  and
+  {forward (full := TauCeti.NovikovModule.kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor_ne_zero)}`kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor_ne_zero`,
+  in the namespace {name}`TauCeti.NovikovModule`: without the Koszul sign the cross terms add up,
+  and the tensor differential does not square to zero.
+* {forward}`TauCeti.NovikovModule.tensor_eq_zero_iff`: over a ring without zero divisors, a tensor
+  product vanishes exactly when one of its factors does.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the pair-of-pants product as a chain map out of the tensor product.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
 -/
 
 public section
@@ -123,8 +136,9 @@ section KernelTensor
 
 variable {G₁ : T₁ → ℝ} {G₂ : T₂ → ℝ} {C₁ C₂ : ℝ} {m₁ : S₁ → T₁ → R} {m₂ : S₂ → T₂ → R}
 
-/-- The tensor product of a kernel `m₁` from `S₁` to `T₁` and a kernel `m₂` from `S₂` to `T₂`:
-the coefficient from `(p₁, p₂)` to `(q₁, q₂)` is `m₁(p₁, q₁) m₂(p₂, q₂)`. -/
+/-- The tensor product of a kernel {lean}`m₁` from {lean}`S₁` to {lean}`T₁` and a kernel {lean}`m₂`
+from {lean}`S₂` to {lean}`T₂`: the coefficient from $`(p_1, p_2)` to $`(q_1, q_2)` is
+$`m_1(p_1, q_1) m_2(p_2, q_2)`. -/
 def kernelTensor (m₁ : S₁ → T₁ → R) (m₂ : S₂ → T₂ → R) (p : S₁ × S₂) (q : T₁ × T₂) : R :=
   m₁ p.1 q.1 * m₂ p.2 q.2
 
@@ -134,7 +148,7 @@ theorem kernelTensor_apply (m₁ : S₁ → T₁ → R) (m₂ : S₂ → T₂ �
     kernelTensor m₁ m₂ p q = m₁ p.1 q.1 * m₂ p.2 q.2 :=
   (rfl)
 
-/-- **Potential bound of a tensor product of kernels.** The constants of the two potential bounds
+/-- *Potential bound of a tensor product of kernels.* The constants of the two potential bounds
 add. -/
 theorem potential_le_of_kernelTensor_ne_zero
     (hm₁ : ∀ p₁ q₁, m₁ p₁ q₁ ≠ 0 → G₁ q₁ ≤ F₁ p₁ + C₁)
@@ -144,8 +158,8 @@ theorem potential_le_of_kernelTensor_ne_zero
   have h₂ := hm₂ _ _ (right_ne_zero_of_mul h)
   linarith
 
-/-- **Completed outputs of a tensor product of kernels.** The output at `(p₁, p₂)` is the tensor
-product of the outputs at `p₁` and at `p₂`. -/
+/-- *Completed outputs of a tensor product of kernels.* The output at $`(p_1, p_2)` is the tensor
+product of the outputs at $`p_1` and at $`p_2`. -/
 theorem kernelTensor_mem (hmfin₁ : ∀ p₁, m₁ p₁ ∈ NovikovModule R G₁)
     (hmfin₂ : ∀ p₂, m₂ p₂ ∈ NovikovModule R G₂) (p : S₁ × S₂) :
     kernelTensor m₁ m₂ p ∈ NovikovModule R fun q : T₁ × T₂ => G₁ q.1 + G₂ q.2 :=
@@ -160,7 +174,7 @@ section CommSemiring
 variable [CommSemiring R] {F₁ : S₁ → ℝ} {F₂ : S₂ → ℝ} {F₀ : S₀ → ℝ}
 
 /-- The completed tensor product of completed combinations: the coefficient of a pair of
-generators `(p₁, p₂)` in the tensor product of `a` and `b` is `a(p₁) b(p₂)`. -/
+generators $`(p_1, p_2)` in the tensor product of $`a` and $`b` is $`a(p_1) b(p_2)`. -/
 def tensor : NovikovModule R F₁ →ₗ[R] NovikovModule R F₂ →ₗ[R]
     NovikovModule R fun q : S₁ × S₂ => F₁ q.1 + F₂ q.2 :=
   LinearMap.mk₂ R (fun a b => ⟨_, mul_mem_prod a b⟩)
@@ -213,10 +227,10 @@ section Universal
 
 variable {C C' : ℝ}
 
-/-- **Kernel products factor through the completed tensor product.** The product of a supported
-product kernel `n` is the kernel map of the same kernel, read as a one-input kernel on pairs of
-generators, applied to the tensor product. The two potential bounds may have different
-constants. -/
+/-- *Kernel products factor through the completed tensor product.* The product of a supported
+product kernel {lean}`n` is the kernel map of the same kernel, read as a one-input kernel on pairs
+of generators, applied to the tensor product. The two potential bounds may have different constants.
+-/
 theorem kernelProduct_eq_kernelMap_tensor {n : S₁ → S₂ → S₀ → R}
     (hn : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C)
     (hfin : ∀ p₁ p₂, n p₁ p₂ ∈ NovikovModule R F₀)
@@ -228,9 +242,9 @@ theorem kernelProduct_eq_kernelMap_tensor {n : S₁ → S₂ → S₀ → R}
   rw [kernelProduct_apply_val, kernelMap_apply_val]
   simp only [tensor_apply_val]
 
-/-- **Kernel maps out of the completed tensor product are determined on tensor products of point
-masses.** Two kernel maps out of the completed tensor product that agree on the tensor products
-`single p₁ 1 ⊗ single p₂ 1` coincide. -/
+/-- *Kernel maps out of the completed tensor product are determined on tensor products of point
+masses.* Two kernel maps out of the completed tensor product that agree on the tensor products
+$`\operatorname{single}(p_1, 1) \otimes \operatorname{single}(p_2, 1)` coincide. -/
 theorem kernelMap_tensor_single_ext [DecidableEq S₁] [DecidableEq S₂] {m m' : S₁ × S₂ → S₀ → R}
     (hm : ∀ (q : S₁ × S₂) p₀, m q p₀ ≠ 0 → F₀ p₀ ≤ F₁ q.1 + F₂ q.2 + C)
     (hmfin : ∀ q, m q ∈ NovikovModule R F₀)
@@ -244,7 +258,7 @@ theorem kernelMap_tensor_single_ext [DecidableEq S₁] [DecidableEq S₂] {m m' 
   have hq := congrArg (fun x => x.val p₀) (h q.1 q.2)
   simpa only [tensor_single, kernelMap_single_apply_val, one_mul] using hq
 
-/-- **Kernel maps out of the completed tensor product are determined on tensor products.** Two
+/-- *Kernel maps out of the completed tensor product are determined on tensor products.* Two
 kernel maps out of the completed tensor product that agree on all tensor products of completed
 combinations coincide. -/
 theorem kernelMap_tensor_ext {m m' : S₁ × S₂ → S₀ → R}
@@ -263,8 +277,8 @@ section KernelTensor
 
 variable {G₁ : T₁ → ℝ} {G₂ : T₂ → ℝ} {C₁ C₂ : ℝ} {m₁ : S₁ → T₁ → R} {m₂ : S₂ → T₂ → R}
 
-/-- **Kernel maps act factorwise on tensor products.** The map of the tensor product of two
-kernels sends the tensor product of `a` and `b` to the tensor product of their images. The
+/-- *Kernel maps act factorwise on tensor products.* The map of the tensor product of two kernels
+sends the tensor product of {lean}`a` and {lean}`b` to the tensor product of their images. The
 potential bound of the tensor product kernel may have any constant. -/
 theorem kernelMap_kernelTensor_tensor
     (hm₁ : ∀ p₁ q₁, m₁ p₁ q₁ ≠ 0 → G₁ q₁ ≤ F₁ p₁ + C₁) (hmfin₁ : ∀ p₁, m₁ p₁ ∈ NovikovModule R G₁)
@@ -291,10 +305,10 @@ section Differential
 
 variable [CommRing R] [DecidableEq S₁] [DecidableEq S₂] {F₁ : S₁ → ℝ} {F₂ : S₂ → ℝ}
 
-/-- The kernel of the tensor differential for differentials with kernels `δ₁` and `δ₂` and the
-degree function `d₁` on the generators of the first factor: the Koszul kernel
-`δ₁ ⊗ 1 + (-1)^(d₁) ⊗ δ₂`, whose second term is `(-1)^(d₁ p₁) δ₂(p₂, q₂)` from `(p₁, p₂)` to
-`(p₁, q₂)`. -/
+/-- The kernel of the tensor differential for differentials with kernels {lean}`δ₁` and {lean}`δ₂`
+and the degree function {lean}`d₁` on the generators of the first factor: the Koszul kernel
+$`\delta_1 \otimes 1 + (-1)^{d_1} \otimes \delta_2`, whose second term is
+$`(-1)^{d_1 p_1} \delta_2(p_2, q_2)` from $`(p_1, p_2)` to $`(p_1, q_2)`. -/
 def tensorDifferential (d₁ : S₁ → ℤ) (δ₁ : S₁ → S₁ → R) (δ₂ : S₂ → S₂ → R) :
     S₁ × S₂ → S₁ × S₂ → R :=
   kernelTensor δ₁ (fun p₂ q₂ => if p₂ = q₂ then 1 else 0) +
@@ -317,8 +331,9 @@ theorem tensorDifferential_apply (d₁ : S₁ → ℤ) (δ₁ : S₁ → S₁ �
 
 variable {d₁ : S₁ → ℤ} {δ₁ : S₁ → S₁ → R} {δ₂ : S₂ → S₂ → R} {C₁ C₂ : ℝ}
 
-/-- **The tensor differential has degree one.** If `δ₁` and `δ₂` raise the degrees `d₁` and `d₂`
-by one, then the tensor differential raises the total degree `d₁ + d₂` by one. -/
+/-- *The tensor differential has degree one.* If {lean}`δ₁` and {lean}`δ₂` raise the degrees
+{lean}`d₁` and {lean}`d₂` by one, then the tensor differential raises the total degree $`d_1 + d_2`
+by one. -/
 theorem degree_eq_of_tensorDifferential_ne_zero {d₂ : S₂ → ℤ}
     (hd₁ : ∀ p q, δ₁ p q ≠ 0 → d₁ q = d₁ p + 1) (hd₂ : ∀ p q, δ₂ p q ≠ 0 → d₂ q = d₂ p + 1)
     {p q : S₁ × S₂} (h : tensorDifferential d₁ δ₁ δ₂ p q ≠ 0) :
@@ -337,10 +352,11 @@ theorem degree_eq_of_tensorDifferential_ne_zero {d₂ : S₂ → ℤ}
     rw [← h₂, hd₁ _ _ (left_ne_zero_of_mul h₁)]
     ring
 
-/-- **Composing with the tensor differential.** If only finitely many intermediate generators
+/-- *Composing with the tensor differential.* If only finitely many intermediate generators
 contribute to each sum on the right, then the composite of the tensor differential with a kernel
-`m` out of `S₁ × S₂` is the Koszul sum
-`∑ δ₁(p₁, q₁) m((q₁, p₂), p₀) + (-1)^(d₁ p₁) ∑ δ₂(p₂, q₂) m((p₁, q₂), p₀)`. -/
+{lean}`m` out of $`S_1 \times S_2` is the Koszul sum
+$`\sum \delta_1(p_1, q_1)\, m((q_1, p_2), p_0) + (-1)^{d_1(p_1)} \sum \delta_2(p_2, q_2)\, m((p_1, q_2), p_0)`.
+-/
 theorem kernelComp_tensorDifferential (m : S₁ × S₂ → S₀ → R) (p₁ : S₁) (p₂ : S₂) (p₀ : S₀)
     (h₁ : (support fun q₁ => δ₁ p₁ q₁ * m (q₁, p₂) p₀).Finite)
     (h₂ : (support fun q₂ => δ₂ p₂ q₂ * m (p₁, q₂) p₀).Finite) :
@@ -387,7 +403,7 @@ private theorem potential_le_of_diagonal_one_ne_zero (p q : S₂)
   potential_le_of_diagonal_ne_zero (s := fun _ => (1 : R)) h
 
 omit [DecidableEq S₂] in
-/-- The potential bound of the sign kernel `(-1)^(d₁)` on the first factor. -/
+/-- The potential bound of the sign kernel $`(-1)^{d_1}` on the first factor. -/
 private theorem potential_le_of_diagonal_sign_ne_zero (p q : S₁)
     (h : (if p = q then ((d₁ p).negOnePow : R) else 0) ≠ 0) : F₁ q ≤ F₁ p + 0 :=
   potential_le_of_diagonal_ne_zero (s := fun p => ((d₁ p).negOnePow : R)) h
@@ -397,7 +413,7 @@ variable (hδ₁ : ∀ p q, δ₁ p q ≠ 0 → F₁ q ≤ F₁ p + C₁) (hδ�
 
 omit [DecidableEq S₁] in
 include hδ₁ in
-/-- The potential bound of the summand `δ₁ ⊗ 1` of the tensor differential. -/
+/-- The potential bound of the summand $`\delta_1 \otimes 1` of the tensor differential. -/
 private theorem potential_le_of_kernelTensor_one_ne_zero {p q : S₁ × S₂}
     (h : kernelTensor δ₁ (fun p₂ q₂ => if p₂ = q₂ then (1 : R) else 0) p q ≠ 0) :
     F₁ q.1 + F₂ q.2 ≤ F₁ p.1 + F₂ p.2 + (C₁ + 0) :=
@@ -405,14 +421,14 @@ private theorem potential_le_of_kernelTensor_one_ne_zero {p q : S₁ × S₂}
 
 omit [DecidableEq S₂] in
 include hδ₂ in
-/-- The potential bound of the summand `(-1)^(d₁) ⊗ δ₂` of the tensor differential. -/
+/-- The potential bound of the summand $`(-1)^{d_1} \otimes \delta_2` of the tensor differential. -/
 private theorem potential_le_of_kernelTensor_sign_ne_zero {p q : S₁ × S₂}
     (h : kernelTensor (fun p₁ q₁ => if p₁ = q₁ then ((d₁ p₁).negOnePow : R) else 0) δ₂ p q ≠ 0) :
     F₁ q.1 + F₂ q.2 ≤ F₁ p.1 + F₂ p.2 + (0 + C₂) :=
   potential_le_of_kernelTensor_ne_zero potential_le_of_diagonal_sign_ne_zero hδ₂ h
 
 include hδ₁ hδ₂ in
-/-- **Potential bound of the tensor differential.** Its constant is the larger of the constants
+/-- *Potential bound of the tensor differential.* Its constant is the larger of the constants
 of the two differentials. -/
 theorem potential_le_of_tensorDifferential_ne_zero {p q : S₁ × S₂}
     (h : tensorDifferential d₁ δ₁ δ₂ p q ≠ 0) :
@@ -424,7 +440,7 @@ theorem potential_le_of_tensorDifferential_ne_zero {p q : S₁ × S₂}
   · linarith [potential_le_of_kernelTensor_one_ne_zero (F₂ := F₂) hδ₁ h₁, le_max_left C₁ C₂]
 
 include hδ₁fin hδ₂fin in
-/-- **Completed outputs of the tensor differential.** -/
+/-- *Completed outputs of the tensor differential.* -/
 theorem tensorDifferential_mem (p : S₁ × S₂) :
     tensorDifferential d₁ δ₁ δ₂ p ∈ NovikovModule R fun q : S₁ × S₂ => F₁ q.1 + F₂ q.2 := by
   rw [tensorDifferential_eq_add]
@@ -435,8 +451,9 @@ variable {C : ℝ}
   (hD : ∀ p q, tensorDifferential d₁ δ₁ δ₂ p q ≠ 0 → F₁ q.1 + F₂ q.2 ≤ F₁ p.1 + F₂ p.2 + C)
   (hDfin : ∀ p, tensorDifferential d₁ δ₁ δ₂ p ∈ NovikovModule R fun q : S₁ × S₂ => F₁ q.1 + F₂ q.2)
 
-/-- **The map of the tensor differential splits.** It is the sum of the maps of its two Koszul
-summands `δ₁ ⊗ 1` and `(-1)^(d₁) ⊗ δ₂`, for any potential bounds of the summands. -/
+/-- *The map of the tensor differential splits.* It is the sum of the maps of its two Koszul
+summands $`\delta_1 \otimes 1` and $`(-1)^{d_1} \otimes \delta_2`, for any potential bounds of the
+summands. -/
 theorem kernelMap_tensorDifferential_eq_add {C' C'' : ℝ}
     (h₁ : ∀ p q, kernelTensor δ₁ (fun p₂ q₂ => if p₂ = q₂ then (1 : R) else 0) p q ≠ 0 →
       F₁ q.1 + F₂ q.2 ≤ F₁ p.1 + F₂ p.2 + C')
@@ -452,8 +469,9 @@ theorem kernelMap_tensorDifferential_eq_add {C' C'' : ℝ}
   exact tensorDifferential_eq_add d₁ δ₁ δ₂
 
 include hδ₁ hδ₂ in
-/-- **The Leibniz rule for the tensor differential.** On the tensor product of a combination `a`
-of degree `i` with any `b`, the tensor differential is `δ₁ a ⊗ b + (-1)^i a ⊗ δ₂ b`. -/
+/-- *The Leibniz rule for the tensor differential.* On the tensor product of a combination {lean}`a`
+of degree {lean}`i` with any {lean}`b`, the tensor differential is
+$`\delta_1 a \otimes b + (-1)^i a \otimes \delta_2 b`. -/
 theorem kernelMap_tensorDifferential_tensor {i : ℤ} {a : NovikovModule R F₁}
     (ha : a ∈ gradeBy R F₁ d₁ i) (b : NovikovModule R F₂) :
     kernelMap hD hDfin (tensor a b) =
@@ -470,9 +488,11 @@ theorem kernelMap_tensorDifferential_tensor {i : ℤ} {a : NovikovModule R F₁}
       _ _ ha, LinearMap.map_smul₂, LinearMap.id_apply]
 
 include hδ₁ hδ₂ in
-/-- **The tensor differential applied twice to a tensor product.** If `δ₁` raises the degree
-`d₁` by one, then on the tensor product of a homogeneous `a` with any `b`, applying the tensor
-differential twice gives `δ₁ δ₁ a ⊗ b + a ⊗ δ₂ δ₂ b`: the two cross terms `δ₁ a ⊗ δ₂ b` cancel. -/
+/-- *The tensor differential applied twice to a tensor product.* If {lean}`δ₁` raises the degree
+{lean}`d₁` by one, then on the tensor product of a homogeneous {lean}`a` with any {lean}`b`,
+applying the tensor differential twice gives
+$`\delta_1 \delta_1 a \otimes b + a \otimes \delta_2 \delta_2 b`: the two cross terms
+$`\delta_1 a \otimes \delta_2 b` cancel. -/
 theorem kernelMap_tensorDifferential_kernelMap_tensorDifferential_tensor
     (hd : ∀ p q, δ₁ p q ≠ 0 → d₁ q = d₁ p + 1) {i : ℤ} {a : NovikovModule R F₁}
     (ha : a ∈ gradeBy R F₁ d₁ i) (b : NovikovModule R F₂) :
@@ -492,8 +512,8 @@ theorem kernelMap_tensorDifferential_kernelMap_tensorDifferential_tensor
   linear_combination (norm := module) hsq • tensor a (kernelMap hδ₂ hδ₂fin (kernelMap hδ₂ hδ₂fin b))
 
 include hδ₁ hδ₂ in
-/-- **The tensor differential squares to zero.** If `δ₁` raises the degree `d₁` by one and both
-differentials square to zero, then so does the tensor differential. -/
+/-- *The tensor differential squares to zero.* If {lean}`δ₁` raises the degree {lean}`d₁` by one and
+both differentials square to zero, then so does the tensor differential. -/
 theorem kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero
     (hd : ∀ p q, δ₁ p q ≠ 0 → d₁ q = d₁ p + 1)
     (hδ₁δ₁ : ∀ a, kernelMap hδ₁ hδ₁fin (kernelMap hδ₁ hδ₁fin a) = 0)
@@ -519,11 +539,12 @@ theorem kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero
 
 /-! ### The tensor differential without the Koszul sign -/
 
-/-- **The unsigned tensor differential applied twice to a tensor product.** For the zero degree
-function the tensor differential is `δ₁ ⊗ 1 + 1 ⊗ δ₂`, with the sign `+` whatever the degrees of
-the generators. Applied twice to `a ⊗ b` it gives `δ₁ δ₁ a ⊗ b + 2 (δ₁ a ⊗ δ₂ b) + a ⊗ δ₂ δ₂ b`:
-the two cross terms `δ₁ a ⊗ δ₂ b` add up instead of cancelling as in
-`NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_tensor`. -/
+/-- *The unsigned tensor differential applied twice to a tensor product.* For the zero degree
+function the tensor differential is $`\delta_1 \otimes 1 + 1 \otimes \delta_2`, with the sign $`+`
+whatever the degrees of the generators. Applied twice to $`a \otimes b` it gives
+$`\delta_1 \delta_1 a \otimes b + 2 (\delta_1 a \otimes \delta_2 b) + a \otimes \delta_2 \delta_2 b`:
+the two cross terms $`\delta_1 a \otimes \delta_2 b` add up instead of cancelling as in
+{name}`NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_tensor`. -/
 theorem kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor
     (hD₀ : ∀ p q, tensorDifferential 0 δ₁ δ₂ p q ≠ 0 → F₁ q.1 + F₂ q.2 ≤ F₁ p.1 + F₂ p.2 + C)
     (hD₀fin : ∀ p, tensorDifferential 0 δ₁ δ₂ p ∈
@@ -542,11 +563,13 @@ theorem kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tens
   simp only [Int.negOnePow_zero, Units.val_one, Int.cast_one, one_smul, two_smul]
   abel
 
-/-- **The unsigned tensor differential does not square to zero.** Work over a ring without zero
-divisors in which `2 ≠ 0`. If `δ₁ δ₁ a = 0`, `δ₂ δ₂ b = 0`, `δ₁ a ≠ 0` and `δ₂ b ≠ 0`, then the
-tensor differential `δ₁ ⊗ 1 + 1 ⊗ δ₂` of the zero degree function, applied twice to `a ⊗ b`, gives
-`2 (δ₁ a ⊗ δ₂ b) ≠ 0`. With the Koszul sign the tensor differential squares to zero
-(`NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero`). -/
+/-- *The unsigned tensor differential does not square to zero.* Work over a ring without zero
+divisors in which $`2 \ne 0`. If $`\delta_1 \delta_1 a = 0`, $`\delta_2 \delta_2 b = 0`,
+$`\delta_1 a \ne 0` and $`\delta_2 b \ne 0`, then the tensor differential
+$`\delta_1 \otimes 1 + 1 \otimes \delta_2` of the zero degree function, applied twice to
+$`a \otimes b`, gives $`2 (\delta_1 a \otimes \delta_2 b) \ne 0`. With the Koszul sign the tensor
+differential squares to zero
+({name}`NovikovModule.kernelMap_tensorDifferential_kernelMap_tensorDifferential_eq_zero`). -/
 theorem kernelMap_tensorDifferential_zero_kernelMap_tensorDifferential_zero_tensor_ne_zero
     [NoZeroDivisors R] (h₂ : (2 : R) ≠ 0)
     (hD₀ : ∀ p q, tensorDifferential 0 δ₁ δ₂ p q ≠ 0 → F₁ q.1 + F₂ q.2 ≤ F₁ p.1 + F₂ p.2 + C)

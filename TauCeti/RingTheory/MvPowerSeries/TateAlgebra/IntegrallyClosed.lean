@@ -15,26 +15,32 @@ import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Rescale
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization
 import TauCeti.Topology.MetricSpace.Ultra.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted power series and Tate algebras are integrally closed
 
-Over any ultrametric normed field `K` (without completeness or nontriviality of the norm on `K`),
-for any finite variable type `σ` and positive polyradius `c : σ → ℝ`, the ring `T = K{X / c}` of
-restricted power series is integrally closed
-(`TauCeti.MvPowerSeries.isIntegrallyClosed_isRestricted_subring`).
+Over any ultrametric normed field $`K` (without completeness or nontriviality of the norm on $`K`),
+for any finite variable type $`\sigma` and positive polyradius $`c : \sigma \to \mathbb{R}`, the
+ring $`T = K\{X / c\}` of restricted power series is integrally closed
+({forward}`TauCeti.MvPowerSeries.isIntegrallyClosed_isRestricted_subring`).
 
-First, `TauCeti.MvPowerSeries.isIntegrallyClosed_isRestricted_subring_of_isometry` shows that
-integral closedness of `K{X / c}` descends along any isometric field homomorphism `K →+* L` (for
-arbitrary `σ`): coefficientwise descent along `MvPowerSeries.coeff_mem_of_coeff_map_mul_mem` pulls
-any integral element of `GaussFractionField σ K c` that lies in `L{X / c}` back to `K{X / c}`.
-For finite `σ`, passing to the completion `L` of `GaussFractionField σ K c` produces invertible
-scalars of norm `c i`, so `L{X / c} ≃ₐ[L] L⟨X⟩` is a unique factorization domain and hence
-integrally closed.
+First, {forward}`TauCeti.MvPowerSeries.isIntegrallyClosed_isRestricted_subring_of_isometry` shows
+that integral closedness of $`K\{X / c\}` descends along any isometric field homomorphism from $`K`
+to $`L` (for arbitrary $`\sigma`): coefficientwise descent along
+{name}`MvPowerSeries.coeff_mem_of_coeff_map_mul_mem` pulls any integral element of
+$`\operatorname{GaussFractionField}(\sigma, K, c)` that lies in $`L\{X / c\}` back to $`K\{X / c\}`.
+For finite $`\sigma`, passing to the completion $`L` of
+$`\operatorname{GaussFractionField}(\sigma, K, c)` produces invertible scalars of norm $`c(i)`, so
+$`L\{X / c\}`, being isomorphic as an $`L`-algebra to $`L\langle X\rangle`, is a unique
+factorization domain and hence integrally closed.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.1.1 and 5.2.6.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§5.1.1 and
+  5.2.6.
 -/
 
 public section
@@ -45,9 +51,11 @@ open _root_.MvPowerSeries
 
 variable {σ : Type*} {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- **Isometric descent of integral closedness.** If `f : K →+* L` is an isometric homomorphism of
-ultrametric normed fields and `L{X / c}` is integrally closed for a positive polyradius `c`, then
-`K{X / c}` is integrally closed (without finiteness of `σ` or completeness). -/
+/-- *Isometric descent of integral closedness.* If {lean}`f : K →+* L` is an isometric homomorphism
+of ultrametric normed fields and $`L\{X / c\}` is integrally closed for a positive polyradius
+{lean}`c`, then $`K\{X / c\}` is integrally closed (without finiteness of {lean}`σ` or
+completeness).
+-/
 theorem isIntegrallyClosed_isRestricted_subring_of_isometry {L : Type*} [NormedField L]
     [IsUltrametricDist L] {c : σ → ℝ} [∀ i, Fact (0 < c i)] (f : K →+* L) (hf : Isometry f)
     (hL : IsIntegrallyClosed (IsRestricted.subring (R := L) c)) :
@@ -93,8 +101,9 @@ theorem isIntegrallyClosed_isRestricted_subring_of_isometry {L : Type*} [NormedF
   exact ⟨q, (eq_div_iff (IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors hb_mem)).mpr
     (by rw [mul_comm, ← map_mul, hbq])⟩
 
-/-- Over any ultrametric normed field `K` (complete or not), the ring `K{X / c}` of restricted power
-series in finitely many variables at arbitrary positive polyradius `c` is integrally closed. -/
+/-- Over any ultrametric normed field {lean}`K` (complete or not), the ring $`K\{X / c\}` of
+restricted power series in finitely many variables at arbitrary positive polyradius {lean}`c` is
+integrally closed. -/
 instance isIntegrallyClosed_isRestricted_subring [Finite σ] {c : σ → ℝ} [∀ i, Fact (0 < c i)] :
     IsIntegrallyClosed (IsRestricted.subring (R := K) c) := by
   let T := IsRestricted.subring (R := K) c

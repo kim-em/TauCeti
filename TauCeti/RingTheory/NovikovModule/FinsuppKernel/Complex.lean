@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Algebra.Homology.GradedCochainComplex
 public import TauCeti.RingTheory.NovikovModule.FinsuppKernel.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integer-graded complex of finite combinations of a kernel
 
-A kernel `m : S₁ → S₀ → R` whose rows `m p` are finite combinations acts on finite combinations
-of generators (`TauCeti.NovikovModule.finsuppKernelMap`), and composites of these maps are given by
-composites of kernels (`TauCeti.NovikovModule.finsuppKernelMap_comp`). Grade the generators by
-integer degrees `d : S → ℤ`. A kernel `δ` raising degrees by one with `δ ∘ δ = 0` as a composite
-kernel then gives a cochain complex of `R`-modules, whose term of degree `n` is the module of
-finite combinations of the generators of degree `n` (`TauCeti.NovikovModule.finsuppKernelComplex`).
-Kernels of degree `0` commuting with the differentials give chain maps, and kernels of degree `-1`
-give homotopies, so kernels inverse to each other up to kernel homotopies give a homotopy
-equivalence (`TauCeti.NovikovModule.finsuppKernelComplexHomotopyEquiv`). No finiteness of the set of
+A kernel $`m : S_1 \to S_0 \to R` whose rows $`m(p)` are finite combinations acts on finite
+combinations of generators ({name}`TauCeti.NovikovModule.finsuppKernelMap`), and composites of these
+maps are given by composites of kernels ({name}`TauCeti.NovikovModule.finsuppKernelMap_comp`). Grade
+the generators by integer degrees $`d : S \to \mathbb{Z}`. A kernel $`\delta` raising degrees by one
+with $`\delta \circ \delta = 0` as a composite kernel then gives a cochain complex of $`R`-modules,
+whose term of degree $`n` is the module of finite combinations of the generators of degree $`n`
+({forward}`TauCeti.NovikovModule.finsuppKernelComplex`). Kernels of degree $`0` commuting with the
+differentials give chain maps, and kernels of degree $`-1` give homotopies, so kernels inverse to
+each other up to kernel homotopies give a homotopy equivalence
+({forward}`TauCeti.NovikovModule.finsuppKernelComplexHomotopyEquiv`). No finiteness of the set of
 generators is assumed.
 
-For the Laurent kernels of the finite Laurent model, on generators `Σ i, P i` with each `P i` a
-torsor under a group of periods, this is the *finite Laurent complex*, which is compared with its
-cyclic specialization in `TauCeti.RingTheory.NovikovModule.Laurent.Complex`.
+For the Laurent kernels of the finite Laurent model, on generators $`\Sigma i, P i` with each $`P_i`
+a torsor under a group of periods, this is the _finite Laurent complex_, which is compared with its
+cyclic specialization in {module -checked}`TauCeti.RingTheory.NovikovModule.Laurent.Complex`.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.finsuppKernelComplex`: the integer-graded complex of finite combinations
-  of a differential kernel.
-* `TauCeti.NovikovModule.finsuppKernelComplexHom`,
-  `TauCeti.NovikovModule.finsuppKernelComplexHomotopy`: the chain maps and homotopies given by
-  kernels.
-* `TauCeti.NovikovModule.finsuppKernelComplexHomotopyEquiv`: the homotopy equivalence given by
-  kernels inverse to each other up to kernel homotopies.
+* {forward}`TauCeti.NovikovModule.finsuppKernelComplex`: the integer-graded complex of finite
+  combinations of a differential kernel.
+* {forward}`TauCeti.NovikovModule.finsuppKernelComplexHom`,
+  {forward}`TauCeti.NovikovModule.finsuppKernelComplexHomotopy`: the chain maps and homotopies given
+  by kernels.
+* {forward}`TauCeti.NovikovModule.finsuppKernelComplexHomotopyEquiv`: the homotopy equivalence given
+  by kernels inverse to each other up to kernel homotopies.
 
 ## Main results
 
-* `TauCeti.NovikovModule.finsuppKernelComplexHom_comp`: composition of chain maps is composition
-  of kernels.
+* {forward}`TauCeti.NovikovModule.finsuppKernelComplexHom_comp`: composition of chain maps is
+  composition of kernels.
 -/
 
 public section
@@ -61,11 +65,12 @@ variable {R : Type u} [Ring R] {S : Type v} {d : S → ℤ} {δ : S → S → R}
   {hδδ : ∀ p q, kernelComp δ δ p q = 0}
 
 variable (R d δ hδ hδd hδδ) in
-/-- The complex of finite combinations of a differential kernel `δ`, a kernel with finite rows
-raising the integer degrees `d` by one with `δ ∘ δ = 0` as a composite kernel: its term of degree
-`n` is the module of finite combinations of the generators of degree `n`, and its differential is
-the map of `δ` (`TauCeti.NovikovModule.finsuppKernelComplexXEquiv_d`). For a Laurent differential
-on a finite union of torsors under a group of periods this is the finite Laurent complex, with its
+/-- The complex of finite combinations of a differential kernel {lean}`δ`, a kernel with finite rows
+raising the integer degrees {lean}`d` by one with $`\delta \circ \delta = 0` as a composite kernel:
+its term of degree $`n` is the module of finite combinations of the generators of degree $`n`, and
+its differential is the map of {lean}`δ`
+({forward}`TauCeti.NovikovModule.finsuppKernelComplexXEquiv_d`). For a Laurent differential on a
+finite union of torsors under a group of periods this is the finite Laurent complex, with its
 integer grading. -/
 def finsuppKernelComplex : CochainComplex (ModuleCat.{max u v} R) ℤ :=
   gradedCochainComplex (fun n ↦ Finsupp.supported R R {p | d p = n}) (finsuppKernelMap δ hδ)
@@ -75,8 +80,8 @@ def finsuppKernelComplex : CochainComplex (ModuleCat.{max u v} R) ℤ :=
       simp [finsuppKernelMap_apply, hδδ]
 
 variable (R d δ hδ hδd hδδ) in
-/-- The term of degree `n` of the complex of finite combinations is the module of finite
-combinations of the generators of degree `n`. -/
+/-- The term of degree {lean}`n` of the complex of finite combinations is the module of finite
+combinations of the generators of degree {lean}`n`. -/
 def finsuppKernelComplexXEquiv (n : ℤ) :
     (finsuppKernelComplex R d δ hδ hδd hδδ).X n ≃ₗ[R] Finsupp.supported R R {p | d p = n} :=
   gradedCochainComplexXEquiv n
@@ -103,9 +108,10 @@ variable {R : Type u} [Ring R] {S₁ S₀ : Type v}
   {S₂ : Type v} {d₂ : S₂ → ℤ} {δ₂ : S₂ → S₂ → R} {hδ₂ : ∀ p, (support (δ₂ p)).Finite}
   {hδ₂d : ∀ p q, δ₂ p q ≠ 0 → d₂ q = d₂ p + 1} {hδδ₂ : ∀ p q, kernelComp δ₂ δ₂ p q = 0}
 
-/-- The chain map of a kernel `Φ` with finite rows which preserves degrees and commutes with the
-differentials as composite kernels, `δ₁ Φ = Φ δ₀`: in each degree it is the map of `Φ`
-(`TauCeti.NovikovModule.finsuppKernelComplexXEquiv_finsuppKernelComplexHom_f`). -/
+/-- The chain map of a kernel {lean}`Φ` with finite rows which preserves degrees and commutes with
+the differentials as composite kernels, $`\delta_1 \Phi = \Phi \delta_0`: in each degree it is the
+map of {lean}`Φ`
+({forward}`TauCeti.NovikovModule.finsuppKernelComplexXEquiv_finsuppKernelComplexHom_f`). -/
 def finsuppKernelComplexHom (Φ : S₁ → S₀ → R) (hΦ : ∀ p, (support (Φ p)).Finite)
     (hΦd : ∀ p q, Φ p q ≠ 0 → d₀ q = d₁ p)
     (hΦδ : ∀ p q, kernelComp δ₁ Φ p q = kernelComp Φ δ₀ p q) :
@@ -127,9 +133,10 @@ theorem finsuppKernelComplexXEquiv_finsuppKernelComplexHom_f {Φ : S₁ → S₀
       finsuppKernelMap Φ hΦ (finsuppKernelComplexXEquiv R d₁ δ₁ hδ₁ hδ₁d hδδ₁ n x) :=
   gradedCochainComplexXEquiv_gradedCochainComplexHom_f_apply _ _ _ n x
 
-/-- The homotopy given by a kernel `K` with finite rows lowering degrees by one which is a kernel
-homotopy between chain kernels `Φ` and `Ψ`, `Φ - Ψ = K δ₀ + δ₁ K` as composite kernels: in each
-degree it is the map of `K`. -/
+/-- The homotopy given by a kernel {lean}`K` with finite rows lowering degrees by one which is a
+kernel homotopy between chain kernels {lean}`Φ` and {lean}`Ψ`,
+$`\Phi - \Psi = K \delta_0 + \delta_1 K` as composite kernels: in each degree it is the map of
+{lean}`K`. -/
 def finsuppKernelComplexHomotopy {Φ Ψ : S₁ → S₀ → R} {hΦ : ∀ p, (support (Φ p)).Finite}
     {hΦd : ∀ p q, Φ p q ≠ 0 → d₀ q = d₁ p}
     {hΦδ : ∀ p q, kernelComp δ₁ Φ p q = kernelComp Φ δ₀ p q}
@@ -195,9 +202,9 @@ theorem finsuppKernelComplexHom_ite_eq [DecidableEq S₁]
 
 variable [DecidableEq S₁]
 
-/-- The homotopy from the composite of the chain maps of kernels `Φ` and `Ψ` to the identity given
-by a kernel homotopy `K` of degree `-1` between `Φ Ψ` and the identity kernel,
-`Φ Ψ - 1 = K δ₁ + δ₁ K` as composite kernels. -/
+/-- The homotopy from the composite of the chain maps of kernels {lean}`Φ` and {lean}`Ψ` to the
+identity given by a kernel homotopy {lean}`K` of degree $`-1` between $`\Phi \Psi` and the identity
+kernel, $`\Phi \Psi - 1 = K \delta_1 + \delta_1 K` as composite kernels. -/
 private def finsuppKernelComplexHomCompHomotopyId {Φ : S₁ → S₀ → R} {Ψ : S₀ → S₁ → R}
     {hΦ : ∀ p, (support (Φ p)).Finite} {hΨ : ∀ p, (support (Ψ p)).Finite}
     {hΦd : ∀ p q, Φ p q ≠ 0 → d₀ q = d₁ p} {hΨd : ∀ p q, Ψ p q ≠ 0 → d₁ q = d₀ p}
@@ -225,12 +232,14 @@ private def finsuppKernelComplexHomCompHomotopyId {Φ : S₁ → S₀ → R} {Ψ
 
 variable [DecidableEq S₀]
 
-/-- **The homotopy equivalence given by kernels.** Chain kernels `Φ` and `Ψ` of degree `0`
-between differential kernels `δ₁` and `δ₀`, inverse to each other up to kernel homotopies `K` and
-`K'` of degree `-1`, `Φ Ψ - 1 = K δ₁ + δ₁ K` and `Ψ Φ - 1 = K' δ₀ + δ₀ K'` as composite kernels,
-give a homotopy equivalence of the complexes of finite combinations, whose maps are the chain maps
-of `Φ` and `Ψ`. These are the hypotheses of the cyclic specialization
-`TauCeti.NovikovModule.cyclicComplexHomotopyEquiv`, without the invariance under periods. -/
+/-- *The homotopy equivalence given by kernels.* Chain kernels {lean}`Φ` and {lean}`Ψ` of degree
+$`0` between differential kernels {lean}`δ₁` and {lean}`δ₀`, inverse to each other up to kernel
+homotopies {lean}`K` and {lean}`K'` of degree $`-1`, $`\Phi \Psi - 1 = K \delta_1 + \delta_1 K` and
+$`\Psi \Phi - 1 = K' \delta_0 + \delta_0 K'` as composite kernels, give a homotopy equivalence of
+the complexes of finite combinations, whose maps are the chain maps of {lean}`Φ` and {lean}`Ψ`.
+These are the hypotheses of the cyclic specialization
+{name (scope := "TauCeti.RingTheory.NovikovModule.Specialization")}`TauCeti.NovikovModule.cyclicComplexHomotopyEquiv`,
+without the invariance under periods. -/
 def finsuppKernelComplexHomotopyEquiv (Φ : S₁ → S₀ → R) (Ψ : S₀ → S₁ → R)
     (K : S₁ → S₁ → R) (K' : S₀ → S₀ → R) (hΦ : ∀ p, (support (Φ p)).Finite)
     (hΨ : ∀ p, (support (Ψ p)).Finite) (hK : ∀ p, (support (K p)).Finite)
@@ -264,7 +273,7 @@ variable {Φ : S₁ → S₀ → R} {Ψ : S₀ → S₁ → R} {K : S₁ → S�
   {hΨΦ : ∀ p q, kernelComp Ψ Φ p q - (if p = q then 1 else 0) =
     kernelComp K' δ₀ p q + kernelComp δ₀ K' p q}
 
-/-- The forward map of the homotopy equivalence given by kernels is the chain map of `Φ`. -/
+/-- The forward map of the homotopy equivalence given by kernels is the chain map of {lean}`Φ`. -/
 @[simp]
 theorem finsuppKernelComplexHomotopyEquiv_hom :
     (finsuppKernelComplexHomotopyEquiv (hδ₁ := hδ₁) (hδ₁d := hδ₁d) (hδδ₁ := hδδ₁) (hδ₀ := hδ₀)
@@ -273,7 +282,7 @@ theorem finsuppKernelComplexHomotopyEquiv_hom :
       finsuppKernelComplexHom Φ hΦ hΦd hΦδ :=
   (rfl)
 
-/-- The backward map of the homotopy equivalence given by kernels is the chain map of `Ψ`. -/
+/-- The backward map of the homotopy equivalence given by kernels is the chain map of {lean}`Ψ`. -/
 @[simp]
 theorem finsuppKernelComplexHomotopyEquiv_inv :
     (finsuppKernelComplexHomotopyEquiv (hδ₁ := hδ₁) (hδ₁d := hδ₁d) (hδδ₁ := hδδ₁) (hδ₀ := hδ₀)

@@ -11,50 +11,60 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Alternant
 import Mathlib.Algebra.MvPolynomial.Coeff
 import Mathlib.Algebra.Ring.Divisibility.Lemmas
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Discriminant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Antisymmetric polynomials vanishing on the walls
 
-Let `Φ` be a finite type and consider the variables `X (τ, i)` of `MvPolynomial (Φ × Fin N) R`,
-for `τ : Φ` and `i : Fin N`. The group `TauCeti.leviWeylGroup Φ N p` consists of permutations
-of the variables that preserve each label `τ` and each of the two blocks `i < p` and `p ≤ i`.
-For `p ≤ N`, it is the Weyl group of the Levi subgroup `∏_τ (GL_p × GL_(N - p))` of `∏_τ GL_N`.
-For `N < p`, the first block has size `N` and the second is empty.
-Let `Δ = ∏_τ ∏_{i < j} (X (τ, j) - X (τ, i))` be the product over `τ` of the Vandermonde
-products, homogeneous of degree `D = |Φ| · N (N - 1) / 2`.
+Let $`\Phi` be a finite type and consider the variables $`X (\tau, i)` of
+$`\operatorname{MvPolynomial}(\Phi \times \operatorname{Fin}(N), R)`, for $`\tau : \Phi` and
+$`i : \operatorname{Fin}(N)`. The group {forward_lean}`TauCeti.leviWeylGroup Φ N p` consists of
+permutations of the variables that preserve each label $`\tau` and each of the two blocks $`i < p`
+and $`p \le i`. For $`p \le N`, it is the Weyl group of the Levi subgroup
+$`\prod_{\tau} (\operatorname{GL}_p \times \operatorname{GL}_{N - p})` of
+$`\prod_{\tau} \operatorname{GL}_N`. For $`N < p`, the first block has size $`N` and the second is
+empty. Let $`\Delta = \prod_{\tau} \prod_{i < j} (X (\tau, j) - X (\tau, i))` be the product over
+$`\tau` of the Vandermonde products, homogeneous of degree $`D = |\Phi| \cdot N (N - 1) / 2`.
 
-Over a commutative ring in which `2` is regular, let `P` be homogeneous of degree `D + 1` and
-antisymmetric under the Levi Weyl group (`rename w P = sign w • P`). If both blocks are nonempty,
-suppose `P` vanishes on one non-compact wall `X (τ, a) = X (τ, b)` with `a < p ≤ b` for each `τ`,
-for instance the simple wall `X (τ, p - 1) = X (τ, p)`. Then `P` is `Δ` times a linear form
-`∑_τ (α τ · ∑_{i < p} X (τ, i) + β τ · ∑_{p ≤ i} X (τ, i))`. The algebraic theorem assumes
-divisibility by `X (τ, b) - X (τ, a)`. The topological version in
-`TauCeti.Topology.Algebra.MvPolynomial.Walls` derives this from vanishing on a nonempty relatively
-open subset of the wall.
+Over a commutative ring in which $`2` is regular, let $`P` be homogeneous of degree $`D + 1` and
+antisymmetric under the Levi Weyl group
+($`\operatorname{rename}(w, P) = \operatorname{sign}(w) \cdot P`). If both blocks are nonempty,
+suppose $`P` vanishes on one non-compact wall $`X (\tau, a) = X (\tau, b)` with $`a < p \le b` for
+each $`\tau`, for instance the simple wall $`X (\tau, p - 1) = X (\tau, p)`. Then $`P` is $`\Delta`
+times a linear form
+$`\sum_{\tau} (\alpha \tau \cdot \sum_{i < p} X (\tau, i) + \beta \tau \cdot \sum_{p \le i} X (\tau, i))`.
+The algebraic theorem assumes divisibility by $`X (\tau, b) - X (\tau, a)`. The topological version
+in {module -checked}`TauCeti.Topology.Algebra.MvPolynomial.Walls` derives this from vanishing on a
+nonempty relatively open subset of the wall.
 
-The route: the Weyl group carries the given wall to every non-compact wall `X (τ, i) = X (τ, j)`
-with `i < p ≤ j`, and antisymmetry under the transpositions inside a block makes `P` vanish on the
-compact walls. So every difference `X (τ, j) - X (τ, i)` divides `P`, hence `Δ ∣ P`. The quotient
-is linear and invariant under the Weyl group, and such linear forms are the block sums above.
+The route: the Weyl group carries the given wall to every non-compact wall
+$`X (\tau, i) = X (\tau, j)` with $`i < p \le j`, and antisymmetry under the transpositions inside a
+block makes $`P` vanish on the compact walls. So every difference $`X (\tau, j) - X (\tau, i)`
+divides $`P`, hence $`\Delta \mid P`. The quotient is linear and invariant under the Weyl group, and
+such linear forms are the block sums above.
 
-The homogeneity hypothesis cannot be dropped: for `|Φ| = 1`, `N = 2` and `p = 1` the Weyl group is
-trivial and `(X 1 - X 0) * (X 0 + 1)` vanishes on the wall but is not `Δ` times a linear form.
+The homogeneity hypothesis cannot be dropped: for $`|\Phi| = 1`, $`N = 2` and $`p = 1` the Weyl
+group is trivial and $`(X(1) - X(0)) \cdot (X(0) + 1)` vanishes on the wall but is not $`\Delta`
+times a linear form.
 
 ## Main definitions
 
-* `TauCeti.leviBlockForm N p α β`: the linear form with coefficient `α τ` on the variables
-  `X (τ, i)` with `i < p` and `β τ` on those with `p ≤ i`.
+* {forward}`TauCeti.leviBlockForm` applied to $`N`, $`p`, $`\alpha` and $`\beta`: the linear form
+  with coefficient $`\alpha \tau` on the variables $`X (\tau, i)` with $`i < p` and $`\beta \tau`
+  on those with $`p \le i`.
 
 ## Main results
 
-* `TauCeti.prodVandermonde_dvd_of_antisymmetric`: the labelwise Vandermonde product
+* {forward}`TauCeti.prodVandermonde_dvd_of_antisymmetric`: the labelwise Vandermonde product
   divides an antisymmetric polynomial divisible by one non-compact wall factor per label
   when both blocks are nonempty.
-* `TauCeti.exists_eq_leviBlockForm`: the linear forms invariant under the Levi Weyl group are
-  the block forms; `TauCeti.rename_leviBlockForm` is the converse.
-* `TauCeti.exists_eq_prodVandermonde_mul_leviBlockForm`: an antisymmetric homogeneous
-  polynomial of degree `D + 1` satisfying the wall divisibility hypothesis is `Δ` times a block
-  form.
+* {forward}`TauCeti.exists_eq_leviBlockForm`: the linear forms invariant under the Levi Weyl group
+  are the block forms; {forward}`TauCeti.rename_leviBlockForm` is the converse.
+* {forward}`TauCeti.exists_eq_prodVandermonde_mul_leviBlockForm`: an antisymmetric homogeneous
+  polynomial of degree $`D + 1` satisfying the wall divisibility hypothesis is $`\Delta` times a
+  block form.
 -/
 
 public section
@@ -72,8 +82,10 @@ variable {Φ : Type*} {N p : ℕ}
 variable {R : Type*} [CommSemiring R]
 
 variable (N p) in
-/-- The linear form `∑_τ (α τ · ∑_{i < p} X (τ, i) + β τ · ∑_{p ≤ i} X (τ, i))`: the coefficient of
-`X (τ, i)` is `α τ` on the first block `i < p` and `β τ` on the second block `p ≤ i`. -/
+/-- The linear form
+$`\sum_{\tau} (\alpha \tau \cdot \sum_{i < p} X (\tau, i) + \beta \tau \cdot \sum_{p \le i} X (\tau, i))`:
+the coefficient of $`X (\tau, i)` is $`\alpha \tau` on the first block $`i < p` and $`\beta \tau` on
+the second block $`p \le i`. -/
 noncomputable def leviBlockForm [Fintype Φ] (α β : Φ → R) :
     MvPolynomial (Φ × Fin N) R :=
   Fintype.linearCombination R X (fun v : Φ × Fin N ↦ if (v.2 : ℕ) < p then α v.1 else β v.1)
@@ -145,8 +157,9 @@ theorem rename_leviBlockForm [Fintype Φ] {w : Perm (Φ × Fin N)} (hw : w ∈ l
     obtain ⟨hlabel, hblock⟩ := mem_leviWeylGroup.mp hw v
     rw [hlabel, if_congr hblock rfl rfl]
 
-/-- **The invariant linear forms are the block forms.** A linear form invariant under the Levi
-Weyl group has a constant coefficient on each block `{τ} × {i < p}` and `{τ} × {p ≤ i}`. -/
+/-- *The invariant linear forms are the block forms.* A linear form invariant under the Levi Weyl
+group has a constant coefficient on each block $`\{\tau\} \times \{i < p\}` and
+$`\{\tau\} \times \{p \le i\}`. -/
 theorem exists_eq_leviBlockForm [Fintype Φ] {L : MvPolynomial (Φ × Fin N) R}
     (hL : L.IsHomogeneous 1) (hinv : ∀ w ∈ leviWeylGroup Φ N p, rename w L = L) :
     ∃ α β : Φ → R, L = leviBlockForm N p α β := by
@@ -180,7 +193,7 @@ end CommSemiring
 variable {R Φ : Type*} [CommRing R] [Fintype Φ] {N p : ℕ}
 
 open scoped Classical in
-/-- If `2` is regular, a polynomial antisymmetric under the Levi Weyl group is divisible by
+/-- If $`2` is regular, a polynomial antisymmetric under the Levi Weyl group is divisible by
 the labelwise Vandermonde product provided one non-compact wall factor per label divides it
 when both blocks are nonempty. -/
 theorem prodVandermonde_dvd_of_antisymmetric (h2 : IsLeftRegular (2 : R))
@@ -206,11 +219,11 @@ theorem prodVandermonde_dvd_of_antisymmetric (h2 : IsLeftRegular (2 : R))
   simpa only [inv_smul_smul] using dvd_smul_of_dvd (Perm.sign w)⁻¹ this
 
 open scoped Classical in
-/-- **Antisymmetric polynomials vanishing on the walls.** If `2` is regular, let `P` be
-homogeneous of degree `|Φ| · N (N - 1) / 2 + 1` and antisymmetric under the Levi Weyl group.
-When both blocks are nonempty, suppose `P` is divisible for each label `τ` by `X (τ, b) - X (τ, a)`
-for some non-compact wall `a < p ≤ b`. Then `P` is the labelwise Vandermonde product times a
-block form. -/
+/-- *Antisymmetric polynomials vanishing on the walls.* If $`2` is regular, let {lean}`P` be
+homogeneous of degree $`|\Phi| \cdot N (N - 1) / 2 + 1` and antisymmetric under the Levi Weyl group.
+When both blocks are nonempty, suppose {lean}`P` is divisible for each label $`\tau` by
+$`X (\tau, b) - X (\tau, a)` for some non-compact wall $`a < p \le b`. Then {lean}`P` is the
+labelwise Vandermonde product times a block form. -/
 theorem exists_eq_prodVandermonde_mul_leviBlockForm (h2 : IsLeftRegular (2 : R))
     {P : MvPolynomial (Φ × Fin N) R}
     (hP : P.IsHomogeneous (Fintype.card Φ * (N * (N - 1) / 2) + 1))

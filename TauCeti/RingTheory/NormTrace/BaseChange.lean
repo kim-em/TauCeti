@@ -16,6 +16,9 @@ import TauCeti.RingTheory.TensorProduct.Finite
 import TauCeti.RingTheory.TensorProduct.Free
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
 import TauCeti.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm and trace under scalar extension
@@ -26,33 +29,36 @@ noncommutative algebras.
 
 ## Main results
 
-* `TauCeti.Algebra.norm_baseChange_tmul`, `TauCeti.Algebra.trace_baseChange_tmul`, and
-  `TauCeti.Algebra.trace_tmul`: the norm and trace of pure tensors in `A ⊗[K] B` over `A` are
-  computed from those in `B` over `K`.
-* `TauCeti.Algebra.trace_tmul_mul_smul` and `TauCeti.Algebra.sum_trace_mul_smul_tmul_eq`:
-  trace-pairing scalar multiplication and trace-dual expansions pass from `B / K` to the scalar
-  extension `A ⊗[K] B / A`.
-* `TauCeti.Algebra.leftMulMatrix_rTensor`, `TauCeti.Algebra.norm_rTensor`: the matrix of
-  multiplication on `P ⊗[K] B` (for a finite `K`-basis of `B`) and the norm of `P ⊗[K] B` over `P`
-  (for a free `K`-algebra `B`, finite or not) are compatible with every `K`-algebra map
-  `φ : P →ₐ[K] T`. When `B` has a finite `K`-basis, taking `P` to be a polynomial ring and `φ` an
-  evaluation map shows that the norm on every base change `T ⊗[K] B` is a specialization of the
-  generic norm form.
-* `TauCeti.Algebra.norm_sum_X_tmul_tensorProductBasis`: the generic norm form of `T ⊗[K] B` over
-  `T` is the image of that of `B` over `K`.
-* `Module.Basis.norm_sum_tmul_eq_aeval`: the norm of `∑ j, xⱼ ⊗ bⱼ` over `T` is the generic norm
-  form of `B` evaluated at `x`.
-* `Module.Basis.norm_baseChange_equivFun_symm` gives the norm in scalar-extended basis
-  coordinates as a determinant, and `Module.Basis.norm_baseChange_equivFun_symm_smul` gives its
-  homogeneity. For the coordinates of the unit or of a product, `LinearEquiv.symm_apply_apply`
-  reduces the norm computation to `map_one` or `map_mul` for `Algebra.norm`.
-* `Module.Basis.one_le_abs_norm_baseChange_intCast` bounds the absolute norm of a nonzero
+* {forward}`TauCeti.Algebra.norm_baseChange_tmul`, {forward}`TauCeti.Algebra.trace_baseChange_tmul`,
+  and {forward}`TauCeti.Algebra.trace_tmul`: the norm and trace of pure tensors in
+  $`A \otimes_{K} B` over $`A` are computed from those in $`B` over $`K`.
+* {forward}`TauCeti.Algebra.trace_tmul_mul_smul` and
+  {forward}`TauCeti.Algebra.sum_trace_mul_smul_tmul_eq`: trace-pairing scalar multiplication and
+  trace-dual expansions pass from $`B / K` to the scalar extension $`A \otimes_{K} B / A`.
+* {forward}`TauCeti.Algebra.leftMulMatrix_rTensor`, {forward}`TauCeti.Algebra.norm_rTensor`: the
+  matrix of multiplication on $`P \otimes_{K} B` (for a finite $`K`-basis of $`B`) and the norm of
+  $`P \otimes_{K} B` over $`P` (for a free $`K`-algebra $`B`, finite or not) are compatible with
+  every $`K`-algebra map $`\varphi \colon P \to_{K} T`.
+  When $`B` has a finite $`K`-basis, taking $`P` to be a
+  polynomial ring and $`\varphi` an evaluation map shows that the norm on every base change
+  $`T \otimes_{K} B` is a specialization of the generic norm form.
+* {forward}`TauCeti.Algebra.norm_sum_X_tmul_tensorProductBasis`: the generic norm form of
+  $`T \otimes_{K} B` over $`T` is the image of that of $`B` over $`K`.
+* {forward}`Module.Basis.norm_sum_tmul_eq_aeval`: the norm of $`\sum_j x_j \otimes b_j` over $`T` is
+  the generic norm form of $`B` evaluated at $`x`.
+* {forward}`Module.Basis.norm_baseChange_equivFun_symm` gives the norm in scalar-extended basis
+  coordinates as a determinant, and {forward}`Module.Basis.norm_baseChange_equivFun_symm_smul` gives
+  its homogeneity. For the coordinates of the unit or of a product,
+  {name}`LinearEquiv.symm_apply_apply` reduces the norm computation to {name}`map_one` or
+  {name}`map_mul` for {name}`Algebra.norm`.
+* {forward}`Module.Basis.one_le_abs_norm_baseChange_intCast` bounds the absolute norm of a nonzero
   integer coordinate vector in a rational division algebra with integral structure constants.
-* `TauCeti.Algebra.charpoly_lmul_eq_norm`: for a finite free `K`-algebra `B`, the characteristic
-  polynomial of multiplication by `x ∈ T ⊗[K] B` over `T` is the norm of `X - x` over `T[X]`.
-* `TauCeti.Algebra.trace_baseChange_tmul_of_isScalarTower`: for a tower `R → S → T` and an
-  `R`-algebra `C` with `S ⊗[R] C` free over `S`, the trace of `1 ⊗ c` in `T ⊗[R] C` is the
-  image of its trace in `S ⊗[R] C`.
+* {forward}`TauCeti.Algebra.charpoly_lmul_eq_norm`: for a finite free $`K`-algebra $`B`, the
+  characteristic polynomial of multiplication by $`x \in T \otimes_{K} B` over $`T` is the norm of
+  $`X - x` over $`T[X]`.
+* {forward}`TauCeti.Algebra.trace_baseChange_tmul_of_isScalarTower`: for a tower $`R \to S \to T`
+  and an $`R`-algebra $`C` with $`S \otimes_{R} C` free over $`S`, the trace of $`1 \otimes c` in
+  $`T \otimes_{R} C` is the image of its trace in $`S \otimes_{R} C`.
 -/
 
 public section
@@ -71,9 +77,9 @@ section LeftMulMatrix
 
 variable {P T : Type*} [CommSemiring P] [Algebra K P] [CommSemiring T] [Algebra K T]
 
-/-- The matrix of multiplication on `P ⊗[K] B`, in the basis induced by a basis of `B`, maps
-entrywise along a `K`-algebra map `φ : P →ₐ[K] T` to that of the corresponding element of
-`T ⊗[K] B`. -/
+/-- The matrix of multiplication on $`P \otimes_{K} B`, in the basis induced by a basis of
+{lean}`B`, maps entrywise along a {lean}`K`-algebra map {lean}`φ : P →ₐ[K] T` to that of the
+corresponding element of $`T \otimes_{K} B`. -/
 theorem Algebra.leftMulMatrix_rTensor {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι K B) (φ : P →ₐ[K] T) (x : P ⊗[K] B) :
     Algebra.leftMulMatrix (Algebra.TensorProduct.basis T b)
@@ -91,8 +97,9 @@ end LeftMulMatrix
 variable [Module.Free K B]
 variable {P T : Type*} [CommRing P] [Algebra K P] [CommRing T] [Algebra K T]
 
-/-- The norm of `P ⊗[K] B` over `P` commutes with base change along a `K`-algebra map
-`φ : P →ₐ[K] T`. When `B` is not finite over `K` both norms are `1`. -/
+/-- The norm of $`P \otimes_{K} B` over {lean}`P` commutes with base change along a
+{lean}`K`-algebra map {lean}`φ : P →ₐ[K] T`. When {lean}`B` is not finite over {lean}`K` both norms
+are $`1`. -/
 theorem Algebra.norm_rTensor (φ : P →ₐ[K] T) (x : P ⊗[K] B) :
     Algebra.norm T (Algebra.TensorProduct.rTensor B φ x) = φ (Algebra.norm P x) := by
   classical
@@ -109,8 +116,8 @@ theorem Algebra.norm_rTensor (φ : P →ₐ[K] T) (x : P ⊗[K] B) :
 
 variable [Module.Finite K B]
 
-/-- The characteristic polynomial of multiplication by `x ∈ T ⊗[K] B` over `T` is the norm of
-`X - x` over `T[X]`. -/
+/-- The characteristic polynomial of multiplication by $`x \in T \otimes_{K} B` over {lean}`T` is
+the norm of $`X - x` over $`T[X]`. -/
 theorem Algebra.charpoly_lmul_eq_norm (x : T ⊗[K] B) :
     (Algebra.lmul T (T ⊗[K] B) x).charpoly =
       Algebra.norm (Polynomial T) (algebraMap (Polynomial T) _ Polynomial.X -
@@ -136,8 +143,8 @@ section Norm
 variable [Ring B] [Algebra K B]
 variable [Module.Free K B]
 
-/-- Norm commutes with scalar extension on a pure tensor. When `B` is not finite over `K` both
-norms are `1`. -/
+/-- Norm commutes with scalar extension on a pure tensor. When {lean}`B` is not finite over
+{lean}`K` both norms are $`1`. -/
 @[simp]
 theorem Algebra.norm_baseChange_tmul (x : B) :
     Algebra.norm A ((1 : A) ⊗ₜ[K] x) = algebraMap K A (Algebra.norm K x) := by
@@ -152,7 +159,8 @@ variable {R S B : Type*} [CommSemiring R] [CommRing S] [Semiring B] [Algebra R S
 variable {ι : Type*} [Fintype ι]
 
 /-- The regular norm in scalar-extended basis coordinates is the determinant of the
-left-multiplication matrix obtained by mapping the structure constants along `algebraMap R S`. -/
+left-multiplication matrix obtained by mapping the structure constants along {lean}`algebraMap R S`.
+-/
 theorem _root_.Module.Basis.norm_baseChange_equivFun_symm [DecidableEq ι]
     (b : Module.Basis ι R B) (x : ι → S) :
     Algebra.norm S ((b.baseChange S).equivFun.symm x) =
@@ -215,9 +223,10 @@ section GenericNorm
 variable [Ring B] [Algebra K B]
 variable {T : Type*} [CommRing T] [Algebra K T]
 
-/-- The generic norm form of `T ⊗[K] B` over `T`, the norm of `∑ j, Xⱼ ⊗ bⱼ` for the basis of
-`T ⊗[K] B` induced by a basis `b` of `B`, is the image under `K → T` of the generic norm form of `B`
-in the basis `b`. -/
+/-- The generic norm form of $`T \otimes_{K} B` over {lean}`T`, the norm of
+$`\sum_j X_j \otimes b_j` for the basis of $`T \otimes_{K} B` induced by a basis {lean}`b` of
+{lean}`B`, is the image under $`K \to T` of the generic norm form of {lean}`B` in the basis
+{lean}`b`. -/
 theorem Algebra.norm_sum_X_tmul_tensorProductBasis {ι : Type*} [Fintype ι]
     (b : Module.Basis ι K B) :
     Algebra.norm (MvPolynomial ι T)
@@ -233,8 +242,8 @@ theorem Algebra.norm_sum_X_tmul_tensorProductBasis {ι : Type*} [Fintype ι]
   rw [← Algebra.norm_eq_of_algEquiv e]
   simp [e]
 
-/-- The norm of `∑ j, xⱼ ⊗ bⱼ` in `T ⊗[K] B` over `T` is the generic norm form of `B` in the basis
-`b`, evaluated at `x`. -/
+/-- The norm of $`\sum_j x_j \otimes b_j` in $`T \otimes_{K} B` over {lean}`T` is the generic norm
+form of {lean}`B` in the basis {lean}`b`, evaluated at {lean}`x`. -/
 theorem _root_.Module.Basis.norm_sum_tmul_eq_aeval {ι : Type*} [Fintype ι] (b : Module.Basis ι K B)
     (x : ι → T) :
     Algebra.norm T (∑ j, x j ⊗ₜ[K] b j) = MvPolynomial.aeval x
@@ -250,8 +259,8 @@ section Trace
 variable [CommRing B] [Algebra K B]
 variable [Module.Free K B]
 
-/-- Trace commutes with scalar extension on a pure tensor. When `B` is not finite over `K` both
-traces are `0`. -/
+/-- Trace commutes with scalar extension on a pure tensor. When {lean}`B` is not finite over
+{lean}`K` both traces are $`0`. -/
 @[simp]
 theorem Algebra.trace_baseChange_tmul (x : B) :
     Algebra.trace A (TensorProduct K A B) ((1 : A) ⊗ₜ[K] x) =
@@ -263,8 +272,9 @@ theorem Algebra.trace_baseChange_tmul (x : B) :
       Algebra.trace_eq_zero_of_not_finite (mt Module.Finite.of_baseChange hfin)]
     simp
 
-/-- Trace on a scalar extension evaluates on any pure tensor `a ⊗ₜ x` as
-`a * algebraMap K A (Algebra.trace K B x)`. When `B` is not finite over `K` both sides are `0`. -/
+/-- Trace on a scalar extension evaluates on any pure tensor {lean}`a ⊗ₜ[K] x` as
+{lean}`a * algebraMap K A (Algebra.trace K B x)`. When {lean}`B` is not finite over {lean}`K` both
+sides are $`0`. -/
 theorem Algebra.trace_tmul (a : A) (x : B) :
     Algebra.trace A (A ⊗[K] B) (a ⊗ₜ[K] x) = a * algebraMap K A (Algebra.trace K B x) := by
   conv_lhs => rw [← mul_one a, ← smul_eq_mul, ← TensorProduct.smul_tmul']
@@ -278,8 +288,9 @@ theorem Algebra.trace_tmul_mul_smul (a : A) (x b y : B) :
     TensorProduct.smul_tmul', smul_eq_mul, mul_one, mul_comm a, ← Algebra.smul_def,
     TensorProduct.smul_tmul]
 
-/-- **Trace-dual expansions pass to scalar extensions.** If `x = ∑ᵢ Tr_{B/K}(x bᵢ) yᵢ` for every
-`x : B`, then the same expansion holds for every `ξ : A ⊗[K] B` over `A`. -/
+/-- *Trace-dual expansions pass to scalar extensions.* If
+$`x = \sum_i \operatorname{Tr}_{B/K}(x b_i) y_i` for every $`x : B`, then the same expansion holds
+for every $`\xi : A \otimes_{K} B` over {lean}`A`. -/
 theorem Algebra.sum_trace_mul_smul_tmul_eq {ι : Type*} [Fintype ι] (b y : ι → B)
     (h : ∀ x : B, ∑ i, Algebra.trace K B (x * b i) • y i = x) (ξ : A ⊗[K] B) :
     ∑ i, Algebra.trace A (A ⊗[K] B) (ξ * (1 ⊗ₜ[K] b i)) • ((1 : A) ⊗ₜ[K] y i) = ξ := by
@@ -299,9 +310,10 @@ variable {R S T C : Type*} [CommSemiring R] [CommRing S] [CommRing T] [CommSemir
   [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T] [Algebra R C]
   [Module.Free S (S ⊗[R] C)]
 
-/-- Let `R → S → T` be a tower of commutative semirings, with `S` and `T` rings, and `C` a
-commutative `R`-algebra with `S ⊗[R] C` free over `S`. The trace of `1 ⊗ c` in `T ⊗[R] C` over
-`T` is the image of the trace of `1 ⊗ c` in `S ⊗[R] C` over `S`. -/
+/-- Let $`R \to S \to T` be a tower of commutative semirings, with {lean}`S` and {lean}`T` rings,
+and {lean}`C` a commutative {lean}`R`-algebra with $`S \otimes_{R} C` free over {lean}`S`. The trace
+of $`1 \otimes c` in $`T \otimes_{R} C` over {lean}`T` is the image of the trace of $`1 \otimes c`
+in $`S \otimes_{R} C` over {lean}`S`. -/
 theorem Algebra.trace_baseChange_tmul_of_isScalarTower (c : C) :
     Algebra.trace T (T ⊗[R] C) (1 ⊗ₜ c) =
       algebraMap S T (Algebra.trace S (S ⊗[R] C) (1 ⊗ₜ c)) := by

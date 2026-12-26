@@ -9,35 +9,40 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Distinguished
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Polynomial
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
 public import TauCeti.RingTheory.Polynomial.Rueckert
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate algebras satisfy the Rückert hypotheses
 
-Let `K` be a complete nonarchimedean field and `T = K⟨X₁, …, Xₙ⟩` a Tate algebra. The inclusion
-of polynomials `T[Y] → T⟨Y⟩` into the Tate algebra in one more variable satisfies the Rückert
-hypotheses of `TauCeti.RingTheory.Polynomial.Rueckert`, with the Weierstrass polynomials as the
-distinguished set: the monic polynomials `ω` which are distinguished of degree `deg ω` at the
-unit radius, equivalently whose Gauss norm is one.
+Let $`K` be a complete nonarchimedean field and $`T = K\langle X_1, \ldots, X_n\rangle` a Tate
+algebra. The inclusion of polynomials $`T[Y] \to T\langle Y\rangle` into the Tate algebra in one
+more variable satisfies the Rückert hypotheses of {module}`TauCeti.RingTheory.Polynomial.Rueckert`,
+with the Weierstrass polynomials as the distinguished set: the monic polynomials $`\omega` which are
+distinguished of degree $`\deg \omega` at the unit radius, equivalently whose Gauss norm is one.
 
 * Monic factors of Weierstrass polynomials are Weierstrass polynomials
-  (`TauCeti.PowerSeries.IsDistinguished.of_dvd`).
-* Weierstrass division identifies `T[Y] ⧸ (ω)` with `T⟨Y⟩ ⧸ (ω)`
-  (`TauCeti.PowerSeries.IsDistinguished.polynomialQuotientEquiv`).
-* After an automorphism of `K⟨X, Y⟩` every nonzero series is distinguished in `Y` with a unit
-  dominant coefficient (`TauCeti.MvPowerSeries.exists_algEquiv_isDistinguished_isUnit`), and
-  Weierstrass preparation makes it a unit multiple of a Weierstrass polynomial.
+  ({name}`TauCeti.PowerSeries.IsDistinguished.of_dvd`).
+* Weierstrass division identifies $`T[Y] / (\omega)` with $`T\langle Y\rangle / (\omega)`
+  ({name}`TauCeti.PowerSeries.IsDistinguished.polynomialQuotientEquiv`).
+* After an automorphism of $`K\langle X, Y\rangle` every nonzero series is distinguished in $`Y`
+  with a unit dominant coefficient
+  ({name}`TauCeti.MvPowerSeries.exists_algEquiv_isDistinguished_isUnit`), and Weierstrass
+  preparation makes it a unit multiple of a Weierstrass polynomial.
 
-The general descent results then pass from `T` to `T⟨Y⟩`; this is how unique factorisation of
-Tate algebras is proved (`TauCeti.MvPowerSeries.uniqueFactorizationMonoid`).
+The general descent results then pass from $`T` to $`T\langle Y\rangle`; this is how unique
+factorisation of Tate algebras is proved
+({name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniqueFactorization")}`TauCeti.MvPowerSeries.uniqueFactorizationMonoid`).
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.isRueckert_polynomialToRestricted`: the Rückert hypotheses for
-  `T[Y] → T⟨Y⟩` and the Weierstrass polynomials.
+* {forward}`TauCeti.MvPowerSeries.isRueckert_polynomialToRestricted`: the Rückert hypotheses for
+  $`T[Y] \to T\langle Y\rangle` and the Weierstrass polynomials.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §§5.2.1–5.2.5.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §§5.2.1–5.2.5.
 -/
 
 public section
@@ -50,10 +55,10 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 local notation "Tate " σ:max => IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 
-/-- **Tate algebras satisfy the Rückert hypotheses.** The inclusion of polynomials over the
-Tate algebra `T = K⟨X₁, …, Xₙ⟩` into the Tate algebra `T⟨Y⟩` in one more variable satisfies the
-Rückert hypotheses for the Weierstrass polynomials: the monic polynomials over `T` which are
-distinguished of their degree at the unit radius. -/
+/-- *Tate algebras satisfy the Rückert hypotheses.* The inclusion of polynomials over the Tate
+algebra $`T = K\langle X_1, \ldots, X_n\rangle` into the Tate algebra $`T\langle Y\rangle` in one
+more variable satisfies the Rückert hypotheses for the Weierstrass polynomials: the monic
+polynomials over $`T` which are distinguished of their degree at the unit radius. -/
 theorem isRueckert_polynomialToRestricted {σ : Type*} [Finite σ] :
     (PowerSeries.polynomialToRestricted (R := Tate σ) 1 : Polynomial (Tate σ) →+*
         _root_.PowerSeries.IsRestricted.subring (R := Tate σ) 1).IsRueckert

@@ -9,29 +9,36 @@ public import Mathlib.RingTheory.Norm.Basic
 public import Mathlib.RingTheory.TensorProduct.Quotient
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import TauCeti.RingTheory.NormTrace.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm modulo an ideal and along algebra homomorphisms
 
-Let `S` be a free `R`-algebra and `I` an ideal of `R`. The norm of `S ⧸ IS` over `R ⧸ I`
-of the class of `x` is the class of the norm of `x`. This is the norm counterpart of
-`TauCeti.Algebra.trace_quotient_map_mk`. It lets a norm equation over `R` be solved first over the
-quotient: taking `I` to be the maximal ideal of a local ring, it supplies the residual norm input
-for lifting norm equations with Hensel's lemma (`TauCeti.Algebra.exists_norm_eq_of_norm_sub_mem`).
+Let $`S` be a free $`R`-algebra and $`I` an ideal of $`R`. The norm of $`S / IS` over $`R / I` of
+the class of $`x` is the class of the norm of $`x`. This is the norm counterpart of
+{name (scope := "TauCeti.RingTheory.Trace.Quotient")}`TauCeti.Algebra.trace_quotient_map_mk`. It
+lets a norm equation over $`R` be solved first over the quotient: taking $`I` to be the maximal
+ideal of a local ring, it supplies the residual norm input for lifting norm equations with Hensel's
+lemma
+({name (scope := "TauCeti.RingTheory.Norm.Henselian")}`TauCeti.Algebra.exists_norm_eq_of_norm_sub_mem`).
 
-By Cayley–Hamilton, if an `R`-algebra homomorphism `τ : S →ₐ[R] T` kills `b ∈ S`, then
-`algebraMap R T (Algebra.norm R b) = 0` (`AlgHom.algebraMap_norm_eq_zero_of_map_eq_zero`); in
-particular `Algebra.norm R b = 0` when `T = R` and `Algebra.norm R b ∈ I` when `T = R ⧸ I`.
+By Cayley–Hamilton, if an $`R`-algebra homomorphism $`\tau` from $`S` to $`T` kills $`b \in S`, then
+$`\operatorname{algebraMap}_{R,T}(\operatorname{norm}_R(b)) = 0`
+({forward}`AlgHom.algebraMap_norm_eq_zero_of_map_eq_zero`); in particular
+$`\operatorname{norm}_R(b) = 0` when $`T = R` and $`\operatorname{norm}_R(b) \in I` when
+$`T = R / I`.
 
 ## Main results
 
-* `TauCeti.Algebra.norm_quotient_mk`: the norm of `S ⧸ IS` over `R ⧸ I` of the class of `x` is
-  the class of the norm of `x`.
-* `TauCeti.Algebra.norm_mk_map_mkₐ_eq_norm`: for ideals `J ≤ I`, the norm of a class in
-  `(V ⧸ J) ⧸ I (V ⧸ J)` is its norm in any quotient of `V` by `I`, over any quotient of the base.
-* `AlgHom.algebraMap_norm_eq_zero_of_map_eq_zero`, `AlgHom.norm_eq_zero_of_map_eq_zero`, and
-  `AlgHom.norm_mem_of_map_eq_zero`: vanishing of `Algebra.norm R b` under `R`-algebra maps killing
-  `b`.
+* {forward}`TauCeti.Algebra.norm_quotient_mk`: the norm of $`S / IS` over $`R / I` of the class of
+  $`x` is the class of the norm of $`x`.
+* {forward}`TauCeti.Algebra.norm_mk_map_mkₐ_eq_norm`: for ideals $`J \le I`, the norm of a class in
+  $`(V / J) / I (V / J)` is its norm in any quotient of $`V` by $`I`, over any quotient of the base.
+* {forward}`AlgHom.algebraMap_norm_eq_zero_of_map_eq_zero`,
+  {forward}`AlgHom.norm_eq_zero_of_map_eq_zero`, and {forward}`AlgHom.norm_mem_of_map_eq_zero`:
+  vanishing of $`\operatorname{norm}_R(b)` under $`R`-algebra maps killing $`b`.
 -/
 
 public section
@@ -40,9 +47,9 @@ namespace TauCeti
 
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Free R S]
 
-/-- **The norm commutes with reduction modulo an ideal.** For a free algebra `S` over `R`
-and an ideal `I` of `R`, the norm of `S ⧸ IS` over `R ⧸ I` of the class of `x` is the class of the
-norm of `x`. -/
+/-- *The norm commutes with reduction modulo an ideal.* For a free algebra {lean}`S` over {lean}`R`
+and an ideal {lean}`I` of {lean}`R`, the norm of $`S / IS` over $`R / I` of the class of {lean}`x`
+is the class of the norm of {lean}`x`. -/
 @[simp]
 theorem Algebra.norm_quotient_mk (I : Ideal R) (x : S) :
     Algebra.norm (R ⧸ I) (Ideal.Quotient.mk (I.map (algebraMap R S)) x) =
@@ -53,10 +60,10 @@ theorem Algebra.norm_quotient_mk (I : Ideal R) (x : S) :
     Algebra.TensorProduct.quotIdealMapEquivQuotTensor_mk, Algebra.norm_baseChange_tmul,
     Ideal.Quotient.algebraMap_eq]
 
-/-- **The norm in a double quotient.** Let `J ≤ I` be ideals of an `R`-algebra `V`, let `k` be a
-quotient of `R` acting compatibly on `V ⧸ J` and on `B`, and let `f : V → B` be a surjective
-`R`-algebra map with kernel `I`. Then the norm over `k` of the class of `v` in
-`(V ⧸ J) ⧸ I (V ⧸ J)` is the norm of `f v`. -/
+/-- *The norm in a double quotient.* Let $`J \le I` be ideals of an {lean}`R`-algebra {lean}`V`, let
+{lean}`k` be a quotient of {lean}`R` acting compatibly on $`V / J` and on {lean}`B`, and let
+$`f : V \to B` be a surjective {lean}`R`-algebra map with kernel {lean}`I`. Then the norm over
+{lean}`k` of the class of {lean}`v` in $`(V / J) / I (V / J)` is the norm of {lean}`f v`. -/
 theorem Algebra.norm_mk_map_mkₐ_eq_norm {R k V B : Type*} [CommRing R] [CommRing k] [CommRing V]
     [CommRing B] [Algebra R k] [Algebra R V] [Algebra R B] [Algebra k B] [IsScalarTower R k B]
     {J I : Ideal V} [Algebra k (V ⧸ J)] [IsScalarTower R k (V ⧸ J)]
@@ -81,9 +88,9 @@ namespace AlgHom
 
 variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S] [Module.Free R S] [Module.Finite R S]
 
-/-- **Cayley–Hamilton vanishing of the norm along an algebra homomorphism.** Over a commutative
-ring `R`, if `S` is a finite free `R`-algebra and an `R`-algebra homomorphism `τ : S →ₐ[R] T`
-vanishes at `b : S`, then `algebraMap R T (Algebra.norm R b) = 0`. -/
+/-- *Cayley–Hamilton vanishing of the norm along an algebra homomorphism.* Over a commutative ring
+{lean}`R`, if {lean}`S` is a finite free {lean}`R`-algebra and an {lean}`R`-algebra homomorphism
+{lean}`τ : S →ₐ[R] T` vanishes at $`b : S`, then {lean}`algebraMap R T (Algebra.norm R b) = 0`. -/
 theorem algebraMap_norm_eq_zero_of_map_eq_zero {T : Type*} [Semiring T] [Algebra R T]
     (τ : S →ₐ[R] T) {b : S} (hb : τ b = 0) :
     algebraMap R T (Algebra.norm R b) = 0 := by
@@ -92,15 +99,16 @@ theorem algebraMap_norm_eq_zero_of_map_eq_zero {T : Type*} [Semiring T] [Algebra
     Polynomial.eval₂_at_zero] at hτ
   rw [Algebra.norm_apply, LinearMap.det_eq_sign_charpoly_coeff, map_mul, hτ, mul_zero]
 
-/-- **Cayley–Hamilton vanishing of the norm at a retraction.** Over a commutative ring `R`, if `S`
-is a finite free `R`-algebra and an `R`-algebra homomorphism `τ : S →ₐ[R] R` vanishes at `b : S`,
-then `Algebra.norm R b = 0`. -/
+/-- *Cayley–Hamilton vanishing of the norm at a retraction.* Over a commutative ring {lean}`R`, if
+{lean}`S` is a finite free {lean}`R`-algebra and an {lean}`R`-algebra homomorphism
+{lean}`τ : S →ₐ[R] R` vanishes at $`b : S`, then {lean}`Algebra.norm R b = 0`. -/
 theorem norm_eq_zero_of_map_eq_zero (τ : S →ₐ[R] R) {b : S} (hb : τ b = 0) :
     Algebra.norm R b = 0 := by
   simpa using τ.algebraMap_norm_eq_zero_of_map_eq_zero hb
 
-/-- **Congruence vanishing of the norm at a quotient map.** If `S` is a finite free `R`-algebra,
-`I` is an ideal of `R`, and `τ : S →ₐ[R] R ⧸ I` vanishes at `b : S`, then `Algebra.norm R b ∈ I`. -/
+/-- *Congruence vanishing of the norm at a quotient map.* If {lean}`S` is a finite free
+{lean}`R`-algebra, {lean}`I` is an ideal of {lean}`R`, and {lean}`τ : S →ₐ[R] R ⧸ I` vanishes at
+$`b : S`, then {lean}`Algebra.norm R b ∈ I`. -/
 theorem norm_mem_of_map_eq_zero {I : Ideal R} (τ : S →ₐ[R] R ⧸ I) {b : S} (hb : τ b = 0) :
     Algebra.norm R b ∈ I :=
   Ideal.Quotient.eq_zero_iff_mem.mp (τ.algebraMap_norm_eq_zero_of_map_eq_zero hb)

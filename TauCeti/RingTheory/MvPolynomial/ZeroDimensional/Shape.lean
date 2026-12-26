@@ -17,68 +17,73 @@ import TauCeti.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Monogenic
 import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.PointCount
 import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.PrimitiveElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals in shape position for the lexicographic order
 
-Let `I` be a proper ideal of `k[X_0, …, X_n]` over a field `k`, with quotient `A`, and write `x_n`
-for the class of the last variable `X_n` in `A`. Order the monomials lexicographically with
-`X_0 > X_1 > ⋯ > X_n`, so that `X_n` is the smallest variable.
+Let $`I` be a proper ideal of $`k[X_0, \ldots, X_n]` over a field $`k`, with quotient $`A`, and
+write $`x_n` for the class of the last variable $`X_n` in $`A`. Order the monomials
+lexicographically with $`X_0 > X_1 > \cdots > X_n`, so that $`X_n` is the smallest variable.
 
-`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_isIntegral_and_aeval_mk_X_last_surjective`:
-`x_n` is integral over `k` and generates `A` as a `k`-algebra exactly when the reduced
-lexicographic Gröbner basis of `I` has the *shape* `{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}`, with `r`
-monic of natural degree `dim A` and every `q_i` of natural degree less than that of `r`. Then `A`
-is finite-dimensional.
+{forward}`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_isIntegral_and_aeval_mk_X_last_surjective`:
+$`x_n` is integral over $`k` and generates $`A` as a $`k`-algebra exactly when the reduced
+lexicographic Gröbner basis of $`I` has the _shape_
+$`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}`, with $`r` monic of natural degree $`\dim A` and
+every $`q_i` of natural degree less than that of $`r`. Then $`A` is finite-dimensional.
 
-Given that `x_n` is integral and generates `A`, take `r` the minimal polynomial of `x_n`, whose
-degree is `dim A` because the powers of `x_n` form a power basis of `A`, and `q_i` the remainder on
-division by `r` of a polynomial `p_i` with `p_i(x_n) = x_i`. The leading monomials of the shape set
-are the `X_i` and `X_n ^ deg r`. Let `p` be a nonzero member of `I`. If no `X_i` divides its leading
-monomial, then that monomial is a power of `X_n`, so `p` is a polynomial `s(X_n)` in `X_n` alone,
-with `s(x_n) = 0`; then `deg r ≤ deg s` and `X_n ^ deg r` divides the leading monomial `X_n ^ deg s`
-of `p`. Hence the shape set is a Gröbner basis, and it is visibly reduced.
+Given that $`x_n` is integral and generates $`A`, take $`r` the minimal polynomial of $`x_n`, whose
+degree is $`\dim A` because the powers of $`x_n` form a power basis of $`A`, and $`q_i` the
+remainder on division by $`r` of a polynomial $`p_i` with $`p_i(x_n) = x_i`. The leading monomials
+of the shape set are the $`X_i` and $`X_n^{\deg r}`. Let $`p` be a nonzero member of $`I`. If no
+$`X_i` divides its leading monomial, then that monomial is a power of $`X_n`, so $`p` is a
+polynomial $`s(X_n)` in $`X_n` alone, with $`s(x_n) = 0`; then $`\deg r \le \deg s` and
+$`X_n^{\deg r}` divides the leading monomial $`X_n^{\deg s}` of $`p`. Hence the shape set is a
+Gröbner basis, and it is visibly reduced.
 
-Conversely, `Ideal.isReducedGroebnerBasis_lex_shape_span`: for any monic `r` and any `q_i` of
-smaller natural degree, the shape set is the reduced lexicographic Gröbner basis of the ideal it
-generates. A polynomial `s(X_n)` lies in that ideal only when `r` divides `s`
-(`Ideal.aeval_X_mem_iff_dvd_of_shape`), which takes the place of the minimal polynomial above.
+Conversely, {forward}`Ideal.isReducedGroebnerBasis_lex_shape_span`: for any monic $`r` and any
+$`q_i` of smaller natural degree, the shape set is the reduced lexicographic Gröbner basis of the
+ideal it generates. A polynomial $`s(X_n)` lies in that ideal only when $`r` divides $`s`
+({name}`Ideal.aeval_X_mem_iff_dvd_of_shape`), which takes the place of the minimal polynomial above.
 
-`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus` is the shape lemma in terms of
-points. Let `A` be finite-dimensional, and `K` a field extension of `k` over which `I` has at least
-`dim A` points (by `card_algHom_le_finrank`, exactly `dim A`). Then the reduced lexicographic
-Gröbner basis of `I` has the shape above exactly when these points have pairwise distinct last
-coordinates. The points are the `k`-algebra maps `A → K`, so distinct last coordinates say that
-`x_n` has distinct values under these maps; with at least `dim A` of them, this holds exactly
-when `x_n` generates `A` (`Ideal.aeval_mk_surjective_iff_injOn_zeroLocus`), and `x_n` is integral
-because `A` is finite-dimensional.
+{forward}`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus` is the shape lemma in
+terms of points. Let $`A` be finite-dimensional, and $`K` a field extension of $`k` over which $`I`
+has at least $`\dim A` points (by {name}`card_algHom_le_finrank`, exactly $`\dim A`). Then the
+reduced lexicographic Gröbner basis of $`I` has the shape above exactly when these points have
+pairwise distinct last coordinates. The points are the $`k`-algebra maps $`A \to K`, so distinct
+last coordinates say that $`x_n` has distinct values under these maps; with at least $`\dim A` of
+them, this holds exactly when $`x_n` generates $`A`
+({name}`Ideal.aeval_mk_surjective_iff_injOn_zeroLocus`), and $`x_n` is integral because $`A` is
+finite-dimensional.
 
-This is the shape lemma of Sturmfels, *Solving Systems of Polynomial Equations*, Proposition 2.3.
-Sturmfels states it for a radical ideal over `ℚ` with points counted over `ℂ`; over a perfect
-field `k` and a separably closed `K`, an ideal with finite-dimensional quotient has exactly
-`dim A` points over `K` if and only if it is radical
-(`TauCeti.card_zeroLocus_eq_finrank_iff_isRadical`). So over a perfect field the shape lemma holds
-in Sturmfels's form, for radical ideals
-(`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_of_isRadical`). Over an
+This is the shape lemma of Sturmfels, _Solving Systems of Polynomial Equations_, Proposition 2.3.
+Sturmfels states it for a radical ideal over $`\mathbb{Q}` with points counted over $`\mathbb{C}`;
+over a perfect field $`k` and a separably closed $`K`, an ideal with finite-dimensional quotient has
+exactly $`\dim A` points over $`K` if and only if it is radical
+({name}`TauCeti.card_zeroLocus_eq_finrank_iff_isRadical`). So over a perfect field the shape lemma
+holds in Sturmfels's form, for radical ideals
+({forward}`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_of_isRadical`). Over an
 imperfect field radicality is not enough, and this characterises perfect fields
-(`TauCeti.perfectField_iff_forall_exists_isReducedGroebnerBasis_lex_shape`).
+({name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Imperfect")}`TauCeti.perfectField_iff_forall_exists_isReducedGroebnerBasis_lex_shape`).
 Neither the count of points nor the finite dimension can be dropped from the reverse implication.
-The ideal `(X_0 ^ 2, X_1)` of `k[X_0, X_1]` has a two-dimensional quotient and the single point
-`0`, but `x_1 = 0` does not generate the quotient
-(`TauCeti.not_exists_isReducedGroebnerBasis_lex_shape_span_X_sq_X`). The ideal `(X_0 - X_1)` has
-the points `(t, t)` with pairwise distinct last coordinates, but its quotient `k[x_1]` is
-infinite-dimensional and `x_1` is not integral.
+The ideal $`(X_0^2, X_1)` of $`k[X_0, X_1]` has a two-dimensional quotient and the single point
+$`0`, but $`x_1 = 0` does not generate the quotient
+({name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.FatPoint")}`TauCeti.not_exists_isReducedGroebnerBasis_lex_shape_span_X_sq_X`).
+The ideal $`(X_0 - X_1)` has the points $`(t, t)` with pairwise distinct last coordinates, but its
+quotient $`k[x_1]` is infinite-dimensional and $`x_1` is not integral.
 
-Nor can properness be dropped when `n ≠ 0`. The unit ideal has the zero quotient and no points,
-so the hypotheses on the points hold vacuously, but its reduced Gröbner basis is `{1}`
-(`MonomialOrder.IsReducedGroebnerBasis.eq_singleton_one_iff`), which has the shape only for
-`n = 0` (`TauCeti.exists_isReducedGroebnerBasis_lex_shape_top_iff`). Hence the shape lemma holds
-for every ideal of `k[X_0, …, X_n]`, proper or not, exactly when `n = 0`
-(`TauCeti.forall_exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_iff`).
+Nor can properness be dropped when $`n \ne 0`. The unit ideal has the zero quotient and no points,
+so the hypotheses on the points hold vacuously, but its reduced Gröbner basis is $`\{1\}`
+({name}`MonomialOrder.IsReducedGroebnerBasis.eq_singleton_one_iff`), which has the shape only for
+$`n = 0` ({forward}`TauCeti.exists_isReducedGroebnerBasis_lex_shape_top_iff`). Hence the shape lemma
+holds for every ideal of $`k[X_0, \ldots, X_n]`, proper or not, exactly when $`n = 0`
+({forward}`TauCeti.forall_exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_iff`).
 
 ## References
 
-* B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
+* B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS Regional Conference Series in
   Mathematics 97, AMS, 2002, Proposition 2.3 and the paragraph before it.
 -/
 
@@ -90,8 +95,9 @@ namespace Ideal
 
 variable {k : Type*} [Field k] {n : ℕ}
 
-/-- No term of a member of the shape set `{r(X_n)} ∪ {X_i - q_i(X_n) | i < n}` is divisible by the
-leading monomial of another member, when every `q_i` has smaller natural degree than `r`. -/
+/-- No term of a member of the shape set $`\{r(X_n)\} \cup \{X_i - q_i(X_n) \mid i < n\}` is
+divisible by the leading monomial of another member, when every $`q_i` has smaller natural degree
+than {lean}`r`. -/
 private theorem not_degree_le_lex_shape {r : Polynomial k} {q : Fin n → Polynomial k}
     (hq : ∀ i, (q i).natDegree < r.natDegree) :
     ∀ g ∈ insert (r.toMvPolynomial (Fin.last n))
@@ -134,9 +140,10 @@ private theorem not_degree_le_lex_shape {r : Polynomial k} {q : Fin n → Polyno
         · simp [Fin.castSucc_inj, hij] at hle
       · simp at hle
 
-/-- The shape set `{r(X_n)} ∪ {X_i - q_i(X_n) | i < n}` is a reduced lexicographic Gröbner basis
-of an ideal `I` containing it, when `r` is monic, every `q_i` has smaller natural degree, and every
-nonzero polynomial in `X_n` alone lying in `I` has natural degree at least that of `r`. -/
+/-- The shape set $`\{r(X_n)\} \cup \{X_i - q_i(X_n) \mid i < n\}` is a reduced lexicographic
+Gröbner basis of an ideal {lean}`I` containing it, when {lean}`r` is monic, every $`q_i` has smaller
+natural degree, and every nonzero polynomial in $`X_n` alone lying in {lean}`I` has natural degree
+at least that of {lean}`r`. -/
 private theorem isReducedGroebnerBasis_lex_shape_of_le_natDegree
     {I : Ideal (MvPolynomial (Fin (n + 1)) k)} {r : Polynomial k} {q : Fin n → Polynomial k}
     (hr : r.Monic) (hq : ∀ i, (q i).natDegree < r.natDegree)
@@ -181,9 +188,9 @@ private theorem isReducedGroebnerBasis_lex_shape_of_le_natDegree
       rw [hdr, hc, Finsupp.single_le_iff, Finsupp.single_eq_same]
       exact (hmin s hs0 hp).trans hs.le
 
-/-- If the class `x_n` of the last variable is integral and generates the quotient `A` by a proper
-ideal `I`, then `I` has a reduced lexicographic Gröbner basis in shape position, whose polynomial
-in `X_n` alone is the minimal polynomial of `x_n`, of degree `dim A`. -/
+/-- If the class $`x_n` of the last variable is integral and generates the quotient $`A` by a proper
+ideal {lean}`I`, then {lean}`I` has a reduced lexicographic Gröbner basis in shape position, whose
+polynomial in $`X_n` alone is the minimal polynomial of $`x_n`, of degree $`\dim A`. -/
 private theorem exists_isReducedGroebnerBasis_lex_shape_of_surjective
     {I : Ideal (MvPolynomial (Fin (n + 1)) k)} (hI : I ≠ ⊤)
     (hint : IsIntegral k (Ideal.Quotient.mk I (X (Fin.last n))))
@@ -216,11 +223,12 @@ private theorem exists_isReducedGroebnerBasis_lex_shape_of_surjective
   · rw [← Ideal.Quotient.eq_zero_iff_mem, Ideal.Quotient.mk_toMvPolynomial] at hs
     exact Polynomial.natDegree_le_natDegree (minpoly.degree_le_of_ne_zero k _ hs0 hs)
 
-/-- **Ideals in shape position.** Let `I` be a proper ideal of `k[X_0, …, X_n]` with quotient `A`,
-and `x_n` the class of the last variable in `A`. Then `x_n` is integral over `k` and generates `A`
-as a `k`-algebra if and only if the reduced Gröbner basis of `I` for the lexicographic order
-`X_0 > ⋯ > X_n` is `{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}` for a monic `r` of natural degree `dim A`
-and polynomials `q_i` of natural degree less than that of `r`. -/
+/-- *Ideals in shape position.* Let {lean}`I` be a proper ideal of $`k[X_0, \ldots, X_n]` with
+quotient $`A`, and $`x_n` the class of the last variable in $`A`. Then $`x_n` is integral over
+{lean}`k` and generates $`A` as a {lean}`k`-algebra if and only if the reduced Gröbner basis of
+{lean}`I` for the lexicographic order $`X_0 > \cdots > X_n` is
+$`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}` for a monic $`r` of natural degree $`\dim A` and
+polynomials $`q_i` of natural degree less than that of $`r`. -/
 theorem exists_isReducedGroebnerBasis_lex_shape_iff_isIntegral_and_aeval_mk_X_last_surjective
     (I : Ideal (MvPolynomial (Fin (n + 1)) k)) (hI : I ≠ ⊤) :
     (∃ (r : Polynomial k) (q : Fin n → Polynomial k),
@@ -250,9 +258,9 @@ theorem exists_isReducedGroebnerBasis_lex_shape_iff_isIntegral_and_aeval_mk_X_la
   · rintro ⟨hint, hsurj⟩
     exact exists_isReducedGroebnerBasis_lex_shape_of_surjective hI hint hsurj
 
-/-- **Shape position from the generators.** If `r` is monic and every `q_i` has smaller natural
-degree, the shape set `{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}` is the reduced Gröbner basis of the
-ideal it generates, for the lexicographic order `X_0 > ⋯ > X_n`. -/
+/-- *Shape position from the generators.* If {lean}`r` is monic and every $`q_i` has smaller natural
+degree, the shape set $`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}` is the reduced Gröbner basis
+of the ideal it generates, for the lexicographic order $`X_0 > \cdots > X_n`. -/
 theorem isReducedGroebnerBasis_lex_shape_span {r : Polynomial k} {q : Fin n → Polynomial k}
     (hr : r.Monic) (hq : ∀ i, (q i).natDegree < r.natDegree) :
     lex.IsReducedGroebnerBasis
@@ -279,12 +287,12 @@ theorem isReducedGroebnerBasis_lex_shape_span {r : Polynomial k} {q : Fin n → 
   simp only [← Polynomial.aeval_X_eq_toMvPolynomial] at hsI
   exact Polynomial.natDegree_le_of_dvd ((aeval_X_mem_iff_dvd_of_shape rfl).1 hsI) hs
 
-/-- **The shape lemma.** Let `I` be a proper ideal of `k[X_0, …, X_n]` whose quotient `A` is
-finite-dimensional, and `K` a field extension of `k` over which `I` has at least `dim A` points.
-The reduced Gröbner basis of `I` for the lexicographic order `X_0 > ⋯ > X_n` is
-`{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}` for a monic `r` of natural degree `dim A` and polynomials
-`q_i` of natural degree less than that of `r` if and only if the points of `I` over `K` have
-pairwise distinct last coordinates. -/
+/-- *The shape lemma.* Let {lean}`I` be a proper ideal of $`k[X_0, \ldots, X_n]` whose quotient $`A`
+is finite-dimensional, and {lean}`K` a field extension of {lean}`k` over which {lean}`I` has at
+least $`\dim A` points. The reduced Gröbner basis of {lean}`I` for the lexicographic order
+$`X_0 > \cdots > X_n` is $`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}` for a monic $`r` of
+natural degree $`\dim A` and polynomials $`q_i` of natural degree less than that of $`r` if and only
+if the points of {lean}`I` over {lean}`K` have pairwise distinct last coordinates. -/
 theorem exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus {K : Type*} [Field K]
     [Algebra k K] (I : Ideal (MvPolynomial (Fin (n + 1)) k)) (hI : I ≠ ⊤)
     [Module.Finite k (MvPolynomial (Fin (n + 1)) k ⧸ I)]
@@ -301,12 +309,13 @@ theorem exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus {K : Type*} 
     and_iff_right (IsIntegral.of_finite k _), I.aeval_mk_surjective_iff_injOn_zeroLocus _ hcard]
   simp only [aeval_X]
 
-/-- **The shape lemma for radical ideals.** Let `k` be a perfect field, `I` a proper radical ideal
-of `k[X_0, …, X_n]` whose quotient `A` is finite-dimensional, and `K` a separably closed field
-extension of `k`. The reduced Gröbner basis of `I` for the lexicographic order `X_0 > ⋯ > X_n` is
-`{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}` for a monic `r` of natural degree `dim A` and polynomials
-`q_i` of natural degree less than that of `r` if and only if the points of `I` over `K` have
-pairwise distinct last coordinates. -/
+/-- *The shape lemma for radical ideals.* Let {lean}`k` be a perfect field, {lean}`I` a proper
+radical ideal of $`k[X_0, \ldots, X_n]` whose quotient $`A` is finite-dimensional, and {lean}`K` a
+separably closed field extension of {lean}`k`. The reduced Gröbner basis of {lean}`I` for the
+lexicographic order $`X_0 > \cdots > X_n` is $`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}` for a
+monic $`r` of natural degree $`\dim A` and polynomials $`q_i` of natural degree less than that of
+$`r` if and only if the points of {lean}`I` over {lean}`K` have pairwise distinct last coordinates.
+-/
 theorem exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_of_isRadical [PerfectField k]
     (K : Type*) [Field K] [IsSepClosed K] [Algebra k K] (I : Ideal (MvPolynomial (Fin (n + 1)) k))
     (hI : I ≠ ⊤) [Module.Finite k (MvPolynomial (Fin (n + 1)) k ⧸ I)] (hrad : I.IsRadical) :
@@ -327,10 +336,11 @@ namespace TauCeti
 
 variable {k : Type*} [Field k] {n : ℕ}
 
-/-- The unit ideal of `k[X_0, …, X_n]` has a reduced lexicographic Gröbner basis of the shape
-`{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}`, with `r` monic of natural degree `dim A` and every `q_i`
-of smaller natural degree, if and only if `n = 0`. The quotient by the unit ideal is zero, so `r`
-would have natural degree `0`, and for `n ≠ 0` no `q_i` can have smaller natural degree. -/
+/-- The unit ideal of $`k[X_0, \ldots, X_n]` has a reduced lexicographic Gröbner basis of the shape
+$`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}`, with $`r` monic of natural degree $`\dim A` and
+every $`q_i` of smaller natural degree, if and only if $`n = 0`. The quotient by the unit ideal is
+zero, so $`r` would have natural degree $`0`, and for $`n \ne 0` no $`q_i` can have smaller natural
+degree. -/
 theorem exists_isReducedGroebnerBasis_lex_shape_top_iff :
     (∃ (r : Polynomial k) (q : Fin n → Polynomial k),
       r.Monic ∧
@@ -351,12 +361,13 @@ theorem exists_isReducedGroebnerBasis_lex_shape_top_iff :
     refine ⟨1, finZeroElim, Polynomial.monic_one, ?_, finZeroElim, ?_⟩ <;>
       simp [Module.finrank_zero_of_subsingleton]
 
-/-- **Properness is needed in the shape lemma.** Properness cannot be dropped from
-`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus` unless there is a single
-variable: for any field extension `K` of `k`, the shape lemma holds for every ideal of
-`k[X_0, …, X_n]` with finite-dimensional quotient and at least `dim A` points over `K`, the unit
-ideal included, if and only if `n = 0`. The unit ideal has no points, so they vacuously have
-distinct last coordinates, but for `n ≠ 0` its reduced basis `{1}` does not have the shape. -/
+/-- *Properness is needed in the shape lemma.* Properness cannot be dropped from
+{name}`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus` unless there is a single
+variable: for any field extension {lean}`K` of {lean}`k`, the shape lemma holds for every ideal of
+$`k[X_0, \ldots, X_n]` with finite-dimensional quotient and at least $`\dim A` points over
+{lean}`K`, the unit ideal included, if and only if $`n = 0`. The unit ideal has no points, so they
+vacuously have distinct last coordinates, but for $`n \ne 0` its reduced basis $`\{1\}` does not
+have the shape. -/
 theorem forall_exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_iff (K : Type*)
     [Field K] [Algebra k K] :
     (∀ (I : Ideal (MvPolynomial (Fin (n + 1)) k))

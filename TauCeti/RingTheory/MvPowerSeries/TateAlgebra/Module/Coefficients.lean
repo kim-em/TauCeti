@@ -9,23 +9,31 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 import Mathlib.Topology.WithTopology
 
+set_option doc.verso true
+
 /-!
 # The coefficient model of module-valued restricted series
 
-At unit polyradius, a restricted family with coefficients in a seminormed additive group `E` is
+At unit polyradius, a restricted family with coefficients in a seminormed additive group $`E` is
 precisely a null family on the discrete exponent set. Taking coefficients identifies the carrier
-`IsRestrictedFamily.Gauss (fun _ : σ ↦ 1) E` with `C₀(WithDiscreteTopology (σ →₀ ℕ), E)`. The
-coefficient equivalence preserves the Gauss seminorm defined in `Module.Norm`. It is a norm when
-the coefficient seminorm is a norm, and it is complete when the coefficient space is complete.
+{name (full := TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss)}`IsRestrictedFamily.Gauss` at the
+constant polyradius $`1` on $`\sigma`, with values in $`E`, with the space
+$`C_0(\sigma \to_0 \mathbb{N}, E)` ({name}`ZeroAtInftyContinuousMap`) on the exponent set
+$`\sigma \to_0 \mathbb{N}` with the discrete topology ({name}`WithDiscreteTopology`). The
+coefficient equivalence preserves the Gauss seminorm defined in
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm`. It is a norm when the
+coefficient seminorm is a norm, and it is complete when the coefficient space is complete.
 
 The coefficient comparison is linearly isometric for every bounded coefficient-module action,
 and sends single-coefficient families to the corresponding coordinate vectors. For ring-valued
 coefficients this norm agrees with the existing unit Gauss norm.
 
-The scalar coefficient comparison in `TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Coefficients`
-specializes this construction; `IsRestrictedFamily.Gauss.norm_subringLinearEquiv` identifies its
-norm with the scalar Gauss norm. The coefficient comparison uses the coordinate expansion of
-`ZeroAtInftyContinuousMap`.
+The scalar coefficient comparison in
+{module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Coefficients` specializes this
+construction;
+{name (full := TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.norm_subringLinearEquiv)}`IsRestrictedFamily.Gauss.norm_subringLinearEquiv`
+identifies its norm with the scalar Gauss norm. The coefficient comparison uses the coordinate
+expansion of {name}`ZeroAtInftyContinuousMap`.
 
 The one-field wrapper retains the existing algebraic restricted-family carrier, but its Gauss
 topology is distinct from the subgroup's inherited pointwise topology. Only the additive and
@@ -33,7 +41,7 @@ module structures are transported from that subgroup.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section
@@ -110,7 +118,7 @@ section Module
 
 variable (R : Type*) [SeminormedRing R] [Module R E] [IsBoundedSMul R E]
 
-/-- Taking coefficients identifies unit-radius restricted families with the discrete `c₀`
+/-- Taking coefficients identifies unit-radius restricted families with the discrete $`c_0`
 model, preserving the scalar action and the sup seminorm. -/
 noncomputable def coeffLinearIsometryEquiv :
     Gauss (fun _ : σ ↦ 1) E ≃ₗᵢ[R]

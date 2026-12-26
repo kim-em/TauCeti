@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Defs
 import Mathlib.Logic.Equiv.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countably many submodules of a countable Noetherian module
@@ -17,7 +20,7 @@ countably many submodules. In particular a countable Noetherian ring has countab
 
 ## Main results
 
-* `Submodule.countable_of_isNoetherian`: a countable Noetherian module has countably many
+* {forward}`Submodule.countable_of_isNoetherian`: a countable Noetherian module has countably many
   submodules.
 -/
 

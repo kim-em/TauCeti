@@ -8,49 +8,54 @@ module
 public import TauCeti.RingTheory.LaurentSeries.LaurentPolynomial
 public import TauCeti.RingTheory.NovikovSeries.Multiplication
 public import TauCeti.RingTheory.NovikovSeries.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Novikov series on the integers are Laurent series
 
-For the exponent group `ℤ` with the period map `k ↦ k` (`Int.castAddHom ℝ`), the Novikov
-support condition says exactly that the support is bounded below
-(`TauCeti.NovikovSeries.forall_finite_lt_iff_bddBelow_support`). Hence the Novikov series are the
-formal Laurent series `R⸨X⸩ = HahnSeries ℤ R` of Mathlib, with the same coefficients. This file
-constructs that comparison as a ring isomorphism `TauCeti.NovikovSeries.toLaurentSeries`. It sends
-the monomial `r e^n` to `r Xⁿ`, and it restricts on finitely supported series to the inclusion
-`LaurentPolynomial.toLaurentSeries` of Laurent polynomials, the group ring `R[ℤ]`.
+For the exponent group $`\mathbb{Z}` with the period map $`k \mapsto k` ({lean}`Int.castAddHom ℝ`),
+the Novikov support condition says exactly that the support is bounded below
+({name}`TauCeti.NovikovSeries.forall_finite_lt_iff_bddBelow_support`). Hence the Novikov series are
+the formal Laurent series $`R(\!(X)\!) = \operatorname{HahnSeries}(\mathbb{Z}, R)` of Mathlib, with
+the same coefficients. This file constructs that comparison as a ring isomorphism
+{forward}`TauCeti.NovikovSeries.toLaurentSeries`. It sends the monomial $`r e^n` to $`r X^n`, and it
+restricts on finitely supported series to the inclusion {name}`LaurentPolynomial.toLaurentSeries` of
+Laurent polynomials, the group ring $`R[\mathbb{Z}]`.
 
-Over a field `K`, the comparison also matches the topologies: the period filtration `U_D` is the
-closed ball `v ≤ exp (-D)` of the `X`-adic valuation
-(`TauCeti.NovikovSeries.valuation_toLaurentSeries_le_exp_iff`), and the comparison is a uniform
-equivalence between the period topology and the valuation topology
-(`TauCeti.NovikovSeries.toLaurentSeriesUniformEquiv`). Through it, the circle-valued Novikov
-complexes with coefficients in `Nov(ℤ, ℤ, id)` can be computed with the Laurent-series API of
-Mathlib.
+Over a field $`K`, the comparison also matches the topologies: the period filtration $`U_D` is the
+closed ball $`v \le \exp (-D)` of the $`X`-adic valuation
+({forward}`TauCeti.NovikovSeries.valuation_toLaurentSeries_le_exp_iff`), and the comparison is a
+uniform equivalence between the period topology and the valuation topology
+({forward}`TauCeti.NovikovSeries.toLaurentSeriesUniformEquiv`). Through it, the circle-valued
+Novikov complexes with coefficients in
+$`\operatorname{Nov}(\mathbb{Z}, \mathbb{Z}, \operatorname{id})` can be computed with the
+Laurent-series API of Mathlib.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.toLaurentSeries`: the coefficient-preserving ring isomorphism between
-  Novikov series on `ℤ` for the period map `k ↦ k` and Laurent series.
-* `TauCeti.NovikovSeries.toLaurentSeriesUniformEquiv`: over a field, the same map as a uniform
-  equivalence for the period and valuation topologies.
+* {forward}`TauCeti.NovikovSeries.toLaurentSeries`: the coefficient-preserving ring isomorphism
+  between Novikov series on $`\mathbb{Z}` for the period map $`k \mapsto k` and Laurent series.
+* {forward}`TauCeti.NovikovSeries.toLaurentSeriesUniformEquiv`: over a field, the same map as a
+  uniform equivalence for the period and valuation topologies.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.toLaurentSeries_single` and
-  `TauCeti.NovikovSeries.toLaurentSeries_ofAddMonoidAlgebra`: the comparison sends monomials to
-  monomials and restricts to the inclusion of Laurent polynomials.
-* `TauCeti.NovikovSeries.toLaurentSeries_algebraMap`: for an `S`-algebra `R`, the comparison
-  commutes with `algebraMap S`.
-* `TauCeti.NovikovSeries.valuation_toLaurentSeries_le_exp_iff`: the period filtration corresponds
-  to the valuation filtration.
-* `TauCeti.NovikovSeries.tendsto_toLaurentSeries_iff`: the comparison and its inverse preserve
-  convergence.
+* {forward}`TauCeti.NovikovSeries.toLaurentSeries_single` and
+  {forward}`TauCeti.NovikovSeries.toLaurentSeries_ofAddMonoidAlgebra`: the comparison sends
+  monomials to monomials and restricts to the inclusion of Laurent polynomials.
+* {forward}`TauCeti.NovikovSeries.toLaurentSeries_algebraMap`: for an $`S`-algebra $`R`, the
+  comparison commutes with {forward_lean}`algebraMap S`.
+* {forward}`TauCeti.NovikovSeries.valuation_toLaurentSeries_le_exp_iff`: the period filtration
+  corresponds to the valuation filtration.
+* {forward}`TauCeti.NovikovSeries.tendsto_toLaurentSeries_iff`: the comparison and its inverse
+  preserve convergence.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -72,8 +77,8 @@ section Semiring
 
 variable [Semiring R]
 
-/-- Novikov series on `ℤ` for the period map `k ↦ k` are the Laurent series: the ring isomorphism
-which keeps every coefficient. -/
+/-- Novikov series on $`\mathbb{Z}` for the period map $`k \mapsto k` are the Laurent series: the
+ring isomorphism which keeps every coefficient. -/
 def toLaurentSeries : NovikovSeries R ℤ (Int.castAddHom ℝ) ≃+* R⸨X⸩ where
   toFun a := HahnSeries.ofSuppBddBelow a.coeff <|
     a.bddBelow_support_int.mono fun _ => mem_support.2
@@ -103,7 +108,7 @@ theorem support_toLaurentSeries (a : NovikovSeries R ℤ (Int.castAddHom ℝ)) :
     (toLaurentSeries a).support = a.support :=
   Set.ext fun _ => mem_support.symm
 
-/-- The comparison sends the monomial `r e^n` to the Laurent monomial `r Xⁿ`. -/
+/-- The comparison sends the monomial $`r e^n` to the Laurent monomial $`r X^n`. -/
 @[simp]
 theorem toLaurentSeries_single (n : ℤ) (r : R) :
     toLaurentSeries (single n r : NovikovSeries R ℤ (Int.castAddHom ℝ)) =
@@ -114,16 +119,17 @@ theorem toLaurentSeries_single (n : ℤ) (r : R) :
   · rw [hk, coeff_single_same]
   · exact coeff_single_of_ne hk r
 
-/-- For an `S`-algebra `R`, the comparison is compatible with the `S`-algebra structures: it
-sends the constant series `algebraMap S _ s` to the constant Laurent series. -/
+/-- For an {lean}`S`-algebra {lean}`R`, the comparison is compatible with the {lean}`S`-algebra
+structures: it sends the constant series $`\operatorname{algebraMap}(S, \_, s)` to the constant
+Laurent series. -/
 theorem toLaurentSeries_algebraMap {S : Type*} [CommSemiring S] [Algebra S R] (s : S) :
     toLaurentSeries (algebraMap S (NovikovSeries R ℤ (Int.castAddHom ℝ)) s) =
       algebraMap S R⸨X⸩ s := by
   rw [NovikovSeries.algebraMap_apply, toLaurentSeries_single, HahnSeries.algebraMap_apply,
     HahnSeries.C_apply]
 
-/-- On the group ring `R[ℤ] = R[T;T⁻¹]`, the comparison restricts to the inclusion of Laurent
-polynomials into Laurent series. -/
+/-- On the group ring $`R[\mathbb{Z}]` = {lean}`R[T;T⁻¹]`, the comparison restricts to the inclusion
+of Laurent polynomials into Laurent series. -/
 @[simp]
 theorem toLaurentSeries_ofAddMonoidAlgebra (p : R[T;T⁻¹]) :
     toLaurentSeries (ofAddMonoidAlgebra p : NovikovSeries R ℤ (Int.castAddHom ℝ)) =
@@ -137,7 +143,7 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- The period filtration `U_D` corresponds to the closed ball `v ≤ exp (-D)` of the `X`-adic
+/-- The period filtration $`U_D` corresponds to the closed ball $`v \le \exp (-D)` of the $`X`-adic
 valuation on Laurent series. -/
 theorem valuation_toLaurentSeries_le_exp_iff {a : NovikovSeries K ℤ (Int.castAddHom ℝ)}
     {D : ℤ} :
@@ -145,8 +151,8 @@ theorem valuation_toLaurentSeries_le_exp_iff {a : NovikovSeries K ℤ (Int.castA
       a ∈ periodFiltration K (Int.castAddHom ℝ) D := by
   simp [LaurentSeries.valuation_le_iff_coeff_lt_eq_zero]
 
-/-- A family of Novikov series on `ℤ` converges in the period topology if and only if its image
-converges in the valuation topology on Laurent series. -/
+/-- A family of Novikov series on $`\mathbb{Z}` converges in the period topology if and only if its
+image converges in the valuation topology on Laurent series. -/
 theorem tendsto_toLaurentSeries_iff {ι : Type*} {l : Filter ι}
     {f : ι → NovikovSeries K ℤ (Int.castAddHom ℝ)} {a : NovikovSeries K ℤ (Int.castAddHom ℝ)} :
     Tendsto (fun i => toLaurentSeries (f i)) l (𝓝 (toLaurentSeries a)) ↔ Tendsto f l (𝓝 a) := by
@@ -179,8 +185,8 @@ theorem continuous_toLaurentSeries_symm :
     simp only [RingEquiv.apply_symm_apply]
     exact tendsto_id
 
-/-- Over a field, the comparison between Novikov series on `ℤ` and Laurent series is a uniform
-equivalence for the period topology and the `X`-adic valuation topology. -/
+/-- Over a field, the comparison between Novikov series on $`\mathbb{Z}` and Laurent series is a
+uniform equivalence for the period topology and the $`X`-adic valuation topology. -/
 def toLaurentSeriesUniformEquiv : NovikovSeries K ℤ (Int.castAddHom ℝ) ≃ᵤ K⸨X⸩ where
   toEquiv := toLaurentSeries.toEquiv
   uniformContinuous_toFun := uniformContinuous_addMonoidHom_of_continuous

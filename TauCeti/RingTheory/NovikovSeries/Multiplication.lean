@@ -11,81 +11,94 @@ public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Algebra.MonoidAlgebra.Defs
 public import Mathlib.RingTheory.Ideal.Operations
 import Mathlib.RingTheory.Ideal.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of Novikov series
 
-Let `H` be an additive monoid with a period homomorphism `N : H →+ ℝ`. The product of two
-Novikov series `a` and `b` is their convolution
-`(a * b).coeff h = ∑ a.coeff u * b.coeff v`, the sum running over the pairs `(u, v)` with
-`u + v = h` and both coefficients nonzero. There are only finitely many such pairs
-(`NovikovSeries.finite_setOf_add_eq`), because the periods of each support are bounded below and
-only finitely many exponents of a series lie below any period cutoff. With this product the
-Novikov series form a ring, the Novikov completion of the group ring `R[H]` along the period
-filtration: it is the coefficient ring of the Novikov complex of a closed one-form and of capped
-Hamiltonian Floer complexes.
+Let $`H` be an additive monoid with a period homomorphism $`N : H \to \mathbb{R}`. The product of two
+Novikov series $`a` and $`b` is their convolution
+$`\operatorname{coeff}(a \cdot b, h) = \sum \operatorname{coeff}(a, u) \cdot \operatorname{coeff}(b, v)`,
+the sum running over the pairs $`(u, v)` with $`u + v = h` and both coefficients nonzero. There are
+only finitely many such pairs
+({name (full := TauCeti.NovikovSeries.finite_setOf_add_eq)}`NovikovSeries.finite_setOf_add_eq`),
+because the periods of each support are bounded below and only finitely many exponents of a series
+lie below any period cutoff. With this product the Novikov series form a ring, the Novikov
+completion of the group ring $`R[H]` along the period filtration: it is the coefficient ring of the
+Novikov complex of a closed one-form and of capped Hamiltonian Floer complexes.
 
 All ring laws are proved by finite-support arguments. The basic tool is
-`NovikovSeries.coeff_mul_eq_sum`: a coefficient of a product may be computed as a sum over any
-finite set of pairs adding up to the exponent which contains every pair of support exponents.
-Associativity is proved once for convolutions along any compatible biadditive coefficient maps
-(`NovikovSeries.convolution_assoc`), and rests on the uniform cutoff lemma
-`NovikovSeries.finite_setOf_period_add_add_lt` for triples of support exponents, from
-`TauCeti.RingTheory.NovikovSeries.Basic`. The same statement gives the module laws of Novikov
-series acting on vector-valued Novikov series, in `TauCeti.RingTheory.NovikovSeries.BaseChange`.
+{forward (full := TauCeti.NovikovSeries.coeff_mul_eq_sum)}`NovikovSeries.coeff_mul_eq_sum`: a
+coefficient of a product may be computed as a sum over any finite set of pairs adding up to the
+exponent which contains every pair of support exponents. Associativity is proved once for
+convolutions along any compatible biadditive coefficient maps
+({forward (full := TauCeti.NovikovSeries.convolution_assoc)}`NovikovSeries.convolution_assoc`), and
+rests on the uniform cutoff lemma
+{name (full := TauCeti.NovikovSeries.finite_setOf_period_add_add_lt)}`NovikovSeries.finite_setOf_period_add_add_lt`
+for triples of support exponents, from {module}`TauCeti.RingTheory.NovikovSeries.Basic`. The same
+statement gives the module laws of Novikov series acting on vector-valued Novikov series, in
+{module -checked}`TauCeti.RingTheory.NovikovSeries.BaseChange`.
 
-The arrangement of the instances follows Mathlib's `HahnSeries` in
-`Mathlib/RingTheory/HahnSeries/Multiplication.lean`; the support arguments are different, since
-`H` carries no order here.
+The arrangement of the instances follows Mathlib's
+{name (scope := "Mathlib.RingTheory.HahnSeries.Basic")}`HahnSeries` in
+{module -checked}`Mathlib.RingTheory.HahnSeries.Multiplication`; the support arguments are
+different, since $`H` carries no order here.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.convolution`: the convolution of Novikov series along an additive
-  bilinear map of their coefficients. Its `R`-bilinear version along an `R`-bilinear map is
-  `TauCeti.NovikovSeries.convolutionₗ`, in `TauCeti.RingTheory.NovikovSeries.Convolution`.
-* `TauCeti.NovikovSeries.instMul`: the convolution product, along multiplication.
-* `TauCeti.NovikovSeries.instSemiring`, `TauCeti.NovikovSeries.instCommRing`, ...: the
-  (commutative) (semi)ring structures, with unit the monomial `single 0 1`.
-* `TauCeti.NovikovSeries.instAlgebra`: for an `S`-algebra `R`, Novikov series over `R` form an
-  `S`-algebra, with `algebraMap S _ s = single 0 (algebraMap S R s)`.
-* `TauCeti.NovikovSeries.coeffZeroRingEquiv`: over a trivial exponent group, Novikov series are
-  identified with their constant coefficients.
-* `TauCeti.NovikovSeries.ofAddMonoidAlgebra`: the group ring `R[H]` as a subring of Novikov
-  series, by its coefficient map.
-* `TauCeti.NovikovSeries.addMonoidAlgebraRingEquiv`: for the zero period map, the group ring
-  `R[H]` is isomorphic to `Nov(R, H, 0)`.
+* {forward}`TauCeti.NovikovSeries.convolution`: the convolution of Novikov series along an additive
+  bilinear map of their coefficients. Its $`R`-bilinear version along an $`R`-bilinear map is
+  {name (scope := "TauCeti.RingTheory.NovikovSeries.Convolution")}`TauCeti.NovikovSeries.convolutionₗ`,
+  in {module -checked}`TauCeti.RingTheory.NovikovSeries.Convolution`.
+* {forward}`TauCeti.NovikovSeries.instMul`: the convolution product, along multiplication.
+* {forward}`TauCeti.NovikovSeries.instSemiring`, {forward}`TauCeti.NovikovSeries.instCommRing`, ...:
+  the (commutative) (semi)ring structures, with unit the monomial
+  {forward_lean (ns := TauCeti.NovikovSeries)}`single 0 1`.
+* {forward}`TauCeti.NovikovSeries.instAlgebra`: for an $`S`-algebra $`R`, Novikov series over $`R`
+  form an $`S`-algebra, with
+  $`\operatorname{algebraMap}(S, \_, s) = \operatorname{single}(0, \operatorname{algebraMap}(S, R, s))`.
+* {forward}`TauCeti.NovikovSeries.coeffZeroRingEquiv`: over a trivial exponent group, Novikov series
+  are identified with their constant coefficients.
+* {forward}`TauCeti.NovikovSeries.ofAddMonoidAlgebra`: the group ring $`R[H]` as a subring of
+  Novikov series, by its coefficient map.
+* {forward}`TauCeti.NovikovSeries.addMonoidAlgebraRingEquiv`: for the zero period map, the group
+  ring $`R[H]` is isomorphic to $`\operatorname{Nov}(R, H, 0)`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.coeff_convolution_eq_sum`, `TauCeti.NovikovSeries.coeff_mul_eq_sum`:
-  computing a coefficient of a convolution or a product over any finite set of pairs containing
-  the pairs of support exponents.
-* `TauCeti.NovikovSeries.convolution_add_left`, `TauCeti.NovikovSeries.convolution_add_right`: the
-  convolution is biadditive.
-* `TauCeti.NovikovSeries.convolution_assoc`: convolution is associative along biadditive
-  maps satisfying `B (B₁ x y) z = B' x (B₂ y z)`.
-* `TauCeti.NovikovSeries.convolution_flip`: over a commutative exponent monoid, convolution
-  along `B.flip` is convolution along `B` with the two series exchanged.
-* `TauCeti.NovikovSeries.support_mul_subset`: the support of a product lies in the sum of the
-  supports.
-* `TauCeti.NovikovSeries.convolution_single_single`, `TauCeti.NovikovSeries.single_mul_single`
-  and `TauCeti.NovikovSeries.single_pow`: monomials multiply by adding exponents.
-* `TauCeti.NovikovSeries.unitsSingle`, `TauCeti.NovikovSeries.isUnit_single`: over an additive
-  group, a monomial `u e^g` with unit coefficient is a unit, with inverse `u⁻¹ e^(-g)`.
-* `TauCeti.NovikovSeries.ofAddMonoidAlgebra_injective`: the group ring embeds into Novikov series,
-  and `TauCeti.NovikovSeries.mem_range_ofAddMonoidAlgebra_iff` identifies its image as the series
-  of finite support.
-  Over an additive group `H` and for nontrivial `R`, by
-  `TauCeti.NovikovSeries.ofFinsupp_surjective_iff` this embedding is onto exactly when `N = 0`.
-* `TauCeti.NovikovSeries.ofAddMonoidAlgebra_bijective_of_eq_zero`: for the zero period map every
-  Novikov series is finitely supported, so the embedding is onto.
+* {forward}`TauCeti.NovikovSeries.coeff_convolution_eq_sum`,
+  {forward}`TauCeti.NovikovSeries.coeff_mul_eq_sum`: computing a coefficient of a convolution or a
+  product over any finite set of pairs containing the pairs of support exponents.
+* {forward}`TauCeti.NovikovSeries.convolution_add_left`,
+  {forward}`TauCeti.NovikovSeries.convolution_add_right`: the convolution is biadditive.
+* {forward}`TauCeti.NovikovSeries.convolution_assoc`: convolution is associative along biadditive
+  maps satisfying $`B(B_1(x, y), z) = B'(x, B_2(y, z))`.
+* {forward}`TauCeti.NovikovSeries.convolution_flip`: over a commutative exponent monoid, convolution
+  along {name}`AddMonoidHom.flip` of $`B` is convolution along $`B` with the two series exchanged.
+* {forward}`TauCeti.NovikovSeries.support_mul_subset`: the support of a product lies in the sum of
+  the supports.
+* {forward}`TauCeti.NovikovSeries.convolution_single_single`,
+  {forward}`TauCeti.NovikovSeries.single_mul_single` and
+  {forward}`TauCeti.NovikovSeries.single_pow`: monomials multiply by adding exponents.
+* {forward}`TauCeti.NovikovSeries.unitsSingle`, {forward}`TauCeti.NovikovSeries.isUnit_single`: over
+  an additive group, a monomial $`u e^g` with unit coefficient is a unit, with inverse
+  $`u^{-1} e^{-g}`.
+* {forward}`TauCeti.NovikovSeries.ofAddMonoidAlgebra_injective`: the group ring embeds into Novikov
+  series, and {forward}`TauCeti.NovikovSeries.mem_range_ofAddMonoidAlgebra_iff` identifies its image
+  as the series of finite support. Over an additive group $`H` and for nontrivial $`R`, by
+  {name}`TauCeti.NovikovSeries.ofFinsupp_surjective_iff` this embedding is onto exactly when
+  $`N = 0`.
+* {forward}`TauCeti.NovikovSeries.ofAddMonoidAlgebra_bijective_of_eq_zero`: for the zero period map
+  every Novikov series is finitely supported, so the embedding is onto.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
 -/
 
@@ -108,9 +121,11 @@ section Convolution
 variable {U V W : Type*} [AddZeroClass H] {N : H →+ ℝ} [AddZeroClass V] [AddZeroClass W]
   [AddCommMonoid U]
 
-/-- The convolution of Novikov series along an additive bilinear map `B`: the coefficient at `h`
-is the finite sum of `B (v.coeff u) (w.coeff u')` over the pairs `(u, u')` of support exponents
-with `u + u' = h`. The product of Novikov series is the convolution along multiplication. -/
+/-- The convolution of Novikov series along an additive bilinear map {lean}`B`: the coefficient at
+$`h` is the finite sum of $`B(\operatorname{coeff}(v, u), \operatorname{coeff}(w, u'))` over the
+pairs $`(u, u')` of support exponents with $`u + u' = h`. The product of Novikov series is the
+convolution along multiplication.
+-/
 def convolution (B : V →+ W →+ U) (v : NovikovSeries V H N) (w : NovikovSeries W H N) :
     NovikovSeries U H N where
   coeff h := ∑ p ∈ (finite_setOf_add_eq v w h).toFinset, B (v.coeff p.1) (w.coeff p.2)
@@ -120,15 +135,16 @@ def convolution (B : V →+ W →+ U) (v : NovikovSeries V H N) (w : NovikovSeri
     rw [Set.Finite.mem_toFinset] at hp
     exact ⟨p, ⟨by rw [hp.1]; exact hC, hp.2⟩, hp.1⟩
 
-/-- The coefficient at `h` of a convolution, as a sum over the finite set of pairs of support
-exponents adding up to `h`. -/
+/-- The coefficient at {lean}`h` of a convolution, as a sum over the finite set of pairs of support
+exponents adding up to {lean}`h`. -/
 theorem coeff_convolution (B : V →+ W →+ U) (v : NovikovSeries V H N) (w : NovikovSeries W H N)
     (h : H) : (convolution B v w).coeff h =
       ∑ p ∈ (finite_setOf_add_eq v w h).toFinset, B (v.coeff p.1) (w.coeff p.2) :=
   (rfl)
 
-/-- A coefficient of a convolution is the sum of `B (v.coeff p.1) (w.coeff p.2)` over any finite
-set of pairs `p` with `p.1 + p.2 = h` containing every such pair of support exponents. -/
+/-- A coefficient of a convolution is the sum of
+{lean}`fun p : H × H => B (v.coeff p.1) (w.coeff p.2)` over any finite set of pairs $`p` with
+$`p_1 + p_2 = h` containing every such pair of support exponents. -/
 theorem coeff_convolution_eq_sum {B : V →+ W →+ U} {v : NovikovSeries V H N}
     {w : NovikovSeries W H N} {h : H} {s : Finset (H × H)} (hs : ∀ p ∈ s, p.1 + p.2 = h)
     (hvw : ∀ u u', u + u' = h → v.coeff u ≠ 0 → w.coeff u' ≠ 0 → (u, u') ∈ s) :
@@ -144,8 +160,9 @@ theorem coeff_convolution_eq_sum {B : V →+ W →+ U} {v : NovikovSeries V H N}
     · rw [hw, map_zero]
     exact absurd ⟨hs p hps, hv, hw⟩ hp
 
-/-- A coefficient of a convolution as a sum over a finite set `F`, mapped injectively by `f` onto a
-set of pairs adding up to `h` which contains every pair of support exponents. -/
+/-- A coefficient of a convolution as a sum over a finite set {lean}`F`, mapped injectively by
+{lean}`f` onto a set of pairs adding up to {lean}`h` which contains every pair of support exponents.
+-/
 theorem coeff_convolution_eq_sum_of_injOn {ι : Type*} {B : V →+ W →+ U}
     {v : NovikovSeries V H N} {w : NovikovSeries W H N} {h : H} {F : Finset ι} {f : ι → H × H}
     (hf : ∀ t ∈ F, (f t).1 + (f t).2 = h)
@@ -158,10 +175,11 @@ theorem coeff_convolution_eq_sum_of_injOn {ι : Type*} {B : V →+ W →+ U}
   obtain ⟨t, ht, rfl⟩ := mem_image.1 hp
   exact hf t ht
 
-/-- A coefficient of a convolution regrouped along the fibres of a map `f` from a finite set `T`
-onto a set of pairs adding up to `h` which contains every pair of support exponents: if each term
-`B (v.coeff u) (w.coeff u')` is the sum of `g` over the fibre of `f` above `(u, u')`, then the
-coefficient is the sum of `g` over `T`. -/
+/-- A coefficient of a convolution regrouped along the fibres of a map {lean}`f` from a finite set
+{lean}`T` onto a set of pairs adding up to {lean}`h` which contains every pair of support exponents:
+if each term $`B(\operatorname{coeff}(v, u), \operatorname{coeff}(w, u'))` is the sum of {lean}`g`
+over the fibre of {lean}`f` above $`(u, u')`, then the coefficient is the sum of {lean}`g` over
+{lean}`T`. -/
 private theorem coeff_convolution_eq_sum_fibre {ι : Type*} [DecidableEq H] {B : V →+ W →+ U}
     {v : NovikovSeries V H N} {w : NovikovSeries W H N} {h : H} {T : Finset ι} {f : ι → H × H}
     (g : ι → U) (hf : ∀ t ∈ T, (f t).1 + (f t).2 = h)
@@ -174,9 +192,9 @@ private theorem coeff_convolution_eq_sum_fibre {ι : Type*} [DecidableEq H] {B :
   · obtain ⟨t, ht, rfl⟩ := mem_image.1 hp
     exact hf t ht
 
-/-- The coefficient at `h` of the convolution of `v` and `w` as a sum over the union of the pairs
-of support exponents of `v₁, w₁` and of `v₂, w₂` adding up to `h`, provided these cover the pairs
-of support exponents of `v, w`. -/
+/-- The coefficient at {lean}`h` of the convolution of {lean}`v` and {lean}`w` as a sum over the
+union of the pairs of support exponents of $`v_1, w_1` and of $`v_2, w_2` adding up to {lean}`h`,
+provided these cover the pairs of support exponents of $`v, w`. -/
 private theorem coeff_convolution_eq_sum_union [DecidableEq H] {B : V →+ W →+ U}
     {v : NovikovSeries V H N} {w : NovikovSeries W H N} (v₁ v₂ : NovikovSeries V H N)
     (w₁ w₂ : NovikovSeries W H N) {h : H}
@@ -241,7 +259,8 @@ theorem convolution_single_single (B : V →+ W →+ U) (g g' : H) (x : V) (y : 
     subst hu hu'
     exact mem_filter.2 ⟨mem_singleton_self _, huu'⟩
 
-/-- Convolving on the left with a constant series `single 0 x` applies `B x` to each coefficient. -/
+/-- Convolving on the left with a constant series {lean}`single 0 x` applies {lean}`B x` to each
+coefficient. -/
 theorem coeff_convolution_single_zero_left (B : V →+ W →+ U) (x : V) (w : NovikovSeries W H N)
     (h : H) : (convolution B (single 0 x) w).coeff h = B x (w.coeff h) := by
   rw [coeff_convolution_eq_sum (s := {(0, h)}) (fun p hp => by rw [mem_singleton.1 hp, zero_add])
@@ -251,7 +270,7 @@ theorem coeff_convolution_single_zero_left (B : V →+ W →+ U) (x : V) (w : No
   rw [zero_add] at huu'
   rw [huu', mem_singleton]
 
-/-- Convolving on the right with a constant series `single 0 y` applies `B · y` to each
+/-- Convolving on the right with a constant series {lean}`single 0 y` applies $`B \cdot y` to each
 coefficient. -/
 theorem coeff_convolution_single_zero_right (B : V →+ W →+ U) (v : NovikovSeries V H N) (y : W)
     (h : H) : (convolution B v (single 0 y)).coeff h = B (v.coeff h) y := by
@@ -291,9 +310,10 @@ section ConvolutionAssoc
 variable [AddMonoid H] {N : H →+ ℝ} {V₁ V₂ V₃ W W' U : Type*} [AddZeroClass V₁] [AddZeroClass V₂]
   [AddZeroClass V₃] [AddCommMonoid W] [AddCommMonoid W'] [AddCommMonoid U]
 
-/-- The coefficient at `h` of an iterated convolution `(a ⋆ b) ⋆ c`, along `B₁` and then `B`, is
-the sum of `B (B₁ (a.coeff u) (b.coeff v)) (c.coeff w)` over the finitely many triples of support
-exponents with `u + v + w = h`. -/
+/-- The coefficient at {lean}`h` of an iterated convolution $`(a \star b) \star c`, along {lean}`B₁`
+and then {lean}`B`, is the sum of
+$`B(B_1(\operatorname{coeff}(a, u), \operatorname{coeff}(b, v)), \operatorname{coeff}(c, w))` over
+the finitely many triples of support exponents with $`u + v + w = h`. -/
 theorem coeff_convolution_convolution_eq_sum (B₁ : V₁ →+ V₂ →+ W) (B : W →+ V₃ →+ U)
     (a : NovikovSeries V₁ H N) (b : NovikovSeries V₂ H N) (c : NovikovSeries V₃ H N) (h : H) :
     (convolution B (convolution B₁ a b) c).coeff h =
@@ -324,9 +344,10 @@ theorem coeff_convolution_convolution_eq_sum (B₁ : V₁ →+ V₂ →+ W) (B :
   · simp only [Prod.mk.injEq] at h₁₂
     exact Prod.ext h₁₂.1 (Prod.ext h₁₂.2 ((hF t₁ ht₁).2.trans (hF t₂ ht₂).2.symm))
 
-/-- The coefficient at `h` of an iterated convolution `a ⋆ (b ⋆ c)`, along `B₂` and then `B'`, is
-the sum of `B' (a.coeff u) (B₂ (b.coeff v) (c.coeff w))` over the finitely many triples of support
-exponents with `u + v + w = h`. -/
+/-- The coefficient at {lean}`h` of an iterated convolution $`a \star (b \star c)`, along {lean}`B₂`
+and then {lean}`B'`, is the sum of
+$`B'(\operatorname{coeff}(a, u), B_2(\operatorname{coeff}(b, v), \operatorname{coeff}(c, w)))` over
+the finitely many triples of support exponents with $`u + v + w = h`. -/
 theorem coeff_convolution_convolution_eq_sum' (B₂ : V₂ →+ V₃ →+ W') (B' : V₁ →+ W' →+ U)
     (a : NovikovSeries V₁ H N) (b : NovikovSeries V₂ H N) (c : NovikovSeries V₃ H N) (h : H) :
     (convolution B' a (convolution B₂ b c)).coeff h =
@@ -356,11 +377,11 @@ theorem coeff_convolution_convolution_eq_sum' (B₂ : V₂ →+ V₃ →+ W') (B
     rw [add_assoc, hvz, ← add_assoc]
     exact ((hT t).1 ht).1
 
-/-- **Associativity of convolution.** Convolving along `B₁` and then `B` agrees with convolving
-along `B₂` and then `B'` whenever the coefficient maps satisfy
-`B (B₁ x y) z = B' x (B₂ y z)`. For `B₁ = B = B₂ = B'` the multiplication of a semiring this is the
-associativity of the product of Novikov series; for scalar multiplication it is the law
-`(a * b) • v = a • (b • v)`. -/
+/-- *Associativity of convolution.* Convolving along {lean}`B₁` and then {lean}`B` agrees with
+convolving along {lean}`B₂` and then {lean}`B'` whenever the coefficient maps satisfy
+$`B(B_1(x, y), z) = B'(x, B_2(y, z))`. For $`B_1 = B = B_2 = B'` the multiplication of a semiring
+this is the associativity of the product of Novikov series; for scalar multiplication it is the law
+$`(a \cdot b) \cdot v = a \cdot (b \cdot v)`. -/
 theorem convolution_assoc (B₁ : V₁ →+ V₂ →+ W) (B : W →+ V₃ →+ U) (B₂ : V₂ →+ V₃ →+ W')
     (B' : V₁ →+ W' →+ U) (hB : ∀ x y z, B (B₁ x y) z = B' x (B₂ y z))
     (a : NovikovSeries V₁ H N) (b : NovikovSeries V₂ H N) (c : NovikovSeries V₃ H N) :
@@ -376,9 +397,10 @@ section ConvolutionFlip
 variable [AddCommMonoid H] {N : H →+ ℝ} {U V W : Type*} [AddZeroClass V] [AddZeroClass W]
   [AddCommMonoid U]
 
-/-- **Convolution along the flipped map.** Over a commutative exponent monoid, convolving `w` and
-`v` along `B.flip` is convolving `v` and `w` along `B`. For the multiplication of a commutative
-semiring this is the commutativity of the product of Novikov series. -/
+/-- *Convolution along the flipped map.* Over a commutative exponent monoid, convolving {lean}`w`
+and {lean}`v` along {lean}`B.flip` is convolving {lean}`v` and {lean}`w` along {lean}`B`. For the
+multiplication of a commutative semiring this is the commutativity of the product of Novikov series.
+-/
 theorem convolution_flip (B : V →+ W →+ U) (v : NovikovSeries V H N) (w : NovikovSeries W H N) :
     convolution B.flip w v = convolution B v w := by
   classical
@@ -400,24 +422,26 @@ section Mul
 
 variable [AddZeroClass H] {N : H →+ ℝ} [NonUnitalNonAssocSemiring R]
 
-/-- The convolution product of Novikov series: the coefficient of `a * b` at `h` is the finite
-sum of `a.coeff u * b.coeff v` over the pairs `(u, v)` of support exponents with `u + v = h`. -/
+/-- The convolution product of Novikov series: the coefficient of $`a \cdot b` at $`h` is the finite
+sum of $`\operatorname{coeff}(a, u) \cdot \operatorname{coeff}(b, v)` over the pairs $`(u, v)` of
+support exponents with $`u + v = h`. -/
 instance instMul : Mul (NovikovSeries R H N) where
   mul := convolution AddMonoidHom.mul
 
-/-- The product of Novikov series is their convolution along the multiplication of `R`. -/
+/-- The product of Novikov series is their convolution along the multiplication of {lean}`R`. -/
 theorem mul_eq_convolution (a b : NovikovSeries R H N) :
     a * b = convolution AddMonoidHom.mul a b :=
   (rfl)
 
-/-- The coefficient of `a * b` at `h`, as a sum over the finite set of pairs of support exponents
-adding up to `h`. -/
+/-- The coefficient of $`a \cdot b` at {lean}`h`, as a sum over the finite set of pairs of support
+exponents adding up to {lean}`h`. -/
 theorem coeff_mul (a b : NovikovSeries R H N) (h : H) :
     (a * b).coeff h = ∑ p ∈ (finite_setOf_add_eq a b h).toFinset, a.coeff p.1 * b.coeff p.2 :=
   (rfl)
 
-/-- A coefficient of a product is the sum of `a.coeff p.1 * b.coeff p.2` over any finite set of
-pairs `p` with `p.1 + p.2 = h` containing every such pair of support exponents. -/
+/-- A coefficient of a product is the sum of {lean}`fun p : H × H => a.coeff p.1 * b.coeff p.2` over
+any finite set of pairs $`p` with $`p_1 + p_2 = h` containing every such pair of support exponents.
+-/
 theorem coeff_mul_eq_sum {a b : NovikovSeries R H N} {h : H} {s : Finset (H × H)}
     (hs : ∀ p ∈ s, p.1 + p.2 = h)
     (hab : ∀ u v, u + v = h → a.coeff u ≠ 0 → b.coeff v ≠ 0 → (u, v) ∈ s) :
@@ -435,8 +459,8 @@ theorem support_mul_subset (a b : NovikovSeries R H N) :
   obtain ⟨u, v, huv, hu, hv⟩ := exists_add_eq_of_coeff_mul_ne_zero (mem_support.1 hh)
   exact ⟨u, mem_support.2 hu, v, mem_support.2 hv, huv⟩
 
-/-- A coefficient of a product as a sum over a finite set `F`, mapped injectively by `f` onto a set
-of pairs adding up to `h` which contains every pair of support exponents. -/
+/-- A coefficient of a product as a sum over a finite set {lean}`F`, mapped injectively by {lean}`f`
+onto a set of pairs adding up to {lean}`h` which contains every pair of support exponents. -/
 theorem coeff_mul_eq_sum_of_injOn {ι : Type*} {a b : NovikovSeries R H N} {h : H}
     {F : Finset ι} {f : ι → H × H} (hf : ∀ t ∈ F, (f t).1 + (f t).2 = h)
     (hab : ∀ u v, u + v = h → a.coeff u ≠ 0 → b.coeff v ≠ 0 → ∃ t ∈ F, f t = (u, v))
@@ -450,7 +474,7 @@ theorem single_mul_single (g g' : H) (r r' : R) :
     (single g r * single g' r' : NovikovSeries R H N) = single (g + g') (r * r') :=
   convolution_single_single _ g g' r r'
 
-/-- Multiplying by a constant series `single 0 r` multiplies each coefficient on the left. -/
+/-- Multiplying by a constant series {lean}`single 0 r` multiplies each coefficient on the left. -/
 theorem coeff_single_zero_mul (r : R) (a : NovikovSeries R H N) (h : H) :
     (single 0 r * a).coeff h = r * a.coeff h :=
   coeff_convolution_single_zero_left _ r a h
@@ -461,13 +485,13 @@ theorem single_zero_mul_eq_smul (r : R) (a : NovikovSeries R H N) : single 0 r *
   ext h
   rw [coeff_single_zero_mul, coeff_smul, smul_eq_mul]
 
-/-- Multiplying by a constant series `single 0 r` multiplies each coefficient on the right. -/
+/-- Multiplying by a constant series {lean}`single 0 r` multiplies each coefficient on the right. -/
 @[simp]
 theorem coeff_mul_single_zero (a : NovikovSeries R H N) (r : R) (h : H) :
     (a * single 0 r).coeff h = a.coeff h * r :=
   coeff_convolution_single_zero_right _ a r h
 
-/-- Multiplying on the left by the monomial `r e^g` shifts the exponents by `g`. -/
+/-- Multiplying on the left by the monomial $`r e^g` shifts the exponents by {lean}`g`. -/
 theorem coeff_single_mul_add [IsLeftCancelAdd H] (g : H) (r : R) (a : NovikovSeries R H N)
     (h : H) : (single g r * a).coeff (g + h) = r * a.coeff h := by
   rw [coeff_mul_eq_sum (s := {(g, h)}) (fun p hp => by rw [mem_singleton.1 hp])
@@ -476,7 +500,7 @@ theorem coeff_single_mul_add [IsLeftCancelAdd H] (g : H) (r : R) (a : NovikovSer
   subst hu
   rw [mem_singleton, add_left_cancel huv]
 
-/-- Multiplying on the right by the monomial `r e^g` shifts the exponents by `g`. -/
+/-- Multiplying on the right by the monomial $`r e^g` shifts the exponents by {lean}`g`. -/
 theorem coeff_mul_single_add [IsRightCancelAdd H] (a : NovikovSeries R H N) (g : H) (r : R)
     (h : H) : (a * single g r).coeff (h + g) = a.coeff h * r := by
   rw [coeff_mul_eq_sum (s := {(h, g)}) (fun p hp => by rw [mem_singleton.1 hp])
@@ -500,7 +524,7 @@ section AddZeroClass
 
 variable [AddZeroClass H] {N : H →+ ℝ}
 
-/-- The unit of convolution is the monomial `single 0 1`. -/
+/-- The unit of convolution is the monomial {lean}`single 0 1`. -/
 instance instOne [Zero R] [One R] : One (NovikovSeries R H N) where
   one := single 0 1
 
@@ -538,16 +562,16 @@ section AddMonoid
 
 variable [AddMonoid H] {N : H →+ ℝ}
 
-/-- The coefficient at `h` of a triple product `a * b * c` is the sum of
-`a.coeff u * b.coeff v * c.coeff w` over the finitely many triples of support exponents with
-`u + v + w = h`. -/
+/-- The coefficient at {lean}`h` of a triple product $`a \cdot b \cdot c` is the sum of
+$`\operatorname{coeff}(a, u) \cdot \operatorname{coeff}(b, v) \cdot \operatorname{coeff}(c, w)` over
+the finitely many triples of support exponents with $`u + v + w = h`. -/
 theorem coeff_mul_mul_eq_sum [NonUnitalSemiring R] (a b c : NovikovSeries R H N) (h : H) :
     (a * b * c).coeff h = ∑ t ∈ (finite_setOf_add_add_eq a b c h).toFinset,
       a.coeff t.1 * b.coeff t.2.1 * c.coeff t.2.2 :=
   coeff_convolution_convolution_eq_sum _ _ a b c h
 
 /-- Convolution is associative, by the uniform cutoff lemma
-`NovikovSeries.finite_setOf_period_add_add_lt`. -/
+{name}`NovikovSeries.finite_setOf_period_add_add_lt`. -/
 instance instNonUnitalSemiring [NonUnitalSemiring R] :
     NonUnitalSemiring (NovikovSeries R H N) where
   mul_assoc := convolution_assoc _ _ _ _ mul_assoc
@@ -559,7 +583,7 @@ instance instNonUnitalRing [NonUnitalRing R] :
 
 instance instRing [Ring R] : Ring (NovikovSeries R H N) where
 
-/-- The powers of a monomial: `(r e^g) ^ n = r ^ n e^(n • g)`. -/
+/-- The powers of a monomial: $`(r e^g)^n = r^n e^{n \cdot g}`. -/
 @[simp]
 theorem single_pow [Semiring R] (g : H) (r : R) (n : ℕ) :
     (single g r : NovikovSeries R H N) ^ n = single (n • g) (r ^ n) := by
@@ -567,8 +591,8 @@ theorem single_pow [Semiring R] (g : H) (r : R) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [pow_succ, ih, single_mul_single, succ_nsmul, pow_succ]
 
-/-- **A constant series is a unit exactly when its coefficient is.** The constant series `r e^0`
-is invertible in the Novikov ring exactly when `r` is invertible in the coefficient ring, even
+/-- *A constant series is a unit exactly when its coefficient is.* The constant series $`r e^0`
+is invertible in the Novikov ring exactly when {lean}`r` is invertible in the coefficient ring, even
 though the Novikov ring need not be a field or a domain. -/
 @[simp]
 theorem isUnit_single_zero_iff [Semiring R] {r : R} :
@@ -624,27 +648,28 @@ theorem coeff_mul_single [NonUnitalNonAssocSemiring R] (a : NovikovSeries R H N)
     (h : H) : (a * single g r).coeff h = a.coeff (h - g) * r := by
   rw [← coeff_mul_single_add, sub_add_cancel]
 
-/-- The monomial `u e^g` with unit coefficient `u`, as a unit with inverse `u⁻¹ e^(-g)`. -/
+/-- The monomial $`u e^g` with unit coefficient {lean}`u`, as a unit with inverse $`u^{-1} e^{-g}`.
+-/
 def unitsSingle [Semiring R] (g : H) (u : Rˣ) : (NovikovSeries R H N)ˣ where
   val := single g u
   inv := single (-g) ↑u⁻¹
   val_inv := by simp
   inv_val := by simp
 
-/-- The underlying series of `unitsSingle g u` is the monomial `u e^g`. -/
+/-- The underlying series of {lean}`unitsSingle g u` is the monomial $`u e^g`. -/
 @[simp]
 theorem val_unitsSingle [Semiring R] (g : H) (u : Rˣ) :
     ((unitsSingle g u : (NovikovSeries R H N)ˣ) : NovikovSeries R H N) = single g (u : R) :=
   (rfl)
 
-/-- The inverse of `unitsSingle g u` is the monomial `u⁻¹ e^(-g)`. -/
+/-- The inverse of {lean}`unitsSingle g u` is the monomial $`u^{-1} e^{-g}`. -/
 @[simp]
 theorem val_inv_unitsSingle [Semiring R] (g : H) (u : Rˣ) :
     (((unitsSingle g u)⁻¹ : (NovikovSeries R H N)ˣ) : NovikovSeries R H N) =
       single (-g) (↑u⁻¹ : R) :=
   (rfl)
 
-/-- A monomial `r e^g` with unit coefficient is a unit. -/
+/-- A monomial $`r e^g` with unit coefficient is a unit. -/
 theorem isUnit_single [Semiring R] (g : H) {r : R} (hr : IsUnit r) :
     IsUnit (single g r : NovikovSeries R H N) := by
   obtain ⟨u, rfl⟩ := hr
@@ -656,8 +681,9 @@ section Algebra
 
 variable [AddMonoid H] {N : H →+ ℝ} [CommSemiring S] [Semiring R] [Algebra S R]
 
-/-- For an `S`-algebra `R`, Novikov series over `R` form an `S`-algebra: a scalar `s` acts as
-the constant series `single 0 (algebraMap S R s)`. -/
+/-- For an {lean}`S`-algebra {lean}`R`, Novikov series over {lean}`R` form an {lean}`S`-algebra: a
+scalar $`s` acts as the constant series
+$`\operatorname{single}(0, \operatorname{algebraMap}(S, R, s))`. -/
 instance instAlgebra : Algebra S (NovikovSeries R H N) where
   algebraMap :=
     { toFun s := single 0 (algebraMap S R s)
@@ -685,13 +711,14 @@ section AlgebraSelf
 
 variable [AddMonoid H] {N : H →+ ℝ} [CommSemiring R]
 
-/-- Over its own coefficient ring, the algebra map sends `r` to the constant series `r e^0`. -/
+/-- Over its own coefficient ring, the algebra map sends {lean}`r` to the constant series $`r e^0`.
+-/
 theorem algebraMap_self_apply (r : R) :
     algebraMap R (NovikovSeries R H N) r = single 0 r :=
   rfl
 
 /-- Over its own coefficient ring, the algebra map is injective: distinct coefficients give distinct
-constant series `r e^0` (`TauCeti.NovikovSeries.algebraMap_self_apply`). -/
+constant series $`r e^0` ({name}`TauCeti.NovikovSeries.algebraMap_self_apply`). -/
 instance : FaithfulSMul R (NovikovSeries R H N) :=
   (faithfulSMul_iff_algebraMap_injective _ _).2 fun r s h ↦
     single_injective (N := N) 0 (by simpa only [algebraMap_self_apply] using h)
@@ -703,7 +730,7 @@ section AddMonoidAlgebra
 variable [AddMonoid H] {N : H →+ ℝ} [Semiring R]
 
 open AddMonoidAlgebra in
-/-- The group ring `R[H]` as a subring of Novikov series: an element is sent to the Novikov
+/-- The group ring $`R[H]` as a subring of Novikov series: an element is sent to the Novikov
 series with the same (finitely supported) coefficients. -/
 def ofAddMonoidAlgebra : R[H] →+* NovikovSeries R H N where
   toFun x := ofFinsupp x.coeff
@@ -751,8 +778,8 @@ theorem ofAddMonoidAlgebra_bijective_of_eq_zero (hN : N = 0) :
   ⟨ofAddMonoidAlgebra_injective, fun a => mem_range_ofAddMonoidAlgebra_iff.2 <|
     (a.finite_lt 1).subset fun _ hh => ⟨mem_support.1 hh, by simp [hN]⟩⟩
 
-/-- **The group ring as the Novikov series of the zero period map.** For `N = 0`, the inclusion of
-the group ring `R[H]` into `Nov(R, H, N)` is a ring isomorphism. -/
+/-- *The group ring as the Novikov series of the zero period map.* For $`N = 0`, the inclusion of
+the group ring $`R[H]` into $`\operatorname{Nov}(R, H, N)` is a ring isomorphism. -/
 def addMonoidAlgebraRingEquiv (hN : N = 0) :
     AddMonoidAlgebra R H ≃+* NovikovSeries R H N :=
   RingEquiv.ofBijective ofAddMonoidAlgebra (ofAddMonoidAlgebra_bijective_of_eq_zero hN)
@@ -776,8 +803,9 @@ section Subsingleton
 
 variable [AddZeroClass H] [Subsingleton H] {N : H →+ ℝ}
 
-/-- **Novikov series over a trivial exponent group are their constant coefficients.** Taking the
-coefficient at `0` is a ring isomorphism onto `R`, with inverse `r ↦ single 0 r`. -/
+/-- *Novikov series over a trivial exponent group are their constant coefficients.* Taking the
+coefficient at $`0` is a ring isomorphism onto {lean}`R`, with inverse
+{lean}`fun r : R => (single 0 r : NovikovSeries R H N)`. -/
 def coeffZeroRingEquiv [NonUnitalNonAssocSemiring R] : NovikovSeries R H N ≃+* R where
   toFun a := a.coeff 0
   invFun r := single 0 r
@@ -806,14 +834,15 @@ section Coefficients
 
 variable {R H : Type*} [CommSemiring R] [AddMonoid H] {N : H →+ ℝ}
 
-/-- If the coefficients of `a` lie in an ideal `I` and those of `b` lie in `J`, then the
-coefficients of `a * b` lie in `I * J`. -/
+/-- If the coefficients of {lean}`a` lie in an ideal {lean}`I` and those of {lean}`b` lie in
+{lean}`J`, then the coefficients of $`a \cdot b` lie in $`I \cdot J`. -/
 theorem coeff_mul_mem_mul {I J : Ideal R} {a b : NovikovSeries R H N} (ha : ∀ h, a.coeff h ∈ I)
     (hb : ∀ h, b.coeff h ∈ J) (h : H) : (a * b).coeff h ∈ I * J := by
   rw [coeff_mul]
   exact Ideal.sum_mem _ fun p _ => Ideal.mul_mem_mul (ha p.1) (hb p.2)
 
-/-- If the coefficients of `a` lie in an ideal `I`, then those of `a ^ n` lie in `I ^ n`. -/
+/-- If the coefficients of {lean}`a` lie in an ideal {lean}`I`, then those of $`a^n` lie in $`I^n`.
+-/
 theorem coeff_pow_mem_pow {I : Ideal R} {a : NovikovSeries R H N} (ha : ∀ h, a.coeff h ∈ I)
     (n : ℕ) (h : H) : (a ^ n).coeff h ∈ I ^ n := by
   induction n generalizing h with

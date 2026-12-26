@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.Ideal.Colon
 
+set_option doc.verso true
+
 /-!
 # Monomial torsion over nonnegative Novikov series
 

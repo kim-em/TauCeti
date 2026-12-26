@@ -10,20 +10,23 @@ public import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Multiplicity
 import TauCeti.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Monogenic
 import TauCeti.RingTheory.MvPolynomial.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point multiplicities in one variable
 
-In a polynomial ring with one variable, the multiplicity of a point of the ideal `(f)` is
-its root multiplicity for the corresponding univariate polynomial
-(`MvPolynomial.pointMultiplicity_span_singleton`). Over a field, this includes the zero ideal,
-for which both multiplicities are zero. For a linear factor `x - b`, the point `b` has
-multiplicity one (`TauCeti.pointMultiplicity_span_X_sub_C`).
+In a polynomial ring with one variable, the multiplicity of a point of the ideal $`(f)` is its root
+multiplicity for the corresponding univariate polynomial
+({forward}`MvPolynomial.pointMultiplicity_span_singleton`). Over a field, this includes the zero
+ideal, for which both multiplicities are zero. For a linear factor $`x - b`, the point $`b` has
+multiplicity one ({forward}`TauCeti.pointMultiplicity_span_X_sub_C`).
 
-See D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573, Theorem 1.2, and
-B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS 97, AMS, 2002, §2.3.
+See D. A. Cox, _Stickelberger and the Eigenvalue Theorem_, arXiv:2007.12573, Theorem 1.2, and
+B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS 97, AMS, 2002, §2.3.
 The multiplicity formula specializes Tau Ceti's
-`Ideal.pointMultiplicity_eq_rootMultiplicity_of_aeval_mk_surjective`.
+{name}`Ideal.pointMultiplicity_eq_rootMultiplicity_of_aeval_mk_surjective`.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace MvPolynomial
 
 variable {σ K : Type*} [Field K] [Unique σ]
 
-/-- The multiplicity of a point of `(f)` is its root multiplicity for the univariate polynomial
-`uniqueAlgEquiv K σ f`. Both values are zero for the zero ideal or a point outside the zero
+/-- The multiplicity of a point of $`(f)` is its root multiplicity for the univariate polynomial
+{lean}`uniqueAlgEquiv K σ f`. Both values are zero for the zero ideal or a point outside the zero
 locus. -/
 theorem pointMultiplicity_span_singleton (f : MvPolynomial σ K) (a : σ → K) :
     pointMultiplicity (Ideal.span {f}) a =
@@ -58,8 +61,8 @@ namespace TauCeti
 
 open MvPolynomial
 
-/-- In one variable, the point `b` of `(x - b)` has multiplicity `1`. Every other point
-has multiplicity `0`. -/
+/-- In one variable, the point {lean}`b` of $`(x - b)` has multiplicity $`1`. Every other point
+has multiplicity $`0`. -/
 theorem pointMultiplicity_span_X_sub_C {σ K : Type*} [Field K] [Unique σ] [DecidableEq K]
     (b : K) (a : σ → K) :
     pointMultiplicity (Ideal.span {X default - C b}) a = if a default = b then 1 else 0 := by

@@ -7,12 +7,16 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.PiTopology
 public import TauCeti.Topology.Algebra.Module.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact multivariate power series
 
-`TauCeti.isCompactModule_mvPowerSeries` packages the coefficient topology on `MvPowerSeries`
-over a compact, totally disconnected topological ring as an `IsCompactModule`.
+{forward}`TauCeti.isCompactModule_mvPowerSeries` packages the coefficient topology on
+{name}`MvPowerSeries` over a compact, totally disconnected topological ring as an
+{forward_lean (ns := TauCeti)}`IsCompactModule`.
 -/
 
 public section

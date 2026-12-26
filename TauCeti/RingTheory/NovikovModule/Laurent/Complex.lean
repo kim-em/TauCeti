@@ -10,49 +10,54 @@ public import TauCeti.RingTheory.NovikovModule.FinsuppKernel.Complex
 public import TauCeti.RingTheory.NovikovModule.Specialization
 
 import TauCeti.Algebra.Torsor.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite Laurent complex as the unfolding of its cyclic specialization
 
-For the Laurent kernels of the finite Laurent model, on generators `Σ i, P i` with each `P i` a
-torsor under a group `H` of periods, the integer-graded complex of finite combinations of a Laurent
-differential (`TauCeti.NovikovModule.finsuppKernelComplex`) is the *finite Laurent complex*. In it a
-generator `p` and its translates `g +ᵥ p` are distinct generators, of degrees `d p` and `φ g + d p`
-when translating by a period `g` shifts degrees by `φ g`. Its cyclic specialization `t ↦ 1`
-(`TauCeti.NovikovModule.cyclicComplex`) identifies them and is graded modulo `n`. Suppose that
-`φ : H →+ ℤ` is injective with image `nℤ`. Then each orbit `P i` meets the degree `m` exactly when
-its degree modulo `n` is `m` modulo `n`, and then in exactly one generator
-(`TauCeti.NovikovModule.existsUnique_degree_eq`). So the finite Laurent complex is the unfolding
-of the cyclic complex along the integers (`TauCeti.NovikovModule.finsuppKernelComplexIsoUnfold`),
-and its homology in degree `m` is the homology of the cyclic complex in degree `m` modulo `n`
-(`TauCeti.NovikovModule.finsuppKernelComplexHomologyIso`).
+For the Laurent kernels of the finite Laurent model, on generators $`\Sigma i, P i` with each $`P_i`
+a torsor under a group $`H` of periods, the integer-graded complex of finite combinations of a
+Laurent differential ({name}`TauCeti.NovikovModule.finsuppKernelComplex`) is the _finite Laurent
+complex_. In it a generator $`p` and its translates $`g +_v p` are distinct generators, of degrees
+$`d(p)` and $`\varphi g + d p` when translating by a period $`g` shifts degrees by $`\varphi g`. Its
+cyclic specialization $`t \mapsto 1` ({name}`TauCeti.NovikovModule.cyclicComplex`) identifies them
+and is graded modulo $`n`. Suppose that an additive group homomorphism $`\varphi` from $`H` to
+$`\mathbb{Z}` is injective with image $`n\mathbb{Z}`. Then each orbit $`P_i` meets the degree $`m`
+exactly when its degree modulo $`n` is $`m` modulo $`n`, and then in exactly one generator
+({forward}`TauCeti.NovikovModule.existsUnique_degree_eq`). So the finite Laurent complex is the
+unfolding of the cyclic complex along the integers
+({forward}`TauCeti.NovikovModule.finsuppKernelComplexIsoUnfold`), and its homology in degree $`m` is
+the homology of the cyclic complex in degree $`m` modulo $`n`
+({forward}`TauCeti.NovikovModule.finsuppKernelComplexHomologyIso`).
 
 In capped Hamiltonian Floer theory on a positively monotone target, the generators are the capped
-contractible periodic orbits, `H` is the period group, `φ` is twice the first Chern number and `n`
-is twice the minimal Chern number. The Floer differential, continuation maps, PSS maps and their
-homotopies are Laurent kernels, and the finite Laurent complex is the integer-graded Floer complex
-of finite combinations of capped orbits, as a complex of `R`-modules, before completion and before
-the specialization `t ↦ 1`.
+contractible periodic orbits, $`H` is the period group, $`\varphi` is twice the first Chern number
+and $`n` is twice the minimal Chern number. The Floer differential, continuation maps, PSS maps and
+their homotopies are Laurent kernels, and the finite Laurent complex is the integer-graded Floer
+complex of finite combinations of capped orbits, as a complex of $`R`-modules, before completion and
+before the specialization $`t \mapsto 1`.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.degreeEquivOrbitDegree`: the generators of degree `m` correspond to the
-  orbits of degree `m` modulo `n`.
-* `TauCeti.NovikovModule.finsuppKernelComplexIsoUnfold`: the finite Laurent complex is the
+* {forward}`TauCeti.NovikovModule.degreeEquivOrbitDegree`: the generators of degree $`m` correspond
+  to the orbits of degree $`m` modulo $`n`.
+* {forward}`TauCeti.NovikovModule.finsuppKernelComplexIsoUnfold`: the finite Laurent complex is the
   unfolding of its cyclic specialization.
 
 ## Main results
 
-* `TauCeti.NovikovModule.existsUnique_degree_eq`: an orbit meets a degree congruent to its degree
-  modulo `n` in exactly one generator.
-* `TauCeti.NovikovModule.finsuppKernelComplexHomologyIso`: the homology of the finite Laurent
-  complex in degree `m` is the homology of the cyclic complex in degree `m` modulo `n`.
+* {forward}`TauCeti.NovikovModule.existsUnique_degree_eq`: an orbit meets a degree congruent to its
+  degree modulo $`n` in exactly one generator.
+* {forward}`TauCeti.NovikovModule.finsuppKernelComplexHomologyIso`: the homology of the finite
+  Laurent complex in degree $`m` is the homology of the cyclic complex in degree $`m` modulo $`n`.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_,
   IAS/Park City Math. Ser. 7 (1999), 143–229.
 -/
 
@@ -71,24 +76,26 @@ section Unfold
 variable {H ι : Type*} [AddGroup H] {P : ι → Type*} [∀ i, AddTorsor H (P i)] {n : ℕ}
   {φ : H →+ ℤ} {d : (Σ i, P i) → ℤ}
 
-/-- If translating by a period `g` shifts the degrees by `φ g`, a multiple of `n`, then the
-degrees read modulo `n` are invariant under the periods. -/
+/-- If translating by a period {lean}`g` shifts the degrees by {lean}`φ g`, a multiple of {lean}`n`,
+then the degrees read modulo {lean}`n` are invariant under the periods. -/
 theorem intCast_apply_vadd (hφn : φ.range ≤ AddSubgroup.zmultiples (n : ℤ))
     (hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = φ g + d ⟨i, p⟩) (i : ι) (g : H) (p : P i) :
     ((d ⟨i, g +ᵥ p⟩ : ℤ) : ZMod n) = d ⟨i, p⟩ := by
   have hg : (n : ℤ) ∣ φ g := Int.mem_zmultiples_iff.1 (hφn (AddMonoidHom.mem_range.2 ⟨g, rfl⟩))
   rw [hd, Int.cast_add, (ZMod.intCast_zmod_eq_zero_iff_dvd _ n).2 hg, zero_add]
 
-/-- The degree modulo `n` of the orbit of a generator is the degree of the generator modulo `n`,
-when translating by periods shifts degrees by multiples of `n`. -/
+/-- The degree modulo {lean}`n` of the orbit of a generator is the degree of the generator modulo
+{lean}`n`, when translating by periods shifts degrees by multiples of {lean}`n`. -/
 theorem orbitDegree_intCast_fst (hφn : φ.range ≤ AddSubgroup.zmultiples (n : ℤ))
     (hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = φ g + d ⟨i, p⟩) (p : Σ i, P i) :
     orbitDegree (fun p ↦ (d p : ZMod n)) p.fst = d p :=
   orbitDegree_apply (intCast_apply_vadd hφn hd) p.snd
 
-/-- **One generator in each degree of an orbit.** If translating by a period `g` shifts the
-degrees by `φ g`, for an injective `φ : H →+ ℤ` with image `nℤ`, then an orbit meets the degree
-`m` in exactly one generator when its degree modulo `n` is `m` modulo `n`. -/
+/-- *One generator in each degree of an orbit.* If translating by a period $`g` shifts the degrees
+by $`\varphi g`, for an injective {lean}`φ : H →+ ℤ` with image $`n\mathbb{Z}`, then an orbit meets
+the degree {lean}`m` in exactly one generator when its degree modulo {lean}`n` is {lean}`m` modulo
+{lean}`n`.
+-/
 theorem existsUnique_degree_eq (hφ : Injective φ) (hφn : φ.range = AddSubgroup.zmultiples (n : ℤ))
     (hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = φ g + d ⟨i, p⟩) {i : ι} {m : ℤ}
     (hm : orbitDegree (fun p ↦ (d p : ZMod n)) i = m) : ∃! p : P i, d ⟨i, p⟩ = m := by
@@ -100,10 +107,10 @@ theorem existsUnique_degree_eq (hφ : Injective φ) (hφn : φ.range = AddSubgro
   exact ⟨g +ᵥ p₀, hgp, fun q hq ↦ TauCeti.AddTorsor.injective_of_forall_vadd_eq_add
     (d := fun x ↦ d ⟨i, x⟩) (hd i) hφ (hq.trans hgp.symm)⟩
 
-/-- The generators of degree `m` correspond to the orbits whose degree is `m` modulo `n`, when
-translating by a period `g` shifts degrees by `φ g` for an injective `φ : H →+ ℤ` with image
-`nℤ`: a generator goes to its orbit, and an orbit to its unique generator of degree `m`
-(`TauCeti.NovikovModule.existsUnique_degree_eq`). -/
+/-- The generators of degree {lean}`m` correspond to the orbits whose degree is {lean}`m` modulo
+{lean}`n`, when translating by a period $`g` shifts degrees by $`\varphi g` for an injective
+{lean}`φ : H →+ ℤ` with image $`n\mathbb{Z}`: a generator goes to its orbit, and an orbit to its
+unique generator of degree {lean}`m` ({name}`TauCeti.NovikovModule.existsUnique_degree_eq`). -/
 def degreeEquivOrbitDegree (hφ : Injective φ) (hφn : φ.range = AddSubgroup.zmultiples (n : ℤ))
     (hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = φ g + d ⟨i, p⟩) (m : ℤ) :
     ({p | d p = m} : Set (Σ i, P i)) ≃ {i // orbitDegree (fun p ↦ (d p : ZMod n)) i = m} where
@@ -120,21 +127,21 @@ def degreeEquivOrbitDegree (hφ : Injective φ) (hφn : φ.range = AddSubgroup.z
 variable {hφ : Injective φ} {hφn : φ.range = AddSubgroup.zmultiples (n : ℤ)}
   {hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = φ g + d ⟨i, p⟩}
 
-/-- A generator of degree `m` goes to its orbit. -/
+/-- A generator of degree {lean}`m` goes to its orbit. -/
 @[simp]
 theorem coe_degreeEquivOrbitDegree_apply {m : ℤ} (p : ({p | d p = m} : Set (Σ i, P i))) :
     (degreeEquivOrbitDegree hφ hφn hd m p : ι) = p.val.fst :=
   (rfl)
 
-/-- The generator of degree `m` of an orbit lies in that orbit and has degree `m`. -/
+/-- The generator of degree {lean}`m` of an orbit lies in that orbit and has degree {lean}`m`. -/
 @[simp]
 theorem fst_degreeEquivOrbitDegree_symm_apply {m : ℤ}
     (i : {i // orbitDegree (fun p ↦ (d p : ZMod n)) i = m}) :
     ((degreeEquivOrbitDegree hφ hφn hd m).symm i : Σ i, P i).fst = i.val :=
   (rfl)
 
-/-- The cyclic matrix of a kernel of degree `1` on an orbit of degree `m` and an orbit of degree
-`m + 1` is its coefficient on their generators of degrees `m` and `m + 1`. -/
+/-- The cyclic matrix of a kernel of degree $`1` on an orbit of degree {lean}`m` and an orbit of
+degree $`m + 1` is its coefficient on their generators of degrees {lean}`m` and $`m + 1`. -/
 theorem cyclicMatrix_eq_apply_degreeEquivOrbitDegree_symm {R : Type*} [AddCommMonoid R]
     {δ : (Σ i, P i) → (Σ i, P i) → R} (hδ : IsLaurentKernel d d 1 δ) {m : ℤ}
     (i : {i // orbitDegree (fun p ↦ (d p : ZMod n)) i = m})
@@ -153,8 +160,9 @@ theorem cyclicMatrix_eq_apply_degreeEquivOrbitDegree_symm {R : Type*} [AddCommMo
   have hr' : d ⟨k.val, r⟩ = m + 1 := (hδ.degree_eq _ _ hne).trans (congrArg (· + 1) p.property)
   exact hr ((existsUnique_degree_eq hφ hφn hd k.property).unique hr' q.property)
 
-/-- A sum over the generators of a function vanishing outside the degree `m` is the sum over the
-orbits of degree `m` modulo `n` of its values at their generators of degree `m`. -/
+/-- A sum over the generators of a function vanishing outside the degree {lean}`m` is the sum over
+the orbits of degree {lean}`m` modulo {lean}`n` of its values at their generators of degree
+{lean}`m`. -/
 theorem finsum_eq_sum_degreeEquivOrbitDegree_symm [Fintype ι] {M : Type*} [AddCommMonoid M]
     {m : ℤ} {f : (Σ i, P i) → M} (hf : support f ⊆ {p | d p = m}) :
     ∑ᶠ p, f p = ∑ i, f ((degreeEquivOrbitDegree hφ hφn hd m).symm i) := by
@@ -175,8 +183,9 @@ variable {R : Type u} [CommRing R] {H : Type*} [AddGroup H] {ι : Type v} [Finty
   {δ : (Σ i, P i) → (Σ i, P i) → R} (hδ : IsLaurentKernel d d 1 δ)
   (hδδ : ∀ p q, kernelComp δ δ p q = 0)
 
-/-- The term of degree `m` of the finite Laurent complex is the term of degree `m` modulo `n` of
-its cyclic specialization: the generator of degree `m` of an orbit goes to that orbit. -/
+/-- The term of degree {lean}`m` of the finite Laurent complex is the term of degree {lean}`m`
+modulo {lean}`n` of its cyclic specialization: the generator of degree {lean}`m` of an orbit goes to
+that orbit. -/
 private def finsuppKernelComplexXEquivCyclic (m : ℤ) :
     (finsuppKernelComplex R d δ hδ.finite_support hδ.degree_eq hδδ).X m ≃ₗ[R]
       (cyclicComplex R (fun p ↦ (d p : ZMod n)) (intCast_apply_vadd hφn.le hd) δ
@@ -188,8 +197,8 @@ private def finsuppKernelComplexXEquivCyclic (m : ℤ) :
     (cyclicComplexBasis R _ (intCast_apply_vadd hφn.le hd) δ (hδ.intCast Int.cast_one) hδδ
       (m : ZMod n)).equivFun.symm
 
-/-- The coordinate of the image of `x` on the orbit `i` is the coefficient of `x` on the generator
-of degree `m` of `i`. -/
+/-- The coordinate of the image of {lean}`x` on the orbit {lean}`i` is the coefficient of {lean}`x`
+on the generator of degree {lean}`m` of {lean}`i`. -/
 private theorem cyclicComplexBasis_repr_finsuppKernelComplexXEquivCyclic (m : ℤ)
     (x : (finsuppKernelComplex R d δ hδ.finite_support hδ.degree_eq hδδ).X m)
     (i : {i // orbitDegree (fun p ↦ (d p : ZMod n)) i = (m : ZMod n)}) :
@@ -203,12 +212,12 @@ private theorem cyclicComplexBasis_repr_finsuppKernelComplexXEquivCyclic (m : �
     Finsupp.equivMapDomain_apply,
     Finsupp.supportedEquivFinsupp_apply_apply]
 
-/-- **The finite Laurent complex is the unfolding of its cyclic specialization.** Let translation
-by a period `g` shift the integer degrees of the generators by `φ g`, for an injective
-`φ : H →+ ℤ` with image `nℤ`, and let `δ` be a Laurent differential. Then the integer-graded
-complex of finite combinations of `δ` is isomorphic to the unfolding along the integers of its
-cyclic complex, graded modulo `n`: in degree `m` the generator of degree `m` of an orbit goes to
-that orbit. -/
+/-- *The finite Laurent complex is the unfolding of its cyclic specialization.* Let translation by a
+period $`g` shift the integer degrees of the generators by $`\varphi g`, for an injective
+{lean}`φ : H →+ ℤ` with image $`n\mathbb{Z}`, and let {lean}`δ` be a Laurent differential. Then the
+integer-graded complex of finite combinations of {lean}`δ` is isomorphic to the unfolding along the
+integers of its cyclic complex, graded modulo {lean}`n`: in degree $`m` the generator of degree $`m`
+of an orbit goes to that orbit. -/
 def finsuppKernelComplexIsoUnfold :
     finsuppKernelComplex R d δ hδ.finite_support hδ.degree_eq hδδ ≅
       (PeriodicComplex.unfoldFunctor (ModuleCat.{max u v} R) n).obj
@@ -242,9 +251,9 @@ def finsuppKernelComplexIsoUnfold :
         ← cyclicMatrix_eq_apply_degreeEquivOrbitDegree_symm hδ]
       exact congrArg (_ * ·) (cyclicComplexBasis_repr_cyclicComplex_d_basis _ _ j k)
 
-/-- In degree `m`, the isomorphism with the unfolded cyclic complex sends a combination of
-generators of degree `m` to the combination of their orbits: its coordinate on the orbit `i` is
-the coefficient of the generator of degree `m` of `i`. -/
+/-- In degree {lean}`m`, the isomorphism with the unfolded cyclic complex sends a combination of
+generators of degree {lean}`m` to the combination of their orbits: its coordinate on the orbit
+{lean}`i` is the coefficient of the generator of degree {lean}`m` of {lean}`i`. -/
 @[simp]
 theorem cyclicComplexBasis_repr_finsuppKernelComplexIsoUnfold_hom_f (m : ℤ)
     (x : (finsuppKernelComplex R d δ hδ.finite_support hδ.degree_eq hδδ).X m)
@@ -255,8 +264,8 @@ theorem cyclicComplexBasis_repr_finsuppKernelComplexIsoUnfold_hom_f (m : ℤ)
         ((degreeEquivOrbitDegree hφ hφn hd m).symm i) :=
   cyclicComplexBasis_repr_finsuppKernelComplexXEquivCyclic hφ hφn hd hδ hδδ m x i
 
-/-- In degree `m`, the inverse of the isomorphism with the unfolded cyclic complex sends the basis
-vector of an orbit `i` to the generator of degree `m` of `i`. -/
+/-- In degree {lean}`m`, the inverse of the isomorphism with the unfolded cyclic complex sends the
+basis vector of an orbit {lean}`i` to the generator of degree {lean}`m` of {lean}`i`. -/
 @[simp]
 theorem finsuppKernelComplexXEquiv_finsuppKernelComplexIsoUnfold_inv_f_cyclicComplexBasis (m : ℤ)
     (i : {i // orbitDegree (fun p ↦ (d p : ZMod n)) i = (m : ZMod n)}) :
@@ -267,9 +276,10 @@ theorem finsuppKernelComplexXEquiv_finsuppKernelComplexIsoUnfold_inv_f_cyclicCom
       Finsupp.single ((degreeEquivOrbitDegree hφ hφn hd m).symm i : Σ i, P i) 1 := by
   simp [finsuppKernelComplexIsoUnfold, finsuppKernelComplexXEquivCyclic]
 
-/-- **The homology of the finite Laurent complex is cyclic homology.** Under the hypotheses of
-`TauCeti.NovikovModule.finsuppKernelComplexIsoUnfold`, the homology of the finite Laurent complex
-in degree `m` is the homology of its cyclic specialization in degree `m` modulo `n`. -/
+/-- *The homology of the finite Laurent complex is cyclic homology.* Under the hypotheses of
+{name}`TauCeti.NovikovModule.finsuppKernelComplexIsoUnfold`, the homology of the finite Laurent
+complex in degree {lean}`m` is the homology of its cyclic specialization in degree {lean}`m` modulo
+{lean}`n`. -/
 def finsuppKernelComplexHomologyIso (m : ℤ) :
     (finsuppKernelComplex R d δ hδ.finite_support hδ.degree_eq hδδ).homology m ≅
       (cyclicComplex R (fun p ↦ (d p : ZMod n)) (intCast_apply_vadd hφn.le hd) δ

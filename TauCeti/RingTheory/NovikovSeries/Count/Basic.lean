@@ -7,42 +7,52 @@ module
 
 public import Mathlib.Algebra.BigOperators.Finprod
 public import TauCeti.RingTheory.NovikovSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating series of weighted counts
 
-Let `N : H →+ ℝ` be a period homomorphism and let `ι` index a family of objects, each with a class
-`e i : H` and a weight `w i : R`. Suppose that only finitely many objects of nonzero weight have
-period `N (e i)` below each cutoff. Then the weighted count `∑ᶠ i ∈ e ⁻¹' {h}, w i` in each class
-`h` is a finite sum, and these counts are the coefficients of a Novikov series, the *generating
-series* `∑ᵢ w i e^(e i)` of the family (`TauCeti.NovikovSeries.countSeries`). The pushforward
-`TauCeti.NovikovSeries.map` of a Novikov series is the generating series of its monomials, with
-classes and weights mapped.
+Let $`N` (an additive homomorphism from $`H` to $`\mathbb{R}`) be a period homomorphism and let
+$`\iota` index a family of objects, each with a class $`e(i) \in H` and a weight $`w(i) \in R`.
+Suppose that only finitely many objects of nonzero weight have period $`N(e(i))` below each cutoff.
+Then the weighted count $`\sum_{i \in e^{-1}(\{h\})} w(i)` in each class $`h` is a finite sum, and
+these counts are the coefficients of a Novikov series, the *generating series*
+$`\sum_i w(i) e^{e(i)}` of the family ({forward}`TauCeti.NovikovSeries.countSeries`). The
+pushforward {name (scope := "TauCeti.RingTheory.NovikovSeries.Map")}`TauCeti.NovikovSeries.map` of a
+Novikov series is the generating series of its monomials, with classes and weights mapped.
 
-The cutoff finiteness hypothesis is stable under the operations on families: sums of weightings,
-negation, reindexing, disjoint and finite unions, and mapping the classes by a period-rescaling
-homomorphism (the `TauCeti.NovikovSeries.finite_setOf_*_ne_zero_and_lt` lemmas). It implies that
+The cutoff finiteness hypothesis is stable under the operations on families: sums of weightings
+({forward}`TauCeti.NovikovSeries.finite_setOf_add_ne_zero_and_lt`), negation
+({forward}`TauCeti.NovikovSeries.finite_setOf_neg_ne_zero_and_lt`), reindexing
+({forward}`TauCeti.NovikovSeries.finite_setOf_comp_ne_zero_and_lt`), disjoint unions
+({forward}`TauCeti.NovikovSeries.finite_setOf_sumElim_ne_zero_and_lt`), finite unions
+({forward}`TauCeti.NovikovSeries.finite_setOf_sigma_ne_zero_and_lt`), and mapping the classes by a
+period-rescaling homomorphism ({forward}`TauCeti.NovikovSeries.finite_setOf_map_ne_zero_and_lt`).
+It implies that
 only finitely many objects of nonzero weight lie in each class
-(`TauCeti.NovikovSeries.finite_setOf_ne_zero_and_eq`).
+({forward}`TauCeti.NovikovSeries.finite_setOf_ne_zero_and_eq`).
 
-* **Coefficients and support.** A coefficient of `countSeries e w` is a finite sum over any finite
-  set containing the fibre (`TauCeti.NovikovSeries.coeff_countSeries_eq_sum`), and its support
-  consists of classes of objects of nonzero weight
-  (`TauCeti.NovikovSeries.support_countSeries_subset`). Over finitely many objects the generating
-  series is the finite sum of its monomials (`TauCeti.NovikovSeries.countSeries_eq_sum`).
-* **Cancellation.** If an involution pairs the objects, preserving the class and with weights
-  adding to zero in each pair, and has no fixed point of nonzero weight, the generating series
-  vanishes (`TauCeti.NovikovSeries.countSeries_eq_zero_of_involutive`). This is the count of the
+* *Coefficients and support.* A coefficient of {forward}`TauCeti.NovikovSeries.countSeries` $`e`
+  $`w` is a finite sum over any finite set containing the fibre
+  ({forward}`TauCeti.NovikovSeries.coeff_countSeries_eq_sum`), and its support consists of classes
+  of objects of nonzero weight ({forward}`TauCeti.NovikovSeries.support_countSeries_subset`). Over
+  finitely many objects the generating series is the finite sum of its monomials
+  ({forward}`TauCeti.NovikovSeries.countSeries_eq_sum`).
+* *Cancellation.* If an involution pairs the objects, preserving the class and with weights adding
+  to zero in each pair, and has no fixed point of nonzero weight, the generating series vanishes
+  ({forward}`TauCeti.NovikovSeries.countSeries_eq_zero_of_involutive`). This is the count of the
   ends of a compact oriented one-manifold, paired along its components.
 
 The topological algebra of generating series (sums of monomials, unions, pushforward and
-products) is in `TauCeti/RingTheory/NovikovSeries/Count.lean`.
+products) is in {module -checked}`TauCeti.RingTheory.NovikovSeries.Count`.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
 -/
 
@@ -109,8 +119,8 @@ theorem finite_setOf_sigma_ne_zero_and_lt [Zero R] {β : Type*} [Finite β] {γ 
     {x : Σ b, γ b | w x.1 x.2 ≠ 0 ∧ N (e x.1 x.2) < C}.Finite :=
   (finite_univ.sigma fun b _ => hfin b C).subset fun _ hx => ⟨mem_univ _, hx⟩
 
-/-- Mapping the weights by `ρ` and the classes by a period-rescaling homomorphism `φ` preserves
-finiteness of the objects of nonzero weight below each cutoff. -/
+/-- Mapping the weights by {lean}`ρ` and the classes by a period-rescaling homomorphism {lean}`φ`
+preserves finiteness of the objects of nonzero weight below each cutoff. -/
 theorem finite_setOf_map_ne_zero_and_lt [AddZeroClass H'] {N' : H' →+ ℝ} [AddZeroClass R]
     [AddZeroClass S] {w : ι → R} (ρ : R →+ S) (φ : H →+ H')
     (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
@@ -126,9 +136,9 @@ section AddCommMonoid
 
 variable [AddZeroClass H] {N : H →+ ℝ} [AddCommMonoid R]
 
-/-- **The generating series of a weighted family** `∑ᵢ w i e^(e i)`: its coefficient at `h` is the
-weighted count `∑ᶠ i ∈ e ⁻¹' {h}, w i` of the objects of class `h`. It is defined when only
-finitely many objects of nonzero weight have period below each cutoff. -/
+/-- *The generating series of a weighted family* $`\sum_i w(i) e^{e(i)}`: its coefficient at $`h` is
+the weighted count $`\sum_{i \in e^{-1}(\{h\})} w(i)` of the objects of class $`h`. It is defined
+when only finitely many objects of nonzero weight have period below each cutoff. -/
 def countSeries (e : ι → H) (w : ι → R) (hfin : ∀ C : ℝ, {i | w i ≠ 0 ∧ N (e i) < C}.Finite) :
     NovikovSeries R H N where
   coeff h := ∑ᶠ i ∈ e ⁻¹' {h}, w i
@@ -166,10 +176,10 @@ theorem support_countSeries_subset : (countSeries e w hfin).support ⊆ e '' {i 
     obtain ⟨i, hi, hw⟩ := exists_ne_zero_of_finsum_mem_ne_zero (mem_support.1 hh)
     exact ⟨i, hw, hi⟩
 
-/-- **Cancellation in pairs.** If an involution `τ` of the objects preserves classes, the weights
-of `i` and `τ i` add up to zero, and no object of nonzero weight is fixed, then the generating
-series vanishes. For the ends of a compact oriented one-dimensional moduli space, `τ` exchanges
-the two ends of each component. -/
+/-- *Cancellation in pairs.* If an involution {lean}`τ` of the objects preserves classes, the
+weights of $`i` and $`\tau i` add up to zero, and no object of nonzero weight is fixed, then the
+generating series vanishes. For the ends of a compact oriented one-dimensional moduli space,
+{lean}`τ` exchanges the two ends of each component. -/
 theorem countSeries_eq_zero_of_involutive {τ : ι → ι} (hτ : Involutive τ)
     (he : ∀ i, e (τ i) = e i) (hw : ∀ i, w i + w (τ i) = 0) (hfix : ∀ i, w i ≠ 0 → τ i ≠ i) :
     countSeries e w hfin = 0 := by

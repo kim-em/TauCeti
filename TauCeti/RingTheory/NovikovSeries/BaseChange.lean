@@ -10,80 +10,98 @@ public import TauCeti.RingTheory.NovikovSeries.Multiplication
 public import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.TensorProduct.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vector-valued Novikov series as a module over the Novikov ring
 
-Let `H` be an additive monoid with a period homomorphism `N : H →+ ℝ`, and let `V` be a module over
-a semiring `R`. A Novikov series with coefficients in `V` is a function `A ↦ v_A` from `H` to `V`
-with only finitely many nonzero values below every period cutoff. For the second homology
-`H = H₂(X; ℤ)` of a closed symplectic manifold with its area homomorphism, and `V = H^*(X; ℚ)`,
-these series form the completed state module `V ⊗̂ Λ_ω` of Gromov–Witten theory, and the Novikov
-ring `Λ_ω = NovikovSeries ℚ H₂(X; ℤ) ω` is its ring of coefficients.
+Let $`H` be an additive monoid with a period homomorphism $`N \colon H \to \mathbb{R}`, and let
+$`V` be a module over a semiring $`R`. A Novikov series with coefficients in $`V` is a function
+$`A \mapsto v_A` from $`H` to $`V` with only finitely many nonzero values below every period
+cutoff. For the second homology $`H = H_2(X; \mathbb{Z})` of a closed symplectic manifold with its
+area homomorphism, and $`V = H^*(X; \mathbb{Q})`, these series form the completed state module
+$`V \hat{\otimes} \Lambda_\omega` of Gromov–Witten theory, and the Novikov ring
+$`\Lambda_\omega = \operatorname{NovikovSeries}(\mathbb{Q}, H_2(X; \mathbb{Z}), \omega)` is its ring
+of coefficients.
 
 This file makes the Novikov ring act on vector-valued series by convolution along scalar
 multiplication,
 
-`(a • v)_h = ∑_(u + u' = h) a_u • v_(u')`,
+$`(a \cdot v)_h = \sum_{u + u' = h} a_u \cdot v_{u'}`,
 
-a finite sum (`TauCeti.NovikovSeries.module`). The module laws are the associativity and
-biadditivity of convolution (`TauCeti.NovikovSeries.convolution_assoc`). For `V = R` this is
+a finite sum ({forward}`TauCeti.NovikovSeries.module`). The module laws are the associativity and
+biadditivity of convolution ({name}`TauCeti.NovikovSeries.convolution_assoc`). For $`V = R` this is
 the multiplication of the Novikov ring, so the structure is a definition, to be installed with
-`letI := NovikovSeries.module R V N`, rather than a second instance of `Module` for the Novikov
-ring over itself. It is compatible with the coefficientwise action of `R`: a constant series
-`single 0 r` acts as `r` (`TauCeti.NovikovSeries.single_zero_smul`).
+{tactic}`letI := NovikovSeries.module R V N`, rather than a second instance of {name}`Module` for
+the Novikov ring over itself. It is compatible with the coefficientwise action of $`R`: a constant
+series $`\operatorname{single}(0, r)` acts as $`r`
+({forward}`TauCeti.NovikovSeries.single_zero_smul`).
 
-* **Finite bases.** A basis `b` of `V` indexed by a finite type identifies series with
-  coefficients in `V` with families of scalar series (`TauCeti.NovikovSeries.basisCoords`), and this
-  identification is linear over the Novikov ring (`TauCeti.NovikovSeries.basisCoords_smul`). So the
-  monomials `single 0 (b i)` form a basis of the series with coefficients in `V` over the Novikov
-  ring (`TauCeti.NovikovSeries.basis`, `TauCeti.NovikovSeries.basis_apply`); in particular, for `V`
-  finite and free over `R`, these series form a finite free module over the Novikov ring
-  (`TauCeti.NovikovSeries.module_free`, `TauCeti.NovikovSeries.module_finite`).
-* **Comparison with the tensor product.** For a commutative semiring `R`, the canonical map
-  `Λ ⊗[R] V → NovikovSeries V H N`, `a ⊗ x ↦ (A ↦ a_A • x)`, with `Λ = NovikovSeries R H N`
-  (`TauCeti.NovikovSeries.ofTensorProduct`), is `Λ`-linear and sends the basis
-  `1 ⊗ b i` of `Λ ⊗[R] V` induced by `b` (Mathlib's `Algebra.TensorProduct.basis`) to the basis
-  `single 0 (b i)` (`TauCeti.NovikovSeries.ofTensorProduct_basis`). Hence it is an isomorphism
-  when `V` is finite and free over `R` (`TauCeti.NovikovSeries.ofTensorProductEquiv`). This is a
-  statement about finite free modules, not a completed base change theorem. The construction and
-  the reduction of surjectivity to `R^n` follow Mathlib's comparison map
-  `AdicCompletion.ofTensorProduct` for adic completions; `TauCeti.HahnModule.tensorProductEquiv`
+* *Finite bases.* A basis $`b` of $`V` indexed by a finite type identifies series with coefficients
+  in $`V` with families of scalar series ({name}`TauCeti.NovikovSeries.basisCoords`), and this
+  identification is linear over the Novikov ring
+  ({forward}`TauCeti.NovikovSeries.basisCoords_smul`). So the monomials
+  $`\operatorname{single}(0, b(i))` form a basis of the series with coefficients in $`V` over the
+  Novikov ring ({forward}`TauCeti.NovikovSeries.basis`,
+  {forward}`TauCeti.NovikovSeries.basis_apply`); in particular, for $`V` finite and free over $`R`,
+  these series form a finite free module over the Novikov ring
+  ({forward}`TauCeti.NovikovSeries.module_free`, {forward}`TauCeti.NovikovSeries.module_finite`).
+* *Comparison with the tensor product.* For a commutative semiring $`R`, the canonical map
+  $`\Lambda \otimes_{R} V \to \operatorname{NovikovSeries}(V, H, N)`,
+  $`a \otimes x \mapsto (A \mapsto a_A \cdot x)`, with
+  $`\Lambda = \operatorname{NovikovSeries}(R, H, N)`
+  ({forward}`TauCeti.NovikovSeries.ofTensorProduct`), is $`\Lambda`-linear and sends the basis
+  $`1 \otimes b i` of $`\Lambda \otimes_{R} V` induced by $`b` (Mathlib's
+  {name}`Algebra.TensorProduct.basis`) to the basis $`\operatorname{single}(0, b(i))`
+  ({forward}`TauCeti.NovikovSeries.ofTensorProduct_basis`). Hence it is an isomorphism when $`V` is
+  finite and free over $`R` ({forward}`TauCeti.NovikovSeries.ofTensorProductEquiv`). This is a
+  statement about finite free modules, not a completed base change theorem. The construction and the
+  reduction of surjectivity to $`R^n` follow Mathlib's comparison map
+  {name (scope := "Mathlib.RingTheory.AdicCompletion.AsTensorProduct")}`AdicCompletion.ofTensorProduct`
+  for adic completions;
+  {name (scope := "TauCeti.RingTheory.HahnSeries.TensorProduct")}`TauCeti.HahnModule.tensorProductEquiv`
   is the analogue for module-valued Hahn series.
 
-For a basis `b` of the rational cohomology of a closed symplectic manifold, the basis coordinates
-`κ_b` of `TauCeti.RingTheory.NovikovModule.BasisCoordinates` are linear for this action and the
-transported Novikov module structure (`TauCeti.NovikovSeries.basisCoordinates_smul`), so the
-Novikov module structure transported along `κ_b` is the one constructed here, for every `b`.
+For a basis $`b` of the rational cohomology of a closed symplectic manifold, the basis coordinates
+$`\kappa_b` of {module -checked}`TauCeti.RingTheory.NovikovModule.BasisCoordinates` are linear for
+this action and the transported Novikov module structure
+({name (scope := "TauCeti.RingTheory.NovikovModule.BasisCoordinates")}`TauCeti.NovikovSeries.basisCoordinates_smul`),
+so the Novikov module structure transported along $`\kappa_b` is the one constructed here, for every
+$`b`.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.module R V N`: Novikov series act on Novikov series with coefficients in
-  `V` by convolution.
-* `TauCeti.NovikovSeries.basisCoordsLinearEquiv b`, `TauCeti.NovikovSeries.basis b`: the basis
-  coordinates as a linear equivalence over the Novikov ring, and the basis of monomials
-  `single 0 (b i)`.
-* `TauCeti.NovikovSeries.ofTensorProduct`: the canonical map `Λ ⊗[R] V → NovikovSeries V H N`.
-* `TauCeti.NovikovSeries.ofTensorProductEquiv`: the canonical map as a linear equivalence over the
-  Novikov ring, for `V` finite and free over `R`.
+* {forward}`TauCeti.NovikovSeries.module` applied to $`R`, $`V` and $`N`: Novikov series act on
+  Novikov series with coefficients in $`V` by convolution.
+* {forward}`TauCeti.NovikovSeries.basisCoordsLinearEquiv` applied to $`b`,
+  {forward}`TauCeti.NovikovSeries.basis` applied to $`b`: the basis coordinates as a linear
+  equivalence over the Novikov ring, and the basis of monomials $`\operatorname{single}(0, b(i))`.
+* {forward}`TauCeti.NovikovSeries.ofTensorProduct`: the canonical map
+  $`\Lambda \otimes_{R} V \to \operatorname{NovikovSeries}(V, H, N)`.
+* {forward}`TauCeti.NovikovSeries.ofTensorProductEquiv`: the canonical map as a linear equivalence
+  over the Novikov ring, for $`V` finite and free over $`R`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.single_smul_single`, `TauCeti.NovikovSeries.single_zero_smul`: monomials
-  act by adding exponents, and constant series act through the coefficients.
-* `TauCeti.NovikovSeries.isScalarTower_module`, `TauCeti.NovikovSeries.smulCommClass_module`: the
-  action is compatible with the coefficientwise action of `R`.
-* `TauCeti.NovikovSeries.ofTensorProduct_bijective_of_basis`,
-  `TauCeti.NovikovSeries.ofTensorProduct_bijective`: the canonical map from the tensor product is
-  bijective for a module with a finite basis, and so for a finite free module.
-* `TauCeti.NovikovSeries.ofTensorProduct_surjective`: the canonical map from the tensor product is
-  onto for a finite module, so the series with coefficients in a finite module form a finite
-  module over the Novikov ring (`TauCeti.NovikovSeries.module_finite`).
+* {forward}`TauCeti.NovikovSeries.single_smul_single`,
+  {forward}`TauCeti.NovikovSeries.single_zero_smul`: monomials act by adding exponents, and constant
+  series act through the coefficients.
+* {forward}`TauCeti.NovikovSeries.isScalarTower_module`,
+  {forward}`TauCeti.NovikovSeries.smulCommClass_module`: the action is compatible with the
+  coefficientwise action of $`R`.
+* {forward}`TauCeti.NovikovSeries.ofTensorProduct_bijective_of_basis`,
+  {forward}`TauCeti.NovikovSeries.ofTensorProduct_bijective`: the canonical map from the tensor
+  product is bijective for a module with a finite basis, and so for a finite free module.
+* {forward}`TauCeti.NovikovSeries.ofTensorProduct_surjective`: the canonical map from the tensor
+  product is onto for a finite module, so the series with coefficients in a finite module form a
+  finite module over the Novikov ring ({forward}`TauCeti.NovikovSeries.module_finite`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 11.1 (quantum cohomology with Novikov
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 11.1 (quantum cohomology with Novikov
   coefficients).
 -/
 
@@ -102,11 +120,11 @@ section Module
 variable {R H V : Type*} [AddMonoid H] [Semiring R] [AddCommMonoid V] [Module R V]
 
 variable (R V) in
-/-- **Novikov series act on vector-valued Novikov series** by convolution along scalar
-multiplication: the coefficient of `a • v` at `h` is the finite sum of `a_u • v_(u')` over the pairs
-of support exponents with `u + u' = h`. For `V = R` this is the multiplication of the Novikov ring,
+/-- *Novikov series act on vector-valued Novikov series* by convolution along scalar multiplication:
+the coefficient of $`a \cdot v` at $`h` is the finite sum of $`a_u \cdot v_{u'}` over the pairs of
+support exponents with $`u + u' = h`. For $`V = R` this is the multiplication of the Novikov ring,
 so this module structure is a definition rather than an instance; install it with
-`letI := NovikovSeries.module R V N`. -/
+{tactic}`letI := NovikovSeries.module R V N`. -/
 @[instance_reducible]
 def module (N : H →+ ℝ) : Module (NovikovSeries R H N) (NovikovSeries V H N) where
   smul := convolution (smulAddHom R V)
@@ -127,16 +145,17 @@ theorem smul_eq_convolution (a : NovikovSeries R H N) (v : NovikovSeries V H N) 
     a • v = convolution (smulAddHom R V) a v :=
   (rfl)
 
-/-- For `V = R`, convolution along scalar multiplication is the multiplication of the Novikov ring,
-so the action `TauCeti.NovikovSeries.module` of the Novikov ring on itself is its multiplication. -/
+/-- For $`V = R`, convolution along scalar multiplication is the multiplication of the Novikov ring,
+so the action {name}`TauCeti.NovikovSeries.module` of the Novikov ring on itself is its
+multiplication. -/
 theorem convolution_smulAddHom_eq_mul (a b : NovikovSeries R H N) :
     convolution (smulAddHom R R) a b = a * b := by
   rw [mul_eq_convolution,
     show smulAddHom R R = AddMonoidHom.mul from
       AddMonoidHom.ext fun x => AddMonoidHom.ext fun y => smul_eq_mul x y]
 
-/-- A coefficient of `a • v` is the sum of `a_u • v_(u')` over any finite set of pairs `(u, u')`
-with `u + u' = h` containing every such pair of support exponents. -/
+/-- A coefficient of $`a \cdot v` is the sum of $`a_u \cdot v_{u'}` over any finite set of pairs
+$`(u, u')` with $`u + u' = h` containing every such pair of support exponents. -/
 theorem coeff_smul_eq_sum {a : NovikovSeries R H N} {v : NovikovSeries V H N} {h : H}
     {s : Finset (H × H)} (hs : ∀ p ∈ s, p.1 + p.2 = h)
     (hav : ∀ u u', u + u' = h → a.coeff u ≠ 0 → v.coeff u' ≠ 0 → (u, u') ∈ s) :
@@ -144,7 +163,7 @@ theorem coeff_smul_eq_sum {a : NovikovSeries R H N} {v : NovikovSeries V H N} {h
     (a • v).coeff h = ∑ p ∈ s, a.coeff p.1 • v.coeff p.2 :=
   coeff_convolution_eq_sum hs hav
 
-/-- Monomials act by adding exponents: `(r e^g) • (x e^g') = (r • x) e^(g + g')`. -/
+/-- Monomials act by adding exponents: $`(r e^{g}) \cdot (x e^{g'}) = (r \cdot x) e^{g + g'}`. -/
 @[simp]
 theorem single_smul_single (g g' : H) (r : R) (x : V) :
     letI := module R V N
@@ -152,7 +171,7 @@ theorem single_smul_single (g g' : H) (r : R) (x : V) :
       single (g + g') (r • x) :=
   convolution_single_single _ g g' r x
 
-/-- A constant series `single 0 r` acts as the scalar `r` on each coefficient. -/
+/-- A constant series {lean}`single 0 r` acts as the scalar {lean}`r` on each coefficient. -/
 @[simp]
 theorem single_zero_smul (r : R) (v : NovikovSeries V H N) :
     letI := module R V N
@@ -160,15 +179,16 @@ theorem single_zero_smul (r : R) (v : NovikovSeries V H N) :
   ext h
   exact coeff_convolution_single_zero_left _ r v h
 
-/-- A series acting on a constant series `single 0 x` multiplies `x` by each coefficient. -/
+/-- A series acting on a constant series {lean}`single 0 x` multiplies {lean}`x` by each
+coefficient. -/
 @[simp]
 theorem coeff_smul_single_zero (a : NovikovSeries R H N) (x : V) (h : H) :
     letI := module R V N
     (a • (single 0 x : NovikovSeries V H N)).coeff h = a.coeff h • x :=
   coeff_convolution_single_zero_right _ a x h
 
-/-- The action of the Novikov ring extends the coefficientwise action of `R`:
-`(r • a) • v = r • (a • v)`. -/
+/-- The action of the Novikov ring extends the coefficientwise action of {lean}`R`:
+$`(r \cdot a) \cdot v = r \cdot (a \cdot v)`. -/
 theorem isScalarTower_module :
     letI := module R V N
     IsScalarTower R (NovikovSeries R H N) (NovikovSeries V H N) := by
@@ -183,8 +203,8 @@ section Basis
 variable {R H V ι : Type*} [AddMonoid H] {N : H →+ ℝ} [Semiring R] [AddCommMonoid V] [Module R V]
   [Finite ι] (b : Module.Basis ι R V)
 
-/-- **The basis coordinates are linear over the Novikov ring**: the coordinate series of `a • v`
-are the products of `a` with the coordinate series of `v`. -/
+/-- *The basis coordinates are linear over the Novikov ring*: the coordinate series of $`a \cdot v`
+are the products of {lean}`a` with the coordinate series of {lean}`v`. -/
 theorem basisCoords_smul (a : NovikovSeries R H N) (v : NovikovSeries V H N) :
     letI := module R V N
     basisCoords b (a • v) = a • basisCoords b v := by
@@ -219,23 +239,23 @@ theorem basisCoordsLinearEquiv_symm_apply (v : ι → NovikovSeries R H N) :
     (basisCoordsLinearEquiv (N := N) b).symm v = (basisCoords b).symm v :=
   (rfl)
 
-/-- The basis of the Novikov series with coefficients in `V` over the Novikov ring induced by a
-finite basis `b` of `V`: its vectors are the constant series `single 0 (b i)`
-(`TauCeti.NovikovSeries.basis_apply`). -/
+/-- The basis of the Novikov series with coefficients in {lean}`V` over the Novikov ring induced by
+a finite basis {lean}`b` of {lean}`V`: its vectors are the constant series
+$`\operatorname{single}(0, b(i))` ({forward}`TauCeti.NovikovSeries.basis_apply`). -/
 def basis :
     letI := module R V N
     Module.Basis ι (NovikovSeries R H N) (NovikovSeries V H N) :=
   letI := module R V N
   Module.Basis.ofEquivFun (basisCoordsLinearEquiv b)
 
-/-- The coordinates in the basis of constant series are the coordinate series of `b`. -/
+/-- The coordinates in the basis of constant series are the coordinate series of {lean}`b`. -/
 @[simp]
 theorem basis_repr_apply (v : NovikovSeries V H N) (i : ι) :
     letI := module R V N
     (basis (N := N) b).repr v i = basisCoords b v i := by
   simp [basis]
 
-/-- The basis vectors are the constant series `single 0 (b i)`. -/
+/-- The basis vectors are the constant series {lean}`single 0 (b i)`. -/
 @[simp]
 theorem basis_apply (i : ι) :
     letI := module R V N
@@ -251,8 +271,8 @@ theorem basis_apply (i : ι) :
   · rw [one_def, coeff_single_same, coeff_single_same, one_smul]
   · rw [one_def, coeff_single_of_ne hh, coeff_single_of_ne hh, zero_smul]
 
-/-- **Novikov series with coefficients in a finite free module form a free module over the Novikov
-ring**, with the basis `TauCeti.NovikovSeries.basis` of constant series. -/
+/-- *Novikov series with coefficients in a finite free module form a free module over the Novikov
+ring*, with the basis {name}`TauCeti.NovikovSeries.basis` of constant series. -/
 theorem module_free [Module.Free R V] [Module.Finite R V] :
     letI := module R V N
     Module.Free (NovikovSeries R H N) (NovikovSeries V H N) :=
@@ -265,8 +285,8 @@ section TensorProduct
 
 variable {R H V : Type*} [AddMonoid H] {N : H →+ ℝ} [CommSemiring R] [AddCommMonoid V] [Module R V]
 
-/-- Over a commutative semiring, the coefficientwise action of `R` commutes with the action of the
-Novikov ring. -/
+/-- Over a commutative semiring, the coefficientwise action of {lean}`R` commutes with the action of
+the Novikov ring. -/
 theorem smulCommClass_module :
     letI := module R V N
     SMulCommClass R (NovikovSeries R H N) (NovikovSeries V H N) := by
@@ -276,10 +296,11 @@ theorem smulCommClass_module :
     Algebra.commutes]
 
 variable (N) in
-/-- **The canonical map from the tensor product.** The `Λ`-linear map
-`Λ ⊗[R] V → NovikovSeries V H N`, for the Novikov ring `Λ = NovikovSeries R H N`, sending
-`a ⊗ x` to the series `A ↦ a_A • x`. It is an isomorphism when `V` is finite and free over `R`
-(`TauCeti.NovikovSeries.ofTensorProductEquiv`). -/
+/-- *The canonical map from the tensor product.* The $`\Lambda`-linear map
+$`\Lambda \otimes_{R} V \to \operatorname{NovikovSeries}(V, H, N)`, for the Novikov ring
+$`\Lambda = \operatorname{NovikovSeries}(R, H, N)`, sending $`a \otimes x` to the series
+$`A \mapsto a_A \cdot x`. It is an isomorphism when {lean}`V` is finite and free over {lean}`R`
+({forward}`TauCeti.NovikovSeries.ofTensorProductEquiv`). -/
 def ofTensorProduct :
     letI := module R V N
     NovikovSeries R H N ⊗[R] V →ₗ[NovikovSeries R H N] NovikovSeries V H N :=
@@ -294,29 +315,31 @@ def ofTensorProduct :
       map_add' a a' := LinearMap.ext fun x => add_smul a a' _
       map_smul' a a' := LinearMap.ext fun x => mul_smul a a' _ }
 
-/-- The canonical map sends `a ⊗ x` to `a • single 0 x`. -/
+/-- The canonical map sends $`a \otimes x` to
+{lean}`letI := module R V N; a • (single 0 x : NovikovSeries V H N)`. -/
 @[simp]
 theorem ofTensorProduct_tmul (a : NovikovSeries R H N) (x : V) :
     letI := module R V N
     ofTensorProduct N (a ⊗ₜ x) = a • (single 0 x : NovikovSeries V H N) :=
   (rfl)
 
-/-- The canonical map sends `a ⊗ x` to the series with coefficients `a_A • x`. -/
+/-- The canonical map sends $`a \otimes x` to the series with coefficients $`a_A \cdot x`. -/
 theorem coeff_ofTensorProduct_tmul (a : NovikovSeries R H N) (x : V) (h : H) :
     (ofTensorProduct N (a ⊗ₜ x)).coeff h = a.coeff h • x := by
   rw [ofTensorProduct_tmul, coeff_smul_single_zero]
 
 variable {ι : Type*} [Finite ι]
 
-/-- The canonical map sends the basis `1 ⊗ b i` of `Λ ⊗[R] V` induced by `b` to the basis
-`single 0 (b i)` of the Novikov series with coefficients in `V`. -/
+/-- The canonical map sends the basis $`1 \otimes b i` of $`\Lambda \otimes_{R} V` induced by
+{lean}`b` to the basis {lean}`single 0 (b i)` of the Novikov series with coefficients in {lean}`V`.
+-/
 theorem ofTensorProduct_basis (b : Module.Basis ι R V) (i : ι) :
     ofTensorProduct N (Algebra.TensorProduct.basis (NovikovSeries R H N) b i) = basis b i := by
   let := module R V N
   rw [Algebra.TensorProduct.basis_apply, ofTensorProduct_tmul, one_smul, basis_apply]
 
-/-- The canonical map is the isomorphism matching the basis of `Λ ⊗[R] V` induced by `b` with the
-basis of constant series `single 0 (b i)`. -/
+/-- The canonical map is the isomorphism matching the basis of $`\Lambda \otimes_{R} V` induced by
+{lean}`b` with the basis of constant series $`\operatorname{single}(0, b(i))`. -/
 theorem ofTensorProduct_eq_basis_equiv (b : Module.Basis ι R V) :
     letI := module R V N
     ofTensorProduct N =
@@ -327,15 +350,15 @@ theorem ofTensorProduct_eq_basis_equiv (b : Module.Basis ι R V) :
   rw [LinearEquiv.coe_toLinearMap, Module.Basis.equiv_apply, Equiv.refl_apply,
       ofTensorProduct_basis]
 
-/-- **The canonical map from the tensor product is bijective for a module with a finite basis.** -/
+/-- *The canonical map from the tensor product is bijective for a module with a finite basis.* -/
 theorem ofTensorProduct_bijective_of_basis (b : Module.Basis ι R V) :
     Bijective (ofTensorProduct (R := R) (V := V) N) := by
   let := module R V N
   rw [ofTensorProduct_eq_basis_equiv b]
   exact LinearEquiv.bijective _
 
-/-- Applying a linear map `f` coefficientwise commutes with the canonical maps from the tensor
-products: it corresponds to `1 ⊗ f`. -/
+/-- Applying a linear map {lean}`f` coefficientwise commutes with the canonical maps from the tensor
+products: it corresponds to $`1 \otimes f`. -/
 theorem map_ofTensorProduct {W : Type*} [AddCommMonoid W] [Module R W] (f : V →ₗ[R] W)
     (t : NovikovSeries R H N ⊗[R] V) :
     map f.toAddMonoidHom (AddMonoidHom.id H) exists_period_rescale_id (ofTensorProduct N t) =
@@ -347,8 +370,8 @@ theorem map_ofTensorProduct {W : Type*} [AddCommMonoid W] [Module R W] (f : V �
       coeff_ofTensorProduct_tmul, LinearMap.toAddMonoidHom_coe, map_smul]
   | add t t' ht ht' => rw [map_add, map_add, map_add, map_add, ht, ht']
 
-/-- **The canonical map from the tensor product is onto for a finite module.** A finite module is a
-quotient of some `R^n`, and Novikov series with coefficients in a quotient lift coefficientwise. -/
+/-- *The canonical map from the tensor product is onto for a finite module.* A finite module is a
+quotient of some $`R^n`, and Novikov series with coefficients in a quotient lift coefficientwise. -/
 theorem ofTensorProduct_surjective [Module.Finite R V] :
     Surjective (ofTensorProduct (R := R) (V := V) N) := by
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R V
@@ -358,23 +381,25 @@ theorem ofTensorProduct_surjective [Module.Finite R V] :
   obtain ⟨t, rfl⟩ := (ofTensorProduct_bijective_of_basis (N := N) (Pi.basisFun R (Fin n))).2 y
   exact ⟨_, (map_ofTensorProduct f t).symm⟩
 
-/-- **Novikov series with coefficients in a finite module form a finite module over the Novikov
-ring.** -/
+/-- *Novikov series with coefficients in a finite module form a finite module over the Novikov
+ring.* -/
 theorem module_finite [Module.Finite R V] :
     letI := module R V N
     Module.Finite (NovikovSeries R H N) (NovikovSeries V H N) :=
   letI := module R V N
   Module.Finite.of_surjective (ofTensorProduct N) ofTensorProduct_surjective
 
-/-- **The canonical map from the tensor product is bijective for a finite free module.** -/
+/-- *The canonical map from the tensor product is bijective for a finite free module.* -/
 theorem ofTensorProduct_bijective [Module.Free R V] [Module.Finite R V] :
     Bijective (ofTensorProduct (R := R) (V := V) N) :=
   ofTensorProduct_bijective_of_basis (Module.Free.chooseBasis R V)
 
 variable (R V N) in
-/-- **The completed state module of a finite free module is its base change to the Novikov ring.**
-For `V` finite and free over `R`, the canonical map `Λ ⊗[R] V → NovikovSeries V H N`,
-`a ⊗ x ↦ (A ↦ a_A • x)`, as a linear equivalence over the Novikov ring `Λ`. -/
+/-- *The completed state module of a finite free module is its base change to the Novikov ring.* For
+{lean}`V` finite and free over {lean}`R`, the canonical map
+$`\Lambda \otimes_{R} V \to \operatorname{NovikovSeries}(V, H, N)`,
+$`a \otimes x \mapsto (A \mapsto a_A \cdot x)`, as a linear equivalence over the Novikov ring
+$`\Lambda`. -/
 def ofTensorProductEquiv [Module.Free R V] [Module.Finite R V] :
     letI := module R V N
     NovikovSeries R H N ⊗[R] V ≃ₗ[NovikovSeries R H N] NovikovSeries V H N :=
@@ -388,7 +413,8 @@ theorem ofTensorProductEquiv_apply [Module.Free R V] [Module.Finite R V]
     ofTensorProductEquiv R V N x = ofTensorProduct N x :=
   (rfl)
 
-/-- The inverse of the linear equivalence sends a constant series `single 0 x` to `1 ⊗ x`. -/
+/-- The inverse of the linear equivalence sends a constant series {lean}`single 0 x` to
+$`1 \otimes x`. -/
 @[simp]
 theorem ofTensorProductEquiv_symm_single_zero [Module.Free R V] [Module.Finite R V] (x : V) :
     (ofTensorProductEquiv R V N).symm (single 0 x) = 1 ⊗ₜ x := by

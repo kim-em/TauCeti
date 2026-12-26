@@ -10,40 +10,46 @@ public import Mathlib.RingTheory.Nilpotent.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting nilpotent elements and units along a nil kernel
 
-Let `f : R →+* S` be a surjective homomorphism of (not necessarily commutative) rings whose kernel
-consists of nilpotent elements, for instance the quotient map of a finite ring by its Jacobson
-radical. Then an element of `R` is nilpotent exactly when its image is, and it is a unit exactly
-when its image is. So the nilpotent elements of `R` and the units of `R` are full preimages under
-`f`, and each fibre of `f` is a coset of its kernel. Hence
+Let $`f`, a ring homomorphism from $`R` to $`S`, be a surjective homomorphism of (not necessarily
+commutative) rings whose kernel consists of nilpotent elements, for instance the quotient map of a
+finite ring by its Jacobson radical. Then an element of $`R` is nilpotent exactly when its image is,
+and it is a unit exactly when its image is. So the nilpotent elements of $`R` and the units of $`R`
+are full preimages under $`f`, and each fibre of $`f` is a coset of its kernel. Hence
 
-`#Nil(R) = #Nil(S) · #ker f` and `#Rˣ = #Sˣ · #ker f`,
+$`\#\operatorname{Nil}(R) = \#\operatorname{Nil}(S) \cdot \#\ker f` and
+$`\#R^\times = \#S^\times \cdot \#\ker f`,
 
-and the ratio `#Nil(R) / #Rˣ` equals `#Nil(S) / #Sˣ`: the common radical factor `#ker f`
-cancels. Applied to the endomorphism ring of a coherent sheaf and its semisimple quotient, this is
-the step reducing Schiffmann's count of nilpotent endomorphisms against automorphisms to a product
-of matrix rings over finite fields.
+and the ratio $`\#\operatorname{Nil}(R) / \#R^\times` equals
+$`\#\operatorname{Nil}(S) / \#S^\times`: the common radical factor $`\#\ker f` cancels. Applied to
+the endomorphism ring of a coherent sheaf and its semisimple quotient, this is the step reducing
+Schiffmann's count of nilpotent endomorphisms against automorphisms to a product of matrix rings
+over finite fields.
 
-The identities are stated for `Nat.card`, so they hold without finiteness hypotheses; they say
+The identities are stated for {name}`Nat.card`, so they hold without finiteness hypotheses; they say
 something only when the sets involved are finite.
 
 ## Main results
 
-* `RingHom.isNilpotent_map_iff`: along a ring homomorphism with nil kernel, `f a` is nilpotent iff
-  `a` is.
-* `RingHom.natCard_isNilpotent_eq_mul_natCard_ker`: `#Nil(R) = #Nil(S) · #ker f`.
-* `RingHom.natCard_isNilpotent_mul_natCard_units`: the cross-multiplied ratio identity
-  `#Nil(R) · #Sˣ = #Rˣ · #Nil(S)`, combining the nilpotent count with the unit count
-  `RingHom.natCard_units_eq_natCard_ker_mul` along the local homomorphism given by
-  `RingHom.isLocalHom_of_surjective_of_isNilpotent_ker`.
+* {forward}`RingHom.isNilpotent_map_iff`: along a ring homomorphism with nil kernel, $`f(a)` is
+  nilpotent iff $`a` is.
+* {forward}`RingHom.natCard_isNilpotent_eq_mul_natCard_ker`:
+  $`\#\operatorname{Nil}(R) = \#\operatorname{Nil}(S) \cdot \#\ker f`.
+* {forward}`RingHom.natCard_isNilpotent_mul_natCard_units`: the cross-multiplied ratio identity
+  $`\#\operatorname{Nil}(R) \cdot \#S^\times = \#R^\times \cdot \#\operatorname{Nil}(S)`, combining
+  the nilpotent count with the unit count {name}`RingHom.natCard_units_eq_natCard_ker_mul` along the
+  local homomorphism given by {name}`RingHom.isLocalHom_of_surjective_of_isNilpotent_ker`.
 
 ## References
 
 * O. Schiffmann, *Indecomposable vector bundles and stable Higgs bundles over smooth projective
-  curves*, Ann. of Math. **183** (2016), 297–362, §2.2, proof of Corollary 2.5.
+  curves*, Ann. of Math. *183* (2016), 297–362, §2.2, proof of Corollary 2.5.
 -/
 
 public section
@@ -55,7 +61,7 @@ section Semiring
 variable {R S : Type*} [Semiring R] [Semiring S] (f : R →+* S)
 
 /-- Along a ring homomorphism whose kernel consists of nilpotent elements, an element is nilpotent
-exactly when its image is: if `f a ^ n = 0` then `a ^ n` lies in the kernel, so it is nilpotent. -/
+exactly when its image is: if $`f a^n = 0` then $`a^n` lies in the kernel, so it is nilpotent. -/
 theorem isNilpotent_map_iff (hf : ∀ x ∈ ker f, IsNilpotent x) {a : R} :
     IsNilpotent (f a) ↔ IsNilpotent a := by
   refine ⟨fun ⟨n, hn⟩ ↦ ?_, fun h ↦ h.map f⟩
@@ -66,9 +72,11 @@ end Semiring
 
 variable {R S : Type*} [Ring R] [Ring S] (f : R →+* S)
 
-/-- **Nilpotents along a nil kernel.** For a surjective ring homomorphism `f : R →+* S` whose
-kernel consists of nilpotent elements, `#Nil(R) = #Nil(S) · #ker f`: the nilpotent elements of `R`
-are the preimage of those of `S`, and each fibre of `f` is a coset of its kernel. -/
+/-- *Nilpotents along a nil kernel.* For a surjective ring homomorphism {lean}`f : R →+* S` whose
+kernel consists of nilpotent elements,
+$`\#\operatorname{Nil}(R) = \#\operatorname{Nil}(S) \cdot \#\ker f`: the nilpotent elements of
+{lean}`R` are the preimage of those of {lean}`S`, and each fibre of {lean}`f` is a coset of its
+kernel. -/
 theorem natCard_isNilpotent_eq_mul_natCard_ker (hfs : Function.Surjective f)
     (hf : ∀ x ∈ ker f, IsNilpotent x) :
     Nat.card {a : R // IsNilpotent a} = Nat.card {b : S // IsNilpotent b} * Nat.card (ker f) := by
@@ -81,9 +89,11 @@ theorem natCard_isNilpotent_eq_mul_natCard_ker (hfs : Function.Surjective f)
     _ = Nat.card {b : S // IsNilpotent b} * Nat.card f.toAddMonoidHom.ker :=
         AddMonoidHom.natCard_preimage_of_surjective f.toAddMonoidHom hfs _
 
-/-- **The radical factor cancels.** For a surjective ring homomorphism `f : R →+* S` whose kernel
-consists of nilpotent elements, `#Nil(R) · #Sˣ = #Rˣ · #Nil(S)`; when `R` is finite this says
-`#Nil(R) / #Rˣ = #Nil(S) / #Sˣ`. -/
+/-- *The radical factor cancels.* For a surjective ring homomorphism {lean}`f : R →+* S` whose
+kernel consists of nilpotent elements,
+$`\#\operatorname{Nil}(R) \cdot \#S^\times = \#R^\times \cdot \#\operatorname{Nil}(S)`; when
+{lean}`R` is finite this says
+$`\#\operatorname{Nil}(R) / \#R^\times = \#\operatorname{Nil}(S) / \#S^\times`. -/
 theorem natCard_isNilpotent_mul_natCard_units (hfs : Function.Surjective f)
     (hf : ∀ x ∈ ker f, IsNilpotent x) :
     Nat.card {a : R // IsNilpotent a} * Nat.card Sˣ =

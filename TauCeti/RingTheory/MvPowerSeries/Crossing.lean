@@ -17,66 +17,75 @@ import TauCeti.RingTheory.MvPowerSeries.NonZeroDivisors
 import TauCeti.RingTheory.MvPowerSeries.Rescale
 import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
 import TauCeti.RingTheory.Ideal.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing elements of multivariate power series
 
-Let `ϖ` be a prime element of a domain `O`, let `i ≠ j` be two variables and `u` a unit of
-`MvPowerSeries σ O`. For `d > 0` the **crossing element** `X i * X j + C (ϖ ^ d) * u` is
-irreducible. Over a regular local ring `O` in finitely many variables it is therefore prime, since
-`MvPowerSeries σ O` is then a regular local ring, hence factorial. For a complete discrete
-valuation ring `O` with uniformiser `ϖ` this is BHHMS23, Lemma 3.3.1: the components of the
-explicit tame deformation rings of small Hodge type are cut out by such elements.
+Let $`\varpi` be a prime element of a domain $`O`, let $`i \ne j` be two variables and $`u` a unit
+of {forward_lean}`MvPowerSeries σ O`. For $`d > 0` the *crossing element*
+$`X(i) \cdot X(j) + C(\varpi^d) \cdot u` is irreducible. Over a regular local ring $`O` in finitely
+many variables it is therefore prime, since {forward_lean}`MvPowerSeries σ O` is then a regular
+local ring, hence factorial. For a complete discrete valuation ring $`O` with uniformiser $`\varpi`
+this is BHHMS23, Lemma 3.3.1: the components of the explicit tame deformation rings of small Hodge
+type are cut out by such elements.
 
 Crossing ideals are compared through their coefficients: over a local domain, the ideals of the
-crossing elements with `u₁` and `u₂` coincide exactly when the second element divides `u₁ - u₂`.
-In particular the ideal determines the residue of `u`, and it is never the ideal of `X i`.
+crossing elements with $`u_1` and $`u_2` coincide exactly when the second element divides
+$`u_1 - u_2`. In particular the ideal determines the residue of $`u`, and it is never the ideal of
+$`X(i)`.
 
-Suppose `MvPowerSeries σ O` is factorial, for instance when `O` is a regular local ring and `σ` is
-finite. For units `u₁` and `u₂`, the minimal primes over the ideal of the product of the crossing
-elements `X i * X j + C (ϖ ^ d) * u₁` and `X i * X j + C (ϖ ^ d) * u₂` are the two crossing
-ideals. If these differ, for instance for units of different residues, the product cuts out a
-hypersurface with two components, and its ideal is radical. If moreover `O` is a factorial
-domain, the quotient by the product is torsion-free over `O` even without the assumption on the
-ideals, hence flat when `O` is a discrete valuation ring. For instance, if `p = ϖ ^ d * v` and
-`v`, `κ` and `κ - 1` are units of `O`, then `(x * y + p) * (x * y + κ * p)` is such a product, with
-`u₁ = C v` and `u₂ = C (κ * v)`: these are units whose residues differ by the residue of the unit
-`(κ - 1) * v`. Up to four further power series variables, this hypersurface is the middle
-polynomial chart of the tame deformation rings of small Hodge type in BHHMS23, §4.2.
+Suppose {forward_lean}`MvPowerSeries σ O` is factorial, for instance when $`O` is a regular local
+ring and $`\sigma` is finite. For units $`u_1` and $`u_2`, the minimal primes over the ideal of the
+product of the crossing elements $`X(i) \cdot X(j) + C(\varpi^d) \cdot u_1` and
+$`X(i) \cdot X(j) + C(\varpi^d) \cdot u_2` are the two crossing ideals. If these differ, for
+instance for units of different residues, the product cuts out a hypersurface with two components,
+and its ideal is radical. If moreover $`O` is a factorial domain, the quotient by the product is
+torsion-free over $`O` even without the assumption on the ideals, hence flat when $`O` is a discrete
+valuation ring. For instance, if $`p = \varpi^d \cdot v` and $`v`, $`\kappa` and $`\kappa - 1` are
+units of $`O`, then $`(x \cdot y + p) \cdot (x \cdot y + \kappa \cdot p)` is such a product, with
+$`u_1 = C v` and $`u_2 = C(\kappa \cdot v)`: these are units whose residues differ by the residue of
+the unit $`(\kappa - 1) \cdot v`. Up to four further power series variables, this hypersurface is
+the middle polynomial chart of the tame deformation rings of small Hodge type in BHHMS23, §4.2.
 
 ## Implementation notes
 
-The proof needs neither completeness nor Weierstrass preparation. Suppose the crossing element
-is `g * h` with neither factor a unit. Setting `X i` to zero turns the equation into
-`g₀ * h₀ = C ϖ ^ d * u₀` with `u₀` a unit. As `C ϖ` is prime, `g₀` and `h₀` are associated to
-powers of `C ϖ`, positive ones since `g` and `h` are not units. So modulo `ϖ` both `g` and `h`
-are divisible by `X i`, while their product is `X i * X j`, which is not divisible by `X i ^ 2`.
+The proof needs neither completeness nor Weierstrass preparation. Suppose the crossing element is
+$`g \cdot h` with neither factor a unit. Setting $`X(i)` to zero turns the equation into
+$`g_0 \cdot h_0 = C(\varpi)^d \cdot u_0` with $`u_0` a unit. As $`C \varpi` is prime, $`g_0` and
+$`h_0` are associated to powers of $`C \varpi`, positive ones since $`g` and $`h` are not units. So
+modulo $`\varpi` both $`g` and $`h` are divisible by $`X(i)`, while their product is
+$`X(i) \cdot X(j)`, which is not divisible by $`X i^2`.
 
 ## Main results
 
-* `MvPowerSeries.irreducible_X_mul_X_add_C_pow_mul`: the crossing element is irreducible.
-* `MvPowerSeries.prime_X_mul_X_add_C_pow_mul`: when `MvPowerSeries σ O` is factorial, for
-  instance over a regular local ring in finitely many variables, the crossing element is prime.
-* `MvPowerSeries.span_X_mul_X_add_C_pow_mul_ne_span_X`: its ideal is not `(X i)`.
-* `MvPowerSeries.span_X_mul_X_add_C_pow_mul_eq_span_iff`: two crossing ideals coincide exactly
-  when the second crossing element divides the difference of the two coefficients `u₁ - u₂`.
-* `MvPowerSeries.span_X_mul_X_add_C_pow_mul_ne_span_of_residue_ne`: crossing elements whose
+* {forward}`MvPowerSeries.irreducible_X_mul_X_add_C_pow_mul`: the crossing element is irreducible.
+* {forward}`MvPowerSeries.prime_X_mul_X_add_C_pow_mul`: when {forward_lean}`MvPowerSeries σ O` is
+  factorial, for instance over a regular local ring in finitely many variables, the crossing element
+  is prime.
+* {forward}`MvPowerSeries.span_X_mul_X_add_C_pow_mul_ne_span_X`: its ideal is not $`(X(i))`.
+* {forward}`MvPowerSeries.span_X_mul_X_add_C_pow_mul_eq_span_iff`: two crossing ideals coincide
+  exactly when the second crossing element divides the difference of the two coefficients
+  $`u_1 - u_2`.
+* {forward}`MvPowerSeries.span_X_mul_X_add_C_pow_mul_ne_span_of_residue_ne`: crossing elements whose
   coefficients have different residues generate different ideals.
-* `MvPowerSeries.isRadical_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul` and
-  `MvPowerSeries.minimalPrimes_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul`: when
-  `MvPowerSeries σ O` is factorial, for instance over a regular local ring in finitely many
-  variables, the minimal primes over the ideal of a product of two crossing elements are the two
-  crossing ideals, and if these differ, this ideal is radical.
-* `MvPowerSeries.not_X_mul_X_add_C_pow_mul_dvd_C`: over a factorial domain whose power
+* {forward}`MvPowerSeries.isRadical_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul` and
+  {forward}`MvPowerSeries.minimalPrimes_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul`: when
+  {forward_lean}`MvPowerSeries σ O` is factorial, for instance over a regular local ring in finitely
+  many variables, the minimal primes over the ideal of a product of two crossing elements are the
+  two crossing ideals, and if these differ, this ideal is radical.
+* {forward}`MvPowerSeries.not_X_mul_X_add_C_pow_mul_dvd_C`: over a factorial domain whose power
   series ring is factorial, for instance a regular local ring in finitely many variables, a
   crossing element divides no nonzero constant.
-* `MvPowerSeries.isTorsionFree_quotient_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul`:
+* {forward}`MvPowerSeries.isTorsionFree_quotient_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul`:
   under the same hypotheses, the quotient by a product of two crossing elements is torsion-free.
 
 ## References
 
-* [BHHMS23] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and
-  mod `p` cohomology for `GL₂`*, Invent. Math. 234 (2023), 1–128; arXiv:2009.03127v7,
+* \[BHHMS23\] C. Breuil, F. Herzig, Y. Hu, S. Morra, B. Schraen, *Gelfand–Kirillov dimension and mod
+  $`p` cohomology for $`\operatorname{GL}_2`*, Invent. Math. 234 (2023), 1–128; arXiv:2009.03127v7,
   Lemma 3.3.1 and §4.2.
 -/
 
@@ -88,7 +97,7 @@ variable {σ O : Type*} [CommRing O]
 
 open IsLocalRing
 
-/-- A crossing element is not a unit: its constant coefficient is divisible by `ϖ`. -/
+/-- A crossing element is not a unit: its constant coefficient is divisible by {lean}`ϖ`. -/
 private theorem not_isUnit_X_mul_X_add_C_pow_mul {ϖ : O} (hϖ : ¬IsUnit ϖ) (i j : σ) {d : ℕ}
     (hd : 0 < d) (u : MvPowerSeries σ O) :
     ¬IsUnit (X i * X j + C (ϖ ^ d) * u) := by
@@ -96,8 +105,8 @@ private theorem not_isUnit_X_mul_X_add_C_pow_mul {ϖ : O} (hϖ : ¬IsUnit ϖ) (i
   simp only [map_add, map_mul, constantCoeff_X, mul_zero, constantCoeff_C, zero_add]
   exact fun h ↦ hϖ ((isUnit_pow_iff hd.ne').1 (isUnit_of_mul_isUnit_left h))
 
-/-- If a crossing element is `g * h` with `g` not a unit, then `ϖ` divides every coefficient of
-`g` at an exponent omitting `i`. -/
+/-- If a crossing element is $`g \cdot h` with {lean}`g` not a unit, then {lean}`ϖ` divides every
+coefficient of {lean}`g` at an exponent omitting {lean}`i`. -/
 private theorem dvd_coeff_of_eq_mul [IsDomain O] {ϖ : O} (hϖ : Prime ϖ) {i j : σ} {d : ℕ}
     {u : MvPowerSeries σ O} (hu : IsUnit u) {g h : MvPowerSeries σ O}
     (hgh : X i * X j + C (ϖ ^ d) * u = g * h) (hg : ¬IsUnit g) {t : σ →₀ ℕ} (ht : t i = 0) :
@@ -124,9 +133,9 @@ private theorem dvd_coeff_of_eq_mul [IsDomain O] {ϖ : O} (hϖ : Prime ϖ) {i j 
   rw [← hcoeff g ht]
   exact (C_dvd_iff_dvd_coeff _ _).1 ((dvd_pow_self _ ha0).trans ha.symm.dvd) t
 
-/-- **Irreducible crossing** (BHHMS23, Lemma 3.3.1). For a prime `ϖ` of a domain `O`, distinct
-variables `i ≠ j`, `d > 0` and a unit `u`, the crossing element `X i * X j + C (ϖ ^ d) * u` of
-`MvPowerSeries σ O` is irreducible. -/
+/-- *Irreducible crossing* (BHHMS23, Lemma 3.3.1). For a prime {lean}`ϖ` of a domain {lean}`O`,
+distinct variables $`i \ne j`, $`d > 0` and a unit {lean}`u`, the crossing element
+{lean}`X i * X j + C (ϖ ^ d) * u` of {lean}`MvPowerSeries σ O` is irreducible. -/
 theorem irreducible_X_mul_X_add_C_pow_mul [IsDomain O] {ϖ : O} (hϖ : Prime ϖ) {i j : σ}
     (hij : i ≠ j) {d : ℕ} (hd : 0 < d) {u : MvPowerSeries σ O} (hu : IsUnit u) :
     Irreducible (X i * X j + C (ϖ ^ d) * u) := by
@@ -155,18 +164,19 @@ theorem irreducible_X_mul_X_add_C_pow_mul [IsDomain O] {ϖ : O} (hϖ : Prime ϖ)
   have := X_dvd_iff.1 hdvd (Finsupp.single j 1) (by simp [hij])
   simp [coeff_X] at this
 
-/-- **Prime crossing** (BHHMS23, Lemma 3.3.1, with primality). Over a domain `O` whose power
-series ring `MvPowerSeries σ O` is factorial, for instance a regular local ring such as a discrete
-valuation ring with uniformiser `ϖ` in finitely many variables, the crossing element
-`X i * X j + C (ϖ ^ d) * u` is prime whenever `ϖ` is prime, `i ≠ j`, `d > 0` and `u` is a unit. -/
+/-- *Prime crossing* (BHHMS23, Lemma 3.3.1, with primality). Over a domain {lean}`O` whose power
+series ring {lean}`MvPowerSeries σ O` is factorial, for instance a regular local ring such as a
+discrete valuation ring with uniformiser {lean}`ϖ` in finitely many variables, the crossing element
+{lean}`X i * X j + C (ϖ ^ d) * u` is prime whenever {lean}`ϖ` is prime, $`i \ne j`, $`d > 0` and
+{lean}`u` is a unit. -/
 theorem prime_X_mul_X_add_C_pow_mul [IsDomain O] [UniqueFactorizationMonoid (MvPowerSeries σ O)]
     {ϖ : O} (hϖ : Prime ϖ) {i j : σ} (hij : i ≠ j) {d : ℕ} (hd : 0 < d) {u : MvPowerSeries σ O}
     (hu : IsUnit u) : Prime (X i * X j + C (ϖ ^ d) * u) :=
   UniqueFactorizationMonoid.irreducible_iff_prime.1
     (irreducible_X_mul_X_add_C_pow_mul hϖ hij hd hu)
 
-/-- Over a domain, for `ϖ ≠ 0` and a unit `u`, the ideal of the crossing element
-`X i * X j + C (ϖ ^ d) * u` is not the ideal of the variable `X i`. -/
+/-- Over a domain, for $`\varpi \ne 0` and a unit {lean}`u`, the ideal of the crossing element
+{lean}`X i * X j + C (ϖ ^ d) * u` is not the ideal of the variable $`X(i)`. -/
 theorem span_X_mul_X_add_C_pow_mul_ne_span_X [IsDomain O] {ϖ : O} (hϖ : ϖ ≠ 0) (i j : σ)
     (d : ℕ) {u : MvPowerSeries σ O} (hu : IsUnit u) :
     Ideal.span {X i * X j + C (ϖ ^ d) * u} ≠ Ideal.span {X i} := by
@@ -177,9 +187,9 @@ theorem span_X_mul_X_add_C_pow_mul_ne_span_X [IsDomain O] {ϖ : O} (hϖ : ϖ ≠
   simp only [map_add, map_mul, constantCoeff_X, mul_zero, constantCoeff_C, zero_add] at this
   exact mul_ne_zero (pow_ne_zero d hϖ) (isUnit_iff_constantCoeff.1 hu).ne_zero this
 
-/-- Over a local domain `O` with a prime `ϖ` and `d > 0`, the crossing elements
-`X i * X j + C (ϖ ^ d) * u₁` and `X i * X j + C (ϖ ^ d) * u₂` generate the same ideal exactly
-when the second divides `u₁ - u₂`. -/
+/-- Over a local domain {lean}`O` with a prime {lean}`ϖ` and $`d > 0`, the crossing elements
+{lean}`X i * X j + C (ϖ ^ d) * u₁` and {lean}`X i * X j + C (ϖ ^ d) * u₂` generate the same ideal
+exactly when the second divides $`u_1 - u_2`. -/
 theorem span_X_mul_X_add_C_pow_mul_eq_span_iff [IsDomain O] [IsLocalRing O] {ϖ : O}
     (hϖ : Prime ϖ) (i j : σ) {d : ℕ} (hd : 0 < d) (u₁ u₂ : MvPowerSeries σ O) :
     Ideal.span {X i * X j + C (ϖ ^ d) * u₁} = Ideal.span {X i * X j + C (ϖ ^ d) * u₂} ↔
@@ -213,9 +223,9 @@ theorem span_X_mul_X_add_C_pow_mul_eq_span_iff [IsDomain O] [IsLocalRing O] {ϖ 
     rw [IsUnit.unit_spec]
     linear_combination (-C (ϖ ^ d) : MvPowerSeries σ O) * hw
 
-/-- Over a local domain with a prime `ϖ` and `d > 0`, crossing elements
-`X i * X j + C (ϖ ^ d) * u₁` and `X i * X j + C (ϖ ^ d) * u₂` whose coefficients `u₁`, `u₂` have
-different residues generate different ideals. -/
+/-- Over a local domain with a prime {lean}`ϖ` and $`d > 0`, crossing elements
+{lean}`X i * X j + C (ϖ ^ d) * u₁` and {lean}`X i * X j + C (ϖ ^ d) * u₂` whose coefficients
+{lean}`u₁`, {lean}`u₂` have different residues generate different ideals. -/
 theorem span_X_mul_X_add_C_pow_mul_ne_span_of_residue_ne [IsDomain O] [IsLocalRing O] {ϖ : O}
     (hϖ : Prime ϖ) (i j : σ) {d : ℕ} (hd : 0 < d) {u₁ u₂ : MvPowerSeries σ O}
     (h : residue _ u₁ ≠ residue _ u₂) :
@@ -229,12 +239,12 @@ theorem span_X_mul_X_add_C_pow_mul_ne_span_of_residue_ne [IsDomain O] [IsLocalRi
 
 /-! ### Products of two crossing elements -/
 
-/-- **The crossing hypersurface is reduced.** Let `O` be a domain whose power series ring
-`MvPowerSeries σ O` is factorial, for instance a regular local ring in finitely many variables, and
-let `ϖ` be a prime of `O`. Let `i ≠ j`, `d > 0` and let `u₁`, `u₂` be units such that the crossing
-elements `X i * X j + C (ϖ ^ d) * u₁` and `X i * X j + C (ϖ ^ d) * u₂` generate different ideals
-(for instance, when `u₁` and `u₂` have different residues). Then the ideal of their product is
-radical. -/
+/-- *The crossing hypersurface is reduced.* Let {lean}`O` be a domain whose power series ring
+{lean}`MvPowerSeries σ O` is factorial, for instance a regular local ring in finitely many
+variables, and let {lean}`ϖ` be a prime of {lean}`O`. Let $`i \ne j`, $`d > 0` and let {lean}`u₁`,
+{lean}`u₂` be units such that the crossing elements {lean}`X i * X j + C (ϖ ^ d) * u₁` and
+{lean}`X i * X j + C (ϖ ^ d) * u₂` generate different ideals (for instance, when {lean}`u₁` and
+{lean}`u₂` have different residues). Then the ideal of their product is radical. -/
 theorem isRadical_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul [IsDomain O]
     [UniqueFactorizationMonoid (MvPowerSeries σ O)] {ϖ : O} (hϖ : Prime ϖ) {i j : σ}
     (hij : i ≠ j) {d : ℕ} (hd : 0 < d) {u₁ u₂ : MvPowerSeries σ O} (hu₁ : IsUnit u₁)
@@ -244,12 +254,13 @@ theorem isRadical_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul [IsDomain
   Ideal.isRadical_span_singleton_mul (prime_X_mul_X_add_C_pow_mul hϖ hij hd hu₁)
     (prime_X_mul_X_add_C_pow_mul hϖ hij hd hu₂) (h ∘ Ideal.span_singleton_eq_span_singleton.2)
 
-/-- **The crossing hypersurface has two components.** Let `O` be a domain whose power series ring
-`MvPowerSeries σ O` is factorial, for instance a regular local ring in finitely many variables, and
-let `ϖ` be a prime of `O`. Let `i ≠ j`, `d > 0` and let `u₁`, `u₂` be units. Then the minimal
-primes over the ideal of the product of the crossing elements `X i * X j + C (ϖ ^ d) * u₁` and
-`X i * X j + C (ϖ ^ d) * u₂` are exactly these two crossing ideals. When they are distinct, for
-instance when `u₁` and `u₂` have different residues, the hypersurface has two components. -/
+/-- *The crossing hypersurface has two components.* Let {lean}`O` be a domain whose power series
+ring {lean}`MvPowerSeries σ O` is factorial, for instance a regular local ring in finitely many
+variables, and let {lean}`ϖ` be a prime of {lean}`O`. Let $`i \ne j`, $`d > 0` and let {lean}`u₁`,
+{lean}`u₂` be units. Then the minimal primes over the ideal of the product of the crossing elements
+{lean}`X i * X j + C (ϖ ^ d) * u₁` and {lean}`X i * X j + C (ϖ ^ d) * u₂` are exactly these two
+crossing ideals. When they are distinct, for instance when {lean}`u₁` and {lean}`u₂` have different
+residues, the hypersurface has two components. -/
 theorem minimalPrimes_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul [IsDomain O]
     [UniqueFactorizationMonoid (MvPowerSeries σ O)] {ϖ : O} (hϖ : Prime ϖ) {i j : σ}
     (hij : i ≠ j) {d : ℕ} (hd : 0 < d) {u₁ u₂ : MvPowerSeries σ O} (hu₁ : IsUnit u₁)
@@ -261,20 +272,23 @@ theorem minimalPrimes_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul [IsDo
 
 /-! ### Crossing elements over a factorial domain
 
-Let `O` be a factorial domain whose power series ring `MvPowerSeries σ O` is factorial. This
-holds for a regular local ring `O` in finitely many variables: `O` is then factorial
-(`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), and `MvPowerSeries σ O` is again a
-regular local ring (`TauCeti.MvPowerSeries.isRegularLocalRing`), hence factorial. -/
+Let $`O` be a factorial domain whose power series ring {forward_lean}`MvPowerSeries σ O` is
+factorial. This holds for a regular local ring $`O` in finitely many variables: $`O` is then
+factorial
+({name (scope := "TauCeti.RingTheory.RegularLocalRing.UniqueFactorization")}`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`),
+and {forward_lean}`MvPowerSeries σ O` is again a regular local ring
+({name (scope := "TauCeti.RingTheory.RegularLocalRing.MvPowerSeries")}`TauCeti.MvPowerSeries.isRegularLocalRing`),
+hence factorial. -/
 
 section Factorial
 
 variable [IsDomain O] [UniqueFactorizationMonoid O]
   [UniqueFactorizationMonoid (MvPowerSeries σ O)] {ϖ : O} {i j : σ} {d : ℕ}
 
-/-- Let `O` be a factorial domain whose power series ring `MvPowerSeries σ O` is factorial,
-for instance a regular local ring in finitely many variables, and let `ϖ` be a prime of `O`. For
-`i ≠ j`, `d > 0` and a unit `u`, the crossing element `X i * X j + C (ϖ ^ d) * u` divides no
-nonzero constant `C a`. -/
+/-- Let {lean}`O` be a factorial domain whose power series ring {lean}`MvPowerSeries σ O` is
+factorial, for instance a regular local ring in finitely many variables, and let {lean}`ϖ` be a
+prime of {lean}`O`. For $`i \ne j`, $`d > 0` and a unit {lean}`u`, the crossing element
+{lean}`X i * X j + C (ϖ ^ d) * u` divides no nonzero constant {lean}`C a`. -/
 theorem not_X_mul_X_add_C_pow_mul_dvd_C (hϖ : Prime ϖ) (hij : i ≠ j) (hd : 0 < d)
     {u : MvPowerSeries σ O} (hu : IsUnit u) {a : O} (ha : a ≠ 0) :
     ¬X i * X j + C (ϖ ^ d) * u ∣ C a := by
@@ -307,13 +321,14 @@ theorem not_X_mul_X_add_C_pow_mul_dvd_C (hϖ : Prime ϖ) (hij : i ≠ j) (hd : 0
     simp only [coeff_X, ite_true] at this
     exact hπ.not_isUnit (isUnit_of_dvd_one this)
 
-/-- **The crossing hypersurface is torsion-free.** Let `O` be a factorial domain whose power
-series ring `MvPowerSeries σ O` is factorial, for instance a regular local ring in finitely many
-variables, and let `ϖ` be a prime of `O`. Let `i ≠ j`, `d > 0` and let `u₁`, `u₂` be units.
-Then the quotient of `MvPowerSeries σ O` by
-`(X i * X j + C (ϖ ^ d) * u₁) * (X i * X j + C (ϖ ^ d) * u₂)` is a torsion-free `O`-module.
-Over a discrete valuation ring it is therefore flat (`Module.Flat` from `Module.IsTorsionFree` over
-a Dedekind domain). -/
+/-- *The crossing hypersurface is torsion-free.* Let {lean}`O` be a factorial domain whose power
+series ring {lean}`MvPowerSeries σ O` is factorial, for instance a regular local ring in finitely
+many variables, and let {lean}`ϖ` be a prime of {lean}`O`. Let $`i \ne j`, $`d > 0` and let
+{lean}`u₁`, {lean}`u₂` be units. Then the quotient of {lean}`MvPowerSeries σ O` by
+{lean}`(X i * X j + C (ϖ ^ d) * u₁) * (X i * X j + C (ϖ ^ d) * u₂)` is a torsion-free
+{lean}`O`-module. Over a discrete valuation ring it is therefore flat
+({name (scope := "Mathlib.RingTheory.Flat.Basic")}`Module.Flat`
+from {name}`Module.IsTorsionFree` over a Dedekind domain). -/
 theorem isTorsionFree_quotient_span_X_mul_X_add_C_pow_mul_mul_X_mul_X_add_C_pow_mul
     (hϖ : Prime ϖ) (hij : i ≠ j) (hd : 0 < d) {u₁ u₂ : MvPowerSeries σ O} (hu₁ : IsUnit u₁)
     (hu₂ : IsUnit u₂) :

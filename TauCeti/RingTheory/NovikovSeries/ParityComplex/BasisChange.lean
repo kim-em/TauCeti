@@ -9,90 +9,98 @@ public import TauCeti.LinearAlgebra.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.Transvection.Basic
 public import TauCeti.RingTheory.NovikovSeries.ParityComplex.SignRefined
 import Mathlib.LinearAlgebra.Matrix.ElementaryRowOperations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded changes of basis of the parity complex and handle slides
 
-Let `D` be an index-graded matrix of Novikov series on the deck group `H`, for an even index
-character `ψ : H →+ ℤ`, with `D * D = 0`, read by rows, and let `parityComplex ψ g deg D` be its
-finite based parity complex over the Novikov series `Λ = Nov(R, K, N|K)` on `K = ker ψ`
-(`TauCeti.NovikovSeries.parityComplex`). A change of the based Floer–Novikov complex that keeps
-the generators and their reference lifts is a *degree-preserving* invertible matrix `P` of
-Novikov series on `H`, whose entry `P i k` has `ψ`-degree `deg i - deg k`: it replaces the
-generator `i` by `∑ₖ P i k • k`, and the differential `D` by `P * D * P⁻¹`. The two standard
-examples are the handle slides of Hutchings' generalized Morse theory:
+Let $`D` be an index-graded matrix of Novikov series on the deck group $`H`, for an even index
+character `ψ : H →+ ℤ`, with $`D \cdot D = 0`, read by rows, and let `parityComplex ψ g deg D` be
+its finite based parity complex over the Novikov series `Λ = Nov(R, K, N|K)` on $`K = \ker \psi`
+({name}`TauCeti.NovikovSeries.parityComplex`). A change of the based Floer–Novikov complex that
+keeps the generators and their reference lifts is a _degree-preserving_ invertible matrix $`P` of
+Novikov series on $`H`, whose entry `P i k` has $`\psi`-degree $`\deg i - \deg k`: it replaces the
+generator $`i` by `∑ₖ P i k • k`, and the differential $`D` by $`P \cdot D \cdot P^{-1}`. The two
+standard examples are the handle slides of Hutchings' generalized Morse theory:
 
-* a **Type I slide** of a generator `a` over a different generator `b`, the transvection
-  `a ↦ a + c • b` (`Matrix.transvection a b c`) by a series `c` of `ψ`-degree `deg a - deg b`,
-  whose terms are the deck translates of `b` of the degree of `a`;
-* a **Type II slide**, the self-slide of a generator `a` over its own deck translates, which
-  multiplies `a` by a unit `v` of `Λ` such as `1 + s` for a series `s` of positive period.
+* a *Type I slide* of a generator $`a` over a different generator $`b`, the transvection
+  $`a \mapsto a + c \cdot b` (`Matrix.transvection a b c`) by a series $`c` of $`\psi`-degree
+  $`\deg a - \deg b`, whose terms are the deck translates of $`b` of the degree of $`a`;
+* a *Type II slide*, the self-slide of a generator $`a` over its own deck translates, which
+  multiplies $`a` by a unit $`v` of $`\Lambda` such as $`1 + s` for a series $`s` of positive
+  period.
 
-Moving each entry `P i k` to degree `0` and restricting it to `K`, as the parity matrix does for
-`D`, gives the **parity change of basis** of `P`
-(`TauCeti.NovikovSeries.parityBasisChange`), a matrix over `Λ`. It is multiplicative
-(`TauCeti.NovikovSeries.parityBasisChange_mul`) and turns the conjugation of `D` into the
-conjugation of its parity matrix
-(`TauCeti.NovikovSeries.parityMatrix_mul_mul`). It preserves the parities of the degrees, since
-the indices are even, so it gives an isomorphism of parity complexes
-(`TauCeti.NovikovSeries.parityComplexBasisChangeIso`) which sends the generator `i` to
-`∑ₖ (parityBasisChange P) i k • k`.
+Moving each entry `P i k` to degree $`0` and restricting it to $`K`, as the parity matrix does for
+$`D`, gives the *parity change of basis* of $`P`
+({forward}`TauCeti.NovikovSeries.parityBasisChange`), a matrix over $`\Lambda`. It is multiplicative
+({forward}`TauCeti.NovikovSeries.parityBasisChange_mul`) and turns the conjugation of $`D` into the
+conjugation of its parity matrix ({forward}`TauCeti.NovikovSeries.parityMatrix_mul_mul`). It
+preserves the parities of the degrees, since the indices are even, so it gives an isomorphism of
+parity complexes ({forward}`TauCeti.NovikovSeries.parityComplexBasisChangeIso`) which sends the
+generator $`i` to `∑ₖ (parityBasisChange P) i k • k`.
 
-The **change-of-basis formula** for the parity torsion
-(`TauCeti.NovikovSeries.parityComplexTorsion_mul_mul_mul_det`) follows: if `B₀` and `B₁` are the
-blocks of the parity change of basis of `P` on the generators of even and of odd degree, then
+The *change-of-basis formula* for the parity torsion
+({forward}`TauCeti.NovikovSeries.parityComplexTorsion_mul_mul_mul_det`) follows: if $`B_0` and
+$`B_1` are the blocks of the parity change of basis of $`P` on the generators of even and of odd
+degree, then
 
-`τ(P D P⁻¹) · det B₁ = τ(D) · det B₀`
+$`\tau(P D P^{-1}) \cdot \det B_1 = \tau(D) \cdot \det B_0`
 
-in the reduced Artinian `Λ`-algebra `Q` in which the torsion is read. For the two slides:
+in the reduced Artinian $`\Lambda`-algebra $`Q` in which the torsion is read. For the two slides:
 
 * a Type I slide does not change the parity torsion
-  (`TauCeti.NovikovSeries.parityComplexTorsion_transvection_mul_mul_transvection`): its parity
-  change of basis is again a transvection, with determinant `1` on each block;
-* a Type II slide by the unit `v` multiplies the parity torsion by `v` when `a` has even degree
-  (`TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_even`) and by `v⁻¹` when it
-  has odd degree (`TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_odd`).
+  ({forward}`TauCeti.NovikovSeries.parityComplexTorsion_transvection_mul_mul_transvection`): its
+  parity change of basis is again a transvection, with determinant $`1` on each block;
+* a Type II slide by the unit $`v` multiplies the parity torsion by $`v` when $`a` has even degree
+  ({forward}`TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_even`) and by
+  $`v^{-1}` when it has odd degree
+  ({forward}`TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_odd`).
 
-The **sign-refined parity torsion** `τ'(D)`
-(`TauCeti.NovikovSeries.signRefinedParityComplexTorsion`) is `(-1) ^ (r₀ r₁)` times the parity
-torsion in each residue field, for the ranks `r₀` and `r₁` of the two differentials there. An
-isomorphism of based complexes does not change these ranks, so `τ'` obeys the same
-change-of-basis formula (`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_mul_mul_mul_det`):
-a Type I slide does not change it
-(`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_transvection_mul_mul_transvection`), and a
-Type II slide by `v` multiplies it by `v` or by `v⁻¹`
-(`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_even`,
-`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_odd`), with no sign.
+The *sign-refined parity torsion* $`\tau'(D)`
+({name}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion`) is $`(-1)^{r_0 r_1}` times the
+parity torsion in each residue field, for the ranks $`r_0` and $`r_1` of the two differentials
+there. An isomorphism of based complexes does not change these ranks, so $`\tau'` obeys the same
+change-of-basis formula
+({forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_mul_mul_mul_det`): a Type I slide
+does not change it
+({forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_transvection_mul_mul_transvection`),
+and a Type II slide by $`v` multiplies it by $`v` or by $`v^{-1}`
+({forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_even`,
+{forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_odd`), with no
+sign.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.parityBasisChange`: the parity change of basis of a degree-preserving
-  matrix.
-* `TauCeti.NovikovSeries.parityComplexBasisChangeIso`: the isomorphism of parity complexes given by
-  a degree-preserving invertible matrix.
+* {forward}`TauCeti.NovikovSeries.parityBasisChange`: the parity change of basis of a
+  degree-preserving matrix.
+* {forward}`TauCeti.NovikovSeries.parityComplexBasisChangeIso`: the isomorphism of parity complexes
+  given by a degree-preserving invertible matrix.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.parityBasisChange_mul`, `TauCeti.NovikovSeries.parityMatrix_mul_mul`: the
-  parity change of basis is multiplicative and compatible with the parity matrix.
-* `TauCeti.NovikovSeries.parityComplexTorsion_mul_mul_mul_det`: the change-of-basis formula for the
-  parity torsion.
-* `TauCeti.NovikovSeries.parityComplexTorsion_transvection_mul_mul_transvection`: a Type I slide
-  does not change the parity torsion.
-* `TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_even`,
-  `TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_odd`: a Type II slide by `v`
-  multiplies the parity torsion by `v` or by `v⁻¹`.
-* `TauCeti.NovikovSeries.signRefinedParityComplexTorsion_mul_mul_mul_det`,
-  `TauCeti.NovikovSeries.signRefinedParityComplexTorsion_transvection_mul_mul_transvection`,
-  `TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_even`,
-  `TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_odd`: the same
-  formulas for the sign-refined parity torsion.
+* {forward}`TauCeti.NovikovSeries.parityBasisChange_mul`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_mul_mul`: the parity change of basis is
+  multiplicative and compatible with the parity matrix.
+* {forward}`TauCeti.NovikovSeries.parityComplexTorsion_mul_mul_mul_det`: the change-of-basis formula
+  for the parity torsion.
+* {forward}`TauCeti.NovikovSeries.parityComplexTorsion_transvection_mul_mul_transvection`: a Type I
+  slide does not change the parity torsion.
+* {forward}`TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_even`,
+  {forward}`TauCeti.NovikovSeries.parityComplexTorsion_diagonal_mulSingle_of_odd`: a Type II slide
+  by $`v` multiplies the parity torsion by $`v` or by $`v^{-1}`.
+* {forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_mul_mul_mul_det`,
+  {forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_transvection_mul_mul_transvection`,
+  {forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_even`,
+  {forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_diagonal_mulSingle_of_odd`: the
+  same formulas for the sign-refined parity torsion.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002)
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002)
   (handle slides of Types I and II and their effect on the torsion).
-* V. Turaev, *Introduction to combinatorial torsions*, Birkhäuser 2001, §I.18 (sign-refined
+* V. Turaev, _Introduction to combinatorial torsions_, Birkhäuser 2001, §I.18 (sign-refined
   torsions).
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), §2 (the two-periodic Floer–Novikov complex and its torsion).
@@ -112,11 +120,11 @@ section Semiring
 
 variable [CommSemiring R] {ι : Type*} (g : H) (deg : ι → ℤ)
 
-/-- The **parity change of basis** of a matrix `P` of Novikov series on `H` whose entry `P i k` has
-`ψ`-degree `deg i - deg k`: each entry moved to degree `0` and restricted to `ker ψ`, a matrix
-over the Novikov series on `ker ψ`. When `P` is a change of basis of an index-graded complex, it
-is the corresponding change of basis of the parity complex
-(`TauCeti.NovikovSeries.parityComplexBasisChangeIso`). -/
+/-- The *parity change of basis* of a matrix {lean}`P` of Novikov series on {lean}`H` whose entry
+`P i k` has {lean}`ψ`-degree $`\deg i - \deg k`: each entry moved to degree $`0` and restricted to
+$`\ker \psi`, a matrix over the Novikov series on $`\ker \psi`. When {lean}`P` is a change of basis
+of an index-graded complex, it is the corresponding change of basis of the parity complex
+({forward}`TauCeti.NovikovSeries.parityComplexBasisChangeIso`). -/
 def parityBasisChange (P : Matrix ι ι (NovikovSeries R H N)) :
     Matrix ι ι (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) :=
   Matrix.of fun i k ↦ shiftToKer ψ g (deg i - deg k) (P i k)
@@ -136,8 +144,8 @@ theorem parityBasisChange_one [DecidableEq ι] :
     simp
   · simp [one_apply_ne h]
 
-/-- The parity change of basis of a diagonal matrix of series of degree `0` is the diagonal matrix
-of their restrictions to `ker ψ`. -/
+/-- The parity change of basis of a diagonal matrix of series of degree $`0` is the diagonal matrix
+of their restrictions to $`\ker \psi`. -/
 @[simp]
 theorem parityBasisChange_diagonal [DecidableEq ι] (t : ι → NovikovSeries R H N) :
     parityBasisChange ψ g deg (diagonal t) = diagonal fun i ↦ shiftToKer ψ g 0 (t i) := by
@@ -149,8 +157,8 @@ theorem parityBasisChange_diagonal [DecidableEq ι] (t : ι → NovikovSeries R 
 
 variable {ψ g deg}
 
-/-- If the entries of `A` and `B` have degrees `deg i + m - deg k` and `deg k + n - deg l`, the
-entries of `A * B` have degrees `deg i + (m + n) - deg l`. -/
+/-- If the entries of {lean}`A` and {lean}`B` have degrees $`\deg i + m - \deg k` and
+$`\deg k + n - \deg l`, the entries of $`A \cdot B` have degrees {lean}`deg i + (m + n) - deg l`. -/
 theorem mul_apply_mem_gradeBy [Fintype ι] {m n : ℤ} {A B : Matrix ι ι (NovikovSeries R H N)}
     (hA : ∀ i k, A i k ∈ gradeBy R N ψ (deg i + m - deg k))
     (hB : ∀ k l, B k l ∈ gradeBy R N ψ (deg k + n - deg l)) (i l : ι) :
@@ -160,10 +168,10 @@ theorem mul_apply_mem_gradeBy [Fintype ι] {m n : ℤ} {A B : Matrix ι ι (Novi
   convert SetLike.mul_mem_graded (hA i k) (hB k l) using 2
   ring
 
-/-- Moving the entries of a product of graded matrices to degree `0` is the product of the moved
-matrices: if `ψ g` divides every index and the entries of `A` have degrees `deg i + m - deg k`,
-then the entry `(i, l)` of `A * B`, moved from degree `deg i + (m + n) - deg l`, is the sum over
-`k` of the moved entries `A i k` and `B k l`. -/
+/-- Moving the entries of a product of graded matrices to degree $`0` is the product of the moved
+matrices: if {lean}`ψ g` divides every index and the entries of {lean}`A` have degrees
+$`\deg i + m - \deg k`, then the entry $`(i, l)` of $`A \cdot B`, moved from degree
+{lean}`deg i + (m + n) - deg l`, is the sum over $`k` of the moved entries `A i k` and `B k l`. -/
 private theorem shiftToKer_mul_apply [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h) {m n : ℤ}
     {A B : Matrix ι ι (NovikovSeries R H N)} (hA : ∀ i k, A i k ∈ gradeBy R N ψ (deg i + m - deg k))
     (i l : ι) :
@@ -175,8 +183,8 @@ private theorem shiftToKer_mul_apply [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h) {m
   rw [← shiftToKer_mul_of_mem_gradeBy hg (hA i k),
     show deg i + m - deg k + (deg k + n - deg l) = deg i + (m + n) - deg l by ring]
 
-/-- **The parity change of basis is multiplicative** on degree-preserving matrices, if `ψ g` divides
-every index. -/
+/-- *The parity change of basis is multiplicative* on degree-preserving matrices, if {lean}`ψ g`
+divides every index. -/
 theorem parityBasisChange_mul [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h)
     {P P' : Matrix ι ι (NovikovSeries R H N)} (hP : ∀ i k, P i k ∈ gradeBy R N ψ (deg i - deg k)) :
     parityBasisChange ψ g deg (P * P') =
@@ -185,9 +193,9 @@ theorem parityBasisChange_mul [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h)
   have h := shiftToKer_mul_apply (m := 0) (n := 0) (B := P') hg (by simpa using hP) i l
   simpa [Matrix.mul_apply] using h
 
-/-- **Conjugating the parity matrix.** If `ψ g` divides every index and `P`, `P'` are
-degree-preserving, the parity matrix of `P * D * P'` is the parity matrix of `D` multiplied by the
-parity changes of basis of `P` and `P'`. -/
+/-- *Conjugating the parity matrix.* If {lean}`ψ g` divides every index and {lean}`P`, {lean}`P'`
+are degree-preserving, the parity matrix of $`P \cdot D \cdot P'` is the parity matrix of {lean}`D`
+multiplied by the parity changes of basis of {lean}`P` and {lean}`P'`. -/
 theorem parityMatrix_mul_mul [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h)
     {P D P' : Matrix ι ι (NovikovSeries R H N)} (hP : ∀ i k, P i k ∈ gradeBy R N ψ (deg i - deg k))
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) :
@@ -215,7 +223,7 @@ theorem mul_mul_apply_mem_gradeBy [Fintype ι] {P D P' : Matrix ι ι (NovikovSe
     simpa using mul_apply_mem_gradeBy (m := 0) (n := 1) (by simpa using hP) hD i k
   simpa using mul_apply_mem_gradeBy (m := 1) (n := 0) hPD (by simpa using hP') i k
 
-/-- **The parity change of basis preserves parities.** If every index is even, a nonzero entry of
+/-- *The parity change of basis preserves parities.* If every index is even, a nonzero entry of
 the parity change of basis of a degree-preserving matrix joins generators whose degrees have the
 same parity. -/
 theorem intCast_deg_eq_of_parityBasisChange_ne_zero (hψ : ∀ h, Even (ψ h))
@@ -228,7 +236,7 @@ theorem intCast_deg_eq_of_parityBasisChange_ne_zero (hψ : ∀ h, Even (ψ h))
   push_cast at h2
   exact (sub_eq_zero.1 h2).symm
 
-/-- Multiplying a generator `a` by a series on `ker ψ`, the diagonal matrix
+/-- Multiplying a generator {lean}`a` by a series on $`\ker \psi`, the diagonal matrix
 `diagonal (Pi.mulSingle a u)`, is degree-preserving. -/
 theorem diagonal_mulSingle_algebraMap_apply_mem_gradeBy [DecidableEq ι] (a : ι)
     (u : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) (i k : ι) :
@@ -244,8 +252,8 @@ theorem diagonal_mulSingle_algebraMap_apply_mem_gradeBy [DecidableEq ι] (a : ι
   · simp [diagonal_apply_ne _ h]
 
 variable (ψ g deg) in
-/-- The parity change of basis of the diagonal matrix multiplying a generator `a` by a series `u` on
-`ker ψ` is the diagonal matrix multiplying `a` by `u`. -/
+/-- The parity change of basis of the diagonal matrix multiplying a generator {lean}`a` by a series
+{lean}`u` on $`\ker \psi` is the diagonal matrix multiplying {lean}`a` by {lean}`u`. -/
 theorem parityBasisChange_diagonal_mulSingle_algebraMap [DecidableEq ι] (a : ι)
     (u : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) :
     parityBasisChange ψ g deg (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) u))) =
@@ -264,7 +272,7 @@ section Ring
 
 variable [CommRing R] {ι : Type*} [DecidableEq ι] {g : H} {deg : ι → ℤ}
 
-/-- A transvection `a ↦ a + c • b` whose entry `c` has degree `deg a - deg b` is
+/-- A transvection $`a \mapsto a + c \cdot b` whose entry {lean}`c` has degree $`\deg a - \deg b` is
 degree-preserving. -/
 theorem transvection_apply_mem_gradeBy {a b : ι} {c : NovikovSeries R H N}
     (hc : c ∈ gradeBy R N ψ (deg a - deg b)) (i k : ι) :
@@ -281,8 +289,8 @@ theorem transvection_apply_mem_gradeBy {a b : ι} {c : NovikovSeries R H N}
     · simp [h]
 
 variable (g deg) in
-/-- The parity change of basis of a transvection `a ↦ a + c • b` is the transvection by the entry
-`c` moved to degree `0`. -/
+/-- The parity change of basis of a transvection $`a \mapsto a + c \cdot b` is the transvection by
+the entry {lean}`c` moved to degree $`0`. -/
 @[simp]
 theorem parityBasisChange_transvection (a b : ι) (c : NovikovSeries R H N) :
     parityBasisChange ψ g deg (transvection a b c) =
@@ -303,16 +311,17 @@ section TypeII
 
 variable {S T : Type*} [CommRing S] [CommRing T] [Algebra S T] {v w : S} {p : ZMod 2} {τ τ' : T}
 
-/-- The change-of-basis formula of a Type II slide at a generator of even parity `p = 0`, in the
-form `τ' · 1 = τ · v` that it takes, says `τ' = τ · v`. -/
+/-- The change-of-basis formula of a Type II slide at a generator of even parity $`p = 0`, in the
+form $`\tau' \cdot 1 = \tau \cdot v` that it takes, says $`\tau' = \tau \cdot v`. -/
 private theorem eq_mul_algebraMap_of_mul_ite_eq_of_eq_zero (hp : p = 0)
     (h : τ' * algebraMap S T (if p = 1 then v else 1) =
       τ * algebraMap S T (if p = 0 then v else 1)) :
     τ' = τ * algebraMap S T v := by
   simpa [hp] using h
 
-/-- The change-of-basis formula of a Type II slide at a generator of odd parity `p = 1`, in the
-form `τ' · v = τ · 1` that it takes, says `τ' = τ · w` for the inverse `w` of `v`. -/
+/-- The change-of-basis formula of a Type II slide at a generator of odd parity $`p = 1`, in the
+form $`\tau' \cdot v = \tau \cdot 1` that it takes, says $`\tau' = \tau \cdot w` for the inverse
+{lean}`w` of {lean}`v`. -/
 private theorem eq_mul_algebraMap_of_mul_ite_eq_of_eq_one (hvw : v * w = 1) (hp : p = 1)
     (h : τ' * algebraMap S T (if p = 1 then v else 1) =
       τ * algebraMap S T (if p = 0 then v else 1)) :
@@ -345,10 +354,10 @@ variable {P P' : Matrix ι ι (NovikovSeries R H N)}
   (hPP' : P * P' = 1) {hD' : ∀ i k, (P * D * P') i k ∈ gradeBy R N ψ (deg i + 1 - deg k)}
   {hDD' : P * D * P' * (P * D * P') = 0}
 
-/-- **Graded change of basis of the parity complex.** A degree-preserving matrix `P` with inverse
-`P'` gives an isomorphism from the parity complex of `P * D * P'` to the parity complex of `D`,
-which sends the generator `i` to `∑ₖ (parityBasisChange P) i k • k`
-(`parityComplexBasisChangeIso_hom_f_basis`). -/
+/-- *Graded change of basis of the parity complex.* A degree-preserving matrix {lean}`P` with
+inverse {lean}`P'` gives an isomorphism from the parity complex of $`P \cdot D \cdot P'` to the
+parity complex of {lean}`D`, which sends the generator $`i` to `∑ₖ (parityBasisChange P) i k • k`
+({forward}`parityComplexBasisChangeIso_hom_f_basis`). -/
 def parityComplexBasisChangeIso :
     parityComplex ψ g deg (P * D * P') hg hψ hD' hDD' ≅ parityComplex ψ g deg D hg hψ hD hDD where
   hom := gradedMatrixComplexHom (parityBasisChange ψ g deg P)
@@ -369,7 +378,7 @@ def parityComplexBasisChangeIso :
     simp_rw [← parityBasisChange_mul hg hP', mul_eq_one_comm.1 hPP', parityBasisChange_one]
     exact gradedMatrixComplexHom_one
 
-/-- The change-of-basis isomorphism sends the generator `i` to
+/-- The change-of-basis isomorphism sends the generator {lean}`i` to
 `∑ₖ (parityBasisChange P) i k • k`. -/
 @[simp]
 theorem parityComplexBasisChangeIso_hom_f_basis (a : ZMod 2)
@@ -381,7 +390,7 @@ theorem parityComplexBasisChangeIso_hom_f_basis (a : ZMod 2)
         gradedMatrixComplexBasis (fun i ↦ (deg i : ZMod 2)) (parityMatrix ψ g deg D) _ _ a k :=
   gradedMatrixComplexHom_f_basis a i
 
-/-- The inverse of the change-of-basis isomorphism sends the generator `i` to
+/-- The inverse of the change-of-basis isomorphism sends the generator {lean}`i` to
 `∑ₖ (parityBasisChange P') i k • k`. -/
 @[simp]
 theorem parityComplexBasisChangeIso_inv_f_basis (a : ZMod 2)
@@ -419,10 +428,10 @@ private theorem det_map_parityComplexBasisChangeIso (a : ZMod 2) :
 
 omit [IsArtinianRing Q] [IsReduced Q] in
 include hP hP' hPP' in
-/-- The change-of-basis formula for any torsion `T` of based two-periodic complexes that is
-unchanged by transporting the bases along an isomorphism (`hmap`) and is multiplied by the
-determinants of a change of bases (`hdet`), as the parity torsion and the sign-refined parity
-torsion are: `T(P D P') · det B₁ = T(D) · det B₀`. -/
+/-- The change-of-basis formula for any torsion {lean}`T` of based two-periodic complexes that is
+unchanged by transporting the bases along an isomorphism ({lean}`hmap`) and is multiplied by the
+determinants of a change of bases ({lean}`hdet`), as the parity torsion and the sign-refined parity
+torsion are: $`T(P D P') \cdot \det B_1 = T(D) \cdot \det B_0`. -/
 private theorem mul_mul_mul_det_of_map_of_eq_mul_det
     (T : ∀ (C : HomologicalComplex (ModuleCat (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)))
       (ComplexShape.up (ZMod 2))) {n : ZMod 2 → ℕ},
@@ -456,10 +465,10 @@ private theorem mul_mul_mul_det_of_map_of_eq_mul_det
     _root_.map_one, mul_one]
 
 include hP hP' hPP' in
-/-- **The change-of-basis formula for the parity torsion.** Let `P` be a degree-preserving matrix
-with inverse `P'`, and let `B₀` and `B₁` be the blocks of its parity change of basis on the
-generators of even and of odd degree. Then the parity torsions of `P * D * P'` and of `D` satisfy
-`τ(P D P') · det B₁ = τ(D) · det B₀`. -/
+/-- *The change-of-basis formula for the parity torsion.* Let {lean}`P` be a degree-preserving
+matrix with inverse {lean}`P'`, and let $`B_0` and $`B_1` be the blocks of its parity change of
+basis on the generators of even and of odd degree. Then the parity torsions of $`P \cdot D \cdot P'`
+and of {lean}`D` satisfy $`\tau(P D P') \cdot \det B_1 = \tau(D) \cdot \det B_0`. -/
 theorem parityComplexTorsion_mul_mul_mul_det :
     parityComplexTorsion ψ g deg (P * D * P') hg hψ hD' hDD' Q *
         algebraMap _ Q ((parityBasisChange ψ g deg P).toSquareBlock
@@ -474,12 +483,13 @@ theorem parityComplexTorsion_mul_mul_mul_det :
     (fun c c' ↦ componentwiseParityTorsion_eq_mul_det (c := c) c')
 
 include hP hP' hPP' in
-/-- **The change-of-basis formula for the sign-refined parity torsion.** Let `P` be a
-degree-preserving matrix with inverse `P'`, and let `B₀` and `B₁` be the blocks of its parity
-change of basis on the generators of even and of odd degree. Then the sign-refined parity torsions
-of `P * D * P'` and of `D` satisfy `τ'(P D P') · det B₁ = τ'(D) · det B₀`, the same formula as for
-the parity torsion: a change of basis does not change the ranks of the differentials behind the
-sign (`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_mul_det`). -/
+/-- *The change-of-basis formula for the sign-refined parity torsion.* Let {lean}`P` be a
+degree-preserving matrix with inverse {lean}`P'`, and let $`B_0` and $`B_1` be the blocks of its
+parity change of basis on the generators of even and of odd degree. Then the sign-refined parity
+torsions of $`P \cdot D \cdot P'` and of {lean}`D` satisfy
+$`\tau'(P D P') \cdot \det B_1 = \tau'(D) \cdot \det B_0`, the same formula as for the parity
+torsion: a change of basis does not change the ranks of the differentials behind the sign
+({name}`HomologicalComplex.componentwiseSignRefinedParityTorsion_eq_mul_det`). -/
 theorem signRefinedParityComplexTorsion_mul_mul_mul_det :
     signRefinedParityComplexTorsion ψ g deg (P * D * P') hg hψ hD' hDD' Q *
         algebraMap _ Q ((parityBasisChange ψ g deg P).toSquareBlock
@@ -497,10 +507,10 @@ end BasisChange
 
 section Slides
 
-/-- **Type I slides do not change the parity torsion.** Sliding a generator `a` over a different
-generator `b`, the change of basis `a ↦ a + c • b` by an entry `c` of degree `deg a - deg b`,
-which replaces `D` by `transvection a b c * D * transvection a b (-c)`, does not change the parity
-torsion. -/
+/-- *Type I slides do not change the parity torsion.* Sliding a generator {lean}`a` over a different
+generator {lean}`b`, the change of basis $`a \mapsto a + c \cdot b` by an entry {lean}`c` of degree
+{lean}`deg a - deg b`, which replaces {lean}`D` by
+{lean}`transvection a b c * D * transvection a b (-c)`, does not change the parity torsion. -/
 theorem parityComplexTorsion_transvection_mul_mul_transvection {a b : ι} (hab : a ≠ b)
     {c : NovikovSeries R H N} (hc : c ∈ gradeBy R N ψ (deg a - deg b))
     {hD' : ∀ i k, (transvection a b c * D * transvection a b (-c)) i k ∈
@@ -516,10 +526,11 @@ theorem parityComplexTorsion_transvection_mul_mul_transvection {a b : ι} (hab :
     (hD' := hD') (hDD' := hDD')
   simpa [parityBasisChange_transvection, det_toSquareBlock_transvection hab] using h
 
-/-- **Type I slides do not change the sign-refined parity torsion.** Sliding a generator `a` over
-a different generator `b`, the change of basis `a ↦ a + c • b` by an entry `c` of degree
-`deg a - deg b`, which replaces `D` by `transvection a b c * D * transvection a b (-c)`, does not
-change the sign-refined parity torsion. -/
+/-- *Type I slides do not change the sign-refined parity torsion.* Sliding a generator {lean}`a`
+over a different generator {lean}`b`, the change of basis $`a \mapsto a + c \cdot b` by an entry
+{lean}`c` of degree {lean}`deg a - deg b`, which replaces {lean}`D` by
+{lean}`transvection a b c * D * transvection a b (-c)`, does not change the sign-refined parity
+torsion. -/
 theorem signRefinedParityComplexTorsion_transvection_mul_mul_transvection {a b : ι} (hab : a ≠ b)
     {c : NovikovSeries R H N} (hc : c ∈ gradeBy R N ψ (deg a - deg b))
     {hD' : ∀ i k, (transvection a b c * D * transvection a b (-c)) i k ∈
@@ -536,7 +547,8 @@ theorem signRefinedParityComplexTorsion_transvection_mul_mul_transvection {a b :
   simpa [parityBasisChange_transvection, det_toSquareBlock_transvection hab] using h
 
 variable {ψ} in
-/-- Multiplying a generator `a` by a series `v` on `ker ψ` and by an inverse `w` of `v` cancel. -/
+/-- Multiplying a generator {lean}`a` by a series {lean}`v` on $`\ker \psi` and by an inverse
+{lean}`w` of {lean}`v` cancel. -/
 private theorem diagonal_mulSingle_algebraMap_mul_eq_one (a : ι)
     {v w : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)} (hvw : v * w = 1) :
     diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) *
@@ -554,9 +566,10 @@ variable {v w : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)} (hvw : v * w = 1
         diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) w))) = 0}
 
 include hvw in
-/-- The change-of-basis formula for multiplying a generator `a` by a unit `v` with inverse `w`,
-which replaces `D` by `diagonal (Pi.mulSingle a v) * D * diagonal (Pi.mulSingle a w)`: the
-determinant `v` appears on the side of the parity of `a`. -/
+/-- The change-of-basis formula for multiplying a generator {lean}`a` by a unit {lean}`v` with
+inverse {lean}`w`, which replaces {lean}`D` by
+`diagonal (Pi.mulSingle a v) * D * diagonal (Pi.mulSingle a w)`: the determinant {lean}`v` appears
+on the side of the parity of {lean}`a`. -/
 private theorem parityComplexTorsion_diagonal_mulSingle_mul_det :
     parityComplexTorsion ψ g deg
         (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) * D *
@@ -572,9 +585,9 @@ private theorem parityComplexTorsion_diagonal_mulSingle_mul_det :
     det_toSquareBlock_diagonal_mulSingle] at h
 
 include hvw in
-/-- The change-of-basis formula for the sign-refined parity torsion when a generator `a` is
-multiplied by a unit `v` with inverse `w`: the determinant `v` appears on the side of the parity
-of `a`. -/
+/-- The change-of-basis formula for the sign-refined parity torsion when a generator {lean}`a` is
+multiplied by a unit {lean}`v` with inverse {lean}`w`: the determinant {lean}`v` appears on the side
+of the parity of {lean}`a`. -/
 private theorem signRefinedParityComplexTorsion_diagonal_mulSingle_mul_det :
     signRefinedParityComplexTorsion ψ g deg
         (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) * D *
@@ -590,9 +603,10 @@ private theorem signRefinedParityComplexTorsion_diagonal_mulSingle_mul_det :
     det_toSquareBlock_diagonal_mulSingle] at h
 
 include hvw in
-/-- **Type II slides at a generator of even degree.** Multiplying a generator `a` of even degree by
-a unit `v` of the Novikov series on `ker ψ`, with inverse `w`, such as the self-slide series
-`1 + s` with `s` of positive period, multiplies the parity torsion by `v`. -/
+/-- *Type II slides at a generator of even degree.* Multiplying a generator {lean}`a` of even degree
+by a unit {lean}`v` of the Novikov series on $`\ker \psi`, with inverse {lean}`w`, such as the
+self-slide series $`1 + s` with $`s` of positive period, multiplies the parity torsion by {lean}`v`.
+-/
 theorem parityComplexTorsion_diagonal_mulSingle_of_even (ha : Even (deg a)) :
     parityComplexTorsion ψ g deg
         (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) * D *
@@ -603,9 +617,10 @@ theorem parityComplexTorsion_diagonal_mulSingle_of_even (ha : Even (deg a)) :
     (parityComplexTorsion_diagonal_mulSingle_mul_det ψ hg hψ hD hDD Q hvw)
 
 include hvw in
-/-- **Type II slides at a generator of odd degree.** Multiplying a generator `a` of odd degree by a
-unit `v` of the Novikov series on `ker ψ`, with inverse `w`, such as the self-slide series `1 + s`
-with `s` of positive period, multiplies the parity torsion by `w = v⁻¹`. -/
+/-- *Type II slides at a generator of odd degree.* Multiplying a generator {lean}`a` of odd degree
+by a unit {lean}`v` of the Novikov series on $`\ker \psi`, with inverse {lean}`w`, such as the
+self-slide series $`1 + s` with $`s` of positive period, multiplies the parity torsion by
+$`w = v^{-1}`. -/
 theorem parityComplexTorsion_diagonal_mulSingle_of_odd (ha : Odd (deg a)) :
     parityComplexTorsion ψ g deg
         (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) * D *
@@ -616,10 +631,10 @@ theorem parityComplexTorsion_diagonal_mulSingle_of_odd (ha : Odd (deg a)) :
     (parityComplexTorsion_diagonal_mulSingle_mul_det ψ hg hψ hD hDD Q hvw)
 
 include hvw in
-/-- **Type II slides and the sign-refined torsion, even degree.** Multiplying a generator `a` of
-even degree by a unit `v` of the Novikov series on `ker ψ`, with inverse `w`, such as the
-self-slide series `1 + s` with `s` of positive period, multiplies the sign-refined parity torsion
-by `v`, exactly as it multiplies the parity torsion. -/
+/-- *Type II slides and the sign-refined torsion, even degree.* Multiplying a generator {lean}`a` of
+even degree by a unit {lean}`v` of the Novikov series on $`\ker \psi`, with inverse {lean}`w`, such
+as the self-slide series $`1 + s` with $`s` of positive period, multiplies the sign-refined parity
+torsion by {lean}`v`, exactly as it multiplies the parity torsion. -/
 theorem signRefinedParityComplexTorsion_diagonal_mulSingle_of_even (ha : Even (deg a)) :
     signRefinedParityComplexTorsion ψ g deg
         (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) * D *
@@ -630,10 +645,10 @@ theorem signRefinedParityComplexTorsion_diagonal_mulSingle_of_even (ha : Even (d
     (signRefinedParityComplexTorsion_diagonal_mulSingle_mul_det ψ hg hψ hD hDD Q hvw)
 
 include hvw in
-/-- **Type II slides and the sign-refined torsion, odd degree.** Multiplying a generator `a` of
-odd degree by a unit `v` of the Novikov series on `ker ψ`, with inverse `w`, such as the
-self-slide series `1 + s` with `s` of positive period, multiplies the sign-refined parity torsion
-by `w = v⁻¹`, exactly as it multiplies the parity torsion. -/
+/-- *Type II slides and the sign-refined torsion, odd degree.* Multiplying a generator {lean}`a` of
+odd degree by a unit {lean}`v` of the Novikov series on $`\ker \psi`, with inverse {lean}`w`, such
+as the self-slide series $`1 + s` with $`s` of positive period, multiplies the sign-refined parity
+torsion by $`w = v^{-1}`, exactly as it multiplies the parity torsion. -/
 theorem signRefinedParityComplexTorsion_diagonal_mulSingle_of_odd (ha : Odd (deg a)) :
     signRefinedParityComplexTorsion ψ g deg
         (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) * D *

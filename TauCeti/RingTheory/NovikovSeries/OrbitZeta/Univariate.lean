@@ -8,62 +8,66 @@ module
 public import TauCeti.RingTheory.NovikovSeries.OrbitZeta.Basic
 
 import TauCeti.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit zeta functions with integer periods
 
-When the period map `N` of a Novikov ring `Nov(K, H, N)` takes integer values `N h = n h` for an
-additive map `n : H →+ ℤ`, the pushforward along `n` (`TauCeti.NovikovSeries.mapRingHom`) lands
-in `Nov(K, ℤ, ℤ ↪ ℝ)`, the ring of Laurent series `K⸨t⸩`
-(`TauCeti.NovikovSeries.toLaurentSeries`). By the naturality of the orbit zeta function
-(`TauCeti.NovikovSeries.mapRingHom_orbitZeta`), it sends the orbit zeta function of the classes
-`γ i` to the orbit zeta function of their periods `d i = n (γ i)`: the classes of the orbits are
-forgotten, and only their periods remain. For the suspension flow of a mapping torus, `n` is the
-time period and this is the classical univariate dynamical zeta function.
+When the period map $`N` of a Novikov ring $`\operatorname{Nov}(K, H, N)` takes integer values $`N(h) = n(h)` for an
+additive map $`n : H \to \mathbb{Z}`, the pushforward along $`n` ({name}`TauCeti.NovikovSeries.mapRingHom`)
+lands in $`\operatorname{Nov}(K, \mathbb{Z}, \mathbb{Z} \hookrightarrow \mathbb{R})`, the ring of Laurent series $`K(\!(t)\!)`
+({name}`TauCeti.NovikovSeries.toLaurentSeries`). By the naturality of the orbit zeta function
+({name}`TauCeti.NovikovSeries.mapRingHom_orbitZeta`), it sends the orbit zeta function of the
+classes $`\gamma i` to the orbit zeta function of their periods $`d(i) = n(\gamma(i))`: the classes of the
+orbits are forgotten, and only their periods remain. For the suspension flow of a mapping torus,
+$`n` is the time period and this is the classical univariate dynamical zeta function.
 
 This file computes the coefficients of the logarithm of that univariate orbit zeta function. For
-orbits of positive integer periods `d i`, only finitely many below each bound, the `m`-th
+orbits of positive integer periods $`d(i)`, only finitely many below each bound, the $`m`-th
 coefficient of the orbit logarithm
 
-`L = ∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · t^((k + 1) d i)`
+$`L = \sum_i \sum_k \frac{\varepsilon(i, k + 1)}{k + 1} \cdot t^{(k + 1) d(i)}`
 
-collects the iterates of period `m`, one for each orbit whose period divides `m`
-(`TauCeti.NovikovSeries.coeff_orbitLog_natCast`):
+collects the iterates of period $`m`, one for each orbit whose period divides $`m`
+({forward}`TauCeti.NovikovSeries.coeff_orbitLog_natCast`):
 
-`[t^m] L = ∑_{d i ∣ m} ε i (m / d i) / (m / d i)`.
+$`[t^m] L = \sum_{d(i) \mid m} \frac{\varepsilon(i, m / d(i))}{m / d(i)}`.
 
-Multiplied by `m`, it is the integer `∑_{d i ∣ m} d i ε i (m / d i)`
-(`TauCeti.NovikovSeries.natCast_mul_coeff_orbitLog_natCast`). For the periodic orbits of a map
-`f`, when the points `x i` represent distinct periodic orbits, `d i` is the minimal period of
-`x i`, and `ε i k` is the Lefschetz sign of `x i` as a fixed point of `f^(k d i)`, the `d i`
-points of the `i`-th orbit are fixed points of `f^m` exactly when `d i ∣ m`, each with the same
-sign, so this integer is the signed count of the fixed points of `f^m`. Hence, under these
-conditions, the univariate orbit zeta function is `exp (∑_m a_m t^m / m)` with these integers
-`a_m`, the form in which it is compared with the Lefschetz numbers of the iterates of `f`. The
+Multiplied by $`m`, it is the integer $`\sum_{d(i) \mid m} d(i) \, \varepsilon(i, m / d(i))`
+({forward}`TauCeti.NovikovSeries.natCast_mul_coeff_orbitLog_natCast`). For the periodic orbits of a
+map $`f`, when the points $`x(i)` represent distinct periodic orbits, $`d(i)` is the minimal period of
+$`x(i)`, and $`\varepsilon i k` is the Lefschetz sign of $`x(i)` as a fixed point of $`f^{k d i}`, the
+$`d(i)` points of the $`i`-th orbit are fixed points of $`f^m` exactly when $`d i \mid m`, each with
+the same sign, so this integer is the signed count of the fixed points of $`f^m`. Hence, under these
+conditions, the univariate orbit zeta function is $`\exp\left(\sum_m a_m t^m / m\right)` with these integers
+$`a_m`, the form in which it is compared with the Lefschetz numbers of the iterates of $`f`. The
 results of this file are the purely algebraic identities and assume none of these conditions.
 
 The univariate coefficients also compute the coefficients of the orbit logarithm at a single class,
-before the pushforward forgets the classes. If the classes `γ i` have integer periods `d i` and
-`g` has period `m`, the iterates of class `g` all have period `m`, so the coefficient at `g` is the
-coefficient of `t^m` in the univariate orbit logarithm whose signs keep the iterates of class `g`
-and replace all others by `0`
-(`TauCeti.NovikovSeries.coeff_orbitLog_eq_coeff_orbitLog_natCast`). This holds whether or not the
-period map separates the classes of period `m`.
+before the pushforward forgets the classes. If the classes $`\gamma i` have integer periods $`d(i)`
+and $`g` has period $`m`, the iterates of class $`g` all have period $`m`, so the coefficient at
+$`g` is the coefficient of $`t^m` in the univariate orbit logarithm whose signs keep the iterates of
+class $`g` and replace all others by $`0`
+({forward}`TauCeti.NovikovSeries.coeff_orbitLog_eq_coeff_orbitLog_natCast`). This holds whether or
+not the period map separates the classes of period $`m`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.coeff_orbitLog_natCast`: the coefficients of the univariate orbit
+* {forward}`TauCeti.NovikovSeries.coeff_orbitLog_natCast`: the coefficients of the univariate orbit
   logarithm.
-* `TauCeti.NovikovSeries.natCast_mul_coeff_orbitLog_natCast`: `m` times the `m`-th coefficient is
-  the integer `∑_{d i ∣ m} d i ε i (m / d i)`.
-* `TauCeti.NovikovSeries.coeff_orbitLog_eq_coeff_orbitLog_natCast`: the coefficient at a class
-  of period `m` is the `m`-th coefficient of a univariate orbit logarithm with filtered signs.
+* {forward}`TauCeti.NovikovSeries.natCast_mul_coeff_orbitLog_natCast`: $`m` times the $`m`-th
+  coefficient is the integer $`\sum_{d(i) \mid m} d(i) \, \varepsilon(i, m / d(i))`.
+* {forward}`TauCeti.NovikovSeries.coeff_orbitLog_eq_coeff_orbitLog_natCast`: the coefficient at a
+  class of period $`m` is the $`m`-th coefficient of a univariate orbit logarithm with filtered
+  signs.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
-* M. Artin and B. Mazur, *On periodic points*, Ann. of Math. (2) 81 (1965), 82--99.
+* M. Artin and B. Mazur, _On periodic points_, Ann. of Math. (2) 81 (1965), 82--99.
 -/
 
 public section
@@ -76,7 +80,7 @@ namespace TauCeti.NovikovSeries
 
 variable {ι K : Type*} [CommRing K] [Algebra ℚ K] {d : ι → ℕ}
 
-/-- The positive natural periods `d i`, read as integer exponents, have positive periods. -/
+/-- The positive natural periods {lean}`d i`, read as integer exponents, have positive periods. -/
 private theorem intCast_pos (hd : ∀ i, 0 < d i) (i : ι) : 0 < Int.castAddHom ℝ (d i : ℤ) := by
   simpa using hd i
 
@@ -87,9 +91,9 @@ private theorem tendsto_intCast (hfin : Tendsto d cofinite atTop) :
   refine (tendsto_natCast_atTop_atTop.comp hfin).congr fun i => ?_
   simp
 
-/-- **Coefficients of the univariate orbit logarithm.** For orbits of positive integer periods
-`d i`, only finitely many below each bound, the coefficient of `t^m` in the orbit logarithm
-`∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · t^((k + 1) d i)` is `∑_{d i ∣ m} ε i (m / d i) / (m / d i)`. -/
+/-- *Coefficients of the univariate orbit logarithm.* For orbits of positive integer periods
+$`d(i)`, only finitely many below each bound, the coefficient of $`t^m` in the orbit logarithm
+$`\sum_i \sum_k \frac{\varepsilon(i, k + 1)}{k + 1} \cdot t^{(k + 1) d(i)}` is $`\sum_{d(i) \mid m} \frac{\varepsilon(i, m / d(i))}{m / d(i)}`. -/
 theorem coeff_orbitLog_natCast (hd : ∀ i, 0 < d i) (hfin : Tendsto d cofinite atTop)
     (ε : ι → ℕ → ℤ) (m : ℕ) :
     (orbitLog K (Int.castAddHom ℝ) (fun i => (d i : ℤ)) ε).coeff (m : ℤ) =
@@ -107,12 +111,12 @@ theorem coeff_orbitLog_natCast (hd : ∀ i, 0 < d i) (hfin : Tendsto d cofinite 
   · simp [(hd i).ne']
   · exact finsum_ite_mul_succ_eq hm fun k => (ε i k : ℚ) / (k : ℕ)
 
-/-- **The univariate orbit logarithm has integral numerators.** For `m ≠ 0`, `m` times the
-coefficient of `t^m` in the orbit logarithm of orbits of positive integer periods `d i` is the
-integer `∑_{d i ∣ m} d i ε i (m / d i)`. For the periodic orbits of a map, when the `i`-th
-orbit has minimal period `d i`, distinct indices give distinct orbits, and `ε i k` is the
-Lefschetz sign of the `k`-th iterate of the `i`-th orbit, this is the signed count of the fixed
-points of the `m`-th iterate. -/
+/-- *The univariate orbit logarithm has integral numerators.* For $`m \ne 0`, {lean}`m` times the
+coefficient of $`t^m` in the orbit logarithm of orbits of positive integer periods $`d(i)` is the
+integer $`\sum_{d(i) \mid m} d(i) \, \varepsilon(i, m / d(i))`. For the periodic orbits of a map, when the $`i`-th
+orbit has minimal period $`d(i)`, distinct indices give distinct orbits, and $`\varepsilon i k` is the
+Lefschetz sign of the $`k`-th iterate of the $`i`-th orbit, this is the signed count of the fixed
+points of the {lean}`m`-th iterate. -/
 theorem natCast_mul_coeff_orbitLog_natCast (hd : ∀ i, 0 < d i) (hfin : Tendsto d cofinite atTop)
     (ε : ι → ℕ → ℤ) {m : ℕ} (hm : m ≠ 0) :
     (m : K) * (orbitLog K (Int.castAddHom ℝ) (fun i => (d i : ℤ)) ε).coeff (m : ℤ) =
@@ -141,13 +145,13 @@ theorem natCast_mul_coeff_orbitLog_natCast (hd : ∀ i, 0 < d i) (hfin : Tendsto
   · simp
 
 open scoped Classical in
-/-- **Coefficients of the orbit logarithm at a class of integral period.** Let the classes `γ i`
-have positive integer periods `N (γ i) = d i`, only finitely many below each bound, and let `g`
-have period `N g = m`. The coefficient at `g` of the orbit logarithm of the classes `γ i` is the
-coefficient of `t^m` in the univariate orbit logarithm of the periods `d i` whose signs are those
-of the iterates of class `g`, every other iterate getting the sign `0`. So the univariate
-coefficients computed above also compute the coefficients at a single class, even when the period
-map does not separate the classes of period `m`. -/
+/-- *Coefficients of the orbit logarithm at a class of integral period.* Let the classes $`\gamma i`
+have positive integer periods {lean}`∀ i, N (γ i) = d i`, only finitely many below each bound, and let
+{lean}`g` have period {lean}`N g = m`. The coefficient at {lean}`g` of the orbit logarithm of the
+classes $`\gamma i` is the coefficient of $`t^m` in the univariate orbit logarithm of the periods
+$`d(i)` whose signs are those of the iterates of class {lean}`g`, every other iterate getting the sign
+$`0`. So the univariate coefficients computed above also compute the coefficients at a single class,
+even when the period map does not separate the classes of period {lean}`m`. -/
 theorem coeff_orbitLog_eq_coeff_orbitLog_natCast {H : Type*} [AddCommMonoid H] {N : H →+ ℝ}
     {γ : ι → H} (hγ : ∀ i, N (γ i) = d i) (hd : ∀ i, 0 < d i) (hfin : Tendsto d cofinite atTop)
     (ε : ι → ℕ → ℤ) {g : H} {m : ℕ} (hg : N g = m) :

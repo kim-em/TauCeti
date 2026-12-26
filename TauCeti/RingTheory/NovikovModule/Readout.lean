@@ -8,93 +8,103 @@ module
 public import TauCeti.RingTheory.NovikovModule.Leibniz
 public import TauCeti.RingTheory.NovikovModule.Tensor.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator readout of count functionals
 
-Counts of rigid moduli spaces with inputs in a graded complex `X` (for instance the tensor product
-`C₁ ⊗ C₂` of two Floer complexes) and output in a graded complex `C₀` are naturally functionals on
-`X ⊗ C₀^∨`: the orientation of a moduli space is read off from an ordered determinant sequence in
-which the inputs come first and the output enters through its dual. On generators such a
-functional is a kernel `φ : S → S₀ → R`, where `φ(x, q)` is its value on `x ⊗ q^∨`. Operations,
-on the other hand, are given by operator kernels `t : S → S₀ → R`, where `t(x, q)` is the
-coefficient of `q` in the image of `x`, as in `TauCeti.NovikovModule.kernelMap`.
+Counts of rigid moduli spaces with inputs in a graded complex $`X` (for instance the tensor product
+$`C_1 \otimes C_2` of two Floer complexes) and output in a graded complex $`C_0` are naturally
+functionals on $`X \otimes C_0^\vee`: the orientation of a moduli space is read off from an ordered
+determinant sequence in which the inputs come first and the output enters through its dual. On
+generators such a functional is a kernel $`\varphi : S \to S_0 \to R`, where $`\varphi(x, q)` is its
+value on $`x \otimes q^\vee`. Operations, on the other hand, are given by operator kernels
+$`t : S \to S_0 \to R`, where $`t(x, q)` is the coefficient of $`q` in the image of $`x`, as in
+{name}`TauCeti.NovikovModule.kernelMap`.
 
 The two are related by a coefficientwise sign involution of kernels
-(`NovikovModule.kernelReadout`): the coefficient at an output generator `q` of degree `d₀ q` is
-multiplied by `(-1)^(d₀ q)`, and the same formula converts functionals back to operators. It is
-not the ungraded transpose. The sign is the one of the graded bidual map
-`p ↦ (f ↦ (-1)^(|p| |f|) f(p))`; when `C₀` is free of finite rank in each degree this map is an
-isomorphism, and composing it with currying gives the identification
-`Hom(X, C₀) ≅ Hom(X, C₀^∨∨) ≅ Hom(X ⊗ C₀^∨, R)`. For general complexes only the kernel-level
-involution is used here; no duality isomorphism is claimed.
+({forward (full := TauCeti.NovikovModule.kernelReadout)}`NovikovModule.kernelReadout`): the
+coefficient at an output generator $`q` of degree $`d_0 q` is multiplied by $`(-1)^{d_0 q}`, and the
+same formula converts functionals back to operators. It is not the ungraded transpose. The sign is
+the one of the graded bidual map $`p \mapsto (f \mapsto (-1)^{|p| |f|} f(p))`; when $`C_0` is free
+of finite rank in each degree this map is an isomorphism, and composing it with currying gives the
+identification
+$`\operatorname{Hom}(X, C_0) \cong \operatorname{Hom}(X, C_0^{\vee\vee}) \cong \operatorname{Hom}(X \otimes C_0^\vee, R)`.
+For general complexes only the kernel-level involution is used here; no duality isomorphism is
+claimed.
 
-The differentials are the Koszul ones: `C₀^∨` carries `δ₀^∨ f = -(-1)^|f| f ∘ δ₀`, the tensor
-product carries `δ ⊗ 1 + (-1)^|x| 1 ⊗ δ₀^∨`, and the value at `x ⊗ q^∨` of a functional `ψ`
-composed with this total differential is
+The differentials are the Koszul ones: $`C_0^\vee` carries
+$`\delta_0^\vee f = -(-1)^{|f|} f \circ \delta_0`, the tensor product carries
+$`\delta \otimes 1 + (-1)^{|x|} 1 \otimes \delta_0^\vee`, and the value at $`x \otimes q^\vee` of a
+functional $`\psi` composed with this total differential is
 
-`∑ δ(x, x') ψ(x', q) - (-1)^(d x + d₀ q) ∑ ψ(x, p) δ₀(p, q)`
+$`\sum \delta(x, x') \psi(x', q) - (-1)^{d x + d_0 q} \sum \psi(x, p) \delta_0(p, q)`
 
-(`NovikovModule.functionalBoundary`). In a count, the first sum collects the breakings at the
-inputs and the second the breakings at the output. Operators of degree `j` carry the Hom
-differential `D t = δ₀ ∘ t - (-1)^j t ∘ δ`. The readout intertwines the two
-(`NovikovModule.functionalBoundary_kernelReadout`):
+({forward (full := TauCeti.NovikovModule.functionalBoundary)}`NovikovModule.functionalBoundary`). In
+a count, the first sum collects the breakings at the inputs and the second the breakings at the
+output. Operators of degree $`j` carry the Hom differential
+$`D t = \delta_0 \circ t - (-1)^j t \circ \delta`. The readout intertwines the two
+({forward (full := TauCeti.NovikovModule.functionalBoundary_kernelReadout)}`NovikovModule.functionalBoundary_kernelReadout`):
 
-`ψ ∘ D = (-1)^(j + 1) (readout of D t)`  for `ψ` the readout of `t`.
+$`\psi \circ D = (-1)^{j + 1} (\text{readout of } D t)`  for $`\psi` the readout of $`t`.
 
 This is the precise sense in which the operator sign equations follow from the ordered functional
 conventions, without multiplying any count by an extra sign afterwards. A closed functional of
-degree `0` is the readout of a chain map
-(`NovikovModule.functionalBoundary_kernelReadout_eq_zero_iff`). A
-functional of degree `-1` whose boundary is the difference of two readouts is the readout of a
-chain homotopy `K` between the two operators, `T - T' = δ₀ ∘ K + K ∘ δ`
-(`NovikovModule.functionalBoundary_kernelReadout_eq_kernelReadout_iff`).
+degree $`0` is the readout of a chain map
+({forward (full := TauCeti.NovikovModule.functionalBoundary_kernelReadout_eq_zero_iff)}`NovikovModule.functionalBoundary_kernelReadout_eq_zero_iff`).
+A functional of degree $`-1` whose boundary is the difference of two readouts is the readout of a
+chain homotopy $`K` between the two operators, $`T - T' = \delta_0 \circ K + K \circ \delta`
+({forward (full := TauCeti.NovikovModule.functionalBoundary_kernelReadout_eq_kernelReadout_iff)}`NovikovModule.functionalBoundary_kernelReadout_eq_kernelReadout_iff`).
 
-For the product, the source is `C₁ ⊗ C₂` with total degree `d₁ + d₂` and the Koszul tensor
-differential `TauCeti.NovikovModule.tensorDifferential`. A closed count functional of degree `0`
-then gives the Leibniz rule `δ₀ (a ⋆ b) = δ₁ a ⋆ b + (-1)^i a ⋆ δ₂ b` on completed combinations,
-with the `(-1)^i` of the tensor differential
-(`NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_eq_zero`). For the exchange
-of inputs, a degree `-1` functional whose boundary is the readout of `n` minus the readout of the
-exchanged kernel `n'` with the Koszul sign `(-1)^(d₁ p₁ d₂ p₂)` gives the commutativity kernel
-identity consumed by
-`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`
-(`NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary`).
+For the product, the source is $`C_1 \otimes C_2` with total degree $`d_1 + d_2` and the Koszul
+tensor differential {name}`TauCeti.NovikovModule.tensorDifferential`. A closed count functional of
+degree $`0` then gives the Leibniz rule
+$`\delta_0 (a \star b) = \delta_1 a \star b + (-1)^i a \star \delta_2 b` on completed combinations,
+with the $`(-1)^i` of the tensor differential
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_eq_zero)}`NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_eq_zero`).
+For the exchange of inputs, a degree $`-1` functional whose boundary is the readout of $`n` minus
+the readout of the exchanged kernel $`n'` with the Koszul sign $`(-1)^{d_1 p_1 d_2 p_2}` gives the
+commutativity kernel identity consumed by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Commutativity")}`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`
+({forward (full := TauCeti.NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary)}`NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary`).
 
-For associativity, the source is the triple tensor product `(C₁ ⊗ C₂) ⊗ C₃` with its Koszul
-differential. A degree `-1` functional whose boundary is the readout of the composite kernel of
-`(a ⋆ b) ⋆' c` minus the readout of that of `a ⋆''' (b ⋆'' c)` gives the associativity kernel
-identity consumed by
-`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`
-(`NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary`).
+For associativity, the source is the triple tensor product $`(C_1 \otimes C_2) \otimes C_3` with its
+Koszul differential. A degree $`-1` functional whose boundary is the readout of the composite kernel
+of $`(a \star b) \star' c` minus the readout of that of $`a \star''' (b \star'' c)` gives the
+associativity kernel identity consumed by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Associativity")}`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`
+({forward (full := TauCeti.NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary)}`NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary`).
 
 The functional identities themselves are hypotheses: they are the boundary theorems for oriented
 one-dimensional moduli spaces, which are not constructed here.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.signTwist`: the twist of a functional by the signs `(-1)^(e(q, p₀))`.
-* `TauCeti.NovikovModule.kernelReadout`: the graded identification of functional and operator
-  kernels, a sign twist.
-* `TauCeti.NovikovModule.functionalBoundary`: a functional kernel composed with the Koszul total
-  differential of `X ⊗ C₀^∨`.
+* {forward}`TauCeti.NovikovModule.signTwist`: the twist of a functional by the signs
+  $`(-1)^{e(q, p_0)}`.
+* {forward}`TauCeti.NovikovModule.kernelReadout`: the graded identification of functional and
+  operator kernels, a sign twist.
+* {forward}`TauCeti.NovikovModule.functionalBoundary`: a functional kernel composed with the Koszul
+  total differential of $`X \otimes C_0^\vee`.
 
 ## Main results
 
-* `TauCeti.NovikovModule.functionalBoundary_kernelReadout`: the readout intertwines the Hom
+* {forward}`TauCeti.NovikovModule.functionalBoundary_kernelReadout`: the readout intertwines the Hom
   differential of operators with the boundary of functionals.
-* `TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_eq_zero`: the
+* {forward}`TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_eq_zero`: the
   Leibniz rule from a closed product functional.
-* `TauCeti.NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary`:
+* {forward}`TauCeti.NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary`:
   the commutativity homotopy identity from an exchange functional.
-* `TauCeti.NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary`:
+* {forward}`TauCeti.NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary`:
   the associativity homotopy identity from a functional of the four-punctured sphere family.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the pair-of-pants product and its orientations.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 11 and 12,
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 11 and 12,
   on orientation lines and the signs of operations read off from them.
 -/
 
@@ -114,11 +124,13 @@ section SignTwist
 
 variable (e : S → S₀ → ℤ)
 
-/-- The **sign twist** of a functional `ψ` on `X ⊗ C₀^∨` by exponents `e`: the functional
-`(-1)^(e(q, p₀)) ψ(q, p₀)`. The operator readout (`TauCeti.NovikovModule.kernelReadout`) and the
-regradings of functionals from the raw to the cochain grading
-(`TauCeti.NovikovModule.regradeProductFunctional`,
-`TauCeti.NovikovModule.regradeTripleFunctional`) are sign twists. -/
+/-- The *sign twist* of a functional {lean}`ψ` on $`X \otimes C_0^\vee` by exponents {lean}`e`: the
+functional $`(-1)^{e(q, p_0)} \psi(q, p_0)`. The operator readout
+({forward}`TauCeti.NovikovModule.kernelReadout`) and the regradings of functionals from the raw to
+the cochain grading
+({name (scope := "TauCeti.RingTheory.NovikovModule.Regrade")}`TauCeti.NovikovModule.regradeProductFunctional`,
+{name (scope := "TauCeti.RingTheory.NovikovModule.Regrade")}`TauCeti.NovikovModule.regradeTripleFunctional`)
+are sign twists. -/
 def signTwist (ψ : S → S₀ → R) (q : S) (p₀ : S₀) : R :=
   negOnePowCast R (e q p₀) * ψ q p₀
 
@@ -179,14 +191,15 @@ end SignTwist
 
 section Readout
 
-/-- The **operator readout** of a functional kernel `φ` on `X ⊗ C₀^∨`, for the degree function
-`d₀` on the output generators: the operator kernel `(-1)^(d₀ q) φ(x, q)`. This is a
-coefficientwise sign involution, with the sign of the graded bidual map
-`p ↦ (f ↦ (-1)^(|p| |f|) f(p))`; when `C₀` is free of finite rank in each degree it induces the
-identification `Hom(X ⊗ C₀^∨, R) ≅ Hom(X, C₀)`. It is the sign twist by `d₀ q`, so the API of
-`TauCeti.NovikovModule.signTwist` (involution, injectivity, linearity) applies to it; in
-particular the same formula converts operator kernels to functionals
-(`NovikovModule.signTwist_signTwist`). -/
+/-- The *operator readout* of a functional kernel {lean}`φ` on $`X \otimes C_0^\vee`, for the degree
+function {lean}`d₀` on the output generators: the operator kernel $`(-1)^{d_0 q} \varphi(x, q)`.
+This is a coefficientwise sign involution, with the sign of the graded bidual map
+$`p \mapsto (f \mapsto (-1)^{|p| |f|} f(p))`; when $`C_0` is free of finite rank in each degree it
+induces the identification
+$`\operatorname{Hom}(X \otimes C_0^\vee, R) \cong \operatorname{Hom}(X, C_0)`. It is the sign twist
+by $`d_0 q`, so the API of {name}`TauCeti.NovikovModule.signTwist` (involution, injectivity,
+linearity) applies to it; in particular the same formula converts operator kernels to functionals
+({name}`NovikovModule.signTwist_signTwist`). -/
 abbrev kernelReadout (d₀ : S₀ → ℤ) (φ : S → S₀ → R) : S → S₀ → R :=
   signTwist (fun _ q => d₀ q) φ
 
@@ -195,7 +208,7 @@ theorem kernelReadout_apply (d₀ : S₀ → ℤ) (φ : S → S₀ → R) (x : S
     kernelReadout d₀ φ x q = negOnePowCast R (d₀ q) * φ x q :=
   (rfl)
 
-/-- The readout commutes with multiplication by a pointwise factor `c(x, q)`. -/
+/-- The readout commutes with multiplication by a pointwise factor $`c(x, q)`. -/
 theorem kernelReadout_mul_left (d₀ : S₀ → ℤ) (c φ : S → S₀ → R) :
     kernelReadout d₀ (c * φ) = c * kernelReadout d₀ φ := by
   funext x q
@@ -213,10 +226,11 @@ end Readout
 
 section Boundary
 
-/-- The **boundary of a functional kernel** `ψ` on `X ⊗ C₀^∨`: its value at `x ⊗ q^∨` after
-composing with the Koszul total differential `δ ⊗ 1 + (-1)^|x| 1 ⊗ δ₀^∨`, where
-`δ₀^∨ f = -(-1)^|f| f ∘ δ₀` and `q^∨` has degree `-d₀ q`. Explicitly it is
-`∑ δ(x, x') ψ(x', q) - (-1)^(d x + d₀ q) ∑ ψ(x, p) δ₀(p, q)`. -/
+/-- The *boundary of a functional kernel* {lean}`ψ` on $`X \otimes C_0^\vee`: its value at
+$`x \otimes q^\vee` after composing with the Koszul total differential
+$`\delta \otimes 1 + (-1)^{|x|} 1 \otimes \delta_0^\vee`, where
+$`\delta_0^\vee f = -(-1)^{|f|} f \circ \delta_0` and $`q^\vee` has degree $`-d_0 q`. Explicitly it
+is $`\sum \delta(x, x') \psi(x', q) - (-1)^{d x + d_0 q} \sum \psi(x, p) \delta_0(p, q)`. -/
 def functionalBoundary (d : S → ℤ) (d₀ : S₀ → ℤ) (δ : S → S → R) (δ₀ : S₀ → S₀ → R)
     (ψ : S → S₀ → R) (x : S) (q : S₀) : R :=
   kernelComp δ ψ x q - negOnePowCast R (d x + d₀ q) * kernelComp ψ δ₀ x q
@@ -230,10 +244,12 @@ theorem functionalBoundary_apply (d : S → ℤ) (d₀ : S₀ → ℤ) (δ : S �
 
 variable {d : S → ℤ} {d₀ : S₀ → ℤ} {δ : S → S → R} {δ₀ : S₀ → S₀ → R} {j : ℤ}
 
-/-- **The readout intertwines the differentials.** Let `t` be an operator kernel of degree `j`,
-so `t(x, p) ≠ 0` only if `d₀ p = d x + j`. Then the boundary of its readout is `(-1)^(j + 1)` times
-the readout of its Hom differential `D t = δ₀ ∘ t - (-1)^j t ∘ δ`, with kernel
-`∑ t(x, p) δ₀(p, q) - (-1)^j ∑ δ(x, x') t(x', q)`. No degree condition on `δ` or `δ₀` is needed. -/
+/-- *The readout intertwines the differentials.* Let {lean}`t` be an operator kernel of degree
+{lean}`j`, so $`t(x, p) \ne 0` only if $`d_0 p = d x + j`. Then the boundary of its readout is
+$`(-1)^{j + 1}` times the readout of its Hom differential
+$`D t = \delta_0 \circ t - (-1)^j t \circ \delta`, with kernel
+$`\sum t(x, p) \delta_0(p, q) - (-1)^j \sum \delta(x, x') t(x', q)`. No degree condition on
+{lean}`δ` or {lean}`δ₀` is needed. -/
 theorem functionalBoundary_kernelReadout {t : S → S₀ → R}
     (ht : ∀ x p, t x p ≠ 0 → d₀ p = d x + j) (x : S) (q : S₀) :
     functionalBoundary d d₀ δ δ₀ (kernelReadout d₀ t) x q =
@@ -259,10 +275,11 @@ theorem functionalBoundary_kernelReadout {t : S → S₀ → R}
       negOnePowCast_mul_self (R := R) (d x) +
     (-(negOnePowCast R (d₀ q) * kernelComp δ t x q)) * negOnePowCast_mul_self (R := R) j
 
-/-- **Closed functionals are chain maps.** For an operator kernel `t` of degree `0`, the readout
-of `t` is annihilated by the total differential at `x ⊗ q^∨` exactly when the composite kernels
-`∑ t(x, p) δ₀(p, q)` and `∑ δ(x, x') t(x', q)` agree there. For all `x` and `q` this says that the
-operator `T` of `t` satisfies `δ₀ ∘ T = T ∘ δ`. -/
+/-- *Closed functionals are chain maps.* For an operator kernel {lean}`t` of degree $`0`, the
+readout of {lean}`t` is annihilated by the total differential at $`x \otimes q^\vee` exactly when
+the composite kernels $`\sum t(x, p) \delta_0(p, q)` and $`\sum \delta(x, x') t(x', q)` agree there.
+For all {lean}`x` and {lean}`q` this says that the operator $`T` of {lean}`t` satisfies
+$`\delta_0 \circ T = T \circ \delta`. -/
 theorem functionalBoundary_kernelReadout_eq_zero_iff {t : S → S₀ → R}
     (ht : ∀ x p, t x p ≠ 0 → d₀ p = d x) (x : S) (q : S₀) :
     functionalBoundary d d₀ δ δ₀ (kernelReadout d₀ t) x q = 0 ↔
@@ -274,11 +291,12 @@ theorem functionalBoundary_kernelReadout_eq_zero_iff {t : S → S₀ → R}
   refine ⟨fun h => sub_eq_zero.1 ?_, fun h => by rw [h, sub_self, mul_zero]⟩
   simpa [← mul_assoc] using congrArg (negOnePowCast R (d₀ q) * ·) h
 
-/-- **Functionals with prescribed boundary are chain homotopies.** For an operator kernel `k` of
-degree `-1`, the boundary of the readout of `k` at `x ⊗ q^∨` is the readout of `s` exactly when
-`∑ k(x, p) δ₀(p, q) + ∑ δ(x, x') k(x', q) = s(x, q)`. For all `x` and `q` this says that the
-operator `K` of `k` satisfies `δ₀ ∘ K + K ∘ δ = S`. A homotopy between operators `T` and `T'` is
-the case `s = t - t'`, whose readout is the readout of `t` minus the readout of `t'`. -/
+/-- *Functionals with prescribed boundary are chain homotopies.* For an operator kernel {lean}`k` of
+degree $`-1`, the boundary of the readout of {lean}`k` at $`x \otimes q^\vee` is the readout of
+{lean}`s` exactly when $`\sum k(x, p) \delta_0(p, q) + \sum \delta(x, x') k(x', q) = s(x, q)`. For
+all {lean}`x` and {lean}`q` this says that the operator $`K` of {lean}`k` satisfies
+$`\delta_0 \circ K + K \circ \delta = S`. A homotopy between operators $`T` and $`T'` is the case
+$`s = t - t'`, whose readout is the readout of $`t` minus the readout of $`t'`. -/
 theorem functionalBoundary_kernelReadout_eq_kernelReadout_iff {k s : S → S₀ → R}
     (hk : ∀ x p, k x p ≠ 0 → d₀ p = d x - 1) (x : S) (q : S₀) :
     functionalBoundary d d₀ δ δ₀ (kernelReadout d₀ k) x q = kernelReadout d₀ s x q ↔
@@ -306,12 +324,12 @@ variable {S₁ S₂ : Type*} [DecidableEq S₁] [DecidableEq S₂]
   {d₁ : S₁ → ℤ} {d₂ : S₂ → ℤ} {d₀ : S₀ → ℤ}
 
 include hn hδ₁fin hδ₂fin in
-/-- **The Leibniz kernel identity from a closed product functional.** Let the product kernel `n`
-have cochain degree `0`. If the readout of `n`, a functional on `C₁ ⊗ C₂ ⊗ C₀^∨`, is annihilated
-by the total differential built from the Koszul tensor differential of `C₁ ⊗ C₂`, then `n` obeys
-the Leibniz identity between kernels
-`∑ n(p₁, p₂, p) δ₀(p, p₀) = ∑ δ₁(p₁, p) n(p, p₂, p₀) + (-1)^(d₁ p₁) ∑ δ₂(p₂, p) n(p₁, p, p₀)`
-of `TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add`. -/
+/-- *The Leibniz kernel identity from a closed product functional.* Let the product kernel {lean}`n`
+have cochain degree $`0`. If the readout of {lean}`n`, a functional on
+$`C_1 \otimes C_2 \otimes C_0^\vee`, is annihilated by the total differential built from the Koszul
+tensor differential of $`C_1 \otimes C_2`, then {lean}`n` obeys the Leibniz identity between kernels
+$`\sum n(p_1, p_2, p) \delta_0(p, p_0) = \sum \delta_1(p_1, p) n(p, p_2, p_0) + (-1)^{d_1 p_1} \sum \delta_2(p_2, p) n(p_1, p, p_0)`
+of {name}`TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add`. -/
 theorem kernelComp_eq_add_of_functionalBoundary_eq_zero
     (hdeg : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → d₀ p₀ = d₁ p₁ + d₂ p₂)
     {p₁ : S₁} {p₂ : S₂} {p₀ : S₀}
@@ -334,11 +352,11 @@ theorem kernelComp_eq_add_of_functionalBoundary_eq_zero
   simpa only [kernelComp_apply] using h
 
 include hn hfin hδ₁ hδ₁fin hδ₂ hδ₂fin in
-/-- **The Leibniz rule from a closed product functional.** If the product kernel `n` has cochain
-degree `0` and its readout is annihilated by the total differential of `C₁ ⊗ C₂ ⊗ C₀^∨`, as the
-boundary count of one-dimensional product moduli spaces asserts, then for a completed combination
-`a` of degree `i` and any completed combination `b`,
-`δ₀ (a ⋆ b) = δ₁ a ⋆ b + (-1)^i a ⋆ δ₂ b`. -/
+/-- *The Leibniz rule from a closed product functional.* If the product kernel {lean}`n` has cochain
+degree $`0` and its readout is annihilated by the total differential of
+$`C_1 \otimes C_2 \otimes C_0^\vee`, as the boundary count of one-dimensional product moduli spaces
+asserts, then for a completed combination {lean}`a` of degree {lean}`i` and any completed
+combination {lean}`b`, $`\delta_0 (a \star b) = \delta_1 a \star b + (-1)^i a \star \delta_2 b`. -/
 theorem kernelMap_kernelProduct_eq_add_of_functionalBoundary_eq_zero
     (hdeg : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → d₀ p₀ = d₁ p₁ + d₂ p₂)
     (hφ : ∀ q p₀, functionalBoundary (fun q : S₁ × S₂ => d₁ q.1 + d₂ q.2) d₀
@@ -351,14 +369,16 @@ theorem kernelMap_kernelProduct_eq_add_of_functionalBoundary_eq_zero
     (fun _ _ _ => kernelComp_eq_add_of_functionalBoundary_eq_zero hn hδ₁fin hδ₂fin hdeg (hφ _ _))
     ha b
 
-/-- **The commutativity homotopy from an exchange functional.** Let `n` and `n'` be product
-kernels on `S₁ × S₂` and `S₂ × S₁`, and let `k` be a kernel of degree `-1` out of `C₁ ⊗ C₂`. If
-the boundary of the readout of `k` is the readout of `n` minus the readout of the exchanged kernel
-`(-1)^(d₁ p₁ d₂ p₂) n'(p₂, p₁, ·)` with its Koszul sign, then `k` is a kernel homotopy
-`n(p₁, p₂, p₀) - (-1)^(d₁ p₁ d₂ p₂) n'(p₂, p₁, p₀) = ∑ k(q, p) δ₀(p, p₀) + ∑ δ⊗(q, q') k(q', p₀)`
-at `q = (p₁, p₂)`, where `δ⊗` is the tensor differential `tensorDifferential d₁ δ₁ δ₂`, as consumed
-by
-`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`. -/
+/-- *The commutativity homotopy from an exchange functional.* Let {lean}`n` and {lean}`n'` be
+product kernels on $`S_1 \times S_2` and $`S_2 \times S_1`, and let {lean}`k` be a kernel of degree
+$`-1` out of $`C_1 \otimes C_2`. If the boundary of the readout of {lean}`k` is the readout of
+{lean}`n` minus the readout of the exchanged kernel $`(-1)^{d_1 p_1 d_2 p_2} n'(p_2, p_1, \cdot)`
+with its Koszul sign, then {lean}`k` is a kernel homotopy
+$`n(p_1, p_2, p_0) - (-1)^{d_1 p_1 d_2 p_2} n'(p_2, p_1, p_0) = \sum k(q, p) \delta_0(p, p_0) + \sum \delta\otimes(q, q') k(q', p_0)`
+at $`q = (p_1, p_2)`, where $`\delta\otimes` is the tensor differential
+{lean}`tensorDifferential d₁ δ₁ δ₂`, as consumed by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Commutativity")}`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`.
+-/
 theorem sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary
     {n' : S₂ → S₁ → S₀ → R} {k : S₁ × S₂ → S₀ → R}
     (hk : ∀ q p₀, k q p₀ ≠ 0 → d₀ p₀ = d₁ q.1 + d₂ q.2 - 1)
@@ -385,21 +405,21 @@ variable {S₁ S₂ S₃ S₁₂ S₂₃ : Type*} [DecidableEq S₁] [DecidableE
   {d₁ : S₁ → ℤ} {d₂ : S₂ → ℤ} {d₃ : S₃ → ℤ} {d₀ : S₀ → ℤ}
   {δ₁ : S₁ → S₁ → R} {δ₂ : S₂ → S₂ → R} {δ₃ : S₃ → S₃ → R} {δ₀ : S₀ → S₀ → R}
 
-/-- **The associativity homotopy from a functional of the four-punctured sphere family.** Let
-`n`, `n'` be the product kernels of `(a ⋆ b) ⋆' c` and `m`, `m'` those of `a ⋆''' (b ⋆'' c)`, and
-let `k` be a kernel of degree `-1` out of `C₁ ⊗ C₂ ⊗ C₃`. If the boundary of the readout of `k`,
-for the Koszul tensor differential `δ⊗` of `(C₁ ⊗ C₂) ⊗ C₃`, is the readout of the composite
-kernel `∑ₜ n(p₁, p₂, t) n'(t, p₃, ·)` minus the readout of `∑ᵤ m(p₂, p₃, u) m'(p₁, u, ·)`, then
-`k` is a kernel homotopy
+/-- *The associativity homotopy from a functional of the four-punctured sphere family.* Let
+{lean}`n`, {lean}`n'` be the product kernels of $`(a \star b) \star' c` and {lean}`m`, {lean}`m'`
+those of $`a \star''' (b \star'' c)`, and let {lean}`k` be a kernel of degree $`-1` out of
+$`C_1 \otimes C_2 \otimes C_3`. If the boundary of the readout of {lean}`k`, for the Koszul tensor
+differential $`\delta\otimes` of $`(C_1 \otimes C_2) \otimes C_3`, is the readout of the composite
+kernel $`\sum_t n(p_1, p_2, t) n'(t, p_3, \cdot)` minus the readout of
+$`\sum_u m(p_2, p_3, u) m'(p_1, u, \cdot)`, then {lean}`k` is a kernel homotopy
 
-`∑ₜ n(p₁, p₂, t) n'(t, p₃, p₀) - ∑ᵤ m(p₂, p₃, u) m'(p₁, u, p₀) =
-  ∑ k(q, p) δ₀(p, p₀) + ∑ δ⊗(q, q') k(q', p₀)`
+$`\sum_t n(p_1, p_2, t) n'(t, p_3, p_0) - \sum_u m(p_2, p_3, u) m'(p_1, u, p_0) = \sum k(q, p) \delta_0(p, p_0) + \sum \delta\otimes(q, q') k(q', p_0)`
 
-at `q = ((p₁, p₂), p₃)`, as consumed by
-`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`.
+at $`q = ((p_1, p_2), p_3)`, as consumed by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Associativity")}`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`.
 For the pair-of-pants product the hypothesis is the count of the boundary of the one-dimensional
-moduli spaces of the associativity family, whose two parameter ends are the two broken
-compositions. -/
+moduli spaces of the associativity family, whose two parameter ends are the two broken compositions.
+-/
 theorem finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary
     {n : S₁ → S₂ → S₁₂ → R} {n' : S₁₂ → S₃ → S₀ → R} {m : S₂ → S₃ → S₂₃ → R}
     {m' : S₁ → S₂₃ → S₀ → R} {k : (S₁ × S₂) × S₃ → S₀ → R}

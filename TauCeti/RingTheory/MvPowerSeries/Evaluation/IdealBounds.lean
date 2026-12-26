@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.Evaluation
 import TauCeti.RingTheory.MvPowerSeries.Ideal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal bounds for finite-variable power-series evaluation
@@ -14,9 +17,9 @@ import TauCeti.RingTheory.MvPowerSeries.Ideal.Basic
 With finitely many variables, admissible arguments can be evaluated modulo any ideal, with
 no closedness or adicity hypothesis on that ideal.
 
-* `MvPowerSeries.eval₂_sub_constantCoeff_mem_of_finite`: evaluation is congruent to the image
-  of the constant coefficient modulo an ideal containing the arguments.
-* `MvPowerSeries.eval₂_mem_of_finite`: if the ideal also contains the image of the constant
+* {forward}`MvPowerSeries.eval₂_sub_constantCoeff_mem_of_finite`: evaluation is congruent to the
+  image of the constant coefficient modulo an ideal containing the arguments.
+* {forward}`MvPowerSeries.eval₂_mem_of_finite`: if the ideal also contains the image of the constant
   coefficient, it contains the evaluated series.
 -/
 
@@ -44,7 +47,7 @@ theorem eval₂_sub_constantCoeff_mem_of_finite (f : MvPowerSeries σ R)
   simpa only [map_sub, e, coe_eval₂Hom, eval₂_C] using he
 
 /-- In finitely many variables, evaluation lies in any ideal containing the admissible
-arguments and the image of the constant term. Taking the ideal to be `I ^ k` gives the
+arguments and the image of the constant term. Taking the ideal to be $`I^k` gives the
 bound for an ideal power. -/
 theorem eval₂_mem_of_finite (f : MvPowerSeries σ R) (hφ : Continuous φ) (ha : HasEval a)
     (hmem : ∀ i, a i ∈ I) (hcc : φ (constantCoeff f) ∈ I) : eval₂ φ a f ∈ I := by

@@ -7,67 +7,76 @@ module
 
 public import TauCeti.Algebra.MvPolynomial.Map
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Generators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of coefficients for the symmetric functions
 
-A ring homomorphism `f : R →+* S` of commutative semirings changes the coefficients of the
-symmetric functions: applying `MvPolynomial.map f` to every member of a compatible family of
-symmetric polynomials gives a compatible family over `S`. This file constructs the resulting
-`f`-semilinear map in each degree and the ring homomorphism `Λ_R →+* Λ_S`, and proves that they
-commute with the specializations to finite alphabets, fix the Schur, elementary, complete and
-power-sum symmetric functions, and commute with polynomial evaluation at the elementary symmetric
-functions. For commutative rings `R` and `S`, they act on Schur coordinates by `f` and commute with
-the inverse of the free generation by the elementary symmetric functions. The naturality of the
-complete homogeneous symmetric functions and of `ω` is in
-`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega`.
+A ring homomorphism $`f` from $`R` to $`S` of commutative semirings changes the coefficients of the
+symmetric functions: applying {name}`MvPolynomial.map` $`f` to every member of a compatible family
+of symmetric polynomials gives a compatible family over $`S`. This file constructs the resulting
+$`f`-semilinear map in each degree and the ring homomorphism from $`\Lambda_R` to $`\Lambda_S`, and
+proves that they commute with the specializations to finite alphabets, fix the Schur, elementary,
+complete and power-sum symmetric functions, and commute with polynomial evaluation at the elementary
+symmetric functions. For commutative rings $`R` and $`S`, they act on Schur coordinates by $`f` and
+commute with the inverse of the free generation by the elementary symmetric functions. The
+naturality of the complete homogeneous symmetric functions and of $`\omega` is in
+{module -checked}`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega`.
 
-Since the Schur functions of degree `n` are a basis of the symmetric functions of degree `n` over
+Since the Schur functions of degree $`n` are a basis of the symmetric functions of degree $`n` over
 every commutative ring and are fixed by the change of coefficients, the symmetric functions of
-degree `n` over `S` coming from `R` are exactly those whose Schur coordinates come from `R`
-(`TauCeti.mem_range_stableSymmetricMap_iff`); a symmetric function over `S` comes from `R` exactly
-when each of its homogeneous components does (`TauCeti.SymmetricFunction.mem_range_map_iff`). For
-the inclusion `ℤ → ℂ`, which is injective, this identifies the integral symmetric functions of
-degree `n` with the lattice of integral Schur coordinates among the complex ones, which is how
-virtual characters of the symmetric groups are matched with `Λ_ℤ` under the Frobenius
-characteristic.
+degree $`n` over $`S` coming from $`R` are exactly those whose Schur coordinates come from $`R`
+({forward}`TauCeti.mem_range_stableSymmetricMap_iff`); a symmetric function over $`S` comes from
+$`R` exactly when each of its homogeneous components does
+({forward}`TauCeti.SymmetricFunction.mem_range_map_iff`). For the inclusion
+$`\mathbb{Z} \to \mathbb{C}`, which is injective, this identifies the integral symmetric functions
+of degree $`n` with the lattice of integral Schur coordinates among the complex ones, which is how
+virtual characters of the symmetric groups are matched with $`\Lambda_{\mathbb{Z}}` under the
+Frobenius characteristic.
 
 ## Main definitions
 
-* `TauCeti.stableSymmetricLift φ hφ hφ'`: the semilinear map of symmetric functions applying, in
-  each finite alphabet `Fin d`, a semilinear map `φ d` of polynomials that preserves the symmetric
-  homogeneous polynomials and commutes with setting the last variable to zero.
-* `TauCeti.stableSymmetricMap f n`: the change of coefficients along `f` for the symmetric
-  functions of degree `n`, an `f`-semilinear map.
-* `TauCeti.SymmetricFunction.map f`: the ring homomorphism `Λ_R →+* Λ_S` changing coefficients
-  along `f`.
+* {forward}`TauCeti.stableSymmetricLift` applied to $`\varphi` and proofs of the two conditions:
+  the semilinear map of symmetric functions applying, in each finite alphabet {forward_lean}`Fin d`,
+  a semilinear map $`\varphi d` of polynomials that preserves the symmetric homogeneous polynomials
+  and commutes with setting the last variable to zero.
+* {forward}`TauCeti.stableSymmetricMap` applied to $`f` and $`n`: the change of coefficients along
+  $`f` for the symmetric functions of degree $`n`, an $`f`-semilinear map.
+* {forward}`TauCeti.SymmetricFunction.map` applied to $`f`: the ring homomorphism from $`\Lambda_R`
+  to $`\Lambda_S` changing coefficients along $`f`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.specialization_map`: changing coefficients and then specializing to
-  `d` variables is specializing and then changing the coefficients of the polynomial.
-* `TauCeti.stableSchurBasis_repr_stableSymmetricMap`: over commutative rings, the Schur
-  coordinates of the image of a symmetric function of degree `n` are the images of its Schur
+* {forward}`TauCeti.SymmetricFunction.specialization_map`: changing coefficients and then
+  specializing to $`d` variables is specializing and then changing the coefficients of the
+  polynomial.
+* {forward}`TauCeti.stableSchurBasis_repr_stableSymmetricMap`: over commutative rings, the Schur
+  coordinates of the image of a symmetric function of degree $`n` are the images of its Schur
   coordinates.
-* `TauCeti.mem_range_stableSymmetricMap_iff`: over commutative rings, a symmetric function of
-  degree `n` over `S` comes from `R` exactly when its Schur coordinates lie in the range of `f`.
-* `TauCeti.SymmetricFunction.mem_range_map_iff`: a symmetric function over `S` comes from `R`
-  exactly when each of its homogeneous components does.
-* `TauCeti.SymmetricFunction.map_injective`: the change of coefficients is injective when `f` is.
-* `TauCeti.SymmetricFunction.map_surjective`: over commutative rings, the change of coefficients is
-  surjective when `f` is.
-* `TauCeti.SymmetricFunction.map_aeval`, `TauCeti.SymmetricFunction.map_esymmAlgHom`: the change
-  of coefficients commutes with polynomial evaluation, in particular at the elementary symmetric
-  functions.
-* `TauCeti.SymmetricFunction.esymmAlgEquiv_symm_map`: over commutative rings, the change of
+* {forward}`TauCeti.mem_range_stableSymmetricMap_iff`: over commutative rings, a symmetric function
+  of degree $`n` over $`S` comes from $`R` exactly when its Schur coordinates lie in the range of
+  $`f`.
+* {forward}`TauCeti.SymmetricFunction.mem_range_map_iff`: a symmetric function over $`S` comes from
+  $`R` exactly when each of its homogeneous components does.
+* {forward}`TauCeti.SymmetricFunction.map_injective`: the change of coefficients is injective when
+  $`f` is.
+* {forward}`TauCeti.SymmetricFunction.map_surjective`: over commutative rings, the change of
+  coefficients is surjective when $`f` is.
+* {forward}`TauCeti.SymmetricFunction.map_aeval`,
+  {forward}`TauCeti.SymmetricFunction.map_esymmAlgHom`: the change of coefficients commutes with
+  polynomial evaluation, in particular at the elementary symmetric functions.
+* {forward}`TauCeti.SymmetricFunction.esymmAlgEquiv_symm_map`: over commutative rings, the change of
   coefficients commutes with the inverse of the free generation by the elementary symmetric
   functions.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 2: the ring `Λ_A = Λ_ℤ ⊗ A` of symmetric functions with coefficients in a commutative
-  ring `A`, and Section 3: the Schur functions form a `ℤ`-basis of `Λ`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 2: the ring $`\Lambda_A = \Lambda_{\mathbb{Z}} \otimes A` of symmetric functions with
+  coefficients in a commutative ring $`A`, and Section 3: the Schur functions form a
+  $`\mathbb{Z}`-basis of $`\Lambda`.
 -/
 
 public section
@@ -85,12 +94,12 @@ variable {R S : Type*} [CommSemiring R] [CommSemiring S] {σ : R →+* S} {k l :
   (hφ' : ∀ d p, aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) S) 0) (φ (d + 1) p) =
     φ d (aeval (Fin.snoc (X : Fin d → MvPolynomial (Fin d) R) 0) p))
 
-/-- **The map of symmetric functions induced by maps of polynomials**: given `σ`-semilinear maps
-`φ d` of the polynomials in each finite alphabet `Fin d` that send the symmetric polynomials
-homogeneous of degree `k` to symmetric polynomials homogeneous of degree `l` and commute with
-setting the last variable to zero, the `σ`-semilinear map from the symmetric functions of degree
-`k` to those of degree `l` applying `φ d` to the member of a compatible family in each alphabet
-`Fin d`. -/
+/-- *The map of symmetric functions induced by maps of polynomials*: given {lean}`σ`-semilinear maps
+$`\varphi d` of the polynomials in each finite alphabet {forward_lean}`Fin d` that send the
+symmetric polynomials homogeneous of degree {lean}`k` to symmetric polynomials homogeneous of degree
+{lean}`l` and commute with setting the last variable to zero, the {lean}`σ`-semilinear map from the
+symmetric functions of degree {lean}`k` to those of degree {lean}`l` applying $`\varphi d` to the
+member of a compatible family in each alphabet {forward_lean}`Fin d`. -/
 noncomputable def stableSymmetricLift :
     stableSymmetricSubmodule R k →ₛₗ[σ] stableSymmetricSubmodule S l :=
   LinearMap.codRestrict _
@@ -101,7 +110,7 @@ noncomputable def stableSymmetricLift :
       dsimp only [LinearMap.coe_mk, AddHom.coe_mk]
       rw [hφ', aeval_snoc_zero_stableSymmetricProj]
 
-/-- **The induced map of symmetric functions is computed in each finite alphabet** by `φ d`. -/
+/-- *The induced map of symmetric functions is computed in each finite alphabet* by {lean}`φ d`. -/
 @[simp]
 theorem coe_stableSymmetricProj_stableSymmetricLift (d : ℕ) (x : stableSymmetricSubmodule R k) :
     (stableSymmetricProj S l d (stableSymmetricLift φ hφ hφ' x) : MvPolynomial (Fin d) S) =
@@ -117,8 +126,9 @@ variable {R S T : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring T]
   (f : R →+* S) (g : S →+* T) {n : ℕ}
 
 variable (n) in
-/-- **Change of coefficients for the symmetric functions of degree `n`**: the `f`-semilinear map
-applying `MvPolynomial.map f` to the member of a compatible family in each finite alphabet. -/
+/-- *Change of coefficients for the symmetric functions of degree {lean}`n`*: the
+{lean}`f`-semilinear map applying {lean}`MvPolynomial.map f` to the member of a compatible family in
+each finite alphabet. -/
 noncomputable def stableSymmetricMap :
     stableSymmetricSubmodule R n →ₛₗ[f] stableSymmetricSubmodule S n :=
   stableSymmetricLift (fun d => mapSemilinear (Fin d) f)
@@ -129,7 +139,7 @@ noncomputable def stableSymmetricMap :
           (mem_symmetricHomogeneousSubmodule.mp hp).2.map f⟩)
     fun _ p => by simpa only [mapSemilinear_apply] using aeval_snoc_zero_map f p
 
-/-- **Changing coefficients is computed in each finite alphabet.** -/
+/-- *Changing coefficients is computed in each finite alphabet.* -/
 @[simp]
 theorem coe_stableSymmetricProj_stableSymmetricMap (d : ℕ) (x : stableSymmetricSubmodule R n) :
     (stableSymmetricProj S n d (stableSymmetricMap f n x) : MvPolynomial (Fin d) S) =
@@ -143,20 +153,21 @@ theorem stableSymmetricMap_id :
   LinearMap.ext fun x => stableSymmetricSubmodule_ext fun d => Subtype.ext <| by
     simp [MvPolynomial.map_id]
 
-/-- Changing coefficients along `f` and then along `g` is changing them along `g.comp f`. -/
+/-- Changing coefficients along {lean}`f` and then along {lean}`g` is changing them along
+{lean}`g.comp f`. -/
 @[simp]
 theorem stableSymmetricMap_stableSymmetricMap (x : stableSymmetricSubmodule R n) :
     stableSymmetricMap g n (stableSymmetricMap f n x) = stableSymmetricMap (g.comp f) n x :=
   stableSymmetricSubmodule_ext fun d => Subtype.ext <| by simp [MvPolynomial.map_map]
 
-/-- **Changing coefficients is injective when `f` is.** -/
+/-- *Changing coefficients is injective when {lean}`f` is.* -/
 theorem stableSymmetricMap_injective (hf : Function.Injective f) :
     Function.Injective (stableSymmetricMap f n) := fun x y h =>
   stableSymmetricSubmodule_ext fun d => Subtype.ext <| map_injective f hf <| by
     rw [← coe_stableSymmetricProj_stableSymmetricMap, h,
       coe_stableSymmetricProj_stableSymmetricMap]
 
-/-- **Changing coefficients fixes the Schur functions.** -/
+/-- *Changing coefficients fixes the Schur functions.* -/
 @[simp]
 theorem stableSymmetricMap_stableSchur (μ : n.Partition) :
     stableSymmetricMap f n (stableSchur R μ) = stableSchur S μ :=
@@ -180,7 +191,7 @@ theorem stableSymmetricMap_stablePsum (hn : n ≠ 0) :
     stableSymmetricMap f n (stablePsum R hn) = stablePsum S hn :=
   stableSymmetricSubmodule_ext fun d => Subtype.ext <| by simp [psum]
 
-/-- **Changing coefficients fixes the power-sum product symmetric functions.** -/
+/-- *Changing coefficients fixes the power-sum product symmetric functions.* -/
 @[simp]
 theorem stableSymmetricMap_stablePsumPart (μ : n.Partition) :
     stableSymmetricMap f n (stablePsumPart R μ) = stablePsumPart S μ :=
@@ -216,32 +227,33 @@ private theorem specialization_mapAux (d : ℕ) (x : SymmetricFunction R) :
   | of n x => simp [mapAux]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
 
-/-- **Change of coefficients for the symmetric functions**: the ring homomorphism `Λ_R →+* Λ_S`
-applying `f` to the coefficients of the members of compatible families in all degrees. -/
+/-- *Change of coefficients for the symmetric functions*: the ring homomorphism from $`\Lambda_R` to
+$`\Lambda_S` applying {lean}`f` to the coefficients of the members of compatible families in all
+degrees. -/
 noncomputable def map : SymmetricFunction R →+* SymmetricFunction S where
   __ := mapAux f
   map_one' := ext_specialization fun d => by simp [specialization_mapAux]
   map_mul' x y := ext_specialization fun d => by simp [specialization_mapAux]
 
 /-- As a function, the change of coefficients is the direct sum of the degreewise changes of
-coefficients `TauCeti.stableSymmetricMap`. -/
+coefficients {name}`TauCeti.stableSymmetricMap`. -/
 theorem coe_map :
     ⇑(map f) = DirectSum.map fun n => (stableSymmetricMap f n).toAddMonoidHom :=
   funext fun _ => rfl
 
-/-- The change of coefficients acts on each degree by `TauCeti.stableSymmetricMap`. -/
+/-- The change of coefficients acts on each degree by {name}`TauCeti.stableSymmetricMap`. -/
 @[simp]
 theorem map_apply (x : SymmetricFunction R) (n : ℕ) :
     map f x n = stableSymmetricMap f n (x n) :=
   DirectSum.map_apply (fun n => (stableSymmetricMap f n).toAddMonoidHom) n x
 
-/-- The change of coefficients of a symmetric function of degree `n`. -/
+/-- The change of coefficients of a symmetric function of degree {lean}`n`. -/
 @[simp]
 theorem map_of (x : stableSymmetricSubmodule R n) :
     map f (DirectSum.of _ n x) = DirectSum.of _ n (stableSymmetricMap f n x) :=
   DirectSum.map_of (fun n => (stableSymmetricMap f n).toAddMonoidHom) n x
 
-/-- **Changing coefficients commutes with specialization**: in `d` variables, the change of
+/-- *Changing coefficients commutes with specialization*: in {lean}`d` variables, the change of
 coefficients of a symmetric function is the change of coefficients of the polynomial. -/
 @[simp]
 theorem specialization_map (d : ℕ) (x : SymmetricFunction R) :
@@ -253,40 +265,42 @@ theorem specialization_map (d : ℕ) (x : SymmetricFunction R) :
 theorem map_id : map (RingHom.id R) = RingHom.id (SymmetricFunction R) :=
   RingHom.ext fun x => ext_specialization fun d => by simp [MvPolynomial.map_id]
 
-/-- Changing coefficients along `f` and then along `g` is changing them along `g.comp f`. -/
+/-- Changing coefficients along {lean}`f` and then along {lean}`g` is changing them along
+{lean}`g.comp f`. -/
 @[simp]
 theorem map_map (x : SymmetricFunction R) : map g (map f x) = map (g.comp f) x :=
   ext_specialization fun d => by simp [MvPolynomial.map_map]
 
-/-- Changing coefficients along `f` and then along `g` is changing them along `g.comp f`. -/
+/-- Changing coefficients along {lean}`f` and then along {lean}`g` is changing them along
+{lean}`g.comp f`. -/
 theorem map_comp_map : (map g).comp (map f) = map (g.comp f) :=
   RingHom.ext (map_map f g)
 
-/-- **Changing coefficients sends a scalar to its image under `f`.** -/
+/-- *Changing coefficients sends a scalar to its image under {lean}`f`.* -/
 @[simp]
 theorem map_algebraMap (r : R) :
     map f (algebraMap R (SymmetricFunction R) r) = algebraMap S (SymmetricFunction S) (f r) :=
   ext_specialization fun d => by simp
 
-/-- **Changing coefficients sends `r • x` to `f r • map f x`.** -/
+/-- *Changing coefficients sends $`r \cdot x` to {lean}`f r • map f x`.* -/
 @[simp]
 protected theorem map_smul (r : R) (x : SymmetricFunction R) :
     map f (r • x) = f r • map f x := by
   rw [Algebra.smul_def, map_mul, map_algebraMap, Algebra.smul_def]
 
-/-- **The change of coefficients is injective when `f` is.** -/
+/-- *The change of coefficients is injective when {lean}`f` is.* -/
 theorem map_injective (hf : Function.Injective f) : Function.Injective (map f) := by
   rw [coe_map]
   exact (DirectSum.map_injective _).2 fun _ => stableSymmetricMap_injective f hf
 
-/-- **A symmetric function over `S` comes from `R` exactly when each of its homogeneous components
-does.** -/
+/-- *A symmetric function over {lean}`S` comes from {lean}`R` exactly when each of its homogeneous
+components does.* -/
 theorem mem_range_map_iff {y : SymmetricFunction S} :
     y ∈ Set.range (map f) ↔ ∀ n, y n ∈ Set.range (stableSymmetricMap f n) := by
   rw [coe_map, ← AddMonoidHom.coe_mrange, SetLike.mem_coe, DirectSum.mrange_map]
   simp [AddSubmonoid.mem_pi]
 
-/-- **Changing coefficients commutes with polynomial evaluation**: it changes the coefficients of
+/-- *Changing coefficients commutes with polynomial evaluation*: it changes the coefficients of
 the polynomial and the values of the variables. -/
 protected theorem map_aeval {ι : Type*} (x : ι → SymmetricFunction R) (p : MvPolynomial ι R) :
     map f (aeval x p) = aeval (fun i => map f (x i)) (MvPolynomial.map f p) := by
@@ -295,8 +309,8 @@ protected theorem map_aeval {ι : Type*} (x : ι → SymmetricFunction R) (p : M
     MvPolynomial.ringHom_ext (fun r => by simp [← algebraMap_eq]) (fun i => by simp)
   exact DFunLike.congr_fun h p
 
-/-- **Changing coefficients commutes with polynomial evaluation at the elementary symmetric
-functions**: it changes the coefficients of the polynomial. -/
+/-- *Changing coefficients commutes with polynomial evaluation at the elementary symmetric
+functions*: it changes the coefficients of the polynomial. -/
 @[simp]
 theorem map_esymmAlgHom (p : MvPolynomial ℕ R) :
     map f (esymmAlgHom R p) = esymmAlgHom S (MvPolynomial.map f p) := by
@@ -313,7 +327,7 @@ section CommRing
 
 variable {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) {n : ℕ}
 
-/-- **Changing coefficients acts on Schur coordinates by `f`.** -/
+/-- *Changing coefficients acts on Schur coordinates by {lean}`f`.* -/
 @[simp]
 theorem stableSchurBasis_repr_stableSymmetricMap (x : stableSymmetricSubmodule R n)
     (μ : n.Partition) :
@@ -325,9 +339,10 @@ theorem stableSchurBasis_repr_stableSymmetricMap (x : stableSymmetricSubmodule R
   simp only [← stableSchurBasis_apply, Module.Basis.sum_repr] at h
   rw [h, Module.Basis.repr_sum_self]
 
-/-- **A symmetric function of degree `n` over `S` comes from `R` exactly when its Schur coordinates
-lie in the range of `f`.** For the inclusion `ℤ → ℂ`, the integral symmetric functions of degree `n`
-are the lattice of integral Schur coordinates. -/
+/-- *A symmetric function of degree {lean}`n` over {lean}`S` comes from {lean}`R` exactly when its
+Schur coordinates lie in the range of {lean}`f`.* For the inclusion $`\mathbb{Z} \to \mathbb{C}`,
+the integral symmetric functions of degree {lean}`n` are the lattice of integral Schur coordinates.
+-/
 theorem mem_range_stableSymmetricMap_iff {y : stableSymmetricSubmodule S n} :
     y ∈ Set.range (stableSymmetricMap f n) ↔
       ∀ μ, (stableSchurBasis S n).repr y μ ∈ f.range := by
@@ -339,21 +354,21 @@ theorem mem_range_stableSymmetricMap_iff {y : stableSymmetricSubmodule S n} :
     conv_rhs => rw [← (stableSchurBasis S n).sum_repr y]
     simp [hc]
 
-/-- **Changing coefficients is surjective when `f` is.** -/
+/-- *Changing coefficients is surjective when {lean}`f` is.* -/
 theorem stableSymmetricMap_surjective (hf : Function.Surjective f) :
     Function.Surjective (stableSymmetricMap f n) := fun _ =>
   (mem_range_stableSymmetricMap_iff f).2 fun _ => hf _
 
 namespace SymmetricFunction
 
-/-- **The change of coefficients is surjective when `f` is.** -/
+/-- *The change of coefficients is surjective when {lean}`f` is.* -/
 theorem map_surjective (hf : Function.Surjective f) : Function.Surjective (map f) := by
   rw [coe_map]
   exact (DirectSum.map_surjective _).2 fun _ => stableSymmetricMap_surjective f hf
 
-/-- **Changing coefficients commutes with the inverse of the free generation by the elementary
-symmetric functions**: the polynomial in the `e_r` representing the image of `x` is the image of the
-polynomial representing `x`. -/
+/-- *Changing coefficients commutes with the inverse of the free generation by the elementary
+symmetric functions*: the polynomial in the $`e_r` representing the image of {lean}`x` is the image
+of the polynomial representing {lean}`x`. -/
 @[simp]
 theorem esymmAlgEquiv_symm_map (x : SymmetricFunction R) :
     (esymmAlgEquiv S).symm (map f x) = MvPolynomial.map f ((esymmAlgEquiv R).symm x) := by

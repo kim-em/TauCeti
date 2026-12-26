@@ -8,22 +8,26 @@ module
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.RingTheory.MvPolynomial.ToricIdeal.Basic
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted homogeneity of toric ideals
 
-Every binomial `X^u - X^v` in the toric ideal `TauCeti.toricIdeal R a` has `∑ i, u i • a i =
-∑ i, v i • a i`, so for any additive degree homomorphism `deg : M →+ D`, it is weighted homogeneous
-with respect to the pulled-back weights `deg ∘ a`.
+Every binomial $`X^u - X^v` in the toric ideal {forward}`TauCeti.toricIdeal` of $`R` and $`a` has
+$`\sum_i u(i) \cdot a(i) = \sum_i v(i) \cdot a(i)`, so for any additive degree homomorphism
+$`\deg \colon M \to_{+} D`, it is weighted homogeneous with respect to the
+pulled-back weights $`\deg \circ a`.
 
 ## Main declarations
 
-* `TauCeti.isWeightedHomogeneous_monomial_sub_monomial_of_mem_toricIdeal`: a binomial in the toric
-  ideal of `a` is weighted homogeneous for pulled-back weights `deg ∘ a`.
+* {forward}`TauCeti.isWeightedHomogeneous_monomial_sub_monomial_of_mem_toricIdeal`: a binomial in
+  the toric ideal of $`a` is weighted homogeneous for pulled-back weights $`\deg \circ a`.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 4.
 -/
 
@@ -35,8 +39,8 @@ namespace TauCeti
 
 variable {ι M D R : Type*} [AddCommMonoid M] [AddCommMonoid D] [CommRing R]
 
-/-- A binomial in the toric ideal of `a` is weighted homogeneous for the pulled-back weights
-`deg ∘ a`. -/
+/-- A binomial in the toric ideal of {lean}`a` is weighted homogeneous for the pulled-back weights
+$`\deg \circ a`. -/
 theorem isWeightedHomogeneous_monomial_sub_monomial_of_mem_toricIdeal
     {a : ι → M} {deg : M →+ D} {u v : ι →₀ ℕ}
     (h : monomial u (1 : R) - monomial v 1 ∈ toricIdeal R a) :

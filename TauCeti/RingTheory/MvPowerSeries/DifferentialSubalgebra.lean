@@ -7,27 +7,35 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.Derivative
 public import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial differentiation of substitution subalgebras
 
 The chain rule over a coefficient algebra characterizes when the image of
-`MvPowerSeries.substAlgHom` is stable under a partial derivative. It suffices to
+{name}`MvPowerSeries.substAlgHom` is stable under a partial derivative. It suffices to
 test the derivatives of the substituted series
-(`MvPowerSeries.mapsTo_pderiv_range_substAlgHom_iff`).
+({forward}`MvPowerSeries.mapsTo_pderiv_range_substAlgHom_iff`).
 
-In particular, if `Y' = G(Y)` with `G` over the base ring, then the series in the
-parameters `Y(L_j)` with coefficients in that ring are stable under partial
-differentiation whenever the linear forms `L_j` have coefficients in the base
-ring (`MvPowerSeries.mapsTo_pderiv_range_substAlgHom_of_derivative_eq_subst`).
-This uses `MvPowerSeries.pderiv_substAlgHom`, `PowerSeries.pderiv_subst` and
-`MvPowerSeries.powerSeries_subst_mem_range_substAlgHom`.
+In particular, if $`Y' = G(Y)` with $`G` over the base ring, then the series in the
+parameters $`Y(L_j)` with coefficients in that ring are stable under partial
+differentiation whenever the linear forms $`L_j` have coefficients in the base
+ring ({forward}`MvPowerSeries.mapsTo_pderiv_range_substAlgHom_of_derivative_eq_subst`).
+This uses {name}`MvPowerSeries.pderiv_substAlgHom`, {name}`PowerSeries.pderiv_subst` and
+{name}`MvPowerSeries.powerSeries_subst_mem_range_substAlgHom`.
 
-The application to integral series in the formal parameter of a CM elliptic curve
-follows `New.CMLattice.pderiv_mem_multiSeriesRing` in
-`grh/src/New/Derivatives/FormalGroup/Resolution.lean` of
+The application to integral series in the formal parameter of a CM elliptic curve follows
+[New.CMLattice.pderiv\_mem\_multiSeriesRing][pderiv_mem] in
+[grh/src/New/Derivatives/FormalGroup/Resolution.lean][Resolution] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[pderiv_mem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Resolution.lean#L236
+[Resolution]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/FormalGroup/Resolution.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -62,9 +70,10 @@ theorem mapsTo_pderiv_range_substAlgHom_iff [Finite σ] {ha : HasSubst a} {i : �
 variable {b : σ → MvPowerSeries τ S} {y : PowerSeries S}
 variable (hy : PowerSeries.HasSubst y) (hb : ∀ j, PowerSeries.HasSubst (b j))
 
-/-- Series over `R` in the parameters `y(b j)` are stable under differentiation in
-`X i` if `y' = g(y)` with `g` over `R` and each `∂ᵢ b_j` is a scalar from `R`.
-In particular, one can take the `b_j` to be integral linear forms. -/
+/-- Series over {lean}`R` in the parameters $`y(b_j)` are stable under differentiation in
+{lean}`(X i : MvPowerSeries τ S)` if $`y' = g(y)` with {lean}`g` over {lean}`R` and each
+$`\partial_i b_j` is a scalar from {lean}`R`. In particular, one can take the $`b_j` to be integral
+linear forms. -/
 theorem mapsTo_pderiv_range_substAlgHom_of_derivative_eq_subst [Finite σ]
     {i : τ} {g : PowerSeries R} (hyg : PowerSeries.derivative y = PowerSeries.subst y g)
     {c : σ → R}

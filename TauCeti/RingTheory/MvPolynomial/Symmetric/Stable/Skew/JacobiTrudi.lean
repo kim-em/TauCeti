@@ -10,56 +10,64 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Skew.Schur
 import TauCeti.Combinatorics.Young.Rect.Partitions
 import TauCeti.LinearAlgebra.ExteriorPower.Plucker
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Straightening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skew Jacobi--Trudi identities
 
-For Young diagrams `μ` and `λ` with at most `l` rows, the skew Schur function
-`s_(λ/μ) = s_μ^⊥ s_λ` of the ring `Λ_R` of symmetric functions over a commutative ring `R` is the
-determinant
+For Young diagrams $`\mu` and $`\lambda` with at most $`l` rows, the skew Schur function
+$`s_{\lambda/\mu} = s_\mu^\perp s_\lambda` of the ring $`\Lambda_R` of symmetric functions over a
+commutative ring $`R` is the determinant
 
-`s_(λ/μ) = det (h_(λᵢ - μⱼ - i + j))_(0 ≤ i, j < l)`,
+$`s_{\lambda/\mu} = \det (h_{\lambda_i - \mu_j - i + j})_{0 \le i, j < l}`,
 
-with `λᵢ`, `μⱼ` the row lengths and `h_m = 0` for `m < 0`
-(`TauCeti.SymmetricFunction.skewSchur_eq_det_hsymmInt`). For `μ = ∅` this is the Jacobi--Trudi
-identity for `s_λ`. No containment `μ ≤ λ` is assumed: when it fails both sides vanish. Since the
-skew `h`-determinant of the rows equals the skew `e`-determinant of the columns
-(`TauCeti.SymmetricFunction.det_skew_hsymmInt_eq_det_skew_esymmInt`), this gives the dual identity
-`s_(λ/μ) = det (e_(λᵗᵢ - μᵗⱼ - i + j))_(0 ≤ i, j < l)` for diagrams with at most `l` columns
-(`TauCeti.SymmetricFunction.skewSchur_eq_det_esymmInt`). These determinants express the skew Schur
-functions, defined through the Hall inner product, as polynomials in the `h_m` or in the `e_m`.
+with $`\lambda_i`, $`\mu_j` the row lengths and $`h_m = 0` for $`m < 0`
+({forward}`TauCeti.SymmetricFunction.skewSchur_eq_det_hsymmInt`). For $`\mu = \emptyset` this is the
+Jacobi--Trudi identity for $`s_\lambda`. No containment $`\mu \le \lambda` is assumed: when it fails
+both sides vanish. Since the skew $`h`-determinant of the rows equals the skew $`e`-determinant of
+the columns ({name}`TauCeti.SymmetricFunction.det_skew_hsymmInt_eq_det_skew_esymmInt`), this gives
+the dual identity $`s_{\lambda/\mu} = \det (e_{\lambda^t_i - \mu^t_j - i + j})_{0 \le i, j < l}` for
+diagrams with at most $`l` columns ({forward}`TauCeti.SymmetricFunction.skewSchur_eq_det_esymmInt`).
+These determinants express the skew Schur functions, defined through the Hall inner product, as
+polynomials in the $`h_m` or in the $`e_m`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.comul_hsymmInt`: `Δ h_m = ∑_(0 ≤ p ≤ m) h_p ⊗ h_(m - p)` in every
-  integer degree.
-* `TauCeti.SymmetricFunction.skewSchur_eq_det_hsymmInt`: **the skew Jacobi--Trudi identity**
-  `s_(λ/μ) = det (h_(λᵢ - μⱼ - i + j))`.
-* `TauCeti.SymmetricFunction.skewSchur_eq_det_esymmInt`: **the dual skew Jacobi--Trudi
-  identity** `s_(λ/μ) = det (e_(λᵗᵢ - μᵗⱼ - i + j))`.
+* {forward}`TauCeti.SymmetricFunction.comul_hsymmInt`:
+  $`\Delta h_m = \sum_{0 \le p \le m} h_p \otimes h_{m - p}` in every integer degree.
+* {forward}`TauCeti.SymmetricFunction.skewSchur_eq_det_hsymmInt`: *the skew Jacobi--Trudi identity*
+  $`s_{\lambda/\mu} = \det (h_{\lambda_i - \mu_j - i + j})`.
+* {forward}`TauCeti.SymmetricFunction.skewSchur_eq_det_esymmInt`: *the dual skew Jacobi--Trudi
+  identity* $`s_{\lambda/\mu} = \det (e_{\lambda^t_i - \mu^t_j - i + j})`.
 
 ## Implementation notes
 
-Since `s_(λ/μ) = (⟨s_μ, ·⟩ ⊗ id)(Δ s_λ)`, the identity is read off an expansion of `Δ s_λ`. The
-comultiplication `Δ` is an algebra homomorphism with `Δ h_m = ∑_(p + q = m) h_p ⊗ h_q`, so applying
-it to the Jacobi--Trudi determinant of `s_λ` gives the determinant of a product of an
-`l × (l + c)` matrix and a `(l + c) × l` matrix, with entries `1 ⊗ h_(λᵢ - i - (c - k))` and
-`h_(c - k + j) ⊗ 1`, for any `c ≥ λ₀`. The Cauchy--Binet formula expands it over the `l`-subsets
-`k₀ < ⋯ < k_(l-1)` of the middle index `Fin (l + c)`. The left factor of the term of such a subset
-is the Jacobi--Trudi determinant of the integer sequence `(c - k_r + r)_r`; its shifted entries
-`c + l - 1 - k_r` strictly decrease, so by the straightening rule it is the Schur function `s_ν`
-of the diagram `ν` with these beta-numbers. This gives
+Since
+$`s_{\lambda/\mu} = (\langle s_\mu, \cdot \rangle \otimes \operatorname{id})(\Delta s_\lambda)`, the
+identity is read off an expansion of $`\Delta s_\lambda`. The comultiplication $`\Delta` is an
+algebra homomorphism with $`\Delta h_m = \sum_{p + q = m} h_p \otimes h_q`, so applying it to the
+Jacobi--Trudi determinant of $`s_\lambda` gives the determinant of a product of an
+$`l \times (l + c)` matrix and a $`(l + c) \times l` matrix, with entries
+$`1 \otimes h_{\lambda_i - i - (c - k)}` and $`h_{c - k + j} \otimes 1`, for any $`c \ge \lambda_0`.
+The Cauchy--Binet formula expands it over the $`l`-subsets $`k_0 < \cdots < k_{l-1}` of the middle
+index {forward_lean}`Fin (l + c)`. The left factor of the term of such a subset is the Jacobi--Trudi
+determinant of the integer sequence $`(c - k_r + r)_r`; its shifted entries $`c + l - 1 - k_r`
+strictly decrease, so by the straightening rule it is the Schur function $`s_{\nu}` of the diagram
+$`\nu` with these beta-numbers. This gives
 
-`Δ s_λ = ∑_ν s_ν ⊗ det (h_(λᵢ - νⱼ - i + j))`,
+$`\Delta s_\lambda = \sum_\nu s_\nu \otimes \det (h_{\lambda_i - \nu_j - i + j})`,
 
-the sum over the diagrams `ν` inside the `l × c` rectangle. Pairing the left factor with `s_μ`,
-for `c ≥ μ₀`, picks out the term `ν = μ`, since the Schur functions are orthonormal.
+the sum over the diagrams $`\nu` inside the $`l \times c` rectangle. Pairing the left factor with
+$`s_{\mu}`, for $`c \ge \mu_0`, picks out the term $`\nu = \mu`, since the Schur functions are
+orthonormal.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, (5.4) and (5.5).
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Theorem 7.16.1.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Theorem 7.16.1.
 -/
 
 public section
@@ -70,8 +78,8 @@ namespace TauCeti.SymmetricFunction
 
 variable {R : Type*} [CommRing R]
 
-/-- **The coproduct of a complete homogeneous symmetric function of integer degree**:
-`Δ h_m = ∑_(0 ≤ p ≤ m) h_p ⊗ h_(m - p)`. For `m < 0` both sides vanish. -/
+/-- *The coproduct of a complete homogeneous symmetric function of integer degree*:
+$`\Delta h_m = \sum_{0 \le p \le m} h_p \otimes h_{m - p}`. For $`m < 0` both sides vanish. -/
 @[simp]
 theorem comul_hsymmInt (m : ℤ) :
     Coalgebra.comul (R := R) (hsymmInt R m) =
@@ -93,9 +101,9 @@ theorem comul_hsymmInt (m : ℤ) :
   · simp only [Finset.mem_range] at hi
     rw [hsymmInt_natCast, ← Nat.cast_sub (by omega), hsymmInt_natCast]
 
-/-- `Δ h_m` as a sum over a window `Fin N` of the degrees of the left factor, listed downwards
-from `c`: when `m ≤ c < N`, every splitting `m = p + (m - p)` with `0 ≤ p ≤ m` has
-`p = c - k` for exactly one `k < N`, and the other terms vanish. -/
+/-- $`\Delta h_m` as a sum over a window {lean}`Fin N` of the degrees of the left factor, listed
+downwards from {lean}`c`: when $`m \le c < N`, every splitting $`m = p + (m - p)` with
+$`0 \le p \le m` has $`p = c - k` for exactly one $`k < N`, and the other terms vanish. -/
 private theorem comul_hsymmInt_eq_sum_fin (m c : ℤ) {N : ℕ} (hm : m ≤ c) (hN : c < N) :
     Coalgebra.comul (R := R) (hsymmInt R m) =
       ∑ k : Fin N, hsymmInt R (c - (k : ℕ)) ⊗ₜ[R] hsymmInt R (m - (c - (k : ℕ))) := by
@@ -110,11 +118,11 @@ private theorem comul_hsymmInt_eq_sum_fin (m c : ℤ) {N : ℕ} (hm : m ≤ c) (
     · rw [hsymmInt_of_neg hp, TensorProduct.zero_tmul]
     · rw [hsymmInt_of_neg (show m - p < 0 by omega), TensorProduct.tmul_zero]
 
-/-- **The coproduct of a Schur function as a sum of skew Jacobi--Trudi determinants.** For a
-diagram `λ` with at most `l` rows and `c ≥ λ₀`, `Δ s_λ` is the sum, over the `l`-subsets
-`k₀ < ⋯ < k_(l-1)` of `Fin (l + c)`, of the Jacobi--Trudi determinant of `(c - k_r + r)_r` tensored
-with `det (h_(λᵢ - i - (c - k_j)))`. This is the Cauchy--Binet expansion of `Δ` applied to the
-Jacobi--Trudi determinant of `s_λ`. -/
+/-- *The coproduct of a Schur function as a sum of skew Jacobi--Trudi determinants.* For a diagram
+$`\lambda` with at most {lean}`l` rows and $`c \ge \lambda_0`, $`\Delta s_\lambda` is the sum, over
+the {lean}`l`-subsets $`k_0 < \cdots < k_{l-1}` of {lean}`Fin (l + c)`, of the Jacobi--Trudi
+determinant of $`(c - k_r + r)_r` tensored with $`\det (h_{\lambda_i - i - (c - k_j)})`. This is the
+Cauchy--Binet expansion of $`\Delta` applied to the Jacobi--Trudi determinant of $`s_\lambda`. -/
 private theorem comul_of_stableSchur_eq_sum (outer : YoungDiagram) {l c : ℕ}
     (houter : outer.colLen 0 ≤ l) (hc : outer.rowLen 0 ≤ c) :
     Coalgebra.comul (R := R) (of _ outer.card (stableSchur R (shapePartition outer))) =
@@ -163,16 +171,17 @@ private theorem comul_of_stableSchur_eq_sum (outer : YoungDiagram) {l c : ℕ}
     Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
     mul_one, schurInt_def]
 
-/-- The `l`-subset of the window `Fin (l + c)` attached to a diagram `μ` in the `l × c`
-rectangle, listed increasingly: `k_r = c + l - 1 - βᵣ` for the beta-numbers `βᵣ` of `μ` relative
-to `l`, that is, the reversal of `YoungDiagram.rectBeta`. -/
+/-- The {lean}`l`-subset of the window {lean}`Fin (l + c)` attached to a diagram {lean}`μ` in the
+$`l \times c` rectangle, listed increasingly: $`k_r = c + l - 1 - \beta_r` for the beta-numbers
+$`\beta_r` of {lean}`μ` relative to {lean}`l`, that is, the reversal of
+{name}`YoungDiagram.rectBeta`. -/
 private def betaEmbedding (μ : YoungDiagram) {l c : ℕ} (hμ : μ.colLen 0 ≤ l)
     (hc : μ.rowLen 0 ≤ c) : Fin l ↪o Fin (l + c) :=
   OrderEmbedding.ofStrictMono (fun r => (YoungDiagram.rectBeta
     ⟨μ, YoungDiagram.le_rect_iff.mpr ⟨hμ, hc⟩⟩ r).rev)
     (StrictAnti.comp Fin.rev_strictAnti (YoungDiagram.strictAnti_rectBeta _))
 
-/-- The entries of `betaEmbedding` are `c + l - 1 - βᵣ`. -/
+/-- The entries of {name}`betaEmbedding` are $`c + l - 1 - \beta_r`. -/
 private theorem coe_betaEmbedding (μ : YoungDiagram) {l c : ℕ} (hμ : μ.colLen 0 ≤ l)
     (hc : μ.rowLen 0 ≤ c) (r : Fin l) :
     (betaEmbedding μ hμ hc r : ℕ) = c + l - 1 - μ.betaNumber l r := by
@@ -181,10 +190,10 @@ private theorem coe_betaEmbedding (μ : YoungDiagram) {l c : ℕ} (hμ : μ.colL
   omega
 
 open scoped Classical in
-/-- **Pairing `s_μ` with the left factors of `Δ s_λ`.** For an `l`-subset `k₀ < ⋯ < k_(l-1)` of
-the window `Fin (l + c)`, the Jacobi--Trudi determinant of `(c - k_r + r)_r` is a Schur function
-`s_ν`, and its Hall inner product with `s_μ` is `1` if the subset is the one attached to `μ` and
-`0` otherwise. -/
+/-- *Pairing $`s_{\mu}` with the left factors of $`\Delta s_\lambda`.* For an {lean}`l`-subset
+$`k_0 < \cdots < k_{l-1}` of the window {lean}`Fin (l + c)`, the Jacobi--Trudi determinant of
+$`(c - k_r + r)_r` is a Schur function $`s_{\nu}`, and its Hall inner product with $`s_{\mu}` is
+$`1` if the subset is the one attached to {lean}`μ` and $`0` otherwise. -/
 private theorem hallInner_schurInt_window (μ : YoungDiagram) {l c : ℕ} (hμ : μ.colLen 0 ≤ l)
     (hc : μ.rowLen 0 ≤ c) (e : Fin l ↪o Fin (l + c)) :
     hallInner R (of _ μ.card (stableSchur R (shapePartition μ)))
@@ -227,11 +236,12 @@ private theorem hallInner_schurInt_window (μ : YoungDiagram) {l c : ℕ} (hμ :
       omega
     rw [hμν]
 
-/-- **The skew Jacobi--Trudi identity**: for Young diagrams `μ` and `λ` with at most `l` rows,
-`s_(λ/μ) = det (h_(λᵢ - μⱼ - i + j))_(0 ≤ i, j < l)`, where `λᵢ`, `μⱼ` are the row lengths and
-`h_m = 0` for `m < 0`. This holds in particular for `μ ≤ λ` and every `l` at least the number of
-rows of `λ`. The bound on the rows of `μ` is needed: for `l = 0`, `μ = (1)` and `λ = ∅` the
-determinant is `1` while `s_(λ/μ) = 0`. -/
+/-- *The skew Jacobi--Trudi identity*: for Young diagrams $`\mu` and $`\lambda` with at most
+{lean}`l` rows, $`s_{\lambda/\mu} = \det (h_{\lambda_i - \mu_j - i + j})_{0 \le i, j < l}`, where
+$`\lambda_i`, $`\mu_j` are the row lengths and $`h_m = 0` for $`m < 0`. This holds in particular for
+$`\mu \le \lambda` and every {lean}`l` at least the number of rows of $`\lambda`. The bound on the
+rows of $`\mu` is needed: for $`l = 0`, $`\mu = (1)` and $`\lambda = \emptyset` the determinant is
+$`1` while $`s_{\lambda/\mu} = 0`. -/
 theorem skewSchur_eq_det_hsymmInt {inner outer : YoungDiagram} {l : ℕ}
     (hinner : inner.colLen 0 ≤ l) (houter : outer.colLen 0 ≤ l) :
     skewSchur R inner outer =
@@ -256,9 +266,9 @@ theorem skewSchur_eq_det_hsymmInt {inner outer : YoungDiagram} {l : ℕ}
         hT (by rw [← h, Equiv.apply_symm_apply]), zero_smul]
   · simp
 
-/-- **The dual skew Jacobi--Trudi identity**: for Young diagrams `μ` and `λ` with at most `l`
-columns, `s_(λ/μ) = det (e_(λᵗᵢ - μᵗⱼ - i + j))_(0 ≤ i, j < l)`, where `λᵗᵢ`, `μᵗⱼ` are the
-column lengths and `e_m = 0` for `m < 0`. -/
+/-- *The dual skew Jacobi--Trudi identity*: for Young diagrams $`\mu` and $`\lambda` with at most
+{lean}`l` columns, $`s_{\lambda/\mu} = \det (e_{\lambda^t_i - \mu^t_j - i + j})_{0 \le i, j < l}`,
+where $`\lambda^t_i`, $`\mu^t_j` are the column lengths and $`e_m = 0` for $`m < 0`. -/
 theorem skewSchur_eq_det_esymmInt {inner outer : YoungDiagram} {l : ℕ}
     (hinner : inner.rowLen 0 ≤ l) (houter : outer.rowLen 0 ≤ l) :
     skewSchur R inner outer =

@@ -9,49 +9,56 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import TauCeti.RingTheory.MvPowerSeries.Equiv
 public import TauCeti.RingTheory.MvPowerSeries.Order
 public import TauCeti.RingTheory.PowerSeries.ScaledIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lowest jet of a power series under a separate-variable substitution
 
-Let `F` be a multivariate power series of order at least `p`, and let `φ = a X + O(X²)` be a
-one-variable power series without constant term. Substituting `φ(X_i)` for every variable `X_i`
-multiplies the degree-`p` homogeneous component of `F` by `aᵖ`
-(`MvPowerSeries.homogeneousComponent_subst_toMvPowerSeries`, proved with the other general
-substitution-order results in `TauCeti.RingTheory.MvPowerSeries.Order`): the higher terms of `φ`
-only contribute in degrees above `p`. So for a tangent coordinate `χ = X + O(X²)`, the lowest jet of
-`F(χ(X_1), …, χ(X_d))` is that of `F`, and substitution preserves the order as soon as `φ'(0)` is
-not a zero divisor and `R → S` is injective (`MvPowerSeries.order_subst_toMvPowerSeries`).
-Multiplying by a series with constant coefficient `1` changes no coefficient in degrees up to the
-order (`MvPowerSeries.coeff_mul_eq_coeff_mul_constantCoeff_of_le_order`).
+Let $`F` be a multivariate power series of order at least $`p`, and let $`\varphi = a X + O(X^2)` be
+a one-variable power series without constant term. Substituting $`\varphi(X_i)` for every variable
+$`X_i` multiplies the degree-$`p` homogeneous component of $`F` by $`a^p`
+({name}`MvPowerSeries.homogeneousComponent_subst_toMvPowerSeries`, proved with the other general
+substitution-order results in {module}`TauCeti.RingTheory.MvPowerSeries.Order`): the higher terms of
+$`\varphi` only contribute in degrees above $`p`. So for a tangent coordinate $`\chi = X + O(X^2)`,
+the lowest jet of $`F(\chi(X_1), \ldots, \chi(X_d))` is that of $`F`, and substitution preserves the
+order as soon as $`\varphi'(0)` is not a zero divisor and $`R \to S` is injective
+({name}`MvPowerSeries.order_subst_toMvPowerSeries`). Multiplying by a series with constant
+coefficient $`1` changes no coefficient in degrees up to the order
+({name}`MvPowerSeries.coeff_mul_eq_coeff_mul_constantCoeff_of_le_order`).
 
 This is the arithmetic input of the extrapolation step in the transcendence method of Calegari,
-Dimitrov and Tang. There `F` is an auxiliary function with rational coefficients such that
-`F(χ(t_1), …, χ(t_d))` has integer coefficients; this holds for every integer combination of
-separate-variable products of series whose composites with `χ` are integral
-(`MvPowerSeries.coeff_subst_sum_zsmul_prod_mem_range`). Its lowest jet then has integer
-coefficients (`MvPowerSeries.coeff_homogeneousComponent_mem_range_of_subst`). Take for `φ` the
-Taylor series at `0` of an analytic map with `φ(0) = 0`, and for `u` that of a multiplier
-`∏ h(z_j)^D` with `h(0) = 1`. Then some coefficient of total degree `β = ord F` of
-`u · F(φ(z_1), …, φ(z_d))` is `φ'(0)^β` times a nonzero integer
-(`MvPowerSeries.exists_coeff_mul_subst_eq_pow_mul_intCast`), so its absolute value is at least
-`|φ'(0)|^β` (`MvPowerSeries.exists_pow_norm_le_norm_coeff_mul_subst`). These statements are about
-formal power series; Cauchy's estimate bounds the same coefficient of the analytic function from
-above.
+Dimitrov and Tang. There $`F` is an auxiliary function with rational coefficients such that
+$`F(\chi(t_1), \ldots, \chi(t_d))` has integer coefficients; this holds for every integer
+combination of separate-variable products of series whose composites with $`\chi` are integral
+({forward}`MvPowerSeries.coeff_subst_sum_zsmul_prod_mem_range`). Its lowest jet then has integer
+coefficients ({forward}`MvPowerSeries.coeff_homogeneousComponent_mem_range_of_subst`). Take for
+$`\varphi` the Taylor series at $`0` of an analytic map with $`\varphi(0) = 0`, and for $`u` that of
+a multiplier $`\prod_j h(z_j)^D` with $`h(0) = 1`. Then some coefficient of total degree
+$`\beta = \operatorname{ord} F` of $`u \cdot F(\varphi(z_1), \ldots, \varphi(z_d))` is
+$`\varphi'(0)^{\beta}` times a nonzero integer
+({forward}`MvPowerSeries.exists_coeff_mul_subst_eq_pow_mul_intCast`), so its absolute value is at
+least $`|\varphi'(0)|^{\beta}` ({forward}`MvPowerSeries.exists_pow_norm_le_norm_coeff_mul_subst`).
+These statements are about formal power series; Cauchy's estimate bounds the same coefficient of the
+analytic function from above.
 
 ## Main results
 
-* `MvPowerSeries.coeff_subst_sum_zsmul_prod_mem_range`: integer combinations of separate-variable
-  products of series with `A`-integral composites have `A`-integral pullbacks along
-  `χ(X_1), χ(X_2), …`.
-* `MvPowerSeries.coeff_homogeneousComponent_mem_range_of_subst`: if `F(χ(X_1), …)` is integral for
-  a tangent coordinate `χ`, so is the degree-`p` component of `F` for every `p ≤ ord F`.
-* `MvPowerSeries.exists_coeff_mul_subst_eq_pow_mul_intCast` and
-  `MvPowerSeries.exists_pow_norm_le_norm_coeff_mul_subst`: the lowest coefficient after
-  substituting `φ(X_i)` and multiplying by `u` with `constantCoeff u = 1`.
+* {forward}`MvPowerSeries.coeff_subst_sum_zsmul_prod_mem_range`: integer combinations of
+  separate-variable products of series with $`A`-integral composites have $`A`-integral pullbacks
+  along $`\chi(X_1), \chi(X_2), \ldots`.
+* {forward}`MvPowerSeries.coeff_homogeneousComponent_mem_range_of_subst`: if $`F(\chi(X_1), \ldots)`
+  is integral for a tangent coordinate $`\chi`, so is the degree-$`p` component of $`F` for every
+  $`p \le \operatorname{ord} F`.
+* {forward}`MvPowerSeries.exists_coeff_mul_subst_eq_pow_mul_intCast` and
+  {forward}`MvPowerSeries.exists_pow_norm_le_norm_coeff_mul_subst`: the lowest coefficient after
+  substituting $`\varphi(X_i)` and multiplying by $`u` with
+  {forward_lean (ns := MvPowerSeries)}`constantCoeff u = 1`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
   38 (2025), §2.2, (2.2.1)–(2.2.3).
 -/
 
@@ -61,9 +68,9 @@ namespace MvPowerSeries
 
 variable {σ R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Integrality of the lowest jet.** If `χ = X + O(X²)` and `F(χ(X_1), χ(X_2), …)` has all its
-coefficients in the image of `A`, then so has the degree-`p` component of `F`, for every `p` up to
-the order of `F`. -/
+/-- *Integrality of the lowest jet.* If $`\chi = X + O(X^2)` and $`F(\chi(X_1), \chi(X_2), \ldots)`
+has all its coefficients in the image of {lean}`A`, then so has the degree-{lean}`p` component of
+{lean}`F`, for every {lean}`p` up to the order of {lean}`F`. -/
 theorem coeff_homogeneousComponent_mem_range_of_subst {A : Type*} [CommRing A] [Algebra A R]
     {F : MvPowerSeries σ R} {p : ℕ} (hp : p ≤ F.order) {χ : PowerSeries R}
     (hχ₀ : PowerSeries.constantCoeff χ = 0) (hχ₁ : PowerSeries.coeff 1 χ = 1)
@@ -74,11 +81,11 @@ theorem coeff_homogeneousComponent_mem_range_of_subst {A : Type*} [CommRing A] [
   split_ifs
   exacts [hF d, zero_mem _]
 
-/-- **The lowest coefficient after substitution and a normalized multiplier.** Let `F ≠ 0` be a
-power series such that `F(χ(X_1), χ(X_2), …)` has integer coefficients for a tangent coordinate
-`χ = X + O(X²)`. Substitute a series `φ` without constant term for every variable and multiply
-by a series `u` with constant coefficient `1`. Then some coefficient of total degree
-`β = ord F` is `φ'(0)^β` times a nonzero integer. -/
+/-- *The lowest coefficient after substitution and a normalized multiplier.* Let $`F \ne 0` be a
+power series such that $`F(\chi(X_1), \chi(X_2), \ldots)` has integer coefficients for a tangent
+coordinate $`\chi = X + O(X^2)`. Substitute a series {lean}`φ` without constant term for every
+variable and multiply by a series {lean}`u` with constant coefficient $`1`. Then some coefficient of
+total degree $`\beta = \operatorname{ord} F` is $`\varphi'(0)^{\beta}` times a nonzero integer. -/
 theorem exists_coeff_mul_subst_eq_pow_mul_intCast {F : MvPowerSeries σ R} (hF : F ≠ 0)
     {χ : PowerSeries R} (hχ₀ : PowerSeries.constantCoeff χ = 0) (hχ₁ : PowerSeries.coeff 1 χ = 1)
     (hFχ : ∀ d, coeff d (F.subst fun i ↦ χ.toMvPowerSeries i) ∈ (algebraMap ℤ R).range)
@@ -98,10 +105,11 @@ theorem exists_coeff_mul_subst_eq_pow_mul_intCast {F : MvPowerSeries σ R} (hF :
   rw [mul_comm, coeff_mul_eq_coeff_mul_constantCoeff_of_le_order hG u le_rfl, hu, mul_one,
     coeff_subst_toMvPowerSeries_of_le_order hp.le hφ, ← hn, eq_intCast, map_intCast]
 
-/-- **Lower bound for the lowest coefficient.** Under the hypotheses of
-`MvPowerSeries.exists_coeff_mul_subst_eq_pow_mul_intCast`, over a normed field in which every
-integer `n` has norm `|n|` (`NormSMulClass ℤ K`, as for `ℝ` and `ℂ`), some coefficient of total
-degree `β = ord F` of `u · F(φ(X_1), φ(X_2), …)` has norm at least `‖φ'(0)‖^β`. -/
+/-- *Lower bound for the lowest coefficient.* Under the hypotheses of
+{name}`MvPowerSeries.exists_coeff_mul_subst_eq_pow_mul_intCast`, over a normed field in which every
+integer $`n` has norm $`|n|` ({lean}`NormSMulClass ℤ K`, as for $`\mathbb{R}` and $`\mathbb{C}`),
+some coefficient of total degree $`\beta = \operatorname{ord} F` of
+$`u \cdot F(\varphi(X_1), \varphi(X_2), \ldots)` has norm at least $`\|\varphi'(0)\|^{\beta}`. -/
 theorem exists_pow_norm_le_norm_coeff_mul_subst {K : Type*} [NormedField K] [NormSMulClass ℤ K]
     [Algebra R K]
     {F : MvPowerSeries σ R} (hF : F ≠ 0) {χ : PowerSeries R}
@@ -120,8 +128,9 @@ section IntegralPullback
 
 open scoped PowerSeries
 
-/-- An integer combination of separate-variable products of series `g j s` whose composites with
-`χ` are `A`-integral has an `A`-integral pullback `F(χ(X_1), χ(X_2), …)`. -/
+/-- An integer combination of separate-variable products of series $`g(j, s)` whose composites with
+{lean}`χ` are {lean}`A`-integral has an {lean}`A`-integral pullback
+$`F(\chi(X_1), \chi(X_2), \ldots)`. -/
 theorem coeff_subst_sum_zsmul_prod_mem_range {A J : Type*} [CommRing A] [Algebra A R]
     [Fintype σ] [Fintype J] {χ : R⟦X⟧} (hχ : PowerSeries.constantCoeff χ = 0)
     {g : J → σ → R⟦X⟧} (hg : ∀ j s, TauCeti.IntegralSeries A ((g j s).subst χ)) (a : J → ℤ)

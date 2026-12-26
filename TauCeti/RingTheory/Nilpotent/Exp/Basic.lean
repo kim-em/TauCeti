@@ -8,64 +8,75 @@ module
 public import TauCeti.RingTheory.DividedPowers.Associative
 public import Mathlib.RingTheory.Nilpotent.Exp
 import TauCeti.RingTheory.Nilpotent.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotent exponentials and their integral forms
 
-Let `A` be an associative `ℚ`-algebra and `x : A` a nilpotent element. Mathlib's
-`IsNilpotent.exp x` is the finite sum `∑ i, xⁱ / i!`. It commutes with passage to the opposite
-ring, and exponentiating left or right multiplication by `x` gives multiplication by `exp x`.
+Let $`A` be an associative $`\mathbb{Q}`-algebra and $`x : A` a nilpotent element. Mathlib's
+{name}`IsNilpotent.exp` of $`x` is the finite sum $`\sum_i x^i / i!`. It commutes with passage to
+the opposite ring, and exponentiating left or right multiplication by $`x` gives multiplication by
+$`\exp x`.
 
-This file also rewrites that sum in terms of the
-divided powers `x⁽ⁱ⁾ = xⁱ / i!` of `TauCeti/RingTheory/DividedPowers/Associative.lean`, so that
+This file also rewrites that sum in terms of the divided powers $`x^{(i)} = x^i / i!` of
+{module}`TauCeti.RingTheory.DividedPowers.Associative`, so that
 
-```text
+```
 exp (t • x) = ∑ i, tⁱ • x⁽ⁱ⁾
 ```
 
-holds for any monoid acting additively by central scalars. When `t` is an integer it has *integer*
-coefficients. Consequently `exp (t • x)` lies in any additive subgroup containing the divided powers
-of `x`, and it preserves any additive subgroup of a
-module that the divided powers of `x` preserve. The map `t ↦ exp (t • x)` is a homomorphism from
-the additive monoid of a commutative scalar semiring to `Aˣ`; for a ring of scalars this is the
-one-parameter group, and its integer values lie in such an additive subgroup.
+holds for any monoid acting additively by central scalars. When $`t` is an integer it has _integer_
+coefficients. Consequently $`\exp (t \cdot x)` lies in any additive subgroup containing the divided
+powers of $`x`, and it preserves any additive subgroup of a module that the divided powers of $`x`
+preserve. The map $`t \mapsto \exp (t \cdot x)` is a homomorphism from the additive monoid of a
+commutative scalar semiring to $`A^x`; for a ring of scalars this is the one-parameter group, and
+its integer values lie in such an additive subgroup.
 
-This is the shape of a **root subgroup map** `x_α : 𝔾ₐ → G` of a Chevalley--Demazure group scheme:
-the divided powers of Chevalley root vectors are among the generators of the Kostant `ℤ`-form, so
-the exponentials above preserve an integral lattice. The application to the Kostant form is in
-`TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/Exponential.lean`.
+This is the shape of a *root subgroup map* $`x_{\alpha} : \mathbb{G}_a \to G` of a
+Chevalley--Demazure group scheme: the divided powers of Chevalley root vectors are among the
+generators of the Kostant $`\mathbb{Z}`-form, so the exponentials above preserve an integral
+lattice. The application to the Kostant form is in
+{module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.Exponential`.
 
 ## Main results
 
-* `IsNilpotent.exp_prodMk` computes the exponential of a nilpotent pair componentwise.
+* {forward}`IsNilpotent.exp_prodMk` computes the exponential of a nilpotent pair componentwise.
 
-* `IsNilpotent.exp_eq_zero_of_not_isNilpotent`: a non-nilpotent element has exponential `0`.
-* `IsNilpotent.unop_exp_op`: the exponential commutes with passage to the opposite ring.
-* `IsNilpotent.exp_mulLeft_apply`, `IsNilpotent.exp_mulRight_apply`: exponentiating multiplication
-  by a nilpotent element gives multiplication by its exponential.
-* `TauCeti.nilpotencyClass_le_of_pow_eq_zero`: a vanishing power bounds the nilpotency class.
-* `TauCeti.pow_sum_smul_pow_succ_eq_zero`: a power killing `x` kills every linear combination of
-  positive powers of `x`.
-* `IsNilpotent.pow_exp_sub_one_eq_zero`: if `x ^ n = 0`, then `(exp x - 1) ^ n = 0`.
-* `IsNilpotent.exists_commute_mul_eq_exp_sub_one`: `exp x - 1` is `x` times a commuting unit.
-* `TauCeti.exp_smul_eq_sum_smul_dividedPower`: the rescaled expansion `exp (r • x) = ∑ rⁱ • x⁽ⁱ⁾`.
-* `TauCeti.exp_zsmul_eq_sum_zsmul_dividedPower`: the same expansion with integer coefficients.
-* `TauCeti.exp_zsmul_mem`: `exp (t • x)` lies in an additive subgroup holding the divided powers
-  of `x`.
-* `TauCeti.exp_zsmul_smul_mem`: `exp (t • x)` preserves an additive subgroup that the divided
-  powers of `x` preserve.
-* `TauCeti.nilpotentExpUnit`: the exponential of a nilpotent element as a unit.
-* `TauCeti.expSMulHom`: the homomorphism from the additive monoid of a commutative scalar semiring
-  to the units, `t ↦ exp (t • x)`; the one-parameter group when the scalars form a ring.
-* `TauCeti.expZSMulAddAut`: the induced action by additive automorphisms on an additive subgroup
-  preserved by the divided powers of `x`.
-* `Commute.nilpotentExp_right`: commutation is preserved by taking the finite exponential on the
-  right.
+* {forward}`IsNilpotent.exp_eq_zero_of_not_isNilpotent`: a non-nilpotent element has exponential
+  $`0`.
+* {forward}`IsNilpotent.unop_exp_op`: the exponential commutes with passage to the opposite ring.
+* {forward}`IsNilpotent.exp_mulLeft_apply`, {forward}`IsNilpotent.exp_mulRight_apply`:
+  exponentiating multiplication by a nilpotent element gives multiplication by its exponential.
+* {forward}`TauCeti.nilpotencyClass_le_of_pow_eq_zero`: a vanishing power bounds the nilpotency
+  class.
+* {forward}`TauCeti.pow_sum_smul_pow_succ_eq_zero`: a power killing $`x` kills every linear
+  combination of positive powers of $`x`.
+* {forward}`IsNilpotent.pow_exp_sub_one_eq_zero`: if $`x^n = 0`, then $`(\exp x - 1)^n = 0`.
+* {forward}`IsNilpotent.exists_commute_mul_eq_exp_sub_one`: $`\exp x - 1` is $`x` times a commuting
+  unit.
+* {forward}`TauCeti.exp_smul_eq_sum_smul_dividedPower`: the rescaled expansion
+  $`\exp(r \cdot x) = \sum_i r^i \cdot x^{(i)}`.
+* {forward}`TauCeti.exp_zsmul_eq_sum_zsmul_dividedPower`: the same expansion with integer
+  coefficients.
+* {forward}`TauCeti.exp_zsmul_mem`: $`\exp (t \cdot x)` lies in an additive subgroup holding the
+  divided powers of $`x`.
+* {forward}`TauCeti.exp_zsmul_smul_mem`: $`\exp (t \cdot x)` preserves an additive subgroup that the
+  divided powers of $`x` preserve.
+* {forward}`TauCeti.nilpotentExpUnit`: the exponential of a nilpotent element as a unit.
+* {forward}`TauCeti.expSMulHom`: the homomorphism from the additive monoid of a commutative scalar
+  semiring to the units, $`t \mapsto \exp (t \cdot x)`; the one-parameter group when the scalars
+  form a ring.
+* {forward}`TauCeti.expZSMulAddAut`: the induced action by additive automorphisms on an additive
+  subgroup preserved by the divided powers of $`x`.
+* {forward}`Commute.nilpotentExp_right`: commutation is preserved by taking the finite exponential
+  on the right.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.
 -/
 
 public section
@@ -76,13 +87,13 @@ open Finset
 
 variable {A : Type*} [Ring A] [Module ℚ A]
 
-/-- The exponential of a non-nilpotent element is the junk value `0`. -/
+/-- The exponential of a non-nilpotent element is the junk value $`0`. -/
 theorem exp_eq_zero_of_not_isNilpotent {x : A} (hx : ¬ IsNilpotent x) : exp x = 0 := by
   rw [exp, Nat.eq_zero_of_not_pos (mt isNilpotent_of_pos_nilpotencyClass hx), range_zero,
     sum_empty]
 
 /-- Taking the exponential in the opposite ring and reading it back in the original ring gives the
-original exponential. Both sides take the junk value `0` at a non-nilpotent element. -/
+original exponential. Both sides take the junk value $`0` at a non-nilpotent element. -/
 @[simp]
 theorem unop_exp_op {x : A} : MulOpposite.unop (exp (MulOpposite.op x)) = exp x := by
   by_cases hx : IsNilpotent x
@@ -138,8 +149,8 @@ theorem nilpotencyClass_le_of_pow_eq_zero {x : R} {n : ℕ} (h : x ^ n = 0) :
   rw [nilpotencyClass]
   exact Nat.sInf_le h
 
-/-- Every power that kills `x` also kills a linear combination of positive powers of `x`: such a
-combination is `x` times an element commuting with `x`. -/
+/-- Every power that kills {lean}`x` also kills a linear combination of positive powers of
+{lean}`x`: such a combination is {lean}`x` times an element commuting with {lean}`x`. -/
 theorem pow_sum_smul_pow_succ_eq_zero {S A : Type*} [Semiring S] [Semiring A] [Module S A]
     [IsScalarTower S A A] [SMulCommClass S A A] {x : A} {n : ℕ} (hx : x ^ n = 0)
     (s : Finset ℕ) (c : ℕ → S) : (∑ i ∈ s, c i • x ^ (i + 1)) ^ n = 0 := by
@@ -157,12 +168,12 @@ open Finset
 
 variable {A : Type*} [Ring A] [Module ℚ A]
 
-/-- The exponential preserves nilpotency bounds: if `a ^ n = 0`, then `(exp a - 1) ^ n = 0`. -/
+/-- The exponential preserves nilpotency bounds: if $`a^n = 0`, then {lean}`(exp a - 1) ^ n = 0`. -/
 theorem pow_exp_sub_one_eq_zero {a : A} {n : ℕ} (ha : a ^ n = 0) : (exp a - 1) ^ n = 0 := by
   rw [exp_eq_sum (pow_eq_zero_of_le n.le_succ ha), sum_range_succ']
   simpa using TauCeti.pow_sum_smul_pow_succ_eq_zero ha (range n) fun i => ((i + 1).factorial : ℚ)⁻¹
 
-/-- For nilpotent `a`, the difference `exp a - 1` is `a` times a commuting unit.
+/-- For nilpotent {lean}`a`, the difference {lean}`exp a - 1` is {lean}`a` times a commuting unit.
 Thus the exponential preserves not just vanishing powers but the kernels and images of powers
 when applied to endomorphisms. -/
 theorem exists_commute_mul_eq_exp_sub_one {a : A} (ha : IsNilpotent a) :
@@ -192,16 +203,16 @@ variable {A : Type*} [Ring A] [Module ℚ A]
 
 /-! ## The homomorphism from scalars to units -/
 
-/-- The unit `exp x` attached to a nilpotent element `x`, with inverse `exp (-x)`.
+/-- The unit {lean}`exp x` attached to a nilpotent element {lean}`x`, with inverse {lean}`exp (-x)`.
 
-For a Chevalley root vector this is the root subgroup element `x_α (1)`. -/
+For a Chevalley root vector this is the root subgroup element $`x_{\alpha} (1)`. -/
 noncomputable def nilpotentExpUnit {x : A} (hx : IsNilpotent x) : Aˣ where
   val := exp x
   inv := exp (-x)
   val_inv := exp_mul_exp_neg_self hx
   inv_val := exp_neg_mul_exp_self hx
 
-/-- Coercing `nilpotentExpUnit hx` to `A` yields `exp x`. -/
+/-- Coercing {lean}`nilpotentExpUnit hx` to {lean}`A` yields {lean}`exp x`. -/
 @[simp]
 theorem coe_nilpotentExpUnit {x : A} (hx : IsNilpotent x) :
     ((nilpotentExpUnit hx : Aˣ) : A) = exp x :=
@@ -209,17 +220,18 @@ theorem coe_nilpotentExpUnit {x : A} (hx : IsNilpotent x) :
   -- can stay sealed and this `@[simp]` lemma remain its public characterization.
   (rfl)
 
-/-- Coercing the inverse of `nilpotentExpUnit hx` to `A` yields `exp (-x)`. -/
+/-- Coercing the inverse of {lean}`nilpotentExpUnit hx` to {lean}`A` yields {lean}`exp (-x)`. -/
 @[simp]
 theorem coe_inv_nilpotentExpUnit {x : A} (hx : IsNilpotent x) :
     (((nilpotentExpUnit hx)⁻¹ : Aˣ) : A) = exp (-x) :=
   (rfl)
 
-/-- The homomorphism `t ↦ exp (t • x)` from the additive monoid of a commutative scalar semiring
-to the units, attached to a nilpotent element `x`. For scalars forming a ring this is the
-one-parameter group of units.
+/-- The homomorphism $`t \mapsto \exp (t \cdot x)` from the additive monoid of a commutative scalar
+semiring to the units, attached to a nilpotent element {lean}`x`. For scalars forming a ring this is
+the one-parameter group of units.
 
-The scalars can in particular be `ℤ`, giving the integral points of a root subgroup map. -/
+The scalars can in particular be $`\mathbb{Z}`, giving the integral points of a root subgroup map.
+-/
 noncomputable def expSMulHom (R : Type*) [CommSemiring R] [Algebra R A]
     {x : A} (hx : IsNilpotent x) : Multiplicative R →* Aˣ where
   toFun t := nilpotentExpUnit (hx.smul (Multiplicative.toAdd t))
@@ -286,8 +298,8 @@ variable {A : Type*} [Ring A] [Algebra ℚ A]
 
 /-- The exponential of a scalar multiple of a nilpotent element, expanded in divided powers.
 
-The scalars act additively and commute with multiplication in `A`. The divided powers themselves
-do not depend on the scalar: rescaling `x` only rescales the coefficients. -/
+The scalars act additively and commute with multiplication in {lean}`A`. The divided powers
+themselves do not depend on the scalar: rescaling {lean}`x` only rescales the coefficients. -/
 theorem exp_smul_eq_sum_smul_dividedPower {M : Type*} [Monoid M] [DistribMulAction M A]
     [IsScalarTower M A A] [SMulCommClass M A A]
     {x : A} {k : ℕ} (hk : x ^ k = 0) (r : M) :
@@ -298,12 +310,13 @@ theorem exp_smul_eq_sum_smul_dividedPower {M : Type*} [Monoid M] [DistribMulActi
     rw [smul_pow, Associative.dividedPower_def, smul_comm]
 
 /-- The exponential of an integer multiple of a nilpotent element has integer coefficients on the
-divided powers. This is the integrality that lets a root subgroup map be defined over `ℤ`. -/
+divided powers. This is the integrality that lets a root subgroup map be defined over $`\mathbb{Z}`.
+-/
 theorem exp_zsmul_eq_sum_zsmul_dividedPower {x : A} {k : ℕ} (hk : x ^ k = 0) (t : ℤ) :
     exp (t • x) = ∑ i ∈ range k, t ^ i • Associative.dividedPower i x :=
   exp_smul_eq_sum_smul_dividedPower hk t
 
-/-- The exponential of a nonzero integer multiple of a non-nilpotent element is `0` by
+/-- The exponential of a nonzero integer multiple of a non-nilpotent element is $`0` by
 convention. -/
 theorem exp_zsmul_eq_zero_of_not_isNilpotent {x : A} (hx : ¬ IsNilpotent x) {t : ℤ} (ht : t ≠ 0) :
     exp (t • x) = 0 := by
@@ -313,7 +326,7 @@ theorem exp_zsmul_eq_zero_of_not_isNilpotent {x : A} (hx : ¬ IsNilpotent x) {t 
 
 /-- An additive subgroup containing every divided power of an element contains every integral
 exponential of it. For a nilpotent element this is the integrality of root subgroup maps; for a
-non-nilpotent one the exponential is `0` by convention for `t ≠ 0` and `1` for `t = 0`. -/
+non-nilpotent one the exponential is $`0` by convention for $`t \ne 0` and $`1` for $`t = 0`. -/
 theorem exp_zsmul_mem {x : A} {S : Type*} [SetLike S A]
     [AddSubgroupClass S A] {T : S} (hT : ∀ i, Associative.dividedPower i x ∈ T) (t : ℤ) :
     exp (t • x) ∈ T := by
@@ -332,7 +345,7 @@ variable {V : Type*} [AddCommGroup V] [Module A V]
 
 /-- An additive subgroup of a module that is stable under the action of every divided power of an
 element is stable under the action of every integral exponential of it. For a non-nilpotent
-element the exponential is `0` by convention for `t ≠ 0` and `1` for `t = 0`.
+element the exponential is $`0` by convention for $`t \ne 0` and $`1` for $`t = 0`.
 
 For the divided powers of a Chevalley root vector this says that a root subgroup element preserves
 an admissible lattice. -/
@@ -362,7 +375,7 @@ nilpotent element.
 
 The inverse is the action of the inverse unit, equivalently the exponential with the negated
 integer parameter. The preservation hypothesis is deliberately stated only for the divided powers
-of `x`; `exp_zsmul_smul_mem` supplies preservation by every integral exponential. -/
+of {lean}`x`; {name}`exp_zsmul_smul_mem` supplies preservation by every integral exponential. -/
 private noncomputable def expZSMulAddEquiv {x : A} (hx : IsNilpotent x)
     {S : Type*} [SetLike S V] [AddSubgroupClass S V] (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M)
@@ -390,8 +403,8 @@ private theorem coe_expZSMulAddEquiv {x : A} (hx : IsNilpotent x)
     (expZSMulAddEquiv hx M hM t v : V) = (expSMulHom ℤ hx t : Aˣ) • (v : V) :=
   rfl
 
-/-- Integral exponentials act on a divided-power-stable additive subgroup by additive
-automorphisms. This is the restriction of `expSMulHom ℤ hx` from units of the ambient algebra to
+/-- Integral exponentials act on a divided-power-stable additive subgroup by additive automorphisms.
+This is the restriction of {lean}`expSMulHom ℤ hx` from units of the ambient algebra to
 automorphisms of the invariant subgroup. -/
 noncomputable def expZSMulAddAut {x : A} (hx : IsNilpotent x)
     {S : Type*} [SetLike S V] [AddSubgroupClass S V] (M : S)
@@ -410,7 +423,7 @@ noncomputable def expZSMulAddAut {x : A} (hx : IsNilpotent x)
     exact (coe_expZSMulAddEquiv hx M hM (t * u) v).trans (by
       simp [coe_expZSMulAddEquiv, mul_smul])
 
-/-- The action of `expZSMulAddAut` on the invariant subgroup is the ambient nilpotent
+/-- The action of {name}`expZSMulAddAut` on the invariant subgroup is the ambient nilpotent
 exponential. -/
 @[simp]
 theorem coe_expZSMulAddAut {x : A} (hx : IsNilpotent x)

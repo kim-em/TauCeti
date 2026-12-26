@@ -9,47 +9,52 @@ public import TauCeti.Algebra.Order.Antidiag.Finsupp.Equiv
 public import TauCeti.RingTheory.LocalRing.HilbertSamuel
 public import TauCeti.RingTheory.MvPowerSeries.FormalDivision
 public import TauCeti.Data.Finsupp.UpperSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert–Samuel functions of formal power series ideals
 
-For an ideal `I` of the formal power series ring `K[[X₁, …, Xₙ]]` over a field, the
-Hilbert–Samuel function of `K[[X]] ⧸ I` counts the exponents outside the diagram of initial
-exponents `D(I)`, taken with respect to the graded lexicographic order:
-`ℓ(K[[X]] ⧸ (I + 𝔪 ^ (ℓ + 1))) = #{α ∉ D(I) | |α| ≤ ℓ}`.
+For an ideal $`I` of the formal power series ring $`K[[X_1, \ldots, X_n]]` over a field, the
+Hilbert–Samuel function of $`K[[X]] / I` counts the exponents outside the diagram of initial
+exponents $`D(I)`, taken with respect to the graded lexicographic order:
+$`\ell(K[[X]] / (I + \mathfrak{m}^{\ell + 1})) = \#\{\alpha \notin D(I) \mid |\alpha| \le \ell\}`.
 
-The count comes from Hironaka's formal division. The quotient `K[[X]] ⧸ J` is isomorphic to the
-series supported outside `D(J)`, so it has dimension `#(D(J)ᶜ)` whenever this complement is finite
-(`MonomialOrder.finrank_quotient_eq_ncard_compl_initialDiagram`, for any monomial order). Since the
-graded lexicographic order compares total degrees first, adding the series of order at least `n`
-to `I` adds exactly the exponents of degree at least `n` to its diagram
-(`MonomialOrder.initialDiagram_degLex_sup_pow_span_range_X`). Finally, the residue field of
-`K[[X]]` is `K`, so length over `K[[X]]` agrees with dimension over `K`.
+The count comes from Hironaka's formal division. The quotient $`K[[X]] / J` is isomorphic to the
+series supported outside $`D(J)`, so it has dimension $`\#(D(J)^{c})` whenever this complement is
+finite ({name}`MonomialOrder.finrank_quotient_eq_ncard_compl_initialDiagram`, for any monomial
+order). Since the graded lexicographic order compares total degrees first, adding the series of
+order at least $`n` to $`I` adds exactly the exponents of degree at least $`n` to its diagram
+({name}`MonomialOrder.initialDiagram_degLex_sup_pow_span_range_X`). Finally, the residue field of
+$`K[[X]]` is $`K`, so length over $`K[[X]]` agrees with dimension over $`K`.
 
-For the zero ideal the count is the number `(ℓ + n).choose n` of monomials of degree at most `ℓ`
-in `n` variables.
+For the zero ideal the count is the number $`\binom{\ell + n}{n}` of monomials of degree at most
+$`\mathcal{l}` in $`n` variables.
 
-In finitely many variables, the Hilbert–Samuel functions realized by ideals of `K[[X]]` form a
-well-founded subset of `Lex (ℕ → ℕ∞)`, the lexicographic order comparing two functions at the
+In finitely many variables, the Hilbert–Samuel functions realized by ideals of $`K[[X]]` form a
+well-founded subset of {lean}`Lex (ℕ → ℕ∞)`, the lexicographic order comparing two functions at the
 least argument where they differ. Hence every lexicographically nonincreasing sequence of them is
 eventually constant, and in particular so is every pointwise nonincreasing sequence. Through the
 count above, these are the corresponding statements for the counting functions of upper sets of
-exponents (`TauCeti.isWF_range_toLex_ncard_sdiff`). The lexicographic order on all of `ℕ → ℕ∞` is
-not well-founded, so realizability by ideals in a fixed finite number of variables is essential.
-This stabilization is what makes the Hilbert–Samuel function usable as the first entry of an
-invariant that decreases under blowing up.
+exponents ({name}`TauCeti.isWF_range_toLex_ncard_sdiff`). The lexicographic order on all of
+{lean}`ℕ → ℕ∞` is not well-founded, so realizability by ideals in a fixed finite number of variables
+is essential. This stabilization is what makes the Hilbert–Samuel function usable as the first entry
+of an invariant that decreases under blowing up.
 
 ## Main results
 
-* `Ideal.localQuotientHilbertSamuel_eq_ncard_diff_initialDiagram`: the Hilbert–Samuel function of
-  `K[[X]] ⧸ I` at `ℓ` counts the exponents of degree at most `ℓ` outside `D(I)`.
-* `MvPowerSeries.localQuotientHilbertSamuel_bot_eq_choose`: the Hilbert–Samuel function of
-  `K[[X]]` is `ℓ ↦ (ℓ + n).choose n`.
-* `MvPowerSeries.isWF_range_toLex_localQuotientHilbertSamuel`: in finitely many variables, the
-  realized Hilbert–Samuel functions form a well-founded subset of the lexicographic order.
-* `MvPowerSeries.exists_forall_ge_localQuotientHilbertSamuel_eq_of_antitone`: a lexicographically
-  nonincreasing sequence of realized Hilbert–Samuel functions is eventually constant.
-* `MvPowerSeries.exists_forall_ge_localQuotientHilbertSamuel_eq_of_forall_le`: a pointwise
+* {forward}`Ideal.localQuotientHilbertSamuel_eq_ncard_diff_initialDiagram`: the Hilbert–Samuel
+  function of $`K[[X]] / I` at $`\mathcal{l}` counts the exponents of degree at most $`\mathcal{l}`
+  outside $`D(I)`.
+* {forward}`MvPowerSeries.localQuotientHilbertSamuel_bot_eq_choose`: the Hilbert–Samuel function of
+  $`K[[X]]` is $`\ell \mapsto \binom{\ell + n}{n}`.
+* {forward}`MvPowerSeries.isWF_range_toLex_localQuotientHilbertSamuel`: in finitely many variables,
+  the realized Hilbert–Samuel functions form a well-founded subset of the lexicographic order.
+* {forward}`MvPowerSeries.exists_forall_ge_localQuotientHilbertSamuel_eq_of_antitone`: a
+  lexicographically nonincreasing sequence of realized Hilbert–Samuel functions is eventually
+  constant.
+* {forward}`MvPowerSeries.exists_forall_ge_localQuotientHilbertSamuel_eq_of_forall_le`: a pointwise
   nonincreasing sequence of realized Hilbert–Samuel functions is eventually constant.
 
 ## References
@@ -57,9 +62,9 @@ invariant that decreases under blowing up.
 * Edward Bierstone and Pierre D. Milman, *Canonical desingularization in characteristic zero by
   blowing up the maximum strata of a local invariant*, Invent. Math. 128 (1997), 207–302,
   Corollary 3.20, p. 239.
-* Edward Bierstone and Pierre D. Milman, *Uniformization of analytic spaces*, J. Amer. Math. Soc.
+* Edward Bierstone and Pierre D. Milman, _Uniformization of analytic spaces_, J. Amer. Math. Soc.
   2 (1989), 801–836, Theorem 5.2.1.
-* Edward Bierstone, Pierre D. Milman and Michael Temkin, *𝒬-universal desingularization*, Asian
+* Edward Bierstone, Pierre D. Milman and Michael Temkin, _𝒬-universal desingularization_, Asian
   J. Math. 15 (2011), 229–249, §6.1.
 -/
 
@@ -71,10 +76,10 @@ namespace Ideal
 
 open MonomialOrder
 
-/-- **The Hilbert–Samuel function counts exponents outside the initial diagram.** For an ideal
-`I` of the power series ring over a field, the Hilbert–Samuel function of the quotient by `I` at
-`ℓ` is the number of exponents of degree at most `ℓ` outside the graded lexicographic diagram of
-initial exponents of `I`. -/
+/-- *The Hilbert–Samuel function counts exponents outside the initial diagram.* For an ideal
+{lean}`I` of the power series ring over a field, the Hilbert–Samuel function of the quotient by
+{lean}`I` at {lean}`ℓ` is the number of exponents of degree at most {lean}`ℓ` outside the graded
+lexicographic diagram of initial exponents of {lean}`I`. -/
 theorem localQuotientHilbertSamuel_eq_ncard_diff_initialDiagram {σ K : Type*} [Field K]
     [Finite σ] [LinearOrder σ] [WellFoundedGT σ] (I : Ideal (MvPowerSeries σ K)) (ℓ : ℕ) :
     I.localQuotientHilbertSamuel ℓ =
@@ -98,8 +103,8 @@ end Ideal
 
 namespace MvPowerSeries
 
-/-- The Hilbert–Samuel function of the power series ring in `n` variables over a field is
-`ℓ ↦ (ℓ + n).choose n`, the number of monomials of degree at most `ℓ`. -/
+/-- The Hilbert–Samuel function of the power series ring in $`n` variables over a field is
+$`\ell \mapsto \binom{\ell + n}{n}`, the number of monomials of degree at most {lean}`ℓ`. -/
 @[simp]
 theorem localQuotientHilbertSamuel_bot_eq_choose {σ K : Type*} [Fintype σ] [Field K] (ℓ : ℕ) :
     (⊥ : Ideal (MvPowerSeries σ K)).localQuotientHilbertSamuel ℓ =
@@ -134,9 +139,9 @@ example {K : Type*} [Field K] {ℓ : ℕ} (hℓ : 1 ≤ ℓ) :
     omega
   rw [h, Set.ncard_pair (by simp [eq_comm]), Nat.cast_ofNat]
 
-/-- The Hilbert–Samuel function of `K[[X]] ⧸ I` is the coercion to `ℕ∞` of the counting function
-of an upper set of exponents, namely of the graded lexicographic diagram of initial exponents of
-`I`. -/
+/-- The Hilbert–Samuel function of $`K[[X]] / I` is the coercion to {lean}`ℕ∞` of the counting
+function of an upper set of exponents, namely of the graded lexicographic diagram of initial
+exponents of {lean}`I`. -/
 private theorem exists_localQuotientHilbertSamuel_eq_ncard_sdiff {σ K : Type*} [Finite σ]
     [Field K] (I : Ideal (MvPowerSeries σ K)) :
     ∃ D : UpperSet (σ →₀ ℕ), I.localQuotientHilbertSamuel =
@@ -147,9 +152,10 @@ private theorem exists_localQuotientHilbertSamuel_eq_ncard_sdiff {σ K : Type*} 
   exact ⟨⟨_, MonomialOrder.degLex.isUpperSet_initialDiagram I⟩,
     funext (Ideal.localQuotientHilbertSamuel_eq_ncard_diff_initialDiagram I)⟩
 
-/-- **Lexicographic well-foundedness of Hilbert–Samuel functions.** In finitely many variables
-over a field, the Hilbert–Samuel functions `ℓ ↦ ℓ(K[[X]] ⧸ (I + 𝔪 ^ (ℓ + 1)))` of the ideals `I`
-of `K[[X]]` form a well-founded subset of `Lex (ℕ → ℕ∞)`. -/
+/-- *Lexicographic well-foundedness of Hilbert–Samuel functions.* In finitely many variables over a
+field, the Hilbert–Samuel functions
+$`\mathcal{l} \mapsto \mathcal{l}(K[[X]] / (I + \mathfrak{m}^{\mathcal{l} + 1}))` of the ideals $`I`
+of $`K[[X]]` form a well-founded subset of {lean}`Lex (ℕ → ℕ∞)`. -/
 theorem isWF_range_toLex_localQuotientHilbertSamuel (σ K : Type*) [Finite σ] [Field K] :
     (Set.range fun I : Ideal (MvPowerSeries σ K) ↦ toLex I.localQuotientHilbertSamuel).IsWF := by
   -- Coercing the values from `ℕ` to `ℕ∞` is strictly monotone for the lexicographic orders.
@@ -163,9 +169,9 @@ theorem isWF_range_toLex_localQuotientHilbertSamuel (σ K : Type*) [Finite σ] [
   obtain ⟨D, hD⟩ := exists_localQuotientHilbertSamuel_eq_ncard_sdiff I
   exact ⟨_, ⟨D, rfl⟩, by simp only [hD, g, ofLex_toLex]⟩
 
-/-- **Lexicographic stabilization of Hilbert–Samuel functions.** In finitely many variables over a
-field, a sequence of ideals `I j` of `K[[X]]` whose Hilbert–Samuel functions are lexicographically
-nonincreasing has eventually constant Hilbert–Samuel function. -/
+/-- *Lexicographic stabilization of Hilbert–Samuel functions.* In finitely many variables over a
+field, a sequence of ideals $`I(j)` of $`K[[X]]` whose Hilbert–Samuel functions are
+lexicographically nonincreasing has eventually constant Hilbert–Samuel function. -/
 theorem exists_forall_ge_localQuotientHilbertSamuel_eq_of_antitone {σ K : Type*} [Finite σ]
     [Field K] {I : ℕ → Ideal (MvPowerSeries σ K)}
     (h : Antitone fun j ↦ toLex (I j).localQuotientHilbertSamuel) :
@@ -177,8 +183,8 @@ theorem exists_forall_ge_localQuotientHilbertSamuel_eq_of_antitone {σ K : Type*
   refine ⟨j₀, fun j hj ↦ ?_⟩
   exact toLex_inj.1 ((h hj).eq_of_not_lt (hj₀ ▸ hwf.not_lt_min _ ⟨j, rfl⟩))
 
-/-- **Pointwise stabilization of Hilbert–Samuel functions.** In finitely many variables over a
-field, a sequence of ideals `I j` of `K[[X]]` whose Hilbert–Samuel functions are pointwise
+/-- *Pointwise stabilization of Hilbert–Samuel functions.* In finitely many variables over a
+field, a sequence of ideals $`I(j)` of $`K[[X]]` whose Hilbert–Samuel functions are pointwise
 nonincreasing has eventually constant Hilbert–Samuel function. -/
 theorem exists_forall_ge_localQuotientHilbertSamuel_eq_of_forall_le {σ K : Type*} [Finite σ]
     [Field K] {I : ℕ → Ideal (MvPowerSeries σ K)}

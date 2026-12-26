@@ -9,48 +9,53 @@ public import TauCeti.RingTheory.Ideal.AffineBlowup.Basic
 public import TauCeti.RingTheory.Node.Flat
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.RingTheory.Flat.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Blowing up the origin of the node `xy = π²a`
+# Blowing up the origin of the node $`xy = \pi^2a`
 
-Let `π` be a nonzerodivisor of a commutative ring `R`, let `a ∈ R`, and put
-`A = R[x, y] ⧸ (xy - π²a)`. This file computes the three affine charts of the blowup of
-`Spec A` along the ideal `I = (π, x, y)`:
+Let $`\pi` be a nonzerodivisor of a commutative ring $`R`, let $`a \in R`, and put
+$`A = R[x, y] / (xy - \pi^2a)`. This file computes the three affine charts of the blowup of
+$`\operatorname{Spec} A` along the ideal $`I = (\pi, x, y)`:
 
-* the `π`-chart `A[I/π] = A[x/π, y/π]` is again a node, `R[u, v] ⧸ (uv - a)`, with
-  `u = x/π` and `v = y/π`;
-* the `x`-chart `A[I/x] = A[π/x, y/x]` is `R[x, t] ⧸ (xt - π)`, with `t = π/x`, and symmetrically
-  for the `y`-chart. In this chart `y/x = at²`.
+* the $`\pi`-chart $`A[I/\pi] = A[x/\pi, y/\pi]` is again a node, $`R[u, v] / (uv - a)`, with
+  $`u = x/\pi` and $`v = y/\pi`;
+* the $`x`-chart $`A[I/x] = A[\pi/x, y/x]` is $`R[x, t] / (xt - \pi)`, with $`t = \pi/x`, and
+  symmetrically for the $`y`-chart. In this chart $`y/x = at^2`.
 
-Taking `a = πⁿ` recovers the local computation for resolving the nodes of a model of a curve
-over a discrete valuation ring. Blowing up the origin replaces the thickness `n + 2` by `n`
-on the only chart that can still be singular. The two other charts have thickness one, which
-over a discrete valuation ring are regular at their origin
-(`TauCeti.isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff_of_irreducible`).
+Taking $`a = \pi^n` recovers the local computation for resolving the nodes of a model of a curve
+over a discrete valuation ring. Blowing up the origin replaces the thickness $`n + 2` by $`n` on the
+only chart that can still be singular. The two other charts have thickness one, which over a
+discrete valuation ring are regular at their origin
+({name (scope := "TauCeti.RingTheory.RegularLocalRing.Node.Basic")}`TauCeti.isRegularLocalRing_localization_quotient_X_mul_X_sub_C_pow_iff_of_irreducible`).
 
 ## Main definitions
 
-* `TauCeti.NodeAlgebra.originIdeal π a`: the ideal `(π, x, y)` of `R[x, y] ⧸ (xy - a)`.
+* {name}`TauCeti.NodeAlgebra.originIdeal` applied to π and a: the ideal $`(\pi, x, y)` of
+  $`R[x, y] / (xy - a)`.
 
 ## Main results
 
-* `TauCeti.NodeAlgebra.affineBlowupBaseEquiv`: the `π`-chart of the blowup of `xy = π²a` at
-  the origin is `xy = a`.
-* `TauCeti.NodeAlgebra.affineBlowupCoordEquiv`: each coordinate chart of the blowup of `xy = π²a`
-  at the origin is `xy = π`.
+* {forward}`TauCeti.NodeAlgebra.affineBlowupBaseEquiv`: the $`\pi`-chart of the blowup of
+  $`xy = \pi^2a` at the origin is $`xy = a`.
+* {forward}`TauCeti.NodeAlgebra.affineBlowupCoordEquiv`: each coordinate chart of the blowup of
+  $`xy = \pi^2a` at the origin is $`xy = \pi`.
 
 ## Implementation notes
 
-Each chart is described by an explicit `R`-algebra map `φ` from a node algebra into a localization
-`S` of `A`, whose image is the affine blowup algebra. Injectivity of `φ` is proved by exhibiting a
-map `ψ` from `S` to a localization of the source of `φ` at a nonzerodivisor, such that `ψ ∘ φ` is
-the localization map: for the `π`-chart, `ψ` is induced by `x ↦ πu`, `y ↦ πv`, and for the
-`x`-chart by `x ↦ x`, `y ↦ πat`.
+Each chart is described by an explicit $`R`-algebra map $`\varphi` from a node algebra into a
+localization $`S` of $`A`, whose image is the affine blowup algebra. Injectivity of $`\varphi` is
+proved by exhibiting a map $`\psi` from $`S` to a localization of the source of $`\varphi` at a
+nonzerodivisor, such that $`\psi \circ \varphi` is the localization map: for the $`\pi`-chart,
+$`\psi` is induced by $`x \mapsto \pi u`, $`y \mapsto \pi v`, and for the $`x`-chart by
+$`x \mapsto x`, $`y \mapsto \pi a t`.
 
 ## References
 
 * [The Stacks Project, Example 55.14.1](https://stacks.math.columbia.edu/tag/0CDC)
-* [The Stacks Project, Section *Blow up algebras*](https://stacks.math.columbia.edu/tag/052P)
+* [The Stacks Project, Section _Blow up algebras_](https://stacks.math.columbia.edu/tag/052P)
 -/
 
 public section
@@ -65,9 +70,9 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The ideal of the origin -/
 
-/-- The ideal `(π, x, y)` of `R[x, y] ⧸ (xy - a)`. It cuts out the origin of the fibre over
-`V(π)`; for `a = πⁿ⁺²` with `π` a uniformizer of a discrete valuation ring, it is the ideal of the
-singular point of the node. -/
+/-- The ideal $`(\pi, x, y)` of $`R[x, y] / (xy - a)`. It cuts out the origin of the fibre over
+$`V(\pi)`; for $`a = \pi^{n+2}` with {lean}`π` a uniformizer of a discrete valuation ring, it is the
+ideal of the singular point of the node. -/
 def originIdeal (π a : R) : Ideal (NodeAlgebra R a) :=
   span {algebraMap R _ π, coord a 0, coord a 1}
 
@@ -94,8 +99,8 @@ section Semiring
 variable [Semiring S] [Algebra R S] [Algebra (NodeAlgebra R c) S]
   [IsScalarTower R (NodeAlgebra R c) S]
 
-/-- The range of an `R`-algebra map `φ` out of a node lies in a subalgebra containing the images
-of both coordinates. -/
+/-- The range of an {lean}`R`-algebra map {lean}`φ` out of a node lies in a subalgebra containing
+the images of both coordinates. -/
 private theorem range_le_restrictScalars (φ : NodeAlgebra R b →ₐ[R] S)
     {E : Subalgebra (NodeAlgebra R c) S} (hφ : ∀ j, φ (coord b j) ∈ E) :
     φ.range ≤ E.restrictScalars R := by
@@ -103,8 +108,9 @@ private theorem range_le_restrictScalars (φ : NodeAlgebra R b →ₐ[R] S)
   rintro _ ⟨_, ⟨j, rfl⟩, rfl⟩
   exact hφ j
 
-/-- The subalgebra `A[T]` of an `A`-algebra `S` lies in the range of an `R`-algebra map `φ` out of
-a node, provided this range contains `T` and the images of both coordinates of the node `A`. -/
+/-- The subalgebra $`A[T]` of an $`A`-algebra {lean}`S` lies in the range of an {lean}`R`-algebra
+map {lean}`φ` out of a node, provided this range contains {lean}`T` and the images of both
+coordinates of the node $`A`. -/
 private theorem adjoin_le_range (φ : NodeAlgebra R b →ₐ[R] S) {T : Set S} (hT : T ⊆ φ.range)
     (hc : ∀ j, algebraMap (NodeAlgebra R c) S (coord c j) ∈ φ.range) :
     (Algebra.adjoin (NodeAlgebra R c) T).restrictScalars R ≤ φ.range := by
@@ -123,11 +129,13 @@ private theorem adjoin_le_range (φ : NodeAlgebra R b →ₐ[R] S) {T : Set S} (
 end Semiring
 
 variable [CommRing S] [Algebra R S] in
-/-- **An injectivity criterion.** Let `S` be a localization of an `R`-algebra `A` away from `s`,
-let `B = R[x, y] ⧸ (xy - b)` and let `φ : B → S`. Suppose that an `R`-algebra map `β : A → B`
-sends `s` to a nonzerodivisor and that, for each coordinate `xⱼ` of `B`, the element `s · φ(xⱼ)`
-of `S` is the image of some `wⱼ ∈ A` with `β(wⱼ) = β(s) xⱼ`. Then `φ` is injective: `β` induces
-`ψ : S → B_{β(s)}`, and `ψ ∘ φ` is the localization map of `B`, which is injective. -/
+/-- *An injectivity criterion.* Let {lean}`S` be a localization of an {lean}`R`-algebra {lean}`A`
+away from {lean}`s`, let $`B = R[x, y] / (xy - b)` and let $`\varphi : B \to S`. Suppose that an
+{lean}`R`-algebra map $`\beta : A \to B` sends {lean}`s` to a nonzerodivisor and that, for each
+coordinate $`x_j` of $`B`, the element $`s \cdot \varphi(x_j)` of {lean}`S` is the image of some
+$`w_j \in A` with $`\beta(w_j) = \beta(s) x_j`. Then {lean}`φ` is injective: {lean}`β` induces
+$`\psi : S \to B_{\beta(s)}`, and $`\psi \circ \varphi` is the localization map of $`B`, which is
+injective. -/
 private theorem injective_of_forall_coord {A : Type*} [CommRing A] [Algebra R A]
     [Algebra A S] [IsScalarTower R A S] {s : A} [IsLocalization.Away s S]
     (φ : NodeAlgebra R b →ₐ[R] S) (β : A →ₐ[R] NodeAlgebra R b)
@@ -157,7 +165,7 @@ private theorem injective_of_forall_coord {A : Type*} [CommRing A] [Algebra R A]
 
 end Range
 
-/-! ### The `π`-chart -/
+/-! ### The $`\pi`-chart -/
 
 section BaseChart
 
@@ -165,7 +173,7 @@ variable {π a : R} {S : Type*} [CommRing S] [Algebra R S]
   [Algebra (NodeAlgebra R (π ^ 2 * a)) S] [IsScalarTower R (NodeAlgebra R (π ^ 2 * a)) S]
   [IsLocalization.Away (algebraMap R (NodeAlgebra R (π ^ 2 * a)) π) S]
 
-/-- The fractions `x/π` and `y/π` satisfy `(x/π)(y/π) = a`. -/
+/-- The fractions $`x/\pi` and $`y/\pi` satisfy $`(x/\pi)(y/\pi) = a`. -/
 private theorem divBy_mul_divBy_base :
     divBy (coord (π ^ 2 * a) 0) (algebraMap R _ π) *
         divBy (coord (π ^ 2 * a) 1) (algebraMap R _ π) = algebraMap R S a := by
@@ -183,7 +191,7 @@ private theorem divBy_mul_divBy_base :
         rw [map_mul, map_pow]
 
 variable (π a S) in
-/-- The map `R[u, v] ⧸ (uv - a) → S` sending `u ↦ x/π` and `v ↦ y/π`. -/
+/-- The map $`R[u, v] / (uv - a) \to S` sending $`u \mapsto x/\pi` and $`v \mapsto y/\pi`. -/
 private def baseChartHom : NodeAlgebra R a →ₐ[R] S :=
   lift a (divBy (coord (π ^ 2 * a) 0) (algebraMap R _ π))
     (divBy (coord (π ^ 2 * a) 1) (algebraMap R _ π)) divBy_mul_divBy_base
@@ -194,7 +202,8 @@ private theorem baseChartHom_coord (i : Fin 2) :
   rw [baseChartHom, lift_coord]
   fin_cases i <;> simp
 
-/-- The map `R[x, y] ⧸ (xy - π²a) → R[u, v] ⧸ (uv - a)` sending `x ↦ πu` and `y ↦ πv`. -/
+/-- The map $`R[x, y] / (xy - \pi^2a) \to R[u, v] / (uv - a)` sending $`x \mapsto \pi u` and
+$`y \mapsto \pi v`. -/
 private def baseChartInv (π a : R) :
     NodeAlgebra R (π ^ 2 * a) →ₐ[R] NodeAlgebra R a :=
   lift (π ^ 2 * a) (algebraMap R _ π * coord a 0) (algebraMap R _ π * coord a 1) (by
@@ -202,7 +211,7 @@ private def baseChartInv (π a : R) :
     congr 1
     ring)
 
-/-- For `π` a nonzerodivisor, `R[u, v] ⧸ (uv - a) → S` is injective. -/
+/-- For {lean}`π` a nonzerodivisor, $`R[u, v] / (uv - a) \to S` is injective. -/
 private theorem baseChartHom_injective (hπ : π ∈ nonZeroDivisors R) :
     Function.Injective (baseChartHom π a S) := by
   refine injective_of_forall_coord (s := algebraMap R _ π) _ (baseChartInv π a) ?_
@@ -232,9 +241,9 @@ private theorem range_baseChartHom :
         (NodeAlgebra R (π ^ 2 * a)) S, algebraMap_mul_divBy]
 
 variable (a S) in
-/-- **The `π`-chart of the blowup of a node.** For a nonzerodivisor `π` of `R`, let
-`A = R[x, y] ⧸ (xy - π²a)` and `I = (π, x, y)`. The affine blowup algebra `A[I/π]` is the node
-`R[u, v] ⧸ (uv - a)`, with `u = x/π` and `v = y/π`. -/
+/-- *The {lean}`π`-chart of the blowup of a node.* For a nonzerodivisor {lean}`π` of {lean}`R`, let
+$`A = R[x, y] / (xy - \pi^2a)` and $`I = (\pi, x, y)`. The affine blowup algebra $`A[I/\pi]` is the
+node $`R[u, v] / (uv - a)`, with $`u = x/\pi` and $`v = y/\pi`. -/
 def affineBlowupBaseEquiv (hπ : π ∈ nonZeroDivisors R) :
     NodeAlgebra R a ≃ₐ[R]
       (originIdeal π (π ^ 2 * a)).affineBlowup
@@ -242,7 +251,8 @@ def affineBlowupBaseEquiv (hπ : π ∈ nonZeroDivisors R) :
   (AlgEquiv.ofInjective _ (baseChartHom_injective hπ)).trans
     (Subalgebra.equivOfEq _ _ range_baseChartHom)
 
-/-- The isomorphism `R[u, v] ⧸ (uv - a) ≃ A[I/π]` sends `u` to `x/π` and `v` to `y/π`. -/
+/-- The isomorphism $`R[u, v] / (uv - a) \simeq A[I/\pi]` sends $`u` to $`x/\pi` and $`v` to
+$`y/\pi`. -/
 @[simp]
 theorem coe_affineBlowupBaseEquiv_coord (hπ : π ∈ nonZeroDivisors R) (i : Fin 2) :
     (affineBlowupBaseEquiv a S hπ (coord a i) : S) =
@@ -253,7 +263,8 @@ end BaseChart
 
 /-! ### The coordinate charts -/
 
-/-- The map `R[x, y] ⧸ (xy - π²a) → R[x, t] ⧸ (xt - π)` sending `xᵢ ↦ x` and `x_{1-i} ↦ πat`. -/
+/-- The map $`R[x, y] / (xy - \pi^2a) \to R[x, t] / (xt - \pi)` sending $`x_i \mapsto x` and
+$`x_{1-i} \mapsto \pi a t`. -/
 private def coordChartInv (π a : R) (i : Fin 2) :
     NodeAlgebra R (π ^ 2 * a) →ₐ[R] NodeAlgebra R π :=
   lift (π ^ 2 * a) (![coord π 0, algebraMap R _ (π * a) * coord π 1] i)
@@ -278,14 +289,14 @@ variable {π a : R} {i : Fin 2} {S : Type*} [CommRing S] [Algebra R S]
   [Algebra (NodeAlgebra R (π ^ 2 * a)) S] [IsScalarTower R (NodeAlgebra R (π ^ 2 * a)) S]
   [IsLocalization.Away (coord (π ^ 2 * a) i) S]
 
-/-- The coordinate `xᵢ` and the fraction `π/xᵢ` satisfy `xᵢ · (π/xᵢ) = π`. -/
+/-- The coordinate $`x_i` and the fraction $`\pi/x_i` satisfy $`x_i \cdot (\pi/x_i) = \pi`. -/
 private theorem algebraMap_mul_divBy_coord :
     algebraMap (NodeAlgebra R (π ^ 2 * a)) S (coord _ i) *
         divBy (algebraMap R _ π) (coord (π ^ 2 * a) i) = algebraMap R S π := by
   rw [algebraMap_mul_divBy, ← IsScalarTower.algebraMap_apply]
 
 variable (π a i S) in
-/-- The map `R[x, t] ⧸ (xt - π) → S` sending `x ↦ xᵢ` and `t ↦ π/xᵢ`. -/
+/-- The map $`R[x, t] / (xt - \pi) \to S` sending $`x \mapsto x_i` and $`t \mapsto \pi/x_i`. -/
 private def coordChartHom : NodeAlgebra R π →ₐ[R] S :=
   lift π (algebraMap (NodeAlgebra R (π ^ 2 * a)) S (coord _ i))
     (divBy (algebraMap R _ π) (coord (π ^ 2 * a) i)) algebraMap_mul_divBy_coord
@@ -298,7 +309,7 @@ private theorem coordChartHom_coord_one :
     coordChartHom π a i S (coord π 1) = divBy (algebraMap R _ π) (coord (π ^ 2 * a) i) :=
   lift_coord_one _ _ _ _
 
-/-- The other coordinate is `x_{1-i}/xᵢ = a(π/xᵢ)²` in the chart where `xᵢ` is inverted. -/
+/-- The other coordinate is $`x_{1-i}/x_i = a(\pi/x_i)^2` in the chart where $`x_i` is inverted. -/
 private theorem divBy_coord_one_sub :
     divBy (coord (π ^ 2 * a) (1 - i)) (coord (π ^ 2 * a) i) =
       algebraMap R S a * divBy (algebraMap R _ π) (coord (π ^ 2 * a) i) ^ 2 := by
@@ -316,7 +327,7 @@ private theorem divBy_coord_one_sub :
         congr 1
         ring
 
-/-- For `π` a nonzerodivisor, `R[x, t] ⧸ (xt - π) → S` is injective. -/
+/-- For {lean}`π` a nonzerodivisor, $`R[x, t] / (xt - \pi) \to S` is injective. -/
 private theorem coordChartHom_injective (hπ : π ∈ nonZeroDivisors R) :
     Function.Injective (coordChartHom π a i S) := by
   refine injective_of_forall_coord (s := coord _ i) _ (coordChartInv π a i) ?_
@@ -364,10 +375,10 @@ private theorem range_coordChartHom :
         exact mul_mem (AlgHom.mem_range_self _ _) hother
 
 variable (a i S) in
-/-- **The coordinate charts of the blowup of a node.** For a nonzerodivisor `π` of `R`, let
-`A = R[x₀, x₁] ⧸ (x₀x₁ - π²a)` and `I = (π, x₀, x₁)`. For either coordinate `xᵢ`, the affine
-blowup algebra `A[I/xᵢ]` is the node `R[x, t] ⧸ (xt - π)`, with `x = xᵢ` and `t = π/xᵢ`; the other
-coordinate becomes `x_{1-i}/xᵢ = at²`. -/
+/-- *The coordinate charts of the blowup of a node.* For a nonzerodivisor {lean}`π` of {lean}`R`,
+let $`A = R[x_0, x_1] / (x_0x_1 - \pi^2a)` and $`I = (\pi, x_0, x_1)`. For either coordinate $`x_i`,
+the affine blowup algebra $`A[I/x_i]` is the node $`R[x, t] / (xt - \pi)`, with $`x = x_i` and
+$`t = \pi/x_i`; the other coordinate becomes $`x_{1-i}/x_i = at^2`. -/
 def affineBlowupCoordEquiv (hπ : π ∈ nonZeroDivisors R) :
     NodeAlgebra R π ≃ₐ[R]
       (originIdeal π (π ^ 2 * a)).affineBlowup
@@ -375,14 +386,14 @@ def affineBlowupCoordEquiv (hπ : π ∈ nonZeroDivisors R) :
   (AlgEquiv.ofInjective _ (coordChartHom_injective hπ)).trans
     (Subalgebra.equivOfEq _ _ range_coordChartHom)
 
-/-- The isomorphism `R[x, t] ⧸ (xt - π) ≃ A[I/xᵢ]` sends `x` to `xᵢ`. -/
+/-- The isomorphism $`R[x, t] / (xt - \pi) \simeq A[I/x_i]` sends $`x` to $`x_i`. -/
 @[simp]
 theorem coe_affineBlowupCoordEquiv_coord_zero (hπ : π ∈ nonZeroDivisors R) :
     (affineBlowupCoordEquiv a i S hπ (coord π 0) : S) =
       algebraMap (NodeAlgebra R (π ^ 2 * a)) S (coord _ i) :=
   coordChartHom_coord_zero
 
-/-- The isomorphism `R[x, t] ⧸ (xt - π) ≃ A[I/xᵢ]` sends `t` to `π/xᵢ`. -/
+/-- The isomorphism $`R[x, t] / (xt - \pi) \simeq A[I/x_i]` sends $`t` to $`\pi/x_i`. -/
 @[simp]
 theorem coe_affineBlowupCoordEquiv_coord_one (hπ : π ∈ nonZeroDivisors R) :
     (affineBlowupCoordEquiv a i S hπ (coord π 1) : S) =

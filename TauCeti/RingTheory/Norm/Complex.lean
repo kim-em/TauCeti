@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.Complex
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Analysis.Complex.Norm
 
+set_option doc.verso true
+
 /-!
 # The norm group of the complex extension of the reals
 

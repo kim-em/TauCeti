@@ -12,58 +12,64 @@ public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 public import TauCeti.Data.Finsupp.ENNReal
 public import TauCeti.Data.Finsupp.Weight
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted indices of multivariate polynomials
 
-The index at a point with natural weights `r` is the infimum of `∑ j, d j / r j` over
+The index at a point with natural weights $`r` is the infimum of $`\sum_j d_j / r_j` over
 nonzero Hasse jets. Thus an index lower bound specifies exactly which jets must vanish.
 For a nonzero polynomial over a commutative semiring the infimum is attained, and positive
 weights make it finite. Every finite index is rational, even when some weights vanish. The
 reciprocal weights distinguish this index from a weighted total degree.
 
-Division takes place in `ℝ≥0∞`: a positive exponent in a coordinate of weight zero has
-infinite cost. The constant jet has cost zero, even when some weights vanish.
+Division takes place in $`\mathbb{R}\ge0\infty`: a positive exponent in a coordinate of weight zero
+has infinite cost. The constant jet has cost zero, even when some weights vanish.
 
-The index behaves like an order of vanishing. Over a semiring without zero divisors it is
-additive on products, because it is the least weight of a monomial of the Taylor shift
-(`MvPolynomial.weightedIndex_eq_iInf_support`), and least weights of monomials add on products
-(`MvPolynomial.iInf_support_weight_mul`). A Hasse derivative `∂^d` lowers it by at most
-the weight of `d`, scaling all weights by `c` divides it by `c`, and renaming the variables
-injectively preserves it. A univariate polynomial placed in one coordinate has its root
-multiplicity divided by that coordinate's weight as index. These rules are the calculus of
-indices used for auxiliary polynomials in the proof of Roth's theorem.
+The index behaves like an order of vanishing. Over a semiring without zero divisors it is additive
+on products, because it is the least weight of a monomial of the Taylor shift
+({forward}`MvPolynomial.weightedIndex_eq_iInf_support`), and least weights of monomials add on
+products ({name}`MvPolynomial.iInf_support_weight_mul`). A Hasse derivative $`\partial^d` lowers it
+by at most the weight of $`d`, scaling all weights by $`c` divides it by $`c`, and renaming the
+variables injectively preserves it. A univariate polynomial placed in one coordinate has its root
+multiplicity divided by that coordinate's weight as index. These rules are the calculus of indices
+used for auxiliary polynomials in the proof of Roth's theorem.
 
 ## Main results
 
-* `MvPolynomial.ofReal_le_weightedIndex_of_eval_hasseDeriv_eq_zero`: for a polynomial with
-  partial degrees at most `r`, the index is at least a real threshold `t` once the jets `∂^d P`
-  with `d ≤ r` and `∑ j, d j / r j < t` vanish.
-* `MvPolynomial.le_sum_div_of_le_weightedIndex`: a nonzero jet `∂^d P` at a point where the
-  index is at least `t` has `d ≤ r` and real weight `t ≤ ∑ j, d j / r j`.
-* `MvPolynomial.weightedIndex_mul`: `Ind(P Q) = Ind(P) + Ind(Q)` without zero divisors.
-* `MvPolynomial.le_weightedIndex_det`: the index of a determinant is at least the sum over the
-  columns of lower bounds for the indices of their entries.
-* `MvPolynomial.weightedIndex_le_weightedIndex_hasseDeriv_add`:
-  `Ind(P) ≤ Ind(∂^d P) + ∑ j, d j / r j`.
-* `MvPolynomial.weightedIndex_smul_weight`: the index for the weights `c • r` is the index
-  for `r` divided by `c`.
-* `MvPolynomial.weightedIndex_rename`: renaming along an injective map preserves the index.
-* `MvPolynomial.weightedIndex_toMvPolynomial`: a univariate polynomial placed in the
-  coordinate `i` has index `rootMultiplicity / r i`.
-* `MvPolynomial.exists_hasseDeriv_eval_ne_zero`: if a polynomial `P` has finite index at `b`,
-  some Hasse derivative `Q = ∂^d P` satisfies `Q(b) ≠ 0` and
-  `Ind_a(P) - Ind_b(P) ≤ Ind_a(Q)` at every other point `a`, and has the same partial degree
-  bounds and coefficients at most `2 ^ ∑ᵢ rᵢ` times as large.
+* {forward}`MvPolynomial.ofReal_le_weightedIndex_of_eval_hasseDeriv_eq_zero`: for a polynomial with
+  partial degrees at most $`r`, the index is at least a real threshold $`t` once the jets
+  $`\partial^d P` with $`d \le r` and $`\sum_j d_j / r_j < t` vanish.
+* {forward}`MvPolynomial.le_sum_div_of_le_weightedIndex`: a nonzero jet $`\partial^d P` at a point
+  where the index is at least $`t` has $`d \le r` and real weight $`t \le \sum_j d_j / r_j`.
+* {forward}`MvPolynomial.weightedIndex_mul`:
+  $`\operatorname{Ind}(P Q) = \operatorname{Ind}(P) + \operatorname{Ind}(Q)` without zero divisors.
+* {forward}`MvPolynomial.le_weightedIndex_det`: the index of a determinant is at least the sum over
+  the columns of lower bounds for the indices of their entries.
+* {forward}`MvPolynomial.weightedIndex_le_weightedIndex_hasseDeriv_add`:
+  $`\operatorname{Ind}(P) \le \operatorname{Ind}(\partial^d P) + \sum_j d_j / r_j`.
+* {forward}`MvPolynomial.weightedIndex_smul_weight`: the index for the weights $`c \cdot r` is the
+  index for $`r` divided by $`c`.
+* {forward}`MvPolynomial.weightedIndex_rename`: renaming along an injective map preserves the index.
+* {forward}`MvPolynomial.weightedIndex_toMvPolynomial`: a univariate polynomial placed in the
+  coordinate $`i` has index $`\operatorname{rootMultiplicity} / r(i)`.
+* {forward}`MvPolynomial.exists_hasseDeriv_eval_ne_zero`: if a polynomial $`P` has finite index at
+  $`b`, some Hasse derivative $`Q = \partial^d P` satisfies $`Q(b) \ne 0` and
+  $`\operatorname{Ind}_a(P) - \operatorname{Ind}_b(P) \le \operatorname{Ind}_a(Q)` at every other
+  point $`a`, and has the same partial degree bounds and coefficients at most $`2^{\sum_i r_i}`
+  times as large.
 
 ## References
 
-* L. Pottmeyer, [*Diophantine Approximation*](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
+* L. Pottmeyer, [_Diophantine Approximation_](https://esaga.uni-due.de/f/lukas.pottmeyer/DioApp.pdf)
   (2022), §2.6, Definition 2.6.2, Example 2.6.3 and Exercise 2.19; §3.4, Lemma 3.4.3 and
   §§3.4.6–3.4.7; §3.5, Lemma 3.5.7.
-* The determinant bound `MvPolynomial.le_weightedIndex_det` follows `MvPolynomial.le_index_det` in
-  `DiophantineApproximation/RothDeterminant.lean` of Ralf Stephan's `rwst/Subspace-Theorems`,
-  snapshot `c26d909dc48cf7fe` (Apache 2.0).
+* The determinant bound {forward}`MvPolynomial.le_weightedIndex_det` follows the source's lemma on
+  the index of a determinant in the file DiophantineApproximation/RothDeterminant.lean of Ralf
+  Stephan's [rwst/Subspace-Theorems](https://github.com/rwst/Subspace-Theorems), snapshot
+  c26d909dc48cf7fe (Apache 2.0).
 -/
 
 public section
@@ -79,7 +85,7 @@ section Semiring
 variable [CommSemiring R]
 
 /-- The weighted index is the least reciprocal-weighted order of a nonzero Hasse jet;
-the infimum of the empty set is `⊤`. -/
+the infimum of the empty set is {lean}`(⊤ : ℝ≥0∞)`. -/
 noncomputable def weightedIndex (r : σ → ℕ) (a : σ → R) (P : MvPolynomial σ R) : ℝ≥0∞ :=
   ⨅ (d : σ →₀ ℕ) (_ : eval a (hasseDeriv d P) ≠ 0),
     d.weight (fun j ↦ (r j : ℝ≥0∞)⁻¹)
@@ -97,8 +103,9 @@ theorem weightedIndex_le {r : σ → ℕ} {a : σ → R} {P : MvPolynomial σ R}
     weightedIndex r a P ≤ d.weight (fun j ↦ (r j : ℝ≥0∞)⁻¹) :=
   iInf_le_of_le d (iInf_le_of_le hd le_rfl)
 
-/-- A nonzero jet of a polynomial with partial degrees `degreeOf i P ≤ r i` and index at least
-`t` satisfies `d ≤ r` and has weight `t ≤ ∑ᵢ dᵢ / rᵢ`, computed in `ℝ`. -/
+/-- A nonzero jet of a polynomial with partial degrees $`\operatorname{degreeOf}(i, P) \le r(i)` and
+index at least {lean}`t` satisfies $`d \le r` and has weight $`t \le \sum_i d_i / r_i`, computed in
+$`\mathbb{R}`. -/
 theorem le_sum_div_of_le_weightedIndex [Fintype σ] {P : MvPolynomial σ R} {r : σ → ℕ}
     (hdeg : ∀ i, P.degreeOf i ≤ r i) {a : σ → R} {t : ℝ}
     (ht : ENNReal.ofReal t ≤ weightedIndex r a P) {d : σ →₀ ℕ}
@@ -113,7 +120,7 @@ theorem le_sum_div_of_le_weightedIndex [Fintype σ] {P : MvPolynomial σ R} {r :
     (ht.trans ((weightedIndex_le hd).trans_eq (Finsupp.weight_inv_natCast_eq_ofReal_sum_div hdr)))
 
 /-- An index lower bound is equivalent to the vanishing of all jets of strictly smaller
-weight. The strict inequality also covers the threshold `⊤`. -/
+weight. The strict inequality also covers the threshold {lean}`(⊤ : ℝ≥0∞)`. -/
 theorem le_weightedIndex_iff (r : σ → ℕ) (a : σ → R) (P : MvPolynomial σ R)
     (t : ℝ≥0∞) :
     t ≤ weightedIndex r a P ↔ ∀ d : σ →₀ ℕ,
@@ -128,9 +135,9 @@ theorem le_weightedIndex_iff (r : σ → ℕ) (a : σ → R) (P : MvPolynomial �
     refine le_iInf fun d ↦ le_iInf fun hd ↦ ?_
     exact le_of_not_gt fun ht ↦ hd (h d ht)
 
-/-- For a polynomial with partial degrees `degreeOf i P ≤ r i`, the index is at least a real
-threshold `t` as soon as the jets `∂^d P (a)` vanish for every `d ≤ r` of real weight
-`∑ᵢ dᵢ / rᵢ < t`. -/
+/-- For a polynomial with partial degrees $`\operatorname{degreeOf}(i, P) \le r(i)`, the index is at
+least a real threshold {lean}`t` as soon as the jets $`\partial^d P (a)` vanish for every $`d \le r`
+of real weight $`\sum_i d_i / r_i < t`. -/
 theorem ofReal_le_weightedIndex_of_eval_hasseDeriv_eq_zero [Fintype σ] {P : MvPolynomial σ R}
     {r : σ → ℕ} (hdeg : ∀ i, P.degreeOf i ≤ r i) {a : σ → R} {t : ℝ}
     (h : ∀ d : σ →₀ ℕ, (∀ i, d i ≤ r i) → ∑ i, (d i : ℝ) / r i < t →
@@ -326,8 +333,8 @@ theorem le_weightedIndex_prod {ι : Type*} (r : σ → ℕ) (a : σ → R) (P : 
     rw [Finset.prod_insert hi, Finset.sum_insert hi]
     exact (add_le_add le_rfl ih).trans (le_weightedIndex_mul r a _ _)
 
-/-- A Hasse derivative `∂^d` lowers the index by at most the weight of `d`:
-`Ind(P) ≤ Ind(∂^d P) + ∑ j, d j / r j`. -/
+/-- A Hasse derivative $`\partial^d` lowers the index by at most the weight of {lean}`d`:
+$`\operatorname{Ind}(P) \le \operatorname{Ind}(\partial^d P) + \sum_j d_j / r_j`. -/
 theorem weightedIndex_le_weightedIndex_hasseDeriv_add (r : σ → ℕ) (a : σ → R)
     (d : σ →₀ ℕ) (P : MvPolynomial σ R) :
     weightedIndex r a P ≤
@@ -340,8 +347,8 @@ theorem weightedIndex_le_weightedIndex_hasseDeriv_add (r : σ → ℕ) (a : σ �
   rw [tsub_le_iff_right, ← map_add]
   exact weightedIndex_le hne
 
-/-- Multiplying every weight by a natural number `c` divides the index by `c`.
-This also holds for `c = 0`, using division in `ℝ≥0∞`. -/
+/-- Multiplying every weight by a natural number {lean}`c` divides the index by {lean}`c`.
+This also holds for $`c = 0`, using division in $`\mathbb{R}\ge0\infty`. -/
 theorem weightedIndex_smul_weight (c : ℕ) (r : σ → ℕ) (a : σ → R)
     (P : MvPolynomial σ R) :
     weightedIndex (c • r) a P = weightedIndex r a P / c := by
@@ -410,8 +417,8 @@ theorem weightedIndex_mul (r : σ → ℕ) (a : σ → R) (P Q : MvPolynomial σ
   simp only [weightedIndex_eq_iInf_support, map_mul]
   exact iInf_support_weight_mul _ _ _
 
-/-- Over a nontrivial semiring without zero divisors, the index of `P ^ n` is `n` times the
-index of `P`. -/
+/-- Over a nontrivial semiring without zero divisors, the index of $`P^n` is {lean}`n` times the
+index of {lean}`P`. -/
 theorem weightedIndex_pow [Nontrivial R] (r : σ → ℕ) (a : σ → R) (P : MvPolynomial σ R)
     (n : ℕ) : weightedIndex r a (P ^ n) = n • weightedIndex r a P := by
   induction n with
@@ -452,8 +459,8 @@ theorem le_weightedIndex_det {n : Type*} [Fintype n] [DecidableEq n] (r : σ →
   have hτ := (Finset.sum_le_sum fun l _ ↦ h (τ l) l).trans (le_weightedIndex_prod r a _ Finset.univ)
   rcases Int.units_eq_one_or (Equiv.Perm.sign τ) with hs | hs <;> simpa [hs] using hτ
 
-/-- A nonzero univariate polynomial placed in the coordinate `i` has as index its root
-multiplicity at `a i` divided by the weight of `i`. This includes zero weights. -/
+/-- A nonzero univariate polynomial placed in the coordinate {lean}`i` has as index its root
+multiplicity at {lean}`a i` divided by the weight of {lean}`i`. This includes zero weights. -/
 theorem weightedIndex_toMvPolynomial (r : σ → ℕ) (a : σ → R) (i : σ) {p : Polynomial R}
     (hp : p ≠ 0) :
     weightedIndex r a (p.toMvPolynomial i) =
@@ -501,12 +508,13 @@ section AbsoluteValue
 variable {F K S : Type*} [Fintype σ] [CommSemiring R] [CommSemiring F] [CommSemiring K]
   [Semiring S] [PartialOrder S] [IsOrderedRing S]
 
-/-- **Choice of a nonvanishing Hasse derivative** (the proof of Pottmeyer, Lemma 3.5.7). Let `P`
-be a polynomial with partial degrees `degreeOf i P ≤ r i` and coefficients of absolute value at
-most `B`. If the index of the image of `P` under `g` at a point `b` is finite, then some Hasse
-derivative `Q = ∂^d P` does not vanish at `b` after applying `g`, loses at most the index at `b`
-from its index at every point `a` after applying `f`, still has partial degrees at most `r i`,
-and has coefficients of absolute value at most `2 ^ ∑ᵢ rᵢ * B`. -/
+/-- *Choice of a nonvanishing Hasse derivative* (the proof of Pottmeyer, Lemma 3.5.7). Let {lean}`P`
+be a polynomial with partial degrees $`\operatorname{degreeOf}(i, P) \le r(i)` and coefficients of
+absolute value at most {lean}`B`. If the index of the image of {lean}`P` under {lean}`g` at a point
+{lean}`b` is finite, then some Hasse derivative $`Q = \partial^d P` does not vanish at {lean}`b`
+after applying {lean}`g`, loses at most the index at {lean}`b` from its index at every point
+{lean}`a` after applying {lean}`f`, still has partial degrees at most $`r(i)`, and has coefficients
+of absolute value at most $`2^{\sum_i r_i} \cdot B`. -/
 theorem exists_hasseDeriv_eval_ne_zero {P : MvPolynomial σ R} {r : σ → ℕ}
     (hdeg : ∀ i, P.degreeOf i ≤ r i) (abv : AbsoluteValue R S) {B : S}
     (hB : ∀ μ, abv (P.coeff μ) ≤ B) (f : R →+* F) (a : σ → F) (g : R →+* K) {b : σ → K}

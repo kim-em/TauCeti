@@ -7,50 +7,57 @@ module
 
 public import TauCeti.RingTheory.NovikovModule.Basic
 public import TauCeti.Topology.Algebra.Torsor.DiscretePeriod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed combinations of fixed degree and discrete degree-zero periods
 
-Let the generators be a finite union `Σ k, P k` of torsors under an additive group `H`, with a
-potential `F` and a degree `d` shifted by translations through homomorphisms `N : H →+ ℝ` and
-`δ : H →+ D`:
+Let the generators be a finite union $`\Sigma k, P k` of torsors under an additive group $`H`, with
+a potential $`F` and a degree $`d` shifted by translations through homomorphisms $`N`, an additive
+group homomorphism from $`H` to $`\mathbb{R}` and $`\delta`, an additive group homomorphism from
+$`H` to $`D`:
 
-`F (h +ᵥ p) = N h + F p`,  `d (h +ᵥ p) = δ h + d p`.
+$`F(h +_v p) = N(h) + F(p)`,  $`d(h +_v p) = \delta(h) + d(p)`.
 
-Assume that `N` and `δ` are jointly injective, `Disjoint N.ker δ.ker`. When is a coefficient
-function supported in a single degree, with potential bounded above on its support, a completed
-combination (an element of `TauCeti.NovikovModule`)? The answer depends only on the subgroup
-`N (ker δ)` of `ℝ`, the *degree-zero periods*, and every subgroup of `ℝ` is either discrete or
-dense (`AddSubgroup.dense_or_isCyclic`, `AddSubgroup.isAddCyclic_iff_discreteTopology`).
+Assume that $`N` and $`\delta` are jointly injective, $`\ker N \cap \ker \delta = 0` (the kernels
+are disjoint). When is a coefficient function supported in a single degree, with potential bounded
+above on its support, a completed combination (an element of {name}`TauCeti.NovikovModule`)? The
+answer depends only on the subgroup $`N(\ker \delta)` of $`\mathbb{R}`, the _degree-zero periods_,
+and every subgroup of $`\mathbb{R}` is either discrete or dense
+({name}`AddSubgroup.dense_or_isCyclic`, {name}`AddSubgroup.isAddCyclic_iff_discreteTopology`).
 
 * If the degree-zero periods are discrete, only finitely many generators of a given degree have
-  potential in a bounded window (`TauCeti.AddTorsor.finite_setOf_sigma_eq_and_mem_Icc`, in
-  `TauCeti.Topology.Algebra.Torsor.DiscretePeriod`). Hence
-  every coefficient function of fixed degree with potential bounded above is a completed
-  combination (`TauCeti.NovikovModule.mem_of_forall_eq_and_le`). In particular a kernel obeying a
+  potential in a bounded window ({name}`TauCeti.AddTorsor.finite_setOf_sigma_eq_and_mem_Icc`, in
+  {module}`TauCeti.Topology.Algebra.Torsor.DiscretePeriod`). Hence every coefficient function of
+  fixed degree with potential bounded above is a completed combination
+  ({forward}`TauCeti.NovikovModule.mem_of_forall_eq_and_le`). In particular a kernel obeying a
   potential bound and a fixed degree shift has completed rows
-  (`TauCeti.NovikovModule.mem_of_le_add_of_eq_add`,
-  `TauCeti.NovikovModule.mem_of_le_add_add_of_eq_add_add`): these are the hypotheses `hmfin` of
-  `TauCeti.NovikovModule.kernelMap` and `hfin` of `TauCeti.NovikovModule.kernelProduct`.
-* If the degree-zero periods are dense, every generator `p` has infinitely many translates of the
-  same degree with potential in `(F p - 1, F p)`, and their indicator is a coefficient function of
-  fixed degree with potential bounded above that is not a completed combination
-  (`TauCeti.NovikovModule.exists_notMem_of_dense`).
+  ({forward}`TauCeti.NovikovModule.mem_of_le_add_of_eq_add`,
+  {forward}`TauCeti.NovikovModule.mem_of_le_add_add_of_eq_add_add`): these are the hypotheses hmfin
+  of {name (scope := "TauCeti.RingTheory.NovikovModule.KernelMap")}`TauCeti.NovikovModule.kernelMap`
+  and hfin of
+  {name (scope := "TauCeti.RingTheory.NovikovModule.Bilinear")}`TauCeti.NovikovModule.kernelProduct`.
+* If the degree-zero periods are dense, every generator $`p` has infinitely many translates of the
+  same degree with potential in $`(F(p) - 1, F(p))`, and their indicator is a coefficient function
+  of fixed degree with potential bounded above that is not a completed combination
+  ({forward}`TauCeti.NovikovModule.exists_notMem_of_dense`).
 
-`TauCeti.NovikovModule.forall_mem_iff_discreteTopology` combines the two. The case of an injective
-`δ`, where the degree-zero periods are trivial, is treated with finite supports in
-`TauCeti.RingTheory.NovikovModule.InjectiveGrading`.
+{forward}`TauCeti.NovikovModule.forall_mem_iff_discreteTopology` combines the two. The case of an
+injective $`\delta`, where the degree-zero periods are trivial, is treated with finite supports in
+{module -checked}`TauCeti.RingTheory.NovikovModule.InjectiveGrading`.
 
-In capped Hamiltonian Floer theory `H` is the period group, `F` is the action, `δ` is twice the
-first Chern number and `N` is the symplectic area. The energy bound and the fixed index of a
+In capped Hamiltonian Floer theory $`H` is the period group, $`F` is the action, $`\delta` is twice
+the first Chern number and $`N` is the symplectic area. The energy bound and the fixed index of a
 kernel alone guarantee completed rows, for every choice of counts, exactly when the areas of the
-Chern-zero spherical classes form a discrete subgroup of `ℝ`. When they are dense, some kernels
-obeying the energy bound and the index fail to have completed rows, so for a geometric kernel the
-finiteness of the counts below each energy level must come from compactness.
+Chern-zero spherical classes form a discrete subgroup of $`\mathbb{R}`. When they are dense, some
+kernels obeying the energy bound and the index fail to have completed rows, so for a geometric
+kernel the finiteness of the counts below each energy level must come from compactness.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
 -/
 
@@ -74,24 +81,26 @@ variable [Finite ι₀] (hF₀ : ∀ k (h : H) (p : P₀ k), F₀ ⟨k, h +ᵥ p
   (hdisc : DiscreteTopology (δ.ker.map N))
 include hF₀ hd₀ hNδ hdisc
 
-/-- With discrete degree-zero periods, a coefficient function supported in a single degree `e`,
-with potential at most `U` on its support, is a completed combination. -/
+/-- With discrete degree-zero periods, a coefficient function supported in a single degree
+{lean}`e`, with potential at most {lean}`U` on its support, is a completed combination. -/
 theorem mem_of_forall_eq_and_le {a : (Σ k, P₀ k) → R} {e : D} {U : ℝ}
     (ha : ∀ p, a p ≠ 0 → d₀ p = e ∧ F₀ p ≤ U) : a ∈ NovikovModule R F₀ :=
   mem_iff.2 fun C => (AddTorsor.finite_setOf_sigma_eq_and_mem_Icc hF₀ hd₀ hNδ hdisc e C U).subset
     fun p hp => ⟨(ha p hp.1).1, hp.2.le, (ha p hp.1).2⟩
 
-/-- With discrete degree-zero periods, a kernel with a potential bound `F₀ p₀ ≤ F₁ p₁ + C` and a
-fixed degree shift `ε` has completed rows. This is the hypothesis `hmfin` of
-`TauCeti.NovikovModule.kernelMap`. -/
+/-- With discrete degree-zero periods, a kernel with a potential bound $`F_0 p_0 \le F_1 p_1 + C`
+and a fixed degree shift {lean}`ε` has completed rows. This is the hypothesis hmfin of
+{name (scope := "TauCeti.RingTheory.NovikovModule.KernelMap")}`TauCeti.NovikovModule.kernelMap`. -/
 theorem mem_of_le_add_of_eq_add {S₁ : Type*} {F₁ : S₁ → ℝ} {d₁ : S₁ → D} {C : ℝ} {ε : D}
     {m : S₁ → (Σ k, P₀ k) → R} (hm : ∀ p₁ p₀, m p₁ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + C)
     (hmd : ∀ p₁ p₀, m p₁ p₀ ≠ 0 → d₀ p₀ = d₁ p₁ + ε) (p₁ : S₁) : m p₁ ∈ NovikovModule R F₀ :=
   mem_of_forall_eq_and_le hF₀ hd₀ hNδ hdisc fun p₀ h => ⟨hmd p₁ p₀ h, hm p₁ p₀ h⟩
 
 /-- With discrete degree-zero periods, a product kernel with a potential bound
-`F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C` and a fixed degree shift `ε` has completed rows. This is the
-hypothesis `hfin` of `TauCeti.NovikovModule.kernelProduct`. -/
+$`F_0 p_0 \le F_1 p_1 + F_2 p_2 + C` and a fixed degree shift {lean}`ε` has completed rows. This is
+the hypothesis hfin of
+{name (scope := "TauCeti.RingTheory.NovikovModule.Bilinear")}`TauCeti.NovikovModule.kernelProduct`.
+-/
 theorem mem_of_le_add_add_of_eq_add_add {S₁ S₂ : Type*} {F₁ : S₁ → ℝ} {F₂ : S₂ → ℝ}
     {d₁ : S₁ → D} {d₂ : S₂ → D} {C : ℝ} {ε : D} {n : S₁ → S₂ → (Σ k, P₀ k) → R}
     (hn : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C)
@@ -101,10 +110,10 @@ theorem mem_of_le_add_add_of_eq_add_add {S₁ S₂ : Type*} {F₁ : S₁ → ℝ
 
 end Discrete
 
-/-- With dense degree-zero periods, every generator `p` carries a coefficient function supported
-in the degree of `p`, with potential at most that of `p`, which is not a completed combination:
-the indicator of the infinitely many translates of `p` of the same degree with potential in
-`(F₀ p - 1, F₀ p)`. -/
+/-- With dense degree-zero periods, every generator {lean}`p` carries a coefficient function
+supported in the degree of {lean}`p`, with potential at most that of {lean}`p`, which is not a
+completed combination: the indicator of the infinitely many translates of {lean}`p` of the same
+degree with potential in {lean}`(F₀ p - 1, F₀ p)`. -/
 theorem exists_notMem_of_dense [Nontrivial R]
     (hF₀ : ∀ k (h : H) (p : P₀ k), F₀ ⟨k, h +ᵥ p⟩ = N h + F₀ ⟨k, p⟩)
     (hd₀ : ∀ k (h : H) (p : P₀ k), d₀ ⟨k, h +ᵥ p⟩ = δ h + d₀ ⟨k, p⟩)
@@ -128,7 +137,8 @@ theorem exists_notMem_of_dense [Nontrivial R]
 
 /-- On a nonempty finite union of torsors with jointly injective period and degree shifts, every
 coefficient function of fixed degree with potential bounded above on its support is a completed
-combination exactly when the degree-zero periods `N (ker δ)` form a discrete subgroup of `ℝ`. -/
+combination exactly when the degree-zero periods $`N(\ker \delta)` form a discrete subgroup of
+$`\mathbb{R}`. -/
 theorem forall_mem_iff_discreteTopology [Nontrivial R] [Finite ι₀] [Nonempty ι₀]
     (hF₀ : ∀ k (h : H) (p : P₀ k), F₀ ⟨k, h +ᵥ p⟩ = N h + F₀ ⟨k, p⟩)
     (hd₀ : ∀ k (h : H) (p : P₀ k), d₀ ⟨k, h +ᵥ p⟩ = δ h + d₀ ⟨k, p⟩)

@@ -12,18 +12,23 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 import TauCeti.RingTheory.AdicCompletion.Localization.Basic
 import TauCeti.RingTheory.AdicCompletion.Quotient
 import Mathlib.RingTheory.MvPowerSeries.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completion of a nodal chart
 
-Over a Noetherian ring, completing the polynomial node `xy = a` along its two coordinate
+Over a Noetherian ring, completing the polynomial node $`xy = a` along its two coordinate
 functions gives the quotient of the power series ring by the same equation. For the split
 node over a field, this also computes the completed local ring at the origin.
 
 ## Main results
 
-* `adicCompletionJacobianIdealEquiv` identifies the completion along the coordinate ideal.
-* `completionAtOriginEquiv` identifies the completed local ring at the split origin.
+* {forward (full := TauCeti.NodeAlgebra.adicCompletionJacobianIdealEquiv)}`adicCompletionJacobianIdealEquiv`
+  identifies the completion along the coordinate ideal.
+* {forward (full := TauCeti.NodeAlgebra.completionAtOriginEquiv)}`completionAtOriginEquiv`
+  identifies the completed local ring at the split origin.
 
 ## References
 
@@ -99,7 +104,7 @@ private def completedNodeToJacobianCompletion [IsNoetherianRing R] :
       (Ideal.span {equation a})).restrictScalars R).trans
       (congrₐ (polynomialQuotientEquiv a) (map_polynomialVariableIdeal_quotient a)))
 
-/-- Completing `R[x,y] / (xy-a)` at `(x,y)` gives `R⟦x,y⟧ / (xy-a)`. -/
+/-- Completing $`R[x,y] / (xy-a)` at $`(x,y)` gives $`R[[x,y]] / (xy-a)`. -/
 def adicCompletionJacobianIdealEquiv [IsNoetherianRing R] :
     AdicCompletion (jacobianIdeal a) (NodeAlgebra R a) ≃ₐ[R] CompletedNodeAlgebra R a :=
   (completedNodeToJacobianCompletion a).symm
@@ -137,7 +142,7 @@ private theorem map_refl_origin :
   rw [AlgEquiv.refl_toRingHom, Ideal.map_id, ker_origin]
 
 /-- The completed local ring at the origin of the split node is the power series quotient
-`k⟦x,y⟧ / (xy)`. The comparison applies to any localization at the origin, including the
+$`k[[x,y]] / (xy)`. The comparison applies to any localization at the origin, including the
 structure-sheaf stalk of the affine chart. -/
 def completionAtOriginEquiv :
     AdicCompletion (IsLocalRing.maximalIdeal A) A ≃ₐ[k] CompletedNodeAlgebra k 0 :=

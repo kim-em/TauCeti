@@ -16,52 +16,70 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.PurelyInseparable.Embedding
 import TauCeti.FieldTheory.PurelyInseparable.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius roots of restricted power series and purely inseparable fraction-field embeddings
 
-Let `K` be an ultrametric normed field of exponential characteristic `p` and `e : ℕ`.
+Let $`K` be an ultrametric normed field of exponential characteristic $`p` and $`e : \mathbb{N}`.
 
-1. For a positive polyradius `c : σ → ℝ` and `r i = c i ^ (p ^ e)⁻¹`, applying
-   `FrobeniusRoot.root K p e` and `FrobeniusRoot.val K p e` coefficientwise identifies the
-   restricted-series rings `K{X / c}` and `(FrobeniusRoot K p e){X / r}` as rings
-   (`TauCeti.MvPowerSeries.frobeniusRootRestrictedEquiv`), raising the Gauss norm to `(p ^ e)⁻¹`
-   when `r` is positive (`TauCeti.MvPowerSeries.norm_frobeniusRootRestrictedEquiv`).
-2. For any polyradii `c, r : σ → ℝ` with `r i ^ p ^ e = c i`, combining coefficientwise scalar
-   extension along `algebraMap K (FrobeniusRoot K p e)` with `restrictedExpand (p ^ e)` gives an
+1. For a positive polyradius $`c : \sigma \to \mathbb{R}` and $`r_i = c_i^{(p^e)^{-1}}`, applying
+   {name (full := TauCeti.FrobeniusRoot.root)}`FrobeniusRoot.root` and
+   {name (full := TauCeti.FrobeniusRoot.val)}`FrobeniusRoot.val` (at $`K`, $`p`, $`e`)
+   coefficientwise identifies the restricted-series rings $`K\{X / c\}` and
+   $`\operatorname{FrobeniusRoot}(K, p, e)\{X / r\}` as rings
+   ({forward}`TauCeti.MvPowerSeries.frobeniusRootRestrictedEquiv`), raising the Gauss norm to
+   $`(p^e)^{-1}` when $`r` is positive
+   ({forward}`TauCeti.MvPowerSeries.norm_frobeniusRootRestrictedEquiv`).
+2. For any polyradii $`c, r : \sigma \to \mathbb{R}` with $`r i^{p^e} = c i`, combining
+   coefficientwise scalar extension along {name}`algebraMap` from $`K` to
+   $`\operatorname{FrobeniusRoot}(K, p, e)` with $`\operatorname{restrictedExpand}(p^e)` gives an
    injective ring homomorphism
-   `TauCeti.MvPowerSeries.frobeniusRootRestrictedHom : K{X / c} →+* (FrobeniusRoot K p e){X / r}`
-   that is isometric when `c` and `r` are positive (`norm_frobeniusRootRestrictedHom`). In the
-   positive-`c`, `r i = c i ^ (p ^ e)⁻¹` setting of item 1, it is the `p ^ e`-th power of
-   `frobeniusRootRestrictedEquiv` (`frobeniusRootRestrictedEquiv_pow`).
-3. Extending `frobeniusRootRestrictedHom` across fractions embeds any finite purely inseparable
-   extension `M` of `GaussFractionField σ K c` of exponent at most `e` into
-   `GaussFractionField σ (FrobeniusRoot K p e) r`, sending a denominator-cleared basis of `M` into
-   `(FrobeniusRoot K p e){X / r}`
-   (`TauCeti.MvPowerSeries.exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable`).
+   $`K\{X / c\} \to_{+*} \operatorname{FrobeniusRoot}(K, p, e)\{X / r\}`,
+   {forward}`TauCeti.MvPowerSeries.frobeniusRootRestrictedHom`,
+   that is isometric when $`c` and $`r` are positive
+   ({forward (full := TauCeti.MvPowerSeries.norm_frobeniusRootRestrictedHom)}`norm_frobeniusRootRestrictedHom`).
+   In the positive-$`c`, $`r_i = c_i^{(p^e)^{-1}}` setting of item 1, it is the $`p^e`-th power of
+   {forward (full := TauCeti.MvPowerSeries.frobeniusRootRestrictedEquiv)}`frobeniusRootRestrictedEquiv`
+   ({forward (full := TauCeti.MvPowerSeries.frobeniusRootRestrictedEquiv_pow)}`frobeniusRootRestrictedEquiv_pow`).
+3. Extending
+   {forward (full := TauCeti.MvPowerSeries.frobeniusRootRestrictedHom)}`frobeniusRootRestrictedHom`
+   across fractions embeds any finite purely inseparable extension $`M` of
+   $`\operatorname{GaussFractionField}(\sigma, K, c)` of exponent at most $`e` into
+   $`\operatorname{GaussFractionField}(\sigma, \operatorname{FrobeniusRoot}(K, p, e), r)`, sending a
+   denominator-cleared basis of $`M` into $`\operatorname{FrobeniusRoot}(K, p, e)\{X / r\}`
+   ({forward}`TauCeti.MvPowerSeries.exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable`).
 
 These maps feed the purely inseparable reductions in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.WeaklyStable` and
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Japanese`; the characteristic-free `q`-adic component
-families and linear-functional projections used alongside them live in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Expand`.
+{module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.WeaklyStable` and
+{module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Japanese`; the characteristic-free
+$`q`-adic component families and linear-functional projections used alongside them live in
+{module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Expand`.
 
 ## Main definitions and results
 
-* `TauCeti.MvPowerSeries.frobeniusRootRestrictedEquiv`: coefficientwise Frobenius-root ring
-  isomorphism `K{X / c} ≃+* (FrobeniusRoot K p e){X / r}`, with Gauss-norm formulas
-  `norm_frobeniusRootRestrictedEquiv` and `norm_frobeniusRootRestrictedEquiv_symm`.
-* `TauCeti.MvPowerSeries.frobeniusRootRestrictedHom`: injective ring homomorphism
-  `K{X / c} →+* (FrobeniusRoot K p e){X / r}` (isometric for positive `c` and `r`) satisfying
-  `frobeniusRootRestrictedEquiv_pow`.
-* `TauCeti.MvPowerSeries.exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable`:
-  embedding a finite purely inseparable extension of `GaussFractionField σ K c` into
-  `GaussFractionField σ (FrobeniusRoot K p e) r` with denominator-cleared basis images in
-  `(FrobeniusRoot K p e){X / r}`.
+* {forward}`TauCeti.MvPowerSeries.frobeniusRootRestrictedEquiv`: coefficientwise Frobenius-root ring
+  isomorphism $`K\{X / c\} \simeq_{+*} \operatorname{FrobeniusRoot}(K, p, e)\{X / r\}`, with
+  Gauss-norm formulas
+  {forward (full := TauCeti.MvPowerSeries.norm_frobeniusRootRestrictedEquiv)}`norm_frobeniusRootRestrictedEquiv`
+  and
+  {forward (full := TauCeti.MvPowerSeries.norm_frobeniusRootRestrictedEquiv_symm)}`norm_frobeniusRootRestrictedEquiv_symm`.
+* {forward}`TauCeti.MvPowerSeries.frobeniusRootRestrictedHom`: injective ring homomorphism from
+  $`K\{X / c\}` to $`\operatorname{FrobeniusRoot}(K, p, e)\{X / r\}` (isometric for positive $`c`
+  and $`r`) satisfying
+  {forward (full := TauCeti.MvPowerSeries.frobeniusRootRestrictedEquiv_pow)}`frobeniusRootRestrictedEquiv_pow`.
+* {forward}`TauCeti.MvPowerSeries.exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable`:
+  embedding a finite purely inseparable extension of
+  $`\operatorname{GaussFractionField}(\sigma, K, c)` into
+  $`\operatorname{GaussFractionField}(\sigma, \operatorname{FrobeniusRoot}(K, p, e), r)` with
+  denominator-cleared basis images in $`\operatorname{FrobeniusRoot}(K, p, e)\{X / r\}`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§3.5.3 and 5.3.1.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§3.5.3 and
+  5.3.1.
 -/
 
 public section
@@ -75,8 +93,8 @@ section FrobeniusRoot
 
 variable {σ K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- Applying `FrobeniusRoot.root K p e` coefficientwise identifies `K{X / c}` with
-`(FrobeniusRoot K p e){X / r}` as a ring when `r i = c i ^ (p ^ e)⁻¹`. -/
+/-- Applying {lean}`FrobeniusRoot.root K p e` coefficientwise identifies $`K\{X / c\}` with
+$`\operatorname{FrobeniusRoot}(K, p, e)\{X / r\}` as a ring when $`r_i = c_i^{(p^e)^{-1}}`. -/
 noncomputable def frobeniusRootRestrictedEquiv (p : ℕ) [ExpChar K p] (e : ℕ) {c r : σ → ℝ}
     [∀ i, Fact (0 < c i)] (hr : ∀ i, r i = c i ^ (((p ^ e : ℕ) : ℝ)⁻¹)) :
     IsRestricted.subring (R := K) c ≃+* IsRestricted.subring (R := FrobeniusRoot K p e) r where
@@ -127,10 +145,10 @@ theorem coe_frobeniusRootRestrictedEquiv_symm (p : ℕ) [ExpChar K p] (e : ℕ) 
         (g : _root_.MvPowerSeries σ (FrobeniusRoot K p e)) :=
   (rfl)
 
-/-- The ring homomorphism `K{X / c} →+* (FrobeniusRoot K p e){X / r}` (`r i ^ p ^ e = c i`)
-obtained by composing coefficientwise `e`-fold Frobenius scalar extension with `p ^ e`-adic
-variable expansion. When `c` and `r` are positive, this map is isometric for the Gauss norms
-(`norm_frobeniusRootRestrictedHom`). -/
+/-- The ring homomorphism from $`K\{X / c\}` to $`\operatorname{FrobeniusRoot}(K, p, e)\{X / r\}`
+($`r i^{p^e} = c i`) obtained by composing coefficientwise {lean}`e`-fold Frobenius scalar extension
+with $`p^e`-adic variable expansion. When {lean}`c` and {lean}`r` are positive, this map is
+isometric for the Gauss norms ({forward}`norm_frobeniusRootRestrictedHom`). -/
 noncomputable def frobeniusRootRestrictedHom (p : ℕ) [ExpChar K p] (e : ℕ) {c r : σ → ℝ}
     (hr_pow : ∀ i, r i ^ p ^ e = c i) :
     IsRestricted.subring (R := K) c →+* IsRestricted.subring (R := FrobeniusRoot K p e) r :=
@@ -172,8 +190,8 @@ theorem frobeniusRootRestrictedHom_injective (p : ℕ) [ExpChar K p] (e : ℕ) {
       (map_eq_zero_iff _ (algebraMap K (FrobeniusRoot K p e)).injective).mp
         ((restrictedMap_eq_zero_iff ..).mp hf t)
 
-/-- The `p ^ e`-th power of `frobeniusRootRestrictedEquiv p e hr f` is
-`frobeniusRootRestrictedHom p e hr_pow f`. -/
+/-- The $`p^e`-th power of {lean}`frobeniusRootRestrictedEquiv p e hr f` is
+{lean}`frobeniusRootRestrictedHom p e hr_pow f`. -/
 theorem frobeniusRootRestrictedEquiv_pow {p : ℕ} [ExpChar K p] {e : ℕ} {c r : σ → ℝ}
     [∀ i, Fact (0 < c i)] (hr : ∀ i, r i = c i ^ (((p ^ e : ℕ) : ℝ)⁻¹))
     (hr_pow : ∀ i, r i ^ p ^ e = c i) (f : IsRestricted.subring (R := K) c) :
@@ -213,11 +231,13 @@ section PurelyInseparableEmbedding
 
 variable {σ K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- For a finite purely inseparable extension `M` of `F = GaussFractionField σ K c` of exponent at
-most `e` in exponential characteristic `p`, there exist an `F`-basis `b` of `M`, restricted series
-`rootG` in `(FrobeniusRoot K p e){X / r}` (`r i ^ p ^ e = c i`), and an `F`-algebra embedding
-`ι₀ : M →ₐ[F] GaussFractionField σ (FrobeniusRoot K p e) r` (for the `F`-algebra structure induced
-by `frobeniusRootRestrictedHom p e hr`) sending `b j` to `rootG j`. -/
+/-- For a finite purely inseparable extension {lean}`M` of $`F` = {lean}`GaussFractionField σ K c`
+of exponent at most {lean}`e` in exponential characteristic {lean}`p`, there exist an $`F`-basis
+$`b` of {lean}`M`, restricted series $`\operatorname{rootG}` in
+$`\operatorname{FrobeniusRoot}(K, p, e)\{X / r\}` ($`r i^{p^e} = c i`), and an $`F`-algebra
+embedding $`\iota_0` from {lean}`M` to {lean}`GaussFractionField σ (FrobeniusRoot K p e) r` (for the
+$`F`-algebra structure induced by {forward}`TauCeti.MvPowerSeries.frobeniusRootRestrictedHom`
+applied to {lean}`p`, {lean}`e` and hr) sending $`b(j)` to $`\operatorname{rootG}(j)`. -/
 theorem exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable
     {c r : σ → ℝ} [∀ i, Fact (0 < c i)] [∀ i, Fact (0 < r i)]
     (M : Type*) [Field M] [Algebra (GaussFractionField σ K c) M]

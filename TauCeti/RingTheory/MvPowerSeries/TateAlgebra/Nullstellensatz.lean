@@ -8,40 +8,45 @@ module
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Distinguished
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nullstellensatz for Tate algebras
 
-Let `K` be a complete nonarchimedean field and `Tₙ = K⟨X₁, …, Xₙ⟩` the Tate algebra of restricted
-power series in finitely many variables. This file proves that for every maximal ideal `m` of `Tₙ`
-the residue field `Tₙ ⧸ m` is a finite extension of `K`, and so is the residue field of every
-maximal ideal of a quotient of `Tₙ`. When `K` is algebraically closed these residue fields are
-therefore `K` itself. This is the input that makes a maximal ideal of an affinoid algebra a point
-of its adic spectrum, by extending the norm of `K` to the finite extension.
+Let $`K` be a complete nonarchimedean field and $`T_n = K\langle X_1, \ldots, X_n\rangle` the Tate
+algebra of restricted power series in finitely many variables. This file proves that for every
+maximal ideal $`m` of $`T_n` the residue field $`T_n / m` is a finite extension of $`K`, and so is
+the residue field of every maximal ideal of a quotient of $`T_n`. When $`K` is algebraically closed
+these residue fields are therefore $`K` itself. This is the input that makes a maximal ideal of an
+affinoid algebra a point of its adic spectrum, by extending the norm of $`K` to the finite
+extension.
 
-The proof is the Noether normalisation argument of Bosch–Güntzer–Remmert, by induction on the
-number of variables. A maximal ideal `m` of `K⟨X, Y⟩` contains a nonzero series `f`, since the
-variable `Y` is not a unit. An automorphism of `K⟨X, Y⟩` makes `f` distinguished in `Y` with a
-unit dominant coefficient (`TauCeti.MvPowerSeries.exists_algEquiv_isDistinguished_isUnit`), and
-Weierstrass division then makes `K⟨X⟩⟨Y⟩ ⧸ (f)` a finite module over `K⟨X⟩`
-(`TauCeti.PowerSeries.IsMulDistinguished.finite_quotient`). So the residue field of `m` is finite
-over `K⟨X⟩`, and integral over the quotient of `K⟨X⟩` by the contraction of `m`. That quotient is
-therefore a field, finite over `K` by induction.
+The proof is the Noether normalisation argument of Bosch–Güntzer–Remmert, by induction on the number
+of variables. A maximal ideal $`m` of $`K\langle X, Y\rangle` contains a nonzero series $`f`, since
+the variable $`Y` is not a unit. An automorphism of $`K\langle X, Y\rangle` makes $`f` distinguished
+in $`Y` with a unit dominant coefficient
+({name}`TauCeti.MvPowerSeries.exists_algEquiv_isDistinguished_isUnit`), and Weierstrass division
+then makes $`K\langle X\rangle\langle Y\rangle / (f)` a finite module over $`K\langle X\rangle`
+({name}`TauCeti.PowerSeries.IsMulDistinguished.finite_quotient`). So the residue field of $`m` is
+finite over $`K\langle X\rangle`, and integral over the quotient of $`K\langle X\rangle` by the
+contraction of $`m`. That quotient is therefore a field, finite over $`K` by induction.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.finite_quotient_of_isMaximal`: the residue field of a maximal ideal of
-  `K⟨X₁, …, Xₙ⟩` is finite over `K`.
-* `TauCeti.MvPowerSeries.finite_quotient_of_surjective`: the same for every quotient of
-  `K⟨X₁, …, Xₙ⟩`, which is Wedhorn's Proposition 5.61.
-* `TauCeti.MvPowerSeries.bijective_algebraMap_quotient_of_surjective`: over an algebraically
-  closed `K` these residue fields are `K`.
+* {forward}`TauCeti.MvPowerSeries.finite_quotient_of_isMaximal`: the residue field of a maximal
+  ideal of $`K\langle X_1, \ldots, X_n\rangle` is finite over $`K`.
+* {forward}`TauCeti.MvPowerSeries.finite_quotient_of_surjective`: the same for every quotient of
+  $`K\langle X_1, \ldots, X_n\rangle`, which is Wedhorn's Proposition 5.61.
+* {forward}`TauCeti.MvPowerSeries.bijective_algebraMap_quotient_of_surjective`: over an
+  algebraically closed $`K` these residue fields are $`K`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §6.1.2,
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §6.1.2,
   Corollary 3.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Proposition 5.61.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Proposition 5.61.
 -/
 
 public section
@@ -54,8 +59,9 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 local notation "Tate " σ:max => IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 
-/-- A maximal ideal of the Tate algebra with at least one variable contains a nonzero series:
-the variable `X none` is not a unit, since its constant coefficient is zero. -/
+/-- A maximal ideal of the Tate algebra with at least one variable contains a nonzero series: the
+variable {lean}`(X none : _root_.MvPowerSeries (Option σ) K)` is not a unit, since its constant
+coefficient is zero. -/
 private theorem exists_mem_ne_zero_of_isMaximal {σ : Type*} (m : Ideal (Tate (Option σ)))
     [hm : m.IsMaximal] : ∃ f ∈ m, f ≠ 0 := by
   let x : Tate (Option σ) := ⟨X none, isRestricted_monomial _ (Finsupp.single none 1) 1⟩
@@ -71,8 +77,8 @@ private theorem exists_mem_ne_zero_of_isMaximal {σ : Type*} (m : Ideal (Tate (O
 
 variable [CompleteSpace K]
 
-/-- The inductive step: if every residue field of `K⟨X⟩` is finite over `K`, so is every residue
-field of `K⟨X, Y⟩`. -/
+/-- The inductive step: if every residue field of $`K\langle X\rangle` is finite over {lean}`K`, so
+is every residue field of $`K\langle X, Y\rangle`. -/
 private theorem finite_quotient_option {σ : Type*} [Finite σ]
     (ih : ∀ m : Ideal (Tate σ), m.IsMaximal → Module.Finite K (Tate σ ⧸ m))
     (m : Ideal (Tate (Option σ))) [m.IsMaximal] : Module.Finite K (Tate (Option σ) ⧸ m) := by
@@ -108,9 +114,10 @@ private theorem finite_quotient_option {σ : Type*} [Finite σ]
   have : Module.Finite K (S ⧸ m') := Module.Finite.trans (R ⧸ p) _
   exact Module.Finite.equiv (Ideal.quotientEquivAlg m m' Φ rfl).symm.toLinearEquiv
 
-/-- **The Nullstellensatz for Tate algebras** (Bosch–Güntzer–Remmert, §6.1.2, Corollary 3).
-Over a complete nonarchimedean field `K`, the residue field `K⟨X₁, …, Xₙ⟩ ⧸ m` of every maximal
-ideal of the Tate algebra in finitely many variables is a finite extension of `K`. -/
+/-- *The Nullstellensatz for Tate algebras* (Bosch–Güntzer–Remmert, §6.1.2, Corollary 3). Over a
+complete nonarchimedean field {lean}`K`, the residue field $`K\langle X_1, \ldots, X_n\rangle / m`
+of every maximal ideal of the Tate algebra in finitely many variables is a finite extension of
+{lean}`K`. -/
 theorem finite_quotient_of_isMaximal {σ : Type*} [Finite σ] (m : Ideal (Tate σ)) [m.IsMaximal] :
     Module.Finite K (Tate σ ⧸ m) := by
   revert m
@@ -130,9 +137,10 @@ theorem finite_quotient_of_isMaximal {σ : Type*} [Finite σ] (m : Ideal (Tate �
     exact Module.Finite.of_surjective (Ideal.Quotient.mkₐ K m).toLinearMap
       (Ideal.Quotient.mkₐ_surjective K m)
 
-/-- **Residue fields of quotients of Tate algebras.** If a `K`-algebra `B` is a quotient of the
-Tate algebra `K⟨X₁, …, Xₙ⟩` over a complete nonarchimedean field `K`, then the residue field
-`B ⧸ m` of every maximal ideal of `B` is a finite extension of `K`. -/
+/-- *Residue fields of quotients of Tate algebras.* If a {lean}`K`-algebra {lean}`B` is a quotient
+of the Tate algebra $`K\langle X_1, \ldots, X_n\rangle` over a complete nonarchimedean field
+{lean}`K`, then the residue field $`B / m` of every maximal ideal of {lean}`B` is a finite extension
+of {lean}`K`. -/
 theorem finite_quotient_of_surjective {B : Type*} [CommRing B] [Algebra K B] {σ : Type*}
     [Finite σ] {φ : Tate σ →ₐ[K] B} (hφ : Function.Surjective φ) (m : Ideal B) [m.IsMaximal] :
     Module.Finite K (B ⧸ m) := by
@@ -141,10 +149,10 @@ theorem finite_quotient_of_surjective {B : Type*} [CommRing B] [Algebra K B] {σ
   exact Module.Finite.of_surjective (Ideal.quotientMapₐ m φ le_rfl).toLinearMap
     (Ideal.quotientMap_surjective (H := le_rfl) hφ)
 
-/-- **Residue fields over an algebraically closed field.** If `K` is an algebraically closed
-complete nonarchimedean field and the `K`-algebra `B` is a quotient of the Tate algebra
-`K⟨X₁, …, Xₙ⟩`, then the residue field of every maximal ideal `m` of `B` is `K`: the structure
-map `K → B ⧸ m` is bijective. -/
+/-- *Residue fields over an algebraically closed field.* If {lean}`K` is an algebraically closed
+complete nonarchimedean field and the {lean}`K`-algebra {lean}`B` is a quotient of the Tate algebra
+$`K\langle X_1, \ldots, X_n\rangle`, then the residue field of every maximal ideal {lean}`m` of
+{lean}`B` is {lean}`K`: the structure map $`K \to B / m` is bijective. -/
 theorem bijective_algebraMap_quotient_of_surjective [IsAlgClosed K] {B : Type*} [CommRing B]
     [Algebra K B] {σ : Type*} [Finite σ] {φ : Tate σ →ₐ[K] B} (hφ : Function.Surjective φ)
     (m : Ideal B) [m.IsMaximal] : Function.Bijective (algebraMap K (B ⧸ m)) := by

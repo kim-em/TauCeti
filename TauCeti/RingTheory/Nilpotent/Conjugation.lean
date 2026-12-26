@@ -7,38 +7,43 @@ module
 
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.InvariantRestrict
 public import TauCeti.RingTheory.Nilpotent.BaseChangeAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating an integral nilpotent exponential by an intertwining automorphism
 
-Let `V` be a module over a `ℚ`-algebra `A`, let `M ≤ V` be an additive subgroup, and let
-`θ : V ≃ₗ[ℚ] V` be a `ℚ`-linear automorphism restricting to a bijection of `M`. If `θ` carries the
-action of `x : A` to the action of `y : A`, in the sense that `θ (x • v) = y • θ v`, then it carries
-every divided power of `x` to the corresponding divided power of `y`, and hence conjugates the
-base-changed divided-power exponential of `x` into that of `y`:
+Let $`V` be a module over a $`\mathbb{Q}`-algebra $`A`, let $`M \le V` be an additive subgroup, and
+let $`\theta : V \simeq_{\mathbb{Q}} V` be a $`\mathbb{Q}`-linear automorphism restricting to a
+bijection of $`M`. If $`\theta` carries the action of $`x : A` to the action of $`y : A`, in the
+sense that $`\theta (x \cdot v) = y \cdot \theta v`, then it carries every divided power of $`x` to
+the corresponding divided power of $`y`, and hence conjugates the base-changed divided-power
+exponential of $`x` into that of $`y`:
 
-```text
+```
 θ_R ∘ E_R(x, t) = E_R(y, t) ∘ θ_R,     θ_R = R ⊗ θ|_M.
 ```
 
-The intertwining hypothesis is imposed only on `x` itself. Divided powers divide by factorials in
-`A`, so `θ` must be `ℚ`-linear for the transported statement to make sense; the *conclusion* is
-nonetheless an identity of integral operators on `R ⊗[ℤ] M` over an arbitrary commutative ring `R`.
+The intertwining hypothesis is imposed only on $`x` itself. Divided powers divide by factorials in
+$`A`, so $`\theta` must be $`\mathbb{Q}`-linear for the transported statement to make sense; the
+_conclusion_ is nonetheless an identity of integral operators on $`R \otimes_{\mathbb{Z}} M` over an
+arbitrary commutative ring $`R`.
 
 This is a mechanism used to construct graph automorphisms of Chevalley groups: a symmetry of the
 ambient Lie-algebra data that permutes the distinguished root vectors conjugates the corresponding
-root subgroups into one another, permuted the same way. Its application to Kostant root subgroups
-is in `TauCeti/Algebra/Lie/UniversalEnveloping/Kostant/RootSubgroup/NumberedSymmetry.lean`.
+root subgroups into one another, permuted the same way. Its application to Kostant root subgroups is
+in {module -checked}`TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.NumberedSymmetry`.
 
 ## Main definitions and results
 
-* `LinearEquiv.baseChange_invariantRestrict_baseChangeExp`: the conjugation formula for the
+* {forward}`LinearEquiv.baseChange_invariantRestrict_baseChangeExp`: the conjugation formula for the
   base-changed exponential.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
+* R. W. Carter, _Simple Groups of Lie Type_, §12.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
 -/
 
 public section
@@ -62,8 +67,8 @@ attribute [local instance high] Algebra.toModule
 
 variable {R : Type v} [CommRing R] [Algebra ℤ R]
 
-/-- Conjugating the base-changed divided-power exponential of `x` by an intertwiner produces the
-base-changed divided-power exponential of `y`, with the same parameter.
+/-- Conjugating the base-changed divided-power exponential of {lean}`x` by an intertwiner produces
+the base-changed divided-power exponential of {lean}`y`, with the same parameter.
 
 The two nilpotent elements may have different nilpotency indices; the finite-sum comparison
 uses a common bound internally. -/

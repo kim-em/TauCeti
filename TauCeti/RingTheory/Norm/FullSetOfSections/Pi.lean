@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Norm.FullSetOfSections.Basic
 public import TauCeti.RingTheory.TensorProduct.Pi
 
+set_option doc.verso true
+
 /-!
 # Full sets of sections of disjoint unions
 
@@ -21,7 +23,7 @@ may be empty.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §§1.8 and 1.11.
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §§1.8 and 1.11.
 -/
 
 public section
@@ -70,7 +72,7 @@ private theorem isFullSetOfSections_pi_iff_of_free
       Algebra.norm_pi, Fintype.prod_sigma]
     simp_rw [(h _).norm_eq T, AlgHom.sectionBaseChange_comp_evalAlgHom]
 
-/-- **Disjoint unions** (Katz–Mazur 1.8.4). Fullness of a family on a finite disjoint union
+/-- *Disjoint unions* (Katz–Mazur 1.8.4). Fullness of a family on a finite disjoint union
 is equivalent to fullness on each component. The sections of the product algebra are indexed by
 the disjoint union of the component index types and factor through the corresponding projections. -/
 theorem isFullSetOfSections_pi_iff [∀ k, Module.Finite A (B k)] [∀ k, Module.Flat A (B k)] :

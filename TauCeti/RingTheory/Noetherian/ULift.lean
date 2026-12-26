@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Noetherian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universe lifts of Noetherian rings
 
-`ULift.ringEquiv` identifies a semiring `R` with its universe lift `ULift R`, so the lift of a
-Noetherian semiring is Noetherian. This file records the resulting instance, so that for example
-the hypothesis `IsNoetherianRing (ULift ℤ)` needed over `Spec (ULift ℤ)`, the terminal scheme, is
-found automatically.
+{name}`ULift.ringEquiv` identifies a semiring $`R` with its universe lift {forward_lean}`ULift R`,
+so the lift of a Noetherian semiring is Noetherian. This file records the resulting instance, so
+that for example the hypothesis {lean}`IsNoetherianRing (ULift ℤ)` needed over
+$`\operatorname{Spec}(\operatorname{ULift}(\mathbb{Z}))`, the terminal scheme, is found
+automatically.
 -/
 
 public section

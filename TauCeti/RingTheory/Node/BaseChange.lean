@@ -8,10 +8,12 @@ module
 public import TauCeti.RingTheory.Node.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 
+set_option doc.verso true
+
 /-!
 # Base change of the nodal equation
 
-The coordinate algebra of `xy = a` commutes with change of coefficient ring. The canonical
+The coordinate algebra of $`xy = a` commutes with change of coefficient ring. The canonical
 isomorphism identifies the two coordinates and the scalar extension maps. It gives the affine
 chart comparison needed when a nodal curve is pulled back along a morphism of bases.
 

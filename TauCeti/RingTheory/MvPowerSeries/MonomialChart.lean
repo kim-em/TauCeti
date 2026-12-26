@@ -10,22 +10,25 @@ public import Mathlib.RingTheory.MvPowerSeries.Substitution
 
 import TauCeti.Data.Finsupp.Single
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monomial chart substitutions on multivariate power series
 
-Elementary monomial blow-up chart substitutions `X j ↦ X i * X j` (`i ≠ j`), fixing all other
-variables, model coordinate charts of toric blow-ups along coordinate strata and are used to
-descend primitive monomial valuations to single-variable valuations.
+Elementary monomial blow-up chart substitutions $`X(j) \mapsto X(i) \cdot X(j)` ($`i \ne j`), fixing
+all other variables, model coordinate charts of toric blow-ups along coordinate strata and are used
+to descend primitive monomial valuations to single-variable valuations.
 
 ## Main definitions and results
 
-* `TauCeti.monomialChartSubst`: the algebra endomorphism sending `X j ↦ X i * X j` and fixing
-  `X k` for `k ≠ j` (injective for `i ≠ j`).
-* `TauCeti.weightedOrder_monomialChartSubst`: for `i ≠ j`, pulling back weighted order along
-  `monomialChartSubst i j` adds the weight of `X i` to that of `X j`.
-* `TauCeti.monomialChartSubstList`: composition of a list of elementary chart substitutions,
-  applied in list order.
+* {forward}`TauCeti.monomialChartSubst`: the algebra endomorphism sending
+  $`X(j) \mapsto X(i) \cdot X(j)` and fixing $`X(k)` for $`k \ne j` (injective for $`i \ne j`).
+* {forward}`TauCeti.weightedOrder_monomialChartSubst`: for $`i \ne j`, pulling back weighted order
+  along $`\operatorname{monomialChartSubst}(i, j)` adds the weight of $`X(i)` to that of $`X(j)`.
+* {forward}`TauCeti.monomialChartSubstList`: composition of a list of elementary chart
+  substitutions, applied in list order.
 -/
 
 public section
@@ -36,7 +39,9 @@ open MvPowerSeries
 
 variable {σ R : Type*} [CommRing R]
 
-/-- Substituting `X j ↦ X i * X j` and `X k ↦ X k` (`k ≠ j`) satisfies `HasSubst`. -/
+/-- Substituting $`X(j) \mapsto X(i) \cdot X(j)` and $`X k \mapsto X k` ($`k \ne j`) satisfies
+{name}`HasSubst`.
+-/
 theorem hasSubst_update_X_mul_X [DecidableEq σ] (i j : σ) :
     HasSubst (Function.update (X : σ → MvPowerSeries σ R) j (X i * X j)) := by
   have h : Function.update (X : σ → MvPowerSeries σ R) j (X i * X j) =
@@ -44,26 +49,26 @@ theorem hasSubst_update_X_mul_X [DecidableEq σ] (i j : σ) :
     ext k; by_cases hk : k = j <;> simp [hk]
   rw [h]; exact HasSubst.X.mul_left _
 
-/-- The endomorphism sending `X j ↦ X i * X j` and fixing `X k` (`k ≠ j`). When `i ≠ j`, this is
-an elementary monomial blow-up chart substitution. When `i = j`, it squares `X j` and fixes
-the other variables. -/
+/-- The endomorphism sending $`X(j) \mapsto X(i) \cdot X(j)` and fixing $`X(k)` ($`k \ne j`). When
+$`i \ne j`, this is an elementary monomial blow-up chart substitution. When $`i = j`, it squares
+$`X(j)` and fixes the other variables. -/
 noncomputable def monomialChartSubst [DecidableEq σ] (i j : σ) :
     MvPowerSeries σ R →ₐ[R] MvPowerSeries σ R :=
   substAlgHom (hasSubst_update_X_mul_X i j)
 
-/-- `monomialChartSubst i j` is Mathlib's `substAlgHom` for the family sending `j` to
-`X i * X j` and fixing every other variable. -/
+/-- $`\operatorname{monomialChartSubst}(i, j)` is Mathlib's {name}`substAlgHom` for the family
+sending {lean}`j` to $`X(i) \cdot X(j)` and fixing every other variable. -/
 theorem monomialChartSubst_def [DecidableEq σ] (i j : σ) :
     monomialChartSubst (R := R) i j = substAlgHom (hasSubst_update_X_mul_X i j) := by
   rfl
 
-/-- `monomialChartSubst i j` sends `X j` to `X i * X j`. -/
+/-- $`\operatorname{monomialChartSubst}(i, j)` sends $`X(j)` to $`X(i) \cdot X(j)`. -/
 @[simp]
 theorem monomialChartSubst_X_self [DecidableEq σ] (i j : σ) :
     monomialChartSubst (R := R) i j (X j) = X i * X j := by
   rw [monomialChartSubst, substAlgHom_X]; exact Function.update_self _ _ _
 
-/-- `monomialChartSubst i j` fixes `X k` when `k ≠ j`. -/
+/-- $`\operatorname{monomialChartSubst}(i, j)` fixes $`X(k)` when $`k \ne j`. -/
 @[simp]
 theorem monomialChartSubst_X_ne [DecidableEq σ] {i j k : σ} (hk : k ≠ j) :
     monomialChartSubst (R := R) i j (X k) = X k := by
@@ -88,8 +93,8 @@ private theorem prod_pow_update_X_mul_X [DecidableEq σ] (i j : σ) (d : σ →�
       congr 1
       simp [haj, add_assoc]
 
-/-- For `i ≠ j`, the `e`-coefficient of `monomialChartSubst i j f` is `coeff (e - single i (e j)) f`
-when `e j ≤ e i`, and `0` otherwise. -/
+/-- For $`i \ne j`, the {lean}`e`-coefficient of {lean}`monomialChartSubst i j f` is
+{lean}`coeff (e - Finsupp.single i (e j)) f` when {lean}`e j ≤ e i`, and $`0` otherwise. -/
 theorem coeff_monomialChartSubst [DecidableEq σ] {i j : σ} (hij : i ≠ j)
     (f : MvPowerSeries σ R) (e : σ →₀ ℕ) :
     coeff e (monomialChartSubst i j f) =
@@ -120,14 +125,16 @@ private theorem coeff_monomialChartSubst_add_single [DecidableEq σ] {i j : σ} 
   · rw [d.add_single_apply_tsub_single_apply hij]
   · exact absurd (d.apply_le_add_single_apply hij) hle
 
-/-- For `i ≠ j`, the elementary blow-up substitution `monomialChartSubst i j` is injective. -/
+/-- For $`i \ne j`, the elementary blow-up substitution $`\operatorname{monomialChartSubst}(i, j)`
+is injective. -/
 theorem monomialChartSubst_injective [DecidableEq σ] {i j : σ} (hij : i ≠ j) :
     Function.Injective (monomialChartSubst (R := R) i j) := by
   intro f g h; ext d
   have h1 := congrArg (coeff (d + Finsupp.single i (d j))) h
   rwa [coeff_monomialChartSubst_add_single hij, coeff_monomialChartSubst_add_single hij] at h1
 
-/-- Pulling `weightedOrder w` back along `X j ↦ X i * X j` (`i ≠ j`) adds `w i` to `w j`. -/
+/-- Pulling $`\operatorname{weightedOrder}(w)` back along $`X(j) \mapsto X(i) \cdot X(j)`
+($`i \ne j`) adds {lean}`w i` to {lean}`w j`. -/
 @[simp]
 theorem weightedOrder_monomialChartSubst [DecidableEq σ] {i j : σ} (hij : i ≠ j) (w : σ → ℕ)
     (f : MvPowerSeries σ R) :
@@ -146,9 +153,12 @@ theorem weightedOrder_monomialChartSubst [DecidableEq σ] {i j : σ} (hij : i �
       rwa [← Finsupp.weight_add_single_apply_eq_weight_update, ← he']
     · rfl
 
-/-- Composition of a list `l` of substitutions `monomialChartSubst p.1 p.2`, with
-`monomialChartSubstList (p :: l) = (monomialChartSubstList l).comp (monomialChartSubst p.1 p.2)`
-so the head substitution `p` is applied first (`[p₁, p₂]` evaluates as `s_{p₂} ∘ s_{p₁}`). -/
+/-- Composition of a list {lean}`l` of substitutions
+{lean}`fun p : σ × σ => monomialChartSubst (R := R) p.1 p.2`, with
+$`\operatorname{monomialChartSubstList}(p :: l) = \operatorname{monomialChartSubstList}(l) \circ \operatorname{monomialChartSubst}(p_1, p_2)`
+so the head substitution $`p` is applied first ($`[p_1, p_2]` evaluates as
+$`s_{p_2} \circ s_{p_1}`).
+-/
 noncomputable def monomialChartSubstList [DecidableEq σ] (l : List (σ × σ)) :
     MvPowerSeries σ R →ₐ[R] MvPowerSeries σ R :=
   l.foldr (fun p φ ↦ φ.comp (monomialChartSubst p.1 p.2)) (AlgHom.id R _)
@@ -158,7 +168,8 @@ noncomputable def monomialChartSubstList [DecidableEq σ] (l : List (σ × σ)) 
     monomialChartSubstList (σ := σ) (R := R) [] = AlgHom.id R _ := by
   simp [monomialChartSubstList]
 
-/-- Prepending `p` to a list of chart substitutions applies `monomialChartSubst p.1 p.2` first. -/
+/-- Prepending {lean}`p` to a list of chart substitutions applies
+{lean}`monomialChartSubst (R := R) p.1 p.2` first. -/
 @[simp] theorem monomialChartSubstList_cons [DecidableEq σ] (p : σ × σ) (l : List (σ × σ)) :
     monomialChartSubstList (R := R) (p :: l) =
       (monomialChartSubstList l).comp (monomialChartSubst p.1 p.2) := by

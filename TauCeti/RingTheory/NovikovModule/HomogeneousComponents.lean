@@ -8,53 +8,59 @@ module
 public import TauCeti.RingTheory.NovikovModule.Residue
 public import TauCeti.RingTheory.NovikovModule.Topology
 public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous components of completed combinations
 
-Let `d : S → D` be a degree function on the generators of the completed module
-`NovikovModule R F`. Its homogeneous pieces `TauCeti.NovikovModule.gradeBy R F d k` are
-independent (`TauCeti.NovikovModule.iSupIndep_gradeBy`), and when `d` takes finitely many values
-the completion is their internal direct sum (`TauCeti.NovikovModule.isInternal_gradeBy`). In
-general it is not: a completed combination may meet infinitely many degrees, as an
-integer-graded capped Floer chain does when recapping changes the grading. This file shows that
-the completion is nevertheless recovered from the homogeneous pieces through the potential-cutoff
-topology of `TauCeti.RingTheory.NovikovModule.Topology`, for every coefficient ring, every
-potential `F : S → ℝ` and every degree function.
+Let $`d : S \to D` be a degree function on the generators of the completed module
+{name}`TauCeti.NovikovModule` over $`R` and $`F`. Its homogeneous pieces
+{name}`TauCeti.NovikovModule.gradeBy` of $`R`, $`F`, $`d` and $`k` are independent
+({name}`TauCeti.NovikovModule.iSupIndep_gradeBy`), and when $`d` takes finitely many values the
+completion is their internal direct sum ({name}`TauCeti.NovikovModule.isInternal_gradeBy`). In
+general it is not: a completed combination may meet infinitely many degrees, as an integer-graded
+capped Floer chain does when recapping changes the grading. This file shows that the completion is
+nevertheless recovered from the homogeneous pieces through the potential-cutoff topology of
+{module}`TauCeti.RingTheory.NovikovModule.Topology`, for every coefficient ring, every potential
+$`F : S \to \mathbb{R}` and every degree function.
 
-* The homogeneous component `TauCeti.NovikovModule.homogeneousComponent R F d k`, defined in
-  `TauCeti.RingTheory.NovikovModule.Grading`, does not raise potentials, so it is continuous
-  (`TauCeti.NovikovModule.continuous_homogeneousComponent`), and every homogeneous piece is
-  closed (`TauCeti.NovikovModule.isClosed_gradeBy`).
+* The homogeneous component {name}`TauCeti.NovikovModule.homogeneousComponent` of $`R`, $`F`, $`d`
+  and $`k`, defined in {module}`TauCeti.RingTheory.NovikovModule.Grading`, does not raise
+  potentials, so it is continuous
+  ({forward}`TauCeti.NovikovModule.continuous_homogeneousComponent`), and every homogeneous piece is
+  closed ({forward}`TauCeti.NovikovModule.isClosed_gradeBy`).
 * Every completed combination is the sum, unconditionally convergent in the potential-cutoff
   topology, of its homogeneous components
-  (`TauCeti.NovikovModule.hasSum_homogeneousComponent`), and this is its only decomposition into a
-  convergent sum of homogeneous combinations
-  (`TauCeti.NovikovModule.hasSum_iff_forall_homogeneousComponent_eq`). By
-  `TauCeti.NovikovModule.summable_iff_finite_setOf_notMem_potentialFiltration`, such a family is
-  summable exactly when only finitely many of its members have a nonzero coefficient above each
+  ({forward}`TauCeti.NovikovModule.hasSum_homogeneousComponent`), and this is its only decomposition
+  into a convergent sum of homogeneous combinations
+  ({forward}`TauCeti.NovikovModule.hasSum_iff_forall_homogeneousComponent_eq`). By
+  {name}`TauCeti.NovikovModule.summable_iff_finite_setOf_notMem_potentialFiltration`, such a family
+  is summable exactly when only finitely many of its members have a nonzero coefficient above each
   potential cutoff. Hence the sum of the homogeneous pieces is dense
-  (`TauCeti.NovikovModule.dense_iSup_gradeBy`).
-* A completed combination is a finite sum of homogeneous combinations exactly when it meets
-  finitely many degrees (`TauCeti.NovikovModule.mem_iSup_gradeBy_iff_finite`). So the sum of the
+  ({forward}`TauCeti.NovikovModule.dense_iSup_gradeBy`).
+* A completed combination is a finite sum of homogeneous combinations exactly when it meets finitely
+  many degrees ({name}`TauCeti.NovikovModule.mem_iSup_gradeBy_iff_finite`). So the sum of the
   homogeneous pieces is closed exactly when it is everything, and the completion is the internal
   direct sum of its homogeneous pieces exactly when every completed combination meets finitely many
-  degrees (`TauCeti.NovikovModule.isClosed_iSup_gradeBy_iff`,
-  `TauCeti.NovikovModule.isInternal_gradeBy_iff`). Closedness of each piece does not give
-  closedness of their sum: on `S = ℕ` with potential `n ↦ -n` and degree `n ↦ n`, the pieces are
-  the lines through the generators, and the combination with every coefficient `1` is a limit of
-  finite combinations outside their span.
+  degrees ({forward}`TauCeti.NovikovModule.isClosed_iSup_gradeBy_iff`,
+  {name}`TauCeti.NovikovModule.isInternal_gradeBy_iff`). Closedness of each piece does not give
+  closedness of their sum: on $`S = \mathbb{N}` with potential $`n \mapsto -n` and degree
+  $`n \mapsto n`, the pieces are the lines through the generators, and the combination with every
+  coefficient $`1` is a limit of finite combinations outside their span.
 
-These are the statements needed to work with homogeneous pieces of a completed graded module
-without asserting that it is the direct sum of its homogeneous pieces: for graded Novikov modules
-of capped generators, with degree given by a Conley–Zehnder or Chern grading, a completed state
-module, or a completed Floer chain module, is the filtered completion of its homogeneous part, and
-the homogeneous parts of a limit can be read off coefficientwise. The corresponding results for the
-Novikov series themselves are in `TauCeti.RingTheory.NovikovSeries.HomogeneousComponents`.
+These are the statements needed to work with homogeneous pieces of a completed graded module without
+asserting that it is the direct sum of its homogeneous pieces: for graded Novikov modules of capped
+generators, with degree given by a Conley–Zehnder or Chern grading, a completed state module, or a
+completed Floer chain module, is the filtered completion of its homogeneous part, and the
+homogeneous parts of a limit can be read off coefficientwise. The corresponding results for the
+Novikov series themselves are in
+{module -checked}`TauCeti.RingTheory.NovikovSeries.HomogeneousComponents`.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, on the grading of Floer complexes over Novikov rings.
 -/
 
@@ -68,7 +74,7 @@ namespace TauCeti.NovikovModule
 
 variable {R S D : Type*} [Ring R] {F : S → ℝ} {d : S → D} {a : NovikovModule R F}
 
-/-- The component of degree `k` does not raise potentials: it maps `U_C` into `U_C`. -/
+/-- The component of degree {lean}`k` does not raise potentials: it maps $`U_C` into $`U_C`. -/
 theorem homogeneousComponent_mem_potentialFiltration {C : ℝ} (k : D)
     (ha : a ∈ potentialFiltration R F C) :
     homogeneousComponent R F d k a ∈ potentialFiltration R F C := by
@@ -91,7 +97,7 @@ theorem isClosed_gradeBy (d : S → D) (k : D) :
   rw [h]
   exact isClosed_eq (continuous_homogeneousComponent d k) continuous_id
 
-/-- **Every completed combination is the sum of its homogeneous components**, unconditionally
+/-- *Every completed combination is the sum of its homogeneous components*, unconditionally
 convergent in the potential-cutoff topology: above any potential cutoff only finitely many degrees
 occur among the nonzero coefficients. -/
 theorem hasSum_homogeneousComponent (d : S → D) (a : NovikovModule R F) :
@@ -108,8 +114,8 @@ theorem hasSum_homogeneousComponent (d : S → D) (a : NovikovModule R F) :
   · by_contra h
     exact hdT (hT (hfin.mem_toFinset.2 ⟨s, ⟨Ne.symm h, hs⟩, rfl⟩))
 
-/-- If homogeneous combinations `b k` of degree `k` sum to `a`, then `b k` is the component of
-`a` of degree `k`. -/
+/-- If homogeneous combinations {lean}`b k` of degree {lean}`k` sum to {lean}`a`, then {lean}`b k`
+is the component of {lean}`a` of degree {lean}`k`. -/
 theorem homogeneousComponent_eq_of_hasSum {b : D → NovikovModule R F}
     (hb : ∀ k, b k ∈ gradeBy R F d k) (h : HasSum b a) (k : D) :
     homogeneousComponent R F d k a = b k := by
@@ -123,8 +129,10 @@ theorem homogeneousComponent_eq_of_hasSum {b : D → NovikovModule R F}
   rw [hk] at h'
   exact h'.unique (hasSum_ite_eq k (b k))
 
-/-- **Uniqueness of the homogeneous decomposition.** A family of combinations `b k`, homogeneous
-of degree `k`, sums to `a` exactly when each `b k` is the component of `a` of degree `k`. -/
+/-- *Uniqueness of the homogeneous decomposition.* A family of combinations $`b(k)`, homogeneous of
+degree $`k`, sums to {lean}`a` exactly when each $`b(k)` is the component of {lean}`a` of degree
+$`k`.
+-/
 theorem hasSum_iff_forall_homogeneousComponent_eq {b : D → NovikovModule R F}
     (hb : ∀ k, b k ∈ gradeBy R F d k) :
     HasSum b a ↔ ∀ k, homogeneousComponent R F d k a = b k :=

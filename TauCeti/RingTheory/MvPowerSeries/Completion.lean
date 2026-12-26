@@ -11,32 +11,38 @@ public import Mathlib.RingTheory.MvPowerSeries.Equiv
 import TauCeti.RingTheory.AdicCompletion.Filtered
 import TauCeti.RingTheory.FilteredAlgebra.Map
 import TauCeti.RingTheory.MvPolynomial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial completion as multivariate power series
 
-The completion of a multivariate polynomial ring `R[X_i : i ∈ σ]` along the ideal of variables is
-the power series ring `R⟦X_i : i ∈ σ⟧`, for a commutative coefficient ring `R` and a finite set of
-variables, so in particular for coefficient rings that are monoid algebras.
+The completion of a multivariate polynomial ring $`R[X_i : i \in \sigma]` along the ideal of
+variables is the power series ring $`R[[X_i : i \in \sigma]]`, for a commutative coefficient ring
+$`R` and a finite set of variables, so in particular for coefficient rings that are monoid algebras.
 
 ## Main definitions and results
 
-* `TauCeti.principalCompletionEquiv`: the ring isomorphism from the completion of the polynomial
-  ring along the ideal-power filtration of the ideal of variables to `MvPowerSeries σ R`.
-* `TauCeti.projection_principalCompletionEquiv_symm`: at order `k`, the inverse is total-degree
-  truncation at `k + 1` followed by the quotient map.
-* `TauCeti.principalCompletionEquiv_toCompletion`: the equivalence restricts to the inclusion of
-  polynomials into power series.
-* `RingHom.principalCompletionMap`: a change of coefficients `R →+* S` extends to the completions;
-  `TauCeti.principalCompletionEquiv_map` says that it corresponds to `MvPowerSeries.map`.
+* {forward}`TauCeti.principalCompletionEquiv`: the ring isomorphism from the completion of the
+  polynomial ring along the ideal-power filtration of the ideal of variables to
+  {forward_lean}`MvPowerSeries σ R`.
+* {forward}`TauCeti.projection_principalCompletionEquiv_symm`: at order $`k`, the inverse is
+  total-degree truncation at $`k + 1` followed by the quotient map.
+* {forward}`TauCeti.principalCompletionEquiv_toCompletion`: the equivalence restricts to the
+  inclusion of polynomials into power series.
+* {forward}`RingHom.principalCompletionMap`: a change of coefficients a ring homomorphism from $`R`
+  to $`S` extends to the completions; {forward}`TauCeti.principalCompletionEquiv_map` says that it
+  corresponds to {name}`MvPowerSeries.map`.
 
-The equivalence is the composite of Mathlib's `MvPowerSeries.toAdicCompletionAlgEquiv` with the
-comparison `AdicCompletion.algFiltrationCompletionEquiv` between adic and filtered completions.
+The equivalence is the composite of Mathlib's {name}`MvPowerSeries.toAdicCompletionAlgEquiv` with
+the comparison {name}`AdicCompletion.algFiltrationCompletionEquiv` between adic and filtered
+completions.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`,
-`Mei/RingTheory/MvPowerSeries/Completion.lean` (Apache 2.0). The equivalence is stated for rings
-rather than algebras over the polynomial ring.
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca,
+[Mei/RingTheory/MvPowerSeries/Completion.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/MvPowerSeries/Completion.lean)
+(Apache 2.0). The equivalence is stated for rings rather than algebras over the polynomial ring.
 -/
 
 public section
@@ -53,8 +59,8 @@ noncomputable def principalCompletionEquiv : (𝔉).completion ≃+* MvPowerSeri
   (AdicCompletion.algFiltrationCompletionEquiv (MvPolynomial.idealOfVars σ R)).symm.trans
     (MvPowerSeries.toAdicCompletionAlgEquiv σ R : MvPowerSeries σ R ≃+* _).symm
 
-/-- At order `k`, the inverse equivalence is total-degree truncation at `k + 1` followed by the
-quotient map. -/
+/-- At order {lean}`k`, the inverse equivalence is total-degree truncation at $`k + 1` followed by
+the quotient map. -/
 @[simp]
 theorem projection_principalCompletionEquiv_symm (k : ℕ) (p : MvPowerSeries σ R) :
     (𝔉).projection k ((principalCompletionEquiv σ R).symm p) =
@@ -84,8 +90,8 @@ theorem mk_truncTotal_principalCompletionEquiv (k : ℕ) (x : (𝔉).completion)
       (𝔉).projection k x := by
   rw [← projection_principalCompletionEquiv_symm, RingEquiv.symm_apply_apply]
 
-/-- A polynomial representing the order-`k` projection has the same coefficients as the associated
-power series in every total degree at most `k`. -/
+/-- A polynomial representing the order-{lean}`k` projection has the same coefficients as the
+associated power series in every total degree at most {lean}`k`. -/
 theorem coeff_principalCompletionEquiv_eq_of_projection_eq (x : (𝔉).completion) (k : ℕ)
     (p : MvPolynomial σ R)
     (hp : Ideal.Quotient.mk ((𝔉).ideal (k + 1)) p = (𝔉).projection k x)

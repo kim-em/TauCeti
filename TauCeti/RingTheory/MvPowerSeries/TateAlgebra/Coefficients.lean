@@ -9,31 +9,35 @@ public import TauCeti.Data.Finsupp.Weight
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Coefficients
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coefficient model of the unit-radius Tate algebra
 
-At unit polyradius, restrictedness says exactly that the coefficient family tends to zero along
-the cofinite filter; at a constant radius `ρ`, it says that `‖aₜ‖ ρ^|t|` tends to zero. The
+At unit polyradius, restrictedness says exactly that the coefficient family tends to zero along the
+cofinite filter; at a constant radius $`\rho`, it says that $`\|a_t\| \rho^{|t|}` tends to zero. The
 unit-radius case identifies the native restricted-series module with the model space
-`C₀(WithDiscreteTopology (σ →₀ ℕ), R)`. The identification is linear and isometric for the Gauss
-norm, and it sends a restricted monomial to the corresponding coordinate vector.
+$`C_0(\operatorname{WithDiscreteTopology}(\sigma \to_0 \mathbb{N}), R)`. The identification is
+linear and isometric for the Gauss norm, and it sends a restricted monomial to the corresponding
+coordinate vector.
 
 The construction specializes the module-valued coefficient comparison
-`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.coeffLinearIsometryEquiv`; the family seminorm
+{name}`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.coeffLinearIsometryEquiv`; the family seminorm
 agrees with the Gauss norm on the native restricted-series subring.
 
-The discrete-topology wrapper is essential when `σ` is infinite: the exponent type may carry a
+The discrete-topology wrapper is essential when $`\sigma` is infinite: the exponent type may carry a
 different topology from its use here as the discrete index of a null family.
 
 ## Main result
 
-* `TauCeti.MvPowerSeries.restrictedCoeffLinearIsometryEquiv`: the coefficient linear isometry
-  between unit-radius restricted series and null coefficient families.
+* {forward}`TauCeti.MvPowerSeries.restrictedCoeffLinearIsometryEquiv`: the coefficient linear
+  isometry between unit-radius restricted series and null coefficient families.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section
@@ -52,8 +56,8 @@ theorem isRestricted_one_iff {f : MvPowerSeries σ R} :
     IsRestricted (fun _ ↦ 1) f ↔ Tendsto (fun t ↦ ‖coeff t f‖) cofinite (𝓝 0) := by
   simp [IsRestricted]
 
-/-- Restrictedness at a constant radius `ρ`: the weighted coefficient norms `‖aᵥ‖ ρ^|ν|` tend to
-zero. The case `ρ = 1` is `isRestricted_one_iff`. -/
+/-- Restrictedness at a constant radius {lean}`ρ`: the weighted coefficient norms
+$`\|a_\nu\| \rho^{|\nu|}` tend to zero. The case $`\rho = 1` is {name}`isRestricted_one_iff`. -/
 theorem isRestricted_const_iff {f : MvPowerSeries σ R} {ρ : ℝ} :
     IsRestricted (fun _ : σ ↦ ρ) f ↔
       Tendsto (fun t : σ →₀ ℕ ↦ ‖coeff t f‖ * ρ ^ t.degree) cofinite (𝓝 0) := by
@@ -63,9 +67,9 @@ section NormBound
 
 variable {σ R : Type*} [Semiring R] [Norm R]
 
-/-- **Geometric decay gives a radius.** The decay `‖aᵥ‖ ≤ q ^ ⌊|ν| / c⌋` of the coefficients of a
-series, for `0 < q < 1` and `c > 0`, gives a radius `ρ > 1` and a constant `C` with
-`‖aᵥ‖ ≤ C ρ^{-|ν|}`. -/
+/-- *Geometric decay gives a radius.* The decay $`\|a_\nu\| \le q^{\lfloor |\nu| / c \rfloor}` of
+the coefficients of a series, for $`0 < q < 1` and $`c > 0`, gives a radius $`\rho > 1` and a
+constant {name}`C` with $`\|a_v\| \le C \rho^{-|\nu|}`. -/
 theorem exists_norm_coeff_le_mul_inv_pow_of_le_pow {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
     {c : ℕ} (hc : 0 < c) {f : MvPowerSeries σ R} (h : ∀ t, ‖coeff t f‖ ≤ q ^ (t.degree / c)) :
     ∃ ρ : ℝ, 1 < ρ ∧ ∃ C : ℝ, ∀ t, ‖coeff t f‖ ≤ C * (ρ ^ t.degree)⁻¹ := by

@@ -11,37 +11,43 @@ import Mathlib.RingTheory.Polynomial.RationalRoot
 import TauCeti.Algebra.Colimit.Ring.Basic
 import TauCeti.RingTheory.IntegralClosure.DirectLimit
 import TauCeti.RingTheory.Localization.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directed colimits of normal rings
 
-A ring `R` is *normal* when its localization at every prime is an integrally closed domain
-(Stacks, Definition 10.37.11 (00GV)); this is the condition
-`∀ p [p.IsPrime], IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)`,
-which `TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization` identifies with the
-normality of `Spec R`. This file shows that a directed colimit of normal rings is normal
-(Stacks, Lemma 10.37.17 (037D)). No Noetherian hypothesis is made.
+A ring $`R` is _normal_ when its localization at every prime is an integrally closed domain (Stacks,
+Definition 10.37.11 (00GV)); this is the condition
+{lean}`∀ {R : Type _} [CommRing R] (p : Ideal R) [p.IsPrime], IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)`,
+which
+{name (scope := "TauCeti.AlgebraicGeometry.Scheme.Normal")}`TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization`
+identifies with the normality of $`\operatorname{Spec} R`. This file shows that a directed colimit
+of normal rings is normal (Stacks, Lemma 10.37.17 (037D)). No Noetherian hypothesis is made.
 
-The colimit is described elementwise: ring maps `φ i : G i →+* R` compatible with the transition
-maps `f i j`, such that every element of `R` comes from some `G i`, and an element of `G i` sent
-to `0` in `R` is sent to `0` in some `G j`. For a nonempty directed system, Mathlib's
-`Ring.DirectLimit` is such a colimit, and so is a ring that is the directed union of subrings. For
-an empty index set the direct limit is `ℤ` (`Ring.DirectLimit.ringEquivIntOfIsEmpty`).
+The colimit is described elementwise: ring maps $`\varphi(i)` from $`G(i)` to $`R` compatible with
+the transition maps $`f(i, j)`, such that every element of $`R` comes from some $`G(i)`, and an
+element of $`G(i)` sent to $`0` in $`R` is sent to $`0` in some $`G(j)`. For a nonempty directed
+system, Mathlib's {name}`Ring.DirectLimit` is such a colimit, and so is a ring that is the directed
+union of subrings. For an empty index set the direct limit is $`\mathbb{Z}`
+({name}`Ring.DirectLimit.ringEquivIntOfIsEmpty`).
 
-For a prime `P` of `R` with preimages `P_i` in `G i`, the local ring `R_P` is again such a colimit
-of the local rings `(G i)_{P_i}`. A relation `a * b = 0` in a colimit of domains holds at some
-stage, where one factor vanishes; and if `a / b` satisfies a monic equation over a colimit of
-integrally closed domains, the cleared equation `aⁿ + c₁ aⁿ⁻¹ b + ⋯ + cₙ bⁿ = 0` holds at some
-stage `j`, where `b` is nonzero, so `a = c * b` already in `G j`. These two steps are
-`TauCeti.isDomain_of_directed` (in `TauCeti/Algebra/Colimit/Ring/Basic.lean`) and
-`TauCeti.isIntegrallyClosed_of_directed` (in `TauCeti/RingTheory/IntegralClosure/DirectLimit.lean`).
+For a prime $`P` of $`R` with preimages $`P_i` in $`G(i)`, the local ring $`R_P` is again such a
+colimit of the local rings $`(G i)_{P_i}`. A relation $`a \cdot b = 0` in a colimit of domains holds
+at some stage, where one factor vanishes; and if $`a / b` satisfies a monic equation over a colimit
+of integrally closed domains, the cleared equation $`a^n + c_1 a^{n-1} b + \cdots + c_n b^n = 0`
+holds at some stage $`j`, where $`b` is nonzero, so $`a = c \cdot b` already in $`G(j)`. These two
+steps are {name}`TauCeti.isDomain_of_directed` (in {module}`TauCeti.Algebra.Colimit.Ring.Basic`) and
+{name}`TauCeti.isIntegrallyClosed_of_directed` (in
+{module}`TauCeti.RingTheory.IntegralClosure.DirectLimit`).
 
 ## Main results
 
-* `TauCeti.forall_isDomain_and_isIntegrallyClosed_of_directed`: a directed colimit of normal rings
-  is normal (Stacks, Lemma 10.37.17 (037D)).
-* `TauCeti.forall_isDomain_and_isIntegrallyClosed_directLimit`: the same for
-  `Ring.DirectLimit`.
+* {forward}`TauCeti.forall_isDomain_and_isIntegrallyClosed_of_directed`: a directed colimit of
+  normal rings is normal (Stacks, Lemma 10.37.17 (037D)).
+* {forward}`TauCeti.forall_isDomain_and_isIntegrallyClosed_directLimit`: the same for
+  {name}`Ring.DirectLimit`.
 
 ## References
 
@@ -56,11 +62,11 @@ namespace TauCeti
 variable {ι : Type*} [Preorder ι] [IsDirectedOrder ι] {G : ι → Type*} [∀ i, CommRing (G i)]
   {R : Type*} [CommRing R]
 
-/-- **A directed colimit of normal rings is normal**: if every localization of every `G i` at a
-prime is an integrally closed domain, then so is every localization of `R` at a prime. Here `R` is
-the colimit of the directed system `(G i, f)` along `φ`: every element of `R` comes from some
-`G i`, and an element of `G i` sent to `0` in `R` is sent to `0` in some `G j`. No Noetherian
-hypothesis is made. Stacks, Lemma 10.37.17 (037D). -/
+/-- *A directed colimit of normal rings is normal*: if every localization of every $`G(i)` at a
+prime is an integrally closed domain, then so is every localization of {lean}`R` at a prime. Here
+{lean}`R` is the colimit of the directed system $`(G(i), f)` along {lean}`φ`: every element of
+{lean}`R` comes from some $`G(i)`, and an element of $`G(i)` sent to $`0` in {lean}`R` is sent to
+$`0` in some $`G(j)`. No Noetherian hypothesis is made. Stacks, Lemma 10.37.17 (037D). -/
 @[stacks 037D]
 theorem forall_isDomain_and_isIntegrallyClosed_of_directed (f : ∀ i j, i ≤ j → G i →+* G j)
     [DirectedSystem G fun i j h ↦ f i j h] (φ : ∀ i, G i →+* R)
@@ -117,9 +123,9 @@ theorem forall_isDomain_and_isIntegrallyClosed_of_directed (f : ∀ i j, i ≤ j
   exact ⟨isDomain_of_directed g ψ hψ hsurj' hker',
     isIntegrallyClosed_of_directed g ψ hψ hsurj' hker'⟩
 
-/-- **The direct limit of a directed system of normal rings is normal**: if every localization of
-every `G i` at a prime is an integrally closed domain, then so is every localization of
-`Ring.DirectLimit G f` at a prime. Stacks, Lemma 10.37.17 (037D). -/
+/-- *The direct limit of a directed system of normal rings is normal*: if every localization of
+every $`G(i)` at a prime is an integrally closed domain, then so is every localization of
+{lean}`Ring.DirectLimit G fun i j h ↦ f i j h` at a prime. Stacks, Lemma 10.37.17 (037D). -/
 @[stacks 037D]
 theorem forall_isDomain_and_isIntegrallyClosed_directLimit
     (f : ∀ i j, i ≤ j → G i →+* G j) [DirectedSystem G fun i j h ↦ f i j h]

@@ -12,41 +12,51 @@ public import TauCeti.RingTheory.NoetherNormalization.Cone.Basic
 import TauCeti.RingTheory.Ideal.MinimalPrime.Finite
 import TauCeti.RingTheory.Localization.Defs
 
+set_option doc.verso true
+
 /-!
 # Cone Noether normalization at a generic point
 
-Let `A` be a reduced algebra over an infinite field `k` with finitely many minimal primes (for
-instance a reduced Noetherian `k`-algebra), and let `q` be a minimal prime of `A`, the generic point
-of an irreducible component of `Spec A`. A tuple `w₀ : ι → A` not wholly in `q` becomes a cone
-Noether normalization at that generic point after inverting one element: there are `β : A`, an
-injective chart `κ : A_β →ₐ[k] κ(q)` into the residue field of `q` that restricts to the residue
-map on `A`, linear forms `Λ` over `k`, and a unit rescaling `w` of `w₀` in `A_β` with
-`∑ i, Λ 0 i • w i = 1`, such that `κ ∘ w` is a cone Noether normalization by `Λ` on which the
-residue image of `w₀` lies (`TauCeti.exists_isNoetherNormalization_generic`).
+Let $`A` be a reduced algebra over an infinite field $`k` with finitely many minimal primes (for
+instance a reduced Noetherian $`k`-algebra), and let $`q` be a minimal prime of $`A`, the generic
+point of an irreducible component of $`\operatorname{Spec} A`. A tuple $`w_0 : \iota \to A` not
+wholly in $`q` becomes a cone Noether normalization at that generic point after inverting one
+element: there are $`\beta : A`, an injective $`k`-algebra chart $`\kappa : A_{\beta} \to \kappa(q)`
+into the residue field of $`q` that restricts to the residue map on $`A`, linear forms $`\Lambda`
+over $`k`, and a unit rescaling $`w` of $`w_0` in $`A_{\beta}` with
+$`\sum_i \Lambda(0)(i) \cdot w(i) = 1`, such that $`\kappa \circ w` is a cone Noether
+normalization by $`\Lambda` on which the residue image of $`w_0` lies
+({forward}`TauCeti.exists_isNoetherNormalization_generic`).
 
-The element `β` is `γ * c`, where `γ ∉ q` kills `q`
-(`Ideal.exists_notMem_forall_mul_eq_zero_of_mem_minimalPrimes`) and `c = ∑ i, Λ 0 i • w₀ i`; the
-chart is injective because `γ * c` annihilates the kernel of the residue map
-(`IsLocalization.lift_injective_of_mul_eq_zero`).
+The element $`\beta` is $`\gamma c`, where $`\gamma \notin q` kills $`q`
+({name}`Ideal.exists_notMem_forall_mul_eq_zero_of_mem_minimalPrimes`) and
+$`c = \sum_i \Lambda(0)(i) \cdot w_0(i)`; the chart is injective because $`\gamma c` annihilates
+the kernel of the residue map ({name}`IsLocalization.lift_injective_of_mul_eq_zero`).
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026
-  Anthropic, PBC), file `src/Lib/Cohomology/PointClass/LinearIndependence.lean`
-  (`New.Variety.exists_generic_chart`), through the closed TauCetiProject/TauCeti#52226 by
-  weiwensangsang.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean (Apache 2.0, Copyright 2026
+  Anthropic, PBC), file
+  [src/Lib/Cohomology/PointClass/LinearIndependence.lean][grh-LinearIndependence]
+  ([New.Variety.exists\_generic\_chart][grh-LinearIndependence-83]), through the closed
+  TauCetiProject/TauCeti#52226 by weiwensangsang.
+
+[grh-LinearIndependence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/PointClass/LinearIndependence.lean
+[grh-LinearIndependence-83]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/PointClass/LinearIndependence.lean#L83
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **Cone Noether normalization at a generic point.** Let `A` be a reduced algebra over an
-infinite field `k` with finitely many minimal primes, `q` a minimal prime of `A`, and `w₀ : ι → A`
-a tuple not wholly in `q`. Then there are `β : A`, an injective `κ : A_β →ₐ[k] κ(q)` restricting
-to the residue map on `A`, linear forms `Λ`, and `w : ι → A_β` equal to `w₀` up to a unit of `A_β`,
-such that `∑ i, Λ 0 i • w i = 1`, `κ ∘ w` is a cone Noether normalization by `Λ`, and the residue
-image of `w₀` lies on the cone of `κ ∘ w`. -/
+/-- *Cone Noether normalization at a generic point.* Let {lean}`A` be a reduced algebra over an
+infinite field {lean}`k` with finitely many minimal primes, {lean}`q` a minimal prime of {lean}`A`,
+and $`w_0 : \iota \to A` a tuple not wholly in {lean}`q`. Then there are $`\beta : A`, an injective
+$`k`-algebra map $`\kappa : A_{\beta} \to \kappa(q)` restricting to the residue map on {lean}`A`,
+linear forms $`\Lambda`, and $`w : \iota \to A_{\beta}` equal to {lean}`w₀` up to a unit of
+$`A_{\beta}`, such that $`\sum_i \Lambda(0, i) \cdot w(i) = 1`, $`\kappa \circ w` is a cone Noether
+normalization by $`\Lambda`, and the residue image of {lean}`w₀` lies on the cone of
+$`\kappa \circ w`. -/
 theorem exists_isNoetherNormalization_generic {k A ι : Type*} [Field k] [Infinite k] [CommRing A]
     [Algebra k A] [IsReduced A] [Fintype ι] (hfin : (minimalPrimes A).Finite) (q : Ideal A)
     [q.IsPrime] (hq : q ∈ minimalPrimes A) {w₀ : ι → A} (hw₀ : ∃ i, w₀ i ∉ q) :

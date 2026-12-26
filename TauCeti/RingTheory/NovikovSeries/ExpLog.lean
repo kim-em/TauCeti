@@ -12,71 +12,78 @@ public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
 public import TauCeti.Topology.Algebra.IsUniformGroup.Subring
 public import TauCeti.Topology.Algebra.TopologicallyNilpotent.ExpLog
 import TauCeti.RingTheory.NovikovSeries.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential and logarithm of Novikov series
 
-Let `K` be a commutative `ℚ`-algebra, `H` an additive commutative monoid and `N : H →+ ℝ` a
-period homomorphism. The nonnegative subring of the Novikov ring `Nov(K, H, N)` is a complete,
-separated, linearly topologized `ℚ`-algebra, and the series of its positive ideal are
-topologically nilpotent. So the general theory of the exponential and logarithm of topologically
-nilpotent elements applies (`TauCeti/Topology/Algebra/TopologicallyNilpotent/ExpLog.lean`): for
-`a` in the positive ideal, the series of Mathlib's exponential `NormedSpace.exp` and logarithm
-`NormedSpace.log`
+Let $`K` be a commutative $`\mathbb{Q}`-algebra, $`H` an additive commutative monoid and $`N`, an
+additive monoid homomorphism from $`H` to $`\mathbb{R}`, a period homomorphism. The nonnegative
+subring of the Novikov ring $`\operatorname{Nov}(K, H, N)` is a complete, separated, linearly
+topologized $`\mathbb{Q}`-algebra, and the series of its positive ideal are topologically nilpotent.
+So the general theory of the exponential and logarithm of topologically nilpotent elements applies
+({module}`TauCeti.Topology.Algebra.TopologicallyNilpotent.ExpLog`): for $`a` in the positive ideal,
+the series of Mathlib's exponential {name}`NormedSpace.exp` and logarithm {name}`NormedSpace.log`
 
-`exp a = ∑ aⁿ / n!`,    `log (1 + a) = ∑ (-1)ⁿ⁺¹ aⁿ / n`
+$`\exp(a) = \sum a^n / n!`,    $`\log(1 + a) = \sum (-1)^{n+1} a^n / n`
 
 converge in the period topology, and the exponential is an isomorphism from the additive group of
-the positive ideal onto its principal unit group of units `u` with `u - 1` in the positive ideal,
-with inverse the logarithm (`TauCeti.NovikovSeries.expMulEquiv`). The dynamical zeta function of a
-closed one-form is defined as the exponential of a rational logarithmic series of periodic orbits
-lying in the positive ideal; by this isomorphism it is a principal unit.
+the positive ideal onto its principal unit group of units $`u` with $`u - 1` in the positive ideal,
+with inverse the logarithm ({forward}`TauCeti.NovikovSeries.expMulEquiv`). The dynamical zeta
+function of a closed one-form is defined as the exponential of a rational logarithmic series of
+periodic orbits lying in the positive ideal; by this isomorphism it is a principal unit.
 
-The degree derivations of `TauCeti/RingTheory/NovikovSeries/Derivation.lean` are continuous, so
-they differentiate the logarithm of a principal unit logarithmically: `u * D (log u) = D u`
-(`TauCeti.NovikovSeries.mul_degreeDerivation_log`).
+The degree derivations of {module}`TauCeti.RingTheory.NovikovSeries.Derivation` are continuous, so
+they differentiate the logarithm of a principal unit logarithmically: $`u \cdot D(\log u) = D(u)`
+({forward}`TauCeti.NovikovSeries.mul_degreeDerivation_log`).
 
-On series in one monomial the exponential is the formal one. For an exponent `γ` of positive
-period and a power series `f` without constant term, the series map `f ↦ f(e^γ)`
-(`TauCeti.NovikovSeries.ofPowerSeries`) sends the formal exponential `(exp K).subst f` of Mathlib
-to `exp (f(e^γ))` (`TauCeti.NovikovSeries.ofPowerSeries_subst_exp`), since both have the
-coefficients of `∑ fⁿ / n!`. This is how a zeta function defined in a Novikov ring is compared
-with one defined as a formal power series, such as the Lefschetz zeta function of a map.
+On series in one monomial the exponential is the formal one. For an exponent $`\gamma` of positive
+period and a power series $`f` without constant term, the series map $`f \mapsto f(e^{\gamma})`
+({name}`TauCeti.NovikovSeries.ofPowerSeries`) sends the formal exponential {name}`PowerSeries.exp`
+$`K` substituted with $`f` via {name}`PowerSeries.subst` of Mathlib to $`\exp (f(e^{\gamma}))`
+({forward}`TauCeti.NovikovSeries.ofPowerSeries_subst_exp`), since both have the coefficients of
+$`\sum f^n / n!`. This is how a zeta function defined in a Novikov ring is compared with one defined
+as a formal power series, such as the Lefschetz zeta function of a map.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.expMulEquiv`: the exponential, as an isomorphism from the additive group
-  of the positive ideal onto its principal unit group, with inverse the logarithm.
+* {forward}`TauCeti.NovikovSeries.expMulEquiv`: the exponential, as an isomorphism from the additive
+  group of the positive ideal onto its principal unit group, with inverse the logarithm.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.coe_exp_nonnegSubring`: the exponential of a series of the nonnegative
-  subring does not depend on whether it is computed in the nonnegative subring or in the Novikov
-  ring.
-* `TauCeti.NovikovSeries.coe_log_nonnegSubring`: the analogous compatibility for the logarithm.
-* `TauCeti.NovikovSeries.support_exp_subset`, `TauCeti.NovikovSeries.support_log_subset`: the
-  totalized exponential and logarithm preserve support in an additive submonoid or subgroup of
-  the exponent monoid, without a positivity assumption.
-* `TauCeti.NovikovSeries.exp_add_of_mem_posIdeal`: on the positive ideal, the exponential carries
-  sums to products in the Novikov series.
-* `TauCeti.NovikovSeries.hasSum_log_one_sub`: for `a` in the positive ideal,
-  `log (1 - a) = -∑ aⁿ⁺¹ / (n + 1)` in the Novikov series.
-* `TauCeti.NovikovSeries.hasSum_log_one_add_single` and
-  `TauCeti.NovikovSeries.coeff_log_one_add_single_succ_nsmul`: for `N A > 0`,
-  `log (1 + β e^A) = ∑ₙ (-1)ⁿ βⁿ⁺¹ / (n + 1) e^((n + 1) • A)`.
-* `TauCeti.NovikovSeries.mul_degreeDerivation_log`: the logarithmic derivative of the logarithm
-  along a degree derivation.
-* `TauCeti.NovikovSeries.exp_sub_exp_mem_periodFiltration_iff`: for series of the positive ideal,
-  `exp a` and `exp b` agree below a period cutoff exactly when `a` and `b` do.
-* `TauCeti.NovikovSeries.mapRingHom_exp`: the pushforward along a coefficient map and a
+* {forward}`TauCeti.NovikovSeries.coe_exp_nonnegSubring`: the exponential of a series of the
+  nonnegative subring does not depend on whether it is computed in the nonnegative subring or in the
+  Novikov ring.
+* {forward}`TauCeti.NovikovSeries.coe_log_nonnegSubring`: the analogous compatibility for the
+  logarithm.
+* {forward}`TauCeti.NovikovSeries.support_exp_subset`,
+  {forward}`TauCeti.NovikovSeries.support_log_subset`: the totalized exponential and logarithm
+  preserve support in an additive submonoid or subgroup of the exponent monoid, without a positivity
+  assumption.
+* {forward}`TauCeti.NovikovSeries.exp_add_of_mem_posIdeal`: on the positive ideal, the exponential
+  carries sums to products in the Novikov series.
+* {forward}`TauCeti.NovikovSeries.hasSum_log_one_sub`: for $`a` in the positive ideal,
+  $`\log(1 - a) = -\sum a^{n+1} / (n + 1)` in the Novikov series.
+* {forward}`TauCeti.NovikovSeries.hasSum_log_one_add_single` and
+  {forward}`TauCeti.NovikovSeries.coeff_log_one_add_single_succ_nsmul`: for $`N(A) > 0`,
+  $`\log(1 + \beta e^A) = \sum_n (-1)^n \beta^{n+1} / (n + 1) \, e^{(n + 1) \cdot A}`.
+* {forward}`TauCeti.NovikovSeries.mul_degreeDerivation_log`: the logarithmic derivative of the
+  logarithm along a degree derivation.
+* {forward}`TauCeti.NovikovSeries.exp_sub_exp_mem_periodFiltration_iff`: for series of the positive
+  ideal, $`\exp a` and $`\exp b` agree below a period cutoff exactly when $`a` and $`b` do.
+* {forward}`TauCeti.NovikovSeries.mapRingHom_exp`: the pushforward along a coefficient map and a
   period-rescaling exponent map commutes with the exponential of a series of the positive ideal.
-* `TauCeti.NovikovSeries.toPowerSeries_exp`, `TauCeti.NovikovSeries.ofPowerSeries_subst_exp`: on
-  series in one monomial `e^γ` of positive period, the exponential is the formal exponential
-  `PowerSeries.exp` of Mathlib, substituted.
+* {forward}`TauCeti.NovikovSeries.toPowerSeries_exp`,
+  {forward}`TauCeti.NovikovSeries.ofPowerSeries_subst_exp`: on series in one monomial $`e^{\gamma}`
+  of positive period, the exponential is the formal exponential {name}`PowerSeries.exp` of Mathlib,
+  substituted.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -140,21 +147,21 @@ end Ring
 variable {H K : Type*} [AddCommMonoid H] {N : H →+ ℝ} [CommRing K] [Algebra ℚ K]
 
 variable (K N) in
-/-- **Exponential and logarithm** of Novikov series: over a `ℚ`-algebra `K`, the exponential is
-an isomorphism from the additive group of the positive ideal onto its principal unit group in the
-nonnegative subring, with inverse the logarithm. This is `Ideal.expMulEquiv` for the positive
-ideal, whose series are topologically nilpotent. -/
+/-- *Exponential and logarithm* of Novikov series: over a $`\mathbb{Q}`-algebra {lean}`K`, the
+exponential is an isomorphism from the additive group of the positive ideal onto its principal unit
+group in the nonnegative subring, with inverse the logarithm. This is {name}`Ideal.expMulEquiv` for
+the positive ideal, whose series are topologically nilpotent. -/
 def expMulEquiv : Multiplicative (posIdeal K N) ≃* (posIdeal K N).principalUnitGroup :=
   (posIdeal K N).expMulEquiv fun _ => isTopologicallyNilpotent_of_mem_posIdeal'
 
-/-- `TauCeti.NovikovSeries.expMulEquiv` sends `a` to the unit `exp a`. -/
+/-- {name}`TauCeti.NovikovSeries.expMulEquiv` sends {lean}`a` to the unit $`\exp a`. -/
 @[simp]
 theorem coe_expMulEquiv_apply (a : posIdeal K N) :
     ((expMulEquiv K N (.ofAdd a) : (nonnegSubring K N)ˣ) : nonnegSubring K N) =
       NormedSpace.exp (a : nonnegSubring K N) :=
   Ideal.coe_expMulEquiv_apply _ _ a
 
-/-- The inverse of `TauCeti.NovikovSeries.expMulEquiv` sends a unit `u` to `log u`. -/
+/-- The inverse of {name}`TauCeti.NovikovSeries.expMulEquiv` sends a unit {lean}`u` to $`\log u`. -/
 @[simp]
 theorem coe_expMulEquiv_symm_apply (u : (posIdeal K N).principalUnitGroup) :
     (((expMulEquiv K N).symm u).toAdd : nonnegSubring K N) =
@@ -172,8 +179,8 @@ theorem exp_add_of_mem_posIdeal {a b : nonnegSubring K N} (ha : a ∈ posIdeal K
       (isTopologicallyNilpotent_of_mem_posIdeal' hb),
     Subring.coe_mul, coe_exp_nonnegSubring, coe_exp_nonnegSubring]
 
-/-- For a series `a` of the positive ideal, the logarithm of `1 - a` in the Novikov series is
-`-∑ₙ aⁿ⁺¹ / (n + 1)`. -/
+/-- For a series {lean}`a` of the positive ideal, the logarithm of $`1 - a` in the Novikov series is
+$`-\sum_n a^{n+1} / (n + 1)`. -/
 theorem hasSum_log_one_sub {a : nonnegSubring K N} (ha : a ∈ posIdeal K N) :
     HasSum (fun n : ℕ => -(((n + 1 : ℕ) : ℚ)⁻¹ • (a : NovikovSeries K H N) ^ (n + 1)))
       (NormedSpace.log (1 - (a : NovikovSeries K H N))) := by
@@ -186,8 +193,9 @@ theorem hasSum_log_one_sub {a : nonnegSubring K N} (ha : a ∈ posIdeal K N) :
       SubmonoidClass.coe_pow]
   · simp
 
-/-- **The logarithm of `1 + β e^A`**, for `N A > 0`, is the series
-`∑ₙ (-1)ⁿ βⁿ⁺¹ / (n + 1) e^((n + 1) • A) = β e^A - β² e^(2A) / 2 + ⋯`. -/
+/-- *The logarithm of $`1 + \beta e^A`*, for {lean}`N A > 0`, is the series
+$`\sum_n (-1)^n \beta^{n+1} / (n + 1) \, e^{(n + 1) \cdot A} = \beta e^A - \beta^2 e^{2A} / 2 + \cdots`.
+-/
 theorem hasSum_log_one_add_single {A : H} (hA : 0 < N A) (β : K) :
     HasSum (fun n : ℕ => (single ((n + 1) • A) ((-1) ^ n * (((n + 1 : ℕ) : ℚ)⁻¹ • β ^ (n + 1))) :
         NovikovSeries K H N))
@@ -206,7 +214,8 @@ theorem hasSum_log_one_add_single {A : H} (hA : 0 < N A) (β : K) :
     rw [single_neg, sub_neg_eq_add]
   rwa [funext hterm, hone] at hlog
 
-/-- The coefficient of `log (1 + β e^A)` at `(n + 1) • A` is `(-1)ⁿ βⁿ⁺¹ / (n + 1)`. -/
+/-- The coefficient of $`\log(1 + \beta(e)^A)` at $`(n + 1) \cdot A` is
+$`(-1)^n \beta^{n+1} / (n + 1)`. -/
 theorem coeff_log_one_add_single_succ_nsmul {A : H} (hA : 0 < N A) (β : K) (n : ℕ) :
     (NormedSpace.log (1 + single A β : NovikovSeries K H N)).coeff ((n + 1) • A) =
       (-1) ^ n * (((n + 1 : ℕ) : ℚ)⁻¹ • β ^ (n + 1)) :=
@@ -215,7 +224,7 @@ theorem coeff_log_one_add_single_succ_nsmul {A : H} (hA : 0 < N A) (β : K) (n :
     (hasSum_log_one_add_single hA β) n
 
 /-- A degree derivation differentiates the logarithm of a principal unit of the nonnegative
-subring logarithmically: `u * D (log u) = D u`, read in the Novikov series. -/
+subring logarithmically: $`u \cdot D(\log u) = D(u)`, read in the Novikov series. -/
 theorem mul_degreeDerivation_log (ℓ : H →+ K) {u : nonnegSubring K N}
     (hu : u - 1 ∈ posIdeal K N) :
     (u : NovikovSeries K H N) * degreeDerivation ℓ (NormedSpace.log (u : NovikovSeries K H N)) =
@@ -225,9 +234,9 @@ theorem mul_degreeDerivation_log (ℓ : H →+ K) {u : nonnegSubring K N}
       (nonnegDegreeDerivation ℓ) (continuous_nonnegDegreeDerivation ℓ))
   simpa only [Subring.coe_mul, coe_nonnegDegreeDerivation, coe_log_nonnegSubring] using this
 
-/-- **Exponentials agree below a cutoff exactly when their arguments do.** For series `a` and `b`
-of the positive ideal and a cutoff `C`, the coefficients of `exp a` and `exp b` of period below
-`C` agree if and only if those of `a` and `b` do. -/
+/-- *Exponentials agree below a cutoff exactly when their arguments do.* For series {lean}`a` and
+{lean}`b` of the positive ideal and a cutoff {lean}`C`, the coefficients of $`\exp a` and $`\exp b`
+of period below {lean}`C` agree if and only if those of {lean}`a` and {lean}`b` do. -/
 theorem exp_sub_exp_mem_periodFiltration_iff {a b : nonnegSubring K N} (ha : a ∈ posIdeal K N)
     (hb : b ∈ posIdeal K N) {C : ℝ} :
     NormedSpace.exp (a : NovikovSeries K H N) - NormedSpace.exp (b : NovikovSeries K H N) ∈
@@ -256,9 +265,9 @@ section Map
 
 variable {H' K' : Type*} [AddCommMonoid H'] {N' : H' →+ ℝ} [CommRing K'] [Algebra ℚ K']
 
-/-- **Naturality of the exponential.** The pushforward along a ring homomorphism `ρ` of
-coefficients and an exponent homomorphism `φ` rescaling periods commutes with the exponential of
-a series of the positive ideal: `P_(ρ,φ) (exp a) = exp (P_(ρ,φ) a)`. -/
+/-- *Naturality of the exponential.* The pushforward along a ring homomorphism {lean}`ρ` of
+coefficients and an exponent homomorphism {lean}`φ` rescaling periods commutes with the exponential
+of a series of the positive ideal: $`P_{\rho,\varphi} (\exp a) = \exp (P_{\rho,\varphi} a)`. -/
 theorem mapRingHom_exp (ρ : K →+* K') (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
     {a : nonnegSubring K N} (ha : a ∈ posIdeal K N) :
     mapRingHom ρ φ hφ (NormedSpace.exp (a : NovikovSeries K H N)) =
@@ -273,9 +282,10 @@ section PowerSeries
 
 open scoped PowerSeries
 
-/-- **The exponential of a power series.** For a Novikov series on `ℕ` without constant term,
-read as a power series, the exponential `∑ aⁿ / n!` in the period topology is the formal
-exponential: `exp a = (exp K).subst a`. -/
+/-- *The exponential of a power series.* For a Novikov series on $`\mathbb{N}` without constant
+term, read as a power series, the exponential $`\sum a^n / n!` in the period topology is the formal
+exponential:
+{lean}`toPowerSeries (NormedSpace.exp a) = (PowerSeries.exp K).subst (toPowerSeries a)`. -/
 theorem toPowerSeries_exp {a : NovikovSeries K ℕ (Nat.castAddMonoidHom ℝ)} (ha : a.coeff 0 = 0) :
     toPowerSeries (NormedSpace.exp a) = (PowerSeries.exp K).subst (toPowerSeries a) := by
   let b : nonnegSubring K (Nat.castAddMonoidHom ℝ) := ⟨a, mem_nonnegSubring_nat a⟩
@@ -294,9 +304,10 @@ theorem toPowerSeries_exp {a : NovikovSeries K ℕ (Nat.castAddMonoidHom ℝ)} (
   rw [coeff_smul, PowerSeries.coeff_exp, ← map_pow, coeff_toPowerSeries, algebraMap_smul,
     one_div]
 
-/-- **The series map commutes with the exponential.** For an exponent `γ` of positive period and
-a power series `f` without constant term, the image at `e^γ` of the formal exponential
-`(exp K).subst f` is the exponential of the image of `f`. -/
+/-- *The series map commutes with the exponential.* For an exponent {lean}`γ` of positive period and
+a power series {lean}`f` without constant term, the image at $`e^{\gamma}` of the formal exponential
+{name}`PowerSeries.exp` $`K` substituted with $`f` via {name}`PowerSeries.subst` is the exponential
+of the image of {lean}`f`. -/
 theorem ofPowerSeries_subst_exp {γ : H} (hγ : 0 < N γ) {f : K⟦X⟧}
     (hf : PowerSeries.constantCoeff f = 0) :
     ofPowerSeries γ hγ ((PowerSeries.exp K).subst f) =

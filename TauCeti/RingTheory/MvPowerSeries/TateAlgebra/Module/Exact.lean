@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm
 
+set_option doc.verso true
+
 /-!
 # Exactness of restricted coefficient families
 
@@ -15,14 +17,14 @@ families coefficientwise. Consequently, restricted families preserve an exact pa
 linear maps when the first map has uniformly bounded lifts on its range. Algebraic exactness
 alone would not ensure decay of the lifted coefficients.
 
-The results allow seminormed coefficient modules, arbitrary variable sets and arbitrary radii.
-The convolution compatibility in `Module.Norm` makes coefficient maps linear over scalar
-restricted series for ultrametric modules. The criterion then applies to presentations of
-modules over restricted-series algebras.
+The results allow seminormed coefficient modules, arbitrary variable sets and arbitrary radii. The
+convolution compatibility in {module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm`
+makes coefficient maps linear over scalar restricted series for ultrametric modules. The criterion
+then applies to presentations of modules over restricted-series algebras.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §§3.7.2–3.7.3, 5.1.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §§3.7.2–3.7.3, 5.1.1.
 -/
 
 public section

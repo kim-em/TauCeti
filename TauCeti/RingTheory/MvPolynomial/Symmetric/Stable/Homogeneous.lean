@@ -13,23 +13,25 @@ set_option doc.verso true
 /-!
 # Homogeneous symmetric functions and their specializations
 
-The ring `Λ_R` of symmetric functions over a commutative semiring `R` is the direct sum of its
-homogeneous components `Λⁿ`. As a submodule of `Λ_R`, the component of degree `n` is the summand
-`DirectSum.summand R (fun k => TauCeti.stableSymmetricSubmodule R k) n`. This file shows that
-membership in it can be tested in finite alphabets.
+The ring $`\Lambda_R` of symmetric functions over a commutative semiring $`R` is the direct sum of
+its homogeneous components $`\Lambda^n`. As a submodule of $`\Lambda_R`, the component of degree
+$`n` is the summand {name}`DirectSum.summand` at $`n` of the family
+{name}`TauCeti.stableSymmetricSubmodule`. This file shows that membership in it can be tested in
+finite alphabets.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.mem_summand_iff_forall_isHomogeneous_specialization`: a symmetric
-  function has degree `n` exactly when all its specializations to finitely many variables are
-  homogeneous of degree `n`.
+* {name}`TauCeti.SymmetricFunction.mem_summand_iff_forall_isHomogeneous_specialization`: a
+  symmetric function has degree $`n` exactly when all its specializations to finitely many
+  variables are homogeneous of degree $`n`.
 
 ## Implementation notes
 
-This file is separate from `TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Algebra`, where the
-specializations are defined, because the statement needs `DirectSum.summand` and hence a public
-import of the namespace `TauCeti.DirectSum`, which makes `open DirectSum` ambiguous inside
-`namespace TauCeti` in every file that imports it.
+This file is separate from {module}`TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Algebra`,
+where the specializations are defined, because the statement needs {name}`DirectSum.summand` and
+hence a public import of the namespace TauCeti.DirectSum, which makes
+{syntax command}`open DirectSum` ambiguous inside {syntax command}`namespace TauCeti` in every file
+that imports it.
 -/
 
 public section

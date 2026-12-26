@@ -9,57 +9,75 @@ public import TauCeti.Analysis.Normed.Group.OpenMapping
 public import TauCeti.Analysis.Normed.Group.Quotient
 public import TauCeti.Analysis.Normed.Ring.Quotient.Isometry
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient maps, bounded lifts, and isometric quotients of restricted power series
 
-Let `φ : R →+* S` be a bounded ring homomorphism between ultrametric normed rings and `c : σ → ℝ`
-a positive polyradius. Neither completeness nor finiteness of `σ` is needed. Three successively
-stronger lifting hypotheses on `φ` control the topological and metric behaviour of
-`restrictedMap φ hφ : R{X/c} →+* S{X/c}`:
+Let $`\varphi \colon R \to S` be a bounded ring homomorphism between ultrametric normed rings and
+$`c : \sigma \to \mathbb{R}` a positive polyradius. Neither completeness nor finiteness of $`\sigma`
+is needed. Three successively stronger lifting hypotheses on $`\varphi` control the topological and
+metric behaviour of
+$`\operatorname{restrictedMap}(\varphi, h_\varphi) \colon R\{X/c\} \to S\{X/c\}`:
 
-1. **Uniformly bounded lifts** (`∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ L * ‖b‖`): `restrictedMap φ hφ` lifts
-   series with the same Gauss-norm bound `L` (`exists_restrictedMap_eq_and_norm_le`), is an open
-   quotient map (`isOpenQuotientMap_restrictedMap`), and induces a bi-Lipschitz first-isomorphism
-   equivalence `R{X/c} ⧸ ker ≃+* S{X/c}`
-   (`lipschitzWith_quotientKerEquivOfSurjective_restrictedMap_symm`).
-2. **Sharp approximate lifts** (`∀ b, ∀ ε > 0, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖ + ε`): every restricted
-   series `g` over `S` lifts to a restricted series over `R` of Gauss norm strictly below `‖g‖ + ε`
-   (`exists_restrictedMap_eq_and_norm_lt_add`), and `restrictedMap φ hφ` is an open quotient map
-   (`isOpenQuotientMap_restrictedMap_of_forall_pos_exists_norm_le_add`). Together with contractivity
-   of `φ`, this surjective sharp-lifting hypothesis is both necessary and sufficient for a
-   surjective `restrictedMap φ hφ` to induce an isometric first-isomorphism equivalence
-   `R{X/c} ⧸ ker ≃+* S{X/c}` (`isometry_quotientKerEquivOfSurjective_restrictedMap_iff`,
-   `isometry_quotientKerEquivOfSurjective_restrictedMap`). Without assuming surjectivity,
-   `(restrictedMap φ hφ).kerLift` is an isometry — equivalently the quotient Gauss norm on
-   `R{X/c} ⧸ ker` agrees with `‖restrictedMap φ hφ ·‖` — if and only if `φ.kerLift` is an isometry,
-   i.e. `φ` is contractive and each image `φ a` lifts to elements of norm arbitrarily close to
-   `‖φ a‖` (`isometry_kerLift_restrictedMap_iff`, `norm_mk_ker_restrictedMap_eq_iff`). In
-   particular, reducing modulo any closed two-sided ideal `I` of `R` induces an isometric ring
-   isomorphism `R{X/c} ⧸ ker ≃+* (R ⧸ I){X/c}`
-   (`Ideal.isometry_quotientKerEquivOfSurjective_restrictedMap_mk`).
-3. **Exact norm-attaining lifts** (`∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖` with contractive `φ`): every
-   restricted series over `S` lifts to one over `R` of the exact same Gauss norm
-   (`exists_restrictedMap_eq_and_norm_eq`).
+1. *Uniformly bounded lifts*
+   ($`\forall b, \exists a, \varphi(a) = b \land \|a\| \le L \cdot \|b\|`):
+   $`\operatorname{restrictedMap}(\varphi, h_\varphi)` lifts series with the same Gauss-norm bound
+   $`L`
+   ({forward (full := TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_le)}`exists_restrictedMap_eq_and_norm_le`),
+   is an open quotient map
+   ({forward (full := TauCeti.MvPowerSeries.isOpenQuotientMap_restrictedMap)}`isOpenQuotientMap_restrictedMap`),
+   and induces a bi-Lipschitz first-isomorphism equivalence $`R\{X/c\} / \ker \simeq_{+*} S\{X/c\}`
+   ({forward (full := TauCeti.MvPowerSeries.lipschitzWith_quotientKerEquivOfSurjective_restrictedMap_symm)}`lipschitzWith_quotientKerEquivOfSurjective_restrictedMap_symm`).
+2. *Sharp approximate lifts*
+   ($`\forall b, \forall \varepsilon > 0, \exists a, \varphi(a) = b \land \|a\| \le \|b\| + \varepsilon`):
+   every restricted series $`g` over $`S` lifts to a restricted series over $`R` of Gauss norm
+   strictly below $`\|g\| + \varepsilon`
+   ({forward (full := TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_lt_add)}`exists_restrictedMap_eq_and_norm_lt_add`),
+   and $`\operatorname{restrictedMap}(\varphi, h_\varphi)` is an open quotient map
+   ({forward (full := TauCeti.MvPowerSeries.isOpenQuotientMap_restrictedMap_of_forall_pos_exists_norm_le_add)}`isOpenQuotientMap_restrictedMap_of_forall_pos_exists_norm_le_add`).
+   Together with contractivity of $`\varphi`, this surjective sharp-lifting hypothesis is both
+   necessary and sufficient for a surjective $`\operatorname{restrictedMap}(\varphi, h_\varphi)` to
+   induce an isometric first-isomorphism equivalence $`R\{X/c\} / \ker \simeq_{+*} S\{X/c\}`
+   ({forward (full := TauCeti.MvPowerSeries.isometry_quotientKerEquivOfSurjective_restrictedMap_iff)}`isometry_quotientKerEquivOfSurjective_restrictedMap_iff`,
+   {forward (full := TauCeti.MvPowerSeries.isometry_quotientKerEquivOfSurjective_restrictedMap)}`isometry_quotientKerEquivOfSurjective_restrictedMap`).
+   Without assuming surjectivity,
+   $`\operatorname{kerLift}(\operatorname{restrictedMap}(\varphi, h_\varphi))` is an isometry —
+   equivalently the quotient Gauss norm on $`R\{X/c\} / \ker` agrees with
+   $`\|\operatorname{restrictedMap}(\varphi, h_\varphi)(\cdot)\|` — if and only if
+   $`\operatorname{kerLift}(\varphi)` is an isometry, i.e. $`\varphi` is contractive and each image
+   $`\varphi a` lifts to elements of norm arbitrarily close to $`\|\varphi a\|`
+   ({forward (full := TauCeti.MvPowerSeries.isometry_kerLift_restrictedMap_iff)}`isometry_kerLift_restrictedMap_iff`,
+   {forward (full := TauCeti.MvPowerSeries.norm_mk_ker_restrictedMap_eq_iff)}`norm_mk_ker_restrictedMap_eq_iff`).
+   In particular, reducing modulo any closed two-sided ideal $`I` of $`R` induces an isometric ring
+   isomorphism $`R\{X/c\} / \ker \simeq_{+*} (R / I)\{X/c\}`
+   ({forward}`Ideal.isometry_quotientKerEquivOfSurjective_restrictedMap_mk`).
+3. *Exact norm-attaining lifts* ($`\forall b, \exists a, \varphi(a) = b \land \|a\| \le \|b\|` with
+   contractive $`\varphi`): every restricted series over $`S` lifts to one over $`R` of the exact
+   same Gauss norm
+   ({forward (full := TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_eq)}`exists_restrictedMap_eq_and_norm_eq`).
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.isOpenQuotientMap_restrictedMap` and
-  `TauCeti.MvPowerSeries.isOpenQuotientMap_restrictedMap_of_forall_pos_exists_norm_le_add`:
+* {forward}`TauCeti.MvPowerSeries.isOpenQuotientMap_restrictedMap` and
+  {forward}`TauCeti.MvPowerSeries.isOpenQuotientMap_restrictedMap_of_forall_pos_exists_norm_le_add`:
   uniformly bounded or sharp approximate coefficient lifts give an open quotient map on restricted
   series.
-* `TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_lt_add` and
-  `TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_eq`: sharp approximate and exact
+* {forward}`TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_lt_add` and
+  {forward}`TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_eq`: sharp approximate and exact
   Gauss-norm lifts.
-* `TauCeti.MvPowerSeries.isometry_kerLift_restrictedMap_iff` and
-  `TauCeti.MvPowerSeries.isometry_quotientKerEquivOfSurjective_restrictedMap_iff`: necessary and
-  sufficient conditions for the quotient Gauss norm to match the target Gauss norm.
-* `Ideal.isometry_quotientKerEquivOfSurjective_restrictedMap_mk`: isometric quotient theorem for
-  closed two-sided ideals.
+* {forward}`TauCeti.MvPowerSeries.isometry_kerLift_restrictedMap_iff` and
+  {forward}`TauCeti.MvPowerSeries.isometry_quotientKerEquivOfSurjective_restrictedMap_iff`:
+  necessary and sufficient conditions for the quotient Gauss norm to match the target Gauss norm.
+* {forward}`Ideal.isometry_quotientKerEquivOfSurjective_restrictedMap_mk`: isometric quotient
+  theorem for closed two-sided ideals.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.1.1 and 5.2.7.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§5.1.1 and
+  5.2.7.
 -/
 
 public section
@@ -74,9 +92,9 @@ variable {σ R S : Type*} [NormedRing R] [IsUltrametricDist R]
   [NormedRing S] [IsUltrametricDist S] {c : σ → ℝ}
   (φ : R →+* S) {C : ℝ} (hφ : ∀ a, ‖φ a‖ ≤ C * ‖a‖) [∀ i, Fact (0 < c i)]
 
-/-- A uniform bound on coefficient lifts along `φ : R →+* S` produces a restricted preimage for
-`MvPowerSeries.map φ` with the same Gauss-norm bound, without assuming a forward norm bound on
-`φ`. -/
+/-- A uniform bound on coefficient lifts along {lean}`φ : R →+* S` produces a restricted preimage
+for {lean}`MvPowerSeries.map φ` with the same Gauss-norm bound, without assuming a forward norm
+bound on {lean}`φ`. -/
 theorem exists_map_eq_and_norm_le {L : ℝ}
     (hlift : ∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ L * ‖b‖)
     (g : IsRestricted.subring (R := S) c) :
@@ -114,8 +132,8 @@ theorem isQuotientMap_restrictedMap {L : ℝ}
     Topology.IsQuotientMap (restrictedMap (c := c) φ hφ) :=
   (isOpenQuotientMap_restrictedMap φ hφ hlift).isQuotientMap
 
-/-- Uniformly `L`-bounded coefficient lifts make the inverse of the first-isomorphism equivalence
-`R{X/c} ⧸ ker ≃+* S{X/c}` Lipschitz with constant `L`. -/
+/-- Uniformly {lean}`L`-bounded coefficient lifts make the inverse of the first-isomorphism
+equivalence $`R\{X/c\} / \ker \simeq_{+*} S\{X/c\}` Lipschitz with constant {lean}`L`. -/
 theorem lipschitzWith_quotientKerEquivOfSurjective_restrictedMap_symm {L : ℝ}
     (hlift : ∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ L * ‖b‖) :
     LipschitzWith (Real.toNNReal L)
@@ -132,10 +150,10 @@ variable {σ R S : Type*} [NormedRing R] [IsUltrametricDist R]
   [NormedRing S] [IsUltrametricDist S] {c : σ → ℝ}
   (φ : R →+* S) {C : ℝ} (hφ : ∀ a, ‖φ a‖ ≤ C * ‖a‖) [∀ i, Fact (0 < c i)]
 
-/-- If every coefficient of a restricted series `g` over `S` lifts along `φ : R →+* S` to elements
-of `R` of norm arbitrarily close to its norm, then `g` lifts along `MvPowerSeries.map φ` to a
-restricted series over `R` of Gauss norm strictly below `‖g‖ + ε`, without assuming a forward norm
-bound on `φ`. -/
+/-- If every coefficient of a restricted series {lean}`g` over {lean}`S` lifts along
+{lean}`φ : R →+* S` to elements of {lean}`R` of norm arbitrarily close to its norm, then {lean}`g`
+lifts along {lean}`MvPowerSeries.map φ` to a restricted series over {lean}`R` of Gauss norm strictly
+below $`\|g\| + \varepsilon`, without assuming a forward norm bound on {lean}`φ`. -/
 theorem exists_map_eq_and_norm_lt_add {g : IsRestricted.subring (R := S) c}
     (hlift : ∀ t, ∀ ε > 0, ∃ a, φ a = coeff t (g : MvPowerSeries σ S) ∧
       ‖a‖ ≤ ‖coeff t (g : MvPowerSeries σ S)‖ + ε)
@@ -179,9 +197,9 @@ theorem exists_map_eq_and_norm_lt_add {g : IsRestricted.subring (R := S) c}
       linarith [ht ▸ ha'ε t, norm_coeff_mul_prod_le g t]
     linarith [half_lt_self hε]
 
-/-- If every image `φ a` lifts to elements of `R` of norm arbitrarily close to `‖φ a‖`, then every
-image `restrictedMap φ hφ f` lifts to a restricted series of Gauss norm strictly below
-`‖restrictedMap φ hφ f‖ + ε`. -/
+/-- If every image $`\varphi a` lifts to elements of {lean}`R` of norm arbitrarily close to
+$`\|\varphi a\|`, then every image {lean}`restrictedMap φ hφ f` lifts to a restricted series of
+Gauss norm strictly below {lean}`‖restrictedMap φ hφ f‖ + ε`. -/
 theorem exists_restrictedMap_eq_restrictedMap_and_norm_lt_add
     (hlift : ∀ a, ∀ ε > 0, ∃ a', φ a' = φ a ∧ ‖a'‖ ≤ ‖φ a‖ + ε)
     (f : IsRestricted.subring (R := R) c) {ε : ℝ} (hε : 0 < ε) :
@@ -192,24 +210,26 @@ theorem exists_restrictedMap_eq_restrictedMap_and_norm_lt_add
   exact ⟨f', Subtype.ext ((coe_restrictedMap φ hφ f').trans hf'), hlt⟩
 
 omit [∀ i, Fact (0 < c i)] in
-/-- Sharp approximate coefficient lifts make `restrictedMap` surjective at every polyradius. -/
+/-- Sharp approximate coefficient lifts make {name}`restrictedMap` surjective at every polyradius.
+-/
 theorem restrictedMap_surjective_of_forall_pos_exists_norm_le_add
     (hlift : ∀ b, ∀ ε > 0, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖ + ε) :
     Function.Surjective (restrictedMap (c := c) φ hφ) :=
   restrictedMap_surjective φ hφ fun b ↦
     exists_norm_le_two_mul_of_forall_pos_exists_norm_le_add (hlift b)
 
-/-- Sharp approximate coefficient lifts make `restrictedMap` an open quotient map for the Gauss
-norm topologies at arbitrary positive polyradii. -/
+/-- Sharp approximate coefficient lifts make {name}`restrictedMap` an open quotient map for the
+Gauss norm topologies at arbitrary positive polyradii. -/
 theorem isOpenQuotientMap_restrictedMap_of_forall_pos_exists_norm_le_add
     (hlift : ∀ b, ∀ ε > 0, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖ + ε) :
     IsOpenQuotientMap (restrictedMap (c := c) φ hφ) :=
   isOpenQuotientMap_restrictedMap φ hφ fun b ↦
     exists_norm_le_two_mul_of_forall_pos_exists_norm_le_add (hlift b)
 
-/-- **Sharp approximate Gauss-norm lifts.** If every `b : S` lifts along `φ` to elements of norm
-at most `‖b‖ + ε` for every `ε > 0`, then every restricted series `g` over `S` lifts to a
-restricted series over `R` of Gauss norm strictly below `‖g‖ + ε`. -/
+/-- *Sharp approximate Gauss-norm lifts.* If every $`b : S` lifts along {lean}`φ` to elements of
+norm at most $`\|b\| + \varepsilon` for every $`\varepsilon > 0`, then every restricted series
+{lean}`g` over {lean}`S` lifts to a restricted series over {lean}`R` of Gauss norm strictly below
+$`\|g\| + \varepsilon`. -/
 theorem exists_restrictedMap_eq_and_norm_lt_add
     (hlift : ∀ b, ∀ ε > 0, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖ + ε)
     (g : IsRestricted.subring (R := S) c) {ε : ℝ} (hε : 0 < ε) :
@@ -218,9 +238,9 @@ theorem exists_restrictedMap_eq_and_norm_lt_add
     (fun t δ hδ ↦ hlift _ δ hδ) hε
   exact ⟨f, Subtype.ext ((coe_restrictedMap φ hφ f).trans hf), hlt⟩
 
-/-- **Exact Gauss-norm-attaining lifts.** If `φ` is contractive and every `b : S` admits a lift of
-norm at most `‖b‖`, then every restricted series over `S` admits a restricted lift of the exact
-same Gauss norm. -/
+/-- *Exact Gauss-norm-attaining lifts.* If {lean}`φ` is contractive and every $`b : S` admits a lift
+of norm at most $`\|b\|`, then every restricted series over {lean}`S` admits a restricted lift of
+the exact same Gauss norm. -/
 theorem exists_restrictedMap_eq_and_norm_eq (hφ1 : ∀ a, ‖φ a‖ ≤ ‖a‖)
     (hlift : ∀ b, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖) (g : IsRestricted.subring (R := S) c) :
     ∃ f, restrictedMap φ hφ f = g ∧ ‖f‖ = ‖g‖ := by
@@ -229,10 +249,10 @@ theorem exists_restrictedMap_eq_and_norm_eq (hφ1 : ∀ a, ‖φ a‖ ≤ ‖a�
   exact ⟨f, rfl, le_antisymm (by simpa only [one_mul] using hfle)
     (norm_restrictedMap_le_of_norm_le φ hφ hφ1 f)⟩
 
-/-- **Necessary and sufficient criterion for `restrictedMap.kerLift` to be an isometry.** At any
-positive polyradius `c`, the quotient Gauss norm on `R{X/c} ⧸ ker (restrictedMap φ hφ)` agrees with
-the Gauss norm on images in `S{X/c}` if and only if the same holds on constants, i.e. `φ.kerLift`
-is an isometry. -/
+/-- *Necessary and sufficient criterion for {name}`RingHom.kerLift` of {name}`restrictedMap` to be
+an isometry.* At any positive polyradius {lean}`c`, the quotient Gauss norm on $`R\{X/c\}` modulo
+{lean}`RingHom.ker (restrictedMap (c := c) φ hφ)` agrees with the Gauss norm on images in
+$`S\{X/c\}` if and only if the same holds on constants, i.e. {lean}`φ.kerLift` is an isometry. -/
 theorem isometry_kerLift_restrictedMap_iff :
     Isometry (restrictedMap (c := c) φ hφ).kerLift ↔ Isometry φ.kerLift := by
   rw [(restrictedMap (c := c) φ hφ).isometry_kerLift_iff, φ.isometry_kerLift_iff]
@@ -255,9 +275,11 @@ theorem isometry_kerLift_restrictedMap_iff :
       fun f ε hε ↦ exists_restrictedMap_eq_restrictedMap_and_norm_lt_add φ hφ
         (fun a δ hδ ↦ let ⟨a', ha', hlt⟩ := h2 a δ hδ; ⟨a', ha', hlt.le⟩) f hε⟩
 
-/-- **Quotient-norm equality for `restrictedMap`.** The quotient Gauss norm modulo
-`ker (restrictedMap φ hφ)` equals `‖restrictedMap φ hφ ·‖` everywhere if and only if `φ` is
-contractive and every image `φ a` lifts to elements of `R` of norm arbitrarily close to `‖φ a‖`. -/
+/-- *Quotient-norm equality for {name}`restrictedMap`.* The quotient Gauss norm modulo
+{lean}`RingHom.ker (restrictedMap (c := c) φ hφ)` equals
+$`\|\operatorname{restrictedMap}(\varphi, h_\varphi)(\cdot)\|` everywhere if and only if {lean}`φ`
+is contractive and every image $`\varphi a` lifts to elements of {lean}`R` of norm arbitrarily close
+to $`\|\varphi a\|`. -/
 theorem norm_mk_ker_restrictedMap_eq_iff :
     (∀ f, ‖Ideal.Quotient.mk (RingHom.ker (restrictedMap (c := c) φ hφ)) f‖ =
       ‖restrictedMap φ hφ f‖) ↔
@@ -266,10 +288,11 @@ theorem norm_mk_ker_restrictedMap_eq_iff :
     ← (restrictedMap (c := c) φ hφ).isometry_kerLift_iff,
     isometry_kerLift_restrictedMap_iff (c := c) φ hφ, φ.isometry_kerLift_iff]
 
-/-- **Isometric quotient characterisation for restricted power series.** When `restrictedMap φ hφ`
-is surjective, its first-isomorphism equivalence `R{X/c} ⧸ ker ≃+* S{X/c}` is an isometry if and
-only if `φ` is contractive and every `b : S` admits preimages of norm arbitrarily close to `‖b‖`.
-Mere algebraic surjectivity, or even uniformly `L`-bounded lifting with `L > 1`, is insufficient. -/
+/-- *Isometric quotient characterisation for restricted power series.* When
+{lean}`restrictedMap φ hφ` is surjective, its first-isomorphism equivalence
+$`R\{X/c\} / \ker \simeq_{+*} S\{X/c\}` is an isometry if and only if {lean}`φ` is contractive and
+every $`b : S` admits preimages of norm arbitrarily close to $`\|b\|`. Mere algebraic surjectivity,
+or even uniformly $`L`-bounded lifting with $`L > 1`, is insufficient. -/
 theorem isometry_quotientKerEquivOfSurjective_restrictedMap_iff
     (hsurj : Function.Surjective (restrictedMap (c := c) φ hφ)) :
     Isometry ((restrictedMap (c := c) φ hφ).quotientKerEquivOfSurjective hsurj) ↔
@@ -280,7 +303,8 @@ theorem isometry_quotientKerEquivOfSurjective_restrictedMap_iff
     (surjective_of_restrictedMap_surjective φ hφ hsurj).forall]
 
 /-- A contractive coefficient homomorphism with sharp approximate preimages induces an isometric
-first-isomorphism equivalence `R{X/c} ⧸ ker ≃+* S{X/c}` at every positive polyradius. -/
+first-isomorphism equivalence $`R\{X/c\} / \ker \simeq_{+*} S\{X/c\}` at every positive polyradius.
+-/
 theorem isometry_quotientKerEquivOfSurjective_restrictedMap (hφ1 : ∀ a, ‖φ a‖ ≤ ‖a‖)
     (hlift : ∀ b, ∀ ε > 0, ∃ a, φ a = b ∧ ‖a‖ ≤ ‖b‖ + ε) :
     Isometry ((restrictedMap (c := c) φ hφ).quotientKerEquivOfSurjective
@@ -301,8 +325,8 @@ variable {σ R : Type*} [NormedRing R] [IsUltrametricDist R]
   (I : Ideal R) [I.IsTwoSided] [IsClosed (I : Set R)]
   {c : σ → ℝ} [∀ i, Fact (0 < c i)]
 
-/-- Reducing coefficients modulo a closed two-sided ideal `I` admits sharp approximate Gauss-norm
-lifts at every positive polyradius. -/
+/-- Reducing coefficients modulo a closed two-sided ideal {lean}`I` admits sharp approximate
+Gauss-norm lifts at every positive polyradius. -/
 theorem exists_restrictedMap_mk_eq_and_norm_lt_add (g : IsRestricted.subring (R := R ⧸ I) c)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ f : IsRestricted.subring (R := R) c,
@@ -312,18 +336,19 @@ theorem exists_restrictedMap_mk_eq_and_norm_lt_add (g : IsRestricted.subring (R 
   exists_restrictedMap_eq_and_norm_lt_add (Quotient.mk I) _
     (fun x _ hδ ↦ let ⟨a, ha, hlt⟩ := Quotient.exists_norm_mk_lt x hδ; ⟨a, ha, hlt.le⟩) g hε
 
-/-- Reducing coefficients modulo a closed two-sided ideal `I` induces an open quotient map
-`R{X/c} → (R ⧸ I){X/c}` for the Gauss norm topologies. -/
+/-- Reducing coefficients modulo a closed two-sided ideal {lean}`I` induces an open quotient map
+$`R\{X/c\} \to (R / I)\{X/c\}` for the Gauss norm topologies. -/
 theorem isOpenQuotientMap_restrictedMap_mk :
     IsOpenQuotientMap (restrictedMap (c := c) (Quotient.mk I)
       (fun a : R ↦ (one_mul ‖a‖).symm ▸ Quotient.norm_mk_le_norm I a)) :=
   isOpenQuotientMap_restrictedMap_of_forall_pos_exists_norm_le_add (Quotient.mk I) _
     fun x _ hδ ↦ let ⟨a, ha, hlt⟩ := Quotient.exists_norm_mk_lt x hδ; ⟨a, ha, hlt.le⟩
 
-/-- **Isometric quotient theorem for closed two-sided ideals.** For any closed two-sided ideal `I`
-of an ultrametric normed ring `R` and any positive polyradius `c`, the first-isomorphism
-equivalence `R{X/c} ⧸ ker ≃+* (R ⧸ I){X/c}` induced by reducing coefficients modulo `I` is an
-isometry for the quotient Gauss norm and the Gauss norm over `R ⧸ I`. -/
+/-- *Isometric quotient theorem for closed two-sided ideals.* For any closed two-sided ideal
+{lean}`I` of an ultrametric normed ring {lean}`R` and any positive polyradius {lean}`c`, the
+first-isomorphism equivalence $`R\{X/c\} / \ker \simeq_{+*} (R / I)\{X/c\}` induced by reducing
+coefficients modulo {lean}`I` is an isometry for the quotient Gauss norm and the Gauss norm over
+$`R / I`. -/
 theorem isometry_quotientKerEquivOfSurjective_restrictedMap_mk :
     Isometry (RingHom.quotientKerEquivOfSurjective
       (f := restrictedMap (c := c) (Quotient.mk I)

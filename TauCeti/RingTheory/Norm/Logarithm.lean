@@ -8,13 +8,15 @@ module
 public import Mathlib.RingTheory.Norm.Transitivity
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Logarithms of field norms
 
-For a finite separable extension `L/K` and an algebraically closed normed extension field `E`
-of `K`, the logarithm of the size in `E` of the field norm is the sum of the logarithmic sizes
-at the `K`-embeddings of `L` into `E`. This turns bounds at individual embeddings into a bound
-on the field norm. The identity also holds at zero under the convention `Real.log 0 = 0`.
+For a finite separable extension $`L/K` and an algebraically closed normed extension field $`E`
+of $`K`, the logarithm of the size in $`E` of the field norm is the sum of the logarithmic sizes
+at the $`K`-embeddings of $`L` into $`E`. This turns bounds at individual embeddings into a bound
+on the field norm. The identity also holds at zero under the convention {lean}`Real.log 0 = 0`.
 -/
 
 public section
@@ -23,9 +25,9 @@ open Finset
 
 namespace Algebra
 
-/-- For a finite separable extension `L/K` and an algebraically closed normed extension field
-`E` of `K`, the logarithmic size in `E` of the field norm is the sum of the logarithmic sizes
-under all `K`-embeddings of `L` into `E`. -/
+/-- For a finite separable extension $`L/K` and an algebraically closed normed extension field
+{lean}`E` of {lean}`K`, the logarithmic size in {lean}`E` of the field norm is the sum of the
+logarithmic sizes under all {lean}`K`-embeddings of {lean}`L` into {lean}`E`. -/
 theorem log_norm_norm_eq_sum_embeddings {K L E : Type*} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] [Algebra.IsSeparable K L] [NormedField E] [Algebra K E]
     [IsAlgClosed E] (x : L) :

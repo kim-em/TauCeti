@@ -7,32 +7,35 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.Rescale
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling restricted power series
 
 Multiplying each variable by a scalar maps restricted-series algebras at the correspondingly
-rescaled polyradii to each other. If left multiplication by each `u i` scales every norm by `‖u i‖`
-and `‖u i‖ * s i = r i`, then substitution `X i ↦ u i * X i` is an algebra homomorphism from the
-algebra at polyradius `r` to the algebra at polyradius `s`, isometric for positive polyradii
-(`TauCeti.MvPowerSeries.restrictedRescaleAlgHom`); the `u i` need not be invertible. If each `u i`
-is a multiplicative unit, this substitution is an isometric algebra equivalence
-(`TauCeti.MvPowerSeries.restrictedRescaleEquiv`) whose inverse substitutes the inverse units, and
-whose underlying homomorphism is the rescaling homomorphism
-(`TauCeti.MvPowerSeries.restrictedRescaleEquiv_toAlgHom`). Rescaling by `1` is the identity
-(`TauCeti.MvPowerSeries.restrictedRescaleAlgHom_one`), and successive rescalings compose to the
-rescaling by the pointwise product
-(`TauCeti.MvPowerSeries.restrictedRescaleAlgHom_comp_restrictedRescaleAlgHom`).
+rescaled polyradii to each other. If left multiplication by each $`u(i)` scales every norm by
+$`\|u i\|` and $`\|u(i)\| \cdot s(i) = r(i)`, then substitution $`X(i) \mapsto u(i) \cdot X(i)` is
+an algebra homomorphism from the algebra at polyradius $`r` to the algebra at polyradius $`s`,
+isometric for positive polyradii ({forward}`TauCeti.MvPowerSeries.restrictedRescaleAlgHom`); the
+$`u(i)` need not be invertible. If each $`u(i)` is a multiplicative unit, this substitution is an
+isometric algebra equivalence ({forward}`TauCeti.MvPowerSeries.restrictedRescaleEquiv`) whose
+inverse substitutes the inverse units, and whose underlying homomorphism is the rescaling
+homomorphism ({forward}`TauCeti.MvPowerSeries.restrictedRescaleEquiv_toAlgHom`). Rescaling by $`1`
+is the identity ({forward}`TauCeti.MvPowerSeries.restrictedRescaleAlgHom_one`), and successive
+rescalings compose to the rescaling by the pointwise product
+({forward}`TauCeti.MvPowerSeries.restrictedRescaleAlgHom_comp_restrictedRescaleAlgHom`).
 
-The construction works at arbitrary positive real polyradii, including radii that are not norms
-of scalars. It uses Mathlib's coefficientwise `MvPowerSeries.rescale`, so its coefficient formula
-and compatibility with constants are inherited without introducing another series carrier.
-The algebra homomorphism and equivalence do not require positive weights; positivity is needed
-only for the Gauss-norm statements.
+The construction works at arbitrary positive real polyradii, including radii that are not norms of
+scalars. It uses Mathlib's coefficientwise {name}`MvPowerSeries.rescale`, so its coefficient formula
+and compatibility with constants are inherited without introducing another series carrier. The
+algebra homomorphism and equivalence do not require positive weights; positivity is needed only for
+the Gauss-norm statements.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section
@@ -47,8 +50,8 @@ section Equiv
 
 variable [IsUltrametricDist R]
 
-/-- Rescale restricted series by elements `u i` by which left multiplication scales every norm by
-`‖u i‖`, from radii `r` to radii `s` satisfying `‖u i‖ * s i = r i`. -/
+/-- Rescale restricted series by elements $`u(i)` by which left multiplication scales every norm by
+$`\|u i\|`, from radii {lean}`r` to radii {lean}`s` satisfying $`\|u(i)\| \cdot s(i) = r(i)`. -/
 noncomputable def restrictedRescaleAlgHom (u : σ → R)
     (hu : ∀ i (x : R), ‖u i * x‖ = ‖u i‖ * ‖x‖) (hrs : ∀ i, ‖u i‖ * s i = r i) :
     IsRestricted.subring (R := R) r →ₐ[R] IsRestricted.subring (R := R) s where
@@ -61,7 +64,7 @@ noncomputable def restrictedRescaleAlgHom (u : σ → R)
     simpa only [MvPowerSeries.rescaleAlgHom_apply, coe_algebraMap_isRestrictedSubring,
       MvPowerSeries.c_eq_algebraMap] using (MvPowerSeries.rescaleAlgHom u).commutes a
 
-/-- The underlying formal series of `restrictedRescaleAlgHom` is Mathlib's rescaling. -/
+/-- The underlying formal series of {name}`restrictedRescaleAlgHom` is Mathlib's rescaling. -/
 @[simp]
 theorem coe_restrictedRescaleAlgHom (u : σ → R)
     (hu : ∀ i (x : R), ‖u i * x‖ = ‖u i‖ * ‖x‖) (hrs : ∀ i, ‖u i‖ * s i = r i)
@@ -69,7 +72,7 @@ theorem coe_restrictedRescaleAlgHom (u : σ → R)
     (restrictedRescaleAlgHom u hu hrs f : MvPowerSeries σ R) = MvPowerSeries.rescale u f := by
   rfl
 
-/-- The rescaling homomorphism sends `X i` to `u i * X i`. -/
+/-- The rescaling homomorphism sends {lean}`(X i : MvPowerSeries σ R)` to $`u(i) \cdot X(i)`. -/
 @[simp]
 theorem restrictedRescaleAlgHom_X (u : σ → R) (hu : ∀ i (x : R), ‖u i * x‖ = ‖u i‖ * ‖x‖)
     (hrs : ∀ i, ‖u i‖ * s i = r i) (i : σ) :
@@ -81,7 +84,7 @@ theorem restrictedRescaleAlgHom_X (u : σ → R) (hu : ∀ i (x : R), ‖u i * x
   rw [coe_restrictedRescaleAlgHom, Subring.coe_mul, coe_algebraMap_isRestrictedSubring,
     MvPowerSeries.rescale_X]
 
-/-- Rescaling by `1` at the same polyradius is the identity. -/
+/-- Rescaling by $`1` at the same polyradius is the identity. -/
 @[simp]
 theorem restrictedRescaleAlgHom_one
     (hu : ∀ i (x : R), ‖(1 : σ → R) i * x‖ = ‖(1 : σ → R) i‖ * ‖x‖)
@@ -112,9 +115,9 @@ theorem restrictedRescaleAlgHom_restrictedRescaleAlgHom {t : σ → ℝ} (u v : 
         (fun i ↦ by rw [Pi.mul_apply, hu, mul_assoc, hst, hrs]) f :=
   Subtype.ext (by simp [rescale_rescale])
 
-/-- The change of weights obtained by substituting `X i ↦ u i * X i`, where each `u i` is a
-multiplicative unit and `‖u i‖ * s i = r i`. The inverse substitutes `u i⁻¹`. For positive
-polyradii, this equivalence is an isometry. -/
+/-- The change of weights obtained by substituting $`X(i) \mapsto u(i) \cdot X(i)`, where each
+$`u(i)` is a multiplicative unit and $`\|u(i)\| \cdot s(i) = r(i)`. The inverse substitutes
+$`u i^{-1}`. For positive polyradii, this equivalence is an isometry. -/
 noncomputable def restrictedRescaleEquiv (u : σ → Rˣ)
     (hu : ∀ i, IsNormMulUnit (u i : R)) (hrs : ∀ i, ‖(u i : R)‖ * s i = r i) :
     IsRestricted.subring (R := R) r ≃ₐ[R] IsRestricted.subring (R := R) s :=
@@ -156,7 +159,7 @@ theorem restrictedRescaleEquiv_toAlgHom (u : σ → Rˣ)
       restrictedRescaleAlgHom (fun i ↦ (u i : R)) (fun i ↦ (hu i).norm_mul) hrs :=
   AlgHom.ext fun _ ↦ Subtype.ext (by simp)
 
-/-- The rescaling equivalence sends `X i` to `u i * X i`. -/
+/-- The rescaling equivalence sends {lean}`(X i : MvPowerSeries σ R)` to $`u(i) \cdot X(i)`. -/
 @[simp]
 theorem restrictedRescaleEquiv_X (u : σ → Rˣ)
     (hu : ∀ i, IsNormMulUnit (u i : R)) (hrs : ∀ i, ‖(u i : R)‖ * s i = r i) (i : σ) :

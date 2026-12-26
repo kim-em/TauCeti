@@ -8,27 +8,30 @@ module
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.DiscSlash
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Moebius.Bol
 import TauCeti.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial theta operators for analytic weights
 
-Suppose the expansion of an analytic weight at the identity is `p(X) (1 + Xᵢ)^n` with
-`∂ᵢ p = 0`. This includes weights of classical shape in coordinate `i`, even if the
-other coordinates are nonalgebraic. On substituting `Xⱼ = σⱼ(c/d) zⱼ`, the factor
-becomes `u(z) (σᵢ(c) zᵢ + σᵢ(d))^n` with `∂ᵢ u = 0`. Thus Bol's identity applies to
-every matrix in `Σ₀(I)`, including the local matrices of the action on residue discs.
+Suppose the expansion of an analytic weight at the identity is $`p(X) (1 + X_i)^n` with
+$`\partial_i p = 0`. This includes weights of classical shape in coordinate $`i`, even if the other
+coordinates are nonalgebraic. On substituting $`X_j = \sigma_j(c/d) z_j`, the factor becomes
+$`u(z) (\sigma_i(c) z_i + \sigma_i(d))^n` with $`\partial_i u = 0`. Thus Bol's identity applies to
+every matrix in $`\Sigma_0(I)`, including the local matrices of the action on residue discs.
 
-* `TauCeti.MvPowerSeries.AnalyticWeight.iterate_restrictedPDeriv_automorphyFactor_slash`
-  intertwines the slash operators with the target of weight `-n-2` in coordinate `i`
-  and determinant twist `σᵢ(det)^(n+1)`.
-* `TauCeti.MvPowerSeries.AnalyticWeight.iterate_restrictedPDeriv_automorphyFactor_discSlash`
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.iterate_restrictedPDeriv_automorphyFactor_slash`
+  intertwines the slash operators with the target of weight $`-n-2` in coordinate $`i`
+  and determinant twist $`\sigma_i(\det)^{n+1}`.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.iterate_restrictedPDeriv_automorphyFactor_discSlash`
   gives the identity on families of discs with an additional scalar character on both sides.
-* `TauCeti.MvPowerSeries.AnalyticWeight.iterate_restrictedPDeriv_automorphyFactor_toDiscs`
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.iterate_restrictedPDeriv_automorphyFactor_toDiscs`
   accounts for the change of scale between the global and local coordinates.
 
 ## References
 
-* K. Buzzard, *On p-adic families of automorphic forms*, §7.
+* K. Buzzard, _On p-adic families of automorphic forms_, §7.
 -/
 
 public section
@@ -50,8 +53,8 @@ variable {O : Type*} [CommRing O] {I : Ideal O} {hI : I ≤ Ring.jacobson O}
   (he : κ.expansion = p * (1 + ⟨X i, isRestricted_monomial r (Finsupp.single i 1) 1⟩) ^ n)
 
 include hp he in
-/-- **Classical shape of the factor** in coordinate `i`. The residual factor is killed by
-`∂ᵢ`, since each substituted argument depends on its own variable alone. -/
+/-- *Classical shape of the factor* in coordinate {lean}`i`. The residual factor is killed by
+$`\partial_i`, since each substituted argument depends on its own variable alone. -/
 theorem exists_factor_eq_mul_moebiusDenom_pow (γ : sigma0Submonoid I hI) :
     ∃ u : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ),
       κ.factor hσI γ = u * moebiusDenom i ((σ i).mapMatrix (γ : Matrix (Fin 2) (Fin 2) O)) ^ n ∧
@@ -80,8 +83,8 @@ theorem exists_factor_eq_mul_moebiusDenom_pow (γ : sigma0Submonoid I hI) :
 variable [NormOneClass R]
 
 include hp he in
-/-- The partial theta operator of order `n+1` intertwines the slash operators of an
-analytic weight of classical shape in coordinate `i` with those of its theta target. -/
+/-- The partial theta operator of order $`n+1` intertwines the slash operators of an
+analytic weight of classical shape in coordinate {lean}`i` with those of its theta target. -/
 theorem iterate_restrictedPDeriv_automorphyFactor_slash (γ : sigma0Submonoid I hI)
     (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
     (restrictedPDeriv i)^[n + 1] ((κ.automorphyFactor hσ hσI hr).slash (op γ) f) =
@@ -95,7 +98,7 @@ theorem iterate_restrictedPDeriv_automorphyFactor_slash (γ : sigma0Submonoid I 
 variable {π : O} (s : O ⧸ Ideal.span {π} → O)
 
 include hp he in
-/-- **Partial theta on residue discs.** The derivative is taken in each disc coordinate.
+/-- *Partial theta on residue discs.* The derivative is taken in each disc coordinate.
 An arbitrary scalar twist, such as the original determinant character, is preserved. -/
 theorem iterate_restrictedPDeriv_automorphyFactor_discSlash (hπ : IsRegular π)
     (hs : ∀ a, Ideal.Quotient.mk (Ideal.span {π}) (s a) = a)
@@ -112,8 +115,8 @@ theorem iterate_restrictedPDeriv_automorphyFactor_discSlash (hπ : IsRegular π)
     Algebra.smul_def, Derivation.iterate_apply_mul_of_apply_eq_zero _ (by simp),
     ← Algebra.smul_def, κ.iterate_restrictedPDeriv_automorphyFactor_slash hσ hσI hr hp he]
 
-/-- In the chart `z = s(a) + π w`, taking `l` derivatives in `wᵢ` after restriction
-multiplies the restriction of the `zᵢ`-derivative by `σᵢ(π)^l`. -/
+/-- In the chart $`z = s(a) + \pi w`, taking {lean}`l` derivatives in $`w_i` after restriction
+multiplies the restriction of the $`z_i`-derivative by $`\sigma_i(\pi)^l`. -/
 theorem iterate_restrictedPDeriv_automorphyFactor_toDiscs (i : Fin k) (l : ℕ)
     (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) (a : O ⧸ Ideal.span {π}) :
     (restrictedPDeriv i)^[l] ((κ.automorphyFactor (hI := hI) hσ hσI hr).toDiscs s f a) =

@@ -15,6 +15,8 @@ import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 import TauCeti.RingTheory.Artinian.Finite
 import TauCeti.RingTheory.NormTrace.Pi
 
+set_option doc.verso true
+
 /-!
 # Norms of finite algebras over a field
 
@@ -23,9 +25,10 @@ the length of the local algebra. For a finite-dimensional algebra, multiply thes
 contributions over its prime spectrum.
 
 The local determinant proof and the product decomposition adapt AxiomMath/Mordell at revision
-`5678849972bbad0fb58362c61b553f413a33c86a`,
-`Mordell/AlgebraicGeometry/Norm/FibreValues.lean`, lines 43–112 and 282–294 (Apache 2.0).
-The norm of a product algebra uses Tau Ceti's `Algebra.norm_pi`.
+[5678849972bbad0fb58362c61b553f413a33c86a](https://github.com/AxiomMath/Mordell/commit/5678849972bbad0fb58362c61b553f413a33c86a),
+[Mordell/AlgebraicGeometry/Norm/FibreValues.lean](https://github.com/AxiomMath/Mordell/blob/5678849972bbad0fb58362c61b553f413a33c86a/Mordell/AlgebraicGeometry/Norm/FibreValues.lean),
+lines 43–112 and 282–294 (Apache 2.0). The norm of a product algebra uses Tau Ceti's
+{name (full := TauCeti.Algebra.norm_pi)}`Algebra.norm_pi`.
 -/
 
 public section

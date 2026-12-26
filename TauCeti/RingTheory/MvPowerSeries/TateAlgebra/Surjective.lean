@@ -9,20 +9,23 @@ public import Mathlib.Analysis.Normed.Group.ControlledClosure
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
 
 import TauCeti.Analysis.Normed.Ring.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of maps of Tate algebras from lifts of generators
 
-Let `Φ : R{Y/d} → S{X/c}` be a ring homomorphism between rings of restricted power series with
-their Gauss norms, over ultrametric normed rings `R` and `S`, with `R{Y/d}` complete (for
-instance when `R` is complete), and suppose that `Φ` does not increase norms. If every constant
-from a dense additive subgroup `D ⊆ S` and every variable `Xᵢ` has a preimage of no larger norm,
-then `Φ` is surjective.
+Let $`\Phi : R\{Y/d\} \to S\{X/c\}` be a ring homomorphism between rings of restricted power series
+with their Gauss norms, over ultrametric normed rings $`R` and $`S`, with $`R\{Y/d\}` complete (for
+instance when $`R` is complete), and suppose that $`\Phi` does not increase norms. If every constant
+from a dense additive subgroup $`D \subseteq S` and every variable $`X_i` has a preimage of no
+larger norm, then $`\Phi` is surjective.
 
-Indeed, the polynomials with coefficients in `D` lift without increasing the norm, since the
-Gauss norm of a polynomial is the largest weighted norm of its terms. These polynomials are dense
-(`MvPowerSeries.dense_closure_monomial`), so the successive approximation argument of Mathlib's
-`controlled_closure_of_complete` lifts every element of `S{X/c}`.
+Indeed, the polynomials with coefficients in $`D` lift without increasing the norm, since the Gauss
+norm of a polynomial is the largest weighted norm of its terms. These polynomials are dense
+({name}`MvPowerSeries.dense_closure_monomial`), so the successive approximation argument of
+Mathlib's {name}`controlled_closure_of_complete` lifts every element of $`S\{X/c\}`.
 
 This is how one presents rings of convergent functions on annuli as quotients of Tate algebras at
 real radii, as in Kedlaya's Lemma 4.9 for the interval rings of the Fargues–Fontaine curve: the
@@ -30,13 +33,13 @@ lifts of the constants come from an explicit Laurent expansion.
 
 ## Main results
 
-* `MvPowerSeries.surjective_of_exists_lift`: a norm-nonincreasing ring homomorphism of Tate
+* {forward}`MvPowerSeries.surjective_of_exists_lift`: a norm-nonincreasing ring homomorphism of Tate
   algebras with a complete source is surjective when the constants from a dense additive subgroup
   and the variables lift without increasing the norm.
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
   2544–2567; arXiv:1410.5160v3, Lemma 4.9.
 -/
 
@@ -50,7 +53,7 @@ variable {σ τ R S : Type*} [NormedCommRing R] [IsUltrametricDist R]
   {Φ : IsRestricted.subring (R := R) d →+* IsRestricted.subring (R := S) c}
 
 /-- A polynomial with lifted coefficients lifts without increasing the norm: lift each monomial
-`aₜ Xᵗ` to the product of the lifts of `aₜ` and of the variables. -/
+$`a_t X^t` to the product of the lifts of $`a_t` and of the variables. -/
 private theorem exists_lift_of_finite {D : AddSubgroup S}
     (hC : ∀ a ∈ D, ∃ f, Φ f = algebraMap S _ a ∧ ‖f‖ ≤ ‖a‖)
     (hX : ∀ i, ∃ f, Φ f = ⟨X i, isRestricted_monomial c (Finsupp.single i 1) 1⟩ ∧ ‖f‖ ≤ c i)
@@ -81,10 +84,10 @@ private theorem exists_lift_of_finite {D : AddSubgroup S}
 
 variable [CompleteSpace (IsRestricted.subring (R := R) d)]
 
-/-- **Surjectivity from lifts of generators.** Let `Φ : R{Y/d} → S{X/c}` be a ring homomorphism
-of Tate algebras that does not increase the Gauss norm, with `R{Y/d}` complete. If every constant
-from a dense additive subgroup `D` of `S` and every variable `Xᵢ` is the image of an element of
-no larger norm, then `Φ` is surjective. -/
+/-- *Surjectivity from lifts of generators.* Let $`\Phi : R\{Y/d\} \to S\{X/c\}` be a ring
+homomorphism of Tate algebras that does not increase the Gauss norm, with $`R\{Y/d\}` complete. If
+every constant from a dense additive subgroup {lean}`D` of {lean}`S` and every variable $`X_i` is
+the image of an element of no larger norm, then {lean}`Φ` is surjective. -/
 theorem surjective_of_exists_lift (hΦ : ∀ f, ‖Φ f‖ ≤ ‖f‖) {D : AddSubgroup S}
     (hDense : Dense (D : Set S)) (hC : ∀ a ∈ D, ∃ f, Φ f = algebraMap S _ a ∧ ‖f‖ ≤ ‖a‖)
     (hX : ∀ i, ∃ f, Φ f = ⟨X i, isRestricted_monomial c (Finsupp.single i 1) 1⟩ ∧ ‖f‖ ≤ c i) :

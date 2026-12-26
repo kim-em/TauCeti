@@ -9,94 +9,114 @@ public import Mathlib.RingTheory.Noetherian.Basic
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum
 
 import TauCeti.Topology.Algebra.Ring.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficientwise maps of restricted power series
 
-A bounded ring homomorphism `φ : R → S` of ultrametric normed rings, `‖φ r‖ ≤ C ‖r‖`, maps
-restricted series at any polyradius `c` to restricted series coefficientwise, giving a ring
-homomorphism `R{X/c} → S{X/c}`. At unit polyradius `c = 1`, mere continuity of `φ` suffices:
-coefficients tend to `0` along the cofinite filter, so their images under a continuous ring
-homomorphism also tend to `0`, giving a continuous ring homomorphism `R⟨X⟩ →+* S⟨X⟩` even when `φ`
-is not Lipschitz for the norms (for instance, a continuous homomorphism of adic normed rings).
-Likewise a bounded additive homomorphism `ψ : S →+ R` induces a Lipschitz additive map
-`restrictedAddMap ψ hψ : S{X/c} →+ R{X/c}`, giving a continuous additive right inverse when `ψ` is
-a right inverse to `φ`.
+A bounded ring homomorphism $`\varphi : R \to S` of ultrametric normed rings,
+$`\|\varphi r\| \le C \|r\|`, maps restricted series at any polyradius $`c` to restricted series
+coefficientwise, giving a ring homomorphism $`R\{X/c\} \to S\{X/c\}`. At unit polyradius $`c = 1`,
+mere continuity of $`\varphi` suffices: coefficients tend to $`0` along the cofinite filter, so
+their images under a continuous ring homomorphism also tend to $`0`, giving a continuous ring
+homomorphism from $`R\langle X\rangle` to $`S\langle X\rangle` even when $`\varphi` is not Lipschitz
+for the norms (for instance, a continuous homomorphism of adic normed rings). Likewise a bounded
+additive homomorphism $`\psi : S \to R` induces a Lipschitz additive map
+{forward}`TauCeti.MvPowerSeries.restrictedAddMap` (applied to ψ and hψ) from $`S\{X/c\}` to
+$`R\{X/c\}`, giving a continuous additive right inverse when $`\psi` is a right inverse to
+$`\varphi`.
 
-If `φ` is bounded and *strictly* surjective, that is, every `s ∈ S` lifts to some `r` with
-`‖r‖ ≤ C' ‖s‖`, then lifting every coefficient shows that `R{X/c} → S{X/c}` is surjective. The norm
-control is what makes the lifted coefficients still tend to zero.
+If $`\varphi` is bounded and _strictly_ surjective, that is, every $`s \in S` lifts to some $`r`
+with $`\|r\| \le C' \|s\|`, then lifting every coefficient shows that $`R\{X/c\} \to S\{X/c\}` is
+surjective. The norm control is what makes the lifted coefficients still tend to zero.
 
-Combined with the identification `R{X/c, Y/d} ≅ R{Y/d}{X/c}` of
-`TauCeti.MvPowerSeries.restrictedSumEquiv`, this gives the form in which noetherianity passes to
-restricted series over a strict quotient of a ring of restricted series: if
-`ψ : R{Y/d} → S` is bounded and strictly surjective and `R{X/c, Y/d}` is noetherian, then
-`S{X/c}` is noetherian, being a quotient of `R{Y/d}{X/c} ≅ R{X/c, Y/d}`. This is how Kedlaya
-deduces the noetherianity of `B^I{X/c}` for the interval rings `B^I` of the Fargues–Fontaine
-curve from that of restricted series over the radius rings `A^r` (Kedlaya, Theorem 3.2), through
-presentations of `B^I` as strict quotients of `A^r{Y}` (Kedlaya, Lemma 4.9).
+Combined with the identification $`R\{X/c, Y/d\} \cong R\{Y/d\}\{X/c\}` of
+{name}`TauCeti.MvPowerSeries.restrictedSumEquiv`, this gives the form in which noetherianity passes
+to restricted series over a strict quotient of a ring of restricted series: if
+$`\psi : R\{Y/d\} \to S` is bounded and strictly surjective and $`R\{X/c, Y/d\}` is noetherian, then
+$`S\{X/c\}` is noetherian, being a quotient of $`R\{Y/d\}\{X/c\} \cong R\{X/c, Y/d\}`. This is how
+Kedlaya deduces the noetherianity of $`B^I\{X/c\}` for the interval rings $`B^I` of the
+Fargues–Fontaine curve from that of restricted series over the radius rings $`A^r` (Kedlaya, Theorem
+3.2), through presentations of $`B^I` as strict quotients of $`A^r\{Y\}` (Kedlaya, Lemma 4.9).
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.restrictedMap`: the coefficientwise map `R{X/c} →+* S{X/c}` induced by
-  a bounded ring homomorphism `R →+* S`.
-* `TauCeti.MvPowerSeries.restrictedMapOfContinuous`: the coefficientwise map `R⟨X⟩ →+* S⟨X⟩` on
-  unit-radius restricted series induced by any continuous ring homomorphism `R →+* S`.
-* `TauCeti.MvPowerSeries.restrictedAddMap`: the Lipschitz additive map `S{X/c} →+ R{X/c}` induced
-  by a bounded additive map `S →+ R`.
+* {forward}`TauCeti.MvPowerSeries.restrictedMap`: the coefficientwise map from $`R\{X/c\}` to
+  $`S\{X/c\}` induced by a bounded ring homomorphism from $`R` to $`S`.
+* {forward}`TauCeti.MvPowerSeries.restrictedMapOfContinuous`: the coefficientwise map from
+  $`R\langle X\rangle` to $`S\langle X\rangle` on unit-radius restricted series induced by any
+  continuous ring homomorphism from $`R` to $`S`.
+* {forward}`TauCeti.MvPowerSeries.restrictedAddMap`: the Lipschitz additive map from $`S\{X/c\}` to
+  $`R\{X/c\}` induced by a bounded additive map from $`S` to $`R`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.restrictedMap_id` and `TauCeti.MvPowerSeries.restrictedMap_comp`:
-  `restrictedMap` is functorial.
-* `TauCeti.MvPowerSeries.restrictedMap_algebraMap`: `restrictedMap` sends constants to constants.
-* `TauCeti.MvPowerSeries.restrictedMap_polynomialToRestricted`: `restrictedMap` sends polynomials to
-  their coefficientwise images.
-* `TauCeti.MvPowerSeries.restrictedMap_renameAlgEquiv`: `restrictedMap` commutes with renaming
-  the variables.
-* `TauCeti.MvPowerSeries.coe_restrictedSumEquiv_restrictedMap`: `restrictedMap` commutes with the
-  iteration `R{X/c, Y/d} ≅ R{Y/d}{X/c}`.
-* `TauCeti.MvPowerSeries.norm_restrictedMap_le` and
-  `TauCeti.MvPowerSeries.norm_restrictedMap_le_of_norm_le`: `restrictedMap` is bounded by the same
-  constant, and contractive when `φ` is contractive.
-* `TauCeti.MvPowerSeries.norm_restrictedMap` and `TauCeti.MvPowerSeries.isometry_restrictedMap`:
-  a norm-preserving `φ` induces an isometry for the Gauss norms.
-* `TauCeti.MvPowerSeries.restrictedMap_eq_zero_iff`,
-  `TauCeti.MvPowerSeries.mem_ker_restrictedMap_iff`,
-  `TauCeti.MvPowerSeries.restrictedMap_injective`, and
-  `TauCeti.MvPowerSeries.isClosed_ker_restrictedMap`: the coefficientwise kernel formula,
+* {forward}`TauCeti.MvPowerSeries.restrictedMap_id` and
+  {forward}`TauCeti.MvPowerSeries.restrictedMap_comp`:
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` is functorial.
+* {forward}`TauCeti.MvPowerSeries.restrictedMap_algebraMap`:
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` sends constants to
+  constants.
+* {forward}`TauCeti.MvPowerSeries.restrictedMap_polynomialToRestricted`:
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` sends polynomials to their
+  coefficientwise images.
+* {forward}`TauCeti.MvPowerSeries.restrictedMap_renameAlgEquiv`:
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` commutes with renaming the
+  variables.
+* {forward}`TauCeti.MvPowerSeries.coe_restrictedSumEquiv_restrictedMap`:
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` commutes with the iteration
+  $`R\{X/c, Y/d\} \cong R\{Y/d\}\{X/c\}`.
+* {forward}`TauCeti.MvPowerSeries.norm_restrictedMap_le` and
+  {forward}`TauCeti.MvPowerSeries.norm_restrictedMap_le_of_norm_le`:
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` is bounded by the same
+  constant, and contractive when $`\varphi` is contractive.
+* {forward}`TauCeti.MvPowerSeries.norm_restrictedMap` and
+  {forward}`TauCeti.MvPowerSeries.isometry_restrictedMap`: a norm-preserving $`\varphi` induces an
+  isometry for the Gauss norms.
+* {forward}`TauCeti.MvPowerSeries.restrictedMap_eq_zero_iff`,
+  {forward}`TauCeti.MvPowerSeries.mem_ker_restrictedMap_iff`,
+  {forward}`TauCeti.MvPowerSeries.restrictedMap_injective`, and
+  {forward}`TauCeti.MvPowerSeries.isClosed_ker_restrictedMap`: the coefficientwise kernel formula,
   injectivity from coefficient injectivity, and closedness of the kernel.
-* `TauCeti.MvPowerSeries.continuous_restrictedMap`: continuity for the Gauss norm topologies.
-* `TauCeti.MvPowerSeries.continuous_restrictedMapOfContinuous` and
-  `TauCeti.MvPowerSeries.restrictedMapOfContinuous_eq_restrictedMap`: Gauss-norm continuity of
-  `restrictedMapOfContinuous` and agreement with `restrictedMap` when `φ` is Lipschitz-bounded.
-* `TauCeti.MvPowerSeries.restrictedAddMap_eq_zero_iff`,
-  `TauCeti.MvPowerSeries.restrictedAddMap_injective`,
-  `TauCeti.MvPowerSeries.restrictedAddMap_id`,
-  `TauCeti.MvPowerSeries.restrictedAddMap_comp`,
-  `TauCeti.MvPowerSeries.restrictedAddMap_toAddMonoidHom`,
-  `TauCeti.MvPowerSeries.restrictedAddMap_algebraMap`,
-  `TauCeti.MvPowerSeries.norm_restrictedAddMap_le`,
-  `TauCeti.MvPowerSeries.continuous_restrictedAddMap`, and
-  `TauCeti.MvPowerSeries.rightInverse_restrictedAddMap`: kernel, injectivity, functoriality,
-  compatibility with `restrictedMap`, constant action, Gauss-norm bound, continuity, and right
-  inverse property of `restrictedAddMap`.
-* `TauCeti.MvPowerSeries.exists_map_eq_and_norm_coeff_le` and
-  `TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_coeff_le`: coefficientwise bounded
-  lifts.
-* `TauCeti.MvPowerSeries.restrictedMap_surjective` and
-  `TauCeti.MvPowerSeries.surjective_of_restrictedMap_surjective`: a strictly surjective `φ` induces
-  a surjection `R{X/c} → S{X/c}`, and conversely surjectivity of `restrictedMap` forces `φ` to be
+* {forward}`TauCeti.MvPowerSeries.continuous_restrictedMap`: continuity for the Gauss norm
+  topologies.
+* {forward}`TauCeti.MvPowerSeries.continuous_restrictedMapOfContinuous` and
+  {forward}`TauCeti.MvPowerSeries.restrictedMapOfContinuous_eq_restrictedMap`: Gauss-norm continuity
+  of {forward (full := TauCeti.MvPowerSeries.restrictedMapOfContinuous)}`restrictedMapOfContinuous`
+  and agreement with {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` when
+  $`\varphi` is Lipschitz-bounded.
+* {forward}`TauCeti.MvPowerSeries.restrictedAddMap_eq_zero_iff`,
+  {forward}`TauCeti.MvPowerSeries.restrictedAddMap_injective`,
+  {forward}`TauCeti.MvPowerSeries.restrictedAddMap_id`,
+  {forward}`TauCeti.MvPowerSeries.restrictedAddMap_comp`,
+  {forward}`TauCeti.MvPowerSeries.restrictedAddMap_toAddMonoidHom`,
+  {forward}`TauCeti.MvPowerSeries.restrictedAddMap_algebraMap`,
+  {forward}`TauCeti.MvPowerSeries.norm_restrictedAddMap_le`,
+  {forward}`TauCeti.MvPowerSeries.continuous_restrictedAddMap`, and
+  {forward}`TauCeti.MvPowerSeries.rightInverse_restrictedAddMap`: kernel, injectivity,
+  functoriality, compatibility with
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap`, constant action,
+  Gauss-norm bound, continuity, and right inverse property of
+  {forward (full := TauCeti.MvPowerSeries.restrictedAddMap)}`restrictedAddMap`.
+* {forward}`TauCeti.MvPowerSeries.exists_map_eq_and_norm_coeff_le` and
+  {forward}`TauCeti.MvPowerSeries.exists_restrictedMap_eq_and_norm_coeff_le`: coefficientwise
+  bounded lifts.
+* {forward}`TauCeti.MvPowerSeries.restrictedMap_surjective` and
+  {forward}`TauCeti.MvPowerSeries.surjective_of_restrictedMap_surjective`: a strictly surjective
+  $`\varphi` induces a surjection $`R\{X/c\} \to S\{X/c\}`, and conversely surjectivity of
+  {forward (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` forces $`\varphi` to be
   surjective.
-* `TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_surjective`: if `R{X/c}` is
-  noetherian, so is `S{X/c}`.
-* `TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_surjective_of_sumElim`: if
-  `ψ : R{Y/d} → S` is bounded and strictly surjective and `R{X/c, Y/d}` is noetherian, then
-  `S{X/c}` is noetherian.
+* {forward}`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_surjective`: if
+  $`R\{X/c\}` is noetherian, so is $`S\{X/c\}`.
+* {forward}`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_surjective_of_sumElim`:
+  if $`\psi : R\{Y/d\} \to S` is bounded and strictly surjective and $`R\{X/c, Y/d\}` is noetherian,
+  then $`S\{X/c\}` is noetherian.
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
   2544–2567; arXiv:1410.5160v3, Theorem 3.2, Lemma 4.9, Theorem 4.10 and Remark 4.11.
 -/
 
@@ -112,8 +132,8 @@ section Map
 variable {σ R S : Type*} [NormedRing R] [IsUltrametricDist R] [NormedRing S] [IsUltrametricDist S]
   {c : σ → ℝ} (φ : R →+* S) {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖)
 
-/-- **The coefficientwise map `R{X/c} →+* S{X/c}`** induced by a bounded ring homomorphism
-`φ : R →+* S`, `‖φ r‖ ≤ C ‖r‖`. -/
+/-- *The coefficientwise map from $`R\{X/c\}` to $`S\{X/c\}`* induced by a bounded ring homomorphism
+{lean}`φ : R →+* S`, $`\|\varphi r\| \le C \|r\|`. -/
 noncomputable def restrictedMap :
     IsRestricted.subring (R := R) c →+* IsRestricted.subring (R := S) c :=
   ((MvPowerSeries.map φ).comp (IsRestricted.subring (R := R) c).subtype).codRestrict _
@@ -121,11 +141,11 @@ noncomputable def restrictedMap :
     -- that `isRestricted_map` shows to be restricted.
     fun f ↦ isRestricted_map c φ hφ f.property
 
-/-- `restrictedMap` acts as `MvPowerSeries.map` on the underlying series. -/
+/-- {name}`restrictedMap` acts as {name}`MvPowerSeries.map` on the underlying series. -/
 theorem coe_restrictedMap (f : IsRestricted.subring (R := R) c) :
     (restrictedMap φ hφ f : MvPowerSeries σ S) = MvPowerSeries.map φ f := (rfl)
 
-/-- `restrictedMap` acts on each coefficient by `φ`. -/
+/-- {name}`restrictedMap` acts on each coefficient by {lean}`φ`. -/
 @[simp]
 theorem coeff_restrictedMap (f : IsRestricted.subring (R := R) c) (t : σ →₀ ℕ) :
     coeff t (restrictedMap φ hφ f : MvPowerSeries σ S) = φ (coeff t (f : MvPowerSeries σ R)) := by
@@ -147,8 +167,8 @@ theorem restrictedMap_eq_zero_iff (f : IsRestricted.subring (R := R) c) :
     ext t
     simpa only [coeff_restrictedMap, ZeroMemClass.coe_zero, map_zero] using h t
 
-/-- The kernel of `restrictedMap` consists of the restricted series whose coefficients all lie in
-`RingHom.ker φ`. -/
+/-- The kernel of {name}`restrictedMap` consists of the restricted series whose coefficients all lie
+in {lean}`RingHom.ker φ`. -/
 theorem mem_ker_restrictedMap_iff (f : IsRestricted.subring (R := R) c) :
     f ∈ RingHom.ker (restrictedMap φ hφ) ↔
       ∀ t, coeff t (f : MvPowerSeries σ R) ∈ RingHom.ker φ := by
@@ -183,7 +203,7 @@ theorem restrictedMap_restrictedMap {T : Type*} [NormedRing T] [IsUltrametricDis
           (norm_nonneg _)).trans <| mul_le_mul_of_nonneg_left (hφ r) (le_max_right C₂ 0)) f :=
   Subtype.ext <| MvPowerSeries.ext fun _ ↦ by simp
 
-/-- `restrictedMap` does not increase the Gauss norm by more than the bound on `φ`. -/
+/-- {name}`restrictedMap` does not increase the Gauss norm by more than the bound on {lean}`φ`. -/
 theorem norm_restrictedMap_le [∀ i, Fact (0 < c i)]
     (f : IsRestricted.subring (R := R) c) :
     ‖restrictedMap φ hφ f‖ ≤ C * ‖f‖ := by
@@ -192,8 +212,8 @@ theorem norm_restrictedMap_le [∀ i, Fact (0 < c i)]
   rw [coeff_restrictedMap]
   exact hφ _
 
-/-- If `φ` is contractive, `restrictedMap φ hφ` is contractive regardless of the auxiliary bound `C`
-used to construct it. -/
+/-- If {lean}`φ` is contractive, {lean}`restrictedMap φ hφ` is contractive regardless of the
+auxiliary bound {name}`C` used to construct it. -/
 theorem norm_restrictedMap_le_of_norm_le [∀ i, Fact (0 < c i)] (hφ1 : ∀ a, ‖φ a‖ ≤ ‖a‖)
     (f : IsRestricted.subring (R := R) c) :
     ‖restrictedMap φ hφ f‖ ≤ ‖f‖ := by
@@ -225,14 +245,15 @@ theorem continuous_restrictedMap [∀ i, Fact (0 < c i)] :
     Continuous (restrictedMap (c := c) φ hφ) :=
   (lipschitzWith_restrictedMap (c := c) φ hφ).continuous
 
-/-- At positive polyradii, the kernel of `restrictedMap` is closed for the Gauss norm topology. -/
+/-- At positive polyradii, the kernel of {name}`restrictedMap` is closed for the Gauss norm
+topology. -/
 instance isClosed_ker_restrictedMap [∀ i, Fact (0 < c i)] :
     IsClosed (RingHom.ker (restrictedMap (c := c) φ hφ) : Set (IsRestricted.subring (R := R) c)) :=
   RingHom.isClosed_ker (continuous_restrictedMap φ hφ)
 
-/-- A uniform bound for coefficient lifts along `φ : R →+* S` gives a restricted preimage for
-`MvPowerSeries.map φ` with the same bound at each coefficient. Neither a forward norm bound on
-`φ` nor positivity of the polyradii or completeness of the coefficient rings is required. -/
+/-- A uniform bound for coefficient lifts along {lean}`φ : R →+* S` gives a restricted preimage for
+{lean}`MvPowerSeries.map φ` with the same bound at each coefficient. Neither a forward norm bound on
+{lean}`φ` nor positivity of the polyradii or completeness of the coefficient rings is required. -/
 theorem exists_map_eq_and_norm_coeff_le {C' : ℝ}
     (hlift : ∀ s, ∃ r, φ r = s ∧ ‖r‖ ≤ C' * ‖s‖)
     (g : IsRestricted.subring (R := S) c) :
@@ -259,16 +280,17 @@ theorem exists_restrictedMap_eq_and_norm_coeff_le {C' : ℝ}
   obtain ⟨f, hf, hcoeff⟩ := exists_map_eq_and_norm_coeff_le φ hlift g
   exact ⟨f, Subtype.ext hf, hcoeff⟩
 
-/-- **Restricted series along a strict surjection.** If every `s ∈ S` lifts along `φ` to some
-`r` with `‖r‖ ≤ C' ‖s‖`, then every restricted series over `S` lifts coefficientwise to a
-restricted series over `R`, so `R{X/c} → S{X/c}` is surjective. -/
+/-- *Restricted series along a strict surjection.* If every $`s \in S` lifts along {lean}`φ` to some
+$`r` with $`\|r\| \le C' \|s\|`, then every restricted series over {lean}`S` lifts coefficientwise
+to a restricted series over {lean}`R`, so $`R\{X/c\} \to S\{X/c\}` is surjective. -/
 theorem restrictedMap_surjective {C' : ℝ} (hlift : ∀ s, ∃ r, φ r = s ∧ ‖r‖ ≤ C' * ‖s‖) :
     Function.Surjective (restrictedMap (c := c) φ hφ) := by
   intro g
   obtain ⟨f, hf, -⟩ := exists_restrictedMap_eq_and_norm_coeff_le φ hφ hlift g
   exact ⟨f, hf⟩
 
-/-- If `restrictedMap φ hφ` is surjective at some polyradius `c`, then `φ` is surjective. -/
+/-- If {lean}`restrictedMap φ hφ` is surjective at some polyradius {lean}`c`, then {lean}`φ` is
+surjective. -/
 theorem surjective_of_restrictedMap_surjective
     (hsurj : Function.Surjective (restrictedMap (c := c) φ hφ)) :
     Function.Surjective φ := by
@@ -286,23 +308,23 @@ variable {σ R S : Type*} [NormedRing R] [IsUltrametricDist R]
   [NormedRing S] [IsUltrametricDist S] {c : σ → ℝ}
   (ψ : S →+ R) {L : ℝ} (hψ : ∀ b, ‖ψ b‖ ≤ L * ‖b‖)
 
-/-- **Continuous additive lift of restricted series.** A bounded additive map `ψ : S →+ R` acts
-coefficientwise on restricted series (`MvPowerSeries.Restricted.mapAdditive` typed on
-`IsRestricted.subring`), giving an additive homomorphism `S{X/c} →+ R{X/c}` with the same
-Gauss-norm bound at positive polyradii. -/
+/-- *Continuous additive lift of restricted series.* A bounded additive map {lean}`ψ : S →+ R` acts
+coefficientwise on restricted series ({name}`MvPowerSeries.Restricted.mapAdditive` typed on
+{name}`IsRestricted.subring`), giving an additive homomorphism from $`S\{X/c\}` to $`R\{X/c\}` with
+the same Gauss-norm bound at positive polyradii. -/
 noncomputable def restrictedAddMap :
     IsRestricted.subring (R := S) c →+ IsRestricted.subring (R := R) c :=
   _root_.MvPowerSeries.Restricted.mapAdditive c ψ hψ
 
-/-- `restrictedAddMap` applies `ψ` to each coefficient. -/
+/-- {name}`restrictedAddMap` applies {lean}`ψ` to each coefficient. -/
 @[simp]
 theorem coeff_restrictedAddMap (g : IsRestricted.subring (R := S) c) (t : σ →₀ ℕ) :
     coeff t (restrictedAddMap ψ hψ g : MvPowerSeries σ R) =
       ψ (coeff t (g : MvPowerSeries σ S)) :=
   _root_.MvPowerSeries.Restricted.coeff_val_mapAdditive c ψ hψ g t
 
-/-- `restrictedAddMap` vanishes on a restricted series if and only if `ψ` vanishes on every
-coefficient. -/
+/-- {name}`restrictedAddMap` vanishes on a restricted series if and only if {lean}`ψ` vanishes on
+every coefficient. -/
 @[simp]
 theorem restrictedAddMap_eq_zero_iff (g : IsRestricted.subring (R := S) c) :
     restrictedAddMap ψ hψ g = 0 ↔ ∀ t, ψ (coeff t (g : MvPowerSeries σ S)) = 0 := by
@@ -348,33 +370,33 @@ theorem restrictedAddMap_restrictedAddMap {T : Type*} [NormedRing T] [IsUltramet
           (norm_nonneg _)).trans <| mul_le_mul_of_nonneg_left (hψ s) (le_max_right L₂ 0)) g :=
   Subtype.ext <| MvPowerSeries.ext fun _ ↦ by simp
 
-/-- On the underlying additive homomorphism of a bounded ring homomorphism, `restrictedAddMap`
-agrees with `restrictedMap`. -/
+/-- On the underlying additive homomorphism of a bounded ring homomorphism, {name}`restrictedAddMap`
+agrees with {name}`restrictedMap`. -/
 @[simp]
 theorem restrictedAddMap_toAddMonoidHom (φ : R →+* S) {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) :
     restrictedAddMap (c := c) (φ : R →+ S) hφ = (restrictedMap (c := c) φ hφ : _ →+ _) :=
   AddMonoidHom.ext fun _ ↦ Subtype.ext <| MvPowerSeries.ext fun _ ↦ by simp
 
-/-- `restrictedAddMap` satisfies the same norm bound as the coefficient additive map. -/
+/-- {name}`restrictedAddMap` satisfies the same norm bound as the coefficient additive map. -/
 theorem norm_restrictedAddMap_le [∀ i, Fact (0 < c i)] (g : IsRestricted.subring (R := S) c) :
     ‖restrictedAddMap ψ hψ g‖ ≤ L * ‖g‖ := by
   refine norm_le_mul_of_norm_coeff_le fun t ↦ ?_
   rw [coeff_restrictedAddMap]
   exact hψ _
 
-/-- `restrictedAddMap` is Lipschitz for the Gauss norm. -/
+/-- {name}`restrictedAddMap` is Lipschitz for the Gauss norm. -/
 theorem lipschitzWith_restrictedAddMap [∀ i, Fact (0 < c i)] :
     LipschitzWith (Real.toNNReal L) (restrictedAddMap (c := c) ψ hψ) :=
   AddMonoidHomClass.lipschitz_of_bound _ L (norm_restrictedAddMap_le ψ hψ)
 
-/-- `restrictedAddMap` is continuous for the Gauss norm topologies. -/
+/-- {name}`restrictedAddMap` is continuous for the Gauss norm topologies. -/
 @[continuity]
 theorem continuous_restrictedAddMap [∀ i, Fact (0 < c i)] :
     Continuous (restrictedAddMap (c := c) ψ hψ) :=
   (lipschitzWith_restrictedAddMap (c := c) ψ hψ).continuous
 
-/-- A bounded additive right inverse `ψ` to `φ` induces an additive right inverse to
-`restrictedMap φ hφ`. -/
+/-- A bounded additive right inverse {lean}`ψ` to {lean}`φ` induces an additive right inverse to
+{lean}`restrictedMap φ hφ`. -/
 theorem rightInverse_restrictedAddMap (φ : R →+* S) {C : ℝ} (hφ : ∀ a, ‖φ a‖ ≤ C * ‖a‖)
     (hinv : Function.RightInverse ψ φ) :
     Function.RightInverse (restrictedAddMap (c := c) ψ hψ) (restrictedMap (c := c) φ hφ) :=
@@ -388,7 +410,7 @@ section Algebra
 variable {σ R S : Type*} [NormedCommRing R] [IsUltrametricDist R] [NormedCommRing S]
   [IsUltrametricDist S] {c : σ → ℝ}
 
-/-- `restrictedAddMap` sends the constant `s` to the constant `ψ s`. -/
+/-- {name}`restrictedAddMap` sends the constant {lean}`s` to the constant {lean}`ψ s`. -/
 @[simp]
 theorem restrictedAddMap_algebraMap (ψ : S →+ R) {L : ℝ} (hψ : ∀ s, ‖ψ s‖ ≤ L * ‖s‖) (s : S) :
     restrictedAddMap (c := c) ψ hψ (algebraMap S _ s) = algebraMap R _ (ψ s) :=
@@ -401,13 +423,13 @@ theorem restrictedAddMap_algebraMap (ψ : S →+ R) {L : ℝ} (hψ : ∀ s, ‖�
 
 variable (φ : R →+* S) {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖)
 
-/-- `restrictedMap` sends the constant `r` to the constant `φ r`. -/
+/-- {name}`restrictedMap` sends the constant {lean}`r` to the constant {lean}`φ r`. -/
 @[simp]
 theorem restrictedMap_algebraMap (r : R) :
     restrictedMap (c := c) φ hφ (algebraMap R _ r) = algebraMap S _ (φ r) :=
   Subtype.ext (by simp [coe_restrictedMap])
 
-/-- `restrictedMap` sends a polynomial to its coefficientwise image under `φ`. -/
+/-- {name}`restrictedMap` sends a polynomial to its coefficientwise image under {lean}`φ`. -/
 @[simp]
 theorem restrictedMap_polynomialToRestricted (p : MvPolynomial σ R) :
     restrictedMap φ hφ (TauCeti.MvPowerSeries.polynomialToRestricted c p) =
@@ -423,8 +445,8 @@ theorem restrictedMap_renameAlgEquiv {τ : Type*} (e : τ ≃ σ)
     simp only [coeff_restrictedMap, IsRestricted.coeff_renameAlgEquiv]
 
 /-- Iteration commutes with bounded coefficient maps: the iterated series of the coefficientwise
-image of `f` under `φ : R →+* S` is the image of the iterated series of `f` under the
-coefficientwise map `R{Y/d} →+* S{Y/d}` induced by `φ`. -/
+image of {lean}`f` under {lean}`φ : R →+* S` is the image of the iterated series of {lean}`f` under
+the coefficientwise map from $`R\{Y/d\}` to $`S\{Y/d\}` induced by {lean}`φ`. -/
 theorem coe_restrictedSumEquiv_restrictedMap {τ : Type*} {d : τ → ℝ} [∀ i, Fact (0 < c i)]
     [∀ j, Fact (0 < d j)] (f : IsRestricted.subring (R := R) (Sum.elim c d)) :
     (restrictedSumEquiv (restrictedMap φ hφ f) :
@@ -440,9 +462,9 @@ section Noetherian
 
 variable {σ τ R S : Type*} {c : σ → ℝ}
 
-/-- **Noetherianity of restricted series passes along a strict surjection.** If `φ : R →+* S` is
-bounded and every `s ∈ S` lifts to some `r` with `‖r‖ ≤ C' ‖s‖`, then `S{X/c}` is noetherian
-whenever `R{X/c}` is. -/
+/-- *Noetherianity of restricted series passes along a strict surjection.* If {lean}`φ : R →+* S` is
+bounded and every $`s \in S` lifts to some $`r` with $`\|r\| \le C' \|s\|`, then $`S\{X/c\}` is
+noetherian whenever $`R\{X/c\}` is. -/
 theorem isNoetherianRing_isRestricted_subring_of_surjective [NormedRing R] [IsUltrametricDist R]
     [NormedRing S] [IsUltrametricDist S] (φ : R →+* S) {C C' : ℝ}
     (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) (hlift : ∀ s, ∃ r, φ r = s ∧ ‖r‖ ≤ C' * ‖s‖)
@@ -450,10 +472,11 @@ theorem isNoetherianRing_isRestricted_subring_of_surjective [NormedRing R] [IsUl
     IsNoetherianRing (IsRestricted.subring (R := S) c) :=
   isNoetherianRing_of_surjective _ _ (restrictedMap φ hφ) (restrictedMap_surjective φ hφ hlift)
 
-/-- **Restricted series over a strict quotient of a ring of restricted series.** Let
-`ψ : R{Y/d} → S` be a bounded ring homomorphism such that every `s ∈ S` lifts to some `f` with
-`‖f‖ ≤ C' ‖s‖`. If the ring `R{X/c, Y/d}` of restricted series in both families of variables is
-noetherian, then so is `S{X/c}`: it is a quotient of `R{Y/d}{X/c} ≅ R{X/c, Y/d}`. -/
+/-- *Restricted series over a strict quotient of a ring of restricted series.* Let
+$`\psi : R\{Y/d\} \to S` be a bounded ring homomorphism such that every $`s \in S` lifts to some
+$`f` with $`\|f\| \le C' \|s\|`. If the ring $`R\{X/c, Y/d\}` of restricted series in both families
+of variables is noetherian, then so is $`S\{X/c\}`: it is a quotient of
+$`R\{Y/d\}\{X/c\} \cong R\{X/c, Y/d\}`. -/
 theorem isNoetherianRing_isRestricted_subring_of_surjective_of_sumElim [NormedCommRing R]
     [IsUltrametricDist R] [NormedRing S] [IsUltrametricDist S] [∀ i, Fact (0 < c i)] {d : τ → ℝ}
     [∀ j, Fact (0 < d j)] (ψ : IsRestricted.subring (R := R) d →+* S) {C C' : ℝ}
@@ -473,7 +496,7 @@ local notation:max "Tate" σ':max R':max => IsRestricted.subring (R := R') (fun 
 variable {σ R S : Type*} [NormedRing R] [IsUltrametricDist R] [NormedRing S] [IsUltrametricDist S]
 
 omit [IsUltrametricDist R] [IsUltrametricDist S] in
-/-- A map continuous at `0` with `π 0 = 0` preserves unit-radius restricted power series. -/
+/-- A map continuous at $`0` with {lean}`π 0 = 0` preserves unit-radius restricted power series. -/
 theorem isRestricted_one_map_of_continuousAt {π : R → S} (hπ : ContinuousAt π 0) (hπ₀ : π 0 = 0)
     {f : MvPowerSeries σ R} (hf : IsRestricted (fun _ : σ ↦ 1) f) :
     IsRestricted (fun _ : σ ↦ 1) (fun t ↦ π (coeff t f) : MvPowerSeries σ S) := by
@@ -481,29 +504,33 @@ theorem isRestricted_one_map_of_continuousAt {π : R → S} (hπ : ContinuousAt 
     tendsto_zero_iff_norm_tendsto_zero.mpr (by simpa [IsRestricted] using hf)
   simpa [IsRestricted] using tendsto_zero_iff_norm_tendsto_zero.mp ((hπ₀ ▸ hπ.tendsto).comp h0)
 
-/-- **Coefficientwise map `R⟨X⟩ →+* S⟨X⟩` induced by any continuous ring homomorphism `φ`.** -/
+/-- *Coefficientwise map from $`R\langle X\rangle` to $`S\langle X\rangle` induced by any continuous
+ring homomorphism {lean}`φ`.* -/
 noncomputable def restrictedMapOfContinuous {φ : R →+* S} (hφ : Continuous φ) :
     Tate σ R →+* Tate σ S :=
   ((MvPowerSeries.map φ).comp (Tate σ R).subtype).codRestrict _
     fun f ↦ isRestricted_one_map_of_continuousAt hφ.continuousAt (map_zero φ) f.property
 
-/-- `restrictedMapOfContinuous` acts as `MvPowerSeries.map` on the underlying power series. -/
+/-- {name}`restrictedMapOfContinuous` acts as {name}`MvPowerSeries.map` on the underlying power
+series. -/
 theorem coe_restrictedMapOfContinuous {φ : R →+* S} (hφ : Continuous φ) (f : Tate σ R) :
     (restrictedMapOfContinuous hφ f : MvPowerSeries σ S) = MvPowerSeries.map φ f := (rfl)
 
-/-- `restrictedMapOfContinuous` applies `φ` to every coefficient. -/
+/-- {name}`restrictedMapOfContinuous` applies {lean}`φ` to every coefficient. -/
 @[simp] theorem coeff_restrictedMapOfContinuous {φ : R →+* S} (hφ : Continuous φ) (f : Tate σ R)
     (t : σ →₀ ℕ) : coeff t (restrictedMapOfContinuous hφ f : MvPowerSeries σ S) =
       φ (coeff t (f : MvPowerSeries σ R)) := by rw [coe_restrictedMapOfContinuous, coeff_map]
 
-/-- `restrictedMapOfContinuous hφ f = 0` iff `φ` vanishes on every coefficient of `f`. -/
+/-- {lean}`restrictedMapOfContinuous hφ f = 0` iff {lean}`φ` vanishes on every coefficient of
+{lean}`f`. -/
 @[simp] theorem restrictedMapOfContinuous_eq_zero_iff {φ : R →+* S} (hφ : Continuous φ)
     (f : Tate σ R) : restrictedMapOfContinuous hφ f = 0 ↔
       ∀ t, φ (coeff t (f : MvPowerSeries σ R)) = 0 := by
   simp only [Subtype.ext_iff, MvPowerSeries.ext_iff, coeff_restrictedMapOfContinuous,
     ZeroMemClass.coe_zero, map_zero]
 
-/-- `restrictedMapOfContinuous` preserves each coordinate variable `X i`. -/
+/-- {name}`restrictedMapOfContinuous` preserves each coordinate variable
+{lean}`(X i : MvPowerSeries σ R)`. -/
 @[simp] theorem restrictedMapOfContinuous_X {φ : R →+* S} (hφ : Continuous φ) (i : σ) :
     restrictedMapOfContinuous hφ ⟨X i, isRestricted_X _ i⟩ = ⟨X i, isRestricted_X _ i⟩ :=
   Subtype.ext (by simp [coe_restrictedMapOfContinuous])
@@ -513,7 +540,8 @@ theorem coe_restrictedMapOfContinuous {φ : R →+* S} (hφ : Continuous φ) (f 
     restrictedMapOfContinuous (σ := σ) (φ := RingHom.id R) continuous_id = RingHom.id _ :=
   RingHom.ext fun _ ↦ Subtype.ext <| MvPowerSeries.ext fun _ ↦ by simp
 
-/-- `restrictedMapOfContinuous` is functorial under composition of continuous ring homomorphisms. -/
+/-- {name}`restrictedMapOfContinuous` is functorial under composition of continuous ring
+homomorphisms. -/
 theorem restrictedMapOfContinuous_comp {T : Type*} [NormedRing T] [IsUltrametricDist T]
     {φ : R →+* S} {ψ : S →+* T} (hφ : Continuous φ) (hψ : Continuous ψ) :
     restrictedMapOfContinuous (σ := σ) (φ := ψ.comp φ) (hψ.comp hφ) =
@@ -527,13 +555,14 @@ theorem restrictedMapOfContinuous_comp {T : Type*} [NormedRing T] [IsUltrametric
       restrictedMapOfContinuous (φ := ψ.comp φ) (hψ.comp hφ) f :=
   Subtype.ext <| MvPowerSeries.ext fun _ ↦ by simp
 
-/-- Under a multiplicative norm bound, `restrictedMapOfContinuous` agrees with `restrictedMap`. -/
+/-- Under a multiplicative norm bound, {name}`restrictedMapOfContinuous` agrees with
+{name}`restrictedMap`. -/
 theorem restrictedMapOfContinuous_eq_restrictedMap {φ : R →+* S} (hφ : Continuous φ) {C : ℝ}
     (hC : ∀ r, ‖φ r‖ ≤ C * ‖r‖) : restrictedMapOfContinuous (σ := σ) hφ = restrictedMap φ hC :=
   RingHom.ext fun _ ↦ Subtype.ext <| MvPowerSeries.ext fun _ ↦ by
     simp [coeff_restrictedMapOfContinuous, coeff_restrictedMap]
 
-/-- **A continuous ring homomorphism induces a continuous map on unit-radius restricted series.** -/
+/-- *A continuous ring homomorphism induces a continuous map on unit-radius restricted series.* -/
 @[continuity] theorem continuous_restrictedMapOfContinuous {φ : R →+* S} (hφ : Continuous φ) :
     Continuous (restrictedMapOfContinuous (σ := σ) hφ) := by
   refine continuous_of_continuousAt_zero (restrictedMapOfContinuous (σ := σ) hφ) ?_
@@ -544,13 +573,14 @@ theorem restrictedMapOfContinuous_eq_restrictedMap {φ : R →+* S} (hφ : Conti
   simpa [coeff_restrictedMapOfContinuous, dist_zero_right, map_zero] using
     hφδ (by simpa only [dist_zero_right] using (norm_coeff_le_norm f t).trans_lt hf)
 
-/-- `restrictedMapOfContinuous` sends the constant `r` to the constant `φ r`. -/
+/-- {name}`restrictedMapOfContinuous` sends the constant {lean}`r` to the constant {lean}`φ r`. -/
 @[simp] theorem restrictedMapOfContinuous_algebraMap {R S : Type*} [NormedCommRing R]
     [IsUltrametricDist R] [NormedCommRing S] [IsUltrametricDist S] {φ : R →+* S} (hφ : Continuous φ)
     (r : R) : restrictedMapOfContinuous (σ := σ) hφ (algebraMap R _ r) = algebraMap S _ (φ r) :=
   Subtype.ext (by simp [coe_restrictedMapOfContinuous])
 
-/-- `restrictedMapOfContinuous` sends a polynomial to its coefficientwise image under `φ`. -/
+/-- {name}`restrictedMapOfContinuous` sends a polynomial to its coefficientwise image under
+{lean}`φ`. -/
 @[simp] theorem restrictedMapOfContinuous_polynomialToRestricted {R S : Type*} [NormedCommRing R]
     [IsUltrametricDist R] [NormedCommRing S] [IsUltrametricDist S] {φ : R →+* S} (hφ : Continuous φ)
     (p : MvPolynomial σ R) :

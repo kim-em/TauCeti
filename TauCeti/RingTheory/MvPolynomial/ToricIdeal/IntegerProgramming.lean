@@ -7,43 +7,48 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Groebner.NormalForm
 public import TauCeti.RingTheory.MvPolynomial.ToricIdeal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard monomials of toric ideals and integer programming
 
-Let `a : ι → M` be a family in an additive commutative monoid and write `A u = ∑ i, u i • a i`
-(`Finsupp.linearCombination ℕ a u`) for the exponent map. The *fibre* of an exponent
-`u : ι →₀ ℕ` is the set of exponents `v` with `A v = A u`; for the columns `a j` of an integer
-matrix, it is the set of nonnegative integer solutions `v` of the linear system `A v = A u`.
+Let $`a : \iota \to M` be a family in an additive commutative monoid and write
+$`A(u) = \sum_i u(i) \cdot a(i)` ({name}`Finsupp.linearCombination` over ℕ applied to $`a` and $`u`)
+for the exponent map. The _fibre_ of an exponent $`u`, a finitely supported function from $`\iota`
+to $`\mathbb{N}` is the set of exponents $`v` with $`A(v) = A(u)`; for the columns $`a(j)` of an
+integer matrix, it is the set of nonnegative integer solutions $`v` of the linear system
+$`A(v) = A(u)`.
 
-For every monomial order `m` and every nontrivial commutative ring `R`, an exponent is a standard
-monomial of the toric ideal `TauCeti.toricIdeal R a` exactly when it is the `m`-least point of
-its fibre. So every fibre contains exactly one standard monomial, and modulo the toric ideal the
-normal form of `X^u` is the monomial `X^w` of the `m`-least point `w` of the fibre of `u`. If `m`
-refines a cost function on exponents, for instance `u ↦ ∑ j, c j * u j` for a cost vector `c`,
-then `w` is also a point of least cost in the fibre of `u`: reducing `X^u` to normal form solves
-the integer program of minimising the cost over the fibre of `u`. This is the method of Conti and
-Traverso.
+For every monomial order $`m` and every nontrivial commutative ring $`R`, an exponent is a standard
+monomial of the toric ideal {name}`TauCeti.toricIdeal` (over $`R`, for $`a`) exactly when it is the
+$`m`-least point of its fibre. So every fibre contains exactly one standard monomial, and modulo the
+toric ideal the normal form of $`X^u` is the monomial $`X^w` of the $`m`-least point $`w` of the
+fibre of $`u`. If $`m` refines a cost function on exponents, for instance
+$`u \mapsto \sum_j c(j) \cdot u(j)` for a cost vector $`c`, then $`w` is also a point of least cost
+in the fibre of $`u`: reducing $`X^u` to normal form solves the integer program of minimising the
+cost over the fibre of $`u`. This is the method of Conti and Traverso.
 
 ## Main results
 
-* `MonomialOrder.mem_standardMonomials_toricIdeal_iff`: over a nontrivial ring, the standard
-  monomials of the toric ideal are the least points of their fibres.
-* `MonomialOrder.exists_mem_standardMonomials_toricIdeal` and
-  `MonomialOrder.eq_of_mem_standardMonomials_toricIdeal`: every fibre contains a standard
+* {forward}`MonomialOrder.mem_standardMonomials_toricIdeal_iff`: over a nontrivial ring, the
+  standard monomials of the toric ideal are the least points of their fibres.
+* {forward}`MonomialOrder.exists_mem_standardMonomials_toricIdeal` and
+  {forward}`MonomialOrder.eq_of_mem_standardMonomials_toricIdeal`: every fibre contains a standard
   monomial, and over a nontrivial ring at most one.
-* `MonomialOrder.IsGroebnerBasis.normalForm_monomial_toricIdeal`: the normal form of `c X^u` is
-  `c X^w` for the standard monomial `w` of the fibre of `u`.
-* `MonomialOrder.IsGroebnerBasis.exists_normalForm_monomial_toricIdeal`: **the Conti–Traverso
-  theorem**. If `m` refines a cost function, the normal form of `X^u` is `X^w` for a point `w` of
-  the fibre of `u` that is `m`-least there and of least cost.
+* {forward}`MonomialOrder.IsGroebnerBasis.normalForm_monomial_toricIdeal`: the normal form of
+  $`c X^u` is $`c X^w` for the standard monomial $`w` of the fibre of $`u`.
+* {forward}`MonomialOrder.IsGroebnerBasis.exists_normalForm_monomial_toricIdeal`: *the
+  Conti–Traverso theorem*. If $`m` refines a cost function, the normal form of $`X^u` is $`X^w` for
+  a point $`w` of the fibre of $`u` that is $`m`-least there and of least cost.
 
 ## References
 
-* P. Conti and C. Traverso, *Buchberger algorithm and integer programming*, Applied Algebra,
+* P. Conti and C. Traverso, _Buchberger algorithm and integer programming_, Applied Algebra,
   Algebraic Algorithms and Error-Correcting Codes (AAECC-9), Lecture Notes in Comput. Sci. 539,
   Springer, 1991, 130–139.
-* B. Sturmfels, *Algebraic recipes for integer programming*, Trends in Optimization, Proc.
+* B. Sturmfels, _Algebraic recipes for integer programming_, Trends in Optimization, Proc.
   Sympos. Appl. Math. 61, Amer. Math. Soc., 2004, Lemma 2.1 and Theorem 2.3.
 -/
 
@@ -55,10 +60,11 @@ namespace MonomialOrder
 
 variable {ι M R : Type*} [AddCommMonoid M] [CommRing R] (m : MonomialOrder ι) {a : ι → M}
 
-/-- **Standard monomials of a toric ideal are the least points of their fibres.** Over a
-nontrivial commutative ring, an exponent `u` is a standard monomial of the toric ideal of `a` for
-the monomial order `m` exactly when `m.toSyn u ≤ m.toSyn v` for every exponent `v` with
-`A v = A u`, where `A v = ∑ i, v i • a i`. -/
+/-- *Standard monomials of a toric ideal are the least points of their fibres.* Over a nontrivial
+commutative ring, an exponent {lean}`u` is a standard monomial of the toric ideal of {lean}`a` for
+the monomial order {lean}`m` exactly when {lean}`m.toSyn u` is at most the image of $`v` under
+{lean}`m.toSyn` for every exponent $`v` with $`A(v) = A(u)`, where $`A(v) = \sum_i v(i) \cdot a(i)`.
+-/
 theorem mem_standardMonomials_toricIdeal_iff [Nontrivial R] {u : ι →₀ ℕ} :
     u ∈ m.standardMonomials (toricIdeal R a) ↔
       ∀ v, Finsupp.linearCombination ℕ a v = Finsupp.linearCombination ℕ a u →
@@ -92,7 +98,7 @@ theorem mem_standardMonomials_toricIdeal_iff [Nontrivial R] {u : ι →₀ ℕ} 
     exact (not_le.2 hlt) (le_of_add_le_add_left hfib)
 
 /-- Over a nontrivial commutative ring, a fibre contains at most one standard monomial of the
-toric ideal: two standard monomials `u`, `v` with `A u = A v` are equal. -/
+toric ideal: two standard monomials {lean}`u`, {lean}`v` with $`A(u) = A(v)` are equal. -/
 theorem eq_of_mem_standardMonomials_toricIdeal [Nontrivial R] {u v : ι →₀ ℕ}
     (hu : u ∈ m.standardMonomials (toricIdeal R a)) (hv : v ∈ m.standardMonomials (toricIdeal R a))
     (h : Finsupp.linearCombination ℕ a u = Finsupp.linearCombination ℕ a v) : u = v :=
@@ -100,8 +106,8 @@ theorem eq_of_mem_standardMonomials_toricIdeal [Nontrivial R] {u v : ι →₀ �
     ((m.mem_standardMonomials_toricIdeal_iff).1 hv u h)
 
 variable (R a) in
-/-- Every fibre contains a standard monomial of the toric ideal: for every exponent `u` there is a
-standard monomial `w` with `A w = A u`. -/
+/-- Every fibre contains a standard monomial of the toric ideal: for every exponent {lean}`u` there
+is a standard monomial $`w` with $`A(w) = A(u)`. -/
 theorem exists_mem_standardMonomials_toricIdeal (u : ι →₀ ℕ) :
     ∃ w ∈ m.standardMonomials (toricIdeal R a),
       Finsupp.linearCombination ℕ a w = Finsupp.linearCombination ℕ a u := by
@@ -117,8 +123,8 @@ variable {m} {G : Set (MvPolynomial ι R)} (h : m.IsGroebnerBasis G (toricIdeal 
 
 include h hG
 
-/-- Modulo the toric ideal, the normal form of `c X^u` is `c X^w` for the standard monomial `w` of
-the fibre of `u`. -/
+/-- Modulo the toric ideal, the normal form of $`c X^u` is $`c X^w` for the standard monomial
+{lean}`w` of the fibre of {lean}`u`. -/
 theorem IsGroebnerBasis.normalForm_monomial_toricIdeal {u w : ι →₀ ℕ}
     (hw : w ∈ m.standardMonomials (toricIdeal R a))
     (hwu : Finsupp.linearCombination ℕ a w = Finsupp.linearCombination ℕ a u) (c : R) :
@@ -127,11 +133,13 @@ theorem IsGroebnerBasis.normalForm_monomial_toricIdeal {u w : ι →₀ ℕ}
   simpa [mul_sub, C_mul_monomial] using
     (toricIdeal R a).mul_mem_left (C c) (monomial_sub_monomial_mem_toricIdeal hwu.symm)
 
-/-- **The Conti–Traverso theorem.** Let the monomial order `m` refine a cost function `cost` on
-exponents, in the sense that `cost v < cost w` implies `m.toSyn v < m.toSyn w`; for instance
-`cost u = ∑ j, c j * u j` for a cost vector `c` and an order `m` that compares this cost first.
-Then modulo the toric ideal the normal form of `X^u` is `X^w` for an
-exponent `w` of the fibre of `u` that is `m`-least in that fibre and has the least cost there. -/
+/-- *The Conti–Traverso theorem.* Let the monomial order {lean}`m` refine a cost function
+{lean}`cost` on exponents, in the sense that $`\operatorname{cost}(v) < \operatorname{cost}(w)`
+implies $`\operatorname{toSyn}_m(v) < \operatorname{toSyn}_m(w)`; for instance
+$`\operatorname{cost}(u) = \sum_j c(j) \cdot u(j)` for a cost vector $`c` and an order {lean}`m`
+that compares this cost first. Then modulo the toric ideal the normal form of $`X^u` is $`X^w` for
+an exponent $`w` of the fibre of {lean}`u` that is {lean}`m`-least in that fibre and has the least
+cost there. -/
 theorem IsGroebnerBasis.exists_normalForm_monomial_toricIdeal {α : Type*} [LinearOrder α]
     {cost : (ι →₀ ℕ) → α} (hcost : ∀ v w, cost v < cost w → m.toSyn v < m.toSyn w)
     (u : ι →₀ ℕ) :

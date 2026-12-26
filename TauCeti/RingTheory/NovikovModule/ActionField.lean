@@ -7,37 +7,43 @@ module
 
 public import TauCeti.RingTheory.NovikovModule.Pushforward
 public import TauCeti.RingTheory.NovikovSeries.ActionField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action-field specialization of completed combinations
 
-For torsors under the action-weighted exponent group `G × ℝ`, with period
-`E_R (g, r) = E g + r`, chosen lifts `r i` map each orbit onto a copy of `ℝ` through
-`p ↦ E_R (p -ᵥ r i)`. The pushforward `TauCeti.NovikovModule.pushforward` along these maps
-(`TauCeti.NovikovModule.actionFieldMap`), which sums the coefficients of points of equal
-energy, is a completed combination over the Novikov series `Nov(k, ℝ, id)`, with one generator
-for each energy in each orbit. Its coordinates are the images of the coordinates under the
-action-field map of Novikov series (`TauCeti.NovikovModule.coordinates_actionFieldMap`), and
-matrices go to their entrywise images (`TauCeti.NovikovModule.actionFieldMap_novikovMapOfMatrix`).
-This specializes a finite Floer complex over the action-weighted Novikov ring to a finite
-complex over `Nov(k, ℝ, id)`, which is the Novikov field when `k` is a field.
+For torsors under the action-weighted exponent group $`G \times \mathbb{R}`, with period
+$`E_R (g, r) = E g + r`, chosen lifts $`r(i)` map each orbit onto a copy of $`\mathbb{R}` through
+$`p \mapsto E_R(p - r(i))`. The pushforward {name}`TauCeti.NovikovModule.pushforward` along these
+maps ({forward}`TauCeti.NovikovModule.actionFieldMap`), which sums the coefficients of points of
+equal energy, is a completed combination over the Novikov series
+$`\operatorname{Nov}(k, \mathbb{R}, \operatorname{id})`, with one generator for each energy in each
+orbit. Its coordinates are the images of the coordinates under the action-field map of Novikov
+series ({forward}`TauCeti.NovikovModule.coordinates_actionFieldMap`), and matrices go to their
+entrywise images ({forward}`TauCeti.NovikovModule.actionFieldMap_novikovMapOfMatrix`). This
+specializes a finite Floer complex over the action-weighted Novikov ring to a finite complex over
+$`\operatorname{Nov}(k, \mathbb{R}, \operatorname{id})`, which is the Novikov field when $`k` is a
+field.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.actionFieldPotential F r`: the potential of the action-field generators
-  `Σ _ : ι, ℝ`.
-* `TauCeti.NovikovModule.actionFieldMap`: the action-field specialization of completed
+* {forward_lean}`TauCeti.NovikovModule.actionFieldPotential F r`: the potential of the action-field
+  generators {forward_lean}`Σ _ : ι, ℝ`.
+* {forward}`TauCeti.NovikovModule.actionFieldMap`: the action-field specialization of completed
   combinations on torsors under the action-weighted exponent group.
 
 ## Main results
 
-* `TauCeti.NovikovModule.actionFieldMap_single`: the specialization of point masses.
-* `TauCeti.NovikovModule.continuous_actionFieldMap`: the specialization is continuous.
-* `TauCeti.NovikovModule.coordinates_actionFieldMap`: the specialization in lift coordinates.
-* `TauCeti.NovikovModule.actionFieldMap_smul`: semilinearity over the action-field map of
+* {forward}`TauCeti.NovikovModule.actionFieldMap_single`: the specialization of point masses.
+* {forward}`TauCeti.NovikovModule.continuous_actionFieldMap`: the specialization is continuous.
+* {forward}`TauCeti.NovikovModule.coordinates_actionFieldMap`: the specialization in lift
+  coordinates.
+* {forward}`TauCeti.NovikovModule.actionFieldMap_smul`: semilinearity over the action-field map of
   Novikov rings.
-* `TauCeti.NovikovModule.actionFieldMap_novikovMapOfMatrix`: the specialization of the map of a
-  matrix.
+* {forward}`TauCeti.NovikovModule.actionFieldMap_novikovMapOfMatrix`: the specialization of the map
+  of a matrix.
 
 ## References
 
@@ -66,8 +72,8 @@ variable {k G ι ι₀ : Type*} [AddCommGroup G] {E : G →+ ℝ} {P : ι → Ty
   (hF₀ : ∀ k h (p : P₀ k), F₀ ⟨k, h +ᵥ p⟩ = F₀ ⟨k, p⟩ - E.coprod (AddMonoidHom.id ℝ) h)
 
 variable (F) in
-/-- The potential of the action-field generators `Σ _ : ι, ℝ` for the lifts `r`: the energy `t` in
-the orbit `i` has the potential `F (r i) - t`. -/
+/-- The potential of the action-field generators {lean}`Σ _ : ι, ℝ` for the lifts {lean}`r`: the
+energy $`t` in the orbit $`i` has the potential $`F(r(i)) - t`. -/
 def actionFieldPotential (r : ∀ i, P i) (s : Σ _ : ι, ℝ) : ℝ :=
   F ⟨s.1, r s.1⟩ - s.2
 
@@ -77,22 +83,22 @@ theorem actionFieldPotential_apply (r : ∀ i, P i) (s : Σ _ : ι, ℝ) :
   (rfl)
 
 variable (F) in
-/-- On the action-field generators, translating the energy by `t` lowers the potential by `t`:
-each orbit is a torsor under `ℝ` with the identity period. -/
+/-- On the action-field generators, translating the energy by {lean}`t` lowers the potential by
+{lean}`t`: each orbit is a torsor under $`\mathbb{R}` with the identity period. -/
 theorem actionFieldPotential_vadd (r : ∀ i, P i) (i : ι) (t x : ℝ) :
     actionFieldPotential F r ⟨i, t +ᵥ x⟩ =
       actionFieldPotential F r ⟨i, x⟩ - AddMonoidHom.id ℝ t := by
   simp only [actionFieldPotential_apply, vadd_eq_add, AddMonoidHom.id_apply]
   ring
 
-/-- The energy `E_R (p -ᵥ r i)` of a generator relative to the lift of its orbit. -/
+/-- The energy $`E_R(p - r(i))` of a generator relative to the lift of its orbit. -/
 private theorem vadd_vsub_energy (r : ∀ i, P i) (i : ι) (h : G × ℝ) (p : P i) :
     E.coprod (AddMonoidHom.id ℝ) ((h +ᵥ p) -ᵥ r i) =
       E.coprod (AddMonoidHom.id ℝ) h +ᵥ E.coprod (AddMonoidHom.id ℝ) (p -ᵥ r i) := by
   rw [vadd_vsub_assoc, map_add, vadd_eq_add]
 
 include hF in
-/-- The energy map `p ↦ E_R (p -ᵥ r i)` of each orbit preserves potentials. -/
+/-- The energy map $`p \mapsto E_R(p - r(i))` of each orbit preserves potentials. -/
 theorem actionFieldPotential_energy (r : ∀ i, P i) (s : Σ i, P i) :
     actionFieldPotential F r
         (Sigma.map id (fun i p => E.coprod (AddMonoidHom.id ℝ) (p -ᵥ r i)) s) = F s := by
@@ -103,11 +109,11 @@ section Semiring
 
 variable [Semiring R] [Semiring k] (ρ : R →+* k)
 
-/-- The **action-field specialization** of completed combinations on torsors under the
-action-weighted exponent group `G × ℝ`: the pushforward along the coefficient map `ρ` and the
-energy maps `p ↦ E_R (p -ᵥ r i)` from each orbit to `ℝ`, relative to lifts `r`. Its values are
-completed combinations of the generators `Σ _ : ι, ℝ` with the potential
-`TauCeti.NovikovModule.actionFieldPotential F r`. -/
+/-- The *action-field specialization* of completed combinations on torsors under the action-weighted
+exponent group $`G \times \mathbb{R}`: the pushforward along the coefficient map {lean}`ρ` and the
+energy maps $`p \mapsto E_R(p - r(i))` from each orbit to $`\mathbb{R}`, relative to lifts
+{lean}`r`. Its values are completed combinations of the generators {lean}`Σ _ : ι, ℝ` with the
+potential {lean}`TauCeti.NovikovModule.actionFieldPotential F r`. -/
 def actionFieldMap (r : ∀ i, P i) :
     NovikovModule R F →ₛₗ[ρ] NovikovModule k (actionFieldPotential F r) :=
   pushforward ρ (Sigma.map id fun i p => E.coprod (AddMonoidHom.id ℝ) (p -ᵥ r i))
@@ -120,8 +126,8 @@ theorem actionFieldMap_apply (r : ∀ i, P i) (a : NovikovModule R F) :
         (actionFieldPotential_energy hF r) a :=
   (rfl)
 
-/-- The action-field specialization sends the point mass `c` at `p` in the orbit `i` to the point
-mass `ρ c` at the energy `E_R (p -ᵥ r i)` in the orbit `i`. -/
+/-- The action-field specialization sends the point mass {lean}`c` at {lean}`p` in the orbit
+{lean}`i` to the point mass {lean}`ρ c` at the energy $`E_R(p - r(i))` in the orbit {lean}`i`. -/
 @[simp]
 theorem actionFieldMap_single [DecidableEq (Σ i, P i)] [DecidableEq (Σ _ : ι, ℝ)] (r : ∀ i, P i)
     (i : ι) (p : P i) (c : R) :
@@ -131,9 +137,10 @@ theorem actionFieldMap_single [DecidableEq (Σ i, P i)] [DecidableEq (Σ _ : ι,
 
 variable [Finite ι]
 
-/-- **The action-field specialization in coordinates.** In the lift coordinates of `r` and of the
-energy `0` in each orbit, the action-field specialization of completed combinations is the
-action-field map `TauCeti.NovikovSeries.actionFieldMap E ρ` of Novikov series in each orbit. -/
+/-- *The action-field specialization in coordinates.* In the lift coordinates of {lean}`r` and of
+the energy $`0` in each orbit, the action-field specialization of completed combinations is the
+action-field map {lean}`TauCeti.NovikovSeries.actionFieldMap E ρ` of Novikov series in each orbit.
+-/
 @[simp]
 theorem coordinates_actionFieldMap (r : ∀ i, P i) (a : NovikovModule R F) (i : ι) :
     coordinates (actionFieldPotential_vadd F r) (fun _ => 0) (actionFieldMap hF ρ r a) i =
@@ -145,7 +152,7 @@ theorem coordinates_actionFieldMap (r : ∀ i, P i) (a : NovikovModule R F) (i :
   rw [actionFieldMap_apply, h, NovikovSeries.actionFieldMap_eq_mapRingHom]
 
 /-- The action-field specialization is semilinear for the Novikov module structures of
-`TauCeti.NovikovModule.module`, over the action-field map of Novikov rings. -/
+{name}`TauCeti.NovikovModule.module`, over the action-field map of Novikov rings. -/
 theorem actionFieldMap_smul (r : ∀ i, P i)
     (β : NovikovSeries R (G × ℝ) (E.coprod (AddMonoidHom.id ℝ))) (a : NovikovModule R F) :
     letI := module (R := R) hF
@@ -173,10 +180,10 @@ section CommSemiring
 
 variable [CommSemiring R] [CommSemiring k] (ρ : R →+* k) [Finite ι] [Finite ι₀]
 
-/-- **Specializing the map of a matrix.** The action-field specialization carries the
-Novikov-linear map of a matrix `M` of action-weighted Novikov series to the map of the matrix of
-the action-field images `TauCeti.NovikovSeries.actionFieldMap E ρ` of its entries, relative to the
-energy `0` in each orbit. -/
+/-- *Specializing the map of a matrix.* The action-field specialization carries the Novikov-linear
+map of a matrix {lean}`M` of action-weighted Novikov series to the map of the matrix of the
+action-field images {lean}`TauCeti.NovikovSeries.actionFieldMap E ρ` of its entries, relative to the
+energy $`0` in each orbit. -/
 theorem actionFieldMap_novikovMapOfMatrix (r : ∀ i, P i) (r₀ : ∀ k, P₀ k)
     (M : Matrix ι ι₀ (NovikovSeries R (G × ℝ) (E.coprod (AddMonoidHom.id ℝ))))
     (a : NovikovModule R F) :

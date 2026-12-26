@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPolynomial.DirectionalOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse plane slices preserving ambient order
@@ -21,11 +24,11 @@ one direction can test a discriminant at a base point and the original polynomia
 each of its finitely many roots above that point. Preservation at those points is a
 conclusion; preservation at other points is not asserted.
 
-The plane coordinates are `(line parameter, root coordinate)`, so that the slice is
-centered at `![0, a 0]` and evaluates to `p(z, Fin.tail a + y • v)` at `![y, z]`.
-Fixing the line parameter `y` recovers the fiber of `p` over `Fin.tail a + y • v` as a
-univariate polynomial in the root coordinate. Shifting the root coordinate by `a 0` moves the
-center of the slice to the origin.
+The plane coordinates are $`(\text{line parameter}, \text{root coordinate})`, so that the
+slice is centered at $`(0, a(0))` and evaluates to $`p(z, \operatorname{tail}(a) + y \cdot v)` at
+{forward_lean}`![y, z]`. Fixing the line parameter $`y` recovers the fiber of $`p` over
+$`\operatorname{tail}(a) + y \cdot v` as a univariate polynomial in the root coordinate. Shifting
+the root coordinate by $`a(0)` moves the center of the slice to the origin.
 
 ## References
 
@@ -54,8 +57,8 @@ theorem eval_aeval_finCons_C_add_C_mul_X [CommSemiring R]
   ext i
   cases i using Fin.cases <;> simp [mul_comm]
 
-/-- Restricting a transverse plane slice to the root-coordinate line at line parameter `s` gives
-the fiber of the polynomial over the base point `a + s • v`. -/
+/-- Restricting a transverse plane slice to the root-coordinate line at line parameter {lean}`s`
+gives the fiber of the polynomial over the base point $`a + s \cdot v`. -/
 theorem aeval_C_X_aeval_finCons_C_add_C_mul_X [CommSemiring R]
     (p : MvPolynomial (Fin (n + 1)) R) (a v : Fin n → R) (s : R) :
     aeval ![Polynomial.C s, Polynomial.X]
@@ -96,8 +99,9 @@ theorem orderAt_map_aeval_finCons_C_add_C_mul_X [CommSemiring R] {S : Type*} [Co
     fin_cases i <;> simp
   rw [← map_aeval_finCons_C_add_C_mul_X φ p a v, hpt, orderAt_map hφ]
 
-/-- Centering a transverse plane slice at the root coordinate `t` turns its order at `![0, t]`
-into the order at the origin of the slice with `X 1` shifted by `t`. -/
+/-- Centering a transverse plane slice at the root coordinate {lean}`t` turns its order at
+{lean}`![0, t]` into the order at the origin of the slice with
+{lean}`(X 1 : MvPolynomial (Fin 2) R)` shifted by {lean}`t`. -/
 theorem orderAt_aeval_finCons_C_add_X [CommSemiring R]
     (p : MvPolynomial (Fin (n + 1)) R) (a v : Fin n → R) (t : R) :
     (aeval (Fin.cons (C t + X 1) (fun j ↦ C (a j) + C (v j) * X 0) :

@@ -8,56 +8,62 @@ module
 public import TauCeti.RingTheory.DividedPowers.RootString.Basic
 public import TauCeti.RingTheory.Nilpotent.BaseChangeAction
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Chevalley commutator relation for the chain `β`, `α + β`, `2α + β`
+# The Chevalley commutator relation for the chain $`\beta`, $`\alpha + \beta`, $`2\alpha + \beta`
 
-Let `V` be a module over a `ℚ`-algebra `A`, let `M ≤ V` be an additive subgroup, and let `x`, `y`,
-`z`, `w` be elements of `A` with
+Let $`V` be a module over a $`\mathbb{Q}`-algebra $`A`, let $`M \le V` be an additive subgroup, and
+let $`x`, $`y`, $`z`, $`w` be elements of $`A` with
 
-```text
+```
 x * y = y * x + z,   x * z = z * x + 2 • w,
 ```
 
-`w` commuting with `x` and `y` commuting with `z`. These relations also imply that `z` commutes
-with `w`. Suppose the divided powers of all four elements preserve `M`. Their integral
-exponentials `TauCeti.baseChangeExp` act on `R ⊗[ℤ] M` over every commutative ring `R` and
-satisfy the following Chevalley commutator relation without any nilpotence assumption.
+$`w` commuting with $`x` and $`y` commuting with $`z`. These relations also imply that $`z` commutes
+with $`w`. Suppose the divided powers of all four elements preserve $`M`. Their integral
+exponentials {name}`TauCeti.baseChangeExp` act on $`R \otimes_{\mathbb{Z}} M` over every commutative
+ring $`R` and satisfy the following Chevalley commutator relation without any nilpotence assumption.
 
-```text
+```
 E_x(t) E_y(u) = E_y(u) E_z(t * u) E_w(t ^ 2 * u) E_x(t).
 ```
 
-This is the case of the Chevalley commutator formula in which the roots of the form `i α + j β`
-with `i, j > 0` are exactly `α + β` and `2 α + β`, covering the additional chains in types
-`B`, `C`, and `F₄`. Type `G₂` also needs the longer chain containing `3α + β` and `3α + 2β`,
-which is `TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_three_nsmul` in
-`TauCeti.RingTheory.Nilpotent.RootString.G2.Basic`. This extends the class-two case of
-`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq`. The parameter of the extra factor is
-`t ^ 2 * u`, matching the exponents `(i, j) = (2, 1)` of the root `2 α + β`.
+This is the case of the Chevalley commutator formula in which the roots of the form
+$`i \alpha + j \beta` with $`i, j > 0` are exactly $`\alpha + \beta` and $`2 \alpha + \beta`,
+covering the additional chains in types $`B`, $`C`, and $`F_4`. Type $`G_2` also needs the longer
+chain containing $`3\alpha + \beta` and $`3\alpha + 2\beta`, which is
+{name (scope := "TauCeti.RingTheory.Nilpotent.RootString.G2.Basic")}`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_three_nsmul`
+in {module -checked}`TauCeti.RingTheory.Nilpotent.RootString.G2.Basic`. This extends the class-two
+case of
+{name (scope := "TauCeti.RingTheory.Nilpotent.ChevalleyCommutator")}`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq`.
+The parameter of the extra factor is $`t^2 \cdot u`, matching the exponents $`(i, j) = (2, 1)` of
+the root $`2 \alpha + \beta`.
 
-If `x` or `y` is non-nilpotent, its finite exponential vanishes. Otherwise the bracket
-relations force `z` and `w` to be nilpotent as well. The identity is the generating-function
-form of `TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul` and
-requires no division by factorials in `R`.
+If $`x` or $`y` is non-nilpotent, its finite exponential vanishes. Otherwise the bracket
+relations force $`z` and $`w` to be nilpotent as well. The identity is the generating-function
+form of {name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_two_nsmul` and
+requires no division by factorials in $`R`.
 
 ## Main results
 
-* `TauCeti.integralDividedPower_mul_integralDividedPower_of_commutator_eq_two_nsmul`: the
-  straightening rule for the integral operators restricted to `M`.
-* `TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_two_nsmul`: the Chevalley commutator
-  relation.
-* `TauCeti.baseChangeExp_conj_of_commutator_eq_two_nsmul`: its conjugation form.
-* `TauCeti.commutatorElement_baseChangeExpHom_of_commutator_eq_two_nsmul` and
-  `TauCeti.commutatorElement_baseChangeExpHom_of_commutator_eq_two_nsmul_rev`: its
+* {forward}`TauCeti.integralDividedPower_mul_integralDividedPower_of_commutator_eq_two_nsmul`: the
+  straightening rule for the integral operators restricted to $`M`.
+* {forward}`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_two_nsmul`: the Chevalley
+  commutator relation.
+* {forward}`TauCeti.baseChangeExp_conj_of_commutator_eq_two_nsmul`: its conjugation form.
+* {forward}`TauCeti.commutatorElement_baseChangeExpHom_of_commutator_eq_two_nsmul` and
+  {forward}`TauCeti.commutatorElement_baseChangeExpHom_of_commutator_eq_two_nsmul_rev`: its
   element-commutator forms for one-parameter subgroups in both root orders.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 15.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 15.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -75,10 +81,11 @@ variable {S : Type*} [SetLike S V] [AddSubgroupClass S V]
 
 /-! ## Straightening the restricted operators -/
 
-/-- **Straightening restricted divided powers for the chain `β`, `α + β`, `2α + β`.** If
-`x * y = y * x + z` and `x * z = z * x + 2 • w`, with `w` commuting with `x` and `y` commuting
-with `z`, the integral operators obtained by restricting divided powers to a stable additive
-subgroup satisfy the coefficient-one straightening rule. -/
+/-- *Straightening restricted divided powers for the chain $`\beta`, $`\alpha + \beta`,
+$`2\alpha + \beta`.* If $`x \cdot y = y \cdot x + z` and $`x \cdot z = z \cdot x + 2 \cdot w`, with
+{lean}`w` commuting with {lean}`x` and {lean}`y` commuting with {lean}`z`, the integral operators
+obtained by restricting divided powers to a stable additive subgroup satisfy the coefficient-one
+straightening rule. -/
 theorem integralDividedPower_mul_integralDividedPower_of_commutator_eq_two_nsmul
     {x y z w : A} (M : S) (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 • w)
     (hxw : Commute x w) (hyz : Commute y z)
@@ -103,8 +110,10 @@ theorem integralDividedPower_mul_integralDividedPower_of_commutator_eq_two_nsmul
 
 /-! ## The generating-function form of the straightening rule -/
 
-/-- The finite generating-function identity for the `chainLeTwoIndex` straightening rule.
-The correction terms of degrees `b, c` contribute `b + 2c` powers of `t` and `b + c` of `u`. -/
+/-- The finite generating-function identity for the
+{name (full := TauCeti.Associative.chainLeTwoIndex)}`chainLeTwoIndex` straightening rule. The
+correction terms of degrees $`b, c` contribute $`b + 2c` powers of {lean}`t` and $`b + c` of
+{lean}`u`. -/
 private theorem sum_smul_mul_sum_smul_of_chainLeTwoOrder {R : Type*} [CommMonoid R]
     {B : Type*} [NonUnitalNonAssocSemiring B] [DistribSMul R B] [IsScalarTower R R B]
     [IsScalarTower R B B] [SMulCommClass R B B]
@@ -143,12 +152,13 @@ variable {R : Type v} [CommRing R] [Algebra ℤ R]
 attribute [local instance high] Algebra.toModule
 attribute [local instance] HasUniqueDiv.of_module_rat
 
-/-- **The Chevalley commutator relation for the chain `β`, `α + β`, `2α + β`.** If
-`x * y = y * x + z` and `x * z = z * x + 2 • w`, with `w` commuting with `x` and `y` commuting
-with `z`, then over every commutative ring `R` the integral divided-power exponentials on
-`R ⊗[ℤ] M` satisfy
+/-- *The Chevalley commutator relation for the chain $`\beta`, $`\alpha + \beta`,
+$`2\alpha + \beta`.* If $`x \cdot y = y \cdot x + z` and $`x \cdot z = z \cdot x + 2 \cdot w`, with
+{lean}`w` commuting with {lean}`x` and {lean}`y` commuting with {lean}`z`, then over every
+commutative ring {lean}`R` the integral divided-power exponentials on $`R \otimes_{\mathbb{Z}} M`
+satisfy
 
-```text
+```
 E_x(t) E_y(u) = E_y(u) E_z(t * u) E_w(t ^ 2 * u) E_x(t).
 ```
 
@@ -203,9 +213,9 @@ theorem baseChangeExp_mul_baseChangeExp_of_commutator_eq_two_nsmul
     · simp [baseChange_integralDividedPower_eq_zero_of_le w M (hMw c) hkw hc]
     · simp [baseChange_integralDividedPower_eq_zero_of_le x M (hMx q) hkx hq]
 
-/-- Conjugating the exponential of `y` by the exponential of `x` introduces the factors for
-`z` and `w` at parameters `t * u` and `t ^ 2 * u`. Only when `y` is nilpotent must `x` be
-nilpotent, since both sides vanish when `y` is non-nilpotent. -/
+/-- Conjugating the exponential of {lean}`y` by the exponential of {lean}`x` introduces the factors
+for {lean}`z` and {lean}`w` at parameters $`t \cdot u` and $`t^2 \cdot u`. Only when {lean}`y` is
+nilpotent must {lean}`x` be nilpotent, since both sides vanish when {lean}`y` is non-nilpotent. -/
 theorem baseChangeExp_conj_of_commutator_eq_two_nsmul
     {x y z w : A} (M : S) (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 • w)
     (hxw : Commute x w) (hyz : Commute y z)
@@ -226,10 +236,11 @@ theorem baseChangeExp_conj_of_commutator_eq_two_nsmul
     mul_assoc, ← baseChangeExp_add x M hMx hx t (-t), add_neg_cancel,
     baseChangeExp_zero x M hMx hx, mul_one]
 
-/-- The element-commutator form of the Chevalley commutator relation for the chain
-`β`, `α + β`, `2α + β`: in the group of `R`-linear automorphisms of `R ⊗[ℤ] M`,
-`⁅E_x(t), E_y(u)⁆ = E_z(t * u) E_w(t ^ 2 * u)`. The bracket relations imply `Commute y w`
-and force `z` and `w` to be nilpotent since `x` is nilpotent. -/
+/-- The element-commutator form of the Chevalley commutator relation for the chain $`\beta`,
+$`\alpha + \beta`, $`2\alpha + \beta`: in the group of {lean}`R`-linear automorphisms of
+$`R \otimes_{\mathbb{Z}} M`, $`[E_x(t), E_y(u)] = E_z(t u) \, E_w(t^2 u)`. The bracket relations
+imply {lean}`Commute y w` and force {lean}`z` and {lean}`w` to be nilpotent since {lean}`x` is
+nilpotent. -/
 theorem commutatorElement_baseChangeExpHom_of_commutator_eq_two_nsmul
     {x y z w : A} (M : S) (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 • w)
     (hxw : Commute x w) (hyz : Commute y z)
@@ -268,10 +279,11 @@ theorem commutatorElement_baseChangeExpHom_of_commutator_eq_two_nsmul
       (commute_baseChangeExpHom M hyw hMy hMw hy hw u _)).mul_inv_cancel]
 
 /-- The element-commutator form of the Chevalley commutator relation for the reversed chain
-`α`, `α + β`, `α + 2β`: in the group of `R`-linear automorphisms of `R ⊗[ℤ] M`, if
-`x * y = y * x + z` and `z * y = y * z + 2 • w` with `Commute y w` and `Commute x z`, then
-`⁅E_x(t), E_y(u)⁆ = E_z(t * u) E_w(-(t * u ^ 2))`. The bracket relations imply `Commute x w`
-and force `z` and `w` to be nilpotent since `y` is nilpotent. -/
+$`\alpha`, $`\alpha + \beta`, $`\alpha + 2\beta`: in the group of {lean}`R`-linear automorphisms of
+$`R \otimes_{\mathbb{Z}} M`, if $`x \cdot y = y \cdot x + z` and
+$`z \cdot y = y \cdot z + 2 \cdot w` with {lean}`Commute y w` and {lean}`Commute x z`, then
+$`[E_x(t), E_y(u)] = E_z(t u) \, E_w(-(t u^2))`. The bracket relations imply {lean}`Commute x w`
+and force {lean}`z` and {lean}`w` to be nilpotent since {lean}`y` is nilpotent. -/
 theorem commutatorElement_baseChangeExpHom_of_commutator_eq_two_nsmul_rev
     {x y z w : A} (M : S) (hxy : x * y = y * x + z) (hzy : z * y = y * z + 2 • w)
     (hyw : Commute y w) (hxz : Commute x z)

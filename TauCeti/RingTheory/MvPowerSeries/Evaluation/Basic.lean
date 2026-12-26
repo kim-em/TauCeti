@@ -12,127 +12,153 @@ import Mathlib.RingTheory.AdicCompletion.Completeness
 import Mathlib.RingTheory.AdicCompletion.Functoriality
 import Mathlib.RingTheory.AdicCompletion.Topology
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruences, continuity and adic bounds for multivariate power-series evaluation
 
 Evaluation preserves congruences of admissible arguments modulo any closed ideal
-(`eval₂_sub_eval₂_mem`). Consequently, under a linear topology, a fixed series is continuous
-in finitely many continuously varying admissible arguments (`continuous_eval₂_of_continuous`).
+({forward (full := MvPowerSeries.eval₂_sub_eval₂_mem)}`eval₂_sub_eval₂_mem`). Consequently, under a
+linear topology, a fixed series is continuous in finitely many continuously varying admissible
+arguments
+({forward (full := MvPowerSeries.continuous_eval₂_of_continuous)}`continuous_eval₂_of_continuous`).
 These results require no adic topology or common ideal of definition for the arguments.
 
-For the adic bounds, let `S` carry the `I`-adic topology for an ideal `I`, and let `f` be a
-multivariate power series evaluated at a family `a : σ → S` through a continuous coefficient
-map `φ`. This file bounds the
-value `eval₂ φ a f` by a power of `I`, in the three forms the estimate is used in: the value is
-confined to `I ^ k` as soon as the arguments are and `φ` sends the constant term there, and the
-confinement improves when its coefficient images vanish in low total degree or when `φ` sends every
-coefficient into a power of `I`.
+For the adic bounds, let $`S` carry the $`I`-adic topology for an ideal $`I`, and let $`f` be a
+multivariate power series evaluated at a family $`a : \sigma \to S` through a continuous coefficient
+map $`\varphi`. This file bounds the value $`\operatorname{eval_2}(\varphi, a, f)` by a power of
+$`I`, in the three forms the estimate is used in: the value is confined to $`I^k` as soon as the
+arguments are and $`\varphi` sends the constant term there, and the confinement improves when its
+coefficient images vanish in low total degree or when $`\varphi` sends every coefficient into a
+power of $`I`.
 
 Three further results serve the same arguments from either side. Over finitely many variables a
-pointwise topologically nilpotent family admits evaluation; arguments drawn from `I` satisfy
-`MvPowerSeries.HasEval` in the first place, so that the value is defined at all; and the value is
-congruent to the image of the constant term modulo `I`.
+pointwise topologically nilpotent family admits evaluation; arguments drawn from $`I` satisfy
+{name}`MvPowerSeries.HasEval` in the first place, so that the value is defined at all; and the value
+is congruent to the image of the constant term modulo $`I`.
 
-They are proved differently. `hasEval_of_finite_of_isTopologicallyNilpotent` does not use the
-estimates above at all: over
-finitely many variables the decay condition at infinity is vacuous, so topological nilpotence
-of each argument is the whole content. `hasEval_of_mem` is its corollary, obtained by supplying
-that nilpotence from membership in `I` through `IsAdic.isTopologicallyNilpotent_of_mem`.
-`eval₂_sub_constantCoeff_mem` is the one that reduces to them — subtracting the constant term
-kills the constant monomial and every surviving monomial carries an argument, so the difference
-is the `k = 1` case of `eval₂_mem_pow` applied to `f - C (constantCoeff f)`.
+They are proved differently.
+{forward (full := MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent)}`hasEval_of_finite_of_isTopologicallyNilpotent`
+does not use the estimates above at all: over finitely many variables the decay condition at
+infinity is vacuous, so topological nilpotence of each argument is the whole content.
+{forward (full := MvPowerSeries.hasEval_of_mem)}`hasEval_of_mem` is its corollary, obtained by
+supplying that nilpotence from membership in $`I` through
+{name}`IsAdic.isTopologicallyNilpotent_of_mem`.
+{forward (full := MvPowerSeries.eval₂_sub_constantCoeff_mem)}`eval₂_sub_constantCoeff_mem` is the
+one that reduces to them — subtracting the constant term kills the constant monomial and every
+surviving monomial carries an argument, so the difference is the $`k = 1` case of
+{forward (full := MvPowerSeries.eval₂_mem_pow)}`eval₂_mem_pow` applied to
+$`f - C(\operatorname{constantCoeff}(f))`.
 
-The three bounds have the same one-line mechanism. `MvPowerSeries.hasSum_eval₂` writes the value
-as the sum of its monomial values `φ (coeff d f) * ∏ s, a s ^ d s`; each such monomial is checked
-to lie in the relevant power of `I`; and the sum of a family inside `I ^ n` stays inside `I ^ n`
-because `I ^ n` is closed (`IsAdic.isClosed_pow`) and `tsum_mem` applies. The three statements
+The three bounds have the same one-line mechanism. {name}`MvPowerSeries.hasSum_eval₂` writes the
+value as the sum of its monomial values
+$`\varphi(\operatorname{coeff}(d, f)) \cdot \prod_s a(s)^{d(s)}`; each such monomial is checked to
+lie in the relevant power of $`I`; and the sum of a family inside $`I^n` stays inside $`I^n` because
+$`I^n` is closed ({name}`IsAdic.isClosed_pow`) and {name}`tsum_mem` applies. The three statements
 differ only in which power the monomial estimate produces.
 
-Three hypotheses of the source turn out to be unnecessary. Nothing asks for `I` to be maximal or
-for `S` to be local, only that the topology be `I`-adic, so the results are stated for an
-arbitrary ideal; the coefficient map is an arbitrary continuous `φ : R →+* S` rather than the
-identity, since `MvPowerSeries.hasSum_eval₂` is already stated at that generality; and the index
-type need not be finite, because the summation argument uses only the `Tendsto a cofinite (𝓝 0)`
-already carried by `HasEval`. Taking `I` to be `IsLocalRing.maximalIdeal S` and `φ` to be
-`RingHom.id S` recovers the source statements.
+Three hypotheses of the source turn out to be unnecessary. Nothing asks for $`I` to be maximal or
+for $`S` to be local, only that the topology be $`I`-adic, so the results are stated for an
+arbitrary ideal; the coefficient map is an arbitrary continuous ring homomorphism $`\varphi` from
+$`R` to $`S` rather than the identity, since {name}`MvPowerSeries.hasSum_eval₂` is already stated at
+that generality; and the index type need not be finite, because the summation argument uses only the
+convergence of $`a` to $`0` along {name}`Filter.cofinite` already carried by
+{name}`MvPowerSeries.HasEval`. Taking $`I` to be
+{name}`IsLocalRing.maximalIdeal` of $`S` and $`\varphi` to be {name}`RingHom.id` on $`S` recovers
+the source statements.
 
-Finally, evaluation reaches every element of a complete ring once the arguments generate `I` and
-the coefficients reach every class modulo `I`. Through the discrete topology on the coefficients and
-the `I`-adic topology on the target, this gives surjective ring homomorphisms from power series
-rings onto `I`-adically complete rings, stated without any topology. This is how a complete local
+Finally, evaluation reaches every element of a complete ring once the arguments generate $`I` and
+the coefficients reach every class modulo $`I`. Through the discrete topology on the coefficients
+and the $`I`-adic topology on the target, this gives surjective ring homomorphisms from power series
+rings onto $`I`-adically complete rings, stated without any topology. This is how a complete local
 ring containing a field becomes a quotient of a power series ring over a coefficient field.
 
-Finiteness of `σ` makes the decay condition of `HasEval` vacuous in
-`hasEval_of_finite_of_isTopologicallyNilpotent`, and `hasEval_of_mem` inherits it from there.
-In `continuous_eval₂_of_continuous` it instead permits choosing a common neighbourhood for
-all arguments.
+Finiteness of $`\sigma` makes the decay condition of {name}`MvPowerSeries.HasEval` vacuous in
+{forward (full := MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent)}`hasEval_of_finite_of_isTopologicallyNilpotent`,
+and {forward (full := MvPowerSeries.hasEval_of_mem)}`hasEval_of_mem` inherits it from there. In
+{forward (full := MvPowerSeries.continuous_eval₂_of_continuous)}`continuous_eval₂_of_continuous` it
+instead permits choosing a common neighbourhood for all arguments.
 
-The companion module `TauCeti.RingTheory.MvPowerSeries.Evaluation.IdealBounds` gives
-`MvPowerSeries.eval₂_sub_constantCoeff_mem_of_finite` and `MvPowerSeries.eval₂_mem_of_finite`.
-These finite-variable bounds apply to arbitrary ideals, including nonclosed ideals, without
-an adic topology hypothesis.
+The companion module {module -checked}`TauCeti.RingTheory.MvPowerSeries.Evaluation.IdealBounds`
+gives
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.Evaluation.IdealBounds")}`MvPowerSeries.eval₂_sub_constantCoeff_mem_of_finite`
+and
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.Evaluation.IdealBounds")}`MvPowerSeries.eval₂_mem_of_finite`.
+These finite-variable bounds apply to arbitrary ideals, including nonclosed ideals, without an adic
+topology hypothesis.
 
 ## Main results
 
-* `MvPowerSeries.eval₂_sub_eval₂_mem` : congruent evaluation points have congruent values modulo
-  any closed ideal.
-* `MvPowerSeries.continuous_eval₂_of_continuous` : evaluation of a fixed series is continuous
-  in any finite continuous family of admissible arguments.
-* `MvPowerSeries.eval₂_mem_pow` : arguments in `I ^ k`, and a constant term whose image under
-  `φ` lies in `I ^ k`, confine the value to `I ^ k`.
-* `MvPowerSeries.eval₂_mem_pow_mul` : if the coefficient images vanish below total degree `c`,
-  evaluation at arguments in `I ^ j` takes values in `I ^ (c * j)`.
-* `MvPowerSeries.eval₂_mem_pow_add_mul` : if moreover `φ` sends every coefficient into `I ^ k`,
-  the value lies in `I ^ (k + c * j)`.
-* `MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent` : finitely many topologically
-  nilpotent arguments are an
-  admissible evaluation point.
-* `MvPowerSeries.hasEval_finTwo` : in particular, so is a pair of topologically nilpotent
+* {forward}`MvPowerSeries.eval₂_sub_eval₂_mem` : congruent evaluation points have congruent values
+  modulo any closed ideal.
+* {forward}`MvPowerSeries.continuous_eval₂_of_continuous` : evaluation of a fixed series is
+  continuous in any finite continuous family of admissible arguments.
+* {forward}`MvPowerSeries.eval₂_mem_pow` : arguments in $`I^k`, and a constant term whose image
+  under $`\varphi` lies in $`I^k`, confine the value to $`I^k`.
+* {forward}`MvPowerSeries.eval₂_mem_pow_mul` : if the coefficient images vanish below total degree
+  $`c`, evaluation at arguments in $`I^j` takes values in $`I^{c \cdot j}`.
+* {forward}`MvPowerSeries.eval₂_mem_pow_add_mul` : if moreover $`\varphi` sends every coefficient
+  into $`I^k`, the value lies in $`I^{k + c \cdot j}`.
+* {forward}`MvPowerSeries.hasEval_of_finite_of_isTopologicallyNilpotent` : finitely many
+  topologically nilpotent arguments are an admissible evaluation point.
+* {forward}`MvPowerSeries.hasEval_finTwo` : in particular, so is a pair of topologically nilpotent
   arguments.
-* `MvPowerSeries.hasEval_of_mem` : a family of finitely many arguments drawn from `I` is an
-  admissible evaluation point.
-* `MvPowerSeries.eval₂_sub_constantCoeff_mem` : the value and the image of the constant term
-  differ by an element of `I`.
-* `MvPowerSeries.eval₂_zero` : evaluation sends `0` to `0`, with no hypothesis.
-* `MvPowerSeries.eval₂_eq_of_tendsto` : the value is the limit, when there is one, of the
+* {forward}`MvPowerSeries.hasEval_of_mem` : a family of finitely many arguments drawn from $`I` is
+  an admissible evaluation point.
+* {forward}`MvPowerSeries.eval₂_sub_constantCoeff_mem` : the value and the image of the constant
+  term differ by an element of $`I`.
+* {forward}`MvPowerSeries.eval₂_zero` : evaluation sends $`0` to $`0`, with no hypothesis.
+* {forward}`MvPowerSeries.eval₂_eq_of_tendsto` : the value is the limit, when there is one, of the
   evaluations of polynomials tending to the series coefficientwise.
-* `MvPowerSeries.eval₂_C_X` : evaluating at the variables through `MvPowerSeries.C` is the
-  identity, for any Hausdorff uniform coefficient ring.
-* `MvPowerSeries.isTopologicallyNilpotent_eval₂_iff` : the value is topologically nilpotent
+* {forward}`MvPowerSeries.eval₂_C_X` : evaluating at the variables through {name}`MvPowerSeries.C`
+  is the identity, for any Hausdorff uniform coefficient ring.
+* {forward}`MvPowerSeries.isTopologicallyNilpotent_eval₂_iff` : the value is topologically nilpotent
   exactly when the image of the constant term is.
-* `MvPowerSeries.surjective_of_mk_comp_C_surjective` : in finitely many variables, a ring
+* {forward}`MvPowerSeries.surjective_of_mk_comp_C_surjective` : in finitely many variables, a ring
   homomorphism out of a power series ring is surjective once its constants reach every class
   modulo the images of the variables, for which the target is Hausdorff.
-* `MvPowerSeries.eval₂_surjective` : evaluation at finitely many generators of `I` is surjective
-  onto a complete ring when the coefficients reach every class modulo `I`.
-* `MvPowerSeries.exists_ringHom_of_isAdicComplete` : a ring homomorphism `A →+* R` into an
-  `I`-adically complete ring and finitely many elements of `I` extend to a ring homomorphism
-  `MvPowerSeries σ A →+* R` sending the variables to them.
-* `MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete` : the same as a statement about
-  `I`-adically complete rings: a ring homomorphism `A →+* R` reaching every class modulo `I` and
-  finitely many generators of `I` extend to a surjection `MvPowerSeries σ A →+* R`.
+* {forward}`MvPowerSeries.eval₂_surjective` : evaluation at finitely many generators of $`I` is
+  surjective onto a complete ring when the coefficients reach every class modulo $`I`.
+* {forward}`MvPowerSeries.exists_ringHom_of_isAdicComplete` : a ring homomorphism from $`A` to $`R`
+  into an $`I`-adically complete ring and finitely many elements of $`I` extend to a ring
+  homomorphism from the power series ring {name}`MvPowerSeries` over $`A` in the variables $`\sigma`
+  to $`R` sending the variables to them.
+* {forward}`MvPowerSeries.exists_surjective_ringHom_of_isAdicComplete` : the same as a statement
+  about $`I`-adically complete rings: a ring homomorphism from $`A` to $`R` reaching every class
+  modulo $`I` and finitely many generators of $`I` extend to a surjection from the power series ring
+  {name}`MvPowerSeries` over $`A` in the variables $`\sigma` to $`R`.
 
 ## Provenance
 
-Adapted from Michael Stoll's `EllipticCurves` (`github.com/MichaelStollBayreuth/EllipticCurves`,
-Apache-2.0) at commit `66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e`, file
-`EllipticCurves/WeierstrassFormalGroup/Eval.lean`, where the three bounds are
-`ChabautyColeman.MvPSeries.eval_mem_maximalIdeal_pow`, `..._pow_mul` and `..._pow_add_mul`, and
-`EllipticCurves/Mathlib/Chabauty/MvPSeries.lean`, where `hasEval_of_mem` carries the same name and
-`eval₂_sub_constantCoeff_mem` is `ChabautyColeman.MvPSeries.eval_sub_constantCoeff_mem`. That
-development evaluates through its own `ChabautyColeman.MvPSeries.eval`, which is by definition
-`MvPowerSeries.eval₂ (RingHom.id _)`; the wrapper is dropped here and the statements are made
-directly about Mathlib's `MvPowerSeries.eval₂`, as are the generalisations noted above. The
-monomial estimates and the closed-ideal summation argument are the source's, as is the
-`HasEval` construction. The congruence modulo `I` is not: the source proves it from the
-`hasSum` expansion directly, whereas here it is the `k = 1` case of `eval₂_mem_pow` applied to
-`f - C (constantCoeff f)`, which is shorter and needs no finiteness of `σ`.
+Adapted from Michael Stoll's EllipticCurves
+([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves], Apache-2.0) at commit
+[66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e][EllipticCurves-66889ea], file
+[EllipticCurves/WeierstrassFormalGroup/Eval.lean][Eval], where the three bounds are the source's
+bound by a power of the maximal ideal, {name}`MvPowerSeries` and its variant with an added power,
+and [EllipticCurves/Mathlib/Chabauty/MvPSeries.lean][MvPSeries], where
+{forward (full := MvPowerSeries.hasEval_of_mem)}`hasEval_of_mem` carries the same name and
+{forward (full := MvPowerSeries.eval₂_sub_constantCoeff_mem)}`eval₂_sub_constantCoeff_mem` is the
+source's lemma on subtracting the constant coefficient. That development evaluates through its own
+evaluation function, which is by definition {name}`MvPowerSeries.eval₂` at {name}`RingHom.id`; the
+wrapper is dropped here and the statements are made directly about Mathlib's
+{name}`MvPowerSeries.eval₂`, as are the generalisations noted above. The monomial estimates and the
+closed-ideal summation argument are the source's, as is the {name}`MvPowerSeries.HasEval`
+construction. The congruence modulo $`I` is not: the source proves it from the
+{name}`MvPowerSeries.hasSum_eval₂` expansion directly, whereas here it is the $`k = 1` case of
+{forward (full := MvPowerSeries.eval₂_mem_pow)}`eval₂_mem_pow` applied to
+$`f - C(\operatorname{constantCoeff}(f))`, which is shorter and needs no finiteness of $`\sigma`.
 
 The surjectivity results are not from that source. Their proof is the successive approximation
-argument of Mathlib's `surjective_of_mk_map_comp_surjective`, applied to the power series ring,
-which is complete for the ideal of its variables; compare the proof of the Cohen structure theorem
-in [Stacks Project, Tag 032A](https://stacks.math.columbia.edu/tag/032A).
+argument of Mathlib's {name}`surjective_of_mk_map_comp_surjective`, applied to the power series
+ring, which is complete for the ideal of its variables; compare the proof of the Cohen structure
+theorem in [Stacks Project, Tag 032A](https://stacks.math.columbia.edu/tag/032A).
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Eval]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/WeierstrassFormalGroup/Eval.lean
+[MvPSeries]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Chabauty/MvPSeries.lean
 -/
 
 public section
@@ -141,14 +167,14 @@ namespace MvPowerSeries
 
 open scoped WithPiTopology
 
-/-- Evaluation sends `0` to `0`, at any family and with no hypothesis: `0` is a polynomial. -/
+/-- Evaluation sends $`0` to $`0`, at any family and with no hypothesis: $`0` is a polynomial. -/
 @[simp]
 theorem eval₂_zero {σ R S : Type*} [CommRing R] [UniformSpace R] [CommRing S] [UniformSpace S]
     (φ : R →+* S) (a : σ → S) : eval₂ φ a (0 : MvPowerSeries σ R) = 0 := by
   simpa using eval₂_coe φ a 0
 
-/-- The evaluation of a multivariate power series `f` is the limit, when there is one, of the
-evaluations of polynomials tending to `f` coefficientwise. -/
+/-- The evaluation of a multivariate power series {lean}`f` is the limit, when there is one, of the
+evaluations of polynomials tending to {lean}`f` coefficientwise. -/
 theorem eval₂_eq_of_tendsto {σ R S : Type*} [CommRing R] [UniformSpace R] [CommRing S]
     [UniformSpace S] [T2Space S] {φ : R →+* S} {a : σ → S} {f : MvPowerSeries σ R} {s : S}
     (h : Filter.Tendsto (MvPolynomial.eval₂ φ a)
@@ -167,9 +193,10 @@ theorem eval₂_eq_of_tendsto {σ R S : Type*} [CommRing R] [UniformSpace R] [Co
     let : UniformSpace (MvPolynomial σ R) := .comap MvPolynomial.toMvPowerSeries inferInstance
     exact MvPolynomial.toMvPowerSeries_isDenseInducing.extend_eq_of_tendsto h
 
-/-- For a Hausdorff uniform ring `R`, evaluating a multivariate power series `f` at the variables
-through `MvPowerSeries.C`, with `MvPowerSeries σ R` carrying the coefficientwise topology, recovers
-`f`. The ring `R` need not be complete or a topological ring. -/
+/-- For a Hausdorff uniform ring {lean}`R`, evaluating a multivariate power series {lean}`f` at the
+variables through {name}`MvPowerSeries.C`, with {lean}`MvPowerSeries σ R` carrying the
+coefficientwise topology, recovers {lean}`f`. The ring {lean}`R` need not be complete or a
+topological ring. -/
 @[simp]
 theorem eval₂_C_X {σ R : Type*} [CommRing R] [UniformSpace R] [T2Space R]
     (f : MvPowerSeries σ R) : eval₂ C X f = f := by
@@ -244,8 +271,8 @@ section AdicBounds
 
 variable {φ : R →+* S} {a : σ → S} {I : Ideal S}
 
-/-- **The value lies in `I ^ k` when the arguments do and `φ` sends the constant term there.**
-Every monomial of positive degree already carries an argument, hence a factor from `I ^ k`; the
+/-- *The value lies in $`I^k` when the arguments do and {lean}`φ` sends the constant term there.*
+Every monomial of positive degree already carries an argument, hence a factor from $`I^k`; the
 constant monomial is covered by the hypothesis on the image of the constant term. -/
 theorem eval₂_mem_pow (hφ : Continuous φ) (ha : HasEval a) (hI : IsAdic I) {k : ℕ}
     (hmem : ∀ i, a i ∈ I ^ k) (f : MvPowerSeries σ R)
@@ -267,9 +294,9 @@ theorem eval₂_mem_pow (hφ : Continuous φ) (ha : HasEval a) (hI : IsAdic I) {
   have hsum := tsum_mem (hI.isClosed_pow k) hval
   rwa [htot.tsum_eq] at hsum
 
-/-- **Small coefficient images improve the bound.** If `φ` kills the coefficients below total degree
-`c` and sends every coefficient of `f` into `I ^ k`, evaluation at arguments of `I ^ j` lies in
-`I ^ (k + c * j)`. -/
+/-- *Small coefficient images improve the bound.* If {lean}`φ` kills the coefficients below total
+degree {lean}`c` and sends every coefficient of {lean}`f` into $`I^k`, evaluation at arguments of
+$`I^j` lies in $`I^{k + c \cdot j}`. -/
 theorem eval₂_mem_pow_add_mul (hφ : Continuous φ) (ha : HasEval a) (hI : IsAdic I) {j c k : ℕ}
     (hmem : ∀ i, a i ∈ I ^ j) (f : MvPowerSeries σ R)
     (hcoeff : ∀ d : σ →₀ ℕ, φ (coeff d f) ∈ I ^ k)
@@ -294,17 +321,17 @@ theorem eval₂_mem_pow_add_mul (hφ : Continuous φ) (ha : HasEval a) (hI : IsA
   have hsum := tsum_mem (hI.isClosed_pow (k + c * j)) hval
   rwa [htot.tsum_eq] at hsum
 
-/-- **If the coefficient images vanish below total degree `c`, evaluation at arguments of
-`I ^ j` takes values in `I ^ (c * j)`.** -/
+/-- *If the coefficient images vanish below total degree {lean}`c`, evaluation at arguments of
+$`I^j` takes values in $`I^{c \cdot j}`.* -/
 theorem eval₂_mem_pow_mul (hφ : Continuous φ) (ha : HasEval a) (hI : IsAdic I) {j c : ℕ}
     (hmem : ∀ i, a i ∈ I ^ j) (f : MvPowerSeries σ R)
     (hcoeff : ∀ d : σ →₀ ℕ, d.degree < c → φ (coeff d f) = 0) :
     eval₂ φ a f ∈ I ^ (c * j) := by
   simpa using eval₂_mem_pow_add_mul (k := 0) hφ ha hI hmem f (fun _ ↦ by simp) hcoeff
 
-/-- **The value differs from the image of the constant term by an element of `I`.** Equivalently,
-for arguments drawn from `I` the value of `f` is congruent to the image of its constant term
-modulo `I`. -/
+/-- *The value differs from the image of the constant term by an element of {lean}`I`.*
+Equivalently, for arguments drawn from {lean}`I` the value of {lean}`f` is congruent to the image of
+its constant term modulo {lean}`I`. -/
 theorem eval₂_sub_constantCoeff_mem (hφ : Continuous φ) (ha : HasEval a)
     (hI : IsAdic I) (hmem : ∀ i, a i ∈ I) (f : MvPowerSeries σ R) :
     eval₂ φ a f - φ (constantCoeff f) ∈ I := by
@@ -322,9 +349,9 @@ end AdicBounds
 
 variable [IsTopologicalRing S] [IsLinearTopology S S] {φ : R →+* S} {a : σ → S}
 
-/-- **A value is topologically nilpotent exactly when the image of the constant term is.** Every
+/-- *A value is topologically nilpotent exactly when the image of the constant term is.* Every
 monomial of positive degree carries a topologically nilpotent argument, so the value differs from
-`φ (constantCoeff f)` by a topologically nilpotent element. In particular a series without
+{lean}`φ (constantCoeff f)` by a topologically nilpotent element. In particular a series without
 constant term takes topologically nilpotent values. -/
 theorem isTopologicallyNilpotent_eval₂_iff (hφ : Continuous φ) (ha : HasEval a)
     (f : MvPowerSeries σ R) :
@@ -348,23 +375,23 @@ section HasEval
 -- a condition on a topological ring alone.
 variable {σ : Type*} {S : Type*} [CommRing S] [TopologicalSpace S] {a : σ → S} {I : Ideal S}
 
-/-- **Finitely many topologically nilpotent arguments can be substituted into a power series.**
-Over finitely many variables the decay condition `HasEval` asks for at infinity is vacuous, so
+/-- *Finitely many topologically nilpotent arguments can be substituted into a power series.*
+Over finitely many variables the decay condition {name}`HasEval` asks for at infinity is vacuous, so
 pointwise topological nilpotence is the whole of it. -/
 theorem hasEval_of_finite_of_isTopologicallyNilpotent [Finite σ]
     (h : ∀ i, IsTopologicallyNilpotent (a i)) : HasEval a where
   hpow := h
   tendsto_zero := by simp [Filter.cofinite_eq_bot]
 
-/-- **Two topologically nilpotent arguments can be substituted into a power series in two
-variables.** -/
+/-- *Two topologically nilpotent arguments can be substituted into a power series in two
+variables.* -/
 theorem hasEval_finTwo {x y : S} (hx : IsTopologicallyNilpotent x)
     (hy : IsTopologicallyNilpotent y) : HasEval ![x, y] :=
   hasEval_of_finite_of_isTopologicallyNilpotent fun s ↦ by fin_cases s <;> assumption
 
-/-- **A family drawn from an adic ideal can be substituted into a power series.** For an index
-type with finitely many variables, lying in `I` is the only condition the arguments need: it
-already gives them the `HasEval` property that evaluation requires. -/
+/-- *A family drawn from an adic ideal can be substituted into a power series.* For an index
+type with finitely many variables, lying in {lean}`I` is the only condition the arguments need: it
+already gives them the {name}`HasEval` property that evaluation requires. -/
 theorem hasEval_of_mem [Finite σ] (hI : IsAdic I) (hmem : ∀ i, a i ∈ I) : HasEval a :=
   hasEval_of_finite_of_isTopologicallyNilpotent fun s ↦ hI.isTopologicallyNilpotent_of_mem (hmem s)
 
@@ -372,10 +399,10 @@ end HasEval
 
 section Surjective
 
-/-- **Homomorphisms out of a power series ring are surjective once the constants are, modulo the
-variables.** In finitely many variables, let `f : MvPowerSeries σ A →+* B` be such that `B` is
-Hausdorff for the ideal `J` generated by the images of the variables. If every class of `B ⧸ J`
-is the image of a constant, then `f` is surjective. -/
+/-- *Homomorphisms out of a power series ring are surjective once the constants are, modulo the
+variables.* In finitely many variables, let {lean}`f : MvPowerSeries σ A →+* B` be such that
+{lean}`B` is Hausdorff for the ideal $`J` generated by the images of the variables. If every class
+of $`B / J` is the image of a constant, then {lean}`f` is surjective. -/
 theorem surjective_of_mk_comp_C_surjective {σ A B : Type*} [Finite σ] [CommRing A] [CommRing B]
     {f : MvPowerSeries σ A →+* B} (hJ : IsHausdorff (Ideal.span (Set.range (f ∘ X))) B)
     (hC : Function.Surjective
@@ -397,9 +424,10 @@ variable {S : Type*} [CommRing S] [UniformSpace S] [IsUniformAddGroup S] [Comple
     [T2Space S]
 variable {φ : R →+* S} {a : σ → S} {I : Ideal S}
 
-/-- **Evaluation onto an adically complete ring.** Let `S` carry the `I`-adic topology, for which
-it is complete and Hausdorff. If finitely many arguments generate `I` and every class of `S ⧸ I`
-is the image of a coefficient, then every element of `S` is the value of a power series. -/
+/-- *Evaluation onto an adically complete ring.* Let {lean}`S` carry the {lean}`I`-adic topology,
+for which it is complete and Hausdorff. If finitely many arguments generate {lean}`I` and every
+class of $`S / I` is the image of a coefficient, then every element of {lean}`S` is the value of a
+power series. -/
 theorem eval₂_surjective [Finite σ] (hφ : Continuous φ) (hI : IsAdic I)
     (hspan : Ideal.span (Set.range a) = I)
     (hres : Function.Surjective ((Ideal.Quotient.mk I).comp φ)) :
@@ -419,10 +447,10 @@ theorem eval₂_surjective [Finite σ] (hφ : Continuous φ) (hI : IsAdic I)
 
 end Surjective
 
-/-- **Power series rings map to adically complete rings.** Let `R` be `I`-adically complete, let
-`s : A →+* R` be a ring homomorphism, and let `x` be a finite family of elements of `I`. Then there
-is a ring homomorphism `MvPowerSeries σ A →+* R` that restricts to `s` on constants and sends each
-variable `X i` to `x i`. -/
+/-- *Power series rings map to adically complete rings.* Let {lean}`R` be {lean}`I`-adically
+complete, let {lean}`s : A →+* R` be a ring homomorphism, and let {lean}`x` be a finite family of
+elements of {lean}`I`. Then there is a ring homomorphism {lean}`MvPowerSeries σ A →+* R` that
+restricts to {lean}`s` on constants and sends each variable $`X(i)` to $`x(i)`. -/
 theorem exists_ringHom_of_isAdicComplete {σ A R : Type*} [Finite σ] [CommRing A] [CommRing R]
     {I : Ideal R} [IsAdicComplete I R] (s : A →+* R) {x : σ → R} (hx : ∀ i, x i ∈ I) :
     ∃ φ : MvPowerSeries σ A →+* R, φ.comp C = s ∧ ∀ i, φ (X i) = x i := by
@@ -438,10 +466,10 @@ theorem exists_ringHom_of_isAdicComplete {σ A R : Type*} [Finite σ] [CommRing 
     simp [coe_eval₂Hom, eval₂_C]
   · simp [coe_eval₂Hom, eval₂_X]
 
-/-- **Power series rings map onto adically complete rings.** Let `R` be `I`-adically complete, let
-`s : A →+* R` reach every class of `R ⧸ I`, and let a finite family `x` generate `I`. Then there
-is a surjective ring homomorphism `MvPowerSeries σ A →+* R` that restricts to `s` on constants and
-sends each variable `X i` to `x i`. -/
+/-- *Power series rings map onto adically complete rings.* Let {lean}`R` be {lean}`I`-adically
+complete, let {lean}`s : A →+* R` reach every class of $`R / I`, and let a finite family {lean}`x`
+generate {lean}`I`. Then there is a surjective ring homomorphism {lean}`MvPowerSeries σ A →+* R`
+that restricts to {lean}`s` on constants and sends each variable $`X(i)` to $`x(i)`. -/
 theorem exists_surjective_ringHom_of_isAdicComplete {σ A R : Type*} [Finite σ] [CommRing A]
     [CommRing R] {I : Ideal R} [IsAdicComplete I R] (s : A →+* R)
     (hs : Function.Surjective ((Ideal.Quotient.mk I).comp s)) (x : σ → R)

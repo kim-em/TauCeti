@@ -195,8 +195,8 @@ variable (R) in
 /-- *The Hall inner product on the ring of symmetric functions*: the bilinear form in which the
 Schur functions of all degrees are orthonormal
 ({forward}`TauCeti.SymmetricFunction.hallInner_schurBasis`). In each degree $`n` it is
-`TauCeti.stableHallInner R n` ({forward}`TauCeti.SymmetricFunction.hallInner_of_of`), and symmetric
-functions of different degrees are orthogonal
+{name}`TauCeti.stableHallInner` ({forward}`TauCeti.SymmetricFunction.hallInner_of_of`), and
+symmetric functions of different degrees are orthogonal
 ({forward}`TauCeti.SymmetricFunction.hallInner_of_of_of_ne`). -/
 noncomputable def hallInner : LinearMap.BilinForm R (SymmetricFunction R) :=
   (schurBasis R).toDual

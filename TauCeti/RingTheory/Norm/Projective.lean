@@ -16,51 +16,58 @@ public import TauCeti.RingTheory.IsTensorProduct.Pushout
 import TauCeti.Algebra.TensorProduct.BaseChange
 import TauCeti.Algebra.Regular.SMul
 import TauCeti.RingTheory.LocalRing.ResidueField.Fiber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of a finite locally free algebra
 
-Let `S` be an `R`-algebra which is finite projective as an `R`-module, that is, finite locally free
-over `R`. Mathlib's `Algebra.norm R` is the determinant of multiplication when `S` has a finite
-basis over `R`, and is `1` otherwise. This file defines the norm
-`Algebra.projectiveNorm R : S →* R` as the determinant `LinearMap.projectiveDet` of multiplication,
-which is defined for every finite projective module. It agrees with `Algebra.norm R` when `S` is
-free (`Algebra.projectiveNorm_eq_norm`), commutes with arbitrary base change
-(`Algebra.projectiveNorm_baseChange_tmul`), is invariant under isomorphisms of algebras, and
-detects units.
+Let $`S` be an $`R`-algebra which is finite projective as an $`R`-module, that is, finite locally
+free over $`R`. Mathlib's {name}`Algebra.norm` $`R` is the determinant of multiplication when $`S`
+has a finite basis over $`R`, and is $`1` otherwise. This file defines the norm
+{forward}`Algebra.projectiveNorm` $`R`, a monoid homomorphism from $`S` to $`R` as the determinant
+{name}`LinearMap.projectiveDet` of multiplication, which is defined for every finite projective
+module. It agrees with {name}`Algebra.norm` $`R` when $`S` is free
+({forward}`Algebra.projectiveNorm_eq_norm`), commutes with arbitrary base change
+({forward}`Algebra.projectiveNorm_baseChange_tmul`), is invariant under isomorphisms of algebras,
+and detects units.
 
-Geometrically, for a finite locally free morphism `Spec S ⟶ Spec R`, this is the norm
-`Norm_{S/R} : S → R` of functions, whose compatibility with base change is the compatibility of the
-norm with pullback along every `Spec A ⟶ Spec R`. Full sets of sections of a finite locally free
-scheme over a base are defined by an identity between this norm and a product of values of
-sections, required after every base change (Katz–Mazur, *Arithmetic Moduli of Elliptic Curves*,
+Geometrically, for a finite locally free morphism
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, this is the norm
+$`\operatorname{Norm}_{S/R} \colon S \to R` of functions, whose compatibility with base change is
+the compatibility of the norm with pullback along every
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`. Full sets of sections of a finite
+locally free scheme over a base are defined by an identity between this norm and a product of values
+of sections, required after every base change (Katz–Mazur, _Arithmetic Moduli of Elliptic Curves_,
 1.8).
 
 ## Main definitions
 
-* `Algebra.projectiveNorm R`: the norm of a finite projective `R`-algebra.
+* {forward}`Algebra.projectiveNorm` $`R`: the norm of a finite projective $`R`-algebra.
 
 ## Main results
 
-* `Algebra.projectiveNorm_eq_norm`: for a free algebra of finite rank, `projectiveNorm` is
-  `Algebra.norm`.
-* `Algebra.projectiveNorm_baseChange_tmul`: the norm commutes with base change along any ring
-  homomorphism.
-* `Algebra.projectiveNorm_rTensor`: the norm commutes with the base change map
-  `A ⊗[R] S → A' ⊗[R] S` of an `R`-algebra map `A →ₐ[R] A'`.
-* `Algebra.projectiveNorm_eq_of_algEquiv`: the norm is invariant under isomorphisms of algebras.
-* `Algebra.isUnit_projectiveNorm_iff`: an element is a unit if and only if its norm is.
-* `Algebra.projectiveNorm_mem_iff`: for a commutative algebra, the norm of `x` lies in a prime `p`
-  if and only if `x` lies in some prime over `p`.
-* `LinearMap.projectiveDet_restrictScalars` and `Algebra.norm_projectiveNorm`: transitivity of the
-  determinant and of the norm in a tower `R → S → C` with `S` finite free over `R` and `C` finite
-  projective over `S`, extending Mathlib's `LinearMap.det_restrictScalars` and
-  `Algebra.norm_norm`.
+* {forward}`Algebra.projectiveNorm_eq_norm`: for a free algebra of finite rank,
+  {forward (full := Algebra.projectiveNorm)}`projectiveNorm` is {name}`Algebra.norm`.
+* {forward}`Algebra.projectiveNorm_baseChange_tmul`: the norm commutes with base change along any
+  ring homomorphism.
+* {forward}`Algebra.projectiveNorm_rTensor`: the norm commutes with the base change map
+  $`A \otimes_{R} S \to A' \otimes_{R} S` of an $`R`-algebra map from $`A` to $`A'`.
+* {forward}`Algebra.projectiveNorm_eq_of_algEquiv`: the norm is invariant under isomorphisms of
+  algebras.
+* {forward}`Algebra.isUnit_projectiveNorm_iff`: an element is a unit if and only if its norm is.
+* {forward}`Algebra.projectiveNorm_mem_iff`: for a commutative algebra, the norm of $`x` lies in a
+  prime $`p` if and only if $`x` lies in some prime over $`p`.
+* {forward}`LinearMap.projectiveDet_restrictScalars` and {forward}`Algebra.norm_projectiveNorm`:
+  transitivity of the determinant and of the norm in a tower $`R \to S \to C` with $`S` finite free
+  over $`R` and $`C` finite projective over $`S`, extending Mathlib's
+  {name}`LinearMap.det_restrictScalars` and {name}`Algebra.norm_norm`.
 
 ## References
 
 * The Stacks Project, Tag 0BIF (the norm of a finite locally free algebra).
-* N. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, 1.8.
+* N. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, 1.8.
 -/
 
 public section
@@ -75,9 +82,10 @@ section Projective
 
 variable [Module.Projective R S]
 
-/-- The **norm** of an element `x` of an `R`-algebra `S` which is finite projective as an
-`R`-module: the determinant `LinearMap.projectiveDet` of multiplication by `x`. It is
-`Algebra.norm R x` when `S` is free over `R` (`projectiveNorm_eq_norm`). -/
+/-- The *norm* of an element $`x` of an {lean}`R`-algebra {lean}`S` which is finite projective as an
+{lean}`R`-module: the determinant {name}`LinearMap.projectiveDet` of multiplication by $`x`. It is
+{name}`Algebra.norm` $`R` applied to $`x` when {lean}`S` is free over {lean}`R`
+({forward}`projectiveNorm_eq_norm`). -/
 @[stacks 0BIF "Norm"]
 noncomputable def projectiveNorm : S →* R :=
   LinearMap.projectiveDet.comp (lmul R S).toRingHom.toMonoidHom
@@ -88,8 +96,9 @@ theorem projectiveNorm_apply (x : S) :
 
 variable {R}
 
-/-- The norm of a finite projective algebra commutes with base change: the norm of `1 ⊗ x` in
-`A ⊗[R] S` over `A` is the image in `A` of the norm of `x` over `R`. -/
+/-- The norm of a finite projective algebra commutes with base change: the norm of $`1 \otimes x` in
+$`A \otimes_{R} S` over {lean}`A` is the image in {lean}`A` of the norm of {lean}`x` over {lean}`R`.
+-/
 @[simp]
 theorem projectiveNorm_baseChange_tmul (A : Type*) [CommRing A] [Algebra R A] (x : S) :
     projectiveNorm A ((1 : A) ⊗ₜ[R] x) = algebraMap R A (projectiveNorm R x) := by
@@ -141,10 +150,11 @@ theorem projectiveNorm_mem_nonZeroDivisors_iff (R : Type*) {A : Type*} [CommRing
     congrFun (Algebra.coe_lmul_eq_mul (R := R) (A := A)) a]
   exact TauCeti.isSMulRegular_iff_mem_nonZeroDivisors a
 
-/-- For an algebra which is free of finite rank, `projectiveNorm` is the norm `Algebra.norm`.
+/-- For an algebra which is free of finite rank, {name}`projectiveNorm` is the norm
+{name}`Algebra.norm`.
 
-Use this comparison explicitly: automatic rewriting to `norm` would hide the unit-detection
-and base-change simplification rules for `projectiveNorm`. -/
+Use this comparison explicitly: automatic rewriting to {name}`norm` would hide the unit-detection
+and base-change simplification rules for {name}`projectiveNorm`. -/
 theorem projectiveNorm_eq_norm [Module.Free R S] (x : S) : projectiveNorm R x = norm R x := by
   rw [projectiveNorm_apply, LinearMap.projectiveDet_eq_det, norm_apply]
 
@@ -155,9 +165,9 @@ section BaseChange
 variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S] [Module.Finite R S]
   [Module.Projective R S]
 
-/-- The norm of a finite projective algebra commutes with base change along an `R`-algebra map
-`φ : A →ₐ[R] A'`: the norm over `A'` of the image of `x ∈ A ⊗[R] S` in `A' ⊗[R] S` is the image
-under `φ` of the norm of `x` over `A`. -/
+/-- The norm of a finite projective algebra commutes with base change along an {lean}`R`-algebra map
+{lean}`φ : A →ₐ[R] A'`: the norm over {lean}`A'` of the image of $`x \in A \otimes_{R} S` in
+$`A' \otimes_{R} S` is the image under {lean}`φ` of the norm of {lean}`x` over {lean}`A`. -/
 theorem Algebra.projectiveNorm_rTensor {A A' : Type*} [CommRing A] [Algebra R A] [CommRing A']
     [Algebra R A'] (φ : A →ₐ[R] A') (x : A ⊗[R] S) :
     projectiveNorm A' (Algebra.TensorProduct.rTensor S φ x) = φ (projectiveNorm A x) := by
@@ -179,9 +189,10 @@ section Primes
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S]
   [Module.Projective R S]
 
-/-- The norm of `x` lies in a prime `p` of `R` if and only if `x` lies in some prime of `S` over
-`p`: geometrically, the zero locus of `Norm_{S/R}(x)` on `Spec R` is the image of the zero locus of
-`x` on `Spec S`. -/
+/-- The norm of {lean}`x` lies in a prime {lean}`p` of {lean}`R` if and only if {lean}`x` lies in
+some prime of {lean}`S` over {lean}`p`: geometrically, the zero locus of
+$`\operatorname{Norm}_{S/R}(x)` on $`\operatorname{Spec} R` is the image of the zero locus of
+{lean}`x` on $`\operatorname{Spec} S`. -/
 theorem Algebra.projectiveNorm_mem_iff {p : Ideal R} [p.IsPrime] {x : S} :
     projectiveNorm R x ∈ p ↔ ∃ P ∈ p.primesOver S, x ∈ P := by
   -- both sides say that `1 ⊗ x` is not a unit in the fibre `κ(p) ⊗[R] S` over `p`
@@ -196,10 +207,11 @@ section Transitivity
 variable {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Free R S]
   [Module.Finite R S]
 
-/-- **Transitivity of the determinant** for a finite projective module over a finite free
-algebra: if `S` is finite free over `R` and `M` is a finite projective `S`-module, the determinant
-over `R` of an `S`-linear endomorphism `f` of `M` is the norm from `S` to `R` of its determinant
-over `S`. This extends Mathlib's `LinearMap.det_restrictScalars`, where `M` is free over `S`. -/
+/-- *Transitivity of the determinant* for a finite projective module over a finite free algebra: if
+{lean}`S` is finite free over {lean}`R` and {lean}`M` is a finite projective {lean}`S`-module, the
+determinant over {lean}`R` of an {lean}`S`-linear endomorphism {lean}`f` of {lean}`M` is the norm
+from {lean}`S` to {lean}`R` of its determinant over {lean}`S`. This extends Mathlib's
+{name}`LinearMap.det_restrictScalars`, where {lean}`M` is free over {lean}`S`. -/
 theorem LinearMap.projectiveDet_restrictScalars {M : Type*} [AddCommGroup M] [Module R M]
     [Module S M] [IsScalarTower R S M] [Module.Finite S M] [Module.Projective S M]
     [Module.Finite R M] [Module.Projective R M] (f : Module.End S M) :
@@ -212,10 +224,10 @@ theorem LinearMap.projectiveDet_restrictScalars {M : Type*} [AddCommGroup M] [Mo
   simp only [sub_eq_add_neg, restrictScalars_add, restrictScalars_neg, restrictScalars_comp,
     Module.End.one_eq_id, restrictScalars_id]
 
-/-- **Transitivity of the norm** for a finite projective algebra over a finite free algebra: if
-`S` is finite free over `R` and `C` is a finite projective `S`-algebra, then
-`Norm_{S/R} ∘ Norm_{C/S} = Norm_{C/R}`. This extends Mathlib's `Algebra.norm_norm`, where `C` is
-free over `S`. -/
+/-- *Transitivity of the norm* for a finite projective algebra over a finite free algebra: if
+{lean}`S` is finite free over {lean}`R` and {lean}`C` is a finite projective {lean}`S`-algebra, then
+$`\operatorname{Norm}_{S/R} \circ \operatorname{Norm}_{C/S} = \operatorname{Norm}_{C/R}`. This
+extends Mathlib's {name}`Algebra.norm_norm`, where {lean}`C` is free over {lean}`S`. -/
 theorem Algebra.norm_projectiveNorm {C : Type*} [Ring C] [Algebra R C] [Algebra S C]
     [IsScalarTower R S C] [Module.Finite S C] [Module.Projective S C] [Module.Finite R C]
     [Module.Projective R C] (c : C) :

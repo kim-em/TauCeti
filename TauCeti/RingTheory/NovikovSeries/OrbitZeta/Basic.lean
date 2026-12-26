@@ -8,111 +8,125 @@ module
 public import TauCeti.Order.Filter.Cofinite.Basic
 public import TauCeti.RingTheory.NovikovSeries.ExpLog
 public import TauCeti.RingTheory.NovikovSeries.InfiniteProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit zeta functions and their Euler products
 
-Let `γ : ι → H` be a family of exponents of positive period `N (γ i) > 0`, with only finitely many
-below each cutoff, that is `N ∘ γ` tends to `∞` along the cofinite filter. Think of `γ i` as the
-class of the `i`-th primitive periodic orbit of a flow, of the `(k + 1)`-fold iterate of that orbit
-as having class `(k + 1) • γ i` and multiplicity `k + 1`, and of `ε i (k + 1)` as the Lefschetz sign
-of that iterate. Over a commutative `ℚ`-algebra `K`, the *orbit logarithm*
-(`TauCeti.NovikovSeries.orbitLog`) is the series of all iterates of all orbits, each weighted by
-its sign divided by its multiplicity,
+Let $`\gamma : \iota \to H` be a family of exponents of positive period $`N(\gamma(i)) > 0`, with
+only finitely many below each cutoff, that is $`N \circ \gamma` tends to $`\infty` along the
+cofinite filter. Think of $`\gamma i` as the class of the $`i`-th primitive periodic orbit of a
+flow, of the $`(k + 1)`-fold iterate of that orbit as having class $`(k + 1) \cdot \gamma i` and
+multiplicity $`k + 1`, and of $`\varepsilon i (k + 1)` as the Lefschetz sign of that iterate. Over a
+commutative $`\mathbb{Q}`-algebra $`K`, the _orbit logarithm_
+({forward}`TauCeti.NovikovSeries.orbitLog`) is the series of all iterates of all orbits, each
+weighted by its sign divided by its multiplicity,
 
-`L = ∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · e^((k + 1) • γ i)`,
+$`L = \sum_i \sum_k \varepsilon(i, k + 1) / (k + 1) \cdot e^{(k + 1) \cdot \gamma(i)}`,
 
-and the *orbit zeta function* (`TauCeti.NovikovSeries.orbitZeta`) is its exponential `ζ = exp L`.
-The orbit logarithm lies in the positive ideal, so `ζ` is a unit whose difference with `1` is
-supported in positive periods (`TauCeti.NovikovSeries.isUnit_orbitZeta`,
-`TauCeti.NovikovSeries.orbitZeta_sub_one_mem_periodFiltration`).
+and the _orbit zeta function_ ({forward}`TauCeti.NovikovSeries.orbitZeta`) is its exponential
+$`\zeta = \exp L`. The orbit logarithm lies in the positive ideal, so $`\zeta` is a unit whose
+difference with $`1` is supported in positive periods
+({forward}`TauCeti.NovikovSeries.isUnit_orbitZeta`,
+{forward}`TauCeti.NovikovSeries.orbitZeta_sub_one_mem_periodFiltration`).
 
-Over any commutative ring `R`, for coefficients `r : ι → R` and integer exponents `m : ι → ℤ`, the
-*Euler product* `∏ᵢ (1 - r i e^(γ i)) ^ m i` (`TauCeti.NovikovSeries.eulerProduct`, in
-`TauCeti.RingTheory.NovikovSeries.InfiniteProduct`) converges in the period topology, and it is
-natural in the coefficient ring and in exponent maps rescaling periods
-(`TauCeti.NovikovSeries.mapRingHom_eulerProduct`).
+Over any commutative ring $`R`, for coefficients $`r : \iota \to R` and integer exponents
+$`m : \iota \to \mathbb{Z}`, the _Euler product_ $`\prod_i (1 - r(i) e^{\gamma(i)})^{m(i)}`
+({name}`TauCeti.NovikovSeries.eulerProduct`, in
+{module}`TauCeti.RingTheory.NovikovSeries.InfiniteProduct`) converges in the period topology, and it
+is natural in the coefficient ring and in exponent maps rescaling periods
+({name}`TauCeti.NovikovSeries.mapRingHom_eulerProduct`).
 
-**Product formula.** Suppose that the signs of the iterates of each orbit form a geometric
-sequence: `ε i (k + 1) = ε i 1 * σ i ^ k` for a sign `σ i = ±1`. For the iterates of a periodic
-orbit whose return map has `i₋` real eigenvalues below `-1`, this holds with `σ = (-1) ^ i₋`. Then
-the logarithm `log (1 - σ e^γ) = -∑ₖ σᵏ⁺¹ e^((k + 1) • γ) / (k + 1)` shows that each orbit
-contributes `exp (∑ₖ ε (k + 1) / (k + 1) · e^((k + 1) • γ)) = (1 - σ e^γ) ^ (-ε 1 * σ)`, and since
-the exponential carries convergent sums in the positive ideal to convergent products,
+*Product formula.* Suppose that the signs of the iterates of each orbit form a geometric sequence:
+$`\varepsilon(i, k + 1) = \varepsilon(i, 1) \cdot \sigma(i)^k` for a sign $`\sigma i = \pm1`. For
+the iterates of a periodic orbit whose return map has $`i_-` real eigenvalues below $`-1`, this
+holds with $`\sigma = (-1)^i_-`. Then the logarithm
+$`\log(1 - \sigma e^{\gamma}) = -\sum_k \sigma^{k+1} e^{(k + 1) \cdot \gamma} / (k + 1)` shows that
+each orbit contributes
+$`\exp\left(\sum_k \varepsilon(k + 1) / (k + 1) \cdot e^{(k + 1) \cdot \gamma}\right) = (1 - \sigma e^{\gamma})^{-\varepsilon(1) \cdot \sigma}`,
+and since the exponential carries convergent sums in the positive ideal to convergent products,
 
-`ζ = ∏ᵢ (1 - σ i e^(γ i)) ^ (-(ε i 1 * σ i))`
+$`\zeta = \prod_i (1 - \sigma(i) e^{\gamma(i)})^{-(\varepsilon(i, 1) \cdot \sigma(i))}`
 
-(`TauCeti.NovikovSeries.orbitZeta_eq_eulerProduct`). The right side is the image of the same
-Euler product with integer coefficients, so `ζ` has integer coefficients
-(`TauCeti.NovikovSeries.orbitZeta_eq_mapRingHom_eulerProduct`). Neither the injectivity of `N` nor
-the discreteness of its image is used, and the exponent group may have torsion.
+({forward}`TauCeti.NovikovSeries.orbitZeta_eq_eulerProduct`). The right side is the image of the
+same Euler product with integer coefficients, so $`\zeta` has integer coefficients
+({forward}`TauCeti.NovikovSeries.orbitZeta_eq_mapRingHom_eulerProduct`). Neither the injectivity of
+$`N` nor the discreteness of its image is used, and the exponent group may have torsion.
 
 The orbit logarithm and the orbit zeta function are natural: the pushforward along a ring
-homomorphism of coefficients and an exponent homomorphism `φ` rescaling periods
-(`TauCeti.NovikovSeries.mapRingHom`) sends them to those of the classes `φ (γ i)`, with the same
-signs (`TauCeti.NovikovSeries.mapRingHom_orbitLog`, `TauCeti.NovikovSeries.mapRingHom_orbitZeta`).
-For an integer-valued period map this is the specialisation to one variable, treated in
-`TauCeti.RingTheory.NovikovSeries.OrbitZeta.Univariate`.
+homomorphism of coefficients and an exponent homomorphism $`\varphi` rescaling periods
+({name}`TauCeti.NovikovSeries.mapRingHom`) sends them to those of the classes $`\varphi(\gamma(i))`,
+with the same signs ({forward}`TauCeti.NovikovSeries.mapRingHom_orbitLog`,
+{forward}`TauCeti.NovikovSeries.mapRingHom_orbitZeta`). For an integer-valued period map this is the
+specialisation to one variable, treated in
+{module -checked}`TauCeti.RingTheory.NovikovSeries.OrbitZeta.Univariate`.
 
-The specialisation of the product formula to the Lefschetz signs `sgn det (1 - f ^ k)` of
-linearized return maps `f` is in `TauCeti.RingTheory.NovikovSeries.OrbitZeta.ReturnMap`, and the
-orbit zeta function of a single orbit is computed in
-`TauCeti.RingTheory.NovikovSeries.OrbitZeta.Single`.
+The specialisation of the product formula to the Lefschetz signs
+$`\operatorname{sgn} \det (1 - f^k)` of linearized return maps $`f` is in
+{module -checked}`TauCeti.RingTheory.NovikovSeries.OrbitZeta.ReturnMap`, and the orbit zeta function
+of a single orbit is computed in
+{module -checked}`TauCeti.RingTheory.NovikovSeries.OrbitZeta.Single`.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.orbitLog`: the orbit logarithm `∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) ·
-  e^((k + 1) • γ i)`.
-* `TauCeti.NovikovSeries.orbitZeta`: the orbit zeta function, the exponential of the orbit
+* {forward}`TauCeti.NovikovSeries.orbitLog`: the orbit logarithm
+  $`\sum_i \sum_k \varepsilon(i, k + 1) / (k + 1) \cdot e^{(k + 1) \cdot \gamma(i)}`.
+* {forward}`TauCeti.NovikovSeries.orbitZeta`: the orbit zeta function, the exponential of the orbit
   logarithm.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.orbitZeta_def`: the orbit zeta function is the exponential of the orbit
-  logarithm.
-* `TauCeti.NovikovSeries.hasSum_orbitLog`, `TauCeti.NovikovSeries.orbitLog_mem_periodFiltration`:
-  convergence and support of the orbit logarithm.
-* `TauCeti.NovikovSeries.orbitLog_mem_nonnegSubring`, `TauCeti.NovikovSeries.orbitLog_mem_posIdeal`:
-  the orbit logarithm lies in the positive ideal of the nonnegative subring.
-* `TauCeti.NovikovSeries.isUnit_orbitZeta`,
-  `TauCeti.NovikovSeries.orbitZeta_sub_one_mem_periodFiltration`: the orbit zeta function is a unit
-  congruent to `1` above every positive lower bound of the periods.
-* `TauCeti.NovikovSeries.coeff_orbitZeta_eq_zero_of_lt_of_ne_zero`: the orbit zeta function
+* {forward}`TauCeti.NovikovSeries.orbitZeta_def`: the orbit zeta function is the exponential of the
+  orbit logarithm.
+* {forward}`TauCeti.NovikovSeries.hasSum_orbitLog`,
+  {forward}`TauCeti.NovikovSeries.orbitLog_mem_periodFiltration`: convergence and support of the
+  orbit logarithm.
+* {forward}`TauCeti.NovikovSeries.orbitLog_mem_nonnegSubring`,
+  {forward}`TauCeti.NovikovSeries.orbitLog_mem_posIdeal`: the orbit logarithm lies in the positive
+  ideal of the nonnegative subring.
+* {forward}`TauCeti.NovikovSeries.isUnit_orbitZeta`,
+  {forward}`TauCeti.NovikovSeries.orbitZeta_sub_one_mem_periodFiltration`: the orbit zeta function
+  is a unit congruent to $`1` above every positive lower bound of the periods.
+* {forward}`TauCeti.NovikovSeries.coeff_orbitZeta_eq_zero_of_lt_of_ne_zero`: the orbit zeta function
   vanishes at every nonzero class of period below a positive lower bound of the periods.
-* `TauCeti.NovikovSeries.log_orbitZeta`, `TauCeti.NovikovSeries.orbitZeta_eq_orbitZeta_iff`: the
-  logarithm of the orbit zeta function is the orbit logarithm, so the orbit zeta function
-  determines it.
-* `TauCeti.NovikovSeries.orbitLog_sub_orbitLog_mem_periodFiltration`,
-  `TauCeti.NovikovSeries.orbitZeta_sub_orbitZeta_mem_periodFiltration`: below a period cutoff `C`,
-  the orbit logarithm and the orbit zeta function only depend on the signs of the iterates of
-  period below `C`.
-* `TauCeti.NovikovSeries.orbitZeta_eq_eulerProduct`: the product formula.
-* `TauCeti.NovikovSeries.orbitZeta_eq_mapRingHom_eulerProduct`: integrality of the orbit zeta
-  function.
-* `TauCeti.NovikovSeries.orbitLog_sigma`, `TauCeti.NovikovSeries.orbitZeta_sigma`: listing the
-  `i`-th orbit `c i` times multiplies its signs by `c i`.
-* `TauCeti.NovikovSeries.orbitLog_sumElim`, `TauCeti.NovikovSeries.orbitZeta_sumElim`: the orbit
-  logarithm of a disjoint union of orbit families is the sum, and the orbit zeta function the
-  product.
-* `TauCeti.NovikovSeries.hasSum_orbitLog_sigma_fin`: listing the `i`-th orbit `c i` times and
-  dividing the weight of each copy by `c i` sums to the orbit logarithm.
-* `TauCeti.NovikovSeries.finite_setOf_succ_nsmul_eq`,
-  `TauCeti.NovikovSeries.finite_support_ite_succ_nsmul_eq`, `TauCeti.NovikovSeries.coeff_orbitLog`:
-  only finitely many iterates have a given class, and the coefficient of the orbit logarithm at a
-  class is the sum of `ε i (k + 1) / (k + 1)` over them.
-* `TauCeti.NovikovSeries.coeff_orbitLog_succ_nsmul`,
-  `TauCeti.NovikovSeries.orbitLog_eq_orbitLog_iff_of_injective`,
-  `TauCeti.NovikovSeries.orbitZeta_eq_orbitZeta_iff_of_injective`: when distinct iterates have
-  distinct classes, the coefficient at the class of an iterate is its sign divided by its
+* {forward}`TauCeti.NovikovSeries.log_orbitZeta`,
+  {forward}`TauCeti.NovikovSeries.orbitZeta_eq_orbitZeta_iff`: the logarithm of the orbit zeta
+  function is the orbit logarithm, so the orbit zeta function determines it.
+* {forward}`TauCeti.NovikovSeries.orbitLog_sub_orbitLog_mem_periodFiltration`,
+  {forward}`TauCeti.NovikovSeries.orbitZeta_sub_orbitZeta_mem_periodFiltration`: below a period
+  cutoff $`C`, the orbit logarithm and the orbit zeta function only depend on the signs of the
+  iterates of period below $`C`.
+* {forward}`TauCeti.NovikovSeries.orbitZeta_eq_eulerProduct`: the product formula.
+* {forward}`TauCeti.NovikovSeries.orbitZeta_eq_mapRingHom_eulerProduct`: integrality of the orbit
+  zeta function.
+* {forward}`TauCeti.NovikovSeries.orbitLog_sigma`, {forward}`TauCeti.NovikovSeries.orbitZeta_sigma`:
+  listing the $`i`-th orbit $`c(i)` times multiplies its signs by $`c(i)`.
+* {forward}`TauCeti.NovikovSeries.orbitLog_sumElim`,
+  {forward}`TauCeti.NovikovSeries.orbitZeta_sumElim`: the orbit logarithm of a disjoint union of
+  orbit families is the sum, and the orbit zeta function the product.
+* {forward}`TauCeti.NovikovSeries.hasSum_orbitLog_sigma_fin`: listing the $`i`-th orbit $`c(i)`
+  times and dividing the weight of each copy by $`c(i)` sums to the orbit logarithm.
+* {forward}`TauCeti.NovikovSeries.finite_setOf_succ_nsmul_eq`,
+  {forward}`TauCeti.NovikovSeries.finite_support_ite_succ_nsmul_eq`,
+  {forward}`TauCeti.NovikovSeries.coeff_orbitLog`: only finitely many iterates have a given class,
+  and the coefficient of the orbit logarithm at a class is the sum of
+  $`\varepsilon i (k + 1) / (k + 1)` over them.
+* {forward}`TauCeti.NovikovSeries.coeff_orbitLog_succ_nsmul`,
+  {forward}`TauCeti.NovikovSeries.orbitLog_eq_orbitLog_iff_of_injective`,
+  {forward}`TauCeti.NovikovSeries.orbitZeta_eq_orbitZeta_iff_of_injective`: when distinct iterates
+  have distinct classes, the coefficient at the class of an iterate is its sign divided by its
   multiplicity, so the orbit logarithm and the orbit zeta function determine the signs.
-* `TauCeti.NovikovSeries.mapRingHom_orbitLog`, `TauCeti.NovikovSeries.mapRingHom_orbitZeta`:
-  naturality under pushforward along coefficient and exponent maps.
+* {forward}`TauCeti.NovikovSeries.mapRingHom_orbitLog`,
+  {forward}`TauCeti.NovikovSeries.mapRingHom_orbitZeta`: naturality under pushforward along
+  coefficient and exponent maps.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 -/
 
@@ -129,16 +143,18 @@ section OrbitZeta
 variable {ι H : Type*} [AddCommMonoid H] {N : H →+ ℝ} {γ : ι → H} {K : Type*} [CommRing K]
   [Algebra ℚ K]
 
-/-- The **orbit logarithm** `∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · e^((k + 1) • γ i)`: for primitive
-periodic orbits of classes `γ i`, with `ε i n` the sign of the `n`-fold iterate of the `i`-th
-orbit, each iterate contributes its class weighted by its sign divided by its multiplicity. The
-value `ε i 0` is not used. -/
+/-- The *orbit logarithm*
+$`\sum_i \sum_k \varepsilon(i, k + 1) / (k + 1) \cdot e^{(k + 1) \cdot \gamma(i)}`: for primitive
+periodic orbits of classes $`\gamma i`, with $`\varepsilon i n` the sign of the $`n`-fold iterate of
+the $`i`-th orbit, each iterate contributes its class weighted by its sign divided by its
+multiplicity. The value $`\varepsilon i 0` is not used. -/
 def orbitLog (K : Type*) [CommRing K] [Algebra ℚ K] (N : H →+ ℝ) (γ : ι → H) (ε : ι → ℕ → ℤ) :
     NovikovSeries K H N :=
   ∑' p : ι × ℕ, single ((p.2 + 1) • γ p.1) (algebraMap ℚ K ((ε p.1 (p.2 + 1) : ℚ) / (p.2 + 1 : ℕ)))
 
-/-- The **orbit zeta function** `exp (∑ᵢ ∑ₖ ε i (k + 1) / (k + 1) · e^((k + 1) • γ i))`, the
-exponential of the orbit logarithm `TauCeti.NovikovSeries.orbitLog`. -/
+/-- The *orbit zeta function*
+$`\exp\left(\sum_i \sum_k \varepsilon(i, k + 1) / (k + 1) \cdot e^{(k + 1) \cdot \gamma(i)}\right)`,
+the exponential of the orbit logarithm {name}`TauCeti.NovikovSeries.orbitLog`. -/
 def orbitZeta (K : Type*) [CommRing K] [Algebra ℚ K] (N : H →+ ℝ) (γ : ι → H)
     (ε : ι → ℕ → ℤ) : NovikovSeries K H N :=
   NormedSpace.exp (orbitLog K N γ ε)
@@ -148,21 +164,21 @@ theorem orbitZeta_def (ε : ι → ℕ → ℤ) :
     orbitZeta K N γ ε = NormedSpace.exp (orbitLog K N γ ε) :=
   (rfl)
 
-/-- The `(k + 1)`-fold iterate of an orbit of class `g` has period `(k + 1) * N g`. -/
+/-- The $`(k + 1)`-fold iterate of an orbit of class {lean}`g` has period {lean}`(k + 1) * N g`. -/
 private theorem period_succ_nsmul (g : H) (k : ℕ) : N ((k + 1) • g) = ((k : ℝ) + 1) * N g := by
   rw [map_nsmul, nsmul_eq_mul]
   push_cast
   ring
 
-/-- The term of the orbit logarithm of the `(k + 1)`-fold iterate of an orbit of class `g` lies
-above the period `N g` when `N g ≥ 0`. -/
+/-- The term of the orbit logarithm of the $`(k + 1)`-fold iterate of an orbit of class {lean}`g`
+lies above the period {lean}`N g` when {lean}`N g ≥ 0`. -/
 private theorem single_iterate_mem_periodFiltration {g : H} (hg : 0 ≤ N g) (k : ℕ) (q : ℚ) :
     (single ((k + 1) • g) (algebraMap ℚ K q) : NovikovSeries K H N) ∈ periodFiltration K N (N g) :=
   antitone_periodFiltration (by
     rw [period_succ_nsmul]
     nlinarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]) (single_mem_periodFiltration _ _)
 
-/-- Only finitely many iterates of the orbits have period at most `C`, when only finitely many
+/-- Only finitely many iterates of the orbits have period at most {lean}`C`, when only finitely many
 periods lie below each cutoff. -/
 private theorem finite_setOf_succ_mul_le (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (C : ℝ) :
@@ -217,8 +233,8 @@ theorem orbitLog_mem_posIdeal (hpos : ∀ i, 0 < N (γ i)) (ε : ι → ℕ → 
   mem_posIdeal.2 fun h hh => coeff_tsum_eq_zero fun p => mem_periodFiltration.1
     (single_iterate_mem_periodFiltration (hpos p.1).le _ _) h (hh.trans_lt (hpos p.1))
 
-/-- The orbit zeta function is congruent to `1` above every positive lower bound of the periods.
-In particular its coefficients of nonpositive period are those of `1`. -/
+/-- The orbit zeta function is congruent to $`1` above every positive lower bound of the periods.
+In particular its coefficients of nonpositive period are those of $`1`. -/
 theorem orbitZeta_sub_one_mem_periodFiltration {c : ℝ} (hc₀ : 0 < c) (hc : ∀ i, c ≤ N (γ i))
     (ε : ι → ℕ → ℤ) : orbitZeta K N γ ε - 1 ∈ periodFiltration K N c := by
   have hLpos := orbitLog_mem_posIdeal (K := K) (fun i => hc₀.trans_le (hc i)) ε
@@ -228,8 +244,8 @@ theorem orbitZeta_sub_one_mem_periodFiltration {c : ℝ} (hc₀ : 0 < c) (hc : �
     orbitLog_mem_nonnegSubring (fun i => hc₀.le.trans (hc i)) ε⟩]
   simpa using h
 
-/-- The orbit zeta function vanishes at every nonzero class `h` of period below a positive lower
-bound `c` of the periods: there it agrees with `1`. -/
+/-- The orbit zeta function vanishes at every nonzero class {lean}`h` of period below a positive
+lower bound {lean}`c` of the periods: there it agrees with $`1`. -/
 theorem coeff_orbitZeta_eq_zero_of_lt_of_ne_zero {c : ℝ} (hc₀ : 0 < c) (hc : ∀ i, c ≤ N (γ i))
     {ε : ι → ℕ → ℤ} {h : H} (hh : h ≠ 0) (hN : N h < c) : (orbitZeta K N γ ε).coeff h = 0 := by
   classical
@@ -244,7 +260,7 @@ theorem isUnit_orbitZeta (hpos : ∀ i, 0 < N (γ i)) (ε : ι → ℕ → ℤ) 
     ← coe_expMulEquiv_apply (K := K) (N := N) ⟨_, orbitLog_mem_posIdeal hpos ε⟩]
   exact (Units.isUnit _).map (nonnegSubring K N).subtype
 
-/-- **The logarithm of the orbit zeta function** is the orbit logarithm, when all periods are
+/-- *The logarithm of the orbit zeta function* is the orbit logarithm, when all periods are
 positive: on the positive ideal the logarithm inverts the exponential. -/
 theorem log_orbitZeta (hpos : ∀ i, 0 < N (γ i)) (ε : ι → ℕ → ℤ) :
     NormedSpace.log (orbitZeta K N γ ε) = orbitLog K N γ ε := by
@@ -252,7 +268,7 @@ theorem log_orbitZeta (hpos : ∀ i, 0 < N (γ i)) (ε : ι → ℕ → ℤ) :
     (isTopologicallyNilpotent_of_mem_posIdeal' (orbitLog_mem_posIdeal (K := K) hpos ε)).log_exp
   simpa only [coe_log_nonnegSubring, coe_exp_nonnegSubring, orbitZeta_def] using h
 
-/-- **The orbit zeta function determines the orbit logarithm.** When all periods are positive, two
+/-- *The orbit zeta function determines the orbit logarithm.* When all periods are positive, two
 sign assignments have the same orbit zeta function exactly when they have the same orbit
 logarithm. -/
 theorem orbitZeta_eq_orbitZeta_iff (hpos : ∀ i, 0 < N (γ i)) {ε ε' : ι → ℕ → ℤ} :
@@ -260,9 +276,9 @@ theorem orbitZeta_eq_orbitZeta_iff (hpos : ∀ i, 0 < N (γ i)) {ε ε' : ι →
   refine ⟨fun h => ?_, fun h => by rw [orbitZeta_def, orbitZeta_def, h]⟩
   rw [← log_orbitZeta hpos ε, ← log_orbitZeta hpos ε', h]
 
-/-- **Orbit logarithms agree below a cutoff.** If two sign assignments agree on every iterate of
-period below `C`, that is `ε i n = ε' i n` whenever `n ≠ 0` and `n * N (γ i) < C`, then their
-orbit logarithms agree below `C`. -/
+/-- *Orbit logarithms agree below a cutoff.* If two sign assignments agree on every iterate of
+period below {lean}`C`, that is $`\varepsilon i n = \varepsilon' i n` whenever $`n \ne 0` and
+$`n \cdot N(\gamma(i)) < C`, then their orbit logarithms agree below {lean}`C`. -/
 theorem orbitLog_sub_orbitLog_mem_periodFiltration (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) {C : ℝ} {ε ε' : ι → ℕ → ℤ}
     (hε : ∀ i (n : ℕ), n ≠ 0 → n * N (γ i) < C → ε i n = ε' i n) :
@@ -279,10 +295,10 @@ theorem orbitLog_sub_orbitLog_mem_periodFiltration (hpos : ∀ i, 0 < N (γ i))
   exact sub_mem (antitone_periodFiltration hC (single_mem_periodFiltration _ _))
     (antitone_periodFiltration hC (single_mem_periodFiltration _ _))
 
-/-- **Orbit zeta functions agree below a cutoff.** If two sign assignments agree on every iterate
-of period below `C`, that is `ε i n = ε' i n` whenever `n ≠ 0` and `n * N (γ i) < C`, then their
-orbit zeta functions agree below `C`: the coefficients of `exp L` below `C` only see those of `L`
-below `C`. -/
+/-- *Orbit zeta functions agree below a cutoff.* If two sign assignments agree on every iterate of
+period below {lean}`C`, that is $`\varepsilon i n = \varepsilon' i n` whenever $`n \ne 0` and
+$`n \cdot N(\gamma(i)) < C`, then their orbit zeta functions agree below {lean}`C`: the coefficients
+of $`\exp L` below {lean}`C` only see those of $`L` below {lean}`C`. -/
 theorem orbitZeta_sub_orbitZeta_mem_periodFiltration (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) {C : ℝ} {ε ε' : ι → ℕ → ℤ}
     (hε : ∀ i (n : ℕ), n ≠ 0 → n * N (γ i) < C → ε i n = ε' i n) :
@@ -290,8 +306,9 @@ theorem orbitZeta_sub_orbitZeta_mem_periodFiltration (hpos : ∀ i, 0 < N (γ i)
   (exp_sub_exp_mem_periodFiltration_iff (orbitLog_mem_posIdeal hpos ε)
     (orbitLog_mem_posIdeal hpos ε')).2 (orbitLog_sub_orbitLog_mem_periodFiltration hpos hfin hε)
 
-/-- The orbit logarithm of a single orbit whose iterates have signs `ε (k + 1) = ε 1 * σ ^ k` is
-`-(ε 1 * σ)` times the logarithm of `1 - σ e^g`. -/
+/-- The orbit logarithm of a single orbit whose iterates have signs
+$`\varepsilon(k + 1) = \varepsilon(1) \cdot \sigma^k` is {lean}`-(ε 1 * σ)` times the logarithm of
+$`1 - \sigma e^g`. -/
 private theorem hasSum_single_iterate {g : H} (hg : 0 < N g) (ε : ℕ → ℤ) (σ : ℤˣ)
     (hε : ∀ k, ε (k + 1) = ε 1 * σ ^ k) :
     HasSum (fun k : ℕ => (single ((k + 1) • g) (algebraMap ℚ K ((ε (k + 1) : ℚ) / (k + 1 : ℕ))) :
@@ -312,9 +329,10 @@ private theorem hasSum_single_iterate {g : H} (hg : 0 < N g) (ε : ℕ → ℤ) 
   rw [hq]
   simp [Algebra.smul_def]
 
-/-- **The product formula.** If the signs of the iterates of each orbit form a geometric sequence,
-`ε i (k + 1) = ε i 1 * σ i ^ k` with `σ i = ±1`, then the orbit zeta function is the Euler product
-`∏ᵢ (1 - σ i e^(γ i)) ^ (-(ε i 1 * σ i))`. -/
+/-- *The product formula.* If the signs of the iterates of each orbit form a geometric sequence,
+$`\varepsilon(i, k + 1) = \varepsilon(i, 1) \cdot \sigma(i)^k` with $`\sigma i = \pm1`, then the
+orbit zeta function is the Euler product
+$`\prod_i (1 - \sigma(i) e^{\gamma(i)})^{-(\varepsilon(i, 1) \cdot \sigma(i))}`. -/
 theorem orbitZeta_eq_eulerProduct (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) (σ : ι → ℤˣ)
     (hε : ∀ i k, ε i (k + 1) = ε i 1 * σ i ^ k) :
@@ -355,9 +373,10 @@ theorem orbitZeta_eq_eulerProduct (hpos : ∀ i, 0 < N (γ i))
   rw [orbitZeta_def, ← coe_exp_nonnegSubring ⟨orbitLog K N γ ε, _⟩]
   exact h.unique ((hasProd_eulerProduct hfin _ _).congr_fun fun i => by simp [hexp, u])
 
-/-- **Integrality of the orbit zeta function.** Under the hypotheses of the product formula, the
-orbit zeta function is the image of the Euler product `∏ᵢ (1 - σ i e^(γ i)) ^ (-(ε i 1 * σ i))`
-with integer coefficients. -/
+/-- *Integrality of the orbit zeta function.* Under the hypotheses of the product formula, the orbit
+zeta function is the image of the Euler product
+$`\prod_i (1 - \sigma(i) e^{\gamma(i)})^{-(\varepsilon(i, 1) \cdot \sigma(i))}` with integer
+coefficients. -/
 theorem orbitZeta_eq_mapRingHom_eulerProduct (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) (σ : ι → ℤˣ)
     (hε : ∀ i k, ε i (k + 1) = ε i 1 * σ i ^ k) :
@@ -373,8 +392,8 @@ private theorem nsmul_single_algebraMap (n : ℕ) (h : H) (q : ℚ) :
       single h (algebraMap ℚ K (n * q)) := by
   rw [smul_single, nsmul_eq_mul, ← map_natCast (algebraMap ℚ K) n, ← _root_.map_mul]
 
-/-- Multiplying the integer numerator of a rational monomial by a natural number `c` multiplies the
-monomial by `c`. -/
+/-- Multiplying the integer numerator of a rational monomial by a natural number {lean}`c`
+multiplies the monomial by {lean}`c`. -/
 private theorem single_algebraMap_intCast_mul_div (h : H) (c : ℕ) (e : ℤ) (m : ℕ) :
     (single h (algebraMap ℚ K (((c * e : ℤ) : ℚ) / m)) : NovikovSeries K H N) =
       c • single h (algebraMap ℚ K ((e : ℚ) / m)) := by
@@ -383,9 +402,9 @@ private theorem single_algebraMap_intCast_mul_div (h : H) (c : ℕ) (e : ℤ) (m
   push_cast
   ring
 
-/-- **Repeated orbits.** The orbit logarithm of the family in which the `i`-th orbit is listed
-`c i` times is the orbit logarithm of the original family with the signs of the `i`-th orbit
-multiplied by `c i`. -/
+/-- *Repeated orbits.* The orbit logarithm of the family in which the $`i`-th orbit is listed
+$`c(i)` times is the orbit logarithm of the original family with the signs of the $`i`-th orbit
+multiplied by $`c(i)`. -/
 theorem orbitLog_sigma (ε : ι → ℕ → ℤ) (c : ι → ℕ) :
     orbitLog K N (fun p : (i : ι) × Fin (c i) => γ p.1) (fun p => ε p.1) =
       orbitLog K N γ (fun i n => c i * ε i n) := by
@@ -401,15 +420,15 @@ theorem orbitLog_sigma (ε : ι → ℕ → ℤ) (c : ι → ℕ) :
     tsum_sigma_fin (fun p : ι × ℕ => c p.1) fun p => (single ((p.2 + 1) • γ p.1)
       (algebraMap ℚ K ((ε p.1 (p.2 + 1) : ℚ) / (p.2 + 1 : ℕ))) : NovikovSeries K H N)
 
-/-- **Repeated orbits.** The orbit zeta function of the family in which the `i`-th orbit is listed
-`c i` times is the orbit zeta function of the original family with the signs of the `i`-th orbit
-multiplied by `c i`. -/
+/-- *Repeated orbits.* The orbit zeta function of the family in which the $`i`-th orbit is listed
+$`c(i)` times is the orbit zeta function of the original family with the signs of the $`i`-th orbit
+multiplied by $`c(i)`. -/
 theorem orbitZeta_sigma (ε : ι → ℕ → ℤ) (c : ι → ℕ) :
     orbitZeta K N (fun p : (i : ι) × Fin (c i) => γ p.1) (fun p => ε p.1) =
       orbitZeta K N γ (fun i n => c i * ε i n) := by
   rw [orbitZeta_def, orbitZeta_def, orbitLog_sigma]
 
-/-- **Disjoint unions of orbits.** The orbit logarithm of the disjoint union of two families of
+/-- *Disjoint unions of orbits.* The orbit logarithm of the disjoint union of two families of
 orbits, each of positive periods with only finitely many below each cutoff, is the sum of their
 orbit logarithms. -/
 theorem orbitLog_sumElim {ι' : Type*} {γ' : ι' → H} (hpos : ∀ i, 0 < N (γ i))
@@ -419,7 +438,7 @@ theorem orbitLog_sumElim {ι' : Type*} {γ' : ι' → H} (hpos : ∀ i, 0 < N (�
   rw [orbitLog, ← (Equiv.sumProdDistrib ι ι' ℕ).symm.tsum_eq]
   exact (HasSum.sum (hasSum_orbitLog hpos hfin ε) (hasSum_orbitLog hpos' hfin' ε')).tsum_eq
 
-/-- **Disjoint unions of orbits.** The orbit zeta function of the disjoint union of two families
+/-- *Disjoint unions of orbits.* The orbit zeta function of the disjoint union of two families
 of orbits, each of positive periods with only finitely many below each cutoff, is the product of
 their orbit zeta functions. -/
 theorem orbitZeta_sumElim {ι' : Type*} {γ' : ι' → H} (hpos : ∀ i, 0 < N (γ i))
@@ -429,13 +448,13 @@ theorem orbitZeta_sumElim {ι' : Type*} {γ' : ι' → H} (hpos : ∀ i, 0 < N (
   rw [orbitZeta_def, orbitZeta_def, orbitZeta_def, orbitLog_sumElim hpos hfin hpos' hfin']
   exact exp_add_of_mem_posIdeal (orbitLog_mem_posIdeal hpos ε) (orbitLog_mem_posIdeal hpos' ε')
 
-/-- **The orbit logarithm as a sum over the points of the orbits.** List the `i`-th orbit
-`c i ≠ 0` times, think of `c i` as its number of points, and weight the `(k + 1)`-fold iterate of
-each copy by `ε i (k + 1) / (c i * (k + 1))`, one over the total period of that iterate when `c i`
-is the least period. These terms sum to the orbit logarithm: the `c i` copies of each iterate
-together contribute `ε i (k + 1) / (k + 1)`. For the periodic orbits of a map, the copies are the
-points of the orbit, and the terms are those of the fixed points of the iterates of the map,
-weighted by one over the period. -/
+/-- *The orbit logarithm as a sum over the points of the orbits.* List the $`i`-th orbit
+$`c i \ne 0` times, think of $`c(i)` as its number of points, and weight the $`(k + 1)`-fold iterate
+of each copy by $`\varepsilon(i, k + 1) / (c(i) \cdot (k + 1))`, one over the total period of that
+iterate when $`c(i)` is the least period. These terms sum to the orbit logarithm: the $`c(i)` copies
+of each iterate together contribute $`\varepsilon i (k + 1) / (k + 1)`. For the periodic orbits of a
+map, the copies are the points of the orbit, and the terms are those of the fixed points of the
+iterates of the map, weighted by one over the period. -/
 theorem hasSum_orbitLog_sigma_fin (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) {c : ι → ℕ}
     (hc : ∀ i, c i ≠ 0) :
@@ -478,9 +497,9 @@ theorem finite_support_ite_succ_nsmul_eq [DecidableEq H] {M : Type*} [Zero M]
   (finite_setOf_succ_nsmul_eq hpos hfin h).subset
     (Function.support_subset_iff'.2 fun _ hp => ite_eq_right hp)
 
-/-- **Coefficients of the orbit logarithm.** The coefficient of the orbit logarithm at `h` is the
-sum of `ε i (k + 1) / (k + 1)` over the finitely many iterates `(i, k)` of class
-`(k + 1) • γ i = h`. -/
+/-- *Coefficients of the orbit logarithm.* The coefficient of the orbit logarithm at {lean}`h` is
+the sum of $`\varepsilon i (k + 1) / (k + 1)` over the finitely many iterates $`(i, k)` of class
+$`(k + 1) \cdot \gamma i = h`. -/
 theorem coeff_orbitLog [DecidableEq H] (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) (h : H) :
     (orbitLog K N γ ε).coeff h = algebraMap ℚ K (∑ᶠ p : ι × ℕ,
@@ -493,10 +512,10 @@ theorem coeff_orbitLog [DecidableEq H] (hpos : ∀ i, 0 < N (γ i))
   · simp [hp]
   · simp [hp, Ne.symm hp]
 
-/-- **Coefficients of the orbit logarithm at an iterate.** When distinct iterates of the orbits
-have distinct classes, the coefficient of the orbit logarithm at the class `(k + 1) • γ i` of the
-`(k + 1)`-fold iterate of the `i`-th orbit is its sign divided by its multiplicity,
-`ε i (k + 1) / (k + 1)`. -/
+/-- *Coefficients of the orbit logarithm at an iterate.* When distinct iterates of the orbits have
+distinct classes, the coefficient of the orbit logarithm at the class {lean}`(k + 1) • γ i` of the
+$`(k + 1)`-fold iterate of the {lean}`i`-th orbit is its sign divided by its multiplicity,
+{lean}`ε i (k + 1) / (k + 1)`. -/
 theorem coeff_orbitLog_succ_nsmul (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop)
     (hinj : Function.Injective fun p : ι × ℕ => (p.2 + 1) • γ p.1) (ε : ι → ℕ → ℤ) (i : ι)
@@ -507,9 +526,9 @@ theorem coeff_orbitLog_succ_nsmul (hpos : ∀ i, 0 < N (γ i))
   rw [coeff_orbitLog hpos hfin ε,
     finsum_eq_single _ (i, k) fun p hp => ite_eq_right fun h => hp (hinj h), ite_eq_left rfl]
 
-/-- **The orbit logarithm determines the signs.** Over a nonzero `ℚ`-algebra, when distinct
+/-- *The orbit logarithm determines the signs.* Over a nonzero $`\mathbb{Q}`-algebra, when distinct
 iterates of the orbits have distinct classes, two sign assignments have the same orbit logarithm
-exactly when they agree on every iterate. The value at `0`, which is not used, is free. -/
+exactly when they agree on every iterate. The value at $`0`, which is not used, is free. -/
 theorem orbitLog_eq_orbitLog_iff_of_injective [Nontrivial K] (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop)
     (hinj : Function.Injective fun p : ι × ℕ => (p.2 + 1) • γ p.1) {ε ε' : ι → ℕ → ℤ} :
@@ -524,8 +543,8 @@ theorem orbitLog_eq_orbitLog_iff_of_injective [Nontrivial K] (hpos : ∀ i, 0 < 
   · rw [orbitLog, orbitLog]
     exact tsum_congr fun p => by rw [h p.1 (p.2 + 1) p.2.succ_ne_zero]
 
-/-- **The orbit zeta function determines the signs.** Over a nonzero `ℚ`-algebra, when distinct
-iterates of the orbits have distinct classes, two sign assignments have the same orbit zeta
+/-- *The orbit zeta function determines the signs.* Over a nonzero $`\mathbb{Q}`-algebra, when
+distinct iterates of the orbits have distinct classes, two sign assignments have the same orbit zeta
 function exactly when they agree on every iterate. -/
 theorem orbitZeta_eq_orbitZeta_iff_of_injective [Nontrivial K] (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop)
@@ -537,9 +556,10 @@ section Map
 
 variable {H' K' : Type*} [AddCommMonoid H'] {N' : H' →+ ℝ} [CommRing K'] [Algebra ℚ K']
 
-/-- **Naturality of the orbit logarithm.** The pushforward along a ring homomorphism `ρ` of
-coefficients and an exponent homomorphism `φ` rescaling periods sends the orbit logarithm of the
-classes `γ i` to the orbit logarithm of their images `φ (γ i)`, with the same signs. -/
+/-- *Naturality of the orbit logarithm.* The pushforward along a ring homomorphism {lean}`ρ` of
+coefficients and an exponent homomorphism {lean}`φ` rescaling periods sends the orbit logarithm of
+the classes $`\gamma i` to the orbit logarithm of their images $`\varphi(\gamma(i))`, with the same
+signs. -/
 theorem mapRingHom_orbitLog (ρ : K →+* K') (φ : H →+ H')
     (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) :
@@ -547,9 +567,10 @@ theorem mapRingHom_orbitLog (ρ : K →+* K') (φ : H →+ H')
   rw [← ((hasSum_orbitLog hpos hfin ε).map _ (continuous_mapRingHom ρ φ hφ)).tsum_eq, orbitLog]
   exact tsum_congr fun p => by simp [map_single, map_nsmul]
 
-/-- **Naturality of the orbit zeta function.** The pushforward along a ring homomorphism `ρ` of
-coefficients and an exponent homomorphism `φ` rescaling periods sends the orbit zeta function of
-the classes `γ i` to the orbit zeta function of their images `φ (γ i)`, with the same signs. -/
+/-- *Naturality of the orbit zeta function.* The pushforward along a ring homomorphism {lean}`ρ` of
+coefficients and an exponent homomorphism {lean}`φ` rescaling periods sends the orbit zeta function
+of the classes $`\gamma i` to the orbit zeta function of their images $`\varphi(\gamma(i))`, with
+the same signs. -/
 theorem mapRingHom_orbitZeta (ρ : K →+* K') (φ : H →+ H')
     (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) :

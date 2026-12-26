@@ -10,34 +10,39 @@ public import Mathlib.RingTheory.MvPowerSeries.Rename
 public import Mathlib.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.Order
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal implicit functions
 
-* `MvPowerSeries.existsUnique_fixedPoint_of_order_sub` gives a fixed point for a map of
+* {forward}`MvPowerSeries.existsUnique_fixedPoint_of_order_sub` gives a fixed point for a map of
   zero-constant tuples that raises the order of differences by one.
-* `MvPowerSeries.existsUnique_subst_eq_of_two_le_order_sub_X` solves a substitution equation
-  when the coordinate series agree with the variables through degree one.
-* `MvPowerSeries.subst_eq_X_of_subst_eq_X` shows that an inverse of such a tuple is two-sided.
-* `MvPowerSeries.existsUnique_subst_sumElim_X_eq_zero_of_killCompl_eq_X` constructs
+* {forward}`MvPowerSeries.existsUnique_subst_eq_of_two_le_order_sub_X` solves a substitution
+  equation when the coordinate series agree with the variables through degree one.
+* {forward}`MvPowerSeries.subst_eq_X_of_subst_eq_X` shows that an inverse of such a tuple is
+  two-sided.
+* {forward}`MvPowerSeries.existsUnique_subst_sumElim_X_eq_zero_of_killCompl_eq_X` constructs
   the inverse tuple of a two-block law from its left unit equation.
-* `MvPowerSeries.existsUnique_subst_eq_zero`: the formal implicit function theorem: if
-  `a(0, 0) = 0` and the coefficient of `y` in `a(x, y)` is a unit, then for every series `x`
-  with zero constant coefficient there is exactly one series `f` with zero constant coefficient
-  and `a(x, f) = 0`.
-* `PowerSeries.existsUnique_subst_eq_zero`: its one-variable case `a(X, f) = 0`.
+* {forward}`MvPowerSeries.existsUnique_subst_eq_zero`: the formal implicit function theorem: if
+  $`a(0, 0) = 0` and the coefficient of $`y` in $`a(x, y)` is a unit, then for every series $`x`
+  with zero constant coefficient there is exactly one series $`f` with zero constant coefficient
+  and $`a(x, f) = 0`.
+* {forward}`PowerSeries.existsUnique_subst_eq_zero`: its one-variable case $`a(X, f) = 0`.
 
-The fixed point uses `MvPowerSeries.exists_forall_le_order_sub`; the substitution estimate
-uses `MvPowerSeries.le_order_subst_sub_subst` and Mathlib's `MvPowerSeries.subst_sub`.
+The fixed point uses {name}`MvPowerSeries.exists_forall_le_order_sub`; the substitution estimate
+uses {name}`MvPowerSeries.le_order_subst_sub_subst` and Mathlib's {name}`MvPowerSeries.subst_sub`.
 For the degree-by-degree construction of the inverse of a formal group law, see Stix,
-*A course on finite flat group schemes and p-divisible groups*, §10.2.2.
+_A course on finite flat group schemes and p-divisible groups_, §10.2.2.
 
-The implicit function theorem is the fixed point of `f ↦ f - u⁻¹ a(x, f)`, with `u` the
-coefficient of `y` in `a`: in degrees up to `n`, `a(x, f) - a(x, g)` agrees with `u (f - g)` when
-`f - g` has order at least `n` (`MvPowerSeries.coeff_subst_sub_subst_of_degree_le`). It is
-M. Kauers and P. Paule, *The Concrete Tetrahedron*, Springer, 2011, Theorem 2.9, p. 33, there
-over a field; the statement over a commutative ring follows B. Braams, `lean-COMB`, file
-`COMB/FormalSeries/ImplicitFunction.lean` (<https://github.com/bjbraams/lean-COMB>).
+The implicit function theorem is the fixed point of $`f \mapsto f - u^{-1} a(x, f)`, with $`u` the
+coefficient of $`y` in $`a`: in degrees up to $`n`, $`a(x, f) - a(x, g)` agrees with $`u(f - g)`
+when $`f - g` has order at least $`n` ({name}`MvPowerSeries.coeff_subst_sub_subst_of_degree_le`). It
+is M. Kauers and P. Paule, _The Concrete Tetrahedron_, Springer, 2011, Theorem 2.9, p. 33, there
+over a field; the statement over a commutative ring follows B. Braams,
+[lean-COMB](https://github.com/bjbraams/lean-COMB), file COMB/FormalSeries/ImplicitFunction.lean
+({url}`https://github.com/bjbraams/lean-COMB`).
 -/
 
 public section
@@ -186,8 +191,8 @@ theorem two_le_order_sub_rename_killCompl_add_X_of_killCompl_eq_X
     rw [map_sub, map_add, h, hX, hcross]
     simp only [zero_add, sub_self]
 
-/-- A tuple of series with `F(0, Y) = Y` admits a unique zero-constant tuple `a` solving
-`F(X, a(X)) = 0` for finite parameter and unknown blocks. Taking the same index type for both
+/-- A tuple of series with $`F(0, Y) = Y` admits a unique zero-constant tuple $`a` solving
+$`F(X, a(X)) = 0` for finite parameter and unknown blocks. Taking the same index type for both
 blocks gives the inverse series of a formal group law (Stix §10.2.2). -/
 theorem existsUnique_subst_sumElim_X_eq_zero_of_killCompl_eq_X [Finite σ] [Finite τ]
     (f : τ → MvPowerSeries (σ ⊕ τ) R)
@@ -242,10 +247,10 @@ theorem existsUnique_subst_sumElim_X_eq_zero_of_killCompl_eq_X [Finite σ] [Fini
         exact (congrArg (fun z ↦ z - l i) hi).trans (zero_sub _)
     exact Subtype.ext (funext fun i ↦ congrArg (fun d ↦ d.val (Sum.inr i)) hc')
 
-/-- **The formal implicit function theorem.** Let `a(x, y)` be a power series in two variables
-over a commutative ring with `a(0, 0) = 0` and with `∂a/∂y (0, 0)`, the coefficient of `y`, a
-unit. For every series `x` with zero constant coefficient there is exactly one series `f` with
-zero constant coefficient and `a(x, f) = 0`. -/
+/-- *The formal implicit function theorem.* Let $`a(x, y)` be a power series in two variables over a
+commutative ring with $`a(0, 0) = 0` and with $`\partial a/\partial y (0, 0)`, the coefficient of
+$`y`, a unit. For every series {lean}`x` with zero constant coefficient there is exactly one series
+$`f` with zero constant coefficient and $`a(x, f) = 0`. -/
 theorem existsUnique_subst_eq_zero {a : MvPowerSeries (Fin 2) R} (ha : constantCoeff a = 0)
     (ha₁ : IsUnit (coeff (Finsupp.single 1 1) a)) {x : MvPowerSeries τ R}
     (hx : constantCoeff x = 0) :
@@ -299,9 +304,10 @@ open scoped PowerSeries
 
 variable {R : Type*} [CommRing R]
 
-/-- **The formal implicit function theorem** in one variable: if `a(x, y)` is a power series in
-two variables over a commutative ring with `a(0, 0) = 0` and with `∂a/∂y (0, 0)`, the coefficient
-of `y`, a unit, then there is exactly one power series `f` with `f(0) = 0` and `a(X, f) = 0`. -/
+/-- *The formal implicit function theorem* in one variable: if $`a(x, y)` is a power series in two
+variables over a commutative ring with $`a(0, 0) = 0` and with $`\partial a/\partial y (0, 0)`, the
+coefficient of $`y`, a unit, then there is exactly one power series $`f` with $`f(0) = 0` and
+$`a(X, f) = 0`. -/
 theorem existsUnique_subst_eq_zero {a : MvPowerSeries (Fin 2) R}
     (ha : MvPowerSeries.constantCoeff a = 0)
     (ha₁ : IsUnit (MvPowerSeries.coeff (Finsupp.single 1 1) a)) :

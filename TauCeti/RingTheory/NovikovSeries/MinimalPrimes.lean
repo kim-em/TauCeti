@@ -27,58 +27,69 @@ import TauCeti.RingTheory.Ideal.MinimalPrime.Localization
 import TauCeti.RingTheory.Localization.FiniteFree
 import TauCeti.RingTheory.Norm.Projective
 import TauCeti.RingTheory.NovikovSeries.LeadingTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal primes of Novikov rings and norms on field components
 
-Let `H` be a finitely generated abelian group with torsion subgroup `T`, `N : H →+ ℝ` a period
-homomorphism and `R` a Noetherian ring, for instance `R = ℤ`. Two minimal primes of
-`Nov(R, H, N)` that meet the group ring `R[T]` in the same ideal are equal
-(`TauCeti.NovikovSeries.eq_of_mem_minimalPrimes_of_comap_eq`): the irreducible components of
-`Spec Nov(R, H, N)` are separated by the finite group ring `R[T]` alone.
+Let $`H` be a finitely generated abelian group with torsion subgroup $`T`,
+$`N \colon H \to \mathbb{R}` (an additive homomorphism) a period homomorphism and $`R` a Noetherian
+ring, for instance $`R = \mathbb{Z}`. Two minimal primes of $`\operatorname{Nov}(R, H, N)` that meet
+the group ring $`R[T]` in the same ideal are equal
+({forward}`TauCeti.NovikovSeries.eq_of_mem_minimalPrimes_of_comap_eq`): the irreducible components
+of $`\operatorname{Spec} \operatorname{Nov}(R, H, N)` are separated by the finite group ring $`R[T]`
+alone.
 
-To see this, split `H ≃ F × T` with `F` free. The period map vanishes on the finite group `T`,
-and a Novikov series on `H` is a Novikov series on `F` with coefficients in `R[T]`
-(`TauCeti.NovikovSeries.splitRingEquiv`). Reducing these coefficients modulo a minimal prime `𝔭`
-of `R[T]` gives a ring homomorphism `Nov(R, H, N) → Nov(R[T] ⧸ 𝔭, F, N|F)` into a domain, whose
-kernel `P_𝔭` is a prime meeting `R[T]` in `𝔭`. A series in every `P_𝔭` has its coefficients in the
-nilradical of `R[T]`, which is nilpotent since `R[T]` is Noetherian, so the series is nilpotent.
-As `R[T]` has finitely many minimal primes, every minimal prime of `Nov(R, H, N)` is then one of
-the `P_𝔭`, and is determined by its intersection with `R[T]`.
+To see this, split $`H \simeq F \times T` with $`F` free. The period map vanishes on the finite
+group $`T`, and a Novikov series on $`H` is a Novikov series on $`F` with coefficients in $`R[T]`
+({name}`TauCeti.NovikovSeries.splitRingEquiv`). Reducing these coefficients modulo a minimal prime
+$`\mathfrak{p}` of $`R[T]` gives a ring homomorphism
+$`\operatorname{Nov}(R, H, N) \to \operatorname{Nov}(R[T] / \mathfrak{p}, F, N|_F)` into a domain,
+whose kernel $`P_{\mathfrak{p}}` is a prime meeting $`R[T]` in $`\mathfrak{p}`. A series in every
+$`P_{\mathfrak{p}}` has its coefficients in the nilradical of $`R[T]`, which is nilpotent since
+$`R[T]` is Noetherian, so the series is nilpotent. As $`R[T]` has finitely many minimal primes,
+every minimal prime of $`\operatorname{Nov}(R, H, N)` is then one of the $`P_{\mathfrak{p}}`, and is
+determined by its intersection with $`R[T]`.
 
-Now let `K ≤ H` be a subgroup of finite index containing `T`, so that `R[T] ⊆ Nov(R, K, N|K)`, and
-let `R` be a domain. The total ring of fractions `Q(Nov(R, H, N))` is finite free over
-`Q(Nov(R, K, N|K))`, both are Artinian, and their primes contract to minimal primes of the Novikov
-rings. Two primes of `Q(Nov(R, H, N))` over the same prime of `Q(Nov(R, K, N|K))` meet `R[T]` in
-the same ideal, so they are equal. Hence contraction is a bijection between the primes of the two
-total rings of fractions (`TauCeti.NovikovSeries.comap_algebraMap_bijective_of_torsion_le`). When
-the Novikov rings are reduced, as for `R = ℤ`, these primes index the field components of the total
-rings of fractions. Reading the norm modulo a prime (`Algebra.projectiveNorm_mem_iff`), the
-norm of the finite cover of an element lies in a prime of the base exactly when the element lies in
-the prime above it (`TauCeti.NovikovSeries.fractionNorm_mem_iff_mem_of_torsion_le`): an element
-whose component in a field factor is nonzero has a norm whose component in the corresponding field
-factor of the base is nonzero. This is what lets identities obtained from the norms of finite
-cyclic covers be read one field component at a time.
+Now let $`K \le H` be a subgroup of finite index containing $`T`, so that
+$`R[T] \subseteq \operatorname{Nov}(R, K, N|_K)`, and let $`R` be a domain. The total ring of
+fractions $`Q(\operatorname{Nov}(R, H, N))` is finite free over
+$`Q(\operatorname{Nov}(R, K, N|_K))`, both are Artinian, and their primes contract to minimal primes
+of the Novikov rings. Two primes of $`Q(\operatorname{Nov}(R, H, N))` over the same prime of
+$`Q(\operatorname{Nov}(R, K, N|_K))` meet $`R[T]` in the same ideal, so they are equal. Hence
+contraction is a bijection between the primes of the two total rings of fractions
+({forward}`TauCeti.NovikovSeries.comap_algebraMap_bijective_of_torsion_le`). When the Novikov rings
+are reduced, as for $`R = \mathbb{Z}`, these primes index the field components of the total rings of
+fractions. Reading the norm modulo a prime ({name}`Algebra.projectiveNorm_mem_iff`), the norm of the
+finite cover of an element lies in a prime of the base exactly when the element lies in the prime
+above it ({forward}`TauCeti.NovikovSeries.fractionNorm_mem_iff_mem_of_torsion_le`): an element whose
+component in a field factor is nonzero has a norm whose component in the corresponding field factor
+of the base is nonzero. This is what lets identities obtained from the norms of finite cyclic covers
+be read one field component at a time.
 
-The hypothesis that `K` contains the torsion of `H` cannot be dropped. For `H = ℤ/2`, `N = 0` and
-`K = 0`, the total ring of fractions of `ℚ[ℤ/2]` is `ℚ × ℚ`, the base is the field `ℚ`, and the
-norm of the idempotent `(1 + g) / 2` is `0`, although its component in the first field is `1`.
+The hypothesis that $`K` contains the torsion of $`H` cannot be dropped. For $`H = \mathbb{Z}/2`,
+$`N = 0` and $`K = 0`, the total ring of fractions of $`\mathbb{Q}[\mathbb{Z}/2]` is
+$`\mathbb{Q} \times \mathbb{Q}`, the base is the field $`\mathbb{Q}`, and the norm of the idempotent
+$`(1 + g) / 2` is $`0`, although its component in the first field is $`1`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.eq_of_mem_minimalPrimes_of_comap_eq`: minimal primes of `Nov(R, H, N)`
-  are determined by their intersections with the group ring of the torsion subgroup.
-* `TauCeti.NovikovSeries.primeSpectrum_ext_of_comap_torsion_eq`: so are the primes of a
-  zero-dimensional total ring of fractions of `Nov(R, H, N)`.
-* `TauCeti.NovikovSeries.comap_algebraMap_bijective_of_torsion_le`: for `K` of finite index
-  containing the torsion, contraction is a bijection between the primes of the two total rings
+* {forward}`TauCeti.NovikovSeries.eq_of_mem_minimalPrimes_of_comap_eq`: minimal primes of
+  $`\operatorname{Nov}(R, H, N)` are determined by their intersections with the group ring of the
+  torsion subgroup.
+* {forward}`TauCeti.NovikovSeries.primeSpectrum_ext_of_comap_torsion_eq`: so are the primes of a
+  zero-dimensional total ring of fractions of $`\operatorname{Nov}(R, H, N)`.
+* {forward}`TauCeti.NovikovSeries.comap_algebraMap_bijective_of_torsion_le`: for $`K` of finite
+  index containing the torsion, contraction is a bijection between the primes of the two total rings
   of fractions.
-* `TauCeti.NovikovSeries.fractionNorm_mem_iff_mem_of_torsion_le`: the norm of `x` lies in a prime
-  of the base total ring of fractions exactly when `x` lies in the prime above it.
+* {forward}`TauCeti.NovikovSeries.fractionNorm_mem_iff_mem_of_torsion_le`: the norm of $`x` lies in
+  a prime of the base total ring of fractions exactly when $`x` lies in the prime above it.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   §1.6 and Lemma 3.5(c).
 -/
 
@@ -106,14 +117,14 @@ private def splitInclusion : AddMonoidAlgebra R T →+* NovikovSeries R H N :=
 
 variable {D : Type*} [CommRing D]
 
-/-- The reduction `Nov(R, H, N) → Nov(D, F, N|F)` of the torsion coefficients along a ring
-homomorphism `ψ : R[T] →+* D`. -/
+/-- The reduction $`\operatorname{Nov}(R, H, N) \to \operatorname{Nov}(D, F, N|_F)` of the torsion
+coefficients along a ring homomorphism {lean}`ψ` from $`R[T]` to {lean}`D`. -/
 private def splitReduction (ψ : AddMonoidAlgebra R T →+* D) :
     NovikovSeries R H N →+* NovikovSeries D F (splitPeriod N e) :=
   (mapRingHom ψ (AddMonoidHom.id F) exists_period_rescale_id).comp
     (splitRingEquiv e (N.apply_symm_zero_eq_zero e)).toRingHom
 
-/-- The kernel of the reduction of the torsion coefficients along `ψ`. -/
+/-- The kernel of the reduction of the torsion coefficients along {lean}`ψ`. -/
 private def splitKer (ψ : AddMonoidAlgebra R T →+* D) : Ideal (NovikovSeries R H N) :=
   RingHom.ker (splitReduction e ψ)
 
@@ -121,8 +132,8 @@ private theorem mem_splitKer_iff {ψ : AddMonoidAlgebra R T →+* D} {a : Noviko
     a ∈ splitKer e ψ ↔ ∀ f, ψ ((splitRingEquiv e (N.apply_symm_zero_eq_zero e) a).coeff f) = 0 := by
   simp [splitKer, splitReduction, NovikovSeries.ext_iff]
 
-/-- On the group ring of the finite factor, the reduction along `ψ` is `ψ`, followed by the
-inclusion of constants. -/
+/-- On the group ring of the finite factor, the reduction along {lean}`ψ` is {lean}`ψ`, followed by
+the inclusion of constants. -/
 private theorem splitReduction_comp_splitInclusion (ψ : AddMonoidAlgebra R T →+* D) :
     (splitReduction (N := N) e ψ).comp (splitInclusion e) =
       (algebraMap D (NovikovSeries D F (splitPeriod N e))).comp ψ := by
@@ -130,7 +141,7 @@ private theorem splitReduction_comp_splitInclusion (ψ : AddMonoidAlgebra R T �
   simp [splitReduction, splitInclusion, splitRingEquiv_single, ofAddMonoidAlgebra_single,
     map_single]
 
-/-- The kernel of the reduction along `ψ` meets `R[T]` in the kernel of `ψ`. -/
+/-- The kernel of the reduction along {lean}`ψ` meets $`R[T]` in the kernel of {lean}`ψ`. -/
 private theorem comap_splitKer (ψ : AddMonoidAlgebra R T →+* D) :
     (splitKer (N := N) e ψ).comap (splitInclusion e) = RingHom.ker ψ := by
   ext x
@@ -145,8 +156,8 @@ private theorem isPrime_splitKer [IsDomain D] [UniqueSums F] (ψ : AddMonoidAlge
 
 variable [IsNoetherianRing (AddMonoidAlgebra R T)]
 
-/-- A series killed by the reductions modulo all minimal primes of `R[T]` is nilpotent: the
-coefficients of its split series lie in the nilradical of `R[T]`, which is nilpotent. -/
+/-- A series killed by the reductions modulo all minimal primes of $`R[T]` is nilpotent: the
+coefficients of its split series lie in the nilradical of $`R[T]`, which is nilpotent. -/
 private theorem isNilpotent_of_forall_mem_splitKer (a : NovikovSeries R H N)
     (ha : ∀ 𝔭 ∈ minimalPrimes (AddMonoidAlgebra R T), a ∈ splitKer e (Ideal.Quotient.mk 𝔭)) :
     IsNilpotent a := by
@@ -165,8 +176,8 @@ private theorem isNilpotent_of_forall_mem_splitKer (a : NovikovSeries R H N)
 
 variable [UniqueSums F]
 
-/-- A minimal prime of `Nov(R, H, N)` is the kernel of the reduction modulo its intersection
-with `R[T]`. -/
+/-- A minimal prime of $`\operatorname{Nov}(R, H, N)` is the kernel of the reduction modulo its
+intersection with $`R[T]`. -/
 private theorem eq_splitKer_comap {P : Ideal (NovikovSeries R H N)} (hP : P ∈ minimalPrimes _) :
     P = splitKer e (Ideal.Quotient.mk (P.comap (splitInclusion e))) := by
   classical
@@ -187,9 +198,9 @@ section MinimalPrimes
 variable {R H : Type*} [CommRing R] [IsNoetherianRing R] [AddCommGroup H] [AddGroup.FG H]
   {N : H →+ ℝ}
 
-/-- **Minimal primes of a Novikov ring are detected by the torsion.** Two minimal primes of
-`Nov(R, H, N)` that meet the group ring of the torsion subgroup of `H` in the same ideal are
-equal. -/
+/-- *Minimal primes of a Novikov ring are detected by the torsion.* Two minimal primes of
+$`\operatorname{Nov}(R, H, N)` that meet the group ring of the torsion subgroup of {lean}`H` in the
+same ideal are equal. -/
 theorem eq_of_mem_minimalPrimes_of_comap_eq {P Q : Ideal (NovikovSeries R H N)}
     (hP : P ∈ minimalPrimes _) (hQ : Q ∈ minimalPrimes _)
     (h : P.comap (ofAddMonoidAlgebra.comp
@@ -217,9 +228,10 @@ theorem eq_of_mem_minimalPrimes_of_comap_eq {P Q : Ideal (NovikovSeries R H N)}
     rw [hcomp, ← Ideal.comap_comap, h, Ideal.comap_comap]
   rw [eq_splitKer_comap e hP, eq_splitKer_comap e hQ, h']
 
-/-- **Primes of the total ring of fractions are detected by the torsion.** Two primes of a
-zero-dimensional total ring of fractions of `Nov(R, H, N)` whose preimages in the group ring of the
-torsion subgroup of `H` agree are equal: both contract to minimal primes of `Nov(R, H, N)`. -/
+/-- *Primes of the total ring of fractions are detected by the torsion.* Two primes of a
+zero-dimensional total ring of fractions of $`\operatorname{Nov}(R, H, N)` whose preimages in the
+group ring of the torsion subgroup of {lean}`H` agree are equal: both contract to minimal primes of
+$`\operatorname{Nov}(R, H, N)`. -/
 theorem primeSpectrum_ext_of_comap_torsion_eq {Q : Type*} [CommRing Q]
     [Algebra (NovikovSeries R H N) Q] [IsFractionRing (NovikovSeries R H N) Q]
     [Ring.KrullDimLE 0 Q] {m₁ m₂ : PrimeSpectrum Q}
@@ -252,8 +264,8 @@ variable (R : Type*) {H : Type*} [CommRing R] [IsDomain R] [IsNoetherianRing R] 
 omit [K.FiniteIndex] [IsFractionRing (NovikovSeries R K (N.comp K.subtype)) QA] in
 include R N in
 /-- Two primes of the total ring of fractions of the cover over the same prime of the base are
-equal: they contract to minimal primes of `Nov(R, H, N)` meeting the group ring of the torsion in
-the same ideal. -/
+equal: they contract to minimal primes of $`\operatorname{Nov}(R, H, N)` meeting the group ring of
+the torsion in the same ideal. -/
 private theorem comap_algebraMap_injective_of_torsion_le (hK : AddCommGroup.torsion H ≤ K) :
     Function.Injective (PrimeSpectrum.comap (algebraMap QA QB)) := by
   have := isArtinianRing_of_isFractionRing R N QB
@@ -287,11 +299,12 @@ private theorem free_and_finite : Module.Free QA QB ∧ Module.Finite QA QB :=
       (S := NovikovSeries R H N) (QR := QA) (T := QB)⟩
 
 include R N in
-/-- **Primes of a finite cover containing the torsion.** If a subgroup `K` of finite index contains
-the torsion of `H`, then contraction from the total ring of fractions of `Nov(R, H, N)` to that of
-`Nov(R, K, N|K)` is a bijection on prime ideals: over each prime of the base lies exactly one
-prime of the cover. When the Novikov rings are reduced, as for `R = ℤ`, these primes index the
-field components of the two total rings of fractions. -/
+/-- *Primes of a finite cover containing the torsion.* If a subgroup {lean}`K` of finite index
+contains the torsion of {lean}`H`, then contraction from the total ring of fractions of
+$`\operatorname{Nov}(R, H, N)` to that of $`\operatorname{Nov}(R, K, N|_K)` is a bijection on prime
+ideals: over each prime of the base lies exactly one prime of the cover. When the Novikov rings are
+reduced, as for $`R = \mathbb{Z}`, these primes index the field components of the two total rings of
+fractions. -/
 theorem comap_algebraMap_bijective_of_torsion_le (hK : AddCommGroup.torsion H ≤ K) :
     Function.Bijective (PrimeSpectrum.comap (algebraMap QA QB)) := by
   refine ⟨comap_algebraMap_injective_of_torsion_le R N QA QB hK, fun n => ?_⟩
@@ -305,12 +318,13 @@ theorem comap_algebraMap_bijective_of_torsion_le (hK : AddCommGroup.torsion H �
       exact bot_le)
   exact ⟨⟨m, hm⟩, PrimeSpectrum.ext hmn⟩
 
-/-- **The norm of a finite cover on field components.** If a subgroup `K` of finite index contains
-the torsion of `H`, then for a prime `m` of the total ring of fractions of `Nov(R, H, N)` over a
-prime `n` of that of `Nov(R, K, N|K)`, the norm of `x` lies in `n` exactly when `x` lies in `m`.
-So the image of the norm in the residue field `QA ⧸ n` vanishes exactly when the image of `x` in
-`QB ⧸ m` does; for reduced Novikov rings, as for `R = ℤ`, these residue fields are the field
-components of the total rings of fractions. -/
+/-- *The norm of a finite cover on field components.* If a subgroup {lean}`K` of finite index
+contains the torsion of {lean}`H`, then for a prime {lean}`m` of the total ring of fractions of
+$`\operatorname{Nov}(R, H, N)` over a prime {lean}`n` of that of $`\operatorname{Nov}(R, K, N|_K)`,
+the norm of {lean}`x` lies in {lean}`n` exactly when {lean}`x` lies in {lean}`m`. So the image of
+the norm in the residue field {lean}`QA ⧸ n` vanishes exactly when the image of {lean}`x` in
+{lean}`QB ⧸ m` does; for reduced Novikov rings, as for $`R = \mathbb{Z}`, these residue fields are
+the field components of the total rings of fractions. -/
 theorem fractionNorm_mem_iff_mem_of_torsion_le (hK : AddCommGroup.torsion H ≤ K) {n : Ideal QA}
     {m : Ideal QB} [m.IsPrime] [m.LiesOver n] (x : QB) :
     Algebra.fractionNorm (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) QA QB x ∈

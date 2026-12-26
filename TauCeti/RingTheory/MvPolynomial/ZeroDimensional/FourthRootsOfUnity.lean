@@ -21,55 +21,59 @@ import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Basic
 import TauCeti.RingTheory.MvPolynomial.Groebner.Basic
 import TauCeti.RingTheory.PowerBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zero-dimensional ideal `(x² − y, y² − 1)`
+# The zero-dimensional ideal $`(x^2 - y, y^2 - 1)`
 
-Over a field `k`, the ideal `I = (x² − y, y² − 1)` of `k[x, y]` (with `x = X 0`, `y = X 1`) is a
-standard small example of a zero-dimensional ideal: its points are the `(ζ, ζ²)` with `ζ⁴ = 1`,
-that is `(±1, 1)` and `(±i, −1)` over `ℂ`. This file computes the invariants of
-`A = k[x, y] ⧸ I` that the general theory of zero-dimensional ideals describes, and checks them
-against that theory: the number of points against the dimension of `A`, the eigenvalues of a
-multiplication map against the values at the points, and the multiplicities of the points against
-radicality.
+Over a field $`k`, the ideal $`I = (x^2 - y, y^2 - 1)` of $`k[x, y]` (with $`x = X_0`, $`y = X_1`)
+is a standard small example of a zero-dimensional ideal: its points are the $`(\zeta, \zeta^2)` with
+$`\zeta^4 = 1`, that is $`(\pm1, 1)` and $`(\pm i, -1)` over $`\mathbb{C}`. This file computes the
+invariants of $`A = k[x, y] / I` that the general theory of zero-dimensional ideals describes, and
+checks them against that theory: the number of points against the dimension of $`A`, the eigenvalues
+of a multiplication map against the values at the points, and the multiplicities of the points
+against radicality.
 
-Since `y ≡ x²` modulo `I`, the class of `x` generates `A`, and `A` is `k[T] ⧸ (T⁴ − 1)`
-(`TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot`); so `A` has dimension `4`, with basis
-`1, x, x², x³`, that is `1, x, y, xy`.
+Since $`y \equiv x^2` modulo $`I`, the class of $`x` generates $`A`, and $`A` is $`k[T] / (T^4 - 1)`
+({forward}`TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot`); so $`A` has dimension $`4`, with
+basis $`1, x, x^2, x^3`, that is $`1, x, y, xy`.
 
 ## Main results
 
-* `TauCeti.finrank_quotient_span_X_sq_sub_X_X_sq_sub_one`: `A` has dimension `4`.
-* `TauCeti.isGroebnerBasis_span_X_sq_sub_X_X_sq_sub_one` and
-  `TauCeti.standardMonomials_span_X_sq_sub_X_X_sq_sub_one`: for every monomial order with
-  `y < x²`, such as the lexicographic order with `x > y` and the graded reverse lexicographic
-  order, the generators are a Gröbner basis of `I`, with leading monomials `x²` and `y²`, and the
-  standard monomials are `1, y, x, xy`.
-* `TauCeti.mem_zeroLocus_span_X_sq_sub_X_X_sq_sub_one_iff`,
-  `TauCeti.zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex` and
-  `TauCeti.card_zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex`: the points of `I`; over `ℂ` they
-  are the four points `(±1, 1)`, `(±i, −1)`, as many as `dim A`.
-* `TauCeti.isRadical_span_X_sq_sub_X_X_sq_sub_one_iff`: `I` is radical exactly when `2 ≠ 0` in
-  `k`.
-* `TauCeti.minpoly_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one` and
-  `TauCeti.minpoly_mk_X_one_span_X_sq_sub_X_X_sq_sub_one`: the minimal polynomials of `x` and `y`
-  are `T⁴ − 1` and `T² − 1`.
-* `TauCeti.charpoly_lmul_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one` and
-  `TauCeti.charpoly_lmul_mk_X_one_span_X_sq_sub_X_X_sq_sub_one`: the characteristic polynomials
-  of multiplication by `x` and by `y` are `T⁴ − 1 = (T − 1)(T + 1)(T² + 1)` and
-  `(T² − 1)² = (T − 1)²(T + 1)²`.
-* `TauCeti.pointMultiplicity_span_X_sq_sub_X_X_sq_sub_one_eq_one`: over an algebraically closed
-  field in which `2 ≠ 0`, every point has multiplicity `1`, so that the characteristic polynomials
-  above are the products of Stickelberger's formula, `MvPolynomial.charpoly_lmul_eq_finprod`.
-* `TauCeti.hasEigenvalue_lmul_mk_X_zero_mul_X_one_span_X_sq_sub_X_X_sq_sub_one_iff`: over an
-  algebraically closed field, the eigenvalues of multiplication by `xy` are the fourth roots of
-  unity, the values of `xy` at the points; over `ℂ` they are `1, −1, ±i`.
+* {forward}`TauCeti.finrank_quotient_span_X_sq_sub_X_X_sq_sub_one`: $`A` has dimension $`4`.
+* {forward}`TauCeti.isGroebnerBasis_span_X_sq_sub_X_X_sq_sub_one` and
+  {forward}`TauCeti.standardMonomials_span_X_sq_sub_X_X_sq_sub_one`: for every monomial order with
+  $`y < x^2`, such as the lexicographic order with $`x > y` and the graded reverse lexicographic
+  order, the generators are a Gröbner basis of $`I`, with leading monomials $`x^2` and $`y^2`, and
+  the standard monomials are $`1, y, x, xy`.
+* {forward}`TauCeti.mem_zeroLocus_span_X_sq_sub_X_X_sq_sub_one_iff`,
+  {forward}`TauCeti.zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex` and
+  {forward}`TauCeti.card_zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex`: the points of $`I`; over
+  $`\mathbb{C}` they are the four points $`(\pm1, 1)`, $`(\pm i, -1)`, as many as $`\dim A`.
+* {forward}`TauCeti.isRadical_span_X_sq_sub_X_X_sq_sub_one_iff`: $`I` is radical exactly when
+  $`2 \ne 0` in $`k`.
+* {forward}`TauCeti.minpoly_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one` and
+  {forward}`TauCeti.minpoly_mk_X_one_span_X_sq_sub_X_X_sq_sub_one`: the minimal polynomials of $`x`
+  and $`y` are $`T^4 - 1` and $`T^2 - 1`.
+* {forward}`TauCeti.charpoly_lmul_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one` and
+  {forward}`TauCeti.charpoly_lmul_mk_X_one_span_X_sq_sub_X_X_sq_sub_one`: the characteristic
+  polynomials of multiplication by $`x` and by $`y` are $`T^4 - 1 = (T - 1)(T + 1)(T^2 + 1)` and
+  $`(T^2 - 1)^2 = (T - 1)^2(T + 1)^2`.
+* {forward}`TauCeti.pointMultiplicity_span_X_sq_sub_X_X_sq_sub_one_eq_one`: over an algebraically
+  closed field in which $`2 \ne 0`, every point has multiplicity $`1`, so that the characteristic
+  polynomials above are the products of Stickelberger's formula,
+  {name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Stickelberger")}`MvPolynomial.charpoly_lmul_eq_finprod`.
+* {forward}`TauCeti.hasEigenvalue_lmul_mk_X_zero_mul_X_one_span_X_sq_sub_X_X_sq_sub_one_iff`: over
+  an algebraically closed field, the eigenvalues of multiplication by $`xy` are the fourth roots of
+  unity, the values of $`xy` at the points; over $`\mathbb{C}` they are $`1, -1, \pm i`.
 
 ## References
 
-* B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
+* B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS Regional Conference Series in
   Mathematics 97, AMS, 2002, §2.1–2.2 (standard monomials, multiplication maps).
-* D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573, Theorems 1.1 and 1.2.
+* D. A. Cox, _Stickelberger and the Eigenvalue Theorem_, arXiv:2007.12573, Theorems 1.1 and 1.2.
 -/
 
 public section
@@ -85,7 +89,7 @@ section Quotient
 
 variable [CommRing k]
 
-/-- Evaluation at `(T, T²)` in `k[T] ⧸ (T⁴ − 1)` kills `x² − y` and `y² − 1`. -/
+/-- Evaluation at $`(T, T^2)` in $`k[T] / (T^4 - 1)` kills $`x^2 - y` and $`y^2 - 1`. -/
 private theorem span_le_ker_aeval_root :
     (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)) ≤ RingHom.ker
       (aeval (R := k) ![AdjoinRoot.root (Polynomial.X ^ 4 - 1 : Polynomial k),
@@ -94,14 +98,14 @@ private theorem span_le_ker_aeval_root :
   rw [Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
   simp [← pow_mul]
 
-/-- In `k[x, y] ⧸ (x² − y, y² − 1)` the class of `y` is the square of the class of `x`. -/
+/-- In $`k[x, y] / (x^2 - y, y^2 - 1)` the class of $`y` is the square of the class of $`x`. -/
 private theorem mk_X_one_eq_mk_X_zero_sq :
     Ideal.Quotient.mk (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))
       (X 1) = Ideal.Quotient.mk _ (X 0) ^ 2 := by
   rw [← map_pow, eq_comm, Ideal.Quotient.eq]
   exact Ideal.subset_span (by simp)
 
-/-- In `k[x, y] ⧸ (x² − y, y² − 1)` the class of `x` is a fourth root of unity. -/
+/-- In $`k[x, y] / (x^2 - y, y^2 - 1)` the class of $`x` is a fourth root of unity. -/
 private theorem mk_X_zero_pow_four :
     Ideal.Quotient.mk (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))
       (X 0) ^ 4 = 1 := by
@@ -111,7 +115,8 @@ private theorem mk_X_zero_pow_four :
   exact add_mem (Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)))
     (Ideal.subset_span (by simp))
 
-/-- The map `k[x, y] ⧸ (x² − y, y² − 1) → k[T] ⧸ (T⁴ − 1)` sending `x` to `T` and `y` to `T²`. -/
+/-- The map $`k[x, y] / (x^2 - y, y^2 - 1) \to k[T] / (T^4 - 1)` sending $`x` to $`T` and $`y` to
+$`T^2`. -/
 private noncomputable def toAdjoinRoot :
     (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))) →ₐ[k]
@@ -124,8 +129,8 @@ private theorem toAdjoinRoot_mk (p : MvPolynomial (Fin 2) k) :
         AdjoinRoot.root (Polynomial.X ^ 4 - 1 : Polynomial k) ^ 2] p := by
   rw [toAdjoinRoot, ← Ideal.Quotient.mkₐ_eq_mk k, ← AlgHom.comp_apply, Ideal.Quotient.liftₐ_comp]
 
-/-- The quotient `k[x, y] ⧸ (x² − y, y² − 1)` is `k[T] ⧸ (T⁴ − 1)`, with the class of `x`
-corresponding to the root `T` and that of `y` to `T²`. -/
+/-- The quotient $`k[x, y] / (x^2 - y, y^2 - 1)` is $`k[T] / (T^4 - 1)`, with the class of $`x`
+corresponding to the root $`T` and that of $`y` to $`T^2`. -/
 noncomputable def quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot :
     (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))) ≃ₐ[k]
@@ -137,22 +142,24 @@ noncomputable def quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot :
     (Ideal.Quotient.algHom_ext _ <| MvPolynomial.algHom_ext fun i ↦ by
       fin_cases i <;> simp [toAdjoinRoot_mk, mk_X_one_eq_mk_X_zero_sq])
 
-/-- `TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot` sends the class of `x` to the root `T`. -/
+/-- {name}`TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot` sends the class of $`x` to the root
+$`T`. -/
 @[simp]
 theorem quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot_mk_X_zero :
     quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot (Ideal.Quotient.mk _ (X 0)) =
       AdjoinRoot.root (Polynomial.X ^ 4 - 1 : Polynomial k) := by
   simp [quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot, toAdjoinRoot_mk]
 
-/-- `TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot` sends the class of `y` to `T²`. -/
+/-- {name}`TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot` sends the class of $`y` to $`T^2`.
+-/
 @[simp]
 theorem quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot_mk_X_one :
     quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot (Ideal.Quotient.mk _ (X 1)) =
       AdjoinRoot.root (Polynomial.X ^ 4 - 1 : Polynomial k) ^ 2 := by
   simp [quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot, toAdjoinRoot_mk]
 
-/-- The inverse of `TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot` sends the root `T` to the
-class of `x`. -/
+/-- The inverse of {name}`TauCeti.quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot` sends the root $`T`
+to the class of $`x`. -/
 @[simp]
 theorem quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot_symm_root :
     (quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot (k := k)).symm (AdjoinRoot.root _) =
@@ -162,7 +169,7 @@ theorem quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot_symm_root :
 private theorem monic_X_pow_four_sub_one : (Polynomial.X ^ 4 - 1 : Polynomial k).Monic :=
   Polynomial.monic_X_pow_sub_one four_ne_zero
 
-/-- The quotient `k[x, y] ⧸ (x² − y, y² − 1)` is finite as a module over `k`. -/
+/-- The quotient $`k[x, y] / (x^2 - y, y^2 - 1)` is finite as a module over {lean}`k`. -/
 instance moduleFinite_quotient_span_X_sq_sub_X_X_sq_sub_one :
     Module.Finite k (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))) :=
@@ -177,7 +184,7 @@ private theorem natDegree_X_pow_four_sub_one :
     (Polynomial.X ^ 4 - 1 : Polynomial k).natDegree = 4 := by
   simpa using Polynomial.natDegree_X_pow_sub_C (n := 4) (a := (1 : k))
 
-/-- The quotient `k[x, y] ⧸ (x² − y, y² − 1)` has dimension `4`. -/
+/-- The quotient $`k[x, y] / (x^2 - y, y^2 - 1)` has dimension $`4`. -/
 theorem finrank_quotient_span_X_sq_sub_X_X_sq_sub_one :
     Module.finrank k (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))) = 4 := by
@@ -187,7 +194,7 @@ theorem finrank_quotient_span_X_sq_sub_X_X_sq_sub_one :
 
 section Polynomials
 
-/-- The minimal polynomial of the class of `x` in `k[x, y] ⧸ (x² − y, y² − 1)` is `T⁴ − 1`. -/
+/-- The minimal polynomial of the class of $`x` in $`k[x, y] / (x^2 - y, y^2 - 1)` is $`T^4 - 1`. -/
 theorem minpoly_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one :
     minpoly k (Ideal.Quotient.mk
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)) (X 0)) =
@@ -197,7 +204,7 @@ theorem minpoly_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one :
     AdjoinRoot.minpoly_root monic_X_pow_four_sub_one.ne_zero, monic_X_pow_four_sub_one.leadingCoeff]
   simp
 
-/-- The minimal polynomial of the class of `y` in `k[x, y] ⧸ (x² − y, y² − 1)` is `T² − 1`. -/
+/-- The minimal polynomial of the class of $`y` in $`k[x, y] / (x^2 - y, y^2 - 1)` is $`T^2 - 1`. -/
 theorem minpoly_mk_X_one_span_X_sq_sub_X_X_sq_sub_one :
     minpoly k (Ideal.Quotient.mk
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)) (X 1)) =
@@ -220,7 +227,7 @@ theorem minpoly_mk_X_one_span_X_sq_sub_X_X_sq_sub_one :
     hdegree]
   exact_mod_cast (by omega : 2 ≤ q.natDegree)
 
-/-- The basis `1, x, x², x³` of `k[x, y] ⧸ (x² − y, y² − 1)`, that is `1, x, y, xy`. -/
+/-- The basis $`1, x, x^2, x^3` of $`k[x, y] / (x^2 - y, y^2 - 1)`, that is $`1, x, y, xy`. -/
 private noncomputable def basisPow :
     Module.Basis (Fin 4) k (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))) :=
@@ -235,7 +242,7 @@ private theorem basisPow_apply (i : Fin 4) :
     quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot_symm_root]
   rw [finCongr_symm_apply_coe]
 
-/-- In the basis `1, x, x², x³`, multiplication by `x ^ s` is the cyclic shift by `s`. -/
+/-- In the basis $`1, x, x^2, x^3`, multiplication by $`x^s` is the cyclic shift by {lean}`s`. -/
 private theorem toMatrix_lmul_pow (s : Fin 4) :
     LinearMap.toMatrix basisPow basisPow (Algebra.lmul k (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)))
@@ -250,8 +257,8 @@ private theorem toMatrix_lmul_pow (s : Fin 4) :
     Finsupp.single_apply, Matrix.of_apply]
   simp only [eq_comm]
 
-/-- The characteristic polynomial of multiplication by the class of `x` on
-`k[x, y] ⧸ (x² − y, y² − 1)` is `T⁴ − 1 = (T − 1)(T + 1)(T² + 1)`. -/
+/-- The characteristic polynomial of multiplication by the class of $`x` on
+$`k[x, y] / (x^2 - y, y^2 - 1)` is $`T^4 - 1 = (T - 1)(T + 1)(T^2 + 1)`. -/
 theorem charpoly_lmul_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one :
     (Algebra.lmul k (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)))
@@ -262,8 +269,8 @@ theorem charpoly_lmul_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one :
     quotientSpanXSqSubXXSqSubOneEquivAdjoinRoot_symm_root,
     minpoly_mk_X_zero_span_X_sq_sub_X_X_sq_sub_one] using h
 
-/-- The characteristic polynomial of multiplication by the class of `y` on
-`k[x, y] ⧸ (x² − y, y² − 1)` is `(T² − 1)² = (T − 1)²(T + 1)²`. -/
+/-- The characteristic polynomial of multiplication by the class of $`y` on
+$`k[x, y] / (x^2 - y, y^2 - 1)` is $`(T^2 - 1)^2 = (T - 1)^2(T + 1)^2`. -/
 theorem charpoly_lmul_mk_X_one_span_X_sq_sub_X_X_sq_sub_one :
     (Algebra.lmul k (MvPolynomial (Fin 2) k ⧸
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)))
@@ -277,8 +284,9 @@ theorem charpoly_lmul_mk_X_one_span_X_sq_sub_X_X_sq_sub_one :
     Fin.succAbove]
   ring
 
-/-- The ideal `(x² − y, y² − 1)` of `k[x, y]` is radical exactly when `2 ≠ 0` in `k`: its
-quotient is `k[T] ⧸ (T⁴ − 1)`, the coordinate ring of `μ₄`, which is reduced exactly then. -/
+/-- The ideal $`(x^2 - y, y^2 - 1)` of $`k[x, y]` is radical exactly when $`2 \ne 0` in {lean}`k`:
+its quotient is $`k[T] / (T^4 - 1)`, the coordinate ring of $`\mu_4`, which is reduced exactly then.
+-/
 theorem isRadical_span_X_sq_sub_X_X_sq_sub_one_iff :
     (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)).IsRadical ↔
       (2 : k) ≠ 0 := by
@@ -298,15 +306,17 @@ end Polynomials
 
 section Points
 
-/-- The points of `(x² − y, y² − 1)` over a field `K` are the `a` with `a 0 ^ 2 = a 1` and
-`a 1 ^ 2 = 1`, that is the `(ζ, ζ²)` with `ζ⁴ = 1`. -/
+/-- The points of $`(x^2 - y, y^2 - 1)` over a field {lean}`K` are the {lean}`a` with
+{lean}`a 0 ^ 2 = a 1` and {lean}`a 1 ^ 2 = 1`, that is the $`(\zeta, \zeta^2)` with $`\zeta^4 = 1`.
+-/
 theorem mem_zeroLocus_span_X_sq_sub_X_X_sq_sub_one_iff {K : Type*} [Field K] [Algebra k K]
     {a : Fin 2 → K} :
     a ∈ zeroLocus K (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)) ↔
       a 0 ^ 2 = a 1 ∧ a 1 ^ 2 = 1 := by
   simp [zeroLocus_span, sub_eq_zero]
 
-/-- The complex points of `(x² − y, y² − 1)` are `(1, 1)`, `(−1, 1)`, `(i, −1)` and `(−i, −1)`. -/
+/-- The complex points of $`(x^2 - y, y^2 - 1)` are $`(1, 1)`, $`(-1, 1)`, $`(i, -1)` and
+$`(-i, -1)`. -/
 theorem zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex [Algebra k ℂ] :
     zeroLocus ℂ (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k)) =
       {![1, 1], ![-1, 1], ![Complex.I, -1], ![-Complex.I, -1]} := by
@@ -326,7 +336,7 @@ theorem zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex [Algebra k ℂ] :
         (rw [ha, h0, h1]; simp)
   · rintro (rfl | rfl | rfl | rfl) <;> simp
 
-/-- `(x² − y, y² − 1)` has four complex points, as many as the dimension of its quotient. -/
+/-- $`(x^2 - y, y^2 - 1)` has four complex points, as many as the dimension of its quotient. -/
 theorem card_zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex [Algebra k ℂ] :
     Nat.card (zeroLocus ℂ
       (Ideal.span {X 0 ^ 2 - X 1, X 1 ^ 2 - 1} : Ideal (MvPolynomial (Fin 2) k))) = 4 := by
@@ -334,8 +344,8 @@ theorem card_zeroLocus_span_X_sq_sub_X_X_sq_sub_one_complex [Algebra k ℂ] :
     Set.ncard_insert_of_notMem, Set.ncard_insert_of_notMem, Set.ncard_pair]
   all_goals norm_num [funext_iff, Fin.forall_fin_two, Complex.ext_iff]
 
-/-- Over an algebraically closed field `K` in which `2 ≠ 0`, every point of `(x² − y, y² − 1)` has
-multiplicity `1`. -/
+/-- Over an algebraically closed field {lean}`K` in which $`2 \ne 0`, every point of
+$`(x^2 - y, y^2 - 1)` has multiplicity $`1`. -/
 theorem pointMultiplicity_span_X_sq_sub_X_X_sq_sub_one_eq_one {K : Type*} [Field K] [IsAlgClosed K]
     (h2 : (2 : K) ≠ 0) {a : Fin 2 → K}
     (ha : a ∈ zeroLocus K
@@ -344,9 +354,10 @@ theorem pointMultiplicity_span_X_sq_sub_X_X_sq_sub_one_eq_one {K : Type*} [Field
   (Ideal.isRadical_iff_forall_pointMultiplicity_eq_one _).1
     (isRadical_span_X_sq_sub_X_X_sq_sub_one_iff.2 h2) a ha
 
-/-- Over an algebraically closed field `K`, the eigenvalues of multiplication by the class of `xy`
-on `K[x, y] ⧸ (x² − y, y² − 1)` are the fourth roots of unity: they are the values `ζ³` of `xy` at
-the points `(ζ, ζ²)`, `ζ⁴ = 1`. Over `ℂ` they are `1, −1, ±i`. -/
+/-- Over an algebraically closed field {lean}`K`, the eigenvalues of multiplication by the class of
+$`xy` on $`K[x, y] / (x^2 - y, y^2 - 1)` are the fourth roots of unity: they are the values
+$`\zeta^3` of $`xy` at the points $`(\zeta, \zeta^2)`, $`\zeta^4 = 1`. Over $`\mathbb{C}` they are
+$`1, -1, \pm i`. -/
 theorem hasEigenvalue_lmul_mk_X_zero_mul_X_one_span_X_sq_sub_X_X_sq_sub_one_iff {K : Type*}
     [Field K] [IsAlgClosed K] {μ : K} :
     (Algebra.lmul K (MvPolynomial (Fin 2) K ⧸
@@ -388,8 +399,8 @@ private theorem X_zero_sq_sub_X_one_ne_zero :
 private theorem X_one_sq_sub_one_ne_zero : (X 1 ^ 2 - 1 : MvPolynomial (Fin 2) k) ≠ 0 := fun h ↦ by
   simpa using congrArg (eval ![0, 0]) h
 
-/-- For a monomial order with `y < x²`, the standard monomials of `(x² − y, y² − 1)` are
-`1, y, x, xy`. -/
+/-- For a monomial order with $`y < x^2`, the standard monomials of $`(x^2 - y, y^2 - 1)` are
+$`1, y, x, xy`. -/
 theorem standardMonomials_span_X_sq_sub_X_X_sq_sub_one
     (hm : Finsupp.single 1 1 ≺[m] Finsupp.single 0 2) :
     m.standardMonomials
@@ -418,9 +429,9 @@ theorem standardMonomials_span_X_sq_sub_X_X_sq_sub_one
     Nat.succ_le_succ <| (Set.ncard_insert_le _ _).trans ?_
   simp
 
-/-- For a monomial order with `y < x²`, such as the lexicographic order with `x > y` or the graded
-reverse lexicographic order, `x² − y` and `y² − 1` are a Gröbner basis of the ideal they generate,
-with leading monomials `x²` and `y²`. -/
+/-- For a monomial order with $`y < x^2`, such as the lexicographic order with $`x > y` or the
+graded reverse lexicographic order, $`x^2 - y` and $`y^2 - 1` are a Gröbner basis of the ideal they
+generate, with leading monomials $`x^2` and $`y^2`. -/
 theorem isGroebnerBasis_span_X_sq_sub_X_X_sq_sub_one
     (hm : Finsupp.single 1 1 ≺[m] Finsupp.single 0 2) :
     m.IsGroebnerBasis {X 0 ^ 2 - X 1, X 1 ^ 2 - 1}

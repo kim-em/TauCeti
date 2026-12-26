@@ -8,21 +8,23 @@ module
 public import TauCeti.Algebra.Module.Primitive.Basic
 public import TauCeti.RingTheory.Nilpotent.BaseChangeAction
 
+set_option doc.verso true
+
 /-!
 # Faithful divided-power exponentials from a primitive root step
 
-If an integral divided-power action has a vector `v` with `x v = w`, `x w = 0`, and
-`w` primitive, its exponential retains its parameter over every commutative value ring.
-Indeed, its value at `v` is `v + t w`, and an integral functional taking `w` to one
-recovers `t`. No basis, reducedness or characteristic hypothesis is required.
+If an integral divided-power action has a vector $`v` with $`x v = w`, $`x w = 0`, and
+$`w` primitive, its exponential retains its parameter over every commutative value ring.
+Indeed, its value at $`v` is $`v + t w`, and an integral functional taking $`w` to one
+recovers $`t`. No basis, reducedness or characteristic hypothesis is required.
 
 This criterion applies to the two-dimensional simple-root strings through the highest
 vectors of fundamental representations. It uses the polynomial action
-`TauCeti.baseChangeExp` and the basis-free notion `TauCeti.IsPrimitive`.
+{name}`TauCeti.baseChangeExp` and the basis-free notion {name}`TauCeti.IsPrimitive`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3.
 -/
 
 public section

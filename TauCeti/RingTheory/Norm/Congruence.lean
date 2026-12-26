@@ -8,26 +8,29 @@ module
 public import Mathlib.RingTheory.Norm.Basic
 public import Mathlib.RingTheory.Ideal.Span
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruences of norms
 
-Let `S` be a possibly noncommutative `R`-algebra over a commutative ring `R`, and `I` an ideal of
-`R`. Elements of `S` congruent modulo the extended ideal `IS` have norms congruent modulo `I`; the
-norms are the determinants of left multiplication, and they are `1` outside the algebras that are
-free of finite rank. Over `R = ℤ` and `I = (m)` this gives congruences of integer norms modulo `m`,
-which supply congruences for absolute norms of principal ideals when the integer norms have
-nonnegative product.
+Let $`S` be a possibly noncommutative $`R`-algebra over a commutative ring $`R`, and $`I` an ideal
+of $`R`. Elements of $`S` congruent modulo the extended ideal $`IS` have norms congruent modulo
+$`I`; the norms are the determinants of left multiplication, and they are $`1` outside the algebras
+that are free of finite rank. Over $`R = \mathbb{Z}` and $`I = (m)` this gives congruences of
+integer norms modulo $`m`, which supply congruences for absolute norms of principal ideals when the
+integer norms have nonnegative product.
 
 ## Main results
 
-* `Algebra.norm_sub_norm_mem_of_sub_mem_map`: elements congruent modulo `IS` have norms
-  congruent modulo `I`.
-* `Algebra.intCast_norm_eq_of_sub_mem_span_natCast`: congruent elements have congruent integer
-  norms.
-* `Units.norm_eq_one_of_congruent_one`: a unit congruent to `1` modulo an integer not dividing
-  `2` has norm `1`. In particular, the norm and inverse-norm characters on number-field units
-  restrict trivially to these congruence units.
+* {forward}`Algebra.norm_sub_norm_mem_of_sub_mem_map`: elements congruent modulo $`IS` have norms
+  congruent modulo $`I`.
+* {forward}`Algebra.intCast_norm_eq_of_sub_mem_span_natCast`: congruent elements have congruent
+  integer norms.
+* {forward}`Units.norm_eq_one_of_congruent_one`: a unit congruent to $`1` modulo an integer not
+  dividing $`2` has norm $`1`. In particular, the norm and inverse-norm characters on number-field
+  units restrict trivially to these congruence units.
 -/
 
 public section
@@ -36,10 +39,10 @@ section Congruence
 
 variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
 
-/-- **Congruent elements have congruent norms.** If `a ≡ b` modulo the extension `IS` of an ideal
-`I` of `R` to an `R`-algebra `S`, then `N(a) ≡ N(b)` modulo `I`. Commutativity of `S` is not
-required: the norm is the determinant of left multiplication. When `S` is not free of finite rank
-both norms are `1`. -/
+/-- *Congruent elements have congruent norms.* If $`a \equiv b` modulo the extension $`IS` of an
+ideal {lean}`I` of {lean}`R` to an {lean}`R`-algebra {lean}`S`, then $`N(a) \equiv N(b)` modulo
+{lean}`I`. Commutativity of {lean}`S` is not required: the norm is the determinant of left
+multiplication. When {lean}`S` is not free of finite rank both norms are $`1`. -/
 theorem Algebra.norm_sub_norm_mem_of_sub_mem_map {I : Ideal R} {a b : S}
     (h : a - b ∈ I.map (algebraMap R S)) :
     Algebra.norm R a - Algebra.norm R b ∈ I := by
@@ -63,18 +66,18 @@ section IntCongruence
 
 variable {S : Type*} [Ring S]
 
-/-- **Congruent elements have congruent integer norms.** If `a ≡ b` modulo the ideal `(m)` of a
-ring `S`, then `N(a) ≡ N(b)` modulo `m`. The ring need not be commutative. -/
+/-- *Congruent elements have congruent integer norms.* If $`a \equiv b` modulo the ideal $`(m)` of a
+ring {lean}`S`, then $`N(a) \equiv N(b)` modulo {lean}`m`. The ring need not be commutative. -/
 theorem Algebra.intCast_norm_eq_of_sub_mem_span_natCast {m : ℕ} {a b : S}
     (h : a - b ∈ Ideal.span {(m : S)}) :
     ((Algebra.norm ℤ a : ℤ) : ZMod m) = ((Algebra.norm ℤ b : ℤ) : ZMod m) := by
   rw [ZMod.intCast_eq_intCast_iff_dvd_sub, ← neg_sub, dvd_neg, ← Ideal.mem_span_singleton]
   exact Algebra.norm_sub_norm_mem_of_sub_mem_map (by simpa [Ideal.map_span] using h)
 
-/-- A unit congruent to `1` modulo an integer `N` not dividing `2` has integer norm `1`.
+/-- A unit congruent to $`1` modulo an integer {lean}`N` not dividing $`2` has integer norm $`1`.
 The ring need not be commutative. For the number-field application, see Birkbeck, Heuer,
 and Williams,
-*Overconvergent Hilbert modular forms via perfectoid modular varieties*, Ann. Inst. Fourier 73
+_Overconvergent Hilbert modular forms via perfectoid modular varieties_, Ann. Inst. Fourier 73
 (2023), §9.1, pp. 1780–1782. -/
 theorem Units.norm_eq_one_of_congruent_one (η : Sˣ) {N : ℤ}
     (hN : ¬ N ∣ (2 : ℤ)) (hη : (η : S) - 1 ∈ Ideal.span {(N : S)}) :

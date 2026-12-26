@@ -9,29 +9,33 @@ public import Mathlib.RingTheory.Localization.NormTrace
 public import Mathlib.RingTheory.Norm.Transitivity
 public import TauCeti.RingTheory.Localization.FiniteFree
 public import TauCeti.RingTheory.Norm.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms on total quotient rings
 
-For a finite free commutative algebra `S` over `R`, the algebra norm extends uniquely to a
-multiplicative map from the total quotient ring of `S` to that of `R`. On fractions it is
-`Norm(x / y) = Norm(x) / Norm(y)`. Neither ring need be a domain: regular denominators have
-regular norms, which is precisely what makes this construction possible.
+For a finite free commutative algebra $`S` over $`R`, the algebra norm extends uniquely to a
+multiplicative map from the total quotient ring of $`S` to that of $`R`. On fractions it is
+$`\operatorname{Norm}(x / y) = \operatorname{Norm}(x) / \operatorname{Norm}(y)`. Neither ring need
+be a domain: regular denominators have regular norms, which is precisely what makes this
+construction possible.
 
-`Algebra.fractionNorm` does not require a chosen algebra structure between the total quotient
-rings. If compatible algebra structures are supplied, it agrees with the ordinary determinant
-norm on the localized finite free algebra. It preserves zero for a nontrivial source algebra,
-and successive extensions compose in a finite free tower.
+{forward}`Algebra.fractionNorm` does not require a chosen algebra structure between the total
+quotient rings. If compatible algebra structures are supplied, it agrees with the ordinary
+determinant norm on the localized finite free algebra. It preserves zero for a nontrivial source
+algebra, and successive extensions compose in a finite free tower.
 
 In particular this constructs norms on total quotient rings for finite abelian covers: use
-`R = NovikovSeries A K (N.comp K.subtype)` and `S = NovikovSeries A H N`, whose finite free
-structure is supplied by the coset-monomial basis. This construction alone does not assert that
-a nonzero field component stays nonzero under the norm.
+$`R = \operatorname{NovikovSeries}(A, K, N|_K)` and $`S = \operatorname{NovikovSeries}(A, H, N)`,
+whose finite free structure is supplied by the coset-monomial basis. This construction alone does
+not assert that a nonzero field component stays nonzero under the norm.
 
 ## References
 
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002), §2.
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002), §2.
 -/
 
 public section

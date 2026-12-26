@@ -13,59 +13,74 @@ public import Mathlib.RingTheory.PowerSeries.Derivative
 public import Mathlib.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.MvPolynomial.LinearSubst
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of multivariate power series: order and the chain rule
 
 A partial derivative lowers the order of a multivariate power series by at most one. Over a
 commutative semiring without additive torsion the order is in turn detected by the partial
-derivatives: `f` has order at least `n + 1`, for `n : ℕ∞`, exactly when its constant coefficient
-vanishes and each of its partial derivatives has order at least `n`.
+derivatives: $`f` has order at least $`n + 1`, for $`n \in \mathbb{N} \cup \{\infty\}`, exactly when
+its constant coefficient vanishes and each of its partial derivatives has order at least $`n`.
 
 Applied to the Taylor expansion of a polynomial at a point, this is the characterization of the
 order of vanishing of the polynomial at the point by its partial derivatives
-(`MvPolynomial.le_orderAt_iff_eval_foldl_pderiv`).
+({name (scope := "TauCeti.RingTheory.MvPolynomial.OrderAt")}`MvPolynomial.le_orderAt_iff_eval_foldl_pderiv`).
 
-Partial derivatives also obey the **chain rule** for substitution: if `a : σ → R⟦τ⟧` is a
-family of power series that can be substituted (`MvPowerSeries.HasSubst a`), then
-`∂ᵢ (f ∘ a) = ∑ⱼ (∂ⱼ f ∘ a) · ∂ᵢ aⱼ` for every `f : R⟦σ⟧` with finitely many variables. For
-polynomials `f` this is the Leibniz rule; it extends to power series because both sides are
-continuous in `f` for the coefficientwise topology, in which polynomials are dense. The
-one-variable case of Mathlib, `PowerSeries.derivative_subst`, substitutes into a one-variable
-series only; here the substituted series may have any number of variables.
+Partial derivatives also obey the *chain rule* for substitution: if $`a : \sigma \to R[\![\tau]\!]`
+is a family of power series that can be substituted ({name}`MvPowerSeries.HasSubst` of $`a`), then
+$`\partial_i (f \circ a) = \sum_j (\partial_j f \circ a) \cdot \partial_i a_j` for every
+$`f : R[\![\sigma]\!]` with finitely many variables. For polynomials $`f` this is the Leibniz rule;
+it extends to power series because both sides are continuous in $`f` for the coefficientwise
+topology, in which polynomials are dense. The one-variable case of Mathlib,
+{name}`PowerSeries.derivative_subst`, substitutes into a one-variable series only; here the
+substituted series may have any number of variables.
 
 ## Main results
 
-* `Matrix.pderiv_subst_toMvPolynomial`: for a matrix substitution, the derivative is the sum of
-  the substituted derivatives weighted by a column of the matrix, by `MvPowerSeries.pderiv_subst`
-  and `Matrix.pderiv_toMvPolynomial`.
-* `MvPowerSeries.le_order_pderiv`: if `n + 1 ≤ f.order` then `n ≤ (pderiv i f).order`.
-* `MvPowerSeries.pderiv_map`: partial differentiation commutes with a change of coefficients.
-* `MvPowerSeries.killCompl_pderiv`: setting the variables outside the range of an embedding `e` to
-  zero commutes with the partial derivative in a variable `e i` of that range.
-* `MvPowerSeries.coeff_pderiv_mem`: partial derivatives keep the coefficients in an additive
-  submonoid, such as a subring.
-* `MvPowerSeries.succ_le_order_iff`: `n + 1 ≤ f.order` if and only if the constant coefficient of
-  `f` vanishes and `n ≤ (pderiv i f).order` for every `i`.
-* `MvPowerSeries.eq_zero_of_pderiv_eq_zero_of_subst_eq_zero`: over a ring without additive
-  torsion, a series vanishes if its partial derivative in `X i` and its value at `X i = 0` do.
-* `MvPowerSeries.eq_zero_of_pderiv_eq_pderiv_of_subst_eq_zero`: over a ring without additive
-  torsion, a series vanishes if its partial derivatives in `X i` and `X j ≠ X i` agree and its
-  value at `X i = 0` vanishes.
-* `MvPowerSeries.WithPiTopology.continuous_pderiv`: a partial derivative is continuous for the
-  coefficientwise topology.
-* `MvPowerSeries.pderiv_subst`: the chain rule for substitution into a multivariate power series.
-* `MvPowerSeries.pderiv_substAlgHom`: the chain rule for substitution over a coefficient algebra.
-* `PowerSeries.pderiv_subst`: the chain rule for substitution of a multivariate power series into
-  a one-variable power series.
+* {forward}`Matrix.pderiv_subst_toMvPolynomial`: for a matrix substitution, the derivative is the
+  sum of the substituted derivatives weighted by a column of the matrix, by
+  {forward}`MvPowerSeries.pderiv_subst` and {name}`Matrix.pderiv_toMvPolynomial`.
+* {forward}`MvPowerSeries.le_order_pderiv`: if $`n + 1 \le \operatorname{order}(f)` then
+  $`n \le \operatorname{order}(\operatorname{pderiv}(i, f))`.
+* {forward}`MvPowerSeries.pderiv_map`: partial differentiation commutes with a change of
+  coefficients.
+* {forward}`MvPowerSeries.killCompl_pderiv`: setting the variables outside the range of an embedding
+  $`e` to zero commutes with the partial derivative in a variable $`e(i)` of that range.
+* {forward}`MvPowerSeries.coeff_pderiv_mem`: partial derivatives keep the coefficients in an
+  additive submonoid, such as a subring.
+* {forward}`MvPowerSeries.succ_le_order_iff`: $`n + 1 \le \operatorname{order}(f)` if and only if
+  the constant coefficient of $`f` vanishes and
+  $`n \le \operatorname{order}(\operatorname{pderiv}(i, f))` for every $`i`.
+* {forward}`MvPowerSeries.eq_zero_of_pderiv_eq_zero_of_subst_eq_zero`: over a ring without additive
+  torsion, a series vanishes if its partial derivative in $`X_i` and its value at
+  {forward_lean (ns := PowerSeries)}`X i = 0` do.
+* {forward}`MvPowerSeries.eq_zero_of_pderiv_eq_pderiv_of_subst_eq_zero`: over a ring without
+  additive torsion, a series vanishes if its partial derivatives in $`X_i` and $`X j \ne X i` agree
+  and its value at {forward_lean (ns := PowerSeries)}`X i = 0` vanishes.
+* {forward}`MvPowerSeries.WithPiTopology.continuous_pderiv`: a partial derivative is continuous for
+  the coefficientwise topology.
+* {forward}`MvPowerSeries.pderiv_subst`: the chain rule for substitution into a multivariate power
+  series.
+* {forward}`MvPowerSeries.pderiv_substAlgHom`: the chain rule for substitution over a coefficient
+  algebra.
+* {forward}`PowerSeries.pderiv_subst`: the chain rule for substitution of a multivariate power
+  series into a one-variable power series.
 
 ## Implementation notes
 
 The uniqueness of solutions of the transport equation,
-`MvPowerSeries.eq_zero_of_pderiv_eq_pderiv_of_subst_eq_zero`, follows
-`New.CMLattice.eq_of_pderiv_sub_eq_of_rescale_eq` in `grh/src/Lib/CM/Integrality/LogTheta.lean`
-of [lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+{forward}`MvPowerSeries.eq_zero_of_pderiv_eq_pderiv_of_subst_eq_zero`, follows
+the source's lemma on the transport equation in
+[grh/src/Lib/CM/Integrality/LogTheta.lean][LogTheta] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean), revision
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[LogTheta]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Integrality/LogTheta.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -100,8 +115,8 @@ theorem pderiv_map {S : Type*} [CommSemiring R] [CommSemiring S]
   ext n
   simp only [coeff_pderiv, coeff_map, map_mul, map_add, map_natCast, map_one]
 
-/-- Setting the variables outside the range of an embedding `e` to zero commutes with the partial
-derivative in a variable `e i` of that range. -/
+/-- Setting the variables outside the range of an embedding {lean}`e` to zero commutes with the
+partial derivative in a variable {lean}`e i` of that range. -/
 theorem killCompl_pderiv [CommSemiring R] {τ : Type*} (e : τ ↪ σ) (i : τ)
     (f : MvPowerSeries σ R) : killCompl e (pderiv (e i) f) = pderiv i (killCompl e f) := by
   ext n
@@ -109,8 +124,8 @@ theorem killCompl_pderiv [CommSemiring R] {τ : Type*} (e : τ ↪ σ) (i : τ)
 
 variable [CommSemiring R] [IsAddTorsionFree R]
 
-/-- Over a commutative semiring without additive torsion, a coefficient of the partial derivative
-in `X i` vanishes exactly when the corresponding coefficient of `f`, with the exponent of `X i`
+/-- Over a commutative semiring without additive torsion, a coefficient of the partial derivative in
+$`X_i` vanishes exactly when the corresponding coefficient of {lean}`f`, with the exponent of $`X_i`
 raised by one, does. -/
 @[simp]
 theorem coeff_pderiv_eq_zero_iff {f : MvPowerSeries σ R} {i : σ} {d : σ →₀ ℕ} :
@@ -118,8 +133,9 @@ theorem coeff_pderiv_eq_zero_iff {f : MvPowerSeries σ R} {i : σ} {d : σ →�
   rw [coeff_pderiv, mul_comm, ← Nat.cast_succ, ← nsmul_eq_mul, nsmul_eq_zero_iff,
     or_iff_left (Nat.succ_ne_zero _)]
 
-/-- Over a commutative semiring without additive torsion, `f` has order at least `n + 1` if and
-only if its constant coefficient vanishes and each partial derivative has order at least `n`. -/
+/-- Over a commutative semiring without additive torsion, {lean}`f` has order at least $`n + 1` if
+and only if its constant coefficient vanishes and each partial derivative has order at least
+{lean}`n`. -/
 theorem succ_le_order_iff {f : MvPowerSeries σ R} {n : ℕ∞} :
     n + 1 ≤ f.order ↔
       constantCoeff f = 0 ∧ ∀ i, n ≤ (pderiv i f).order := by
@@ -145,7 +161,7 @@ open Finsupp
 variable {σ R : Type*} [CommRing R] [IsAddTorsionFree R]
 
 /-- Over a ring without additive torsion, a power series vanishes if its partial derivative in
-`X i` vanishes and it vanishes at `X i = 0`. -/
+$`X_i` vanishes and it vanishes at {forward_lean (ns := PowerSeries)}`X i = 0`. -/
 theorem eq_zero_of_pderiv_eq_zero_of_subst_eq_zero [DecidableEq σ] {i : σ}
     {f : MvPowerSeries σ R} (h₀ : pderiv i f = 0)
     (h₁ : subst (Function.update (X : σ → MvPowerSeries σ R) i 0) f = 0) : f = 0 := by
@@ -157,7 +173,8 @@ theorem eq_zero_of_pderiv_eq_zero_of_subst_eq_zero [DecidableEq σ] {i : σ}
     rwa [map_zero, coeff_pderiv_eq_zero_iff, sub_add_single_one_cancel hn] at this
 
 /-- Over a ring without additive torsion, a solution of the transport equation
-`∂ᵢ f = ∂ⱼ f`, for `i ≠ j`, that vanishes at `X i = 0` vanishes. -/
+$`\partial_i f = \partial_j f`, for $`i \ne j`, that vanishes at
+{forward_lean (ns := PowerSeries)}`X i = 0` vanishes. -/
 theorem eq_zero_of_pderiv_eq_pderiv_of_subst_eq_zero [DecidableEq σ] {i j : σ} (hij : i ≠ j)
     {f : MvPowerSeries σ R} (h₀ : pderiv i f = pderiv j f)
     (h₁ : subst (Function.update (X : σ → MvPowerSeries σ R) i 0) f = 0) : f = 0 := by
@@ -187,8 +204,8 @@ variable {σ τ R : Type*}
 
 namespace WithPiTopology
 
-/-- **A partial derivative is continuous** for the coefficientwise topology: each coefficient of
-`pderiv i f` is a coefficient of `f` times a constant. -/
+/-- *A partial derivative is continuous* for the coefficientwise topology: each coefficient of
+$`\operatorname{pderiv}(i, f)` is a coefficient of $`f` times a constant. -/
 theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [SeparatelyContinuousMul R]
     (i : σ) : Continuous (pderiv (R := R) i : MvPowerSeries σ R → MvPowerSeries σ R) :=
   -- the coefficientwise topology is the product topology, so continuity is coefficientwise
@@ -198,8 +215,8 @@ theorem continuous_pderiv [CommSemiring R] [TopologicalSpace R] [SeparatelyConti
 end WithPiTopology
 
 open WithPiTopology in
-/-- **The chain rule** for substitution into a multivariate power series:
-`∂ᵢ (f ∘ a) = ∑ⱼ (∂ⱼ f ∘ a) · ∂ᵢ aⱼ`. -/
+/-- *The chain rule* for substitution into a multivariate power series:
+$`\partial_i (f \circ a) = \sum_j (\partial_j f \circ a) \cdot \partial_i a_j`. -/
 theorem pderiv_subst [CommRing R] [Fintype σ] {a : σ → MvPowerSeries τ R} (ha : HasSubst a)
     (f : MvPowerSeries σ R) (i : τ) :
     pderiv i (subst a f) = ∑ j, subst a (pderiv j f) * pderiv i (a j) := by
@@ -237,8 +254,9 @@ end MvPowerSeries
 
 namespace Matrix
 
-/-- The chain rule for linear substitution by `A`: the partial derivative in variable `j`
-is the sum of the substituted partial derivatives weighted by column `j` of `A`. -/
+/-- The chain rule for linear substitution by {lean}`A`: the partial derivative in variable
+{lean}`j` is the sum of the substituted partial derivatives weighted by column {lean}`j` of
+{lean}`A`. -/
 theorem pderiv_subst_toMvPolynomial {σ τ R : Type*} [CommRing R] [Fintype σ] [Fintype τ]
     (A : Matrix σ τ R) (f : MvPowerSeries σ R) (j : τ) :
     MvPowerSeries.pderiv j
@@ -253,8 +271,8 @@ end Matrix
 
 namespace PowerSeries
 
-/-- **The chain rule** for substitution of a multivariate power series `g` into a one-variable
-power series `f`: `∂ᵢ (f ∘ g) = (f' ∘ g) · ∂ᵢ g`. -/
+/-- *The chain rule* for substitution of a multivariate power series {lean}`g` into a one-variable
+power series {lean}`f`: $`\partial_i (f \circ g) = (f' \circ g) \cdot \partial_i g`. -/
 theorem pderiv_subst {τ R : Type*} [CommRing R] {g : MvPowerSeries τ R} (hg : HasSubst g)
     (f : PowerSeries R) (i : τ) :
     MvPowerSeries.pderiv i (subst g f) = subst g (derivative f) * MvPowerSeries.pderiv i g := by

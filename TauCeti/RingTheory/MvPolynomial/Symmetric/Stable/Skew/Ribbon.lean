@@ -10,79 +10,96 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Ribbon
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Skew.JacobiTrudi
 public import TauCeti.RingTheory.NoncommSymmetricFunction.Ribbon
 public import TauCeti.RingTheory.NoncommSymmetricFunction.SymmetricFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ribbon Schur functions
 
-The **ribbon Schur function** `r_α` of a composition `α` of `n` is the skew Schur function
-`s_(λ/μ)` of the ribbon of `α` (`Composition.ribbonOuter` / `Composition.ribbonInner`): the skew
-shape whose rows, read from the bottom, have the lengths `α₀, α₁, …`, each row starting directly
-above the last cell of the row below it. It lies in the ring `Λ_R` of symmetric functions over a
-commutative ring `R`, and specializes in `N` variables to the ribbon Schur polynomial
-`TauCeti.ribbonSchurPoly N R α`.
+The *ribbon Schur function* $`r_{\alpha}` of a composition $`\alpha` of $`n` is the skew Schur
+function $`s_{\lambda/\mu}` of the ribbon of $`\alpha` ({name}`Composition.ribbonOuter` /
+{name}`Composition.ribbonInner`): the skew shape whose rows, read from the bottom, have the lengths
+$`\alpha_0, \alpha_1, \ldots`, each row starting directly above the last cell of the row below it.
+It lies in the ring $`\Lambda_R` of symmetric functions over a commutative ring $`R`, and
+specializes in $`N` variables to the ribbon Schur polynomial {name}`TauCeti.ribbonSchurPoly` applied
+to N, R and α.
 
-The main result is that the projection `π : NSym → Λ_R` of the noncommutative symmetric functions
-sends the noncommutative ribbon function `R_α` to `r_α`. Since `R_α` is defined as the signed sum
-`∑_β (-1)^(ℓ(α) - ℓ(β)) H_β` over the compositions `β` that `α` refines, this gives the expansion
+The main result is that the projection $`\pi : \operatorname{NSym} \to \Lambda_R` of the
+noncommutative symmetric functions sends the noncommutative ribbon function $`R_{\alpha}` to
+$`r_{\alpha}`. Since $`R_{\alpha}` is defined as the signed sum
+$`\sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} H_{\beta}` over the compositions
+$`\beta` that $`\alpha` refines, this gives the expansion
 
-`r_α = ∑_β (-1)^(ℓ(α) - ℓ(β)) h_β`,
+$`r_{\alpha} = \sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} h_{\beta}`,
 
-and the product rule `R_α R_β = R_(α · β) + R_(α ⊙ β)` of `NSym` becomes the product rule
-`r_α r_β = r_(α · β) + r_(α ⊙ β)` of ribbon Schur functions, for nonempty `α` and `β`, where
-`α · β` is the concatenation and `α ⊙ β` adds the last part of `α` to the first part of `β`.
+and the product rule $`R_{\alpha} R_{\beta} = R_{\alpha \cdot \beta} + R_{\alpha \odot \beta}` of
+$`\operatorname{NSym}` becomes the product rule
+$`r_{\alpha} r_{\beta} = r_{\alpha \cdot \beta} + r_{\alpha \odot \beta}` of ribbon Schur functions,
+for nonempty $`\alpha` and $`\beta`, where $`\alpha \cdot \beta` is the concatenation and
+$`\alpha \odot \beta` adds the last part of $`\alpha` to the first part of $`\beta`.
 
-The involution `ω` permutes the ribbon Schur functions: `ω r_α = r_(αᵗ)`, where the conjugate
-`αᵗ = Composition.conjugate α` is the reverse of the complement `αᶜ`.
+The involution $`\omega` permutes the ribbon Schur functions: $`\omega r_{\alpha} = r_{\alpha^t}`,
+where the conjugate $`\alpha^t` = {name}`Composition.conjugate` of α is the reverse of the
+complement $`\alpha^c`.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.ribbonSchur R α`: the ribbon Schur function `r_α`.
+* {forward}`TauCeti.SymmetricFunction.ribbonSchur` applied to R and α: the ribbon Schur function
+  $`r_{\alpha}`.
 
 ## Main results
 
-* `TauCeti.NoncommSymmetricFunction.toSymmetricFunction_ribbon`: `π(R_α) = r_α`.
-* `TauCeti.SymmetricFunction.ribbonSchur_eq_sum_neg_one_pow_mul_prod_of_stableHsymm`: **the
-  expansion of ribbon Schur functions in the complete homogeneous products**,
-  `r_α = ∑_β (-1)^(ℓ(α) - ℓ(β)) h_β`.
-* `TauCeti.SymmetricFunction.ribbonSchur_mul_ribbonSchur`: **the product rule**
-  `r_α r_β = r_(α · β) + r_(α ⊙ β)` for nonempty `α` and `β`.
-* `TauCeti.SymmetricFunction.ribbonSchur_apply_eq_zero`,
-  `TauCeti.SymmetricFunction.of_ribbonSchur_apply`: `r_α` is homogeneous of degree `n`.
-* `TauCeti.SymmetricFunction.ribbonSchur_single`, `TauCeti.SymmetricFunction.ribbonSchur_ones`:
-  `r_(n) = h_n` and `r_(1, …, 1) = e_n`.
-* `TauCeti.SymmetricFunction.ribbonSchur_of_composition_zero`: `r_∅ = 1`.
-* `TauCeti.SymmetricFunction.ribbonSchur_reverse`: `r_(αʳ) = r_α`.
-* `TauCeti.SymmetricFunction.omega_ribbonSchur`: `ω r_α = r_(αᵗ)`.
-* `TauCeti.SymmetricFunction.specialization_ribbonSchur`: `r_α` specializes in `N` variables to
-  the ribbon Schur polynomial.
+* {forward}`TauCeti.NoncommSymmetricFunction.toSymmetricFunction_ribbon`:
+  $`\pi(R_{\alpha}) = r_{\alpha}`.
+* {forward}`TauCeti.SymmetricFunction.ribbonSchur_eq_sum_neg_one_pow_mul_prod_of_stableHsymm`: *the
+  expansion of ribbon Schur functions in the complete homogeneous products*,
+  $`r_{\alpha} = \sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} h_{\beta}`.
+* {forward}`TauCeti.SymmetricFunction.ribbonSchur_mul_ribbonSchur`: *the product rule*
+  $`r_{\alpha} r_{\beta} = r_{\alpha \cdot \beta} + r_{\alpha \odot \beta}` for nonempty $`\alpha`
+  and $`\beta`.
+* {forward}`TauCeti.SymmetricFunction.ribbonSchur_apply_eq_zero`,
+  {forward}`TauCeti.SymmetricFunction.of_ribbonSchur_apply`: $`r_{\alpha}` is homogeneous of degree
+  $`n`.
+* {forward}`TauCeti.SymmetricFunction.ribbonSchur_single`,
+  {forward}`TauCeti.SymmetricFunction.ribbonSchur_ones`: $`r_n = h_n` and $`r_{1, \ldots, 1} = e_n`.
+* {forward}`TauCeti.SymmetricFunction.ribbonSchur_of_composition_zero`: $`r_{\emptyset} = 1`.
+* {forward}`TauCeti.SymmetricFunction.ribbonSchur_reverse`: $`r_{\alpha^r} = r_{\alpha}`.
+* {forward}`TauCeti.SymmetricFunction.omega_ribbonSchur`: $`\omega r_{\alpha} = r_{\alpha^t}`.
+* {forward}`TauCeti.SymmetricFunction.specialization_ribbonSchur`: $`r_{\alpha}` specializes in $`N`
+  variables to the ribbon Schur polynomial.
 
 ## Implementation notes
 
-The comparison of `r_α` with `π(R_α)` goes through the skew Jacobi–Trudi identity
-`TauCeti.SymmetricFunction.skewSchur_eq_det_hsymmInt`. For a ribbon with `k` rows its matrix is
-`(h_(S(k - i) - S(k - 1 - j)))_(i, j < k)`, where `S t = α₀ + ⋯ + α_(t-1)` are the partial sums of
-`α`: the entries below the subdiagonal vanish and those on it are `h₀ = 1`. Expanding along the
-first column gives `r_(α · (b)) = r_α h_b - r_(α ⊙ (b))`, which is the case `β = (b)` of the
-product rule `TauCeti.NoncommSymmetricFunction.ribbon_mul_ribbon` of `NSym`, so `r_α = π(R_α)`
-follows by induction on the number of parts.
+The comparison of $`r_{\alpha}` with $`\pi(R_{\alpha})` goes through the skew Jacobi–Trudi identity
+{name}`TauCeti.SymmetricFunction.skewSchur_eq_det_hsymmInt`. For a ribbon with $`k` rows its matrix
+is $`(h_{S(k - i) - S(k - 1 - j)})_{i, j < k}`, where $`S t = \alpha_0 + \cdots + \alpha_{t-1}` are
+the partial sums of $`\alpha`: the entries below the subdiagonal vanish and those on it are
+$`h_0 = 1`. Expanding along the first column gives
+$`r_{\alpha \cdot (b)} = r_{\alpha} h_b - r_{\alpha \odot (b)}`, which is the case $`\beta = (b)` of
+the product rule {name}`TauCeti.NoncommSymmetricFunction.ribbon_mul_ribbon` of
+$`\operatorname{NSym}`, so $`r_{\alpha} = \pi(R_{\alpha})` follows by induction on the number of
+parts.
 
-The identity `ω r_α = r_(αᵗ)` is proved in the form `ω r_α = r_(αᶜ)`, using `r_(αʳ) = r_α`, by the
-same induction on the number of parts: `ω` turns the product rule
-`r_γ r_(b) = r_(γ · (b)) + r_(γ ⊙ (b))` into the product rule for `r_(γᶜ) r_((b)ᶜ)`, since
-`(γ · (b))ᶜ = γᶜ ⊙ (b)ᶜ` and `(γ ⊙ (b))ᶜ = γᶜ · (b)ᶜ` (`Composition.complement_append`,
-`Composition.complement_nearAppend`). The induction starts from `ω h_n = e_n`, that is,
-`ω r_(n) = r_(1, …, 1)`.
+The identity $`\omega r_{\alpha} = r_{\alpha^t}` is proved in the form
+$`\omega r_{\alpha} = r_{\alpha^c}`, using $`r_{\alpha^r} = r_{\alpha}`, by the same induction on
+the number of parts: $`\omega` turns the product rule
+$`r_{\gamma} r_b = r_{\gamma \cdot (b)} + r_{\gamma \odot (b)}` into the product rule for
+$`r_{\gamma^c} r_{(b)^c}`, since $`(\gamma \cdot (b))^c = \gamma^c \odot (b)^c` and
+$`(\gamma \odot (b))^c = \gamma^c \cdot (b)^c` ({name}`Composition.complement_append`,
+{name}`Composition.complement_nearAppend`). The induction starts from $`\omega h_n = e_n`, that is,
+$`\omega r_n = r_{1, \ldots, 1}`.
 
 ## References
 
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, second edition, Chapter I, §5,
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, second edition, Chapter I, §5,
   (5.4): the skew Jacobi–Trudi determinant.
-* R. P. Stanley, *Enumerative Combinatorics, Volume 2*, Cambridge University Press (1999),
+* R. P. Stanley, _Enumerative Combinatorics, Volume 2_, Cambridge University Press (1999),
   §7.16, Theorem 7.16.1: the skew Jacobi–Trudi determinant.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, Theorem 2.4.6 and
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, Theorem 2.4.6 and
   Exercise 2.9.14.
 * I. M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V. S. Retakh and J.-Y. Thibon,
-  *Noncommutative symmetric functions*, Adv. Math. 112 (1995), 218–348, §3.2: the ribbon Schur
+  _Noncommutative symmetric functions_, Adv. Math. 112 (1995), 218–348, §3.2: the ribbon Schur
   functions and their commutative images.
 -/
 
@@ -94,15 +111,16 @@ namespace Composition
 
 variable {m n : ℕ}
 
-/-- The total size of the first `i` blocks of a composition whose blocks are `l ++ l'`: the sum of
-the first `i` entries of `l` and of the first `i - ℓ(l)` entries of `l'`. -/
+/-- The total size of the first {lean}`i` blocks of a composition whose blocks are $`l ++ l'`: the
+sum of the first {lean}`i` entries of {lean}`l` and of the first $`i - \mathcal{l}(l)` entries of
+{lean}`l'`. -/
 theorem sizeUpTo_of_blocks_eq_append {c : Composition n} {l l' : List ℕ}
     (h : c.blocks = l ++ l') (i : ℕ) :
     c.sizeUpTo i = (l.take i).sum + (l'.take (i - l.length)).sum := by
   rw [sizeUpTo, h, List.take_append, List.sum_append]
 
-/-- **Merging a last block with a single block**: `(α · (a)) ⊙ (b)` has the blocks of `α`, then
-the block `a + b`. -/
+/-- *Merging a last block with a single block*: $`(\alpha \cdot (a)) \odot (b)` has the blocks of
+{lean}`α`, then the block $`a + b`. -/
 theorem append_single_nearAppend_single_blocks (α : Composition m) {a b : ℕ} (ha : 0 < a)
     (hb : 0 < b) :
     ((α.append (single a ha)).nearAppend (single b hb)).blocks = α.blocks ++ [a + b] := by
@@ -118,24 +136,27 @@ namespace TauCeti.SymmetricFunction
 variable {R : Type*} [CommRing R] {n : ℕ}
 
 variable (R) in
-/-- The **ribbon Schur function** `r_α` of a composition `α`: the skew Schur function of the
-ribbon of `α`, whose rows, read from the bottom, have the lengths of the parts of `α`. -/
+/-- The *ribbon Schur function* $`r_{\alpha}` of a composition {lean}`α`: the skew Schur function of
+the ribbon of {lean}`α`, whose rows, read from the bottom, have the lengths of the parts of
+{lean}`α`. -/
 noncomputable def ribbonSchur (α : Composition n) : SymmetricFunction R :=
   skewSchur R α.ribbonInner α.ribbonOuter
 
-/-- Unfolds `TauCeti.SymmetricFunction.ribbonSchur`. -/
+/-- Unfolds {name}`TauCeti.SymmetricFunction.ribbonSchur`. -/
 theorem ribbonSchur_def (α : Composition n) :
     ribbonSchur R α = skewSchur R α.ribbonInner α.ribbonOuter :=
   (rfl)
 
-/-- **`r_α` is homogeneous of degree `n`**: its component in every degree `k ≠ n` vanishes. -/
+/-- *$`r_{\alpha}` is homogeneous of degree {lean}`n`*: its component in every degree $`k \ne n`
+vanishes. -/
 theorem ribbonSchur_apply_eq_zero (α : Composition n) {k : ℕ} (hk : k ≠ n) :
     ribbonSchur R α k = 0 :=
   skewSchur_apply_eq_zero fun h => hk <| by
     have := α.add_card_ribbonInner_eq_card_ribbonOuter
     omega
 
-/-- **`r_α` is its own degree-`n` component**: `r_α = (r_α)_n`, read in `Λ_R`. -/
+/-- *$`r_{\alpha}` is its own degree-{lean}`n` component*: $`r_{\alpha} = (r_{\alpha})_n`, read in
+$`\Lambda_R`. -/
 @[simp]
 theorem of_ribbonSchur_apply (α : Composition n) : of _ n (ribbonSchur R α n) = ribbonSchur R α :=
   of_skewSchur_apply α.add_card_ribbonInner_eq_card_ribbonOuter
@@ -143,12 +164,12 @@ theorem of_ribbonSchur_apply (α : Composition n) : of _ n (ribbonSchur R α n) 
 /-! ### The Jacobi–Trudi matrix of a ribbon -/
 
 variable (R) in
-/-- The determinant `det (h_(S(k - i) - S(k - 1 - j)))_(i, j < k)`: for the partial sums `S` of a
-composition with `k` parts, the Jacobi–Trudi determinant of its ribbon. -/
+/-- The determinant $`\det (h_{S(k - i) - S(k - 1 - j)})_{i, j < k}`: for the partial sums {lean}`S`
+of a composition with {lean}`k` parts, the Jacobi–Trudi determinant of its ribbon. -/
 private noncomputable def ribbonDet (k : ℕ) (S : ℕ → ℕ) : SymmetricFunction R :=
   (Matrix.of fun i j : Fin k => hsymmInt R ((S (k - i) : ℤ) - S (k - 1 - j))).det
 
-/-- `TauCeti.SymmetricFunction.ribbonDet R k S` only depends on `S t` for `t ≤ k`. -/
+/-- {lean}`TauCeti.SymmetricFunction.ribbonDet R k S` only depends on $`S(t)` for $`t \le k`. -/
 private theorem ribbonDet_congr {k : ℕ} {S S' : ℕ → ℕ} (h : ∀ t ≤ k, S t = S' t) :
     ribbonDet R k S = ribbonDet R k S' := by
   rw [ribbonDet, ribbonDet]
@@ -156,8 +177,8 @@ private theorem ribbonDet_congr {k : ℕ} {S S' : ℕ → ℕ} (h : ∀ t ≤ k,
   refine Matrix.ext fun i j => ?_
   rw [Matrix.of_apply, Matrix.of_apply, h _ (by omega), h _ (by omega)]
 
-/-- **Expansion of the ribbon determinant along its first column**, whose only nonzero entries are
-`h_(S(k + 2) - S(k + 1))` and `h₀ = 1`. -/
+/-- *Expansion of the ribbon determinant along its first column*, whose only nonzero entries are
+$`h_{S(k + 2) - S(k + 1)}` and $`h_0 = 1`. -/
 private theorem ribbonDet_add_two {k : ℕ} {S : ℕ → ℕ} (hS : ∀ t ≤ k, S t < S (k + 1)) :
     ribbonDet R (k + 2) S =
       ribbonDet R (k + 1) S * hsymmInt R ((S (k + 2) : ℤ) - S (k + 1)) -
@@ -201,8 +222,9 @@ private theorem ribbonDet_add_two {k : ℕ} {S : ℕ → ℕ} (hS : ∀ t ≤ k,
     rw [show k + 2 - (i + 1 + 1) = k - i by omega, show k + 2 - 1 - 0 = k + 1 by omega]
     omega
 
-/-- **The skew Jacobi–Trudi identity for a ribbon**: `r_α = det (h_(S(k - i) - S(k - 1 - j)))`
-with `k = ℓ(α)` and `S` the partial sums of `α`. -/
+/-- *The skew Jacobi–Trudi identity for a ribbon*:
+$`r_{\alpha} = \det (h_{S(k - i) - S(k - 1 - j)})` with $`k = \mathcal{l}(\alpha)` and $`S` the
+partial sums of {lean}`α`. -/
 private theorem ribbonSchur_eq_ribbonDet (α : Composition n) :
     ribbonSchur R α = ribbonDet R α.length α.sizeUpTo := by
   rw [ribbonSchur_def, skewSchur_eq_det_hsymmInt α.colLen_zero_ribbonInner_le
@@ -217,8 +239,9 @@ private theorem ribbonSchur_eq_ribbonDet (α : Composition n) :
 
 /-! ### Comparison with the noncommutative ribbon functions -/
 
-/-- **The case `β = (b)` of the product rule of `NSym`**: if the parts of `α` are those of `β`
-followed by `b`, then `R_α = R_β H_b - R_(β ⊙ (b))`. -/
+/-- *The case $`\beta = (b)` of the product rule of $`\operatorname{NSym}`*: if the parts of
+{lean}`α` are those of {lean}`β` followed by {lean}`b`, then
+$`R_{\alpha} = R_{\beta} H_b - R_{\beta \odot (b)}`. -/
 private theorem ribbon_eq_ribbon_mul_hsymm_sub {m m' : ℕ} {α : Composition m} (β : Composition m')
     (hβ : m' ≠ 0) {b : ℕ} (hb : 0 < b) (hα : α.blocks = β.blocks ++ [b]) :
     NoncommSymmetricFunction.ribbon R α =
@@ -231,9 +254,9 @@ private theorem ribbon_eq_ribbon_mul_hsymm_sub {m m' : ℕ} {α : Composition m}
     ← NoncommSymmetricFunction.ribbon_single R hb]
   exact eq_sub_of_add_eq (NoncommSymmetricFunction.ribbon_mul_ribbon R β _ hβ hb.ne').symm
 
-/-- **The case `β = (b)` of the product rule for the ribbon determinants**, for compositions given
-by their parts: the expansion `TauCeti.SymmetricFunction.ribbonDet_add_two` along the first
-column. -/
+/-- *The case $`\beta = (b)` of the product rule for the ribbon determinants*, for compositions
+given by their parts: the expansion {name}`TauCeti.SymmetricFunction.ribbonDet_add_two` along the
+first column. -/
 private theorem ribbonDet_eq_ribbonDet_mul_sub {m m' m'' : ℕ} {α : Composition m}
     {β : Composition m'} {δ : Composition m''} {l₀ : List ℕ} {a b : ℕ}
     (hα : α.blocks = l₀ ++ [a, b]) (hβ : β.blocks = l₀ ++ [a]) (hδ : δ.blocks = l₀ ++ [a + b]) :
@@ -269,7 +292,8 @@ private theorem ribbonDet_eq_ribbonDet_mul_sub {m m' m'' : ℕ} {α : Compositio
       (α.sizeUpTo_strict_mono (by omega)),
     ribbonDet_congr hβS, ribbonDet_congr hδS, hbS, hsymmInt_natCast]
 
-/-- `π(R_α)` is the Jacobi–Trudi determinant of the ribbon of `α`, by induction on `ℓ(α)`. -/
+/-- $`\pi(R_{\alpha})` is the Jacobi–Trudi determinant of the ribbon of {lean}`α`, by induction on
+$`\mathcal{l}(\alpha)`. -/
 private theorem toSymmetricFunction_ribbon_eq_ribbonDet (α : Composition n) :
     NoncommSymmetricFunction.toSymmetricFunction R (NoncommSymmetricFunction.ribbon R α) =
       ribbonDet R α.length α.sizeUpTo := by
@@ -321,7 +345,8 @@ namespace TauCeti.NoncommSymmetricFunction
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **The projection of a ribbon function is the ribbon Schur function**: `π(R_α) = r_α`. -/
+/-- *The projection of a ribbon function is the ribbon Schur function*:
+$`\pi(R_{\alpha}) = r_{\alpha}`. -/
 @[simp]
 theorem toSymmetricFunction_ribbon (α : Composition n) :
     toSymmetricFunction R (ribbon R α) = SymmetricFunction.ribbonSchur R α := by
@@ -334,9 +359,10 @@ namespace TauCeti.SymmetricFunction
 
 variable {R : Type*} [CommRing R] {n : ℕ}
 
-/-- **The expansion of ribbon Schur functions in the complete homogeneous products**:
-`r_α = ∑_β (-1)^(ℓ(α) - ℓ(β)) h_β`, the sum over the compositions `β` that `α` refines, that is,
-whose boundaries are boundaries of `α`, with `h_β = h_(β₀) h_(β₁) ⋯`. -/
+/-- *The expansion of ribbon Schur functions in the complete homogeneous products*:
+$`r_{\alpha} = \sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} h_{\beta}`, the sum over
+the compositions $`\beta` that {lean}`α` refines, that is, whose boundaries are boundaries of
+{lean}`α`, with $`h_{\beta} = h_{\beta_0} h_{\beta_1} \cdots`. -/
 theorem ribbonSchur_eq_sum_neg_one_pow_mul_prod_of_stableHsymm (α : Composition n) :
     ribbonSchur R α =
       ∑ β : Composition n with β.boundaries ⊆ α.boundaries,
@@ -348,9 +374,10 @@ theorem ribbonSchur_eq_sum_neg_one_pow_mul_prod_of_stableHsymm (α : Composition
   rw [map_smul, NoncommSymmetricFunction.toSymmetricFunction_hsymmComposition, Algebra.smul_def,
     map_pow, map_neg, map_one]
 
-/-- **The product rule of ribbon Schur functions**: for nonempty compositions `α` and `β`,
-`r_α r_β = r_(α · β) + r_(α ⊙ β)`, with `α · β` the concatenation and `α ⊙ β` the
-near-concatenation, which adds the last part of `α` to the first part of `β`. -/
+/-- *The product rule of ribbon Schur functions*: for nonempty compositions {lean}`α` and {lean}`β`,
+$`r_{\alpha} r_{\beta} = r_{\alpha \cdot \beta} + r_{\alpha \odot \beta}`, with
+$`\alpha \cdot \beta` the concatenation and $`\alpha \odot \beta` the near-concatenation, which adds
+the last part of {lean}`α` to the first part of {lean}`β`. -/
 theorem ribbonSchur_mul_ribbonSchur {m : ℕ} (α : Composition m) (β : Composition n) (hm : m ≠ 0)
     (hn : n ≠ 0) :
     ribbonSchur R α * ribbonSchur R β =
@@ -358,16 +385,16 @@ theorem ribbonSchur_mul_ribbonSchur {m : ℕ} (α : Composition m) (β : Composi
   simp only [← NoncommSymmetricFunction.toSymmetricFunction_ribbon, ← map_mul, ← map_add,
     NoncommSymmetricFunction.ribbon_mul_ribbon R α β hm hn]
 
-/-- **The ribbon Schur function of a single part** is the complete homogeneous symmetric function:
-`r_(n) = h_n`. -/
+/-- *The ribbon Schur function of a single part* is the complete homogeneous symmetric function:
+$`r_n = h_n`. -/
 @[simp]
 theorem ribbonSchur_single (h : 0 < n) :
     ribbonSchur R (Composition.single n h) = of _ n (stableHsymm R n) := by
   rw [← NoncommSymmetricFunction.toSymmetricFunction_ribbon, NoncommSymmetricFunction.ribbon_single,
     NoncommSymmetricFunction.toSymmetricFunction_hsymm]
 
-/-- **The ribbon Schur function of `(1, …, 1)`** is the elementary symmetric function:
-`r_(1, …, 1) = e_n`. -/
+/-- *The ribbon Schur function of $`(1, \ldots, 1)`* is the elementary symmetric function:
+$`r_{1, \ldots, 1} = e_n`. -/
 @[simp]
 theorem ribbonSchur_ones : ribbonSchur R (Composition.ones n) = of _ n (stableEsymm R n) := by
   rw [ribbonSchur_def, skewSchur_eq_det_esymmInt (l := 1) (by simp [Composition.ribbonInner_ones])
@@ -375,14 +402,14 @@ theorem ribbonSchur_ones : ribbonSchur R (Composition.ones n) = of _ n (stableEs
     Composition.ribbonInner_ones]
   simp
 
-/-- **The ribbon Schur function of the empty composition** is `1`. -/
+/-- *The ribbon Schur function of the empty composition* is $`1`. -/
 @[simp]
 theorem ribbonSchur_of_composition_zero (α : Composition 0) : ribbonSchur R α = 1 := by
   rw [← NoncommSymmetricFunction.toSymmetricFunction_ribbon,
     NoncommSymmetricFunction.ribbon_of_composition_zero, map_one]
 
-/-- **Ribbon Schur functions are invariant under reversal**: `r_(αʳ) = r_α`, where the reverse
-`αʳ` lists the parts of `α` in the opposite order. -/
+/-- *Ribbon Schur functions are invariant under reversal*: $`r_{\alpha^r} = r_{\alpha}`, where the
+reverse $`\alpha^r` lists the parts of {lean}`α` in the opposite order. -/
 @[simp]
 theorem ribbonSchur_reverse (α : Composition n) : ribbonSchur R α.reverse = ribbonSchur R α := by
   -- The compositions refined by `αʳ` are the reverses of those refined by `α`, and
@@ -401,8 +428,9 @@ theorem ribbonSchur_reverse (α : Composition n) : ribbonSchur R α.reverse = ri
     · exact (Fintype.prod_equiv ((finCongr β.length_reverse).trans Fin.revPerm) _ _ fun i =>
         congrArg (fun k => of _ k (stableHsymm R k)) (by simp)).symm
 
-/-- **`ω r_α = r_(αᵗ)`**: the involution `ω` sends the ribbon Schur function of a composition `α`
-to that of its conjugate `αᵗ`, the reverse of the complement `αᶜ`. -/
+/-- *$`\omega r_{\alpha} = r_{\alpha^t}`*: the involution $`\omega` sends the ribbon Schur function
+of a composition {lean}`α` to that of its conjugate $`\alpha^t`, the reverse of the complement
+$`\alpha^c`. -/
 @[simp]
 theorem omega_ribbonSchur (α : Composition n) :
     omega R (ribbonSchur R α) = ribbonSchur R α.conjugate := by
@@ -447,7 +475,7 @@ theorem omega_ribbonSchur (α : Composition n) :
       _ = ribbonSchur R (γ.append (Composition.single b b'.succ_pos)).complement := by
           rw [hmul', add_sub_cancel_left]
 
-/-- **`r_α` specializes to the ribbon Schur polynomial** in `N` variables. -/
+/-- *$`r_{\alpha}` specializes to the ribbon Schur polynomial* in {lean}`N` variables. -/
 @[simp]
 theorem specialization_ribbonSchur (N : ℕ) (α : Composition n) :
     specialization R N (ribbonSchur R α) = ribbonSchurPoly N R α := by

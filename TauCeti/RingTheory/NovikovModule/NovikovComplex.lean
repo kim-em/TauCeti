@@ -10,44 +10,49 @@ public import TauCeti.RingTheory.NovikovModule.Residue
 public import TauCeti.RingTheory.NovikovModule.Specialization
 public import TauCeti.RingTheory.NovikovModule.Topology
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed complex of a Laurent differential over the Novikov ring
 
-Let the generators be a finite disjoint union `Σ i, P i` of torsors under a group `H` of periods,
-with a potential `F` on which a period `h` acts by `F (h +ᵥ p) = F p - N h`, and let `Λ` be the
-Novikov ring `NovikovSeries R H N`. A Laurent kernel (`TauCeti.NovikovModule.IsLaurentKernel`) is
-a homogeneous matrix of the finite Laurent model: it is invariant under the periods and its
-outputs are finite combinations. This file extends such matrices from the finite Laurent model to
-the completed modules over `Λ`.
+Let the generators be a finite disjoint union $`\Sigma i, P i` of torsors under a group $`H` of
+periods, with a potential $`F` on which a period $`h` acts by $`F(h +_{v} p) = F(p) - N(h)`, and let
+$`\Lambda` be the Novikov ring {name}`TauCeti.NovikovSeries` with $`R`, $`H`, $`N`. A Laurent kernel
+({name}`TauCeti.NovikovModule.IsLaurentKernel`) is a homogeneous matrix of the finite Laurent model:
+it is invariant under the periods and its outputs are finite combinations. This file extends such
+matrices from the finite Laurent model to the completed modules over $`\Lambda`.
 
 The outputs of a Laurent kernel lie in finitely many orbits of the periods, so its potential
-increase is bounded (`TauCeti.NovikovModule.IsLaurentKernel.exists_potential_le`), and it acts on
-completed combinations by a `Λ`-linear map (`TauCeti.NovikovModule.IsLaurentKernel.novikovMap`).
-This map shifts the potential filtration by a fixed amount
-(`TauCeti.NovikovModule.IsLaurentKernel.exists_novikovMap_mem_potentialFiltration`), so it is
-continuous, and composites of these maps are given by composites of kernels. The degrees carried
+increase is bounded ({forward}`TauCeti.NovikovModule.IsLaurentKernel.exists_potential_le`), and it
+acts on completed combinations by a $`\Lambda`-linear map
+({forward}`TauCeti.NovikovModule.IsLaurentKernel.novikovMap`). This map shifts the potential
+filtration by a fixed amount
+({forward}`TauCeti.NovikovModule.IsLaurentKernel.exists_novikovMap_mem_potentialFiltration`), so it
+is continuous, and composites of these maps are given by composites of kernels. The degrees carried
 by a Laurent kernel play no role in its map: an invariant kernel with finite outputs is a Laurent
-kernel for the degree on `Unit`.
+kernel for the degree on {name}`Unit`.
 
-The integer degrees of the generators are not bounded on a completed combination, so the
-completion is graded by a degree `d` that is constant on the orbits, for instance an integer
-degree read modulo a multiple of all its period shifts. Then the completed module is the direct
-sum of its homogeneous pieces as a `Λ`-module (`TauCeti.NovikovModule.isInternal_novikovGradeBy`),
-each of them free over `Λ` on the orbits of that degree
-(`TauCeti.NovikovModule.novikovGradeByBasis`). A Laurent differential `δ` of degree `1` with
-`δ ∘ δ = 0` gives the *Novikov complex*
-(`TauCeti.NovikovModule.novikovComplex`), the complex of `Λ`-modules whose term of degree `a`
-is the piece of degree `a` and whose differential is the map of `δ`. Laurent chain maps `Φ` and
-`Ψ` of degree `0`, inverse to each other up to Laurent homotopies of degree `-1`, give a homotopy
-equivalence of Novikov complexes (`TauCeti.NovikovModule.novikovComplexHomotopyEquiv`). It has
-the same hypotheses as the cyclic specialization `t ↦ 1` of the same data,
-`TauCeti.NovikovModule.cyclicComplexHomotopyEquiv`, which is defined on the finite Laurent model
-only: in the completion a series `1 - e^h` of positive period is a unit, so no specialization
-`t ↦ 1` extends to `Λ`.
+The integer degrees of the generators are not bounded on a completed combination, so the completion
+is graded by a degree $`d` that is constant on the orbits, for instance an integer degree read
+modulo a multiple of all its period shifts. Then the completed module is the direct sum of its
+homogeneous pieces as a $`\Lambda`-module ({name}`TauCeti.NovikovModule.isInternal_novikovGradeBy`),
+each of them free over $`\Lambda` on the orbits of that degree
+({forward}`TauCeti.NovikovModule.novikovGradeByBasis`). A Laurent differential $`\delta` of degree
+$`1` with $`\delta \circ \delta = 0` gives the _Novikov complex_
+({forward}`TauCeti.NovikovModule.novikovComplex`), the complex of $`\Lambda`-modules whose term of
+degree $`a` is the piece of degree $`a` and whose differential is the map of $`\delta`. Laurent
+chain maps $`\Phi` and $`\Psi` of degree $`0`, inverse to each other up to Laurent homotopies of
+degree $`-1`, give a homotopy equivalence of Novikov complexes
+({forward}`TauCeti.NovikovModule.novikovComplexHomotopyEquiv`). It has the same hypotheses as the
+cyclic specialization $`t \mapsto 1` of the same data,
+{name}`TauCeti.NovikovModule.cyclicComplexHomotopyEquiv`, which is defined on the finite Laurent
+model only: in the completion a series $`1 - e^h` of positive period is a unit, so no specialization
+$`t \mapsto 1` extends to $`\Lambda`.
 
 In capped Hamiltonian Floer theory on a monotone target the generators are the capped
-contractible periodic orbits, `H` is the period group, the potential is the action functional, and
+contractible periodic orbits, $`H` is the period group, the potential is the action functional, and
 the degree is the Conley–Zehnder index modulo twice the minimal Chern number. The Floer and Morse
 differentials, the continuation and PSS maps and their homotopies are Laurent kernels, and the
 Novikov complexes and their homotopy equivalence are the completed Floer complex over the Novikov
@@ -56,51 +61,57 @@ with Novikov coefficients.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.IsLaurentKernel.novikovMap`: the `Λ`-linear map of a Laurent kernel.
-* `TauCeti.NovikovModule.gradedNovikovMap`: its restriction to homogeneous pieces whose degrees
-  differ by the degree of the kernel.
-* `TauCeti.NovikovModule.novikovGradeByBasis`: the basis of a homogeneous piece given by the
-  lifts of the orbits of that degree.
-* `TauCeti.NovikovModule.novikovComplex`: the Novikov complex of a Laurent differential.
-* `TauCeti.NovikovModule.novikovComplexXEquiv`, `TauCeti.NovikovModule.novikovComplexBasis`: its
-  term of degree `a` is the piece of degree `a`, free on the orbits of degree `a`; so its terms
-  are finite free modules over the Novikov ring (the `Module.Free` and `Module.Finite`
-  instances).
-* `TauCeti.NovikovModule.novikovComplexHom`: the chain map of a Laurent chain map.
-* `TauCeti.NovikovModule.novikovComplexHomotopy`: the homotopy given by a Laurent homotopy.
-* `TauCeti.NovikovModule.novikovComplexHomotopyEquiv`: the homotopy equivalence of Novikov
+* {forward}`TauCeti.NovikovModule.IsLaurentKernel.novikovMap`: the $`\Lambda`-linear map of a
+  Laurent kernel.
+* {forward}`TauCeti.NovikovModule.gradedNovikovMap`: its restriction to homogeneous pieces whose
+  degrees differ by the degree of the kernel.
+* {forward}`TauCeti.NovikovModule.novikovGradeByBasis`: the basis of a homogeneous piece given by
+  the lifts of the orbits of that degree.
+* {forward}`TauCeti.NovikovModule.novikovComplex`: the Novikov complex of a Laurent differential.
+* {forward}`TauCeti.NovikovModule.novikovComplexXEquiv`,
+  {forward}`TauCeti.NovikovModule.novikovComplexBasis`: its term of degree $`a` is the piece of
+  degree $`a`, free on the orbits of degree $`a`; so its terms are finite free modules over the
+  Novikov ring (the {name}`Module.Free` and {name}`Module.Finite` instances).
+* {forward}`TauCeti.NovikovModule.novikovComplexHom`: the chain map of a Laurent chain map.
+* {forward}`TauCeti.NovikovModule.novikovComplexHomotopy`: the homotopy given by a Laurent homotopy.
+* {forward}`TauCeti.NovikovModule.novikovComplexHomotopyEquiv`: the homotopy equivalence of Novikov
   complexes given by Laurent chain maps inverse to each other up to Laurent homotopies.
 
 ## Main results
 
-* `TauCeti.NovikovModule.IsLaurentKernel.exists_potential_le`: a Laurent kernel between finite
-  unions of torsors with equivariant potentials obeys a potential bound, and so does a composite
-  of two of them (`TauCeti.NovikovModule.IsLaurentKernel.exists_potential_le_kernelComp`).
-* `TauCeti.NovikovModule.IsLaurentKernel.novikovMap_novikovMap_apply_val`: composites of maps of
-  Laurent kernels are given by composites of kernels.
-* `TauCeti.NovikovModule.IsLaurentKernel.novikovMap_novikovMap_sub_eq`: a Laurent kernel homotopy
-  gives a homotopy of maps.
-* `TauCeti.NovikovModule.IsLaurentKernel.exists_novikovMap_mem_potentialFiltration`,
-  `TauCeti.NovikovModule.IsLaurentKernel.continuous_novikovMap`: the map shifts the potential
-  filtration by a fixed amount, and is continuous.
-* `TauCeti.NovikovModule.novikovComplexBasis_repr_apply`: the coordinates of an element of a term
-  of the Novikov complex in the basis of chosen lifts are its lift coordinates.
+* {forward}`TauCeti.NovikovModule.IsLaurentKernel.exists_potential_le`: a Laurent kernel between
+  finite unions of torsors with equivariant potentials obeys a potential bound, and so does a
+  composite of two of them
+  ({forward}`TauCeti.NovikovModule.IsLaurentKernel.exists_potential_le_kernelComp`).
+* {forward}`TauCeti.NovikovModule.IsLaurentKernel.novikovMap_novikovMap_apply_val`: composites of
+  maps of Laurent kernels are given by composites of kernels.
+* {forward}`TauCeti.NovikovModule.IsLaurentKernel.novikovMap_novikovMap_sub_eq`: a Laurent kernel
+  homotopy gives a homotopy of maps.
+* {forward}`TauCeti.NovikovModule.IsLaurentKernel.exists_novikovMap_mem_potentialFiltration`,
+  {forward}`TauCeti.NovikovModule.IsLaurentKernel.continuous_novikovMap`: the map shifts the
+  potential filtration by a fixed amount, and is continuous.
+* {forward}`TauCeti.NovikovModule.novikovComplexBasis_repr_apply`: the coordinates of an element of
+  a term of the Novikov complex in the basis of chosen lifts are its lift coordinates.
 
 ## Implementation notes
 
-`TauCeti.gradedCochainComplex` assembles a `ℤ`-indexed family of submodules with a differential
-into a cochain complex. The residue grading is indexed by a general additive type such as
-`ZMod n`, so the Novikov complex and its chain maps are assembled with Mathlib's
-`CochainComplex.of` and `CochainComplex.ofHom`, which allow any such index type. Its terms are
-reached through `TauCeti.NovikovModule.novikovComplexXEquiv`, and its differential, chain maps and
-homotopies through the lemmas `coe_novikovComplexXEquiv_*`.
+{name (scope := "TauCeti.Algebra.Homology.GradedCochainComplex")}`TauCeti.gradedCochainComplex`
+assembles a $`\mathbb{Z}`-indexed family of submodules with a differential into a cochain complex.
+The residue grading is indexed by a general additive type such as {forward_lean}`ZMod n`, so the
+Novikov complex and its chain maps are assembled with Mathlib's {name}`CochainComplex.of` and
+{name}`CochainComplex.ofHom`, which allow any such index type. Its terms are reached through
+{forward}`TauCeti.NovikovModule.novikovComplexXEquiv`. Its differential is computed by
+{forward}`TauCeti.NovikovModule.coe_novikovComplexXEquiv_d_apply`, its chain maps by
+{forward}`TauCeti.NovikovModule.coe_novikovComplexXEquiv_novikovComplexHom_f_apply`, and its
+homotopies by
+{forward}`TauCeti.NovikovModule.coe_novikovComplexXEquiv_novikovComplexHomotopy_hom_apply`.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524.
 * S. Piunikhin, D. Salamon, M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
 -/
 
 public section
@@ -134,9 +145,9 @@ theorem mem_novikovModule (hm : IsLaurentKernel d₁ d₀ c m) (p : Σ i, P₁ i
   mem_of_finite_support (hm.finite_support p)
 
 include hF₁ hF₀ in
-/-- **A Laurent kernel obeys a potential bound.** For equivariant potentials with the same period
-homomorphism, the potential increase `F₀ q - F₁ p` along a nonzero coefficient `m p q` is
-unchanged by translating `p` and `q` by the same period. So it takes only the finitely many
+/-- *A Laurent kernel obeys a potential bound.* For equivariant potentials with the same period
+homomorphism, the potential increase $`F_0 q - F_1 p` along a nonzero coefficient $`m(p, q)` is
+unchanged by translating $`p` and $`q` by the same period. So it takes only the finitely many
 values it takes at the outputs of reference generators of the finitely many input orbits. -/
 theorem exists_potential_le [Finite ι₁] (hm : IsLaurentKernel d₁ d₀ c m) :
     ∃ C, ∀ p q, m p q ≠ 0 → F₀ q ≤ F₁ p + C := by
@@ -158,7 +169,7 @@ theorem exists_potential_le [Finite ι₁] (hm : IsLaurentKernel d₁ d₀ c m) 
   linarith
 
 include hF₁ hF₀ hF₂ in
-/-- **A composite of Laurent kernels obeys a potential bound.** Along a nonzero coefficient of the
+/-- *A composite of Laurent kernels obeys a potential bound.* Along a nonzero coefficient of the
 composite kernel the potential increase is at most the sum of the bounds of the two kernels. -/
 theorem exists_potential_le_kernelComp [Finite ι₁] [Finite ι₀] (hm : IsLaurentKernel d₁ d₀ c m)
     (hm' : IsLaurentKernel d₀ d₂ c' m') :
@@ -178,9 +189,9 @@ theorem kernelComp_mem_novikovModule [Finite ι₀] (hm : IsLaurentKernel d₁ d
 
 variable [Finite ι₁] [Finite ι₀] [Finite ι₂]
 
-/-- **The map of a Laurent kernel on completed combinations.** The coefficient of `q` in the image
-of `a` is the finite sum `∑ a(p) m(p, q)` (`novikovMap_apply_val`). It is linear over the Novikov
-ring, for the Novikov module structures of `TauCeti.NovikovModule.module`. -/
+/-- *The map of a Laurent kernel on completed combinations.* The coefficient of $`q` in the image of
+$`a` is the finite sum $`\sum a(p)\, m(p, q)` ({forward}`novikovMap_apply_val`). It is linear over
+the Novikov ring, for the Novikov module structures of {name}`TauCeti.NovikovModule.module`. -/
 def novikovMap (hm : IsLaurentKernel d₁ d₀ c m) :
     letI := module (R := R) hF₁
     letI := module (R := R) hF₀
@@ -188,7 +199,7 @@ def novikovMap (hm : IsLaurentKernel d₁ d₀ c m) :
   novikovKernelMap hF₁ hF₀ (hm.exists_potential_le hF₁ hF₀).choose_spec
     hm.mem_novikovModule hm.apply_vadd_vadd
 
-/-- The map of a Laurent kernel is the kernel map of `m`, for any potential bound. -/
+/-- The map of a Laurent kernel is the kernel map of {lean}`m`, for any potential bound. -/
 theorem novikovMap_apply (hm : IsLaurentKernel d₁ d₀ c m) {C : ℝ}
     (hC : ∀ p q, m p q ≠ 0 → F₀ q ≤ F₁ p + C) (a : NovikovModule R F₁) :
     hm.novikovMap hF₁ hF₀ a =
@@ -203,8 +214,8 @@ theorem novikovMap_apply_val (hm : IsLaurentKernel d₁ d₀ c m) (a : NovikovMo
     (q : Σ k, P₀ k) : (hm.novikovMap hF₁ hF₀ a).val q = ∑ᶠ p, a.val p * m p q := by
   rw [novikovMap, novikovKernelMap_apply, kernelMap_apply_val]
 
-/-- **Composites of maps of Laurent kernels.** Applying the maps of `m` and then of `m'` is
-applying the composite kernel `∑ m(p, q) m'(q, ·)`. -/
+/-- *Composites of maps of Laurent kernels.* Applying the maps of {lean}`m` and then of {lean}`m'`
+is applying the composite kernel $`\sum m(p, q)\, m'(q, \cdot)`. -/
 theorem novikovMap_novikovMap_apply_val (hm : IsLaurentKernel d₁ d₀ c m)
     (hm' : IsLaurentKernel d₀ d₂ c' m') (a : NovikovModule R F₁) (q : Σ l, P₂ l) :
     (hm'.novikovMap hF₀ hF₂ (hm.novikovMap hF₁ hF₀ a)).val q =
@@ -232,9 +243,10 @@ variable {R H A ι₁ ι₀ : Type*} [Ring R] [AddGroup H] {N : H →+ ℝ} [Fin
 
 namespace IsLaurentKernel
 
-/-- **Kernel homotopies give homotopies of maps.** If Laurent kernels `Φ`, `Ψ`, `K` and `δ`
-satisfy `Φ Ψ - 1 = K δ + δ K` as composite kernels, then the maps of `Φ` and `Ψ` are inverse to
-each other up to the homotopy `K`: `Ψ (Φ a) - a = δ (K a) + K (δ a)`. -/
+/-- *Kernel homotopies give homotopies of maps.* If Laurent kernels $`\Phi`, {lean}`Ψ`, {lean}`K`
+and {lean}`δ` satisfy $`\Phi \Psi - 1 = K \delta + \delta K` as composite kernels, then the maps of
+$`\Phi` and {lean}`Ψ` are inverse to each other up to the homotopy {lean}`K`:
+$`\Psi(\Phi(a)) - a = \delta(K(a)) + K(\delta(a))`. -/
 theorem novikovMap_novikovMap_sub_eq [DecidableEq (Σ i, P₁ i)] {e e' : A}
     {Ψ : (Σ k, P₀ k) → (Σ i, P₁ i) → R} {K δ : (Σ i, P₁ i) → (Σ i, P₁ i) → R}
     (hm : IsLaurentKernel d₁ d₀ c m) (hΨ : IsLaurentKernel d₀ d₁ c' Ψ)
@@ -262,9 +274,9 @@ theorem novikovMap_novikovMap_sub_eq [DecidableEq (Σ i, P₁ i)] {e e' : A}
       hδ.mem_novikovModule hCδ hδ.mem_novikovModule hmΨ]
   simp only [hK.novikovMap_apply hF₁ hF₁ hCk, hδ.novikovMap_apply hF₁ hF₁ hCδ]
 
-/-- **The map of a Laurent kernel shifts the potential filtration.** There is a constant `C` such
-that the map sends the combinations supported in potentials at most `D` to those supported in
-potentials at most `D + C`, for every `D`. -/
+/-- *The map of a Laurent kernel shifts the potential filtration.* There is a constant $`C` such
+that the map sends the combinations supported in potentials at most $`D` to those supported in
+potentials at most $`D + C`, for every $`D`. -/
 theorem exists_novikovMap_mem_potentialFiltration (hm : IsLaurentKernel d₁ d₀ c m) :
     ∃ C, ∀ D (a : NovikovModule R F₁), a ∈ potentialFiltration R F₁ D →
       hm.novikovMap hF₁ hF₀ a ∈ potentialFiltration R F₀ (D + C) :=
@@ -295,8 +307,8 @@ variable {R H A ι₁ ι₀ : Type*} [Semiring R] [AddGroup H] {N : H →+ ℝ} 
   (hd₀ : ∀ k (g : H) (q : P₀ k), d₀ ⟨k, g +ᵥ q⟩ = d₀ ⟨k, q⟩)
   {c : A} {m : (Σ i, P₁ i) → (Σ k, P₀ k) → R}
 
-/-- The map of a Laurent kernel of degree `c` restricted to the piece of degree `a` and the piece
-of degree `b = a + c`, which contains its image. -/
+/-- The map of a Laurent kernel of degree {lean}`c` restricted to the piece of degree {lean}`a` and
+the piece of degree $`b = a + c`, which contains its image. -/
 def gradedNovikovMap (hm : IsLaurentKernel d₁ d₀ c m) {a b : A} (h : a + c = b) :
     letI := module (R := R) hF₁
     letI := module (R := R) hF₀
@@ -327,8 +339,8 @@ variable {R H D ι : Type*} [Semiring R] [AddGroup H] {N : H →+ ℝ} [Finite �
   (hF : ∀ i h (p : P i), F ⟨i, h +ᵥ p⟩ = F ⟨i, p⟩ - N h)
   {d : (Σ i, P i) → D} (hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = d ⟨i, p⟩)
 
-/-- For a degree constant on orbits, the homogeneous piece of degree `k` is spanned over the
-Novikov ring by the basis vectors of the orbits of degree `k`. -/
+/-- For a degree constant on orbits, the homogeneous piece of degree {lean}`k` is spanned over the
+Novikov ring by the basis vectors of the orbits of degree {lean}`k`. -/
 theorem novikovGradeBy_eq_span (r : ∀ i, P i) (k : D) :
     letI := module (R := R) hF
     novikovGradeBy (R := R) hF hd k =
@@ -355,9 +367,9 @@ theorem novikovGradeBy_eq_span (r : ∀ i, P i) (k : D) :
     exact (mem_novikovGradeBy hF hd).2 <| by
       simpa only [orbitDegree_apply hd (r i)] using basis_mem_gradeBy hF r i
 
-/-- **The homogeneous pieces are free.** For a degree constant on orbits, the homogeneous piece
-of degree `k` is free over the Novikov ring, with basis the chosen lifts of the orbits of degree
-`k`. -/
+/-- *The homogeneous pieces are free.* For a degree constant on orbits, the homogeneous piece of
+degree {lean}`k` is free over the Novikov ring, with basis the chosen lifts of the orbits of degree
+{lean}`k`. -/
 def novikovGradeByBasis (r : ∀ i, P i) (k : D) :
     letI := module (R := R) hF
     Module.Basis {i // orbitDegree d i = k} (NovikovSeries R H N)
@@ -366,7 +378,7 @@ def novikovGradeByBasis (r : ∀ i, P i) (k : D) :
   (Module.Basis.span (((basis hF r).linearIndependent.comp _ Subtype.val_injective))).map
     (LinearEquiv.ofEq _ _ (novikovGradeBy_eq_span hF hd r k).symm)
 
-/-- The basis vector of an orbit of degree `k` is the basis vector of the completed module. -/
+/-- The basis vector of an orbit of degree {lean}`k` is the basis vector of the completed module. -/
 @[simp]
 theorem coe_novikovGradeByBasis_apply (r : ∀ i, P i) (k : D) (i : {i // orbitDegree d i = k}) :
     (novikovGradeByBasis (R := R) hF hd r k i : NovikovModule R F) = basis hF r i := by
@@ -383,12 +395,12 @@ variable {R : Type u} [Ring R] {H A : Type*} [AddGroup H] {N : H →+ ℝ}
   [∀ i, AddTorsor H (P i)] {F : (Σ i, P i) → ℝ}
 
 variable (R) in
-/-- The *Novikov complex* of a Laurent differential `δ` of degree `1` with `δ ∘ δ = 0`, for a
-degree `d` constant on the orbits: the complex of modules over the Novikov ring whose term of
-degree `a` is the piece of degree `a` of the completed module
-(`TauCeti.NovikovModule.novikovComplexXEquiv`), free on the orbits of degree `a`
-(`TauCeti.NovikovModule.novikovComplexBasis`), and whose differential is the map of `δ`
-(`TauCeti.NovikovModule.coe_novikovComplexXEquiv_d_apply`). -/
+/-- The _Novikov complex_ of a Laurent differential {lean}`δ` of degree $`1` with
+$`\delta \circ \delta = 0`, for a degree {lean}`d` constant on the orbits: the complex of modules
+over the Novikov ring whose term of degree $`a` is the piece of degree $`a` of the completed module
+({forward}`TauCeti.NovikovModule.novikovComplexXEquiv`), free on the orbits of degree $`a`
+({forward}`TauCeti.NovikovModule.novikovComplexBasis`), and whose differential is the map of
+{lean}`δ` ({forward}`TauCeti.NovikovModule.coe_novikovComplexXEquiv_d_apply`). -/
 def novikovComplex (hF : ∀ i h (p : P i), F ⟨i, h +ᵥ p⟩ = F ⟨i, p⟩ - N h)
     (d : (Σ i, P i) → A) (hd : ∀ i (g : H) (p : P i), d ⟨i, g +ᵥ p⟩ = d ⟨i, p⟩)
     (δ : (Σ i, P i) → (Σ i, P i) → R) (hδ : IsLaurentKernel d d 1 δ)
@@ -410,8 +422,8 @@ variable {hF : ∀ i h (p : P i), F ⟨i, h +ᵥ p⟩ = F ⟨i, p⟩ - N h} {d :
   {hδ : IsLaurentKernel d d 1 δ} {hδδ : ∀ p q, kernelComp δ δ p q = 0}
 
 variable (R hF d hd δ hδ hδδ) in
-/-- The term of degree `a` of the Novikov complex is the piece of degree `a` of the completed
-module. -/
+/-- The term of degree {lean}`a` of the Novikov complex is the piece of degree {lean}`a` of the
+completed module. -/
 def novikovComplexXEquiv (a : A) :
     letI := module (R := R) hF
     (novikovComplex R hF d hd δ hδ hδδ).X a ≃ₗ[NovikovSeries R H N]
@@ -432,8 +444,8 @@ theorem coe_novikovComplexXEquiv_d_apply {a b : A} (h : a + 1 = b)
   exact coe_gradedNovikovMap_apply hδ rfl x
 
 variable (R hF d hd δ hδ hδδ) in
-/-- The basis of the term of degree `a` of the Novikov complex given by chosen lifts of the orbits
-of degree `a`. -/
+/-- The basis of the term of degree {lean}`a` of the Novikov complex given by chosen lifts of the
+orbits of degree {lean}`a`. -/
 def novikovComplexBasis (r : ∀ i, P i) (a : A) :
     Module.Basis {i // orbitDegree d i = a} (NovikovSeries R H N)
       ((novikovComplex R hF d hd δ hδ hδδ).X a) :=
@@ -448,8 +460,8 @@ theorem coe_novikovComplexXEquiv_novikovComplexBasis (r : ∀ i, P i) (a : A)
       NovikovModule R F) = basis hF r i := by
   simp [novikovComplexBasis]
 
-/-- The coordinates of an element of the term of degree `a` of a Novikov complex in the basis of
-the reference lifts `r` are its lift coordinates relative to `r`. -/
+/-- The coordinates of an element of the term of degree {lean}`a` of a Novikov complex in the basis
+of the reference lifts {lean}`r` are its lift coordinates relative to {lean}`r`. -/
 @[simp]
 theorem novikovComplexBasis_repr_apply (r : ∀ i, P i) (a : A)
     (x : (novikovComplex R hF d hd δ hδ hδδ).X a) (i : {i // orbitDegree d i = a}) :
@@ -502,8 +514,8 @@ variable {R : Type u} [Ring R] {H A : Type*} [AddGroup H] {N : H →+ ℝ} [AddG
   {δ₀ : (Σ k, P₀ k) → (Σ k, P₀ k) → R} {hδ₀ : IsLaurentKernel d₀ d₀ 1 δ₀}
   {hδδ₀ : ∀ p q, kernelComp δ₀ δ₀ p q = 0}
 
-/-- The map of a Laurent kernel of degree `c` from the term of degree `a` to the term of degree
-`b = a + c`, typed between the terms of two Novikov complexes so that it composes with their
+/-- The map of a Laurent kernel of degree {lean}`c` from the term of degree {lean}`a` to the term of
+degree $`b = a + c`, typed between the terms of two Novikov complexes so that it composes with their
 differentials. -/
 private def novikovComplexComponent {c : A} (m : (Σ i, P₁ i) → (Σ k, P₀ k) → R)
     (hm : IsLaurentKernel d₁ d₀ c m) {a b : A} (h : a + c = b) :
@@ -519,9 +531,10 @@ private theorem coe_novikovComplexXEquiv_novikovComplexComponent_apply {c : A}
         (novikovComplexXEquiv R hF₁ d₁ hd₁ δ₁ hδ₁ hδδ₁ a x : NovikovModule R F₁) :=
   coe_gradedNovikovMap_apply hm h x
 
-/-- The chain map of Novikov complexes given by a Laurent chain map `Φ` of degree `0`, one with
-`δ₁ Φ = Φ δ₀` as composite kernels. Its components are the maps of `Φ` on the homogeneous pieces
-(`TauCeti.NovikovModule.coe_novikovComplexXEquiv_novikovComplexHom_f_apply`). -/
+/-- The chain map of Novikov complexes given by a Laurent chain map {lean}`Φ` of degree $`0`, one
+with $`\delta_1 \Phi = \Phi \delta_0` as composite kernels. Its components are the maps of {lean}`Φ`
+on the homogeneous pieces
+({forward}`TauCeti.NovikovModule.coe_novikovComplexXEquiv_novikovComplexHom_f_apply`). -/
 def novikovComplexHom (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R) (hΦ : IsLaurentKernel d₁ d₀ 0 Φ)
     (hΦδ : ∀ p q, kernelComp δ₁ Φ p q = kernelComp Φ δ₀ p q) :
     novikovComplex R hF₁ d₁ hd₁ δ₁ hδ₁ hδδ₁ ⟶ novikovComplex R hF₀ d₀ hd₀ δ₀ hδ₀ hδδ₀ :=
@@ -549,10 +562,10 @@ theorem coe_novikovComplexXEquiv_novikovComplexHom_f_apply (Φ : (Σ i, P₁ i) 
 
 variable [DecidableEq (Σ i, P₁ i)]
 
-/-- Laurent chain maps `Φ` and `Ψ` with `Φ Ψ - 1 = K δ₁ + δ₁ K` for a Laurent kernel `K` of
-degree `-1` give a homotopy between the composite of their chain maps and the identity. Its
-component from degree `a` to degree `a - 1` is the map of `K`
-(`TauCeti.NovikovModule.coe_novikovComplexXEquiv_novikovComplexHomotopy_hom_apply`). -/
+/-- Laurent chain maps {lean}`Φ` and {lean}`Ψ` with $`\Phi \Psi - 1 = K \delta_1 + \delta_1 K` for a
+Laurent kernel {lean}`K` of degree $`-1` give a homotopy between the composite of their chain maps
+and the identity. Its component from degree $`a` to degree $`a - 1` is the map of {lean}`K`
+({forward}`TauCeti.NovikovModule.coe_novikovComplexXEquiv_novikovComplexHomotopy_hom_apply`). -/
 def novikovComplexHomotopy (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R)
     (Ψ : (Σ k, P₀ k) → (Σ i, P₁ i) → R) (K : (Σ i, P₁ i) → (Σ i, P₁ i) → R)
     (hΦ : IsLaurentKernel d₁ d₀ 0 Φ) (hΨ : IsLaurentKernel d₀ d₁ 0 Ψ)
@@ -585,8 +598,8 @@ def novikovComplexHomotopy (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R)
     rw [← sub_eq_iff_eq_add, add_comm]
     exact hΦ.novikovMap_novikovMap_sub_eq hF₁ hF₀ hΨ hK hδ₁ hΦΨ _
 
-/-- The component from degree `a` to degree `a - 1` of the homotopy given by a Laurent homotopy
-`K` is the map of `K` on the homogeneous pieces. -/
+/-- The component from degree {lean}`a` to degree $`a - 1` of the homotopy given by a Laurent
+homotopy {lean}`K` is the map of {lean}`K` on the homogeneous pieces. -/
 @[simp]
 theorem coe_novikovComplexXEquiv_novikovComplexHomotopy_hom_apply
     (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R) (Ψ : (Σ k, P₀ k) → (Σ i, P₁ i) → R)
@@ -605,7 +618,7 @@ theorem coe_novikovComplexXEquiv_novikovComplexHomotopy_hom_apply
   simp only [novikovComplexHomotopy, dite_eq_left h,
     coe_novikovComplexXEquiv_novikovComplexComponent_apply]
 
-/-- The components of the homotopy given by a Laurent homotopy vanish outside degree `-1`. -/
+/-- The components of the homotopy given by a Laurent homotopy vanish outside degree $`-1`. -/
 theorem novikovComplexHomotopy_hom_of_add_ne (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R)
     (Ψ : (Σ k, P₀ k) → (Σ i, P₁ i) → R) (K : (Σ i, P₁ i) → (Σ i, P₁ i) → R)
     (hΦ : IsLaurentKernel d₁ d₀ 0 Φ) (hΨ : IsLaurentKernel d₀ d₁ 0 Ψ)
@@ -620,13 +633,13 @@ theorem novikovComplexHomotopy_hom_of_add_ne (Φ : (Σ i, P₁ i) → (Σ k, P�
 
 variable [DecidableEq (Σ k, P₀ k)]
 
-/-- **The homotopy equivalence of Novikov complexes.** Laurent chain maps `Φ` and `Ψ` of degree
-`0` between Laurent differentials `δ₁` and `δ₀`, inverse to each other up to Laurent homotopies
-`K` and `K'` of degree `-1`, give a homotopy equivalence between the Novikov complexes of `δ₁`
-and `δ₀`. Its maps are the chain maps of `Φ` and `Ψ`
-(`TauCeti.NovikovModule.novikovComplexHom`). The same data specialize on the finite Laurent
-model to a homotopy equivalence of cyclic complexes,
-`TauCeti.NovikovModule.cyclicComplexHomotopyEquiv`. -/
+/-- *The homotopy equivalence of Novikov complexes.* Laurent chain maps {lean}`Φ` and {lean}`Ψ` of
+degree $`0` between Laurent differentials {lean}`δ₁` and {lean}`δ₀`, inverse to each other up to
+Laurent homotopies {lean}`K` and {lean}`K'` of degree $`-1`, give a homotopy equivalence between the
+Novikov complexes of {lean}`δ₁` and {lean}`δ₀`. Its maps are the chain maps of {lean}`Φ` and
+{lean}`Ψ` ({name}`TauCeti.NovikovModule.novikovComplexHom`). The same data specialize on the finite
+Laurent model to a homotopy equivalence of cyclic complexes,
+{name}`TauCeti.NovikovModule.cyclicComplexHomotopyEquiv`. -/
 @[expose, simps hom inv homotopyHomInvId homotopyInvHomId]
 def novikovComplexHomotopyEquiv (Φ : (Σ i, P₁ i) → (Σ k, P₀ k) → R)
     (Ψ : (Σ k, P₀ k) → (Σ i, P₁ i) → R) (K : (Σ i, P₁ i) → (Σ i, P₁ i) → R)

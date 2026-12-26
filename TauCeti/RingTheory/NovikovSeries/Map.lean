@@ -11,98 +11,105 @@ public import Mathlib.Data.Finsupp.Basic
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.GroupTheory.Coset.Fiber
 public import TauCeti.RingTheory.NovikovSeries.Count.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward and restriction of Novikov series
 
-Let `N : H →+ ℝ` and `N' : H' →+ ℝ` be period homomorphisms and `φ : H →+ H'` a homomorphism of
-exponent groups that rescales periods by a positive constant: `N' (φ h) = c * N h` for some
-`c > 0`. For instance, the inclusion of a subgroup `K ≤ H`, with the restricted period map
-`N.comp K.subtype`, rescales periods by `c = 1`. For a finite cyclic covering, the exponent
-group of the cover is such a finite-index subgroup of the exponent group of the base.
+Let $`N \colon H \to \mathbb{R}` and $`N' \colon H' \to \mathbb{R}` be period homomorphisms and
+$`\varphi \colon H \to H'` a homomorphism of exponent groups that rescales periods by a positive
+constant: $`N'(\varphi(h)) = c \cdot N(h)` for some $`c > 0`. For instance, the inclusion of a
+subgroup $`K \le H`, with the restricted period map {name}`AddMonoidHom.comp` $`N`
+({name}`AddSubgroup.subtype` $`K`), rescales periods by $`c = 1`. For a finite cyclic covering, the
+exponent group of the cover is such a finite-index subgroup of the exponent group of the base.
 
-Together with an additive map `ρ : R →+ S` of coefficients, `φ` pushes a Novikov series forward
-by summing coefficients along the fibres of `φ`:
+Together with an additive map $`\rho \colon R \to S` of coefficients, $`\varphi` pushes a Novikov
+series forward by summing coefficients along the fibres of $`\varphi`:
 
-`(map ρ φ hφ a).coeff h' = ∑ᶠ h ∈ φ ⁻¹' {h'}, ρ (a.coeff h)`.
+$`\operatorname{coeff}(\operatorname{map}(\rho, \varphi, h_\varphi, a), h') = \sum_{h \in \varphi^{-1}\{h'\}} \rho(\operatorname{coeff}(a, h))`.
 
-Since `φ` rescales periods, only finitely many nonzero coefficients of `a` lie in a fibre, and
-the result is again a Novikov series: the generating series `TauCeti.NovikovSeries.countSeries`
-of the family `h ↦ ρ (a.coeff h)` with classes `φ h`. No finiteness of the kernel of `φ` is
-needed. The pushforward is additive and satisfies the identity and composition laws, which
-include its naturality in the coefficient map. It extends the pushforward
-`Finsupp.mapDomain φ ∘ Finsupp.mapRange ρ` of the group ring, and sends series vanishing below
-the period cutoff `C` to series vanishing below `c * C`.
+Since $`\varphi` rescales periods, only finitely many nonzero coefficients of $`a` lie in a fibre,
+and the result is again a Novikov series: the generating series
+{name}`TauCeti.NovikovSeries.countSeries` of the family
+$`h \mapsto \rho(\operatorname{coeff}(a, h))` with classes $`\varphi h`. No finiteness of the kernel
+of $`\varphi` is needed. The pushforward is additive and satisfies the identity and composition
+laws, which include its naturality in the coefficient map. It extends the pushforward of the group
+ring ({name}`Finsupp.mapDomain` along $`\varphi` after {name}`Finsupp.mapRange` along $`\rho`),
+and sends series vanishing below the period cutoff $`C` to series vanishing below $`c \cdot C`.
 
-When `φ` has finite kernel, a Novikov series on `H'` also restricts along `φ` by precomposing its
-coefficients (`TauCeti.NovikovSeries.comap`), sending series vanishing below `c * C` to series
-vanishing below `C`. Restricting a pushforward along an injective `φ` gives back the series with
-`ρ` applied to its coefficients. Restriction keeps a monomial `r e^(φ h)` as `r e^h` when `φ` is
-injective, and kills a monomial whose exponent is not in the range of `φ`.
+When $`\varphi` has finite kernel, a Novikov series on $`H'` also restricts along $`\varphi` by
+precomposing its coefficients ({forward}`TauCeti.NovikovSeries.comap`), sending series vanishing
+below $`c \cdot C` to series vanishing below $`C`. Restricting a pushforward along an injective
+$`\varphi` gives back the series with $`\rho` applied to its coefficients. Restriction keeps a
+monomial $`r e^{\varphi h}` as $`r e^h` when $`\varphi` is injective, and kills a monomial whose
+exponent is not in the range of $`\varphi`.
 
-For a linear equivalence `e : V ≃ₗ[R] W` of coefficient modules, the pushforward along `e` and
-the identity of exponents is an `R`-linear equivalence `TauCeti.NovikovSeries.mapLinearEquiv e`.
-Novikov series with coefficients in a finite product are families of Novikov series
-(`TauCeti.NovikovSeries.piLinearEquiv`), so a finite basis of `V` identifies Novikov series with
-coefficients in `V` with families of scalar Novikov series (`TauCeti.NovikovSeries.basisCoords`).
+For a linear equivalence $`e` from $`V` to $`W` over $`R` of coefficient modules, the pushforward
+along $`e` and the identity of exponents is an $`R`-linear equivalence
+{forward}`TauCeti.NovikovSeries.mapLinearEquiv` $`e`. Novikov series with coefficients in a finite
+product are families of Novikov series ({forward}`TauCeti.NovikovSeries.piLinearEquiv`), so a finite
+basis of $`V` identifies Novikov series with coefficients in $`V` with families of scalar Novikov
+series ({forward}`TauCeti.NovikovSeries.basisCoords`).
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.map`: the pushforward of Novikov series along a coefficient map and a
-  period-rescaling exponent homomorphism.
-* `TauCeti.NovikovSeries.mapLinearEquiv`, `TauCeti.NovikovSeries.piLinearEquiv`,
-  `TauCeti.NovikovSeries.basisCoords`: coefficientwise linear equivalences, and the coordinates of
-  a Novikov series with coefficients in a module with a finite basis as a family of scalar
-  Novikov series.
-* `TauCeti.NovikovSeries.comap`: the restriction of Novikov series along a period-rescaling
+* {forward}`TauCeti.NovikovSeries.map`: the pushforward of Novikov series along a coefficient map
+  and a period-rescaling exponent homomorphism.
+* {forward}`TauCeti.NovikovSeries.mapLinearEquiv`, {forward}`TauCeti.NovikovSeries.piLinearEquiv`,
+  {forward}`TauCeti.NovikovSeries.basisCoords`: coefficientwise linear equivalences, and the
+  coordinates of a Novikov series with coefficients in a module with a finite basis as a family of
+  scalar Novikov series.
+* {forward}`TauCeti.NovikovSeries.comap`: the restriction of Novikov series along a period-rescaling
   exponent homomorphism with finite kernel.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.finite_support_inter_preimage_singleton`: a fibre of a period-rescaling
-  homomorphism meets the support of a Novikov series in a finite set.
-* `TauCeti.NovikovSeries.finite_setOf_map_add_eq`: only finitely many pairs of support exponents
-  of two Novikov series have images under a period-rescaling homomorphism adding up to a given
-  exponent.
-* `TauCeti.NovikovSeries.finite_setOf_map_le`: a period-rescaling homomorphism keeps finitely many
-  indexed exponents below each cutoff.
-* `TauCeti.NovikovSeries.exists_period_rescale_id` and
-  `TauCeti.NovikovSeries.exists_period_rescale_comp`: the identity rescales periods by `1`, and
-  composites rescale them by the product of the factors.
-* `TauCeti.NovikovSeries.period_rescale_neg`: negating both a period-preserving exponent map
-  and its target period rescales periods by `1`.
-* `TauCeti.NovikovSeries.coeff_map_eq_sum`: a coefficient of a pushforward as a sum over any
-  finite set of exponents in the fibre containing the nonzero coefficients there.
-* `TauCeti.NovikovSeries.map_surjective`: pushforward along surjective coefficient and exponent
-  maps is surjective, even when the exponent map has infinite kernel.
-* `TauCeti.NovikovSeries.map_injective`: pushforward along injective coefficient and exponent
-  maps is injective.
-* `TauCeti.NovikovSeries.map_id` and `TauCeti.NovikovSeries.map_map`: the identity and composition
-  laws of the pushforward.
-* `TauCeti.NovikovSeries.map_ofFinsupp`: the pushforward of a finitely supported series is the
-  group-ring pushforward.
-* `TauCeti.NovikovSeries.map_single`: the pushforward of the monomial `r e^g` is the monomial
-  `ρ r e^(φ g)`.
-* `TauCeti.NovikovSeries.map_geometric`: the pushforward of the geometric series
-  `∑ₖ r e^(k h)` is the geometric series `∑ₖ ρ r e^(k φ h)`.
-* `TauCeti.NovikovSeries.coeff_map_eq_zero_of_lt` and
-  `TauCeti.NovikovSeries.coeff_comap_eq_zero_of_lt`: the pushforward moves the period cutoff `C`
-  to `c * C`, and the restriction moves `c * C` back to `C`.
-* `TauCeti.NovikovSeries.comap_comap` and `TauCeti.NovikovSeries.comap_map_of_injective`: the
-  composition law of restriction, and restriction of a pushforward along an injective
-  homomorphism.
-* `TauCeti.NovikovSeries.map_comap_of_support_subset`: a series supported in the range of an
-  injective homomorphism is the pushforward of its restriction.
-* `TauCeti.NovikovSeries.map_mapLinearEquiv`: coefficientwise linear equivalences commute with
-  pushforward of exponents.
-* `TauCeti.NovikovSeries.comap_single_of_injective` and
-  `TauCeti.NovikovSeries.comap_single_of_notMem_range`: restriction of monomials.
+* {forward}`TauCeti.NovikovSeries.finite_support_inter_preimage_singleton`: a fibre of a
+  period-rescaling homomorphism meets the support of a Novikov series in a finite set.
+* {forward}`TauCeti.NovikovSeries.finite_setOf_map_add_eq`: only finitely many pairs of support
+  exponents of two Novikov series have images under a period-rescaling homomorphism adding up to a
+  given exponent.
+* {forward}`TauCeti.NovikovSeries.finite_setOf_map_le`: a period-rescaling homomorphism keeps
+  finitely many indexed exponents below each cutoff.
+* {forward}`TauCeti.NovikovSeries.exists_period_rescale_id` and
+  {forward}`TauCeti.NovikovSeries.exists_period_rescale_comp`: the identity rescales periods by
+  $`1`, and composites rescale them by the product of the factors.
+* {forward}`TauCeti.NovikovSeries.period_rescale_neg`: negating both a period-preserving exponent
+  map and its target period rescales periods by $`1`.
+* {forward}`TauCeti.NovikovSeries.coeff_map_eq_sum`: a coefficient of a pushforward as a sum over
+  any finite set of exponents in the fibre containing the nonzero coefficients there.
+* {forward}`TauCeti.NovikovSeries.map_surjective`: pushforward along surjective coefficient and
+  exponent maps is surjective, even when the exponent map has infinite kernel.
+* {forward}`TauCeti.NovikovSeries.map_injective`: pushforward along injective coefficient and
+  exponent maps is injective.
+* {forward}`TauCeti.NovikovSeries.map_id` and {forward}`TauCeti.NovikovSeries.map_map`: the identity
+  and composition laws of the pushforward.
+* {forward}`TauCeti.NovikovSeries.map_ofFinsupp`: the pushforward of a finitely supported series is
+  the group-ring pushforward.
+* {forward}`TauCeti.NovikovSeries.map_single`: the pushforward of the monomial $`r e^g` is the
+  monomial $`\rho r e^{\varphi g}`.
+* {forward}`TauCeti.NovikovSeries.map_geometric`: the pushforward of the geometric series
+  $`\sum_k r e^{k h}` is the geometric series $`\sum_k \rho r e^{k \varphi h}`.
+* {forward}`TauCeti.NovikovSeries.coeff_map_eq_zero_of_lt` and
+  {forward}`TauCeti.NovikovSeries.coeff_comap_eq_zero_of_lt`: the pushforward moves the period
+  cutoff $`C` to $`c \cdot C`, and the restriction moves $`c \cdot C` back to $`C`.
+* {forward}`TauCeti.NovikovSeries.comap_comap` and
+  {forward}`TauCeti.NovikovSeries.comap_map_of_injective`: the composition law of restriction, and
+  restriction of a pushforward along an injective homomorphism.
+* {forward}`TauCeti.NovikovSeries.map_comap_of_support_subset`: a series supported in the range of
+  an injective homomorphism is the pushforward of its restriction.
+* {forward}`TauCeti.NovikovSeries.map_mapLinearEquiv`: coefficientwise linear equivalences commute
+  with pushforward of exponents.
+* {forward}`TauCeti.NovikovSeries.comap_single_of_injective` and
+  {forward}`TauCeti.NovikovSeries.comap_single_of_notMem_range`: restriction of monomials.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
 -/
 
 public section
@@ -118,7 +125,7 @@ namespace NovikovSeries
 variable {R S T H H' H'' : Type*}
 
 /-- Negating both the target period and a period-preserving exponent map rescales periods
-by `1`. -/
+by $`1`. -/
 theorem period_rescale_neg [AddZeroClass H] [AddCommGroup H']
     {N : H →+ ℝ} {N' : H' →+ ℝ} {φ : H →+ H'} (hφ : ∀ h, N' (φ h) = N h) :
     ∀ h, (-N') ((-φ) h) = 1 * N h := fun h => by simp [hφ h]
@@ -128,8 +135,8 @@ section Map
 variable [AddZeroClass H] [AddZeroClass H'] [AddZeroClass H''] {N : H →+ ℝ} {N' : H' →+ ℝ}
   {N'' : H'' →+ ℝ}
 
-/-- If `φ` rescales periods by a positive constant, only finitely many exponents in a fibre of
-`φ` carry a nonzero coefficient of a Novikov series. -/
+/-- If {lean}`φ` rescales periods by a positive constant, only finitely many exponents in a fibre of
+{lean}`φ` carry a nonzero coefficient of a Novikov series. -/
 theorem finite_support_inter_preimage_singleton [Zero R] (a : NovikovSeries R H N)
     {φ : H →+ H'} (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (h' : H') :
     (a.support ∩ φ ⁻¹' {h'}).Finite := by
@@ -138,8 +145,8 @@ theorem finite_support_inter_preimage_singleton [Zero R] (a : NovikovSeries R H 
   rintro h ⟨hh, rfl⟩
   exact ⟨mem_support.1 hh, (le_div_iff₀' hc).2 (hφ h).ge⟩
 
-/-- If `φ` rescales periods by a positive constant, then for two Novikov series only finitely many
-pairs of support exponents have images under `φ` adding up to a given exponent. -/
+/-- If {lean}`φ` rescales periods by a positive constant, then for two Novikov series only finitely
+many pairs of support exponents have images under {lean}`φ` adding up to a given exponent. -/
 theorem finite_setOf_map_add_eq [Zero R] [Zero S] (a : NovikovSeries R H N)
     (b : NovikovSeries S H N) {φ : H →+ H'} (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (h' : H') :
     {p : H × H | φ p.1 + φ p.2 = h' ∧ a.coeff p.1 ≠ 0 ∧ b.coeff p.2 ≠ 0}.Finite := by
@@ -148,8 +155,9 @@ theorem finite_setOf_map_add_eq [Zero R] [Zero S] (a : NovikovSeries R H N)
   rw [← hp.1, ← map_add, hcφ, mul_div_cancel_left₀ _ hc.ne']
   exact lt_add_one _
 
-/-- If `φ` rescales periods by a positive constant and only finitely many `i ∈ s` have
-`N (f i) ≤ C` for each cutoff `C`, then only finitely many have `N' (φ (f i)) ≤ C`. -/
+/-- If {lean}`φ` rescales periods by a positive constant and only finitely many $`i \in s` have
+$`N(f(i)) \le C` for each cutoff {lean}`C`, then only finitely many have $`N'(\varphi(f(i))) \le C`.
+-/
 theorem finite_setOf_map_le {ι : Type*} {s : Set ι} {f : ι → H} {φ : H →+ H'}
     (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hfin : ∀ C : ℝ, {i ∈ s | N (f i) ≤ C}.Finite)
     (C : ℝ) : {i ∈ s | N' (φ (f i)) ≤ C}.Finite := by
@@ -158,11 +166,12 @@ theorem finite_setOf_map_le {ι : Type*} {s : Set ι} {f : ι → H} {φ : H →
   rw [← hcφ]
   exact hi.2
 
-/-- The identity rescales periods by `1`. -/
+/-- The identity rescales periods by $`1`. -/
 theorem exists_period_rescale_id : ∃ c > 0, ∀ h, N (AddMonoidHom.id H h) = c * N h :=
   ⟨1, one_pos, fun h => (one_mul (N h)).symm⟩
 
-/-- If `φ` rescales periods by `c` and `φ'` by `c'`, then `φ'.comp φ` rescales them by `c' * c`. -/
+/-- If {lean}`φ` rescales periods by $`c` and {lean}`φ'` by $`c'`, then {lean}`φ'.comp φ` rescales
+them by $`c' \cdot c`. -/
 theorem exists_period_rescale_comp {φ : H →+ H'} {φ' : H' →+ H''}
     (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hφ' : ∃ c > 0, ∀ h, N'' (φ' h) = c * N' h) :
     ∃ c > 0, ∀ h, N'' (φ'.comp φ h) = c * N h := by
@@ -178,8 +187,8 @@ theorem period_pos_of_rescale {φ : H →+ H'} (hφ : ∃ c > 0, ∀ h, N' (φ h
   rw [hcφ]
   exact mul_pos hc hh
 
-/-- If an additive equivalence rescales periods by a positive factor `c`, its inverse rescales
-them by `c⁻¹`. -/
+/-- If an additive equivalence rescales periods by a positive factor {lean}`c`, its inverse rescales
+them by $`c^{-1}`. -/
 theorem period_rescale_symm {e : H ≃+ H'} {c : ℝ} (hc : 0 < c)
     (hcN : ∀ h, N' (e h) = c * N h) (h' : H') :
     N (e.symm h') = c⁻¹ * N' h' := by
@@ -209,9 +218,9 @@ theorem exists_period_rescale_trans {e : H ≃+ H'} {e' : H' ≃+ H''}
 
 variable [AddMonoid R] [AddCommMonoid S] [AddCommMonoid T]
 
-/-- The pushforward of a Novikov series along a coefficient map `ρ` and an exponent homomorphism
-`φ` rescaling periods by a positive constant: the coefficient at `h'` is the sum of the images
-under `ρ` of the coefficients at the exponents `h` with `φ h = h'`. -/
+/-- The pushforward of a Novikov series along a coefficient map {lean}`ρ` and an exponent
+homomorphism {lean}`φ` rescaling periods by a positive constant: the coefficient at $`h'` is the sum
+of the images under {lean}`ρ` of the coefficients at the exponents $`h` with $`\varphi h = h'`. -/
 def map (ρ : R →+ S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) :
     NovikovSeries R H N →+ NovikovSeries S H' N' where
   toFun a := countSeries (N := N') φ (fun h => ρ (a.coeff h))
@@ -230,8 +239,8 @@ def map (ρ : R →+ S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c 
 
 variable (ρ : R →+ S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
 
-/-- The coefficient of a pushforward at `h'` is the sum of the images under `ρ` of the
-coefficients at the exponents in the fibre of `φ` over `h'`. -/
+/-- The coefficient of a pushforward at {lean}`h'` is the sum of the images under {lean}`ρ` of the
+coefficients at the exponents in the fibre of {lean}`φ` over {lean}`h'`. -/
 theorem coeff_map (a : NovikovSeries R H N) (h' : H') :
     (map ρ φ hφ a).coeff h' = ∑ᶠ h ∈ φ ⁻¹' {h'}, ρ (a.coeff h) :=
   coeff_countSeries h'
@@ -259,8 +268,8 @@ theorem coeff_map_eq_zero_of_notMem_range (a : NovikovSeries R H N) {h' : H'}
   obtain ⟨h, -, rfl⟩ := support_map_subset ρ φ hφ a (mem_support.2 hne)
   exact hh' ⟨h, rfl⟩
 
-/-- If `h` is the only exponent of nonzero coefficient in its fibre, the pushforward moves the
-coefficient at `h` to `φ h`. -/
+/-- If {lean}`h` is the only exponent of nonzero coefficient in its fibre, the pushforward moves the
+coefficient at {lean}`h` to {lean}`φ h`. -/
 theorem coeff_map_of_support_inter_subset_singleton (a : NovikovSeries R H N) {h : H}
     (hs : a.support ∩ φ ⁻¹' {φ h} ⊆ {h}) : (map ρ φ hφ a).coeff (φ h) = ρ (a.coeff h) := by
   rw [coeff_map_eq_sum ρ φ hφ a {h} (fun g hg => Finset.mem_singleton.2 (hs hg))
@@ -333,8 +342,8 @@ theorem map_injective (hρ : Injective ρ) (hinj : Injective φ) : Injective (ma
   fun a b hab => ext fun h => hρ <| by
     rw [← coeff_map_of_injective ρ φ hφ hinj, hab, coeff_map_of_injective ρ φ hφ hinj]
 
-/-- The pushforward sends a series vanishing below the period cutoff `C` to a series vanishing
-below `c * C`, where `c` is the period rescaling factor of `φ`. -/
+/-- The pushforward sends a series vanishing below the period cutoff {lean}`C` to a series vanishing
+below $`c \cdot C`, where {lean}`c` is the period rescaling factor of {lean}`φ`. -/
 theorem coeff_map_eq_zero_of_lt {c C : ℝ} (hc : 0 ≤ c) (hcφ : ∀ h, N' (φ h) = c * N h)
     {a : NovikovSeries R H N} (ha : ∀ h, N h < C → a.coeff h = 0) {h' : H'}
     (hh' : N' h' < c * C) : (map ρ φ hφ a).coeff h' = 0 := by
@@ -387,7 +396,7 @@ theorem map_map (ρ' : S →+ T) (φ' : H' →+ H'') (hφ' : ∃ c > 0, ∀ h, N
     exact ((ht h).1 hh).2
 
 /-- The pushforward of a finitely supported series is the pushforward of the group ring, along
-`ρ` on coefficients and along `φ` on exponents. -/
+{lean}`ρ` on coefficients and along {lean}`φ` on exponents. -/
 @[simp]
 theorem map_ofFinsupp (f : H →₀ R) :
     map ρ φ hφ (ofFinsupp f) =
@@ -411,7 +420,7 @@ theorem map_ofFinsupp (f : H →₀ R) :
       rintro g ⟨hg, hφg⟩
       exact absurd (by rw [← mem_singleton_iff.1 (hs hg)]; exact hφg) hh
 
-/-- The pushforward of the monomial `r e^g` is the monomial `ρ r e^(φ g)`. -/
+/-- The pushforward of the monomial $`r e^g` is the monomial $`\rho r e^{\varphi g}`. -/
 @[simp]
 theorem map_single (g : H) (r : R) : map ρ φ hφ (single g r) = single (φ g) (ρ r) := by
   rw [← ofFinsupp_single, map_ofFinsupp, Finsupp.mapRange_single, Finsupp.mapDomain_single,
@@ -424,9 +433,9 @@ section Geometric
 variable [AddGroup H] [AddGroup H'] {N : H →+ ℝ} {N' : H' →+ ℝ} [AddMonoid R] [AddCommMonoid S]
   (ρ : R →+ S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
 
-/-- **The pushforward of a geometric series is a geometric series.** Pushing `∑ₖ r e^(k h)` forward
-along `φ` gives `∑ₖ ρ r e^(k φ h)`: the period of `φ h` is positive, so the multiples of `h` lie
-in distinct fibres of `φ`. -/
+/-- *The pushforward of a geometric series is a geometric series.* Pushing $`\sum_k r e^{k h}`
+forward along {lean}`φ` gives $`\sum_k \rho r e^{k \varphi h}`: the period of {lean}`φ h` is
+positive, so the multiples of {lean}`h` lie in distinct fibres of {lean}`φ`. -/
 @[simp]
 theorem map_geometric {h : H} (hh : 0 < N h) (r : R) :
     map ρ φ hφ (geometric N hh r) =
@@ -462,8 +471,9 @@ section Restriction
 
 variable [AddZeroClass H'] {N' : H' →+ ℝ}
 
-/-- The restriction of a Novikov series along an exponent homomorphism `φ` with finite kernel
-rescaling periods by a positive constant: the coefficient at `h` is the coefficient at `φ h`. -/
+/-- The restriction of a Novikov series along an exponent homomorphism {lean}`φ` with finite kernel
+rescaling periods by a positive constant: the coefficient at $`h` is the coefficient at
+$`\varphi h`. -/
 def comap (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
     (hker : (φ.ker : Set H).Finite) : NovikovSeries R H' N' →+ NovikovSeries R H N where
   toFun b :=
@@ -478,7 +488,8 @@ def comap (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
 
 variable (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hker : (φ.ker : Set H).Finite)
 
-/-- The coefficient of a restriction at `h` is the coefficient of the series at `φ h`. -/
+/-- The coefficient of a restriction at {lean}`h` is the coefficient of the series at {lean}`φ h`.
+-/
 @[simp]
 theorem coeff_comap (b : NovikovSeries R H' N') (h : H) :
     (comap φ hφ hker b).coeff h = b.coeff (φ h) := by
@@ -492,14 +503,15 @@ theorem support_comap (b : NovikovSeries R H' N') :
   ext
   simp
 
-/-- The restriction sends a series vanishing below the period cutoff `c * C` to a series
-vanishing below `C`, where `c > 0` is the period rescaling factor of `φ`. -/
+/-- The restriction sends a series vanishing below the period cutoff $`c \cdot C` to a series
+vanishing below {lean}`C`, where $`c > 0` is the period rescaling factor of {lean}`φ`. -/
 theorem coeff_comap_eq_zero_of_lt {c C : ℝ} (hc : 0 < c) (hcφ : ∀ h, N' (φ h) = c * N h)
     {b : NovikovSeries R H' N'} (hb : ∀ h', N' h' < c * C → b.coeff h' = 0) {h : H}
     (hh : N h < C) : (comap φ hφ hker b).coeff h = 0 :=
   hb _ ((hcφ h).symm ▸ mul_lt_mul_of_pos_left hh hc)
 
-/-- Restricting the monomial `r e^(φ h)` along an injective `φ` gives the monomial `r e^h`. -/
+/-- Restricting the monomial $`r e^{\varphi h}` along an injective {lean}`φ` gives the monomial
+$`r e^h`. -/
 @[simp]
 theorem comap_single_of_injective (hinj : Injective φ) (h : H) (r : R) :
     comap φ hφ hker (single (φ h) r) = single h r := by
@@ -509,7 +521,7 @@ theorem comap_single_of_injective (hinj : Injective φ) (h : H) (r : R) :
   · rw [hg, coeff_single_same, coeff_single_same]
   · rw [coeff_single_of_ne (hinj.ne hg) r, coeff_single_of_ne hg r]
 
-/-- Restricting a monomial whose exponent is not in the range of `φ` gives zero. -/
+/-- Restricting a monomial whose exponent is not in the range of {lean}`φ` gives zero. -/
 @[simp]
 theorem comap_single_of_notMem_range {g : H'} (hg : g ∉ Set.range φ) (r : R) :
     comap φ hφ hker (single g r) = 0 := by
@@ -532,9 +544,10 @@ theorem comap_map_of_injective [AddCommMonoid S] (ρ : R →+ S) (hinj : Injecti
   ext h
   rw [coeff_comap, coeff_map_of_injective _ _ _ hinj, coeff_map_id_right]
 
-/-- **A series supported in the range of an injective homomorphism is the pushforward of its
-restriction.** If the exponents of nonzero coefficient of `b` lie in the range of an injective
-`φ`, then pushing the restriction of `b` along `φ` forward gives back `b`. -/
+/-- *A series supported in the range of an injective homomorphism is the pushforward of its
+restriction.* If the exponents of nonzero coefficient of {lean}`b` lie in the range of an injective
+{lean}`φ`, then pushing the restriction of {lean}`b` along {lean}`φ` forward gives back {lean}`b`.
+-/
 theorem map_comap_of_support_subset {M : Type*} [AddCommMonoid M] (hinj : Injective φ)
     {b : NovikovSeries M H' N'} (hb : b.support ⊆ range φ) :
     map (AddMonoidHom.id M) φ hφ (comap φ hφ hker b) = b := by
@@ -573,9 +586,9 @@ section LinearEquiv
 variable [AddZeroClass H] {N : H →+ ℝ} [Semiring R] {V W : Type*} [AddCommMonoid V]
   [Module R V] [AddCommMonoid W] [Module R W]
 
-/-- A linear equivalence of coefficients, applied coefficientwise to Novikov series: the
-pushforward `TauCeti.NovikovSeries.map` along `e` and the identity of exponents, which is linear
-for the ground-ring actions. -/
+/-- A linear equivalence of coefficients, applied coefficientwise to Novikov series: the pushforward
+{name}`TauCeti.NovikovSeries.map` along {lean}`e` and the identity of exponents, which is linear for
+the ground-ring actions. -/
 def mapLinearEquiv (e : V ≃ₗ[R] W) : NovikovSeries V H N ≃ₗ[R] NovikovSeries W H N where
   toFun := map e.toAddEquiv.toAddMonoidHom (AddMonoidHom.id H) exists_period_rescale_id
   invFun := map e.symm.toAddEquiv.toAddMonoidHom (AddMonoidHom.id H) exists_period_rescale_id
@@ -584,35 +597,37 @@ def mapLinearEquiv (e : V ≃ₗ[R] W) : NovikovSeries V H N ≃ₗ[R] NovikovSe
   map_add' := map_add _
   map_smul' c v := by ext h; simp
 
-/-- `mapLinearEquiv e` is the pushforward along `e` and the identity of exponents. -/
+/-- {name}`TauCeti.NovikovSeries.mapLinearEquiv` {lean}`e` is the pushforward along {lean}`e` and
+the identity of exponents. -/
 theorem mapLinearEquiv_apply (e : V ≃ₗ[R] W) (v : NovikovSeries V H N) :
     mapLinearEquiv e v =
       map e.toAddEquiv.toAddMonoidHom (AddMonoidHom.id H) exists_period_rescale_id v := by
   ext h
   simp [mapLinearEquiv]
 
-/-- The coefficients of `mapLinearEquiv e v` are the images under `e` of those of `v`. -/
+/-- The coefficients of {lean}`mapLinearEquiv e v` are the images under {lean}`e` of those of
+{lean}`v`. -/
 @[simp]
 theorem coeff_mapLinearEquiv (e : V ≃ₗ[R] W) (v : NovikovSeries V H N) (h : H) :
     (mapLinearEquiv e v).coeff h = e (v.coeff h) := by
   simp [mapLinearEquiv]
 
-/-- A coefficient of `mapLinearEquiv e v` vanishes exactly when that of `v` does, so the two series
-have the same support. -/
+/-- A coefficient of {lean}`mapLinearEquiv e v` vanishes exactly when that of {lean}`v` does, so the
+two series have the same support. -/
 theorem coeff_mapLinearEquiv_eq_zero_iff (e : V ≃ₗ[R] W) (v : NovikovSeries V H N) (h : H) :
     (mapLinearEquiv e v).coeff h = 0 ↔ v.coeff h = 0 := by
   rw [coeff_mapLinearEquiv, LinearEquiv.map_eq_zero_iff]
 
-/-- The coefficients of `(mapLinearEquiv e).symm w` are the images under `e.symm` of those of
-`w`. -/
+/-- The coefficients of {lean}`(mapLinearEquiv e).symm w` are the images under {lean}`e.symm` of
+those of {lean}`w`. -/
 @[simp]
 theorem coeff_mapLinearEquiv_symm (e : V ≃ₗ[R] W) (w : NovikovSeries W H N) (h : H) :
     ((mapLinearEquiv e).symm w).coeff h = e.symm (w.coeff h) := by
   simp [mapLinearEquiv]
 
-/-- **Coefficientwise linear equivalences commute with pushforward of exponents.** Applying `e` to
-the coefficients of a series and then pushing it forward along `φ` is pushing it forward and then
-applying `e`. -/
+/-- *Coefficientwise linear equivalences commute with pushforward of exponents.* Applying {lean}`e`
+to the coefficients of a series and then pushing it forward along {lean}`φ` is pushing it forward
+and then applying {lean}`e`. -/
 theorem map_mapLinearEquiv {H' : Type*} [AddZeroClass H'] {N' : H' →+ ℝ} (e : V ≃ₗ[R] W)
     (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (v : NovikovSeries V H N) :
     map (AddMonoidHom.id W) φ hφ (mapLinearEquiv e v) =
@@ -639,15 +654,15 @@ def piLinearEquiv : NovikovSeries (∀ i, M i) H N ≃ₗ[R] (∀ i, NovikovSeri
   map_add' v w := by ext i h; rfl
   map_smul' c v := by ext i h; rfl
 
-/-- The `i`-th series of `piLinearEquiv R v` has the `i`-th components of the coefficients of
-`v`. -/
+/-- The {lean}`i`-th series of {lean}`piLinearEquiv R v` has the {lean}`i`-th components of the
+coefficients of {lean}`v`. -/
 @[simp]
 theorem coeff_piLinearEquiv_apply (v : NovikovSeries (∀ i, M i) H N) (i : ι) (h : H) :
     (piLinearEquiv R v i).coeff h = v.coeff h i :=
   (rfl)
 
-/-- The coefficients of `(piLinearEquiv R).symm v` collect the coefficients of the series
-`v i`. -/
+/-- The coefficients of {lean}`(piLinearEquiv R).symm v` collect the coefficients of the series
+{lean}`v i`. -/
 @[simp]
 theorem coeff_piLinearEquiv_symm_apply (v : ∀ i, NovikovSeries (M i) H N) (h : H) (i : ι) :
     ((piLinearEquiv R).symm v).coeff h i = (v i).coeff h :=
@@ -659,14 +674,15 @@ def basisCoords (b : Module.Basis ι R V) :
     NovikovSeries V H N ≃ₗ[R] (ι → NovikovSeries R H N) :=
   (mapLinearEquiv b.equivFun).trans (piLinearEquiv R)
 
-/-- The `i`-th coordinate series has the `i`-th basis coordinates of the coefficients. -/
+/-- The {lean}`i`-th coordinate series has the {lean}`i`-th basis coordinates of the coefficients.
+-/
 @[simp]
 theorem coeff_basisCoords (b : Module.Basis ι R V) (v : NovikovSeries V H N) (i : ι) (h : H) :
     (basisCoords b v i).coeff h = b.repr (v.coeff h) i := by
   simp [basisCoords]
 
 /-- A family of scalar series is the coordinates of the series with coefficients
-`∑ i, (v i)_h • b i`. -/
+$`\sum_i (v(i))_h \cdot b(i)`. -/
 @[simp]
 theorem coeff_basisCoords_symm [Fintype ι] (b : Module.Basis ι R V)
     (v : ι → NovikovSeries R H N) (h : H) :

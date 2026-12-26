@@ -14,60 +14,66 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.RingTheory.GradedAlgebra.RingHom
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.GradedAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted homogeneity under substitution and evaluation
 
-Give the variable `i` the weight `w i`, and substitute for it a polynomial that is weighted
-homogeneous of weight `w i` for weights `v` on the target variables. A weighted homogeneous
-polynomial of weight `m` then becomes weighted homogeneous of weight `m` for the weights `v`. The
-homogeneous case is `v = 1`: substituting polynomials homogeneous of degree `w i` turns a weighted
-homogeneous polynomial of weight `m` into a homogeneous polynomial of degree `m`. In this case,
-when the substitution is injective, the converse holds: a polynomial whose substitution is
-homogeneous of degree `m` is itself weighted homogeneous of weight `m`.
+Give the variable $`i` the weight $`w(i)`, and substitute for it a polynomial that is weighted
+homogeneous of weight $`w(i)` for weights $`v` on the target variables. A weighted homogeneous
+polynomial of weight $`m` then becomes weighted homogeneous of weight $`m` for the weights $`v`. The
+homogeneous case is $`v = 1`: substituting polynomials homogeneous of degree $`w(i)` turns a
+weighted homogeneous polynomial of weight $`m` into a homogeneous polynomial of degree $`m`. In this
+case, when the substitution is injective, the converse holds: a polynomial whose substitution is
+homogeneous of degree $`m` is itself weighted homogeneous of weight $`m`.
 
-The motivating substitution sends the variable `i` of `MvPolynomial (Fin n) R` to the elementary
-symmetric polynomial `eᵢ₊₁`, which is homogeneous of degree `i + 1`
-(`MvPolynomial.isHomogeneous_esymm`). By the fundamental theorem of symmetric polynomials it is
-injective, so the expression of a homogeneous symmetric polynomial in the elementary symmetric
-polynomials is weighted homogeneous for the weights `i + 1`. The coefficients of a product
-`∏ (X - C Ψ)` of linear factors with homogeneous constant terms of a common degree `m` supply
-such symmetric polynomials (`MvPolynomial.isHomogeneous_coeff_prod_X_sub_C`).
+The motivating substitution sends the variable $`i` of {name}`MvPolynomial` in the variables
+$`\operatorname{Fin}(n)` over $`R` to the elementary symmetric polynomial $`e_{i+1}`, which is
+homogeneous of degree $`i + 1`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Symmetric.Homogeneous")}`MvPolynomial.isHomogeneous_esymm`).
+By the fundamental theorem of symmetric polynomials it is injective, so the expression of a
+homogeneous symmetric polynomial in the elementary symmetric polynomials is weighted homogeneous for
+the weights $`i + 1`. The coefficients of a product $`\prod (X - C(\Psi))` of linear factors with
+homogeneous constant terms of a common degree $`m` supply such symmetric polynomials
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic")}`MvPolynomial.isHomogeneous_coeff_prod_X_sub_C`).
 
-More generally, evaluating a weighted homogeneous polynomial of weight `m` at elements of the
-graded pieces of weights `w i` of any graded algebra lands in its graded piece of weight `m`; when
-this evaluation is injective, only polynomials of weight `m` land there.
-Conversely, the weighted homogeneous components of a polynomial over `R` are read off from the
-substitution `X i ↦ X i * T ^ w i` into polynomials in an auxiliary variable `T`: the coefficient
-of `T ^ n` is the component of weight `n`. This detects homogeneity of an ideal from its
-stability under such substitutions, as for the ideal of relations of the Lazard ring. More
-generally, for weights in any additive commutative monoid `M`, substituting `x i * T ^ w i` into
-the monoid algebra `A[M]` gives as the coefficient of `T ^ n` the value at `x` of the component of
-weight `n`; integer weights give Laurent polynomials. Specialising `T` to an
-element `t` with pairwise distinct powers multiplies the coefficient of each monomial by `t` to the
-power of its weight, so a polynomial that this substitution multiplies by `t ^ n` is weighted
-homogeneous of weight `n`. Conversely, scaling the coordinates `x i` of a point by `c ^ w i`
-scales the value of a polynomial of weight `n` by `c ^ n`. Mapping the coefficients preserves
-weighted homogeneity, and an injective coefficient map also reflects it.
+More generally, evaluating a weighted homogeneous polynomial of weight $`m` at elements of the
+graded pieces of weights $`w(i)` of any graded algebra lands in its graded piece of weight $`m`;
+when this evaluation is injective, only polynomials of weight $`m` land there. Conversely, the
+weighted homogeneous components of a polynomial over $`R` are read off from the substitution
+$`X(i) \mapsto X(i) \cdot T^{w(i)}` into polynomials in an auxiliary variable $`T`: the coefficient
+of $`T^n` is the component of weight $`n`. This detects homogeneity of an ideal from its stability
+under such substitutions, as for the ideal of relations of the Lazard ring. More generally, for
+weights in any additive commutative monoid $`M`, substituting $`x(i) \cdot T^{w(i)}` into the monoid
+algebra $`A[M]` gives as the coefficient of $`T^n` the value at $`x` of the component of weight
+$`n`; integer weights give Laurent polynomials. Specialising $`T` to an element $`t` with pairwise
+distinct powers multiplies the coefficient of each monomial by $`t` to the power of its weight, so a
+polynomial that this substitution multiplies by $`t^n` is weighted homogeneous of weight $`n`.
+Conversely, scaling the coordinates $`x(i)` of a point by $`c^w i` scales the value of a polynomial
+of weight $`n` by $`c^n`. Mapping the coefficients preserves weighted homogeneity, and an injective
+coefficient map also reflects it.
 
-Evaluating at a point is the substitution of constants. A weighted homogeneous polynomial of
-nonzero weight vanishes wherever its variables of nonzero weight vanish, and the value of one of
-weight zero (for canonically ordered weights) ignores the variables of nonzero weight. With the
-indicator weight of a block `b` of variables `X_{b,l}`, so that weighted homogeneity is
-homogeneity in block `b`: a polynomial that does not vanish at a point with zero block `b` has
-degree zero in block `b`, and the blocks of degree zero can be replaced simultaneously by
-arbitrary vectors without changing the value. The degrees in all the blocks `l` of variables
-`X_{a,l}` of the second factor are prescribed at once by the vector-valued weight
-`Pi.single l 1 : κ → ℕ` of `X_{a,l}`: a polynomial is weighted homogeneous of weight `d : κ → ℕ`
-for it exactly when each of its monomials has degree `d l` in every block `l`.
+Evaluating at a point is the substitution of constants. A weighted homogeneous polynomial of nonzero
+weight vanishes wherever its variables of nonzero weight vanish, and the value of one of weight zero
+(for canonically ordered weights) ignores the variables of nonzero weight. With the indicator weight
+of a block $`b` of variables $`X_{b,l}`, so that weighted homogeneity is homogeneity in block $`b`:
+a polynomial that does not vanish at a point with zero block $`b` has degree zero in block $`b`, and
+the blocks of degree zero can be replaced simultaneously by arbitrary vectors without changing the
+value. The degrees in all the blocks $`l` of variables $`X_{a,l}` of the second factor are
+prescribed at once by the vector-valued weight
+$`\operatorname{Pi.single}(l, 1) : \kappa \to \mathbb{N}` ({name}`Pi.single`) of $`X_{a,l}`: a
+polynomial is weighted homogeneous of weight $`d : \kappa \to \mathbb{N}` for it exactly when each
+of its monomials has degree $`d(l)` in every block $`l`.
 
 A polynomial algebra presentation also transports the weighted grading to its target: the
 images of the homogeneous pieces form an internal graded algebra. A ring map from an integral
 polynomial algebra with this grading preserves degrees exactly when the images of its variables
 have the prescribed degrees, allowing additive regrading of the target.
 
-Over a semiring without zero divisors, the lowest weighted homogeneous components of two
-polynomials multiply to a nonzero component of their product. So, for weights in `ℝ≥0∞`, the
+Over a semiring without zero divisors, the lowest weighted homogeneous components of two polynomials
+multiply to a nonzero component of their product. So, for weights in $`\mathbb{R}\ge0\infty`, the
 least weight of a monomial of a product is the sum of the least weights for the factors.
 
 For weights in a sup-semilattice with a bottom element, sums and products satisfy the usual upper
@@ -76,19 +82,19 @@ at the sum of the maximal weights is the product of the maximal-weight component
 zero divisors make this component zero. Injective coefficient maps preserve weighted degrees.
 
 For canonically ordered weights with truncated subtraction, the weighted homogeneous component of
-weight `n` of a product `p * q` with `q` weighted homogeneous of weight `d` is the component of
-weight `n - d` of `p` times `q` when `d ≤ n`, and zero otherwise. This splits an element of an
-ideal generated by weighted homogeneous elements into multiples of the generators of matching
+weight $`n` of a product $`p \cdot q` with $`q` weighted homogeneous of weight $`d` is the component
+of weight $`n - d` of $`p` times $`q` when $`d \le n`, and zero otherwise. This splits an element of
+an ideal generated by weighted homogeneous elements into multiples of the generators of matching
 weight.
 
-When every variable has positive weight in `ℕ`, every variable occurring in a weighted homogeneous
-polynomial of weight `m` that lies in the square of `idealOfVars σ R` has weight strictly less than
-`m`.
+When every variable has positive weight in $`\mathbb{N}`, every variable occurring in a weighted
+homogeneous polynomial of weight $`m` that lies in the square of
+$`\operatorname{idealOfVars}(\sigma, R)` has weight strictly less than $`m`.
 
-For nonnegative weights in an ordered monoid, such as `ℤ`, the weighted homogeneous pieces of
-negative weight vanish; for positive weights, the piece of weight zero consists of the constants.
-So the weighted grading of `MvPolynomial σ R` is concentrated in nonnegative weights, with
-degree-zero part `R`.
+For nonnegative weights in an ordered monoid, such as $`\mathbb{Z}`, the weighted homogeneous pieces
+of negative weight vanish; for positive weights, the piece of weight zero consists of the constants.
+So the weighted grading of {name}`MvPolynomial` in the variables $`\sigma` over $`R` is
+concentrated in nonnegative weights, with degree-zero part $`R`.
 
 Renaming variables preserves weighted homogeneity when it preserves the variable weights;
 an index equivalence also reflects it for the pulled-back weights. For nonzero natural weights
@@ -96,85 +102,90 @@ with a finite degree sublevel, the piece of that degree is a finitely generated 
 
 ## Main results
 
-* `MvPolynomial.IsWeightedHomogeneous.rename`: weight-preserving renaming preserves weighted
-  homogeneity.
-* `MvPolynomial.isWeightedHomogeneous_rename_equiv_iff`: renaming by an equivalence transports
-  weighted homogeneity using the pulled-back weights.
-* `MvPolynomial.weightedHomogeneousSubmodule_fg_of_finite_le`: nonzero natural weights with a
-  finite sublevel have finitely generated weighted pieces.
-
-* `MvPolynomial.IsWeightedHomogeneous.eval₂_mem`, `MvPolynomial.IsWeightedHomogeneous.aeval_mem`:
-  evaluation at elements of graded pieces of the weights of the variables preserves weighted
-  homogeneity.
-* `MvPolynomial.IsWeightedHomogeneous.aeval`: substituting polynomials that are weighted
-  homogeneous of the weights of the variables preserves weighted homogeneity.
-* `MvPolynomial.weightedHomogeneousComponent_aeval`: such a substitution commutes with taking
-  weighted homogeneous components.
-* `MvPolynomial.aeval_weightedHomogeneousComponent`: evaluation at elements of graded pieces of
-  the weights of the variables carries weighted homogeneous components to graded components.
-* `MvPolynomial.isWeightedHomogeneous_of_isHomogeneous_aeval`: the converse of the homogeneous
-  case, for an injective substitution.
-* `MvPolynomial.isWeightedHomogeneous_of_aeval_mem`: for an injective evaluation at elements of
-  graded pieces of the weights of the variables, a polynomial whose value lies in the graded piece
-  of weight `m` is weighted homogeneous of weight `m`.
-* `MvPolynomial.isWeightedHomogeneous_of_aeval_C_pow_mul_X_eq`: a polynomial that the
-  substitution `X i ↦ t ^ w i • X i` multiplies by `t ^ n` is weighted homogeneous of weight `n`,
-  when the powers of `t` are pairwise distinct.
-* `MvPolynomial.IsWeightedHomogeneous.aeval_pow_mul`: multiplying each coordinate `x i` by
-  `c ^ w i` multiplies the value of a polynomial of weight `m` by `c ^ m`.
-* `MvPolynomial.IsWeightedHomogeneous.map`, `MvPolynomial.isWeightedHomogeneous_map_iff`:
-  coefficient maps preserve weighted homogeneity, and injective ones reflect it.
-* `MvPolynomial.coeff_aeval_single`: for weights in an additive commutative monoid `M`, the
-  coefficient of `T ^ n` in the substitution `X i ↦ x i * T ^ w i` into `A[M]` is the value at `x`
-  of the weighted homogeneous component of weight `n`.
-* `MvPolynomial.isWeightedHomogeneous_of_aeval_single_eq`: at a point `x` where evaluation is
-  injective, a polynomial that the substitution `X i ↦ x i * T ^ w i` sends to its value at `x`
-  times `T ^ n` is weighted homogeneous of weight `n`.
-* `MvPolynomial.coeff_aeval_C_X_mul_X_pow`: the coefficient of `T ^ n` in the substitution
-  `X i ↦ X i * T ^ w i` is the weighted homogeneous component of weight `n`.
-* `MvPolynomial.IsWeightedHomogeneous.comp_weight`: an additive map of the weights preserves
+* {forward}`MvPolynomial.IsWeightedHomogeneous.rename`: weight-preserving renaming preserves
   weighted homogeneity.
-* `MvPolynomial.IsWeightedHomogeneous.const_mul_weight`,
-  `MvPolynomial.IsWeightedHomogeneous.mul_const_weight`: multiplying all weights and the weight by
-  a constant on the left or on the right preserves weighted homogeneity.
-* `MvPolynomial.IsHomogeneous.isWeightedHomogeneous_const`: a homogeneous polynomial of degree `k`
-  has weight `k • c` when every variable has weight `c`.
-* `MvPolynomial.IsWeightedHomogeneous.eval₂_eq_zero`: a polynomial of nonzero weight vanishes at
-  a point whose coordinates of nonzero weight vanish.
-* `MvPolynomial.IsWeightedHomogeneous.eq_zero_of_eval₂_ne_zero`: the block form, a nonzero value
-  at a point with zero block `b` forces degree zero in block `b`.
-* `MvPolynomial.IsWeightedHomogeneous.eval₂_congr`: the value of a polynomial of weight zero only
-  depends on the coordinates of weight zero.
-* `MvPolynomial.eval₂_congr_of_block_isWeightedHomogeneous_zero`: the block form, replacing all
-  blocks of degree zero simultaneously preserves the value.
-* `MvPolynomial.isWeightedHomogeneous_pi_single_snd_iff`: weighted homogeneity for the weights
-  `Pi.single l 1` prescribes the degree of every monomial in every block `l`.
-* `MvPolynomial.iInf_support_weight_mul`: without zero divisors, the least `ℝ≥0∞`-weight of a
-  monomial of a product is the sum of the least weights for the factors.
-* `MvPolynomial.IsWeightedHomogeneous.weightedHomogeneousComponent_mul_right`: the weighted
+* {forward}`MvPolynomial.isWeightedHomogeneous_rename_equiv_iff`: renaming by an equivalence
+  transports weighted homogeneity using the pulled-back weights.
+* {forward}`MvPolynomial.weightedHomogeneousSubmodule_fg_of_finite_le`: nonzero natural weights with
+  a finite sublevel have finitely generated weighted pieces.
+
+* {forward}`MvPolynomial.IsWeightedHomogeneous.eval₂_mem`,
+  {forward}`MvPolynomial.IsWeightedHomogeneous.aeval_mem`: evaluation at elements of graded pieces
+  of the weights of the variables preserves weighted homogeneity.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.aeval`: substituting polynomials that are weighted
+  homogeneous of the weights of the variables preserves weighted homogeneity.
+* {forward}`MvPolynomial.weightedHomogeneousComponent_aeval`: such a substitution commutes with
+  taking weighted homogeneous components.
+* {forward}`MvPolynomial.aeval_weightedHomogeneousComponent`: evaluation at elements of graded
+  pieces of the weights of the variables carries weighted homogeneous components to graded
+  components.
+* {forward}`MvPolynomial.isWeightedHomogeneous_of_isHomogeneous_aeval`: the converse of the
+  homogeneous case, for an injective substitution.
+* {forward}`MvPolynomial.isWeightedHomogeneous_of_aeval_mem`: for an injective evaluation at
+  elements of graded pieces of the weights of the variables, a polynomial whose value lies in the
+  graded piece of weight $`m` is weighted homogeneous of weight $`m`.
+* {forward}`MvPolynomial.isWeightedHomogeneous_of_aeval_C_pow_mul_X_eq`: a polynomial that the
+  substitution $`X i \mapsto t^w i \cdot X i` multiplies by $`t^n` is weighted homogeneous of weight
+  $`n`, when the powers of $`t` are pairwise distinct.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.aeval_pow_mul`: multiplying each coordinate $`x(i)`
+  by $`c^w i` multiplies the value of a polynomial of weight $`m` by $`c^m`.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.map`,
+  {forward}`MvPolynomial.isWeightedHomogeneous_map_iff`: coefficient maps preserve weighted
+  homogeneity, and injective ones reflect it.
+* {forward}`MvPolynomial.coeff_aeval_single`: for weights in an additive commutative monoid $`M`,
+  the coefficient of $`T^n` in the substitution $`X(i) \mapsto x(i) \cdot T^{w(i)}` into $`A[M]` is
+  the value at $`x` of the weighted homogeneous component of weight $`n`.
+* {forward}`MvPolynomial.isWeightedHomogeneous_of_aeval_single_eq`: at a point $`x` where evaluation
+  is injective, a polynomial that the substitution $`X(i) \mapsto x(i) \cdot T^{w(i)}` sends to its
+  value at $`x` times $`T^n` is weighted homogeneous of weight $`n`.
+* {forward}`MvPolynomial.coeff_aeval_C_X_mul_X_pow`: the coefficient of $`T^n` in the substitution
+  $`X(i) \mapsto X(i) \cdot T^{w(i)}` is the weighted homogeneous component of weight $`n`.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.comp_weight`: an additive map of the weights
+  preserves weighted homogeneity.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.const_mul_weight`,
+  {forward}`MvPolynomial.IsWeightedHomogeneous.mul_const_weight`: multiplying all weights and the
+  weight by a constant on the left or on the right preserves weighted homogeneity.
+* {forward}`MvPolynomial.IsHomogeneous.isWeightedHomogeneous_const`: a homogeneous polynomial of
+  degree $`k` has weight $`k \cdot c` when every variable has weight $`c`.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.eval₂_eq_zero`: a polynomial of nonzero weight
+  vanishes at a point whose coordinates of nonzero weight vanish.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.eq_zero_of_eval₂_ne_zero`: the block form, a nonzero
+  value at a point with zero block $`b` forces degree zero in block $`b`.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.eval₂_congr`: the value of a polynomial of weight
+  zero only depends on the coordinates of weight zero.
+* {forward}`MvPolynomial.eval₂_congr_of_block_isWeightedHomogeneous_zero`: the block form, replacing
+  all blocks of degree zero simultaneously preserves the value.
+* {forward}`MvPolynomial.isWeightedHomogeneous_pi_single_snd_iff`: weighted homogeneity for the
+  weights {name}`Pi.single` $`l` $`1` prescribes the degree of every monomial in every block $`l`.
+* {forward}`MvPolynomial.iInf_support_weight_mul`: without zero divisors, the least
+  $`\mathbb{R}\ge0\infty`-weight of a monomial of a product is the sum of the least weights for the
+  factors.
+* {forward}`MvPolynomial.IsWeightedHomogeneous.weightedHomogeneousComponent_mul_right`: the weighted
   homogeneous components of a product with a weighted homogeneous factor.
-* `MvPolynomial.exists_finsupp_sum_mul_eq_weightedHomogeneousComponent`: a weighted homogeneous
-  component of an element of an ideal generated by weighted homogeneous polynomials is a
+* {forward}`MvPolynomial.exists_finsupp_sum_mul_eq_weightedHomogeneousComponent`: a weighted
+  homogeneous component of an element of an ideal generated by weighted homogeneous polynomials is a
   combination of the generators with weighted homogeneous coefficients of complementary weight.
-* `MvPolynomial.weight_sub_weightedHomogeneousComponent_lt`: subtracting the weight-`δ`
-  component of a polynomial whose exponents have weight at most `δ` leaves exponents of weight
-  strictly less than `δ`.
-* `MvPolynomial.weight_sub_weightedHomogeneousComponent_add_sum_lt`: if every exponent `u` in
-  `P.support` has weight at most `δ`, subtracting the weight-`δ` component of `P` and adding
-  combinations `∑ j, g j * Q j`, with every exponent `x` of `g j` satisfying
-  `Finsupp.weight w x + e j = δ` and every exponent `y` of `Q j` satisfying
-  `Finsupp.weight w y < e j`, lowers the support weight bound strictly below `δ`.
-* `MvPolynomial.vars_weight_lt_of_isWeightedHomogeneous_of_mem_pow_idealOfVars`: for positive
-  weights in `ℕ`, every variable occurring in a weighted homogeneous polynomial of weight `m`
-  in `idealOfVars σ R ^ 2` has weight strictly less than `m`.
-* `MvPolynomial.weightedHomogeneousSubmodule_eq_bot_of_neg` and
-  `MvPolynomial.mem_bot_of_mem_weightedHomogeneousSubmodule_zero`: for nonnegative weights the
-  pieces of negative weight vanish, and for positive weights the piece of weight zero consists of
-  constants (`MvPolynomial.IsWeightedHomogeneous.eq_C_coeff_zero`).
+* {forward}`MvPolynomial.weight_sub_weightedHomogeneousComponent_lt`: subtracting the
+  weight-$`\delta` component of a polynomial whose exponents have weight at most $`\delta` leaves
+  exponents of weight strictly less than $`\delta`.
+* {forward}`MvPolynomial.weight_sub_weightedHomogeneousComponent_add_sum_lt`: if every exponent $`u`
+  in the support ({name}`MvPolynomial.support`) of $`P` has weight at most $`\delta`, subtracting
+  the weight-$`\delta` component of $`P` and adding combinations $`\sum_j g(j) \cdot Q(j)`, with
+  every exponent $`x` of $`g(j)` satisfying $`\operatorname{weight}_w(x) + e(j) = \delta`
+  ({name}`Finsupp.weight`) and every exponent $`y` of $`Q(j)` satisfying
+  $`\operatorname{weight}_w(y) < e(j)`, lowers the support weight bound strictly below
+  $`\delta`.
+* {forward}`MvPolynomial.vars_weight_lt_of_isWeightedHomogeneous_of_mem_pow_idealOfVars`: for
+  positive weights in $`\mathbb{N}`, every variable occurring in a weighted homogeneous polynomial
+  of weight $`m` in $`\operatorname{idealOfVars}(\sigma, R)^2` has weight strictly less than $`m`.
+* {forward}`MvPolynomial.weightedHomogeneousSubmodule_eq_bot_of_neg` and
+  {forward}`MvPolynomial.mem_bot_of_mem_weightedHomogeneousSubmodule_zero`: for nonnegative weights
+  the pieces of negative weight vanish, and for positive weights the piece of weight zero consists
+  of constants ({forward}`MvPolynomial.IsWeightedHomogeneous.eq_C_coeff_zero`).
 
 ## References
 
-* J.-H. Evertse, *An improvement of the quantitative subspace theorem*, Compositio Math. 101
+* J.-H. Evertse, _An improvement of the quantitative subspace theorem_, Compositio Math. 101
   (1996), §7, Lemma 26, for the block forms.
 -/
 
@@ -200,9 +211,9 @@ theorem coe_decompose_weightedHomogeneousSubmodule {M : Type*} [AddCommMonoid M]
   -- its `decompose'` field so that the explicit component formula applies.
   rw [← DirectSum.Decomposition.decompose'_eq, weightedDecomposition.decompose'_apply]
 
-/-- Evaluating a polynomial that is weighted homogeneous of weight `m`, along a ring homomorphism
-`f` with values in the graded piece `𝒜 0` of a graded ring, at elements `g i` of the graded pieces
-`𝒜 (w i)` gives an element of `𝒜 m`. -/
+/-- Evaluating a polynomial that is weighted homogeneous of weight {lean}`m`, along a ring
+homomorphism {lean}`f` with values in the graded piece {lean}`𝒜 0` of a graded ring, at elements
+$`g(i)` of the graded pieces $`\mathcal{A}(w(i))` gives an element of {lean}`𝒜 m`. -/
 theorem IsWeightedHomogeneous.eval₂_mem {M A S : Type*} [AddCommMonoid M] [CommSemiring A]
     [SetLike S A] [AddSubmonoidClass S A] {𝒜 : M → S} [SetLike.GradedMonoid 𝒜] {w : σ → M}
     {φ : MvPolynomial σ R} {m : M} (hφ : φ.IsWeightedHomogeneous w m) {f : R →+* A}
@@ -217,8 +228,8 @@ theorem IsWeightedHomogeneous.eval₂_mem {M A S : Type*} [AddCommMonoid M] [Com
     rw [eval₂_monomial, ← hr, Finsupp.weight_apply, Finsupp.sum, ← zero_add (∑ _ ∈ _, _)]
     exact SetLike.mul_mem_graded (hf r) (SetLike.prod_pow_mem_graded 𝒜 w g d fun i _ ↦ hg i)
 
-/-- Evaluating a polynomial that is weighted homogeneous of weight `m` at elements `g i` of the
-graded pieces `𝒜 (w i)` of a graded algebra gives an element of `𝒜 m`. -/
+/-- Evaluating a polynomial that is weighted homogeneous of weight {lean}`m` at elements $`g(i)` of
+the graded pieces $`\mathcal{A}(w(i))` of a graded algebra gives an element of {lean}`𝒜 m`. -/
 theorem IsWeightedHomogeneous.aeval_mem {M A S : Type*} [AddCommMonoid M] [CommSemiring A]
     [Algebra R A] [SetLike S A] [AddSubmonoidClass S A] [SMulMemClass S R A] {𝒜 : M → S}
     [SetLike.GradedMonoid 𝒜] {w : σ → M} {φ : MvPolynomial σ R} {m : M}
@@ -229,9 +240,10 @@ theorem IsWeightedHomogeneous.aeval_mem {M A S : Type*} [AddCommMonoid M] [CommS
   rw [Algebra.algebraMap_eq_smul_one]
   exact SMulMemClass.smul_mem r SetLike.GradedOne.one_mem
 
-/-- Substituting, for each variable `i`, a polynomial that is weighted homogeneous of weight
-`w i` for the weights `v` into a polynomial that is weighted homogeneous of weight `m` for the
-weights `w` gives a polynomial that is weighted homogeneous of weight `m` for the weights `v`. -/
+/-- Substituting, for each variable $`i`, a polynomial that is weighted homogeneous of weight
+$`w(i)` for the weights {lean}`v` into a polynomial that is weighted homogeneous of weight {lean}`m`
+for the weights {lean}`w` gives a polynomial that is weighted homogeneous of weight {lean}`m` for
+the weights {lean}`v`. -/
 theorem IsWeightedHomogeneous.aeval {M : Type*} [AddCommMonoid M] {w : σ → M} {v : τ → M}
     {φ : MvPolynomial σ R} {m : M} (hφ : φ.IsWeightedHomogeneous w m) {g : σ → MvPolynomial τ R}
     (hg : ∀ i, (g i).IsWeightedHomogeneous v (w i)) :
@@ -261,16 +273,16 @@ theorem isWeightedHomogeneous_rename_equiv_iff {M : Type*} [AddCommMonoid M]
   · intro hφ
     exact hφ.rename e fun i => by simp only [Function.comp_apply]
 
-/-- Weighted homogeneity is preserved by an additive map of the weights: if `φ` is weighted
-homogeneous of weight `m` for the weights `w`, it is weighted homogeneous of weight `r m` for the
-weights `r ∘ w`. For instance `r = Nat.castAddMonoidHom ℤ` turns natural weights into integer
-weights. -/
+/-- Weighted homogeneity is preserved by an additive map of the weights: if {lean}`φ` is weighted
+homogeneous of weight {lean}`m` for the weights {lean}`w`, it is weighted homogeneous of weight
+{lean}`r m` for the weights $`r \circ w`. For instance {forward_lean}`r = Nat.castAddMonoidHom ℤ`
+turns natural weights into integer weights. -/
 theorem IsWeightedHomogeneous.comp_weight {M N : Type*} [AddCommMonoid M] [AddCommMonoid N]
     {w : σ → M} {φ : MvPolynomial σ R} {m : M} (hφ : φ.IsWeightedHomogeneous w m) (r : M →+ N) :
     φ.IsWeightedHomogeneous (r ∘ w) (r m) := fun d hd ↦ by
   simp only [← hφ hd, Finsupp.weight_apply, map_finsuppSum, map_nsmul, Function.comp_apply]
 
-/-- Multiplying every weight and the weight on the left by a constant `c` preserves weighted
+/-- Multiplying every weight and the weight on the left by a constant {lean}`c` preserves weighted
 homogeneity. -/
 theorem IsWeightedHomogeneous.const_mul_weight {M : Type*} [NonUnitalNonAssocSemiring M]
     {w : σ → M} {φ : MvPolynomial σ R} {m : M} (hφ : φ.IsWeightedHomogeneous w m) (c : M) :
@@ -278,7 +290,7 @@ theorem IsWeightedHomogeneous.const_mul_weight {M : Type*} [NonUnitalNonAssocSem
   simpa only [AddMonoidHom.coe_mulLeft, Function.comp_def] using
     hφ.comp_weight (AddMonoidHom.mulLeft c)
 
-/-- Multiplying every weight and the weight on the right by a constant `c` preserves weighted
+/-- Multiplying every weight and the weight on the right by a constant {lean}`c` preserves weighted
 homogeneity. -/
 theorem IsWeightedHomogeneous.mul_const_weight {M : Type*} [NonUnitalNonAssocSemiring M]
     {w : σ → M} {φ : MvPolynomial σ R} {m : M} (hφ : φ.IsWeightedHomogeneous w m) (c : M) :
@@ -286,8 +298,8 @@ theorem IsWeightedHomogeneous.mul_const_weight {M : Type*} [NonUnitalNonAssocSem
   simpa only [AddMonoidHom.coe_mulRight, Function.comp_def] using
     hφ.comp_weight (AddMonoidHom.mulRight c)
 
-/-- A homogeneous polynomial of degree `k` is weighted homogeneous of weight `k • c` when every
-variable has the common weight `c`. -/
+/-- A homogeneous polynomial of degree {lean}`k` is weighted homogeneous of weight $`k \cdot c` when
+every variable has the common weight {lean}`c`. -/
 theorem IsHomogeneous.isWeightedHomogeneous_const {M : Type*} [AddCommMonoid M]
     {φ : MvPolynomial σ R} {k : ℕ} (hφ : φ.IsHomogeneous k) (c : M) :
     φ.IsWeightedHomogeneous (fun _ ↦ c) (k • c) := by
@@ -295,8 +307,8 @@ theorem IsHomogeneous.isWeightedHomogeneous_const {M : Type*} [AddCommMonoid M]
     IsWeightedHomogeneous.comp_weight hφ (multiplesHom M c)
 
 /-- Weighted homogeneous components do not change under an injective additive map of the weights:
-the component of weight `r m` for the weights `r ∘ w` is the component of weight `m` for the
-weights `w`. -/
+the component of weight {lean}`r m` for the weights $`r \circ w` is the component of weight
+{lean}`m` for the weights {lean}`w`. -/
 theorem weightedHomogeneousComponent_comp_weight {M N : Type*} [AddCommMonoid M]
     [AddCommMonoid N] (w : σ → M) {r : M →+ N} (hr : Function.Injective r) (m : M)
     (φ : MvPolynomial σ R) :
@@ -317,9 +329,10 @@ theorem weightedHomogeneousSubmodule_natCast (w : σ → ℕ) (n : ℕ) :
     Finsupp.weight_comp (Nat.castAddMonoidHom ℤ) w e
   simp only [mem_weightedHomogeneousSubmodule, IsWeightedHomogeneous, hcast, Nat.cast_inj]
 
-/-- **Evaluation at homogeneous elements is graded.** If `g i ∈ 𝒜 (w i)` for a graded ring `𝒜`,
-then evaluating at `g` the weighted homogeneous component of weight `m` of a polynomial `φ`, for
-the weights `w`, gives the component of degree `m` of the evaluation of `φ`. -/
+/-- *Evaluation at homogeneous elements is graded.* If {lean}`∀ i, g i ∈ 𝒜 (w i)` for a graded ring
+{lean}`𝒜`, then evaluating at {lean}`g` the weighted homogeneous component of weight {lean}`m` of a
+polynomial {lean}`φ`, for the weights {lean}`w`, gives the component of degree {lean}`m` of the
+evaluation of {lean}`φ`. -/
 theorem aeval_weightedHomogeneousComponent {M A S : Type*} [AddCommMonoid M] [DecidableEq M]
     [CommSemiring A] [Algebra R A] [SetLike S A] [AddSubmonoidClass S A] [SMulMemClass S R A]
     (𝒜 : M → S) [GradedRing 𝒜] {w : σ → M} {g : σ → A} (hg : ∀ i, g i ∈ 𝒜 (w i))
@@ -334,9 +347,10 @@ theorem aeval_weightedHomogeneousComponent {M A S : Type*} [AddCommMonoid M] [De
   -- `F φ` unfolds to `aeval g φ`.
   exact F.map_directSumDecompose (weightedHomogeneousSubmodule R w) 𝒜
 
-/-- Substituting, for each variable `i`, a polynomial that is weighted homogeneous of weight
-`w i` for the weights `v` commutes with taking weighted homogeneous components: the component of
-weight `m` of the substitution is the substitution of the component of weight `m`. -/
+/-- Substituting, for each variable $`i`, a polynomial that is weighted homogeneous of weight
+$`w(i)` for the weights {lean}`v` commutes with taking weighted homogeneous components: the
+component of weight {lean}`m` of the substitution is the substitution of the component of weight
+{lean}`m`. -/
 theorem weightedHomogeneousComponent_aeval {M : Type*} [AddCommMonoid M] {w : σ → M}
     {v : τ → M} {g : σ → MvPolynomial τ R} (hg : ∀ i, (g i).IsWeightedHomogeneous v (w i))
     (φ : MvPolynomial σ R) (m : M) :
@@ -348,10 +362,11 @@ theorem weightedHomogeneousComponent_aeval {M : Type*} [AddCommMonoid M] {w : σ
   -- `DirectSum.decompose` unfolds to the `decompose'` field of `weightedDecomposition`.
   exact (weightedDecomposition.decompose'_apply R v _ m).symm
 
-/-- **Weighted homogeneous components as coefficients.** For weights `w` in an additive
-commutative monoid `M`, substituting the monomial `x i * T ^ w i` of the monoid algebra `A[M]` for
-each variable `X i` turns a polynomial `φ` into an element of `A[M]` whose coefficient of `Tⁿ` is
-the value at `x` of the weighted homogeneous component of `φ` of weight `n`. -/
+/-- *Weighted homogeneous components as coefficients.* For weights {lean}`w` in an additive
+commutative monoid {lean}`M`, substituting the monomial $`x(i) \cdot T^{w(i)}` of the monoid algebra
+$`A[M]` for each variable $`X(i)` turns a polynomial {lean}`φ` into an element of $`A[M]` whose
+coefficient of $`T^n` is the value at {lean}`x` of the weighted homogeneous component of {lean}`φ`
+of weight {lean}`n`. -/
 @[simp]
 theorem coeff_aeval_single {M : Type*} [AddCommMonoid M] {A : Type*} [CommSemiring A]
     [Algebra R A] (w : σ → M) (x : σ → A) (φ : MvPolynomial σ R) (n : M) :
@@ -369,9 +384,9 @@ theorem coeff_aeval_single {M : Type*} [AddCommMonoid M] {A : Type*} [CommSemiri
   simpa only [AlgHom.coe_restrictScalars', AddMonoidAlgebra.lift_single, MonoidHom.one_apply,
     smul_eq_mul, mul_one] using h.symm
 
-/-- For weights `w` in an additive commutative monoid `M`, the substitution
-`X i ↦ x i * T ^ w i` into the monoid algebra `A[M]` vanishes exactly when every weighted
-homogeneous component of `φ` vanishes at `x`. -/
+/-- For weights {lean}`w` in an additive commutative monoid {lean}`M`, the substitution
+$`X(i) \mapsto x(i) \cdot T^{w(i)}` into the monoid algebra $`A[M]` vanishes exactly when every
+weighted homogeneous component of {lean}`φ` vanishes at {lean}`x`. -/
 theorem aeval_single_eq_zero_iff {M : Type*} [AddCommMonoid M] {A : Type*} [CommSemiring A]
     [Algebra R A] (w : σ → M) (x : σ → A) (φ : MvPolynomial σ R) :
     aeval (fun i ↦ AddMonoidAlgebra.single (w i) (x i) : σ → AddMonoidAlgebra A M) φ = 0 ↔
@@ -379,10 +394,11 @@ theorem aeval_single_eq_zero_iff {M : Type*} [AddCommMonoid M] {A : Type*} [Comm
   simp only [← AddMonoidAlgebra.coeff_inj, Finsupp.ext_iff, coeff_aeval_single,
     AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
 
-/-- **A scaling identity at an injective point detects weighted homogeneity.** Let `x` be a point
-of a commutative `R`-algebra `A` at which the evaluation of polynomials is injective. For weights
-`w` in an additive commutative monoid `M`, if the substitution `X i ↦ x i * T ^ w i` into the
-monoid algebra `A[M]` sends `φ` to `φ(x) * Tⁿ`, then `φ` is weighted homogeneous of weight `n`. -/
+/-- *A scaling identity at an injective point detects weighted homogeneity.* Let {lean}`x` be a
+point of a commutative {lean}`R`-algebra {lean}`A` at which the evaluation of polynomials is
+injective. For weights {lean}`w` in an additive commutative monoid {lean}`M`, if the substitution
+$`X(i) \mapsto x(i) \cdot T^{w(i)}` into the monoid algebra $`A[M]` sends {lean}`φ` to
+$`\varphi(x) \cdot T^n`, then {lean}`φ` is weighted homogeneous of weight {lean}`n`. -/
 theorem isWeightedHomogeneous_of_aeval_single_eq {M : Type*} [AddCommMonoid M] {A : Type*}
     [CommSemiring A] [Algebra R A] {w : σ → M} {x : σ → A}
     (hx : Function.Injective (aeval (R := R) x)) {φ : MvPolynomial σ R} {n : M}
@@ -393,9 +409,9 @@ theorem isWeightedHomogeneous_of_aeval_single_eq {M : Type*} [AddCommMonoid M] {
   rw [coeff_aeval_single, AddMonoidAlgebra.coeff_single, Finsupp.single_eq_same] at hcomp
   simpa only [hx hcomp] using weightedHomogeneousComponent_isWeightedHomogeneous (w := w) n φ
 
-/-- **Weighted homogeneous components as coefficients.** Substituting `X i * T ^ w i` for each
-variable `X i` turns a polynomial into a polynomial in `T` whose coefficient of `Tⁿ` is its
-weighted homogeneous component of weight `n`. -/
+/-- *Weighted homogeneous components as coefficients.* Substituting $`X(i) \cdot T^{w(i)}` for each
+variable $`X(i)` turns a polynomial into a polynomial in $`T` whose coefficient of $`T^n` is its
+weighted homogeneous component of weight {lean}`n`. -/
 @[simp]
 theorem coeff_aeval_C_X_mul_X_pow (w : σ → ℕ) (φ : MvPolynomial σ R) (n : ℕ) :
     (MvPolynomial.aeval (fun i ↦ Polynomial.C (X i) * Polynomial.X ^ w i) φ).coeff n =
@@ -414,8 +430,8 @@ theorem isWeightedHomogeneous_of_aeval_C_X_mul_X_pow_eq {w : σ → ℕ}
   simp only [ite_true] at hcomp
   simpa only [hcomp] using weightedHomogeneousComponent_isWeightedHomogeneous (w := w) n φ
 
-/-- For integer weights `w`, the substitution `X i ↦ x i * T ^ w i` vanishes exactly when every
-weighted homogeneous component of `φ` vanishes at `x`. -/
+/-- For integer weights {lean}`w`, the substitution $`X(i) \mapsto x(i) \cdot T^{w(i)}` vanishes
+exactly when every weighted homogeneous component of {lean}`φ` vanishes at {lean}`x`. -/
 theorem aeval_C_mul_T_eq_zero_iff {A : Type*} [CommSemiring A] [Algebra R A] (w : σ → ℤ)
     (x : σ → A) (φ : MvPolynomial σ R) :
     aeval (fun i ↦
@@ -423,17 +439,17 @@ theorem aeval_C_mul_T_eq_zero_iff {A : Type*} [CommSemiring A] [Algebra R A] (w 
       ∀ n, aeval x (weightedHomogeneousComponent w n φ) = 0 := by
   simpa only [← LaurentPolynomial.single_eq_C_mul_T] using aeval_single_eq_zero_iff w x φ
 
-/-- Substituting `t ^ w i • X i` for each variable `X i` multiplies the coefficient of every
-monomial by `t` to the power of its weight. -/
+/-- Substituting $`t^w i \cdot X i` for each variable $`X(i)` multiplies the coefficient of every
+monomial by {lean}`t` to the power of its weight. -/
 theorem coeff_aeval_C_pow_mul_X (t : R) (w : σ → ℕ) (φ : MvPolynomial σ R) (d : σ →₀ ℕ) :
     (aeval (fun i ↦ C (t ^ w i) * X i) φ).coeff d = t ^ Finsupp.weight w d * φ.coeff d := by
   rw [← rescale_eq_aeval, coeff_rescale]
   simp only [Finsupp.prod, Finsupp.weight_apply, Finsupp.sum, ← pow_mul',
     Finset.prod_pow_eq_pow_sum, smul_eq_mul]
 
-/-- **Weighted homogeneity from scaling.** If the powers of `t` are pairwise distinct and
-substituting `t ^ w i • X i` for each variable `X i` multiplies `φ` by `t ^ n`, then `φ` is
-weighted homogeneous of weight `n`. -/
+/-- *Weighted homogeneity from scaling.* If the powers of {lean}`t` are pairwise distinct and
+substituting $`t^w i \cdot X i` for each variable $`X(i)` multiplies {lean}`φ` by $`t^n`, then
+{lean}`φ` is weighted homogeneous of weight {lean}`n`. -/
 theorem isWeightedHomogeneous_of_aeval_C_pow_mul_X_eq [IsCancelMulZero R] {t : R}
     (ht : Function.Injective (t ^ · : ℕ → R)) {w : σ → ℕ} {φ : MvPolynomial σ R} {n : ℕ}
     (h : aeval (fun i ↦ C (t ^ w i) * X i) φ = C (t ^ n) * φ) :
@@ -442,9 +458,10 @@ theorem isWeightedHomogeneous_of_aeval_C_pow_mul_X_eq [IsCancelMulZero R] {t : R
   rw [coeff_aeval_C_pow_mul_X, coeff_C_mul] at hd'
   exact ht (mul_right_cancel₀ hd hd')
 
-/-- **Weighted homogeneity from a graded evaluation.** If `g i` lies in the graded piece
-`𝒜 (w i)` of a graded ring for every variable `i` and evaluation at `g` is injective, then a
-polynomial whose evaluation at `g` lies in `𝒜 m` is weighted homogeneous of weight `m`. -/
+/-- *Weighted homogeneity from a graded evaluation.* If $`g(i)` lies in the graded piece
+$`\mathcal{A}(w(i))` of a graded ring for every variable $`i` and evaluation at {lean}`g` is
+injective, then a polynomial whose evaluation at {lean}`g` lies in {lean}`𝒜 m` is weighted
+homogeneous of weight {lean}`m`. -/
 theorem isWeightedHomogeneous_of_aeval_mem {M A S : Type*} [AddCommMonoid M] [CommSemiring A]
     [Algebra R A] [SetLike S A] [AddSubmonoidClass S A] [SMulMemClass S R A] (𝒜 : M → S)
     [DecidableEq M] [GradedRing 𝒜] {w : σ → M} {g : σ → A} (hg : ∀ i, g i ∈ 𝒜 (w i))
@@ -457,10 +474,10 @@ theorem isWeightedHomogeneous_of_aeval_mem {M A S : Type*} [AddCommMonoid M] [Co
   rw [← hinj key]
   exact weightedHomogeneousComponent_isWeightedHomogeneous m φ
 
-/-- **Weighted homogeneity from homogeneity of a substitution.** If `g i` is homogeneous of
-degree `w i` for every variable `i` and substitution of the `g i` is injective, then a polynomial
-whose substitution is homogeneous of degree `m` is weighted homogeneous of weight `m`. This is the
-case of `isWeightedHomogeneous_of_aeval_mem` for the grading by total degree. -/
+/-- *Weighted homogeneity from homogeneity of a substitution.* If $`g(i)` is homogeneous of degree
+$`w(i)` for every variable $`i` and substitution of the $`g(i)` is injective, then a polynomial
+whose substitution is homogeneous of degree {lean}`m` is weighted homogeneous of weight {lean}`m`.
+This is the case of {name}`isWeightedHomogeneous_of_aeval_mem` for the grading by total degree. -/
 theorem isWeightedHomogeneous_of_isHomogeneous_aeval {w : σ → ℕ} {g : σ → MvPolynomial τ R}
     (hg : ∀ i, (g i).IsHomogeneous (w i)) (hinj : Function.Injective (aeval (R := R) g))
     {φ : MvPolynomial σ R} {m : ℕ} (h : (aeval g φ).IsHomogeneous m) :
@@ -469,8 +486,8 @@ theorem isWeightedHomogeneous_of_isHomogeneous_aeval {w : σ → ℕ} {g : σ �
   isWeightedHomogeneous_of_aeval_mem (homogeneousSubmodule τ R)
     (fun i ↦ (mem_homogeneousSubmodule _ _).2 (hg i)) hinj ((mem_homogeneousSubmodule _ _).2 h)
 
-/-- **Weighted homogeneity under scaling.** Multiplying each coordinate `x i` by `c ^ w i`
-multiplies the value of a polynomial that is weighted homogeneous of weight `m` by `c ^ m`. -/
+/-- *Weighted homogeneity under scaling.* Multiplying each coordinate $`x(i)` by $`c^w i`
+multiplies the value of a polynomial that is weighted homogeneous of weight {lean}`m` by $`c^m`. -/
 theorem IsWeightedHomogeneous.aeval_pow_mul {A : Type*} [CommSemiring A] [Algebra R A]
     {w : σ → ℕ} {φ : MvPolynomial σ R} {m : ℕ} (hφ : φ.IsWeightedHomogeneous w m) (c : A)
     (x : σ → A) :
@@ -522,8 +539,8 @@ theorem IsWeightedHomogeneous.eval₂_eq_zero {m : M} (hφ : φ.IsWeightedHomoge
     exact Finset.sum_eq_zero fun i hi ↦ by rw [h i hi, smul_zero]
   exact ⟨i, hi, hg i hwi⟩
 
-/-- If `F` is homogeneous of degree `d` in the variables `X_{b,l}` of block `b` and does not
-vanish at a point whose block-`b` coordinates all vanish, then `d = 0`. -/
+/-- If {lean}`F` is homogeneous of degree {lean}`d` in the variables $`X_{b,l}` of block {lean}`b`
+and does not vanish at a point whose block-{lean}`b` coordinates all vanish, then $`d = 0`. -/
 theorem IsWeightedHomogeneous.eq_zero_of_eval₂_ne_zero {ι κ : Type*} [DecidableEq ι]
     {F : MvPolynomial (ι × κ) R} {b : ι} {d : ℕ}
     (hF : F.IsWeightedHomogeneous (fun p : ι × κ ↦ if p.1 = b then 1 else 0) d) (f : R →+* S)
@@ -565,9 +582,9 @@ theorem IsWeightedHomogeneous.eval₂_congr (hφ : φ.IsWeightedHomogeneous w 0)
 
 end Eval
 
-/-- If `F` is homogeneous of degree `0` in each block `b ∈ Z` of variables `X_{b,l}`, its value
-does not change when the coordinates of all the blocks in `Z` are replaced simultaneously by
-arbitrary values. -/
+/-- If {lean}`F` is homogeneous of degree $`0` in each block $`b \in Z` of variables $`X_{b,l}`, its
+value does not change when the coordinates of all the blocks in {lean}`Z` are replaced
+simultaneously by arbitrary values. -/
 theorem eval₂_congr_of_block_isWeightedHomogeneous_zero {S ι κ : Type*} [CommSemiring S]
     [DecidableEq ι] {F : MvPolynomial (ι × κ) R} {Z : Set ι}
     (hF : ∀ b ∈ Z, F.IsWeightedHomogeneous (fun p : ι × κ ↦ if p.1 = b then 1 else 0) 0)
@@ -576,9 +593,10 @@ theorem eval₂_congr_of_block_isWeightedHomogeneous_zero {S ι κ : Type*} [Com
   MvPolynomial.eval₂_congr _ _ _ fun {p} {_} hi hc ↦ h p fun hp ↦ by
     simpa using (hF p.1 hp).apply_eq_zero_of_coeff_ne_zero hc (Finsupp.mem_support_iff.mp hi)
 
-/-- **Degrees in all the blocks at once.** Give the variable `X_{a,l}` of block `l` the weight
-`Pi.single l 1 : κ → ℕ`. A polynomial is weighted homogeneous of weight `d : κ → ℕ` for these
-weights exactly when each of its monomials has degree `d l` in the variables of every block `l`. -/
+/-- *Degrees in all the blocks at once.* Give the variable $`X_{a,l}` of block $`l` the weight
+$`\operatorname{Pi.single}(l, 1) : \kappa \to \mathbb{N}` ({name}`Pi.single`). A polynomial is
+weighted homogeneous of weight $`d : \kappa \to \mathbb{N}` for these weights exactly
+when each of its monomials has degree $`d(l)` in the variables of every block $`l`. -/
 theorem isWeightedHomogeneous_pi_single_snd_iff {ι κ : Type*} [Fintype ι] [DecidableEq κ]
     {F : MvPolynomial (ι × κ) R} {d : κ → ℕ} :
     F.IsWeightedHomogeneous (fun p : ι × κ ↦ (Pi.single p.2 1 : κ → ℕ)) d ↔
@@ -667,9 +685,9 @@ open scoped ENNReal
 variable [NoZeroDivisors R]
 
 /-- Over a semiring without zero divisors, the least weight of a monomial in the support of a
-product is the sum of the least weights in the supports of the factors. The weights take values
-in `ℝ≥0∞`, so zero and infinite weights are allowed, and the infimum over the empty support of
-`0` is `⊤`. -/
+product is the sum of the least weights in the supports of the factors. The weights take values in
+$`\mathbb{R}\ge0\infty`, so zero and infinite weights are allowed, and the infimum over the empty
+support of $`0` is {lean}`(⊤ : ℝ≥0∞)`. -/
 theorem iInf_support_weight_mul (w : σ → ℝ≥0∞) (P Q : MvPolynomial σ R) :
     ⨅ n ∈ (P * Q).support, n.weight w =
       (⨅ n ∈ P.support, n.weight w) + ⨅ n ∈ Q.support, n.weight w := by
@@ -733,9 +751,9 @@ variable {M : Type*} [AddCommMonoid M] [PartialOrder M] [CanonicallyOrderedAdd M
   [OrderedSub M] [AddLeftReflectLE M] {w : σ → M}
 
 attribute [local instance] weightedGradedAlgebra in
-/-- The weighted homogeneous component of weight `n` of a product `p * q` with `q` weighted
-homogeneous of weight `d` is the product of the component of weight `n - d` of `p` with `q` when
-`d ≤ n`, and zero otherwise, for canonically ordered weights. -/
+/-- The weighted homogeneous component of weight {lean}`n` of a product $`p \cdot q` with {lean}`q`
+weighted homogeneous of weight {lean}`d` is the product of the component of weight $`n - d` of
+{lean}`p` with {lean}`q` when $`d \le n`, and zero otherwise, for canonically ordered weights. -/
 theorem IsWeightedHomogeneous.weightedHomogeneousComponent_mul_right
     {p q : MvPolynomial σ R} {d : M} (hq : q.IsWeightedHomogeneous w d) (n : M)
     [Decidable (d ≤ n)] :
@@ -746,10 +764,10 @@ theorem IsWeightedHomogeneous.weightedHomogeneousComponent_mul_right
     DirectSum.Decomposition.decompose'_eq]
   exact DirectSum.coe_decompose_mul_of_right_mem _ n hq
 
-/-- Let `r j` be weighted homogeneous of weight `e j`. The weighted homogeneous component of
-weight `n` of an element `p` of the ideal generated by the `r j` is a combination
-`∑ j, h j * r j` in which every exponent `x` of `h j` has weight `n - e j`, that is
-`Finsupp.weight w x + e j = n`. -/
+/-- Let $`r(j)` be weighted homogeneous of weight $`e(j)`. The weighted homogeneous component of
+weight {lean}`n` of an element {lean}`p` of the ideal generated by the $`r(j)` is a combination
+$`\sum_j h(j) \cdot r(j)` in which every exponent $`x` of $`h(j)` has weight $`n - e(j)`, that is
+$`\operatorname{weight}_w(x) + e(j) = n` ({name}`Finsupp.weight`). -/
 theorem exists_finsupp_sum_mul_eq_weightedHomogeneousComponent {J : Type*}
     {r : J → MvPolynomial σ R} {e : J → M} (hr : ∀ j, (r j).IsWeightedHomogeneous w (e j))
     {p : MvPolynomial σ R} (hp : p ∈ Ideal.span (Set.range r)) (n : M) :
@@ -777,9 +795,10 @@ theorem exists_finsupp_sum_mul_eq_weightedHomogeneousComponent {J : Type*}
 
 end Component
 
-/-- **Positive-weight bound on decomposable monomials.** If every variable has positive weight
-`0 < w i`, and `q` is weighted homogeneous of weight `m` and lies in `idealOfVars σ R ^ 2`, then
-every variable occurring in `q` has weight strictly less than `m`. -/
+/-- *Positive-weight bound on decomposable monomials.* If every variable has positive weight
+{lean}`∀ i, 0 < w i`, and {lean}`q` is weighted homogeneous of weight {lean}`m` and lies in
+{lean}`idealOfVars σ R ^ 2`, then every variable occurring in {lean}`q` has weight strictly less
+than {lean}`m`. -/
 theorem vars_weight_lt_of_isWeightedHomogeneous_of_mem_pow_idealOfVars
     {w : σ → ℕ} (hw : ∀ i, 0 < w i) {q : MvPolynomial σ R} {m : ℕ}
     (hq : q.IsWeightedHomogeneous w m) (hq2 : q ∈ idealOfVars σ R ^ 2) {j : σ} (hj : j ∈ q.vars) :
@@ -874,8 +893,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- If every exponent of `P` has weight at most `δ`, every exponent of
-`P - weightedHomogeneousComponent w δ P` has weight strictly less than `δ`. -/
+/-- If every exponent of {lean}`P` has weight at most {lean}`δ`, every exponent of
+{lean}`P - weightedHomogeneousComponent w δ P` has weight strictly less than {lean}`δ`. -/
 theorem weight_sub_weightedHomogeneousComponent_lt
     {M ι : Type*} [AddCommMonoid M] [PartialOrder M] (w : ι → M)
     {P : MvPolynomial ι R} {δ : M} (hPδ : ∀ u ∈ P.support, Finsupp.weight w u ≤ δ)
@@ -888,11 +907,14 @@ theorem weight_sub_weightedHomogeneousComponent_lt
   have huP : u ∈ P.support := mem_support_iff.2 fun h ↦ hu (by simp [h])
   exact lt_of_le_of_ne (hPδ u huP) huδ
 
-/-- **Support-weight bound after subtracting a top-weight component.** For an ordered additive
-weight `Finsupp.weight w`, if every exponent `u` of `P` has weight at most `δ`, every exponent
-`x` of `g j` satisfies `Finsupp.weight w x + e j = δ`, and every exponent `y` of `Q j` has
-weight strictly less than `e j`, then every exponent `u` of
-`(P - weightedHomogeneousComponent w δ P) + ∑ j, g j * Q j` has weight strictly less than `δ`. -/
+/-- *Support-weight bound after subtracting a top-weight component.* For an ordered additive weight
+{lean}`(Finsupp.weight w : (ι →₀ ℕ) →+ M)`, if every exponent {lean}`u` of {lean}`P` has weight
+at most {lean}`δ`, every exponent $`x` of $`g(j)` satisfies
+$`\operatorname{weight}_w(x) + e(j) = \delta`, and every exponent $`y` of $`Q(j)` has
+weight strictly less than $`e(j)`, then every exponent {lean}`u` of
+{lean}`(P - weightedHomogeneousComponent w δ P) + ∑ j ∈ g.support, g j * Q j` has weight strictly
+less than {lean}`δ`.
+-/
 theorem weight_sub_weightedHomogeneousComponent_add_sum_lt
     {M ι J : Type*} [AddCommMonoid M] [PartialOrder M] [AddLeftStrictMono M]
     (w : ι → M) (e : J → M)

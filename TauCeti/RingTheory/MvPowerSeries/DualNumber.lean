@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.DualNumber
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Descent of scalar multiples of series over the dual numbers
 
-For any set of variables, multiplying the pullback of a series `φ` by `a + b ε` gives a series
-with classical part `a • φ` and infinitesimal part `b • φ`. The multiple descends to the base
-semiring exactly when `b` annihilates `φ`.
+For any set of variables, multiplying the pullback of a series $`\varphi` by $`a + b \varepsilon`
+gives a series with classical part $`a \cdot \varphi` and infinitesimal part $`b \cdot \varphi`. The
+multiple descends to the base semiring exactly when $`b` annihilates $`\varphi`.
 -/
 
 public section
@@ -25,15 +27,15 @@ namespace MvPowerSeries
 
 variable {σ R : Type*} [Semiring R]
 
-/-- A scalar multiple of a series pulled back to the dual numbers is the pullback of `ψ`
-precisely when its classical part is `ψ` and its infinitesimal part vanishes. -/
+/-- A scalar multiple of a series pulled back to the dual numbers is the pullback of {lean}`ψ`
+precisely when its classical part is {lean}`ψ` and its infinitesimal part vanishes. -/
 @[simp]
 theorem smul_map_inlHom_eq_map_inlHom_iff (φ ψ : MvPowerSeries σ R) (a : R[ε]) :
     a • map (inlHom R R) φ = map (inlHom R R) ψ ↔ a.fst • φ = ψ ∧ a.snd • φ = 0 := by
   simp [MvPowerSeries.ext_iff, TrivSqZeroExt.ext_iff, smul_eq_mul, forall_and]
 
 /-- The multiple descends if and only if the infinitesimal part of the scalar annihilates the
-series. This allows zero divisors in `R`. -/
+series. This allows zero divisors in {lean}`R`. -/
 @[simp high] -- Apply the descent criterion before `Set.mem_range` introduces an existential.
 theorem smul_map_inlHom_mem_range_iff (φ : MvPowerSeries σ R) (a : R[ε]) :
     a • map (inlHom R R) φ ∈ Set.range (map (inlHom R R)) ↔ a.snd • φ = 0 := by

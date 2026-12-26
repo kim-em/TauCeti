@@ -9,19 +9,22 @@ public import TauCeti.RingTheory.Node.BranchSequence
 public import TauCeti.RingTheory.Smooth.GeometricallyReduced
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.RingTheory.Node.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced coordinate algebras of nodes
 
-Every smoothing `xy = a` over a reduced ring is reduced. Over a field, the case `a = 0`
-embeds in the product of its polynomial branch algebras, while for nonzero `a` the algebra
-is smooth. The free module structure then detects nilpotents over a reduced base by passing
-to all residue fields. The instance `TauCeti.NodeAlgebra.isReduced` thus supplies reducedness
-of the standard nodal chart over any reduced base ring.
+Every smoothing $`xy = a` over a reduced ring is reduced. Over a field, the case $`a = 0` embeds in
+the product of its polynomial branch algebras, while for nonzero $`a` the algebra is smooth. The
+free module structure then detects nilpotents over a reduced base by passing to all residue fields.
+The instance {forward}`TauCeti.NodeAlgebra.isReduced` thus supplies reducedness of the standard
+nodal chart over any reduced base ring.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
 -/
 
 public section

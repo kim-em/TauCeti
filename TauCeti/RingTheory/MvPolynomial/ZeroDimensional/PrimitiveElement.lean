@@ -9,51 +9,57 @@ public import TauCeti.RingTheory.MvPolynomial.ZeroLocus
 import TauCeti.Algebra.Module.Submodule.Union
 import TauCeti.FieldTheory.Minpoly.AlgHom
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A linear form generating a zero-dimensional quotient
 
-Let `I` be an ideal of `MvPolynomial σ k` over a field `k` whose quotient
-`A = MvPolynomial σ k ⧸ I` is finite-dimensional, and let `K` be a field extension of `k` over
-which `I` has at least `dim A` points (by `card_algHom_le_finrank` it then has exactly `dim A`).
-Each point `a` gives the `k`-algebra homomorphism `A →ₐ[k] K` evaluating at `a`
-(`Ideal.zeroLocusEquivAlgHom`), and there are finitely many points (`Ideal.finite_zeroLocus`).
+Let $`I` be an ideal of $`\operatorname{MvPolynomial}(\sigma, k)` over a field $`k` whose quotient
+$`A = \operatorname{MvPolynomial}(\sigma, k) / I` is finite-dimensional, and let $`K` be a field
+extension of $`k` over which $`I` has at least $`\dim A` points (by {name}`card_algHom_le_finrank`
+it then has exactly $`\dim A`). Each point $`a` gives the $`k`-algebra homomorphism from $`A` to
+$`K` evaluating at $`a` ({name}`Ideal.zeroLocusEquivAlgHom`), and there are finitely many points
+({name}`Ideal.finite_zeroLocus`).
 
-* `Ideal.aeval_mk_surjective_of_injOn_zeroLocus`: if a polynomial `f` takes pairwise distinct
-  values at the points of `I` over `K`, its class generates `A` as a `k`-algebra. These values
-  are the values of the class of `f` under the evaluation homomorphisms, so this is
-  `TauCeti.aeval_surjective_of_injective_algHom_apply`.
-* `Ideal.injOn_zeroLocus_of_aeval_mk_surjective`: conversely, over any field extension `K` and
-  without finiteness, if the class of `f` generates `A` then `f` separates the points of `I`,
-  since an algebra homomorphism out of `A` is determined by its value at a generator. Together,
-  `Ideal.aeval_mk_surjective_iff_injOn_zeroLocus`.
-* `Ideal.exists_surjective_aeval_linearForm`: if `σ` is finite and `k` infinite, some linear form
-  `ℓ = ∑ i, c i • X i` with coefficients in `k` separates the points
-  (`Set.Finite.exists_injOn_sum_smul`), so its class generates `A` and
-  `A ≅ k[T] ⧸ (minpoly k ℓ)`.
-* `Ideal.exists_injOn_zeroLocus_comap_linearSubst`: if `σ` is finite, `k` infinite and `I` has
-  finitely many points over `K`, an invertible linear change of variables `M` makes a chosen
-  coordinate `j` separate the points of the pulled-back ideal `J = I.comap (linearSubst M)`.
-  The separating form `ℓ` is completed to an invertible matrix whose row `j` is `ℓ`
-  (`Matrix.exists_isUnit_det_row_eq`), and the points of `J` are the images of those of `I`
-  (`Ideal.zeroLocus_comap_linearSubst`).
-* `Ideal.exists_injOn_zeroLocus_and_surjective_aeval_comap_linearSubst`: if moreover `A` is
-  finite-dimensional with at least `dim A` points over `K`, then for the same change of variables
-  the class of `X j` also generates `MvPolynomial σ k ⧸ J` as a `k`-algebra. That quotient is
-  isomorphic to `A` (`Ideal.quotientComapLinearSubstEquiv`), and `J` has as many points as `I`
-  (`Ideal.card_zeroLocus_comap_linearSubst`). This is the linear change of coordinates before the
-  shape lemma (Sturmfels, *Solving Systems of Polynomial Equations*, p. 15, the sentence before
-  Proposition 2.3): with `j` the last variable, `J` has distinct last coordinates and its last
-  variable generates its quotient.
+* {forward}`Ideal.aeval_mk_surjective_of_injOn_zeroLocus`: if a polynomial $`f` takes pairwise
+  distinct values at the points of $`I` over $`K`, its class generates $`A` as a $`k`-algebra. These
+  values are the values of the class of $`f` under the evaluation homomorphisms, so this is
+  {name}`TauCeti.aeval_surjective_of_injective_algHom_apply`.
+* {forward}`Ideal.injOn_zeroLocus_of_aeval_mk_surjective`: conversely, over any field extension $`K`
+  and without finiteness, if the class of $`f` generates $`A` then $`f` separates the points of
+  $`I`, since an algebra homomorphism out of $`A` is determined by its value at a generator.
+  Together, {forward}`Ideal.aeval_mk_surjective_iff_injOn_zeroLocus`.
+* {forward}`Ideal.exists_surjective_aeval_linearForm`: if $`\sigma` is finite and $`k` infinite,
+  some linear form $`\ell = \sum_{i} c(i) \cdot X(i)` with coefficients in $`k` separates the points
+  ({name}`Set.Finite.exists_injOn_sum_smul`), so its class generates $`A` and
+  $`A \cong k[T] / (\operatorname{minpoly}(k, \mathcal{l}))`.
+* {forward}`Ideal.exists_injOn_zeroLocus_comap_linearSubst`: if $`\sigma` is finite, $`k` infinite
+  and $`I` has finitely many points over $`K`, an invertible linear change of variables $`M` makes a
+  chosen coordinate $`j` separate the points of the pulled-back ideal
+  $`J = \operatorname{comap}(\operatorname{linearSubst}(M), I)`. The separating form $`\mathcal{l}`
+  is completed to an invertible matrix whose row $`j` is $`\mathcal{l}`
+  ({name}`Matrix.exists_isUnit_det_row_eq`), and the points of $`J` are the images of those of $`I`
+  ({name}`Ideal.zeroLocus_comap_linearSubst`).
+* {forward}`Ideal.exists_injOn_zeroLocus_and_surjective_aeval_comap_linearSubst`: if moreover $`A`
+  is finite-dimensional with at least $`\dim A` points over $`K`, then for the same change of
+  variables the class of $`X(j)` also generates $`\operatorname{MvPolynomial}(\sigma, k) / J` as a
+  $`k`-algebra. That quotient is isomorphic to $`A` ({name}`Ideal.quotientComapLinearSubstEquiv`),
+  and $`J` has as many points as $`I` ({name}`Ideal.card_zeroLocus_comap_linearSubst`). This is the
+  linear change of coordinates before the shape lemma (Sturmfels, _Solving Systems of Polynomial
+  Equations_, p. 15, the sentence before Proposition 2.3): with $`j` the last variable, $`J` has
+  distinct last coordinates and its last variable generates its quotient.
 
-Neither hypothesis of `Ideal.exists_surjective_aeval_linearForm`, that `k` is infinite and that
-`I` has at least `dim A` points, can be dropped in general. Over `𝔽₂` the ideal
-`(x² - x, y² - y)` has the four points of `𝔽₂²` and `dim A = 4`, while every linear form `ℓ`
-satisfies `ℓ² = ℓ` in `A`; more generally, for at least two variables the conclusion holds for
-every such ideal exactly when `k` is infinite
-(`TauCeti.infinite_iff_forall_exists_surjective_aeval_linearForm`). Over `ℚ` every linear form in
-`ℚ[x, y] ⧸ (x², y²)` has `ℓ³ = 0`, while `dim A = 4`; over every field no element generates this
-quotient (`MvPolynomial.not_surjective_aeval_mk_span_range_X_sq`).
+Neither hypothesis of {forward}`Ideal.exists_surjective_aeval_linearForm`, that $`k` is infinite and
+that $`I` has at least $`\dim A` points, can be dropped in general. Over $`\mathbb{F}_2` the ideal
+$`(x^2 - x, y^2 - y)` has the four points of $`\mathbb{F}_2^2` and $`\dim A = 4`, while every linear
+form $`\mathcal{l}` satisfies $`\mathcal{l}^2 = \mathcal{l}` in $`A`; more generally, for at least
+two variables the conclusion holds for every such ideal exactly when $`k` is infinite
+({name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.FiniteField")}`TauCeti.infinite_iff_forall_exists_surjective_aeval_linearForm`).
+Over $`\mathbb{Q}` every linear form in $`\mathbb{Q}[x, y] / (x^2, y^2)` has $`\mathcal{l}^3 = 0`,
+while $`\dim A = 4`; over every field no element generates this quotient
+({name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.FatPoint")}`MvPolynomial.not_surjective_aeval_mk_span_range_X_sq`).
 -/
 
 public section
@@ -64,10 +70,10 @@ namespace Ideal
 
 variable {σ k K : Type*} [Field k] [Field K] [Algebra k K] (I : Ideal (MvPolynomial σ k))
 
-/-- If the class of a polynomial `f` generates the quotient by `I` as a `k`-algebra, then `f`
-takes pairwise distinct values at the points of `I` over any field extension `K` of `k`: a point
-is determined by its evaluation homomorphism on the quotient, and this homomorphism by its value
-at the generator. -/
+/-- If the class of a polynomial {lean}`f` generates the quotient by {lean}`I` as a
+{lean}`k`-algebra, then {lean}`f` takes pairwise distinct values at the points of {lean}`I` over any
+field extension {lean}`K` of {lean}`k`: a point is determined by its evaluation homomorphism on the
+quotient, and this homomorphism by its value at the generator. -/
 theorem injOn_zeroLocus_of_aeval_mk_surjective (f : MvPolynomial σ k)
     (hsurj : Function.Surjective (Polynomial.aeval (R := k) (Ideal.Quotient.mk I f))) :
     (zeroLocus K I).InjOn fun a ↦ aeval a f := by
@@ -80,11 +86,12 @@ theorem injOn_zeroLocus_of_aeval_mk_surjective (f : MvPolynomial σ k)
     (Set.eqOn_singleton.2 (by simpa only [zeroLocusEquivAlgHom_apply_mk] using hab))
   exact congrArg Subtype.val ((zeroLocusEquivAlgHom I).injective h)
 
-/-- **A separating coordinate.** Let `I` be an ideal of `MvPolynomial σ k`, with `σ` finite and
-`k` infinite, having finitely many points over a field extension `K` of `k`. For every variable
-`j` there is an invertible matrix `M` over `k` such that, after the linear change of variables
-by `M`, the `j`-th coordinate takes pairwise distinct values at the points of the pulled-back
-ideal `I.comap (linearSubst M)`. -/
+/-- *A separating coordinate.* Let {lean}`I` be an ideal of {lean}`MvPolynomial σ k`, with {lean}`σ`
+finite and {lean}`k` infinite, having finitely many points over a field extension {lean}`K` of
+{lean}`k`. For every variable {lean}`j` there is an invertible matrix $`M` over {lean}`k` such that,
+after the linear change of variables by $`M`, the {lean}`j`-th coordinate takes pairwise distinct
+values at the points of the pulled-back ideal
+$`\operatorname{comap}(\operatorname{linearSubst}(M), I)`. -/
 theorem exists_injOn_zeroLocus_comap_linearSubst [Fintype σ] [DecidableEq σ] [Infinite k]
     (hI : (zeroLocus K I).Finite) (j : σ) :
     ∃ M : GL σ k, Set.InjOn (fun a ↦ a j)
@@ -107,9 +114,10 @@ theorem exists_injOn_zeroLocus_comap_linearSubst [Fintype σ] [DecidableEq σ] [
 
 variable [Module.Finite k (MvPolynomial σ k ⧸ I)]
 
-/-- Let `I` be an ideal of `MvPolynomial σ k` with finite-dimensional quotient `A`, having at
-least `dim A` points over a field extension `K` of `k`. If a polynomial `f` takes pairwise
-distinct values at these points, the class of `f` generates `A` as a `k`-algebra. -/
+/-- Let {lean}`I` be an ideal of {lean}`MvPolynomial σ k` with finite-dimensional quotient $`A`,
+having at least $`\dim A` points over a field extension {lean}`K` of {lean}`k`. If a polynomial
+{lean}`f` takes pairwise distinct values at these points, the class of {lean}`f` generates $`A` as a
+{lean}`k`-algebra. -/
 theorem aeval_mk_surjective_of_injOn_zeroLocus (f : MvPolynomial σ k)
     (hcard : finrank k (MvPolynomial σ k ⧸ I) ≤ Nat.card (zeroLocus K I))
     (hinj : (zeroLocus K I).InjOn fun a ↦ aeval a f) :
@@ -118,19 +126,21 @@ theorem aeval_mk_surjective_of_injOn_zeroLocus (f : MvPolynomial σ k)
     fun a b hab ↦ Subtype.ext (hinj a.property b.property ?_)
   simpa only [zeroLocusEquivAlgHom_apply_mk] using hab
 
-/-- Let `I` be an ideal of `MvPolynomial σ k` with finite-dimensional quotient `A`, having at
-least `dim A` points over a field extension `K` of `k`. The class of a polynomial `f` generates
-`A` as a `k`-algebra exactly when `f` takes pairwise distinct values at these points. -/
+/-- Let {lean}`I` be an ideal of {lean}`MvPolynomial σ k` with finite-dimensional quotient $`A`,
+having at least $`\dim A` points over a field extension {lean}`K` of {lean}`k`. The class of a
+polynomial {lean}`f` generates $`A` as a {lean}`k`-algebra exactly when {lean}`f` takes pairwise
+distinct values at these points. -/
 theorem aeval_mk_surjective_iff_injOn_zeroLocus (f : MvPolynomial σ k)
     (hcard : finrank k (MvPolynomial σ k ⧸ I) ≤ Nat.card (zeroLocus K I)) :
     Function.Surjective (Polynomial.aeval (R := k) (Ideal.Quotient.mk I f)) ↔
       (zeroLocus K I).InjOn fun a ↦ aeval a f :=
   ⟨I.injOn_zeroLocus_of_aeval_mk_surjective f, I.aeval_mk_surjective_of_injOn_zeroLocus f hcard⟩
 
-/-- **A generating linear form.** Let `I` be an ideal of `MvPolynomial σ k`, with `σ` finite and
-`k` infinite, whose quotient `A` is finite-dimensional and has at least `dim A` points over a
-field extension `K` of `k`. Then some linear form `ℓ = ∑ i, c i • X i` with coefficients in `k`
-generates `A` as a `k`-algebra. -/
+/-- *A generating linear form.* Let {lean}`I` be an ideal of {lean}`MvPolynomial σ k`, with
+{lean}`σ` finite and {lean}`k` infinite, whose quotient $`A` is finite-dimensional and has at least
+$`\dim A` points over a field extension {lean}`K` of {lean}`k`. Then some linear form
+$`\ell = \sum_{i} c(i) \cdot X(i)` with coefficients in {lean}`k` generates $`A` as a
+{lean}`k`-algebra. -/
 theorem exists_surjective_aeval_linearForm [Fintype σ] [Infinite k]
     (hcard : finrank k (MvPolynomial σ k ⧸ I) ≤ Nat.card (zeroLocus K I)) :
     ∃ c : σ → k, Function.Surjective
@@ -139,14 +149,15 @@ theorem exists_surjective_aeval_linearForm [Fintype σ] [Infinite k]
   refine ⟨c, I.aeval_mk_surjective_of_injOn_zeroLocus _ hcard ?_⟩
   simpa [Algebra.smul_def] using hc
 
-/-- **The linear change of coordinates before the shape lemma.** Let `I` be an ideal of
-`MvPolynomial σ k`, with `σ` finite and `k` infinite, whose quotient `A` is finite-dimensional
-and has at least `dim A` points over a field extension `K` of `k`. For every variable `j` there
-is an invertible matrix `M` over `k` such that the pulled-back ideal
-`J = I.comap (linearSubst M)`, whose quotient is isomorphic to `A`
-(`Ideal.quotientComapLinearSubstEquiv`) and which has as many points as `I`
-(`Ideal.card_zeroLocus_comap_linearSubst`), has pairwise distinct `j`-th coordinates at its
-points, and the class of `X j` generates `MvPolynomial σ k ⧸ J` as a `k`-algebra. -/
+/-- *The linear change of coordinates before the shape lemma.* Let {lean}`I` be an ideal of
+{lean}`MvPolynomial σ k`, with {lean}`σ` finite and {lean}`k` infinite, whose quotient $`A` is
+finite-dimensional and has at least $`\dim A` points over a field extension {lean}`K` of {lean}`k`.
+For every variable {lean}`j` there is an invertible matrix $`M` over {lean}`k` such that the
+pulled-back ideal $`J = \operatorname{comap}(\operatorname{linearSubst}(M), I)`, whose quotient is
+isomorphic to $`A` ({name}`Ideal.quotientComapLinearSubstEquiv`) and which has as many points as
+{lean}`I` ({name}`Ideal.card_zeroLocus_comap_linearSubst`), has pairwise distinct {lean}`j`-th
+coordinates at its points, and the class of $`X(j)` generates
+$`\operatorname{MvPolynomial}(\sigma, k) / J` as a {lean}`k`-algebra. -/
 theorem exists_injOn_zeroLocus_and_surjective_aeval_comap_linearSubst [Fintype σ]
     [DecidableEq σ] [Infinite k]
     (hcard : finrank k (MvPolynomial σ k ⧸ I) ≤ Nat.card (zeroLocus K I)) (j : σ) :

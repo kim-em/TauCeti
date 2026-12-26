@@ -17,24 +17,25 @@ import Mathlib.Algebra.Group.Units.Opposite
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
 # Traces of linear substitution on binary forms
 
-On homogeneous binary forms of degree `w`, substitution by any two-by-two matrix
-has trace `dickson 2 (det M) w` evaluated at `trace M`, over any commutative ring.
+On homogeneous binary forms of degree $`w`, substitution by any two-by-two matrix has trace
+$`\operatorname{dickson}(2, \det M, w)` evaluated at {tactic}`trace M`, over any commutative ring.
 The formula includes matrices with a repeated eigenvalue and does not require diagonalizability.
-Traces of substitution also commute with changes of coefficient ring, allowing this calculation
-to descend to fields over which the eigenvalues do not lie.
-The coefficient formula, compatibility with coefficient changes, and conjugacy invariance
-hold over any commutative semiring.
+Traces of substitution also commute with changes of coefficient ring, allowing this calculation to
+descend to fields over which the eigenvalues do not lie. The coefficient formula, compatibility with
+coefficient changes, and conjugacy invariance hold over any commutative semiring.
 
 These are the weight polynomials in the elliptic and hyperbolic terms of the
 Eichler--Selberg trace formula.
 
 ## References
 
-* A. Popa and D. Zagier, *An elementary proof of the Eichler--Selberg trace formula*,
-  J. Reine Angew. Math. **762** (2020), 105--122, arXiv:1711.00327, Section 4.
+* A. Popa and D. Zagier, _An elementary proof of the Eichler--Selberg trace formula_,
+  J. Reine Angew. Math. *762* (2020), 105--122, arXiv:1711.00327, Section 4.
 -/
 
 public section
@@ -45,7 +46,7 @@ namespace TauCeti
 
 universe u
 
-/-- The trace of substitution is the sum of the coefficients of each degree-`w` monomial in
+/-- The trace of substitution is the sum of the coefficients of each degree-{lean}`w` monomial in
 its own image. -/
 theorem trace_linearSubstRep_eq_sum {σ R : Type*} [Fintype σ] [DecidableEq σ] [CommSemiring R]
     (w : ℕ) (M : Matrix σ σ R) :

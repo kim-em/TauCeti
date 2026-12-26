@@ -9,50 +9,58 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.MvPowerSeries.ImplicitFunction
 import TauCeti.RingTheory.MvPowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal inverse function theorem
 
-For a family `g : σ → MvPowerSeries τ R`, the Jacobian matrix at the origin
-`MvPowerSeries.jacobianAtZero g` has entry `(i, j)` the coefficient of `Xⱼ` in `gᵢ`, the partial
-derivative `∂gᵢ/∂xⱼ` at `0`. Substituting a family with zero constant coefficients multiplies
-Jacobians at the origin (`MvPowerSeries.jacobianAtZero_subst`), which is the chain rule at `0`.
+For a family {forward_lean (ns := MvPowerSeries)}`fun (g : σ → MvPowerSeries τ R) => g`, the
+Jacobian matrix at the origin
+{forward_lean (ns := MvPowerSeries)}`fun (g : σ → MvPowerSeries τ ℤ) => MvPowerSeries.jacobianAtZero g`
+has entry $`(i, j)` the coefficient of $`X_j` in $`g_i`, the partial derivative
+$`\partial g_i/\partial x_j` at $`0`. Substituting a family with zero constant coefficients
+multiplies Jacobians at the origin ({forward}`MvPowerSeries.jacobianAtZero_subst`), which is the
+chain rule at $`0`.
 
-The formal inverse function theorem (`MvPowerSeries.existsUnique_subst_inverse_iff`) says that,
-over a commutative ring, finitely many series `g` in as many variables, with zero constant
+The formal inverse function theorem ({forward}`MvPowerSeries.existsUnique_subst_inverse_iff`) says
+that, over a commutative ring, finitely many series $`g` in as many variables, with zero constant
 coefficients, have a two-sided compositional inverse with zero constant coefficients exactly when
-`jacobianAtZero g` is invertible, and that this inverse is then unique. No hypothesis on the
-coefficient ring is needed beyond commutativity.
+{forward_lean (ns := MvPowerSeries)}`fun (g : σ → MvPowerSeries σ ℤ) => jacobianAtZero g` is
+invertible, and that this inverse is then unique. No hypothesis on the coefficient ring is needed
+beyond commutativity.
 
 ## Main definitions
 
-* `MvPowerSeries.jacobianAtZero`: the matrix of linear coefficients of a family of series.
+* {forward}`MvPowerSeries.jacobianAtZero`: the matrix of linear coefficients of a family of series.
 
 ## Main results
 
-* `MvPowerSeries.jacobianAtZero_X`: the Jacobian of the variables is `1`.
-* `MvPowerSeries.jacobianAtZero_subst`: the chain rule `J(g(h))(0) = J(g)(0) J(h)(0)`.
-* `MvPowerSeries.two_le_order_sub_X_iff`: `g` agrees with the variables through degree one
-  exactly when it has zero constant coefficients and Jacobian `1` at the origin.
-* `MvPowerSeries.isUnit_jacobianAtZero_of_subst_eq_X`: a family with a right compositional inverse
-  has invertible Jacobian at the origin.
-* `MvPowerSeries.exists_subst_eq_X_of_isUnit_jacobianAtZero`: conversely, a family with zero
-  constant coefficients and invertible Jacobian at the origin has a right compositional inverse.
-* `MvPowerSeries.eq_of_subst_eq_X_of_subst_eq_X`: a left compositional inverse equals every right
-  one.
-* `MvPowerSeries.existsUnique_subst_inverse_iff`: the formal inverse function theorem.
+* {forward}`MvPowerSeries.jacobianAtZero_X`: the Jacobian of the variables is $`1`.
+* {forward}`MvPowerSeries.jacobianAtZero_subst`: the chain rule $`J(g(h))(0) = J(g)(0) J(h)(0)`.
+* {forward}`MvPowerSeries.two_le_order_sub_X_iff`: $`g` agrees with the variables through degree one
+  exactly when it has zero constant coefficients and Jacobian $`1` at the origin.
+* {forward}`MvPowerSeries.isUnit_jacobianAtZero_of_subst_eq_X`: a family with a right compositional
+  inverse has invertible Jacobian at the origin.
+* {forward}`MvPowerSeries.exists_subst_eq_X_of_isUnit_jacobianAtZero`: conversely, a family with
+  zero constant coefficients and invertible Jacobian at the origin has a right compositional
+  inverse.
+* {forward}`MvPowerSeries.eq_of_subst_eq_X_of_subst_eq_X`: a left compositional inverse equals every
+  right one.
+* {forward}`MvPowerSeries.existsUnique_subst_inverse_iff`: the formal inverse function theorem.
 
 ## Implementation notes
 
 The right inverse is built from the case of identity linear part,
-`MvPowerSeries.existsUnique_subst_eq_of_two_le_order_sub_X`, a degree-by-degree fixed point: for
-`L` the inverse of the Jacobian, the family `g(L x)` has identity Jacobian, so it has a right
-inverse `k`, and `L k` is a right inverse of `g`. A right inverse `h` of `g` has invertible
-Jacobian as well, so it has a right inverse of its own, which must be `g`; hence `h` is two-sided.
+{name}`MvPowerSeries.existsUnique_subst_eq_of_two_le_order_sub_X`, a degree-by-degree fixed point:
+for $`L` the inverse of the Jacobian, the family $`g(L x)` has identity Jacobian, so it has a right
+inverse $`k`, and $`L k` is a right inverse of $`g`. A right inverse $`h` of $`g` has invertible
+Jacobian as well, so it has a right inverse of its own, which must be $`g`; hence $`h` is two-sided.
 
 ## References
 
-* B. Sambale, *An invitation to formal power series*, Jahresber. Dtsch. Math.-Ver. 125 (2023),
+* B. Sambale, _An invitation to formal power series_, Jahresber. Dtsch. Math.-Ver. 125 (2023),
   3–69, Theorem 9.7, p. 60 (over a field).
 -/
 
@@ -66,8 +74,8 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The Jacobian matrix at the origin of a family `g` of power series: its entry `(i, j)` is the
-coefficient of `Xⱼ` in `gᵢ`, the partial derivative `∂gᵢ/∂xⱼ` at `0`. -/
+/-- The Jacobian matrix at the origin of a family {lean}`g` of power series: its entry $`(i, j)` is
+the coefficient of $`X_j` in $`g_i`, the partial derivative $`\partial g_i/\partial x_j` at $`0`. -/
 noncomputable def jacobianAtZero (g : σ → MvPowerSeries τ R) : Matrix σ τ R :=
   Matrix.of fun i j ↦ coeff (Finsupp.single j 1) (g i)
 
@@ -83,7 +91,8 @@ theorem jacobianAtZero_X [DecidableEq σ] :
   ext i j
   simp [coeff_X, Matrix.one_apply, Finsupp.single_left_inj one_ne_zero, eq_comm]
 
-/-- The Jacobian at the origin of the linear family `xᵢ ↦ ∑ⱼ Lᵢⱼ xⱼ` is `L`. -/
+/-- The Jacobian at the origin of the linear family $`x_i \mapsto \sum_j L_{ij} x_j` is {lean}`L`.
+-/
 @[simp]
 theorem jacobianAtZero_sum_C_mul_X [Fintype τ] (L : Matrix σ τ R) :
     jacobianAtZero (fun i ↦ ∑ j, C (L i j) * X j) = L := by
@@ -126,9 +135,9 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **The chain rule at the origin**: if the series `hⱼ` have zero constant coefficients, the
-Jacobian at the origin of `g(h)` is the product of those of `g` and of `h`. The constant
-coefficients of `g` play no role. -/
+/-- *The chain rule at the origin*: if the series $`h_j` have zero constant coefficients, the
+Jacobian at the origin of $`g(h)` is the product of those of {lean}`g` and of {lean}`h`. The
+constant coefficients of {lean}`g` play no role. -/
 theorem jacobianAtZero_subst [Fintype τ] (g : σ → MvPowerSeries τ R)
     {h : τ → MvPowerSeries υ R} (hh : ∀ j, constantCoeff (h j) = 0) :
     jacobianAtZero (fun i ↦ (g i).subst h) = jacobianAtZero g * jacobianAtZero h := by
@@ -142,8 +151,8 @@ theorem jacobianAtZero_subst [Fintype τ] (g : σ → MvPowerSeries τ R)
   simp only [← smul_eq_C_mul, map_smul, substAlgHom_X] at e
   simpa [coeff_homogeneousComponent, Matrix.mul_apply] using e
 
-/-- If `g(h)` is the family of variables and the series `hⱼ` have zero constant coefficients, the
-Jacobians at the origin of `g` and `h` are mutually inverse on one side. -/
+/-- If $`g(h)` is the family of variables and the series $`h_j` have zero constant coefficients, the
+Jacobians at the origin of {lean}`g` and {lean}`h` are mutually inverse on one side. -/
 theorem jacobianAtZero_mul_jacobianAtZero_of_subst_eq_X [Fintype τ] [DecidableEq σ]
     {g : σ → MvPowerSeries τ R} {h : τ → MvPowerSeries σ R} (hh : ∀ j, constantCoeff (h j) = 0)
     (hgh : ∀ i, (g i).subst h = X i) :
@@ -196,8 +205,8 @@ theorem exists_subst_eq_X_of_isUnit_jacobianAtZero {g : σ → MvPowerSeries σ 
   rw [← subst_comp_subst_apply hℓ hks, ← substAlgHom_apply hks]
   exact hk i
 
-/-- **The formal inverse function theorem.** Over a commutative ring, finitely many series `g` in
-as many variables, with zero constant coefficients, have a two-sided compositional inverse with
+/-- *The formal inverse function theorem.* Over a commutative ring, finitely many series {lean}`g`
+in as many variables, with zero constant coefficients, have a two-sided compositional inverse with
 zero constant coefficients if and only if their Jacobian matrix at the origin is invertible; this
 inverse is then unique. -/
 theorem existsUnique_subst_inverse_iff {g : σ → MvPowerSeries σ R}

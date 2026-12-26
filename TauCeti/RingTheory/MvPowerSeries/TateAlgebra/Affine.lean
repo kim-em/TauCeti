@@ -7,61 +7,66 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.AnalyticSubst
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine changes of coordinates on restricted power series
 
-Let `R` be a complete ultrametric normed commutative ring and let `r`, `s` be positive
-polyradii for variables `X₁, …, X_k` and `Y₁, …, Y_k`. For constants `aᵢ, uᵢ ∈ R` with
-`‖aᵢ‖ ≤ rᵢ` and `‖uᵢ‖ sᵢ ≤ rᵢ`, the affine map `Yᵢ ↦ aᵢ + uᵢ Yᵢ` sends the closed polydisc of
-radii `s` into the closed polydisc of radii `r`. Pulling back along it is the analytic
-substitution
+Let $`R` be a complete ultrametric normed commutative ring and let $`r`, $`s` be positive polyradii
+for variables $`X_1, \ldots, X_k` and $`Y_1, \ldots, Y_k`. For constants $`a_i, u_i \in R` with
+$`\|a_i\| \le r_i` and $`\|u_i\| s_i \le r_i`, the affine map $`Y_i \mapsto a_i + u_i Y_i` sends the
+closed polydisc of radii $`s` into the closed polydisc of radii $`r`. Pulling back along it is the
+analytic substitution
 
-```text
+```
 R{X/r} → R{Y/s},   f(X) ↦ f(a + u Y),
 ```
 
-an `R`-algebra homomorphism that does not increase Gauss norms. Affine substitutions compose as
-affine maps do, and evaluating `f(a + u Y)` at `b` is evaluating `f` at `a + u b`. They contain
-both translation `Xᵢ ↦ Xᵢ + aᵢ` (`uᵢ = 1`) and rescaling by units `Xᵢ ↦ uᵢ Xᵢ` (`aᵢ = 0`).
+an $`R`-algebra homomorphism that does not increase Gauss norms. Affine substitutions compose as
+affine maps do, and evaluating $`f(a + u Y)` at $`b` is evaluating $`f` at $`a + u b`. They contain
+both translation $`X_i \mapsto X_i + a_i` ($`u_i = 1`) and rescaling by units $`X_i \mapsto u_i X_i`
+($`a_i = 0`).
 
-When each `uᵢ` is a unit with `‖uᵢ⁻¹‖ rᵢ ≤ sᵢ`, the inverse affine map
-`Xᵢ ↦ uᵢ⁻¹ (Xᵢ - aᵢ)` satisfies the same bounds in the opposite direction, so the affine
-substitution is an isometric `R`-algebra isomorphism `R{X/r} ≃ R{Y/s}`. Both bounds hold, for
-instance, when `uᵢ` is a multiplicative unit with `‖uᵢ‖ sᵢ = rᵢ`, since then
-`‖uᵢ⁻¹‖ = ‖uᵢ‖⁻¹`. These isomorphisms are the changes of coordinates between closed polydiscs,
-of arbitrary positive real radii, centred at points of `R`.
+When each $`u_i` is a unit with $`\|u_i^{-1}\| r_i \le s_i`, the inverse affine map
+$`X_i \mapsto u_i^{-1} (X_i - a_i)` satisfies the same bounds in the opposite direction, so the
+affine substitution is an isometric $`R`-algebra isomorphism $`R\{X/r\} \simeq R\{Y/s\}`. Both
+bounds hold, for instance, when $`u_i` is a multiplicative unit with $`\|u_i\| s_i = r_i`, since
+then $`\|u_i^{-1}\| = \|u_i\|^{-1}`. These isomorphisms are the changes of coordinates between
+closed polydiscs, of arbitrary positive real radii, centred at points of $`R`.
 
-When the `uᵢ` are only non-zero-divisors, for instance `uᵢ = π` with `‖π‖ < 1` and the radii
-`r = s = 1`, affine substitution is still injective
-(`TauCeti.MvPowerSeries.restrictedAffine_injective`): it is translation by `a`, an automorphism,
-followed by the formal rescaling `g ↦ g(u Y)`, which multiplies the coefficient of `Yᵐ` by `uᵐ`.
-So a function on the closed polydisc of radii `r` is determined by its pullback along the affine
-map `Y ↦ a + u Y`, the restriction of the function to the polydisc of radii `‖uᵢ‖ sᵢ` about `a`.
+When the $`u_i` are only non-zero-divisors, for instance $`u_i = \pi` with $`\|\pi\| < 1` and the
+radii $`r = s = 1`, affine substitution is still injective
+({forward}`TauCeti.MvPowerSeries.restrictedAffine_injective`): it is translation by $`a`, an
+automorphism, followed by the formal rescaling $`g \mapsto g(u Y)`, which multiplies the coefficient
+of $`Y^m` by $`u^m`. So a function on the closed polydisc of radii $`r` is determined by its
+pullback along the affine map $`Y \mapsto a + u Y`, the restriction of the function to the polydisc
+of radii $`\|u_i\| s_i` about $`a`.
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.restrictedAffine`: the substitution `f ↦ f(a + u Y)` as an `R`-algebra
-  homomorphism `R{X/r} →ₐ[R] R{Y/s}`.
-* `TauCeti.MvPowerSeries.restrictedAffineEquiv`: the affine substitution by units, as an
-  `R`-algebra isomorphism with inverse the substitution of the inverse affine map.
+* {forward}`TauCeti.MvPowerSeries.restrictedAffine`: the substitution $`f \mapsto f(a + u Y)` as an
+  $`R`-algebra homomorphism from $`R\{X/r\}` to $`R\{Y/s\}`.
+* {forward}`TauCeti.MvPowerSeries.restrictedAffineEquiv`: the affine substitution by units, as an
+  $`R`-algebra isomorphism with inverse the substitution of the inverse affine map.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.norm_restrictedAffine_le`: affine substitution is contractive.
-* `TauCeti.MvPowerSeries.restrictedAffine_comp`: the composition law.
-* `TauCeti.MvPowerSeries.restrictedEval₂_restrictedAffine`: the evaluation law.
-* `TauCeti.MvPowerSeries.restrictedAffine_one`: the case `u = 1` is translation.
-* `TauCeti.MvPowerSeries.restrictedAffine_zero`: the case `a = 0` is rescaling.
-* `TauCeti.MvPowerSeries.coe_restrictedAffine_zero`: for arbitrary `u`, the case `a = 0` is
-  Mathlib's formal rescaling.
-* `TauCeti.MvPowerSeries.restrictedAffine_injective`: affine substitution is injective when no
-  `uᵢ` is a zero divisor.
-* `TauCeti.MvPowerSeries.norm_restrictedAffineEquiv`: affine isomorphisms are isometries.
+* {forward}`TauCeti.MvPowerSeries.norm_restrictedAffine_le`: affine substitution is contractive.
+* {forward}`TauCeti.MvPowerSeries.restrictedAffine_comp`: the composition law.
+* {forward}`TauCeti.MvPowerSeries.restrictedEval₂_restrictedAffine`: the evaluation law.
+* {forward}`TauCeti.MvPowerSeries.restrictedAffine_one`: the case $`u = 1` is translation.
+* {forward}`TauCeti.MvPowerSeries.restrictedAffine_zero`: the case $`a = 0` is rescaling.
+* {forward}`TauCeti.MvPowerSeries.coe_restrictedAffine_zero`: for arbitrary $`u`, the case $`a = 0`
+  is Mathlib's formal rescaling.
+* {forward}`TauCeti.MvPowerSeries.restrictedAffine_injective`: affine substitution is injective when
+  no $`u_i` is a zero divisor.
+* {forward}`TauCeti.MvPowerSeries.norm_restrictedAffineEquiv`: affine isomorphisms are isometries.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1, for
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1, for
   Tate algebras and their homomorphisms.
 -/
 
@@ -79,8 +84,8 @@ section AffineHom
 variable [∀ i, Fact (0 < s i)]
 
 omit [CompleteSpace R] in
-/-- The affine series `a + u Yᵢ` has Gauss norm at most `ρ` at the radii `s` when `‖a‖ ≤ ρ` and
-`‖u‖ sᵢ ≤ ρ`. -/
+/-- The affine series $`a + u Y_i` has Gauss norm at most {lean}`ρ` at the radii {lean}`s` when
+$`\|a\| \le \rho` and $`\|u\| s_i \le \rho`. -/
 theorem norm_algebraMap_add_algebraMap_mul_X_le {i : Fin k} {a u : R} {ρ : ℝ} (ha : ‖a‖ ≤ ρ)
     (hu : ‖u‖ * s i ≤ ρ) :
     ‖(algebraMap R _ a + algebraMap R _ u * ⟨X i, isRestricted_monomial s (Finsupp.single i 1) 1⟩ :
@@ -97,8 +102,8 @@ theorem norm_algebraMap_add_algebraMap_mul_X_le {i : Fin k} {a u : R} {ρ : ℝ}
 
 variable (a u : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) (hu : ∀ i, ‖u i‖ * s i ≤ r i)
 
-/-- **Affine substitution** `Xᵢ ↦ aᵢ + uᵢ Yᵢ`, from the polyradius `r` to the polyradius `s`,
-for constants with `‖aᵢ‖ ≤ rᵢ` and `‖uᵢ‖ sᵢ ≤ rᵢ`. -/
+/-- *Affine substitution* $`X_i \mapsto a_i + u_i Y_i`, from the polyradius {lean}`r` to the
+polyradius {lean}`s`, for constants with $`\|a_i\| \le r_i` and $`\|u_i\| s_i \le r_i`. -/
 noncomputable def restrictedAffine :
     IsRestricted.subring (R := R) r →ₐ[R] IsRestricted.subring (R := R) s :=
   restrictedAnalyticSubst
@@ -107,16 +112,16 @@ noncomputable def restrictedAffine :
     -- the bound is elaborated after the series it bounds; as a term, unification times out
     fun i ↦ by exact norm_algebraMap_add_algebraMap_mul_X_le (ha i) (hu i)
 
-/-- Affine substitution is the analytic substitution `Xᵢ ↦ aᵢ + uᵢ Yᵢ`, so the substitution
-API (coefficient formula, coefficient maps, comparison with formal substitution) applies to
-it. -/
+/-- Affine substitution is the analytic substitution $`X_i \mapsto a_i + u_i Y_i`, so the
+substitution API (coefficient formula, coefficient maps, comparison with formal substitution)
+applies to it. -/
 theorem restrictedAffine_def :
     restrictedAffine a u ha hu = restrictedAnalyticSubst
       (fun i ↦ (algebraMap R _ (a i) + algebraMap R _ (u i) *
         ⟨X i, isRestricted_monomial s (Finsupp.single i 1) 1⟩ : IsRestricted.subring (R := R) s))
       (fun i ↦ by exact norm_algebraMap_add_algebraMap_mul_X_le (ha i) (hu i)) := (rfl)
 
-/-- Affine substitution sends `Xᵢ` to `aᵢ + uᵢ Yᵢ`. -/
+/-- Affine substitution sends $`X_i` to $`a_i + u_i Y_i`. -/
 @[simp]
 theorem restrictedAffine_X (i : Fin k) :
     restrictedAffine a u ha hu ⟨X i, isRestricted_monomial r (Finsupp.single i 1) 1⟩ =
@@ -126,7 +131,7 @@ theorem restrictedAffine_X (i : Fin k) :
 
 variable [∀ i, Fact (0 < r i)]
 
-/-- **Affine substitution does not increase the Gauss norm**: `‖f(a + u Y)‖_s ≤ ‖f‖_r`. -/
+/-- *Affine substitution does not increase the Gauss norm*: $`\|f(a + u Y)\|_s \le \|f\|_r`. -/
 theorem norm_restrictedAffine_le (f : IsRestricted.subring (R := R) r) :
     ‖restrictedAffine a u ha hu f‖ ≤ ‖f‖ :=
   norm_restrictedAnalyticSubst_le _ _ f
@@ -135,8 +140,8 @@ theorem norm_restrictedAffine_le (f : IsRestricted.subring (R := R) r) :
 theorem continuous_restrictedAffine : Continuous (restrictedAffine a u ha hu) :=
   continuous_restrictedAnalyticSubst _ _
 
-/-- **Uniqueness of affine substitution**: a continuous `R`-algebra homomorphism
-`R{X/r} → R{Y/s}` sending each `Xᵢ` to `aᵢ + uᵢ Yᵢ` is the affine substitution. -/
+/-- *Uniqueness of affine substitution*: a continuous {lean}`R`-algebra homomorphism
+$`R\{X/r\} \to R\{Y/s\}` sending each $`X_i` to $`a_i + u_i Y_i` is the affine substitution. -/
 theorem eq_restrictedAffine
     (ψ : IsRestricted.subring (R := R) r →ₐ[R] IsRestricted.subring (R := R) s)
     (hψ : Continuous ψ)
@@ -146,8 +151,8 @@ theorem eq_restrictedAffine
     ψ = restrictedAffine a u ha hu :=
   eq_restrictedAnalyticSubst _ _ ψ hψ hX
 
-/-- **Affine substitutions compose as affine maps**: substituting `Yᵢ ↦ bᵢ + vᵢ Zᵢ` into
-`f(a + u Y)` gives `f((a + u b) + (u v) Z)`. -/
+/-- *Affine substitutions compose as affine maps*: substituting $`Y_i \mapsto b_i + v_i Z_i` into
+$`f(a + u Y)` gives $`f((a + u b) + (u v) Z)`. -/
 theorem restrictedAffine_comp [∀ i, Fact (0 < t i)] (b v : Fin k → R) (hb : ∀ i, ‖b i‖ ≤ s i)
     (hv : ∀ i, ‖v i‖ * t i ≤ s i) :
     (restrictedAffine b v hb hv).comp (restrictedAffine a u ha hu) =
@@ -165,8 +170,9 @@ theorem restrictedAffine_comp [∀ i, Fact (0 < t i)] (b v : Fin k → R) (hb : 
         Pi.add_apply, Pi.mul_apply]
       ring
 
-/-- **Evaluation of an affine substitution**: for `b` in a complete ultrametric ring with
-`‖bᵢ‖ ≤ sᵢ`, evaluating `f(a + u Y)` at `b` is evaluating `f` at `φ(a) + φ(u) b`. -/
+/-- *Evaluation of an affine substitution*: for {lean}`b` in a complete ultrametric ring with
+$`\|b_i\| \le s_i`, evaluating $`f(a + u Y)` at {lean}`b` is evaluating {lean}`f` at
+$`\varphi(a) + \varphi(u) b`. -/
 theorem restrictedEval₂_restrictedAffine {S : Type*} [NormedCommRing S] [IsUltrametricDist S]
     [CompleteSpace S] (φ : R →+* S) (hφ : ∀ x, ‖φ x‖ ≤ ‖x‖) (b : Fin k → S)
     (hb : ∀ i, ‖b i‖ ≤ s i) (f : IsRestricted.subring (R := R) r) :
@@ -186,14 +192,15 @@ section Special
 
 variable [NormOneClass R] [∀ i, Fact (0 < r i)]
 
-/-- **The case `u = 1` is translation**: substituting `Xᵢ ↦ aᵢ + Xᵢ` is
-`TauCeti.MvPowerSeries.restrictedTranslate`. -/
+/-- *The case $`u = 1` is translation*: substituting $`X_i \mapsto a_i + X_i` is
+{name}`TauCeti.MvPowerSeries.restrictedTranslate`. -/
 theorem restrictedAffine_one (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) :
     restrictedAffine a 1 ha (fun i ↦ by simp) = restrictedTranslate a ha :=
   (eq_restrictedAffine _ _ _ _ _ (continuous_restrictedTranslate a ha) fun i ↦ by
     simp [add_comm]).symm
 
-/-- **The identity is an affine substitution**: substituting `Xᵢ ↦ 0 + 1 · Xᵢ` is the identity. -/
+/-- *The identity is an affine substitution*: substituting $`X_i \mapsto 0 + 1 \cdot X_i` is the
+identity. -/
 @[simp]
 theorem restrictedAffine_zero_one :
     restrictedAffine (r := r) 0 1 (fun i ↦ by simpa using (Fact.out : 0 < r i).le)
@@ -206,8 +213,8 @@ section Rescale
 
 variable [∀ i, Fact (0 < r i)] [∀ i, Fact (0 < s i)]
 
-/-- **The case `a = 0` is rescaling**: for multiplicative units with `‖uᵢ‖ sᵢ = rᵢ`, substituting
-`Xᵢ ↦ uᵢ Yᵢ` is `TauCeti.MvPowerSeries.restrictedRescaleEquiv`. -/
+/-- *The case $`a = 0` is rescaling*: for multiplicative units with $`\|u_i\| s_i = r_i`,
+substituting $`X_i \mapsto u_i Y_i` is {name}`TauCeti.MvPowerSeries.restrictedRescaleEquiv`. -/
 theorem restrictedAffine_zero (u : Fin k → Rˣ)
     (hu : ∀ i, IsNormMulUnit (u i : R)) (hrs : ∀ i, ‖(u i : R)‖ * s i = r i) :
     restrictedAffine 0 (fun i ↦ (u i : R)) (fun i ↦ by simpa using (Fact.out : 0 < r i).le)
@@ -224,9 +231,10 @@ variable [∀ i, Fact (0 < r i)] [∀ i, Fact (0 < s i)]
   (a : Fin k → R) (u : Fin k → Rˣ) (ha : ∀ i, ‖a i‖ ≤ r i) (hu : ∀ i, ‖(u i : R)‖ * s i ≤ r i)
   (hu' : ∀ i, ‖(((u i)⁻¹ : Rˣ) : R)‖ * r i ≤ s i)
 
-/-- **Affine substitution by units is an isomorphism**: if each `uᵢ` is a unit with
-`‖uᵢ‖ sᵢ ≤ rᵢ` and `‖uᵢ⁻¹‖ rᵢ ≤ sᵢ`, substituting `Xᵢ ↦ aᵢ + uᵢ Yᵢ` is an `R`-algebra
-isomorphism `R{X/r} ≃ R{Y/s}`, with inverse the substitution `Yᵢ ↦ uᵢ⁻¹ (Xᵢ - aᵢ)`. -/
+/-- *Affine substitution by units is an isomorphism*: if each $`u_i` is a unit with
+$`\|u_i\| s_i \le r_i` and $`\|u_i^{-1}\| r_i \le s_i`, substituting $`X_i \mapsto a_i + u_i Y_i` is
+an {lean}`R`-algebra isomorphism $`R\{X/r\} \simeq R\{Y/s\}`, with inverse the substitution
+$`Y_i \mapsto u_i^{-1} (X_i - a_i)`. -/
 noncomputable def restrictedAffineEquiv :
     IsRestricted.subring (R := R) r ≃ₐ[R] IsRestricted.subring (R := R) s :=
   AlgEquiv.ofAlgHom (restrictedAffine a (fun i ↦ (u i : R)) ha hu)
@@ -240,12 +248,14 @@ noncomputable def restrictedAffineEquiv :
       rw [restrictedAffine_comp]
       exact (eq_restrictedAffine _ _ _ _ (AlgHom.id R _) continuous_id fun i ↦ by simp).symm)
 
-/-- The isomorphism `restrictedAffineEquiv a u` is the affine substitution `Xᵢ ↦ aᵢ + uᵢ Yᵢ`. -/
+/-- The isomorphism {name}`restrictedAffineEquiv` for $`a` and $`u` is the affine substitution
+$`X_i \mapsto a_i + u_i Y_i`. -/
 @[simp]
 theorem coe_restrictedAffineEquiv :
     ⇑(restrictedAffineEquiv a u ha hu hu') = restrictedAffine a (fun i ↦ (u i : R)) ha hu := (rfl)
 
-/-- The inverse of the affine isomorphism is the substitution `Yᵢ ↦ uᵢ⁻¹ (Xᵢ - aᵢ)`. -/
+/-- The inverse of the affine isomorphism is the substitution $`Y_i \mapsto u_i^{-1} (X_i - a_i)`.
+-/
 @[simp]
 theorem restrictedAffineEquiv_symm :
     ⇑(restrictedAffineEquiv a u ha hu hu').symm =
@@ -253,7 +263,8 @@ theorem restrictedAffineEquiv_symm :
         (fun i ↦ (norm_neg _).trans_le <| (norm_mul_le _ _).trans <|
           (mul_le_mul_of_nonneg_left (ha i) (norm_nonneg _)).trans (hu' i)) hu' := (rfl)
 
-/-- **Affine isomorphisms are isometries** for the Gauss norms at the radii `r` and `s`. -/
+/-- *Affine isomorphisms are isometries* for the Gauss norms at the radii {lean}`r` and {lean}`s`.
+-/
 theorem norm_restrictedAffineEquiv (f : IsRestricted.subring (R := R) r) :
     ‖restrictedAffineEquiv a u ha hu hu' f‖ = ‖f‖ := by
   refine le_antisymm (norm_restrictedAffine_le _ _ _ _ f) ?_
@@ -273,9 +284,9 @@ section Injective
 
 variable [∀ i, Fact (0 < s i)]
 
-/-- **The case `a = 0` is formal rescaling**: the formal power series underlying `f(u Y)` is
-`MvPowerSeries.rescale u f`, whose coefficient of `Yᵐ` is `uᵐ fₘ`. Here the `uᵢ` are arbitrary
-constants with `‖uᵢ‖ sᵢ ≤ rᵢ`, not necessarily units. -/
+/-- *The case $`a = 0` is formal rescaling*: the formal power series underlying $`f(u Y)` is
+{lean}`MvPowerSeries.rescale u f`, whose coefficient of $`Y^m` is $`u^m f_m`. Here the $`u_i` are
+arbitrary constants with $`\|u_i\| s_i \le r_i`, not necessarily units. -/
 theorem coe_restrictedAffine_zero (u : Fin k → R) (h0 : ∀ i, ‖(0 : Fin k → R) i‖ ≤ r i)
     (hu : ∀ i, ‖u i‖ * s i ≤ r i) (f : IsRestricted.subring (R := R) r) :
     (restrictedAffine 0 u h0 hu f : MvPowerSeries (Fin k) R) = MvPowerSeries.rescale u f := by
@@ -288,9 +299,9 @@ theorem coe_restrictedAffine_zero (u : Fin k → R) (h0 : ∀ i, ‖(0 : Fin k �
   rw [restrictedAffine_def, coe_restrictedAnalyticSubst_eq_subst _ _ (by
     rw [hg]; exact HasSubst.smul_X u), hg, rescale_eq_subst]
 
-/-- **Affine substitution by non-zero-divisors is injective**: if no `uᵢ` is a zero divisor of
-`R`, then `f(a + u Y)` determines `f`. Translation by `a` is an automorphism, and the coefficient
-of `Yᵐ` in `g(u Y)` is `uᵐ gₘ`. -/
+/-- *Affine substitution by non-zero-divisors is injective*: if no $`u_i` is a zero divisor of
+{lean}`R`, then $`f(a + u Y)` determines $`f`. Translation by {lean}`a` is an automorphism, and the
+coefficient of $`Y^m` in $`g(u Y)` is $`u^m g_m`. -/
 theorem restrictedAffine_injective [NormOneClass R] (a u : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i)
     (hu : ∀ i, ‖u i‖ * s i ≤ r i) (hu₀ : ∀ i, u i ∈ nonZeroDivisors R) :
     Function.Injective (restrictedAffine a u ha hu) := by

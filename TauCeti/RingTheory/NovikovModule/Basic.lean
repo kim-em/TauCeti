@@ -12,28 +12,34 @@ public import Mathlib.LinearAlgebra.Basis.SMul
 public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.Algebra.Module.TransferInstance
 public import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed combinations of torsor elements
 
-For a potential `F : S → ℝ`, `NovikovModule R F` consists of coefficient functions on `S`
-with finite support above every potential threshold. It is a submodule of `S → R`, with the
-usual pointwise addition and ground-ring scalar multiplication. Finite combinations embed by
-`NovikovModule.ofFinsupp`, and `NovikovModule.trunc C a` is the finite combination keeping the
-coefficients of `a` at generators of potential `> C`. These two constructions adapt the
-approach of the unmerged TauCeti PR https://github.com/TauCetiProject/TauCeti/pull/20410.
+For a potential $`F : S \to \mathbb{R}`, $`\operatorname{NovikovModule}(R, F)` consists of
+coefficient functions on $`S` with finite support above every potential threshold. It is a submodule
+of $`S \to R`, with the usual pointwise addition and ground-ring scalar multiplication. Finite
+combinations embed by {forward (full := TauCeti.NovikovModule.ofFinsupp)}`NovikovModule.ofFinsupp`,
+and the finite combination keeping the coefficients of $`a` at generators of potential $`> C` is
+{forward (full := TauCeti.NovikovModule.trunc)}`NovikovModule.trunc` applied to $`C` and $`a`.
+These two constructions adapt the approach of the unmerged TauCeti PR
+https://github.com/TauCetiProject/TauCeti/pull/20410.
 
-Suppose `S` is a finite disjoint union of torsors `P i` under an additive group `H`, and
-`F (h +ᵥ p) = F p - N h`. Choosing one lift in each torsor identifies this completion with
-one Novikov series per orbit. Changing the lifts multiplies each coordinate on the right by
-the monomial of the old lift minus the new lift, and rescales each basis vector by the monomial
-unit of the new lift minus the old lift (`NovikovModule.basis_eq_unitsSMul`). In particular the
-completion retains the actual lifted generators, while the coordinate description depends on the
-chosen lifts. The transported Novikov scalar action is independent of those lifts. Its module laws
-and basis use Mathlib's `AddEquiv.module` and `Pi.basisFun`.
+Suppose $`S` is a finite disjoint union of torsors $`P(i)` under an additive group $`H`, and
+$`F(h +_v p) = F(p) - N(h)`. Choosing one lift in each torsor identifies this completion with one
+Novikov series per orbit. Changing the lifts multiplies each coordinate on the right by the monomial
+of the old lift minus the new lift, and rescales each basis vector by the monomial unit of the new
+lift minus the old lift
+({forward (full := TauCeti.NovikovModule.basis_eq_unitsSMul)}`NovikovModule.basis_eq_unitsSMul`). In
+particular the completion retains the actual lifted generators, while the coordinate description
+depends on the chosen lifts. The transported Novikov scalar action is independent of those lifts.
+Its module laws and basis use Mathlib's {name}`AddEquiv.module` and {name}`Pi.basisFun`.
 
-If `H` is trivial, each torsor is a single generator and no completion is needed
-(`NovikovModule.eq_top_of_subsingleton`).
+If $`H` is trivial, each torsor is a single generator and no completion is needed
+({forward (full := TauCeti.NovikovModule.eq_top_of_subsingleton)}`NovikovModule.eq_top_of_subsingleton`).
 
 The cutoff formulas include the potential of each chosen lift; they do not require an
 injective or discrete period map. These are the coefficient coordinates used for completed
@@ -41,9 +47,9 @@ chains on an abelian cover, or for capped generators with an action functional.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
 -/
 
 public section
@@ -54,8 +60,8 @@ namespace TauCeti
 
 variable (R : Type*) [Semiring R] {S : Type*}
 
-/-- Completed `R`-linear combinations of `S`, finite above each threshold of the potential `F`.
-The scalar multiplication in this submodule is the ground-ring action. -/
+/-- Completed {lean}`R`-linear combinations of {lean}`S`, finite above each threshold of the
+potential {lean}`F`. The scalar multiplication in this submodule is the ground-ring action. -/
 def NovikovModule (F : S → ℝ) : Submodule R (S → R) where
   carrier := {a | ∀ C : ℝ, {s | a s ≠ 0 ∧ C < F s}.Finite}
   zero_mem' := by simp
@@ -89,7 +95,7 @@ theorem eq_top_of_finite [Finite S] : NovikovModule R F = ⊤ :=
 theorem pi_single_mem [DecidableEq S] (s : S) (r : R) : Pi.single s r ∈ NovikovModule R F :=
   mem_of_finite_support ((Set.finite_singleton s).subset Pi.support_single_subset)
 
-/-- The point mass `r` at a generator `s`, as a completed combination. -/
+/-- The point mass {lean}`r` at a generator {lean}`s`, as a completed combination. -/
 def single [DecidableEq S] (s : S) (r : R) : NovikovModule R F :=
   ⟨Pi.single s r, pi_single_mem s r⟩
 
@@ -161,8 +167,8 @@ theorem mem_range_ofFinsupp_iff {a : NovikovModule R F} :
   · ext s
     simp [Finsupp.ofSupportFinite_coe]
 
-/-- The truncation of a completed combination above the potential cutoff `C`: the finite
-combination keeping the coefficients of the generators of potential `> C`. -/
+/-- The truncation of a completed combination above the potential cutoff {lean}`C`: the finite
+combination keeping the coefficients of the generators of potential $`> C`. -/
 def trunc (C : ℝ) (a : NovikovModule R F) : S →₀ R :=
   Finsupp.ofSupportFinite ({s | C < F s}.indicator a.val) <| by
     rw [Set.support_indicator]
@@ -222,9 +228,9 @@ variable {H ι : Type*} [AddGroup H] [Finite ι] {P : ι → Type*}
     (hF : ∀ i h (p : P i), F ⟨i, h +ᵥ p⟩ = F ⟨i, p⟩ - N h)
 
 variable (H) in
-/-- **No completion is needed over a trivial group.** With finitely many orbits, each a torsor
+/-- *No completion is needed over a trivial group.* With finitely many orbits, each a torsor
 under a trivial group and so a single generator, every coefficient function is a completed
-combination, whatever the potential `F`. -/
+combination, whatever the potential {lean}`F`. -/
 theorem eq_top_of_subsingleton [Subsingleton H] : NovikovModule R F = ⊤ :=
   have (i : ι) : Finite (P i) :=
     have := (AddTorsor.subsingleton_iff H (P i)).1 inferInstance
@@ -286,7 +292,7 @@ def coordinates (r : ∀ i, P i) :
     ext i h
     rfl
 
-/-- The coefficient at exponent `h` is the coefficient of the generator `h +ᵥ r i`. -/
+/-- The coefficient at exponent {lean}`h` is the coefficient of the generator {lean}`h +ᵥ r i`. -/
 @[simp]
 theorem coordinates_coeff (r : ∀ i, P i) (a : NovikovModule R F) (i : ι) (h : H) :
     (coordinates hF r a i).coeff h = a.val ⟨i, h +ᵥ r i⟩ := (rfl)
@@ -297,8 +303,8 @@ theorem coordinates_symm_apply (r : ∀ i, P i) (b : ι → NovikovSeries R H N)
     (i : ι) (p : P i) :
     ((coordinates hF r).symm b).val ⟨i, p⟩ = (b i).coeff (p -ᵥ r i) := (rfl)
 
-/-- In lift coordinates, the point mass `x` at a generator `p` of the orbit `i` is the monomial
-`x e^(p -ᵥ r i)` in the orbit `i`, and zero in every other orbit. -/
+/-- In lift coordinates, the point mass {lean}`x` at a generator {lean}`p` of the orbit {lean}`i` is
+the monomial $`x e^{p -_v r(i)}` in the orbit {lean}`i`, and zero in every other orbit. -/
 @[simp]
 theorem coordinates_single [DecidableEq (Σ i, P i)] [DecidableEq ι] (r : ∀ i, P i) (i : ι)
     (p : P i) (x : R) :
@@ -328,8 +334,9 @@ theorem coordinates_apply_eq_mul_single (r r' : ∀ i, P i) (a : NovikovModule R
   simp only [NovikovSeries.coeff_mul_single, mul_one, coordinates_coeff, sub_eq_add_neg,
     neg_vsub_eq_vsub_rev, add_vadd, vsub_vadd]
 
-/-- **Change of reference lifts.** Moving the reference lifts to `g i +ᵥ r i` and multiplying each
-coordinate on the right by the monomial `e^(-g i)` gives the same completed combination. -/
+/-- *Change of reference lifts.* Moving the reference lifts to {lean}`fun i => g i +ᵥ r i` and
+multiplying each coordinate on the right by the monomial $`e^{-g i}` gives the same completed
+combination. -/
 theorem coordinates_symm_vadd_mul_single (r : ∀ i, P i) (b : ι → NovikovSeries R H N)
     (g : ι → H) :
     (coordinates hF fun i => g i +ᵥ r i).symm (fun i => b i * NovikovSeries.single (-g i) 1) =
@@ -339,8 +346,8 @@ theorem coordinates_symm_vadd_mul_single (r : ∀ i, P i) (b : ι → NovikovSer
     sub_neg_eq_add, ← vsub_add_vsub_cancel p (g i +ᵥ r i) (r i), vadd_vsub]
 
 /-- The Novikov module structure, transported using arbitrary orbit lifts. Install it with
-`letI := NovikovModule.module (R := R) hF`. Every choice of lifts is linear for this one
-structure by `coordinates_smul`. -/
+{tactic}`letI := NovikovModule.module (R := R) hF`. Every choice of lifts is linear for this one
+structure by {forward}`coordinates_smul`. -/
 @[instance_reducible]
 def module : Module (NovikovSeries R H N) (NovikovModule R F) :=
   (coordinates hF (fun i => Classical.arbitrary (P i))).toAddEquiv.module _
@@ -430,9 +437,9 @@ theorem basis_eq_single_smul (r r' : ∀ i, P i) (i : ι) :
     simp
   · simp [Ne.symm hij]
 
-/-- **Change of reference lifts.** The basis of the reference lifts `r'` is the basis of the
-reference lifts `r` with the vector of the orbit `i` rescaled by the monomial unit
-`e^(r' i -ᵥ r i)`. -/
+/-- *Change of reference lifts.* The basis of the reference lifts {lean}`r'` is the basis of the
+reference lifts {lean}`r` with the vector of the orbit $`i` rescaled by the monomial unit
+$`e^{r'(i) -_v r(i)}`. -/
 theorem basis_eq_unitsSMul (r r' : ∀ i, P i) :
     letI := module (R := R) hF
     basis (R := R) hF r' =

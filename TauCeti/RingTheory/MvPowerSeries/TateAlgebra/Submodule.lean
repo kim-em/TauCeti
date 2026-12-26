@@ -9,51 +9,57 @@ public import TauCeti.Analysis.Normed.Group.Quotient
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum
 import TauCeti.Analysis.Normed.Module.StrictGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed submodules and strict generators over Tate algebras
 
-Let `T = K⟨X₁/c₁, …, Xₙ/cₙ⟩` be a Tate algebra over a complete nonarchimedean field `K`, at
-arbitrary positive radii, and give the finite free module `T^ι` the maximum of the Gauss norms of
-the coordinates. Every submodule `N ≤ T^ι`:
+Let $`T = K\langle X_1/c_1, \ldots, X_n/c_n\rangle` be a Tate algebra over a complete nonarchimedean
+field $`K`, at arbitrary positive radii, and give the finite free module $`T^{\iota}` the maximum of
+the Gauss norms of the coordinates. Every submodule $`N \le T^{\iota}`:
 
-* has a finite set `F` of nonzero elements generating it *strictly*, so that each `y ∈ N` is a
-  combination `∑ x ∈ F, a x • x` with `‖a x‖ * ‖x‖ ≤ ‖y‖`
-  (`Submodule.exists_finset_eq_sum_smul_isRestricted_subring`), normalisable to norm one at unit
-  polyradius (`Submodule.exists_finset_norm_eq_one_isRestricted_subring`);
-* is closed in `T^ι` (`Submodule.isClosed_pi_isRestricted_subring`), making
-  `(ι → T) ⧸ N` a complete ultrametric normed group under its quotient norm;
-* is *strictly closed*: every coset of `N` has a vector of least norm
-  (`Submodule.exists_norm_sub_le_isRestricted_subring`), equivalently every class in `(ι → T) ⧸ N`
-  has a representative attaining its quotient norm
-  (`Submodule.exists_mk_eq_and_norm_eq_isRestricted_subring`);
-* at unit polyradius, induces quotient norms valued in `‖K‖`
-  (`Submodule.exists_norm_eq_norm_quotient_isRestricted_subring`).
+* has a finite set $`F` of nonzero elements generating it _strictly_, so that each $`y \in N` is a
+  combination $`\sum_{x \in F} a(x) \cdot x` with $`\|a(x)\| \cdot \|x\| \le \|y\|`
+  ({forward}`Submodule.exists_finset_eq_sum_smul_isRestricted_subring`), normalisable to norm one at
+  unit polyradius ({forward}`Submodule.exists_finset_norm_eq_one_isRestricted_subring`);
+* is closed in $`T^{\iota}` ({forward}`Submodule.isClosed_pi_isRestricted_subring`), making
+  $`(\iota \to T) / N` a complete ultrametric normed group under its quotient norm;
+* is _strictly closed_: every coset of $`N` has a vector of least norm
+  ({forward}`Submodule.exists_norm_sub_le_isRestricted_subring`), equivalently every class in
+  $`(\iota \to T) / N` has a representative attaining its quotient norm
+  ({forward}`Submodule.exists_mk_eq_and_norm_eq_isRestricted_subring`);
+* at unit polyradius, induces quotient norms valued in $`\|K\|`
+  ({forward}`Submodule.exists_norm_eq_norm_quotient_isRestricted_subring`).
 
 As for ideals, the strict-generator, closedness, and least-norm-representative statements hold over
 any complete commutative ring with a multiplicative ultrametric norm and a compatible Euclidean
-degree (`exists_finset_eq_sum_smul_isRestricted_subring_of_division`,
-`isClosed_submodule_pi_isRestricted_subring_of_division`,
-`exists_norm_sub_le_pi_isRestricted_subring_of_division`).
+degree
+({forward (full := TauCeti.MvPowerSeries.exists_finset_eq_sum_smul_isRestricted_subring_of_division)}`exists_finset_eq_sum_smul_isRestricted_subring_of_division`,
+{forward (full := TauCeti.MvPowerSeries.isClosed_submodule_pi_isRestricted_subring_of_division)}`isClosed_submodule_pi_isRestricted_subring_of_division`,
+{forward (full := TauCeti.MvPowerSeries.exists_norm_sub_le_pi_isRestricted_subring_of_division)}`exists_norm_sub_le_pi_isRestricted_subring_of_division`).
 
 ## Proof
 
-The submodule is reduced to an ideal in more variables. In the restricted series over `T` in new
-variables `Y_i`, `i ∈ ι`, at radius one, consider the ideal `J` of series `z` without constant
-term whose linear part `∑ᵢ zᵢ Yᵢ` has coefficient vector `(zᵢ)ᵢ ∈ N`. Since `z` has no constant
-term, the linear part of `a * z` is the constant term of `a` times that of `z`, so `J` is an
-ideal. Identifying series over `T` in `Y` with restricted series in the variables `X` and `Y`
-(`TauCeti.MvPowerSeries.restrictedSumEquiv`), `J` has strict generators `g` and least-norm coset
-adjustments. Taking linear parts neither increases Gauss norms nor alters membership in `N`: strict
-generators of `J` project to strict generators of `N`, giving completeness and closedness via
-`Submodule.isClosed_of_exists_finset_eq_sum_smul`, while a least-norm adjustment of `∑ᵢ xᵢ Yᵢ`
-modulo `J` projects to a least-norm adjustment of `x` modulo `N`.
+The submodule is reduced to an ideal in more variables. In the restricted series over $`T` in new
+variables $`Y_i`, $`i \in \iota`, at radius one, consider the ideal $`J` of series $`z` without
+constant term whose linear part $`\sum_i z_i Y_i` has coefficient vector $`(z_i)_i \in N`. Since
+$`z` has no constant term, the linear part of $`a \cdot z` is the constant term of $`a` times that
+of $`z`, so $`J` is an ideal. Identifying series over $`T` in $`Y` with restricted series in the
+variables $`X` and $`Y` ({name}`TauCeti.MvPowerSeries.restrictedSumEquiv`), $`J` has strict
+generators $`g` and least-norm coset adjustments. Taking linear parts neither increases Gauss norms
+nor alters membership in $`N`: strict generators of $`J` project to strict generators of $`N`,
+giving completeness and closedness via {name}`Submodule.isClosed_of_exists_finset_eq_sum_smul`,
+while a least-norm adjustment of $`\sum_i x_i Y_i` modulo $`J` projects to a least-norm adjustment
+of $`x` modulo $`N`.
 
 ## References
 
-* S. Bosch, *Lectures on Formal and Rigid Geometry*, §1.3, for strict generating systems of
-  submodules of `T^m`.
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.2.7 and 6.1.1.
+* S. Bosch, _Lectures on Formal and Rigid Geometry_, §1.3, for strict generating systems of
+  submodules of $`T^m`.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§5.2.7 and
+  6.1.1.
 -/
 
 public section
@@ -68,7 +74,8 @@ variable {σ ι R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : σ → 
 local notation "T" => IsRestricted.subring (R := R) c
 local notation "TY" => IsRestricted.subring (R := T) (fun _ : ι ↦ (1 : ℝ))
 
-/-- The coefficients of the variables `Yᵢ` in a restricted series over `T` in the variables `Y`. -/
+/-- The coefficients of the variables $`Y_i` in a restricted series over $`T` in the variables $`Y`.
+-/
 private noncomputable def linearCoeff : TY →+ (ι → T) :=
   AddMonoidHom.pi fun i ↦ (coeff (Finsupp.single i 1)).toAddMonoidHom.comp
     (IsRestricted.subring (R := T) (fun _ : ι ↦ (1 : ℝ))).subtype.toAddMonoidHom
@@ -86,8 +93,8 @@ private theorem linearCoeff_mul (a z : TY) (hz : constantCoeff (z : MvPowerSerie
 private theorem norm_linearCoeff_le [Fintype ι] (z : TY) : ‖linearCoeff z‖ ≤ ‖z‖ :=
   (pi_norm_le_iff_of_nonneg (norm_nonneg z)).mpr fun _ ↦ norm_coeff_le_norm z _
 
-/-- The series over `T` in the variables `Y` without constant term whose linear part
-`∑ᵢ xᵢ Yᵢ` has `x ∈ N`. -/
+/-- The series over $`T` in the variables $`Y` without constant term whose linear part
+$`\sum_i x_i Y_i` has $`x \in N`. -/
 private noncomputable def linearIdeal (N : Submodule T (ι → T)) : Ideal TY where
   carrier := {z | constantCoeff (z : MvPowerSeries ι T) = 0 ∧ linearCoeff z ∈ N}
   add_mem' {z w} hz hw := by
@@ -104,7 +111,7 @@ private noncomputable def linearIdeal (N : Submodule T (ι → T)) : Ideal TY wh
 
 variable [Fintype ι]
 
-/-- The series `∑ᵢ xᵢ Yᵢ` over `T`, linear in the variables `Y`. -/
+/-- The series $`\sum_i x_i Y_i` over $`T`, linear in the variables $`Y`. -/
 private noncomputable def linearForm (x : ι → T) : TY :=
   ∑ i, ⟨monomial (Finsupp.single i 1) (x i), isRestricted_monomial _ _ _⟩
 
@@ -133,14 +140,16 @@ private theorem linearForm_mem_linearIdeal {N : Submodule T (ι → T)} {x : ι 
     linearForm x ∈ linearIdeal N :=
   ⟨constantCoeff_linearForm x, (linearCoeff_linearForm x).symm ▸ hx⟩
 
-/-- **Strict generators of submodules of finite free modules over restricted power series.**
-Let `R` be a complete commutative ring with a multiplicative ultrametric norm, and `deg : R → ℕ`
-a degree such that `deg y = deg x` whenever `‖x - y‖ < ‖x‖`, and such that for `x ≠ 0` every `y`
-can be divided as `y = z * x + w` with `‖w‖ ≤ ‖y‖` and either `w = 0` or `deg w < deg x`. Let `T`
-be the ring of restricted power series over `R` in finitely many variables at positive radii `c`.
-Then every submodule `N` of the finite free module `ι → T`, with the maximum norm, has a finite set
-`F` of nonzero elements such that every `y ∈ N` is a combination `∑ x ∈ F, a x • x` with
-`‖a x‖ * ‖x‖ ≤ ‖y‖`. In particular `F` generates `N`, and `F` is empty when `N = ⊥`. -/
+/-- *Strict generators of submodules of finite free modules over restricted power series.* Let
+{lean}`R` be a complete commutative ring with a multiplicative ultrametric norm, and
+$`\deg : R \to \mathbb{N}` a degree such that $`\deg y = \deg x` whenever $`\|x - y\| < \|x\|`, and
+such that for $`x \ne 0` every $`y` can be divided as $`y = z \cdot x + w` with $`\|w\| \le \|y\|`
+and either $`w = 0` or $`\deg w < \deg x`. Let $`T` be the ring of restricted power series over
+{lean}`R` in finitely many variables at positive radii {lean}`c`. Then every submodule {lean}`N` of
+the finite free module $`\iota \to T`, with the maximum norm, has a finite set $`F` of nonzero
+elements such that every $`y \in N` is a combination $`\sum_{x \in F} a(x) \cdot x` with
+$`\|a(x)\| \cdot \|x\| \le \|y\|`. In particular $`F` generates {lean}`N`, and $`F` is empty when
+$`N = \bot`. -/
 theorem exists_finset_eq_sum_smul_isRestricted_subring_of_division [NormMulClass R]
     [CompleteSpace R] [Finite σ] (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
@@ -197,10 +206,10 @@ theorem exists_finset_eq_sum_smul_isRestricted_subring_of_division [NormMulClass
       _ ≤ ‖y‖ := (hale g hgG).trans hey
 
 omit [Fintype ι] in
-/-- **Submodules of finite free modules over restricted power series are closed.** Under the
-hypotheses of `exists_finset_eq_sum_smul_isRestricted_subring_of_division`, every submodule `N` of
-`ι → T` (for finite `ι`) has a finite strict generating system in the maximum Gauss norm and is
-therefore complete and closed. -/
+/-- *Submodules of finite free modules over restricted power series are closed.* Under the
+hypotheses of {name}`exists_finset_eq_sum_smul_isRestricted_subring_of_division`, every submodule
+{lean}`N` of $`\iota \to T` (for finite {lean}`ι`) has a finite strict generating system in the
+maximum Gauss norm and is therefore complete and closed. -/
 theorem isClosed_submodule_pi_isRestricted_subring_of_division [Finite ι] [NormMulClass R]
     [CompleteSpace R] [Finite σ] (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
@@ -211,10 +220,10 @@ theorem isClosed_submodule_pi_isRestricted_subring_of_division [Finite ι] [Norm
   exact N.isClosed_of_exists_finset_eq_sum_smul
     (exists_finset_eq_sum_smul_isRestricted_subring_of_division deg hdeg hdiv N)
 
-/-- **Least-norm coset representatives for submodules of finite free modules over restricted power
-series.** Under the hypotheses of `exists_finset_eq_sum_smul_isRestricted_subring_of_division`,
-every submodule `N` of `ι → T` is strictly closed: for every `x : ι → T`, there is `y ∈ N`
-minimising `‖x - y‖` over `N`. -/
+/-- *Least-norm coset representatives for submodules of finite free modules over restricted power
+series.* Under the hypotheses of {name}`exists_finset_eq_sum_smul_isRestricted_subring_of_division`,
+every submodule {lean}`N` of $`\iota \to T` is strictly closed: for every $`x : \iota \to T`, there
+is $`y \in N` minimising $`\|x - y\|` over {lean}`N`. -/
 theorem exists_norm_sub_le_pi_isRestricted_subring_of_division [NormMulClass R]
     [CompleteSpace R] [Finite σ] (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
@@ -246,11 +255,11 @@ section Field
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] [Finite σ]
 
-/-- **Strict generators of submodules of finite free modules over Tate algebras.** Over a
-complete nonarchimedean field `K`, in finitely many variables and at arbitrary positive radii `c`,
-every submodule `N` of the finite free module `ι → K⟨X/c⟩`, with the maximum norm, has a finite set
-`F` of nonzero elements such that every `y ∈ N` is a combination `∑ x ∈ F, a x • x` with
-`‖a x‖ * ‖x‖ ≤ ‖y‖`. -/
+/-- *Strict generators of submodules of finite free modules over Tate algebras.* Over a complete
+nonarchimedean field {lean}`K`, in finitely many variables and at arbitrary positive radii
+{lean}`c`, every submodule {lean}`N` of the finite free module $`\iota \to K\langle X/c\rangle`,
+with the maximum norm, has a finite set $`F` of nonzero elements such that every $`y \in N` is a
+combination $`\sum_{x \in F} a(x) \cdot x` with $`\|a(x)\| \cdot \|x\| \le \|y\|`. -/
 theorem _root_.Submodule.exists_finset_eq_sum_smul_isRestricted_subring
     (N : Submodule (IsRestricted.subring (R := K) c) (ι → IsRestricted.subring (R := K) c)) :
     ∃ F : Finset (ι → IsRestricted.subring (R := K) c), (∀ x ∈ F, x ∈ N ∧ x ≠ 0) ∧
@@ -261,20 +270,20 @@ theorem _root_.Submodule.exists_finset_eq_sum_smul_isRestricted_subring
     N
 
 omit [Fintype ι] in
-/-- Every submodule of a finite free module `ι → K⟨X/c⟩` over a finite-variable Tate algebra over a
-complete nonarchimedean field is closed for the product (equivalently maximum Gauss-norm)
-topology. -/
+/-- Every submodule of a finite free module $`\iota \to K\langle X/c\rangle` over a finite-variable
+Tate algebra over a complete nonarchimedean field is closed for the product (equivalently maximum
+Gauss-norm) topology. -/
 instance _root_.Submodule.isClosed_pi_isRestricted_subring [Finite ι]
     (N : Submodule (IsRestricted.subring (R := K) c) (ι → IsRestricted.subring (R := K) c)) :
     IsClosed (N : Set (ι → IsRestricted.subring (R := K) c)) := by
   let _ := Fintype.ofFinite ι
   exact N.isClosed_of_exists_finset_eq_sum_smul N.exists_finset_eq_sum_smul_isRestricted_subring
 
-/-- **Strict generators of norm one.** Over a complete nonarchimedean field `K`, every submodule
-`N` of the finite free module `ι → K⟨X⟩` over the Tate algebra at unit polyradius in finitely many
-variables, with the maximum norm, has a finite set `F` of generators of norm one such that every
-`y ∈ N` is a combination `∑ x ∈ F, a x • x` with `‖a x‖ ≤ ‖y‖`. The set `F` is empty when
-`N = ⊥`. -/
+/-- *Strict generators of norm one.* Over a complete nonarchimedean field {lean}`K`, every submodule
+{lean}`N` of the finite free module $`\iota \to K\langle X\rangle` over the Tate algebra at unit
+polyradius in finitely many variables, with the maximum norm, has a finite set $`F` of generators of
+norm one such that every $`y \in N` is a combination $`\sum_{x \in F} a(x) \cdot x` with
+$`\|a x\| \le \|y\|`. The set $`F` is empty when $`N = \bot`. -/
 theorem _root_.Submodule.exists_finset_norm_eq_one_isRestricted_subring
     (N : Submodule (IsRestricted.subring (R := K) (fun _ : σ ↦ 1))
       (ι → IsRestricted.subring (R := K) (fun _ : σ ↦ 1))) :
@@ -293,10 +302,10 @@ theorem _root_.Submodule.exists_finset_norm_eq_one_isRestricted_subring
     exact norm_pos_iff.mpr hx)
   exact ⟨u, hu, hux.trans hi⟩
 
-/-- **Strict closedness of submodules of finite free modules over Tate algebras.** Over a complete
-nonarchimedean field `K`, in finitely many variables and at arbitrary positive radii `c`, every
-submodule `N` of `ι → K⟨X/c⟩` is strictly closed: for every `x`, there is `y ∈ N` minimising
-`‖x - y‖` over `N`. -/
+/-- *Strict closedness of submodules of finite free modules over Tate algebras.* Over a complete
+nonarchimedean field {lean}`K`, in finitely many variables and at arbitrary positive radii
+{lean}`c`, every submodule {lean}`N` of $`\iota \to K\langle X/c\rangle` is strictly closed: for
+every {lean}`x`, there is $`y \in N` minimising $`\|x - y\|` over {lean}`N`. -/
 theorem _root_.Submodule.exists_norm_sub_le_isRestricted_subring
     (N : Submodule (IsRestricted.subring (R := K) c) (ι → IsRestricted.subring (R := K) c))
     (x : ι → IsRestricted.subring (R := K) c) :
@@ -305,9 +314,9 @@ theorem _root_.Submodule.exists_norm_sub_le_isRestricted_subring
     (fun x y hx ↦ ⟨y * x⁻¹, 0, by rw [add_zero, inv_mul_cancel_right₀ hx], by simp, Or.inl rfl⟩)
     N x
 
-/-- **Least-norm coset adjustment for submodules of finite free modules over Tate algebras.** For
-every vector `x : ι → K⟨X/c⟩` and submodule `N`, some `y ∈ N` makes `‖x - y‖` equal to the quotient
-norm of `x` modulo `N`. -/
+/-- *Least-norm coset adjustment for submodules of finite free modules over Tate algebras.* For
+every vector $`x : \iota \to K\langle X/c\rangle` and submodule {lean}`N`, some $`y \in N` makes
+$`\|x - y\|` equal to the quotient norm of {lean}`x` modulo {lean}`N`. -/
 theorem _root_.Submodule.exists_norm_sub_eq_norm_mk_isRestricted_subring
     (N : Submodule (IsRestricted.subring (R := K) c) (ι → IsRestricted.subring (R := K) c))
     (x : ι → IsRestricted.subring (R := K) c) :
@@ -316,16 +325,18 @@ theorem _root_.Submodule.exists_norm_sub_eq_norm_mk_isRestricted_subring
   obtain ⟨y, hy, hle⟩ := N.exists_norm_sub_le_isRestricted_subring x
   exact ⟨y, hy, (Submodule.Quotient.norm_sub_eq_norm_mk_iff hy).mpr hle⟩
 
-/-- **Exact quotient-norm representatives for submodules of finite free modules over Tate
-algebras.** Every class in `(ι → K⟨X/c⟩) ⧸ N` is represented by a vector of the same norm. -/
+/-- *Exact quotient-norm representatives for submodules of finite free modules over Tate algebras.*
+Every class in $`(\iota \to K\langle X/c\rangle) / N` is represented by a vector of the same norm.
+-/
 theorem _root_.Submodule.exists_mk_eq_and_norm_eq_isRestricted_subring
     (N : Submodule (IsRestricted.subring (R := K) c) (ι → IsRestricted.subring (R := K) c))
     (q : (ι → IsRestricted.subring (R := K) c) ⧸ N) :
     ∃ x : ι → IsRestricted.subring (R := K) c, Submodule.Quotient.mk x = q ∧ ‖x‖ = ‖q‖ :=
   Submodule.Quotient.exists_mk_eq_and_norm_eq_iff.mpr N.exists_norm_sub_le_isRestricted_subring q
 
-/-- **Values of the quotient Gauss norm on `(ι → K⟨X⟩) ⧸ N` at unit polyradius.** Every class in
-`(ι → K⟨X⟩) ⧸ N` has quotient norm equal to the norm of a scalar in `K`. -/
+/-- *Values of the quotient Gauss norm on $`(\iota \to K\langle X\rangle) / N` at unit polyradius.*
+Every class in $`(\iota \to K\langle X\rangle) / N` has quotient norm equal to the norm of a scalar
+in {lean}`K`. -/
 theorem _root_.Submodule.exists_norm_eq_norm_quotient_isRestricted_subring
     (N : Submodule (IsRestricted.subring (R := K) (fun _ : σ ↦ 1))
       (ι → IsRestricted.subring (R := K) (fun _ : σ ↦ 1)))

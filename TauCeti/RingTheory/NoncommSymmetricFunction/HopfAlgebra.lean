@@ -10,36 +10,42 @@ public import TauCeti.RingTheory.NoncommSymmetricFunction.Bialgebra
 public import TauCeti.RingTheory.NoncommSymmetricFunction.Elementary
 import TauCeti.Algebra.HopfAlgebra.Antipode
 import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf algebra of noncommutative symmetric functions
 
-Over a commutative ring `R`, the bialgebra `NSym` of noncommutative symmetric functions is a Hopf
-algebra. Its antipode `S` reverses products, and on the complete homogeneous functions it is
-`S(H_n) = (-1)ⁿ E_n`, where `E_n` is the noncommutative elementary symmetric function: the
-antipode identity `∑_{i + j = n} S(H_i) H_j = 0` for `n ≥ 1` is the defining relation
-`∑_{i + j = n} (-1)^i E_i H_j = 0` of the `E_n`. Since `NSym` is cocommutative, `S` is an
-involution, so `S(E_n) = (-1)ⁿ H_n`; and since `S` reverses the coproduct, the `E_n` have the same
-coproduct as the `H_n`, `Δ(E_n) = ∑_{i + j = n} E_i ⊗ E_j`.
+Over a commutative ring $`R`, the bialgebra $`\operatorname{NSym}` of noncommutative symmetric
+functions is a Hopf algebra. Its antipode $`S` reverses products, and on the complete homogeneous
+functions it is $`S(H_n) = (-1)^n E_n`, where $`E_n` is the noncommutative elementary symmetric
+function: the antipode identity $`\sum_{i + j = n} S(H_i) H_j = 0` for $`n \ge 1` is the defining
+relation $`\sum_{i + j = n} (-1)^i E_i H_j = 0` of the $`E_n`. Since $`\operatorname{NSym}` is
+cocommutative, $`S` is an involution, so $`S(E_n) = (-1)^n H_n`; and since $`S` reverses the
+coproduct, the $`E_n` have the same coproduct as the $`H_n`,
+$`\Delta(E_n) = \sum_{i + j = n} E_i \otimes E_j`.
 
 ## Main definitions
 
-* `TauCeti.NoncommSymmetricFunction.instHopfAlgebra`: the Hopf algebra structure on `NSym`.
+* {forward}`TauCeti.NoncommSymmetricFunction.instHopfAlgebra`: the Hopf algebra structure on
+  $`\operatorname{NSym}`.
 
 ## Main results
 
-* `TauCeti.NoncommSymmetricFunction.antipode_hsymm`: `S(H_n) = (-1)ⁿ E_n`.
-* `TauCeti.NoncommSymmetricFunction.antipode_esymm`: `S(E_n) = (-1)ⁿ H_n`.
-* `TauCeti.NoncommSymmetricFunction.comul_esymm`: `Δ(E_n) = ∑_{i + j = n} E_i ⊗ E_j`.
-* `TauCeti.NoncommSymmetricFunction.counit_esymm`: `ε(E_n)` is `1` for `n = 0` and `0`
-  otherwise.
+* {forward}`TauCeti.NoncommSymmetricFunction.antipode_hsymm`: $`S(H_n) = (-1)^n E_n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.antipode_esymm`: $`S(E_n) = (-1)^n H_n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.comul_esymm`:
+  $`\Delta(E_n) = \sum_{i + j = n} E_i \otimes E_j`.
+* {forward}`TauCeti.NoncommSymmetricFunction.counit_esymm`: $`\varepsilon(E_n)` is $`1` for $`n = 0`
+  and $`0` otherwise.
 
 ## References
 
 * I. M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V. S. Retakh and J.-Y. Thibon,
-  *Noncommutative symmetric functions*, Adv. Math. 112 (1995), 218–348, §3.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, §5.4.
-* The Hopf algebra instance is built with Mathlib's `HopfAlgebra.ofAntipodeOfAdjoin`, which
+  _Noncommutative symmetric functions_, Adv. Math. 112 (1995), 218–348, §3.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, §5.4.
+* The Hopf algebra instance is built with Mathlib's {name}`HopfAlgebra.ofAntipodeOfAdjoin`, which
   checks the antipode identities of an anti-homomorphism on algebra generators.
 -/
 
@@ -72,8 +78,8 @@ private theorem unop_lift_op_hsymm (n : ℕ) :
   rw [LinearMap.comp_apply, AlgHom.toLinearMap_apply, lift_op_hsymm, LinearEquiv.coe_toLinearMap,
     MulOpposite.coe_opLinearEquiv_symm, MulOpposite.unop_op]
 
-/-- **The Hopf algebra of noncommutative symmetric functions**: the antipode reverses products
-and sends `H_n` to `(-1)ⁿ E_n` (`TauCeti.NoncommSymmetricFunction.antipode_hsymm`). -/
+/-- *The Hopf algebra of noncommutative symmetric functions*: the antipode reverses products
+and sends $`H_n` to $`(-1)^n E_n` ({forward}`TauCeti.NoncommSymmetricFunction.antipode_hsymm`). -/
 noncomputable instance instHopfAlgebra : HopfAlgebra R (NoncommSymmetricFunction R) :=
   .ofAntipodeOfAdjoin (lift fun r => MulOpposite.op ((-1) ^ (r + 1) * esymm R (r + 1)))
     (adjoin_range_hsymm_succ R)
@@ -88,7 +94,7 @@ noncomputable instance instHopfAlgebra : HopfAlgebra R (NoncommSymmetricFunction
       simp_rw [LinearMap.lTensor_tmul, LinearMap.mul'_apply, unop_lift_op_hsymm]
       simp [sum_antidiagonal_hsymm_mul_neg_one_pow_mul_esymm])
 
-/-- **The antipode of a complete homogeneous function**: `S(H_n) = (-1)ⁿ E_n`. -/
+/-- *The antipode of a complete homogeneous function*: $`S(H_n) = (-1)^n E_n`. -/
 @[simp]
 theorem antipode_hsymm (n : ℕ) :
     HopfAlgebra.antipode R (hsymm R n) = (-1) ^ n * esymm R n :=
@@ -96,19 +102,19 @@ theorem antipode_hsymm (n : ℕ) :
   -- anti-homomorphism prescribed on the generators
   unop_lift_op_hsymm R n
 
-/-- `E_n = (-1)ⁿ S(H_n)`, with the sign as a scalar. -/
+/-- $`E_n = (-1)^n S(H_n)`, with the sign as a scalar. -/
 private theorem esymm_eq_smul_antipode_hsymm (n : ℕ) :
     esymm R n = (-1 : R) ^ n • HopfAlgebra.antipode R (hsymm R n) := by
   rw [antipode_hsymm, neg_one_pow_mul_eq_neg_one_pow_smul R, neg_one_pow_smul_neg_one_pow_smul]
 
-/-- **The antipode of an elementary function**: `S(E_n) = (-1)ⁿ H_n`. -/
+/-- *The antipode of an elementary function*: $`S(E_n) = (-1)^n H_n`. -/
 @[simp]
 theorem antipode_esymm (n : ℕ) :
     HopfAlgebra.antipode R (esymm R n) = (-1) ^ n * hsymm R n := by
   rw [esymm_eq_smul_antipode_hsymm, map_smul,
     TauCeti.HopfAlgebra.antipode_antipode_of_isCocomm, neg_one_pow_mul_eq_neg_one_pow_smul R]
 
-/-- **The coproduct of an elementary function**: `Δ(E_n) = ∑_{i + j = n} E_i ⊗ E_j`. -/
+/-- *The coproduct of an elementary function*: $`\Delta(E_n) = \sum_{i + j = n} E_i \otimes E_j`. -/
 @[simp]
 theorem comul_esymm (n : ℕ) :
     Coalgebra.comul (R := R) (esymm R n) =
@@ -123,7 +129,8 @@ theorem comul_esymm (n : ℕ) :
     TensorProduct.smul_tmul_smul, ← pow_add, mem_antidiagonal.mp hp,
     neg_one_pow_smul_neg_one_pow_smul]
 
-/-- **The counit of an elementary function**: `ε(E₀) = 1` and `ε(E_n) = 0` for `n ≥ 1`. -/
+/-- *The counit of an elementary function*: $`\varepsilon(E_0) = 1` and $`\varepsilon(E_n) = 0` for
+$`n \ge 1`. -/
 @[simp]
 theorem counit_esymm (n : ℕ) :
     Coalgebra.counit (R := R) (esymm R n) = if n = 0 then 1 else 0 := by

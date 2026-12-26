@@ -14,78 +14,87 @@ import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Specialization
 import TauCeti.RingTheory.PowerSeries.Expand
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littlewood's identities for sums of Schur functions
 
-In `d` variables, the sum of all Schur polynomials, the sum over the diagrams with all columns of
+In $`d` variables, the sum of all Schur polynomials, the sum over the diagrams with all columns of
 even length and the sum over the diagrams with all rows of even length have product formulas,
 Littlewood's identities:
 
-* `Σ_λ s_λ = ∏ᵢ (1 - xᵢ)⁻¹ ∏_(i<j) (1 - xᵢ xⱼ)⁻¹`;
-* `Σ_(μ, columns even) s_μ = ∏_(i<j) (1 - xᵢ xⱼ)⁻¹`;
-* `Σ_(μ, rows even) s_μ = ∏_(i≤j) (1 - xᵢ xⱼ)⁻¹`.
+* $`\sum_{\lambda} s_{\lambda} = \prod_i (1 - x_i)^{-1} \prod_{i<j} (1 - x_i x_j)^{-1}`;
+* $`\sum_{\mu,\ \text{columns even}} s_{\mu} = \prod_{i<j} (1 - x_i x_j)^{-1}`;
+* $`\sum_{\mu,\ \text{rows even}} s_{\mu} = \prod_{i\le j} (1 - x_i x_j)^{-1}`.
 
 They are proved here over every commutative ring, first as identities of power series in a variable
-`t` recording the degree, for the values at any finite family of elements of a commutative algebra,
-and then as identities for the specializations to `d` variables of the three sums in the completion
-`Λ̂_R`.
+$`t` recording the degree, for the values at any finite family of elements of a commutative algebra,
+and then as identities for the specializations to $`d` variables of the three sums in the completion
+$`\hat{\Lambda}_R`.
 
 ## The argument
 
-*The last two from the first.* Every Young diagram `λ` contains exactly one diagram `μ` with all
-columns of even length such that `λ / μ` is a horizontal strip
-(`YoungDiagram.existsUnique_interlacedBy_forall_even_colLen`). By the Pieri rule
-`h_r s_μ = Σ s_λ`, the sum over the `λ` with `λ / μ` a horizontal strip of `r` cells, multiplying
-the sum of the Schur functions with columns of even length by `Ω = Σₙ hₙ` therefore produces every
-Schur function exactly once:
+_The last two from the first._ Every Young diagram $`\lambda` contains exactly one diagram $`\mu`
+with all columns of even length such that $`\lambda / \mu` is a horizontal strip
+({name}`YoungDiagram.existsUnique_interlacedBy_forall_even_colLen`). By the Pieri rule
+$`h_r s_{\mu} = \sum s_{\lambda}`, the sum over the $`\lambda` with $`\lambda / \mu` a horizontal
+strip of $`r` cells, multiplying the sum of the Schur functions with columns of even length by
+$`\Omega = \Sigma_n h_n` therefore produces every Schur function exactly once:
 
-`Σ_λ s_λ = Ω · Σ_(μ, columns even) s_μ`
+$`\sum_{\lambda} s_{\lambda} = \Omega \cdot \sum_{\mu,\ \text{columns even}} s_{\mu}`
 
-in the completion `Λ̂_R`, over every commutative semiring `R`. In degree `n` this is the identity
-`Σ_(λ ⊢ n) s_λ = Σ_(r + m = n) h_r · Σ_(μ ⊢ m, columns even) s_μ` in `Λ_R`. In the same way, by
-the dual Pieri rule and the unique diagram with all rows of even length below a vertical strip
-(`YoungDiagram.existsUnique_isVerticalStrip_forall_even_rowLen`),
+in the completion $`\hat{\Lambda}_R`, over every commutative semiring $`R`. In degree $`n` this is
+the identity
+$`\sum_{\lambda \vdash n} s_{\lambda} = \sum_{r + m = n} h_r \cdot \sum_{\mu \vdash m,\ \text{columns even}} s_{\mu}`
+in $`\Lambda_R`. In the same way, by the dual Pieri rule and the unique diagram with all rows of
+even length below a vertical strip
+({name}`YoungDiagram.existsUnique_isVerticalStrip_forall_even_rowLen`),
 
-`Σ_λ s_λ = (Σₙ eₙ) · Σ_(μ, rows even) s_μ`.
+$`\sum_{\lambda} s_{\lambda} = (\sum_n e_n) \cdot \sum_{\mu,\ \text{rows even}} s_{\mu}`.
 
-In `d` variables `Ω` and `Σₙ eₙ` become `∏ᵢ (1 - xᵢ)⁻¹` and `∏ᵢ (1 + xᵢ)`.
+In $`d` variables $`\Omega` and $`\Sigma_n e_n` become $`\prod_i (1 - x_i)^{-1}` and
+$`\prod_i (1 + x_i)`.
 
-*The first identity* is proved by induction on the number of variables. Let `A(x)` be the sum of all
-Schur polynomials in `x₁, …, x_d`, and adjoin a variable `y`. By the branching rule, `A(x, y)` is
-the sum of `y^|λ/ν| s_ν(x)` over the pairs with `λ / ν` a horizontal strip. The horizontal strips of
-`k` cells that can be added to `ν` are as many as those of at most `k` cells that can be removed
-from it (`YoungDiagram.natCard_interlacedBy_card_eq_add`), and by the Pieri rule the sum of
-`y^|ν/ρ| s_ν(x)` over the pairs with `ν / ρ` a horizontal strip is
-`(Σₙ hₙ(x) yⁿ) A(x) = ∏ᵢ (1 - xᵢ y)⁻¹ A(x)`. Hence
+_The first identity_ is proved by induction on the number of variables. Let $`A(x)` be the sum of
+all Schur polynomials in $`x_1, \ldots, x_d`, and adjoin a variable $`y`. By the branching rule,
+$`A(x, y)` is the sum of $`y^{|\lambda/\nu|} s_{\nu}(x)` over the pairs with $`\lambda / \nu` a
+horizontal strip. The horizontal strips of $`k` cells that can be added to $`\nu` are as many as
+those of at most $`k` cells that can be removed from it
+({name}`YoungDiagram.natCard_interlacedBy_card_eq_add`), and by the Pieri rule the sum of
+$`y^{|\nu/\rho|} s_{\nu}(x)` over the pairs with $`\nu / \rho` a horizontal strip is
+$`(\sum_n h_n(x) y^n) A(x) = \prod_i (1 - x_i y)^{-1} A(x)`. Hence
 
-`A(x, y) = (1 - y)⁻¹ ∏ᵢ (1 - xᵢ y)⁻¹ A(x)`,
+$`A(x, y) = (1 - y)^{-1} \prod_i (1 - x_i y)^{-1} A(x)`,
 
-which contributes the factors of the product that involve `y`.
+which contributes the factors of the product that involve $`y`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.sum_of_stableSchur_eq_sum_of_stableHsymm_mul_sum_forall_even_colLen`,
-  `TauCeti.SymmetricFunction.sum_of_stableSchur_eq_sum_of_stableEsymm_mul_sum_forall_even_rowLen`:
-  in degree `n`,
-  `Σ_(λ ⊢ n) s_λ = Σ_(r + m = n) h_r · Σ_(μ ⊢ m, columns even) s_μ` and
-  `Σ_(λ ⊢ n) s_λ = Σ_(r + m = n) e_r · Σ_(μ ⊢ m, rows even) s_μ`.
-* `TauCeti.mk_sum_aeval_schurPoly_mul_prod_one_sub`,
-  `TauCeti.mk_sum_aeval_schurPoly_forall_even_colLen_mul_prod_one_sub`,
-  `TauCeti.mk_sum_aeval_schurPoly_forall_even_rowLen_mul_prod_one_sub`:
-  **Littlewood's identities** for the values at a finite family, the degree recorded by `t`.
-* `TauCeti.CompletedSymmetricFunction.mk_sum_stableSchur_eq_hsymmSum_mul_mk_sum_forall_even_colLen`,
-  `TauCeti.CompletedSymmetricFunction.mk_sum_stableSchur_eq_esymmSum_mul_mk_sum_forall_even_rowLen`:
+* {forward}`TauCeti.SymmetricFunction.sum_of_stableSchur_eq_sum_of_stableHsymm_mul_sum_forall_even_colLen`,
+  {forward}`TauCeti.SymmetricFunction.sum_of_stableSchur_eq_sum_of_stableEsymm_mul_sum_forall_even_rowLen`:
+  in degree $`n`,
+  $`\sum_{\lambda \vdash n} s_{\lambda} = \sum_{r + m = n} h_r \cdot \sum_{\mu \vdash m,\ \text{columns even}} s_{\mu}`
+  and
+  $`\sum_{\lambda \vdash n} s_{\lambda} = \sum_{r + m = n} e_r \cdot \sum_{\mu \vdash m,\ \text{rows even}} s_{\mu}`.
+* {forward}`TauCeti.mk_sum_aeval_schurPoly_mul_prod_one_sub`,
+  {forward}`TauCeti.mk_sum_aeval_schurPoly_forall_even_colLen_mul_prod_one_sub`,
+  {forward}`TauCeti.mk_sum_aeval_schurPoly_forall_even_rowLen_mul_prod_one_sub`:
+  *Littlewood's identities* for the values at a finite family, the degree recorded by $`t`.
+* {forward}`TauCeti.CompletedSymmetricFunction.mk_sum_stableSchur_eq_hsymmSum_mul_mk_sum_forall_even_colLen`,
+  {forward}`TauCeti.CompletedSymmetricFunction.mk_sum_stableSchur_eq_esymmSum_mul_mk_sum_forall_even_rowLen`:
   in the completion,
-  `Σ_λ s_λ = Ω · Σ_(μ, columns even) s_μ` and `Σ_λ s_λ = (Σₙ eₙ) · Σ_(μ, rows even) s_μ`.
-* `TauCeti.CompletedSymmetricFunction.specialization_mk_sum_stableSchur_mul_prod_one_sub`,
-  `TauCeti.CompletedSymmetricFunction.specialization_mk_sum_forall_even_colLen_mul_prod_one_sub`,
-  `TauCeti.CompletedSymmetricFunction.specialization_mk_sum_forall_even_rowLen_mul_prod_one_sub`:
-  **Littlewood's identities in `d` variables**, as power series in `x₀, …, x_(d-1)`.
+  $`\sum_{\lambda} s_{\lambda} = \Omega \cdot \sum_{\mu,\ \text{columns even}} s_{\mu}` and
+  $`\sum_{\lambda} s_{\lambda} = (\sum_n e_n) \cdot \sum_{\mu,\ \text{rows even}} s_{\mu}`.
+* {forward}`TauCeti.CompletedSymmetricFunction.specialization_mk_sum_stableSchur_mul_prod_one_sub`,
+  {forward}`TauCeti.CompletedSymmetricFunction.specialization_mk_sum_forall_even_colLen_mul_prod_one_sub`,
+  {forward}`TauCeti.CompletedSymmetricFunction.specialization_mk_sum_forall_even_rowLen_mul_prod_one_sub`:
+  *Littlewood's identities in $`d` variables*, as power series in $`x_0, \ldots, x_{d-1}`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, Examples 4 and 5(a)–(b): the identities of Littlewood, Example 5 deriving the
   last two from the first by the Pieri rule.
 -/
@@ -101,10 +110,11 @@ namespace SymmetricFunction
 variable {R : Type*} [CommSemiring R]
 
 open scoped Classical in
-/-- **Summing a Pieri-type rule.** Suppose that multiplying `s_ν` by `g_r` gives the sum of the
-`s_μ` over the diagrams `μ` with `rel μ ν`. Then, for `r + m = n`, the product of `g_r` and the sum
-of the `s_ν` over the `ν ⊢ m` with `P ν` contains every `s_μ`, `μ ⊢ n`, as many times as there are
-`ν ⊢ m` with `rel μ ν` and `P ν`. -/
+/-- *Summing a Pieri-type rule.* Suppose that multiplying $`s_{\nu}` by $`g_r` gives the sum of the
+$`s_{\mu}` over the diagrams $`\mu` with $`\operatorname{rel}(\mu, \nu)`. Then, for $`r + m = n`,
+the product of $`g_r` and the sum of the $`s_{\nu}` over the $`\nu \vdash m` with $`P \nu` contains
+every $`s_{\mu}`, $`\mu \vdash n`, as many times as there are $`\nu \vdash m` with
+$`\operatorname{rel}(\mu, \nu)` and $`P \nu`. -/
 private theorem mul_sum_of_stableSchur (rel : YoungDiagram → YoungDiagram → Prop)
     (P : YoungDiagram → Prop) (g : ∀ r, stableSymmetricSubmodule R r)
     (hg : ∀ {m : ℕ} (ν : m.Partition) (r : ℕ),
@@ -129,10 +139,11 @@ private theorem mul_sum_of_stableSchur (rel : YoungDiagram → YoungDiagram → 
   exact sum_congr rfl fun μ _ => sum_const _
 
 open scoped Classical in
-/-- **A Pieri-type rule with unique witnesses splits off the sum of all Schur functions.** Suppose
-that multiplying `s_ν` by `g_r` gives the sum of the `s_μ` over the diagrams `μ` with
-`rel μ ν`, each such `ν` lying inside `μ`, and that every diagram `μ` has exactly one `ν` with
-`rel μ ν` and `P ν`. Then `Σ_(μ ⊢ n) s_μ = Σ_(r + m = n) g_r · Σ_(ν ⊢ m, P ν) s_ν`. -/
+/-- *A Pieri-type rule with unique witnesses splits off the sum of all Schur functions.* Suppose
+that multiplying $`s_{\nu}` by $`g_r` gives the sum of the $`s_{\mu}` over the diagrams $`\mu` with
+$`\operatorname{rel}(\mu, \nu)`, each such $`\nu` lying inside $`\mu`, and that every diagram $`\mu`
+has exactly one $`\nu` with $`\operatorname{rel}(\mu, \nu)` and $`P \nu`. Then
+$`\sum_{\mu \vdash n} s_{\mu} = \sum_{r + m = n} g_r \cdot \sum_{\nu \vdash m,\ P \nu} s_{\nu}`. -/
 private theorem sum_of_stableSchur_eq_sum_mul_of_existsUnique
     (rel : YoungDiagram → YoungDiagram → Prop) (P : YoungDiagram → Prop)
     (g : ∀ r, stableSymmetricSubmodule R r)
@@ -152,9 +163,9 @@ private theorem sum_of_stableSchur_eq_sum_mul_of_existsUnique
   exact card_le_card (cells_subset_iff.mpr (hle _ _ hν.1))
 
 open scoped Classical in
-/-- **Adding a horizontal strip to every diagram of size `m`**: summing the Schur functions `s_ν`,
-`ν ⊢ m`, each multiplied by the number of `μ ⊢ m + k` with `μ / ν` a horizontal strip, gives
-`Σ_(i + j = m, i ≤ k) h_i · Σ_(ρ ⊢ j) s_ρ`. -/
+/-- *Adding a horizontal strip to every diagram of size {lean}`m`*: summing the Schur functions
+$`s_{\nu}`, $`\nu \vdash m`, each multiplied by the number of $`\mu \vdash m + k` with $`\mu / \nu`
+a horizontal strip, gives $`\sum_{i + j = m,\ i \le k} h_i \cdot \sum_{\rho \vdash j} s_{\rho}`. -/
 private theorem sum_card_interlacedBy_smul_of_stableSchur (m k : ℕ) :
     ∑ ν : m.Partition, #{μ : (m + k).Partition | InterlacedBy (ofPartition μ) (ofPartition ν)} •
         (of _ m (stableSchur R ν) : SymmetricFunction R) =
@@ -172,10 +183,11 @@ private theorem sum_card_interlacedBy_smul_of_stableSchur (m k : ℕ) :
   rw [← sum_smul, ν.card_filter_interlacedBy_ofPartition_eq_sum]
 
 open scoped Classical in
-/-- **The sum of the Schur functions of degree `n` over the sums with even columns**:
-`Σ_(λ ⊢ n) s_λ = Σ_(r + m = n) h_r · Σ_(μ ⊢ m) s_μ`, the inner sum running over the partitions `μ`
-of `m` whose diagram has all its columns of even length. This is the degree-`n` part of
-`Σ_λ s_λ = Ω · Σ_(μ, columns even) s_μ`. -/
+/-- *The sum of the Schur functions of degree {lean}`n` over the sums with even columns*:
+$`\sum_{\lambda \vdash n} s_{\lambda} = \sum_{r + m = n} h_r \cdot \sum_{\mu \vdash m} s_{\mu}`, the
+inner sum running over the partitions $`\mu` of $`m` whose diagram has all its columns of even
+length. This is the degree-{lean}`n` part of
+$`\sum_{\lambda} s_{\lambda} = \Omega \cdot \sum_{\mu,\ \text{columns even}} s_{\mu}`. -/
 theorem sum_of_stableSchur_eq_sum_of_stableHsymm_mul_sum_forall_even_colLen (n : ℕ) :
     ∑ μ : n.Partition, (of _ n (stableSchur R μ) : SymmetricFunction R) =
       ∑ p ∈ antidiagonal n, of _ p.1 (stableHsymm R p.1) *
@@ -186,10 +198,11 @@ theorem sum_of_stableSchur_eq_sum_of_stableHsymm_mul_sum_forall_even_colLen (n :
     existsUnique_interlacedBy_forall_even_colLen n
 
 open scoped Classical in
-/-- **The sum of the Schur functions of degree `n` over the sums with even rows**:
-`Σ_(λ ⊢ n) s_λ = Σ_(r + m = n) e_r · Σ_(μ ⊢ m) s_μ`, the inner sum running over the partitions `μ`
-of `m` whose diagram has all its rows of even length, that is, whose parts are all even. This is
-the degree-`n` part of `Σ_λ s_λ = (Σₙ eₙ) · Σ_(μ, rows even) s_μ`. -/
+/-- *The sum of the Schur functions of degree {lean}`n` over the sums with even rows*:
+$`\sum_{\lambda \vdash n} s_{\lambda} = \sum_{r + m = n} e_r \cdot \sum_{\mu \vdash m} s_{\mu}`, the
+inner sum running over the partitions $`\mu` of $`m` whose diagram has all its rows of even length,
+that is, whose parts are all even. This is the degree-{lean}`n` part of
+$`\sum_{\lambda} s_{\lambda} = (\sum_n e_n) \cdot \sum_{\mu,\ \text{rows even}} s_{\mu}`. -/
 theorem sum_of_stableSchur_eq_sum_of_stableEsymm_mul_sum_forall_even_rowLen (n : ℕ) :
     ∑ μ : n.Partition, (of _ n (stableSchur R μ) : SymmetricFunction R) =
       ∑ p ∈ antidiagonal n, of _ p.1 (stableEsymm R p.1) *
@@ -209,9 +222,9 @@ open MvPolynomial PowerSeries
 
 variable {σ R S : Type*} [CommSemiring R]
 
-/-- Adjoining a value `y` to the family `x`: the branching rule, the count of the horizontal strips
-that can be added, and the Pieri rule give the sum of the Schur polynomials of degree `n` at
-`(x, y)` in terms of the same sums at `x`. -/
+/-- Adjoining a value {lean}`y` to the family {lean}`x`: the branching rule, the count of the
+horizontal strips that can be added, and the Pieri rule give the sum of the Schur polynomials of
+degree {lean}`n` at $`(x, y)` in terms of the same sums at {lean}`x`. -/
 private theorem sum_aeval_snoc_schurPoly [CommSemiring S] [Algebra R S] {d : ℕ} (x : Fin d → S)
     (y : S) (n : ℕ) :
     ∑ μ : n.Partition, aeval (Fin.snoc x y : Fin (d + 1) → S) (schurPoly (Fin (d + 1)) R μ) =
@@ -252,8 +265,8 @@ private theorem sum_aeval_snoc_schurPoly [CommSemiring S] [Algebra R S] {d : ℕ
     (fun μ ν => by simp)]
   simp only [sum_const]
 
-/-- **Littlewood's identity for the sum of all Schur polynomials**, in the alphabet `Fin d`, by
-induction on `d`. -/
+/-- *Littlewood's identity for the sum of all Schur polynomials*, in the alphabet {lean}`Fin d`, by
+induction on {lean}`d`. -/
 private theorem mk_sum_aeval_schurPoly_fin_mul_prod [CommRing S] [Algebra R S] {d : ℕ}
     (f : Fin d → S) :
     PowerSeries.mk (fun n => ∑ μ : n.Partition, aeval f (schurPoly (Fin d) R μ)) *
@@ -300,12 +313,12 @@ private theorem mk_sum_aeval_schurPoly_fin_mul_prod [CommRing S] [Algebra R S] {
 
 variable [Fintype σ] [LinearOrder σ] [CommRing S] [Algebra R S]
 
-/-- **Littlewood's identity for the sum of all Schur polynomials**: for a family `f` indexed by a
-finite linear order `σ`, with values in a commutative `R`-algebra,
+/-- *Littlewood's identity for the sum of all Schur polynomials*: for a family {lean}`f` indexed by
+a finite linear order {lean}`σ`, with values in a commutative {lean}`R`-algebra,
 
-`Σ_λ s_λ(f) t^|λ| = ∏ᵢ (1 - fᵢ t)⁻¹ ∏_(i<j) (1 - fᵢ fⱼ t²)⁻¹`,
+$`\sum_{\lambda} s_{\lambda}(f) t^{|\lambda|} = \prod_i (1 - f_i t)^{-1} \prod_{i<j} (1 - f_i f_j t^2)^{-1}`,
 
-the coefficient of `tⁿ` on the left summing over the partitions `λ` of `n`. -/
+the coefficient of $`t^n` on the left summing over the partitions $`\lambda` of $`n`. -/
 theorem mk_sum_aeval_schurPoly_mul_prod_one_sub (f : σ → S) :
     PowerSeries.mk (fun n => ∑ μ : n.Partition, aeval f (schurPoly σ R μ)) *
       ((∏ i, (1 - PowerSeries.C (f i) * PowerSeries.X)) *
@@ -320,12 +333,12 @@ theorem mk_sum_aeval_schurPoly_mul_prod_one_sub (f : σ → S) :
   simpa [prod_filter] using h
 
 open scoped Classical in
-/-- **Littlewood's identity for the diagrams with even columns**: for a family `f` indexed by a
-finite linear order `σ`, with values in a commutative `R`-algebra,
+/-- *Littlewood's identity for the diagrams with even columns*: for a family {lean}`f` indexed by a
+finite linear order {lean}`σ`, with values in a commutative {lean}`R`-algebra,
 
-`Σ_λ s_λ(f) t^|λ| = ∏_(i<j) (1 - fᵢ fⱼ t²)⁻¹`,
+$`\sum_{\lambda} s_{\lambda}(f) t^{|\lambda|} = \prod_{i<j} (1 - f_i f_j t^2)^{-1}`,
 
-the sum running over the partitions `λ` whose diagram has all its columns of even length. -/
+the sum running over the partitions $`\lambda` whose diagram has all its columns of even length. -/
 theorem mk_sum_aeval_schurPoly_forall_even_colLen_mul_prod_one_sub (f : σ → S) :
     PowerSeries.mk (fun n => ∑ μ : n.Partition with ∀ j, Even ((ofPartition μ).colLen j),
         aeval f (schurPoly σ R μ)) *
@@ -347,13 +360,13 @@ theorem mk_sum_aeval_schurPoly_forall_even_colLen_mul_prod_one_sub (f : σ → S
   rwa [hmul, mul_mul_mul_comm, mk_aeval_hsymm_mul_prod_one_sub_C_mul_X, one_mul] at h
 
 open scoped Classical in
-/-- **Littlewood's identity for the diagrams with even rows**: for a family `f` indexed by a
-finite linear order `σ`, with values in a commutative `R`-algebra,
+/-- *Littlewood's identity for the diagrams with even rows*: for a family {lean}`f` indexed by a
+finite linear order {lean}`σ`, with values in a commutative {lean}`R`-algebra,
 
-`Σ_λ s_λ(f) t^|λ| = ∏_(i≤j) (1 - fᵢ fⱼ t²)⁻¹`,
+$`\sum_{\lambda} s_{\lambda}(f) t^{|\lambda|} = \prod_{i\le j} (1 - f_i f_j t^2)^{-1}`,
 
-the sum running over the partitions `λ` whose diagram has all its rows of even length, that is,
-whose parts are all even. -/
+the sum running over the partitions $`\lambda` whose diagram has all its rows of even length, that
+is, whose parts are all even. -/
 theorem mk_sum_aeval_schurPoly_forall_even_rowLen_mul_prod_one_sub (f : σ → S) :
     PowerSeries.mk (fun n => ∑ μ : n.Partition with ∀ i, Even ((ofPartition μ).rowLen i),
         aeval f (schurPoly σ R μ)) *
@@ -397,9 +410,10 @@ namespace CompletedSymmetricFunction
 variable {R : Type*} [CommSemiring R]
 
 open scoped Classical in
-/-- **The sum of all Schur functions is `Ω` times the sum over the diagrams with even columns**:
-`Σ_λ s_λ = Ω · Σ_μ s_μ` in the completion, with `Ω = Σₙ hₙ` and the second sum running over the
-partitions `μ` whose diagram has all its columns of even length. -/
+/-- *The sum of all Schur functions is $`\Omega` times the sum over the diagrams with even columns*:
+$`\sum_{\lambda} s_{\lambda} = \Omega \cdot \sum_{\mu} s_{\mu}` in the completion, with
+$`\Omega = \Sigma_n h_n` and the second sum running over the partitions $`\mu` whose diagram has all
+its columns of even length. -/
 theorem mk_sum_stableSchur_eq_hsymmSum_mul_mk_sum_forall_even_colLen :
     mk (fun n => ∑ μ : n.Partition, stableSchur R μ) =
       hsymmSum R * mk (fun n =>
@@ -410,9 +424,10 @@ theorem mk_sum_stableSchur_eq_hsymmSum_mul_mk_sum_forall_even_colLen :
     SymmetricFunction.sum_of_stableSchur_eq_sum_of_stableHsymm_mul_sum_forall_even_colLen n
 
 open scoped Classical in
-/-- **The sum of all Schur functions is `Σₙ eₙ` times the sum over the diagrams with even rows**:
-`Σ_λ s_λ = (Σₙ eₙ) · Σ_μ s_μ` in the completion, the second sum running over the partitions `μ`
-whose diagram has all its rows of even length, that is, whose parts are all even. -/
+/-- *The sum of all Schur functions is $`\Sigma_n e_n` times the sum over the diagrams with even
+rows*: $`\sum_{\lambda} s_{\lambda} = (\sum_n e_n) \cdot \sum_{\mu} s_{\mu}` in the completion, the
+second sum running over the partitions $`\mu` whose diagram has all its rows of even length, that
+is, whose parts are all even. -/
 theorem mk_sum_stableSchur_eq_esymmSum_mul_mk_sum_forall_even_rowLen :
     mk (fun n => ∑ μ : n.Partition, stableSchur R μ) =
       esymmSum R * mk (fun n =>
@@ -422,14 +437,15 @@ theorem mk_sum_stableSchur_eq_esymmSum_mul_mk_sum_forall_even_rowLen :
   simpa only [map_sum] using
     SymmetricFunction.sum_of_stableSchur_eq_sum_of_stableEsymm_mul_sum_forall_even_rowLen n
 
-/-! ### Littlewood's identities in `d` variables, for the completion -/
+/-! ### Littlewood's identities in $`d` variables, for the completion -/
 
 section Specialization
 
 variable {R : Type*} [CommRing R]
 
-/-- A sum of Schur functions of degree `n`, in `d` variables and read as a power series, is the sum
-of the values of the Schur polynomials at the variables of `R⟦x₀, …, x_(d-1)⟧`. -/
+/-- A sum of Schur functions of degree {lean}`n`, in {lean}`d` variables and read as a power series,
+is the sum of the values of the Schur polynomials at the variables of $`R[[x_0, \ldots, x_{d-1}]]`.
+-/
 private theorem coe_stableSymmetricProj_sum_stableSchur {n : ℕ} (d : ℕ) (s : Finset n.Partition) :
     ((stableSymmetricProj R n d (∑ μ ∈ s, stableSchur R μ) : MvPolynomial (Fin d) R) :
         MvPowerSeries (Fin d) R) =
@@ -442,7 +458,7 @@ private theorem coe_stableSymmetricProj_sum_stableSchur {n : ℕ} (d : ℕ) (s :
     Algebra.algebraMap_self, MvPowerSeries.map_id, RingHom.id_apply]
   simp only [coe_stableSymmetricProj_stableSchur]
 
-/-- Recording the degree by `t`, the polynomial `1 - xᵢ xⱼ` becomes `1 - xᵢ xⱼ t²`. -/
+/-- Recording the degree by $`t`, the polynomial $`1 - x_i x_j` becomes $`1 - x_i x_j t^2`. -/
 private theorem homogeneousComponentSeries_one_sub_X_mul_X {d : ℕ} (i j : Fin d) :
     MvPowerSeries.homogeneousComponentSeries (Fin d) R
         (1 - MvPowerSeries.X i * MvPowerSeries.X j) =
@@ -450,8 +466,8 @@ private theorem homogeneousComponentSeries_one_sub_X_mul_X {d : ℕ} (i j : Fin 
   simp only [map_sub, map_one, map_mul, MvPowerSeries.homogeneousComponentSeries_X]
   ring
 
-/-- **Littlewood's identity for the sum of all Schur functions**: in `d` variables, `Σ_λ s_λ` is the
-inverse of `∏ᵢ (1 - xᵢ) ∏_(i<j) (1 - xᵢ xⱼ)`. -/
+/-- *Littlewood's identity for the sum of all Schur functions*: in {lean}`d` variables,
+$`\sum_{\lambda} s_{\lambda}` is the inverse of $`\prod_i (1 - x_i) \prod_{i<j} (1 - x_i x_j)`. -/
 theorem specialization_mk_sum_stableSchur_mul_prod_one_sub (d : ℕ) :
     specialization R d (mk fun n => ∑ μ : n.Partition, stableSchur R μ) *
       ((∏ i : Fin d, (1 - MvPowerSeries.X i)) *
@@ -468,9 +484,9 @@ theorem specialization_mk_sum_stableSchur_mul_prod_one_sub (d : ℕ) :
     (MvPowerSeries.X : Fin d → MvPowerSeries (Fin d) R)
 
 open scoped Classical in
-/-- **Littlewood's identity for the diagrams with even columns**: in `d` variables, the sum
-`Σ_λ s_λ` over the partitions `λ` whose diagram has all its columns of even length is the inverse of
-`∏_(i<j) (1 - xᵢ xⱼ)`. -/
+/-- *Littlewood's identity for the diagrams with even columns*: in {lean}`d` variables, the sum
+$`\sum_{\lambda} s_{\lambda}` over the partitions $`\lambda` whose diagram has all its columns of
+even length is the inverse of $`\prod_{i<j} (1 - x_i x_j)`. -/
 theorem specialization_mk_sum_forall_even_colLen_mul_prod_one_sub (d : ℕ) :
     specialization R d (mk fun n =>
         ∑ μ : n.Partition with ∀ j, Even ((ofPartition μ).colLen j), stableSchur R μ) *
@@ -483,9 +499,9 @@ theorem specialization_mk_sum_forall_even_colLen_mul_prod_one_sub (d : ℕ) :
     (MvPowerSeries.X : Fin d → MvPowerSeries (Fin d) R)
 
 open scoped Classical in
-/-- **Littlewood's identity for the diagrams with even rows**: in `d` variables, the sum
-`Σ_λ s_λ` over the partitions `λ` whose diagram has all its rows of even length, that is, whose
-parts are all even, is the inverse of `∏_(i≤j) (1 - xᵢ xⱼ)`. -/
+/-- *Littlewood's identity for the diagrams with even rows*: in {lean}`d` variables, the sum
+$`\sum_{\lambda} s_{\lambda}` over the partitions $`\lambda` whose diagram has all its rows of even
+length, that is, whose parts are all even, is the inverse of $`\prod_{i\le j} (1 - x_i x_j)`. -/
 theorem specialization_mk_sum_forall_even_rowLen_mul_prod_one_sub (d : ℕ) :
     specialization R d (mk fun n =>
         ∑ μ : n.Partition with ∀ i, Even ((ofPartition μ).rowLen i), stableSchur R μ) *

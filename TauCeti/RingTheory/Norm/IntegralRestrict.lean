@@ -7,12 +7,15 @@ module
 
 public import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
 public import TauCeti.RingTheory.Norm.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral norm of a finite projective algebra
 
 For a finite projective extension of integrally closed domains,
-`Algebra.intNorm_eq_projectiveNorm` identifies the norm defined using fraction fields
+{forward}`Algebra.intNorm_eq_projectiveNorm` identifies the norm defined using fraction fields
 with the determinant of multiplication over the base ring.
 -/
 

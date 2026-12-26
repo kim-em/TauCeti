@@ -9,79 +9,92 @@ public import TauCeti.LinearAlgebra.Matrix.Sigma0.Basic
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Moebius.Basic
 import TauCeti.Analysis.Normed.Ring.MulUnit
 import TauCeti.Analysis.Normed.Ring.UnitBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic weights and their automorphy factors on Tate algebras
 
-Let `O` be a commutative ring (the integers `𝒪_v` of a local field), `I` an ideal of `O` inside
-its Jacobson radical (a power `𝔭_vᵗ` of the maximal ideal), and `R` a complete ultrametric
-normed commutative ring with `‖1‖ = 1`, reached from `O` by ring homomorphisms
-`σ₁, …, σ_k : O → R` into the closed unit ball (the embeddings `F_v → K` followed by
-`K → R`). The matrices `!![a, b; c, d]` over `O` with `c ∈ I` and `d` a unit form a monoid
-`Σ₀(I)` (`TauCeti.Matrix.sigma0Submonoid`); over `ℤ_p` with `I = pᵗ ℤ_p`, its matrices of
-nonzero determinant form Jacobs's monoid `Σ_t`. When `σᵢ` maps `I` into the open unit ball, each
-`γ ∈ Σ₀(I)` acts on the closed unit polydisc in the coordinates `z₁, …, z_k` by the Möbius
-transformations
-`w_{γ,i} = (σᵢ(a) zᵢ + σᵢ(b)) / (σᵢ(c) zᵢ + σᵢ(d))`
-(`TauCeti.MvPowerSeries.sigma0ToMoebius`).
+Let $`O` be a commutative ring (the integers $`\mathcal{O}_v` of a local field), $`I` an ideal of
+$`O` inside its Jacobson radical (a power $`\mathfrak{p}_v^t` of the maximal ideal), and $`R` a
+complete ultrametric normed commutative ring with $`\|1\| = 1`, reached from $`O` by ring
+homomorphisms $`\sigma_1, \ldots, \sigma_k : O \to R` into the closed unit ball (the embeddings
+$`F_v \to K` followed by $`K \to R`). The matrices {forward_lean}`!![a, b; c, d]` over $`O` with
+$`c \in I` and $`d` a unit form a monoid $`\Sigma_0(I)` ({name}`TauCeti.Matrix.sigma0Submonoid`);
+over $`\mathbb{Z}_p` with $`I = p^t \mathbb{Z}_p`, its matrices of nonzero determinant form Jacobs's
+monoid $`\Sigma_t`. When $`\sigma_i` maps $`I` into the open unit ball, each
+$`\gamma \in \Sigma_0(I)` acts on the closed unit polydisc in the coordinates $`z_1, \ldots, z_k` by
+the Möbius transformations
+$`w_{\gamma,i} = (\sigma_i(a) z_i + \sigma_i(b)) / (\sigma_i(c) z_i + \sigma_i(d))`
+({forward}`TauCeti.MvPowerSeries.sigma0ToMoebius`).
 
-An **analytic weight** (`TauCeti.MvPowerSeries.AnalyticWeight`) for `σ` and polyradius `r` is a
-character `n : Oˣ →* R` together with a restricted series `N ∈ R{y/r}` expanding it near `1`:
+An *analytic weight* ({forward}`TauCeti.MvPowerSeries.AnalyticWeight`) for $`\sigma` and polyradius
+$`r` is a character $`n`, a monoid homomorphism from $`O^{\times}` to $`R`, together with a
+restricted series $`N \in R\{y/r\}` expanding it near $`1`:
 
-* `n (1 + y) = N(σ₁ y, …, σ_k y)` whenever `‖σᵢ y‖ ≤ rᵢ` for every `i`, and
-* `N(x ⊕ x') = N(x) N(x')` as formal power series in `2k` variables, where
-  `(x ⊕ x')ᵢ = xᵢ + x'ᵢ + xᵢ x'ᵢ` is the multiplicative formal group law in each coordinate.
+* $`n (1 + y) = N(\sigma_1 y, \ldots, \sigma_k y)` whenever $`\|\sigma_i y\| \le r_i` for every
+  $`i`, and
+* $`N(x \oplus x') = N(x) N(x')` as formal power series in $`2k` variables, where
+  $`(x \oplus x')_i = x_i + x'_i + x_i x'_i` is the multiplicative formal group law in each
+  coordinate.
 
-The second condition is the multiplicativity of `n` on `1 + I` stated without evaluation at
+The second condition is the multiplicativity of $`n` on $`1 + I` stated without evaluation at
 points, so it is meaningful over nonreduced and integral coefficient rings. On its own it only
-forces `N(0)` to be idempotent; the first condition gives `N(0) = n(1) = 1`
-(`TauCeti.MvPowerSeries.AnalyticWeight.constantCoeff_expansion`). For `k = 1`, the two together
-say that `N - 1` is an endomorphism of the multiplicative formal group law.
+forces $`N(0)` to be idempotent; the first condition gives $`N(0) = n(1) = 1`
+({forward}`TauCeti.MvPowerSeries.AnalyticWeight.constantCoeff_expansion`). For $`k = 1`, the two
+together say that $`N - 1` is an endomorphism of the multiplicative formal group law.
 
-For an analytic weight whose radii lie below one and contain the images of `I`, the factor
+For an analytic weight whose radii lie below one and contain the images of $`I`, the factor
 
-`j(γ) = n(d) · N(σ₁(c/d) z₁, …, σ_k(c/d) z_k)`,
+$`j(\gamma) = n(d) \cdot N(\sigma_1(c/d) z_1, \ldots, \sigma_k(c/d) z_k)`,
 
-the expansion of `n(c z + d) = n(d) n(1 + c z / d)`, satisfies the cocycle law
-`j(γ δ) = j(γ)(w_δ) · j(δ)` (`TauCeti.MvPowerSeries.AnalyticWeight.factor_mul`). Together with the
-Möbius substitutions it is a restricted automorphy factor
-(`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor`), so `f ↦ j(γ) · f(w_γ)` is a right action
-of `Σ₀(I)` on the unit Tate algebra `R⟨z₁, …, z_k⟩` by bounded operators. Twisting by a character
-of the determinant (`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.twist`) adds the
-determinant part `ν(det γ)` of the weight.
+the expansion of $`n(c z + d) = n(d)\, n(1 + c z / d)`, satisfies the cocycle law
+$`j(\gamma \delta) = j(\gamma)(w_{\delta}) \cdot j(\delta)`
+({forward}`TauCeti.MvPowerSeries.AnalyticWeight.factor_mul`). Together with the Möbius substitutions
+it is a restricted automorphy factor
+({forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor`), so
+$`f \mapsto j(\gamma) \cdot f(w_{\gamma})` is a right action of $`\Sigma_0(I)` on the unit Tate
+algebra $`R\langle z_1, \ldots, z_k\rangle` by bounded operators. Twisting by a character of the
+determinant ({name}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.twist`) adds the determinant
+part $`\nu(\det \gamma)` of the weight.
 
-The algebraic weight `u ↦ ∏ᵢ σᵢ(u) ^ mᵢ`, with expansion `∏ᵢ (1 + yᵢ) ^ mᵢ`
-(`TauCeti.MvPowerSeries.AnalyticWeight.algebraic`), recovers the polynomial automorphy factor
-`∏ᵢ (σᵢ(c) zᵢ + σᵢ(d)) ^ mᵢ` of `TauCeti.MvPowerSeries.moebiusAutomorphyFactor`
-(`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_algebraic`).
+The algebraic weight $`u \mapsto \prod_i \sigma_i(u)^{m_i}`, with expansion
+$`\prod_i (1 + y_i)^{m_i}` ({forward}`TauCeti.MvPowerSeries.AnalyticWeight.algebraic`), recovers the
+polynomial automorphy factor $`\prod_i (\sigma_i(c) z_i + \sigma_i(d))^{m_i}` of
+{name}`TauCeti.MvPowerSeries.moebiusAutomorphyFactor`
+({forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_algebraic`).
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.sigma0ToMoebius`: the action of `Σ₀(I)` on the unit polydisc through
-  the `σᵢ`.
-* `TauCeti.MvPowerSeries.AnalyticWeight`: a character of `Oˣ` with a restricted expansion near
-  `1` that is multiplicative as a formal power series.
-* `TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor`: the automorphy factor
-  `γ ↦ (w_γ, n(d) · N(σ(c/d) z))` of an analytic weight.
-* `TauCeti.MvPowerSeries.AnalyticWeight.algebraic`: the algebraic weight `u ↦ ∏ᵢ σᵢ(u) ^ mᵢ`.
+* {forward}`TauCeti.MvPowerSeries.sigma0ToMoebius`: the action of $`\Sigma_0(I)` on the unit
+  polydisc through the $`\sigma_i`.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight`: a character of $`O^x` with a restricted expansion
+  near $`1` that is multiplicative as a formal power series.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor`: the automorphy factor
+  $`\gamma \mapsto (w_{\gamma}, n(d) \cdot N(\sigma(c/d) z))` of an analytic weight.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.algebraic`: the algebraic weight
+  $`u \mapsto \prod_i \sigma_i(u)^{m_i}`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.AnalyticWeight.restrictedAnalyticSubst_expansion_add_add_mul`: the
-  expansion is multiplicative for the group law `x ⊕ x'` at every pair of arguments of Gauss norm
-  at most `rᵢ ≤ 1` in any Tate algebra, including arguments with nonzero constant terms.
-* `TauCeti.MvPowerSeries.AnalyticWeight.factor_mul`: the cocycle law of the analytic factor.
-* `TauCeti.MvPowerSeries.AnalyticWeight.norm_factor_le`: the bound `‖j(γ)‖ ≤ ‖n(d)‖ ‖N‖`.
-* `TauCeti.MvPowerSeries.AnalyticWeight.norm_automorphyFactor_slash_apply_le`: each slash operator
-  has norm at most `‖n(d)‖ ‖N‖`.
-* `TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_algebraic`: the algebraic weights give the
-  polynomial automorphy factors.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.restrictedAnalyticSubst_expansion_add_add_mul`: the
+  expansion is multiplicative for the group law $`x \oplus x'` at every pair of arguments of Gauss
+  norm at most $`r_i \le 1` in any Tate algebra, including arguments with nonzero constant terms.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.factor_mul`: the cocycle law of the analytic
+  factor.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.norm_factor_le`: the bound
+  $`\|j(\gamma)\| \le \|n(d)\| \|N\|`.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.norm_automorphyFactor_slash_apply_le`: each slash
+  operator has norm at most $`\|n(d)\| \|N\|`.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_algebraic`: the algebraic weights
+  give the polynomial automorphy factors.
 
 ## References
 
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois representations*, LMS Lecture Note
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois representations_, LMS Lecture Note
   Ser. 320 (2007), 59–120, §§9–10.
-* D. Jacobs, *Slopes of compact Hecke operators*, PhD thesis, Imperial College London (2003),
+* D. Jacobs, _Slopes of compact Hecke operators_, PhD thesis, Imperial College London (2003),
   §1.5.
 -/
 
@@ -99,8 +112,9 @@ variable {I : Ideal O} {hI : I ≤ Ring.jacobson O} {γ : Matrix (Fin 2) (Fin 2)
 
 variable {R : Type*} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]
 
-/-- A ring homomorphism into the closed unit ball of `R` mapping `I` into the open unit ball maps
-`Σ₀(I)` into the monoid of matrices acting on the closed unit disc by Möbius transformations. -/
+/-- A ring homomorphism into the closed unit ball of {lean}`R` mapping {lean}`I` into the open unit
+ball maps $`\Sigma_0(I)` into the monoid of matrices acting on the closed unit disc by Möbius
+transformations. -/
 theorem mapMatrix_mem_moebiusSubmonoid_of_mem_sigma0Submonoid (σ : O →+* R) (hσ : ∀ x, ‖σ x‖ ≤ 1)
     (hσI : ∀ y ∈ I, ‖σ y‖ < 1) (hγ : γ ∈ sigma0Submonoid I hI) :
     σ.mapMatrix γ ∈ moebiusSubmonoid R := by
@@ -115,8 +129,9 @@ theorem mapMatrix_mem_moebiusSubmonoid_of_mem_sigma0Submonoid (σ : O →+* R) (
 
 variable {k : ℕ}
 
-/-- The action of `Σ₀(I)` on the closed unit polydisc in `k` variables: the `i`-th coordinate of
-`γ` acts through `σᵢ`, by the Möbius transformation of `σᵢ(γ)`. -/
+/-- The action of $`\Sigma_0(I)` on the closed unit polydisc in {lean}`k` variables: the $`i`-th
+coordinate of $`\gamma` acts through $`\sigma_i`, by the Möbius transformation of
+$`\sigma_i(\gamma)`. -/
 noncomputable def sigma0ToMoebius (σ : Fin k → O →+* R) (hσ : ∀ i x, ‖σ i x‖ ≤ 1)
     (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ < 1) :
     sigma0Submonoid I hI →* (Fin k → moebiusSubmonoid R) where
@@ -133,8 +148,9 @@ theorem coe_sigma0ToMoebius_apply (σ : Fin k → O →+* R) (hσ : ∀ i x, ‖
       (σ i).mapMatrix (γ : Matrix (Fin 2) (Fin 2) O) :=
   (rfl)
 
-/-- If each `σᵢ` maps `I` into the closed ball of radius `rᵢ < 1`, then each `σᵢ(γ)` for
-`γ ∈ Σ₀(I)` acts on the closed unit disc by a Möbius transformation. -/
+/-- If each $`\sigma_i` maps {lean}`I` into the closed ball of radius $`r_i < 1`, then each
+$`\sigma_i(\gamma)` for $`\gamma \in \Sigma_0(I)` acts on the closed unit disc by a Möbius
+transformation. -/
 theorem mapMatrix_mem_moebiusSubmonoid {r : Fin k → ℝ} (σ : Fin k → O →+* R)
     (hσ : ∀ i x, ‖σ i x‖ ≤ 1) (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (hr : ∀ i, r i < 1)
     (γ : sigma0Submonoid I hI) (i : Fin k) :
@@ -149,23 +165,24 @@ section AnalyticWeight
 variable {O : Type*} [CommRing O] (R : Type*) [NormedCommRing R] [IsUltrametricDist R]
   [CompleteSpace R] {k : ℕ}
 
-/-- An **analytic weight** for the ring homomorphisms `σ : Fin k → O →+* R` and the polyradius
-`r`: a character `n : Oˣ →* R` together with a restricted series `N ∈ R{y/r}` such that
+/-- An *analytic weight* for the ring homomorphisms {lean}`σ : Fin k → O →+* R` and the polyradius
+{lean}`r`: a character $`n`, a monoid homomorphism from $`O^{\times}` to $`R`, together with a
+restricted series $`N \in R\{y/r\}` such that
 
-* `n (1 + y) = N(σ₁ y, …, σ_k y)` whenever every `‖σᵢ y‖ ≤ rᵢ`, and
-* `N(x ⊕ x') = N(x) N(x')` as formal power series in the `2k` variables `x₁, …, x_k`,
-  `x'₁, …, x'_k`, where `(x ⊕ x')ᵢ = xᵢ + x'ᵢ + xᵢ x'ᵢ`.
+* $`n (1 + y) = N(\sigma_1 y, \ldots, \sigma_k y)` whenever every $`\|\sigma_i y\| \le r_i`, and
+* $`N(x \oplus x') = N(x) N(x')` as formal power series in the $`2k` variables $`x_1, \ldots, x_k`,
+  $`x'_1, \ldots, x'_k`, where $`(x \oplus x')_i = x_i + x'_i + x_i x'_i`.
 
-The series `N` is the expansion of `y ↦ n(1 + y)` in the coordinates `σᵢ y`; the second condition
-is the multiplicativity of `n` on `1 + y`, as an identity of power series. -/
+The series $`N` is the expansion of $`y \mapsto n(1 + y)` in the coordinates $`\sigma_i y`; the
+second condition is the multiplicativity of $`n` on $`1 + y`, as an identity of power series. -/
 @[ext]
 structure AnalyticWeight (σ : Fin k → O →+* R) (r : Fin k → ℝ) where
-  /-- The character `n : Oˣ →* R`. -/
+  /-- The character $`n`, a monoid homomorphism from $`O^{\times}` to $`R`,. -/
   char : Oˣ →* R
-  /-- The expansion `N ∈ R{y/r}` of `y ↦ n(1 + y)`. -/
+  /-- The expansion $`N \in R\{y/r\}` of $`y \mapsto n(1 + y)`. -/
   expansion : IsRestricted.subring (R := R) r
   /-- The expansion is multiplicative for the multiplicative formal group law in each
-  coordinate: `N(x ⊕ x') = N(x) N(x')`. -/
+  coordinate: $`N(x \oplus x') = N(x) N(x')`. -/
   subst_expansion_add_add_mul :
     subst (fun i : Fin k ↦ (X (Fin.castAdd k i) + X (Fin.natAdd k i) +
         X (Fin.castAdd k i) * X (Fin.natAdd k i) : MvPowerSeries (Fin (k + k)) R))
@@ -174,7 +191,8 @@ structure AnalyticWeight (σ : Fin k → O →+* R) (r : Fin k → ℝ) where
           (expansion : MvPowerSeries (Fin k) R) *
         subst (fun i : Fin k ↦ (X (Fin.natAdd k i) : MvPowerSeries (Fin (k + k)) R))
           (expansion : MvPowerSeries (Fin k) R)
-  /-- The expansion computes the character: `n (1 + y) = N(σ y)` on the polydisc of radii `r`. -/
+  /-- The expansion computes the character: $`n (1 + y) = N(\sigma y)` on the polydisc of radii
+  {lean}`r`. -/
   char_eq_restrictedEval₂ : ∀ (u : Oˣ) (y : O) (hy : ∀ i, ‖σ i y‖ ≤ r i), (u : O) = 1 + y →
     char u = restrictedEval₂ (RingHom.id R) (fun i ↦ σ i y) (fun _ ↦ le_rfl) hy expansion
 
@@ -186,19 +204,19 @@ section Expansion
 
 variable [NormOneClass R] [∀ i, Fact (0 < r i)]
 
-/-- The polyradius `(r, r)` of the `2k` variables `x, x'` is positive. -/
+/-- The polyradius $`(r, r)` of the $`2k` variables $`x, x'` is positive. -/
 private theorem fact_pos_append (j : Fin (k + k)) : Fact (0 < Fin.append r r j) :=
   ⟨Fin.addCases (fun i ↦ by rw [Fin.append_left]; exact Fact.out)
     (fun i ↦ by rw [Fin.append_right]; exact Fact.out) j⟩
 
 attribute [local instance] fact_pos_append
 
-/-- The variable `x_i` of the first factor, in `R{(x, x')/(r, r)}`. -/
+/-- The variable $`x_i` of the first factor, in $`R\{(x, x')/(r, r)\}`. -/
 private noncomputable abbrev leftX (i : Fin k) :
     IsRestricted.subring (R := R) (Fin.append r r) :=
   ⟨X (Fin.castAdd k i), isRestricted_monomial _ (Finsupp.single _ 1) 1⟩
 
-/-- The variable `x'_i` of the second factor, in `R{(x, x')/(r, r)}`. -/
+/-- The variable $`x'_i` of the second factor, in $`R\{(x, x')/(r, r)\}`. -/
 private noncomputable abbrev rightX (i : Fin k) :
     IsRestricted.subring (R := R) (Fin.append r r) :=
   ⟨X (Fin.natAdd k i), isRestricted_monomial _ (Finsupp.single _ 1) 1⟩
@@ -211,9 +229,9 @@ omit [CompleteSpace R] in
 private theorem norm_rightX (i : Fin k) : ‖rightX (R := R) (r := r) i‖ ≤ r i :=
   ((norm_X _).trans (Fin.append_right r r i)).le
 
-/-- **The expansion is multiplicative for the group law at every pair of arguments.** For series
-`aᵢ, bᵢ` of Gauss norm at most `rᵢ ≤ 1` in any Tate algebra, `N(a ⊕ b) = N(a) N(b)`, where
-`(a ⊕ b)ᵢ = aᵢ + bᵢ + aᵢ bᵢ`. The arguments may have nonzero constant terms. -/
+/-- *The expansion is multiplicative for the group law at every pair of arguments.* For series
+$`a_i, b_i` of Gauss norm at most $`r_i \le 1` in any Tate algebra, $`N(a \oplus b) = N(a) N(b)`,
+where $`(a \oplus b)_i = a_i + b_i + a_i b_i`. The arguments may have nonzero constant terms. -/
 theorem restrictedAnalyticSubst_expansion_add_add_mul (hr : ∀ i, r i ≤ 1) {τ : Type*}
     {s : τ → ℝ} [∀ j, Fact (0 < s j)] (a b : Fin k → IsRestricted.subring (R := R) s)
     (ha : ∀ i, ‖a i‖ ≤ r i) (hb : ∀ i, ‖b i‖ ≤ r i) (hab : ∀ i, ‖a i + b i + a i * b i‖ ≤ r i) :
@@ -243,7 +261,7 @@ theorem restrictedAnalyticSubst_expansion_add_add_mul (hr : ∀ i, r i ≤ 1) {�
   exact h
 
 omit [NormOneClass R] in
-/-- The expansion has constant coefficient `n(1) = 1`. -/
+/-- The expansion has constant coefficient $`n(1) = 1`. -/
 @[simp]
 theorem constantCoeff_expansion :
     constantCoeff (κ.expansion : MvPowerSeries (Fin k) R) = 1 := by
@@ -264,11 +282,12 @@ theorem constantCoeff_expansion :
 end Expansion
 
 /-- The identity behind the cocycle law of an analytic factor, in any commutative ring. Read
-`P, Q, P', Q', B'` as `σ(c), σ(d), σ(c'), σ(d'), σ(b')`, `C'', Q''` as the lower row of
-`σ(γ δ)`, `E, E', E''` as the inverses of `σ(d), σ(d'), σ(d'')`, `W` as the Möbius series of `δ`
-and `x` as the variable. From the denominator law `(c w + d)(c' x + d') = c'' x + d''` it follows
-that `y_A ⊕ y_B = y_C ⊕ y₀` for `y_A = (c/d) w`, `y_B = (c'/d') x`, `y_C = (c''/d'') x` and
-`y₀ = c b'/(d d')`. -/
+$`P, Q, P', Q', B'` as $`\sigma(c), \sigma(d), \sigma(c'), \sigma(d'), \sigma(b')`, $`C'', Q''` as
+the lower row of $`\sigma(\gamma \delta)`, $`E, E', E''` as the inverses of
+$`\sigma(d), \sigma(d'), \sigma(d'')`, {lean}`W` as the Möbius series of $`\delta` and {lean}`x` as
+the variable. From the denominator law $`(c w + d)(c' x + d') = c'' x + d''` it follows that
+$`y_A \oplus y_B = y_C \oplus y_0` for $`y_A = (c/d) w`, $`y_B = (c'/d') x`, $`y_C = (c''/d'') x`
+and $`y_0 = c b'/(d d')`. -/
 private theorem add_add_mul_eq_of_denom {A : Type*} [CommRing A]
     {P Q E P' Q' E' B' C'' Q'' E'' W x : A} (h1 : Q * E = 1) (h2 : Q' * E' = 1)
     (h3 : Q'' * E'' = 1) (h4 : Q'' = P * B' + Q * Q')
@@ -290,7 +309,8 @@ section Factor
 variable [NormOneClass R] [∀ i, Fact (0 < r i)] {I : Ideal O} {hI : I ≤ Ring.jacobson O}
 
 variable (σ) in
-/-- The argument `(σᵢ(c/d) zᵢ)ᵢ` at which the expansion is substituted in the factor of `γ`. -/
+/-- The argument $`(\sigma_i(c/d) z_i)_i` at which the expansion is substituted in the factor of
+{lean}`γ`. -/
 noncomputable def factorArg (γ : sigma0Submonoid I hI) (i : Fin k) :
     IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ) :=
   σ i ((γ : Matrix (Fin 2) (Fin 2) O) 1 0 * ↑(sigma0LowerRightUnit γ)⁻¹) •
@@ -310,7 +330,7 @@ theorem norm_factorArg_le (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (γ 
   exact hσI i _ (I.mul_mem_right _ (lowerLeft_mem_of_mem_sigma0Submonoid γ.property))
 
 omit [CompleteSpace R] [NormOneClass R] [∀ i, Fact (0 < r i)] in
-/-- For an upper triangular `γ`, with `c = 0`, the argument of the factor vanishes. -/
+/-- For an upper triangular {lean}`γ`, with $`c = 0`, the argument of the factor vanishes. -/
 theorem factorArg_eq_zero_of_lowerLeft_eq_zero {γ : sigma0Submonoid I hI}
     (hc : (γ : Matrix (Fin 2) (Fin 2) O) 1 0 = 0) : factorArg σ γ = 0 :=
   funext fun i ↦ by simp [factorArg, hc]
@@ -320,8 +340,9 @@ omit [CompleteSpace R] [NormOneClass R] [∀ i, Fact (0 < r i)] in
 theorem factorArg_one : factorArg σ (1 : sigma0Submonoid I hI) = 0 :=
   factorArg_eq_zero_of_lowerLeft_eq_zero (by simp)
 
-/-- The **analytic factor** `j(γ) = n(d) · N(σ₁(c/d) z₁, …, σ_k(c/d) z_k)` of `γ ∈ Σ₀(I)`, the
-expansion of `n(c z + d) = n(d) n(1 + c z / d)` in the unit Tate algebra `R⟨z₁, …, z_k⟩`. -/
+/-- The *analytic factor* $`j(\gamma) = n(d) \cdot N(\sigma_1(c/d) z_1, \ldots, \sigma_k(c/d) z_k)`
+of $`\gamma \in \Sigma_0(I)`, the expansion of $`n(c z + d) = n(d)\, n(1 + c z / d)` in the unit
+Tate algebra $`R\langle z_1, \ldots, z_k\rangle`. -/
 noncomputable def factor (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (γ : sigma0Submonoid I hI) :
     IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ) :=
   κ.char (sigma0LowerRightUnit γ) •
@@ -334,8 +355,8 @@ theorem factor_def (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (γ : sigma
   (rfl)
 
 omit [NormOneClass R] in
-/-- For an upper triangular `γ`, with `c = 0`, the analytic factor is the constant `n(d)`. For
-instance a scalar matrix `u I` has factor `n(u)`. -/
+/-- For an upper triangular {lean}`γ`, with $`c = 0`, the analytic factor is the constant $`n(d)`.
+For instance a scalar matrix $`u I` has factor $`n(u)`. -/
 theorem factor_eq_algebraMap_of_lowerLeft_eq_zero (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i)
     {γ : sigma0Submonoid I hI} (hc : (γ : Matrix (Fin 2) (Fin 2) O) 1 0 = 0) :
     κ.factor hσI γ = algebraMap R _ (κ.char (sigma0LowerRightUnit γ)) := by
@@ -353,15 +374,15 @@ theorem factor_one (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) :
     map_one, map_one]
 
 omit [NormOneClass R] in
-/-- The analytic factor is bounded by `‖n(d)‖ ‖N‖`. -/
+/-- The analytic factor is bounded by $`\|n(d)\| \|N\|`. -/
 theorem norm_factor_le (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (γ : sigma0Submonoid I hI) :
     ‖κ.factor hσI γ‖ ≤ ‖κ.char (sigma0LowerRightUnit γ)‖ * ‖κ.expansion‖ := by
   rw [factor_def]
   exact (norm_smul_le _ _).trans (mul_le_mul_of_nonneg_left
     (norm_restrictedAnalyticSubst_le _ _ _) (norm_nonneg _))
 
-/-- The element `y₀ = c b' / (d d')` of `I` for which `d'' = d d' (1 + y₀)`, where `d''` is the
-lower right entry of `γ δ`. -/
+/-- The element $`y_0 = c b' / (d d')` of {lean}`I` for which $`d'' = d d' (1 + y_0)`, where $`d''`
+is the lower right entry of $`\gamma \delta`. -/
 private noncomputable def crossTerm (γ δ : sigma0Submonoid I hI) : O :=
   (γ : Matrix (Fin 2) (Fin 2) O) 1 0 * (δ : Matrix (Fin 2) (Fin 2) O) 0 1 *
     ↑(sigma0LowerRightUnit γ)⁻¹ * ↑(sigma0LowerRightUnit δ)⁻¹
@@ -371,8 +392,8 @@ private theorem crossTerm_mem (γ δ : sigma0Submonoid I hI) : crossTerm γ δ �
     (I.mul_mem_right _ (lowerLeft_mem_of_mem_sigma0Submonoid γ.property)))
 
 omit [NormOneClass R] [∀ i, Fact (0 < r i)] in
-/-- The constant part of the cocycle law: `n(d'') = n(d) n(d') N(σ y₀)`, since
-`d'' = d d' (1 + y₀)`. -/
+/-- The constant part of the cocycle law: $`n(d'') = n(d) n(d') N(\sigma y_0)`, since
+$`d'' = d d' (1 + y_0)`. -/
 private theorem char_sigma0LowerRightUnit_mul (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i)
     (γ δ : sigma0Submonoid I hI) :
     κ.char (sigma0LowerRightUnit (γ * δ)) =
@@ -394,9 +415,10 @@ private theorem char_sigma0LowerRightUnit_mul (hσI : ∀ i, ∀ y ∈ I, ‖σ 
   group
 
 omit [∀ i, Fact (0 < r i)] in
-/-- The variable part of the cocycle law: with `w = w_δ`, the denominator law
-`(c w + d)(c' z + d') = c'' z + d''` gives `y_A ⊕ y_B = y_C ⊕ y₀` for `y_A = σ(c/d) w`,
-`y_B = σ(c'/d') z`, `y_C = σ(c''/d'') z` and the constant `y₀`. -/
+/-- The variable part of the cocycle law: with $`w = w_{\delta}`, the denominator law
+$`(c w + d)(c' z + d') = c'' z + d''` gives $`y_A \oplus y_B = y_C \oplus y_0` for
+$`y_A = \sigma(c/d) w`, $`y_B = \sigma(c'/d') z`, $`y_C = \sigma(c''/d'') z` and the constant
+$`y_0`. -/
 private theorem factorArg_add_add_mul (γ δ : sigma0Submonoid I hI)
     (hδ : ∀ j, (σ j).mapMatrix (δ : Matrix (Fin 2) (Fin 2) O) ∈ moebiusSubmonoid R) (i : Fin k) :
     σ i ((γ : Matrix (Fin 2) (Fin 2) O) 1 0 * ↑(sigma0LowerRightUnit γ)⁻¹) •
@@ -433,8 +455,9 @@ private theorem factorArg_add_add_mul (γ δ : sigma0Submonoid I hI)
 variable (hσ : ∀ i x, ‖σ i x‖ ≤ 1) (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (hr : ∀ i, r i < 1)
 
 include hσ hr in
-/-- **The cocycle law of the analytic factor**: `j(γ δ) = j(γ)(w_δ) · j(δ)`, where `w_δ` is the
-Möbius substitution of `δ`. -/
+/-- *The cocycle law of the analytic factor*:
+$`j(\gamma \delta) = j(\gamma)(w_{\delta}) \cdot j(\delta)`, where $`w_{\delta}` is the Möbius
+substitution of {lean}`δ`. -/
 theorem factor_mul (γ δ : sigma0Submonoid I hI) :
     κ.factor hσI (γ * δ) =
       restrictedAnalyticSubst (fun i ↦ moebius i ((σ i).mapMatrix (δ : Matrix (Fin 2) (Fin 2) O)))
@@ -475,10 +498,12 @@ theorem factor_mul (γ δ : sigma0Submonoid I hI) :
   simp only [Algebra.smul_def, map_mul]
   ring
 
-/-- The **automorphy factor of an analytic weight**: `γ ∈ Σ₀(I)` acts on the unit Tate algebra
-`R⟨z₁, …, z_k⟩` through the Möbius substitution `w_γ` of the matrices `σᵢ(γ)` and the analytic
-factor `j(γ) = n(d) · N(σ(c/d) z)`. Its slash operators `f ↦ j(γ) · f(w_γ)`
-(`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.slash`) form a right action of `Σ₀(I)`. -/
+/-- The *automorphy factor of an analytic weight*: $`\gamma \in \Sigma_0(I)` acts on the unit Tate
+algebra $`R\langle z_1, \ldots, z_k\rangle` through the Möbius substitution $`w_{\gamma}` of the
+matrices $`\sigma_i(\gamma)` and the analytic factor $`j(\gamma) = n(d) \cdot N(\sigma(c/d) z)`. Its
+slash operators $`f \mapsto j(\gamma) \cdot f(w_{\gamma})`
+({name}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.slash`) form a right action of
+$`\Sigma_0(I)`. -/
 noncomputable def automorphyFactor : RestrictedAutomorphyFactor (sigma0Submonoid I hI) R k where
   subst γ i := moebius i ((σ i).mapMatrix (γ : Matrix (Fin 2) (Fin 2) O))
   norm_subst_le γ i := norm_moebius_le (mapMatrix_mem_moebiusSubmonoid σ hσ hσI hr γ i)
@@ -502,7 +527,7 @@ theorem automorphyFactor_factor (γ : sigma0Submonoid I hI) :
     (κ.automorphyFactor hσ hσI hr).factor γ = κ.factor hσI γ :=
   (rfl)
 
-/-- The Möbius substitution of a scalar matrix `u I`, for a unit `u`, is the identity. -/
+/-- The Möbius substitution of a scalar matrix $`u I`, for a unit {lean}`u`, is the identity. -/
 theorem automorphyFactor_subst_of_eq_scalar {γ : sigma0Submonoid I hI} {u : Oˣ}
     (hγ : (γ : Matrix (Fin 2) (Fin 2) O) = Matrix.scalar (Fin 2) (u : O)) (i : Fin k) :
     (κ.automorphyFactor hσ hσI hr).subst γ i =
@@ -513,7 +538,8 @@ theorem automorphyFactor_subst_of_eq_scalar {γ : sigma0Submonoid I hI} {u : Oˣ
     moebius_mul_moebiusDenom hg]
   simp [moebiusNum_def, moebiusDenom_def, hγ, Algebra.smul_def, mul_comm]
 
-/-- A scalar matrix `u I`, for a unit `u`, acts through the character alone: `f | u I = n(u) f`. -/
+/-- A scalar matrix $`u I`, for a unit {lean}`u`, acts through the character alone:
+$`f \mid u I = n(u) f`. -/
 theorem automorphyFactor_slash_apply_of_eq_scalar {γ : sigma0Submonoid I hI} {u : Oˣ}
     (hγ : (γ : Matrix (Fin 2) (Fin 2) O) = Matrix.scalar (Fin 2) (u : O))
     (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
@@ -525,7 +551,8 @@ theorem automorphyFactor_slash_apply_of_eq_scalar {γ : sigma0Submonoid I hI} {u
       (funext (κ.automorphyFactor_subst_of_eq_scalar hσ hσI hr hγ)),
     restrictedAnalyticSubst_self, AlgHom.id_apply, Algebra.smul_def]
 
-/-- The slash operators of an analytic weight are bounded: `‖f|γ‖ ≤ ‖n(d)‖ ‖N‖ ‖f‖`. -/
+/-- The slash operators of an analytic weight are bounded: $`\|f|\gamma\| \le \|n(d)\| \|N\| \|f\|`.
+-/
 theorem norm_automorphyFactor_slash_apply_le (γ : sigma0Submonoid I hI)
     (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
     ‖(κ.automorphyFactor hσ hσI hr).slash (MulOpposite.op γ) f‖ ≤
@@ -538,8 +565,8 @@ end Factor
 section Algebraic
 
 variable (σ r) in
-/-- The **algebraic weight** `u ↦ ∏ᵢ σᵢ(u) ^ mᵢ`, whose expansion `∏ᵢ (1 + yᵢ) ^ mᵢ` is a
-polynomial, restricted at every polyradius. -/
+/-- The *algebraic weight* $`u \mapsto \prod_i \sigma_i(u)^{m_i}`, whose expansion
+$`\prod_i (1 + y_i)^{m_i}` is a polynomial, restricted at every polyradius. -/
 noncomputable def algebraic (m : Fin k → ℕ) : AnalyticWeight R σ r where
   char :=
     { toFun u := ∏ i, σ i u ^ m i
@@ -582,9 +609,11 @@ section Comparison
 variable [NormOneClass R] [∀ i, Fact (0 < r i)] {I : Ideal O} {hI : I ≤ Ring.jacobson O}
   (hσ : ∀ i x, ‖σ i x‖ ≤ 1) (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (hr : ∀ i, r i < 1)
 
-/-- **The algebraic weights give the polynomial automorphy factors**: the analytic factor of
-`u ↦ ∏ᵢ σᵢ(u) ^ mᵢ` is `∏ᵢ (σᵢ(c) zᵢ + σᵢ(d)) ^ mᵢ`, so its automorphy factor is the weight-`m`
-Möbius automorphy factor pulled back along `sigma0ToMoebius : Σ₀(I) → ∏ᵢ moebiusSubmonoid R`. -/
+/-- *The algebraic weights give the polynomial automorphy factors*: the analytic factor of
+$`u \mapsto \prod_i \sigma_i(u)^{m_i}` is $`\prod_i (\sigma_i(c) z_i + \sigma_i(d))^{m_i}`, so its
+automorphy factor is the weight-{lean}`m` Möbius automorphy factor pulled back along
+{name}`sigma0ToMoebius`, the map $`\Sigma_0(I) \to \prod_i \operatorname{moebiusSubmonoid}(R)`
+into the product of copies of {name}`moebiusSubmonoid`. -/
 theorem automorphyFactor_algebraic (m : Fin k → ℕ) :
     (algebraic σ r m).automorphyFactor (hI := hI) hσ hσI hr =
       (moebiusAutomorphyFactor R m).comp

@@ -12,16 +12,20 @@ import Mathlib.Algebra.MvPolynomial.Funext
 import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPowerSeries.Rescale
 
+set_option doc.verso true
+
 /-!
 # Restricting multivariate power series to lines
 
-The coefficient of `T^n` in `f(v₁T, …, vₖT)` is the degree-`n` homogeneous
-part of `f` evaluated at the direction `v`. Over an infinite integral domain, this
+The coefficient of $`T^n` in $`f(v_1T, \ldots, v_kT)` is the degree-$`n` homogeneous
+part of $`f` evaluated at the direction $`v`. Over an infinite integral domain, this
 lets one compare multivariate jets by comparing their restrictions to lines through zero.
 
-The line test for jets is used in `New.mvPowerSeries_eq_of_forall_line` in
-`New/Derivatives/Vacuum/TightFrames.lean` of
+The line test for jets is used in the external project's lemma
+New.mvPowerSeries\_eq\_of\_forall\_line in [New/Derivatives/Vacuum/TightFrames.lean][TightFrames] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh).
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace MvPowerSeries
 
 variable {σ R : Type*} [Finite σ]
 
-/-- Restrict a formal power series to the line through zero with direction `v`,
-by substituting `v i • T` for each variable `i`. -/
+/-- Restrict a formal power series to the line through zero with direction {lean}`v`,
+by substituting $`v i \cdot T` for each variable $`i`. -/
 noncomputable def substLine [CommSemiring R] (v : σ → R) :
     MvPowerSeries σ R →ₐ[R] PowerSeries R where
   toRingHom := (rename (fun _ : σ ↦ ())).toRingHom.comp (rescale v)
@@ -52,7 +56,7 @@ theorem substLine_eq_subst [CommRing R] (v : σ → R) (f : MvPowerSeries σ R) 
   funext i
   simp only [Pi.smul_apply', Function.comp_apply, PowerSeries.X_apply]
 
-/-- The `i`-th variable restricts to the univariate variable scaled by `v i`. -/
+/-- The {lean}`i`-th variable restricts to the univariate variable scaled by {lean}`v i`. -/
 @[simp]
 theorem substLine_X [CommSemiring R] (v : σ → R) (i : σ) :
     substLine v (X i) = v i • (PowerSeries.X : PowerSeries R) := by
@@ -74,7 +78,7 @@ theorem constantCoeff_substLine [CommSemiring R] (v : σ → R) (f : MvPowerSeri
     ← coeff_zero_eq_constantCoeff_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_rescale]
   simp
 
-/-- The coefficient of degree `n` of a line restriction is the value of the degree-`n`
+/-- The coefficient of degree {lean}`n` of a line restriction is the value of the degree-{lean}`n`
 homogeneous part at the direction of the line. -/
 theorem coeff_substLine [CommSemiring R] (v : σ → R) (f : MvPowerSeries σ R) (n : ℕ) :
     PowerSeries.coeff n (substLine v f) =
@@ -107,8 +111,8 @@ theorem coeff_substLine [CommSemiring R] (v : σ → R) (f : MvPowerSeries σ R)
   simp only [coeff_rescale, coeff_homogeneousComponentPolynomial, ite_eq_left hdn,
     Finsupp.prod, mul_comm]
 
-/-- Restricting `f(Σ_p μ_p X_p)` to the line spanned by `v` rescales the univariate series `f`
-by `μ ⬝ᵥ v`. -/
+/-- Restricting $`f(\Sigma_p \mu_p X_p)` to the line spanned by {lean}`v` rescales the univariate
+series {lean}`f` by {lean}`μ ⬝ᵥ v`. -/
 theorem substLine_subst_sum_smul_X [CommRing R] [Fintype σ] (v μ : σ → R)
     (f : PowerSeries R) :
     substLine v (f.subst (∑ p, μ p • X p)) = PowerSeries.rescale (μ ⬝ᵥ v) f := by

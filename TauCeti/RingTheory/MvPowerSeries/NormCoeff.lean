@@ -14,65 +14,77 @@ import Mathlib.Data.Finsupp.WellFounded
 import TauCeti.Algebra.Order.Antidiag.Finsupp.Basic
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.RingTheory.MvPowerSeries.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric coefficient bounds for multivariate power series
 
-Over an ultrametric seminormed ring, fix nonnegative rates `s : σ → ℝ` and consider power series
-whose coefficients decay geometrically at these rates,
+Over an ultrametric seminormed ring, fix nonnegative rates $`s : \sigma \to \mathbb{R}` and consider
+power series whose coefficients decay geometrically at these rates,
 
-```text
+```
 ‖coeff t f‖ ≤ a * ∏ i, s i ^ t i      for every exponent t.
 ```
 
-For positive rates this says that the Gauss norm of `f` at the polyradii `s⁻¹` is at most `a`; the
-rates may also vanish, which no Gauss norm at a finite radius expresses. Such bounds are
+For positive rates this says that the Gauss norm of $`f` at the polyradii $`s^{-1}` is at most $`a`;
+the rates may also vanish, which no Gauss norm at a finite radius expresses. Such bounds are
 submultiplicative: each coefficient of a product is a finite sum of products of coefficients, and
-the ultrametric inequality bounds it by its largest term. The same recursion bounds the inverse of
-a series whose constant coefficient is a unit `u`: if `‖u⁻¹‖ ‖coeff t φ‖ ≤ ∏ i, s i ^ t i` for
-every `t ≠ 0`, then the coefficients of the inverse `invOfUnit φ u` are bounded by
-`‖u⁻¹‖ ∏ i, s i ^ t i`.
+the ultrametric inequality bounds it by its largest term. The same recursion bounds the inverse of a
+series whose constant coefficient is a unit $`u`: if
+$`\|u^{-1}\| \, \|\operatorname{coeff}(t, \varphi)\| \le \prod_i s(i)^{t(i)}` for every $`t \ne 0`,
+then the coefficients of the inverse $`\operatorname{invOfUnit}(\varphi, u)` are bounded by
+$`\|u^{-1}\| \prod_i s(i)^{t(i)}`.
 
-The ultrametric inequality also selects a term: for a nonempty finite product, a lower bound on
-the norm of its coefficient at `γ` is a lower bound on the product of the norms of coefficients of
-the factors at exponents adding up to `γ`.
+The ultrametric inequality also selects a term: for a nonempty finite product, a lower bound on the
+norm of its coefficient at $`\gamma` is a lower bound on the product of the norms of coefficients of
+the factors at exponents adding up to $`\gamma`.
 
 These bounds control the matrix coefficients of substitution operators on Tate algebras, such as
-the slash operators of Möbius transformations acting on the coefficient modules of `p`-adic
+the slash operators of Möbius transformations acting on the coefficient modules of $`p`-adic
 families of automorphic forms.
 
 ## Main results
 
-* `MvPowerSeries.prod_pow_nonneg`: the rate `∏ i, s i ^ t i` is nonnegative.
-* `MvPowerSeries.prod_pow_add`: the rate is multiplicative in the exponent.
-* `MvPowerSeries.prod_pow_single`: the rate of the exponent `single i n` is `s i ^ n`.
-* `MvPowerSeries.norm_coeff_monomial_le_prod_pow`: the bound of a monomial.
-* `MvPowerSeries.norm_coeff_mul_le_mul_prod_pow`: the bounds multiply under multiplication.
-* `MvPowerSeries.norm_coeff_pow_le_pow_mul_prod_pow` and
-  `MvPowerSeries.norm_coeff_prod_le_prod_mul_prod_pow`: the bounds of powers and finite products.
-* `MvPowerSeries.norm_coeff_invOfUnit_le_mul_prod_pow`: the bound of an inverse.
-* `MvPowerSeries.norm_coeff_mul_le_prod_pow`, `MvPowerSeries.norm_coeff_pow_le_prod_pow`,
-  `MvPowerSeries.norm_coeff_prod_le_prod_pow` and `MvPowerSeries.norm_coeff_invOfUnit_le_prod_pow`:
-  the same bounds for the unit bound `a = 1`.
-* `MvPowerSeries.norm_coeff_mul_prod_pow_le_one`: integral coefficients are preserved by
-  multiplication by a finite product of powers of integral series, using `Submonoid.prod_mem`.
-* `MvPowerSeries.norm_coeff_mul_le_mul`, `MvPowerSeries.norm_coeff_pow_le_one`: uniform
-  coefficient bounds multiply.
-* `MvPowerSeries.norm_coeff_map_le_of_C_dvd`: divisibility by a constant gives a uniform bound
-  after mapping coefficients into the closed unit ball of a seminormed ring.
-* `MvPowerSeries.norm_coeff_X_le_one` and `MvPowerSeries.norm_coeff_pderiv_le`: the variables have
-  coefficients in the closed unit ball, and a partial derivative keeps a uniform bound.
-* `TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod`: for a nonempty finite product, a
-  lower bound on the norm of a coefficient is a lower bound on the product of the norms of
-  coefficients of the factors at exponents adding up to the same exponent.
+* {forward}`MvPowerSeries.prod_pow_nonneg`: the rate $`\prod_i s(i)^{t(i)}` is nonnegative.
+* {forward}`MvPowerSeries.prod_pow_add`: the rate is multiplicative in the exponent.
+* {forward}`MvPowerSeries.prod_pow_single`: the rate of the exponent $`\operatorname{single}(i, n)`
+  is $`s i^n`.
+* {forward}`MvPowerSeries.norm_coeff_monomial_le_prod_pow`: the bound of a monomial.
+* {forward}`MvPowerSeries.norm_coeff_mul_le_mul_prod_pow`: the bounds multiply under multiplication.
+* {forward}`MvPowerSeries.norm_coeff_pow_le_pow_mul_prod_pow` and
+  {forward}`MvPowerSeries.norm_coeff_prod_le_prod_mul_prod_pow`: the bounds of powers and finite
+  products.
+* {forward}`MvPowerSeries.norm_coeff_invOfUnit_le_mul_prod_pow`: the bound of an inverse.
+* {forward}`MvPowerSeries.norm_coeff_mul_le_prod_pow`,
+  {forward}`MvPowerSeries.norm_coeff_pow_le_prod_pow`,
+  {forward}`MvPowerSeries.norm_coeff_prod_le_prod_pow` and
+  {forward}`MvPowerSeries.norm_coeff_invOfUnit_le_prod_pow`: the same bounds for the unit bound
+  $`a = 1`.
+* {forward}`MvPowerSeries.norm_coeff_mul_prod_pow_le_one`: integral coefficients are preserved by
+  multiplication by a finite product of powers of integral series, using {name}`Submonoid.prod_mem`.
+* {forward}`MvPowerSeries.norm_coeff_mul_le_mul`, {forward}`MvPowerSeries.norm_coeff_pow_le_one`:
+  uniform coefficient bounds multiply.
+* {forward}`MvPowerSeries.norm_coeff_map_le_of_C_dvd`: divisibility by a constant gives a uniform
+  bound after mapping coefficients into the closed unit ball of a seminormed ring.
+* {forward}`MvPowerSeries.norm_coeff_X_le_one` and {forward}`MvPowerSeries.norm_coeff_pderiv_le`:
+  the variables have coefficients in the closed unit ball, and a partial derivative keeps a uniform
+  bound.
+* {forward}`TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod`: for a nonempty finite
+  product, a lower bound on the norm of a coefficient is a lower bound on the product of the norms
+  of coefficients of the factors at exponents adding up to the same exponent.
 
 ## References
 
-* `TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod` adapts the witness extraction in
-  `New.CMLattice.leastValLE_of_copySubst` in `src/New/Derivatives/Sharpness/LeastValuation.lean`
-  of <https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>, stated there
-  over `ℂ_[p]` for products of substitutions of copies; here the factors are arbitrary series over
-  every ultrametric seminormed commutative ring.
+* {forward}`TauCeti.exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod` adapts the witness
+  extraction in the source's copy-substitution lemma in
+  [src/New/Derivatives/Sharpness/LeastValuation.lean][LeastValuation] of
+  {url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`, stated there
+  over $`\mathbb{C}_p` for products of substitutions of copies; here the factors are arbitrary
+  series over every ultrametric seminormed commutative ring.
+
+[LeastValuation]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/LeastValuation.lean
 -/
 
 public section
@@ -83,7 +95,7 @@ open Finset
 
 variable {σ R : Type*}
 
-/-- The geometric rate `∏ i, s i ^ t i` of nonnegative rates `s` is nonnegative. -/
+/-- The geometric rate $`\prod_i s(i)^{t(i)}` of nonnegative rates {lean}`s` is nonnegative. -/
 theorem prod_pow_nonneg {s : σ → ℝ} (hs : ∀ i, 0 ≤ s i) (t : σ →₀ ℕ) :
     0 ≤ t.prod (s · ^ ·) := by
   rw [Finsupp.prod]
@@ -94,12 +106,13 @@ theorem prod_pow_add {c : σ → ℝ} (s t : σ →₀ ℕ) :
     (s + t).prod (c · ^ ·) = s.prod (c · ^ ·) * t.prod (c · ^ ·) :=
   Finsupp.prod_add_index' (fun _ ↦ pow_zero _) fun _ _ _ ↦ pow_add _ _ _
 
-/-- The rate of the exponent `single i n`, i.e. of the monomial `Xᵢ ^ n`, is `s i ^ n`. -/
+/-- The rate of the exponent $`\operatorname{single}(i, n)`, i.e. of the monomial $`X_i^n`, is
+{lean}`s i ^ n`. -/
 theorem prod_pow_single {s : σ → ℝ} (i : σ) (n : ℕ) :
     (Finsupp.single i n).prod (s · ^ ·) = s i ^ n :=
   Finsupp.prod_single_index (pow_zero _)
 
-/-- Divisibility by `C π` bounds the coefficients after mapping to a seminormed ring,
+/-- Divisibility by {lean}`C π` bounds the coefficients after mapping to a seminormed ring,
 provided the coefficient homomorphism takes values in the closed unit ball. -/
 theorem norm_coeff_map_le_of_C_dvd {η R K : Type*} [Semiring R] [SeminormedRing K]
     (f : R →+* K) (hf : ∀ u, ‖f u‖ ≤ 1) {π : R} {F : MvPowerSeries η R}
@@ -112,9 +125,9 @@ section Ring
 
 variable [SeminormedRing R] [IsUltrametricDist R] {s : σ → ℝ}
 
-/-- **Geometric coefficient bounds are submultiplicative.** If the coefficients of `f` and `g`
-are bounded by `a * ∏ i, s i ^ t i` and `b * ∏ i, s i ^ t i`, those of `f * g` are bounded by
-`a * b * ∏ i, s i ^ t i`. -/
+/-- *Geometric coefficient bounds are submultiplicative.* If the coefficients of {lean}`f` and
+{lean}`g` are bounded by $`a \prod_i s(i)^{t(i)}` and $`b \prod_i s(i)^{t(i)}`, those of
+$`f \cdot g` are bounded by $`a b \prod_i s(i)^{t(i)}`. -/
 theorem norm_coeff_mul_le_mul_prod_pow {f g : MvPowerSeries σ R} {a b : ℝ}
     (hf : ∀ t, ‖coeff t f‖ ≤ a * t.prod (s · ^ ·)) (hg : ∀ t, ‖coeff t g‖ ≤ b * t.prod (s · ^ ·))
     (t : σ →₀ ℕ) : ‖coeff t (f * g)‖ ≤ a * b * t.prod (s · ^ ·) := by
@@ -124,24 +137,24 @@ theorem norm_coeff_mul_le_mul_prod_pow {f g : MvPowerSeries σ R} {a b : ℝ}
   rw [← mem_antidiagonal.mp hx, prod_pow_add, mul_mul_mul_comm]
   exact norm_mul_le_of_le (hf x.1) (hg x.2)
 
-/-- The unit case of `MvPowerSeries.norm_coeff_mul_le_mul_prod_pow`: if the coefficients of `f`
-and `g` are bounded by `∏ i, s i ^ t i`, so are those of `f * g`. -/
+/-- The unit case of {name}`MvPowerSeries.norm_coeff_mul_le_mul_prod_pow`: if the coefficients of
+{lean}`f` and {lean}`g` are bounded by $`\prod_i s(i)^{t(i)}`, so are those of $`f \cdot g`. -/
 theorem norm_coeff_mul_le_prod_pow {f g : MvPowerSeries σ R}
     (hf : ∀ t, ‖coeff t f‖ ≤ t.prod (s · ^ ·)) (hg : ∀ t, ‖coeff t g‖ ≤ t.prod (s · ^ ·))
     (t : σ →₀ ℕ) : ‖coeff t (f * g)‖ ≤ t.prod (s · ^ ·) := by
   simpa only [one_mul] using norm_coeff_mul_le_mul_prod_pow (a := 1) (b := 1)
     (fun t ↦ (one_mul _).trans_ge (hf t)) (fun t ↦ (one_mul _).trans_ge (hg t)) t
 
-/-- **Uniform coefficient bounds multiply.** If the coefficients of `f` and `g` have norm at most
-`a` and `b`, those of `f * g` have norm at most `a * b`. -/
+/-- *Uniform coefficient bounds multiply.* If the coefficients of {lean}`f` and {lean}`g` have norm
+at most {lean}`a` and {lean}`b`, those of $`f \cdot g` have norm at most $`a \cdot b`. -/
 theorem norm_coeff_mul_le_mul {f g : MvPowerSeries σ R} {a b : ℝ} (hf : ∀ t, ‖coeff t f‖ ≤ a)
     (hg : ∀ t, ‖coeff t g‖ ≤ b) (t : σ →₀ ℕ) : ‖coeff t (f * g)‖ ≤ a * b := by
   simpa using norm_coeff_mul_le_mul_prod_pow (s := fun _ ↦ (1 : ℝ)) (fun t ↦ by simpa using hf t)
     (fun t ↦ by simpa using hg t) t
 
 omit [IsUltrametricDist R] in
-/-- A monomial `x Xᵉ` with `‖x‖ ≤ ∏ i, s i ^ e i` has the geometric coefficient bound
-`∏ i, s i ^ t i`. -/
+/-- A monomial $`x X^e` with $`\|x\| \le \prod_i s(i)^{e(i)}` has the geometric coefficient bound
+$`\prod_i s(i)^{t(i)}`. -/
 theorem norm_coeff_monomial_le_prod_pow (hs : ∀ i, 0 ≤ s i) {e : σ →₀ ℕ} {x : R}
     (hx : ‖x‖ ≤ e.prod (s · ^ ·)) (t : σ →₀ ℕ) :
     ‖coeff t (monomial e x)‖ ≤ t.prod (s · ^ ·) := by
@@ -155,7 +168,7 @@ theorem norm_coeff_monomial_le_prod_pow (hs : ∀ i, 0 ≤ s i) {e : σ →₀ �
 variable [NormOneClass R]
 
 omit [IsUltrametricDist R] in
-/-- The constant series `1` has the geometric coefficient bound `∏ i, s i ^ t i`. -/
+/-- The constant series $`1` has the geometric coefficient bound $`\prod_i s(i)^{t(i)}`. -/
 theorem norm_coeff_one_le_prod_pow (hs : ∀ i, 0 ≤ s i) (t : σ →₀ ℕ) :
     ‖coeff t (1 : MvPowerSeries σ R)‖ ≤ t.prod (s · ^ ·) := by
   classical
@@ -165,7 +178,8 @@ theorem norm_coeff_one_le_prod_pow (hs : ∀ i, 0 ≤ s i) (t : σ →₀ ℕ) :
   · rw [norm_zero]
     exact prod_pow_nonneg hs t
 
-/-- Raising a series to the `n`-th power raises its geometric coefficient bound `a` to `a ^ n`. -/
+/-- Raising a series to the {lean}`n`-th power raises its geometric coefficient bound {lean}`a` to
+$`a^n`. -/
 theorem norm_coeff_pow_le_pow_mul_prod_pow (hs : ∀ i, 0 ≤ s i) {f : MvPowerSeries σ R} {a : ℝ}
     (hf : ∀ t, ‖coeff t f‖ ≤ a * t.prod (s · ^ ·)) (n : ℕ) (t : σ →₀ ℕ) :
     ‖coeff t (f ^ n)‖ ≤ a ^ n * t.prod (s · ^ ·) := by
@@ -173,22 +187,22 @@ theorem norm_coeff_pow_le_pow_mul_prod_pow (hs : ∀ i, 0 ≤ s i) {f : MvPowerS
   | zero => simpa using norm_coeff_one_le_prod_pow hs t
   | succ n ih => simpa only [pow_succ] using norm_coeff_mul_le_mul_prod_pow ih hf t
 
-/-- The unit case of `MvPowerSeries.norm_coeff_pow_le_pow_mul_prod_pow`: if the coefficients of
-`f` are bounded by `∏ i, s i ^ t i`, so are those of `f ^ n`. -/
+/-- The unit case of {name}`MvPowerSeries.norm_coeff_pow_le_pow_mul_prod_pow`: if the coefficients
+of {lean}`f` are bounded by $`\prod_i s(i)^{t(i)}`, so are those of $`f^n`. -/
 theorem norm_coeff_pow_le_prod_pow (hs : ∀ i, 0 ≤ s i) {f : MvPowerSeries σ R}
     (hf : ∀ t, ‖coeff t f‖ ≤ t.prod (s · ^ ·)) (n : ℕ) (t : σ →₀ ℕ) :
     ‖coeff t (f ^ n)‖ ≤ t.prod (s · ^ ·) := by
   simpa only [one_pow, one_mul] using norm_coeff_pow_le_pow_mul_prod_pow hs (a := 1)
     (fun t ↦ (one_mul _).trans_ge (hf t)) n t
 
-/-- If the coefficients of `f` have norm at most `1`, so do those of `f ^ n`. -/
+/-- If the coefficients of {lean}`f` have norm at most $`1`, so do those of $`f^n`. -/
 theorem norm_coeff_pow_le_one {f : MvPowerSeries σ R} (hf : ∀ t, ‖coeff t f‖ ≤ 1) (n : ℕ)
     (t : σ →₀ ℕ) : ‖coeff t (f ^ n)‖ ≤ 1 := by
   simpa using norm_coeff_pow_le_prod_pow (s := fun _ ↦ (1 : ℝ)) (fun _ ↦ zero_le_one)
     (fun t ↦ by simpa using hf t) n t
 
 omit [IsUltrametricDist R] in
-/-- The coefficients of a variable `X i` have norm at most `1`. -/
+/-- The coefficients of a variable {lean}`(X i : MvPowerSeries σ R)` have norm at most $`1`. -/
 theorem norm_coeff_X_le_one (i : σ) (t : σ →₀ ℕ) : ‖coeff t (X i : MvPowerSeries σ R)‖ ≤ 1 := by
   classical
   rw [coeff_X]
@@ -200,8 +214,8 @@ section CommRing
 
 variable [SeminormedCommRing R] [IsUltrametricDist R]
 
-/-- An integral series `P` stays integral after multiplication by a finite product of powers of
-integral series. Here integrality means all coefficient norms are at most one. -/
+/-- An integral series {lean}`P` stays integral after multiplication by a finite product of powers
+of integral series. Here integrality means all coefficient norms are at most one. -/
 theorem norm_coeff_mul_prod_pow_le_one (P : MvPowerSeries σ R)
     {ι : Type*} {S : Finset ι} {f : ι → MvPowerSeries σ R} (m : ι → ℕ)
     (hP : ∀ d, ‖coeff d P‖ ≤ 1) (hf : ∀ i ∈ S, ∀ d, ‖coeff d (f i)‖ ≤ 1) :
@@ -235,16 +249,16 @@ theorem norm_coeff_prod_le_prod_mul_prod_pow {ι : Type*} (hs : ∀ i, 0 ≤ s i
     exact norm_coeff_mul_le_mul_prod_pow (hf j (mem_insert_self j S))
       (ih fun j' hj' ↦ hf j' (mem_insert_of_mem hj')) t
 
-/-- The unit case of `MvPowerSeries.norm_coeff_prod_le_prod_mul_prod_pow`: if the coefficients of
-each `f j` are bounded by `∏ i, s i ^ t i`, so are those of `∏ j ∈ S, f j`. -/
+/-- The unit case of {name}`MvPowerSeries.norm_coeff_prod_le_prod_mul_prod_pow`: if the coefficients
+of each $`f(j)` are bounded by $`\prod_i s(i)^{t(i)}`, so are those of {lean}`∏ j ∈ S, f j`. -/
 theorem norm_coeff_prod_le_prod_pow {ι : Type*} (hs : ∀ i, 0 ≤ s i) (S : Finset ι)
     {f : ι → MvPowerSeries σ R} (hf : ∀ j ∈ S, ∀ t, ‖coeff t (f j)‖ ≤ t.prod (s · ^ ·))
     (t : σ →₀ ℕ) : ‖coeff t (∏ j ∈ S, f j)‖ ≤ t.prod (s · ^ ·) := by
   simpa only [prod_const_one, one_mul] using norm_coeff_prod_le_prod_mul_prod_pow hs S
     (a := fun _ ↦ 1) (fun j hj t ↦ (one_mul _).trans_ge (hf j hj t)) t
 
-/-- **A partial derivative keeps a uniform coefficient bound**: its coefficients are coefficients
-of `f` times natural numbers, which have norm at most `1` in an ultrametric ring. -/
+/-- *A partial derivative keeps a uniform coefficient bound*: its coefficients are coefficients
+of {lean}`f` times natural numbers, which have norm at most $`1` in an ultrametric ring. -/
 theorem norm_coeff_pderiv_le {f : MvPowerSeries σ R} {a : ℝ} (hf : ∀ t, ‖coeff t f‖ ≤ a) (i : σ)
     (t : σ →₀ ℕ) : ‖coeff t (pderiv i f)‖ ≤ a := by
   rw [coeff_pderiv]
@@ -257,10 +271,12 @@ section Inverse
 
 variable [SeminormedRing R] [IsUltrametricDist R] {s : σ → ℝ}
 
-/-- **Geometric coefficient bounds of an inverse.** Let `u` be a unit and let the nonconstant
-coefficients of `φ` satisfy `‖u⁻¹‖ ‖coeff t φ‖ ≤ ∏ i, s i ^ t i`. Then every coefficient of
-`invOfUnit φ u`, which is the inverse of `φ` when `u` is its constant coefficient
-(`MvPowerSeries.mul_invOfUnit`), is bounded by `‖u⁻¹‖ ∏ i, s i ^ t i`. -/
+/-- *Geometric coefficient bounds of an inverse.* Let {lean}`u` be a unit and let the nonconstant
+coefficients of {lean}`φ` satisfy
+$`\|u^{-1}\| \, \|\operatorname{coeff}(t, \varphi)\| \le \prod_i s(i)^{t(i)}`. Then every
+coefficient of {lean}`invOfUnit φ u`, which is the inverse of {lean}`φ` when {lean}`u` is its
+constant coefficient ({name}`MvPowerSeries.mul_invOfUnit`), is bounded by
+$`\|u^{-1}\| \prod_i s(i)^{t(i)}`. -/
 theorem norm_coeff_invOfUnit_le_mul_prod_pow (hs : ∀ i, 0 ≤ s i) {φ : MvPowerSeries σ R}
     {u : Rˣ} (hφ : ∀ t ≠ 0, ‖(↑u⁻¹ : R)‖ * ‖coeff t φ‖ ≤ t.prod (s · ^ ·)) (t : σ →₀ ℕ) :
     ‖coeff t (invOfUnit φ u)‖ ≤ ‖(↑u⁻¹ : R)‖ * t.prod (s · ^ ·) := by
@@ -289,9 +305,9 @@ theorem norm_coeff_invOfUnit_le_mul_prod_pow (hs : ∀ i, 0 ≤ s i) {φ : MvPow
   · rw [norm_zero]
     exact prod_pow_nonneg hs t
 
-/-- The unit case of `MvPowerSeries.norm_coeff_invOfUnit_le_mul_prod_pow`: if `‖u⁻¹‖ ≤ 1` and the
-nonconstant coefficients of `φ` are bounded by `∏ i, s i ^ t i`, so are all coefficients of
-`invOfUnit φ u`. -/
+/-- The unit case of {name}`MvPowerSeries.norm_coeff_invOfUnit_le_mul_prod_pow`: if
+$`\|u^{-1}\| \le 1` and the nonconstant coefficients of {lean}`φ` are bounded by
+$`\prod_i s(i)^{t(i)}`, so are all coefficients of {lean}`invOfUnit φ u`. -/
 theorem norm_coeff_invOfUnit_le_prod_pow (hs : ∀ i, 0 ≤ s i) {φ : MvPowerSeries σ R} {u : Rˣ}
     (hu : ‖(↑u⁻¹ : R)‖ ≤ 1) (hφ : ∀ t ≠ 0, ‖coeff t φ‖ ≤ t.prod (s · ^ ·)) (t : σ →₀ ℕ) :
     ‖coeff t (invOfUnit φ u)‖ ≤ t.prod (s · ^ ·) :=
@@ -308,16 +324,20 @@ namespace TauCeti
 open MvPowerSeries Finset
 
 open scoped NNReal in
-/-- **Selecting one term of a coefficient of a product.** Over an ultrametric seminormed
-commutative ring, for a nonempty finite product `∏ i ∈ t, G i`, a lower bound `r` on the norm of
-its coefficient at `γ` is a lower bound on `∏ i ∈ t, ‖coeff (β i) (G i)‖₊` for some exponents
-`β i` that add up to `γ`. `‖1‖ = 1` is not needed.
+/-- *Selecting one term of a coefficient of a product.* Over an ultrametric seminormed commutative
+ring, for a nonempty finite product {lean}`∏ i ∈ t, G i`, a lower bound {lean}`r` on the norm of its
+coefficient at {lean}`γ` is a lower bound on
+$`\prod_{i \in t} \|\operatorname{coeff}(\beta(i), G(i))\|_+` for some exponents $`\beta i` that add
+up to {lean}`γ`. $`\|1\| = 1` is not needed.
 
-This adapts the witness extraction in `New.CMLattice.leastValLE_of_copySubst` in
-`src/New/Derivatives/Sharpness/LeastValuation.lean` of
-<https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709>, which selects one
-term of a coefficient of a product of substitutions of copies over `ℂ_[p]`; here the factors are
-arbitrary series over every ultrametric seminormed commutative ring. -/
+This adapts the witness extraction in the source's copy-substitution lemma in
+[src/New/Derivatives/Sharpness/LeastValuation.lean][LeastValuation] of
+{url}`https://github.com/leanprover-community/riemann-hypothesis/tree/3ad0b4b58709`, which selects
+one term of a coefficient of a product of substitutions of copies over $`\mathbb{C}_p`; here the
+factors are arbitrary series over every ultrametric seminormed commutative ring.
+
+[LeastValuation]: https://github.com/leanprover-community/riemann-hypothesis/blob/3ad0b4b58709ee1275b7020c90ba97eb1eabd6e5/src/New/Derivatives/Sharpness/LeastValuation.lean
+-/
 theorem exists_le_prod_nnNorm_coeff_of_le_nnNorm_coeff_prod {σ R ι : Type*} [SeminormedCommRing R]
     [IsUltrametricDist R] (G : ι → MvPowerSeries σ R) {t : Finset ι} (ht : t.Nonempty)
     {γ : σ →₀ ℕ} {r : ℝ≥0} (h : r ≤ ‖coeff γ (∏ i ∈ t, G i)‖₊) :

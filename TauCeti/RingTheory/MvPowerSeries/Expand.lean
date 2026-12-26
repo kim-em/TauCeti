@@ -17,59 +17,73 @@ import TauCeti.Data.Finsupp.Pointwise
 import Mathlib.Algebra.CharP.Quotient
 -- Proof-only: divisibility by a constant is coefficientwise divisibility.
 import TauCeti.RingTheory.MvPowerSeries.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expanding multivariate power series
 
-This file records general facts about the expansion `f(X) ↦ f(X^s)` of multivariate power
-series, with an exponent `s i ≠ 0` chosen for each variable. Substituting `X i ↦ X i ^ s i` is the
-algebra endomorphism `MvPowerSeries.expandPi s`, which sends the monomial with exponent `μ` to the
-monomial with exponent `s • μ = (i ↦ s i * μ i)`. So the weight of `s • μ` at the polyradii `r`
-is the weight of `μ` at `t = (i ↦ r i ^ s i)`, and `f(X^s)` is restricted at `r` exactly when `f`
-is restricted at `t`. In finitely many variables, the coefficient at `s • μ + ν` of a sum
-`∑ X^ν' g_ν'(X^s)` over the exponents `ν'` with `ν' i < s i` is the coefficient at `μ` of `g_ν`;
-this is the formal uniqueness of the decomposition along the expansion.
+This file records general facts about the expansion $`f(X) \mapsto f(X^s)` of multivariate power
+series, with an exponent $`s i \ne 0` chosen for each variable. Substituting $`X i \mapsto X i^s i`
+is the algebra endomorphism {forward}`MvPowerSeries.expandPi` applied to $`s`, which sends the
+monomial with exponent $`\mu` to the monomial with exponent
+$`s \cdot \mu = (i \mapsto s(i) \cdot \mu(i))`. So the weight of $`s \cdot \mu` at the polyradii
+$`r` is the weight of $`\mu` at $`t = (i \mapsto r i^s i)`, and $`f(X^s)` is restricted at $`r`
+exactly when $`f` is restricted at $`t`. In finitely many variables, the coefficient at
+$`s \cdot \mu + \nu` of a sum $`\sum X^{\nu'} g_{\nu'}(X^s)` over the exponents $`\nu'` with
+$`\nu' i < s i` is the coefficient at $`\mu` of $`g_{\nu}`; this is the formal uniqueness of the
+decomposition along the expansion.
 
-With a constant exponent `p`, `expandPi` is Mathlib's expansion `MvPowerSeries.expand`
-(`MvPowerSeries.expandPi_const`), and the facts above for `expand`, with `p • μ` and the polyradii
-`r ^ p`, are obtained from the per-variable ones.
+With a constant exponent $`p`, {forward (full := MvPowerSeries.expandPi)}`expandPi` is Mathlib's
+expansion {name}`MvPowerSeries.expand` ({forward}`MvPowerSeries.expandPi_const`), and the facts
+above for {name}`MvPowerSeries.expand`, with $`p \cdot \mu` and the polyradii $`r^p`, are obtained
+from the per-variable ones.
 
-The definition of `expandPi` and its first lemmas (`HasSubst.X_pow_pi`, `expandPi_C`,
-`expandPi_X`, `expandPi_monomial`, `coeff_expandPi_pointwise_smul` and
-`coeff_expandPi_of_not_dvd`) are adapted from Mathlib's `MvPowerSeries.expand`,
-`MvPowerSeries.HasSubst.X_pow`, `MvPowerSeries.expand_monomial`,
-`MvPowerSeries.coeff_expand_smul` and `MvPowerSeries.coeff_expand_of_not_dvd` by Wenrong Zou,
-from a common exponent to an exponent per variable.
+The definition of {forward (full := MvPowerSeries.expandPi)}`expandPi` and its first lemmas
+({forward (full := MvPowerSeries.HasSubst.X_pow_pi)}`HasSubst.X_pow_pi`,
+{forward (full := MvPowerSeries.expandPi_C)}`expandPi_C`,
+{forward (full := MvPowerSeries.expandPi_X)}`expandPi_X`,
+{forward (full := MvPowerSeries.expandPi_monomial)}`expandPi_monomial`,
+{forward (full := MvPowerSeries.coeff_expandPi_pointwise_smul)}`coeff_expandPi_pointwise_smul` and
+{forward (full := MvPowerSeries.coeff_expandPi_of_not_dvd)}`coeff_expandPi_of_not_dvd`) are adapted
+from Mathlib's {name}`MvPowerSeries.expand`, {name}`MvPowerSeries.HasSubst.X_pow`,
+{name}`MvPowerSeries.expand_monomial`, {name}`MvPowerSeries.coeff_expand_smul` and
+{name}`MvPowerSeries.coeff_expand_of_not_dvd` by Wenrong Zou, from a common exponent to an exponent
+per variable.
 
-Expansion by `p ^ i` is the integral shadow of the Frobenius: if `φ` is a ring endomorphism with
-`φ(a) ≡ a ^ (p ^ i)` modulo `p`, then `ψ ^ (p ^ i) ≡ (φ ψ)(X ^ (p ^ i))` modulo `p` for every power
-series `ψ`, where `φ ψ` applies `φ` to the coefficients. Modulo `p` this is Mathlib's
-`MvPowerSeries.map_iterateFrobenius_expand`. Such congruences drive integrality arguments for
-power series defined by functional equations, as in Hazewinkel's functional equation lemma.
+Expansion by $`p^i` is the integral shadow of the Frobenius: if $`\varphi` is a ring endomorphism
+with $`\varphi(a) \equiv a^{p^i}` modulo $`p`, then $`\psi^{p^i} \equiv (\varphi \psi)(X^{p^i})`
+modulo $`p` for every power series $`\psi`, where $`\varphi \psi` applies $`\varphi` to the
+coefficients. Modulo $`p` this is Mathlib's {name}`MvPowerSeries.map_iterateFrobenius_expand`. Such
+congruences drive integrality arguments for power series defined by functional equations, as in
+Hazewinkel's functional equation lemma.
 
 ## Main definitions
 
-* `MvPowerSeries.expandPi`: the substitution `X i ↦ X i ^ s i`, with an exponent `s i ≠ 0` for
-  each variable.
+* {forward}`MvPowerSeries.expandPi`: the substitution $`X i \mapsto X i^s i`, with an exponent
+  $`s i \ne 0` for each variable.
 
 ## Main results
 
-* `MvPowerSeries.monomial_pointwise_smul_one_eq_prod`: the monomial with exponent `s • d` is the
-  product of the powers `(X i ^ s i) ^ d i`.
-* `MvPowerSeries.coeff_expandPi_pointwise_smul`, `MvPowerSeries.coeff_expandPi_of_not_dvd`: the
-  coefficients of `f(X^s)`.
-* `MvPowerSeries.prod_pow_pointwise_smul`: the weight of `s • μ` at `r` is the weight of `μ` at
-  `i ↦ r i ^ s i`.
-* `MvPowerSeries.isRestricted_expandPi_iff`: `f(X^s)` is restricted at `r` exactly when `f` is
-  restricted at `i ↦ r i ^ s i`.
-* `MvPowerSeries.IsRestricted.coeff_pointwise_smul_add`: restrictedness of an expansion
+* {forward}`MvPowerSeries.monomial_pointwise_smul_one_eq_prod`: the monomial with exponent
+  $`s \cdot d` is the product of the powers $`(X i^s i)^d i`.
+* {forward}`MvPowerSeries.coeff_expandPi_pointwise_smul`,
+  {forward}`MvPowerSeries.coeff_expandPi_of_not_dvd`: the coefficients of $`f(X^s)`.
+* {forward}`MvPowerSeries.prod_pow_pointwise_smul`: the weight of $`s \cdot \mu` at $`r` is the
+  weight of $`\mu` at $`i \mapsto r i^s i`.
+* {forward}`MvPowerSeries.isRestricted_expandPi_iff`: $`f(X^s)` is restricted at $`r` exactly when
+  $`f` is restricted at $`i \mapsto r i^s i`.
+* {forward}`MvPowerSeries.IsRestricted.coeff_pointwise_smul_add`: restrictedness of an expansion
   component.
-* `MvPowerSeries.coeff_sum_monomial_mul_expandPi`: the coefficients of `∑ X^ν g_ν(X^s)`.
-* `MvPowerSeries.prod_pow_nsmul`, `MvPowerSeries.isRestricted_expand_iff`,
-  `MvPowerSeries.IsRestricted.coeff_nsmul_add` and `MvPowerSeries.coeff_sum_monomial_mul_expand`:
-  the same facts for Mathlib's `expand` with a common exponent `p`.
-* `MvPowerSeries.natCast_dvd_pow_sub_expand_map`: if `φ(a) ≡ a ^ (p ^ i)` modulo the prime `p`,
-  then `p` divides `ψ ^ (p ^ i) - (φ ψ)(X ^ (p ^ i))`.
+* {forward}`MvPowerSeries.coeff_sum_monomial_mul_expandPi`: the coefficients of
+  $`\sum X^{\nu} g_{\nu}(X^s)`.
+* {forward}`MvPowerSeries.prod_pow_nsmul`, {forward}`MvPowerSeries.isRestricted_expand_iff`,
+  {forward}`MvPowerSeries.IsRestricted.coeff_nsmul_add` and
+  {forward}`MvPowerSeries.coeff_sum_monomial_mul_expand`: the same facts for Mathlib's
+  {name}`MvPowerSeries.expand` with a common exponent $`p`.
+* {forward}`MvPowerSeries.natCast_dvd_pow_sub_expand_map`: if $`\varphi(a) \equiv a^{p^i}` modulo
+  the prime $`p`, then $`p` divides $`\psi^{p^i} - (\varphi \psi)(X^{p^i})`.
 -/
 
 public section
@@ -85,7 +99,7 @@ section ExpandPi
 variable {R : Type*} [CommRing R] (s : σ → ℕ) (hs : ∀ i, s i ≠ 0)
 
 include hs in
-/-- The family `X i ^ s i` can be substituted into power series when every exponent `s i` is
+/-- The family $`X i^s i` can be substituted into power series when every exponent $`s(i)` is
 positive. -/
 theorem HasSubst.X_pow_pi : HasSubst fun i ↦ (X i : MvPowerSeries σ R) ^ s i where
   const_coeff i := by simp [zero_pow (hs i)]
@@ -96,13 +110,13 @@ theorem HasSubst.X_pow_pi : HasSubst fun i ↦ (X i : MvPowerSeries σ R) ^ s i 
       exact hi (by simp [coeff_X_pow, h])
     simp [hd, hs i]
 
-/-- **Expansion with an exponent per variable.** For exponents `s i ≠ 0`, substituting
-`X i ↦ X i ^ s i` is an algebra endomorphism of the power series. With a constant `s` it is
-Mathlib's `MvPowerSeries.expand` (`MvPowerSeries.expandPi_const`). -/
+/-- *Expansion with an exponent per variable.* For exponents $`s i \ne 0`, substituting
+$`X i \mapsto X i^s i` is an algebra endomorphism of the power series. With a constant {lean}`s` it
+is Mathlib's {name}`MvPowerSeries.expand` ({forward}`MvPowerSeries.expandPi_const`). -/
 noncomputable def expandPi : MvPowerSeries σ R →ₐ[R] MvPowerSeries σ R :=
   substAlgHom (HasSubst.X_pow_pi s hs)
 
-/-- With the same exponent `p` for every variable, `expandPi` is Mathlib's expansion. -/
+/-- With the same exponent {lean}`p` for every variable, {name}`expandPi` is Mathlib's expansion. -/
 theorem expandPi_const (p : ℕ) (hp : p ≠ 0) :
     expandPi (σ := σ) (R := R) (fun _ ↦ p) (fun _ ↦ hp) = expand p hp :=
   (rfl)
@@ -112,26 +126,27 @@ theorem expandPi_const (p : ℕ) (hp : p ≠ 0) :
 theorem expandPi_C (a : R) : expandPi s hs (C a : MvPowerSeries σ R) = C a := by
   rw [expandPi, substAlgHom_apply, subst_C]
 
-/-- The expansion sends `X i` to `X i ^ s i`. -/
+/-- The expansion sends {lean}`(X i : MvPowerSeries σ R)` to $`X i^s i`. -/
 @[simp]
 theorem expandPi_X (i : σ) : expandPi s hs (X i : MvPowerSeries σ R) = X i ^ s i :=
   substAlgHom_X (HasSubst.X_pow_pi s hs) i
 
-/-- The monomial with exponent `s • d` is the product of the powers `(X i ^ s i) ^ d i`. -/
+/-- The monomial with exponent $`s \cdot d` is the product of the powers $`(X i^s i)^d i`. -/
 theorem monomial_pointwise_smul_one_eq_prod (d : σ →₀ ℕ) :
     monomial (s • d) (1 : R) = d.prod fun i n ↦ (X i ^ s i) ^ n := by
   rw [monomial_one_eq, Finsupp.prod_of_support_subset _ (Finsupp.support_pointwise_smul_subset d)
     _ (by simp), Finsupp.prod]
   simp [pow_mul]
 
-/-- The expansion sends the monomial with exponent `d` to the monomial with exponent `s • d`. -/
+/-- The expansion sends the monomial with exponent {lean}`d` to the monomial with exponent
+$`s \cdot d`. -/
 @[simp]
 theorem expandPi_monomial (d : σ →₀ ℕ) (a : R) :
     expandPi s hs (monomial d a) = monomial (s • d) a := by
   rw [expandPi, substAlgHom_monomial, ← monomial_pointwise_smul_one_eq_prod]
   simp [← Algebra.smul_def, ← map_smul]
 
-/-- The coefficient of `f(X^s)` at `s • m` is the coefficient of `f` at `m`. -/
+/-- The coefficient of $`f(X^s)` at $`s \cdot m` is the coefficient of {lean}`f` at {lean}`m`. -/
 @[simp]
 theorem coeff_expandPi_pointwise_smul (f : MvPowerSeries σ R) (m : σ →₀ ℕ) :
     coeff (s • m) (expandPi s hs f) = coeff m f := by
@@ -142,8 +157,8 @@ theorem coeff_expandPi_pointwise_smul (f : MvPowerSeries σ R) (m : σ →₀ �
     simp [(Finsupp.pointwise_smul_right_injective hs).ne hd.symm]]
   simp
 
-/-- The coefficient of `f(X^s)` at an exponent `m` vanishes unless `s i` divides `m i` for every
-`i`. -/
+/-- The coefficient of $`f(X^s)` at an exponent {lean}`m` vanishes unless {lean}`s i` divides
+{lean}`m i` for every {lean}`i`. -/
 theorem coeff_expandPi_of_not_dvd (f : MvPowerSeries σ R) {m : σ →₀ ℕ} {i : σ}
     (h : ¬ s i ∣ m i) : coeff m (expandPi s hs f) = 0 := by
   classical
@@ -154,15 +169,15 @@ theorem coeff_expandPi_of_not_dvd (f : MvPowerSeries σ R) {m : σ →₀ ℕ} {
   · exact absurd (by simp [hm]) h
   · simp [hm]
 
-/-- The exponents of the nonzero coefficients of `f(X^s)` are of the form `s • m`. -/
+/-- The exponents of the nonzero coefficients of $`f(X^s)` are of the form $`s \cdot m`. -/
 theorem exists_pointwise_smul_eq_of_coeff_expandPi_ne_zero (f : MvPowerSeries σ R)
     {α : σ →₀ ℕ} (h : coeff α (expandPi s hs f) ≠ 0) : ∃ m, s • m = α :=
   Finsupp.exists_pointwise_smul_eq_of_forall_dvd fun _ ↦
     by_contra fun hi ↦ h (coeff_expandPi_of_not_dvd s hs f hi)
 
 omit hs in
-/-- The weight at the polyradii `r` of the exponent `s • μ` is the weight of `μ` at the polyradii
-`t = (i ↦ r i ^ s i)`. -/
+/-- The weight at the polyradii {lean}`r` of the exponent $`s \cdot \mu` is the weight of {lean}`μ`
+at the polyradii $`t = (i \mapsto r i^s i)`. -/
 theorem prod_pow_pointwise_smul {M : Type*} [CommMonoid M] {r t : σ → M}
     (ht : ∀ i, r i ^ s i = t i) (μ : σ →₀ ℕ) : (s • μ).prod (r · ^ ·) = μ.prod (t · ^ ·) := by
   rw [Finsupp.prod_of_support_subset _ (Finsupp.support_pointwise_smul_subset μ) _
@@ -170,9 +185,9 @@ theorem prod_pow_pointwise_smul {M : Type*} [CommMonoid M] {r t : σ → M}
   exact Finset.prod_congr rfl fun i _ ↦ by simp [pow_mul, ht]
 
 include hs in
-/-- **Restrictedness of an expansion with an exponent per variable.** The series `f(X^s)` is
-restricted at the polyradii `r` exactly when `f` is restricted at the polyradii
-`t = (i ↦ r i ^ s i)`. -/
+/-- *Restrictedness of an expansion with an exponent per variable.* The series $`f(X^s)` is
+restricted at the polyradii {lean}`r` exactly when {lean}`f` is restricted at the polyradii
+$`t = (i \mapsto r i^s i)`. -/
 theorem isRestricted_expandPi_iff {R : Type*} [NormedCommRing R] {r t : σ → ℝ}
     (ht : ∀ i, r i ^ s i = t i) {f : MvPowerSeries σ R} :
     IsRestricted r (expandPi s hs f) ↔ IsRestricted t f := by
@@ -195,8 +210,8 @@ theorem isRestricted_expandPi_iff {R : Type*} [NormedCommRing R] {r t : σ → �
 
 omit [CommRing R] in
 include hs in
-/-- Extracting the coefficients at the exponents `s • μ + ν` preserves restrictedness, with the
-polyradii `r` replaced by `i ↦ r i ^ s i`. -/
+/-- Extracting the coefficients at the exponents $`s \cdot \mu + \nu` preserves restrictedness, with
+the polyradii {lean}`r` replaced by $`i \mapsto r i^s i`. -/
 theorem IsRestricted.coeff_pointwise_smul_add {R : Type*} [NormedRing R] {r t : σ → ℝ}
     [∀ i, Fact (0 < r i)] {f : MvPowerSeries σ R} (hf : IsRestricted r f)
     (ht : ∀ i, r i ^ s i = t i) (ν : σ →₀ ℕ) :
@@ -214,8 +229,8 @@ theorem IsRestricted.coeff_pointwise_smul_add {R : Type*} [NormedRing R] {r t : 
     prod_pow_pointwise_smul s ht]
   field_simp [hpos.ne']
 
-/-- The coefficient at `s • μ + ν` of a sum `∑ X^ν' g_ν'(X^s)` over the exponents `ν'` with
-`ν' i < s i` is the coefficient at `μ` of `g_ν`. -/
+/-- The coefficient at $`s \cdot \mu + \nu` of a sum $`\sum X^{\nu'} g_{\nu'}(X^s)` over the
+exponents $`\nu'` with $`\nu' i < s i` is the coefficient at {lean}`μ` of $`g_{\nu}`. -/
 theorem coeff_sum_monomial_mul_expandPi [Fintype σ] [DecidableEq σ]
     (g : ((i : σ) → Fin (s i)) → MvPowerSeries σ R) (μ : σ →₀ ℕ) (ν : (i : σ) → Fin (s i)) :
     coeff (s • μ + Finsupp.equivFunOnFinite.symm fun i ↦ (ν i : ℕ))
@@ -244,8 +259,8 @@ section Expand
 
 variable (p : ℕ)
 
-/-- The weight at the polyradii `r` of the exponent `p • μ` is the weight of `μ` at the polyradii
-`t = r ^ p`. -/
+/-- The weight at the polyradii {lean}`r` of the exponent $`p \cdot \mu` is the weight of {lean}`μ`
+at the polyradii $`t = r^p`. -/
 theorem prod_pow_nsmul {M : Type*} [CommMonoid M] {r t : σ → M} (ht : ∀ i, r i ^ p = t i)
     (μ : σ →₀ ℕ) : (p • μ).prod (r · ^ ·) = μ.prod (t · ^ ·) := by
   rw [← Finsupp.const_pointwise_smul]
@@ -254,8 +269,8 @@ theorem prod_pow_nsmul {M : Type*} [CommMonoid M] {r t : σ → M} (ht : ∀ i, 
 variable (hp : p ≠ 0)
 
 include hp in
-/-- **Restrictedness of an expansion.** The series `f(X^p)` is restricted at the polyradii `r`
-exactly when `f` is restricted at the polyradii `r ^ p`. -/
+/-- *Restrictedness of an expansion.* The series $`f(X^p)` is restricted at the polyradii {lean}`r`
+exactly when {lean}`f` is restricted at the polyradii $`r^p`. -/
 theorem isRestricted_expand_iff {R : Type*} [NormedCommRing R] {r t : σ → ℝ}
     (ht : ∀ i, r i ^ p = t i) {f : MvPowerSeries σ R} :
     IsRestricted r (expand p hp f) ↔ IsRestricted t f := by
@@ -271,8 +286,8 @@ theorem IsRestricted.coeff_nsmul_add {R : Type*} [NormedRing R] {r t : σ → �
   simpa only [Finsupp.const_pointwise_smul] using
     hf.coeff_pointwise_smul_add (fun _ ↦ p) (fun _ ↦ hp) ht ν
 
-/-- The coefficient at `p • μ + ν` of a sum `∑ X^ν' g_ν'(X^p)` over the exponents `ν'` with
-`ν' i < p` is the coefficient at `μ` of `g_ν`. -/
+/-- The coefficient at $`p \cdot \mu + \nu` of a sum $`\sum X^{\nu'} g_{\nu'}(X^p)` over the
+exponents $`\nu'` with $`\nu' i < p` is the coefficient at {lean}`μ` of $`g_{\nu}`. -/
 theorem coeff_sum_monomial_mul_expand {R : Type*} [CommRing R] [Fintype σ] [DecidableEq σ]
     (g : (σ → Fin p) → MvPowerSeries σ R) (μ : σ →₀ ℕ) (ν : σ → Fin p) :
     coeff (p • μ + Finsupp.equivFunOnFinite.symm (Fin.val ∘ ν))
@@ -283,10 +298,10 @@ theorem coeff_sum_monomial_mul_expand {R : Type*} [CommRing R] [Fintype σ] [Dec
 
 end Expand
 
-/-- **The Frobenius congruence for power series.** Let `p` be a prime and `φ` a ring endomorphism
-of `A` with `φ(a) ≡ a ^ (p ^ i)` modulo `p` for all `a`. Then `p` divides
-`ψ ^ (p ^ i) - (φ ψ)(X ^ (p ^ i))` for every power series `ψ` over `A`, where `φ ψ` applies `φ` to
-the coefficients of `ψ`. -/
+/-- *The Frobenius congruence for power series.* Let {lean}`p` be a prime and {lean}`φ` a ring
+endomorphism of {lean}`A` with $`\varphi(a) \equiv a^{p^i}` modulo {lean}`p` for all $`a`. Then
+{lean}`p` divides $`\psi^{p^i} - (\varphi \psi)(X^{p^i})` for every power series {lean}`ψ` over
+{lean}`A`, where $`\varphi \psi` applies {lean}`φ` to the coefficients of {lean}`ψ`. -/
 theorem natCast_dvd_pow_sub_expand_map {A : Type*} [CommRing A] {p : ℕ} [Fact p.Prime] (i : ℕ)
     {φ : A →+* A} (hφ : ∀ a, (p : A) ∣ φ a - a ^ p ^ i) (ψ : MvPowerSeries σ A) :
     (p : MvPowerSeries σ A) ∣ ψ ^ p ^ i - expand (p ^ i) (NeZero.ne _) (map φ ψ) := by

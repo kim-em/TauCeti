@@ -16,69 +16,75 @@ import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.HookContent
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Omega
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stable principal specialization
 
-The principal specialization of a symmetric function `x` in `d` variables is the polynomial
-`x(1, q, …, q^(d-1))`. As `d` grows, these polynomials agree in ever higher degrees: setting the
-last variable `q^d` to zero changes only the coefficients of `q^k` with `k ≥ d`. Their limit is
-the **stable principal specialization** `ps_q(x) = x(1, q, q², …)`, a formal power series in `q`.
-It is an algebra homomorphism from the symmetric functions to `R⟦q⟧`, over every commutative
-semiring `R`.
+The principal specialization of a symmetric function $`x` in $`d` variables is the polynomial
+$`x(1, q, \ldots, q^{d-1})`. As $`d` grows, these polynomials agree in ever higher degrees: setting
+the last variable $`q^d` to zero changes only the coefficients of $`q^k` with $`k \ge d`. Their
+limit is the *stable principal specialization* $`ps_q(x) = x(1, q, q^2, \ldots)`, a formal power
+series in $`q`. It is an algebra homomorphism from the symmetric functions to $`R[[q]]`, over every
+commutative semiring $`R`.
 
 Over every commutative semiring, the values on the generators satisfy the recursions
 
-* `ps_q(h_(r+1)) = ps_q(h_r) + q^(r+1) ps_q(h_(r+1))`,
-* `ps_q(e_(r+1)) = q^(r+1) ps_q(e_(r+1)) + q^r ps_q(e_r)`,
-* `ps_q(p_r) = 1 + q^r ps_q(p_r)` for `r ≥ 1`.
+* $`ps_q(h_{r+1}) = ps_q(h_r) + q^{r+1} ps_q(h_{r+1})`,
+* $`ps_q(e_{r+1}) = q^{r+1} ps_q(e_{r+1}) + q^r ps_q(e_r)`,
+* $`ps_q(p_r) = 1 + q^r ps_q(p_r)` for $`r \ge 1`.
 
 Over a commutative ring, solving them gives the values
 
-* `ps_q(h_r) · ∏_(i=1)^r (1 - q^i) = 1`,
-* `ps_q(e_r) · ∏_(i=1)^r (1 - q^i) = q^(r(r-1)/2)`, where `r(r-1)/2` is written `r.choose 2`,
-* `ps_q(p_r) · (1 - q^r) = 1` for `r ≥ 1`,
-* `ps_q(s_λ) · ∏_(u ∈ λ) (1 - q^(h(u))) = q^(n(λ))` for every Young diagram `λ`, where `h(u)` is
-  the hook length of the cell `u` and `n(λ) = ∑_((i, j) ∈ λ) i`.
+* $`ps_q(h_r) \cdot \prod_{i=1}^r (1 - q^i) = 1`,
+* $`ps_q(e_r) \cdot \prod_{i=1}^r (1 - q^i) = q^{r(r-1)/2}`, where $`r(r-1)/2` is written
+  {forward_lean (ns := TauCeti.SymmetricFunction)}`(r : ℕ).choose 2`,
+* $`ps_q(p_r) \cdot (1 - q^r) = 1` for $`r \ge 1`,
+* $`ps_q(s_\lambda) \cdot \prod_{u \in \lambda} (1 - q^{h(u)}) = q^{n(\lambda)}` for every Young
+  diagram $`\lambda`, where $`h(u)` is the hook length of the cell $`u` and
+  $`n(\lambda) = \sum_{(i, j) \in \lambda} i`.
 
 The last is the limit of the hook-content formula
-`TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength` in `d` variables: once the
-`q`-integers are multiplied out, its right side differs from `q^(n(λ))` by factors
-`1 - q^(d + j - i)`, which change no coefficient of `q^k` with `k + ℓ(λ) ≤ d`, where `ℓ(λ)` is the
-number of rows of `λ`.
+{name}`TauCeti.aeval_pow_diagramSchurPoly_mul_prod_qInteger_hookLength` in $`d` variables: once the
+$`q`-integers are multiplied out, its right side differs from $`q^{n(\lambda)}` by factors
+$`1 - q^{d + j - i}`, which change no coefficient of $`q^k` with $`k + \ell(\lambda) \le d`, where
+$`\ell(\lambda)` is the number of rows of $`\lambda`.
 
-The first of these characterizes `ps_q`: it is the only algebra homomorphism from the symmetric
-functions to `R⟦q⟧` with these values on the `h_r`, since the `h_r` generate.
+The first of these characterizes $`ps_q`: it is the only algebra homomorphism from the symmetric
+functions to $`R[[q]]` with these values on the $`h_r`, since the $`h_r` generate.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.stablePrincipalSpecialization R`: the algebra homomorphism `ps_q`
-  from the symmetric functions over `R` to `R⟦q⟧`.
+* {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization` $`R`: the algebra homomorphism
+  $`ps_q` from the symmetric functions over $`R` to $`R[[q]]`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.coeff_stablePrincipalSpecialization`: for `k < d`, the coefficient of
-  `q^k` in `ps_q(x)` is the coefficient of `q^k` in `x(1, q, …, q^(d-1))`.
-* `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableHsymm_succ`,
-  `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableEsymm_succ`,
-  `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stablePsum_eq`: the recursions for
-  the values on `h_r`, `e_r` and `p_r`, over any commutative semiring.
-* `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableHsymm_mul_prod`,
-  `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableEsymm_mul_prod`,
-  `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stablePsum_mul`: the values on
-  `h_r`, `e_r` and `p_r`, over a commutative ring.
-* `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableSchur_mul_prod`: the value on
-  the Schur function `s_λ`, `ps_q(s_λ) · ∏_(u ∈ λ) (1 - q^(h(u))) = q^(n(λ))`, over a commutative
+* {forward}`TauCeti.SymmetricFunction.coeff_stablePrincipalSpecialization`: for $`k < d`, the
+  coefficient of $`q^k` in $`ps_q(x)` is the coefficient of $`q^k` in $`x(1, q, \ldots, q^{d-1})`.
+* {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableHsymm_succ`,
+  {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableEsymm_succ`,
+  {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stablePsum_eq`: the
+  recursions for the values on $`h_r`, $`e_r` and $`p_r`, over any commutative semiring.
+* {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableHsymm_mul_prod`,
+  {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableEsymm_mul_prod`,
+  {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stablePsum_mul`: the values
+  on $`h_r`, $`e_r` and $`p_r`, over a commutative ring.
+* {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableSchur_mul_prod`: the
+  value on the Schur function $`s_\lambda`,
+  $`ps_q(s_\lambda) \cdot \prod_{u \in \lambda} (1 - q^{h(u)}) = q^{n(\lambda)}`, over a commutative
   ring.
-* `TauCeti.SymmetricFunction.eq_stablePrincipalSpecialization_iff`: `ps_q` is the unique algebra
-  homomorphism with `φ(h_r) · ∏_(i=1)^r (1 - q^i) = 1` for every `r`.
+* {forward}`TauCeti.SymmetricFunction.eq_stablePrincipalSpecialization_iff`: $`ps_q` is the unique
+  algebra homomorphism with $`\varphi(h_r) \cdot \prod_{i=1}^r (1 - q^i) = 1` for every $`r`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Sections 2 and 3, Examples: the specialization `x_i = q^(i-1)`.
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.8, Proposition 7.8.3: the principal
-  specializations of `e_r`, `h_r` and `p_r`, and §7.21 for the value on `s_λ`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Sections 2 and 3, Examples: the specialization $`x_i = q^{i-1}`.
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.8, Proposition 7.8.3: the principal
+  specializations of $`e_r`, $`h_r` and $`p_r`, and §7.21 for the value on $`s_\lambda`.
 -/
 
 public section
@@ -93,7 +99,7 @@ section CommSemiring
 
 variable {R : Type*} [CommSemiring R]
 
-/-- The principal specialization in `d` variables, `x ↦ x(1, q, …, q^(d-1))`. -/
+/-- The principal specialization in {lean}`d` variables, $`x \mapsto x(1, q, \ldots, q^{d-1})`. -/
 private noncomputable def finPrincipal (d : ℕ) : SymmetricFunction R →ₐ[R] Polynomial R :=
   (aeval fun i : Fin d => (Polynomial.X : Polynomial R) ^ (i : ℕ)).comp (specialization R d)
 
@@ -103,16 +109,17 @@ private theorem finPrincipal_apply (d : ℕ) (x : SymmetricFunction R) :
   (rfl)
 
 variable (R) in
-/-- **The stable principal specialization** `ps_q(x) = x(1, q, q², …)`: the coefficient of `q^k`
-is the coefficient of `q^k` in `x(1, q, …, q^(d-1))` for any `d > k`
-(`TauCeti.SymmetricFunction.coeff_stablePrincipalSpecialization`). It is the limit
-`TauCeti.limitPrincipalSpecialization` of the principal specializations in the alphabets `Fin d`. -/
+/-- *The stable principal specialization* $`ps_q(x) = x(1, q, q^2, \ldots)`: the coefficient of
+$`q^k` is the coefficient of $`q^k` in $`x(1, q, \ldots, q^{d-1})` for any $`d > k`
+({forward}`TauCeti.SymmetricFunction.coeff_stablePrincipalSpecialization`). It is the limit
+{name}`TauCeti.limitPrincipalSpecialization` of the principal specializations in the alphabets
+{forward_lean}`Fin d`. -/
 noncomputable def stablePrincipalSpecialization : SymmetricFunction R →ₐ[R] PowerSeries R :=
   limitPrincipalSpecialization (specialization R) aeval_snoc_zero_specialization
 
-/-- **The stable principal specialization is the limit of the principal specializations**: for
-`k < d`, the coefficient of `q^k` in `ps_q(x)` is the coefficient of `q^k` in the value
-`x(1, q, …, q^(d-1))` of the specialization of `x` to `d` variables. -/
+/-- *The stable principal specialization is the limit of the principal specializations*: for
+$`k < d`, the coefficient of $`q^k` in $`ps_q(x)` is the coefficient of $`q^k` in the value
+$`x(1, q, \ldots, q^{d-1})` of the specialization of {lean}`x` to {lean}`d` variables. -/
 theorem coeff_stablePrincipalSpecialization (x : SymmetricFunction R) {k d : ℕ} (hk : k < d) :
     PowerSeries.coeff k (stablePrincipalSpecialization R x) =
       (aeval (fun i : Fin d => (Polynomial.X : Polynomial R) ^ (i : ℕ))
@@ -125,8 +132,8 @@ private theorem coeff_stablePrincipalSpecialization_eq_finPrincipal (x : Symmetr
   rw [finPrincipal_apply]
   exact coeff_stablePrincipalSpecialization x hk
 
-/-- A linear relation `x(1, q, …, q^d) = ∑ⱼ cⱼ · yⱼ(1, q, …, q^(d-1))` with polynomial
-coefficients, holding for every `d`, passes to the limit. -/
+/-- A linear relation $`x(1, q, \ldots, q^d) = \sum_j c_j \cdot y_j(1, q, \ldots, q^{d-1})` with
+polynomial coefficients, holding for every $`d`, passes to the limit. -/
 private theorem stablePrincipalSpecialization_eq_sum {ι : Type*} (s : Finset ι)
     (c : ι → Polynomial R) (y : ι → SymmetricFunction R) (x : SymmetricFunction R)
     (h : ∀ d, finPrincipal (d + 1) x = ∑ j ∈ s, c j * finPrincipal d (y j)) :
@@ -142,8 +149,8 @@ private theorem stablePrincipalSpecialization_eq_sum {ι : Type*} (s : Finset ι
   rw [Polynomial.coeff_coe, coeff_stablePrincipalSpecialization_eq_finPrincipal _
     (by omega : uv.2 < k + 1)]
 
-/-- The values at `q, q², …, q^d` of a symmetric function of degree `n` are `q^n` times its values
-at `1, q, …, q^(d-1)`. -/
+/-- The values at $`q, q^2, \ldots, q^d` of a symmetric function of degree {lean}`n` are $`q^n`
+times its values at $`1, q, \ldots, q^{d-1}`. -/
 private theorem aeval_succ_specialization_of {n : ℕ} (d : ℕ) (f : stableSymmetricSubmodule R n) :
     aeval (fun i : Fin d => (Polynomial.X : Polynomial R) ^ ((i.succ : Fin (d + 1)) : ℕ))
         (specialization R d (DirectSum.of _ n f)) =
@@ -154,8 +161,8 @@ private theorem aeval_succ_specialization_of {n : ℕ} (d : ℕ) (f : stableSymm
   have hf := (mem_symmetricHomogeneousSubmodule.mp (stableSymmetricProj R n d f).property).2
   rw [hshift, finPrincipal_apply, specialization_of, hf.aeval_smul_of_algebra, smul_eq_mul]
 
-/-- Splitting off the first of `d + 1` variables: `h_r(1, q, …, q^d) = ∑_(j ≤ r) q^j h_j(1, q, …,
-q^(d-1))`. -/
+/-- Splitting off the first of $`d + 1` variables:
+$`h_r(1, q, \ldots, q^d) = \sum_{j \le r} q^j h_j(1, q, \ldots, q^{d-1})`. -/
 private theorem finPrincipal_succ_hsymm (d r : ℕ) :
     finPrincipal (d + 1) (DirectSum.of _ r (stableHsymm R r)) =
       ∑ j ∈ Finset.range (r + 1),
@@ -174,8 +181,9 @@ private theorem finPrincipal_succ_hsymm (d r : ℕ) :
   rw [← coe_stableSymmetricProj_stableHsymm R j d, ← specialization_of,
     aeval_succ_specialization_of]
 
-/-- Splitting off the first of `d + 1` variables: `e_(r+1)(1, q, …, q^d) = q^(r+1) e_(r+1)(1, q,
-…, q^(d-1)) + q^r e_r(1, q, …, q^(d-1))`. -/
+/-- Splitting off the first of $`d + 1` variables:
+$`e_{r+1}(1, q, \ldots, q^d) = q^{r+1} e_{r+1}(1, q, \ldots, q^{d-1}) + q^r e_r(1, q, \ldots, q^{d-1})`.
+-/
 private theorem finPrincipal_succ_esymm (d r : ℕ) :
     finPrincipal (d + 1) (DirectSum.of _ (r + 1) (stableEsymm R (r + 1))) =
       ∑ j ∈ Finset.range 2,
@@ -190,8 +198,9 @@ private theorem finPrincipal_succ_esymm (d r : ℕ) :
     ← coe_stableSymmetricProj_stableEsymm R r d, ← specialization_of, ← specialization_of,
     aeval_succ_specialization_of, aeval_succ_specialization_of, add_comm]
 
-/-- Splitting off the first of `d + 1` variables: `p_r(1, q, …, q^d) = 1 + q^r p_r(1, q, …,
-q^(d-1))`, written as a sum over the powers `p_r^0` and `p_r^1`. -/
+/-- Splitting off the first of $`d + 1` variables:
+$`p_r(1, q, \ldots, q^d) = 1 + q^r p_r(1, q, \ldots, q^{d-1})`, written as a sum over the powers
+$`p_r^0` and $`p_r^1`. -/
 private theorem finPrincipal_succ_psum {r : ℕ} (hr : r ≠ 0) (d : ℕ) :
     finPrincipal (d + 1) (DirectSum.of _ r (stablePsum R hr)) =
       ∑ j ∈ Finset.range 2,
@@ -201,8 +210,8 @@ private theorem finPrincipal_succ_psum {r : ℕ} (hr : r ≠ 0) (d : ℕ) :
     one_pow, Finset.sum_range_succ, Finset.sum_range_zero, zero_add, mul_zero, mul_one,
     Finset.mul_sum, pow_succ', mul_pow]
 
-/-- **The recursion for `ps_q(h_r)`** over any commutative semiring:
-`ps_q(h_(r+1)) = ps_q(h_r) + q^(r+1) ps_q(h_(r+1))`. -/
+/-- *The recursion for $`ps_q(h_r)`* over any commutative semiring:
+$`ps_q(h_{r+1}) = ps_q(h_r) + q^{r+1} ps_q(h_{r+1})`. -/
 theorem stablePrincipalSpecialization_of_stableHsymm_succ (r : ℕ) :
     stablePrincipalSpecialization R (DirectSum.of _ (r + 1) (stableHsymm R (r + 1))) =
       stablePrincipalSpecialization R (DirectSum.of _ r (stableHsymm R r)) +
@@ -214,8 +223,8 @@ theorem stablePrincipalSpecialization_of_stableHsymm_succ (r : ℕ) :
   have h' := h (r + 1)
   rwa [Finset.sum_range_succ, ← h r] at h'
 
-/-- **The recursion for `ps_q(e_r)`** over any commutative semiring:
-`ps_q(e_(r+1)) = q^(r+1) ps_q(e_(r+1)) + q^r ps_q(e_r)`. -/
+/-- *The recursion for $`ps_q(e_r)`* over any commutative semiring:
+$`ps_q(e_{r+1}) = q^{r+1} ps_q(e_{r+1}) + q^r ps_q(e_r)`. -/
 theorem stablePrincipalSpecialization_of_stableEsymm_succ (r : ℕ) :
     stablePrincipalSpecialization R (DirectSum.of _ (r + 1) (stableEsymm R (r + 1))) =
       PowerSeries.X ^ (r + 1) *
@@ -228,8 +237,8 @@ theorem stablePrincipalSpecialization_of_stableEsymm_succ (r : ℕ) :
     Polynomial.coe_X] at h
   exact h.trans (add_comm _ _)
 
-/-- **The fixed-point equation for `ps_q(p_r)`** over any commutative semiring:
-`ps_q(p_r) = 1 + q^r ps_q(p_r)` for `r ≥ 1`. -/
+/-- *The fixed-point equation for $`ps_q(p_r)`* over any commutative semiring:
+$`ps_q(p_r) = 1 + q^r ps_q(p_r)` for $`r \ge 1`. -/
 theorem stablePrincipalSpecialization_of_stablePsum_eq {r : ℕ} (hr : r ≠ 0) :
     stablePrincipalSpecialization R (DirectSum.of _ r (stablePsum R hr)) =
       1 + PowerSeries.X ^ r *
@@ -246,7 +255,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **The stable principal specialization of `h_r`**: `ps_q(h_r) · ∏_(i=1)^r (1 - q^i) = 1`. -/
+/-- *The stable principal specialization of $`h_r`*: $`ps_q(h_r) \cdot \prod_{i=1}^r (1 - q^i) = 1`.
+-/
 theorem stablePrincipalSpecialization_of_stableHsymm_mul_prod (r : ℕ) :
     stablePrincipalSpecialization R (DirectSum.of _ r (stableHsymm R r)) *
       ∏ i ∈ Finset.range r, (1 - PowerSeries.X ^ (i + 1)) = 1 := by
@@ -257,8 +267,9 @@ theorem stablePrincipalSpecialization_of_stableHsymm_mul_prod (r : ℕ) :
     linear_combination (∏ i ∈ Finset.range r, (1 - PowerSeries.X ^ (i + 1) : PowerSeries R)) *
       stablePrincipalSpecialization_of_stableHsymm_succ (R := R) r + ih
 
-/-- **The stable principal specialization of `e_r`**:
-`ps_q(e_r) · ∏_(i=1)^r (1 - q^i) = q^(r(r-1)/2)`, with `r(r-1)/2 = r.choose 2`. -/
+/-- *The stable principal specialization of $`e_r`*:
+$`ps_q(e_r) \cdot \prod_{i=1}^r (1 - q^i) = q^{r(r-1)/2}`, with
+{lean}`r * (r - 1) / 2 = r.choose 2`. -/
 theorem stablePrincipalSpecialization_of_stableEsymm_mul_prod (r : ℕ) :
     stablePrincipalSpecialization R (DirectSum.of _ r (stableEsymm R r)) *
       ∏ i ∈ Finset.range r, (1 - PowerSeries.X ^ (i + 1)) = PowerSeries.X ^ r.choose 2 := by
@@ -269,15 +280,16 @@ theorem stablePrincipalSpecialization_of_stableEsymm_mul_prod (r : ℕ) :
     linear_combination (∏ i ∈ Finset.range r, (1 - PowerSeries.X ^ (i + 1) : PowerSeries R)) *
       stablePrincipalSpecialization_of_stableEsymm_succ (R := R) r + PowerSeries.X ^ r * ih
 
-/-- **The stable principal specialization of `p_r`**: `ps_q(p_r) · (1 - q^r) = 1` for `r ≥ 1`. -/
+/-- *The stable principal specialization of $`p_r`*: $`ps_q(p_r) \cdot (1 - q^r) = 1` for
+$`r \ge 1`. -/
 theorem stablePrincipalSpecialization_of_stablePsum_mul {r : ℕ} (hr : r ≠ 0) :
     stablePrincipalSpecialization R (DirectSum.of _ r (stablePsum R hr)) *
       (1 - PowerSeries.X ^ r) = 1 := by
   linear_combination stablePrincipalSpecialization_of_stablePsum_eq (R := R) hr
 
-/-- **`ps_q` is determined by its values on the `h_r`**: an algebra homomorphism `φ` from the
-symmetric functions to `R⟦q⟧` is the stable principal specialization exactly when
-`φ(h_r) · ∏_(i=1)^r (1 - q^i) = 1` for every `r`. -/
+/-- *$`ps_q` is determined by its values on the $`h_r`*: an algebra homomorphism {lean}`φ` from the
+symmetric functions to $`R[[q]]` is the stable principal specialization exactly when
+$`\varphi(h_r) \cdot \prod_{i=1}^r (1 - q^i) = 1` for every $`r`. -/
 theorem eq_stablePrincipalSpecialization_iff (φ : SymmetricFunction R →ₐ[R] PowerSeries R) :
     φ = stablePrincipalSpecialization R ↔ ∀ r, φ (DirectSum.of _ r (stableHsymm R r)) *
       ∏ i ∈ Finset.range r, (1 - PowerSeries.X ^ (i + 1)) = 1 := by
@@ -286,9 +298,9 @@ theorem eq_stablePrincipalSpecialization_iff (φ : SymmetricFunction R →ₐ[R]
   rw [mul_comm]
   exact stablePrincipalSpecialization_of_stableHsymm_mul_prod (r + 1)
 
-/-- **The stable principal specialization of `s_λ`**: for a Young diagram `λ`,
-`ps_q(s_λ) · ∏_(u ∈ λ) (1 - q^(h(u))) = q^(n(λ))`, where `h(u)` is the hook length of the cell `u`
-and `n(λ) = ∑_((i, j) ∈ λ) i`. -/
+/-- *The stable principal specialization of $`s_\lambda`*: for a Young diagram $`\lambda`,
+$`ps_q(s_\lambda) \cdot \prod_{u \in \lambda} (1 - q^{h(u)}) = q^{n(\lambda)}`, where $`h(u)` is the
+hook length of the cell $`u` and $`n(\lambda) = \sum_{(i, j) \in \lambda} i`. -/
 theorem stablePrincipalSpecialization_of_stableSchur_mul_prod (μ : YoungDiagram) :
     stablePrincipalSpecialization R (DirectSum.of _ μ.card (stableSchur R (shapePartition μ))) *
         ∏ c ∈ μ.cells, (1 - PowerSeries.X ^ μ.hookLength c) =

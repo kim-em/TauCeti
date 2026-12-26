@@ -10,16 +10,20 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 import TauCeti.RingTheory.MvPowerSeries.Order
 
+set_option doc.verso true
+
 /-!
 # Monomial selection in ultrametric power series
 
-A coefficient of `H(a) * F`, with `H` integral and the series `a i` of zero constant term,
-is no larger in norm than the same coefficient of `a^e * F` for some monomial of degree at
+A coefficient of $`H(a) \cdot F`, with $`H` integral and the series $`a(i)` of zero constant term,
+is no larger in norm than the same coefficient of $`a^e \cdot F` for some monomial of degree at
 most the coefficient index's total degree. This lets one replace integral multipliers in
 products of theta jets by monomials without increasing the valuation.
 
-The selection is used in `New.CMLattice.LeastValLE.exists_monomial` in
-`grh/src/New/Derivatives/Sharpness/LeastValuation.lean` of lsernau/grh-lean (rev. `72fead1`).
+The selection is used in the source's monomial-selection lemma for least valuations on CM lattices
+in
+[grh/src/New/Derivatives/Sharpness/LeastValuation.lean](https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/LeastValuation.lean)
+of lsernau/grh-lean (rev. [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1)).
 -/
 
 public section
@@ -28,10 +32,10 @@ open Finset
 
 namespace MvPowerSeries
 
-/-- For series `a i` of zero constant coefficient, one monomial in the `a i` attains at least the
-norm of the `d`-th coefficient of `H(a) * F`. The chosen monomial has degree at most `d.degree`,
-and only the coefficients of `H` through that degree are required to have norm at most one.
-No norm bound on `F` or on the substituted series `a i` is required. -/
+/-- For series $`a(i)` of zero constant coefficient, one monomial in the $`a(i)` attains at least
+the norm of the {lean}`d`-th coefficient of $`H(a) \cdot F`. The chosen monomial has degree at most
+{lean}`d.degree`, and only the coefficients of {lean}`H` through that degree are required to have
+norm at most one. No norm bound on {lean}`F` or on the substituted series $`a(i)` is required. -/
 theorem exists_monomial_norm_coeff_subst_mul_le {σ τ R : Type*}
     [SeminormedCommRing R] [IsUltrametricDist R] {a : σ → MvPowerSeries τ R}
     (hsub : HasSubst a) (ha : ∀ i, constantCoeff (a i) = 0) (H : MvPowerSeries σ R)

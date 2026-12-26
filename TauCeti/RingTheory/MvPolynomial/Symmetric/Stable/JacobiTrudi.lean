@@ -15,7 +15,7 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# The Jacobi--Trudi identities in the symmetric functions and `ω(s_λ) = s_(λᵗ)`
+# The Jacobi--Trudi identities in the symmetric functions and $`\omega(s_{\lambda}) = s_{\lambda^t}`
 
 Over a commutative ring $`R`, the Schur function of a partition $`\mu` in the ring $`\Lambda_R` of
 symmetric functions is given by the two Jacobi--Trudi determinants
@@ -30,8 +30,8 @@ and {forward}`TauCeti.SymmetricFunction.esymmInt`. Both identities follow from t
 finitely many variables ({name}`TauCeti.schurPoly_eq_det_hsymmInt` and
 {name}`Nat.Partition.schurPoly_eq_det_esymmInt`), since a symmetric function is determined by its
 specializations to the alphabets {forward_lean}`Fin d`. In the same way, for a pair of diagrams
-`μ ≤ λ` the determinant `det (h_(λᵢ - μⱼ - i + j))` of the skew Jacobi--Trudi identity equals the
-determinant `det (e_(λᵗᵢ - μᵗⱼ - i + j))` of its dual form
+$`\mu \le \lambda` the determinant $`\det(h_{\lambda_i - \mu_j - i + j})` of the skew Jacobi--Trudi
+identity equals the determinant $`\det(e_{\lambda^t_i - \mu^t_j - i + j})` of its dual form
 ({forward}`TauCeti.SymmetricFunction.det_skew_hsymmInt_eq_det_skew_esymmInt`).
 
 The algebra involution $`\omega` ({name}`TauCeti.SymmetricFunction.omega`) exchanges $`h_m` and
@@ -40,20 +40,21 @@ Jacobi--Trudi determinant of $`\mu^t`, giving $`\omega(s_{\mu}) = s_{\mu^t}`
 ({forward}`TauCeti.SymmetricFunction.omega_of_stableSchur`). Because the Schur functions of degree
 $`n` form an $`R`-basis of the degree-$`n` symmetric functions ({name}`TauCeti.stableSchurBasis`),
 $`\omega` preserves the grading: its restriction to degree $`n` is the linear involution
-`TauCeti.stableOmega R n` permuting the Schur basis by partition conjugation.
+{forward}`TauCeti.stableOmega` applied to $`R` and $`n` permuting the Schur basis by partition
+conjugation.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.hsymmInt R m`: the complete homogeneous symmetric function $`h_m` for
-  $`m \ge 0`, and $`0` for $`m < 0`.
-* `TauCeti.SymmetricFunction.esymmInt R m`: the elementary symmetric function $`e_m` for $`m \ge 0`,
-  and $`0` for $`m < 0`.
-* `TauCeti.SymmetricFunction.hsymmToeplitz R n`: the Toeplitz matrix
+* {forward}`TauCeti.SymmetricFunction.hsymmInt` applied to $`R` and $`m`: the complete homogeneous
+  symmetric function $`h_m` for $`m \ge 0`, and $`0` for $`m < 0`.
+* {forward}`TauCeti.SymmetricFunction.esymmInt` applied to $`R` and $`m`: the elementary symmetric
+  function $`e_m` for $`m \ge 0`, and $`0` for $`m < 0`.
+* {forward}`TauCeti.SymmetricFunction.hsymmToeplitz` applied to $`R` and $`n`: the Toeplitz matrix
   $`(h_{j - i})_{0 \le i, j < n}`.
-* `TauCeti.SymmetricFunction.esymmToeplitz R n`: the signed Toeplitz matrix
-  $`((-1)^{j - i} e_{j - i})_{0 \le i, j < n}`.
-* `TauCeti.stableOmega R n`: the degree-$`n` linear involution induced by $`\omega`, sending
-  $`s_{\mu}` to $`s_{\mu^t}`.
+* {forward}`TauCeti.SymmetricFunction.esymmToeplitz` applied to $`R` and $`n`: the signed Toeplitz
+  matrix $`((-1)^{j - i} e_{j - i})_{0 \le i, j < n}`.
+* {forward}`TauCeti.stableOmega` applied to $`R` and $`n`: the degree-$`n` linear involution induced
+  by $`\omega`, sending $`s_{\mu}` to $`s_{\mu^t}`.
 
 ## Main results
 
@@ -72,8 +73,8 @@ $`\omega` preserves the grading: its restriction to degree $`n` is the linear in
   {forward}`TauCeti.SymmetricFunction.of_stableSchur_shapePartition_eq_det_esymmInt`: *the dual
   Jacobi--Trudi identity* $`s_{\mu} = \det (e_{\mu^t_i - i + j})` in $`\Lambda_R`.
 * {forward}`TauCeti.SymmetricFunction.det_skew_hsymmInt_eq_det_skew_esymmInt`: for diagrams $`\mu`
-  and `λ`, `det (h_(λᵢ - μⱼ - i + j)) = det (e_(λᵗᵢ - μᵗⱼ - i + j))` in $`\Lambda_R`, the
-  determinants of the skew Jacobi--Trudi identity and of its dual.
+  and $`\lambda`, $`\det(h_{\lambda_i - \mu_j - i + j}) = \det(e_{\lambda^t_i - \mu^t_j - i + j})`
+  in $`\Lambda_R`, the determinants of the skew Jacobi--Trudi identity and of its dual.
 * {forward}`TauCeti.SymmetricFunction.omega_hsymmInt`,
   {forward}`TauCeti.SymmetricFunction.omega_esymmInt`: $`\omega(h_m) = e_m` and $`\omega(e_m) = h_m`
   in every integer degree.
@@ -394,11 +395,12 @@ theorem of_stableSchur_eq_det_esymmInt_conjugate (μ : n.Partition) {r : ℕ}
 $`\Lambda_R`: for Young diagrams
 {name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner` and {lean}`outer` with at
 most {lean}`m` rows and at most {lean}`n` columns,
-`det (h_(λᵢ - μⱼ - i + j))_(i, j < m) = det (e_(λᵗᵢ - μᵗⱼ - i + j))_(i, j < n)`, where `λ` is
-{lean}`outer`, $`\mu` is {name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner`,
-`λᵢ`, $`\mu_j` are the row lengths and `λᵗᵢ`, $`\mu^t_j` the column lengths. No containment
+$`\det(h_{\lambda_i - \mu_j - i + j})_{i, j < m} = \det(e_{\lambda^t_i - \mu^t_j - i + j})_{i, j < n}`,
+where $`\lambda` is {lean}`outer`, $`\mu` is
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Defs")}`Inner.inner`, $`\lambda_i`, $`\mu_j` are
+the row lengths and $`\lambda^t_i`, $`\mu^t_j` the column lengths. No containment
 {lean}`inner ≤ outer` is assumed. For {lean}`inner ≤ outer` the left side is the skew Jacobi--Trudi
-determinant of the skew shape `outer / inner`. -/
+determinant of the skew shape $`\operatorname{outer} / \operatorname{inner}`. -/
 theorem det_skew_hsymmInt_eq_det_skew_esymmInt (inner outer : YoungDiagram) {m n : ℕ}
     (him : inner.colLen 0 ≤ m) (hin : inner.rowLen 0 ≤ n) (hom : outer.colLen 0 ≤ m)
     (hon : outer.rowLen 0 ≤ n) :
@@ -427,8 +429,9 @@ theorem omega_of_stableSchur (μ : n.Partition) :
   ext i j : 1
   simp
 
-/-- *`ω(s_λ) = s_(λᵗ)` for a Young diagram*: the involution $`\omega` sends the Schur function of a
-diagram `λ`, in degree `|λ|`, to the Schur function of the transposed diagram. -/
+/-- *$`\omega(s_{\lambda}) = s_{\lambda^t}` for a Young diagram*: the involution $`\omega` sends the
+Schur function of a diagram $`\lambda`, in degree $`|\lambda|`, to the Schur function of the
+transposed diagram. -/
 theorem omega_of_stableSchur_shapePartition (μ : YoungDiagram) :
     omega R (DirectSum.of _ μ.card (stableSchur R (shapePartition μ))) =
       DirectSum.of _ μ.transpose.card (stableSchur R (shapePartition μ.transpose)) := by
@@ -494,7 +497,8 @@ theorem stableOmega_stableSchur {n : ℕ} (μ : n.Partition) :
   rw [← stableSchurBasis_apply, stableOmega, Module.Basis.equiv_apply, stableSchurBasis_apply]
   rfl
 
-/-- `stableOmega ∘ stableOmega = id`, as linear equivalences. -/
+/-- $`\operatorname{stableOmega} \circ \operatorname{stableOmega} = \operatorname{id}`, as linear
+equivalences. -/
 @[simp]
 theorem stableOmega_trans_stableOmega (n : ℕ) :
     (stableOmega R n).trans (stableOmega R n) = LinearEquiv.refl R (stableSymmetricSubmodule R n) :=
@@ -550,7 +554,7 @@ theorem omega_of {n : ℕ} (f : stableSymmetricSubmodule R n) :
   DFunLike.congr_fun (omega_comp_lof R n) f
 
 /-- *As a linear map on $`\Lambda_R`, $`\omega` is the direct sum of the degreewise maps
-`TauCeti.stableOmega R n`.* -/
+{forward}`TauCeti.stableOmega` applied to $`R` and $`n`.* -/
 theorem lmap_stableOmega :
     DirectSum.lmap (fun n => (stableOmega R n).toLinearMap) = (omega R).toLinearMap :=
   DirectSum.linearMap_ext R fun _ => LinearMap.ext fun f => by

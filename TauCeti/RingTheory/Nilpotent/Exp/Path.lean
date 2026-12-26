@@ -9,14 +9,16 @@ public import TauCeti.RingTheory.Nilpotent.Exp.Basic
 public import TauCeti.Algebra.Polynomial.Eval.AlgebraMap
 public import TauCeti.RingTheory.Polynomial.Nilpotent
 
+set_option doc.verso true
+
 /-!
 # Polynomial exponential paths of nilpotent elements
 
-Let `x` be a nilpotent element of a ring with a rational module structure.
+Let $`x` be a nilpotent element of a ring with a rational module structure.
 The ring may be noncommutative. The indeterminate commutes with the coefficients,
-so `C x * X` is nilpotent. Its exponential is a finite sum with coefficients
-`x ^ i / i!`. Rescaling the parameter thus gives a polynomial identity, and
-evaluation at a central scalar `t` recovers the exponential of `t • x`.
+so $`C(x) \cdot X` is nilpotent. Its exponential is a finite sum with coefficients
+$`x^i / i!`. Rescaling the parameter thus gives a polynomial identity, and
+evaluation at a central scalar $`t` recovers the exponential of $`t \cdot x`.
 
 Nilpotence matters even for evaluation at zero. For the unit element of the
 rationals the polynomial exponential is zero, whereas the exponential of the
@@ -53,8 +55,8 @@ theorem expPath_mul_expPath_neg_self (hx : IsNilpotent x) : expPath x * expPath 
 theorem expPath_neg_mul_expPath_self (hx : IsNilpotent x) : expPath (-x) * expPath x = 1 := by
   simpa only [expPath_def, map_neg, neg_mul] using hx.C_mul_X.exp_neg_mul_exp_self
 
-/-- The coefficient of order `i` is the divided power in the rational algebra.
-The algebra structure supplies the scalar map in `Associative.dividedPower`. -/
+/-- The coefficient of order {lean}`i` is the divided power in the rational algebra.
+The algebra structure supplies the scalar map in {name}`Associative.dividedPower`. -/
 @[simp] theorem coeff_expPath {S : Type*} [Ring S] [Algebra ℚ S] {y : S}
     (hy : IsNilpotent y) (i : ℕ) :
     (expPath y).coeff i = Associative.dividedPower i y := by
@@ -79,7 +81,8 @@ variable {𝕜 : Type*} [CommSemiring 𝕜] [Algebra 𝕜 R]
   rw [← hφ, expPath_def, expPath_def, hx.C_mul_X.map_exp, map_mul]
   simp only [hφ, C_comp, X_comp, mul_smul_comm, ← smul_mul_assoc, smul_C]
 
-/-- At a central scalar `s`, the path of a nilpotent generator `x` evaluates to `exp (s • x)`. -/
+/-- At a central scalar {lean}`s`, the path of a nilpotent generator {lean}`x` evaluates to
+{lean}`exp (s • x)`. -/
 @[simp] theorem eval_expPath_algebraMap (hx : IsNilpotent x) (s : 𝕜) :
     (expPath x).eval (algebraMap 𝕜 R s) = exp (s • x) := by
   rw [← evalAlgebraMapRingHom_apply, expPath_def, hx.C_mul_X.map_exp]

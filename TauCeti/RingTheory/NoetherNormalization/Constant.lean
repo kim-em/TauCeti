@@ -9,34 +9,44 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.RingTheory.NoetherNormalization.AffineChart
 import TauCeti.RingTheory.Valuation.FinsetDvd
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps to the affine line are constant on the cone of a field-valued tuple
 
-Let `k` be an algebraically closed field, `F ⊇ k` a field and `g : ι → F` a tuple with finitely
-many entries. Consider a family of maps `f_C : (ι → C) → C`, one for each `k`-algebra `C`,
-defined on the tuples on the homogeneous cone of `g` (`TauCeti.LiesOnCone`) with a unit entry,
-that is natural along `k`-algebra maps and invariant under scaling by units: algebraically, a map
-from the points with a unit coordinate of the projective variety cut out by the homogeneous
-relations of `g` to the affine line. Then `f` is constant: there is `c ∈ k` with `f_C w = c` for
-every such `w` (`TauCeti.exists_eq_algebraMap_of_liesOnCone`).
+Let $`k` be an algebraically closed field, $`F \supseteq k` a field and $`g : \iota \to F` a tuple
+with finitely many entries. Consider a family of maps $`f_C : (\iota \to C) \to C`, one for each
+$`k`-algebra $`C`, defined on the tuples on the homogeneous cone of $`g`
+({name}`TauCeti.LiesOnCone`) with a unit entry, that is natural along $`k`-algebra maps and
+invariant under scaling by units: algebraically, a map from the points with a unit coordinate of the
+projective variety cut out by the homogeneous relations of $`g` to the affine line. Then $`f` is
+constant: there is $`c \in k` with $`f_C w = c` for every such $`w`
+({forward}`TauCeti.exists_eq_algebraMap_of_liesOnCone`).
 
-The value `f_F g` lies in every valuation subring `V ⊇ k` of `F`: dividing `g` by its entry of
-largest valuation gives a tuple over `V` on the cone of `g`. So `f_F g` is integral over `k`
-(`TauCeti.isIntegral_of_liesOnCone`, via `ValuationSubring.isIntegral_iff_forall_algebraMap_mem`),
-hence equal to some `c ∈ k`. Every `w` is a unit multiple of a specialization of the universal
-coordinates of the affine chart `TauCeti.ConeAffineChart`, which embeds into `F` by
-specialization to `g`; so `f_C w = c`.
+The value $`f_F g` lies in every valuation subring $`V \supseteq k` of $`F`: dividing $`g` by its
+entry of largest valuation gives a tuple over $`V` on the cone of $`g`. So $`f_F g` is integral over
+$`k` ({forward}`TauCeti.isIntegral_of_liesOnCone`, via
+{name}`ValuationSubring.isIntegral_iff_forall_algebraMap_mem`), hence equal to some $`c \in k`.
+Every $`w` is a unit multiple of a specialization of the universal coordinates of the affine chart
+{name}`TauCeti.ConeAffineChart`, which embeds into $`F` by specialization to $`g`; so $`f_C w = c`.
 
 ## Provenance
 
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `grh/src/Lib/Cohomology/PointClass/NoetherNormalization.lean` (declarations
-  `New.Variety.IsCoordsWithUnit.exists_app_eq_algebraMap_of_isHomogeneousSolution` and
-  `New.Variety.isIntegralElem_of_valuationSubring`, the latter as
-  `ValuationSubring.isIntegral_iff_forall_algebraMap_mem`), restated for tuples on a cone in place
-  of points of a scheme with coordinates in a line bundle.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [grh/src/Lib/Cohomology/PointClass/NoetherNormalization.lean][NoetherNormalization]
+  (declarations the source's lemma
+  [New.Variety.IsCoordsWithUnit.exists\_app\_eq\_algebraMap\_of\_isHomogeneousSolution][grh-exists]
+  and [New.Variety.isIntegralElem\_of\_valuationSubring][grh-isIntegral], the latter as
+  {name}`ValuationSubring.isIntegral_iff_forall_algebraMap_mem`), restated for tuples on a cone in
+  place of points of a scheme with coordinates in a line bundle.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[NoetherNormalization]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/PointClass/NoetherNormalization.lean
+[grh-exists]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/PointClass/NoetherNormalization.lean#L750
+[grh-isIntegral]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/PointClass/NoetherNormalization.lean#L133
 -/
 
 public section
@@ -49,9 +59,10 @@ universe u
 
 variable {k ι F : Type u} [Finite ι] [Field F]
 
-/-- For a family `f` as in `TauCeti.exists_eq_algebraMap_of_liesOnCone` and a tuple `g` with a
-nonzero entry, `f_F g` is integral over `k`: it lies in every valuation subring `V ⊇ k`, since
-dividing `g` by its entry of largest valuation gives a tuple over `V` on the cone of `g`. -/
+/-- For a family {lean}`f` as in {forward}`TauCeti.exists_eq_algebraMap_of_liesOnCone` and a tuple
+{lean}`g` with a nonzero entry, $`f_F g` is integral over {lean}`k`: it lies in every valuation
+subring $`V \supseteq k`, since dividing {lean}`g` by its entry of largest valuation gives a tuple
+over $`V` on the cone of {lean}`g`. -/
 theorem isIntegral_of_liesOnCone [CommRing k] [Algebra k F] {g : ι → F} {i₀ : ι} (hi₀ : g i₀ ≠ 0)
     (f : ∀ (C : Type u) [CommRing C] [Algebra k C], (ι → C) → C)
     (hf : ∀ {C D : Type u} [CommRing C] [Algebra k C] [CommRing D] [Algebra k D]
@@ -81,11 +92,11 @@ theorem isIntegral_of_liesOnCone [CommRing k] [Algebra k F] {g : ι → F} {i₀
     hf S.val w hwc ⟨i, hwi⟩]
   exact (f S w).prop
 
-/-- **Maps to the affine line are constant on a cone.** Let `g : ι → F` be a tuple over a field
-`F ⊇ k`, with `k` algebraically closed, and let `f_C : (ι → C) → C` be maps for the
-`k`-algebras `C` that are natural along `k`-algebra maps and invariant under scaling by units on
-the tuples on the cone of `g` with a unit entry. Then `f_C w = c` for one `c ∈ k` and every such
-tuple `w`. -/
+/-- *Maps to the affine line are constant on a cone.* Let $`g : \iota \to F` be a tuple over a field
+$`F \supseteq k`, with {lean}`k` algebraically closed, and let $`f_C : (\iota \to C) \to C` be maps
+for the {lean}`k`-algebras {name}`C` that are natural along {lean}`k`-algebra maps and invariant
+under scaling by units on the tuples on the cone of {lean}`g` with a unit entry. Then $`f_C w = c`
+for one $`c \in k` and every such tuple $`w`. -/
 theorem exists_eq_algebraMap_of_liesOnCone [Field k] [IsAlgClosed k] [Algebra k F] {g : ι → F}
     (f : ∀ (C : Type u) [CommRing C] [Algebra k C], (ι → C) → C)
     (hf : ∀ {C D : Type u} [CommRing C] [Algebra k C] [CommRing D] [Algebra k D]

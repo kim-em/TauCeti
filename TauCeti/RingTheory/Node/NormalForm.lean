@@ -10,24 +10,35 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.RingTheory.Node.Basic
 import TauCeti.Algebra.DirectSum.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal-form basis and grading for nodal algebras
 
-For a commutative ring `B` and `q ∈ B`, indexing pure powers of the generators of
-`NodeAlgebra B q = B[x, y] / (x y - q)` by `n ∈ ℤ` (`Z q n = (coord q 0)^{-n}` for `n < 0`,
-`Z q 0 = 1`, `Z q n = (coord q 1)^n` for `n > 0`) yields:
-* the free `B`-basis `NodeAlgebra.slabBasis q : Module.Basis ℤ B (NodeAlgebra B q)` (hence
-  injectivity of `algebraMap B (NodeAlgebra B q)`);
-* the product law `Z q n * Z q m = algebraMap B _ (q ^ r) * Z q (n + m)` for
-  `r = (|n| + |m| - |n + m|) / 2` (`NodeAlgebra.Z_mul`);
-* the normal-weight `ℤ`-grading `NodeAlgebra.weightSubmodule q` with `n`-th piece `B ∙ Z q n`;
-* normal-form compatibility with coefficient maps (`NodeAlgebra.mapRingHom_Z`,
-  `NodeAlgebra.slabBasis_repr_mapRingHom`, `NodeAlgebra.mapAlgHom_Z`).
+For a commutative ring $`B` and $`q \in B`, indexing pure powers of the generators of
+$`\operatorname{NodeAlgebra}(B, q) = B[x, y] / (x y - q)` by $`n \in \mathbb{Z}`
+($`Z(q, n) = \operatorname{coord}(q, 0)^{-n}` for $`n < 0`, $`Z(q, 0) = 1`,
+$`Z(q, n) = \operatorname{coord}(q, 1)^n` for $`n > 0`) yields:
+* the free $`B`-basis
+  {forward (full := TauCeti.NodeAlgebra.slabBasis)}`NodeAlgebra.slabBasis` of $`q`, indexed by
+  $`\mathbb{Z}`, of $`\operatorname{NodeAlgebra}(B, q)` (hence injectivity of
+  $`\operatorname{algebraMap}(B, \operatorname{NodeAlgebra}(B, q))`);
+* the product law $`Z(q, n) \cdot Z(q, m) = \operatorname{algebraMap}(q^r) \cdot Z(q, n + m)` for
+  $`r = (|n| + |m| - |n + m|) / 2`
+  ({forward (full := TauCeti.NodeAlgebra.Z_mul)}`NodeAlgebra.Z_mul`);
+* the normal-weight $`\mathbb{Z}`-grading
+  {forward (full := TauCeti.NodeAlgebra.weightSubmodule)}`NodeAlgebra.weightSubmodule` of $`q` with
+  $`n`-th piece $`B \cdot Z q n`;
+* normal-form compatibility with coefficient maps
+  ({forward (full := TauCeti.NodeAlgebra.mapRingHom_Z)}`NodeAlgebra.mapRingHom_Z`,
+  {forward (full := TauCeti.NodeAlgebra.slabBasis_repr_mapRingHom)}`NodeAlgebra.slabBasis_repr_mapRingHom`,
+  {forward (full := TauCeti.NodeAlgebra.mapAlgHom_Z)}`NodeAlgebra.mapAlgHom_Z`).
 
 ## References
 
-* M. Gross and B. Siebert, *An Invitation to Toric Degenerations*, §2.3, arXiv:0808.2749v2.
+* M. Gross and B. Siebert, _An Invitation to Toric Degenerations_, §2.3, arXiv:0808.2749v2.
 * M. Gross, P. Hacking, and B. Siebert, *Theta functions on varieties with effective
   anti-canonical class*, §3.1, arXiv:1601.07081v4.
 -/
@@ -42,10 +53,11 @@ namespace NodeAlgebra
 
 variable {B B' C R : Type*} [CommRing B] [CommRing B']
 
-/-! ### Normal-form elements `Z_n` and multiplication -/
+/-! ### Normal-form elements $`Z_n` and multiplication -/
 
-/-- The integer-indexed normal-form elements of `NodeAlgebra B q`: `Z q n = (coord q 0)^{-n}` for
-`n < 0`, `Z q 0 = 1`, and `Z q n = (coord q 1)^n` for `n > 0`. -/
+/-- The integer-indexed normal-form elements of {lean}`NodeAlgebra B q`:
+$`Z(q, n) = \operatorname{coord}(q, 0)^{-n}` for $`n < 0`, {lean}`Z q 0 = 1`, and
+$`Z(q, n) = \operatorname{coord}(q, 1)^n` for $`n > 0`. -/
 def Z (q : B) (n : ℤ) : NodeAlgebra B q :=
   if n < 0 then coord q 0 ^ n.natAbs else coord q 1 ^ n.natAbs
 
@@ -78,8 +90,8 @@ theorem Z_of_nonneg (q : B) {n : ℤ} (hn : 0 ≤ n) : Z q n = coord q 1 ^ n.nat
     lift q x y hxy (Z q n) = if n < 0 then x ^ n.natAbs else y ^ n.natAbs := by
   rw [Z_def]; split_ifs <;> simp
 
-/-- A mixed monomial `(coord q 0)^a (coord q 1)^b` reduces in `NodeAlgebra B q` to
-`q^{\min(a, b)} Z_{b - a}`. -/
+/-- A mixed monomial {lean}`coord q 0 ^ a * coord q 1 ^ b` reduces in {lean}`NodeAlgebra B q` to
+$`q^{\min(a, b)} Z_{b - a}`. -/
 theorem coord_zero_pow_mul_coord_one_pow (q : B) (a b : ℕ) :
     coord q 0 ^ a * coord q 1 ^ b =
       algebraMap B (NodeAlgebra B q) (q ^ min a b) * Z q ((b : ℤ) - a) := by
@@ -97,8 +109,8 @@ theorem coord_zero_pow_mul_coord_one_pow (q : B) (a b : ℕ) :
             rw [coord_zero_mul_coord_one, ih b, Nat.succ_min_succ, pow_succ', map_mul, mul_assoc,
               Nat.cast_succ, Nat.cast_succ, add_sub_add_right_eq_sub]
 
-/-- **Product formula for the normal-form basis of a nodal algebra.** For all `n, m : ℤ` and
-`r = (|n| + |m| - |n + m|) / 2`, `Z q n * Z q m = q^r • Z q (n + m)`. -/
+/-- *Product formula for the normal-form basis of a nodal algebra.* For all $`n, m : \mathbb{Z}` and
+$`r = (|n| + |m| - |n + m|) / 2`, $`Z(q, n) \cdot Z(q, m) = q^r \cdot Z(q, n + m)`. -/
 theorem Z_mul (q : B) (n m : ℤ) :
     let r := (n.natAbs + m.natAbs - (n + m).natAbs) / 2
     Z q n * Z q m = algebraMap B (NodeAlgebra B q) (q ^ r) * Z q (n + m) := by
@@ -117,15 +129,17 @@ theorem Z_mul (q : B) (n m : ℤ) :
     rw [Z_of_nonneg q (not_lt.mp hn), Z_of_nonneg q (not_lt.mp hm), Z_of_nonneg q (by omega)]
     simp [hnat, pow_add]
 
-/-- When `a` and `b` have the same sign, `Z q (a + b) = Z q a * Z q b` without any factor of
-`q`. -/
+/-- When {lean}`a` and {lean}`b` have the same sign, {lean}`Z q (a + b) = Z q a * Z q b` without any
+factor of {lean}`q`. -/
 theorem Z_add_eq_mul_of_same_sign (q : B) {a b : ℤ}
     (hab : (0 ≤ a ∧ 0 ≤ b) ∨ (a ≤ 0 ∧ b ≤ 0)) : Z q (a + b) = Z q a * Z q b := by
   have hexp : (a.natAbs + b.natAbs - (a + b).natAbs) / 2 = 0 := by omega
   rw [Z_mul, hexp, pow_zero, map_one, one_mul]
 
-/-- Reduction of a polynomial monomial `b X₀^(d 0) X₁^(d 1)` in `NodeAlgebra B q` to normal form:
-`mk q (monomial d b) = algebraMap B _ (b * q ^ min (d 0) (d 1)) * Z q (d 1 - d 0)`. -/
+/-- Reduction of a polynomial monomial $`b X_0^{d 0} X_1^{d 1}` in {lean}`NodeAlgebra B q` to normal
+form:
+{lean}`mk q (MvPolynomial.monomial d b) = algebraMap B _ (b * q ^ min (d 0) (d 1)) * Z q (d 1 - d 0)`.
+-/
 theorem mk_monomial (q : B) (d : Fin 2 →₀ ℕ) (b : B) :
     mk q (MvPolynomial.monomial d b) =
       algebraMap B (NodeAlgebra B q) (b * q ^ min (d 0) (d 1)) * Z q ((d 1 : ℤ) - (d 0 : ℤ)) := by
@@ -135,8 +149,8 @@ theorem mk_monomial (q : B) (d : Fin 2 →₀ ℕ) (b : B) :
 
 /-! ### Normal-form basis and injectivity of the structure map -/
 
-/-- Monomial reduction map `B[x, y] →ₗ[B] (ℤ →₀ B)` sending `b x^i y^j` to
-`b q^{\min(i, j)} e_{j - i}`. -/
+/-- Monomial reduction map {lean}`MvPolynomial (Fin 2) B →ₗ[B] (ℤ →₀ B)` sending $`b x^i y^j` to
+$`b q^{\min(i, j)} e_{j - i}`. -/
 private def reducePoly (q : B) : MvPolynomial (Fin 2) B →ₗ[B] (ℤ →₀ B) :=
   (Finsupp.lsum B fun d : Fin 2 →₀ ℕ => (Finsupp.lsingle ((d 1 : ℤ) - (d 0 : ℤ))).comp
     (LinearMap.mulRight B (q ^ min (d 0) (d 1)))).comp
@@ -183,8 +197,8 @@ private theorem reduceQuot_mk (q : B) (p : MvPolynomial (Fin 2) B) :
     reduceQuot q (mk q p) = reducePoly q p :=
   LinearMap.equivOfSurjective_apply (f := (mk q).toLinearMap) (g := reducePoly q) (m := p) _ _
 
-/-- Coordinate equivalence `NodeAlgebra B q ≃ₗ[B] (ℤ →₀ B)` sending `Z q n` to
-`Finsupp.single n 1`. -/
+/-- Coordinate equivalence {lean}`NodeAlgebra B q ≃ₗ[B] (ℤ →₀ B)` sending $`Z(q, n)` to
+{forward_lean}`Finsupp.single n 1`. -/
 private def slabReprEquiv (q : B) : NodeAlgebra B q ≃ₗ[B] (ℤ →₀ B) :=
   LinearEquiv.ofLinearMap (reduceQuot q) (Finsupp.linearCombination B (Z q))
     (by
@@ -203,9 +217,10 @@ private def slabReprEquiv (q : B) : NodeAlgebra B q ≃ₗ[B] (ℤ →₀ B) :=
         simp [reducePoly_monomial, mk_monomial, Algebra.smul_def]
       | add f g hf hg => rw [map_add]; simpa only [map_add] using congrArg₂ (· + ·) hf hg)
 
-/-- **Slab normal form**: `NodeAlgebra B q` has the integer-indexed `B`-basis `n ↦ Z q n`,
-corresponding to `{(coord q 0)^a | a ≥ 0} ∪ {(coord q 1)^a | a ≥ 1}`
-(`Z q (-a) = (coord q 0)^a`, `Z q 0 = 1`, and `Z q a = (coord q 1)^a`). -/
+/-- *Slab normal form*: {lean}`NodeAlgebra B q` has the integer-indexed {lean}`B`-basis
+$`n \mapsto Z q n`, corresponding to {lean}`{(coord q 0)^a | a ≥ 0} ∪ {(coord q 1)^a | a ≥ 1}`
+($`Z(q, -a) = \operatorname{coord}(q, 0)^a`, {lean}`Z q 0 = 1`, and
+$`Z(q, a) = \operatorname{coord}(q, 1)^a`). -/
 def slabBasis (q : B) : Module.Basis ℤ B (NodeAlgebra B q) :=
   Module.Basis.ofRepr (slabReprEquiv q)
 
@@ -231,14 +246,16 @@ theorem slabBasis_repr_mk_monomial (q : B) (d : Fin 2 →₀ ℕ) (b : B) :
       Finsupp.single ((d 1 : ℤ) - (d 0 : ℤ)) (b * q ^ min (d 0) (d 1)) := by
   rw [slabBasis_repr_apply, reduceQuot_mk, reducePoly_monomial]
 
-/-- Linear induction principle on `NodeAlgebra B q` along its normal-form basis `n ↦ Z q n`. -/
+/-- Linear induction principle on {lean}`NodeAlgebra B q` along its normal-form basis
+$`n \mapsto Z q n`. -/
 theorem induction_linear {q : B} {P : NodeAlgebra B q → Prop}
     (zero : P 0) (add : ∀ x y, P x → P y → P (x + y))
     (smul_Z : ∀ (b : B) (n : ℤ), P (b • Z q n)) (u : NodeAlgebra B q) : P u := by
   rw [← (slabBasis q).linearCombination_repr u, Finsupp.linearCombination_apply, Finsupp.sum]
   exact Finset.sum_induction _ _ add zero fun m _ => by simpa [slabBasis_apply] using smul_Z _ m
 
-/-- The structure map `B →+* NodeAlgebra B q` is injective for every `B` and `q`. -/
+/-- The structure map {lean}`B →+* NodeAlgebra B q` is injective for every {lean}`B` and {lean}`q`.
+-/
 theorem algebraMap_injective (q : B) : Function.Injective (algebraMap B (NodeAlgebra B q)) :=
   fun _ _ hab => by simpa using congrArg (fun u => (slabBasis q).repr u 0) hab
 
@@ -246,10 +263,11 @@ theorem nontrivial_iff (q : B) : Nontrivial (NodeAlgebra B q) ↔ Nontrivial B :
   ⟨fun _ => (algebraMap B (NodeAlgebra B q)).domain_nontrivial,
     fun _ => (algebraMap_injective q).nontrivial⟩
 
-/-! ### Normal-weight `ℤ`-grading -/
+/-! ### Normal-weight $`\mathbb{Z}`-grading -/
 
-/-- The normal-weight `n` piece `B ∙ Z q n` of `NodeAlgebra B q`, giving `coord q 0` weight `-1`,
-`coord q 1` weight `1`, and scalars in `B` weight `0`. -/
+/-- The normal-weight {lean}`n` piece {lean}`B ∙ Z q n` of {lean}`NodeAlgebra B q`, giving
+{lean}`coord q 0` weight $`-1`, {lean}`coord q 1` weight $`1`, and scalars in {lean}`B` weight $`0`.
+-/
 def weightSubmodule (q : B) (n : ℤ) : Submodule B (NodeAlgebra B q) := Submodule.span B {Z q n}
 
 theorem weightSubmodule_def (q : B) (n : ℤ) :
@@ -283,11 +301,12 @@ instance instGradedMonoidWeightSubmodule (q : B) : SetLike.GradedMonoid (weightS
 theorem isInternal_weightSubmodule (q : B) : DirectSum.IsInternal (weightSubmodule q) := by
   convert (slabBasis q).isInternal_span_image_fiber id using 1; ext c u; simp [weightSubmodule]
 
-/-- The normal-weight `ℤ`-decomposition of `NodeAlgebra B q`. -/
+/-- The normal-weight $`\mathbb{Z}`-decomposition of {lean}`NodeAlgebra B q`. -/
 instance instDecompositionWeightSubmodule (q : B) : DirectSum.Decomposition (weightSubmodule q) :=
   (isInternal_weightSubmodule q).chooseDecomposition
 
-/-- `NodeAlgebra B q` is a `ℤ`-graded `B`-algebra with `n`-th piece `B ∙ Z q n`. -/
+/-- {lean}`NodeAlgebra B q` is a $`\mathbb{Z}`-graded {lean}`B`-algebra with $`n`-th piece
+$`B \cdot Z q n`. -/
 instance instGradedAlgebraWeightSubmodule (q : B) : GradedAlgebra (weightSubmodule q) :=
   { instGradedMonoidWeightSubmodule q, instDecompositionWeightSubmodule q with }
 

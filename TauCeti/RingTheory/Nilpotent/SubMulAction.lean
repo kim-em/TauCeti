@@ -9,13 +9,18 @@ public import Mathlib.GroupTheory.GroupAction.ConjAct
 public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import Mathlib.RingTheory.Nilpotent.Defs
 
+set_option doc.verso true
+
 /-!
 # Nilpotent elements under conjugation by units
 
-Conjugation by a unit `u` of a monoid with zero `M` sends `a` to `u a u⁻¹`, so it carries
-`aⁿ = 0` to `(u a u⁻¹)ⁿ = u aⁿ u⁻¹ = 0`. The nilpotent elements therefore form a sub-`G`-set
-`TauCeti.nilpotentSubMulAction M` for the conjugation action of `ConjAct Mˣ` on `M`. For
-`M = Module.End K V` its orbits are the conjugacy classes of nilpotent endomorphisms, and its
+Conjugation by a unit $`u` of a monoid with zero $`M` sends $`a` to $`u a u^{-1}`, so it carries
+$`a^n = 0` to $`(u a u^{-1})^n = u a^n u^{-1} = 0`. The nilpotent elements therefore form a
+sub-$`G`-set {forward}`TauCeti.nilpotentSubMulAction` of $`M` for the conjugation action of
+$`\operatorname{ConjAct}(M^\times)` on $`M`. When $`M` is the endomorphism ring of a vector
+space $`V` over a field $`K`, that is
+{name (scope := "Mathlib.Algebra.Module.LinearMap.End")}`Module.End`
+applied to $`K` and $`V`, its orbits are the conjugacy classes of nilpotent endomorphisms, and its
 stabilizers their centralizers in the general linear group.
 -/
 
@@ -25,8 +30,8 @@ namespace TauCeti
 
 variable (M : Type*) [MonoidWithZero M]
 
-/-- The nilpotent elements of a monoid with zero `M`, as a subset stable under conjugation by the
-units of `M`. -/
+/-- The nilpotent elements of a monoid with zero {lean}`M`, as a subset stable under conjugation by
+the units of {lean}`M`. -/
 def nilpotentSubMulAction : SubMulAction (ConjAct Mˣ) M where
   carrier := {a | IsNilpotent a}
   smul_mem' u a := fun ⟨k, hk⟩ ↦

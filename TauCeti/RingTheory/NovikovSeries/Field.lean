@@ -8,37 +8,41 @@ module
 public import Mathlib.Algebra.Field.IsField
 public import Mathlib.Topology.Algebra.GroupWithZero
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # When a Novikov ring is a field
 
 Over a field, an injective period map makes every nonzero Novikov series invertible.
-Normalize its unique least-period term to obtain `1 - b`, where `b` has strictly
+Normalize its unique least-period term to obtain $`1 - b`, where $`b` has strictly
 positive support. The inverse then comes from the convergent geometric series.
 No discreteness of the period group is required.
 
 Conversely, a Novikov ring can be a field only when its coefficient ring is a field
 and its period map is injective. A nonzero period-kernel element gives a nonzero
-element `1 - e^h` killed by pushforward along the period map. Thus retaining a
+element $`1 - e^h` killed by pushforward along the period map. Thus retaining a
 nontrivial period kernel really can obstruct the field property; it cannot be
 discarded when constructing coefficient fields for total quotients.
 
-The theorem `TauCeti.NovikovSeries.isField_iff` uses the native `IsField` predicate,
-from which `IsField.toField` supplies a field structure. The normalization and
-invertibility results also work over division rings. With this field structure a Novikov field
-is a topological field for its period topology
-(`TauCeti.NovikovSeries.continuousInv₀_of_isField`), since inversion is continuous at every unit of
-a Novikov ring (`TauCeti.NovikovSeries.continuousAt_ringInverse`).
+The theorem {forward}`TauCeti.NovikovSeries.isField_iff` uses the native {name}`IsField` predicate,
+from which {name}`IsField.toField` supplies a field structure. The normalization and invertibility
+results also work over division rings. With this field structure a Novikov field is a topological
+field for its period topology ({forward}`TauCeti.NovikovSeries.continuousInv₀_of_isField`), since
+inversion is continuous at every unit of a Novikov ring
+({name}`TauCeti.NovikovSeries.continuousAt_ringInverse`).
 
-This is the leading-term normalization also used by Mathlib's `HahnSeries.inv`
-in `Mathlib/RingTheory/HahnSeries/Summable.lean`. Here the geometric series
-converges in the finite-cutoff Novikov topology, so its sum retains the stronger
-Novikov support condition, rather than only a well-founded Hahn support.
+This is the leading-term normalization also used by Mathlib's
+{name (scope := "Mathlib.RingTheory.HahnSeries.Summable")}`HahnSeries.inv` in
+{module -checked}`Mathlib.RingTheory.HahnSeries.Summable`. Here the geometric series converges in
+the finite-cutoff Novikov topology, so its sum retains the stronger Novikov support condition,
+rather than only a well-founded Hahn support.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*,
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_,
   Forum Math. 14 (2002), Section 2.
 -/
 
@@ -55,7 +59,7 @@ section DivisionRing
 variable [AddGroup H] {N : H →+ ℝ} [DivisionRing R]
 
 /-- With injective periods, every nonzero series is its least-period monomial times
-`1 - b`, where `b` belongs to the strictly positive ideal. -/
+$`1 - b`, where $`b` belongs to the strictly positive ideal. -/
 theorem exists_single_mul_one_sub_of_injective (hN : Function.Injective N)
     {a : NovikovSeries R H N} (ha : a ≠ 0) :
     ∃ (h : H) (r : Rˣ) (b : nonnegSubring R N),
@@ -134,9 +138,9 @@ theorem isField_iff : IsField (NovikovSeries R H N) ↔ IsField R ∧ Function.I
         mul_comm := mul_comm
         mul_inv_cancel := fun ha => isUnit_iff_exists_inv.1 (isUnit_of_injective hN ha) }
 
-/-- **A Novikov field is a topological field**: when the Novikov ring is a field, with the field
-structure `IsField.toField`, inversion is continuous at every nonzero series for the period
-topology (`TauCeti.NovikovSeries.continuousAt_ringInverse`). -/
+/-- *A Novikov field is a topological field*: when the Novikov ring is a field, with the field
+structure {name}`IsField.toField`, inversion is continuous at every nonzero series for the period
+topology ({name}`TauCeti.NovikovSeries.continuousAt_ringInverse`). -/
 theorem continuousInv₀_of_isField (h : IsField (NovikovSeries R H N)) :
     letI := h.toField
     ContinuousInv₀ (NovikovSeries R H N) := by

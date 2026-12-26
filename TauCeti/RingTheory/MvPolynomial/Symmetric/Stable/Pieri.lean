@@ -10,54 +10,60 @@ public import TauCeti.Combinatorics.Young.VerticalStrip
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.JacobiTrudi
 import TauCeti.Combinatorics.Enumerative.Partition.Conjugate
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Pieri
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Pieri rules in the symmetric functions and their `ω`-duality
+# The Pieri rules in the symmetric functions and their $`\omega`-duality
 
-In the ring `Λ_R` of symmetric functions, multiplying a Schur function by `h_r` adds horizontal
-strips and multiplying it by `e_r` adds vertical strips:
+In the ring $`\Lambda_R` of symmetric functions, multiplying a Schur function by $`h_r` adds
+horizontal strips and multiplying it by $`e_r` adds vertical strips:
 
-`h_r · s_ν = ∑_μ s_μ` and `e_r · s_ν = ∑_μ s_μ`,
+$`h_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}` and $`e_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`,
 
-the first sum running over the partitions `μ` of `|ν| + r` whose Young diagram is interlaced by
-that of `ν` (the skew shape `μ / ν` is a horizontal strip, `YoungDiagram.InterlacedBy`), the
-second over those for which `μ / ν` is a vertical strip (`YoungDiagram.IsVerticalStrip`). Both
-identities descend from the Pieri rules in finitely many variables (`TauCeti.hsymm_mul_schurPoly`
-and `TauCeti.esymm_mul_schurPoly`), so they hold over any commutative semiring, both in homogeneous
-degree `n + r` (`TauCeti.stableSymmetricMul_stableSchur_stableHsymm` and
-`TauCeti.stableSymmetricMul_stableSchur_stableEsymm`) and in `Λ_R`
-(`TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableSchur` and
-`TauCeti.SymmetricFunction.of_stableEsymm_mul_of_stableSchur`).
+the first sum running over the partitions $`\mu` of $`|\nu| + r` whose Young diagram is interlaced
+by that of $`\nu` (the skew shape $`\mu / \nu` is a horizontal strip,
+{name}`YoungDiagram.InterlacedBy`), the second over those for which $`\mu / \nu` is a vertical strip
+({name}`YoungDiagram.IsVerticalStrip`). Both identities descend from the Pieri rules in finitely
+many variables ({name}`TauCeti.hsymm_mul_schurPoly` and {name}`TauCeti.esymm_mul_schurPoly`), so
+they hold over any commutative semiring, both in homogeneous degree $`n + r`
+({forward}`TauCeti.stableSymmetricMul_stableSchur_stableHsymm` and
+{forward}`TauCeti.stableSymmetricMul_stableSchur_stableEsymm`) and in $`\Lambda_R`
+({forward}`TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableSchur` and
+{forward}`TauCeti.SymmetricFunction.of_stableEsymm_mul_of_stableSchur`).
 
-Over a commutative ring, the involution `ω` exchanges the two rules. It sends `h_r` to `e_r` and
-`s_μ` to `s_(μᵗ)` (`TauCeti.SymmetricFunction.omega_of_stableSchur`), and a skew shape is a
-vertical strip exactly when its transpose is a horizontal strip
-(`YoungDiagram.isVerticalStrip_iff_interlacedBy_transpose`). Thus `ω` sends the horizontal-strip
-sum over `ν` to the vertical-strip sum over `νᵗ` and conversely
-(`TauCeti.stableOmega_sum_interlacedBy`, `TauCeti.stableOmega_sum_isVerticalStrip`,
-`TauCeti.SymmetricFunction.omega_sum_interlacedBy`, and
-`TauCeti.SymmetricFunction.omega_sum_isVerticalStrip`).
+Over a commutative ring, the involution $`\omega` exchanges the two rules. It sends $`h_r` to $`e_r`
+and $`s_{\mu}` to $`s_{\mu^t}` ({name}`TauCeti.SymmetricFunction.omega_of_stableSchur`), and a skew
+shape is a vertical strip exactly when its transpose is a horizontal strip
+({name}`YoungDiagram.isVerticalStrip_iff_interlacedBy_transpose`). Thus $`\omega` sends the
+horizontal-strip sum over $`\nu` to the vertical-strip sum over $`\nu^t` and conversely
+({forward}`TauCeti.stableOmega_sum_interlacedBy`,
+{forward}`TauCeti.stableOmega_sum_isVerticalStrip`,
+{forward}`TauCeti.SymmetricFunction.omega_sum_interlacedBy`, and
+{forward}`TauCeti.SymmetricFunction.omega_sum_isVerticalStrip`).
 
 ## Main results
 
-* `TauCeti.stableSymmetricMul_stableSchur_stableHsymm`,
-  `TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableSchur`: **the Pieri rule**
-  `h_r · s_ν = ∑ s_μ` over horizontal strips.
-* `TauCeti.stableSymmetricMul_stableHsymm_stableSchur`: the Pieri rule with `h_r` as the first
-  factor, as a sum over the partitions of `r + n`.
-* `TauCeti.stableSymmetricMul_stableSchur_stableEsymm`,
-  `TauCeti.SymmetricFunction.of_stableEsymm_mul_of_stableSchur`: **the dual Pieri rule**
-  `e_r · s_ν = ∑ s_μ` over vertical strips.
-* `TauCeti.stableOmega_sum_interlacedBy`, `TauCeti.stableOmega_sum_isVerticalStrip`,
-  `TauCeti.SymmetricFunction.omega_sum_interlacedBy`,
-  `TauCeti.SymmetricFunction.omega_sum_isVerticalStrip`: `ω` exchanges horizontal-strip and
-  vertical-strip sums of Schur functions along partition conjugation.
+* {forward}`TauCeti.stableSymmetricMul_stableSchur_stableHsymm`,
+  {forward}`TauCeti.SymmetricFunction.of_stableHsymm_mul_of_stableSchur`: *the Pieri rule*
+  $`h_r \cdot s_\nu = \sum s_\mu` over horizontal strips.
+* {forward}`TauCeti.stableSymmetricMul_stableHsymm_stableSchur`: the Pieri rule with $`h_r` as the
+  first factor, as a sum over the partitions of $`r + n`.
+* {forward}`TauCeti.stableSymmetricMul_stableSchur_stableEsymm`,
+  {forward}`TauCeti.SymmetricFunction.of_stableEsymm_mul_of_stableSchur`: *the dual Pieri rule*
+  $`e_r \cdot s_\nu = \sum s_\mu` over vertical strips.
+* {forward}`TauCeti.stableOmega_sum_interlacedBy`,
+  {forward}`TauCeti.stableOmega_sum_isVerticalStrip`,
+  {forward}`TauCeti.SymmetricFunction.omega_sum_interlacedBy`,
+  {forward}`TauCeti.SymmetricFunction.omega_sum_isVerticalStrip`: $`\omega` exchanges
+  horizontal-strip and vertical-strip sums of Schur functions along partition conjugation.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 5, (5.16) and (5.17).
-* R. P. Stanley, *Enumerative Combinatorics, Vol. 2*, Theorem 7.15.7.
+* R. P. Stanley, _Enumerative Combinatorics, Vol. 2_, Theorem 7.15.7.
 -/
 
 public section
@@ -71,10 +77,10 @@ section CommSemiring
 variable {R : Type*} [CommSemiring R] {n : ℕ}
 
 open scoped Classical in
-/-- **The Pieri rule for Schur functions** in degree `n + r`: multiplying the Schur function `s_ν`
-of a partition `ν` of `n` by the complete homogeneous symmetric function `h_r` gives the sum of the
-Schur functions `s_μ` over the partitions `μ` of `n + r` whose Young diagram contains that of `ν`
-with a horizontal strip as complement. -/
+/-- *The Pieri rule for Schur functions* in degree $`n + r`: multiplying the Schur function
+$`s_{\nu}` of a partition {lean}`ν` of {lean}`n` by the complete homogeneous symmetric function
+$`h_r` gives the sum of the Schur functions $`s_{\mu}` over the partitions $`\mu` of $`n + r` whose
+Young diagram contains that of {lean}`ν` with a horizontal strip as complement. -/
 theorem stableSymmetricMul_stableSchur_stableHsymm (ν : n.Partition) (r : ℕ) :
     stableSymmetricMul R n r (stableSchur R ν) (stableHsymm R r) =
       ∑ μ : (n + r).Partition with (ofPartition μ).InterlacedBy (ofPartition ν),
@@ -88,9 +94,10 @@ theorem stableSymmetricMul_stableSchur_stableHsymm (ν : n.Partition) (r : ℕ) 
   convert hsymm_mul_schurPoly (σ := Fin d) (R := R) ν r
 
 open scoped Classical in
-/-- **The Pieri rule for Schur functions** with the complete homogeneous factor first, in degree
-`r + n`: `h_r · s_ν` is the sum of the Schur functions `s_μ` over the partitions `μ` of `r + n`
-whose Young diagram contains that of `ν` with a horizontal strip as complement. -/
+/-- *The Pieri rule for Schur functions* with the complete homogeneous factor first, in degree
+$`r + n`: $`h_r \cdot s_{\nu}` is the sum of the Schur functions $`s_{\mu}` over the partitions
+$`\mu` of $`r + n` whose Young diagram contains that of {lean}`ν` with a horizontal strip as
+complement. -/
 theorem stableSymmetricMul_stableHsymm_stableSchur (r : ℕ) (ν : n.Partition) :
     stableSymmetricMul R r n (stableHsymm R r) (stableSchur R ν) =
       ∑ μ : (r + n).Partition with (ofPartition μ).InterlacedBy (ofPartition ν),
@@ -115,10 +122,10 @@ theorem stableSymmetricMul_stableHsymm_stableSchur (r : ℕ) (ν : n.Partition) 
   convert h
 
 open scoped Classical in
-/-- **The dual Pieri rule for Schur functions** in degree `n + r`: multiplying the Schur function
-`s_ν` of a partition `ν` of `n` by the elementary symmetric function `e_r` gives the sum of the
-Schur functions `s_μ` over the partitions `μ` of `n + r` whose Young diagram contains that of `ν`
-with a vertical strip as complement. -/
+/-- *The dual Pieri rule for Schur functions* in degree $`n + r`: multiplying the Schur function
+$`s_{\nu}` of a partition {lean}`ν` of {lean}`n` by the elementary symmetric function $`e_r` gives
+the sum of the Schur functions $`s_{\mu}` over the partitions $`\mu` of $`n + r` whose Young diagram
+contains that of {lean}`ν` with a vertical strip as complement. -/
 theorem stableSymmetricMul_stableSchur_stableEsymm (ν : n.Partition) (r : ℕ) :
     stableSymmetricMul R n r (stableSchur R ν) (stableEsymm R r) =
       ∑ μ : (n + r).Partition with (ofPartition μ).IsVerticalStrip (ofPartition ν),
@@ -131,9 +138,9 @@ theorem stableSymmetricMul_stableSchur_stableEsymm (ν : n.Partition) (r : ℕ) 
 namespace SymmetricFunction
 
 open scoped Classical in
-/-- **The Pieri rule** in the symmetric functions: for a partition `ν` of `n` and every `r`,
-`h_r · s_ν = ∑_μ s_μ`, the sum running over the partitions `μ` of `n + r` whose Young diagram
-contains that of `ν` with a horizontal strip as complement. -/
+/-- *The Pieri rule* in the symmetric functions: for a partition {lean}`ν` of {lean}`n` and every
+{lean}`r`, $`h_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`, the sum running over the partitions $`\mu` of
+$`n + r` whose Young diagram contains that of {lean}`ν` with a horizontal strip as complement. -/
 theorem of_stableHsymm_mul_of_stableSchur (ν : n.Partition) (r : ℕ) :
     DirectSum.of _ r (stableHsymm R r) * DirectSum.of _ n (stableSchur R ν) =
       ∑ μ : (n + r).Partition with (ofPartition μ).InterlacedBy (ofPartition ν),
@@ -142,9 +149,10 @@ theorem of_stableHsymm_mul_of_stableSchur (ν : n.Partition) (r : ℕ) :
     stableSymmetricMul_stableSchur_stableHsymm, map_sum]
 
 open scoped Classical in
-/-- **The dual Pieri rule** in the symmetric functions: for a partition `ν` of `n` and every `r`,
-`e_r · s_ν = ∑_μ s_μ`, the sum running over the partitions `μ` of `n + r` whose Young diagram
-contains that of `ν` with a vertical strip as complement. -/
+/-- *The dual Pieri rule* in the symmetric functions: for a partition {lean}`ν` of {lean}`n` and
+every {lean}`r`, $`e_r \cdot s_{\nu} = \sum_{\mu} s_{\mu}`, the sum running over the partitions
+$`\mu` of $`n + r` whose Young diagram contains that of {lean}`ν` with a vertical strip as
+complement. -/
 theorem of_stableEsymm_mul_of_stableSchur (ν : n.Partition) (r : ℕ) :
     DirectSum.of _ r (stableEsymm R r) * DirectSum.of _ n (stableSchur R ν) =
       ∑ μ : (n + r).Partition with (ofPartition μ).IsVerticalStrip (ofPartition ν),
@@ -156,15 +164,15 @@ end SymmetricFunction
 
 end CommSemiring
 
-/-! ### `ω`-duality between horizontal-strip and vertical-strip sums -/
+/-! ### $`\omega`-duality between horizontal-strip and vertical-strip sums -/
 
 section CommRing
 
 variable {R : Type*} [CommRing R] {n m : ℕ}
 
 open scoped Classical in
-/-- **The degreewise involution `stableOmega` carries a horizontal-strip sum of Schur functions to
-the vertical-strip sum over the conjugate shape.** -/
+/-- *The degreewise involution {name}`stableOmega` carries a horizontal-strip sum of Schur functions
+to the vertical-strip sum over the conjugate shape.* -/
 theorem stableOmega_sum_interlacedBy (ν : n.Partition) :
     stableOmega R m
       (∑ μ : m.Partition with (ofPartition μ).InterlacedBy (ofPartition ν),
@@ -183,8 +191,8 @@ theorem stableOmega_sum_interlacedBy (ν : n.Partition) :
     YoungDiagram.ofPartition_conjugate, YoungDiagram.transpose_transpose]
 
 open scoped Classical in
-/-- **The degreewise involution `stableOmega` carries a vertical-strip sum of Schur functions to the
-horizontal-strip sum over the conjugate shape.** -/
+/-- *The degreewise involution {name}`stableOmega` carries a vertical-strip sum of Schur functions
+to the horizontal-strip sum over the conjugate shape.* -/
 theorem stableOmega_sum_isVerticalStrip (ν : n.Partition) :
     stableOmega R m
       (∑ μ : m.Partition with (ofPartition μ).IsVerticalStrip (ofPartition ν),
@@ -197,8 +205,8 @@ theorem stableOmega_sum_isVerticalStrip (ν : n.Partition) :
 namespace SymmetricFunction
 
 open scoped Classical in
-/-- **In `Λ_R`, the involution `ω` carries a horizontal-strip sum of Schur functions to the
-vertical-strip sum over the conjugate shape.** -/
+/-- *In $`\Lambda_R`, the involution $`\omega` carries a horizontal-strip sum of Schur functions to
+the vertical-strip sum over the conjugate shape.* -/
 theorem omega_sum_interlacedBy (ν : n.Partition) :
     omega R
       (∑ μ : m.Partition with (ofPartition μ).InterlacedBy (ofPartition ν),
@@ -210,8 +218,8 @@ theorem omega_sum_interlacedBy (ν : n.Partition) :
     ← DirectSum.lof_eq_of R, map_sum]
 
 open scoped Classical in
-/-- **In `Λ_R`, the involution `ω` carries a vertical-strip sum of Schur functions to the
-horizontal-strip sum over the conjugate shape.** -/
+/-- *In $`\Lambda_R`, the involution $`\omega` carries a vertical-strip sum of Schur functions to
+the horizontal-strip sum over the conjugate shape.* -/
 theorem omega_sum_isVerticalStrip (ν : n.Partition) :
     omega R
       (∑ μ : m.Partition with (ofPartition μ).IsVerticalStrip (ofPartition ν),

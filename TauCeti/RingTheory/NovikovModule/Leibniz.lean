@@ -8,60 +8,71 @@ module
 public import TauCeti.RingTheory.NovikovModule.Grading
 public import TauCeti.RingTheory.NovikovModule.MapOfMatrix
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Leibniz rule for supported products
 
-Let `n : S₁ → S₂ → S₀ → R` be a supported product kernel and let `δ₁`, `δ₂`, `δ₀` be supported
-kernels on the generators of the two inputs and the output, with linear maps
-`NovikovModule.kernelMap` on completed combinations. Grade the first input by `d₁ : S₁ → ℤ`.
-Counting the ends of one-dimensional moduli spaces of a product operation gives, for all
-generators `p₁`, `p₂`, `p₀`, the identity between kernels
+Let $`n : S_1 \to S_2 \to S_0 \to R` be a supported product kernel and let $`\delta_1`, $`\delta_2`,
+$`\delta_0` be supported kernels on the generators of the two inputs and the output, with linear
+maps {name (full := TauCeti.NovikovModule.kernelMap)}`NovikovModule.kernelMap` on completed
+combinations. Grade the first input by $`d_1 : S_1 \to \mathbb{Z}`. Counting the ends of
+one-dimensional moduli spaces of a product operation gives, for all generators $`p_1`, $`p_2`,
+$`p_0`, the identity between kernels
 
-`∑ n(p₁, p₂, p) δ₀(p, p₀) = ∑ δ₁(p₁, p) n(p, p₂, p₀) + (-1)^(d₁ p₁) ∑ δ₂(p₂, p) n(p₁, p, p₀)`.
+$`\sum n(p_1, p_2, p)\, \delta_0(p, p_0) = \sum \delta_1(p_1, p)\, n(p, p_2, p_0) + (-1)^{d_1(p_1)} \sum \delta_2(p_2, p)\, n(p_1, p, p_0)`.
 
 This file shows that it implies the Leibniz rule
 
-`δ₀ (a ⋆ b) = δ₁ a ⋆ b + (-1)^i a ⋆ δ₂ b`
+$`\delta_0(a \star b) = \delta_1 a \star b + (-1)^i a \star \delta_2 b`
 
-for every completed combination `a` of degree `i` and every completed combination `b`
-(`NovikovModule.kernelMap_kernelProduct_eq_add`). Both sides are completed, not finite, sums, and
-the identity uses the composite kernels of `TauCeti.RingTheory.NovikovModule.Bilinear`. The sign
-is visible at a closed input of odd degree: if `δ₁ a = 0` and `i` is odd, then
-`δ₀ (a ⋆ b) = -(a ⋆ δ₂ b)` (`NovikovModule.kernelMap_kernelProduct_eq_neg_of_odd`).
+for every completed combination $`a` of degree $`i` and every completed combination $`b`
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add)}`NovikovModule.kernelMap_kernelProduct_eq_add`).
+Both sides are completed, not finite, sums, and the identity uses the composite kernels of
+{module}`TauCeti.RingTheory.NovikovModule.Bilinear`. The sign is visible at a closed input of odd
+degree: if $`\delta_1 a = 0` and $`i` is odd, then $`\delta_0(a \star b) = -(a \star \delta_2 b)`
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_eq_neg_of_odd)}`NovikovModule.kernelMap_kernelProduct_eq_neg_of_odd`).
 
-If the product kernel also has degree shift `ε` (`NovikovModule.kernelProduct_mem_gradeBy`), the
-Leibniz rule is exactly the hypothesis under which `LinearMap.cohomologyProduct` descends the
-product to a bilinear map `H^i × H^j → H^k`, for `k = i + j + ε`, on the degree-wise cohomology of
-the three kernel maps graded by `NovikovModule.gradeBy`. For the pair-of-pants product, whose
-kernel has raw Floer degree minus the half-dimension, the product preserves degree on combinations
-regraded by the half-dimension minus the raw degree
-(`TauCeti.Floer.kernelProduct_mem_cochain_gradeBy`).
+If the product kernel also has degree shift $`\varepsilon`
+({name (full := TauCeti.NovikovModule.kernelProduct_mem_gradeBy)}`NovikovModule.kernelProduct_mem_gradeBy`),
+the Leibniz rule is exactly the hypothesis under which
+{name (scope := "TauCeti.Algebra.Homology.SquareZero.Graded")}`LinearMap.cohomologyProduct` descends
+the product to a bilinear map $`H^i \times H^j \to H^k`, for $`k = i + j + \varepsilon`, on the
+degree-wise cohomology of the three kernel maps graded by
+{name (full := TauCeti.NovikovModule.gradeBy)}`NovikovModule.gradeBy`. For the pair-of-pants
+product, whose kernel has raw Floer degree minus the half-dimension, the product preserves degree on
+combinations regraded by the half-dimension minus the raw degree
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Grading")}`TauCeti.Floer.kernelProduct_mem_cochain_gradeBy`).
 
 On finite unions of torsors with invariant kernels, products and maps are given by matrices of
-Novikov series relative to reference generators (`NovikovModule.novikovProductOfMatrix`,
-`NovikovModule.novikovMapOfMatrix`). For matrices `Q`, `D₁`, `D₂`, `D₀` the Leibniz identity
-becomes the identity `∑ₖ Qᵢⱼₖ D₀ₖₗ = ∑ₖ D₁ᵢₖ Qₖⱼₗ + (-1)^(d₁ (r₁ i)) ∑ₖ D₂ⱼₖ Qᵢₖₗ` between finite
-sums of Novikov series, and it implies the Leibniz rule for the product and maps of the matrices
-(`NovikovModule.novikovMapOfMatrix_novikovProductOfMatrix_eq_add`), provided degrees change by
-even amounts within each orbit, so that the sign only depends on the orbit. This is the form in
-which counts indexed by classes of a period group enter.
+Novikov series relative to reference generators
+({name (full := TauCeti.NovikovModule.novikovProductOfMatrix)}`NovikovModule.novikovProductOfMatrix`,
+{name (full := TauCeti.NovikovModule.novikovMapOfMatrix)}`NovikovModule.novikovMapOfMatrix`). For
+matrices $`Q`, $`D_1`, $`D_2`, $`D_0` the Leibniz identity becomes the identity
+$`\sum_k Q_{ijk} D_{0,kl} = \sum_k D_{1,ik} Q_{kjl} + (-1)^{d_1(r_1(i))} \sum_k D_{2,jk} Q_{ikl}`
+between finite sums of Novikov series, and it implies the Leibniz rule for the product and maps of
+the matrices
+({forward (full := TauCeti.NovikovModule.novikovMapOfMatrix_novikovProductOfMatrix_eq_add)}`NovikovModule.novikovMapOfMatrix_novikovProductOfMatrix_eq_add`),
+provided degrees change by even amounts within each orbit, so that the sign only depends on the
+orbit. This is the form in which counts indexed by classes of a period group enter.
 
 ## Main results
 
-* `TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add`: the Leibniz rule on completed
+* {forward}`TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add`: the Leibniz rule on completed
   combinations, from the Leibniz identity between kernels.
-* `TauCeti.NovikovModule.kernelMap_kernelProduct_eq_neg_of_odd`: the Leibniz rule at a closed
-  input of odd degree, `δ₀ (a ⋆ b) = -(a ⋆ δ₂ b)`.
-* `TauCeti.NovikovModule.novikovMapOfMatrix_novikovProductOfMatrix_eq_add`: the Leibniz rule for
-  matrices of Novikov series, from the Leibniz identity between matrices.
+* {forward}`TauCeti.NovikovModule.kernelMap_kernelProduct_eq_neg_of_odd`: the Leibniz rule at a
+  closed input of odd degree, $`\delta_0(a \star b) = -(a \star \delta_2 b)`.
+* {forward}`TauCeti.NovikovModule.novikovMapOfMatrix_novikovProductOfMatrix_eq_add`: the Leibniz
+  rule for matrices of Novikov series, from the Leibniz identity between matrices.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the pair-of-pants product and its chain-map property.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
 -/
 
 public section
@@ -84,11 +95,12 @@ variable {R S₁ S₂ S₀ : Type*} [CommRing R] {F₁ : S₁ → ℝ} {F₂ : S
   (hδ₀fin : ∀ p, δ₀ p ∈ NovikovModule R F₀)
   {d₁ : S₁ → ℤ}
 
-/-- **The Leibniz rule.** Suppose the product kernel `n` and the kernels `δ₁`, `δ₂`, `δ₀` obey
-the Leibniz identity `n ∘ δ₀ = δ₁ ∘ n + (-1)^(d₁) (δ₂ ∘ n)` between composite kernels, which in
-Floer theory is the count of the ends of one-dimensional product moduli spaces. Then for a
-completed combination `a` of degree `i` and any completed combination `b`,
-`δ₀ (a ⋆ b) = δ₁ a ⋆ b + (-1)^i a ⋆ δ₂ b`. -/
+/-- *The Leibniz rule.* Suppose the product kernel {lean}`n` and the kernels {lean}`δ₁`, {lean}`δ₂`,
+{lean}`δ₀` obey the Leibniz identity
+$`n \circ \delta_0 = \delta_1 \circ n + (-1)^{d_1} (\delta_2 \circ n)` between composite kernels,
+which in Floer theory is the count of the ends of one-dimensional product moduli spaces. Then for a
+completed combination {lean}`a` of degree {lean}`i` and any completed combination {lean}`b`,
+$`\delta_0(a \star b) = \delta_1 a \star b + (-1)^i a \star \delta_2 b`. -/
 theorem kernelMap_kernelProduct_eq_add
     (hL : ∀ p₁ p₂ p₀, kernelComp (n p₁) δ₀ p₂ p₀ =
       kernelComp δ₁ (fun p => n p p₂) p₁ p₀ +
@@ -142,10 +154,11 @@ theorem kernelMap_kernelProduct_eq_add
     kernelProduct_add h₁ h₁fin hk₂ hk₂fin hk hkfin, kernelProduct_smul h₂ h₂fin _ hk₂ hk₂fin,
     LinearMap.add_apply, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.smul_apply]
 
-/-- **The Leibniz rule at a closed input of odd degree.** Under the Leibniz identity of
-`NovikovModule.kernelMap_kernelProduct_eq_add`, if `a` has odd degree `i` and `δ₁ a = 0`, then
-`δ₀ (a ⋆ b) = -(a ⋆ δ₂ b)` for every `b`: the Koszul sign `(-1)^i` of the Leibniz rule is `-1`.
-For instance, for `a` of degree `1` with `δ₁ a = 0` and `δ₂ b = c`, `δ₀ (a ⋆ b) = -(a ⋆ c)`. -/
+/-- *The Leibniz rule at a closed input of odd degree.* Under the Leibniz identity of
+{name}`NovikovModule.kernelMap_kernelProduct_eq_add`, if {lean}`a` has odd degree {lean}`i` and
+$`\delta_1 a = 0`, then $`\delta_0(a \star b) = -(a \star \delta_2 b)` for every {lean}`b`: the
+Koszul sign $`(-1)^i` of the Leibniz rule is $`-1`. For instance, for {lean}`a` of degree $`1` with
+$`\delta_1 a = 0` and $`\delta_2 b = c`, $`\delta_0(a \star b) = -(a \star c)`. -/
 theorem kernelMap_kernelProduct_eq_neg_of_odd
     (hL : ∀ p₁ p₂ p₀, kernelComp (n p₁) δ₀ p₂ p₀ =
       kernelComp δ₁ (fun p => n p p₂) p₁ p₀ +
@@ -171,16 +184,17 @@ variable {R H ι₁ ι₂ ι₀ : Type*} [CommRing R] [AddCommGroup H] {N : H �
 
 variable [Fintype ι₁] [Fintype ι₂] [Fintype ι₀]
 
-/-- **The Leibniz rule for matrices of Novikov series.** Let `Q` be the matrix of a product and
-`D₁`, `D₂`, `D₀` the matrices of maps on the two inputs and the output, relative to reference
-generators. Grade the first input by `d₁`, with even changes of degree within each orbit. If the
-matrices obey the Leibniz identity
+/-- *The Leibniz rule for matrices of Novikov series.* Let {lean}`Q` be the matrix of a product and
+{lean}`D₁`, {lean}`D₂`, {lean}`D₀` the matrices of maps on the two inputs and the output, relative
+to reference generators. Grade the first input by {lean}`d₁`, with even changes of degree within
+each orbit. If the matrices obey the Leibniz identity
 
-`∑ₖ Qᵢⱼₖ D₀ₖₗ = ∑ₖ D₁ᵢₖ Qₖⱼₗ + (-1)^(d₁ (r₁ i)) ∑ₖ D₂ⱼₖ Qᵢₖₗ`,
+$`\sum_k Q_{ijk} D_{0,kl} = \sum_k D_{1,ik} Q_{kjl} + (-1)^{d_1(r_1(i))} \sum_k D_{2,jk} Q_{ikl}`,
 
 which in Floer theory is the count of the ends of one-dimensional product moduli spaces between
-reference generators, class by class, then for a completed combination `a` of degree `e` and any
-completed combination `b`, `D₀ (a ⋆ b) = D₁ a ⋆ b + (-1)^e a ⋆ D₂ b`. -/
+reference generators, class by class, then for a completed combination {lean}`a` of degree {lean}`e`
+and any completed combination {lean}`b`, $`D_0(a \star b) = D_1 a \star b + (-1)^e a \star D_2 b`.
+-/
 theorem novikovMapOfMatrix_novikovProductOfMatrix_eq_add
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R H N) (D₁ : Matrix ι₁ ι₁ (NovikovSeries R H N))
     (D₂ : Matrix ι₂ ι₂ (NovikovSeries R H N)) (D₀ : Matrix ι₀ ι₀ (NovikovSeries R H N))

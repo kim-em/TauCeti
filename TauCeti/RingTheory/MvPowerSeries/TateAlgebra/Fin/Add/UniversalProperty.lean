@@ -8,20 +8,23 @@ module
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.UniversalProperty
 
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Fin.Add.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal property formulas for finite-add splitting
 
-The two directions of `TauCeti.MvPowerSeries.restrictedFinAddEquiv` over a complete ultrametric
-normed commutative ring are evaluations. At positive polyradii,
-`TauCeti.MvPowerSeries.restrictedFinAddEquiv_eq_restrictedEval₂OfPowBound` and
-`TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_eq_restrictedEval₂OfPowBound` use
-`RingHom.eq_restrictedEval₂OfPowBound`. At unit radii,
-`TauCeti.MvPowerSeries.restrictedFinAddEquiv_eq_restrictedLift` and
-`TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_eq_restrictedLift` follow from
-`TauCeti.MvPowerSeries.restrictedLift_unique`.
+The two directions of {name}`TauCeti.MvPowerSeries.restrictedFinAddEquiv` over a complete
+ultrametric normed commutative ring are evaluations. At positive polyradii,
+{forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_eq_restrictedEval₂OfPowBound` and
+{forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_eq_restrictedEval₂OfPowBound` use
+{name}`RingHom.eq_restrictedEval₂OfPowBound`. At unit radii,
+{forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_eq_restrictedLift` and
+{forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_eq_restrictedLift` follow from
+{name}`TauCeti.MvPowerSeries.restrictedLift_unique`.
 
-See [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§1.4, 5.1.
+See {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§1.4, 5.1.
 -/
 
 public section
@@ -109,7 +112,7 @@ local notation "Series[" T "," n "]" => IsRestricted.subring (R := T) (fun _ : F
 local notation "splitSeries" => restrictedFinAddEquiv (R := R) (r := fun _ : Fin (k + m) ↦ 1)
 
 /-- Splitting unit-radius restricted series evaluates the first block as coefficients and the
-second block as outer variables, extending the constant-series inclusion of `R`. -/
+second block as outer variables, extending the constant-series inclusion of {lean}`R`. -/
 theorem restrictedFinAddEquiv_eq_restrictedLift :
     (splitSeries).toRingHom =
       restrictedLift (φ := algebraMap R Series[Series[R, k], m])

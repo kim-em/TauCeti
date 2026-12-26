@@ -22,91 +22,101 @@ import TauCeti.Topology.UniformSpace.UniformConvergence.Weighted
 import TauCeti.Data.Finsupp.MonomialOrder.Basic
 import TauCeti.Topology.Order.OrderClosed
 import TauCeti.RingTheory.MvPowerSeries.Rename
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss norm on multivariate restricted power series
 
-For positive polyradii `c : σ → ℝ`, the restricted-series subring of
-`MvPowerSeries σ R` carries the Gauss norm, the supremum of the weighted coefficient norms
-`‖aₜ‖ * ∏ i ∈ t.support, c i ^ t i`. Over an ultrametric normed ring this makes it a normed
-ring, complete when the coefficient ring is complete. A multiplicative coefficient norm gives
-a multiplicative Gauss norm. These structures let multivariate Tate algebras serve as coefficient
-rings for Weierstrass division in another variable.
+For positive polyradii $`c : \sigma \to \mathbb{R}`, the restricted-series subring of
+{forward_lean}`MvPowerSeries σ R` carries the Gauss norm, the supremum of the weighted coefficient
+norms $`\|a_t\| \cdot \prod_{i \in \operatorname{support}(t)} c(i)^{t(i)}`. Over an ultrametric
+normed ring this makes it a normed ring, complete when the coefficient ring is complete. A
+multiplicative coefficient norm gives a multiplicative Gauss norm. These structures let multivariate
+Tate algebras serve as coefficient rings for Weierstrass division in another variable.
 
 No finiteness assumption on the variable type is needed: restrictedness is convergence of the
 coefficients along the cofinite filter on the exponent set.
 
-The construction follows `TauCeti.RingTheory.PowerSeries.TateAlgebra`, using Mathlib's
-multivariate restricted-series subring and Gauss norm. Multiplicativity selects a largest
-Gauss-norm-achieving exponent in a lexicographic order; its product coefficient has a unique
-largest summand, so Mathlib's dominant-antidiagonal theorem applies.
+The construction follows {module -checked}`TauCeti.RingTheory.PowerSeries.TateAlgebra`, using
+Mathlib's multivariate restricted-series subring and Gauss norm. Multiplicativity selects a largest
+Gauss-norm-achieving exponent in a lexicographic order; its product coefficient has a unique largest
+summand, so Mathlib's dominant-antidiagonal theorem applies.
 
 ## Main results
 
-* `MvPowerSeries.uniformContinuous_coeff_isRestrictedSubring`: coefficient maps are uniformly
-  continuous for the Gauss norm at arbitrary positive polyradii.
-* `MvPowerSeries.norm_eq_gaussNorm`: the norm is the Gauss norm at the chosen polyradii.
-* `MvPowerSeries.norm_le_iff`: a norm bound is equivalent to bounds on every weighted coefficient.
-* `MvPowerSeries.IsRestricted.of_norm_coeff_le` and
-  `TauCeti.MvPowerSeries.norm_le_mul_of_norm_coeff_le`: a coefficientwise norm bound against a
-  restricted series preserves restrictedness and gives the same Gauss-norm bound, even across
-  different coefficient rings; `TauCeti.MvPowerSeries.norm_eq_of_norm_coeff_eq`: equal coefficient
-  norms give equal Gauss norms.
-* `MvPowerSeries.IsRestricted.X_mul`: multiplying a restricted series by a variable keeps it
-  restricted, without ultrametricity, and `MvPowerSeries.isRestricted_X_mul_iff`: at a variable of
-  nonzero radius, the converse holds too.
-* `MvPowerSeries.norm_lt_iff`: since the norm is attained, the same holds for strict bounds.
-* `MvPowerSeries.norm_coeff_le_norm` and `MvPowerSeries.exists_norm_coeff_eq_norm`: at unit
-  polyradius the norm is the largest coefficient norm, and it is attained.
-* `TauCeti.MvPowerSeries.exists_isUnit_and_norm_eq`: at unit polyradius over a division ring,
-  the Gauss norm of a nonzero series is the norm of a unit.
-* `MvPowerSeries.norm_eq_norm_constantCoeff_of_norm_coeff_mul_prod_le`: a constant coefficient
-  dominating every other weighted coefficient attains the Gauss norm.
-* `MvPowerSeries.IsRestricted.exists_achievesGaussNorm_max`: a nonzero restricted series has a
-  largest norm-achieving exponent for any monomial order, and
-  `MvPowerSeries.IsRestricted.norm_coeff_mul_norm_coeff_lt`: the product of the coefficients at
-  such exponents of two series dominates every other summand of the product coefficient;
-  `MvPowerSeries.IsRestricted.exists_norm_coeff_mul_norm_coeff_lt` chooses such exponents.
-* `MvPowerSeries.IsRestricted.finite_setOfPred_achievesGaussNorm`: a nonzero restricted series
-  attains its Gauss norm at finitely many exponents.
-* `MvPowerSeries.IsRestricted.exists_achievesGaussNorm` and
-  `MvPowerSeries.exists_norm_coeff_mul_prod_gap`: a restricted series attains its norm, and its
-  smaller weighted coefficient norms stay below a constant smaller than its norm.
-* The restricted-series subring inherits `CompleteSpace`, `IsUltrametricDist`, and
-  `NormMulClass` from its coefficient ring.
-* `MvPowerSeries.dense_setOfPred_coe_eq_sum_monomial`: polynomials all of whose coefficients lie
-  in a dense subset of the coefficient ring are dense, and so is the additive subgroup generated by
-  the monomials with such coefficients (`MvPowerSeries.dense_closure_monomial`).
-* `MvPowerSeries.IsRestricted.rename_of_injective`: renaming along an embedding preserves
+* {forward}`MvPowerSeries.uniformContinuous_coeff_isRestrictedSubring`: coefficient maps are
+  uniformly continuous for the Gauss norm at arbitrary positive polyradii.
+* {forward}`MvPowerSeries.norm_eq_gaussNorm`: the norm is the Gauss norm at the chosen polyradii.
+* {forward}`MvPowerSeries.norm_le_iff`: a norm bound is equivalent to bounds on every weighted
+  coefficient.
+* {forward}`MvPowerSeries.IsRestricted.of_norm_coeff_le` and
+  {forward}`TauCeti.MvPowerSeries.norm_le_mul_of_norm_coeff_le`: a coefficientwise norm bound
+  against a restricted series preserves restrictedness and gives the same Gauss-norm bound, even
+  across different coefficient rings; {forward}`TauCeti.MvPowerSeries.norm_eq_of_norm_coeff_eq`:
+  equal coefficient norms give equal Gauss norms.
+* {forward}`MvPowerSeries.IsRestricted.X_mul`: multiplying a restricted series by a variable keeps
+  it restricted, without ultrametricity, and {forward}`MvPowerSeries.isRestricted_X_mul_iff`: at a
+  variable of nonzero radius, the converse holds too.
+* {forward}`MvPowerSeries.norm_lt_iff`: since the norm is attained, the same holds for strict
+  bounds.
+* {forward}`MvPowerSeries.norm_coeff_le_norm` and
+  {forward}`MvPowerSeries.exists_norm_coeff_eq_norm`: at unit polyradius the norm is the largest
+  coefficient norm, and it is attained.
+* {forward}`TauCeti.MvPowerSeries.exists_isUnit_and_norm_eq`: at unit polyradius over a division
+  ring, the Gauss norm of a nonzero series is the norm of a unit.
+* {forward}`MvPowerSeries.norm_eq_norm_constantCoeff_of_norm_coeff_mul_prod_le`: a constant
+  coefficient dominating every other weighted coefficient attains the Gauss norm.
+* {forward}`MvPowerSeries.IsRestricted.exists_achievesGaussNorm_max`: a nonzero restricted series
+  has a largest norm-achieving exponent for any monomial order, and
+  {forward}`MvPowerSeries.IsRestricted.norm_coeff_mul_norm_coeff_lt`: the product of the
+  coefficients at such exponents of two series dominates every other summand of the product
+  coefficient; {forward}`MvPowerSeries.IsRestricted.exists_norm_coeff_mul_norm_coeff_lt` chooses
+  such exponents.
+* {forward}`MvPowerSeries.IsRestricted.finite_setOfPred_achievesGaussNorm`: a nonzero restricted
+  series attains its Gauss norm at finitely many exponents.
+* {forward}`MvPowerSeries.IsRestricted.exists_achievesGaussNorm` and
+  {forward}`MvPowerSeries.exists_norm_coeff_mul_prod_gap`: a restricted series attains its norm, and
+  its smaller weighted coefficient norms stay below a constant smaller than its norm.
+* The restricted-series subring inherits {name}`CompleteSpace`, {name}`IsUltrametricDist`, and
+  {name}`NormMulClass` from its coefficient ring.
+* {forward}`MvPowerSeries.dense_setOfPred_coe_eq_sum_monomial`: polynomials all of whose
+  coefficients lie in a dense subset of the coefficient ring are dense, and so is the additive
+  subgroup generated by the monomials with such coefficients
+  ({forward}`MvPowerSeries.dense_closure_monomial`).
+* {forward}`MvPowerSeries.IsRestricted.rename_of_injective`: renaming along an embedding preserves
   restrictedness at the reindexed polyradii.
-* `MvPowerSeries.isRestricted_renameEquiv_iff`: renaming the variables along an equivalence
-  reindexes the polyradii, and `MvPowerSeries.IsRestricted.renameAlgEquiv` is the resulting
-  algebra isomorphism of restricted-series subrings; `MvPowerSeries.IsRestricted.renameAlgEquivOfEq`
-  takes source polyradii only propositionally equal to the reindexed ones.
-* `MvPowerSeries.IsRestricted.coeff_renameAlgEquiv`: renaming moves each coefficient along `e`;
-  `MvPowerSeries.IsRestricted.renameAlgEquiv_X`: it sends `X i` to `X (e i)`; and
-  `TauCeti.MvPowerSeries.renameAlgEquiv_polynomialToRestricted`: it extends the renaming of
+* {forward}`MvPowerSeries.isRestricted_renameEquiv_iff`: renaming the variables along an equivalence
+  reindexes the polyradii, and {forward}`MvPowerSeries.IsRestricted.renameAlgEquiv` is the resulting
+  algebra isomorphism of restricted-series subrings;
+  {forward}`MvPowerSeries.IsRestricted.renameAlgEquivOfEq` takes source polyradii only
+  propositionally equal to the reindexed ones.
+* {forward}`MvPowerSeries.IsRestricted.coeff_renameAlgEquiv`: renaming moves each coefficient along
+  $`e`; {forward}`MvPowerSeries.IsRestricted.renameAlgEquiv_X`: it sends $`X(i)` to $`X(e(i))`; and
+  {forward}`TauCeti.MvPowerSeries.renameAlgEquiv_polynomialToRestricted`: it extends the renaming of
   polynomials.
-* `MvPowerSeries.IsRestricted.renameAlgEquivOfEq_refl`,
-  `MvPowerSeries.IsRestricted.renameAlgEquivOfEq_trans` and
-  `MvPowerSeries.IsRestricted.renameAlgEquivOfEq_symm`: the identity, composition and inverse laws
-  of renaming.
-* `MvPowerSeries.IsRestricted.isEmptyEquiv`: without variables, the constant coefficient is an
-  isometric `R`-algebra isomorphism from restricted series to `R`.
-* `MvPowerSeries.mk_monomial_eq_algebraMap_mul_prod`: a restricted monomial `r Xᵗ` is the constant
-  `r` times the product of the variables.
-* The restricted-series subring is an algebra over every algebra `S` of coefficients, through the
-  constant series, and over a normed field `K` restricted series over a normed `K`-algebra form a
-  `NormedAlgebra` over `K`.
-* `TauCeti.MvPowerSeries.polynomialToRestricted`: the inclusion of polynomials as an algebra
-  homomorphism into restricted series, which is bijective over a discrete coefficient ring when
-  `∀ i, 1 ≤ c i` (`TauCeti.MvPowerSeries.polynomialToRestricted_bijective_of_discreteTopology`).
-* `TauCeti.MvPowerSeries.not_finite_isRestrictedSubring`: over a nontrivial ring, restricted
-  series in at least one variable do not form a finitely generated module.
+* {forward}`MvPowerSeries.IsRestricted.renameAlgEquivOfEq_refl`,
+  {forward}`MvPowerSeries.IsRestricted.renameAlgEquivOfEq_trans` and
+  {forward}`MvPowerSeries.IsRestricted.renameAlgEquivOfEq_symm`: the identity, composition and
+  inverse laws of renaming.
+* {forward}`MvPowerSeries.IsRestricted.isEmptyEquiv`: without variables, the constant coefficient is
+  an isometric $`R`-algebra isomorphism from restricted series to $`R`.
+* {forward}`MvPowerSeries.mk_monomial_eq_algebraMap_mul_prod`: a restricted monomial $`r X^t` is the
+  constant $`r` times the product of the variables.
+* The restricted-series subring is an algebra over every algebra $`S` of coefficients, through the
+  constant series, and over a normed field $`K` restricted series over a normed $`K`-algebra form a
+  {name}`NormedAlgebra` over $`K`.
+* {forward}`TauCeti.MvPowerSeries.polynomialToRestricted`: the inclusion of polynomials as an
+  algebra homomorphism into restricted series, which is bijective over a discrete coefficient ring
+  when $`\forall i,\ 1 \le c(i)`
+  ({forward}`TauCeti.MvPowerSeries.polynomialToRestricted_bijective_of_discreteTopology`).
+* {forward}`TauCeti.MvPowerSeries.not_finite_isRestrictedSubring`: over a nontrivial ring,
+  restricted series in at least one variable do not form a finitely generated module.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1 and §5.2.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1 and §5.2.1.
 -/
 
 public section
@@ -131,13 +141,14 @@ theorem IsRestricted.hasGaussNorm {c : σ → ℝ} {f : MvPowerSeries σ R}
     (hf : IsRestricted c f) : HasGaussNorm norm c f :=
   hf.bddAbove_range_of_cofinite
 
-/-- The weights `∏ i, |c i| ^ t i` of the absolute polyradii are nonnegative. -/
+/-- The weights $`\prod_i |c(i)|^{t(i)}` of the absolute polyradii are nonnegative. -/
 theorem prod_abs_pow_nonneg {c : σ → ℝ} (t : σ →₀ ℕ) : 0 ≤ t.prod (|c| · ^ ·) :=
   Finset.prod_nonneg fun _ _ ↦ pow_nonneg (abs_nonneg _) _
 
-/-- If each coefficient norm of `f` is bounded by `C` times the corresponding coefficient norm of a
-restricted series `g`, then `f` is restricted at the same polyradius. Neither positivity of the
-polyradii nor ultrametricity is needed, and the two series may have different coefficient rings. -/
+/-- If each coefficient norm of {lean}`f` is bounded by {name}`C` times the corresponding
+coefficient norm of a restricted series {lean}`g`, then {lean}`f` is restricted at the same
+polyradius. Neither positivity of the polyradii nor ultrametricity is needed, and the two series may
+have different coefficient rings. -/
 theorem IsRestricted.of_norm_coeff_le {S : Type*} [NormedRing S] {c : σ → ℝ}
     {f : MvPowerSeries σ R} {g : MvPowerSeries σ S} {C : ℝ} (hg : IsRestricted c g)
     (h : ∀ t, ‖coeff t f‖ ≤ C * ‖coeff t g‖) : IsRestricted c f := by
@@ -147,8 +158,8 @@ theorem IsRestricted.of_norm_coeff_le {S : Type*} [NormedRing S] {c : σ → ℝ
   rw [← mul_assoc]
   exact mul_le_mul_of_nonneg_right (h t) (prod_abs_pow_nonneg t)
 
-/-- At an exponent `eᵢ + t` divisible by `Xᵢ`, the weighted coefficient of `Xᵢ f` is `c i` times
-the weighted coefficient of `f` at `t`. -/
+/-- At an exponent $`e_i + t` divisible by $`X_i`, the weighted coefficient of $`X_i f` is
+{lean}`c i` times the weighted coefficient of {lean}`f` at {lean}`t`. -/
 private theorem norm_coeff_single_add_X_mul_mul_prod (c : σ → ℝ) (i : σ) (f : MvPowerSeries σ R)
     (t : σ →₀ ℕ) : ‖coeff (Finsupp.single i 1 + t) (X i * f)‖ *
       (Finsupp.single i 1 + t).prod (c · ^ ·) = c i * (‖coeff t f‖ * t.prod (c · ^ ·)) := by
@@ -160,9 +171,9 @@ private theorem norm_coeff_single_add_X_mul_mul_prod (c : σ → ℝ) (i : σ) (
   ring
 
 /-- Multiplying a restricted series by a variable keeps it restricted, at every polyradius and
-without ultrametricity (which Mathlib's `MvPowerSeries.IsRestricted.mul` needs): the weighted
-coefficients of `Xᵢ f` vanish at the exponents not divisible by `Xᵢ`, and at the others they are
-those of `f`, shifted by `Xᵢ` and multiplied by `c i`. -/
+without ultrametricity (which Mathlib's {name}`MvPowerSeries.IsRestricted.mul` needs): the weighted
+coefficients of $`X_i f` vanish at the exponents not divisible by $`X_i`, and at the others they are
+those of {lean}`f`, shifted by $`X_i` and multiplied by {lean}`c i`. -/
 theorem IsRestricted.X_mul {c : σ → ℝ} {f : MvPowerSeries σ R} (hf : IsRestricted c f) (i : σ) :
     IsRestricted c (X i * f) := by
   classical
@@ -180,8 +191,9 @@ theorem IsRestricted.X_mul {c : σ → ℝ} {f : MvPowerSeries σ R} (hf : IsRes
   · exact (ht (by simpa [X, coeff_monomial_mul, hle] using mem_of_mem_nhds hs)).elim
 
 /-- Multiplying by a variable whose radius is nonzero neither creates nor destroys restrictedness:
-the weighted coefficients of `f` are those of `Xᵢ f`, shifted by `Xᵢ` and divided by `c i`. The
-direction from `f` to `Xᵢ f` needs no hypothesis on `c i` (`MvPowerSeries.IsRestricted.X_mul`). -/
+the weighted coefficients of {lean}`f` are those of $`X_i f`, shifted by $`X_i` and divided by
+{lean}`c i`. The direction from {lean}`f` to $`X_i f` needs no hypothesis on {lean}`c i`
+({name}`MvPowerSeries.IsRestricted.X_mul`). -/
 theorem isRestricted_X_mul_iff {c : σ → ℝ} {i : σ} (hc : c i ≠ 0) {f : MvPowerSeries σ R} :
     IsRestricted c (X i * f) ↔ IsRestricted c f := by
   refine ⟨fun h ↦ ?_, fun h ↦ h.X_mul i⟩
@@ -199,7 +211,7 @@ theorem IsRestricted.subring_abs [IsUltrametricDist R] (c : σ → ℝ) :
 
 variable [IsUltrametricDist R] {c : σ → ℝ} [hc : ∀ i, Fact (0 < c i)]
 
-/-- At positive polyradii, the weight `∏ i, c i ^ t i` of an exponent is positive. -/
+/-- At positive polyradii, the weight $`\prod_i c(i)^{t(i)}` of an exponent is positive. -/
 theorem prod_pow_pos (t : σ →₀ ℕ) : 0 < t.prod (c · ^ ·) :=
   Finset.prod_pos fun i _ ↦ pow_pos (hc i).out _
 
@@ -258,7 +270,7 @@ theorem norm_constantCoeff_le (f : IsRestricted.subring (R := R) c) :
     ‖constantCoeff (f : MvPowerSeries σ R)‖ ≤ ‖f‖ := by
   simpa [coeff_zero_eq_constantCoeff_apply] using norm_coeff_mul_prod_le f 0
 
-/-- Coefficient maps are uniformly continuous for the Gauss norm, with bound `(cᵗ)⁻¹`. -/
+/-- Coefficient maps are uniformly continuous for the Gauss norm, with bound $`(c^t)^{-1}`. -/
 theorem uniformContinuous_coeff_isRestrictedSubring (t : σ →₀ ℕ) :
     UniformContinuous fun f : IsRestricted.subring (R := R) c ↦ coeff t (f : MvPowerSeries σ R) :=
   AddMonoidHomClass.uniformContinuous_of_bound
@@ -267,8 +279,8 @@ theorem uniformContinuous_coeff_isRestrictedSubring (t : σ →₀ ℕ) :
       rw [inv_mul_eq_div, le_div_iff₀ (prod_pow_pos t)]
       exact norm_coeff_mul_prod_le f t
 
-/-- **Coefficients are continuous for the Gauss norm**: the coefficient of `Xᵗ` is bounded by
-`(cᵗ)⁻¹` times the Gauss norm. -/
+/-- *Coefficients are continuous for the Gauss norm*: the coefficient of $`X^t` is bounded by
+$`(c^t)^{-1}` times the Gauss norm. -/
 theorem continuous_coeff_isRestrictedSubring (t : σ →₀ ℕ) :
     Continuous fun f : IsRestricted.subring (R := R) c ↦ coeff t (f : MvPowerSeries σ R) :=
   (uniformContinuous_coeff_isRestrictedSubring t).continuous
@@ -294,7 +306,7 @@ theorem norm_eq_norm_constantCoeff_of_norm_coeff_mul_prod_le
     · exact h t ht
   · exact norm_constantCoeff_le f
 
-/-- **The norm gap of a restricted series.** The weighted coefficient norms of a nonzero
+/-- *The norm gap of a restricted series.* The weighted coefficient norms of a nonzero
 restricted series that are smaller than its norm are bounded by a constant smaller than its
 norm: only finitely many of them exceed half the norm. -/
 theorem exists_norm_coeff_mul_prod_gap (f : IsRestricted.subring (R := R) c) (hf : f ≠ 0) :
@@ -386,7 +398,7 @@ theorem _root_.TauCeti.MvPowerSeries.exists_isUnit_and_norm_eq {K : Type*} [Norm
   refine ⟨C' (coeff t (f : MvPowerSeries σ K)), (Units.mk0 _ hu).isUnit.map C', ?_⟩
   rw [hC', norm_C, ht]
 
-/-- Each variable has norm equal to its radius when the coefficient norm of `1` is `1`. -/
+/-- Each variable has norm equal to its radius when the coefficient norm of $`1` is $`1`. -/
 @[simp]
 theorem norm_X [NormOneClass R] (i : σ) :
     ‖(⟨X i, isRestricted_monomial c (Finsupp.single i 1) (1 : R)⟩ :
@@ -394,9 +406,9 @@ theorem norm_X [NormOneClass R] (i : σ) :
   classical
   simp [X]
 
-/-- **Polynomials with coefficients in a dense subset are dense**: every element of `R{X/c}` is a
-limit of finite sums `∑_{t ∈ F} bₜ Xᵗ` of monomials whose coefficients `bₜ` all lie in a given
-dense subset `s` of `R`. -/
+/-- *Polynomials with coefficients in a dense subset are dense*: every element of $`R\{X/c\}` is a
+limit of finite sums $`\sum_{t \in F} b_t X^t` of monomials whose coefficients $`b_t` all lie in a
+given dense subset {lean}`s` of {lean}`R`. -/
 theorem dense_setOfPred_coe_eq_sum_monomial {s : Set R} (hs : Dense s) :
     Dense {f : IsRestricted.subring (R := R) c | ∃ (F : Finset (σ →₀ ℕ)) (b : (σ →₀ ℕ) → R),
       (∀ t ∈ F, b t ∈ s) ∧ (f : MvPowerSeries σ R) = ∑ t ∈ F, monomial t (b t)} := by
@@ -427,8 +439,8 @@ theorem dense_setOfPred_coe_eq_sum_monomial {s : Set R} (hs : Dense s) :
   · exact (ha t).le
   · simpa [w] using (not_le.mp fun h ↦ ht (hF.mem_toFinset.mpr h)).le
 
-/-- **Polynomials are dense in the restricted series**: the additive subgroup generated by the
-monomials whose coefficients lie in a given dense subset of `R` is dense. -/
+/-- *Polynomials are dense in the restricted series*: the additive subgroup generated by the
+monomials whose coefficients lie in a given dense subset of {lean}`R` is dense. -/
 theorem dense_closure_monomial {s : Set R} (hs : Dense s) :
     Dense (AddSubgroup.closure ((fun x : (σ →₀ ℕ) × R ↦
       (⟨monomial x.1 x.2, isRestricted_monomial c x.1 x.2⟩ : IsRestricted.subring (R := R) c)) ''
@@ -449,7 +461,7 @@ instance : IsUltrametricDist (IsRestricted.subring (R := R) c) :=
       (fun i ↦ (hc i).out.le) norm_nonneg
       IsUltrametricDist.isNonarchimedean_norm f.property.hasGaussNorm g.property.hasGaussNorm
 
-/-- The Gauss norm preserves the norm of `1` from the coefficient ring. -/
+/-- The Gauss norm preserves the norm of $`1` from the coefficient ring. -/
 instance [NormOneClass R] : NormOneClass
     (IsRestricted.subring (R := R) c) where
   norm_one := by
@@ -479,8 +491,8 @@ instance [CompleteSpace R] : CompleteSpace
   exact hN k hk t
 
 omit [IsUltrametricDist R] in
-/-- A nonzero restricted series has a largest exponent, for a monomial order `m`, achieving its
-Gauss norm: at all larger exponents the weighted coefficient norm is smaller. This tie breaking
+/-- A nonzero restricted series has a largest exponent, for a monomial order {lean}`m`, achieving
+its Gauss norm: at all larger exponents the weighted coefficient norm is smaller. This tie breaking
 isolates one product summand. -/
 theorem IsRestricted.exists_achievesGaussNorm_max (m : MonomialOrder σ) {f : MvPowerSeries σ R}
     (hf : IsRestricted c f) (hf0 : f ≠ 0) :
@@ -531,7 +543,8 @@ theorem IsRestricted.coeff_ne_zero_of_achievesGaussNorm {f : MvPowerSeries σ R}
 
 omit [IsUltrametricDist R] in
 /-- A nonzero restricted series attains its Gauss norm at only finitely many exponents. By
-`MvPowerSeries.IsRestricted.exists_achievesGaussNorm` this set of exponents is also nonempty. -/
+{name}`MvPowerSeries.IsRestricted.exists_achievesGaussNorm` this set of exponents is also nonempty.
+-/
 theorem IsRestricted.finite_setOfPred_achievesGaussNorm {f : MvPowerSeries σ R}
     (hf : IsRestricted c f) (hf0 : f ≠ 0) : {t | AchievesGaussNorm norm c f t}.Finite := by
   have h := hf.eventually (gt_mem_nhds (hf.gaussNorm_pos hf0))
@@ -539,10 +552,10 @@ theorem IsRestricted.finite_setOfPred_achievesGaussNorm {f : MvPowerSeries σ R}
   exact h.subset fun t ht ↦ ht.ge
 
 omit [IsUltrametricDist R] in
-/-- **The dominant product summand.** Let `i` and `j` be the largest exponents, for a monomial
-order `m`, at which restricted series `f` and `g` attain their Gauss norms. Every other
-summand `coeff p.1 f * coeff p.2 g` of the coefficient of `f * g` at `i + j` has a strictly
-smaller product of coefficient norms than `coeff i f * coeff j g`. -/
+/-- *The dominant product summand.* Let {lean}`i` and {lean}`j` be the largest exponents, for a
+monomial order {lean}`m`, at which restricted series {lean}`f` and {lean}`g` attain their Gauss
+norms. Every other summand {lean}`coeff p.1 f * coeff p.2 g` of the coefficient of $`f \cdot g` at
+$`i + j` has a strictly smaller product of coefficient norms than {lean}`coeff i f * coeff j g`. -/
 theorem IsRestricted.norm_coeff_mul_norm_coeff_lt [DecidableEq σ] (m : MonomialOrder σ)
     {f g : MvPowerSeries σ R} (hf : IsRestricted c f) (hg : IsRestricted c g)
     {i j : σ →₀ ℕ} (hi : AchievesGaussNorm norm c f i)
@@ -596,10 +609,11 @@ theorem IsRestricted.norm_coeff_mul_norm_coeff_lt [DecidableEq σ] (m : Monomial
     _ = _ := by ring
 
 omit [IsUltrametricDist R] in
-/-- **A dominant product summand exists.** Nonzero restricted series `f` and `g` attain their
-Gauss norms at exponents `i` and `j` that are not attained at any proper multiple
-`i + s` or `j + s`, and such that `coeff i f * coeff j g` has a strictly larger product of
-coefficient norms than every other summand of the coefficient of `f * g` at `i + j`. -/
+/-- *A dominant product summand exists.* Nonzero restricted series {lean}`f` and {lean}`g` attain
+their Gauss norms at exponents $`i` and $`j` that are not attained at any proper multiple $`i + s`
+or $`j + s`, and such that $`\operatorname{coeff}(i, f) \cdot \operatorname{coeff}(j, g)` has a
+strictly larger product of coefficient norms than every other summand of the coefficient of
+$`f \cdot g` at $`i + j`. -/
 theorem IsRestricted.exists_norm_coeff_mul_norm_coeff_lt [DecidableEq σ] {f g : MvPowerSeries σ R}
     (hf : IsRestricted c f) (hg : IsRestricted c g) (hf0 : f ≠ 0) (hg0 : g ≠ 0) :
     ∃ i j, AchievesGaussNorm norm c f i ∧ AchievesGaussNorm norm c g j ∧
@@ -645,13 +659,14 @@ section NormedCommRing
 
 variable {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : σ → ℝ}
 
-/-- Restricted series form an algebra over every algebra `S` of coefficients, via the
-constant-series embedding. For `S = R` this is the coefficient algebra. -/
+/-- Restricted series form an algebra over every algebra {lean}`S` of coefficients, via the
+constant-series embedding. For $`S = R` this is the coefficient algebra. -/
 noncomputable instance instAlgebraIsRestrictedSubring {S : Type*} [CommSemiring S]
     [Algebra S R] : Algebra S (IsRestricted.subring (R := R) c) :=
   ((C.codRestrict _ (isRestricted_C c)).comp (algebraMap S R)).toAlgebra
 
-/-- The algebra structures over `S` and over the coefficients `R` form a scalar tower. -/
+/-- The algebra structures over {lean}`S` and over the coefficients {lean}`R` form a scalar tower.
+-/
 instance {S : Type*} [CommSemiring S] [Algebra S R] :
     IsScalarTower S R (IsRestricted.subring (R := R) c) :=
   IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
@@ -661,7 +676,7 @@ instance {S : Type*} [CommSemiring S] [Algebra S R] :
 theorem coe_algebraMap_isRestrictedSubring (r : R) :
     (algebraMap R (IsRestricted.subring (R := R) c) r : MvPowerSeries σ R) = C r := (rfl)
 
-/-- The coefficient algebra map sends `r` to the constant restricted series `C r`. -/
+/-- The coefficient algebra map sends {lean}`r` to the constant restricted series {lean}`C r`. -/
 theorem algebraMap_isRestrictedSubring_eq_mk_C (r : R) :
     algebraMap R (IsRestricted.subring (R := R) c) r = ⟨C r, isRestricted_C c r⟩ :=
   Subtype.ext (coe_algebraMap_isRestrictedSubring r)
@@ -673,9 +688,9 @@ theorem algebraMap_isRestrictedSubring_surjective [IsEmpty σ] :
   ⟨r, Subtype.ext hr⟩
 
 variable (c) in
-/-- **Restricted series in no variables.** Without variables every series is restricted and
-constant, so Mathlib's `MvPowerSeries.isEmptyEquiv`, the constant coefficient, restricts to an
-`R`-algebra isomorphism from restricted series to the coefficient ring. -/
+/-- *Restricted series in no variables.* Without variables every series is restricted and
+constant, so Mathlib's {name}`MvPowerSeries.isEmptyEquiv`, the constant coefficient, restricts to an
+{lean}`R`-algebra isomorphism from restricted series to the coefficient ring. -/
 noncomputable def IsRestricted.isEmptyEquiv [IsEmpty σ] :
     IsRestricted.subring (R := R) c ≃ₐ[R] R where
   toFun f := constantCoeff (f : MvPowerSeries σ R)
@@ -698,7 +713,8 @@ theorem IsRestricted.isEmptyEquiv_symm_apply [IsEmpty σ] (r : R) :
     (isEmptyEquiv c).symm r = algebraMap R (IsRestricted.subring (R := R) c) r := by
   simp [AlgEquiv.symm_apply_eq]
 
-/-- A restricted monomial `r Xᵗ` is the constant `r` times the monomial `Xᵗ` in the variables. -/
+/-- A restricted monomial $`r X^t` is the constant {lean}`r` times the monomial $`X^t` in the
+variables. -/
 theorem mk_monomial_eq_algebraMap_mul_prod (t : σ →₀ ℕ) (r : R) :
     (⟨monomial t r, isRestricted_monomial c t r⟩ : IsRestricted.subring (R := R) c) =
       algebraMap R _ r * t.prod fun i k ↦
@@ -730,7 +746,7 @@ instance : IsBoundedSMul R (IsRestricted.subring (R := R) c) :=
     simpa only [Algebra.smul_def, norm_algebraMap_isRestrictedSubring] using
       norm_mul_le (algebraMap R (IsRestricted.subring (R := R) c) a) f
 
-/-- A scalar multiple `a Xᵢ` of a variable has Gauss norm `‖a‖ cᵢ`. -/
+/-- A scalar multiple $`a X_i` of a variable has Gauss norm $`\|a\| c_i`. -/
 @[simp]
 theorem norm_smul_X (a : R) (i : σ) :
     ‖a • (⟨X i, isRestricted_monomial c (Finsupp.single i 1) (1 : R)⟩ :
@@ -778,9 +794,9 @@ theorem IsRestricted.rename_of_injective (e : σ ↪ τ) {c : τ → ℝ}
   intro hu
   exact ht (by simpa [Finsupp.prod_embDomain, Function.comp_def] using hu)
 
-/-- **Restrictedness is invariant under renaming the variables.** Renaming along an equivalence
-`e : σ ≃ τ` gives a series restricted at the polyradii `c` exactly when the original series is
-restricted at the reindexed polyradii `c ∘ e`. -/
+/-- *Restrictedness is invariant under renaming the variables.* Renaming along an equivalence
+$`e : \sigma \simeq \tau` gives a series restricted at the polyradii {lean}`c` exactly when the
+original series is restricted at the reindexed polyradii $`c \circ e`. -/
 theorem isRestricted_renameEquiv_iff (e : σ ≃ τ) {c : τ → ℝ} {f : MvPowerSeries σ R} :
     IsRestricted c (renameEquiv R e f) ↔ IsRestricted (c ∘ e) f := by
   rw [IsRestricted, IsRestricted, weightedCoeff_renameEquiv,
@@ -789,22 +805,22 @@ theorem isRestricted_renameEquiv_iff (e : σ ≃ τ) {c : τ → ℝ} {f : MvPow
 
 variable [IsUltrametricDist R]
 
-/-- **Renaming the variables of restricted series.** Renaming along an equivalence `e : σ ≃ τ` is
-an `R`-algebra isomorphism from the series restricted at the reindexed polyradii `c ∘ e` to the
-series restricted at `c`. -/
+/-- *Renaming the variables of restricted series.* Renaming along an equivalence
+$`e : \sigma \simeq \tau` is an {lean}`R`-algebra isomorphism from the series restricted at the
+reindexed polyradii $`c \circ e` to the series restricted at {lean}`c`. -/
 noncomputable def IsRestricted.renameAlgEquiv (e : σ ≃ τ) (c : τ → ℝ) :
     IsRestricted.subring (R := R) (c ∘ e) ≃ₐ[R] IsRestricted.subring (R := R) c :=
   AlgEquiv.ofCommutes (e := (renameEquiv R e).toRingEquiv.restrict _ _ fun _ ↦
     (isRestricted_renameEquiv_iff e).symm) fun r ↦ Subtype.ext (rename_C _ r)
 
-/-- The renaming isomorphism of restricted series is `MvPowerSeries.renameEquiv` on the
+/-- The renaming isomorphism of restricted series is {name}`MvPowerSeries.renameEquiv` on the
 underlying series. -/
 @[simp]
 theorem IsRestricted.coe_renameAlgEquiv (e : σ ≃ τ) (c : τ → ℝ)
     (f : IsRestricted.subring (R := R) (c ∘ e)) :
     (renameAlgEquiv e c f : MvPowerSeries τ R) = renameEquiv R e f := (rfl)
 
-/-- The inverse renaming isomorphism is renaming along `e.symm` on the underlying series. -/
+/-- The inverse renaming isomorphism is renaming along {lean}`e.symm` on the underlying series. -/
 @[simp]
 theorem IsRestricted.coe_renameAlgEquiv_symm (e : σ ≃ τ) (c : τ → ℝ)
     (f : IsRestricted.subring (R := R) c) :
@@ -812,15 +828,15 @@ theorem IsRestricted.coe_renameAlgEquiv_symm (e : σ ≃ τ) (c : τ → ℝ)
   rw [← renameEquiv_symm, AlgEquiv.eq_symm_apply, ← coe_renameAlgEquiv,
     AlgEquiv.apply_symm_apply]
 
-/-- **Coefficients of a renamed restricted series.** The coefficient at an exponent `u` on `τ` is
-the original coefficient at `u` transported back along `e`. -/
+/-- *Coefficients of a renamed restricted series.* The coefficient at an exponent {lean}`u` on
+{lean}`τ` is the original coefficient at {lean}`u` transported back along {lean}`e`. -/
 theorem IsRestricted.coeff_renameAlgEquiv (e : σ ≃ τ) (c : τ → ℝ)
     (f : IsRestricted.subring (R := R) (c ∘ e)) (u : τ →₀ ℕ) :
     coeff u (renameAlgEquiv e c f : MvPowerSeries τ R) =
       coeff (u.equivMapDomain e.symm) (f : MvPowerSeries σ R) := by
   simp [← coeff_equivMapDomain_rename e (f : MvPowerSeries σ R), ← Finsupp.equivMapDomain_trans]
 
-/-- Renaming sends the variable `X i` to the variable `X (e i)`. -/
+/-- Renaming sends the variable $`X(i)` to the variable $`X(e(i))`. -/
 @[simp]
 theorem IsRestricted.renameAlgEquiv_X (e : σ ≃ τ) (c : τ → ℝ) (i : σ) :
     renameAlgEquiv e c ⟨X i, isRestricted_X (c ∘ e) i⟩ =
@@ -840,39 +856,41 @@ theorem IsRestricted.norm_renameAlgEquiv (e : σ ≃ τ) (c : τ → ℝ) [∀ i
     gaussNorm, gaussNorm, coe_renameAlgEquiv, ← (Finsupp.equivCongrLeft e).iSup_comp]
   exact congrArg iSup (weightedCoeff_renameEquiv e c (f : MvPowerSeries σ R)).symm
 
-/-- `IsRestricted.renameAlgEquiv` with source polyradii `a` given by an equation `c ∘ e = a`, for
-radii that are only propositionally equal to `c ∘ e`. -/
+/-- {name}`IsRestricted.renameAlgEquiv` with source polyradii {lean}`a` given by an equation
+$`c \circ e = a`, for radii that are only propositionally equal to $`c \circ e`. -/
 noncomputable def IsRestricted.renameAlgEquivOfEq (e : σ ≃ τ) (c : τ → ℝ) {a : σ → ℝ}
     (h : c ∘ e = a) : IsRestricted.subring (R := R) a ≃ₐ[R] IsRestricted.subring (R := R) c := by
   subst h; exact renameAlgEquiv e c
 
-/-- `IsRestricted.renameAlgEquivOfEq` is `MvPowerSeries.renameEquiv` on the underlying series. -/
+/-- {name}`IsRestricted.renameAlgEquivOfEq` is {name}`MvPowerSeries.renameEquiv` on the underlying
+series. -/
 @[simp]
 theorem IsRestricted.coe_renameAlgEquivOfEq (e : σ ≃ τ) (c : τ → ℝ) {a : σ → ℝ}
     (h : c ∘ e = a) (f : IsRestricted.subring (R := R) a) :
     (renameAlgEquivOfEq e c h f : MvPowerSeries τ R) = renameEquiv R e f := by
   subst h; rfl
 
-/-- `IsRestricted.renameAlgEquivOfEq` preserves the Gauss norm. -/
+/-- {name}`IsRestricted.renameAlgEquivOfEq` preserves the Gauss norm. -/
 @[simp]
 theorem IsRestricted.norm_renameAlgEquivOfEq (e : σ ≃ τ) (c : τ → ℝ) [∀ i, Fact (0 < c i)]
     {a : σ → ℝ} [∀ i, Fact (0 < a i)] (h : c ∘ e = a) (f : IsRestricted.subring (R := R) a) :
     ‖renameAlgEquivOfEq e c h f‖ = ‖f‖ := by
   subst h; exact norm_renameAlgEquiv e c f
 
-/-- `IsRestricted.renameAlgEquivOfEq` along the defining equation is
-`IsRestricted.renameAlgEquiv`. -/
+/-- {name}`IsRestricted.renameAlgEquivOfEq` along the defining equation is
+{name}`IsRestricted.renameAlgEquiv`. -/
 @[simp]
 theorem IsRestricted.renameAlgEquivOfEq_rfl (e : σ ≃ τ) (c : τ → ℝ) :
     renameAlgEquivOfEq (R := R) e c rfl = renameAlgEquiv e c := (rfl)
 
-/-- **Renaming along the identity is the identity.** -/
+/-- *Renaming along the identity is the identity.* -/
 @[simp]
 theorem IsRestricted.renameAlgEquivOfEq_refl (c : σ → ℝ) (h : c ∘ Equiv.refl σ = c) :
     renameAlgEquivOfEq (R := R) (Equiv.refl σ) c h = AlgEquiv.refl :=
   AlgEquiv.ext fun f ↦ Subtype.ext <| by simp
 
-/-- **Renaming along `e₁` and then along `e₂` is renaming along the composite `e₁.trans e₂`.** -/
+/-- *Renaming along {lean}`e₁` and then along {lean}`e₂` is renaming along the composite
+{lean}`e₁.trans e₂`.* -/
 @[simp]
 theorem IsRestricted.renameAlgEquivOfEq_trans {υ : Type*} (e₁ : σ ≃ τ) (e₂ : τ ≃ υ)
     {a : σ → ℝ} {b : τ → ℝ} (c : υ → ℝ) (h₁ : b ∘ e₁ = a) (h₂ : c ∘ e₂ = b) :
@@ -883,7 +901,7 @@ theorem IsRestricted.renameAlgEquivOfEq_trans {υ : Type*} (e₁ : σ ≃ τ) (e
     rw [AlgEquiv.trans_apply, coe_renameAlgEquivOfEq, coe_renameAlgEquivOfEq,
       coe_renameAlgEquivOfEq, ← renameEquiv_trans, AlgEquiv.trans_apply]
 
-/-- **The inverse of renaming along `e` is renaming along `e.symm`.** -/
+/-- *The inverse of renaming along {lean}`e` is renaming along {lean}`e.symm`.* -/
 @[simp]
 theorem IsRestricted.renameAlgEquivOfEq_symm (e : σ ≃ τ) (c : τ → ℝ) {a : σ → ℝ}
     (h : c ∘ e = a) :
@@ -896,8 +914,8 @@ theorem IsRestricted.renameAlgEquivOfEq_symm (e : σ ≃ τ) (c : τ → ℝ) {a
     rw [coe_renameAlgEquivOfEq, coe_renameAlgEquivOfEq, ← renameEquiv_symm,
       AlgEquiv.apply_symm_apply]
 
-/-- The inverse of renaming along `e` is renaming along `e.symm`, whose source polyradii `c` are
-only propositionally equal to the reindexed polyradii `(c ∘ e) ∘ e.symm`. -/
+/-- The inverse of renaming along {lean}`e` is renaming along {lean}`e.symm`, whose source polyradii
+{lean}`c` are only propositionally equal to the reindexed polyradii {lean}`(c ∘ e) ∘ e.symm`. -/
 theorem IsRestricted.renameAlgEquiv_symm (e : σ ≃ τ) (c : τ → ℝ) :
     (renameAlgEquiv (R := R) e c).symm =
       renameAlgEquivOfEq e.symm (c ∘ e) (by rw [Function.comp_assoc, Equiv.self_comp_symm,
@@ -922,13 +940,13 @@ section Algebra
 
 variable {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : σ → ℝ}
 
-/-- Over an algebra `S` of coefficients, the algebra map into restricted series sends a scalar to
-the constant series of its image in `R`. -/
+/-- Over an algebra {lean}`S` of coefficients, the algebra map into restricted series sends a scalar
+to the constant series of its image in {lean}`R`. -/
 theorem coe_algebraMap_isRestrictedSubring_apply {S : Type*} [CommSemiring S] [Algebra S R]
     (s : S) : (algebraMap S (IsRestricted.subring (R := R) c) s : MvPowerSeries σ R) =
       C (algebraMap S R s) := (rfl)
 
-/-- Over an algebra `S` of coefficients, scalars act on restricted series coefficientwise. -/
+/-- Over an algebra {lean}`S` of coefficients, scalars act on restricted series coefficientwise. -/
 @[simp]
 theorem coe_smul_isRestrictedSubring {S : Type*} [CommSemiring S] [Algebra S R] (s : S)
     (f : IsRestricted.subring (R := R) c) :
@@ -940,7 +958,7 @@ theorem coe_smul_isRestrictedSubring {S : Type*} [CommSemiring S] [Algebra S R] 
 
 variable (c) in
 /-- The inclusion of polynomials into the algebra of restricted power series: Mathlib's
-`MvPolynomial.toRestricted` as an `R`-algebra homomorphism. -/
+{name}`MvPolynomial.toRestricted` as an {lean}`R`-algebra homomorphism. -/
 noncomputable def polynomialToRestricted :
     MvPolynomial σ R →ₐ[R] IsRestricted.subring (R := R) c where
   __ := MvPolynomial.toRestricted c
@@ -951,7 +969,7 @@ noncomputable def polynomialToRestricted :
 theorem coe_polynomialToRestricted (p : MvPolynomial σ R) :
     (polynomialToRestricted c p : MvPowerSeries σ R) = p := (rfl)
 
-/-- The polynomial inclusion sends `p` to `p` with its restrictedness witness. -/
+/-- The polynomial inclusion sends {lean}`p` to {lean}`p` with its restrictedness witness. -/
 theorem polynomialToRestricted_apply (p : MvPolynomial σ R) :
     polynomialToRestricted c p = ⟨(p : MvPowerSeries σ R), p.isRestricted c⟩ := (rfl)
 
@@ -971,8 +989,8 @@ theorem renameAlgEquiv_polynomialToRestricted {τ : Type*} (e : σ ≃ τ) (c : 
   Subtype.ext <| by simp [rename_coe]
 
 /-- Over a discrete ultrametric normed ring, the polynomial inclusion into restricted series at
-polyradii `c ≥ 1` is bijective: only finitely many weighted coefficient norms can exceed the radius
-of an isolating ball around `0`. -/
+polyradii $`c \ge 1` is bijective: only finitely many weighted coefficient norms can exceed the
+radius of an isolating ball around $`0`. -/
 theorem polynomialToRestricted_bijective_of_discreteTopology [DiscreteTopology R]
     (hc : ∀ i, 1 ≤ c i) :
     Function.Bijective (polynomialToRestricted (R := R) c) := by
@@ -1014,9 +1032,9 @@ section NormedField
 variable {σ K R : Type*} [NormedField K] [NormedCommRing R] [NormedAlgebra K R]
   [IsUltrametricDist R] {c : σ → ℝ} [∀ i, Fact (0 < c i)]
 
-/-- At positive polyradii, restricted series over a normed algebra `R` over a normed field `K`
-form a normed `K`-algebra: scalars act coefficientwise. In particular, restricted series form a
-normed algebra over an ultrametric coefficient field. -/
+/-- At positive polyradii, restricted series over a normed algebra {lean}`R` over a normed field
+{lean}`K` form a normed {lean}`K`-algebra: scalars act coefficientwise. In particular, restricted
+series form a normed algebra over an ultrametric coefficient field. -/
 noncomputable instance instNormedAlgebraIsRestrictedSubring :
     NormedAlgebra K (IsRestricted.subring (R := R) c) where
   toAlgebra := instAlgebraIsRestrictedSubring
@@ -1032,7 +1050,7 @@ noncomputable instance instNormedAlgebraIsRestrictedSubring :
 end NormedField
 
 /-- A coefficientwise norm bound gives the same Gauss-norm bound for restricted series over
-possibly different coefficient rings, at the same positive polyradii. The constant `K` may be
+possibly different coefficient rings, at the same positive polyradii. The constant {lean}`K` may be
 any real number: if it is negative, all coefficients vanish. -/
 theorem norm_le_mul_of_norm_coeff_le {σ R S : Type*}
     [NormedRing R] [IsUltrametricDist R] [NormedRing S] [IsUltrametricDist S]

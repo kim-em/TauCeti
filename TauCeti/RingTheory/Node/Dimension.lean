@@ -12,15 +12,17 @@ import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 import Mathlib.RingTheory.KrullDimension.Regular
 import TauCeti.RingTheory.MvPolynomial.RegularSequence
 
+set_option doc.verso true
+
 /-!
 # Krull dimension of a node at its closed point
 
-Over a Noetherian local ring `R`, the local ring of `xy = a` at the image of `(𝔪_R, x, y)`, for
-instance with `a = πⁿ`, has Krull dimension `dim R + 1` whenever that image is prime; over a
-discrete valuation ring it has dimension two. The node equation is a nonzerodivisor of the
-polynomial ring over any commutative ring, so it cuts the dimension of the ambient local ring
-`R[x, y]_𝔪` by one. No regularity is needed, and for `a = πⁿ` the element `π` need only lie in
-the maximal ideal, not generate it.
+Over a Noetherian local ring $`R`, the local ring of $`xy = a` at the image of
+$`(\mathfrak{m}_R, x, y)`, for instance with $`a = \pi^n`, has Krull dimension $`\dim R + 1`
+whenever that image is prime; over a discrete valuation ring it has dimension two. The node equation
+is a nonzerodivisor of the polynomial ring over any commutative ring, so it cuts the dimension of
+the ambient local ring $`R[x, y]_{\mathfrak{m}}` by one. No regularity is needed, and for
+$`a = \pi^n` the element $`\pi` need only lie in the maximal ideal, not generate it.
 
 ## References
 
@@ -36,7 +38,8 @@ open scoped nonZeroDivisors
 
 variable {R : Type*} [CommRing R]
 
-/-- The node equation `xy - c` is a nonzerodivisor of `R[x, y]` for every commutative ring `R`. -/
+/-- The node equation $`xy - c` is a nonzerodivisor of $`R[x, y]` for every commutative ring
+{lean}`R`. -/
 theorem X_mul_X_sub_C_mem_nonZeroDivisors (c : R) :
     (X 0 * X 1 - C c : MvPolynomial (Fin 2) R) ∈ (MvPolynomial (Fin 2) R)⁰ := by
   rw [X, X, monomial_mul_monomial, one_mul]
@@ -46,10 +49,10 @@ section IsNoetherianRing
 
 variable [IsLocalRing R] [IsNoetherianRing R]
 
-/-- Over a Noetherian local ring, the local ring of the nodal equation `xy = a` at the image of
-the base maximal ideal and the two coordinates has dimension one more than the base. The
-primality hypothesis holds for instance for `a = πⁿ` with `π ∈ 𝔪_R` and `n ≠ 0`
-(`TauCeti.isPrime_map_quotient_X_mul_X_sub_C_pow_iff`). -/
+/-- Over a Noetherian local ring, the local ring of the nodal equation $`xy = a` at the image of the
+base maximal ideal and the two coordinates has dimension one more than the base. The primality
+hypothesis holds for instance for $`a = \pi^n` with $`\pi \in \mathfrak{m}_R` and $`n \ne 0`
+({name}`TauCeti.isPrime_map_quotient_X_mul_X_sub_C_pow_iff`). -/
 theorem ringKrullDim_localization_quotient_X_mul_X_sub_C (a : R)
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
       (NodeAlgebra.mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a)).IsPrime] :
@@ -78,7 +81,7 @@ section IsDiscreteValuationRing
 
 variable [IsDomain R] [IsDiscreteValuationRing R]
 
-/-- The local ring of a nodal equation `xy = a` over a DVR at the image of the maximal ideal
+/-- The local ring of a nodal equation $`xy = a` over a DVR at the image of the maximal ideal
 and both coordinates has Krull dimension two. -/
 theorem ringKrullDim_localization_quotient_X_mul_X_sub_C_of_isDiscreteValuationRing (a : R)
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map

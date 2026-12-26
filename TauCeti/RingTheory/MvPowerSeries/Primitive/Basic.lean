@@ -9,38 +9,43 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.RingTheory.MvPowerSeries.Derivative
 
 import TauCeti.Algebra.Algebra.NatCast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termwise primitives of multivariate power series
 
-Over a commutative `ℚ`-algebra `R`, the termwise primitive of `f = ∑ aᵥ Xᵛ` with respect to the
-variable `Xᵢ` is
+Over a commutative $`\mathbb{Q}`-algebra $`R`, the termwise primitive of $`f = \sum a_v X^v` with
+respect to the variable $`X_i` is
 
-```text
+```
 ∫ f dXᵢ = ∑ aᵥ Xᵛ⁺ᵉⁱ / (νᵢ + 1).
 ```
 
-It is a right inverse of the formal partial derivative `∂/∂Xᵢ`, and it is the unique series with
-derivative `f` that has no terms free of `Xᵢ`. Rational scalars are needed to divide by `νᵢ + 1`:
-over a ring of characteristic `p` the series `Xᵢ ^ (p - 1)` is not a derivative, since the
-derivative of `Xᵢ ^ p` vanishes.
+It is a right inverse of the formal partial derivative $`\partial/\partial X_i`, and it is the
+unique series with derivative $`f` that has no terms free of $`X_i`. Rational scalars are needed to
+divide by $`\nu_i + 1`: over a ring of characteristic $`p` the series $`X_i^{p - 1}` is not a
+derivative, since the derivative of $`X_i^p` vanishes.
 
 ## Main definitions
 
-* `MvPowerSeries.primitive i`: the termwise primitive with respect to `Xᵢ`, as an `R`-linear map.
+* {forward}`MvPowerSeries.primitive` $`i`: the termwise primitive with respect to $`X_i`, as an
+  $`R`-linear map.
 
 ## Main results
 
-* `MvPowerSeries.coeff_primitive` and `MvPowerSeries.coeff_add_single_primitive`: its
-  coefficients.
-* `MvPowerSeries.pderiv_primitive`: `∂/∂Xᵢ (∫ f dXᵢ) = f`.
-* `MvPowerSeries.pderiv_primitive_of_ne`: differentiation in another variable commutes with
+* {forward}`MvPowerSeries.coeff_primitive` and {forward}`MvPowerSeries.coeff_add_single_primitive`:
+  its coefficients.
+* {forward}`MvPowerSeries.pderiv_primitive`:
+  $`\partial/\partial X_i \left(\int f \, dX_i\right) = f`.
+* {forward}`MvPowerSeries.pderiv_primitive_of_ne`: differentiation in another variable commutes with
   termwise integration.
-* `MvPowerSeries.coeff_primitive_pderiv`: `∫ (∂f/∂Xᵢ) dXᵢ` is `f` with its terms free of `Xᵢ`
-  removed.
-* `MvPowerSeries.eq_primitive_iff`: `g = ∫ f dXᵢ` iff `∂g/∂Xᵢ = f` and `g` has no terms free of
-  `Xᵢ`.
-* `MvPowerSeries.primitive_monomial`: `∫ a Xᵛ dXᵢ = a Xᵛ⁺ᵉⁱ / (νᵢ + 1)`.
+* {forward}`MvPowerSeries.coeff_primitive_pderiv`: $`\int (\partial f/\partial X_i) \, dX_i` is $`f`
+  with its terms free of $`X_i` removed.
+* {forward}`MvPowerSeries.eq_primitive_iff`: $`g = \int f \, dX_i` iff
+  $`\partial g/\partial X_i = f` and $`g` has no terms free of $`X_i`.
+* {forward}`MvPowerSeries.primitive_monomial`: $`\int a X^v \, dX_i = a X^{v+e_i} / (\nu_i + 1)`.
 -/
 
 public section
@@ -53,8 +58,9 @@ section Semiring
 
 variable {σ R : Type*} [Semiring R] [Algebra ℚ R]
 
-/-- The **termwise primitive** `∑ aᵥ Xᵛ ↦ ∑ aᵥ Xᵛ⁺ᵉⁱ / (νᵢ + 1)` with respect to the variable
-`Xᵢ`, over a `ℚ`-algebra. Its coefficient at `ν` is `aᵥ₋ₑᵢ / νᵢ`, which is zero when `νᵢ = 0`. -/
+/-- The *termwise primitive* $`\sum a_v X^v \mapsto \sum a_v X^{v+e_i} / (\nu_i + 1)` with respect
+to the variable $`X_i`, over a $`\mathbb{Q}`-algebra. Its coefficient at $`\nu` is
+$`a_{v-ei} / \nu_i`, which is zero when $`\nu_i = 0`. -/
 noncomputable def primitive (i : σ) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R where
   toFun f n := (n i : ℚ)⁻¹ • coeff (n - single i 1) f
   map_add' f g := by
@@ -64,24 +70,24 @@ noncomputable def primitive (i : σ) : MvPowerSeries σ R →ₗ[R] MvPowerSerie
     ext n
     exact (smul_algebra_smul_comm ((n i : ℚ)⁻¹) r (coeff (n - single i 1) f)).symm
 
-/-- The coefficient of the termwise primitive at `ν` is `aᵥ₋ₑᵢ / νᵢ`. -/
+/-- The coefficient of the termwise primitive at $`\nu` is $`a_{v-ei} / \nu_i`. -/
 theorem coeff_primitive (i : σ) (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
     coeff n (primitive i f) = (n i : ℚ)⁻¹ • coeff (n - single i 1) f :=
   (rfl)
 
-/-- The termwise primitive with respect to `Xᵢ` has no terms free of `Xᵢ`. -/
+/-- The termwise primitive with respect to $`X_i` has no terms free of $`X_i`. -/
 @[simp]
 theorem coeff_primitive_of_eq_zero (i : σ) (f : MvPowerSeries σ R) {n : σ →₀ ℕ} (h : n i = 0) :
     coeff n (primitive i f) = 0 := by
   simp [coeff_primitive, h]
 
-/-- The coefficient of the termwise primitive at `ν + eᵢ` is `aᵥ / (νᵢ + 1)`. -/
+/-- The coefficient of the termwise primitive at $`\nu + e_i` is $`a_v / (\nu_i + 1)`. -/
 @[simp]
 theorem coeff_add_single_primitive (i : σ) (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
     coeff (n + single i 1) (primitive i f) = ((n i : ℚ) + 1)⁻¹ • coeff n f := by
   simp [coeff_primitive]
 
-/-- The termwise primitive of a monomial: `∫ a Xᵛ dXᵢ = a Xᵛ⁺ᵉⁱ / (νᵢ + 1)`. -/
+/-- The termwise primitive of a monomial: $`\int a X^v \, dX_i = a X^{v+e_i} / (\nu_i + 1)`. -/
 @[simp]
 theorem primitive_monomial (i : σ) (n : σ →₀ ℕ) (a : R) :
     primitive i (monomial n a) = monomial (n + single i 1) (((n i : ℚ) + 1)⁻¹ • a) := by
@@ -97,12 +103,12 @@ theorem primitive_monomial (i : σ) (n : σ →₀ ℕ) (a : R) :
     · rw [h]
     · exact smul_zero _
 
-/-- The termwise primitive of a constant: `∫ a dXᵢ = a Xᵢ`. -/
+/-- The termwise primitive of a constant: $`\int a \, dX_i = a X_i`. -/
 @[simp]
 theorem primitive_C (i : σ) (a : R) : primitive i (C a) = monomial (single i 1) a := by
   simpa using primitive_monomial i 0 a
 
-/-- The termwise primitive with respect to `Xᵢ` is injective. -/
+/-- The termwise primitive with respect to $`X_i` is injective. -/
 theorem primitive_injective (i : σ) : Function.Injective (primitive (R := R) (σ := σ) i) := by
   intro f g h
   ext n
@@ -116,7 +122,8 @@ section CommSemiring
 
 variable {σ R : Type*} [CommSemiring R] [Algebra ℚ R]
 
-/-- **The primitive is a right inverse of the derivative**: `∂/∂Xᵢ (∫ f dXᵢ) = f`. -/
+/-- *The primitive is a right inverse of the derivative*:
+$`\partial/\partial X_i \left(\int f \, dX_i\right) = f`. -/
 @[simp]
 theorem pderiv_primitive (i : σ) (f : MvPowerSeries σ R) : pderiv i (primitive i f) = f := by
   ext n
@@ -137,8 +144,8 @@ theorem pderiv_primitive_of_ne {i j : σ} (hij : i ≠ j) (f : MvPowerSeries σ 
     single_eq_of_ne hij.symm, add_zero, Finsupp.tsub_apply, single_eq_of_ne hij, tsub_zero]
   exact smul_mul_assoc _ _ _
 
-/-- **The primitive of a derivative**: `∫ (∂f/∂Xᵢ) dXᵢ` is `f` with its terms free of `Xᵢ`
-removed. -/
+/-- *The primitive of a derivative*: $`\int (\partial f/\partial X_i) \, dX_i` is {lean}`f` with its
+terms free of $`X_i` removed. -/
 theorem coeff_primitive_pderiv (i : σ) (f : MvPowerSeries σ R) (n : σ →₀ ℕ) :
     coeff n (primitive i (pderiv i f)) = if n i = 0 then 0 else coeff n f := by
   split_ifs with h
@@ -147,8 +154,8 @@ theorem coeff_primitive_pderiv (i : σ) (f : MvPowerSeries σ R) (n : σ →₀ 
     rw [coeff_add_single_primitive, coeff_pderiv,
       TauCeti.inv_natCast_add_one_smul_mul_natCast_add_one _ _ (Nat.cast_add_one_ne_zero _)]
 
-/-- **Characterisation of the primitive**: `g = ∫ f dXᵢ` iff `∂g/∂Xᵢ = f` and `g` has no terms
-free of `Xᵢ`. -/
+/-- *Characterisation of the primitive*: $`g = \int f \, dX_i` iff $`\partial g/\partial X_i = f`
+and {lean}`g` has no terms free of $`X_i`. -/
 theorem eq_primitive_iff {i : σ} {f g : MvPowerSeries σ R} :
     g = primitive i f ↔ pderiv i g = f ∧ ∀ n : σ →₀ ℕ, n i = 0 → coeff n g = 0 := by
   constructor

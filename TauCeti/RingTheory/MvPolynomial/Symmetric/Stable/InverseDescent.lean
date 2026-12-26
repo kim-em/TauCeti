@@ -29,18 +29,19 @@ and $`w^{-1}`. Descents are counted from $`0`, so a descent $`i` corresponds to 
 $`i + 1`. The fine form replaces the $`h_{\alpha}` by the ribbon Schur functions $`r_{\alpha}`: the
 Hall inner product $`\langle r_{\alpha}, r_{\beta}\rangle` is the image in $`R` of the number of
 permutations $`w` of {forward_lean}`Fin n` such that $`w` has descent composition $`\alpha` and
-$`w^{-1}` has descent composition $`\beta`, that is, such that `{i + 1 | i is a descent of w}` is
-the set of interior partial sums of $`\alpha` and `{i + 1 | i is a descent of w⁻¹}` is the set of
-interior partial sums of $`\beta`. Since
-$`r_{\alpha} = \sum_{\gamma} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\gamma)} h_{\gamma}` over the
-compositions $`\gamma` coarser than $`\alpha`
+$`w^{-1}` has descent composition $`\beta`, that is, such that
+$`\{i + 1 \mid i \text{ is a descent of } w\}` is the set of interior partial sums of $`\alpha` and
+$`\{i + 1 \mid i \text{ is a descent of } w^{-1}\}` is the set of interior partial sums of $`\beta`.
+Since $`r_{\alpha} = \sum_{\gamma} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\gamma)} h_{\gamma}` over
+the compositions $`\gamma` coarser than $`\alpha`
 ({name}`TauCeti.SymmetricFunction.ribbonSchur_eq_sum_neg_one_pow_mul_prod_of_stableHsymm`), the fine
 form follows from the coarse one by inclusion and exclusion
 ({name}`Composition.natCast_natCard_perm_descentSet_eq_and_inv_eq`).
 
 For instance, for $`n = 3` and $`\alpha = \beta = (2, 1)` the permutations $`w` with descent set
-`{1}` are `0 2 1` and `1 2 0` in one-line notation. The inverse of the first is itself, and the
-inverse of the second is `2 0 1`, with descent set `{0}`, so $`\langle r_{2,1}, r_{2,1}\rangle = 1`.
+$`\{1\}` are $`0\,2\,1` and $`1\,2\,0` in one-line notation. The inverse of the first is itself, and
+the inverse of the second is $`2\,0\,1`, with descent set $`\{0\}`, so
+$`\langle r_{2,1}, r_{2,1}\rangle = 1`.
 
 ## Main results
 

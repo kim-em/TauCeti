@@ -8,16 +8,20 @@ module
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Iterate
 import TauCeti.Logic.Equiv.Fin.Basic
 import TauCeti.RingTheory.MvPowerSeries.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting the first variable of a restricted power series
 
-`MvPowerSeries.restrictedFinSuccEquiv` is the Gauss-isometric algebra equivalence that treats
-`X 0` as the univariate variable and uses restricted series in the remaining variables as
-coefficients, at the polyradius `Fin.tail r`. It specializes
-`MvPowerSeries.restrictedSplitEquiv`, which combines `MvPowerSeries.IsRestricted.renameAlgEquivOfEq`
-and `MvPowerSeries.restrictedOptionEquiv`. Mathlib's `MvPowerSeries.finSuccEquiv` compares the
-underlying formal series and gives the coefficient formulas in both directions.
+{forward}`MvPowerSeries.restrictedFinSuccEquiv` is the Gauss-isometric algebra equivalence that
+treats $`X(0)` as the univariate variable and uses restricted series in the remaining variables as
+coefficients, at the polyradius {forward_lean}`Fin.tail r`. It specializes
+{name}`MvPowerSeries.restrictedSplitEquiv`, which combines
+{name}`MvPowerSeries.IsRestricted.renameAlgEquivOfEq` and
+{name}`MvPowerSeries.restrictedOptionEquiv`. Mathlib's {name}`MvPowerSeries.finSuccEquiv` compares
+the underlying formal series and gives the coefficient formulas in both directions.
 -/
 
 public section
@@ -40,7 +44,7 @@ local instance (i : Option (Fin n)) : Fact (0 < cOption i) :=
 local notation "Inner" => IsRestricted.subring (R := R) (r ∘ Fin.succ)
 local notation "Outer" => PowerSeries.IsRestricted.subring (R := Inner) (r 0)
 
-/-- Split off `X 0` at radius `r 0`, with coefficients restricted at `Fin.tail r`. -/
+/-- Split off $`X(0)` at radius {lean}`r 0`, with coefficients restricted at {lean}`Fin.tail r`. -/
 noncomputable def restrictedFinSuccEquiv :
     IsRestricted.subring (R := R) r ≃ₐ[R] Outer :=
   restrictedSplitEquiv (c := cOption) (_root_.finSuccEquiv n) (Fin.option_elim'_comp_finSuccEquiv r)
@@ -62,8 +66,8 @@ theorem coe_restrictedFinSuccEquiv_symm (g : Outer) :
   apply (finSuccEquiv R n).injective
   rw [AlgEquiv.apply_symm_apply, ← map_subtype_restrictedFinSuccEquiv, AlgEquiv.apply_symm_apply]
 
-/-- Taking first the coefficient of degree `k` in `X 0` and then the coefficient at `t` in the
-remaining variables gives the original coefficient at `t.cons k`. -/
+/-- Taking first the coefficient of degree {lean}`k` in $`X(0)` and then the coefficient at
+{lean}`t` in the remaining variables gives the original coefficient at {lean}`t.cons k`. -/
 @[simp]
 theorem coeff_coeff_restrictedFinSuccEquiv (f : IsRestricted.subring (R := R) r)
     (k : ℕ) (t : Fin n →₀ ℕ) :
@@ -72,8 +76,8 @@ theorem coeff_coeff_restrictedFinSuccEquiv (f : IsRestricted.subring (R := R) r)
   simpa only [PowerSeries.coeff_map, Subring.subtype_apply, coeff_coeff_finSuccEquiv] using
     congrArg (fun F ↦ coeff t (PowerSeries.coeff k F)) (map_subtype_restrictedFinSuccEquiv f)
 
-/-- The coefficient at `t` after flattening is read at degree `t 0` in the outer series
-and at `t.tail` in the coefficient series. -/
+/-- The coefficient at {lean}`t` after flattening is read at degree {lean}`t 0` in the outer series
+and at {lean}`t.tail` in the coefficient series. -/
 @[simp]
 theorem coeff_restrictedFinSuccEquiv_symm (f : Outer) (t : Fin (n + 1) →₀ ℕ) :
     coeff t ((restrictedFinSuccEquiv.symm f : IsRestricted.subring (R := R) r) :

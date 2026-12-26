@@ -11,39 +11,47 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.MvPolynomial.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials as power series
 
-`MvPolynomial.coe_finsuppProd_pow` moves a finitely supported product of polynomial powers
+{forward}`MvPolynomial.coe_finsuppProd_pow` moves a finitely supported product of polynomial powers
 through the coercion to multivariate power series. It lets coefficient computations for such
 products use the polynomial API, for example when substituting polynomials into power series.
-`MvPolynomial.constantCoeff_coe` identifies the constant coefficient before and after coercion
-using Mathlib's `MvPolynomial.coeff_coe`, and `MvPolynomial.isUnit_coe_prod_X_pow_iff` shows that
-a monomial `∏ X_i ^ e_i` is a unit in `R⟦X_σ⟧` only when all its exponents vanish.
-`MvPolynomial.coe_map` moves a change of coefficients along a ring homomorphism through the
-coercion. `MvPolynomial.coe_sum_smul_X` writes a finite linear
-combination of polynomial variables as a sum of constant multiples of power-series variables, and
-`MvPolynomial.coe_finsupp_single` reads a basis vector `single x p` of polynomial chains
-coordinatewise as the basis vector `Pi.single x p` of functions to power series.
-The coefficient semiring need only be commutative; no norm or topology is required.
+{forward}`MvPolynomial.constantCoeff_coe` identifies the constant coefficient before and after
+coercion using Mathlib's {name}`MvPolynomial.coeff_coe`, and
+{forward}`MvPolynomial.isUnit_coe_prod_X_pow_iff` shows that a monomial $`\prod_i X_i^{e_i}` is a
+unit in $`R[\![X_\sigma]\!]` only when all its exponents vanish. {forward}`MvPolynomial.coe_map`
+moves a change of coefficients along a ring homomorphism through the coercion.
+{forward}`MvPolynomial.coe_sum_smul_X` writes a finite linear combination of polynomial variables as
+a sum of constant multiples of power-series variables, and
+{forward}`MvPolynomial.coe_finsupp_single` reads a basis vector $`\operatorname{single}(x, p)` of
+polynomial chains coordinatewise as the basis vector {name}`Pi.single` $`x` $`p` of functions to
+power series. The coefficient semiring need only be commutative; no norm or topology is required.
 
-`MvPowerSeries.isScalarTower_right` records that coefficientwise left scalar multiplication on
-`MvPowerSeries σ A` forms a scalar tower with power-series multiplication, `MvPowerSeries.X_ne_zero`
-records that every coordinate variable `X s` is nonzero over a nontrivial semiring,
-`MvPowerSeries.coeff_X_add_X_pow` is the binomial formula for the coefficients of `(X + Y) ^ n` in
-`R⟦X, Y⟧` (the power-series counterpart of `MvPolynomial.coeff_add_pow`, over any semiring), and
-`MvPowerSeries.mem_support` bridges `Function.support` with `MvPowerSeries.coeff`, while
-`support_zero`, `support_add`, `support_smul_subset`, `support_neg`, and `support_sub` relate the
-support to the additive operations and scalar multiplication, for any additive coefficients and
-any scalar semiring;
-`MvPowerSeries.constantCoeff_eq_zero_of_degree_ne_zero` detects a vanishing constant coefficient,
-and `MvPowerSeries.constantCoeffAlgHom A` is the constant coefficient as an `A`-algebra
-homomorphism.
-`MvPowerSeries.coeff_map_mul_mem` shows that left
-multiplication by a scalar power series preserves membership of coefficients in a submodule.
-The instances `MvPowerSeries.instCharP` and `MvPowerSeries.instExpChar` give `R⟦X_σ⟧` the
-characteristic and the exponential characteristic of `R`, since the constants embed.
+{forward}`MvPowerSeries.isScalarTower_right` records that coefficientwise left scalar multiplication
+on {forward_lean}`MvPowerSeries σ A` forms a scalar tower with power-series multiplication,
+{forward}`MvPowerSeries.X_ne_zero` records that every coordinate variable $`X(s)` is nonzero over a
+nontrivial semiring, {forward}`MvPowerSeries.coeff_X_add_X_pow` is the binomial formula for the
+coefficients of $`(X + Y)^n` in $`R[\![X, Y]\!]` (the power-series counterpart of
+{name}`MvPolynomial.coeff_add_pow`, over any semiring), and {forward}`MvPowerSeries.mem_support`
+bridges {name}`Function.support` with {name}`MvPowerSeries.coeff`, while
+{forward (full := MvPowerSeries.support_zero)}`support_zero`,
+{forward (full := MvPowerSeries.support_add)}`support_add`,
+{forward (full := MvPowerSeries.support_smul_subset)}`support_smul_subset`,
+{forward (full := MvPowerSeries.support_neg)}`support_neg`, and
+{forward (full := MvPowerSeries.support_sub)}`support_sub` relate the support to the additive
+operations and scalar multiplication, for any additive coefficients and any scalar semiring;
+{forward}`MvPowerSeries.constantCoeff_eq_zero_of_degree_ne_zero` detects a vanishing constant
+coefficient, and {name}`MvPowerSeries.constantCoeffAlgHom` applied to $`A` is the constant
+coefficient as an $`A`-algebra homomorphism. {forward}`MvPowerSeries.coeff_map_mul_mem` shows that
+left multiplication by a scalar power series preserves membership of coefficients in a submodule.
+The instances {forward}`MvPowerSeries.instCharP` and {forward}`MvPowerSeries.instExpChar` give
+$`R[\![X_\sigma]\!]` the characteristic and the exponential characteristic of $`R`, since the
+constants embed.
 -/
 
 public section
@@ -60,7 +68,7 @@ theorem constantCoeff_coe (p : MvPolynomial σ R) :
   rw [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_coe, constantCoeff_eq]
 
 /-- A product of powers of the variables is a unit as a power series exactly when all the exponents
-vanish, that is, when it is `1`. -/
+vanish, that is, when it is $`1`. -/
 theorem isUnit_coe_prod_X_pow_iff [Nontrivial R] [Fintype σ] {e : σ → ℕ} :
     IsUnit ((∏ i, X i ^ e i : MvPolynomial σ R) : MvPowerSeries σ R) ↔ ∀ i, e i = 0 := by
   refine ⟨fun h i => ?_, fun h => by simp [h]⟩
@@ -94,8 +102,8 @@ theorem coe_sum_smul_X {ι : Type*} (s : Finset ι) (c : ι → R) (v : ι → �
   rw [← coeToMvPowerSeries.ringHom_apply, map_sum]
   simp only [coeToMvPowerSeries.ringHom_apply, coe_smul, coe_X, MvPowerSeries.smul_eq_C_mul]
 
-/-- The finitely supported function `single x p`, read coordinatewise as power series, is the
-function `Pi.single x p` with its value read as a power series. -/
+/-- The finitely supported function $`\operatorname{single}(x, p)`, read coordinatewise as power
+series, is the function {name}`Pi.single` $`x` $`p` with its value read as a power series. -/
 theorem coe_finsupp_single {ι : Type*} [DecidableEq ι] (x : ι) (p : MvPolynomial σ R) :
     (fun y => ((Finsupp.single x p y : MvPolynomial σ R) : MvPowerSeries σ R)) =
       Pi.single x (p : MvPowerSeries σ R) := by
@@ -108,8 +116,8 @@ namespace MvPowerSeries
 
 variable {R : Type*} [Semiring R]
 
-/-- Left scalar multiplication by `R` on `MvPowerSeries σ A` forms a scalar tower with
-multiplication in `MvPowerSeries σ A`. -/
+/-- Left scalar multiplication by {lean}`R` on {lean}`MvPowerSeries σ A` forms a scalar tower with
+multiplication in {lean}`MvPowerSeries σ A`. -/
 instance isScalarTower_right {σ A : Type*} [Semiring A] [Module R A] [IsScalarTower R A A] :
     IsScalarTower R (MvPowerSeries σ A) (MvPowerSeries σ A) where
   smul_assoc r f g := by
@@ -117,17 +125,17 @@ instance isScalarTower_right {σ A : Type*} [Semiring A] [Module R A] [IsScalarT
     ext n
     simp [(coeff _).map_smul_of_tower r, coeff_mul, Finset.smul_sum, smul_mul_assoc]
 
-/-- Power series over a semiring of characteristic `p` have characteristic `p`, since the
-constants embed. -/
+/-- Power series over a semiring of characteristic {lean}`p` have characteristic {lean}`p`, since
+the constants embed. -/
 instance instCharP {σ : Type*} (p : ℕ) [CharP R p] : CharP (MvPowerSeries σ R) p :=
   charP_of_injective_ringHom C_injective p
 
-/-- Power series over a semiring of exponential characteristic `p` have exponential
-characteristic `p`, since the constants embed. -/
+/-- Power series over a semiring of exponential characteristic {lean}`p` have exponential
+characteristic {lean}`p`, since the constants embed. -/
 instance instExpChar {σ : Type*} (p : ℕ) [ExpChar R p] : ExpChar (MvPowerSeries σ R) p :=
   expChar_of_injective_ringHom C_injective p
 
-/-- Over a nontrivial semiring, every coordinate indeterminate `X s` is nonzero. -/
+/-- Over a nontrivial semiring, every coordinate indeterminate $`X(s)` is nonzero. -/
 @[simp]
 theorem X_ne_zero {σ : Type*} [Nontrivial R] (s : σ) : (X s : MvPowerSeries σ R) ≠ 0 := fun h ↦ by
   classical
@@ -135,8 +143,8 @@ theorem X_ne_zero {σ : Type*} [Nontrivial R] (s : σ) : (X s : MvPowerSeries σ
   rw [coeff_X, ite_eq_left rfl, map_zero] at h1
   exact one_ne_zero h1
 
-/-- The coefficient of `X^(d 0) Y^(d 1)` in `(X + Y) ^ n` is `n.choose (d 0)` if
-`d 0 + d 1 = n`, and `0` otherwise. -/
+/-- The coefficient of $`X^{d 0} Y^{d 1}` in $`(X + Y)^n` is {lean}`n.choose (d 0)` if
+{lean}`d 0 + d 1 = n`, and $`0` otherwise. -/
 theorem coeff_X_add_X_pow (d : Fin 2 →₀ ℕ) (n : ℕ) :
     coeff d ((X 0 + X 1 : MvPowerSeries (Fin 2) R) ^ n) =
       if d 0 + d 1 = n then (n.choose (d 0) : R) else 0 := by
@@ -147,7 +155,7 @@ theorem coeff_X_add_X_pow (d : Fin 2 →₀ ℕ) (n : ℕ) :
   simpa only [← coeff_map, map_pow, map_add, map_X, Nat.coe_castRingHom, apply_ite,
     Nat.cast_zero] using congrArg (Nat.castRingHom R) hnat
 
-/-- An exponent `α` belongs to `f.support` if and only if `coeff α f ≠ 0`. -/
+/-- An exponent {lean}`α` belongs to {lean}`f.support` if and only if {lean}`coeff α f ≠ 0`. -/
 theorem mem_support {σ : Type*} {f : MvPowerSeries σ R} {α : σ →₀ ℕ} :
     α ∈ f.support ↔ coeff α f ≠ 0 := by
   simp only [coeff_apply]
@@ -185,8 +193,8 @@ theorem support_sub {σ M : Type*} [AddGroup M] (f g : MvPowerSeries σ M) :
     (f - g).support ⊆ f.support ∪ g.support :=
   Function.support_sub f g
 
-/-- Left multiplication by a scalar power series `MvPowerSeries.map (algebraMap R A) D` preserves
-membership of all coefficients in an `R`-submodule `E` of `A`. -/
+/-- Left multiplication by a scalar power series {lean}`MvPowerSeries.map (algebraMap R A) D`
+preserves membership of all coefficients in an {lean}`R`-submodule {lean}`E` of {lean}`A`. -/
 theorem coeff_map_mul_mem {σ R A : Type*} [CommSemiring R] [Semiring A] [Algebra R A]
     (D : MvPowerSeries σ R) {U : MvPowerSeries σ A} {E : Submodule R A}
     (hU : ∀ α, coeff α U ∈ E) (β : σ →₀ ℕ) :
@@ -201,15 +209,16 @@ section ConstantCoeff
 
 variable (A : Type*) {σ S : Type*} [CommSemiring A] [Semiring S] [Algebra A S]
 
-/-- The constant coefficient `MvPowerSeries σ S → S`, that is, evaluation at `0`, as a
-homomorphism of `A`-algebras. -/
+/-- The constant coefficient {lean}`MvPowerSeries σ S → S`, that is, evaluation at $`0`, as a
+homomorphism of {lean}`A`-algebras. -/
 noncomputable def constantCoeffAlgHom : MvPowerSeries σ S →ₐ[A] S where
   toRingHom := constantCoeff
   commutes' r := by rw [RingHom.toFun_eq_coe, algebraMap_apply, constantCoeff_C]
 
 variable {A}
 
-/-- `MvPowerSeries.constantCoeffAlgHom A` evaluates to the constant coefficient. -/
+/-- {name}`MvPowerSeries.constantCoeffAlgHom` applied to $`A` evaluates to the constant coefficient.
+-/
 @[simp]
 theorem constantCoeffAlgHom_apply (f : MvPowerSeries σ S) :
     constantCoeffAlgHom A f = constantCoeff f :=

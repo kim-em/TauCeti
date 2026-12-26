@@ -10,15 +10,17 @@ public import Mathlib.RingTheory.Smooth.StandardSmoothCotangent
 public import Mathlib.RingTheory.Smooth.Locus
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 
+set_option doc.verso true
+
 /-!
 # Smooth coordinate charts of the nodal equation
 
-The algebra `NodeAlgebra R a = R[x,y]/(xy-a)` is the local model for smoothing a node.
-Inverting either coordinate gives a standard smooth algebra of relative dimension one.
-Consequently a prime at which at least one coordinate is nonzero belongs to the smooth
-locus. These assertions hold over any commutative base ring.
+The algebra $`\operatorname{NodeAlgebra}(R, a) = R[x,y]/(xy-a)` is the local model for smoothing a
+node. Inverting either coordinate gives a standard smooth algebra of relative dimension one.
+Consequently a prime at which at least one coordinate is nonzero belongs to the smooth locus. These
+assertions hold over any commutative base ring.
 
-For a discrete valuation ring and `a = πⁿ`, this supplies the smooth charts away from
+For a discrete valuation ring and $`a = \pi^n`, this supplies the smooth charts away from
 the origin in the local model used to resolve nodal curves.
 
 ## References
@@ -34,7 +36,7 @@ open MvPolynomial Algebra
 
 namespace TauCeti
 
-/-- The coordinate algebra of the equation `xy = a` over `R`. -/
+/-- The coordinate algebra of the equation $`xy = a` over {lean}`R`. -/
 def NodeAlgebra (R : Type*) [CommRing R] (a : R) :=
   MvPolynomial (Fin 2) R ⧸ Ideal.span {X 0 * X 1 - C a}
 
@@ -67,7 +69,7 @@ lemma ker_mk : RingHom.ker (mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a)
     Ideal.span {X 0 * X 1 - C a} :=
   Ideal.mk_ker
 
-/-- The two coordinate functions on `xy = a`. -/
+/-- The two coordinate functions on $`xy = a`. -/
 def coord (i : Fin 2) : NodeAlgebra R a :=
   mk a (X i)
 
@@ -121,7 +123,7 @@ lemma lift_coord_one {A : Type*} [CommSemiring A] [Algebra R A] (x y : A)
     (h : x * y = algebraMap R A a) : lift a x y h (coord a 1) = y := by
   simp only [coord, lift_mk, aeval_X, Matrix.cons_val_one, Matrix.cons_val_zero]
 
-/-- The defining equation `xy = a`, written for either coordinate and the other one. -/
+/-- The defining equation $`xy = a`, written for either coordinate and the other one. -/
 lemma coord_mul_coord_one_sub (i : Fin 2) :
     coord a i * coord a (1 - i) = algebraMap R (NodeAlgebra R a) a := by
   fin_cases i
@@ -147,8 +149,8 @@ lemma hom_ext {A : Type*} [Semiring A] [Algebra R A]
   · exact h₀
   · exact h₁
 
-/-- Equivalence between `R`-algebra homomorphisms `NodeAlgebra R a →ₐ[R] A` and pairs `(x, y)`
-in `A` with `x * y = algebraMap R A a`. -/
+/-- Equivalence between {lean}`R`-algebra homomorphisms {lean}`NodeAlgebra R a →ₐ[R] A` and pairs
+$`(x, y)` in {lean}`A` with $`x \cdot y = \operatorname{algebraMap}(R, A, a)`. -/
 def liftEquiv (A : Type*) [CommSemiring A] [Algebra R A] :
     (NodeAlgebra R a →ₐ[R] A) ≃ { p : A × A // p.1 * p.2 = algebraMap R A a } where
   toFun f := ⟨(f (coord a 0), f (coord a 1)), by
@@ -167,7 +169,8 @@ def liftEquiv (A : Type*) [CommSemiring A] [Algebra R A] :
     (p : { p : A × A // p.1 * p.2 = algebraMap R A a }) :
     (liftEquiv a A).symm p = lift a p.val.1 p.val.2 p.property := (rfl)
 
-/-- Ring homomorphisms out of the nodal algebra are determined by `R` and the two coordinates. -/
+/-- Ring homomorphisms out of the nodal algebra are determined by {lean}`R` and the two coordinates.
+-/
 lemma ringHom_ext {A : Type*} [Semiring A] {q : R} {f g : NodeAlgebra R q →+* A}
     (hR : ∀ r : R, f (algebraMap R (NodeAlgebra R q) r) = g (algebraMap R (NodeAlgebra R q) r))
     (h₀ : f (coord q 0) = g (coord q 0)) (h₁ : f (coord q 1) = g (coord q 1)) : f = g := by
@@ -175,55 +178,55 @@ lemma ringHom_ext {A : Type*} [Semiring A] {q : R} {f g : NodeAlgebra R q →+* 
   · have h := hR r; rwa [← (mk q).commutes r, MvPolynomial.algebraMap_eq] at h
   · fin_cases i <;> [exact h₀; exact h₁]
 
-/-- Two `k`-algebra homomorphisms out of `NodeAlgebra B q` agree when they agree on `B`,
-`coord q 0`, and `coord q 1`. -/
+/-- Two {lean}`k`-algebra homomorphisms out of {lean}`NodeAlgebra B q` agree when they agree on
+{lean}`B`, {lean}`coord q 0`, and {lean}`coord q 1`. -/
 lemma algHom_ext_of_algebra {k B C : Type*} [CommSemiring k] [CommRing B] [Semiring C]
     [Algebra k B] [Algebra k C] {q : B} {f g : NodeAlgebra B q →ₐ[k] C}
     (hB : ∀ b : B, f (algebraMap B (NodeAlgebra B q) b) = g (algebraMap B (NodeAlgebra B q) b))
     (h0 : f (coord q 0) = g (coord q 0)) (h1 : f (coord q 1) = g (coord q 1)) : f = g :=
   AlgHom.toRingHom_injective (ringHom_ext hB h0 h1)
 
-/-- Universal property of `NodeAlgebra R q` for ring homomorphisms: a ring map `φ : R →+* C` and
-elements `x, y : C` satisfying `x * y = φ q` determine a unique ring homomorphism
-`NodeAlgebra R q →+* C`. -/
+/-- Universal property of {lean}`NodeAlgebra R q` for ring homomorphisms: a ring map
+{lean}`φ : R →+* C` and elements $`x, y : C` satisfying {lean}`x * y = φ q` determine a unique ring
+homomorphism {lean}`NodeAlgebra R q →+* C`. -/
 def liftRingHom {C : Type*} [CommSemiring C] {q : R} (φ : R →+* C) (x y : C)
     (hxy : x * y = φ q) : NodeAlgebra R q →+* C :=
   letI : Algebra R C := φ.toAlgebra; (lift q x y hxy).toRingHom
 
-/-- `liftRingHom` restricts on scalars to the given coefficient ring homomorphism. -/
+/-- {name}`liftRingHom` restricts on scalars to the given coefficient ring homomorphism. -/
 @[simp] lemma liftRingHom_algebraMap {C : Type*} [CommSemiring C] {q : R} (φ : R →+* C)
     (x y : C) (hxy : x * y = φ q) (r : R) :
     liftRingHom φ x y hxy (algebraMap R (NodeAlgebra R q) r) = φ r := by
   let _ : Algebra R C := φ.toAlgebra; exact (lift q x y hxy).commutes r
 
-/-- `liftRingHom` sends each coordinate to the corresponding chosen element. -/
+/-- {name}`liftRingHom` sends each coordinate to the corresponding chosen element. -/
 @[simp] lemma liftRingHom_coord {C : Type*} [CommSemiring C] {q : R} (φ : R →+* C) (x y : C)
     (hxy : x * y = φ q) (i : Fin 2) : liftRingHom φ x y hxy (coord q i) = ![x, y] i := by
   let _ : Algebra R C := φ.toAlgebra; exact lift_coord q x y hxy i
 
-/-- Functorial ring homomorphism `NodeAlgebra R q →+* NodeAlgebra S q'` along a ring homomorphism
-`φ : R →+* S` sending `q` to `q'`. -/
+/-- Functorial ring homomorphism {lean}`NodeAlgebra R q →+* NodeAlgebra S q'` along a ring
+homomorphism {lean}`φ : R →+* S` sending {lean}`q` to {lean}`q'`. -/
 def mapRingHom {S : Type*} [CommRing S] (φ : R →+* S) {q : R} {q' : S} (hq : φ q = q') :
     NodeAlgebra R q →+* NodeAlgebra S q' :=
   liftRingHom ((algebraMap S (NodeAlgebra S q')).comp φ) (coord q' 0) (coord q' 1) (by simp [hq])
 
-/-- `mapRingHom` acts on constants via the underlying coefficient ring homomorphism. -/
+/-- {name}`mapRingHom` acts on constants via the underlying coefficient ring homomorphism. -/
 @[simp] lemma mapRingHom_algebraMap {S : Type*} [CommRing S] (φ : R →+* S) {q : R} {q' : S}
     (hq : φ q = q') (r : R) :
     mapRingHom φ hq (algebraMap R (NodeAlgebra R q) r) = algebraMap S (NodeAlgebra S q') (φ r) :=
   liftRingHom_algebraMap _ _ _ _ r
 
-/-- `mapRingHom` preserves each nodal coordinate. -/
+/-- {name}`mapRingHom` preserves each nodal coordinate. -/
 @[simp] lemma mapRingHom_coord {S : Type*} [CommRing S] (φ : R →+* S) {q : R} {q' : S}
     (hq : φ q = q') (i : Fin 2) : mapRingHom φ hq (coord q i) = coord q' i := by
   fin_cases i <;> simp [mapRingHom]
 
-/-- `mapRingHom` along the identity ring homomorphism is the identity. -/
+/-- {name}`mapRingHom` along the identity ring homomorphism is the identity. -/
 @[simp] lemma mapRingHom_id (q : R) :
     mapRingHom (RingHom.id R) (rfl : RingHom.id R q = q) = RingHom.id _ :=
   ringHom_ext (fun _ ↦ by simp) (by simp) (by simp)
 
-/-- Composition of `mapRingHom` along composable coefficient ring homomorphisms. -/
+/-- Composition of {name}`mapRingHom` along composable coefficient ring homomorphisms. -/
 lemma mapRingHom_comp {S T : Type*} [CommRing S] [CommRing T] (ψ : S →+* T) (φ : R →+* S)
     {q : R} {q' : S} {q'' : T} (hq : φ q = q') (hq' : ψ q' = q'') :
     (mapRingHom ψ hq').comp (mapRingHom φ hq) =
@@ -234,8 +237,8 @@ section MapAlg
 
 variable {k B B' : Type*} [CommSemiring k] [CommRing B] [CommRing B'] [Algebra k B] [Algebra k B']
 
-/-- Functorial `k`-algebra homomorphism `NodeAlgebra B q →ₐ[k] NodeAlgebra B' q'` along a
-`k`-algebra homomorphism `φ : B →ₐ[k] B'` sending `q` to `q'`. -/
+/-- Functorial {lean}`k`-algebra homomorphism {lean}`NodeAlgebra B q →ₐ[k] NodeAlgebra B' q'` along
+a {lean}`k`-algebra homomorphism {lean}`φ : B →ₐ[k] B'` sending {lean}`q` to {lean}`q'`. -/
 def mapAlgHom (φ : B →ₐ[k] B') {q : B} {q' : B'} (hq : φ q = q') :
     NodeAlgebra B q →ₐ[k] NodeAlgebra B' q' where
   toRingHom := mapRingHom φ.toRingHom hq
@@ -265,8 +268,8 @@ lemma mapAlgHom_comp {B'' : Type*} [CommRing B''] [Algebra k B''] (ψ : B' →�
       mapAlgHom (ψ.comp φ) (by rw [AlgHom.comp_apply, hq, hq']) :=
   AlgHom.toRingHom_injective (mapRingHom_comp ψ.toRingHom φ.toRingHom hq hq')
 
-/-- Functorial `k`-algebra equivalence `NodeAlgebra B q ≃ₐ[k] NodeAlgebra B' q'` along a
-`k`-algebra equivalence `φ : B ≃ₐ[k] B'` sending `q` to `q'`. -/
+/-- Functorial {lean}`k`-algebra equivalence {lean}`NodeAlgebra B q ≃ₐ[k] NodeAlgebra B' q'` along a
+{lean}`k`-algebra equivalence {lean}`φ : B ≃ₐ[k] B'` sending {lean}`q` to {lean}`q'`. -/
 def mapAlgEquiv (φ : B ≃ₐ[k] B') {q : B} {q' : B'} (hq : φ q = q') :
     NodeAlgebra B q ≃ₐ[k] NodeAlgebra B' q' :=
   AlgEquiv.ofAlgHom (mapAlgHom (φ : B →ₐ[k] B') (by simpa using hq))
@@ -298,7 +301,7 @@ lemma mapAlgEquiv_trans {B'' : Type*} [CommRing B''] [Algebra k B''] (φ : B ≃
 
 end MapAlg
 
-/-- The two coordinates generate the nodal algebra as an `R`-algebra. -/
+/-- The two coordinates generate the nodal algebra as an {lean}`R`-algebra. -/
 lemma adjoin_range_coord : Algebra.adjoin R (Set.range (coord a)) = ⊤ := by
   have h : Set.range (coord a) = mk a '' Set.range X := by
     rw [← Set.range_comp]
@@ -306,13 +309,13 @@ lemma adjoin_range_coord : Algebra.adjoin R (Set.range (coord a)) = ⊤ := by
   rw [h, Algebra.adjoin_image_eq_range _ MvPolynomial.adjoin_range_X, AlgHom.range_eq_top]
   exact mk_surjective a
 
-/-- The presentation of `R[x, y] ⧸ (xy - a)` by its two coordinates and the single relation
-`xy - a`. -/
+/-- The presentation of $`R[x, y] / (xy - a)` by its two coordinates and the single relation
+$`xy - a`. -/
 def presentation : Presentation R (NodeAlgebra R a) (Fin 2) Unit :=
   (Presentation.naive (v := fun _ : Unit ↦ X 0 * X 1 - C a)).ofAlgEquiv
     (Ideal.quotientEquivAlgOfEq R (by simp))
 
-/-- The single relation of `NodeAlgebra.presentation` is `xy - a`. -/
+/-- The single relation of {name}`NodeAlgebra.presentation` is $`xy - a`. -/
 @[simp]
 lemma presentation_relation (r : Unit) : (presentation a).relation r = X 0 * X 1 - C a :=
   (Presentation.ofAlgEquiv_relation _ _ r).trans (Presentation.naive_relation_apply _ _ r)
@@ -350,7 +353,7 @@ private lemma prePresentation_jacobian (i : Fin 2) :
   rw [Ideal.quotientEquivAlgOfEq_mk]
   rfl
 
-/-- Each coordinate chart of `xy = a` is standard smooth of relative dimension one. -/
+/-- Each coordinate chart of $`xy = a` is standard smooth of relative dimension one. -/
 theorem isStandardSmoothOfRelativeDimension_localizationAway_coord (i : Fin 2) :
     IsStandardSmoothOfRelativeDimension 1 R (Localization.Away (coord a i)) := by
   have : IsLocalization.Away (prePresentation a i).jacobian
@@ -361,14 +364,14 @@ theorem isStandardSmoothOfRelativeDimension_localizationAway_coord (i : Fin 2) :
     (prePresentation a i).isStandardSmoothOfRelativeDimension_localizationAway
       (Localization.Away (coord a i))
 
-/-- The complement of either coordinate's zero locus lies in the smooth locus of `xy = a`. -/
+/-- The complement of either coordinate's zero locus lies in the smooth locus of $`xy = a`. -/
 theorem basicOpen_coord_subset_smoothLocus (i : Fin 2) :
     (PrimeSpectrum.basicOpen (coord a i) : Set (PrimeSpectrum (NodeAlgebra R a))) ⊆
       Algebra.smoothLocus R (NodeAlgebra R a) := by
   have := (isStandardSmoothOfRelativeDimension_localizationAway_coord a i).isStandardSmooth
   exact Algebra.basicOpen_subset_smoothLocus_iff_smooth.mpr inferInstance
 
-/-- A point of `xy = a` is smooth whenever at least one coordinate is outside its prime ideal. -/
+/-- A point of $`xy = a` is smooth whenever at least one coordinate is outside its prime ideal. -/
 theorem isSmoothAt_of_coord_notMem (p : Ideal (NodeAlgebra R a)) [p.IsPrime]
     (h : ∃ i, coord a i ∉ p) : Algebra.IsSmoothAt R p := by
   obtain ⟨i, hi⟩ := h
@@ -376,7 +379,7 @@ theorem isSmoothAt_of_coord_notMem (p : Ideal (NodeAlgebra R a)) [p.IsPrime]
     ((PrimeSpectrum.mem_basicOpen _ ⟨p, inferInstance⟩).mpr hi)
 
 /-- If the smoothing parameter is invertible, the whole nodal algebra is standard smooth
-of relative dimension one. This includes `xy = 1` and `xy = a` over a field with `a ≠ 0`. -/
+of relative dimension one. This includes $`xy = 1` and $`xy = a` over a field with $`a \ne 0`. -/
 theorem isStandardSmoothOfRelativeDimension_of_isUnit (ha : IsUnit a) :
     IsStandardSmoothOfRelativeDimension 1 R (NodeAlgebra R a) := by
   have hx : IsUnit (coord a 0) := by

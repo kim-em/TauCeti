@@ -7,68 +7,78 @@ module
 
 public import TauCeti.RingTheory.NovikovModule.MapOfMatrix
 public import TauCeti.RingTheory.NovikovModule.MapRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushforward of completed combinations along maps of generators
 
-Let `F : S → ℝ` and `F' : S' → ℝ` be potentials on two sets of generators, and `π : S → S'` a map
-of generators preserving potentials, `F' (π s) = F s`. Together with a ring homomorphism
-`ρ : R →+* R'` of coefficients, `π` pushes a completed combination forward by summing coefficients
-along the fibres of `π`:
+Let $`F : S \to \mathbb{R}` and $`F' : S' \to \mathbb{R}` be potentials on two sets of generators,
+and $`\pi : S \to S'` a map of generators preserving potentials, $`F'(\pi(s)) = F(s)`. Together with
+a ring homomorphism $`\rho` from $`R` to $`R'` of coefficients, $`\pi` pushes a completed
+combination forward by summing coefficients along the fibres of $`\pi`:
 
-`(pushforward ρ π hπ a)(s') = ∑ᶠ s ∈ π ⁻¹' {s'}, ρ (a s)`.
+$`\operatorname{pushforward}(\rho, \pi, h_\pi, a)(s') = \sum^{\mathrm{f}}_{s \in \pi^{-1}\{s'\}} \rho(a(s))`.
 
-All generators in a fibre have the potential of `s'`, so only finitely many of them carry a
-nonzero coefficient, and the result is again finite above every potential threshold. No
-finiteness of the fibres is needed. The fibrewise sum is the formula of Mathlib's pushforward of
-functions with locally finite support, `Function.locallyFinsupp.map` in
-`Mathlib/Topology/LocallyFinsupp/Pushforward.lean`, with the potential cutoffs in place of a
-topology. The pushforward is the coefficient change `TauCeti.NovikovModule.mapRange ρ` followed
-by the kernel map `TauCeti.NovikovModule.kernelMap` of the graph kernel of `π`, with coefficient
-`1` from `s` to `π s`. It is `ρ`-semilinear, sends the point mass `r`
-at `s` to the point mass `ρ r` at `π s`, and extends the pushforward
-`Finsupp.mapDomain π ∘ Finsupp.mapRange ρ` of finite combinations
-(`TauCeti.NovikovModule.pushforward_ofFinsupp`). It keeps every potential cutoff, hence is
+All generators in a fibre have the potential of $`s'`, so only finitely many of them carry a nonzero
+coefficient, and the result is again finite above every potential threshold. No finiteness of the
+fibres is needed. The fibrewise sum is the formula of Mathlib's pushforward of functions with
+locally finite support,
+{name (scope := "Mathlib.Topology.LocallyFinsupp.Pushforward")}`Function.locallyFinsupp.map` in
+{module -checked}`Mathlib.Topology.LocallyFinsupp.Pushforward`, with the potential cutoffs in place
+of a topology. The pushforward is the coefficient change
+{name}`TauCeti.NovikovModule.mapRange` along $`\rho` followed by the kernel map
+{name}`TauCeti.NovikovModule.kernelMap` of the graph kernel of $`\pi`, with coefficient
+$`1` from $`s` to $`\pi s`. It is $`\rho`-semilinear, sends the point mass $`r` at $`s` to the
+point mass $`\rho r` at $`\pi s`, and extends the pushforward of finite combinations,
+{name}`Finsupp.mapDomain` along $`\pi` after {name}`Finsupp.mapRange` along $`\rho`
+({forward}`TauCeti.NovikovModule.pushforward_ofFinsupp`). It keeps every potential cutoff, hence is
 continuous; it is therefore the unique continuous extension of the pushforward of finite
-combinations, and it satisfies the identity and composition laws. Along the identity of
-generators it is the coefficient change `TauCeti.NovikovModule.mapRange`.
+combinations, and it satisfies the identity and composition laws. Along the identity of generators
+it is the coefficient change {name}`TauCeti.NovikovModule.mapRange`.
 
-When the generators are finite unions of torsors, `S = Σ i, P i` under `H` and `S' = Σ i, P' i`
-under `H'`, and `π` is equivariant along a homomorphism `φ : H →+ H'`, the pushforward is the
-pushforward of Novikov series `TauCeti.NovikovSeries.map ρ φ` in each orbit, in the lift
+When the generators are finite unions of torsors, $`S = \Sigma i, P i` under $`H` and
+$`S' = \Sigma i, P' i` under $`H'`, and $`\pi` is equivariant along a homomorphism $`\varphi` of
+additive groups from $`H` to $`H'`, the pushforward is the pushforward of Novikov series
+{name}`TauCeti.NovikovSeries.map` along $`\rho` and $`\varphi` in each orbit, in the lift
 coordinates of chosen lifts and of their images
-(`TauCeti.NovikovModule.coordinates_pushforward`). Hence it is semilinear over
-`TauCeti.NovikovSeries.mapRingHom ρ φ` for the Novikov module structures
-(`TauCeti.NovikovModule.novikovPushforward`), and it carries the Novikov-linear map of a matrix
-`M` of Novikov series to the map of the matrix obtained by applying
-`TauCeti.NovikovSeries.mapRingHom` to the entries of `M`
-(`TauCeti.NovikovModule.pushforward_novikovMapOfMatrix`). Thus identities between matrices of
-Novikov series, such as `D * D = 0` for a differential or a chain homotopy equation, transport to
-identities between the pushed-forward completed complexes. The main example is the action-field
-specialization `TauCeti.NovikovModule.actionFieldMap`, in
-`TauCeti.RingTheory.NovikovModule.ActionField`.
+({forward}`TauCeti.NovikovModule.coordinates_pushforward`). Hence it is semilinear over
+{name}`TauCeti.NovikovSeries.mapRingHom` of $`\rho` and $`\varphi` for the Novikov module structures
+({forward}`TauCeti.NovikovModule.novikovPushforward`), and it carries the Novikov-linear map of a
+matrix $`M` of Novikov series to the map of the matrix obtained by applying
+{name}`TauCeti.NovikovSeries.mapRingHom` to the entries of $`M`
+({forward}`TauCeti.NovikovModule.pushforward_novikovMapOfMatrix`). Thus identities between matrices
+of Novikov series, such as $`D \cdot D = 0` for a differential or a chain homotopy equation,
+transport to identities between the pushed-forward completed complexes. The main example is the
+action-field specialization
+{name (scope := "TauCeti.RingTheory.NovikovModule.ActionField")}`TauCeti.NovikovModule.actionFieldMap`,
+in {module -checked}`TauCeti.RingTheory.NovikovModule.ActionField`.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.pushforward ρ π hπ`: the pushforward along a map of generators preserving
-  potentials, as a `ρ`-semilinear map.
-* `TauCeti.NovikovModule.novikovPushforward`: the same map on finite unions of torsors, as a
-  semilinear map over the pushforward of Novikov rings.
+* {forward}`TauCeti.NovikovModule.pushforward`: the pushforward along a map of generators preserving
+  potentials, as a $`\rho`-semilinear map.
+* {forward}`TauCeti.NovikovModule.novikovPushforward`: the same map on finite unions of torsors, as
+  a semilinear map over the pushforward of Novikov rings.
 
 ## Main results
 
-* `TauCeti.NovikovModule.pushforward_single`, `TauCeti.NovikovModule.pushforward_ofFinsupp`: the
-  pushforward of point masses and of finite combinations.
-* `TauCeti.NovikovModule.continuous_pushforward`: the pushforward is continuous.
-* `TauCeti.NovikovModule.pushforward_pushforward`, `TauCeti.NovikovModule.pushforward_id`,
-  `TauCeti.NovikovModule.pushforward_id_right`: functoriality, and the comparison with coefficient
-  change.
-* `TauCeti.NovikovModule.coordinates_pushforward`: the pushforward in lift coordinates.
-* `TauCeti.NovikovModule.pushforward_novikovMapOfMatrix`: the pushforward of the map of a matrix.
+* {forward}`TauCeti.NovikovModule.pushforward_single`,
+  {forward}`TauCeti.NovikovModule.pushforward_ofFinsupp`: the pushforward of point masses and of
+  finite combinations.
+* {forward}`TauCeti.NovikovModule.continuous_pushforward`: the pushforward is continuous.
+* {forward}`TauCeti.NovikovModule.pushforward_pushforward`,
+  {forward}`TauCeti.NovikovModule.pushforward_id`,
+  {forward}`TauCeti.NovikovModule.pushforward_id_right`: functoriality, and the comparison with
+  coefficient change.
+* {forward}`TauCeti.NovikovModule.coordinates_pushforward`: the pushforward in lift coordinates.
+* {forward}`TauCeti.NovikovModule.pushforward_novikovMapOfMatrix`: the pushforward of the map of a
+  matrix.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2, on completed modules over Novikov rings.
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Lagrangian intersection Floer theory: anomaly and
   obstruction, Part I*, AMS/IP Studies in Advanced Mathematics 46.1, 2009, Section 5.1.
@@ -92,8 +102,8 @@ variable [Semiring R] [Semiring R'] [Semiring R''] {F : S → ℝ} {F' : S' → 
   {π : S → S'} (hπ : ∀ s, F' (π s) = F s)
 
 include hπ in
-/-- The graph kernel of a potential-preserving map `π`, with coefficient `1` from `s` to `π s` and
-`0` elsewhere, satisfies the potential bound with constant `0`. -/
+/-- The graph kernel of a potential-preserving map {lean}`π`, with coefficient $`1` from {lean}`s`
+to {lean}`π s` and $`0` elsewhere, satisfies the potential bound with constant $`0`. -/
 private theorem potential_le_of_indicator_preimage_ne_zero (s : S) (s' : S')
     (h : (π ⁻¹' {s'}).indicator (1 : S → R') s ≠ 0) : F' s' ≤ F s + 0 := by
   have hs : π s = s' := mem_of_indicator_ne_zero h
@@ -106,11 +116,12 @@ private theorem indicator_preimage_mem (s : S) :
   mem_of_finite_support <| (finite_singleton (π s)).subset fun s' h =>
     (mem_of_indicator_ne_zero (mem_support.1 h) : π s = s').symm
 
-/-- The **pushforward** of completed combinations along a coefficient map `ρ` and a map `π` of
-generators preserving potentials: the coefficient at `s'` is the sum of the images under `ρ` of
-the coefficients at the generators of the fibre of `π` over `s'`
-(`TauCeti.NovikovModule.pushforward_apply_val`). It is the coefficient change
-`TauCeti.NovikovModule.mapRange ρ` followed by the kernel map of the graph kernel of `π`. -/
+/-- The *pushforward* of completed combinations along a coefficient map {lean}`ρ` and a map
+{lean}`π` of generators preserving potentials: the coefficient at $`s'` is the sum of the images
+under {lean}`ρ` of the coefficients at the generators of the fibre of {lean}`π` over $`s'`
+({forward}`TauCeti.NovikovModule.pushforward_apply_val`). It is the coefficient change
+{lean}`TauCeti.NovikovModule.mapRange ρ` followed by the kernel map of the graph kernel of
+{lean}`π`. -/
 def pushforward (ρ : R →+* R') (π : S → S') (hπ : ∀ s, F' (π s) = F s) :
     NovikovModule R F →ₛₗ[ρ] NovikovModule R' F' :=
   (kernelMap (potential_le_of_indicator_preimage_ne_zero (R' := R') hπ)
@@ -118,8 +129,8 @@ def pushforward (ρ : R →+* R') (π : S → S') (hπ : ∀ s, F' (π s) = F s)
 
 variable (ρ : R →+* R')
 
-/-- The coefficient of a pushforward at `s'` is the sum of the images under `ρ` of the
-coefficients in the fibre of `π` over `s'`. -/
+/-- The coefficient of a pushforward at {lean}`s'` is the sum of the images under {lean}`ρ` of the
+coefficients in the fibre of {lean}`π` over {lean}`s'`. -/
 theorem pushforward_apply_val (a : NovikovModule R F) (s' : S') :
     (pushforward ρ π hπ a).val s' = ∑ᶠ s ∈ π ⁻¹' {s'}, ρ (a.val s) := by
   rw [pushforward, LinearMap.comp_apply, kernelMap_apply_val, finsum_mem_def]
@@ -143,13 +154,14 @@ theorem pushforward_apply_val_of_injective (hinj : Injective π) (a : NovikovMod
   rw [pushforward_apply_val_eq_sum hπ ρ a {s} (fun t ht => Finset.mem_singleton.2 (hinj ht.2))
     fun t ht => by rw [Finset.mem_singleton.1 ht], Finset.sum_singleton]
 
-/-- A pushforward vanishes at generators outside the range of `π`. -/
+/-- A pushforward vanishes at generators outside the range of {lean}`π`. -/
 theorem pushforward_apply_val_eq_zero_of_notMem_range (a : NovikovModule R F) {s' : S'}
     (hs' : s' ∉ range π) : (pushforward ρ π hπ a).val s' = 0 :=
   (pushforward_apply_val hπ ρ a s').trans <|
     finsum_mem_eq_zero_of_forall_eq_zero fun s hs => (hs' ⟨s, hs⟩).elim
 
-/-- The pushforward of the point mass `r` at `s` is the point mass `ρ r` at `π s`. -/
+/-- The pushforward of the point mass {lean}`r` at {lean}`s` is the point mass {lean}`ρ r` at
+{lean}`π s`. -/
 @[simp]
 theorem pushforward_single [DecidableEq S] [DecidableEq S'] (s : S) (r : R) :
     pushforward ρ π hπ (single s r) = single (π s) (ρ r) := by
@@ -158,8 +170,8 @@ theorem pushforward_single [DecidableEq S] [DecidableEq S'] (s : S) (r : R) :
   rw [kernelMap_single_apply_val, single_val]
   by_cases h : π s = s' <;> simp [h, Set.indicator]
 
-/-- The pushforward extends the pushforward `Finsupp.mapDomain π ∘ Finsupp.mapRange ρ` of finite
-combinations. -/
+/-- The pushforward extends the pushforward of finite combinations,
+{lean}`Finsupp.mapDomain π ∘ Finsupp.mapRange ρ (map_zero ρ)`. -/
 @[simp]
 theorem pushforward_ofFinsupp (a : S →₀ R) :
     pushforward ρ π hπ (ofFinsupp F a) =
@@ -173,7 +185,7 @@ theorem pushforward_ofFinsupp (a : S →₀ R) :
   | single s r => simp
 
 /-- Along the identity of generators, the pushforward is the coefficient change
-`TauCeti.NovikovModule.mapRange`. -/
+{name}`TauCeti.NovikovModule.mapRange`. -/
 @[simp]
 theorem pushforward_id_right : pushforward ρ id (fun _ : S => rfl) = mapRange (F := F) ρ :=
   LinearMap.ext fun a => Subtype.ext <| funext fun s => by
@@ -185,8 +197,8 @@ theorem pushforward_id :
     pushforward (RingHom.id R) id (fun _ : S => rfl) = LinearMap.id (M := NovikovModule R F) :=
   (pushforward_id_right (RingHom.id R)).trans <| LinearMap.ext mapRange_id
 
-/-- **Functoriality.** Pushing forward along `π` and then along `π'` is pushing forward along
-`π' ∘ π`, with the composite coefficient map. -/
+/-- *Functoriality.* Pushing forward along {lean}`π` and then along {lean}`π'` is pushing forward
+along $`\pi' \circ \pi`, with the composite coefficient map. -/
 @[simp]
 theorem pushforward_pushforward {π' : S' → S''} (hπ' : ∀ s', F'' (π' s') = F' s') (ρ' : R' →+* R'')
     (a : NovikovModule R F) :
@@ -218,8 +230,8 @@ section Ring
 variable [Ring R] [Ring R'] {F : S → ℝ} {F' : S' → ℝ}
   {π : S → S'} (hπ : ∀ s, F' (π s) = F s) (ρ : R →+* R')
 
-/-- The pushforward keeps every potential cutoff: a combination vanishing above `C` is sent to a
-combination vanishing above `C`. -/
+/-- The pushforward keeps every potential cutoff: a combination vanishing above {lean}`C` is sent to
+a combination vanishing above {lean}`C`. -/
 theorem pushforward_mem_potentialFiltration {C : ℝ} {a : NovikovModule R F}
     (ha : a ∈ potentialFiltration R F C) : pushforward ρ π hπ a ∈ potentialFiltration R' F' C :=
   add_zero C ▸ kernelMap_mem_potentialFiltration _ _ (mapRange_mem_potentialFiltration ρ ha)
@@ -243,9 +255,9 @@ variable [Semiring R] [Semiring R'] {H H' ι : Type*} [AddGroup H] [AddGroup H']
   (hπ : ∀ s : Σ i, P i, F' (Sigma.map id π s) = F s)
 
 include hF hF' hπφ in
-/-- **The pushforward in lift coordinates.** If `π` is equivariant along `φ`, the coordinates of
-the pushforward relative to the images of the lifts `r` are the pushforwards of Novikov series
-along `ρ` and `φ` of the coordinates relative to `r`. -/
+/-- *The pushforward in lift coordinates.* If {lean}`π` is equivariant along {lean}`φ`, the
+coordinates of the pushforward relative to the images of the lifts {lean}`r` are the pushforwards of
+Novikov series along {lean}`ρ` and {lean}`φ` of the coordinates relative to {lean}`r`. -/
 theorem coordinates_pushforward (r : ∀ i, P i) (a : NovikovModule R F) (i : ι) :
     coordinates hF' (fun i => π i (r i)) (pushforward ρ (Sigma.map id π) hπ a) i =
       NovikovSeries.mapRingHom ρ φ hφ (coordinates hF r a i) := by
@@ -273,8 +285,8 @@ theorem coordinates_pushforward (r : ∀ i, P i) (a : NovikovModule R F) (i : ι
 
 include hF hF' hπφ in
 /-- The pushforward is semilinear for the Novikov module structures of
-`TauCeti.NovikovModule.module`, over the pushforward `TauCeti.NovikovSeries.mapRingHom ρ φ` of
-Novikov rings. -/
+{name}`TauCeti.NovikovModule.module`, over the pushforward
+{lean}`TauCeti.NovikovSeries.mapRingHom ρ φ` of Novikov rings. -/
 theorem pushforward_smul (β : NovikovSeries R H N)
     (a : NovikovModule R F) :
     letI := module (R := R) hF
@@ -290,8 +302,8 @@ theorem pushforward_smul (β : NovikovSeries R H N)
 
 include hF hF' hπφ in
 /-- The pushforward on finite unions of torsors, as a semilinear map over the pushforward
-`TauCeti.NovikovSeries.mapRingHom ρ φ` of Novikov rings, for the Novikov module structures of
-`TauCeti.NovikovModule.module`. -/
+{lean}`TauCeti.NovikovSeries.mapRingHom ρ φ` of Novikov rings, for the Novikov module structures of
+{name}`TauCeti.NovikovModule.module`. -/
 def novikovPushforward :
     letI := module (R := R) hF
     letI := module (R := R') hF'
@@ -329,10 +341,10 @@ variable [CommSemiring R] [CommSemiring R'] {H H' ι₁ ι₀ : Type*} [AddCommG
   (hπ₀ : ∀ s : Σ k, P₀ k, F₀' (Sigma.map id π₀ s) = F₀ s)
 
 include hπφ₁ hπφ₀ in
-/-- **Pushforward of the map of a matrix.** The pushforward carries the Novikov-linear map of a
-matrix `M` of Novikov series, relative to reference lifts `r₁` and `r₀`, to the map of the matrix
-obtained by applying `TauCeti.NovikovSeries.mapRingHom ρ φ` to every entry of `M`, relative to the
-image lifts. -/
+/-- *Pushforward of the map of a matrix.* The pushforward carries the Novikov-linear map of a matrix
+{lean}`M` of Novikov series, relative to reference lifts {lean}`r₁` and {lean}`r₀`, to the map of
+the matrix obtained by applying {lean}`TauCeti.NovikovSeries.mapRingHom ρ φ` to every entry of
+{lean}`M`, relative to the image lifts. -/
 theorem pushforward_novikovMapOfMatrix (r₁ : ∀ i, P₁ i) (r₀ : ∀ k, P₀ k)
     (M : Matrix ι₁ ι₀ (NovikovSeries R H N)) (a : NovikovModule R F₁) :
     pushforward ρ (Sigma.map id π₀) hπ₀ (novikovMapOfMatrix hF₁ hF₀ r₁ r₀ M a) =

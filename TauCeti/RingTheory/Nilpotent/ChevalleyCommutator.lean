@@ -8,57 +8,60 @@ module
 public import TauCeti.RingTheory.DividedPowers.NormalOrdering
 public import TauCeti.RingTheory.Nilpotent.BaseChangeAction
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley commutator relation for integral nilpotent exponentials
 
-Let `V` be a module over a `ℚ`-algebra `A`, let `M ≤ V` be an additive subgroup, and let
-`x`, `y`, `z` be elements of `A` with
+Let $`V` be a module over a $`\mathbb{Q}`-algebra $`A`, let $`M \le V` be an additive subgroup, and
+let $`x`, $`y`, $`z` be elements of $`A` with
 
-```text
+```
 x * y = y * x + z,   z commuting with both x and y.
 ```
 
-Suppose the divided powers of `x`, `y`, `z` preserve `M`. Their integral exponentials
-`TauCeti.baseChangeExp` act on the scalar extension `R ⊗[ℤ] M` over every commutative ring `R`
-and satisfy the **Chevalley commutator relation**
+Suppose the divided powers of $`x`, $`y`, $`z` preserve $`M`. Their integral exponentials
+{name}`TauCeti.baseChangeExp` act on the scalar extension $`R \otimes_{\mathbb{Z}} M` over every
+commutative ring $`R` and satisfy the *Chevalley commutator relation*
 
-```text
+```
 E_x(t) E_y(u) = E_y(u) E_z(t * u) E_x(t).
 ```
 
-If `x` is nilpotent, `E_x(-t)` is the inverse of `E_x(t)`, giving the conjugation formula
+If $`x` is nilpotent, $`E_x(-t)` is the inverse of $`E_x(t)`, giving the conjugation formula
 
-```text
+```
 E_x(t) E_y(u) E_x(-t) = E_y(u) E_z(t * u).
 ```
 
-If `y` is non-nilpotent, `E_y(u) = 0` and both identities hold for any `x` satisfying the
-bracket relations. Thus the conjugation formula needs nilpotence of `x` only when `y` is nilpotent.
+If $`y` is non-nilpotent, $`E_y(u) = 0` and both identities hold for any $`x` satisfying the bracket
+relations. Thus the conjugation formula needs nilpotence of $`x` only when $`y` is nilpotent.
 
 This is the class-two case of the Chevalley commutator formula, in which the only root
-`i α + j β` with positive `i` and `j` is `α + β`. In a simply-laced root system every pair of
-non-proportional roots falls under this case or the commuting case
-`TauCeti.commute_baseChangeExp` from `TauCeti.RingTheory.Nilpotent.BaseChangeAction`.
+$`i \alpha + j \beta` with positive $`i` and $`j` is $`\alpha + \beta`. In a simply-laced root
+system every pair of non-proportional roots falls under this case or the commuting case
+{name}`TauCeti.commute_baseChangeExp` from {module}`TauCeti.RingTheory.Nilpotent.BaseChangeAction`.
 
 The coefficient-one normal-ordering rule
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq` reorders rational divided
+{name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq` reorders rational divided
 powers with integral structure constants. Its generating-function identity involves no factorial
-division in `R`, so the formula holds in every characteristic.
+division in $`R`, so the formula holds in every characteristic.
 
 ## Main results
 
-* `TauCeti.integralDividedPower_mul_integralDividedPower_of_commutator_eq`: normal ordering for the
-  integral operators restricted to `M`.
-* `TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq` and
-  `TauCeti.baseChangeExp_conj_of_commutator_eq`: the Chevalley commutator relation and its
+* {forward}`TauCeti.integralDividedPower_mul_integralDividedPower_of_commutator_eq`: normal ordering
+  for the integral operators restricted to $`M`.
+* {forward}`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq` and
+  {forward}`TauCeti.baseChangeExp_conj_of_commutator_eq`: the Chevalley commutator relation and its
   conjugation form.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4 and Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4 and Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -75,9 +78,9 @@ variable {S : Type*} [SetLike S V] [AddSubgroupClass S V]
 
 /-! ## Normal ordering the restricted operators -/
 
-/-- **Normal ordering for restricted divided powers.** If `x * y = y * x + z` and `z` commutes with
-both `x` and `y`, the integral operators obtained by restricting divided powers to a stable additive
-subgroup satisfy the coefficient-one straightening rule. -/
+/-- *Normal ordering for restricted divided powers.* If $`x \cdot y = y \cdot x + z` and {lean}`z`
+commutes with both {lean}`x` and {lean}`y`, the integral operators obtained by restricting divided
+powers to a stable additive subgroup satisfy the coefficient-one straightening rule. -/
 theorem integralDividedPower_mul_integralDividedPower_of_commutator_eq
     {x y z : A} (M : S) (hxy : x * y = y * x + z) (hxz : Commute x z) (hyz : Commute y z)
     (hMx : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M)
@@ -105,16 +108,18 @@ section Commutator
 
 variable {R : Type v} [CommRing R] [Algebra ℤ R]
 
-/-- **The Chevalley commutator relation for integral nilpotent exponentials.** If
-`x * y = y * x + z` with `z` commuting with `x` and with `y`, then over every commutative ring `R`
-the integral divided-power exponentials on `R ⊗[ℤ] M` satisfy
+/-- *The Chevalley commutator relation for integral nilpotent exponentials.* If
+$`x \cdot y = y \cdot x + z` with {lean}`z` commuting with {lean}`x` and with {lean}`y`, then over
+every commutative ring {lean}`R` the integral divided-power exponentials on
+$`R \otimes_{\mathbb{Z}} M` satisfy
 
-```text
+```
 E_x(t) E_y(u) = E_y(u) E_z(t * u) E_x(t).
 ```
 
-No factorial is inverted in `R`: the relation holds in every characteristic. Neither `x` nor `y`
-need be nilpotent: otherwise its exponential is the junk value `0` and both sides vanish. -/
+No factorial is inverted in {lean}`R`: the relation holds in every characteristic. Neither {lean}`x`
+nor {lean}`y` need be nilpotent: otherwise its exponential is the junk value $`0` and both sides
+vanish. -/
 theorem baseChangeExp_mul_baseChangeExp_of_commutator_eq
     {x y z : A} (M : S) (hxy : x * y = y * x + z) (hxz : Commute x z) (hyz : Commute y z)
     (hMx : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M)
@@ -164,9 +169,10 @@ theorem baseChangeExp_mul_baseChangeExp_of_commutator_eq
       · rw [hvx q hq, mul_zero]
       · rw [hvz k (by omega), mul_zero, zero_mul]
 
-/-- The conjugation form of the Chevalley commutator relation. Conjugating the exponential
-of `y` by that of `x` introduces the exponential of `z` at the product parameter.
-Nilpotence of `x` is needed only when `y` is nilpotent, since otherwise both sides vanish. -/
+/-- The conjugation form of the Chevalley commutator relation. Conjugating the exponential of
+{lean}`y` by that of {lean}`x` introduces the exponential of {lean}`z` at the product parameter.
+Nilpotence of {lean}`x` is needed only when {lean}`y` is nilpotent, since otherwise both sides
+vanish. -/
 theorem baseChangeExp_conj_of_commutator_eq
     {x y z : A} (M : S) (hxy : x * y = y * x + z) (hxz : Commute x z) (hyz : Commute y z)
     (hx : IsNilpotent y → IsNilpotent x)

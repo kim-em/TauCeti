@@ -8,24 +8,30 @@ module
 public import TauCeti.RingTheory.MvPolynomial.LocalOrder
 import TauCeti.RingTheory.MvPolynomial.FirstJet
 import TauCeti.RingTheory.MvPolynomial.Ideal.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chinese remainder theorem for multivariate polynomial Taylor jets
 
-This file proves a Chinese remainder theorem for Taylor expansions (`MvPolynomial.taylor`) of
+This file proves a Chinese remainder theorem for Taylor expansions ({name}`MvPolynomial.taylor`) of
 multivariate polynomials at finitely many rational points.
 
 ## Main results
 
-* `MvPolynomial.exists_forall_coeff_taylor_eq`: Chinese remainder theorem for polynomial jets —
-  at finitely many distinct points `z t : ι → K` over a field `K`, the Taylor coefficients
-  `(taylor (z t) p).coeff γ` on any finite exponent set `Γ` can be prescribed arbitrarily.
+* {forward}`MvPolynomial.exists_forall_coeff_taylor_eq`: Chinese remainder theorem for polynomial
+  jets — at finitely many distinct points $`z t : \iota \to K` over a field $`K`, the Taylor
+  coefficients $`\operatorname{coeff}_{\gamma}(\operatorname{taylor}(z(t), p))` on any finite
+  exponent set $`\Gamma` can be prescribed arbitrarily.
 
 ## References
 
-* L. Alpöge and L. Sernau, grh-lean (<https://github.com/lsernau/grh-lean>, Apache 2.0,
-  Copyright 2026 Anthropic, PBC), `src/Lib/General/Algebra/MultivariatePolynomials.lean`
-  (`New.exists_le_weight_of_mem_vanishingIdeal_pow`).
+* L. Alpöge and L. Sernau, grh-lean ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0,
+  Copyright 2026 Anthropic, PBC),
+  [src/Lib/General/Algebra/MultivariatePolynomials.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/General/Algebra/MultivariatePolynomials.lean)
+  (the source's lemma that an element of a power of a vanishing ideal has a monomial of bounded
+  weight).
 -/
 
 public section
@@ -34,9 +40,10 @@ open Ideal
 
 namespace MvPolynomial
 
-/-- Chinese remainder theorem for polynomial Taylor jets: at finitely many distinct points `z t`
-over a field `K`, the Taylor coefficients `(taylor (z t) p).coeff γ` on any finite exponent set
-`Γ` can be prescribed arbitrarily. -/
+/-- Chinese remainder theorem for polynomial Taylor jets: at finitely many distinct points $`z(t)`
+over a field {lean}`K`, the Taylor coefficients
+$`\operatorname{coeff}_{\gamma}(\operatorname{taylor}(z(t), p))` on any finite exponent set
+{lean}`Γ` can be prescribed arbitrarily. -/
 theorem exists_forall_coeff_taylor_eq {K ι S : Type*} [Field K] [Finite S] {z : S → ι → K}
     (hz_inj : z.Injective) (Γ : Finset (ι →₀ ℕ)) (y : S × Γ → K) :
     ∃ p : MvPolynomial ι K, ∀ (t : S) (γ : Γ), (taylor (z t) p).coeff γ = y (t, γ) := by

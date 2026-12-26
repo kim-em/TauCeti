@@ -9,82 +9,90 @@ public import TauCeti.RingTheory.NovikovSeries.Map
 public import TauCeti.RingTheory.NovikovSeries.Multiplication
 public import Mathlib.Algebra.MonoidAlgebra.Grading
 public import Mathlib.Algebra.Group.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous Novikov series
 
-Let `f : H → ι` be a degree function on the exponents of Novikov series. A Novikov series is
-*homogeneous of degree `i`* when its support lies in the fibre `f ⁻¹' {i}`. These series form the
-submodule `TauCeti.NovikovSeries.gradeBy R N f i`, the Novikov analogue of Mathlib's
-`AddMonoidAlgebra.gradeBy`. For an additive degree function the pieces multiply as a graded
-monoid, and they are independent.
+Let $`f : H \to \iota` be a degree function on the exponents of Novikov series. A Novikov series is
+_homogeneous of degree $`i`_ when its support lies in the fibre {forward_lean}`f ⁻¹' {i}`. These
+series form the submodule {forward}`TauCeti.NovikovSeries.gradeBy` applied to $`R`, $`N`, $`f`,
+$`i`, the Novikov analogue of Mathlib's {name}`AddMonoidAlgebra.gradeBy`. For an additive degree
+function the pieces multiply as a graded monoid, and they are independent.
 
-Unlike the group ring, the Novikov ring is in general *not* the direct sum of its homogeneous
+Unlike the group ring, the Novikov ring is in general _not_ the direct sum of its homogeneous
 pieces: a series whose support meets infinitely many fibres is not a finite sum of homogeneous
-series. The homogeneous pieces span exactly the series whose support meets finitely many fibres,
-so the Novikov series are their internal direct sum exactly when every support does. Over a
-nontrivial ring and for an additive degree `δ`, this happens exactly when the period vanishes or
-`δ` takes finitely many values. For a degree with values in a torsion-free cancellative monoid,
-such as twice the first Chern class on the second homology of a symplectic manifold with its area
-period, it happens exactly when the period or the degree vanishes. The homogeneous pieces span
-exactly the finitely supported series as soon as the period `N` is bounded above on every fibre of
-`f`, for instance when `f` is injective. In that case the
-graded ring spanned by homogeneous series is the group ring `R[H]`, and the Novikov ring is its
-period completion. This is the situation of the coefficient ring of capped Hamiltonian Floer
-theory on a spherically monotone symplectic manifold, graded by twice the first Chern number.
+series. The homogeneous pieces span exactly the series whose support meets finitely many fibres, so
+the Novikov series are their internal direct sum exactly when every support does. Over a nontrivial
+ring and for an additive degree $`\delta`, this happens exactly when the period vanishes or
+$`\delta` takes finitely many values. For a degree with values in a torsion-free cancellative
+monoid, such as twice the first Chern class on the second homology of a symplectic manifold with its
+area period, it happens exactly when the period or the degree vanishes. The homogeneous pieces span
+exactly the finitely supported series as soon as the period $`N` is bounded above on every fibre of
+$`f`, for instance when $`f` is injective. In that case the graded ring spanned by homogeneous
+series is the group ring $`R[H]`, and the Novikov ring is its period completion. This is the
+situation of the coefficient ring of capped Hamiltonian Floer theory on a spherically monotone
+symplectic manifold, graded by twice the first Chern number.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.supported R N s`: the Novikov series supported in the set `s`.
-* `TauCeti.NovikovSeries.supportedSubalgebra S R N s`: the subalgebra of series supported in an
-  additive submonoid or subgroup `s`.
-* `TauCeti.NovikovSeries.gradeBy R N f i`: the Novikov series of degree `i` for the degree
-  function `f`.
-* `TauCeti.NovikovSeries.gradeProj R N f i`: the homogeneous component of degree `i` of a
-  series.
-* `TauCeti.NovikovSeries.gradeByCoeff N 𝒱 δ D`: for coefficients in a module `V` graded by `𝒱`
-  and a degree `δ` on the exponents, the series of degree `D`, those whose coefficient at `A` has
-  degree `D - δ A`. For `R` itself concentrated in degree `0` these are the pieces `gradeBy`
-  (`TauCeti.NovikovSeries.gradeByCoeff_ite_eq_gradeBy`).
+* {forward}`TauCeti.NovikovSeries.supported` applied to $`R`, $`N`, $`s`: the Novikov series
+  supported in the set $`s`.
+* {forward}`TauCeti.NovikovSeries.supportedSubalgebra` applied to $`S`, $`R`, $`N`, $`s`: the
+  subalgebra of series supported in an additive submonoid or subgroup $`s`.
+* {forward}`TauCeti.NovikovSeries.gradeBy` applied to $`R`, $`N`, $`f`, $`i`: the Novikov series of
+  degree $`i` for the degree function $`f`.
+* {forward}`TauCeti.NovikovSeries.gradeProj` applied to $`R`, $`N`, $`f`, $`i`: the homogeneous
+  component of degree $`i` of a series.
+* {forward}`TauCeti.NovikovSeries.gradeByCoeff` applied to $`N`, $`\mathcal{V}`, $`\delta`,
+  $`D`: for coefficients in a module $`V` graded by $`\mathcal{V}` and a degree $`\delta` on the
+  exponents, the series of degree $`D`, those whose coefficient at $`A` has degree
+  $`D - \delta A`. For $`R` itself concentrated in degree $`0` these
+  are the pieces {forward (full := TauCeti.NovikovSeries.gradeBy)}`gradeBy`
+  ({forward}`TauCeti.NovikovSeries.gradeByCoeff_ite_eq_gradeBy`).
 
 ## Main results
 
-* `TauCeti.NovikovSeries.gradeBy.gradedMonoid`: for an additive degree function, the homogeneous
-  pieces form a graded monoid.
-* `TauCeti.NovikovSeries.iSupIndep_gradeBy`: the homogeneous pieces are independent.
-* `TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_gradeBy_iff`: the inclusion of the group ring
-  preserves and reflects the degree.
-* `TauCeti.NovikovSeries.map_mem_gradeBy`: the pushforward `TauCeti.NovikovSeries.map` along an
-  exponent homomorphism compatible with the degrees preserves the degree, and it also reflects it
-  along injective maps (`TauCeti.NovikovSeries.map_mem_gradeBy_iff`).
-* `TauCeti.NovikovSeries.inverse_mem_gradeBy`: for an additive degree function, the inverse of a
-  homogeneous unit is homogeneous, of the opposite degree.
-* `TauCeti.NovikovSeries.finite_support_of_mem_gradeBy`: a homogeneous series is finitely
+* {forward}`TauCeti.NovikovSeries.gradeBy.gradedMonoid`: for an additive degree function, the
+  homogeneous pieces form a graded monoid.
+* {forward}`TauCeti.NovikovSeries.iSupIndep_gradeBy`: the homogeneous pieces are independent.
+* {forward}`TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_gradeBy_iff`: the inclusion of the group
+  ring preserves and reflects the degree.
+* {forward}`TauCeti.NovikovSeries.map_mem_gradeBy`: the pushforward
+  {name}`TauCeti.NovikovSeries.map` along an exponent homomorphism compatible with the degrees
+  preserves the degree, and it also reflects it along injective maps
+  ({forward}`TauCeti.NovikovSeries.map_mem_gradeBy_iff`).
+* {forward}`TauCeti.NovikovSeries.inverse_mem_gradeBy`: for an additive degree function, the inverse
+  of a homogeneous unit is homogeneous, of the opposite degree.
+* {forward}`TauCeti.NovikovSeries.finite_support_of_mem_gradeBy`: a homogeneous series is finitely
   supported when the period is bounded above on its fibre.
-* `TauCeti.NovikovSeries.mem_iSup_gradeBy_iff`: if the period is bounded above on every fibre,
-  the homogeneous pieces span exactly the finitely supported series.
-* `TauCeti.NovikovSeries.eq_single_of_mem_gradeBy`: for an injective degree function, every
+* {forward}`TauCeti.NovikovSeries.mem_iSup_gradeBy_iff`: if the period is bounded above on every
+  fibre, the homogeneous pieces span exactly the finitely supported series.
+* {forward}`TauCeti.NovikovSeries.eq_single_of_mem_gradeBy`: for an injective degree function, every
   homogeneous series is a monomial.
-* `TauCeti.NovikovSeries.mem_iSup_gradeBy_iff_finite`: a series is a finite sum of homogeneous
-  series exactly when its support meets finitely many degrees.
-* `TauCeti.NovikovSeries.isInternal_gradeBy_iff`: the Novikov ring is the internal direct sum of
-  its homogeneous pieces exactly when every series meets finitely many degrees.
-* `TauCeti.NovikovSeries.isInternal_gradeBy_iff_eq_zero_or_finite_range`: for an additive degree
-  `δ` over a nontrivial ring, this happens exactly when the period vanishes or `δ` has finite range.
-* `TauCeti.NovikovSeries.isInternal_gradeBy_iff_eq_zero_or_eq_zero`: for an additive degree with
-  values in a torsion-free cancellative monoid and nontrivial coefficients, this happens exactly
-  when the period or the degree vanishes, since a nonzero degree `δ` takes the infinitely many
-  values `n δ(C)` for a class `C` with `δ(C) ≠ 0`.
-* `TauCeti.NovikovSeries.single_mem_gradeByCoeff_iff_of_mem`: for pairwise disjoint pieces of
-  the coefficient module, a nonzero homogeneous monomial has exactly one degree.
-* `TauCeti.NovikovSeries.map_mem_gradeByCoeff`: a pushforward of Novikov series whose coefficient
-  map and exponent map respect the degrees preserves the degree.
+* {forward}`TauCeti.NovikovSeries.mem_iSup_gradeBy_iff_finite`: a series is a finite sum of
+  homogeneous series exactly when its support meets finitely many degrees.
+* {forward}`TauCeti.NovikovSeries.isInternal_gradeBy_iff`: the Novikov ring is the internal direct
+  sum of its homogeneous pieces exactly when every series meets finitely many degrees.
+* {forward}`TauCeti.NovikovSeries.isInternal_gradeBy_iff_eq_zero_or_finite_range`: for an additive
+  degree $`\delta` over a nontrivial ring, this happens exactly when the period vanishes or
+  $`\delta` has finite range.
+* {forward}`TauCeti.NovikovSeries.isInternal_gradeBy_iff_eq_zero_or_eq_zero`: for an additive degree
+  with values in a torsion-free cancellative monoid and nontrivial coefficients, this happens
+  exactly when the period or the degree vanishes, since a nonzero degree $`\delta` takes the
+  infinitely many values $`n \delta(C)` for a class $`C` with $`\delta(C) \ne 0`.
+* {forward}`TauCeti.NovikovSeries.single_mem_gradeByCoeff_iff_of_mem`: for pairwise disjoint pieces
+  of the coefficient module, a nonzero homogeneous monomial has exactly one degree.
+* {forward}`TauCeti.NovikovSeries.map_mem_gradeByCoeff`: a pushforward of Novikov series whose
+  coefficient map and exponent map respect the degrees preserves the degree.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the construction of
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the construction of
   the Novikov ring in the chapter on quantum cohomology.
 -/
 
@@ -110,14 +118,15 @@ section AddZeroClass
 variable [AddZeroClass H] {N : H →+ ℝ}
 
 variable (R N) in
-/-- The Novikov series supported in the set `s`, the Novikov analogue of `Finsupp.supported`. -/
+/-- The Novikov series supported in the set {lean}`s`, the Novikov analogue of
+{name}`Finsupp.supported`. -/
 def supported (s : Set H) : Submodule R (NovikovSeries R H N) where
   carrier := {a | a.support ⊆ s}
   zero_mem' := by simp
   add_mem' ha hb := (support_add_subset _ _).trans (union_subset ha hb)
   smul_mem' r _ ha := (support_smul_subset r _).trans ha
 
-/-- A series lies in `supported R N s` exactly when its support lies in `s`. -/
+/-- A series lies in {lean}`supported R N s` exactly when its support lies in {lean}`s`. -/
 theorem mem_supported {s : Set H} {a : NovikovSeries R H N} :
     a ∈ supported R N s ↔ a.support ⊆ s :=
   Iff.rfl
@@ -130,7 +139,7 @@ variable [CommSemiring S] [Algebra S R] [AddMonoid H] {N : H →+ ℝ}
     {M : Type*} [SetLike M H] [AddSubmonoidClass M H]
 
 variable (S R N) in
-/-- The subalgebra of Novikov series supported in the additive submonoid or subgroup `s`. -/
+/-- The subalgebra of Novikov series supported in the additive submonoid or subgroup {lean}`s`. -/
 def supportedSubalgebra (s : M) : Subalgebra S (NovikovSeries R H N) where
   carrier := {a | a.support ⊆ s}
   add_mem' ha hb := (support_add_subset _ _).trans (Set.union_subset ha hb)
@@ -143,14 +152,15 @@ def supportedSubalgebra (s : M) : Subalgebra S (NovikovSeries R H N) where
       zero_mem s
 
 variable (S R N) in
-/-- The carrier of `supportedSubalgebra S R N s` consists of series supported in `s`. -/
+/-- The carrier of {lean}`supportedSubalgebra S R N s` consists of series supported in {lean}`s`. -/
 @[simp]
 theorem coe_supportedSubalgebra (s : M) :
     (supportedSubalgebra S R N s : Set (NovikovSeries R H N)) = {a | a.support ⊆ (s : Set H)} := by
   rfl
 
 variable (S R N) in
-/-- A series lies in `supportedSubalgebra S R N s` exactly when its support lies in `s`. -/
+/-- A series lies in {lean}`supportedSubalgebra S R N s` exactly when its support lies in {lean}`s`.
+-/
 @[simp]
 theorem mem_supportedSubalgebra {s : M} {a : NovikovSeries R H N} :
     a ∈ supportedSubalgebra S R N s ↔ a.support ⊆ s :=
@@ -163,22 +173,22 @@ section AddZeroClass
 variable [AddZeroClass H] {N : H →+ ℝ}
 
 variable (R N) in
-/-- The Novikov series of degree `i` for the degree function `f`: those whose support lies in
-the fibre `f ⁻¹' {i}`. -/
+/-- The Novikov series of degree {lean}`i` for the degree function {lean}`f`: those whose support
+lies in the fibre {lean}`f ⁻¹' {i}`. -/
 def gradeBy (f : H → ι) (i : ι) : Submodule R (NovikovSeries R H N) :=
   supported R N (f ⁻¹' {i})
 
-/-- A series has degree `i` exactly when its support lies in the fibre over `i`. -/
+/-- A series has degree {lean}`i` exactly when its support lies in the fibre over {lean}`i`. -/
 theorem mem_gradeBy_iff {f : H → ι} {i : ι} {a : NovikovSeries R H N} :
     a ∈ gradeBy R N f i ↔ a.support ⊆ f ⁻¹' {i} :=
   Iff.rfl
 
-/-- The monomial `r e^h` has degree `f h`. -/
+/-- The monomial $`r e^h` has degree {lean}`f h`. -/
 theorem single_mem_gradeBy (f : H → ι) (h : H) (r : R) :
     (single h r : NovikovSeries R H N) ∈ gradeBy R N f (f h) := fun _ hg => by
   rw [mem_singleton_iff.1 (support_single_subset h r hg), mem_preimage, mem_singleton_iff]
 
-/-- A nonzero monomial `r e^h` has degree `i` exactly when `f h = i`. -/
+/-- A nonzero monomial $`r e^h` has degree {lean}`i` exactly when {lean}`f h = i`. -/
 theorem single_mem_gradeBy_iff {f : H → ι} {h : H} {r : R} (hr : r ≠ 0) {i : ι} :
     (single h r : NovikovSeries R H N) ∈ gradeBy R N f i ↔ f h = i :=
   ⟨fun hs => hs (mem_support.2 (by rwa [coeff_single_same])),
@@ -195,7 +205,7 @@ theorem gradeBy_eq_bot {f : H → ι} {i : ι} (hi : i ∉ range f) : gradeBy R 
   refine (Submodule.eq_bot_iff _).2 fun a ha => support_eq_empty.1 ?_
   exact eq_empty_of_forall_notMem fun h hh => hi ⟨h, ha hh⟩
 
-/-- If every exponent has degree `i`, every series is homogeneous of degree `i`. -/
+/-- If every exponent has degree {lean}`i`, every series is homogeneous of degree {lean}`i`. -/
 theorem gradeBy_eq_top {f : H → ι} {i : ι} (hf : ∀ h, f h = i) : gradeBy R N f i = ⊤ :=
   Submodule.eq_top_iff'.2 fun _ h _ => hf h
 
@@ -235,8 +245,8 @@ theorem mem_iSup_gradeBy_iff {f : H → ι} (hf : ∀ i, BddAbove (N '' (f ⁻¹
   · obtain ⟨x, rfl⟩ := mem_range_ofFinsupp_iff.2 ha
     exact ofFinsupp_mem_iSup_gradeBy f x
 
-/-- For an injective degree function, a series of the degree of `h` is the monomial at `h`
-with its own coefficient. -/
+/-- For an injective degree function, a series of the degree of {lean}`h` is the monomial at
+{lean}`h` with its own coefficient. -/
 theorem eq_single_of_mem_gradeBy {f : H → ι} (hf : Injective f) {h : H}
     {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N f (f h)) : a = single h (a.coeff h) := by
   ext g
@@ -251,8 +261,9 @@ section Proj
 variable [DecidableEq ι]
 
 variable (R N) in
-/-- The homogeneous component of degree `i` of a Novikov series for the degree function `f`: the
-coefficients at exponents of degree `i`, with all other coefficients set to zero. -/
+/-- The homogeneous component of degree {lean}`i` of a Novikov series for the degree function
+{lean}`f`: the coefficients at exponents of degree {lean}`i`, with all other coefficients set to
+zero. -/
 def gradeProj (f : H → ι) (i : ι) : NovikovSeries R H N →ₗ[R] NovikovSeries R H N where
   toFun a := ⟨fun h => if f h = i then a.coeff h else 0, fun C => (a.finite_lt C).subset
     fun h hh => ⟨fun ha => hh.1 (by simp [ha]), hh.2⟩⟩
@@ -263,20 +274,20 @@ def gradeProj (f : H → ι) (i : ι) : NovikovSeries R H N →ₗ[R] NovikovSer
     ext h
     by_cases hh : f h = i <;> simp [hh, coeff_smul]
 
-/-- The coefficients of the homogeneous component of degree `i`. -/
+/-- The coefficients of the homogeneous component of degree {lean}`i`. -/
 @[simp]
 theorem coeff_gradeProj (f : H → ι) (i : ι) (a : NovikovSeries R H N) (h : H) :
     (gradeProj R N f i a).coeff h = if f h = i then a.coeff h else 0 :=
   (rfl)
 
-/-- The homogeneous component of degree `i` is homogeneous of degree `i`. -/
+/-- The homogeneous component of degree {lean}`i` is homogeneous of degree {lean}`i`. -/
 theorem gradeProj_mem_gradeBy (f : H → ι) (i : ι) (a : NovikovSeries R H N) :
     gradeProj R N f i a ∈ gradeBy R N f i := mem_gradeBy_iff.2 fun h hh => by
   rw [mem_support, coeff_gradeProj] at hh
   by_contra hne
   exact hh (ite_eq_right hne)
 
-/-- A series of degree `i` is its own homogeneous component of degree `i`. -/
+/-- A series of degree {lean}`i` is its own homogeneous component of degree {lean}`i`. -/
 theorem gradeProj_eq_self_of_mem_gradeBy {f : H → ι} {i : ι} {a : NovikovSeries R H N}
     (ha : a ∈ gradeBy R N f i) : gradeProj R N f i a = a := by
   ext h
@@ -286,7 +297,7 @@ theorem gradeProj_eq_self_of_mem_gradeBy {f : H → ι} {i : ι} {a : NovikovSer
   · by_contra hne
     exact hh (mem_gradeBy_iff.1 ha (mem_support.2 (Ne.symm hne)))
 
-/-- A series of degree `j` has no homogeneous component of a different degree `i`. -/
+/-- A series of degree {lean}`j` has no homogeneous component of a different degree {lean}`i`. -/
 theorem gradeProj_eq_zero_of_mem_gradeBy {f : H → ι} {i j : ι} (hij : j ≠ i)
     {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N f j) : gradeProj R N f i a = 0 := by
   ext h
@@ -296,14 +307,14 @@ theorem gradeProj_eq_zero_of_mem_gradeBy {f : H → ι} {i j : ι} (hij : j ≠ 
     exact hij ((mem_gradeBy_iff.1 ha (mem_support.2 hne) : f h = j).symm.trans hh)
   · rfl
 
-/-- The sum of the homogeneous components of the degrees in a finite set `s` keeps the
-coefficients at the exponents whose degree lies in `s`. -/
+/-- The sum of the homogeneous components of the degrees in a finite set {lean}`s` keeps the
+coefficients at the exponents whose degree lies in {lean}`s`. -/
 theorem coeff_sum_gradeProj (f : H → ι) (s : Finset ι) (a : NovikovSeries R H N) (h : H) :
     (∑ i ∈ s, gradeProj R N f i a).coeff h = if f h ∈ s then a.coeff h else 0 := by
   simp [coeff_sum, Finset.sum_ite_eq]
 
-/-- If the degrees of the support of `a` lie in the finite set `s`, then `a` is the sum of its
-homogeneous components of the degrees in `s`. -/
+/-- If the degrees of the support of {lean}`a` lie in the finite set {lean}`s`, then {lean}`a` is
+the sum of its homogeneous components of the degrees in {lean}`s`. -/
 theorem sum_gradeProj_eq_self {f : H → ι} {s : Finset ι} {a : NovikovSeries R H N}
     (hs : f '' a.support ⊆ s) : ∑ i ∈ s, gradeProj R N f i a = a := by
   ext h
@@ -313,8 +324,8 @@ theorem sum_gradeProj_eq_self {f : H → ι} {s : Finset ι} {a : NovikovSeries 
   · by_contra hne
     exact hh (hs ⟨h, mem_support.2 (Ne.symm hne), rfl⟩)
 
-/-- The homogeneous component of degree `i` of a sum of homogeneous series, one of each degree, is
-the summand of degree `i`. -/
+/-- The homogeneous component of degree {lean}`i` of a sum of homogeneous series, one of each
+degree, is the summand of degree {lean}`i`. -/
 theorem gradeProj_coeAddMonoidHom (f : H → ι) (x : ⨁ i, gradeBy R N f i) (i : ι) :
     gradeProj R N f i (DirectSum.coeAddMonoidHom (gradeBy R N f) x) = x i := by
   induction x using DirectSum.induction_on with
@@ -382,16 +393,16 @@ section Internal
 
 variable [AddGroup H] {N : H →+ ℝ}
 
-/-- For the degree function `2 • c` of an integer-valued homomorphism `c`, the monomial `r e^(k h)`
-has degree `2 k c(h)`. -/
+/-- For the degree function $`2 \cdot c` of an integer-valued homomorphism {lean}`c`, the monomial
+$`r e^{k h}` has degree {lean}`2 * k * c h`. -/
 theorem single_zsmul_mem_gradeBy_two_smul (c : H →+ ℤ) (k : ℤ) (h : H) (r : R) :
     (single (k • h) r : NovikovSeries R H N) ∈ gradeBy R N (2 • c : H →+ ℤ) (2 * k * c h) := by
   convert single_mem_gradeBy (R := R) (N := N) (2 • c : H →+ ℤ) (k • h) r using 2
   simp only [map_zsmul, AddMonoidHom.smul_apply, smul_eq_mul]
   ring
 
-/-- Over a nontrivial ring, if the period is nonzero and the additive degree `δ` takes infinitely
-many values, some Novikov series has nonzero coefficients in infinitely many degrees. -/
+/-- Over a nontrivial ring, if the period is nonzero and the additive degree {lean}`δ` takes
+infinitely many values, some Novikov series has nonzero coefficients in infinitely many degrees. -/
 theorem exists_infinite_image_support [Nontrivial R] [AddMonoid ι] (hN : N ≠ 0) {δ : H →+ ι}
     (hδ : (range δ).Infinite) : ∃ a : NovikovSeries R H N, (δ '' a.support).Infinite := by
   -- Choose exponents `u n` whose degrees are pairwise distinct and whose periods grow by at least
@@ -433,8 +444,8 @@ theorem exists_infinite_image_support [Nontrivial R] [AddMonoid ι] (hN : N ≠ 
   exact infinite_range_of_injective hinj
 
 /-- Over a nontrivial ring, every Novikov series meets only finitely many degrees of an additive
-degree `δ` exactly when the period vanishes, so that every series is finitely supported, or `δ`
-takes only finitely many values. -/
+degree {lean}`δ` exactly when the period vanishes, so that every series is finitely supported, or
+{lean}`δ` takes only finitely many values. -/
 theorem forall_finite_image_support_iff_eq_zero_or_finite_range [Nontrivial R] [AddMonoid ι]
     (δ : H →+ ι) :
     (∀ a : NovikovSeries R H N, (δ '' a.support).Finite) ↔ N = 0 ∨ (range δ).Finite := by
@@ -449,8 +460,8 @@ theorem forall_finite_image_support_iff_eq_zero_or_finite_range [Nontrivial R] [
     · exact hδ.subset (image_subset_range _ _)
 
 /-- Over a nontrivial ring, the Novikov series are the internal direct sum of their homogeneous
-pieces for an additive degree `δ` exactly when the period vanishes, so that every series is
-finitely supported, or `δ` takes only finitely many values. -/
+pieces for an additive degree {lean}`δ` exactly when the period vanishes, so that every series is
+finitely supported, or {lean}`δ` takes only finitely many values. -/
 theorem isInternal_gradeBy_iff_eq_zero_or_finite_range [Nontrivial R] [AddMonoid ι]
     [DecidableEq ι] (δ : H →+ ι) :
     DirectSum.IsInternal (gradeBy R N δ) ↔ N = 0 ∨ (range δ).Finite := by
@@ -462,8 +473,9 @@ section Units
 
 variable [AddMonoid H] {N : H →+ ℝ}
 
-/-- For an additive degree function, the homogeneous component of degree `i + j` of `a * b`, with
-`a` homogeneous of degree `i`, is `a` times the homogeneous component of degree `j` of `b`. -/
+/-- For an additive degree function, the homogeneous component of degree $`i + j` of $`a \cdot b`,
+with {lean}`a` homogeneous of degree {lean}`i`, is {lean}`a` times the homogeneous component of
+degree {lean}`j` of {lean}`b`. -/
 theorem gradeProj_add_mul_of_mem_gradeBy [AddLeftCancelMonoid ι] [DecidableEq ι] (f : H →+ ι)
     {i : ι} {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N f i) (j : ι)
     (b : NovikovSeries R H N) :
@@ -492,9 +504,9 @@ theorem gradeProj_add_mul_of_mem_gradeBy [AddLeftCancelMonoid ι] [DecidableEq �
 
 variable [AddGroup ι] (f : H →+ ι)
 
-/-- **The inverse of a homogeneous series is homogeneous.** For an additive degree function, the
-inverse of a homogeneous unit of degree `i` is homogeneous of degree `-i`; the inverse
-`Ring.inverse` of a series that is not a unit is `0`, of every degree. -/
+/-- *The inverse of a homogeneous series is homogeneous.* For an additive degree function, the
+inverse of a homogeneous unit of degree {lean}`i` is homogeneous of degree $`-i`; the inverse
+{name}`Ring.inverse` of a series that is not a unit is $`0`, of every degree. -/
 theorem inverse_mem_gradeBy {i : ι} {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N f i) :
     Ring.inverse a ∈ gradeBy R N f (-i) := by
   classical
@@ -529,7 +541,7 @@ theorem forall_finite_image_support_iff [IsAddTorsionFree ι] :
   · subst hδ
     exact (finite_singleton 0).subset (by simp [subset_def])
 
-/-- **Criterion for an internally graded Novikov ring.** For an additive degree with values in a
+/-- *Criterion for an internally graded Novikov ring.* For an additive degree with values in a
 torsion-free cancellative monoid and nontrivial coefficients, the Novikov series form the internal
 direct sum of their homogeneous pieces exactly when the period or the degree vanishes. -/
 theorem isInternal_gradeBy_iff_eq_zero_or_eq_zero [IsAddTorsionFree ι] [DecidableEq ι] :
@@ -544,8 +556,8 @@ section Ring
 
 variable [Ring R] [AddMonoid H] {N : H →+ ℝ}
 
-/-- Subtracting `1` from a series supported in an additive submonoid or subgroup `S` keeps it
-supported in `S`. -/
+/-- Subtracting $`1` from a series supported in an additive submonoid or subgroup {lean}`S` keeps it
+supported in {lean}`S`. -/
 theorem support_sub_one_subset {M : Type*} [SetLike M H] [AddSubmonoidClass M H] {S : M}
     {u : NovikovSeries R H N} (hsupp : u.support ⊆ S) : (u - 1).support ⊆ S :=
   (mem_supportedSubalgebra ℤ R N).1 (sub_mem ((mem_supportedSubalgebra ℤ R N).2 hsupp)
@@ -559,8 +571,9 @@ variable {T H' : Type*} [Semiring R] [Semiring T] [AddZeroClass H] [AddZeroClass
   {N : H →+ ℝ} {N' : H' →+ ℝ} (ρ : R →+ T) (φ : H →+ H')
   (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) {f : H → ι} {f' : H' → ι}
 
-/-- **Pushforwards preserve degrees.** If the degree `f'` of `φ h` is the degree `f h` of `h`, the
-pushforward along `φ` sends series of degree `i` to series of degree `i`. -/
+/-- *Pushforwards preserve degrees.* If the degree {lean}`f'` of $`\varphi h` is the degree $`f(h)`
+of $`h`, the pushforward along {lean}`φ` sends series of degree {lean}`i` to series of degree
+{lean}`i`. -/
 theorem map_mem_gradeBy (hf : ∀ h, f' (φ h) = f h) {i : ι} {a : NovikovSeries R H N}
     (ha : a ∈ gradeBy R N f i) : map ρ φ hφ a ∈ gradeBy T N' f' i := by
   intro h' hh'
@@ -595,10 +608,11 @@ variable {Γ : Type*} [AddGroup Γ] [AddZeroClass H] {N : H →+ ℝ} [Semiring 
   [AddCommMonoid V] [Module R V]
 
 variable (N) in
-/-- The Novikov series of degree `D` with coefficients in a graded module: for a grading `𝒱` of
-`V` and a degree `δ A` of the exponents, those `v` with `v_A ∈ 𝒱 (D - δ A)` for every `A`. For
-`V = R` concentrated in degree `0` these are the series supported on `δ⁻¹ {D}`
-(`TauCeti.NovikovSeries.gradeByCoeff_ite_eq_gradeBy`). -/
+/-- The Novikov series of degree {lean}`D` with coefficients in a graded module: for a grading
+{lean}`𝒱` of {lean}`V` and a degree $`\delta A` of the exponents, those $`v` with
+$`v_A \in \mathcal{V}(D - \delta(A))` for every $`A`. For $`V = R` concentrated in degree $`0` these
+are the series supported on $`\delta^{-1}\{D\}`
+({forward}`TauCeti.NovikovSeries.gradeByCoeff_ite_eq_gradeBy`). -/
 def gradeByCoeff (𝒱 : Γ → Submodule R V) (δ : H → Γ) (D : Γ) :
     Submodule R (NovikovSeries V H N) where
   carrier := {v | ∀ A, v.coeff A ∈ 𝒱 (D - δ A)}
@@ -606,14 +620,16 @@ def gradeByCoeff (𝒱 : Γ → Submodule R V) (δ : H → Γ) (D : Γ) :
   add_mem' hv hw A := by simpa using add_mem (hv A) (hw A)
   smul_mem' c v hv A := by simpa using Submodule.smul_mem _ c (hv A)
 
-/-- A series has degree `D` exactly when each coefficient `v_A` has degree `D - δ A`. -/
+/-- A series has degree {lean}`D` exactly when each coefficient $`v_A` has degree $`D - \delta A`.
+-/
 @[simp]
 theorem mem_gradeByCoeff {𝒱 : Γ → Submodule R V} {δ : H → Γ} {D : Γ}
     {v : NovikovSeries V H N} : v ∈ gradeByCoeff N 𝒱 δ D ↔ ∀ A, v.coeff A ∈ 𝒱 (D - δ A) :=
   Iff.rfl
 
-/-- For `R` itself concentrated in degree `0`, the series of degree `D` are those supported on
-the exponents of degree `D`, the pieces `TauCeti.NovikovSeries.gradeBy` of the Novikov ring. -/
+/-- For {lean}`R` itself concentrated in degree $`0`, the series of degree {lean}`D` are those
+supported on the exponents of degree {lean}`D`, the pieces {name}`TauCeti.NovikovSeries.gradeBy` of
+the Novikov ring. -/
 theorem gradeByCoeff_ite_eq_gradeBy [DecidableEq Γ] (δ : H → Γ) (D : Γ) :
     gradeByCoeff N (fun k => if k = 0 then ⊤ else ⊥ : Γ → Submodule R R) δ D =
       gradeBy R N δ D := by
@@ -625,7 +641,8 @@ theorem gradeByCoeff_ite_eq_gradeBy [DecidableEq Γ] (δ : H → Γ) (D : Γ) :
   · simp [hA]
   · simp [hA, Ne.symm hA]
 
-/-- The monomial `e^h v` has degree `D` exactly when its coefficient `v` has degree `D - δ h`. -/
+/-- The monomial $`e^h v` has degree {lean}`D` exactly when its coefficient {lean}`v` has degree
+{lean}`D - δ h`. -/
 theorem single_mem_gradeByCoeff_iff {𝒱 : Γ → Submodule R V} {δ : H → Γ} {D : Γ} {h : H}
     {v : V} : (single h v : NovikovSeries V H N) ∈ gradeByCoeff N 𝒱 δ D ↔ v ∈ 𝒱 (D - δ h) := by
   refine ⟨fun hv => by simpa using hv h, fun hv A => ?_⟩
@@ -633,8 +650,9 @@ theorem single_mem_gradeByCoeff_iff {𝒱 : Γ → Submodule R V} {δ : H → Γ
   · simpa using hv
   · simp [coeff_single_of_ne hA]
 
-/-- **A homogeneous monomial has exactly one degree.** If the pieces `𝒱` are pairwise disjoint
-and `v ≠ 0` has degree `j`, the monomial `e^h v` has degree `D` exactly when `D = j + δ h`. -/
+/-- *A homogeneous monomial has exactly one degree.* If the pieces {lean}`𝒱` are pairwise disjoint
+and $`v \ne 0` has degree {lean}`j`, the monomial $`e^h v` has degree {lean}`D` exactly when
+{lean}`D = j + δ h`. -/
 theorem single_mem_gradeByCoeff_iff_of_mem {𝒱 : Γ → Submodule R V}
     (h𝒱 : Pairwise (Disjoint on 𝒱)) {δ : H → Γ} {D j : Γ} {h : H} {v : V} (hv : v ∈ 𝒱 j)
     (hv₀ : v ≠ 0) :
@@ -644,11 +662,11 @@ theorem single_mem_gradeByCoeff_iff_of_mem {𝒱 : Γ → Submodule R V}
   by_contra hne
   exact hv₀ (Submodule.disjoint_def.1 (h𝒱 hne) v hD hv)
 
-/-- **Pushforwards preserve degrees.** If the coefficient map `ρ : V →+ W` sends each piece
-`𝒱 k` into `𝒲 k`, and the exponent map `φ` carries the degree `δ` to `δ'`, then the pushforward
-`TauCeti.NovikovSeries.map ρ φ hφ` sends the series of degree `D` to series of degree `D`: its
-coefficient at `h'` is a finite sum of images of coefficients at exponents `h` with
-`δ h = δ' h'`. -/
+/-- *Pushforwards preserve degrees.* If the coefficient map {lean}`ρ : V →+ W` sends each piece
+$`\mathcal{V} k` into $`\mathcal{W} k`, and the exponent map {lean}`φ` carries the degree {lean}`δ`
+to {lean}`δ'`, then the pushforward {lean}`TauCeti.NovikovSeries.map ρ φ hφ` sends the series of
+degree {lean}`D` to series of degree {lean}`D`: its coefficient at $`h'` is a finite sum of images
+of coefficients at exponents $`h` with $`\delta h = \delta' h'`. -/
 theorem map_mem_gradeByCoeff {H' W : Type*} [AddZeroClass H'] {N' : H' →+ ℝ} [AddCommMonoid W]
     [Module R W] {𝒱 : Γ → Submodule R V} {𝒲 : Γ → Submodule R W} {ρ : V →+ W}
     (hρ : ∀ k, ∀ v ∈ 𝒱 k, ρ v ∈ 𝒲 k) {φ : H →+ H'} (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)

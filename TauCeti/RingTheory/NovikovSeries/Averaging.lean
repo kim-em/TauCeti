@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.NovikovSeries.ExpLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging over a finite group of classes in a Novikov ring
 
-Let `G` be a finite abelian group and consider the Novikov ring `Nov(K, G × ℤ, N)` with
-`N (c, n) = n`: its exponents are pairs of a class `c ∈ G` and a period `n ∈ ℤ`. Multiplying by
-`∑_{c ∈ G} k e^(c, 0)` replaces each coefficient by `k` times the sum of the coefficients in the
-same period (`TauCeti.NovikovSeries.coeff_finsum_single_mul`). For `k = |G|⁻¹` over a `ℚ`-algebra
-this is the averaging idempotent `P = |G|⁻¹ ∑_{c ∈ G} e^(c, 0)`
-(`TauCeti.NovikovSeries.finsum_single_mul_self`), and for a power series `f` without constant term,
-evaluated at `t = e^(0, 1)`, `exp (P f) = 1 + P (exp f - 1)`
-(`TauCeti.NovikovSeries.exp_finsum_single_mul_ofPowerSeries`).
+Let $`G` be a finite abelian group and consider the Novikov ring
+$`\operatorname{Nov}(K, G \times \mathbb{Z}, N)` with $`N(c, n) = n`: its exponents are pairs of a
+class $`c \in G` and a period $`n \in \mathbb{Z}`. Multiplying by $`\sum_{c \in G} k e^{c, 0}`
+replaces each coefficient by $`k` times the sum of the coefficients in the same period
+({forward}`TauCeti.NovikovSeries.coeff_finsum_single_mul`). For $`k = |G|^{-1}` over a
+$`\mathbb{Q}`-algebra this is the averaging idempotent $`P = |G|^{-1} \sum_{c \in G} e^{c, 0}`
+({forward}`TauCeti.NovikovSeries.finsum_single_mul_self`), and for a power series $`f` without
+constant term, evaluated at $`t = e^{0, 1}`, $`\exp(P(f)) = 1 + P(\exp f - 1)`
+({forward}`TauCeti.NovikovSeries.exp_finsum_single_mul_ofPowerSeries`).
 
 ## Main results
 
-* `TauCeti.NovikovSeries.coeff_finsum_single_mul`: the coefficients of a product with
-  `∑_{c ∈ G} k e^(c, 0)`.
-* `TauCeti.NovikovSeries.finsum_coeff_ofPowerSeries`: the coefficients of a power series at
-  `t = e^(0, 1)`, summed over the classes, are its coefficients.
-* `TauCeti.NovikovSeries.finsum_single_mul_self`: the square of `∑_{c ∈ G} k e^(c, 0)`.
-* `TauCeti.NovikovSeries.exp_finsum_single_mul_ofPowerSeries`: the exponential of an averaged
-  power series.
+* {forward}`TauCeti.NovikovSeries.coeff_finsum_single_mul`: the coefficients of a product with
+  $`\sum_{c \in G} k e^{c, 0}`.
+* {forward}`TauCeti.NovikovSeries.finsum_coeff_ofPowerSeries`: the coefficients of a power series at
+  $`t = e^{0, 1}`, summed over the classes, are its coefficients.
+* {forward}`TauCeti.NovikovSeries.finsum_single_mul_self`: the square of
+  $`\sum_{c \in G} k e^{c, 0}`.
+* {forward}`TauCeti.NovikovSeries.exp_finsum_single_mul_ofPowerSeries`: the exponential of an
+  averaged power series.
 -/
 
 public section
@@ -40,8 +45,8 @@ namespace TauCeti.NovikovSeries
 
 variable {G : Type*} [AddCommGroup G] {K : Type*} [CommRing K]
 
-/-- Multiplying by `∑_{c ∈ G} k e^(c, 0)` replaces the coefficient at `(c, n)` by `k` times the
-sum of the coefficients at `(c', n)`, `c' ∈ G`. -/
+/-- Multiplying by $`\sum_{c \in G} k e^{c, 0}` replaces the coefficient at $`(c, n)` by {lean}`k`
+times the sum of the coefficients at $`(c', n)`, $`c' \in G`. -/
 theorem coeff_finsum_single_mul [Finite G] (k : K)
     (a : NovikovSeries K (G × ℤ) ((Int.castAddHom ℝ).comp (AddMonoidHom.snd G ℤ))) (c : G)
     (n : ℤ) :
@@ -53,8 +58,8 @@ theorem coeff_finsum_single_mul [Finite G] (k : K)
   rw [coeff_single_mul, Equiv.subLeft_apply, Prod.neg_mk, Prod.mk_add_mk, neg_zero, zero_add,
     neg_add_eq_sub, sub_sub_cancel]
 
-/-- The coefficients of the image of a power series at `t = e^(0, 1)`, summed over the classes
-`c' ∈ G`, are its coefficients. -/
+/-- The coefficients of the image of a power series at $`t = e^{0, 1}`, summed over the classes
+$`c' \in G`, are its coefficients. -/
 theorem finsum_coeff_ofPowerSeries (f : K⟦X⟧) (n : ℕ) :
     ∑ᶠ c' : G, (ofPowerSeries (N := (Int.castAddHom ℝ).comp (AddMonoidHom.snd G ℤ))
       ((0 : G), (1 : ℤ)) (by simp) f).coeff (c', (n : ℤ)) = PowerSeries.coeff n f := by
@@ -67,7 +72,7 @@ theorem finsum_coeff_ofPowerSeries (f : K⟦X⟧) (n : ℕ) :
     (γ := ((0 : G), (1 : ℤ))) (by simp) f n using 2
   simp
 
-/-- The square of `∑_{c ∈ G} k e^(c, 0)` is `∑_{c ∈ G} |G| k² e^(c, 0)`. -/
+/-- The square of $`\sum_{c \in G} k e^{c, 0}` is $`\sum_{c \in G} |G| k^2 e^{c, 0}`. -/
 theorem finsum_single_mul_self [Finite G] (k : K) :
     (∑ᶠ c : G, single (c, (0 : ℤ)) k :
         NovikovSeries K (G × ℤ) ((Int.castAddHom ℝ).comp (AddMonoidHom.snd G ℤ))) *
@@ -83,9 +88,10 @@ theorem finsum_single_mul_self [Finite G] (k : K) :
   rw [Finset.sum_comm]
   simp only [h, Finset.sum_const, Finset.card_univ, Finset.smul_sum, smul_single]
 
-/-- **The exponential of an averaged power series.** For `P = ∑_{c ∈ G} |G|⁻¹ e^(c, 0)` and a power
-series `f` without constant term, `exp (P f(e^(0, 1))) = 1 + P (exp f (e^(0, 1)) - 1)`: `P` is an
-idempotent of the nonnegative subring and `f(e^(0, 1))` lies in its positive ideal. -/
+/-- *The exponential of an averaged power series.* For $`P = \sum_{c \in G} |G|^{-1} e^{c, 0}` and a
+power series {lean}`f` without constant term,
+$`\exp (P f(e^{0, 1})) = 1 + P (\exp f (e^{0, 1}) - 1)`: $`P` is an idempotent of the nonnegative
+subring and $`f(e^{0, 1})` lies in its positive ideal. -/
 theorem exp_finsum_single_mul_ofPowerSeries [Finite G] [Algebra ℚ K] {f : K⟦X⟧}
     (hf : PowerSeries.constantCoeff f = 0) :
     NormedSpace.exp ((∑ᶠ c : G, single (c, (0 : ℤ)) (algebraMap ℚ K (Nat.card G : ℚ)⁻¹)) *

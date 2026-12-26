@@ -10,30 +10,36 @@ public import TauCeti.Topology.Algebra.Group.LocallyConstant
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Topology.Algebra.Ring.Ideal
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial reduction of normed restricted power series modulo open ideals
 
-For an ultrametric normed commutative ring `R` and an open ideal `J` of `R`, only finitely many
-coefficients of `f ∈ R⟨X⟩` lie outside `J`. Reducing coefficients modulo `J` defines a surjective
-ring homomorphism `Ideal.isRestrictedSubringReduction : R⟨X⟩ →+* MvPolynomial σ (R ⧸ J)` without
-completeness, valuation, or field hypotheses on `R`. Its kernel is open, so reduction is locally
-constant, natural along continuous coefficient maps, and commutes with bounded and contractive
-evaluation modulo any open ideal of a complete ultrametric target ring.
+For an ultrametric normed commutative ring $`R` and an open ideal $`J` of $`R`, only finitely many
+coefficients of $`f \in R\langle X\rangle` lie outside $`J`. Reducing coefficients modulo $`J`
+defines a surjective ring homomorphism {forward}`Ideal.isRestrictedSubringReduction` from
+$`R\langle X\rangle` to $`\operatorname{MvPolynomial}(\sigma, R/J)` without completeness,
+valuation, or field hypotheses on $`R`. Its kernel is open, so reduction is locally constant,
+natural along continuous coefficient maps, and commutes with bounded and contractive evaluation
+modulo any open ideal of a complete ultrametric target ring.
 
 ## Main definitions and results
 
-* `Ideal.isRestrictedSubringReduction`: reduction `R⟨X⟩ →+* MvPolynomial σ (R ⧸ J)` modulo open `J`.
-* `Ideal.isOpen_ker_isRestrictedSubringReduction`,
-  `Ideal.isLocallyConstant_isRestrictedSubringReduction`,
-  `Ideal.isRestrictedSubringReduction_surjective`,
-  `isRestrictedSubringReduction_restrictedMapOfContinuous`,
-  `mk_restrictedEval₂OfBound_eq_eval₂_isRestrictedSubringReduction`, and
-  `mk_restrictedEval₂_eq_eval₂_isRestrictedSubringReduction`.
+* {forward}`Ideal.isRestrictedSubringReduction`: reduction (a ring homomorphism from
+  $`R\langle X\rangle` to $`\operatorname{MvPolynomial}(\sigma, R/J)`) modulo open $`J`.
+* {forward}`Ideal.isOpen_ker_isRestrictedSubringReduction`,
+  {forward}`Ideal.isLocallyConstant_isRestrictedSubringReduction`,
+  {forward}`Ideal.isRestrictedSubringReduction_surjective`,
+  {forward (full := TauCeti.MvPowerSeries.isRestrictedSubringReduction_restrictedMapOfContinuous)}`isRestrictedSubringReduction_restrictedMapOfContinuous`,
+  {forward (full := TauCeti.MvPowerSeries.mk_restrictedEval₂OfBound_eq_eval₂_isRestrictedSubringReduction)}`mk_restrictedEval₂OfBound_eq_eval₂_isRestrictedSubringReduction`,
+  and
+  {forward (full := TauCeti.MvPowerSeries.mk_restrictedEval₂_eq_eval₂_isRestrictedSubringReduction)}`mk_restrictedEval₂_eq_eval₂_isRestrictedSubringReduction`.
 
 ## References
 
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §§5.1.1–5.1.3.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §§5.1.1–5.1.3.
 -/
 
 public section
@@ -67,7 +73,7 @@ private theorem coe_isRestrictedSubringReductionAux (J : Ideal R) (hJ : IsOpen (
   ext t
   simp [MvPolynomial.coeff_coe, isRestrictedSubringReductionAux, Finsupp.ofSupportFinite_coe]
 
-/-- **Polynomial reduction of normed restricted power series modulo an open ideal.** -/
+/-- *Polynomial reduction of normed restricted power series modulo an open ideal.* -/
 noncomputable def isRestrictedSubringReduction (J : Ideal R) (hJ : IsOpen (J : Set R)) :
     Tate σ R →+* MvPolynomial σ (R ⧸ J) where
   toFun := isRestrictedSubringReductionAux J hJ
@@ -76,20 +82,22 @@ noncomputable def isRestrictedSubringReduction (J : Ideal R) (hJ : IsOpen (J : S
   map_zero' := MvPolynomial.coe_injective _ _ <| by simp [coe_isRestrictedSubringReductionAux]
   map_add' _ _ := MvPolynomial.coe_injective _ _ <| by simp [coe_isRestrictedSubringReductionAux]
 
-/-- Each coefficient of `J.isRestrictedSubringReduction hJ f` reduces that of `f` modulo `J`. -/
+/-- Each coefficient of {lean}`J.isRestrictedSubringReduction hJ f` reduces that of {lean}`f` modulo
+{lean}`J`. -/
 @[simp] theorem coeff_isRestrictedSubringReduction (J : Ideal R) (hJ : IsOpen (J : Set R))
     (f : Tate σ R) (t : σ →₀ ℕ) : (J.isRestrictedSubringReduction hJ f).coeff t =
       Ideal.Quotient.mk J (coeff t (f : MvPowerSeries σ R)) := by
   rw [← MvPolynomial.coeff_coe]
   simp [isRestrictedSubringReduction, coe_isRestrictedSubringReductionAux]
 
-/-- A restricted series reduces to `0` modulo `J` iff all of its coefficients belong to `J`. -/
+/-- A restricted series reduces to $`0` modulo {lean}`J` iff all of its coefficients belong to
+{lean}`J`. -/
 theorem isRestrictedSubringReduction_eq_zero_iff {J : Ideal R} (hJ : IsOpen (J : Set R))
     {f : Tate σ R} : J.isRestrictedSubringReduction hJ f = 0 ↔
       ∀ t, coeff t (f : MvPowerSeries σ R) ∈ J := by
   simp [MvPolynomial.ext_iff, Ideal.Quotient.eq_zero_iff_mem]
 
-/-- The kernel of `J.isRestrictedSubringReduction hJ` is open in `R⟨X⟩`. -/
+/-- The kernel of {lean}`J.isRestrictedSubringReduction hJ` is open in $`R\langle X\rangle`. -/
 theorem isOpen_ker_isRestrictedSubringReduction (J : Ideal R) (hJ : IsOpen (J : Set R)) :
     IsOpen (RingHom.ker (J.isRestrictedSubringReduction (σ := σ) hJ) : Set (Tate σ R)) := by
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hJ 0 J.zero_mem
@@ -101,33 +109,35 @@ theorem isOpen_ker_isRestrictedSubringReduction (J : Ideal R) (hJ : IsOpen (J : 
   exact fun t ↦ hball <| by simpa [dist_zero_right] using
     (MvPowerSeries.norm_coeff_le_norm f t).trans_lt (by simpa [dist_zero_right] using hf)
 
-/-- `J.isRestrictedSubringReduction hJ` has open kernel and is therefore locally constant. -/
+/-- {lean}`J.isRestrictedSubringReduction hJ` has open kernel and is therefore locally constant. -/
 theorem isLocallyConstant_isRestrictedSubringReduction (J : Ideal R) (hJ : IsOpen (J : Set R)) :
     IsLocallyConstant (J.isRestrictedSubringReduction (σ := σ) hJ) :=
   (J.isRestrictedSubringReduction (σ := σ) hJ).toAddMonoidHom.isLocallyConstant_of_isOpen_ker
     (J.isOpen_ker_isRestrictedSubringReduction hJ)
 
-/-- `J.isRestrictedSubringReduction hJ` is continuous into any topology on
-`MvPolynomial σ (R ⧸ J)`. -/
+/-- {lean}`J.isRestrictedSubringReduction hJ` is continuous into any topology on
+{lean}`MvPolynomial σ (R ⧸ J)`. -/
 theorem continuous_isRestrictedSubringReduction (J : Ideal R)
     [TopologicalSpace (MvPolynomial σ (R ⧸ J))] (hJ : IsOpen (J : Set R)) :
     Continuous (J.isRestrictedSubringReduction (σ := σ) hJ) :=
   (J.isLocallyConstant_isRestrictedSubringReduction hJ).continuous
 
-/-- Precomposing any map with `isRestrictedSubringReduction` is continuous for the Gauss norm. -/
+/-- Precomposing any map with {name}`isRestrictedSubringReduction` is continuous for the Gauss norm.
+-/
 theorem continuous_comp_isRestrictedSubringReduction {X : Type*} [TopologicalSpace X]
     (J : Ideal R) (hJ : IsOpen (J : Set R)) (g : MvPolynomial σ (R ⧸ J) → X) :
     Continuous (g ∘ J.isRestrictedSubringReduction hJ) :=
   ((J.isLocallyConstant_isRestrictedSubringReduction hJ).comp g).continuous
 
-/-- On embedded polynomials, `isRestrictedSubringReduction` reduces coefficients modulo `J`. -/
+/-- On embedded polynomials, {name}`isRestrictedSubringReduction` reduces coefficients modulo
+{lean}`J`. -/
 @[simp] theorem isRestrictedSubringReduction_polynomialToRestricted (J : Ideal R)
     (hJ : IsOpen (J : Set R)) (p : MvPolynomial σ R) :
     J.isRestrictedSubringReduction hJ (polynomialToRestricted (fun _ : σ ↦ 1) p) =
       MvPolynomial.map (Ideal.Quotient.mk J) p := by
   ext t; simp [MvPolynomial.coeff_map, polynomialToRestricted_apply, MvPolynomial.coeff_coe]
 
-/-- Constant restricted series reduce to constant polynomials modulo `J`. -/
+/-- Constant restricted series reduce to constant polynomials modulo {lean}`J`. -/
 @[simp] theorem isRestrictedSubringReduction_algebraMap (J : Ideal R) (hJ : IsOpen (J : Set R))
     (r : R) : J.isRestrictedSubringReduction (σ := σ) hJ (algebraMap R _ r) =
       MvPolynomial.C (Ideal.Quotient.mk J r) := by
@@ -140,7 +150,7 @@ theorem continuous_comp_isRestrictedSubringReduction {X : Type*} [TopologicalSpa
       MvPolynomial.X i := by
   simpa using J.isRestrictedSubringReduction_polynomialToRestricted hJ (MvPolynomial.X i)
 
-/-- Every polynomial over `R ⧸ J` lifts to a restricted series, already to a polynomial. -/
+/-- Every polynomial over $`R / J` lifts to a restricted series, already to a polynomial. -/
 theorem isRestrictedSubringReduction_surjective (J : Ideal R) (hJ : IsOpen (J : Set R)) :
     Function.Surjective (J.isRestrictedSubringReduction (σ := σ) hJ) := fun p ↦ by
   obtain ⟨q, rfl⟩ := MvPolynomial.map_surjective _ Ideal.Quotient.mk_surjective p
@@ -175,7 +185,7 @@ section EvalCompatibility
 variable {k : ℕ} {R S : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [NormedCommRing S] [IsUltrametricDist S] [CompleteSpace S]
 
-/-- **Polynomial reduction commutes with bounded evaluation** modulo open ideals. -/
+/-- *Polynomial reduction commutes with bounded evaluation* modulo open ideals. -/
 theorem mk_restrictedEval₂OfBound_eq_eval₂_isRestrictedSubringReduction
     {φ : R →+* S} {a : Fin k → S} {C : ℝ} (hφ : ∀ r, ‖φ r‖ ≤ C * ‖r‖) (ha : ∀ i, ‖a i‖ ≤ 1)
     {I : Ideal R} {J : Ideal S} (hI : IsOpen (I : Set R)) (hJ : IsOpen (J : Set S))
@@ -195,7 +205,7 @@ theorem mk_restrictedEval₂OfBound_eq_eval₂_isRestrictedSubringReduction
     MvPolynomial.eval₂_map]
   rw [Ideal.quotientMap_comp_mk hIJ, ← MvPolynomial.hom_eval₂]
 
-/-- **Polynomial reduction commutes with contractive evaluation** modulo open ideals. -/
+/-- *Polynomial reduction commutes with contractive evaluation* modulo open ideals. -/
 theorem mk_restrictedEval₂_eq_eval₂_isRestrictedSubringReduction
     {φ : R →+* S} {a : Fin k → S} (hφ : ∀ r, ‖φ r‖ ≤ ‖r‖) (ha : ∀ i, ‖a i‖ ≤ 1)
     {I : Ideal R} {J : Ideal S} (hI : IsOpen (I : Set R)) (hJ : IsOpen (J : Set S))

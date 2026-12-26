@@ -11,46 +11,51 @@ public import TauCeti.GroupTheory.Finiteness
 public import TauCeti.RingTheory.Localization.Defs
 public import TauCeti.RingTheory.NovikovSeries.FiniteIndex
 public import TauCeti.RingTheory.NovikovSeries.LeadingTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-zero-divisors of the group ring among Novikov series
 
-Let `H` be a finitely generated abelian group, `N : H →+ ℝ` a period homomorphism and `R` a ring
-without zero divisors. The group ring `R[H]` embeds into the Novikov ring `Nov(R, H, N)`
-(`TauCeti.NovikovSeries.ofAddMonoidAlgebra`). When `H` has torsion, neither ring is a domain, so
-it is not automatic that a non-zero-divisor of `R[H]` remains one in `Nov(R, H, N)`. This file
-proves that it does (`TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors`). Hence the
-embedding induces an injective map from the total quotient ring of `R[H]` to that of
-`Nov(R, H, N)` (`TauCeti.NovikovSeries.map_ofAddMonoidAlgebra_injective`). Torsion of a based
-complex over `ℤ[H]`, which lives in the total quotient ring of `ℤ[H]`, is compared with torsion
-over the Novikov ring through this map.
+Let $`H` be a finitely generated abelian group, $`N : H \to \mathbb{R}` a period homomorphism and
+$`R` a ring without zero divisors. The group ring $`R[H]` embeds into the Novikov ring
+$`\operatorname{Nov}(R, H, N)` ({name}`TauCeti.NovikovSeries.ofAddMonoidAlgebra`). When $`H` has
+torsion, neither ring is a domain, so it is not automatic that a non-zero-divisor of $`R[H]` remains
+one in $`\operatorname{Nov}(R, H, N)`. This file proves that it does
+({forward}`TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors`). Hence the embedding
+induces an injective map from the total quotient ring of $`R[H]` to that of
+$`\operatorname{Nov}(R, H, N)` ({forward}`TauCeti.NovikovSeries.map_ofAddMonoidAlgebra_injective`).
+Torsion of a based complex over $`\mathbb{Z}[H]`, which lives in the total quotient ring of
+$`\mathbb{Z}[H]`, is compared with torsion over the Novikov ring through this map.
 
-The proof passes to a finite-index subgroup `K ≤ H` whose group ring has no zero divisors; for
-finitely generated `H`, a torsion-free subgroup of finite index exists
-(`TauCeti.AddCommGroup.exists_finiteIndex_isAddTorsionFree`). Then `Nov(R, K, N|K)` is a domain
-and `Nov(R, H, N)` is free over it with the basis of coset monomials
-(`TauCeti.NovikovSeries.cosetBasis`). Let `a ∈ R[H]` and let `A` be the matrix of multiplication
-by `a` in this basis. Its entries are finitely supported, so `A` comes from a matrix `A₀` over
-`R[K]`. If `det A₀ = 0`, a nonzero vector in the kernel of `A₀` gives a nonzero element `y` of
-`R[H]` with `a * y = 0`. So when `a` is a non-zero-divisor, `det A₀ ≠ 0`, and therefore
-`det A ≠ 0`, since `R[K]` embeds into `Nov(R, K, N|K)`. Over the domain `Nov(R, K, N|K)`, a matrix
-with nonzero determinant has trivial kernel, so multiplication by `a` is injective on
-`Nov(R, H, N)`.
+The proof passes to a finite-index subgroup $`K \le H` whose group ring has no zero divisors; for
+finitely generated $`H`, a torsion-free subgroup of finite index exists
+({name}`TauCeti.AddCommGroup.exists_finiteIndex_isAddTorsionFree`). Then
+$`\operatorname{Nov}(R, K, N|_K)` is a domain and $`\operatorname{Nov}(R, H, N)` is free over it
+with the basis of coset monomials ({name}`TauCeti.NovikovSeries.cosetBasis`). Let $`a \in R[H]` and
+let $`A` be the matrix of multiplication by $`a` in this basis. Its entries are finitely supported,
+so $`A` comes from a matrix $`A_0` over $`R[K]`. If $`\det A_0 = 0`, a nonzero vector in the kernel
+of $`A_0` gives a nonzero element $`y` of $`R[H]` with $`a \cdot y = 0`. So when $`a` is a
+non-zero-divisor, $`\det A_0 \ne 0`, and therefore $`\det A \ne 0`, since $`R[K]` embeds into
+$`\operatorname{Nov}(R, K, N|_K)`. Over the domain $`\operatorname{Nov}(R, K, N|_K)`, a matrix with
+nonzero determinant has trivial kernel, so multiplication by $`a` is injective on
+$`\operatorname{Nov}(R, H, N)`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors_of_finiteIndex`: if `K` is a
-  finite-index subgroup with `R[K]` free of zero divisors, the embedding of `R[H]` preserves
+* {forward}`TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors_of_finiteIndex`: if $`K` is
+  a finite-index subgroup with $`R[K]` free of zero divisors, the embedding of $`R[H]` preserves
   non-zero-divisors.
-* `TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors`: the same for every finitely
-  generated `H`.
-* `TauCeti.NovikovSeries.map_ofAddMonoidAlgebra_injective`: the induced map of total quotient
-  rings is injective.
+* {forward}`TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors`: the same for every
+  finitely generated $`H`.
+* {forward}`TauCeti.NovikovSeries.map_ofAddMonoidAlgebra_injective`: the induced map of total
+  quotient rings is injective.
 
 ## References
 
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 -/
 
@@ -70,14 +75,15 @@ section FiniteIndex
 
 variable (K : AddSubgroup H) [K.FiniteIndex] (s : H ⧸ K → H) (hs : ∀ q, (s q : H ⧸ K) = q)
 
-/-- In the coset basis, the coordinates of a series from the group ring `R[H]` come from `R[K]`. -/
+/-- In the coset basis, the coordinates of a series from the group ring $`R[H]` come from $`R[K]`.
+-/
 private theorem cosetBasis_repr_mem_range {y : NovikovSeries R H N}
     (hy : y ∈ Set.range ofAddMonoidAlgebra) (q : H ⧸ K) :
     (cosetBasis K s hs).repr y q ∈ Set.range ofAddMonoidAlgebra := by
   rw [mem_range_ofAddMonoidAlgebra_iff] at hy ⊢
   exact (finite_support_iff_forall_finite_support_cosetBasis_repr K s hs y).1 hy q
 
-/-- A series whose coordinates in the coset basis come from `R[K]` comes from `R[H]`. -/
+/-- A series whose coordinates in the coset basis come from $`R[K]` comes from $`R[H]`. -/
 private theorem cosetBasis_equivFun_symm_mem_range (v : H ⧸ K → AddMonoidAlgebra R K) :
     (cosetBasis K s hs).equivFun.symm (ofAddMonoidAlgebra ∘ v) ∈
       Set.range (ofAddMonoidAlgebra : AddMonoidAlgebra R H → NovikovSeries R H N) := by
@@ -88,8 +94,8 @@ private theorem cosetBasis_equivFun_symm_mem_range (v : H ⧸ K → AddMonoidAlg
     LinearEquiv.apply_symm_apply]
   exact Set.mem_range_self _
 
-/-- In the coset basis, the matrix of multiplication by an element of `R[H]` is the image of a
-matrix over `R[K]`. -/
+/-- In the coset basis, the matrix of multiplication by an element of $`R[H]` is the image of a
+matrix over $`R[K]`. -/
 private theorem exists_leftMulMatrix_cosetBasis_eq_mapMatrix [Fintype (H ⧸ K)]
     [DecidableEq (H ⧸ K)] (a : AddMonoidAlgebra R H) :
     ∃ A : Matrix (H ⧸ K) (H ⧸ K) (AddMonoidAlgebra R K),
@@ -103,8 +109,8 @@ private theorem exists_leftMulMatrix_cosetBasis_eq_mapMatrix [Fintype (H ⧸ K)]
   rw [Algebra.leftMulMatrix_eq_repr_mul, RingHom.mapMatrix_apply, Matrix.map_apply,
     Matrix.of_apply, hA]
 
-/-- If `K` is a subgroup of finite index whose group ring `R[K]` has no zero divisors, then a
-non-zero-divisor of the group ring `R[H]` is still a non-zero-divisor among the Novikov series. -/
+/-- If {lean}`K` is a subgroup of finite index whose group ring $`R[K]` has no zero divisors, then a
+non-zero-divisor of the group ring $`R[H]` is still a non-zero-divisor among the Novikov series. -/
 theorem ofAddMonoidAlgebra_mem_nonZeroDivisors_of_finiteIndex
     [NoZeroDivisors (AddMonoidAlgebra R K)] {a : AddMonoidAlgebra R H}
     (ha : a ∈ (AddMonoidAlgebra R H)⁰) :
@@ -148,8 +154,8 @@ end FiniteIndex
 
 variable [NoZeroDivisors R] [AddGroup.FG H]
 
-/-- For a finitely generated abelian group `H` and a coefficient ring without zero divisors, a
-non-zero-divisor of the group ring `R[H]` is still a non-zero-divisor among the Novikov series. -/
+/-- For a finitely generated abelian group {lean}`H` and a coefficient ring without zero divisors, a
+non-zero-divisor of the group ring $`R[H]` is still a non-zero-divisor among the Novikov series. -/
 theorem ofAddMonoidAlgebra_mem_nonZeroDivisors {a : AddMonoidAlgebra R H}
     (ha : a ∈ (AddMonoidAlgebra R H)⁰) :
     (ofAddMonoidAlgebra a : NovikovSeries R H N) ∈ (NovikovSeries R H N)⁰ := by
@@ -165,7 +171,7 @@ theorem nonZeroDivisors_le_comap_ofAddMonoidAlgebra :
   fun _ => ofAddMonoidAlgebra_mem_nonZeroDivisors
 
 /-- The embedding of the group ring into the Novikov ring induces an injective map from the total
-quotient ring of `R[H]` to that of `Nov(R, H, N)`. -/
+quotient ring of $`R[H]` to that of $`\operatorname{Nov}(R, H, N)`. -/
 theorem map_ofAddMonoidAlgebra_injective (Q Q' : Type*) [CommRing Q] [CommRing Q']
     [Algebra (AddMonoidAlgebra R H) Q] [IsFractionRing (AddMonoidAlgebra R H) Q]
     [Algebra (NovikovSeries R H N) Q'] [IsFractionRing (NovikovSeries R H N) Q'] :

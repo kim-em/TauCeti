@@ -39,8 +39,10 @@ $`h_n` and the values of the Kronecker coefficients, are in
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.internalMul R`: the internal product $`f * g`, a bilinear map.
-* `TauCeti.stableInternalMul R n`: the internal product on the symmetric functions of degree $`n`.
+* {forward}`TauCeti.SymmetricFunction.internalMul` over $`R`: the internal product $`f * g`, a
+  bilinear map.
+* {forward}`TauCeti.stableInternalMul` over $`R` in degree $`n`: the internal product on the
+  symmetric functions of degree $`n`.
 * {forward_lean}`Nat.Partition.kroneckerCoeff μ ν ρ`: the Kronecker coefficient
   $`\langle s_{\mu} * s_{\nu}, s_{\rho}\rangle`, an integer.
 
@@ -282,7 +284,7 @@ private theorem tmul_hallInner_map_internalComul {S : Type*} [CommRing S] (f : R
       smul_eq_mul, map_mul]
 
 /-- *Changing the coefficients commutes with the internal product*:
-`f_*(x ∗ y) = f_*(x) ∗ f_*(y)` for a ring homomorphism {lean}`f : R →+* S`. -/
+$`f_*(x * y) = f_*(x) * f_*(y)` for a ring homomorphism {lean}`f : R →+* S`. -/
 @[simp]
 theorem map_internalMul {S : Type*} [CommRing S] (f : R →+* S) (x y : SymmetricFunction R) :
     map f (internalMul R x y) = internalMul S (map f x) (map f y) := by
@@ -331,7 +333,8 @@ three partitions of {lean}`n`, the coefficient of $`s_{\rho}` in the internal pr
 $`s_{\mu} * s_{\nu}` over $`\mathbb{Z}`
 ({forward}`TauCeti.SymmetricFunction.internalMul_of_stableSchur_of_stableSchur`). It is symmetric in
 its three arguments ({forward}`Nat.Partition.kroneckerCoeff_comm` and
-`Nat.Partition.kroneckerCoeff_rotate`). -/
+{name (scope := "TauCeti.RepresentationTheory.Symmetric.Stable.Kronecker")}`Nat.Partition.kroneckerCoeff_rotate`).
+-/
 noncomputable def kroneckerCoeff {n : ℕ} (μ ν ρ : n.Partition) : ℤ :=
   hallInner ℤ (internalMul ℤ (of _ n (stableSchur ℤ μ)) (of _ n (stableSchur ℤ ν)))
     (of _ n (stableSchur ℤ ρ))

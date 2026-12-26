@@ -7,29 +7,35 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Pi.Basic
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauss isometries for finite-coordinate restricted modules
 
-Taking restricted series with coefficients in a finite product commutes isometrically with
-that product, with its maximum seminorm. The equivalence `Gauss.piLinearIsometryEquiv`
+Taking restricted series with coefficients in a finite product commutes isometrically with that
+product, with its maximum seminorm. The equivalence
+{forward (full := TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.piLinearIsometryEquiv)}`Gauss.piLinearIsometryEquiv`
 upgrades the algebraic coordinate comparison to the Gauss topologies at every positive real
 polyradius. It commutes with bounded coordinate maps and finite-support inclusions.
 
-For ultrametric coefficients the comparison is linear over the restricted-series ring acting
-by convolution. In particular, `Gauss.piRingLinearIsometryEquiv` identifies series with
-coefficients in a finite free coefficient module with a finite free module over the scalar
-restricted algebra, preserving norms. These comparisons provide the norm-compatible free
-terms used in presentations of restricted coefficient modules. The variable set can be
-arbitrary; neither completeness nor scalars realizing the radii are required. Empty products
-are included.
+For ultrametric coefficients the comparison is linear over the restricted-series ring acting by
+convolution. In particular,
+{forward (full := TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.piRingLinearIsometryEquiv)}`Gauss.piRingLinearIsometryEquiv`
+identifies series with coefficients in a finite free coefficient module with a finite free module
+over the scalar restricted algebra, preserving norms. These comparisons provide the norm-compatible
+free terms used in presentations of restricted coefficient modules. The variable set can be
+arbitrary; neither completeness nor scalars realizing the radii are required. Empty products are
+included.
 
-The construction uses the algebraic comparisons in `Module.Pi.Basic` and the weighted Gauss
-norm in `Module.Norm`.
+The construction uses the algebraic comparisons in
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Pi.Basic` and the weighted Gauss norm
+in {module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm`.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section

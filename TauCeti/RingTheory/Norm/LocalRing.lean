@@ -8,11 +8,13 @@ module
 public import TauCeti.RingTheory.Norm.Quadratic
 public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
+set_option doc.verso true
+
 /-!
 # Quadratic norms over local rings
 
-For a quadratic basis `(1, θ)` over a local ring, if the trace and norm of `θ` lie in the
-maximal ideal, the norm reduces to the square of the first coordinate in the residue field.
+For a quadratic basis $`(1, \theta)` over a local ring, if the trace and norm of $`\theta` lie in
+the maximal ideal, the norm reduces to the square of the first coordinate in the residue field.
 Consequently the norm is a unit exactly when the first coordinate is a unit. This applies to
 Eisenstein integral bases without any restriction on the residue characteristic.
 -/
@@ -34,7 +36,7 @@ theorem residue_norm_eq_sq_of_mem_maximalIdeal [IsLocalRing K]
   rw [B.norm_eq_of_apply_zero_eq_one hB]
   simp [(IsLocalRing.residue_eq_zero_iff _).mpr hT, (IsLocalRing.residue_eq_zero_iff _).mpr hN]
 
-/-- In a quadratic basis `(1, θ)` whose second vector has trace and norm in the maximal ideal,
+/-- In a quadratic basis $`(1, \theta)` whose second vector has trace and norm in the maximal ideal,
 an element has unit norm exactly when its first coordinate is a unit. -/
 theorem isUnit_norm_iff_repr_zero_of_mem_maximalIdeal [IsLocalRing K]
     (B : Module.Basis (Fin 2) K L) (hB : B 0 = 1)

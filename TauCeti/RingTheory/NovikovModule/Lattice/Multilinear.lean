@@ -11,19 +11,21 @@ public import TauCeti.RingTheory.NovikovModule.Grading
 public import TauCeti.RingTheory.NovikovModule.Lattice
 public import TauCeti.Topology.Algebra.Module.Multilinear.ModuleTopology
 
+set_option doc.verso true
+
 /-!
 # Localization of multilinear maps on Novikov lattices
 
 A multilinear map on a finite family of shifted lattices has a unique multilinear extension
 over the full Novikov ring when the period map is surjective. The finite orbit bases of the
-lattices become bases of the completed modules. We use Mathlib's `Basis.piTensorProduct` to
+lattices become bases of the completed modules. We use Mathlib's {name}`Basis.piTensorProduct` to
 construct the extension and the potential topology to prove its continuity.
 
-The shifted output lattice records the filtration loss of the map. Clearing denominators
-in each input separately determines how that cutoff changes on the localized modules.
-For the action period `(g, t) ↦ E g + t`, the lifts of real periods can be chosen as `(0, t)`.
-The monomial formula then translates only the real coordinate of each output coefficient,
-as read by `single_smul_apply`.
+The shifted output lattice records the filtration loss of the map. Clearing denominators in each
+input separately determines how that cutoff changes on the localized modules. For the action period
+$`(g, t) \mapsto E g + t`, the lifts of real periods can be chosen as $`(0, t)`. The monomial
+formula then translates only the real coordinate of each output coefficient, as read by
+{name (full := TauCeti.NovikovModule.single_smul_apply)}`single_smul_apply`.
 -/
 
 public section
@@ -203,8 +205,8 @@ theorem localizeMultilinear_apply_of_single_smul_mem_lattice
     (localizeMultilinear hF hF₀ hN f).map_smul_univ
       (fun i ↦ NovikovSeries.single (N := N) (-h i) (1 : R)) (fun i ↦ ↑(y i))
 
-/-- Localization preserves the energy-loss bound encoded by the original cutoffs. Changing
-each input cutoff from `C i` to `D i` changes the output cutoff by the sum of these differences. -/
+/-- Localization preserves the energy-loss bound encoded by the original cutoffs. Changing each
+input cutoff from $`C(i)` to $`D(i)` changes the output cutoff by the sum of these differences. -/
 theorem localizeMultilinear_mem_lattice
     (f : (Π i, lattice R (hF i) (C i)) →ₘₗ[Λ₀] lattice R hF₀ C₀)
     (D : α → ℝ) (x : ∀ i, NovikovModule R (F i))
@@ -229,7 +231,7 @@ variable {B : Type*} [AddCommGroup B]
   (hd₀ : ∀ j h (p : P₀ j), d₀ ⟨j, h +ᵥ p⟩ = δ h + d₀ ⟨j, p⟩)
 
 include hd hd₀ in
-/-- A lattice map homogeneous of degree `ε` remains homogeneous of that degree after
+/-- A lattice map homogeneous of degree {lean}`ε` remains homogeneous of that degree after
 localization. The degree shifts of the input monomials cancel those of their inverses. -/
 theorem localizeMultilinear_mem_gradeBy
     (f : (Π i, lattice R (hF i) (C i)) →ₘₗ[Λ₀] lattice R hF₀ C₀) (ε : B)

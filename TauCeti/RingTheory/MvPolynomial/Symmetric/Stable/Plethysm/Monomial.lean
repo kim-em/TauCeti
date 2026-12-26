@@ -8,59 +8,66 @@ module
 public import TauCeti.RingTheory.LambdaRing.MvPolynomial
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.Basic
 import TauCeti.RingTheory.PowerSeries.Binomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plethysm with integral combinations of monomials
 
-Let `N` be a commutative monoid and `P = ∑ c_u [u]` an element of the integral monoid algebra
-`ℤ[N]`, read as an alphabet in which the letter `u` occurs `c_u` times, where the multiplicities
-`c_u` are integers and may be negative. For the line-monomial pre-λ structure on `ℤ[N]`, in which
-every monomial `[u]` is a line element, the plethysm `f[P]` of a symmetric function `f` over `ℤ`
-is the evaluation `ev_P : Λ_ℤ → ℤ[N]` with `ev_P(eₙ) = λⁿ(P)`. For a symmetric function `f` over
-any commutative ring `A`, the plethysm `f[P] ∈ A[N]` is the image of `f` under the `A`-linear
-extension of `ev_P`: the coefficients of `f` pass through the bracket, and no λ-structure on `A`
-is used.
+Let $`N` be a commutative monoid and $`P = \sum c_u [u]` an element of the integral monoid algebra
+$`\mathbb{Z}[N]`, read as an alphabet in which the letter $`u` occurs $`c_u` times, where the
+multiplicities $`c_u` are integers and may be negative. For the line-monomial pre-λ structure on
+$`\mathbb{Z}[N]`, in which every monomial $`[u]` is a line element, the plethysm $`f[P]` of a
+symmetric function $`f` over $`\mathbb{Z}` is the evaluation
+$`ev_P : \Lambda_{\mathbb{Z}} \to \mathbb{Z}[N]` with $`ev_P(e_n) = \lambda^n(P)`. For a symmetric
+function $`f` over any commutative ring $`A`, the plethysm $`f[P] \in A[N]` is the image of $`f`
+under the $`A`-linear extension of $`ev_P`: the coefficients of $`f` pass through the bracket, and
+no λ-structure on $`A` is used.
 
-The plethysm is described by substitution of monomials: `f ↦ f[P]` is the specialization of
-`Λ_A` with
+The plethysm is described by substitution of monomials: $`f \mapsto f[P]` is the specialization of
+$`\Lambda_A` with
 
-`∑ₙ hₙ[P] tⁿ = ∏_u (1 - [u] t) ^ (-c_u)`, `∑ₙ eₙ[P] tⁿ = ∏_u (1 + [u] t) ^ c_u`,
+$`\sum_n h_n[P] t^n = \prod_u (1 - [u] t)^{-c_u}`, $`\sum_n e_n[P] t^n = \prod_u (1 + [u] t)^{c_u}`,
 
-the products over the support of `P`, and `pₙ[P] = ∑_u c_u [u]ⁿ` for `n ≥ 1`. When every
-multiplicity is nonnegative, `P = [l₀] + ⋯ + [l_(d-1)]` for a family `l` in which each letter `u`
-occurs `c_u` times, and `f[P]` is the value of `f` at `([l₀], …, [l_(d-1)])`.
+the products over the support of $`P`, and $`p_n[P] = \sum_u c_u [u]^n` for $`n \ge 1`. When every
+multiplicity is nonnegative, $`P = [l_0] + \cdots + [l_{d-1}]` for a family $`l` in which each
+letter $`u` occurs $`c_u` times, and $`f[P]` is the value of $`f` at $`([l_0], \ldots, [l_{d-1}])`.
 
-The polynomial ring `ℤ[σ]` is the integral monoid algebra of the monomials, with the line-monomial
-structure `TauCeti.PreLambdaStructure.mvPolynomial (binomial ℤ) σ`; so for an integral polynomial
-`p = ∑ cₛ xˢ`, the plethysm `f[p]` is the plethysm by monomials `f[∑ cₛ [xˢ]]`.
+The polynomial ring $`\mathbb{Z}[\sigma]` is the integral monoid algebra of the monomials, with the
+line-monomial structure $`\operatorname{mvPolynomial}(\operatorname{binomial}(\mathbb{Z}), \sigma)`;
+so for an integral polynomial $`p = \sum c_s x^s`, the plethysm $`f[p]` is the plethysm by monomials
+$`f[\sum c_s [x^s]]`.
 
-Integers count letters while elements of `N` are letters: with `q ∈ N`, `h₂[2] = 3` but
-`h₂[[q]] = [q]²`. A negative multiplicity is not a letter with a negative value: `h₂[-1] = 0`, from
-the series `1 - t`, while the value of `h₂` at one variable equal to `-1` is `1`.
+Integers count letters while elements of $`N` are letters: with $`q \in N`, $`h_2[2] = 3` but
+$`h_2[[q]] = [q]^2`. A negative multiplicity is not a letter with a negative value: $`h_2[-1] = 0`,
+from the series $`1 - t`, while the value of $`h_2` at one variable equal to $`-1` is $`1`.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.plethysmMonoidAlgebra A P`: the plethysm `f ↦ f[P]`, as a
-  specialization `Λ_A →ₐ[A] A[N]`.
+* {forward}`TauCeti.SymmetricFunction.plethysmMonoidAlgebra` $`A` $`P`: the plethysm
+  $`f \mapsto f[P]`, as a specialization an $`A`-algebra homomorphism from $`\Lambda_A` to $`A[N]`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.plethysmMonoidAlgebra_int`: over `ℤ`, `f ↦ f[P]` is the evaluation
-  `ev_P` for the line-monomial structure.
-* `TauCeti.SymmetricFunction.plethysmMonoidAlgebra_map_algebraMap`: for `f` with integer
-  coefficients, `f[P]` is `ev_P(f)` with its coefficients mapped to `A`.
-* `TauCeti.SymmetricFunction.hsymmSeriesHom_plethysmMonoidAlgebra`,
-  `TauCeti.SymmetricFunction.mk_plethysmMonoidAlgebra_of_stableEsymm`: the generating series
-  `∑ₙ hₙ[P] tⁿ = ∏_u (1 - [u] t) ^ (-c_u)` and `∑ₙ eₙ[P] tⁿ = ∏_u (1 + [u] t) ^ c_u`.
-* `TauCeti.SymmetricFunction.plethysmMonoidAlgebra_of_stablePsum`: `pₙ[P] = ∑_u c_u [u]ⁿ`.
-* `TauCeti.SymmetricFunction.plethysmMonoidAlgebra_sum_of`: `f[[l₀] + ⋯ + [l_(d-1)]]` is the value
-  of `f` at `([l₀], …, [l_(d-1)])`.
-* `TauCeti.SymmetricFunction.toMultiplicative_plethysm_mvPolynomial`: plethysm with an integral
-  polynomial is plethysm by its monomials.
+* {forward}`TauCeti.SymmetricFunction.plethysmMonoidAlgebra_int`: over $`\mathbb{Z}`,
+  $`f \mapsto f[P]` is the evaluation $`ev_P` for the line-monomial structure.
+* {forward}`TauCeti.SymmetricFunction.plethysmMonoidAlgebra_map_algebraMap`: for $`f` with integer
+  coefficients, $`f[P]` is $`ev_P(f)` with its coefficients mapped to $`A`.
+* {forward}`TauCeti.SymmetricFunction.hsymmSeriesHom_plethysmMonoidAlgebra`,
+  {forward}`TauCeti.SymmetricFunction.mk_plethysmMonoidAlgebra_of_stableEsymm`: the generating
+  series $`\sum_n h_n[P] t^n = \prod_u (1 - [u] t)^{-c_u}` and
+  $`\sum_n e_n[P] t^n = \prod_u (1 + [u] t)^{c_u}`.
+* {forward}`TauCeti.SymmetricFunction.plethysmMonoidAlgebra_of_stablePsum`:
+  $`p_n[P] = \sum_u c_u [u]^n`.
+* {forward}`TauCeti.SymmetricFunction.plethysmMonoidAlgebra_sum_of`:
+  $`f[[l_0] + \cdots + [l_{d-1}]]` is the value of $`f` at $`([l_0], \ldots, [l_{d-1}])`.
+* {forward}`TauCeti.SymmetricFunction.toMultiplicative_plethysm_mvPolynomial`: plethysm with an
+  integral polynomial is plethysm by its monomials.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 8.
 * N. A. Loehr and J. B. Remmel, *A computational and combinatorial exposé of plethystic
   calculus*.
@@ -79,16 +86,18 @@ open PreLambdaStructure
 variable {N : Type*} [CommMonoid N] {A : Type*} [CommRing A]
 
 variable (A) in
-/-- **The plethysm with an integral combination of monomials** `P = ∑ c_u [u] ∈ ℤ[N]`: the
-specialization `f ↦ f[P]` of `Λ_A` into `A[N]` sending `eₙ` to `λⁿ(P)`, computed with the
-line-monomial structure on `ℤ[N]` and with its coefficients mapped to `A`. -/
+/-- *The plethysm with an integral combination of monomials* $`P = \sum c_u [u] \in \mathbb{Z}[N]`:
+the specialization $`f \mapsto f[P]` of $`\Lambda_A` into $`A[N]` sending $`e_n` to $`\lambda^n(P)`,
+computed with the line-monomial structure on $`\mathbb{Z}[N]` and with its coefficients mapped to
+{lean}`A`.
+-/
 noncomputable def plethysmMonoidAlgebra (P : MonoidAlgebra ℤ N) :
     SymmetricFunction A →ₐ[A] MonoidAlgebra A N :=
   liftEsymm A fun r =>
     mapRingHom N (algebraMap ℤ A) ((lineMonomial (binomial ℤ) N).lambda (r + 1) P)
 
-/-- **The plethysm of `eₙ` is the λ-operation**: `eₙ[P] = λⁿ(P)`, with its coefficients mapped
-to `A`. -/
+/-- *The plethysm of $`e_n` is the λ-operation*: $`e_n[P] = \lambda^n(P)`, with its coefficients
+mapped to {lean}`A`. -/
 @[simp]
 theorem plethysmMonoidAlgebra_of_stableEsymm (P : MonoidAlgebra ℤ N) (n : ℕ) :
     plethysmMonoidAlgebra A P (DirectSum.of _ n (stableEsymm A n)) =
@@ -97,9 +106,9 @@ theorem plethysmMonoidAlgebra_of_stableEsymm (P : MonoidAlgebra ℤ N) (n : ℕ)
   | zero => rw [of_stableEsymm_zero, map_one, lambda_zero, map_one]
   | succ n => exact liftEsymm_apply_of_stableEsymm _ n
 
-/-- **The coefficients of the outer function pass through the bracket**: for a symmetric function
-`f` with integer coefficients, `f[P] ∈ A[N]` is the evaluation `ev_P(f) ∈ ℤ[N]` with its
-coefficients mapped to `A`. -/
+/-- *The coefficients of the outer function pass through the bracket*: for a symmetric function $`f`
+with integer coefficients, $`f[P] \in A[N]` is the evaluation $`ev_P(f) \in \mathbb{Z}[N]` with its
+coefficients mapped to {lean}`A`. -/
 theorem plethysmMonoidAlgebra_map_algebraMap (P : MonoidAlgebra ℤ N) (x : SymmetricFunction ℤ) :
     plethysmMonoidAlgebra A P (map (algebraMap ℤ A) x) =
       mapRingHom N (algebraMap ℤ A) (plethysm ℤ (lineMonomial (binomial ℤ) N) P x) := by
@@ -111,13 +120,14 @@ theorem plethysmMonoidAlgebra_map_algebraMap (P : MonoidAlgebra ℤ N) (x : Symm
   rw [map_esymmAlgHom, ← AlgHom.comp_apply, h, plethysm_esymmAlgHom,
     MvPolynomial.map_aeval_eq_aeval_map (algebraMap ℤ A) _ (RingHom.ext_int _ _)]
 
-/-- **Over `ℤ`, the plethysm with `P` is the evaluation `ev_P`** of the line-monomial structure on
-`ℤ[N]`. -/
+/-- *Over $`\mathbb{Z}`, the plethysm with {lean}`P` is the evaluation $`ev_P`* of the line-monomial
+structure on $`\mathbb{Z}[N]`. -/
 theorem plethysmMonoidAlgebra_int (P : MonoidAlgebra ℤ N) :
     plethysmMonoidAlgebra ℤ P = plethysm ℤ (lineMonomial (binomial ℤ) N) P :=
   algHom_ext fun r => by simp
 
-/-- **The plethysm of `hₙ`**: `hₙ[P] = (-1)ⁿ λⁿ(-P)`, with its coefficients mapped to `A`. -/
+/-- *The plethysm of $`h_n`*: $`h_n[P] = (-1)^n \lambda^n(-P)`, with its coefficients mapped to
+{lean}`A`. -/
 @[simp]
 theorem plethysmMonoidAlgebra_of_stableHsymm (P : MonoidAlgebra ℤ N) (n : ℕ) :
     plethysmMonoidAlgebra A P (DirectSum.of _ n (stableHsymm A n)) =
@@ -125,8 +135,8 @@ theorem plethysmMonoidAlgebra_of_stableHsymm (P : MonoidAlgebra ℤ N) (n : ℕ)
   rw [← stableSymmetricMap_stableHsymm (algebraMap ℤ A), ← map_of,
     plethysmMonoidAlgebra_map_algebraMap, plethysm_of_stableHsymm]
 
-/-- **The plethysm of `pₙ`**: `pₙ[P] = ∑_u c_u [u]ⁿ` for `n ≠ 0`, where `c_u` is the coefficient
-of `[u]` in `P`. -/
+/-- *The plethysm of $`p_n`*: $`p_n[P] = \sum_u c_u [u]^n` for $`n \ne 0`, where $`c_u` is the
+coefficient of $`[u]` in {lean}`P`. -/
 @[simp]
 theorem plethysmMonoidAlgebra_of_stablePsum (P : MonoidAlgebra ℤ N) {n : ℕ} (hn : n ≠ 0) :
     plethysmMonoidAlgebra A P (DirectSum.of _ n (stablePsum A hn)) =
@@ -135,8 +145,8 @@ theorem plethysmMonoidAlgebra_of_stablePsum (P : MonoidAlgebra ℤ N) {n : ℕ} 
     plethysmMonoidAlgebra_map_algebraMap, plethysm_of_stablePsum, lineMonomial_adams hn]
   simp [of_apply]
 
-/-- **The generating series of the `hₙ[P]`** is `∏_u (1 - [u] t) ^ (-c_u)`, the product over the
-support of `P = ∑ c_u [u]`. -/
+/-- *The generating series of the $`h_n[P]`* is $`\prod_u (1 - [u] t)^{-c_u}`, the product over the
+support of $`P = \sum c_u [u]`. -/
 theorem hsymmSeriesHom_plethysmMonoidAlgebra (P : MonoidAlgebra ℤ N) :
     hsymmSeriesHom A (MonoidAlgebra A N) (toConv (plethysmMonoidAlgebra A P)) =
       ∏ u ∈ P.coeff.support, rescale (-of A N u) (binomialSeries _ (-P.coeff u)) := by
@@ -150,8 +160,8 @@ theorem hsymmSeriesHom_plethysmMonoidAlgebra (P : MonoidAlgebra ℤ N) :
   rw [rescale_rescale, map_rescale_binomialSeries]
   simp [of_apply]
 
-/-- **The generating series of the `eₙ[P]`** is `∏_u (1 + [u] t) ^ c_u`, the product over the
-support of `P = ∑ c_u [u]`. -/
+/-- *The generating series of the $`e_n[P]`* is $`\prod_u (1 + [u] t)^c_u`, the product over the
+support of $`P = \sum c_u [u]`. -/
 theorem mk_plethysmMonoidAlgebra_of_stableEsymm (P : MonoidAlgebra ℤ N) :
     PowerSeries.mk (fun n => plethysmMonoidAlgebra A P (DirectSum.of _ n (stableEsymm A n))) =
       ∏ u ∈ P.coeff.support, rescale (of A N u) (binomialSeries _ (P.coeff u)) := by
@@ -165,9 +175,10 @@ theorem mk_plethysmMonoidAlgebra_of_stableEsymm (P : MonoidAlgebra ℤ N) :
   rw [map_rescale_binomialSeries]
   simp [of_apply]
 
-/-- **The plethysm with a sum of monomials is evaluation**: `f[[l₀] + ⋯ + [l_(d-1)]]` is the value
-of `f` at `([l₀], …, [l_(d-1)])`. An element `P = ∑ c_u [u]` of `ℤ[N]` with every multiplicity
-`c_u` nonnegative is such a sum, for a family `l` in which each letter `u` occurs `c_u` times. -/
+/-- *The plethysm with a sum of monomials is evaluation*: $`f[[l_0] + \cdots + [l_{d-1}]]` is the
+value of $`f` at $`([l_0], \ldots, [l_{d-1}])`. An element $`P = \sum c_u [u]` of $`\mathbb{Z}[N]`
+with every multiplicity $`c_u` nonnegative is such a sum, for a family {lean}`l` in which each
+letter $`u` occurs $`c_u` times. -/
 theorem plethysmMonoidAlgebra_sum_of {d : ℕ} (l : Fin d → N) :
     plethysmMonoidAlgebra A (∑ i, of ℤ N (l i)) = eval A fun i => of A N (l i) := by
   refine algHom_ext fun r => ?_
@@ -179,9 +190,9 @@ theorem plethysmMonoidAlgebra_sum_of {d : ℕ} (l : Fin d → N) :
     MvPolynomial.map_aeval_eq_aeval_map (algebraMap ℤ A) _ (RingHom.ext_int _ _)]
   simp [of_apply]
 
-/-- **Plethysm with an integral polynomial is plethysm by its monomials**: for `p = ∑ cₛ xˢ` in
-`ℤ[σ]` with the line-monomial structure, `f[p]` is `f[∑ cₛ [xˢ]]` in the monoid algebra of the
-monomials. -/
+/-- *Plethysm with an integral polynomial is plethysm by its monomials*: for $`p = \sum c_s x^s` in
+$`\mathbb{Z}[\sigma]` with the line-monomial structure, $`f[p]` is $`f[\sum c_s [x^s]]` in the
+monoid algebra of the monomials. -/
 theorem toMultiplicative_plethysm_mvPolynomial {σ : Type*} (p : MvPolynomial σ ℤ)
     (f : SymmetricFunction ℤ) :
     -- `MvPolynomial σ ℤ` is defined as `AddMonoidAlgebra ℤ (σ →₀ ℕ)`, so `toMultiplicative`

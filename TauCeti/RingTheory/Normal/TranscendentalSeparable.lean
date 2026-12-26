@@ -13,26 +13,29 @@ import TauCeti.FieldTheory.IntermediateField.FG
 import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.Normal.DirectLimit
 import TauCeti.RingTheory.Normal.SeparablyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality under separable field extensions
 
-Let `K / k` be a separable field extension in the sense of `Algebra.IsTranscendentalSeparable`
-(every finitely generated subextension is separably generated), not necessarily algebraic or
-finitely generated. This file proves:
+Let $`K / k` be a separable field extension in the sense of
+{name}`Algebra.IsTranscendentalSeparable` (every finitely generated subextension is separably
+generated), not necessarily algebraic or finitely generated. This file proves:
 
-* `TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isTranscendentalSeparable`:
-  for a `k`-algebra `B` that is a normal ring (every localization at a prime is an integrally
-  closed domain), so is `K ⊗[k] B`;
-* `TauCeti.isGeometricallyNormal_of_isTranscendentalSeparable`: `K` is geometrically normal over
-  `k`.
+* {forward}`TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isTranscendentalSeparable`:
+  for a $`k`-algebra $`B` that is a normal ring (every localization at a prime is an integrally
+  closed domain), so is $`K \otimes_{k} B`;
+* {forward}`TauCeti.isGeometricallyNormal_of_isTranscendentalSeparable`: $`K` is geometrically
+  normal over $`k`.
 
-The ring `K ⊗[k] B` is the directed union of the subrings `L ⊗[k] B` over the finitely generated
-subextensions `L` of `K / k` (injective, as every `k`-module is flat). Each `L ⊗[k] B` is normal
-by the finitely generated case
-`TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isSeparablyGenerated`, and a
+The ring $`K \otimes_{k} B` is the directed union of the subrings $`L \otimes_{k} B` over the
+finitely generated subextensions $`L` of $`K / k` (injective, as every $`k`-module is flat). Each
+$`L \otimes_{k} B` is normal by the finitely generated case
+{name}`TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isSeparablyGenerated`, and a
 directed colimit of normal rings is normal
-(`TauCeti.forall_isDomain_and_isIntegrallyClosed_of_directed`).
+({name}`TauCeti.forall_isDomain_and_isIntegrallyClosed_of_directed`).
 
 ## References
 
@@ -49,18 +52,19 @@ variable {k K : Type*} [Field k] [Field K] [Algebra k K]
 
 variable (B : Type*) [CommRing B] [Algebra k B]
 
-/-- The transition maps `L ⊗[k] B → M ⊗[k] B` for `L ≤ M`. -/
+/-- The transition maps $`L \otimes_{k} B \to M \otimes_{k} B` for $`L \le M`. -/
 private noncomputable def fgTransition (L M : {L : IntermediateField k K // L.FG}) (h : L ≤ M) :
     L.val ⊗[k] B →+* M.val ⊗[k] B :=
   (Algebra.TensorProduct.map (IntermediateField.inclusion h) (AlgHom.id k B)).toRingHom
 
-/-- The maps `L ⊗[k] B → K ⊗[k] B`. -/
+/-- The maps $`L \otimes_{k} B \to K \otimes_{k} B`. -/
 private noncomputable def fgToTop (L : {L : IntermediateField k K // L.FG}) :
     L.val ⊗[k] B →+* K ⊗[k] B :=
   (Algebra.TensorProduct.map L.val.val (AlgHom.id k B)).toRingHom
 
-/-- Composing the base change of `IntermediateField.inclusion h` with that of `f` is the base
-change of `f.comp (IntermediateField.inclusion h)`, by `Algebra.TensorProduct.map_comp`. -/
+/-- Composing the base change of {lean}`IntermediateField.inclusion h` with that of {lean}`f` is the
+base change of {lean}`f.comp (IntermediateField.inclusion h)`, by
+{name}`Algebra.TensorProduct.map_comp`. -/
 private theorem map_map_inclusion {E : Type*} [Ring E] [Algebra k E]
     {L M : IntermediateField k K} (h : L ≤ M) (f : M →ₐ[k] E) (g : L →ₐ[k] E)
     (hg : f.comp (IntermediateField.inclusion h) = g) (x : L ⊗[k] B) :
@@ -108,10 +112,11 @@ private theorem exists_fgToTop_eq (x : K ⊗[k] B) :
 
 variable {B}
 
-/-- **Base change along a separable field extension preserves normality**: if `K / k` is
-separable (`Algebra.IsTranscendentalSeparable`, not necessarily algebraic or finitely generated)
-and every localization at a prime of the `k`-algebra `B` is an integrally closed domain, then so
-is every localization at a prime of `K ⊗[k] B`. Stacks, Lemma 10.165.5 (06DF) for `A = K`. -/
+/-- *Base change along a separable field extension preserves normality*: if $`K / k` is separable
+({name}`Algebra.IsTranscendentalSeparable`, not necessarily algebraic or finitely generated) and
+every localization at a prime of the {lean}`k`-algebra {lean}`B` is an integrally closed domain,
+then so is every localization at a prime of $`K \otimes_{k} B`. Stacks, Lemma 10.165.5 (06DF) for
+$`A = K`. -/
 theorem forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isTranscendentalSeparable
     [Algebra.IsTranscendentalSeparable k K]
     (hB : ∀ (p : Ideal B) [p.IsPrime],
@@ -129,9 +134,9 @@ theorem forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isTranscendental
     Algebra.IsTranscendentalSeparable.forall_isSeparablyGenerated L.val this
   exact forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isSeparablyGenerated hB p
 
-/-- **A separable field extension is geometrically normal**: if `K / k` is separable
-(`Algebra.IsTranscendentalSeparable`), then `F ⊗[k] K` is normal for every field extension
-`F / k`. Stacks, Lemma 10.165.4 (0C30). -/
+/-- *A separable field extension is geometrically normal*: if $`K / k` is separable
+({name}`Algebra.IsTranscendentalSeparable`), then $`F \otimes_{k} K` is normal for every field
+extension $`F / k`. Stacks, Lemma 10.165.4 (0C30). -/
 theorem isGeometricallyNormal_of_isTranscendentalSeparable
     [Algebra.IsTranscendentalSeparable k K] : Algebra.IsGeometricallyNormal k K where
   forall_isDomain_and_isIntegrallyClosed F _ _ P _ :=

@@ -10,44 +10,49 @@ public import Mathlib.RingTheory.MvPowerSeries.Equiv
 public import Mathlib.RingTheory.MvPowerSeries.Order
 public import TauCeti.RingTheory.PowerSeries.ScaledIntegral
 import TauCeti.RingTheory.MvPowerSeries.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Siegel's lemma for vanishing at the origin
 
-Let `G_j`, for `j` in a finite type `ι`, be multivariate power series in finitely many variables.
-Suppose that for each monomial `e` of total degree `< α` the coefficients of `e` in the `G_j` are,
-after multiplication by a common nonzero factor `w e`, integers of absolute value at most `H`.
-Requiring an integer combination `∑ a_j G_j` to vanish to order `α` at the origin imposes one
-integer linear equation on `a` per such monomial. If there are fewer monomials, `N`, than
-unknowns, `K = card ι`, Siegel's lemma for integer matrices
-(`Int.Matrix.exists_ne_zero_int_vec_norm_le`) provides a nonzero solution `a` with
-`|a_j| ≤ (K · max 1 H) ^ (N / (K - N))` (`MvPowerSeries.exists_ne_zero_le_order_sum_zsmul`).
+Let $`G_j`, for $`j` in a finite type $`\iota`, be multivariate power series in finitely many
+variables. Suppose that for each monomial $`e` of total degree $`< \alpha` the coefficients of $`e`
+in the $`G_j` are, after multiplication by a common nonzero factor $`w(e)`, integers of absolute
+value at most $`H`. Requiring an integer combination $`\sum_j a_j G_j` to vanish to order $`\alpha`
+at the origin imposes one integer linear equation on $`a` per such monomial. If there are fewer
+monomials, $`N`, than unknowns, $`K = \operatorname{card} \iota`, Siegel's lemma for integer
+matrices ({name}`Int.Matrix.exists_ne_zero_int_vec_norm_le`) provides a nonzero solution $`a` with
+$`|a_j| \le (K \cdot \max 1 H)^{N / (K - N)}`
+({forward}`MvPowerSeries.exists_ne_zero_le_order_sum_zsmul`).
 
-This is the construction of auxiliary functions in transcendence proofs that vanish to high order
-at a point, as in the arithmetic algebraicity theorem of Calegari, Dimitrov and Tang. There the
-`G_j` are separate-variable products of power series whose denominators grow at most
-geometrically, `w e = M ^ (degree e)` clears these denominators, and for `α ≥ 1` the number of
-monomials of degree `< α` in `d` variables is `(α - 1 + d).choose d`
-(`Finsupp.card_degree_le_eq_choose`).
-The statement is non-asymptotic: the auxiliary parameters are chosen afterwards.
+This is the construction of auxiliary functions in transcendence proofs that vanish to high order at
+a point, as in the arithmetic algebraicity theorem of Calegari, Dimitrov and Tang. There the $`G_j`
+are separate-variable products of power series whose denominators grow at most geometrically,
+$`w(e) = M^{\operatorname{degree}(e)}` clears these denominators, and for $`\alpha \ge 1` the number
+of monomials of degree $`< \alpha` in $`d` variables is {forward_lean}`(α - 1 + d).choose d`
+({name (scope := "TauCeti.Data.Finsupp.Weight")}`Finsupp.card_degree_le_eq_choose`). The statement
+is non-asymptotic: the auxiliary parameters are chosen afterwards.
 
-For the products `G_j = ∏_s f_{i_s}(X_s) q(X_s)^{k_s}`, indexed by `j = (i, k) : σ → ι × Fin D`,
-of series `q` and `f_i` in the integral lattice at scale `M` whose products `f_i q^k` satisfy
-Cauchy bounds `B P^k / r^n` with `r ≤ M`, `1 ≤ P` and `1 ≤ B`, the factor `w e = M ^ (degree e)`
-makes the coefficients of degree `< α` integers of absolute value at most
-`(M / r)^α P^{dD} B^d`, where `d = card σ`
-(`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_toMvPowerSeries`).
+For the products $`G_j = \prod_s f_{i_s}(X_s) q(X_s)^{k_s}`, indexed by
+$`j = (i, k) : \sigma \to \iota \times \operatorname{Fin}(D)`, of series $`q` and $`f_i` in the
+integral lattice at scale $`M` whose products $`f_i q^k` satisfy Cauchy bounds $`B P^k / r^n` with
+$`r \le M`, $`1 \le P` and $`1 \le B`, the factor $`w(e) = M^{\operatorname{degree}(e)}` makes the
+coefficients of degree $`< \alpha` integers of absolute value at most $`(M / r)^\alpha P^{dD} B^d`,
+where $`d = \operatorname{card} \sigma`
+({forward}`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_toMvPowerSeries`).
 
 ## Main results
 
-* `MvPowerSeries.exists_ne_zero_le_order_sum_zsmul`: a nonzero integer combination of the `G_j`
-  of order at least `α`, with Siegel's bound on its coefficients.
-* `TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_toMvPowerSeries`: the auxiliary function for
-  series in a common integral lattice with geometric coefficient bounds.
+* {forward}`MvPowerSeries.exists_ne_zero_le_order_sum_zsmul`: a nonzero integer combination of the
+  $`G_j` of order at least $`\alpha`, with Siegel's bound on its coefficients.
+* {forward}`TauCeti.exists_ne_zero_le_order_sum_zsmul_prod_toMvPowerSeries`: the auxiliary function
+  for series in a common integral lattice with geometric coefficient bounds.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math. Soc.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math. Soc.
   38 (2025), proof of Lemma 2.1.2, pp. 637–638.
 -/
 
@@ -57,11 +62,14 @@ namespace MvPowerSeries
 
 variable {σ ι K : Type*} [Finite σ] [Fintype ι] [CommRing K] [NoZeroDivisors K]
 
-/-- **Siegel's lemma for vanishing at the origin.** Let `G : ι → MvPowerSeries σ K` and let
-`N` be the number of monomials of total degree `< α`. Suppose that for each such monomial `e`
-there is a nonzero `w e` such that every `w e * coeff e (G i)` is an integer of absolute value at
-most `H`. If `N < card ι`, some nonzero `a : ι → ℤ` makes `∑ i, a i • G i` vanish to order at
-least `α`, with `|a i| ≤ (card ι * max 1 H) ^ (N / (card ι - N))` for every `i`. -/
+/-- *Siegel's lemma for vanishing at the origin.* Let {lean}`G : ι → MvPowerSeries σ K` and let $`N`
+be the number of monomials of total degree $`< \alpha`. Suppose that for each such monomial $`e`
+there is a nonzero $`w(e)` such that every {lean}`fun i (e : σ →₀ ℕ) => w e * coeff e (G i)` is an
+integer of absolute value at most {lean}`H`. If $`N < \operatorname{card} \iota`, some nonzero
+$`a : \iota \to \mathbb{Z}` makes {lean}`fun a : ι → ℤ => ∑ i, a i • G i` vanish to order at least
+{lean}`α`, with
+$`|a(i)| \le (\operatorname{card} \iota \cdot \max(1, H))^{N / (\operatorname{card} \iota - N)}` for
+every $`i`. -/
 theorem exists_ne_zero_le_order_sum_zsmul (G : ι → MvPowerSeries σ K) {α : ℕ}
     {w : (σ →₀ ℕ) → K} (hw : ∀ e : σ →₀ ℕ, e.degree < α → w e ≠ 0) {H : ℝ}
     (hG : ∀ i (e : σ →₀ ℕ), e.degree < α → ∃ n : ℤ, |(n : ℝ)| ≤ H ∧ w e * coeff e (G i) = n)
@@ -119,8 +127,8 @@ open PowerSeries
 
 variable {ι : Type*} [Fintype ι]
 
-/-- A coefficient of a series in the integral lattice at scale `M`, scaled by `Mⁿ`, is an integer
-`z`, and a Cauchy bound `|aₙ| ≤ C / rⁿ` becomes `|z| ≤ (M / r)ⁿ C`. -/
+/-- A coefficient of a series in the integral lattice at scale {lean}`M`, scaled by $`M^n`, is an
+integer $`z`, and a Cauchy bound $`|a_n| \le C / r^n` becomes $`|z| \le (M / r)^n C`. -/
 private theorem exists_int_eq_pow_mul_coeff_abs_le {g : ℚ⟦X⟧} {M : ℕ}
     (hg : g ∈ scaledIntegralSeries ℤ (M : ℚ)) {r C : ℝ} (n : ℕ)
     (hgC : |((coeff n g : ℚ) : ℝ)| ≤ C / r ^ n) :
@@ -132,13 +140,14 @@ private theorem exists_int_eq_pow_mul_coeff_abs_le {g : ℚ⟦X⟧} {M : ℕ}
   calc _ ≤ (M : ℝ) ^ n * (C / r ^ n) := by gcongr
     _ = _ := by ring
 
-/-- **Auxiliary function for series in a common integral lattice.** Let `q` and the `f i` lie in
-the integral lattice at scale `M`, and let every coefficient of every `f i * q ^ k` satisfy
-`|aₙ| ≤ B Pᵏ / rⁿ` with `0 < r ≤ M`, `1 ≤ P` and `1 ≤ B`. Let `N` be the number of monomials of
-degree `< α` in the variables `σ`, and suppose `N < (m D) ^ d`, where `m = card ι` and
-`d = card σ`. Then some nonzero `a : (σ → ι × Fin D) → ℤ` makes
-`∑ j, a j • ∏ s, f_{(j s).1}(X_s) q(X_s)^{(j s).2}` vanish to order at least `α`, with
-`|a j| ≤ ((m D) ^ d (M / r) ^ α P ^ (d D) B ^ d) ^ (N / ((m D) ^ d - N))`. -/
+/-- *Auxiliary function for series in a common integral lattice.* Let {lean}`q` and the $`f(i)` lie
+in the integral lattice at scale {lean}`M`, and let every coefficient of every $`f(i) \cdot q^k`
+satisfy $`|a_n| \le B P^k / r^n` with $`0 < r \le M`, $`1 \le P` and $`1 \le B`. Let $`N` be the
+number of monomials of degree $`< \alpha` in the variables {lean}`σ`, and suppose $`N < (m D)^d`,
+where $`m = \operatorname{card} \iota` and $`d = \operatorname{card} \sigma`. Then some nonzero
+$`a : (\sigma \to \iota \times \operatorname{Fin}(D)) \to \mathbb{Z}` makes
+$`\sum_j a(j) \cdot \prod_s f_{j(s)_1}(X_s)\, q(X_s)^{j(s)_2}` vanish to order at least {lean}`α`,
+with $`|a j| \le ((m D)^d (M / r)^{\alpha} P^{d D} B^d)^{N / ((m D)^d - N)}`. -/
 theorem exists_ne_zero_le_order_sum_zsmul_prod_toMvPowerSeries {σ : Type*} [Fintype σ]
     [DecidableEq σ]
     {q : ℚ⟦X⟧} {f : ι → ℚ⟦X⟧} {M : ℕ} (hM : 0 < M) (hq : q ∈ scaledIntegralSeries ℤ (M : ℚ))

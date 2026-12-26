@@ -10,54 +10,60 @@ public import Mathlib.RingTheory.MvPowerSeries.Order
 public import Mathlib.RingTheory.MvPowerSeries.Rename
 public import TauCeti.Combinatorics.Enumerative.Composition
 import TauCeti.Data.Finsupp.Single
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasisymmetric power series
 
-A power series in a linearly ordered set `σ` of variables is *quasisymmetric* when, for every
-sequence of positive exponents `a_0, …, a_(k-1)`, the monomials
-`x_(φ 0)^(a_0) ⋯ x_(φ (k-1))^(a_(k-1))` have the same coefficient for every strictly increasing
-choice of variables `φ 0 < ⋯ < φ (k-1)`
-(`MvPowerSeries.IsQuasisymmetric`). For polynomials this is `MvPolynomial.IsQuasisymmetric`
-(`MvPowerSeries.isQuasisymmetric_coe`).
+A power series in a linearly ordered set $`\sigma` of variables is _quasisymmetric_ when, for every
+sequence of positive exponents $`a_0, \ldots, a_{k-1}`, the monomials
+$`x_{\varphi 0}^{a_0} \cdots x_{\varphi (k-1)}^{a_{k-1}}` have the same coefficient for every
+strictly increasing choice of variables $`\varphi 0 < \cdots < \varphi (k-1)`
+({forward}`MvPowerSeries.IsQuasisymmetric`). For polynomials this is
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Basic")}`MvPolynomial.IsQuasisymmetric`
+({name (scope := "TauCeti.RingTheory.MvPolynomial.Quasisymmetric.Basic")}`MvPowerSeries.isQuasisymmetric_coe`).
 
-As for polynomials, quasisymmetry is expressed by the algebra maps `MvPowerSeries.killCompl`, which
-keep the variables in the range of an embedding and set the others to zero: a power series is
-quasisymmetric exactly when all order embeddings of the same `Fin k` into `σ` give the same result
-(`MvPowerSeries.isQuasisymmetric_iff_killCompl`). Hence the quasisymmetric power series over a
-commutative semiring form a subalgebra. The definition, the conditions on the coefficients and the
-closure under sums, products and scalar multiples need only a semiring. In the variables `ℕ`,
-quasisymmetry is checked on the initial segments
-(`MvPowerSeries.isQuasisymmetric_iff_forall_killCompl_finValEmbedding`).
+As for polynomials, quasisymmetry is expressed by the algebra maps {name}`MvPowerSeries.killCompl`,
+which keep the variables in the range of an embedding and set the others to zero: a power series is
+quasisymmetric exactly when all order embeddings of the same {forward_lean}`Fin k` into $`\sigma`
+give the same result ({forward}`MvPowerSeries.isQuasisymmetric_iff_killCompl`). Hence the
+quasisymmetric power series over a commutative semiring form a subalgebra. The definition, the
+conditions on the coefficients and the closure under sums, products and scalar multiples need only a
+semiring. In the variables $`\mathbb{N}`, quasisymmetry is checked on the initial segments
+({forward}`MvPowerSeries.isQuasisymmetric_iff_forall_killCompl_finValEmbedding`).
 
 No bound on the degree is imposed here. The quasisymmetric functions are the quasisymmetric power
-series of bounded degree in the variables `ℕ`.
+series of bounded degree in the variables $`\mathbb{N}`.
 
 ## Main definitions
 
-* `MvPowerSeries.IsQuasisymmetric`: the coefficient of `∏ᵢ x_(φ i)^(aᵢ)`, for positive exponents
-  `a`, does not depend on the order embedding `φ : Fin k ↪o σ`.
-* `MvPowerSeries.quasisymmetricSubalgebra σ R`: the subalgebra of quasisymmetric power series.
+* {forward}`MvPowerSeries.IsQuasisymmetric`: the coefficient of $`\prod_i x_{\varphi(i)}^{a_i}`, for
+  positive exponents $`a`, does not depend on the order embedding $`\varphi` from
+  $`\operatorname{Fin}(k)` to $`\sigma`.
+* {forward}`MvPowerSeries.quasisymmetricSubalgebra`: the subalgebra of quasisymmetric power series.
 
 ## Main results
 
-* `MvPowerSeries.isQuasisymmetric_iff_coeff_mapDomain`: the condition also holds for exponents that
-  are allowed to vanish.
-* `MvPowerSeries.isQuasisymmetric_iff_killCompl`: the form through `MvPowerSeries.killCompl`.
-* `MvPowerSeries.IsQuasisymmetric.coeff_eq_coeff_sum_single_ofFinsupp`: the coefficient at an
-  exponent vector depends only on its composition.
-* `MvPowerSeries.IsQuasisymmetric.killCompl`: setting the variables outside the range of a strictly
-  increasing map to zero preserves quasisymmetry.
-* `MvPowerSeries.isQuasisymmetric_iff_forall_killCompl_finValEmbedding`: a power series in the
-  variables `ℕ` is quasisymmetric exactly when its restrictions to the variables `x₀, …, x_(d-1)`
-  are, for all `d`.
+* {forward}`MvPowerSeries.isQuasisymmetric_iff_coeff_mapDomain`: the condition also holds for
+  exponents that are allowed to vanish.
+* {forward}`MvPowerSeries.isQuasisymmetric_iff_killCompl`: the form through
+  {name}`MvPowerSeries.killCompl`.
+* {forward}`MvPowerSeries.IsQuasisymmetric.coeff_eq_coeff_sum_single_ofFinsupp`: the coefficient at
+  an exponent vector depends only on its composition.
+* {forward}`MvPowerSeries.IsQuasisymmetric.killCompl`: setting the variables outside the range of a
+  strictly increasing map to zero preserves quasisymmetry.
+* {forward}`MvPowerSeries.isQuasisymmetric_iff_forall_killCompl_finValEmbedding`: a power series in
+  the variables $`\mathbb{N}` is quasisymmetric exactly when its restrictions to the variables
+  $`x_0, \ldots, x_{d-1}` are, for all $`d`.
 
 ## References
 
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984), where quasisymmetric functions are introduced, as power
   series.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Definition 5.1.1, for power series of
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Definition 5.1.1, for power series of
   bounded degree.
 -/
 
@@ -75,35 +81,38 @@ section Semiring
 
 variable [Semiring R] [Semiring S] {f g : MvPowerSeries σ R}
 
-/-- A power series in a linearly ordered set of variables is **quasisymmetric** when, for every
-sequence of positive exponents `a : Fin k → ℕ`, the monomial `∏ᵢ x_(φ i)^(aᵢ)` has the same
-coefficient for every order embedding `φ : Fin k ↪o σ`, that is, for every strictly increasing
-choice of variables. No bound on the degree is imposed. -/
+/-- A power series in a linearly ordered set of variables is *quasisymmetric* when, for every
+sequence of positive exponents $`a \colon \operatorname{Fin}(k) \to \mathbb{N}`, the monomial
+$`\prod_i x_{\varphi(i)}^{a_i}` has the same coefficient for every order embedding $`\varphi` from
+$`\operatorname{Fin}(k)` to $`\sigma`, that is, for every strictly increasing choice of variables.
+No bound on the degree is imposed. -/
 def IsQuasisymmetric (f : MvPowerSeries σ R) : Prop :=
   ∀ (k : ℕ) (a : Fin k → ℕ), (∀ i, 0 < a i) → ∀ φ ψ : Fin k ↪o σ,
     coeff (∑ i, single (φ i) (a i)) f = coeff (∑ i, single (ψ i) (a i)) f
 
-/-- The defining condition of `MvPowerSeries.IsQuasisymmetric`: for positive exponents
-`a : Fin k → ℕ`, the coefficient of `∏ᵢ x_(φ i)^(aᵢ)` does not depend on the order embedding
-`φ : Fin k ↪o σ`. -/
+/-- The defining condition of {name}`MvPowerSeries.IsQuasisymmetric`: for positive exponents
+$`a \colon \operatorname{Fin}(k) \to \mathbb{N}`, the coefficient of $`\prod_i x_{\varphi(i)}^{a_i}`
+does not depend on the order embedding $`\varphi` from $`\operatorname{Fin}(k)` to $`\sigma`. -/
 theorem isQuasisymmetric_iff :
     f.IsQuasisymmetric ↔ ∀ (k : ℕ) (a : Fin k → ℕ), (∀ i, 0 < a i) → ∀ φ ψ : Fin k ↪o σ,
       coeff (∑ i, single (φ i) (a i)) f = coeff (∑ i, single (ψ i) (a i)) f :=
   Iff.rfl
 
-/-- **Moving a monomial along the variables**: a quasisymmetric power series has the same
-coefficient at an exponent vector `t` of degree `n` as at the monomial `∏ᵢ x_(φ i)^(aᵢ)` of the
-composition `(a_0, …, a_(k-1))` of `t` (`Composition.ofFinsupp`), along any order embedding
-`φ : Fin k ↪o σ`. -/
+/-- *Moving a monomial along the variables*: a quasisymmetric power series has the same coefficient
+at an exponent vector {lean}`t` of degree {lean}`n` as at the monomial
+$`\prod_i x_{\varphi(i)}^{a_i}` of the composition $`(a_0, \ldots, a_{k-1})` of {lean}`t`
+({name}`Composition.ofFinsupp`), along any order embedding $`\varphi` from $`\operatorname{Fin}(k)`
+to $`\sigma`. -/
 theorem IsQuasisymmetric.coeff_eq_coeff_sum_single_ofFinsupp (hf : f.IsQuasisymmetric) {n : ℕ}
     {t : σ →₀ ℕ} (ht : t.degree = n) (φ : Fin (Composition.ofFinsupp t ht).length ↪o σ) :
     coeff t f = coeff (∑ i, single (φ i) ((Composition.ofFinsupp t ht).blocksFun i)) f := by
   conv_lhs => rw [← Composition.sum_single_ofFinsupp_blocksFun t ht]
   exact hf _ _ (Composition.ofFinsupp t ht).one_le_blocksFun _ _
 
-/-- **Quasisymmetry with vanishing exponents**: a power series is quasisymmetric exactly when, for
-every exponent vector `s` on `Fin k`, whose entries may vanish, the coefficients at
-`s.mapDomain φ` agree for all order embeddings `φ : Fin k ↪o σ`. -/
+/-- *Quasisymmetry with vanishing exponents*: a power series is quasisymmetric exactly when, for
+every exponent vector $`s` on {forward_lean}`Fin k`, whose entries may vanish, the coefficients at
+the image of $`s` along $`\varphi` ({name}`Finsupp.mapDomain`) agree for all order embeddings
+$`\varphi` from $`\operatorname{Fin}(k)` to $`\sigma`. -/
 theorem isQuasisymmetric_iff_coeff_mapDomain :
     f.IsQuasisymmetric ↔ ∀ (k : ℕ) (φ ψ : Fin k ↪o σ) (s : Fin k →₀ ℕ),
       coeff (s.mapDomain φ) f = coeff (s.mapDomain ψ) f := by
@@ -118,8 +127,9 @@ theorem isQuasisymmetric_iff_coeff_mapDomain :
 
 namespace IsQuasisymmetric
 
-/-- The coefficients of a quasisymmetric power series at `s.mapDomain φ` and `s.mapDomain ψ` agree,
-for order embeddings `φ ψ : Fin k ↪o σ` and any exponent vector `s` on `Fin k`. -/
+/-- The coefficients of a quasisymmetric power series at {lean}`s.mapDomain φ` and
+{lean}`s.mapDomain ψ` agree, for order embeddings {lean}`φ` and {lean}`ψ` of type
+{lean}`Fin k ↪o σ` and any exponent vector {lean}`s` on {lean}`Fin k`. -/
 theorem coeff_mapDomain_eq (hf : f.IsQuasisymmetric) {k : ℕ} (φ ψ : Fin k ↪o σ) (s : Fin k →₀ ℕ) :
     coeff (s.mapDomain φ) f = coeff (s.mapDomain ψ) f :=
   isQuasisymmetric_iff_coeff_mapDomain.mp hf k φ ψ s
@@ -200,9 +210,10 @@ end IsQuasisymmetric
 
 variable [CommSemiring R] {f : MvPowerSeries σ R}
 
-/-- **Quasisymmetry through `killCompl`**: a power series is quasisymmetric exactly when setting
-the variables outside the range of an order embedding `φ : Fin k ↪o σ` to zero, and renaming
-`x_(φ i)` to `x_i`, gives a result independent of `φ`. -/
+/-- *Quasisymmetry through {name}`killCompl`*: a power series is quasisymmetric exactly when setting
+the variables outside the range of an order embedding $`\varphi` from $`\operatorname{Fin}(k)` to
+$`\sigma` to zero, and renaming $`x_{\varphi i}` to $`x_i`, gives a result independent of
+$`\varphi`. -/
 theorem isQuasisymmetric_iff_killCompl :
     f.IsQuasisymmetric ↔ ∀ (k : ℕ) (φ ψ : Fin k ↪o σ),
       killCompl φ.toEmbedding f = killCompl ψ.toEmbedding f := by
@@ -226,15 +237,16 @@ theorem mem_quasisymmetricSubalgebra (f : MvPowerSeries σ R) :
 
 namespace IsQuasisymmetric
 
-/-- Setting the variables outside the range of two order embeddings of the same `Fin k` to zero
-turns a quasisymmetric power series into the same power series in the variables `Fin k`. -/
+/-- Setting the variables outside the range of two order embeddings of the same {lean}`Fin k` to
+zero turns a quasisymmetric power series into the same power series in the variables {lean}`Fin k`.
+-/
 theorem killCompl_eq (hf : f.IsQuasisymmetric) {k : ℕ} (φ ψ : Fin k ↪o σ) :
     killCompl φ.toEmbedding f = killCompl ψ.toEmbedding f :=
   isQuasisymmetric_iff_killCompl.mp hf k φ ψ
 
-/-- **Setting variables to zero preserves quasisymmetry**: for a strictly increasing map `e` of
-variables, setting the variables outside the range of `e` to zero and renaming `x_(e j)` to `x_j`
-sends quasisymmetric power series to quasisymmetric power series. -/
+/-- *Setting variables to zero preserves quasisymmetry*: for a strictly increasing map {lean}`e` of
+variables, setting the variables outside the range of {lean}`e` to zero and renaming $`x_{e j}` to
+$`x_j` sends quasisymmetric power series to quasisymmetric power series. -/
 theorem killCompl [LinearOrder τ] (hf : f.IsQuasisymmetric) {e : τ ↪ σ} (he : StrictMono e) :
     (killCompl e f).IsQuasisymmetric :=
   isQuasisymmetric_iff_coeff_mapDomain.mpr fun k φ ψ s => by
@@ -245,9 +257,10 @@ theorem killCompl [LinearOrder τ] (hf : f.IsQuasisymmetric) {e : τ ↪ σ} (he
 
 end IsQuasisymmetric
 
-/-- **Quasisymmetry in the variables `ℕ` is checked on the initial segments**: a power series in
-the variables `x₀, x₁, …` is quasisymmetric exactly when, for every `d`, setting the variables
-`x_d, x_(d+1), …` to zero gives a quasisymmetric power series in `x₀, …, x_(d-1)`. -/
+/-- *Quasisymmetry in the variables $`\mathbb{N}` is checked on the initial segments*: a power
+series in the variables $`x_0, x_1, \ldots` is quasisymmetric exactly when, for every $`d`, setting
+the variables $`x_d, x_{d+1}, \ldots` to zero gives a quasisymmetric power series in
+$`x_0, \ldots, x_{d-1}`. -/
 theorem isQuasisymmetric_iff_forall_killCompl_finValEmbedding {f : MvPowerSeries ℕ R} :
     f.IsQuasisymmetric ↔
       ∀ d, (killCompl (Fin.valEmbedding (n := d)) f).IsQuasisymmetric := by

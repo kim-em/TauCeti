@@ -8,31 +8,36 @@ module
 public import TauCeti.GroupTheory.OrderOfElement.Basic
 public import TauCeti.RingTheory.NovikovSeries.Norm
 public import TauCeti.RingTheory.NovikovSeries.OrbitZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of orbit zeta functions along finite covers
 
-Let `γ : ι → H` be the classes of the primitive periodic orbits of a flow and `ε i n` the sign of
-the `n`-th iterate of the `i`-th orbit, with orbit zeta function `ζ = exp L`
-(`TauCeti.NovikovSeries.orbitZeta`). Let `K` be a finite-index subgroup of an additive commutative
-group `H`, the deck group of an abelian covering over the intermediate finite covering with deck
-group `H ⧸ K`. If `d i` is the order of `γ i` in `H ⧸ K`, the `i`-th primitive orbit has
-`[H : K] / d i` primitive lifts to the intermediate covering, each of class `d i • γ i ∈ K`
-(`AddSubgroup.liftClass`), and the `n`-th iterate of a lift is the `(d i * n)`-th iterate of the
-orbit. The norm of the orbit zeta function over `Nov(R, K, N|K)` is the orbit zeta function of
-this family of lifts (`TauCeti.NovikovSeries.algebraNorm_orbitZeta`). Indeed
-`Norm (exp L) = exp (Tr L)`, and the trace is `[H : K]` times the restriction of coefficients to
-`K`, which keeps exactly the `n`-th iterates of `γ i` with `d i ∣ n`, those whose class `n • γ i`
-lies in `K`. No hypothesis on the torsion of `H` or on the cyclicity of `H ⧸ K` is needed.
+Let $`\gamma : \iota \to H` be the classes of the primitive periodic orbits of a flow and
+$`\varepsilon i n` the sign of the $`n`-th iterate of the $`i`-th orbit, with orbit zeta function
+$`\zeta = \exp L` ({name}`TauCeti.NovikovSeries.orbitZeta`). Let $`K` be a finite-index subgroup of
+an additive commutative group $`H`, the deck group of an abelian covering over the intermediate
+finite covering with deck group $`H / K`. If $`d(i)` is the order of $`\gamma i` in $`H / K`, the
+$`i`-th primitive orbit has $`[H : K] / d(i)` primitive lifts to the intermediate covering, each of
+class $`d i \cdot \gamma i \in K` ({name}`AddSubgroup.liftClass`), and the $`n`-th iterate of a lift
+is the $`(d(i) \cdot n)`-th iterate of the orbit. The norm of the orbit zeta function over
+$`\operatorname{Nov}(R, K, N|_K)` is the orbit zeta function of this family of lifts
+({forward}`TauCeti.NovikovSeries.algebraNorm_orbitZeta`). Indeed
+$`\operatorname{Norm}(\exp L) = \exp(\operatorname{Tr} L)`, and the trace is $`[H : K]` times the
+restriction of coefficients to $`K`, which keeps exactly the $`n`-th iterates of $`\gamma i` with
+$`d i \mid n`, those whose class $`n \cdot \gamma i` lies in $`K`. No hypothesis on the torsion of
+$`H` or on the cyclicity of $`H / K` is needed.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.algebraNorm_orbitZeta`: the norm of an orbit zeta function along a
+* {forward}`TauCeti.NovikovSeries.algebraNorm_orbitZeta`: the norm of an orbit zeta function along a
   finite-index subgroup is the orbit zeta function of the lifted orbits.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 -/
 
@@ -51,8 +56,8 @@ variable {ι H R : Type*} [AddCommGroup H] {N : H →+ ℝ} {γ : ι → H} [Com
 
 variable [K.FiniteIndex]
 
-/-- The least positive multiple of an orbit class lying in `K` has positive period, and these
-periods tend to `∞` along with those of the orbit classes. -/
+/-- The least positive multiple of an orbit class lying in {lean}`K` has positive period, and these
+periods tend to $`\infty` along with those of the orbit classes. -/
 private theorem pos_tendsto_period_nsmul_addOrderOf (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) :
     (∀ i, 0 < N.comp K.subtype (K.liftClass (γ i))) ∧
@@ -63,9 +68,10 @@ private theorem pos_tendsto_period_nsmul_addOrderOf (hpos : ∀ i, 0 < N (γ i))
     exact le_mul_of_one_le_left (hpos i).le (by exact_mod_cast addOrderOf_pos _)
   exact ⟨fun i => (hpos i).trans_le (hle i), tendsto_atTop_mono hle hfin⟩
 
-/-- `[H : K]` times the restriction to `K` of an orbit logarithm is the orbit logarithm over `K`
-of the least positive multiples `d i • γ i` lying in `K`, with the signs of the iterates `d i * n`
-scaled by `[H : K] / d i`, where `d i` is the order of `γ i` in `H ⧸ K`. -/
+/-- $`[H : K]` times the restriction to {lean}`K` of an orbit logarithm is the orbit logarithm over
+{lean}`K` of the least positive multiples $`d i \cdot \gamma i` lying in {lean}`K`, with the signs
+of the iterates $`d(i) \cdot n` scaled by $`[H : K] / d(i)`, where $`d(i)` is the order of
+$`\gamma i` in $`H / K`. -/
 private theorem index_smul_comap_orbitLog (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) :
     K.index • comap K.subtype (exists_period_rescale_subtype K) (by simp) (orbitLog R N γ ε) =
@@ -116,13 +122,13 @@ private theorem index_smul_comap_orbitLog (hpos : ∀ i, 0 < N (γ i))
   push_cast
   field_simp
 
-/-- **Norms of orbit zeta functions along a finite cover.** Let `K` be a finite-index subgroup of
-`H`, and for each orbit class `γ i` let `d i` be the order of its image in `H ⧸ K`. The norm of
-the orbit zeta function over `Nov(R, K, N|K)` is the orbit zeta function of the family that lists
-`[H : K] / d i` copies of the class `d i • γ i ∈ K`, whose `n`-th iterates carry the signs
-`ε i (d i * n)`. Geometrically, these are the primitive lifts of the `i`-th orbit to the covering
-with deck group `H ⧸ K`, the `n`-th iterate of a lift being the `(d i * n)`-th iterate of the
-orbit. -/
+/-- *Norms of orbit zeta functions along a finite cover.* Let {lean}`K` be a finite-index subgroup
+of {lean}`H`, and for each orbit class $`\gamma i` let $`d(i)` be the order of its image in
+$`H / K`. The norm of the orbit zeta function over $`\operatorname{Nov}(R, K, N|_K)` is the orbit
+zeta function of the family that lists $`[H : K] / d(i)` copies of the class
+$`d i \cdot \gamma i \in K`, whose $`n`-th iterates carry the signs $`\varepsilon(i, d(i) \cdot n)`.
+Geometrically, these are the primitive lifts of the $`i`-th orbit to the covering with deck group
+$`H / K`, the $`n`-th iterate of a lift being the $`(d(i) \cdot n)`-th iterate of the orbit. -/
 theorem algebraNorm_orbitZeta (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (ε : ι → ℕ → ℤ) :
     Algebra.norm (NovikovSeries R K (N.comp K.subtype)) (orbitZeta R N γ ε) =

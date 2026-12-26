@@ -11,39 +11,43 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
 import TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finsupp
 import TauCeti.Analysis.Normed.Field.NatCast
 import TauCeti.Order.Filter.Cofinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Termwise primitives of restricted power series
 
-Over a normed field `K` of characteristic zero, the termwise primitive `∫ · dXᵢ` divides the
-coefficient `aᵥ` by `νᵢ + 1` and multiplies the weight by the radius `cᵢ`. Since `‖(νᵢ + 1)⁻¹‖`
-grows at most polynomially in `νᵢ` (`NormedField.exists_norm_inv_natCast_le_rpow`), the primitive
-loses an arbitrarily small amount of the radius in the variable `Xᵢ`: for polyradii `c' ≤ c` with
-`c'ᵢ < cᵢ`, it maps series restricted at `c` to series restricted at `c'`, with a Gauss norm bound
+Over a normed field $`K` of characteristic zero, the termwise primitive $`\int \cdot \, dX_i`
+divides the coefficient $`a_v` by $`\nu_i + 1` and multiplies the weight by the radius $`c_i`. Since
+$`\|(\nu_i + 1)^{-1}\|` grows at most polynomially in $`\nu_i`
+({name}`NormedField.exists_norm_inv_natCast_le_rpow`), the primitive loses an arbitrarily small
+amount of the radius in the variable $`X_i`: for polyradii $`c' \le c` with $`c'_i < c_i`, it maps
+series restricted at $`c` to series restricted at $`c'`, with a Gauss norm bound
 
-```text
+```
 ‖∫ f dXᵢ‖_{c'} ≤ C ‖f‖_c.
 ```
 
-The radius cannot be kept: over `ℚ_p` the series `∑ₘ p^m X^(p^m - 1)` is restricted at radius `1`,
-but its primitive `∑ₘ X^(p^m)` is not. In particular, over an ultrametric field of characteristic
-zero, termwise primitives preserve the overconvergent series, those restricted at some radius
-greater than `1`.
+The radius cannot be kept: over $`\mathbb{Q}_p` the series $`\sum_m p^m X^{p^m - 1}` is restricted
+at radius $`1`, but its primitive $`\sum_m X^{p^m}` is not. In particular, over an ultrametric field
+of characteristic zero, termwise primitives preserve the overconvergent series, those restricted at
+some radius greater than $`1`.
 
 ## Main results
 
-* `MvPowerSeries.exists_norm_coeff_primitive_mul_prod_le`: the weighted coefficient norms of
-  `∫ f dXᵢ` at `c'` are bounded by `C` times those of `f` at `c`.
-* `MvPowerSeries.exists_gaussNorm_primitive_le`: the Gauss norm bound.
-* `MvPowerSeries.IsRestricted.primitive`: the primitive of a series restricted at `c` is
-  restricted at `c'`.
-* `MvPowerSeries.restrictedPrimitive`: over an ultrametric field, the primitive as a `K`-linear map
-  from series restricted at `c` to series restricted at `c'`, bounded for the Gauss norms
-  (`MvPowerSeries.exists_norm_restrictedPrimitive_le`) and hence continuous.
+* {forward}`MvPowerSeries.exists_norm_coeff_primitive_mul_prod_le`: the weighted coefficient norms
+  of $`\int f \, dX_i` at $`c'` are bounded by $`C` times those of $`f` at $`c`.
+* {forward}`MvPowerSeries.exists_gaussNorm_primitive_le`: the Gauss norm bound.
+* {forward}`MvPowerSeries.IsRestricted.primitive`: the primitive of a series restricted at $`c` is
+  restricted at $`c'`.
+* {forward}`MvPowerSeries.restrictedPrimitive`: over an ultrametric field, the primitive as a
+  $`K`-linear map from series restricted at $`c` to series restricted at $`c'`, bounded for the
+  Gauss norms ({forward}`MvPowerSeries.exists_norm_restrictedPrimitive_le`) and hence continuous.
 
 ## References
 
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.2.
 -/
 
@@ -58,13 +62,14 @@ section NormedField
 
 variable {σ K : Type*} [NormedField K] [CharZero K] {c c' : σ → ℝ} {i : σ}
 
-/-- The coefficient of the termwise primitive at `ν + eᵢ` has norm `‖(νᵢ + 1)⁻¹‖ ‖aᵥ‖`. -/
+/-- The coefficient of the termwise primitive at $`\nu + e_i` has norm
+$`\|(\nu_i + 1)^{-1}\| \|a_v\|`. -/
 theorem norm_coeff_add_single_primitive (f : MvPowerSeries σ K) (n : σ →₀ ℕ) :
     ‖coeff (n + single i 1) (primitive i f)‖ = ‖((n i : K) + 1)⁻¹‖ * ‖coeff n f‖ := by
   simp [Rat.smul_def]
 
-/-- The weighted coefficient norms of the termwise primitive at `c'` are bounded by those of `f`
-at `c`, times a factor depending on the `i`-th exponent. -/
+/-- The weighted coefficient norms of the termwise primitive at {lean}`c'` are bounded by those of
+{lean}`f` at {lean}`c`, times a factor depending on the {lean}`i`-th exponent. -/
 private theorem norm_coeff_add_single_primitive_mul_prod_le (hc' : ∀ j, 0 ≤ c' j)
     (hle : ∀ j, c' j ≤ c j) (hi : 0 < c i) (f : MvPowerSeries σ K) (n : σ →₀ ℕ) :
     ‖coeff (n + single i 1) (primitive i f)‖ * (n + single i 1).prod (c' · ^ ·) ≤
@@ -83,10 +88,10 @@ private theorem norm_coeff_add_single_primitive_mul_prod_le (hc' : ∀ j, 0 ≤ 
         field_simp
 
 variable (c c' i) in
-/-- **Primitives lose an arbitrarily small amount of radius.** Over a normed field of
-characteristic zero, for polyradii `0 ≤ c' ≤ c` with `c'ᵢ < cᵢ`, there is `C ≥ 0` such that the
-weighted coefficient norms of `∫ f dXᵢ` at `c'` are bounded by `C` times the weighted coefficient
-norms of `f` at `c`, shifted down by `eᵢ`. -/
+/-- *Primitives lose an arbitrarily small amount of radius.* Over a normed field of characteristic
+zero, for polyradii $`0 \le c' \le c` with $`c'_i < c_i`, there is $`C \ge 0` such that the weighted
+coefficient norms of $`\int f \, dX_i` at {lean}`c'` are bounded by {name}`C` times the weighted
+coefficient norms of $`f` at {lean}`c`, shifted down by $`e_i`. -/
 theorem exists_norm_coeff_primitive_mul_prod_le (hc' : ∀ j, 0 ≤ c' j) (hle : ∀ j, c' j ≤ c j)
     (hlt : c' i < c i) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (f : MvPowerSeries σ K) (n : σ →₀ ℕ),
@@ -112,9 +117,10 @@ theorem exists_norm_coeff_primitive_mul_prod_le (hc' : ∀ j, 0 ≤ c' j) (hle :
       (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (hB ⟨m i + 1, rfl⟩) hi.le) hw)
 
 variable (c c' i) in
-/-- **The Gauss norm bound for primitives.** Over a normed field of characteristic zero, for
-polyradii `0 ≤ c' ≤ c` with `c'ᵢ < cᵢ`, there is `C ≥ 0` such that for every `f` with a Gauss norm
-at `c`, `∫ f dXᵢ` has a Gauss norm at `c'` and `gaussNorm c' (∫ f dXᵢ) ≤ C * gaussNorm c f`. -/
+/-- *The Gauss norm bound for primitives.* Over a normed field of characteristic zero, for polyradii
+$`0 \le c' \le c` with $`c'_i < c_i`, there is $`C \ge 0` such that for every $`f` with a Gauss norm
+at {lean}`c`, $`\int f \, dX_i` has a Gauss norm at {lean}`c'` and
+$`\operatorname{gaussNorm}(c', \int f \, dX_i) \le C \cdot \operatorname{gaussNorm}(c, f)`. -/
 theorem exists_gaussNorm_primitive_le (hc' : ∀ j, 0 ≤ c' j) (hle : ∀ j, c' j ≤ c j)
     (hlt : c' i < c i) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : MvPowerSeries σ K, HasGaussNorm norm c f →
@@ -127,9 +133,9 @@ theorem exists_gaussNorm_primitive_le (hc' : ∀ j, 0 ≤ c' j) (hle : ∀ j, c'
     (hC f n).trans (mul_le_mul_of_nonneg_left (le_gaussNorm _ _ _ hf _) hC₀)
   exact ⟨⟨_, Set.forall_mem_range.2 hbound⟩, ciSup_le hbound⟩
 
-/-- **Primitives of restricted series.** Over a normed field of characteristic zero, for polyradii
-`0 ≤ c' ≤ c` with `c'ᵢ < cᵢ`, the termwise primitive of a series restricted at `c` is restricted
-at `c'`. -/
+/-- *Primitives of restricted series.* Over a normed field of characteristic zero, for polyradii
+$`0 \le c' \le c` with $`c'_i < c_i`, the termwise primitive of a series restricted at {lean}`c` is
+restricted at {lean}`c'`. -/
 theorem IsRestricted.primitive (hc' : ∀ j, 0 ≤ c' j) (hle : ∀ j, c' j ≤ c j) (hlt : c' i < c i)
     {f : MvPowerSeries σ K} (hf : IsRestricted c f) : IsRestricted c' (primitive i f) := by
   obtain ⟨C, -, hC⟩ := exists_norm_coeff_primitive_mul_prod_le (K := K) c c' i hc' hle hlt
@@ -145,9 +151,10 @@ section Restricted
 variable {σ K : Type*} [NormedField K] [IsUltrametricDist K] [CharZero K] {c c' : σ → ℝ}
   [∀ j, Fact (0 < c j)] [∀ j, Fact (0 < c' j)]
 
-/-- The termwise primitive with respect to `Xᵢ`, as a `K`-linear map from series restricted at
-positive polyradii `c` to series restricted at positive polyradii `c' ≤ c` with `c'ᵢ < cᵢ`. The
-field `K` is ultrametric, as needed for the restricted series to form a ring. -/
+/-- The termwise primitive with respect to $`X_i`, as a {lean}`K`-linear map from series restricted
+at positive polyradii {lean}`c` to series restricted at positive polyradii $`c' \le c` with
+$`c'_i < c_i`. The field {lean}`K` is ultrametric, as needed for the restricted series to form a
+ring. -/
 noncomputable def restrictedPrimitive (i : σ) (hle : ∀ j, c' j ≤ c j) (hlt : c' i < c i) :
     IsRestricted.subring (R := K) c →ₗ[K] IsRestricted.subring (R := K) c' where
   toFun f := ⟨primitive i (f : MvPowerSeries σ K),
@@ -167,8 +174,8 @@ theorem coe_restrictedPrimitive (i : σ) (hle : ∀ j, c' j ≤ c j) (hlt : c' i
     (restrictedPrimitive i hle hlt f : MvPowerSeries σ K) = primitive i f :=
   (rfl)
 
-/-- **The operator bound for primitives.** The termwise primitive from series restricted at `c`
-to series restricted at `c'` is bounded for the Gauss norms. -/
+/-- *The operator bound for primitives.* The termwise primitive from series restricted at {lean}`c`
+to series restricted at {lean}`c'` is bounded for the Gauss norms. -/
 theorem exists_norm_restrictedPrimitive_le (i : σ) (hle : ∀ j, c' j ≤ c j) (hlt : c' i < c i) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ f : IsRestricted.subring (R := K) c,
       ‖restrictedPrimitive i hle hlt f‖ ≤ C * ‖f‖ := by
@@ -178,7 +185,7 @@ theorem exists_norm_restrictedPrimitive_le (i : σ) (hle : ∀ j, c' j ≤ c j) 
   rw [norm_eq_gaussNorm, norm_eq_gaussNorm, coe_restrictedPrimitive]
   exact (hC f f.property.hasGaussNorm).2
 
-/-- The termwise primitive from series restricted at `c` to series restricted at `c'` is
+/-- The termwise primitive from series restricted at {lean}`c` to series restricted at {lean}`c'` is
 continuous for the Gauss norms. -/
 theorem continuous_restrictedPrimitive (i : σ) (hle : ∀ j, c' j ≤ c j) (hlt : c' i < c i) :
     Continuous (restrictedPrimitive (K := K) i hle hlt) := by

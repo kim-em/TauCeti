@@ -15,72 +15,78 @@ import TauCeti.RingTheory.MvPolynomial.Ideal
 import TauCeti.RingTheory.MvPolynomial.Quotient.OneVariable
 import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.PointCount
 import TauCeti.RingTheory.MvPolynomial.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-dimensional ideals over an imperfect field
 
-Over a perfect field `k`, a zero-dimensional radical ideal `I` of `k[X_σ]` has exactly
-`dim_k (k[X_σ] ⧸ I)` points in a separably closed extension of `k`
-(`TauCeti.card_zeroLocus_eq_finrank_iff_isRadical`). This file shows that perfectness cannot be
-dropped, and in fact characterises perfect fields by this count. The same holds for the shape
-lemma in Sturmfels's form: over a perfect field, a proper radical ideal of `k[X_0, …, X_n]` with
-finite-dimensional quotient whose points have pairwise distinct last coordinates has a reduced
-lexicographic Gröbner basis `{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}`
-(`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_of_isRadical`), and for
-`n ≠ 0` this characterises perfect fields as well.
+Over a perfect field $`k`, a zero-dimensional radical ideal $`I` of $`k[X_{\sigma}]` has exactly
+$`\dim_k (k[X_{\sigma}] / I)` points in a separably closed extension of $`k`
+({name}`TauCeti.card_zeroLocus_eq_finrank_iff_isRadical`). This file shows that perfectness cannot
+be dropped, and in fact characterises perfect fields by this count. The same holds for the shape
+lemma in Sturmfels's form: over a perfect field, a proper radical ideal of $`k[X_0, \ldots, X_n]`
+with finite-dimensional quotient whose points have pairwise distinct last coordinates has a reduced
+lexicographic Gröbner basis $`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}`
+({name}`Ideal.exists_isReducedGroebnerBasis_lex_shape_iff_injOn_zeroLocus_of_isRadical`), and for
+$`n \ne 0` this characterises perfect fields as well.
 
-The witness is the ideal `(x ^ p - t)` in one variable, where `p` is the exponential
-characteristic of `k` and `t ∈ k` is not a `p`-th power. Since `p` is prime, `x ^ p - t` is
-irreducible (`irreducible_X_pow_sub_C_iff_of_prime`), so the ideal is maximal, and the quotient has
-dimension `p`. Its points in any extension `K` of `k` are the `p`-th roots of `t` in `K`, and
-there is at most one of them because the Frobenius map of `K` is injective.
+The witness is the ideal $`(x^p - t)` in one variable, where $`p` is the exponential characteristic
+of $`k` and $`t \in k` is not a $`p`-th power. Since $`p` is prime, $`x^p - t` is irreducible
+({name}`irreducible_X_pow_sub_C_iff_of_prime`), so the ideal is maximal, and the quotient has
+dimension $`p`. Its points in any extension $`K` of $`k` are the $`p`-th roots of $`t` in $`K`, and
+there is at most one of them because the Frobenius map of $`K` is injective.
 
 ## Main results
 
-* `TauCeti.isMaximal_span_X_pow_sub_C_iff`: for a prime `p`, `(x ^ p - t)` is a maximal ideal of
-  `k[x]` exactly when `t` is not a `p`-th power.
-* `TauCeti.finrank_quotient_span_X_pow_sub_C`: the quotient `k[x] ⧸ (x ^ p - t)` has dimension `p`.
-* `TauCeti.zeroLocus_span_X_pow_sub_C`: the points of `(x ^ p - t)` are the `p`-th roots of `t`.
-* `TauCeti.subsingleton_zeroLocus_span_X_pow_sub_C` and `TauCeti.card_zeroLocus_span_X_pow_sub_C`:
-  when `p` is the exponential characteristic, there is at most one point, and exactly one over a
-  perfect field.
-* `TauCeti.exists_isMaximal_card_zeroLocus_lt_finrank`: over an imperfect field, some maximal
-  ideal of `k[x]` with finite-dimensional quotient has fewer points than the dimension of its
-  quotient, in every extension of `k`.
-* `TauCeti.perfectField_iff_forall_card_zeroLocus_eq_finrank`: `k` is perfect exactly when every
-  radical ideal of `k[x]` with finite-dimensional quotient has as many points in a separably
+* {forward}`TauCeti.isMaximal_span_X_pow_sub_C_iff`: for a prime $`p`, $`(x^p - t)` is a maximal
+  ideal of $`k[x]` exactly when $`t` is not a $`p`-th power.
+* {forward}`TauCeti.finrank_quotient_span_X_pow_sub_C`: the quotient $`k[x] / (x^p - t)` has
+  dimension $`p`.
+* {forward}`TauCeti.zeroLocus_span_X_pow_sub_C`: the points of $`(x^p - t)` are the $`p`-th roots of
+  $`t`.
+* {forward}`TauCeti.subsingleton_zeroLocus_span_X_pow_sub_C` and
+  {forward}`TauCeti.card_zeroLocus_span_X_pow_sub_C`: when $`p` is the exponential characteristic,
+  there is at most one point, and exactly one over a perfect field.
+* {forward}`TauCeti.exists_isMaximal_card_zeroLocus_lt_finrank`: over an imperfect field, some
+  maximal ideal of $`k[x]` with finite-dimensional quotient has fewer points than the dimension of
+  its quotient, in every extension of $`k`.
+* {forward}`TauCeti.perfectField_iff_forall_card_zeroLocus_eq_finrank`: $`k` is perfect exactly when
+  every radical ideal of $`k[x]` with finite-dimensional quotient has as many points in a separably
   closed extension as the dimension of its quotient.
 
-* `TauCeti.comap_killCompl_span_X_pow_sub_C`: over any commutative ring `R`, the ideal
-  `(X_0 ^ p - t, X_1, …, X_n)` of `R[X_0, …, X_n]` is the preimage of `(x ^ p - t)` under
-  `X_0 ↦ x`, `X_i ↦ 0` for `i ≠ 0`.
-* `TauCeti.isMaximal_span_insert_X_pow_sub_C_iff`,
-  `TauCeti.finrank_quotient_span_insert_X_pow_sub_C` and
-  `TauCeti.subsingleton_zeroLocus_span_insert_X_pow_sub_C`: the facts above for the ideal
-  `(X_0 ^ p - t, X_1, …, X_n)`, whose quotient is that of `(x ^ p - t)`.
-* `TauCeti.not_exists_isReducedGroebnerBasis_lex_shape_span_insert_X_pow_sub_C`: for `n ≠ 0` and
-  `1 < p`, that ideal has no reduced lexicographic Gröbner basis in shape position, since the
-  class of `X_n` is `0` and does not generate the `p`-dimensional quotient.
-* `TauCeti.exists_isMaximal_subsingleton_zeroLocus_not_exists_isReducedGroebnerBasis_lex_shape`:
-  over an imperfect field and for `n ≠ 0`, some maximal ideal of `k[X_0, …, X_n]` with
-  finite-dimensional quotient has at most one point in every extension of `k`, but no reduced
+* {forward}`TauCeti.comap_killCompl_span_X_pow_sub_C`: over any commutative ring $`R`, the ideal
+  $`(X_0^p - t, X_1, \ldots, X_n)` of $`R[X_0, \ldots, X_n]` is the preimage of $`(x^p - t)` under
+  $`X_0 \mapsto x`, $`X_i \mapsto 0` for $`i \ne 0`.
+* {forward}`TauCeti.isMaximal_span_insert_X_pow_sub_C_iff`,
+  {forward}`TauCeti.finrank_quotient_span_insert_X_pow_sub_C` and
+  {forward}`TauCeti.subsingleton_zeroLocus_span_insert_X_pow_sub_C`: the facts above for the ideal
+  $`(X_0^p - t, X_1, \ldots, X_n)`, whose quotient is that of $`(x^p - t)`.
+* {forward}`TauCeti.not_exists_isReducedGroebnerBasis_lex_shape_span_insert_X_pow_sub_C`: for
+  $`n \ne 0` and $`1 < p`, that ideal has no reduced lexicographic Gröbner basis in shape position,
+  since the class of $`X_n` is $`0` and does not generate the $`p`-dimensional quotient.
+* {forward}`TauCeti.exists_isMaximal_subsingleton_zeroLocus_not_exists_isReducedGroebnerBasis_lex_shape`:
+  over an imperfect field and for $`n \ne 0`, some maximal ideal of $`k[X_0, \ldots, X_n]` with
+  finite-dimensional quotient has at most one point in every extension of $`k`, but no reduced
   lexicographic Gröbner basis in shape position.
-* `TauCeti.perfectField_iff_forall_exists_isReducedGroebnerBasis_lex_shape`: for `n ≠ 0`, `k` is
-  perfect exactly when the shape lemma holds for every proper radical ideal of `k[X_0, …, X_n]`
-  with finite-dimensional quotient whose points in a separably closed extension have pairwise
-  distinct last coordinates.
+* {forward}`TauCeti.perfectField_iff_forall_exists_isReducedGroebnerBasis_lex_shape`: for
+  $`n \ne 0`, $`k` is perfect exactly when the shape lemma holds for every proper radical ideal of
+  $`k[X_0, \ldots, X_n]` with finite-dimensional quotient whose points in a separably closed
+  extension have pairwise distinct last coordinates.
 
-For example, over `𝔽_p(t)` the variable `t` is not a `p`-th power (`TauCeti.ratFunc_pow_ne_X`), so
-the maximal ideal `(x ^ p - t)` has a `p`-dimensional quotient and a single point over an
-algebraic closure. For `p = 2`, the maximal ideal `(x ^ 2 + t, y)` of `𝔽_2(t)[x, y]` likewise has
-a single point over an algebraic closure, but no reduced lexicographic Gröbner basis in shape
+For example, over $`\mathbb{F}_p(t)` the variable $`t` is not a $`p`-th power
+({name (scope := "TauCeti.FieldTheory.RatFunc.Valuation")}`TauCeti.ratFunc_pow_ne_X`), so the
+maximal ideal $`(x^p - t)` has a $`p`-dimensional quotient and a single point over an algebraic
+closure. For $`p = 2`, the maximal ideal $`(x^2 + t, y)` of $`\mathbb{F}_2(t)[x, y]` likewise has a
+single point over an algebraic closure, but no reduced lexicographic Gröbner basis in shape
 position.
 
 ## References
 
-* B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
-  Mathematics 97, AMS, 2002, Proposition 2.1 (the count of points, over `ℚ`) and Proposition 2.3
-  (the shape lemma, for radical ideals over `ℚ`).
+* B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS Regional Conference Series in
+  Mathematics 97, AMS, 2002, Proposition 2.1 (the count of points, over $`\mathbb{Q}`) and
+  Proposition 2.3 (the shape lemma, for radical ideals over $`\mathbb{Q}`).
 -/
 
 public section
@@ -91,20 +97,20 @@ open MvPolynomial Module
 
 variable {k : Type*} [Field k]
 
-/-- `MvPolynomial.uniqueAlgEquiv` sends `x ^ p - t` to the univariate `X ^ p - C t`. -/
+/-- {name}`MvPolynomial.uniqueAlgEquiv` sends $`x^p - t` to the univariate $`X^p - C t`. -/
 private theorem uniqueAlgEquiv_X_pow_sub_C (p : ℕ) (t : k) :
     uniqueAlgEquiv k Unit (X () ^ p - C t) = Polynomial.X ^ p - Polynomial.C t := by
   simp
 
-/-- **`(x ^ p - t)` is a maximal ideal** of the one-variable polynomial ring over a field `k`,
-for a prime `p`, exactly when `t` is not a `p`-th power in `k`. -/
+/-- *$`(x^p - t)` is a maximal ideal* of the one-variable polynomial ring over a field {lean}`k`,
+for a prime {lean}`p`, exactly when {lean}`t` is not a {lean}`p`-th power in {lean}`k`. -/
 theorem isMaximal_span_X_pow_sub_C_iff {p : ℕ} (hp : p.Prime) {t : k} :
     (Ideal.span {(X () ^ p - C t : MvPolynomial Unit k)}).IsMaximal ↔ ∀ b : k, b ^ p ≠ t := by
   rw [Ideal.Quotient.maximal_ideal_iff_isField_quotient,
     (quotientSpanAlgEquivAdjoinRoot _).toMulEquiv.isField_congr, uniqueAlgEquiv_X_pow_sub_C,
     AdjoinRoot.isField_iff_irreducible, irreducible_X_pow_sub_C_iff_of_prime hp]
 
-/-- The quotient of the one-variable polynomial ring by `(x ^ p - t)`, `p ≠ 0`, is
+/-- The quotient of the one-variable polynomial ring by $`(x^p - t)`, $`p \ne 0`, is
 finite-dimensional. -/
 theorem moduleFinite_quotient_span_X_pow_sub_C {p : ℕ} (hp : p ≠ 0) (t : k) :
     Module.Finite k (MvPolynomial Unit k ⧸ Ideal.span {(X () ^ p - C t : MvPolynomial Unit k)}) :=
@@ -112,16 +118,16 @@ theorem moduleFinite_quotient_span_X_pow_sub_C {p : ℕ} (hp : p ≠ 0) (t : k) 
     (map_ne_zero_iff _ (uniqueAlgEquiv k Unit).injective).mp <|
       (uniqueAlgEquiv_X_pow_sub_C p t).symm ▸ (Polynomial.monic_X_pow_sub_C t hp).ne_zero
 
-/-- The quotient of the one-variable polynomial ring by `(x ^ p - t)`, `p ≠ 0`, has dimension `p`
-over `k`. -/
+/-- The quotient of the one-variable polynomial ring by $`(x^p - t)`, $`p \ne 0`, has dimension
+{lean}`p` over {lean}`k`. -/
 theorem finrank_quotient_span_X_pow_sub_C {p : ℕ} (hp : p ≠ 0) (t : k) :
     finrank k (MvPolynomial Unit k ⧸ Ideal.span {(X () ^ p - C t : MvPolynomial Unit k)}) = p := by
   have hm := (uniqueAlgEquiv_X_pow_sub_C p t).symm ▸ Polynomial.monic_X_pow_sub_C t hp
   rw [finrank_quotient_span_singleton_of_monic _ hm, uniqueAlgEquiv_X_pow_sub_C,
     Polynomial.natDegree_X_pow_sub_C]
 
-/-- The points of `(x ^ p - t)` with coordinates in an extension `K` of `k` are the `p`-th roots
-of `t` in `K`. -/
+/-- The points of $`(x^p - t)` with coordinates in an extension {lean}`K` of {lean}`k` are the
+{lean}`p`-th roots of {lean}`t` in {lean}`K`. -/
 @[simp]
 theorem zeroLocus_span_X_pow_sub_C (K : Type*) [Field K] [Algebra k K] (p : ℕ) (t : k) :
     zeroLocus K (Ideal.span {(X () ^ p - C t : MvPolynomial Unit k)}) =
@@ -130,8 +136,9 @@ theorem zeroLocus_span_X_pow_sub_C (K : Type*) [Field K] [Algebra k K] (p : ℕ)
   ext a
   simp [sub_eq_zero]
 
-/-- When `p` is the exponential characteristic of `k`, the ideal `(x ^ p - t)` has at most one
-point in any extension `K` of `k`: the Frobenius map of `K` is injective. -/
+/-- When {lean}`p` is the exponential characteristic of {lean}`k`, the ideal $`(x^p - t)` has at
+most one point in any extension {lean}`K` of {lean}`k`: the Frobenius map of {lean}`K` is injective.
+-/
 theorem subsingleton_zeroLocus_span_X_pow_sub_C (K : Type*) [Field K] [Algebra k K] (p : ℕ)
     [ExpChar k p] (t : k) :
     (zeroLocus K (Ideal.span {(X () ^ p - C t : MvPolynomial Unit k)})).Subsingleton := by
@@ -141,8 +148,8 @@ theorem subsingleton_zeroLocus_span_X_pow_sub_C (K : Type*) [Field K] [Algebra k
   funext u
   exact frobenius_inj K p (by simpa [frobenius_def] using ha.trans hb.symm)
 
-/-- **Over a perfect field, `(x ^ p - t)` has exactly one point** when `p` is the exponential
-characteristic of `k`: the unique `p`-th root of `t`. -/
+/-- *Over a perfect field, $`(x^p - t)` has exactly one point* when {lean}`p` is the exponential
+characteristic of {lean}`k`: the unique {lean}`p`-th root of {lean}`t`. -/
 theorem card_zeroLocus_span_X_pow_sub_C (K : Type*) [Field K] [PerfectField K] [Algebra k K]
     (p : ℕ) [ExpChar k p] (t : k) :
     Nat.card (zeroLocus K (Ideal.span {(X () ^ p - C t : MvPolynomial Unit k)})) = 1 := by
@@ -152,10 +159,11 @@ theorem card_zeroLocus_span_X_pow_sub_C (K : Type*) [Field K] [PerfectField K] [
     ⟨(subsingleton_zeroLocus_span_X_pow_sub_C K p t).coe_sort, ?_⟩
   exact ⟨⟨fun _ ↦ b, by simpa [zeroLocus_span_X_pow_sub_C, frobenius_def] using hb⟩⟩
 
-/-- **Over an imperfect field the count of points of a zero-dimensional radical ideal fails.**
-If `k` is not perfect, the one-variable polynomial ring over `k` has a maximal ideal `I` with
-finite-dimensional quotient that has fewer points than `dim_k (k[x] ⧸ I)` in every extension `K`
-of `k`: take `I = (x ^ p - t)` with `p` the characteristic and `t` not a `p`-th power. -/
+/-- *Over an imperfect field the count of points of a zero-dimensional radical ideal fails.* If
+{lean}`k` is not perfect, the one-variable polynomial ring over {lean}`k` has a maximal ideal $`I`
+with finite-dimensional quotient that has fewer points than $`\dim_k (k[x] / I)` in every extension
+$`K` of {lean}`k`: take $`I = (x^p - t)` with $`p` the characteristic and $`t` not a $`p`-th power.
+-/
 theorem exists_isMaximal_card_zeroLocus_lt_finrank (hk : ¬PerfectField k) :
     ∃ I : Ideal (MvPolynomial Unit k), I.IsMaximal ∧ Module.Finite k (MvPolynomial Unit k ⧸ I) ∧
       ∀ (K : Type*) [Field K] [Algebra k K],
@@ -168,10 +176,10 @@ theorem exists_isMaximal_card_zeroLocus_lt_finrank (hk : ¬PerfectField k) :
   have := (subsingleton_zeroLocus_span_X_pow_sub_C K p t).coe_sort
   exact (Finite.card_le_one_iff_subsingleton.2 this).trans_lt hp.one_lt
 
-/-- **A field is perfect exactly when zero-dimensional radical ideals have the expected number of
-points.** A field `k` is perfect if and only if every radical ideal `I` of the one-variable
-polynomial ring over `k` with finite-dimensional quotient has exactly `dim_k (k[x] ⧸ I)` points in
-a separably closed extension `K` of `k`. -/
+/-- *A field is perfect exactly when zero-dimensional radical ideals have the expected number of
+points.* A field {lean}`k` is perfect if and only if every radical ideal $`I` of the one-variable
+polynomial ring over {lean}`k` with finite-dimensional quotient has exactly $`\dim_k (k[x] / I)`
+points in a separably closed extension {lean}`K` of {lean}`k`. -/
 theorem perfectField_iff_forall_card_zeroLocus_eq_finrank (K : Type*) [Field K] [IsSepClosed K]
     [Algebra k K] :
     PerfectField k ↔ ∀ I : Ideal (MvPolynomial Unit k),
@@ -190,9 +198,10 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The ideal `(X_0 ^ p - t, X_1, …, X_n)` of `R[X_0, …, X_n]` is the preimage of `(x ^ p - t)`
-under the map `R[X_0, …, X_n] → R[x]` sending `X_0` to `x` and the other variables to `0`, which
-is `MvPolynomial.killCompl` for the renaming of the single variable `x` to `X_0`. -/
+/-- The ideal $`(X_0^p - t, X_1, \ldots, X_n)` of $`R[X_0, \ldots, X_n]` is the preimage of
+$`(x^p - t)` under the map $`R[X_0, \ldots, X_n] \to R[x]` sending $`X_0` to $`x` and the other
+variables to $`0`, which is {name}`MvPolynomial.killCompl` for the renaming of the single variable
+$`x` to $`X_0`. -/
 theorem comap_killCompl_span_X_pow_sub_C (p : ℕ) (t : R) :
     (Ideal.span {(X () ^ p - C t : MvPolynomial Unit R)}).comap
         (killCompl (R := R) (Function.injective_of_subsingleton fun _ : Unit ↦ (0 : Fin (n + 1))) :
@@ -214,8 +223,8 @@ theorem comap_killCompl_span_X_pow_sub_C (p : ℕ) (t : R) :
   ext i
   simp [f]
 
-/-- The quotient of `R[X_0, …, X_n]` by `(X_0 ^ p - t, X_1, …, X_n)` is the quotient of `R[x]` by
-`(x ^ p - t)`. -/
+/-- The quotient of $`R[X_0, \ldots, X_n]` by $`(X_0^p - t, X_1, \ldots, X_n)` is the quotient of
+$`R[x]` by $`(x^p - t)`. -/
 private noncomputable def quotientSpanInsertXPowSubCAlgEquiv (p : ℕ) (t : R) :
     (MvPolynomial (Fin (n + 1)) R ⧸
       Ideal.span (insert (X 0 ^ p - C t : MvPolynomial (Fin (n + 1)) R) (X '' {i | i ≠ 0}))) ≃ₐ[R]
@@ -231,8 +240,8 @@ private noncomputable def quotientSpanInsertXPowSubCAlgEquiv (p : ℕ) (t : R) :
 
 end CommRing
 
-/-- **`(X_0 ^ p - t, X_1, …, X_n)` is a maximal ideal** of `k[X_0, …, X_n]`, for a prime `p`,
-exactly when `t` is not a `p`-th power in `k`. -/
+/-- *$`(X_0^p - t, X_1, \ldots, X_n)` is a maximal ideal* of $`k[X_0, \ldots, X_n]`, for a prime
+{lean}`p`, exactly when {lean}`t` is not a {lean}`p`-th power in {lean}`k`. -/
 theorem isMaximal_span_insert_X_pow_sub_C_iff {p : ℕ} (hp : p.Prime) {t : k} :
     (Ideal.span (insert (X 0 ^ p - C t : MvPolynomial (Fin (n + 1)) k)
       (X '' {i | i ≠ 0}))).IsMaximal ↔ ∀ b : k, b ^ p ≠ t := by
@@ -240,7 +249,7 @@ theorem isMaximal_span_insert_X_pow_sub_C_iff {p : ℕ} (hp : p.Prime) {t : k} :
     (quotientSpanInsertXPowSubCAlgEquiv p t).toMulEquiv.isField_congr,
     ← Ideal.Quotient.maximal_ideal_iff_isField_quotient, isMaximal_span_X_pow_sub_C_iff hp]
 
-/-- The quotient of `k[X_0, …, X_n]` by `(X_0 ^ p - t, X_1, …, X_n)`, `p ≠ 0`, is
+/-- The quotient of $`k[X_0, \ldots, X_n]` by $`(X_0^p - t, X_1, \ldots, X_n)`, $`p \ne 0`, is
 finite-dimensional. -/
 theorem moduleFinite_quotient_span_insert_X_pow_sub_C {p : ℕ} (hp : p ≠ 0) (t : k) :
     Module.Finite k (MvPolynomial (Fin (n + 1)) k ⧸
@@ -249,8 +258,8 @@ theorem moduleFinite_quotient_span_insert_X_pow_sub_C {p : ℕ} (hp : p ≠ 0) (
   have := moduleFinite_quotient_span_X_pow_sub_C hp t
   .equiv (quotientSpanInsertXPowSubCAlgEquiv p t).symm.toLinearEquiv
 
-/-- The quotient of `k[X_0, …, X_n]` by `(X_0 ^ p - t, X_1, …, X_n)`, `p ≠ 0`, has dimension `p`
-over `k`. -/
+/-- The quotient of $`k[X_0, \ldots, X_n]` by $`(X_0^p - t, X_1, \ldots, X_n)`, $`p \ne 0`, has
+dimension {lean}`p` over {lean}`k`. -/
 theorem finrank_quotient_span_insert_X_pow_sub_C {p : ℕ} (hp : p ≠ 0) (t : k) :
     finrank k (MvPolynomial (Fin (n + 1)) k ⧸
       Ideal.span (insert (X 0 ^ p - C t : MvPolynomial (Fin (n + 1)) k)
@@ -258,8 +267,9 @@ theorem finrank_quotient_span_insert_X_pow_sub_C {p : ℕ} (hp : p ≠ 0) (t : k
   rw [(quotientSpanInsertXPowSubCAlgEquiv p t).toLinearEquiv.finrank_eq,
     finrank_quotient_span_X_pow_sub_C hp]
 
-/-- The points of `(X_0 ^ p - t, X_1, …, X_n)` with coordinates in an extension `K` of `k` are the
-points `(b, 0, …, 0)` with `b` a `p`-th root of `t` in `K`. -/
+/-- The points of $`(X_0^p - t, X_1, \ldots, X_n)` with coordinates in an extension {lean}`K` of
+{lean}`k` are the points $`(b, 0, \ldots, 0)` with $`b` a {lean}`p`-th root of {lean}`t` in
+{lean}`K`. -/
 @[simp]
 theorem zeroLocus_span_insert_X_pow_sub_C (K : Type*) [Field K] [Algebra k K] (p : ℕ) (t : k) :
     zeroLocus K (Ideal.span (insert (X 0 ^ p - C t : MvPolynomial (Fin (n + 1)) k)
@@ -268,8 +278,9 @@ theorem zeroLocus_span_insert_X_pow_sub_C (K : Type*) [Field K] [Algebra k K] (p
   ext a
   simp [zeroLocus_span, sub_eq_zero]
 
-/-- When `p` is the exponential characteristic of `k`, the ideal `(X_0 ^ p - t, X_1, …, X_n)` has
-at most one point in any extension `K` of `k`: the Frobenius map of `K` is injective. -/
+/-- When {lean}`p` is the exponential characteristic of {lean}`k`, the ideal
+$`(X_0^p - t, X_1, \ldots, X_n)` has at most one point in any extension {lean}`K` of {lean}`k`: the
+Frobenius map of {lean}`K` is injective. -/
 theorem subsingleton_zeroLocus_span_insert_X_pow_sub_C (K : Type*) [Field K] [Algebra k K]
     (p : ℕ) [ExpChar k p] (t : k) :
     (zeroLocus K (Ideal.span (insert (X 0 ^ p - C t : MvPolynomial (Fin (n + 1)) k)
@@ -282,10 +293,11 @@ theorem subsingleton_zeroLocus_span_insert_X_pow_sub_C (K : Type*) [Field K] [Al
   · exact frobenius_inj K p (by simpa [frobenius_def] using ha.trans hb.symm)
   · rw [ha' i hi, hb' i hi]
 
-/-- For `n ≠ 0` and `1 < p`, the ideal `(X_0 ^ p - t, X_1, …, X_n)` of `k[X_0, …, X_n]` has no
-reduced lexicographic Gröbner basis of the shape `{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}` with `r`
-monic of natural degree `p` and every `q_i` of smaller natural degree: the class of `X_n` is `0`,
-so it does not generate the `p`-dimensional quotient. -/
+/-- For $`n \ne 0` and $`1 < p`, the ideal $`(X_0^p - t, X_1, \ldots, X_n)` of
+$`k[X_0, \ldots, X_n]` has no reduced lexicographic Gröbner basis of the shape
+$`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}` with $`r` monic of natural degree {lean}`p` and
+every $`q_i` of smaller natural degree: the class of $`X_n` is $`0`, so it does not generate the
+{lean}`p`-dimensional quotient. -/
 theorem not_exists_isReducedGroebnerBasis_lex_shape_span_insert_X_pow_sub_C {p : ℕ} (hp : 1 < p)
     (t : k) (hn : n ≠ 0) :
     ¬∃ (r : Polynomial k) (q : Fin n → Polynomial k),
@@ -315,13 +327,13 @@ theorem not_exists_isReducedGroebnerBasis_lex_shape_span_insert_X_pow_sub_C {p :
       exact Subalgebra.algebraMap_mem _ _
   exact hp.ne' (hrank.symm.trans (Subalgebra.bot_eq_top_iff_finrank_eq_one.1 htop))
 
-/-- **Over an imperfect field the shape lemma needs more than radicality.** If `k` is not perfect
-and `n ≠ 0`, then `k[X_0, …, X_n]` has a maximal ideal `I` with finite-dimensional quotient that
-has at most one point in every extension of `k`, so that its points have pairwise distinct last
-coordinates, but whose reduced lexicographic Gröbner basis is not of the shape
-`{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}` with `r` monic of natural degree `dim_k (k[X] ⧸ I)` and every
-`q_i` of smaller natural degree: take `I = (X_0 ^ p - t, X_1, …, X_n)` with `p` the
-characteristic and `t` not a `p`-th power. -/
+/-- *Over an imperfect field the shape lemma needs more than radicality.* If {lean}`k` is not
+perfect and $`n \ne 0`, then $`k[X_0, \ldots, X_n]` has a maximal ideal $`I` with finite-dimensional
+quotient that has at most one point in every extension of {lean}`k`, so that its points have
+pairwise distinct last coordinates, but whose reduced lexicographic Gröbner basis is not of the
+shape $`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}` with $`r` monic of natural degree
+$`\dim_k (k[X] / I)` and every $`q_i` of smaller natural degree: take
+$`I = (X_0^p - t, X_1, \ldots, X_n)` with $`p` the characteristic and $`t` not a $`p`-th power. -/
 theorem exists_isMaximal_subsingleton_zeroLocus_not_exists_isReducedGroebnerBasis_lex_shape
     (hk : ¬PerfectField k) (hn : n ≠ 0) :
     ∃ I : Ideal (MvPolynomial (Fin (n + 1)) k), I.IsMaximal ∧
@@ -341,12 +353,12 @@ theorem exists_isMaximal_subsingleton_zeroLocus_not_exists_isReducedGroebnerBasi
     fun K _ _ ↦ subsingleton_zeroLocus_span_insert_X_pow_sub_C K p t,
     not_exists_isReducedGroebnerBasis_lex_shape_span_insert_X_pow_sub_C hp.one_lt t hn⟩
 
-/-- **A field is perfect exactly when the shape lemma holds for radical ideals.** For `n ≠ 0`, a
-field `k` is perfect if and only if every proper radical ideal `I` of `k[X_0, …, X_n]` with
-finite-dimensional quotient, whose points in a separably closed extension `K` of `k` have pairwise
-distinct last coordinates, has the reduced lexicographic Gröbner basis
-`{X_i - q_i(X_n) | i < n} ∪ {r(X_n)}` for a monic `r` of natural degree `dim_k (k[X] ⧸ I)` and
-polynomials `q_i` of natural degree less than that of `r`. -/
+/-- *A field is perfect exactly when the shape lemma holds for radical ideals.* For $`n \ne 0`, a
+field {lean}`k` is perfect if and only if every proper radical ideal $`I` of $`k[X_0, \ldots, X_n]`
+with finite-dimensional quotient, whose points in a separably closed extension {lean}`K` of
+{lean}`k` have pairwise distinct last coordinates, has the reduced lexicographic Gröbner basis
+$`\{X_i - q_i(X_n) \mid i < n\} \cup \{r(X_n)\}` for a monic $`r` of natural degree
+$`\dim_k (k[X] / I)` and polynomials $`q_i` of natural degree less than that of $`r`. -/
 theorem perfectField_iff_forall_exists_isReducedGroebnerBasis_lex_shape (K : Type*) [Field K]
     [IsSepClosed K] [Algebra k K] (hn : n ≠ 0) :
     PerfectField k ↔ ∀ I : Ideal (MvPolynomial (Fin (n + 1)) k), I ≠ ⊤ →

@@ -8,38 +8,46 @@ module
 public import TauCeti.RingTheory.Jacobson.Ring
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Distinguished
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate algebras are Jacobson rings
 
-Over a complete nonarchimedean field `K`, the Tate algebra `K⟨X₁, …, Xₙ⟩` is a Jacobson ring:
-every prime ideal is an intersection of maximal ideals. Together with the Nullstellensatz
-`TauCeti.MvPowerSeries.finite_quotient_of_isMaximal`, this lets the maximal ideals, the classical
-points of the affinoid space, detect every radical ideal of the Tate algebra and of its quotients.
+Over a complete nonarchimedean field $`K`, the Tate algebra $`K\langle X_1, \ldots, X_n\rangle` is a
+Jacobson ring: every prime ideal is an intersection of maximal ideals. Together with the
+Nullstellensatz
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Nullstellensatz")}`TauCeti.MvPowerSeries.finite_quotient_of_isMaximal`,
+this lets the maximal ideals, the classical points of the affinoid space, detect every radical ideal
+of the Tate algebra and of its quotients.
 
-The proof is by induction on the number of variables, writing `K⟨X, Y⟩` as the univariate Tate
-algebra `K⟨X⟩⟨Y⟩` and applying `TauCeti.isJacobsonRing_of_quotient_span_singleton`.
+The proof is by induction on the number of variables, writing $`K\langle X, Y\rangle` as the
+univariate Tate algebra $`K\langle X\rangle\langle Y\rangle` and applying
+{name}`TauCeti.isJacobsonRing_of_quotient_span_singleton`.
 
-* The Jacobson radical of `K⟨X⟩⟨Y⟩` vanishes. If `f` lies in it, then so does every multiple
-  `f * a Y`, for `a ∈ K`, so `1 + f * a Y` is a unit and hence distinguished of degree `0`
-  (`TauCeti.PowerSeries.isDistinguished_zero_of_isUnit`): all its positive-degree coefficients
-  have norm smaller than `1`. Choosing `a` as the inverse of a nonzero coefficient of `f` produces
-  a coefficient of norm at least `1`, unless `f = 0`.
-* For a nonzero `f`, an automorphism makes `f` distinguished in `Y` with a unit dominant
-  coefficient, and Weierstrass division makes `K⟨X⟩⟨Y⟩ ⧸ (f)` finite over `K⟨X⟩`, which is
-  Jacobson by induction. Integral extensions of Jacobson rings are Jacobson.
+* The Jacobson radical of $`K\langle X\rangle\langle Y\rangle` vanishes. If $`f` lies in it, then so
+  does every multiple $`f \cdot a(Y)`, for $`a \in K`, so $`1 + f \cdot a(Y)` is a unit and hence
+  distinguished of degree $`0` ({name}`TauCeti.PowerSeries.isDistinguished_zero_of_isUnit`): all its
+  positive-degree coefficients have norm smaller than $`1`. Choosing $`a` as the inverse of a
+  nonzero coefficient of $`f` produces a coefficient of norm at least $`1`, unless $`f = 0`.
+* For a nonzero $`f`, an automorphism makes $`f` distinguished in $`Y` with a unit dominant
+  coefficient, and Weierstrass division makes $`K\langle X\rangle\langle Y\rangle / (f)` finite over
+  $`K\langle X\rangle`, which is Jacobson by induction. Integral extensions of Jacobson rings are
+  Jacobson.
 
 The coefficient field need not be nontrivially normed: the rescaling uses only the inverse of a
-coefficient of `f`.
+coefficient of $`f`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.isJacobsonRing`: the Tate algebra in finitely many variables over a
-  complete nonarchimedean field is a Jacobson ring.
+* {forward}`TauCeti.MvPowerSeries.isJacobsonRing`: the Tate algebra in finitely many variables over
+  a complete nonarchimedean field is a Jacobson ring.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.2.5–5.2.6.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
+  §§5.2.5–5.2.6.
 -/
 
 public section
@@ -53,8 +61,8 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 local notation "Tate " σ:max => IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 
 /-- The Jacobson radical of the univariate Tate algebra over a Tate algebra vanishes: a nonzero
-element `f` has a multiple `f * a Y` for which `1 + f * a Y` has a positive-degree coefficient of
-norm `1`, so it is not a unit. -/
+element $`f` has a multiple $`f \cdot a(Y)` for which $`1 + f \cdot a(Y)` has a positive-degree
+coefficient of norm $`1`, so it is not a unit. -/
 private theorem jacobson_restricted_eq_bot {σ : Type*} :
     Ring.jacobson (PowerSeries.IsRestricted.subring (R := Tate σ) 1) = ⊥ := by
   refine eq_bot_iff.mpr fun f hf ↦ (Ideal.mem_bot).mpr ?_
@@ -92,7 +100,8 @@ private theorem jacobson_restricted_eq_bot {σ : Type*} :
 
 variable [CompleteSpace K]
 
-/-- The inductive step: if the Tate algebra `K⟨X⟩` is Jacobson, so is `K⟨X, Y⟩`. -/
+/-- The inductive step: if the Tate algebra $`K\langle X\rangle` is Jacobson, so is
+$`K\langle X, Y\rangle`. -/
 private theorem isJacobsonRing_option {σ : Type*} [Finite σ] [IsJacobsonRing (Tate σ)] :
     IsJacobsonRing (Tate (Option σ)) := by
   let R := Tate σ
@@ -113,9 +122,9 @@ private theorem isJacobsonRing_option {σ : Type*} [Finite σ] [IsJacobsonRing (
     let E : Tate (Option σ) ≃+* S := (e : Tate (Option σ) ≃+* Tate (Option σ)).trans Φ
     exact (isJacobsonRing_iso (Ideal.quotientEquiv _ _ E (by simp [Ideal.map_span, E]))).mpr this
 
-/-- **Tate algebras are Jacobson rings.** Over a complete nonarchimedean field `K`, every prime
-ideal of the Tate algebra `K⟨X₁, …, Xₙ⟩` in finitely many variables is the intersection of the
-maximal ideals containing it. -/
+/-- *Tate algebras are Jacobson rings.* Over a complete nonarchimedean field {lean}`K`, every prime
+ideal of the Tate algebra $`K\langle X_1, \ldots, X_n\rangle` in finitely many variables is the
+intersection of the maximal ideals containing it. -/
 instance isJacobsonRing {σ : Type*} [Finite σ] : IsJacobsonRing (Tate σ) := by
   refine Finite.induction_empty_option (P := fun σ ↦ IsJacobsonRing (Tate σ))
     (fun {α β} e _ ↦ ?_) ?_ (fun _ ↦ isJacobsonRing_option) σ

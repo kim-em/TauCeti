@@ -9,15 +9,17 @@ public import TauCeti.RingTheory.Node.Basic
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.MvPolynomial.Ideal
 
+set_option doc.verso true
+
 /-!
 # Localization of the nodal equation at the closed point
 
-For a local ring `R` and `a` in its maximal ideal, the image of `(𝔪_R, x, y)` in
-`NodeAlgebra R a` is a maximal ideal, the origin of the special fibre; for `π` in the maximal
-ideal, its image in `NodeAlgebra R (π ^ n)` is prime exactly when `n ≠ 0`. Whenever the image
-of `(𝔪_R, x, y)` in `NodeAlgebra R a` is prime, its localization is the quotient of the ambient
-polynomial local ring by `xy - a`. This comparison needs no regularity hypothesis on the base
-ring and transfers local invariants of the hypersurface to the node algebra. Simp lemmas
+For a local ring $`R` and $`a` in its maximal ideal, the image of $`(\mathfrak{m}_R, x, y)` in
+$`R[x, y] / (xy - a)` is a maximal ideal, the origin of the special fibre; for $`\pi` in the maximal
+ideal, its image in $`R[x, y] / (xy - \pi^n)` is prime exactly when $`n \ne 0`. Whenever the image
+of $`(\mathfrak{m}_R, x, y)` in $`R[x, y] / (xy - a)` is prime, its localization is the quotient of
+the ambient polynomial local ring by $`xy - a`. This comparison needs no regularity hypothesis on
+the base ring and transfers local invariants of the hypersurface to the node algebra. Simp lemmas
 describe the comparison and its inverse on polynomial representatives.
 -/
 
@@ -29,14 +31,15 @@ open _root_.IsLocalRing Ideal MvPolynomial
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {π a : R}
 
-/-- For `a ∈ 𝔪_R`, the node equation `xy - a` lies in `𝔪 = (𝔪_R, x, y)`. -/
+/-- For $`a \in \mathfrak{m}_R`, the node equation $`xy - a` lies in
+$`\mathfrak{m} = (\mathfrak{m}_R, x, y)`. -/
 theorem X_mul_X_sub_C_mem_comap_maximalIdeal (ha : a ∈ maximalIdeal R) :
     X 0 * X 1 - C a ∈
       (maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R) := by
   simpa using ha
 
-/-- For `a ∈ 𝔪_R`, the node equation lies in the maximal ideal of the ambient polynomial
-local ring `R[x, y]_𝔪`. -/
+/-- For $`a \in \mathfrak{m}_R`, the node equation lies in the maximal ideal of the ambient
+polynomial local ring $`R[x, y]_{\mathfrak{m}}`. -/
 theorem algebraMap_X_mul_X_sub_C_mem_maximalIdeal (ha : a ∈ maximalIdeal R) :
     algebraMap (MvPolynomial (Fin 2) R)
         (Localization.AtPrime ((maximalIdeal R).comap
@@ -46,9 +49,9 @@ theorem algebraMap_X_mul_X_sub_C_mem_maximalIdeal (ha : a ∈ maximalIdeal R) :
   (IsLocalization.AtPrime.to_map_mem_maximal_iff _ ((maximalIdeal R).comap constantCoeff) _).mpr
     (X_mul_X_sub_C_mem_comap_maximalIdeal ha)
 
-/-- For `a ∈ 𝔪_R²`, for instance `a = πⁿ` with `π ∈ 𝔪_R` and `2 ≤ n`, the node equation lies in
-the square of the maximal ideal of the ambient polynomial local ring `R[x, y]_𝔪`, since it has
-no linear term. -/
+/-- For $`a \in \mathfrak{m}_R^2`, for instance $`a = \pi^n` with $`\pi \in \mathfrak{m}_R` and
+$`2 \le n`, the node equation lies in the square of the maximal ideal of the ambient polynomial
+local ring $`R[x, y]_{\mathfrak{m}}`, since it has no linear term. -/
 theorem algebraMap_X_mul_X_sub_C_mem_maximalIdeal_sq (ha : a ∈ maximalIdeal R ^ 2) :
     algebraMap (MvPolynomial (Fin 2) R)
         (Localization.AtPrime ((maximalIdeal R).comap
@@ -71,8 +74,9 @@ theorem algebraMap_X_mul_X_sub_C_mem_maximalIdeal_sq (ha : a ∈ maximalIdeal R 
   rw [pow_two]
   exact mul_mem_mul (hmem _ (by simp)) (hmem _ (by simp))
 
-/-- If the image of `𝔪 = (𝔪_R, x, y)` in `R[x, y] ⧸ (xy - a)` is a prime ideal, then `a` lies
-in `𝔪_R`: otherwise `xy = a` is a unit, so the image of `x` is a unit in that ideal. -/
+/-- If the image of $`\mathfrak{m} = (\mathfrak{m}_R, x, y)` in $`R[x, y] / (xy - a)` is a prime
+ideal, then {lean}`a` lies in $`\mathfrak{m}_R`: otherwise $`xy = a` is a unit, so the image of $`x`
+is a unit in that ideal. -/
 theorem mem_maximalIdeal_of_isPrime_map_quotient_X_mul_X_sub_C {a : R}
     [h : (((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
       (NodeAlgebra.mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a)).IsPrime] :
@@ -86,8 +90,9 @@ theorem mem_maximalIdeal_of_isPrime_map_quotient_X_mul_X_sub_C {a : R}
   simpa only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, NodeAlgebra.mk_X] using
     isUnit_of_mul_isUnit_left hu
 
-/-- For `a ∈ 𝔪_R`, the image of `𝔪 = (𝔪_R, x, y)` in `R[x, y] ⧸ (xy - a)` is a maximal ideal:
-the origin of the special fibre is a closed point of the model, with residue field `R ⧸ 𝔪_R`. -/
+/-- For $`a \in \mathfrak{m}_R`, the image of $`\mathfrak{m} = (\mathfrak{m}_R, x, y)` in
+$`R[x, y] / (xy - a)` is a maximal ideal: the origin of the special fibre is a closed point of the
+model, with residue field $`R / \mathfrak{m}_R`. -/
 theorem isMaximal_map_quotient_X_mul_X_sub_C (ha : a ∈ maximalIdeal R) :
     (((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
       (NodeAlgebra.mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a)).IsMaximal := by
@@ -102,8 +107,9 @@ theorem isMaximal_map_quotient_X_mul_X_sub_C (ha : a ∈ maximalIdeal R) :
   exact (map_eq_top_or_isMaximal_of_surjective _ (NodeAlgebra.mk_surjective a)
     this).resolve_left hprime.ne_top
 
-/-- The image of `𝔪 = (𝔪_R, x, y)` in `R[x, y] ⧸ (xy - πⁿ)` is a prime ideal exactly when
-`n ≠ 0`, that is, exactly when the origin of the special fibre lies on the model. -/
+/-- The image of $`\mathfrak{m} = (\mathfrak{m}_R, x, y)` in $`R[x, y] / (xy - \pi^n)` is a prime
+ideal exactly when $`n \ne 0`, that is, exactly when the origin of the special fibre lies on the
+model. -/
 theorem isPrime_map_quotient_X_mul_X_sub_C_pow_iff (hπ : π ∈ maximalIdeal R) (n : ℕ) :
     (((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
       (NodeAlgebra.mk (π ^ n) : MvPolynomial (Fin 2) R →+* NodeAlgebra R (π ^ n))).IsPrime ↔
@@ -149,7 +155,7 @@ private theorem nodeToLocalQuotient_mk (p : MvPolynomial (Fin 2) R) :
   simpa using AlgHom.congr_fun (nodeToLocalQuotient_comp_mk (a := a)) p
 
 /-- The node algebra acts on the quotient of the ambient polynomial local ring through
-`nodeToLocalQuotient`. -/
+{name}`nodeToLocalQuotient`. -/
 private noncomputable abbrev nodeToLocalQuotientAlgebra :
     Algebra (NodeAlgebra R a)
       (Localization.AtPrime ((maximalIdeal R).comap
@@ -166,8 +172,8 @@ private noncomputable abbrev nodeToLocalQuotientAlgebra :
         (X 0 * X 1 - C a))}) (nodeToLocalQuotient (a := a)).toRingHom
 
 /-- The quotient of the ambient polynomial local ring by the node equation is a localization
-of the node algebra at the image of `𝔪`, the node algebra acting through
-`nodeToLocalQuotient`. -/
+of the node algebra at the image of $`\mathfrak{m}`, the node algebra acting through
+{name}`nodeToLocalQuotient`. -/
 private theorem isLocalization_nodeToLocalQuotient
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
       (NodeAlgebra.mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a)).IsPrime] :
@@ -232,8 +238,8 @@ private theorem bijective_lift_nodeToLocalQuotient
     (NodeAlgebra.mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a)).primeCompl _
     (IsLocalization.lift_comp _)
 
-/-- The local ring of a node at the image of `(𝔪_R, x, y)` is the quotient of the ambient
-polynomial local ring by the node equation. -/
+/-- The local ring of a node at the image of $`(\mathfrak{m}_R, x, y)` is the quotient of the
+ambient polynomial local ring by the node equation. -/
 noncomputable def localizationQuotientXMulXSubCEquiv (a : R)
     [(((maximalIdeal R).comap (constantCoeff : MvPolynomial (Fin 2) R →+* R)).map
       (NodeAlgebra.mk a : MvPolynomial (Fin 2) R →+* NodeAlgebra R a)).IsPrime] :

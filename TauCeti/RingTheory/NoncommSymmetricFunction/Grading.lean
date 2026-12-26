@@ -7,36 +7,42 @@ module
 
 public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.RingTheory.NoncommSymmetricFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The grading of noncommutative symmetric functions
 
-The semiring `NSym` of noncommutative symmetric functions is graded with the generator `H_n` in
-degree `n`. The degree `n` component is spanned by the `H_α` with `α` a composition of `n`, which
-form a basis of it, and an element lies in degree `n` exactly when its coordinates in the basis
-`H_α` are supported on the compositions of `n`.
+The semiring $`\operatorname{NSym}` of noncommutative symmetric functions is graded with the
+generator $`H_n` in degree $`n`. The degree $`n` component is spanned by the $`H_{\alpha}` with
+$`\alpha` a composition of $`n`, which form a basis of it, and an element lies in degree $`n`
+exactly when its coordinates in the basis $`H_{\alpha}` are supported on the compositions of $`n`.
 
 ## Main definitions
 
-* `TauCeti.NoncommSymmetricFunction.homogeneousSubmodule R n`: the degree `n` component, spanned
-  by the `H_α` with `α` a composition of `n`.
-* `TauCeti.NoncommSymmetricFunction.basisHomogeneousSubmodule R n`: the basis `H_α` of the degree
-  `n` component.
-* `TauCeti.NoncommSymmetricFunction.instGradedAlgebra`: the grading of `NSym`.
+* {forward}`TauCeti.NoncommSymmetricFunction.homogeneousSubmodule` applied to $`R` and $`n`: the
+  degree $`n` component, spanned by the $`H_{\alpha}` with $`\alpha` a composition of $`n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.basisHomogeneousSubmodule` applied to $`R` and $`n`:
+  the basis $`H_{\alpha}` of the degree $`n` component.
+* {forward}`TauCeti.NoncommSymmetricFunction.instGradedAlgebra`: the grading of
+  $`\operatorname{NSym}`.
 
 ## Main results
 
-* `TauCeti.NoncommSymmetricFunction.mem_homogeneousSubmodule_iff`: an element lies in degree `n`
-  exactly when its coordinates in the basis `H_α` are supported on the compositions of `n`.
-* `TauCeti.NoncommSymmetricFunction.hsymm_mem_homogeneousSubmodule`: `H_n` lies in degree `n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.mem_homogeneousSubmodule_iff`: an element lies in
+  degree $`n` exactly when its coordinates in the basis $`H_{\alpha}` are supported on the
+  compositions of $`n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.hsymm_mem_homogeneousSubmodule`: $`H_n` lies in degree
+  $`n`.
 
 ## References
 
 * I. M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V. S. Retakh and J.-Y. Thibon,
-  *Noncommutative symmetric functions*, Adv. Math. 112 (1995), 218–348.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, §5.4.
-* The grading is built with `GradedAlgebra.ofAlgHom`, following Mathlib's
-  `TensorAlgebra.gradedAlgebra`.
+  _Noncommutative symmetric functions_, Adv. Math. 112 (1995), 218–348.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, §5.4.
+* The grading is built with {name}`GradedAlgebra.ofAlgHom`, following Mathlib's
+  {name (scope := "Mathlib.LinearAlgebra.TensorAlgebra.Grading")}`TensorAlgebra.gradedAlgebra`.
 -/
 
 public section
@@ -47,29 +53,31 @@ namespace NoncommSymmetricFunction
 
 variable (R : Type*) [CommSemiring R]
 
-/-- The **degree `n` component** of `NSym`: the span of the `H_α` with `α` a composition of `n`. -/
+/-- The *degree {lean}`n` component* of $`\operatorname{NSym}`: the span of the $`H_{\alpha}` with
+$`\alpha` a composition of {lean}`n`. -/
 def homogeneousSubmodule (n : ℕ) : Submodule R (NoncommSymmetricFunction R) :=
   Submodule.span R (Set.range (hsymmComposition R (n := n)))
 
-/-- The degree `n` component is the span of the `H_α` with `α` a composition of `n`. -/
+/-- The degree {lean}`n` component is the span of the $`H_{\alpha}` with $`\alpha` a composition of
+{lean}`n`. -/
 theorem homogeneousSubmodule_def (n : ℕ) :
     homogeneousSubmodule R n = Submodule.span R (Set.range (hsymmComposition R (n := n))) := (rfl)
 
-/-- `H_α` lies in degree `n` for `α` a composition of `n`. -/
+/-- $`H_{\alpha}` lies in degree {lean}`n` for {lean}`α` a composition of {lean}`n`. -/
 @[simp]
 theorem hsymmComposition_mem_homogeneousSubmodule {n : ℕ} (α : Composition n) :
     hsymmComposition R α ∈ homogeneousSubmodule R n :=
   Submodule.subset_span (Set.mem_range_self α)
 
-/-- **`H_n` lies in degree `n`.** -/
+/-- *$`H_n` lies in degree {lean}`n`.* -/
 @[simp]
 theorem hsymm_mem_homogeneousSubmodule (n : ℕ) : hsymm R n ∈ homogeneousSubmodule R n := by
   rcases n.eq_zero_or_pos with rfl | hn
   · simpa using hsymmComposition_mem_homogeneousSubmodule R (Composition.ones 0)
   · simpa using hsymmComposition_mem_homogeneousSubmodule R (Composition.single n hn)
 
-/-- **Membership in degree `n`**: `x` lies in degree `n` exactly when its coordinates in the basis
-`H_α` are supported on the compositions of `n`. -/
+/-- *Membership in degree {lean}`n`*: {lean}`x` lies in degree {lean}`n` exactly when its
+coordinates in the basis $`H_{\alpha}` are supported on the compositions of {lean}`n`. -/
 theorem mem_homogeneousSubmodule_iff {n : ℕ} {x : NoncommSymmetricFunction R} :
     x ∈ homogeneousSubmodule R n ↔ ∀ α ∈ ((basisHsymm R).repr x).support, α.1 = n := by
   have h : Set.range (hsymmComposition R (n := n)) = basisHsymm R '' {α | α.1 = n} := by
@@ -82,19 +90,20 @@ theorem mem_homogeneousSubmodule_iff {n : ℕ} {x : NoncommSymmetricFunction R} 
   rw [homogeneousSubmodule_def, h, Module.Basis.mem_span_image]
   rfl
 
-/-- The `H_α` with `α` a composition of `n` are linearly independent. -/
+/-- The $`H_{\alpha}` with $`\alpha` a composition of {lean}`n` are linearly independent. -/
 theorem linearIndependent_hsymmComposition (n : ℕ) :
     LinearIndependent R (hsymmComposition R (n := n)) := by
   simpa [Function.comp_def] using
     (basisHsymm R).linearIndependent.comp (Sigma.mk n) sigma_mk_injective
 
-/-- **The basis `H_α` of the degree `n` component**, indexed by the compositions of `n`. -/
+/-- *The basis $`H_{\alpha}` of the degree {lean}`n` component*, indexed by the compositions of
+{lean}`n`. -/
 noncomputable def basisHomogeneousSubmodule (n : ℕ) :
     Module.Basis (Composition n) R (homogeneousSubmodule R n) :=
   Module.Basis.span (linearIndependent_hsymmComposition R n)
 
-/-- **The basis vector of `TauCeti.NoncommSymmetricFunction.basisHomogeneousSubmodule` at `α` is
-`H_α`.** -/
+/-- *The basis vector of {name}`TauCeti.NoncommSymmetricFunction.basisHomogeneousSubmodule` at
+{lean}`α` is $`H_{\alpha}`.* -/
 @[simp]
 theorem coe_basisHomogeneousSubmodule_apply (n : ℕ) (α : Composition n) :
     (basisHomogeneousSubmodule R n α : NoncommSymmetricFunction R) = hsymmComposition R α :=
@@ -125,8 +134,8 @@ private theorem lift_of_hsymm (n : ℕ) :
     ⟨hsymm R n, hsymm_mem_homogeneousSubmodule R n⟩)
     (by simp only [hsymm_zero]; exact DirectSum.of_zero_one _) n
 
-/-- **The grading of `NSym`** with `H_n` in degree `n`: the degree `n` component is
-`TauCeti.NoncommSymmetricFunction.homogeneousSubmodule R n`. -/
+/-- *The grading of $`\operatorname{NSym}`* with $`H_n` in degree $`n`: the degree $`n` component is
+{forward}`TauCeti.NoncommSymmetricFunction.homogeneousSubmodule` applied to $`R` and $`n`. -/
 noncomputable instance instGradedAlgebra : GradedAlgebra (homogeneousSubmodule R) :=
   GradedAlgebra.ofAlgHom _
     (lift fun r => DirectSum.of (fun i => homogeneousSubmodule R i) (r + 1)

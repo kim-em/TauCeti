@@ -8,29 +8,32 @@ module
 public import TauCeti.Algebra.Module.Torsion.Finite
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Iterate
 public import TauCeti.RingTheory.PowerSeries.Weierstrass.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass quotients of multivariable restricted series
 
-Separating `X none` by `MvPowerSeries.restrictedOptionEquiv` identifies the quotient by a
-multiplicatively distinguished series with the univariate Weierstrass quotient over the
-restricted series in the remaining variables. The comparison yields a power basis and
-remainder coordinates directly on the multivariable quotient.
+Separating $`X_{\operatorname{none}}` by {name}`MvPowerSeries.restrictedOptionEquiv` identifies the
+quotient by a multiplicatively distinguished series with the univariate Weierstrass quotient over
+the restricted series in the remaining variables. The comparison yields a power basis and remainder
+coordinates directly on the multivariable quotient.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.restrictedOptionQuotientEquiv`: the quotient comparison after separating
-  a variable.
-* `TauCeti.MvPowerSeries.restrictedOptionQuotientPowerBasis`: the basis of powers of
-  the class of `X none`.
-* `TauCeti.MvPowerSeries.restrictedOptionQuotientRemainderEquiv`: the remainder coordinates from
-  `TauCeti.PowerSeries.IsMulDistinguished.quotientRemainderEquiv`.
-* `TauCeti.MvPowerSeries.finite_of_isTorsionBy_restrictedOption`: finite modules killed by the
-  divisor are finite over the coefficient algebra.
+* {forward}`TauCeti.MvPowerSeries.restrictedOptionQuotientEquiv`: the quotient comparison after
+  separating a variable.
+* {forward}`TauCeti.MvPowerSeries.restrictedOptionQuotientPowerBasis`: the basis of powers of
+  the class of $`X_{\operatorname{none}}`.
+* {forward}`TauCeti.MvPowerSeries.restrictedOptionQuotientRemainderEquiv`: the remainder coordinates
+  from {name}`TauCeti.PowerSeries.IsMulDistinguished.quotientRemainderEquiv`.
+* {forward}`TauCeti.MvPowerSeries.finite_of_isTorsionBy_restrictedOption`: finite modules killed by
+  the divisor are finite over the coefficient algebra.
 
 ## References
 
-* Bosch, Güntzer and Remmert, *Non-Archimedean Analysis*, §§5.2.1–5.2.2.
+* Bosch, Güntzer and Remmert, _Non-Archimedean Analysis_, §§5.2.1–5.2.2.
 -/
 
 public section
@@ -51,15 +54,15 @@ local notation "Iter" => PowerSeries.IsRestricted.subring (R := Inner) (c none)
 local notation "Q(" g ")" => (Flat ⧸ Ideal.span ({g} : Set Flat))
 local notation "QI(" g ")" => (Iter ⧸ Ideal.span ({restrictedOptionEquiv g} : Set Iter))
 
-/-- Splitting off `X none` carries a principal quotient to the quotient by the corresponding
-univariate restricted series. -/
+/-- Splitting off {lean}`(MvPowerSeries.X none : MvPowerSeries (Option σ) R)` carries a principal
+quotient to the quotient by the corresponding univariate restricted series. -/
 def restrictedOptionQuotientEquiv (g : Flat) : Q(g) ≃ₐ[Inner] QI(g) :=
   Ideal.quotientEquivAlg _ _ restrictedOptionCoeffAlgEquiv (by
     rw [Ideal.map_span, Set.image_singleton]
     exact congrArg (fun x : Iter ↦ Ideal.span ({x} : Set Iter))
       (restrictedOptionCoeffAlgEquiv_apply g).symm)
 
-/-- On quotient classes the comparison applies `restrictedOptionEquiv`. -/
+/-- On quotient classes the comparison applies {name}`restrictedOptionEquiv`. -/
 @[simp]
 theorem restrictedOptionQuotientEquiv_mk (g f : Flat) :
     restrictedOptionQuotientEquiv g (Ideal.Quotient.mk _ f) =
@@ -76,8 +79,9 @@ theorem restrictedOptionQuotientEquiv_symm_mk (g : Flat) (f : Iter) :
 
 variable [CompleteSpace R]
 
-/-- The class of `X none` generates the power basis of a quotient by a multiplicatively
-distinguished restricted series of degree `s` in that variable. -/
+/-- The class of {lean}`(MvPowerSeries.X none : MvPowerSeries (Option σ) R)` generates the power
+basis of a quotient by a multiplicatively distinguished restricted series of degree {lean}`s` in
+that variable. -/
 def restrictedOptionQuotientPowerBasis
     {g : Flat} {s : ℕ}
     (hg : IsMulDistinguished (c none) s (restrictedOptionEquiv g : Iter).val) :
@@ -109,8 +113,9 @@ theorem restrictedOptionQuotientPowerBasis_dim
   rw [restrictedOptionQuotientPowerBasis, PowerBasis.map_dim]
   exact hg.quotientPowerBasis_dim (R := Inner) (c := c none) (g := restrictedOptionEquiv g) Fact.out
 
-/-- A class modulo a multiplicatively distinguished series of degree `s` is represented uniquely by
-a polynomial of degree less than `s` in `X none`, with restricted coefficients. -/
+/-- A class modulo a multiplicatively distinguished series of degree {lean}`s` is represented
+uniquely by a polynomial of degree less than {lean}`s` in
+{lean}`(MvPowerSeries.X none : MvPowerSeries (Option σ) R)`, with restricted coefficients. -/
 def restrictedOptionQuotientRemainderEquiv
     {g : Flat} {s : ℕ}
     (hg : IsMulDistinguished (c none) s (restrictedOptionEquiv g : Iter).val) :
@@ -119,7 +124,8 @@ def restrictedOptionQuotientRemainderEquiv
     (hg.quotientRemainderEquiv (R := Inner) (c := c none) (s := s) (g := restrictedOptionEquiv g)
       Fact.out)
 
-/-- The representative of a class is the Weierstrass remainder after separating `X none`. -/
+/-- The representative of a class is the Weierstrass remainder after separating
+{lean}`(MvPowerSeries.X none : MvPowerSeries (Option σ) R)`. -/
 @[simp]
 theorem restrictedOptionQuotientRemainderEquiv_mk
     {g : Flat} {s : ℕ}
@@ -132,7 +138,7 @@ theorem restrictedOptionQuotientRemainderEquiv_mk
     AlgEquiv.toLinearEquiv_apply, restrictedOptionQuotientEquiv_mk,
     IsMulDistinguished.quotientRemainderEquiv_mk]
 
-/-- A polynomial of degree less than `s` represents its flattened series class. -/
+/-- A polynomial of degree less than {lean}`s` represents its flattened series class. -/
 @[simp]
 theorem restrictedOptionQuotientRemainderEquiv_symm_apply
     {g : Flat} {s : ℕ}

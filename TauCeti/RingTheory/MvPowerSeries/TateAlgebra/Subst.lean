@@ -9,47 +9,53 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Coefficients
 public import TauCeti.RingTheory.MvPowerSeries.Substitution
 public import TauCeti.RingTheory.MvPolynomial.NormCoeff
 import TauCeti.Algebra.MvPolynomial.Degrees
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substituting polynomials into Tate algebras
 
-Let `R` be an ultrametric normed commutative ring with `‖1‖ = 1`, and let `a s` be polynomials in
-the variables `τ`, indexed by finitely many `s : σ`, without constant term and with all
-coefficients of norm at most `1`. Mathlib's formal substitution `MvPowerSeries.subst`, which sends
-`X s` to `a s`, then carries unit-radius restricted series in `σ` to unit-radius restricted series
-in `τ` without increasing the Gauss norm. It therefore restricts to an `R`-algebra homomorphism of
-Tate algebras, and two mutually inverse substitutions give an isometric `R`-algebra isomorphism.
+Let $`R` be an ultrametric normed commutative ring with $`\|1\| = 1`, and let $`a(s)` be polynomials
+in the variables $`\tau`, indexed by finitely many $`s : \sigma`, without constant term and with all
+coefficients of norm at most $`1`. Mathlib's formal substitution {name}`MvPowerSeries.subst`, which
+sends $`X(s)` to $`a(s)`, then carries unit-radius restricted series in $`\sigma` to unit-radius
+restricted series in $`\tau` without increasing the Gauss norm. It therefore restricts to an
+$`R`-algebra homomorphism of Tate algebras, and two mutually inverse substitutions give an isometric
+$`R`-algebra isomorphism.
 
 Renamings of the variables are the simplest examples. The triangular substitutions
-`Xᵢ ↦ Xᵢ + Yᵅⁱ` used to make a restricted series distinguished in one variable are the examples
-this file is written for.
+$`X_i \mapsto X_i + Y^{\alpha_i}` used to make a restricted series distinguished in one variable are
+the examples this file is written for.
 
 Vanishing constant terms ensure that the formal substitution is defined. Evaluating a Tate algebra
-at arbitrary elements of norm at most `1` requires the completeness of the target and is not treated
-here.
+at arbitrary elements of norm at most $`1` requires the completeness of the target and is not
+treated here.
 
 ## Main results
 
-* `MvPowerSeries.norm_coeff_subst_le`: each coefficient of a substitution is bounded by the
+* {forward}`MvPowerSeries.norm_coeff_subst_le`: each coefficient of a substitution is bounded by the
   supremum of the terms contributing to it, in any ultrametric seminormed commutative ring.
-* `MvPowerSeries.norm_coeff_subst_coe_le` and `MvPowerSeries.norm_coeff_subst_coe_sub_le`: for a
-  substitution of unit-ball polynomials, a coefficient is controlled by the coefficients of the
-  substituted series at the exponents contributing to it, possibly after isolating one of them.
-* `MvPowerSeries.IsRestricted.subst`: substitution of unit-ball polynomials without constant
-  term preserves unit-radius restrictedness.
-* `MvPowerSeries.IsRestricted.subst_of_totalDegree_le`: at constant radii, such a substitution
-  of polynomials of total degree at most `A` carries series restricted at `ρ` to series
-  restricted at any `ρ' ≥ 1` with `ρ' ^ A ≤ ρ`. This is what lets the substitution act on
-  overconvergent series.
-* `MvPowerSeries.restrictedSubst`: the resulting `R`-algebra homomorphism of Tate algebras, and
-  `MvPowerSeries.norm_restrictedSubst_le`: it does not increase the Gauss norm.
-* `MvPowerSeries.restrictedSubstEquiv`: two mutually inverse substitutions give an
-  `R`-algebra isomorphism of Tate algebras, which is an isometry
-  (`MvPowerSeries.norm_restrictedSubstEquiv`).
+* {forward}`MvPowerSeries.norm_coeff_subst_coe_le` and
+  {forward}`MvPowerSeries.norm_coeff_subst_coe_sub_le`: for a substitution of unit-ball polynomials,
+  a coefficient is controlled by the coefficients of the substituted series at the exponents
+  contributing to it, possibly after isolating one of them.
+* {forward}`MvPowerSeries.IsRestricted.subst`: substitution of unit-ball polynomials without
+  constant term preserves unit-radius restrictedness.
+* {forward}`MvPowerSeries.IsRestricted.subst_of_totalDegree_le`: at constant radii, such a
+  substitution of polynomials of total degree at most $`A` carries series restricted at $`\rho` to
+  series restricted at any $`\rho' \ge 1` with $`\rho'^A \le \rho`. This is what lets the
+  substitution act on overconvergent series.
+* {forward}`MvPowerSeries.restrictedSubst`: the resulting $`R`-algebra homomorphism of Tate
+  algebras, and {forward}`MvPowerSeries.norm_restrictedSubst_le`: it does not increase the Gauss
+  norm.
+* {forward}`MvPowerSeries.restrictedSubstEquiv`: two mutually inverse substitutions give an
+  $`R`-algebra isomorphism of Tate algebras, which is an isometry
+  ({forward}`MvPowerSeries.norm_restrictedSubstEquiv`).
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.3 and §5.2.4.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.3 and §5.2.4.
 -/
 
 public section
@@ -63,9 +69,10 @@ section SeminormedCommRing
 
 variable {σ τ R : Type*} [SeminormedCommRing R] [IsUltrametricDist R]
 
-/-- **Ultrametric bound for the coefficients of a substitution.** The coefficient of a
-substitution is a finite sum of the products `coeff d f * coeff e (∏ₛ (a s) ^ (d s))`, so it is
-bounded by any common bound on these products. -/
+/-- *Ultrametric bound for the coefficients of a substitution.* The coefficient of a substitution is
+a finite sum of the products
+$`\operatorname{coeff}(d, f) \cdot \operatorname{coeff}\left(e, \prod_s a(s)^{d(s)}\right)`, so it
+is bounded by any common bound on these products. -/
 theorem norm_coeff_subst_le {a : σ → MvPowerSeries τ R} (ha : HasSubst a)
     (f : MvPowerSeries σ R) (e : τ →₀ ℕ) {r : ℝ} (hr : 0 ≤ r)
     (h : ∀ d, ‖coeff d f * coeff e (d.prod fun s n ↦ a s ^ n)‖ ≤ r) :
@@ -75,9 +82,9 @@ theorem norm_coeff_subst_le {a : σ → MvPowerSeries τ R} (ha : HasSubst a)
 
 variable [NormOneClass R]
 
-/-- **Coefficients of a substitution of unit-ball polynomials.** A coefficient of the
-substitution is bounded by any common bound on the coefficients of `f` at the exponents `d` whose
-polynomial `∏ₛ (a s) ^ (d s)` contributes to it. -/
+/-- *Coefficients of a substitution of unit-ball polynomials.* A coefficient of the substitution is
+bounded by any common bound on the coefficients of {lean}`f` at the exponents $`d` whose polynomial
+$`\prod_s a(s)^{d(s)}` contributes to it. -/
 theorem norm_coeff_subst_coe_le [Finite σ] {a : σ → MvPolynomial τ R}
     (ha₀ : ∀ s, (a s).constantCoeff = 0) (ha₁ : ∀ s t, ‖(a s).coeff t‖ ≤ 1)
     (f : MvPowerSeries σ R) (e : τ →₀ ℕ) {r : ℝ} (hr : 0 ≤ r)
@@ -91,10 +98,10 @@ theorem norm_coeff_subst_coe_le [Finite σ] {a : σ → MvPolynomial τ R}
       simpa using MvPolynomial.norm_coeff_prod_pow_le (r := 1) norm_one.le d (fun s _ ↦ ha₁ s) e
     exact (norm_mul_le _ _).trans <| (mul_le_of_le_one_right (norm_nonneg _) hprod).trans (h d hd)
 
-/-- **Isolating one term of a substitution.** Up to the contribution
-`coeff ν f * coeff e (∏ₛ (a s) ^ (ν s))` of a single exponent `ν`, a coefficient of a substitution
-of unit-ball polynomials is bounded by the coefficients of `f` at the other exponents whose
-polynomials contribute to it. -/
+/-- *Isolating one term of a substitution.* Up to the contribution
+$`\operatorname{coeff}(\nu, f) \cdot \operatorname{coeff}\left(e, \prod_s a(s)^{\nu(s)}\right)` of a
+single exponent {lean}`ν`, a coefficient of a substitution of unit-ball polynomials is bounded by
+the coefficients of {lean}`f` at the other exponents whose polynomials contribute to it. -/
 theorem norm_coeff_subst_coe_sub_le [Finite σ] {a : σ → MvPolynomial τ R}
     (ha₀ : ∀ s, (a s).constantCoeff = 0) (ha₁ : ∀ s t, ‖(a s).coeff t‖ ≤ 1)
     (f : MvPowerSeries σ R) (ν : σ →₀ ℕ) (e : τ →₀ ℕ) {r : ℝ} (hr : 0 ≤ r)
@@ -121,10 +128,10 @@ variable {σ τ R : Type*} [NormedCommRing R] [IsUltrametricDist R]
 
 variable [NormOneClass R]
 
-/-- **Substitution of unit-ball polynomials at constant radii.** Let finitely many polynomials
-without constant term have all coefficients of norm at most `1` and total degree at most `A`. If
-`1 ≤ ρ'` and `ρ' ^ A ≤ ρ`, then substituting them into a series restricted at the constant radius
-`ρ` gives a series restricted at the constant radius `ρ'`. -/
+/-- *Substitution of unit-ball polynomials at constant radii.* Let finitely many polynomials without
+constant term have all coefficients of norm at most $`1` and total degree at most {lean}`A`. If
+$`1 \le \rho'` and $`\rho'^A \le \rho`, then substituting them into a series restricted at the
+constant radius {lean}`ρ` gives a series restricted at the constant radius {lean}`ρ'`. -/
 theorem IsRestricted.subst_of_totalDegree_le [Finite σ] {a : σ → MvPolynomial τ R}
     (ha₀ : ∀ s, (a s).constantCoeff = 0) (ha₁ : ∀ s t, ‖(a s).coeff t‖ ≤ 1) {A : ℕ}
     (hA : ∀ s, (a s).totalDegree ≤ A) {ρ ρ' : ℝ} (hρ' : 1 ≤ ρ') (hρ : ρ' ^ A ≤ ρ)
@@ -171,8 +178,8 @@ theorem IsRestricted.subst_of_totalDegree_le [Finite σ] {a : σ → MvPolynomia
   rw [le_div_iff₀ hpos]
   exact ((mul_le_mul_of_nonneg_left (hdeg d e hd) (norm_nonneg _))).trans hsmall.le
 
-/-- **Substitution of unit-ball polynomials preserves restrictedness.** If finitely many
-polynomials without constant term have all coefficients of norm at most `1`, then substituting
+/-- *Substitution of unit-ball polynomials preserves restrictedness.* If finitely many
+polynomials without constant term have all coefficients of norm at most $`1`, then substituting
 them into a unit-radius restricted series gives a unit-radius restricted series. -/
 theorem IsRestricted.subst [Finite σ] {a : σ → MvPolynomial τ R}
     (ha₀ : ∀ s, (a s).constantCoeff = 0) (ha₁ : ∀ s t, ‖(a s).coeff t‖ ≤ 1)
@@ -184,8 +191,8 @@ theorem IsRestricted.subst [Finite σ] {a : σ → MvPolynomial τ R}
 variable [Finite σ] (a : σ → MvPolynomial τ R) (ha₀ : ∀ s, (a s).constantCoeff = 0)
   (ha₁ : ∀ s t, ‖(a s).coeff t‖ ≤ 1)
 
-/-- **Substitution of unit-ball polynomials as a map of Tate algebras.** Substituting
-polynomials without constant term whose coefficients have norm at most `1` is an `R`-algebra
+/-- *Substitution of unit-ball polynomials as a map of Tate algebras.* Substituting
+polynomials without constant term whose coefficients have norm at most $`1` is an {lean}`R`-algebra
 homomorphism between the unit-radius Tate algebras. -/
 noncomputable def restrictedSubst :
     IsRestricted.subring (R := R) (fun _ : σ ↦ 1) →ₐ[R]
@@ -216,7 +223,8 @@ theorem norm_restrictedSubst_le (f : IsRestricted.subring (R := R) (fun _ : σ �
 variable [Finite τ] (b : τ → MvPolynomial σ R) (hb₀ : ∀ t, (b t).constantCoeff = 0)
   (hb₁ : ∀ t u, ‖(b t).coeff u‖ ≤ 1)
 
-/-- Substituting `b` after `a` is substituting the polynomials `aeval b (a s)`. -/
+/-- Substituting {lean}`b` after {lean}`a` is substituting the polynomials
+$`\operatorname{aeval}(b, a(s))`. -/
 private theorem restrictedSubst_restrictedSubst
     (hab : ∀ s, MvPolynomial.aeval b (a s) = MvPolynomial.X s)
     (f : IsRestricted.subring (R := R) (fun _ : σ ↦ 1)) :
@@ -232,9 +240,9 @@ private theorem restrictedSubst_restrictedSubst
     exact (MvPolynomial.comp_aeval_apply b (MvPolynomial.coeToMvPowerSeries.algHom R) (a s)).symm
   rw [h, subst_self, id]
 
-/-- **Isomorphisms of Tate algebras from inverse substitutions.** If two families of unit-ball
+/-- *Isomorphisms of Tate algebras from inverse substitutions.* If two families of unit-ball
 polynomials without constant term are inverse to each other under substitution, the substitutions
-are mutually inverse `R`-algebra isomorphisms of the unit-radius Tate algebras. -/
+are mutually inverse {lean}`R`-algebra isomorphisms of the unit-radius Tate algebras. -/
 noncomputable def restrictedSubstEquiv
     (hab : ∀ s, MvPolynomial.aeval b (a s) = MvPolynomial.X s)
     (hba : ∀ t, MvPolynomial.aeval a (b t) = MvPolynomial.X t) :
@@ -244,7 +252,7 @@ noncomputable def restrictedSubstEquiv
     (AlgHom.ext <| restrictedSubst_restrictedSubst b hb₀ hb₁ a ha₀ ha₁ hba)
     (AlgHom.ext <| restrictedSubst_restrictedSubst a ha₀ ha₁ b hb₀ hb₁ hab)
 
-/-- The isomorphism of Tate algebras is the substitution of `a`. -/
+/-- The isomorphism of Tate algebras is the substitution of {lean}`a`. -/
 @[simp]
 theorem coe_restrictedSubstEquiv (hab : ∀ s, MvPolynomial.aeval b (a s) = MvPolynomial.X s)
     (hba : ∀ t, MvPolynomial.aeval a (b t) = MvPolynomial.X t)
@@ -253,7 +261,7 @@ theorem coe_restrictedSubstEquiv (hab : ∀ s, MvPolynomial.aeval b (a s) = MvPo
       (f : MvPowerSeries σ R).subst fun s ↦ (a s : MvPowerSeries τ R) :=
   coe_restrictedSubst a ha₀ ha₁ f
 
-/-- The inverse isomorphism of Tate algebras is the substitution of `b`. -/
+/-- The inverse isomorphism of Tate algebras is the substitution of {lean}`b`. -/
 @[simp]
 theorem coe_restrictedSubstEquiv_symm
     (hab : ∀ s, MvPolynomial.aeval b (a s) = MvPolynomial.X s)

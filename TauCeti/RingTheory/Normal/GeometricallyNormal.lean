@@ -8,34 +8,40 @@ module
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 import Mathlib.RingTheory.LocalProperties.Reduced
 import TauCeti.RingTheory.Localization.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometrically normal algebras
 
-A ring `R` is *normal* when its localization at every prime is an integrally closed domain
-(Stacks, Definition 10.37.11 (00GV)); this is the condition
-`∀ p [p.IsPrime], IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)`,
-which `TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization` identifies with the
-normality of `Spec R`.
+A ring $`R` is _normal_ when its localization at every prime is an integrally closed domain (Stacks,
+Definition 10.37.11 (00GV)); this is the condition
+{lean}`∀ (R : Type) [CommRing R] (p : Ideal R) [p.IsPrime], IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)`,
+which
+{name (scope := "TauCeti.AlgebraicGeometry.Scheme.Normal")}`TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization`
+identifies with the normality of $`\operatorname{Spec} R`.
 
-An algebra `A` over a field `k` is *geometrically normal* when `K ⊗[k] A` is normal for every
-field extension `K / k` (Stacks, Definition 10.165.2 (0380), condition (1) of Lemma 10.165.1
-(037Z)). The ring `K ⊗[k] A` need not be a domain: for `k = ℚ` and `A = K = ℚ(i)` it is
-`ℚ(i) × ℚ(i)`, which is normal. Geometric normality is stronger than geometric reducedness:
-over `k = 𝔽_p(t)` with `p > 2`, the domain `k[x, y] / (x ^ p + y ^ 2 + t)` stays a domain after
-every field extension, but is not normal after adjoining `t ^ (1 / p)`.
+An algebra $`A` over a field $`k` is _geometrically normal_ when $`K \otimes_{k} A` is normal for
+every field extension $`K / k` (Stacks, Definition 10.165.2 (0380), condition (1) of Lemma 10.165.1
+(037Z)). The ring $`K \otimes_{k} A` need not be a domain: for $`k = \mathbb{Q}` and
+$`A = K = \mathbb{Q}(i)` it is $`\mathbb{Q}(i) \times \mathbb{Q}(i)`, which is normal. Geometric
+normality is stronger than geometric reducedness: over $`k = \mathbb{F}_p(t)` with $`p > 2`, the
+domain $`k[x, y] / (x^p + y^2 + t)` stays a domain after every field extension, but is not normal
+after adjoining $`t^{1 / p}`.
 
 ## Main definitions
 
-* `Algebra.IsGeometricallyNormal k A`: `K ⊗[k] A` is normal for every field extension `K / k` in
-  the universe of `k`.
+* {forward}`Algebra.IsGeometricallyNormal` $`k` $`A`: $`K \otimes_{k} A` is normal for every field
+  extension $`K / k` in the universe of $`k`.
 
 ## Main results
 
-* `Ideal.isDomain_and_isIntegrallyClosed_atPrime_of_isGeometricallyNormal`: a geometrically
+* {forward}`Ideal.isDomain_and_isIntegrallyClosed_atPrime_of_isGeometricallyNormal`: a geometrically
   normal algebra is a normal ring.
-* `Algebra.IsGeometricallyNormal.isReduced_tensorProduct`: every `K ⊗[k] A` is reduced.
-* `Algebra.IsGeometricallyNormal.of_subsingleton`: the zero ring is geometrically normal.
+* {forward}`Algebra.IsGeometricallyNormal.isReduced_tensorProduct`: every $`K \otimes_{k} A` is
+  reduced.
+* {forward}`Algebra.IsGeometricallyNormal.of_subsingleton`: the zero ring is geometrically normal.
 
 ## References
 
@@ -51,13 +57,14 @@ universe u v
 
 namespace Algebra
 
-/-- An algebra `A` over a field `k` is **geometrically normal** when `K ⊗[k] A` is a normal ring
-for every field extension `K / k`: its localization at every prime is an integrally closed domain.
-The fields `K` range over the universe of `k`. Stacks, Definition 10.165.2 (0380). -/
+/-- An algebra {lean}`A` over a field {lean}`k` is *geometrically normal* when $`K \otimes_{k} A` is
+a normal ring for every field extension $`K / k`: its localization at every prime is an integrally
+closed domain. The fields $`K` range over the universe of {lean}`k`. Stacks, Definition 10.165.2
+(0380). -/
 @[stacks 0380]
 class IsGeometricallyNormal (k : Type u) (A : Type v) [Field k] [CommRing A] [Algebra k A] :
     Prop where
-  /-- For every field extension `K / k`, every localization of `K ⊗[k] A` at a prime is an
+  /-- For every field extension $`K / k`, every localization of $`K \otimes_{k} A` at a prime is an
   integrally closed domain. -/
   forall_isDomain_and_isIntegrallyClosed (K : Type u) [Field K] [Algebra k K]
     (P : Ideal (K ⊗[k] A)) [P.IsPrime] :
@@ -67,8 +74,8 @@ namespace IsGeometricallyNormal
 
 variable {k : Type u} {A : Type v} [Field k] [CommRing A] [Algebra k A]
 
-/-- **A geometrically normal algebra is a normal ring**: taking `K = k`, the ring
-`k ⊗[k] A ≅ A` is normal. -/
+/-- *A geometrically normal algebra is a normal ring*: taking $`K = k`, the ring
+$`k \otimes_{k} A \cong A` is normal. -/
 theorem _root_.Ideal.isDomain_and_isIntegrallyClosed_atPrime_of_isGeometricallyNormal
     [IsGeometricallyNormal k A] (q : Ideal A)
     [q.IsPrime] :
@@ -76,15 +83,15 @@ theorem _root_.Ideal.isDomain_and_isIntegrallyClosed_atPrime_of_isGeometricallyN
   (TensorProduct.lid k A).toRingEquiv.forall_isDomain_and_isIntegrallyClosed
     (fun P _ ↦ forall_isDomain_and_isIntegrallyClosed (A := A) k P) q
 
-/-- If `A` is geometrically normal over `k`, then for every field extension `K / k` (in the
-universe of `k`), `K ⊗[k] A` is reduced. -/
+/-- If {lean}`A` is geometrically normal over {lean}`k`, then for every field extension $`K / k` (in
+the universe of {lean}`k`), $`K \otimes_{k} A` is reduced. -/
 theorem isReduced_tensorProduct [IsGeometricallyNormal k A] (K : Type u) [Field K] [Algebra k K] :
     IsReduced (K ⊗[k] A) :=
   isReduced_ofLocalizationMaximal _ fun P _ ↦
     have := (forall_isDomain_and_isIntegrallyClosed (A := A) K P).1
     inferInstance
 
-/-- **The zero ring is geometrically normal**: every `K ⊗[k] A` is the zero ring, which has no
+/-- *The zero ring is geometrically normal*: every $`K \otimes_{k} A` is the zero ring, which has no
 prime ideals. -/
 theorem of_subsingleton [Subsingleton A] : IsGeometricallyNormal k A where
   forall_isDomain_and_isIntegrallyClosed _ _ _ P hP :=

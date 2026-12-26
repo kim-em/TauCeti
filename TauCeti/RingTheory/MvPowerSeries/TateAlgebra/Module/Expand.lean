@@ -9,30 +9,41 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Expand
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Basic
 public import TauCeti.Topology.MetricSpace.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `q`-adic expansion components in coefficient submodules
+# $`q`-adic expansion components in coefficient submodules
 
-Let `K` be a ring (normed ultrametric for the multiplication and dual results), `K'` an ultrametric
-normed `K`-module or `K`-algebra, `E ⊆ K'` a `K`-submodule, and `r, c : σ → ℝ` polyradii with
-`r i > 0` and `r i ^ q = c i` (`q ≠ 0`).
+Let $`K` be a ring (normed ultrametric for the multiplication and dual results), $`K'` an
+ultrametric normed $`K`-module or $`K`-algebra, $`E \subseteq K'` a $`K`-submodule, and
+$`r, c : \sigma \to \mathbb{R}` polyradii with $`r(i) > 0` and $`r i^q = c i` ($`q \ne 0`).
 
-For any restricted power series `z ∈ K'{X / r}` whose coefficients all lie in `E` and any exponent
-remainder `ν : σ →₀ ℕ`, extracting the `ν`-th `q`-adic component `coeff (q • α + ν) z` produces a
-restricted coefficient family `restrictedExpandComponentFamily hq hr ν E z hz` in
-`IsRestrictedFamily.addSubgroup E c`. When `∀ i, ν i < q`, extracting this component is
-`K{X / c}`-linear along `restrictedExpand q` composed with `restrictedMap (algebraMap K K')`
-(`restrictedExpandComponentFamily_restrictedExpand_mul`). Composing with
-`IsRestrictedFamily.toSubringDualOfBound` for a bounded `K`-linear functional `φ : E →ₗ[K] K` with
-bound `‖φ e‖ ≤ C * ‖e‖` (`C : ℝ`) produces Gauss-norm-bounded `K{X / c}`-linear projections back to
-`K{X / c}` (`norm_toSubringDualOfBound_restrictedExpandComponentFamily_le`), and such projections
-separate nonzero series in `K'{X / r}` with coefficients in `E` whenever bounded `K`-linear
-functionals on `E` separate points
-(`exists_toSubringDualOfBound_restrictedExpandComponentFamily_ne_zero`).
+For any restricted power series $`z \in K'\{X / r\}` whose coefficients all lie in $`E` and any
+exponent remainder $`\nu : \sigma \to_0 \mathbb{N}`, extracting the $`\nu`-th $`q`-adic component
+$`\operatorname{coeff}(q \cdot \alpha + \nu, z)` produces a restricted coefficient family
+{forward}`TauCeti.MvPowerSeries.restrictedExpandComponentFamily` applied to hq, hr, ν, E, z and hz
+in
+{name (full := TauCeti.MvPowerSeries.IsRestrictedFamily.addSubgroup)}`IsRestrictedFamily.addSubgroup`
+of $`E` and $`c`. When $`\forall i,\ \nu(i) < q`, extracting this component is $`K\{X / c\}`-linear
+along $`\operatorname{restrictedExpand}(q)` composed with
+{name (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` of {name}`algebraMap` from $`K`
+to $`K'`
+({forward (full := TauCeti.MvPowerSeries.restrictedExpandComponentFamily_restrictedExpand_mul)}`restrictedExpandComponentFamily_restrictedExpand_mul`).
+Composing with
+{name (full := TauCeti.MvPowerSeries.IsRestrictedFamily.toSubringDualOfBound)}`IsRestrictedFamily.toSubringDualOfBound`
+for a bounded $`K`-linear functional $`\varphi`, a $`K`-linear map from $`E` to $`K` with bound
+$`\|\varphi(e)\| \le C \cdot \|e\|` ($`C : \mathbb{R}`) produces Gauss-norm-bounded
+$`K\{X / c\}`-linear projections back to $`K\{X / c\}`
+({forward (full := TauCeti.MvPowerSeries.norm_toSubringDualOfBound_restrictedExpandComponentFamily_le)}`norm_toSubringDualOfBound_restrictedExpandComponentFamily_le`),
+and such projections separate nonzero series in $`K'\{X / r\}` with coefficients in $`E` whenever
+bounded $`K`-linear functionals on $`E` separate points
+({forward (full := TauCeti.MvPowerSeries.exists_toSubringDualOfBound_restrictedExpandComponentFamily_ne_zero)}`exists_toSubringDualOfBound_restrictedExpandComponentFamily_ne_zero`).
 
 These component-dual projections feed the purely inseparable steps of weak stability
-(`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.WeaklyStable`) and the Japanese property
-(`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Japanese`).
+({module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.WeaklyStable`) and the Japanese
+property ({module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Japanese`).
 -/
 
 public section
@@ -46,9 +57,9 @@ section ComponentFamily
 variable {σ K K' : Type*} [Ring K] [NormedRing K'] [IsUltrametricDist K']
   [Module K K'] {c r : σ → ℝ} {q : ℕ}
 
-/-- For `z ∈ K'{X / r}` whose coefficients all lie in a `K`-submodule `E ⊆ K'`, its `ν`-th `q`-adic
-expansion component (`q ≠ 0`, `r i ^ q = c i`) packaged as an element of
-`IsRestrictedFamily.addSubgroup E c`. -/
+/-- For $`z \in K'\{X / r\}` whose coefficients all lie in a {lean}`K`-submodule $`E \subseteq K'`,
+its {lean}`ν`-th {lean}`q`-adic expansion component ($`q \ne 0`, $`r i^q = c i`) packaged as an
+element of {lean}`IsRestrictedFamily.addSubgroup E c`. -/
 noncomputable def restrictedExpandComponentFamily [∀ i, Fact (0 < r i)] (hq : q ≠ 0)
     (hr : ∀ i, r i ^ q = c i) (ν : σ →₀ ℕ) (E : Submodule K K')
     (z : IsRestricted.subring (R := K') r)
@@ -70,7 +81,7 @@ theorem coe_restrictedExpandComponentFamily_apply [∀ i, Fact (0 < r i)] (hq : 
       coeff (q • α + ν) (z : _root_.MvPowerSeries σ K') :=
   coeff_restrictedExpandComponent hq hr ν α z
 
-/-- `restrictedExpandComponentFamily` depends only on the restricted series `z`, not on the
+/-- {name}`restrictedExpandComponentFamily` depends only on the restricted series $`z`, not on the
 coefficient-membership proof. -/
 theorem restrictedExpandComponentFamily_congr [∀ i, Fact (0 < r i)] (hq : q ≠ 0)
     (hr : ∀ i, r i ^ q = c i) (ν : σ →₀ ℕ) (E : Submodule K K')
@@ -100,7 +111,7 @@ theorem restrictedExpandComponentFamily_add [∀ i, Fact (0 < r i)] (hq : q ≠ 
         restrictedExpandComponentFamily hq hr ν E z₂ hz₂ :=
   IsRestrictedFamily.ext fun _ ↦ Subtype.ext (by simp)
 
-/-- Extracting the `ν`-th `q`-adic component commutes with finite sums. -/
+/-- Extracting the {lean}`ν`-th {lean}`q`-adic component commutes with finite sums. -/
 theorem restrictedExpandComponentFamily_sum {ι : Type*} [∀ i, Fact (0 < r i)] (hq : q ≠ 0)
     (hr : ∀ i, r i ^ q = c i) (ν : σ →₀ ℕ) (E : Submodule K K') (s : Finset ι)
     (z : ι → IsRestricted.subring (R := K') r)
@@ -111,9 +122,10 @@ theorem restrictedExpandComponentFamily_sum {ι : Type*} [∀ i, Fact (0 < r i)]
       ∑ i ∈ s, restrictedExpandComponentFamily hq hr ν E (z i) (hz i) :=
   IsRestrictedFamily.ext fun _ ↦ Subtype.ext (by simp [AddSubmonoidClass.coe_finsetSum])
 
-/-- Every nonzero restricted series `z ∈ K'{X / r}` with coefficients in `E` has a `q`-adic
-component `restrictedExpandComponentFamily hq hr ν E z hz` (`∀ i, ν i < q`) with at least one
-nonzero coefficient in `E`. -/
+/-- Every nonzero restricted series $`z \in K'\{X / r\}` with coefficients in {lean}`E` has a
+{lean}`q`-adic component {forward}`TauCeti.MvPowerSeries.restrictedExpandComponentFamily` applied to
+hq, hr, ν, E, z and hz ($`\forall i,\ \nu(i) < q`) with at least one nonzero coefficient in
+{lean}`E`. -/
 theorem exists_coeff_restrictedExpandComponentFamily_ne_zero [∀ i, Fact (0 < r i)] (hq : q ≠ 0)
     (hr : ∀ i, r i ^ q = c i) (E : Submodule K K')
     {z : IsRestricted.subring (R := K') r} (hz_ne : z ≠ 0)
@@ -138,8 +150,9 @@ section AlgebraMul
 variable {σ K K' : Type*} [NormedCommRing K] [IsUltrametricDist K]
   [NormedCommRing K'] [IsUltrametricDist K'] [Algebra K K'] {c r : σ → ℝ} {q : ℕ}
 
-/-- Multiplying a series `z ∈ K'{X / r}` with coefficients in a `K`-submodule `E ⊆ K'` by the
-`q`-adic expansion of `t ∈ K{X / c}` preserves coefficient membership in `E`. -/
+/-- Multiplying a series $`z \in K'\{X / r\}` with coefficients in a {lean}`K`-submodule
+$`E \subseteq K'` by the {lean}`q`-adic expansion of $`t \in K\{X / c\}` preserves coefficient
+membership in {lean}`E`. -/
 theorem coeff_restrictedExpand_restrictedMap_mul_mem (hq : q ≠ 0)
     (hr : ∀ i, r i ^ q = c i) {C : ℝ} (hφ : ∀ a : K, ‖algebraMap K K' a‖ ≤ C * ‖a‖)
     (E : Submodule K K') (t : IsRestricted.subring (R := K) c)
@@ -154,8 +167,10 @@ theorem coeff_restrictedExpand_restrictedMap_mul_mem (hq : q ≠ 0)
     ← Algebra.smul_def]
   exact E.smul_mem _ (hz pq.2)
 
-/-- When `∀ i, ν i < q`, extracting the `ν`-th `q`-adic component in `E` is `K{X / c}`-linear
-with respect to multiplication by expanded series `restrictedExpand q ... (restrictedMap ... t)`. -/
+/-- When {lean}`∀ i, ν i < q`, extracting the {lean}`ν`-th {lean}`q`-adic component in {lean}`E` is
+$`K\{X / c\}`-linear with respect to multiplication by expanded series
+{name (full := TauCeti.MvPowerSeries.restrictedExpand)}`restrictedExpand` with $`q` applied to
+{name (full := TauCeti.MvPowerSeries.restrictedMap)}`restrictedMap` of $`t`. -/
 theorem restrictedExpandComponentFamily_restrictedExpand_mul [IsBoundedSMul K K']
     [∀ i, Fact (0 < r i)] (hq : q ≠ 0) (hr : ∀ i, r i ^ q = c i) {ν : σ →₀ ℕ} (hν : ∀ i, ν i < q)
     {C : ℝ} (hφ : ∀ a : K, ‖algebraMap K K' a‖ ≤ C * ‖a‖) (E : Submodule K K')
@@ -187,7 +202,10 @@ variable {σ K K' : Type*} [NormedRing K] [IsUltrametricDist K]
   [NormedRing K'] [IsUltrametricDist K'] [Module K K'] [IsBoundedSMul K K'] {c r : σ → ℝ} {q : ℕ}
 
 /-- Gauss-norm bound on
-`toSubringDualOfBound φ hφ (restrictedExpandComponentFamily hq hr ν E z hz)`. -/
+{name (full := TauCeti.MvPowerSeries.IsRestrictedFamily.toSubringDualOfBound)}`toSubringDualOfBound`
+for φ and hφ applied to
+{name (full := TauCeti.MvPowerSeries.restrictedExpandComponentFamily)}`restrictedExpandComponentFamily`
+hq hr ν E z hz. -/
 theorem norm_toSubringDualOfBound_restrictedExpandComponentFamily_le
     [∀ i, Fact (0 < c i)] [∀ i, Fact (0 < r i)] (hq : q ≠ 0) (hr : ∀ i, r i ^ q = c i)
     (ν : σ →₀ ℕ) (E : Submodule K K') (φ : E →ₗ[K] K) {C : ℝ}
@@ -216,10 +234,12 @@ theorem norm_toSubringDualOfBound_restrictedExpandComponentFamily_le
         hφ ⟨coeff α (z : _root_.MvPowerSeries σ K'), hz α⟩, mul_neg_of_neg_of_pos hC hpos]
     simp [hz0]
 
-/-- When bounded `K`-linear functionals separate points of `E`, any nonzero restricted series
-`z ∈ K'{X / r}` whose coefficients lie in `E` has a nonzero projection
-`toSubringDualOfBound φ hφ (restrictedExpandComponentFamily hq hr ν E z hz)` for some remainder `ν`
-(`∀ i, ν i < q`) and some bounded `φ : E →ₗ[K] K`. -/
+/-- When bounded {lean}`K`-linear functionals separate points of {lean}`E`, any nonzero restricted
+series $`z \in K'\{X / r\}` whose coefficients lie in {lean}`E` has a nonzero projection
+{name}`IsRestrictedFamily.toSubringDualOfBound` along $`\varphi` of
+{name}`restrictedExpandComponentFamily` at $`\nu`, for some remainder $`\nu`
+($`\forall i,\ \nu(i) < q`) and some bounded $`\varphi`, a $`K`-linear map from $`E` to $`K`.
+-/
 theorem exists_toSubringDualOfBound_restrictedExpandComponentFamily_ne_zero
     [∀ i, Fact (0 < r i)] (hq : q ≠ 0) (hr : ∀ i, r i ^ q = c i) (E : Submodule K K')
     (hsep : ∀ x : E, x ≠ 0 → ∃ (φ : E →ₗ[K] K) (C : ℝ), (∀ e, ‖φ e‖ ≤ C * ‖e‖) ∧ φ x ≠ 0)

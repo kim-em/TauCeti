@@ -18,100 +18,113 @@ import TauCeti.Data.Finsupp.Weight
 import Mathlib.Tactic.LinearCombination
 
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lowest-degree homogeneous components of powers, products and substitutions
 
-If a series has order at least `p`, the degree-`n * p` homogeneous component of its `n`-th power
-is the `n`-th power of its degree-`p` component, and similarly for finite products. This reduces
-lowest-degree coefficient computations for powers to homogeneous series, over arbitrary semirings.
-As an application, if series `G j` with zero constant coefficient have linear parts spanning
-`s x • X x`, a polynomial in the `G j` realizes the coefficient `constantCoeff F * ∏ s x ^ d x` of
-`F` times it at a multidegree `d`
-(`MvPowerSeries.exists_coeff_mul_aeval_eq_of_mem_span_homogeneousComponent_one`,
-adapted from TauCetiProject/TauCeti#49073 by sqrt-of-2, after
-`New.CMLattice.leastValLE_zero_of_span` in
-`grh/src/New/Derivatives/Sharpness/LeastValuation.lean` of
-[grh-lean](https://github.com/lsernau/grh-lean), revision `72fead1`).
+If a series has order at least $`p`, the degree-$`n \cdot p` homogeneous component of its $`n`-th
+power is the $`n`-th power of its degree-$`p` component, and similarly for finite products. This
+reduces lowest-degree coefficient computations for powers to homogeneous series, over arbitrary
+semirings. As an application, if series $`G(j)` with zero constant coefficient have linear parts
+spanning $`s x \cdot X x`, a polynomial in the $`G(j)` realizes the coefficient
+$`\operatorname{constantCoeff}(F) \cdot \prod s(x)^{d(x)}` of $`F` times it at a multidegree $`d`
+({forward}`MvPowerSeries.exists_coeff_mul_aeval_eq_of_mem_span_homogeneousComponent_one`, adapted
+from TauCetiProject/TauCeti#49073 by sqrt-of-2, after the source's lemma on the least valuation of a
+span in [grh/src/New/Derivatives/Sharpness/LeastValuation.lean][LeastValuation] of
+[grh-lean](https://github.com/lsernau/grh-lean), revision [72fead1][grhlean-72fead1]).
 
-The same holds for substitution: if `f` has order at least `p` and the series `a i` have zero
-constant coefficient, the degree-`p` component of `f(a)` only depends on the degree-`p` component
-of `f` and on the linear parts of the `a i`, into which it is substituted
-(`MvPowerSeries.homogeneousComponent_subst_of_le_order`). This is how the lowest-degree term of an
-expression such as `f(F(X, Y), Z)`, for a formal group law `F(X, Y) = X + Y + ⋯`, is read off as
-the polynomial `f_p(X + Y, Z)`. In finitely many variables the degree-`p` component is a
-polynomial (`MvPowerSeries.homogeneousComponentPolynomial`), total-degree truncations decompose as
-finite sums of these polynomial components
-(`MvPowerSeries.truncTotal_eq_sum_homogeneousComponentPolynomial`) and absorb larger truncations
-(`MvPowerSeries.truncTotal_truncTotal_coe`), and the lowest-degree component of `f(a)` is that
-polynomial evaluated at the linear parts of the `a i`
-(`MvPowerSeries.homogeneousComponent_subst_eq_coe_aeval`). In degree one no order hypothesis is
-needed, since a constant term contributes nothing (`MvPowerSeries.homogeneousComponent_one_subst`).
-Homogeneous components and total-degree truncations also commute with variable renaming
-(`MvPowerSeries.rename_homogeneousComponent`, `MvPowerSeries.rename_homogeneousComponentPolynomial`,
-`MvPowerSeries.rename_truncTotal`), and homogeneous components commute with setting variables to
-zero (`MvPowerSeries.killCompl_homogeneousComponent`).
+The same holds for substitution: if $`f` has order at least $`p` and the series $`a(i)` have zero
+constant coefficient, the degree-$`p` component of $`f(a)` only depends on the degree-$`p` component
+of $`f` and on the linear parts of the $`a(i)`, into which it is substituted
+({forward}`MvPowerSeries.homogeneousComponent_subst_of_le_order`). This is how the lowest-degree
+term of an expression such as $`f(F(X, Y), Z)`, for a formal group law $`F(X, Y) = X + Y + \cdots`,
+is read off as the polynomial $`f_p(X + Y, Z)`. In finitely many variables the degree-$`p` component
+is a polynomial ({forward}`MvPowerSeries.homogeneousComponentPolynomial`), total-degree truncations
+decompose as finite sums of these polynomial components
+({forward}`MvPowerSeries.truncTotal_eq_sum_homogeneousComponentPolynomial`) and absorb larger
+truncations ({forward}`MvPowerSeries.truncTotal_truncTotal_coe`), and the lowest-degree component of
+$`f(a)` is that polynomial evaluated at the linear parts of the $`a(i)`
+({forward}`MvPowerSeries.homogeneousComponent_subst_eq_coe_aeval`). In degree one no order
+hypothesis is needed, since a constant term contributes nothing
+({forward}`MvPowerSeries.homogeneousComponent_one_subst`). Homogeneous components and total-degree
+truncations also commute with variable renaming
+({forward}`MvPowerSeries.rename_homogeneousComponent`,
+{forward}`MvPowerSeries.rename_homogeneousComponentPolynomial`,
+{forward}`MvPowerSeries.rename_truncTotal`), and homogeneous components commute with setting
+variables to zero ({forward}`MvPowerSeries.killCompl_homogeneousComponent`).
 
-Products and powers of close series are close: the order of `x y - x' y'` is bounded through
-those of `x - x'` and `y - y'` (`MvPowerSeries.le_order_mul_sub_mul`), and if `x` and `y` have
-zero constant coefficient and `x - y` has order at least `n`, then `xᵏ - yᵏ` has order at least
-`n + k - 1` (`MvPowerSeries.le_order_pow_sub_pow`). Substitution is Lipschitz for the
-order: if every `a i` and `b i` has zero constant coefficient and `a i - b i` has order at least
-`n` for all `i`, then `f(a) - f(b)` has order at least `n + k - 1` when `f` has order at least `k`
-(`MvPowerSeries.le_order_subst_sub_subst`), and under the same hypotheses, in degrees at most `n`
-it agrees with the linear part `∑ᵢ fᵢ • (a i - b i)` of `f` applied to the differences
-(`MvPowerSeries.coeff_subst_sub_subst_of_degree_le`).
+Products and powers of close series are close: the order of $`x y - x' y'` is bounded through those
+of $`x - x'` and $`y - y'` ({forward}`MvPowerSeries.le_order_mul_sub_mul`), and if $`x` and $`y`
+have zero constant coefficient and $`x - y` has order at least $`n`, then $`x^k - y^k` has order at
+least $`n + k - 1` ({forward}`MvPowerSeries.le_order_pow_sub_pow`). Substitution is Lipschitz for
+the order: if every $`a(i)` and $`b(i)` has zero constant coefficient and $`a(i) - b(i)` has order
+at least $`n` for all $`i`, then $`f(a) - f(b)` has order at least $`n + k - 1` when $`f` has order
+at least $`k` ({forward}`MvPowerSeries.le_order_subst_sub_subst`), and under the same hypotheses, in
+degrees at most $`n` it agrees with the linear part $`\sum_i f_i \cdot (a(i) - b(i))` of $`f`
+applied to the differences ({forward}`MvPowerSeries.coeff_subst_sub_subst_of_degree_le`).
 
-Perturbing one entry `a s` by a series `e` of order at least `n ≥ 1` changes `f(a)` by `c e`, where
-`c` is the coefficient of `Xₛ` in `f`, up to terms of degree greater than `n`
-(`MvPowerSeries.le_order_subst_update_add_sub`). For a formal group law this says that
-`F(x + e, y) ≡ F(x, y) + e` to lowest order. The proof uses that below degree `n + 1`, multiplying
-`e` by a series `q` scales it by the constant coefficient of `q`
-(`MvPowerSeries.coeff_mul_eq_coeff_mul_constantCoeff_of_le_order`).
+Perturbing one entry $`a(s)` by a series $`e` of order at least $`n \ge 1` changes $`f(a)` by
+$`c e`, where $`c` is the coefficient of $`X_s` in $`f`, up to terms of degree greater than $`n`
+({forward}`MvPowerSeries.le_order_subst_update_add_sub`). For a formal group law this says that
+$`F(x + e, y) \equiv F(x, y) + e` to lowest order. The proof uses that below degree $`n + 1`,
+multiplying $`e` by a series $`q` scales it by the constant coefficient of $`q`
+({forward}`MvPowerSeries.coeff_mul_eq_coeff_mul_constantCoeff_of_le_order`).
 
-A series with order at least some `n ≠ 0` has zero constant coefficient
-(`MvPowerSeries.constantCoeff_eq_zero_of_le_order`).
-A common lower bound on the orders of two series bounds the orders of their sum and difference
-(`MvPowerSeries.le_order_add`, `MvPowerSeries.le_order_sub`), and one on finitely many series
-bounds the order of their sum (`MvPowerSeries.le_order_sum`). A sequence whose `n`-th and
-`(n + 1)`-st terms agree below degree `n` converges: some series agrees with its `n`-th term below
-degree `n` for every `n` (`MvPowerSeries.exists_forall_le_order_sub`). Over a ring,
-if `f` and `g` have zero constant coefficient and `k ≥ 2`, then the order of `f ^ k - g ^ k` is at
-least one more than that of `f - g`, hence strictly larger unless `f = g`, when both differences
-are `0` (`MvPowerSeries.order_sub_add_one_le_order_pow_sub_pow`).
-The degree-zero component of a series is its constant term
-(`MvPowerSeries.homogeneousComponent_zero`), in finitely many variables the degree-one component is
-`∑ⱼ cⱼ Xⱼ` with `cⱼ` the coefficient of `Xⱼ` (`MvPowerSeries.homogeneousComponent_one_eq_sum`),
-a constant series has no component in positive degree
-(`MvPowerSeries.homogeneousComponent_C_of_ne_zero`), the homogeneous components of a product are the
-convolutions of those of the factors (`MvPowerSeries.homogeneousComponent_mul`, and
-`MvPowerSeries.weightedHomogeneousComponent_mul` for weighted degrees), over a nontrivial semiring
-every coordinate variable has order one (`MvPowerSeries.order_X`), and over a nontrivial semiring
-without zero divisors `weightedOrder` and `order` multiply by `n` on `n`-th powers
-(`MvPowerSeries.weightedOrder_pow`, `MvPowerSeries.order_pow`); over any semiring, the zero
-weight assigns `0` to every nonzero series (`MvPowerSeries.weightedOrder_zero_weight`), scaling
-weights by `m ≠ 0` scales `weightedOrder` by `m` (`MvPowerSeries.weightedOrder_smul_weight`), and
-splitting off zero-weight variables preserves `weightedOrder`
-(`MvPowerSeries.weightedOrder_sumAlgEquiv`), while over a commutative semiring `weightedOrder`
-transforms naturally under variable renaming (`MvPowerSeries.weightedOrder_renameEquiv`).
+A series with order at least some $`n \ne 0` has zero constant coefficient
+({forward}`MvPowerSeries.constantCoeff_eq_zero_of_le_order`). A common lower bound on the orders of
+two series bounds the orders of their sum and difference ({forward}`MvPowerSeries.le_order_add`,
+{forward}`MvPowerSeries.le_order_sub`), and one on finitely many series bounds the order of their
+sum ({forward}`MvPowerSeries.le_order_sum`). A sequence whose $`n`-th and $`(n + 1)`-st terms agree
+below degree $`n` converges: some series agrees with its $`n`-th term below degree $`n` for every
+$`n` ({forward}`MvPowerSeries.exists_forall_le_order_sub`). Over a ring, if $`f` and $`g` have zero
+constant coefficient and $`k \ge 2`, then the order of $`f^k - g^k` is at least one more than that
+of $`f - g`, hence strictly larger unless $`f = g`, when both differences are $`0`
+({forward}`MvPowerSeries.order_sub_add_one_le_order_pow_sub_pow`). The degree-zero component of a
+series is its constant term ({forward}`MvPowerSeries.homogeneousComponent_zero`), in finitely many
+variables the degree-one component is $`\sum_j c_j X_j` with $`c_j` the coefficient of $`X_j`
+({forward}`MvPowerSeries.homogeneousComponent_one_eq_sum`), a constant series has no component in
+positive degree ({forward}`MvPowerSeries.homogeneousComponent_C_of_ne_zero`), the homogeneous
+components of a product are the convolutions of those of the factors
+({forward}`MvPowerSeries.homogeneousComponent_mul`, and
+{forward}`MvPowerSeries.weightedHomogeneousComponent_mul` for weighted degrees), over a nontrivial
+semiring every coordinate variable has order one ({forward}`MvPowerSeries.order_X`), and over a
+nontrivial semiring without zero divisors
+{name (full := MvPowerSeries.weightedOrder)}`weightedOrder` and {tactic}`order` multiply by $`n` on
+$`n`-th powers ({forward}`MvPowerSeries.weightedOrder_pow`, {forward}`MvPowerSeries.order_pow`);
+over any semiring, the zero weight assigns $`0` to every nonzero series
+({forward}`MvPowerSeries.weightedOrder_zero_weight`), scaling weights by $`m \ne 0` scales
+{name (full := MvPowerSeries.weightedOrder)}`weightedOrder` by $`m`
+({forward}`MvPowerSeries.weightedOrder_smul_weight`), and splitting off zero-weight variables
+preserves {name (full := MvPowerSeries.weightedOrder)}`weightedOrder`
+({forward}`MvPowerSeries.weightedOrder_sumAlgEquiv`), while over a commutative semiring
+{name (full := MvPowerSeries.weightedOrder)}`weightedOrder` transforms naturally under variable
+renaming ({forward}`MvPowerSeries.weightedOrder_renameEquiv`).
 
-For two-variable series with linear coefficients one, the degree-one component is `X + Y`.
-Over a ring, vanishing of the constant coefficient then puts the remainder after subtracting
-`X + Y` in order at least two. Vanishing on both blocks of a sum of variable types also gives
-order at least two (`MvPowerSeries.two_le_order_of_killCompl_sum_eq_zero`), using Mathlib's
-`MvPowerSeries.coeff_killCompl`. Over a commutative ring, whatever the constant coefficient of `f`,
-the linear part of `f(x, y)` is the sum of the linear parts of `x` and `y` whenever `x` and `y`
-have zero constant coefficient (`MvPowerSeries.homogeneousComponent_one_subst_pair`).
+For two-variable series with linear coefficients one, the degree-one component is $`X + Y`. Over a
+ring, vanishing of the constant coefficient then puts the remainder after subtracting $`X + Y` in
+order at least two. Vanishing on both blocks of a sum of variable types also gives order at least
+two ({forward}`MvPowerSeries.two_le_order_of_killCompl_sum_eq_zero`), using Mathlib's
+{name}`MvPowerSeries.coeff_killCompl`. Over a commutative ring, whatever the constant coefficient of
+$`f`, the linear part of $`f(x, y)` is the sum of the linear parts of $`x` and $`y` whenever $`x`
+and $`y` have zero constant coefficient
+({forward}`MvPowerSeries.homogeneousComponent_one_subst_pair`).
 
-For a separate-variable substitution `F(φ(X_1), φ(X_2), …)` with `φ = a X + O(X²)`, the linear
-part of `φ(X_i)` is `a X_i` (`PowerSeries.homogeneousComponent_one_toMvPowerSeries`), so the
-degree-`p` component of the substitution is `aᵖ` times that of `F` when `p ≤ ord F`
-(`MvPowerSeries.homogeneousComponent_subst_toMvPowerSeries`,
-`MvPowerSeries.coeff_subst_toMvPowerSeries_of_le_order`). For a tangent coordinate `a = 1` these
-components are unchanged
-(`MvPowerSeries.homogeneousComponent_subst_toMvPowerSeries_of_coeff_one_eq_one`), and if `a` is
-not a zero divisor and `R → S` is injective, the substitution preserves the order
-(`MvPowerSeries.order_subst_toMvPowerSeries`).
+For a separate-variable substitution $`F(\varphi(X_1), \varphi(X_2), \ldots)` with
+$`\varphi = a X + O(X^2)`, the linear part of $`\varphi(X_i)` is $`a X_i`
+({forward}`PowerSeries.homogeneousComponent_one_toMvPowerSeries`), so the degree-$`p` component of
+the substitution is $`a^p` times that of $`F` when $`p \le \operatorname{ord} F`
+({forward}`MvPowerSeries.homogeneousComponent_subst_toMvPowerSeries`,
+{forward}`MvPowerSeries.coeff_subst_toMvPowerSeries_of_le_order`). For a tangent coordinate $`a = 1`
+these components are unchanged
+({forward}`MvPowerSeries.homogeneousComponent_subst_toMvPowerSeries_of_coeff_one_eq_one`), and if
+$`a` is not a zero divisor and $`R \to S` is injective, the substitution preserves the order
+({forward}`MvPowerSeries.order_subst_toMvPowerSeries`).
+
+[LeastValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/LeastValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -122,13 +135,13 @@ section AddSub
 
 variable {σ R : Type*} {n : ℕ∞}
 
-/-- A power series has order at least `n` exactly when all its coefficients in total degree
-less than `n` vanish. -/
+/-- A power series has order at least {lean}`n` exactly when all its coefficients in total degree
+less than {lean}`n` vanish. -/
 theorem le_order_iff [Semiring R] {f : MvPowerSeries σ R} :
     n ≤ f.order ↔ ∀ d : σ →₀ ℕ, (d.degree : ℕ∞) < n → coeff d f = 0 :=
   ⟨fun h _ hd ↦ coeff_of_lt_order (lt_of_lt_of_le hd h), le_order⟩
 
-/-- A series of order at least some `n ≠ 0` has zero constant coefficient. -/
+/-- A series of order at least some $`n \ne 0` has zero constant coefficient. -/
 theorem constantCoeff_eq_zero_of_le_order [Semiring R] {f : MvPowerSeries σ R} (hn : n ≠ 0)
     (h : n ≤ f.order) : constantCoeff f = 0 :=
   one_le_order_iff_constCoeff_eq_zero.mp (h.trans' (Order.one_le_iff_ne_zero.mpr hn))
@@ -150,9 +163,9 @@ theorem le_order_sub [Ring R] {f g : MvPowerSeries σ R} (hf : n ≤ f.order)
   rw [sub_eq_add_neg]
   exact le_order_add hf (by rwa [order_neg])
 
-/-- **Limits of Cauchy sequences for the order.** If consecutive terms of a sequence of
-multivariate power series agree below total degree `n`, then there is a power series agreeing with
-its `n`-th term below total degree `n` for every `n`. -/
+/-- *Limits of Cauchy sequences for the order.* If consecutive terms of a sequence of
+multivariate power series agree below total degree $`n`, then there is a power series agreeing with
+its $`n`-th term below total degree $`n` for every $`n`. -/
 theorem exists_forall_le_order_sub [Ring R] {f : ℕ → MvPowerSeries σ R}
     (hf : ∀ n : ℕ, (n : ℕ∞) ≤ (f (n + 1) - f n).order) :
     ∃ g : MvPowerSeries σ R, ∀ n : ℕ, (n : ℕ∞) ≤ (g - f n).order := by
@@ -180,20 +193,21 @@ section Powers
 
 variable {σ R : Type*} [Semiring R] {f : MvPowerSeries σ R}
 
-/-- Over a nontrivial semiring, every coordinate indeterminate `X i` has order `1`. -/
+/-- Over a nontrivial semiring, every coordinate indeterminate $`X(i)` has order $`1`. -/
 @[simp]
 theorem order_X [Nontrivial R] (i : σ) : (X i : MvPowerSeries σ R).order = 1 := by
   rw [X_def, order_monomial_of_ne_zero one_ne_zero, Finsupp.degree_single, Nat.cast_one]
 
-/-- Over a nontrivial semiring without zero divisors, `weightedOrder` multiplies by `n` on `n`-th
-powers. -/
+/-- Over a nontrivial semiring without zero divisors, {name}`weightedOrder` multiplies by {lean}`n`
+on {lean}`n`-th powers. -/
 theorem weightedOrder_pow [NoZeroDivisors R] [Nontrivial R] (w : σ → ℕ) (f : MvPowerSeries σ R)
     (n : ℕ) : (f ^ n).weightedOrder w = n • f.weightedOrder w := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, weightedOrder_mul, ih, add_nsmul, one_nsmul]
 
-/-- Over a nontrivial semiring without zero divisors, `order` multiplies by `n` on `n`-th powers. -/
+/-- Over a nontrivial semiring without zero divisors, {name}`order` multiplies by {lean}`n` on
+{lean}`n`-th powers. -/
 theorem order_pow [NoZeroDivisors R] [Nontrivial R] (f : MvPowerSeries σ R) (n : ℕ) :
     (f ^ n).order = n • f.order :=
   weightedOrder_pow _ f n
@@ -207,8 +221,8 @@ theorem homogeneousComponent_one_X (i : σ) :
   rw [coeff_homogeneousComponent, coeff_X]
   split_ifs with h₁ h₂ h₂ <;> simp_all
 
-/-- In finitely many variables, the degree-one homogeneous component of `f` is `∑ⱼ cⱼ Xⱼ`, where
-`cⱼ` is the coefficient of `Xⱼ` in `f`. -/
+/-- In finitely many variables, the degree-one homogeneous component of {lean}`f` is
+$`\sum_j c_j X_j`, where $`c_j` is the coefficient of $`X_j` in {lean}`f`. -/
 theorem homogeneousComponent_one_eq_sum [Fintype σ] (f : MvPowerSeries σ R) :
     homogeneousComponent 1 f = ∑ j, C (coeff (Finsupp.single j 1) f) * X j := by
   classical
@@ -224,8 +238,8 @@ theorem homogeneousComponent_one_eq_sum [Fintype σ] (f : MvPowerSeries σ R) :
       simp at hd
     simp [hj]
 
-/-- In one variable, the degree-one homogeneous component of `f` is `c X`, where `c` is the
-coefficient of `X` in `f`. -/
+/-- In one variable, the degree-one homogeneous component of {lean}`f` is $`c X`, where $`c` is the
+coefficient of {name}`X` in {lean}`f`. -/
 theorem homogeneousComponent_one_eq_C_mul_X (f : MvPowerSeries Unit R) :
     homogeneousComponent 1 f = C (coeff (Finsupp.single () 1) f) * X () := by
   simpa using homogeneousComponent_one_eq_sum f
@@ -236,7 +250,8 @@ theorem constantCoeff_homogeneousComponent {p : ℕ} (hp : p ≠ 0) (f : MvPower
     constantCoeff (homogeneousComponent p f) = 0 := by
   simp [← coeff_zero_eq_constantCoeff_apply, coeff_homogeneousComponent, hp.symm]
 
-/-- A series of order at least `n` without degree-`n` component has order at least `n + 1`. -/
+/-- A series of order at least {lean}`n` without degree-{lean}`n` component has order at least
+$`n + 1`. -/
 theorem succ_le_order_of_homogeneousComponent_eq_zero {n : ℕ} (hn : n ≤ f.order)
     (h : homogeneousComponent n f = 0) : ((n + 1 : ℕ) : ℕ∞) ≤ f.order := by
   refine nat_le_order fun d hd ↦ ?_
@@ -260,8 +275,8 @@ theorem homogeneousComponent_pow_of_le_order {p : ℕ} (hf : p ≤ f.order) (n :
         (nsmul_le_nsmul_right hf n).trans (le_order_pow n)
     rw [pow_succ, Nat.succ_mul, homogeneousComponent_mul_of_le_order hn hf, ih, pow_succ]
 
-/-- For a series without constant coefficient, the degree-`n` component of its `n`-th power is the
-`n`-th power of its linear part. -/
+/-- For a series without constant coefficient, the degree-{lean}`n` component of its {lean}`n`-th
+power is the {lean}`n`-th power of its linear part. -/
 theorem homogeneousComponent_pow_of_constantCoeff_eq_zero (hf : constantCoeff f = 0) (n : ℕ) :
     homogeneousComponent n (f ^ n) = homogeneousComponent 1 f ^ n := by
   simpa using homogeneousComponent_pow_of_le_order (p := 1)
@@ -274,7 +289,7 @@ section WeightedOrder
 variable {σ τ R : Type*}
 
 open scoped Classical in
-/-- A nonzero power series has weighted order `0` with respect to the zero weight. -/
+/-- A nonzero power series has weighted order $`0` with respect to the zero weight. -/
 theorem weightedOrder_zero_weight [Semiring R] (f : MvPowerSeries σ R) :
     f.weightedOrder 0 = if f = 0 then (⊤ : ℕ∞) else 0 := by
   by_cases hf : f = 0; · subst hf; simp
@@ -283,7 +298,7 @@ theorem weightedOrder_zero_weight [Semiring R] (f : MvPowerSeries σ R) :
   rw [ite_eq_right hf]
   exact le_antisymm ((weightedOrder_le 0 hd).trans_eq (by simp [Finsupp.weight_apply])) bot_le
 
-/-- Scaling a weight vector by `m ≠ 0` multiplies `weightedOrder` by `m`. -/
+/-- Scaling a weight vector by $`m \ne 0` multiplies {name}`weightedOrder` by {lean}`m`. -/
 theorem weightedOrder_smul_weight [Semiring R] (f : MvPowerSeries σ R) {m : ℕ} (hm : m ≠ 0)
     (w : σ → ℕ) : f.weightedOrder (m • w) = m • f.weightedOrder w := by
   by_cases hf : f = 0; · subst hf; simp [hm]
@@ -311,7 +326,7 @@ private theorem weightedOrder_rename_le [CommSemiring R] (e : σ ≃ τ) (w : τ
   apply coeff_eq_zero_of_lt_weightedOrder (w ∘ e)
   rwa [← hx, Finsupp.equivMapDomain_eq_mapDomain, Finsupp.weight_mapDomain] at hd
 
-/-- Variable renaming pulls back `weightedOrder` along precomposition of weights. -/
+/-- Variable renaming pulls back {name}`weightedOrder` along precomposition of weights. -/
 @[simp↓] -- Apply before simp unfolds the action of `renameEquiv` to `rename`.
 theorem weightedOrder_renameEquiv [CommSemiring R] (e : σ ≃ τ) (w : τ → ℕ)
     (f : MvPowerSeries σ R) : (renameEquiv R e f).weightedOrder w = f.weightedOrder (w ∘ e) :=
@@ -319,7 +334,7 @@ theorem weightedOrder_renameEquiv [CommSemiring R] (e : σ ≃ τ) (w : τ → �
     weightedOrder_rename_le (R := R) e.symm (w ∘ e) (renameEquiv R e f))
     (weightedOrder_rename_le e w f)
 
-/-- Variables with weight zero are absorbed into the coefficient ring via `sumAlgEquiv`. -/
+/-- Variables with weight zero are absorbed into the coefficient ring via {name}`sumAlgEquiv`. -/
 theorem weightedOrder_sumAlgEquiv [Semiring R] {w : σ ⊕ τ → ℕ} (hw : ∀ j, w (.inr j) = 0)
     (f : MvPowerSeries (σ ⊕ τ) R) :
     (sumAlgEquiv ℕ R σ τ f).weightedOrder (w ∘ .inl) = f.weightedOrder w := by
@@ -364,7 +379,7 @@ theorem homogeneousComponent_C_of_ne_zero {p : ℕ} (hp : p ≠ 0) (r : R) :
   rw [coeff_homogeneousComponent, coeff_C, map_zero]
   split_ifs with hd h0 <;> simp_all
 
-/-- **The weighted homogeneous components of a product** are the convolutions of those of the
+/-- *The weighted homogeneous components of a product* are the convolutions of those of the
 factors. -/
 theorem weightedHomogeneousComponent_mul (w : σ → ℕ) (n : ℕ) (f g : MvPowerSeries σ R) :
     weightedHomogeneousComponent w n (f * g) =
@@ -381,7 +396,7 @@ theorem weightedHomogeneousComponent_mul (w : σ → ℕ) (n : ℕ) (f g : MvPow
   simp only [ite_zero_mul_ite_zero, hpair, Finset.sum_ite_eq, Finset.mem_antidiagonal,
     ← Finset.mem_antidiagonal.mp hq, map_add]
 
-/-- **The homogeneous components of a product** are the convolutions of those of the factors. -/
+/-- *The homogeneous components of a product* are the convolutions of those of the factors. -/
 theorem homogeneousComponent_mul (n : ℕ) (f g : MvPowerSeries σ R) :
     homogeneousComponent n (f * g) =
       ∑ p ∈ Finset.antidiagonal n, homogeneousComponent p.1 f * homogeneousComponent p.2 g :=
@@ -411,8 +426,8 @@ theorem homogeneousComponent_prod_of_le_order {ι : Type*} (s : Finset ι)
       homogeneousComponent_mul_of_le_order (hf a (Finset.mem_insert_self a s)) hs,
       ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
 
-/-- The monomial `aᵈ = ∏ᵢ (a i) ^ (d i)` in series without constant coefficient has order at least
-the degree of `d`. -/
+/-- The monomial $`a^d = \prod_i a(i)^{d(i)}` in series without constant coefficient has order at
+least the degree of {lean}`d`. -/
 theorem degree_le_order_prod_pow {ι : Type*} {a : ι → MvPowerSeries σ R}
     (ha₀ : ∀ i, constantCoeff (a i) = 0) (d : ι →₀ ℕ) :
     (d.degree : ℕ∞) ≤ (d.prod fun i k ↦ a i ^ k).order := by
@@ -421,8 +436,8 @@ theorem degree_le_order_prod_pow {ι : Type*} {a : ι → MvPowerSeries σ R}
   refine (Finset.sum_le_sum fun i _ ↦ ?_).trans (le_order_prod _ _)
   simpa using le_order_pow_of_constantCoeff_eq_zero (d i) (ha₀ i)
 
-/-- The degree-`|d|` component of the monomial `aᵈ = ∏ᵢ (a i) ^ (d i)` in series without constant
-coefficient is the same monomial in their linear parts. -/
+/-- The degree-$`|d|` component of the monomial $`a^d = \prod_i a(i)^{d(i)}` in series without
+constant coefficient is the same monomial in their linear parts. -/
 theorem homogeneousComponent_degree_prod_pow {ι : Type*} {a : ι → MvPowerSeries σ R}
     (ha₀ : ∀ i, constantCoeff (a i) = 0) (d : ι →₀ ℕ) :
     homogeneousComponent d.degree (d.prod fun i k ↦ a i ^ k) =
@@ -433,10 +448,10 @@ theorem homogeneousComponent_degree_prod_pow {ι : Type*} {a : ι → MvPowerSer
       homogeneousComponent_pow_of_constantCoeff_eq_zero (ha₀ i) _
   · simpa using le_order_pow_of_constantCoeff_eq_zero (d i) (ha₀ i)
 
-/-- Let the series `G j` have zero constant coefficient, and suppose their linear parts span
-`s x • X x` over `A` for each variable `x` occurring in `d`. Then some polynomial `P` over `A`,
-evaluated at the `G j`, makes `F * P(G)` have coefficient `constantCoeff F * ∏ x, s x ^ d x` at
-the multidegree `d`. -/
+/-- Let the series $`G(j)` have zero constant coefficient, and suppose their linear parts span
+$`s x \cdot X x` over {lean}`A` for each variable $`x` occurring in {lean}`d`. Then some polynomial
+$`P` over {lean}`A`, evaluated at the $`G(j)`, makes $`F \cdot P(G)` have coefficient
+$`\operatorname{constantCoeff}(F) \cdot \prod_x s(x)^{d(x)}` at the multidegree {lean}`d`. -/
 theorem exists_coeff_mul_aeval_eq_of_mem_span_homogeneousComponent_one {A ι : Type*}
     [CommSemiring A] [Algebra A R] (F : MvPowerSeries σ R) {G : ι → MvPowerSeries σ R}
     (hG : ∀ j, constantCoeff (G j) = 0) (d : σ →₀ ℕ) {s : σ → R}
@@ -496,9 +511,9 @@ theorem HasSubst.homogeneousComponent_one {a : σ → MvPowerSeries τ S} (ha : 
     split_ifs at hs
     exacts [hs, (hs rfl).elim]
 
-/-- **The lowest-degree component of a substitution.** If `f` has order at least `p` and the series
-`a i` have zero constant coefficient, the degree-`p` component of `f(a)` is the degree-`p` component
-of `f` evaluated at the linear parts of the `a i`. -/
+/-- *The lowest-degree component of a substitution.* If {lean}`f` has order at least {lean}`p` and
+the series $`a(i)` have zero constant coefficient, the degree-{lean}`p` component of $`f(a)` is the
+degree-{lean}`p` component of {lean}`f` evaluated at the linear parts of the $`a(i)`. -/
 theorem homogeneousComponent_subst_of_le_order {f : MvPowerSeries σ R} {p : ℕ}
     (hf : p ≤ f.order) {a : σ → MvPowerSeries τ S} (ha : HasSubst a)
     (ha₀ : ∀ i, constantCoeff (a i) = 0) :
@@ -523,9 +538,9 @@ theorem homogeneousComponent_subst_of_le_order {f : MvPowerSeries σ R} {p : ℕ
         ite_eq_right (hd ▸ he), smul_zero]
     · rw [zero_smul]
 
-/-- **The linear part of a substitution.** If the series `a i` have zero constant coefficient, the
-linear part of `f(a)` is the linear part of `f` evaluated at the linear parts of the `a i`; the
-constant term of `f` contributes nothing in degree one. -/
+/-- *The linear part of a substitution.* If the series $`a(i)` have zero constant coefficient, the
+linear part of $`f(a)` is the linear part of {lean}`f` evaluated at the linear parts of the $`a(i)`;
+the constant term of {lean}`f` contributes nothing in degree one. -/
 theorem homogeneousComponent_one_subst (f : MvPowerSeries σ R) {a : σ → MvPowerSeries τ S}
     (ha : HasSubst a) (ha₀ : ∀ i, constantCoeff (a i) = 0) :
     homogeneousComponent 1 (f.subst a) =
@@ -569,7 +584,7 @@ section Polynomial
 
 variable {σ τ R : Type*} [Finite σ]
 
-/-- The degree-`n` homogeneous component of a power series in finitely many variables, as a
+/-- The degree-{lean}`n` homogeneous component of a power series in finitely many variables, as a
 polynomial. -/
 noncomputable def homogeneousComponentPolynomial [CommSemiring R] (n : ℕ)
     (f : MvPowerSeries σ R) :
@@ -586,7 +601,8 @@ theorem coe_homogeneousComponentPolynomial [CommSemiring R] (n : ℕ) (f : MvPow
   · exact coeff_truncTotal _ (by omega)
   · rfl
 
-/-- The degree-`n` homogeneous polynomial retains exactly the coefficients of total degree `n`. -/
+/-- The degree-{lean}`n` homogeneous polynomial retains exactly the coefficients of total degree
+{lean}`n`. -/
 theorem coeff_homogeneousComponentPolynomial [CommSemiring R] (n : ℕ) (d : σ →₀ ℕ)
     (f : MvPowerSeries σ R) :
     (homogeneousComponentPolynomial n f).coeff d = if d.degree = n then coeff d f else 0 := by
@@ -597,8 +613,8 @@ theorem isHomogeneous_homogeneousComponentPolynomial [CommSemiring R] (n : ℕ)
     (homogeneousComponentPolynomial n f).IsHomogeneous n :=
   MvPolynomial.homogeneousComponent_isHomogeneous _ _
 
-/-- The total-degree truncation `truncTotal N f` decomposes as the sum of the polynomial
-homogeneous components of `f` of degree `< N`. -/
+/-- The total-degree truncation {lean}`truncTotal N f` decomposes as the sum of the polynomial
+homogeneous components of {lean}`f` of degree $`< N`. -/
 theorem truncTotal_eq_sum_homogeneousComponentPolynomial [CommSemiring R] (N : ℕ)
     (f : MvPowerSeries σ R) :
     truncTotal N f = ∑ m ∈ Finset.range N, homogeneousComponentPolynomial m f := by
@@ -607,7 +623,8 @@ theorem truncTotal_eq_sum_homogeneousComponentPolynomial [CommSemiring R] (N : �
   exact Finset.sum_congr rfl fun m _ ↦ by
     rw [MvPolynomial.coeToMvPowerSeries.ringHom_apply, coe_homogeneousComponentPolynomial]
 
-/-- Truncating an `n`-truncation at total degree `m ≤ n` recovers the `m`-truncation. -/
+/-- Truncating an {lean}`n`-truncation at total degree $`m \le n` recovers the {lean}`m`-truncation.
+-/
 theorem truncTotal_truncTotal_coe [CommSemiring R] {m n : ℕ} (h : m ≤ n)
     (f : MvPowerSeries σ R) :
     truncTotal m (truncTotal n f : MvPowerSeries σ R) = truncTotal m f := by
@@ -617,7 +634,7 @@ theorem truncTotal_truncTotal_coe [CommSemiring R] {m n : ℕ} (h : m ≤ n)
       coeff_truncTotal _ (hd.trans_le h)]
   · rw [coeff_truncTotal_eq_zero _ (not_lt.mp hd), coeff_truncTotal_eq_zero _ (not_lt.mp hd)]
 
-/-- Variable renaming commutes with `homogeneousComponentPolynomial`. -/
+/-- Variable renaming commutes with {name}`homogeneousComponentPolynomial`. -/
 theorem rename_homogeneousComponentPolynomial [Finite τ] [CommSemiring R] (e : σ → τ) (m : ℕ)
     (f : MvPowerSeries σ R) :
     MvPolynomial.rename e (homogeneousComponentPolynomial m f) =
@@ -626,7 +643,7 @@ theorem rename_homogeneousComponentPolynomial [Finite τ] [CommSemiring R] (e : 
   rw [← rename_coe, coe_homogeneousComponentPolynomial, coe_homogeneousComponentPolynomial,
     rename_homogeneousComponent]
 
-/-- Variable renaming commutes with `truncTotal`. -/
+/-- Variable renaming commutes with {name}`truncTotal`. -/
 theorem rename_truncTotal [Finite τ] [CommSemiring R] (e : σ → τ) (N : ℕ)
     (f : MvPowerSeries σ R) :
     MvPolynomial.rename e (truncTotal N f) = truncTotal N (rename e f) := by
@@ -634,9 +651,9 @@ theorem rename_truncTotal [Finite τ] [CommSemiring R] (e : σ → τ) (N : ℕ)
   rw [← rename_coe, truncTotal_eq_sum, truncTotal_eq_sum, map_sum]
   exact Finset.sum_congr rfl fun m _ ↦ rename_homogeneousComponent e m f
 
-/-- If `f` vanishes below degree `n` and the series `a i` have no constant term, the degree-`n`
-part of `f(a)` is the polynomial degree-`n` part of `f` evaluated at polynomials `l i` equal to the
-linear parts of the `a i`. -/
+/-- If {lean}`f` vanishes below degree {lean}`n` and the series $`a(i)` have no constant term, the
+degree-{lean}`n` part of $`f(a)` is the polynomial degree-{lean}`n` part of {lean}`f` evaluated at
+polynomials $`l(i)` equal to the linear parts of the $`a(i)`. -/
 theorem homogeneousComponent_subst_eq_coe_aeval {S : Type*} [CommRing R] [CommRing S]
     [Algebra R S] {n : ℕ} {f : MvPowerSeries σ R} (hn : n ≤ f.order)
     {a : σ → MvPowerSeries τ S} (ha₀ : ∀ i, constantCoeff (a i) = 0)
@@ -660,8 +677,8 @@ section Ring
 
 variable [Ring R]
 
-/-- The order of `x y - x' y'` is at least the smaller of the orders of `(x - x') y` and
-`x' (y - y')`. -/
+/-- The order of $`x y - x' y'` is at least the smaller of the orders of $`(x - x') y` and
+$`x'(y - y')`. -/
 theorem le_order_mul_sub_mul {x x' y y' : MvPowerSeries τ R} {m : ℕ∞}
     (h₁ : m ≤ (x - x').order + y.order) (h₂ : m ≤ x'.order + (y - y').order) :
     m ≤ (x * y - x' * y').order := by
@@ -669,8 +686,8 @@ theorem le_order_mul_sub_mul {x x' y y' : MvPowerSeries τ R} {m : ℕ∞}
     rw [sub_mul, mul_sub, sub_add_sub_cancel]]
   exact le_order_add (h₁.trans le_order_mul) (h₂.trans le_order_mul)
 
-/-- If `x - y` has order at least `n` and `x`, `y` have zero constant coefficient, then
-`xᵏ - yᵏ` has order at least `n + k - 1`. -/
+/-- If $`x - y` has order at least {lean}`n` and {lean}`x`, {lean}`y` have zero constant
+coefficient, then $`x^k - y^k` has order at least $`n + k - 1`. -/
 theorem le_order_pow_sub_pow {x y : MvPowerSeries τ R} (hx : constantCoeff x = 0)
     (hy : constantCoeff y = 0) (hxy : (n : ℕ∞) ≤ (x - y).order) {k : ℕ} :
     ((n + k - 1 : ℕ) : ℕ∞) ≤ (x ^ k - y ^ k).order := by
@@ -683,9 +700,9 @@ theorem le_order_pow_sub_pow {x y : MvPowerSeries τ R} (hx : constantCoeff x = 
     · exact_mod_cast (by omega : n + (k + 1) - 1 ≤ n + k - 1 + 1)
     · exact_mod_cast (by omega : n + (k + 1) - 1 ≤ k + n)
 
-/-- If `f` and `g` have zero constant coefficient and `2 ≤ k`, then the order of `f ^ k - g ^ k`
-is at least one more than that of `f - g`. It is strictly larger unless `f = g`, when both
-differences are `0` and have order `⊤`. -/
+/-- If {lean}`f` and {lean}`g` have zero constant coefficient and $`2 \le k`, then the order of
+$`f^k - g^k` is at least one more than that of $`f - g`. It is strictly larger unless $`f = g`, when
+both differences are $`0` and have order {lean}`(⊤ : ℕ∞)`. -/
 theorem order_sub_add_one_le_order_pow_sub_pow {f g : MvPowerSeries σ R}
     (hf : constantCoeff f = 0) (hg : constantCoeff g = 0) {k : ℕ} (hk : 2 ≤ k) :
     (f - g).order + 1 ≤ (f ^ k - g ^ k).order := by
@@ -701,9 +718,9 @@ end Ring
 
 variable [CommRing R]
 
-/-- **Monomials in close arguments are closer.** If the series `a i` and `b i` have zero constant
-coefficient and `a i - b i` has order at least `n` for every `i`, then the monomials
-`aᵈ` and `bᵈ` differ by a series of order at least `n + |d| - 1`. -/
+/-- *Monomials in close arguments are closer.* If the series $`a(i)` and $`b(i)` have zero constant
+coefficient and $`a(i) - b(i)` has order at least {lean}`n` for every $`i`, then the monomials
+$`a^d` and $`b^d` differ by a series of order at least $`n + |d| - 1`. -/
 theorem le_order_prod_pow_sub_prod_pow {ι : Type*} {a b : ι → MvPowerSeries τ R}
     (ha₀ : ∀ i, constantCoeff (a i) = 0) (hb₀ : ∀ i, constantCoeff (b i) = 0)
     (hab : ∀ i, (n : ℕ∞) ≤ (a i - b i).order) (d : ι →₀ ℕ) :
@@ -724,9 +741,9 @@ theorem le_order_prod_pow_sub_prod_pow {ι : Type*} {a b : ι → MvPowerSeries 
     · exact_mod_cast (by omega : n + (k + f.degree) - 1 ≤ n + k - 1 + f.degree)
     · exact_mod_cast (by omega : n + (k + f.degree) - 1 ≤ k + (n + f.degree - 1))
 
-/-- **Substitution is Lipschitz for the order.** Let `H` have order at least `k`, and let the
-series `a i` and `b i` have zero constant coefficient, with `a i - b i` of order at least `n`.
-Then `H(a) - H(b)` has order at least `n + k - 1`. -/
+/-- *Substitution is Lipschitz for the order.* Let {lean}`H` have order at least {lean}`k`, and let
+the series $`a(i)` and $`b(i)` have zero constant coefficient, with $`a(i) - b(i)` of order at least
+{lean}`n`. Then $`H(a) - H(b)` has order at least $`n + k - 1`. -/
 theorem le_order_subst_sub_subst {S : Type*} [CommRing S] [Algebra R S]
     {H : MvPowerSeries σ R} {k : ℕ} (hH : (k : ℕ∞) ≤ H.order) {a b : σ → MvPowerSeries τ S}
     (ha : HasSubst a) (hb : HasSubst b)
@@ -743,10 +760,10 @@ theorem le_order_subst_sub_subst {S : Type*} [CommRing S] [Algebra R S]
   · rw [coeff_of_lt_order ((le_order_prod_pow_sub_prod_pow ha₀ hb₀ hab d).trans_lt'
       (by exact_mod_cast (by omega : e.degree < n + d.degree - 1))), smul_zero]
 
-/-- **The linear part of a difference of substitutions.** If the series `a i` and `b i` have zero
-constant coefficient and `a i - b i` has order at least `n`, then in degrees at most `n` the
-coefficients of `H(a) - H(b)` are those of `∑ᵢ hᵢ • (a i - b i)`, where `hᵢ` is the coefficient
-of `Xᵢ` in `H`. -/
+/-- *The linear part of a difference of substitutions.* If the series $`a(i)` and $`b(i)` have zero
+constant coefficient and $`a(i) - b(i)` has order at least {lean}`n`, then in degrees at most
+{lean}`n` the coefficients of $`H(a) - H(b)` are those of $`\sum_i h_i \cdot (a(i) - b(i))`, where
+$`h_i` is the coefficient of $`X_i` in {lean}`H`. -/
 theorem coeff_subst_sub_subst_of_degree_le {S : Type*} [CommRing S] [Algebra R S] [Fintype σ]
     (H : MvPowerSeries σ R) {a b : σ → MvPowerSeries τ S}
     (ha₀ : ∀ i, constantCoeff (a i) = 0) (hb₀ : ∀ i, constantCoeff (b i) = 0)
@@ -775,8 +792,8 @@ theorem coeff_subst_sub_subst_of_degree_le {S : Type*} [CommRing S] [Algebra R S
 
 end Differences
 
-/-- Below degree `n + 1`, multiplying a series `e` of order at least `n` by `q` scales it by the
-constant coefficient of `q`. -/
+/-- Below degree $`n + 1`, multiplying a series {lean}`e` of order at least {lean}`n` by {lean}`q`
+scales it by the constant coefficient of {lean}`q`. -/
 theorem coeff_mul_eq_coeff_mul_constantCoeff_of_le_order {σ R : Type*} [Semiring R]
     {e : MvPowerSeries σ R} {n : ℕ} (he : n ≤ e.order) (q : MvPowerSeries σ R) {m : σ →₀ ℕ}
     (hm : m.degree ≤ n) :
@@ -794,10 +811,10 @@ section Perturbation
 
 variable {σ τ R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **Monomials of a perturbed substitution.** If `b` agrees with `a` except that
-`b s = a s + e`, and all the series `a t` and `b t` have zero constant coefficient, then each
-monomial in `b` differs from the same monomial in `a` by `e * Q d`, where the constant coefficient
-of `Q d` is `1` for the monomial `Xₛ` and `0` otherwise. -/
+/-- *Monomials of a perturbed substitution.* If {lean}`b` agrees with {lean}`a` except that
+{lean}`b s = a s + e`, and all the series $`a(t)` and $`b(t)` have zero constant coefficient, then
+each monomial in {lean}`b` differs from the same monomial in {lean}`a` by $`e \cdot Q(d)`, where the
+constant coefficient of $`Q(d)` is $`1` for the monomial $`X_s` and $`0` otherwise. -/
 private theorem exists_prod_pow_eq_add_mul_constantCoeff [DecidableEq σ]
     {a b : σ → MvPowerSeries τ S} (ha₀ : ∀ t, constantCoeff (a t) = 0) {s : σ}
     {e : MvPowerSeries τ S} (hbs : b s = a s + e) (hb : ∀ t ≠ s, b t = a t)
@@ -843,10 +860,10 @@ private theorem exists_prod_pow_eq_add_mul_constantCoeff [DecidableEq σ]
         simp [hc]
   exact ⟨Q, hQ, hQ₀⟩
 
-/-- **The lowest-order effect of perturbing a substitution.** Let the series `a t` have zero
-constant coefficient, and perturb the entry `a s` by a series `e` of order at least `n ≥ 1`. Then
-`f(a)` changes by `c e`, where `c` is the coefficient of `Xₛ` in `f`, up to terms of degree greater
-than `n`. -/
+/-- *The lowest-order effect of perturbing a substitution.* Let the series $`a(t)` have zero
+constant coefficient, and perturb the entry {lean}`a s` by a series {lean}`e` of order at least
+$`n \ge 1`. Then $`f(a)` changes by $`c e`, where $`c` is the coefficient of $`X_s` in {lean}`f`, up
+to terms of degree greater than {lean}`n`. -/
 theorem le_order_subst_update_add_sub [DecidableEq σ] (f : MvPowerSeries σ R)
     {a : σ → MvPowerSeries τ S} (ha : HasSubst a) (ha₀ : ∀ t, constantCoeff (a t) = 0) (s : σ)
     {e : MvPowerSeries τ S} {n : ℕ} (hn : n ≠ 0) (he : n ≤ e.order) :
@@ -888,7 +905,7 @@ open Finsupp
 variable {R : Type*} {f : MvPowerSeries (Fin 2) R}
 
 /-- A series whose two linear coefficients are one has degree-one homogeneous component
-`X + Y`, independently of its constant coefficient. -/
+$`X + Y`, independently of its constant coefficient. -/
 theorem homogeneousComponent_one_eq_X_add_X [Semiring R]
     (hX : coeff (single 0 1) f = 1) (hY : coeff (single 1 1) f = 1) :
     homogeneousComponent 1 f = X 0 + X 1 := by
@@ -898,8 +915,8 @@ section Ring
 
 variable [Ring R]
 
-/-- A power series in two variables with zero constant coefficient and linear part `X + Y` differs
-from `X + Y` by a series of order at least two. -/
+/-- A power series in two variables with zero constant coefficient and linear part $`X + Y` differs
+from $`X + Y` by a series of order at least two. -/
 theorem two_le_order_sub_X_add_X (h₀ : f.constantCoeff = 0)
     (hX : coeff (single 0 1) f = 1) (hY : coeff (single 1 1) f = 1) :
     2 ≤ (f - (X 0 + X 1)).order := by
@@ -939,8 +956,8 @@ section CommRing
 
 variable {τ S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- If `f` has linear part `X + Y`, the linear part of `f(x, y)` is the sum of the linear parts
-of `x` and `y`, for `x` and `y` without constant coefficient. -/
+/-- If {lean}`f` has linear part $`X + Y`, the linear part of $`f(x, y)` is the sum of the linear
+parts of {lean}`x` and {lean}`y`, for {lean}`x` and {lean}`y` without constant coefficient. -/
 theorem homogeneousComponent_one_subst_pair
     (hX : coeff (single 0 1) f = 1) (hY : coeff (single 1 1) f = 1) {x y : MvPowerSeries τ S}
     (hx : constantCoeff x = 0) (hy : constantCoeff y = 0) :
@@ -961,8 +978,8 @@ namespace PowerSeries
 
 variable {σ R : Type*} [CommSemiring R]
 
-/-- The linear part of a one-variable power series placed in the variable `i` is its linear
-coefficient times `X i`. -/
+/-- The linear part of a one-variable power series placed in the variable {lean}`i` is its linear
+coefficient times $`X(i)`. -/
 theorem homogeneousComponent_one_toMvPowerSeries (φ : R⟦X⟧) (i : σ) :
     MvPowerSeries.homogeneousComponent 1 (φ.toMvPowerSeries i) =
       MvPowerSeries.C (coeff 1 φ) * MvPowerSeries.X i := by
@@ -976,9 +993,10 @@ namespace MvPowerSeries
 
 variable {σ R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
 
-/-- **The lowest jet under a separate-variable substitution.** If `F` has order at least `p` and
-`φ` has no constant term, the degree-`p` component of `F(φ(X_1), φ(X_2), …)` is `φ'(0)ᵖ` times the
-degree-`p` component of `F`. -/
+/-- *The lowest jet under a separate-variable substitution.* If {lean}`F` has order at least
+{lean}`p` and {lean}`φ` has no constant term, the degree-{lean}`p` component of
+$`F(\varphi(X_1), \varphi(X_2), \ldots)` is $`\varphi'(0)^p` times the degree-{lean}`p` component of
+{lean}`F`. -/
 theorem homogeneousComponent_subst_toMvPowerSeries {F : MvPowerSeries σ R} {p : ℕ}
     (hp : p ≤ F.order) {φ : PowerSeries S} (hφ : PowerSeries.constantCoeff φ = 0) :
     homogeneousComponent p (F.subst fun i ↦ φ.toMvPowerSeries i) =
@@ -998,8 +1016,8 @@ theorem homogeneousComponent_subst_toMvPowerSeries {F : MvPowerSeries σ R} {p :
     rw [coeff_map, coeff_homogeneousComponent, ite_eq_right hne, map_zero]
   exact hd h0
 
-/-- Up to the order of `F`, the coefficients of `F(φ(X_1), φ(X_2), …)` are those of `F`, multiplied
-by `φ'(0)` to the power of the total degree. -/
+/-- Up to the order of {lean}`F`, the coefficients of $`F(\varphi(X_1), \varphi(X_2), \ldots)` are
+those of {lean}`F`, multiplied by $`\varphi'(0)` to the power of the total degree. -/
 theorem coeff_subst_toMvPowerSeries_of_le_order {F : MvPowerSeries σ R} {d : σ →₀ ℕ}
     (hd : (d.degree : ℕ∞) ≤ F.order) {φ : PowerSeries S} (hφ : PowerSeries.constantCoeff φ = 0) :
     coeff d (F.subst fun i ↦ φ.toMvPowerSeries i) =
@@ -1008,8 +1026,8 @@ theorem coeff_subst_toMvPowerSeries_of_le_order {F : MvPowerSeries σ R} {d : σ
   rwa [coeff_homogeneousComponent, ite_eq_left rfl, coeff_smul, coeff_map,
     coeff_homogeneousComponent, ite_eq_left rfl] at h
 
-/-- For a tangent coordinate `χ = X + O(X²)`, the components of `F(χ(X_1), χ(X_2), …)` up to the
-order of `F` are those of `F`. -/
+/-- For a tangent coordinate $`\chi = X + O(X^2)`, the components of
+$`F(\chi(X_1), \chi(X_2), \ldots)` up to the order of {lean}`F` are those of {lean}`F`. -/
 theorem homogeneousComponent_subst_toMvPowerSeries_of_coeff_one_eq_one
     {F : MvPowerSeries σ R} {p : ℕ} (hp : p ≤ F.order) {χ : PowerSeries R}
     (hχ₀ : PowerSeries.constantCoeff χ = 0) (hχ₁ : PowerSeries.coeff 1 χ = 1) :
@@ -1017,8 +1035,8 @@ theorem homogeneousComponent_subst_toMvPowerSeries_of_coeff_one_eq_one
   rw [homogeneousComponent_subst_toMvPowerSeries hp hχ₀, hχ₁, one_pow, one_smul,
     Algebra.algebraMap_self, map_id, RingHom.id_apply]
 
-/-- If `algebraMap R S` is injective and the linear coefficient of `φ` is not a zero divisor,
-substituting `φ(X_i)` for every variable `X_i` preserves the order. -/
+/-- If {lean}`algebraMap R S` is injective and the linear coefficient of {lean}`φ` is not a zero
+divisor, substituting $`\varphi(X_i)` for every variable $`X_i` preserves the order. -/
 theorem order_subst_toMvPowerSeries [FaithfulSMul R S] (F : MvPowerSeries σ R)
     {φ : PowerSeries S} (hφ₀ : PowerSeries.constantCoeff φ = 0)
     (hφ₁ : PowerSeries.coeff 1 φ ∈ nonZeroDivisors S) :

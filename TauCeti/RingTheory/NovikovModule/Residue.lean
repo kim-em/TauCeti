@@ -9,63 +9,71 @@ public import TauCeti.RingTheory.NovikovModule.Grading
 public import TauCeti.Algebra.Torsor.Sigma
 public import Mathlib.Algebra.DirectSum.Module
 public import Mathlib.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit-invariant and residue gradings of completed combinations
 
-A degree function `d : S → D` on generators cuts the completed module `NovikovModule R F` into
-the homogeneous pieces `NovikovModule.gradeBy R F d k`. These pieces are always independent, but
-in general they do not span: a completed combination may meet infinitely many degrees, and then
-it is not a finite sum of homogeneous combinations. If `d` takes only finitely many values, every
-completed combination is the finite sum of its homogeneous components
-(`NovikovModule.homogeneousComponent`), so the completion is the internal direct sum of its
-homogeneous pieces (`NovikovModule.isInternal_gradeBy`).
+A degree function $`d : S \to D` on generators cuts the completed module
+{name (full := TauCeti.NovikovModule)}`NovikovModule` over $`R` with weights $`F` into the
+homogeneous pieces {name (full := TauCeti.NovikovModule.gradeBy)}`NovikovModule.gradeBy` of $`R`,
+$`F`, $`d` and $`k`. These pieces are always independent, but in general they do not span: a
+completed combination may meet infinitely many degrees, and then it is not a finite sum of
+homogeneous combinations. If $`d` takes only finitely many values, every completed combination is
+the finite sum of its homogeneous components
+({name (full := TauCeti.NovikovModule.homogeneousComponent)}`NovikovModule.homogeneousComponent`),
+so the completion is the internal direct sum of its homogeneous pieces
+({forward (full := TauCeti.NovikovModule.isInternal_gradeBy)}`NovikovModule.isInternal_gradeBy`).
 
-For a finite union of torsors `P i` under a group `H`, this applies to any degree that is
+For a finite union of torsors $`P(i)` under a group $`H`, this applies to any degree that is
 constant on each orbit, which then has at most one value per orbit
-(`TauCeti.AddTorsor.finite_range_sigma_of_forall_vadd_eq`). Such a grading is moreover
-preserved by the Novikov scalar action of *every* series, homogeneous or not
-(`NovikovModule.smul_mem_gradeBy_of_forall_vadd_eq`), so the homogeneous pieces are Novikov
-submodules (`NovikovModule.novikovGradeBy`) and the completion is their internal direct sum as a
-module over the Novikov ring (`NovikovModule.isInternal_novikovGradeBy`).
+({name}`TauCeti.AddTorsor.finite_range_sigma_of_forall_vadd_eq`). Such a grading is moreover
+preserved by the Novikov scalar action of _every_ series, homogeneous or not
+({forward (full := TauCeti.NovikovModule.smul_mem_gradeBy_of_forall_vadd_eq)}`NovikovModule.smul_mem_gradeBy_of_forall_vadd_eq`),
+so the homogeneous pieces are Novikov submodules
+({forward (full := TauCeti.NovikovModule.novikovGradeBy)}`NovikovModule.novikovGradeBy`) and the
+completion is their internal direct sum as a module over the Novikov ring
+({forward (full := TauCeti.NovikovModule.isInternal_novikovGradeBy)}`NovikovModule.isInternal_novikovGradeBy`).
 
-The main example is the residue of an equivariant degree. If recapping by `h` shifts the degree
-by `δ h` for a homomorphism `δ : H →+ D`, then the degree modulo the range of `δ` is constant on
-orbits. For capped Hamiltonian Floer generators this
-is the Conley–Zehnder grading modulo twice the first Chern numbers of spherical classes: modulo
-`2N` for minimal Chern number `N` in the monotone case, and the integer grading itself when the
-first Chern class vanishes on spheres. In contrast, the integer grading has infinite range as
-soon as `δ ≠ 0`, and then the homogeneous integer pieces need not span the completion.
+The main example is the residue of an equivariant degree. If recapping by $`h` shifts the degree by
+$`\delta h` for a homomorphism $`\delta : H \to D` of additive groups, then the degree modulo the
+range of $`\delta` is constant on orbits. For capped Hamiltonian Floer generators this is the
+Conley–Zehnder grading modulo twice the first Chern numbers of spherical classes: modulo $`2N` for
+minimal Chern number $`N` in the monotone case, and the integer grading itself when the first Chern
+class vanishes on spheres. In contrast, the integer grading has infinite range as soon as
+$`\delta \ne 0`, and then the homogeneous integer pieces need not span the completion.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.novikovGradeBy`: for an orbit-invariant degree, the homogeneous piece of
-  degree `k` as a submodule over the Novikov ring.
+* {forward}`TauCeti.NovikovModule.novikovGradeBy`: for an orbit-invariant degree, the homogeneous
+  piece of degree $`k` as a submodule over the Novikov ring.
 
 ## Main results
 
-* `TauCeti.NovikovModule.iSupIndep_of_forall_mem_iff`,
-  `TauCeti.NovikovModule.isInternal_of_forall_mem_iff`: independence of the homogeneous pieces,
-  and the internal direct sum decomposition for a degree with finite range, over any ring of
+* {forward}`TauCeti.NovikovModule.iSupIndep_of_forall_mem_iff`,
+  {forward}`TauCeti.NovikovModule.isInternal_of_forall_mem_iff`: independence of the homogeneous
+  pieces, and the internal direct sum decomposition for a degree with finite range, over any ring of
   scalars for which the pieces are submodules.
-* `TauCeti.NovikovModule.iSupIndep_gradeBy`: the homogeneous pieces are independent over the
-  ground ring, for every degree function.
-* `TauCeti.NovikovModule.mem_iSup_gradeBy_iff_finite`,
-  `TauCeti.NovikovModule.isInternal_iff_of_forall_mem_iff`,
-  `TauCeti.NovikovModule.isInternal_gradeBy_iff`: for an arbitrary degree, a completed combination
-  is a finite sum of homogeneous combinations exactly when it meets finitely many degrees, so the
-  completion is the internal direct sum of its homogeneous pieces, over any ring of scalars for
-  which they are submodules, exactly when every completed combination does.
-* `TauCeti.NovikovModule.range_ofFinsupp_le_iSup_gradeBy`: every finite combination is a finite
-  sum of homogeneous combinations.
-* `TauCeti.NovikovModule.smul_mem_gradeBy_of_forall_vadd_eq`: every Novikov series preserves the
-  homogeneous pieces of an orbit-invariant degree.
-* `TauCeti.NovikovModule.isInternal_novikovGradeBy`: the completion is the direct sum of its
-  orbit-invariant homogeneous pieces as a Novikov module.
+* {forward}`TauCeti.NovikovModule.iSupIndep_gradeBy`: the homogeneous pieces are independent over
+  the ground ring, for every degree function.
+* {forward}`TauCeti.NovikovModule.mem_iSup_gradeBy_iff_finite`,
+  {forward}`TauCeti.NovikovModule.isInternal_iff_of_forall_mem_iff`,
+  {forward}`TauCeti.NovikovModule.isInternal_gradeBy_iff`: for an arbitrary degree, a completed
+  combination is a finite sum of homogeneous combinations exactly when it meets finitely many
+  degrees, so the completion is the internal direct sum of its homogeneous pieces, over any ring of
+  scalars for which they are submodules, exactly when every completed combination does.
+* {forward}`TauCeti.NovikovModule.range_ofFinsupp_le_iSup_gradeBy`: every finite combination is a
+  finite sum of homogeneous combinations.
+* {forward}`TauCeti.NovikovModule.smul_mem_gradeBy_of_forall_vadd_eq`: every Novikov series
+  preserves the homogeneous pieces of an orbit-invariant degree.
+* {forward}`TauCeti.NovikovModule.isInternal_novikovGradeBy`: the completion is the direct sum of
+  its orbit-invariant homogeneous pieces as a Novikov module.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524, on the grading of Floer complexes over Novikov rings.
 -/
 
@@ -94,7 +102,7 @@ variable {Λ : Type*} [Semiring Λ] [Module Λ (NovikovModule R F)]
   {A : D → Submodule Λ (NovikovModule R F)}
 
 /-- Homogeneous pieces of distinct degrees are independent. This holds for any ring of scalars
-`Λ` for which the pieces are submodules, such as the ground ring or, for an orbit-invariant
+{lean}`Λ` for which the pieces are submodules, such as the ground ring or, for an orbit-invariant
 degree, the Novikov ring. -/
 theorem iSupIndep_of_forall_mem_iff (hA : ∀ k a, a ∈ A k ↔ a ∈ gradeBy R F d k) :
     iSupIndep A := by
@@ -131,8 +139,8 @@ theorem mem_iSup_gradeBy_iff_finite {a : NovikovModule R F} :
     exact Submodule.sum_mem _ fun k _ =>
       Submodule.mem_iSup_of_mem k (homogeneousComponent_mem_gradeBy d k a)
 
-/-- The homogeneous component of degree `k` of a sum of homogeneous combinations, one in each
-piece, is the summand of degree `k`. -/
+/-- The homogeneous component of degree {lean}`k` of a sum of homogeneous combinations, one in each
+piece, is the summand of degree {lean}`k`. -/
 theorem homogeneousComponent_coeAddMonoidHom [DecidableEq D]
     (hA : ∀ k a, a ∈ A k ↔ a ∈ gradeBy R F d k) (f : ⨁ k, A k) (k : D) :
     homogeneousComponent R F d k (DirectSum.coeAddMonoidHom A f) = f k := by
@@ -161,8 +169,8 @@ theorem range_ofFinsupp_le_iSup_gradeBy :
   mem_iSup_gradeBy_iff_finite.2 ((mem_range_ofFinsupp_iff.1 ha).image d)
 
 /-- The completed module is the internal direct sum of its homogeneous pieces exactly when every
-completed combination meets only finitely many degrees, over any ring of scalars `Λ` for which the
-pieces are submodules. -/
+completed combination meets only finitely many degrees, over any ring of scalars {lean}`Λ` for which
+the pieces are submodules. -/
 theorem isInternal_iff_of_forall_mem_iff [DecidableEq D]
     (hA : ∀ k a, a ∈ A k ↔ a ∈ gradeBy R F d k) :
     DirectSum.IsInternal A ↔ ∀ a : NovikovModule R F, (d '' Function.support a.val).Finite := by
@@ -188,7 +196,7 @@ theorem isInternal_iff_of_forall_mem_iff [DecidableEq D]
     exact sum_homogeneousComponent fun s hs => (h a).mem_toFinset.2 ⟨s, hs, rfl⟩
 
 /-- For a degree with finitely many values, the completed module is the internal direct sum of
-its homogeneous pieces, over any ring of scalars `Λ` for which the pieces are submodules. -/
+its homogeneous pieces, over any ring of scalars {lean}`Λ` for which the pieces are submodules. -/
 theorem isInternal_of_forall_mem_iff [DecidableEq D] (hd : (range d).Finite)
     (hA : ∀ k a, a ∈ A k ↔ a ∈ gradeBy R F d k) : DirectSum.IsInternal A :=
   (isInternal_iff_of_forall_mem_iff hA).2 fun _ => hd.subset (image_subset_range d _)
@@ -234,7 +242,7 @@ theorem smul_mem_gradeBy_of_forall_vadd_eq (b : NovikovSeries R H N) {k : D}
   rw [zero_add] at h
   exact mem_gradeBy_iff.2 fun s hs => FreeAddGroup.of_injective (mem_gradeBy_iff.1 h s hs)
 
-/-- For a degree that is constant on orbits, the completed combinations of degree `k` form a
+/-- For a degree that is constant on orbits, the completed combinations of degree {lean}`k` form a
 submodule over the Novikov ring. -/
 def novikovGradeBy (k : D) :
     letI := module (R := R) hF
@@ -245,7 +253,7 @@ def novikovGradeBy (k : D) :
     add_mem' := (gradeBy R F d k).add_mem
     smul_mem' := fun b _ ha => smul_mem_gradeBy_of_forall_vadd_eq hF hd b ha }
 
-/-- Membership in the Novikov submodule of degree `k` is homogeneity of degree `k`. -/
+/-- Membership in the Novikov submodule of degree {lean}`k` is homogeneity of degree {lean}`k`. -/
 @[simp]
 theorem mem_novikovGradeBy {k : D} {a : NovikovModule R F} :
     a ∈ novikovGradeBy hF hd k ↔ a ∈ gradeBy R F d k :=

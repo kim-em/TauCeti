@@ -15,49 +15,56 @@ import TauCeti.RingTheory.KrullDimension.Quotient
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Distinguished
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of Tate algebras
 
-Over a complete nonarchimedean field `K`, the Tate algebra `K⟨X₁, …, Xₙ⟩` has Krull dimension
-`n`. Consequently every ring that is integral over an injectively embedded Tate algebra
-`K⟨X₁, …, X_d⟩` has Krull dimension `d`. Applied to the finite injective maps given by
-Noether normalisation, this identifies the number of variables of a normalisation of an
-affinoid algebra with its Krull dimension.
+Over a complete nonarchimedean field $`K`, the Tate algebra $`K\langle X_1, \ldots, X_n\rangle` has
+Krull dimension $`n`. Consequently every ring that is integral over an injectively embedded Tate
+algebra $`K\langle X_1, \ldots, X_d\rangle` has Krull dimension $`d`. Applied to the finite
+injective maps given by Noether normalisation, this identifies the number of variables of a
+normalisation of an affinoid algebra with its Krull dimension.
 
-The proof is by induction on the number of variables, writing `K⟨X, Y⟩` as the univariate Tate
-algebra `K⟨X⟩⟨Y⟩`.
+The proof is by induction on the number of variables, writing $`K\langle X, Y\rangle` as the
+univariate Tate algebra $`K\langle X\rangle\langle Y\rangle`.
 
-* *Lower bound.* Setting `Y = 0` is a surjection `K⟨X⟩⟨Y⟩ → K⟨X⟩` killing the non-zero-divisor
-  `Y`, so `dim K⟨X⟩ + 1 ≤ dim K⟨X, Y⟩`.
-* *Upper bound.* For a nonzero `f`, an automorphism makes `f` distinguished in `Y`, and Weierstrass
-  division makes `K⟨X, Y⟩ ⧸ (f)` finite over `K⟨X⟩`, so `dim K⟨X, Y⟩ ⧸ (f) ≤ dim K⟨X⟩`. A chain
-  of primes of length `k + 1` gives a chain of length `k` above a nonzero element, so
-  `dim K⟨X, Y⟩ ≤ dim K⟨X⟩ + 1`.
+* _Lower bound._ Setting $`Y = 0` is a surjection
+  $`K\langle X\rangle\langle Y\rangle \to K\langle X\rangle` killing the non-zero-divisor $`Y`, so
+  $`\dim K\langle X\rangle + 1 \le \dim K\langle X, Y\rangle`.
+* _Upper bound._ For a nonzero $`f`, an automorphism makes $`f` distinguished in $`Y`, and
+  Weierstrass division makes $`K\langle X, Y\rangle / (f)` finite over $`K\langle X\rangle`, so
+  $`\dim K\langle X, Y\rangle / (f) \le \dim K\langle X\rangle`. A chain of primes of length
+  $`k + 1` gives a chain of length $`k` above a nonzero element, so
+  $`\dim K\langle X, Y\rangle \le \dim K\langle X\rangle + 1`.
 
-The same induction shows that every maximal ideal `M` of `K⟨X₁, …, Xₙ⟩` has height `n`. Choose a
-nonzero `f ∈ M` and make it distinguished in `Y`. Then `K⟨X, Y⟩ ⧸ (f)` is finite free over `K⟨X⟩`,
-so going down holds for it, as for every flat extension. The image of `M` lies over a maximal
-ideal of `K⟨X⟩`, of height `n - 1`, so going down gives it height at least `n - 1`. Quotienting
-by the non-zero-divisor `f` lowers heights by one, so `M` has height at least `n`.
+The same induction shows that every maximal ideal $`M` of $`K\langle X_1, \ldots, X_n\rangle` has
+height $`n`. Choose a nonzero $`f \in M` and make it distinguished in $`Y`. Then
+$`K\langle X, Y\rangle / (f)` is finite free over $`K\langle X\rangle`, so going down holds for it,
+as for every flat extension. The image of $`M` lies over a maximal ideal of $`K\langle X\rangle`, of
+height $`n - 1`, so going down gives it height at least $`n - 1`. Quotienting by the
+non-zero-divisor $`f` lowers heights by one, so $`M` has height at least $`n`.
 
-The maximal-ideal height proof follows the finite-variable induction and transport under renaming
-of `MvPolynomial.height_eq_natCard_of_isMaximal` in
-`TauCeti.RingTheory.KrullDimension.FiniteType`. Its Jacobson-ring step is replaced here by
-Weierstrass quotients and going down for finite free extensions.
+The maximal-ideal height proof follows the finite-variable induction and transport under renaming of
+{name (scope := "TauCeti.RingTheory.KrullDimension.FiniteType")}`MvPolynomial.height_eq_natCard_of_isMaximal`
+in {module -checked}`TauCeti.RingTheory.KrullDimension.FiniteType`. Its Jacobson-ring step is
+replaced here by Weierstrass quotients and going down for finite free extensions.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.ringKrullDim_isRestricted_subring`: the Tate algebra in the variables
-  `σ`, for finite `σ`, has Krull dimension `Nat.card σ`.
-* `TauCeti.MvPowerSeries.ringKrullDim_eq_natCard_of_isIntegral`: a ring that is integral over an
-  injectively embedded Tate algebra in the variables `σ` has Krull dimension `Nat.card σ`.
-* `Ideal.height_eq_natCard_of_isMaximal_isRestricted_subring`: every maximal ideal of the Tate
-  algebra in the variables `σ` has height `Nat.card σ`.
+* {forward}`TauCeti.MvPowerSeries.ringKrullDim_isRestricted_subring`: the Tate algebra in the
+  variables $`\sigma`, for finite $`\sigma`, has Krull dimension {forward_lean}`Nat.card σ`.
+* {forward}`TauCeti.MvPowerSeries.ringKrullDim_eq_natCard_of_isIntegral`: a ring that is integral
+  over an injectively embedded Tate algebra in the variables $`\sigma` has Krull dimension
+  {forward_lean}`Nat.card σ`.
+* {forward}`Ideal.height_eq_natCard_of_isMaximal_isRestricted_subring`: every maximal ideal of the
+  Tate algebra in the variables $`\sigma` has height {forward_lean}`Nat.card σ`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.2.2 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§5.2.2 and
   6.1.2.
 -/
 
@@ -78,8 +85,8 @@ private theorem ringKrullDim_isRestricted_subring_pEmpty : ringKrullDim (Tate PE
 
 variable [CompleteSpace K]
 
-/-- Quotients of `K⟨X, Y⟩` by nonzero principal ideals are integral over `K⟨X⟩`, so their Krull
-dimension is at most that of `K⟨X⟩`. -/
+/-- Quotients of $`K\langle X, Y\rangle` by nonzero principal ideals are integral over
+$`K\langle X\rangle`, so their Krull dimension is at most that of $`K\langle X\rangle`. -/
 private theorem ringKrullDim_quotient_span_le_option {σ : Type*} [Finite σ] (f : Tate (Option σ))
     (hf : f ≠ 0) : ringKrullDim (Tate (Option σ) ⧸ Ideal.span {f}) ≤ ringKrullDim (Tate σ) := by
   let R := Tate σ
@@ -93,8 +100,8 @@ private theorem ringKrullDim_quotient_span_le_option {σ : Type*} [Finite σ] (f
     (Ideal.span {Φ (e f)}) E (by simp [Ideal.map_span, E]))]
   exact ringKrullDim_le_of_isIntegral
 
-/-- **Krull dimension of Tate algebras.** Over a complete nonarchimedean field `K`, the Tate
-algebra `K⟨X₁, …, Xₙ⟩` in finitely many variables has Krull dimension `n`. -/
+/-- *Krull dimension of Tate algebras.* Over a complete nonarchimedean field {lean}`K`, the Tate
+algebra $`K\langle X_1, \ldots, X_n\rangle` in finitely many variables has Krull dimension $`n`. -/
 theorem ringKrullDim_isRestricted_subring {σ : Type*} [Finite σ] :
     ringKrullDim (Tate σ) = Nat.card σ := by
   refine Finite.induction_empty_option (P := fun σ ↦ ringKrullDim (Tate σ) = Nat.card σ)
@@ -119,10 +126,11 @@ instance finiteRingKrullDim_isRestricted_subring {σ : Type*} [Finite σ] :
     FiniteRingKrullDim (Tate σ) :=
   .of_ringKrullDim_eq_natCast ringKrullDim_isRestricted_subring
 
-/-- **The degree of a normalisation is the Krull dimension.** A ring that is integral over an
-injectively embedded Tate algebra `K⟨X₁, …, X_d⟩` has Krull dimension `d`. This applies to the
-finite injective maps from Tate algebras supplied by Noether normalisation,
-`TauCeti.IsAffinoidAlgebra.exists_finite_injective`. -/
+/-- *The degree of a normalisation is the Krull dimension.* A ring that is integral over an
+injectively embedded Tate algebra $`K\langle X_1, \ldots, X_d\rangle` has Krull dimension $`d`. This
+applies to the finite injective maps from Tate algebras supplied by Noether normalisation,
+{name (scope := "TauCeti.RingTheory.Affinoid.NoetherNormalization")}`TauCeti.IsAffinoidAlgebra.exists_finite_injective`.
+-/
 theorem ringKrullDim_eq_natCard_of_isIntegral {σ : Type*} [Finite σ] {A : Type*} [CommRing A]
     [Algebra (Tate σ) A] [Algebra.IsIntegral (Tate σ) A] [FaithfulSMul (Tate σ) A] :
     ringKrullDim A = Nat.card σ := by
@@ -130,9 +138,9 @@ theorem ringKrullDim_eq_natCard_of_isIntegral {σ : Type*} [Finite σ] {A : Type
     ringKrullDim_isRestricted_subring]
 
 open scoped nonZeroDivisors in
-/-- The inductive step for heights of maximal ideals: if every maximal ideal of `K⟨X⟩` has height
-at least the number `n` of variables, then every maximal ideal of `K⟨X, Y⟩` has height at least
-`n + 1`. -/
+/-- The inductive step for heights of maximal ideals: if every maximal ideal of $`K\langle X\rangle`
+has height at least the number $`n` of variables, then every maximal ideal of
+$`K\langle X, Y\rangle` has height at least $`n + 1`. -/
 private theorem natCard_add_one_le_height_option {σ : Type*} [Finite σ]
     (IH : ∀ (p : Ideal (Tate σ)) [p.IsMaximal], Nat.card σ ≤ p.height)
     (M : Ideal (Tate (Option σ))) [M.IsMaximal] : Nat.card (Option σ) ≤ M.height := by
@@ -165,8 +173,9 @@ private theorem natCard_add_one_le_height_option {σ : Type*} [Finite σ]
   rw [← RingEquiv.height_comap E.symm M, Finite.card_option, Nat.cast_add, Nat.cast_one]
   exact le_trans (by gcongr; exact IH p) hp
 
-/-- **Heights of maximal ideals of Tate algebras.** Over a complete nonarchimedean field, every
-maximal ideal of the Tate algebra `K⟨X₁, …, Xₙ⟩` has height `n`, its Krull dimension. -/
+/-- *Heights of maximal ideals of Tate algebras.* Over a complete nonarchimedean field, every
+maximal ideal of the Tate algebra $`K\langle X_1, \ldots, X_n\rangle` has height $`n`, its Krull
+dimension. -/
 @[simp]
 theorem _root_.Ideal.height_eq_natCard_of_isMaximal_isRestricted_subring {σ : Type*} [Finite σ]
     (M : Ideal (Tate σ)) [M.IsMaximal] : M.height = Nat.card σ := by

@@ -13,57 +13,65 @@ import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 import TauCeti.Combinatorics.Young.CellPoset
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.PPartition
 import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The major index of standard Young tableaux
 
-For a Young diagram `μ` with `n` cells, this file computes the generating functions of the major and
-comajor indices of the standard Young tableaux of shape `μ`: at every element `q` of every
+For a Young diagram $`\mu` with $`n` cells, this file computes the generating functions of the major
+and comajor indices of the standard Young tableaux of shape $`\mu`: at every element $`q` of every
 commutative semiring,
 
-`(∑_T q^(maj T)) · ∏_(u ∈ μ) [h(u)]_q = q^(n(μ)) · [n]_q!`,
+$`\left(\sum_T q^{\operatorname{maj}(T)}\right) \cdot \prod_{u \in \mu} [h(u)]_q = q^{n(\mu)} \cdot [n]_q!`,
 
-and the same with `comaj T` in place of `maj T`. Here `h(u)` is the hook length of the cell `u` and
-`n(μ) = ∑_((i, j) ∈ μ) i`. At `q = 1` this is the hook length formula.
+and the same with {forward_lean (ns := TauCeti.SymmetricFunction)}`comaj T` in place of
+{forward_lean (ns := TauCeti.SymmetricFunction)}`maj T`. Here $`h(u)` is the hook length of the cell
+$`u` and $`n(\mu) = \sum_{(i, j) \in \mu} i`. At $`q = 1` this is the hook length formula.
 
-The stable principal specialization `s_μ(1, q, q², …)` is the generating function, by the sum of the
-entries, of the semistandard tableaux of shape `μ`, which are the P-partitions of the poset of cells
-of `μ` for a suitable labelling
-(`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableSchur_eq_pPartitionGenFun`). The
-linear extensions of this poset are the standard tableaux, so Stanley's theorem on P-partitions
-expresses `s_μ(1, q, q², …)` through the comajor indices of the standard tableaux, and the value of
-`s_μ(1, q, q², …)` gives the formula for `comaj`. Since `s_μ` is symmetric, reversing the variables
-shows that the dual poset has the same generating function of P-partitions, and Stanley's theorem
-for the dual poset involves the major indices instead. So `maj` and `comaj` have the same
-distribution on the standard tableaux of shape `μ`
-(`YoungDiagram.sum_pow_majorIndex_eq_sum_pow_comajorIndex`).
+The stable principal specialization $`s_{\mu}(1, q, q^2, \ldots)` is the generating function, by the
+sum of the entries, of the semistandard tableaux of shape $`\mu`, which are the P-partitions of the
+poset of cells of $`\mu` for a suitable labelling
+({forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableSchur_eq_pPartitionGenFun`).
+The linear extensions of this poset are the standard tableaux, so Stanley's theorem on P-partitions
+expresses $`s_{\mu}(1, q, q^2, \ldots)` through the comajor indices of the standard tableaux, and
+the value of $`s_{\mu}(1, q, q^2, \ldots)` gives the formula for
+{forward_lean (ns := TauCeti.SymmetricFunction)}`comaj`. Since $`s_{\mu}` is symmetric, reversing
+the variables shows that the dual poset has the same generating function of P-partitions, and
+Stanley's theorem for the dual poset involves the major indices instead. So
+{forward_lean (ns := TauCeti.SymmetricFunction)}`maj` and
+{forward_lean (ns := TauCeti.SymmetricFunction)}`comaj` have the same distribution on the standard
+tableaux of shape $`\mu` ({forward}`YoungDiagram.sum_pow_majorIndex_eq_sum_pow_comajorIndex`).
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableSchur_eq_pPartitionGenFun`:
-  `s_μ(1, q, q², …)` is the generating function of the P-partitions of the cells of `μ`.
-* `YoungDiagram.sum_pow_majorIndex_eq_sum_pow_comajorIndex`: the major and comajor indices are
-  equidistributed on the standard Young tableaux of a given shape.
-* `YoungDiagram.sum_pow_majorIndex_mul_prod_hookLength`,
-  `YoungDiagram.sum_pow_comajorIndex_mul_prod_hookLength`: the major-index formula and its form for
-  the comajor index.
+* {forward}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stableSchur_eq_pPartitionGenFun`:
+  $`s_{\mu}(1, q, q^2, \ldots)` is the generating function of the P-partitions of the cells of
+  $`\mu`.
+* {forward}`YoungDiagram.sum_pow_majorIndex_eq_sum_pow_comajorIndex`: the major and comajor indices
+  are equidistributed on the standard Young tableaux of a given shape.
+* {forward}`YoungDiagram.sum_pow_majorIndex_mul_prod_hookLength`,
+  {forward}`YoungDiagram.sum_pow_comajorIndex_mul_prod_hookLength`: the major-index formula and its
+  form for the comajor index.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §§7.19 and 7.21, Corollary 7.21.5.
-* I. M. Gessel, *Multipartite P-partitions and inner products of skew Schur functions*,
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §§7.19 and 7.21, Corollary 7.21.5.
+* I. M. Gessel, _Multipartite P-partitions and inner products of skew Schur functions_,
   Contemporary Mathematics 34 (1984).
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, §5.2.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, §5.2.
 -/
 
 public section
 
 namespace TauCeti.SymmetricFunction
 
-/-- **The stable principal specialization of a Schur function is a generating function of
-P-partitions**: for a labelling `γ` of the cells of `μ` that increases from left to right along each
-row and decreases from top to bottom down each column, `s_μ(1, q, q², …)` is the generating function
-`∑_f q^|f|` of the `(P, γ)`-partitions `f : P → ℕ` of the poset `P` of cells of `μ`. -/
+/-- *The stable principal specialization of a Schur function is a generating function of
+P-partitions*: for a labelling {lean}`γ` of the cells of {lean}`μ` that increases from left to right
+along each row and decreases from top to bottom down each column, $`s_{\mu}(1, q, q^2, \ldots)` is
+the generating function $`\sum_f q^{|f|}` of the $`(P, \gamma)`-partitions $`f : P \to \mathbb{N}`
+of the poset $`P` of cells of {lean}`μ`. -/
 theorem stablePrincipalSpecialization_of_stableSchur_eq_pPartitionGenFun {R : Type*}
     [CommSemiring R] {μ : YoungDiagram} {L : Type*} [Preorder L] {γ : ↥μ.cells → L}
     (hrow : ∀ c d : ↥μ.cells, c.val.1 = d.val.1 → c.val.2 < d.val.2 → γ c < γ d)
@@ -92,8 +100,8 @@ open PowerSeries
 Stanley's theorem supplies the one built from a classical `DecidableEq` on an arbitrary poset `P`;
 instance search at the cells of `μ` would instead use their own `DecidableEq`, and the rewrite
 would fail. -/
-/-- A sum over the linear extensions of the poset of cells of `μ` that only involves the descent
-sets of their words of labels is a sum over the standard Young tableaux. -/
+/-- A sum over the linear extensions of the poset of cells of {lean}`μ` that only involves the
+descent sets of their words of labels is a sum over the standard Young tableaux. -/
 private theorem sum_descentSet_bottomUpLabel_comp {M : Type*} [AddCommMonoid M]
     {_ : Fintype {w : Fin μ.card ≃ ↥μ.cells // StrictMono w.symm}} (G : Finset ℕ → M) :
     ∑ w : {w : Fin μ.card ≃ ↥μ.cells // StrictMono w.symm},
@@ -101,8 +109,8 @@ private theorem sum_descentSet_bottomUpLabel_comp {M : Type*} [AddCommMonoid M]
       ∑ T : StandardYoungTableau μ, G T.descents :=
   (Finset.sum_equiv StandardYoungTableau.linearExtensionEquiv (by simp) fun T _ => by simp).symm
 
-/-- Stanley's theorem for the poset of cells of `μ`, with its linear extensions written as standard
-Young tableaux. -/
+/-- Stanley's theorem for the poset of cells of {lean}`μ`, with its linear extensions written as
+standard Young tableaux. -/
 private theorem sum_X_pow_comajorIndex :
     ∑ T : StandardYoungTableau μ, (X : ℤ⟦X⟧) ^ T.comajorIndex =
       pPartitionGenFun ℤ (bottomUpLabel (μ := μ)) * ∏ i ∈ range μ.card, (1 - X ^ (i + 1)) := by
@@ -111,8 +119,8 @@ private theorem sum_X_pow_comajorIndex :
       (Fintype.card_coe μ.cells),
     sum_descentSet_bottomUpLabel_comp μ fun D => (X : ℤ⟦X⟧) ^ comaj D μ.card]
 
-/-- Stanley's theorem for the dual of the poset of cells of `μ`, with the linear extensions of the
-poset of cells written as standard Young tableaux. -/
+/-- Stanley's theorem for the dual of the poset of cells of {lean}`μ`, with the linear extensions of
+the poset of cells written as standard Young tableaux. -/
 private theorem sum_X_pow_majorIndex :
     ∑ T : StandardYoungTableau μ, (X : ℤ⟦X⟧) ^ T.majorIndex =
       pPartitionGenFun ℤ
@@ -123,7 +131,7 @@ private theorem sum_X_pow_majorIndex :
       (Fintype.card_coe μ.cells),
     sum_descentSet_bottomUpLabel_comp μ fun D => (X : ℤ⟦X⟧) ^ maj D]
 
-/-- The comajor-index formula in `ℤ⟦q⟧`. -/
+/-- The comajor-index formula in $`\mathbb{Z}[[q]]`. -/
 private theorem sum_X_pow_comajorIndex_mul_prod_hookLength :
     (∑ T : StandardYoungTableau μ, (X : ℤ⟦X⟧) ^ T.comajorIndex) *
         ∏ c ∈ μ.cells, qInteger X (μ.hookLength c) =
@@ -143,7 +151,7 @@ private theorem sum_X_pow_comajorIndex_mul_prod_hookLength :
 
 end PowerSeries
 
-/-- The inclusion of `ℕ[q]` in `ℤ⟦q⟧`. -/
+/-- The inclusion of $`\mathbb{N}[q]` in $`\mathbb{Z}[[q]]`. -/
 private noncomputable def toIntPowerSeries : Polynomial ℕ →+* PowerSeries ℤ :=
   Polynomial.coeToPowerSeries.ringHom.comp (Polynomial.mapRingHom (Nat.castRingHom ℤ))
 
@@ -155,8 +163,9 @@ private theorem toIntPowerSeries_injective : Function.Injective toIntPowerSeries
 
 variable {A : Type*} [CommSemiring A] (q : A)
 
-/-- **The major and comajor indices are equidistributed** on the standard Young tableaux of shape
-`μ`: `∑_T q^(maj T) = ∑_T q^(comaj T)` at every element `q` of every commutative semiring. -/
+/-- *The major and comajor indices are equidistributed* on the standard Young tableaux of shape
+{lean}`μ`: $`\sum_T q^{\operatorname{maj}(T)} = \sum_T q^{\operatorname{comaj}(T)}` at every element
+{lean}`q` of every commutative semiring. -/
 theorem sum_pow_majorIndex_eq_sum_pow_comajorIndex :
     ∑ T : StandardYoungTableau μ, q ^ T.majorIndex =
       ∑ T : StandardYoungTableau μ, q ^ T.comajorIndex := by
@@ -172,10 +181,10 @@ theorem sum_pow_majorIndex_eq_sum_pow_comajorIndex :
     exact isSymmetric_diagramSchurPoly d ℤ μ
   simpa only [map_sum, map_pow, Polynomial.aeval_X] using congrArg (Polynomial.aeval q) h
 
-/-- **The comajor-index formula** for the standard Young tableaux of shape `μ`, with `n` cells:
-`(∑_T q^(comaj T)) · ∏_(u ∈ μ) [h(u)]_q = q^(n(μ)) · [n]_q!`, where `h(u)` is the hook length of the
-cell `u` and `n(μ) = ∑_((i, j) ∈ μ) i`. It holds at every element `q` of every commutative
-semiring. -/
+/-- *The comajor-index formula* for the standard Young tableaux of shape {lean}`μ`, with $`n` cells:
+$`\left(\sum_T q^{\operatorname{comaj}(T)}\right) \cdot \prod_{u \in \mu} [h(u)]_q = q^{n(\mu)} \cdot [n]_q!`,
+where $`h(u)` is the hook length of the cell $`u` and $`n(\mu) = \sum_{(i, j) \in \mu} i`. It holds
+at every element {lean}`q` of every commutative semiring. -/
 theorem sum_pow_comajorIndex_mul_prod_hookLength :
     (∑ T : StandardYoungTableau μ, q ^ T.comajorIndex) *
         ∏ c ∈ μ.cells, qInteger q (μ.hookLength c) =
@@ -190,10 +199,11 @@ theorem sum_pow_comajorIndex_mul_prod_hookLength :
   simpa only [map_mul, map_sum, map_prod, map_pow, map_qInteger, map_qFactorial,
     Polynomial.aeval_X] using congrArg (Polynomial.aeval q) h
 
-/-- **The major-index formula** for the standard Young tableaux of shape `μ`, with `n` cells:
-`(∑_T q^(maj T)) · ∏_(u ∈ μ) [h(u)]_q = q^(n(μ)) · [n]_q!`, where `h(u)` is the hook length of the
-cell `u` and `n(μ) = ∑_((i, j) ∈ μ) i`. It holds at every element `q` of every commutative
-semiring; at `q = 1` it is the hook length formula. -/
+/-- *The major-index formula* for the standard Young tableaux of shape {lean}`μ`, with $`n` cells:
+$`\left(\sum_T q^{\operatorname{maj}(T)}\right) \cdot \prod_{u \in \mu} [h(u)]_q = q^{n(\mu)} \cdot [n]_q!`,
+where $`h(u)` is the hook length of the cell $`u` and $`n(\mu) = \sum_{(i, j) \in \mu} i`. It holds
+at every element {lean}`q` of every commutative semiring; at $`q = 1` it is the hook length formula.
+-/
 theorem sum_pow_majorIndex_mul_prod_hookLength :
     (∑ T : StandardYoungTableau μ, q ^ T.majorIndex) *
         ∏ c ∈ μ.cells, qInteger q (μ.hookLength c) =

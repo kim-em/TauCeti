@@ -11,33 +11,37 @@ public import TauCeti.RingTheory.MvPowerSeries.Order
 import Mathlib.Algebra.CharP.Defs
 import Mathlib.Data.Nat.Choose.Factorization
 import TauCeti.RingTheory.MvPowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Power series in two variables whose `q`-th power lies in `(X ^ q, Y ^ q)`
+# Power series in two variables whose $`q`-th power lies in $`(X^q, Y^q)`
 
-Let `f ∈ R⟦X, Y⟧` have zero constant coefficient and linear part `X + Y`, over a semiring `R`.
-Since all other terms have total degree at least two, the part of total degree `q` of
-`f ^ q` is `(X + Y) ^ q`. No monomial `Xⁱ Y^(q - i)` with `0 < i < q` occurs in an element of
-`(X ^ q, Y ^ q)`, so if `f ^ q` lies in this ideal then every binomial coefficient `q.choose i`
-with `0 < i < q` vanishes in `R`. For `q = p ^ n` with `p` prime and `n ≠ 0`, taking `i = 1` gives
-`p ^ n = 0`, and taking `i = p ^ (n - 1)`, whose binomial coefficient is `p` times an integer prime
-to `p`, then gives `p = 0`: the characteristic of `R` divides both coefficients and hence `p`.
+Let $`f \in R[[X, Y]]` have zero constant coefficient and linear part $`X + Y`, over a semiring
+$`R`. Since all other terms have total degree at least two, the part of total degree $`q` of $`f^q`
+is $`(X + Y)^q`. No monomial $`X^i Y^{q - i}` with $`0 < i < q` occurs in an element of
+$`(X^q, Y^q)`, so if $`f^q` lies in this ideal then every binomial coefficient
+{forward_lean (ns := MvPowerSeries)}`Nat.choose q i` with $`0 < i < q` vanishes in $`R`. For
+$`q = p^n` with $`p` prime and $`n \ne 0`, taking $`i = 1` gives $`p^n = 0`, and taking
+$`i = p^{n - 1}`, whose binomial coefficient is $`p` times an integer prime to $`p`, then gives
+$`p = 0`: the characteristic of $`R` divides both coefficients and hence $`p`.
 
 This is the coefficient argument behind Katz–Mazur, Lemma 5.3.4, applied to formal group laws in
-`TauCeti.RingTheory.FormalGroup.CharP`.
+{module -checked}`TauCeti.RingTheory.FormalGroup.CharP`.
 
 ## Main results
 
-* `MvPowerSeries.coeff_single_add_single_pow_eq_choose`: the coefficient of `Xⁱ Y^(q - i)` in
-  `f ^ q` is `q.choose i`.
-* `MvPowerSeries.natCast_choose_eq_zero_of_pow_mem_span`: if moreover `f ^ q ∈ (X ^ q, Y ^ q)`,
-  then `q.choose i = 0` in `R` for `0 < i < q`.
-* `MvPowerSeries.natCast_eq_zero_of_pow_mem_span`: if moreover `q = p ^ n` with `p` prime and
-  `n ≠ 0`, then `p = 0` in `R`.
+* {forward}`MvPowerSeries.coeff_single_add_single_pow_eq_choose`: the coefficient of
+  $`X^i Y^{q - i}` in $`f^q` is {forward_lean (ns := MvPowerSeries)}`Nat.choose q i`.
+* {forward}`MvPowerSeries.natCast_choose_eq_zero_of_pow_mem_span`: if moreover
+  $`f^q \in (X^q, Y^q)`, then $`\binom{q}{i} = 0` in $`R` for $`0 < i < q`.
+* {forward}`MvPowerSeries.natCast_eq_zero_of_pow_mem_span`: if moreover $`q = p^n` with $`p` prime
+  and $`n \ne 0`, then $`p = 0` in $`R`.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Lemma 5.3.4.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Lemma 5.3.4.
 -/
 
 public section
@@ -50,9 +54,9 @@ variable {R : Type*} {f : MvPowerSeries (Fin 2) R}
 
 variable [Semiring R]
 
-/-- If `f ∈ R⟦X, Y⟧` has zero constant coefficient and linear part `X + Y`, then the part of total
-degree `q` of `f ^ q` is `(X + Y) ^ q`: the coefficient of `Xⁱ Y^(q - i)` in `f ^ q` is
-`q.choose i`. -/
+/-- If $`f \in R[[X, Y]]` has zero constant coefficient and linear part $`X + Y`, then the part of
+total degree {lean}`q` of $`f^q` is $`(X + Y)^q`: the coefficient of $`X^i Y^{q - i}` in $`f^q` is
+{lean}`q.choose i`. -/
 theorem coeff_single_add_single_pow_eq_choose (h₀ : f.constantCoeff = 0)
     (hX : coeff (single 0 1) f = 1) (hY : coeff (single 1 1) f = 1) {q i : ℕ} (hi : i ≤ q) :
     coeff (single 0 i + single 1 (q - i)) (f ^ q) = q.choose i := by
@@ -67,9 +71,9 @@ theorem coeff_single_add_single_pow_eq_choose (h₀ : f.constantCoeff = 0)
   rw [heq, coeff_X_add_X_pow]
   simp [hi]
 
-/-- If `f ∈ R⟦X, Y⟧` has zero constant coefficient and linear part `X + Y`, and `f ^ q` lies in
-the ideal `(X ^ q, Y ^ q)`, then the binomial coefficient `q.choose i` vanishes in `R` for every
-`0 < i < q`. -/
+/-- If $`f \in R[[X, Y]]` has zero constant coefficient and linear part $`X + Y`, and $`f^q` lies in
+the ideal $`(X^q, Y^q)`, then the binomial coefficient {lean}`q.choose i` vanishes in {lean}`R` for
+every $`0 < i < q`. -/
 theorem natCast_choose_eq_zero_of_pow_mem_span (h₀ : f.constantCoeff = 0)
     (hX : coeff (single 0 1) f = 1) (hY : coeff (single 1 1) f = 1) {q i : ℕ}
     (h : f ^ q ∈ Ideal.span {X 0 ^ q, X 1 ^ q}) (hi₀ : 0 < i) (hiq : i < q) :
@@ -80,9 +84,9 @@ theorem natCast_choose_eq_zero_of_pow_mem_span (h₀ : f.constantCoeff = 0)
     X_pow_dvd_iff.mp (dvd_mul_right _ a) _ (by simpa),
     X_pow_dvd_iff.mp (dvd_mul_right _ b) _ (by simp; lia), add_zero]
 
-/-- **Katz–Mazur, Lemma 5.3.4.** If `f ∈ R⟦X, Y⟧` has zero constant coefficient and linear part
-`X + Y`, and `f ^ (p ^ n)` lies in the ideal `(X ^ (p ^ n), Y ^ (p ^ n))` for a prime `p` and some
-`n ≠ 0`, then `p = 0` in `R`. -/
+/-- *Katz–Mazur, Lemma 5.3.4.* If $`f \in R[[X, Y]]` has zero constant coefficient and linear part
+$`X + Y`, and $`f^{p^n}` lies in the ideal $`(X^{p^n}, Y^{p^n})` for a prime {lean}`p` and some
+$`n \ne 0`, then $`p = 0` in {lean}`R`. -/
 theorem natCast_eq_zero_of_pow_mem_span (h₀ : f.constantCoeff = 0)
     (hX : coeff (single 0 1) f = 1) (hY : coeff (single 1 1) f = 1) {p n : ℕ} (hp : p.Prime)
     (hn : n ≠ 0) (h : f ^ p ^ n ∈ Ideal.span {X 0 ^ p ^ n, X 1 ^ p ^ n}) :

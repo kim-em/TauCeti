@@ -9,16 +9,19 @@ public import TauCeti.RingTheory.Node.Basic
 public import TauCeti.RingTheory.RingHom.Etale
 import Mathlib.RingTheory.RingHom.StandardSmooth
 
+set_option doc.verso true
+
 /-!
 # Coordinate opens of a node
 
-The open subset `u ≠ 0` of `uv = a` is the punctured affine line: its coordinate algebra is
-`R[t, t⁻¹]`, with `u = t` and `v = a/t`. This identification lets an invertible étale coordinate
-on a smooth relative curve give an étale map to the smooth part of the split node `uv = 0`.
+The open subset $`u \ne 0` of $`uv = a` is the punctured affine line: its coordinate algebra is
+$`R[t, t^{-1}]`, with $`u = t` and $`v = a/t`. This identification lets an invertible étale
+coordinate on a smooth relative curve give an étale map to the smooth part of the split node
+$`uv = 0`.
 
 The étale coordinate is supplied by Mathlib's
-`Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`; translation uses
-`Polynomial.algEquivAevalXAddC`.
+{name}`Algebra.IsStandardSmoothOfRelativeDimension.exists_etale_mvPolynomial`; translation uses
+{name}`Polynomial.algEquivAevalXAddC`.
 
 ## References
 
@@ -61,7 +64,7 @@ private def fromPuncturedLine (i : Fin 2) : Localization.Away (X : R[X]) →ₐ[
     (f := aeval (algebraMap (NodeAlgebra R a) _ (coord a i)))
     (by simpa using IsLocalization.Away.algebraMap_isUnit (coord a i))
 
-/-- Inverting either coordinate of `uv = a` identifies it with the punctured affine line. -/
+/-- Inverting either coordinate of $`uv = a` identifies it with the punctured affine line. -/
 def localizationAwayCoordEquiv (i : Fin 2) : Localization.Away (coord a i) ≃ₐ[R]
     Localization.Away (X : R[X]) := by
   let f : Localization.Away (coord a i) →ₐ[R] Localization.Away (X : R[X]) :=
@@ -103,7 +106,7 @@ theorem localizationAwayCoordEquiv_algebraMap_coord (i : Fin 2) :
     localizationAwayCoordEquiv a i (algebraMap _ _ (coord a i)) = algebraMap R[X] _ X := by
   simp [localizationAwayCoordEquiv, toPuncturedLine_coord]
 
-/-- The comparison sends the other coordinate to `a/t`. -/
+/-- The comparison sends the other coordinate to $`a/t`. -/
 @[simp]
 theorem localizationAwayCoordEquiv_algebraMap_coord_one_sub (i : Fin 2) :
     localizationAwayCoordEquiv a i (algebraMap _ _ (coord a (1 - i))) =
@@ -135,8 +138,8 @@ theorem localizationAwayCoordEquiv_symm_algebraMap (i : Fin 2) (p : R[X]) :
       aeval (algebraMap (NodeAlgebra R a) _ (coord a i)) p := by
   simp [localizationAwayCoordEquiv, fromPuncturedLine]
 
-/-- An invertible étale coordinate `x` on an `R`-algebra gives an étale node chart
-`u ↦ x`, `v ↦ y` whenever `xy = a`. -/
+/-- An invertible étale coordinate {lean}`x` on an {lean}`R`-algebra gives an étale node chart
+$`u \mapsto x`, $`v \mapsto y` whenever $`xy = a`. -/
 theorem etale_lift_of_isUnit_of_etale_aeval {T : Type*} [CommRing T] [Algebra R T]
     (x y : T) (hxy : x * y = algebraMap R T a) (hx : IsUnit x)
     (he : (aeval (R := R) x).toRingHom.Etale) :
@@ -173,7 +176,7 @@ theorem etale_lift_of_isUnit_of_etale_aeval {T : Type*} [CommRing T] [Algebra R 
 
 variable (R) in
 /-- Given a proper ideal of a standard smooth relative curve, some element outside the ideal
-defines a principal open mapping étale to `uv = 0`, with the first node coordinate invertible. -/
+defines a principal open mapping étale to $`uv = 0`, with the first node coordinate invertible. -/
 theorem _root_.Ideal.exists_notMem_etale_nodeAlgebra_hom_of_isStandardSmoothOfRelativeDimension_one
     {S : Type*} [CommRing S] [Algebra R S]
     [Algebra.IsStandardSmoothOfRelativeDimension 1 R S] (q : Ideal S) (hq : q ≠ ⊤) :

@@ -9,19 +9,22 @@ public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 public import Mathlib.RingTheory.Norm.Defs
 import Mathlib.RingTheory.Norm.Transitivity
 import TauCeti.FieldTheory.IntermediateField.Adjoin.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of an element through its minimal polynomial
 
-Let `L / K` be a finite extension of fields, `x ∈ L` and `P = minpoly K x`. Using
-`[L : K⟮x⟯] = [L : K] / deg P` (`IntermediateField.finrank_div_natDegree_minpoly`), the norm of
-`x` is a power of the constant coefficient of `P`:
+Let $`L / K` be a finite extension of fields, $`x \in L` and $`P = \operatorname{minpoly}(K, x)`.
+Using $`[L : K(x)] = [L : K] / \deg P` ({name}`IntermediateField.finrank_div_natDegree_minpoly`),
+the norm of $`x` is a power of the constant coefficient of $`P`:
 
-`N_{L/K}(x) = ((-1) ^ deg P · P(0)) ^ ([L : K] / deg P)`
+$`N_{L/K}(x) = \left((-1)^{\deg P} \cdot P(0)\right)^{[L : K] / \deg P}`
 
-(`Algebra.norm_eq_coeff_zero_minpoly_pow`). This is the norm counterpart of Mathlib's
-`trace_eq_finrank_mul_minpoly_nextCoeff`, written with the exponent `[L : K] / deg P` that the
-lifted sums over finite extensions use.
+({forward}`Algebra.norm_eq_coeff_zero_minpoly_pow`). This is the norm counterpart of Mathlib's
+{name (scope := "Mathlib.RingTheory.Trace.Basic")}`trace_eq_finrank_mul_minpoly_nextCoeff`, written
+with the exponent $`[L : K] / \deg P` that the lifted sums over finite extensions use.
 -/
 
 public section
@@ -32,8 +35,8 @@ open scoped IntermediateField
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
 
-/-- For `x` in a finite extension `L / K` with minimal polynomial `P`,
-`N_{L/K}(x) = ((-1) ^ deg P · P(0)) ^ ([L : K] / deg P)`. -/
+/-- For {lean}`x` in a finite extension $`L / K` with minimal polynomial $`P`,
+$`N_{L/K}(x) = \left((-1)^{\deg P} \cdot P(0)\right)^{[L : K] / \deg P}`. -/
 theorem Algebra.norm_eq_coeff_zero_minpoly_pow (x : L) :
     Algebra.norm K x = ((-1) ^ (minpoly K x).natDegree * (minpoly K x).coeff 0) ^
       (finrank K L / (minpoly K x).natDegree) := by

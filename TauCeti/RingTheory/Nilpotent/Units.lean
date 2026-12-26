@@ -7,6 +7,8 @@ module
 
 public import Mathlib.RingTheory.Nilpotent.Basic
 
+set_option doc.verso true
+
 /-!
 # Unipotent units
 

@@ -14,50 +14,55 @@ import Mathlib.RingTheory.Etale.Kaehler
 import Mathlib.RingTheory.Kaehler.Polynomial
 import Mathlib.RingTheory.Localization.Algebra
 import Mathlib.RingTheory.TensorProduct.IsBaseChangeFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local ring at a node is a plane curve singularity
 
-Let `K` be a field and let `A = Q ⧸ (g₁, …, g_c)` be a quotient of a local `K`-algebra `Q`,
-essentially of finite type and formally smooth over `K`, whose differentials `Ω[Q⁄K]` are free of
-rank `c + 1`: for instance the local ring at a point of a curve cut out by `c` equations in affine
-`(c + 1)`-space. Suppose that the singular locus of `A`, cut out by the first Fitting ideal of
-`Ω[A⁄K]`, is unramified over `K` and contains the closed point, as at a node of a nodal curve over
-`K`. This file shows that `A` is then a plane curve singularity whose quadratic part is
-nondegenerate: `A ≅ P ⧸ (f)`, where `P` is a formally smooth local `K`-algebra, the local ring of
-a smooth surface, with coordinates `y₁, y₂` (they generate `𝔪_P`, and `dy₁, dy₂` is a basis of
-`Ω[P⁄K]`), `f ∈ 𝔪_P²`, and the Hessian determinant of `f` with respect to `y₁, y₂` is a
-unit. Writing `f = a y₁² + b y₁ y₂ + c y₂²`, the last condition says that `b² - 4ac` is a unit
-(`TauCeti.isUnit_det_hessian_iff_isUnit_discrim`), so that the quadratic part of `f` cuts out two
-distinct tangent lines, possibly conjugate over a separable quadratic extension of the residue
+Let $`K` be a field and let $`A = Q / (g_1, \ldots, g_c)` be a quotient of a local $`K`-algebra
+$`Q`, essentially of finite type and formally smooth over $`K`, whose differentials $`\Omega_{Q/K}`
+are free of rank $`c + 1`: for instance the local ring at a point of a curve cut out by $`c`
+equations in affine $`(c + 1)`-space. Suppose that the singular locus of $`A`, cut out by the first
+Fitting ideal of $`\Omega_{A/K}`, is unramified over $`K` and contains the closed point, as at a
+node of a nodal curve over $`K`. This file shows that $`A` is then a plane curve singularity whose
+quadratic part is nondegenerate: $`A \cong P / (f)`, where $`P` is a formally smooth local
+$`K`-algebra, the local ring of a smooth surface, with coordinates $`y_1, y_2` (they generate
+$`\mathfrak{m}_P`, and $`dy_1, dy_2` is a basis of $`\Omega_{P/K}`), $`f \in \mathfrak{m}_P^2`, and
+the Hessian determinant of $`f` with respect to $`y_1, y_2` is a unit. Writing
+$`f = a y_1^2 + b y_1 y_2 + c y_2^2`, the last condition says that $`b^2 - 4ac` is a unit
+({name}`TauCeti.isUnit_det_hessian_iff_isUnit_discrim`), so that the quadratic part of $`f` cuts out
+two distinct tangent lines, possibly conjugate over a separable quadratic extension of the residue
 field. These are the tangent directions of the two branches through the node.
 
-The smoothness of `Q` is essential: freeness of `Ω[Q⁄K]` alone does not make `Q` regular in
-positive characteristic. For instance, in characteristic `p`, the quotient of
-`K[x, y, z]_(x, y, z) ⧸ (z ^ p)` by `z - x ^ p` and `x y` is `K[x, y]_(x, y) ⧸ (x ^ (p ^ 2), x y)`.
-It satisfies the hypotheses on `A` without being a node, since the corresponding `P` is the
-nonreduced ring `K[x, y]_(x, y) ⧸ (x ^ (p ^ 2))`.
+The smoothness of $`Q` is essential: freeness of $`\Omega_{Q/K}` alone does not make $`Q` regular in
+positive characteristic. For instance, in characteristic $`p`, the quotient of
+$`K[x, y, z]_{x, y, z} / (z^p)` by $`z - x^p` and $`x y` is $`K[x, y]_{x, y} / (x^{p^2}, x y)`.
+It satisfies the hypotheses on $`A` without being a node, since the corresponding $`P` is the
+nonreduced ring $`K[x, y]_{x, y} / (x^{p^2})`.
 
-The proof assembles three facts: the residue field at a node is separable over `K`, so `Q` has
-coordinates (`TauCeti.exists_coordinates`); the cotangent space at a node is a plane
-(`TauCeti.finrank_cotangentSpace_eq_two`), so `A` is a hypersurface in a local ring `P` with two
-coordinates (`TauCeti.exists_hypersurface_presentation`), which is formally smooth because the
-differentials of the relations cutting it out extend to a basis of `Ω[Q⁄K]`
-(`TauCeti.formallySmooth_quotient_of_basis_kaehlerDifferential`); and the nodal criterion forces
-the Hessian of that hypersurface to be nondegenerate
-(`TauCeti.mem_maximalIdeal_sq_and_isUnit_det_hessian_of_formallyUnramified`).
+The proof assembles three facts: the residue field at a node is separable over $`K`, so $`Q` has
+coordinates ({name}`TauCeti.exists_coordinates`); the cotangent space at a node is a plane
+({name}`TauCeti.finrank_cotangentSpace_eq_two`), so $`A` is a hypersurface in a local ring $`P` with
+two coordinates ({name}`TauCeti.exists_hypersurface_presentation`), which is formally smooth because
+the differentials of the relations cutting it out extend to a basis of $`\Omega_{Q/K}`
+({name}`TauCeti.formallySmooth_quotient_of_basis_kaehlerDifferential`); and the nodal criterion
+forces the Hessian of that hypersurface to be nondegenerate
+({name}`TauCeti.mem_maximalIdeal_sq_and_isUnit_det_hessian_of_formallyUnramified`).
 
-A presentation `S = K[x₁, …, x_{c+1}] ⧸ (f₁, …, f_c)`, such as a standard syntomic presentation of
-relative dimension one, localizes at every prime `q` of `S` to such a quotient, with `Q` the
-localization of the polynomial ring, which is formally smooth. So the theorem applies at every
-point of the singular locus of `S` when that singular locus is unramified over `K`.
+A presentation $`S = K[x_1, \ldots, x_{c+1}] / (f_1, \ldots, f_c)`, such as a standard syntomic
+presentation of relative dimension one, localizes at every prime $`q` of $`S` to such a quotient,
+with $`Q` the localization of the polynomial ring, which is formally smooth. So the theorem applies
+at every point of the singular locus of $`S` when that singular locus is unramified over $`K`.
 
 ## Main results
 
-* `TauCeti.exists_hypersurface_presentation_of_formallyUnramified`: the local ring at a node of a
-  quotient of `Q` by `c` relations is a plane curve singularity with nondegenerate quadratic part.
-* `Algebra.Presentation.exists_hypersurface_presentation_of_formallyUnramified`: the same for the
-  localization at a singular point of an algebra presented by `c + 1` generators and `c`
+* {forward}`TauCeti.exists_hypersurface_presentation_of_formallyUnramified`: the local ring at a
+  node of a quotient of $`Q` by $`c` relations is a plane curve singularity with nondegenerate
+  quadratic part.
+* {forward}`Algebra.Presentation.exists_hypersurface_presentation_of_formallyUnramified`: the same
+  for the localization at a singular point of an algebra presented by $`c + 1` generators and $`c`
   relations.
 
 ## References
@@ -81,15 +86,17 @@ variable {K Q A ι σ : Type*} [Field K] [CommRing Q] [Algebra K Q] [IsLocalRing
   [Algebra.EssFiniteType K A] [Fintype ι] [Fintype σ]
   [Algebra.FormallyUnramified K (A ⧸ fittingIdeal A Ω[A⁄K] 1)]
 
-/-- **The local ring at a node is a plane curve singularity.** Let `Q` be a local `K`-algebra,
-essentially of finite type and formally smooth over a field `K`, whose differentials `Ω[Q⁄K]` have
-a basis indexed by `ι`, and let `π : Q → A` be a surjection whose kernel is generated by `|ι| - 1`
-relations `g : σ → Q`. Suppose that `A ⧸ Fitt₁(Ω[A⁄K])` is unramified over `K` and that
-`Fitt₁(Ω[A⁄K])` is a proper ideal. Then all relations but one, `g s₀`, cut out a formally smooth
-local ring `P = Q ⧸ (g s : s ≠ s₀)` with coordinates `y : Fin 2 → Q`: the images of the `yⱼ`
-generate `𝔪_P` and their differentials form a basis of `Ω[P⁄K]`. The image `f` of `g s₀` in `P`
-lies in `𝔪_P²` and has a unit Hessian determinant, and `π` induces a `K`-algebra isomorphism
-`P ⧸ (f) ≃ A`. -/
+/-- *The local ring at a node is a plane curve singularity.* Let {lean}`Q` be a local
+{lean}`K`-algebra, essentially of finite type and formally smooth over a field {lean}`K`, whose
+differentials {lean}`Ω[Q⁄K]` have a basis indexed by {lean}`ι`, and let $`\pi : Q \to A` be a
+surjection whose kernel is generated by $`|\iota| - 1` relations $`g : \sigma \to Q`. Suppose that
+$`A / \operatorname{Fitt}_1(\Omega_{A/K})` is unramified over {lean}`K` and that
+$`\operatorname{Fitt}_1(\Omega_{A/K})` is a proper ideal. Then all relations but one, $`g s_0`, cut
+out a formally smooth local ring $`P = Q / (g s : s \ne s_0)` with coordinates
+$`y : \operatorname{Fin}(2) \to Q`: the images of the $`y_j` generate $`\mathfrak{m}_P` and their
+differentials form a basis of $`\Omega_{P/K}`. The image $`f` of $`g s_0` in $`P` lies in
+$`\mathfrak{m}_P^2` and has a unit Hessian determinant, and {lean}`π` induces a {lean}`K`-algebra
+isomorphism $`P / (f) \simeq A`. -/
 theorem exists_hypersurface_presentation_of_formallyUnramified (b : Basis ι Q Ω[Q⁄K])
     (π : Q →ₐ[K] A) (hπ : Function.Surjective π) {g : σ → Q}
     (hg : RingHom.ker (π : Q →+* A) = Ideal.span (Set.range g))
@@ -169,15 +176,16 @@ open TauCeti
 variable {K S ι σ : Type*} [Field K] [CommRing S] [Algebra K S] [Algebra.EssFiniteType K S]
   [Fintype ι] [Fintype σ] [Algebra.FormallyUnramified K (S ⧸ fittingIdeal S Ω[S⁄K] 1)]
 
-/-- **The local ring at a node of a presented curve is a plane curve singularity.** Let
-`S = K[x₁, …, x_{c+1}] ⧸ (f₁, …, f_c)` be presented over a field `K` by `c + 1` generators and `c`
-relations, with `S ⧸ Fitt₁(Ω[S⁄K])` unramified over `K`, and let `q` be a prime of `S` containing
-`Fitt₁(Ω[S⁄K])`. Let `Q` be the localization of the polynomial ring at the inverse image of `q`,
-and `g s` the image in `Q` of the relation `f_s`. Then all relations but one, `g s₀`, cut out a
-formally smooth local ring `P = Q ⧸ (g s : s ≠ s₀)` with coordinates `y : Fin 2 → Q`, the image
-`f` of `g s₀` in `P` lies in `𝔪_P²` and has a unit Hessian determinant, and `P ⧸ (f)` is
-isomorphic to the localization of `S` at `q`, compatibly with the maps from the polynomial
-ring. -/
+/-- *The local ring at a node of a presented curve is a plane curve singularity.* Let
+$`S = K[x_1, \ldots, x_{c+1}] / (f_1, \ldots, f_c)` be presented over a field {lean}`K` by $`c + 1`
+generators and $`c` relations, with $`S / \operatorname{Fitt}_1(\Omega_{S/K})` unramified over
+{lean}`K`, and let {lean}`q` be a prime of {lean}`S` containing
+$`\operatorname{Fitt}_1(\Omega_{S/K})`. Let {lean}`Q` be the localization of the polynomial ring at
+the inverse image of {lean}`q`, and $`g(s)` the image in {lean}`Q` of the relation $`f_s`. Then all
+relations but one, $`g s_0`, cut out a formally smooth local ring $`P = Q / (g s : s \ne s_0)` with
+coordinates $`y : \operatorname{Fin}(2) \to Q`, the image $`f` of $`g s_0` in {lean}`P` lies in
+$`\mathfrak{m}_P^2` and has a unit Hessian determinant, and $`P / (f)` is isomorphic to the
+localization of {lean}`S` at {lean}`q`, compatibly with the maps from the polynomial ring. -/
 theorem exists_hypersurface_presentation_of_formallyUnramified (P : Presentation K S ι σ)
     (hP : Fintype.card σ + 1 = Fintype.card ι) (q : Ideal S) [q.IsPrime]
     (hq : fittingIdeal S Ω[S⁄K] 1 ≤ q) (Q : Type*) [CommRing Q] [Algebra P.Ring Q] [Algebra K Q]

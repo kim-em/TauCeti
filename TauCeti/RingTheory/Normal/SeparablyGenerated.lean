@@ -14,26 +14,30 @@ import TauCeti.RingTheory.AlgebraicIndependent.BaseChange
 import TauCeti.RingTheory.Etale.Normal
 import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.MvPolynomial.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality under a finitely generated separable extension of the ground field
 
-A ring is *normal* when its localization at every prime is an integrally closed domain (Stacks,
-Definition 10.37.11 (00GV)). Let `k` be a field, `K / k` a finitely generated separably
-generated field extension, and `B` a `k`-algebra that is a normal ring. Then `K ⊗[k] B` is a
-normal ring.
+A ring is _normal_ when its localization at every prime is an integrally closed domain (Stacks,
+Definition 10.37.11 (00GV)). Let $`k` be a field, $`K / k` a finitely generated separably generated
+field extension, and $`B` a $`k`-algebra that is a normal ring. Then $`K \otimes_{k} B` is a normal
+ring.
 
-Choose a transcendence basis `s` of `K / k` such that `K` is separable over `E = k(s)`. The ring
-`k[s] ⊗[k] B` is the polynomial ring `B[s]`, which is normal; `E ⊗[k] B` is its localization at
-the nonzero polynomials of `k[s]`, so it is normal; and `K` is finite separable, hence étale,
-over `E`, so `K ⊗[k] B ≅ K ⊗[E] (E ⊗[k] B)` is étale over `E ⊗[k] B` and normal.
+Choose a transcendence basis $`s` of $`K / k` such that $`K` is separable over $`E = k(s)`. The ring
+$`k[s] \otimes_{k} B` is the polynomial ring $`B[s]`, which is normal; $`E \otimes_{k} B` is its
+localization at the nonzero polynomials of $`k[s]`, so it is normal; and $`K` is finite separable,
+hence étale, over $`E`, so $`K \otimes_{k} B \cong K \otimes_{E} (E \otimes_{k} B)` is étale over
+$`E \otimes_{k} B` and normal.
 
 ## Main results
 
-* `TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isSeparablyGenerated`: for a
-  finitely generated separably generated field extension `K / k` and a `k`-algebra `B` that is a
-  normal ring, `K ⊗[k] B` is a normal ring. This is Stacks, Lemma 10.165.5 (06DF), for `A = K`
-  finitely generated over `k`.
+* {forward}`TauCeti.forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isSeparablyGenerated`:
+  for a finitely generated separably generated field extension $`K / k` and a $`k`-algebra $`B` that
+  is a normal ring, $`K \otimes_{k} B` is a normal ring. This is Stacks, Lemma 10.165.5 (06DF), for
+  $`A = K` finitely generated over $`k`.
 
 ## References
 
@@ -47,11 +51,11 @@ open scoped TensorProduct IntermediateField.algebraAdjoinAdjoin
 
 namespace TauCeti
 
-/-- **Separably generated base change of the ground field preserves normality.** Let `K / k` be
-a finitely generated field extension that is separably generated, and `B` a `k`-algebra whose
-localizations at primes are integrally closed domains. Then the localizations at primes of
-`K ⊗[k] B` are integrally closed domains. Stacks, Lemma 10.165.5 (06DF), for `A = K` finitely
-generated over `k`. -/
+/-- *Separably generated base change of the ground field preserves normality.* Let $`K / k` be a
+finitely generated field extension that is separably generated, and {lean}`B` a {lean}`k`-algebra
+whose localizations at primes are integrally closed domains. Then the localizations at primes of
+$`K \otimes_{k} B` are integrally closed domains. Stacks, Lemma 10.165.5 (06DF), for $`A = K`
+finitely generated over {lean}`k`. -/
 @[stacks 06DF "`A` a finitely generated separably generated field extension"]
 theorem forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isSeparablyGenerated
     {k K B : Type*} [Field k] [Field K] [CommRing B] [Algebra k K] [Algebra k B]

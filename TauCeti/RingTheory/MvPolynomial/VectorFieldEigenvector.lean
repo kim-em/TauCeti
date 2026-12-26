@@ -7,25 +7,32 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 import TauCeti.RingTheory.MvPolynomial.OrderAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvectors of linear vector fields and their zeros
 
-A linear vector field on polynomials is a sum `∑ (k, l) ∈ S, X k ∂ l` over a set `S` of pairs of
-variables. This file shows that a nonzero polynomial `F` with a zero `x` depends on a variable `i`
-such that `F` is an eigenvector of no linear vector field whose only term that is nonzero at `x` is
-of the form `X j ∂ i`.
+A linear vector field on polynomials is a sum $`\sum_{(k, l) \in S} X k \partial l` over a set $`S`
+of pairs of variables. This file shows that a nonzero polynomial $`F` with a zero $`x` depends on a
+variable $`i` such that $`F` is an eigenvector of no linear vector field whose only term that is
+nonzero at $`x` is of the form $`X j \partial i`.
 
 ## Main results
 
-* `MvPolynomial.exists_pderiv_ne_zero_and_sum_X_mul_pderiv_ne_smul`: the statement above.
+* {forward}`MvPolynomial.exists_pderiv_ne_zero_and_sum_X_mul_pderiv_ne_smul`: the statement above.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean`, declarations
-`New.DiscreteSeries.IsEigenDirection` and `New.DiscreteSeries.exists_not_isEigenDirection`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean][FockJointHarmonics],
+declarations the source's predicate New.DiscreteSeries.IsEigenDirection and
+the source's theorem New.DiscreteSeries.exists_not_isEigenDirection.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[FockJointHarmonics]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/DiscreteSeries/Theta/FockJointHarmonics.lean
 -/
 
 public section
@@ -34,9 +41,10 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R] [NoZeroDivisors R] [CharZero R]
 
-/-- Let `F` be a nonzero polynomial that vanishes at `x`. Then `F` depends on a variable `i` such
-that `F` is an eigenvector of no linear vector field `∑ (k, l) ∈ S, X k ∂ l` with a pair
-`(j, i) ∈ S` such that `x j ≠ 0` and `x k = 0` for every other pair `(k, l) ∈ S`. -/
+/-- Let {lean}`F` be a nonzero polynomial that vanishes at {lean}`x`. Then {lean}`F` depends on a
+variable $`i` such that {lean}`F` is an eigenvector of no linear vector field
+$`\sum_{(k, l) \in S} X k \partial l` with a pair $`(j, i) \in S` such that $`x j \ne 0` and
+$`x k = 0` for every other pair $`(k, l) \in S`. -/
 theorem exists_pderiv_ne_zero_and_sum_X_mul_pderiv_ne_smul {F : MvPolynomial σ R} {x : σ → R}
     (hF : F ≠ 0) (hx : eval x F = 0) :
     ∃ i, pderiv i F ≠ 0 ∧ ∀ (S : Finset (σ × σ)) (j : σ), (j, i) ∈ S → x j ≠ 0 →

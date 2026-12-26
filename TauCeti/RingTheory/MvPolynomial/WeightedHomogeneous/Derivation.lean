@@ -8,26 +8,29 @@ module
 public import Mathlib.Algebra.MvPolynomial.Derivation
 public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import TauCeti.Data.Finsupp.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivations that shift the weighted degree
 
-A derivation of `MvPolynomial σ R` is determined by its values on the variables. If it sends each
-variable `X i` to a weighted homogeneous polynomial of weight `w i + k` for one fixed shift `k`,
-then it sends every weighted homogeneous polynomial of weight `m` to one of weight `m + k`
-(`MvPolynomial.IsWeightedHomogeneous.derivation`). Such a derivation therefore carries the weight
-`m` component of a polynomial to the weight `m + k` component of its image
-(`MvPolynomial.weightedHomogeneousComponent_derivation`).
+A derivation of $`\operatorname{MvPolynomial}(\sigma, R)` is determined by its values on the
+variables. If it sends each variable $`X(i)` to a weighted homogeneous polynomial of weight
+$`w(i) + k` for one fixed shift $`k`, then it sends every weighted homogeneous polynomial of weight
+$`m` to one of weight $`m + k` ({forward}`MvPolynomial.IsWeightedHomogeneous.derivation`). Such a
+derivation therefore carries the weight $`m` component of a polynomial to the weight $`m + k`
+component of its image ({forward}`MvPolynomial.weightedHomogeneousComponent_derivation`).
 
-The degree derivation, sending each variable `X i` to `w i • X i`, acts on a weighted homogeneous
-polynomial of weight `m` as multiplication by `m`
-(`MvPolynomial.IsWeightedHomogeneous.derivation_eq_nsmul`). This is Euler's identity for weighted
-homogeneous polynomials in any number of variables; Mathlib's
-`MvPolynomial.IsWeightedHomogeneous.sum_weight_X_mul_pderiv` states it as a sum over finitely many
-variables.
+The degree derivation, sending each variable $`X(i)` to $`w i \cdot X i`, acts on a weighted
+homogeneous polynomial of weight $`m` as multiplication by $`m`
+({forward}`MvPolynomial.IsWeightedHomogeneous.derivation_eq_nsmul`). This is Euler's identity for
+weighted homogeneous polynomials in any number of variables; Mathlib's
+{name (scope := "Mathlib.RingTheory.MvPolynomial.EulerIdentity")}`MvPolynomial.IsWeightedHomogeneous.sum_weight_X_mul_pderiv`
+states it as a sum over finitely many variables.
 
 Partial derivatives, whose shift depends on the variable, are treated in Mathlib by
-`MvPolynomial.IsWeightedHomogeneous.pderiv`.
+{name (scope := "Mathlib.RingTheory.MvPolynomial.EulerIdentity")}`MvPolynomial.IsWeightedHomogeneous.pderiv`.
 -/
 
 public section
@@ -36,9 +39,9 @@ namespace MvPolynomial
 
 variable {R σ M : Type*} [CommSemiring R] [AddCommMonoid M] {w : σ → M}
 
-/-- A derivation sending each variable `X i` to a weighted homogeneous polynomial of weight
-`w i + k` sends weighted homogeneous polynomials of weight `m` to weighted homogeneous
-polynomials of weight `m + k`. -/
+/-- A derivation sending each variable $`X(i)` to a weighted homogeneous polynomial of weight
+$`w(i) + k` sends weighted homogeneous polynomials of weight {lean}`m` to weighted homogeneous
+polynomials of weight $`m + k`. -/
 theorem IsWeightedHomogeneous.derivation {φ : MvPolynomial σ R} {m : M} (k : M)
     (D : Derivation R (MvPolynomial σ R) (MvPolynomial σ R))
     (hD : ∀ i, (D (X i)).IsWeightedHomogeneous w (w i + k))
@@ -60,9 +63,9 @@ theorem IsWeightedHomogeneous.derivation {φ : MvPolynomial σ R} {m : M} (k : M
       · convert (isWeightedHomogeneous_X R w i).mul ih using 1 <;>
           simp [Finsupp.weight_single, add_assoc, add_left_comm]
 
-/-- A derivation sending each variable `X i` to a weighted homogeneous polynomial of weight
-`w i + k` maps the weight `m` component of a polynomial to the weight `m + k` component of its
-image. -/
+/-- A derivation sending each variable $`X(i)` to a weighted homogeneous polynomial of weight
+$`w(i) + k` maps the weight {lean}`m` component of a polynomial to the weight $`m + k` component of
+its image. -/
 theorem weightedHomogeneousComponent_derivation [IsRightCancelAdd M] (k : M)
     (D : Derivation R (MvPolynomial σ R) (MvPolynomial σ R))
     (hD : ∀ i, (D (X i)).IsWeightedHomogeneous w (w i + k)) (φ : MvPolynomial σ R) (m : M) :
@@ -78,8 +81,9 @@ theorem weightedHomogeneousComponent_derivation [IsRightCancelAdd M] (k : M)
     · rw [hd.weightedHomogeneousComponent_ne m (Ne.symm h), map_zero,
         hDd.weightedHomogeneousComponent_ne _ fun h' ↦ h (add_right_cancel h').symm]
 
-/-- **Euler's identity for weighted homogeneous polynomials.** A derivation sending each variable
-`X i` to `w i • X i` multiplies a weighted homogeneous polynomial of weight `m` by `m`. -/
+/-- *Euler's identity for weighted homogeneous polynomials.* A derivation sending each variable
+$`X(i)` to $`w i \cdot X i` multiplies a weighted homogeneous polynomial of weight {lean}`m` by
+{lean}`m`. -/
 theorem IsWeightedHomogeneous.derivation_eq_nsmul {w : σ → ℕ} {φ : MvPolynomial σ R} {m : ℕ}
     (D : Derivation R (MvPolynomial σ R) (MvPolynomial σ R)) (hD : ∀ i, D (X i) = w i • X i)
     (hφ : φ.IsWeightedHomogeneous w m) : D φ = m • φ := by

@@ -10,48 +10,57 @@ public import Mathlib.Algebra.CharP.Reduced
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.PowerBasis
 public import TauCeti.RingTheory.NormTrace.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Norms of `p`-th roots in characteristic `p`
+# Norms of $`p`-th roots in characteristic $`p`
 
-Let `R` be a reduced ring of exponential characteristic `p` and `S` a free `R`-algebra of rank
-`p`. If `x ^ p = c` lies in `R`, then `Norm(x) ^ p = Norm(c) = c ^ p`, and since the Frobenius of
-`R` is injective, `Norm(x) = c` (`TauCeti.Algebra.norm_eq_of_pow_eq_algebraMap`).
+Let $`R` be a reduced ring of exponential characteristic $`p` and $`S` a free $`R`-algebra of rank
+$`p`. If $`x^p = c` lies in $`R`, then $`\operatorname{Norm}(x)^p = \operatorname{Norm}(c) = c^p`,
+and since the Frobenius of $`R` is injective, $`\operatorname{Norm}(x) = c`
+({forward}`TauCeti.Algebra.norm_eq_of_pow_eq_algebraMap`).
 
-The basic example is a free algebra `B` over a field `k` of exponential characteristic `p` with a
-power basis `1, α, …, α ^ (p - 1)` such that `α ^ p = a` lies in `k`, for instance the purely
-inseparable extension `k(a ^ (1 / p))` when `a` is not a `p`-th power. Since the Frobenius of
-`T ⊗[k] B` is additive for every `k`-algebra `T`,
+The basic example is a free algebra $`B` over a field $`k` of exponential characteristic $`p` with a
+power basis $`1, \alpha, \ldots, \alpha^{p - 1}` such that $`\alpha^p = a` lies in $`k`, for
+instance the purely inseparable extension $`k(a^{1 / p})` when $`a` is not a $`p`-th power. Since
+the Frobenius of $`T \otimes_{k} B` is additive for every $`k`-algebra $`T`,
 
-```text
+```
 (∑ᵢ xᵢ ⊗ αⁱ) ^ p = ∑ᵢ aⁱ xᵢ ^ p ∈ T,
 ```
 
-and the norm form of `B` in this basis is the diagonal form of degree `p`
+and the norm form of $`B` in this basis is the diagonal form of degree $`p`
 
-```text
+```
 Norm(∑ᵢ Xᵢ ⊗ αⁱ) = ∑ᵢ aⁱ Xᵢ ^ p ∈ k[X₀, …, X_{p-1}].
 ```
 
-It is computed in the reduced polynomial ring and specialized to every `T` along
-`TauCeti.Algebra.norm_rTensor`, so the formula `Norm(∑ᵢ xᵢ ⊗ αⁱ) = ∑ᵢ aⁱ xᵢ ^ p` holds over every
-commutative `k`-algebra `T`, reduced or not. Consequently every `y ∈ T ⊗[k] B` satisfies
-`y ^ p = Norm(y)`: the `p`-th power map of `T ⊗[k] B` is its norm, followed by the inclusion of
-`T`.
+It is computed in the reduced polynomial ring and specialized to every $`T` along
+{name}`TauCeti.Algebra.norm_rTensor`, so the formula
+$`\operatorname{Norm}\left(\sum_i x_i \otimes \alpha^i\right) = \sum_i a^i x_i^p` holds over every
+commutative $`k`-algebra $`T`, reduced or not. Consequently every $`y \in T \otimes_{k} B` satisfies
+$`y^p = \operatorname{Norm}(y)`: the $`p`-th power map of $`T \otimes_{k} B` is its norm, followed
+by the inclusion of $`T`.
 
 ## Main results
 
-* `TauCeti.Algebra.norm_eq_of_pow_eq_algebraMap`: in a free algebra of rank `p` over a reduced ring
-  of exponential characteristic `p`, the norm of a `p`-th root of `c` is `c`.
-* `PowerBasis.sum_tmul_gen_pow_pow_char`: `(∑ᵢ xᵢ ⊗ αⁱ) ^ p = ∑ᵢ aⁱ xᵢ ^ p`.
-* `PowerBasis.norm_sum_X_tmul_gen_pow`: the norm form of `B` in the power basis is
-  `∑ᵢ aⁱ Xᵢ ^ p`.
-* `PowerBasis.norm_sum_tmul_gen_pow`: `Norm(∑ᵢ xᵢ ⊗ αⁱ) = ∑ᵢ aⁱ xᵢ ^ p` over every `k`-algebra.
-* `PowerBasis.pow_char_eq_algebraMap_norm`: `y ^ p = Norm(y)` for every `y ∈ T ⊗[k] B`.
+* {forward}`TauCeti.Algebra.norm_eq_of_pow_eq_algebraMap`: in a free algebra of rank $`p` over a
+  reduced ring of exponential characteristic $`p`, the norm of a $`p`-th root of $`c` is $`c`.
+* {forward}`PowerBasis.sum_tmul_gen_pow_pow_char`:
+  $`\left(\sum_i x_i \otimes \alpha^i\right)^p = \sum_i a^i x_i^p`.
+* {forward}`PowerBasis.norm_sum_X_tmul_gen_pow`: the norm form of $`B` in the power basis is
+  $`\sum_i a^i X_i^p`.
+* {forward}`PowerBasis.norm_sum_tmul_gen_pow`:
+  $`\operatorname{Norm}\left(\sum_i x_i \otimes \alpha^i\right) = \sum_i a^i x_i^p` over every
+  $`k`-algebra.
+* {forward}`PowerBasis.pow_char_eq_algebraMap_norm`: $`y^p = \operatorname{Norm}(y)` for every
+  $`y \in T \otimes_{k} B`.
 
 ## References
 
-* B. Conrad, O. Gabber, G. Prasad, *Pseudo-reductive Groups*, 2nd ed. (2015), §1.1.
+* B. Conrad, O. Gabber, G. Prasad, _Pseudo-reductive Groups_, 2nd ed. (2015), §1.1.
 -/
 
 public section
@@ -61,9 +70,10 @@ open scoped TensorProduct
 
 namespace TauCeti
 
-/-- **The norm of a `p`-th root.** In a free algebra of rank `p` over a reduced ring of exponential
-characteristic `p`, an element whose `p`-th power is the scalar `c` has norm `c`. Indeed
-`Norm(x) ^ p = Norm(x ^ p) = c ^ p`, and the Frobenius of a reduced ring is injective. -/
+/-- *The norm of a {lean}`p`-th root.* In a free algebra of rank {lean}`p` over a reduced ring of
+exponential characteristic {lean}`p`, an element whose {lean}`p`-th power is the scalar {lean}`c`
+has norm {lean}`c`. Indeed $`\operatorname{Norm}(x)^p = \operatorname{Norm}(x^p) = c^p`, and the
+Frobenius of a reduced ring is injective. -/
 theorem Algebra.norm_eq_of_pow_eq_algebraMap {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
     [Module.Free R S] (p : ℕ) [ExpChar R p] [IsReduced R] (hrank : Module.finrank R S = p)
     {x : S} {c : R} (h : x ^ p = algebraMap R S c) : Algebra.norm R x = c :=
@@ -74,9 +84,11 @@ end TauCeti
 
 namespace PowerBasis
 
-/-- **The `p`-th power of an element in coordinates.** If `α ^ p = a` for the generator `α` of a
-power basis over a commutative ring of exponential characteristic `p`, then in `T ⊗[k] B` the
-`p`-th power of `∑ᵢ xᵢ ⊗ αⁱ` is the scalar `∑ᵢ aⁱ xᵢ ^ p` of `T`. -/
+/-- *The {lean}`p`-th power of an element in coordinates.* If $`\alpha^p = a` for the generator
+$`\alpha` of a power basis over a commutative ring of exponential characteristic {lean}`p`, then in
+$`T \otimes_{k} B` the {lean}`p`-th power of $`\sum_i x_i \otimes \alpha^i` is the scalar
+$`\sum_i a^i x_i^p` of {lean}`T`.
+-/
 theorem sum_tmul_gen_pow_pow_char {k B : Type*} [CommRing k] [CommRing B] [Algebra k B]
     (pb : PowerBasis k B) {p : ℕ} [ExpChar k p] {a : k} (hgen : pb.gen ^ p = algebraMap k B a)
     {T : Type*} [CommRing T] [Algebra k T] (x : Fin pb.dim → T) :
@@ -100,9 +112,11 @@ theorem sum_tmul_gen_pow_pow_char {k B : Type*} [CommRing k] [CommRing B] [Algeb
 variable {k B : Type*} [Field k] [CommRing B] [Algebra k B] (pb : PowerBasis k B)
 variable {p : ℕ} [ExpChar k p] {a : k}
 
-/-- **The norm form of a `p`-th root extension.** Let `k` be a field of exponential characteristic
-`p` and `α` the generator of a power basis of rank `p` with `α ^ p = a`. Then the norm form of `B`
-in this basis is `Norm(∑ᵢ Xᵢ ⊗ αⁱ) = ∑ᵢ aⁱ Xᵢ ^ p`. -/
+/-- *The norm form of a {lean}`p`-th root extension.* Let {lean}`k` be a field of exponential
+characteristic {lean}`p` and $`\alpha` the generator of a power basis of rank {lean}`p` with
+$`\alpha^p = a`. Then the norm form of {lean}`B` in this basis is
+$`\operatorname{Norm}\left(\sum_i X_i \otimes \alpha^i\right) = \sum_i a^i X_i^p`.
+-/
 theorem norm_sum_X_tmul_gen_pow (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebraMap k B a) :
     Algebra.norm (MvPolynomial (Fin pb.dim) k)
       (∑ i : Fin pb.dim, (X i : MvPolynomial (Fin pb.dim) k) ⊗ₜ[k] (pb.gen ^ (i : ℕ))) =
@@ -111,9 +125,10 @@ theorem norm_sum_X_tmul_gen_pow (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebra
   refine TauCeti.Algebra.norm_eq_of_pow_eq_algebraMap p ?_ (pb.sum_tmul_gen_pow_pow_char hgen _)
   rw [Module.finrank_baseChange, pb.finrank, hdim]
 
-/-- **The norm in coordinates.** Let `k` be a field of exponential characteristic `p` and `α` the
-generator of a power basis of rank `p` with `α ^ p = a`. Then over every commutative `k`-algebra
-`T`, reduced or not, `Norm(∑ᵢ xᵢ ⊗ αⁱ) = ∑ᵢ aⁱ xᵢ ^ p`. -/
+/-- *The norm in coordinates.* Let {lean}`k` be a field of exponential characteristic {lean}`p` and
+$`\alpha` the generator of a power basis of rank {lean}`p` with $`\alpha^p = a`. Then over every
+commutative {lean}`k`-algebra {lean}`T`, reduced or not,
+$`\operatorname{Norm}\left(\sum_i x_i \otimes \alpha^i\right) = \sum_i a^i x_i^p`. -/
 theorem norm_sum_tmul_gen_pow (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebraMap k B a)
     {T : Type*} [CommRing T] [Algebra k T] (x : Fin pb.dim → T) :
     Algebra.norm T (∑ i, x i ⊗ₜ[k] (pb.gen ^ (i : ℕ))) =
@@ -124,9 +139,10 @@ theorem norm_sum_tmul_gen_pow (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebraMa
   rw [h, pb.norm_sum_X_tmul_gen_pow hdim hgen]
   simp
 
-/-- **The `p`-th power is the norm.** Let `k` be a field of exponential characteristic `p` and `α`
-the generator of a power basis of rank `p` with `α ^ p = a`. Then for every commutative `k`-algebra
-`T`, every `y ∈ T ⊗[k] B` satisfies `y ^ p = Norm(y)`, the norm being viewed in `T ⊗[k] B`. -/
+/-- *The {lean}`p`-th power is the norm.* Let {lean}`k` be a field of exponential characteristic
+{lean}`p` and $`\alpha` the generator of a power basis of rank {lean}`p` with $`\alpha^p = a`. Then
+for every commutative {lean}`k`-algebra {lean}`T`, every $`y \in T \otimes_{k} B` satisfies
+$`y^p = \operatorname{Norm}(y)`, the norm being viewed in $`T \otimes_{k} B`. -/
 theorem pow_char_eq_algebraMap_norm (hdim : pb.dim = p) (hgen : pb.gen ^ p = algebraMap k B a)
     {T : Type*} [CommRing T] [Algebra k T] (y : T ⊗[k] B) :
     y ^ p = algebraMap T (T ⊗[k] B) (Algebra.norm T y) := by

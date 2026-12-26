@@ -14,29 +14,36 @@ import Mathlib.RingTheory.Ideal.Quotient.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.RingTheory.MvPowerSeries.Ideal
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisibility of multivariate power series by constants
 
-A constant power series `C r` divides `f` exactly when `r` divides every coefficient of `f`. This
-is the multivariate form of `PowerSeries.C_dvd_iff_dvd_coeff`, and the power-series form of
-Mathlib's `MvPolynomial.C_dvd_iff_dvd_coeff`; the quotient is assembled from the infinitely many
-coefficient quotients at once.
+A constant power series $`C(r)` divides $`f` exactly when $`r` divides every coefficient of $`f`.
+This is the multivariate form of
+{name (scope := "TauCeti.RingTheory.PowerSeries.Dvd")}`PowerSeries.C_dvd_iff_dvd_coeff`, and the
+power-series form of Mathlib's {name}`MvPolynomial.C_dvd_iff_dvd_coeff`; the quotient is assembled
+from the infinitely many coefficient quotients at once.
 
-It turns a congruence of power series that holds coefficientwise modulo `r`, for instance one
-proved after reducing the coefficients modulo `r`, into divisibility in the power series ring,
+It turns a congruence of power series that holds coefficientwise modulo $`r`, for instance one
+proved after reducing the coefficients modulo $`r`, into divisibility in the power series ring,
 where it can be raised to powers.
 
-Reducing modulo `r` identifies `MvPowerSeries σ R ⧸ (C r)` with `MvPowerSeries σ (R ⧸ (r))`,
-so `C r` is a prime element exactly when `r` is, as in one variable (`PowerSeries.prime_C_iff`).
+Reducing modulo $`r` identifies $`\operatorname{MvPowerSeries}(\sigma, R) / (C(r))` with
+$`\operatorname{MvPowerSeries}(\sigma, R / (r))`, so $`C(r)` is a prime element exactly when $`r`
+is, as in one variable
+({name (scope := "TauCeti.RingTheory.PowerSeries.Ideal")}`PowerSeries.prime_C_iff`).
 
 ## Main results
 
-* `MvPowerSeries.C_dvd_iff_dvd_coeff`: `C r ∣ f ↔ ∀ d, r ∣ coeff d f`.
-* `MvPowerSeries.C_dvd_of_map_mk_eq_zero_of_prime`: when `π ∣ p` for a prime `p`, prove
-  `C π ∣ f` by showing that `f` vanishes modulo `π` in characteristic `p`.
-* `MvPowerSeries.prime_C_iff`: `C r` is prime in `MvPowerSeries σ R` if and only if `r` is prime
-  in `R`.
+* {forward}`MvPowerSeries.C_dvd_iff_dvd_coeff`:
+  $`C(r) \mid f \iff \forall d,\ r \mid \operatorname{coeff}(d, f)`.
+* {forward}`MvPowerSeries.C_dvd_of_map_mk_eq_zero_of_prime`: when $`\pi \mid p` for a prime $`p`,
+  prove $`C \pi \mid f` by showing that $`f` vanishes modulo $`\pi` in characteristic $`p`.
+* {forward}`MvPowerSeries.prime_C_iff`: $`C(r)` is prime in {forward_lean}`MvPowerSeries σ R` if and
+  only if $`r` is prime in $`R`.
 -/
 
 public section
@@ -45,8 +52,8 @@ namespace MvPowerSeries
 
 variable {σ R : Type*} [Semiring R]
 
-/-- A constant power series `C r` divides `f` if and only if `r` divides every coefficient
-of `f`. -/
+/-- A constant power series {lean}`C r` divides {lean}`f` if and only if {lean}`r` divides every
+coefficient of {lean}`f`. -/
 theorem C_dvd_iff_dvd_coeff (r : R) (f : MvPowerSeries σ R) :
     C r ∣ f ↔ ∀ d, r ∣ coeff d f := by
   constructor
@@ -59,9 +66,10 @@ theorem C_dvd_iff_dvd_coeff (r : R) (f : MvPowerSeries σ R) :
     let g : MvPowerSeries σ R := c
     exact ⟨g, ext fun d ↦ by rw [coeff_C_mul, hc, coeff_apply]⟩
 
-/-- For `π ∣ p` with `p` prime, a series is divisible by `C π` if it vanishes modulo `π`
-under the assumption that the quotient has characteristic `p`. If `π` is a unit, divisibility
-is automatic, even though the quotient need not have characteristic `p`. -/
+/-- For $`\pi \mid p` with {lean}`p` prime, a series is divisible by {lean}`C π` if it vanishes
+modulo {lean}`π` under the assumption that the quotient has characteristic {lean}`p`. If {lean}`π`
+is a unit, divisibility is automatic, even though the quotient need not have characteristic
+{lean}`p`. -/
 theorem C_dvd_of_map_mk_eq_zero_of_prime {A : Type*} [CommRing A] {p : ℕ} (hp : p.Prime)
     {π : A} (hπ : π ∣ (p : A)) {f : MvPowerSeries σ A}
     (h : ∀ [CharP (A ⧸ Ideal.span {π}) p], f.map (Ideal.Quotient.mk (Ideal.span {π})) = 0) :
@@ -80,8 +88,8 @@ theorem C_dvd_of_map_mk_eq_zero_of_prime {A : Type*} [CommRing A] {p : ℕ} (hp 
   refine (C_dvd_iff_dvd_coeff π f).mpr fun d ↦ (hzero _).mp ?_
   rw [← coeff_map, h, map_zero]
 
-/-- A constant power series `C r` is a prime element of `MvPowerSeries σ R` if and only if `r` is a
-prime element of `R`. -/
+/-- A constant power series {lean}`C r` is a prime element of {lean}`MvPowerSeries σ R` if and only
+if {lean}`r` is a prime element of {lean}`R`. -/
 theorem prime_C_iff {R : Type*} [CommRing R] {r : R} :
     Prime (C r : MvPowerSeries σ R) ↔ Prime r := by
   refine ⟨comap_prime C constantCoeff constantCoeff_C, fun hr ↦ ?_⟩

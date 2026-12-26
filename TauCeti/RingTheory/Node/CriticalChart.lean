@@ -9,26 +9,29 @@ public import TauCeti.RingTheory.Node.EtaleChart
 public import TauCeti.RingTheory.Smooth.CriticalSection
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import TauCeti.RingTheory.RingHom.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Node charts at nondegenerate critical points
 
-Let `W` be a smooth algebra over a ring `A`, with a basis of its differentials consisting of
-two elements. At a critical point of `f ∈ W` where the Hessian is nondegenerate, the hypersurface
-`f = 0` is étale locally a node `uv = h`, after an étale extension of the base. The tangent
+Let $`W` be a smooth algebra over a ring $`A`, with a basis of its differentials consisting of
+two elements. At a critical point of $`f \in W` where the Hessian is nondegenerate, the hypersurface
+$`f = 0` is étale locally a node $`uv = h`, after an étale extension of the base. The tangent
 quadratic form need not split over the original residue field, and no characteristic is excluded.
 
-`Module.Basis.exists_etale_nodeAlgebra_hom_of_critical` constructs the chart together with a
-point above the original point, and sends both node coordinates into its prime ideal. The
-hypersurface equation and its chart have the same principal ideal, so the chart is an étale map
-from the node algebra to the quotient by the original equation `f`.
-`Module.Basis.exists_etale_quotient_nodeAlgebra_hom_of_critical` restates the chart in terms of
-the hypersurface `W ⧸ (f)` alone: the étale extension of the surface restricts to an étale
+{forward}`Module.Basis.exists_etale_nodeAlgebra_hom_of_critical` constructs the chart together with
+a point above the original point, and sends both node coordinates into its prime ideal. The
+hypersurface equation and its chart have the same principal ideal, so the chart is an étale map from
+the node algebra to the quotient by the original equation $`f`.
+{forward}`Module.Basis.exists_etale_quotient_nodeAlgebra_hom_of_critical` restates the chart in
+terms of the hypersurface $`W / (f)` alone: the étale extension of the surface restricts to an étale
 neighbourhood of the given point of the hypersurface, which maps étale to the node chart.
 
-The construction combines `Module.Basis.exists_etale_eq_algebraMap_add_quadratic`, which
+The construction combines {name}`Module.Basis.exists_etale_eq_algebraMap_add_quadratic`, which
 centres the function along its critical section, with
-`Module.Basis.exists_etale_nodeAlgebra_hom_of_point`, which splits the quadratic part and
+{name}`Module.Basis.exists_etale_nodeAlgebra_hom_of_point`, which splits the quadratic part and
 constructs its node chart.
 An algebraic closure is used only as the value field of a point: all algebra extensions in
 the resulting chart are étale and of finite presentation.
@@ -50,7 +53,7 @@ namespace Module.Basis
 universe u
 
 /-- At a nondegenerate critical point of a function on a smooth relative surface, its zero
-locus is étale locally a node `uv = h` after an étale extension of the base. The returned prime
+locus is étale locally a node $`uv = h` after an étale extension of the base. The returned prime
 lies above the original point, contains the hypersurface equation, and contains the images of
 both node coordinates. No splitting assumption on the residue field is required. -/
 theorem exists_etale_nodeAlgebra_hom_of_critical {A W : Type u} [CommRing A] [CommRing W]
@@ -120,12 +123,13 @@ theorem exists_etale_nodeAlgebra_hom_of_critical {A W : Type u} [CommRing A] [Co
     RingHom.mem_ker.mpr hs, RingHom.mem_ker.mpr ht, heq, hφ₀, hφ₁, hφ⟩
   simpa only [hPQ, Ideal.mem_comap] using hf₀
 
-/-- **A hypersurface at a nondegenerate critical point is étale locally a node.** Let `W` be a
-smooth relative surface over `A` whose differentials have a basis, let `f ∈ W`, and let `P` be a
-prime of the hypersurface `W ⧸ (f)` at which `f` is critical with nondegenerate Hessian. Then there
-are an étale `A`-algebra `A'`, an étale `W ⧸ (f)`-algebra `T` which is an `A'`-algebra compatibly
-over `A`, a prime `Q` of `T` lying over `P`, an element `h ∈ A'`, and an étale `A'`-algebra map
-`A'[u, v] ⧸ (uv - h) → T` sending both coordinates into `Q`. -/
+/-- *A hypersurface at a nondegenerate critical point is étale locally a node.* Let {lean}`W` be a
+smooth relative surface over {lean}`A` whose differentials have a basis, let $`f \in W`, and let
+{lean}`P` be a prime of the hypersurface $`W / (f)` at which {lean}`f` is critical with
+nondegenerate Hessian. Then there are an étale {lean}`A`-algebra $`A'`, an étale $`W / (f)`-algebra
+$`T` which is an $`A'`-algebra compatibly over {lean}`A`, a prime $`Q` of $`T` lying over {lean}`P`,
+an element $`h \in A'`, and an étale $`A'`-algebra map $`A'[u, v] / (uv - h) \to T` sending both
+coordinates into $`Q`. -/
 theorem exists_etale_quotient_nodeAlgebra_hom_of_critical {A W : Type u} [CommRing A]
     [CommRing W] [Algebra A W] [Algebra.Smooth A W] (bW : Basis (Fin 2) W Ω[W⁄A]) (f : W)
     (P : Ideal (W ⧸ Ideal.span {f})) [P.IsPrime]

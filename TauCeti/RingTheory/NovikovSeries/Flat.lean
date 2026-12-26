@@ -8,42 +8,50 @@ module
 public import Mathlib.RingTheory.Flat.EquationalCriterion
 public import TauCeti.RingTheory.Flat.Pi
 public import TauCeti.RingTheory.NovikovSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Novikov series are flat over a coherent ring
 
-Let `R` be a coherent commutative ring, for instance a noetherian one such as `ℤ` or a field, and
-let `M` be a flat `R`-module. Then the Novikov series with coefficients in `M`, for any period
-homomorphism `N : H →+ ℝ`, form a flat `R`-module (`TauCeti.NovikovSeries.flat`). In particular
-the Novikov ring `Λ_R = NovikovSeries R H N` is flat over `R`, and so is the Floer Novikov ring
-`TauCeti.Floer.NovikovRing R ω c`. So singular homology with coefficients in `Λ_R` is the
-extension of scalars of singular homology with coefficients in `R`,
-`Hₙ(X; Λ_R) ≅ Λ_R ⊗[R] Hₙ(X; R)` (`TauCeti.singularHomologyTensorIso`): this is the homology
-base-change step of the completed PSS comparison `HF_i ≅ H_{i+n}(X; Λ_R) ≅ H_{i+n}(X; R) ⊗ Λ_R`
-for `R = ℤ`.
+Let $`R` be a coherent commutative ring, for instance a noetherian one such as $`\mathbb{Z}` or a
+field, and let $`M` be a flat $`R`-module. Then the Novikov series with coefficients in $`M`, for
+any additive period homomorphism $`N : H \to \mathbb{R}`, form a flat $`R`-module
+({forward}`TauCeti.NovikovSeries.flat`). In particular the Novikov ring $`\Lambda_R` $`=`
+{forward_lean (ns := TauCeti)}`NovikovSeries R H N` is flat over $`R`, and so is the Floer Novikov
+ring
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.NovikovRing")}`TauCeti.Floer.NovikovRing`
+of $`R`, $`\omega` and $`c`. So singular homology with coefficients in $`\Lambda_R` is
+the extension of scalars of singular homology with coefficients in $`R`,
+$`H_n(X; \Lambda_R) \cong \Lambda_R \otimes_R H_n(X; R)`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Coefficients.FlatBaseChange")}`TauCeti.singularHomologyTensorIso`):
+this is the homology base-change step of the completed PSS comparison
+$`HF_i \cong H_{i+n}(X; \Lambda_R) \cong H_{i+n}(X; R) \otimes \Lambda_R` for $`R = \mathbb{Z}`.
 
-Novikov series form a submodule of the product `H → M`, and over a coherent ring products of
-flat modules are flat (`Module.Flat.pi_of_isCoherentRing`, Chase's theorem), but a submodule of a
-flat module need not be flat. The instance assumes only that `H → M` is flat. A relation
-`∑ᵢ fᵢ xᵢ = 0` among Novikov series is a relation among their coefficient functions in `H → M`, so
-by the equational criterion it is trivial there:
-`xᵢ = ∑ⱼ aᵢⱼ yⱼ` with `∑ᵢ fᵢ aᵢⱼ = 0`, for some functions `yⱼ : H → M`. Replacing each `yⱼ` by zero
-outside the union of the supports of the `xᵢ` keeps these equations, and makes the `yⱼ` Novikov
-series. So the relation is trivial among Novikov series as well.
+Novikov series form a submodule of the product $`H \to M`, and over a coherent ring products of flat
+modules are flat ({name}`Module.Flat.pi_of_isCoherentRing`, Chase's theorem), but a submodule of a
+flat module need not be flat. The instance assumes only that $`H \to M` is flat. A relation
+$`\sum_i f_i x_i = 0` among Novikov series is a relation among their coefficient functions in
+$`H \to M`, so by the equational criterion it is trivial there: $`x_i = \sum_j a_{ij} y_j` with
+$`\sum_i f_i a_{ij} = 0`, for some functions $`y_j : H \to M`. Replacing each $`y_j` by zero outside
+the union of the supports of the $`x_i` keeps these equations, and makes the $`y_j` Novikov series.
+So the relation is trivial among Novikov series as well.
 
-Some hypothesis on `R` is needed here. Over the non-coherent trivial square-zero extension of a
-nontrivial ring by a free module of countable rank, the Novikov ring on `ℤ` is not flat
-(`TauCeti.NovikovSeries.FlatExamples`), by the argument showing that a product of copies of that
-ring is not flat.
+Some hypothesis on $`R` is needed here. Over the non-coherent trivial square-zero extension of a
+nontrivial ring by a free module of countable rank, the Novikov ring on $`\mathbb{Z}` is not flat
+({module -checked}`TauCeti.RingTheory.NovikovSeries.Examples.Flat`), by the argument showing that
+a product of copies of that ring is not flat.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.flat`: if the product `H → M` is flat, for instance over a coherent
-  commutative ring with `M` flat, then Novikov series with coefficients in `M` form a flat module.
+* {forward}`TauCeti.NovikovSeries.flat`: if the product $`H \to M` is flat, for instance over a
+  coherent commutative ring with $`M` flat, then Novikov series with coefficients in $`M` form a
+  flat module.
 
 ## References
 
-* S. U. Chase, *Direct products of modules*, Trans. Amer. Math. Soc. 97 (1960), Theorem 2.1.
+* S. U. Chase, _Direct products of modules_, Trans. Amer. Math. Soc. 97 (1960), Theorem 2.1.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953.
 -/
@@ -59,10 +67,11 @@ namespace TauCeti.NovikovSeries
 variable {R M H : Type*} [CommRing R] [AddCommGroup M] [Module R M] [AddZeroClass H]
   {N : H →+ ℝ}
 
-/-- **Novikov series are flat over a coherent ring.** If the product `H → M` is a flat `R`-module,
-then so are the Novikov series with coefficients in `M`. The hypothesis holds when `R` is coherent,
-in particular noetherian, and `M` is flat (`Module.Flat.pi_of_isCoherentRing`, Chase's theorem),
-and when `H` is finite and `M` is flat (`Module.Flat.pi`). -/
+/-- *Novikov series are flat over a coherent ring.* If the product $`H \to M` is a flat
+{lean}`R`-module, then so are the Novikov series with coefficients in {lean}`M`. The hypothesis
+holds when {lean}`R` is coherent, in particular noetherian, and {lean}`M` is flat
+({name}`Module.Flat.pi_of_isCoherentRing`, Chase's theorem), and when {lean}`H` is finite and
+{lean}`M` is flat ({name}`Module.Flat.pi`). -/
 instance flat [Module.Flat R (H → M)] : Module.Flat R (NovikovSeries M H N) := by
   classical
   refine Module.Flat.of_forall_isTrivialRelation fun {l f x} hx ↦ ?_

@@ -21,58 +21,68 @@ import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.FrobeniusRoot
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Groebner
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.IntegrallyClosed
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted power series and Tate algebras are Japanese
 
-Let `K` be a complete ultrametric normed field (allowing trivial or nontrivial valuation and
-arbitrary characteristic), `σ` a finite variable type, and `c : σ → ℝ` a positive polyradius. This
-file proves that the ring `T = K{X / c}` of restricted power series is a Japanese (N-2) domain
-(`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring`): its integral closure in every finite
-extension of its fraction field, inseparable extensions included, is a finite `T`-module.
-Downstream, via affinoid Noether normalization (`TauCeti.RingTheory.Affinoid.Japanese`),
-`isJapanese_isRestricted_subring` implies that all affinoid domains are Japanese, all affinoid
-algebras are Nagata, and normalizations of reduced affinoid algebras are finite modules (and
-affinoid `K`-algebras when `K` is nontrivially normed).
+Let $`K` be a complete ultrametric normed field (allowing trivial or nontrivial valuation and
+arbitrary characteristic), $`\sigma` a finite variable type, and $`c : \sigma \to \mathbb{R}` a
+positive polyradius. This file proves that the ring $`T = K\{X / c\}` of restricted power series is
+a Japanese (N-2) domain ({forward}`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring`): its
+integral closure in every finite extension of its fraction field, inseparable extensions included,
+is a finite $`T`-module. Downstream, via affinoid Noether normalization
+({module -checked}`TauCeti.RingTheory.Affinoid.Japanese`),
+{forward (full := TauCeti.MvPowerSeries.isJapanese_isRestricted_subring)}`isJapanese_isRestricted_subring`
+implies that all affinoid domains are Japanese, all affinoid algebras are Nagata, and normalizations
+of reduced affinoid algebras are finite modules (and affinoid $`K`-algebras when $`K` is
+nontrivially normed).
 
 ## Proof outline
 
-Since `T` is Noetherian (`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring`),
-`TauCeti.Ring.IsJapanese.of_isPurelyInseparable` reduces the statement to a finite purely
-inseparable extension `M / F` (`F = GaussFractionField σ K c`) of exponent `e`, `q = p ^ e`, where
-`p = ringExpChar K`.
+Since $`T` is Noetherian ({name}`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring`),
+{name}`TauCeti.Ring.IsJapanese.of_isPurelyInseparable` reduces the statement to a finite purely
+inseparable extension $`M / F` ($`F = \operatorname{GaussFractionField}(\sigma, K, c)`) of exponent
+$`e`, $`q = p^e`, where $`p = \operatorname{ringExpChar}(K)`.
 
-1. Adjoining formal `q`-th roots of all scalars (`K' = FrobeniusRoot K p e`) and `q`-th roots of
-   the variables (`T' = K'{X / c^{1/q}}`, `Ψ : T →+* T'`) embeds `M` over `F` into
-   `F' = GaussFractionField σ K' (c^{1/q})` sending a denominator-cleared `F`-basis `b` of `M` into
-   `T'` (`exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable`).
-2. Because `T` is integrally closed (`isIntegrallyClosed_isRestricted_subring`, proved in
-   `TauCeti.RingTheory.MvPowerSeries.TateAlgebra.IntegrallyClosed`), every `y ∈ integralClosure T M`
-   satisfies `y ^ q ∈ T`, so extracting its `q`-th root produces a series `ζ(y) ∈ T'` mapping to
-   `y` in `F'`.
-3. Clearing denominators of the `b`-coordinates of `y` in `M` and applying
-   `MvPowerSeries.coeff_mem_of_coeff_map_mul_mem` confines all coefficients of `ζ(y)` to a single
-   countably generated `K`-submodule `E ⊆ K'` independent of `y`.
-4. Bounded `K`-linear functionals separate points of `E`
-   (`Submodule.exists_bounded_dual_ne_zero_span_of_countable`, handling both trivial and nontrivial
-   norms on `K`), so the `q`-adic component-dual maps
-   `TauCeti.MvPowerSeries.IsRestrictedFamily.toSubringDualOfBound` produce `T`-linear functionals
-   `integralClosure T M →ₗ[T] T` separating every nonzero element from `0`. The dual-evaluation
-   criterion `TauCeti.IsIntegralClosure.finite_iff_injective_dual_eval` ([bosch-guntzer-remmert],
-   §4.1, Proposition 4) then shows that `integralClosure T M` is a finite `T`-module.
+1. Adjoining formal $`q`-th roots of all scalars ($`K' = \operatorname{FrobeniusRoot}(K, p, e)`) and
+   $`q`-th roots of the variables ($`T' = K'\{X / c^{1/q}\}`, a ring homomorphism $`\Psi` from $`T`
+   to $`T'`) embeds $`M` over $`F` into
+   $`F' = \operatorname{GaussFractionField}(\sigma, K', c^{1/q})` sending a denominator-cleared
+   $`F`-basis $`b` of $`M` into $`T'`
+   ({name (full := TauCeti.MvPowerSeries.exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable)}`exists_algHom_gaussFractionField_frobeniusRoot_of_isPurelyInseparable`).
+2. Because $`T` is integrally closed
+   ({name (full := TauCeti.MvPowerSeries.isIntegrallyClosed_isRestricted_subring)}`isIntegrallyClosed_isRestricted_subring`,
+   proved in {module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.IntegrallyClosed`), every
+   $`y \in \operatorname{integralClosure}(T, M)` satisfies $`y^q \in T`, so extracting its $`q`-th
+   root produces a series $`\zeta(y) \in T'` mapping to $`y` in $`F'`.
+3. Clearing denominators of the $`b`-coordinates of $`y` in $`M` and applying
+   {name}`MvPowerSeries.coeff_mem_of_coeff_map_mul_mem` confines all coefficients of $`\zeta(y)` to
+   a single countably generated $`K`-submodule $`E \subseteq K'` independent of $`y`.
+4. Bounded $`K`-linear functionals separate points of $`E`
+   ({name}`Submodule.exists_bounded_dual_ne_zero_span_of_countable`, handling both trivial and
+   nontrivial norms on $`K`), so the $`q`-adic component-dual maps
+   {name}`TauCeti.MvPowerSeries.IsRestrictedFamily.toSubringDualOfBound` produce $`T`-linear
+   functionals from $`\operatorname{integralClosure}(T, M)` to $`T` separating every nonzero element
+   from $`0`. The dual-evaluation criterion
+   {name}`TauCeti.IsIntegralClosure.finite_iff_injective_dual_eval` (\[bosch-guntzer-remmert\],
+   §4.1, Proposition 4) then shows that $`\operatorname{integralClosure}(T, M)` is a finite
+   $`T`-module.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.isJapanese_isRestricted_subring_of_isEmpty`: in zero variables `K{X / c}`
-  is Japanese without completeness or positivity hypotheses;
-  `TauCeti.MvPowerSeries.isJapanese_isRestricted_subring_iff_of_isEmpty` compares `R{X / c}` with
-  `R` over any normed domain `R`.
-* `TauCeti.MvPowerSeries.isJapanese_isRestricted_subring`: `K{X / c}` is Japanese over any complete
-  ultrametric normed field `K` for finite `σ` and positive `c`.
+* {forward}`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring_of_isEmpty`: in zero variables
+  $`K\{X / c\}` is Japanese without completeness or positivity hypotheses;
+  {forward}`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring_iff_of_isEmpty` compares
+  $`R\{X / c\}` with $`R` over any normed domain $`R`.
+* {forward}`TauCeti.MvPowerSeries.isJapanese_isRestricted_subring`: $`K\{X / c\}` is Japanese over
+  any complete ultrametric normed field $`K` for finite $`\sigma` and positive $`c`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§3.5.3, 4.1
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§3.5.3, 4.1
   (Proposition 4), and 5.3.1.
 * [Stacks Project, Lemma 10.161.12 (032N)](https://stacks.math.columbia.edu/tag/032N).
 -/
@@ -85,15 +95,15 @@ open _root_.MvPowerSeries
 
 section Empty
 
-/-- In zero variables (`[IsEmpty σ]`), `K{X / c}` is Japanese without completeness of `K` or
-positivity of `c`. -/
+/-- In zero variables ({lean}`[IsEmpty σ]`), $`K\{X / c\}` is Japanese without completeness of
+{lean}`K` or positivity of {lean}`c`. -/
 instance isJapanese_isRestricted_subring_of_isEmpty {σ : Type*} {K : Type*} [NormedField K]
     [IsUltrametricDist K] [IsEmpty σ] {c : σ → ℝ} :
     Ring.IsJapanese (IsRestricted.subring (R := K) c) :=
   (IsRestricted.isEmptyEquiv (R := K) c).symm.toRingEquiv.isJapanese
 
-/-- With no variables, `IsRestricted.subring (R := R) c` is a Japanese domain if and only if `R`
-is a Japanese domain. -/
+/-- With no variables, {lean}`IsRestricted.subring (R := R) c` is a Japanese domain if and only if
+{lean}`R` is a Japanese domain. -/
 @[simp]
 theorem isJapanese_isRestricted_subring_iff_of_isEmpty {σ R : Type*}
     [NormedCommRing R] [IsUltrametricDist R] [IsDomain R] [IsEmpty σ] (c : σ → ℝ) :
@@ -107,9 +117,10 @@ section PurelyInseparableHelpers
 
 variable {σ : Type*} {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- Since `T = K{X / c}` is integrally closed, extracting formal `p ^ e`-th roots of `y ^ p ^ e ∈ T`
-gives an injective `T`-semilinear map `ζ : integralClosure T M → (FrobeniusRoot K p e){X / r}`
-compatible with the fraction-field embedding `ι₀`. -/
+/-- Since $`T = K\{X / c\}` is integrally closed, extracting formal $`p^e`-th roots of
+$`y^{p^e} \in T` gives an injective $`T`-semilinear map
+$`\zeta : \operatorname{integralClosure}(T, M) \to \operatorname{FrobeniusRoot}(K, p, e)\{X / r\}`
+compatible with the fraction-field embedding {lean}`ι₀`. -/
 private theorem exists_frobeniusRoot_integralClosure_map [Finite σ]
     {c r : σ → ℝ} [∀ i, Fact (0 < c i)] [∀ i, Fact (0 < r i)]
     (M : Type*) [Field M] [Algebra (GaussFractionField σ K c) M]
@@ -161,9 +172,10 @@ private theorem exists_frobeniusRoot_integralClosure_map [Finite σ]
     fun {y} hy h0 ↦ hy <| ZeroMemClass.coe_eq_zero.mp <| (map_eq_zero_iff ι₀ ι₀.injective).mp <| by
       rw [← hζ_alg, h0, map_zero]⟩
 
-/-- Clearing denominators of the `b`-coordinates of `y` and descending along
-`MvPowerSeries.coeff_mem_of_coeff_map_mul_mem` shows that any `z ∈ (FrobeniusRoot K p e){X / r}`
-mapping to `ι y` has all power-series coefficients in `E` whenever the basis images `rootG j` do. -/
+/-- Clearing denominators of the {lean}`b`-coordinates of {lean}`y` and descending along
+{name}`MvPowerSeries.coeff_mem_of_coeff_map_mul_mem` shows that any
+$`z \in \operatorname{FrobeniusRoot}(K, p, e)\{X / r\}` mapping to {lean}`ι y` has all power-series
+coefficients in {lean}`E` whenever the basis images $`\operatorname{rootG}(j)` do. -/
 private theorem coeff_mem_of_algebraMap_eq_apply
     {c r : σ → ℝ} [∀ i, Fact (0 < c i)] [∀ i, Fact (0 < r i)]
     {M : Type*} [Field M] [Algebra (GaussFractionField σ K c) M]
@@ -220,10 +232,10 @@ section Japanese
 
 variable {σ : Type*} {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **Finiteness of normalization in purely inseparable extensions.** Over a complete ultrametric
-normed field `K`, for finite `σ` and positive polyradius `c : σ → ℝ`, the integral closure of
-`T = K{X / c}` in a finite purely inseparable extension `M` of `GaussFractionField σ K c` is a
-finite `T`-module. -/
+/-- *Finiteness of normalization in purely inseparable extensions.* Over a complete ultrametric
+normed field {lean}`K`, for finite {lean}`σ` and positive polyradius $`c : \sigma \to \mathbb{R}`,
+the integral closure of $`T = K\{X / c\}` in a finite purely inseparable extension {lean}`M` of
+{lean}`GaussFractionField σ K c` is a finite $`T`-module. -/
 private theorem finite_integralClosure_isRestricted_subring_of_isPurelyInseparable [Finite σ]
     {c : σ → ℝ} [∀ i, Fact (0 < c i)] (M : Type*) [Field M]
     [Algebra (GaussFractionField σ K c) M] [Algebra (IsRestricted.subring (R := K) c) M]
@@ -286,10 +298,11 @@ private theorem finite_integralClosure_isRestricted_subring_of_isPurelyInseparab
         ((hζ_smul t y).trans (congrArg (· * ζ y) (frobeniusRootRestrictedHom_apply p e hr t)))) },
     hπ_ne⟩
 
-/-- **Restricted power series and Tate algebras are Japanese.** Over any complete ultrametric normed
-field `K` (of arbitrary characteristic and trivial or nontrivial valuation), the ring `K{X / c}` of
-restricted power series in finitely many variables at any positive polyradius `c` is a Japanese
-(N-2) domain. In particular, the Tate algebra `K⟨X₁, …, Xₙ⟩` (`c = 1`) is Japanese. -/
+/-- *Restricted power series and Tate algebras are Japanese.* Over any complete ultrametric normed
+field {lean}`K` (of arbitrary characteristic and trivial or nontrivial valuation), the ring
+$`K\{X / c\}` of restricted power series in finitely many variables at any positive polyradius
+{lean}`c` is a Japanese (N-2) domain. In particular, the Tate algebra
+$`K\langle X_1, \ldots, X_n\rangle` ($`c = 1`) is Japanese. -/
 instance isJapanese_isRestricted_subring [Finite σ] {c : σ → ℝ} [∀ i, Fact (0 < c i)] :
     Ring.IsJapanese (IsRestricted.subring (R := K) c) :=
   have : IsNoetherianRing (IsRestricted.subring (R := K) c) :=
@@ -309,9 +322,9 @@ universe u v
 variable {σ : Type u} {K : Type v} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [Finite σ] {c : σ → ℝ} [∀ i, Fact (0 < c i)]
 
-/-- In prime characteristic `p`, adjoining a `p`-th root of a coordinate variable `X i` (`Y^p - X_i
-= 0`) defines a genuinely nontrivial (`finrank = p > 1`) purely inseparable field extension of
-`GaussFractionField σ K c` in which the integral closure of `K{X / c}` is finite. -/
+/-- In prime characteristic `p`, adjoining a `p`-th root of a coordinate variable `X i`
+(`Y^p - X_i = 0`) defines a genuinely nontrivial (`finrank = p > 1`) purely inseparable field
+extension of `GaussFractionField σ K c` in which the integral closure of `K{X / c}` is finite. -/
 example (p : ℕ) [Fact p.Prime] [CharP K p] (i : σ) :
     ∃ (M : Type (max u v)) (_ : Field M) (_ : Algebra (GaussFractionField σ K c) M)
       (_ : Algebra (IsRestricted.subring (R := K) c) M),

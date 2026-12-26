@@ -7,48 +7,52 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.HasseDeriv.GaussNorm
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of restricted power series and the chain rule
 
-Let `R` be an ultrametric normed commutative ring and `c` a positive polyradius. The partial
-derivative `∂/∂Xᵢ` of Mathlib's `MvPowerSeries.pderiv` preserves restrictedness at `c`, so it is
-an `R`-derivation of the restricted-series ring `R{X/c}`. It is the first Hasse derivative in
-`Xᵢ`, and satisfies the Cauchy estimate `‖∂ᵢ f‖ ≤ cᵢ⁻¹ ‖f‖`; in particular it is continuous for
-the Gauss norm.
+Let $`R` be an ultrametric normed commutative ring and $`c` a positive polyradius. The partial
+derivative $`\partial/\partial X_i` of Mathlib's {name}`MvPowerSeries.pderiv` preserves
+restrictedness at $`c`, so it is an $`R`-derivation of the restricted-series ring $`R\{X/c\}`. It is
+the first Hasse derivative in $`X_i`, and satisfies the Cauchy estimate
+$`\|\partial_i f\| \le c_i^{-1} \|f\|`; in particular it is continuous for the Gauss norm.
 
-Over a complete coefficient ring, partial derivatives obey the **chain rule** for analytic
-substitution: for series `gᵢ ∈ R{Y/s}` with `‖gᵢ‖ ≤ rᵢ` and `f ∈ R{X/r}`,
+Over a complete coefficient ring, partial derivatives obey the *chain rule* for analytic
+substitution: for series $`g_i \in R\{Y/s\}` with $`\|g_i\| \le r_i` and $`f \in R\{X/r\}`,
 
-```text
+```
 ∂ⱼ (f(g)) = ∑ᵢ (∂ᵢ f)(g) · ∂ⱼ gᵢ.
 ```
 
-Unlike the formal chain rule `MvPowerSeries.pderiv_subst`, the `gᵢ` may have arbitrary, even
+Unlike the formal chain rule {name}`MvPowerSeries.pderiv_subst`, the $`g_i` may have arbitrary, even
 non-nilpotent, constant terms: the substitution is the convergent sum
-`TauCeti.MvPowerSeries.restrictedAnalyticSubst`. In particular, translation `Xᵢ ↦ Xᵢ + aᵢ` of a
-closed polydisc commutes with every partial derivative.
+{name}`TauCeti.MvPowerSeries.restrictedAnalyticSubst`. In particular, translation
+$`X_i \mapsto X_i + a_i` of a closed polydisc commutes with every partial derivative.
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.restrictedPDeriv`: the partial derivative `∂/∂Xᵢ` as an `R`-derivation of
-  `R{X/c}`.
+* {forward}`TauCeti.MvPowerSeries.restrictedPDeriv`: the partial derivative $`\partial/\partial X_i`
+  as an $`R`-derivation of $`R\{X/c\}`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.restrictedHasseDeriv_single_one`: the first Hasse derivative in `Xᵢ` is
-  the partial derivative.
-* `TauCeti.MvPowerSeries.norm_restrictedPDeriv_le`: the Cauchy estimate `‖∂ᵢ f‖ ≤ cᵢ⁻¹ ‖f‖`.
-* `TauCeti.MvPowerSeries.restrictedPDeriv_restrictedAnalyticSubst`: the chain rule for analytic
-  substitution.
-* `TauCeti.MvPowerSeries.restrictedPDeriv_restrictedTranslate`: partial derivatives commute with
-  translation.
-* `TauCeti.MvPowerSeries.iterate_restrictedPDeriv_restrictedAffine`: scaling of iterated
+* {forward}`TauCeti.MvPowerSeries.restrictedHasseDeriv_single_one`: the first Hasse derivative in
+  $`X_i` is the partial derivative.
+* {forward}`TauCeti.MvPowerSeries.norm_restrictedPDeriv_le`: the Cauchy estimate
+  $`\|\partial_i f\| \le c_i^{-1} \|f\|`.
+* {forward}`TauCeti.MvPowerSeries.restrictedPDeriv_restrictedAnalyticSubst`: the chain rule for
+  analytic substitution.
+* {forward}`TauCeti.MvPowerSeries.restrictedPDeriv_restrictedTranslate`: partial derivatives commute
+  with translation.
+* {forward}`TauCeti.MvPowerSeries.iterate_restrictedPDeriv_restrictedAffine`: scaling of iterated
   derivatives under an affine change of coordinates.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1.
 -/
 
 public section
@@ -62,8 +66,8 @@ section PDeriv
 variable {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : σ → ℝ}
   [∀ i, Fact (0 < c i)]
 
-/-- The partial derivative `∂/∂Xᵢ`, as an `R`-derivation of the ring `R{X/c}` of series
-restricted at a positive polyradius `c`. -/
+/-- The partial derivative $`\partial/\partial X_i`, as an {lean}`R`-derivation of the ring
+$`R\{X/c\}` of series restricted at a positive polyradius {lean}`c`. -/
 noncomputable def restrictedPDeriv (i : σ) :
     Derivation R (IsRestricted.subring (R := R) c) (IsRestricted.subring (R := R) c) where
   toFun f := ⟨pderiv i (f : MvPowerSeries σ R), f.property.pderiv (Fact.out : 0 < c i).ne'⟩
@@ -78,25 +82,25 @@ theorem coe_restrictedPDeriv (i : σ) (f : IsRestricted.subring (R := R) c) :
     (restrictedPDeriv i f : MvPowerSeries σ R) = pderiv i f :=
   (rfl)
 
-/-- The first Hasse derivative in `Xᵢ` is the partial derivative in `Xᵢ`. -/
+/-- The first Hasse derivative in $`X_i` is the partial derivative in $`X_i`. -/
 @[simp]
 theorem restrictedHasseDeriv_single_one (i : σ) (f : IsRestricted.subring (R := R) c) :
     restrictedHasseDeriv (Finsupp.single i 1) f = restrictedPDeriv i f :=
   Subtype.ext (by simp [hasseDeriv_single_one])
 
-/-- The partial derivative of `Xᵢ` in `Xᵢ` is `1`. -/
+/-- The partial derivative of $`X_i` in $`X_i` is $`1`. -/
 @[simp]
 theorem restrictedPDeriv_X_self (i : σ) :
     restrictedPDeriv i ⟨X i, isRestricted_monomial c (Finsupp.single i 1) (1 : R)⟩ = 1 :=
   Subtype.ext (by simp)
 
-/-- The partial derivative of `Xⱼ` in `Xᵢ` is `0` for `j ≠ i`. -/
+/-- The partial derivative of $`X_j` in $`X_i` is $`0` for $`j \ne i`. -/
 @[simp]
 theorem restrictedPDeriv_X_of_ne {i j : σ} (h : j ≠ i) :
     restrictedPDeriv i ⟨X j, isRestricted_monomial c (Finsupp.single j 1) (1 : R)⟩ = 0 :=
   Subtype.ext (by simp [pderiv_X_of_ne h])
 
-/-- The partial derivatives of the variables: `∂Xⱼ/∂Xᵢ = δᵢⱼ`. -/
+/-- The partial derivatives of the variables: $`\partial X_j/\partial X_i = \delta_{ij}`. -/
 theorem restrictedPDeriv_X [DecidableEq σ] (i j : σ) :
     restrictedPDeriv i ⟨X j, isRestricted_monomial c (Finsupp.single j 1) (1 : R)⟩ =
       Pi.single (M := fun _ ↦ IsRestricted.subring (R := R) c) i 1 j := by
@@ -104,8 +108,8 @@ theorem restrictedPDeriv_X [DecidableEq σ] (i j : σ) :
   · simp
   · simp [h]
 
-/-- **The Cauchy estimate for partial derivatives**: `‖∂ᵢ f‖ ≤ cᵢ⁻¹ ‖f‖` for the Gauss norm at
-the polyradius `c`. -/
+/-- *The Cauchy estimate for partial derivatives*: $`\|\partial_i f\| \le c_i^{-1} \|f\|` for the
+Gauss norm at the polyradius {lean}`c`. -/
 theorem norm_restrictedPDeriv_le (i : σ) (f : IsRestricted.subring (R := R) c) :
     ‖restrictedPDeriv i f‖ ≤ (c i)⁻¹ * ‖f‖ := by
   simpa using norm_restrictedHasseDeriv_le (Finsupp.single i 1) f
@@ -123,9 +127,10 @@ section ChainRule
 variable {k : ℕ} {τ R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   {r : Fin k → ℝ} {s : τ → ℝ} [∀ i, Fact (0 < r i)] [∀ j, Fact (0 < s j)]
 
-/-- **The chain rule for analytic substitution**: for series `gᵢ ∈ R{Y/s}` with `‖gᵢ‖ ≤ rᵢ`
-and `f ∈ R{X/r}`, `∂ⱼ (f(g)) = ∑ᵢ (∂ᵢ f)(g) · ∂ⱼ gᵢ`. The `gᵢ` may have nonzero constant
-terms. -/
+/-- *The chain rule for analytic substitution*: for series $`g_i \in R\{Y/s\}` with
+$`\|g_i\| \le r_i` and $`f \in R\{X/r\}`,
+$`\partial_j (f(g)) = \sum_i (\partial_i f)(g) \cdot \partial_j g_i`. The $`g_i` may have nonzero
+constant terms. -/
 theorem restrictedPDeriv_restrictedAnalyticSubst (g : Fin k → IsRestricted.subring (R := R) s)
     (hg : ∀ i, ‖g i‖ ≤ r i) (j : τ) (f : IsRestricted.subring (R := R) r) :
     restrictedPDeriv j (restrictedAnalyticSubst g hg f) =
@@ -164,7 +169,7 @@ theorem restrictedPDeriv_restrictedAnalyticSubst (g : Fin k → IsRestricted.sub
   rw [mk_monomial_eq_algebraMap_mul_prod]
   exact E.mul_mem (E.algebraMap_mem a) (prod_mem fun l _ ↦ pow_mem (hX l) _)
 
-/-- The one-coordinate chain rule when `∂ₐ` kills all other substituted coordinates. -/
+/-- The one-coordinate chain rule when $`\partial_a` kills all other substituted coordinates. -/
 theorem restrictedPDeriv_restrictedAnalyticSubst_of_eq_zero {i : Fin k}
     {v : Fin k → IsRestricted.subring (R := R) s} {hv : ∀ l, ‖v l‖ ≤ r l} {a : τ}
     (h : ∀ j, j ≠ i → restrictedPDeriv a (v j) = 0)
@@ -174,8 +179,8 @@ theorem restrictedPDeriv_restrictedAnalyticSubst_of_eq_zero {i : Fin k}
   rw [restrictedPDeriv_restrictedAnalyticSubst, Finset.sum_eq_single i
     (fun j _ hj ↦ by rw [h j hj, mul_zero]) (by simp)]
 
-/-- If `∂ᵢ f = 0` and `∂ₐ` kills every substituted coordinate except possibly the `i`-th,
-then `∂ₐ` kills the substituted series. -/
+/-- If $`\partial_i f = 0` and $`\partial_a` kills every substituted coordinate except possibly the
+{lean}`i`-th, then $`\partial_a` kills the substituted series. -/
 theorem restrictedPDeriv_restrictedAnalyticSubst_eq_zero_of_eq_zero {i : Fin k}
     {v : Fin k → IsRestricted.subring (R := R) s} {hv : ∀ l, ‖v l‖ ≤ r l} {a : τ}
     (h : ∀ j, j ≠ i → restrictedPDeriv a (v j) = 0)
@@ -200,7 +205,8 @@ theorem iterate_restrictedPDeriv_restrictedAffine {s : Fin k → ℝ} [∀ i, Fa
       Function.iterate_succ_apply', pow_succ, mul_smul]
     simp [Derivation.leibniz, Algebra.smul_def, mul_comm]
 
-/-- **Translation commutes with partial derivatives**: `∂ᵢ (f(X + a)) = (∂ᵢ f)(X + a)`. -/
+/-- *Translation commutes with partial derivatives*:
+$`\partial_i (f(X + a)) = (\partial_i f)(X + a)`. -/
 theorem restrictedPDeriv_restrictedTranslate [NormOneClass R] (a : Fin k → R)
     (ha : ∀ i, ‖a i‖ ≤ r i) (i : Fin k) (f : IsRestricted.subring (R := R) r) :
     restrictedPDeriv i (restrictedTranslate a ha f) =

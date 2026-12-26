@@ -7,22 +7,30 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.RingTheory.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The real field norm of an `RCLike` field
+# The real field norm of an {name}`RCLike` field
 
-For `z` in an `RCLike` field `𝕜`, the field norm `Algebra.norm ℝ z` has absolute value
-`‖z‖ ^ finrank ℝ 𝕜`. This is the `RCLike` counterpart of Mathlib's `Algebra.norm_complex_apply`.
+For $`z` in an {name}`RCLike` field $`\mathbb{k}`, the field norm $`N_{\mathbb{k}/\mathbb{R}}(z)`
+({name}`Algebra.norm`) has absolute value
+$`\|z\|^{\operatorname{finrank}_{\mathbb{R}}(\mathbb{k})}`. This is the {name}`RCLike` counterpart
+of Mathlib's
+{name (scope := "Mathlib.RingTheory.Complex")}`Algebra.norm_complex_apply`.
 
-Its purpose is to move determinant estimates between `𝕜` and `ℝ`. By
-`LinearMap.det_restrictScalars`, the real determinant of a `𝕜`-linear map, viewed as an
-`ℝ`-linear map, is the field norm of its `𝕜`-determinant. This identity turns that field norm into
-a power of the scalar norm, so real determinant bounds (for instance in terms of operator norms)
-give the corresponding bounds over any `RCLike` field.
+Its purpose is to move determinant estimates between $`\mathbb{k}` and $`\mathbb{R}`. By
+{name (scope := "Mathlib.RingTheory.Norm.Transitivity")}`LinearMap.det_restrictScalars`, the real
+determinant of a $`\mathbb{k}`-linear map, viewed as an $`\mathbb{R}`-linear map, is the field norm
+of its $`\mathbb{k}`-determinant. This identity turns that field norm into a power of the scalar
+norm, so real determinant bounds (for instance in terms of operator norms) give the corresponding
+bounds over any {name}`RCLike` field.
 
 ## Main results
 
-* `TauCeti.RCLike.abs_algebraNorm_eq_norm_pow`: `|Algebra.norm ℝ z| = ‖z‖ ^ finrank ℝ 𝕜`.
+* {forward}`TauCeti.RCLike.abs_algebraNorm_eq_norm_pow`:
+  $`|N_{\mathbb{k}/\mathbb{R}}(z)| = \|z\|^{\operatorname{finrank}_{\mathbb{R}}(\mathbb{k})}`.
 -/
 
 public section
@@ -31,7 +39,8 @@ open Module
 
 namespace TauCeti
 
-/-- The real field norm of `z` in an `RCLike` field `𝕜` has absolute value `‖z‖ ^ finrank ℝ 𝕜`. -/
+/-- The real field norm of {lean}`z` in an {name}`RCLike` field {lean}`𝕜` has absolute value
+{lean}`‖z‖ ^ finrank ℝ 𝕜`. -/
 theorem RCLike.abs_algebraNorm_eq_norm_pow {𝕜 : Type*} [RCLike 𝕜] (z : 𝕜) :
     |Algebra.norm ℝ z| = ‖z‖ ^ finrank ℝ 𝕜 := by
   -- Conjugation is an `ℝ`-algebra automorphism, so `N z ^ 2 = N (z * conj z)`, which is the

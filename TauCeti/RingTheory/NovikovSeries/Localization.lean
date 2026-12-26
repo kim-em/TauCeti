@@ -8,59 +8,64 @@ module
 public import Mathlib.Algebra.Order.Monoid.Submonoid
 public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.RingTheory.NovikovSeries.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Novikov series as a localization of the nonnegative subring
 
-Every monomial `e^m` is a unit of the ring of Novikov series, and every Novikov series lies in
-the nonnegative subring `Λ₀` after multiplication by a monomial whose period is at least minus
-its order. So the full ring of Novikov series is the localization of `Λ₀` at the monomials it
-contains, and already at the monomials `e^m` with `m` in any additive submonoid `M` of exponents
-whose periods dominate every period of `H`.
+Every monomial $`e^m` is a unit of the ring of Novikov series, and every Novikov series lies in the
+nonnegative subring $`\Lambda_0` after multiplication by a monomial whose period is at least minus
+its order. So the full ring of Novikov series is the localization of $`\Lambda_0` at the monomials
+it contains, and already at the monomials $`e^m` with $`m` in any additive submonoid $`M` of
+exponents whose periods dominate every period of $`H`.
 
-The main example is the action-weighted exponent group `G × ℝ` with periods
-`(g, r) ↦ E g + r`, where `M` consists of the classes `(0, r)` with `r ≥ 0`. Their monomials
-`T^r = e^(0, r)` have degree zero for any grading pulled back from `G`, so inverting them passes
-from the energy-filtered ring `Λ₀` to the full coefficient ring without changing degrees. Over
-nontrivial coefficients the monomials of positive period are not units of `Λ₀`, since they lie
-in the proper ideal `TauCeti.NovikovSeries.posIdeal` (`TauCeti.NovikovSeries.posIdeal_ne_top`), so
-this localization genuinely enlarges `Λ₀`: a contraction or an isomorphism over the localized ring
-need not come from one over `Λ₀`.
+The main example is the action-weighted exponent group $`G \times \mathbb{R}` with periods
+$`(g, r) \mapsto E g + r`, where $`M` consists of the classes $`(0, r)` with $`r \ge 0`. Their
+monomials $`T^r = e^{0, r}` have degree zero for any grading pulled back from $`G`, so inverting
+them passes from the energy-filtered ring $`\Lambda_0` to the full coefficient ring without changing
+degrees. Over nontrivial coefficients the monomials of positive period are not units of
+$`\Lambda_0`, since they lie in the proper ideal {name}`TauCeti.NovikovSeries.posIdeal`
+({name}`TauCeti.NovikovSeries.posIdeal_ne_top`), so this localization genuinely enlarges
+$`\Lambda_0`: a contraction or an isomorphism over the localized ring need not come from one over
+$`\Lambda_0`.
 
 When the coefficients form a field and the period map is injective, the Novikov ring is a field,
-and it is then the field of fractions of `Λ₀`; for the real exponent group with the identity
+and it is then the field of fractions of $`\Lambda_0`; for the real exponent group with the identity
 period map this is the field of real-exponent Novikov series.
 
-The statements and their proofs parallel Mathlib's localization of power series at `X`,
-`LaurentSeries.of_powerSeries_localization`, and its instance `IsFractionRing K⟦X⟧ K⸨X⸩` in
-`Mathlib/RingTheory/LaurentSeries.lean`; the role of the powers of `X` is played here by
-monomials of nonnegative, possibly non-integral, period.
+The statements and their proofs parallel Mathlib's localization of power series at $`X`,
+{name (scope := "Mathlib.RingTheory.LaurentSeries")}`LaurentSeries.of_powerSeries_localization`, and
+its instance making the Laurent series over a field $`K` an {name}`IsFractionRing` of $`K[[X]]` in
+{module -checked}`Mathlib.RingTheory.LaurentSeries`; the role of the powers of $`X` is played here
+by monomials of nonnegative, possibly non-integral, period.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.monomialSubmonoid R N M`: the monomials `e^m`, `m ∈ M`, lying in the
-  nonnegative subring, as a submonoid of it.
+* {forward}`TauCeti.NovikovSeries.monomialSubmonoid` applied to $`R`, $`N`, $`M`: the monomials
+  $`e^m`, $`m \in M`, lying in the nonnegative subring, as a submonoid of it.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.isLocalization_monomialSubmonoid`: if every period of `H` is at most the
-  period of some `m ∈ M`, then the Novikov series are the localization of the nonnegative
-  subring at the monomials of `M`.
-* `TauCeti.NovikovSeries.isLocalization_monomialSubmonoid_top` (instance): the Novikov series
-  are the localization of the nonnegative subring at all monomials it contains.
-* `TauCeti.NovikovSeries.isLocalization_monomialSubmonoid_map_inr` (instance): on the exponent
-  group `G × ℝ` with periods `(g, r) ↦ E g + r`, the Novikov series are the localization of the
-  nonnegative subring at the monomials `T^r = e^(0, r)`, `r ≥ 0`.
-* `TauCeti.NovikovSeries.monomialSubmonoid_le_nonZeroDivisors`: monomials are non-zero-divisors
-  of the nonnegative subring.
-* `TauCeti.NovikovSeries.isFractionRing_nonnegSubring`: over a field, with injective periods,
-  the Novikov series form the field of fractions of the nonnegative subring.
+* {forward}`TauCeti.NovikovSeries.isLocalization_monomialSubmonoid`: if every period of $`H` is at
+  most the period of some $`m \in M`, then the Novikov series are the localization of the
+  nonnegative subring at the monomials of $`M`.
+* {forward}`TauCeti.NovikovSeries.isLocalization_monomialSubmonoid_top` (instance): the Novikov
+  series are the localization of the nonnegative subring at all monomials it contains.
+* {forward}`TauCeti.NovikovSeries.isLocalization_monomialSubmonoid_map_inr` (instance): on the
+  exponent group $`G \times \mathbb{R}` with periods $`(g, r) \mapsto E g + r`, the Novikov series
+  are the localization of the nonnegative subring at the monomials $`T^r = e^{0, r}`, $`r \ge 0`.
+* {forward}`TauCeti.NovikovSeries.monomialSubmonoid_le_nonZeroDivisors`: monomials are
+  non-zero-divisors of the nonnegative subring.
+* {forward}`TauCeti.NovikovSeries.isFractionRing_nonnegSubring`: over a field, with injective
+  periods, the Novikov series form the field of fractions of the nonnegative subring.
 
 ## References
 
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Lagrangian intersection Floer theory: anomaly and
   obstruction, Part I*, AMS/IP Studies in Advanced Mathematics 46.1, 2009 (the universal Novikov
-  ring `Λ₀` and the ring `Λ` obtained by inverting its monomials).
+  ring $`\Lambda_0` and the ring $`\Lambda` obtained by inverting its monomials).
 -/
 
 public section
@@ -76,9 +81,9 @@ section Ring
 variable [Ring R] [AddMonoid H] {N : H →+ ℝ}
 
 variable (R N) in
-/-- The monomials `e^m` with exponent `m` in an additive submonoid `M` that lie in the
-nonnegative subring, as a submonoid of it. When `M` consists of exponents of nonnegative period,
-these are all the monomials `e^m`, `m ∈ M`. -/
+/-- The monomials $`e^m` with exponent $`m` in an additive submonoid {lean}`M` that lie in the
+nonnegative subring, as a submonoid of it. When {lean}`M` consists of exponents of nonnegative
+period, these are all the monomials $`e^m`, $`m \in M`. -/
 def monomialSubmonoid (M : AddSubmonoid H) : Submonoid (nonnegSubring R N) where
   carrier := {a | ∃ m ∈ M, (a : NovikovSeries R H N) = single m 1}
   one_mem' := ⟨0, M.zero_mem, by simp⟩
@@ -91,7 +96,8 @@ theorem mem_monomialSubmonoid {M : AddSubmonoid H} {a : nonnegSubring R N} :
     a ∈ monomialSubmonoid R N M ↔ ∃ m ∈ M, (a : NovikovSeries R H N) = single m 1 :=
   Iff.rfl
 
-/-- A monomial `e^m` with `m ∈ M` of nonnegative period belongs to `monomialSubmonoid R N M`. -/
+/-- A monomial $`e^m` with $`m \in M` of nonnegative period belongs to
+{lean}`monomialSubmonoid R N M`. -/
 theorem single_mem_monomialSubmonoid {M : AddSubmonoid H} {m : H} (hm : m ∈ M) (hm₀ : 0 ≤ N m) :
     (⟨single m 1, single_mem_nonnegSubring hm₀ 1⟩ : nonnegSubring R N) ∈
       monomialSubmonoid R N M :=
@@ -119,10 +125,10 @@ section CommRing
 
 variable [CommRing R] [AddCommGroup H] {N : H →+ ℝ}
 
-/-- **Novikov series as a localization.** Let `M` be an additive submonoid of exponents whose
-periods dominate those of `H`: every `h : H` has some `m ∈ M` with `N h ≤ N m`. Then the ring of
-Novikov series is the localization of the nonnegative subring at the monomials `e^m`, `m ∈ M`:
-every series lies in the nonnegative subring after multiplication by such a monomial. -/
+/-- *Novikov series as a localization.* Let {lean}`M` be an additive submonoid of exponents whose
+periods dominate those of {lean}`H`: every $`h : H` has some $`m \in M` with $`N h \le N m`. Then
+the ring of Novikov series is the localization of the nonnegative subring at the monomials $`e^m`,
+$`m \in M`: every series lies in the nonnegative subring after multiplication by such a monomial. -/
 theorem isLocalization_monomialSubmonoid {M : AddSubmonoid H} (hM : ∀ h, ∃ m ∈ M, N h ≤ N m) :
     IsLocalization (monomialSubmonoid R N M) (NovikovSeries R H N) := by
   refine (isLocalization_iff _ _).2
@@ -157,9 +163,9 @@ instance isLocalization_monomialSubmonoid_top :
     IsLocalization (monomialSubmonoid R N ⊤) (NovikovSeries R H N) :=
   isLocalization_monomialSubmonoid fun h => ⟨h, AddSubmonoid.mem_top h, le_rfl⟩
 
-/-- **Action-weighted localization.** On the exponent group `G × ℝ` with periods
-`(g, r) ↦ E g + r`, the ring of Novikov series is the localization of its nonnegative subring at
-the monomials `T^r = e^(0, r)`, `r ≥ 0`. -/
+/-- *Action-weighted localization.* On the exponent group $`G \times \mathbb{R}` with periods
+$`(g, r) \mapsto E g + r`, the ring of Novikov series is the localization of its nonnegative subring
+at the monomials $`T^r = e^{0, r}`, $`r \ge 0`. -/
 instance isLocalization_monomialSubmonoid_map_inr {G : Type*} [AddCommGroup G] (E : G →+ ℝ) :
     IsLocalization
       (monomialSubmonoid R (E.coprod (AddMonoidHom.id ℝ))
@@ -168,10 +174,10 @@ instance isLocalization_monomialSubmonoid_map_inr {G : Type*} [AddCommGroup G] (
   isLocalization_monomialSubmonoid fun h =>
     ⟨(0, max (E h.1 + h.2) 0), ⟨_, le_max_right _ _, rfl⟩, by simp⟩
 
-/-- **The Novikov field as a field of fractions.** Over a field, with an injective period map, the
-ring of Novikov series is the field of fractions of its nonnegative subring. The injectivity
-cannot be dropped: for `H = ℤ` and `N = 0` the nonnegative subring is the whole Laurent polynomial
-ring, in which `1 - e^1` is not invertible. -/
+/-- *The Novikov field as a field of fractions.* Over a field, with an injective period map, the
+ring of Novikov series is the field of fractions of its nonnegative subring. The injectivity cannot
+be dropped: for $`H = \mathbb{Z}` and $`N = 0` the nonnegative subring is the whole Laurent
+polynomial ring, in which $`1 - e^1` is not invertible. -/
 theorem isFractionRing_nonnegSubring {K : Type*} [Field K] (hN : Function.Injective N) :
     IsFractionRing (nonnegSubring K N) (NovikovSeries K H N) :=
   IsLocalization.of_le (monomialSubmonoid K N ⊤) _ (monomialSubmonoid_le_nonZeroDivisors ⊤)

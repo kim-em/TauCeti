@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Norm
 import TauCeti.Data.Finsupp.Sum
 import TauCeti.Data.Finsupp.Weight
 
+set_option doc.verso true
+
 /-!
 # Iterating module-valued restricted series
 
@@ -18,15 +20,16 @@ The outer restrictedness condition concerns the Gauss norms of the slices, not j
 individual coefficients. This distinction is essential for iterating analytic operations on
 module-valued series.
 
-These lemmas generalise the scalar iteration argument, without ring or ultrametric
-assumptions on the coefficient group. The scalar equivalence
-`TauCeti.MvPowerSeries.restrictedSumEquiv` in `TateAlgebra/Sum.lean` is derived from them.
-The linear isometry works over any seminormed coefficient ring acting boundedly on the group.
-Neither completeness nor finitely many variables is required.
+These lemmas generalise the scalar iteration argument, without ring or ultrametric assumptions on
+the coefficient group. The scalar equivalence
+{name (scope := "TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum")}`TauCeti.MvPowerSeries.restrictedSumEquiv`
+in {module -checked}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum` is derived from them. The
+linear isometry works over any seminormed coefficient ring acting boundedly on the group. Neither
+completeness nor finitely many variables is required.
 
 ## References
 
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §§5.1.1–5.1.2.
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §§5.1.1–5.1.2.
 -/
 
 public section
@@ -43,7 +46,7 @@ variable {σ τ E R : Type*} [SeminormedAddCommGroup E] {c : σ → ℝ} {d : τ
 
 namespace IsRestrictedFamily.Gauss
 
-/-- A slice of a jointly restricted family, with the exponents in `σ` fixed. -/
+/-- A slice of a jointly restricted family, with the exponents in {lean}`σ` fixed. -/
 def sumSlice (a : Gauss (Sum.elim c d) E) (s : σ →₀ ℕ) : Gauss d E :=
   ofAddSubgroup ⟨fun t ↦ a (s.sumElim t),
     mem_addSubgroup.mpr ((mem_addSubgroup.mp a.toAddSubgroup.property).comp_sumElim s)⟩

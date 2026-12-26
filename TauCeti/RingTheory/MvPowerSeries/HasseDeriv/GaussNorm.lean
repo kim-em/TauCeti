@@ -8,46 +8,52 @@ module
 public import Mathlib.Analysis.Normed.Group.Ultra
 public import TauCeti.RingTheory.MvPowerSeries.HasseDeriv.Basic
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse derivatives of restricted multivariate power series
 
 Over an ultrametric (semi)normed ring, a natural-number multiple of an element has at most the
-norm of that element. The coefficients of the Hasse derivative `∂^d f` are natural-number
-multiples of the coefficients of `f`, shifted down by `d`, so for any polyradius `c`
+norm of that element. The coefficients of the Hasse derivative $`\partial^d f` are natural-number
+multiples of the coefficients of $`f`, shifted down by $`d`, so for any polyradius $`c`
 
-```text
+```
 cᵈ ‖∂^d f‖_c ≤ ‖f‖_c,    cᵈ = ∏ᵢ cᵢ ^ dᵢ,
 ```
 
-for the Gauss norms, and `∂^d` preserves restrictedness whenever `cᵢ ≠ 0` in every variable `Xᵢ`
-in which it differentiates. Neither a multiplicative norm nor `‖1‖ = 1` is needed, and the
-coefficients need not commute. These are the estimates that make Hasse derivatives act on Tate
-algebras of closed polydiscs of any positive polyradius.
+for the Gauss norms, and $`\partial^d` preserves restrictedness whenever $`c_i \ne 0` in every
+variable $`X_i` in which it differentiates. Neither a multiplicative norm nor $`\|1\| = 1` is
+needed, and the coefficients need not commute. These are the estimates that make Hasse derivatives
+act on Tate algebras of closed polydiscs of any positive polyradius.
 
-The condition on the polyradius cannot be dropped: at `c = (0, 1)` in the variables `X, Y`, the
-series `∑ₙ X Yⁿ` is restricted, since every weight involving `X` vanishes, but its derivative
-`∑ₙ Yⁿ` in `X` is not.
+The condition on the polyradius cannot be dropped: at $`c = (0, 1)` in the variables $`X, Y`, the
+series $`\sum_n X Y^n` is restricted, since every weight involving $`X` vanishes, but its derivative
+$`\sum_n Y^n` in $`X` is not.
 
 ## Main results
 
-* `MvPowerSeries.norm_coeff_hasseDeriv_le`: `‖[Xᵐ] ∂^d f‖ ≤ ‖[X^(m + d)] f‖`.
-* `MvPowerSeries.prod_pow_mul_gaussNorm_hasseDeriv_le`: `cᵈ ‖∂^d f‖_c ≤ ‖f‖_c` whenever `f` has
-  bounded weighted coefficient norms.
-* `MvPowerSeries.HasGaussNorm.hasseDeriv` and `MvPowerSeries.IsRestricted.hasseDeriv`: Hasse
-  derivatives preserve bounded weighted coefficient norms and restrictedness.
-* `MvPowerSeries.IsRestricted.pderiv`: over a commutative ring, the partial derivative in `Xᵢ`
-  preserves restrictedness whenever `cᵢ ≠ 0`.
-* `MvPowerSeries.restrictedHasseDeriv`: the Hasse derivative on the ring of series restricted at
-  a positive polyradius `c`, with the Cauchy estimate
-  `MvPowerSeries.norm_restrictedHasseDeriv_le`, `‖∂^d f‖ ≤ (∏ᵢ cᵢ ^ dᵢ)⁻¹ ‖f‖`, its continuity,
-  and over a commutative ring its `R`-linearity `MvPowerSeries.restrictedHasseDeriv_smul` and its
-  agreement `MvPowerSeries.restrictedHasseDeriv_polynomial` with `MvPolynomial.hasseDeriv`.
+* {forward}`MvPowerSeries.norm_coeff_hasseDeriv_le`:
+  $`\|[X^m]\, \partial^d f\| \le \|[X^{m + d}]\, f\|`.
+* {forward}`MvPowerSeries.prod_pow_mul_gaussNorm_hasseDeriv_le`:
+  $`c^d \|\partial^d f\|_c \le \|f\|_c` whenever $`f` has bounded weighted coefficient norms.
+* {forward}`MvPowerSeries.HasGaussNorm.hasseDeriv` and
+  {forward}`MvPowerSeries.IsRestricted.hasseDeriv`: Hasse derivatives preserve bounded weighted
+  coefficient norms and restrictedness.
+* {forward}`MvPowerSeries.IsRestricted.pderiv`: over a commutative ring, the partial derivative in
+  $`X_i` preserves restrictedness whenever $`c_i \ne 0`.
+* {forward}`MvPowerSeries.restrictedHasseDeriv`: the Hasse derivative on the ring of series
+  restricted at a positive polyradius $`c`, with the Cauchy estimate
+  {forward}`MvPowerSeries.norm_restrictedHasseDeriv_le`,
+  $`\|\partial^d f\| \le (\prod_i c_i ^ {d_i})^{-1} \|f\|`, its continuity, and over a commutative
+  ring its $`R`-linearity {forward}`MvPowerSeries.restrictedHasseDeriv_smul` and its agreement
+  {forward}`MvPowerSeries.restrictedHasseDeriv_polynomial` with {name}`MvPolynomial.hasseDeriv`.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.
-* E. Grosse-Klönne, *Rigid analytic spaces with overconvergent structure sheaf*,
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.
+* E. Grosse-Klönne, _Rigid analytic spaces with overconvergent structure sheaf_,
   J. reine angew. Math. 519 (2000), §1.2.
 -/
 
@@ -65,15 +71,16 @@ variable {σ R : Type*} [SeminormedRing R] [IsUltrametricDist R] {c : σ → ℝ
 
 variable (f) in
 /-- Over an ultrametric ring, a coefficient of a Hasse derivative has at most the norm of the
-coefficient of `f` it is a multiple of. -/
+coefficient of {lean}`f` it is a multiple of. -/
 theorem norm_coeff_hasseDeriv_le (d m : σ →₀ ℕ) :
     ‖coeff m (hasseDeriv d f)‖ ≤ ‖coeff (m + d) f‖ := by
   rw [coeff_hasseDeriv, ← nsmul_eq_mul]
   exact IsUltrametricDist.norm_nsmul_le _ _
 
 variable (f) in
-/-- For a polyradius `c` whose weight `cᵐ⁺ᵈ` is nonnegative (for instance `c ≥ 0`), the weighted
-coefficient norms of `∂^d f`, multiplied by `cᵈ`, are bounded by those of `f`. -/
+/-- For a polyradius {lean}`c` whose weight $`c^{m+d}` is nonnegative (for instance $`c \ge 0`), the
+weighted coefficient norms of $`\partial^d f`, multiplied by $`c^d`, are bounded by those of
+{lean}`f`. -/
 theorem prod_pow_mul_norm_coeff_hasseDeriv_le (d m : σ →₀ ℕ)
     (hmd : 0 ≤ (m + d).prod (c · ^ ·)) :
     d.prod (c · ^ ·) * (‖coeff m (hasseDeriv d f)‖ * m.prod (c · ^ ·)) ≤
@@ -84,8 +91,8 @@ theorem prod_pow_mul_norm_coeff_hasseDeriv_le (d m : σ →₀ ℕ)
     _ ≤ ‖coeff (m + d) f‖ * (m + d).prod (c · ^ ·) :=
       mul_le_mul_of_nonneg_right (norm_coeff_hasseDeriv_le f d m) hmd
 
-/-- **The Gauss-norm estimate for Hasse derivatives**: for a polyradius `c`,
-`cᵈ ‖∂^d f‖_c ≤ ‖f‖_c` whenever `f` has bounded weighted coefficient norms. -/
+/-- *The Gauss-norm estimate for Hasse derivatives*: for a polyradius {lean}`c`,
+$`c^d \|\partial^d f\|_c \le \|f\|_c` whenever {lean}`f` has bounded weighted coefficient norms. -/
 theorem prod_pow_mul_gaussNorm_hasseDeriv_le (hf : f.HasGaussNorm norm c) (d : σ →₀ ℕ) :
     d.prod (c · ^ ·) * gaussNorm norm c (hasseDeriv d f) ≤ gaussNorm norm c f := by
   have hg := gaussNorm_nonneg norm c f (fun _ ↦ norm_nonneg _)
@@ -100,8 +107,8 @@ theorem prod_pow_mul_gaussNorm_hasseDeriv_le (hf : f.HasGaussNorm norm c) (d : �
   · exact (prod_pow_mul_norm_coeff_hasseDeriv_le f d m hm).trans
       (le_gaussNorm norm c f hf (m + d))
 
-/-- For a polyradius `c ≥ 0` that is nonzero in every variable in which `∂^d` differentiates,
-Hasse derivatives preserve boundedness of the weighted coefficient norms. -/
+/-- For a polyradius $`c \ge 0` that is nonzero in every variable in which $`\partial^d`
+differentiates, Hasse derivatives preserve boundedness of the weighted coefficient norms. -/
 theorem HasGaussNorm.hasseDeriv (hc : 0 ≤ c) {d : σ →₀ ℕ} (hd : ∀ i ∈ d.support, c i ≠ 0)
     (hf : f.HasGaussNorm norm c) : (hasseDeriv d f).HasGaussNorm norm c := by
   have hpos : 0 < d.prod (c · ^ ·) :=
@@ -133,7 +140,8 @@ theorem IsRestricted.hasseDeriv {d : σ →₀ ℕ} (hd : ∀ i ∈ d.support, c
 
 variable [∀ i, Fact (0 < c i)]
 
-/-- The `d`-th Hasse derivative on the ring of series restricted at a positive polyradius `c`. -/
+/-- The {lean}`d`-th Hasse derivative on the ring of series restricted at a positive polyradius
+{lean}`c`. -/
 noncomputable def restrictedHasseDeriv (d : σ →₀ ℕ) :
     IsRestricted.subring (R := R) c →+ IsRestricted.subring (R := R) c :=
   AddMonoidHom.mk' (fun f ↦ ⟨hasseDeriv d (f : MvPowerSeries σ R),
@@ -146,8 +154,8 @@ theorem coe_restrictedHasseDeriv (d : σ →₀ ℕ) (f : IsRestricted.subring (
     (restrictedHasseDeriv d f : MvPowerSeries σ R) = hasseDeriv d f :=
   (rfl)
 
-/-- **The Cauchy estimate on the restricted-series ring.** At a positive polyradius `c`,
-`‖∂^d f‖ ≤ (∏ᵢ cᵢ ^ dᵢ)⁻¹ ‖f‖` for the Gauss norm. -/
+/-- *The Cauchy estimate on the restricted-series ring.* At a positive polyradius {lean}`c`,
+$`\|\partial^d f\| \le (\prod_i c_i ^ {d_i})^{-1} \|f\|` for the Gauss norm. -/
 theorem norm_restrictedHasseDeriv_le (d : σ →₀ ℕ) (f : IsRestricted.subring (R := R) c) :
     ‖restrictedHasseDeriv d f‖ ≤ (d.prod (c · ^ ·))⁻¹ * ‖f‖ := by
   have hpos : 0 < d.prod (c · ^ ·) := Finset.prod_pos fun i _ ↦ pow_pos Fact.out _
@@ -155,7 +163,7 @@ theorem norm_restrictedHasseDeriv_le (d : σ →₀ ℕ) (f : IsRestricted.subri
   exact prod_pow_mul_gaussNorm_hasseDeriv_le f.property.hasGaussNorm d
 
 /-- The Hasse derivative on the restricted-series ring is Lipschitz with constant
-`(∏ᵢ cᵢ ^ dᵢ)⁻¹`. -/
+$`(\prod_i c_i ^ {d_i})^{-1}`. -/
 theorem lipschitzWith_restrictedHasseDeriv (d : σ →₀ ℕ) :
     LipschitzWith (d.prod (c · ^ ·))⁻¹.toNNReal (restrictedHasseDeriv (R := R) (c := c) d) :=
   AddMonoidHomClass.lipschitz_of_bound _ _ (norm_restrictedHasseDeriv_le d)
@@ -172,8 +180,8 @@ section NormedCommRing
 
 variable {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R] {c : σ → ℝ}
 
-/-- Over an ultrametric normed commutative ring, the partial derivative in `Xᵢ` preserves
-restrictedness at every polyradius with `cᵢ ≠ 0`. -/
+/-- Over an ultrametric normed commutative ring, the partial derivative in $`X_i` preserves
+restrictedness at every polyradius with $`c_i \ne 0`. -/
 theorem IsRestricted.pderiv {i : σ} (hi : c i ≠ 0) {f : MvPowerSeries σ R}
     (hf : IsRestricted c f) : IsRestricted c (pderiv i f) := by
   have hd : ∀ j ∈ (Finsupp.single i 1).support, c j ≠ 0 := fun j hj ↦ by
@@ -182,7 +190,8 @@ theorem IsRestricted.pderiv {i : σ} (hi : c i ≠ 0) {f : MvPowerSeries σ R}
 
 variable [∀ i, Fact (0 < c i)]
 
-/-- Over a commutative ring, the Hasse derivative on the restricted-series ring is `R`-linear. -/
+/-- Over a commutative ring, the Hasse derivative on the restricted-series ring is {lean}`R`-linear.
+-/
 @[simp]
 theorem restrictedHasseDeriv_smul (d : σ →₀ ℕ) (r : R) (f : IsRestricted.subring (R := R) c) :
     restrictedHasseDeriv d (r • f) = r • restrictedHasseDeriv d f :=
@@ -191,7 +200,7 @@ theorem restrictedHasseDeriv_smul (d : σ →₀ ℕ) (r : R) (f : IsRestricted.
       coe_restrictedHasseDeriv, TauCeti.MvPowerSeries.coe_smul_isRestrictedSubring, map_smul])
 
 /-- On a polynomial, the Hasse derivative on the restricted-series ring is the polynomial Hasse
-derivative `MvPolynomial.hasseDeriv`. -/
+derivative {name}`MvPolynomial.hasseDeriv`. -/
 @[simp]
 theorem restrictedHasseDeriv_polynomial (d : σ →₀ ℕ) (p : MvPolynomial σ R) :
     restrictedHasseDeriv d ⟨(p : MvPowerSeries σ R), p.isRestricted c⟩ =

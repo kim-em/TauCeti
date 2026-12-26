@@ -17,20 +17,21 @@ set_option doc.verso true
 
 Over a commutative ring $`R`, the ring $`\Lambda_R` of symmetric functions is the polynomial ring on
 the complete homogeneous symmetric functions $`h_1, h_2, \ldots`
-({name}`TauCeti.SymmetricFunction.hsymmAlgEquiv`). The *internal coproduct*
-`δ : Λ_R →ₐ[R] Λ_R ⊗[R] Λ_R` is the algebra homomorphism sending each $`h_n` to the Cauchy element
-`Cₙ = ∑_{λ ⊢ n} s_λ ⊗ s_λ` ({name}`TauCeti.stableCauchy`).
+({name}`TauCeti.SymmetricFunction.hsymmAlgEquiv`). The *internal coproduct* $`\delta`, an
+$`R`-algebra homomorphism from $`\Lambda_R` to $`\Lambda_R \otimes_R \Lambda_R`, is the algebra
+homomorphism sending each $`h_n` to the Cauchy element
+$`C_n = \sum_{\lambda \vdash n} s_\lambda \otimes s_\lambda` ({name}`TauCeti.stableCauchy`).
 
 Where the comultiplication $`\Delta` of $`\Lambda_R` restricts a symmetric function to a disjoint
 union of two alphabets, $`\delta` evaluates it at the products of two alphabets: specializing the
 two tensor factors of $`\delta(f)` to the alphabets $`x = (x_i)_{i < d}` and $`y = (y_j)_{j < e}`
-gives $`f` evaluated at the `d e` products $`x_i y_j`. This is the Cauchy identity
-`hₙ(x_i y_j) = ∑_λ s_λ(x) s_λ(y)` on the generators, and both sides are algebra homomorphisms. Since
-these specializations determine an element of $`\Lambda_R \otimes \Lambda_R`
-({name}`TauCeti.SymmetricFunction.ext_splitSpecialization`), the product description computes
-$`\delta` on the elementary symmetric functions and the power sums: $`\delta(e_n)` is the dual
-Cauchy element `C′ₙ = ∑_λ s_λ ⊗ s_(λᵗ)`, and the power sums of positive degree are group-like,
-$`\delta(p_n) = p_n \otimes p_n`.
+gives $`f` evaluated at the $`d e` products $`x_i y_j`. This is the Cauchy identity
+$`h_n(x_i y_j) = \sum_\lambda s_\lambda(x) s_\lambda(y)` on the generators, and both sides are
+algebra homomorphisms. Since these specializations determine an element of
+$`\Lambda_R \otimes \Lambda_R` ({name}`TauCeti.SymmetricFunction.ext_splitSpecialization`), the
+product description computes $`\delta` on the elementary symmetric functions and the power sums:
+$`\delta(e_n)` is the dual Cauchy element $`C'_n = \sum_\lambda s_\lambda \otimes s_{\lambda^t}`,
+and the power sums of positive degree are group-like, $`\delta(p_n) = p_n \otimes p_n`.
 
 The internal coproduct is cocommutative, because $`C_n` is fixed by the swap of the factors, and it
 intertwines $`\omega` with $`id \otimes \omega`, because $`(id \otimes \omega)(C_n) = C'_n`. Its
@@ -51,9 +52,10 @@ and the evaluation at $`1`.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.internalComul R`: the internal coproduct $`\delta`, with
-  $`\delta(h_n) = C_n`.
-* `TauCeti.SymmetricFunction.internalCounit R`: the evaluation at the single variable $`1`.
+* {forward}`TauCeti.SymmetricFunction.internalComul` applied to $`R`: the internal coproduct
+  $`\delta`, with $`\delta(h_n) = C_n`.
+* {forward}`TauCeti.SymmetricFunction.internalCounit` applied to $`R`: the evaluation at the single
+  variable $`1`.
 
 ## Main results
 
@@ -135,7 +137,7 @@ variable (R : Type*) [CommRing R]
 
 /-- *The internal coproduct* $`\delta : \Lambda_R \to \Lambda_R \otimes \Lambda_R` of the symmetric
 functions: the algebra homomorphism sending each complete homogeneous symmetric function $`h_n` to
-the Cauchy element `Cₙ = ∑_{λ ⊢ n} s_λ ⊗ s_λ`
+the Cauchy element $`C_n = \sum_{\lambda \vdash n} s_\lambda \otimes s_\lambda`
 ({forward}`TauCeti.SymmetricFunction.internalComul_of_stableHsymm`). In two alphabets it evaluates a
 symmetric function at the products of their letters
 ({forward}`TauCeti.SymmetricFunction.splitSpecialization_internalComul`). -/
@@ -149,7 +151,7 @@ noncomputable def internalComul :
 variable {R}
 
 /-- *The internal coproduct of a complete homogeneous symmetric function* is the Cauchy element:
-`δ(h_n) = Cₙ = ∑_{λ ⊢ n} s_λ ⊗ s_λ`. -/
+$`\delta(h_n) = C_n = \sum_{\lambda \vdash n} s_\lambda \otimes s_\lambda`. -/
 @[simp]
 theorem internalComul_of_stableHsymm (n : ℕ) :
     internalComul R (DirectSum.of _ n (stableHsymm R n)) =
@@ -162,7 +164,7 @@ theorem internalComul_of_stableHsymm (n : ℕ) :
 
 /-- *The internal coproduct evaluates at products of letters*: specializing the two tensor factors
 of $`\delta(f)` to the alphabets $`x = (x_i)_{i < d}` and $`y = (y_j)_{j < e}` gives {lean}`f`
-evaluated at the `d e` products $`x_i y_j`, its specialization to
+evaluated at the $`d e` products $`x_i y_j`, its specialization to
 {lean}`Fin (d * e) ≃ Fin d × Fin e` being evaluated there. -/
 theorem splitSpecialization_internalComul (d e : ℕ) (f : SymmetricFunction R) :
     splitSpecialization R d e (internalComul R f) =
@@ -178,7 +180,7 @@ theorem splitSpecialization_internalComul (d e : ℕ) (f : SymmetricFunction R) 
   exact DFunLike.congr_fun h f
 
 /-- *The internal coproduct of an elementary symmetric function* is the dual Cauchy element:
-`δ(e_n) = C′ₙ = ∑_{λ ⊢ n} s_λ ⊗ s_(λᵗ)`. -/
+$`\delta(e_n) = C'_n = \sum_{\lambda \vdash n} s_\lambda \otimes s_{\lambda^t}`. -/
 @[simp]
 theorem internalComul_of_stableEsymm (n : ℕ) :
     internalComul R (DirectSum.of _ n (stableEsymm R n)) =
@@ -371,7 +373,7 @@ theorem rid_map_internalCounit_internalComul (x : SymmetricFunction R) :
 
 /-- *The internal coproduct of the first factor in three alphabets*: specializing
 $`(\delta \otimes id)(t)`, reassociated, to the alphabets $`x = (x_a)_{a < d}`, $`y = (y_b)_{b < e}`
-and $`z = (z_c)_{c < f}` gives {lean}`t` specialized to the alphabet of the `d e` products
+and $`z = (z_c)_{c < f}` gives {lean}`t` specialized to the alphabet of the $`d e` products
 $`x_a y_b`, indexed by {lean}`Fin (d * e) ≃ Fin d × Fin e`, and the alphabet $`z`. -/
 theorem splitSpecialization₃_assoc_rTensor_internalComul (d e f : ℕ)
     (t : SymmetricFunction R ⊗[R] SymmetricFunction R) :
@@ -390,7 +392,7 @@ theorem splitSpecialization₃_assoc_rTensor_internalComul (d e f : ℕ)
 
 /-- *The internal coproduct of the last factor in three alphabets*: specializing
 $`(id \otimes \delta)(t)` to the alphabets $`x = (x_a)_{a < d}`, $`y = (y_b)_{b < e}` and
-$`z = (z_c)_{c < f}` gives {lean}`t` specialized to the alphabet $`x` and the alphabet of the `e f`
+$`z = (z_c)_{c < f}` gives {lean}`t` specialized to the alphabet $`x` and the alphabet of the $`e f`
 products $`y_b z_c`, indexed by {lean}`Fin (e * f) ≃ Fin e × Fin f`. -/
 theorem splitSpecialization₃_lTensor_internalComul (d e f : ℕ)
     (t : SymmetricFunction R ⊗[R] SymmetricFunction R) :

@@ -11,55 +11,64 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.Norm.Defs
 public import Mathlib.RingTheory.Trace.Defs
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Novikov series over a finite-index subgroup of exponents
 
-Let `N : H →+ ℝ` be a period homomorphism on an additive commutative group `H`, and let `K ≤ H`
-be a subgroup, with the restricted period map `N.comp K.subtype`. By
-`TauCeti.NovikovSeries.instAlgebraAddSubgroup`, the pushforward along the inclusion `K → H` makes
-`Nov(R, H, N)` an algebra over `Nov(R, K, N|K)`. For an abelian covering of a base space with deck
-group `H`, the subgroup `K` is the deck group of that covering over an intermediate abelian
-covering of the base, whose own deck group is `H ⧸ K`. When `K` has finite index this intermediate
-covering is a finite abelian covering, and this is the extension along which the norm and trace
-of Novikov series are taken.
+Let $`N`, an additive homomorphism from $`H` to $`\mathbb{R}`, be a period homomorphism on an
+additive commutative group $`H`, and let $`K \le H` be a subgroup, with the restricted period map
+{name}`AddMonoidHom.comp` of $`N` with {name}`AddSubgroup.subtype` of $`K`. By
+{name}`TauCeti.NovikovSeries.instAlgebraAddSubgroup`, the pushforward along the inclusion $`K \to H`
+makes $`\operatorname{Nov}(R, H, N)` an algebra over $`\operatorname{Nov}(R, K, N|K)`. For an
+abelian covering of a base space with deck group $`H`, the subgroup $`K` is the deck group of that
+covering over an intermediate abelian covering of the base, whose own deck group is $`H / K`. When
+$`K` has finite index this intermediate covering is a finite abelian covering, and this is the
+extension along which the norm and trace of Novikov series are taken.
 
-By the projection formula `TauCeti.NovikovSeries.comap_subtype_algebraMap_mul`, if `K` has finite
-index and `s : H ⧸ K → H` picks a representative of each coset, the monomials `e^(s q)` form a
-basis of `Nov(R, H, N)` over `Nov(R, K, N|K)` (`TauCeti.NovikovSeries.cosetBasis`): the
-coordinate at `q` of a series `a` is the series on `K` with coefficient `a.coeff (s q + k)` at
-`k`. This basis is finite, so the norm and trace of Mathlib's `Algebra.norm` and `Algebra.trace`
-are defined by the determinant and trace of multiplication, with their basis independence and the
-multiplicativity of the norm. Each diagonal entry of the matrix of multiplication by `a` in this
-basis is the restriction of `a` to `K`, so the trace of `a` is `[H : K]` times that restriction
-(`TauCeti.NovikovSeries.trace_eq_index_smul_comap`).
+By the projection formula {name}`TauCeti.NovikovSeries.comap_subtype_algebraMap_mul`, if $`K` has
+finite index and $`s : H / K \to H` picks a representative of each coset, the monomials $`e^{s q}`
+form a basis of $`\operatorname{Nov}(R, H, N)` over $`\operatorname{Nov}(R, K, N|K)`
+({forward}`TauCeti.NovikovSeries.cosetBasis`): the coordinate at $`q` of a series $`a` is the series
+on $`K` with coefficient $`a_{s(q) + k}` at $`k`. This basis is finite, so the norm and trace of
+Mathlib's {name}`Algebra.norm` and {name}`Algebra.trace` are defined by the determinant and trace of
+multiplication, with their basis independence and the multiplicativity of the norm. Each diagonal
+entry of the matrix of multiplication by $`a` in this basis is the restriction of $`a` to $`K`, so
+the trace of $`a` is $`[H : K]` times that restriction
+({forward}`TauCeti.NovikovSeries.trace_eq_index_smul_comap`).
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.cosetBasis`: for a finite-index subgroup `K` and coset representatives
-  `s`, the basis of monomials `e^(s q)`.
+* {forward}`TauCeti.NovikovSeries.cosetBasis`: for a finite-index subgroup $`K` and coset
+  representatives $`s`, the basis of monomials $`e^{s q}`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.cosetBasis_apply` and `TauCeti.NovikovSeries.coeff_cosetBasis_repr`:
-  the basis vectors and the coefficients of the coordinates.
-* `TauCeti.NovikovSeries.finite_support_iff_forall_finite_support_cosetBasis_repr`: a series has
-  finite support exactly when its coordinates do.
-* `TauCeti.NovikovSeries.linearIndependent_coset_single_one`: for any subgroup `K` and coset
-  representatives `s`, the monomials `e^(s q)` are linearly independent over `Nov(R, K, N|K)`.
-* `TauCeti.NovikovSeries.finrank_eq_index`: over a nontrivial commutative ring, the natural-valued
-  `Module.finrank` of `Nov(R, H, N)` over `Nov(R, K, N|K)` is the index `[H : K]` (both are `0` for
-  infinite index, by the convention for `Module.finrank` of an infinite-rank module).
-* `TauCeti.NovikovSeries.trace_eq_index_smul_comap`: the trace of `a` is `[H : K]` times the
-  restriction of `a` to `K`.
-* `TauCeti.NovikovSeries.norm_mapRingHom` and `TauCeti.NovikovSeries.trace_mapRingHom`: the norm
-  and trace over `Nov(R, K, N|K)` commute with changing coefficients along a ring homomorphism.
+* {forward}`TauCeti.NovikovSeries.cosetBasis_apply` and
+  {forward}`TauCeti.NovikovSeries.coeff_cosetBasis_repr`: the basis vectors and the coefficients of
+  the coordinates.
+* {forward}`TauCeti.NovikovSeries.finite_support_iff_forall_finite_support_cosetBasis_repr`: a
+  series has finite support exactly when its coordinates do.
+* {forward}`TauCeti.NovikovSeries.linearIndependent_coset_single_one`: for any subgroup $`K` and
+  coset representatives $`s`, the monomials $`e^{s q}` are linearly independent over
+  $`\operatorname{Nov}(R, K, N|K)`.
+* {forward}`TauCeti.NovikovSeries.finrank_eq_index`: over a nontrivial commutative ring, the
+  natural-valued {name}`Module.finrank` of $`\operatorname{Nov}(R, H, N)` over
+  $`\operatorname{Nov}(R, K, N|K)` is the index $`[H : K]` (both are $`0` for infinite index, by the
+  convention for {name}`Module.finrank` of an infinite-rank module).
+* {forward}`TauCeti.NovikovSeries.trace_eq_index_smul_comap`: the trace of $`a` is $`[H : K]` times
+  the restriction of $`a` to $`K`.
+* {forward}`TauCeti.NovikovSeries.norm_mapRingHom` and
+  {forward}`TauCeti.NovikovSeries.trace_mapRingHom`: the norm and trace over
+  $`\operatorname{Nov}(R, K, N|K)` commute with changing coefficients along a ring homomorphism.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I.
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I.
 -/
 
 public section
@@ -79,7 +88,8 @@ section Restriction
 variable [CommSemiring R] {K} (hφ : ∃ c > 0, ∀ k, N (K.subtype k) = c * (N.comp K.subtype) k)
   (hker : (K.subtype.ker : Set K).Finite)
 
-/-- Restricting to `K` a monomial `r e^g` with `g ∉ K` times a series on `K` gives zero. -/
+/-- Restricting to {lean}`K` a monomial $`r e^g` with $`g \notin K` times a series on {lean}`K`
+gives zero. -/
 private theorem comap_subtype_single_mul_algebraMap_of_notMem {g : H} (hg : g ∉ K) (r : R)
     (b : NovikovSeries R K (N.comp K.subtype)) :
     comap K.subtype hφ hker (single g r * algebraMap _ (NovikovSeries R H N) b) = 0 := by
@@ -87,7 +97,8 @@ private theorem comap_subtype_single_mul_algebraMap_of_notMem {g : H} (hg : g �
   rw [coeff_comap, coeff_single_mul, coeff_algebraMap_addSubgroup_of_notMem, mul_zero, coeff_zero]
   exact fun hk => hg (by simpa using K.sub_mem k.property hk)
 
-/-- Restricting to `K` the translate `e^(-g) a` reads off the coefficients of `a` on `g + K`. -/
+/-- Restricting to {lean}`K` the translate $`e^{-g} a` reads off the coefficients of {lean}`a` on
+$`g + K`. -/
 private theorem coeff_comap_subtype_single_neg_mul (g : H) (a : NovikovSeries R H N) (k : K) :
     (comap K.subtype hφ hker (single (-g) 1 * a)).coeff k = a.coeff (g + k) := by
   simp [coeff_single_mul]
@@ -98,8 +109,9 @@ section Coordinates
 
 variable [CommSemiring R] (s : H ⧸ K → H)
 
-/-- The coordinates of a Novikov series on `H` along the cosets of `K`, for representatives `s`:
-the coordinate at `q` is the restriction to `K` of `e^(-s q) a`. -/
+/-- The coordinates of a Novikov series on {lean}`H` along the cosets of {lean}`K`, for
+representatives {lean}`s`: the coordinate at $`q` is the restriction to {lean}`K` of $`e^{-s q} a`.
+-/
 private def cosetCoord :
     NovikovSeries R H N →ₗ[NovikovSeries R K (N.comp K.subtype)]
       (H ⧸ K → NovikovSeries R K (N.comp K.subtype)) where
@@ -121,8 +133,8 @@ private theorem cosetCoord_apply (a : NovikovSeries R H N) (q : H ⧸ K) :
 variable {s} (hs : ∀ q, (s q : H ⧸ K) = q)
 include hs
 
-/-- If `s` picks a representative of each coset, the coordinates of `e^(s q) b` are `b` at `q`
-and `0` at the other cosets. -/
+/-- If {lean}`s` picks a representative of each coset, the coordinates of $`e^{s q} b` are {lean}`b`
+at {lean}`q` and $`0` at the other cosets. -/
 private theorem cosetCoord_single_mul_algebraMap [DecidableEq (H ⧸ K)] (q : H ⧸ K)
     (b : NovikovSeries R K (N.comp K.subtype)) :
     cosetCoord K s (single (s q) 1 * algebraMap _ _ b) = Pi.single q b := by
@@ -133,8 +145,8 @@ private theorem cosetCoord_single_mul_algebraMap [DecidableEq (H ⧸ K)] (q : H 
   · rw [Pi.single_eq_of_ne hpq, comap_subtype_single_mul_algebraMap_of_notMem]
     exact fun hK => hpq (by rw [← hs p, ← hs q]; exact QuotientAddGroup.eq.2 hK)
 
-/-- If `s` picks a representative of each coset of `K`, the monomials `e^(s q)` are linearly
-independent over the Novikov series on `K`. -/
+/-- If {lean}`s` picks a representative of each coset of {lean}`K`, the monomials $`e^{s q}` are
+linearly independent over the Novikov series on {lean}`K`. -/
 theorem linearIndependent_coset_single_one :
     LinearIndependent (NovikovSeries R K (N.comp K.subtype))
       fun q : H ⧸ K => (single (s q) 1 : NovikovSeries R H N) := by
@@ -149,8 +161,8 @@ section Basis
 
 variable [CommSemiring R] [K.FiniteIndex] (s : H ⧸ K → H) (hs : ∀ q, (s q : H ⧸ K) = q)
 
-/-- The coordinates of a Novikov series on `H` in the coset decomposition along `K`: the
-coordinate at `q` is the restriction to `K` of `e^(-s q) a`. -/
+/-- The coordinates of a Novikov series on {lean}`H` in the coset decomposition along {lean}`K`: the
+coordinate at $`q` is the restriction to {lean}`K` of $`e^{-s q} a`. -/
 private def cosetEquiv :
     NovikovSeries R H N ≃ₗ[NovikovSeries R K (N.comp K.subtype)]
       (H ⧸ K → NovikovSeries R K (N.comp K.subtype)) where
@@ -184,13 +196,14 @@ private theorem cosetEquiv_symm_apply (c : H ⧸ K → NovikovSeries R K (N.comp
     (cosetEquiv K s hs).symm c = ∑ᶠ q, single (s q) 1 * algebraMap _ _ (c q) :=
   rfl
 
-/-- For a finite-index subgroup `K` of `H` and a choice `s` of coset representatives, the
-monomials `e^(s q)` form a basis of the Novikov series on `H` over the Novikov series on `K`. -/
+/-- For a finite-index subgroup {lean}`K` of {lean}`H` and a choice {lean}`s` of coset
+representatives, the monomials $`e^{s q}` form a basis of the Novikov series on {lean}`H` over the
+Novikov series on {lean}`K`. -/
 def cosetBasis :
     Module.Basis (H ⧸ K) (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) :=
   .ofEquivFun (cosetEquiv K s hs)
 
-/-- The basis vector of `cosetBasis` at a coset `q` is the monomial `e^(s q)`. -/
+/-- The basis vector of {name}`cosetBasis` at a coset {lean}`q` is the monomial $`e^{s q}`. -/
 @[simp]
 theorem cosetBasis_apply (q : H ⧸ K) :
     (cosetBasis K s hs q : NovikovSeries R H N) = single (s q) 1 := by
@@ -199,16 +212,16 @@ theorem cosetBasis_apply (q : H ⧸ K) :
   rw [finsum_eq_single _ q fun p hp => by rw [Pi.single_eq_of_ne hp, map_zero, mul_zero],
     Pi.single_eq_same, _root_.map_one, mul_one]
 
-/-- The coordinate of a series `a` at the coset `q` in `cosetBasis` has coefficient
-`a.coeff (s q + k)` at `k`. -/
+/-- The coordinate of a series {lean}`a` at the coset {lean}`q` in {name}`cosetBasis` has
+coefficient {lean}`a.coeff (s q + k)` at {lean}`k`. -/
 @[simp]
 theorem coeff_cosetBasis_repr (a : NovikovSeries R H N) (q : H ⧸ K) (k : K) :
     ((cosetBasis K s hs).repr a q).coeff k = a.coeff (s q + k) := by
   rw [cosetBasis, Module.Basis.ofEquivFun_repr_apply, cosetEquiv_apply,
     coeff_comap_subtype_single_neg_mul]
 
-/-- A series has finite support exactly when each of its coordinates in `cosetBasis` has finite
-support. -/
+/-- A series has finite support exactly when each of its coordinates in {name}`cosetBasis` has
+finite support. -/
 theorem finite_support_iff_forall_finite_support_cosetBasis_repr (a : NovikovSeries R H N) :
     a.support.Finite ↔ ∀ q, ((cosetBasis K s hs).repr a q).support.Finite := by
   refine ⟨fun ha q => ?_, fun ha => ?_⟩
@@ -220,8 +233,8 @@ theorem finite_support_iff_forall_finite_support_cosetBasis_repr (a : NovikovSer
     refine Set.mem_iUnion.2 ⟨h, ⟨-s h + h, hK⟩, ?_, add_neg_cancel_left _ _⟩
     rwa [mem_support, coeff_cosetBasis_repr, add_neg_cancel_left, ← mem_support]
 
-/-- In the monomial coset basis, multiplication by `a` has coefficient
-`a.coeff (s i + k - s j)` in row `i`, column `j`, at exponent `k ∈ K`. -/
+/-- In the monomial coset basis, multiplication by {lean}`a` has coefficient
+{lean}`a.coeff (s i + k - s j)` in row {lean}`i`, column {lean}`j`, at exponent $`k \in K`. -/
 @[simp]
 theorem coeff_leftMulMatrix_cosetBasis [Fintype (H ⧸ K)] [DecidableEq (H ⧸ K)]
     (a : NovikovSeries R H N) (i j : H ⧸ K) (k : K) :
@@ -229,12 +242,12 @@ theorem coeff_leftMulMatrix_cosetBasis [Fintype (H ⧸ K)] [DecidableEq (H ⧸ K
       a.coeff (s i + k - s j) := by
   simp [Algebra.leftMulMatrix_eq_repr_mul, coeff_mul_single]
 
-/-- Over a finite-index subgroup `K`, the Novikov series on `H` form a free module. -/
+/-- Over a finite-index subgroup {lean}`K`, the Novikov series on {lean}`H` form a free module. -/
 instance instModuleFreeAddSubgroup :
     Module.Free (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) :=
   .of_basis (cosetBasis K Quotient.out QuotientAddGroup.out_eq')
 
-/-- Over a finite-index subgroup `K`, the Novikov series on `H` form a finite module. -/
+/-- Over a finite-index subgroup {lean}`K`, the Novikov series on {lean}`H` form a finite module. -/
 instance instModuleFiniteAddSubgroup :
     Module.Finite (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) :=
   .of_basis (cosetBasis K Quotient.out QuotientAddGroup.out_eq')
@@ -245,9 +258,9 @@ section Ring
 
 variable [CommRing R]
 
-/-- Over a nontrivial commutative ring, the natural-valued `Module.finrank` of the Novikov series
-on `H` over those on a subgroup `K` is the index of `K`. For infinite index, the module has
-infinite rank and both sides are `0` by convention. -/
+/-- Over a nontrivial commutative ring, the natural-valued {name}`Module.finrank` of the Novikov
+series on {lean}`H` over those on a subgroup {lean}`K` is the index of {lean}`K`. For infinite
+index, the module has infinite rank and both sides are $`0` by convention. -/
 theorem finrank_eq_index [Nontrivial R] :
     Module.finrank (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) = K.index := by
   by_cases hK : K.index = 0
@@ -260,8 +273,8 @@ theorem finrank_eq_index [Nontrivial R] :
 
 variable {K} [K.FiniteIndex]
 
-/-- The trace of a Novikov series `a` on `H` over the Novikov series on a finite-index subgroup
-`K` is the index `[H : K]` times the restriction of `a` to `K`. -/
+/-- The trace of a Novikov series {lean}`a` on {lean}`H` over the Novikov series on a finite-index
+subgroup {lean}`K` is the index $`[H : K]` times the restriction of {lean}`a` to {lean}`K`. -/
 theorem trace_eq_index_smul_comap
     (hφ : ∃ c > 0, ∀ k, N (K.subtype k) = c * (N.comp K.subtype) k)
     (hker : (K.subtype.ker : Set K).Finite) (a : NovikovSeries R H N) :

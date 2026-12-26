@@ -10,88 +10,101 @@ public import TauCeti.RingTheory.NovikovModule.MapOfMatrix
 public import TauCeti.RingTheory.NovikovModule.NovikovComplex
 public import TauCeti.RingTheory.NovikovModule.Specialization
 public import TauCeti.RingTheory.NovikovModule.Tensor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laurent extensions of matrices, their cyclic specialization and their completion
 
-Let `D : Matrix ι₁ ι₀ R` be a matrix over a ring and `H` a group of periods. The generators
-`⟨i, g⟩` of `Σ _ : ι₁, H` are the generators of `ι₁` tensored with the period monomials `e^g`.
-The *Laurent extension* of `D` (`TauCeti.NovikovModule.laurentKernelOfMatrix`) is the kernel
-sending `⟨i, g⟩` to `∑ₖ D i k • ⟨k, g⟩`: the matrix `D ⊗ 1` on `R^{ι₁} ⊗ R[H]`, the tensor product
-`TauCeti.NovikovModule.kernelTensor` of `D` with the identity kernel
-(`TauCeti.NovikovModule.laurentKernelOfMatrix_apply_eq_kernelTensor`). It is the kernel of the
-matrix of constant Novikov series `D i k • e^0`
-(`TauCeti.NovikovModule.laurentKernelOfMatrix_eq_mapKernelOfMatrix`), it is invariant under the
-periods, products of matrices give composites of kernels
-(`TauCeti.NovikovModule.kernelComp_laurentKernelOfMatrix`), and its specialization `t ↦ 1` is `D`
-itself (`TauCeti.NovikovModule.cyclicMatrix_laurentKernelOfMatrix`).
+Let $`D \in \operatorname{Matrix}(\iota_1, \iota_0, R)` be a matrix over a ring and $`H` a group of
+periods. The generators $`\langle i, g\rangle` of {forward_lean}`Σ _ : ι₁, H` are the generators of
+$`\iota_1` tensored with the period monomials $`e^g`. The _Laurent extension_ of $`D`
+({forward}`TauCeti.NovikovModule.laurentKernelOfMatrix`) is the kernel sending
+$`\langle i, g\rangle` to $`\sum_k D(i, k) \cdot \langle k, g\rangle`: the matrix $`D \otimes 1` on
+$`R^{\iota_1} \otimes R[H]`, the tensor product {name}`TauCeti.NovikovModule.kernelTensor` of $`D`
+with the identity kernel
+({forward}`TauCeti.NovikovModule.laurentKernelOfMatrix_apply_eq_kernelTensor`). It is the kernel of
+the matrix of constant Novikov series $`D i k \cdot e^0`
+({forward}`TauCeti.NovikovModule.laurentKernelOfMatrix_eq_mapKernelOfMatrix`), it is invariant under
+the periods, products of matrices give composites of kernels
+({forward}`TauCeti.NovikovModule.kernelComp_laurentKernelOfMatrix`), and its specialization
+$`t \mapsto 1` is $`D` itself ({forward}`TauCeti.NovikovModule.cyclicMatrix_laurentKernelOfMatrix`).
 
-Let `D` be square with integer degrees `e : ι → ℤ` on the generators, raising them by one, with
-`D * D = 0`, so that `K = gradedMatrixComplex e D` is a bounded integer-graded complex. For a
-degree on the generators `⟨i, g⟩` reading `e i` modulo `n`, for instance the Laurent degree
-`e i + c g` modulo `n` for a homomorphism `c : H →+ ℤ` with values in `nℤ`
-(`TauCeti.NovikovModule.intCast_add_eq_of_dvd`), the Laurent extension is a Laurent differential,
-and its cyclic complex is the complex of `D` with the degrees read modulo `n`
-(`TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso`), that is, the `n`-periodic
-compression of `K`. So its homology in residue `r` is the direct sum of the homology of `K` in the
-degrees congruent to `r` (`TauCeti.NovikovModule.homologyCyclicComplexLaurentKernelOfMatrixIso`).
+Let $`D` be square with integer degrees $`e : \iota \to \mathbb{Z}` on the generators, raising them
+by one, with $`D \cdot D = 0`, so that $`K = \operatorname{gradedMatrixComplex}(e, D)` is a bounded
+integer-graded complex. For a degree on the generators $`\langle i, g\rangle` reading $`e(i)` modulo
+$`n`, for instance the Laurent degree $`e(i) + c(g)` modulo $`n` for a homomorphism
+$`c \colon H \to \mathbb{Z}` with values in $`n\mathbb{Z}`
+({forward}`TauCeti.NovikovModule.intCast_add_eq_of_dvd`), the Laurent extension is a Laurent
+differential, and its cyclic complex is the complex of $`D` with the degrees read modulo $`n`
+({forward}`TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso`), that is, the $`n`-periodic
+compression of $`K`. So its homology in residue $`r` is the direct sum of the homology of $`K` in
+the degrees congruent to $`r`
+({forward}`TauCeti.NovikovModule.homologyCyclicComplexLaurentKernelOfMatrixIso`).
 
-In capped Hamiltonian Floer theory on a positively monotone target, `K` is a Morse complex graded
-by the shifted Morse index, `H` is the period group, `c` is twice the first Chern number and `n` is
-twice the minimal Chern number. The Laurent extension of the Morse differential is the finite
-Laurent Morse complex `M ⊗_R R[Γ]`, the target of the PSS comparison. Through a Laurent homotopy
-equivalence with it, the cyclic Floer complex of a nondegenerate Hamiltonian, graded modulo `2N`,
-has homology `HF^cyc_r ≅ ⨁_{j ≡ r} H^j(K)`
-(`TauCeti.NovikovModule.homologyCyclicComplexIsoOfLaurentEquiv`), and over a field its number of
-generators, the number of contractible periodic orbits, is at least the total dimension of the
-homology of `K` (`TauCeti.NovikovModule.sum_finrank_homology_le_card_of_laurentEquiv`), which is
-the total Betti number when `K` computes the homology of the manifold.
+In capped Hamiltonian Floer theory on a positively monotone target, $`K` is a Morse complex graded
+by the shifted Morse index, $`H` is the period group, $`c` is twice the first Chern number and $`n`
+is twice the minimal Chern number. The Laurent extension of the Morse differential is the finite
+Laurent Morse complex $`M \otimes_R R[\Gamma]`, the target of the PSS comparison. Through a Laurent
+homotopy equivalence with it, the cyclic Floer complex of a nondegenerate Hamiltonian, graded modulo
+$`2N`, has homology $`HF^{\mathrm{cyc}}_r \cong \bigoplus_{j \equiv r} H^j(K)`
+({forward}`TauCeti.NovikovModule.homologyCyclicComplexIsoOfLaurentEquiv`), and over a field its
+number of generators, the number of contractible periodic orbits, is at least the total dimension of
+the homology of $`K`
+({forward}`TauCeti.NovikovModule.sum_finrank_homology_le_card_of_laurentEquiv`), which is the total
+Betti number when $`K` computes the homology of the manifold.
 
-The same holds after completion, over the Novikov ring `Λ = NovikovSeries R H N`, where no
-specialization `t ↦ 1` exists. On the completed combinations the map of the Laurent extension is
-the map of the matrix of constant series `D i k • e^0`
-(`TauCeti.NovikovModule.IsLaurentKernel.novikovMap_laurentKernelOfMatrix`), so the Novikov complex
-of the Laurent extension is the complex over `Λ` of the matrix `D` with its entries read in `Λ` and
-the degrees read modulo `n` (`TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso`): the
-regraded `K ⊗_R Λ`. Its homology in residue `r` is the direct sum of the homology of the complex
-of `D` over `Λ` in the degrees congruent to `r`
-(`TauCeti.NovikovModule.homologyNovikovComplexLaurentKernelOfMatrixIso`). A Laurent differential
-with a Laurent homotopy equivalence to the Laurent extension, such as the Floer differential with
-the PSS maps, has a Novikov complex homotopy equivalent to the regraded `K ⊗_R Λ`
-(`TauCeti.NovikovModule.novikovComplexHomotopyEquivOfLaurentEquiv`), with the corresponding
-homology (`TauCeti.NovikovModule.homologyNovikovComplexIsoOfLaurentEquiv`). No base change of
-homology from `R` to `Λ` is asserted: the homology on the right is that of the complex over `Λ`.
+The same holds after completion, over the Novikov ring
+$`\Lambda = \operatorname{NovikovSeries}(R, H, N)`, where no specialization $`t \mapsto 1` exists.
+On the completed combinations the map of the Laurent extension is the map of the matrix of constant
+series $`D i k \cdot e^0`
+({forward}`TauCeti.NovikovModule.IsLaurentKernel.novikovMap_laurentKernelOfMatrix`), so the Novikov
+complex of the Laurent extension is the complex over $`\Lambda` of the matrix $`D` with its entries
+read in $`\Lambda` and the degrees read modulo $`n`
+({forward}`TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso`): the regraded
+$`K \otimes_R \Lambda`. Its homology in residue $`r` is the direct sum of the homology of the
+complex of $`D` over $`\Lambda` in the degrees congruent to $`r`
+({forward}`TauCeti.NovikovModule.homologyNovikovComplexLaurentKernelOfMatrixIso`). A Laurent
+differential with a Laurent homotopy equivalence to the Laurent extension, such as the Floer
+differential with the PSS maps, has a Novikov complex homotopy equivalent to the regraded
+$`K \otimes_R \Lambda` ({forward}`TauCeti.NovikovModule.novikovComplexHomotopyEquivOfLaurentEquiv`),
+with the corresponding homology
+({forward}`TauCeti.NovikovModule.homologyNovikovComplexIsoOfLaurentEquiv`). No base change of
+homology from $`R` to $`\Lambda` is asserted: the homology on the right is that of the complex over
+$`\Lambda`.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.laurentKernelOfMatrix`: the Laurent extension of a matrix.
-* `TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso`: the cyclic complex of the Laurent
-  extension of a graded matrix is the complex of the matrix with the degrees read modulo `n`.
-* `TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso`: the Novikov complex of the
-  Laurent extension of a graded matrix is the complex of the matrix over the Novikov ring with the
-  degrees read modulo `n`.
-* `TauCeti.NovikovModule.novikovComplexHomotopyEquivOfLaurentEquiv`: the Novikov complex of a
-  Laurent differential homotopy equivalent to the Laurent extension is homotopy equivalent to the
-  complex of the matrix over the Novikov ring with the degrees read modulo `n` (the regraded
-  `K ⊗_R Λ`).
+* {forward}`TauCeti.NovikovModule.laurentKernelOfMatrix`: the Laurent extension of a matrix.
+* {forward}`TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso`: the cyclic complex of the
+  Laurent extension of a graded matrix is the complex of the matrix with the degrees read modulo
+  $`n`.
+* {forward}`TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso`: the Novikov complex of
+  the Laurent extension of a graded matrix is the complex of the matrix over the Novikov ring with
+  the degrees read modulo $`n`.
+* {forward}`TauCeti.NovikovModule.novikovComplexHomotopyEquivOfLaurentEquiv`: the Novikov complex of
+  a Laurent differential homotopy equivalent to the Laurent extension is homotopy equivalent to the
+  complex of the matrix over the Novikov ring with the degrees read modulo $`n` (the regraded
+  $`K \otimes_R \Lambda`).
 
 ## Main results
 
-* `TauCeti.NovikovModule.homologyCyclicComplexLaurentKernelOfMatrixIso`: its homology in residue
-  `r` is `⨁_{j ≡ r} H^j(gradedMatrixComplex e D)`.
-* `TauCeti.NovikovModule.homologyCyclicComplexIsoOfLaurentEquiv`: so is the homology of the cyclic
-  complex of a Laurent differential homotopy equivalent to the Laurent extension.
-* `TauCeti.NovikovModule.sum_finrank_homology_le_card_of_laurentEquiv`: over a field, the number
-  of orbits of such a Laurent differential is at least the total dimension of `H^*(K)`.
-* `TauCeti.NovikovModule.homologyNovikovComplexLaurentKernelOfMatrixIso`,
-  `TauCeti.NovikovModule.homologyNovikovComplexIsoOfLaurentEquiv`: the homology of these Novikov
-  complexes in residue `r` is `⨁_{j ≡ r} H^j(K ⊗_R Λ)`.
+* {forward}`TauCeti.NovikovModule.homologyCyclicComplexLaurentKernelOfMatrixIso`: its homology in
+  residue $`r` is $`\bigoplus_{j \equiv r} H^j(\operatorname{gradedMatrixComplex}(e, D))`.
+* {forward}`TauCeti.NovikovModule.homologyCyclicComplexIsoOfLaurentEquiv`: so is the homology of the
+  cyclic complex of a Laurent differential homotopy equivalent to the Laurent extension.
+* {forward}`TauCeti.NovikovModule.sum_finrank_homology_le_card_of_laurentEquiv`: over a field, the
+  number of orbits of such a Laurent differential is at least the total dimension of $`H^*(K)`.
+* {forward}`TauCeti.NovikovModule.homologyNovikovComplexLaurentKernelOfMatrixIso`,
+  {forward}`TauCeti.NovikovModule.homologyNovikovComplexIsoOfLaurentEquiv`: the homology of these
+  Novikov complexes in residue $`r` is $`\bigoplus_{j \equiv r} H^j(K \otimes_R \Lambda)`.
 
 ## References
 
 * S. Piunikhin, D. Salamon, M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial volume*,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in _The Floer memorial volume_,
   Progr. Math. 133 (1995), 483–524.
 -/
 
@@ -109,9 +122,10 @@ section LaurentKernelOfMatrix
 
 variable {R H ι₁ ι₀ ι₂ : Type*} [DecidableEq H]
 
-/-- The *Laurent extension* of a matrix `M`: the kernel from `Σ _ : ι₁, H` to `Σ _ : ι₀, H`
-sending the generator `⟨i, g⟩` to `∑ₖ M i k • ⟨k, g⟩`, the matrix `M ⊗ 1` on generators tensored
-with period monomials. -/
+/-- The _Laurent extension_ of a matrix {lean}`M`: the kernel from {lean}`Σ _ : ι₁, H` to
+{lean}`Σ _ : ι₀, H` sending the generator $`\langle i, g\rangle` to
+$`\sum_k M(i, k) \cdot \langle k, g\rangle`, the matrix $`M \otimes 1` on generators tensored with
+period monomials. -/
 def laurentKernelOfMatrix [Zero R] (M : Matrix ι₁ ι₀ R) : (Σ _ : ι₁, H) → (Σ _ : ι₀, H) → R :=
   fun p q ↦ if p.snd = q.snd then M p.fst q.fst else 0
 
@@ -150,8 +164,8 @@ theorem finite_support_laurentKernelOfMatrix [Zero R] [Finite ι₀] (M : Matrix
     · exact ⟨k, by rw [hgh]⟩
     · simp [hgh] at hq
 
-/-- The Laurent extension of a matrix is the tensor product of `M` with the identity kernel of the
-periods, read on `Σ _ : ι, H ≃ ι × H`. -/
+/-- The Laurent extension of a matrix is the tensor product of {lean}`M` with the identity kernel of
+the periods, read on {forward_lean}`Σ _ : ι, H ≃ ι × H`. -/
 theorem laurentKernelOfMatrix_apply_eq_kernelTensor [Semiring R] (M : Matrix ι₁ ι₀ R)
     (p : Σ _ : ι₁, H) (q : Σ _ : ι₀, H) :
     laurentKernelOfMatrix M p q =
@@ -162,7 +176,7 @@ theorem laurentKernelOfMatrix_apply_eq_kernelTensor [Semiring R] (M : Matrix ι�
   simp [kernelTensor_apply]
 
 /-- The Laurent extension of a matrix is the kernel of the matrix of constant Novikov series
-`M i k • e^0`, relative to the reference generators `0`. -/
+$`M i k \cdot e^0`, relative to the reference generators $`0`. -/
 theorem laurentKernelOfMatrix_eq_mapKernelOfMatrix {H : Type*} [AddCommGroup H] [DecidableEq H]
     {N : H →+ ℝ} [Zero R] (M : Matrix ι₁ ι₀ R) :
     laurentKernelOfMatrix M = mapKernelOfMatrix (P₁ := fun _ ↦ H) (P₀ := fun _ ↦ H) (fun _ ↦ 0)
@@ -172,8 +186,9 @@ theorem laurentKernelOfMatrix_eq_mapKernelOfMatrix {H : Type*} [AddCommGroup H] 
     NovikovSeries.coeff_single]
   simp [Pi.single_apply, sub_eq_zero, eq_comm]
 
-/-- The Laurent extension of a matrix is a Laurent kernel of degree `c` if every nonzero entry
-`M i k` raises the degree of each generator `⟨i, g⟩` to that of `⟨k, g⟩` by `c`. -/
+/-- The Laurent extension of a matrix is a Laurent kernel of degree {lean}`c` if every nonzero entry
+$`M(i, k)` raises the degree of each generator $`\langle i, g\rangle` to that of
+$`\langle k, g\rangle` by {lean}`c`. -/
 theorem isLaurentKernel_laurentKernelOfMatrix [AddGroup H] [Zero R] [Finite ι₀] {A : Type*} [Add A]
     {d₁ : (Σ _ : ι₁, H) → A} {d₀ : (Σ _ : ι₀, H) → A} {c : A} {M : Matrix ι₁ ι₀ R}
     (hM : ∀ i k g, M i k ≠ 0 → d₀ ⟨k, g⟩ = d₁ ⟨i, g⟩ + c) :
@@ -186,8 +201,8 @@ theorem isLaurentKernel_laurentKernelOfMatrix [AddGroup H] [Zero R] [Finite ι�
       exact hM i k g fun h ↦ hm (by simp [h])
     · simp [hgh] at hm
 
-/-- **The composite of the Laurent extensions of two matrices is the Laurent extension of their
-product.** -/
+/-- *The composite of the Laurent extensions of two matrices is the Laurent extension of their
+product.* -/
 @[simp]
 theorem kernelComp_laurentKernelOfMatrix [Semiring R] [Fintype ι₀] (M : Matrix ι₁ ι₀ R)
     (M' : Matrix ι₀ ι₂ R) :
@@ -206,7 +221,7 @@ theorem kernelComp_laurentKernelOfMatrix [Semiring R] [Fintype ι₀] (M : Matri
   simp only [hl]
   by_cases hgh : g = h <;> simp [hgh, Matrix.mul_apply]
 
-/-- **The cyclic specialization of the Laurent extension of a matrix is the matrix.** -/
+/-- *The cyclic specialization of the Laurent extension of a matrix is the matrix.* -/
 @[simp]
 theorem cyclicMatrix_laurentKernelOfMatrix [AddGroup H] [AddCommMonoid R] (M : Matrix ι₁ ι₀ R) :
     cyclicMatrix (laurentKernelOfMatrix (H := H) M) = M := by
@@ -225,25 +240,26 @@ variable {R : Type u} [CommRing R] {H : Type*} {ι : Type v} {n : ℕ} {e : ι �
   {D : Matrix ι ι R} (hD : ∀ i k, D i k ≠ 0 → e k = e i + 1)
   {d : (Σ _ : ι, H) → ZMod n} (hd : ∀ p, d p = e p.fst)
 
-/-- The Laurent degree `e i + c g` of the generator `⟨i, g⟩`, for a homomorphism `c` with values
-in `nℤ`, reads `e i` modulo `n`. -/
+/-- The Laurent degree $`e(i) + c(g)` of the generator $`\langle i, g\rangle`, for a homomorphism
+{lean}`c` with values in $`n\mathbb{Z}`, reads $`e(i)` modulo {lean}`n`. -/
 theorem intCast_add_eq_of_dvd [AddGroup H] {c : H →+ ℤ} (hc : ∀ g, (n : ℤ) ∣ c g)
     (p : Σ _ : ι, H) : ((e p.fst + c p.snd : ℤ) : ZMod n) = e p.fst := by
   rw [Int.cast_add, (ZMod.intCast_zmod_eq_zero_iff_dvd _ n).2 (hc _), add_zero]
 
 include hd in
-/-- A degree reading `e` modulo `n` is invariant under the periods. -/
+/-- A degree reading {lean}`e` modulo {lean}`n` is invariant under the periods. -/
 theorem apply_vadd_of_intCast [AddGroup H] (i : ι) (g p : H) : d ⟨i, g +ᵥ p⟩ = d ⟨i, p⟩ := by
   rw [hd, hd]
 
 include hd in
-/-- The orbit degree of a degree reading `e` modulo `n` is `e` modulo `n`. -/
+/-- The orbit degree of a degree reading {lean}`e` modulo {lean}`n` is {lean}`e` modulo {lean}`n`.
+-/
 theorem orbitDegree_eq_intCast [AddGroup H] (i : ι) : orbitDegree d i = e i := by
   rw [orbitDegree_apply (apply_vadd_of_intCast hd) (0 : H), hd]
 
 include hd hD in
 /-- The Laurent extension of a graded matrix raising degrees by one is a Laurent differential for a
-degree reading `e` modulo `n`. -/
+degree reading {lean}`e` modulo {lean}`n`. -/
 theorem isLaurentKernel_laurentKernelOfMatrix_of_intCast [AddGroup H] [DecidableEq H] [Finite ι] :
     IsLaurentKernel (H := H) d d 1 (laurentKernelOfMatrix D) :=
   isLaurentKernel_laurentKernelOfMatrix fun i k g h ↦ by
@@ -259,8 +275,8 @@ theorem kernelComp_laurentKernelOfMatrix_self_eq_zero (p q : Σ _ : ι, H) :
   rw [kernelComp_laurentKernelOfMatrix, hDD, laurentKernelOfMatrix_zero, Pi.zero_apply,
     Pi.zero_apply]
 
-/-- The basis of the cyclic complex of the Laurent extension of `D` by the orbits, indexed by the
-generators whose degree is congruent to the residue. -/
+/-- The basis of the cyclic complex of the Laurent extension of {lean}`D` by the orbits, indexed by
+the generators whose degree is congruent to the residue. -/
 private def cyclicBasis (r : ZMod n) :
     Module.Basis {i // (e i : ZMod n) = r} R
       ((cyclicComplex R d (apply_vadd_of_intCast hd) (laurentKernelOfMatrix D)
@@ -280,10 +296,11 @@ private theorem cyclicBasis_d (r s : ZMod n) (i : {i // (e i : ZMod n) = r}) :
     rw [orbitDegree_eq_intCast hd]) _ _ fun k ↦ by simp [cyclicBasis, Basis.reindex_apply]
 
 variable (R) in
-/-- **The cyclic complex of the Laurent extension of a graded matrix** is the complex of the
-matrix with the degrees read modulo `n`, the `n`-periodic compression of `gradedMatrixComplex e D`
-(`TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso`). The orbit of a generator goes to the
-generator (`TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso_hom_f_basis`). -/
+/-- *The cyclic complex of the Laurent extension of a graded matrix* is the complex of the matrix
+with the degrees read modulo {lean}`n`, the {lean}`n`-periodic compression of
+{lean}`gradedMatrixComplex e D` ({name}`TauCeti.PeriodicComplex.compressionGradedMatrixComplexIso`).
+The orbit of a generator goes to the generator
+({forward}`TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso_hom_f_basis`). -/
 def cyclicComplexLaurentKernelOfMatrixIso :
     cyclicComplex R d (apply_vadd_of_intCast hd) (laurentKernelOfMatrix D)
         (isLaurentKernel_laurentKernelOfMatrix_of_intCast hD hd)
@@ -292,8 +309,8 @@ def cyclicComplexLaurentKernelOfMatrixIso :
         (gradedMatrix_degree_intCast hD) hDD :=
   isoGradedMatrixComplexOfBasis _ _ _ _ (cyclicBasis hD hd hDD) (cyclicBasis_d hD hd hDD)
 
-/-- The isomorphism `cyclicComplexLaurentKernelOfMatrixIso` sends the orbit of a generator to the
-generator. -/
+/-- The isomorphism {name}`cyclicComplexLaurentKernelOfMatrixIso` sends the orbit of a generator to
+the generator. -/
 @[simp]
 theorem cyclicComplexLaurentKernelOfMatrixIso_hom_f_basis (r : ZMod n)
     (i : {i // orbitDegree d i = r}) :
@@ -309,7 +326,7 @@ theorem cyclicComplexLaurentKernelOfMatrixIso_hom_f_basis (r : ZMod n)
     (cyclicBasis_d hD hd hDD) r ⟨i, (orbitDegree_eq_intCast hd i).symm.trans i.property⟩
   rwa [cyclicBasis, Basis.reindex_apply, Equiv.subtypeEquivRight_symm_apply] at h
 
-/-- The inverse of `cyclicComplexLaurentKernelOfMatrixIso` sends a generator to its orbit. -/
+/-- The inverse of {name}`cyclicComplexLaurentKernelOfMatrixIso` sends a generator to its orbit. -/
 @[simp]
 theorem cyclicComplexLaurentKernelOfMatrixIso_inv_f_basis (r : ZMod n)
     (i : {i // (e i : ZMod n) = r}) :
@@ -324,9 +341,9 @@ theorem cyclicComplexLaurentKernelOfMatrixIso_inv_f_basis (r : ZMod n)
     (cyclicBasis hD hd hDD) (cyclicBasis_d hD hd hDD) r i
   rwa [cyclicBasis, Basis.reindex_apply, Equiv.subtypeEquivRight_symm_apply] at h
 
-/-- **The homology of the cyclic complex of the Laurent extension of a graded matrix.** If the
-degrees of the generators lie in `[a, b]`, its homology in residue `r` is the direct sum of the
-homology of `gradedMatrixComplex e D` in the degrees of `[a, b]` congruent to `r`. -/
+/-- *The homology of the cyclic complex of the Laurent extension of a graded matrix.* If the degrees
+of the generators lie in $`[a, b]`, its homology in residue {lean}`r` is the direct sum of the
+homology of {lean}`gradedMatrixComplex e D` in the degrees of $`[a, b]` congruent to {lean}`r`. -/
 def homologyCyclicComplexLaurentKernelOfMatrixIso (a b : ℤ) (ha : ∀ i, a ≤ e i) (hb : ∀ i, e i ≤ b)
     (r : ZMod n) :
     (cyclicComplex R d (apply_vadd_of_intCast hd) (laurentKernelOfMatrix D)
@@ -363,13 +380,15 @@ variable {R : Type u} [CommRing R] {H : Type*} [AddGroup H] [DecidableEq H] {ι�
   (hΨΦ : ∀ p q, kernelComp Ψ Φ p q - (if p = q then 1 else 0) =
     kernelComp K' (laurentKernelOfMatrix D) p q + kernelComp (laurentKernelOfMatrix D) K' p q)
 
-/-- **The cyclic homology of a Laurent differential equivalent to the Laurent extension of a
-graded matrix.** Let `δ₁` be a Laurent differential, with Laurent chain maps `Φ` and `Ψ` of degree
-`0` to and from the Laurent extension of `D`, inverse to each other up to Laurent homotopies `K`
-and `K'` of degree `-1`. If the degrees of the generators of `D` lie in `[a, b]`, the homology of
-the cyclic complex of `δ₁` in residue `r` is the direct sum of the homology of
-`gradedMatrixComplex e D` in the degrees of `[a, b]` congruent to `r`:
-`HF^cyc_r ≅ ⨁_{j ≡ r} H^j(gradedMatrixComplex e D)`. -/
+/-- *The cyclic homology of a Laurent differential equivalent to the Laurent extension of a graded
+matrix.* Let {lean}`δ₁` be a Laurent differential, with Laurent chain maps {lean}`Φ` and {lean}`Ψ`
+of degree $`0` to and from the Laurent extension of {lean}`D`, inverse to each other up to Laurent
+homotopies {lean}`K` and {lean}`K'` of degree $`-1`. If the degrees of the generators of {lean}`D`
+lie in $`[a, b]`, the homology of the cyclic complex of {lean}`δ₁` in residue {lean}`r` is the
+direct sum of the homology of {lean}`gradedMatrixComplex e D` in the degrees of $`[a, b]` congruent
+to {lean}`r`:
+$`HF^{\mathrm{cyc}}_r \cong \bigoplus_{j \equiv r} H^j(\operatorname{gradedMatrixComplex}(e, D))`.
+-/
 def homologyCyclicComplexIsoOfLaurentEquiv (a b : ℤ) (ha : ∀ i, a ≤ e i) (hb : ∀ i, e i ≤ b)
     (r : ZMod n) :
     (cyclicComplex R d₁ hd₁ δ₁ hδ₁ hδδ₁).homology r ≅
@@ -391,8 +410,8 @@ variable {R : Type*} [CommSemiring R] {H : Type*} [AddCommGroup H] [DecidableEq 
   (hF₀ : ∀ k h (p : H), F₀ ⟨k, h +ᵥ p⟩ = F₀ ⟨k, p⟩ - N h)
 
 include hF₁ hF₀ in
-/-- The map of the Laurent extension of `M` on completed combinations is the map of the matrix of
-constant Novikov series `M i k • e^0`, relative to the reference generators `0`. -/
+/-- The map of the Laurent extension of {lean}`M` on completed combinations is the map of the matrix
+of constant Novikov series $`M i k \cdot e^0`, relative to the reference generators $`0`. -/
 theorem IsLaurentKernel.novikovMap_laurentKernelOfMatrix {A : Type*} [Add A]
     {d₁ : (Σ _ : ι₁, H) → A} {d₀ : (Σ _ : ι₀, H) → A} {c : A} {M : Matrix ι₁ ι₀ R}
     (hm : IsLaurentKernel d₁ d₀ c (laurentKernelOfMatrix M)) :
@@ -419,8 +438,9 @@ variable {R : Type u} [CommRing R] {H : Type w} [AddCommGroup H] [DecidableEq H]
   (hDD : D * D = 0) {F : (Σ _ : ι, H) → ℝ}
   (hF : ∀ i h (p : H), F ⟨i, h +ᵥ p⟩ = F ⟨i, p⟩ - N h)
 
-/-- The basis of the Novikov complex of the Laurent extension of `D` given by the generators
-`⟨i, 0⟩`, indexed by the generators of `D` whose degree is congruent to the residue. -/
+/-- The basis of the Novikov complex of the Laurent extension of {lean}`D` given by the generators
+$`\langle i, 0\rangle`, indexed by the generators of {lean}`D` whose degree is congruent to the
+residue. -/
 private def novikovBasis (r : ZMod n) :
     Module.Basis {i // (e i : ZMod n) = r} (NovikovSeries R H N)
       ((novikovComplex R hF d (apply_vadd_of_intCast hd) (laurentKernelOfMatrix D)
@@ -470,14 +490,15 @@ private theorem novikovBasis_d (r s : ZMod n) (i : {i // (e i : ZMod n) = r}) :
     · exact (hrs (by rw [← i.property, ← k.property, hD i k hDk, Int.cast_add, Int.cast_one])).elim
 
 variable (R) in
-/-- **The Novikov complex of the Laurent extension of a graded matrix** is the complex over the
-Novikov ring of the matrix of constant Novikov series `D i k • e^0`, with the degrees read modulo
-`n`: the regraded `M ⊗_R Λ` of the graded complex `M = gradedMatrixComplex e D`. The generator
-`⟨i, 0⟩` goes to the generator `i`
-(`TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso_hom_f_basis`). It is the completed
-counterpart of the cyclic specialization
-`TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso`; for `n = 0` the degrees are the
-integer degrees `e`. -/
+/-- *The Novikov complex of the Laurent extension of a graded matrix* is the complex over the
+Novikov ring of the matrix of constant Novikov series $`D i k \cdot e^0`, with the degrees read
+modulo {lean}`n`: the regraded $`M \otimes_R \Lambda` of the graded complex
+$`M = \operatorname{gradedMatrixComplex}(e, D)`. The generator $`\langle i, 0\rangle` goes to the
+generator $`i`
+({forward}`TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso_hom_f_basis`). It is the
+completed counterpart of the cyclic specialization
+{name}`TauCeti.NovikovModule.cyclicComplexLaurentKernelOfMatrixIso`; for $`n = 0` the degrees are
+the integer degrees {lean}`e`. -/
 def novikovComplexLaurentKernelOfMatrixIso :
     novikovComplex R hF d (apply_vadd_of_intCast hd) (laurentKernelOfMatrix D)
         (isLaurentKernel_laurentKernelOfMatrix_of_intCast hD hd)
@@ -487,8 +508,8 @@ def novikovComplexLaurentKernelOfMatrixIso :
         (gradedMatrix_map_mul_map_eq_zero hDD (algebraMap R (NovikovSeries R H N))) :=
   isoGradedMatrixComplexOfBasis _ _ _ _ (novikovBasis hD hd hDD hF) (novikovBasis_d hD hd hDD hF)
 
-/-- The isomorphism `novikovComplexLaurentKernelOfMatrixIso` sends the basis vector of the
-generator `⟨i, 0⟩` to the generator `i`. -/
+/-- The isomorphism {name}`novikovComplexLaurentKernelOfMatrixIso` sends the basis vector of the
+generator $`\langle i, 0\rangle` to the generator {lean}`i`. -/
 @[simp]
 theorem novikovComplexLaurentKernelOfMatrixIso_hom_f_basis (r : ZMod n)
     (i : {i // orbitDegree d i = r}) :
@@ -508,8 +529,8 @@ theorem novikovComplexLaurentKernelOfMatrixIso_hom_f_basis (r : ZMod n)
     (novikovBasis_d hD hd hDD hF) r ⟨i, (orbitDegree_eq_intCast hd i).symm.trans i.property⟩
   rwa [novikovBasis, Basis.reindex_apply, Equiv.subtypeEquivRight_symm_apply] at h
 
-/-- The inverse of `novikovComplexLaurentKernelOfMatrixIso` sends the generator `i` to the basis
-vector of the generator `⟨i, 0⟩`. -/
+/-- The inverse of {name}`novikovComplexLaurentKernelOfMatrixIso` sends the generator {lean}`i` to
+the basis vector of the generator $`\langle i, 0\rangle`. -/
 @[simp]
 theorem novikovComplexLaurentKernelOfMatrixIso_inv_f_basis (r : ZMod n)
     (i : {i // (e i : ZMod n) = r}) :
@@ -529,9 +550,10 @@ theorem novikovComplexLaurentKernelOfMatrixIso_inv_f_basis (r : ZMod n)
     (novikovBasis_d hD hd hDD hF) r i
   rwa [novikovBasis, Basis.reindex_apply, Equiv.subtypeEquivRight_symm_apply] at h
 
-/-- **The homology of the Novikov complex of the Laurent extension of a graded matrix.** If the
-degrees of the generators lie in `[a, b]`, its homology in residue `r` is the direct sum of the
-homology of the complex of `D` over the Novikov ring in the degrees of `[a, b]` congruent to `r`. -/
+/-- *The homology of the Novikov complex of the Laurent extension of a graded matrix.* If the
+degrees of the generators lie in $`[a, b]`, its homology in residue {lean}`r` is the direct sum of
+the homology of the complex of {lean}`D` over the Novikov ring in the degrees of $`[a, b]` congruent
+to {lean}`r`. -/
 def homologyNovikovComplexLaurentKernelOfMatrixIso (a b : ℤ) (ha : ∀ i, a ≤ e i)
     (hb : ∀ i, e i ≤ b) (r : ZMod n) :
     (novikovComplex R hF d (apply_vadd_of_intCast hd) (laurentKernelOfMatrix D)
@@ -574,13 +596,15 @@ variable {R : Type u} [CommRing R] {H : Type w} [AddCommGroup H] [DecidableEq H]
   (hΨΦ : ∀ p q, kernelComp Ψ Φ p q - (if p = q then 1 else 0) =
     kernelComp K' (laurentKernelOfMatrix D) p q + kernelComp (laurentKernelOfMatrix D) K' p q)
 
-/-- **The completed comparison with the Laurent extension of a graded matrix.** Let `δ₁` be a
-Laurent differential, with Laurent chain maps `Φ` and `Ψ` of degree `0` to and from the Laurent
-extension of `D`, inverse to each other up to Laurent homotopies `K` and `K'` of degree `-1`. Then
-the Novikov complex of `δ₁` is homotopy equivalent to the complex over the Novikov ring of the
-matrix of constant series `D i k • e^0`, with the degrees read modulo `n`: the regraded
-`M ⊗_R Λ` of `M = gradedMatrixComplex e D`. Its maps are the chain maps of `Φ` and `Ψ` followed by,
-and preceded by, `TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso`. -/
+/-- *The completed comparison with the Laurent extension of a graded matrix.* Let {lean}`δ₁` be a
+Laurent differential, with Laurent chain maps {lean}`Φ` and {lean}`Ψ` of degree $`0` to and from the
+Laurent extension of {lean}`D`, inverse to each other up to Laurent homotopies {lean}`K` and
+{lean}`K'` of degree $`-1`. Then the Novikov complex of {lean}`δ₁` is homotopy equivalent to the
+complex over the Novikov ring of the matrix of constant series $`D i k \cdot e^0`, with the degrees
+read modulo {lean}`n`: the regraded $`M \otimes_R \Lambda` of
+$`M = \operatorname{gradedMatrixComplex}(e, D)`. Its maps are the chain maps of {lean}`Φ` and
+{lean}`Ψ` followed by, and preceded by,
+{name}`TauCeti.NovikovModule.novikovComplexLaurentKernelOfMatrixIso`. -/
 def novikovComplexHomotopyEquivOfLaurentEquiv :
     HomotopyEquiv (novikovComplex R hF₁ d₁ hd₁ δ₁ hδ₁ hδδ₁)
       (gradedMatrixComplex (fun i ↦ (e i : ZMod n)) (D.map (algebraMap R (NovikovSeries R H N)))
@@ -592,8 +616,8 @@ def novikovComplexHomotopyEquivOfLaurentEquiv :
       hΦΨ hΨΦ).trans
     (HomotopyEquiv.ofIso (novikovComplexLaurentKernelOfMatrixIso R hD hd hDD hF))
 
-/-- The map of `novikovComplexHomotopyEquivOfLaurentEquiv` is the chain map of `Φ` followed by
-`novikovComplexLaurentKernelOfMatrixIso`. -/
+/-- The map of {name}`novikovComplexHomotopyEquivOfLaurentEquiv` is the chain map of {lean}`Φ`
+followed by {name}`novikovComplexLaurentKernelOfMatrixIso`. -/
 theorem novikovComplexHomotopyEquivOfLaurentEquiv_hom :
     (novikovComplexHomotopyEquivOfLaurentEquiv hD hd hDD hF hF₁ hd₁ hδ₁ hδδ₁ hΦ hΨ hK hK' hΦδ hΨδ
         hΦΨ hΨΦ).hom =
@@ -601,8 +625,8 @@ theorem novikovComplexHomotopyEquivOfLaurentEquiv_hom :
         (novikovComplexLaurentKernelOfMatrixIso R hD hd hDD hF).hom :=
   (rfl)
 
-/-- The inverse map of `novikovComplexHomotopyEquivOfLaurentEquiv` is the inverse of
-`novikovComplexLaurentKernelOfMatrixIso` followed by the chain map of `Ψ`. -/
+/-- The inverse map of {name}`novikovComplexHomotopyEquivOfLaurentEquiv` is the inverse of
+{name}`novikovComplexLaurentKernelOfMatrixIso` followed by the chain map of {lean}`Ψ`. -/
 theorem novikovComplexHomotopyEquivOfLaurentEquiv_inv :
     (novikovComplexHomotopyEquivOfLaurentEquiv hD hd hDD hF hF₁ hd₁ hδ₁ hδδ₁ hΦ hΨ hK hK' hΦδ hΨδ
         hΦΨ hΨΦ).inv =
@@ -610,11 +634,12 @@ theorem novikovComplexHomotopyEquivOfLaurentEquiv_inv :
         novikovComplexHom (hF₁ := hF) (hF₀ := hF₁) (hd₀ := hd₁) Ψ hΨ hΨδ :=
   (rfl)
 
-/-- **The homology of a Novikov complex equivalent to the Laurent extension of a graded matrix.**
-Under the hypotheses of `TauCeti.NovikovModule.novikovComplexHomotopyEquivOfLaurentEquiv`, if the
-degrees of the generators of `D` lie in `[a, b]`, the homology of the Novikov complex of `δ₁` in
-residue `r` is the direct sum of the homology of the complex of `D` over the Novikov ring in the
-degrees of `[a, b]` congruent to `r`: `HF_r ≅ ⨁_{j ≡ r} H^j(M ⊗_R Λ)`. -/
+/-- *The homology of a Novikov complex equivalent to the Laurent extension of a graded matrix.*
+Under the hypotheses of {name}`TauCeti.NovikovModule.novikovComplexHomotopyEquivOfLaurentEquiv`, if
+the degrees of the generators of {lean}`D` lie in $`[a, b]`, the homology of the Novikov complex of
+{lean}`δ₁` in residue {lean}`r` is the direct sum of the homology of the complex of {lean}`D` over
+the Novikov ring in the degrees of $`[a, b]` congruent to {lean}`r`:
+$`HF_r \cong \bigoplus_{j \equiv r} H^j(M \otimes_R \Lambda)`. -/
 def homologyNovikovComplexIsoOfLaurentEquiv (a b : ℤ) (ha : ∀ i, a ≤ e i) (hb : ∀ i, e i ≤ b)
     (r : ZMod n) :
     (novikovComplex R hF₁ d₁ hd₁ δ₁ hδ₁ hδδ₁).homology r ≅
@@ -644,12 +669,12 @@ variable {𝕜 : Type u} [Field 𝕜] {H : Type*} [AddGroup H] [DecidableEq H] {
   {K' : (Σ _ : ι, H) → (Σ _ : ι, H) → 𝕜}
 
 include hd in
-/-- **Counting orbits by the homology of a graded matrix.** Over a field, let `δ₁` be a Laurent
-differential with Laurent chain maps `Φ` and `Ψ` of degree `0` to and from the Laurent extension
-of a graded matrix `D`, inverse to each other up to Laurent homotopies of degree `-1`, with degrees
-modulo a positive `n`. If the degrees of the generators of `D` lie in `[a, b]`, the number of
-orbits of generators of `δ₁` is at least the total dimension of the homology of
-`gradedMatrixComplex e D`. -/
+/-- *Counting orbits by the homology of a graded matrix.* Over a field, let {lean}`δ₁` be a Laurent
+differential with Laurent chain maps {lean}`Φ` and {lean}`Ψ` of degree $`0` to and from the Laurent
+extension of a graded matrix {lean}`D`, inverse to each other up to Laurent homotopies of degree
+$`-1`, with degrees modulo a positive {lean}`n`. If the degrees of the generators of {lean}`D` lie
+in $`[a, b]`, the number of orbits of generators of {lean}`δ₁` is at least the total dimension of
+the homology of {lean}`gradedMatrixComplex e D`. -/
 theorem sum_finrank_homology_le_card_of_laurentEquiv (a b : ℤ) (ha : ∀ i, a ≤ e i)
     (hb : ∀ i, e i ≤ b) (hd₁ : ∀ i (g : H) (p : P₁ i), d₁ ⟨i, g +ᵥ p⟩ = d₁ ⟨i, p⟩)
     (hδ₁ : IsLaurentKernel d₁ d₁ 1 δ₁) (hδδ₁ : ∀ p q, kernelComp δ₁ δ₁ p q = 0)

@@ -6,32 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.NovikovModule.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trilinear maps of families of Novikov series
 
 On finite unions of torsors, completed combinations are given by their coordinates relative to
-reference generators (`NovikovModule.coordinates`), and bilinear maps over the Novikov ring by
-matrices of Novikov series (`NovikovModule.novikovProductOfMatrix`). This file adds the
-three-input counterpart: a family `K` of Novikov series indexed by three input orbits and an
-output orbit defines a trilinear map over the Novikov ring, given in the reference coordinates by
-`K(a, b, c)ₗ = ∑ᵢ ∑ⱼ ∑ₖ aᵢ bⱼ cₖ Kᵢⱼₖₗ`. Every trilinear map over the Novikov ring arises this way,
-and homogeneous entries give a fixed degree shift. In Floer theory such a family counts the rigid
-elements of a one-parameter family of four-punctured spheres, and its trilinear map is the
-homotopy between the two bracketings of the product
-(`NovikovModule.novikovProductOfMatrix_assoc_sub_eq_add`).
+reference generators
+({name (full := TauCeti.NovikovModule.coordinates)}`NovikovModule.coordinates`), and bilinear maps
+over the Novikov ring by matrices of Novikov series
+({name (full := TauCeti.NovikovModule.novikovProductOfMatrix)}`NovikovModule.novikovProductOfMatrix`).
+This file adds the three-input counterpart: a family $`K` of Novikov series indexed by three input
+orbits and an output orbit defines a trilinear map over the Novikov ring, given in the reference
+coordinates by $`K(a, b, c)_l = \sum_i \sum_j \sum_k a_i b_j c_k K_{ijkl}`. Every trilinear map over
+the Novikov ring arises this way, and homogeneous entries give a fixed degree shift. In Floer theory
+such a family counts the rigid elements of a one-parameter family of four-punctured spheres, and its
+trilinear map is the homotopy between the two bracketings of the product
+({name (scope := "TauCeti.RingTheory.NovikovModule.Associativity")}`TauCeti.NovikovModule.novikovProductOfMatrix_assoc_sub_eq_add`).
 
 ## Main results
 
-* `NovikovModule.novikovTrilinearOfMatrix`: the trilinear map of a family of Novikov series.
-* `NovikovModule.coordinates_novikovTrilinearOfMatrix`: its matrix formula.
-* `NovikovModule.eq_novikovTrilinearOfMatrix`: every Novikov-trilinear map is the trilinear map
-  of a family.
-* `NovikovModule.novikovTrilinearOfMatrix_mem_gradeBy_of_support`,
-  `NovikovModule.novikovTrilinearOfMatrix_mem_gradeBy`: pointwise support and homogeneous-entry
-  degree-shift criteria.
-* `NovikovModule.novikovTrilinearOfMatrix_vadd_single_mul`: moving the reference generators by
-  `gₗ` and multiplying the entries by `e^(g₁ + g₂ + g₃ - g₀)` gives the same trilinear map.
+* {forward (full := TauCeti.NovikovModule.novikovTrilinearOfMatrix)}`NovikovModule.novikovTrilinearOfMatrix`:
+  the trilinear map of a family of Novikov series.
+* {forward (full := TauCeti.NovikovModule.coordinates_novikovTrilinearOfMatrix)}`NovikovModule.coordinates_novikovTrilinearOfMatrix`:
+  its matrix formula.
+* {forward (full := TauCeti.NovikovModule.eq_novikovTrilinearOfMatrix)}`NovikovModule.eq_novikovTrilinearOfMatrix`:
+  every Novikov-trilinear map is the trilinear map of a family.
+* {forward (full := TauCeti.NovikovModule.novikovTrilinearOfMatrix_mem_gradeBy_of_support)}`NovikovModule.novikovTrilinearOfMatrix_mem_gradeBy_of_support`,
+  {forward (full := TauCeti.NovikovModule.novikovTrilinearOfMatrix_mem_gradeBy)}`NovikovModule.novikovTrilinearOfMatrix_mem_gradeBy`:
+  pointwise support and homogeneous-entry degree-shift criteria.
+* {forward (full := TauCeti.NovikovModule.novikovTrilinearOfMatrix_vadd_single_mul)}`NovikovModule.novikovTrilinearOfMatrix_vadd_single_mul`:
+  moving the reference generators by $`g_l` and multiplying the entries by
+  $`e^{g_1 + g_2 + g_3 - g_0}` gives the same trilinear map.
 -/
 
 public section
@@ -56,13 +64,14 @@ variable {R H ι₁ ι₂ ι₃ ι₀ : Type*} [CommSemiring R] [AddCommGroup H]
   [Fintype ι₁] [Fintype ι₂] [Fintype ι₃] [Fintype ι₀]
   (K : ι₁ → ι₂ → ι₃ → ι₀ → NovikovSeries R H N)
 
-/-- **The Novikov-trilinear map of a family of Novikov series.** For finitely many orbits and
-reference generators `r₁`, `r₂`, `r₃` and `r₀`, a family `K` of Novikov series indexed by three
-input orbits and an output orbit defines a trilinear map over the Novikov ring for the module
-structures of `TauCeti.NovikovModule.module`. In the reference coordinates it is
-`K(a, b, c)ₗ = ∑ᵢ ∑ⱼ ∑ₖ aᵢ bⱼ cₖ Kᵢⱼₖₗ` (`NovikovModule.coordinates_novikovTrilinearOfMatrix`).
-In Floer theory `K` counts the rigid elements of a one-parameter family of four-punctured spheres,
-and the trilinear map is the homotopy between the two bracketings of the product. -/
+/-- *The Novikov-trilinear map of a family of Novikov series.* For finitely many orbits and
+reference generators {lean}`r₁`, {lean}`r₂`, {lean}`r₃` and {lean}`r₀`, a family {lean}`K` of
+Novikov series indexed by three input orbits and an output orbit defines a trilinear map over the
+Novikov ring for the module structures of {name}`TauCeti.NovikovModule.module`. In the reference
+coordinates it is $`K(a, b, c)_l = \sum_i \sum_j \sum_k a_i b_j c_k K_{ijkl}`
+({forward}`NovikovModule.coordinates_novikovTrilinearOfMatrix`). In Floer theory {lean}`K` counts
+the rigid elements of a one-parameter family of four-punctured spheres, and the trilinear map is the
+homotopy between the two bracketings of the product. -/
 def novikovTrilinearOfMatrix :
     letI := module (R := R) hF₁
     letI := module (R := R) hF₂
@@ -77,8 +86,8 @@ def novikovTrilinearOfMatrix :
   ∑ i, ∑ j, ∑ k, ∑ l, ((basis hF₁ r₁).coord i).smulRight (((basis hF₂ r₂).coord j).smulRight
     (((basis hF₃ r₃).coord k).smulRight (K i j k l • basis hF₀ r₀ l)))
 
-/-- **The matrix formula for the trilinear map of a family.** In the coordinates relative to the
-reference generators, `K(a, b, c)ₗ = ∑ᵢ ∑ⱼ ∑ₖ aᵢ bⱼ cₖ Kᵢⱼₖₗ`. -/
+/-- *The matrix formula for the trilinear map of a family.* In the coordinates relative to the
+reference generators, $`K(a, b, c)_l = \sum_i \sum_j \sum_k a_i b_j c_k K_{ijkl}`. -/
 theorem coordinates_novikovTrilinearOfMatrix (a : NovikovModule R F₁) (b : NovikovModule R F₂)
     (c : NovikovModule R F₃) (l : ι₀) :
     coordinates hF₀ r₀ (novikovTrilinearOfMatrix hF₁ hF₂ hF₃ hF₀ r₁ r₂ r₃ r₀ K a b c) l =
@@ -92,8 +101,8 @@ theorem coordinates_novikovTrilinearOfMatrix (a : NovikovModule R F₁) (b : Nov
   rw [← basis_repr_apply hF₀ r₀]
   simp [novikovTrilinearOfMatrix, LinearMap.sum_apply, map_sum, Finsupp.single_apply, mul_assoc]
 
-/-- The trilinear map of a family on three reference basis vectors has the `(i, j, k)` entries of
-the family as its coordinates: `K(eᵢ, eⱼ, eₖ) = ∑ₗ Kᵢⱼₖₗ eₗ`. -/
+/-- The trilinear map of a family on three reference basis vectors has the $`(i, j, k)` entries of
+the family as its coordinates: $`K(e_i, e_j, e_k) = \sum_l K_{ijkl} e_l`. -/
 @[simp]
 theorem coordinates_novikovTrilinearOfMatrix_basis (i : ι₁) (j : ι₂) (k : ι₃) (l : ι₀) :
     coordinates hF₀ r₀ (novikovTrilinearOfMatrix hF₁ hF₂ hF₃ hF₀ r₁ r₂ r₃ r₀ K
@@ -101,7 +110,7 @@ theorem coordinates_novikovTrilinearOfMatrix_basis (i : ι₁) (j : ι₂) (k : 
   classical
   simp [coordinates_novikovTrilinearOfMatrix, Pi.single_apply]
 
-/-- **Every Novikov-trilinear map is the trilinear map of a family.** A trilinear map over the
+/-- *Every Novikov-trilinear map is the trilinear map of a family.* A trilinear map over the
 Novikov ring between finitely generated completed modules is the trilinear map of the family of
 coordinates of its values on the reference basis vectors. -/
 theorem eq_novikovTrilinearOfMatrix (B :
@@ -121,10 +130,10 @@ theorem eq_novikovTrilinearOfMatrix (B :
   refine (coordinates hF₀ r₀).injective (funext fun l => ?_)
   rw [coordinates_novikovTrilinearOfMatrix_basis]
 
-/-- **The trilinear map of a family does not depend on the reference generators.** Moving the
-reference generators to `g₁ i +ᵥ r₁ i`, `g₂ j +ᵥ r₂ j`, `g₃ k +ᵥ r₃ k` and `g₀ l +ᵥ r₀ l`, and
-multiplying the `(i, j, k, l)` entry by the monomial `e^(g₁ i + g₂ j + g₃ k - g₀ l)`, gives the
-same trilinear map. -/
+/-- *The trilinear map of a family does not depend on the reference generators.* Moving the
+reference generators to $`g_1(i) +_v r_1(i)`, $`g_2(j) +_v r_2(j)`, $`g_3(k) +_v r_3(k)` and
+$`g_0(l) +_v r_0(l)`, and multiplying the $`(i, j, k, l)` entry by the monomial
+$`e^{g_1 i + g_2 j + g_3 k - g_0 l}`, gives the same trilinear map. -/
 theorem novikovTrilinearOfMatrix_vadd_single_mul (g₁ : ι₁ → H) (g₂ : ι₂ → H) (g₃ : ι₃ → H)
     (g₀ : ι₀ → H) :
     novikovTrilinearOfMatrix hF₁ hF₂ hF₃ hF₀ (fun i => g₁ i +ᵥ r₁ i) (fun j => g₂ j +ᵥ r₂ j)
@@ -156,11 +165,12 @@ theorem novikovTrilinearOfMatrix_vadd_single_mul (g₁ : ι₁ → H) (g₂ : ι
   rw [← hs]
   ring
 
-/-- **Degree of the trilinear map of a family from its support.** If every support element
-`h ∈ (K i j k l).support` shifts the sum of the degrees of inputs at displacements `h₁`, `h₂`, `h₃`
-from their reference generators to the degree of the output at `h₁ + h₂ + h₃ + h` by `ε`, then the
-trilinear map sends homogeneous combinations of degrees `e₁`, `e₂`, `e₃` to a combination of degree
-`e₁ + e₂ + e₃ + ε`. -/
+/-- *Degree of the trilinear map of a family from its support.* If every support element
+$`h \in \operatorname{support}(K(i, j, k, l))` shifts the sum of the degrees of inputs at
+displacements $`h_1`, $`h_2`, $`h_3` from their reference generators to the degree of the output at
+$`h_1 + h_2 + h_3 + h` by {lean}`ε`, then the trilinear map sends homogeneous combinations of
+degrees {lean}`e₁`, {lean}`e₂`, {lean}`e₃` to a combination of degree
+$`e_1 + e_2 + e_3 + \varepsilon`. -/
 theorem novikovTrilinearOfMatrix_mem_gradeBy_of_support {D : Type*} [Add D]
     {d₁ : (Σ i, P₁ i) → D} {d₂ : (Σ j, P₂ j) → D} {d₃ : (Σ k, P₃ k) → D}
     {d₀ : (Σ l, P₀ l) → D} {ε : D}
@@ -191,11 +201,11 @@ theorem novikovTrilinearOfMatrix_mem_gradeBy_of_support {D : Type*} [Add D]
   rw [hp, hK i j k l h₁ h₂ h₃ h (NovikovSeries.mem_support.2 hh_ne), mem_gradeBy_iff.1 ha _ h₁_ne,
     mem_gradeBy_iff.1 hb _ h₂_ne, mem_gradeBy_iff.1 hc _ h₃_ne]
 
-/-- **Degree of the trilinear map of a family.** Let the generators be graded by functions `dₗ`
-that change by `δ h` under the translation by `h`. If every entry `Kᵢⱼₖₗ` is homogeneous of the
-degree `d₁ (r₁ i) + d₂ (r₂ j) + d₃ (r₃ k) + ε - d₀ (r₀ l)`, then the trilinear map shifts degrees
-by `ε`: it sends combinations of degrees `e₁`, `e₂`, `e₃` to a combination of degree
-`e₁ + e₂ + e₃ + ε`. -/
+/-- *Degree of the trilinear map of a family.* Let the generators be graded by functions $`d_l` that
+change by $`\delta h` under the translation by $`h`. If every entry $`K_{ijkl}` is homogeneous of
+the degree $`d_1(r_1(i)) + d_2(r_2(j)) + d_3(r_3(k)) + \varepsilon - d_0(r_0(l))`, then the
+trilinear map shifts degrees by {lean}`ε`: it sends combinations of degrees {lean}`e₁`, {lean}`e₂`,
+{lean}`e₃` to a combination of degree $`e_1 + e_2 + e_3 + \varepsilon`. -/
 theorem novikovTrilinearOfMatrix_mem_gradeBy {D : Type*} [AddCommGroup D] (δ : H →+ D)
     {d₁ : (Σ i, P₁ i) → D} {d₂ : (Σ j, P₂ j) → D} {d₃ : (Σ k, P₃ k) → D}
     {d₀ : (Σ l, P₀ l) → D}

@@ -7,42 +7,47 @@ module
 
 public import TauCeti.RingTheory.NovikovSeries.Count.Basic
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebra of generating series of weighted counts
 
-The generating series `TauCeti.NovikovSeries.countSeries e w` of a family of objects with classes
-`e i : H` and weights `w i : R`, finitely many of nonzero weight below each period cutoff, is the
-Novikov series `∑ᵢ w i e^(e i)` (see `TauCeti/RingTheory/NovikovSeries/Count/Basic.lean`). This
-file relates it to the period topology and the ring structure.
+The generating series {name}`TauCeti.NovikovSeries.countSeries` of a family of objects with
+classes $`e(i) : H` and weights $`w(i) : R`, finitely many of nonzero weight below each period
+cutoff, is the Novikov series $`\sum_i w(i)\, e^{e(i)}` (see
+{module}`TauCeti.RingTheory.NovikovSeries.Count.Basic`). This file relates it to the period topology
+and the ring structure.
 
 In Floer theory the objects are the rigid solutions of a Floer-type equation between fixed
-asymptotic data, `e i` is the class of a solution, `w i` its orientation sign, and the finiteness
-hypothesis is Gromov–Floer compactness below an energy level: by the energy identity, the energy
-of a solution is its period up to a bounded error. The generating series are the entries of the
-matrices of Floer differentials, continuation maps and products in reference bases. The
+asymptotic data, $`e(i)` is the class of a solution, $`w(i)` its orientation sign, and the
+finiteness hypothesis is Gromov–Floer compactness below an energy level: by the energy identity, the
+energy of a solution is its period up to a bounded error. The generating series are the entries of
+the matrices of Floer differentials, continuation maps and products in reference bases. The
 identities between these matrices come from identities between moduli spaces: the boundary of a
-one-dimensional moduli space is a set of broken configurations, and its signed count vanishes.
-This file provides the algebra turning such identities into identities of generating series.
+one-dimensional moduli space is a set of broken configurations, and its signed count vanishes. This
+file provides the algebra turning such identities into identities of generating series.
 
-* **Lower support bound.** A lower bound on the periods of the objects of nonzero weight puts the
-  series in the period filtration (`TauCeti.NovikovSeries.countSeries_mem_periodFiltration`).
-* **Sums of monomials.** The generating series is the sum, in the period topology, of the
-  monomials `w i e^(e i)` (`TauCeti.NovikovSeries.hasSum_countSeries`). Consequently it is
+* *Lower support bound.* A lower bound on the periods of the objects of nonzero weight puts the
+  series in the period filtration
+  ({forward}`TauCeti.NovikovSeries.countSeries_mem_periodFiltration`).
+* *Sums of monomials.* The generating series is the sum, in the period topology, of the
+  monomials $`w i e^{e i}` ({forward}`TauCeti.NovikovSeries.hasSum_countSeries`). Consequently it is
   additive in the weights, invariant under reindexing, additive over disjoint unions
-  (`TauCeti.NovikovSeries.countSeries_sumElim`) and over finite unions
-  (`TauCeti.NovikovSeries.sum_countSeries`), and compatible with the pushforward along
-  period-rescaling homomorphisms (`TauCeti.NovikovSeries.map_countSeries`).
-* **Products.** The product of two generating series is the generating series of the pairs, with
-  added classes and multiplied weights (`TauCeti.NovikovSeries.countSeries_mul_countSeries`). For
+  ({forward}`TauCeti.NovikovSeries.countSeries_sumElim`) and over finite unions
+  ({forward}`TauCeti.NovikovSeries.sum_countSeries`), and compatible with the pushforward along
+  period-rescaling homomorphisms ({forward}`TauCeti.NovikovSeries.map_countSeries`).
+* *Products.* The product of two generating series is the generating series of the pairs, with added
+  classes and multiplied weights ({forward}`TauCeti.NovikovSeries.countSeries_mul_countSeries`). For
   matrices of generating series, an entry of the product is thus the count of the broken
   configurations formed by two consecutive pieces.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
 -/
 
@@ -61,15 +66,15 @@ section AddCommGroup
 variable [AddZeroClass H] {N : H →+ ℝ} [AddCommGroup R] {e : ι → H} {w : ι → R}
   {hfin : ∀ C : ℝ, {i | w i ≠ 0 ∧ N (e i) < C}.Finite}
 
-/-- **Lower support bound.** If every object of nonzero weight has period at least `C`, the
-generating series lies in the period filtration at `C`. -/
+/-- *Lower support bound.* If every object of nonzero weight has period at least {lean}`C`, the
+generating series lies in the period filtration at {lean}`C`. -/
 theorem countSeries_mem_periodFiltration {C : ℝ} (hC : ∀ i, w i ≠ 0 → C ≤ N (e i)) :
     countSeries e w hfin ∈ periodFiltration R N C := mem_periodFiltration.2 fun _ hh => by
   by_contra hne
   obtain ⟨i, hw, rfl⟩ := support_countSeries_subset (mem_support.2 hne)
   exact (hC i hw).not_gt hh
 
-/-- **The generating series is the sum of its monomials** `w i e^(e i)` in the period topology. -/
+/-- *The generating series is the sum of its monomials* $`w i e^{e i}` in the period topology. -/
 theorem hasSum_countSeries :
     HasSum (fun i => single (e i) (w i) : ι → NovikovSeries R H N) (countSeries e w hfin) := by
   classical
@@ -119,9 +124,9 @@ theorem sum_countSeries {β : Type*} [Fintype β] {γ : β → Type*} {e : ∀ b
   (((hasSum_countSeries (hfin := finite_setOf_sigma_ne_zero_and_lt hfin)).sigma
     fun _ => hasSum_countSeries).unique (hasSum_fintype _)).symm
 
-/-- **Pushforward of a generating series.** Pushing a generating series forward along a
-coefficient map `ρ` and a period-rescaling homomorphism `φ` gives the generating series of the
-same objects, with classes mapped by `φ` and weights by `ρ`. -/
+/-- *Pushforward of a generating series.* Pushing a generating series forward along a coefficient
+map {lean}`ρ` and a period-rescaling homomorphism {lean}`φ` gives the generating series of the same
+objects, with classes mapped by {lean}`φ` and weights by {lean}`ρ`. -/
 theorem map_countSeries [AddZeroClass H'] {N' : H' →+ ℝ} [AddCommGroup S] (ρ : R →+ S)
     (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) :
     map ρ φ hφ (countSeries e w hfin) = countSeries (fun i => φ (e i)) (fun i => ρ (w i))
@@ -154,7 +159,7 @@ variable [AddMonoid H] {N : H →+ ℝ} [Ring R] {e : ι → H} {w : ι → R}
   {hfin : ∀ C : ℝ, {i | w i ≠ 0 ∧ N (e i) < C}.Finite} {e' : κ → H} {w' : κ → R}
   {hfin' : ∀ C : ℝ, {k | w' k ≠ 0 ∧ N (e' k) < C}.Finite}
 
-/-- **The product of generating series** is the generating series of the pairs of objects, with
+/-- *The product of generating series* is the generating series of the pairs of objects, with
 classes added and weights multiplied. For matrices of generating series, this identifies an entry
 of the matrix product with the count of the configurations broken into two pieces. -/
 theorem countSeries_mul_countSeries :

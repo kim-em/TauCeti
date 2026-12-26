@@ -11,15 +11,18 @@ public import Mathlib.RingTheory.Trace.Basic
 public import TauCeti.RingTheory.Norm.Units
 public import TauCeti.LinearAlgebra.Pi
 public import TauCeti.LinearAlgebra.Trace.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms and traces of finite products
 
 This file records the determinant, norm, and trace calculations for finite dependent products.
-`TauCeti.Algebra.normUnits_eq_finprod_of_algEquiv` transports the unit norm to a finite product;
-`TauCeti.Algebra.mem_range_normUnits_iff_of_algEquiv` characterizes its range.
-The scalar-extension identities used by the number-field local-global development live in
-`TauCeti.RingTheory.NormTrace.BaseChange`.
+{forward}`TauCeti.Algebra.normUnits_eq_finprod_of_algEquiv` transports the unit norm to a finite
+product; {forward}`TauCeti.Algebra.mem_range_normUnits_iff_of_algEquiv` characterizes its range. The
+scalar-extension identities used by the number-field local-global development live in
+{module -checked}`TauCeti.RingTheory.NormTrace.BaseChange`.
 -/
 
 public section

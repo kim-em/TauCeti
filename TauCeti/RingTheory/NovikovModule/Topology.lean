@@ -9,84 +9,96 @@ public import TauCeti.RingTheory.NovikovModule.Bilinear
 public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
 public import Mathlib.Topology.Algebra.Module.TransferInstance
 public import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The potential-cutoff topology on completed combinations
 
-For a potential `F : S → ℝ`, a completed combination `a ∈ NovikovModule R F` is small when its
-coefficients vanish at every generator of potential above a low cutoff. For a real cutoff `C`, the
-combinations vanishing above `C` form an additive subgroup `U_C`
-(`TauCeti.NovikovModule.potentialFiltration`). These subgroups increase with `C` and meet only in
-`0`; as `C → -∞` they form a basis of neighbourhoods of `0` for a separated group topology, the
-*potential-cutoff topology*. A family converges in it when, above every potential cutoff, all of
-its coefficients eventually agree with those of the limit.
+For a potential $`F : S \to \mathbb{R}`, a completed combination $`a` in
+{name}`TauCeti.NovikovModule` over $`R` with potential $`F` is small when its coefficients vanish at
+every generator of potential above a low cutoff. For a real cutoff $`C`, the combinations vanishing
+above $`C` form an additive subgroup $`U_C` ({forward}`TauCeti.NovikovModule.potentialFiltration`).
+These subgroups increase with $`C` and meet only in $`0`; as $`C \to -\infty` they form a basis of
+neighbourhoods of $`0` for a separated group topology, the _potential-cutoff topology_. A family
+converges in it when, above every potential cutoff, all of its coefficients eventually agree with
+those of the limit.
 
 The completed combinations are complete for this topology, and the finite combinations are dense:
-a completed combination differs from its truncation above `C` by an element of `U_C`. The topology
-is defined without choosing orbit lifts. When `S` is a finite disjoint union of torsors with
+a completed combination differs from its truncation above $`C` by an element of $`U_C`. The topology
+is defined without choosing orbit lifts. When $`S` is a finite disjoint union of torsors with
 equivariant potential, coordinates in any chosen lifts identify it with the product of the period
 topologies on Novikov series, so the lift-independent Novikov scalar action is continuous.
 
 The maps and products of completed combinations given by supported kernels
-(`TauCeti.NovikovModule.kernelMap`, `TauCeti.NovikovModule.kernelProduct`) shift potential
-cutoffs by the constant of their potential bound. Hence a kernel map is continuous, and a kernel
-product is jointly continuous in both inputs. Floer and Novikov differentials, continuation maps,
-chain homotopies and the pair-of-pants product are of this form, so they are continuous for the
-potential-cutoff topologies of their complexes. Conversely, a linear map sending every `U_D` into
-`U_(D + C)` is the kernel map of its matrix coefficients `NovikovModule.toKernel`
-(`NovikovModule.kernelMap_toKernel`), and a bilinear map sending every `U_(D₁) × U_(D₂)` into
-`U_(D₁ + D₂ + C)` is the kernel product of its coefficients `NovikovModule.toProductKernel`
-(`NovikovModule.kernelProduct_toProductKernel`). It is the uniform bound, not continuity alone,
-that produces a kernel with a potential bound.
+({name}`TauCeti.NovikovModule.kernelMap`, {name}`TauCeti.NovikovModule.kernelProduct`) shift
+potential cutoffs by the constant of their potential bound. Hence a kernel map is continuous, and a
+kernel product is jointly continuous in both inputs. Floer and Novikov differentials, continuation
+maps, chain homotopies and the pair-of-pants product are of this form, so they are continuous for
+the potential-cutoff topologies of their complexes. Conversely, a linear map sending every $`U_D`
+into $`U_{D + C}` is the kernel map of its matrix coefficients
+{name (full := TauCeti.NovikovModule.toKernel)}`NovikovModule.toKernel`
+({forward (full := TauCeti.NovikovModule.kernelMap_toKernel)}`NovikovModule.kernelMap_toKernel`),
+and a bilinear map sending every $`U_{D_1} \times U_{D_2}` into $`U_{D_1 + D_2 + C}` is the kernel
+product of its coefficients
+{name (full := TauCeti.NovikovModule.toProductKernel)}`NovikovModule.toProductKernel`
+({forward (full := TauCeti.NovikovModule.kernelProduct_toProductKernel)}`NovikovModule.kernelProduct_toProductKernel`).
+It is the uniform bound, not continuity alone, that produces a kernel with a potential bound.
 
 The filter-basis construction and the completeness argument parallel
-`TauCeti.RingTheory.NovikovSeries.Topology`, with cutoffs directed towards `-∞` instead of `+∞`.
-The truncation, topology and coordinate parts, including `NovikovModule.ofFinsupp` and
-`NovikovModule.trunc` in `TauCeti.RingTheory.NovikovModule.Basic`, adapt the approach of
-TauCeti PR https://github.com/TauCetiProject/TauCeti/pull/20410. The kernel characterizations of
-maps with potential shift identify such maps with kernel maps and kernel products, so identities
-between them can be checked on their coefficients at single generators.
+{module}`TauCeti.RingTheory.NovikovSeries.Topology`, with cutoffs directed towards $`-\infty`
+instead of $`+\infty`. The truncation, topology and coordinate parts, including
+{name (full := TauCeti.NovikovModule.ofFinsupp)}`NovikovModule.ofFinsupp` and
+{name (full := TauCeti.NovikovModule.trunc)}`NovikovModule.trunc` in
+{module}`TauCeti.RingTheory.NovikovModule.Basic`, adapt the approach of TauCeti PR
+https://github.com/TauCetiProject/TauCeti/pull/20410. The kernel characterizations of maps with
+potential shift identify such maps with kernel maps and kernel products, so identities between them
+can be checked on their coefficients at single generators.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.potentialFiltration R F C`: the subgroup `U_C` of completed combinations
-  vanishing at every generator of potential `> C`.
-* The instances `TopologicalSpace`, `IsTopologicalAddGroup`, `UniformSpace` and
-  `IsUniformAddGroup` on `TauCeti.NovikovModule R F`: the potential-cutoff topology.
-* `TauCeti.NovikovModule.coordinatesContinuousLinearEquiv`: coordinates in chosen orbit lifts, as
-  a continuous Novikov-linear equivalence.
+* {forward}`TauCeti.NovikovModule.potentialFiltration` applied to $`R`, $`F` and $`C`: the subgroup
+  $`U_C` of completed combinations vanishing at every generator of potential $`> C`.
+* The instances {name}`TopologicalSpace`, {name}`IsTopologicalAddGroup`, {name}`UniformSpace` and
+  {name}`IsUniformAddGroup` on {name}`TauCeti.NovikovModule` over $`R` with potential $`F`: the
+  potential-cutoff topology.
+* {forward}`TauCeti.NovikovModule.coordinatesContinuousLinearEquiv`: coordinates in chosen orbit
+  lifts, as a continuous Novikov-linear equivalence.
 
 ## Main results
 
-* `TauCeti.NovikovModule.tendsto_nhds_iff`: convergence means eventual agreement of the
+* {forward}`TauCeti.NovikovModule.tendsto_nhds_iff`: convergence means eventual agreement of the
   coefficients above every potential cutoff.
-* The instances `T2Space`, `CompleteSpace`, `NonarchimedeanAddGroup` and `ContinuousConstSMul`.
-* `TauCeti.NovikovModule.continuous_of_forall_mem_potentialFiltration`: an additive map sending
-  some `U_D` into each `U_E` is continuous.
-* `TauCeti.NovikovModule.continuous_of_mem_potentialFiltration_add`: an additive map sending
-  each `U_D` into `U_(D + C)` is continuous.
-* `TauCeti.NovikovModule.denseRange_ofFinsupp`: finite combinations are dense.
-* `TauCeti.NovikovModule.summable_iff_finite_setOf_notMem_potentialFiltration`: a family is
+* The instances {name}`T2Space`, {name}`CompleteSpace`, {name}`NonarchimedeanAddGroup` and
+  {name}`ContinuousConstSMul`.
+* {forward}`TauCeti.NovikovModule.continuous_of_forall_mem_potentialFiltration`: an additive map
+  sending some $`U_D` into each $`U_E` is continuous.
+* {forward}`TauCeti.NovikovModule.continuous_of_mem_potentialFiltration_add`: an additive map
+  sending each $`U_D` into $`U_{D + C}` is continuous.
+* {forward}`TauCeti.NovikovModule.denseRange_ofFinsupp`: finite combinations are dense.
+* {forward}`TauCeti.NovikovModule.summable_iff_finite_setOf_notMem_potentialFiltration`: a family is
   summable exactly when only finitely many members are nonzero above each potential cutoff.
-* `TauCeti.NovikovModule.addHom_ext`, `TauCeti.NovikovModule.lhom_ext`: continuous additive or
-  linear maps agreeing on single generators are equal.
-* `TauCeti.NovikovModule.smul_mem_potentialFiltration_sub`: a Novikov series supported in periods
-  at least `D` maps `U_C` into `U_(C - D)`.
-* `TauCeti.NovikovModule.continuousSMul_module`: the Novikov scalar action is continuous.
-* `TauCeti.NovikovModule.continuous_kernelMap`: kernel maps are continuous.
-* `TauCeti.NovikovModule.kernelMap_toKernel`,
-  `TauCeti.NovikovModule.kernelProduct_toProductKernel`: linear and bilinear maps with potential
-  shift are given by their kernels.
-* `TauCeti.NovikovModule.continuous_kernelProduct`: kernel products are jointly continuous.
-* `TauCeti.NovikovModule.continuous_kernelProduct_left`,
-  `TauCeti.NovikovModule.continuous_kernelProduct_right`: continuity in each input separately.
+* {forward}`TauCeti.NovikovModule.addHom_ext`, {forward}`TauCeti.NovikovModule.lhom_ext`: continuous
+  additive or linear maps agreeing on single generators are equal.
+* {forward}`TauCeti.NovikovModule.smul_mem_potentialFiltration_sub`: a Novikov series supported in
+  periods at least $`D` maps $`U_C` into $`U_{C - D}`.
+* {forward}`TauCeti.NovikovModule.continuousSMul_module`: the Novikov scalar action is continuous.
+* {forward}`TauCeti.NovikovModule.continuous_kernelMap`: kernel maps are continuous.
+* {forward}`TauCeti.NovikovModule.kernelMap_toKernel`,
+  {forward}`TauCeti.NovikovModule.kernelProduct_toProductKernel`: linear and bilinear maps with
+  potential shift are given by their kernels.
+* {forward}`TauCeti.NovikovModule.continuous_kernelProduct`: kernel products are jointly continuous.
+* {forward}`TauCeti.NovikovModule.continuous_kernelProduct_left`,
+  {forward}`TauCeti.NovikovModule.continuous_kernelProduct_right`: continuity in each input
+  separately.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the pair-of-pants product.
 -/
 
@@ -107,9 +119,9 @@ section Filtration
 variable {C : ℝ} {a : NovikovModule R F}
 
 variable (R F) in
-/-- The additive subgroup `U_C` of completed combinations whose coefficients vanish at every
-generator of potential `> C`. These subgroups form a basis of neighbourhoods of `0` in the
-potential-cutoff topology as `C → -∞`. -/
+/-- The additive subgroup $`U_C` of completed combinations whose coefficients vanish at every
+generator of potential $`> C`. These subgroups form a basis of neighbourhoods of $`0` in the
+potential-cutoff topology as $`C \to -\infty`. -/
 def potentialFiltration (C : ℝ) : AddSubgroup (NovikovModule R F) where
   carrier := {a | ∀ s, C < F s → a.val s = 0}
   add_mem' ha hb s hs := by simp [ha s hs, hb s hs]
@@ -123,24 +135,24 @@ theorem mem_potentialFiltration : a ∈ potentialFiltration R F C ↔ ∀ s, C <
 theorem monotone_potentialFiltration : Monotone (potentialFiltration R F) :=
   fun _ _ hCD _ ha s hs => ha s (hCD.trans_lt hs)
 
-/-- Every completed combination lies in some `U_C`, since the potential is bounded above on its
+/-- Every completed combination lies in some $`U_C`, since the potential is bounded above on its
 support. -/
 theorem exists_mem_potentialFiltration (a : NovikovModule R F) :
     ∃ C, a ∈ potentialFiltration R F C := by
   obtain ⟨C, hC⟩ := bddAbove_image_support a
   exact ⟨C, fun s hs => by_contra fun ha => (hC ⟨s, ha, rfl⟩).not_gt hs⟩
 
-/-- An element of every `U_C` is zero. -/
+/-- An element of every $`U_C` is zero. -/
 theorem eq_zero_of_forall_mem_potentialFiltration (ha : ∀ C, a ∈ potentialFiltration R F C) :
     a = 0 :=
   Subtype.ext <| funext fun s => ha (F s - 1) s (sub_one_lt _)
 
-/-- Each `U_C` is closed under multiplication by a ground-ring scalar. -/
+/-- Each $`U_C` is closed under multiplication by a ground-ring scalar. -/
 theorem smul_mem_potentialFiltration (c : R) (ha : a ∈ potentialFiltration R F C) :
     c • a ∈ potentialFiltration R F C := fun s hs => by
   simp [ha s hs]
 
-/-- A completed combination differs from its truncation above `C` by an element of `U_C`. -/
+/-- A completed combination differs from its truncation above {lean}`C` by an element of $`U_C`. -/
 theorem sub_ofFinsupp_trunc_mem_potentialFiltration (C : ℝ) (a : NovikovModule R F) :
     a - ofFinsupp F (trunc C a) ∈ potentialFiltration R F C := fun s hs => by
   simp [trunc_apply_of_lt hs]
@@ -155,8 +167,9 @@ theorem ofFinsupp_single_mem_potentialFiltration (p : S) (r : R) :
       exact lt_irrefl _ hs
     simp [hps]
 
-/-- Potential shifts add under composition: if `f` sends each `U_D` into `U_(D + C)` and `g`
-sends each `U_D` into `U_(D + C')`, then `g ∘ f` sends each `U_D` into `U_(D + (C + C'))`. -/
+/-- Potential shifts add under composition: if {lean}`f` sends each $`U_D` into $`U_{D + C}` and
+{lean}`g` sends each $`U_D` into $`U_{D + C'}`, then $`g \circ f` sends each $`U_D` into
+$`U_{D + (C + C')}`. -/
 theorem comp_mem_potentialFiltration_add {S₁ S₂ : Type*} {F₁ : S₁ → ℝ} {F₂ : S₂ → ℝ} {C' : ℝ}
     {f : NovikovModule R F →ₗ[R] NovikovModule R F₁}
     {g : NovikovModule R F₁ →ₗ[R] NovikovModule R F₂}
@@ -172,7 +185,7 @@ end Filtration
 section Topology
 
 variable (R F) in
-/-- The additive group filter basis made of the subgroups `U_C`, which defines the
+/-- The additive group filter basis made of the subgroups $`U_C`, which defines the
 potential-cutoff topology. -/
 @[instance_reducible]
 def potentialFilterBasis : AddGroupFilterBasis (NovikovModule R F) :=
@@ -195,8 +208,8 @@ def potentialFilterBasis : AddGroupFilterBasis (NovikovModule R F) :=
       rintro _ ⟨C, rfl⟩
       exact ⟨_, mem_range_self C, fun a ha => neg_mem ha⟩)
 
-/-- The potential-cutoff topology on completed combinations: the subgroups `U_C` form a basis of
-neighbourhoods of `0`. -/
+/-- The potential-cutoff topology on completed combinations: the subgroups $`U_C` form a basis of
+neighbourhoods of $`0`. -/
 instance : TopologicalSpace (NovikovModule R F) :=
   (potentialFilterBasis R F).topology
 
@@ -204,8 +217,8 @@ instance : IsTopologicalAddGroup (NovikovModule R F) :=
   (potentialFilterBasis R F).isTopologicalAddGroup
 
 /-- The uniform structure of the potential-cutoff topology. Its entourages are generated by the
-sets `{(a, b) | b - a ∈ U_C}` for real cutoffs `C`: `a` and `b` are `C`-close when their
-coefficients agree at every generator of potential `> C`. -/
+sets $`\{(a, b) \mid b - a \in U_C\}` for real cutoffs $`C`: $`a` and $`b` are $`C`-close when their
+coefficients agree at every generator of potential $`> C`. -/
 instance : UniformSpace (NovikovModule R F) :=
   IsTopologicalAddGroup.rightUniformSpace _
 
@@ -224,7 +237,7 @@ example {S : Type*} (F : S → ℝ) :
       IsTopologicalAddGroup.rightUniformSpace (NovikovModule ℤ F) :=
   rfl
 
-/-- The subgroups `U_C` form a basis of neighbourhoods of `0` in the potential-cutoff
+/-- The subgroups $`U_C` form a basis of neighbourhoods of $`0` in the potential-cutoff
 topology. -/
 theorem hasBasis_nhds_zero :
     (𝓝 (0 : NovikovModule R F)).HasBasis (fun _ : ℝ => True)
@@ -246,22 +259,24 @@ theorem isClosed_potentialFiltration (C : ℝ) :
     IsClosed (potentialFiltration R F C : Set (NovikovModule R F)) :=
   AddSubgroup.isClosed_of_isOpen _ (isOpen_potentialFiltration C)
 
-/-- The sets `{b | b - a ∈ U_C}` form a basis of neighbourhoods of `a` in the potential-cutoff
-topology. -/
+/-- The sets $`\{b \mid b - a \in U_C\}` form a basis of neighbourhoods of {lean}`a` in the
+potential-cutoff topology. -/
 theorem hasBasis_nhds (a : NovikovModule R F) :
     (𝓝 a).HasBasis (fun _ : ℝ => True) fun C => {b | b - a ∈ potentialFiltration R F C} := by
   rw [← nhds_translation_sub a]
   exact hasBasis_nhds_zero.comap _
 
-/-- The entourages `{(a, b) | b - a ∈ U_C}` form a basis of the potential-cutoff uniformity. -/
+/-- The entourages $`\{(a, b) \mid b - a \in U_C\}` form a basis of the potential-cutoff uniformity.
+-/
 theorem hasBasis_uniformity :
     (𝓤 (NovikovModule R F)).HasBasis (fun _ : ℝ => True)
       fun C => {p | p.2 - p.1 ∈ potentialFiltration R F C} := by
   rw [uniformity_eq_comap_nhds_zero]
   exact hasBasis_nhds_zero.comap _
 
-/-- A family of completed combinations converges to `a` in the potential-cutoff topology if and
-only if, above every potential cutoff, its coefficients eventually agree with those of `a`. -/
+/-- A family of completed combinations converges to {lean}`a` in the potential-cutoff topology if
+and only if, above every potential cutoff, its coefficients eventually agree with those of
+{lean}`a`. -/
 theorem tendsto_nhds_iff {ι : Type*} {l : Filter ι} {f : ι → NovikovModule R F}
     {a : NovikovModule R F} :
     Tendsto f l (𝓝 a) ↔ ∀ C : ℝ, ∀ᶠ i in l, ∀ s, C < F s → (f i).val s = a.val s := by
@@ -274,7 +289,7 @@ instance : T2Space (NovikovModule R F) :=
       hs (ha' s (sub_one_lt _))⟩
 
 /-- An additive map between completed combinations is continuous for the potential-cutoff
-topologies when, for every cutoff `E`, it sends some `U_D` into `U_E`. -/
+topologies when, for every cutoff $`E`, it sends some $`U_D` into $`U_E`. -/
 theorem continuous_of_forall_mem_potentialFiltration {R' S' 𝓕 : Type*} [Ring R'] {F' : S' → ℝ}
     [FunLike 𝓕 (NovikovModule R F) (NovikovModule R' F')]
     [AddMonoidHomClass 𝓕 (NovikovModule R F) (NovikovModule R' F')] (f : 𝓕)
@@ -285,8 +300,8 @@ theorem continuous_of_forall_mem_potentialFiltration {R' S' 𝓕 : Type*} [Ring 
     exact (hasBasis_nhds_zero.tendsto_iff hasBasis_nhds_zero).2 fun E _ =>
       (hf E).imp fun _ hD => ⟨trivial, hD⟩
 
-/-- An additive map between completed combinations with potential shift `C`, that is, sending
-each `U_D` into `U_(D + C)`, is continuous for the potential-cutoff topologies. -/
+/-- An additive map between completed combinations with potential shift {lean}`C`, that is, sending
+each $`U_D` into $`U_{D + C}`, is continuous for the potential-cutoff topologies. -/
 theorem continuous_of_mem_potentialFiltration_add {R' S' 𝓕 : Type*} [Ring R'] {F' : S' → ℝ}
     {C : ℝ} [FunLike 𝓕 (NovikovModule R F) (NovikovModule R' F')]
     [AddMonoidHomClass 𝓕 (NovikovModule R F) (NovikovModule R' F')] {f : 𝓕}
@@ -295,8 +310,8 @@ theorem continuous_of_mem_potentialFiltration_add {R' S' 𝓕 : Type*} [Ring R']
   continuous_of_forall_mem_potentialFiltration f fun E =>
     ⟨E - C, fun a ha => by simpa using hf _ a ha⟩
 
-/-- The potential-cutoff topology is nonarchimedean: the open subgroups `U_C` form a basis of
-neighbourhoods of `0`. -/
+/-- The potential-cutoff topology is nonarchimedean: the open subgroups $`U_C` form a basis of
+neighbourhoods of $`0`. -/
 instance : NonarchimedeanAddGroup (NovikovModule R F) where
   is_nonarchimedean U hU := by
     obtain ⟨C, -, hC⟩ := hasBasis_nhds_zero.mem_iff.1 hU
@@ -343,7 +358,7 @@ instance : CompleteSpace (NovikovModule R F) := by
     mem_of_superset (hUl C) fun a ha s hs => ?_⟩
   simp [lim, hcoeff C a ha s hs]
 
-/-- The truncations of a completed combination converge to it as the cutoff tends to `-∞`. -/
+/-- The truncations of a completed combination converge to it as the cutoff tends to $`-\infty`. -/
 theorem tendsto_ofFinsupp_trunc (a : NovikovModule R F) :
     Tendsto (fun C => ofFinsupp F (trunc C a)) atBot (𝓝 a) :=
   (hasBasis_nhds a).tendsto_right_iff.2 fun C _ => by
@@ -394,8 +409,8 @@ variable {H ι : Type*} [AddGroup H] [Finite ι] {P : ι → Type*}
     [∀ i, AddTorsor H (P i)] {N : H →+ ℝ} {F : (Σ i, P i) → ℝ}
     (hF : ∀ i h (p : P i), F ⟨i, h +ᵥ p⟩ = F ⟨i, p⟩ - N h) (r : ∀ i, P i)
 
-/-- In lift coordinates, the subgroup `U_C` is the product of the period neighbourhoods
-`U_(F(r i) - C)` of Novikov series, measured from the potential of each chosen lift. -/
+/-- In lift coordinates, the subgroup $`U_C` is the product of the period neighbourhoods
+$`U_{F(r i) - C}` of Novikov series, measured from the potential of each chosen lift. -/
 theorem mem_potentialFiltration_iff_coordinates {C : ℝ} {a : NovikovModule R F} :
     a ∈ potentialFiltration R F C ↔
       ∀ i, coordinates hF r a i ∈ NovikovSeries.periodFiltration R N (F ⟨i, r i⟩ - C) := by
@@ -403,9 +418,9 @@ theorem mem_potentialFiltration_iff_coordinates {C : ℝ} {a : NovikovModule R F
   exact (coordinates_coeff_eq_zero_iff hF r a C).symm
 
 omit r in
-/-- **Filtered scalar action.** A Novikov series whose coefficients vanish below the period `D`
-maps the completed combinations vanishing above the potential `C` to those vanishing above
-`C - D`. -/
+/-- *Filtered scalar action.* A Novikov series whose coefficients vanish below the period {lean}`D`
+maps the completed combinations vanishing above the potential {lean}`C` to those vanishing above
+$`C - D`. -/
 theorem smul_mem_potentialFiltration_sub {b : NovikovSeries R H N} {a : NovikovModule R F}
     {C D : ℝ} (hb : b ∈ NovikovSeries.periodFiltration R N D)
     (ha : a ∈ potentialFiltration R F C) :
@@ -485,7 +500,7 @@ variable {S₁ S₀ : Type*} {F₁ : S₁ → ℝ} {F₀ : S₀ → ℝ} {C : �
   (hm : ∀ p₁ p₀, m p₁ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + C)
   (hmfin : ∀ p₁, m p₁ ∈ NovikovModule R F₀)
 
-/-- A kernel map with potential bound `C` sends `U_D` into `U_(D + C)`. -/
+/-- A kernel map with potential bound {lean}`C` sends $`U_D` into $`U_{D + C}`. -/
 theorem kernelMap_mem_potentialFiltration {D : ℝ} {a : NovikovModule R F₁}
     (ha : a ∈ potentialFiltration R F₁ D) :
     kernelMap hm hmfin a ∈ potentialFiltration R F₀ (D + C) :=
@@ -498,16 +513,16 @@ theorem continuous_kernelMap : Continuous (kernelMap hm hmfin) :=
 
 variable {f : NovikovModule R F₁ →ₗ[R] NovikovModule R F₀}
 
-/-- The kernel of a linear map with potential shift `C` obeys the potential bound with
-constant `C`. -/
+/-- The kernel of a linear map with potential shift {lean}`C` obeys the potential bound with
+constant {lean}`C`. -/
 theorem potential_le_of_toKernel_ne_zero
     (hf : ∀ D a, a ∈ potentialFiltration R F₁ D → f a ∈ potentialFiltration R F₀ (D + C))
     (p₁ : S₁) (p₀ : S₀) (h : toKernel f p₁ p₀ ≠ 0) : F₀ p₀ ≤ F₁ p₁ + C :=
   not_lt.1 fun hp => h <| (toKernel_apply p₁ p₀).trans <| mem_potentialFiltration.1
     (hf _ _ (ofFinsupp_single_mem_potentialFiltration p₁ 1)) p₀ hp
 
-/-- **Maps with potential shift are kernel maps.** A linear map of completed combinations sending
-each `U_D` into `U_(D + C)` is the kernel map of its kernel. -/
+/-- *Maps with potential shift are kernel maps.* A linear map of completed combinations sending
+each $`U_D` into $`U_{D + C}` is the kernel map of its kernel. -/
 theorem kernelMap_toKernel
     (hf : ∀ D a, a ∈ potentialFiltration R F₁ D → f a ∈ potentialFiltration R F₀ (D + C)) :
     kernelMap (potential_le_of_toKernel_ne_zero hf) (toKernel_mem f) = f :=
@@ -523,7 +538,8 @@ variable {R S₁ S₂ S₀ : Type*} [CommRing R] {F₁ : S₁ → ℝ} {F₂ : S
   (hn : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C)
   (hfin : ∀ p₁ p₂, n p₁ p₂ ∈ NovikovModule R F₀)
 
-/-- A kernel product with potential bound `C` sends `U_(D₁) × U_(D₂)` into `U_(D₁ + D₂ + C)`. -/
+/-- A kernel product with potential bound {lean}`C` sends $`U_{D_1} \times U_{D_2}` into
+$`U_{D_1 + D_2 + C}`. -/
 theorem kernelProduct_mem_potentialFiltration {D₁ D₂ : ℝ} {a : NovikovModule R F₁}
     {b : NovikovModule R F₂} (ha : a ∈ potentialFiltration R F₁ D₁)
     (hb : b ∈ potentialFiltration R F₂ D₂) :
@@ -576,8 +592,8 @@ variable {B : NovikovModule R F₁ →ₗ[R] NovikovModule R F₂ →ₗ[R] Novi
 
 include hB
 
-/-- The coefficients of a bilinear map with potential shift `C` obey the potential bound with
-constant `C`. -/
+/-- The coefficients of a bilinear map with potential shift {lean}`C` obey the potential bound with
+constant {lean}`C`. -/
 theorem potential_le_of_toProductKernel_ne_zero (p₁ : S₁) (p₂ : S₂) (p₀ : S₀)
     (h : toProductKernel B p₁ p₂ p₀ ≠ 0) : F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C :=
   not_lt.1 fun hp => h <| (toProductKernel_apply p₁ p₂ p₀).trans <| mem_potentialFiltration.1
@@ -596,9 +612,9 @@ private theorem continuous_left (b : NovikovModule R F₂) : Continuous (B.flip 
   exact continuous_of_mem_potentialFiltration_add (C := E + C) fun D a ha =>
     monotone_potentialFiltration (le_of_eq (by ring)) (hB _ _ a b ha hE)
 
-/-- **Bilinear maps with potential shift are kernel products.** A bilinear map of completed
-combinations sending each `U_(D₁) × U_(D₂)` into `U_(D₁ + D₂ + C)` is the kernel product of its
-coefficients. -/
+/-- *Bilinear maps with potential shift are kernel products.* A bilinear map of completed
+combinations sending each $`U_{D_1} \times U_{D_2}` into $`U_{D_1 + D_2 + C}` is the kernel product
+of its coefficients. -/
 theorem kernelProduct_toProductKernel :
     kernelProduct (potential_le_of_toProductKernel_ne_zero hB) (toProductKernel_mem B) = B := by
   refine LinearMap.ext fun a => lhom_ext (continuous_kernelProduct_right _ _ a)

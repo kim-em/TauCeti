@@ -10,64 +10,69 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Basic
 import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import TauCeti.Topology.MetricSpace.Ultra.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of restricted power series
 
-Let `R` be an ultrametric normed ring, and let `c` be positive polyradii. If `R` is complete,
-a restricted series `f ∈ R{X/c}` close to a constant `a` that is a multiplicative unit of `R`
-(`TauCeti.IsNormMulUnit`), in the sense that `‖f - a‖ < ‖a‖` for the Gauss norm, factors as
+Let $`R` be an ultrametric normed ring, and let $`c` be positive polyradii. If $`R` is complete, a
+restricted series $`f \in R\{X/c\}` close to a constant $`a` that is a multiplicative unit of $`R`
+({name}`TauCeti.IsNormMulUnit`), in the sense that $`\|f - a\| < \|a\|` for the Gauss norm, factors
+as
 
-```text
+```
 f = a * (1 - x),    x = a⁻¹ * (a - f),    ‖x‖ = ‖f - a‖ / ‖a‖ < 1,
 ```
 
-so it is invertible with inverse given by the Neumann series `∑ₙ xⁿ a⁻¹`, and it is again a
-multiplicative unit, of norm `‖a‖`. This is the Neumann series criterion
-`TauCeti.IsNormMulUnit.of_norm_sub_lt` applied to the constant series `a`. No commutativity of
-`R` and no multiplicativity of its norm is needed; in particular `R` may have nilpotents. Over
-the dual numbers `K[ε]` the series `1 + εX` is a unit although its coefficient `ε` may have norm
-one, so the converse below does not extend to such rings.
+so it is invertible with inverse given by the Neumann series $`\sum_n x^n a^{-1}`, and it is again a
+multiplicative unit, of norm $`\|a\|`. This is the Neumann series criterion
+{name}`TauCeti.IsNormMulUnit.of_norm_sub_lt` applied to the constant series $`a`. No commutativity
+of $`R` and no multiplicativity of its norm is needed; in particular $`R` may have nilpotents. Over
+the dual numbers $`K[\varepsilon]` the series $`1 + \varepsilon X` is a unit although its
+coefficient $`\varepsilon` may have norm one, so the converse below does not extend to such rings.
 
-When the norm of `R` is multiplicative and `R` is nontrivial, the converse holds: a restricted
+When the norm of $`R` is multiplicative and $`R` is nontrivial, the converse holds: a restricted
 series is a unit exactly when its constant coefficient is a unit and strictly dominates the
-weighted norm `‖aₜ‖ cᵗ` of every other coefficient. Restrictedness turns these pointwise strict
+weighted norm $`\|a_t\| c^t` of every other coefficient. Restrictedness turns these pointwise strict
 inequalities into a uniform one, which is what the Neumann series needs. Over a field, or any
 division ring, the constant coefficient need only be nonzero. These criteria hold at arbitrary
 positive polyradii.
 
-Unlike the Neumann series criterion, which must invert the perturbation `f(0)` of `a` in `R`,
-the dominant-coefficient criterion needs no completeness of `R`. The formal inverse of `f` has its
-coefficients in `R`, and over the completion of `R`, where the Neumann series converges, it is the
-inverse of `f` in the restricted series. Since `R` sits isometrically in its completion, the
-formal inverse is restricted, of norm `‖f‖⁻¹`.
+Unlike the Neumann series criterion, which must invert the perturbation $`f(0)` of $`a` in $`R`,
+the dominant-coefficient criterion needs no completeness of $`R`. The formal inverse of $`f` has its
+coefficients in $`R`, and over the completion of $`R`, where the Neumann series converges, it is the
+inverse of $`f` in the restricted series. Since $`R` sits isometrically in its completion, the
+formal inverse is restricted, of norm $`\|f\|^{-1}`.
 
 ## Main results
 
-* `MvPowerSeries.isNormMulUnit_C`: constants preserve multiplicative units.
-* `MvPowerSeries.isNormMulUnit_of_norm_sub_C_lt`: a series within less than `‖a‖` of a constant
-  multiplicative unit `a` is a multiplicative unit;
-  `MvPowerSeries.hasSum_inverse_of_norm_sub_C_lt` gives its inverse as a Neumann series and
-  `MvPowerSeries.norm_inverse_of_norm_sub_C_lt` computes its norm as `‖a‖⁻¹`.
-* `MvPowerSeries.isNormMulUnit_of_norm_coeff_mul_prod_lt`: a series whose constant coefficient is
-  a multiplicative unit strictly dominating every other weighted coefficient is a multiplicative
-  unit, with no completeness assumption.
-* `MvPowerSeries.norm_coeff_mul_prod_lt_of_isUnit`: for a multiplicative coefficient norm, the
-  constant coefficient of a unit strictly dominates every other weighted coefficient.
-* `MvPowerSeries.isUnit_iff_isUnit_constantCoeff_and_norm_coeff_mul_prod_lt` and, over a division
-  ring, `MvPowerSeries.isUnit_iff_constantCoeff_ne_zero_and_norm_coeff_mul_prod_lt`: the units of
-  `R{X/c}`.
-* `MvPowerSeries.isUnit_of_norm_sub_C_lt`: over a division ring, a series within less than `‖a‖`
-  of a constant `a` is a unit, without completeness.
-* `MvPowerSeries.forall_norm_coeff_sub_C_lt_iff`: the constant coefficient strictly dominates
-  every coefficient of `f - C (constantCoeff f)` iff it is nonzero and strictly dominates every
-  other coefficient of `f`.
+* {forward}`MvPowerSeries.isNormMulUnit_C`: constants preserve multiplicative units.
+* {forward}`MvPowerSeries.isNormMulUnit_of_norm_sub_C_lt`: a series within less than $`\|a\|` of a
+  constant multiplicative unit $`a` is a multiplicative unit;
+  {forward}`MvPowerSeries.hasSum_inverse_of_norm_sub_C_lt` gives its inverse as a Neumann series and
+  {forward}`MvPowerSeries.norm_inverse_of_norm_sub_C_lt` computes its norm as $`\|a\|^{-1}`.
+* {forward}`MvPowerSeries.isNormMulUnit_of_norm_coeff_mul_prod_lt`: a series whose constant
+  coefficient is a multiplicative unit strictly dominating every other weighted coefficient is a
+  multiplicative unit, with no completeness assumption.
+* {forward}`MvPowerSeries.norm_coeff_mul_prod_lt_of_isUnit`: for a multiplicative coefficient norm,
+  the constant coefficient of a unit strictly dominates every other weighted coefficient.
+* {forward}`MvPowerSeries.isUnit_iff_isUnit_constantCoeff_and_norm_coeff_mul_prod_lt` and, over a
+  division ring,
+  {forward}`MvPowerSeries.isUnit_iff_constantCoeff_ne_zero_and_norm_coeff_mul_prod_lt`: the units of
+  $`R\{X/c\}`.
+* {forward}`MvPowerSeries.isUnit_of_norm_sub_C_lt`: over a division ring, a series within less than
+  $`\|a\|` of a constant $`a` is a unit, without completeness.
+* {forward}`MvPowerSeries.forall_norm_coeff_sub_C_lt_iff`: the constant coefficient strictly
+  dominates every coefficient of $`f - C(\operatorname{constantCoeff}(f))` iff it is nonzero and
+  strictly dominates every other coefficient of $`f`.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Lemma 1.21 and Remark 1.22.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.3, Proposition 1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.3, Proposition 1.
 -/
 
 public section
@@ -80,7 +85,8 @@ section NormedRing
 
 variable {σ R : Type*} [NormedRing R] [IsUltrametricDist R] {c : σ → ℝ}
 
-/-- The constant-series embedding into the restricted series sends `a` to the constant `C a`. -/
+/-- The constant-series embedding into the restricted series sends {lean}`a` to the constant
+{lean}`C a`. -/
 private theorem codRestrict_C_eq (a : R) :
     C.codRestrict (IsRestricted.subring (R := R) c) (isRestricted_C c) a =
       ⟨C a, isRestricted_C c a⟩ :=
@@ -99,16 +105,16 @@ theorem isNormMulUnit_C {u : R} (hu : IsNormMulUnit u) :
 
 variable [CompleteSpace R]
 
-/-- **Neumann series criterion.** Over a complete ultrametric ring, a restricted series
-whose distance from a constant multiplicative unit `a` is less than `‖a‖` is a multiplicative
-unit. -/
+/-- *Neumann series criterion.* Over a complete ultrametric ring, a restricted series whose distance
+from a constant multiplicative unit {lean}`a` is less than $`\|a\|` is a multiplicative unit. -/
 theorem isNormMulUnit_of_norm_sub_C_lt {a : R} (ha : IsNormMulUnit a)
     {f : IsRestricted.subring (R := R) c} (hf : ‖f - ⟨C a, isRestricted_C c a⟩‖ < ‖a‖) :
     IsNormMulUnit f :=
   (isNormMulUnit_C ha).of_norm_sub_lt (by rwa [norm_C])
 
-/-- **The Neumann series of the inverse.** If `‖f - a‖ < ‖a‖` for a constant multiplicative unit
-`a`, then `x = a⁻¹ * (a - f)` has norm less than one and `f⁻¹ = ∑ₙ xⁿ * a⁻¹`. -/
+/-- *The Neumann series of the inverse.* If $`\|f - a\| < \|a\|` for a constant multiplicative unit
+{lean}`a`, then $`x = a^{-1} \cdot (a - f)` has norm less than one and
+$`f^{-1} = \sum_n x^n \cdot a^{-1}`. -/
 theorem hasSum_inverse_of_norm_sub_C_lt {a : Rˣ} (ha : IsNormMulUnit (a : R))
     {f : IsRestricted.subring (R := R) c}
     (hf : ‖f - ⟨C (a : R), isRestricted_C c _⟩‖ < ‖(a : R)‖) :
@@ -127,15 +133,15 @@ theorem hasSum_inverse_of_norm_sub_C_lt {a : Rˣ} (ha : IsNormMulUnit (a : R))
     (by rwa [hA, norm_C])
   rwa [hA, hA'] at h
 
-/-- If `‖f - a‖ < ‖a‖` for a constant multiplicative unit `a`, then the inverse of `f` has norm
-`‖a‖⁻¹`. -/
+/-- If $`\|f - a\| < \|a\|` for a constant multiplicative unit {lean}`a`, then the inverse of
+{lean}`f` has norm {lean}`‖a‖⁻¹`. -/
 theorem norm_inverse_of_norm_sub_C_lt {a : R} (ha : IsNormMulUnit a)
     {f : IsRestricted.subring (R := R) c} (hf : ‖f - ⟨C a, isRestricted_C c a⟩‖ < ‖a‖) :
     ‖Ring.inverse f‖ = ‖a‖⁻¹ := by
   rw [(isNormMulUnit_C ha).norm_inverse_of_norm_sub_lt (by rwa [norm_C]), norm_C]
 
-/-- The dominant constant coefficient criterion over a complete ring: `f` is within less than
-`‖f(0)‖` of its constant coefficient, so the Neumann series criterion applies. -/
+/-- The dominant constant coefficient criterion over a complete ring: {lean}`f` is within less than
+$`\|f(0)\|` of its constant coefficient, so the Neumann series criterion applies. -/
 private theorem isNormMulUnit_of_norm_coeff_mul_prod_lt_of_completeSpace
     {f : IsRestricted.subring (R := R) c}
     (h0 : IsNormMulUnit (constantCoeff (f : MvPowerSeries σ R)))
@@ -175,9 +181,9 @@ private theorem isNormMulUnit_of_norm_coeff_mul_prod_lt_of_completeSpace
 end Complete
 
 open UniformSpace in
-/-- **Dominant constant coefficient.** Over an ultrametric ring, a restricted series whose
+/-- *Dominant constant coefficient.* Over an ultrametric ring, a restricted series whose
 constant coefficient is a multiplicative unit strictly dominating the weighted norm of every other
-coefficient is a multiplicative unit. Completeness of `R` is not needed. -/
+coefficient is a multiplicative unit. Completeness of {lean}`R` is not needed. -/
 theorem isNormMulUnit_of_norm_coeff_mul_prod_lt {f : IsRestricted.subring (R := R) c}
     (h0 : IsNormMulUnit (constantCoeff (f : MvPowerSeries σ R)))
     (h : ∀ t ≠ 0, ‖coeff t (f : MvPowerSeries σ R)‖ * t.prod (c · ^ ·) <
@@ -229,7 +235,7 @@ section NormMulClass
 
 variable [NormMulClass R] [Nontrivial R]
 
-/-- **The constant coefficient of a unit dominates.** For a multiplicative coefficient norm, the
+/-- *The constant coefficient of a unit dominates.* For a multiplicative coefficient norm, the
 constant coefficient of a unit of the ring of restricted series strictly dominates the weighted
 norm of every other coefficient. -/
 theorem norm_coeff_mul_prod_lt_of_isUnit {f : IsRestricted.subring (R := R) c} (hf : IsUnit f)
@@ -256,7 +262,7 @@ theorem norm_coeff_mul_prod_lt_of_isUnit {f : IsRestricted.subring (R := R) c} (
   have hlt := himax t ht
   rwa [zero_add, ← hi, Finsupp.prod_zero_index, mul_one, coeff_zero_eq_constantCoeff_apply] at hlt
 
-/-- **The units of the ring of restricted series.** Over an ultrametric normed ring with
+/-- *The units of the ring of restricted series.* Over an ultrametric normed ring with
 multiplicative norm, a restricted series is a unit exactly when its constant coefficient is a unit
 and strictly dominates the weighted norm of every other coefficient. -/
 theorem isUnit_iff_isUnit_constantCoeff_and_norm_coeff_mul_prod_lt
@@ -277,7 +283,7 @@ section NormedDivisionRing
 variable {σ K : Type*} [NormedDivisionRing K] [IsUltrametricDist K] {c : σ → ℝ}
   [∀ i, Fact (0 < c i)]
 
-/-- **The units of a Tate algebra over a division ring.** Over an ultrametric normed division
+/-- *The units of a Tate algebra over a division ring.* Over an ultrametric normed division
 ring, for instance a field, a restricted series is a unit exactly when its constant
 coefficient is nonzero and strictly dominates the weighted norm of every other coefficient, that
 is, when the constant coefficient is the only one attaining the Gauss norm. -/
@@ -288,9 +294,10 @@ theorem isUnit_iff_constantCoeff_ne_zero_and_norm_coeff_mul_prod_lt
         ‖constantCoeff (f : MvPowerSeries σ K)‖ := by
   rw [isUnit_iff_isUnit_constantCoeff_and_norm_coeff_mul_prod_lt, isUnit_iff_ne_zero]
 
-/-- **Small perturbations of constants are units.** Over an ultrametric normed division ring, a
-restricted series within less than `‖a‖` of a constant `a` is a unit. Unlike the Neumann series
-criterion `MvPowerSeries.isNormMulUnit_of_norm_sub_C_lt`, this needs no completeness. -/
+/-- *Small perturbations of constants are units.* Over an ultrametric normed division ring, a
+restricted series within less than $`\|a\|` of a constant {lean}`a` is a unit. Unlike the Neumann
+series criterion {name}`MvPowerSeries.isNormMulUnit_of_norm_sub_C_lt`, this needs no completeness.
+-/
 theorem isUnit_of_norm_sub_C_lt {a : K} {f : IsRestricted.subring (R := K) c}
     (hf : ‖f - ⟨C a, isRestricted_C c a⟩‖ < ‖a‖) : IsUnit f := by
   classical
@@ -313,8 +320,8 @@ section Coefficients
 
 variable {σ R : Type*} [NormedRing R]
 
-/-- The constant coefficient `a` of a series dominates the coefficients of `f - a` strictly iff it
-is nonzero and dominates all other coefficients of `f` strictly. -/
+/-- The constant coefficient $`a` of a series dominates the coefficients of $`f - a` strictly iff it
+is nonzero and dominates all other coefficients of {lean}`f` strictly. -/
 theorem forall_norm_coeff_sub_C_lt_iff (f : MvPowerSeries σ R) :
     (∀ t, ‖coeff t (f - C (constantCoeff f))‖ < ‖constantCoeff f‖) ↔
       constantCoeff f ≠ 0 ∧ ∀ t ≠ 0, ‖coeff t f‖ < ‖constantCoeff f‖ := by

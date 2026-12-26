@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.NormTrace.Pi
 public import Mathlib.RingTheory.Etale.Field
 
+set_option doc.verso true
+
 /-!
 # Norms from finite reduced algebras with a rational point
 
@@ -15,16 +17,16 @@ A finite reduced algebra over a field with a rational point has a surjective nor
 Its field-product decomposition has a factor equal to the base field; a unit supported in
 that factor, with value one in the other factors, realizes any prescribed norm.
 
-In particular, a finite separable field extension embedded in a field `F` has a scalar
-extension to `F` whose norm on units is surjective. This supplies local norms when a radical
+In particular, a finite separable field extension embedded in a field $`F` has a scalar
+extension to $`F` whose norm on units is surjective. This supplies local norms when a radical
 extension splits at a place, in the Kummer proof of the fundamental inequalities.
 
-The decomposition and norm calculation use Mathlib's `IsArtinianRing.equivPi` and
-`TauCeti.Algebra.mem_range_normUnits_iff_of_algEquiv`.
+The decomposition and norm calculation use Mathlib's {name}`IsArtinianRing.equivPi` and
+{name}`TauCeti.Algebra.mem_range_normUnits_iff_of_algEquiv`.
 
 ## References
 
-* J. S. Milne, *Class Field Theory*, v4.03, Chapter VII, Proposition 6.10.
+* J. S. Milne, _Class Field Theory_, v4.03, Chapter VII, Proposition 6.10.
 -/
 
 public noncomputable section
@@ -54,8 +56,8 @@ theorem normUnits_surjective [Module.Finite K A] [IsReduced A] (f : A →ₐ[K] 
   rw [TauCeti.Algebra.coe_normUnits, ← Algebra.norm_eq_of_algEquiv q, Algebra.norm_self]
   simp
 
-/-- If a finite separable field extension admits an embedding into `F`, its scalar extension
-has a surjective norm on units over `F`. -/
+/-- If a finite separable field extension admits an embedding into {lean}`F`, its scalar extension
+has a surjective norm on units over {lean}`F`. -/
 theorem normUnits_tensorProduct_surjective
     {L F : Type*} [Field L] [Field F] [Algebra K L] [Algebra K F]
     [Module.Finite K L] [Algebra.IsSeparable K L] (f : L →ₐ[K] F) :

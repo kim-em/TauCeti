@@ -8,48 +8,57 @@ module
 public import TauCeti.RingTheory.Binomial
 public import TauCeti.RingTheory.Nilpotent.Log
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial powers of unipotent elements
 
-Let `R` be a commutative binomial ring, for instance `ℤ`, the `p`-adic integers, or a
-`ℚ`-algebra such as a polynomial ring `k[t]` over a `ℚ`-algebra `k`, and let `A` be an associative
-`R`-algebra. For an element `u : A` with `u - 1` nilpotent and `t : R`, the **binomial power**
+Let $`R` be a commutative binomial ring, for instance $`\mathbb{Z}`, the $`p`-adic integers, or a
+$`\mathbb{Q}`-algebra such as a polynomial ring $`k[t]` over a $`\mathbb{Q}`-algebra $`k`, and let
+$`A` be an associative $`R`-algebra. For an element $`u : A` with $`u - 1` nilpotent and $`t : R`,
+the *binomial power*
 
-```text
+```
 u ^ t = ∑ j < N, (t choose j) • (u - 1) ^ j,       (u - 1) ^ N = 0,
 ```
 
-is the finite binomial expansion of `(1 + (u - 1)) ^ t`. It does not depend on the bound `N`.
-Over a `ℚ`-algebra `k`, taking `R = k[t]` and evaluating at the indeterminate gives the
-polynomial curve `t ↦ u ^ t` through a unipotent matrix `u` over `k`: a one-parameter group of
-unipotent units whose value at `1` is `u` and whose first-order term at `0` is the finite
-logarithm of `u`. Polynomial rings over `ℤ` or `ℤ_[p]` are not binomial rings, so there the
-construction gives instead the families `t ↦ u ^ t` with `t` ranging over `ℤ` or `ℤ_[p]`. Unlike
-`TauCeti.expSMulHom`, which needs a rational structure on `A`, these families exist for unipotent
-elements over `ℤ` and over the `p`-adic integers as well.
+is the finite binomial expansion of $`(1 + (u - 1))^t`. It does not depend on the bound $`N`. Over a
+$`\mathbb{Q}`-algebra $`k`, taking $`R = k[t]` and evaluating at the indeterminate gives the
+polynomial curve $`t \mapsto u^t` through a unipotent matrix $`u` over $`k`: a one-parameter group
+of unipotent units whose value at $`1` is $`u` and whose first-order term at $`0` is the finite
+logarithm of $`u`. Polynomial rings over $`\mathbb{Z}` or $`\mathbb{Z}_p` are not binomial rings, so
+there the construction gives instead the families $`t \mapsto u^t` with $`t` ranging over
+$`\mathbb{Z}` or $`\mathbb{Z}_p`. Unlike {name}`TauCeti.expSMulHom`, which needs a rational
+structure on $`A`, these families exist for unipotent elements over $`\mathbb{Z}` and over the
+$`p`-adic integers as well.
 
 The main results are:
 
-* `TauCeti.binomialPow_natCast`: at a natural number `m` the binomial power is `u ^ m`;
-* `TauCeti.binomialPow_add`: `u ^ (t + s) = u ^ t * u ^ s`, so `t ↦ u ^ t` is a one-parameter
-  group of units `TauCeti.binomialPowHom : Multiplicative R →* Aˣ`;
-* `TauCeti.binomialPow_intCast`: at integers it is the integer power of the unit `u`;
-* `TauCeti.pow_binomialPow_sub_one_eq_zero`: every binomial power is unipotent, with the same
-  nilpotency bound as `u`;
-* `TauCeti.map_binomialPow`: binomial powers commute with algebra homomorphisms;
-* `TauCeti.binomialPow_eq_one_add_smul_log`: at a square-zero parameter `ε`, over a rational
-  algebra, `u ^ ε = 1 + ε • log u`. Thus the tangent vector of the curve `t ↦ u ^ t` at `t = 0`
-  is the finite logarithm `IsNilpotent.log u`.
+* {forward}`TauCeti.binomialPow_natCast`: at a natural number $`m` the binomial power is $`u^m`;
+* {forward}`TauCeti.binomialPow_add`: $`u^{t + s} = u^t \cdot u^s`, so $`t \mapsto u^t` is a
+  one-parameter group of units {name}`TauCeti.binomialPowHom` from $`R` (written
+  multiplicatively) to $`A^\times`;
+* {forward}`TauCeti.binomialPow_intCast`: at integers it is the integer power of the unit $`u`;
+* {forward}`TauCeti.pow_binomialPow_sub_one_eq_zero`: every binomial power is unipotent, with the
+  same nilpotency bound as $`u`;
+* {forward}`TauCeti.map_binomialPow`: binomial powers commute with algebra homomorphisms;
+* {forward}`TauCeti.binomialPow_eq_one_add_smul_log`: at a square-zero parameter $`\varepsilon`,
+  over a rational algebra, $`u^{\varepsilon} = 1 + \varepsilon \cdot \log u`. Thus the tangent
+  vector of the curve $`t \mapsto u^t` at $`t = 0` is the finite logarithm {name}`IsNilpotent.log`
+  of $`u`.
 
-The group law is Chu--Vandermonde, in the form of Mathlib's `PowerSeries.binomialSeries_add`,
-transported to `A` by evaluating truncated series at the nilpotent element `u - 1`. This is the
-nilpotent counterpart of Mathlib's binomial powers `HahnSeries.binomial_power` of Hahn series
-close to one, which sum the same series `HahnSeries.SummableFamily.binomialFamily`.
+The group law is Chu--Vandermonde, in the form of Mathlib's {name}`PowerSeries.binomialSeries_add`,
+transported to $`A` by evaluating truncated series at the nilpotent element $`u - 1`. This is the
+nilpotent counterpart of Mathlib's binomial powers
+{name (scope := "Mathlib.RingTheory.HahnSeries.Binomial")}`HahnSeries.binomial_power` of Hahn series
+close to one, which sum the same series
+{name (scope := "Mathlib.RingTheory.HahnSeries.Binomial")}`HahnSeries.SummableFamily.binomialFamily`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, (1975), Chapter VI.
+* J. E. Humphreys, _Linear Algebraic Groups_, (1975), Chapter VI.
 -/
 
 public section
@@ -60,18 +69,18 @@ open Finset Polynomial
 
 variable {R A : Type*} [CommRing R] [BinomialRing R] [Ring A] [Algebra R A]
 
-/-- The binomial power `u ^ t = ∑ j, (t choose j) • (u - 1) ^ j` of an element `u` with
-`u - 1` nilpotent, the sum running below the nilpotency class of `u - 1`. When `u - 1` is not
-nilpotent the sum is empty and the value `0` is a junk value. -/
+/-- The binomial power $`u^t = \sum_j \binom{t}{j} \cdot (u - 1)^j` of an element {lean}`u` with
+$`u - 1` nilpotent, the sum running below the nilpotency class of $`u - 1`. When $`u - 1` is not
+nilpotent the sum is empty and the value $`0` is a junk value. -/
 noncomputable def binomialPow (u : A) (t : R) : A :=
   ∑ j ∈ range (nilpotencyClass (u - 1)), Ring.choose t j • (u - 1) ^ j
 
-/-- The binomial power is the binomial sum below the nilpotency class of `u - 1`. -/
+/-- The binomial power is the binomial sum below the nilpotency class of $`u - 1`. -/
 theorem binomialPow_def (u : A) (t : R) :
     binomialPow u t = ∑ j ∈ range (nilpotencyClass (u - 1)), Ring.choose t j • (u - 1) ^ j :=
   (rfl)
 
-/-- Any vanishing power of `u - 1` gives a finite binomial expansion of `u ^ t`. -/
+/-- Any vanishing power of $`u - 1` gives a finite binomial expansion of $`u^t`. -/
 theorem binomialPow_eq_sum {u : A} {n : ℕ} (hn : (u - 1) ^ n = 0) (t : R) :
     binomialPow u t = ∑ j ∈ range n, Ring.choose t j • (u - 1) ^ j := by
   rw [binomialPow_def]
@@ -80,7 +89,7 @@ theorem binomialPow_eq_sum {u : A} {n : ℕ} (hn : (u - 1) ^ n = 0) (t : R) :
   rw [mem_range, not_lt] at hj
   rw [pow_eq_zero_of_le hj (pow_nilpotencyClass ⟨n, hn⟩), smul_zero]
 
-/-- The binomial power evaluates the truncated binomial series `(1 + X) ^ t` at `u - 1`. -/
+/-- The binomial power evaluates the truncated binomial series $`(1 + X)^t` at $`u - 1`. -/
 private theorem binomialPow_eq_aeval {u : A} {n : ℕ} (hn : (u - 1) ^ n = 0) (t : R) :
     binomialPow u t = aeval (u - 1) (PowerSeries.trunc n (PowerSeries.binomialSeries R t)) := by
   rw [binomialPow_eq_sum hn, PowerSeries.aeval_trunc]
@@ -122,7 +131,7 @@ theorem binomialPow_ofNat (hu : IsNilpotent (u - 1)) (m : ℕ) [m.AtLeastTwo] :
     binomialPow u (ofNat(m) : R) = u ^ (ofNat(m) : ℕ) :=
   binomialPow_natCast hu m
 
-/-- **The group law of binomial powers**: `u ^ (t + s) = u ^ t * u ^ s`. -/
+/-- *The group law of binomial powers*: $`u^{t + s} = u^t \cdot u^s`. -/
 theorem binomialPow_add (hu : IsNilpotent (u - 1)) (t s : R) :
     binomialPow u (t + s) = binomialPow u t * binomialPow u s := by
   obtain ⟨n, hn⟩ := hu
@@ -151,8 +160,9 @@ theorem isUnit_binomialPow (hu : IsNilpotent (u - 1)) (t : R) : IsUnit (binomial
   isUnit_iff_exists.2 ⟨_, binomialPow_mul_neg hu t, binomialPow_neg_mul hu t⟩
 
 variable (R) in
-/-- The one-parameter group of units `t ↦ u ^ t`, parametrised by the additive group of `R`, through
-an element `u` with `u - 1` nilpotent. Its value at `1` is `u` (`TauCeti.binomialPow_one`). -/
+/-- The one-parameter group of units $`t \mapsto u^t`, parametrised by the additive group of
+{lean}`R`, through an element {lean}`u` with $`u - 1` nilpotent. Its value at $`1` is {lean}`u`
+({name}`TauCeti.binomialPow_one`). -/
 noncomputable def binomialPowHom (hu : IsNilpotent (u - 1)) : Multiplicative R →* Aˣ where
   toFun t := ⟨binomialPow u t.toAdd, binomialPow u (-t.toAdd), binomialPow_mul_neg hu _,
     binomialPow_neg_mul hu _⟩
@@ -184,8 +194,8 @@ theorem binomialPow_intCast {g : Aˣ} (hg : IsNilpotent ((g : A) - 1)) (z : ℤ)
     rw [Int.cast_negSucc, Units.val_pow_eq_pow_val, ← binomialPow_natCast (R := R) hg,
       binomialPow_mul_neg hg]
 
-/-- **Binomial powers are unipotent, with the same bound**: if `(u - 1) ^ n = 0`, then
-`(u ^ t - 1) ^ n = 0`. -/
+/-- *Binomial powers are unipotent, with the same bound*: if $`(u - 1)^n = 0`, then
+$`(u^t - 1)^n = 0`. -/
 theorem pow_binomialPow_sub_one_eq_zero {n : ℕ} (hn : (u - 1) ^ n = 0) (t : R) :
     (binomialPow u t - 1) ^ n = 0 := by
   rw [binomialPow_eq_sum (pow_eq_zero_of_le n.le_succ hn), sum_range_succ', Ring.choose_zero_right,
@@ -206,9 +216,10 @@ theorem map_binomialPow {B F : Type*} [Ring B] [Algebra R B] [FunLike F A B]
   have hn' : (f u - 1) ^ n = 0 := by simpa using congrArg f hn
   simp [binomialPow_eq_sum hn, binomialPow_eq_sum hn']
 
-/-- **The tangent vector of a binomial power curve is the logarithm.** Over a rational algebra,
-a square-zero exponent `ε` gives `u ^ ε = 1 + ε • log u`. Taking `R` to be the dual numbers over
-the exponent ring, this says that the curve `t ↦ u ^ t` has derivative `log u` at `t = 0`. -/
+/-- *The tangent vector of a binomial power curve is the logarithm.* Over a rational algebra, a
+square-zero exponent {lean}`ε` gives $`u^{\varepsilon} = 1 + \varepsilon \cdot \log u`. Taking
+{lean}`R` to be the dual numbers over the exponent ring, this says that the curve $`t \mapsto u^t`
+has derivative $`\log u` at $`t = 0`. -/
 theorem binomialPow_eq_one_add_smul_log [Module ℚ A] (hu : IsNilpotent (u - 1)) {ε : R}
     (hε : ε ^ 2 = 0) : binomialPow u ε = 1 + ε • IsNilpotent.log u := by
   obtain ⟨n, hn⟩ := hu

@@ -6,61 +6,70 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.NoncommSymmetricFunction.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ribbon basis of the noncommutative symmetric functions
 
-Over a commutative ring `R`, the **ribbon function** of a composition `α` of `n` is the signed sum
+Over a commutative ring $`R`, the *ribbon function* of a composition $`\alpha` of $`n` is the signed
+sum
 
-`R_α = ∑_β (-1)^(ℓ(α) - ℓ(β)) H_β`
+$`R_{\alpha} = \sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} H_{\beta}`
 
-over the compositions `β` of `n` that `α` refines, that is, whose boundaries are among those of
-`α`. For instance `R_(n) = H_n` and `R_(1,1) = H₁ H₁ - H₂`. The signs are the Möbius function of
-the refinement order, which through the boundaries is the Boolean lattice of subsets of
-`{1, …, n - 1}`; so the relation inverts to `H_α = ∑_β R_β`, over the same `β`, and the `R_α`
-form a basis of `NSym`, the **ribbon basis**.
+over the compositions $`\beta` of $`n` that $`\alpha` refines, that is, whose boundaries are among
+those of $`\alpha`. For instance $`R_n = H_n` and $`R_{1,1} = H_1 H_1 - H_2`. The signs are the
+Möbius function of the refinement order, which through the boundaries is the Boolean lattice of
+subsets of $`\{1, \ldots, n - 1\}`; so the relation inverts to
+$`H_{\alpha} = \sum_{\beta} R_{\beta}`, over the same $`\beta`, and the $`R_{\alpha}` form a basis
+of $`\operatorname{NSym}`, the *ribbon basis*.
 
 The ribbon functions multiply by the rule
 
-`R_α R_β = R_(α · β) + R_(α ⊙ β)`
+$`R_{\alpha} R_{\beta} = R_{\alpha \cdot \beta} + R_{\alpha \odot \beta}`
 
-for nonempty `α` and `β`, where `α · β` is the concatenation and `α ⊙ β` the near-concatenation,
-which adds the last part of `α` to the first part of `β`. The coarsenings of `α · β` are the
-`γ · δ` and the `γ ⊙ δ`, with `γ` coarser than `α` and `δ` coarser than `β`
-(`Composition.sum_boundaries_subset_append`), and the coarsenings of `α ⊙ β` are the `γ ⊙ δ`
-(`Composition.sum_boundaries_subset_nearAppend`); comparing the signs gives the rule.
+for nonempty $`\alpha` and $`\beta`, where $`\alpha \cdot \beta` is the concatenation and
+$`\alpha \odot \beta` the near-concatenation, which adds the last part of $`\alpha` to the first
+part of $`\beta`. The coarsenings of $`\alpha \cdot \beta` are the $`\gamma \cdot \delta` and the
+$`\gamma \odot \delta`, with $`\gamma` coarser than $`\alpha` and $`\delta` coarser than $`\beta`
+({name}`Composition.sum_boundaries_subset_append`), and the coarsenings of $`\alpha \odot \beta` are
+the $`\gamma \odot \delta` ({name}`Composition.sum_boundaries_subset_nearAppend`); comparing the
+signs gives the rule.
 
-As mathematical background, not formalized here: under the projection of `NSym` onto the
-symmetric functions, `R_α` maps to the skew Schur function of the ribbon diagram of `α`, which is
-where the name comes from. The pairing of `NSym` with the quasisymmetric functions, for which the
-ribbon basis is dual to the fundamental quasisymmetric functions, is in
-`TauCeti.RingTheory.NoncommSymmetricFunction.Pairing`.
+As mathematical background, not formalized here: under the projection of $`\operatorname{NSym}` onto
+the symmetric functions, $`R_{\alpha}` maps to the skew Schur function of the ribbon diagram of
+$`\alpha`, which is where the name comes from. The pairing of $`\operatorname{NSym}` with the
+quasisymmetric functions, for which the ribbon basis is dual to the fundamental quasisymmetric
+functions, is in {module -checked}`TauCeti.RingTheory.NoncommSymmetricFunction.Pairing`.
 
 ## Main definitions
 
-* `TauCeti.NoncommSymmetricFunction.ribbon R α`: the ribbon function `R_α`.
-* `TauCeti.NoncommSymmetricFunction.basisRibbon R`: the ribbon basis of `NSym`, indexed by the
-  compositions of all sizes.
+* {forward}`TauCeti.NoncommSymmetricFunction.ribbon` applied to $`R` and $`\alpha`: the ribbon
+  function $`R_{\alpha}`.
+* {forward}`TauCeti.NoncommSymmetricFunction.basisRibbon` applied to $`R`: the ribbon basis of
+  $`\operatorname{NSym}`, indexed by the compositions of all sizes.
 
 ## Main results
 
-* `TauCeti.NoncommSymmetricFunction.hsymmComposition_eq_sum_ribbon`: `H_α = ∑_β R_β` over the `β`
-  that `α` refines.
-* `TauCeti.NoncommSymmetricFunction.basisRibbon_apply`: the basis vector of the ribbon basis at
-  `α` is `R_α`.
-* `TauCeti.NoncommSymmetricFunction.ribbon_mul_ribbon`: `R_α R_β = R_(α · β) + R_(α ⊙ β)` for
-  nonempty `α` and `β`.
-* `TauCeti.NoncommSymmetricFunction.ribbon_of_composition_zero`,
-  `TauCeti.NoncommSymmetricFunction.ribbon_single`,
-  `TauCeti.NoncommSymmetricFunction.ribbon_ones_two`: `R_∅ = 1`, `R_(n) = H_n` and
-  `R_(1,1) = H₁ H₁ - H₂`.
+* {forward}`TauCeti.NoncommSymmetricFunction.hsymmComposition_eq_sum_ribbon`:
+  $`H_{\alpha} = \sum_{\beta} R_{\beta}` over the $`\beta` that $`\alpha` refines.
+* {forward}`TauCeti.NoncommSymmetricFunction.basisRibbon_apply`: the basis vector of the ribbon
+  basis at $`\alpha` is $`R_{\alpha}`.
+* {forward}`TauCeti.NoncommSymmetricFunction.ribbon_mul_ribbon`:
+  $`R_{\alpha} R_{\beta} = R_{\alpha \cdot \beta} + R_{\alpha \odot \beta}` for nonempty $`\alpha`
+  and $`\beta`.
+* {forward}`TauCeti.NoncommSymmetricFunction.ribbon_of_composition_zero`,
+  {forward}`TauCeti.NoncommSymmetricFunction.ribbon_single`,
+  {forward}`TauCeti.NoncommSymmetricFunction.ribbon_ones_two`: $`R_{\emptyset} = 1`, $`R_n = H_n`
+  and $`R_{1,1} = H_1 H_1 - H_2`.
 
 ## References
 
 * I. M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V. S. Retakh and J.-Y. Thibon,
-  *Noncommutative symmetric functions*, Adv. Math. 112 (1995), 218–348, §3.2: the ribbon
+  _Noncommutative symmetric functions_, Adv. Math. 112 (1995), 218–348, §3.2: the ribbon
   Schur functions and their product.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, §5.4.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, §5.4.
 -/
 
 public section
@@ -71,26 +80,29 @@ namespace NoncommSymmetricFunction
 
 variable (R : Type*) [CommRing R]
 
-/-- The **ribbon function** `R_α = ∑_β (-1)^(ℓ(α) - ℓ(β)) H_β` of a composition `α`, the sum over
-the compositions `β` of `n` that `α` refines, that is, whose boundaries are among those of `α`. -/
+/-- The *ribbon function*
+$`R_{\alpha} = \sum_{\beta} (-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)} H_{\beta}` of a
+composition {lean}`α`, the sum over the compositions $`\beta` of {lean}`n` that {lean}`α` refines,
+that is, whose boundaries are among those of {lean}`α`. -/
 def ribbon {n : ℕ} (α : Composition n) : NoncommSymmetricFunction R :=
   ∑ β : Composition n with β.boundaries ⊆ α.boundaries,
     (-1 : R) ^ (α.length - β.length) • hsymmComposition R β
 
-/-- `R_α` is the signed sum of the `H_β` over the compositions `β` that `α` refines. -/
+/-- $`R_{\alpha}` is the signed sum of the $`H_{\beta}` over the compositions $`\beta` that
+{lean}`α` refines. -/
 theorem ribbon_def {n : ℕ} (α : Composition n) :
     ribbon R α = ∑ β : Composition n with β.boundaries ⊆ α.boundaries,
       (-1 : R) ^ (α.length - β.length) • hsymmComposition R β := (rfl)
 
-/-- `R_α` lies in degree `n` for `α` a composition of `n`. -/
+/-- $`R_{\alpha}` lies in degree {lean}`n` for {lean}`α` a composition of {lean}`n`. -/
 @[simp]
 theorem ribbon_mem_homogeneousSubmodule {n : ℕ} (α : Composition n) :
     ribbon R α ∈ homogeneousSubmodule R n :=
   Submodule.sum_mem _ fun β _ => Submodule.smul_mem _ _
     (hsymmComposition_mem_homogeneousSubmodule R β)
 
-/-- **The complete products in the ribbon basis**: `H_α = ∑_β R_β`, the sum over the compositions
-`β` that `α` refines. -/
+/-- *The complete products in the ribbon basis*: $`H_{\alpha} = \sum_{\beta} R_{\beta}`, the sum
+over the compositions $`\beta` that {lean}`α` refines. -/
 theorem hsymmComposition_eq_sum_ribbon {n : ℕ} (α : Composition n) :
     hsymmComposition R α = ∑ β : Composition n with β.boundaries ⊆ α.boundaries, ribbon R β := by
   simp_rw [ribbon_def, Composition.sum_sum_boundaries_subset_comm α fun β γ =>
@@ -99,11 +111,13 @@ theorem hsymmComposition_eq_sum_ribbon {n : ℕ} (α : Composition n) :
   rw [Finset.sum_ite_eq']
   simp
 
-/-- The ribbon functions are the image of the basis `H_α` under the linear map `H_α ↦ R_α`. -/
+/-- The ribbon functions are the image of the basis $`H_{\alpha}` under the linear map
+$`H_{\alpha} \mapsto R_{\alpha}`. -/
 private noncomputable def toRibbon : NoncommSymmetricFunction R →ₗ[R] NoncommSymmetricFunction R :=
   (basisHsymm R).constr R fun α => ribbon R α.2
 
-/-- The inverse of `toRibbon`: `H_α ↦ ∑_β H_β`, over the `β` that `α` refines. -/
+/-- The inverse of {name}`toRibbon`: $`H_{\alpha} \mapsto \sum_{\beta} H_{\beta}`, over the $`\beta`
+that $`\alpha` refines. -/
 private noncomputable def ofRibbon : NoncommSymmetricFunction R →ₗ[R] NoncommSymmetricFunction R :=
   (basisHsymm R).constr R fun α =>
     ∑ β : Composition α.1 with β.boundaries ⊆ α.2.boundaries, hsymmComposition R β
@@ -134,27 +148,30 @@ private theorem ofRibbon_comp_toRibbon : ofRibbon R ∘ₗ toRibbon R = LinearMa
   rw [Finset.sum_ite_eq']
   simp
 
-/-- **The ribbon basis** `R_α` of `NSym`, indexed by the compositions of all sizes. -/
+/-- *The ribbon basis* $`R_{\alpha}` of $`\operatorname{NSym}`, indexed by the compositions of all
+sizes. -/
 noncomputable def basisRibbon :
     Module.Basis (Σ n, Composition n) R (NoncommSymmetricFunction R) :=
   (basisHsymm R).map
     (LinearEquiv.ofLinearMap (toRibbon R) (ofRibbon R) (toRibbon_comp_ofRibbon R)
       (ofRibbon_comp_toRibbon R))
 
-/-- **The basis vector of `TauCeti.NoncommSymmetricFunction.basisRibbon` at `α` is `R_α`.** -/
+/-- *The basis vector of {name}`TauCeti.NoncommSymmetricFunction.basisRibbon` at {lean}`α` is
+$`R_{\alpha}`.* -/
 @[simp]
 theorem basisRibbon_apply (α : Σ n, Composition n) : basisRibbon R α = ribbon R α.2 := by
   rw [basisRibbon, Module.Basis.map_apply, LinearEquiv.coe_ofLinearMap, basisHsymm_apply,
     toRibbon_hsymmComposition]
 
-/-- **The ribbon coordinates of a ribbon function**: `R_α` is the basis vector of index `α`. -/
+/-- *The ribbon coordinates of a ribbon function*: $`R_{\alpha}` is the basis vector of index
+{lean}`α`. -/
 @[simp]
 theorem basisRibbon_repr_ribbon {n : ℕ} (α : Composition n) :
     (basisRibbon R).repr (ribbon R α) = Finsupp.single ⟨n, α⟩ 1 := by
   rw [← basisRibbon_apply R ⟨n, α⟩, Module.Basis.repr_self]
 
-/-- **The ribbon coordinates of a complete product**: the coordinate of `H_α` at `R_β` is `1` if
-`α` refines `β` and `0` otherwise. -/
+/-- *The ribbon coordinates of a complete product*: the coordinate of $`H_{\alpha}` at $`R_{\beta}`
+is $`1` if {lean}`α` refines {lean}`β` and $`0` otherwise. -/
 @[simp]
 theorem basisRibbon_repr_hsymmComposition {n : ℕ} (α β : Composition n) :
     (basisRibbon R).repr (hsymmComposition R α) ⟨n, β⟩ =
@@ -162,8 +179,9 @@ theorem basisRibbon_repr_hsymmComposition {n : ℕ} (α β : Composition n) :
   classical
   simp [hsymmComposition_eq_sum_ribbon, Finsupp.single_apply]
 
-/-- **The coordinates of a ribbon function in the basis `H_α`**: the coordinate of `R_α` at `H_β` is
-`(-1)^(ℓ(α) - ℓ(β))` if `α` refines `β` and `0` otherwise. -/
+/-- *The coordinates of a ribbon function in the basis $`H_{\alpha}`*: the coordinate of
+$`R_{\alpha}` at $`H_{\beta}` is $`(-1)^{\mathcal{l}(\alpha) - \mathcal{l}(\beta)}` if {lean}`α`
+refines {lean}`β` and $`0` otherwise. -/
 @[simp]
 theorem basisHsymm_repr_ribbon {n : ℕ} (α β : Composition n) :
     (basisHsymm R).repr (ribbon R α) ⟨n, β⟩ =
@@ -171,8 +189,8 @@ theorem basisHsymm_repr_ribbon {n : ℕ} (α β : Composition n) :
   classical
   simp [ribbon_def, Finsupp.single_apply]
 
-/-- **The ribbon function of a single part** is the complete homogeneous function:
-`R_(n) = H_n`. -/
+/-- *The ribbon function of a single part* is the complete homogeneous function:
+$`R_n = H_n`. -/
 @[simp]
 theorem ribbon_single {n : ℕ} (h : 0 < n) : ribbon R (Composition.single n h) = hsymm R n := by
   rw [ribbon_def, Finset.sum_eq_single_of_mem (Composition.single n h) (by simp),
@@ -184,7 +202,7 @@ theorem ribbon_single {n : ℕ} (h : 0 < n) : ribbon R (Composition.single n h) 
   rw [Composition.single_length] at h₁
   omega
 
-/-- **The ribbon function of the empty composition** is `1`: `R_∅ = H_∅ = 1`. -/
+/-- *The ribbon function of the empty composition* is $`1`: $`R_{\emptyset} = H_{\emptyset} = 1`. -/
 @[simp]
 theorem ribbon_of_composition_zero (α : Composition 0) : ribbon R α = 1 := by
   have hα : ∀ β : Composition 0, β = α := fun β =>
@@ -193,9 +211,10 @@ theorem ribbon_of_composition_zero (α : Composition 0) : ribbon R α = 1 := by
     Nat.sub_self, pow_zero, one_smul, hsymmComposition_def, α.blocks_eq_nil.2 rfl]
   simp
 
-/-- **The product rule of the ribbon functions**: for nonempty compositions `α` and `β`,
-`R_α R_β = R_(α · β) + R_(α ⊙ β)`, with `α · β` the concatenation and `α ⊙ β` the
-near-concatenation, which adds the last part of `α` to the first part of `β`. -/
+/-- *The product rule of the ribbon functions*: for nonempty compositions {lean}`α` and {lean}`β`,
+$`R_{\alpha} R_{\beta} = R_{\alpha \cdot \beta} + R_{\alpha \odot \beta}`, with
+$`\alpha \cdot \beta` the concatenation and $`\alpha \odot \beta` the near-concatenation, which adds
+the last part of {lean}`α` to the first part of {lean}`β`. -/
 theorem ribbon_mul_ribbon {m n : ℕ} (α : Composition m) (β : Composition n) (hm : m ≠ 0)
     (hn : n ≠ 0) :
     ribbon R α * ribbon R β = ribbon R (α.append β) + ribbon R (α.nearAppend β) := by
@@ -221,7 +240,7 @@ theorem ribbon_mul_ribbon {m n : ℕ} (α : Composition m) (β : Composition n) 
     Composition.length_nearAppend _ _ hm hn, ← pow_add, h₁, h₂, h₃, pow_succ, mul_neg_one,
     neg_smul, add_assoc, neg_add_cancel, add_zero]
 
-/-- `R_(1,1) = H₁ H₁ - H₂`, from the product rule `R_(1) R_(1) = R_(1,1) + R_(2)`. -/
+/-- $`R_{1,1} = H_1 H_1 - H_2`, from the product rule $`R_1 R_1 = R_{1,1} + R_2`. -/
 theorem ribbon_ones_two :
     ribbon R (Composition.ones 2) = hsymm R 1 * hsymm R 1 - hsymm R 2 := by
   have h := ribbon_mul_ribbon R (Composition.single 1 one_pos) (Composition.single 1 one_pos)

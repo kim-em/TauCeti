@@ -14,51 +14,60 @@ import Mathlib.RingTheory.Algebraic.MvPolynomial
 import TauCeti.LinearAlgebra.Eigenspace.Lmul
 import TauCeti.LinearAlgebra.QuadraticForm.Signature
 import TauCeti.RingTheory.MvPolynomial.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideals with infinite-dimensional quotient
 
-The theory of an ideal `I` of `k[X_σ]` with finite-dimensional quotient `A = k[X_σ] ⧸ I` relates
-the points of `I` to the linear algebra of `A`: the point count
-`TauCeti.card_zeroLocus_eq_finrank_iff_isRadical`, the eigenvalue theorem
-`MvPolynomial.hasEigenvalue_lmul_iff`, the joint eigenvectors
-`MvPolynomial.zeroLocus_eq_setOf_exists_eigenvector`, the type of the real trace form
-`TauCeti.sigPos_sigNeg_traceForm` and the count of real solutions `Ideal.signature_traceFormOf`.
-This file shows on three examples that none of them survives without finite dimension. In the
-last two, Mathlib's conventions are what break the statements: `Module.finrank`, `sigPos` and
-`sigNeg` are `0` in infinite dimension, as are `Nat.card` and `Set.ncard` of an infinite set.
+The theory of an ideal $`I` of $`k[X_{\sigma}]` with finite-dimensional quotient
+$`A = k[X_{\sigma}] / I` relates the points of $`I` to the linear algebra of $`A`: the point count
+{name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.PointCount")}`TauCeti.card_zeroLocus_eq_finrank_iff_isRadical`,
+the eigenvalue theorem
+{name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Basic")}`MvPolynomial.hasEigenvalue_lmul_iff`,
+the joint eigenvectors
+{name (scope := "TauCeti.RingTheory.MvPolynomial.ZeroDimensional.Basic")}`MvPolynomial.zeroLocus_eq_setOf_exists_eigenvector`,
+the type of the real trace form
+{name (scope := "TauCeti.RingTheory.Trace.Signature")}`TauCeti.sigPos_sigNeg_traceForm` and the
+count of real solutions {name}`Ideal.signature_traceFormOf`. This file shows on three examples that
+none of them survives without finite dimension. In the last two, Mathlib's conventions are what
+break the statements: {name}`Module.finrank`, {name}`sigPos` and {name}`sigNeg` are $`0` in infinite
+dimension, as are {name}`Nat.card` and {name}`Set.ncard` of an infinite set.
 
-* The zero ideal of `K[X_σ]`, `σ` nonempty: the quotient is a domain, so multiplication by the
-  class of `X i` has no eigenvalue (`TauCeti.not_hasEigenvalue_lmul_mk_X_bot`) and the variables
-  have no joint eigenvector (`TauCeti.setOf_exists_eigenvector_bot_eq_empty`), although every
-  `a : σ → K` is a point (`MvPolynomial.zeroLocus_bot`).
-* The ideal `(X i ^ 2)`, with a second variable `j ≠ i`, is not radical
-  (`TauCeti.not_isRadical_span_X_sq`), but over an infinite field `K` its points, the `a` with
-  `a i = 0`, are infinitely many, so their number `0` is the dimension `0` of its
-  infinite-dimensional quotient (`TauCeti.card_zeroLocus_span_X_sq_eq_finrank`).
-* The ideal `(X 0 ^ 2 + X 1 ^ 2)` of `ℝ[X 0, X 1]` has the single real point `0`
-  (`TauCeti.zeroLocus_span_X_sq_add_X_sq`) and an infinite-dimensional quotient
-  (`TauCeti.not_moduleFinite_quotient_span_X_sq_add_X_sq`). So it has more real points than the
-  dimension of its quotient (`TauCeti.finrank_quotient_span_X_sq_add_X_sq_lt_card_zeroLocus`),
-  whereas `card_algHom_le_finrank` bounds the number of points by that dimension in finite
-  dimension. The positive index of inertia of the trace form vanishes, although the maximal ideal
-  of the point `0` has residue field `ℝ`
-  (`TauCeti.sigPos_traceForm_quotient_span_X_sq_add_X_sq_lt`), and the signature `0` of the
-  trace form of `1` is not the number `1` of real points
-  (`TauCeti.signature_traceFormOf_one_span_X_sq_add_X_sq_lt`). Its finite zero locus and
+* The zero ideal of $`K[X_{\sigma}]`, $`\sigma` nonempty: the quotient is a domain, so
+  multiplication by the class of $`X i` has no eigenvalue
+  ({forward}`TauCeti.not_hasEigenvalue_lmul_mk_X_bot`) and the variables have no joint eigenvector
+  ({forward}`TauCeti.setOf_exists_eigenvector_bot_eq_empty`), although every $`a : \sigma \to K` is
+  a point ({name}`MvPolynomial.zeroLocus_bot`).
+* The ideal $`(X i^2)`, with a second variable $`j \ne i`, is not radical
+  ({forward}`TauCeti.not_isRadical_span_X_sq`), but over an infinite field $`K` its points, the $`a`
+  with $`a(i) = 0`, are infinitely many, so their number $`0` is the dimension $`0` of its
+  infinite-dimensional quotient ({forward}`TauCeti.card_zeroLocus_span_X_sq_eq_finrank`).
+* The ideal $`(X 0^2 + X 1^2)` of $`\mathbb{R}[X 0, X 1]` has the single real point $`0`
+  ({forward}`TauCeti.zeroLocus_span_X_sq_add_X_sq`) and an infinite-dimensional quotient
+  ({forward}`TauCeti.not_moduleFinite_quotient_span_X_sq_add_X_sq`). So it has more real points than
+  the dimension of its quotient
+  ({forward}`TauCeti.finrank_quotient_span_X_sq_add_X_sq_lt_card_zeroLocus`), whereas
+  {name}`card_algHom_le_finrank` bounds the number of points by that dimension in finite dimension.
+  The positive index of inertia of the trace form vanishes, although the maximal ideal of the point
+  $`0` has residue field $`\mathbb{R}`
+  ({forward}`TauCeti.sigPos_traceForm_quotient_span_X_sq_add_X_sq_lt`), and the signature $`0` of
+  the trace form of $`1` is not the number $`1` of real points
+  ({forward}`TauCeti.signature_traceFormOf_one_span_X_sq_add_X_sq_lt`). Its finite zero locus and
   infinite-dimensional quotient also show that finitely many real points do not force a
-  finite-dimensional quotient over `ℝ`, so algebraic closure cannot be dropped from the
+  finite-dimensional quotient over $`\mathbb{R}`, so algebraic closure cannot be dropped from the
   implication from finitely many points to finite dimension.
 
 The quotients are infinite-dimensional because an algebra map out of them takes a transcendental
-value: `X i ^ 2` is killed by the evaluation `X i ↦ 0`, `X j ↦ T` into `k[T]`, and
-`X 0 ^ 2 + X 1 ^ 2` by the evaluation `X 0 ↦ i T`, `X 1 ↦ T` into `ℂ[T]`.
+value: $`X i^2` is killed by the evaluation $`X i \mapsto 0`, $`X j \mapsto T` into $`k[T]`, and
+$`X 0^2 + X 1^2` by the evaluation $`X 0 \mapsto i T`, $`X 1 \mapsto T` into $`\mathbb{C}[T]`.
 
 ## References
 
-* D. A. Cox, *Stickelberger and the Eigenvalue Theorem*, arXiv:2007.12573, Theorems 1.1, 5.1 and
+* D. A. Cox, _Stickelberger and the Eigenvalue Theorem_, arXiv:2007.12573, Theorems 1.1, 5.1 and
   5.3.
-* B. Sturmfels, *Solving Systems of Polynomial Equations*, CBMS Regional Conference Series in
+* B. Sturmfels, _Solving Systems of Polynomial Equations_, CBMS Regional Conference Series in
   Mathematics 97, AMS, 2002, Proposition 2.1, Theorems 2.6 and 2.8.
 -/
 
@@ -74,9 +83,9 @@ section Bot
 
 variable {σ K : Type*} [Field K]
 
-/-- Multiplication by the class of a variable on the quotient of `MvPolynomial σ K` by the zero
-ideal, which is infinite-dimensional, has no eigenvalue, although every `a : σ → K` is a point of
-the zero ideal. -/
+/-- Multiplication by the class of a variable on the quotient of {lean}`MvPolynomial σ K` by the
+zero ideal, which is infinite-dimensional, has no eigenvalue, although every $`a : \sigma \to K` is
+a point of the zero ideal. -/
 theorem not_hasEigenvalue_lmul_mk_X_bot (i : σ) (μ : K) :
     ¬(Algebra.lmul K (MvPolynomial σ K ⧸ (⊥ : Ideal (MvPolynomial σ K)))
       (Ideal.Quotient.mk ⊥ (X i))).HasEigenvalue μ := by
@@ -84,9 +93,9 @@ theorem not_hasEigenvalue_lmul_mk_X_bot (i : σ) (μ : K) :
     Ideal.Quotient.eq, Ideal.mem_bot, sub_eq_zero]
   exact fun h ↦ transcendental_X K i (h ▸ isAlgebraic_algebraMap μ)
 
-/-- For a nonempty `σ`, the multiplications by the classes of the variables on the quotient of
-`MvPolynomial σ K` by the zero ideal have no joint eigenvector, although every `a : σ → K` is a
-point of the zero ideal. -/
+/-- For a nonempty {lean}`σ`, the multiplications by the classes of the variables on the quotient of
+{lean}`MvPolynomial σ K` by the zero ideal have no joint eigenvector, although every
+$`a : \sigma \to K` is a point of the zero ideal. -/
 theorem setOf_exists_eigenvector_bot_eq_empty [Nonempty σ] :
     {a : σ → K | ∃ v : MvPolynomial σ K ⧸ (⊥ : Ideal (MvPolynomial σ K)), v ≠ 0 ∧
       ∀ i, Ideal.Quotient.mk ⊥ (X i) * v =
@@ -98,14 +107,14 @@ theorem setOf_exists_eigenvector_bot_eq_empty [Nonempty σ] :
 
 end Bot
 
-/-! ### The ideal `(X i ^ 2)` -/
+/-! ### The ideal $`(X i^2)` -/
 
 section XSq
 
 variable {σ k : Type*} [Field k]
 
-/-- Over a domain `R`, the ideal `(X i ^ 2)` of `MvPolynomial σ R` is not radical: it contains
-`X i ^ 2` but not `X i`. -/
+/-- Over a domain {lean}`R`, the ideal $`(X i^2)` of {lean}`MvPolynomial σ R` is not radical: it
+contains $`X i^2` but not $`X i`. -/
 theorem not_isRadical_span_X_sq {R : Type*} [CommRing R] [IsDomain R] (i : σ) :
     ¬(Ideal.span {(X i ^ 2 : MvPolynomial σ R)}).IsRadical := by
   intro h
@@ -117,15 +126,17 @@ theorem not_isRadical_span_X_sq {R : Type*} [CommRing R] [IsDomain R] (i : σ) :
   have := (pow_dvd_pow_iff (X_ne_zero i) hX (n := 2) (m := 1)).1 (by simpa using hmem)
   omega
 
-/-- The points of `(X i ^ 2)` in an extension `K` of `k` are the `a` with `a i = 0`. -/
+/-- The points of $`(X i^2)` in an extension {lean}`K` of {lean}`k` are the $`a` with $`a(i) = 0`.
+-/
 @[simp]
 theorem zeroLocus_span_X_sq (K : Type*) [Field K] [Algebra k K] (i : σ) :
     zeroLocus K (Ideal.span {(X i ^ 2 : MvPolynomial σ k)}) = {a | a i = 0} := by
   ext a
   simp [zeroLocus_span]
 
-/-- If `σ` has a variable `j` besides `i`, the quotient of `MvPolynomial σ k` by `(X i ^ 2)` is
-infinite-dimensional: the class of `X j` is transcendental. -/
+/-- If {lean}`σ` has a variable {lean}`j` besides {lean}`i`, the quotient of
+{lean}`MvPolynomial σ k` by $`(X i^2)` is infinite-dimensional: the class of
+{lean}`(X j : MvPolynomial σ k)` is transcendental. -/
 theorem not_moduleFinite_quotient_span_X_sq {i j : σ} (hij : i ≠ j) :
     ¬Module.Finite k (MvPolynomial σ k ⧸ Ideal.span {(X i ^ 2 : MvPolynomial σ k)}) := by
   classical
@@ -143,9 +154,10 @@ theorem not_moduleFinite_quotient_span_X_sq {i j : σ} (hij : i ≠ j) :
   rw [← AlgHom.comp_apply, Ideal.Quotient.liftₐ_comp, hj] at this
   exact Polynomial.transcendental_X k this
 
-/-- If `σ` has a variable `j` besides `i` and `K` is an infinite field containing `k`, the
-non-radical ideal `(X i ^ 2)` has as many points in `K` as the dimension of its quotient: both are
-`0` by convention, the points being infinitely many and the quotient infinite-dimensional. -/
+/-- If {lean}`σ` has a variable {lean}`j` besides {lean}`i` and {lean}`K` is an infinite field
+containing {lean}`k`, the non-radical ideal $`(X i^2)` has as many points in {lean}`K` as the
+dimension of its quotient: both are $`0` by convention, the points being infinitely many and the
+quotient infinite-dimensional. -/
 theorem card_zeroLocus_span_X_sq_eq_finrank (K : Type*) [Field K] [Infinite K] [Algebra k K]
     {i j : σ} (hij : i ≠ j) :
     Nat.card (zeroLocus K (Ideal.span {(X i ^ 2 : MvPolynomial σ k)})) =
@@ -159,11 +171,11 @@ theorem card_zeroLocus_span_X_sq_eq_finrank (K : Type*) [Field K] [Infinite K] [
 
 end XSq
 
-/-! ### The ideal `(X 0 ^ 2 + X 1 ^ 2)` of `ℝ[X 0, X 1]` -/
+/-! ### The ideal $`(X 0^2 + X 1^2)` of $`\mathbb{R}[X 0, X 1]` -/
 
 section XSqAddXSq
 
-/-- The only real point of `(X 0 ^ 2 + X 1 ^ 2)` is `0`. -/
+/-- The only real point of $`(X 0^2 + X 1^2)` is $`0`. -/
 @[simp]
 theorem zeroLocus_span_X_sq_add_X_sq :
     zeroLocus ℝ (Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ)}) = {0} := by
@@ -171,8 +183,8 @@ theorem zeroLocus_span_X_sq_add_X_sq :
   simp [zeroLocus_span, funext_iff, Fin.forall_fin_two,
     add_eq_zero_iff_of_nonneg (sq_nonneg (a 0)) (sq_nonneg (a 1))]
 
-/-- The quotient of `ℝ[X 0, X 1]` by `(X 0 ^ 2 + X 1 ^ 2)` is infinite-dimensional: the class of
-`X 1` is transcendental. -/
+/-- The quotient of $`\mathbb{R}[X 0, X 1]` by $`(X 0^2 + X 1^2)` is infinite-dimensional: the class
+of {lean}`(X 1 : MvPolynomial (Fin 2) ℝ)` is transcendental. -/
 theorem not_moduleFinite_quotient_span_X_sq_add_X_sq :
     ¬Module.Finite ℝ
       (MvPolynomial (Fin 2) ℝ ⧸ Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ)}) := by
@@ -192,8 +204,8 @@ theorem not_moduleFinite_quotient_span_X_sq_add_X_sq :
   rw [← AlgHom.comp_apply, Ideal.Quotient.liftₐ_comp, h1] at this
   exact (Polynomial.transcendental_X ℂ).of_tower_top ℝ this
 
-/-- The ideal `(X 0 ^ 2 + X 1 ^ 2)` of `ℝ[X 0, X 1]` has more real points than the dimension of
-its quotient: one point, and dimension `0` by convention, the quotient being
+/-- The ideal $`(X 0^2 + X 1^2)` of $`\mathbb{R}[X 0, X 1]` has more real points than the dimension
+of its quotient: one point, and dimension $`0` by convention, the quotient being
 infinite-dimensional. -/
 theorem finrank_quotient_span_X_sq_add_X_sq_lt_card_zeroLocus :
     finrank ℝ
@@ -201,8 +213,9 @@ theorem finrank_quotient_span_X_sq_add_X_sq_lt_card_zeroLocus :
       Nat.card (zeroLocus ℝ (Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ)})) := by
   simp [finrank_of_not_finite not_moduleFinite_quotient_span_X_sq_add_X_sq]
 
-/-- The quotient of `ℝ[X 0, X 1]` by `(X 0 ^ 2 + X 1 ^ 2)` has exactly one maximal ideal with
-residue field of dimension `1` over `ℝ`: the kernel of evaluation at the only real point `0`. -/
+/-- The quotient of $`\mathbb{R}[X 0, X 1]` by $`(X 0^2 + X 1^2)` has exactly one maximal ideal with
+residue field of dimension $`1` over $`\mathbb{R}`: the kernel of evaluation at the only real point
+$`0`. -/
 private theorem card_maximalSpectrum_finrank_eq_one :
     Nat.card {𝔪 : MaximalSpectrum
         (MvPolynomial (Fin 2) ℝ ⧸ Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ)}) //
@@ -232,9 +245,10 @@ private theorem card_maximalSpectrum_finrank_eq_one :
       simpa [φ, e] using congrArg e ha
     exact Subtype.ext (MaximalSpectrum.ext (hmax.eq_of_le 𝔪.isMaximal.ne_top hle).symm)
 
-/-- The trace form of the infinite-dimensional quotient of `ℝ[X 0, X 1]` by `(X 0 ^ 2 + X 1 ^ 2)`
-has positive index `0`, which is less than the number of maximal ideals with residue field of
-dimension `1` over `ℝ` (there is one) plus the number with residue field of dimension `2`. -/
+/-- The trace form of the infinite-dimensional quotient of $`\mathbb{R}[X 0, X 1]` by
+$`(X 0^2 + X 1^2)` has positive index $`0`, which is less than the number of maximal ideals with
+residue field of dimension $`1` over $`\mathbb{R}` (there is one) plus the number with residue field
+of dimension $`2`. -/
 theorem sigPos_traceForm_quotient_span_X_sq_add_X_sq_lt :
     sigPos (Algebra.traceForm ℝ (MvPolynomial (Fin 2) ℝ ⧸
         Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ)})).toQuadraticMap <
@@ -248,9 +262,9 @@ theorem sigPos_traceForm_quotient_span_X_sq_add_X_sq_lt :
     card_maximalSpectrum_finrank_eq_one]
   omega
 
-/-- The trace form of `1` on the infinite-dimensional quotient of `ℝ[X 0, X 1]` by
-`(X 0 ^ 2 + X 1 ^ 2)` has signature `0`, which is less than the number `1` of real points at
-which `1` is positive minus the number `0` at which it is negative. -/
+/-- The trace form of $`1` on the infinite-dimensional quotient of $`\mathbb{R}[X 0, X 1]` by
+$`(X 0^2 + X 1^2)` has signature $`0`, which is less than the number $`1` of real points at
+which $`1` is positive minus the number $`0` at which it is negative. -/
 theorem signature_traceFormOf_one_span_X_sq_add_X_sq_lt :
     (sigPos ((Ideal.span {(X 0 ^ 2 + X 1 ^ 2 : MvPolynomial (Fin 2) ℝ)}).traceFormOf
         1).toQuadraticMap : ℤ) -

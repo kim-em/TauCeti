@@ -8,31 +8,38 @@ module
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Adams.Omega
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.PowerSum
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Plethysm and the involution `ω`
+# Plethysm and the involution $`\omega`
 
-Let `f` and `g` be symmetric functions over `ℤ`, with `g` homogeneous of degree `d`, and let
-`f[g]` be their plethysm, for the λ-operations `TauCeti.PreLambdaStructure.symmetricFunction` on
-`Λ_ℤ` over the binomial structure of `ℤ`. Then `ω(f[g]) = (ωᵈ f)[ω g]`. As `ω` is an involution,
-this depends on the parity of `d`:
+Let $`f` and $`g` be symmetric functions over $`\mathbb{Z}`, with $`g` homogeneous of degree $`d`,
+and let $`f[g]` be their plethysm, for the λ-operations
+{name}`TauCeti.PreLambdaStructure.symmetricFunction` on $`\Lambda_{\mathbb{Z}}` over the binomial
+structure of $`\mathbb{Z}`. Then $`\omega(f[g]) = (\omega^d f)[\omega g]`. As $`\omega` is an
+involution, this depends on the parity of $`d`:
 
-* `ω(f[g]) = f[ω g]` when `d` is even;
-* `ω(f[g]) = (ω f)[ω g]` when `d` is odd.
+* $`\omega(f[g]) = f[\omega g]` when $`d` is even;
+* $`\omega(f[g]) = (\omega f)[\omega g]` when $`d` is odd.
 
-These rules move `ω` through plethysm in identities of Littlewood type. For instance, as `e₂` has
-even degree and `ω e₂ = h₂`, the even rule gives `ω(hₙ[e₂]) = hₙ[h₂]`, so that `ω` exchanges the
-generating series `∑ hₙ[e₂]` and `∑ hₙ[h₂]`.
+These rules move $`\omega` through plethysm in identities of Littlewood type. For instance, as
+$`e_2` has even degree and $`\omega e_2 = h_2`, the even rule gives $`\omega(h_n[e_2]) = h_n[h_2]`,
+so that $`\omega` exchanges the generating series $`\sum_n h_n[e_2]` and $`\sum_n h_n[h_2]`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.omega_plethysm`: `ω(f[g]) = (ωᵈ f)[ω g]` for `g` of degree `d`.
-* `TauCeti.SymmetricFunction.omega_plethysm_of_even`: `ω(f[g]) = f[ω g]` for `g` of even degree.
-* `TauCeti.SymmetricFunction.omega_plethysm_of_odd`: `ω(f[g]) = (ω f)[ω g]` for `g` of odd degree.
+* {forward}`TauCeti.SymmetricFunction.omega_plethysm`: $`\omega(f[g]) = (\omega^d f)[\omega g]` for
+  $`g` of degree $`d`.
+* {forward}`TauCeti.SymmetricFunction.omega_plethysm_of_even`: $`\omega(f[g]) = f[\omega g]` for
+  $`g` of even degree.
+* {forward}`TauCeti.SymmetricFunction.omega_plethysm_of_odd`: $`\omega(f[g]) = (\omega f)[\omega g]`
+  for $`g` of odd degree.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 8.
 -/
 
@@ -46,8 +53,8 @@ namespace SymmetricFunction
 
 variable {d : ℕ}
 
-/-- `ω(pₙ[g]) = (-1)^((n - 1) d) pₙ[ω g]` for `n ≥ 1` and `g` homogeneous of degree `d`, since
-`pₙ[g] = ψ_n(g)`. -/
+/-- $`\omega(p_n[g]) = (-1)^{(n - 1) d} p_n[\omega g]` for $`n \ge 1` and $`g` homogeneous of degree
+{lean}`d`, since $`p_n[g] = \psi_n(g)`. -/
 private theorem omega_plethysm_of_stablePsum (x : stableSymmetricSubmodule ℤ d) (n : ℕ)
     [NeZero n] :
     omega ℤ (plethysm ℤ (symmetricFunction (binomial ℤ)) (of _ d x)
@@ -57,8 +64,8 @@ private theorem omega_plethysm_of_stablePsum (x : stableSymmetricSubmodule ℤ d
   rw [plethysm_symmetricFunction_of_stablePsum, plethysm_symmetricFunction_of_stablePsum,
     omega_adams_of]
 
-/-- **`ω` and plethysm**: `ω(f[g]) = (ωᵈ f)[ω g]` for symmetric functions `f` and `g` over `ℤ`
-with `g` homogeneous of degree `d`. -/
+/-- *$`\omega` and plethysm*: $`\omega(f[g]) = (\omega^d f)[\omega g]` for symmetric functions
+{lean}`f` and $`g` over $`\mathbb{Z}` with $`g` homogeneous of degree {lean}`d`. -/
 theorem omega_plethysm (x : stableSymmetricSubmodule ℤ d) (f : SymmetricFunction ℤ) :
     omega ℤ (plethysm ℤ (symmetricFunction (binomial ℤ)) (of _ d x) f) =
       plethysm ℤ (symmetricFunction (binomial ℤ)) (omega ℤ (of _ d x)) ((omega ℤ ^ d) f) := by
@@ -74,16 +81,17 @@ theorem omega_plethysm (x : stableSymmetricSubmodule ℤ d) (f : SymmetricFuncti
         omega_pow_of_stablePsum, map_mul, map_pow, map_neg, map_one]
   exact DFunLike.congr_fun h f
 
-/-- **`ω` and plethysm with an element of even degree**: `ω(f[g]) = f[ω g]` for symmetric
-functions `f` and `g` over `ℤ` with `g` homogeneous of even degree. -/
+/-- *$`\omega` and plethysm with an element of even degree*: $`\omega(f[g]) = f[\omega g]` for
+symmetric functions {lean}`f` and $`g` over $`\mathbb{Z}` with $`g` homogeneous of even degree. -/
 theorem omega_plethysm_of_even (hd : Even d) (x : stableSymmetricSubmodule ℤ d)
     (f : SymmetricFunction ℤ) :
     omega ℤ (plethysm ℤ (symmetricFunction (binomial ℤ)) (of _ d x) f) =
       plethysm ℤ (symmetricFunction (binomial ℤ)) (omega ℤ (of _ d x)) f := by
   rw [omega_plethysm, AlgEquiv.coe_pow, Function.Involutive.iterate_even (omega_omega ℤ) hd, id]
 
-/-- **`ω` and plethysm with an element of odd degree**: `ω(f[g]) = (ω f)[ω g]` for symmetric
-functions `f` and `g` over `ℤ` with `g` homogeneous of odd degree. -/
+/-- *$`\omega` and plethysm with an element of odd degree*: $`\omega(f[g]) = (\omega f)[\omega g]`
+for symmetric functions {lean}`f` and $`g` over $`\mathbb{Z}` with $`g` homogeneous of odd degree.
+-/
 theorem omega_plethysm_of_odd (hd : Odd d) (x : stableSymmetricSubmodule ℤ d)
     (f : SymmetricFunction ℤ) :
     omega ℤ (plethysm ℤ (symmetricFunction (binomial ℤ)) (of _ d x) f) =

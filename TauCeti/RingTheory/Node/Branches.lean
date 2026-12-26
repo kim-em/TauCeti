@@ -8,21 +8,27 @@ module
 public import TauCeti.RingTheory.Node.Conductor
 public import Mathlib.Algebra.Category.Ring.Constructions
 import TauCeti.Algebra.Algebra.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two branches above the origin of a split node
 
-The inverse image of the origin under the branch inclusion is the spectrum of `R × R`.
-Algebraically, `branchValues` is the pushout of `branchMap` along `origin`. The proof uses
-the existing conductor calculation, so it retains the full scheme structure over arbitrary
-commutative rings, including nonreduced bases.
+The inverse image of the origin under the branch inclusion is the spectrum of $`R \times R`.
+Algebraically, {forward_lean (ns := TauCeti.NodeAlgebra)}`branchValues` is the pushout of
+{forward_lean (ns := TauCeti.NodeAlgebra)}`branchMap` along
+{forward (full := TauCeti.NodeAlgebra.origin)}`origin`. The proof uses the existing conductor
+calculation, so it retains the full scheme structure over arbitrary commutative rings, including
+nonreduced bases.
 
-The branch algebra is the normalization when the base is an integrally closed domain, as
-proved in `TauCeti.RingTheory.Node.Normalization`; no such assertion is made for arbitrary bases.
+The branch algebra is the normalization when the base is an integrally closed domain, as proved in
+{module -checked}`TauCeti.RingTheory.Node.Normalization`; no such assertion is made for arbitrary
+bases.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
 -/
 
 public section
@@ -35,7 +41,7 @@ namespace TauCeti.NodeAlgebra
 
 variable (R : Type*) [CommRing R]
 
-/-- The origin of the split node, viewed as an `R`-valued point. -/
+/-- The origin of the split node, viewed as an {lean}`R`-valued point. -/
 def origin : NodeAlgebra R 0 →ₐ[R] R := lift 0 0 0 (by simp)
 
 /-- Both branch coordinates vanish at the split origin. -/

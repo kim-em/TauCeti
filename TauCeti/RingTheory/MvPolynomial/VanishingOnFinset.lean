@@ -9,34 +9,38 @@ public import TauCeti.RingTheory.MvPolynomial.Finrank
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.Order.Filter.AtTopBot.Ring
 import TauCeti.LinearAlgebra.FiniteDimensional.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Low-degree polynomials vanishing on a finite set
 
-Over a nontrivial commutative ring `K`, evaluation at the points of a finite set `S ⊆ Kⁿ`
-defines a linear map from a submodule of polynomials to the free module `K^S` of rank `#S`.
-When the submodule has larger finite rank, some nonzero polynomial in it vanishes on `S`.
+Over a nontrivial commutative ring $`K`, evaluation at the points of a finite set $`S \subseteq K^n`
+defines a linear map from a submodule of polynomials to the free module $`K^S` of rank $`\#S`.
+When the submodule has larger finite rank, some nonzero polynomial in it vanishes on $`S`.
 This gives the first step of the polynomial method in combinatorics. The polynomials of total
-degree at most `b` have rank `(b + n choose n)`. For `n ≥ 1`, forms of degree `b` have rank
-`(b + n - 1 choose n - 1)`. These counts give the bounds used in the proofs of Dvir's theorem
+degree at most $`b` have rank $`\binom{b + n}{n}`. For $`n \ge 1`, forms of degree $`b` have rank
+$`\binom{b + n - 1}{n - 1}`. These counts give the bounds used in the proofs of Dvir's theorem
 on Kakeya sets over finite fields and the joints theorem.
 
 ## Main results
 
-* `Submodule.exists_ne_zero_mem_eval_eq_zero`: a submodule of polynomials of finite rank larger
-  than `#S` contains a nonzero polynomial vanishing on `S`.
-* `Finset.exists_ne_zero_totalDegree_le_eval_eq_zero`: if `#S < (b + n choose n)`, a nonzero
-  polynomial of total degree at most `b` vanishes on `S`.
-* `Finset.exists_ne_zero_totalDegree_pow_le_eval_eq_zero`: for `n ≥ 1`, one can take the
-  total degree `b` to satisfy `b ^ n ≤ n! * #S`.
-* `TauCeti.exists_isHomogeneous_ne_zero_eval_eq_zero`: if `n ≥ 1` and
-  `#S < (b + n - 1 choose n - 1)`, a nonzero homogeneous polynomial of degree `b` vanishes on `S`.
+* {forward}`Submodule.exists_ne_zero_mem_eval_eq_zero`: a submodule of polynomials of finite rank
+  larger than $`\#S` contains a nonzero polynomial vanishing on $`S`.
+* {forward}`Finset.exists_ne_zero_totalDegree_le_eval_eq_zero`: if $`\#S < \binom{b + n}{n}`, a
+  nonzero polynomial of total degree at most $`b` vanishes on $`S`.
+* {forward}`Finset.exists_ne_zero_totalDegree_pow_le_eval_eq_zero`: for $`n \ge 1`, one can take the
+  total degree $`b` to satisfy $`b^n \le n! \cdot \#S`.
+* {forward}`TauCeti.exists_isHomogeneous_ne_zero_eval_eq_zero`: if $`n \ge 1` and
+  $`\#S < \binom{b + n - 1}{n - 1}`, a nonzero homogeneous polynomial of degree $`b` vanishes on
+  $`S`.
 
 ## References
 
-* H. Kaplan, M. Sharir, E. Shustin, *On lines and joints*, Discrete Comput. Geom. 44 (2010),
+* H. Kaplan, M. Sharir, E. Shustin, _On lines and joints_, Discrete Comput. Geom. 44 (2010),
   Proposition 2.
-* Z. Dvir, *On the size of Kakeya sets in finite fields*, J. Amer. Math. Soc. 22 (2009), proof of
+* Z. Dvir, _On the size of Kakeya sets in finite fields_, J. Amer. Math. Soc. 22 (2009), proof of
   Theorem 2.
 -/
 
@@ -52,8 +56,8 @@ variable [CommRing K] [Nontrivial K]
 
 namespace Submodule
 
-/-- A submodule `V` of polynomials whose finite rank exceeds the size of a finite set
-`S` of points contains a nonzero polynomial vanishing at every point of `S`. -/
+/-- A submodule {lean}`V` of polynomials whose finite rank exceeds the size of a finite set
+{lean}`S` of points contains a nonzero polynomial vanishing at every point of {lean}`S`. -/
 theorem exists_ne_zero_mem_eval_eq_zero (V : Submodule K (MvPolynomial σ K))
     (S : Finset (σ → K)) (hS : #S < Module.finrank K V) :
     ∃ P ∈ V, P ≠ 0 ∧ ∀ x ∈ S, eval x P = 0 := by
@@ -70,8 +74,8 @@ variable [Fintype σ]
 
 namespace Finset
 
-/-- Fewer than `(b + n choose n)` points of `Kⁿ`, where `n = card σ`, are common zeros of a
-nonzero polynomial of total degree at most `b`. -/
+/-- Fewer than $`\binom{b + n}{n}` points of $`K^n`, where $`n = \operatorname{card} \sigma`, are
+common zeros of a nonzero polynomial of total degree at most {lean}`b`. -/
 theorem exists_ne_zero_totalDegree_le_eval_eq_zero (S : Finset (σ → K)) (b : ℕ)
     (hS : #S < (b + Fintype.card σ).choose (Fintype.card σ)) :
     ∃ P : MvPolynomial σ K, P ≠ 0 ∧ P.totalDegree ≤ b ∧ ∀ x ∈ S, eval x P = 0 := by
@@ -79,8 +83,8 @@ theorem exists_ne_zero_totalDegree_le_eval_eq_zero (S : Finset (σ → K)) (b : 
     (by rwa [TauCeti.finrank_restrictTotalDegree])
   exact ⟨P, hP0, (mem_restrictTotalDegree σ b P).mp hPV, hPS⟩
 
-/-- For `n ≥ 1`, a finite set `S` in `Kⁿ` lies in the zero set of a nonzero polynomial
-whose total degree to the power `n` is at most `n! * #S`. -/
+/-- For $`n \ge 1`, a finite set {lean}`S` in $`K^n` lies in the zero set of a nonzero polynomial
+whose total degree to the power $`n` is at most $`n! \cdot \#S`. -/
 theorem exists_ne_zero_totalDegree_pow_le_eval_eq_zero [Nonempty σ] (S : Finset (σ → K)) :
     ∃ P : MvPolynomial σ K, P ≠ 0 ∧
       P.totalDegree ^ Fintype.card σ ≤ (Fintype.card σ).factorial * #S ∧
@@ -100,8 +104,8 @@ end Finset
 
 namespace TauCeti
 
-/-- For `n = card σ ≥ 1`, fewer than `(b + n - 1 choose n - 1)` points of `Kⁿ` are common zeros
-of a nonzero polynomial homogeneous of degree `b`. -/
+/-- For $`n = \operatorname{card} \sigma \ge 1`, fewer than $`\binom{b + n - 1}{n - 1}` points of
+$`K^n` are common zeros of a nonzero polynomial homogeneous of degree {lean}`b`. -/
 theorem exists_isHomogeneous_ne_zero_eval_eq_zero (hσ : 1 ≤ Fintype.card σ)
     (S : Finset (σ → K)) (b : ℕ)
     (hS : #S < (b + Fintype.card σ - 1).choose (Fintype.card σ - 1)) :

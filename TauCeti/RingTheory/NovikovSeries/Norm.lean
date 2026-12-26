@@ -11,48 +11,51 @@ public import TauCeti.RingTheory.NovikovSeries.ExpLog
 public import TauCeti.RingTheory.NovikovSeries.FiniteIndex
 public import TauCeti.RingTheory.NovikovSeries.Matrix
 public import Mathlib.RingTheory.Norm.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period estimates for finite-cover Novikov norms
 
-For a finite-index subgroup `K ≤ H`, the norm of Novikov series is Mathlib's
-`Algebra.norm`, computed in the finite monomial basis of cosets. Its matrix entries
+For a finite-index subgroup $`K \le H`, the norm of Novikov series is Mathlib's
+{name}`Algebra.norm`, computed in the finite monomial basis of cosets. Its matrix entries
 have period shifts given by the chosen coset representatives. Those shifts cancel
 in every determinant term. Consequently the norm multiplies a lower support bound
 by the index, preserves the nonnegative subring, and is continuous in the period
-topology. A perturbation of `1` supported in periods at least a nonnegative cutoff
-has norm agreeing with `1` below the same cutoff. In particular, the norm preserves
+topology. A perturbation of $`1` supported in periods at least a nonnegative cutoff
+has norm agreeing with $`1` below the same cutoff. In particular, the norm preserves
 principal units with strictly positive nonconstant support.
 
 These estimates apply to arbitrary finite-index subgroups, not only cyclic
-quotients, and allow dense periods, noninjective period maps and torsion in `H`.
+quotients, and allow dense periods, noninjective period maps and torsion in $`H`.
 They give the support control needed to compare norms with convergent logarithms
 and with limits of finite-cover orbit products; no extension to total quotient rings
 is asserted here.
 
-For an abelian covering with deck group `H`, the norm is the one from the intermediate finite
-abelian covering with deck group `H ⧸ K`. Over a `ℚ`-algebra, the logarithm converts the norm
-of a principal unit into the trace of its logarithm
-(`TauCeti.NovikovSeries.log_algebraNorm`):
+For an abelian covering with deck group $`H`, the norm is the one from the intermediate finite
+abelian covering with deck group $`H / K`. Over a $`\mathbb{Q}`-algebra, the logarithm converts the
+norm of a principal unit into the trace of its logarithm
+({forward}`TauCeti.NovikovSeries.log_algebraNorm`):
 
-`log (Norm u) = Tr (log u)`.
+$`\log(\operatorname{Norm}(u)) = \operatorname{Tr}(\log(u))`.
 
-At an exponent in `K`, this multiplies the logarithmic coefficient by `K.index`
-(`TauCeti.NovikovSeries.coeff_log_algebraNorm`). Thus a norm agreeing with `1`
-below a cutoff forces the original logarithmic coefficients at subgroup exponents
-below that cutoff to vanish
-(`TauCeti.NovikovSeries.coeff_log_eq_zero_of_algebraNorm_sub_one_mem_periodFiltration`).
+At an exponent in $`K`, this multiplies the logarithmic coefficient by {name}`AddSubgroup.index` of
+$`K` ({forward}`TauCeti.NovikovSeries.coeff_log_algebraNorm`). Thus a norm agreeing with $`1` below
+a cutoff forces the original logarithmic coefficients at subgroup exponents below that cutoff to
+vanish
+({forward}`TauCeti.NovikovSeries.coeff_log_eq_zero_of_algebraNorm_sub_one_mem_periodFiltration`).
 
-The exponential form of the trace-log identity is `Norm (exp a) = exp (Tr a)` for `a` in the
-positive ideal
-(`TauCeti.NovikovSeries.algebraNorm_exp`). This is the identity that compares the dynamical zeta
-functions of the two coverings.
+The exponential form of the trace-log identity is
+$`\operatorname{Norm}(\exp(a)) = \exp(\operatorname{Tr}(a))` for $`a` in the positive ideal
+({forward}`TauCeti.NovikovSeries.algebraNorm_exp`). This is the identity that compares the dynamical
+zeta functions of the two coverings.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*,
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_,
   Forum Math. 14 (2002), Section 2.
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -99,8 +102,8 @@ theorem algebraNorm_mem_periodFiltration {a : NovikovSeries R H N} {D : ℝ}
     (fun q => N (Quotient.out q))
     (leftMulMatrix_cosetBasis_mem_periodFiltration K _ _ ha)
 
-/-- Norms of two series supported in periods at least `D` agree below `C + [H : K] * D`
-if the series agree below `C + D`. Unlike an estimate at `1`, this permits negative `D`. -/
+/-- Norms of two series supported in periods at least {lean}`D` agree below $`C + [H : K] \cdot D`
+if the series agree below $`C + D`. Unlike an estimate at $`1`, this permits negative {lean}`D`. -/
 theorem algebraNorm_sub_algebraNorm_mem_periodFiltration {a b : NovikovSeries R H N} {C D : ℝ}
     (ha : a ∈ periodFiltration R N D) (hb : b ∈ periodFiltration R N D)
     (hab : a - b ∈ periodFiltration R N (C + D)) :
@@ -163,8 +166,8 @@ theorem continuous_normNonnegSubring : Continuous (normNonnegSubring (R := R) (N
   apply Continuous.subtype_mk
   exact (continuous_algebraNorm K).comp continuous_subtypeVal
 
-/-- A perturbation of `1` supported in periods at least a nonnegative cutoff has norm
-agreeing with `1` below that same cutoff, without a loss depending on coset representatives. -/
+/-- A perturbation of $`1` supported in periods at least a nonnegative cutoff has norm
+agreeing with $`1` below that same cutoff, without a loss depending on coset representatives. -/
 theorem algebraNorm_one_add_sub_one_mem_periodFiltration {a : NovikovSeries R H N} {C : ℝ}
     (hC : 0 ≤ C) (ha : a ∈ periodFiltration R N C) :
     Algebra.norm (NovikovSeries R K (N.comp K.subtype)) (1 + a) - 1 ∈
@@ -185,10 +188,10 @@ theorem normNonnegSubring_one_add_sub_one_mem_posIdeal {a : nonnegSubring R N}
   apply exists_pos_mem_periodFiltration_iff.1
   exact ⟨C, hC, by simpa using algebraNorm_one_add_sub_one_mem_periodFiltration K hC.le haC⟩
 
-/-- **The logarithm of the norm is the trace of the logarithm.** Over a `ℚ`-algebra, for a
-principal unit `u` of the nonnegative subring of `Nov(R, H, N)`, the logarithm of its norm over
-the Novikov series on a finite-index subgroup `K` is the trace of its logarithm:
-`log (Norm u) = Tr (log u)`. -/
+/-- *The logarithm of the norm is the trace of the logarithm.* Over a $`\mathbb{Q}`-algebra, for a
+principal unit {lean}`u` of the nonnegative subring of $`\operatorname{Nov}(R, H, N)`, the logarithm
+of its norm over the Novikov series on a finite-index subgroup {lean}`K` is the trace of its
+logarithm: $`\log(\operatorname{Norm}(u)) = \operatorname{Tr}(\log(u))`. -/
 theorem log_algebraNorm [Algebra ℚ R] {u : nonnegSubring R N}
     (hu : u - 1 ∈ posIdeal R N) :
     NormedSpace.log (Algebra.norm (NovikovSeries R K (N.comp K.subtype))
@@ -236,8 +239,8 @@ theorem log_algebraNorm [Algebra ℚ R] {u : nonnegSubring R N}
       (degreeDerivation ℓ) (degreeDerivation_algebraMap_addSubgroup ℓ), htrace,
     hU, ← mul_degreeDerivation_log ℓ hu, ← hU, ← mul_assoc, Units.inv_mul, one_mul, sub_self]
 
-/-- Over a commutative `ℚ`-algebra, at an exponent in a finite-index subgroup, the
-logarithm of the subgroup norm of a principal unit `u` (`u - 1 ∈ posIdeal R N`) has
+/-- Over a commutative $`\mathbb{Q}`-algebra, at an exponent in a finite-index subgroup, the
+logarithm of the subgroup norm of a principal unit {lean}`u` ({lean}`u - 1 ∈ posIdeal R N`) has
 coefficient equal to the subgroup index times the original logarithmic coefficient. -/
 theorem coeff_log_algebraNorm [Algebra ℚ R] {u : nonnegSubring R N}
     (hu : u - 1 ∈ posIdeal R N) (x : K) :
@@ -248,10 +251,10 @@ theorem coeff_log_algebraNorm [Algebra ℚ R] {u : nonnegSubring R N}
     trace_eq_index_smul_comap (exists_period_rescale_subtype _) (by simp),
     coeff_smul, coeff_comap, AddSubgroup.subtype_apply]
 
-/-- If the norm of a principal unit `u` (`u - 1 ∈ posIdeal R N`) over a finite-index
-subgroup agrees with `1` below `C`, the original logarithm has zero coefficient at every
-subgroup exponent of period below `C`. The coefficient ring may be any commutative
-`ℚ`-algebra, including one with zero divisors. -/
+/-- If the norm of a principal unit {lean}`u` ({lean}`u - 1 ∈ posIdeal R N`) over a finite-index
+subgroup agrees with $`1` below {lean}`C`, the original logarithm has zero coefficient at every
+subgroup exponent of period below {lean}`C`. The coefficient ring may be any commutative
+$`\mathbb{Q}`-algebra, including one with zero divisors. -/
 theorem coeff_log_eq_zero_of_algebraNorm_sub_one_mem_periodFiltration [Algebra ℚ R]
     {u : nonnegSubring R N} (hu : u - 1 ∈ posIdeal R N) {g : H} (hg : g ∈ K)
     {C : ℝ} (hC : N g < C)
@@ -272,9 +275,10 @@ theorem coeff_log_eq_zero_of_algebraNorm_sub_one_mem_periodFiltration [Algebra �
   let : HasUniqueDiv R := HasUniqueDiv.of_module_rat R
   exact (nsmul_right_injective K.index_ne_zero) (by simpa using hz)
 
-/-- **The norm of the exponential is the exponential of the trace.** Over a `ℚ`-algebra, for a
-series `a` of the positive ideal of `Nov(R, H, N)`, the norm over the Novikov series on a
-finite-index subgroup `K` satisfies `Norm (exp a) = exp (Tr a)`. -/
+/-- *The norm of the exponential is the exponential of the trace.* Over a $`\mathbb{Q}`-algebra, for
+a series {lean}`a` of the positive ideal of $`\operatorname{Nov}(R, H, N)`, the norm over the
+Novikov series on a finite-index subgroup {lean}`K` satisfies
+$`\operatorname{Norm}(\exp(a)) = \exp(\operatorname{Tr}(a))`. -/
 theorem algebraNorm_exp [Algebra ℚ R] {a : nonnegSubring R N} (ha : a ∈ posIdeal R N) :
     Algebra.norm (NovikovSeries R K (N.comp K.subtype)) (NormedSpace.exp (a : NovikovSeries R H N))
       = NormedSpace.exp

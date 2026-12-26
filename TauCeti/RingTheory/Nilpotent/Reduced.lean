@@ -8,40 +8,45 @@ module
 public import Mathlib.Data.Matrix.Basis
 public import Mathlib.RingTheory.Nilpotent.Defs
 import Mathlib.LinearAlgebra.Matrix.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced products and reduced matrix rings
 
-A product of monoids with zero is reduced exactly when every factor is (`TauCeti.isReduced_pi_iff`;
-Mathlib supplies the instance for the converse direction).  A matrix ring over a nonzero reduced
-semiring is reduced exactly when it has at most one index (`Matrix.isReduced_iff_subsingleton`):
-for `i ≠ j` the matrix unit `Eᵢⱼ` is nonzero and squares to zero.
+A product of monoids with zero is reduced exactly when every factor is
+({forward}`TauCeti.isReduced_pi_iff`; Mathlib supplies the instance for the converse direction). A
+matrix ring over a nonzero reduced semiring is reduced exactly when it has at most one index
+({forward}`Matrix.isReduced_iff_subsingleton`): for $`i \ne j` the matrix unit $`E_{ij}` is nonzero
+and squares to zero.
 
 Together these read off the shape of a reduced ring from an Artin--Wedderburn decomposition: every
 matrix block has size one.
 
 ## Main results
 
-* `TauCeti.isReduced_pi_iff`: a product of monoids with zero is reduced if and only if every factor
-  is.
-* `Matrix.subsingleton_of_isReduced`: a reduced matrix ring over a nonzero semiring has at most one
-  index.
-* `Matrix.isReduced_iff_subsingleton`: a matrix ring over a nonzero reduced semiring is reduced
-  if and only if it has at most one index.
+* {forward}`TauCeti.isReduced_pi_iff`: a product of monoids with zero is reduced if and only if
+  every factor is.
+* {forward}`Matrix.subsingleton_of_isReduced`: a reduced matrix ring over a nonzero semiring has at
+  most one index.
+* {forward}`Matrix.isReduced_iff_subsingleton`: a matrix ring over a nonzero reduced semiring is
+  reduced if and only if it has at most one index.
 
 ## Implementation notes
 
-Mathlib's `Matrix.uniqueRingEquiv` fixes the `Fintype` structure on the one-element index type to
-the one manufactured from `Unique`, so its type does not match a matrix ring formed with a given
-`Fintype` instance -- the two are equal but not definitionally so, and the multiplication of a
-matrix ring depends on which one is used.  The proof of `Matrix.isReduced_iff_subsingleton`
-therefore rewrites along `Subsingleton.elim` first.
+Mathlib's {name}`Matrix.uniqueRingEquiv` fixes the {name}`Fintype` structure on the one-element
+index type to the one manufactured from {name}`Unique`, so its type does not match a matrix ring
+formed with a given {name}`Fintype` instance -- the two are equal but not definitionally so, and the
+multiplication of a matrix ring depends on which one is used. The proof of
+{forward}`Matrix.isReduced_iff_subsingleton` therefore rewrites along {name}`Subsingleton.elim`
+first.
 -/
 
 public section
 
-/-- **A product of monoids with zero is reduced exactly when every factor is.**  A nilpotent element
-of one factor extends by zero, via `Pi.single`, to a nilpotent element of the product. -/
+/-- *A product of monoids with zero is reduced exactly when every factor is.*  A nilpotent element
+of one factor extends by zero, via {name}`Pi.single`, to a nilpotent element of the product. -/
 @[simp]
 theorem TauCeti.isReduced_pi_iff {ι : Type*} {R : ι → Type*} [∀ i, MonoidWithZero (R i)] :
     IsReduced (∀ i, R i) ↔ ∀ i, IsReduced (R i) := by
@@ -59,8 +64,8 @@ namespace Matrix
 
 variable {m A : Type*} [DecidableEq m] [Fintype m] [Semiring A] [Nontrivial A]
 
-/-- **A matrix ring of size at least two is never reduced.**  For `i ≠ j` the matrix unit `Eᵢⱼ` is
-nonzero and squares to zero, so a reduced matrix ring over a nonzero semiring has at most one
+/-- *A matrix ring of size at least two is never reduced.* For $`i \ne j` the matrix unit $`E_{ij}`
+is nonzero and squares to zero, so a reduced matrix ring over a nonzero semiring has at most one
 index. -/
 theorem subsingleton_of_isReduced [IsReduced (Matrix m m A)] : Subsingleton m := by
   refine ⟨fun i j => by_contra fun hij => ?_⟩
@@ -68,8 +73,8 @@ theorem subsingleton_of_isReduced [IsReduced (Matrix m m A)] : Subsingleton m :=
     IsReduced.eq_zero _ ⟨2, by simp [sq, Ne.symm hij]⟩
   simpa using congrFun (congrFun h0 i) j
 
-/-- **A matrix ring over a nonzero reduced semiring is reduced exactly in size at most one.**  In
-one direction this is `Matrix.subsingleton_of_isReduced`; in the other, a matrix ring on an empty
+/-- *A matrix ring over a nonzero reduced semiring is reduced exactly in size at most one.* In one
+direction this is {name}`Matrix.subsingleton_of_isReduced`; in the other, a matrix ring on an empty
 index is the zero ring, and on a one-element index it is the base semiring. -/
 @[simp]
 theorem isReduced_iff_subsingleton [IsReduced A] : IsReduced (Matrix m m A) ↔ Subsingleton m := by

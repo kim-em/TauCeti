@@ -11,48 +11,55 @@ public import TauCeti.RingTheory.MvPowerSeries.LinearMap
 
 import TauCeti.RingTheory.MvPowerSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adic completion of a finite free polynomial module
 
-Let `R` be a commutative ring, `σ` a finite set of variables and `I = (X_i | i ∈ σ)` the ideal of
-the variables of `R[X_i]`, whose adic completion is the power series ring `R⟦X_i⟧`
-(Mathlib's `MvPowerSeries.toAdicCompletionAlgEquiv`). For a finite type `ι`, this file identifies
-the `I`-adic completion of the free module `ι →₀ R[X_i]` with the module of functions
-`ι → R⟦X_i⟧` (`MvPolynomial.adicCompletionFinsuppEquiv`), and shows that the completion
-`AdicCompletion.map I f` of a polynomial linear map `f` becomes the map `f.toMvPowerSeries` with
-the same matrix, read over power series (`MvPolynomial.adicCompletionFinsuppEquiv_map`).
+Let $`R` be a commutative ring, $`\sigma` a finite set of variables and $`I = (X_i | i \in \sigma)`
+the ideal of the variables of $`R[X_i]`, whose adic completion is the power series ring
+$`R[\![X_i]\!]` (Mathlib's {name}`MvPowerSeries.toAdicCompletionAlgEquiv`). For a finite type
+$`\iota`, this file identifies the $`I`-adic completion of the free module $`\iota \to_0 R[X_i]`
+with the module of functions $`\iota \to R[\![X_i]\!]`
+({forward}`MvPolynomial.adicCompletionFinsuppEquiv`), and shows that the completion
+{name}`AdicCompletion.map` of a polynomial linear map $`f` along $`I` becomes the map
+{name}`LinearMap.toMvPowerSeries` of $`f` with the same matrix, read over power series
+({forward}`MvPolynomial.adicCompletionFinsuppEquiv_map`).
 
 So the concrete completed chains of Heegaard Floer theory, arbitrary functions from the generators
 to the power series ring, are the adic completions of the polynomial chains, and the completed
 differentials and chain maps are the adic completions of the polynomial ones. In particular the
-results on adic completions of complexes (`TauCeti.Algebra.Homology.SquareZero.AdicCompletion`,
-`TauCeti.Algebra.Homology.Hypercube.AdicCompletion`) apply to them.
+results on adic completions of complexes
+({module -checked}`TauCeti.Algebra.Homology.SquareZero.AdicCompletion`,
+{module -checked}`TauCeti.Algebra.Homology.Hypercube.AdicCompletion`) apply to them.
 
-The identification is the composite of the completion of `ι →₀ R[X_i] ≃ ι → R[X_i]`,
-Mathlib's `AdicCompletion.piEquivOfFintype` and the inverse of
-`MvPowerSeries.toAdicCompletionAlgEquiv` in each coordinate. It is semilinear over that ring
-isomorphism between the completion of `R[X_i]` and `R⟦X_i⟧`. On the image of a polynomial chain it
-reads the chain as a function to power series (`MvPolynomial.adicCompletionFinsuppEquiv_of`),
-because the inverse of `MvPowerSeries.toAdicCompletionAlgEquiv` sends the image of a polynomial to
-the polynomial read as a power series (`MvPowerSeries.toAdicCompletionAlgEquiv_symm_of`).
+The identification is the composite of the completion of
+$`(\iota \to_0 R[X_i]) \simeq (\iota \to R[X_i])`, Mathlib's {name}`AdicCompletion.piEquivOfFintype`
+and the inverse of {name}`MvPowerSeries.toAdicCompletionAlgEquiv` in each coordinate. It is
+semilinear over that ring isomorphism between the completion of $`R[X_i]` and $`R[\![X_i]\!]`. On
+the image of a polynomial chain it reads the chain as a function to power series
+({forward}`MvPolynomial.adicCompletionFinsuppEquiv_of`), because the inverse of
+{name}`MvPowerSeries.toAdicCompletionAlgEquiv` sends the image of a polynomial to the polynomial
+read as a power series ({name}`MvPowerSeries.toAdicCompletionAlgEquiv_symm_of`).
 
 ## Main definitions
 
-* `MvPolynomial.adicCompletionFinsuppEquiv`: the `I`-adic completion of `ι →₀ R[X_i]` is
-  `ι → R⟦X_i⟧`.
+* {forward}`MvPolynomial.adicCompletionFinsuppEquiv`: the $`I`-adic completion of
+  $`\iota \to_0 R[X_i]` is $`\iota \to R[\![X_i]\!]`.
 
 ## Main results
 
-* `MvPolynomial.adicCompletionFinsuppEquiv_of`: it extends reading polynomial chains as functions
-  to power series.
-* `MvPolynomial.adicCompletionFinsuppEquiv_symm_coe`: its inverse reads functions to power series
-  with polynomial values as polynomial chains in the completion.
-* `MvPolynomial.adicCompletionFinsuppEquiv_apply`: its coordinates, as completions of the
+* {forward}`MvPolynomial.adicCompletionFinsuppEquiv_of`: it extends reading polynomial chains as
+  functions to power series.
+* {forward}`MvPolynomial.adicCompletionFinsuppEquiv_symm_coe`: its inverse reads functions to power
+  series with polynomial values as polynomial chains in the completion.
+* {forward}`MvPolynomial.adicCompletionFinsuppEquiv_apply`: its coordinates, as completions of the
   coordinate projections.
-* `MvPolynomial.adicCompletionFinsuppEquiv_map`,
-  `MvPolynomial.adicCompletionFinsuppEquiv_symm_comp_toMvPowerSeries`: it carries the completion of
-  a polynomial linear map to the map with the same matrix over power series.
+* {forward}`MvPolynomial.adicCompletionFinsuppEquiv_map`,
+  {forward}`MvPolynomial.adicCompletionFinsuppEquiv_symm_comp_toMvPowerSeries`: it carries the
+  completion of a polynomial linear map to the map with the same matrix over power series.
 -/
 
 public section
@@ -65,12 +72,13 @@ variable (σ R : Type*) [Finite σ] [CommRing R] (ι : Type*) [Finite ι]
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-/-- **The adic completion of a finite free polynomial module.** The adic completion of
-`ι →₀ R[X_i]` along the ideal of the variables is the module of functions `ι → R⟦X_i⟧`, semilinearly
-over the isomorphism between the completion of `R[X_i]` and `R⟦X_i⟧`. It reads polynomial chains
-as functions to power series (`MvPolynomial.adicCompletionFinsuppEquiv_of`) and carries completed
-polynomial maps to the maps with the same matrices over power series
-(`MvPolynomial.adicCompletionFinsuppEquiv_map`). -/
+/-- *The adic completion of a finite free polynomial module.* The adic completion of
+$`\iota \to_0 R[X_i]` along the ideal of the variables is the module of functions
+$`\iota \to R[\![X_i]\!]`, semilinearly over the isomorphism between the completion of $`R[X_i]` and
+$`R[\![X_i]\!]`. It reads polynomial chains as functions to power series
+({forward}`MvPolynomial.adicCompletionFinsuppEquiv_of`) and carries completed polynomial maps to the
+maps with the same matrices over power series
+({forward}`MvPolynomial.adicCompletionFinsuppEquiv_map`). -/
 noncomputable def adicCompletionFinsuppEquiv :
     AdicCompletion (idealOfVars σ R) (ι →₀ MvPolynomial σ R) ≃ₛₗ[
       ((toAdicCompletionAlgEquiv σ R).symm.toRingEquiv :
@@ -89,8 +97,8 @@ noncomputable def adicCompletionFinsuppEquiv :
 
 variable {σ R ι}
 
-/-- The coordinate at `i` of the identification is the completion of the coordinate projection,
-followed by the inverse of `MvPowerSeries.toAdicCompletionAlgEquiv`. -/
+/-- The coordinate at {lean}`i` of the identification is the completion of the coordinate
+projection, followed by the inverse of {name}`MvPowerSeries.toAdicCompletionAlgEquiv`. -/
 theorem adicCompletionFinsuppEquiv_apply
     (x : AdicCompletion (idealOfVars σ R) (ι →₀ MvPolynomial σ R)) (i : ι) :
     adicCompletionFinsuppEquiv σ R ι x i = (toAdicCompletionAlgEquiv σ R).symm
@@ -101,7 +109,7 @@ theorem adicCompletionFinsuppEquiv_apply
     LinearMap.coe_mk, AddHom.coe_mk, AdicCompletion.piEquivOfFintype_apply, AdicCompletion.pi,
     LinearMap.pi_apply, AdicCompletion.congr_apply, ← AdicCompletion.map_comp_apply]
 
-/-- **The identification reads polynomial chains as functions to power series.** -/
+/-- *The identification reads polynomial chains as functions to power series.* -/
 @[simp]
 theorem adicCompletionFinsuppEquiv_of (p : ι →₀ MvPolynomial σ R) :
     adicCompletionFinsuppEquiv σ R ι (AdicCompletion.of (idealOfVars σ R) _ p) =
@@ -118,7 +126,8 @@ theorem adicCompletionFinsuppEquiv_symm_coe (p : ι →₀ MvPolynomial σ R) :
       AdicCompletion.of (idealOfVars σ R) _ p := by
   rw [LinearEquiv.symm_apply_eq, adicCompletionFinsuppEquiv_of]
 
-/-- The image of the basis vector `single i 1` is the basis vector `Pi.single i 1`. -/
+/-- The image of the basis vector {name}`Finsupp.single` $`i` $`1` is the basis vector
+{name}`Pi.single` $`i` $`1`. -/
 @[simp]
 theorem adicCompletionFinsuppEquiv_of_single [DecidableEq ι] (i : ι) :
     adicCompletionFinsuppEquiv σ R ι (AdicCompletion.of _ _ (Finsupp.single i 1)) =
@@ -126,7 +135,7 @@ theorem adicCompletionFinsuppEquiv_of_single [DecidableEq ι] (i : ι) :
   rw [adicCompletionFinsuppEquiv_of, coe_finsupp_single, MvPolynomial.coe_one]
 
 /-- Every element of the completion is the combination, with completed coefficients, of the images
-of the basis vectors `single i 1`. -/
+of the basis vectors {name}`Finsupp.single` $`i` $`1`. -/
 private theorem eq_sum_smul_of_single [Fintype ι]
     (x : AdicCompletion (idealOfVars σ R) (ι →₀ MvPolynomial σ R)) :
     x = ∑ i, toAdicCompletionAlgEquiv σ R (adicCompletionFinsuppEquiv σ R ι x i) •
@@ -140,9 +149,9 @@ private theorem eq_sum_smul_of_single [Fintype ι]
   simp only [Finset.sum_apply, Pi.smul_apply, Pi.single_apply, smul_eq_mul, mul_ite, mul_one,
     mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
 
-/-- **Completed maps are the maps over power series.** The identification carries the completion
-of a polynomial linear map `f` between finite free modules to `f.toMvPowerSeries`, the map with
-the same matrix read over power series. -/
+/-- *Completed maps are the maps over power series.* The identification carries the completion of a
+polynomial linear map {lean}`f` between finite free modules to {lean}`f.toMvPowerSeries`, the map
+with the same matrix read over power series. -/
 theorem adicCompletionFinsuppEquiv_map [Fintype ι] {κ : Type*} [Finite κ]
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] κ →₀ MvPolynomial σ R)
     (x : AdicCompletion (idealOfVars σ R) (ι →₀ MvPolynomial σ R)) :
@@ -156,9 +165,9 @@ theorem adicCompletionFinsuppEquiv_map [Fintype ι] {κ : Type*} [Finite κ]
   simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, LinearMap.toMvPowerSeries_apply,
     mul_comm]
 
-/-- The inverse of the identification intertwines `f.toMvPowerSeries` with the completion of `f`:
-the completed maps between the completions of finite free polynomial modules are the maps with the
-same matrices over power series. -/
+/-- The inverse of the identification intertwines {lean}`f.toMvPowerSeries` with the completion of
+{lean}`f`: the completed maps between the completions of finite free polynomial modules are the maps
+with the same matrices over power series. -/
 theorem adicCompletionFinsuppEquiv_symm_comp_toMvPowerSeries [Fintype ι] {κ : Type*} [Finite κ]
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] κ →₀ MvPolynomial σ R) :
     (adicCompletionFinsuppEquiv σ R κ).symm.toLinearMap ∘ₛₗ f.toMvPowerSeries =

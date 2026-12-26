@@ -11,106 +11,117 @@ public import TauCeti.Data.Matrix.OrientationChange
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
 public import TauCeti.RingTheory.NovikovSeries.Grading
 public import TauCeti.RingTheory.NovikovSeries.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite parity complex of an index-graded Novikov matrix
 
-Let `H` be the deck group of an abelian covering, `N : H →+ ℝ` a period homomorphism and
-`ψ : H →+ ℤ` an index character: moving a lift of a generator by the deck transformation `h`
-changes its integer degree by `ψ h`. A Floer–Novikov complex over the covering has finitely many
-generators `ι`, each with a reference lift of degree `deg i`, and a differential matrix
-`D : Matrix ι ι (Nov(R, H, N))`, read by rows, whose entries are homogeneous for `ψ`: the
-coefficient of `e^h` in `D i k` counts trajectories from the lift of `i` to the lift `e^h · k`,
-of degree `deg k + ψ h = deg i + 1`, so `D i k` has `ψ`-degree `deg i + 1 - deg k`.
+Let $`H` be the deck group of an abelian covering, `N : H →+ ℝ` a period homomorphism and
+`ψ : H →+ ℤ` an index character: moving a lift of a generator by the deck transformation $`h`
+changes its integer degree by $`\psi h`. A Floer–Novikov complex over the covering has finitely many
+generators $`\iota`, each with a reference lift of degree $`\deg i`, and a differential matrix
+`D : Matrix ι ι (Nov(R, H, N))`, read by rows, whose entries are homogeneous for $`\psi`: the
+coefficient of $`e^h` in `D i k` counts trajectories from the lift of $`i` to the lift
+$`e^h \cdot k`, of degree $`\deg k + \psi h = \deg i + 1`, so `D i k` has $`\psi`-degree
+$`\deg i + 1 - \deg k`.
 
-When `ψ ≠ 0` this is not a complex of finite rank in each degree over the Novikov ring of `H`.
-Over the Novikov ring `Nov(R, K, N|K)` of the kernel `K = ker ψ` it is an integer-graded complex
-with infinitely many generators `e^(j g) · i`, periodic under the deck transformation `g` of a
-generator `ψ g` of the image of `ψ`. Dividing out this periodicity gives a finite complex graded
-by the parity of the degrees. This file constructs it.
+When $`\psi \ne 0` this is not a complex of finite rank in each degree over the Novikov ring of
+$`H`. Over the Novikov ring `Nov(R, K, N|K)` of the kernel $`K = \ker \psi` it is an integer-graded
+complex with infinitely many generators $`e^{j g} \cdot i`, periodic under the deck transformation
+$`g` of a generator $`\psi g` of the image of $`\psi`. Dividing out this periodicity gives a finite
+complex graded by the parity of the degrees. This file constructs it.
 
-Fix `g : H` whose index `ψ g` divides every index (`∀ h, ψ g ∣ ψ h`). When `ψ = 0` every `g`
-qualifies, `ψ g = 0`, and no positive generator is chosen. A Novikov series of degree `d` is
-moved to degree `0` by the deck monomial `e^(-(d / ψ g) g)`, and restricted to `K`
-(`TauCeti.NovikovSeries.shiftToKer`). This is additive and multiplicative on homogeneous series
-(`TauCeti.NovikovSeries.shiftToKer_mul`), since the lifts `(d / ψ g) g` of degrees add. The
-**parity matrix** of `D` (`TauCeti.NovikovSeries.parityMatrix`) applies it to each entry `D i k`
-in its degree `deg i + 1 - deg k`. Its square vanishes when `D * D = 0`
-(`TauCeti.NovikovSeries.parityMatrix_mul_self_eq_zero`). When every index is even it raises the
-parity of the degrees by one
-(`TauCeti.NovikovSeries.intCast_deg_eq_add_one_of_parityMatrix_ne_zero`), so it is the
+Fix $`g : H` whose index $`\psi g` divides every index (`∀ h, ψ g ∣ ψ h`). When $`\psi = 0` every
+$`g` qualifies, $`\psi g = 0`, and no positive generator is chosen. A Novikov series of degree $`d`
+is moved to degree $`0` by the deck monomial $`e^{-(d / \psi g) g}`, and restricted to $`K`
+({forward}`TauCeti.NovikovSeries.shiftToKer`). This is additive and multiplicative on homogeneous
+series ({forward}`TauCeti.NovikovSeries.shiftToKer_mul`), since the lifts $`(d / \psi g) g` of
+degrees add. The *parity matrix* of $`D` ({forward}`TauCeti.NovikovSeries.parityMatrix`) applies it
+to each entry `D i k` in its degree $`\deg i + 1 - \deg k`. Its square vanishes when
+$`D \cdot D = 0` ({forward}`TauCeti.NovikovSeries.parityMatrix_mul_self_eq_zero`). When every index
+is even it raises the parity of the degrees by one
+({forward}`TauCeti.NovikovSeries.intCast_deg_eq_add_one_of_parityMatrix_ne_zero`), so it is the
 differential of a two-periodic complex of free `Nov(R, K, N|K)`-modules, with even and odd terms
-spanned by the generators of even and odd degree (`TauCeti.NovikovSeries.parityComplex`). This
-finite based parity complex is intended as the input to the Floer–Novikov torsion of a
-symplectomorphism, read in the field components of the total quotient ring of `Nov(R, K, N|K)`;
-that torsion is `TauCeti.NovikovSeries.parityComplexTorsion`, in
-`TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion`.
+spanned by the generators of even and odd degree ({forward}`TauCeti.NovikovSeries.parityComplex`).
+This finite based parity complex is intended as the input to the Floer–Novikov torsion of a
+symplectomorphism, read in the field components of the total quotient ring of `Nov(R, K, N|K)`; that
+torsion is `TauCeti.NovikovSeries.parityComplexTorsion`, in
+{module -checked}`TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion`.
 
 The choices behind the parity complex change it as follows.
 
-* **Reference lifts.** Moving the reference lift of each generator `i` by a deck transformation
-  `s i` changes its degree by `ψ (s i)` and conjugates `D` by the diagonal monomials `e^(s i)`.
-  The parity matrix is then conjugated by the monomials `e^(ρ (s i))`, where
-  `ρ : H →+ K`, `ρ s = s - (ψ s / ψ g) g`, is the retraction onto `K` along `g`
-  (`AddMonoidHom.kerRetraction`, `TauCeti.NovikovSeries.parityMatrix_diagonal_mul_mul_diagonal`).
-  So the parity complexes are isomorphic, by an isomorphism rescaling each basis vector by a deck
-  monomial (`TauCeti.NovikovSeries.parityComplexLiftChangeIso`).
-* **The generator `g`.** Replacing `g` by `-g` changes nothing
-  (`TauCeti.NovikovSeries.parityMatrix_neg_generator`). Replacing it by `g + k₀` with `k₀ ∈ K`,
-  the other choice with the same index, multiplies the entry `(i, k)` by the monomial
-  `e^(-(j k₀))` with `j = (deg i + 1 - deg k) / ψ g`
-  (`TauCeti.NovikovSeries.parityMatrix_add_ker`). When `ψ g > 0` and the degrees lie in a
-  fundamental interval `0 ≤ deg i < ψ g`, on the nonzero entries (where
-  `ψ g ∣ deg i + 1 - deg k`) `j` is `0` or `1`. It is `1` exactly on the entries wrapping around
-  the interval, with `deg i = ψ g - 1` and `deg k = 0`, where the factor is `e^(-k₀)`: the rows
-  at the generators of degree `ψ g - 1` are multiplied by `e^(-k₀)`
-  (`TauCeti.NovikovSeries.parityMatrix_add_ker_of_mem_Ico`). So this is not a change of basis in
-  general; its effect on the torsion is
+* *Reference lifts.* Moving the reference lift of each generator $`i` by a deck transformation `s i`
+  changes its degree by `ψ (s i)` and conjugates $`D` by the diagonal monomials $`e^{s i}`. The
+  parity matrix is then conjugated by the monomials `e^(ρ (s i))`, where `ρ : H →+ K`,
+  $`\rho s = s - (\psi s / \psi g) g`, is the retraction onto $`K` along $`g`
+  ({name}`AddMonoidHom.kerRetraction`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_diagonal_mul_mul_diagonal`). So the parity complexes
+  are isomorphic, by an isomorphism rescaling each basis vector by a deck monomial
+  ({forward}`TauCeti.NovikovSeries.parityComplexLiftChangeIso`).
+* *The generator $`g`.* Replacing $`g` by $`-g` changes nothing
+  ({forward}`TauCeti.NovikovSeries.parityMatrix_neg_generator`). Replacing it by $`g + k_0` with
+  $`k_0 \in K`, the other choice with the same index, multiplies the entry $`(i, k)` by the monomial
+  $`e^{-(j k_0)}` with $`j = (\deg i + 1 - \deg k) / \psi g`
+  ({forward}`TauCeti.NovikovSeries.parityMatrix_add_ker`). When $`\psi g > 0` and the degrees lie in
+  a fundamental interval $`0 \le \deg i < \psi g`, on the nonzero entries (where
+  $`\psi g \mid \deg i + 1 - \deg k`) $`j` is $`0` or $`1`. It is $`1` exactly on the entries
+  wrapping around the interval, with $`\deg i = \psi g - 1` and $`\deg k = 0`, where the factor is
+  $`e^{-k_0}`: the rows at the generators of degree $`\psi g - 1` are multiplied by $`e^{-k_0}`
+  ({forward}`TauCeti.NovikovSeries.parityMatrix_add_ker_of_mem_Ico`). So this is not a change of
+  basis in general; its effect on the torsion is
   `TauCeti.NovikovSeries.exists_mk_parityComplexTorsion_add_ker`.
-* **Orientations.** Reversing the orientations of the generators `i` with `ε i = -1` multiplies
-  the entry `(i, k)` of `D` by the sign `ε i * ε k` (`Matrix.orientationChange`), and the parity
-  matrix changes in the same way (`TauCeti.NovikovSeries.parityMatrix_orientationChange`).
-* **Index shifts.** Shifting every degree by the same integer does not change the parity matrix
-  (`TauCeti.NovikovSeries.parityMatrix_add_const`).
-* **The order of the generators.** Reindexing the generators reindexes the parity matrix
-  (`TauCeti.NovikovSeries.parityMatrix_submatrix`).
+* *Orientations.* Reversing the orientations of the generators $`i` with $`\varepsilon i = -1`
+  multiplies the entry $`(i, k)` of $`D` by the sign $`\varepsilon(i) \cdot \varepsilon(k)`
+  ({name}`Matrix.orientationChange`), and the parity matrix changes in the same way
+  ({forward}`TauCeti.NovikovSeries.parityMatrix_orientationChange`).
+* *Index shifts.* Shifting every degree by the same integer does not change the parity matrix
+  ({forward}`TauCeti.NovikovSeries.parityMatrix_add_const`).
+* *The order of the generators.* Reindexing the generators reindexes the parity matrix
+  ({forward}`TauCeti.NovikovSeries.parityMatrix_submatrix`).
 
-When `ψ = 0`, every `g` qualifies and a nonzero entry of the parity matrix raises the integer
-degrees by one
-(`TauCeti.NovikovSeries.deg_eq_add_one_of_parityMatrix_ne_zero_of_eq_zero`): the parity matrix
-satisfies the degree condition of an integer-graded differential, whose degrees the parity
-complex reads modulo two.
+When $`\psi = 0`, every $`g` qualifies and a nonzero entry of the parity matrix raises the integer
+degrees by one ({forward}`TauCeti.NovikovSeries.deg_eq_add_one_of_parityMatrix_ne_zero_of_eq_zero`):
+the parity matrix satisfies the degree condition of an integer-graded differential, whose degrees
+the parity complex reads modulo two.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.shiftToKer ψ g d`: a series of degree `d` moved to degree `0` and
-  restricted to `ker ψ`.
+* `TauCeti.NovikovSeries.shiftToKer ψ g d`: a series of degree $`d` moved to degree $`0` and
+  restricted to $`\ker \psi`.
 * `TauCeti.NovikovSeries.parityMatrix ψ g deg D`: the parity matrix of an index-graded matrix.
-* `TauCeti.NovikovSeries.parityComplex`: the finite based parity complex over `Nov(R, K, N|K)`.
+* {forward}`TauCeti.NovikovSeries.parityComplex`: the finite based parity complex over
+  `Nov(R, K, N|K)`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.shiftToKer_mul`: `shiftToKer` is multiplicative on homogeneous series.
-* `TauCeti.NovikovSeries.isUnit_shiftToKer`, `TauCeti.NovikovSeries.shiftToKer_inverse`: it sends
-  homogeneous units to units, and their inverses to the inverses.
-* `TauCeti.NovikovSeries.single_mul_algebraMap_shiftToKer`: a homogeneous series is recovered
-  from its image under `shiftToKer`.
-* `TauCeti.NovikovSeries.parityMatrix_mul_self_eq_zero`: the parity matrix squares to zero.
-* `TauCeti.NovikovSeries.intCast_deg_eq_add_one_of_parityMatrix_ne_zero_of_dvd`: the parity matrix
-  raises degrees by one modulo every common divisor of the indices.
-* `TauCeti.NovikovSeries.intCast_deg_eq_add_one_of_parityMatrix_ne_zero`: for even indices the
-  parity matrix changes the parity of degrees.
-* `TauCeti.NovikovSeries.parityMatrix_diagonal_mul_mul_diagonal`,
-  `TauCeti.NovikovSeries.parityMatrix_neg_generator`,
-  `TauCeti.NovikovSeries.parityMatrix_add_ker`,
-  `TauCeti.NovikovSeries.parityMatrix_add_ker_of_mem_Ico`,
-  `TauCeti.NovikovSeries.parityMatrix_orientationChange`,
-  `TauCeti.NovikovSeries.parityMatrix_add_const`, `TauCeti.NovikovSeries.parityMatrix_submatrix`:
-  the parity matrix under changes of the reference lifts, of the generator `g`, of the
-  orientations, of the index shift and of the order of the generators.
-* `TauCeti.NovikovSeries.shiftToKer_map`, `TauCeti.NovikovSeries.parityMatrix_map_mapRingHom`:
-  changing the coefficients commutes with `shiftToKer` and with the parity matrix.
-* `TauCeti.NovikovSeries.parityComplexLiftChangeIso`: changing the reference lifts gives an
+* {forward}`TauCeti.NovikovSeries.shiftToKer_mul`:
+  {forward (full := TauCeti.NovikovSeries.shiftToKer)}`shiftToKer` is multiplicative on homogeneous
+  series.
+* {forward}`TauCeti.NovikovSeries.isUnit_shiftToKer`,
+  {forward}`TauCeti.NovikovSeries.shiftToKer_inverse`: it sends homogeneous units to units, and
+  their inverses to the inverses.
+* {forward}`TauCeti.NovikovSeries.single_mul_algebraMap_shiftToKer`: a homogeneous series is
+  recovered from its image under {forward (full := TauCeti.NovikovSeries.shiftToKer)}`shiftToKer`.
+* {forward}`TauCeti.NovikovSeries.parityMatrix_mul_self_eq_zero`: the parity matrix squares to zero.
+* {forward}`TauCeti.NovikovSeries.intCast_deg_eq_add_one_of_parityMatrix_ne_zero_of_dvd`: the parity
+  matrix raises degrees by one modulo every common divisor of the indices.
+* {forward}`TauCeti.NovikovSeries.intCast_deg_eq_add_one_of_parityMatrix_ne_zero`: for even indices
+  the parity matrix changes the parity of degrees.
+* {forward}`TauCeti.NovikovSeries.parityMatrix_diagonal_mul_mul_diagonal`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_neg_generator`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_add_ker`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_add_ker_of_mem_Ico`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_orientationChange`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_add_const`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_submatrix`: the parity matrix under changes of the
+  reference lifts, of the generator $`g`, of the orientations, of the index shift and of the order
+  of the generators.
+* {forward}`TauCeti.NovikovSeries.shiftToKer_map`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_map_mapRingHom`: changing the coefficients commutes
+  with {forward (full := TauCeti.NovikovSeries.shiftToKer)}`shiftToKer` and with the parity matrix.
+* {forward}`TauCeti.NovikovSeries.parityComplexLiftChangeIso`: changing the reference lifts gives an
   isomorphic parity complex.
 
 ## References
@@ -139,10 +150,11 @@ variable [CommSemiring R]
 
 section ShiftToKer
 
-/-- Move a Novikov series of `ψ`-degree `d` to degree `0` by the deck monomial
-`e^(-(d / ψ g) g)`, and restrict it to the kernel of `ψ`. On series of degree `d` with `ψ g ∣ d`
-this sends the homogeneous series of degree `d` to Novikov series on `ker ψ`; its coefficient at
-`k` is the coefficient at `(d / ψ g) g + k` (`coeff_shiftToKer`). -/
+/-- Move a Novikov series of {lean}`ψ`-degree {lean}`d` to degree $`0` by the deck monomial
+$`e^{-(d / \psi g) g}`, and restrict it to the kernel of {lean}`ψ`. On series of degree {lean}`d`
+with {lean}`ψ g ∣ d` this sends the homogeneous series of degree {lean}`d` to Novikov series on
+$`\ker \psi`; its coefficient at $`k` is the coefficient at $`(d / \psi g) g + k`
+({forward}`coeff_shiftToKer`). -/
 def shiftToKer (g : H) (d : ℤ) :
     NovikovSeries R H N →+ NovikovSeries R ψ.ker (N.comp ψ.ker.subtype) :=
   (comap ψ.ker.subtype (exists_period_rescale_subtype ψ.ker)
@@ -156,8 +168,8 @@ theorem coeff_shiftToKer (g : H) (d : ℤ) (a : NovikovSeries R H N) (k : ψ.ker
 
 variable {ψ}
 
-/-- A series of degree `d` with `ψ g ∣ d`, moved by `e^(-(d / ψ g) g)`, is supported on
-`ker ψ`. -/
+/-- A series of degree {lean}`d` with {lean}`ψ g ∣ d`, moved by $`e^{-(d / \psi g) g}`, is supported
+on $`\ker \psi`. -/
 theorem support_single_mul_subset_ker {g : H} {d : ℤ} (hd : ψ g ∣ d) {a : NovikovSeries R H N}
     (ha : a ∈ gradeBy R N ψ d) :
     (single (-((d / ψ g) • g)) (1 : R) * a).support ⊆ (ψ.ker : Set H) := by
@@ -167,15 +179,16 @@ theorem support_single_mul_subset_ker {g : H} {d : ℤ} (hd : ψ g ∣ d) {a : N
   rw [map_add, map_zsmul, smul_eq_mul, Int.ediv_mul_cancel hd, add_eq_left] at hψ
   exact hψ
 
-/-- If `ψ g` divides every index, a homogeneous series whose degree `ψ g` does not divide is
-zero. -/
+/-- If {lean}`ψ g` divides every index, a homogeneous series whose degree {lean}`ψ g` does not
+divide is zero. -/
 theorem eq_zero_of_mem_gradeBy_of_not_dvd {g : H} (hg : ∀ h, ψ g ∣ ψ h) {d : ℤ}
     (hd : ¬ψ g ∣ d) {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N ψ d) : a = 0 := by
   rwa [gradeBy_eq_bot fun ⟨h, hh⟩ ↦ hd (hh ▸ hg h), Submodule.mem_bot] at ha
 
-/-- **Multiplicativity.** On a homogeneous series `a` whose degree `d` is divisible by `ψ g`,
-moving to degree `0` and restricting to `ker ψ` is multiplicative: the lifts `(d / ψ g) g` and
-`(d' / ψ g) g` of `d` and of any `d'` add up to the lift of `d + d'`. -/
+/-- *Multiplicativity.* On a homogeneous series {lean}`a` whose degree {lean}`d` is divisible by
+{lean}`ψ g`, moving to degree $`0` and restricting to $`\ker \psi` is multiplicative: the lifts
+$`(d / \psi g) g` and $`(d' / \psi g) g` of {lean}`d` and of any {lean}`d'` add up to the lift of
+$`d + d'`. -/
 theorem shiftToKer_mul {g : H} {d : ℤ} (hd : ψ g ∣ d) {a : NovikovSeries R H N}
     (ha : a ∈ gradeBy R N ψ d) (d' : ℤ) (b : NovikovSeries R H N) :
     shiftToKer ψ g (d + d') (a * b) = shiftToKer ψ g d a * shiftToKer ψ g d' b := by
@@ -188,9 +201,9 @@ theorem shiftToKer_mul {g : H} {d : ℤ} (hd : ψ g ∣ d) {a : NovikovSeries R 
   conv_lhs => rw [← hx]
   rw [comap_subtype_algebraMap_mul]
 
-/-- **Multiplicativity for every degree.** If `ψ g` divides every index, moving to degree `0` and
-restricting to `ker ψ` is multiplicative on a homogeneous series `a` of any degree `d`: when
-`ψ g` does not divide `d`, the series `a` is zero. -/
+/-- *Multiplicativity for every degree.* If {lean}`ψ g` divides every index, moving to degree $`0`
+and restricting to $`\ker \psi` is multiplicative on a homogeneous series {lean}`a` of any degree
+{lean}`d`: when {lean}`ψ g` does not divide {lean}`d`, the series {lean}`a` is zero. -/
 theorem shiftToKer_mul_of_mem_gradeBy {g : H} (hg : ∀ h, ψ g ∣ ψ h) {d : ℤ}
     {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N ψ d) (d' : ℤ) (b : NovikovSeries R H N) :
     shiftToKer ψ g (d + d') (a * b) = shiftToKer ψ g d a * shiftToKer ψ g d' b := by
@@ -198,8 +211,9 @@ theorem shiftToKer_mul_of_mem_gradeBy {g : H} (hg : ∀ h, ψ g ∣ ψ h) {d : �
   · exact shiftToKer_mul hd ha d' b
   · simp [eq_zero_of_mem_gradeBy_of_not_dvd hg hd ha]
 
-/-- **Reconstruction.** A homogeneous series `a` of degree `d`, with `ψ g ∣ d`, is recovered from
-its shift to `ker ψ` by moving it back with the deck monomial `e^((d / ψ g) g)`. -/
+/-- *Reconstruction.* A homogeneous series {lean}`a` of degree {lean}`d`, with {lean}`ψ g ∣ d`, is
+recovered from its shift to $`\ker \psi` by moving it back with the deck monomial
+$`e^{(d / \psi g) g}`. -/
 theorem single_mul_algebraMap_shiftToKer {g : H} {d : ℤ} (hd : ψ g ∣ d)
     {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N ψ d) :
     single ((d / ψ g) • g) 1 * algebraMap _ (NovikovSeries R H N) (shiftToKer ψ g d a) = a := by
@@ -208,14 +222,14 @@ theorem single_mul_algebraMap_shiftToKer {g : H} {d : ℤ} (hd : ψ g ∣ d)
   simp [hx, ← mul_assoc, single_mul_single, single_zero_one]
 
 variable (ψ) in
-/-- On the series of `ker ψ`, in degree `0`, moving to degree `0` and restricting to `ker ψ` is
-the identity. -/
+/-- On the series of $`\ker \psi`, in degree $`0`, moving to degree $`0` and restricting to
+$`\ker \psi` is the identity. -/
 @[simp]
 theorem shiftToKer_zero_algebraMap (g : H) (b : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) :
     shiftToKer ψ g 0 (algebraMap _ (NovikovSeries R H N) b) = b := by
   simp [shiftToKer, single_zero_one]
 
-/-- A series on `ker ψ` has `ψ`-degree `0`. -/
+/-- A series on $`\ker \psi` has {lean}`ψ`-degree $`0`. -/
 theorem algebraMap_mem_gradeBy_zero (v : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) :
     algebraMap _ (NovikovSeries R H N) v ∈ gradeBy R N ψ 0 := by
   refine mem_gradeBy_iff.2 fun _ hh ↦ Set.mem_singleton_iff.2 ?_
@@ -224,14 +238,15 @@ theorem algebraMap_mem_gradeBy_zero (v : NovikovSeries R ψ.ker (N.comp ψ.ker.s
     (coeff_algebraMap_addSubgroup_of_notMem v (mt AddMonoidHom.mem_ker.1 hψh))
 
 variable (ψ) in
-/-- On the unit, in degree `0`, moving to degree `0` and restricting to `ker ψ` gives the unit. -/
+/-- On the unit, in degree $`0`, moving to degree $`0` and restricting to $`\ker \psi` gives the
+unit. -/
 @[simp]
 theorem shiftToKer_zero_one (g : H) :
     shiftToKer ψ g 0 (1 : NovikovSeries R H N) = 1 := by
   simpa using shiftToKer_zero_algebraMap (R := R) (N := N) ψ g 1
 
-/-- A homogeneous unit `a` of degree `d`, moved to degree `0`, times its inverse, moved from degree
-`-d` to degree `0`, is `1`. -/
+/-- A homogeneous unit {lean}`a` of degree {lean}`d`, moved to degree $`0`, times its inverse, moved
+from degree $`-d` to degree $`0`, is $`1`. -/
 private theorem shiftToKer_mul_shiftToKer_inverse {g : H} (hg : ∀ h, ψ g ∣ ψ h) {d : ℤ}
     {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N ψ d) (hu : IsUnit a) :
     shiftToKer ψ g d a * shiftToKer ψ g (-d) (Ring.inverse a) = 1 := by
@@ -241,14 +256,14 @@ private theorem shiftToKer_mul_shiftToKer_inverse {g : H} (hg : ∀ h, ψ g ∣ 
   have hd : ψ g ∣ d := by_contra fun hd ↦ hu.ne_zero (eq_zero_of_mem_gradeBy_of_not_dvd hg hd ha)
   rw [← shiftToKer_mul hd ha, add_neg_cancel, Ring.mul_inverse_cancel _ hu, shiftToKer_zero_one]
 
-/-- Moving a homogeneous unit to degree `0` and restricting it to `ker ψ` gives a unit. -/
+/-- Moving a homogeneous unit to degree $`0` and restricting it to $`\ker \psi` gives a unit. -/
 theorem isUnit_shiftToKer {g : H} (hg : ∀ h, ψ g ∣ ψ h) {d : ℤ} {a : NovikovSeries R H N}
     (ha : a ∈ gradeBy R N ψ d) (hu : IsUnit a) : IsUnit (shiftToKer ψ g d a) :=
   IsUnit.of_mul_eq_one _ (shiftToKer_mul_shiftToKer_inverse hg ha hu)
 
-/-- **The inverse of a homogeneous unit.** The inverse of a homogeneous unit `a` of degree `d`,
-homogeneous of degree `-d` (`TauCeti.NovikovSeries.inverse_mem_gradeBy`), moved to degree `0` and
-restricted to `ker ψ`, is the inverse of `a` moved to degree `0`. -/
+/-- *The inverse of a homogeneous unit.* The inverse of a homogeneous unit {lean}`a` of degree
+{lean}`d`, homogeneous of degree $`-d` ({name}`TauCeti.NovikovSeries.inverse_mem_gradeBy`), moved to
+degree $`0` and restricted to $`\ker \psi`, is the inverse of {lean}`a` moved to degree $`0`. -/
 theorem shiftToKer_inverse {g : H} (hg : ∀ h, ψ g ∣ ψ h) {d : ℤ} {a : NovikovSeries R H N}
     (ha : a ∈ gradeBy R N ψ d) (hu : IsUnit a) :
     shiftToKer ψ g (-d) (Ring.inverse a) = Ring.inverse (shiftToKer ψ g d a) := by
@@ -256,15 +271,15 @@ theorem shiftToKer_inverse {g : H} (hg : ∀ h, ψ g ∣ ψ h) {d : ℤ} {a : No
     ← Ring.inverse_mul_cancel _ (isUnit_shiftToKer hg ha hu), mul_assoc,
     shiftToKer_mul_shiftToKer_inverse hg ha hu, mul_one]
 
-/-- Replacing `g` by `-g` does not change `shiftToKer`. -/
+/-- Replacing {lean}`g` by $`-g` does not change {name}`shiftToKer`. -/
 @[simp]
 theorem shiftToKer_neg_generator (g : H) (d : ℤ) (a : NovikovSeries R H N) :
     shiftToKer ψ (-g) d a = shiftToKer ψ g d a := by
   ext k
   simp
 
-/-- Replacing `g` by `g + k₀`, with `k₀ ∈ ker ψ`, multiplies `shiftToKer` in degree `d` by the
-monomial `e^(-(d / ψ g) k₀)`. -/
+/-- Replacing {lean}`g` by $`g + k_0`, with $`k_0 \in \ker \psi`, multiplies {name}`shiftToKer` in
+degree {lean}`d` by the monomial $`e^{-(d / \psi g) k_0}`. -/
 theorem shiftToKer_add_ker (g : H) (k₀ : ψ.ker) (d : ℤ) (a : NovikovSeries R H N) :
     shiftToKer ψ (g + k₀) d a = single (-((d / ψ g) • k₀)) 1 * shiftToKer ψ g d a := by
   ext k
@@ -273,9 +288,9 @@ theorem shiftToKer_add_ker (g : H) (k₀ : ψ.ker) (d : ℤ) (a : NovikovSeries 
     AddSubgroup.coe_add, AddSubgroup.coe_zsmul, smul_add, add_assoc]
 
 variable (ψ) in
-/-- **Changing coefficients commutes with `shiftToKer`.** Applying an additive map `ρ` to the
-coefficients of a series and then moving it to degree `0` and restricting it to `ker ψ` is the same
-as doing so first and then applying `ρ`. -/
+/-- *Changing coefficients commutes with {name}`shiftToKer`.* Applying an additive map {lean}`ρ` to
+the coefficients of a series and then moving it to degree $`0` and restricting it to $`\ker \psi` is
+the same as doing so first and then applying {lean}`ρ`. -/
 @[simp]
 theorem shiftToKer_map {S : Type*} [CommSemiring S] (ρ : R →+ S) (g : H) (d : ℤ)
     (a : NovikovSeries R H N) :
@@ -290,9 +305,9 @@ section Retraction
 
 variable (g : H) (hg : ∀ h, ψ g ∣ ψ h)
 
-/-- Multiplying a series of degree `d` by the monomial `r e^s` multiplies its shift to
-`ker ψ` by `r e^(ρ s)`, for the retraction `ρ` of `H` onto `ker ψ` along `g`
-(`AddMonoidHom.kerRetraction`). -/
+/-- Multiplying a series of degree {lean}`d` by the monomial $`r e^s` multiplies its shift to
+$`\ker \psi` by $`r e^{\rho s}`, for the retraction $`\rho` of {lean}`H` onto $`\ker \psi` along
+{lean}`g` ({name}`AddMonoidHom.kerRetraction`). -/
 theorem shiftToKer_single_mul (s : H) (r : R) (d : ℤ) (a : NovikovSeries R H N) :
     shiftToKer ψ g (ψ s + d) (single s r * a) =
       single (ψ.kerRetraction g hg s) r * shiftToKer ψ g d a := by
@@ -302,14 +317,14 @@ theorem shiftToKer_single_mul (s : H) (r : R) (d : ℤ) (a : NovikovSeries R H N
   congr 2
   abel
 
-/-- Multiplying a series of degree `d` on the right by the monomial `r e^s` multiplies its shift
-to `ker ψ` by `r e^(ρ s)`. -/
+/-- Multiplying a series of degree {lean}`d` on the right by the monomial $`r e^s` multiplies its
+shift to $`\ker \psi` by $`r e^{\rho s}`. -/
 theorem shiftToKer_mul_single (s : H) (r : R) (d : ℤ) (a : NovikovSeries R H N) :
     shiftToKer ψ g (d + ψ s) (a * single s r) =
       shiftToKer ψ g d a * single (ψ.kerRetraction g hg s) r := by
   rw [add_comm, mul_comm, shiftToKer_single_mul ψ g hg, mul_comm]
 
-/-- The deck monomial `r e^s` is shifted to the monomial `r e^(ρ s)` of `ker ψ`. -/
+/-- The deck monomial $`r e^s` is shifted to the monomial $`r e^{\rho s}` of $`\ker \psi`. -/
 @[simp]
 theorem shiftToKer_single (s : H) (r : R) :
     shiftToKer ψ g (ψ s) (single s r : NovikovSeries R H N) =
@@ -322,10 +337,10 @@ section ParityMatrix
 
 variable {ι κ : Type*} (g : H) (deg : ι → ℤ) (D : Matrix ι ι (NovikovSeries R H N))
 
-/-- The **parity matrix** of a matrix `D` of Novikov series on `H` whose entry `D i k` has
-`ψ`-degree `deg i + 1 - deg k`: each entry moved to degree `0` and restricted to `ker ψ`, a
-matrix over the Novikov series on `ker ψ`. It is the differential, read by rows, of the finite
-parity complex (`parityComplex`). -/
+/-- The *parity matrix* of a matrix {lean}`D` of Novikov series on {lean}`H` whose entry `D i k` has
+{lean}`ψ`-degree $`\deg i + 1 - \deg k`: each entry moved to degree $`0` and restricted to
+$`\ker \psi`, a matrix over the Novikov series on $`\ker \psi`. It is the differential, read by
+rows, of the finite parity complex ({forward}`parityComplex`). -/
 def parityMatrix : Matrix ι ι (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) :=
   Matrix.of fun i k ↦ shiftToKer ψ g (deg i + 1 - deg k) (D i k)
 
@@ -340,13 +355,13 @@ theorem parityMatrix_submatrix (f : κ → ι) :
     parityMatrix ψ g (deg ∘ f) (D.submatrix f f) = (parityMatrix ψ g deg D).submatrix f f :=
   (rfl)
 
-/-- Replacing `g` by `-g` does not change the parity matrix. -/
+/-- Replacing {lean}`g` by $`-g` does not change the parity matrix. -/
 @[simp]
 theorem parityMatrix_neg_generator : parityMatrix ψ (-g) deg D = parityMatrix ψ g deg D := by
   ext i k : 1
   simp
 
-/-- Shifting all degrees by `k` does not change the parity matrix. -/
+/-- Shifting all degrees by {lean}`k` does not change the parity matrix. -/
 @[simp]
 theorem parityMatrix_add_const (k : ℤ) :
     parityMatrix ψ g (fun i ↦ deg i + k) D = parityMatrix ψ g deg D := by
@@ -354,17 +369,17 @@ theorem parityMatrix_add_const (k : ℤ) :
   rw [parityMatrix_apply, parityMatrix_apply,
     show deg i + k + 1 - (deg j + k) = deg i + 1 - deg j by ring]
 
-/-- Replacing `g` by `g + k₀`, with `k₀ ∈ ker ψ`, multiplies the entry `(i, k)` of the parity
-matrix by the monomial `e^(-(j k₀))`, where `j = (deg i + 1 - deg k) / ψ g` is the number of
-periods `g` the entry wraps around. -/
+/-- Replacing {lean}`g` by $`g + k_0`, with $`k_0 \in \ker \psi`, multiplies the entry $`(i, k)` of
+the parity matrix by the monomial $`e^{-(j k_0)}`, where $`j = (\deg i + 1 - \deg k) / \psi g` is
+the number of periods {lean}`g` the entry wraps around. -/
 theorem parityMatrix_add_ker (k₀ : ψ.ker) (i k : ι) :
     parityMatrix ψ (g + k₀) deg D i k =
       single (-(((deg i + 1 - deg k) / ψ g) • k₀)) 1 * parityMatrix ψ g deg D i k := by
   simp [shiftToKer_add_ker]
 
-/-- **Changing coefficients commutes with the parity matrix.** Applying `ρ` to the coefficients of
-the entries of `D` and then taking the parity matrix is the same as taking the parity matrix of `D`
-and then applying `ρ` to the coefficients of its entries. -/
+/-- *Changing coefficients commutes with the parity matrix.* Applying {lean}`ρ` to the coefficients
+of the entries of {lean}`D` and then taking the parity matrix is the same as taking the parity
+matrix of {lean}`D` and then applying {lean}`ρ` to the coefficients of its entries. -/
 @[simp]
 theorem parityMatrix_map_mapRingHom {S : Type*} [CommSemiring S] (ρ : R →+* S) :
     parityMatrix ψ g deg (D.map (mapRingHom ρ (AddMonoidHom.id H) exists_period_rescale_id)) =
@@ -375,9 +390,9 @@ theorem parityMatrix_map_mapRingHom {S : Type*} [CommSemiring S] (ρ : R →+* S
 
 variable {ψ g deg D}
 
-/-- **The parity matrix squares to zero.** If `ψ g` divides every index, the entries of `D` are
-homogeneous of degree `deg i + 1 - deg k`, and `D * D = 0`, then the square of the parity matrix
-vanishes. -/
+/-- *The parity matrix squares to zero.* If {lean}`ψ g` divides every index, the entries of
+{lean}`D` are homogeneous of degree $`\deg i + 1 - \deg k`, and $`D \cdot D = 0`, then the square of
+the parity matrix vanishes. -/
 theorem parityMatrix_mul_self_eq_zero [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h)
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (hDD : D * D = 0) :
     parityMatrix ψ g deg D * parityMatrix ψ g deg D = 0 := by
@@ -391,24 +406,24 @@ theorem parityMatrix_mul_self_eq_zero [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h)
   simp_rw [Matrix.mul_apply, key, ← map_sum, ← Matrix.mul_apply, hDD, Matrix.zero_apply,
     map_zero]
 
-/-- An entry of the parity matrix coming from a homogeneous unit entry of `D` is a unit. -/
+/-- An entry of the parity matrix coming from a homogeneous unit entry of {lean}`D` is a unit. -/
 theorem isUnit_parityMatrix_of_isUnit (hg : ∀ h, ψ g ∣ ψ h) {i k : ι}
     (hD : D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (hu : IsUnit (D i k)) :
     IsUnit (parityMatrix ψ g deg D i k) := by
   rw [parityMatrix_apply]
   exact isUnit_shiftToKer hg hD hu
 
-/-- A nonzero entry of the parity matrix comes from a nonzero entry of `D`, of degree
-`deg i + 1 - deg k` in the image of `ψ`. -/
+/-- A nonzero entry of the parity matrix comes from a nonzero entry of {lean}`D`, of degree
+{lean}`deg i + 1 - deg k` in the image of {lean}`ψ`. -/
 theorem exists_eq_of_parityMatrix_ne_zero (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k))
     {i k : ι} (h : parityMatrix ψ g deg D i k ≠ 0) : ∃ s, ψ s = deg i + 1 - deg k := by
   have hDik : D i k ≠ 0 := fun h' ↦ h (by simp [h'])
   obtain ⟨s, hs⟩ := support_nonempty_iff.2 hDik
   exact ⟨s, Set.mem_singleton_iff.1 (mem_gradeBy_iff.1 (hD i k) hs)⟩
 
-/-- **The parity matrix raises degrees by one modulo the indices.** If `n` divides every index, a
-nonzero entry of the parity matrix joins a generator of degree `d` to one of degree `d + 1` modulo
-`n`. -/
+/-- *The parity matrix raises degrees by one modulo the indices.* If {lean}`n` divides every index,
+a nonzero entry of the parity matrix joins a generator of degree $`d` to one of degree $`d + 1`
+modulo {lean}`n`. -/
 theorem intCast_deg_eq_add_one_of_parityMatrix_ne_zero_of_dvd {n : ℕ} (hn : ∀ h, (n : ℤ) ∣ ψ h)
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (i k : ι)
     (h : parityMatrix ψ g deg D i k ≠ 0) : ((deg k : ℤ) : ZMod n) = deg i + 1 := by
@@ -418,7 +433,7 @@ theorem intCast_deg_eq_add_one_of_parityMatrix_ne_zero_of_dvd {n : ℕ} (hn : �
   push_cast at h0
   exact (sub_eq_zero.1 h0).symm
 
-/-- **The parity matrix changes parity.** If every index is even, a nonzero entry of the parity
+/-- *The parity matrix changes parity.* If every index is even, a nonzero entry of the parity
 matrix joins generators whose degrees have opposite parities. -/
 theorem intCast_deg_eq_add_one_of_parityMatrix_ne_zero (hψ : ∀ h, Even (ψ h))
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (i k : ι)
@@ -426,11 +441,11 @@ theorem intCast_deg_eq_add_one_of_parityMatrix_ne_zero (hψ : ∀ h, Even (ψ h)
   intCast_deg_eq_add_one_of_parityMatrix_ne_zero_of_dvd
     (fun h ↦ by exact_mod_cast even_iff_two_dvd.1 (hψ h)) hD i k h
 
-/-- **The change of the generator on a fundamental interval.** If `ψ g` divides every index and the
-degrees of the generators lie in the fundamental interval `[0, ψ g)`, then replacing `g` by
-`g + k₀`, with `k₀ ∈ ker ψ`, multiplies the rows of the parity matrix at the generators of degree
-`ψ g - 1` by the deck monomial `e^(-k₀)` and leaves the other rows unchanged: the entries of those
-rows are the only ones that wrap around the interval. -/
+/-- *The change of the generator on a fundamental interval.* If {lean}`ψ g` divides every index and
+the degrees of the generators lie in the fundamental interval $`[0, \psi g)`, then replacing
+{lean}`g` by $`g + k_0`, with $`k_0 \in \ker \psi`, multiplies the rows of the parity matrix at the
+generators of degree {lean}`ψ g - 1` by the deck monomial $`e^{-k_0}` and leaves the other rows
+unchanged: the entries of those rows are the only ones that wrap around the interval. -/
 theorem parityMatrix_add_ker_of_mem_Ico (hg : ∀ h, ψ g ∣ ψ h)
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (hdeg : ∀ i, deg i ∈ Set.Ico 0 (ψ g))
     (k₀ : ψ.ker) (i k : ι) :
@@ -454,7 +469,7 @@ theorem parityMatrix_add_ker_of_mem_Ico (hg : ∀ h, ψ g ∣ ψ h)
   · simp [show deg i ≠ ψ g - 1 by omega, single_zero_one]
   · simp [show deg i = ψ g - 1 by omega]
 
-/-- When `ψ = 0`, a nonzero entry of the parity matrix raises the integer degree by one: the
+/-- When $`\psi = 0`, a nonzero entry of the parity matrix raises the integer degree by one: the
 parity matrix satisfies the degree condition of an integer-graded differential. -/
 theorem deg_eq_add_one_of_parityMatrix_ne_zero_of_eq_zero (hψ : ψ = 0)
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (i k : ι)
@@ -470,9 +485,9 @@ section LiftChange
 variable {ι : Type*} {g : H} (hg : ∀ h, ψ g ∣ ψ h) {deg : ι → ℤ}
   {D : Matrix ι ι (NovikovSeries R H N)} (s : ι → H)
 
-/-- Moving the reference lift of each generator `i` by the deck transformation `s i` conjugates
-`D` by the diagonal monomials `e^(s i)`, and keeps its entries homogeneous for the new degrees
-`deg i + ψ (s i)`. -/
+/-- Moving the reference lift of each generator {lean}`i` by the deck transformation {lean}`s i`
+conjugates {lean}`D` by the diagonal monomials $`e^{s i}`, and keeps its entries homogeneous for the
+new degrees {lean}`deg i + ψ (s i)`. -/
 theorem diagonal_mul_mul_diagonal_mem_gradeBy [Fintype ι] [DecidableEq ι]
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (i k : ι) :
     ((diagonal (fun i ↦ single (s i) (1 : R)) * D * diagonal fun k ↦ single (-s k) 1 :
@@ -486,7 +501,7 @@ theorem diagonal_mul_mul_diagonal_mem_gradeBy [Fintype ι] [DecidableEq ι]
   rw [map_neg]
   ring
 
-/-- Conjugating by the diagonal monomials `e^(s i)` keeps the square of `D` zero. -/
+/-- Conjugating by the diagonal monomials $`e^{s i}` keeps the square of {lean}`D` zero. -/
 theorem diagonal_mul_mul_diagonal_mul_self_eq_zero [Fintype ι] [DecidableEq ι]
     (hDD : D * D = 0) :
     (diagonal (fun i ↦ single (s i) (1 : R)) * D * diagonal fun k ↦ single (-s k) 1) *
@@ -497,9 +512,9 @@ theorem diagonal_mul_mul_diagonal_mul_self_eq_zero [Fintype ι] [DecidableEq ι]
         simp only [Matrix.mul_assoc]
     _ = 0 := by simp [hDD]
 
-/-- **Change of reference lifts.** Moving the reference lift of each generator `i` by the deck
+/-- *Change of reference lifts.* Moving the reference lift of each generator $`i` by the deck
 transformation `s i` conjugates the parity matrix by the diagonal monomials `e^(ρ (s i))` of
-`ker ψ`, for the retraction `ρ` of `H` onto `ker ψ` along `g`. -/
+$`\ker \psi`, for the retraction $`\rho` of {lean}`H` onto $`\ker \psi` along {lean}`g`. -/
 theorem parityMatrix_diagonal_mul_mul_diagonal [Fintype ι] [DecidableEq ι] :
     parityMatrix ψ g (fun i ↦ deg i + ψ (s i))
         (diagonal (fun i ↦ single (s i) (1 : R)) * D * diagonal fun k ↦ single (-s k) 1) =
@@ -530,8 +545,9 @@ theorem orientationChange_mem_gradeBy (hD : ∀ i k, D i k ∈ gradeBy R N ψ (d
   exact zsmul_mem (hD i k) _
 
 variable (g deg D) in
-/-- **Change of orientations.** Reversing the orientations of the generators `i` with `ε i = -1`
-multiplies the entry `(i, k)` of the parity matrix by the sign `ε i * ε k`. -/
+/-- *Change of orientations.* Reversing the orientations of the generators $`i` with
+$`\varepsilon i = -1` multiplies the entry $`(i, k)` of the parity matrix by the sign
+$`\varepsilon(i) \cdot \varepsilon(k)`. -/
 @[simp]
 theorem parityMatrix_orientationChange (ε : ι → ℤˣ) :
     parityMatrix ψ g deg (D.orientationChange ε) =
@@ -551,11 +567,11 @@ variable [CommRing R] {ι : Type v} [Fintype ι] {g : H} {deg : ι → ℤ}
   (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (hDD : D * D = 0)
 
 variable (g deg D) in
-/-- **The finite based parity complex** of a matrix `D` of Novikov series on `H` whose entries are
-homogeneous of degree `deg i + 1 - deg k` for an even index character `ψ`, with `D * D = 0`: the
-two-periodic complex of free modules over the Novikov series on `ker ψ`, on the generators of
-even and of odd degree, with differential the parity matrix of `D`. Its terms have the
-generators of each parity as bases (`TauCeti.gradedMatrixComplexBasis`). -/
+/-- *The finite based parity complex* of a matrix {lean}`D` of Novikov series on {lean}`H` whose
+entries are homogeneous of degree $`\deg i + 1 - \deg k` for an even index character {lean}`ψ`, with
+$`D \cdot D = 0`: the two-periodic complex of free modules over the Novikov series on $`\ker \psi`,
+on the generators of even and of odd degree, with differential the parity matrix of {lean}`D`. Its
+terms have the generators of each parity as bases ({name}`TauCeti.gradedMatrixComplexBasis`). -/
 abbrev parityComplex :
     HomologicalComplex (ModuleCat (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)))
       (ComplexShape.up (ZMod 2)) :=
@@ -567,14 +583,15 @@ variable [DecidableEq ι] (s : ι → H)
 
 omit [Fintype ι] [DecidableEq ι] in
 include hψ in
-/-- Moving the reference lift by `s i` does not change the parity of the degree of `i`. -/
+/-- Moving the reference lift by {lean}`s i` does not change the parity of the degree of {lean}`i`.
+-/
 theorem intCast_add_eq_intCast_of_even (i : ι) : ((deg i + ψ (s i) : ℤ) : ZMod 2) = deg i := by
   rw [Int.cast_add, (ZMod.intCast_eq_zero_iff_even).2 (hψ (s i)), add_zero]
 
 omit [Fintype ι] in
 include hψ in
 /-- A diagonal matrix only joins a generator to itself, so its nonzero entries join generators
-of the same parity before and after moving the reference lifts by `s`. -/
+of the same parity before and after moving the reference lifts by {lean}`s`. -/
 private theorem intCast_deg_eq_of_diagonal_ne_zero {α : Type*} [Zero α] {t : ι → α} {i k : ι}
     (h : diagonal t i k ≠ 0) :
     ((deg k : ℤ) : ZMod 2) = ((deg i + ψ (s i) : ℤ) : ZMod 2) ∧
@@ -583,10 +600,10 @@ private theorem intCast_deg_eq_of_diagonal_ne_zero {α : Type*} [Zero α] {t : �
   exact ⟨(intCast_add_eq_intCast_of_even ψ hψ s i).symm,
     intCast_add_eq_intCast_of_even ψ hψ s i⟩
 
-/-- **Change of reference lifts.** Moving the reference lift of each generator `i` by the deck
-transformation `s i` gives an isomorphic parity complex: the isomorphism sends the basis vector
-of `i` to `e^(ρ (s i))` times the basis vector of `i`, for the retraction `ρ` of `H` onto `ker ψ`
-along `g` (`parityComplexLiftChangeIso_hom_f_basis`). -/
+/-- *Change of reference lifts.* Moving the reference lift of each generator $`i` by the deck
+transformation `s i` gives an isomorphic parity complex: the isomorphism sends the basis vector of
+$`i` to `e^(ρ (s i))` times the basis vector of $`i`, for the retraction $`\rho` of {lean}`H` onto
+$`\ker \psi` along {lean}`g` ({forward}`parityComplexLiftChangeIso_hom_f_basis`). -/
 def parityComplexLiftChangeIso :
     parityComplex ψ g (fun i ↦ deg i + ψ (s i))
         (diagonal (fun i ↦ single (s i) (1 : R)) * D * diagonal fun k ↦ single (-s k) 1)
@@ -610,8 +627,8 @@ def parityComplexLiftChangeIso :
     simp_rw [diagonal_single_neg_mul_diagonal_single]
     exact gradedMatrixComplexHom_one
 
-/-- The change-of-lifts isomorphism sends the basis vector of a generator `i` to `e^(ρ (s i))`
-times the basis vector of `i`. -/
+/-- The change-of-lifts isomorphism sends the basis vector of a generator {lean}`i` to `e^(ρ (s i))`
+times the basis vector of {lean}`i`. -/
 @[simp]
 theorem parityComplexLiftChangeIso_hom_f_basis (a : ZMod 2)
     (i : {i // ((deg i + ψ (s i) : ℤ) : ZMod 2) = a}) :
@@ -623,8 +640,8 @@ theorem parityComplexLiftChangeIso_hom_f_basis (a : ZMod 2)
   gradedMatrixComplexHom_diagonal_f_basis
     (fun i ↦ (intCast_add_eq_intCast_of_even ψ hψ s i).symm) a i
 
-/-- The inverse of the change-of-lifts isomorphism sends the basis vector of a generator `i` to
-`e^(-ρ (s i))` times the basis vector of `i`. -/
+/-- The inverse of the change-of-lifts isomorphism sends the basis vector of a generator {lean}`i`
+to `e^(-ρ (s i))` times the basis vector of {lean}`i`. -/
 @[simp]
 theorem parityComplexLiftChangeIso_inv_f_basis (a : ZMod 2)
     (i : {i // ((deg i : ℤ) : ZMod 2) = a}) :

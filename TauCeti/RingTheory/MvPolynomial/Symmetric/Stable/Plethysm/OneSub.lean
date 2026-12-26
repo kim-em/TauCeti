@@ -7,66 +7,76 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.MulAlphabet
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.PrincipalSpecialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The substitutions `f ↦ f[X(1 - t)]` and `f ↦ f[X/(1 - q)]`
+# The substitutions $`f \mapsto f[X(1 - t)]` and $`f \mapsto f[X/(1 - q)]`
 
-Let `A` be a commutative ring and `t ∈ A`. The alphabet `1 - t` is the specialization
-`eval_(1) ∗ eval_(t)⁻¹` of `Λ_A`, the difference of the alphabets with the single letters `1` and
-`t` in the convolution group. This file studies the endomorphism `f ↦ f[X(1 - t)]` of the
-`A`-algebra `Λ_A` that multiplies the alphabet `X` of the symmetric functions by `1 - t`. On the
-standard generators it is
+Let $`A` be a commutative ring and $`t \in A`. The alphabet $`1 - t` is the specialization
+$`\operatorname{eval}_{(1)} * \operatorname{eval}_{(t)}^{-1}` of $`\Lambda_A`, the difference of the
+alphabets with the single letters $`1` and $`t` in the convolution group. This file studies the
+endomorphism $`f \mapsto f[X(1 - t)]` of the $`A`-algebra $`\Lambda_A` that multiplies the alphabet
+$`X` of the symmetric functions by $`1 - t`. On the standard generators it is
 
-`hₙ[X(1 - t)] = ∑_(i + j = n) (-t)ʲ hᵢ eⱼ`, `eₙ[X(1 - t)] = ∑_(i + j = n) (-t)ʲ eᵢ hⱼ`,
-`pₙ[X(1 - t)] = (1 - tⁿ) pₙ`.
+$`h_n[X(1 - t)] = \sum_{i + j = n} (-t)^j h_i e_j`,
+$`e_n[X(1 - t)] = \sum_{i + j = n} (-t)^j e_i h_j`, $`p_n[X(1 - t)] = (1 - t^n) p_n`.
 
-At `t = 0` it is the identity and at `t = 1` it is the counit. When `B` is an `A`-algebra and a
-special λ-ring in which the image of `t` is a line element, the plethysm of `f[X(1 - t)]` with
-`g ∈ B` is `f[(1 - t) g]`.
+At $`t = 0` it is the identity and at $`t = 1` it is the counit. When $`B` is an $`A`-algebra and a
+special λ-ring in which the image of $`t` is a line element, the plethysm of $`f[X(1 - t)]` with
+$`g \in B` is $`f[(1 - t) g]`.
 
-Over the power series ring `R⟦q⟧` the alphabet `1 - q` has the inverse
-`1/(1 - q) = 1 + q + q² + ⋯`: the corresponding specialization is the principal specialization
-`ps_q(f) = f(1, q, q², …)`, extended linearly to `Λ_(R⟦q⟧)`. The endomorphism `f ↦ f[X/(1 - q)]` has
-`hₙ[X/(1 - q)] = ∑_(μ ⊢ n) ps_q(m_μ) h_μ`, `eₙ[X/(1 - q)] = ∑_(μ ⊢ n) ps_q(e_μ) m_μ` and
-`pₙ[X/(1 - q)] = ps_q(pₙ) pₙ`, where `ps_q(pₙ) (1 - qⁿ) = 1`. It is the coefficientwise limit of the
-substitutions `f ↦ f[X(1 + q + ⋯ + q^(k - 1))]`, and it is inverse to `f ↦ f[X(1 - q)]`.
+Over the power series ring $`R[\![q]\!]` the alphabet $`1 - q` has the inverse
+$`1/(1 - q) = 1 + q + q^2 + \cdots`: the corresponding specialization is the principal
+specialization $`ps_q(f) = f(1, q, q^2, \ldots)`, extended linearly to $`\Lambda_{R[\![q]\!]}`. The
+endomorphism $`f \mapsto f[X/(1 - q)]` has
+$`h_n[X/(1 - q)] = \sum_{\mu \vdash n} ps_q(m_\mu) h_\mu`,
+$`e_n[X/(1 - q)] = \sum_{\mu \vdash n} ps_q(e_\mu) m_\mu` and $`p_n[X/(1 - q)] = ps_q(p_n) p_n`,
+where $`ps_q(p_n) (1 - q^n) = 1`. It is the coefficientwise limit of the substitutions
+$`f \mapsto f[X(1 + q + \cdots + q^{k - 1})]`, and it is inverse to $`f \mapsto f[X(1 - q)]`.
 
-The inversion is proved over every commutative ring `A` with an element `q` and a specialization `φ`
-of `Λ_A` such that `φ(hᵣ) (1 - q)(1 - q²) ⋯ (1 - qʳ) = 1` for all `r`; this also covers fields in
-which no `1 - qʳ` with `r ≥ 1` vanishes. The condition gives `φ = 1 + q φ` as alphabets, hence
-`X φ = X + q X φ`, that is `(X φ)(1 - q) = X`. For
-the other order, the composite and the identity are both solutions `Y` of `Y = X (1 - q) + q Y`, and
-this equation determines `Y` on the `hₙ` by recursion because the `1 - qⁿ` are units.
+The inversion is proved over every commutative ring $`A` with an element $`q` and a specialization
+$`\varphi` of $`\Lambda_A` such that $`\varphi(h_r) (1 - q)(1 - q^2) \cdots (1 - q^r) = 1` for all
+$`r`; this also covers fields in which no $`1 - q^r` with $`r \ge 1` vanishes. The condition gives
+$`\varphi = 1 + q \varphi` as alphabets, hence $`X \varphi = X + q X \varphi`, that is
+$`(X \varphi)(1 - q) = X`. For the other order, the composite and the identity are both solutions
+$`Y` of $`Y = X (1 - q) + q Y`, and this equation determines $`Y` on the $`h_n` by recursion because
+the $`1 - q^n` are units.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.mulOneSub`: the substitution `f ↦ f[X(1 - t)]` of `Λ_A`.
-* `TauCeti.SymmetricFunction.divOneSub`: the substitution `f ↦ f[X/(1 - q)]` of `Λ_(R⟦q⟧)`.
-* `TauCeti.SymmetricFunction.mulOneSubEquiv`: the automorphism `f ↦ f[X(1 - q)]` of `Λ_(R⟦q⟧)`,
-  with inverse `f ↦ f[X/(1 - q)]`.
+* {forward}`TauCeti.SymmetricFunction.mulOneSub`: the substitution $`f \mapsto f[X(1 - t)]` of
+  $`\Lambda_A`.
+* {forward}`TauCeti.SymmetricFunction.divOneSub`: the substitution $`f \mapsto f[X/(1 - q)]` of
+  $`\Lambda_{R[\![q]\!]}`.
+* {forward}`TauCeti.SymmetricFunction.mulOneSubEquiv`: the automorphism $`f \mapsto f[X(1 - q)]` of
+  $`\Lambda_{R[\![q]\!]}`, with inverse $`f \mapsto f[X/(1 - q)]`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.mulOneSub_of_stableHsymm`,
-  `TauCeti.SymmetricFunction.mulOneSub_of_stableEsymm`,
-  `TauCeti.SymmetricFunction.mulOneSub_of_stablePsum`: the values of `f ↦ f[X(1 - t)]`.
-* `TauCeti.SymmetricFunction.map_mulOneSub`: the substitution `f ↦ f[X(1 - t)]` commutes with the
-  change of coefficients.
-* `TauCeti.SymmetricFunction.plethysm_mulOneSub_of_isLine`: the comparison with plethysm.
-* `TauCeti.SymmetricFunction.mulOneSub_comp_mulAlphabet`,
-  `TauCeti.SymmetricFunction.mulAlphabet_comp_mulOneSub`: the substitution `f ↦ f[X(1 - q)]` is
-  invertible as soon as the alphabet `1/(1 - q)` exists.
-* `TauCeti.SymmetricFunction.divOneSub_of_stableHsymm`,
-  `TauCeti.SymmetricFunction.divOneSub_of_stableEsymm`,
-  `TauCeti.SymmetricFunction.divOneSub_of_stablePsum`: the values of `f ↦ f[X/(1 - q)]`.
-* `TauCeti.SymmetricFunction.coeff_specialization_mulAlphabet_eval_X_pow`: the coefficientwise
-  convergence of `f[X(1 + q + ⋯ + q^(k - 1))]` to `f[X/(1 - q)]`.
+* {forward}`TauCeti.SymmetricFunction.mulOneSub_of_stableHsymm`,
+  {forward}`TauCeti.SymmetricFunction.mulOneSub_of_stableEsymm`,
+  {forward}`TauCeti.SymmetricFunction.mulOneSub_of_stablePsum`: the values of
+  $`f \mapsto f[X(1 - t)]`.
+* {forward}`TauCeti.SymmetricFunction.map_mulOneSub`: the substitution $`f \mapsto f[X(1 - t)]`
+  commutes with the change of coefficients.
+* {forward}`TauCeti.SymmetricFunction.plethysm_mulOneSub_of_isLine`: the comparison with plethysm.
+* {forward}`TauCeti.SymmetricFunction.mulOneSub_comp_mulAlphabet`,
+  {forward}`TauCeti.SymmetricFunction.mulAlphabet_comp_mulOneSub`: the substitution
+  $`f \mapsto f[X(1 - q)]` is invertible as soon as the alphabet $`1/(1 - q)` exists.
+* {forward}`TauCeti.SymmetricFunction.divOneSub_of_stableHsymm`,
+  {forward}`TauCeti.SymmetricFunction.divOneSub_of_stableEsymm`,
+  {forward}`TauCeti.SymmetricFunction.divOneSub_of_stablePsum`: the values of
+  $`f \mapsto f[X/(1 - q)]`.
+* {forward}`TauCeti.SymmetricFunction.coeff_specialization_mulAlphabet_eval_X_pow`: the
+  coefficientwise convergence of $`f[X(1 + q + \cdots + q^{k - 1})]` to $`f[X/(1 - q)]`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 8 for plethysm, and Chapter III, Section 2, where `hₙ[X(1 - t)]` is the symmetric
-  function `qₙ(x; t)`.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 8 for plethysm, and Chapter III, Section 2, where $`h_n[X(1 - t)]` is the symmetric
+  function $`q_n(x; t)`.
 * N. A. Loehr and J. B. Remmel, *A computational and combinatorial exposé of plethystic
   calculus*, J. Algebraic Combin. 33 (2011).
 -/
@@ -78,24 +88,25 @@ open scoped PowerSeries
 
 namespace TauCeti.SymmetricFunction
 
-/-! ### The alphabet `X(1 - t)` -/
+/-! ### The alphabet $`X(1 - t)` -/
 
 section OneSub
 
 variable {A : Type*} [CommRing A]
 
-/-- **The substitution `f ↦ f[X(1 - t)]`**: the endomorphism of the `A`-algebra `Λ_A` multiplying
-the alphabet by the difference `1 - t` of the single letters `1` and `t`. -/
+/-- *The substitution $`f \mapsto f[X(1 - t)]`*: the endomorphism of the {lean}`A`-algebra
+$`\Lambda_A` multiplying the alphabet by the difference $`1 - t` of the single letters $`1` and
+{lean}`t`. -/
 noncomputable def mulOneSub (t : A) : SymmetricFunction A →ₐ[A] SymmetricFunction A :=
   (mulAlphabet (toConv (eval A ![1]) * (toConv (eval A ![t]))⁻¹)).ofConv
 
-/-- **`X(1 - t)` is `X` minus `t X`**: `f ↦ f[X(1 - t)]` is the convolution quotient of the identity
-by the scaling `f ↦ f[t X]`. -/
+/-- *$`X(1 - t)` is $`X` minus $`t X`*: $`f \mapsto f[X(1 - t)]` is the convolution quotient of the
+identity by the scaling $`f \mapsto f[t X]`. -/
 theorem toConv_mulOneSub (t : A) : toConv (mulOneSub t) =
     toConv (AlgHom.id A _) * (mulAlphabet (toConv (eval A ![t])))⁻¹ := by
   rw [mulOneSub, toConv_ofConv, map_mul, map_inv, mulAlphabet_eval_one]
 
-/-- **The value on `hₙ`**: `hₙ[X(1 - t)] = ∑_(i + j = n) (-t)ʲ hᵢ eⱼ`. -/
+/-- *The value on $`h_n`*: $`h_n[X(1 - t)] = \sum_{i + j = n} (-t)^j h_i e_j`. -/
 theorem mulOneSub_of_stableHsymm (t : A) (n : ℕ) :
     mulOneSub t (DirectSum.of _ n (stableHsymm A n)) = ∑ p ∈ antidiagonal n,
       (-t) ^ p.2 • (DirectSum.of _ p.1 (stableHsymm A p.1) *
@@ -106,7 +117,7 @@ theorem mulOneSub_of_stableHsymm (t : A) (n : ℕ) :
     AlgHom.id_apply, neg_pow t, mul_smul_comm, mul_smul_comm]
   module
 
-/-- **The value on `eₙ`**: `eₙ[X(1 - t)] = ∑_(i + j = n) (-t)ʲ eᵢ hⱼ`. -/
+/-- *The value on $`e_n`*: $`e_n[X(1 - t)] = \sum_{i + j = n} (-t)^j e_i h_j`. -/
 theorem mulOneSub_of_stableEsymm (t : A) (n : ℕ) :
     mulOneSub t (DirectSum.of _ n (stableEsymm A n)) = ∑ p ∈ antidiagonal n,
       (-t) ^ p.2 • (DirectSum.of _ p.1 (stableEsymm A p.1) *
@@ -117,7 +128,7 @@ theorem mulOneSub_of_stableEsymm (t : A) (n : ℕ) :
     AlgHom.id_apply, neg_pow t, mul_smul_comm, mul_smul_comm]
   module
 
-/-- **The value on `pₙ`**: `pₙ[X(1 - t)] = (1 - tⁿ) pₙ` for `n ≠ 0`. -/
+/-- *The value on $`p_n`*: $`p_n[X(1 - t)] = (1 - t^n) p_n` for $`n \ne 0`. -/
 @[simp]
 theorem mulOneSub_of_stablePsum (t : A) {n : ℕ} (hn : n ≠ 0) :
     mulOneSub t (DirectSum.of _ n (stablePsum A hn)) =
@@ -126,7 +137,7 @@ theorem mulOneSub_of_stablePsum (t : A) {n : ℕ} (hn : n ≠ 0) :
     convInv_apply_of_stablePsum]
   simp [MvPolynomial.psum, sub_eq_add_neg]
 
-/-- At `t = 0` the substitution `f ↦ f[X(1 - t)]` is the identity. -/
+/-- At $`t = 0` the substitution $`f \mapsto f[X(1 - t)]` is the identity. -/
 @[simp]
 theorem mulOneSub_zero : mulOneSub (0 : A) = AlgHom.id A _ :=
   algHom_ext_of_stableHsymm fun r => by
@@ -135,15 +146,16 @@ theorem mulOneSub_zero : mulOneSub (0 : A) = AlgHom.id A _ :=
     · have : p.2 ≠ 0 := fun h => hne (Prod.ext (by simpa [h] using hp) h)
       simp [this]
 
-/-- At `t = 1` the substitution `f ↦ f[X(1 - t)]` is the counit: `f[0] = ε(f)`. -/
+/-- At $`t = 1` the substitution $`f \mapsto f[X(1 - t)]` is the counit: $`f[0] = \varepsilon(f)`.
+-/
 @[simp]
 theorem mulOneSub_one_apply (x : SymmetricFunction A) :
     mulOneSub 1 x = algebraMap A _ (Coalgebra.counit x) := by
   rw [mulOneSub, mul_inv_cancel, map_one, AlgHom.convOne_apply]
 
-/-- **The substitution `X(1 - t)` commutes with the change of coefficients**: changing the
-coefficients of `f[X(1 - t)]` along a ring homomorphism `g : A → B` gives the image of `f` with the
-alphabet multiplied by `1 - g(t)`. -/
+/-- *The substitution $`X(1 - t)` commutes with the change of coefficients*: changing the
+coefficients of $`f[X(1 - t)]` along a ring homomorphism $`g : A \to B` gives the image of $`f` with
+the alphabet multiplied by $`1 - g(t)`. -/
 @[simp]
 theorem map_mulOneSub {B : Type*} [CommRing B] (g : A →+* B) (t : A) (x : SymmetricFunction A) :
     map g (mulOneSub t x) = mulOneSub (g t) (map g x) :=
@@ -152,9 +164,9 @@ theorem map_mulOneSub {B : Type*} [CommRing B] (g : A →+* B) (t : A) (x : Symm
     (ringHom_ext_of_stableHsymm (fun r => by simp) fun r => by
       simp [mulOneSub_of_stableHsymm]) x
 
-/-- **The substitution `X(1 - t)` is plethystic**: if the `A`-algebra `B` is a special λ-ring in
-which the image of `t ∈ A` is a line element, the plethysm of `f[X(1 - t)]` with `g ∈ B` is
-`f[(1 - t) g]`. -/
+/-- *The substitution $`X(1 - t)` is plethystic*: if the {lean}`A`-algebra {lean}`B` is a special
+λ-ring in which the image of $`t \in A` is a line element, the plethysm of $`f[X(1 - t)]` with
+$`g \in B` is $`f[(1 - t) g]`. -/
 theorem plethysm_mulOneSub_of_isLine {B : Type*} [CommRing B] [Algebra A B]
     {Λ : PreLambdaStructure B} (hΛ : Λ.IsSpecial) {t : A} (ht : Λ.IsLine (algebraMap A B t))
     (g : B) (x : SymmetricFunction A) :
@@ -170,14 +182,14 @@ theorem plethysm_mulOneSub_of_isLine {B : Type*} [CommRing B] [Algebra A B]
   rw [AlgHom.mapValue_apply] at h
   exact DFunLike.congr_fun (WithConv.toConv_injective h) x
 
-/-! ### Inverting the substitution `X(1 - q)`
+/-! ### Inverting the substitution $`X(1 - q)`
 
-The hypothesis `hφ` below says that `φ(hᵣ) = 1/((1 - q) ⋯ (1 - qʳ))`, so that `φ` is the alphabet
-`1/(1 - q)`. -/
+The hypothesis hφ below says that $`\varphi(h_r) = 1/((1 - q) \cdots (1 - q^r))`, so that
+$`\varphi` is the alphabet $`1/(1 - q)`. -/
 
 variable {q : A} {φ : SymmetricFunction A →ₐ[A] A}
 
-/-- If the alphabet `1/(1 - q)` exists, then `1 - qʳ` is a unit for `r ≥ 1`. -/
+/-- If the alphabet $`1/(1 - q)` exists, then $`1 - q^r` is a unit for $`r \ge 1`. -/
 private theorem isUnit_one_sub_pow
     (hφ : ∀ r, φ (DirectSum.of _ r (stableHsymm A r)) * ∏ i ∈ range r, (1 - q ^ (i + 1)) = 1)
     (r : ℕ) : IsUnit (1 - q ^ (r + 1)) := by
@@ -185,7 +197,7 @@ private theorem isUnit_one_sub_pow
   rw [prod_range_succ, ← mul_assoc] at h
   exact .of_mul_eq_one_right _ h
 
-/-- The alphabet `φ = 1/(1 - q)` satisfies `φ = 1 + q φ`. -/
+/-- The alphabet $`\varphi = 1/(1 - q)` satisfies $`\varphi = 1 + q \varphi`. -/
 private theorem toConv_eq_eval_one_mul
     (hφ : ∀ r, φ (DirectSum.of _ r (stableHsymm A r)) * ∏ i ∈ range r, (1 - q ^ (i + 1)) = 1) :
     toConv φ = toConv (eval A ![1]) *
@@ -208,7 +220,8 @@ private theorem toConv_eq_eval_one_mul
     simp only [Prod.swap, eval_single_of_stableHsymm, one_pow, one_mul,
       AlgHom.comp_apply, mulAlphabet_eval_single_of, map_smul, smul_eq_mul]
 
-/-- The alphabet `X φ` with `φ = 1/(1 - q)` satisfies `X φ = X + q X φ`. -/
+/-- The alphabet $`X \varphi` with $`\varphi = 1/(1 - q)` satisfies $`X \varphi = X + q X \varphi`.
+-/
 private theorem mulAlphabet_eq_id_mul
     (hφ : ∀ r, φ (DirectSum.of _ r (stableHsymm A r)) * ∏ i ∈ range r, (1 - q ^ (i + 1)) = 1) :
     mulAlphabet (toConv φ) = toConv (AlgHom.id A _) * toConv ((mulAlphabet (toConv φ)).ofConv.comp
@@ -221,8 +234,8 @@ private theorem mulAlphabet_eq_id_mul
     mulAlphabet_of_stableHsymm, smul_sum]
   simp only [AlgHom.comp_apply, mulAlphabet_eval_single_of, map_smul, smul_assoc]
 
-/-- If every `1 - qʳ` with `r ≥ 1` is a unit, an endomorphism `θ` of `Λ_A` that is the convolution
-product of `χ` and `f ↦ θ(f[q X])` is determined by `χ`. -/
+/-- If every $`1 - q^r` with $`r \ge 1` is a unit, an endomorphism {lean}`θ` of $`\Lambda_A` that is
+the convolution product of {lean}`χ` and $`f \mapsto \theta(f[q X])` is determined by {lean}`χ`. -/
 private theorem eq_of_eq_mul_comp (hq : ∀ r, IsUnit (1 - q ^ (r + 1)))
     {θ θ' χ : SymmetricFunction A →ₐ[A] SymmetricFunction A}
     (hθ : toConv θ = toConv χ * toConv (θ.comp (mulAlphabet (toConv (eval A ![q]))).ofConv))
@@ -253,9 +266,9 @@ private theorem eq_of_eq_mul_comp (hq : ∀ r, IsUnit (1 - q ^ (r + 1)))
         rw [ih p.2 (by have := mem_antidiagonal.mp hp; omega)]
   exact algHom_ext_of_stableHsymm fun r => h (r + 1)
 
-/-- **The substitution `X(1 - q)` after `X/(1 - q)` is the identity**, for `q ∈ A` and a
-specialization `φ` of `Λ_A` with `φ(hᵣ) (1 - q)(1 - q²) ⋯ (1 - qʳ) = 1` for all `r`, that is, with
-`φ = 1/(1 - q)` as alphabets. -/
+/-- *The substitution $`X(1 - q)` after $`X/(1 - q)` is the identity*, for $`q \in A` and a
+specialization {lean}`φ` of $`\Lambda_A` with $`\varphi(h_r) (1 - q)(1 - q^2) \cdots (1 - q^r) = 1`
+for all $`r`, that is, with $`\varphi = 1/(1 - q)` as alphabets. -/
 theorem mulOneSub_comp_mulAlphabet
     (hφ : ∀ r, φ (DirectSum.of _ r (stableHsymm A r)) * ∏ i ∈ range r, (1 - q ^ (i + 1)) = 1) :
     (mulOneSub q).comp (mulAlphabet (toConv φ)).ofConv = AlgHom.id A _ := by
@@ -264,9 +277,9 @@ theorem mulOneSub_comp_mulAlphabet
   · simpa only [map_mul, AlgHom.mapValue_apply, AlgHom.comp_id, ← AlgHom.comp_assoc] using h
   · rw [toConv_mulOneSub, AlgHom.id_comp, toConv_ofConv, inv_mul_cancel_right]
 
-/-- **The substitution `X/(1 - q)` after `X(1 - q)` is the identity**, for `q ∈ A` and a
-specialization `φ` of `Λ_A` with `φ(hᵣ) (1 - q)(1 - q²) ⋯ (1 - qʳ) = 1` for all `r`, that is, with
-`φ = 1/(1 - q)` as alphabets. -/
+/-- *The substitution $`X/(1 - q)` after $`X(1 - q)` is the identity*, for $`q \in A` and a
+specialization {lean}`φ` of $`\Lambda_A` with $`\varphi(h_r) (1 - q)(1 - q^2) \cdots (1 - q^r) = 1`
+for all $`r`, that is, with $`\varphi = 1/(1 - q)` as alphabets. -/
 theorem mulAlphabet_comp_mulOneSub
     (hφ : ∀ r, φ (DirectSum.of _ r (stableHsymm A r)) * ∏ i ∈ range r, (1 - q ^ (i + 1)) = 1) :
     (mulAlphabet (toConv φ)).ofConv.comp (mulOneSub q) = AlgHom.id A _ := by
@@ -278,27 +291,28 @@ theorem mulAlphabet_comp_mulOneSub
 
 end OneSub
 
-/-! ### The alphabet `X/(1 - q)` over the power series in `q` -/
+/-! ### The alphabet $`X/(1 - q)` over the power series in $`q` -/
 
 section PowerSeries
 
 variable (R : Type*) [CommRing R]
 
-/-- **The substitution `f ↦ f[X/(1 - q)]`**: the endomorphism of the `R⟦q⟧`-algebra `Λ_(R⟦q⟧)`
-multiplying the alphabet by `1/(1 - q) = 1 + q + q² + ⋯`, the principal specialization `ps_q`. Its
-value at `f ∈ Λ_R` is `divOneSub R (map (algebraMap R R⟦X⟧) f)`. -/
+/-- *The substitution $`f \mapsto f[X/(1 - q)]`*: the endomorphism of the $`R[\![q]\!]`-algebra
+$`\Lambda_{R[\![q]\!]}` multiplying the alphabet by $`1/(1 - q) = 1 + q + q^2 + \cdots`, the
+principal specialization $`ps_q`. Its value at $`f \in \Lambda_R` is
+{forward_lean}`divOneSub R (map (algebraMap R R⟦X⟧) f)`. -/
 noncomputable def divOneSub : SymmetricFunction R⟦X⟧ →ₐ[R⟦X⟧] SymmetricFunction R⟦X⟧ :=
   (mulAlphabet (toConv (extendScalars R⟦X⟧ (stablePrincipalSpecialization R)))).ofConv
 
-/-- `f ↦ f[X/(1 - q)]` is the multiplication of the alphabet by the `R⟦q⟧`-linear extension of the
-principal specialization. -/
+/-- $`f \mapsto f[X/(1 - q)]` is the multiplication of the alphabet by the $`R[\![q]\!]`-linear
+extension of the principal specialization. -/
 theorem toConv_divOneSub : toConv (divOneSub R) =
     mulAlphabet (toConv (extendScalars R⟦X⟧ (stablePrincipalSpecialization R))) := by
   rw [divOneSub, toConv_ofConv]
 
 variable {R}
 
-/-- **The value on `hₙ`**: `hₙ[X/(1 - q)] = ∑_(μ ⊢ n) ps_q(m_μ) h_μ`. -/
+/-- *The value on $`h_n`*: $`h_n[X/(1 - q)] = \sum_{\mu \vdash n} ps_q(m_\mu) h_\mu`. -/
 theorem divOneSub_of_stableHsymm (n : ℕ) :
     divOneSub R (DirectSum.of _ n (stableHsymm R⟦X⟧ n)) =
       ∑ μ : n.Partition, stablePrincipalSpecialization R (DirectSum.of _ n (stableMsymm R μ)) •
@@ -308,7 +322,7 @@ theorem divOneSub_of_stableHsymm (n : ℕ) :
   rw [← stableSymmetricMap_stableMsymm (algebraMap R R⟦X⟧), ← map_of, ofConv_toConv,
     extendScalars_map]
 
-/-- **The value on `eₙ`**: `eₙ[X/(1 - q)] = ∑_(μ ⊢ n) ps_q(e_μ) m_μ`. -/
+/-- *The value on $`e_n`*: $`e_n[X/(1 - q)] = \sum_{\mu \vdash n} ps_q(e_\mu) m_\mu`. -/
 theorem divOneSub_of_stableEsymm (n : ℕ) :
     divOneSub R (DirectSum.of _ n (stableEsymm R⟦X⟧ n)) =
       ∑ μ : n.Partition, stablePrincipalSpecialization R (DirectSum.of _ n (stableEsymmPart R μ)) •
@@ -318,8 +332,9 @@ theorem divOneSub_of_stableEsymm (n : ℕ) :
   rw [← stableSymmetricMap_stableEsymmPart R (algebraMap R R⟦X⟧), ← map_of, ofConv_toConv,
     extendScalars_map]
 
-/-- **The value on `pₙ`**: `pₙ[X/(1 - q)] = ps_q(pₙ) pₙ` for `n ≠ 0`. Here `ps_q(pₙ)` is the inverse
-of `1 - qⁿ`, by `TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stablePsum_mul`. -/
+/-- *The value on $`p_n`*: $`p_n[X/(1 - q)] = ps_q(p_n) p_n` for $`n \ne 0`. Here $`ps_q(p_n)` is
+the inverse of $`1 - q^n`, by
+{name}`TauCeti.SymmetricFunction.stablePrincipalSpecialization_of_stablePsum_mul`. -/
 @[simp]
 theorem divOneSub_of_stablePsum {n : ℕ} (hn : n ≠ 0) :
     divOneSub R (DirectSum.of _ n (stablePsum R⟦X⟧ hn)) =
@@ -327,13 +342,13 @@ theorem divOneSub_of_stablePsum {n : ℕ} (hn : n ≠ 0) :
         DirectSum.of _ n (stablePsum R⟦X⟧ hn) := by
   rw [divOneSub, mulAlphabet_of_stablePsum, ofConv_toConv, extendScalars_of_stablePsum]
 
-/-- The principal specialization is the alphabet `1/(1 - q)`. -/
+/-- The principal specialization is the alphabet $`1/(1 - q)`. -/
 private theorem extendScalars_stablePrincipalSpecialization_mul_prod (r : ℕ) :
     extendScalars R⟦X⟧ (stablePrincipalSpecialization R) (DirectSum.of _ r (stableHsymm R⟦X⟧ r)) *
       ∏ i ∈ range r, (1 - PowerSeries.X ^ (i + 1)) = 1 := by
   rw [extendScalars_of_stableHsymm, stablePrincipalSpecialization_of_stableHsymm_mul_prod]
 
-/-- **Substituting `X/(1 - q)` and then `X(1 - q)` is the identity.** -/
+/-- *Substituting $`X/(1 - q)` and then $`X(1 - q)` is the identity.* -/
 @[simp]
 theorem mulOneSub_X_divOneSub (x : SymmetricFunction R⟦X⟧) :
     mulOneSub PowerSeries.X (divOneSub R x) = x := by
@@ -341,7 +356,7 @@ theorem mulOneSub_X_divOneSub (x : SymmetricFunction R⟦X⟧) :
     mulOneSub_comp_mulAlphabet extendScalars_stablePrincipalSpecialization_mul_prod,
     AlgHom.id_apply]
 
-/-- **Substituting `X(1 - q)` and then `X/(1 - q)` is the identity.** -/
+/-- *Substituting $`X(1 - q)` and then $`X/(1 - q)` is the identity.* -/
 @[simp]
 theorem divOneSub_mulOneSub_X (x : SymmetricFunction R⟦X⟧) :
     divOneSub R (mulOneSub PowerSeries.X x) = x := by
@@ -350,8 +365,8 @@ theorem divOneSub_mulOneSub_X (x : SymmetricFunction R⟦X⟧) :
     AlgHom.id_apply]
 
 variable (R) in
-/-- **The automorphism `f ↦ f[X(1 - q)]` of the `R⟦q⟧`-algebra `Λ_(R⟦q⟧)`**, with inverse
-`f ↦ f[X/(1 - q)]`. -/
+/-- *The automorphism $`f \mapsto f[X(1 - q)]` of the $`R[\![q]\!]`-algebra
+$`\Lambda_{R[\![q]\!]}`*, with inverse $`f \mapsto f[X/(1 - q)]`. -/
 noncomputable def mulOneSubEquiv : SymmetricFunction R⟦X⟧ ≃ₐ[R⟦X⟧] SymmetricFunction R⟦X⟧ :=
   .ofAlgHom (mulOneSub PowerSeries.X) (divOneSub R) (AlgHom.ext mulOneSub_X_divOneSub)
     (AlgHom.ext divOneSub_mulOneSub_X)
@@ -366,7 +381,8 @@ theorem mulOneSubEquiv_symm_apply (x : SymmetricFunction R⟦X⟧) :
     (mulOneSubEquiv R).symm x = divOneSub R x :=
   (rfl)
 
-/-- The values of `hₙ` at `(1, q, …, q^(k - 1))` and at `(1, q, q², …)` agree modulo `qᵏ`. -/
+/-- The values of $`h_n` at $`(1, q, \ldots, q^{k - 1})` and at $`(1, q, q^2, \ldots)` agree modulo
+$`q^k`. -/
 private theorem X_pow_dvd_eval_X_pow_sub (k n : ℕ) : (PowerSeries.X : R⟦X⟧) ^ k ∣
     eval R⟦X⟧ (fun i : Fin k => PowerSeries.X ^ (i : ℕ)) (DirectSum.of _ n (stableHsymm R⟦X⟧ n)) -
       stablePrincipalSpecialization R (DirectSum.of _ n (stableHsymm R n)) := by
@@ -383,10 +399,10 @@ private theorem X_pow_dvd_eval_X_pow_sub (k n : ℕ) : (PowerSeries.X : R⟦X⟧
   refine PowerSeries.X_pow_dvd_iff.mpr fun j hj => ?_
   rw [h, map_sub, coeff_stablePrincipalSpecialization _ hj, Polynomial.coeff_coe, sub_self]
 
-/-- **The substitutions `X(1 + q + ⋯ + q^(k - 1))` converge coefficientwise to `X/(1 - q)`**: in
-each number `d` of variables and at each monomial `e`, the coefficients of
-`f[X(1 + q + ⋯ + q^(k - 1))]` and of `f[X/(1 - q)]` are power series with the same coefficient of
-`qʲ` for every `j < k`. -/
+/-- *The substitutions $`X(1 + q + \cdots + q^{k - 1})` converge coefficientwise to $`X/(1 - q)`*:
+in each number {lean}`d` of variables and at each monomial {lean}`e`, the coefficients of
+$`f[X(1 + q + \cdots + q^{k - 1})]` and of $`f[X/(1 - q)]` are power series with the same
+coefficient of $`q^j` for every $`j < k`. -/
 theorem coeff_specialization_mulAlphabet_eval_X_pow (x : SymmetricFunction R⟦X⟧) {j k : ℕ}
     (hjk : j < k) {d : ℕ} (e : Fin d →₀ ℕ) :
     PowerSeries.coeff j ((specialization R⟦X⟧ d (mulAlphabet

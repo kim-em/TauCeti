@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Discriminant
 
+set_option doc.verso true
+
 /-!
 # The polynomial symmetrizer
 
@@ -16,19 +18,21 @@ of the descending staircase gives the polynomial symmetrizer, with value one on 
 monomial. The quotient is symmetric and is linear over symmetric polynomials.
 
 This constructs the integral operator appearing in the longest-element formula for polynomial
-Demazure operators. Its identification with the divided difference of the longest permutation,
-that is with any reduced product of simple Demazure operators, is
-`TauCeti.demazurePerm_revPerm_apply` (and `TauCeti.restrictScalars_demazurePerm_revPerm`) in
-`TauCeti.RingTheory.MvPolynomial.Demazure.Symmetrizer`.
+Demazure operators. Its identification with the divided difference of the longest permutation, that
+is with any reduced product of simple Demazure operators, is
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Demazure.Symmetrizer")}`TauCeti.demazurePerm_revPerm_apply`
+(and
+{name (scope := "TauCeti.RingTheory.MvPolynomial.Demazure.Symmetrizer")}`TauCeti.restrictScalars_demazurePerm_revPerm`)
+in {module -checked}`TauCeti.RingTheory.MvPolynomial.Demazure.Symmetrizer`.
 
-The denominator is the alternant with exponents `n - 1, …, 0`; this chooses the sign convention
-of differences `X i - X j` for `i < j`.
+The denominator is the alternant with exponents $`n - 1, \ldots, 0`; this chooses the sign
+convention of differences $`X_i - X_j` for $`i < j`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2 (the longest divided difference and its staircase normalization).
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, Chapter I, §3 (alternants).
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, Chapter I, §3 (alternants).
 -/
 
 public section
@@ -81,7 +85,7 @@ theorem antisymmetrization_rename (p : MvPolynomial σ R) (w : Perm σ) :
     Perm.sign_mul, Perm.sign_inv, mul_smul, smul_sum]
   exact sum_congr rfl fun v _ => smul_comm _ _ _
 
-/-- The Vandermonde product divides antisymmetrization even when `2` is a zero divisor. -/
+/-- The Vandermonde product divides antisymmetrization even when $`2` is a zero divisor. -/
 theorem vandermonde_dvd_antisymmetrization (p : MvPolynomial (Fin n) R) :
     (∏ i : Fin n, ∏ j ∈ Ioi i, (X j - X i)) ∣ antisymmetrization (Fin n) R p := by
   induction p using MvPolynomial.induction_on' with

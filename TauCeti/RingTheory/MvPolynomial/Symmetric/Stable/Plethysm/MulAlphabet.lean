@@ -9,58 +9,72 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.InternalComul
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.MultiplicativeBasis
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.Plethysm.Basic
 import TauCeti.Data.Finsupp.Antidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The substitution of a product of alphabets `f ↦ f[X·φ]`
+# The substitution of a product of alphabets $`f \mapsto f[X\cdot\varphi]`
 
-Let `A` be a commutative ring. A specialization `φ : Λ_A →ₐ[A] A` is read as an alphabet with
-letters in `A`: the evaluation at `a₀, …, a_(d-1)` is the alphabet `a₀ + ⋯ + a_(d-1)`, and the
-convolution of two specializations is the sum of their alphabets. This file constructs, for every
-`φ`, the endomorphism `f ↦ f[X·φ]` of the `A`-algebra `Λ_A` that multiplies the alphabet `X` of the
-symmetric functions by `φ`. The internal coproduct `δ` (`TauCeti.SymmetricFunction.internalComul`)
-evaluates `f` at the products of the letters of two alphabets, and `f[X·φ]` is obtained from `δ(f)`
-by applying `φ` to one tensor factor. Since `δ(hₙ)` is the Cauchy element
-`∑_(μ ⊢ n) m_μ ⊗ h_μ = ∑_(μ ⊢ n) h_μ ⊗ m_μ` and `δ(pₙ) = pₙ ⊗ pₙ`,
+Let $`A` be a commutative ring. A specialization $`\varphi`, an $`A`-algebra homomorphism from
+$`\Lambda_A` to $`A`, is read as an alphabet with letters in $`A`: the evaluation at
+$`a_0, \ldots, a_{d-1}` is the alphabet $`a_0 + \cdots + a_{d-1}`, and the convolution of two
+specializations is the sum of their alphabets. This file constructs, for every $`\varphi`, the
+endomorphism $`f \mapsto f[X\cdot\varphi]` of the $`A`-algebra $`\Lambda_A` that multiplies the
+alphabet $`X` of the symmetric functions by $`\varphi`. The internal coproduct $`\delta`
+({name}`TauCeti.SymmetricFunction.internalComul`) evaluates $`f` at the products of the letters of
+two alphabets, and $`f[X\cdot\varphi]` is obtained from $`\delta(f)` by applying $`\varphi` to one
+tensor factor. Since $`\delta(h_n)` is the Cauchy element
+$`\sum_{\mu \vdash n} m_\mu \otimes h_\mu = \sum_{\mu \vdash n} h_\mu \otimes m_\mu` and
+$`\delta(p_n) = p_n \otimes p_n`,
 
-`hₙ[X·φ] = ∑_(μ ⊢ n) φ(m_μ) h_μ = ∑_(μ ⊢ n) φ(h_μ) m_μ` and `pₙ[X·φ] = φ(pₙ) pₙ`.
+$`h_n[X\cdot\varphi] = \sum_{\mu \vdash n} \varphi(m_\mu) h_\mu = \sum_{\mu \vdash n} \varphi(h_\mu) m_\mu`
+and $`p_n[X\cdot\varphi] = \varphi(p_n) p_n`.
 
-Multiplication of alphabets distributes over their sum, `f[X·(φ + ψ)] = ∑ f₁[X·φ] f₂[X·ψ]` for
-`Δ f = ∑ f₁ ⊗ f₂`: the map `φ ↦ (f ↦ f[X·φ])` is a homomorphism from the convolution group of
-specializations to the convolution group of endomorphisms, so it also turns the negative of an
-alphabet into the convolution inverse. For one letter `t`, `f[t X] = tⁿ f` in degree `n`.
+Multiplication of alphabets distributes over their sum,
+$`f[X\cdot(\varphi + \psi)] = \sum f_1[X\cdot\varphi]\, f_2[X\cdot\psi]` for
+$`\Delta f = \sum f_1 \otimes f_2`: the map $`\varphi \mapsto (f \mapsto f[X\cdot\varphi])` is a
+homomorphism from the convolution group of specializations to the convolution group of
+endomorphisms, so it also turns the negative of an alphabet into the convolution inverse. For one
+letter $`t`, $`f[t X] = t^n f` in degree $`n`.
 
-No λ-structure on `A` is used. When `B` is an `A`-algebra with the structure of a special λ-ring in
-which the images of the letters `a₀, …, a_(d-1)` are line elements, `f[X·(a₀ + ⋯ + a_(d-1))]` is the
-plethystic substitution: its plethysm with any `g ∈ B` is `f[(a₀ + ⋯ + a_(d-1)) g]`.
+No λ-structure on $`A` is used. When $`B` is an $`A`-algebra with the structure of a special λ-ring
+in which the images of the letters $`a_0, \ldots, a_{d-1}` are line elements,
+$`f[X\cdot(a_0 + \cdots + a_{d-1})]` is the plethystic substitution: its plethysm with any
+$`g \in B` is $`f[(a_0 + \cdots + a_{d-1}) g]`.
 
-The distributivity is proved on the `hₙ` by comparing coefficients in finitely many variables `xᵢ`:
-the coefficient of `x^a` in `hₙ[X·φ]` is `∏ᵢ φ(h_(aᵢ))` when `a` has degree `n`, and
-`(φ ∗ ψ)(h_k) = ∑_(i + j = k) φ(hᵢ) ψ(hⱼ)`.
+The distributivity is proved on the $`h_n` by comparing coefficients in finitely many variables
+$`x_i`: the coefficient of $`x^a` in $`h_n[X\cdot\varphi]` is $`\prod_i \varphi(h_{a_i})` when $`a`
+has degree $`n`, and $`(\varphi * \psi)(h_k) = \sum_{i + j = k} \varphi(h_i) \psi(h_j)`.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.mulAlphabet`: the homomorphism `φ ↦ (f ↦ f[X·φ])` of convolution
-  groups.
+* {forward}`TauCeti.SymmetricFunction.mulAlphabet`: the homomorphism
+  $`\varphi \mapsto (f \mapsto f[X\cdot\varphi])` of convolution groups.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.mulAlphabet_apply`: the substitution through the internal coproduct.
-* `TauCeti.SymmetricFunction.mulAlphabet_of_stableHsymm`,
-  `TauCeti.SymmetricFunction.mulAlphabet_of_stableHsymm_eq_sum_stableMsymm`,
-  `TauCeti.SymmetricFunction.mulAlphabet_of_stableEsymm`,
-  `TauCeti.SymmetricFunction.mulAlphabet_of_stablePsum`: the values on the `hₙ`, the `eₙ` and the
-  `pₙ`.
-* `TauCeti.SymmetricFunction.mulAlphabet_eval_single_of`: `f[t X] = tⁿ f` for `f` of degree `n`.
-* `TauCeti.SymmetricFunction.mulAlphabet_eval_eq_prod`: `f ↦ f[(a₀ + ⋯ + a_(d-1)) X]` is the
-  convolution product of the scalings `f ↦ f[aᵢ X]`.
-* `TauCeti.SymmetricFunction.map_mulAlphabet`: the substitution commutes with the change of
+* {forward}`TauCeti.SymmetricFunction.mulAlphabet_apply`: the substitution through the internal
+  coproduct.
+* {forward}`TauCeti.SymmetricFunction.mulAlphabet_of_stableHsymm`,
+  {forward}`TauCeti.SymmetricFunction.mulAlphabet_of_stableHsymm_eq_sum_stableMsymm`,
+  {forward}`TauCeti.SymmetricFunction.mulAlphabet_of_stableEsymm`,
+  {forward}`TauCeti.SymmetricFunction.mulAlphabet_of_stablePsum`: the values on the $`h_n`, the
+  $`e_n` and the $`p_n`.
+* {forward}`TauCeti.SymmetricFunction.mulAlphabet_eval_single_of`: $`f[t X] = t^n f` for $`f` of
+  degree $`n`.
+* {forward}`TauCeti.SymmetricFunction.mulAlphabet_eval_eq_prod`:
+  $`f \mapsto f[(a_0 + \cdots + a_{d-1}) X]` is the convolution product of the scalings
+  $`f \mapsto f[a_i X]`.
+* {forward}`TauCeti.SymmetricFunction.map_mulAlphabet`: the substitution commutes with the change of
   coefficients.
-* `TauCeti.SymmetricFunction.plethysm_mulAlphabet_eval_of_isLine`: the comparison with plethysm.
+* {forward}`TauCeti.SymmetricFunction.plethysm_mulAlphabet_eval_of_isLine`: the comparison with
+  plethysm.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 4, (4.2) for the Cauchy element `∑ h_μ ⊗ m_μ`, and Section 8 for plethysm.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 4, (4.2) for the Cauchy element $`\sum h_\mu \otimes m_\mu`, and Section 8 for plethysm.
 * N. A. Loehr and J. B. Remmel, *A computational and combinatorial exposé of plethystic
   calculus*, J. Algebraic Combin. 33 (2011).
 -/
@@ -73,8 +87,8 @@ namespace TauCeti.SymmetricFunction
 
 variable {A : Type*} [CommRing A]
 
-/-- The algebra homomorphism `f ↦ f[X·φ]`: apply `φ` to one tensor factor of the internal coproduct,
-which evaluates `f` at the products of the letters of two alphabets. -/
+/-- The algebra homomorphism $`f \mapsto f[X\cdot\varphi]`: apply {lean}`φ` to one tensor factor of
+the internal coproduct, which evaluates $`f` at the products of the letters of two alphabets. -/
 private noncomputable def mulAlphabetAux (φ : SymmetricFunction A →ₐ[A] A) :
     SymmetricFunction A →ₐ[A] SymmetricFunction A :=
   ((Algebra.TensorProduct.lid A _).toAlgHom.comp
@@ -88,8 +102,8 @@ private theorem mulAlphabetAux_of_stableHsymm (φ : SymmetricFunction A →ₐ[A
     stableCauchy_eq_sum_stableHsymmPart_tmul_stableMsymm]
   simp [← DirectSum.lof_eq_of A]
 
-/-- The coefficient of `x^a` in the specialization of `hₙ[X·φ]` to finitely many variables is
-`∏ᵢ φ(h_(aᵢ))` if `a` has degree `n`, and `0` otherwise. -/
+/-- The coefficient of $`x^a` in the specialization of $`h_n[X\cdot\varphi]` to finitely many
+variables is $`\prod_i \varphi(h_{a_i})` if {lean}`a` has degree {lean}`n`, and $`0` otherwise. -/
 private theorem coeff_specialization_mulAlphabetAux (φ : SymmetricFunction A →ₐ[A] A) (n : ℕ)
     {d : ℕ} (a : Fin d →₀ ℕ) :
     (specialization A d (mulAlphabetAux φ (DirectSum.of _ n (stableHsymm A n)))).coeff a =
@@ -115,22 +129,25 @@ private theorem mulAlphabetAux_convMul (φ ψ : WithConv (SymmetricFunction A �
   simp only [← Prod.ext_iff (x := (p.1.degree, p.2.degree)), sum_ite_eq, mem_antidiagonal,
     ← map_add, mem_antidiagonal.mp hp]
 
-/-- **Multiplication of the alphabet by a specialization**: `mulAlphabet φ` is the endomorphism
-`f ↦ f[X·φ]` of the `A`-algebra `Λ_A` with `hₙ[X·φ] = ∑_(μ ⊢ n) φ(m_μ) h_μ`
-(`TauCeti.SymmetricFunction.mulAlphabet_of_stableHsymm`). It is a homomorphism in `φ` for the
-convolution products: `f[X·(φ + ψ)] = ∑ f₁[X·φ] f₂[X·ψ]` for `Δ f = ∑ f₁ ⊗ f₂`. -/
+/-- *Multiplication of the alphabet by a specialization*: {name}`mulAlphabet` sends $`\varphi` to
+the endomorphism $`f \mapsto f[X\cdot\varphi]` of the {lean}`A`-algebra $`\Lambda_A` with
+$`h_n[X\cdot\varphi] = \sum_{\mu \vdash n} \varphi(m_\mu) h_\mu`
+({forward}`TauCeti.SymmetricFunction.mulAlphabet_of_stableHsymm`). It is a homomorphism in
+$`\varphi` for the convolution products:
+$`f[X\cdot(\varphi + \psi)] = \sum f_1[X\cdot\varphi]\, f_2[X\cdot\psi]` for
+$`\Delta f = \sum f_1 \otimes f_2`. -/
 noncomputable def mulAlphabet : WithConv (SymmetricFunction A →ₐ[A] A) →*
     WithConv (SymmetricFunction A →ₐ[A] SymmetricFunction A) :=
   MonoidHom.mk' (fun φ => toConv (mulAlphabetAux φ.ofConv)) mulAlphabetAux_convMul
 
-/-- **Multiplication of the alphabet through the internal coproduct**: `f[X·φ]` is obtained from
-`δ(f)` by applying `φ` to the first tensor factor. -/
+/-- *Multiplication of the alphabet through the internal coproduct*: $`f[X\cdot\varphi]` is obtained
+from $`\delta(f)` by applying {lean}`φ` to the first tensor factor. -/
 theorem mulAlphabet_apply (φ : WithConv (SymmetricFunction A →ₐ[A] A)) (x : SymmetricFunction A) :
     mulAlphabet φ x = Algebra.TensorProduct.lid A _
       (Algebra.TensorProduct.map φ.ofConv (AlgHom.id A _) (internalComul A x)) :=
   (rfl)
 
-/-- **The value on `hₙ`**: `hₙ[X·φ] = ∑_(μ ⊢ n) φ(m_μ) h_μ`. -/
+/-- *The value on $`h_n`*: $`h_n[X\cdot\varphi] = \sum_{\mu \vdash n} \varphi(m_\mu) h_\mu`. -/
 theorem mulAlphabet_of_stableHsymm (φ : WithConv (SymmetricFunction A →ₐ[A] A)) (n : ℕ) :
     mulAlphabet φ (DirectSum.of _ n (stableHsymm A n)) =
       ∑ μ : n.Partition, φ (DirectSum.of _ n (stableMsymm A μ)) •
@@ -139,7 +156,8 @@ theorem mulAlphabet_of_stableHsymm (φ : WithConv (SymmetricFunction A →ₐ[A]
     stableCauchy_eq_sum_stableHsymmPart_tmul_stableMsymm]
   simp [← DirectSum.lof_eq_of A]
 
-/-- **The value on `hₙ` in the monomial basis**: `hₙ[X·φ] = ∑_(μ ⊢ n) φ(h_μ) m_μ`. -/
+/-- *The value on $`h_n` in the monomial basis*:
+$`h_n[X\cdot\varphi] = \sum_{\mu \vdash n} \varphi(h_\mu) m_\mu`. -/
 theorem mulAlphabet_of_stableHsymm_eq_sum_stableMsymm
     (φ : WithConv (SymmetricFunction A →ₐ[A] A)) (n : ℕ) :
     mulAlphabet φ (DirectSum.of _ n (stableHsymm A n)) =
@@ -147,7 +165,7 @@ theorem mulAlphabet_of_stableHsymm_eq_sum_stableMsymm
         DirectSum.of _ n (stableMsymm A μ) :=
   mulAlphabetAux_of_stableHsymm φ.ofConv n
 
-/-- **The value on `eₙ`**: `eₙ[X·φ] = ∑_(μ ⊢ n) φ(e_μ) m_μ`. -/
+/-- *The value on $`e_n`*: $`e_n[X\cdot\varphi] = \sum_{\mu \vdash n} \varphi(e_\mu) m_\mu`. -/
 theorem mulAlphabet_of_stableEsymm (φ : WithConv (SymmetricFunction A →ₐ[A] A)) (n : ℕ) :
     mulAlphabet φ (DirectSum.of _ n (stableEsymm A n)) =
       ∑ μ : n.Partition, φ (DirectSum.of _ n (stableEsymmPart A μ)) •
@@ -156,7 +174,7 @@ theorem mulAlphabet_of_stableEsymm (φ : WithConv (SymmetricFunction A →ₐ[A]
     stableDualCauchy_eq_sum_stableEsymmPart_tmul_stableMsymm]
   simp [← DirectSum.lof_eq_of A]
 
-/-- **The value on `pₙ`**: `pₙ[X·φ] = φ(pₙ) pₙ` for `n ≠ 0`. -/
+/-- *The value on $`p_n`*: $`p_n[X\cdot\varphi] = \varphi(p_n) p_n` for $`n \ne 0`. -/
 @[simp]
 theorem mulAlphabet_of_stablePsum (φ : WithConv (SymmetricFunction A →ₐ[A] A)) {n : ℕ}
     (hn : n ≠ 0) :
@@ -164,7 +182,7 @@ theorem mulAlphabet_of_stablePsum (φ : WithConv (SymmetricFunction A →ₐ[A] 
       φ (DirectSum.of _ n (stablePsum A hn)) • DirectSum.of _ n (stablePsum A hn) := by
   simp [mulAlphabet_apply]
 
-/-- **Scaling the alphabet by one letter**: `f[t X] = tⁿ f` for `f` of degree `n`. -/
+/-- *Scaling the alphabet by one letter*: $`f[t X] = t^n f` for {lean}`f` of degree {lean}`n`. -/
 @[simp]
 theorem mulAlphabet_eval_single_of (t : A) {n : ℕ} (f : stableSymmetricSubmodule A n) :
     mulAlphabet (toConv (eval A ![t])) (DirectSum.of _ n f) = t ^ n • DirectSum.of _ n f := by
@@ -186,21 +204,22 @@ theorem mulAlphabet_eval_single_of (t : A) {n : ℕ} (f : stableSymmetricSubmodu
   rw [AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, omega_of, stableOmega_stableOmega] at h
   rw [h, ← map_pow, Algebra.smul_def]
 
-/-- **Multiplication of the alphabet by the letter `1` is the identity.** -/
+/-- *Multiplication of the alphabet by the letter $`1` is the identity.* -/
 @[simp]
 theorem mulAlphabet_eval_one : mulAlphabet (toConv (eval A ![1])) = toConv (AlgHom.id A _) :=
   WithConv.ext <| algHom_ext_of_stableHsymm fun r => by simp
 
-/-- **Multiplication of the alphabet by finitely many letters**: `f ↦ f[(a₀ + ⋯ + a_(d-1)) X]` is
-the convolution product of the scalings `f ↦ f[aᵢ X]`. -/
+/-- *Multiplication of the alphabet by finitely many letters*:
+$`f \mapsto f[(a_0 + \cdots + a_{d-1}) X]` is the convolution product of the scalings
+$`f \mapsto f[a_i X]`. -/
 theorem mulAlphabet_eval_eq_prod {d : ℕ} (a : Fin d → A) :
     mulAlphabet (toConv (eval A a)) = ∏ i, mulAlphabet (toConv (eval A ![a i])) := by
   rw [toConv_eval_eq_prod, map_prod]
 
-/-- **The substitution commutes with the change of coefficients**: for a ring homomorphism
-`g : A → B` and specializations `φ` of `Λ_A` and `ψ` of `Λ_B` with `g(φ(hₙ)) = ψ(hₙ)` for `n ≥ 1`,
-changing the coefficients of `f[X·φ]` along `g` gives the image of `f` with the alphabet multiplied
-by `ψ`. -/
+/-- *The substitution commutes with the change of coefficients*: for a ring homomorphism
+$`g : A \to B` and specializations {lean}`φ` of $`\Lambda_A` and {lean}`ψ` of $`\Lambda_B` with
+$`g(\varphi(h_n)) = \psi(h_n)` for $`n \ge 1`, changing the coefficients of $`f[X\cdot\varphi]`
+along {lean}`g` gives the image of $`f` with the alphabet multiplied by {lean}`ψ`. -/
 theorem map_mulAlphabet {B : Type*} [CommRing B] (g : A →+* B)
     {φ : WithConv (SymmetricFunction A →ₐ[A] A)} {ψ : WithConv (SymmetricFunction B →ₐ[B] B)}
     (h : ∀ r, g (φ (DirectSum.of _ (r + 1) (stableHsymm A (r + 1)))) =
@@ -216,9 +235,10 @@ theorem map_mulAlphabet {B : Type*} [CommRing B] (g : A →+* B)
 
 /-! ### Comparison with plethysm -/
 
-/-- **Multiplication of the alphabet by line elements is plethystic**: if the `A`-algebra `B` is a
-special λ-ring in which the images of `a₀, …, a_(d-1) ∈ A` are line elements, the plethysm of
-`f[(a₀ + ⋯ + a_(d-1)) X]` with `g ∈ B` is `f[(a₀ + ⋯ + a_(d-1)) g]`. -/
+/-- *Multiplication of the alphabet by line elements is plethystic*: if the {lean}`A`-algebra
+{lean}`B` is a special λ-ring in which the images of $`a_0, \ldots, a_{d-1} \in A` are line
+elements, the plethysm of $`f[(a_0 + \cdots + a_{d-1}) X]` with $`g \in B` is
+$`f[(a_0 + \cdots + a_{d-1}) g]`. -/
 theorem plethysm_mulAlphabet_eval_of_isLine {B : Type*} [CommRing B] [Algebra A B]
     {Λ : PreLambdaStructure B} (hΛ : Λ.IsSpecial) {d : ℕ} {a : Fin d → A}
     (ha : ∀ i, Λ.IsLine (algebraMap A B (a i))) (g : B) (x : SymmetricFunction A) :

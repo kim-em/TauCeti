@@ -10,74 +10,81 @@ public import Mathlib.RingTheory.HahnSeries.Multiplication
 public import TauCeti.Order.WellFounded.Set
 public import TauCeti.RingTheory.NovikovSeries.Multiplication
 public import TauCeti.RingTheory.NovikovSeries.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Novikov series as Hahn series over the group ring of the period kernel
 
-Let `N : H →+ ℝ` be a period homomorphism. The Novikov series `Nov(R, H, N)` are defined by their
-coefficient functions, with no order on `H` and no choice of complement to the period kernel.
-This file compares them with Hahn series once such a choice is made.
+Let $`N`, an additive homomorphism from $`H` to $`\mathbb{R}`, be a period homomorphism. The Novikov
+series $`\operatorname{Nov}(R, H, N)` are defined by their coefficient functions, with no order on
+$`H` and no choice of complement to the period kernel. This file compares them with Hahn series once
+such a choice is made.
 
-A *splitting of the period kernel* (`TauCeti.NovikovSeries.PeriodKernelSplitting`) identifies `H`
-with a product `K × Γ`, where `Γ` is a linearly ordered group embedded in `ℝ` by a strictly
-monotone period map, such that `N` is the period of the `Γ`-component. Then `K` is the kernel of
-`N` (`TauCeti.NovikovSeries.PeriodKernelSplitting.period_eq_zero_iff`). A Novikov series `a`
-has only finitely many nonzero coefficients of a given period, so for each `γ : Γ` its
-coefficients at the exponents `(k, γ)` form an element of the group ring `R[K]`. The support of
-the resulting family is finite below every period, hence well-founded, and we obtain an injective
+A _splitting of the period kernel_ ({forward}`TauCeti.NovikovSeries.PeriodKernelSplitting`)
+identifies $`H` with a product $`K \times \Gamma`, where $`\Gamma` is a linearly ordered group
+embedded in $`\mathbb{R}` by a strictly monotone period map, such that $`N` is the period of the
+$`\Gamma`-component. Then $`K` is the kernel of $`N`
+({forward}`TauCeti.NovikovSeries.PeriodKernelSplitting.period_eq_zero_iff`). A Novikov series $`a`
+has only finitely many nonzero coefficients of a given period, so for each $`\gamma : \Gamma` its
+coefficients at the exponents $`(k, \gamma)` form an element of the group ring $`R[K]`. The support
+of the resulting family is finite below every period, hence well-founded, and we obtain an injective
 ring homomorphism
 
-`TauCeti.NovikovSeries.toHahnSeries S : Nov(R, H, N) →+* HahnSeries Γ R[K]`.
+$$`\operatorname{toHahnSeries}(S) : \operatorname{Nov}(R, H, N) \to_{+*} \operatorname{HahnSeries}(\Gamma, R[K]).`
 
-Ties in the period are retained: the finitely many exponents of a common period are recorded in
-one coefficient of `R[K]`, so `N` need not be injective, and the kernel `K` may be infinite.
-The image of `toHahnSeries S` consists exactly of the *locally finite* Hahn series, those with
-finitely many nonzero coefficients below each period
-(`TauCeti.NovikovSeries.mem_range_toHahnSeries_iff`); we package it as the subsemiring
-`TauCeti.NovikovSeries.locallyFiniteHahnSeries S` and obtain the ring isomorphism
-`TauCeti.NovikovSeries.hahnSeriesEquiv S`. Well-founded support alone is weaker than local
-finiteness as soon as the period group `Γ` is not discrete.
+Ties in the period are retained: the finitely many exponents of a common period are recorded in one
+coefficient of $`R[K]`, so $`N` need not be injective, and the kernel $`K` may be infinite. The
+image of {forward}`TauCeti.NovikovSeries.toHahnSeries` $`S` consists exactly of the _locally finite_
+Hahn series, those with finitely many nonzero coefficients below each period
+({forward}`TauCeti.NovikovSeries.mem_range_toHahnSeries_iff`); we package it as the subsemiring
+{forward_lean}`TauCeti.NovikovSeries.locallyFiniteHahnSeries S` and obtain the ring isomorphism
+{forward}`TauCeti.NovikovSeries.hahnSeriesEquiv` $`S`. Well-founded support alone is weaker than
+local finiteness as soon as the period group $`\Gamma` is not discrete.
 
-Under the comparison, the period neighbourhood `U_C` consists of the series whose Hahn
-coefficients vanish below the period `C`, and convergence in the period topology is eventual
+Under the comparison, the period neighbourhood $`U_C` consists of the series whose Hahn
+coefficients vanish below the period $`C`, and convergence in the period topology is eventual
 agreement of Hahn coefficients below each period.
 
-The splitting and the ordered group `Γ` are data: the comparison is not the definition of the
-Novikov ring, and it depends on the splitting. A section `σ` of `N` over its image gives a
-splitting with `K = ker N` and `Γ = range N`
-(`TauCeti.NovikovSeries.PeriodKernelSplitting.ofSection`).
+The splitting and the ordered group $`\Gamma` are data: the comparison is not the definition of the
+Novikov ring, and it depends on the splitting. A section $`\sigma` of $`N` over its image gives a
+splitting with $`K = \ker N` and $`\Gamma = \operatorname{range} N`
+({forward}`TauCeti.NovikovSeries.PeriodKernelSplitting.ofSection`).
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.PeriodKernelSplitting N K Γ`: an identification `H ≃+ K × Γ` under which
-  `N` becomes a strictly monotone period map on `Γ`.
-* `TauCeti.NovikovSeries.PeriodKernelSplitting.ofSection`: the splitting of `H` as
-  `ker N × range N` given by a section of `N` over its image.
-* `TauCeti.NovikovSeries.toHahnSeries S`: the comparison ring homomorphism to Hahn series over
-  `R[K]`.
-* `TauCeti.NovikovSeries.locallyFiniteHahnSeries S`: the locally finite Hahn series.
-* `TauCeti.NovikovSeries.hahnSeriesEquiv S`: the ring isomorphism of Novikov series with the
-  locally finite Hahn series.
+* {forward}`TauCeti.NovikovSeries.PeriodKernelSplitting` $`N` $`K` $`Γ`: an identification
+  $`H \simeq_{+} K \times \Gamma` under which $`N` becomes a strictly monotone period map on
+  $`\Gamma`.
+* {forward}`TauCeti.NovikovSeries.PeriodKernelSplitting.ofSection`: the splitting of $`H` as
+  $`\ker N \times \operatorname{range} N` given by a section of $`N` over its image.
+* {forward}`TauCeti.NovikovSeries.toHahnSeries` $`S`: the comparison ring homomorphism to Hahn
+  series over $`R[K]`.
+* {forward_lean}`TauCeti.NovikovSeries.locallyFiniteHahnSeries S`: the locally finite Hahn series.
+* {forward}`TauCeti.NovikovSeries.hahnSeriesEquiv` $`S`: the ring isomorphism of Novikov series with
+  the locally finite Hahn series.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.coeff_coeff_toHahnSeries`: the coefficient of `toHahnSeries S a` at `γ`
-  has coefficient `a.coeff (S.equiv.symm (k, γ))` at `k`.
-* `TauCeti.NovikovSeries.support_toHahnSeries`: the Hahn support is the image of the Novikov
-  support.
-* `TauCeti.NovikovSeries.toHahnSeries_single`: monomials go to monomials.
-* `TauCeti.NovikovSeries.toHahnSeries_injective` and
-  `TauCeti.NovikovSeries.mem_range_toHahnSeries_iff`: the comparison is injective, with image the
-  locally finite Hahn series.
-* `TauCeti.NovikovSeries.mem_periodFiltration_iff_coeff_toHahnSeries` and
-  `TauCeti.NovikovSeries.tendsto_nhds_iff_coeff_toHahnSeries`: the period filtration and the
-  period topology in terms of Hahn coefficients.
+* {forward}`TauCeti.NovikovSeries.coeff_coeff_toHahnSeries`: the coefficient of
+  {forward}`TauCeti.NovikovSeries.toHahnSeries` $`S` applied to $`a` at $`\gamma` has coefficient
+  the coefficient of $`a` at $`S.\operatorname{equiv}^{-1}(k, \gamma)` at $`k`.
+* {forward}`TauCeti.NovikovSeries.support_toHahnSeries`: the Hahn support is the image of the
+  Novikov support.
+* {forward}`TauCeti.NovikovSeries.toHahnSeries_single`: monomials go to monomials.
+* {forward}`TauCeti.NovikovSeries.toHahnSeries_injective` and
+  {forward}`TauCeti.NovikovSeries.mem_range_toHahnSeries_iff`: the comparison is injective, with
+  image the locally finite Hahn series.
+* {forward}`TauCeti.NovikovSeries.mem_periodFiltration_iff_coeff_toHahnSeries` and
+  {forward}`TauCeti.NovikovSeries.tendsto_nhds_iff_coeff_toHahnSeries`: the period filtration and
+  the period topology in terms of Hahn coefficients.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
 -/
 
 public section
@@ -90,18 +97,19 @@ namespace TauCeti
 
 namespace NovikovSeries
 
-/-- A splitting of the period kernel of `N : H →+ ℝ`: an additive identification of `H` with
-`K × Γ`, where `Γ` is linearly ordered with a strictly monotone period map to `ℝ`, under which
-`N` is the period of the `Γ`-component. The group `K` is then the kernel of `N`. -/
+/-- A splitting of the period kernel of {lean}`N : H →+ ℝ`: an additive identification of {lean}`H`
+with $`K \times \Gamma`, where {lean}`Γ` is linearly ordered with a strictly monotone period map to
+$`\mathbb{R}`, under which {lean}`N` is the period of the {lean}`Γ`-component. The group {lean}`K`
+is then the kernel of {lean}`N`. -/
 structure PeriodKernelSplitting {H : Type*} [AddZeroClass H] (N : H →+ ℝ) (K Γ : Type*)
     [AddZeroClass K] [AddZeroClass Γ] [LinearOrder Γ] where
   /-- The identification of the exponents with pairs of a kernel element and a period class. -/
   equiv : H ≃+ K × Γ
-  /-- The period of an element of `Γ`. -/
+  /-- The period of an element of {lean}`Γ`. -/
   period : Γ →+ ℝ
-  /-- The order of `Γ` is the order of the periods. -/
+  /-- The order of {lean}`Γ` is the order of the periods. -/
   strictMono_period : StrictMono period
-  /-- `N` is the period of the `Γ`-component. -/
+  /-- {lean}`N` is the period of the {lean}`Γ`-component. -/
   period_snd_equiv (h : H) : period (equiv h).2 = N h
 
 namespace PeriodKernelSplitting
@@ -111,13 +119,13 @@ section Basic
 variable {H K Γ : Type*} [AddZeroClass H] {N : H →+ ℝ} [AddZeroClass K] [AddZeroClass Γ]
   [LinearOrder Γ] (S : PeriodKernelSplitting N K Γ)
 
-/-- The exponent corresponding to `(k, γ)` has period `S.period γ`. -/
+/-- The exponent corresponding to $`(k, \gamma)` has period {lean}`S.period γ`. -/
 @[simp]
 theorem period_symm_apply (k : K) (γ : Γ) : N (S.equiv.symm (k, γ)) = S.period γ := by
   rw [← S.period_snd_equiv, AddEquiv.apply_symm_apply]
 
-/-- `K` is the period kernel: an exponent has period zero exactly when its `Γ`-component is
-zero. -/
+/-- {lean}`K` is the period kernel: an exponent has period zero exactly when its {lean}`Γ`-component
+is zero. -/
 theorem period_eq_zero_iff {h : H} : N h = 0 ↔ (S.equiv h).2 = 0 := by
   rw [← S.period_snd_equiv, ← map_zero S.period, S.strictMono_period.injective.eq_iff]
 
@@ -127,8 +135,9 @@ section OfSection
 
 variable {H : Type*} [AddCommGroup H] {N : H →+ ℝ}
 
-/-- The splitting of the period kernel given by a section `σ` of `N` over its image: an exponent
-`h` corresponds to the pair of `h - σ (N h)`, in the kernel, and of its period `N h`. -/
+/-- The splitting of the period kernel given by a section {lean}`σ` of {lean}`N` over its image: an
+exponent $`h` corresponds to the pair of $`h - \sigma(N(h))`, in the kernel, and of its period
+$`N(h)`. -/
 def ofSection (σ : N.range →+ H) (hσ : ∀ γ, N (σ γ) = γ) :
     PeriodKernelSplitting N N.ker N.range where
   equiv :=
@@ -173,8 +182,9 @@ section Semiring
 variable {R H K Γ : Type*} [Semiring R] [AddMonoid H] {N : H →+ ℝ} [AddMonoid K] [AddCommMonoid Γ]
   [LinearOrder Γ] (S : PeriodKernelSplitting N K Γ)
 
-/-- The coefficients of `a` at the exponents with `Γ`-component `γ`, as an element of `R[K]`.
-These exponents all have period `S.period γ`, so only finitely many coefficients are nonzero. -/
+/-- The coefficients of {lean}`a` at the exponents with {lean}`Γ`-component {lean}`γ`, as an element
+of $`R[K]`. These exponents all have period {lean}`S.period γ`, so only finitely many coefficients
+are nonzero. -/
 private def kernelCoeff (a : NovikovSeries R H N) (γ : Γ) : AddMonoidAlgebra R K :=
   .ofCoeff <| Finsupp.ofSupportFinite (fun k => a.coeff (S.equiv.symm (k, γ))) <|
     ((a.finite_le (S.period γ)).preimage
@@ -233,9 +243,10 @@ private theorem toHahnSeriesFun_single (h : H) (r : R) :
 
 variable [IsOrderedCancelAddMonoid Γ]
 
-/-- The comparison is multiplicative. A pair of exponents of `H` adding up to `(k, γ)` is a pair
-of `Γ`-components adding up to `γ`, which enters the Hahn product, together with a pair of
-`K`-components adding up to `k`, which enters the group-ring product of the coefficients. -/
+/-- The comparison is multiplicative. A pair of exponents of {lean}`H` adding up to $`(k, \gamma)`
+is a pair of {lean}`Γ`-components adding up to $`\gamma`, which enters the Hahn product, together
+with a pair of {lean}`K`-components adding up to $`k`, which enters the group-ring product of the
+coefficients. -/
 private theorem toHahnSeriesFun_mul (a b : NovikovSeries R H N) :
     toHahnSeriesFun S (a * b) = toHahnSeriesFun S a * toHahnSeriesFun S b := by
   classical
@@ -283,9 +294,9 @@ private theorem toHahnSeriesFun_mul (a b : NovikovSeries R H N) :
         exact Finset.sum_congr rfl fun ij _ => (hprod _ _).symm
 
 variable (R) in
-/-- The comparison of Novikov series with Hahn series over the group ring of the period kernel,
-for a splitting `S` of the period kernel. The coefficient at `γ : Γ` collects the coefficients
-of the exponents with `Γ`-component `γ`. -/
+/-- The comparison of Novikov series with Hahn series over the group ring of the period kernel, for
+a splitting {lean}`S` of the period kernel. The coefficient at $`\gamma : \Gamma` collects the
+coefficients of the exponents with {lean}`Γ`-component $`\gamma`. -/
 def toHahnSeries : NovikovSeries R H N →+* HahnSeries Γ (AddMonoidAlgebra R K) where
   toFun := toHahnSeriesFun S
   map_one' := by
@@ -299,8 +310,8 @@ def toHahnSeries : NovikovSeries R H N →+* HahnSeries Γ (AddMonoidAlgebra R K
     ext
     simp [coeff_coeff_toHahnSeriesFun]
 
-/-- The coefficient formula of the comparison: the coefficient of `toHahnSeries R S a` at `γ` has
-coefficient `a.coeff (S.equiv.symm (k, γ))` at `k`. -/
+/-- The coefficient formula of the comparison: the coefficient of {lean}`toHahnSeries R S a` at
+{lean}`γ` has coefficient {lean}`a.coeff (S.equiv.symm (k, γ))` at {lean}`k`. -/
 @[simp]
 theorem coeff_coeff_toHahnSeries (a : NovikovSeries R H N) (γ : Γ) (k : K) :
     ((toHahnSeries R S a).coeff γ).coeff k = a.coeff (S.equiv.symm (k, γ)) :=
@@ -312,13 +323,13 @@ theorem coeff_eq_coeff_coeff_toHahnSeries (a : NovikovSeries R H N) (h : H) :
   simp
 
 /-- The Hahn support of a Novikov series is the image of its support under the projection to
-`Γ`. -/
+{lean}`Γ`. -/
 theorem support_toHahnSeries (a : NovikovSeries R H N) :
     (toHahnSeries R S a).support = (fun h => (S.equiv h).2) '' a.support :=
   Set.ext fun _ => kernelCoeff_ne_zero_iff S
 
-/-- The comparison sends the monomial `r e^h` to the Hahn monomial with coefficient the group-ring
-monomial `r e^k`, where `S.equiv h = (k, γ)`. -/
+/-- The comparison sends the monomial $`r e^h` to the Hahn monomial with coefficient the group-ring
+monomial $`r e^k`, where {lean}`S.equiv h` is the pair $`(k, γ)`. -/
 @[simp]
 theorem toHahnSeries_single (h : H) (r : R) :
     toHahnSeries R S (single h r : NovikovSeries R H N) =
@@ -355,9 +366,9 @@ theorem mem_range_toHahnSeries_iff {f : HahnSeries Γ (AddMonoidAlgebra R K)} :
     simp
 
 variable (R K) in
-/-- The locally finite Hahn series over the group ring `R[K]` of the period kernel: those with
+/-- The locally finite Hahn series over the group ring $`R[K]` of the period kernel: those with
 only finitely many nonzero coefficients below each period. They form a subsemiring, the image of
-the comparison `toHahnSeries R S`. -/
+the comparison {lean}`toHahnSeries R S`. -/
 def locallyFiniteHahnSeries : Subsemiring (HahnSeries Γ (AddMonoidAlgebra R K)) :=
   (toHahnSeries R S).rangeS.copy {f | ∀ C : ℝ, {γ | f.coeff γ ≠ 0 ∧ S.period γ < C}.Finite} <|
     Set.ext fun _ => (mem_range_toHahnSeries_iff S).symm
@@ -374,7 +385,7 @@ theorem toHahnSeries_mem_locallyFiniteHahnSeries (a : NovikovSeries R H N) :
 
 variable (R) in
 /-- The Novikov series are isomorphic, as a ring, to the locally finite Hahn series over the group
-ring of the period kernel, through the comparison `toHahnSeries R S`. -/
+ring of the period kernel, through the comparison {lean}`toHahnSeries R S`. -/
 def hahnSeriesEquiv : NovikovSeries R H N ≃+* locallyFiniteHahnSeries R K S :=
   RingEquiv.ofBijective
     ((toHahnSeries R S).codRestrict _ (toHahnSeries_mem_locallyFiniteHahnSeries S))
@@ -393,8 +404,8 @@ theorem toHahnSeries_hahnSeriesEquiv_symm_apply (f : locallyFiniteHahnSeries R K
   rw [← coe_hahnSeriesEquiv_apply, RingEquiv.apply_symm_apply]
 
 /-- The coefficient formula of the inverse comparison: the coefficient of
-`(hahnSeriesEquiv R S).symm f` at `h` is the coefficient at `(S.equiv h).1` of the Hahn coefficient
-of `f` at `(S.equiv h).2`. -/
+{lean}`(hahnSeriesEquiv R S).symm f` at {lean}`h` is the coefficient at {lean}`(S.equiv h).1` of the
+Hahn coefficient of {lean}`f` at {lean}`(S.equiv h).2`. -/
 @[simp]
 theorem coeff_hahnSeriesEquiv_symm_apply (f : locallyFiniteHahnSeries R K S) (h : H) :
     ((hahnSeriesEquiv R S).symm f).coeff h =
@@ -408,8 +419,8 @@ section Ring
 variable {R H K Γ : Type*} [Ring R] [AddMonoid H] {N : H →+ ℝ} [AddMonoid K] [AddCommMonoid Γ]
   [LinearOrder Γ] [IsOrderedCancelAddMonoid Γ] (S : PeriodKernelSplitting N K Γ)
 
-/-- The period neighbourhood `U_C` consists of the Novikov series whose Hahn coefficients vanish
-below the period `C`. -/
+/-- The period neighbourhood $`U_C` consists of the Novikov series whose Hahn coefficients vanish
+below the period {lean}`C`. -/
 theorem mem_periodFiltration_iff_coeff_toHahnSeries {a : NovikovSeries R H N} {C : ℝ} :
     a ∈ periodFiltration R N C ↔ ∀ γ, S.period γ < C → (toHahnSeries R S a).coeff γ = 0 := by
   rw [mem_periodFiltration]

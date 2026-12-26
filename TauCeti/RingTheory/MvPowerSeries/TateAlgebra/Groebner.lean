@@ -14,102 +14,109 @@ import TauCeti.Order.WellFounded.Set
 import Mathlib.Data.Finsupp.MonomialOrder
 import Mathlib.Data.Finsupp.PWO
 import Mathlib.Data.Finsupp.WellFounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted power series over a Euclidean normed ring are noetherian
 
-Let `R` be a complete ring whose norm is multiplicative and ultrametric, and let
-`deg : R → ℕ` be a *Euclidean degree compatible with the norm*:
+Let $`R` be a complete ring whose norm is multiplicative and ultrametric, and let
+$`\deg : R \to \mathbb{N}` be a _Euclidean degree compatible with the norm_:
 
-* `deg y = deg x` whenever `‖x - y‖ < ‖x‖`, so the degree only sees the leading part of an
+* $`\deg y = \deg x` whenever $`\|x - y\| < \|x\|`, so the degree only sees the leading part of an
   element;
-* for `x ≠ 0`, every `y` can be written `y = z * x + w` with `‖w‖ ≤ ‖y‖` and either `w = 0` or
-  `deg w < deg x`.
+* for $`x \ne 0`, every $`y` can be written $`y = z \cdot x + w` with $`\|w\| \le \|y\|` and either
+  $`w = 0` or $`\deg w < \deg x`.
 
-Then for every finite set of variables `σ` and all positive radii `c : σ → ℝ`, the ring
-`R{T/c}` of restricted power series with the Gauss norm at the radii `c` is left noetherian
-(`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_division`). This is Kedlaya's
-analogue of the Hilbert basis theorem, stated for an abstract Euclidean normed ring. Kedlaya
-proves it for the completion `A^r` of `W(𝒪_L)[[x] : x ∈ L]` for the Gauss norm `λ_r`, which is
-Euclidean in this sense for the degree read off from its Newton polygon (his Remark 2.7 and
-Proposition 2.9), and deduces that the rings `B^I` of the Fargues–Fontaine curve are strongly
-noetherian. A complete nonarchimedean division ring satisfies the
-hypotheses with `deg = 0`, so its Tate algebras at arbitrary radii are left noetherian
-(`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring`).
+Then for every finite set of variables $`\sigma` and all positive radii
+$`c : \sigma \to \mathbb{R}`, the ring $`R\{T/c\}` of restricted power series with the Gauss norm at
+the radii $`c` is left noetherian
+({forward}`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_division`). This is
+Kedlaya's analogue of the Hilbert basis theorem, stated for an abstract Euclidean normed ring.
+Kedlaya proves it for the completion $`A^r` of $`W(\mathcal{O}_L)[[x] : x \in L]` for the Gauss norm
+$`\lambda_r`, which is Euclidean in this sense for the degree read off from its Newton polygon (his
+Remark 2.7 and Proposition 2.9), and deduces that the rings $`B^I` of the Fargues–Fontaine curve are
+strongly noetherian. A complete nonarchimedean division ring satisfies the hypotheses with
+$`\deg = 0`, so its Tate algebras at arbitrary radii are left noetherian
+({forward}`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring`).
 
-The argument gives more than finite generation. Every left ideal `H` has finitely many nonzero
-elements `x` such that each `y ∈ H` is a combination `∑ a x * x` with `‖a x‖ * ‖x‖ ≤ ‖y‖`
-(`TauCeti.MvPowerSeries.exists_finset_eq_sum_mul_isRestricted_subring_of_division`): no
-cancellation between the terms is needed to represent `y`. For Tate algebras at unit polyradius
-the generators can be normalised to Gauss norm one, and the coefficients are then bounded by
-`‖y‖` (`Ideal.exists_finset_norm_eq_one_isRestricted_subring`). In particular, the map
-`(a x)ₓ ↦ ∑ a x * x` from the finite free module with the maximum norm onto `H` induces on `H`
-its subspace topology, making `H` complete and hence closed
-(`TauCeti.MvPowerSeries.isClosed_ideal_isRestricted_subring_of_division`).
+The argument gives more than finite generation. Every left ideal $`H` has finitely many nonzero
+elements $`x` such that each $`y \in H` is a combination $`\sum a(x) \cdot x` with
+$`\|a(x)\| \cdot \|x\| \le \|y\|`
+({forward}`TauCeti.MvPowerSeries.exists_finset_eq_sum_mul_isRestricted_subring_of_division`): no
+cancellation between the terms is needed to represent $`y`. For Tate algebras at unit polyradius the
+generators can be normalised to Gauss norm one, and the coefficients are then bounded by $`\|y\|`
+({forward}`Ideal.exists_finset_norm_eq_one_isRestricted_subring`). In particular, the map
+$`(a(x))_x \mapsto \sum a(x) \cdot x` from the finite free module with the maximum norm onto $`H`
+induces on $`H` its subspace topology, making $`H` complete and hence closed
+({forward}`TauCeti.MvPowerSeries.isClosed_ideal_isRestricted_subring_of_division`).
 
-Running the same Gröbner reduction on an arbitrary series `y` whenever `y` is strictly farther from
-`0` than from `H` — using an element of `H` strictly closer to `y` than `‖y‖` to supply the divisor
-at the leading index of `y` — shows that every left ideal is *strictly closed*: for every `y`, the
-coset `y + H` has an element of minimal Gauss norm
-(`TauCeti.MvPowerSeries.exists_norm_sub_le_isRestricted_subring_of_division`,
-`Ideal.exists_norm_sub_le_isRestricted_subring`), even when the coefficient ring is not spherically
-complete.
+Running the same Gröbner reduction on an arbitrary series $`y` whenever $`y` is strictly farther
+from $`0` than from $`H` — using an element of $`H` strictly closer to $`y` than $`\|y\|` to supply
+the divisor at the leading index of $`y` — shows that every left ideal is _strictly closed_: for
+every $`y`, the coset $`y + H` has an element of minimal Gauss norm
+({forward}`TauCeti.MvPowerSeries.exists_norm_sub_le_isRestricted_subring_of_division`,
+{forward}`Ideal.exists_norm_sub_le_isRestricted_subring`), even when the coefficient ring is not
+spherically complete.
 
 ## Proof
 
-The argument is a Gröbner-basis argument. Fix a monomial order on the exponents. The *leading
-index* of a nonzero restricted series is the largest exponent, for the monomial order, at which
-its weighted coefficient norm attains the Gauss norm. For an ideal `H`, the pairs (leading
-index, degree of the leading coefficient) of the nonzero elements of `H` lie in the
-well-quasi-ordered set `(σ →₀ ℕ) × ℕ` (Dickson's lemma). So finitely many elements of `H`
-realise all the minimal pairs, and every nonzero element of `H` has a pair above one of theirs.
+The argument is a Gröbner-basis argument. Fix a monomial order on the exponents. The *leading index*
+of a nonzero restricted series is the largest exponent, for the monomial order, at which its
+weighted coefficient norm attains the Gauss norm. For an ideal $`H`, the pairs (leading index,
+degree of the leading coefficient) of the nonzero elements of $`H` lie in the well-quasi-ordered set
+{forward_lean}`(σ →₀ ℕ) × ℕ` (Dickson's lemma). So finitely many elements of $`H` realise all the
+minimal pairs, and every nonzero element of $`H` has a pair above one of theirs.
 
-Fix `ε < 1` bounding, relative to the norm, the weighted coefficients of these finitely many
-elements beyond their leading indices. Let `y` have `‖y‖ ≤ M` and `‖y‖ > θ ≥ ε M`, and suppose some
-`h ∈ H` satisfies `‖y - h‖ < ‖y‖` (for instance `h = y` when `y ∈ H`). Then `h` shares the leading
-index and leading-coefficient degree of `y`. A reduction step divides the leading coefficient of `y`
-by the leading coefficient of a chosen `x`, shifted to the leading index of `y`. This replaces that
-coefficient by a remainder of smaller degree or of weighted norm at most `θ`. It changes
-coefficients at larger indices only by at most `ε M ≤ θ`, which by the compatibility of `deg` with
-the norm keeps the degrees of the large ones. Recording, at each index, one more than the degree of
-each coefficient of weighted norm above `θ`, reduction strictly decreases in the colexicographic
+Fix $`\varepsilon < 1` bounding, relative to the norm, the weighted coefficients of these finitely
+many elements beyond their leading indices. Let $`y` have $`\|y\| \le M` and
+$`\|y\| > \theta \ge \varepsilon M`, and suppose some $`h \in H` satisfies $`\|y - h\| < \|y\|` (for
+instance $`h = y` when $`y \in H`). Then $`h` shares the leading index and leading-coefficient
+degree of $`y`. A reduction step divides the leading coefficient of $`y` by the leading coefficient
+of a chosen $`x`, shifted to the leading index of $`y`. This replaces that coefficient by a
+remainder of smaller degree or of weighted norm at most $`\theta`. It changes coefficients at larger
+indices only by at most $`\varepsilon M \le \theta`, which by the compatibility of $`\deg` with the
+norm keeps the degrees of the large ones. Recording, at each index, one more than the degree of each
+coefficient of weighted norm above $`\theta`, reduction strictly decreases in the colexicographic
 order. That order is well founded:
 
-* for `y ∈ H` and `θ = ε ‖y‖`, after finitely many steps `y` is within `ε ‖y‖` of a combination
-  `∑ b x * x` of the chosen elements with `‖b x‖ * ‖x‖ ≤ ‖y‖`; iterating gives a convergent
-  expansion of `y` whose ultrametric coefficient bound survives
-  (`TauCeti.exists_eq_sum_mul_of_approx`);
-* for arbitrary `y` at positive distance `d` from `H` and `θ = max d (ε ‖y‖)`, finitely many steps
-  produce `g ∈ H` with `‖y - g‖ ≤ max d (ε ‖y‖)`, and iterating until `εⁿ ‖y‖ ≤ d` attains `d`.
+* for $`y \in H` and $`\theta = \varepsilon \|y\|`, after finitely many steps $`y` is within
+  $`\varepsilon \|y\|` of a combination $`\sum b(x) \cdot x` of the chosen elements with
+  $`\|b(x)\| \cdot \|x\| \le \|y\|`; iterating gives a convergent expansion of $`y` whose
+  ultrametric coefficient bound survives ({name}`TauCeti.exists_eq_sum_mul_of_approx`);
+* for arbitrary $`y` at positive distance $`d` from $`H` and $`\theta = \max d (\varepsilon \|y\|)`,
+  finitely many steps produce $`g \in H` with $`\|y - g\| \le \max d (\varepsilon \|y\|)`, and
+  iterating until $`\varepsilon^n \|y\| \le d` attains $`d`.
 
 This follows Kedlaya's proof, with two reorganisations: Dickson's lemma is applied directly to
-the pairs above instead of to Kedlaya's minimal leading degrees `d_I`, and his argument by
+the pairs above instead of to Kedlaya's minimal leading degrees $`d_I`, and his argument by
 contradiction on an infinite reduction sequence is replaced by the well-founded potential.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.exists_finset_eq_sum_mul_isRestricted_subring_of_division`: every left
-  ideal of restricted power series over a complete ring with a multiplicative ultrametric norm
+* {forward}`TauCeti.MvPowerSeries.exists_finset_eq_sum_mul_isRestricted_subring_of_division`: every
+  left ideal of restricted power series over a complete ring with a multiplicative ultrametric norm
   and a compatible Euclidean degree has a finite strict generating system.
-* `TauCeti.MvPowerSeries.isClosed_ideal_isRestricted_subring_of_division` and
-  `TauCeti.MvPowerSeries.exists_norm_sub_le_isRestricted_subring_of_division`: every left ideal is
-  closed and every coset contains an element of minimal Gauss norm.
-* `Ideal.exists_finset_eq_sum_mul_isRestricted_subring`,
-  `Ideal.exists_finset_norm_eq_one_isRestricted_subring`, and
-  `Ideal.exists_norm_sub_le_isRestricted_subring`: the same for Tate algebras over a complete
-  nonarchimedean division ring, with generators of Gauss norm one at unit polyradius.
-* `TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_division`: restricted power
-  series at arbitrary positive radii in finitely many variables over a complete ring with a
+* {forward}`TauCeti.MvPowerSeries.isClosed_ideal_isRestricted_subring_of_division` and
+  {forward}`TauCeti.MvPowerSeries.exists_norm_sub_le_isRestricted_subring_of_division`: every left
+  ideal is closed and every coset contains an element of minimal Gauss norm.
+* {forward}`Ideal.exists_finset_eq_sum_mul_isRestricted_subring`,
+  {forward}`Ideal.exists_finset_norm_eq_one_isRestricted_subring`, and
+  {forward}`Ideal.exists_norm_sub_le_isRestricted_subring`: the same for Tate algebras over a
+  complete nonarchimedean division ring, with generators of Gauss norm one at unit polyradius.
+* {forward}`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring_of_division`: restricted
+  power series at arbitrary positive radii in finitely many variables over a complete ring with a
   multiplicative ultrametric norm and a compatible Euclidean degree form a left noetherian ring.
-* `TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring`: Tate algebras in finitely many
-  variables at arbitrary positive radii over a complete nonarchimedean division ring are
-  left noetherian.
+* {forward}`TauCeti.MvPowerSeries.isNoetherianRing_isRestricted_subring`: Tate algebras in finitely
+  many variables at arbitrary positive radii over a complete nonarchimedean division ring are left
+  noetherian.
 
 ## References
 
-* K. S. Kedlaya, *Noetherian properties of Fargues–Fontaine curves*, IMRN 2016, no. 8,
+* K. S. Kedlaya, _Noetherian properties of Fargues–Fontaine curves_, IMRN 2016, no. 8,
   2544–2567; arXiv:1410.5160v3, Remark 2.7, Proposition 2.9, Theorem 3.2 and Lemmas 3.8–3.9.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.6, Theorem 1, and §5.2.7,
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.6, Theorem 1, and §5.2.7,
   Proposition 2.
 -/
 
@@ -122,8 +129,9 @@ open _root_.MvPowerSeries Filter Topology
 variable {σ R : Type*} [NormedRing R] [IsUltrametricDist R] {c : σ → ℝ}
   [∀ i, Fact (0 < c i)]
 
-/-- `J` is the *leading index* of `f` for the monomial order `m`: the weighted coefficient norm
-of `f` attains the Gauss norm at `J`, and at no exponent above `J`. -/
+/-- {lean}`J` is the _leading index_ of {lean}`f` for the monomial order {lean}`m`: the weighted
+coefficient norm of {lean}`f` attains the Gauss norm at {lean}`J`, and at no exponent above
+{lean}`J`. -/
 private def IsLeadingIndex (m : MonomialOrder σ) (f : IsRestricted.subring (R := R) c)
     (J : σ →₀ ℕ) : Prop :=
   ‖coeff J (f : MvPowerSeries σ R)‖ * J.prod (c · ^ ·) = ‖f‖ ∧
@@ -134,8 +142,8 @@ private theorem exists_isLeadingIndex (m : MonomialOrder σ)
     {f : IsRestricted.subring (R := R) c} (hf : f ≠ 0) : ∃ J, IsLeadingIndex m f J :=
   f.property.exists_achievesGaussNorm_max m fun h ↦ hf (Subtype.ext h)
 
-/-- Perturbing `y` by strictly less than `‖y‖` preserves its norm, its leading index, and the
-degree of its leading coefficient. -/
+/-- Perturbing {lean}`y` by strictly less than $`\|y\|` preserves its norm, its leading index, and
+the degree of its leading coefficient. -/
 private theorem isLeadingIndex_of_norm_sub_lt (m : MonomialOrder σ) (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     {y h : IsRestricted.subring (R := R) c} {J : σ →₀ ℕ} (hJ : IsLeadingIndex m y J)
@@ -168,9 +176,9 @@ private theorem isLeadingIndex_of_norm_sub_lt (m : MonomialOrder σ) (deg : R �
           rw [← hnorm]
           exact max_lt (hJ.2 J' hJJ') ((hdiff J').trans_lt hyh)
 
-/-- **Finite Gröbner data.** Every ideal `H` contains finitely many nonzero elements such that
-each nonzero `y ∈ H` with leading index `J` has one of them with leading index `I ≤ J` and leading
-coefficient of degree at most that of `y`. -/
+/-- *Finite Gröbner data.* Every ideal {lean}`H` contains finitely many nonzero elements such that
+each nonzero $`y \in H` with leading index $`J` has one of them with leading index $`I \le J` and
+leading coefficient of degree at most that of $`y`. -/
 private theorem exists_finset_isLeadingIndex [Finite σ] (m : MonomialOrder σ) (deg : R → ℕ)
     (H : Ideal (IsRestricted.subring (R := R) c)) :
     ∃ F : Finset (IsRestricted.subring (R := R) c), (∀ x ∈ F, x ∈ H ∧ x ≠ 0) ∧
@@ -191,8 +199,9 @@ private theorem exists_finset_isLeadingIndex [Finite σ] (m : MonomialOrder σ) 
     obtain ⟨-, -, hpI, hpdeg⟩ := hg p (htP hpt)
     exact ⟨g p, Finset.mem_image_of_mem _ hpt, p.1, hpI, hp.1, hpdeg ▸ hp.2⟩
 
-/-- **A uniform gap.** For finitely many restricted series there is `ε < 1` such that each of
-their weighted coefficient norms smaller than the Gauss norm is at most `ε` times it. -/
+/-- *A uniform gap.* For finitely many restricted series there is $`\varepsilon < 1` such that each
+of their weighted coefficient norms smaller than the Gauss norm is at most $`\varepsilon` times it.
+-/
 private theorem exists_gap (F : Finset (IsRestricted.subring (R := R) c)) :
     ∃ ε, 0 < ε ∧ ε < 1 ∧ ∀ x ∈ F, ∀ t,
       ‖coeff t (x : MvPowerSeries σ R)‖ * t.prod (c · ^ ·) < ‖x‖ →
@@ -217,8 +226,8 @@ private theorem exists_gap (F : Finset (IsRestricted.subring (R := R) c)) :
         _ ≤ _ := mul_le_mul_of_nonneg_right (le_max_right _ _) hxpos.le
     · exact (hε y hy t ht).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (norm_nonneg _))
 
-/-- The reduction potential at threshold `θ > 0`: at each index (transported to the monomial
-order), one more than the degree of the coefficient if its weighted norm exceeds `θ`, and `0`
+/-- The reduction potential at threshold $`\theta > 0`: at each index (transported to the monomial
+order), one more than the degree of the coefficient if its weighted norm exceeds {lean}`θ`, and $`0`
 otherwise. It has finite support because the series is restricted. -/
 private noncomputable def potential (m : MonomialOrder σ) (deg : R → ℕ) {θ : ℝ} (hθ : 0 < θ)
     (y : IsRestricted.subring (R := R) c) : m.syn →₀ ℕ :=
@@ -239,9 +248,9 @@ private theorem potential_apply (m : MonomialOrder σ) (deg : R → ℕ) {θ : �
         deg (coeff t (y : MvPowerSeries σ R)) + 1 else 0 := by
   rw [potential, Finsupp.ofSupportFinite_coe, AddEquiv.symm_apply_apply]
 
-/-- A change of weighted norm at most `θ` in the coefficient at `t` leaves the potential entry at
-`t` unchanged: by the ultrametric inequality, a coefficient above the threshold keeps its norm,
-hence its degree, and one below the threshold stays below. -/
+/-- A change of weighted norm at most {lean}`θ` in the coefficient at {lean}`t` leaves the potential
+entry at {lean}`t` unchanged: by the ultrametric inequality, a coefficient above the threshold keeps
+its norm, hence its degree, and one below the threshold stays below. -/
 private theorem potential_apply_eq_of_le (m : MonomialOrder σ) (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x) {θ : ℝ} (hθ : 0 < θ)
     {y y' : IsRestricted.subring (R := R) c} {t : σ →₀ ℕ}
@@ -267,9 +276,10 @@ private theorem potential_apply_eq_of_le (m : MonomialOrder σ) (deg : R → ℕ
 
 variable [NormMulClass R]
 
-/-- Above `K + I`, where `I` is a leading index of `x`, the monomial multiple `z X^K * x` has
-weighted coefficient norms at most `ε` times its norm `‖z‖ ∏ i, c i ^ K i * ‖x‖`, provided the
-weighted coefficient norms of `x` smaller than `‖x‖` are at most `ε ‖x‖`. -/
+/-- Above $`K + I`, where {lean}`I` is a leading index of {lean}`x`, the monomial multiple
+$`z(X)^K \cdot x` has weighted coefficient norms at most {lean}`ε` times its norm
+$`\|z\| \prod_i c(i)^{K(i)} \cdot \|x\|`, provided the weighted coefficient norms of {lean}`x`
+smaller than $`\|x\|` are at most $`\varepsilon \|x\|`. -/
 private theorem norm_coeff_monomial_mul_le (m : MonomialOrder σ)
     {x : IsRestricted.subring (R := R) c} {I : σ →₀ ℕ} (hI : IsLeadingIndex m x I) {ε : ℝ}
     (hε0 : 0 ≤ ε) (hε : ∀ t, ‖coeff t (x : MvPowerSeries σ R)‖ * t.prod (c · ^ ·) < ‖x‖ →
@@ -295,10 +305,11 @@ private theorem norm_coeff_monomial_mul_le (m : MonomialOrder σ)
       _ = _ := by ring
   · simpa using mul_nonneg hε0 (mul_nonneg hzK (norm_nonneg x))
 
-/-- **One reduction step**, from the proof of Kedlaya's Lemma 3.8. If `y` has `θ < ‖y‖ ≤ M` for a
-threshold `θ ≥ ε M` and some `h ∈ H` satisfies `‖y - h‖ < ‖y‖`, subtracting a monomial multiple
-`a * x` of a suitable `x ∈ F` keeps the norm at most `M`, with `‖a‖ * ‖x‖ ≤ M`, and strictly lowers
-the reduction potential at threshold `θ`. -/
+/-- *One reduction step*, from the proof of Kedlaya's Lemma 3.8. If {lean}`y` has
+$`\theta < \|y\| \le M` for a threshold $`\theta \ge \varepsilon M` and some $`h \in H` satisfies
+$`\|y - h\| < \|y\|`, subtracting a monomial multiple $`a \cdot x` of a suitable $`x \in F` keeps
+the norm at most {lean}`M`, with $`\|a\| \cdot \|x\| \le M`, and strictly lowers the reduction
+potential at threshold {lean}`θ`. -/
 private theorem exists_reduction_step (m : MonomialOrder σ) (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     (hdiv : ∀ x y : R, x ≠ 0 → ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x))
@@ -371,8 +382,9 @@ private theorem exists_reduction_step (m : MonomialOrder σ) (deg : R → ℕ)
       · omega
     · omega
 
-/-- **Approximation by the Gröbner data** (Kedlaya, Lemma 3.8). Every `y ∈ H` with `‖y‖ ≤ M` is
-within `ε M` of a combination `∑ x ∈ F, b x * x` with `‖b x‖ * ‖x‖ ≤ M`. -/
+/-- *Approximation by the Gröbner data* (Kedlaya, Lemma 3.8). Every $`y \in H` with $`\|y\| \le M`
+is within $`\varepsilon M` of a combination $`\sum_{x \in F} b(x) \cdot x` with
+$`\|b(x)\| \cdot \|x\| \le M`. -/
 private theorem exists_approx (m : MonomialOrder σ) (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     (hdiv : ∀ x y : R, x ≠ 0 → ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x))
@@ -411,8 +423,9 @@ private theorem exists_approx (m : MonomialOrder σ) (deg : R → ℕ)
         simp [add_mul, Finset.sum_add_distrib, ite_mul, hx₀]
       rwa [this, ← sub_sub, sub_right_comm]
 
-/-- **Coset reduction step.** If `y` has distance at most `d > 0` to `H`, well-founded reduction at
-threshold `max d (ε ‖y‖)` brings `y` within `max d (ε ‖y‖)` of `H`. -/
+/-- *Coset reduction step.* If {lean}`y` has distance at most $`d > 0` to {lean}`H`, well-founded
+reduction at threshold $`\max d (\varepsilon \|y\|)` brings {lean}`y` within
+$`\max d (\varepsilon \|y\|)` of {lean}`H`. -/
 private theorem exists_coset_step (m : MonomialOrder σ) (deg : R → ℕ)
     (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     (hdiv : ∀ x y : R, x ≠ 0 → ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x))
@@ -450,15 +463,15 @@ private theorem exists_coset_step (m : MonomialOrder σ) (deg : R → ℕ)
     refine ⟨g + a * x₀, H.add_mem hg (H.mul_mem_left a (hFH x₀ hx₀).1), ?_⟩
     rwa [add_comm, ← sub_sub]
 
-/-- **Strict generators of ideals of restricted power series**, from the argument of Kedlaya's
-Theorem 3.2 for an abstract Euclidean normed ring.
-Let `R` be a complete ring with a multiplicative ultrametric norm, and `deg : R → ℕ`
-a degree such that `deg y = deg x` whenever `‖x - y‖ < ‖x‖`, and such that for `x ≠ 0` every `y`
-can be divided as `y = z * x + w` with `‖w‖ ≤ ‖y‖` and either `w = 0` or `deg w < deg x`. Then
-for finitely many variables and all positive radii `c`, every left ideal `H` of the ring of
-restricted power series has a finite set `F` of nonzero elements such that every `y ∈ H` is a
-combination `∑ x ∈ F, a x * x` with `‖a x‖ * ‖x‖ ≤ ‖y‖`. In particular `F` generates `H`, and
-`F` is empty when `H = ⊥`. -/
+/-- *Strict generators of ideals of restricted power series*, from the argument of Kedlaya's Theorem
+3.2 for an abstract Euclidean normed ring. Let {lean}`R` be a complete ring with a multiplicative
+ultrametric norm, and $`\deg : R \to \mathbb{N}` a degree such that $`\deg y = \deg x` whenever
+$`\|x - y\| < \|x\|`, and such that for $`x \ne 0` every $`y` can be divided as $`y = z \cdot x + w`
+with $`\|w\| \le \|y\|` and either $`w = 0` or $`\deg w < \deg x`. Then for finitely many variables
+and all positive radii {lean}`c`, every left ideal {lean}`H` of the ring of restricted power series
+has a finite set $`F` of nonzero elements such that every $`y \in H` is a combination
+$`\sum_{x \in F} a(x) \cdot x` with $`\|a(x)\| \cdot \|x\| \le \|y\|`. In particular $`F` generates
+{lean}`H`, and $`F` is empty when $`H = \bot`. -/
 theorem exists_finset_eq_sum_mul_isRestricted_subring_of_division [CompleteSpace R]
     [Finite σ] (deg : R → ℕ) (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     (hdiv : ∀ x y : R, x ≠ 0 → ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x))
@@ -477,10 +490,10 @@ theorem exists_finset_eq_sum_mul_isRestricted_subring_of_division [CompleteSpace
     exists_approx m deg hdeg hdiv hFH hF hε0 hε (mul_pos hε0 (norm_pos_iff.mpr hy0)) y hy le_rfl
   exact ⟨b, hb, H.sub_mem hy (H.sum_mem fun x hx ↦ H.mul_mem_left _ (hFH x hx).1), hbε⟩
 
-/-- **Left ideals of restricted power series over a Euclidean normed ring are closed.** Under the
-hypotheses of `exists_finset_eq_sum_mul_isRestricted_subring_of_division`, every left ideal `H` of
-`IsRestricted.subring c` has a finite strict generating system and is therefore complete and closed
-for the Gauss norm. -/
+/-- *Left ideals of restricted power series over a Euclidean normed ring are closed.* Under the
+hypotheses of {name}`exists_finset_eq_sum_mul_isRestricted_subring_of_division`, every left ideal
+{lean}`H` of {lean}`IsRestricted.subring (R := R) c` has a finite strict generating system and is
+therefore complete and closed for the Gauss norm. -/
 theorem isClosed_ideal_isRestricted_subring_of_division [CompleteSpace R] [Finite σ]
     (deg : R → ℕ) (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     (hdiv : ∀ x y : R, x ≠ 0 → ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x))
@@ -490,9 +503,10 @@ theorem isClosed_ideal_isRestricted_subring_of_division [CompleteSpace R] [Finit
     simpa only [smul_eq_mul] using
       exists_finset_eq_sum_mul_isRestricted_subring_of_division deg hdeg hdiv H)
 
-/-- **Least-norm coset representatives for ideals of restricted power series.** Under the
-hypotheses of `exists_finset_eq_sum_mul_isRestricted_subring_of_division`, every left ideal `H` is
-strictly closed: for every restricted series `y`, there is `h ∈ H` minimising `‖y - h‖` over `H`. -/
+/-- *Least-norm coset representatives for ideals of restricted power series.* Under the hypotheses
+of {name}`exists_finset_eq_sum_mul_isRestricted_subring_of_division`, every left ideal {lean}`H` is
+strictly closed: for every restricted series {lean}`y`, there is $`h \in H` minimising $`\|y - h\|`
+over {lean}`H`. -/
 theorem exists_norm_sub_le_isRestricted_subring_of_division [CompleteSpace R] [Finite σ]
     (deg : R → ℕ) (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     (hdiv : ∀ x y : R, x ≠ 0 → ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x))
@@ -545,13 +559,13 @@ theorem exists_norm_sub_le_isRestricted_subring_of_division [CompleteSpace R] [F
         _ ≤ d := ((lt_div_iff₀ (by positivity : 0 < ‖y‖ + 1)).mp hn).le
     exact ⟨h, hh, fun h' hh' ↦ (hhn.trans (max_le le_rfl hεy)).trans (hd_le h' hh')⟩
 
-/-- **Kedlaya's Hilbert basis theorem for restricted power series**, the argument of Kedlaya's
-Theorem 3.2 for an abstract Euclidean normed ring.
-Let `R` be a complete ring with a multiplicative ultrametric norm, and `deg : R → ℕ`
-a degree such that `deg y = deg x` whenever `‖x - y‖ < ‖x‖`, and such that for `x ≠ 0` every `y`
-can be divided as `y = z * x + w` with `‖w‖ ≤ ‖y‖` and either `w = 0` or `deg w < deg x`. Then
-for finitely many variables and all positive radii `c`, the ring of restricted power series
-with its Gauss norm at the radii `c` is left noetherian. -/
+/-- *Kedlaya's Hilbert basis theorem for restricted power series*, the argument of Kedlaya's Theorem
+3.2 for an abstract Euclidean normed ring. Let {lean}`R` be a complete ring with a multiplicative
+ultrametric norm, and $`\deg : R \to \mathbb{N}` a degree such that $`\deg y = \deg x` whenever
+$`\|x - y\| < \|x\|`, and such that for $`x \ne 0` every $`y` can be divided as $`y = z \cdot x + w`
+with $`\|w\| \le \|y\|` and either $`w = 0` or $`\deg w < \deg x`. Then for finitely many variables
+and all positive radii {lean}`c`, the ring of restricted power series with its Gauss norm at the
+radii {lean}`c` is left noetherian. -/
 theorem isNoetherianRing_isRestricted_subring_of_division [CompleteSpace R] [Finite σ]
     (deg : R → ℕ) (hdeg : ∀ x y : R, ‖x - y‖ < ‖x‖ → deg y = deg x)
     (hdiv : ∀ x y : R, x ≠ 0 → ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x)) :
@@ -573,19 +587,19 @@ private theorem exists_eq_mul_add_of_divisionRing {deg : K → ℕ} (x y : K) (h
     ∃ z w, y = z * x + w ∧ ‖w‖ ≤ ‖y‖ ∧ (w = 0 ∨ deg w < deg x) :=
   ⟨y * x⁻¹, 0, by rw [add_zero, inv_mul_cancel_right₀ hx], by simp, Or.inl rfl⟩
 
-/-- **Tate algebras are left noetherian.** Over a complete nonarchimedean division ring `K`,
-the ring of restricted power series in finitely many variables at arbitrary positive radii `c` is
-left noetherian: `K` satisfies the hypotheses of
-`isNoetherianRing_isRestricted_subring_of_division` with the zero degree. -/
+/-- *Tate algebras are left noetherian.* Over a complete nonarchimedean division ring {lean}`K`, the
+ring of restricted power series in finitely many variables at arbitrary positive radii {lean}`c` is
+left noetherian: {lean}`K` satisfies the hypotheses of
+{name}`isNoetherianRing_isRestricted_subring_of_division` with the zero degree. -/
 theorem isNoetherianRing_isRestricted_subring :
     IsNoetherianRing (IsRestricted.subring (R := K) c) :=
   isNoetherianRing_isRestricted_subring_of_division (fun _ ↦ 0) (fun _ _ _ ↦ rfl)
     exists_eq_mul_add_of_divisionRing
 
-/-- **Strict generators of ideals of Tate algebras.** Over a complete nonarchimedean division ring
-`K`, in finitely many variables and at arbitrary positive radii `c`, every left ideal `H` of the
-Tate algebra has a finite set `F` of nonzero elements such that every `y ∈ H` is a combination
-`∑ x ∈ F, a x * x` with `‖a x‖ * ‖x‖ ≤ ‖y‖`. -/
+/-- *Strict generators of ideals of Tate algebras.* Over a complete nonarchimedean division ring
+{lean}`K`, in finitely many variables and at arbitrary positive radii {lean}`c`, every left ideal
+{lean}`H` of the Tate algebra has a finite set $`F` of nonzero elements such that every $`y \in H`
+is a combination $`\sum_{x \in F} a(x) \cdot x` with $`\|a(x)\| \cdot \|x\| \le \|y\|`. -/
 theorem _root_.Ideal.exists_finset_eq_sum_mul_isRestricted_subring
     (H : Ideal (IsRestricted.subring (R := K) c)) :
     ∃ F : Finset (IsRestricted.subring (R := K) c), (∀ x ∈ F, x ∈ H ∧ x ≠ 0) ∧
@@ -594,10 +608,11 @@ theorem _root_.Ideal.exists_finset_eq_sum_mul_isRestricted_subring
   exists_finset_eq_sum_mul_isRestricted_subring_of_division (fun _ ↦ 0) (fun _ _ _ ↦ rfl)
     exists_eq_mul_add_of_divisionRing H
 
-/-- **Strict generators of norm one.** Over a complete nonarchimedean division ring `K`, every
-left ideal `H` of the Tate algebra `K⟨X⟩` at unit polyradius in finitely many variables has a
-finite set `F` of generators of Gauss norm one such that every `y ∈ H` is a combination
-`∑ x ∈ F, a x * x` with `‖a x‖ ≤ ‖y‖`. The set `F` is empty when `H = ⊥`. -/
+/-- *Strict generators of norm one.* Over a complete nonarchimedean division ring {lean}`K`, every
+left ideal {lean}`H` of the Tate algebra $`K\langle X\rangle` at unit polyradius in finitely many
+variables has a finite set $`F` of generators of Gauss norm one such that every $`y \in H` is a
+combination $`\sum_{x \in F} a(x) \cdot x` with $`\|a x\| \le \|y\|`. The set $`F` is empty when
+$`H = \bot`. -/
 theorem _root_.Ideal.exists_finset_norm_eq_one_isRestricted_subring
     (H : Ideal (IsRestricted.subring (R := K) (fun _ : σ ↦ 1))) :
     ∃ F : Finset (IsRestricted.subring (R := K) (fun _ : σ ↦ 1)), (∀ x ∈ F, x ∈ H ∧ ‖x‖ = 1) ∧
@@ -608,10 +623,11 @@ theorem _root_.Ideal.exists_finset_norm_eq_one_isRestricted_subring
     (fun _ _ hx ↦ exists_isUnit_and_norm_eq hx)
     (by simpa only [smul_eq_mul] using H.exists_finset_eq_sum_mul_isRestricted_subring)
 
-/-- **Strict closedness of ideals of Tate algebras** ([Bosch, Güntzer, Remmert, *Non-Archimedean
-Analysis*][bosch-guntzer-remmert], §5.2.7, Proposition 2). Over a complete nonarchimedean division
-ring `K`, in finitely many variables and at arbitrary positive radii `c`, every left ideal `H` is
-strictly closed: for every `y`, there is `h ∈ H` minimising `‖y - h‖` over `H`. -/
+/-- *Strict closedness of ideals of Tate algebras* (Bosch, Güntzer, Remmert, _Non-Archimedean
+Analysis_, §5.2.7, Proposition 2). Over a complete nonarchimedean division ring {lean}`K`, in
+finitely many variables and at arbitrary positive radii {lean}`c`, every left ideal {lean}`H` is
+strictly closed: for every {lean}`y`, there is $`h \in H` minimising $`\|y - h\|` over {lean}`H`.
+-/
 theorem _root_.Ideal.exists_norm_sub_le_isRestricted_subring
     (H : Ideal (IsRestricted.subring (R := K) c)) (y : IsRestricted.subring (R := K) c) :
     ∃ h ∈ H, ∀ h' ∈ H, ‖y - h‖ ≤ ‖y - h'‖ :=

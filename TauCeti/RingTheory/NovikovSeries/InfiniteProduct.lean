@@ -9,6 +9,9 @@ public import Mathlib.Order.Northcott
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
 public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
 public import Mathlib.Topology.Algebra.InfiniteSum.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filtered infinite products of Novikov series
@@ -24,34 +27,38 @@ are separated off for the convergence theorem. Nonnegative support prevents
 multiplication from lowering the period of an error in the cutoff formulas. The result
 applies to principal units used in dynamical zeta products.
 
-The main example is the *Euler product* `∏ᵢ (1 - r i e^(γ i)) ^ m i` over any commutative ring `R`,
-for a family `γ : ι → H` of exponents of positive period, coefficients `r : ι → R` and integer
-exponents `m : ι → ℤ`. It converges in the period topology when only finitely many periods
-`N (γ i)` lie below each cutoff, since its factors are units of the nonnegative subring congruent
-to `1` above the period `N (γ i)`. It is a unit with inverse the Euler product with exponents
-`-m`, and it is natural in the coefficient ring and in exponent maps rescaling periods.
+The main example is the _Euler product_ $`\prod_i (1 - r(i) e^{\gamma(i)})^{m(i)}` over any
+commutative ring $`R`, for a family $`\gamma : \iota \to H` of exponents of positive period,
+coefficients $`r : \iota \to R` and integer exponents $`m : \iota \to \mathbb{Z}`. It converges in
+the period topology when only finitely many periods $`N(\gamma(i))` lie below each cutoff, since its
+factors are units of the nonnegative subring congruent to $`1` above the period $`N(\gamma(i))`. It
+is a unit with inverse the Euler product with exponents $`-m`, and it is natural in the coefficient
+ring and in exponent maps rescaling periods.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.eulerProduct`: the Euler product `∏ᵢ (1 - r i e^(γ i)) ^ m i`.
+* {forward}`TauCeti.NovikovSeries.eulerProduct`: the Euler product
+  $`\prod_i (1 - r(i) e^{\gamma(i)})^{m(i)}`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.multipliable_of_nonneg_finite_cutoffs`,
-  `TauCeti.NovikovSeries.multipliable_of_finite_cutoffs`: convergence of products with finitely
-  many factors differing from one below each cutoff.
-* `TauCeti.NovikovSeries.tprod_sub_prod_mem_periodFiltration`,
-  `TauCeti.NovikovSeries.coeff_tprod_eq_coeff_prod`: computing such products by finite cutoffs.
-* `TauCeti.NovikovSeries.tprod_sub_tprod_mem_periodFiltration`: two such products agree below a
-  cutoff when their factors below it do.
-* `TauCeti.NovikovSeries.hasProd_eulerProduct`, `TauCeti.NovikovSeries.isUnit_eulerProduct`,
-  `TauCeti.NovikovSeries.eulerProduct_sub_one_mem_periodFiltration`: convergence of the Euler
-  product, which is a unit congruent to `1` above every lower bound of the periods.
-* `TauCeti.NovikovSeries.mapRingHom_eulerProduct`: naturality of the Euler product.
+* {forward}`TauCeti.NovikovSeries.multipliable_of_nonneg_finite_cutoffs`,
+  {forward}`TauCeti.NovikovSeries.multipliable_of_finite_cutoffs`: convergence of products with
+  finitely many factors differing from one below each cutoff.
+* {forward}`TauCeti.NovikovSeries.tprod_sub_prod_mem_periodFiltration`,
+  {forward}`TauCeti.NovikovSeries.coeff_tprod_eq_coeff_prod`: computing such products by finite
+  cutoffs.
+* {forward}`TauCeti.NovikovSeries.tprod_sub_tprod_mem_periodFiltration`: two such products agree
+  below a cutoff when their factors below it do.
+* {forward}`TauCeti.NovikovSeries.hasProd_eulerProduct`,
+  {forward}`TauCeti.NovikovSeries.isUnit_eulerProduct`,
+  {forward}`TauCeti.NovikovSeries.eulerProduct_sub_one_mem_periodFiltration`: convergence of the
+  Euler product, which is a unit congruent to $`1` above every lower bound of the periods.
+* {forward}`TauCeti.NovikovSeries.mapRingHom_eulerProduct`: naturality of the Euler product.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -66,8 +73,8 @@ namespace TauCeti.NovikovSeries
 variable {R H ι : Type*} [CommRing R] [AddCommMonoid H] {N : H →+ ℝ}
   {f : ι → nonnegSubring R N} {C : ℝ}
 
-/-- A finite product of nonnegative series congruent to one modulo `U_C` is
-itself congruent to one modulo `U_C`. -/
+/-- A finite product of nonnegative series congruent to one modulo $`U_C` is
+itself congruent to one modulo $`U_C`. -/
 theorem prod_sub_one_mem_periodFiltration (s : Finset ι)
     (hf : ∀ i ∈ s, (f i : NovikovSeries R H N) - 1 ∈ periodFiltration R N C) :
     (∏ i ∈ s, (f i : NovikovSeries R H N)) - 1 ∈ periodFiltration R N C := by
@@ -85,8 +92,8 @@ theorem prod_sub_one_mem_periodFiltration (s : Finset ι)
       (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
     exact add_mem (by simpa only [zero_add] using hmul) (hf i (Finset.mem_insert_self _ _))
 
-/-- Adding factors congruent to one modulo `U_C` does not change a finite product
-modulo `U_C`. -/
+/-- Adding factors congruent to one modulo $`U_C` does not change a finite product
+modulo $`U_C`. -/
 theorem prod_sub_prod_mem_periodFiltration {s t : Finset ι} (hst : s ⊆ t)
     (hf : ∀ i ∈ t, i ∉ s → (f i : NovikovSeries R H N) - 1 ∈ periodFiltration R N C) :
     (∏ i ∈ t, (f i : NovikovSeries R H N)) - (∏ i ∈ s, (f i : NovikovSeries R H N)) ∈
@@ -118,8 +125,8 @@ theorem multipliable_of_nonneg_finite_cutoffs
   have h := sub_mem (hs u hu) (hs t ht)
   simpa using h
 
-/-- An infinite filtered product agrees modulo `U_C` with any finite product
-containing all factors that differ from one below `C`. -/
+/-- An infinite filtered product agrees modulo $`U_C` with any finite product
+containing all factors that differ from one below {lean}`C`. -/
 theorem tprod_sub_prod_mem_periodFiltration
     (hf : ∀ D : ℝ, {i | (f i : NovikovSeries R H N) - 1 ∉ periodFiltration R N D}.Finite)
     (s : Finset ι)
@@ -144,9 +151,10 @@ theorem coeff_tprod_eq_coeff_prod
   have heq := mem_periodFiltration.1 (tprod_sub_prod_mem_periodFiltration hf s hs) h hh
   simpa only [coeff_sub, sub_eq_zero] using heq
 
-/-- **Filtered products agree below a cutoff when their factors do.** Let `f i - 1` and
-`g i - 1` lie above the period `c i`, where only finitely many `c i` lie below each cutoff. If
-`f i = g i` whenever `c i < C`, then the products `∏' f` and `∏' g` agree below `C`. -/
+/-- *Filtered products agree below a cutoff when their factors do.* Let $`f(i) - 1` and $`g(i) - 1`
+lie above the period $`c(i)`, where only finitely many $`c(i)` lie below each cutoff. If
+$`f(i) = g(i)` whenever $`c(i) < C`, then the products {lean}`∏' i, (f i : NovikovSeries R H N)` and
+{lean}`∏' i, (g i : NovikovSeries R H N)` agree below {lean}`C`. -/
 theorem tprod_sub_tprod_mem_periodFiltration {c : ι → ℝ} (hc : Tendsto c cofinite atTop)
     {g : ι → nonnegSubring R N}
     (hf : ∀ i, (f i : NovikovSeries R H N) - 1 ∈ periodFiltration R N (c i))
@@ -209,15 +217,16 @@ section EulerProduct
 variable {S : Type*} [CommRing S] {γ : ι → H}
 
 variable (γ) in
-/-- The **Euler product** `∏ᵢ (1 - r i e^(γ i)) ^ m i` of a family of exponents `γ i` of positive
-period, with coefficients `r i` and integer exponents `m i`. It converges when only finitely many
-periods `N (γ i)` lie below each cutoff (`TauCeti.NovikovSeries.hasProd_eulerProduct`). -/
+/-- The *Euler product* $`\prod_i (1 - r(i) e^{\gamma(i)})^{m(i)}` of a family of exponents
+$`\gamma i` of positive period, with coefficients $`r(i)` and integer exponents $`m(i)`. It
+converges when only finitely many periods $`N(\gamma(i))` lie below each cutoff
+({forward}`TauCeti.NovikovSeries.hasProd_eulerProduct`). -/
 def eulerProduct (hγ : ∀ i, 0 < N (γ i)) (r : ι → R) (m : ι → ℤ) : NovikovSeries R H N :=
   ∏' i, ((↑(unitsOneSubSingle (hγ i) (r i) ^ m i) : nonnegSubring R N) : NovikovSeries R H N)
 
 variable {hγ : ∀ i, 0 < N (γ i)}
 
-/-- Below each cutoff, only finitely many factors of the Euler product differ from `1`. -/
+/-- Below each cutoff, only finitely many factors of the Euler product differ from $`1`. -/
 private theorem finite_cutoffs_eulerProduct (hfin : Tendsto (fun i => N (γ i)) cofinite atTop)
     (r : ι → R) (m : ι → ℤ) (D : ℝ) :
     {i | ((↑(unitsOneSubSingle (hγ i) (r i) ^ m i) : nonnegSubring R N) : NovikovSeries R H N) -
@@ -240,9 +249,9 @@ theorem eulerProduct_mem_nonnegSubring (r : ι → R) (m : ι → ℤ) :
   tprod_mem isClosed_nonnegSubring fun i => (↑(unitsOneSubSingle (hγ i) (r i) ^ m i) :
     nonnegSubring R N).property
 
-/-- The Euler product is congruent to `1` above every lower bound `c` of the periods. In
-particular, when `c > 0`, its coefficients of period `< c`, so all those of nonpositive period,
-are those of `1`. -/
+/-- The Euler product is congruent to $`1` above every lower bound {lean}`c` of the periods. In
+particular, when $`c > 0`, its coefficients of period $`< c`, so all those of nonpositive period,
+are those of $`1`. -/
 theorem eulerProduct_sub_one_mem_periodFiltration
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) {c : ℝ} (hc : ∀ i, c ≤ N (γ i))
     (r : ι → R) (m : ι → ℤ) :
@@ -252,7 +261,7 @@ theorem eulerProduct_sub_one_mem_periodFiltration
       coe_zpow_unitsOneSubSingle_sub_one_mem_periodFiltration (hγ i) (r i) (m i)
   simpa only [Finset.prod_empty, eulerProduct] using h
 
-/-- The Euler product with all exponents `0` is `1`. -/
+/-- The Euler product with all exponents $`0` is $`1`. -/
 @[simp]
 theorem eulerProduct_zero (r : ι → R) : eulerProduct γ hγ r 0 = 1 := by
   simp [eulerProduct]
@@ -266,16 +275,16 @@ theorem eulerProduct_mul_eulerProduct (hfin : Tendsto (fun i => N (γ i)) cofini
   simp [zpow_add]
 
 /-- The Euler product is a unit. Its inverse is the Euler product with the opposite exponents, by
-`TauCeti.NovikovSeries.eulerProduct_mul_eulerProduct`. -/
+{name}`TauCeti.NovikovSeries.eulerProduct_mul_eulerProduct`. -/
 theorem isUnit_eulerProduct (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (r : ι → R)
     (m : ι → ℤ) : IsUnit (eulerProduct γ hγ r m) :=
   IsUnit.of_mul_eq_one _ <| by rw [eulerProduct_mul_eulerProduct hfin, add_neg_cancel,
     eulerProduct_zero]
 
-/-- **Naturality of the Euler product.** The pushforward along a coefficient homomorphism `ρ` and
-an exponent homomorphism `φ` rescaling periods by a positive constant sends the Euler product of
-the factors `1 - r i e^(γ i)` to that of the factors `1 - ρ (r i) e^(φ (γ i))`, with the same
-exponents. -/
+/-- *Naturality of the Euler product.* The pushforward along a coefficient homomorphism {lean}`ρ`
+and an exponent homomorphism {lean}`φ` rescaling periods by a positive constant sends the Euler
+product of the factors $`1 - r i e^{\gamma i}` to that of the factors
+$`1 - \rho(r(i)) e^{\varphi(\gamma(i))}`, with the same exponents. -/
 theorem mapRingHom_eulerProduct {H' : Type*} [AddCommMonoid H'] {N' : H' →+ ℝ} (ρ : R →+* S)
     (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hγ' : ∀ i, 0 < N' (φ (γ i)))
     (hfin : Tendsto (fun i => N (γ i)) cofinite atTop) (r : ι → R) (m : ι → ℤ) :

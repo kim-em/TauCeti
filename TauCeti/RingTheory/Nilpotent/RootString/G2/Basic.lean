@@ -8,54 +8,61 @@ module
 public import TauCeti.RingTheory.DividedPowers.RootString.G2.Basic
 public import TauCeti.RingTheory.Nilpotent.RootString.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Chevalley commutator relation in type `G₂`
+# The Chevalley commutator relation in type $`G_2`
 
-Let `V` be a module over a `ℚ`-algebra `A`, let `M ≤ V` be an additive subgroup, and let `x`, `y`,
-`z`, `w`, `v`, `s` be elements of `A` with
+Let $`V` be a module over a $`\mathbb{Q}`-algebra $`A`, let $`M \le V` be an additive subgroup, and
+let $`x`, $`y`, $`z`, $`w`, $`v`, $`s` be elements of $`A` with
 
-```text
+```
 x * y = y * x + z,   x * z = z * x + 2 • w,   x * w = w * x + 3 • v,   w * z = z * w + 3 • s,
 ```
 
-`x` commuting with `v`, and `y` commuting with `z`. The integral divided-power exponentials act on
-`R ⊗[ℤ] M` over every commutative ring `R`, by `TauCeti.baseChangeExp`. The main result below is the
-**Chevalley commutator relation in type `G₂`**
+$`x` commuting with $`v`, and $`y` commuting with $`z`. The integral divided-power exponentials act
+on $`R \otimes_{\mathbb{Z}} M` over every commutative ring $`R`, by {name}`TauCeti.baseChangeExp`.
+The main result below is the *Chevalley commutator relation in type $`G_2`*
 
-```text
+```
 E_x(t) E_y(u) = E_y(u) E_z(t * u) E_w(t ^ 2 * u) E_v(t ^ 3 * u) E_s(t ^ 3 * u ^ 2) E_x(t).
 ```
 
-This is the case of the Chevalley commutator formula in which the roots of the form `i α + j β`
-with `i, j > 0` are `α + β`, `2α + β`, `3α + β`, and `3α + 2β`. It occurs for the two simple roots
-of a root system of type `G₂`, `α` short and `β` long, and in no other type; it extends the chain
-`β`, `α + β`, `2α + β` of
-`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_two_nsmul`. The parameter of each factor
-is `t ^ i * u ^ j` for the root `i α + j β` it belongs to; in particular the last factor has the
-parameter `t ^ 3 * u ^ 2`, which is what makes this case not a chain in `ad x` alone. The one
-remaining type-`G₂` configuration, the pair `α`, `α + β`, is not treated here; see
-`TauCeti.RingTheory.Nilpotent.RootString.G2.ShortPair` for its exponential relation.
+This is the case of the Chevalley commutator formula in which the roots of the form
+$`i \alpha + j \beta` with $`i, j > 0` are $`\alpha + \beta`, $`2\alpha + \beta`,
+$`3\alpha + \beta`, and $`3\alpha + 2\beta`. It occurs for the two simple roots of a root system of
+type $`G_2`, $`\alpha` short and $`\beta` long, and in no other type; it extends the chain $`\beta`,
+$`\alpha + \beta`, $`2\alpha + \beta` of
+{name}`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_two_nsmul`. The parameter of each
+factor is $`t^i \cdot u^j` for the root $`i \alpha + j \beta` it belongs to; in particular the last
+factor has the parameter $`t^3 \cdot u^2`, which is what makes this case not a chain in
+$`\operatorname{ad}(x)` alone. The one remaining type-$`G_2` configuration, the pair $`\alpha`,
+$`\alpha + \beta`, is not treated here; see
+{module -checked}`TauCeti.RingTheory.Nilpotent.RootString.G2.ShortPair` for its exponential
+relation.
 
-Nothing here divides by a factorial in `R`, so the relation holds over a ring of arbitrary
+Nothing here divides by a factorial in $`R`, so the relation holds over a ring of arbitrary
 characteristic. The whole point is the coefficient-one straightening rule
-`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`; the exponential
-identity is its generating-function form, and the parameters `u`, `t * u`, `t ^ 2 * u`, `t ^ 3 * u`,
-`t ^ 3 * u ^ 2`, `t` are exactly the six monomials into which `t ^ m u ^ n` factors.
+{name}`TauCeti.Associative.dividedPower_mul_dividedPower_of_commutator_eq_three_nsmul`; the
+exponential identity is its generating-function form, and the parameters $`u`, $`t \cdot u`,
+$`t^2 \cdot u`, $`t^3 \cdot u`, $`t^3 \cdot u^2`, $`t` are exactly the six monomials into which
+$`t^m u^n` factors.
 
 ## Main results
 
-* `TauCeti.integralDividedPower_mul_integralDividedPower_of_commutator_eq_three_nsmul`: the
-  straightening rule for the integral operators restricted to `M`.
-* `TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_three_nsmul`: the Chevalley commutator
-  relation in type `G₂`.
-* `TauCeti.baseChangeExp_conj_of_commutator_eq_three_nsmul`: its conjugation form.
+* {forward}`TauCeti.integralDividedPower_mul_integralDividedPower_of_commutator_eq_three_nsmul`: the
+  straightening rule for the integral operators restricted to $`M`.
+* {forward}`TauCeti.baseChangeExp_mul_baseChangeExp_of_commutator_eq_three_nsmul`: the Chevalley
+  commutator relation in type $`G_2`.
+* {forward}`TauCeti.baseChangeExp_conj_of_commutator_eq_three_nsmul`: its conjugation form.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§25--26.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§25--26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -74,7 +81,7 @@ variable {S : Type*} [SetLike S V] [AddSubgroupClass S V]
 
 /-! ## Straightening the restricted operators -/
 
-/-- **Straightening restricted divided powers in type `G₂`.** The type-`G₂` straightening rule
+/-- *Straightening restricted divided powers in type $`G_2`.* The type-$`G_2` straightening rule
 transported to the integral operators obtained by restricting divided powers to a stable additive
 subgroup. -/
 theorem integralDividedPower_mul_integralDividedPower_of_commutator_eq_three_nsmul
@@ -108,8 +115,8 @@ theorem integralDividedPower_mul_integralDividedPower_of_commutator_eq_three_nsm
 
 /-! ## The generating-function form of the straightening rule -/
 
-/-- The finite generating-function identity for the `chainG2Index` straightening rule.
-The four correction factors have bidegrees `(1,1)`, `(2,1)`, `(3,1)` and `(3,2)`. -/
+/-- The finite generating-function identity for the {name}`Associative.chainG2Index` straightening
+rule. The four correction factors have bidegrees $`(1,1)`, $`(2,1)`, $`(3,1)` and $`(3,2)`. -/
 private theorem sum_smul_mul_sum_smul_of_chainG2Order {R : Type*} [CommMonoid R]
     {B : Type*} [NonUnitalNonAssocSemiring B] [DistribSMul R B] [IsScalarTower R R B]
     [IsScalarTower R B B] [SMulCommClass R B B]
@@ -151,11 +158,11 @@ variable {R : Type v} [CommRing R] [Algebra ℤ R]
 attribute [local instance high] Algebra.toModule
 
 /-- Outside the truncation the reordered sextuple already has a vanishing factor: if each family
-`D‹·›` vanishes from its own bound `k‹·›` onwards, then past
-`kx + ky + kz + 2 * kw + 3 * kv + 3 * ks` in either of the two weightings the product is zero.
-This is the vanishing half of `sum_smul_mul_sum_smul_of_chainG2Order`'s hypothesis, stated for
-arbitrary families over any `MulZeroClass` so that the type-`G₂` proof only has to supply the six
-bounds. -/
+$`D_{\cdot}` vanishes from its own bound $`k_{\cdot}` onwards, then past
+{lean}`kx + ky + kz + 2 * kw + 3 * kv + 3 * ks` in either of the two weightings the product is zero.
+This is the vanishing half of {name}`sum_smul_mul_sum_smul_of_chainG2Order`'s hypothesis, stated for
+arbitrary families over any {name}`MulZeroClass` so that the type-$`G_2` proof only has to supply
+the six bounds. -/
 private theorem mul_eq_zero_of_le_of_chainG2Order {B : Type*} [MulZeroClass B]
     (Dx Dy Dz Dw Dv Ds : ℕ → B) {kx ky kz kw kv ks : ℕ}
     (hvx : ∀ n, kx ≤ n → Dx n = 0) (hvy : ∀ n, ky ≤ n → Dy n = 0)
@@ -177,16 +184,17 @@ private theorem mul_eq_zero_of_le_of_chainG2Order {B : Type*} [MulZeroClass B]
           · -- Every other index is below its bound, so either weighting forces `ks ≤ e`.
             simp [hvs e (by omega)]
 
-/-- **The Chevalley commutator relation in type `G₂`.** If
+/-- *The Chevalley commutator relation in type $`G_2`.* If
 
-```text
+```
 x * y = y * x + z,   x * z = z * x + 2 • w,   x * w = w * x + 3 • v,   w * z = z * w + 3 • s,
 ```
 
-with `x` commuting with `v` and `y` commuting with `z`, then over every commutative ring `R`
-the integral divided-power exponentials on `R ⊗[ℤ] M` satisfy
+with {lean}`x` commuting with {lean}`v` and {lean}`y` commuting with {lean}`z`, then over every
+commutative ring {lean}`R` the integral divided-power exponentials on $`R \otimes_{\mathbb{Z}} M`
+satisfy
 
-```text
+```
 E_x(t) E_y(u) = E_y(u) E_z(t * u) E_w(t ^ 2 * u) E_v(t ^ 3 * u) E_s(t ^ 3 * u ^ 2) E_x(t).
 ```
 
@@ -246,10 +254,11 @@ theorem baseChangeExp_mul_baseChangeExp_of_commutator_eq_three_nsmul
       (forall_baseChange_integralDividedPower_eq_zero_of_le (R := R) v M hMv hkv)
       (forall_baseChange_integralDividedPower_eq_zero_of_le (R := R) s M hMs hks)
 
-/-- The conjugation form of the Chevalley commutator relation in type `G₂`: conjugating the
-base-changed exponential of `y` by that of `x` multiplies it by the base-changed exponentials of
-`z`, `w`, `v`, and `s`, at the parameters `t * u`, `t ^ 2 * u`, `t ^ 3 * u`, and `t ^ 3 * u ^ 2`.
-Nilpotence of `x` is required only when `y` is nilpotent, since otherwise both sides vanish. -/
+/-- The conjugation form of the Chevalley commutator relation in type $`G_2`: conjugating the
+base-changed exponential of {lean}`y` by that of {lean}`x` multiplies it by the base-changed
+exponentials of {lean}`z`, {lean}`w`, {lean}`v`, and {lean}`s`, at the parameters $`t \cdot u`,
+$`t^2 \cdot u`, $`t^3 \cdot u`, and $`t^3 \cdot u^2`. Nilpotence of {lean}`x` is required only when
+{lean}`y` is nilpotent, since otherwise both sides vanish. -/
 theorem baseChangeExp_conj_of_commutator_eq_three_nsmul
     {x y z w v s : A} (M : S) (hxy : x * y = y * x + z) (hxz : x * z = z * x + 2 • w)
     (hxw : x * w = w * x + 3 • v) (hwz : w * z = z * w + 3 • s)

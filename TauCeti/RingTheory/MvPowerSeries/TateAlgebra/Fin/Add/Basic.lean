@@ -10,41 +10,47 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
 
 import TauCeti.RingTheory.MvPowerSeries.Rename
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Splitting `Fin (k + m)` in Gauss-normed restricted power series
+# Splitting {forward_lean}`Fin (k + m)` in Gauss-normed restricted power series
 
-For positive polyradii `r : Fin (k + m) → ℝ`, splitting the variables into the first `k` indices
-`Fin.castAdd m i` and the last `m` indices `Fin.natAdd k j` identifies restricted series in `k + m`
-variables with restricted series in the last `m` variables over the ring of restricted series in
-the first `k` variables:
+For positive polyradii {forward_lean (ns := TauCeti.MvPowerSeries)}`(r : Fin (k + m) → ℝ)`,
+splitting the variables into the first $`k` indices {forward_lean}`Fin.castAdd m i` and the last
+$`m` indices {forward_lean}`Fin.natAdd k j` identifies restricted series in $`k + m` variables with
+restricted series in the last $`m` variables over the ring of restricted series in the first $`k`
+variables:
 
-```text
+```
 R{X₁/r₁, …, X_{k+m}/r_{k+m}} ≅ R{X₁/r₁, …, Xₖ/rₖ}{X_{k+1}/r_{k+1}, …, X_{k+m}/r_{k+m}}.
 ```
 
-The splitting isomorphisms `TauCeti.MvPowerSeries.restrictedFinAddEquiv` and
-`TauCeti.MvPowerSeries.restrictedFinAddAlgEquiv`, together with their values on variables and
-their Gauss-norm preservation, are defined in `TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum`.
-This file computes their coefficients across `finSumFinEquiv`, by comparing with the direct
-construction that reindexes `Fin (k + m)` to `Fin m ⊕ Fin k` via
-`finSumFinEquiv.symm.trans (Equiv.sumComm _ _)` and then applies `restrictedSumEquiv`.
+The splitting isomorphisms {name}`TauCeti.MvPowerSeries.restrictedFinAddEquiv` and
+{name}`TauCeti.MvPowerSeries.restrictedFinAddAlgEquiv`, together with their values on variables and
+their Gauss-norm preservation, are defined in
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Sum`. This file computes their coefficients
+across {name}`finSumFinEquiv`, by comparing with the direct construction that reindexes
+{forward_lean}`Fin (k + m)` to {forward_lean}`Fin m ⊕ Fin k` via
+{lean}`finSumFinEquiv.symm.trans (Equiv.sumComm _ _)` and then applies
+{name}`TauCeti.MvPowerSeries.restrictedSumEquiv`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.coeff_coeff_restrictedFinAddEquiv` and
-  `TauCeti.MvPowerSeries.coeff_restrictedFinAddEquiv_symm`: the coefficient formulas across
-  `finSumFinEquiv`.
-* `TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_algebraMap_X` and
-  `TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_X`: the inverse on variables.
-* `TauCeti.MvPowerSeries.restrictedFinAddEquiv_polynomialToRestricted`: compatibility with
+* {forward}`TauCeti.MvPowerSeries.coeff_coeff_restrictedFinAddEquiv` and
+  {forward}`TauCeti.MvPowerSeries.coeff_restrictedFinAddEquiv_symm`: the coefficient formulas across
+  {name}`finSumFinEquiv`.
+* {forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_algebraMap_X` and
+  {forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_symm_X`: the inverse on variables.
+* {forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_polynomialToRestricted`: compatibility with
   multivariate polynomial inclusions.
-* `TauCeti.MvPowerSeries.restrictedFinAddEquiv_restrictedMap`: compatibility with bounded
+* {forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_restrictedMap`: compatibility with bounded
   coefficient maps.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section
@@ -62,8 +68,9 @@ local notation "Inner" => IsRestricted.subring (R := R) (r ∘ Fin.castAdd m)
 local notation "Flat" => IsRestricted.subring (R := R) r
 local notation "Iter" => IsRestricted.subring (R := Inner) (r ∘ Fin.natAdd k)
 
-/-- The bijection sending the first `k` indices of `Fin (k + m)` to `.inr` (the inner variables of
-`restrictedSumEquiv`) and the last `m` indices to `.inl` (the outer variables). -/
+/-- The bijection sending the first {lean}`k` indices of {lean}`Fin (k + m)` to {name}`Sum.inr` (the
+inner variables of {name}`restrictedSumEquiv`) and the last {lean}`m` indices to {name}`Sum.inl`
+(the outer variables). -/
 private def finAddSwapEquiv (k m : ℕ) : Fin (k + m) ≃ Fin m ⊕ Fin k :=
   finSumFinEquiv.symm.trans (Equiv.sumComm (Fin k) (Fin m))
 
@@ -82,9 +89,10 @@ private theorem sumElim_comp_finAddSwapEquiv (r : Fin (k + m) → ℝ) :
   · simp [finAddSwapEquiv_castAdd]
   · simp [finAddSwapEquiv_natAdd]
 
-/-- The splitting isomorphism built directly from `finAddSwapEquiv` and `restrictedSumEquiv`; it
-agrees with `restrictedFinAddEquiv` (see `restrictedFinAddEquiv_apply_eq_aux`) and is used to
-compute coefficients. -/
+/-- The splitting isomorphism built directly from {name}`finAddSwapEquiv` and
+{name}`restrictedSumEquiv`; it agrees with {name}`restrictedFinAddEquiv` (see
+{forward}`TauCeti.MvPowerSeries.restrictedFinAddEquiv_apply_eq_aux`) and is used to compute
+coefficients. -/
 private noncomputable def finAddEquivAux : Flat ≃+* Iter :=
   (IsRestricted.renameAlgEquivOfEq (finAddSwapEquiv k m)
     (Sum.elim (r ∘ Fin.natAdd k) (r ∘ Fin.castAdd m))
@@ -135,8 +143,8 @@ private theorem continuous_finAddEquivAux : Continuous (finAddEquivAux (R := R) 
     simp only [finAddEquivAux, RingEquiv.trans_apply, AlgEquiv.coe_toRingEquiv,
       norm_restrictedSumEquiv, IsRestricted.norm_renameAlgEquivOfEq]).continuous
 
-/-- `restrictedFinAddEquiv` agrees with `finAddEquivAux`: both are continuous and agree on
-polynomials, which are dense. -/
+/-- {name}`restrictedFinAddEquiv` agrees with {name}`finAddEquivAux`: both are continuous and agree
+on polynomials, which are dense. -/
 private theorem restrictedFinAddEquiv_apply_eq_aux (f : Flat) :
     restrictedFinAddEquiv f = finAddEquivAux f := by
   have hpoly : (restrictedFinAddEquiv (R := R) (r := r)).toRingHom.comp
@@ -165,8 +173,8 @@ private theorem equivMapDomain_finAddSwapEquiv (a : Fin m →₀ ℕ) (b : Fin k
   · simp [finAddSwapEquiv, Finsupp.equivMapDomain_apply]
   · simp [finAddSwapEquiv, Finsupp.equivMapDomain_apply]
 
-/-- The coefficient of `xᵇ` in the coefficient of `yᵃ` of `restrictedFinAddEquiv f` is the
-coefficient of `f` at `b` and `a` concatenated along `finSumFinEquiv`. -/
+/-- The coefficient of $`x^b` in the coefficient of $`y^a` of {lean}`restrictedFinAddEquiv f` is the
+coefficient of {lean}`f` at {lean}`b` and {lean}`a` concatenated along {name}`finSumFinEquiv`. -/
 @[simp]
 theorem coeff_coeff_restrictedFinAddEquiv (f : Flat) (a : Fin m →₀ ℕ) (b : Fin k →₀ ℕ) :
     coeff b ((coeff a (restrictedFinAddEquiv f : MvPowerSeries (Fin m) Inner) : Inner) :
@@ -175,8 +183,9 @@ theorem coeff_coeff_restrictedFinAddEquiv (f : Flat) (a : Fin m →₀ ℕ) (b :
   rw [restrictedFinAddEquiv_apply_eq_aux]
   simp [finAddEquivAux, ← equivMapDomain_finAddSwapEquiv a b]
 
-/-- The coefficient of `restrictedFinAddEquiv.symm g` at `b` and `a` concatenated along
-`finSumFinEquiv` is the `b`-th inner coefficient of the `a`-th outer coefficient of `g`. -/
+/-- The coefficient of {lean}`restrictedFinAddEquiv.symm g` at {lean}`b` and {lean}`a` concatenated
+along {name}`finSumFinEquiv` is the {lean}`b`-th inner coefficient of the {lean}`a`-th outer
+coefficient of {lean}`g`. -/
 @[simp]
 theorem coeff_restrictedFinAddEquiv_symm (g : Iter) (a : Fin m →₀ ℕ) (b : Fin k →₀ ℕ) :
     coeff ((b.sumElim a).equivMapDomain finSumFinEquiv)
@@ -184,8 +193,8 @@ theorem coeff_restrictedFinAddEquiv_symm (g : Iter) (a : Fin m →₀ ℕ) (b : 
       coeff b ((coeff a (g : MvPowerSeries (Fin m) Inner) : Inner) : MvPowerSeries (Fin k) R) := by
   rw [← coeff_coeff_restrictedFinAddEquiv, RingEquiv.apply_symm_apply]
 
-/-- The inverse of `restrictedFinAddEquiv` sends an inner variable viewed as a constant to the
-corresponding variable among the first `k` indices. -/
+/-- The inverse of {name}`restrictedFinAddEquiv` sends an inner variable viewed as a constant to the
+corresponding variable among the first {lean}`k` indices. -/
 @[simp]
 theorem restrictedFinAddEquiv_symm_algebraMap_X (i : Fin k) :
     restrictedFinAddEquiv.symm
@@ -193,17 +202,17 @@ theorem restrictedFinAddEquiv_symm_algebraMap_X (i : Fin k) :
       ⟨X (Fin.castAdd m i), isRestricted_X r _⟩ := by
   rw [RingEquiv.symm_apply_eq, restrictedFinAddEquiv_X_castAdd]
 
-/-- The inverse of `restrictedFinAddEquiv` sends the `j`-th outer variable to
-`X (Fin.natAdd k j)`. -/
+/-- The inverse of {name}`restrictedFinAddEquiv` sends the {lean}`j`-th outer variable to
+{lean}`(X (Fin.natAdd k j) : MvPowerSeries (Fin (k + m)) R)`. -/
 @[simp]
 theorem restrictedFinAddEquiv_symm_X (j : Fin m) :
     restrictedFinAddEquiv.symm (⟨X j, isRestricted_X (r ∘ Fin.natAdd k) j⟩ : Iter) =
       ⟨X (Fin.natAdd k j), isRestricted_X r _⟩ := by
   rw [RingEquiv.symm_apply_eq, restrictedFinAddEquiv_X_natAdd]
 
-/-- `restrictedFinAddEquiv` is compatible with the polynomial inclusions: a polynomial in
-`Fin (k + m)` maps to the polynomial in the outer `Fin m` variables whose coefficients are its
-polynomial slices in the inner `Fin k` variables. -/
+/-- {name}`restrictedFinAddEquiv` is compatible with the polynomial inclusions: a polynomial in
+{lean}`Fin (k + m)` maps to the polynomial in the outer {lean}`Fin m` variables whose coefficients
+are its polynomial slices in the inner {lean}`Fin k` variables. -/
 theorem restrictedFinAddEquiv_polynomialToRestricted (p : MvPolynomial (Fin (k + m)) R) :
     restrictedFinAddEquiv (polynomialToRestricted r p) =
       polynomialToRestricted (r ∘ Fin.natAdd k)
@@ -231,9 +240,9 @@ variable {k m : ℕ} {R S : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [NormedCommRing S] [IsUltrametricDist S] {r : Fin (k + m) → ℝ} [∀ l, Fact (0 < r l)]
   (φ : R →+* S) {C : ℝ} (hφ : ∀ x, ‖φ x‖ ≤ C * ‖x‖)
 
-/-- Splitting `Fin (k + m)` commutes with bounded coefficient maps: applying `restrictedMap` on all
-`k + m` variables and then splitting agrees with splitting first and applying `restrictedMap`
-induced by the inner `restrictedMap`. -/
+/-- Splitting {lean}`Fin (k + m)` commutes with bounded coefficient maps: applying
+{name}`restrictedMap` on all $`k + m` variables and then splitting agrees with splitting first and
+applying {name}`restrictedMap` induced by the inner {name}`restrictedMap`. -/
 theorem restrictedFinAddEquiv_restrictedMap (f : IsRestricted.subring (R := R) r) :
     restrictedFinAddEquiv (restrictedMap φ hφ f) =
       restrictedMap (restrictedMap φ hφ) (norm_restrictedMap_le φ hφ)

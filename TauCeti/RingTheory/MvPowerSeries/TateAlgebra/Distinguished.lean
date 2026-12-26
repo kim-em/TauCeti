@@ -10,62 +10,68 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Subst
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Units
 public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 public import Mathlib.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # Making a restricted series distinguished in one variable
 
-Let `R` be an ultrametric normed commutative ring with `‖1‖ = 1`, and let `σ` be finite. Separating
-the variable `Y = X none` identifies the unit-radius Tate algebra in the variables `Option σ` with
-restricted power series in `Y` over the Tate algebra in the variables `σ`
-(`MvPowerSeries.restrictedOptionEquiv`). A nonzero series need not be distinguished in `Y` in
-this picture: its dominant coefficients may all involve the other variables. This file shows that
-an isometric `R`-algebra automorphism of the Tate algebra repairs this. Every nonzero series is
-carried to one which is distinguished in `Y`, and whose dominant `Y`-coefficient differs from a
-constant of the same norm by less than that norm. Over a nonarchimedean field this dominant
-coefficient is therefore a unit.
+Let $`R` be an ultrametric normed commutative ring with $`\|1\| = 1`, and let $`\sigma` be finite.
+Separating the variable $`Y = X(\operatorname{none})` identifies the unit-radius Tate algebra in the
+variables {forward_lean}`Option σ` with restricted power series in $`Y` over the Tate algebra in the
+variables $`\sigma` ({name}`MvPowerSeries.restrictedOptionEquiv`). A nonzero series need not be
+distinguished in $`Y` in this picture: its dominant coefficients may all involve the other
+variables. This file shows that an isometric $`R`-algebra automorphism of the Tate algebra repairs
+this. Every nonzero series is carried to one which is distinguished in $`Y`, and whose dominant
+$`Y`-coefficient differs from a constant of the same norm by less than that norm. Over a
+nonarchimedean field this dominant coefficient is therefore a unit.
 
-This is the input that Weierstrass division in `Y`, with coefficients in the Tate algebra in the
+This is the input that Weierstrass division in $`Y`, with coefficients in the Tate algebra in the
 remaining variables, needs in order to prove that Tate algebras are noetherian.
 
 The automorphism is the triangular substitution
 
-```text
+```
 Y ↦ Y,    Xᵢ ↦ Xᵢ + Y ^ (b ^ (k i + 1)),
 ```
 
-for an enumeration `k : σ ≃ Fin n` and a base `b` exceeding every exponent appearing in a monomial
-of maximal coefficient norm. It sends the monomial `X ^ ν` to a polynomial which, as a polynomial in
-`Y`, is monic of degree `ν none + ∑ᵢ b ^ (k i + 1) * ν (some i)`. These degrees are base-`b`
-expansions, so they differ for the finitely many dominant monomials, and the dominant monomial of
-largest degree gives the distinguished coefficient. Any larger base works as well, so a base
-exceeding the exponents of the dominant monomials of finitely many nonzero series gives one
+for an enumeration $`k : \sigma \simeq \operatorname{Fin}(n)` and a base $`b` exceeding every
+exponent appearing in a monomial of maximal coefficient norm. It sends the monomial $`X^{\nu}` to a
+polynomial which, as a polynomial in $`Y`, is monic of degree
+$`\nu(\operatorname{none}) + \sum_i b^{k(i) + 1} \nu(\operatorname{some}(i))`. These degrees are
+base-$`b` expansions, so they differ for the finitely many dominant monomials, and the dominant
+monomial of largest degree gives the distinguished coefficient. Any larger base works as well, so a
+base exceeding the exponents of the dominant monomials of finitely many nonzero series gives one
 automorphism distinguishing all of them at once.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.restrictedTriangularEquiv`: the triangular automorphism, an isometry
-  (`TauCeti.MvPowerSeries.norm_restrictedTriangularEquiv`) given by the formal substitution of
-  `TauCeti.MvPowerSeries.triangularFamily`.
-* `TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_forall_isDistinguished`: over an
+* {forward}`TauCeti.MvPowerSeries.restrictedTriangularEquiv`: the triangular automorphism, an
+  isometry ({forward}`TauCeti.MvPowerSeries.norm_restrictedTriangularEquiv`) given by the formal
+  substitution of {forward}`TauCeti.MvPowerSeries.triangularFamily`.
+* {forward}`TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_forall_isDistinguished`: over an
   ultrametric normed commutative ring, one triangular automorphism makes every member of a finite
-  family of nonzero series distinguished in `Y`, with dominant coefficient close to a constant of
-  the same norm; `TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_isDistinguished` is the
-  case of a single series.
-* `TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_forall_isDistinguished_isUnit` and
-  `TauCeti.MvPowerSeries.exists_algEquiv_forall_isDistinguished_isUnit`, with their single-series
-  cases `TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_isDistinguished_isUnit` and
-  `TauCeti.MvPowerSeries.exists_algEquiv_isDistinguished_isUnit`: over a nonarchimedean field,
-  the dominant coefficients are moreover units.
-* `TauCeti.MvPowerSeries.isDistinguished_isUnit_of_norm_coeff_lt`: at any radii, a series over
-  restricted series is distinguished with a unit coefficient when the constant term of that
+  family of nonzero series distinguished in $`Y`, with dominant coefficient close to a constant of
+  the same norm; {forward}`TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_isDistinguished`
+  is the case of a single series.
+* {forward}`TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_forall_isDistinguished_isUnit`
+  and {forward}`TauCeti.MvPowerSeries.exists_algEquiv_forall_isDistinguished_isUnit`, with their
+  single-series cases
+  {forward}`TauCeti.MvPowerSeries.exists_restrictedTriangularEquiv_isDistinguished_isUnit` and
+  {forward}`TauCeti.MvPowerSeries.exists_algEquiv_isDistinguished_isUnit`: over a nonarchimedean
+  field, the dominant coefficients are moreover units.
+* {forward}`TauCeti.MvPowerSeries.isDistinguished_isUnit_of_norm_coeff_lt`: at any radii, a series
+  over restricted series is distinguished with a unit coefficient when the constant term of that
   coefficient strictly dominates all other weighted coefficients.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.2.4.
-* The choice of exponents `b ^ (k i + 1)` and the comparison of base-`b` expansions follow the
-  proof of Mathlib's Noether normalization lemma, `Mathlib.RingTheory.NoetherNormalization`.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.2.4.
+* The choice of exponents $`b^{k i + 1}` and the comparison of base-$`b` expansions follow the proof
+  of Mathlib's Noether normalization lemma,
+  {module -checked}`Mathlib.RingTheory.NoetherNormalization`.
 -/
 
 public section
@@ -80,19 +86,20 @@ variable {σ R : Type*} [NormedCommRing R]
 local notation "Tate" => IsRestricted.subring (R := R) (fun _ : σ ↦ 1)
 local notation "ExtraTate" => IsRestricted.subring (R := R) (fun _ : Option σ ↦ 1)
 
-/-- The triangular family `Y ↦ Y`, `Xᵢ ↦ Xᵢ + u * Y ^ α i`, where `Y` is the variable `none`. -/
+/-- The triangular family $`Y \mapsto Y`, $`X_i \mapsto X_i + u Y^{\alpha(i)}`, where $`Y` is the
+variable {name}`none`. -/
 noncomputable def triangularFamily (α : σ → ℕ) (u : R) :
     Option σ → MvPolynomial (Option σ) R :=
   fun x ↦ x.elim (MvPolynomial.X none) fun i ↦
     MvPolynomial.X (some i) + MvPolynomial.C u * MvPolynomial.X none ^ α i
 
-/-- The triangular family fixes the variable `Y = none`. -/
+/-- The triangular family fixes the variable {forward_lean}`Y = none`. -/
 @[simp]
 theorem triangularFamily_none (α : σ → ℕ) (u : R) :
     triangularFamily α u none = MvPolynomial.X none := by
   rw [triangularFamily, Option.elim_none]
 
-/-- The triangular family sends `Xᵢ` to `Xᵢ + u * Y ^ α i`. -/
+/-- The triangular family sends $`X_i` to $`X_i + u Y^{\alpha(i)}`. -/
 @[simp]
 theorem triangularFamily_some (α : σ → ℕ) (u : R) (i : σ) :
     triangularFamily α u (some i) =
@@ -104,7 +111,8 @@ theorem constantCoeff_triangularFamily {α : σ → ℕ} (hα : ∀ i, α i ≠ 
     (x : Option σ) : (triangularFamily α u x).constantCoeff = 0 := by
   cases x <;> simp [triangularFamily, hα]
 
-/-- The triangular families for `u` and `v = -u` are inverse to each other under substitution. -/
+/-- The triangular families for {lean}`u` and $`v = -u` are inverse to each other under
+substitution. -/
 theorem aeval_triangularFamily (α : σ → ℕ) {u v : R} (huv : u + v = 0) (x : Option σ) :
     MvPolynomial.aeval (triangularFamily α u) (triangularFamily α v x) = MvPolynomial.X x := by
   cases x with
@@ -115,13 +123,13 @@ theorem aeval_triangularFamily (α : σ → ℕ) {u v : R} (huv : u + v = 0) (x 
       eq_neg_of_add_eq_zero_right huv, map_neg]
     ring
 
-/-- The `Y`-degree `ν none + ∑ᵢ α i * ν (some i)` of the image of `X ^ ν` under the triangular
-substitution. -/
+/-- The $`Y`-degree $`\nu(\operatorname{none}) + \sum_i \alpha(i) \nu(\operatorname{some}(i))` of
+the image of $`X^{\nu}` under the triangular substitution. -/
 private def triangularDegree (α : σ → ℕ) (ν : Option σ →₀ ℕ) : ℕ :=
   ν.sum fun x n ↦ x.elim 1 α * n
 
-/-- As a polynomial in `Y`, the image of `X ^ ν` under the triangular substitution is monic of
-degree `triangularDegree α ν`. -/
+/-- As a polynomial in $`Y`, the image of $`X^{\nu}` under the triangular substitution is monic of
+degree {lean}`triangularDegree α ν`. -/
 private theorem isMonicOfDegree_optionEquivLeft_prod [Nontrivial R] {α : σ → ℕ}
     (hα : ∀ i, α i ≠ 0)
     (ν : Option σ →₀ ℕ) :
@@ -150,8 +158,9 @@ private theorem isMonicOfDegree_optionEquivLeft_prod [Nontrivial R] {α : σ →
     exact ((hx x).pow _).mul ih
 
 open scoped Classical in
-/-- The coefficients of the image of `X ^ ν` under the triangular substitution in `Y`-degrees at
-least `triangularDegree α ν`: the only nonzero one is the leading coefficient `1` of `Y ^ N`. -/
+/-- The coefficients of the image of $`X^{\nu}` under the triangular substitution in $`Y`-degrees at
+least {lean}`triangularDegree α ν`: the only nonzero one is the leading coefficient $`1` of $`Y^N`.
+-/
 private theorem coeff_optionElim_prod_triangularFamily [Nontrivial R] {α : σ → ℕ}
     (hα : ∀ i, α i ≠ 0)
     (ν : Option σ →₀ ℕ) (t : σ →₀ ℕ) {m : ℕ} (hm : triangularDegree α ν ≤ m) :
@@ -167,8 +176,8 @@ private theorem coeff_optionElim_prod_triangularFamily [Nontrivial R] {α : σ �
   · rw [Polynomial.coeff_eq_zero_of_natDegree_lt (hP.natDegree_eq ▸ h)]
     simp [h.ne']
 
-/-- With the exponents `α i = b ^ (k i + 1)`, the triangular degree is a base-`b` expansion, so it
-separates exponents whose entries are all below `b`. -/
+/-- With the exponents $`\alpha i = b^{k i + 1}`, the triangular degree is a base-{lean}`b`
+expansion, so it separates exponents whose entries are all below {lean}`b`. -/
 private theorem triangularDegree_injective {n : ℕ} (k : σ ≃ Fin n) {b : ℕ}
     {ν ν' : Option σ →₀ ℕ} (hν : ∀ x, ν x < b) (hν' : ∀ x, ν' x < b)
     (h : triangularDegree (fun i ↦ b ^ ((k i : ℕ) + 1)) ν =
@@ -194,7 +203,7 @@ section
 
 variable [NormOneClass R]
 
-/-- For `‖u‖ ≤ 1` the triangular polynomials have all coefficients of norm at most `1`. -/
+/-- For $`\|u\| \le 1` the triangular polynomials have all coefficients of norm at most $`1`. -/
 theorem norm_coeff_triangularFamily_le {u : R} (hu : ‖u‖ ≤ 1) (α : σ → ℕ)
     (x : Option σ) (t : Option σ →₀ ℕ) : ‖(triangularFamily α u x).coeff t‖ ≤ 1 := by
   classical
@@ -219,11 +228,12 @@ section
 
 variable [IsUltrametricDist R]
 
-/-- **Choice of the triangular exponents.** Let `f` be a nonzero restricted series, `S` the finite
-set of its exponents of maximal coefficient norm, and `b` a base exceeding every entry of each
-exponent in `S`. For the exponents `α i = b ^ (k i + 1)` there are an exponent `ν` with
-`‖coeff ν f‖ = ‖f‖` and some `ε < ‖f‖` such that every other exponent of triangular degree at
-least that of `ν` carries a coefficient of norm at most `ε`. -/
+/-- *Choice of the triangular exponents.* Let {lean}`f` be a nonzero restricted series, {lean}`S`
+the finite set of its exponents of maximal coefficient norm, and {lean}`b` a base exceeding every
+entry of each exponent in {lean}`S`. For the exponents $`\alpha i = b^{k i + 1}` there are an
+exponent $`\nu` with $`\|\operatorname{coeff}(\nu, f)\| = \|f\|` and some $`\varepsilon < \|f\|`
+such that every other exponent of triangular degree at least that of $`\nu` carries a coefficient of
+norm at most $`\varepsilon`. -/
 private theorem exists_triangularDegree_dominant (f : ExtraTate) (hf : f ≠ 0)
     (S : Finset (Option σ →₀ ℕ))
     (hS : ∀ d, d ∈ S ↔ ‖f‖ ≤ ‖coeff d (f : MvPowerSeries (Option σ) R)‖)
@@ -251,8 +261,8 @@ private theorem exists_triangularDegree_dominant (f : ExtraTate) (hf : f ≠ 0)
 
 variable [NormOneClass R]
 
-/-- The triangular automorphism `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i` of the Tate algebra in the
-variables `Option σ`, for positive exponents `α`. -/
+/-- The triangular automorphism $`Y \mapsto Y`, $`X_i \mapsto X_i + Y^{\alpha} i` of the Tate
+algebra in the variables {lean}`Option σ`, for positive exponents {lean}`α`. -/
 noncomputable def restrictedTriangularEquiv [Finite σ] (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) :
     ExtraTate ≃ₐ[R] ExtraTate :=
   restrictedSubstEquiv (triangularFamily α 1) (constantCoeff_triangularFamily hα 1)
@@ -276,10 +286,11 @@ theorem norm_restrictedTriangularEquiv [Finite σ] (α : σ → ℕ) (hα : ∀ 
   norm_restrictedSubstEquiv ..
 
 open scoped Classical in
-/-- **The coefficient estimate behind the distinguishing automorphism.** Suppose that every
-exponent `d ≠ ν` whose triangular degree is at least that of `ν` has a coefficient of norm at most
-`ε`. Then in every `Y`-degree `m` at least the triangular degree of `ν`, the coefficients of the
-image of `f` are within `ε` of those of `coeff ν f * Y ^ m`. -/
+/-- *The coefficient estimate behind the distinguishing automorphism.* Suppose that every exponent
+$`d \ne \nu` whose triangular degree is at least that of {lean}`ν` has a coefficient of norm at most
+{lean}`ε`. Then in every $`Y`-degree {lean}`m` at least the triangular degree of {lean}`ν`, the
+coefficients of the image of {lean}`f` are within {lean}`ε` of those of
+$`\operatorname{coeff}(\nu, f) Y^m`. -/
 private theorem norm_coeff_restrictedTriangularEquiv_sub_le [Finite σ] [Nontrivial R] {α : σ → ℕ}
     (hα : ∀ i, α i ≠ 0)
     (f : ExtraTate) (ν : Option σ →₀ ℕ) {ε : ℝ} (hε : 0 ≤ ε)
@@ -300,9 +311,10 @@ private theorem norm_coeff_restrictedTriangularEquiv_sub_le [Finite σ] [Nontriv
   rw [coeff_optionElim_prod_triangularFamily hα ν t hm, mul_ite, mul_one, mul_zero] at h
   simpa using h
 
-/-- If a coefficient `a = coeff ν f` of norm `‖f‖` dominates, up to `ε < ‖f‖`, every coefficient
-of triangular degree at least that of `ν`, then the triangular automorphism makes `f`
-distinguished in `Y`, with dominant coefficient within less than `‖f‖` of the constant `a`. -/
+/-- If a coefficient $`a = \operatorname{coeff}(\nu, f)` of norm $`\|f\|` dominates, up to
+$`\varepsilon < \|f\|`, every coefficient of triangular degree at least that of {lean}`ν`, then the
+triangular automorphism makes {lean}`f` distinguished in $`Y`, with dominant coefficient within less
+than $`\|f\|` of the constant $`a`. -/
 private theorem exists_isDistinguished_of_triangularDegree_dominant [Finite σ] {α : σ → ℕ}
     (hα : ∀ i, α i ≠ 0) (f : ExtraTate) (ν : Option σ →₀ ℕ) {ε : ℝ}
     (hε0 : 0 ≤ ε) (hεM : ε < ‖f‖) (hνM : ‖coeff ν (f : MvPowerSeries (Option σ) R)‖ = ‖f‖)
@@ -353,13 +365,14 @@ private theorem exists_isDistinguished_of_triangularDegree_dominant [Finite σ] 
       (fun m hm ↦ by rw [one_pow, mul_one, hGn]; exact (hbeyond m hm).trans_lt hεM),
     hat.trans_lt hεM⟩
 
-/-- **Distinguishing automorphisms of Tate algebras, for finitely many series at once.** Over an
-ultrametric normed commutative ring with `‖1‖ = 1`, for finite `σ` and a finite family `f` of
-nonzero unit-radius restricted series in the variables `Option σ`, a single triangular
-automorphism `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i` carries every member of the family to a series
-distinguished in the variable `Y = none`: written as a restricted series in `Y` over the Tate
-algebra in the variables `σ`, the image of `f j` is distinguished of some degree `s`, and its
-coefficient in degree `s` is within less than `‖f j‖` of a constant `a` with `‖a‖ = ‖f j‖`. -/
+/-- *Distinguishing automorphisms of Tate algebras, for finitely many series at once.* Over an
+ultrametric normed commutative ring with $`\|1\| = 1`, for finite {lean}`σ` and a finite family
+{lean}`f` of nonzero unit-radius restricted series in the variables {lean}`Option σ`, a single
+triangular automorphism $`Y \mapsto Y`, $`X_i \mapsto X_i + Y^{\alpha} i` carries every member of
+the family to a series distinguished in the variable {forward_lean}`Y = none`: written as a
+restricted series in $`Y` over the Tate algebra in the variables {lean}`σ`, the image of $`f(j)` is
+distinguished of some degree $`s`, and its coefficient in degree $`s` is within less than $`\|f j\|`
+of a constant $`a` with $`\|a\| = \|f j\|`. -/
 theorem exists_restrictedTriangularEquiv_forall_isDistinguished [Finite σ] {ι : Type*} [Finite ι]
     (f : ι → ExtraTate) (hf : ∀ j, f j ≠ 0) :
     ∃ (α : σ → ℕ) (hα : ∀ i, α i ≠ 0), ∀ j, ∃ (s : ℕ) (a : R), ‖a‖ = ‖f j‖ ∧
@@ -394,12 +407,13 @@ theorem exists_restrictedTriangularEquiv_forall_isDistinguished [Finite σ] {ι 
     (fun d ↦ (hSfin j).mem_toFinset) k (hbS j)
   exact exists_isDistinguished_of_triangularDegree_dominant hα (f j) ν hε0 hεM hνM hν
 
-/-- **Distinguishing automorphisms of Tate algebras.** Over an ultrametric normed commutative
-ring with `‖1‖ = 1`, every nonzero unit-radius restricted series `f` in the variables `Option σ`,
-for finite `σ`, is carried by a triangular automorphism `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i` to a series
-distinguished in the variable `Y = none`: written as a restricted series in `Y` over the Tate
-algebra in the variables `σ`, its image is distinguished of some degree `s`. Moreover its
-coefficient in degree `s` is within less than `‖f‖` of a constant `a` with `‖a‖ = ‖f‖`. -/
+/-- *Distinguishing automorphisms of Tate algebras.* Over an ultrametric normed commutative ring
+with $`\|1\| = 1`, every nonzero unit-radius restricted series {lean}`f` in the variables
+{lean}`Option σ`, for finite {lean}`σ`, is carried by a triangular automorphism $`Y \mapsto Y`,
+$`X_i \mapsto X_i + Y^{\alpha} i` to a series distinguished in the variable
+{forward_lean}`Y = none`: written as a restricted series in $`Y` over the Tate algebra in the
+variables {lean}`σ`, its image is distinguished of some degree $`s`. Moreover its coefficient in
+degree $`s` is within less than $`\|f\|` of a constant $`a` with $`\|a\| = \|f\|`. -/
 theorem exists_restrictedTriangularEquiv_isDistinguished [Finite σ] (f : ExtraTate) (hf : f ≠ 0) :
     ∃ (α : σ → ℕ) (hα : ∀ i, α i ≠ 0) (s : ℕ) (a : R), ‖a‖ = ‖f‖ ∧
       PowerSeries.IsDistinguished 1 s
@@ -413,12 +427,12 @@ theorem exists_restrictedTriangularEquiv_isDistinguished [Finite σ] (f : ExtraT
 
 end
 
-/-- **Distinguishing automorphisms of Tate algebras over a field, for finitely many series at
-once.** Over a nonarchimedean field `K`, for finite `σ` and a finite family `f` of
-nonzero elements of the Tate algebra in the variables `Option σ`, a single triangular
-automorphism `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i` carries every `f j` to a series which, as a restricted
-series in the variable `Y = none` over the Tate algebra in the variables `σ`, is distinguished of
-some degree `s` with a unit coefficient in degree `s`. -/
+/-- *Distinguishing automorphisms of Tate algebras over a field, for finitely many series at once.*
+Over a nonarchimedean field {lean}`K`, for finite {lean}`σ` and a finite family {lean}`f` of nonzero
+elements of the Tate algebra in the variables {lean}`Option σ`, a single triangular automorphism
+$`Y \mapsto Y`, $`X_i \mapsto X_i + Y^{\alpha} i` carries every $`f(j)` to a series which, as a
+restricted series in the variable {forward_lean}`Y = none` over the Tate algebra in the variables
+{lean}`σ`, is distinguished of some degree $`s` with a unit coefficient in degree $`s`. -/
 theorem exists_restrictedTriangularEquiv_forall_isDistinguished_isUnit {K : Type*}
     [NormedField K] [IsUltrametricDist K] [Finite σ] {ι : Type*} [Finite ι]
     (f : ι → IsRestricted.subring (R := K) (fun _ : Option σ ↦ 1)) (hf : ∀ j, f j ≠ 0) :
@@ -435,13 +449,13 @@ theorem exists_restrictedTriangularEquiv_forall_isDistinguished_isUnit {K : Type
   rw [algebraMap_isRestrictedSubring_eq_mk_C, ← ha] at hclose
   exact ⟨s, hd, isUnit_of_norm_sub_C_lt hclose⟩
 
-/-- **Distinguishing automorphisms of Tate algebras over a field.** Over a nonarchimedean
-field `K`, every nonzero element `f` of the Tate algebra in the variables
-`Option σ`, for finite `σ`, is carried by a triangular automorphism `Y ↦ Y`, `Xᵢ ↦ Xᵢ + Y ^ α i`
-to a series which, as a restricted series in the variable `Y = none` over the Tate algebra in the
-variables `σ`, is distinguished of some degree `s` with a unit coefficient in degree `s`. These are
-the hypotheses of Weierstrass division and preparation over the Tate algebra in the variables
-`σ`. -/
+/-- *Distinguishing automorphisms of Tate algebras over a field.* Over a nonarchimedean field
+{lean}`K`, every nonzero element {lean}`f` of the Tate algebra in the variables {lean}`Option σ`,
+for finite {lean}`σ`, is carried by a triangular automorphism $`Y \mapsto Y`,
+$`X_i \mapsto X_i + Y^{\alpha} i` to a series which, as a restricted series in the variable
+{forward_lean}`Y = none` over the Tate algebra in the variables {lean}`σ`, is distinguished of some
+degree $`s` with a unit coefficient in degree $`s`. These are the hypotheses of Weierstrass division
+and preparation over the Tate algebra in the variables {lean}`σ`. -/
 theorem exists_restrictedTriangularEquiv_isDistinguished_isUnit {K : Type*} [NormedField K]
     [IsUltrametricDist K] [Finite σ]
     (f : IsRestricted.subring (R := K) (fun _ : Option σ ↦ 1)) (hf : f ≠ 0) :
@@ -456,10 +470,10 @@ theorem exists_restrictedTriangularEquiv_isDistinguished_isUnit {K : Type*} [Nor
     exists_restrictedTriangularEquiv_forall_isDistinguished_isUnit (fun _ : Unit ↦ f) fun _ ↦ hf
   exact ⟨α, hα, h ()⟩
 
-/-- **Distinguishing automorphisms of Tate algebras over a field, for finitely many series at
-once**, in the form consumed by Weierstrass division: some `K`-algebra automorphism makes every
-member of a finite family of nonzero elements distinguished in the variable `none`, each with a
-unit coefficient in its distinguished degree. -/
+/-- *Distinguishing automorphisms of Tate algebras over a field, for finitely many series at once*,
+in the form consumed by Weierstrass division: some {lean}`K`-algebra automorphism makes every member
+of a finite family of nonzero elements distinguished in the variable {name}`none`, each with a unit
+coefficient in its distinguished degree. -/
 theorem exists_algEquiv_forall_isDistinguished_isUnit {K : Type*} [NormedField K]
     [IsUltrametricDist K] [Finite σ] {ι : Type*} [Finite ι]
     (f : ι → IsRestricted.subring (R := K) (fun _ : Option σ ↦ 1)) (hf : ∀ j, f j ≠ 0) :
@@ -472,9 +486,9 @@ theorem exists_algEquiv_forall_isDistinguished_isUnit {K : Type*} [NormedField K
   obtain ⟨α, hα, h⟩ := exists_restrictedTriangularEquiv_forall_isDistinguished_isUnit f hf
   exact ⟨restrictedTriangularEquiv α hα, h⟩
 
-/-- **Distinguishing automorphisms of Tate algebras over a field**, in the form consumed by
-Weierstrass division: some `K`-algebra automorphism makes a nonzero element distinguished in the
-variable `none`, with a unit coefficient in the distinguished degree. -/
+/-- *Distinguishing automorphisms of Tate algebras over a field*, in the form consumed by
+Weierstrass division: some {lean}`K`-algebra automorphism makes a nonzero element distinguished in
+the variable {name}`none`, with a unit coefficient in the distinguished degree. -/
 theorem exists_algEquiv_isDistinguished_isUnit {K : Type*} [NormedField K] [IsUltrametricDist K]
     [Finite σ] (f : IsRestricted.subring (R := K) (fun _ : Option σ ↦ 1)) (hf : f ≠ 0) :
     ∃ (e : IsRestricted.subring (R := K) (fun _ : Option σ ↦ 1) ≃ₐ[K]
@@ -490,11 +504,11 @@ section DivisionRing
 
 variable {K : Type*} [NormedDivisionRing K] [IsUltrametricDist K]
 
-/-- A series over a ring of restricted series is distinguished of degree `s` at radius `r`,
-with a unit coefficient in degree `s`, when the constant term `a` of that coefficient strictly
-dominates: the other weighted coefficient norms of the coefficient in degree `s` are below `‖a‖`,
-and those of the coefficient in every other degree `m`, multiplied by `r ^ m`, are below
-`‖a‖ r ^ s`. -/
+/-- A series over a ring of restricted series is distinguished of degree {lean}`s` at radius
+{lean}`r`, with a unit coefficient in degree {lean}`s`, when the constant term $`a` of that
+coefficient strictly dominates: the other weighted coefficient norms of the coefficient in degree
+{lean}`s` are below $`\|a\|`, and those of the coefficient in every other degree $`m`, multiplied by
+$`r^m`, are below $`\|a\| r^s`. -/
 theorem isDistinguished_isUnit_of_norm_coeff_lt {c : σ → ℝ} [∀ i, Fact (0 < c i)]
     {r : ℝ} {s : ℕ} {G : PowerSeries (IsRestricted.subring (R := K) c)}
     (hs : ∀ t ≠ 0, ‖coeff t (↑(PowerSeries.coeff s G) : MvPowerSeries σ K)‖ * t.prod (c · ^ ·) <

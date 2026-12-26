@@ -9,39 +9,49 @@ public import Mathlib.RingTheory.Norm.Transitivity
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.FieldTheory.PrimitiveElement
 import TauCeti.Algebra.GroupWithZero.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms as products of embeddings
 
-For a finite separable extension `L / K` and an embedding `σ : K →+* E` into an algebraically
-closed field, `σ (N_{L/K} x)` is the product of `τ x` over the embeddings `τ : L →+* E` that
-restrict to `σ` (`RingHom.apply_norm_eq_finprod_comp_algebraMap_eq`). There are finitely many
-such `τ`, although there may be infinitely many embeddings `L →+* E`. This is Mathlib's
-`Algebra.norm_eq_prod_embeddings` with the `K`-algebra structure on `E` given by `σ`, stated for
-ring embeddings; it computes norm pullbacks of monomials in the embeddings.
+For a finite separable extension $`L / K` and an embedding $`\sigma`, a ring homomorphism from $`K`
+to $`E`, into an algebraically closed field, $`\sigma (N_{L/K} x)` is the product of $`\tau x` over
+the embeddings $`\tau` (ring homomorphisms from $`L` to $`E`) that restrict to $`\sigma`
+({forward}`RingHom.apply_norm_eq_finprod_comp_algebraMap_eq`). There are finitely many such $`\tau`,
+although there may be infinitely many embeddings (ring homomorphisms) from $`L` to $`E`. This is
+Mathlib's {name}`Algebra.norm_eq_prod_embeddings` with the $`K`-algebra structure on $`E` given by
+$`\sigma`, stated for ring embeddings; it computes norm pullbacks of monomials in the embeddings.
 
-The field `E` need not be algebraically closed: it suffices that it receives `[L : K]` embeddings
-of `L` over `K`, which forces `L / K` to be separable, as a coefficient field containing the
-images of all embeddings of a finite extension of `ℚ_p` does
-(`Algebra.algebraMap_norm_eq_prod_algHom_of_card_eq`).
+The field $`E` need not be algebraically closed: it suffices that it receives $`[L : K]` embeddings
+of $`L` over $`K`, which forces $`L / K` to be separable, as a coefficient field containing the
+images of all embeddings of a finite extension of $`\mathbb{Q}_p` does
+({forward}`Algebra.algebraMap_norm_eq_prod_algHom_of_card_eq`).
 
 An infinity type is a product of conjugates with possibly different integer exponents. On a root
 of unity, if those exponents are all congruent to one integer modulo its order, the product is
 the corresponding power of the relative norm. In particular, the infinity type is trivial on
 such roots of relative norm one.
 
-For the cyclotomic application, see `New.Data.prod_phi_zeta_pow_pow_liftWeight_zero_eq_one`
-in lsernau/grh-lean, `grh/src/New/Derivatives/Field/ChosenPlaces.lean` (`72fead1`).
+For the cyclotomic application, see
+[New.Data.prod\_phi\_zeta\_pow\_pow\_liftWeight\_zero\_eq\_one][grhLemma]
+in lsernau/grh-lean, [grh/src/New/Derivatives/Field/ChosenPlaces.lean][grhFile]
+([72fead1][grhCommit]).
+
+[grhLemma]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean#L212
+[grhFile]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean
+[grhCommit]: https://github.com/lsernau/grh-lean/commit/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace RingHom
 
-/-- **The image of a norm under an embedding is the product of the embeddings above it**: for a
-finite separable `L / K` and `σ : K →+* E` with `E` algebraically closed,
-`σ (N_{L/K} x) = ∏_{τ ∘ (K → L) = σ} τ x`. Only finitely many `τ` restrict to `σ`, so this is a
-finite product even when `L →+* E` is infinite. -/
+/-- *The image of a norm under an embedding is the product of the embeddings above it*: for a finite
+separable $`L / K` and {lean}`σ : K →+* E` with {lean}`E` algebraically closed,
+$`\sigma (N_{L/K} x) = \prod_{\tau \circ (K \to L) = \sigma} \tau x`. Only finitely many $`\tau`
+restrict to {lean}`σ`, so this is a finite product even when {lean}`L →+* E` is infinite. -/
 theorem apply_norm_eq_finprod_comp_algebraMap_eq {K L E : Type*} [Field K] [Field L] [Field E]
     [Algebra K L] [FiniteDimensional K L] [Algebra.IsSeparable K L] [IsAlgClosed E]
     (σ : K →+* E) (x : L) :
@@ -63,11 +73,11 @@ end RingHom
 
 namespace Algebra
 
-/-- **The norm is the product of the embeddings into a field receiving all of them**: if a field
-`E` admits `[L : K]` embeddings of a finite extension `L / K`, then the image of `N_{L/K} x` in
-`E` is the product of the images of `x` under these embeddings. Such an `E` forces `L / K` to be
-separable. This is `Algebra.norm_eq_prod_embeddings` without assuming `E` algebraically
-closed. -/
+/-- *The norm is the product of the embeddings into a field receiving all of them*: if a field
+{lean}`E` admits $`[L : K]` embeddings of a finite extension $`L / K`, then the image of
+$`N_{L/K} x` in {lean}`E` is the product of the images of {lean}`x` under these embeddings. Such an
+{lean}`E` forces $`L / K` to be separable. This is {name}`Algebra.norm_eq_prod_embeddings` without
+assuming {lean}`E` algebraically closed. -/
 theorem algebraMap_norm_eq_prod_algHom_of_card_eq {K L E : Type*} [Field K] [Field L] [Field E]
     [Algebra K L] [Algebra K E] [FiniteDimensional K L]
     [Fintype (L →ₐ[K] E)] (hE : Fintype.card (L →ₐ[K] E) = Module.finrank K L) (x : L) :
@@ -91,8 +101,8 @@ theorem algebraMap_norm_eq_prod_algHom_of_card_eq {K L E : Type*} [Field K] [Fie
   rw [← IsScalarTower.algebraMap_apply, Algebra.norm_eq_prod_embeddings, map_prod]
   exact (Fintype.prod_bijective ι hι' _ _ fun _ ↦ by simp [ι]).symm
 
-/-- A weighted product of conjugates of an `n`-th root of unity, with all exponents congruent
-modulo `n`, is the corresponding power of the relative norm. -/
+/-- A weighted product of conjugates of an {lean}`n`-th root of unity, with all exponents congruent
+modulo {lean}`n`, is the corresponding power of the relative norm. -/
 theorem prod_embeddings_zpow_eq_norm_zpow_of_modEq
     {K L E : Type*} [Field K] [Field L] [Field E] [Algebra K L] [Algebra K E]
     [FiniteDimensional K L] [Algebra.IsSeparable K L] [IsAlgClosed E]

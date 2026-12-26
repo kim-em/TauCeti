@@ -10,24 +10,26 @@ public import TauCeti.RingTheory.Node.Jacobian.Locus
 public import Mathlib.RingTheory.Conductor
 import Mathlib.RingTheory.Ideal.Prod
 
+set_option doc.verso true
+
 /-!
 # The conductor of a split node
 
-For the branch inclusion `R[x,y]/(xy) → R[t] × R[t]`, the conductor in the branch algebra
-is `(t) × (t)`. Its contraction to the node algebra is the Jacobian ideal `(x,y)`, and its
+For the branch inclusion $`R[x,y]/(xy) \to R[t] \times R[t]`, the conductor in the branch algebra
+is $`(t) \times (t)`. Its contraction to the node algebra is the Jacobian ideal $`(x,y)`, and its
 extension back to the branch algebra recovers the conductor. The branch algebra modulo the
-conductor is `R × R`: the two copies record the two branch origins.
+conductor is $`R \times R`: the two copies record the two branch origins.
 
 These identities supply the local conductor calculation for the normalization of nodal curves.
 They hold over every commutative ring, including nonreduced rings. No assertion that the
 branch algebra is a normalization over an arbitrary base is needed.
 
-The conductor uses Mathlib's `conductor A 0` with the algebra structure induced by the
-branch inclusion: adjoining zero to `A` gives precisely the image of `A`.
+The conductor uses Mathlib's $`\operatorname{conductor}(A, 0)` with the algebra structure induced by
+the branch inclusion: adjoining zero to $`A` gives precisely the image of $`A`.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
 -/
 
 public section

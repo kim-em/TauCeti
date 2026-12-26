@@ -12,31 +12,38 @@ import TauCeti.Algebra.MvPolynomial.Funext
 import TauCeti.RingTheory.MvPolynomial.Dehomogenization
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine dehomogenization and fiber projections on a cone
 
-Let `Λ : Fin (n + 1) → ι → k` be linear forms with `∑ i, Λ 0 i • w i = 1`, so that `w` lies in
-the affine chart `Λ 0 = 1`. We establish:
+Let $`\Lambda : \mathrm{Fin}(n + 1) \to \iota \to k` be linear forms with
+$`\sum_i \Lambda(0)(i) \cdot w(i) = 1`, so that $`w` lies in the affine chart $`\Lambda(0) = 1`.
+We establish:
 
-* `TauCeti.IsNoetherNormalization.algebraicIndependent_succ`: if `Λ` is a Noether normalization
-  (`TauCeti.IsNoetherNormalization`) of `κ ∘ w`, the affine projection coordinates
-  `∑ i, Λ j.succ i • w i` are algebraically independent.
-* `TauCeti.IsNoetherNormalization.isIntegral_adjoin_succ`: if `Λ` is a Noether normalization of
-  `g`, the coordinates of a point `v` on the cone of `g` with `∑ i, Λ 0 i • v i = 1` are integral
-  over its affine projection coordinates.
-* `TauCeti.exists_fiber_aeval_ne_zero`, `TauCeti.exists_fiber_aeval_ne_zero_of_isAlgebraic`: over
-  an infinite field `k`, with no Noether normalization hypothesis, a polynomial whose value at `w`
-  is nonzero and algebraic over the affine projection stays nonzero at every field-valued point
-  of the fiber of the cone of `w` (`TauCeti.LiesOnCone k w`) above `[1 : q]`, for some
-  `q : Fin n → k`.
+* {forward}`TauCeti.IsNoetherNormalization.algebraicIndependent_succ`: if $`\Lambda` is a Noether
+  normalization ({name}`TauCeti.IsNoetherNormalization`) of $`\kappa \circ w`, the affine
+  projection coordinates $`\sum_i \Lambda(j + 1)(i) \cdot w(i)` are algebraically independent.
+* {forward}`TauCeti.IsNoetherNormalization.isIntegral_adjoin_succ`: if $`\Lambda` is a Noether
+  normalization of $`g`, the coordinates of a point $`v` on the cone of $`g` with
+  $`\sum_i \Lambda(0)(i) \cdot v(i) = 1` are integral over its affine projection coordinates.
+* {forward}`TauCeti.exists_fiber_aeval_ne_zero`,
+  {forward}`TauCeti.exists_fiber_aeval_ne_zero_of_isAlgebraic`: over an infinite field $`k`, with
+  no Noether normalization hypothesis, a polynomial whose value at $`w` is nonzero and algebraic
+  over the affine projection stays nonzero at every field-valued point of the fiber of the cone
+  of $`w` ({name}`TauCeti.LiesOnCone` applied to $`k` and $`w`) above $`[1 : q]`, for some
+  $`q : \mathrm{Fin}(n) \to k`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/Cohomology/PointClass/LinearIndependence.lean`
-  (`New.Variety.injective_aeval_of_isNoetherNormalization`,
-  `New.Variety.exists_fiber_mem_of_isOpenSubfunctor`);
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, file
+  [src/Lib/Cohomology/PointClass/LinearIndependence.lean][LinearIndependence]
+  ([New.Variety.injective\_aeval\_of\_isNoetherNormalization][LinearIndependence-143] and the
+  source's lemma on fiber points over an open subfunctor);
   Apache 2.0, Copyright 2026 Anthropic, PBC.
+
+[LinearIndependence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/PointClass/LinearIndependence.lean
+[LinearIndependence-143]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/PointClass/LinearIndependence.lean#L143
 -/
 
 public section
@@ -49,8 +56,9 @@ universe w
 variable {k ι A L : Type*} {n : ℕ} [CommRing k] [Fintype ι] [CommRing A] [Algebra k A]
   [CommRing L] [Algebra k L] {Λ : Fin (n + 1) → ι → k}
 
-/-- If `Λ` is a Noether normalization of `κ ∘ w` and `Λ 0` evaluates to `1` at `w`, then
-`Λ 1 (w), …, Λ n (w)` are algebraically independent over `k`. -/
+/-- If {lean}`Λ` is a Noether normalization of $`\kappa \circ w` and {lean}`Λ 0` evaluates to $`1`
+at {lean}`w`, then $`\Lambda 1 (w), \ldots, \Lambda n (w)` are algebraically independent over
+{lean}`k`. -/
 theorem IsNoetherNormalization.algebraicIndependent_succ {w : ι → A} {κ : A →ₐ[k] L}
     (hw₀ : ∑ i, Λ 0 i • w i = 1) (hΛ : IsNoetherNormalization.{w} k Λ (κ ∘ w)) :
     AlgebraicIndependent k (fun j : Fin n ↦ ∑ i, Λ j.succ i • w i) := by
@@ -70,8 +78,9 @@ theorem IsNoetherNormalization.algebraicIndependent_succ {w : ι → A} {κ : A 
   have hG0 : G = 0 := (isNoetherNormalization_iff.mp hΛ).left G P.totalDegree hG hGw
   rw [← hGP, hG0, map_zero]
 
-/-- Every coordinate of a field-valued point `v` on the cone of `g` with `∑ i, Λ 0 i • v i = 1`
-is integral over `Algebra.adjoin k (Set.range fun j ↦ ∑ l, Λ j.succ l • v l)`. -/
+/-- Every coordinate of a field-valued point {lean}`v` on the cone of {lean}`g` with
+{lean}`∑ i, Λ 0 i • v i = 1` is integral over
+{lean}`Algebra.adjoin k (Set.range fun j : Fin n ↦ ∑ l, Λ j.succ l • v l)`. -/
 theorem IsNoetherNormalization.isIntegral_adjoin_succ {K : Type w} [Field K] [Algebra k K]
     {g : ι → L} {v : ι → K} (hΛ : IsNoetherNormalization.{w} k Λ g)
     (hv : LiesOnCone k g v) (hv₀ : ∑ i, Λ 0 i • v i = 1) (i : ι) :
@@ -79,8 +88,9 @@ theorem IsNoetherNormalization.isIntegral_adjoin_succ {K : Type w} [Field K] [Al
   (isNoetherNormalization_iff.mp hΛ).right K v hv _
     (Fin.cases (hv₀.symm ▸ one_mem _) fun j ↦ Algebra.subset_adjoin ⟨j, rfl⟩) i
 
-/-- Evaluating `P.eval₂ (aeval fun j ↦ Λ j.succ (X)) b` at a point `u` evaluates `P` at the
-affine coordinates `Λ j.succ (u)` and at `aeval u b`. -/
+/-- Evaluating $`\operatorname{eval_2}(\operatorname{aeval}(j \mapsto \Lambda_{j+1}(X)), b, P)` at a
+point {lean}`u` evaluates {lean}`P` at the affine coordinates $`\Lambda_{j+1}(u)` and at
+{lean}`aeval u b`. -/
 private theorem aeval_eval₂_aeval_succ {B : Type*} [CommRing B] [Algebra k B]
     (P : Polynomial (MvPolynomial (Fin n) k)) (b : MvPolynomial ι k) (u : ι → B) :
     aeval u (P.eval₂ (aeval fun j : Fin n ↦ ∑ i, Λ j.succ i • X i).toRingHom b) =
@@ -102,9 +112,11 @@ universe u
 variable {k ι A : Type*} {n : ℕ} [Field k] [Infinite k] [Fintype ι] [CommRing A] [Algebra k A]
   {w : ι → A} {Λ : Fin (n + 1) → ι → k}
 
-/-- Over an infinite field `k`, if `aeval w b` satisfies a polynomial relation `P` with nonzero
-constant term over `Λ 1 (w), …, Λ n (w)` (where `Λ 0 (w) = 1`), then there exists `q : Fin n → k`
-such that `aeval v b ≠ 0` at every field-valued point `v` on the cone of `w` over `[1 : q]`. -/
+/-- Over an infinite field {lean}`k`, if {lean}`aeval w b` satisfies a polynomial relation {lean}`P`
+with nonzero constant term over $`\Lambda 1 (w), \ldots, \Lambda n (w)` (where
+$`\Lambda 0 (w) = 1`), then there exists $`q` of type {lean}`Fin n → k` such that
+$`\operatorname{aeval}(v, b) \ne 0` at every field-valued point $`v` on the cone of {lean}`w` over
+$`[1 : q]`. -/
 theorem exists_fiber_aeval_ne_zero (hw₀ : ∑ i, Λ 0 i • w i = 1) (b : MvPolynomial ι k)
     (P : Polynomial (MvPolynomial (Fin n) k)) (hP₀ : P.coeff 0 ≠ 0)
     (hP : P.eval₂ (aeval (R := k) (fun j : Fin n ↦ ∑ i, Λ j.succ i • w i)).toRingHom
@@ -134,10 +146,11 @@ theorem exists_fiber_aeval_ne_zero (hw₀ : ∑ i, Λ 0 i • w i = 1) (b : MvPo
       MvPolynomial.aeval_eq_eval]
   exact hq ((algebraMap k K).injective (by rw [← hGv_eval, hGv, map_zero]))
 
-/-- Over an infinite field `k`, if `A` is a domain, `aeval w b ≠ 0`, and `aeval w b` is algebraic
-over `MvPolynomial (Fin n) k` acting via `X j ↦ ∑ i, Λ j.succ i • w i` (with `Λ 0 (w) = 1`), then
-`aeval v b ≠ 0` at every field-valued point `v` on the cone of `w` over `[1 : q]`, for some
-`q`. -/
+/-- Over an infinite field {lean}`k`, if {lean}`A` is a domain, {lean}`aeval w b ≠ 0`, and
+{lean}`aeval w b` is algebraic over {lean}`MvPolynomial (Fin n) k` acting via
+$`X_j \mapsto \sum_i \Lambda(j+1, i) \cdot w_i` (with $`\Lambda 0 (w) = 1`), then
+$`\operatorname{aeval}(v, b) \ne 0` at every field-valued point $`v` on the cone of {lean}`w` over
+$`[1 : q]`, for some $`q`. -/
 theorem exists_fiber_aeval_ne_zero_of_isAlgebraic [IsDomain A] [Algebra (MvPolynomial (Fin n) k) A]
     [IsScalarTower k (MvPolynomial (Fin n) k) A] (hw₀ : ∑ i, Λ 0 i • w i = 1)
     (hmap : ∀ j : Fin n, algebraMap (MvPolynomial (Fin n) k) A (X j) = ∑ i, Λ j.succ i • w i)

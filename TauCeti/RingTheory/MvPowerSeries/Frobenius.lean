@@ -11,29 +11,33 @@ public import TauCeti.RingTheory.MvPowerSeries.Basic
 public import TauCeti.RingTheory.RingHom.Free
 
 import TauCeti.RingTheory.MvPowerSeries.Expand
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series in finitely many variables are free over their Frobenius
 
-Let `R` be a commutative ring and `σ` a finite type. Through the expansion
-`f(X) ↦ f(X ^ p)`, the power series ring `R⟦X_σ⟧` is a free module over itself, with basis the
-monomials `X ^ ν` whose exponents satisfy `ν i < p`: every power series is uniquely
-`∑ X ^ ν g_ν(X ^ p)`, where `g_ν` collects the coefficients of `f` at the exponents
-`p • μ + ν`. If moreover `R` is a perfect ring of characteristic `p`, the Frobenius `f ↦ f ^ p`
-of `R⟦X_σ⟧` is the expansion followed by the coefficientwise Frobenius, which is a ring
-automorphism, so `R⟦X_σ⟧` is free over its Frobenius. For a perfect field `k` this is the
-statement that `k⟦X₁, …, X_n⟧` is free of rank `p ^ n` over `k⟦X₁ ^ p, …, X_n ^ p⟧`, which is the
-input to Hochster's Frobenius criterion for splittings.
+Let $`R` be a commutative ring and $`\sigma` a finite type. Through the expansion
+$`f(X) \mapsto f(X^p)`, the power series ring $`R[[X_\sigma]]` is a free module over itself, with
+basis the monomials $`X^{\nu}` whose exponents satisfy $`\nu i < p`: every power series is uniquely
+$`\sum X^{\nu} g_{\nu}(X^p)`, where $`g_{\nu}` collects the coefficients of $`f` at the exponents
+$`p \cdot \mu + \nu`. If moreover $`R` is a perfect ring of characteristic $`p`, the Frobenius
+$`f \mapsto f^p` of $`R[[X_\sigma]]` is the expansion followed by the coefficientwise Frobenius,
+which is a ring automorphism, so $`R[[X_\sigma]]` is free over its Frobenius. For a perfect field
+$`k` this is the statement that $`k[[X_1, \ldots, X_n]]` is free of rank $`p^n` over
+$`k[[X_1^p, \ldots, X_n^p]]`, which is the input to Hochster's Frobenius criterion for splittings.
 
 ## Main results
 
-* `MvPowerSeries.free_expand`: in finitely many variables, the expansion `f(X) ↦ f(X ^ p)` is
+* {forward}`MvPowerSeries.free_expand`: in finitely many variables, the expansion
+  $`f(X) \mapsto f(X^p)` is free.
+* {forward}`MvPowerSeries.free_frobenius`: over a perfect ring, the Frobenius of $`R[[X_\sigma]]` is
   free.
-* `MvPowerSeries.free_frobenius`: over a perfect ring, the Frobenius of `R⟦X_σ⟧` is free.
 
 ## References
 
-* E. Kunz, *Characterizations of regular local rings of characteristic `p`*, Amer. J. Math. 91
+* E. Kunz, _Characterizations of regular local rings of characteristic $`p`_, Amer. J. Math. 91
   (1969), 772–784.
 -/
 
@@ -45,8 +49,8 @@ variable {σ R : Type*} [CommRing R]
 
 variable (p : ℕ)
 
-/-- The Frobenius of `R⟦X_σ⟧` is the expansion `f(X) ↦ f(X ^ p)` followed by the Frobenius of the
-coefficients. -/
+/-- The Frobenius of $`R[[X_\sigma]]` is the expansion $`f(X) \mapsto f(X^p)` followed by the
+Frobenius of the coefficients. -/
 theorem frobenius_eq_map_comp_expand [ExpChar R p] :
     frobenius (MvPowerSeries σ R) p =
       (map (frobenius R p)).comp (expand p (expChar_ne_zero R p)).toRingHom := by
@@ -55,9 +59,9 @@ theorem frobenius_eq_map_comp_expand [ExpChar R p] :
 
 variable [Finite σ]
 
-/-- **Power series are free over their expansion.** In finitely many variables, `R⟦X_σ⟧` is a
-free module over itself through `f(X) ↦ f(X ^ p)`, with basis the monomials `X ^ ν` with
-`ν i < p` for all `i`. -/
+/-- *Power series are free over their expansion.* In finitely many variables, $`R[[X_\sigma]]` is a
+free module over itself through $`f(X) \mapsto f(X^p)`, with basis the monomials $`X^{\nu}` with
+$`\nu i < p` for all $`i`. -/
 theorem free_expand (hp : p ≠ 0) :
     (expand p hp : MvPowerSeries σ R →ₐ[R] MvPowerSeries σ R).toRingHom.Free := by
   classical
@@ -82,8 +86,9 @@ theorem free_expand (hp : p ≠ 0) :
   rw [hα]
   exact (coeff_sum_monomial_mul_expand p hp g μ ν).trans (coeff_apply (g ν) μ)
 
-/-- **Power series over a perfect ring are free over their Frobenius.** If `R` is a perfect ring of
-characteristic `p`, then `R⟦X_σ⟧` is a free module over itself through `f ↦ f ^ p`. -/
+/-- *Power series over a perfect ring are free over their Frobenius.* If {lean}`R` is a perfect ring
+of characteristic {lean}`p`, then $`R[[X_\sigma]]` is a free module over itself through
+$`f \mapsto f^p`. -/
 theorem free_frobenius [ExpChar R p] [PerfectRing R p] :
     (frobenius (MvPowerSeries σ R) p).Free := by
   rw [frobenius_eq_map_comp_expand]

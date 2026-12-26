@@ -14,6 +14,9 @@ import TauCeti.RingTheory.Derivation.Order.Bound
 import TauCeti.RingTheory.Ideal.Order.Topology
 import TauCeti.RingTheory.MvPolynomial.Ideal.Derivative
 import TauCeti.RingTheory.MvPowerSeries.Derivation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivative ideals in formal coordinate rings
@@ -26,20 +29,25 @@ number of iterations. Bounded orders require cancellation only by the relevant d
 
 ## Main results
 
-* `Ideal.derivativeIdeal_span_pderiv_mvPowerSeries`: formula for a set of generators.
-* `Ideal.map_algebraMap_derivativeIdeal_mvPowerSeries`: extension of polynomial derivative ideals.
-* `Ideal.derivativeIdeal_le_pow_span_X_iff_mvPowerSeries`: the variable-ideal power comparison.
-* `Ideal.localOrder_derivativeIdeal_mvPowerSeries`: one step of order lowering.
-* `Ideal.localOrder_derivativeIdeal_mvPowerSeries_of_localOrder_eq_natCast`: fixed-order lowering.
-* `Ideal.localOrder_derivativeIdeal_iterate_mvPowerSeries`: iterated order lowering.
-* `Ideal.exists_order_eq_one_mem_derivativeIdeal_iterate_mvPowerSeries`: an order-one element.
+* {forward}`Ideal.derivativeIdeal_span_pderiv_mvPowerSeries`: formula for a set of generators.
+* {forward}`Ideal.map_algebraMap_derivativeIdeal_mvPowerSeries`: extension of polynomial derivative
+  ideals.
+* {forward}`Ideal.derivativeIdeal_le_pow_span_X_iff_mvPowerSeries`: the variable-ideal power
+  comparison.
+* {forward}`Ideal.localOrder_derivativeIdeal_mvPowerSeries`: one step of order lowering.
+* {forward}`Ideal.localOrder_derivativeIdeal_mvPowerSeries_of_localOrder_eq_natCast`: fixed-order
+  lowering.
+* {forward}`Ideal.localOrder_derivativeIdeal_iterate_mvPowerSeries`: iterated order lowering.
+* {forward}`Ideal.exists_order_eq_one_mem_derivativeIdeal_iterate_mvPowerSeries`: an order-one
+  element.
 
 ## References
 
-* J. Kollár, *Lectures on Resolution of Singularities*, §3.74(5).
-* [Axiom Math, MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/PowerSeries/Derivations.lean#L253-L311)
-  gives the generator computation. Here the ideal is the native `Ideal.derivativeIdeal`,
-  which includes its input ideal even with an empty set of variables.
+* J. Kollár, _Lectures on Resolution of Singularities_, §3.74(5).
+* [Axiom Math,
+  MMP](https://github.com/AxiomMath/MMP/blob/53e5ba1a99cff54a19cae10b910942ef991710e2/MMP/RingTheory/PowerSeries/Derivations.lean#L253-L311)
+  gives the generator computation. Here the ideal is the native {name}`Ideal.derivativeIdeal`, which
+  includes its input ideal even with an empty set of variables.
 -/
 
 public section
@@ -192,8 +200,9 @@ theorem localOrder_derivativeIdeal_iterate_mvPowerSeries (I : Ideal (MvPowerSeri
         localOrder_derivativeIdeal_mvPowerSeries (k := k) J)
 
 omit [IsAddTorsionFree K] in
-/-- If an ideal has positive finite local order `d` and the integers from two through `d`
-act injectively on coefficients, its `(d - 1)`-st derivative ideal contains an order-one series. -/
+/-- If an ideal has positive finite local order {lean}`d` and the integers from two through
+{lean}`d` act injectively on coefficients, its $`(d - 1)`-st derivative ideal contains an order-one
+series. -/
 theorem exists_order_eq_one_mem_derivativeIdeal_iterate_mvPowerSeries {d : ℕ}
     (hd : 0 < d) (h : I.localOrder = d)
     (hc : ∀ m : ℕ, 2 ≤ m → m ≤ d → ∀ a : K, m • a = 0 → a = 0) :

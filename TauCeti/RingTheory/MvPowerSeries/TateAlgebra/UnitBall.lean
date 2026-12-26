@@ -12,84 +12,99 @@ public import TauCeti.RingTheory.Huber.Reduction
 public import TauCeti.Analysis.Normed.Ring.UnitBall
 public import Mathlib.Algebra.MvPolynomial.Nilpotent
 public import Mathlib.Topology.Algebra.Valued.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss unit ball of a Tate algebra and its reduction
 
-Let `K` be an ultrametric normed field with ring of integers `𝒪[K]` and residue field `𝓀[K]`, and
-let `T = K⟨X⟩` be the Tate algebra of unit-radius restricted series in the variables `σ`. Its
-Gauss unit ball `T° = {f | ‖f‖ ≤ 1}` consists of the series with integral coefficients, and is
-identified isometrically with the ring `𝒪[K]⟨X⟩` of restricted series over `𝒪[K]`. Reducing
-coefficients modulo the maximal ideal of `𝒪[K]` sends a series in `T°` to a polynomial, because
-only finitely many of its coefficients have norm one. This gives a surjective ring homomorphism
-`T° → 𝓀[K][X]` whose kernel is `T°° = {f | ‖f‖ < 1}`, hence `T° ⧸ T°° ≃ 𝓀[K][X]`. When `K` is
-nontrivially normed, the unit ball is also the subring of power-bounded elements of `T`, and
-`T°°` is the set of topologically nilpotent elements of `T`.
+Let $`K` be an ultrametric normed field with ring of integers $`\mathcal{O}[K]` and residue field
+$`\mathcal{k}[K]`, and let $`T = K\langle X\rangle` be the Tate algebra of unit-radius restricted
+series in the variables $`\sigma`. Its Gauss unit ball $`T^{\circ} = \{f \mid \|f\| \le 1\}`
+consists of the series with integral coefficients, and is identified isometrically with the ring
+$`\mathcal{O}[K]\langle X\rangle` of restricted series over $`\mathcal{O}[K]`. Reducing coefficients
+modulo the maximal ideal of $`\mathcal{O}[K]` sends a series in $`T^{\circ}` to a polynomial,
+because only finitely many of its coefficients have norm one. This gives a surjective ring
+homomorphism $`T^{\circ} \to \mathcal{k}[K][X]` whose kernel is
+$`T^{\circ\circ} = \{f \mid \|f\| < 1\}`, hence
+$`T^{\circ} / T^{\circ\circ} \simeq \mathcal{k}[K][X]`. When $`K` is nontrivially normed, the unit
+ball is also the subring of power-bounded elements of $`T`, and $`T^{\circ\circ}` is the set of
+topologically nilpotent elements of $`T`.
 
-Reduction is the basic tool for transferring statements about polynomials over the residue field
-to Tate algebras: a series has norm one exactly when its reduction is nonzero. Over a complete
-field it also detects units: the kernel `T°°` lies in the Jacobson radical of `T°`, so a series of
-`T°` is a unit exactly when its reduction is, that is, when its constant coefficient has norm one
-and all other coefficients have norm less than one. Units of `T°` are the units of `T` of norm
-one; a nonzero constant of norm less than one is a unit of `T` but not of `T°`.
+Reduction is the basic tool for transferring statements about polynomials over the residue field to
+Tate algebras: a series has norm one exactly when its reduction is nonzero. Over a complete field it
+also detects units: the kernel $`T^{\circ\circ}` lies in the Jacobson radical of $`T^{\circ}`, so a
+series of $`T^{\circ}` is a unit exactly when its reduction is, that is, when its constant
+coefficient has norm one and all other coefficients have norm less than one. Units of $`T^{\circ}`
+are the units of $`T` of norm one; a nonzero constant of norm less than one is a unit of $`T` but
+not of $`T^{\circ}`.
 
-Reduction is natural. A norm-nonincreasing homomorphism `φ : K →+* L` of nonarchimedean fields
-maps `T°` into the Gauss unit ball of `L⟨X⟩`, and reducing the image of `f` is mapping the
-reduction of `f` along the induced homomorphism `𝓀[K] →+* 𝓀[L]` of residue fields. In finitely
-many variables and for complete `L`, evaluation at a point `x` with coordinates in `𝒪[L]` sends
-`T°` to `𝒪[L]`, and the residue of `f(x)` is the value of the reduction of `f` at the residue of
-`x`. In particular `‖f(x)‖ < 1` exactly when the reduction of `f` vanishes at the residue of `x`.
+Reduction is natural. A norm-nonincreasing homomorphism $`\varphi \colon K \to L` of nonarchimedean
+fields maps $`T^{\circ}` into the Gauss unit ball of $`L\langle X\rangle`, and reducing the image of
+$`f` is mapping the reduction of $`f` along the induced homomorphism
+$`\mathcal{k}[K] \to \mathcal{k}[L]` of residue fields. In finitely many variables and for complete
+$`L`, evaluation at a point $`x` with coordinates in $`\mathcal{O}[L]` sends $`T^{\circ}` to
+$`\mathcal{O}[L]`, and the residue of $`f(x)` is the value of the reduction of $`f` at the residue
+of $`x`. In particular $`\|f(x)\| < 1` exactly when the reduction of $`f` vanishes at the residue of
+$`x`.
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.restrictedIntegerEquiv`: the isometric ring isomorphism
-  `𝒪[K]⟨X⟩ ≃ T°`.
-* `TauCeti.MvPowerSeries.restrictedReduction`: coefficientwise reduction `T° →+* 𝓀[K][X]`, defined
-  from `(maximalIdeal 𝒪[K]).isRestrictedSubringReduction` (see
-  `TauCeti.MvPowerSeries.restrictedReduction_restrictedIntegerEquiv_eq_isRestrictedSubringReduction`
+* {forward}`TauCeti.MvPowerSeries.restrictedIntegerEquiv`: the isometric ring isomorphism
+  $`\mathcal{O}[K]\langle X\rangle \simeq T^{\circ}`.
+* {forward}`TauCeti.MvPowerSeries.restrictedReduction`: coefficientwise reduction
+  $`T^{\circ} \to \mathcal{k}[K][X]`, defined from the restricted subring reduction of the maximal
+  ideal of $`\mathcal{O}[K]` (see
+  {forward}`TauCeti.MvPowerSeries.restrictedReduction_restrictedIntegerEquiv_eq_isRestrictedSubringReduction`
   for the comparison).
-* `TauCeti.MvPowerSeries.restrictedReductionQuotientEquiv`: `T° ⧸ T°° ≃+* 𝓀[K][X]`, where the
-  kernel `T°°` is described by `TauCeti.MvPowerSeries.restrictedReduction_eq_zero_iff`.
-* `TauCeti.MvPowerSeries.canonicalReductionAlgEquiv`: the `𝓀[K]`-algebra isomorphism
-  `Huber.CanonicalReduction T ≃ₐ[𝓀[K]] 𝓀[K][X]`.
+* {forward}`TauCeti.MvPowerSeries.restrictedReductionQuotientEquiv`:
+  $`T^{\circ} / T^{\circ\circ} \simeq_{+*} \mathcal{k}[K][X]`, where the kernel $`T^{\circ\circ}` is
+  described by {forward}`TauCeti.MvPowerSeries.restrictedReduction_eq_zero_iff`.
+* {forward}`TauCeti.MvPowerSeries.canonicalReductionAlgEquiv`: the $`\mathcal{k}[K]`-algebra
+  isomorphism $`\operatorname{CanonicalReduction}(T) \simeq_{\mathcal{k}[K]} \mathcal{k}[K][X]`
+  from the canonical reduction {name}`TauCeti.Huber.CanonicalReduction` of $`T`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.mem_unitClosedBall_iff`: a restricted series lies in the unit ball
+* {forward}`TauCeti.MvPowerSeries.mem_unitClosedBall_iff`: a restricted series lies in the unit ball
   exactly when all its coefficients have norm at most one.
-* `TauCeti.MvPowerSeries.restrictedReduction_eq_zero_iff`: the reduction of `f` vanishes exactly
-  when `‖f‖ < 1`.
-* `TauCeti.MvPowerSeries.restrictedReduction_surjective`: every polynomial over `𝓀[K]` is a
+* {forward}`TauCeti.MvPowerSeries.restrictedReduction_eq_zero_iff`: the reduction of $`f` vanishes
+  exactly when $`\|f\| < 1`.
+* {forward}`TauCeti.MvPowerSeries.restrictedReduction_surjective`: every polynomial over
+  $`\mathcal{k}[K]` is a reduction.
+* {forward}`TauCeti.MvPowerSeries.ker_restrictedReduction`: the kernel of reduction is the open-ball
+  ideal {name}`TauCeti.unitBallIdeal` of $`T`.
+* {forward}`TauCeti.MvPowerSeries.restrictedReduction_restrictedIntegerEquiv_eq_isRestrictedSubringReduction`
+  states compatibility with open-ideal reduction over $`\mathcal{O}[K]`.
+* {forward}`TauCeti.MvPowerSeries.restrictedReduction_restrictedMap`: reduction commutes with
+  coefficient maps of nonarchimedean fields.
+* {forward}`TauCeti.MvPowerSeries.residue_restrictedEval₂`: reduction commutes with evaluation at
+  integral points; {forward}`TauCeti.MvPowerSeries.norm_restrictedEval₂_lt_one_iff` is the resulting
+  criterion for a value of norm less than one.
+* {forward}`TauCeti.MvPowerSeries.isLocalHom_restrictedReduction`: over a complete field, a series
+  whose reduction is a unit is a unit of $`T^{\circ}`.
+* {forward}`TauCeti.MvPowerSeries.isUnit_iff_norm_constantCoeff_eq_one_and_norm_coeff_lt_one`: the
+  coefficient criterion for the units of $`T^{\circ}`.
+* {forward}`TauCeti.MvPowerSeries.not_isUnit_algebraMap_of_norm_lt_one`: a constant of norm less
+  than one is not a unit of $`T^{\circ}`, although a nonzero one is a unit of $`T`.
+* {forward}`TauCeti.MvPowerSeries.powerBoundedSubring_eq_unitClosedBall`: the power-bounded elements
+  of $`T` form its Gauss unit ball.
+* {forward}`TauCeti.MvPowerSeries.isTopologicallyNilpotent_iff_norm_lt_one`: the topologically
+  nilpotent elements of $`T` are the series of Gauss norm less than one.
+* {forward}`TauCeti.MvPowerSeries.map_topologicallyNilpotentIdeal_eq_ker_restrictedReduction`: the
+  ideal $`T^{\circ\circ}` of topologically nilpotent elements of $`T^{\circ}` is the kernel of
   reduction.
-* `TauCeti.MvPowerSeries.ker_restrictedReduction`: the kernel of reduction is the open-ball ideal
-  `TauCeti.unitBallIdeal T`.
-* `TauCeti.MvPowerSeries.restrictedReduction_restrictedIntegerEquiv_eq_isRestrictedSubringReduction`
-  states compatibility with open-ideal reduction over `𝒪[K]`.
-* `TauCeti.MvPowerSeries.restrictedReduction_restrictedMap`: reduction commutes with coefficient
-  maps of nonarchimedean fields.
-* `TauCeti.MvPowerSeries.residue_restrictedEval₂`: reduction commutes with evaluation at integral
-  points; `TauCeti.MvPowerSeries.norm_restrictedEval₂_lt_one_iff` is the resulting criterion for
-  a value of norm less than one.
-* `TauCeti.MvPowerSeries.isLocalHom_restrictedReduction`: over a complete field, a series whose
-  reduction is a unit is a unit of `T°`.
-* `TauCeti.MvPowerSeries.isUnit_iff_norm_constantCoeff_eq_one_and_norm_coeff_lt_one`: the
-  coefficient criterion for the units of `T°`.
-* `TauCeti.MvPowerSeries.not_isUnit_algebraMap_of_norm_lt_one`: a constant of norm less than
-  one is not a unit of `T°`, although a nonzero one is a unit of `T`.
-* `TauCeti.MvPowerSeries.powerBoundedSubring_eq_unitClosedBall`: the power-bounded elements of
-  `T` form its Gauss unit ball.
-* `TauCeti.MvPowerSeries.isTopologicallyNilpotent_iff_norm_lt_one`: the topologically nilpotent
-  elements of `T` are the series of Gauss norm less than one.
-* `TauCeti.MvPowerSeries.map_topologicallyNilpotentIdeal_eq_ker_restrictedReduction`: the ideal
-  `T°°` of topologically nilpotent elements of `T°` is the kernel of reduction.
-* `TauCeti.MvPowerSeries.isDomain_canonicalReduction`: the canonical reduction of `T` is a domain.
-* `TauCeti.MvPowerSeries.finiteType_canonicalReduction` and
-  `TauCeti.MvPowerSeries.isNoetherianRing_canonicalReduction`: in finitely many variables, the
-  canonical reduction of `T` is of finite type over `𝓀[K]` and Noetherian.
+* {forward}`TauCeti.MvPowerSeries.isDomain_canonicalReduction`: the canonical reduction of $`T` is a
+  domain.
+* {forward}`TauCeti.MvPowerSeries.finiteType_canonicalReduction` and
+  {forward}`TauCeti.MvPowerSeries.isNoetherianRing_canonicalReduction`: in finitely many variables,
+  the canonical reduction of $`T` is of finite type over $`\mathcal{k}[K]` and Noetherian.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§5.1.2–5.1.3.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
+  §§5.1.2–5.1.3.
 -/
 
 public section
@@ -103,7 +118,7 @@ section UnitBall
 
 variable {σ R : Type*} [NormedRing R] [IsUltrametricDist R]
 
-/-- **Coefficient criterion for the Gauss unit ball.** A unit-radius restricted series has norm
+/-- *Coefficient criterion for the Gauss unit ball.* A unit-radius restricted series has norm
 at most one exactly when all its coefficients do. -/
 theorem mem_unitClosedBall_iff [NormOneClass R]
     {f : IsRestricted.subring (R := R) (fun _ : σ ↦ 1)} :
@@ -111,7 +126,7 @@ theorem mem_unitClosedBall_iff [NormOneClass R]
       ∀ t, ‖coeff t (f : MvPowerSeries σ R)‖ ≤ 1 := by
   simp [norm_le_iff]
 
-/-- **Coefficient criterion for the open Gauss unit ball.** A unit-radius restricted series has
+/-- *Coefficient criterion for the open Gauss unit ball.* A unit-radius restricted series has
 norm less than one exactly when all its coefficients do. -/
 theorem norm_lt_one_iff {f : IsRestricted.subring (R := R) (fun _ : σ ↦ 1)} :
     ‖f‖ < 1 ↔ ∀ t, ‖coeff t (f : MvPowerSeries σ R)‖ < 1 := by
@@ -144,18 +159,18 @@ local notation "T" => IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 local notation "T°" => Subring.unitClosedBall (IsRestricted.subring (R := K) (fun _ : σ ↦ 1))
 local notation "Tint" => IsRestricted.subring (R := 𝒪[K]) (fun _ : σ ↦ 1)
 
-/-- The coefficients of a series in the Gauss unit ball lie in `𝒪[K]`. -/
+/-- The coefficients of a series in the Gauss unit ball lie in $`\mathcal{O}[K]`. -/
 theorem coeff_mem_integer (f : T°) (t : σ →₀ ℕ) :
     coeff t ((f : T) : MvPowerSeries σ K) ∈ 𝒪[K] :=
   Valued.integer.mem_iff_norm_le_one.mpr (norm_coeff_le_one f t)
 
 section IntegerEquiv
 
-/-- The inclusion of `𝒪[K]` into `K` is bounded with constant one. -/
+/-- The inclusion of $`\mathcal{O}[K]` into {lean}`K` is bounded with constant one. -/
 private theorem norm_integer_subtype_le (x : 𝒪[K]) : ‖(𝒪[K]).subtype x‖ ≤ 1 * ‖x‖ :=
   (one_mul ‖x‖).symm.le
 
-/-- The map `𝒪[K]⟨X⟩ → T°` including the coefficients. -/
+/-- The map $`\mathcal{O}[K]\langle X\rangle \to T^{\circ}` including the coefficients. -/
 private noncomputable def restrictedIntegerHom : Tint →+* T° :=
   (restrictedMap (𝒪[K]).subtype norm_integer_subtype_le).codRestrict _ fun f ↦
     mem_unitClosedBall_iff.mpr fun t ↦ by
@@ -176,20 +191,20 @@ private theorem restrictedIntegerHom_bijective :
     rw [restrictedIntegerHom, RingHom.codRestrict_apply, coe_restrictedMap,
       MvPowerSeries.map_toSubring]
 
-/-- **The Gauss unit ball as restricted series over the integers.** Including coefficients
-identifies unit-radius restricted series over `𝒪[K]` with the series in `K⟨X⟩` of Gauss norm at
-most one. -/
+/-- *The Gauss unit ball as restricted series over the integers.* Including coefficients identifies
+unit-radius restricted series over $`\mathcal{O}[K]` with the series in $`K\langle X\rangle` of
+Gauss norm at most one. -/
 noncomputable def restrictedIntegerEquiv : Tint ≃+* T° :=
   RingEquiv.ofBijective _ restrictedIntegerHom_bijective
 
-/-- `restrictedIntegerEquiv` includes each coefficient into `K`. -/
+/-- {name}`restrictedIntegerEquiv` includes each coefficient into {lean}`K`. -/
 @[simp]
 theorem coeff_restrictedIntegerEquiv (f : Tint) (t : σ →₀ ℕ) :
     coeff t ((restrictedIntegerEquiv f : T) : MvPowerSeries σ K) =
       coeff t (f : MvPowerSeries σ 𝒪[K]) := by
   simp [restrictedIntegerEquiv, restrictedIntegerHom]
 
-/-- The coefficients of `restrictedIntegerEquiv.symm f` are those of `f`. -/
+/-- The coefficients of {lean}`restrictedIntegerEquiv.symm f` are those of {lean}`f`. -/
 @[simp]
 theorem coeff_restrictedIntegerEquiv_symm (f : T°) (t : σ →₀ ℕ) :
     ((coeff t (restrictedIntegerEquiv.symm f : MvPowerSeries σ 𝒪[K]) : 𝒪[K]) : K) =
@@ -197,7 +212,7 @@ theorem coeff_restrictedIntegerEquiv_symm (f : T°) (t : σ →₀ ℕ) :
   conv_rhs => rw [← restrictedIntegerEquiv.apply_symm_apply f]
   rw [coeff_restrictedIntegerEquiv]
 
-/-- `restrictedIntegerEquiv` preserves the Gauss norm. -/
+/-- {name}`restrictedIntegerEquiv` preserves the Gauss norm. -/
 @[simp]
 theorem norm_restrictedIntegerEquiv (f : Tint) : ‖(restrictedIntegerEquiv f : T)‖ = ‖f‖ := by
   refine le_antisymm (norm_le_iff.mpr fun t ↦ ?_)
@@ -209,15 +224,16 @@ end IntegerEquiv
 
 section Reduction
 
-/-- **Reduction of the Gauss unit ball.** A series of Gauss norm at most one in `K⟨X⟩` is sent to
-the polynomial over the residue field `𝓀[K]` obtained by reducing each coefficient; only finitely
-many coefficients have nonzero residue. -/
+/-- *Reduction of the Gauss unit ball.* A series of Gauss norm at most one in $`K\langle X\rangle`
+is sent to the polynomial over the residue field $`\mathcal{k}[K]` obtained by reducing each
+coefficient; only finitely many coefficients have nonzero residue. -/
 noncomputable def restrictedReduction : T° →+* MvPolynomial σ 𝓀[K] :=
   (𝓂[K].isRestrictedSubringReduction TauCeti.isOpen_maximalIdeal_integer).comp
     restrictedIntegerEquiv.symm.toRingHom
 
-/-- Over the integer subring `𝒪[K]` of a nonarchimedean normed field, Gauss unit-ball reduction
-under `restrictedIntegerEquiv` agrees with open-ideal reduction modulo `𝓂[K]`. -/
+/-- Over the integer subring $`\mathcal{O}[K]` of a nonarchimedean normed field, Gauss unit-ball
+reduction under {name}`restrictedIntegerEquiv` agrees with open-ideal reduction modulo
+$`\mathcal{m}[K]`. -/
 theorem restrictedReduction_restrictedIntegerEquiv_eq_isRestrictedSubringReduction (f : Tint) :
     restrictedReduction (restrictedIntegerEquiv f) =
       𝓂[K].isRestrictedSubringReduction TauCeti.isOpen_maximalIdeal_integer f :=
@@ -241,7 +257,7 @@ theorem coeff_restrictedReduction_eq_zero_iff {f : T°} {t : σ →₀ ℕ} :
     AddSubgroupClass.coe_norm]
 
 /-- The reduction of a series vanishes exactly when its Gauss norm is less than one: the kernel
-of `restrictedReduction` is the open unit ball `T°°`. -/
+of {name}`restrictedReduction` is the open unit ball $`T^{\circ\circ}`. -/
 theorem restrictedReduction_eq_zero_iff {f : T°} :
     restrictedReduction f = 0 ↔ ‖(f : T)‖ < 1 := by
   rw [norm_lt_one_iff, MvPolynomial.ext_iff]
@@ -255,13 +271,13 @@ theorem restrictedReduction_ne_zero_iff {f : T°} :
   rw [Ne, restrictedReduction_eq_zero_iff, not_lt]
   exact ⟨fun h ↦ le_antisymm (Subring.mem_unitClosedBall.mp f.property) h, ge_of_eq⟩
 
-/-- Membership in the kernel of `restrictedReduction` is the strict bound `‖f‖ < 1`. -/
+/-- Membership in the kernel of {name}`restrictedReduction` is the strict bound $`\|f\| < 1`. -/
 theorem mem_ker_restrictedReduction {f : T°} :
     f ∈ RingHom.ker restrictedReduction ↔ ‖(f : T)‖ < 1 := by
   rw [RingHom.mem_ker, restrictedReduction_eq_zero_iff]
 
-/-- **The kernel of reduction is the open-ball ideal** `T°° = TauCeti.unitBallIdeal T` of the
-Gauss unit ball. -/
+/-- *The kernel of reduction is the open-ball ideal*
+$`T^{\circ\circ} = \operatorname{unitBallIdeal}(T)` of the Gauss unit ball. -/
 theorem ker_restrictedReduction :
     RingHom.ker (restrictedReduction (σ := σ) (K := K)) = unitBallIdeal T := by
   ext f
@@ -277,22 +293,22 @@ theorem restrictedReduction_restrictedIntegerEquiv (q : MvPolynomial σ 𝒪[K])
   simp only [coeff_restrictedReduction, coeff_restrictedIntegerEquiv, MvPolynomial.coeff_map,
     MvPolynomial.coeff_coe]
 
-/-- **Every polynomial over the residue field is a reduction**: lift its coefficients to
-`𝒪[K]`. -/
+/-- *Every polynomial over the residue field is a reduction*: lift its coefficients to
+$`\mathcal{O}[K]`. -/
 theorem restrictedReduction_surjective :
     Function.Surjective (restrictedReduction (σ := σ) (K := K)) := by
   intro p
   obtain ⟨q, rfl⟩ := MvPolynomial.map_surjective _ (residue_surjective (R := 𝒪[K])) p
   exact ⟨_, restrictedReduction_restrictedIntegerEquiv q⟩
 
-/-- **`T° ⧸ T°° ≃ 𝓀[K][X]`.** Reduction identifies the quotient of the Gauss unit ball by the
-kernel of reduction, the series of norm less than one (`mem_ker_restrictedReduction`), with the
-polynomial ring over the residue field. -/
+/-- *$`T^{\circ} / T^{\circ\circ} \simeq \mathcal{k}[K][X]`.* Reduction identifies the quotient of
+the Gauss unit ball by the kernel of reduction, the series of norm less than one
+({name}`mem_ker_restrictedReduction`), with the polynomial ring over the residue field. -/
 noncomputable def restrictedReductionQuotientEquiv :
     T° ⧸ RingHom.ker (restrictedReduction (σ := σ) (K := K)) ≃+* MvPolynomial σ 𝓀[K] :=
   RingHom.quotientKerEquivOfSurjective restrictedReduction_surjective
 
-/-- `restrictedReductionQuotientEquiv` sends the class of `f` to its reduction. -/
+/-- {name}`restrictedReductionQuotientEquiv` sends the class of {lean}`f` to its reduction. -/
 @[simp]
 theorem restrictedReductionQuotientEquiv_mk (f : T°) :
     restrictedReductionQuotientEquiv (Ideal.Quotient.mk _ f) = restrictedReduction f := (rfl)
@@ -334,9 +350,9 @@ section Functoriality
 variable {L : Type*} [NormedField L] [IsUltrametricDist L] (φ : K →+* L)
   (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖)
 
-/-- **Reduction commutes with coefficient maps.** For a norm-nonincreasing homomorphism
-`φ : K →+* L` of nonarchimedean fields, reducing the coefficientwise image of a series of the
-Gauss unit ball is mapping its reduction along the induced homomorphism `𝓀[K] →+* 𝓀[L]` of
+/-- *Reduction commutes with coefficient maps.* For a norm-nonincreasing homomorphism
+{lean}`φ : K →+* L` of nonarchimedean fields, reducing the coefficientwise image of a series of the
+Gauss unit ball is mapping its reduction along the induced homomorphism {lean}`𝓀[K] →+* 𝓀[L]` of
 residue fields. -/
 @[simp]
 theorem restrictedReduction_restrictedMap (f : T°)
@@ -367,11 +383,11 @@ theorem restrictedEval₂_mem_integer (f : Tₖ°) :
   Valued.integer.mem_iff_norm_le_one.mpr <|
     (norm_restrictedEval₂_le _ _ _ _ _).trans (Subring.mem_unitClosedBall.mp f.property)
 
-/-- **Reduction commutes with evaluation at integral points.** Let `φ : K →+* L` be a
-norm-nonincreasing homomorphism into a complete nonarchimedean field and let `x` be a point with
-coordinates in `𝒪[L]`. For a series `f` of Gauss norm at most one, the residue of the value
-`f(x)` is the value of the reduction of `f` at the residue of `x`, with coefficients mapped along
-the induced homomorphism `𝓀[K] →+* 𝓀[L]` of residue fields. -/
+/-- *Reduction commutes with evaluation at integral points.* Let {lean}`φ : K →+* L` be a
+norm-nonincreasing homomorphism into a complete nonarchimedean field and let {lean}`x` be a point
+with coordinates in $`\mathcal{O}[L]`. For a series {lean}`f` of Gauss norm at most one, the residue
+of the value $`f(x)` is the value of the reduction of {lean}`f` at the residue of {lean}`x`, with
+coefficients mapped along the induced homomorphism {lean}`𝓀[K] →+* 𝓀[L]` of residue fields. -/
 @[simp]
 theorem residue_restrictedEval₂ (f : Tₖ°)
     (h : restrictedEval₂ φ (fun i ↦ (x i : L)) hφ
@@ -416,8 +432,8 @@ theorem residue_restrictedEval₂ (f : Tₖ°)
   rw [hres, hred, MvPolynomial.eval₂_map, ResidueField.map_comp_residue,
     MvPolynomial.eval₂_comp_left, Function.comp_def]
 
-/-- A series of the Gauss unit ball has a value of norm less than one at an integral point `x`
-exactly when its reduction vanishes at the residue of `x`. -/
+/-- A series of the Gauss unit ball has a value of norm less than one at an integral point {lean}`x`
+exactly when its reduction vanishes at the residue of {lean}`x`. -/
 theorem norm_restrictedEval₂_lt_one_iff (f : Tₖ°) :
     ‖restrictedEval₂ φ (fun i ↦ (x i : L)) hφ
       (fun i ↦ Valued.integer.mem_iff_norm_le_one.mp (x i).property)
@@ -430,9 +446,9 @@ end Eval
 
 section Units
 
-/-- **Small constants are not units of `T°`.** A constant of norm less than one is not a unit of
-the Gauss unit ball `T°`. When it is nonzero it is nevertheless a unit of the Tate algebra `T`,
-as the image of a unit of `K` under `algebraMap`. -/
+/-- *Small constants are not units of $`T^{\circ}`.* A constant of norm less than one is not a unit
+of the Gauss unit ball $`T^{\circ}`. When it is nonzero it is nevertheless a unit of the Tate
+algebra $`T`, as the image of a unit of {lean}`K` under {name}`algebraMap`. -/
 theorem not_isUnit_algebraMap_of_norm_lt_one {a : K} (ha : ‖a‖ < 1) :
     ¬IsUnit (⟨algebraMap K T a, Subring.mem_unitClosedBall.mpr
       ((norm_algebraMap_isRestrictedSubring a).trans_le ha.le)⟩ : T°) := fun hu ↦ ha.ne <|
@@ -440,10 +456,10 @@ theorem not_isUnit_algebraMap_of_norm_lt_one {a : K} (ha : ‖a‖ < 1) :
 
 variable [CompleteSpace K]
 
-/-- **Units lift along reduction.** Over a complete field, reduction `T° → 𝓀[K][X]` is a local
-homomorphism: a series of Gauss norm at most one whose reduction is a unit is a unit of `T°`.
-Together with `isUnit_map_iff`, a series of `T°` is a unit exactly when its reduction is a
-unit. -/
+/-- *Units lift along reduction.* Over a complete field, reduction
+$`T^{\circ} \to \mathcal{k}[K][X]` is a local homomorphism: a series of Gauss norm at most one whose
+reduction is a unit is a unit of $`T^{\circ}`. Together with {name}`isUnit_map_iff`, a series of
+$`T^{\circ}` is a unit exactly when its reduction is a unit. -/
 instance isLocalHom_restrictedReduction :
     IsLocalHom (restrictedReduction (σ := σ) (K := K)) := by
   have hker :
@@ -456,13 +472,13 @@ instance isLocalHom_restrictedReduction :
   rw [h]
   infer_instance
 
-/-- **The units of the Gauss unit ball.** Over a complete field, a series of Gauss norm at most
-one is a unit of `T°` exactly when its constant coefficient has norm one and every other
-coefficient has norm less than one, that is, when its reduction is a nonzero constant. Such a
-series is in particular a unit of `T` of norm one; conversely, by
-`TauCeti.isUnit_unitClosedBall_iff`, a unit of `T` lies in the units of `T°` only if it has
-norm one, so a nonzero constant of norm less than one is a unit of `T` but not of `T°`
-(`not_isUnit_algebraMap_of_norm_lt_one`). -/
+/-- *The units of the Gauss unit ball.* Over a complete field, a series of Gauss norm at most one is
+a unit of $`T^{\circ}` exactly when its constant coefficient has norm one and every other
+coefficient has norm less than one, that is, when its reduction is a nonzero constant. Such a series
+is in particular a unit of $`T` of norm one; conversely, by
+{name}`TauCeti.isUnit_unitClosedBall_iff`, a unit of $`T` lies in the units of $`T^{\circ}` only if
+it has norm one, so a nonzero constant of norm less than one is a unit of $`T` but not of
+$`T^{\circ}` ({name}`not_isUnit_algebraMap_of_norm_lt_one`). -/
 theorem isUnit_iff_norm_constantCoeff_eq_one_and_norm_coeff_lt_one {f : T°} :
     IsUnit f ↔ ‖constantCoeff ((f : T) : MvPowerSeries σ K)‖ = 1 ∧
       ∀ t ≠ 0, ‖coeff t ((f : T) : MvPowerSeries σ K)‖ < 1 := by
@@ -482,7 +498,7 @@ variable {σ K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 local notation "T" => IsRestricted.subring (R := K) (fun _ : σ ↦ 1)
 local notation "T°" => Subring.unitClosedBall (IsRestricted.subring (R := K) (fun _ : σ ↦ 1))
 
-/-- **The power-bounded subring of `K⟨X⟩` is its Gauss unit ball.** The Gauss norm is
+/-- *The power-bounded subring of $`K\langle X\rangle` is its Gauss unit ball.* The Gauss norm is
 multiplicative, and a constant of norm strictly between zero and one is a pseudouniformiser. -/
 theorem powerBoundedSubring_eq_unitClosedBall :
     Huber.powerBoundedSubring T = Subring.unitClosedBall T := by
@@ -493,16 +509,17 @@ theorem powerBoundedSubring_eq_unitClosedBall :
   exact SetLike.coe_injective <| (hϖ.coe_powerBoundedSubring_eq_closedBall
     fun f n _ ↦ norm_pow f n).trans (Subring.coe_unitClosedBall T).symm
 
-/-- **The topologically nilpotent elements of `K⟨X⟩`** are the series of Gauss norm less than
-one, since the Gauss norm is multiplicative. Within the unit ball `T°` they form the kernel `T°°`
-of reduction (`map_topologicallyNilpotentIdeal_eq_ker_restrictedReduction`). -/
+/-- *The topologically nilpotent elements of $`K\langle X\rangle`* are the series of Gauss norm less
+than one, since the Gauss norm is multiplicative. Within the unit ball $`T^{\circ}` they form the
+kernel $`T^{\circ\circ}` of reduction
+({forward}`map_topologicallyNilpotentIdeal_eq_ker_restrictedReduction`). -/
 theorem isTopologicallyNilpotent_iff_norm_lt_one {f : T} : IsTopologicallyNilpotent f ↔ ‖f‖ < 1 :=
   isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul fun f n _ ↦ norm_pow f n
 
-/-- **The topologically nilpotent ideal of `T°` is the kernel of reduction.** Transported from
-the power-bounded subring of `K⟨X⟩` to its Gauss unit ball `T°`, the ideal `T°°` of topologically
-nilpotent elements is the kernel of `restrictedReduction`, the ideal `TauCeti.unitBallIdeal T` of
-series of Gauss norm less than one. -/
+/-- *The topologically nilpotent ideal of $`T^{\circ}` is the kernel of reduction.* Transported from
+the power-bounded subring of $`K\langle X\rangle` to its Gauss unit ball $`T^{\circ}`, the ideal
+$`T^{\circ\circ}` of topologically nilpotent elements is the kernel of {name}`restrictedReduction`,
+the ideal $`\operatorname{unitBallIdeal}(T)` of series of Gauss norm less than one. -/
 theorem map_topologicallyNilpotentIdeal_eq_ker_restrictedReduction :
     (Huber.topologicallyNilpotentIdeal T).map
         (RingEquiv.subringCongr (powerBoundedSubring_eq_unitClosedBall (σ := σ) (K := K)) :
@@ -512,7 +529,8 @@ theorem map_topologicallyNilpotentIdeal_eq_ker_restrictedReduction :
   exact Huber.map_topologicallyNilpotentIdeal_eq_unitBallIdeal_of_isPowMul
     (fun f n _ ↦ norm_pow f n) _
 
-/-- **The canonical reduction of `K⟨X⟩` is the polynomial algebra `𝓀[K][X]`.** -/
+/-- *The canonical reduction of $`K\langle X\rangle` is the polynomial algebra
+$`\mathcal{k}[K][X]`.* -/
 noncomputable def canonicalReductionAlgEquiv :
     Huber.CanonicalReduction T ≃ₐ[𝓀[K]] MvPolynomial σ 𝓀[K] :=
   let e₀ : Huber.powerBoundedSubring T ≃+* T° :=
@@ -541,18 +559,19 @@ theorem canonicalReductionAlgEquiv_mk (f : Huber.powerBoundedSubring T) :
     Ideal.quotientEquiv_mk, restrictedReductionQuotientEquiv_mk]
   exact congrArg restrictedReduction (Subtype.ext (RingEquiv.coe_subringCongr_apply _ f))
 
-/-- The canonical reduction of a Tate algebra `K⟨X⟩` is a domain. -/
+/-- The canonical reduction of a Tate algebra $`K\langle X\rangle` is a domain. -/
 instance isDomain_canonicalReduction : IsDomain (Huber.CanonicalReduction T) :=
   (canonicalReductionAlgEquiv (σ := σ) (K := K)).toMulEquiv.isDomain _
 
-/-- For finitely many variables, the canonical reduction of a Tate algebra `K⟨X⟩` is a
-finite-type `𝓀[K]`-algebra. -/
+/-- For finitely many variables, the canonical reduction of a Tate algebra $`K\langle X\rangle` is a
+finite-type $`\mathcal{k}[K]`-algebra. -/
 instance finiteType_canonicalReduction [Finite σ] :
     Algebra.FiniteType 𝓀[K] (Huber.CanonicalReduction T) :=
   .of_surjective (canonicalReductionAlgEquiv (σ := σ) (K := K)).symm.toAlgHom
     (canonicalReductionAlgEquiv (σ := σ) (K := K)).symm.surjective
 
-/-- For finitely many variables, the canonical reduction of a Tate algebra `K⟨X⟩` is Noetherian. -/
+/-- For finitely many variables, the canonical reduction of a Tate algebra $`K\langle X\rangle` is
+Noetherian. -/
 instance isNoetherianRing_canonicalReduction [Finite σ] :
     IsNoetherianRing (Huber.CanonicalReduction T) :=
   Algebra.FiniteType.isNoetherianRing 𝓀[K] (Huber.CanonicalReduction T)

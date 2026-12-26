@@ -7,10 +7,12 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
 
+set_option doc.verso true
+
 /-!
 # Restriction to smaller polyradii
 
-A series restricted at polyradii `s` is restricted at any nonnegative polyradii `r ≤ s`.
+A series restricted at polyradii $`s` is restricted at any nonnegative polyradii $`r \le s`.
 The resulting ring homomorphism leaves the coefficients unchanged. At positive polyradii
 it is injective, contractive for the Gauss norms, and has dense image: every polynomial
 extends to the larger polydisc. No finiteness of the variable set or completeness of the
@@ -23,7 +25,7 @@ These maps compare algebras of functions on nested closed polydiscs.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section
@@ -184,7 +186,7 @@ variable {σ R : Type*} [NormedCommRing R] [IsUltrametricDist R] {r s : σ → �
   [∀ i, Fact (0 < r i)] [∀ i, Fact (0 < s i)]
 
 /-- Radius restriction as a continuous linear map over the coefficient ring. It is contractive
-for the Gauss norms (`TauCeti.MvPowerSeries.norm_restrictedRadiusHom_le`). -/
+for the Gauss norms ({name}`TauCeti.MvPowerSeries.norm_restrictedRadiusHom_le`). -/
 noncomputable def restrictedRadiusCLM (hrs : r ≤ s) :
     IsRestricted.subring (R := R) s →L[R] IsRestricted.subring (R := R) r where
   toLinearMap := (restrictedRadiusAlgHom (fun i ↦ (Fact.out : 0 < r i).le) hrs).toLinearMap

@@ -13,14 +13,17 @@ import TauCeti.RingTheory.Etale.Discriminant
 import Mathlib.RingTheory.LocalProperties.Exactness
 import Mathlib.RingTheory.Smooth.Flat
 
+set_option doc.verso true
+
 /-!
 # Full sets of sections of finite étale algebras
 
-For a finite étale algebra `B` over a ring `A`, a family of sections `sᵢ : B →ₐ[A] A`
-is full precisely when evaluation `b ↦ (sᵢ(b))ᵢ` is bijective. Thus, in the étale case,
-a full set labels the disjoint copies of the base, without repetitions. This is the
-splitting interpretation used in the étale-quotient criterion for generators of extensions.
-No reducedness assumption on the base, or invertibility assumption on the rank, is needed.
+For a finite étale algebra $`B` over a ring $`A`, a family of sections $`s_i`, each an $`A`-algebra
+homomorphism from $`B` to $`A`, is full precisely when evaluation $`b \mapsto (s_i(b))_i` is
+bijective. Thus, in the étale case, a full set labels the disjoint copies of the base, without
+repetitions. This is the splitting interpretation used in the étale-quotient criterion for
+generators of extensions. No reducedness assumption on the base, or invertibility assumption on the
+rank, is needed.
 
 The trace identity of a full set identifies its trace matrix with the Gram matrix of
 evaluation. Étaleness makes its discriminant a unit, so evaluation is invertible locally
@@ -29,7 +32,7 @@ projections on a product of copies of the base.
 
 ## References
 
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, §§1.8 and 1.11,
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, §§1.8 and 1.11,
   especially the étale splitting argument in 1.11.2.
 -/
 

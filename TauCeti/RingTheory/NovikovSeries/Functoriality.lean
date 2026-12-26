@@ -7,95 +7,112 @@ module
 
 public import TauCeti.RingTheory.NovikovSeries.Map
 public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of Novikov rings
 
-Let `N : H →+ ℝ` and `N' : H' →+ ℝ` be period homomorphisms and `φ : H →+ H'` a homomorphism of
-exponent groups rescaling periods by a positive constant, `N' (φ h) = c * N h` with `c > 0`. The
-pushforward `TauCeti.NovikovSeries.map ρ φ hφ` of `TauCeti.RingTheory.NovikovSeries.Map` sums the
-coefficients of a Novikov series along the fibres of `φ` after applying the coefficient map `ρ`.
+Let $`N` (an additive homomorphism from $`H` to $`\mathbb{R}`) and $`N'` (an additive homomorphism
+from $`H'` to $`\mathbb{R}`) be period homomorphisms and $`\varphi` (an additive homomorphism from
+$`H` to $`H'`) a homomorphism of exponent groups rescaling periods by a positive constant,
+$`N'(\varphi(h)) = c \cdot N(h)` with $`c > 0`. The pushforward {name}`TauCeti.NovikovSeries.map`
+along $`\rho` and $`\varphi` of {module}`TauCeti.RingTheory.NovikovSeries.Map` sums the
+coefficients of a Novikov series along the fibres of $`\varphi` after applying the coefficient map
+$`\rho`.
 
-The pushforward is natural for convolution: if coefficient maps intertwine two biadditive maps
-`B` and `B'`, the pushforward of the convolution along `B` is the convolution along `B'` of the
-pushforwards (`TauCeti.NovikovSeries.map_convolution`). The coefficients of both sides at `h'` are
-the finite sum of the images of `B (v.coeff u) (w.coeff u')` over the pairs of support exponents
-with `φ u + φ u' = h'` (`TauCeti.NovikovSeries.finite_setOf_map_add_eq`). In particular, when `ρ`
-is multiplicative, so is the pushforward. For a
-unital ring homomorphism `ρ : R →+* S` this gives the unital ring homomorphism
-`P_(ρ,φ) : Nov(R, H, N) →+* Nov(S, H', N')`, which sends the monomial `r e^g` to `ρ r e^(φ g)`
-(`TauCeti.NovikovSeries.map_single`). It satisfies the identity and composition laws, and for an
-algebra homomorphism `ρ` it is an algebra homomorphism. No finiteness of the kernel of `φ` and no
-injectivity of the period maps is needed.
+The pushforward is natural for convolution: if coefficient maps intertwine two biadditive maps $`B`
+and $`B'`, the pushforward of the convolution along $`B` is the convolution along $`B'` of the
+pushforwards ({forward}`TauCeti.NovikovSeries.map_convolution`). The coefficients of both sides at
+$`h'` are the finite sum of the images of
+$`B(\operatorname{coeff}_u(v), \operatorname{coeff}_{u'}(w))` over the pairs of support exponents
+with $`\varphi u + \varphi u' = h'`
+({name}`TauCeti.NovikovSeries.finite_setOf_map_add_eq`). In particular, when $`\rho` is
+multiplicative, so is the pushforward. For a unital ring homomorphism $`\rho` from $`R` to $`S` this
+gives the unital ring homomorphism $`P_{\rho,\varphi}` from $`\operatorname{Nov}(R, H, N)` to
+$`\operatorname{Nov}(S, H', N')`, which sends the monomial $`r e^g` to $`\rho r e^{\varphi g}`
+({name}`TauCeti.NovikovSeries.map_single`). It satisfies the identity and composition laws, and for
+an algebra homomorphism $`\rho` it is an algebra homomorphism. No finiteness of the kernel of
+$`\varphi` and no injectivity of the period maps is needed.
 
-The pushforward moves the period neighbourhood `U_C` into `U'_(c * C)`, so it is continuous for the
-period topologies; along injective coefficient and exponent maps a series lies in `U_C` exactly
-when its pushforward lies in `U'_(c * C)`. Since `c > 0`, it preserves nonnegative and strictly
-positive supports, and it restricts to a ring homomorphism of the nonnegative subrings which maps
-the positive ideal into the positive ideal. Likewise, when `φ` has finite kernel, the restriction
-along `φ` moves `U'_(c * C)` into `U_C` and is continuous.
+The pushforward moves the period neighbourhood $`U_C` into $`U'_{c \cdot C}`, so it is continuous
+for the period topologies; along injective coefficient and exponent maps a series lies in $`U_C`
+exactly when its pushforward lies in $`U'_{c \cdot C}`. Since $`c > 0`, it preserves nonnegative and
+strictly positive supports, and it restricts to a ring homomorphism of the nonnegative subrings
+which maps the positive ideal into the positive ideal. Likewise, when $`\varphi` has finite kernel,
+the restriction along $`\varphi` moves $`U'_{c \cdot C}` into $`U_C` and is continuous.
 
-For a subgroup `K ≤ H`, with the restricted period map `N.comp K.subtype`, the pushforward along
-the inclusion makes `Nov(R, H, N)` an algebra over `Nov(R, K, N|K)`; its algebra map keeps every
-coefficient at its exponent (`TauCeti.NovikovSeries.coeff_algebraMap_addSubgroup_coe`). The
-restriction of coefficients `comap K.subtype` to `K` satisfies the projection formula
-`comap (b * a) = b * comap a` for `b` in `Nov(R, K, N|K)`
-(`TauCeti.NovikovSeries.comap_subtype_algebraMap_mul`). Applied to the inclusion of a
-finite-index subgroup of exponents, these maps compare the Novikov rings of a finite abelian
-covering and of its base.
+For a subgroup $`K \le H`, with the restricted period map {name}`AddMonoidHom.comp` of $`N` with
+{name}`AddSubgroup.subtype` of $`K`, the pushforward along the inclusion makes
+$`\operatorname{Nov}(R, H, N)` an algebra over $`\operatorname{Nov}(R, K, N|K)`; its algebra map
+keeps every coefficient at its exponent
+({forward}`TauCeti.NovikovSeries.coeff_algebraMap_addSubgroup_coe`). The restriction of coefficients
+{name}`TauCeti.NovikovSeries.comap` along {name}`AddSubgroup.subtype` of $`K` to $`K` satisfies the
+projection formula $`\operatorname{comap}(b \cdot a) = b \cdot \operatorname{comap}(a)` for $`b` in
+$`\operatorname{Nov}(R, K, N|K)` ({forward}`TauCeti.NovikovSeries.comap_subtype_algebraMap_mul`).
+Applied to the inclusion of a finite-index subgroup of exponents, these maps compare the Novikov
+rings of a finite abelian covering and of its base.
 
-A character `χ : Multiplicative H →* R` twists Novikov series by multiplying the coefficient at
-`h` by `χ h`. Since `χ (u + v) = χ u * χ v`, the twist `TauCeti.NovikovSeries.twist χ` is a ring
-endomorphism. For `H ≃ F × T` with `T` finite, twisting by `h ↦ e^(t-component of h)` in `R[T]`
-and pushing forward to `F` rewrites a Novikov series on `H` as one on `F` with coefficients in
-the group ring `R[T]`.
+A character $`\chi` (a monoid homomorphism from {name}`Multiplicative` $`H` to $`R`) twists Novikov
+series by multiplying the coefficient at $`h` by $`\chi h`. Since
+$`\chi(u + v) = \chi(u) \cdot \chi(v)`, the twist {forward}`TauCeti.NovikovSeries.twist` of χ is a
+ring endomorphism. For $`H \simeq F \times T` with $`T` finite, twisting by
+$`h \mapsto e^{\text{t-component of } h}` in $`R[T]` and pushing forward to $`F` rewrites a Novikov
+series on $`H` as one on $`F` with coefficients in the group ring $`R[T]`.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.mapRingHom`: the pushforward `P_(ρ,φ)` along a ring homomorphism of
-  coefficients, as a ring homomorphism.
-* `TauCeti.NovikovSeries.twist`: the twist of Novikov series by a character of the exponents.
-* `TauCeti.NovikovSeries.mapAlgHom`: the pushforward along an algebra homomorphism of
+* {forward}`TauCeti.NovikovSeries.mapRingHom`: the pushforward $`P_{\rho,\varphi}` along a ring
+  homomorphism of coefficients, as a ring homomorphism.
+* {forward}`TauCeti.NovikovSeries.twist`: the twist of Novikov series by a character of the
+  exponents.
+* {forward}`TauCeti.NovikovSeries.mapAlgHom`: the pushforward along an algebra homomorphism of
   coefficients, as an algebra homomorphism.
-* `TauCeti.NovikovSeries.mapNonnegSubring`: the restriction of `mapRingHom` to the nonnegative
-  subrings.
-* `TauCeti.NovikovSeries.instAlgebraAddSubgroup`: `Nov(R, H, N)` as an algebra over
-  `Nov(R, K, N|K)` for a subgroup `K ≤ H`, along the pushforward of the inclusion of exponents.
+* {forward}`TauCeti.NovikovSeries.mapNonnegSubring`: the restriction of
+  {forward (full := TauCeti.NovikovSeries.mapRingHom)}`mapRingHom` to the nonnegative subrings.
+* {forward}`TauCeti.NovikovSeries.instAlgebraAddSubgroup`: $`\operatorname{Nov}(R, H, N)` as an
+  algebra over $`\operatorname{Nov}(R, K, N|K)` for a subgroup $`K \le H`, along the pushforward of
+  the inclusion of exponents.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.map_convolution`: the pushforward is natural for the convolution along
-  biadditive maps intertwined by the coefficient maps.
-* `TauCeti.NovikovSeries.map_mul`: the pushforward along a multiplicative coefficient map is
-  multiplicative, and `TauCeti.NovikovSeries.map_one`: along a ring homomorphism it preserves `1`.
-* `TauCeti.NovikovSeries.mapRingHom_id` and `TauCeti.NovikovSeries.mapRingHom_comp`: the
-  identity and composition laws.
-* `TauCeti.NovikovSeries.map_mem_periodFiltration`: the pushforward sends `U_C` into `U'_(c * C)`.
-* `TauCeti.NovikovSeries.map_mem_periodFiltration_iff`: along injective coefficient and exponent
-  maps, the pushforward lies in `U'_(c * C)` exactly when the series lies in `U_C`.
-* `TauCeti.NovikovSeries.continuous_map` and `TauCeti.NovikovSeries.continuous_mapRingHom`: the
-  pushforward is continuous for the period topologies.
-* `TauCeti.NovikovSeries.continuous_mapNonnegSubring` and
-  `TauCeti.NovikovSeries.mapNonnegSubring_injective`: the pushforward on the nonnegative subrings
-  is continuous, and injective along injective coefficient and exponent maps.
-* `TauCeti.NovikovSeries.mapNonnegSubring_algebraMap`,
-  `TauCeti.NovikovSeries.mapNonnegSubring_comp_algebraMap` and
-  `TauCeti.NovikovSeries.mapNonnegSubring_smul`: the pushforward on the nonnegative subrings is
-  compatible with constants and semilinear over the coefficient map.
-* `TauCeti.NovikovSeries.comap_mem_periodFiltration` and `TauCeti.NovikovSeries.continuous_comap`:
-  the restriction sends `U'_(c * C)` into `U_C`, and is continuous for the period topologies.
-* `TauCeti.NovikovSeries.mapNonnegSubring_mem_posIdeal`: the pushforward maps the positive ideal
-  into the positive ideal.
-* `TauCeti.NovikovSeries.map_unitsOneSubSingle`: the pushforward sends the unit `1 - r e^g` to
-  the unit `1 - ρ r e^(φ g)`.
-* `TauCeti.NovikovSeries.comap_subtype_algebraMap_mul`: the projection formula for restriction
-  of coefficients to a subgroup `K`.
+* {forward}`TauCeti.NovikovSeries.map_convolution`: the pushforward is natural for the convolution
+  along biadditive maps intertwined by the coefficient maps.
+* {forward}`TauCeti.NovikovSeries.map_mul`: the pushforward along a multiplicative coefficient map
+  is multiplicative, and {forward}`TauCeti.NovikovSeries.map_one`: along a ring homomorphism it
+  preserves $`1`.
+* {forward}`TauCeti.NovikovSeries.mapRingHom_id` and
+  {forward}`TauCeti.NovikovSeries.mapRingHom_comp`: the identity and composition laws.
+* {forward}`TauCeti.NovikovSeries.map_mem_periodFiltration`: the pushforward sends $`U_C` into
+  $`U'_{c \cdot C}`.
+* {forward}`TauCeti.NovikovSeries.map_mem_periodFiltration_iff`: along injective coefficient and
+  exponent maps, the pushforward lies in $`U'_{c \cdot C}` exactly when the series lies in $`U_C`.
+* {forward}`TauCeti.NovikovSeries.continuous_map` and
+  {forward}`TauCeti.NovikovSeries.continuous_mapRingHom`: the pushforward is continuous for the
+  period topologies.
+* {forward}`TauCeti.NovikovSeries.continuous_mapNonnegSubring` and
+  {forward}`TauCeti.NovikovSeries.mapNonnegSubring_injective`: the pushforward on the nonnegative
+  subrings is continuous, and injective along injective coefficient and exponent maps.
+* {forward}`TauCeti.NovikovSeries.mapNonnegSubring_algebraMap`,
+  {forward}`TauCeti.NovikovSeries.mapNonnegSubring_comp_algebraMap` and
+  {forward}`TauCeti.NovikovSeries.mapNonnegSubring_smul`: the pushforward on the nonnegative
+  subrings is compatible with constants and semilinear over the coefficient map.
+* {forward}`TauCeti.NovikovSeries.comap_mem_periodFiltration` and
+  {forward}`TauCeti.NovikovSeries.continuous_comap`: the restriction sends $`U'_{c \cdot C}` into
+  $`U_C`, and is continuous for the period topologies.
+* {forward}`TauCeti.NovikovSeries.mapNonnegSubring_mem_posIdeal`: the pushforward maps the positive
+  ideal into the positive ideal.
+* {forward}`TauCeti.NovikovSeries.map_unitsOneSubSingle`: the pushforward sends the unit
+  $`1 - r e^g` to the unit $`1 - \rho r e^{\varphi g}`.
+* {forward}`TauCeti.NovikovSeries.comap_subtype_algebraMap_mul`: the projection formula for
+  restriction of coefficients to a subgroup $`K`.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
 -/
 
 public section
@@ -116,8 +133,9 @@ variable [AddZeroClass H] [AddZeroClass H'] {N : H →+ ℝ} {N' : H' →+ ℝ}
   {U V W U' V' W' : Type*} [AddMonoid V] [AddMonoid W] [AddCommMonoid U] [AddCommMonoid U']
   [AddCommMonoid V'] [AddCommMonoid W'] (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
 
-/-- The coefficient of `map ρ φ hφ (convolution B v w)` at `h'` is the sum of
-`ρ (B (v.coeff u) (w.coeff u'))` over the pairs of support exponents with `φ u + φ u' = h'`. -/
+/-- The coefficient of {lean}`map ρ φ hφ (convolution B v w)` at {lean}`h'` is the sum of
+{lean}`fun u u' => ρ (B (v.coeff u) (w.coeff u'))` over the pairs of support exponents with
+$`\varphi u + \varphi u' = h'`. -/
 private theorem coeff_map_convolution_eq_sum (ρ : U →+ U') (B : V →+ W →+ U)
     (v : NovikovSeries V H N) (w : NovikovSeries W H N) (h' : H') :
     (map ρ φ hφ (convolution B v w)).coeff h' =
@@ -144,9 +162,9 @@ private theorem coeff_map_convolution_eq_sum (ρ : U →+ U') (B : V →+ W →+
     rw [map_add]
     exact ((hT p).1 hp).1
 
-/-- The coefficient of `convolution B (map ρ φ hφ v) (map σ φ hφ w)` at `h'` is the sum of
-`B (ρ (v.coeff u)) (σ (w.coeff u'))` over the pairs of support exponents with
-`φ u + φ u' = h'`. -/
+/-- The coefficient of {lean}`convolution B (map ρ φ hφ v) (map σ φ hφ w)` at {lean}`h'` is the sum
+of {lean}`fun u u' => B (ρ (v.coeff u)) (σ (w.coeff u'))` over the pairs of support exponents with
+$`\varphi u + \varphi u' = h'`. -/
 private theorem coeff_convolution_map_eq_sum (ρ : V →+ V') (σ : W →+ W') (B : V' →+ W' →+ U')
     (v : NovikovSeries V H N) (w : NovikovSeries W H N) (h' : H') :
     (convolution B (map ρ φ hφ v) (map σ φ hφ w)).coeff h' =
@@ -190,9 +208,10 @@ private theorem coeff_convolution_map_eq_sum (ρ : V →+ V') (σ : W →+ W') (
     obtain ⟨u'', hwu, rfl⟩ := support_map_subset _ φ hφ w (mem_support.2 hv)
     exact mem_image.2 ⟨(u, u''), (hT _).2 ⟨huv, mem_support.1 hvu, mem_support.1 hwu⟩, rfl⟩
 
-/-- **Pushforward is natural for convolution.** If the coefficient maps `ρ`, `σ` and `τ`
-intertwine the biadditive maps, `τ (B x y) = B' (ρ x) (σ y)`, then pushing a convolution forward
-along a period-rescaling exponent homomorphism `φ` is the convolution of the pushforwards. -/
+/-- *Pushforward is natural for convolution.* If the coefficient maps {lean}`ρ`, {lean}`σ` and
+{lean}`τ` intertwine the biadditive maps, {lean}`∀ x y, τ (B x y) = B' (ρ x) (σ y)`, then pushing a
+convolution forward along a period-rescaling exponent homomorphism {lean}`φ` is the convolution of
+the pushforwards. -/
 theorem map_convolution {B : V →+ W →+ U} {B' : V' →+ W' →+ U'} {ρ : V →+ V'} {σ : W →+ W'}
     {τ : U →+ U'} (hB : ∀ x y, τ (B x y) = B' (ρ x) (σ y)) (v : NovikovSeries V H N)
     (w : NovikovSeries W H N) :
@@ -223,10 +242,10 @@ section RingHom
 variable [AddMonoid H] [AddMonoid H'] [AddMonoid H''] {N : H →+ ℝ} {N' : H' →+ ℝ}
   {N'' : H'' →+ ℝ} [Semiring R] [Semiring S] [Semiring T]
 
-/-- The pushforward `P_(ρ,φ)` of Novikov series along a ring homomorphism `ρ` of coefficients and
-an exponent homomorphism `φ` rescaling periods by a positive constant, as a ring homomorphism: the
-coefficient at `h'` is the sum of the images under `ρ` of the coefficients at the exponents `h`
-with `φ h = h'`. -/
+/-- The pushforward $`P_{\rho,\varphi}` of Novikov series along a ring homomorphism {lean}`ρ` of
+coefficients and an exponent homomorphism {lean}`φ` rescaling periods by a positive constant, as a
+ring homomorphism: the coefficient at $`h'` is the sum of the images under {lean}`ρ` of the
+coefficients at the exponents $`h` with $`\varphi h = h'`. -/
 def mapRingHom (ρ : R →+* S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) :
     NovikovSeries R H N →+* NovikovSeries S H' N' where
   __ := map (ρ : R →+ S) φ hφ
@@ -242,7 +261,7 @@ theorem mapRingHom_apply (a : NovikovSeries R H N) :
     mapRingHom ρ φ hφ a = map (ρ : R →+ S) φ hφ a :=
   (rfl)
 
-/-- The pushforward along a ring homomorphism of coefficients preserves `1`. -/
+/-- The pushforward along a ring homomorphism of coefficients preserves $`1`. -/
 @[simp]
 theorem map_one : map (ρ : R →+ S) φ hφ (1 : NovikovSeries R H N) = 1 := by
   rw [one_def, map_single]
@@ -278,10 +297,10 @@ section AlgHom
 variable [AddMonoid H] [AddMonoid H'] {N : H →+ ℝ} {N' : H' →+ ℝ} {A : Type*} [CommSemiring A]
   [Semiring R] [Semiring S] [Algebra A R] [Algebra A S]
 
-/-- The pushforward of Novikov series along an `A`-algebra homomorphism `ρ` of coefficients and an
-exponent homomorphism `φ` rescaling periods by a positive constant, as an `A`-algebra
-homomorphism. For `ρ = AlgHom.id A R` this is the pushforward of `A`-algebras of Novikov series
-with fixed coefficient ring. -/
+/-- The pushforward of Novikov series along an {lean}`A`-algebra homomorphism {lean}`ρ` of
+coefficients and an exponent homomorphism {lean}`φ` rescaling periods by a positive constant, as an
+{lean}`A`-algebra homomorphism. For $`\rho` equal to {name}`AlgHom.id` on $`R` over $`A` this is the
+pushforward of {lean}`A`-algebras of Novikov series with fixed coefficient ring. -/
 def mapAlgHom (ρ : R →ₐ[A] S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) :
     NovikovSeries R H N →ₐ[A] NovikovSeries S H' N' where
   __ := mapRingHom (ρ : R →+* S) φ hφ
@@ -302,16 +321,17 @@ section Filtration
 variable [AddZeroClass H] [AddZeroClass H'] {N : H →+ ℝ} {N' : H' →+ ℝ} [AddGroup R]
   [AddCommGroup S] (ρ : R →+ S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
 
-/-- If `φ` rescales periods by `c ≥ 0`, the pushforward sends the period neighbourhood `U_C` into
-`U'_(c * C)`. -/
+/-- If {lean}`φ` rescales periods by $`c \ge 0`, the pushforward sends the period neighbourhood
+$`U_C` into $`U'_{c \cdot C}`. -/
 theorem map_mem_periodFiltration {c C : ℝ} (hc : 0 ≤ c) (hcφ : ∀ h, N' (φ h) = c * N h)
     {a : NovikovSeries R H N} (ha : a ∈ periodFiltration R N C) :
     map ρ φ hφ a ∈ periodFiltration S N' (c * C) :=
   mem_periodFiltration.2 fun _ hh' =>
     coeff_map_eq_zero_of_lt ρ φ hφ hc hcφ (mem_periodFiltration.1 ha) hh'
 
-/-- If `φ` rescales periods by `c > 0` and the coefficient and exponent maps are injective, a
-series lies in the period neighbourhood `U_C` exactly when its pushforward lies in `U'_(c * C)`. -/
+/-- If {lean}`φ` rescales periods by $`c > 0` and the coefficient and exponent maps are injective, a
+series lies in the period neighbourhood $`U_C` exactly when its pushforward lies in
+$`U'_{c \cdot C}`. -/
 theorem map_mem_periodFiltration_iff {c C : ℝ} (hc : 0 < c) (hcφ : ∀ h, N' (φ h) = c * N h)
     (hρ : Function.Injective ρ) (hinj : Function.Injective φ) {a : NovikovSeries R H N} :
     map ρ φ hφ a ∈ periodFiltration S N' (c * C) ↔ a ∈ periodFiltration R N C := by
@@ -344,8 +364,8 @@ section ComapFiltration
 variable [AddGroup H] [AddZeroClass H'] {N : H →+ ℝ} {N' : H' →+ ℝ} [AddGroup R]
   (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (hker : (φ.ker : Set H).Finite)
 
-/-- If `φ` rescales periods by `c > 0`, the restriction sends the period neighbourhood
-`U'_(c * C)` into `U_C`. -/
+/-- If {lean}`φ` rescales periods by $`c > 0`, the restriction sends the period neighbourhood
+$`U'_{c \cdot C}` into $`U_C`. -/
 theorem comap_mem_periodFiltration {c C : ℝ} (hc : 0 < c) (hcφ : ∀ h, N' (φ h) = c * N h)
     {b : NovikovSeries R H' N'} (hb : b ∈ periodFiltration R N' (c * C)) :
     comap φ hφ hker b ∈ periodFiltration R N C :=
@@ -425,8 +445,8 @@ theorem mapNonnegSubring_mem_posIdeal {a : nonnegSubring R N} (ha : a ∈ posIde
   exact exists_pos_mem_periodFiltration_iff.1
     ⟨c * C, mul_pos hc hC, map_mem_periodFiltration (ρ : R →+ S) φ _ hc.le hcφ haC⟩
 
-/-- The pushforward sends the unit `1 - r e^g` of the nonnegative subring to the unit
-`1 - ρ r e^(φ g)`. -/
+/-- The pushforward sends the unit $`1 - r e^g` of the nonnegative subring to the unit
+$`1 - \rho r e^{\varphi g}`. -/
 @[simp]
 theorem map_unitsOneSubSingle {g : H} (hg : 0 < N g) (hg' : 0 < N' (φ g)) (r : R) :
     Units.map (mapNonnegSubring ρ φ hφ : nonnegSubring R N →* nonnegSubring S N')
@@ -440,7 +460,8 @@ section AlgebraMap
 variable [AddMonoid H] [AddMonoid H'] {N : H →+ ℝ} {N' : H' →+ ℝ} [CommRing R] [CommRing S]
   (ρ : R →+* S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
 
-/-- The pushforward on the nonnegative subrings sends the constant `r` to the constant `ρ r`. -/
+/-- The pushforward on the nonnegative subrings sends the constant {lean}`r` to the constant
+{lean}`ρ r`. -/
 @[simp]
 theorem mapNonnegSubring_algebraMap (r : R) :
     mapNonnegSubring ρ φ hφ (algebraMap R (nonnegSubring R N) r) =
@@ -454,7 +475,7 @@ theorem mapNonnegSubring_comp_algebraMap :
       (algebraMap S (nonnegSubring S N')).comp ρ :=
   RingHom.ext <| mapNonnegSubring_algebraMap ρ φ hφ
 
-/-- The pushforward on the nonnegative subrings is semilinear over `ρ`. -/
+/-- The pushforward on the nonnegative subrings is semilinear over {lean}`ρ`. -/
 @[simp]
 theorem mapNonnegSubring_smul (r : R) (a : nonnegSubring R N) :
     mapNonnegSubring ρ φ hφ (r • a) = ρ r • mapNonnegSubring ρ φ hφ a := by
@@ -473,13 +494,13 @@ theorem exists_period_rescale_subtype :
 
 variable [CommSemiring R]
 
-/-- Novikov series on `H` form an algebra over Novikov series on a subgroup `K`, with the
-restricted period map, along the pushforward of the inclusion `K → H`. -/
+/-- Novikov series on {lean}`H` form an algebra over Novikov series on a subgroup {lean}`K`, with
+the restricted period map, along the pushforward of the inclusion $`K \to H`. -/
 instance instAlgebraAddSubgroup :
     Algebra (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) :=
   (mapRingHom (RingHom.id R) K.subtype (exists_period_rescale_subtype K)).toAlgebra
 
-/-- The algebra map from Novikov series on `K` is the pushforward along the inclusion. -/
+/-- The algebra map from Novikov series on {lean}`K` is the pushforward along the inclusion. -/
 theorem algebraMap_addSubgroup_eq_mapRingHom :
     algebraMap (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) =
       mapRingHom (RingHom.id R) K.subtype (exists_period_rescale_subtype K) :=
@@ -487,7 +508,7 @@ theorem algebraMap_addSubgroup_eq_mapRingHom :
 
 variable {K}
 
-/-- The algebra map from Novikov series on `K` keeps every coefficient at its exponent. -/
+/-- The algebra map from Novikov series on {lean}`K` keeps every coefficient at its exponent. -/
 @[simp]
 theorem coeff_algebraMap_addSubgroup_coe (b : NovikovSeries R K (N.comp K.subtype)) (k : K) :
     (algebraMap _ (NovikovSeries R H N) b).coeff k = b.coeff k := by
@@ -495,7 +516,7 @@ theorem coeff_algebraMap_addSubgroup_coe (b : NovikovSeries R K (N.comp K.subtyp
     coeff_map_of_injective _ _ _ K.subtype_injective]
   simp
 
-/-- The algebra map from Novikov series on `K` has zero coefficients outside `K`. -/
+/-- The algebra map from Novikov series on {lean}`K` has zero coefficients outside {lean}`K`. -/
 @[simp]
 theorem coeff_algebraMap_addSubgroup_of_notMem (b : NovikovSeries R K (N.comp K.subtype))
     {h : H} (hh : h ∉ K) : (algebraMap _ (NovikovSeries R H N) b).coeff h = 0 := by
@@ -524,7 +545,7 @@ theorem mem_range_algebraMap_addSubgroup_iff (a : NovikovSeries R H N) :
   · intro ha
     exact ⟨_, algebraMap_comap_subtype_of_support_subset a ha⟩
 
-/-- The algebra map from Novikov series on `K` sends the monomial `r e^k` to `r e^k`. -/
+/-- The algebra map from Novikov series on {lean}`K` sends the monomial $`r e^k` to $`r e^k`. -/
 @[simp]
 theorem algebraMap_addSubgroup_single (k : K) (r : R) :
     algebraMap (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) (single k r) =
@@ -532,7 +553,8 @@ theorem algebraMap_addSubgroup_single (k : K) (r : R) :
   simp [algebraMap_addSubgroup_eq_mapRingHom]
 
 variable (K) in
-/-- The coefficient scalars act on Novikov series on `H` through Novikov series on `K`. -/
+/-- The coefficient scalars act on Novikov series on {lean}`H` through Novikov series on {lean}`K`.
+-/
 instance instIsScalarTowerAddSubgroup :
     IsScalarTower R (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N) :=
   .of_algebraMap_eq (S := NovikovSeries R K (N.comp K.subtype)) fun r => by
@@ -541,7 +563,7 @@ instance instIsScalarTowerAddSubgroup :
 variable (hφ : ∃ c > 0, ∀ k, N (K.subtype k) = c * (N.comp K.subtype) k)
   (hker : (K.subtype.ker : Set K).Finite)
 
-/-- Restricting the image of a Novikov series on `K` back to `K` recovers the series. -/
+/-- Restricting the image of a Novikov series on {lean}`K` back to {lean}`K` recovers the series. -/
 @[simp]
 theorem comap_subtype_algebraMap (b : NovikovSeries R K (N.comp K.subtype)) :
     comap K.subtype hφ hker (algebraMap _ (NovikovSeries R H N) b) = b := by
@@ -556,8 +578,8 @@ theorem algebraMap_addSubgroup_injective :
     (comap_subtype_algebraMap (exists_period_rescale_subtype K)
       (by simp [K.subtype.ker_eq_bot K.subtype_injective]))
 
-/-- The projection formula: restriction of coefficients to `K` is linear over Novikov series
-on `K`. -/
+/-- The projection formula: restriction of coefficients to {lean}`K` is linear over Novikov series
+on {lean}`K`. -/
 theorem comap_subtype_algebraMap_mul (b : NovikovSeries R K (N.comp K.subtype))
     (a : NovikovSeries R H N) :
     comap K.subtype hφ hker (algebraMap _ _ b * a) = b * comap K.subtype hφ hker a := by
@@ -585,9 +607,10 @@ section Twist
 
 variable [AddMonoid H] {N : H →+ ℝ} [CommSemiring R]
 
-/-- The twist of Novikov series by a character `χ : Multiplicative H →* R`: the coefficient at
-each exponent `h` is multiplied by `χ h`. Since `χ (u + v) = χ u * χ v`, every term of a
-convolution product is multiplied by the same value, so the twist is a ring endomorphism. -/
+/-- The twist of Novikov series by a character {lean}`χ : Multiplicative H →* R`: the coefficient at
+each exponent $`h` is multiplied by $`\chi h`. Since $`\chi(u + v) = \chi(u) \cdot \chi(v)`, every
+term of a convolution product is multiplied by the same value, so the twist is a ring endomorphism.
+-/
 def twist (χ : Multiplicative H →* R) : NovikovSeries R H N →+* NovikovSeries R H N where
   toFun a :=
     { coeff h := χ (.ofAdd h) * a.coeff h

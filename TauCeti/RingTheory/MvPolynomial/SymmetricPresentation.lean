@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.GradedMap
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 
+set_option doc.verso true
+
 /-!
 # A graded symmetric-algebra presentation of a polynomial ring
 

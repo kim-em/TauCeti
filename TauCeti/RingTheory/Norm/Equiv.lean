@@ -10,22 +10,26 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import Mathlib.FieldTheory.Normal.Defs
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.RingTheory.Norm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm groups under algebra isomorphisms
 
 An isomorphism of extensions preserves the norm subgroup of the ground field's units.
 This permits norm-index calculations in a model extension to be used for any isomorphic
-extension. The proof uses Mathlib's `Algebra.norm_eq_of_algEquiv`. More generally, ring
+extension. The proof uses Mathlib's {name}`Algebra.norm_eq_of_algEquiv`. More generally, ring
 isomorphisms of the ground fields and of the extensions that intertwine the algebra maps identify
-the two norm groups (`RingEquiv.normGroup_eq_comap_of_equiv_equiv`), by
-`Algebra.norm_eq_of_equiv_equiv`.
+the two norm groups ({forward}`RingEquiv.normGroup_eq_comap_of_equiv_equiv`), by
+{name}`Algebra.norm_eq_of_equiv_equiv`.
 The identity extension has the full norm group, as do every extension of degree one and every
 finite extension of an algebraically closed field, since their algebra maps are isomorphisms.
 
-For a tower `L/F/K` with `F/K` normal, the norm `N_{L/F}` is equivariant for `Aut(L/K)`: the
-norm of `σ x` is the restriction of `σ` to `F` applied to the norm of `x`, on elements and on
-units. The proof uses Mathlib's `Algebra.norm_eq_of_equiv_equiv`.
+For a tower $`L/F/K` with $`F/K` normal, the norm $`N_{L/F}` is equivariant for
+$`\operatorname{Aut}(L/K)`: the norm of $`\sigma x` is the restriction of $`\sigma` to $`F` applied
+to the norm of $`x`, on elements and on units. The proof uses Mathlib's
+{name}`Algebra.norm_eq_of_equiv_equiv`.
 -/
 
 public section
@@ -51,10 +55,11 @@ theorem _root_.AlgEquiv.normGroup_eq {K L M : Type*} [Field K] [Field L] [Field 
   · rintro ⟨x, hx⟩
     exact ⟨Units.map e.symm.toMonoidHom x, (Algebra.norm_eq_of_algEquiv e.symm _).trans hx⟩
 
-/-- **Norm groups under compatible ring isomorphisms.** If ring isomorphisms `e₁ : K₁ ≃+* K₂` and
-`e₂ : L₁ ≃+* L₂` intertwine the algebra maps, then `a ∈ K₁ˣ` is a norm from `L₁` exactly when
-`e₁ a` is a norm from `L₂`. This transports a norm-group computation in a model extension, such
-as `ℂ/ℝ`, to an extension of a field that is only isomorphic to the model's ground field. -/
+/-- *Norm groups under compatible ring isomorphisms.* If ring isomorphisms {lean}`e₁ : K₁ ≃+* K₂`
+and {lean}`e₂ : L₁ ≃+* L₂` intertwine the algebra maps, then $`a \in K_1^x` is a norm from
+{lean}`L₁` exactly when $`e_1 a` is a norm from {lean}`L₂`. This transports a norm-group computation
+in a model extension, such as $`\mathbb{C}/\mathbb{R}`, to an extension of a field that is only
+isomorphic to the model's ground field. -/
 theorem _root_.RingEquiv.normGroup_eq_comap_of_equiv_equiv {K₁ L₁ K₂ L₂ : Type*}
     [Field K₁] [Field L₁]
     [Field K₂] [Field L₂] [Algebra K₁ L₁] [Algebra K₂ L₂] [Module.Finite K₁ L₁]
@@ -86,8 +91,9 @@ theorem normGroup_eq_top_of_finrank_eq_one {K L : Type*} [Field K] [Field L] [Al
     (Module.Free.bijective_algebraMap_of_finrank_eq_one h)
   rw [e.symm.normGroup_eq, normGroup_self]
 
-/-- **The norm is Galois-equivariant.** For a tower `L/F/K` with `F/K` normal and an automorphism
-`σ` of `L/K`, the restriction of `σ` to `F` carries the norm `N_{L/F}(x)` to `N_{L/F}(σ x)`. -/
+/-- *The norm is Galois-equivariant.* For a tower $`L/F/K` with $`F/K` normal and an automorphism
+{lean}`σ` of $`L/K`, the restriction of {lean}`σ` to {lean}`F` carries the norm $`N_{L/F}(x)` to
+$`N_{L/F}(\sigma x)`. -/
 @[simp]
 theorem _root_.AlgEquiv.restrictNormal_norm {K F L : Type*} [Field K] [Field F] [Field L]
     [Algebra K F] [Algebra K L] [Algebra F L] [IsScalarTower K F L] [Normal K F]
@@ -97,9 +103,9 @@ theorem _root_.AlgEquiv.restrictNormal_norm {K F L : Type*} [Field K] [Field F] 
     (RingHom.ext (σ.restrictNormal_commutes F)) x]
   exact (σ.restrictNormal F).toRingEquiv.apply_symm_apply _
 
-/-- **The norm on units is Galois-equivariant.** For a tower `L/F/K` with `F/K` normal and an
-automorphism `σ` of `L/K`, the restriction of `σ` to `F` carries `N_{L/F}(z)` to `N_{L/F}(σ z)`
-for every unit `z` of `L`. -/
+/-- *The norm on units is Galois-equivariant.* For a tower $`L/F/K` with $`F/K` normal and an
+automorphism {lean}`σ` of $`L/K`, the restriction of {lean}`σ` to {lean}`F` carries $`N_{L/F}(z)` to
+$`N_{L/F}(\sigma z)` for every unit {lean}`z` of {lean}`L`. -/
 theorem _root_.AlgEquiv.restrictNormal_smul_normUnits {K F L : Type*} [Field K] [Field F]
     [Field L] [Algebra K F] [Algebra K L] [Algebra F L] [IsScalarTower K F L] [Normal K F]
     (σ : L ≃ₐ[K] L) (z : Lˣ) :

@@ -7,30 +7,35 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Weierstrass.Division
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Weierstrass.Preparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass theory in a specified variable
 
-An equivalence `e : ι ≃ Option σ` selects the variable `e.symm none` and labels the other
-variables by `σ`. The isometric comparison `MvPowerSeries.restrictedSplitEquiv` transports
-Weierstrass division and preparation to that variable. The radii in the original labelling are
-`c ∘ e`; no radius is replaced by one, and no scalar rescaling is required.
+An equivalence $`e` of type {forward_lean}`ι ≃ Option σ` selects the variable
+{forward_lean}`(e : ι ≃ Option σ).symm none` and labels the other variables by $`\sigma`. The
+isometric comparison {name}`MvPowerSeries.restrictedSplitEquiv` transports Weierstrass division and
+preparation to that variable. The radii in the original labelling are $`c \circ e`; no radius is
+replaced by one, and no scalar rescaling is required.
 
-Remainders are characterized in the original coordinates: their coefficient at `t` vanishes
-when `s ≤ t (e.symm none)`. The polynomial factor in preparation has restricted coefficients in
-the remaining variables and is transported back by the inverse splitting equivalence. Thus
-both division and preparation retain their uniqueness and their Gauss norm estimates after
-reindexing. Taking `e = finSuccEquiv n` selects variable `0` in `Fin (n + 1)`.
+Remainders are characterized in the original coordinates: their coefficient at $`t` vanishes when
+{forward_lean}`s ≤ (t : ι →₀ ℕ) ((e : ι ≃ Option σ).symm none)`. The polynomial factor in
+preparation has restricted coefficients in the remaining variables and is transported back by the
+inverse splitting equivalence. Thus both division and preparation retain their uniqueness and their
+Gauss norm estimates after reindexing. Taking $`e = \operatorname{finSuccEquiv}(n)` selects variable
+$`0` in {forward_lean}`Fin (n + 1)`.
 
 The coefficient ring can have nilpotents; its norm need not be multiplicative. Neither the
 variable types nor the coefficient ring need be finite. Completeness is used only for existence.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Proposition 1.27, Corollary 1.28 and the several-variable
   remark following it.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§5.2.1–5.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§5.2.1–5.2.2.
 -/
 
 public section
@@ -45,7 +50,7 @@ variable {ι σ R : Type*} [NormedCommRing R] [IsUltrametricDist R]
 local notation "Inner" => IsRestricted.subring (R := R) (fun i : σ ↦ c (some i))
 local notation "Flat" => IsRestricted.subring (R := R) (c ∘ e)
 
-/-- The division norm identity in the variable selected by `e`, expressed in the original
+/-- The division norm identity in the variable selected by {lean}`e`, expressed in the original
 coordinates. No multiplicativity of the coefficient norm is assumed. -/
 theorem norm_mul_add_eq_max_of_isMulDistinguished_split {g : Flat}
     (hg : PowerSeries.IsMulDistinguished (c none) s
@@ -75,7 +80,7 @@ theorem eq_and_eq_of_mul_add_eq_mul_add_of_isMulDistinguished_split {g : Flat}
     (restrictedSplitEquiv e rfl).injective (Subtype.ext hr)⟩
 
 /-- Weierstrass division in any specified variable, with quotient and remainder estimates in
-the original Gauss norm. The remainder has degree less than `s` in `e.symm none`.
+the original Gauss norm. The remainder has degree less than {lean}`s` in {lean}`e.symm none`.
 This includes degree zero, where the remainder is zero. -/
 theorem exists_mul_add_eq_of_isMulDistinguished_split [CompleteSpace R] {g : Flat}
     (hg : PowerSeries.IsMulDistinguished (c none) s
@@ -111,7 +116,7 @@ theorem existsUnique_mul_add_eq_of_isMulDistinguished_split [CompleteSpace R] {g
     hp hr (hpf.trans hqr.symm)
   exact Prod.ext h1 h2
 
-/-- Preparation in the selected variable is unique among unit factors and monic degree-`s`
+/-- Preparation in the selected variable is unique among unit factors and monic degree-{lean}`s`
 polynomials, even if no norm normalisation of the polynomial is assumed. -/
 theorem eq_and_eq_of_mul_eq_of_mul_eq_of_isMulDistinguished_split {g : Flat}
     (hg : PowerSeries.IsMulDistinguished (c none) s
@@ -135,8 +140,8 @@ theorem eq_and_eq_of_mul_eq_of_mul_eq_of_isMulDistinguished_split {g : Flat}
     hω hω' (key h) (key h')
   exact ⟨(restrictedSplitEquiv e rfl).injective h1, h2⟩
 
-/-- Weierstrass preparation in any specified variable, with the polynomial's Gauss norm
-normalised to `c none ^ s`. The unit factor is multiplicative even over a nonreduced Banach ring. -/
+/-- Weierstrass preparation in any specified variable, with the polynomial's Gauss norm normalised
+to {lean}`c none ^ s`. The unit factor is multiplicative even over a nonreduced Banach ring. -/
 theorem exists_isNormMulUnit_isMonicOfDegree_mul_eq_of_isMulDistinguished_split
     [CompleteSpace R] {g : Flat}
     (hg : PowerSeries.IsMulDistinguished (c none) s

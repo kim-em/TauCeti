@@ -10,24 +10,26 @@ public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 import TauCeti.RingTheory.GradedAlgebra.HilbertSeries
 import TauCeti.RingTheory.HahnSeries.Geometric
 
+set_option doc.verso true
+
 /-!
 # Laurent-series dimension of weighted polynomials
 
 For finitely many variables of positive natural weights, regard the weighted polynomial
 pieces as integer-graded modules. They are finite free and vanish in negative degrees;
 their Laurent-series dimension is the product of the geometric factors
-`(1 - q ^ (w i))⁻¹`. Support holds over every commutative ring; the dimension formula
+$`(1 - q^{w i})^{-1}`. Support holds over every commutative ring; the dimension formula
 assumes a nonzero ring.
 
 The counting calculation reuses
-`TauCeti.GradedAlgebra.mk_finrank_mul_prod_one_sub_X_pow`, the Hilbert-series identity for
+{name}`TauCeti.GradedAlgebra.mk_finrank_mul_prod_one_sub_X_pow`, the Hilbert-series identity for
 polynomial algebras on homogeneous generators. The results here connect that identity to
-`TauCeti.gradedDimensionSeries`, allowing degree shifts and negative degrees in applications.
+{name}`TauCeti.gradedDimensionSeries`, allowing degree shifts and negative degrees in applications.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 1, §1.1, for weighted generating functions.
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 1, §1.1, for weighted generating functions.
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.3, for the polynomial factors in graded dimensions of quiver Hecke algebras.
 -/
 
@@ -43,7 +45,7 @@ variable {σ R : Type*} [CommRing R]
 
 /-- Integer-graded polynomials with positive variable weights have finite free pieces and a
 lower degree bound, over every commutative coefficient ring. The pieces in negative degrees are
-in fact zero: see `MvPolynomial.weightedHomogeneousSubmodule_eq_bot_of_neg`. -/
+in fact zero: see {name}`MvPolynomial.weightedHomogeneousSubmodule_eq_bot_of_neg`. -/
 theorem hasLaurentSeriesSupport_weightedHomogeneousSubmodule_natCast [Finite σ]
     (w : σ → ℕ) (hw : ∀ i, 0 < w i) :
     HasLaurentSeriesSupport R
@@ -62,8 +64,8 @@ theorem hasLaurentSeriesSupport_weightedHomogeneousSubmodule_natCast [Finite σ]
     exact Module.Free.of_basis (basisRestrictSupport R _)
   · rw [hneg d hd]; infer_instance
 
-/-- Raising the degrees of positive-weight polynomials by `s` gives Laurent-series dimension
-`q ^ s * ∏ i, (1 - q ^ (w i))⁻¹`, independently of the chosen support certificate. -/
+/-- Raising the degrees of positive-weight polynomials by {lean}`s` gives Laurent-series dimension
+$`q^{s} \cdot \prod_{i} (1 - q^{w(i)})^{-1}`, independently of the chosen support certificate. -/
 theorem gradedDimensionSeries_weightedHomogeneousSubmodule_eq_single_mul_prod_inverse
     [Fintype σ] [Nontrivial R] (w : σ → ℕ) (hw : ∀ i, 0 < w i) (s : ℤ)
     (h : HasLaurentSeriesSupport R

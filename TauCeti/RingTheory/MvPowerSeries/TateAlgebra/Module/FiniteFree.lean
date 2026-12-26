@@ -8,23 +8,25 @@ module
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Pi.Norm
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 
+set_option doc.verso true
+
 /-!
 # Gauss norms and finite-coordinate presentations
 
 Separating a finite tuple of coefficients is an isometry for the weighted Gauss norm and the
 maximum norm on tuples of restricted series, and for ring-valued coordinates it identifies
 restricted families with a finite free module over the native restricted-series ring
-(`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.piRingLinearIsometryEquiv`, in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Pi.Norm`).
+({name}`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.piRingLinearIsometryEquiv`, in
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Pi.Norm`).
 
 Coefficient matrices act through the same matrices after this comparison, with entries included
 as constant series. Thus finite free coefficient-module presentations can be transported to
 Gauss-topological restricted families without changing their matrices or norms. These results
-extend the algebraic comparisons in `Module.Pi`; no completeness is needed.
+extend the algebraic comparisons in the sibling Module.Pi file; no completeness is needed.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section

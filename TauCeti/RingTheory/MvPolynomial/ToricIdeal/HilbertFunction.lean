@@ -11,42 +11,51 @@ public import TauCeti.RingTheory.MvPolynomial.Groebner.Homogeneous
 public import TauCeti.RingTheory.MvPolynomial.ToricIdeal.Basic
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
 import TauCeti.Data.Finsupp.Weight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert functions of semigroup algebras and of their binomial presentations
 
-Let `a : ι → M` be a family in an additive commutative monoid generating the submonoid
-`S = AddSubmonoid.closure (Set.range a)`, and let `deg : M →+ D` be a degree. Give the variable
-`X i` of `MvPolynomial ι R` the weight `deg (a i)`, so that the monomial `X^u` has weight
-`deg (∑ i, u i • a i)`. The map `X i ↦ single (a i) 1` then sends the polynomials of weight `n`
-onto the elements of `R[S]` of degree `n`. Consequently the toric ideal is homogeneous for this
-weight, and the binomial presentation `MvPolynomial ι R ⧸ toricIdeal R a ≃ R[S]` identifies the
-image of the polynomials of weight `n` with the homogeneous component of `R[S]` of degree `n`.
+Let $`a : \iota \to M` be a family in an additive commutative monoid generating the submonoid $`S`,
+the {name}`AddSubmonoid.closure` of the {name}`Set.range` of $`a`, and let $`\deg`, an additive
+monoid homomorphism from $`M` to $`D`, be a degree. Give the variable $`X_i` of
+$`\operatorname{MvPolynomial}(\iota, R)` the weight $`\deg(a(i))`, so that the monomial $`X^u` has
+weight $`\deg(\sum_i u_i \cdot a(i))`. The map $`X_i \mapsto \operatorname{single}(a(i), 1)` then
+sends the polynomials of weight $`n` onto the elements of $`R[S]` of degree $`n`. Consequently the
+toric ideal is homogeneous for this weight, and the binomial presentation
+$`\operatorname{MvPolynomial}(\iota, R) / \operatorname{toricIdeal}(R, a) \simeq R[S]` identifies
+the image of the polynomials of weight $`n` with the homogeneous component of $`R[S]` of degree
+$`n`.
 
-The rank of that component, the Hilbert function of `R[S]` in degree `n`, is the number of
-elements of `S` of degree `n` (`AddMonoidAlgebra.finrank_gradeBy`). Over a field it is also the
-number of standard monomials of weight `n` of the toric ideal for any monomial order, and the
+The rank of that component, the Hilbert function of $`R[S]` in degree $`n`, is the number of
+elements of $`S` of degree $`n` ({name}`AddMonoidAlgebra.finrank_gradeBy`). Over a field it is also
+the number of standard monomials of weight $`n` of the toric ideal for any monomial order, and the
 corresponding rank for its ideal of leading terms. For finitely many generators of positive degree
-in `ℕ`, only finitely many elements of `S` have a given degree, so these are finite counts
-(`TauCeti.finite_closure_range_deg_eq`).
+in $`\mathbb{N}`, only finitely many elements of $`S` have a given degree, so these are finite
+counts ({name}`TauCeti.finite_closure_range_deg_eq`).
 
 ## Main results
 
-* `TauCeti.aeval_single_mem_gradeBy`: the image of a polynomial of weight `n` has degree `n`.
-* `TauCeti.map_aeval_single_weightedHomogeneousSubmodule`: if the `a i` generate `M`, the
-  polynomials of weight `n` are mapped onto the homogeneous component of `R[M]` of degree `n`.
-* `TauCeti.isHomogeneous_toricIdeal`: the toric ideal is homogeneous for the weights `deg (a i)`.
-* `TauCeti.mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy`: the image of the polynomials of
-  weight `n` in the quotient by the toric ideal is the homogeneous component of `R[S]` of
-  degree `n`.
-* `TauCeti.finrank_map_weightedHomogeneousSubmodule_toricIdeal`: its rank is the number of
-  elements of `S` of degree `n`.
-* `MonomialOrder.card_standardMonomials_toricIdeal`: over a field, so is the number of standard
-  monomials of weight `n` of the toric ideal, for every monomial order.
+* {forward}`TauCeti.aeval_single_mem_gradeBy`: the image of a polynomial of weight $`n` has degree
+  $`n`.
+* {forward}`TauCeti.map_aeval_single_weightedHomogeneousSubmodule`: if the $`a(i)` generate $`M`,
+  the polynomials of weight $`n` are mapped onto the homogeneous component of $`R[M]` of degree
+  $`n`.
+* {forward}`TauCeti.isHomogeneous_toricIdeal`: the toric ideal is homogeneous for the weights
+  $`\deg(a(i))`.
+* {forward}`TauCeti.mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy`: the image of the
+  polynomials of weight $`n` in the quotient by the toric ideal is the homogeneous component of
+  $`R[S]` of degree $`n`.
+* {forward}`TauCeti.finrank_map_weightedHomogeneousSubmodule_toricIdeal`: its rank is the number of
+  elements of $`S` of degree $`n`.
+* {forward}`MonomialOrder.card_standardMonomials_toricIdeal`: over a field, so is the number of
+  standard monomials of weight $`n` of the toric ideal, for every monomial order.
 
 ## References
 
-* B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, AMS, 1996,
+* B. Sturmfels, _Gröbner Bases and Convex Polytopes_, University Lecture Series 8, AMS, 1996,
   Chapter 4.
 -/
 
@@ -65,15 +74,17 @@ section CommSemiring
 variable (R : Type*) [CommSemiring R]
 
 variable {R} in
-/-- The image under `X i ↦ single (a i) 1` of a polynomial of weight `n`, for the weights
-`deg (a i)`, lies in the homogeneous component of `R[M]` of degree `n`. -/
+/-- The image under $`X_i \mapsto \operatorname{single}(a(i), 1)` of a polynomial of weight
+{lean}`n`, for the weights $`\deg(a(i))`, lies in the homogeneous component of $`R[M]` of degree
+{lean}`n`. -/
 theorem aeval_single_mem_gradeBy {a : ι → M} {deg : M →+ D} {n : D} {p : MvPolynomial ι R}
     (hp : p ∈ weightedHomogeneousSubmodule R (deg ∘ a) n) :
     aeval (fun i ↦ single (a i) (1 : R)) p ∈ gradeBy R deg n :=
   IsWeightedHomogeneous.aeval_mem (𝒜 := gradeBy R deg) hp fun _ ↦ single_mem_gradeBy deg _ _
 
-/-- If the `a i` generate `M`, then `X i ↦ single (a i) 1` maps the polynomials of weight `n`,
-for the weights `deg (a i)`, onto the homogeneous component of `R[M]` of degree `n`. -/
+/-- If the $`a(i)` generate {lean}`M`, then $`X_i \mapsto \operatorname{single}(a(i), 1)` maps the
+polynomials of weight {lean}`n`, for the weights $`\deg(a(i))`, onto the homogeneous component of
+$`R[M]` of degree {lean}`n`. -/
 theorem map_aeval_single_weightedHomogeneousSubmodule {a : ι → M}
     (ha : AddSubmonoid.closure (Set.range a) = ⊤) (deg : M →+ D) (n : D) :
     (weightedHomogeneousSubmodule R (deg ∘ a) n).map
@@ -94,8 +105,8 @@ section CommRing
 
 variable (R : Type*) [CommRing R]
 
-/-- The toric ideal of `a` is homogeneous for the grading of `MvPolynomial ι R` by the weights
-`deg (a i)`, for every degree `deg : M →+ D`. -/
+/-- The toric ideal of {lean}`a` is homogeneous for the grading of {lean}`MvPolynomial ι R` by the
+weights $`\deg(a(i))`, for every degree {lean}`deg : M →+ D`. -/
 theorem isHomogeneous_toricIdeal [DecidableEq D] (a : ι → M) (deg : M →+ D) :
     (toricIdeal R a).IsHomogeneous (weightedHomogeneousSubmodule R (deg ∘ a)) := by
   rw [toricIdeal_eq_span]
@@ -108,9 +119,9 @@ theorem isHomogeneous_toricIdeal [DecidableEq D] (a : ι → M) (deg : M →+ D)
   · exact ((Finsupp.weight_comp deg a v).trans
       (congrArg deg (Finsupp.weight_eq_linearCombination a v))).trans (congrArg deg h.symm)
 
-/-- The image of `quotientToricIdealAlgEquivClosure` of the polynomials of weight `n`, for the
-weights `deg (a i)`, is the homogeneous component of degree `n` of the semigroup algebra of the
-submonoid generated by the `a i`. -/
+/-- The image of {name}`quotientToricIdealAlgEquivClosure` of the polynomials of weight {lean}`n`,
+for the weights $`\deg(a(i))`, is the homogeneous component of degree {lean}`n` of the semigroup
+algebra of the submonoid generated by the $`a(i)`. -/
 private theorem map_quotientToricIdealAlgEquivClosure (a : ι → M) (deg : M →+ D) (n : D) :
     ((weightedHomogeneousSubmodule R (deg ∘ a) n).map
         (Ideal.Quotient.mkₐ R (toricIdeal R a)).toLinearMap).map
@@ -125,10 +136,10 @@ private theorem map_quotientToricIdealAlgEquivClosure (a : ι → M) (deg : M �
   simpa [Function.comp_def] using map_aeval_single_weightedHomogeneousSubmodule R
     (closure_range_mk_eq_top a) (deg.comp (AddSubmonoid.closure (Set.range a)).subtype) n
 
-/-- The image in `MvPolynomial ι R ⧸ toricIdeal R a` of the polynomials of weight `n`, for the
-weights `deg (a i)`, is identified by the binomial presentation `quotientToricIdealAlgEquivClosure`
-with the homogeneous component of degree `n` of the semigroup algebra `R[S]` of the submonoid `S`
-generated by the `a i`. -/
+/-- The image in {lean}`MvPolynomial ι R ⧸ toricIdeal R a` of the polynomials of weight {lean}`n`,
+for the weights $`\deg(a(i))`, is identified by the binomial presentation
+{name}`quotientToricIdealAlgEquivClosure` with the homogeneous component of degree {lean}`n` of the
+semigroup algebra $`R[S]` of the submonoid $`S` generated by the $`a(i)`. -/
 noncomputable def mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy (a : ι → M) (deg : M →+ D)
     (n : D) :
     (weightedHomogeneousSubmodule R (deg ∘ a) n).map
@@ -137,8 +148,8 @@ noncomputable def mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy (a : ι 
   (quotientToricIdealAlgEquivClosure R a).toLinearEquiv.submoduleMap _ ≪≫ₗ
     LinearEquiv.ofEq _ _ (map_quotientToricIdealAlgEquivClosure R a deg n)
 
-/-- The identification `mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy` is the binomial
-presentation `quotientToricIdealAlgEquivClosure`. -/
+/-- The identification {name}`mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy` is the binomial
+presentation {name}`quotientToricIdealAlgEquivClosure`. -/
 @[simp]
 theorem mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy_apply_coe (a : ι → M) (deg : M →+ D)
     (n : D) (x) :
@@ -147,9 +158,10 @@ theorem mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy_apply_coe (a : ι 
       quotientToricIdealAlgEquivClosure R a x := by
   simp [mapWeightedHomogeneousSubmoduleToricIdealEquivGradeBy]
 
-/-- **The Hilbert function of a binomial presentation.** The rank of the image in
-`MvPolynomial ι R ⧸ toricIdeal R a` of the polynomials of weight `n`, for the weights `deg (a i)`,
-is the number of elements of degree `n` of the submonoid generated by the `a i`. -/
+/-- *The Hilbert function of a binomial presentation.* The rank of the image in
+{lean}`MvPolynomial ι R ⧸ toricIdeal R a` of the polynomials of weight {lean}`n`, for the weights
+$`\deg(a(i))`, is the number of elements of degree {lean}`n` of the submonoid generated by the
+$`a(i)`. -/
 theorem finrank_map_weightedHomogeneousSubmodule_toricIdeal [Nontrivial R] (a : ι → M)
     (deg : M →+ D) (n : D) :
     Module.finrank R ((weightedHomogeneousSubmodule R (deg ∘ a) n).map
@@ -174,9 +186,9 @@ section Field
 
 variable {k : Type*} [Field k]
 
-/-- Over a field, for every monomial order, the number of standard monomials of weight `n` of the
-toric ideal of `a`, for the weights `deg (a i)`, is the number of elements of degree `n` of the
-submonoid generated by the `a i`. -/
+/-- Over a field, for every monomial order, the number of standard monomials of weight {lean}`n` of
+the toric ideal of {lean}`a`, for the weights $`\deg(a(i))`, is the number of elements of degree
+{lean}`n` of the submonoid generated by the $`a(i)`. -/
 theorem card_standardMonomials_toricIdeal (m : MonomialOrder ι) (a : ι → M)
     (deg : M →+ D) (n : D) :
     Nat.card ↥(m.standardMonomials (toricIdeal k a) ∩ {c | Finsupp.weight (deg ∘ a) c = n}) =
@@ -185,9 +197,10 @@ theorem card_standardMonomials_toricIdeal (m : MonomialOrder ι) (a : ι → M)
   rw [← m.finrank_map_weightedHomogeneousSubmodule (isHomogeneous_toricIdeal k a deg) n,
     finrank_map_weightedHomogeneousSubmodule_toricIdeal]
 
-/-- Over a field, for every monomial order, the rank of the image of the polynomials of weight `n`
-in the quotient by the ideal of leading terms of the toric ideal of `a`, for the weights
-`deg (a i)`, is the number of elements of degree `n` of the submonoid generated by the `a i`. -/
+/-- Over a field, for every monomial order, the rank of the image of the polynomials of weight
+{lean}`n` in the quotient by the ideal of leading terms of the toric ideal of {lean}`a`, for the
+weights $`\deg(a(i))`, is the number of elements of degree {lean}`n` of the submonoid generated by
+the $`a(i)`. -/
 theorem finrank_map_weightedHomogeneousSubmodule_span_leadingTerm_toricIdeal
     (m : MonomialOrder ι) (a : ι → M) (deg : M →+ D) (n : D) :
     Module.finrank k ((weightedHomogeneousSubmodule k (deg ∘ a) n).map

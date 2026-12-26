@@ -12,56 +12,62 @@ import Mathlib.Algebra.MvPolynomial.Monad
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.LinearAlgebra.Pi
 import Mathlib.RingTheory.Finiteness.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski closure of sets of points
 
-Let `K` be a field and `k` a field with `K` a `k`-algebra. The Zariski closure of a set
-`S ⊆ K^σ` with respect to equations over `k` is `Z(I(S))`, the common zero locus in `K^σ` of the
-ideal of polynomials in `k[X_σ]` vanishing on `S`. This file packages it as a
-`ClosureOperator` on `Set (σ → K)`, built from Mathlib's Galois connection
-`MvPolynomial.zeroLocus_vanishingIdeal_galoisConnection`. Its closed sets are exactly the zero
-loci of ideals of `k[X_σ]`, so the general closure-operator API (`ClosureOperator.le_closure`,
-`ClosureOperator.monotone`, `ClosureOperator.idempotent`, `ClosureOperator.closure_min`, ...)
-supplies extensivity, monotonicity, idempotence and minimality among zero loci.
+Let $`K` be a field and $`k` a field with $`K` a $`k`-algebra. The Zariski closure of a set
+$`S \subseteq K^{\sigma}` with respect to equations over $`k` is $`Z(I(S))`, the common zero locus
+in $`K^{\sigma}` of the ideal of polynomials in $`k[X_{\sigma}]` vanishing on $`S`. This file
+packages it as a {name}`ClosureOperator` on $`\operatorname{Set}(\sigma \to K)`, built from
+Mathlib's Galois connection {name}`MvPolynomial.zeroLocus_vanishingIdeal_galoisConnection`. Its
+closed sets are exactly the zero loci of ideals of $`k[X_{\sigma}]`, so the general closure-operator
+API ({name}`ClosureOperator.le_closure`, {name}`ClosureOperator.monotone`,
+{name}`ClosureOperator.idempotent`, {name}`ClosureOperator.closure_min`, ...) supplies extensivity,
+monotonicity, idempotence and minimality among zero loci.
 
-No algebraic closedness of `K` is assumed, so no Nullstellensatz is used: over `ℝ`, for instance,
-the closure is still the smallest real zero locus of real equations containing `S`.
+No algebraic closedness of $`K` is assumed, so no Nullstellensatz is used: over $`\mathbb{R}`, for
+instance, the closure is still the smallest real zero locus of real equations containing $`S`.
 
-A box `∏ᵢ sᵢ` whose sides are infinite subsets of `K` is Zariski dense, since only the zero
-polynomial vanishes on it; for instance the closed half-line `[0, ∞)` is Zariski dense in `ℝ`.
-Polynomial maps send the closure of a set into the closure of its image. Over finitely many
-coordinates kernels of `K`-linear maps are closed, so a `K`-linear map `f` with a `K`-linear left
-inverse on a set `S` keeps that left inverse on the closure of `S`, commutes with the closure of
-`S`, and preserves and reflects closedness of `S`; invertible `K`-linear changes of coordinates
-are a special case. Extension by zero along an injective map of coordinate types, such as the
-zero-padding of coefficient vectors when a degree bound is raised, also commutes with the closure
-and preserves and reflects closedness, for any number of coordinates; the padding coordinates
-vanish on the closure.
+A box $`\prod_i s_i` whose sides are infinite subsets of $`K` is Zariski dense, since only the zero
+polynomial vanishes on it; for instance the closed half-line $`[0, \infty)` is Zariski dense in
+$`\mathbb{R}`. Polynomial maps send the closure of a set into the closure of its image. Over
+finitely many coordinates kernels of $`K`-linear maps are closed, so a $`K`-linear map $`f` with a
+$`K`-linear left inverse on a set $`S` keeps that left inverse on the closure of $`S`, commutes with
+the closure of $`S`, and preserves and reflects closedness of $`S`; invertible $`K`-linear changes
+of coordinates are a special case. Extension by zero along an injective map of coordinate types,
+such as the zero-padding of coefficient vectors when a degree bound is raised, also commutes with
+the closure and preserves and reflects closedness, for any number of coordinates; the padding
+coordinates vanish on the closure.
 
-Over an infinite field, a point that is the limit at `t = 0` of a family `x + t • v` lying in `S`
-for `t ≠ 0` is in the Zariski closure of `S`: a polynomial vanishing on `S` restricts to a
-one-variable polynomial with infinitely many roots, so it also vanishes at `t = 0`. This is the
+Over an infinite field, a point that is the limit at $`t = 0` of a family $`x + t \cdot v` lying in
+$`S` for $`t \ne 0` is in the Zariski closure of $`S`: a polynomial vanishing on $`S` restricts to a
+one-variable polynomial with infinitely many roots, so it also vanishes at $`t = 0`. This is the
 algebraic form of a degeneration argument. The analogue for the usual closure needs a topological
-field in which `0` is not isolated: then `x` is the limit of the points `x + t • v` as `t → 0` with
-`t ≠ 0`, by continuity of `t ↦ x + t • v`. Over a discrete field, for instance, it fails.
+field in which $`0` is not isolated: then $`x` is the limit of the points $`x + t \cdot v` as
+$`t \to 0` with $`t \ne 0`, by continuity of $`t \mapsto x + t \cdot v`. Over a discrete field, for
+instance, it fails.
 
 ## Main definitions and results
 
-* `MvPolynomial.zariskiClosure`: the closure operator `S ↦ Z(I(S))`.
-* `MvPolynomial.zariskiClosure_isClosed_iff`: the closed sets are the zero loci of ideals.
-* `MvPolynomial.vanishingIdeal_zariskiClosure`: `I(Z(I(S))) = I(S)`.
-* `MvPolynomial.zariskiClosure_pi_eq_univ`: a box with infinite sides is Zariski dense.
-* `MvPolynomial.image_zariskiClosure_subset_zariskiClosure_image`: polynomial maps are
+* {forward}`MvPolynomial.zariskiClosure`: the closure operator $`S \mapsto Z(I(S))`.
+* {forward}`MvPolynomial.zariskiClosure_isClosed_iff`: the closed sets are the zero loci of ideals.
+* {forward}`MvPolynomial.vanishingIdeal_zariskiClosure`: $`I(Z(I(S))) = I(S)`.
+* {forward}`MvPolynomial.zariskiClosure_pi_eq_univ`: a box with infinite sides is Zariski dense.
+* {forward}`MvPolynomial.image_zariskiClosure_subset_zariskiClosure_image`: polynomial maps are
   continuous for the Zariski closure.
-* `MvPolynomial.zariskiClosure_isClosed_ker`: kernels of linear maps are closed.
-* `MvPolynomial.zariskiClosure_image_linearMap_of_leftInvOn`: a linear map with a linear left
-  inverse on `S` commutes with the closure of `S`.
-* `MvPolynomial.zariskiClosure_image_linearEquiv`: invariance under linear coordinate changes.
-* `MvPolynomial.zariskiClosure_image_extendByZero`: invariance under extension by zero along an
-  injective map of coordinate types.
-* `MvPolynomial.mem_zeroLocus_vanishingIdeal_of_forall_add_smul_mem`: the Zariski closure of a set
-  containing a punctured line contains the missing point.
+* {forward}`MvPolynomial.zariskiClosure_isClosed_ker`: kernels of linear maps are closed.
+* {forward}`MvPolynomial.zariskiClosure_image_linearMap_of_leftInvOn`: a linear map with a linear
+  left inverse on $`S` commutes with the closure of $`S`.
+* {forward}`MvPolynomial.zariskiClosure_image_linearEquiv`: invariance under linear coordinate
+  changes.
+* {forward}`MvPolynomial.zariskiClosure_image_extendByZero`: invariance under extension by zero
+  along an injective map of coordinate types.
+* {forward}`MvPolynomial.mem_zeroLocus_vanishingIdeal_of_forall_add_smul_mem`: the Zariski closure
+  of a set containing a punctured line contains the missing point.
 -/
 
 public section
@@ -71,9 +77,9 @@ namespace MvPolynomial
 variable {k K σ τ : Type*} [Field k] [Field K] [Algebra k K]
 
 variable (k) in
-/-- The Zariski closure of a set `S ⊆ K^σ` with respect to equations over `k`: the common zero
-locus of all polynomials in `k[X_σ]` vanishing on `S`. Its closed sets are the zero loci of
-ideals of `k[X_σ]`. -/
+/-- The Zariski closure of a set $`S \subseteq K^{\sigma}` with respect to equations over {lean}`k`:
+the common zero locus of all polynomials in $`k[X_{\sigma}]` vanishing on $`S`. Its closed sets are
+the zero loci of ideals of $`k[X_{\sigma}]`. -/
 def zariskiClosure : ClosureOperator (Set (σ → K)) :=
   .ofPred (fun S => zeroLocus K (vanishingIdeal k S))
     (fun S => ∃ I : Ideal (MvPolynomial σ k), zeroLocus K I = S)
@@ -85,13 +91,14 @@ def zariskiClosure : ClosureOperator (Set (σ → K)) :=
 theorem zariskiClosure_apply (S : Set (σ → K)) :
     zariskiClosure k S = zeroLocus K (vanishingIdeal k S) := (rfl)
 
-/-- A point lies in the Zariski closure of `S` exactly when every polynomial over `k` vanishing
-on `S` also vanishes at that point. -/
+/-- A point lies in the Zariski closure of {lean}`S` exactly when every polynomial over {lean}`k`
+vanishing on {lean}`S` also vanishes at that point. -/
 @[simp] theorem mem_zariskiClosure_iff {S : Set (σ → K)} {x : σ → K} :
     x ∈ zariskiClosure k S ↔ ∀ p : MvPolynomial σ k, (∀ y ∈ S, aeval y p = 0) → aeval x p = 0 :=
   Iff.rfl
 
-/-- The sets closed for the Zariski closure are exactly the zero loci of ideals of `k[X_σ]`. -/
+/-- The sets closed for the Zariski closure are exactly the zero loci of ideals of $`k[X_{\sigma}]`.
+-/
 theorem zariskiClosure_isClosed_iff {S : Set (σ → K)} :
     (zariskiClosure k).IsClosed S ↔ ∃ I : Ideal (MvPolynomial σ k), zeroLocus K I = S :=
   Iff.rfl
@@ -106,8 +113,8 @@ theorem zariskiClosure_isClosed_zeroLocus (I : Ideal (MvPolynomial σ k)) :
     zariskiClosure k (zeroLocus K I) = zeroLocus K I :=
   (zariskiClosure_isClosed_zeroLocus I).closure_eq
 
-/-- The Zariski closure of `S` is the smallest zero locus containing `S`: it lies in a zero
-locus exactly when `S` does. -/
+/-- The Zariski closure of {lean}`S` is the smallest zero locus containing {lean}`S`: it lies in a
+zero locus exactly when {lean}`S` does. -/
 theorem zariskiClosure_le_zeroLocus_iff {S : Set (σ → K)} {I : Ideal (MvPolynomial σ k)} :
     zariskiClosure k S ≤ zeroLocus K I ↔ S ≤ zeroLocus K I :=
   (zariskiClosure_isClosed_zeroLocus I).closure_le_iff
@@ -125,7 +132,8 @@ theorem zariskiClosure_le_zeroLocus_iff {S : Set (σ → K)} {I : Ideal (MvPolyn
 @[simp] theorem zariskiClosure_univ : zariskiClosure k (Set.univ : Set (σ → K)) = Set.univ :=
   (zariskiClosure k).closure_top
 
-/-- Only the zero polynomial over `k` vanishes on a box `∏ᵢ sᵢ ⊆ K^σ` whose sides are infinite. -/
+/-- Only the zero polynomial over {lean}`k` vanishes on a box $`\prod_i s_i \subseteq K^{\sigma}`
+whose sides are infinite. -/
 theorem vanishingIdeal_pi_eq_bot {s : σ → Set K} (hs : ∀ i, (s i).Infinite) :
     vanishingIdeal k (Set.univ.pi s) = ⊥ := by
   refine eq_bot_iff.2 fun p hp => (Ideal.mem_bot).2 ?_
@@ -134,13 +142,13 @@ theorem vanishingIdeal_pi_eq_bot {s : σ → Set K} (hs : ∀ i, (s i).Infinite)
   refine funext_set s hs fun x hx => ?_
   rw [eval_map, ← aeval_def, hp x hx, map_zero]
 
-/-- A box `∏ᵢ sᵢ ⊆ K^σ` whose sides are infinite is Zariski dense. -/
+/-- A box $`\prod_i s_i \subseteq K^{\sigma}` whose sides are infinite is Zariski dense. -/
 theorem zariskiClosure_pi_eq_univ {s : σ → Set K} (hs : ∀ i, (s i).Infinite) :
     zariskiClosure k (Set.univ.pi s) = Set.univ := by
   rw [zariskiClosure_apply, vanishingIdeal_pi_eq_bot hs, zeroLocus_bot, Set.top_eq_univ]
 
-/-- A polynomial map `x ↦ (aeval x (P t))ₜ` sends the Zariski closure of a set into the Zariski
-closure of its image. -/
+/-- A polynomial map $`x \mapsto (\operatorname{aeval}(x, P(t)))_t` sends the Zariski closure of a
+set into the Zariski closure of its image. -/
 theorem image_zariskiClosure_subset_zariskiClosure_image (P : τ → MvPolynomial σ k)
     (S : Set (σ → K)) :
     (fun x t => aeval x (P t)) '' zariskiClosure k S ⊆
@@ -153,7 +161,7 @@ theorem image_zariskiClosure_subset_zariskiClosure_image (P : τ → MvPolynomia
   rw [comp_aeval_apply]
   exact hq _ ⟨y, hy, rfl⟩
 
-/-- Over finitely many source coordinates, a `K`-linear map sends the Zariski closure of a set
+/-- Over finitely many source coordinates, a {lean}`K`-linear map sends the Zariski closure of a set
 into the Zariski closure of its image. -/
 theorem image_zariskiClosure_subset_zariskiClosure_image_linearMap [Finite σ]
     (f : (σ → K) →ₗ[K] (τ → K)) (S : Set (σ → K)) :
@@ -168,7 +176,8 @@ theorem image_zariskiClosure_subset_zariskiClosure_image_linearMap [Finite σ]
   rw [hf]
   exact image_zariskiClosure_subset_zariskiClosure_image _ S
 
-/-- Over finitely many source coordinates, the kernel of a `K`-linear map is Zariski closed. -/
+/-- Over finitely many source coordinates, the kernel of a {lean}`K`-linear map is Zariski closed.
+-/
 theorem zariskiClosure_isClosed_ker [Finite σ] (u : (σ → K) →ₗ[K] (τ → K)) :
     (zariskiClosure K).IsClosed (LinearMap.ker u : Set (σ → K)) := by
   refine ClosureOperator.isClosed_iff_closure_le.2 fun x hx => LinearMap.mem_ker.2 ?_
@@ -177,8 +186,8 @@ theorem zariskiClosure_isClosed_ker [Finite σ] (u : (σ → K) →ₗ[K] (τ �
   funext t
   simpa using mem_zariskiClosure_iff.1 hux (X t) (by rintro _ ⟨y, hy, rfl⟩; simp_all)
 
-/-- Over finitely many coordinates, if `K`-linear maps `f` and `g` satisfy `g (f x) = x` for
-every `x ∈ S`, then they do so on the Zariski closure of `S`. -/
+/-- Over finitely many coordinates, if {lean}`K`-linear maps {lean}`f` and {lean}`g` satisfy
+{lean}`g (f x) = x` for every $`x \in S`, then they do so on the Zariski closure of {lean}`S`. -/
 theorem leftInvOn_zariskiClosure [Finite σ] (f : (σ → K) →ₗ[K] (τ → K))
     (g : (τ → K) →ₗ[K] (σ → K)) {S : Set (σ → K)} (h : Set.LeftInvOn g f S) :
     Set.LeftInvOn g f (zariskiClosure K S) := by
@@ -187,8 +196,8 @@ theorem leftInvOn_zariskiClosure [Finite σ] (f : (σ → K) →ₗ[K] (τ → K
   intro x hx
   simpa [sub_eq_zero] using (zariskiClosure_isClosed_ker _).closure_le_iff.2 hS hx
 
-/-- Over finitely many coordinates, a `K`-linear map `f` admitting a `K`-linear left inverse on
-`S` commutes with the Zariski closure of `S`. -/
+/-- Over finitely many coordinates, a {lean}`K`-linear map {lean}`f` admitting a {lean}`K`-linear
+left inverse on {lean}`S` commutes with the Zariski closure of {lean}`S`. -/
 theorem zariskiClosure_image_linearMap_of_leftInvOn [Finite σ] [Finite τ]
     (f : (σ → K) →ₗ[K] (τ → K)) (g : (τ → K) →ₗ[K] (σ → K)) {S : Set (σ → K)}
     (h : Set.LeftInvOn g f S) : zariskiClosure K (f '' S) = f '' zariskiClosure K S := by
@@ -198,8 +207,8 @@ theorem zariskiClosure_image_linearMap_of_leftInvOn [Finite σ] [Finite τ]
     rwa [h.image_image] at hgy
   · exact leftInvOn_zariskiClosure g f h.rightInvOn_image hy
 
-/-- Over finitely many coordinates, a `K`-linear map `f` admitting a `K`-linear left inverse on
-`S` preserves and reflects Zariski closedness of `S`. -/
+/-- Over finitely many coordinates, a {lean}`K`-linear map {lean}`f` admitting a {lean}`K`-linear
+left inverse on {lean}`S` preserves and reflects Zariski closedness of {lean}`S`. -/
 theorem zariskiClosure_isClosed_image_linearMap_iff_of_leftInvOn [Finite σ] [Finite τ]
     (f : (σ → K) →ₗ[K] (τ → K)) (g : (τ → K) →ₗ[K] (σ → K)) {S : Set (σ → K)}
     (h : Set.LeftInvOn g f S) :
@@ -209,7 +218,7 @@ theorem zariskiClosure_isClosed_image_linearMap_iff_of_leftInvOn [Finite σ] [Fi
     (leftInvOn_zariskiClosure f g h).injOn.image_subset_image_iff le_rfl
       ((zariskiClosure K).le_closure S)]
 
-/-- An invertible `K`-linear change of finitely many coordinates commutes with the Zariski
+/-- An invertible {lean}`K`-linear change of finitely many coordinates commutes with the Zariski
 closure. -/
 theorem zariskiClosure_image_linearEquiv [Finite σ] (e : (σ → K) ≃ₗ[K] (τ → K))
     (S : Set (σ → K)) : zariskiClosure K (e '' S) = e '' zariskiClosure K S := by
@@ -220,7 +229,7 @@ theorem zariskiClosure_image_linearEquiv [Finite σ] (e : (σ → K) ≃ₗ[K] (
   exact zariskiClosure_image_linearMap_of_leftInvOn e.toLinearMap e.symm.toLinearMap
     fun x _ => e.symm_apply_apply x
 
-/-- An invertible `K`-linear change of finitely many coordinates preserves and reflects
+/-- An invertible {lean}`K`-linear change of finitely many coordinates preserves and reflects
 Zariski closedness. -/
 theorem zariskiClosure_isClosed_image_linearEquiv_iff [Finite σ]
     (e : (σ → K) ≃ₗ[K] (τ → K)) {S : Set (σ → K)} :
@@ -232,8 +241,8 @@ section ExtendByZero
 
 variable (s : σ → τ)
 
-/-- Every point in the Zariski closure of a set extended by zero along `s : σ → τ` vanishes at
-the coordinates outside the range of `s`. -/
+/-- Every point in the Zariski closure of a set extended by zero along $`s : \sigma \to \tau`
+vanishes at the coordinates outside the range of {lean}`s`. -/
 theorem apply_eq_zero_of_mem_zariskiClosure_image_extendByZero {S : Set (σ → K)} {x : τ → K}
     (hx : x ∈ zariskiClosure k (Function.ExtendByZero.linearMap K K s '' S)) {t : τ}
     (ht : t ∉ Set.range s) : x t = 0 := by
@@ -242,8 +251,8 @@ theorem apply_eq_zero_of_mem_zariskiClosure_image_extendByZero {S : Set (σ → 
     simpa using Function.extend_apply' y (0 : τ → K) t ht
   simpa using h
 
-/-- For injective `s : σ → τ`, extension by zero along `s` commutes with the Zariski closure. No
-finiteness of the coordinates is needed. -/
+/-- For injective $`s : \sigma \to \tau`, extension by zero along {lean}`s` commutes with the
+Zariski closure. No finiteness of the coordinates is needed. -/
 theorem zariskiClosure_image_extendByZero {s : σ → τ} (hs : Function.Injective s)
     (S : Set (σ → K)) :
     zariskiClosure k (Function.ExtendByZero.linearMap K K s '' S) =
@@ -274,8 +283,8 @@ theorem zariskiClosure_image_extendByZero {s : σ → τ} (hs : Function.Injecti
       simp
     rwa [he] at h
 
-/-- For injective `s : σ → τ`, extension by zero along `s` preserves and reflects Zariski
-closedness. -/
+/-- For injective $`s : \sigma \to \tau`, extension by zero along {lean}`s` preserves and reflects
+Zariski closedness. -/
 theorem zariskiClosure_isClosed_image_extendByZero_iff {s : σ → τ} (hs : Function.Injective s)
     {S : Set (σ → K)} :
     (zariskiClosure k).IsClosed (Function.ExtendByZero.linearMap K K s '' S) ↔
@@ -292,8 +301,8 @@ open Polynomial
 
 variable [Infinite K]
 
-/-- Over an infinite field, a point `x` lies in the Zariski closure of any set `S` containing the
-points `x + t • v` for all `t ≠ 0`. -/
+/-- Over an infinite field, a point {lean}`x` lies in the Zariski closure of any set {lean}`S`
+containing the points $`x + t \cdot v` for all $`t \ne 0`. -/
 theorem mem_zeroLocus_vanishingIdeal_of_forall_add_smul_mem {S : Set (σ → K)} {x v : σ → K}
     (h : ∀ t : K, t ≠ 0 → x + t • v ∈ S) : x ∈ zeroLocus K (vanishingIdeal k S) := by
   refine mem_zeroLocus_iff.2 fun p hp => ?_

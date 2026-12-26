@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
 public import Mathlib.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Finite matrices over Novikov completions
 
@@ -27,14 +29,14 @@ For square matrices, row and column period shifts cancel in the determinant. The
 determinant and perturbation estimates keep this cancellation explicit, avoiding any loss of
 cutoff from the choice of a monomial basis in finite extensions of Novikov rings.
 
-The diagonal matrices of the monomials `e^(t i)` and `e^(-t i)` are inverse to each other, so
+The diagonal matrices of the monomials $`e^{t i}` and $`e^{-t i}` are inverse to each other, so
 conjugating by them is a change of basis.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
 -/
 
 public section
@@ -80,7 +82,7 @@ theorem mul_mem_periodFiltration (A : Matrix m n (NovikovSeries R H N))
 
 /-- Perturbing a matrix and an input vector at the indicated cutoffs changes their product only
 above the requested output cutoff. The two unperturbed lower bounds are asymmetric, just as in
-the scalar identity `a * v - a' * v' = a * (v - v') + (a - a') * v'`. -/
+the scalar identity $`a \cdot v - a' \cdot v' = a \cdot (v - v') + (a - a') \cdot v'`. -/
 theorem mulVec_sub_mulVec_mem_periodFiltration (A : Matrix m n (NovikovSeries R H N))
     {A' : Matrix m n (NovikovSeries R H N)} {v v' : n → NovikovSeries R H N}
     {C D L : ℝ} (hA : ∀ i j, A i j ∈ periodFiltration R N C)
@@ -92,8 +94,8 @@ theorem mulVec_sub_mulVec_mem_periodFiltration (A : Matrix m n (NovikovSeries R 
   exact (periodFiltration R N L).sum_mem fun j _ =>
     NovikovSeries.mul_sub_mul_mem_periodFiltration (hA i j) (hv' j) (hAA' i j) (hvv' j)
 
-/-- A matrix action below `L` can be computed using only the finite truncations of its entries
-below `L - D` and of its input below `L - C`. This retains every tied exponent even for a dense
+/-- A matrix action below {lean}`L` can be computed using only the finite truncations of its entries
+below $`L - D` and of its input below $`L - C`. This retains every tied exponent even for a dense
 or noninjective period map. -/
 theorem mulVec_sub_mulVec_trunc_mem_periodFiltration
     (A : Matrix m n (NovikovSeries R H N)) {v : n → NovikovSeries R H N}
@@ -150,7 +152,7 @@ section Determinant
 variable [AddCommMonoid H] {N : H →+ ℝ} [CommRing R] [Fintype n] [DecidableEq n]
 
 /-- Row and column period shifts cancel in the determinant. Thus an entrywise bound
-`D + w j - w i` gives the determinant bound `card n * D`. -/
+{lean}`fun i j => D + w j - w i` gives the determinant bound $`\operatorname{card} n \cdot D`. -/
 theorem det_mem_periodFiltration_of_weights (A : Matrix n n (NovikovSeries R H N))
     (w : n → ℝ) {D : ℝ}
     (hA : ∀ i j, A i j ∈ periodFiltration R N (D + w j - w i)) :
@@ -193,13 +195,13 @@ namespace TauCeti.NovikovSeries
 
 variable {R H n : Type*} [AddGroup H] {N : H →+ ℝ} [NonAssocSemiring R] [Fintype n] [DecidableEq n]
 
-/-- The diagonal matrices of the monomials `e^(-t i)` and `e^(t i)` are inverse to each other. -/
+/-- The diagonal matrices of the monomials $`e^{-t i}` and $`e^{t i}` are inverse to each other. -/
 theorem diagonal_single_neg_mul_diagonal_single (t : n → H) :
     (Matrix.diagonal fun i ↦ (single (-t i) (1 : R) : NovikovSeries R H N)) *
       Matrix.diagonal (fun i ↦ single (t i) 1) = 1 := by
   simp [Matrix.diagonal_mul_diagonal]
 
-/-- The diagonal matrices of the monomials `e^(t i)` and `e^(-t i)` are inverse to each other. -/
+/-- The diagonal matrices of the monomials $`e^{t i}` and $`e^{-t i}` are inverse to each other. -/
 theorem diagonal_single_mul_diagonal_single_neg (t : n → H) :
     (Matrix.diagonal fun i ↦ (single (t i) (1 : R) : NovikovSeries R H N)) *
       Matrix.diagonal (fun i ↦ single (-t i) 1) = 1 := by

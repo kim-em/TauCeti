@@ -9,31 +9,33 @@ public import TauCeti.RingTheory.DividedPowers.RootString.G2.ShortPair
 public import TauCeti.RingTheory.Nilpotent.BaseChangeAction
 import TauCeti.Algebra.BigOperators.Finset.Range
 
+set_option doc.verso true
+
 /-!
-# The exponential relation for the short pair in type `G₂`
+# The exponential relation for the short pair in type $`G_2`
 
-For Chevalley root vectors `x`, `y`, `z`, `w`, `s` at the roots `α`, `α + β`,
-`2α + β`, `3α + β`, `3α + 2β`, choose signs such that
+For Chevalley root vectors $`x`, $`y`, $`z`, $`w`, $`s` at the roots $`\alpha`, $`\alpha + \beta`,
+$`2\alpha + \beta`, $`3\alpha + \beta`, $`3\alpha + 2\beta`, choose signs such that
 
-```text
+```
 [x, y] = 2z,  [x, z] = 3w,  [z, y] = 3s.
 ```
 
-Assume `x` commutes with `w` and `s`, and `y` commutes with `s`. On any additive subgroup
+Assume $`x` commutes with $`w` and $`s`, and $`y` commutes with $`s`. On any additive subgroup
 stable under all five families of divided powers the integral exponentials satisfy
 
-```text
+```
 E_x(t) E_y(u) = E_y(u) E_z(2tu) E_w(3t²u) E_s(3tu²) E_x(t).
 ```
 
-The parameter ring is an arbitrary commutative ring: the factors `2` and `3` are multiplied,
-never inverted. This supplies the second nontrivial root-pair configuration in type `G₂`,
+The parameter ring is an arbitrary commutative ring: the factors $`2` and $`3` are multiplied,
+never inverted. This supplies the second nontrivial root-pair configuration in type $`G_2`,
 complementing the relation for its two simple roots. The conjugation form is also recorded.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §4.2 and Theorem 5.2.2.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.2 and Theorem 5.2.2.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -49,7 +51,7 @@ variable {V : Type u} [AddCommGroup V] [Module A V]
 variable {S : Type*} [SetLike S V] [AddSubgroupClass S V]
 
 /-- The short-pair straightening rule on a subgroup stable under divided powers, with the
-Chevalley coefficients `2ᵇ 3ᶜ⁺ᵈ` retained as natural-number scalar multiples. -/
+Chevalley coefficients $`2^b 3^{c+d}` retained as natural-number scalar multiples. -/
 theorem integralDividedPower_mul_integralDividedPower_of_g2_short_pair
     {x y z w s : A} (M : S) (hxy : x * y = y * x + 2 • z)
     (hxz : x * z = z * x + 3 • w) (hzy : z * y = y * z + 3 • s)
@@ -78,8 +80,9 @@ theorem integralDividedPower_mul_integralDividedPower_of_g2_short_pair
     Associative.dividedPower_mul_dividedPower_of_g2_short_pair
       hxy hxz hzy hxw hxs hys m n
 
-/-- The finite generating-function identity for the `g2ShortPairIndex` straightening rule.
-The coefficients `2^b 3^(c+d)` become the factors `2, 3, 3` in the three middle parameters. -/
+/-- The finite generating-function identity for the
+{name (full := TauCeti.Associative.g2ShortPairIndex)}`g2ShortPairIndex` straightening rule. The
+coefficients $`2^b 3^{c+d}` become the factors $`2, 3, 3` in the three middle parameters. -/
 private theorem sum_smul_mul_sum_smul_of_g2ShortPair {R : Type*} [CommSemiring R]
     {B : Type*} [NonUnitalNonAssocSemiring B] [Module R B]
     [IsScalarTower R B B] [SMulCommClass R B B]
@@ -121,8 +124,8 @@ variable {R : Type v} [CommRing R] [Algebra ℤ R]
 attribute [local instance high] Algebra.toModule
 attribute [local instance] HasUniqueDiv.of_module_rat
 
-/-- The Chevalley exponential relation for `α`, `α + β` in type `G₂`, over any commutative
-parameter ring. If both inputs are nilpotent, all three correction terms are nilpotent.
+/-- The Chevalley exponential relation for $`\alpha`, $`\alpha + \beta` in type $`G_2`, over any
+commutative parameter ring. If both inputs are nilpotent, all three correction terms are nilpotent.
 Otherwise both sides vanish. -/
 theorem baseChangeExp_mul_baseChangeExp_of_g2_short_pair
     {x y z w s : A} (M : S) (hxy : x * y = y * x + 2 • z)
@@ -177,9 +180,9 @@ theorem baseChangeExp_mul_baseChangeExp_of_g2_short_pair
     · simp [baseChange_integralDividedPower_eq_zero_of_le s M (hMs d) hks hd]
     · simp [baseChange_integralDividedPower_eq_zero_of_le x M (hMx q) hkx hq]
 
-/-- Conjugating the short-pair root subgroup of `y` by that of `x` produces the three
-additional root factors with parameters `2tu`, `3t²u`, and `3tu²`. Nilpotence of `x` is required
-only when `y` is nilpotent, since otherwise both sides vanish. -/
+/-- Conjugating the short-pair root subgroup of {lean}`y` by that of {lean}`x` produces the three
+additional root factors with parameters $`2tu`, $`3t^2u`, and $`3tu^2`. Nilpotence of {lean}`x` is
+required only when {lean}`y` is nilpotent, since otherwise both sides vanish. -/
 theorem baseChangeExp_conj_of_g2_short_pair
     {x y z w s : A} (M : S) (hxy : x * y = y * x + 2 • z)
     (hxz : x * z = z * x + 3 • w) (hzy : z * y = y * z + 3 • s)

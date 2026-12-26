@@ -7,29 +7,35 @@ module
 
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square roots of unipotent elements
 
-Let `R` be a commutative ring in which `2` is a unit, and let `x` be a nilpotent element of an
-`R`-algebra `A`, which need not be commutative. Then `1 + x` is the square of a polynomial
-expression in `x` with coefficients in `R`. Because the square root is a polynomial in `x`, it
-commutes with everything that commutes with `x`, and it is compatible with any relation of the
-form `a * x = y * a`: then `a * q(x) = q(y) * a` (`SemiconjBy.smeval_right`, with
-`Polynomial.aeval_eq_smeval`). This is what makes it usable for congruences of Gram matrices,
-where the relevant `x` is self-adjoint for a bilinear form.
+Let $`R` be a commutative ring in which $`2` is a unit, and let $`x` be a nilpotent element of an
+$`R`-algebra $`A`, which need not be commutative. Then $`1 + x` is the square of a polynomial
+expression in $`x` with coefficients in $`R`. Because the square root is a polynomial in $`x`, it
+commutes with everything that commutes with $`x`, and it is compatible with any relation of the form
+$`a \cdot x = y \cdot a`: then $`a \cdot q(x) = q(y) \cdot a`
+({name (scope := "TauCeti.Algebra.Polynomial.Semiconj")}`SemiconjBy.smeval_right`, with
+{name (scope := "Mathlib.Algebra.Polynomial.Smeval")}`Polynomial.aeval_eq_smeval`). This is what
+makes it usable for congruences of Gram matrices, where the relevant $`x` is self-adjoint for a
+bilinear form.
 
-The polynomial is obtained by successive approximation in `R[X]`: if `q ≡ 1 (mod X)` and
-`q ^ 2 ≡ 1 + X (mod X^{k+1})`, then the correction `q - ½ X^{k+1} e` by the error term `e` is a
-square root of `1 + X` modulo `X^{k+2}`. Evaluating at `x` kills the error once `x^{k+1} = 0`.
-Mathlib's Newton iteration `Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero` produces roots
-in a commutative algebra; here the algebra is not commutative, and the point is that the square
-root is a polynomial in `x`.
+The polynomial is obtained by successive approximation in $`R[X]`: if
+$`q \equiv 1 (\operatorname{mod}(X))` and $`q^2 \equiv 1 + X(\operatorname{mod}(X)^{k+1})`, then the
+correction $`q - \frac{1}{2} X^{k+1} e` by the error term $`e` is a square root of $`1 + X` modulo
+$`X^{k+2}`. Evaluating at $`x` kills the error once $`x^{k+1} = 0`. Mathlib's Newton iteration
+{name (scope := "Mathlib.Dynamics.Newton")}`Polynomial.existsUnique_nilpotent_sub_and_aeval_eq_zero`
+produces roots in a commutative algebra; here the algebra is not commutative, and the point is that
+the square root is a polynomial in $`x`.
 
 ## Main results
 
-* `IsNilpotent.exists_aeval_sq_eq_one_add`: if `2` is a unit of `R` and `x` is nilpotent, then
-  `(aeval x q) ^ 2 = 1 + x` for some `q : R[X]`.
+* {forward}`IsNilpotent.exists_aeval_sq_eq_one_add`: if $`2` is a unit of $`R` and $`x` is
+  nilpotent, then $`(\operatorname{aeval}(x, q))^2 = 1 + x` for some $`q : R[X]`.
 -/
 
 public section
@@ -40,8 +46,8 @@ namespace IsNilpotent
 
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
-/-- The successive approximations of a square root of `1 + X`: for every `k` there are `q ≡ 1`
-modulo `X` and `e` with `q ^ 2 = 1 + X + X^{k+1} e`. -/
+/-- The successive approximations of a square root of $`1 + X`: for every {lean}`k` there are
+$`q \equiv 1` modulo {name}`X` and $`e` with $`q^2 = 1 + X + X^{k+1} e`. -/
 private theorem exists_sq_eq_one_add_X_add_X_pow_mul (h2 : IsUnit (2 : R)) (k : ℕ) :
     ∃ q e s : R[X], q ^ 2 = 1 + X + X ^ (k + 1) * e ∧ q = 1 + X * s := by
   induction k with
@@ -55,8 +61,9 @@ private theorem exists_sq_eq_one_add_X_add_X_pow_mul (h2 : IsUnit (2 : R)) (k : 
     · linear_combination hq + (-(X ^ (k + 1) * e * q)) * hc' + (-(X ^ (k + 1) * e)) * hs
     · linear_combination hs
 
-/-- **Square roots of unipotent elements.** If `2` is a unit of `R` and `x` is a nilpotent element
-of an `R`-algebra, then `1 + x` is the square of a polynomial in `x`. -/
+/-- *Square roots of unipotent elements.* If $`2` is a unit of {lean}`R` and {lean}`x` is a
+nilpotent element of an {lean}`R`-algebra, then $`1 + x` is the square of a polynomial in {lean}`x`.
+-/
 theorem exists_aeval_sq_eq_one_add (h2 : IsUnit (2 : R)) {x : A} (hx : IsNilpotent x) :
     ∃ q : R[X], aeval x q ^ 2 = 1 + x := by
   obtain ⟨k, hk⟩ := hx

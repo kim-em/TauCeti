@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Nagata
 import Mathlib.RingTheory.Localization.Finiteness
 import TauCeti.RingTheory.Localization.LocalizationLocalization
 
+set_option doc.verso true
+
 /-!
 # Testing the Nagata property on finite algebras
 
@@ -19,7 +21,7 @@ domain algebras. We also show that the local ring of a finite algebra at a prime
 Nagata if the local ring of the base at the contracted prime is Nagata.
 
 Testing finite extension domains requires an injective structure map. Here we apply
-`TauCeti.Ring.isJapanese_iff_forall_isN1_of_finite` to each prime quotient, so the
+{name}`TauCeti.Ring.isJapanese_iff_forall_isN1_of_finite` to each prime quotient, so the
 resulting finite domain algebras over the original ring may have nonzero kernel.
 
 ## References

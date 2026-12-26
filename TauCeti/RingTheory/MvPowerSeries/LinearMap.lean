@@ -10,59 +10,66 @@ public import Mathlib.RingTheory.MvPowerSeries.PiTopology
 
 import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import TauCeti.RingTheory.MvPowerSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps of finite free polynomial modules, read over power series
 
-Let `f` be an `R[X_i : i ∈ σ]`-linear map between the finite free modules `ι →₀ R[X_i]` and
-`κ →₀ R[X_i]`, with `ι` finite. Its matrix has polynomial entries `f (single x 1) y`, and the same
-matrix, with its entries read as power series, defines an `R⟦X_i⟧`-linear map
-`f.toMvPowerSeries` between the modules of functions `ι → R⟦X_i⟧` and `κ → R⟦X_i⟧`:
+Let $`f` be an $`R[X_i : i \in \sigma]`-linear map between the finite free modules
+$`\iota \to_0 R[X_i]` and $`\kappa \to_0 R[X_i]`, with $`\iota` finite. Its matrix has polynomial
+entries $`f(\operatorname{single}(x, 1))(y)`, and the same matrix, with its entries read as power
+series, defines an $`R[\![X_i]\!]`-linear map {forward}`LinearMap.toMvPowerSeries` of $`f` between
+the modules of functions $`\iota \to R[\![X_i]\!]` and $`\kappa \to R[\![X_i]\!]`:
 
-`(f.toMvPowerSeries c) y = ∑ x, f (single x 1) y * c x`
+$`(\operatorname{toMvPowerSeries}(f)(c))(y) = \sum_x f(\operatorname{single}(x, 1))(y) \cdot c(x)`
 
-(`LinearMap.toMvPowerSeries_apply`). This is how the chain complexes of Heegaard Floer theory,
-which are free over polynomial rings in the variables `U_i` and have polynomial matrices, are
-completed over the power series rings `𝔽₂⟦U_i⟧`: a completed chain is an arbitrary function from
-the generators to the power series ring, the direct product of the homogeneous pieces rather than
-their direct sum.
+({forward}`LinearMap.toMvPowerSeries_apply`). This is how the chain complexes of Heegaard Floer
+theory, which are free over polynomial rings in the variables $`U_i` and have polynomial matrices,
+are completed over the power series rings $`\mathbb{F}_2[\![U_i]\!]`: a completed chain is an
+arbitrary function from the generators to the power series ring, the direct product of the
+homogeneous pieces rather than their direct sum.
 
-**Extension.** On polynomial chains read as power series, `f.toMvPowerSeries` is `f`
-(`LinearMap.toMvPowerSeries_coe`).
+*Extension.* On polynomial chains read as power series, {forward}`LinearMap.toMvPowerSeries` of $`f`
+is $`f` ({forward}`LinearMap.toMvPowerSeries_coe`).
 
-**Functoriality.** Reading over power series commutes with composition and preserves the
-identity, zero and sums (`LinearMap.toMvPowerSeries_comp`, `LinearMap.toMvPowerSeries_id`,
-`LinearMap.toMvPowerSeries_zero`, `LinearMap.toMvPowerSeries_add`), and it is injective
-(`LinearMap.toMvPowerSeries_inj`). So every identity between composites of such maps, such as
-`d ∘ d = 0` for a differential (`LinearMap.toMvPowerSeries_comp_self_eq_zero`) or `d' ∘ F = F ∘ d`
-for a chain map, holds over power series exactly when it holds over polynomials. A polynomial
-chain is a cycle of the completed map exactly when it is a cycle of `f`
-(`LinearMap.coe_mem_ker_toMvPowerSeries_iff`).
+*Functoriality.* Reading over power series commutes with composition and preserves the identity,
+zero and sums ({forward}`LinearMap.toMvPowerSeries_comp`, {forward}`LinearMap.toMvPowerSeries_id`,
+{forward}`LinearMap.toMvPowerSeries_zero`, {forward}`LinearMap.toMvPowerSeries_add`), and it is
+injective ({forward}`LinearMap.toMvPowerSeries_inj`). So every identity between composites of such
+maps, such as $`d \circ d = 0` for a differential
+({forward}`LinearMap.toMvPowerSeries_comp_self_eq_zero`) or $`d' \circ F = F \circ d` for a chain
+map, holds over power series exactly when it holds over polynomials. A polynomial chain is a cycle
+of the completed map exactly when it is a cycle of $`f`
+({forward}`LinearMap.coe_mem_ker_toMvPowerSeries_iff`).
 
-**Diagonal maps.** The map `x ↦ m(x) x` multiplying each generator by a polynomial becomes
-multiplication of each coordinate by `m(x)` (`LinearMap.toMvPowerSeries_apply_of_map_single`),
-which is injective when no `m(x)` vanishes and the coefficients have no zero divisors
-(`LinearMap.toMvPowerSeries_injective_of_map_single`).
+*Diagonal maps.* The map $`x \mapsto m(x) x` multiplying each generator by a polynomial becomes
+multiplication of each coordinate by $`m(x)`
+({forward}`LinearMap.toMvPowerSeries_apply_of_map_single`), which is injective when no $`m(x)`
+vanishes and the coefficients have no zero divisors
+({forward}`LinearMap.toMvPowerSeries_injective_of_map_single`).
 
-**Continuity.** For a topological coefficient semiring, with the product topology on power series
-(`MvPowerSeries.WithPiTopology`), `f.toMvPowerSeries` is continuous
-(`LinearMap.continuous_toMvPowerSeries`). Since polynomial chains are dense
-(`MvPowerSeries.WithPiTopology.denseRange_coe_finsupp`), it is the only
-continuous map that agrees with `f` on them when the coefficients are Hausdorff
-(`LinearMap.eq_toMvPowerSeries_of_continuous`): it is the extension of `f` by continuity.
+*Continuity.* For a topological coefficient semiring, with the product topology on power series
+({name}`MvPowerSeries.WithPiTopology.instTopologicalSpace`), {forward}`LinearMap.toMvPowerSeries` of
+$`f` is continuous ({forward}`LinearMap.continuous_toMvPowerSeries`). Since polynomial chains are
+dense ({forward}`MvPowerSeries.WithPiTopology.denseRange_coe_finsupp`), it is the only continuous
+map that agrees with $`f` on them when the coefficients are Hausdorff
+({forward}`LinearMap.eq_toMvPowerSeries_of_continuous`): it is the extension of $`f` by continuity.
 
 ## Main definitions
 
-* `LinearMap.toMvPowerSeries`: a linear map of finite free polynomial modules, with its matrix
-  read over power series.
+* {forward}`LinearMap.toMvPowerSeries`: a linear map of finite free polynomial modules, with its
+  matrix read over power series.
 
 ## Main results
 
-* `LinearMap.toMvPowerSeries_coe`: it extends the polynomial map.
-* `LinearMap.toMvPowerSeries_comp`, `LinearMap.toMvPowerSeries_inj`: it is functorial and
-  injective, so identities between composites transfer in both directions.
-* `LinearMap.continuous_toMvPowerSeries`, `LinearMap.eq_toMvPowerSeries_of_continuous`: it is the
-  unique continuous extension of the polynomial map.
+* {forward}`LinearMap.toMvPowerSeries_coe`: it extends the polynomial map.
+* {forward}`LinearMap.toMvPowerSeries_comp`, {forward}`LinearMap.toMvPowerSeries_inj`: it is
+  functorial and injective, so identities between composites transfer in both directions.
+* {forward}`LinearMap.continuous_toMvPowerSeries`,
+  {forward}`LinearMap.eq_toMvPowerSeries_of_continuous`: it is the unique continuous extension of
+  the polynomial map.
 -/
 
 public section
@@ -75,9 +82,9 @@ open scoped MvPowerSeries.WithPiTopology
 
 variable {σ R ι : Type*} [CommSemiring R] [TopologicalSpace R]
 
-/-- **Polynomial chains are dense.** For finite `ι`, the finitely supported functions
-`ι →₀ R[X_i]`, read coordinatewise as power series, are dense in `ι → R⟦X_i⟧` with the product
-topology. -/
+/-- *Polynomial chains are dense.* For finite {lean}`ι`, the finitely supported functions
+$`\iota \to_0 R[X_i]`, read coordinatewise as power series, are dense in $`\iota \to R[\![X_i]\!]`
+with the product topology. -/
 theorem denseRange_coe_finsupp [Finite ι] :
     DenseRange fun p : ι →₀ MvPolynomial σ R => fun x => (p x : MvPowerSeries σ R) := by
   have h := DenseRange.piMap fun _ : ι => denseRange_toMvPowerSeries (σ := σ) (R := R)
@@ -95,10 +102,10 @@ namespace LinearMap
 variable {σ R : Type*} [CommSemiring R] {ι κ μ : Type*} [Fintype ι]
 
 /-- A polynomial linear map between finite free modules, read over power series: the
-`R⟦X_i⟧`-linear map between the modules of functions to `R⟦X_i⟧` whose matrix has the polynomial
-entries `f (single x 1) y` of the matrix of `f`, read as power series
-(`LinearMap.toMvPowerSeries_apply`). On polynomial chains it is `f`
-(`LinearMap.toMvPowerSeries_coe`). -/
+$`R[\![X_i]\!]`-linear map between the modules of functions to $`R[\![X_i]\!]` whose matrix has the
+polynomial entries $`f(\operatorname{single}(x, 1))(y)` of the matrix of {lean}`f`, read as power
+series ({forward}`LinearMap.toMvPowerSeries_apply`). On polynomial chains it is {lean}`f`
+({forward}`LinearMap.toMvPowerSeries_coe`). -/
 noncomputable def toMvPowerSeries
     (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] κ →₀ MvPolynomial σ R) :
     (ι → MvPowerSeries σ R) →ₗ[MvPowerSeries σ R] κ → MvPowerSeries σ R :=
@@ -106,14 +113,15 @@ noncomputable def toMvPowerSeries
 
 variable (f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] κ →₀ MvPolynomial σ R)
 
-/-- The coordinates of `f.toMvPowerSeries c`: the coordinate at `y` is the sum over `x` of the
-entry `f (single x 1) y` of the matrix of `f` times the coordinate of `c` at `x`. -/
+/-- The coordinates of {lean}`f.toMvPowerSeries c`: the coordinate at {lean}`y` is the sum over $`x`
+of the entry $`f(\operatorname{single}(x, 1))(y)` of the matrix of {lean}`f` times the coordinate of
+{lean}`c` at $`x`. -/
 theorem toMvPowerSeries_apply (c : ι → MvPowerSeries σ R) (y : κ) :
     f.toMvPowerSeries c y = ∑ x, (f (Finsupp.single x 1) y : MvPowerSeries σ R) * c x := by
   simp only [toMvPowerSeries, Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Matrix.of_apply]
 
-/-- **Reading over power series extends the polynomial map.** On a polynomial chain, read as a
-function to power series, `f.toMvPowerSeries` is `f`. -/
+/-- *Reading over power series extends the polynomial map.* On a polynomial chain, read as a
+function to power series, {lean}`f.toMvPowerSeries` is {lean}`f`. -/
 @[simp]
 theorem toMvPowerSeries_coe (p : ι →₀ MvPolynomial σ R) :
     f.toMvPowerSeries (fun x => (p x : MvPowerSeries σ R)) =
@@ -123,14 +131,15 @@ theorem toMvPowerSeries_coe (p : ι →₀ MvPolynomial σ R) :
   simp only [toMvPowerSeries_apply, map_sum, ← Finsupp.smul_single_one _ (p _), map_smul]
   simp [← coeToMvPowerSeries.ringHom_apply, mul_comm]
 
-/-- `f.toMvPowerSeries` sends the basis vector at `x` to the column of the matrix of `f` at `x`. -/
+/-- {lean}`f.toMvPowerSeries` sends the basis vector at {lean}`x` to the column of the matrix of
+{lean}`f` at {lean}`x`. -/
 @[simp]
 theorem toMvPowerSeries_pi_single [DecidableEq ι] (x : ι) :
     f.toMvPowerSeries (Pi.single x 1) =
       fun y => (f (Finsupp.single x 1) y : MvPowerSeries σ R) := by
   rw [← MvPolynomial.coe_one, ← coe_finsupp_single, toMvPowerSeries_coe]
 
-/-- **Reading over power series commutes with composition.** -/
+/-- *Reading over power series commutes with composition.* -/
 @[simp]
 theorem toMvPowerSeries_comp [Fintype κ]
     (g : (κ →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] μ →₀ MvPolynomial σ R) :
@@ -139,7 +148,7 @@ theorem toMvPowerSeries_comp [Fintype κ]
   refine pi_ext' fun x => ext_ring ?_
   simp only [comp_apply, coe_single, toMvPowerSeries_pi_single, toMvPowerSeries_coe]
 
-/-- **Reading over power series preserves the identity.** -/
+/-- *Reading over power series preserves the identity.* -/
 @[simp]
 theorem toMvPowerSeries_id :
     (id : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] ι →₀ MvPolynomial σ R).toMvPowerSeries =
@@ -164,7 +173,7 @@ theorem toMvPowerSeries_add
   LinearMap.ext fun c => funext fun y => by
     simp [toMvPowerSeries_apply, add_mul, Finset.sum_add_distrib]
 
-/-- **Reading over power series is injective.** A polynomial linear map is determined by its
+/-- *Reading over power series is injective.* A polynomial linear map is determined by its
 matrix, whose entries are recovered from the power series ones. -/
 theorem toMvPowerSeries_injective :
     Function.Injective (toMvPowerSeries (σ := σ) (R := R) (ι := ι) (κ := κ)) := by
@@ -188,7 +197,7 @@ theorem toMvPowerSeries_eq_zero_iff : f.toMvPowerSeries = 0 ↔ f = 0 := by
   rw [← toMvPowerSeries_zero, toMvPowerSeries_inj]
 
 /-- A polynomial chain, read as a function to power series, lies in the kernel of
-`f.toMvPowerSeries` exactly when it lies in the kernel of `f`. -/
+{lean}`f.toMvPowerSeries` exactly when it lies in the kernel of {lean}`f`. -/
 theorem coe_mem_ker_toMvPowerSeries_iff {p : ι →₀ MvPolynomial σ R} :
     (fun x => (p x : MvPowerSeries σ R)) ∈ ker f.toMvPowerSeries ↔ p ∈ ker f := by
   rw [mem_ker, mem_ker, toMvPowerSeries_coe, funext_iff, Finsupp.ext_iff]
@@ -207,8 +216,8 @@ section Diagonal
 variable {f : (ι →₀ MvPolynomial σ R) →ₗ[MvPolynomial σ R] ι →₀ MvPolynomial σ R}
   {m : ι → MvPolynomial σ R}
 
-/-- **Diagonal maps.** A polynomial map multiplying each generator `x` by `m(x)` becomes, over
-power series, multiplication of the coordinate at `x` by `m(x)`. -/
+/-- *Diagonal maps.* A polynomial map multiplying each generator $`x` by $`m(x)` becomes, over
+power series, multiplication of the coordinate at $`x` by $`m(x)`. -/
 theorem toMvPowerSeries_apply_of_map_single
     (hf : ∀ x, f (Finsupp.single x 1) = Finsupp.single x (m x)) (c : ι → MvPowerSeries σ R) :
     f.toMvPowerSeries c = fun x => (m x : MvPowerSeries σ R) * c x := by
@@ -244,16 +253,16 @@ open scoped MvPowerSeries.WithPiTopology
 
 variable [TopologicalSpace R]
 
-/-- **Continuity.** With the product topology on power series over a topological semiring, the
-map `f.toMvPowerSeries` is continuous. -/
+/-- *Continuity.* With the product topology on power series over a topological semiring, the
+map {lean}`f.toMvPowerSeries` is continuous. -/
 theorem continuous_toMvPowerSeries [IsTopologicalSemiring R] : Continuous f.toMvPowerSeries := by
   have := MvPowerSeries.WithPiTopology.instIsTopologicalSemiring σ R
   refine continuous_pi fun y => ?_
   simp_rw [toMvPowerSeries_apply]
   exact continuous_finsetSum _ fun x _ => continuous_const.mul (continuous_apply x)
 
-/-- **Uniqueness of the continuous extension.** Over Hausdorff coefficients, a continuous map that
-agrees with `f` on the polynomial chains is `f.toMvPowerSeries`. -/
+/-- *Uniqueness of the continuous extension.* Over Hausdorff coefficients, a continuous map that
+agrees with {lean}`f` on the polynomial chains is {lean}`f.toMvPowerSeries`. -/
 theorem eq_toMvPowerSeries_of_continuous [IsTopologicalSemiring R] [T2Space R]
     {g : (ι → MvPowerSeries σ R) → κ → MvPowerSeries σ R} (hg : Continuous g)
     (h : ∀ p : ι →₀ MvPolynomial σ R,

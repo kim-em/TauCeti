@@ -8,89 +8,102 @@ module
 public import TauCeti.LinearAlgebra.Matrix.Sigma0.Disc
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Affine
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.WeightCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slash actions on functions analytic on residue discs
 
-Let `O` be a commutative ring (the integers `𝒪_v` of a local field), `I` an ideal in its Jacobson
-radical, and `A` a restricted automorphy factor for `Σ₀(I)` on the unit Tate algebra
-`R⟨z₁, …, z_k⟩` (`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor`), for instance the automorphy
-factor of an analytic weight (`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor`). Its slash
-operators `f ↦ f|γ = j γ · f(w γ)` act on functions analytic on the closed unit polydisc.
+Let $`O` be a commutative ring (the integers $`\mathcal{O}_v` of a local field), $`I` an ideal in
+its Jacobson radical, and $`A` a restricted automorphy factor for $`\Sigma_0(I)` on the unit Tate
+algebra $`R\langle z_1, \ldots, z_k\rangle`
+({name}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor`), for instance the automorphy factor of an
+analytic weight ({name}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor`). Its slash operators
+$`f \mapsto f|\gamma = j \gamma \cdot f(w \gamma)` act on functions analytic on the closed unit
+polydisc.
 
-Fix a regular `π ∈ O` and a centre `s(D) ∈ O` of each residue disc `D ∈ O ⧸ (π)`. A function
-analytic on each disc of radius `|π|` is a family `(f_D)_D` of elements of `R⟨z⟩`, with `f_D` the
-function in the coordinate `w` of the chart `z = s(D) + π w` of `D`; for `O = 𝒪_v` and `π = ϖ_vˢ`
-this models the functions analytic on the union of the polydiscs of radius `|ϖ_v|ˢ` about the
-points of `𝒪_v`, as a finite product of Tate algebras. In these coordinates `γ ∈ Σ₀(I)` maps the
-disc `D` into the disc `γ D` by the local matrix `γ_D` (`TauCeti.Matrix.sigma0DiscMatrix`), and
-the slash action is
+Fix a regular $`\pi \in O` and a centre $`s(D) \in O` of each residue disc $`D \in O / (\pi)`. A
+function analytic on each disc of radius $`|\pi|` is a family $`(f_D)_D` of elements of
+$`R\langle z\rangle`, with $`f_D` the function in the coordinate $`w` of the chart
+$`z = s(D) + \pi w` of $`D`; for $`O = \mathcal{O}_v` and $`\pi = \varpi_v^s` this models the
+functions analytic on the union of the polydiscs of radius $`|\varpi_v|^s` about the points of
+$`\mathcal{O}_v`, as a finite product of Tate algebras. In these coordinates
+$`\gamma \in \Sigma_0(I)` maps the disc $`D` into the disc $`\gamma D` by the local matrix
+$`\gamma_D` ({name}`TauCeti.Matrix.sigma0DiscMatrix`), and the slash action is
 
-`(f|γ)_D = f_{γ D} | γ_D`
+$`(f|\gamma)_D = f_{\gamma D} | \gamma_D`
 
-(`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash`). The cocycle law of the local
-matrices makes it a right action of `Σ₀(I)` by continuous `R`-linear maps. An element `γ` with
-unit determinant maps distinct discs to distinct discs, while one with determinant in `(π)` maps
-them all into one (`TauCeti.Matrix.sigma0DiscMap_eq_of_det_mem`); then each `f_D|γ` reads the
-single factor `f_{γ D}`, and the operator is not a permutation of the factors.
+({forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash`). The cocycle law of the
+local matrices makes it a right action of $`\Sigma_0(I)` by continuous $`R`-linear maps. An element
+$`\gamma` with unit determinant maps distinct discs to distinct discs, while one with determinant in
+$`(\pi)` maps them all into one ({name}`TauCeti.Matrix.sigma0DiscMap_eq_of_det_mem`); then each
+$`f_D|\gamma` reads the single factor $`f_{\gamma D}`, and the operator is not a permutation of the
+factors.
 
-The slash operators of the charts `g_D = !![π, s(D); 0, 1]` restrict a function on the unit
-polydisc to the discs (`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs`); for an analytic
-weight the chart factors are one and this is the substitution `z = s(D) + π w`. Restriction is
-equivariant (`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs_slash`). Likewise the
-refinement of the discs of `π` to the discs of `π π'`
-(`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs`) is equivariant and compatible
-with restriction: the slash actions commute with change of radius and refinement of the disc cover.
+The slash operators of the charts $`g_D = \begin{pmatrix} \pi & s(D) \\ 0 & 1 \end{pmatrix}`
+restrict a function on the unit polydisc to the discs
+({forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs`); for an analytic weight the
+chart factors are one and this is the substitution $`z = s(D) + \pi w`. Restriction is equivariant
+({forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs_slash`). Likewise the refinement
+of the discs of $`\pi` to the discs of $`\pi \pi'`
+({forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs`) is equivariant and
+compatible with restriction: the slash actions commute with change of radius and refinement of the
+disc cover.
 
 For an analytic weight, the chart of a disc acts by the affine substitution
-`zᵢ = σᵢ(s(D)) + σᵢ(π) wᵢ`
-(`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_slash_sigma0Chart_apply`). When no
-`σᵢ(π)` is a zero divisor of `R`, as when `R` is a field and every `σᵢ(π) ≠ 0`, this
-substitution is injective, so a function on the unit polydisc is determined by its restriction to
-any single disc, and restriction to the discs is injective. Likewise refinement of the disc cover
-is injective when no `σᵢ(π')` is a zero divisor, and both restrictions do not increase norms.
-Under the same hypothesis on `π`, restriction is not surjective once there are two discs: a
-function that is nonzero on one disc and zero on all the others is analytic on each disc of radius
-`|π|` but is not the restriction of a function on the closed unit polydisc.
+$`z_i = \sigma_i(s(D)) + \sigma_i(\pi) w_i`
+({forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_slash_sigma0Chart_apply`). When no
+$`\sigma_i(\pi)` is a zero divisor of $`R`, as when $`R` is a field and every
+$`\sigma_i(\pi) \ne 0`, this substitution is injective, so a function on the unit polydisc is
+determined by its restriction to any single disc, and restriction to the discs is injective.
+Likewise refinement of the disc cover is injective when no $`\sigma_i(\pi')` is a zero divisor, and
+both restrictions do not increase norms. Under the same hypothesis on $`\pi`, restriction is not
+surjective once there are two discs: a function that is nonzero on one disc and zero on all the
+others is analytic on each disc of radius $`|\pi|` but is not the restriction of a function on the
+closed unit polydisc.
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash`: the right action of `Σ₀(I)` on
-  the functions analytic on each residue disc of radius `|π|`.
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs`: restriction from the unit polydisc
-  to the residue discs.
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs`: restriction from the discs of
-  `π` to the discs of `π π'`.
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash`: the right action of
+  $`\Sigma_0(I)` on the functions analytic on each residue disc of radius $`|\pi|`.
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs`: restriction from the unit
+  polydisc to the residue discs.
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs`: restriction from the
+  discs of $`\pi` to the discs of $`\pi \pi'`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash_apply`: `(f|γ)_D = f_{γ D} | γ_D`.
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash_mul_apply`: the right action law.
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.norm_discSlash_apply_le`: the bound by the
-  norms of the local factors.
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs_slash`,
-  `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs_discSlash`,
-  `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs_toDiscs`: equivariance and
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash_apply`:
+  $`(f|\gamma)_D = f_{\gamma D} | \gamma_D`.
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.discSlash_mul_apply`: the right action
+  law.
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.norm_discSlash_apply_le`: the bound by
+  the norms of the local factors.
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs_slash`,
+  {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs_discSlash`,
+  {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.refineDiscs_toDiscs`: equivariance and
   compatibility of the restrictions.
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.factor_sigma0DiscMatrix`: when the chart factors
-  are one, the factor of `γ_D` is the factor of `γ` restricted to `D`.
-* `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.norm_refineDiscs_apply_le`: the bound of
-  refinement by the norms of the refining chart factors.
-* `TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_toDiscs_injective`,
-  `TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_refineDiscs_injective`: for an analytic
-  weight, restriction to the discs and refinement of the disc cover are injective.
-* `TauCeti.MvPowerSeries.AnalyticWeight.single_notMem_range_automorphyFactor_toDiscs`: when no
-  `σᵢ(π)` is a zero divisor, a nonzero function supported on one of several discs is not the
-  restriction of a function on the unit polydisc.
-* `TauCeti.MvPowerSeries.AnalyticWeight.norm_automorphyFactor_refineDiscs_apply_le`: for an
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.factor_sigma0DiscMatrix`: when the
+  chart factors are one, the factor of $`\gamma_D` is the factor of $`\gamma` restricted to $`D`.
+* {forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.norm_refineDiscs_apply_le`: the bound
+  of refinement by the norms of the refining chart factors.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_toDiscs_injective`,
+  {forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_refineDiscs_injective`: for an
+  analytic weight, restriction to the discs and refinement of the disc cover are injective.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.single_notMem_range_automorphyFactor_toDiscs`: when
+  no $`\sigma_i(\pi)` is a zero divisor, a nonzero function supported on one of several discs is not
+  the restriction of a function on the unit polydisc.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.norm_automorphyFactor_refineDiscs_apply_le`: for an
   analytic weight, refinement does not increase norms.
-* `TauCeti.MvPowerSeries.AnalyticWeight.factor_sigma0Chart`,
-  `TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_subst_sigma0Chart`: for an analytic weight
-  the charts act by the substitution `zᵢ = σᵢ(x) + σᵢ(π) wᵢ` with factor one.
+* {forward}`TauCeti.MvPowerSeries.AnalyticWeight.factor_sigma0Chart`,
+  {forward}`TauCeti.MvPowerSeries.AnalyticWeight.automorphyFactor_subst_sigma0Chart`: for an
+  analytic weight the charts act by the substitution $`z_i = \sigma_i(x) + \sigma_i(\pi) w_i` with
+  factor one.
 
 ## References
 
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois representations*, LMS Lecture Note
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois representations_, LMS Lecture Note
   Ser. 320 (2007), 59–120, §10.
 -/
 
@@ -112,11 +125,12 @@ section DiscSlash
 variable {π : O} (hπ : IsRegular π) (s : O ⧸ Ideal.span {π} → O)
   (hs : ∀ a, Ideal.Quotient.mk (Ideal.span {π}) (s a) = a)
 
-/-- The **slash action on functions analytic on the residue discs** of radius `|π|`: for a family
-`f = (f_D)_D` of functions on the discs `D ∈ O ⧸ (π)`, each in the coordinate of the chart
-`z = s(D) + π w`, `(f|γ)_D = f_{γ D} | γ_D`, where `γ_D` is the local matrix of `γ` at `D`
-(`TauCeti.Matrix.sigma0DiscMatrix`). It is a right action of `Σ₀(I)` by continuous `R`-linear
-maps, written as a monoid homomorphism out of `Σ₀(I)ᵐᵒᵖ`. -/
+/-- The *slash action on functions analytic on the residue discs* of radius $`|\pi|`: for a family
+$`f = (f_D)_D` of functions on the discs $`D \in O / (\pi)`, each in the coordinate of the chart
+$`z = s(D) + \pi w`, $`(f|\gamma)_D = f_{\gamma D} | \gamma_D`, where $`\gamma_D` is the local
+matrix of $`\gamma` at $`D` ({name}`TauCeti.Matrix.sigma0DiscMatrix`). It is a right action of
+$`\Sigma_0(I)` by continuous {lean}`R`-linear maps, written as a monoid homomorphism out of
+$`\Sigma_0(I)^{mop}`. -/
 noncomputable def discSlash :
     (sigma0Submonoid I hI)ᵐᵒᵖ →*
       ((O ⧸ Ideal.span {π} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) →L[R]
@@ -129,7 +143,7 @@ noncomputable def discSlash :
   map_mul' γ δ := ContinuousLinearMap.ext fun f ↦ funext fun a ↦ by
     simp [sigma0DiscMap_mul, sigma0DiscMatrix_mul s hs hπ]
 
-/-- **The slash formula on residue discs** `(f|γ)_D = f_{γ D} | γ_D`. -/
+/-- *The slash formula on residue discs* $`(f|\gamma)_D = f_{\gamma D} | \gamma_D`. -/
 @[simp]
 theorem discSlash_apply (γ : sigma0Submonoid I hI)
     (f : O ⧸ Ideal.span {π} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ))
@@ -138,7 +152,7 @@ theorem discSlash_apply (γ : sigma0Submonoid I hI)
       A.slash (op (sigma0DiscMatrix π s hs γ a)) (f (sigma0DiscMap _ γ a)) :=
   (rfl)
 
-/-- **The right action law** `(f|γ)|δ = f|(γ δ)` on residue discs. -/
+/-- *The right action law* $`(f|\gamma)|\delta = f|(\gamma \delta)` on residue discs. -/
 theorem discSlash_mul_apply (γ δ : sigma0Submonoid I hI)
     (f : O ⧸ Ideal.span {π} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
     A.discSlash hπ s hs (op (γ * δ)) f =
@@ -146,7 +160,7 @@ theorem discSlash_mul_apply (γ δ : sigma0Submonoid I hI)
   rw [op_mul, MonoidHom.map_mul, mul_apply_eq_comp]
 
 /-- The slash operators on finitely many residue discs are bounded by the norms of the local
-factors: if every `‖j(γ_D)‖ ≤ C`, then `‖f|γ‖ ≤ C ‖f‖`. -/
+factors: if every $`\|j(\gamma_D)\| \le C`, then $`\|f|\gamma\| \le C \|f\|`. -/
 theorem norm_discSlash_apply_le [Fintype (O ⧸ Ideal.span {π})] (γ : sigma0Submonoid I hI)
     {C : ℝ} (hC : 0 ≤ C) (h : ∀ a, ‖A.factor (sigma0DiscMatrix π s hs γ a)‖ ≤ C)
     (f : O ⧸ Ideal.span {π} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
@@ -162,10 +176,12 @@ section ToDiscs
 
 variable {π : O} (s : O ⧸ Ideal.span {π} → O)
 
-/-- **Restriction to the residue discs** of radius `|π|`: a function `f` on the closed unit polydisc
-is sent to the family `(f|g_D)_D` of its slashes by the charts `g_D = !![π, s(D); 0, 1]`. When the
-chart factors are one, as for an analytic weight, `f|g_D` is the substitution `z = s(D) + π w`
-(`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs_apply_of_factor_sigma0Chart`). -/
+/-- *Restriction to the residue discs* of radius $`|\pi|`: a function $`f` on the closed unit
+polydisc is sent to the family $`(f|g_D)_D` of its slashes by the charts
+$`g_D = \begin{pmatrix} \pi & s(D) \\ 0 & 1 \end{pmatrix}`. When the chart factors are one, as for
+an analytic weight, $`f|g_D` is the substitution $`z = s(D) + \pi w`
+({forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.toDiscs_apply_of_factor_sigma0Chart`).
+-/
 noncomputable def toDiscs :
     (IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) →L[R]
       (O ⧸ Ideal.span {π} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :=
@@ -185,7 +201,8 @@ theorem toDiscs_apply_of_factor_sigma0Chart {a : O ⧸ Ideal.span {π}}
       restrictedAnalyticSubst (A.subst (sigma0Chart π (s a))) (A.norm_subst_le _) f := by
   rw [toDiscs_apply, slash_apply, h, one_mul]
 
-/-- **Restriction to the residue discs is equivariant**: `(f|γ)|_D = (f|_{γ D})|γ_D`. -/
+/-- *Restriction to the residue discs is equivariant*: $`(f|\gamma)|_D = (f|_{\gamma D})|\gamma_D`.
+-/
 theorem toDiscs_slash (hπ : IsRegular π)
     (hs : ∀ a, Ideal.Quotient.mk (Ideal.span {π}) (s a) = a) (γ : sigma0Submonoid I hI)
     (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
@@ -203,8 +220,8 @@ theorem norm_toDiscs_apply_le [Fintype (O ⧸ Ideal.span {π})] {C : ℝ} (hC : 
     rw [toDiscs_apply]
     exact (A.norm_slash_apply_le _ _).trans (mul_le_mul_of_nonneg_right (h a) (norm_nonneg f))
 
-/-- **The factor of a local matrix** is the factor of `γ` restricted to the disc: when the chart
-factors are one, `j(γ_D)(w) = j(γ)(s(D) + π w)`. -/
+/-- *The factor of a local matrix* is the factor of {lean}`γ` restricted to the disc: when the chart
+factors are one, $`j(\gamma_D)(w) = j(\gamma)(s(D) + \pi w)`. -/
 theorem factor_sigma0DiscMatrix (hs : ∀ a, Ideal.Quotient.mk (Ideal.span {π}) (s a) = a)
     (h : ∀ a, A.factor (sigma0Chart π (s a)) = 1) (γ : sigma0Submonoid I hI)
     (a : O ⧸ Ideal.span {π}) :
@@ -223,9 +240,10 @@ variable {π : O} (π' : O) (s : O ⧸ Ideal.span {π} → O)
   (s' : O ⧸ Ideal.span {π * π'} → O)
   (hs' : ∀ b, Ideal.Quotient.mk (Ideal.span {π * π'}) (s' b) = b)
 
-/-- **Refinement of the disc cover**: a family of functions on the residue discs of radius `|π|` is
-restricted to the residue discs of radius `|π π'|`, the function on a disc `E` being that on the
-disc `D ⊇ E` slashed by the refining chart of `E` in `D` (`TauCeti.Matrix.sigma0RefineChart`). -/
+/-- *Refinement of the disc cover*: a family of functions on the residue discs of radius $`|\pi|` is
+restricted to the residue discs of radius $`|\pi \pi'|`, the function on a disc $`E` being that on
+the disc $`D \supseteq E` slashed by the refining chart of $`E` in $`D`
+({name}`TauCeti.Matrix.sigma0RefineChart`). -/
 noncomputable def refineDiscs :
     (O ⧸ Ideal.span {π} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) →L[R]
       (O ⧸ Ideal.span {π * π'} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :=
@@ -244,7 +262,8 @@ theorem refineDiscs_apply
           (Ideal.span_singleton_le_span_singleton.2 (dvd_mul_right π π')) b)) :=
   (rfl)
 
-/-- Restricting to the discs of `π` and then refining is restricting to the discs of `π π'`. -/
+/-- Restricting to the discs of {lean}`π` and then refining is restricting to the discs of
+$`\pi \pi'`. -/
 theorem refineDiscs_toDiscs (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
     A.refineDiscs π' s hs s' hs' (A.toDiscs s f) = A.toDiscs s' f :=
   funext fun b ↦ by
@@ -252,7 +271,7 @@ theorem refineDiscs_toDiscs (f : IsRestricted.subring (R := R) fun _ : Fin k ↦
       sigma0Chart_mul_sigma0RefineChart]
 
 /-- Refinement of a finite disc cover is bounded by the norms of the refining chart factors: if
-every `‖j(h_E)‖ ≤ C`, then `‖f|_{π π'}‖ ≤ C ‖f‖`. -/
+every $`\|j(h_E)\| \le C`, then $`\|f|_{\pi \pi'}\| \le C \|f\|`. -/
 theorem norm_refineDiscs_apply_le [Fintype (O ⧸ Ideal.span {π})]
     [Fintype (O ⧸ Ideal.span {π * π'})] {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ b, ‖A.factor (sigma0RefineChart π π' s hs s' hs' b)‖ ≤ C)
@@ -263,8 +282,8 @@ theorem norm_refineDiscs_apply_le [Fintype (O ⧸ Ideal.span {π})]
     exact (A.norm_slash_apply_le _ _).trans
       (mul_le_mul (h b) (norm_le_pi_norm f _) (norm_nonneg _) hC)
 
-/-- **Refinement of the disc cover is equivariant** for the slash actions on the discs of `π` and
-of `π π'`. -/
+/-- *Refinement of the disc cover is equivariant* for the slash actions on the discs of {lean}`π`
+and of $`\pi \pi'`. -/
 theorem refineDiscs_discSlash (hπ : IsRegular π) (hπ' : IsRegular π')
     (γ : sigma0Submonoid I hI)
     (f : O ⧸ Ideal.span {π} → IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
@@ -285,14 +304,15 @@ variable {σ : Fin k → O →+* R} {r : Fin k → ℝ} [∀ i, Fact (0 < r i)] 
   (hσ : ∀ i x, ‖σ i x‖ ≤ 1) (hσI : ∀ i, ∀ y ∈ I, ‖σ i y‖ ≤ r i) (hr : ∀ i, r i < 1)
 
 omit [NormOneClass R] in
-/-- The analytic factor of a chart `!![π, x; 0, 1]` is one. -/
+/-- The analytic factor of a chart {lean}`!![π, x; 0, 1]` is one. -/
 @[simp]
 theorem factor_sigma0Chart (π x : O) : κ.factor hσI (sigma0Chart (hI := hI) π x) = 1 := by
   rw [κ.factor_eq_algebraMap_of_lowerLeft_eq_zero hσI (by simp)]
   have hu : sigma0LowerRightUnit (sigma0Chart (hI := hI) π x) = 1 := Units.ext (by simp)
   rw [hu, map_one, map_one]
 
-/-- The substitution of a chart `!![π, x; 0, 1]` is the affine map `zᵢ = σᵢ(x) + σᵢ(π) wᵢ`. -/
+/-- The substitution of a chart {lean}`!![π, x; 0, 1]` is the affine map
+$`z_i = \sigma_i(x) + \sigma_i(\pi) w_i`. -/
 theorem automorphyFactor_subst_sigma0Chart (π x : O) (i : Fin k) :
     (κ.automorphyFactor (hI := hI) hσ hσI hr).subst (sigma0Chart π x) i =
       σ i π • ⟨X i, isRestricted_monomial _ (Finsupp.single i 1) 1⟩ + algebraMap R _ (σ i x) := by
@@ -307,8 +327,8 @@ theorem norm_automorphyFactor_toDiscs_apply_le {π : O} [Fintype (O ⧸ Ideal.sp
   simpa using (κ.automorphyFactor (hI := hI) hσ hσI hr).norm_toDiscs_apply_le s zero_le_one
     (fun a ↦ by simp) f
 
-/-- For an analytic weight, the slash operator of a chart `!![π, x; 0, 1]` is the affine
-substitution `zᵢ = σᵢ(x) + σᵢ(π) wᵢ`. -/
+/-- For an analytic weight, the slash operator of a chart {lean}`!![π, x; 0, 1]` is the affine
+substitution $`z_i = \sigma_i(x) + \sigma_i(\pi) w_i`. -/
 theorem automorphyFactor_slash_sigma0Chart_apply (π x : O)
     (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :
     (κ.automorphyFactor hσ hσI hr).slash (op (sigma0Chart (hI := hI) π x)) f =
@@ -319,8 +339,8 @@ theorem automorphyFactor_slash_sigma0Chart_apply (π x : O)
   refine restrictedAnalyticSubst_congr (funext fun i ↦ ?_) f
   rw [automorphyFactor_subst_sigma0Chart, Algebra.smul_def, add_comm]
 
-/-- For an analytic weight, the slash operator of a chart `!![π, x; 0, 1]` is injective when no
-`σᵢ(π)` is a zero divisor of `R`. -/
+/-- For an analytic weight, the slash operator of a chart {lean}`!![π, x; 0, 1]` is injective when
+no $`\sigma_i(\pi)` is a zero divisor of {lean}`R`. -/
 theorem automorphyFactor_slash_sigma0Chart_injective {π : O}
     (hπ : ∀ i, σ i π ∈ nonZeroDivisors R) (x : O) :
     Function.Injective
@@ -328,27 +348,27 @@ theorem automorphyFactor_slash_sigma0Chart_injective {π : O}
   fun f g hfg ↦ restrictedAffine_injective _ _ _ _ hπ <| by
     simpa only [automorphyFactor_slash_sigma0Chart_apply] using hfg
 
-/-- **Restriction to one residue disc is injective** for an analytic weight when no `σᵢ(π)` is a
-zero divisor of `R`: a function on the closed unit polydisc is determined by its restriction to
-any single disc of radius `|π|`. -/
+/-- *Restriction to one residue disc is injective* for an analytic weight when no $`\sigma_i(\pi)`
+is a zero divisor of {lean}`R`: a function on the closed unit polydisc is determined by its
+restriction to any single disc of radius $`|\pi|`. -/
 theorem automorphyFactor_toDiscs_apply_injective {π : O} (hπ : ∀ i, σ i π ∈ nonZeroDivisors R)
     (s : O ⧸ Ideal.span {π} → O) (a : O ⧸ Ideal.span {π}) :
     Function.Injective fun f ↦ (κ.automorphyFactor (hI := hI) hσ hσI hr).toDiscs s f a :=
   fun f g hfg ↦ κ.automorphyFactor_slash_sigma0Chart_injective hσ hσI hr hπ (s a) <| by
     simpa only [RestrictedAutomorphyFactor.toDiscs_apply] using hfg
 
-/-- **Restriction to the residue discs is injective** for an analytic weight when no `σᵢ(π)` is a
-zero divisor of `R`. -/
+/-- *Restriction to the residue discs is injective* for an analytic weight when no $`\sigma_i(\pi)`
+is a zero divisor of {lean}`R`. -/
 theorem automorphyFactor_toDiscs_injective {π : O} (hπ : ∀ i, σ i π ∈ nonZeroDivisors R)
     (s : O ⧸ Ideal.span {π} → O) :
     Function.Injective ((κ.automorphyFactor (hI := hI) hσ hσI hr).toDiscs s) :=
   fun _ _ hfg ↦ κ.automorphyFactor_toDiscs_apply_injective hσ hσI hr hπ s 0 (congrFun hfg 0)
 
-/-- **Restriction to the residue discs is not surjective** once there are two discs, when no
-`σᵢ(π)` is a zero divisor of `R`: a nonzero function on one disc of radius `|π|`, extended by zero
-to the others, is not the restriction of a function on the closed unit polydisc. For `O = ℤ₃` and
-`π = 3`, the function equal to `1` on `3ℤ₃` and to `0` on the other two discs is analytic on each
-disc, but not on the unit disc. -/
+/-- *Restriction to the residue discs is not surjective* once there are two discs, when no
+$`\sigma_i(\pi)` is a zero divisor of {lean}`R`: a nonzero function on one disc of radius $`|\pi|`,
+extended by zero to the others, is not the restriction of a function on the closed unit polydisc.
+For $`O = \mathbb{Z}_3` and $`\pi = 3`, the function equal to $`1` on $`3\mathbb{Z}_3` and to $`0`
+on the other two discs is analytic on each disc, but not on the unit disc. -/
 theorem single_notMem_range_automorphyFactor_toDiscs {π : O}
     (hπ : ∀ i, σ i π ∈ nonZeroDivisors R) (s : O ⧸ Ideal.span {π} → O)
     [DecidableEq (O ⧸ Ideal.span {π})] {a b : O ⧸ Ideal.span {π}} (hab : a ≠ b)
@@ -371,9 +391,9 @@ theorem norm_automorphyFactor_refineDiscs_apply_le {π : O} (π' : O)
   simpa using (κ.automorphyFactor (hI := hI) hσ hσI hr).norm_refineDiscs_apply_le π' s hs s' hs'
     zero_le_one (fun b ↦ by simp [sigma0RefineChart_def]) f
 
-/-- **Refinement of the disc cover is injective** for an analytic weight when no `σᵢ(π')` is a
-zero divisor of `R`: a function on the discs of radius `|π|` is determined by its restriction to
-the discs of radius `|π π'|`. -/
+/-- *Refinement of the disc cover is injective* for an analytic weight when no $`\sigma_i(\pi')` is
+a zero divisor of {lean}`R`: a function on the discs of radius $`|\pi|` is determined by its
+restriction to the discs of radius $`|\pi \pi'|`. -/
 theorem automorphyFactor_refineDiscs_injective {π π' : O}
     (hπ' : ∀ i, σ i π' ∈ nonZeroDivisors R) (s : O ⧸ Ideal.span {π} → O)
     (hs : ∀ a, Ideal.Quotient.mk (Ideal.span {π}) (s a) = a) (s' : O ⧸ Ideal.span {π * π'} → O)
@@ -389,8 +409,8 @@ theorem automorphyFactor_refineDiscs_injective {π π' : O}
     sigma0RefineChart_def] at hb
   exact κ.automorphyFactor_slash_sigma0Chart_injective hσ hσI hr hπ' _ hb
 
-/-- For an analytic weight whose character is bounded by `C`, the slash operators on finitely many
-residue discs are bounded by `C ‖N‖`, where `N` is the expansion of the weight. -/
+/-- For an analytic weight whose character is bounded by {name}`C`, the slash operators on finitely
+many residue discs are bounded by $`C \|N\|`, where $`N` is the expansion of the weight. -/
 theorem norm_automorphyFactor_discSlash_apply_le {π : O} [Fintype (O ⧸ Ideal.span {π})]
     (hπ : IsRegular π) (s : O ⧸ Ideal.span {π} → O)
     (hs : ∀ a, Ideal.Quotient.mk (Ideal.span {π}) (s a) = a) {C : ℝ} (hn : ∀ u, ‖κ.char u‖ ≤ C)

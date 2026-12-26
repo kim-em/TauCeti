@@ -7,37 +7,44 @@ module
 
 public import TauCeti.Dynamics.PeriodicPts.PeriodicPair
 public import TauCeti.RingTheory.NovikovSeries.OrbitZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit logarithm as a sum over fixed points
 
-Let `f : α → α` be a map and let `x i` be points of least periods `d i > 0`, one on each periodic
-orbit of `f`. A *fixed-point labelling* assigns to every pair `(n, y)` with `n > 0` and
-`f^[n] y = y` an exponent `c (n, y)` and an integer sign `s (n, y)`. Suppose that the labelling is
-compatible with the orbits: the `k`-fold iterate of the orbit of `x i`, read at any of its points
-`f^[j] (x i)`, has exponent `k • γ i` and sign `ε i k`. Then the orbit logarithm
-(`TauCeti.NovikovSeries.orbitLog`) of the classes `γ i` with the signs `ε` is the fixed-point sum
+Let $`f : \alpha \to \alpha` be a map and let $`x(i)` be points of least periods $`d(i) > 0`, one on
+each periodic orbit of $`f`. A _fixed-point labelling_ assigns to every pair $`(n, y)` with $`n > 0`
+and $`f^n y = y` an exponent $`c(n, y)` and an integer sign $`s(n, y)`. Suppose that the labelling
+is compatible with the orbits: the $`k`-fold iterate of the orbit of $`x(i)`, read at any of its
+points $`f^j (x i)`, has exponent $`k \cdot \gamma i` and sign $`\varepsilon i k`. Then the orbit
+logarithm ({name}`TauCeti.NovikovSeries.orbitLog`) of the classes $`\gamma i` with the signs
+$`\varepsilon` is the fixed-point sum
 
-`∑_{n > 0} ∑_{f^[n] y = y} s (n, y) / n · e^(c (n, y))`
+$`\sum_{n > 0} \sum_{f^n y = y} s (n, y) / n \cdot e^{c (n, y)}`
 
-(`TauCeti.NovikovSeries.hasSum_single_div_orbitLog`). Indeed the pairs `(n, y)` are the pairs
-`(d i * k, f^[j] (x i))` with `k ≥ 1` and `j < d i`, each exactly once
-(`Function.periodicPairEquiv`), and the `d i` points of the `i`-th orbit together contribute
-`d i / (d i * k) = 1 / k` (`TauCeti.NovikovSeries.hasSum_orbitLog_sigma_fin`).
+({forward}`TauCeti.NovikovSeries.hasSum_single_div_orbitLog`). Indeed the pairs $`(n, y)` are the
+pairs $`(d(i) \cdot k, f^j(x(i)))` with $`k \ge 1` and $`j < d(i)`, each exactly once
+({name}`Function.periodicPairEquiv`), and the $`d(i)` points of the $`i`-th orbit together
+contribute $`d(i) / (d(i) \cdot k) = 1 / k`
+({name}`TauCeti.NovikovSeries.hasSum_orbitLog_sigma_fin`).
 
 The exponents may be the homology classes of the closed orbits of a suspension flow, as for the
-mapping tori of `TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`, or any finer or
-coarser labels of the periodic points that multiply along covers, such as the torsion labels of
-the periodic points of a linear map of a torus (`Matrix.torsionLabel`).
+mapping tori of
+{name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Zeta")}`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`,
+or any finer or coarser labels of the periodic points that multiply along covers, such as the
+torsion labels of the periodic points of a linear map of a torus
+({name (scope := "TauCeti.Dynamics.TorusAutomorphism.Torsion.Basic")}`Matrix.torsionLabel`).
 
 ## Main results
 
-* `TauCeti.NovikovSeries.hasSum_single_div_orbitLog`: the fixed-point terms of an orbit-compatible
-  labelling sum to the orbit logarithm.
+* {forward}`TauCeti.NovikovSeries.hasSum_single_div_orbitLog`: the fixed-point terms of an
+  orbit-compatible labelling sum to the orbit logarithm.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -52,13 +59,13 @@ namespace TauCeti.NovikovSeries
 variable {α ι H : Type*} [AddCommMonoid H] {N : H →+ ℝ} {f : α → α} {x : ι → α} {d : ι → ℕ}
   {γ : ι → H} (K : Type*) [CommRing K] [Algebra ℚ K]
 
-/-- **The fixed points of the iterates sum to the orbit logarithm.** Let `x i` be points of least
-periods `d i > 0` such that every periodic point of `f` lies on the orbit of exactly one `x i`, and
-let `γ i` be exponents of positive period, only finitely many below each cutoff. Label each pair
-`(n, y)` with `n > 0` and `f^[n] y = y` by an exponent `c (n, y)` and a sign `s (n, y)`, such that
-the pair `(d i * k, f^[j] (x i))` has exponent `k • γ i` and sign `ε i k` for `k ≥ 1`. Then the
-terms `s (n, y) / n · e^(c (n, y))` sum to the orbit logarithm of the classes `γ i` with the signs
-`ε`. -/
+/-- *The fixed points of the iterates sum to the orbit logarithm.* Let $`x(i)` be points of least
+periods $`d(i) > 0` such that every periodic point of {lean}`f` lies on the orbit of exactly one
+$`x(i)`, and let $`\gamma i` be exponents of positive period, only finitely many below each cutoff.
+Label each pair $`(n, y)` with $`n > 0` and $`f^n y = y` by an exponent $`c(n, y)` and a sign
+$`s(n, y)`, such that the pair $`(d(i) \cdot k, f^j(x(i)))` has exponent $`k \cdot \gamma i` and
+sign $`\varepsilon i k` for $`k \ge 1`. Then the terms $`s (n, y) / n \cdot e^{c (n, y)}` sum to the
+orbit logarithm of the classes $`\gamma i` with the signs {lean}`ε`. -/
 theorem hasSum_single_div_orbitLog (hmin : ∀ i, minimalPeriod f (x i) = d i) (hd : ∀ i, 0 < d i)
     (hrep : ∀ y ∈ periodicPts f, ∃! i, ∃ j, f^[j] (x i) = y) (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i ↦ N (γ i)) cofinite atTop)

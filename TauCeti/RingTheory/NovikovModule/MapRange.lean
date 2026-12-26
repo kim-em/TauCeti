@@ -8,69 +8,79 @@ module
 public import TauCeti.RingTheory.NovikovModule.Tensor.Basic
 public import TauCeti.RingTheory.NovikovModule.Topology
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the coefficients of completed combinations
 
-A ring homomorphism `ρ : R →+* R'` acts on completed combinations coefficientwise:
-`NovikovModule.mapRange ρ a` has coefficient `ρ (a(s))` at every generator `s`. Since `ρ` sends
-`0` to `0`, the nonzero coefficients of the result lie among those of `a`, so it is again finite
-above every potential threshold. The result is a `ρ`-semilinear map
-`NovikovModule R F →ₛₗ[ρ] NovikovModule R' F` which keeps every potential cutoff, hence is
-continuous, and keeps every homogeneous piece.
+A ring homomorphism $`\rho` from $`R` to $`R'` acts on completed combinations coefficientwise:
+$`\operatorname{mapRange}(\rho, a)` has coefficient $`\rho (a(s))` at every generator $`s`. Since
+$`\rho` sends $`0` to $`0`, the nonzero coefficients of the result lie among those of $`a`, so it is
+again finite above every potential threshold. The result is a $`\rho`-semilinear map from
+$`\operatorname{NovikovModule}(R, F)` to $`\operatorname{NovikovModule}(R', F)` which keeps every
+potential cutoff, hence is continuous, and keeps every homogeneous piece.
 
-Coefficient change is compatible with the operations given by supported kernels and with
-completed tensor products. Applying `ρ` to the coefficients of a kernel `m` gives a kernel `ρ ∘ m`
-with the same potential bound, and
+Coefficient change is compatible with the operations given by supported kernels and with completed
+tensor products. Applying $`\rho` to the coefficients of a kernel $`m` gives a kernel
+$`\rho \circ m` with the same potential bound, and
 
-* `mapRange ρ (kernelMap m a) = kernelMap (ρ ∘ m) (mapRange ρ a)`
-  (`NovikovModule.mapRange_kernelMap`),
-* `mapRange ρ (kernelProduct n a b) = kernelProduct (ρ ∘ n) (mapRange ρ a) (mapRange ρ b)`
-  (`NovikovModule.mapRange_kernelProduct`),
-* `ρ (kernelComp m m') = kernelComp (ρ ∘ m) (ρ ∘ m')` (`NovikovModule.map_kernelComp`),
-* `mapRange ρ (tensor a b) = tensor (mapRange ρ a) (mapRange ρ b)`
-  (`NovikovModule.mapRange_tensor`).
+* $`\operatorname{mapRange}(\rho, \operatorname{kernelMap}(m, a)) = \operatorname{kernelMap}(\rho \circ m, \operatorname{mapRange}(\rho, a))`
+  ({forward (full := TauCeti.NovikovModule.mapRange_kernelMap)}`NovikovModule.mapRange_kernelMap`),
+* $`\operatorname{mapRange}(\rho, \operatorname{kernelProduct}(n, a, b)) = \operatorname{kernelProduct}(\rho \circ n, \operatorname{mapRange}(\rho, a), \operatorname{mapRange}(\rho, b))`
+  ({forward (full := TauCeti.NovikovModule.mapRange_kernelProduct)}`NovikovModule.mapRange_kernelProduct`),
+* $`\rho(\operatorname{kernelComp}(m, m')) = \operatorname{kernelComp}(\rho \circ m, \rho \circ m')`
+  ({forward (full := TauCeti.NovikovModule.map_kernelComp)}`NovikovModule.map_kernelComp`),
+* $`\operatorname{mapRange}(\rho, \operatorname{tensor}(a, b)) = \operatorname{tensor}(\operatorname{mapRange}(\rho, a), \operatorname{mapRange}(\rho, b))`
+  ({forward (full := TauCeti.NovikovModule.mapRange_tensor)}`NovikovModule.mapRange_tensor`).
 
-Every coefficient here is a sum with finitely many nonzero terms, which is what lets `ρ` pass
-through it. Consequently every identity between kernels proved over `R`, such as `δ ∘ δ = 0`,
-the Leibniz rule or a chain homotopy equation, holds for the transported kernels over `R'`, and
-the coefficient change intertwines the corresponding chain-level operations.
+Every coefficient here is a sum with finitely many nonzero terms, which is what lets $`\rho` pass
+through it. Consequently every identity between kernels proved over $`R`, such as
+$`\delta \circ \delta = 0`, the Leibniz rule or a chain homotopy equation, holds for the transported
+kernels over $`R'`, and the coefficient change intertwines the corresponding chain-level operations.
 
-On a finite union of torsors under a group `H` with equivariant potential, the lift coordinates
-of `mapRange ρ a` are the coordinates of `a` with `ρ` applied to every coefficient
-(`NovikovModule.coordinates_mapRange`). Hence coefficient change is semilinear over the
-coefficient change `NovikovSeries.mapRingHom ρ` of Novikov rings
-(`NovikovModule.novikovMapRange`) and sends each basis vector of chosen lifts to the
-corresponding basis vector (`NovikovModule.mapRange_basis`), so it is the semilinear map
-determined by these bases.
+On a finite union of torsors under a group $`H` with equivariant potential, the lift coordinates of
+$`\operatorname{mapRange}(\rho, a)` are the coordinates of $`a` with $`\rho` applied to every
+coefficient
+({forward (full := TauCeti.NovikovModule.coordinates_mapRange)}`NovikovModule.coordinates_mapRange`).
+Hence coefficient change is semilinear over the coefficient change of Novikov rings along $`\rho`
+({name (full := TauCeti.NovikovSeries.mapRingHom)}`NovikovSeries.mapRingHom`),
+({forward (full := TauCeti.NovikovModule.novikovMapRange)}`NovikovModule.novikovMapRange`) and sends
+each basis vector of chosen lifts to the corresponding basis vector
+({forward (full := TauCeti.NovikovModule.mapRange_basis)}`NovikovModule.mapRange_basis`), so it is
+the semilinear map determined by these bases.
 
-In Floer theory these are the coefficient changes between counts over `ℤ`, their reductions
-over `ℤ/2` and their rational images. Signed counts of rigid moduli spaces give integral kernels,
-their reductions modulo two are the unoriented counts, and their images in `ℚ` are what is
-compared with rational virtual counts and with rational Gromov–Witten invariants.
+In Floer theory these are the coefficient changes between counts over $`\mathbb{Z}`, their
+reductions over $`\mathbb{Z}/2` and their rational images. Signed counts of rigid moduli spaces give
+integral kernels, their reductions modulo two are the unoriented counts, and their images in
+$`\mathbb{Q}` are what is compared with rational virtual counts and with rational Gromov–Witten
+invariants.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.mapRange`: the coefficientwise image of a completed combination under a
-  ring homomorphism.
-* `TauCeti.NovikovModule.novikovMapRange`: the same map on a finite union of torsors, as a
+* {forward}`TauCeti.NovikovModule.mapRange`: the coefficientwise image of a completed combination
+  under a ring homomorphism.
+* {forward}`TauCeti.NovikovModule.novikovMapRange`: the same map on a finite union of torsors, as a
   semilinear map over the coefficient change of Novikov rings.
 
 ## Main results
 
-* `TauCeti.NovikovModule.mapRange_injective`, `TauCeti.NovikovModule.mapRange_surjective`:
-  coefficient change along an injective or surjective ring homomorphism is injective or
-  surjective.
-* `TauCeti.NovikovModule.continuous_mapRange`: coefficient change is continuous.
-* `TauCeti.NovikovModule.mapRange_kernelMap`, `TauCeti.NovikovModule.mapRange_kernelProduct`,
-  `TauCeti.NovikovModule.map_kernelComp`: compatibility with kernel maps, kernel products and
-  composition of kernels.
-* `TauCeti.NovikovModule.coordinates_mapRange`, `TauCeti.NovikovModule.mapRange_basis`:
-  coefficient change in lift coordinates and on bases of lifts.
+* {forward}`TauCeti.NovikovModule.mapRange_injective`,
+  {forward}`TauCeti.NovikovModule.mapRange_surjective`: coefficient change along an injective or
+  surjective ring homomorphism is injective or surjective.
+* {forward}`TauCeti.NovikovModule.continuous_mapRange`: coefficient change is continuous.
+* {forward}`TauCeti.NovikovModule.mapRange_kernelMap`,
+  {forward}`TauCeti.NovikovModule.mapRange_kernelProduct`,
+  {forward}`TauCeti.NovikovModule.map_kernelComp`: compatibility with kernel maps, kernel products
+  and composition of kernels.
+* {forward}`TauCeti.NovikovModule.coordinates_mapRange`,
+  {forward}`TauCeti.NovikovModule.mapRange_basis`: coefficient change in lift coordinates and on
+  bases of lifts.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*,
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_,
   IAS/Park City Math. Ser. 7 (1999), 143–229, on Floer complexes over Novikov rings with
   coefficients in an arbitrary ring.
 -/
@@ -91,14 +101,15 @@ section Semiring
 
 variable [Semiring R] [Semiring R'] [Semiring R''] {F : S → ℝ}
 
-/-- Applying a function vanishing at `0` to the coefficients of a completed combination gives a
+/-- Applying a function vanishing at $`0` to the coefficients of a completed combination gives a
 completed combination: its nonzero coefficients lie among those of the original one. -/
 theorem comp_mem {f : R → R'} (hf : f 0 = 0) {a : S → R} (ha : a ∈ NovikovModule R F) :
     f ∘ a ∈ NovikovModule R' F :=
   mem_iff.2 fun C => (mem_iff.1 ha C).subset fun s hs => ⟨fun h => hs.1 (by simp [h, hf]), hs.2⟩
 
-/-- The coefficient change of completed combinations along a ring homomorphism `ρ`: the
-coefficient of `mapRange ρ a` at a generator `s` is `ρ (a(s))`. It is semilinear over `ρ`. -/
+/-- The coefficient change of completed combinations along a ring homomorphism {lean}`ρ`: the
+coefficient of $`\operatorname{mapRange}(\rho, a)` at a generator $`s` is $`\rho (a(s))`. It is
+semilinear over {lean}`ρ`. -/
 def mapRange (ρ : R →+* R') : NovikovModule R F →ₛₗ[ρ] NovikovModule R' F where
   toFun a := ⟨ρ ∘ a.val, comp_mem (map_zero ρ) a.property⟩
   map_add' a b := Subtype.ext <| funext fun s => map_add ρ (a.val s) (b.val s)
@@ -127,7 +138,7 @@ theorem mapRange_injective {ρ : R →+* R'} (hρ : Injective ρ) :
   fun a b h => Subtype.ext <| funext fun s => hρ (by simpa using congrArg (·.val s) h)
 
 /-- Coefficient change along a surjective ring homomorphism is surjective: a completed combination
-over `R'` lifts coefficientwise, keeping the zero coefficients zero. -/
+over {lean}`R'` lifts coefficientwise, keeping the zero coefficients zero. -/
 theorem mapRange_surjective {ρ : R →+* R'} (hρ : Surjective ρ) :
     Surjective (mapRange (F := F) ρ) := by
   classical
@@ -174,9 +185,9 @@ section KernelMap
 
 variable {F₁ : S₁ → ℝ} {F₂ : S₂ → ℝ} {F₀ : S₀ → ℝ} {C C' : ℝ} (ρ : R →+* R')
 
-/-- **Coefficient change of a kernel map.** Changing the coefficients of the image of `a` under
-the map of a kernel `m` is the same as applying the map of the kernel `ρ ∘ m` to the coefficient
-change of `a`. The transported kernel may be given any potential bound. -/
+/-- *Coefficient change of a kernel map.* Changing the coefficients of the image of {lean}`a` under
+the map of a kernel {lean}`m` is the same as applying the map of the kernel $`\rho \circ m` to the
+coefficient change of {lean}`a`. The transported kernel may be given any potential bound. -/
 theorem mapRange_kernelMap {m : S₁ → S₀ → R}
     (hm : ∀ p₁ p₀, m p₁ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + C) (hmfin : ∀ p₁, m p₁ ∈ NovikovModule R F₀)
     (hm' : ∀ p₁ p₀, ρ (m p₁ p₀) ≠ 0 → F₀ p₀ ≤ F₁ p₁ + C')
@@ -187,8 +198,9 @@ theorem mapRange_kernelMap {m : S₁ → S₀ → R}
   rw [map_finsum ρ (finite_support_mul_kernelMap hm a p₀)]
   simp only [map_mul]
 
-/-- **Coefficient change of a composite kernel.** If `m` has completed output at `p₁` and `m'`
-is supported, then the image of the composite kernel is the composite of the image kernels. -/
+/-- *Coefficient change of a composite kernel.* If {lean}`m` has completed output at {lean}`p₁` and
+{lean}`m'` is supported, then the image of the composite kernel is the composite of the image
+kernels. -/
 theorem map_kernelComp {m : S₁ → S₀ → R} {m' : S₀ → S₂ → R} {p₁ : S₁} {p₂ : S₂}
     (hmfin : m p₁ ∈ NovikovModule R F₀) (hm' : ∀ p₀, m' p₀ p₂ ≠ 0 → F₂ p₂ ≤ F₀ p₀ + C') :
     ρ (kernelComp m m' p₁ p₂) =
@@ -206,9 +218,9 @@ section CommSemiring
 variable [CommSemiring R] [CommSemiring R'] {F₁ : S₁ → ℝ} {F₂ : S₂ → ℝ} {F₀ : S₀ → ℝ}
   {C C' : ℝ} (ρ : R →+* R')
 
-/-- **Coefficient change of a kernel product.** Changing the coefficients of the product of `a`
-and `b` given by a kernel `n` is the same as multiplying their coefficient changes with the
-kernel `ρ ∘ n`. The transported kernel may be given any potential bound. -/
+/-- *Coefficient change of a kernel product.* Changing the coefficients of the product of {lean}`a`
+and {lean}`b` given by a kernel {lean}`n` is the same as multiplying their coefficient changes with
+the kernel $`\rho \circ n`. The transported kernel may be given any potential bound. -/
 theorem mapRange_kernelProduct {n : S₁ → S₂ → S₀ → R}
     (hn : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C)
     (hfin : ∀ p₁ p₂, n p₁ p₂ ∈ NovikovModule R F₀)
@@ -236,8 +248,8 @@ section Ring
 
 variable [Ring R] [Ring R'] {F : S → ℝ} (ρ : R →+* R')
 
-/-- Coefficient change keeps every potential cutoff: a combination vanishing above `C` is sent to
-a combination vanishing above `C`. -/
+/-- Coefficient change keeps every potential cutoff: a combination vanishing above {lean}`C` is sent
+to a combination vanishing above {lean}`C`. -/
 theorem mapRange_mem_potentialFiltration {C : ℝ} {a : NovikovModule R F}
     (ha : a ∈ potentialFiltration R F C) : mapRange ρ a ∈ potentialFiltration R' F C :=
   mem_potentialFiltration.2 fun s hs => by simp [mem_potentialFiltration.1 ha s hs]
@@ -266,7 +278,7 @@ theorem coordinates_mapRange (r : ∀ i, P i) (a : NovikovModule R F) (i : ι) :
   simp
 
 /-- Coefficient change is semilinear for the Novikov module structures of
-`TauCeti.NovikovModule.module`, over the coefficient change of Novikov rings. -/
+{name}`TauCeti.NovikovModule.module`, over the coefficient change of Novikov rings. -/
 theorem mapRange_smul (β : NovikovSeries R H N) (a : NovikovModule R F) :
     letI := module (R := R) hF
     letI := module (R := R') hF
@@ -280,8 +292,9 @@ theorem mapRange_smul (β : NovikovSeries R H N) (a : NovikovModule R F) :
   simp only [coordinates_smul, Pi.smul_apply, smul_eq_mul, map_mul, coordinates_mapRange]
 
 /-- Coefficient change on a finite union of torsors, as a semilinear map over the coefficient
-change `NovikovSeries.mapRingHom ρ` of Novikov rings, for the Novikov module structures of
-`TauCeti.NovikovModule.module`. -/
+change of Novikov rings along {lean}`ρ`, for the Novikov module structures of
+{name}`TauCeti.NovikovModule.module`. The ring homomorphism is
+{name (full := TauCeti.NovikovSeries.mapRingHom)}`NovikovSeries.mapRingHom`. -/
 def novikovMapRange :
     letI := module (R := R) hF
     letI := module (R := R') hF
@@ -300,8 +313,9 @@ theorem novikovMapRange_apply (a : NovikovModule R F) :
   (rfl)
 
 /-- Coefficient change sends each basis vector of chosen lifts to the basis vector of the same
-lifts. Together with `TauCeti.NovikovModule.novikovMapRange`, this says that coefficient change
-is the `NovikovSeries.mapRingHom ρ`-semilinear map determined by these bases. -/
+lifts. Together with {name}`TauCeti.NovikovModule.novikovMapRange`, this says that coefficient
+change is the map determined by these bases that is semilinear over
+{name (full := TauCeti.NovikovSeries.mapRingHom)}`NovikovSeries.mapRingHom` along {lean}`ρ`. -/
 @[simp]
 theorem mapRange_basis (r : ∀ i, P i) (i : ι) :
     mapRange ρ (basis (R := R) hF r i) = basis (R := R') hF r i := by

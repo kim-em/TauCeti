@@ -7,21 +7,25 @@ module
 
 public import TauCeti.RingTheory.Node.Basic
 public import Mathlib.Algebra.Ring.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The hyperbola `x² - y² = a` as a node chart
+# The hyperbola $`x^2 - y^2 = a` as a node chart
 
-When `2` is invertible in `R`, the change of coordinates `u = x - y`, `v = x + y` turns the
-hyperbola `x² - y² = a` into the node chart `uv = a`, with inverse `x = (u + v) / 2`,
-`y = (v - u) / 2`. So `R[x, y] ⧸ (x² - y² - a)` is a node chart over `R` itself: for a discrete
-valuation ring `R` with uniformizer `π`, the curve `x² - y² = π` is the chart `uv = π`, with
-no extension of the base needed.
+When $`2` is invertible in $`R`, the change of coordinates $`u = x - y`, $`v = x + y` turns the
+hyperbola $`x^2 - y^2 = a` into the node chart $`uv = a`, with inverse $`x = (u + v) / 2`,
+$`y = (v - u) / 2`. So $`R[x, y] / (x^2 - y^2 - a)` is a node chart over $`R` itself: for a discrete
+valuation ring $`R` with uniformizer $`\pi`, the curve $`x^2 - y^2 = \pi` is the chart $`uv = \pi`,
+with no extension of the base needed.
 
 ## Main results
 
-* `TauCeti.NodeAlgebra.equivQuotientSqSubSq`: the isomorphism
-  `R[u, v] ⧸ (uv - a) ≃ₐ[R] R[x, y] ⧸ (x² - y² - a)` sending `u ↦ x - y` and `v ↦ x + y`, with
-  inverse `x ↦ (u + v) / 2`, `y ↦ (v - u) / 2` (`TauCeti.NodeAlgebra.equivQuotientSqSubSq_symm_mk`).
+* {forward}`TauCeti.NodeAlgebra.equivQuotientSqSubSq`: the isomorphism of $`R`-algebras
+  $`R[u, v] / (uv - a) \simeq_{R} R[x, y] / (x^2 - y^2 - a)` sending $`u \mapsto x - y` and
+  $`v \mapsto x + y`, with inverse $`x \mapsto (u + v) / 2`, $`y \mapsto (v - u) / 2`
+  ({forward}`TauCeti.NodeAlgebra.equivQuotientSqSubSq_symm_mk`).
 
 ## References
 
@@ -39,12 +43,12 @@ open MvPolynomial
 
 variable {R : Type*} [CommRing R] (a : R) [Invertible (2 : R)]
 
-/-- The point `x = (u + v) / 2`, `y = (v - u) / 2` of the node chart `uv = a`. -/
+/-- The point $`x = (u + v) / 2`, $`y = (v - u) / 2` of the node chart $`uv = a`. -/
 private abbrev hyperbolaCoord : Fin 2 → NodeAlgebra R a :=
   ![algebraMap R _ ⅟2 * (coord a 0 + coord a 1), algebraMap R _ ⅟2 * (coord a 1 - coord a 0)]
 
-/-- The coordinate change `x = (u + v) / 2`, `y = (v - u) / 2` from the hyperbola
-`x² - y² = a` to the node chart `uv = a`. -/
+/-- The coordinate change $`x = (u + v) / 2`, $`y = (v - u) / 2` from the hyperbola
+$`x^2 - y^2 = a` to the node chart $`uv = a`. -/
 private def ofQuotientSqSubSq :
     (MvPolynomial (Fin 2) R ⧸ Ideal.span {X 0 ^ 2 - X 1 ^ 2 - C a}) →ₐ[R] NodeAlgebra R a :=
   Ideal.Quotient.liftₐ _ (aeval (hyperbolaCoord a))
@@ -64,9 +68,9 @@ private lemma ofQuotientSqSubSq_mk (p : MvPolynomial (Fin 2) R) :
     ofQuotientSqSubSq a (Ideal.Quotient.mk _ p) = aeval (hyperbolaCoord a) p :=
   Ideal.Quotient.liftₐ_apply _ _ _ _
 
-/-- **The hyperbola `x² - y² = a` is a node chart**: when `2` is invertible in `R`, the
-coordinates `u = x - y` and `v = x + y` identify `R[u, v] ⧸ (uv - a)` with
-`R[x, y] ⧸ (x² - y² - a)`. -/
+/-- *The hyperbola $`x^2 - y^2 = a` is a node chart*: when $`2` is invertible in {lean}`R`, the
+coordinates $`u = x - y` and $`v = x + y` identify $`R[u, v] / (uv - a)` with
+$`R[x, y] / (x^2 - y^2 - a)`. -/
 def equivQuotientSqSubSq :
     NodeAlgebra R a ≃ₐ[R] MvPolynomial (Fin 2) R ⧸ Ideal.span {X 0 ^ 2 - X 1 ^ 2 - C a} :=
   AlgEquiv.ofAlgHom
@@ -99,19 +103,19 @@ def equivQuotientSqSubSq :
           Matrix.cons_val_zero, Matrix.cons_val_one, AlgHom.coe_id, id_eq]
         linear_combination coord a 1 * h₂)
 
-/-- The isomorphism sends `u` to `x - y`. -/
+/-- The isomorphism sends $`u` to $`x - y`. -/
 @[simp]
 theorem equivQuotientSqSubSq_coord_zero :
     equivQuotientSqSubSq a (coord a 0) = Ideal.Quotient.mk _ (X 0 - X 1) := by
   rw [equivQuotientSqSubSq, AlgEquiv.ofAlgHom_apply, lift_coord_zero]
 
-/-- The isomorphism sends `v` to `x + y`. -/
+/-- The isomorphism sends $`v` to $`x + y`. -/
 @[simp]
 theorem equivQuotientSqSubSq_coord_one :
     equivQuotientSqSubSq a (coord a 1) = Ideal.Quotient.mk _ (X 0 + X 1) := by
   rw [equivQuotientSqSubSq, AlgEquiv.ofAlgHom_apply, lift_coord_one]
 
-/-- The inverse isomorphism evaluates a polynomial at `x = (u + v) / 2` and `y = (v - u) / 2`. -/
+/-- The inverse isomorphism evaluates a polynomial at $`x = (u + v) / 2` and $`y = (v - u) / 2`. -/
 @[simp]
 theorem equivQuotientSqSubSq_symm_mk (p : MvPolynomial (Fin 2) R) :
     (equivQuotientSqSubSq a).symm (Ideal.Quotient.mk _ p) =

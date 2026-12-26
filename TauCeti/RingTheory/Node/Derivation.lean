@@ -8,12 +8,14 @@ module
 public import Mathlib.Algebra.MvPolynomial.Derivation
 public import TauCeti.RingTheory.Node.Basic
 
+set_option doc.verso true
+
 /-!
 # Derivations of the nodal equation
 
-For `B = R[x,y]/(xy-a)` and any `B`-module `M`, an `R`-derivation from `B` to `M` is
-determined by its values `u` and `v` on `x` and `y`. The equation imposes precisely
-`y • u + x • v = 0`. This calculation gives the
+For $`B = R[x,y]/(xy-a)` and any $`B`-module $`M`, an $`R`-derivation from $`B` to $`M` is
+determined by its values $`u` and $`v` on $`x` and $`y`. The equation imposes precisely
+$`y \cdot u + x \cdot v = 0`. This calculation gives the
 Jacobian relation used in the presentation of the relative differentials of a node.
 
 The statement holds over any commutative coefficient ring and for any smoothing parameter.
@@ -52,8 +54,8 @@ private theorem polynomialScalarTower
   change ((mk a) (r • p)) • m = r • ((mk a) p • m)
   rw [map_smul, smul_assoc]
 
-/-- The pairs of possible values in `M` of an `R`-derivation on the two coordinates of
-`xy=a`. -/
+/-- The pairs of possible values in {lean}`M` of an {lean}`R`-derivation on the two coordinates of
+$`xy=a`. -/
 def DerivationValues : Submodule (NodeAlgebra R a) ((Fin 2) → M) :=
   LinearMap.ker ({
       toFun := fun u ↦ coord a 1 • u 0 + coord a 0 • u 1
@@ -65,8 +67,8 @@ def DerivationValues : Submodule (NodeAlgebra R a) ((Fin 2) → M) :=
       : ((Fin 2) → M) →ₗ[NodeAlgebra R a] M)
 
 omit [Module R M] [IsScalarTower R (NodeAlgebra R a) M] in
-/-- A pair belongs to `DerivationValues` exactly when it satisfies the differentiated
-equation `yu+xv=0`. -/
+/-- A pair belongs to {name}`DerivationValues` exactly when it satisfies the differentiated
+equation $`yu+xv=0`. -/
 @[simp]
 lemma mem_derivationValues_iff (u : (Fin 2) → M) :
     u ∈ DerivationValues a ↔ coord a 1 • u 0 + coord a 0 • u 1 = 0 :=
@@ -74,7 +76,7 @@ lemma mem_derivationValues_iff (u : (Fin 2) → M) :
 
 omit [IsScalarTower R (NodeAlgebra R a) M] in
 variable {a} in
-/-- The coordinate values of any derivation satisfy the Jacobian relation of `xy = a`. -/
+/-- The coordinate values of any derivation satisfy the Jacobian relation of $`xy = a`. -/
 @[simp]
 theorem _root_.Derivation.coord_one_smul_apply_coord_zero_add_coord_zero_smul_apply_coord_one
     (D : Derivation R (NodeAlgebra R a) M) :
@@ -162,7 +164,7 @@ private lemma derivationOfValues_coord (u : DerivationValues (M := M) a) (i : Fi
   exact MvPolynomial.mkDerivation_X R u.val i
 
 omit [IsScalarTower R (NodeAlgebra R a) M] in
-/-- An `R`-derivation of the nodal algebra is uniquely determined by its values on the two
+/-- An {lean}`R`-derivation of the nodal algebra is uniquely determined by its values on the two
 coordinates. -/
 @[ext]
 theorem derivation_ext {D E : Derivation R (NodeAlgebra R a) M}
@@ -171,8 +173,8 @@ theorem derivation_ext {D E : Derivation R (NodeAlgebra R a) M}
   rintro _ ⟨i, rfl⟩
   exact h i
 
-/-- Derivations of `R[x,y]/(xy-a)` into any module are linearly equivalent to pairs of
-values satisfying `y • u + x • v = 0`. -/
+/-- Derivations of $`R[x,y]/(xy-a)` into any module are linearly equivalent to pairs of
+values satisfying $`y \cdot u + x \cdot v = 0`. -/
 def derivationEquivValues :
     Derivation R (NodeAlgebra R a) M ≃ₗ[NodeAlgebra R a]
       DerivationValues (M := M) a where

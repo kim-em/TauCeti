@@ -7,21 +7,24 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.RingTheory.Norm.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm along a line and the reversed characteristic polynomial
 
-For an `R`-algebra `S`, possibly noncommutative, with a finite basis `b` and an element `w : S`,
-the norm of `1 - t w` is the reversed characteristic polynomial `det (1 - X M)` evaluated at `t`,
-where `M` is the matrix of left multiplication by `w`. This turns the norm restricted to the line
-`t ↦ 1 - t w` into a polynomial in `t` whose low-degree coefficients are known: its constant term
-is `1` (`Matrix.eval_charpolyRev`) and its linear coefficient is `-tr M`
-(`Matrix.coeff_charpolyRev_eq_neg_trace`).
+For an $`R`-algebra $`S`, possibly noncommutative, with a finite basis $`b` and an element $`w : S`,
+the norm of $`1 - t w` is the reversed characteristic polynomial $`\det(1 - X(M))` evaluated at
+$`t`, where $`M` is the matrix of left multiplication by $`w`. This turns the norm restricted to the
+line $`t \mapsto 1 - t w` into a polynomial in $`t` whose low-degree coefficients are known: its
+constant term is $`1` ({name}`Matrix.eval_charpolyRev`) and its linear coefficient is
+$`-\operatorname{tr} M` ({name}`Matrix.coeff_charpolyRev_eq_neg_trace`).
 
 ## Main results
 
-* `TauCeti.Algebra.eval_charpolyRev_leftMulMatrix`: along the line `t ↦ 1 - t w`, the norm is
-  the reversed characteristic polynomial of multiplication by `w`.
+* {forward}`TauCeti.Algebra.eval_charpolyRev_leftMulMatrix`: along the line $`t \mapsto 1 - t w`,
+  the norm is the reversed characteristic polynomial of multiplication by $`w`.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace TauCeti
 
 variable {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
 
-/-- The norm along the line `t ↦ 1 - t w` is the reversed characteristic polynomial
-`det (1 - X M)` of the matrix `M` of left multiplication by `w`, evaluated at `t`. -/
+/-- The norm along the line $`t \mapsto 1 - t w` is the reversed characteristic polynomial
+$`\det(1 - X(M))` of the matrix $`M` of left multiplication by {lean}`w`, evaluated at {lean}`t`. -/
 theorem Algebra.eval_charpolyRev_leftMulMatrix {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι R S) (w : S) (t : R) :
     (Algebra.leftMulMatrix b w).charpolyRev.eval t = Algebra.norm R (1 - t • w) := by

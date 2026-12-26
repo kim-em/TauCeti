@@ -9,74 +9,81 @@ public import TauCeti.RingTheory.NovikovSeries.Equiv
 public import TauCeti.RingTheory.NovikovSeries.FiniteIndex
 public import TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion
 public import TauCeti.RingTheory.NovikovSeries.ReidemeisterTorsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity complex of a finite cover
 
-Let `D` be an index-graded matrix of Novikov series on the deck group `H` of an abelian covering,
-for an even index character `ψ : H →+ ℤ` and a deck transformation `g` whose index divides every
+Let $`D` be an index-graded matrix of Novikov series on the deck group $`H` of an abelian covering,
+for an even index character `ψ : H →+ ℤ` and a deck transformation $`g` whose index divides every
 index, and let `parityComplex ψ g deg D` be its finite parity complex over the Novikov series on
-`K = ker ψ` (`TauCeti.NovikovSeries.parityComplex`). A subgroup `H'` of finite index of `H` is the
-deck group of the covering over an intermediate finite cover, whose sheets are the cosets
-`H ⧸ H'`. This file constructs the Floer–Novikov matrix of that finite cover and identifies its
-parity complex and its torsion.
+$`K = \ker \psi` ({name}`TauCeti.NovikovSeries.parityComplex`). A subgroup $`H'` of finite index of
+$`H` is the deck group of the covering over an intermediate finite cover, whose sheets are the
+cosets $`H / H'`. This file constructs the Floer–Novikov matrix of that finite cover and identifies
+its parity complex and its torsion.
 
-**The lift.** Along a basis `β` of `Nov(R, H, N)` over the Novikov series on `H'`, the lift of `D`
-(`TauCeti.NovikovSeries.coverMatrix`) has the generators `(i, q)` of the cover, a generator `i`
-on the sheet `q`, and the entry at `(i, a)`, `(k, b)` the coordinate at `β b` of `D i k * β a`.
-For the monomial basis `e^(s q)` of coset representatives
-(`TauCeti.NovikovSeries.cosetBasis`), its coefficient at a deck transformation `h` of the cover is
-`(D i k).coeff (s b + h - s a)` (`TauCeti.NovikovSeries.coeff_leftMulMatrix_cosetBasis`): it
-counts the trajectories from the lift `e^(s a) · i` to the lift `e^h · e^(s b) · k`. The lift is
-multiplicative (`TauCeti.NovikovSeries.coverMatrix_mul`), so it squares to zero with `D`, and when
-the representatives have index `0` its entries have the degrees of the entries of `D` for the
-restriction of `ψ` to `H'` (`TauCeti.NovikovSeries.coverMatrix_mem_gradeBy`).
+*The lift.* Along a basis $`\beta` of `Nov(R, H, N)` over the Novikov series on $`H'`, the lift of
+$`D` ({forward}`TauCeti.NovikovSeries.coverMatrix`) has the generators $`(i, q)` of the cover, a
+generator $`i` on the sheet $`q`, and the entry at $`(i, a)`, $`(k, b)` the coordinate at $`\beta b`
+of $`D(i, k) \cdot \beta(a)`. For the monomial basis $`e^{s q}` of coset representatives
+({name}`TauCeti.NovikovSeries.cosetBasis`), its coefficient at a deck transformation $`h` of the
+cover is `(D i k).coeff (s b + h - s a)`
+({name}`TauCeti.NovikovSeries.coeff_leftMulMatrix_cosetBasis`): it counts the trajectories from the
+lift $`e^{s a} \cdot i` to the lift $`e^h \cdot e^{s b} \cdot k`. The lift is multiplicative
+({forward}`TauCeti.NovikovSeries.coverMatrix_mul`), so it squares to zero with $`D`, and when the
+representatives have index $`0` its entries have the degrees of the entries of $`D` for the
+restriction of $`\psi` to $`H'` ({forward}`TauCeti.NovikovSeries.coverMatrix_mem_gradeBy`).
 
-**Its parity matrix.** Suppose `g ∈ H'`. Then every coset of `H'` meets `K`, and the inclusion of
-`K` identifies the cosets of `K' = H' ∩ K` in `K` with the sheets
-(`AddMonoidHom.kerQuotientEquiv`). Choose representatives `t q ∈ K` of the cosets of `K'` and use
-them as representatives of the sheets. The cover has the index character `ψ` restricted to `H'`
-and the generator `g`, and its parity complex lives over the Novikov series on the deck
-transformations of index `0` of the cover, which are the elements of `K'`
-(`TauCeti.NovikovSeries.coverKerEquiv`). Read there, the parity matrix of the lift of `D` is the
-lift of the parity matrix of `D` along the monomial basis `e^(t q)` of the Novikov series on `K`
-over those on `K'` (`TauCeti.NovikovSeries.map_domCongr_parityMatrix_coverMatrix`): moving to
-degree `0` by the deck monomial `e^(-(d / ψ g) g)` commutes with taking coordinates on the sheets,
-because `g` is a deck transformation of the cover and the representatives have index `0`.
+*Its parity matrix.* Suppose $`g \in H'`. Then every coset of $`H'` meets $`K`, and the inclusion of
+$`K` identifies the cosets of $`K' = H' \cap K` in $`K` with the sheets
+({name}`AddMonoidHom.kerQuotientEquiv`). Choose representatives $`t q \in K` of the cosets of $`K'`
+and use them as representatives of the sheets. The cover has the index character $`\psi` restricted
+to $`H'` and the generator $`g`, and its parity complex lives over the Novikov series on the deck
+transformations of index $`0` of the cover, which are the elements of $`K'`
+({forward}`TauCeti.NovikovSeries.coverKerEquiv`). Read there, the parity matrix of the lift of $`D`
+is the lift of the parity matrix of $`D` along the monomial basis $`e^{t q}` of the Novikov series
+on $`K` over those on $`K'`
+({forward}`TauCeti.NovikovSeries.map_domCongr_parityMatrix_coverMatrix`): moving to degree $`0` by
+the deck monomial $`e^{-(d / \psi g) g}` commutes with taking coordinates on the sheets, because
+$`g` is a deck transformation of the cover and the representatives have index $`0`.
 
-**Its torsion.** The parity complex of the cover is therefore the restriction of scalars of the
-parity complex of `D` from the Novikov series on `K` to those on `K'`, based by the products of
-the generators with the basis `e^(t q)`. When `H` is finitely generated, the coefficients form a
-Noetherian domain and `H'` contains the torsion subgroup of `H`, its componentwise torsion is the
-norm of the parity torsion of `D` (`TauCeti.NovikovSeries.fractionNorm_parityComplexTorsion`),
-by the norm formula for restriction of scalars
-(`TauCeti.NovikovSeries.fractionNorm_componentwiseParityTorsion_of_torsion_le`). Here the
-generators of each parity of the cover are enumerated generator by generator, each followed by
-its sheets (`TauCeti.NovikovSeries.coverGeneratorEquiv`). As in Hutchings's treatment of finite
+*Its torsion.* The parity complex of the cover is therefore the restriction of scalars of the parity
+complex of $`D` from the Novikov series on $`K` to those on $`K'`, based by the products of the
+generators with the basis $`e^{t q}`. When $`H` is finitely generated, the coefficients form a
+Noetherian domain and $`H'` contains the torsion subgroup of $`H`, its componentwise torsion is the
+norm of the parity torsion of $`D`
+({forward}`TauCeti.NovikovSeries.fractionNorm_parityComplexTorsion`), by the norm formula for
+restriction of scalars
+({name}`TauCeti.NovikovSeries.fractionNorm_componentwiseParityTorsion_of_torsion_le`). Here the
+generators of each parity of the cover are enumerated generator by generator, each followed by its
+sheets ({forward}`TauCeti.NovikovSeries.coverGeneratorEquiv`). As in Hutchings's treatment of finite
 cyclic covers, this computes the torsion of the Floer–Novikov complex of a finite cover from the
 torsion downstairs, componentwise, so that partially acyclic complexes are kept track of.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.coverMatrix`: the lift of a matrix of Novikov series to a finite cover.
-* `TauCeti.NovikovSeries.coverKerEquiv`: the deck transformations of index `0` of the cover are
-  those of `H ∩ ker ψ`.
-* `TauCeti.NovikovSeries.coverParityComplex`: the parity complex of the cover.
-* `TauCeti.NovikovSeries.coverGeneratorEquiv`: the enumeration of the generators of the cover of
-  a given parity.
+* {forward}`TauCeti.NovikovSeries.coverMatrix`: the lift of a matrix of Novikov series to a finite
+  cover.
+* {forward}`TauCeti.NovikovSeries.coverKerEquiv`: the deck transformations of index $`0` of the
+  cover are those of $`H \cap \ker \psi`.
+* {forward}`TauCeti.NovikovSeries.coverParityComplex`: the parity complex of the cover.
+* {forward}`TauCeti.NovikovSeries.coverGeneratorEquiv`: the enumeration of the generators of the
+  cover of a given parity.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.coverMatrix_mul`: the lift is multiplicative.
-* `TauCeti.NovikovSeries.coverMatrix_mem_gradeBy`: the lift is index-graded for the cover.
-* `TauCeti.NovikovSeries.map_domCongr_parityMatrix_coverMatrix`: the parity matrix of the lift is
-  the lift of the parity matrix.
-* `TauCeti.NovikovSeries.fractionNorm_parityComplexTorsion`: the norm of the parity torsion is the
-  componentwise torsion of the parity complex of the cover.
+* {forward}`TauCeti.NovikovSeries.coverMatrix_mul`: the lift is multiplicative.
+* {forward}`TauCeti.NovikovSeries.coverMatrix_mem_gradeBy`: the lift is index-graded for the cover.
+* {forward}`TauCeti.NovikovSeries.map_domCongr_parityMatrix_coverMatrix`: the parity matrix of the
+  lift is the lift of the parity matrix.
+* {forward}`TauCeti.NovikovSeries.fractionNorm_parityComplexTorsion`: the norm of the parity torsion
+  is the componentwise torsion of the parity complex of the cover.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 3.4, Lemma 3.5 and Proposition 3.6 (torsion under finite cyclic covers).
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), §2 (the two-periodic Floer–Novikov complex).
@@ -98,10 +105,10 @@ variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} {K : AddSu
 variable (β : Module.Basis κ (NovikovSeries R K (N.comp K.subtype)) (NovikovSeries R H N))
   (D : Matrix ι ι (NovikovSeries R H N))
 
-/-- The **lift to a cover** of a matrix `D` of Novikov series on `H`, read by rows, along a basis
-`β` of `Nov(R, H, N)` over the Novikov series on a subgroup `K`: the matrix over
-`Nov(R, K, N|K)` on the generators `(i, a)`, a generator `i` on the sheet `a`, whose entry at
-`(i, a)`, `(k, b)` is the coordinate at `β b` of `D i k * β a`. -/
+/-- The *lift to a cover* of a matrix {lean}`D` of Novikov series on {lean}`H`, read by rows, along
+a basis {lean}`β` of `Nov(R, H, N)` over the Novikov series on a subgroup {lean}`K`: the matrix over
+`Nov(R, K, N|K)` on the generators $`(i, a)`, a generator $`i` on the sheet $`a`, whose entry at
+$`(i, a)`, $`(k, b)` is the coordinate at $`\beta b` of $`D(i, k) \cdot \beta(a)`. -/
 def coverMatrix : Matrix (ι × κ) (ι × κ) (NovikovSeries R K (N.comp K.subtype)) :=
   Matrix.of fun j l ↦ Algebra.leftMulMatrix β (D j.1 l.1) l.2 j.2
 
@@ -135,9 +142,9 @@ variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} {K : AddSu
   [K.FiniteIndex] [Fintype (H ⧸ K)] [DecidableEq (H ⧸ K)] {ι : Type*} {s : H ⧸ K → H}
   {hs : ∀ q, (s q : H ⧸ K) = q} {D : Matrix ι ι (NovikovSeries R H N)}
 
-/-- If the coset representatives have index `0`, the lift of a matrix whose entry `D i k` has
-`ψ`-degree `deg i + 1 - deg k` has the same degrees for the restriction of `ψ` to the cover, each
-generator `(i, q)` of the cover having the degree of `i`. -/
+/-- If the coset representatives have index $`0`, the lift of a matrix whose entry `D i k` has
+{lean}`ψ`-degree $`\deg i + 1 - \deg k` has the same degrees for the restriction of {lean}`ψ` to the
+cover, each generator $`(i, q)` of the cover having the degree of $`i`. -/
 theorem coverMatrix_mem_gradeBy {ψ : H →+ ℤ} (hs₀ : ∀ q, ψ (s q) = 0) {deg : ι → ℤ}
     (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (j l : ι × (H ⧸ K)) :
     coverMatrix (cosetBasis K s hs) D j l ∈
@@ -156,8 +163,8 @@ section Cover
 variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} (ψ : H →+ ℤ)
   (H' : AddSubgroup H)
 
-/-- The deck transformations of index `0` of the cover with deck group `H'`, the kernel of the
-restriction of `ψ` to `H'`, are the elements of `ker ψ` lying in `H'`. -/
+/-- The deck transformations of index $`0` of the cover with deck group {lean}`H'`, the kernel of
+the restriction of {lean}`ψ` to {lean}`H'`, are the elements of $`\ker \psi` lying in {lean}`H'`. -/
 def coverKerEquiv : (ψ.comp H'.subtype).ker ≃+ H'.addSubgroupOf ψ.ker where
   toFun x := ⟨⟨x.val, AddMonoidHom.mem_ker.2 (AddMonoidHom.mem_ker.1 x.property)⟩,
     AddSubgroup.mem_addSubgroupOf.2 x.val.property⟩
@@ -177,8 +184,8 @@ theorem coe_coe_coverKerEquiv_symm (y : H'.addSubgroupOf ψ.ker) :
     (((coverKerEquiv ψ H').symm y : H') : H) = ((y : ψ.ker) : H) :=
   (rfl)
 
-/-- `coverKerEquiv` preserves the periods, so it identifies the Novikov series on the two groups
-(`TauCeti.NovikovSeries.domCongr`). -/
+/-- {name}`coverKerEquiv` preserves the periods, so it identifies the Novikov series on the two
+groups ({name}`TauCeti.NovikovSeries.domCongr`). -/
 theorem exists_period_rescale_coverKerEquiv :
     ∃ c > 0, ∀ x, ((N.comp ψ.ker.subtype).comp (H'.addSubgroupOf ψ.ker).subtype)
       (coverKerEquiv ψ H' x) = c * ((N.comp H'.subtype).comp (ψ.comp H'.subtype).ker.subtype) x :=
@@ -194,13 +201,14 @@ variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} (ψ : H �
   (ht : ∀ q, (t q : ψ.ker ⧸ H'.addSubgroupOf ψ.ker) = q) {ι : Type*} (deg : ι → ℤ)
   (D : Matrix ι ι (NovikovSeries R H N))
 
-/-- **The parity matrix of the lift is the lift of the parity matrix.** Let `H'` be a subgroup of
-finite index containing `g`, and let `t q ∈ ker ψ` represent the cosets of `H' ∩ ker ψ`, hence the
-sheets `H ⧸ H'` (`AddMonoidHom.kerQuotientEquiv`). The parity matrix of the lift of `D` along the
-monomial basis `e^(t q)`, for the index character `ψ` restricted to `H'` and the generator `g`,
-read over the Novikov series on `H' ∩ ker ψ` (`TauCeti.NovikovSeries.coverKerEquiv`), is the lift of
-the parity matrix of `D` along the monomial basis `e^(t q)` of the Novikov series on `ker ψ` over
-those on `H' ∩ ker ψ`. -/
+/-- *The parity matrix of the lift is the lift of the parity matrix.* Let {lean}`H'` be a subgroup
+of finite index containing {lean}`g`, and let $`t q \in \ker \psi` represent the cosets of
+$`H' \cap \ker \psi`, hence the sheets $`H / H'` ({name}`AddMonoidHom.kerQuotientEquiv`). The parity
+matrix of the lift of {lean}`D` along the monomial basis $`e^{t q}`, for the index character
+{lean}`ψ` restricted to {lean}`H'` and the generator {lean}`g`, read over the Novikov series on
+$`H' \cap \ker \psi` ({name}`TauCeti.NovikovSeries.coverKerEquiv`), is the lift of the parity matrix
+of {lean}`D` along the monomial basis $`e^{t q}` of the Novikov series on $`\ker \psi` over those on
+$`H' \cap \ker \psi`. -/
 theorem map_domCongr_parityMatrix_coverMatrix :
     (parityMatrix (ψ.comp H'.subtype) ⟨g, hgH'⟩ (fun j ↦ deg j.1)
         (coverMatrix (cosetBasis H' _ (ψ.mk_kerQuotientEquiv_symm hg H' hgH' ht)) D)).map
@@ -231,8 +239,8 @@ variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} (ψ : H �
   {deg : ι → ℤ} {D : Matrix ι ι (NovikovSeries R H N)}
   (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (hDD : D * D = 0)
 
-/-- The enumeration of the generators `(i, q)` of the cover of a given parity: the generators `i`
-of that parity enumerated by `Fintype.equivFin`, each followed by the sheets `q`. -/
+/-- The enumeration of the generators $`(i, q)` of the cover of a given parity: the generators $`i`
+of that parity enumerated by {name}`Fintype.equivFin`, each followed by the sheets $`q`. -/
 def coverGeneratorEquiv (a : ZMod 2) :
     {j : ι × (H ⧸ H') // ((deg j.1 : ℤ) : ZMod 2) = a} ≃
       Fin (Fintype.card {i // ((deg i : ℤ) : ZMod 2) = a} * Fintype.card (H ⧸ H')) :=
@@ -249,11 +257,11 @@ theorem coe_coverGeneratorEquiv_symm_finProdFinEquiv (a : ZMod 2)
 
 variable [H'.FiniteIndex] [DecidableEq (H ⧸ H')]
 
-/-- The **parity complex of the finite cover** with deck group `H'`: the parity complex of the lift
-of `D` along the monomial basis `e^(t q)` of the sheets `q ∈ H ⧸ H'`, whose representatives
-`t q` have index `0`, for the index character `ψ` restricted to `H'` and the generator `g`. It is
-a two-periodic complex over the Novikov series on the deck transformations of index `0` of the
-cover. -/
+/-- The *parity complex of the finite cover* with deck group {lean}`H'`: the parity complex of the
+lift of {lean}`D` along the monomial basis $`e^{t q}` of the sheets $`q \in H / H'`, whose
+representatives `t q` have index $`0`, for the index character {lean}`ψ` restricted to {lean}`H'`
+and the generator {lean}`g`. It is a two-periodic complex over the Novikov series on the deck
+transformations of index $`0` of the cover. -/
 abbrev coverParityComplex :=
   parityComplex (ψ.comp H'.subtype) ⟨g, hgH'⟩ (fun j : ι × (H ⧸ H') ↦ deg j.1)
     (coverMatrix (cosetBasis H' _ (ψ.mk_kerQuotientEquiv_symm hg H' hgH' ht)) D) (fun h ↦ hg h)
@@ -261,9 +269,10 @@ abbrev coverParityComplex :=
     (coverMatrix_mul_self_eq_zero _ _ hDD)
 
 omit [H'.FiniteIndex] in
-/-- In the bases of generators enumerated by `coverGeneratorEquiv`, the graded complex of the lift
-of the parity matrix of `D` along a basis `β` has the differentials of the restriction of scalars of
-the parity complex of `D`, based by the products of its generators with the vectors of `β`. -/
+/-- In the bases of generators enumerated by {name}`coverGeneratorEquiv`, the graded complex of the
+lift of the parity matrix of {lean}`D` along a basis {lean}`β` has the differentials of the
+restriction of scalars of the parity complex of {lean}`D`, based by the products of its generators
+with the vectors of {lean}`β`. -/
 private theorem toMatrix_gradedMatrixComplex_coverMatrix_d
     (β : Module.Basis (H ⧸ H') (NovikovSeries R (H'.addSubgroupOf ψ.ker)
       ((N.comp ψ.ker.subtype).comp (H'.addSubgroupOf ψ.ker).subtype))
@@ -310,15 +319,17 @@ variable [IsDomain R] [IsNoetherianRing R] [AddGroup.FG H]
     (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) QB]
   [IsArtinianRing QA] [IsReduced QA] [IsArtinianRing QB] [IsReduced QB]
 
-/-- **The torsion of a finite cover is the norm of the torsion.** Let `H` be finitely generated,
-`R` a Noetherian domain and `H'` a subgroup of finite index of `H` containing `g` and the torsion
-subgroup of `H`. Let `QA` and `QB` be the total rings of fractions of the Novikov series on
-`H' ∩ ker ψ` and on `ker ψ`, reduced and Artinian. Then the norm of the parity torsion of `D` is
-the componentwise torsion, in `QA`, of the parity complex of the finite cover with deck group `H'`
-(`TauCeti.NovikovSeries.coverParityComplex`), read over the Novikov series on `H' ∩ ker ψ`
-through `TauCeti.NovikovSeries.coverKerEquiv`, in the bases of generators enumerated generator by
-generator, each followed by its sheets. In particular a field component of the torsion of the cover
-vanishes exactly when the component of the parity torsion of `D` above it does. -/
+/-- *The torsion of a finite cover is the norm of the torsion.* Let {lean}`H` be finitely generated,
+{lean}`R` a Noetherian domain and {lean}`H'` a subgroup of finite index of {lean}`H` containing
+{lean}`g` and the torsion subgroup of {lean}`H`. Let {lean}`QA` and {lean}`QB` be the total rings of
+fractions of the Novikov series on $`H' \cap \ker \psi` and on $`\ker \psi`, reduced and Artinian.
+Then the norm of the parity torsion of {lean}`D` is the componentwise torsion, in {lean}`QA`, of the
+parity complex of the finite cover with deck group {lean}`H'`
+({name}`TauCeti.NovikovSeries.coverParityComplex`), read over the Novikov series on
+$`H' \cap \ker \psi` through {name}`TauCeti.NovikovSeries.coverKerEquiv`, in the bases of generators
+enumerated generator by generator, each followed by its sheets. In particular a field component of
+the torsion of the cover vanishes exactly when the component of the parity torsion of {lean}`D`
+above it does. -/
 theorem fractionNorm_parityComplexTorsion (htor : AddCommGroup.torsion H ≤ H') :
     Algebra.fractionNorm (NovikovSeries R (H'.addSubgroupOf ψ.ker)
           ((N.comp ψ.ker.subtype).comp (H'.addSubgroupOf ψ.ker).subtype))

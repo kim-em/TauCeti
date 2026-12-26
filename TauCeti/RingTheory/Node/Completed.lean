@@ -13,55 +13,65 @@ public import TauCeti.RingTheory.RegularLocalRing.MvPowerSeries
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.MvPowerSeries.Dvd
 import TauCeti.RingTheory.MvPowerSeries.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The completed node `R⟦X, Y⟧ ⧸ (XY - a)`
+# The completed node $`R[\![X, Y]\!] / (XY - a)`
 
-The algebra `CompletedNodeAlgebra R a = R⟦X, Y⟧ ⧸ (XY - a)` is the polynomial node
-`TauCeti.NodeAlgebra R a = R[X, Y] ⧸ (XY - a)` completed in both variables. Over a discrete
-valuation ring `R` with `a = p` or `a = π u`, it is the shape of local deformation rings of
-nodal type, such as the unframed deformation ring `𝒪⟦T₁, T₂⟧ ⧸ (T₁T₂ - p)` of a weight-two
-principal-series type.
+The algebra $`\operatorname{CompletedNodeAlgebra}(R, a) = R[\![X, Y]\!] / (XY - a)` is the
+polynomial node $`\operatorname{NodeAlgebra}(R, a) = R[X, Y] / (XY - a)` completed in both
+variables. Over a discrete valuation ring $`R` with $`a = p` or $`a = \pi u`, it is the shape of
+local deformation rings of nodal type, such as the unframed deformation ring
+$`\mathcal{O}[\![T_1, T_2]\!] / (T_1 T_2 - p)` of a weight-two principal-series type.
 
-We prove that over a discrete valuation ring `R` and for `a` a nonzero nonunit, this algebra is a
-flat `R`-algebra and a domain. Completeness of `R` is not assumed. These properties are not
-inherited formally from the polynomial node, since completion need not preserve being a domain.
-For `R = ℤ_p` and `a = p` the ring is identified with a ring of two-sided series in
-`TauCeti.AnnularRing.quotientEquiv`; the argument here works over every discrete valuation ring.
+We prove that over a discrete valuation ring $`R` and for $`a` a nonzero nonunit, this algebra is a
+flat $`R`-algebra and a domain. Completeness of $`R` is not assumed. These properties are not
+inherited formally from the polynomial node, since completion need not preserve being a domain. For
+$`R = \mathbb{Z}_p` and $`a = p` the ring is identified with a ring of two-sided series in
+{name (scope := "TauCeti.NumberTheory.Padics.AnnularRing.Presentation")}`TauCeti.AnnularRing.quotientEquiv`;
+the argument here works over every discrete valuation ring.
 
-* When `a` lies in `𝔪_R` but not in `𝔪_R²`, for instance when `a` is a uniformizer, the element
-  `XY - a` lies in the maximal ideal of the regular local ring `R⟦X, Y⟧` but not in its square, so
-  the quotient is a regular local ring (`CompletedNodeAlgebra.isRegularLocalRing`), hence a
-  domain. This holds over any regular local ring `R`.
-* In general `a = u ϖ ^ e` for a uniformizer `ϖ`, a unit `u` and `e ≥ 1`. The substitution
-  `X ↦ Sᵉ`, `Y ↦ u Tᵉ` sends `XY - a` to `u ((ST)ᵉ - ϖᵉ)`, a multiple of `ST - ϖ`, and so
-  induces a map `R⟦X, Y⟧ ⧸ (XY - a) → R⟦S, T⟧ ⧸ (ST - ϖ)` into a regular local ring. Comparing
-  coefficients along the diagonals of the exponent lattice shows that this map is injective,
-  so `R⟦X, Y⟧ ⧸ (XY - a)` is a domain (`CompletedNodeAlgebra.isDomain`).
-* Multiplication by a nonzero constant is injective on `R⟦X, Y⟧ ⧸ (XY - a)` whenever `a` is a
-  nonunit, again by comparing coefficients. So the algebra is a torsion-free module
-  (`CompletedNodeAlgebra.isTorsionFree`), hence flat over the Dedekind domain `R` by
-  Mathlib's instance for torsion-free modules over Dedekind domains.
+* When $`a` lies in $`\mathfrak{m}_R` but not in $`\mathfrak{m}_R^2`, for instance when $`a` is a
+  uniformizer, the element $`XY - a` lies in the maximal ideal of the regular local ring
+  $`R[\![X, Y]\!]` but not in its square, so the quotient is a regular local ring
+  ({forward (full := TauCeti.CompletedNodeAlgebra.isRegularLocalRing)}`CompletedNodeAlgebra.isRegularLocalRing`),
+  hence a domain. This holds over any regular local ring $`R`.
+* In general $`a = u \varpi^e` for a uniformizer $`\varpi`, a unit $`u` and $`e \ge 1`. The
+  substitution $`X \mapsto S^e`, $`Y \mapsto u T^e` sends $`XY - a` to $`u((ST)^e - \varpi^e)`, a
+  multiple of $`ST - \varpi`, and so induces a map
+  $`R[\![X, Y]\!] / (XY - a) \to R[\![S, T]\!] / (ST - \varpi)` into a regular local ring. Comparing
+  coefficients along the diagonals of the exponent lattice shows that this map is injective, so
+  $`R[\![X, Y]\!] / (XY - a)` is a domain
+  ({forward (full := TauCeti.CompletedNodeAlgebra.isDomain)}`CompletedNodeAlgebra.isDomain`).
+* Multiplication by a nonzero constant is injective on $`R[\![X, Y]\!] / (XY - a)` whenever $`a` is
+  a nonunit, again by comparing coefficients. So the algebra is a torsion-free module
+  ({forward (full := TauCeti.CompletedNodeAlgebra.isTorsionFree)}`CompletedNodeAlgebra.isTorsionFree`),
+  hence flat over the Dedekind domain $`R` by Mathlib's instance for torsion-free modules over
+  Dedekind domains.
 
 ## Main definitions
 
-* `TauCeti.CompletedNodeAlgebra R a`: the quotient `R⟦X, Y⟧ ⧸ (XY - a)`.
-* `TauCeti.CompletedNodeAlgebra.coord a i`: the two coordinates, the images of `X` and `Y`, with
-  `coord a 0 * coord a 1 = a` (`CompletedNodeAlgebra.coord_zero_mul_coord_one`).
+* {forward}`TauCeti.CompletedNodeAlgebra` of $`R` and $`a`: the quotient
+  $`R[\![X, Y]\!] / (XY - a)`.
+* {forward}`TauCeti.CompletedNodeAlgebra.coord` of $`a` and $`i`: the two coordinates, the images of
+  $`X` and $`Y`, with $`\operatorname{coord}(a, 0) \cdot \operatorname{coord}(a, 1) = a`
+  ({forward (full := TauCeti.CompletedNodeAlgebra.coord_zero_mul_coord_one)}`CompletedNodeAlgebra.coord_zero_mul_coord_one`).
 
 ## Main results
 
-* `TauCeti.CompletedNodeAlgebra.isRegularLocalRing`: over a regular local ring, for
-  `a ∈ 𝔪_R \ 𝔪_R²`, the completed node is a regular local ring.
-* `TauCeti.CompletedNodeAlgebra.isDomain`: over a discrete valuation ring, for a nonzero nonunit
-  `a`, the completed node is a domain.
-* `TauCeti.CompletedNodeAlgebra.isTorsionFree`: over a discrete valuation ring, the completed node
-  is a torsion-free module for every `a`, so it is flat.
+* {forward}`TauCeti.CompletedNodeAlgebra.isRegularLocalRing`: over a regular local ring, for
+  $`a \in \mathfrak{m}_R \setminus \mathfrak{m}_R^2`, the completed node is a regular local ring.
+* {forward}`TauCeti.CompletedNodeAlgebra.isDomain`: over a discrete valuation ring, for a nonzero
+  nonunit $`a`, the completed node is a domain.
+* {forward}`TauCeti.CompletedNodeAlgebra.isTorsionFree`: over a discrete valuation ring, the
+  completed node is a torsion-free module for every $`a`, so it is flat.
 
 ## References
 
-* C. Khare, J.-P. Wintenberger, *Serre's modularity conjecture (II)*, Invent. Math. 178 (2009),
-  §3.2.4, p. 24, for the rings `𝒪⟦T₁, T₂⟧ ⧸ (T₁T₂ - p)`.
+* C. Khare, J.-P. Wintenberger, _Serre's modularity conjecture (II)_, Invent. Math. 178 (2009),
+  §3.2.4, p. 24, for the rings $`\mathcal{O}[\![T_1, T_2]\!] / (T_1 T_2 - p)`.
 -/
 
 public section
@@ -72,8 +82,9 @@ namespace TauCeti
 
 open _root_.MvPowerSeries _root_.IsLocalRing
 
-/-- The completed node `R⟦X, Y⟧ ⧸ (XY - a)`: the quotient of the power series ring in the two
-variables `X 0` and `X 1` by the principal ideal generated by `X 0 * X 1 - a`. -/
+/-- The completed node $`R[\![X, Y]\!] / (XY - a)`: the quotient of the power series ring in the two
+variables {lean}`(X 0 : MvPowerSeries (Fin 2) R)` and {lean}`(X 1 : MvPowerSeries (Fin 2) R)` by the
+principal ideal generated by $`X(0) \cdot X(1) - a`. -/
 abbrev CompletedNodeAlgebra (R : Type*) [CommRing R] (a : R) :=
   MvPowerSeries (Fin 2) R ⧸ Ideal.span {X 0 * X 1 - C a}
 
@@ -85,7 +96,8 @@ section Coord
 
 variable (a : R)
 
-/-- The two coordinates of the completed node, the images of `X 0` and `X 1`. -/
+/-- The two coordinates of the completed node, the images of {lean}`(X 0 : MvPowerSeries (Fin 2) R)`
+and {lean}`(X 1 : MvPowerSeries (Fin 2) R)`. -/
 def coord (i : Fin 2) : CompletedNodeAlgebra R a :=
   Ideal.Quotient.mk _ (X i)
 
@@ -94,7 +106,7 @@ def coord (i : Fin 2) : CompletedNodeAlgebra R a :=
 theorem mk_X (i : Fin 2) :
     Ideal.Quotient.mk (Ideal.span {X 0 * X 1 - C a}) (X i) = coord a i := (rfl)
 
-/-- The defining equation `xy = a` of the completed node. -/
+/-- The defining equation $`xy = a` of the completed node. -/
 @[simp]
 theorem coord_zero_mul_coord_one :
     coord a 0 * coord a 1 = algebraMap R (CompletedNodeAlgebra R a) a := by
@@ -104,7 +116,7 @@ theorem coord_zero_mul_coord_one :
 
 end Coord
 
-/-- The exponent of the monomial `X 0 * X 1`. -/
+/-- The exponent of the monomial $`X(0) \cdot X(1)`. -/
 private def diag : Fin 2 →₀ ℕ := Finsupp.single 0 1 + Finsupp.single 1 1
 
 @[simp]
@@ -114,7 +126,7 @@ private theorem diag_apply (i : Fin 2) : diag i = 1 := by
 private theorem diag_le_iff {n : Fin 2 →₀ ℕ} : diag ≤ n ↔ ∀ i, n i ≠ 0 := by
   simp [Finsupp.le_def, Nat.one_le_iff_ne_zero]
 
-/-- The coefficients of a multiple of the nodal equation `X 0 * X 1 - a`. -/
+/-- The coefficients of a multiple of the nodal equation $`X(0) \cdot X(1) - a`. -/
 private theorem coeff_nodeEquation_mul (a : R) (Q : MvPowerSeries (Fin 2) R)
     (n : Fin 2 →₀ ℕ) :
     coeff n ((X 0 * X 1 - C a) * Q) =
@@ -126,8 +138,8 @@ section TorsionFree
 
 variable [IsDomain R]
 
-/-- If `b` divides `a`, then multiplication by `b` is injective modulo `XY - a`: from
-`b F = G (XY - a)` the coefficients of `G` along each diagonal are divisible by `b`. -/
+/-- If {lean}`b` divides {lean}`a`, then multiplication by {lean}`b` is injective modulo $`XY - a`:
+from $`bF = G(XY - a)` the coefficients of $`G` along each diagonal are divisible by {lean}`b`. -/
 private theorem mem_span_of_C_mul_mem_span {a b : R} (hb : b ≠ 0) (hba : b ∣ a)
     {F : MvPowerSeries (Fin 2) R} (hF : C b * F ∈ Ideal.span {X 0 * X 1 - C a}) :
     F ∈ Ideal.span {X 0 * X 1 - C a} := by
@@ -144,8 +156,8 @@ private theorem mem_span_of_C_mul_mem_span {a b : R} (hb : b ≠ 0) (hba : b ∣
 
 variable [IsDiscreteValuationRing R]
 
-/-- For a nonunit `a` of a discrete valuation ring, multiplication by any nonzero constant is
-injective modulo `XY - a`. -/
+/-- For a nonunit {lean}`a` of a discrete valuation ring, multiplication by any nonzero constant is
+injective modulo $`XY - a`. -/
 private theorem mem_span_of_C_mul_mem_span_of_not_isUnit {a b : R} (ha : ¬IsUnit a)
     (hb : b ≠ 0) {F : MvPowerSeries (Fin 2) R} (hF : C b * F ∈ Ideal.span {X 0 * X 1 - C a}) :
     F ∈ Ideal.span {X 0 * X 1 - C a} := by
@@ -163,8 +175,8 @@ private theorem mem_span_of_C_mul_mem_span_of_not_isUnit {a b : R} (ha : ¬IsUni
     refine ih (mem_span_of_C_mul_mem_span hϖ.ne_zero hϖa ?_)
     rwa [← mul_assoc, ← map_mul, mul_left_comm, ← pow_succ']
 
-/-- **The completed node is torsion-free** over a discrete valuation ring, for every `a`; it is
-therefore a flat `R`-module. When `a` is a unit the quotient is zero. -/
+/-- *The completed node is torsion-free* over a discrete valuation ring, for every {lean}`a`; it is
+therefore a flat {lean}`R`-module. When {lean}`a` is a unit the quotient is zero. -/
 instance isTorsionFree (a : R) : Module.IsTorsionFree R (CompletedNodeAlgebra R a) := by
   by_cases ha : IsUnit a
   · have : Subsingleton (CompletedNodeAlgebra R a) := by
@@ -182,8 +194,9 @@ end TorsionFree
 
 section Regular
 
-/-- **The completed node of a regular parameter is regular.** Over a regular local ring `R`, if
-`a ∈ 𝔪_R \ 𝔪_R²`, then `R⟦X, Y⟧ ⧸ (XY - a)` is a regular local ring, hence a domain. -/
+/-- *The completed node of a regular parameter is regular.* Over a regular local ring {lean}`R`, if
+$`a \in \mathfrak{m}_R \setminus \mathfrak{m}_R^2`, then $`R[\![X, Y]\!] / (XY - a)` is a regular
+local ring, hence a domain. -/
 theorem isRegularLocalRing [IsRegularLocalRing R] {a : R} (ha : a ∈ maximalIdeal R)
     (ha2 : a ∉ maximalIdeal R ^ 2) : IsRegularLocalRing (CompletedNodeAlgebra R a) := by
   have hmap : Ideal.map (constantCoeff (σ := Fin 2) (R := R))
@@ -208,7 +221,7 @@ section Reduction
 
 variable {ϖ : R} {e : ℕ} (he : e ≠ 0) (u : Rˣ)
 
-/-- The substitution `X 0 ↦ (X 0) ^ e`, `X 1 ↦ u (X 1) ^ e`. -/
+/-- The substitution $`X 0 \mapsto (X 0)^e`, $`X 1 \mapsto u (X 1)^e`. -/
 private def expandRescale : MvPowerSeries (Fin 2) R →ₐ[R] MvPowerSeries (Fin 2) R :=
   (expand e he).comp (rescaleAlgHom ![1, (u : R)])
 
@@ -220,7 +233,8 @@ private theorem coeff_expandRescale_of_not_dvd (F : MvPowerSeries (Fin 2) R)
     {n : Fin 2 →₀ ℕ} {i : Fin 2} (h : ¬e ∣ n i) : coeff n (expandRescale he u F) = 0 :=
   coeff_expand_of_not_dvd e he _ h
 
-/-- The substitution sends `XY - u ϖᵉ` to `u ((XY)ᵉ - ϖᵉ)`, a multiple of `XY - ϖ`. -/
+/-- The substitution sends $`XY - u \varpi^e` to $`u((XY)^e - \varpi^e)`, a multiple of
+$`XY - \varpi`. -/
 private theorem expandRescale_mem_span :
     expandRescale he u (X 0 * X 1 - C (u * ϖ ^ e)) ∈ Ideal.span {X 0 * X 1 - C ϖ} := by
   have hC (r : R) : expandRescale he u (C r) = C r := by
@@ -238,8 +252,8 @@ private theorem expandRescale_mem_span :
 
 variable {he u}
 
-/-- Along a diagonal through `e • m`, the relation `F(Sᵉ, u Tᵉ) = (ST - ϖ) Q` forces
-`ϖ ^ t Q_{e • m + t • (1, 1)} = Q_{e • m}` for `t < e`. -/
+/-- Along a diagonal through $`e \cdot m`, the relation $`F(S^e, u T^e) = (ST - \varpi) Q` forces
+$`\varpi^t Q_{e \cdot m + t \cdot (1, 1)} = Q_{e \cdot m}` for $`t < e`. -/
 private theorem pow_mul_coeff_nsmul_add {F Q : MvPowerSeries (Fin 2) R}
     (hQ : expandRescale he u F = (X 0 * X 1 - C ϖ) * Q) (m : Fin 2 →₀ ℕ) :
     ∀ t, t < e → ϖ ^ t * coeff (e • m + t • diag) Q = coeff (e • m) Q
@@ -255,8 +269,8 @@ private theorem pow_mul_coeff_nsmul_add {F Q : MvPowerSeries (Fin 2) R}
     rw [succ_nsmul, ← add_assoc, ← pow_mul_coeff_nsmul_add hQ m t (by omega)]
     linear_combination ϖ ^ t * h
 
-/-- The coefficient of `F(Sᵉ, u Tᵉ) = (ST - ϖ) Q` at `e • m`, rewritten through
-`pow_mul_coeff_nsmul_add`. -/
+/-- The coefficient of $`F(S^e, u T^e) = (ST - \varpi) Q` at $`e \cdot m`, rewritten through
+{name}`pow_mul_coeff_nsmul_add`. -/
 private theorem pow_mul_coeff_eq {F Q : MvPowerSeries (Fin 2) R}
     (hQ : expandRescale he u F = (X 0 * X 1 - C ϖ) * Q) (m : Fin 2 →₀ ℕ) :
     ϖ ^ (e - 1) * ((u : R) ^ m 1 * coeff m F) =
@@ -279,8 +293,8 @@ private theorem pow_mul_coeff_eq {F Q : MvPowerSeries (Fin 2) R}
     rw [hsub, pow_mul_coeff_nsmul_add hQ _ (e - 1) (by omega)]
   · simp
 
-/-- **Injectivity of the substitution modulo the nodal equations.** If `F(Sᵉ, u Tᵉ)` is a multiple
-of `ST - ϖ`, then `F` is a multiple of `XY - u ϖᵉ`. -/
+/-- *Injectivity of the substitution modulo the nodal equations.* If $`F(S^e, u T^e)` is a multiple
+of $`ST - \varpi`, then {lean}`F` is a multiple of $`XY - u \varpi^e`. -/
 private theorem mem_span_of_expandRescale_mem_span [IsDomain R] (hϖ : ϖ ≠ 0)
     {F : MvPowerSeries (Fin 2) R} (hF : expandRescale he u F ∈ Ideal.span {X 0 * X 1 - C ϖ}) :
     F ∈ Ideal.span {X 0 * X 1 - C (u * ϖ ^ e)} := by
@@ -311,9 +325,9 @@ private theorem mem_span_of_expandRescale_mem_span [IsDomain R] (hϖ : ϖ ≠ 0)
 
 end Reduction
 
-/-- **The completed node over a discrete valuation ring is a domain.** For a nonzero nonunit `a`
-of a discrete valuation ring `R`, the ring `R⟦X, Y⟧ ⧸ (XY - a)` is a domain. Completeness of `R` is
-not needed. -/
+/-- *The completed node over a discrete valuation ring is a domain.* For a nonzero nonunit {lean}`a`
+of a discrete valuation ring {lean}`R`, the ring $`R[\![X, Y]\!] / (XY - a)` is a domain.
+Completeness of {lean}`R` is not needed. -/
 theorem isDomain [IsDomain R] [IsDiscreteValuationRing R] {a : R} (ha0 : a ≠ 0)
     (ha : ¬IsUnit a) : IsDomain (CompletedNodeAlgebra R a) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R

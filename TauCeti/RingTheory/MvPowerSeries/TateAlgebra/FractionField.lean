@@ -13,29 +13,32 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.RingTheory.MvPowerSeries.Basic
 import TauCeti.RingTheory.MvPowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gauss-normed fraction field of a Tate algebra
 
-`GaussFractionField σ K c` is Mathlib's fraction field of the native Tate algebra at
-positive polyradius `c`, equipped with the extended Gauss norm through `WithAbs`. Its norm is
-multiplicative and ultrametric, both the Tate algebra and coefficient field embed isometrically,
-and no coordinate indeterminate has an `n`-th root for `n ≠ 1`
-(`TauCeti.MvPowerSeries.pow_ne_algebraMap_gaussFractionField_X`).
-Injective ring homomorphisms between Tate algebras extend across fractions to ring homomorphisms
-between their Gauss-normed fraction fields (`RingHom.gaussFractionFieldMap`), preserving the
-extended Gauss norm when the Tate-algebra map is norm-preserving
-(`RingHom.norm_gaussFractionFieldMap`). For an empty variable type the coefficient embedding is an
-algebra equivalence.
+$`\operatorname{GaussFractionField}(\sigma, K, c)` is Mathlib's fraction field of the native Tate
+algebra at positive polyradius $`c`, equipped with the extended Gauss norm through {name}`WithAbs`.
+Its norm is multiplicative and ultrametric, both the Tate algebra and coefficient field embed
+isometrically, and no coordinate indeterminate has an $`n`-th root for $`n \ne 1`
+({forward}`TauCeti.MvPowerSeries.pow_ne_algebraMap_gaussFractionField_X`). Injective ring
+homomorphisms between Tate algebras extend across fractions to ring homomorphisms between their
+Gauss-normed fraction fields ({forward}`RingHom.gaussFractionFieldMap`), preserving the extended
+Gauss norm when the Tate-algebra map is norm-preserving
+({forward}`RingHom.norm_gaussFractionFieldMap`). For an empty variable type the coefficient
+embedding is an algebra equivalence.
 
-This is the normed fraction field, not its completion: when `σ` is nonempty and `K` is
-nontrivially normed, `GaussFractionField σ K c` is incomplete
-(`TauCeti.MvPowerSeries.not_completeSpace_gaussFractionField`). Neither completeness of the
+This is the normed fraction field, not its completion: when $`\sigma` is nonempty and $`K` is
+nontrivially normed, $`\operatorname{GaussFractionField}(\sigma, K, c)` is incomplete
+({forward}`TauCeti.MvPowerSeries.not_completeSpace_gaussFractionField`). Neither completeness of the
 coefficient field nor finiteness of the variable type is needed for the construction.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.3.1, for the Gauss-normed
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.3.1, for the Gauss-normed
   fraction field used in weak stability.
 -/
 
@@ -43,8 +46,9 @@ public section
 
 namespace MvPowerSeries
 
-/-- If `μ₀` minimizes `μ i₀` over the support of `Q`, then for `μ₀ i₀ < N` the `μ₀`-th coefficient
-of `P * X i₀ ^ N - Q * ∑_{k < N} C (f k) * X i₀ ^ (N - 1 - k)` is `- f (N - 1) * coeff μ₀ Q`. -/
+/-- If {lean}`μ₀` minimizes $`\mu i_0` over the support of {lean}`Q`, then for {lean}`μ₀ i₀ < N` the
+{lean}`μ₀`-th coefficient of $`P X_{i_0}^N - Q \sum_{k < N} C(f(k)) X_{i_0}^{N - 1 - k}` is
+{lean}`- f (N - 1) * coeff μ₀ Q`. -/
 private theorem coeff_mul_X_pow_sub_mul_sum_eq {σ R : Type*} [CommRing R]
     (P Q : MvPowerSeries σ R) (i₀ : σ) {μ₀ : σ →₀ ℕ}
     (hQ_min : ∀ μ, coeff μ Q ≠ 0 → μ₀ i₀ ≤ μ i₀) (f : ℕ → R) {N : ℕ} (hNd : μ₀ i₀ < N) :
@@ -118,7 +122,9 @@ theorem norm_algebraMap_gaussFractionField (f : Tate) :
     ‖algebraMap Tate (GaussFractionField σ K c) f‖ = ‖f‖ := by
   rw [WithAbs.algebraMap_right_apply, WithAbs.norm_toAbs_eq, gaussFractionNorm_algebraMap]
 
-/-- Every coordinate indeterminate `X i` has norm `c i` in `GaussFractionField σ K c`. -/
+/-- Every coordinate indeterminate {lean}`(X i : _root_.MvPowerSeries σ K)` has norm {lean}`c i` in
+{lean}`GaussFractionField σ K c`.
+-/
 theorem norm_algebraMap_gaussFractionField_X (i : σ) :
     ‖algebraMap Tate (GaussFractionField σ K c) ⟨X i, isRestricted_X c i⟩‖ = c i := by
   rw [norm_algebraMap_gaussFractionField, norm_X]
@@ -128,8 +134,8 @@ theorem isometry_algebraMap_gaussFractionField :
     Isometry (algebraMap Tate (GaussFractionField σ K c)) :=
   (AddMonoidHomClass.isometry_iff_norm _).mpr (norm_algebraMap_gaussFractionField σ K c)
 
-/-- For `n ≠ 1`, no coordinate indeterminate `X i` is an `n`-th power in
-`GaussFractionField σ K c`. -/
+/-- For $`n \ne 1`, no coordinate indeterminate {lean}`(X i : _root_.MvPowerSeries σ K)` is an
+{lean}`n`-th power in {lean}`GaussFractionField σ K c`. -/
 theorem pow_ne_algebraMap_gaussFractionField_X (i : σ) {n : ℕ} (hn : n ≠ 1)
     (z : GaussFractionField σ K c) :
     z ^ n ≠ algebraMap Tate (GaussFractionField σ K c) ⟨X i, isRestricted_X c i⟩ := by
@@ -234,7 +240,7 @@ noncomputable def gaussFractionFieldMap
     ((IsFractionRing.injective (IsRestricted.subring (R := K') c')
       (GaussFractionField σ' K' c')).comp hφ)
 
-/-- `gaussFractionFieldMap` extends `φ` along the fraction-field embeddings. -/
+/-- {name}`gaussFractionFieldMap` extends {lean}`φ` along the fraction-field embeddings. -/
 @[simp] theorem gaussFractionFieldMap_algebraMap
     (φ : IsRestricted.subring (R := K) c →+* IsRestricted.subring (R := K') c')
     (hφ : Function.Injective φ) (f : IsRestricted.subring (R := K) c) :
@@ -278,9 +284,9 @@ variable {σ K : Type*} [NormedField K] [IsUltrametricDist K]
 
 local notation "Tate" => IsRestricted.subring (R := K) c
 
-/-- In a complete `GaussFractionField σ K c`, for `0 < ‖a‖ < min 1 (c i₀)`, the Laurent series
-`∑_{k ≥ 1} a ^ (k ^ 2) / Xᵢ₀ ^ k` converges to a limit `z` whose `N`-th remainder has norm at most
-`‖a‖ ^ ((N + 1) ^ 2) / c i₀ ^ (N + 1)`. -/
+/-- In a complete {lean}`GaussFractionField σ K c`, for $`0 < \|a\| < \min 1 (c i_0)`, the Laurent
+series $`\sum_{k \ge 1} a^{k^2} / X_{i0}^k` converges to a limit $`z` whose $`N`-th remainder has
+norm at most $`\|a\|^{(N + 1)^2} / c i_0^{N + 1}`. -/
 private theorem exists_tendsto_sum_pow_sq_div_pow [CompleteSpace (GaussFractionField σ K c)]
     (i₀ : σ) {a : K} (ha_pos : 0 < ‖a‖) (ha1 : ‖a‖ < 1) (hac : ‖a‖ < c i₀) :
     let F := GaussFractionField σ K c
@@ -329,9 +335,9 @@ private theorem exists_tendsto_sum_pow_sq_div_pow [CompleteSpace (GaussFractionF
   exact le_of_tendsto ((hz.sub tendsto_const_nhds).norm)
     (eventually_atTop.mpr ⟨N, fun M hNM ↦ hs_diff hNM⟩)
 
-/-- For `rem = P * X₀ ^ N - Q * P_num`, comparing the `μ₀`-th weighted coefficient of `rem` with
-its Gauss-norm upper bound from approximating `P / Q` bounds the `μ₀`-th weighted coefficient of `Q`
-by `(‖Q‖ / c i₀) * ‖a‖ ^ (2 * N + 1)`. -/
+/-- For $`\mathrm{rem} = P X_0^N - Q P_{\mathrm{num}}`, comparing the {lean}`μ₀`-th weighted
+coefficient of {lean}`rem` with its Gauss-norm upper bound from approximating $`P / Q` bounds the
+{lean}`μ₀`-th weighted coefficient of {lean}`Q` by {lean}`(‖Q‖ / c i₀) * ‖a‖ ^ (2 * N + 1)`. -/
 private theorem norm_coeff_mul_prod_le_of_norm_rem_le
     (i₀ : σ) {a : K} (ha_pos : 0 < ‖a‖) (P Q : Tate)
     {μ₀ : σ →₀ ℕ} (hQ_min : ∀ μ, coeff μ (Q : _root_.MvPowerSeries σ K) ≠ 0 → μ₀ i₀ ≤ μ i₀)
@@ -370,10 +376,10 @@ variable (σ K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K]
 
 local notation "Tate" => IsRestricted.subring (R := K) c
 
-/-- Over a nontrivially normed ultrametric field `K` in at least one variable, the Gauss-normed
-fraction field `GaussFractionField σ K c` is not complete: the Laurent series
-`∑_{k ≥ 1} a ^ (k ^ 2) / Xᵢ ^ k` (`0 < ‖a‖ < min 1 (c i)`) is Cauchy for the extended Gauss norm
-but represents no fraction of restricted power series. -/
+/-- Over a nontrivially normed ultrametric field {lean}`K` in at least one variable, the
+Gauss-normed fraction field {lean}`GaussFractionField σ K c` is not complete: the Laurent series
+$`\sum_{k \ge 1} a^{k^2} / X_i^k` ($`0 < \|a\| < \min 1 (c i)`) is Cauchy for the extended Gauss
+norm but represents no fraction of restricted power series. -/
 theorem not_completeSpace_gaussFractionField :
     ¬CompleteSpace (GaussFractionField σ K c) := by
   classical

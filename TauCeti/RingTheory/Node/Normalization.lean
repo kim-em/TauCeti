@@ -8,17 +8,19 @@ module
 public import TauCeti.RingTheory.Node.BranchSequence
 public import Mathlib.RingTheory.Polynomial.IsIntegral
 
+set_option doc.verso true
+
 /-!
 # Normalization of a split node
 
-Over an integrally closed domain `R`, the normalization of `R[x,y]/(xy)` is
-`R[t] × R[t]`, with the inclusion given by `NodeAlgebra.branchMap`. If `K` is a
-fraction field of `R[t]`, then `K × K` is the total ring of fractions of the node,
-and the branch algebra is its integral closure there.
+Over an integrally closed domain $`R`, the normalization of $`R[x,y]/(xy)` is $`R[t] \times R[t]`,
+with the inclusion given by {name (full := TauCeti.NodeAlgebra.branchMap)}`NodeAlgebra.branchMap`.
+If $`K` is a fraction field of $`R[t]`, then $`K \times K` is the total ring of fractions of the
+node, and the branch algebra is its integral closure there.
 
 The total ring of fractions is a product, not a field: the node has two irreducible
 components. A node function is a nonzerodivisor exactly when its restrictions to
-both branches are nonzero. Multiplying by the diagonal function `t` makes any pair
+both branches are nonzero. Multiplying by the diagonal function $`t` makes any pair
 of branch functions descend to the node, which permits simultaneous clearing of
 denominators on the two branches.
 
@@ -29,7 +31,7 @@ sequence itself does not.
 
 ## References
 
-* The Stacks Project, Section 53.19, *Nodal curves*, Tag 0C46.
+* The Stacks Project, Section 53.19, _Nodal curves_, Tag 0C46.
 -/
 
 public section
@@ -105,7 +107,7 @@ theorem branchFractionMap_injective : Function.Injective (branchFractionMap R K)
     (IsFractionRing.injective R[X] K (congrArg Prod.snd h))
 
 /-- The product of the two branch fraction fields is the total ring of fractions
-of the split node, with the algebra structure induced by `branchFractionMap`. -/
+of the split node, with the algebra structure induced by {name}`branchFractionMap`. -/
 theorem isFractionRing_branchFractionMap :
     letI := (branchFractionMap R K).toAlgebra
     IsFractionRing (NodeAlgebra R 0) (K × K) := by

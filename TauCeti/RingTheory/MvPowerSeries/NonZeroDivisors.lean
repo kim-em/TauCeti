@@ -7,31 +7,37 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
 import Mathlib.Algebra.Ring.Hom.InjSurj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Non-zero-divisors of multivariate power series
 
-Mathlib shows that a *single* variable is a non-zero-divisor over an arbitrary semiring
-(`MvPowerSeries.X_mem_nonZeroDivisors`), and that `MvPowerSeries σ R` inherits `NoZeroDivisors`
-from `R`. Between those lies a gap: over a ring that *has* zero divisors, is `X i - X j` still
-regular? It is, and this file proves it. It also records that power series over a domain form a
-domain, the multivariate analogue of Mathlib's instance for `PowerSeries`; subrings of power
-series, such as Tate algebras, then inherit `IsDomain` from Mathlib's subring instance.
+Mathlib shows that a _single_ variable is a non-zero-divisor over an arbitrary semiring
+({name}`MvPowerSeries.X_mem_nonZeroDivisors`), and that {forward_lean}`MvPowerSeries σ R` inherits
+{name}`NoZeroDivisors` from $`R`. Between those lies a gap: over a ring that _has_ zero divisors, is
+$`X(i) - X(j)` still regular? It is, and this file proves it. It also records that power series over
+a domain form a domain, the multivariate analogue of Mathlib's instance for
+{name (scope := "Mathlib.RingTheory.PowerSeries.Basic")}`PowerSeries`; subrings of power series,
+such as Tate algebras, then inherit {name}`IsDomain` from Mathlib's subring instance.
 
 ## Main results
 
-* `MvPowerSeries.X_sub_X_mem_nonZeroDivisors`: for `i ≠ j`, the difference `X i - X j` is a
-  non-zero-divisor of `MvPowerSeries σ R` over an arbitrary ring.
-* `MvPowerSeries.isDomain_of_isDomain`: a semiring whose power series ring is a domain is
+* {forward}`MvPowerSeries.X_sub_X_mem_nonZeroDivisors`: for $`i \ne j`, the difference
+  $`X(i) - X(j)` is a non-zero-divisor of {forward_lean}`MvPowerSeries σ R` over an arbitrary ring.
+* {forward}`MvPowerSeries.isDomain_of_isDomain`: a semiring whose power series ring is a domain is
   a domain.
 
 ## Implementation notes
 
-The proof is a coefficient recursion rather than a cancellation in `R`, which is what lets the
-hypotheses on `R` drop. Reading `f * (X i - X j) = 0` at the exponent `d + single i 1` gives
-`coeff d f = coeff (d + single i 1 - single j 1) f` when `d j ≠ 0`, and `coeff d f = 0` when
-`d j = 0`, since the `X j` term is then absent for degree reasons. Each step lowers the
-`j`-exponent by one, so induction on `d j` walks every coefficient down to that base case.
+The proof is a coefficient recursion rather than a cancellation in $`R`, which is what lets the
+hypotheses on $`R` drop. Reading $`f \cdot (X(i) - X(j)) = 0` at the exponent
+{forward_lean (ns := Finsupp)}`d + single i 1` gives
+$`\operatorname{coeff}(d, f) = \operatorname{coeff}(d + \operatorname{single}(i, 1) - \operatorname{single}(j, 1), f)`
+when $`d j \ne 0`, and {forward_lean (ns := MvPowerSeries)}`coeff d f = 0` when $`d(j) = 0`, since
+the $`X(j)` term is then absent for degree reasons. Each step lowers the $`j`-exponent by one, so
+induction on $`d(j)` walks every coefficient down to that base case.
 -/
 
 public section
@@ -47,16 +53,18 @@ instance [Ring R] [IsDomain R] : IsDomain (MvPowerSeries σ R) :=
   NoZeroDivisors.to_isDomain _
 
 variable (σ) in
-/-- A semiring `R` is a domain as soon as its power series ring is: the constant-coefficient
-embedding `C` is injective. This is the converse of the `IsDomain (MvPowerSeries σ R)` instance. -/
+/-- A semiring {lean}`R` is a domain as soon as its power series ring is: the constant-coefficient
+embedding {name}`C` is injective. This is the converse of the {lean}`IsDomain (MvPowerSeries σ R)`
+instance. -/
 theorem isDomain_of_isDomain [Semiring R] [IsDomain (MvPowerSeries σ R)] : IsDomain R :=
   Function.Injective.isDomain (C (σ := σ) (R := R)) C_injective
 
-/-- **The difference of two distinct variables is a non-zero-divisor**, over an arbitrary ring:
-`f * (X i - X j) = 0` forces `f = 0`, with no hypothesis on `R`.
+/-- *The difference of two distinct variables is a non-zero-divisor*, over an arbitrary ring:
+$`f \cdot (X(i) - X(j)) = 0` forces $`f = 0`, with no hypothesis on {lean}`R`.
 
-Compare `MvPowerSeries.X_mem_nonZeroDivisors`, the same statement for a single variable, and the
-`NoZeroDivisors (MvPowerSeries σ R)` instance, which requires `R` to have no zero divisors. -/
+Compare {name}`MvPowerSeries.X_mem_nonZeroDivisors`, the same statement for a single variable, and
+the {lean}`NoZeroDivisors (MvPowerSeries σ R)` instance, which requires {lean}`R` to have no zero
+divisors. -/
 theorem X_sub_X_mem_nonZeroDivisors [Ring R] {i j : σ} (hij : i ≠ j) :
     X i - X j ∈ (MvPowerSeries σ R)⁰ := by
   classical

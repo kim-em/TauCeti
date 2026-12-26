@@ -9,21 +9,24 @@ public import Mathlib.Algebra.Algebra.Basic
 public import Mathlib.LinearAlgebra.Span.Basic
 public import Mathlib.RingTheory.Nilpotent.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative generation along a nilpotent scalar
 
-If `t` is nilpotent and `s` spans an associative algebra, the elements `1 + t • x`
-are generated multiplicatively by `1 + (t * c) • b` for scalars `c` and `b ∈ s`.
+If $`t` is nilpotent and $`s` spans an associative algebra, the elements $`1 + t \cdot x`
+are generated multiplicatively by $`1 + (t \cdot c) \cdot b` for scalars $`c` and $`b \in s`.
 In a truncated polynomial algebra this allows multiplicative identities on a spanning
 set to be extended to arbitrary sums, one power of the variable at a time.
 
-`IsNilpotent.isUnit_one_add_smul` supplies the unit property of these elements.
+{forward}`IsNilpotent.isUnit_one_add_smul` supplies the unit property of these elements.
 -/
 
 public section
 
-/-- If `t` is a nilpotent scalar, then `1 + t • y` is a unit. -/
+/-- If {lean}`t` is a nilpotent scalar, then $`1 + t \cdot y` is a unit. -/
 theorem IsNilpotent.isUnit_one_add_smul {T B : Type*} [CommRing T] [Semiring B]
     [Algebra T B] {t : T} (ht : IsNilpotent t) (y : B) : IsUnit (1 + t • y) := by
   -- `B` is an algebra over the ring `T`, hence a ring.
@@ -34,7 +37,7 @@ theorem IsNilpotent.isUnit_one_add_smul {T B : Type*} [CommRing T] [Semiring B]
 
 namespace Submonoid
 
-/-- To contain every `1 + t • x` for a nilpotent scalar `t`, it suffices for a submonoid
+/-- To contain every $`1 + t \cdot x` for a nilpotent scalar {lean}`t`, it suffices for a submonoid
 to contain these elements for scalar multiples of a spanning set. -/
 theorem one_add_smul_mem_of_isNilpotent_of_span_eq_top
     {S R : Type*} [CommRing S] [Semiring R] [Algebra S R] (M : Submonoid R)

@@ -15,52 +15,60 @@ import TauCeti.Analysis.Normed.Group.NullFamily
 import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.Data.Nat.ModEq
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum modulus for Tate algebras at roots of unity and at finite-extension points
 
-Let `f = ∑ₜ fₜ Xᵗ` be a restricted power series in `k` variables at unit polyradius over an
-ultrametric normed ring `R`, and let `φ : R → S` be an isometric ring homomorphism into a complete
-ultrametric normed field. Suppose that `S` contains a primitive `m`-th root of unity `ζ`, where
-`‖m‖ = 1` in `S` and `m` exceeds every exponent of every coefficient `fₜ` with `‖fₜ‖ = ‖f‖`.
-Then `f` attains its Gauss norm at a point of `S ^ k` whose coordinates are powers of `ζ`.
+Let $`f = \sum_t f_t X^t` be a restricted power series in $`k` variables at unit polyradius over an
+ultrametric normed ring $`R`, and let $`\varphi : R \to S` be an isometric ring homomorphism into a
+complete ultrametric normed field. Suppose that $`S` contains a primitive $`m`-th root of unity
+$`\zeta`, where $`\|m\| = 1` in $`S` and $`m` exceeds every exponent of every coefficient $`f_t`
+with $`\|f_t\| = \|f\|`. Then $`f` attains its Gauss norm at a point of $`S^k` whose coordinates are
+powers of $`\zeta`.
 
-The proof is discrete Fourier inversion. Let `t₀` be an exponent with `‖fₜ₀‖ = ‖f‖`. Averaging
-the values `f(ζʲ)` against the characters `ζ^(-⟨j, t₀⟩)` over `j ∈ (ℤ ⧸ m) ^ k` gives
-`m ^ k ∑_{t ≡ t₀} φ(fₜ)`, the sum over the exponents congruent to `t₀` modulo `m`. By the choice of
-`m` the term at `t₀` is the only one of norm `‖f‖`, so this sum has norm `‖f‖`, and since
-`‖m‖ = 1` the ultrametric inequality forces `‖f(ζʲ)‖ ≥ ‖f‖` for some `j`. The reverse inequality
-holds at every point of the closed unit polydisc.
+The proof is discrete Fourier inversion. Let $`t_0` be an exponent with $`\|f_{t0}\| = \|f\|`.
+Averaging the values $`f(\zeta^j)` against the characters $`\zeta^{-\langle j, t_0\rangle}` over
+$`j \in (\mathbb{Z} / m)^k` gives $`m^k \sum_{t \equiv t_0} \varphi(f_t)`, the sum over the
+exponents congruent to $`t_0` modulo $`m`. By the choice of $`m` the term at $`t_0` is the only one
+of norm $`\|f\|`, so this sum has norm $`\|f\|`, and since $`\|m\| = 1` the ultrametric inequality
+forces $`\|f(\zeta^j)\| \ge \|f\|` for some $`j`. The reverse inequality holds at every point of the
+closed unit polydisc.
 
-The condition `‖m‖ = 1` excludes multiples of the residue characteristic, so that the reductions of
-the `m`-th roots of unity are distinct. Points with coordinates in `R` do not suffice in general:
-over `ℚ_p` the polynomial `X ^ p - X` has Gauss norm one but takes values of norm at most `p⁻¹` on
-`ℤ_p`.
+The condition $`\|m\| = 1` excludes multiples of the residue characteristic, so that the reductions
+of the $`m`-th roots of unity are distinct. Points with coordinates in $`R` do not suffice in
+general: over $`\mathbb{Q}_p` the polynomial $`X^p - X` has Gauss norm one but takes values of norm
+at most $`p^{-1}` on $`\mathbb{Z}_p`.
 
-Over a complete nontrivially normed ultrametric field `K`, the cyclotomic field `K(μₘ)` is a
-finite extension of `K` and carries the spectral norm, so every `f ∈ Tₙ = K⟨X₁, …, Xₙ⟩` attains
-its Gauss norm at a point of the closed unit polydisc of a finite normed field extension of `K`.
-As no such point gives a value of norm above the Gauss norm, the Gauss norm is the largest of the
-values `‖f(x)‖` over all finite normed field extensions `L / K` and all `x ∈ (L°)ⁿ`. Evaluation at
-any point over an algebraic extension has a field as image, so its kernel is a maximal ideal
-(`AlgHom.ker_isMaximal_of_isAlgebraic`); and a nonzero `f` does not vanish at some
-finite-extension point. These statements read the maximum principle as evaluation at points,
-without passing through maximal ideals of `Tₙ` or through the affinoid Nullstellensatz.
+Over a complete nontrivially normed ultrametric field $`K`, the cyclotomic field $`K(\mu_m)` is a
+finite extension of $`K` and carries the spectral norm, so every
+$`f \in T_n = K\langle X_1, \ldots, X_n\rangle` attains its Gauss norm at a point of the closed unit
+polydisc of a finite normed field extension of $`K`. As no such point gives a value of norm above
+the Gauss norm, the Gauss norm is the largest of the values $`\|f(x)\|` over all finite normed field
+extensions $`L / K` and all $`x \in (L^\circ)^n`. Evaluation at any point over an algebraic
+extension has a field as image, so its kernel is a maximal ideal
+({name (scope := "TauCeti.RingTheory.Algebraic.Basic")}`AlgHom.ker_isMaximal_of_isAlgebraic`); and a
+nonzero $`f` does not vanish at some finite-extension point. These statements read the maximum
+principle as evaluation at points, without passing through maximal ideals of $`T_n` or through the
+affinoid Nullstellensatz.
 
 ## Main results
 
-* `MvPowerSeries.exists_norm_restrictedEval₂_eq_norm`: a restricted series attains its Gauss norm
-  at a point whose coordinates are `m`-th roots of unity.
-* `MvPowerSeries.exists_finiteDimensional_norm_restrictedEval₂_eq_norm`: a Tate series attains its
-  Gauss norm at a point of the closed unit polydisc over a finite normed field extension of `K`.
-* `MvPowerSeries.isGreatest_norm_restrictedEval₂`: the Gauss norm of a Tate series is the greatest
-  of its absolute values at such points.
-* `MvPowerSeries.exists_finiteDimensional_restrictedEval₂_ne_zero`: finite-extension points
+* {forward}`MvPowerSeries.exists_norm_restrictedEval₂_eq_norm`: a restricted series attains its
+  Gauss norm at a point whose coordinates are $`m`-th roots of unity.
+* {forward}`MvPowerSeries.exists_finiteDimensional_norm_restrictedEval₂_eq_norm`: a Tate series
+  attains its Gauss norm at a point of the closed unit polydisc over a finite normed field extension
+  of $`K`.
+* {forward}`MvPowerSeries.isGreatest_norm_restrictedEval₂`: the Gauss norm of a Tate series is the
+  greatest of its absolute values at such points.
+* {forward}`MvPowerSeries.exists_finiteDimensional_restrictedEval₂_ne_zero`: finite-extension points
   separate the elements of a Tate algebra.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §5.1.4.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §5.1.4.
 -/
 
 public section
@@ -70,9 +78,9 @@ namespace MvPowerSeries
 variable {k : ℕ} {R S : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [NormedField S] [IsUltrametricDist S] [CompleteSpace S] (φ : R →+* S)
 
-/-- **Discrete Fourier inversion for restricted series.** Averaging the values `f(ζʲ)` against
-the character `j ↦ ζ ^ (-⟨j, t₀⟩)` over `j ∈ {0, …, m - 1} ^ k` is the sum of `m ^ k φ(fₜ)` over
-the exponents `t ≡ t₀` modulo `m`. -/
+/-- *Discrete Fourier inversion for restricted series.* Averaging the values $`f(\zeta^j)` against
+the character $`j \mapsto \zeta^{-\langle j, t_0\rangle}` over $`j \in \{0, \ldots, m - 1\}^k` is
+the sum of $`m^k \varphi(f_t)` over the exponents $`t \equiv t_0` modulo {lean}`m`. -/
 private theorem hasSum_sum_mul_restrictedEval₂ (hφ : ∀ r, ‖φ r‖ ≤ ‖r‖) {m : ℕ} {ζ : S}
     (hζ : IsPrimitiveRoot ζ m) (hx : ∀ (j : Fin k → Fin m) i, ‖ζ ^ (j i : ℕ)‖ ≤ 1)
     (f : IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1)) (t₀ : Fin k →₀ ℕ) :
@@ -94,9 +102,10 @@ private theorem hasSum_sum_mul_restrictedEval₂ (hφ : ∀ r, ‖φ r‖ ≤ �
   ring
 
 omit [IsUltrametricDist S] [CompleteSpace S] in
-/-- A coefficient of a restricted series at an exponent other than a dominant one `t₀`, multiplied
-by the congruence factor `∏ i, if m ∣ (m - 1) * t₀ i + t i then m else 0` of the Fourier average,
-has norm strictly below `‖f‖`, provided that all dominant exponents are bounded by `m`. -/
+/-- A coefficient of a restricted series at an exponent other than a dominant one {lean}`t₀`,
+multiplied by the congruence factor {lean}`∏ i, if m ∣ (m - 1) * t₀ i + t i then m else 0` of the
+Fourier average, has norm strictly below $`\|f\|`, provided that all dominant exponents are bounded
+by {lean}`m`. -/
 private theorem norm_coeff_mul_prod_lt (hφ : ∀ r, ‖φ r‖ = ‖r‖) {m : ℕ} (hm : ‖(m : S)‖ = 1)
     (f : IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1))
     (hfm : ∀ t, ‖coeff t (f : MvPowerSeries (Fin k) R)‖ = ‖f‖ → ∀ i, t i < m) (hf : f ≠ 0)
@@ -121,11 +130,11 @@ private theorem norm_coeff_mul_prod_lt (hφ : ∀ r, ‖φ r‖ = ‖r‖) {m : 
     exact fun h ↦ absurd ((Nat.dvd_sub_one_mul_add_iff_eq (hfm t₀ ht₀ i) (hfm t heq i)).1 h) hi
   simpa [hzero] using hf
 
-/-- **Maximum modulus at roots of unity.** Let `φ : R → S` be an isometric ring homomorphism into
-a complete ultrametric normed field containing a primitive `m`-th root of unity `ζ`, where
-`‖m‖ = 1` in `S` and `m` exceeds every exponent of every coefficient of `f` of norm `‖f‖`. Then
-there is a point `x` of the closed unit polydisc of `S ^ k`, with coordinates powers of `ζ`, at
-which `‖f(x)‖ = ‖f‖`. -/
+/-- *Maximum modulus at roots of unity.* Let $`\varphi : R \to S` be an isometric ring homomorphism
+into a complete ultrametric normed field containing a primitive {lean}`m`-th root of unity
+{lean}`ζ`, where $`\|m\| = 1` in {lean}`S` and {lean}`m` exceeds every exponent of every coefficient
+of {lean}`f` of norm $`\|f\|`. Then there is a point $`x` of the closed unit polydisc of $`S^k`,
+with coordinates powers of {lean}`ζ`, at which $`\|f(x)\| = \|f\|`. -/
 theorem exists_norm_restrictedEval₂_eq_norm (hφ : ∀ r, ‖φ r‖ = ‖r‖) {m : ℕ} {ζ : S}
     (hζ : IsPrimitiveRoot ζ m) (hm : ‖(m : S)‖ = 1)
     (f : IsRestricted.subring (R := R) (fun _ : Fin k ↦ 1))
@@ -201,10 +210,10 @@ variable {K : Type u} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
 
 local notation "T" => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
 
-/-- **Maximum principle at finite-extension points.** Every `f ∈ K⟨X₁, …, Xₙ⟩` attains its Gauss
-norm at a point of the closed unit polydisc over a finite normed field extension of `K`: there are
-a finite extension `L / K`, with a norm extending that of `K`, and `x ∈ Lⁿ` with every `‖x i‖ ≤ 1`
-and `‖f(x)‖ = ‖f‖`. -/
+/-- *Maximum principle at finite-extension points.* Every $`f \in K\langle X_1, \ldots, X_n\rangle`
+attains its Gauss norm at a point of the closed unit polydisc over a finite normed field extension
+of {lean}`K`: there are a finite extension $`L / K`, with a norm extending that of {lean}`K`, and
+$`x \in L^n` with every $`\|x i\| \le 1` and $`\|f(x)\| = \|f\|`. -/
 theorem exists_finiteDimensional_norm_restrictedEval₂_eq_norm (f : T) :
     ∃ (L : Type u) (_ : NormedField L) (_ : IsUltrametricDist L) (_ : CompleteSpace L)
       (_ : NormedAlgebra K L) (_ : FiniteDimensional K L) (x : Fin n → L)
@@ -233,9 +242,9 @@ theorem exists_finiteDimensional_norm_restrictedEval₂_eq_norm (f : T) :
     (IsCyclotomicExtension.zeta_spec m K E) hmE f hfm
   exact ⟨E, inferInstance, inferInstance, inferInstance, inferInstance, inferInstance, x, hx, hfx⟩
 
-/-- **The Gauss norm as a maximum over finite-extension points.** The Gauss norm of
-`f ∈ K⟨X₁, …, Xₙ⟩` is the greatest of the values `‖f(x)‖`, over all finite normed field
-extensions `L / K` and all `x ∈ Lⁿ` with every `‖x i‖ ≤ 1`. -/
+/-- *The Gauss norm as a maximum over finite-extension points.* The Gauss norm of
+$`f \in K\langle X_1, \ldots, X_n\rangle` is the greatest of the values $`\|f(x)\|`, over all finite
+normed field extensions $`L / K` and all $`x \in L^n` with every $`\|x i\| \le 1`. -/
 theorem isGreatest_norm_restrictedEval₂ (f : T) :
     IsGreatest {a : ℝ | ∃ (L : Type u) (_ : NormedField L) (_ : IsUltrametricDist L)
       (_ : CompleteSpace L) (_ : NormedAlgebra K L) (_ : FiniteDimensional K L) (x : Fin n → L)
@@ -245,10 +254,11 @@ theorem isGreatest_norm_restrictedEval₂ (f : T) :
     rintro _ ⟨L, _, _, _, _, _, x, hx, rfl⟩
     exact norm_restrictedEval₂_le _ _ _ _ f⟩
 
-/-- **Finite-extension points separate the elements of a Tate algebra.** A nonzero
-`f ∈ K⟨X₁, …, Xₙ⟩` does not vanish at some point of the closed unit polydisc over a finite normed
-field extension of `K`. The kernel of evaluation at such a point is a maximal ideal
-(`AlgHom.ker_isMaximal_of_isAlgebraic`). -/
+/-- *Finite-extension points separate the elements of a Tate algebra.* A nonzero
+$`f \in K\langle X_1, \ldots, X_n\rangle` does not vanish at some point of the closed unit polydisc
+over a finite normed field extension of {lean}`K`. The kernel of evaluation at such a point is a
+maximal ideal
+({name (scope := "TauCeti.RingTheory.Algebraic.Basic")}`AlgHom.ker_isMaximal_of_isAlgebraic`). -/
 theorem exists_finiteDimensional_restrictedEval₂_ne_zero {f : T} (hf : f ≠ 0) :
     ∃ (L : Type u) (_ : NormedField L) (_ : IsUltrametricDist L) (_ : CompleteSpace L)
       (_ : NormedAlgebra K L) (_ : FiniteDimensional K L) (x : Fin n → L)

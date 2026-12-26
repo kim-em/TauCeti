@@ -8,13 +8,15 @@ module
 public import Mathlib.RingTheory.Finiteness.Prod
 public import Mathlib.RingTheory.Norm.Defs
 
+set_option doc.verso true
+
 /-!
 # Norms of binary products
 
-This file records the norm of an element of a product of two algebras, together with the
-description of multiplication on such a product as a `LinearMap.prodMap`.  The dependent
-finite-product analogues are in `TauCeti.RingTheory.NormTrace.Pi`, and the trace of a binary
-product is Mathlib's `Algebra.trace_prod_apply`.
+This file records the norm of an element of a product of two algebras, together with the description
+of multiplication on such a product as a {name}`LinearMap.prodMap`. The dependent finite-product
+analogues are in {module -checked}`TauCeti.RingTheory.NormTrace.Pi`, and the trace of a binary
+product is Mathlib's {name (scope := "Mathlib.RingTheory.Trace.Defs")}`Algebra.trace_prod_apply`.
 -/
 
 public section
@@ -27,7 +29,7 @@ variable {K : Type*} [CommSemiring K]
 variable {A B : Type*} [Semiring A] [Semiring B] [Algebra K A] [Algebra K B]
 
 /-- Multiplication by an element of a product of two algebras acts on the two factors
-independently, so as a `K`-linear map it is the product of the multiplications by its
+independently, so as a {lean}`K`-linear map it is the product of the multiplications by its
 components. -/
 theorem Algebra.lmul_prod (x : A × B) :
     Algebra.lmul K (A × B) x =

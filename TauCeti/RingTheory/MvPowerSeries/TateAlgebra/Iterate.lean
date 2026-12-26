@@ -9,63 +9,69 @@ public import TauCeti.RingTheory.PowerSeries.TateAlgebra
 public import Mathlib.RingTheory.MvPowerSeries.Equiv
 public import TauCeti.Data.Finsupp.Weight
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iteration of Gauss-normed restricted series in one variable
 
-For positive polyradii `c : Option σ → ℝ`, separating the variable `none` identifies restricted
-series in `Option σ` at the polyradii `c` with univariate series restricted at the radius
-`c none`, whose coefficients are restricted series in `σ` at the polyradii `c ∘ some`:
+For positive polyradii {forward_lean}`(c : Option σ → ℝ)`, separating the variable {name}`none`
+identifies restricted series in {forward_lean}`Option σ` at the polyradii $`c` with univariate
+series restricted at the radius $`c(\operatorname{none})`, whose coefficients are restricted series
+in $`\sigma` at the polyradii {forward_lean}`c ∘ some`:
 
-```text
+```
 R{X/c} ≅ R{Y/(c ∘ some)}{T/c none}.
 ```
 
-The comparison is an `R`-algebra equivalence preserving the Gauss norms. The series rings are
+The comparison is an $`R`-algebra equivalence preserving the Gauss norms. The series rings are
 complete when the coefficient ring is complete. It allows one-variable Weierstrass division and
 preparation over the ring of restricted series in the remaining variables, at every positive
 polyradius and in particular for the unit-radius Tate algebra.
 
-The construction restricts Mathlib's `MvPowerSeries.optionEquivLeft`; restrictedness of the
-coefficient slices and convergence of their weighted Gauss norms are both required. Merely
-requiring each slice to be restricted would not characterize multivariate restricted series.
-For two arbitrary families of variables, the analogous comparison into multivariate series is
-`TauCeti.MvPowerSeries.restrictedSumEquiv`. The comparison `MvPowerSeries.restrictedSplitEquiv`
-first reindexes radii `a = c ∘ e` by an equivalence `e : ι ≃ Option σ`, so that the chosen variable
-`e.symm none` is separated. In particular, `finSuccEquiv n` separates variable `0` in
-`Fin (n + 1)`.
+The construction restricts Mathlib's {name}`MvPowerSeries.optionEquivLeft`; restrictedness of the
+coefficient slices and convergence of their weighted Gauss norms are both required. Merely requiring
+each slice to be restricted would not characterize multivariate restricted series. For two arbitrary
+families of variables, the analogous comparison into multivariate series is
+{name}`TauCeti.MvPowerSeries.restrictedSumEquiv`. The comparison
+{forward}`MvPowerSeries.restrictedSplitEquiv` first reindexes radii $`a = c \circ e` by an
+equivalence {forward_lean}`(e : ι ≃ Option σ)`, so that the chosen variable
+$`e^{-1}(\operatorname{none})` is separated. In particular, {forward_lean}`finSuccEquiv n` separates
+variable $`0` in {forward_lean}`Fin (n + 1)`.
 
 ## Main results
 
-* `MvPowerSeries.norm_coeff_coeff_optionEquivLeft_mul_prod_mul_pow`: the weighted norms of the
-  coefficients of the slices, weighted again by `c none`, are the weighted norms at `c`.
-* `MvPowerSeries.isRestricted_coeff_optionEquivLeft`: the coefficient slices of a restricted
-  series in `Option σ` are restricted in `σ`.
-* `MvPowerSeries.restrictedOptionEquiv`: the algebra isomorphism
-  `R{X/c} ≃ₐ[R] R{Y/(c ∘ some)}{T/c none}`, with its coefficients
-  `MvPowerSeries.coeff_restrictedOptionEquiv` and the inverse
-  `MvPowerSeries.coe_restrictedOptionEquiv_symm`. It sends scalars to scalars by
-  `AlgEquiv.commutes`.
-* `MvPowerSeries.coeff_restrictedOptionEquiv_eq_zero_iff`: a coefficient of the iterated series
-  vanishes exactly when every monomial with that exponent of the separated variable does.
-* `MvPowerSeries.coe_restrictedOptionEquiv_X_none` and
-  `MvPowerSeries.coe_restrictedOptionEquiv_X_some`: it sends the separated variable to the
+* {forward}`MvPowerSeries.norm_coeff_coeff_optionEquivLeft_mul_prod_mul_pow`: the weighted norms of
+  the coefficients of the slices, weighted again by $`c(\operatorname{none})`, are the weighted
+  norms at $`c`.
+* {forward}`MvPowerSeries.isRestricted_coeff_optionEquivLeft`: the coefficient slices of a
+  restricted series in {forward_lean}`Option σ` are restricted in $`\sigma`.
+* {forward}`MvPowerSeries.restrictedOptionEquiv`: the algebra isomorphism
+  $`R\{X/c\} \simeq_{R\text{-alg}} R\{Y/(c \circ \operatorname{some})\}\{T/c(\operatorname{none})\}`,
+  with its coefficients {forward}`MvPowerSeries.coeff_restrictedOptionEquiv` and the inverse
+  {forward}`MvPowerSeries.coe_restrictedOptionEquiv_symm`. It sends scalars to scalars by
+  {name}`AlgEquiv.commutes`.
+* {forward}`MvPowerSeries.coeff_restrictedOptionEquiv_eq_zero_iff`: a coefficient of the iterated
+  series vanishes exactly when every monomial with that exponent of the separated variable does.
+* {forward}`MvPowerSeries.coe_restrictedOptionEquiv_X_none` and
+  {forward}`MvPowerSeries.coe_restrictedOptionEquiv_X_some`: it sends the separated variable to the
   univariate variable, and the remaining variables to constants.
-* `MvPowerSeries.restrictedOptionCoeffAlgEquiv`: the comparison over the algebra of restricted
-  series in the remaining variables, which act as constant univariate series.
-* `MvPowerSeries.norm_restrictedOptionEquiv` and `MvPowerSeries.isometry_restrictedOptionEquiv`:
-  it preserves the Gauss norms.
-* `MvPowerSeries.coe_restrictedOptionEquiv_restrictedMap`: it commutes with bounded coefficient
-  maps, acting on the coefficient ring of restricted series in the remaining variables, and
-  `MvPowerSeries.restrictedMap_restrictedOptionEquiv_symm_polynomialToRestricted` describes the
-  coefficient map on polynomials in the separated variable.
-* `MvPowerSeries.isRestricted_of_map_subtype_eq_optionEquivLeft`: transporting restriction from
-  constant radius `r` to an iterated series with coefficient radius `ρ ≤ r`.
+* {forward}`MvPowerSeries.restrictedOptionCoeffAlgEquiv`: the comparison over the algebra of
+  restricted series in the remaining variables, which act as constant univariate series.
+* {forward}`MvPowerSeries.norm_restrictedOptionEquiv` and
+  {forward}`MvPowerSeries.isometry_restrictedOptionEquiv`: it preserves the Gauss norms.
+* {forward}`MvPowerSeries.coe_restrictedOptionEquiv_restrictedMap`: it commutes with bounded
+  coefficient maps, acting on the coefficient ring of restricted series in the remaining variables,
+  and {forward}`MvPowerSeries.restrictedMap_restrictedOptionEquiv_symm_polynomialToRestricted`
+  describes the coefficient map on polynomials in the separated variable.
+* {forward}`MvPowerSeries.isRestricted_of_map_subtype_eq_optionEquivLeft`: transporting restriction
+  from constant radius $`r` to an iterated series with coefficient radius $`\rho \le r`.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§5.1.1 and 5.2.1.
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§5.1.1 and 5.2.1.
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), §1.3, for restricted series at arbitrary real radii.
 -/
 
@@ -78,10 +84,10 @@ open scoped Topology
 
 variable {σ R : Type*} {c : Option σ → ℝ}
 
-/-- Separating the variable `none` with `MvPowerSeries.optionEquivLeft`, the weighted norm at the
-polyradii `c ∘ some` of the coefficient at `t` of the `n`-th coefficient slice, weighted again by
-`c none ^ n`, is the weighted norm at the polyradii `c` of the coefficient of `f` at
-`t.optionElim n`. -/
+/-- Separating the variable {name}`none` with {name}`MvPowerSeries.optionEquivLeft`, the weighted
+norm at the polyradii {lean}`c ∘ some` of the coefficient at {lean}`t` of the {lean}`n`-th
+coefficient slice, weighted again by {lean}`c none ^ n`, is the weighted norm at the polyradii
+{lean}`c` of the coefficient of {lean}`f` at {lean}`t.optionElim n`. -/
 theorem norm_coeff_coeff_optionEquivLeft_mul_prod_mul_pow [CommSemiring R] [Norm R]
     (f : MvPowerSeries (Option σ) R) (n : ℕ) (t : σ →₀ ℕ) :
     ‖coeff t (PowerSeries.coeff n (optionEquivLeft σ R f))‖ *
@@ -201,15 +207,16 @@ private theorem restrictedOptionFlatten_bijective :
   · ext n : 1
     simp [restrictedOptionFlatten, coeff_restrictedOptionSeries]
 
-/-- **Restricted series in `Option σ` are univariate restricted series over restricted series
-in `σ`.** For positive polyradii `c`, this is the algebra isomorphism
-`R{X/c} ≃ₐ[R] R{Y/(c ∘ some)}{T/c none}` induced by `MvPowerSeries.optionEquivLeft`. No
-completeness of `R` and no finiteness of the variable type is needed. -/
+/-- *Restricted series in {lean}`Option σ` are univariate restricted series over restricted series
+in {lean}`σ`.* For positive polyradii {lean}`c`, this is the algebra isomorphism
+$`R\{X/c\} \simeq_{R\text{-alg}} R\{Y/(c \circ \operatorname{some})\}\{T/c(\operatorname{none})\}`
+induced by {name}`MvPowerSeries.optionEquivLeft`. No completeness of {lean}`R` and no finiteness of
+the variable type is needed. -/
 noncomputable def restrictedOptionEquiv : Flat ≃ₐ[R] Iter :=
   (AlgEquiv.ofBijective _ (restrictedOptionFlatten_bijective (σ := σ) (R := R) (c := c))).symm
 
-/-- Restricted series in `Option σ` are an algebra over the restricted series in the
-variables `some i`, included as constant series in the separated variable. -/
+/-- Restricted series in {lean}`Option σ` are an algebra over the restricted series in the
+variables {forward_lean}`some i`, included as constant series in the separated variable. -/
 noncomputable instance instAlgebraIsRestrictedSubringOption : Algebra Inner Flat :=
   (restrictedOptionEquiv.symm.toRingHom.comp (algebraMap Inner Iter)).toAlgebra
 
@@ -220,7 +227,7 @@ theorem restrictedOptionEquiv_algebraMap (a : Inner) :
   rw [RingHom.algebraMap_toAlgebra, RingHom.comp_apply]
   exact AlgEquiv.apply_symm_apply _ _
 
-/-- The coefficient-algebra embedding agrees with the original action of `R`. -/
+/-- The coefficient-algebra embedding agrees with the original action of {lean}`R`. -/
 instance instIsScalarTowerIsRestrictedSubringOption : IsScalarTower R Inner Flat :=
   IsScalarTower.of_algebraMap_eq fun r ↦ restrictedOptionEquiv.injective <| by
     rw [AlgEquiv.commutes, restrictedOptionEquiv_algebraMap,
@@ -232,7 +239,7 @@ noncomputable def restrictedOptionCoeffAlgEquiv : Flat ≃ₐ[Inner] Iter :=
   AlgEquiv.ofCommutes (e := restrictedOptionEquiv.toRingEquiv) restrictedOptionEquiv_algebraMap
 
 /-- This compatibility lemma rewrites the coefficient-algebra equivalence to
-`restrictedOptionEquiv` on elements, so its coefficient formulas apply without unfolding. -/
+{name}`restrictedOptionEquiv` on elements, so its coefficient formulas apply without unfolding. -/
 @[simp]
 theorem restrictedOptionCoeffAlgEquiv_apply (f : Flat) :
     restrictedOptionCoeffAlgEquiv f = restrictedOptionEquiv f := (rfl)
@@ -265,7 +272,7 @@ theorem coeff_restrictedOptionEquiv (f : Flat) (n : ℕ) :
   rw [coe_restrictedOptionEquiv_symm, AlgEquiv.apply_symm_apply, PowerSeries.coeff_map] at h
   exact h
 
-/-- A restricted coefficient series uses only monomials with exponent zero at `none`. -/
+/-- A restricted coefficient series uses only monomials with exponent zero at {name}`none`. -/
 @[simp]
 theorem coeff_algebraMap_isRestrictedSubringOption (a : Inner) (t : Option σ →₀ ℕ) :
     coeff t (algebraMap Inner Flat a : MvPowerSeries (Option σ) R) =
@@ -279,8 +286,8 @@ theorem coeff_algebraMap_isRestrictedSubringOption (a : Inner) (t : Option σ �
   by_cases ht : t none = 0 <;> simpa only [ht, ite_true, ite_false, ZeroMemClass.coe_zero,
     map_zero] using h
 
-/-- The coefficient of degree `n` of the iterated series vanishes exactly when `f` has no
-monomial in which the separated variable occurs with exponent `n`. -/
+/-- The coefficient of degree {lean}`n` of the iterated series vanishes exactly when {lean}`f` has
+no monomial in which the separated variable occurs with exponent {lean}`n`. -/
 theorem coeff_restrictedOptionEquiv_eq_zero_iff (f : Flat) (n : ℕ) :
     PowerSeries.coeff (R := Inner) n (restrictedOptionEquiv f : PowerSeries Inner) = 0 ↔
       ∀ t : Option σ →₀ ℕ, t none = n → coeff t (f : MvPowerSeries (Option σ) R) = 0 := by
@@ -291,8 +298,8 @@ theorem coeff_restrictedOptionEquiv_eq_zero_iff (f : Flat) (n : ℕ) :
   have h' := h t.some
   rwa [← ht, Finsupp.optionElim_some] at h'
 
-/-- The iterated series vanishes in all degrees at least `s` exactly when the separated
-variable has exponent less than `s` in every nonzero monomial. -/
+/-- The iterated series vanishes in all degrees at least {lean}`s` exactly when the separated
+variable has exponent less than {lean}`s` in every nonzero monomial. -/
 theorem forall_coeff_restrictedOptionEquiv_eq_zero_iff (f : Flat) (s : ℕ) :
     (∀ m, s ≤ m → PowerSeries.coeff m (restrictedOptionEquiv f : PowerSeries Inner) = 0) ↔
       ∀ t : Option σ →₀ ℕ, s ≤ t none → coeff t (f : MvPowerSeries (Option σ) R) = 0 := by
@@ -302,8 +309,9 @@ theorem forall_coeff_restrictedOptionEquiv_eq_zero_iff (f : Flat) (s : ℕ) :
   · exact fun h m hm ↦
       (coeff_restrictedOptionEquiv_eq_zero_iff f m).mpr fun t ht ↦ h t (ht ▸ hm)
 
-/-- The comparison is determined by its formal series: the image of `f` is the image of `f`
-under `MvPowerSeries.optionEquivLeft`, with coefficients regarded as restricted series. -/
+/-- The comparison is determined by its formal series: the image of {lean}`f` is the image of
+{lean}`f` under {name}`MvPowerSeries.optionEquivLeft`, with coefficients regarded as restricted
+series. -/
 @[simp]
 theorem map_subtype_restrictedOptionEquiv (f : Flat) :
     PowerSeries.map (Inner).subtype (restrictedOptionEquiv f : PowerSeries Inner) =
@@ -311,29 +319,29 @@ theorem map_subtype_restrictedOptionEquiv (f : Flat) :
   ext n : 1
   simp
 
-/-- The split polyradius on `Option σ`: radius `r` in the separated variable and
-radius `ρ` in the remaining variables. -/
+/-- The split polyradius on {lean}`Option σ`: radius {lean}`r` in the separated variable and
+radius {lean}`ρ` in the remaining variables. -/
 abbrev splitRadius (r ρ : ℝ) : Option σ → ℝ
   | none => r
   | some _ => ρ
 
-/-- For `ρ ≤ r`, the split polyradius is bounded below by `ρ`. -/
+/-- For $`\rho \le r`, the split polyradius is bounded below by {lean}`ρ`. -/
 theorem le_splitRadius {r ρ : ℝ} (h : ρ ≤ r) : ∀ i : Option σ, ρ ≤ splitRadius r ρ i
   | none => h
   | some _ => le_rfl
 
-/-- For `ρ ≤ r`, the split polyradius is bounded above by `r`. -/
+/-- For $`\rho \le r`, the split polyradius is bounded above by {lean}`r`. -/
 theorem splitRadius_le {r ρ : ℝ} (h : ρ ≤ r) : ∀ i : Option σ, splitRadius r ρ i ≤ r
   | none => le_rfl
   | some _ => h
 
-/-- For `0 < ρ ≤ r`, the split polyradius is positive. -/
+/-- For $`0 < \rho \le r`, the split polyradius is positive. -/
 theorem splitRadius_pos {r ρ : ℝ} (hρ : 0 < ρ) (h : ρ ≤ r) (i : Option σ) :
     0 < splitRadius r ρ i :=
   hρ.trans_le (le_splitRadius h i)
 
-/-- Separating a series restricted at radius `r` gives a univariate series restricted at `r`
-with coefficients restricted at any radius `ρ ≤ r` in the remaining variables. -/
+/-- Separating a series restricted at radius {lean}`r` gives a univariate series restricted at
+{lean}`r` with coefficients restricted at any radius $`\rho \le r` in the remaining variables. -/
 theorem isRestricted_of_map_subtype_eq_optionEquivLeft {ρ r : ℝ} [Fact (0 < ρ)] (hρr : ρ ≤ r)
     {f : MvPowerSeries (Option σ) R} (hf : IsRestricted (fun _ ↦ r) f)
     {F : PowerSeries (IsRestricted.subring (R := R) (fun _ : σ ↦ ρ))}
@@ -394,8 +402,11 @@ theorem isometry_restrictedOptionEquiv :
   AddMonoidHomClass.isometry_iff_norm _ |>.mpr norm_restrictedOptionEquiv
 
 /-- The comparison commutes with bounded coefficient maps: the iterated series of the
-coefficientwise image of `f` under `φ : R →+* S` is the image of the iterated series of `f` under
-the coefficientwise map `R{Y/(c ∘ some)} →+* S{Y/(c ∘ some)}` induced by `φ`. -/
+coefficientwise image of {lean}`f` under {lean}`φ : R →+* S` is the image of the iterated series of
+{lean}`f` under the coefficientwise map (a ring homomorphism) from
+$`R\{Y/(c \circ \operatorname{some})\}` to $`S\{Y/(c \circ \operatorname{some})\}` induced by
+{lean}`φ`.
+-/
 theorem coe_restrictedOptionEquiv_restrictedMap {S : Type*} [NormedCommRing S]
     [IsUltrametricDist S] (φ : R →+* S) {C : ℝ} (hφ : ∀ a, ‖φ a‖ ≤ C * ‖a‖) (f : Flat) :
     (restrictedOptionEquiv (TauCeti.MvPowerSeries.restrictedMap φ hφ f) :
@@ -406,7 +417,7 @@ theorem coe_restrictedOptionEquiv_restrictedMap {S : Type*} [NormedCommRing S]
   refine Subtype.ext (MvPowerSeries.ext fun t ↦ ?_)
   simp [coeff_coeff_optionEquivLeft, TauCeti.MvPowerSeries.coeff_restrictedMap]
 
-/-- The coefficient map sends a polynomial `ω` in the separated variable, with coefficients
+/-- The coefficient map sends a polynomial {lean}`ω` in the separated variable, with coefficients
 restricted in the remaining variables, to its coefficientwise image under the induced map of
 coefficient rings. -/
 @[simp]
@@ -426,9 +437,9 @@ section Split
 
 variable {ι : Type*} (e : ι ≃ Option σ) {a : ι → ℝ} (ha : c ∘ e = a)
 
-/-- Separate a specified variable after reindexing. The variable `e.symm none` becomes the
-univariate variable; the others, labelled by `σ`, become variables in the coefficient algebra.
-The source polyradii `a` agree with `c ∘ e`. -/
+/-- Separate a specified variable after reindexing. The variable {lean}`e.symm none` becomes the
+univariate variable; the others, labelled by {lean}`σ`, become variables in the coefficient algebra.
+The source polyradii {lean}`a` agree with $`c \circ e`. -/
 noncomputable def restrictedSplitEquiv :
     IsRestricted.subring (R := R) a ≃ₐ[R] Iter :=
   (IsRestricted.renameAlgEquivOfEq e c ha).trans restrictedOptionEquiv
@@ -479,8 +490,8 @@ theorem coeff_restrictedSplitEquiv_symm (F : Iter) (t : ι →₀ ℕ) :
   simpa only [AlgEquiv.apply_symm_apply, ht, ← Finsupp.equivMapDomain_trans,
     Equiv.self_trans_symm, Finsupp.equivMapDomain_refl] using h.symm
 
-/-- Vanishing in all univariate degrees at least `s` means that the original series has degree
-less than `s` in the chosen variable `e.symm none`. -/
+/-- Vanishing in all univariate degrees at least {lean}`s` means that the original series has degree
+less than {lean}`s` in the chosen variable {lean}`e.symm none`. -/
 theorem forall_coeff_restrictedSplitEquiv_eq_zero_iff
     (f : IsRestricted.subring (R := R) a) (s : ℕ) :
     (∀ n, s ≤ n → PowerSeries.coeff n (restrictedSplitEquiv e ha f : PowerSeries Inner) = 0) ↔

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Substitution in symmetric multivariate polynomials
@@ -15,24 +18,25 @@ public import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 Substituting into a symmetric multivariate polynomial a family of polynomials that is permuted
 along with the variables, for instance the same univariate polynomial in every variable,
 preserves symmetry. For finitely many variables over a commutative ring, Mathlib's fundamental
-theorem of symmetric polynomials (`MvPolynomial.esymmAlgHom_surjective`) then expresses the
+theorem of symmetric polynomials ({name}`MvPolynomial.esymmAlgHom_surjective`) then expresses the
 substituted polynomial in the elementary symmetric polynomials.
 
-In the other direction, substituting the elementary symmetric polynomials for the variables
-gives the ring endomorphism `TauCeti.esymmSubst` of `MvPolynomial (Fin n) R`. It agrees with
-Mathlib's `MvPolynomial.esymmAlgHom`, so over a commutative ring it is injective: an expression of
-a symmetric polynomial in the elementary symmetric polynomials is unique.
+In the other direction, substituting the elementary symmetric polynomials for the variables gives
+the ring endomorphism {forward}`TauCeti.esymmSubst` of
+$`\operatorname{MvPolynomial}(\operatorname{Fin}(n), R)`. It agrees with Mathlib's
+{name}`MvPolynomial.esymmAlgHom`, so over a commutative ring it is injective: an expression of a
+symmetric polynomial in the elementary symmetric polynomials is unique.
 
 ## Main declarations
 
-* `MvPolynomial.IsSymmetric.bind₁`: substituting an equivariant family of polynomials preserves
+* {forward}`MvPolynomial.IsSymmetric.bind₁`: substituting an equivariant family of polynomials
+  preserves symmetry.
+* {forward}`MvPolynomial.IsSymmetric.bind₁_aeval_X`: uniform univariate substitution preserves
   symmetry.
-* `MvPolynomial.IsSymmetric.bind₁_aeval_X`: uniform univariate substitution preserves
-  symmetry.
-* `TauCeti.esymmSubst`: the substitution of the elementary symmetric polynomials
-  `e_1, …, e_n` for the variables `X_0, …, X_(n-1)`.
-* `TauCeti.esymmSubst_injective`: over a commutative ring, elementary-symmetric substitution is
-  injective, by the fundamental theorem of symmetric polynomials.
+* {forward}`TauCeti.esymmSubst`: the substitution of the elementary symmetric polynomials
+  $`e_1, \ldots, e_n` for the variables $`X_0, \ldots, X_{n-1}`.
+* {forward}`TauCeti.esymmSubst_injective`: over a commutative ring, elementary-symmetric
+  substitution is injective, by the fundamental theorem of symmetric polynomials.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace MvPolynomial
 
 variable {σ R : Type*} [CommSemiring R] {p : MvPolynomial σ R}
 
-/-- Substituting into a symmetric polynomial a family of polynomials `f` that is equivariant
-under permutations of the variables, `rename e (f i) = f (e i)`, yields a symmetric
+/-- Substituting into a symmetric polynomial a family of polynomials {lean}`f` that is equivariant
+under permutations of the variables, $`\operatorname{rename}(e, f(i)) = f(e(i))`, yields a symmetric
 polynomial. -/
 protected theorem IsSymmetric.bind₁ (hp : p.IsSymmetric) {f : σ → MvPolynomial σ R}
     (hf : ∀ (e : Equiv.Perm σ) (i : σ), rename e (f i) = f (e i)) :
@@ -64,12 +68,13 @@ section esymmSubst
 
 variable {R : Type*}
 
-/-- The substitution sending variable `i` to the elementary symmetric polynomial `e_(i+1)`. -/
+/-- The substitution sending variable $`i` to the elementary symmetric polynomial $`e_{i+1}`. -/
 noncomputable def esymmSubst [CommSemiring R] (n : ℕ) :
     MvPolynomial (Fin n) R →+* MvPolynomial (Fin n) R :=
   (MvPolynomial.aeval fun i : Fin n => MvPolynomial.esymm (Fin n) R ((i : ℕ) + 1)).toRingHom
 
-/-- Elementary-symmetric substitution sends `X i` to `e_(i+1)`. -/
+/-- Elementary-symmetric substitution sends {lean}`(MvPolynomial.X i : MvPolynomial (Fin n) R)` to
+$`e_{i+1}`. -/
 @[simp]
 theorem esymmSubst_X [CommSemiring R] (n : ℕ) (i : Fin n) :
     esymmSubst n (MvPolynomial.X i) = MvPolynomial.esymm (Fin n) R ((i : ℕ) + 1) := by

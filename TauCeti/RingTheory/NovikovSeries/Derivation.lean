@@ -9,43 +9,52 @@ public import Mathlib.Algebra.Algebra.Rat
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.Derivation.Basic
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree derivations of Novikov series
 
-Let `ℓ : H →+ R` be an additive map from the exponent group into the coefficient ring. Multiplying
-the coefficient at each exponent `h` by `ℓ h` is a derivation of the Novikov ring `Nov(R, H, N)`,
-the *degree derivation* `TauCeti.NovikovSeries.degreeDerivation ℓ`: the Leibniz rule is the
-identity `ℓ (u + v) = ℓ u + ℓ v` on the pairs of exponents contributing to a product. Since it does
-not enlarge supports, the degree derivation preserves every period neighbourhood `U_C`, so it is
-continuous and preserves the nonnegative subring. It is compatible with the inclusion of Novikov
-series on a subgroup and with restriction along exponent homomorphisms.
+Let an additive monoid homomorphism $`\ell` from $`H` to $`R` be an additive map from the exponent
+group into the coefficient ring. Multiplying the coefficient at each exponent $`h` by
+$`\mathcal{l} h` is a derivation of the Novikov ring $`\operatorname{Nov}(R, H, N)`, the _degree
+derivation_ {forward}`TauCeti.NovikovSeries.degreeDerivation` along $`\ell`: the Leibniz rule is
+the identity $`\mathcal{l} (u + v) = \mathcal{l} u + \mathcal{l} v` on the pairs of exponents
+contributing to a product. Since it does not enlarge supports, the degree derivation preserves every
+period neighbourhood $`U_C`, so it is continuous and preserves the nonnegative subring. It is
+compatible with the inclusion of Novikov series on a subgroup and with restriction along exponent
+homomorphisms.
 
-Over a `ℚ`-algebra, the degree derivations along the period detect the coefficients of nonzero
-period: composing `N` with a `ℚ`-linear functional `f : ℝ → ℚ` gives a degree derivation, and a
-series killed by all of them vanishes at every exponent `h` with `N h ≠ 0`
-(`TauCeti.NovikovSeries.coeff_eq_zero_of_forall_degreeDerivation_eq_zero`). This replaces the
-derivative in the parameter of a one-parameter family: an identity between series supported in
+Over a $`\mathbb{Q}`-algebra, the degree derivations along the period detect the coefficients of
+nonzero period: composing $`N` with a $`\mathbb{Q}`-linear functional
+$`f : \mathbb{R} \to \mathbb{Q}` gives a degree derivation, and a series killed by all of them
+vanishes at every exponent $`h` with $`N h \ne 0`
+({forward}`TauCeti.NovikovSeries.coeff_eq_zero_of_forall_degreeDerivation_eq_zero`). This replaces
+the derivative in the parameter of a one-parameter family: an identity between series supported in
 positive periods follows from the identity between their degree derivatives.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.degreeDerivation ℓ`: the degree derivation along `ℓ : H →+ R`.
-* `TauCeti.NovikovSeries.nonnegDegreeDerivation ℓ`: its restriction to the nonnegative subring.
+* {forward}`TauCeti.NovikovSeries.degreeDerivation`: the degree derivation along an additive
+  monoid homomorphism $`\ell` from $`H` to $`R`.
+* {forward}`TauCeti.NovikovSeries.nonnegDegreeDerivation`: the restriction of the degree
+  derivation along $`\ell` to the nonnegative subring.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.continuous_degreeDerivation`,
-  `TauCeti.NovikovSeries.continuous_nonnegDegreeDerivation`: degree derivations are continuous.
-* `TauCeti.NovikovSeries.degreeDerivation_algebraMap_addSubgroup`: compatibility with the inclusion
-  of Novikov series on a subgroup.
-* `TauCeti.NovikovSeries.comap_degreeDerivation`: compatibility with restriction.
-* `TauCeti.NovikovSeries.coeff_eq_zero_of_forall_degreeDerivation_eq_zero`: the degree
+* {forward}`TauCeti.NovikovSeries.continuous_degreeDerivation`,
+  {forward}`TauCeti.NovikovSeries.continuous_nonnegDegreeDerivation`: degree derivations are
+  continuous.
+* {forward}`TauCeti.NovikovSeries.degreeDerivation_algebraMap_addSubgroup`: compatibility with the
+  inclusion of Novikov series on a subgroup.
+* {forward}`TauCeti.NovikovSeries.comap_degreeDerivation`: compatibility with restriction.
+* {forward}`TauCeti.NovikovSeries.coeff_eq_zero_of_forall_degreeDerivation_eq_zero`: the degree
   derivations along the period detect the coefficients of nonzero period.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 -/
 
@@ -65,8 +74,8 @@ section Definition
 
 variable [CommSemiring R] [AddCommMonoid H] {N : H →+ ℝ}
 
-/-- The *degree derivation* of Novikov series along an additive map `ℓ : H →+ R`: it multiplies
-the coefficient at each exponent `h` by `ℓ h`. -/
+/-- The _degree derivation_ of Novikov series along an additive map {lean}`ℓ : H →+ R`: it
+multiplies the coefficient at each exponent $`h` by $`\mathcal{l} h`. -/
 def degreeDerivation (ℓ : H →+ R) :
     Derivation R (NovikovSeries R H N) (NovikovSeries R H N) where
   toFun a :=
@@ -99,13 +108,14 @@ def degreeDerivation (ℓ : H →+ R) :
     rw [← hs p hp, map_add]
     ring
 
-/-- The coefficient of the degree derivative at `h` is `ℓ h` times the coefficient at `h`. -/
+/-- The coefficient of the degree derivative at {lean}`h` is {lean}`ℓ h` times the coefficient at
+{lean}`h`. -/
 @[simp]
 theorem coeff_degreeDerivation (ℓ : H →+ R) (a : NovikovSeries R H N) (h : H) :
     (degreeDerivation ℓ a).coeff h = ℓ h * a.coeff h :=
   (rfl)
 
-/-- The degree derivation multiplies the monomial `r e^g` by `ℓ g`. -/
+/-- The degree derivation multiplies the monomial $`r e^g` by {lean}`ℓ g`. -/
 @[simp]
 theorem degreeDerivation_single (ℓ : H →+ R) (g : H) (r : R) :
     degreeDerivation ℓ (single g r : NovikovSeries R H N) = single g (ℓ g * r) := by
@@ -124,7 +134,7 @@ section Ring
 variable [CommRing R] [AddCommMonoid H] {N : H →+ ℝ} (ℓ : H →+ R) {C : ℝ}
   {a : NovikovSeries R H N}
 
-/-- The degree derivation preserves each period neighbourhood `U_C`. -/
+/-- The degree derivation preserves each period neighbourhood $`U_C`. -/
 theorem degreeDerivation_mem_periodFiltration (ha : a ∈ periodFiltration R N C) :
     degreeDerivation ℓ a ∈ periodFiltration R N C :=
   mem_periodFiltration.2 fun h hh => by
@@ -145,7 +155,7 @@ theorem degreeDerivation_mem_nonnegSubring (ha : a ∈ nonnegSubring R N) :
   mem_nonnegSubring.2 fun h hh => by
     rw [coeff_degreeDerivation, mem_nonnegSubring.1 ha h hh, mul_zero]
 
-/-- The degree derivation along `ℓ`, restricted to the nonnegative subring. -/
+/-- The degree derivation along {lean}`ℓ`, restricted to the nonnegative subring. -/
 def nonnegDegreeDerivation : Derivation ℤ (nonnegSubring R N) (nonnegSubring R N) :=
   Derivation.mk'
     { toFun a := ⟨degreeDerivation ℓ a, degreeDerivation_mem_nonnegSubring ℓ a.property⟩
@@ -172,8 +182,8 @@ section Subgroup
 
 variable [CommSemiring R] [AddCommGroup H] {N : H →+ ℝ} {K : AddSubgroup H}
 
-/-- The degree derivation commutes with the inclusion of Novikov series on a subgroup `K`, for the
-restriction of `ℓ` to `K`. -/
+/-- The degree derivation commutes with the inclusion of Novikov series on a subgroup {lean}`K`, for
+the restriction of {lean}`ℓ` to {lean}`K`. -/
 theorem degreeDerivation_algebraMap_addSubgroup (ℓ : H →+ R)
     (b : NovikovSeries R K (N.comp K.subtype)) :
     degreeDerivation ℓ (algebraMap _ (NovikovSeries R H N) b) =
@@ -191,7 +201,8 @@ section Comap
 variable [CommSemiring R] [AddCommGroup H] {N : H →+ ℝ} {H' : Type*} [AddCommMonoid H']
   {N' : H' →+ ℝ}
 
-/-- The degree derivation commutes with restriction along `φ`, for the composite `ℓ ∘ φ`. -/
+/-- The degree derivation commutes with restriction along {lean}`φ`, for the composite
+$`\mathcal{l} \circ \varphi`. -/
 theorem comap_degreeDerivation (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
     (hker : (φ.ker : Set H).Finite) (ℓ : H' →+ R) (b : NovikovSeries R H' N') :
     comap φ hφ hker (degreeDerivation ℓ b) = degreeDerivation (ℓ.comp φ) (comap φ hφ hker b) := by
@@ -204,9 +215,10 @@ section Rat
 
 variable [CommRing R] [Algebra ℚ R] [AddCommMonoid H] {N : H →+ ℝ}
 
-/-- Over a `ℚ`-algebra, the degree derivations along the period detect the coefficients of nonzero
-period: if `a` is killed by the degree derivation along `f ∘ N` for every `ℚ`-linear functional
-`f : ℝ → ℚ`, then `a` vanishes at every exponent `h` with `N h ≠ 0`. -/
+/-- Over a $`\mathbb{Q}`-algebra, the degree derivations along the period detect the coefficients of
+nonzero period: if {lean}`a` is killed by the degree derivation along $`f \circ N` for every
+$`\mathbb{Q}`-linear functional $`f : \mathbb{R} \to \mathbb{Q}`, then {lean}`a` vanishes at every
+exponent {lean}`h` with {lean}`N h ≠ 0`. -/
 theorem coeff_eq_zero_of_forall_degreeDerivation_eq_zero {a : NovikovSeries R H N}
     (ha : ∀ f : Module.Dual ℚ ℝ,
       degreeDerivation (((algebraMap ℚ R).toAddMonoidHom.comp f.toAddMonoidHom).comp N) a = 0)

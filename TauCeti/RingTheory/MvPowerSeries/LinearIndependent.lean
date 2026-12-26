@@ -9,41 +9,44 @@ public import TauCeti.FieldTheory.IntermediateField.Adjoin.Transcendental
 public import TauCeti.RingTheory.HahnSeries.PowerSeries
 public import TauCeti.RingTheory.LaurentSeries.RatFunc
 public import TauCeti.RingTheory.MvPowerSeries.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of products in separate variables
 
-Let `g_j`, `j ∈ J`, be one-variable power series over a commutative ring `R` that are linearly
-independent over `R`. For a finite set of variables `σ`, the products `∏ s, g_{j s}(X_s)`,
-indexed by all functions `j : σ → J`, are again linearly independent over `R`: the family of
-coefficient sequences of the products is the `σ`-fold tensor power of the family of coefficient
-sequences of the `g_j`. The proof peels off one variable at a time. Collecting the terms of a
-vanishing combination by the factor in the first variable gives a vanishing combination of the
-`g_j` for each fixed monomial in the remaining variables.
+Let $`g_j`, $`j \in J`, be one-variable power series over a commutative ring $`R` that are linearly
+independent over $`R`. For a finite set of variables $`\sigma`, the products
+$`\prod_s g_{j(s)}(X_s)`, indexed by all functions $`j : \sigma \to J`, are again linearly
+independent over $`R`: the family of coefficient sequences of the products is the $`\sigma`-fold
+tensor power of the family of coefficient sequences of the $`g_j`. The proof peels off one variable
+at a time. Collecting the terms of a vanishing combination by the factor in the first variable gives
+a vanishing combination of the $`g_j` for each fixed monomial in the remaining variables.
 
-Over a field `K`, combined with the tower rule for linear independence, this gives the
+Over a field $`K`, combined with the tower rule for linear independence, this gives the
 separate-variable independence used to build auxiliary functions in transcendence proofs: if
-`f_i ∈ K⟦X⟧` are linearly independent over the field `K(q)` generated inside `K⸨X⸩` by a power
-series `q` transcendental over `K`, then the products `∏ s, q(X_s)^{k_s} f_{i_s}(X_s)` are
-linearly independent over `K`. In the arithmetic algebraicity theorem of Calegari, Dimitrov and
-Tang, `q` is the Taylor expansion at `0` of a nonconstant rational function `p`, which is
-transcendental by `TauCeti.RatFunc.transcendental_coe`. Any nonzero rational coefficient vector then
-gives a nonzero auxiliary function.
+$`f_i \in K[[X]]` are linearly independent over the field $`K(q)` generated inside $`K((X))` by a
+power series $`q` transcendental over $`K`, then the products $`\prod_s q(X_s)^{k_s} f_{i_s}(X_s)`
+are linearly independent over $`K`. In the arithmetic algebraicity theorem of Calegari, Dimitrov and
+Tang, $`q` is the Taylor expansion at $`0` of a nonconstant rational function $`p`, which is
+transcendental by {name}`TauCeti.RatFunc.transcendental_coe`. Any nonzero rational coefficient
+vector then gives a nonzero auxiliary function.
 
-Independence over `K(q)` rather than over `K` is essential: `1` and `q` are independent over `K`,
-but `q · 1` and `1 · q` are the same product.
+Independence over $`K(q)` rather than over $`K` is essential: $`1` and $`q` are independent over
+$`K`, but $`q \cdot 1` and $`1 \cdot q` are the same product.
 
 ## Main results
 
-* `LinearIndependent.prod_toMvPowerSeries`: products of an independent family of one-variable
-  series, placed in separate variables, are independent.
-* `Transcendental.linearIndependent_prod_toMvPowerSeries_mul_pow`: the products
-  `∏ s, f_{i_s}(X_s) q(X_s)^{k_s}` are independent over `K` when the `f_i` are independent over
-  `K⟮q⟯` and `q` is transcendental over `K`.
+* {forward}`LinearIndependent.prod_toMvPowerSeries`: products of an independent family of
+  one-variable series, placed in separate variables, are independent.
+* {forward}`Transcendental.linearIndependent_prod_toMvPowerSeries_mul_pow`: the products
+  $`\prod_s f_{i_s}(X_s) q(X_s)^{k_s}` are independent over $`K` when the $`f_i` are independent
+  over $`K(q)` and $`q` is transcendental over $`K`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), §2.1, proof of Lemma 2.1.2.
 -/
 
@@ -56,7 +59,7 @@ namespace LinearIndependent
 
 variable {R J : Type*} [CommRing R] {g : J → PowerSeries R}
 
-/-- The case of finitely many series and the variables `Fin d`, by induction on `d`. -/
+/-- The case of finitely many series and the variables {lean}`Fin d`, by induction on {lean}`d`. -/
 private theorem prod_toMvPowerSeries_fin [Finite J] (hg : LinearIndependent R g) :
     ∀ d : ℕ, LinearIndependent R fun j : Fin d → J ↦ ∏ s, (g (j s)).toMvPowerSeries s
   | 0 => by
@@ -90,7 +93,7 @@ private theorem prod_toMvPowerSeries_fin [Finite J] (hg : LinearIndependent R g)
       exact Fintype.sum_congr _ _ fun a ↦ Fintype.sum_congr _ _ fun j' ↦ by ring
     simpa using ih _ (key (j 0)) (Fin.tail j)
 
-/-- The case of finitely many series, transported from `Fin (Fintype.card σ)` to `σ`. -/
+/-- The case of finitely many series, transported from {lean}`Fin (Fintype.card σ)` to {lean}`σ`. -/
 private theorem prod_toMvPowerSeries_of_finite [Finite J] (hg : LinearIndependent R g)
     (σ : Type*) [Fintype σ] :
     LinearIndependent R fun j : σ → J ↦ ∏ s, (g (j s)).toMvPowerSeries s := by
@@ -103,9 +106,9 @@ private theorem prod_toMvPowerSeries_of_finite [Finite J] (hg : LinearIndependen
   rw [← e.prod_comp fun t ↦ (g (j (e.symm t))).toMvPowerSeries t]
   simp [MvPowerSeries.renameEquiv_apply]
 
-/-- **Independence in separate variables.** If the one-variable power series `g j` are linearly
-independent over `R`, then so are the products `∏ s, (g (j s))(X_s)` over all `j : σ → J`, for
-any finite set of variables `σ`. -/
+/-- *Independence in separate variables.* If the one-variable power series $`g(j)` are linearly
+independent over {lean}`R`, then so are the products $`\prod_s g(j(s))(X_s)` over all
+$`j : \sigma \to J`, for any finite set of variables {lean}`σ`. -/
 theorem prod_toMvPowerSeries (hg : LinearIndependent R g) (σ : Type*) [Fintype σ] :
     LinearIndependent R fun j : σ → J ↦ ∏ s, (g (j s)).toMvPowerSeries s := by
   classical
@@ -126,11 +129,11 @@ namespace Transcendental
 
 variable {K ι : Type*} [Field K] {q : PowerSeries K} {f : ι → PowerSeries K}
 
-/-- **Independence of auxiliary products.** Let `q` be a power series transcendental over `K`
-and let the power series `f i` be linearly independent over the field `K⟮q⟯` generated by `q`
-inside `K⸨X⸩`. Then for any finite set of variables `σ`, the products
-`∏ s, f_{i_s}(X_s) q(X_s)^{k_s}`, indexed by `j = (i, k) : σ → ι × ℕ`, are linearly
-independent over `K`. -/
+/-- *Independence of auxiliary products.* Let {lean}`q` be a power series transcendental over
+{lean}`K` and let the power series $`f(i)` be linearly independent over the field
+{lean}`K⟮(q : K⸨X⸩)⟯` generated by {lean}`q` inside {lean}`K⸨X⸩`. Then for any finite set of
+variables {lean}`σ`, the products $`\prod_s f_{i_s}(X_s) q(X_s)^{k_s}`, indexed by
+$`j = (i, k) : \sigma \to \iota \times \mathbb{N}`, are linearly independent over {lean}`K`. -/
 theorem linearIndependent_prod_toMvPowerSeries_mul_pow (hq : Transcendental K q)
     (hf : LinearIndependent K⟮(q : K⸨X⸩)⟯ fun i ↦ (f i : K⸨X⸩)) (σ : Type*) [Fintype σ] :
     LinearIndependent K fun j : σ → ι × ℕ ↦

@@ -9,6 +9,8 @@ public import TauCeti.Algebra.MvPolynomial.Affine
 public import TauCeti.RingTheory.Norm.NonZeroDivisors
 public import TauCeti.RingTheory.NormTrace.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Norm form in a basis
 
@@ -28,7 +30,7 @@ namespace Module.Basis
 
 variable {R A ι : Type*} [CommRing R] [Ring A] [Algebra R A] (b : Basis ι R A)
 
-/-- The determinant of left multiplication by the universal element in the basis `b`. -/
+/-- The determinant of left multiplication by the universal element in the basis {lean}`b`. -/
 def normForm [Finite ι] : MvPolynomial ι R :=
   Algebra.norm (MvPolynomial ι R) (b.affinePointsEquiv (MvPolynomial ι R) (AlgHom.id _ _))
 

@@ -14,43 +14,50 @@ import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 import TauCeti.RingTheory.Artinian.Finite
 import TauCeti.RingTheory.MvPolynomial.ZeroDimensional.PointCount
 import TauCeti.RingTheory.MvPolynomial.ZeroLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicity of a point of a polynomial ideal
 
-Let `K` be a field, `I` an ideal of `MvPolynomial σ K` and `a : σ → K`. The multiplicity of `a`
-as a solution of `I`, `MvPolynomial.pointMultiplicity I a`, is `Module.finrank K` of the
-localization of `MvPolynomial σ K` at the maximal ideal `vanishingIdeal K {a}` of polynomials
-vanishing at `a`, divided by the extension of `I`. When this quotient is finite-dimensional over
-`K`, this is its dimension; otherwise `Module.finrank` returns `0`, so a point of `I` whose local
-ring is infinite-dimensional has multiplicity `0`. This is the multiplicity `μ(a)` of Cox,
-*Stickelberger and the Eigenvalue Theorem* (arXiv:2007.12573), p. 1, which enters Stickelberger's
-formula for the characteristic polynomial of a multiplication map on `MvPolynomial σ K ⧸ I`.
+Let $`K` be a field, $`I` an ideal of $`\operatorname{MvPolynomial}(\sigma, K)` and
+$`a : \sigma \to K`. The multiplicity of $`a` as a solution of $`I`,
+{forward}`MvPolynomial.pointMultiplicity` applied to $`I` and $`a`, is
+{forward_lean}`Module.finrank K` of the localization of $`\operatorname{MvPolynomial}(\sigma, K)` at
+the maximal ideal $`\operatorname{vanishingIdeal}(K, \{a\})` of polynomials vanishing at $`a`,
+divided by the extension of $`I`. When this quotient is finite-dimensional over $`K`, this is its
+dimension; otherwise {name}`Module.finrank` returns $`0`, so a point of $`I` whose local ring is
+infinite-dimensional has multiplicity $`0`. This is the multiplicity $`\mu(a)` of Cox,
+_Stickelberger and the Eigenvalue Theorem_ (arXiv:2007.12573), p. 1, which enters Stickelberger's
+formula for the characteristic polynomial of a multiplication map on
+$`\operatorname{MvPolynomial}(\sigma, K) / I`.
 
-For `a ∈ zeroLocus K I`, localization is exact, so this quotient is the local ring of
-`A = MvPolynomial σ K ⧸ I` at the maximal ideal of `a` (compare Sturmfels, *Solving Systems of
-Polynomial Equations*, Proposition 2.5, p. 16). For `a ∉ zeroLocus K I` it is the zero ring.
+For $`a \in \operatorname{zeroLocus}(K, I)`, localization is exact, so this quotient is the local
+ring of $`A = \operatorname{MvPolynomial}(\sigma, K) / I` at the maximal ideal of $`a` (compare
+Sturmfels, *Solving Systems of Polynomial Equations*, Proposition 2.5, p. 16). For
+$`a \notin \operatorname{zeroLocus}(K, I)` it is the zero ring.
 
 ## Main results
 
-* `MvPolynomial.pointMultiplicity_eq_finrank_localization`: for a prime `P` of `A` whose
-  preimage in `MvPolynomial σ K` is the ideal of `a`, the multiplicity of `a` is
-  `Module.finrank K` of the localization of `A` at `P`.
-* `MvPolynomial.pointMultiplicity_eq_zero_of_notMem`: the multiplicity of a point outside
-  `zeroLocus K I` is `0`.
-* `MvPolynomial.pointMultiplicity_bot`: with at least one variable, every point of the zero
-  ideal has multiplicity `0`, because its local ring is infinite-dimensional.
-* `MvPolynomial.pointMultiplicity_pos_iff_mem_and_finite`: the multiplicity of `a` is positive
-  exactly when `a ∈ zeroLocus K I` and the quotient defining it is finite-dimensional.
-* `MvPolynomial.pointMultiplicity_pos_iff`: when `A` is finite-dimensional, the multiplicity of
-  `a` is positive exactly when `a ∈ zeroLocus K I`.
-* `MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank`: when `K` is algebraically closed and
-  `A` is finite-dimensional, the multiplicities of the points of `I` add up to the dimension of
-  `A`.
-  This is the count of points with multiplicity (Sturmfels, Proposition 2.1, p. 13), and the
-  degree comparison in Cox's proof of Stickelberger's formula.
-* `Ideal.isRadical_iff_forall_pointMultiplicity_eq_one`: under the same hypotheses, `I` is
-  radical exactly when every point of `I` has multiplicity `1`.
+* {forward}`MvPolynomial.pointMultiplicity_eq_finrank_localization`: for a prime $`P` of $`A` whose
+  preimage in $`\operatorname{MvPolynomial}(\sigma, K)` is the ideal of $`a`, the multiplicity of
+  $`a` is {forward_lean}`Module.finrank K` of the localization of $`A` at $`P`.
+* {forward}`MvPolynomial.pointMultiplicity_eq_zero_of_notMem`: the multiplicity of a point outside
+  $`\operatorname{zeroLocus}(K, I)` is $`0`.
+* {forward}`MvPolynomial.pointMultiplicity_bot`: with at least one variable, every point of the zero
+  ideal has multiplicity $`0`, because its local ring is infinite-dimensional.
+* {forward}`MvPolynomial.pointMultiplicity_pos_iff_mem_and_finite`: the multiplicity of $`a` is
+  positive exactly when $`a \in \operatorname{zeroLocus}(K, I)` and the quotient defining it is
+  finite-dimensional.
+* {forward}`MvPolynomial.pointMultiplicity_pos_iff`: when $`A` is finite-dimensional, the
+  multiplicity of $`a` is positive exactly when $`a \in \operatorname{zeroLocus}(K, I)`.
+* {forward}`MvPolynomial.finsum_mem_pointMultiplicity_eq_finrank`: when $`K` is algebraically closed
+  and $`A` is finite-dimensional, the multiplicities of the points of $`I` add up to the dimension
+  of $`A`. This is the count of points with multiplicity (Sturmfels, Proposition 2.1, p. 13), and
+  the degree comparison in Cox's proof of Stickelberger's formula.
+* {forward}`Ideal.isRadical_iff_forall_pointMultiplicity_eq_one`: under the same hypotheses, $`I` is
+  radical exactly when every point of $`I` has multiplicity $`1`.
 -/
 
 public section
@@ -59,14 +66,15 @@ namespace MvPolynomial
 
 variable {σ K : Type*} [Field K]
 
-/-- The multiplicity of `a : σ → K` as a solution of the ideal `I` of `MvPolynomial σ K`:
-`Module.finrank K` of the localization of `MvPolynomial σ K` at the maximal ideal
-`vanishingIdeal K {a}` of `a`, divided by the extension of `I`. This is the dimension of that
-quotient when it is finite-dimensional over `K`, and `0` otherwise. It is `0` when `a` is not a
-point of `I` (`MvPolynomial.pointMultiplicity_eq_zero_of_notMem`), since the quotient is then the
-zero ring. For `a ∈ zeroLocus K I`, by exactness of localization, it is `Module.finrank K` of the
-local ring of `MvPolynomial σ K ⧸ I` at the maximal ideal of `a`
-(`MvPolynomial.pointMultiplicity_eq_finrank_localization`). -/
+/-- The multiplicity of $`a : \sigma \to K` as a solution of the ideal {lean}`I` of
+{lean}`MvPolynomial σ K`: {lean}`Module.finrank K` of the localization of {lean}`MvPolynomial σ K`
+at the maximal ideal {lean}`vanishingIdeal K {a}` of {lean}`a`, divided by the extension of
+{lean}`I`. This is the dimension of that quotient when it is finite-dimensional over {lean}`K`, and
+$`0` otherwise. It is $`0` when {lean}`a` is not a point of {lean}`I`
+({forward}`MvPolynomial.pointMultiplicity_eq_zero_of_notMem`), since the quotient is then the zero
+ring. For {lean}`a ∈ zeroLocus K I`, by exactness of localization, it is {lean}`Module.finrank K` of
+the local ring of {lean}`MvPolynomial σ K ⧸ I` at the maximal ideal of {lean}`a`
+({forward}`MvPolynomial.pointMultiplicity_eq_finrank_localization`). -/
 noncomputable def pointMultiplicity (I : Ideal (MvPolynomial σ K)) (a : σ → K) : ℕ :=
   Module.finrank K (Localization.AtPrime (vanishingIdeal K {a} : Ideal (MvPolynomial σ K)) ⧸
     I.map (algebraMap (MvPolynomial σ K) (Localization.AtPrime (vanishingIdeal K {a}))))
@@ -77,9 +85,9 @@ theorem pointMultiplicity_def (I : Ideal (MvPolynomial σ K)) (a : σ → K) :
         I.map (algebraMap (MvPolynomial σ K) (Localization.AtPrime (vanishingIdeal K {a})))) :=
   (rfl)
 
-/-- If there is a variable, the multiplicity at a point of the zero ideal is `0`.
-The local ring is infinite-dimensional, so the `Module.finrank` convention gives
-multiplicity `0`. -/
+/-- If there is a variable, the multiplicity at a point of the zero ideal is $`0`.
+The local ring is infinite-dimensional, so the {name}`Module.finrank` convention gives
+multiplicity $`0`. -/
 @[simp]
 theorem pointMultiplicity_bot [Nonempty σ] (a : σ → K) :
     pointMultiplicity (⊥ : Ideal (MvPolynomial σ K)) a = 0 := by
@@ -94,8 +102,8 @@ theorem pointMultiplicity_bot [Nonempty σ] (a : σ → K) :
     ((IsLocalization.injective S 𝔪.primeCompl_le_nonZeroDivisors).comp
       (Polynomial.toMvPolynomial_injective j))
 
-/-- The multiplicity of a point outside the zero locus of `I` is `0`: some member of `I` does
-not vanish there, so it becomes a unit in the local ring. -/
+/-- The multiplicity of a point outside the zero locus of {lean}`I` is $`0`: some member of
+{lean}`I` does not vanish there, so it becomes a unit in the local ring. -/
 @[simp]
 theorem pointMultiplicity_eq_zero_of_notMem {I : Ideal (MvPolynomial σ K)} {a : σ → K}
     (ha : a ∉ zeroLocus K I) : pointMultiplicity I a = 0 := by
@@ -108,9 +116,10 @@ theorem pointMultiplicity_eq_zero_of_notMem {I : Ideal (MvPolynomial σ K)} {a :
     IsLocalization.map_eq_top_of_not_subset (vanishingIdeal K {a}).primeCompl _ hI]
   exact Module.finrank_zero_of_subsingleton
 
-/-- The multiplicity of `a` is `Module.finrank K` of the localization of `MvPolynomial σ K ⧸ I`
-at any prime ideal `P` whose preimage in `MvPolynomial σ K` is the ideal of polynomials vanishing
-at `a`. Such a `P` exists exactly when `a ∈ zeroLocus K I`. -/
+/-- The multiplicity of {lean}`a` is {lean}`Module.finrank K` of the localization of
+{lean}`MvPolynomial σ K ⧸ I` at any prime ideal {lean}`P` whose preimage in {lean}`MvPolynomial σ K`
+is the ideal of polynomials vanishing at {lean}`a`. Such a {lean}`P` exists exactly when
+{lean}`a ∈ zeroLocus K I`. -/
 theorem pointMultiplicity_eq_finrank_localization {I : Ideal (MvPolynomial σ K)} {a : σ → K}
     (P : Ideal (MvPolynomial σ K ⧸ I)) [P.IsPrime]
     (hP : P.comap (Ideal.Quotient.mk I) = vanishingIdeal K {a}) :
@@ -127,8 +136,8 @@ theorem pointMultiplicity_eq_finrank_localization {I : Ideal (MvPolynomial σ K)
   exact ((IsLocalization.algEquiv P.primeCompl B
     (Localization.AtPrime P)).restrictScalars K).toLinearEquiv.finrank_eq
 
-/-- The multiplicity of `a` is positive exactly when `a` is a point of `I` and the quotient of
-the local ring at `a` defining it is finite-dimensional over `K`. -/
+/-- The multiplicity of {lean}`a` is positive exactly when {lean}`a` is a point of {lean}`I` and the
+quotient of the local ring at {lean}`a` defining it is finite-dimensional over {lean}`K`. -/
 theorem pointMultiplicity_pos_iff_mem_and_finite {I : Ideal (MvPolynomial σ K)} {a : σ → K} :
     0 < pointMultiplicity I a ↔ a ∈ zeroLocus K I ∧
       Module.Finite K (Localization.AtPrime (vanishingIdeal K {a} : Ideal (MvPolynomial σ K)) ⧸
@@ -145,9 +154,9 @@ theorem pointMultiplicity_pos_iff_mem_and_finite {I : Ideal (MvPolynomial σ K)}
   rw [pointMultiplicity_def]
   exact Module.finrank_pos
 
-/-- When `MvPolynomial σ K ⧸ I` is finite-dimensional, every point of `I` has positive
+/-- When {lean}`MvPolynomial σ K ⧸ I` is finite-dimensional, every point of {lean}`I` has positive
 multiplicity: the local ring at the point is nonzero, and it is a quotient of the Artinian ring
-`MvPolynomial σ K ⧸ I`. -/
+{lean}`MvPolynomial σ K ⧸ I`. -/
 theorem pointMultiplicity_pos_of_mem {I : Ideal (MvPolynomial σ K)}
     [Module.Finite K (MvPolynomial σ K ⧸ I)] {a : σ → K} (ha : a ∈ zeroLocus K I) :
     0 < pointMultiplicity I a := by
@@ -161,16 +170,16 @@ theorem pointMultiplicity_pos_of_mem {I : Ideal (MvPolynomial σ K)}
   rw [pointMultiplicity_eq_finrank_localization P (comap_ker_liftₐ_aeval ha)]
   exact Module.finrank_pos (R := K) (M := Localization.AtPrime P)
 
-/-- When `MvPolynomial σ K ⧸ I` is finite-dimensional, the multiplicity of `a` is positive
-exactly when `a` is a point of `I`. -/
+/-- When {lean}`MvPolynomial σ K ⧸ I` is finite-dimensional, the multiplicity of {lean}`a` is
+positive exactly when {lean}`a` is a point of {lean}`I`. -/
 @[simp]
 theorem pointMultiplicity_pos_iff {I : Ideal (MvPolynomial σ K)}
     [Module.Finite K (MvPolynomial σ K ⧸ I)] {a : σ → K} :
     0 < pointMultiplicity I a ↔ a ∈ zeroLocus K I :=
   ⟨fun h ↦ (pointMultiplicity_pos_iff_mem_and_finite.mp h).1, pointMultiplicity_pos_of_mem⟩
 
-/-- Over an algebraically closed field `K`, when `MvPolynomial σ K ⧸ I` is finite-dimensional, the
-multiplicities of the points of `I` add up to its dimension. -/
+/-- Over an algebraically closed field {lean}`K`, when {lean}`MvPolynomial σ K ⧸ I` is
+finite-dimensional, the multiplicities of the points of {lean}`I` add up to its dimension. -/
 theorem finsum_mem_pointMultiplicity_eq_finrank [IsAlgClosed K] (I : Ideal (MvPolynomial σ K))
     [Module.Finite K (MvPolynomial σ K ⧸ I)] :
     ∑ᶠ a ∈ zeroLocus K I, pointMultiplicity I a = Module.finrank K (MvPolynomial σ K ⧸ I) := by
@@ -191,10 +200,10 @@ open MvPolynomial
 
 variable {σ K : Type*} [Field K]
 
-/-- Over an algebraically closed field `K`, when `MvPolynomial σ K ⧸ I` is finite-dimensional, `I`
-is radical exactly when every point of `I` has multiplicity `1`. Both say that the points of `I`
-are as many as the dimension of the quotient: the multiplicities are positive at the points and add
-up to that dimension. -/
+/-- Over an algebraically closed field {lean}`K`, when {lean}`MvPolynomial σ K ⧸ I` is
+finite-dimensional, {lean}`I` is radical exactly when every point of {lean}`I` has multiplicity
+$`1`. Both say that the points of {lean}`I` are as many as the dimension of the quotient: the
+multiplicities are positive at the points and add up to that dimension. -/
 theorem isRadical_iff_forall_pointMultiplicity_eq_one [IsAlgClosed K]
     (I : Ideal (MvPolynomial σ K)) [Module.Finite K (MvPolynomial σ K ⧸ I)] :
     I.IsRadical ↔ ∀ a ∈ zeroLocus K I, pointMultiplicity I a = 1 := by

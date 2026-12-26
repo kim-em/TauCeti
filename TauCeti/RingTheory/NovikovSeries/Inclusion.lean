@@ -8,65 +8,73 @@ module
 public import TauCeti.Algebra.Order.Hom.Basic
 public import TauCeti.RingTheory.NovikovSeries.Grading
 public import TauCeti.RingTheory.NovikovSeries.TorsionClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inclusions between Novikov completions
 
-Let `N, N' : H →+ ℝ` be period maps such that every exponent of positive `N`-period has positive
-`N'`-period. Then a coefficient function satisfying the Novikov condition for `N` satisfies it for
-`N'` (`TauCeti.NovikovSeries.range_coeff_subset_range_coeff_iff`), and keeping the coefficients is
-a ring homomorphism `Nov(R, H, N) →+* Nov(R, H, N')`
-(`TauCeti.NovikovSeries.inclusion`). By `AddMonoidHom.forall_pos_imp_pos_iff` the hypothesis says
-that `N` vanishes or that `N'` is a positive multiple of `N`.
+Let $`N, N'` (additive homomorphisms from $`H` to $`\mathbb{R}`) be period maps such that every
+exponent of positive $`N`-period has positive $`N'`-period. Then a coefficient function satisfying
+the Novikov condition for $`N` satisfies it for $`N'`
+({name}`TauCeti.NovikovSeries.range_coeff_subset_range_coeff_iff`), and keeping the coefficients is
+a ring homomorphism from $`\operatorname{Nov}(R, H, N)` to $`\operatorname{Nov}(R, H, N')`
+({forward}`TauCeti.NovikovSeries.inclusion`). By {name}`AddMonoidHom.forall_pos_imp_pos_iff` the
+hypothesis says that $`N` vanishes or that $`N'` is a positive multiple of $`N`.
 
-The case `N = 0` is the group ring. For the zero period map every Novikov series is finitely
-supported, so the group ring is all of `Nov(R, H, 0)`
-(`TauCeti.NovikovSeries.addMonoidAlgebraRingEquiv`, in
-`TauCeti.RingTheory.NovikovSeries.Multiplication`), and the inclusion of `Nov(R, H, 0)` into
-`Nov(R, H, N')` is the inclusion of the group ring into its completion along `N'`
-(`TauCeti.NovikovSeries.inclusion_addMonoidAlgebraRingEquiv`). For nontrivial coefficients, period
-maps that are not positive multiples of each other admit different coefficient functions, so they
-give different completions of the same group ring
-(`TauCeti.NovikovSeries.range_coeff_eq_range_coeff_iff`), and the inclusions of `Nov(R, H, 0)` are
-what compares them. The torsion of a Floer–Novikov complex is
+The case $`N = 0` is the group ring. For the zero period map every Novikov series is finitely
+supported, so the group ring is all of $`\operatorname{Nov}(R, H, 0)`
+({name}`TauCeti.NovikovSeries.addMonoidAlgebraRingEquiv`, in
+{module}`TauCeti.RingTheory.NovikovSeries.Multiplication`), and the inclusion of
+$`\operatorname{Nov}(R, H, 0)` into $`\operatorname{Nov}(R, H, N')` is the inclusion of the group
+ring into its completion along $`N'`
+({forward}`TauCeti.NovikovSeries.inclusion_addMonoidAlgebraRingEquiv`). For nontrivial coefficients,
+period maps that are not positive multiples of each other admit different coefficient functions, so
+they give different completions of the same group ring
+({name}`TauCeti.NovikovSeries.range_coeff_eq_range_coeff_iff`), and the inclusions of
+$`\operatorname{Nov}(R, H, 0)` are what compares them. The torsion of a Floer–Novikov complex is
 computed in the total ring of fractions of a completion, so this comparison is needed at the level
-of total rings of fractions: for a finitely generated `H` and coefficients without zero divisors,
+of total rings of fractions: for a finitely generated $`H` and coefficients without zero divisors,
 the inclusion sends non-zero-divisors to non-zero-divisors
-(`TauCeti.NovikovSeries.nonZeroDivisors_le_comap_inclusion`), and induces an injective map of total
-rings of fractions (`TauCeti.NovikovSeries.map_inclusion_injective`). A map of algebras compatible
-with the inclusion sends deck units to deck units
-(`TauCeti.NovikovSeries.units_map_deckUnitsHom_of_comp_inclusion`), so it descends to torsion
-classes modulo signed deck monomials.
+({forward}`TauCeti.NovikovSeries.nonZeroDivisors_le_comap_inclusion`), and induces an injective map
+of total rings of fractions ({forward}`TauCeti.NovikovSeries.map_inclusion_injective`). A map of
+algebras compatible with the inclusion sends deck units to deck units
+({forward}`TauCeti.NovikovSeries.units_map_deckUnitsHom_of_comp_inclusion`), so it descends to
+torsion classes modulo signed deck monomials.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.inclusion`: the coefficient-preserving ring homomorphism
-  `Nov(R, H, N) →+* Nov(R, H, N')` when every exponent of positive `N`-period has positive
-  `N'`-period.
+* {forward}`TauCeti.NovikovSeries.inclusion`: the coefficient-preserving ring homomorphism from
+  $`\operatorname{Nov}(R, H, N)` to $`\operatorname{Nov}(R, H, N')` when every exponent of positive
+  $`N`-period has positive $`N'`-period.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.coeff_inclusion`, `TauCeti.NovikovSeries.inclusion_injective`: the
-  inclusion keeps the coefficients and is injective.
-* `TauCeti.NovikovSeries.inclusion_mem_gradeBy_iff`: it preserves every grading by the exponents.
-* `TauCeti.NovikovSeries.inclusion_bijective`: it is bijective when the two period maps have the
-  same exponents of positive period.
-* `TauCeti.NovikovSeries.mapRingHom_inclusion`, `TauCeti.NovikovSeries.inclusion_eq_mapRingHom`:
-  it commutes with changing the coefficients, and it is the pushforward along the identity when
-  `N'` is a positive multiple of `N`.
-* `TauCeti.NovikovSeries.inclusion_addMonoidAlgebraRingEquiv`: from the zero period map it is the
-  inclusion of the group ring.
-* `TauCeti.NovikovSeries.nonZeroDivisors_le_comap_inclusion`,
-  `TauCeti.NovikovSeries.map_inclusion_injective`: it preserves non-zero-divisors and induces an
-  injective map of total rings of fractions.
-* `TauCeti.NovikovSeries.units_map_deckUnitsHom_of_comp_inclusion`: a map compatible with it
-  respects the deck units.
+* {forward}`TauCeti.NovikovSeries.coeff_inclusion`,
+  {forward}`TauCeti.NovikovSeries.inclusion_injective`: the inclusion keeps the coefficients and is
+  injective.
+* {forward}`TauCeti.NovikovSeries.inclusion_mem_gradeBy_iff`: it preserves every grading by the
+  exponents.
+* {forward}`TauCeti.NovikovSeries.inclusion_bijective`: it is bijective when the two period maps
+  have the same exponents of positive period.
+* {forward}`TauCeti.NovikovSeries.mapRingHom_inclusion`,
+  {forward}`TauCeti.NovikovSeries.inclusion_eq_mapRingHom`: it commutes with changing the
+  coefficients, and it is the pushforward along the identity when $`N'` is a positive multiple of
+  $`N`.
+* {forward}`TauCeti.NovikovSeries.inclusion_addMonoidAlgebraRingEquiv`: from the zero period map it
+  is the inclusion of the group ring.
+* {forward}`TauCeti.NovikovSeries.nonZeroDivisors_le_comap_inclusion`,
+  {forward}`TauCeti.NovikovSeries.map_inclusion_injective`: it preserves non-zero-divisors and
+  induces an injective map of total rings of fractions.
+* {forward}`TauCeti.NovikovSeries.units_map_deckUnitsHom_of_comp_inclusion`: a map compatible with
+  it respects the deck units.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
 -/
 
 public section
@@ -85,8 +93,8 @@ section Inclusion
 
 variable [AddGroup H] {N N' N'' : H →+ ℝ}
 
-/-- If every exponent of positive `N`-period has positive `N'`-period, the coefficients of a
-Novikov series for `N` satisfy the Novikov condition for `N'`. -/
+/-- If every exponent of positive {lean}`N`-period has positive {lean}`N'`-period, the coefficients
+of a Novikov series for {lean}`N` satisfy the Novikov condition for {lean}`N'`. -/
 private theorem finite_lt_of_forall_pos_imp_pos [Zero R] (hN : ∀ h, 0 < N h → 0 < N' h)
     (a : NovikovSeries R H N) (C : ℝ) : {h | a.coeff h ≠ 0 ∧ N' h < C}.Finite := by
   rcases subsingleton_or_nontrivial R with hR | hR
@@ -97,11 +105,12 @@ private theorem finite_lt_of_forall_pos_imp_pos [Zero R] (hN : ∀ h, 0 < N h �
 
 variable [Semiring R]
 
-/-- **The inclusion of Novikov completions.** If every exponent of positive `N`-period has positive
-`N'`-period, every Novikov series for `N` is one for `N'`, with the same coefficients, and this is
-a ring homomorphism `Nov(R, H, N) →+* Nov(R, H, N')`. For `N = 0` it is the inclusion of the group
-ring `R[H] ≅ Nov(R, H, 0)` into its completion along `N'`
-(`TauCeti.NovikovSeries.inclusion_addMonoidAlgebraRingEquiv`). -/
+/-- *The inclusion of Novikov completions.* If every exponent of positive {lean}`N`-period has
+positive {lean}`N'`-period, every Novikov series for {lean}`N` is one for {lean}`N'`, with the same
+coefficients, and this is a ring homomorphism from $`\operatorname{Nov}(R, H, N)` to
+$`\operatorname{Nov}(R, H, N')`. For $`N = 0` it is the inclusion of the group ring
+$`R[H] \cong \operatorname{Nov}(R, H, 0)` into its completion along {lean}`N'`
+({forward}`TauCeti.NovikovSeries.inclusion_addMonoidAlgebraRingEquiv`). -/
 def inclusion (hN : ∀ h, 0 < N h → 0 < N' h) : NovikovSeries R H N →+* NovikovSeries R H N' where
   toFun a := ⟨a.coeff, finite_lt_of_forall_pos_imp_pos hN a⟩
   map_one' := by
@@ -132,7 +141,7 @@ theorem support_inclusion (a : NovikovSeries R H N) : (inclusion hN a).support =
 theorem inclusion_injective : Injective (inclusion hN : NovikovSeries R H N → _) :=
   fun _ _ hab => coeff_injective (by simpa using congrArg coeff hab)
 
-/-- The inclusion sends the monomial `r e^h` to the monomial `r e^h`. -/
+/-- The inclusion sends the monomial $`r e^h` to the monomial $`r e^h`. -/
 @[simp]
 theorem inclusion_single (h : H) (r : R) : inclusion hN (single h r : NovikovSeries R H N) =
     single h r :=
@@ -144,8 +153,8 @@ theorem inclusion_ofAddMonoidAlgebra (x : AddMonoidAlgebra R H) :
     inclusion hN (ofAddMonoidAlgebra x : NovikovSeries R H N) = ofAddMonoidAlgebra x :=
   coeff_injective (by rw [coeff_inclusion, coeff_ofAddMonoidAlgebra, coeff_ofAddMonoidAlgebra])
 
-/-- The inclusion composed with the group-ring embedding for `N` is the group-ring embedding for
-`N'`. -/
+/-- The inclusion composed with the group-ring embedding for {lean}`N` is the group-ring embedding
+for {lean}`N'`. -/
 theorem inclusion_comp_ofAddMonoidAlgebra :
     (inclusion hN).comp (ofAddMonoidAlgebra : AddMonoidAlgebra R H →+* NovikovSeries R H N) =
       ofAddMonoidAlgebra :=
@@ -168,8 +177,8 @@ theorem inclusion_inclusion (hN' : ∀ h, 0 < N' h → 0 < N'' h) (a : NovikovSe
     inclusion hN' (inclusion hN a) = inclusion (fun h hh => hN' h (hN h hh)) a :=
   coeff_injective rfl
 
-/-- When the two period maps have the same exponents of positive period, for instance when `N'` is
-a positive multiple of `N`, the inclusion is bijective. -/
+/-- When the two period maps have the same exponents of positive period, for instance when
+{lean}`N'` is a positive multiple of {lean}`N`, the inclusion is bijective. -/
 theorem inclusion_bijective (hN' : ∀ h, 0 < N' h → 0 < N h) :
     Bijective (inclusion hN : NovikovSeries R H N → _) :=
   ⟨inclusion_injective hN, fun b => ⟨inclusion hN' b, coeff_injective rfl⟩⟩
@@ -182,8 +191,8 @@ theorem mapRingHom_inclusion {S : Type*} [Semiring S] (ρ : R →+* S) (a : Novi
   rw [mapRingHom_apply, coeff_map_id_right, coeff_inclusion, coeff_inclusion, mapRingHom_apply,
     coeff_map_id_right]
 
-/-- When `N'` rescales the periods of `N` by a positive constant, the inclusion is the pushforward
-along the identity maps of coefficients and exponents. -/
+/-- When {lean}`N'` rescales the periods of {lean}`N` by a positive constant, the inclusion is the
+pushforward along the identity maps of coefficients and exponents. -/
 theorem inclusion_eq_mapRingHom (hφ : ∃ c > 0, ∀ h, N' (AddMonoidHom.id H h) = c * N h) :
     inclusion hN = mapRingHom (RingHom.id R) (AddMonoidHom.id H) hφ := by
   ext a h
@@ -211,11 +220,11 @@ section NonZeroDivisors
 variable [CommRing R] [NoZeroDivisors R] [AddCommGroup H] [AddGroup.FG H] {N N' : H →+ ℝ}
   (hN : ∀ h, 0 < N h → 0 < N' h)
 
-/-- **The inclusion of Novikov completions preserves non-zero-divisors**, for a finitely generated
+/-- *The inclusion of Novikov completions preserves non-zero-divisors*, for a finitely generated
 exponent group and coefficients without zero divisors. From the zero period map this is the
 corresponding statement for the group ring
-(`TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors`); otherwise the inclusion is a ring
-isomorphism. -/
+({name}`TauCeti.NovikovSeries.ofAddMonoidAlgebra_mem_nonZeroDivisors`); otherwise the inclusion is a
+ring isomorphism. -/
 theorem nonZeroDivisors_le_comap_inclusion :
     (NovikovSeries R H N)⁰ ≤ (NovikovSeries R H N')⁰.comap (inclusion hN) := by
   intro a ha
@@ -248,10 +257,10 @@ variable [CommRing R] [AddCommGroup H] {N N' : H →+ ℝ} (hN : ∀ h, 0 < N h 
   {Q Q' : Type*} [CommRing Q] [Algebra (NovikovSeries R H N) Q] [CommRing Q']
   [Algebra (NovikovSeries R H N') Q']
 
-/-- **The inclusion respects the deck units.** If a ring homomorphism `φ : Q →+* Q'` between
-algebras over `Nov(R, H, N)` and `Nov(R, H, N')` is compatible with the inclusion, it sends the deck
-unit `e^h` of `Q` to the deck unit `e^h` of `Q'`. So it descends to torsion classes
-(`TauCeti.TorsionClass.map`). -/
+/-- *The inclusion respects the deck units.* If a ring homomorphism {lean}`φ : Q →+* Q'` between
+algebras over $`\operatorname{Nov}(R, H, N)` and $`\operatorname{Nov}(R, H, N')` is compatible with
+the inclusion, it sends the deck unit $`e^h` of {lean}`Q` to the deck unit $`e^h` of {lean}`Q'`. So
+it descends to torsion classes ({name}`TauCeti.TorsionClass.map`). -/
 theorem units_map_deckUnitsHom_of_comp_inclusion {φ : Q →+* Q'}
     (hφ : φ.comp (algebraMap (NovikovSeries R H N) Q) =
       (algebraMap (NovikovSeries R H N') Q').comp (inclusion hN))

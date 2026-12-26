@@ -9,134 +9,149 @@ public import TauCeti.RingTheory.NovikovModule.KernelMap
 public import TauCeti.RingTheory.NovikovModule.MapOfMatrix
 public import TauCeti.RingTheory.NovikovSeries.Topology
 public import Mathlib.Algebra.BigOperators.Finprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bilinear products of completed combinations given by supported kernels
 
-Let `F₁ : S₁ → ℝ`, `F₂ : S₂ → ℝ` and `F₀ : S₀ → ℝ` be potentials, and let
-`n : S₁ → S₂ → S₀ → R` be a *product kernel*: `n p₁ p₂ p₀` is the coefficient of the output
-generator `p₀` in the product of the input generators `p₁` and `p₂`. Suppose that
+Let $`F_1 : S_1 \to \mathbb{R}`, $`F_2 : S_2 \to \mathbb{R}` and $`F_0 : S_0 \to \mathbb{R}` be
+potentials, and let $`n : S_1 \to S_2 \to S_0 \to R` be a _product kernel_: $`n p_1 p_2 p_0` is the
+coefficient of the output generator $`p_0` in the product of the input generators $`p_1` and $`p_2`.
+Suppose that
 
-* `n p₁ p₂ p₀ ≠ 0` implies `F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C` for a fixed constant `C`, and
-* each output function `n p₁ p₂` is itself a completed combination, that is, it has only finitely
-  many nonzero coefficients above every threshold of `F₀`.
+* $`n p_1 p_2 p_0 \ne 0` implies $`F_0 p_0 \le F_1 p_1 + F_2 p_2 + C` for a fixed constant $`C`, and
+* each output function $`n p_1 p_2` is itself a completed combination, that is, it has only finitely
+  many nonzero coefficients above every threshold of $`F_0`.
 
-Then for completed combinations `a` and `b` the sum `∑ a(p₁) b(p₂) n(p₁, p₂, p₀)` has finitely many
-nonzero terms, and it defines a bilinear map
-`NovikovModule R F₁ → NovikovModule R F₂ → NovikovModule R F₀` (`NovikovModule.kernelProduct`). The
-product shifts potential cutoffs by `C`: if `a` and `b` vanish above `D₁` and `D₂`, then their
-product vanishes above `D₁ + D₂ + C`.
+Then for completed combinations $`a` and $`b` the sum $`\sum a(p_1) b(p_2) n(p_1, p_2, p_0)` has
+finitely many nonzero terms, and it defines a bilinear map
+$`\operatorname{NovikovModule}(R, F_1) \to \operatorname{NovikovModule}(R, F_2) \to \operatorname{NovikovModule}(R, F_0)`
+({forward (full := TauCeti.NovikovModule.kernelProduct)}`NovikovModule.kernelProduct`). The product
+shifts potential cutoffs by $`C`: if $`a` and $`b` vanish above $`D_1` and $`D_2`, then their
+product vanishes above $`D_1 + D_2 + C`.
 
-This is the algebraic form of the pair-of-pants product on capped Hamiltonian Floer complexes.
-The generators are capped orbits, the potentials are the action functionals, `n` counts rigid
-pairs of pants whose glued cap is the output cap, and the potential bound is the energy estimate
-`0 ≤ E = A₁ + A₂ - A₀ - ∫ R_K`, with `C` bounding `-∫ R_K` for the curvature `R_K` of the
-perturbation. Finiteness of each `n p₁ p₂` above an action level is compactness of the moduli
+This is the algebraic form of the pair-of-pants product on capped Hamiltonian Floer complexes. The
+generators are capped orbits, the potentials are the action functionals, $`n` counts rigid pairs of
+pants whose glued cap is the output cap, and the potential bound is the energy estimate
+$`0 \le E = A_1 + A_2 - A_0 - \int R_K`, with $`C` bounding $`-\int R_K` for the curvature $`R_K` of
+the perturbation. Finiteness of each $`n p_1 p_2` above an action level is compactness of the moduli
 spaces below an energy level.
 
-Suppose next that each `Sₗ` is a finite disjoint union of torsors under a group `H`, that the
-potentials satisfy `F (h +ᵥ p) = F p - N h`, and that the kernel is unchanged when one input and
-the output are translated by the same element (recapping both by the same sphere). Choosing one
+Suppose next that each $`S_l` is a finite disjoint union of torsors under a group $`H`, that the
+potentials satisfy $`F(h +_{v} p) = F(p) - N(h)`, and that the kernel is unchanged when one input
+and the output are translated by the same element (recapping both by the same sphere). Choosing one
 reference generator in each orbit turns the kernel into a finite matrix of Novikov series
-(`NovikovModule.kernelMatrix`). The `(i, j, k)` entry lies in the period filtration at level
-`F₀(r₀ k) - F₁(r₁ i) - F₂(r₂ j) - C`; this is the lower valuation bound of the output monomials.
-In the lift coordinates of `TauCeti.RingTheory.NovikovModule.Basic` the product is given by the
-matrix formula `(a ⋆ b)ₖ = ∑ᵢ ∑ⱼ aᵢ bⱼ Mᵢⱼₖ` (`NovikovModule.coordinates_kernelProduct`), even
-for a noncommutative group `H`. Fixing one input turns the product into a one-input invariant
-kernel map of `TauCeti.RingTheory.NovikovModule.KernelMap`, whose coordinates are given by its own
-matrix (`NovikovModule.coordinates_eq_sum_mul`). Hence the product is linear over the Novikov ring
-in each argument, using only the invariance and equivariance on that side, and for a commutative
-group it is a Novikov-bilinear map (`NovikovModule.novikovKernelProduct`). No discreteness or
-injectivity of the periods `N` is assumed.
+({forward (full := TauCeti.NovikovModule.kernelMatrix)}`NovikovModule.kernelMatrix`). The
+$`(i, j, k)` entry lies in the period filtration at level
+$`F_0(r_0 k) - F_1(r_1 i) - F_2(r_2 j) - C`; this is the lower valuation bound of the output
+monomials. In the lift coordinates of {module}`TauCeti.RingTheory.NovikovModule.Basic` the product
+is given by the matrix formula $`(a \star b)_k = \sum_i \sum_j a_i b_j M_{ijk}`
+({forward (full := TauCeti.NovikovModule.coordinates_kernelProduct)}`NovikovModule.coordinates_kernelProduct`),
+even for a noncommutative group $`H`. Fixing one input turns the product into a one-input invariant
+kernel map of {module}`TauCeti.RingTheory.NovikovModule.KernelMap`, whose coordinates are given by
+its own matrix
+({name (full := TauCeti.NovikovModule.coordinates_eq_sum_mul)}`NovikovModule.coordinates_eq_sum_mul`).
+Hence the product is linear over the Novikov ring in each argument, using only the invariance and
+equivariance on that side, and for a commutative group it is a Novikov-bilinear map
+({forward (full := TauCeti.NovikovModule.novikovKernelProduct)}`NovikovModule.novikovKernelProduct`).
+No discreteness or injectivity of the periods $`N` is assumed.
 
-Conversely, for a commutative group `H` every matrix `M` of Novikov series is the matrix of an
-invariant kernel (`NovikovModule.kernelOfMatrix`): the coefficient on generators in the orbits
-`i`, `j` and `k` is the coefficient of `M i j k` at the displacement of the output from its
-reference generator minus the displacements of the two inputs. The two constructions are inverse
-to each other (`NovikovModule.kernelMatrix_kernelOfMatrix`,
-`NovikovModule.kernelOfMatrix_kernelMatrix`). The kernel of a matrix whose entries obey the lower
-period bounds above obeys the potential bound with the same constant, and with finitely many
-orbits the kernel of every matrix obeys a potential bound for some constant. Hence every finite
-matrix of Novikov series has a Novikov-bilinear product (`NovikovModule.novikovProductOfMatrix`),
+Conversely, for a commutative group $`H` every matrix $`M` of Novikov series is the matrix of an
+invariant kernel
+({forward (full := TauCeti.NovikovModule.kernelOfMatrix)}`NovikovModule.kernelOfMatrix`): the
+coefficient on generators in the orbits $`i`, $`j` and $`k` is the coefficient of $`M(i, j, k)` at
+the displacement of the output from its reference generator minus the displacements of the two
+inputs. The two constructions are inverse to each other
+({forward (full := TauCeti.NovikovModule.kernelMatrix_kernelOfMatrix)}`NovikovModule.kernelMatrix_kernelOfMatrix`,
+{forward (full := TauCeti.NovikovModule.kernelOfMatrix_kernelMatrix)}`NovikovModule.kernelOfMatrix_kernelMatrix`).
+The kernel of a matrix whose entries obey the lower period bounds above obeys the potential bound
+with the same constant, and with finitely many orbits the kernel of every matrix obeys a potential
+bound for some constant. Hence every finite matrix of Novikov series has a Novikov-bilinear product
+({forward (full := TauCeti.NovikovModule.novikovProductOfMatrix)}`NovikovModule.novikovProductOfMatrix`),
 given in reference coordinates by the matrix formula, and every Novikov-bilinear map of these
 finitely generated modules is the product of the matrix of its values on the reference basis
-(`NovikovModule.eq_novikovProductOfMatrix`). In Floer theory, the entries are the count series
-`∑_A #M(x₁, x₂, x₀; A) e^(-A)` of the reference generator triples, with `A` measured against the
-reference caps, and the product of this matrix is the pair-of-pants product on the completed
-complexes.
+({forward (full := TauCeti.NovikovModule.eq_novikovProductOfMatrix)}`NovikovModule.eq_novikovProductOfMatrix`).
+In Floer theory, the entries are the count series $`\sum_A \#M(x_1, x_2, x_0; A) e^{-A}` of the
+reference generator triples, with $`A` measured against the reference caps, and the product of this
+matrix is the pair-of-pants product on the completed complexes.
 
 Composing a product with kernel maps, on either input or on the output, gives the product of the
-composite kernel (`NovikovModule.kernelMap_kernelProduct`,
-`NovikovModule.kernelProduct_kernelMap_left`, `NovikovModule.kernelProduct_kernelMap_right`), and
-the product is linear in the kernel (`NovikovModule.kernelProduct_add`,
-`NovikovModule.kernelProduct_smul`). Hence a Leibniz rule
-`d (a ⋆ b) = d a ⋆ b ± a ⋆ d b` for differentials given by kernels follows from the corresponding
-identity between kernels, which is what counting the ends of one-dimensional moduli spaces gives.
-For the product of a matrix composed with the map of a matrix
-(`TauCeti.RingTheory.NovikovModule.MapOfMatrix`), on either input, on both inputs or on the
+composite kernel
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct)}`NovikovModule.kernelMap_kernelProduct`,
+{forward (full := TauCeti.NovikovModule.kernelProduct_kernelMap_left)}`NovikovModule.kernelProduct_kernelMap_left`,
+{forward (full := TauCeti.NovikovModule.kernelProduct_kernelMap_right)}`NovikovModule.kernelProduct_kernelMap_right`),
+and the product is linear in the kernel
+({forward (full := TauCeti.NovikovModule.kernelProduct_add)}`NovikovModule.kernelProduct_add`,
+{forward (full := TauCeti.NovikovModule.kernelProduct_smul)}`NovikovModule.kernelProduct_smul`).
+Hence a Leibniz rule $`d(a \star b) = d(a) \star b \pm a \star d(b)` for differentials given by
+kernels follows from the corresponding identity between kernels, which is what counting the ends of
+one-dimensional moduli spaces gives. For the product of a matrix composed with the map of a matrix
+({module}`TauCeti.RingTheory.NovikovModule.MapOfMatrix`), on either input, on both inputs or on the
 output, the reference coordinates are given by the corresponding products of the matrices
-(`NovikovModule.coordinates_novikovMapOfMatrix_novikovProductOfMatrix`,
-`NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_left`,
-`NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_right`,
-`NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_novikovMapOfMatrix`).
+({forward (full := TauCeti.NovikovModule.coordinates_novikovMapOfMatrix_novikovProductOfMatrix)}`NovikovModule.coordinates_novikovMapOfMatrix_novikovProductOfMatrix`,
+{forward (full := TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_left)}`NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_left`,
+{forward (full := TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_right)}`NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_right`,
+{forward (full := TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_novikovMapOfMatrix)}`NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_novikovMapOfMatrix`).
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.kernelProduct`: the bilinear product given by a supported kernel.
-* `TauCeti.NovikovModule.toProductKernel`: the coefficients of a bilinear map.
-* `TauCeti.NovikovModule.kernelMatrix`: the matrix of Novikov series of an invariant kernel in
-  chosen reference generators.
-* `TauCeti.NovikovModule.novikovKernelProduct`: the product of an invariant kernel, as a bilinear
-  map over the Novikov ring.
-* `TauCeti.NovikovModule.kernelOfMatrix`: the invariant kernel with a given matrix of Novikov
-  series.
-* `TauCeti.NovikovModule.novikovProductOfMatrix`: the Novikov-bilinear product of a finite matrix
-  of Novikov series.
+* {forward}`TauCeti.NovikovModule.kernelProduct`: the bilinear product given by a supported kernel.
+* {forward}`TauCeti.NovikovModule.toProductKernel`: the coefficients of a bilinear map.
+* {forward}`TauCeti.NovikovModule.kernelMatrix`: the matrix of Novikov series of an invariant kernel
+  in chosen reference generators.
+* {forward}`TauCeti.NovikovModule.novikovKernelProduct`: the product of an invariant kernel, as a
+  bilinear map over the Novikov ring.
+* {forward}`TauCeti.NovikovModule.kernelOfMatrix`: the invariant kernel with a given matrix of
+  Novikov series.
+* {forward}`TauCeti.NovikovModule.novikovProductOfMatrix`: the Novikov-bilinear product of a finite
+  matrix of Novikov series.
 
 ## Main results
 
-* `TauCeti.NovikovModule.kernelProduct_apply_val_eq_zero`: the product shifts potential cutoffs
-  by the constant of the potential bound.
-* `TauCeti.NovikovModule.kernelMatrix_mem_periodFiltration`: the uniform lower period bound on
-  the matrix entries.
-* `TauCeti.NovikovModule.coordinates_kernelProduct`: the matrix formula for the product in lift
-  coordinates.
-* `TauCeti.NovikovModule.kernelProduct_eq_kernelMap_left`,
-  `TauCeti.NovikovModule.kernelProduct_eq_kernelMap_right`: for one input fixed, the product is
-  the map of a one-input kernel.
-* `TauCeti.NovikovModule.kernelMap_kernelProduct`,
-  `TauCeti.NovikovModule.kernelProduct_kernelMap_left`,
-  `TauCeti.NovikovModule.kernelProduct_kernelMap_right`: composites of products and kernel maps are
-  products of composite kernels.
-* `TauCeti.NovikovModule.kernelProduct_smul_left`, `TauCeti.NovikovModule.kernelProduct_smul_right`:
-  linearity over the Novikov ring.
-* `TauCeti.NovikovModule.kernelMatrix_kernelOfMatrix`,
-  `TauCeti.NovikovModule.kernelOfMatrix_kernelMatrix`: invariant kernels and matrices of Novikov
-  series determine each other.
-* `TauCeti.NovikovModule.exists_potential_le_of_kernelOfMatrix_ne_zero`,
-  `TauCeti.NovikovModule.potential_le_of_kernelOfMatrix_ne_zero`: potential bounds for the kernel
-  of a matrix.
-* `TauCeti.NovikovModule.coordinates_novikovProductOfMatrix`: the matrix formula for the product of
-  a matrix.
-* `TauCeti.NovikovModule.eq_novikovProductOfMatrix`: every Novikov-bilinear map is the product of a
-  matrix.
-* `TauCeti.NovikovModule.kernelOfMatrix_vadd_single_mul`,
-  `TauCeti.NovikovModule.novikovProductOfMatrix_vadd_single_mul`: moving the reference generators
-  by `g₁`, `g₂` and `g₀` and multiplying the entries by `e^(g₁ + g₂ - g₀)` gives the same kernel
-  and product.
-* `TauCeti.NovikovModule.coordinates_novikovMapOfMatrix_novikovProductOfMatrix`,
-  `TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_left`,
-  `TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_right`,
-  `TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_novikovMapOfMatrix`:
+* {forward}`TauCeti.NovikovModule.kernelProduct_apply_val_eq_zero`: the product shifts potential
+  cutoffs by the constant of the potential bound.
+* {forward}`TauCeti.NovikovModule.kernelMatrix_mem_periodFiltration`: the uniform lower period bound
+  on the matrix entries.
+* {forward}`TauCeti.NovikovModule.coordinates_kernelProduct`: the matrix formula for the product in
+  lift coordinates.
+* {forward}`TauCeti.NovikovModule.kernelProduct_eq_kernelMap_left`,
+  {forward}`TauCeti.NovikovModule.kernelProduct_eq_kernelMap_right`: for one input fixed, the
+  product is the map of a one-input kernel.
+* {forward}`TauCeti.NovikovModule.kernelMap_kernelProduct`,
+  {forward}`TauCeti.NovikovModule.kernelProduct_kernelMap_left`,
+  {forward}`TauCeti.NovikovModule.kernelProduct_kernelMap_right`: composites of products and kernel
+  maps are products of composite kernels.
+* {forward}`TauCeti.NovikovModule.kernelProduct_smul_left`,
+  {forward}`TauCeti.NovikovModule.kernelProduct_smul_right`: linearity over the Novikov ring.
+* {forward}`TauCeti.NovikovModule.kernelMatrix_kernelOfMatrix`,
+  {forward}`TauCeti.NovikovModule.kernelOfMatrix_kernelMatrix`: invariant kernels and matrices of
+  Novikov series determine each other.
+* {forward}`TauCeti.NovikovModule.exists_potential_le_of_kernelOfMatrix_ne_zero`,
+  {forward}`TauCeti.NovikovModule.potential_le_of_kernelOfMatrix_ne_zero`: potential bounds for the
+  kernel of a matrix.
+* {forward}`TauCeti.NovikovModule.coordinates_novikovProductOfMatrix`: the matrix formula for the
+  product of a matrix.
+* {forward}`TauCeti.NovikovModule.eq_novikovProductOfMatrix`: every Novikov-bilinear map is the
+  product of a matrix.
+* {forward}`TauCeti.NovikovModule.kernelOfMatrix_vadd_single_mul`,
+  {forward}`TauCeti.NovikovModule.novikovProductOfMatrix_vadd_single_mul`: moving the reference
+  generators by $`g_1`, $`g_2` and $`g_0` and multiplying the entries by $`e^{g_1 + g_2 - g_0}`
+  gives the same kernel and product.
+* {forward}`TauCeti.NovikovModule.coordinates_novikovMapOfMatrix_novikovProductOfMatrix`,
+  {forward}`TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_left`,
+  {forward}`TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_right`,
+  {forward}`TauCeti.NovikovModule.coordinates_novikovProductOfMatrix_novikovMapOfMatrix_novikovMapOfMatrix`:
   the matrix formulas for a map of a matrix composed with a product of a matrix, on either side.
 
 ## References
 
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995), on the pair-of-pants product.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2, on completed modules over Novikov rings.
 -/
 
@@ -205,9 +220,9 @@ variable [CommSemiring R] {C : ℝ} {n : S₁ → S₂ → S₀ → R}
   (hn : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C)
   (hfin : ∀ p₁ p₂, n p₁ p₂ ∈ NovikovModule R F₀)
 
-/-- The bilinear product of completed combinations given by a kernel `n` with potential bound `C`
-and completed outputs: the coefficient of `p₀` in the product of `a` and `b` is the finite sum
-`∑ a(p₁) b(p₂) n(p₁, p₂, p₀)` over all pairs of generators. -/
+/-- The bilinear product of completed combinations given by a kernel {lean}`n` with potential bound
+{lean}`C` and completed outputs: the coefficient of $`p_0` in the product of $`a` and $`b` is the
+finite sum $`\sum a(p_1) b(p_2) n(p_1, p_2, p_0)` over all pairs of generators. -/
 def kernelProduct : NovikovModule R F₁ →ₗ[R] NovikovModule R F₂ →ₗ[R] NovikovModule R F₀ :=
   LinearMap.mk₂ R (fun a b => ⟨_, kernel_mem hn hfin a b⟩)
     (fun a a' b => Subtype.ext <| funext fun p₀ => by
@@ -269,8 +284,9 @@ private theorem kernelProduct_apply_val_eq_finsum_right (a : NovikovModule R F�
       ring
   · linarith [hn _ _ _ h]
 
-/-- The product shifts potential cutoffs by the constant of the potential bound: if `a` vanishes
-above `D₁` and `b` vanishes above `D₂`, then their product vanishes above `D₁ + D₂ + C`. -/
+/-- The product shifts potential cutoffs by the constant of the potential bound: if {lean}`a`
+vanishes above {lean}`D₁` and {lean}`b` vanishes above {lean}`D₂`, then their product vanishes above
+$`D_1 + D_2 + C`. -/
 theorem kernelProduct_apply_val_eq_zero {a : NovikovModule R F₁} {b : NovikovModule R F₂}
     {D₁ D₂ : ℝ} (ha : ∀ s, D₁ < F₁ s → a.val s = 0) (hb : ∀ s, D₂ < F₂ s → b.val s = 0)
     {p₀ : S₀} (hp : D₁ + D₂ + C < F₀ p₀) : (kernelProduct hn hfin a b).val p₀ = 0 := by
@@ -317,7 +333,7 @@ theorem kernelProduct_ofFinsupp_mem_range (hn' : ∀ p₁ p₂, (support (n p₁
 section ProductKernel
 
 /-- The coefficients of a bilinear map of completed combinations: the coefficient of the output
-generator `p₀` in the image of the pair of input generators `p₁` and `p₂`. -/
+generator {lean}`p₀` in the image of the pair of input generators {lean}`p₁` and {lean}`p₂`. -/
 def toProductKernel
     (B : NovikovModule R F₁ →ₗ[R] NovikovModule R F₂ →ₗ[R] NovikovModule R F₀)
     (p₁ : S₁) (p₂ : S₂) (p₀ : S₀) : R :=
@@ -376,9 +392,9 @@ theorem kernelProduct_smul (c : R)
   exact finsum_congr fun q => by ring
 
 include hn in
-/-- Fixing the second input `b` of a supported product kernel gives the one-input kernel
-`p₁ ↦ ∑ b(p₂) n(p₁, p₂, ·)`, which obeys a potential bound: its constant uses an upper bound of
-the potential on the support of `b`. -/
+/-- Fixing the second input {lean}`b` of a supported product kernel gives the one-input kernel
+$`p_1 \mapsto \sum b(p_2) n(p_1, p_2, \cdot)`, which obeys a potential bound: its constant uses an
+upper bound of the potential on the support of {lean}`b`. -/
 theorem kernelProduct_exists_potential_le_left (b : NovikovModule R F₂) :
     ∃ D, ∀ p₁ p₀, ∑ᶠ p₂, b.val p₂ * n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + D := by
   obtain ⟨M, hM⟩ := bddAbove_image_support b
@@ -388,9 +404,9 @@ theorem kernelProduct_exists_potential_le_left (b : NovikovModule R F₂) :
   linarith [hn _ _ _ (right_ne_zero_of_mul hp₂)]
 
 include hn in
-/-- Fixing the first input `a` of a supported product kernel gives the one-input kernel
-`p₂ ↦ ∑ a(p₁) n(p₁, p₂, ·)`, which obeys a potential bound: its constant uses an upper bound of
-the potential on the support of `a`. -/
+/-- Fixing the first input {lean}`a` of a supported product kernel gives the one-input kernel
+$`p_2 \mapsto \sum a(p_1) n(p_1, p_2, \cdot)`, which obeys a potential bound: its constant uses an
+upper bound of the potential on the support of {lean}`a`. -/
 theorem kernelProduct_exists_potential_le_right (a : NovikovModule R F₁) :
     ∃ D, ∀ p₂ p₀, ∑ᶠ p₁, a.val p₁ * n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₂ p₂ + D := by
   obtain ⟨M, hM⟩ := bddAbove_image_support a
@@ -414,9 +430,9 @@ theorem kernelProduct_finsum_mul_mem_right (a : NovikovModule R F₁) (p₂ : S�
   finsum_mul_mem (κ := fun p₁ => n p₁ p₂) (D := F₂ p₂ + C)
     (fun p₁ p₀ h => by linarith [hn p₁ p₂ p₀ h]) (hfin · p₂) a
 
-/-- **A product as a kernel map in its first input.** For fixed `b`, the product of `a` and `b`
-is the image of `a` under the one-input kernel `p₁ ↦ ∑ b(p₂) n(p₁, p₂, ·)`, for any potential
-bound of that kernel. -/
+/-- *A product as a kernel map in its first input.* For fixed {lean}`b`, the product of {lean}`a`
+and {lean}`b` is the image of {lean}`a` under the one-input kernel
+$`p_1 \mapsto \sum b(p_2) n(p_1, p_2, \cdot)`, for any potential bound of that kernel. -/
 theorem kernelProduct_eq_kernelMap_left {D : ℝ} (b : NovikovModule R F₂)
     (hm : ∀ p₁ p₀, ∑ᶠ p₂, b.val p₂ * n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + D)
     (hmfin : ∀ p₁, (fun p₀ => ∑ᶠ p₂, b.val p₂ * n p₁ p₂ p₀) ∈ NovikovModule R F₀)
@@ -425,9 +441,9 @@ theorem kernelProduct_eq_kernelMap_left {D : ℝ} (b : NovikovModule R F₂)
   Subtype.ext <| funext fun p₀ => by
     rw [kernelProduct_apply_val_eq_finsum_left, kernelMap_apply_val]
 
-/-- **A product as a kernel map in its second input.** For fixed `a`, the product of `a` and `b`
-is the image of `b` under the one-input kernel `p₂ ↦ ∑ a(p₁) n(p₁, p₂, ·)`, for any potential
-bound of that kernel. -/
+/-- *A product as a kernel map in its second input.* For fixed {lean}`a`, the product of {lean}`a`
+and {lean}`b` is the image of {lean}`b` under the one-input kernel
+$`p_2 \mapsto \sum a(p_1) n(p_1, p_2, \cdot)`, for any potential bound of that kernel. -/
 theorem kernelProduct_eq_kernelMap_right {D : ℝ} (a : NovikovModule R F₁)
     (hm : ∀ p₂ p₀, ∑ᶠ p₁, a.val p₁ * n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₂ p₂ + D)
     (hmfin : ∀ p₂, (fun p₀ => ∑ᶠ p₁, a.val p₁ * n p₁ p₂ p₀) ∈ NovikovModule R F₀)
@@ -436,9 +452,10 @@ theorem kernelProduct_eq_kernelMap_right {D : ℝ} (a : NovikovModule R F₁)
   Subtype.ext <| funext fun p₀ => by
     rw [kernelProduct_apply_val_eq_finsum_right, kernelMap_apply_val]
 
-/-- **A kernel map applied to a product.** Applying the map of a kernel `m` to the product of
-`a` and `b` is the product of `a` and `b` for the kernel obtained by composing each output of `n`
-with `m`. The potential bound of the composite may have any constant. -/
+/-- *A kernel map applied to a product.* Applying the map of a kernel {lean}`m` to the product of
+{lean}`a` and {lean}`b` is the product of {lean}`a` and {lean}`b` for the kernel obtained by
+composing each output of {lean}`n` with {lean}`m`. The potential bound of the composite may have any
+constant. -/
 theorem kernelMap_kernelProduct {m : S₀ → S₃ → R}
     (hm : ∀ p₀ p₃, m p₀ p₃ ≠ 0 → F₃ p₃ ≤ F₀ p₀ + C') (hmfin : ∀ p₀, m p₀ ∈ NovikovModule R F₃)
     (hnm : ∀ p₁ p₂ p₃, kernelComp (n p₁) m p₂ p₃ ≠ 0 → F₃ p₃ ≤ F₁ p₁ + F₂ p₂ + C'')
@@ -467,9 +484,10 @@ theorem kernelMap_kernelProduct {m : S₀ → S₃ → R}
   simpa only [kernelMap_apply_val, kernelComp_apply] using congrFun (congrArg Subtype.val
     (kernelMap_kernelMap hn₁ (hfin p₁) hm hmfin hn₁m (hnmfin p₁) b)) p₃
 
-/-- **A product with a kernel map applied to its first input.** The product of the image of `a`
-under the map of a kernel `m` with `b` is the product of `a` and `b` for the kernel obtained by
-composing `m` with `n`. The potential bound of the composite may have any constant. -/
+/-- *A product with a kernel map applied to its first input.* The product of the image of {lean}`a`
+under the map of a kernel {lean}`m` with {lean}`b` is the product of {lean}`a` and {lean}`b` for the
+kernel obtained by composing {lean}`m` with {lean}`n`. The potential bound of the composite may have
+any constant. -/
 theorem kernelProduct_kernelMap_left {m : S₃ → S₁ → R}
     (hm : ∀ p₃ p₁, m p₃ p₁ ≠ 0 → F₁ p₁ ≤ F₃ p₃ + C') (hmfin : ∀ p₃, m p₃ ∈ NovikovModule R F₁)
     (hmn : ∀ p₃ p₂ p₀, kernelComp m (fun p₁ => n p₁ p₂) p₃ p₀ ≠ 0 →
@@ -489,9 +507,10 @@ theorem kernelProduct_kernelMap_left {m : S₃ → S₁ → R}
   simpa only [kernelMap_apply_val] using congrFun (congrArg Subtype.val
     (kernelMap_kernelMap hm hmfin hn₂ (hfin · p₂) hmn₂ (hmnfin · p₂) a)) p₀
 
-/-- **A product with a kernel map applied to its second input.** The product of `a` with the
-image of `b` under the map of a kernel `m` is the product of `a` and `b` for the kernel obtained
-by composing `m` with `n`. The potential bound of the composite may have any constant. -/
+/-- *A product with a kernel map applied to its second input.* The product of {lean}`a` with the
+image of {lean}`b` under the map of a kernel {lean}`m` is the product of {lean}`a` and {lean}`b` for
+the kernel obtained by composing {lean}`m` with {lean}`n`. The potential bound of the composite may
+have any constant. -/
 theorem kernelProduct_kernelMap_right {m : S₃ → S₂ → R}
     (hm : ∀ p₃ p₂, m p₃ p₂ ≠ 0 → F₂ p₂ ≤ F₃ p₃ + C') (hmfin : ∀ p₃, m p₃ ∈ NovikovModule R F₂)
     (hnm : ∀ p₁ p₃ p₀, kernelComp m (n p₁) p₃ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₃ p₃ + C'')
@@ -551,15 +570,15 @@ section Def
 variable [Semiring R] [Finite ι₀] (hF₀ : ∀ k h (p : P₀ k), F₀ ⟨k, h +ᵥ p⟩ = F₀ ⟨k, p⟩ - N h)
   (hfin : ∀ p₁ p₂, n p₁ p₂ ∈ NovikovModule R F₀)
 
-/-- The matrix of a kernel relative to reference generators `r₁`, `r₂` and `r₀`: the coefficient
-of its `(i, j, k)` entry at `h` is the coefficient of the output generator `h +ᵥ r₀ k` in the
-product of the reference inputs `r₁ i` and `r₂ j`. -/
+/-- The matrix of a kernel relative to reference generators {lean}`r₁`, {lean}`r₂` and {lean}`r₀`:
+the coefficient of its $`(i, j, k)` entry at $`h` is the coefficient of the output generator
+$`h +_{v} r_0(k)` in the product of the reference inputs {lean}`r₁ i` and {lean}`r₂ j`. -/
 def kernelMatrix (r₁ : ∀ i, P₁ i) (r₂ : ∀ j, P₂ j) (r₀ : ∀ k, P₀ k) (i : ι₁) (j : ι₂) (k : ι₀) :
     NovikovSeries R H N :=
   coordinates hF₀ r₀ ⟨n ⟨i, r₁ i⟩ ⟨j, r₂ j⟩, hfin _ _⟩ k
 
-/-- The coefficient at `h` of a kernel matrix entry is the kernel coefficient of the reference
-inputs and the output generator `h +ᵥ r₀ k`. -/
+/-- The coefficient at {lean}`h` of a kernel matrix entry is the kernel coefficient of the reference
+inputs and the output generator {lean}`h +ᵥ r₀ k`. -/
 @[simp]
 theorem kernelMatrix_coeff (r₁ : ∀ i, P₁ i) (r₂ : ∀ j, P₂ j) (r₀ : ∀ k, P₀ k) (i : ι₁) (j : ι₂)
     (k : ι₀) (h : H) :
@@ -568,8 +587,8 @@ theorem kernelMatrix_coeff (r₁ : ∀ i, P₁ i) (r₂ : ∀ j, P₂ j) (r₀ :
 
 end Def
 
-/-- Under a potential bound with constant `C`, the `(i, j, k)` entry of the kernel matrix lies in
-the period filtration at level `F₀(r₀ k) - F₁(r₁ i) - F₂(r₂ j) - C`. -/
+/-- Under a potential bound with constant {lean}`C`, the $`(i, j, k)` entry of the kernel matrix
+lies in the period filtration at level $`F_0(r_0 k) - F_1(r_1 i) - F_2(r_2 j) - C`. -/
 theorem kernelMatrix_mem_periodFiltration [Ring R] [Finite ι₀]
     (hF₀ : ∀ k h (p : P₀ k), F₀ ⟨k, h +ᵥ p⟩ = F₀ ⟨k, p⟩ - N h)
     (hn : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C)
@@ -604,7 +623,7 @@ variable [∀ i, AddTorsor H (P₁ i)] [∀ j, AddTorsor H (P₂ j)] [∀ k, Add
 
 include hn₁ hn₂ in
 /-- In lift coordinates, the product of an invariant kernel is given by its kernel matrix:
-`(a ⋆ b)ₖ = ∑ᵢ ∑ⱼ aᵢ bⱼ Mᵢⱼₖ`. -/
+$`(a \star b)_k = \sum_i \sum_j a_i b_j M_{ijk}`. -/
 theorem coordinates_kernelProduct (r₁ : ∀ i, P₁ i) (r₂ : ∀ j, P₂ j) (r₀ : ∀ k, P₀ k)
     (a : NovikovModule R F₁) (b : NovikovModule R F₂) (k : ι₀) :
     coordinates hF₀ r₀ (kernelProduct hn hfin a b) k =
@@ -753,7 +772,7 @@ variable {R H ι₁ ι₂ ι₀ : Type*} [CommSemiring R] [AddCommGroup H] {N : 
     n p₁ ⟨j, g +ᵥ p₂⟩ ⟨k, g +ᵥ p₀⟩ = n p₁ ⟨j, p₂⟩ ⟨k, p₀⟩)
 
 /-- The product of an invariant kernel, as a bilinear map over the Novikov ring, for the Novikov
-module structures of `TauCeti.NovikovModule.module`. -/
+module structures of {name}`TauCeti.NovikovModule.module`. -/
 def novikovKernelProduct :
     letI := module (R := R) hF₁
     letI := module (R := R) hF₂
@@ -792,16 +811,18 @@ section Zero
 
 variable [Zero R] (M : ι₁ → ι₂ → ι₀ → NovikovSeries R H N)
 
-/-- The product kernel with a given matrix `M` of Novikov series relative to reference generators
-`r₁`, `r₂` and `r₀`. Its coefficient on generators `p₁`, `p₂` and `p₀` in the orbits `i`, `j` and
-`k` is the coefficient of `M i j k` at the displacement of `p₀` from `r₀ k`, minus the
-displacements of `p₁` and `p₂` from `r₁ i` and `r₂ j`. On invariant kernels it is the inverse of
-`NovikovModule.kernelMatrix`. -/
+/-- The product kernel with a given matrix {lean}`M` of Novikov series relative to reference
+generators {lean}`r₁`, {lean}`r₂` and {lean}`r₀`. Its coefficient on generators {lean}`p₁`,
+{lean}`p₂` and {lean}`p₀` in the orbits $`i`, $`j` and $`k` is the coefficient of $`M(i, j, k)` at
+the displacement of {lean}`p₀` from $`r_0 k`, minus the displacements of {lean}`p₁` and {lean}`p₂`
+from $`r_1 i` and $`r_2 j`. On invariant kernels it is the inverse of
+{name}`NovikovModule.kernelMatrix`.
+-/
 def kernelOfMatrix (p₁ : Σ i, P₁ i) (p₂ : Σ j, P₂ j) (p₀ : Σ k, P₀ k) : R :=
   (M p₁.1 p₂.1 p₀.1).coeff (p₀.2 -ᵥ r₀ p₀.1 - (p₁.2 -ᵥ r₁ p₁.1) - (p₂.2 -ᵥ r₂ p₂.1))
 
-/-- The coefficient of the kernel of a matrix on generators in the orbits `i`, `j` and `k` is a
-coefficient of the `(i, j, k)` entry. -/
+/-- The coefficient of the kernel of a matrix on generators in the orbits {lean}`i`, {lean}`j` and
+{lean}`k` is a coefficient of the $`(i, j, k)` entry. -/
 @[simp]
 theorem kernelOfMatrix_apply {i : ι₁} {j : ι₂} {k : ι₀} (p₁ : P₁ i) (p₂ : P₂ j) (p₀ : P₀ k) :
     kernelOfMatrix r₁ r₂ r₀ M ⟨i, p₁⟩ ⟨j, p₂⟩ ⟨k, p₀⟩ =
@@ -829,8 +850,8 @@ theorem kernelOfMatrix_vadd_snd (g : H) (p₁ : Σ i, P₁ i) (j : ι₂) (p₂ 
   abel
 
 include hF₁ hF₂ hF₀ in
-/-- **Every finite matrix of Novikov series has a supported kernel.** With finitely many orbits,
-the kernel of any matrix of Novikov series obeys a potential bound with some constant `C`, since
+/-- *Every finite matrix of Novikov series has a supported kernel.* With finitely many orbits,
+the kernel of any matrix of Novikov series obeys a potential bound with some constant $`C`, since
 the periods of the support of each of the finitely many entries are bounded below. -/
 theorem exists_potential_le_of_kernelOfMatrix_ne_zero [Finite ι₁] [Finite ι₂] [Finite ι₀] :
     ∃ C, ∀ p₁ p₂ p₀, kernelOfMatrix r₁ r₂ r₀ M p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C := by
@@ -853,8 +874,9 @@ variable [Semiring R] (M : ι₁ → ι₂ → ι₀ → NovikovSeries R H N)
 
 include hF₀ in
 /-- The outputs of the kernel of a matrix are completed combinations: in the output coordinates
-relative to `r₀`, the output at `p₁` and `p₂` is the family `M i j · e^(u + v)`, where `u` and `v`
-are the displacements of `p₁` and `p₂` from their reference generators. -/
+relative to {lean}`r₀`, the output at {lean}`p₁` and {lean}`p₂` is the family
+$`M i j \cdot e^{u + v}`, where $`u` and $`v` are the displacements of {lean}`p₁` and {lean}`p₂`
+from their reference generators. -/
 theorem kernelOfMatrix_mem [Finite ι₀] (p₁ : Σ i, P₁ i) (p₂ : Σ j, P₂ j) :
     kernelOfMatrix r₁ r₂ r₀ M p₁ p₂ ∈ NovikovModule R F₀ := by
   have h : kernelOfMatrix r₁ r₂ r₀ M p₁ p₂ = ((coordinates hF₀ r₀).symm fun k =>
@@ -895,9 +917,9 @@ theorem kernelOfMatrix_kernelMatrix [Finite ι₀]
     abel
   rw [kernelOfMatrix_apply, kernelMatrix_coeff, e, hp]
 
-/-- **Change of reference generators.** Moving the reference generators to `g₁ i +ᵥ r₁ i`,
-`g₂ j +ᵥ r₂ j` and `g₀ k +ᵥ r₀ k`, and multiplying the `(i, j, k)` entry by the monomial
-`e^(g₁ i + g₂ j - g₀ k)`, gives the same kernel. -/
+/-- *Change of reference generators.* Moving the reference generators to $`g_1(i) +_{v} r_1(i)`,
+$`g_2(j) +_{v} r_2(j)` and $`g_0(k) +_{v} r_0(k)`, and multiplying the $`(i, j, k)` entry by the
+monomial $`e^{g_1 i + g_2 j - g_0 k}`, gives the same kernel. -/
 theorem kernelOfMatrix_vadd_single_mul (g₁ : ι₁ → H) (g₂ : ι₂ → H) (g₀ : ι₀ → H) :
     kernelOfMatrix (fun i => g₁ i +ᵥ r₁ i) (fun j => g₂ j +ᵥ r₂ j) (fun k => g₀ k +ᵥ r₀ k)
         (fun i j k => NovikovSeries.single (g₁ i + g₂ j - g₀ k) 1 * M i j k) =
@@ -915,10 +937,10 @@ section AddGroup
 variable [AddGroup R]
 
 include hF₁ hF₂ hF₀ in
-/-- **The potential bound of the kernel of a matrix.** If the `(i, j, k)` entry of the matrix lies
-in the period filtration at level `F₀(r₀ k) - F₁(r₁ i) - F₂(r₂ j) - C`, then the kernel obeys the
-potential bound with constant `C`. This is the converse of
-`NovikovModule.kernelMatrix_mem_periodFiltration`. -/
+/-- *The potential bound of the kernel of a matrix.* If the $`(i, j, k)` entry of the matrix lies in
+the period filtration at level $`F_0(r_0 k) - F_1(r_1 i) - F_2(r_2 j) - C`, then the kernel obeys
+the potential bound with constant {lean}`C`. This is the converse of
+{name}`NovikovModule.kernelMatrix_mem_periodFiltration`. -/
 theorem potential_le_of_kernelOfMatrix_ne_zero {M : ι₁ → ι₂ → ι₀ → NovikovSeries R H N} {C : ℝ}
     (hM : ∀ i j k, M i j k ∈
       NovikovSeries.periodFiltration R N (F₀ ⟨k, r₀ k⟩ - F₁ ⟨i, r₁ i⟩ - F₂ ⟨j, r₂ j⟩ - C))
@@ -940,11 +962,12 @@ section Product
 variable [CommSemiring R] [Finite ι₁] [Finite ι₂] [Finite ι₀]
   (M : ι₁ → ι₂ → ι₀ → NovikovSeries R H N)
 
-/-- **The Novikov-bilinear product of a matrix of Novikov series.** For finitely many orbits and
-reference generators `r₁`, `r₂` and `r₀`, every matrix `M` of Novikov series defines the product
-of its kernel `NovikovModule.kernelOfMatrix`, a bilinear map over the Novikov ring for the module
-structures of `TauCeti.NovikovModule.module`. In the reference coordinates it is
-`(a ⋆ b)ₖ = ∑ᵢ ∑ⱼ aᵢ bⱼ Mᵢⱼₖ` (`NovikovModule.coordinates_novikovProductOfMatrix`). -/
+/-- *The Novikov-bilinear product of a matrix of Novikov series.* For finitely many orbits and
+reference generators {lean}`r₁`, {lean}`r₂` and {lean}`r₀`, every matrix {lean}`M` of Novikov series
+defines the product of its kernel {name}`NovikovModule.kernelOfMatrix`, a bilinear map over the
+Novikov ring for the module structures of {name}`TauCeti.NovikovModule.module`. In the reference
+coordinates it is $`(a \star b)_k = \sum_i \sum_j a_i b_j M_{ijk}`
+({forward}`NovikovModule.coordinates_novikovProductOfMatrix`). -/
 def novikovProductOfMatrix :
     letI := module (R := R) hF₁
     letI := module (R := R) hF₂
@@ -967,7 +990,7 @@ theorem novikovProductOfMatrix_apply_val (a : NovikovModule R F₁) (b : Novikov
   (rfl)
 
 /-- The product of a matrix is the kernel product of its kernel, for any potential bound of that
-kernel. Thus the results on kernel products, such as the shift of potential cutoffs by `C` and
+kernel. Thus the results on kernel products, such as the shift of potential cutoffs by {lean}`C` and
 continuity, apply to it. -/
 theorem novikovProductOfMatrix_eq_kernelProduct {C : ℝ}
     (hn : ∀ p₁ p₂ p₀, kernelOfMatrix r₁ r₂ r₀ M p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C)
@@ -977,9 +1000,10 @@ theorem novikovProductOfMatrix_eq_kernelProduct {C : ℝ}
   ext p₀
   rw [novikovProductOfMatrix_apply_val, kernelProduct_apply_val]
 
-/-- **The product of a matrix does not depend on the reference generators.** Moving the reference
-generators to `g₁ i +ᵥ r₁ i`, `g₂ j +ᵥ r₂ j` and `g₀ k +ᵥ r₀ k`, and multiplying the `(i, j, k)`
-entry by the monomial `e^(g₁ i + g₂ j - g₀ k)`, gives the same product. -/
+/-- *The product of a matrix does not depend on the reference generators.* Moving the reference
+generators to $`g_1(i) +_{v} r_1(i)`, $`g_2(j) +_{v} r_2(j)` and $`g_0(k) +_{v} r_0(k)`, and
+multiplying the $`(i, j, k)` entry by the monomial $`e^{g_1 i + g_2 j - g_0 k}`, gives the same
+product. -/
 theorem novikovProductOfMatrix_vadd_single_mul (g₁ : ι₁ → H) (g₂ : ι₂ → H) (g₀ : ι₀ → H) :
     novikovProductOfMatrix hF₁ hF₂ hF₀ (fun i => g₁ i +ᵥ r₁ i) (fun j => g₂ j +ᵥ r₂ j)
         (fun k => g₀ k +ᵥ r₀ k)
@@ -999,8 +1023,9 @@ section Coordinates
 variable [CommSemiring R] [Fintype ι₁] [Fintype ι₂] [Finite ι₀]
   (M : ι₁ → ι₂ → ι₀ → NovikovSeries R H N)
 
-/-- **The matrix formula for the product of a matrix.** In the coordinates relative to the
-reference generators, the product of `a` and `b` is `(a ⋆ b)ₖ = ∑ᵢ ∑ⱼ aᵢ bⱼ Mᵢⱼₖ`. -/
+/-- *The matrix formula for the product of a matrix.* In the coordinates relative to the reference
+generators, the product of {lean}`a` and {lean}`b` is
+$`(a \star b)_k = \sum_i \sum_j a_i b_j M_{ijk}`. -/
 theorem coordinates_novikovProductOfMatrix (a : NovikovModule R F₁) (b : NovikovModule R F₂)
     (k : ι₀) :
     coordinates hF₀ r₀ (novikovProductOfMatrix hF₁ hF₂ hF₀ r₁ r₂ r₀ M a b) k =
@@ -1017,8 +1042,8 @@ section ProductBasis
 variable [CommSemiring R] [Finite ι₁] [Finite ι₂] [Finite ι₀]
   (M : ι₁ → ι₂ → ι₀ → NovikovSeries R H N)
 
-/-- The product of two reference basis vectors has the `(i, j)` entries of the matrix as its
-coordinates: `eᵢ ⋆ eⱼ = ∑ₖ Mᵢⱼₖ eₖ`. -/
+/-- The product of two reference basis vectors has the $`(i, j)` entries of the matrix as its
+coordinates: $`e_i \star e_j = \sum_k M_{ijk} e_k`. -/
 @[simp]
 theorem coordinates_novikovProductOfMatrix_basis (i : ι₁) (j : ι₂) (k : ι₀) :
     coordinates hF₀ r₀
@@ -1029,7 +1054,7 @@ theorem coordinates_novikovProductOfMatrix_basis (i : ι₁) (j : ι₂) (k : ι
   have := Fintype.ofFinite ι₂
   simp [coordinates_novikovProductOfMatrix, Pi.single_apply]
 
-/-- **Every Novikov-bilinear map is the product of a matrix.** A bilinear map over the Novikov ring
+/-- *Every Novikov-bilinear map is the product of a matrix.* A bilinear map over the Novikov ring
 between finitely generated completed modules is the product of the matrix of coordinates of its
 values on the reference basis vectors. -/
 theorem eq_novikovProductOfMatrix (B :
@@ -1065,8 +1090,9 @@ variable {R H ι₁ ι₂ ι₀ ι₃ : Type*} [CommSemiring R] [AddCommGroup H]
   (r₁ : ∀ i, P₁ i) (r₂ : ∀ j, P₂ j) (r₀ : ∀ k, P₀ k) (r₃ : ∀ m, P₃ m)
   [Fintype ι₁] [Fintype ι₂]
 
-/-- **The matrix formula for a map after a product.** In reference coordinates, the image of
-`a ⋆ b` under the map of a matrix `D` is `∑ᵢ ∑ⱼ aᵢ bⱼ ∑ₖ Qᵢⱼₖ Dₖₗ`. -/
+/-- *The matrix formula for a map after a product.* In reference coordinates, the image of
+$`a \star b` under the map of a matrix {lean}`D` is $`\sum_i \sum_j a_i b_j \sum_k Q_{ijk} D_{kl}`.
+-/
 theorem coordinates_novikovMapOfMatrix_novikovProductOfMatrix [Fintype ι₀] [Finite ι₃]
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R H N) (D : Matrix ι₀ ι₃ (NovikovSeries R H N))
     (a : NovikovModule R F₁) (b : NovikovModule R F₂) (l : ι₃) :
@@ -1079,9 +1105,9 @@ theorem coordinates_novikovMapOfMatrix_novikovProductOfMatrix [Fintype ι₀] [F
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun i _ => Finset.sum_comm
 
-/-- **The matrix formula for a product after a map in the first input.** In reference coordinates,
-the product of the image of `a` under the map of a matrix `D` with `b` is
-`∑ᵢ ∑ⱼ aᵢ bⱼ ∑ₖ Dᵢₖ Qₖⱼₗ`. -/
+/-- *The matrix formula for a product after a map in the first input.* In reference coordinates,
+the product of the image of {lean}`a` under the map of a matrix {lean}`D` with {lean}`b` is
+$`\sum_i \sum_j a_i b_j \sum_k D_{ik} Q_{kjl}`. -/
 theorem coordinates_novikovProductOfMatrix_novikovMapOfMatrix_left [Finite ι₀] [Fintype ι₃]
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R H N) (D : Matrix ι₃ ι₁ (NovikovSeries R H N))
     (a : NovikovModule R F₃) (b : NovikovModule R F₂) (l : ι₀) :
@@ -1097,9 +1123,9 @@ theorem coordinates_novikovProductOfMatrix_novikovMapOfMatrix_left [Finite ι₀
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => by ring
 
-/-- **The matrix formula for a product after a map in the second input.** In reference
-coordinates, the product of `a` with the image of `b` under the map of a matrix `D` is
-`∑ᵢ ∑ⱼ aᵢ bⱼ ∑ₖ Dⱼₖ Qᵢₖₗ`. -/
+/-- *The matrix formula for a product after a map in the second input.* In reference coordinates,
+the product of {lean}`a` with the image of {lean}`b` under the map of a matrix {lean}`D` is
+$`\sum_i \sum_j a_i b_j \sum_k D_{jk} Q_{ikl}`. -/
 theorem coordinates_novikovProductOfMatrix_novikovMapOfMatrix_right [Finite ι₀] [Fintype ι₃]
     (Q : ι₁ → ι₂ → ι₀ → NovikovSeries R H N) (D : Matrix ι₃ ι₂ (NovikovSeries R H N))
     (a : NovikovModule R F₁) (b : NovikovModule R F₃) (l : ι₀) :
@@ -1113,9 +1139,9 @@ theorem coordinates_novikovProductOfMatrix_novikovMapOfMatrix_right [Finite ι�
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun k _ => by ring
 
-/-- **The matrix formula for a product after maps in both inputs.** In reference coordinates, the
-product of the images of `a` and `b` under the maps of matrices `D` and `D'` is
-`∑ᵢ ∑ⱼ aᵢ bⱼ ∑ₛ ∑ₜ Dᵢₛ D'ⱼₜ Qₛₜₗ`. -/
+/-- *The matrix formula for a product after maps in both inputs.* In reference coordinates, the
+product of the images of {lean}`a` and {lean}`b` under the maps of matrices {lean}`D` and {lean}`D'`
+is $`\sum_i \sum_j a_i b_j \sum_s \sum_t D_{is} D'_{jt} Q_{stl}`. -/
 theorem coordinates_novikovProductOfMatrix_novikovMapOfMatrix_novikovMapOfMatrix {ι₄ : Type*}
     {P₄ : ι₄ → Type*} [∀ t, AddTorsor H (P₄ t)] {F₄ : (Σ t, P₄ t) → ℝ}
     (hF₄ : ∀ t h (p : P₄ t), F₄ ⟨t, h +ᵥ p⟩ = F₄ ⟨t, p⟩ - N h) (r₄ : ∀ t, P₄ t) [Finite ι₀]

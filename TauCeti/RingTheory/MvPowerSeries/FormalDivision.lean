@@ -10,66 +10,86 @@ public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
 public import TauCeti.RingTheory.MvPowerSeries.InitialDiagram
 import Mathlib.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hironaka's formal division theorem for multivariate power series
 
-Given a monomial order `ord : MonomialOrder σ` and a finite linearly ordered family
-`F : ι → MvPowerSeries σ R` of formal power series whose `ord`-initial exponents `α i` carry unit
-coefficients, exponents in `σ →₀ ℕ` partition into the disjoint translated cones
-`Δᵢ = {γ | α i ≤ γ ∧ ∀ j < i, ¬ α j ≤ γ}` and the complementary remainder region
-`Δ = {γ | ∀ i, ¬ α i ≤ γ}`. Hironaka's formal division theorem states that every
-`G : MvPowerSeries σ R` admits a unique decomposition `G = (∑ i, Q i * F i) + R'` with
-`α i + β ∈ Δᵢ` for `β ∈ (Q i).support` and `β ∈ Δ` for `β ∈ R'.support`
-(`MonomialOrder.existsUnique_formalDivision`).
+Given a monomial order $`\operatorname{ord}` of type {forward_lean}`MonomialOrder σ` and a finite
+linearly ordered family $`F : \iota \to \operatorname{MvPowerSeries}(\sigma, R)` of formal power
+series whose $`\operatorname{ord}`-initial exponents $`\alpha i` carry unit coefficients, exponents
+in {forward_lean}`σ →₀ ℕ` partition into the disjoint translated cones
+$`\Delta_i = \{\gamma \mid \alpha(i) \le \gamma \land \forall j < i, \lnot\, \alpha(j) \le \gamma\}`
+and the complementary remainder region
+$`\Delta = \{\gamma \mid \forall i, \lnot\, \alpha(i) \le \gamma\}`. Hironaka's formal division
+theorem states that every $`G` of type {forward_lean}`MvPowerSeries σ R` admits a unique
+decomposition $`G = \left(\sum_i Q(i) \cdot F(i)\right) + R'` with $`\alpha i + \beta \in \Delta_i`
+for $`\beta \in \operatorname{supp}(Q(i))` and $`\beta \in \Delta` for
+$`\beta \in \operatorname{supp}(R')` ({forward}`MonomialOrder.existsUnique_formalDivision`).
 
-Because `ord` is compatible with addition and cancellative, in `coeff γ ((∑ i, Q i * F i) + R')`
-every contribution from non-initial exponents `δ ≠ α i` of `F i` involves quotient exponents `β`
-with `α i + β ≺[ord] γ`. Existence (via `WellFounded.fix` on `ord.syn`) and uniqueness (via
-`MonomialOrder.coeff_eq_zero_and_coeff_eq_zero_of_isLowerSet`) therefore hold over an arbitrary
-ring `R` and variable type `σ`, specializing to `TauCeti.formalDivision` for `MonomialOrder.degLex`.
+Because $`\operatorname{ord}` is compatible with addition and cancellative, in
+$`\operatorname{coeff}\left(\gamma, \left(\sum_i Q(i) \cdot F(i)\right) + R'\right)` every
+contribution from non-initial exponents $`\delta \ne \alpha i` of $`F(i)` involves quotient
+exponents $`\beta` with $`\alpha(i) + \beta \prec_{\operatorname{ord}} \gamma`. Existence (via
+{name}`WellFounded.fix` on {name}`MonomialOrder.syn` of $`\operatorname{ord}`) and uniqueness (via
+{forward}`MonomialOrder.coeff_eq_zero_and_coeff_eq_zero_of_isLowerSet`) therefore hold over an
+arbitrary ring $`R` and variable type $`\sigma`, specializing to {forward}`TauCeti.formalDivision`
+for {name}`MonomialOrder.degLex`.
 
-When `σ` is finite and the coefficients form a field `K`, choosing generators of
-`I : Ideal (MvPowerSeries σ K)` at `(ord.initialDiagram I).diagramVertices` yields:
+When $`\sigma` is finite and the coefficients form a field $`K`, choosing generators of
+$`I : \operatorname{Ideal}(\operatorname{MvPowerSeries}(\sigma, K))` at
+$`\operatorname{diagramVertices}(\operatorname{initialDiagram}(\operatorname{ord}, I))` yields:
 
-* unique normal-form remainders (`MonomialOrder.existsUnique_sub_mem_and_mem_complementSubmodule`)
-  and `IsCompl (I.restrictScalars K) (ord.complementSubmodule I)`
-  (`MonomialOrder.isCompl_restrictScalars_complementSubmodule`);
-* the `K`-linear projection `ord.normalRemainder I` (via `Submodule.projection`) and quotient
-  equivalence `ord.quotientEquivComplementSubmodule I` (via `Submodule.quotientEquivOfIsCompl`);
-* for each `v ∈ ord.initialDiagram I`, the normalized generator `ord.standardGenerator I v ∈ I`
-  with initial exponent `v` and initial coefficient `1`, generating `I` over
-  `(ord.initialDiagram I).diagramVertices`
-  (`MonomialOrder.span_image_standardGenerator_diagramVertices`).
+* unique normal-form remainders
+  ({forward}`MonomialOrder.existsUnique_sub_mem_and_mem_complementSubmodule`) and
+  $`\operatorname{IsCompl}(\operatorname{restrictScalars}_K(I), \operatorname{complementSubmodule}(\operatorname{ord}, I))`
+  ({forward}`MonomialOrder.isCompl_restrictScalars_complementSubmodule`);
+* the $`K`-linear projection {forward}`MonomialOrder.normalRemainder` applied to
+  $`\operatorname{ord}` and $`I` (via {name}`Submodule.projection`) and quotient equivalence
+  {forward}`MonomialOrder.quotientEquivComplementSubmodule` applied to $`\operatorname{ord}` and
+  $`I` (via {name}`Submodule.quotientEquivOfIsCompl`);
+* for each $`v \in \operatorname{initialDiagram}(\operatorname{ord}, I)`, the normalized generator
+  $`\operatorname{standardGenerator}(\operatorname{ord}, I, v) \in I` with initial exponent $`v` and
+  initial coefficient $`1`, generating $`I` over
+  $`\operatorname{diagramVertices}(\operatorname{initialDiagram}(\operatorname{ord}, I))`
+  ({forward}`MonomialOrder.span_image_standardGenerator_diagramVertices`).
 
 ## Main definitions
 
-* `MonomialOrder.complementSubmodule`: the `R`-submodule of series supported outside
-  `ord.initialDiagram I`.
-* `MonomialOrder.normalRemainder`: the canonical `K`-linear normal-remainder projection
-  `MvPowerSeries σ K →ₗ[K] MvPowerSeries σ K` modulo `I` onto `ord.complementSubmodule I`.
-* `MonomialOrder.quotientEquivComplementSubmodule`: the canonical `K`-linear isomorphism
-  `(MvPowerSeries σ K ⧸ I) ≃ₗ[K] ord.complementSubmodule I`.
-* `MonomialOrder.standardGenerator`: the unique normalized element of `I` congruent to
-  `monomial v 1` modulo `ord.complementSubmodule I`.
+* {forward}`MonomialOrder.complementSubmodule`: the $`R`-submodule of series supported outside
+  {name}`MonomialOrder.initialDiagram` of $`\operatorname{ord}` and $`I`.
+* {forward}`MonomialOrder.normalRemainder`: the canonical $`K`-linear normal-remainder projection a
+  $`K`-linear map from $`\operatorname{MvPowerSeries}(\sigma, K)` to itself modulo $`I` onto
+  {forward}`MonomialOrder.complementSubmodule` of $`\operatorname{ord}` and $`I`.
+* {forward}`MonomialOrder.quotientEquivComplementSubmodule`: the canonical $`K`-linear isomorphism a
+  $`K`-linear equivalence from $`\operatorname{MvPowerSeries}(\sigma, K) / I` to
+  {forward}`MonomialOrder.complementSubmodule` of $`\operatorname{ord}` and $`I`.
+* {forward}`MonomialOrder.standardGenerator`: the unique normalized element of $`I` congruent to
+  $`\operatorname{monomial}(v, 1)` modulo {forward}`MonomialOrder.complementSubmodule` of
+  $`\operatorname{ord}` and $`I`.
 
 ## Main results
 
-* `MonomialOrder.existsUnique_formalDivision`,
-  `MonomialOrder.existsUnique_formalDivision_of_divisionRing`, `TauCeti.formalDivision`: Hironaka's
-  formal division over a ring, a division ring, and `MvPowerSeries (Fin n) K` with `degLex`.
-* `MonomialOrder.snd_eq_zero_iff_mem_of_eq_sum_mul_add`,
-  `MonomialOrder.span_range_eq_of_forall_mem_initialDiagram_exists_le`: formal division by
-  initial-diagram generators detects ideal membership and spans `I`.
-* `MonomialOrder.isCompl_restrictScalars_complementSubmodule`,
-  `MonomialOrder.snd_eq_normalRemainder_of_eq_sum_mul_add`: complement decomposition and agreement
-  of formal-division remainders with `ord.normalRemainder I`.
-* `MonomialOrder.finrank_complementSubmodule`,
-  `MonomialOrder.finrank_quotient_eq_ncard_compl_initialDiagram`: when the complement of
-  `ord.initialDiagram I` is finite, the complementary submodule has rank its cardinality, and over
-  a field so does the quotient by `I`.
-* `MonomialOrder.eq_standardGenerator_iff`, `MonomialOrder.initialExp_standardGenerator`,
-  `MonomialOrder.span_image_standardGenerator_diagramVertices`: uniqueness, initial data,
+* {forward}`MonomialOrder.existsUnique_formalDivision`,
+  {forward}`MonomialOrder.existsUnique_formalDivision_of_divisionRing`,
+  {forward}`TauCeti.formalDivision`: Hironaka's formal division over a ring, a division ring, and
+  {forward_lean}`MvPowerSeries (Fin n) K` with {name}`MonomialOrder.degLex`.
+* {forward}`MonomialOrder.snd_eq_zero_iff_mem_of_eq_sum_mul_add`,
+  {forward}`MonomialOrder.span_range_eq_of_forall_mem_initialDiagram_exists_le`: formal division by
+  initial-diagram generators detects ideal membership and spans $`I`.
+* {forward}`MonomialOrder.isCompl_restrictScalars_complementSubmodule`,
+  {forward}`MonomialOrder.snd_eq_normalRemainder_of_eq_sum_mul_add`: complement decomposition and
+  agreement of formal-division remainders with {forward}`MonomialOrder.normalRemainder` applied to
+  $`\operatorname{ord}` and $`I`.
+* {forward}`MonomialOrder.finrank_complementSubmodule`,
+  {forward}`MonomialOrder.finrank_quotient_eq_ncard_compl_initialDiagram`: when the complement of
+  $`\operatorname{initialDiagram}(\operatorname{ord}, I)` is finite, the complementary submodule has
+  rank its cardinality, and over a field so does the quotient by $`I`.
+* {forward}`MonomialOrder.eq_standardGenerator_iff`,
+  {forward}`MonomialOrder.initialExp_standardGenerator`,
+  {forward}`MonomialOrder.span_image_standardGenerator_diagramVertices`: uniqueness, initial data,
   and ideal generation for Hironaka's normalized vertex generators.
 
 ## References
@@ -91,12 +111,13 @@ section Partition
 
 variable {σ ι : Type*} (α : ι → (σ →₀ ℕ))
 
-/-- `inCell α i γ` holds when `γ` lies in `α i + (σ →₀ ℕ)` and avoids every earlier cone
-`α j + (σ →₀ ℕ)` (`j < i`). -/
+/-- {lean}`inCell α i γ` holds when {lean}`γ` lies in $`\alpha(i) + (\sigma \to_0 \mathbb{N})` and
+avoids every earlier cone $`\alpha(j) + (\sigma \to_0 \mathbb{N})` ($`j < i`). -/
 private def inCell [LinearOrder ι] (i : ι) (γ : σ →₀ ℕ) : Prop :=
   α i ≤ γ ∧ ∀ j, j < i → ¬ α j ≤ γ
 
-/-- `inRem α γ` holds when `γ` avoids all cones `α i + (σ →₀ ℕ)`. -/
+/-- {lean}`inRem α γ` holds when {lean}`γ` avoids all cones
+$`\alpha(i) + (\sigma \to_0 \mathbb{N})`. -/
 private def inRem (γ : σ →₀ ℕ) : Prop := ∀ i, ¬ α i ≤ γ
 
 private theorem inCell_unique [LinearOrder ι] {i₁ i₂ : ι} {γ : σ →₀ ℕ}
@@ -137,7 +158,8 @@ section GeneralDivision
 variable {σ R : Type*} [Ring R] (ord : MonomialOrder σ)
 
 open scoped Classical in
-/-- Sum of all lower-order contributions `(p.2 ≠ α i)` to `coeff γ (∑ i, Q i * F i)`. -/
+/-- Sum of all lower-order contributions ($`p_2 \ne \alpha(i)`) to
+$`\operatorname{coeff}\left(\gamma, \sum_i Q(i) \cdot F(i)\right)`. -/
 private noncomputable def lowerSum {ι : Type*} [Fintype ι] (F : ι → MvPowerSeries σ R)
     (α : ι → (σ →₀ ℕ)) (Q : ι → MvPowerSeries σ R) (γ : σ →₀ ℕ) : R :=
   ∑ i : ι, ∑ p ∈ (Finset.antidiagonal γ).filter (fun p ↦ p.2 ≠ α i),
@@ -220,10 +242,11 @@ private theorem toSyn_add_lt_of_mem_antidiagonal {ι : Type*}
     _ < ord.toSyn p.1 + ord.toSyn p.2 := (add_lt_add_iff_left _).mpr hlt
     _ = ord.toSyn γ := by rw [← map_add, hp]
 
-/-- Lower-set vanishing for formal division: if `(Q, rem)` satisfies the formal-division support
-conditions and `(∑ i, Q i * F i) + rem` has zero coefficients on `ord.toSyn ⁻¹' S` for a lower set
-`S : Set ord.syn`, then every `Q i` vanishes at `β` whenever `ord.toSyn (α i + β) ∈ S` and `rem`
-vanishes on `ord.toSyn ⁻¹' S`. -/
+/-- Lower-set vanishing for formal division: if {lean}`(Q, rem)` satisfies the formal-division
+support conditions and {lean}`(∑ i, Q i * F i) + rem` has zero coefficients on
+{lean}`ord.toSyn ⁻¹' S` for a lower set {lean}`S : Set ord.syn`, then every $`Q(i)` vanishes at
+$`\beta` whenever $`\operatorname{toSyn}_{\operatorname{ord}}(\alpha(i) + \beta) \in S` and
+{lean}`rem` vanishes on {lean}`ord.toSyn ⁻¹' S`. -/
 theorem coeff_eq_zero_and_coeff_eq_zero_of_isLowerSet {ι : Type*} [Fintype ι] [LinearOrder ι]
     {F : ι → MvPowerSeries σ R} {α : ι → (σ →₀ ℕ)}
     (hα : ∀ i, IsLeast (ord.toSyn '' (F i).support) (ord.toSyn (α i)))
@@ -273,8 +296,9 @@ theorem coeff_eq_zero_and_coeff_eq_zero_of_isLowerSet {ι : Type*} [Fintype ι] 
   refine ⟨fun i β hβ ↦ (key _ hβ).1 i β rfl, fun γ hγ ↦ ?_⟩
   simpa only [AddEquiv.symm_apply_apply] using (key (ord.toSyn γ) hγ).2
 
-/-- Strict initial-segment vanishing for formal division: if `(∑ i, Q i * F i) + rem` vanishes at
-all exponents strictly `ord`-smaller than `t`, so do `rem` and the shifted quotients `Q i`. -/
+/-- Strict initial-segment vanishing for formal division: if {lean}`(∑ i, Q i * F i) + rem` vanishes
+at all exponents strictly {lean}`ord`-smaller than {lean}`t`, so do {lean}`rem` and the shifted
+quotients $`Q(i)`. -/
 theorem coeff_eq_zero_and_coeff_eq_zero_of_forall_lt {ι : Type*} [Fintype ι] [LinearOrder ι]
     {F : ι → MvPowerSeries σ R} {α : ι → (σ →₀ ℕ)}
     (hα : ∀ i, IsLeast (ord.toSyn '' (F i).support) (ord.toSyn (α i)))
@@ -287,8 +311,9 @@ theorem coeff_eq_zero_and_coeff_eq_zero_of_forall_lt {ι : Type*} [Fintype ι] [
       (∀ γ, ord.toSyn γ < t → MvPowerSeries.coeff γ rem = 0) :=
   ord.coeff_eq_zero_and_coeff_eq_zero_of_isLowerSet hα hu hQ hR (IsLowerSet.Iio t) hG
 
-/-- Closed initial-segment vanishing for formal division: if `(∑ i, Q i * F i) + rem` vanishes at
-all exponents `ord`-at-most `t`, so do `rem` and the shifted quotients `Q i`. -/
+/-- Closed initial-segment vanishing for formal division: if {lean}`(∑ i, Q i * F i) + rem` vanishes
+at all exponents {lean}`ord`-at-most {lean}`t`, so do {lean}`rem` and the shifted quotients $`Q(i)`.
+-/
 theorem coeff_eq_zero_and_coeff_eq_zero_of_forall_le {ι : Type*} [Fintype ι] [LinearOrder ι]
     {F : ι → MvPowerSeries σ R} {α : ι → (σ →₀ ℕ)}
     (hα : ∀ i, IsLeast (ord.toSyn '' (F i).support) (ord.toSyn (α i)))
@@ -328,8 +353,8 @@ private theorem formalDivision_unique {ι : Type*} [Fintype ι] [LinearOrder ι]
   · exact sub_eq_zero.mp (by simpa only [map_sub] using hR0 γ trivial)
 
 open scoped Classical in
-/-- Recursive step computing the unique normalized value at `s : ord.syn` from strictly smaller
-values in `ord.syn`. -/
+/-- Recursive step computing the unique normalized value at {lean}`s : ord.syn` from strictly
+smaller values in {lean}`ord.syn`. -/
 private noncomputable def divStep {ι : Type*} [Fintype ι] [LinearOrder ι]
     (F : ι → MvPowerSeries σ R) (α : ι → (σ →₀ ℕ))
     (hu : ∀ i, IsUnit (MvPowerSeries.coeff (α i) (F i))) (G : MvPowerSeries σ R)
@@ -459,10 +484,12 @@ private theorem divQuot_rem_spec {ι : Type*} [Fintype ι] [LinearOrder ι]
     rw [coeff_sum_add_of_inRem hQ (rem := rem) hr, ord.coeff_divRem, ite_eq_left hr,
       ord.divVal_eq hα hu G γ, dite_eq_right hex, sub_add_cancel]
 
-/-- **Hironaka's formal division theorem** for an arbitrary monomial order `ord` over a ring `R`:
-if each `F i` has `ord`-initial exponent `α i` with a unit coefficient, then every formal power
-series `G` admits a unique decomposition `G = (∑ i, Q i * F i) + R'` whose quotient supports
-satisfy `α i + supp(Q i) ⊆ Δᵢ` and whose remainder support avoids every cone `α i + (σ →₀ ℕ)`. -/
+/-- *Hironaka's formal division theorem* for an arbitrary monomial order {lean}`ord` over a ring
+{lean}`R`: if each $`F(i)` has {lean}`ord`-initial exponent $`\alpha i` with a unit coefficient,
+then every formal power series {lean}`G` admits a unique decomposition
+$`G = \left(\sum_i Q(i) \cdot F(i)\right) + R'` whose quotient supports satisfy
+$`\alpha(i) + \operatorname{supp}(Q(i)) \subseteq \Delta_i` and whose remainder support avoids every
+cone $`\alpha(i) + (\sigma \to_0 \mathbb{N})`. -/
 theorem existsUnique_formalDivision {ι : Type*} [Fintype ι] [LinearOrder ι]
     (F : ι → MvPowerSeries σ R) (α : ι → (σ →₀ ℕ))
     (hα : ∀ i, IsLeast (ord.toSyn '' (F i).support) (ord.toSyn (α i)))
@@ -475,8 +502,8 @@ theorem existsUnique_formalDivision {ι : Type*} [Fintype ι] [LinearOrder ι]
   ⟨(ord.divQuot F α hu G, ord.divRem F α hu G), ord.divQuot_rem_spec hα hu G,
     fun _ h ↦ ord.formalDivision_unique hα hu h (ord.divQuot_rem_spec hα hu G)⟩
 
-/-- Over a division ring `K`, every `ord`-initial coefficient is automatically a unit, so formal
-division requires only that `α i` is the `ord`-initial exponent of `F i`. -/
+/-- Over a division ring {lean}`K`, every {lean}`ord`-initial coefficient is automatically a unit,
+so formal division requires only that $`\alpha i` is the {lean}`ord`-initial exponent of $`F(i)`. -/
 theorem existsUnique_formalDivision_of_divisionRing {K ι : Type*} [DivisionRing K]
     [Fintype ι] [LinearOrder ι]
     (F : ι → MvPowerSeries σ K) (α : ι → (σ →₀ ℕ))
@@ -496,8 +523,8 @@ section StandardGenerators
 
 variable {σ : Type*} (ord : MonomialOrder σ)
 
-/-- The `R`-submodule of `MvPowerSeries σ R` consisting of power series whose support is disjoint
-from `ord.initialDiagram I`. -/
+/-- The {lean}`R`-submodule of {lean}`MvPowerSeries σ R` consisting of power series whose support is
+disjoint from {lean}`ord.initialDiagram I`. -/
 def complementSubmodule {R : Type*} [Semiring R] (I : Ideal (MvPowerSeries σ R)) :
     Submodule R (MvPowerSeries σ R) where
   carrier := {f | ∀ β ∈ f.support, β ∉ ord.initialDiagram I}
@@ -538,8 +565,8 @@ theorem complementSubmodule_top {R : Type*} [Semiring R] :
   exact ⟨ord.eq_zero_of_mem_of_forall_mem_support_notMem_initialDiagram trivial,
     fun h ↦ by simp [h]⟩
 
-/-- Any left ideal `I` of `MvPowerSeries σ R` (restricted to `R`-scalars) is disjoint from
-`ord.complementSubmodule I`. -/
+/-- Any left ideal {lean}`I` of {lean}`MvPowerSeries σ R` (restricted to {lean}`R`-scalars) is
+disjoint from {lean}`ord.complementSubmodule I`. -/
 theorem disjoint_restrictScalars_complementSubmodule {R : Type*} [Semiring R]
     (I : Ideal (MvPowerSeries σ R)) :
     Disjoint (I.restrictScalars R) (ord.complementSubmodule I) := by
@@ -565,9 +592,10 @@ private theorem sub_mem_and_mem_complementSubmodule {R ι : Type*} [Ring R] [Fin
   · obtain ⟨i, hi⟩ := hD β hβD
     exact hrem β hβ i hi
 
-/-- If `F i ∈ I` have exponents `α i` whose cones cover `ord.initialDiagram I`, then in any
-decomposition `G = (∑ i, Q i * F i) + R'` whose remainder avoids every cone `α i + (σ →₀ ℕ)`, the
-remainder `R'` vanishes if and only if `G ∈ I`. -/
+/-- If $`F i \in I` have exponents $`\alpha i` whose cones cover {lean}`ord.initialDiagram I`, then
+in any decomposition $`G = \left(\sum_i Q(i) \cdot F(i)\right) + R'` whose remainder avoids every
+cone $`\alpha(i) + (\sigma \to_0 \mathbb{N})`, the remainder $`R'` vanishes if and only if
+$`G \in I`. -/
 theorem snd_eq_zero_iff_mem_of_eq_sum_mul_add {R ι : Type*} [Ring R] [Fintype ι]
     {I : Ideal (MvPowerSeries σ R)}
     {F : ι → MvPowerSeries σ R} {α : ι → (σ →₀ ℕ)}
@@ -585,9 +613,9 @@ theorem snd_eq_zero_iff_mem_of_eq_sum_mul_add {R ι : Type*} [Ring R] [Fintype �
   exact ord.eq_zero_of_mem_of_forall_mem_support_notMem_initialDiagram hremI
     (ord.mem_complementSubmodule_iff.mp hcomp)
 
-/-- Over a ring `R`, any finite family `F i ∈ I` with unit initial coefficients whose `ord`-initial
-exponents `α i` generate `ord.initialDiagram I` as an upper set generates `I` as a left ideal of
-`MvPowerSeries σ R`. -/
+/-- Over a ring {lean}`R`, any finite family $`F i \in I` with unit initial coefficients whose
+{lean}`ord`-initial exponents $`\alpha i` generate {lean}`ord.initialDiagram I` as an upper set
+generates {lean}`I` as a left ideal of {lean}`MvPowerSeries σ R`. -/
 theorem span_range_eq_of_forall_mem_initialDiagram_exists_le
     {R ι : Type*} [Ring R] [Finite ι]
     {I : Ideal (MvPowerSeries σ R)}
@@ -609,9 +637,9 @@ theorem span_range_eq_of_forall_mem_initialDiagram_exists_le
   rw [hdiv, hr0, add_zero]
   exact sum_mem fun j _ ↦ Ideal.mul_mem_left _ (qr.1 j) (Ideal.subset_span ⟨e.symm j, rfl⟩)
 
-/-- Over a division ring `K`, any finite family `F i ∈ I` whose `ord`-initial exponents `α i`
-generate `ord.initialDiagram I` as an upper set generates `I` as a left ideal of
-`MvPowerSeries σ K`. -/
+/-- Over a division ring {lean}`K`, any finite family $`F i \in I` whose {lean}`ord`-initial
+exponents $`\alpha i` generate {lean}`ord.initialDiagram I` as an upper set generates {lean}`I` as a
+left ideal of {lean}`MvPowerSeries σ K`. -/
 theorem span_range_eq_of_forall_mem_initialDiagram_exists_le_of_divisionRing
     {K ι : Type*} [DivisionRing K] [Finite ι]
     {I : Ideal (MvPowerSeries σ K)}
@@ -626,7 +654,7 @@ theorem span_range_eq_of_forall_mem_initialDiagram_exists_le_of_divisionRing
   rw [← hexp]
   exact (ord.coeff_initialExp_ne_zero hf0).isUnit
 
-/-- If the complement of the initial diagram of `I` is finite, the series supported on it have
+/-- If the complement of the initial diagram of {lean}`I` is finite, the series supported on it have
 rank equal to its cardinality: the coefficients on the complement are coordinates. -/
 theorem finrank_complementSubmodule {R : Type*} [Ring R] [StrongRankCondition R]
     {I : Ideal (MvPowerSeries σ R)} (h : (ord.initialDiagram I)ᶜ.Finite) :
@@ -659,8 +687,8 @@ section Field
 
 variable {K : Type*} [Field K] [Finite σ]
 
-/-- Choose a finite family of elements in `I` realizing the minimal vertices of
-`ord.initialDiagram I` as initial exponents. -/
+/-- Choose a finite family of elements in {lean}`I` realizing the minimal vertices of
+{lean}`ord.initialDiagram I` as initial exponents. -/
 private theorem exists_vertex_family (I : Ideal (MvPowerSeries σ K)) :
     ∃ (m : ℕ) (F : Fin m → MvPowerSeries σ K) (α : Fin m → (σ →₀ ℕ)),
       (∀ i, F i ∈ I) ∧
@@ -681,8 +709,8 @@ private theorem exists_vertex_family (I : Ideal (MvPowerSeries σ K)) :
   · obtain ⟨v, hvV, hle⟩ := Set.exists_mem_diagramVertices_le hγ
     exact ⟨e.symm ⟨v, hvV⟩, by simpa using hle⟩
 
-/-- Every power series `G : MvPowerSeries σ K` is congruent modulo `I` to a unique series `R'`
-in `ord.complementSubmodule I`. -/
+/-- Every power series {lean}`G : MvPowerSeries σ K` is congruent modulo {lean}`I` to a unique
+series $`R'` in {lean}`ord.complementSubmodule I`. -/
 theorem existsUnique_sub_mem_and_mem_complementSubmodule
     (I : Ideal (MvPowerSeries σ K)) (G : MvPowerSeries σ K) :
     ∃! R' : MvPowerSeries σ K, G - R' ∈ I ∧ R' ∈ ord.complementSubmodule I := by
@@ -696,8 +724,8 @@ theorem existsUnique_sub_mem_and_mem_complementSubmodule
   exact sub_eq_zero.mp (ord.eq_zero_of_mem_of_forall_mem_support_notMem_initialDiagram hdiffI
     (ord.mem_complementSubmodule_iff.mp ((ord.complementSubmodule I).sub_mem hR₁comp hqr_comp)))
 
-/-- `I` (restricted to `K`-scalars) and `ord.complementSubmodule I` are complementary
-`K`-submodules of `MvPowerSeries σ K`. -/
+/-- {lean}`I` (restricted to {lean}`K`-scalars) and {lean}`ord.complementSubmodule I` are
+complementary {lean}`K`-submodules of {lean}`MvPowerSeries σ K`. -/
 theorem isCompl_restrictScalars_complementSubmodule (I : Ideal (MvPowerSeries σ K)) :
     IsCompl (I.restrictScalars K) (ord.complementSubmodule I) := by
   refine ⟨ord.disjoint_restrictScalars_complementSubmodule I, codisjoint_iff_le_sup.mpr ?_⟩
@@ -707,8 +735,8 @@ theorem isCompl_restrictScalars_complementSubmodule (I : Ideal (MvPowerSeries σ
   have hsum : (G - R') + R' = G := sub_add_cancel G R'
   exact hsum ▸ Submodule.add_mem_sup ((Submodule.restrictScalars_mem K I (G - R')).mpr hGR) hRcomp
 
-/-- The canonical `K`-linear normal-form remainder map modulo `I`, given by the linear projection
-onto `ord.complementSubmodule I` along `I` (`Submodule.projection`). -/
+/-- The canonical {lean}`K`-linear normal-form remainder map modulo {lean}`I`, given by the linear
+projection onto {lean}`ord.complementSubmodule I` along {lean}`I` ({name}`Submodule.projection`). -/
 noncomputable def normalRemainder (I : Ideal (MvPowerSeries σ K)) :
     MvPowerSeries σ K →ₗ[K] MvPowerSeries σ K :=
   (ord.complementSubmodule I).projection (I.restrictScalars K)
@@ -740,9 +768,10 @@ theorem eq_normalRemainder_iff {I : Ideal (MvPowerSeries σ K)}
     fun h ↦ (ord.existsUnique_sub_mem_and_mem_complementSubmodule I G).unique h
       ⟨ord.sub_normalRemainder_mem I G, ord.normalRemainder_mem_complementSubmodule I G⟩⟩
 
-/-- In any decomposition `G = (∑ i, qr.1 i * F i) + qr.2` by elements `F i ∈ I` whose exponents
-`α i` generate `ord.initialDiagram I` as an upper set, if `qr.2` avoids every cone
-`Set.Ici (α i)`, then `qr.2` equals `ord.normalRemainder I G`. -/
+/-- In any decomposition {lean}`G = (∑ i, qr.1 i * F i) + qr.2` by elements $`F i \in I` whose
+exponents $`\alpha i` generate {lean}`ord.initialDiagram I` as an upper set, if {lean}`qr.2` avoids
+every cone {name}`Set.Ici` of $`\alpha i`, then
+{lean}`qr.2` equals {lean}`ord.normalRemainder I G`. -/
 theorem snd_eq_normalRemainder_of_eq_sum_mul_add {ι : Type*} [Fintype ι]
     {I : Ideal (MvPowerSeries σ K)}
     {F : ι → MvPowerSeries σ K} {α : ι → (σ →₀ ℕ)}
@@ -806,8 +835,9 @@ theorem mk_normalRemainder (I : Ideal (MvPowerSeries σ K)) (G : MvPowerSeries �
   rw [Ideal.Quotient.eq]
   exact ord.sub_normalRemainder_mem I G
 
-/-- The canonical `K`-linear isomorphism between `MvPowerSeries σ K ⧸ I` and the complementary
-monomial-support subspace `ord.complementSubmodule I` (`Submodule.quotientEquivOfIsCompl`). -/
+/-- The canonical {lean}`K`-linear isomorphism between {lean}`MvPowerSeries σ K ⧸ I` and the
+complementary monomial-support subspace {lean}`ord.complementSubmodule I`
+({name}`Submodule.quotientEquivOfIsCompl`). -/
 noncomputable def quotientEquivComplementSubmodule (I : Ideal (MvPowerSeries σ K)) :
     (MvPowerSeries σ K ⧸ I) ≃ₗ[K] ord.complementSubmodule I :=
   (Submodule.Quotient.restrictScalarsEquiv K I).symm.trans
@@ -828,18 +858,18 @@ theorem quotientEquivComplementSubmodule_symm_apply (I : Ideal (MvPowerSeries σ
       Ideal.Quotient.mk I (f : MvPowerSeries σ K) := by
   simp [quotientEquivComplementSubmodule, ← Ideal.Quotient.mk_eq_mk]
 
-/-- **Dimension from the initial diagram.** Over a field, if the complement of the initial
-diagram of `I` is finite, then `K[[X]] ⧸ I` has dimension its cardinality. -/
+/-- *Dimension from the initial diagram.* Over a field, if the complement of the initial
+diagram of {lean}`I` is finite, then $`K[[X]] / I` has dimension its cardinality. -/
 theorem finrank_quotient_eq_ncard_compl_initialDiagram
     {I : Ideal (MvPowerSeries σ K)} (h : (ord.initialDiagram I)ᶜ.Finite) :
     Module.finrank K (MvPowerSeries σ K ⧸ I) = (ord.initialDiagram I)ᶜ.ncard :=
   (ord.quotientEquivComplementSubmodule I).finrank_eq.trans (ord.finrank_complementSubmodule h)
 
-/-- Hironaka's normalized generator of `I` at an exponent `v : σ →₀ ℕ`:
-`monomial v 1 - ord.normalRemainder I (monomial v 1)`. For `v ∈ ord.initialDiagram I`, this is the
-unique element of `I` whose difference from `monomial v 1` is supported outside
-`ord.initialDiagram I` (Bierstone–Milman 1997, Corollary 3.19); for `v ∉ ord.initialDiagram I` it
-is `0`. -/
+/-- Hironaka's normalized generator of {lean}`I` at an exponent {lean}`v : σ →₀ ℕ`:
+{lean}`MvPowerSeries.monomial v 1 - ord.normalRemainder I (MvPowerSeries.monomial v 1)`. For
+{lean}`v ∈ ord.initialDiagram I`, this is the unique element of {lean}`I` whose difference from
+$`\operatorname{monomial}(v, 1)` is supported outside {lean}`ord.initialDiagram I` (Bierstone–Milman
+1997, Corollary 3.19); for {lean}`v ∉ ord.initialDiagram I` it is $`0`. -/
 noncomputable def standardGenerator (I : Ideal (MvPowerSeries σ K)) (v : σ →₀ ℕ) :
     MvPowerSeries σ K :=
   MvPowerSeries.monomial v 1 - ord.normalRemainder I (MvPowerSeries.monomial v 1)
@@ -872,9 +902,9 @@ theorem standardGenerator_eq_zero_of_notMem {I : Ideal (MvPowerSeries σ K)} {v 
     ord.standardGenerator I v = 0 := by
   simp [standardGenerator_def, hv]
 
-/-- Uniqueness characterization of `ord.standardGenerator I v`: `f` equals
-`ord.standardGenerator I v` if and only if `f ∈ I` and `f - monomial v 1` is supported outside
-`ord.initialDiagram I`. -/
+/-- Uniqueness characterization of {lean}`ord.standardGenerator I v`: {lean}`f` equals
+{lean}`ord.standardGenerator I v` if and only if $`f \in I` and $`f - \operatorname{monomial}(v, 1)`
+is supported outside {lean}`ord.initialDiagram I`. -/
 theorem eq_standardGenerator_iff {I : Ideal (MvPowerSeries σ K)} {v : σ →₀ ℕ}
     {f : MvPowerSeries σ K} :
     f = ord.standardGenerator I v ↔
@@ -893,8 +923,8 @@ theorem eq_standardGenerator_iff {I : Ideal (MvPowerSeries σ K)} {v : σ →₀
         (sub_sub_cancel _ _).symm
       _ = ord.standardGenerator I v := by rw [hrem, standardGenerator_def]
 
-/-- If `G` has zero coefficients on `ord.toSyn ⁻¹' S` for a lower set `S : Set ord.syn`, then so
-does `ord.normalRemainder I G`. -/
+/-- If {lean}`G` has zero coefficients on {lean}`ord.toSyn ⁻¹' S` for a lower set
+{lean}`S : Set ord.syn`, then so does {lean}`ord.normalRemainder I G`. -/
 theorem coeff_normalRemainder_eq_zero_of_isLowerSet {I : Ideal (MvPowerSeries σ K)}
     {G : MvPowerSeries σ K} {S : Set ord.syn} (hS : IsLowerSet S)
     (hG : ∀ γ, ord.toSyn γ ∈ S → MvPowerSeries.coeff γ G = 0) :
@@ -905,7 +935,8 @@ theorem coeff_normalRemainder_eq_zero_of_isLowerSet {I : Ideal (MvPowerSeries σ
   exact (ord.coeff_eq_zero_and_coeff_eq_zero_of_isLowerSet hα hu hQ hR hS
     fun γ hγ ↦ hdiv ▸ hG γ hγ).2
 
-/-- For `v ∈ ord.initialDiagram I`, `ord.standardGenerator I v` has `ord`-initial exponent `v`. -/
+/-- For {lean}`v ∈ ord.initialDiagram I`, {lean}`ord.standardGenerator I v` has {lean}`ord`-initial
+exponent {lean}`v`. -/
 @[simp]
 theorem initialExp_standardGenerator {I : Ideal (MvPowerSeries σ K)} {v : σ →₀ ℕ}
     (hv : v ∈ ord.initialDiagram I) :
@@ -981,8 +1012,9 @@ theorem isLeast_toSyn_standardGenerator {I : Ideal (MvPowerSeries σ K)} {v : σ
   ord.isLeast_toSyn_support_iff_ne_zero_and_initialExp_eq.mpr
     ⟨ord.standardGenerator_ne_zero hv, ord.initialExp_standardGenerator hv⟩
 
-/-- **Bierstone–Milman Corollary 3.19**: the finite set of normalized vertex generators
-`ord.standardGenerator I v` for `v ∈ (ord.initialDiagram I).diagramVertices` generates `I`. -/
+/-- *Bierstone–Milman Corollary 3.19*: the finite set of normalized vertex generators
+{lean}`ord.standardGenerator I` $`v` for $`v` in {lean}`(ord.initialDiagram I).diagramVertices`
+generates {lean}`I`. -/
 theorem span_image_standardGenerator_diagramVertices (I : Ideal (MvPowerSeries σ K)) :
     Ideal.span
       (ord.standardGenerator I '' ((ord.initialDiagram I).diagramVertices : Set (σ →₀ ℕ))) = I := by
@@ -1003,7 +1035,7 @@ end MonomialOrder
 
 namespace TauCeti
 
-/-- **Hironaka's formal division theorem** in `MvPowerSeries (Fin n) K` with respect to graded
+/-- *Hironaka's formal division theorem* in {lean}`MvPowerSeries (Fin n) K` with respect to graded
 lexicographic initial exponents (Bierstone–Milman 1997, Theorem 3.17). -/
 theorem formalDivision {K : Type*} [Field K] (n m : ℕ)
     (F : Fin m → MvPowerSeries (Fin n) K) (α : Fin m → (Fin n →₀ ℕ))

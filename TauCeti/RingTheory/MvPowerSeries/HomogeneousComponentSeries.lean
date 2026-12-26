@@ -6,30 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.MvPowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The series of homogeneous components of a multivariate power series
 
-A power series `f` in the variables `xᵢ` is the sum of its homogeneous components `fₙ`. Recording
-the degree by a new variable `t` turns `f` into the power series `Σₙ fₙ tⁿ` in `t` over
-`R⟦xᵢ⟧`, which is `f` with every `xᵢ` replaced by `xᵢ t`. This is an injective homomorphism of
-`R`-algebras `MvPowerSeries.homogeneousComponentSeries`, so an identity between power series in the
-`xᵢ` may be checked on the series of homogeneous components, where the degrees are separated.
+A power series $`f` in the variables $`x_i` is the sum of its homogeneous components $`f_n`.
+Recording the degree by a new variable $`t` turns $`f` into the power series $`\Sigma_n f_n t^n` in
+$`t` over $`R[[x_i]]`, which is $`f` with every $`x_i` replaced by $`x_i t`. This is an injective
+homomorphism of $`R`-algebras {forward}`MvPowerSeries.homogeneousComponentSeries`, so an identity
+between power series in the $`x_i` may be checked on the series of homogeneous components, where the
+degrees are separated.
 
-This is the analogue for multivariate power series of `TauCeti.gradedComponentSeries`, which does
-the same for the elements of a graded algebra; the power series themselves are not graded by their
-degree, having infinitely many nonzero components in general.
+This is the analogue for multivariate power series of
+{name (scope := "TauCeti.RingTheory.GradedAlgebra.Completion")}`TauCeti.gradedComponentSeries`,
+which does the same for the elements of a graded algebra; the power series themselves are not graded
+by their degree, having infinitely many nonzero components in general.
 
 ## Main definitions
 
-* `MvPowerSeries.homogeneousComponentSeries`: the algebra homomorphism `f ↦ Σₙ fₙ tⁿ`.
+* {forward}`MvPowerSeries.homogeneousComponentSeries`: the algebra homomorphism
+  $`f \mapsto \Sigma_n f_n t^n`.
 
 ## Main results
 
-* `MvPowerSeries.homogeneousComponentSeries_of_isHomogeneous`: it sends a homogeneous power series
-  `f` of degree `n` to `f tⁿ`.
-* `MvPowerSeries.homogeneousComponentSeries_X`: it sends `xᵢ` to `xᵢ t`.
-* `MvPowerSeries.homogeneousComponentSeries_injective`: it is injective.
+* {forward}`MvPowerSeries.homogeneousComponentSeries_of_isHomogeneous`: it sends a homogeneous power
+  series $`f` of degree $`n` to $`f t^n`.
+* {forward}`MvPowerSeries.homogeneousComponentSeries_X`: it sends $`x_i` to $`x_i t`.
+* {forward}`MvPowerSeries.homogeneousComponentSeries_injective`: it is injective.
 -/
 
 public section
@@ -39,9 +45,10 @@ namespace MvPowerSeries
 variable {σ R : Type*} [CommSemiring R]
 
 variable (σ R) in
-/-- **The series of homogeneous components**: the `R`-algebra homomorphism sending a power series
-`f` in the variables `xᵢ` to `Σₙ fₙ tⁿ`, with `fₙ` the homogeneous component of `f` of degree `n`.
-It replaces every variable `xᵢ` by `xᵢ t` (`MvPowerSeries.homogeneousComponentSeries_X`). -/
+/-- *The series of homogeneous components*: the {lean}`R`-algebra homomorphism sending a power
+series $`f` in the variables $`x_i` to $`\Sigma_n f_n t^n`, with $`f_n` the homogeneous component of
+$`f` of degree $`n`. It replaces every variable $`x_i` by $`x_i t`
+({forward}`MvPowerSeries.homogeneousComponentSeries_X`). -/
 noncomputable def homogeneousComponentSeries :
     MvPowerSeries σ R →ₐ[R] PowerSeries (MvPowerSeries σ R) :=
   AlgHom.ofLinearMap
@@ -85,7 +92,7 @@ theorem homogeneousComponentSeries_C (r : R) :
   rw [← Algebra.algebraMap_self_apply (R := R) r, ← algebraMap_apply, AlgHom.commutes,
     PowerSeries.algebraMap_apply]
 
-/-- The series of homogeneous components of the variable `xᵢ` is `xᵢ t`. -/
+/-- The series of homogeneous components of the variable $`x_i` is $`x_i t`. -/
 @[simp]
 theorem homogeneousComponentSeries_X (i : σ) :
     homogeneousComponentSeries σ R (X i) = PowerSeries.C (X i) * PowerSeries.X := by
@@ -93,7 +100,7 @@ theorem homogeneousComponentSeries_X (i : σ) :
     isHomogeneous_iff_eq_homogeneousComponent.mpr (homogeneousComponent_one_X i).symm
   rw [homogeneousComponentSeries_of_isHomogeneous hX, PowerSeries.monomial_eq_C_mul_X_pow, pow_one]
 
-/-- **A power series is determined by its series of homogeneous components.** -/
+/-- *A power series is determined by its series of homogeneous components.* -/
 theorem homogeneousComponentSeries_injective :
     Function.Injective (homogeneousComponentSeries σ R) := fun f g h => by
   ext d

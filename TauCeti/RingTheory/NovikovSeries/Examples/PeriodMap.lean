@@ -7,28 +7,31 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import TauCeti.RingTheory.NovikovSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Novikov completions of `ℤ²` for different period maps
+# Novikov completions of $`\mathbb{Z}^2` for different period maps
 
-A period map on `ℤ²` is determined by its values `x` and `y` on the two generators,
-`(a, b) ↦ x a + y b` (`TauCeti.NovikovSeries.PeriodMapExample.linearPeriod`). By
-`TauCeti.NovikovSeries.range_coeff_eq_range_coeff_iff`, the period maps with values `(x, y)` and
-`(x', y')` have the same Novikov series exactly when `(x', y')` is a positive multiple of `(x, y)`
-(`TauCeti.NovikovSeries.PeriodMapExample.range_coeff_linearPeriod_eq_iff`). So the group ring
-`R[ℤ²]` has many different Novikov completions:
+A period map on $`\mathbb{Z}^2` is determined by its values $`x` and $`y` on the two generators,
+$`(a, b) \mapsto x a + y b` ({forward}`TauCeti.NovikovSeries.PeriodMapExample.linearPeriod`). By
+{name}`TauCeti.NovikovSeries.range_coeff_eq_range_coeff_iff`, the period maps with values $`(x, y)`
+and $`(x', y')` have the same Novikov series exactly when $`(x', y')` is a positive multiple of
+$`(x, y)` ({forward}`TauCeti.NovikovSeries.PeriodMapExample.range_coeff_linearPeriod_eq_iff`). So
+the group ring $`R[\mathbb{Z}^2]` has many different Novikov completions:
 
-* the zero period map and the period map `(a, b) ↦ c b` with `c ≠ 0`, which vanishes on the first
-  generator and not on the second, give different completions
-  (`TauCeti.NovikovSeries.PeriodMapExample.range_coeff_zero_ne_range_coeff_linearPeriod`): the
-  first consists of the finitely supported series only;
-* the period maps `(a, b) ↦ a + √2 b` and `(a, b) ↦ a + √3 b`, which agree on the first
-  generator, give different completions as well
-  (`TauCeti.NovikovSeries.PeriodMapExample.range_coeff_sqrt_two_ne_range_coeff_sqrt_three`).
+* the zero period map and the period map $`(a, b) \mapsto c b` with $`c \ne 0`, which vanishes on
+  the first generator and not on the second, give different completions
+  ({forward}`TauCeti.NovikovSeries.PeriodMapExample.range_coeff_zero_ne_range_coeff_linearPeriod`):
+  the first consists of the finitely supported series only;
+* the period maps $`(a, b) \mapsto a + \sqrt{2} b` and $`(a, b) \mapsto a + \sqrt{3} b`, which agree
+  on the first generator, give different completions as well
+  ({forward}`TauCeti.NovikovSeries.PeriodMapExample.range_coeff_sqrt_two_ne_range_coeff_sqrt_three`).
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
 -/
 
 public section
@@ -39,7 +42,8 @@ open Set
 
 namespace TauCeti.NovikovSeries.PeriodMapExample
 
-/-- The period map `(a, b) ↦ x a + y b` on `ℤ²` with values `x` and `y` on the two generators. -/
+/-- The period map $`(a, b) \mapsto x a + y b` on $`\mathbb{Z}^2` with values {lean}`x` and
+{lean}`y` on the two generators. -/
 def linearPeriod (x y : ℝ) : ℤ × ℤ →+ ℝ where
   toFun h := x * h.1 + y * h.2
   map_zero' := by simp
@@ -51,8 +55,8 @@ theorem linearPeriod_apply (x y : ℝ) (a b : ℤ) : linearPeriod x y (a, b) = x
 
 variable {R : Type*} [Zero R] [Nontrivial R]
 
-/-- On `ℤ²`, the period maps with values `(x, y)` and `(x', y')` on the generators have the same
-Novikov series exactly when `(x', y')` is a positive multiple of `(x, y)`. -/
+/-- On $`\mathbb{Z}^2`, the period maps with values $`(x, y)` and $`(x', y')` on the generators have
+the same Novikov series exactly when $`(x', y')` is a positive multiple of $`(x, y)`. -/
 theorem range_coeff_linearPeriod_eq_iff {x y x' y' : ℝ} :
     range (coeff : NovikovSeries R (ℤ × ℤ) (linearPeriod x y) → ℤ × ℤ → R) =
         range (coeff : NovikovSeries R (ℤ × ℤ) (linearPeriod x' y') → ℤ × ℤ → R) ↔
@@ -67,8 +71,8 @@ theorem range_coeff_linearPeriod_eq_iff {x y x' y' : ℝ} :
     simp only [linearPeriod_apply, AddMonoidHom.smul_apply, smul_eq_mul, hx, hy]
     ring
 
-/-- The zero period map and the period map `(a, b) ↦ c b` with `c ≠ 0` give different Novikov
-completions of `R[ℤ²]`. -/
+/-- The zero period map and the period map $`(a, b) \mapsto c b` with $`c \ne 0` give different
+Novikov completions of $`R[\mathbb{Z}^2]`. -/
 theorem range_coeff_zero_ne_range_coeff_linearPeriod {c : ℝ} (hc : c ≠ 0) :
     range (coeff : NovikovSeries R (ℤ × ℤ) 0 → ℤ × ℤ → R) ≠
       range (coeff : NovikovSeries R (ℤ × ℤ) (linearPeriod 0 c) → ℤ × ℤ → R) := by
@@ -78,8 +82,8 @@ theorem range_coeff_zero_ne_range_coeff_linearPeriod {c : ℝ} (hc : c ≠ 0) :
   simp only [linearPeriod_apply, smul_zero, AddMonoidHom.zero_apply] at this
   exact hc (by simpa using this)
 
-/-- The period maps `(a, b) ↦ a + √2 b` and `(a, b) ↦ a + √3 b` give different Novikov
-completions of `R[ℤ²]`. -/
+/-- The period maps $`(a, b) \mapsto a + \sqrt{2} b` and $`(a, b) \mapsto a + \sqrt{3} b` give
+different Novikov completions of $`R[\mathbb{Z}^2]`. -/
 theorem range_coeff_sqrt_two_ne_range_coeff_sqrt_three :
     range (coeff : NovikovSeries R (ℤ × ℤ) (linearPeriod 1 (Real.sqrt 2)) → ℤ × ℤ → R) ≠
       range (coeff : NovikovSeries R (ℤ × ℤ) (linearPeriod 1 (Real.sqrt 3)) → ℤ × ℤ → R) := by

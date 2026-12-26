@@ -19,57 +19,64 @@ import TauCeti.RingTheory.Node.Hypersurface
 import TauCeti.RingTheory.Node.Parameter
 import TauCeti.RingTheory.RingHom.Quotient
 import TauCeti.RingTheory.TensorProduct.Descent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The étale local normal form of a nodal relative curve
 
-Let `S` be an algebra over an arbitrary commutative ring `R`, presented with one more generator
-than relations, for instance a standard syntomic algebra of relative dimension one, and suppose
-that its singular locus `S ⧸ Fitt₁(Ω[S⁄R])` is unramified over `R`, as for a nodal relative
-curve. This file shows that `S` is étale locally the node chart `R'[u, v] ⧸ (uv - h)` around
-every point of its singular locus. More precisely, for every prime `q ⊇ Fitt₁(Ω[S⁄R])` of `S`
-there are
+Let $`S` be an algebra over an arbitrary commutative ring $`R`, presented with one more generator
+than relations, for instance a standard syntomic algebra of relative dimension one, and suppose that
+its singular locus $`S / \operatorname{Fitt}_1(\Omega[S/R])` is unramified over $`R`, as for a nodal
+relative curve. This file shows that $`S` is étale locally the node chart $`R'[u, v] / (uv - h)`
+around every point of its singular locus. More precisely, for every prime
+$`q \supseteq \operatorname{Fitt}_1(\Omega[S/R])` of $`S` there are
 
-* an étale `R`-algebra `R'` and an element `h ∈ R'`,
-* an étale `S`-algebra `T` which is also an `R'`-algebra, compatibly over `R`, with a prime `Q`
-  of `T` lying over `q`, and
-* an étale `R'`-algebra map `R'[u, v] ⧸ (uv - h) → T` sending both coordinates into `Q`.
+* an étale $`R`-algebra $`R'` and an element $`h \in R'`,
+* an étale $`S`-algebra $`T` which is also an $`R'`-algebra, compatibly over $`R`, with a prime $`Q`
+  of $`T` lying over $`q`, and
+* an étale $`R'`-algebra map $`R'[u, v] / (uv - h) \to T` sending both coordinates into $`Q`.
 
-Geometrically, `Spec T → Spec S` is an étale neighbourhood of `q`, and it maps étale to the node
-chart `Spec R'[u, v] ⧸ (uv - h)` over the étale extension `Spec R' → Spec R` of the base, sending
-the point `Q` into the closed subscheme `u = v = 0` of the chart, which is `Spec R' ⧸ (h)`.
+Geometrically, $`\operatorname{Spec} T \to \operatorname{Spec} S` is an étale neighbourhood of $`q`,
+and it maps étale to the node chart $`\operatorname{Spec} R'[u, v] / (uv - h)` over the étale
+extension $`\operatorname{Spec} R' \to \operatorname{Spec} R` of the base, sending the point $`Q`
+into the closed subscheme $`u = v = 0` of the chart, which is $`\operatorname{Spec} R' / (h)`.
 
-The proof assembles three results. Zariski locally around `q`, the algebra `S` is a hypersurface
-`W ⧸ (f)` in a standard smooth relative surface `W` whose differentials have a basis: there is
-`a ∉ q` with `S[1/a] ≃ W ⧸ (f)`
-(`Algebra.Presentation.exists_hypersurface_localizationAway_of_formallyUnramified`). The
-singular locus of `S[1/a]` is the localization of that of `S`, so it is again unramified, and
-transporting it to `W ⧸ (f)` shows that `f` is critical with nondegenerate Hessian at the point
-above `q` (`Module.Basis.forall_mem_and_det_hessian_notMem_of_formallyUnramified`). At such a
-point the hypersurface `W ⧸ (f)` has an étale neighbourhood mapping étale to a node chart over an
-étale extension of the base (`Module.Basis.exists_etale_quotient_nodeAlgebra_hom_of_critical`).
-Composing with the étale map `S → S[1/a] ≃ W ⧸ (f)` gives the étale neighbourhood of `q`. When
-the presentation has no relations, `S` has a single generator and its singular locus is empty.
+The proof assembles three results. Zariski locally around $`q`, the algebra $`S` is a hypersurface
+$`W / (f)` in a standard smooth relative surface $`W` whose differentials have a basis: there is
+$`a \notin q` with $`S[1/a] \simeq W / (f)`
+({name}`Algebra.Presentation.exists_hypersurface_localizationAway_of_formallyUnramified`). The
+singular locus of $`S[1/a]` is the localization of that of $`S`, so it is again unramified, and
+transporting it to $`W / (f)` shows that $`f` is critical with nondegenerate Hessian at the point
+above $`q` ({name}`Module.Basis.forall_mem_and_det_hessian_notMem_of_formallyUnramified`). At such a
+point the hypersurface $`W / (f)` has an étale neighbourhood mapping étale to a node chart over an
+étale extension of the base
+({name}`Module.Basis.exists_etale_quotient_nodeAlgebra_hom_of_critical`). Composing with the étale
+map $`S \to S[1/a] \simeq W / (f)` gives the étale neighbourhood of $`q`. When the presentation has
+no relations, $`S` has a single generator and its singular locus is empty.
 
-Over a discrete valuation ring `R` with uniformizer `π`, and at a point `q` of the special fibre,
-the extension `R'` can be taken to be a discrete valuation ring étale over `R` in which `π` stays a
-uniformizer, and the chart can be taken to be `R'[u, v] ⧸ (uv)` or `R'[u, v] ⧸ (uv - πⁿ)` with
-`n > 0`. The étale `R`-algebra `R'` has finitely many primes, so the prime of `R'` below `Q` has a
-principal open neighbourhood which is the spectrum of its local ring, a discrete valuation ring
-(`TauCeti.IsDiscreteValuationRing.exists_notMem_isLocalization_atPrime_away_of_etale`). Base change
-the chart to this local ring; its parameter lies in the maximal ideal, so it is `0` or `πⁿ` up to a
-unit, which is absorbed into a coordinate (`TauCeti.NodeAlgebra.exists_equiv_zero_or_pow`).
+Over a discrete valuation ring $`R` with uniformizer $`\pi`, and at a point $`q` of the special
+fibre, the extension $`R'` can be taken to be a discrete valuation ring étale over $`R` in which
+$`\pi` stays a uniformizer, and the chart can be taken to be $`R'[u, v] / (uv)` or
+$`R'[u, v] / (uv - \pi^n)` with $`n > 0`. The étale $`R`-algebra $`R'` has finitely many primes, so
+the prime of $`R'` below $`Q` has a principal open neighbourhood which is the spectrum of its local
+ring, a discrete valuation ring
+({name}`TauCeti.IsDiscreteValuationRing.exists_notMem_isLocalization_atPrime_away_of_etale`). Base
+change the chart to this local ring; its parameter lies in the maximal ideal, so it is $`0` or
+$`\pi^n` up to a unit, which is absorbed into a coordinate
+({name}`TauCeti.NodeAlgebra.exists_equiv_zero_or_pow`).
 
 ## Main results
 
-* `Algebra.Presentation.exists_etale_nodeAlgebra_hom_of_formallyUnramified`: the étale local
-  normal form for a presentation with one more generator than relations.
-* `TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension.exists_etale_nodeAlgebra_hom`: the same
-  for a standard syntomic algebra of relative dimension one.
-* `Algebra.Presentation.exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing`: the normal form
-  `uv = 0` or `uv = πⁿ` over an étale extension of discrete valuation rings, at a point of the
-  special fibre.
-* `IsStandardSyntomicOfRelativeDimension.exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing`:
+* {forward}`Algebra.Presentation.exists_etale_nodeAlgebra_hom_of_formallyUnramified`: the étale
+  local normal form for a presentation with one more generator than relations.
+* {forward}`TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension.exists_etale_nodeAlgebra_hom`: the
+  same for a standard syntomic algebra of relative dimension one.
+* {forward}`Algebra.Presentation.exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing`: the
+  normal form $`uv = 0` or $`uv = \pi^n` over an étale extension of discrete valuation rings, at a
+  point of the special fibre.
+* {forward (full := TauCeti.Algebra.IsStandardSyntomicOfRelativeDimension.exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing)}`IsStandardSyntomicOfRelativeDimension.exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing`:
   the same for a standard syntomic algebra of relative dimension one.
 
 ## References
@@ -92,9 +99,10 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.EssFini
   [Algebra.FormallyUnramified R (S ⧸ fittingIdeal S Ω[S⁄R] 1)] {ι σ : Type*} [Finite ι]
   [Finite σ]
 
-/-- Near a point `q` of the singular locus, `S` is a hypersurface in a smooth relative surface
-`W`: `S[1/a] ≃ W ⧸ (f)` for some `a`, and `f` has a nondegenerate critical point at the prime
-`𝔭` of `W ⧸ (f)` which corresponds to `q` under `S → S[1/a] ≃ W ⧸ (f)`. -/
+/-- Near a point {lean}`q` of the singular locus, {lean}`S` is a hypersurface in a smooth relative
+surface $`W`: $`S[1/a] \simeq W / (f)` for some $`a`, and $`f` has a nondegenerate critical point at
+the prime $`\mathfrak{p}` of $`W / (f)` which corresponds to {lean}`q` under
+$`S \to S[1/a] \simeq W / (f)`. -/
 private theorem exists_hypersurface_critical [Nonempty σ] (P : Presentation R S ι σ)
     (hP : Nat.card ι = 1 + Nat.card σ) (q : Ideal S) [q.IsPrime]
     (hq : fittingIdeal S Ω[S⁄R] 1 ≤ q) :
@@ -138,12 +146,13 @@ private theorem exists_hypersurface_critical [Nonempty σ] (P : Presentation R S
   ext x
   simp [qa, Sa]
 
-/-- **The étale local normal form of a nodal relative curve.** Let `S` have a presentation `P`
-over an arbitrary commutative ring `R` with one more generator than relations, and suppose that
-the singular locus `S ⧸ Fitt₁(Ω[S⁄R])` is unramified over `R`. Let `q` be a prime of `S` in the
-singular locus. Then there are an étale `R`-algebra `R'`, an étale `S`-algebra `T` which is an
-`R'`-algebra compatibly over `R`, a prime `Q` of `T` lying over `q`, an element `h ∈ R'`, and an
-étale `R'`-algebra map `φ : R'[u, v] ⧸ (uv - h) → T` sending both coordinates into `Q`. -/
+/-- *The étale local normal form of a nodal relative curve.* Let {lean}`S` have a presentation
+{lean}`P` over an arbitrary commutative ring {lean}`R` with one more generator than relations, and
+suppose that the singular locus $`S / \operatorname{Fitt}_1(\Omega[S/R])` is unramified over
+{lean}`R`. Let {lean}`q` be a prime of {lean}`S` in the singular locus. Then there are an étale
+{lean}`R`-algebra $`R'`, an étale {lean}`S`-algebra $`T` which is an $`R'`-algebra compatibly over
+{lean}`R`, a prime $`Q` of $`T` lying over {lean}`q`, an element $`h \in R'`, and an étale
+$`R'`-algebra map $`\varphi : R'[u, v] / (uv - h) \to T` sending both coordinates into $`Q`. -/
 theorem exists_etale_nodeAlgebra_hom_of_formallyUnramified (P : Presentation R S ι σ)
     (hP : Nat.card ι = 1 + Nat.card σ) (q : Ideal S) [q.IsPrime]
     (hq : fittingIdeal S Ω[S⁄R] 1 ≤ q) :
@@ -182,10 +191,11 @@ section DiscreteValuationRing
 open IsLocalRing _root_.TensorProduct
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
-/-- A node chart `φ₁ : R₁[u, v] ⧸ (uv - h) → T₁` sending the coordinates into a prime `Q₁` base
-changes along an étale localization `R'` of `R₁` at the prime `p` below `Q₁`. The result is an
-étale chart over `R'` with target `T = R' ⊗[R₁] T₁`, which is étale over `T₁` and has a prime `Q`
-over `Q₁` and over the closed point of `R'`. The parameter `h` lies in `p`. -/
+/-- A node chart $`\varphi_1 : R_1[u, v] / (uv - h) \to T_1` sending the coordinates into a prime
+{lean}`Q₁` base changes along an étale localization {lean}`R'` of {lean}`R₁` at the prime $`p` below
+{lean}`Q₁`. The result is an étale chart over {lean}`R'` with target $`T = R' \otimes_{R_1} T_1`,
+which is étale over {lean}`T₁` and has a prime $`Q` over {lean}`Q₁` and over the closed point of
+{lean}`R'`. The parameter {lean}`h` lies in $`p`. -/
 private theorem exists_etale_nodeAlgebra_hom_tensorProduct {R₁ T₁ : Type u} [CommRing R₁]
     [CommRing T₁] [Algebra R₁ T₁] {h : R₁} (φ₁ : NodeAlgebra R₁ h →ₐ[R₁] T₁)
     (hφ : φ₁.toRingHom.Etale) (Q₁ : Ideal T₁) [Q₁.IsPrime]
@@ -237,18 +247,18 @@ private theorem exists_etale_nodeAlgebra_hom_tensorProduct {R₁ T₁ : Type u} 
 
 variable [IsDomain R] [IsDiscreteValuationRing R]
 
-/-- **The étale local normal form of a nodal relative curve over a discrete valuation ring.** Let
-`S` have a presentation `P` over a discrete valuation ring `R` with uniformizer `π`, with one more
-generator than relations, and suppose that the singular locus `S ⧸ Fitt₁(Ω[S⁄R])` is unramified
-over `R`. Let `q` be a prime of `S` in the singular locus lying over the closed point of `R`. Then
-there are
+/-- *The étale local normal form of a nodal relative curve over a discrete valuation ring.* Let
+{lean}`S` have a presentation {lean}`P` over a discrete valuation ring {lean}`R` with uniformizer
+{lean}`π`, with one more generator than relations, and suppose that the singular locus
+$`S / \operatorname{Fitt}_1(\Omega[S/R])` is unramified over {lean}`R`. Let {lean}`q` be a prime of
+{lean}`S` in the singular locus lying over the closed point of {lean}`R`. Then there are
 
-* a discrete valuation ring `R'` which is an étale `R`-algebra with local structure map, in which
-  `π` remains a uniformizer,
-* an étale `S`-algebra `T` which is an `R'`-algebra compatibly over `R`, with a prime `Q` lying
-  over `q` and over the closed point of `R'`, and
-* an étale `R'`-algebra map `φ : R'[u, v] ⧸ (uv - b) → T` sending both coordinates into `Q`,
-  where `b = 0` or `b = πⁿ` for some `n > 0`. -/
+* a discrete valuation ring $`R'` which is an étale {lean}`R`-algebra with local structure map, in
+  which {lean}`π` remains a uniformizer,
+* an étale {lean}`S`-algebra $`T` which is an $`R'`-algebra compatibly over {lean}`R`, with a prime
+  $`Q` lying over {lean}`q` and over the closed point of $`R'`, and
+* an étale $`R'`-algebra map $`\varphi : R'[u, v] / (uv - b) \to T` sending both coordinates into
+  $`Q`, where $`b = 0` or $`b = \pi^n` for some $`n > 0`. -/
 theorem exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing (P : Presentation R S ι σ)
     (hP : Nat.card ι = 1 + Nat.card σ) {π : R} (hπ : Irreducible π) (q : Ideal S) [q.IsPrime]
     (hq : fittingIdeal S Ω[S⁄R] 1 ≤ q) (hqR : q.comap (algebraMap R S) = maximalIdeal R) :
@@ -308,12 +318,13 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] [Algebra.EssFini
   [Algebra.FormallyUnramified R (S ⧸ fittingIdeal S Ω[S⁄R] 1)]
   [IsStandardSyntomicOfRelativeDimension 1 R S]
 
-/-- **The étale local normal form of a nodal relative curve.** Let `S` be a standard syntomic
-`R`-algebra of relative dimension one whose singular locus `S ⧸ Fitt₁(Ω[S⁄R])` is unramified over
-`R`, and let `q` be a prime of `S` in the singular locus. Then there are an étale `R`-algebra `R'`,
-an étale `S`-algebra `T` which is an `R'`-algebra compatibly over `R`, a prime `Q` of `T` lying over
-`q`, an element `h ∈ R'`, and an étale `R'`-algebra map `φ : R'[u, v] ⧸ (uv - h) → T` sending both
-coordinates into `Q`. -/
+/-- *The étale local normal form of a nodal relative curve.* Let {lean}`S` be a standard syntomic
+{lean}`R`-algebra of relative dimension one whose singular locus
+$`S / \operatorname{Fitt}_1(\Omega[S/R])` is unramified over {lean}`R`, and let {lean}`q` be a prime
+of {lean}`S` in the singular locus. Then there are an étale {lean}`R`-algebra $`R'`, an étale
+{lean}`S`-algebra $`T` which is an $`R'`-algebra compatibly over {lean}`R`, a prime $`Q` of $`T`
+lying over {lean}`q`, an element $`h \in R'`, and an étale $`R'`-algebra map
+$`\varphi : R'[u, v] / (uv - h) \to T` sending both coordinates into $`Q`. -/
 theorem exists_etale_nodeAlgebra_hom (q : Ideal S) [q.IsPrime]
     (hq : fittingIdeal S Ω[S⁄R] 1 ≤ q) :
     ∃ (R' : Type u) (_ : CommRing R') (_ : _root_.Algebra R R') (_ : _root_.Algebra.Etale R R')
@@ -326,17 +337,18 @@ theorem exists_etale_nodeAlgebra_hom (q : Ideal S) [q.IsPrime]
   obtain ⟨ι, σ, _, _, P, hP⟩ := exists_presentation (n := 1) (R := R) (S := S)
   exact P.exists_etale_nodeAlgebra_hom_of_formallyUnramified hP q hq
 
-/-- **The étale local normal form of a nodal relative curve over a discrete valuation ring.** Let
-`S` be a standard syntomic algebra of relative dimension one over a discrete valuation ring `R`
-with uniformizer `π`, whose singular locus `S ⧸ Fitt₁(Ω[S⁄R])` is unramified over `R`, and let `q`
-be a prime of `S` in the singular locus lying over the closed point of `R`. Then there are
+/-- *The étale local normal form of a nodal relative curve over a discrete valuation ring.* Let
+{lean}`S` be a standard syntomic algebra of relative dimension one over a discrete valuation ring
+{lean}`R` with uniformizer {lean}`π`, whose singular locus $`S / \operatorname{Fitt}_1(\Omega[S/R])`
+is unramified over {lean}`R`, and let {lean}`q` be a prime of {lean}`S` in the singular locus lying
+over the closed point of {lean}`R`. Then there are
 
-* a discrete valuation ring `R'` which is an étale `R`-algebra with local structure map, in which
-  `π` remains a uniformizer,
-* an étale `S`-algebra `T` which is an `R'`-algebra compatibly over `R`, with a prime `Q` lying
-  over `q` and over the closed point of `R'`, and
-* an étale `R'`-algebra map `φ : R'[u, v] ⧸ (uv - b) → T` sending both coordinates into `Q`,
-  where `b = 0` or `b = πⁿ` for some `n > 0`. -/
+* a discrete valuation ring $`R'` which is an étale {lean}`R`-algebra with local structure map, in
+  which {lean}`π` remains a uniformizer,
+* an étale {lean}`S`-algebra $`T` which is an $`R'`-algebra compatibly over {lean}`R`, with a prime
+  $`Q` lying over {lean}`q` and over the closed point of $`R'`, and
+* an étale $`R'`-algebra map $`\varphi : R'[u, v] / (uv - b) \to T` sending both coordinates into
+  $`Q`, where $`b = 0` or $`b = \pi^n` for some $`n > 0`. -/
 theorem exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing [IsDomain R]
     [IsDiscreteValuationRing R] {π : R} (hπ : Irreducible π) (q : Ideal S) [q.IsPrime]
     (hq : fittingIdeal S Ω[S⁄R] 1 ≤ q)

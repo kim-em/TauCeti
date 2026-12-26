@@ -9,31 +9,34 @@ public import Mathlib.Algebra.Ring.GeomSum
 public import Mathlib.Algebra.GroupWithZero.Action.Units
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.RingTheory.Nilpotent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric sums of unipotent elements
 
-Let `x` be a unipotent element of a ring, that is, `x - 1` is nilpotent. Every power `x ^ n` is
-again unipotent, because `x ^ n - 1 = (∑ i < n, x ^ i) * (x - 1)` and the two factors commute.
-If moreover `n` is a unit, the geometric sum `∑ i < n, x ^ i` is a unit: it is `n` plus the
-nilpotent element `∑ i < n, (x ^ i - 1)`. Consequently `x ^ n - 1` is a unit multiple of `x - 1`,
-and a vector of a module is fixed by `x ^ n` exactly when it is fixed by `x`.
+Let $`x` be a unipotent element of a ring, that is, $`x - 1` is nilpotent. Every power $`x^n` is
+again unipotent, because {forward_lean}`x ^ n - 1 = (∑ i < n, x ^ i) * (x - 1)` and the two factors
+commute. If moreover $`n` is a unit, the geometric sum $`\sum_{i < n} x^i` is a unit: it is $`n`
+plus the nilpotent element {forward_lean}`∑ i < n, (x ^ i - 1)`. Consequently $`x^n - 1` is a unit
+multiple of $`x - 1`, and a vector of a module is fixed by $`x^n` exactly when it is fixed by $`x`.
 
 This is how a unipotent operator is detected from a power of it lying in a subgroup of index
 prime to the characteristic, for instance the square of an inertia element of a Galois group in
 odd characteristic.
 
 The unit hypothesis cannot be dropped: in characteristic two the unipotent transvection
-`!![1, 1; 0, 1]` has square `1`, which fixes every vector, while the transvection fixes only a
-line.
+$`\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}` has square $`1`, which fixes every vector, while the
+transvection fixes only a line.
 
 ## Main results
 
-* `IsNilpotent.isNilpotent_pow_sub_one`: a power of a unipotent element is unipotent.
-* `IsNilpotent.isUnit_geom_sum`: the geometric sum `∑ i < n, x ^ i` of a unipotent `x` is a unit
-  when `n` is a unit.
-* `IsNilpotent.pow_smul_eq_self_iff`: if `x` is unipotent and `n` is a unit, then `x ^ n` and `x`
-  have the same fixed vectors.
+* {forward}`IsNilpotent.isNilpotent_pow_sub_one`: a power of a unipotent element is unipotent.
+* {forward}`IsNilpotent.isUnit_geom_sum`: the geometric sum $`\sum_{i < n} x^i` of a unipotent $`x`
+  is a unit when $`n` is a unit.
+* {forward}`IsNilpotent.pow_smul_eq_self_iff`: if $`x` is unipotent and $`n` is a unit, then $`x^n`
+  and $`x` have the same fixed vectors.
 -/
 
 public section
@@ -51,7 +54,8 @@ theorem isNilpotent_pow_sub_one (hx : IsNilpotent (x - 1)) (n : ℕ) :
   exact (Commute.sum_left _ _ _ fun i _ ↦
     (Commute.pow_self x i).sub_right (Commute.one_right _)).isNilpotent_mul_left hx
 
-/-- If `x` is unipotent and `n` is a unit, the geometric sum `∑ i < n, x ^ i` is a unit. -/
+/-- If {lean}`x` is unipotent and {lean}`n` is a unit, the geometric sum {lean}`∑ i < n, x ^ i` is a
+unit. -/
 theorem isUnit_geom_sum (hx : IsNilpotent (x - 1)) {n : ℕ} (hn : IsUnit (n : A)) :
     IsUnit (∑ i ∈ range n, x ^ i) := by
   have hnil : IsNilpotent (∑ i ∈ range n, (x ^ i - 1)) :=
@@ -62,8 +66,8 @@ theorem isUnit_geom_sum (hx : IsNilpotent (x - 1)) {n : ℕ} (hn : IsUnit (n : A
   rw [heq]
   exact hnil.isUnit_add_left_of_commute hn (Nat.cast_commute n _).symm
 
-/-- If `x` is unipotent and `n` is a unit, a vector is fixed by `x ^ n` exactly when it is fixed
-by `x`. -/
+/-- If {lean}`x` is unipotent and {lean}`n` is a unit, a vector is fixed by $`x^n` exactly when it
+is fixed by {lean}`x`. -/
 theorem pow_smul_eq_self_iff {M : Type*} [AddCommGroup M] [Module A M]
     (hx : IsNilpotent (x - 1)) {n : ℕ} (hn : IsUnit (n : A)) (m : M) :
     x ^ n • m = m ↔ x • m = m := by

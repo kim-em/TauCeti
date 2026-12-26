@@ -8,42 +8,49 @@ module
 public import TauCeti.RingTheory.Norm.FullSetOfSections.Basic
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Full sets of sections of `A[X]/(g)`
+# Full sets of sections of $`A[X]/(g)`
 
-Let `g ∈ A[X]` be monic, so that `Z = Spec A[X]/(g)` is a finite free scheme over `Spec A`: it is
-the closed subscheme of the affine line cut out by `g`, a relative effective Cartier divisor of
-degree `deg g`. A section `s` of `Z → Spec A` is determined by the root `s(X) ∈ A` of `g` at which
-it sits. This file proves that a family of sections `sᵢ` is a full set of sections of `Z` in the
-sense of Katz–Mazur (`TauCeti.IsFullSetOfSections`) exactly when
+Let $`g \in A[X]` be monic, so that $`Z = \operatorname{Spec} A[X]/(g)` is a finite free scheme over
+$`\operatorname{Spec} A`: it is the closed subscheme of the affine line cut out by $`g`, a relative
+effective Cartier divisor of degree $`\deg g`. A section $`s` of $`Z \to \operatorname{Spec} A` is
+determined by the root $`s(X) \in A` of $`g` at which it sits. This file proves that a family of
+sections $`s_i` is a full set of sections of $`Z` in the sense of Katz–Mazur
+({name}`TauCeti.IsFullSetOfSections`) exactly when
 
-  `g = ∏ i, (X - sᵢ(X))`,
+  $`g = \prod_i (X - s_i(X))`,
 
-that is, when the divisor `Z` is the sum of the divisors `[sᵢ]` of the sections. This is the
-affine-line case of the comparison between full sets of sections and sums of section divisors,
-and it is how one checks in practice that given points of a finite flat group scheme cut out by a
-single monic equation, such as `μ_N = Spec A[X]/(X ^ N - 1)`, form a full set of sections.
+that is, when the divisor $`Z` is the sum of the divisors $`[s_i]` of the sections. This is the
+affine-line case of the comparison between full sets of sections and sums of section divisors, and
+it is how one checks in practice that given points of a finite flat group scheme cut out by a single
+monic equation, such as $`\mu_N = \operatorname{Spec} A[X]/(X^N - 1)`, form a full set of sections.
 
-Over a field with `g` separable this just says that the roots of `g` are listed once each. The
-interest is in the other cases: in characteristic `p`, the single section `X = 1`, taken `p`
-times, is a full set of sections of `Spec A[X]/(X ^ p - 1)`, because `X ^ p - 1 = (X - 1) ^ p`.
+Over a field with $`g` separable this just says that the roots of $`g` are listed once each. The
+interest is in the other cases: in characteristic $`p`, the single section $`X = 1`, taken $`p`
+times, is a full set of sections of $`\operatorname{Spec} A[X]/(X^p - 1)`, because
+$`X^p - 1 = (X - 1)^p`.
 
-The proof computes norms on the base changes `T ⊗[A] A[X]/(g) ≅ T[X]/(g)`
-(`AdjoinRoot.algebraTensorAlgEquiv`): the norm of the class of `p ∈ T[X]` is the resultant of `g`
-and `p`, which is `∏ i, p(sᵢ(X))` when `g` splits as above (`AdjoinRoot.norm_mk_eq_prod_eval`).
-Conversely the norm of `X - θ` over `A[X]`, for `θ` the class of `X`, recovers `g` itself.
+The proof computes norms on the base changes $`T \otimes_{A} A[X]/(g) \cong T[X]/(g)`
+({name}`AdjoinRoot.algebraTensorAlgEquiv`): the norm of the class of $`p \in T[X]` is the resultant
+of $`g` and $`p`, which is $`\prod_i p(s_i(X))` when $`g` splits as above
+({name}`AdjoinRoot.norm_mk_eq_prod_eval`). Conversely the norm of $`X - \theta` over $`A[X]`, for
+$`\theta` the class of $`X`, recovers $`g` itself.
 
 ## Main results
 
-* `TauCeti.isFullSetOfSections_iff_eq_prod_X_sub_C`: for monic `g`, the sections `sᵢ` of
-  `Spec A[X]/(g)` form a full set of sections if and only if `g = ∏ i, (X - sᵢ(X))`.
-* `AlgHom.sectionBaseChange_algebraTensorAlgEquiv_symm_mk`: the base change of a section `s` to
-  `T`, read on `T[X]/(g)`, evaluates a polynomial at the image of `s(X)`.
+* {forward}`TauCeti.isFullSetOfSections_iff_eq_prod_X_sub_C`: for monic $`g`, the sections $`s_i` of
+  $`\operatorname{Spec} A[X]/(g)` form a full set of sections if and only if
+  $`g = \prod_i (X - s_i(X))`.
+* {forward}`AlgHom.sectionBaseChange_algebraTensorAlgEquiv_symm_mk`: the base change of a section
+  $`s` to $`T`, read on $`T[X]/(g)`, evaluates a polynomial at the image of $`s(X)`.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, §1.8.
 -/
 
@@ -55,9 +62,9 @@ variable {A : Type*} [CommRing A] {g : A[X]}
 
 namespace AlgHom
 
-/-- The base change of a section `s` of `A[X]/(g)` to `T`, read through
-`T ⊗[A] A[X]/(g) ≅ T[X]/(g)` (`AdjoinRoot.algebraTensorAlgEquiv`), evaluates a polynomial at the
-image of the root `s(X)`. -/
+/-- The base change of a section {lean}`s` of $`A[X]/(g)` to {lean}`T`, read through
+$`T \otimes_{A} A[X]/(g) \cong T[X]/(g)` ({name}`AdjoinRoot.algebraTensorAlgEquiv`), evaluates a
+polynomial at the image of the root $`s(X)`. -/
 @[simp]
 theorem sectionBaseChange_algebraTensorAlgEquiv_symm_mk (s : AdjoinRoot g →ₐ[A] A)
     (T : Type*) [CommRing T] [Algebra A T] (p : T[X]) :
@@ -70,9 +77,10 @@ end AlgHom
 
 namespace TauCeti
 
-/-- **Full sets of sections of `A[X]/(g)`.** For a monic `g ∈ A[X]`, a family `s` of sections of
-`Spec A[X]/(g) → Spec A` is a full set of sections if and only if `g` is the product of the linear
-factors `X - sᵢ(X)` given by the roots `sᵢ(X)` of `g` at which the sections sit. -/
+/-- *Full sets of sections of $`A[X]/(g)`.* For a monic $`g \in A[X]`, a family {lean}`s` of
+sections of $`\operatorname{Spec} A[X]/(g) \to \operatorname{Spec} A` is a full set of sections if
+and only if {lean}`g` is the product of the linear factors $`X - s_i(X)` given by the roots
+$`s_i(X)` of {lean}`g` at which the sections sit. -/
 theorem isFullSetOfSections_iff_eq_prod_X_sub_C {ι : Type*} [Fintype ι] (hg : g.Monic)
     {s : ι → AdjoinRoot g →ₐ[A] A} :
     IsFullSetOfSections s ↔ g = ∏ i, (X - C (s i (root g))) := by

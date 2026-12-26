@@ -8,17 +8,20 @@ module
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import TauCeti.RingTheory.NovikovSeries.Flat
 
+set_option doc.verso true
+
 /-!
 # Checks for the flatness of Novikov rings
 
-Over a coherent ring the Novikov ring is flat (`TauCeti.NovikovSeries.flat`); over a general
-coefficient ring it need not be. Let `k` be a nontrivial commutative ring and `R = k ⊕ V` the
-trivial square-zero extension by the free module `V` on `x₀, x₁, …`, so that `V² = 0`. On `ℤ` with
-the period `n ↦ n`, the series `∑ₙ₌₀^∞ xₙ₊₁ eⁿ` is killed by `x₀`. If the Novikov ring were flat
-over `R`, the equational criterion would write it as `∑ⱼ aⱼ yⱼ` with finitely many `aⱼ` killed by
-`x₀`, that is `aⱼ ∈ V`. Then every coefficient of the sum lies in the `k`-span of the `aⱼ`, which
-misses `xₙ₊₁` for `n` large. This is the argument by which the product `∏ₙ R` is not flat
-(`TauCeti.FlatPiChecks`), and `R` is not coherent.
+Over a coherent ring the Novikov ring is flat ({name}`TauCeti.NovikovSeries.flat`); over a general
+coefficient ring it need not be. Let $`k` be a nontrivial commutative ring and $`R = k \oplus V` the
+trivial square-zero extension by the free module $`V` on $`x_0, x_1, \ldots`, so that $`V^2 = 0`. On
+$`\mathbb{Z}` with the period $`n \mapsto n`, the series $`\sum_{n=0}^{\infty} x_{n+1} e^{n}` is
+killed by $`x_0`. If the Novikov ring were flat over $`R`, the equational criterion would write it
+as $`\sum_j a_j y_j` with finitely many $`a_j` killed by $`x_0`, that is $`a_j \in V`. Then every
+coefficient of the sum lies in the $`k`-span of the $`a_j`, which misses $`x_{n+1}` for $`n` large.
+This is the argument by which the product $`\prod_n R` is not flat (see the companion file
+FlatPiChecks), and $`R` is not coherent.
 -/
 
 public section

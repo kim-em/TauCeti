@@ -14,6 +14,8 @@ import Mathlib.RingTheory.Smooth.IntegralClosure
 import TauCeti.RingTheory.IntegralClosure.Transfer
 import TauCeti.RingTheory.TensorProduct.Reduced
 
+set_option doc.verso true
+
 /-!
 # Descent of the Nagata property
 
@@ -25,7 +27,7 @@ embeds after flat base change into the integral closure in the extended fibre.
 Geometric reducedness lets us use finiteness over the Nagata algebra there, even for
 inseparable extensions. This is the flat descent argument of the Stacks Project,
 Tag 032Y (4), applied directly to residue field extensions, using Mathlib's
-`TensorProduct.toIntegralClosure` and finiteness from Tag 03GH.
+{name}`TensorProduct.toIntegralClosure` and finiteness from Tag 03GH.
 -/
 
 public section

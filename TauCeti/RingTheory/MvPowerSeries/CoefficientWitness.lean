@@ -11,26 +11,33 @@ public import Mathlib.Topology.MetricSpace.Ultra.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.RingTheory.MvPowerSeries.MonomialSelection
 import TauCeti.RingTheory.MvPowerSeries.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient witnesses in products of power series
 
-For a fixed series `Θ` and a set of allowed multipliers, a coefficient witness consists of
+For a fixed series $`\Theta` and a set of allowed multipliers, a coefficient witness consists of
 one coefficient of each multiplied copy. The exponents add to the desired multidegree, and
 the product of the norms records a lower bound without having to take the logarithm of zero.
 This formulation lets valuation bounds from independent blocks of copies be combined.
-In an ultrametric ring with `‖1‖ = 1`, a positive lower bound on a coefficient norm of a
+In an ultrametric ring with $`\|1\| = 1`, a positive lower bound on a coefficient norm of a
 product of copies rescaled by scalars in the closed unit ball yields a witness for the
 unrescaled copies at the same multidegree. For integral multipliers in substituted
 coordinates, it suffices to test monomials of bounded combined degree
-(`MvPowerSeries.hasCoeffNormProductGE_iff_exists_monomials`).
+({forward}`MvPowerSeries.hasCoeffNormProductGE_iff_exists_monomials`).
 
-The statements use the coefficient-witness formulation of `New.CMLattice.LeastValLE`,
-`New.CMLattice.LeastValLE.add`, `New.CMLattice.LeastValLE.exists_monomial` and
-`New.CMLattice.leastValLE_of_rescale` in
-`grh/src/New/Derivatives/Sharpness/LeastValuation.lean` of [grh-lean] (revision `72fead1`).
+The statements use the coefficient-witness formulation of the source's predicate
+New.CMLattice.LeastValLE, the source's addition lemma for LeastValLE, the source's
+monomial-existence lemma for LeastValLE and the source's rescaling lemma for LeastValLE in
+[grh/src/New/Derivatives/Sharpness/LeastValuation.lean][LeastValuation] of
+[grh-lean][grh-lean] (revision [72fead1][grhlean-72fead1]).
 
 [grh-lean]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[LeastValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/LeastValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -41,9 +48,9 @@ namespace MvPowerSeries
 
 variable {σ R : Type*} [SeminormedCommRing R]
 
-/-- There are `n` copies of `Θ` multiplied by elements of `S`, with coefficients whose
-exponents sum to `ν` and whose norms have product at least `r`. At positive `r`, this is an
-upper bound on the sum of the negative logarithms of the coefficient norms. -/
+/-- There are {lean}`n` copies of {lean}`Θ` multiplied by elements of {lean}`S`, with coefficients
+whose exponents sum to {lean}`ν` and whose norms have product at least {lean}`r`. At positive
+{lean}`r`, this is an upper bound on the sum of the negative logarithms of the coefficient norms. -/
 def HasCoeffNormProductGE (Θ : MvPowerSeries σ R) (S : Set (MvPowerSeries σ R))
     (n : ℕ) (ν : σ →₀ ℕ) (r : ℝ≥0) : Prop :=
   ∃ (H : Fin n → S) (α : Fin n → σ →₀ ℕ),
@@ -72,8 +79,8 @@ theorem HasCoeffNormProductGE.mono (h : Θ.HasCoeffNormProductGE S n ν r) (hs :
     eq_comm (a := (0 : σ →₀ ℕ))]
   exact ⟨fun ⟨_, _, h⟩ ↦ h, fun h ↦ ⟨Fin.elim0, Fin.elim0, h⟩⟩
 
-/-- For one copy, the witness is a single allowed multiplier with a coefficient at `ν`
-of norm at least `r`. -/
+/-- For one copy, the witness is a single allowed multiplier with a coefficient at {lean}`ν`
+of norm at least {lean}`r`. -/
 @[simp] theorem hasCoeffNormProductGE_one_copy_iff :
     Θ.HasCoeffNormProductGE S 1 ν r ↔ ∃ H ∈ S, r ≤ ‖coeff ν (H * Θ)‖₊ := by
   constructor
@@ -101,7 +108,7 @@ theorem HasCoeffNormProductGE.add (h : Θ.HasCoeffNormProductGE S n ν r)
   · rw [Fin.prod_univ_add]
     simpa only [Fin.append_left, Fin.append_right] using mul_le_mul' hr hs
 
-/-- In an ultrametric ring with `‖1‖ = 1`, a positive lower bound on a coefficient norm of a
+/-- In an ultrametric ring with $`\|1\| = 1`, a positive lower bound on a coefficient norm of a
 product of multiplied copies rescaled by scalars in the closed unit ball gives a witness
 for the same total degree without rescaling. -/
 theorem HasCoeffNormProductGE.of_le_nnNorm_coeff_prod_rescale [IsUltrametricDist R] [NormOneClass R]
@@ -142,10 +149,10 @@ theorem HasCoeffNormProductGE.exists_monomials {ι : Type*} [IsUltrametricDist R
   apply NNReal.coe_le_coe.mp
   simpa only [NNReal.coe_prod, coe_nnNorm, hG] using hle
 
-/-- **Monomial criterion for coefficient witnesses.** Suppose every allowed multiplier is
-an integral series in the `a j` through degree `ν.degree`, and every monomial in the `a j`
-through that degree is allowed. Then one can use monomials whose *combined* degree is at
-most `ν.degree`. For finite `ι`, this leaves only finitely many choices of multipliers. -/
+/-- *Monomial criterion for coefficient witnesses.* Suppose every allowed multiplier is an integral
+series in the $`a(j)` through degree {lean}`ν.degree`, and every monomial in the $`a(j)` through
+that degree is allowed. Then one can use monomials whose _combined_ degree is at most
+{lean}`ν.degree`. For finite {lean}`ι`, this leaves only finitely many choices of multipliers. -/
 theorem hasCoeffNormProductGE_iff_exists_monomials {ι : Type*} [IsUltrametricDist R]
     {a : ι → MvPowerSeries σ R} (hsub : HasSubst a) (ha : ∀ j, constantCoeff (a j) = 0)
     (hS : ∀ H ∈ S, ∃ G : MvPowerSeries ι R, substAlgHom hsub G = H ∧

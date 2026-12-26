@@ -11,30 +11,34 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Moebius.Basic
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Derivation.Basic
 import TauCeti.RingTheory.Derivation.Bol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bol's identity on the unit polydisc
 
-Write `D` for the partial derivative in one coordinate `Xᵢ`. Suppose a bounded substitution
-`w` into the unit polydisc has `wᵢ = (a Xᵢ + b) / (c Xᵢ + d)` and `D wⱼ = 0` for `j ≠ i`.
-Putting `L = c Xᵢ + d` and `Δ = ad - bc`, Bol's identity reads
+Write $`D` for the partial derivative in one coordinate $`X_i`. Suppose a bounded substitution
+$`w` into the unit polydisc has $`w_i = (a X_i + b) / (c X_i + d)` and $`D w_j = 0` for $`j \ne i`.
+Putting $`L = c X_i + d` and $`\Delta = ad - bc`, Bol's identity reads
 
-`D^(n+1) (L^n f(w)) = Δ^(n+1) L^(-n-2) (D^(n+1) f)(w)`.
+$`D^{n+1} (L^n f(w)) = \Delta^{n+1} L^{-n-2} (D^{n+1} f)(w)`.
 
-The polynomial identity `Derivation.iterate_apply_pow_mul_aeval` extends by continuity
+The polynomial identity {name}`Derivation.iterate_apply_pow_mul_aeval` extends by continuity
 to restricted series, even when the substitution moves the origin. All identities take
 place in the Tate algebra over a complete ultrametric normed commutative ring. They
 require neither division by factorials nor evaluation at field-valued points.
 
 The chain rule makes the derivative multiplier into a cocycle. Thus
-`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.thetaTarget` defines the target slash action,
-and `TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.iterate_restrictedPDeriv_slash`
-intertwines the two actions even in the presence of a residual factor killed by `D`.
+{forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.thetaTarget` defines the target slash
+action, and
+{forward}`TauCeti.MvPowerSeries.RestrictedAutomorphyFactor.iterate_restrictedPDeriv_slash`
+intertwines the two actions even in the presence of a residual factor killed by $`D`.
 
 ## References
 
-* K. Buzzard, *On p-adic families of automorphic forms*, §7, for the theta operator.
-* G. Bol, *Invarianten linearer Differentialgleichungen*, Abh. Math. Sem. Univ. Hamburg 16
+* K. Buzzard, _On p-adic families of automorphic forms_, §7, for the theta operator.
+* G. Bol, _Invarianten linearer Differentialgleichungen_, Abh. Math. Sem. Univ. Hamburg 16
   (1949), 1–28.
 -/
 
@@ -81,7 +85,7 @@ private theorem wronskian_moebius (i : Fin k) (g : Matrix (Fin 2) (Fin 2) R) :
     map_sub, map_mul]
   ring
 
-/-- The derivative of the Möbius coordinate is `det(g) / (c Xᵢ + d)²`. -/
+/-- The derivative of the Möbius coordinate is $`\det(g) / (c X_i + d)^2`. -/
 @[simp]
 theorem restrictedPDeriv_moebius_self (i : Fin k) (g : Matrix (Fin 2) (Fin 2) R) :
     restrictedPDeriv i (moebius i g) =
@@ -137,8 +141,8 @@ private theorem bol_mul_X_pow (hi : w i = moebius i g)
   simp only [map_mul, map_pow, map_natCast, restrictedAnalyticSubst_X, hi, bol_X_pow]
   rw [mul_left_comm]
 
-/-- **Analytic Bol identity** in the coordinate `i`. The other coordinates can be arbitrary
-bounded substitutions killed by `∂ᵢ`. For a nonunit denominator
+/-- *Analytic Bol identity* in the coordinate {lean}`i`. The other coordinates can be arbitrary
+bounded substitutions killed by $`\partial_i`. For a nonunit denominator
 the total inverse vanishes and both sides are zero. -/
 theorem iterate_restrictedPDeriv_moebiusDenom_pow_mul_restrictedAnalyticSubst
     (hi : w i = moebius i g)
@@ -178,9 +182,9 @@ variable {M : Type*} [Monoid M] (A : RestrictedAutomorphyFactor M R k)
 
 variable (h : ∀ γ j, j ≠ i → restrictedPDeriv i (A.subst γ j) = 0)
 
-/-- The target weight for the partial theta operator of order `r`. Multiply the factor by
-`(∂ᵢ wᵢ)^r`, keeping the substitution fixed. The chain rule gives the cocycle law whenever
-`∂ᵢ` kills the other substituted coordinates. -/
+/-- The target weight for the partial theta operator of order {lean}`r`. Multiply the factor by
+$`(\partial_i w_i)^r`, keeping the substitution fixed. The chain rule gives the cocycle law whenever
+$`\partial_i` kills the other substituted coordinates. -/
 noncomputable def thetaTarget (r : ℕ) : RestrictedAutomorphyFactor M R k where
   subst := A.subst
   norm_subst_le := A.norm_subst_le
@@ -202,8 +206,8 @@ theorem thetaTarget_factor (r : ℕ) (γ : M) :
     (A.thetaTarget i h r).factor γ = A.factor γ * restrictedPDeriv i (A.subst γ i) ^ r :=
   (rfl)
 
-/-- For a source factor `u L^n` and Möbius substitution in coordinate `i`, the target
-has factor `u det(g)^(n+1) L^(-n-2)`. In particular the determinant twist survives even
+/-- For a source factor $`u L^n` and Möbius substitution in coordinate {lean}`i`, the target
+has factor $`u \det(g)^{n+1} L^{-n-2}`. In particular the determinant twist survives even
 when the denominator is one. -/
 theorem thetaTarget_factor_of_moebius {γ : M} (hi : A.subst γ i = moebius i g)
     {u : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)}
@@ -244,9 +248,9 @@ theorem norm_thetaTarget_factor_le (r : ℕ) (γ : M) :
 
 variable [NormOneClass R]
 
-/-- **Bol's identity for slash actions.** In a coordinate of classical shape `n`, the
-`(n+1)`-st partial derivative intertwines the original slash with the slash for the
-theta target. The remaining factor `u` may depend on every other coordinate. -/
+/-- *Bol's identity for slash actions.* In a coordinate of classical shape {lean}`n`, the
+$`(n+1)`-st partial derivative intertwines the original slash with the slash for the
+theta target. The remaining factor {lean}`u` may depend on every other coordinate. -/
 theorem iterate_restrictedPDeriv_slash {γ : M} (hi : A.subst γ i = moebius i g)
     {u : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)} {n : ℕ}
     (ha : A.factor γ = u * moebiusDenom i g ^ n) (hu : restrictedPDeriv i u = 0)
@@ -261,8 +265,8 @@ theorem iterate_restrictedPDeriv_slash {γ : M} (hi : A.subst γ i = moebius i g
 
 end RestrictedAutomorphyFactor
 
-/-- Bol's identity for the product of the weight-`mⱼ` Möbius actions. Only the weight
-in coordinate `i` changes. The other denominator factors remain in the target. -/
+/-- Bol's identity for the product of the weight-$`m_j` Möbius actions. Only the weight
+in coordinate {lean}`i` changes. The other denominator factors remain in the target. -/
 theorem iterate_restrictedPDeriv_moebiusAutomorphyFactor_slash [NormOneClass R]
     (m : Fin k → ℕ) (i : Fin k) (γ : Fin k → moebiusSubmonoid R)
     (f : IsRestricted.subring (R := R) fun _ : Fin k ↦ (1 : ℝ)) :

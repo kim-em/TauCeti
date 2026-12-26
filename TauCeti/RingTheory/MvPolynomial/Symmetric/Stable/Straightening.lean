@@ -8,67 +8,73 @@ module
 public import TauCeti.Combinatorics.Young.BetaNumbers
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.JacobiTrudi
 import TauCeti.Data.Fin.StrictAnti
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi--Trudi determinants of integer sequences and the straightening rule
 
-For an integer sequence `α = (α₀, …, α_(l-1))` the Jacobi--Trudi determinant
+For an integer sequence $`\alpha = (\alpha_0, \ldots, \alpha_{l-1})` the Jacobi--Trudi determinant
 
-`s_α = det (h_(αᵢ - i + j))_(0 ≤ i, j < l)`,
+$`s_{\alpha} = \det (h_{\alpha_i - i + j})_{0 \le i, j < l}`,
 
-with `h_m = 0` for `m < 0`, is an element of the ring `Λ_R` of symmetric functions over a
-commutative ring `R` (`TauCeti.SymmetricFunction.schurInt`). When `α` is the sequence of row
-lengths of a Young diagram `λ` with at most `l` rows, this is the Schur function `s_λ` by the
-Jacobi--Trudi identity (`TauCeti.SymmetricFunction.schurInt_rowLen`). For other sequences these
-determinants arise as the values on `1` of products of Bernstein's creation operators, and in
-general whenever a Jacobi--Trudi-type determinant is indexed by a sequence that is not a partition.
+with $`h_m = 0` for $`m < 0`, is an element of the ring $`\Lambda_R` of symmetric functions over a
+commutative ring $`R` ({forward}`TauCeti.SymmetricFunction.schurInt`). When $`\alpha` is the
+sequence of row lengths of a Young diagram $`\lambda` with at most $`l` rows, this is the Schur
+function $`s_{\lambda}` by the Jacobi--Trudi identity
+({forward}`TauCeti.SymmetricFunction.schurInt_rowLen`). For other sequences these determinants arise
+as the values on $`1` of products of Bernstein's creation operators, and in general whenever a
+Jacobi--Trudi-type determinant is indexed by a sequence that is not a partition.
 
-The **straightening rule** reduces every `s_α` to zero or to a signed Schur function. Put
-`βᵢ = αᵢ + l - 1 - i`. Row `i` of the matrix is `(h_(βᵢ - (l - 1 - j)))_j`, so it depends on `α`
-only through `βᵢ`, and
+The *straightening rule* reduces every $`s_{\alpha}` to zero or to a signed Schur function. Put
+$`\beta_i = \alpha_i + l - 1 - i`. Row $`i` of the matrix is $`(h_{\beta_i - (l - 1 - j)})_j`, so it
+depends on $`\alpha` only through $`\beta_i`, and
 
-* if some `βᵢ` is negative then row `i` vanishes and `s_α = 0`
-  (`TauCeti.SymmetricFunction.schurInt_eq_zero_of_neg`);
-* if two of the `βᵢ` are equal then two rows agree and `s_α = 0`
-  (`TauCeti.SymmetricFunction.schurInt_eq_zero_of_sub_eq`);
-* permuting the `βᵢ` permutes the rows, which multiplies `s_α` by the sign of the permutation
-  (`TauCeti.SymmetricFunction.schurInt_perm`);
-* otherwise the `βᵢ` are distinct natural numbers; a permutation `σ` sorts them into decreasing
-  order, and the sorted sequence `β ∘ σ` is the sequence of beta-numbers
-  `λᵢ + (l - 1 - i)` (`YoungDiagram.betaNumber`) of a unique diagram `λ` with at most `l` rows.
-  Then `s_α = sgn(σ) s_λ` (`TauCeti.SymmetricFunction.schurInt_eq_sign_mul_of_betaNumber` and
-  `TauCeti.SymmetricFunction.exists_schurInt_eq_sign_mul`).
+* if some $`\beta_i` is negative then row $`i` vanishes and $`s_{\alpha} = 0`
+  ({forward}`TauCeti.SymmetricFunction.schurInt_eq_zero_of_neg`);
+* if two of the $`\beta_i` are equal then two rows agree and $`s_{\alpha} = 0`
+  ({forward}`TauCeti.SymmetricFunction.schurInt_eq_zero_of_sub_eq`);
+* permuting the $`\beta_i` permutes the rows, which multiplies $`s_{\alpha}` by the sign of the
+  permutation ({forward}`TauCeti.SymmetricFunction.schurInt_perm`);
+* otherwise the $`\beta_i` are distinct natural numbers; a permutation $`\sigma` sorts them into
+  decreasing order, and the sorted sequence $`\beta \circ \sigma` is the sequence of beta-numbers
+  $`\lambda_i + (l - 1 - i)` ({name}`YoungDiagram.betaNumber`) of a unique diagram $`\lambda` with
+  at most $`l` rows. Then $`s_{\alpha} = \operatorname{sgn}(\sigma) s_{\lambda}`
+  ({forward}`TauCeti.SymmetricFunction.schurInt_eq_sign_mul_of_betaNumber` and
+  {forward}`TauCeti.SymmetricFunction.exists_schurInt_eq_sign_mul`).
 
-Swapping two adjacent entries of `β` gives the relation
-`s_(…, m, n, …) = - s_(…, n - 1, m + 1, …)`
-(`TauCeti.SymmetricFunction.schurInt_update_sub_one_update_add_one`); for instance
-`s_((1,2)) = 0` and `s_((0,2)) = - s_((1,1))`.
+Swapping two adjacent entries of $`\beta` gives the relation
+$`s_{\ldots, m, n, \ldots} = - s_{\ldots, n - 1, m + 1, \ldots}`
+({forward}`TauCeti.SymmetricFunction.schurInt_update_sub_one_update_add_one`); for instance
+$`s_{(1,2)} = 0` and $`s_{(0,2)} = - s_{(1,1)}`.
 
 ## Main definitions
 
-* `TauCeti.SymmetricFunction.schurInt R α`: the Jacobi--Trudi determinant
-  `det (h_(αᵢ - i + j))` of an integer sequence `α : Fin l → ℤ`.
+* $`\operatorname{schurInt}(R, \alpha)`: the Jacobi--Trudi determinant
+  $`\det (h_{\alpha_i - i + j})` of an integer sequence
+  {forward_lean (ns := TauCeti.SymmetricFunction)}`(α : Fin l → ℤ)`.
 
 ## Main results
 
-* `TauCeti.SymmetricFunction.schurInt_rowLen`: for a diagram with at most `l` rows, `s_α` is the
-  Schur function.
-* `TauCeti.SymmetricFunction.linearMap_ext_schurInt`: linear maps out of `Λ_R` agreeing on every
-  `s_α` are equal.
-* `TauCeti.SymmetricFunction.schurInt_perm`: permuting the shifted sequence `β` multiplies `s_α`
-  by the sign.
-* `TauCeti.SymmetricFunction.schurInt_eq_zero_of_neg`,
-  `TauCeti.SymmetricFunction.schurInt_eq_zero_of_sub_eq`: the two vanishing cases.
-* `TauCeti.SymmetricFunction.schurInt_eq_sign_mul_of_betaNumber`,
-  `TauCeti.SymmetricFunction.exists_schurInt_eq_sign_mul`: **the straightening rule**.
-* `TauCeti.SymmetricFunction.schurInt_update_sub_one_update_add_one`: the adjacent exchange
+* {forward}`TauCeti.SymmetricFunction.schurInt_rowLen`: for a diagram with at most $`l` rows,
+  $`s_{\alpha}` is the Schur function.
+* {forward}`TauCeti.SymmetricFunction.linearMap_ext_schurInt`: linear maps out of $`\Lambda_R`
+  agreeing on every $`s_{\alpha}` are equal.
+* {forward}`TauCeti.SymmetricFunction.schurInt_perm`: permuting the shifted sequence $`\beta`
+  multiplies $`s_{\alpha}` by the sign.
+* {forward}`TauCeti.SymmetricFunction.schurInt_eq_zero_of_neg`,
+  {forward}`TauCeti.SymmetricFunction.schurInt_eq_zero_of_sub_eq`: the two vanishing cases.
+* {forward}`TauCeti.SymmetricFunction.schurInt_eq_sign_mul_of_betaNumber`,
+  {forward}`TauCeti.SymmetricFunction.exists_schurInt_eq_sign_mul`: *the straightening rule*.
+* {forward}`TauCeti.SymmetricFunction.schurInt_update_sub_one_update_add_one`: the adjacent exchange
   relation.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
   Section 3, and Section 5, Example 29.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, Definition 2.8.1 and
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, Definition 2.8.1 and
   Exercise 2.9.1.
 -/
 
@@ -84,11 +90,12 @@ section CommRing
 
 variable (R : Type*) [CommRing R] {l : ℕ}
 
-/-- The **Jacobi--Trudi determinant** `s_α = det (h_(αᵢ - i + j))_(0 ≤ i, j < l)` of an integer
-sequence `α = (α₀, …, α_(l-1))`, with `h_m = 0` for `m < 0`. When `α` lists the row lengths of a
-Young diagram with at most `l` rows it is that diagram's Schur function
-(`TauCeti.SymmetricFunction.schurInt_rowLen`); in general it is `0` or a Schur function up to sign,
-by the straightening rule (`TauCeti.SymmetricFunction.exists_schurInt_eq_sign_mul`). -/
+/-- The *Jacobi--Trudi determinant* $`s_{\alpha} = \det (h_{\alpha_i - i + j})_{0 \le i, j < l}` of
+an integer sequence $`\alpha = (\alpha_0, \ldots, \alpha_{l-1})`, with $`h_m = 0` for $`m < 0`. When
+{lean}`α` lists the row lengths of a Young diagram with at most {lean}`l` rows it is that diagram's
+Schur function ({forward}`TauCeti.SymmetricFunction.schurInt_rowLen`); in general it is $`0` or a
+Schur function up to sign, by the straightening rule
+({forward}`TauCeti.SymmetricFunction.exists_schurInt_eq_sign_mul`). -/
 noncomputable def schurInt (α : Fin l → ℤ) : SymmetricFunction R :=
   (Matrix.of fun i j : Fin l => hsymmInt R (α i - (i : ℕ) + (j : ℕ))).det
 
@@ -98,12 +105,12 @@ theorem schurInt_def (α : Fin l → ℤ) :
     schurInt R α = (Matrix.of fun i j : Fin l => hsymmInt R (α i - (i : ℕ) + (j : ℕ))).det :=
   (rfl)
 
-/-- The Jacobi--Trudi determinant of the empty sequence is `1`. -/
+/-- The Jacobi--Trudi determinant of the empty sequence is $`1`. -/
 @[simp]
 theorem schurInt_fin_zero (α : Fin 0 → ℤ) : schurInt R α = 1 :=
   Matrix.det_fin_zero
 
-/-- The Jacobi--Trudi determinant of a sequence of length one is `h_(α₀)`. -/
+/-- The Jacobi--Trudi determinant of a sequence of length one is $`h_{\alpha_0}`. -/
 @[simp]
 theorem schurInt_fin_one (α : Fin 1 → ℤ) : schurInt R α = hsymmInt R (α 0) := by
   simp [schurInt_def]
@@ -117,15 +124,16 @@ theorem map_schurInt {S : Type*} [CommRing S] (f : R →+* S) (α : Fin l → �
   ext i j
   simp
 
-/-- **The Jacobi--Trudi identity**: for a Young diagram `μ` with at most `l` rows, the
-Jacobi--Trudi determinant of its first `l` row lengths is its Schur function `s_μ`. -/
+/-- *The Jacobi--Trudi identity*: for a Young diagram {lean}`μ` with at most {lean}`l` rows, the
+Jacobi--Trudi determinant of its first {lean}`l` row lengths is its Schur function $`s_{\mu}`. -/
 theorem schurInt_rowLen (μ : YoungDiagram) (hμ : μ.colLen 0 ≤ l) :
     schurInt R (fun i : Fin l => (μ.rowLen i : ℤ)) =
       DirectSum.of _ μ.card (stableSchur R (shapePartition μ)) :=
   (of_stableSchur_shapePartition_eq_det_hsymmInt μ hμ).symm
 
-/-- **Extensionality on Jacobi--Trudi determinants**: two `R`-linear maps out of `Λ_R` are equal
-once they agree on every `s_α`, since the Schur functions, which form a basis, are among them. -/
+/-- *Extensionality on Jacobi--Trudi determinants*: two {lean}`R`-linear maps out of $`\Lambda_R`
+are equal once they agree on every $`s_{\alpha}`, since the Schur functions, which form a basis, are
+among them. -/
 theorem linearMap_ext_schurInt {M : Type*} [AddCommMonoid M] [Module R M]
     {f g : SymmetricFunction R →ₗ[R] M}
     (h : ∀ (l : ℕ) (α : Fin l → ℤ), f (schurInt R α) = g (schurInt R α)) : f = g :=
@@ -133,9 +141,10 @@ theorem linearMap_ext_schurInt {M : Type*} [AddCommMonoid M] [Module R M]
     rw [schurBasis_apply, of_stableSchur_eq_det_hsymmInt μ.2 le_rfl, ← schurInt_def]
     exact h _ _
 
-/-- **Permuting the shifted sequence.** Write `βᵢ = αᵢ + l - 1 - i`. Replacing `β` by `β ∘ σ`,
-that is `α` by `i ↦ α (σ i) - σ i + i`, multiplies the Jacobi--Trudi determinant by the sign of
-`σ`: it permutes the rows of the matrix. -/
+/-- *Permuting the shifted sequence.* Write $`\beta_i = \alpha_i + l - 1 - i`. Replacing $`\beta` by
+$`\beta \circ \sigma`, that is {lean}`α` by {lean}`fun i => α (σ i) - (σ i : ℕ) + (i : ℕ)`,
+multiplies the Jacobi--Trudi determinant by the sign of {lean}`σ`: it permutes the rows of the
+matrix. -/
 theorem schurInt_perm (α : Fin l → ℤ) (σ : Perm (Fin l)) :
     schurInt R (fun i => α (σ i) - (σ i : ℕ) + (i : ℕ)) = Perm.sign σ * schurInt R α := by
   rw [schurInt_def, schurInt_def, ← Matrix.det_permute]
@@ -143,22 +152,24 @@ theorem schurInt_perm (α : Fin l → ℤ) (σ : Perm (Fin l)) :
   ext i j
   simp
 
-/-- **A negative shifted entry kills the determinant**: if `βᵢ = αᵢ + l - 1 - i < 0` for some `i`,
-then every entry `h_(αᵢ - i + j)` of row `i` has negative degree, so `s_α = 0`. -/
+/-- *A negative shifted entry kills the determinant*: if $`\beta_i = \alpha_i + l - 1 - i < 0` for
+some {lean}`i`, then every entry $`h_{\alpha_i - i + j}` of row {lean}`i` has negative degree, so
+$`s_{\alpha} = 0`. -/
 theorem schurInt_eq_zero_of_neg (α : Fin l → ℤ) {i : Fin l} (hi : α i + l - 1 - (i : ℕ) < 0) :
     schurInt R α = 0 :=
   Matrix.det_eq_zero_of_row_eq_zero i fun j =>
     hsymmInt_of_neg (by have := j.isLt; omega)
 
-/-- **A repeated shifted entry kills the determinant**: if `βᵢ = βⱼ` for `i ≠ j`, that is
-`αᵢ - i = αⱼ - j`, then rows `i` and `j` agree, so `s_α = 0`. -/
+/-- *A repeated shifted entry kills the determinant*: if $`\beta_i = \beta_j` for $`i \ne j`, that
+is $`\alpha_i - i = \alpha_j - j`, then rows {lean}`i` and {lean}`j` agree, so $`s_{\alpha} = 0`. -/
 theorem schurInt_eq_zero_of_sub_eq (α : Fin l → ℤ) {i j : Fin l} (hij : i ≠ j)
     (h : α i - (i : ℕ) = α j - (j : ℕ)) : schurInt R α = 0 :=
   Matrix.det_zero_of_row_eq hij (funext fun k => by simp [h])
 
-/-- **The straightening rule, sign form.** Write `βᵢ = αᵢ + l - 1 - i`. If a permutation `σ` sorts
-`β` into the beta-numbers `μᵢ + (l - 1 - i)` of a Young diagram `μ` with at most `l` rows, that is
-`β (σ i) = YoungDiagram.betaNumber μ l i`, then `s_α = sgn(σ) s_μ`. -/
+/-- *The straightening rule, sign form.* Write $`\beta_i = \alpha_i + l - 1 - i`. If a permutation
+{lean}`σ` sorts $`\beta` into the beta-numbers $`\mu_i + (l - 1 - i)` of a Young diagram {lean}`μ`
+with at most {lean}`l` rows, that is $`\beta(\sigma(i)) = \operatorname{betaNumber}(\mu, l, i)`
+({name}`YoungDiagram.betaNumber`), then $`s_{\alpha} = \operatorname{sgn}(\sigma) s_{\mu}`. -/
 theorem schurInt_eq_sign_mul_of_betaNumber (α : Fin l → ℤ) (μ : YoungDiagram)
     (hμ : μ.colLen 0 ≤ l) (σ : Perm (Fin l))
     (h : ∀ i, α (σ i) + l - 1 - (σ i : ℕ) = μ.betaNumber l i) :
@@ -173,12 +184,13 @@ theorem schurInt_eq_sign_mul_of_betaNumber (α : Fin l → ℤ) (μ : YoungDiagr
   rw [hα, schurInt_perm (fun i : Fin l => (μ.rowLen i : ℤ)) σ.symm, schurInt_rowLen μ hμ,
     Perm.sign_symm]
 
-/-- **The straightening rule.** Write `βᵢ = αᵢ + l - 1 - i`. If the `βᵢ` are nonnegative and
-pairwise distinct, there are a Young diagram `μ` with at most `l` rows and a permutation `σ`
-sorting `β` into the beta-numbers of `μ`, and then `s_α = sgn(σ) s_μ`. The diagram and the
-permutation are unique (`YoungDiagram.eq_of_betaNumber_eq` and `StrictAnti.perm_eq`). In every
-other case `s_α = 0`, by `TauCeti.SymmetricFunction.schurInt_eq_zero_of_neg` and
-`TauCeti.SymmetricFunction.schurInt_eq_zero_of_sub_eq`. -/
+/-- *The straightening rule.* Write $`\beta_i = \alpha_i + l - 1 - i`. If the $`\beta_i` are
+nonnegative and pairwise distinct, there are a Young diagram $`\mu` with at most {lean}`l` rows and
+a permutation $`\sigma` sorting $`\beta` into the beta-numbers of $`\mu`, and then
+$`s_{\alpha} = \operatorname{sgn}(\sigma) s_{\mu}`. The diagram and the permutation are unique
+({name}`YoungDiagram.eq_of_betaNumber_eq` and {name}`StrictAnti.perm_eq`). In every other case
+$`s_{\alpha} = 0`, by {name}`TauCeti.SymmetricFunction.schurInt_eq_zero_of_neg` and
+{name}`TauCeti.SymmetricFunction.schurInt_eq_zero_of_sub_eq`. -/
 theorem exists_schurInt_eq_sign_mul (α : Fin l → ℤ) (h0 : ∀ i, 0 ≤ α i + l - 1 - (i : ℕ))
     (hinj : Function.Injective fun i => α i - (i : ℕ)) :
     ∃ (μ : YoungDiagram) (σ : Perm (Fin l)), μ.colLen 0 ≤ l ∧
@@ -199,9 +211,10 @@ theorem exists_schurInt_eq_sign_mul (α : Fin l → ℤ) (h0 : ∀ i, 0 ≤ α i
     fun i => by rw [hμβ i, Function.comp_apply, hβα]
   exact ⟨μ, Tuple.sortDesc β, hμ, h, schurInt_eq_sign_mul_of_betaNumber α μ hμ _ h⟩
 
-/-- **The adjacent exchange relation** `s_(…, m, n, …) = - s_(…, n - 1, m + 1, …)`: exchanging
-the shifted entries `βᵢ` and `βⱼ` at adjacent positions `j = i + 1` changes the sign of the
-Jacobi--Trudi determinant. -/
+/-- *The adjacent exchange relation*
+$`s_{\ldots, m, n, \ldots} = - s_{\ldots, n - 1, m + 1, \ldots}`: exchanging the shifted entries
+$`\beta_i` and $`\beta_j` at adjacent positions $`j = i + 1` changes the sign of the Jacobi--Trudi
+determinant. -/
 theorem schurInt_update_sub_one_update_add_one (α : Fin l → ℤ) {i j : Fin l}
     (hij : (j : ℕ) = i + 1) :
     schurInt R (Function.update (Function.update α i (α j - 1)) j (α i + 1)) = -schurInt R α := by

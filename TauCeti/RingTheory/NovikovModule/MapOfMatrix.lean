@@ -8,72 +8,82 @@ module
 public import TauCeti.RingTheory.NovikovModule.KernelMap
 public import TauCeti.RingTheory.NovikovSeries.Topology
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Novikov-linear maps given by matrices of Novikov series
 
-Let each of `S₁ = Σ i, P₁ i` and `S₀ = Σ k, P₀ k` be a finite disjoint union of torsors under a
-commutative group `H` of periods `N : H →+ ℝ`, with equivariant potentials, and fix a reference
-generator in each orbit. An invariant kernel `m : S₁ → S₀ → R`, one that is unchanged when the input
-and the output are translated by the same element, gives a Novikov-linear map of completed
-combinations (`TauCeti.NovikovModule.novikovKernelMap`). In the reference coordinates it is
-multiplication by the matrix whose `(i, k)` entry is the Novikov series of coefficients, in the
-orbit `k`, of the output of `m` at the reference generator of the orbit `i`
-(`TauCeti.NovikovModule.coordinates_kernelMap`).
+Let each of $`S_1 = \Sigma i, P_1 i` and $`S_0 = \Sigma k, P_0 k` be a finite disjoint union of
+torsors under a commutative group $`H` of periods $`N`, an additive group homomorphism from $`H` to
+$`\mathbb{R}`, with equivariant potentials, and fix a reference generator in each orbit. An
+invariant kernel $`m : S_1 \to S_0 \to R`, one that is unchanged when the input and the output are
+translated by the same element, gives a Novikov-linear map of completed combinations
+({name}`TauCeti.NovikovModule.novikovKernelMap`). In the reference coordinates it is multiplication
+by the matrix whose $`(i, k)` entry is the Novikov series of coefficients, in the orbit $`k`, of the
+output of $`m` at the reference generator of the orbit $`i`
+({name}`TauCeti.NovikovModule.coordinates_kernelMap`).
 
-This file constructs the converse. Every matrix `M` of Novikov series is the matrix of an
-invariant kernel (`TauCeti.NovikovModule.mapKernelOfMatrix`): its coefficient on generators in
-the orbits `i` and `k` is the coefficient of `M i k` at the displacement of the output from its
-reference generator minus the displacement of the input. With finitely many orbits this kernel
-obeys a potential bound, so it has a Novikov-linear map
-(`TauCeti.NovikovModule.novikovMapOfMatrix`), given in reference coordinates by
-`cₖ = ∑ᵢ aᵢ Mᵢₖ`. Relative to the reference bases it is Mathlib's `Matrix.toLin` of the transpose
-of `M` (`TauCeti.NovikovModule.novikovMapOfMatrix_eq_toLin`), so it is linear in `M`, composition
-of maps is multiplication of matrices (`TauCeti.NovikovModule.novikovMapOfMatrix_mul`), and the
-identity matrix gives the identity map. The same holds for the kernels themselves: the composite
-of the kernels of two matrices is the kernel of their product
-(`TauCeti.NovikovModule.kernelComp_mapKernelOfMatrix`), whatever the potentials.
+This file constructs the converse. Every matrix $`M` of Novikov series is the matrix of an invariant
+kernel ({forward}`TauCeti.NovikovModule.mapKernelOfMatrix`): its coefficient on generators in the
+orbits $`i` and $`k` is the coefficient of $`M(i, k)` at the displacement of the output from its
+reference generator minus the displacement of the input. With finitely many orbits this kernel obeys
+a potential bound, so it has a Novikov-linear map
+({forward}`TauCeti.NovikovModule.novikovMapOfMatrix`), given in reference coordinates by
+$`c_k = \sum_i a_i M_{ik}`. Relative to the reference bases it is Mathlib's {name}`Matrix.toLin` of
+the transpose of $`M` ({forward}`TauCeti.NovikovModule.novikovMapOfMatrix_eq_toLin`), so it is
+linear in $`M`, composition of maps is multiplication of matrices
+({forward}`TauCeti.NovikovModule.novikovMapOfMatrix_mul`), and the identity matrix gives the
+identity map. The same holds for the kernels themselves: the composite of the kernels of two
+matrices is the kernel of their product
+({forward}`TauCeti.NovikovModule.kernelComp_mapKernelOfMatrix`), whatever the potentials.
 
-This is the one-input counterpart of `TauCeti.NovikovModule.kernelOfMatrix` and
-`TauCeti.NovikovModule.novikovProductOfMatrix`. In Floer theory the generators are capped
-orbits, the entries are the generating series `∑_A #M(x, y; A) e^(-A)` of rigid Floer cylinders
-between reference capped orbits, and the maps are the differentials, continuation maps and chain
-homotopies on the completed complexes. The potential bound of the kernel follows from lower
-period bounds on the entries (`TauCeti.NovikovModule.potential_le_of_mapKernelOfMatrix_ne_zero`),
-which is the form that the energy estimate takes for class-indexed counts.
+This is the one-input counterpart of
+{name (scope := "TauCeti.RingTheory.NovikovModule.Bilinear")}`TauCeti.NovikovModule.kernelOfMatrix`
+and
+{name (scope := "TauCeti.RingTheory.NovikovModule.Bilinear")}`TauCeti.NovikovModule.novikovProductOfMatrix`.
+In Floer theory the generators are capped orbits, the entries are the generating series
+$`\sum_A \#M(x, y; A) e^{-A}` of rigid Floer cylinders between reference capped orbits, and the maps
+are the differentials, continuation maps and chain homotopies on the completed complexes. The
+potential bound of the kernel follows from lower period bounds on the entries
+({forward}`TauCeti.NovikovModule.potential_le_of_mapKernelOfMatrix_ne_zero`), which is the form that
+the energy estimate takes for class-indexed counts.
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.mapKernelOfMatrix`: the invariant one-input kernel with a given matrix
-  of Novikov series.
-* `TauCeti.NovikovModule.novikovMapOfMatrix`: the Novikov-linear map of a finite matrix of
+* {forward}`TauCeti.NovikovModule.mapKernelOfMatrix`: the invariant one-input kernel with a given
+  matrix of Novikov series.
+* {forward}`TauCeti.NovikovModule.novikovMapOfMatrix`: the Novikov-linear map of a finite matrix of
   Novikov series.
 
 ## Main results
 
-* `TauCeti.NovikovModule.coordinates_mapKernelOfMatrix`,
-  `TauCeti.NovikovModule.mapKernelOfMatrix_coordinates`: invariant kernels and matrices of
+* {forward}`TauCeti.NovikovModule.coordinates_mapKernelOfMatrix`,
+  {forward}`TauCeti.NovikovModule.mapKernelOfMatrix_coordinates`: invariant kernels and matrices of
   Novikov series determine each other.
-* `TauCeti.NovikovModule.coordinates_novikovMapOfMatrix`: the matrix formula for the map of a
-  matrix.
-* `TauCeti.NovikovModule.kernelComp_mapKernelOfMatrix`: the composite of the kernels of two
+* {forward}`TauCeti.NovikovModule.coordinates_novikovMapOfMatrix`: the matrix formula for the map of
+  a matrix.
+* {forward}`TauCeti.NovikovModule.kernelComp_mapKernelOfMatrix`: the composite of the kernels of two
   matrices is the kernel of their product.
-* `TauCeti.NovikovModule.mapKernelOfMatrix_vadd_single_mul`,
-  `TauCeti.NovikovModule.novikovMapOfMatrix_vadd_single_mul`: moving the reference generators by
-  `g₁` and `g₀` and multiplying the entries by `e^(g₁ - g₀)` gives the same kernel and map.
-* `TauCeti.NovikovModule.novikovMapOfMatrix_eq_toLin`: the map of a matrix is `Matrix.toLin` of
-  its transpose for the reference bases.
-* `TauCeti.NovikovModule.novikovMapOfMatrix_add`, `TauCeti.NovikovModule.novikovMapOfMatrix_smul`:
-  the map of a matrix is linear in the matrix.
-* `TauCeti.NovikovModule.novikovMapOfMatrix_mul`, `TauCeti.NovikovModule.novikovMapOfMatrix_one`:
-  the map of a product of matrices is the composite of their maps, and the identity matrix gives
-  the identity.
+* {forward}`TauCeti.NovikovModule.mapKernelOfMatrix_vadd_single_mul`,
+  {forward}`TauCeti.NovikovModule.novikovMapOfMatrix_vadd_single_mul`: moving the reference
+  generators by $`g_1` and $`g_0` and multiplying the entries by $`e^{g_1 - g_0}` gives the same
+  kernel and map.
+* {forward}`TauCeti.NovikovModule.novikovMapOfMatrix_eq_toLin`: the map of a matrix is
+  {name}`Matrix.toLin` of its transpose for the reference bases.
+* {forward}`TauCeti.NovikovModule.novikovMapOfMatrix_add`,
+  {forward}`TauCeti.NovikovModule.novikovMapOfMatrix_smul`: the map of a matrix is linear in the
+  matrix.
+* {forward}`TauCeti.NovikovModule.novikovMapOfMatrix_mul`,
+  {forward}`TauCeti.NovikovModule.novikovMapOfMatrix_one`: the map of a product of matrices is the
+  composite of their maps, and the identity matrix gives the identity.
 
 ## References
 
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2, on completed modules over Novikov rings.
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
 -/
 
@@ -96,15 +106,15 @@ section Zero
 
 variable [Zero R] (M : Matrix ι₁ ι₀ (NovikovSeries R H N))
 
-/-- The one-input kernel with a given matrix `M` of Novikov series relative to reference
-generators `r₁` and `r₀`. Its coefficient on generators `p₁` and `p₀` in the orbits `i` and `k` is
-the coefficient of `M i k` at the displacement of `p₀` from `r₀ k` minus the displacement of `p₁`
-from `r₁ i`. -/
+/-- The one-input kernel with a given matrix {lean}`M` of Novikov series relative to reference
+generators {lean}`r₁` and {lean}`r₀`. Its coefficient on generators {lean}`p₁` and {lean}`p₀` in the
+orbits $`i` and $`k` is the coefficient of $`M(i, k)` at the displacement of {lean}`p₀` from
+$`r_0 k` minus the displacement of {lean}`p₁` from $`r_1 i`. -/
 def mapKernelOfMatrix (p₁ : Σ i, P₁ i) (p₀ : Σ k, P₀ k) : R :=
   (M p₁.1 p₀.1).coeff (p₀.2 -ᵥ r₀ p₀.1 - (p₁.2 -ᵥ r₁ p₁.1))
 
-/-- The coefficient of the kernel of a matrix on generators in the orbits `i` and `k` is a
-coefficient of the `(i, k)` entry. -/
+/-- The coefficient of the kernel of a matrix on generators in the orbits {lean}`i` and {lean}`k` is
+a coefficient of the $`(i, k)` entry. -/
 @[simp]
 theorem mapKernelOfMatrix_apply {i : ι₁} {k : ι₀} (p₁ : P₁ i) (p₀ : P₀ k) :
     mapKernelOfMatrix r₁ r₀ M ⟨i, p₁⟩ ⟨k, p₀⟩ = (M i k).coeff (p₀ -ᵥ r₀ k - (p₁ -ᵥ r₁ i)) :=
@@ -118,8 +128,8 @@ theorem mapKernelOfMatrix_vadd (g : H) (i : ι₁) (p₁ : P₁ i) (k : ι₀) (
   simp only [mapKernelOfMatrix_apply, vadd_vsub_assoc, add_sub_add_left_eq_sub]
 
 include hF₁ hF₀ in
-/-- **Every finite matrix of Novikov series has a supported kernel.** With finitely many orbits,
-the kernel of any matrix of Novikov series obeys a potential bound with some constant `C`, since
+/-- *Every finite matrix of Novikov series has a supported kernel.* With finitely many orbits,
+the kernel of any matrix of Novikov series obeys a potential bound with some constant $`C`, since
 the periods of the support of each of the finitely many entries are bounded below. -/
 theorem exists_potential_le_of_mapKernelOfMatrix_ne_zero [Finite ι₁] [Finite ι₀] :
     ∃ C, ∀ p₁ p₀, mapKernelOfMatrix r₁ r₀ M p₁ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + C := by
@@ -141,8 +151,8 @@ variable [Semiring R]
 
 include hF₀ in
 /-- The outputs of the kernel of a matrix are completed combinations: in the output coordinates
-relative to `r₀`, the output at `p₁` is the row `M i · e^u`, where `i` is the orbit of `p₁` and `u`
-is the displacement of `p₁` from its reference generator. -/
+relative to {lean}`r₀`, the output at {lean}`p₁` is the row $`M i \cdot e^u`, where $`i` is the
+orbit of {lean}`p₁` and $`u` is the displacement of {lean}`p₁` from its reference generator. -/
 theorem mapKernelOfMatrix_mem [Finite ι₀] (M : Matrix ι₁ ι₀ (NovikovSeries R H N))
     (p₁ : Σ i, P₁ i) : mapKernelOfMatrix r₁ r₀ M p₁ ∈ NovikovModule R F₀ := by
   have h : mapKernelOfMatrix r₁ r₀ M p₁ = ((coordinates hF₀ r₀).symm fun k =>
@@ -153,9 +163,9 @@ theorem mapKernelOfMatrix_mem [Finite ι₀] (M : Matrix ι₁ ι₀ (NovikovSer
   exact Subtype.property _
 
 include hF₀ in
-/-- The matrix of the kernel of a matrix, relative to the same reference generators, is the
-matrix itself: the output of the kernel at the reference generator of the orbit `i` has the row
-`M i` as its coordinates. -/
+/-- The matrix of the kernel of a matrix, relative to the same reference generators, is the matrix
+itself: the output of the kernel at the reference generator of the orbit {lean}`i` has the row
+{lean}`M i` as its coordinates. -/
 @[simp]
 theorem coordinates_mapKernelOfMatrix [Finite ι₀] (M : Matrix ι₁ ι₀ (NovikovSeries R H N))
     (i : ι₁) (k : ι₀) :
@@ -179,9 +189,9 @@ theorem mapKernelOfMatrix_coordinates [Finite ι₀] {m : (Σ i, P₁ i) → (Σ
     vsub_vadd]
   exact e.symm
 
-/-- **Change of reference generators.** Moving the reference generators to `g₁ i +ᵥ r₁ i` and
-`g₀ k +ᵥ r₀ k`, and multiplying the `(i, k)` entry by the monomial `e^(g₁ i - g₀ k)`, gives the
-same kernel. -/
+/-- *Change of reference generators.* Moving the reference generators to
+{lean}`fun i => g₁ i +ᵥ r₁ i` and {lean}`fun k => g₀ k +ᵥ r₀ k`, and multiplying the $`(i, k)` entry
+by the monomial $`e^{g_1 i - g_0 k}`, gives the same kernel. -/
 theorem mapKernelOfMatrix_vadd_single_mul (M : Matrix ι₁ ι₀ (NovikovSeries R H N))
     (g₁ : ι₁ → H) (g₀ : ι₀ → H) :
     mapKernelOfMatrix (fun i => g₁ i +ᵥ r₁ i) (fun k => g₀ k +ᵥ r₀ k)
@@ -224,8 +234,9 @@ theorem mapKernelOfMatrix_one [DecidableEq ι₁] [DecidableEq (Σ i, P₁ i)] :
   · have h : (⟨i, p₁⟩ : Σ i, P₁ i) ≠ ⟨k, p₀⟩ := fun h ↦ hik (congrArg Sigma.fst h)
     simp [Matrix.one_apply_ne hik, h]
 
-/-- In one orbit `k` of the middle generators, the products of the coefficients of the kernels of
-`A` and `B` are finitely supported, and they add up to the coefficient of `A i k * B k l`. -/
+/-- In one orbit {lean}`k` of the middle generators, the products of the coefficients of the kernels
+of {lean}`A` and {lean}`B` are finitely supported, and they add up to the coefficient of
+{lean}`A i k * B k l`. -/
 private theorem finsum_mapKernelOfMatrix_mul_mapKernelOfMatrix
     (A : Matrix ι₁ ι₀ (NovikovSeries R H N)) (B : Matrix ι₀ ι₂ (NovikovSeries R H N)) {i : ι₁}
     (p₁ : P₁ i) (k : ι₀) {l : ι₂} (p₂ : P₂ l) :
@@ -262,9 +273,9 @@ private theorem finsum_mapKernelOfMatrix_mul_mapKernelOfMatrix
       rw [← huv, add_sub_cancel_left]⟩)
     fun _ _ _ _ h ↦ congrArg Prod.fst h).symm
 
-/-- **Composition of kernels is multiplication of matrices.** The composite of the kernels of
-matrices `A` and `B`, relative to the same reference generators `r₀` in the middle, is the kernel
-of `A * B`. -/
+/-- *Composition of kernels is multiplication of matrices.* The composite of the kernels of matrices
+{lean}`A` and {lean}`B`, relative to the same reference generators {lean}`r₀` in the middle, is the
+kernel of $`A \cdot B`. -/
 @[simp]
 theorem kernelComp_mapKernelOfMatrix [Fintype ι₀] (A : Matrix ι₁ ι₀ (NovikovSeries R H N))
     (B : Matrix ι₀ ι₂ (NovikovSeries R H N)) :
@@ -293,9 +304,9 @@ theorem mapKernelOfMatrix_sub [Ring R] (A B : Matrix ι₁ ι₀ (NovikovSeries 
 end Ring
 
 include hF₁ hF₀ in
-/-- **The potential bound of the kernel of a matrix.** If the `(i, k)` entry of the matrix lies
-in the period filtration at level `F₀(r₀ k) - F₁(r₁ i) - C`, then the kernel obeys the potential
-bound with constant `C`. -/
+/-- *The potential bound of the kernel of a matrix.* If the $`(i, k)` entry of the matrix lies in
+the period filtration at level $`F_0(r_0 k) - F_1(r_1 i) - C`, then the kernel obeys the potential
+bound with constant {lean}`C`. -/
 theorem potential_le_of_mapKernelOfMatrix_ne_zero [AddGroup R]
     {M : Matrix ι₁ ι₀ (NovikovSeries R H N)} {C : ℝ}
     (hM : ∀ i k, M i k ∈ NovikovSeries.periodFiltration R N (F₀ ⟨k, r₀ k⟩ - F₁ ⟨i, r₁ i⟩ - C))
@@ -312,11 +323,11 @@ section Map
 
 variable [CommSemiring R] [Finite ι₁] [Finite ι₀] (M : Matrix ι₁ ι₀ (NovikovSeries R H N))
 
-/-- **The Novikov-linear map of a matrix of Novikov series.** For finitely many orbits and
-reference generators `r₁` and `r₀`, every matrix `M` of Novikov series defines the map of its
-kernel `NovikovModule.mapKernelOfMatrix`, a linear map over the Novikov ring for the module
-structures of `TauCeti.NovikovModule.module`. In the reference coordinates it is
-`cₖ = ∑ᵢ aᵢ Mᵢₖ` (`NovikovModule.coordinates_novikovMapOfMatrix`). -/
+/-- *The Novikov-linear map of a matrix of Novikov series.* For finitely many orbits and reference
+generators {lean}`r₁` and {lean}`r₀`, every matrix {lean}`M` of Novikov series defines the map of
+its kernel {name}`NovikovModule.mapKernelOfMatrix`, a linear map over the Novikov ring for the
+module structures of {name}`TauCeti.NovikovModule.module`. In the reference coordinates it is
+$`c_k = \sum_i a_i M_{ik}` ({forward}`NovikovModule.coordinates_novikovMapOfMatrix`). -/
 def novikovMapOfMatrix :
     letI := module (R := R) hF₁
     letI := module (R := R) hF₀
@@ -334,7 +345,8 @@ theorem novikovMapOfMatrix_apply_val (a : NovikovModule R F₁) (p₀ : Σ k, P�
   rw [novikovMapOfMatrix, novikovKernelMap_apply, kernelMap_apply_val]
 
 /-- The map of a matrix is the kernel map of its kernel, for any potential bound of that kernel.
-Thus the results on kernel maps, such as the shift of potential cutoffs by `C`, apply to it. -/
+Thus the results on kernel maps, such as the shift of potential cutoffs by {lean}`C`, apply to it.
+-/
 theorem novikovMapOfMatrix_eq_kernelMap {C : ℝ}
     (hm : ∀ p₁ p₀, mapKernelOfMatrix r₁ r₀ M p₁ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + C)
     (a : NovikovModule R F₁) :
@@ -342,9 +354,9 @@ theorem novikovMapOfMatrix_eq_kernelMap {C : ℝ}
   ext p₀
   rw [novikovMapOfMatrix_apply_val, kernelMap_apply_val]
 
-/-- **The map of a matrix does not depend on the reference generators.** Moving the reference
-generators to `g₁ i +ᵥ r₁ i` and `g₀ k +ᵥ r₀ k`, and multiplying the `(i, k)` entry by the monomial
-`e^(g₁ i - g₀ k)`, gives the same map. -/
+/-- *The map of a matrix does not depend on the reference generators.* Moving the reference
+generators to {lean}`fun i => g₁ i +ᵥ r₁ i` and {lean}`fun k => g₀ k +ᵥ r₀ k`, and multiplying the
+$`(i, k)` entry by the monomial $`e^{g_1 i - g_0 k}`, gives the same map. -/
 theorem novikovMapOfMatrix_vadd_single_mul (g₁ : ι₁ → H) (g₀ : ι₀ → H) :
     novikovMapOfMatrix hF₁ hF₀ (fun i => g₁ i +ᵥ r₁ i) (fun k => g₀ k +ᵥ r₀ k)
         (Matrix.of fun i k => NovikovSeries.single (g₁ i - g₀ k) 1 * M i k) =
@@ -355,8 +367,8 @@ theorem novikovMapOfMatrix_vadd_single_mul (g₁ : ι₁ → H) (g₀ : ι₀ �
   rw [novikovMapOfMatrix_apply_val, novikovMapOfMatrix_apply_val,
     mapKernelOfMatrix_vadd_single_mul]
 
-/-- **The matrix formula for the map of a matrix.** In the coordinates relative to the reference
-generators, the image of `a` is `cₖ = ∑ᵢ aᵢ Mᵢₖ`. -/
+/-- *The matrix formula for the map of a matrix.* In the coordinates relative to the reference
+generators, the image of {lean}`a` is $`c_k = \sum_i a_i M_{ik}`. -/
 theorem coordinates_novikovMapOfMatrix [Fintype ι₁] (a : NovikovModule R F₁) (k : ι₀) :
     coordinates hF₀ r₀ (novikovMapOfMatrix hF₁ hF₀ r₁ r₀ M a) k =
       ∑ i, coordinates hF₁ r₁ a i * M i k := by
@@ -365,10 +377,10 @@ theorem coordinates_novikovMapOfMatrix [Fintype ι₁] (a : NovikovModule R F₁
     coordinates_kernelMap hF₁ hF₀ _ _ (mapKernelOfMatrix_vadd r₁ r₀ M) r₁ r₀]
   simp only [coordinates_mapKernelOfMatrix]
 
-/-- **The map of a matrix is Mathlib's linear map of its transpose.** Relative to the reference
-bases, the map of `M` sends `eᵢ` to `∑ₖ Mᵢₖ eₖ`, so it is `Matrix.toLin` of the transpose `Mᵀ`.
-Results on `Matrix.toLin`, such as `Matrix.toLin_toMatrix`, apply to it through this
-identification. -/
+/-- *The map of a matrix is Mathlib's linear map of its transpose.* Relative to the reference bases,
+the map of {lean}`M` sends $`e_i` to $`\sum_k M_{ik} e_k`, so it is {name}`Matrix.toLin` of the
+transpose $`M^T`. Results on {name}`Matrix.toLin`, such as {name}`Matrix.toLin_toMatrix`, apply to
+it through this identification. -/
 theorem novikovMapOfMatrix_eq_toLin [Fintype ι₁] [DecidableEq ι₁] :
     letI := module (R := R) hF₁
     letI := module (R := R) hF₀
@@ -407,8 +419,8 @@ theorem novikovMapOfMatrix_smul (c : NovikovSeries R H N)
   have := Fintype.ofFinite ι₁
   simp only [novikovMapOfMatrix_eq_toLin, Matrix.transpose_smul, map_smul]
 
-/-- **Matrix multiplication is composition.** The map of the matrix product `A * B` is the
-composite of the maps of `A` and `B`. -/
+/-- *Matrix multiplication is composition.* The map of the matrix product $`A \cdot B` is the
+composite of the maps of {lean}`A` and {lean}`B`. -/
 theorem novikovMapOfMatrix_mul [Fintype ι₀] [Finite ι₂] (A : Matrix ι₁ ι₀ (NovikovSeries R H N))
     (B : Matrix ι₀ ι₂ (NovikovSeries R H N)) :
     novikovMapOfMatrix hF₁ hF₂ r₁ r₂ (A * B) =

@@ -9,6 +9,8 @@ public import TauCeti.RingTheory.LocalRing.ResidueField.Fiber.Length
 public import TauCeti.RingTheory.Norm.FiniteAlgebra
 public import TauCeti.RingTheory.Norm.Projective
 
+set_option doc.verso true
+
 /-!
 # Specialization of norms in affine fibres
 
@@ -18,8 +20,9 @@ local rings of the fibre. For a finite projective algebra, this is the specializ
 in the base ring.
 
 The specialization formula adapts AxiomMath/Mordell at revision
-`5678849972bbad0fb58362c61b553f413a33c86a`,
-`Mordell/AlgebraicGeometry/Norm/FibreValues.lean`, lines 251–299 (Apache 2.0).
+[5678849972bbad0fb58362c61b553f413a33c86a](https://github.com/AxiomMath/Mordell/commit/5678849972bbad0fb58362c61b553f413a33c86a),
+[Mordell/AlgebraicGeometry/Norm/FibreValues.lean](https://github.com/AxiomMath/Mordell/blob/5678849972bbad0fb58362c61b553f413a33c86a/Mordell/AlgebraicGeometry/Norm/FibreValues.lean#L251-L299),
+lines 251–299 (Apache 2.0).
 -/
 
 public section

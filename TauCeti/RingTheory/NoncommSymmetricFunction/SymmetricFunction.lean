@@ -9,32 +9,37 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Stable.HopfAlgebra
 public import TauCeti.RingTheory.NoncommSymmetricFunction.HopfAlgebra
 import TauCeti.Algebra.HopfAlgebra.Basic
 import TauCeti.Algebra.Ring.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection of the noncommutative symmetric functions onto the symmetric functions
 
-Over a commutative ring `R`, sending the noncommutative complete homogeneous function `H_n` to the
-complete homogeneous symmetric function `h_n` defines a surjective morphism of bialgebras
-`π : NSym → Λ_R`, which forgets the order of the factors. It commutes with the antipodes, and so
-sends the noncommutative elementary function `E_n` to the elementary symmetric function `e_n`.
+Over a commutative ring $`R`, sending the noncommutative complete homogeneous function $`H_n` to the
+complete homogeneous symmetric function $`h_n` defines a surjective morphism of bialgebras
+$`\pi : \operatorname{NSym} \to \Lambda_R`, which forgets the order of the factors. It commutes with
+the antipodes, and so sends the noncommutative elementary function $`E_n` to the elementary
+symmetric function $`e_n`.
 
 ## Main definitions
 
-* `TauCeti.NoncommSymmetricFunction.toSymmetricFunction R`: the bialgebra morphism
-  `π : NSym → Λ_R` with `π(H_n) = h_n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.toSymmetricFunction` $`R`: the bialgebra morphism
+  $`\pi : \operatorname{NSym} \to \Lambda_R` with $`\pi(H_n) = h_n`.
 
 ## Main results
 
-* `TauCeti.NoncommSymmetricFunction.toSymmetricFunction_hsymm`: `π(H_n) = h_n`.
-* `TauCeti.NoncommSymmetricFunction.toSymmetricFunction_esymm`: `π(E_n) = e_n`.
-* `TauCeti.NoncommSymmetricFunction.toSymmetricFunction_hsymmComposition`: `π(H_α) = h_α`.
-* `TauCeti.NoncommSymmetricFunction.toSymmetricFunction_surjective`: `π` is surjective.
+* {forward}`TauCeti.NoncommSymmetricFunction.toSymmetricFunction_hsymm`: $`\pi(H_n) = h_n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.toSymmetricFunction_esymm`: $`\pi(E_n) = e_n`.
+* {forward}`TauCeti.NoncommSymmetricFunction.toSymmetricFunction_hsymmComposition`:
+  $`\pi(H_{\alpha}) = h_{\alpha}`.
+* {forward}`TauCeti.NoncommSymmetricFunction.toSymmetricFunction_surjective`: $`\pi` is surjective.
 
 ## References
 
 * I. M. Gelfand, D. Krob, A. Lascoux, B. Leclerc, V. S. Retakh and J.-Y. Thibon,
-  *Noncommutative symmetric functions*, Adv. Math. 112 (1995), 218–348, §3.
-* D. Grinberg and V. Reiner, *Hopf algebras in combinatorics*, arXiv:1409.8356, §5.4.
+  _Noncommutative symmetric functions_, Adv. Math. 112 (1995), 218–348, §3.
+* D. Grinberg and V. Reiner, _Hopf algebras in combinatorics_, arXiv:1409.8356, §5.4.
 -/
 
 public section
@@ -53,9 +58,9 @@ private theorem lift_hsymm_eq_of_stableHsymm (n : ℕ) :
       DirectSum.of _ n (stableHsymm R n) :=
   lift_hsymm (fun n => DirectSum.of _ n (stableHsymm R n)) (by simp) n
 
-/-- **The projection `π : NSym → Λ_R`**: the morphism of bialgebras sending the noncommutative
-complete homogeneous function `H_n` to the complete homogeneous symmetric function `h_n`
-(`TauCeti.NoncommSymmetricFunction.toSymmetricFunction_hsymm`). -/
+/-- *The projection $`\pi : \operatorname{NSym} \to \Lambda_R`*: the morphism of bialgebras sending
+the noncommutative complete homogeneous function $`H_n` to the complete homogeneous symmetric
+function $`h_n` ({forward}`TauCeti.NoncommSymmetricFunction.toSymmetricFunction_hsymm`). -/
 noncomputable def toSymmetricFunction : NoncommSymmetricFunction R →ₐc[R] SymmetricFunction R :=
   .ofAlgHom (lift fun r => DirectSum.of _ (r + 1) (stableHsymm R (r + 1)))
     (algHom_ext fun r => by
@@ -65,14 +70,14 @@ noncomputable def toSymmetricFunction : NoncommSymmetricFunction R →ₐc[R] Sy
         Algebra.TensorProduct.map_tmul, lift_hsymm_eq_of_stableHsymm]
       exact (SymmetricFunction.comul_of_stableHsymm R (r + 1)).symm)
 
-/-- **`π(H_n) = h_n`**, including `π(H₀) = 1`. -/
+/-- *$`\pi(H_n) = h_n`*, including $`\pi(H_0) = 1`. -/
 @[simp]
 theorem toSymmetricFunction_hsymm (n : ℕ) :
     toSymmetricFunction R (hsymm R n) = DirectSum.of _ n (stableHsymm R n) :=
   lift_hsymm_eq_of_stableHsymm R n
 
-/-- **`π(E_n) = e_n`**: the projection sends the noncommutative elementary function `E_n` to the
-elementary symmetric function `e_n`. -/
+/-- *$`\pi(E_n) = e_n`*: the projection sends the noncommutative elementary function $`E_n` to the
+elementary symmetric function $`e_n`. -/
 @[simp]
 theorem toSymmetricFunction_esymm (n : ℕ) :
     toSymmetricFunction R (esymm R n) = DirectSum.of _ n (stableEsymm R n) := by
@@ -82,8 +87,9 @@ theorem toSymmetricFunction_esymm (n : ℕ) :
   simpa only [neg_one_pow_mul_neg_one_pow_mul] using
     congrArg ((-1 : SymmetricFunction R) ^ n * ·) h
 
-/-- **`π(H_α) = h_α`**: the projection sends the ordered product `H_α = H_(α₀) H_(α₁) ⋯` to the
-product `h_α = h_(α₀) h_(α₁) ⋯` of complete homogeneous symmetric functions. -/
+/-- *$`\pi(H_{\alpha}) = h_{\alpha}`*: the projection sends the ordered product
+$`H_{\alpha} = H_{\alpha_0} H_{\alpha_1} \cdots` to the product
+$`h_{\alpha} = h_{\alpha_0} h_{\alpha_1} \cdots` of complete homogeneous symmetric functions. -/
 @[simp]
 theorem toSymmetricFunction_hsymmComposition {n : ℕ} (α : Composition n) :
     toSymmetricFunction R (hsymmComposition R α) =
@@ -92,7 +98,8 @@ theorem toSymmetricFunction_hsymmComposition {n : ℕ} (α : Composition n) :
     List.prod_ofFn]
   simp [Function.comp_def]
 
-/-- **The projection `π : NSym → Λ_R` is surjective**, since the `h_n` generate `Λ_R`. -/
+/-- *The projection $`\pi : \operatorname{NSym} \to \Lambda_R` is surjective*, since the $`h_n`
+generate $`\Lambda_R`. -/
 theorem toSymmetricFunction_surjective : Function.Surjective (toSymmetricFunction R) := by
   have h := congrArg (Subalgebra.map (toSymmetricFunction R : NoncommSymmetricFunction R →ₐ[R]
       SymmetricFunction R))

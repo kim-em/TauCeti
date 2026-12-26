@@ -8,20 +8,23 @@ module
 public import Mathlib.RingTheory.Ideal.Operations
 public import TauCeti.RingTheory.Nilpotent.Exp.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite exponentials and ideals
 
 Finite exponentials of elements of an ideal are congruent to one modulo the
 ideal, as are products of such exponentials. These arguments apply to left
 ideals in associative rational algebras, without commutativity or topology.
-If the ideal has vanishing `n`-th power, the difference from one of a product of
-two such exponentials also has vanishing `n`-th power.
+If the ideal has vanishing $`n`-th power, the difference from one of a product of
+two such exponentials also has vanishing $`n`-th power.
 
-The ideal membership follows from `IsNilpotent.exists_commute_mul_eq_exp_sub_one`.
+The ideal membership follows from {name}`IsNilpotent.exists_commute_mul_eq_exp_sub_one`.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`2f6cbcc81315ba2d32fd3e4bfc4c592476cf5471`,
-`Mei/RingTheory/Nilpotent/Exp.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+2f6cbcc81315ba2d32fd3e4bfc4c592476cf5471,
+[Mei/RingTheory/Nilpotent/Exp.lean](https://github.com/yuma-mizuno-lean/Mei/blob/2f6cbcc81315ba2d32fd3e4bfc4c592476cf5471/Mei/RingTheory/Nilpotent/Exp.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -50,7 +53,7 @@ theorem exp_mul_exp_sub_one_mem {a b : A} (ha : a ∈ I) (hb : b ∈ I)
   exact I.add_mem (I.mul_mem_left _ (I.exp_sub_one_mem hb hnb)) (I.exp_sub_one_mem ha hna)
 
 /-- The difference from one of a product of finite exponentials of elements of a left ideal
-has vanishing `n`-th power whenever the ideal does. -/
+has vanishing {lean}`n`-th power whenever the ideal does. -/
 theorem exp_mul_exp_sub_one_pow_eq_zero {n : ℕ} (hI : I ^ n = ⊥)
     {x y : A} (hx : x ∈ I) (hy : y ∈ I) :
     (IsNilpotent.exp x * IsNilpotent.exp y - 1) ^ n = 0 := by

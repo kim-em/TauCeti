@@ -8,34 +8,38 @@ module
 public import TauCeti.LinearAlgebra.Graded.LinearMap
 public import TauCeti.RingTheory.NovikovModule.KernelMap
 public import Mathlib.LinearAlgebra.Finsupp.Supported
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps of finite combinations given by kernels with finite rows
 
-Let `m : S₁ → S₀ → R` be a kernel whose rows `m p` are finite combinations. It acts on finite
-combinations of generators by `a ↦ ∑ₚ a(p) m(p, ·)` (`TauCeti.NovikovModule.finsuppKernelMap`).
-This is the uncompleted counterpart of `TauCeti.NovikovModule.kernelMap`, and needs no potential
-bound. Composites of these maps are given by composites of kernels
-(`TauCeti.NovikovModule.finsuppKernelMap_comp`), a kernel of degree `c` for integer degrees on
-the generators gives a map homogeneous of degree `c`
-(`TauCeti.NovikovModule.isHomogeneous_finsuppKernelMap`), and a kernel homotopy between two
+Let $`m : S_1 \to S_0 \to R` be a kernel whose rows $`m(p)` are finite combinations. It acts on
+finite combinations of generators by $`a \mapsto \sum_p a(p)\, m(p, \cdot)`
+({forward}`TauCeti.NovikovModule.finsuppKernelMap`). This is the uncompleted counterpart of
+{name}`TauCeti.NovikovModule.kernelMap`, and needs no potential bound. Composites of these maps are
+given by composites of kernels ({forward}`TauCeti.NovikovModule.finsuppKernelMap_comp`), a kernel of
+degree $`c` for integer degrees on the generators gives a map homogeneous of degree $`c`
+({forward}`TauCeti.NovikovModule.isHomogeneous_finsuppKernelMap`), and a kernel homotopy between two
 kernels gives a chain homotopy between their maps
-(`TauCeti.NovikovModule.finsuppKernelMap_sub_finsuppKernelMap`).
+({forward}`TauCeti.NovikovModule.finsuppKernelMap_sub_finsuppKernelMap`).
 
 ## Main definitions
 
-* `TauCeti.NovikovModule.finsuppKernelMap`: the map of finite combinations given by a kernel with
-  finite rows.
+* {forward}`TauCeti.NovikovModule.finsuppKernelMap`: the map of finite combinations given by a
+  kernel with finite rows.
 
 ## Main results
 
-* `TauCeti.NovikovModule.finsuppKernelMap_comp`: composition of maps is composition of kernels.
-* `TauCeti.NovikovModule.finsuppKernelMap_add`, `TauCeti.NovikovModule.finsuppKernelMap_zero`:
-  the map is additive in the kernel.
-* `TauCeti.NovikovModule.isHomogeneous_finsuppKernelMap`: a kernel of degree `c` gives a map of
-  degree `c`.
-* `TauCeti.NovikovModule.finsuppKernelMap_sub_finsuppKernelMap`: a kernel homotopy between two
-  kernels gives a chain homotopy between their maps.
+* {forward}`TauCeti.NovikovModule.finsuppKernelMap_comp`: composition of maps is composition of
+  kernels.
+* {forward}`TauCeti.NovikovModule.finsuppKernelMap_add`,
+  {forward}`TauCeti.NovikovModule.finsuppKernelMap_zero`: the map is additive in the kernel.
+* {forward}`TauCeti.NovikovModule.isHomogeneous_finsuppKernelMap`: a kernel of degree $`c` gives a
+  map of degree $`c`.
+* {forward}`TauCeti.NovikovModule.finsuppKernelMap_sub_finsuppKernelMap`: a kernel homotopy between
+  two kernels gives a chain homotopy between their maps.
 -/
 
 public section
@@ -52,9 +56,9 @@ section FinsuppKernelMap
 
 variable {R S₁ S₂ S₀ : Type*} [Semiring R]
 
-/-- The map of finite combinations given by a kernel `m` whose rows are finite combinations: it
-sends `a` to `∑ₚ a(p) m(p, ·)`, and in particular the generator `p` to the row `m p`
-(`TauCeti.NovikovModule.finsuppKernelMap_single`). -/
+/-- The map of finite combinations given by a kernel {lean}`m` whose rows are finite combinations:
+it sends $`a` to $`\sum_p a(p)\, m(p, \cdot)`, and in particular the generator $`p` to the row
+$`m(p)` ({forward}`TauCeti.NovikovModule.finsuppKernelMap_single`). -/
 def finsuppKernelMap (m : S₁ → S₀ → R) (hm : ∀ p, (support (m p)).Finite) :
     (S₁ →₀ R) →ₗ[R] (S₀ →₀ R) :=
   Finsupp.linearCombination R fun p ↦ Finsupp.ofSupportFinite (m p) (hm p)
@@ -67,7 +71,7 @@ theorem finsuppKernelMap_single (p : S₁) (r : R) :
     finsuppKernelMap m hm (Finsupp.single p r) = r • Finsupp.ofSupportFinite (m p) (hm p) :=
   Finsupp.linearCombination_single R r p
 
-/-- The coefficient of `q` in the image of `a` is `∑ₚ a(p) m(p, q)`. -/
+/-- The coefficient of {lean}`q` in the image of {lean}`a` is $`\sum_p a(p)\, m(p, q)`. -/
 theorem finsuppKernelMap_apply (a : S₁ →₀ R) (q : S₀) :
     finsuppKernelMap m hm a q = ∑ᶠ p, a p * m p q := by
   rw [finsuppKernelMap, Finsupp.linearCombination_apply, Finsupp.sum, sum_apply]
@@ -75,7 +79,7 @@ theorem finsuppKernelMap_apply (a : S₁ →₀ R) (q : S₀) :
   exact (finsum_eq_sum_of_support_subset _ fun p hp ↦ Finsupp.mem_support_iff.2
     (left_ne_zero_of_mul (Function.mem_support.1 hp))).symm
 
-/-- **Composition of maps is composition of kernels.** -/
+/-- *Composition of maps is composition of kernels.* -/
 theorem finsuppKernelMap_comp {m' : S₀ → S₂ → R} (hm' : ∀ p, (support (m' p)).Finite) :
     finsuppKernelMap m' hm' ∘ₗ finsuppKernelMap m hm =
       finsuppKernelMap (kernelComp m m') fun _ ↦ finite_support_kernelComp (hm _) hm' := by
@@ -84,7 +88,7 @@ theorem finsuppKernelMap_comp {m' : S₀ → S₂ → R} (hm' : ∀ p, (support 
     smul_apply, smul_apply, finsuppKernelMap_apply]
   simp only [Finsupp.ofSupportFinite_coe, kernelComp_apply]
 
-/-- **Composition of maps is composition of kernels**, on a finite combination. -/
+/-- *Composition of maps is composition of kernels*, on a finite combination. -/
 theorem finsuppKernelMap_finsuppKernelMap {m' : S₀ → S₂ → R}
     (hm' : ∀ p, (support (m' p)).Finite) (a : S₁ →₀ R) :
     finsuppKernelMap m' hm' (finsuppKernelMap m hm a) =
@@ -119,8 +123,8 @@ theorem finsuppKernelMap_ite_eq [DecidableEq S₁] :
   refine Finsupp.lhom_ext fun p r ↦ Finsupp.ext fun q ↦ ?_
   simp [Finsupp.ofSupportFinite_coe, Finsupp.single_apply, eq_comm]
 
-/-- A kernel of degree `c` sends finite combinations of generators of degree `a` to finite
-combinations of generators of degree `a + c`. -/
+/-- A kernel of degree {lean}`c` sends finite combinations of generators of degree {lean}`a` to
+finite combinations of generators of degree $`a + c`. -/
 theorem isHomogeneous_finsuppKernelMap {d₁ : S₁ → ℤ} {d₀ : S₀ → ℤ} {c : ℤ}
     (hmd : ∀ p q, m p q ≠ 0 → d₀ q = d₁ p + c) :
     LinearMap.IsHomogeneous (finsuppKernelMap m hm)
@@ -145,9 +149,10 @@ section Sub
 variable {R S₁ S₀ : Type*} [Ring R] {m m' k : S₁ → S₀ → R} {δ₁ : S₁ → S₁ → R}
   {δ₀ : S₀ → S₀ → R}
 
-/-- **Chain homotopies from kernel homotopies.** If a kernel `k` is a kernel homotopy between
-kernels `m` and `m'`, `m - m' = k δ₀ + δ₁ k` as composite kernels, then its map is a homotopy
-between their maps on finite combinations: `m a - m' a = δ₀ (k a) + k (δ₁ a)`. -/
+/-- *Chain homotopies from kernel homotopies.* If a kernel {lean}`k` is a kernel homotopy between
+kernels {lean}`m` and {lean}`m'`, $`m - m' = k \delta_0 + \delta_1 k` as composite kernels, then its
+map is a homotopy between their maps on finite combinations:
+$`m(a) - m'(a) = \delta_0(k(a)) + k(\delta_1(a))`. -/
 theorem finsuppKernelMap_sub_finsuppKernelMap (hm : ∀ p, (support (m p)).Finite)
     (hm' : ∀ p, (support (m' p)).Finite) (hk : ∀ p, (support (k p)).Finite)
     (hδ₁ : ∀ p, (support (δ₁ p)).Finite) (hδ₀ : ∀ p, (support (δ₀ p)).Finite)

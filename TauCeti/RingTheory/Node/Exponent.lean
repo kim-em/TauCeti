@@ -11,48 +11,53 @@ public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
 public import Mathlib.RingTheory.RingHom.Flat
 import TauCeti.RingTheory.FittingIdeal.KaehlerDifferential
 import TauCeti.RingTheory.Kaehler.UnramifiedBase
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponent of an étale local node chart
 
-Let `S` be an `R`-algebra and `q` a prime of `S` in the singular locus
-`Sing = Spec S ⧸ Fitt₁(Ω[S⁄R])`. The ideal of `R` cut out at `q` by the singular locus is the
-kernel of `R → 𝒪_{Sing, q}`, which is
+Let $`S` be an $`R`-algebra and $`q` a prime of $`S` in the singular locus
+$`\operatorname{Sing} = \operatorname{Spec} S / \operatorname{Fitt}_1(\Omega[S/R])`. The ideal of
+$`R` cut out at $`q` by the singular locus is the kernel of
+$`R \to \mathcal{O}_{\operatorname{Sing}, q}`, which is
 
-  `((Fitt₁(Ω[S⁄R])).map (S → S_q)).comap (R → S_q)`.
+  the preimage under $`R \to S_q` of the extension of $`\operatorname{Fitt}_1(\Omega[S/R])` along
+  $`S \to S_q`.
 
-It depends only on `S` and `q`. This file shows that it can be read off from any étale local
-chart of `S` at `q` in the shape of the local normal form of a node: if an étale neighbourhood
-`T` of `q` maps étale to the node chart `R'[u, v] ⧸ (uv - a)` over a local, formally unramified
-and faithfully flat extension `R'` of `R`, sending the point above `q` to the origin over the
-closed point of `R'`, then the ideal is `(a)`.
+It depends only on $`S` and $`q`. This file shows that it can be read off from any étale local
+chart of $`S` at $`q` in the shape of the local normal form of a node: if an étale neighbourhood
+$`T` of $`q` maps étale to the node chart $`R'[u, v] / (uv - a)` over a local, formally unramified
+and faithfully flat extension $`R'` of $`R`, sending the point above $`q` to the origin over the
+closed point of $`R'`, then the ideal is $`(a)`.
 
-Over a discrete valuation ring `R` with uniformizer `π`, the local normal form gives such charts
-with `a = 0` or `a = πⁿ` and `n > 0`
-(`Algebra.Presentation.exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing`). The ideals
-`(πⁿ)` are pairwise distinct and nonzero, so the exponent `n`, and whether `a = 0`, is an
-invariant of the point `q`: every étale local chart of `S` at `q` has the same exponent.
-The chart `R[u, v] ⧸ (uv - πⁿ)` itself has exponent `n` at its origin. Over a ramified extension
-`R''` with uniformizer `ϖ` and `π = ϖ²`, which the local normal form excludes, its base change
-is the chart `uv = ϖ²ⁿ` of exponent `2n`, so the exponent is attached to the étale chart and
-changes under ramified base change.
+Over a discrete valuation ring $`R` with uniformizer $`\pi`, the local normal form gives such charts
+with $`a = 0` or $`a = \pi^n` and $`n > 0`
+({name (scope := "TauCeti.RingTheory.Node.LocalNormalForm")}`Algebra.Presentation.exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing`).
+The ideals $`(\pi^n)` are pairwise distinct and nonzero, so the exponent $`n`, and whether $`a = 0`,
+is an invariant of the point $`q`: every étale local chart of $`S` at $`q` has the same exponent.
+The chart $`R[u, v] / (uv - \pi^n)` itself has exponent $`n` at its origin. Over a ramified
+extension $`R''` with uniformizer $`\varpi` and $`\pi = \varpi^2`, which the local normal form
+excludes, its base change is the chart $`uv = \varpi^{2n}` of exponent $`2n`, so the exponent is
+attached to the étale chart and changes under ramified base change.
 
-The proof computes the ideal on the chart `R'[u, v] ⧸ (uv - a)` itself, whose singular locus is
-`R' ⧸ (a)` (`TauCeti.NodeAlgebra.jacobianQuotientEquiv`), and transports it along the étale
+The proof computes the ideal on the chart $`R'[u, v] / (uv - a)` itself, whose singular locus is
+$`R' / (a)` ({name}`TauCeti.NodeAlgebra.jacobianQuotientEquiv`), and transports it along the étale
 maps. The first Fitting ideal of the differentials is compatible with formally étale maps of
 the source and with formally unramified changes of the base, and the local homomorphisms
 between the localizations are faithfully flat, so the ideal does not change.
 
 ## Main results
 
-* `TauCeti.NodeAlgebra.comap_map_fittingIdeal_localization_eq_span`: on the chart
-  `R[u, v] ⧸ (uv - a)` over a local ring `R`, at a point of the singular locus over the closed
-  point, the ideal is `(a)`.
-* `TauCeti.NodeAlgebra.comap_map_fittingIdeal_localization_eq_span_of_etale`: the same ideal for
-  an algebra with an étale local node chart.
-* `TauCeti.NodeAlgebra.comap_map_fittingIdeal_localization_eq_span_pow_iff`: for an étale local
-  chart `uv = πⁿ` with `π` a nonzero nonunit, `n` is the unique `m` for which the ideal is
-  `(πᵐ)`; so all such charts at the same point have the same exponent.
+* {forward}`TauCeti.NodeAlgebra.comap_map_fittingIdeal_localization_eq_span`: on the chart
+  $`R[u, v] / (uv - a)` over a local ring $`R`, at a point of the singular locus over the closed
+  point, the ideal is $`(a)`.
+* {forward}`TauCeti.NodeAlgebra.comap_map_fittingIdeal_localization_eq_span_of_etale`: the same
+  ideal for an algebra with an étale local node chart.
+* {forward}`TauCeti.NodeAlgebra.comap_map_fittingIdeal_localization_eq_span_pow_iff`: for an étale
+  local chart $`uv = \pi^n` with $`\pi` a nonzero nonunit, $`n` is the unique $`m` for which the
+  ideal is $`(\pi^m)`; so all such charts at the same point have the same exponent.
 
 ## References
 
@@ -70,8 +75,9 @@ namespace TauCeti.NodeAlgebra
 
 variable {R : Type*} [CommRing R]
 
-/-- On the node chart `R[u, v] ⧸ (uv - a)` over a local ring `R`, at a point `P` of the singular
-locus lying over the closed point, the ideal of `R` cut out by the singular locus is `(a)`. -/
+/-- On the node chart $`R[u, v] / (uv - a)` over a local ring {lean}`R`, at a point {lean}`P` of the
+singular locus lying over the closed point, the ideal of {lean}`R` cut out by the singular locus is
+$`(a)`. -/
 theorem comap_map_fittingIdeal_localization_eq_span [IsLocalRing R] (a : R)
     (P : Ideal (NodeAlgebra R a)) [P.IsPrime]
     (hP : fittingIdeal (NodeAlgebra R a) Ω[NodeAlgebra R a⁄R] 1 ≤ P)
@@ -111,12 +117,13 @@ theorem comap_map_fittingIdeal_localization_eq_span [IsLocalRing R] (a : R)
     rw [← coord_zero_mul_coord_one]
     exact Ideal.mul_mem_right _ _ (coord_mem_jacobianIdeal a 0)
 
-/-- **The singular locus at a point with an étale local node chart.** Let `R'` be a local,
-formally unramified and faithfully flat `R`-algebra, let `T` be a flat, formally étale
-`S`-algebra which is also an `R'`-algebra, and let `φ : R'[u, v] ⧸ (uv - a) → T` be a flat,
-formally étale `R'`-algebra map for some `a ∈ R`. If a prime `Q` of `T` lies over the closed point
-of `R'` and contains the images of both coordinates, then the ideal of `R` cut out by the singular
-locus of `S` at the prime `q = Q ∩ S` is `(a)`. -/
+/-- *The singular locus at a point with an étale local node chart.* Let {lean}`R'` be a local,
+formally unramified and faithfully flat {lean}`R`-algebra, let {lean}`T` be a flat, formally étale
+{lean}`S`-algebra which is also an {lean}`R'`-algebra, and let
+$`\varphi : R'[u, v] / (uv - a) \to T` be a flat, formally étale {lean}`R'`-algebra map for some
+$`a \in R`. If a prime {lean}`Q` of {lean}`T` lies over the closed point of {lean}`R'` and contains
+the images of both coordinates, then the ideal of {lean}`R` cut out by the singular locus of
+{lean}`S` at the prime $`q = Q \cap S` is $`(a)`. -/
 theorem comap_map_fittingIdeal_localization_eq_span_of_etale {R' S T : Type*} [CommRing R']
     [CommRing S] [CommRing T] [Algebra R R'] [Algebra.FormallyUnramified R R']
     [Module.FaithfullyFlat R R'] [IsLocalRing R'] [Algebra R S] [Module.Finite S Ω[S⁄R]]
@@ -155,12 +162,13 @@ theorem comap_map_fittingIdeal_localization_eq_span_of_etale {R' S T : Type*} [C
     comap_map_fittingIdeal_localization_eq_span _ _ hP hPR,
     ← Set.image_singleton, ← Ideal.map_span, Ideal.comap_map_eq_self_of_faithfullyFlat]
 
-/-- **The exponent of an étale local node chart is an invariant of the point.** Let `π` be a
-nonzero nonunit of a domain `R`. Suppose that `S` has at the prime `q = Q ∩ S` an étale local
-chart `uv = πⁿ` over `R'`, as in `comap_map_fittingIdeal_localization_eq_span_of_etale`. Then `n`
-is the unique `m` such that the singular locus of `S` cuts out the ideal `(πᵐ)` of `R` at `q`. In
-particular, any two such charts of `S` at `q`, over possibly different extensions `R'`, have the
-same exponent. -/
+/-- *The exponent of an étale local node chart is an invariant of the point.* Let {lean}`π` be a
+nonzero nonunit of a domain {lean}`R`. Suppose that {lean}`S` has at the prime $`q = Q \cap S` an
+étale local chart $`uv = \pi^n` over {lean}`R'`, as in
+{name}`comap_map_fittingIdeal_localization_eq_span_of_etale`. Then {lean}`n` is the unique {lean}`m`
+such that the singular locus of {lean}`S` cuts out the ideal $`(\pi^m)` of {lean}`R` at {lean}`q`.
+In particular, any two such charts of {lean}`S` at {lean}`q`, over possibly different extensions
+{lean}`R'`, have the same exponent. -/
 theorem comap_map_fittingIdeal_localization_eq_span_pow_iff [IsDomain R] {π : R}
     (hπ₀ : π ≠ 0) (hπ : ¬IsUnit π) {R' S T : Type*} [CommRing R'] [CommRing S] [CommRing T]
     [Algebra R R'] [Algebra.FormallyUnramified R R'] [Module.FaithfullyFlat R R'] [IsLocalRing R']

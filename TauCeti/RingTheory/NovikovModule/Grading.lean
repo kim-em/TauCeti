@@ -8,6 +8,9 @@ module
 public import TauCeti.RingTheory.NovikovModule.Bilinear
 public import TauCeti.RingTheory.NovikovSeries.Grading
 public import TauCeti.Algebra.Ring.NegOnePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous completed combinations and supported products
@@ -18,36 +21,38 @@ completion. In torsor coordinates the degree of a coefficient is the total degre
 degree of the reference lift. Consequently changing reference lifts preserves total degree,
 and homogeneous Novikov scalars act by adding their degree.
 
-The homogeneous component `TauCeti.NovikovModule.homogeneousComponent R F d k` keeps the
-coefficients at generators of degree `k`; it is a linear projection onto the piece of degree `k`
-that vanishes on the pieces of every other degree. It is the analogue for completed combinations
-of Mathlib's `MvPowerSeries.homogeneousComponent`.
+The homogeneous component {forward}`TauCeti.NovikovModule.homogeneousComponent` applied to $`R`,
+$`F`, $`d` and $`k` keeps the coefficients at generators of degree $`k`; it is a linear projection
+onto the piece of degree $`k` that vanishes on the pieces of every other degree. It is the analogue
+for completed combinations of Mathlib's
+{name (scope := "Mathlib.RingTheory.MvPowerSeries.Order")}`MvPowerSeries.homogeneousComponent`.
 
 A supported kernel with a fixed degree shift extends to a map with that same shift on homogeneous
 completed combinations, and likewise a supported bilinear kernel extends to a product with that
 shift. Conversely, the shift of every nonzero coefficient can be read off from the action on
-generators, so a supported map or product shifts degrees by `ε` exactly when its kernel does
-(`TauCeti.NovikovModule.forall_kernelMap_mem_gradeBy_iff`,
-`TauCeti.NovikovModule.forall_kernelProduct_mem_gradeBy_iff`). On a homogeneous first input of
-degree `k` the product only depends on the kernel at generators of degree `k`. The coordinate matrix
-of a product kernel has the corresponding reference-degree shifts. These results apply to the
-supported kernel constructions `TauCeti.NovikovModule.kernelMap` and
-`TauCeti.NovikovModule.kernelProduct`; they do not require discrete or injective periods. A diagonal
-kernel whose coefficient depends only on the degree acts on each homogeneous piece as a scalar.
+generators, so a supported map or product shifts degrees by $`\varepsilon` exactly when its kernel
+does ({forward}`TauCeti.NovikovModule.forall_kernelMap_mem_gradeBy_iff`,
+{forward}`TauCeti.NovikovModule.forall_kernelProduct_mem_gradeBy_iff`). On a homogeneous first input
+of degree $`k` the product only depends on the kernel at generators of degree $`k`. The coordinate
+matrix of a product kernel has the corresponding reference-degree shifts. These results apply to the
+supported kernel constructions {name}`TauCeti.NovikovModule.kernelMap` and
+{name}`TauCeti.NovikovModule.kernelProduct`; they do not require discrete or injective periods. A
+diagonal kernel whose coefficient depends only on the degree acts on each homogeneous piece as a
+scalar.
 
 If degrees change by even amounts within each orbit of a finite union of torsors, then a
-combination of degree `e` has nonzero coordinates only in orbits whose reference generator has the
-parity of `e`, so on its coordinates the sign of a reference degree is the sign `(-1)^e`.
+combination of degree $`e` has nonzero coordinates only in orbits whose reference generator has the
+parity of $`e`, so on its coordinates the sign of a reference degree is the sign $`(-1)^e`.
 
-The coordinate construction follows `TauCeti.NovikovModule.coordinates`, and the coefficient
-pieces are `TauCeti.NovikovSeries.gradeBy`.
+The coordinate construction follows {name}`TauCeti.NovikovModule.coordinates`, and the coefficient
+pieces are {name}`TauCeti.NovikovSeries.gradeBy`.
 
 ## References
 
-* H. Hofer and D. A. Salamon, *Floer homology and Novikov rings*, in *The Floer memorial
+* H. Hofer and D. A. Salamon, _Floer homology and Novikov rings_, in *The Floer memorial
   volume*, Progr. Math. 133 (1995), 483–524.
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200.
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200.
 -/
 
 public section
@@ -63,7 +68,7 @@ section Semiring
 variable [Semiring R] {F : S → ℝ}
 
 variable (R F) in
-/-- Completed combinations supported on generators of degree `k`. An arbitrary completed
+/-- Completed combinations supported on generators of degree {lean}`k`. An arbitrary completed
 combination need not be a finite sum of such homogeneous combinations. -/
 def gradeBy (d : S → D) (k : D) :
     Submodule R (NovikovModule R F) where
@@ -102,8 +107,9 @@ theorem gradeBy_sub [AddCommGroup D] (d : S → D) (n k : D) :
   · simpa only [sub_sub_cancel] using congrArg (fun x => n - x) (ha s hs)
   · rw [ha s hs, sub_sub_cancel]
 
-/-- Homogeneous combinations of degree `k` lie in the piece of degree `f k` for the degree
-`f ∘ d`; for instance integer-homogeneous combinations lie in the piece of their residue. -/
+/-- Homogeneous combinations of degree {lean}`k` lie in the piece of degree {lean}`f k` for the
+degree $`f \circ d`; for instance integer-homogeneous combinations lie in the piece of their
+residue. -/
 theorem gradeBy_le_gradeBy_comp {D' : Type*} {d : S → D} (f : D → D') (k : D) :
     gradeBy R F d k ≤ gradeBy R F (f ∘ d) (f k) :=
   fun _ ha => mem_gradeBy_iff.2 fun s hs => congrArg f (mem_gradeBy_iff.1 ha s hs)
@@ -115,20 +121,20 @@ open Set
 variable {d : S → D} {k : D} {a : NovikovModule R F}
 
 variable (R F) in
-/-- The homogeneous component of degree `k` of a completed combination: it keeps the coefficients
-at the generators of degree `k` and replaces every other coefficient by `0`. -/
+/-- The homogeneous component of degree {lean}`k` of a completed combination: it keeps the
+coefficients at the generators of degree {lean}`k` and replaces every other coefficient by $`0`. -/
 def homogeneousComponent (d : S → D) (k : D) : NovikovModule R F →ₗ[R] NovikovModule R F where
   toFun a := ⟨(d ⁻¹' {k}).indicator a.val, mem_iff.2 fun C =>
     (finite_gt a C).subset fun _ hs => ⟨(indicator_apply_ne_zero.1 hs.1).2, hs.2⟩⟩
   map_add' _ _ := Subtype.ext (indicator_add' _ _ _)
   map_smul' c _ := Subtype.ext (indicator_const_smul _ c _)
 
-/-- At a generator of degree `k` the component of degree `k` keeps the coefficient. -/
+/-- At a generator of degree {lean}`k` the component of degree {lean}`k` keeps the coefficient. -/
 theorem homogeneousComponent_apply_val_of_eq {s : S} (hs : d s = k) :
     (homogeneousComponent R F d k a).val s = a.val s :=
   indicator_of_mem hs _
 
-/-- At a generator of another degree the component of degree `k` vanishes. -/
+/-- At a generator of another degree the component of degree {lean}`k` vanishes. -/
 theorem homogeneousComponent_apply_val_of_ne {s : S} (hs : d s ≠ k) :
     (homogeneousComponent R F d k a).val s = 0 :=
   indicator_of_notMem hs _
@@ -142,12 +148,12 @@ theorem homogeneousComponent_apply_val [DecidableEq D] (d : S → D) (k : D)
   · exact homogeneousComponent_apply_val_of_eq hs
   · exact homogeneousComponent_apply_val_of_ne hs
 
-/-- A homogeneous component of degree `k` is homogeneous of degree `k`. -/
+/-- A homogeneous component of degree {lean}`k` is homogeneous of degree {lean}`k`. -/
 theorem homogeneousComponent_mem_gradeBy (d : S → D) (k : D) (a : NovikovModule R F) :
     homogeneousComponent R F d k a ∈ gradeBy R F d k :=
   mem_gradeBy_iff.2 fun _ hs => by_contra fun h => hs (homogeneousComponent_apply_val_of_ne h)
 
-/-- A homogeneous combination of degree `k` is its own component of degree `k`. -/
+/-- A homogeneous combination of degree {lean}`k` is its own component of degree {lean}`k`. -/
 theorem homogeneousComponent_of_mem_gradeBy (ha : a ∈ gradeBy R F d k) :
     homogeneousComponent R F d k a = a := by
   refine Subtype.ext (funext fun s => ?_)
@@ -163,13 +169,14 @@ theorem homogeneousComponent_eq_zero_of_mem_gradeBy {j : D} (ha : a ∈ gradeBy 
   · simp [homogeneousComponent_apply_val_of_eq hs, val_eq_zero_of_mem_gradeBy ha (hs ▸ hjk.symm)]
   · exact homogeneousComponent_apply_val_of_ne hs
 
-/-- A combination is homogeneous of degree `k` exactly when it equals its component of
-degree `k`. -/
+/-- A combination is homogeneous of degree {lean}`k` exactly when it equals its component of
+degree {lean}`k`. -/
 theorem mem_gradeBy_iff_homogeneousComponent_eq :
     a ∈ gradeBy R F d k ↔ homogeneousComponent R F d k a = a :=
   ⟨homogeneousComponent_of_mem_gradeBy, fun h => h ▸ homogeneousComponent_mem_gradeBy d k a⟩
 
-/-- The component of degree `k` is a projection onto the homogeneous piece of degree `k`. -/
+/-- The component of degree {lean}`k` is a projection onto the homogeneous piece of degree
+{lean}`k`. -/
 @[simp]
 theorem range_homogeneousComponent (d : S → D) (k : D) :
     LinearMap.range (homogeneousComponent R F d k) = gradeBy R F d k :=
@@ -177,7 +184,7 @@ theorem range_homogeneousComponent (d : S → D) (k : D) :
       homogeneousComponent_mem_gradeBy d k a))
     fun _ ha => ⟨_, homogeneousComponent_of_mem_gradeBy ha⟩
 
-/-- Taking the component of degree `k` twice is the same as taking it once. -/
+/-- Taking the component of degree {lean}`k` twice is the same as taking it once. -/
 @[simp]
 theorem homogeneousComponent_homogeneousComponent (d : S → D) (k : D) (a : NovikovModule R F) :
     homogeneousComponent R F d k (homogeneousComponent R F d k a) =
@@ -232,8 +239,8 @@ variable [AddGroup D] (δ : H →+ D) {d : (Σ i, P i) → D}
 
 include hd
 
-/-- In any reference lifts, total degree `k` means that the coordinate in orbit `i` has
-coefficient degree `k - d (r i)`. This characterizes the same piece for every choice of lifts. -/
+/-- In any reference lifts, total degree {lean}`k` means that the coordinate in orbit $`i` has
+coefficient degree $`k - d(r(i))`. This characterizes the same piece for every choice of lifts. -/
 theorem mem_gradeBy_iff_coordinates (r : ∀ i, P i) {k : D} {a : NovikovModule R F} :
     a ∈ gradeBy R F d k ↔
       ∀ i, coordinates hF r a i ∈ NovikovSeries.gradeBy R N δ (k - d ⟨i, r i⟩) := by
@@ -275,9 +282,9 @@ variable {H ι₁ : Type*} [AddGroup H] [Finite ι₁] {N : H →+ ℝ}
   {P₁ : ι₁ → Type*} [∀ i, AddTorsor H (P₁ i)] {F₁ : (Σ i, P₁ i) → ℝ}
   (hF₁ : ∀ i h (p : P₁ i), F₁ ⟨i, h +ᵥ p⟩ = F₁ ⟨i, p⟩ - N h) (r₁ : ∀ i, P₁ i)
 
-/-- If degrees change by even amounts within each orbit, then a combination of degree `e` has
-nonzero coordinates only in orbits whose reference generator has the parity of `e`: the
-coordinate in an orbit vanishes unless the orbit has generators of degree `e`. -/
+/-- If degrees change by even amounts within each orbit, then a combination of degree {lean}`e` has
+nonzero coordinates only in orbits whose reference generator has the parity of {lean}`e`: the
+coordinate in an orbit vanishes unless the orbit has generators of degree {lean}`e`. -/
 theorem even_sub_of_coordinates_ne_zero [Semiring R] {d : (Σ i, P₁ i) → ℤ}
     (hd : ∀ i (h : H) (p : P₁ i), Even (d ⟨i, h +ᵥ p⟩ - d ⟨i, p⟩)) {e : ℤ} {a : NovikovModule R F₁}
     (ha : a ∈ gradeBy R F₁ d e) {i : ι₁} (h₀ : coordinates hF₁ r₁ a i ≠ 0) :
@@ -289,10 +296,10 @@ theorem even_sub_of_coordinates_ne_zero [Semiring R] {d : (Σ i, P₁ i) → ℤ
   rw [← mem_gradeBy_iff.1 ha _ hh]
   simpa only [neg_sub] using (hd i h (r₁ i)).neg
 
-/-- If degrees change by even amounts within each orbit, then on the coordinates of a combination
-of degree `e` the sign of the degree of a reference generator is the sign `(-1)^e`: the
-coordinate in an orbit vanishes unless the orbit has generators of degree `e`, which all have the
-parity of its reference generator. -/
+/-- If degrees change by even amounts within each orbit, then on the coordinates of a combination of
+degree {lean}`e` the sign of the degree of a reference generator is the sign $`(-1)^e`: the
+coordinate in an orbit vanishes unless the orbit has generators of degree {lean}`e`, which all have
+the parity of its reference generator. -/
 theorem negOnePowCast_smul_coordinates_of_mem_gradeBy [Ring R] {d : (Σ i, P₁ i) → ℤ}
     (hd : ∀ i (h : H) (p : P₁ i), Even (d ⟨i, h +ᵥ p⟩ - d ⟨i, p⟩)) {e : ℤ} {a : NovikovModule R F₁}
     (ha : a ∈ gradeBy R F₁ d e) (i : ι₁) :
@@ -311,7 +318,7 @@ variable [Semiring R] {S₁ S₀ : Type*} {F₁ : S₁ → ℝ} {F₀ : S₀ →
   (hm : ∀ p₁ p₀, m p₁ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + C) (hmfin : ∀ p₁, m p₁ ∈ NovikovModule R F₀)
   [Add D] {d₁ : S₁ → D} {d₀ : S₀ → D} {ε : D}
 
-/-- A supported kernel whose nonzero coefficients have degree shift `ε` gives a map with the
+/-- A supported kernel whose nonzero coefficients have degree shift {lean}`ε` gives a map with the
 same shift on homogeneous completed combinations. -/
 theorem kernelMap_mem_gradeBy (hd : ∀ p₁ p₀, m p₁ p₀ ≠ 0 → d₀ p₀ = d₁ p₁ + ε)
     {k : D} {a : NovikovModule R F₁} (ha : a ∈ gradeBy R F₁ d₁ k) :
@@ -324,7 +331,7 @@ theorem kernelMap_mem_gradeBy (hd : ∀ p₁ p₀, m p₁ p₀ ≠ 0 → d₀ p�
     exact hp₀ (finsum_eq_zero_of_forall_eq_zero h)
   rw [hd p₁ p₀ (right_ne_zero_of_mul hp), ha p₁ (left_ne_zero_of_mul hp)]
 
-/-- A supported kernel map shifts the degree of every homogeneous completed combination by `ε`
+/-- A supported kernel map shifts the degree of every homogeneous completed combination by {lean}`ε`
 exactly when every nonzero coefficient of its kernel does: the map sends a generator to its row
 of the kernel. -/
 theorem forall_kernelMap_mem_gradeBy_iff :
@@ -343,8 +350,8 @@ section Diagonal
 
 variable [CommSemiring R] [DecidableEq S] {F : S → ℝ} {C : ℝ} {d : S → D} {s : D → R}
 
-/-- On homogeneous completed combinations of degree `k`, the diagonal kernel with coefficient
-`s (d p)` from `p` to itself is multiplication by `s k`. -/
+/-- On homogeneous completed combinations of degree {lean}`k`, the diagonal kernel with coefficient
+$`s(d(p))` from $`p` to itself is multiplication by {lean}`s k`. -/
 theorem kernelMap_diagonal_eq_smul_of_mem_gradeBy
     (hm : ∀ p q, (if p = q then s (d p) else 0) ≠ 0 → F q ≤ F p + C)
     (hmfin : ∀ p, (fun q => if p = q then s (d p) else 0) ∈ NovikovModule R F)
@@ -367,7 +374,7 @@ variable [CommSemiring R] {S₁ S₂ S₀ : Type*}
   (hfin : ∀ p₁ p₂, n p₁ p₂ ∈ NovikovModule R F₀)
   [Add D] {d₁ : S₁ → D} {d₂ : S₂ → D} {d₀ : S₀ → D} {ε : D}
 
-/-- A supported kernel whose nonzero coefficients have degree shift `ε` gives a product
+/-- A supported kernel whose nonzero coefficients have degree shift {lean}`ε` gives a product
 with the same shift on homogeneous completed inputs. -/
 theorem kernelProduct_mem_gradeBy
     (hd : ∀ p₁ p₂ p₀, n p₁ p₂ p₀ ≠ 0 → d₀ p₀ = d₁ p₁ + d₂ p₂ + ε)
@@ -385,7 +392,7 @@ theorem kernelProduct_mem_gradeBy
     ha p₁ (left_ne_zero_of_mul (left_ne_zero_of_mul hp)),
     hb p₂ (right_ne_zero_of_mul (left_ne_zero_of_mul hp))]
 
-/-- A supported product shifts degrees by `ε` on all homogeneous completed inputs exactly when
+/-- A supported product shifts degrees by {lean}`ε` on all homogeneous completed inputs exactly when
 every nonzero coefficient of its kernel does: the product of two generators is the corresponding
 entry of the kernel. -/
 theorem forall_kernelProduct_mem_gradeBy_iff :
@@ -402,8 +409,8 @@ theorem forall_kernelProduct_mem_gradeBy_iff :
   exact mem_gradeBy_iff.1 h₁ p₀ (by rwa [kernelProduct_ofFinsupp_single_val])
 
 omit [Add D] in
-/-- On a homogeneous first input of degree `k`, the product only depends on the kernel at
-generators of degree `k`. The two potential bounds may have different constants. -/
+/-- On a homogeneous first input of degree {lean}`k`, the product only depends on the kernel at
+generators of degree {lean}`k`. The two potential bounds may have different constants. -/
 theorem kernelProduct_congr_of_mem_gradeBy {C' : ℝ} {n' : S₁ → S₂ → S₀ → R}
     (hn' : ∀ p₁ p₂ p₀, n' p₁ p₂ p₀ ≠ 0 → F₀ p₀ ≤ F₁ p₁ + F₂ p₂ + C')
     (hfin' : ∀ p₁ p₂, n' p₁ p₂ ∈ NovikovModule R F₀) {k : D}

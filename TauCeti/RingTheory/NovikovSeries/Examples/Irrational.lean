@@ -9,14 +9,17 @@ public import TauCeti.RingTheory.NovikovSeries.LeadingTerm
 public import TauCeti.RingTheory.NovikovSeries.TopologicalRing
 public import Mathlib.NumberTheory.Real.Irrational
 
+set_option doc.verso true
+
 /-!
 # An irrational Novikov completion with an infinite period kernel
 
-The period on `ℤ × ℤ × ℤ` is `(a,b,c) ↦ a + √2 * b`. Its kernel is precisely the
-third coordinate axis. The series `(1 + e^(0,0,1)) ∑ₙ e^(n,0,0)` has infinite support,
-but only two coefficients at its least period. Its support periods tend to infinity, and
-its finite period truncations converge in the Novikov topology. The infinite sum uses the
-monomial geometric-series construction of `NovikovSeries.TopologicalRing`.
+The period on $`\mathbb{Z} \times \mathbb{Z} \times \mathbb{Z}` is
+$`(a,b,c) \mapsto a + \sqrt{2} \cdot b`. Its kernel is precisely the third coordinate axis. The
+series $`(1 + e^{(0,0,1)}) \sum_{n} e^{(n,0,0)}` has infinite support, but only two coefficients at
+its least period. Its support periods tend to infinity, and its finite period truncations converge
+in the Novikov topology. The infinite sum uses the monomial geometric-series construction of
+{module}`TauCeti.RingTheory.NovikovSeries.TopologicalRing`.
 -/
 
 public section
@@ -41,7 +44,7 @@ theorem period_apply (a b c : ℤ) : period (a, b, c) = a + Real.sqrt 2 * b :=
 theorem irrational_period : Irrational (period (0, 1, 0)) := by
   simpa using irrational_sqrt_two
 
-/-- The irrationality of `√2` identifies the period kernel exactly. -/
+/-- The irrationality of $`\sqrt{2}` identifies the period kernel exactly. -/
 theorem period_eq_zero_iff (h : ℤ × ℤ × ℤ) :
     period h = 0 ↔ h.1 = 0 ∧ h.2.1 = 0 := by
   rcases h with ⟨a, b, c⟩

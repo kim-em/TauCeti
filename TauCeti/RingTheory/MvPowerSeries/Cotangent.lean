@@ -10,22 +10,25 @@ public import Mathlib.RingTheory.MvPowerSeries.Basic
 import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
 import TauCeti.RingTheory.MvPowerSeries.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent module at the origin of a formal power series ring
 
-The degree-one coefficient map `TauCeti.cotangentCoeff` from the cotangent module at the
+The degree-one coefficient map {forward}`TauCeti.cotangentCoeff` from the cotangent module at the
 origin is surjective for any variable set. In finitely many variables
-`TauCeti.cotangentCoeffEquiv` gives coordinates on the cotangent module, and
-`TauCeti.finrank_cotangent_ker_constantCoeff` recovers the number of variables
+{forward}`TauCeti.cotangentCoeffEquiv` gives coordinates on the cotangent module, and
+{forward}`TauCeti.finrank_cotangent_ker_constantCoeff` recovers the number of variables
 over any nontrivial commutative ring. For infinitely many variables, both natural-valued
 sides of the latter equality are zero.
 
-This is the cotangent dimension calculation for a formal Lie group in coordinates
-(Stix, *A course on finite flat group schemes and p-divisible groups*, §10.2.2).
-The construction uses `Ideal.Cotangent.lift` and
-`MvPowerSeries.coeff_mul_eq_coeff_mul_constantCoeff_of_le_order`. The injectivity calculation uses
-`MvPowerSeries.mem_pow_span_range_X_iff_le_order`.
+This is the cotangent dimension calculation for a formal Lie group in coordinates (Stix, _A course
+on finite flat group schemes and p-divisible groups_, §10.2.2). The construction uses
+{name}`Ideal.Cotangent.lift` and
+{name}`MvPowerSeries.coeff_mul_eq_coeff_mul_constantCoeff_of_le_order`. The injectivity calculation
+uses {name}`MvPowerSeries.mem_pow_span_range_X_iff_le_order`.
 -/
 
 public section
@@ -62,7 +65,9 @@ theorem cotangentCoeff_toCotangent (f : I) (i : σ) :
   simp only [LinearMap.pi_apply, LinearMap.comp_apply, LinearMap.restrictScalars_apply,
     Submodule.subtype_apply]
 
-/-- The linear coefficients of the cotangent class of `X i` form the coordinate vector at `i`. -/
+/-- The linear coefficients of the cotangent class of {lean}`(X i : MvPowerSeries σ R)` form the
+coordinate vector at {lean}`i`.
+-/
 @[simp]
 theorem cotangentCoeff_toCotangent_X [DecidableEq σ] (i : σ) :
     cotangentCoeff ((I).toCotangent ⟨X i, RingHom.mem_ker.mpr (constantCoeff_X i)⟩) =
@@ -122,7 +127,8 @@ theorem coe_cotangentCoeffEquiv [Finite σ] :
     ⇑(cotangentCoeffEquiv (σ := σ) (R := R)) = ⇑(cotangentCoeff (σ := σ) (R := R)) := by
   rw [← LinearEquiv.coe_toLinearMap, cotangentCoeffEquiv_toLinearMap]
 
-/-- The coordinate unit vector at `i` corresponds to the class of `X i`. -/
+/-- The coordinate unit vector at {lean}`i` corresponds to the class of
+{lean}`(X i : MvPowerSeries σ R)`. -/
 @[simp]
 theorem cotangentCoeffEquiv_symm_single [Finite σ] [DecidableEq σ] (i : σ) :
     (cotangentCoeffEquiv (R := R)).symm (Pi.single i 1) =
@@ -132,7 +138,7 @@ theorem cotangentCoeffEquiv_symm_single [Finite σ] [DecidableEq σ] (i : σ) :
 
 /-- In finitely many variables over a nontrivial commutative ring, the cotangent module
 at the origin has rank equal to the number of variables. In infinitely many variables,
-`Module.finrank` and `Nat.card` both return zero. -/
+{name}`Module.finrank` and {name}`Nat.card` both return zero. -/
 theorem finrank_cotangent_ker_constantCoeff [Nontrivial R] :
     Module.finrank R (I).Cotangent = Nat.card σ := by
   cases finite_or_infinite σ with

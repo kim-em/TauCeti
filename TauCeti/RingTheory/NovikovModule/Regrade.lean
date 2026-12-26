@@ -7,148 +7,168 @@ module
 
 public import TauCeti.RingTheory.NovikovModule.Readout
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Count functionals in the raw and in the cochain grading
 
-The generators of a capped Floer complex of a symplectic manifold of dimension `2n` carry a raw
-grading `μ`, in which the differential lowers degrees by one, and the cochain grading `n - μ`, in
-which `C^k = CF_(n-k)` with the same differential. Orientations of moduli spaces are read off from
-determinant lines whose degrees are raw degrees, so a count of rigid pairs of pants is first a
-functional `ψ` on the external kernel `C₁ ⊗ C₂ ⊗ C₀^∨` whose Koszul signs are computed with the raw
-degrees `μ₁`, `μ₂`, `μ₀` of the generators. The operator calculus of
-`TauCeti.Geometry.Symplectic.Floer.Cap.Product` and of `TauCeti.RingTheory.NovikovModule.Readout`
-(the readout `TauCeti.NovikovModule.kernelReadout`, the total boundary
-`TauCeti.NovikovModule.functionalBoundary` and the tensor differential
-`TauCeti.NovikovModule.tensorDifferential`) is applied in the cochain grading, in which the product
-has degree `0`. This file relates the two, at the level of kernels on generators.
+The generators of a capped Floer complex of a symplectic manifold of dimension $`2n` carry a raw
+grading $`\mu`, in which the differential lowers degrees by one, and the cochain grading $`n - \mu`,
+in which $`C^k = CF_{n-k}` with the same differential. Orientations of moduli spaces are read off
+from determinant lines whose degrees are raw degrees, so a count of rigid pairs of pants is first a
+functional $`\psi` on the external kernel $`C_1 \otimes C_2 \otimes C_0^\vee` whose Koszul signs are
+computed with the raw degrees $`\mu_1`, $`\mu_2`, $`\mu_0` of the generators. The operator calculus
+of {module -checked}`TauCeti.Geometry.Symplectic.Floer.Cap.Product` and of
+{module}`TauCeti.RingTheory.NovikovModule.Readout` (the readout
+{name}`TauCeti.NovikovModule.kernelReadout`, the total boundary
+{name}`TauCeti.NovikovModule.functionalBoundary` and the tensor differential
+{name}`TauCeti.NovikovModule.tensorDifferential`) is applied in the cochain grading, in which the
+product has degree $`0`. This file relates the two, at the level of kernels on generators.
 
-Each identity is the kernel-level counterpart of a comparison of complexes: the regrading of
-tensor products (`ChainComplex.regradeTensorIso`, with the sign `(-1)^(n q)` on `K_p ⊗ L_q`), of
-duals and bidual maps (`ChainComplex.regradeLinearDualIso`, `ChainComplex.restrictionMap_bidualHom`)
+Each identity is the kernel-level counterpart of a comparison of complexes: the regrading of tensor
+products
+({name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Regrade")}`ChainComplex.regradeTensorIso`,
+with the sign $`(-1)^{n q}` on $`K_p \otimes L_q`), of duals and bidual maps
+({name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.Regrade")}`ChainComplex.regradeLinearDualIso`,
+{name (scope := "TauCeti.Algebra.Homology.LinearHomComplex.Regrade")}`ChainComplex.restrictionMap_bidualHom`)
 and of the interchange of factors
-(`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`, with the sign `(-1)^(n₁ n₂)`).
+({name (scope := "TauCeti.Algebra.Homology.Monoidal.Tensor.Regrade")}`ChainComplex.regradeTensorHom_comp_restrictionMap_tensorBraiding`,
+with the sign $`(-1)^{n_1 n_2}`).
 
-**Unary operations.** For an operation between two complexes both regraded by `n`, such as a
+*Unary operations.* For an operation between two complexes both regraded by $`n`, such as a
 continuation map, the total boundary of a functional is the same in both gradings
-(`TauCeti.NovikovModule.functionalBoundary_cochain`), since `(n - μ) + (n - μ₀)` and `μ + μ₀` have
-the same parity, while the readout of a functional as an operator changes by the global sign
-`(-1)^n` (`TauCeti.NovikovModule.kernelReadout_cochain`), the sign of the bidual map.
+({forward}`TauCeti.NovikovModule.functionalBoundary_cochain`), since $`(n - \mu) + (n - \mu_0)` and
+$`\mu + \mu_0` have the same parity, while the readout of a functional as an operator changes by the
+global sign $`(-1)^n` ({forward}`TauCeti.NovikovModule.kernelReadout_cochain`), the sign of the
+bidual map.
 
-**The tensor differential.** In the Koszul tensor differential `δ₁ ⊗ 1 + (-1)^(d₁) ⊗ δ₂` of
-`C₁ ⊗ C₂` the sign `(-1)^(n - μ₁)` of the cochain grading is `(-1)^n` times that of the raw
-grading. Since `δ₂` changes `μ₂` by one, the two tensor differentials are conjugate by the sign
-`(-1)^(n μ₂)` on generators (`TauCeti.NovikovModule.tensorDifferential_cochain`).
+*The tensor differential.* In the Koszul tensor differential
+$`\delta_1 \otimes 1 + (-1)^{d_1} \otimes \delta_2` of $`C_1 \otimes C_2` the sign
+$`(-1)^{n - \mu_1}` of the cochain grading is $`(-1)^n` times that of the raw grading. Since
+$`\delta_2` changes $`\mu_2` by one, the two tensor differentials are conjugate by the sign
+$`(-1)^{n \mu_2}` on generators ({forward}`TauCeti.NovikovModule.tensorDifferential_cochain`).
 
-**The regraded functional.** The regrading of a product functional `ψ` is the functional
-`(-1)^(n (μ₂ p₂ + μ₀ p₀)) ψ((p₁, p₂), p₀)` (`TauCeti.NovikovModule.regradeProductFunctional`):
-the conjugating sign on the inputs, and on the output the sign that compensates the change of the
-Koszul sign `(-1)^(d + d₀)` of the total differential. It commutes with the total boundaries: the
-cochain boundary of the regraded functional is the regraded raw boundary
-(`TauCeti.NovikovModule.functionalBoundary_regradeProductFunctional`). So a functional is closed,
-or has a prescribed boundary, in the raw grading exactly when its regrading does in the cochain
-grading.
+*The regraded functional.* The regrading of a product functional $`\psi` is the functional
+$`(-1)^{n (\mu_2 p_2 + \mu_0 p_0)} \psi((p_1, p_2), p_0)`
+({forward}`TauCeti.NovikovModule.regradeProductFunctional`): the conjugating sign on the inputs, and
+on the output the sign that compensates the change of the Koszul sign $`(-1)^{d + d_0}` of the total
+differential. It commutes with the total boundaries: the cochain boundary of the regraded functional
+is the regraded raw boundary
+({forward}`TauCeti.NovikovModule.functionalBoundary_regradeProductFunctional`). So a functional is
+closed, or has a prescribed boundary, in the raw grading exactly when its regrading does in the
+cochain grading.
 
-**Readout.** The raw readout of an operator kernel `t` of raw degree `-n - ε`, regraded, is the
-cochain readout of `(-1)^(n (μ₁ p₁ + ε)) t`
-(`TauCeti.NovikovModule.regradeProductFunctional_kernelReadout`), an operator kernel of cochain
-degree `ε`. Hence a raw count functional which is closed for the raw total differential yields a
-product kernel satisfying the Leibniz rule `δ₀ (a ⋆ b) = δ₁ a ⋆ b + (-1)^i a ⋆ δ₂ b` for `a` of
-cochain degree `i`
-(`NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_zero`).
+*Readout.* The raw readout of an operator kernel $`t` of raw degree $`-n - \varepsilon`, regraded,
+is the cochain readout of $`(-1)^{n (\mu_1 p_1 + \varepsilon)} t`
+({forward}`TauCeti.NovikovModule.regradeProductFunctional_kernelReadout`), an operator kernel of
+cochain degree $`\varepsilon`. Hence a raw count functional which is closed for the raw total
+differential yields a product kernel satisfying the Leibniz rule
+$`\delta_0 (a \star b) = \delta_1 a \star b + (-1)^i a \star \delta_2 b` for $`a` of cochain degree
+$`i`
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_zero)}`NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_zero`).
 
-**Input exchange.** Exchanging the inputs costs `(-1)^((n - μ₁)(n - μ₂))` in the cochain grading
-and `(-1)^(μ₁ μ₂)` in the raw grading, and `(n - μ₁)(n - μ₂) ≡ μ₁ μ₂ + n (μ₁ + μ₂) + n` modulo `2`.
-The regrading of the exchanged functional thus carries the cochain Koszul sign exactly when the
-raw exchange carries the sign `(-1)^(n + μ₁ μ₂)`
-(`TauCeti.NovikovModule.regradeProductFunctional_swap`). Consequently a raw exchange functional
-whose boundary is the raw readout of the product minus `(-1)^(n + μ₁ μ₂)` times that of the
-exchanged product yields the commutativity kernel identity with the cochain sign
-`(-1)^((n - μ₁)(n - μ₂))`, by
-`NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`,
-which `TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`
-turns into graded commutativity on cohomology. This is the kernel-level form of the statement that
-a product which is graded commutative up to `ε` for the raw degrees is graded commutative up to
-`(-1)^n ε` for the cochain degrees.
-
-**Continuation.** A continuation map between two Floer complexes regraded by the same `n` is the
-same operator in both gradings, of degree `0`. Gluing continuation cylinders to the three ends of
-a pair of pants gives a family whose count is a functional of degree `-1` on `C₁ ⊗ C₂ ⊗ C₀'^∨`,
-with boundary the readout of the first product followed by the output continuation map minus the
-readout of the input continuation maps followed by the second product. The cochain kernel of each
-product is its raw kernel twisted by `(-1)^(n μ₁)` at the first input, and a continuation map
-preserves raw degrees, so both composites are twisted by the same sign `(-1)^(n μ₁ p₁)`. Regrading
-therefore turns such a raw functional into the continuation kernel identity of the cochain grading
-(`kernelComp_sub_kernelComp_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`),
-which `TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`
-turns into the chain homotopy between `φ₀ (a ⋆ b)` and `φ₁ a ⋆' φ₂ b`, and
-`TauCeti.NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct` into the multiplicativity
-of continuation maps on cohomology.
-
-**Associativity.** On the triple tensor product `(C₁ ⊗ C₂) ⊗ C₃` the cochain degrees of a
-generator and of an output sum to `4 n` minus the raw ones, so the Koszul sign of the output
-breakings does not change, and the two triple tensor differentials are conjugate by
-`(-1)^(n μ₂)` alone (`TauCeti.NovikovModule.tensorDifferential_tensorDifferential_cochain`). The
-regrading of a functional on `C₁ ⊗ C₂ ⊗ C₃ ⊗ C₀^∨` is therefore the multiplication by `(-1)^(n μ₂)`
-(`TauCeti.NovikovModule.regradeTripleFunctional`), and it commutes with the total boundaries
-(`TauCeti.NovikovModule.functionalBoundary_regradeTripleFunctional`). The cochain kernels of the
-two nested products differ from the raw composites by `(-1)^(n (μ₂ + 1))` and `(-1)^(n (μ₁ + μ₂))`
-(`TauCeti.NovikovModule.finsum_mul_eq_negOnePowCast_mul_finsum_left`,
-`TauCeti.NovikovModule.finsum_mul_eq_negOnePowCast_mul_finsum_right`).
-Consequently a raw associativity functional whose boundary is the raw readout of
-`(a ⋆ b) ⋆' c` minus `(-1)^(n (μ₁ + 1))` times that of `a ⋆''' (b ⋆'' c)` yields the associativity
-kernel identity of the cochain grading, by
-`NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`,
+*Input exchange.* Exchanging the inputs costs $`(-1)^{(n - \mu_1)(n - \mu_2)}` in the cochain
+grading and $`(-1)^{\mu_1 \mu_2}` in the raw grading, and
+$`(n - \mu_1)(n - \mu_2) \equiv \mu_1 \mu_2 + n (\mu_1 + \mu_2) + n` modulo $`2`. The regrading of
+the exchanged functional thus carries the cochain Koszul sign exactly when the raw exchange carries
+the sign $`(-1)^{n + \mu_1 \mu_2}` ({forward}`TauCeti.NovikovModule.regradeProductFunctional_swap`).
+Consequently a raw exchange functional whose boundary is the raw readout of the product minus
+$`(-1)^{n + \mu_1 \mu_2}` times that of the exchanged product yields the commutativity kernel
+identity with the cochain sign $`(-1)^{(n - \mu_1)(n - \mu_2)}`, by
+{forward (full := TauCeti.NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout)}`NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`,
 which
-`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`
-turns into associativity up to homotopy. The sign `(-1)^(n μ₁)` is the Koszul sign of moving the
-degree `-n` product past the first input.
+{name (scope := "TauCeti.RingTheory.NovikovModule.Commutativity")}`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`
+turns into graded commutativity on cohomology. This is the kernel-level form of the statement that a
+product which is graded commutative up to $`\varepsilon` for the raw degrees is graded commutative
+up to $`(-1)^n \varepsilon` for the cochain degrees.
+
+*Continuation.* A continuation map between two Floer complexes regraded by the same $`n` is the same
+operator in both gradings, of degree $`0`. Gluing continuation cylinders to the three ends of a pair
+of pants gives a family whose count is a functional of degree $`-1` on
+$`C_1 \otimes C_2 \otimes {C_0'}^\vee`, with boundary the readout of the first product followed by
+the output continuation map minus the readout of the input continuation maps followed by the second
+product. The cochain kernel of each product is its raw kernel twisted by $`(-1)^{n \mu_1}` at the
+first input, and a continuation map preserves raw degrees, so both composites are twisted by the
+same sign $`(-1)^{n \mu_1 p_1}`. Regrading therefore turns such a raw functional into the
+continuation kernel identity of the cochain grading
+({forward (full := TauCeti.NovikovModule.kernelComp_sub_kernelComp_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout)}`kernelComp_sub_kernelComp_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`),
+which
+{name (scope := "TauCeti.RingTheory.NovikovModule.Continuation")}`TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`
+turns into the chain homotopy between $`\varphi_0 (a \star b)` and
+$`\varphi_1 a \star' \varphi_2 b`, and
+{name (scope := "TauCeti.RingTheory.NovikovModule.Continuation")}`TauCeti.NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct`
+into the multiplicativity of continuation maps on cohomology.
+
+*Associativity.* On the triple tensor product $`(C_1 \otimes C_2) \otimes C_3` the cochain degrees
+of a generator and of an output sum to $`4 n` minus the raw ones, so the Koszul sign of the output
+breakings does not change, and the two triple tensor differentials are conjugate by
+$`(-1)^{n \mu_2}` alone
+({forward}`TauCeti.NovikovModule.tensorDifferential_tensorDifferential_cochain`). The regrading of a
+functional on $`C_1 \otimes C_2 \otimes C_3 \otimes C_0^\vee` is therefore the multiplication by
+$`(-1)^{n \mu_2}` ({forward}`TauCeti.NovikovModule.regradeTripleFunctional`), and it commutes with
+the total boundaries ({forward}`TauCeti.NovikovModule.functionalBoundary_regradeTripleFunctional`).
+The cochain kernels of the two nested products differ from the raw composites by
+$`(-1)^{n (\mu_2 + 1)}` and $`(-1)^{n (\mu_1 + \mu_2)}`
+({forward}`TauCeti.NovikovModule.finsum_mul_eq_negOnePowCast_mul_finsum_left`,
+{forward}`TauCeti.NovikovModule.finsum_mul_eq_negOnePowCast_mul_finsum_right`). Consequently a raw
+associativity functional whose boundary is the raw readout of $`(a \star b) \star' c` minus
+$`(-1)^{n (\mu_1 + 1)}` times that of $`a \star''' (b \star'' c)` yields the associativity kernel
+identity of the cochain grading, by
+{forward (full := TauCeti.NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout)}`NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`,
+which
+{name (scope := "TauCeti.RingTheory.NovikovModule.Associativity")}`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`
+turns into associativity up to homotopy. The sign $`(-1)^{n \mu_1}` is the Koszul sign of moving the
+degree $`-n` product past the first input.
 
 The functional identities in the raw grading are hypotheses: they are the boundary theorems for
 the oriented one-dimensional moduli spaces, which are not constructed here.
 
 ## Main definitions
 
-Both regradings are sign twists (`TauCeti.NovikovModule.signTwist`).
+Both regradings are sign twists ({name}`TauCeti.NovikovModule.signTwist`).
 
-* `TauCeti.NovikovModule.regradeProductFunctional`: the regrading of a functional on
-  `C₁ ⊗ C₂ ⊗ C₀^∨` from the raw to the cochain grading.
-* `TauCeti.NovikovModule.regradeTripleFunctional`: the regrading of a functional on
-  `C₁ ⊗ C₂ ⊗ C₃ ⊗ C₀^∨` from the raw to the cochain grading.
+* {forward}`TauCeti.NovikovModule.regradeProductFunctional`: the regrading of a functional on
+  $`C_1 \otimes C_2 \otimes C_0^\vee` from the raw to the cochain grading.
+* {forward}`TauCeti.NovikovModule.regradeTripleFunctional`: the regrading of a functional on
+  $`C_1 \otimes C_2 \otimes C_3 \otimes C_0^\vee` from the raw to the cochain grading.
 
 ## Main results
 
-* `TauCeti.NovikovModule.functionalBoundary_cochain`,
-  `TauCeti.NovikovModule.kernelReadout_cochain`: boundaries and readouts of functionals of unary
-  operations in the two gradings.
-* `TauCeti.NovikovModule.tensorDifferential_cochain`: the tensor differentials of the two
-  gradings are conjugate by `(-1)^(n μ₂)`.
-* `TauCeti.NovikovModule.functionalBoundary_regradeProductFunctional`: regrading commutes with the
-  total boundaries.
-* `TauCeti.NovikovModule.regradeProductFunctional_kernelReadout`: the regrading of a raw readout is
-  a cochain readout.
-* `TauCeti.NovikovModule.regradeProductFunctional_swap`: the exchange signs of the two gradings.
-* `NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_zero` and
-  `NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`
-  give the Leibniz rule and the commutativity kernel identity in the cochain grading from
-  functional identities in the raw grading.
-* `kernelComp_sub_kernelComp_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`
+* {forward}`TauCeti.NovikovModule.functionalBoundary_cochain`,
+  {forward}`TauCeti.NovikovModule.kernelReadout_cochain`: boundaries and readouts of functionals of
+  unary operations in the two gradings.
+* {forward}`TauCeti.NovikovModule.tensorDifferential_cochain`: the tensor differentials of the two
+  gradings are conjugate by $`(-1)^{n \mu_2}`.
+* {forward}`TauCeti.NovikovModule.functionalBoundary_regradeProductFunctional`: regrading commutes
+  with the total boundaries.
+* {forward}`TauCeti.NovikovModule.regradeProductFunctional_kernelReadout`: the regrading of a raw
+  readout is a cochain readout.
+* {forward}`TauCeti.NovikovModule.regradeProductFunctional_swap`: the exchange signs of the two
+  gradings.
+* {forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_zero)}`NovikovModule.kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_zero`
+  and
+  {forward (full := TauCeti.NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout)}`NovikovModule.sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`
+  give the Leibniz rule and the commutativity kernel identity in the cochain grading from functional
+  identities in the raw grading.
+* {forward (full := TauCeti.NovikovModule.kernelComp_sub_kernelComp_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout)}`kernelComp_sub_kernelComp_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`
   gives the continuation kernel identity in the cochain grading from a functional identity in the
   raw grading.
-* `TauCeti.NovikovModule.tensorDifferential_tensorDifferential_cochain`,
-  `TauCeti.NovikovModule.functionalBoundary_regradeTripleFunctional`: the triple tensor
-  differentials of the two gradings are conjugate by `(-1)^(n μ₂)`, and regrading commutes with
+* {forward}`TauCeti.NovikovModule.tensorDifferential_tensorDifferential_cochain`,
+  {forward}`TauCeti.NovikovModule.functionalBoundary_regradeTripleFunctional`: the triple tensor
+  differentials of the two gradings are conjugate by $`(-1)^{n \mu_2}`, and regrading commutes with
   the total boundaries of triple functionals.
-* `NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`
+* {forward (full := TauCeti.NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout)}`NovikovModule.finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout`
   gives the associativity kernel identity in the cochain grading from a functional identity in the
   raw grading.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   cohomological regrading of Floer complexes and of their pair-of-pants product.
-* P. Seidel, *Fukaya categories and Picard–Lefschetz theory*, EMS (2008), Sections 11 and 12,
+* P. Seidel, _Fukaya categories and Picard–Lefschetz theory_, EMS (2008), Sections 11 and 12,
   on orientation lines and the signs of operations read off from them.
 -/
 
@@ -166,9 +186,10 @@ variable {R S S₀ S₁ S₂ : Type*} [CommRing R]
 
 section Unary
 
-/-- **Boundaries of unary functionals do not see the regrading.** For an operation between two
-complexes both regraded by `n`, the total boundary of a functional on `X ⊗ C₀^∨` is the same for
-the cochain degrees `n - μ`, `n - μ₀` as for the raw degrees `μ`, `μ₀`. -/
+/-- *Boundaries of unary functionals do not see the regrading.* For an operation between two
+complexes both regraded by {lean}`n`, the total boundary of a functional on $`X \otimes C_0^\vee` is
+the same for the cochain degrees $`n - \mu`, $`n - \mu_0` as for the raw degrees {lean}`μ`,
+{lean}`μ₀`. -/
 theorem functionalBoundary_cochain (n : ℤ) (μ : S → ℤ) (μ₀ : S₀ → ℤ) (δ : S → S → R)
     (δ₀ : S₀ → S₀ → R) (φ : S → S₀ → R) :
     functionalBoundary (fun p => n - μ p) (fun p => n - μ₀ p) δ δ₀ φ =
@@ -177,8 +198,8 @@ theorem functionalBoundary_cochain (n : ℤ) (μ : S → ℤ) (μ₀ : S₀ → 
   rw [functionalBoundary_apply, functionalBoundary_apply,
     negOnePowCast_eq_of_even_sub (b := μ x + μ₀ q) ⟨n - μ x - μ₀ q, by ring⟩]
 
-/-- **Readouts in the two gradings.** Reading a functional as an operator with the cochain degrees
-`n - μ₀` of the outputs is `(-1)^n` times reading it with their raw degrees `μ₀`. -/
+/-- *Readouts in the two gradings.* Reading a functional as an operator with the cochain degrees
+$`n - \mu_0` of the outputs is $`(-1)^n` times reading it with their raw degrees {lean}`μ₀`. -/
 theorem kernelReadout_cochain (n : ℤ) (μ₀ : S₀ → ℤ) (φ : S → S₀ → R) :
     kernelReadout (fun p => n - μ₀ p) φ = negOnePowCast R n • kernelReadout μ₀ φ := by
   funext x q
@@ -192,12 +213,13 @@ section Regrade
 
 variable (n : ℤ) (μ₂ : S₂ → ℤ) (μ₀ : S₀ → ℤ)
 
-/-- The **regrading of a product functional** `ψ` on `C₁ ⊗ C₂ ⊗ C₀^∨` from the raw degrees `μ₁`,
-`μ₂`, `μ₀` to the cochain degrees `n - μ₁`, `n - μ₂`, `n - μ₀`: the functional
-`(-1)^(n (μ₂ p₂ + μ₀ p₀)) ψ((p₁, p₂), p₀)`. It intertwines the total boundaries of the two gradings
-(`TauCeti.NovikovModule.functionalBoundary_regradeProductFunctional`). It is the sign twist by
-`n (μ₂ p₂ + μ₀ p₀)`, so the API of `TauCeti.NovikovModule.signTwist` (involution, injectivity,
-linearity) applies to it. -/
+/-- The *regrading of a product functional* {lean}`ψ` on $`C_1 \otimes C_2 \otimes C_0^\vee` from
+the raw degrees $`\mu_1`, {lean}`μ₂`, {lean}`μ₀` to the cochain degrees $`n - \mu_1`, $`n - \mu_2`,
+$`n - \mu_0`: the functional $`(-1)^{n (\mu_2 p_2 + \mu_0 p_0)} \psi((p_1, p_2), p_0)`. It
+intertwines the total boundaries of the two gradings
+({forward}`TauCeti.NovikovModule.functionalBoundary_regradeProductFunctional`). It is the sign twist
+by $`n (\mu_2 p_2 + \mu_0 p_0)`, so the API of {name}`TauCeti.NovikovModule.signTwist` (involution,
+injectivity, linearity) applies to it. -/
 abbrev regradeProductFunctional (ψ : S₁ × S₂ → S₀ → R) : S₁ × S₂ → S₀ → R :=
   signTwist (fun q p₀ => n * (μ₂ q.2 + μ₀ p₀)) ψ
 
@@ -212,10 +234,11 @@ section Product
 
 variable {n : ℤ} {μ₁ : S₁ → ℤ} {μ₂ : S₂ → ℤ} {μ₀ : S₀ → ℤ}
 
-/-- **The regraded functional of a readout.** Let `t` be an operator kernel of raw degree
-`-n - ε`, so that `t((p₁, p₂), p₀) ≠ 0` only if `μ₀ p₀ = μ₁ p₁ + μ₂ p₂ - n - ε`, that is, of
-cochain degree `ε`. The regrading of its readout with the raw output degrees is the readout with
-the cochain output degrees of the operator kernel `(-1)^(n (μ₁ p₁ + ε)) t((p₁, p₂), p₀)`. -/
+/-- *The regraded functional of a readout.* Let {lean}`t` be an operator kernel of raw degree
+$`-n - \varepsilon`, so that $`t((p_1, p_2), p_0) \ne 0` only if
+$`\mu_0 p_0 = \mu_1 p_1 + \mu_2 p_2 - n - \varepsilon`, that is, of cochain degree {lean}`ε`. The
+regrading of its readout with the raw output degrees is the readout with the cochain output degrees
+of the operator kernel $`(-1)^{n (\mu_1 p_1 + \varepsilon)} t((p_1, p_2), p_0)`. -/
 theorem regradeProductFunctional_kernelReadout {ε : ℤ} {t : S₁ × S₂ → S₀ → R}
     (ht : ∀ q p₀, t q p₀ ≠ 0 → μ₀ p₀ = μ₁ q.1 + μ₂ q.2 - n - ε) :
     regradeProductFunctional n μ₂ μ₀ (kernelReadout μ₀ t) =
@@ -233,11 +256,12 @@ theorem regradeProductFunctional_kernelReadout {ε : ℤ} {t : S₁ × S₂ → 
   simp only [Int.even_sub, Int.even_add, Int.even_mul]
   grind
 
-/-- **The exchange signs of the two gradings.** For a functional `ψ'` on `C₂ ⊗ C₁ ⊗ C₀^∨`, the
-regrading of the exchanged functional `(-1)^(n + μ₁ p₁ μ₂ p₂) ψ'((p₂, p₁), p₀)` is the regrading of
-`ψ'`, exchanged with the Koszul sign `(-1)^((n - μ₁ p₁) (n - μ₂ p₂))` of the cochain degrees. So
-the cochain Koszul sign of an input exchange corresponds to the raw Koszul sign `(-1)^(μ₁ μ₂)`
-twisted by `(-1)^n`. -/
+/-- *The exchange signs of the two gradings.* For a functional {lean}`ψ'` on
+$`C_2 \otimes C_1 \otimes C_0^\vee`, the regrading of the exchanged functional
+$`(-1)^{n + \mu_1 p_1 \mu_2 p_2} \psi'((p_2, p_1), p_0)` is the regrading of {lean}`ψ'`, exchanged
+with the Koszul sign $`(-1)^{(n - \mu_1 p_1) (n - \mu_2 p_2)}` of the cochain degrees. So the
+cochain Koszul sign of an input exchange corresponds to the raw Koszul sign $`(-1)^{\mu_1 \mu_2}`
+twisted by $`(-1)^n`. -/
 theorem regradeProductFunctional_swap (ψ' : S₂ × S₁ → S₀ → R) :
     regradeProductFunctional n μ₂ μ₀
         (fun q p₀ => negOnePowCast R (n + μ₁ q.1 * μ₂ q.2) * ψ' q.swap p₀) =
@@ -251,10 +275,11 @@ theorem regradeProductFunctional_swap (ψ' : S₂ × S₁ → S₀ → R) :
   simp only [Int.even_sub, Int.even_add, Int.even_mul]
   tauto
 
-/-- **The regraded functional of the readout of a product kernel.** Let `t` be an operator kernel
-of raw degree `-n`, and `m(p₁, p₂, p₀) = (-1)^(n μ₁ p₁) t((p₁, p₂), p₀)`. The regrading of the
-readout of `t` with the raw output degrees is the readout of `m` with the cochain output degrees.
-This is `TauCeti.NovikovModule.regradeProductFunctional_kernelReadout` at `ε = 0`. -/
+/-- *The regraded functional of the readout of a product kernel.* Let {lean}`t` be an operator
+kernel of raw degree $`-n`, and $`m(p_1, p_2, p_0) = (-1)^{n \mu_1 p_1} t((p_1, p_2), p_0)`. The
+regrading of the readout of {lean}`t` with the raw output degrees is the readout of {lean}`m` with
+the cochain output degrees. This is
+{name}`TauCeti.NovikovModule.regradeProductFunctional_kernelReadout` at $`\varepsilon = 0`. -/
 theorem regradeProductFunctional_kernelReadout_of_eq_negOnePowCast_mul {t : S₁ × S₂ → S₀ → R}
     {m : S₁ → S₂ → S₀ → R}
     (hmt : ∀ p₁ p₂ p₀, m p₁ p₂ p₀ = negOnePowCast R (n * μ₁ p₁) * t (p₁, p₂) p₀)
@@ -265,9 +290,9 @@ theorem regradeProductFunctional_kernelReadout_of_eq_negOnePowCast_mul {t : S₁
   simp only [add_zero]
   exact congrArg _ (funext fun q => funext fun p₀ => (hmt q.1 q.2 p₀).symm)
 
-/-- **Cochain degrees of a product kernel.** If `t` is an operator kernel of raw degree `-n` and
-`m(p₁, p₂, p₀) = (-1)^(n μ₁ p₁) t((p₁, p₂), p₀)`, then `m` has cochain degree `0`:
-`m(p₁, p₂, p₀) ≠ 0` only if `n - μ₀ p₀ = (n - μ₁ p₁) + (n - μ₂ p₂)`. -/
+/-- *Cochain degrees of a product kernel.* If {lean}`t` is an operator kernel of raw degree $`-n`
+and $`m(p_1, p_2, p_0) = (-1)^{n \mu_1 p_1} t((p_1, p_2), p_0)`, then {lean}`m` has cochain degree
+$`0`: $`m(p_1, p_2, p_0) \ne 0` only if {lean}`n - μ₀ p₀ = (n - μ₁ p₁) + (n - μ₂ p₂)`. -/
 theorem sub_eq_sub_add_sub_of_eq_negOnePowCast_mul {t : S₁ × S₂ → S₀ → R}
     {m : S₁ → S₂ → S₀ → R}
     (hmt : ∀ p₁ p₂ p₀, m p₁ p₂ p₀ = negOnePowCast R (n * μ₁ p₁) * t (p₁, p₂) p₀)
@@ -277,9 +302,9 @@ theorem sub_eq_sub_add_sub_of_eq_negOnePowCast_mul {t : S₁ × S₂ → S₀ �
   rw [ht (p₁, p₂) p₀ (right_ne_zero_of_mul h)]
   ring
 
-/-- Composing a degree-preserving tensor product of kernels `φ₁ ⊗ φ₂` with the twisted kernel
-`m'(s₁, s₂, ·) = (-1)^(n ν₁ s₁) t'((s₁, s₂), ·)` moves the sign to the first input: the result is
-`(-1)^(n μ₁ p₁)` times the composite with `t'`. -/
+/-- Composing a degree-preserving tensor product of kernels $`\varphi_1 \otimes \varphi_2` with the
+twisted kernel $`m'(s_1, s_2, \cdot) = (-1)^{n \nu_1 s_1} t'((s_1, s_2), \cdot)` moves the sign to
+the first input: the result is $`(-1)^{n \mu_1 p_1}` times the composite with {lean}`t'`. -/
 private theorem kernelComp_kernelTensor_eq_negOnePowCast_mul {T₁ T₂ T₀ : Type*} {ν₁ : T₁ → ℤ}
     {t' : T₁ × T₂ → T₀ → R} {m' : T₁ → T₂ → T₀ → R} {φ₁ : S₁ → T₁ → R} {φ₂ : S₂ → T₂ → R}
     (hmt' : ∀ s₁ s₂ t₀, m' s₁ s₂ t₀ = negOnePowCast R (n * ν₁ s₁) * t' (s₁, s₂) t₀)
@@ -296,10 +321,10 @@ private theorem kernelComp_kernelTensor_eq_negOnePowCast_mul {T₁ T₂ T₀ : T
 variable [DecidableEq S₁] [DecidableEq S₂] {δ₁ : S₁ → S₁ → R} {δ₂ : S₂ → S₂ → R}
   {δ₀ : S₀ → S₀ → R}
 
-/-- **The tensor differentials of the two gradings are conjugate.** If `δ₂` lowers the raw degree
-`μ₂` by one, the Koszul tensor differential of `C₁ ⊗ C₂` built with the cochain degrees `n - μ₁` is
-the one built with the raw degrees `μ₁`, conjugated by the sign `(-1)^(n μ₂)` on generators. No
-condition on `δ₁` is needed. -/
+/-- *The tensor differentials of the two gradings are conjugate.* If {lean}`δ₂` lowers the raw
+degree {lean}`μ₂` by one, the Koszul tensor differential of $`C_1 \otimes C_2` built with the
+cochain degrees $`n - \mu_1` is the one built with the raw degrees {lean}`μ₁`, conjugated by the
+sign $`(-1)^{n \mu_2}` on generators. No condition on {lean}`δ₁` is needed. -/
 theorem tensorDifferential_cochain (hδ₂ : ∀ p q, δ₂ p q ≠ 0 → μ₂ q = μ₂ p - 1) (p q : S₁ × S₂) :
     tensorDifferential (fun p => n - μ₁ p) δ₁ δ₂ p q =
       negOnePowCast R (n * (μ₂ p.2 + μ₂ q.2)) * tensorDifferential μ₁ δ₁ δ₂ p q := by
@@ -319,10 +344,10 @@ theorem tensorDifferential_cochain (hδ₂ : ∀ p q, δ₂ p q ≠ 0 → μ₂ 
       exact ⟨n - μ₁ p.1 - n * μ₂ p.2, by ring⟩
     · simp [h]
 
-/-- **Regrading commutes with the total boundaries.** If `δ₂` and `δ₀` lower the raw degrees `μ₂`
-and `μ₀` by one, the boundary of the regrading of a product functional `ψ`, for the cochain degrees
-and the tensor differential built with them, is the regrading of the boundary of `ψ` for the raw
-degrees and the tensor differential built with them. -/
+/-- *Regrading commutes with the total boundaries.* If {lean}`δ₂` and {lean}`δ₀` lower the raw
+degrees {lean}`μ₂` and {lean}`μ₀` by one, the boundary of the regrading of a product functional
+{lean}`ψ`, for the cochain degrees and the tensor differential built with them, is the regrading of
+the boundary of {lean}`ψ` for the raw degrees and the tensor differential built with them. -/
 theorem functionalBoundary_regradeProductFunctional
     (hδ₂ : ∀ p q, δ₂ p q ≠ 0 → μ₂ q = μ₂ p - 1) (hδ₀ : ∀ p q, δ₀ p q ≠ 0 → μ₀ q = μ₀ p - 1)
     (ψ : S₁ × S₂ → S₀ → R) :
@@ -368,13 +393,14 @@ variable {F₁ : S₁ → ℝ} {F₂ : S₂ → ℝ} {F₀ : S₀ → ℝ} {C C�
   (hδ₀ : ∀ p q, δ₀ p q ≠ 0 → F₀ q ≤ F₀ p + C₀) (hδ₀fin : ∀ p, δ₀ p ∈ NovikovModule R F₀)
 
 include hn hfin hδ₁ hδ₁fin hδ₂ hδ₂fin in
-/-- **The Leibniz rule from a closed functional in the raw grading.** Let `t` be an operator
-kernel of raw degree `-n` whose readout with the raw output degrees, a count functional on
-`C₁ ⊗ C₂ ⊗ C₀^∨` with Koszul signs in the raw degrees, is annihilated by the total differential
-built from the raw tensor differential. Suppose that the differentials lower the raw degrees by
-one. Then the product kernel `m(p₁, p₂, p₀) = (-1)^(n μ₁ p₁) t((p₁, p₂), p₀)` satisfies the Leibniz
-rule of the cochain grading: for a completed combination `a` of cochain degree `i` and any
-completed combination `b`, `δ₀ (a ⋆ b) = δ₁ a ⋆ b + (-1)^i a ⋆ δ₂ b`. -/
+/-- *The Leibniz rule from a closed functional in the raw grading.* Let {lean}`t` be an operator
+kernel of raw degree $`-n` whose readout with the raw output degrees, a count functional on
+$`C_1 \otimes C_2 \otimes C_0^\vee` with Koszul signs in the raw degrees, is annihilated by the
+total differential built from the raw tensor differential. Suppose that the differentials lower the
+raw degrees by one. Then the product kernel
+$`m(p_1, p_2, p_0) = (-1)^{n \mu_1 p_1} t((p_1, p_2), p_0)` satisfies the Leibniz rule of the
+cochain grading: for a completed combination {lean}`a` of cochain degree {lean}`i` and any completed
+combination {lean}`b`, $`\delta_0 (a \star b) = \delta_1 a \star b + (-1)^i a \star \delta_2 b`. -/
 theorem kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_zero
     {t : S₁ × S₂ → S₀ → R}
     (hmt : ∀ p₁ p₂ p₀, m p₁ p₂ p₀ = negOnePowCast R (n * μ₁ p₁) * t (p₁, p₂) p₀)
@@ -395,17 +421,20 @@ theorem kernelMap_kernelProduct_eq_add_of_functionalBoundary_kernelReadout_eq_ze
     functionalBoundary_regradeProductFunctional hδ₂deg hδ₀deg, regradeProductFunctional_apply, hφ,
     mul_zero]
 
-/-- **The commutativity kernel identity from an exchange functional in the raw grading.** Let `t`
-and `t'` be operator kernels of raw degree `-n` out of `C₁ ⊗ C₂` and `C₂ ⊗ C₁`, and `h` one of raw
-degree `1 - n` out of `C₁ ⊗ C₂`, and suppose that the differentials lower the raw degrees by one.
-If, in the raw grading, the boundary of the readout of `h` is the readout of `t` minus the readout
-of the exchanged kernel `t'((p₂, p₁), ·)` with the sign `(-1)^(n + μ₁ p₁ μ₂ p₂)`, then the kernels
-`m(p₁, p₂, ·) = (-1)^(n μ₁ p₁) t((p₁, p₂), ·)`, `m'(p₂, p₁, ·) = (-1)^(n μ₂ p₂) t'((p₂, p₁), ·)`
-and `k = (-1)^(n (μ₁ p₁ - 1)) h` satisfy the commutativity kernel identity of the cochain grading,
-`m(p₁, p₂, p₀) - (-1)^(e₁ e₂) m'(p₂, p₁, p₀) = ∑ k(q, p) δ₀(p, p₀) + ∑ δ⊗(q, q') k(q', p₀)` at
-`q = (p₁, p₂)`, with the cochain degrees `e₁ = n - μ₁ p₁`, `e₂ = n - μ₂ p₂` and the tensor
-differential `δ⊗` built with them, as consumed by
-`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`. -/
+/-- *The commutativity kernel identity from an exchange functional in the raw grading.* Let
+{lean}`t` and {lean}`t'` be operator kernels of raw degree $`-n` out of $`C_1 \otimes C_2` and
+$`C_2 \otimes C_1`, and {lean}`h` one of raw degree $`1 - n` out of $`C_1 \otimes C_2`, and suppose
+that the differentials lower the raw degrees by one. If, in the raw grading, the boundary of the
+readout of {lean}`h` is the readout of {lean}`t` minus the readout of the exchanged kernel
+$`t'((p_2, p_1), \cdot)` with the sign $`(-1)^{n + \mu_1 p_1 \mu_2 p_2}`, then the kernels
+$`m(p_1, p_2, \cdot) = (-1)^{n \mu_1 p_1} t((p_1, p_2), \cdot)`,
+$`m'(p_2, p_1, \cdot) = (-1)^{n \mu_2 p_2} t'((p_2, p_1), \cdot)` and
+$`k = (-1)^{n (\mu_1 p_1 - 1)} h` satisfy the commutativity kernel identity of the cochain grading,
+$`m(p_1, p_2, p_0) - (-1)^{e_1 e_2} m'(p_2, p_1, p_0) = \sum k(q, p) \delta_0(p, p_0) + \sum \delta\otimes(q, q') k(q', p_0)`
+at $`q = (p_1, p_2)`, with the cochain degrees $`e_1 = n - \mu_1 p_1`, $`e_2 = n - \mu_2 p_2` and
+the tensor differential $`\delta\otimes` built with them, as consumed by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Commutativity")}`TauCeti.NovikovModule.kernelProduct_sub_negOnePow_smul_kernelProduct_of_tensorDifferential`.
+-/
 theorem sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout
     {m' : S₂ → S₁ → S₀ → R} {k t h : S₁ × S₂ → S₀ → R} {t' : S₂ × S₁ → S₀ → R}
     (hmt : ∀ p₁ p₂ p₀, m p₁ p₂ p₀ = negOnePowCast R (n * μ₁ p₁) * t (p₁, p₂) p₀)
@@ -450,24 +479,26 @@ theorem sub_negOnePow_mul_eq_kernelComp_add_kernelComp_of_functionalBoundary_ker
       ← negOnePowCast_eq_intCast, ← hswap]
     ring
 
-/-- **The continuation kernel identity from a functional of the continuation family, in the raw
-grading.** Let `t` and `t'` be operator kernels of raw degree `-n`, of the products out of
-`C₁ ⊗ C₂` and `C₁' ⊗ C₂'`, and let `φ₁`, `φ₂`, `φ₀` be operator kernels of raw degree `0` from
-the inputs and the output of the first product to those of the second, as continuation maps are.
-Let `h` be an operator kernel of raw degree `1 - n` from `C₁ ⊗ C₂` to the output `C₀'` of the
-second product, and suppose that `δ₂` and `η₀` lower the raw degrees by one. If, in the raw
-grading, the boundary of the readout of `h` is the readout of the composite `t φ₀` minus the
-readout of the composite `(φ₁ ⊗ φ₂) t'`, then the kernels
-`m(p₁, p₂, ·) = (-1)^(n μ₁ p₁) t((p₁, p₂), ·)`, `m'(s₁, s₂, ·) = (-1)^(n ν₁ s₁) t'((s₁, s₂), ·)`
-and `k = (-1)^(n (μ₁ p₁ - 1)) h` satisfy the continuation kernel identity of the cochain grading,
+/-- *The continuation kernel identity from a functional of the continuation family, in the raw
+grading.* Let {lean}`t` and {lean}`t'` be operator kernels of raw degree $`-n`, of the products out
+of $`C_1 \otimes C_2` and $`C_1' \otimes C_2'`, and let {lean}`φ₁`, {lean}`φ₂`, {lean}`φ₀` be
+operator kernels of raw degree $`0` from the inputs and the output of the first product to those of
+the second, as continuation maps are. Let {lean}`h` be an operator kernel of raw degree $`1 - n`
+from $`C_1 \otimes C_2` to the output $`C_0'` of the second product, and suppose that {lean}`δ₂` and
+{lean}`η₀` lower the raw degrees by one. If, in the raw grading, the boundary of the readout of
+{lean}`h` is the readout of the composite $`t \varphi_0` minus the readout of the composite
+$`(\varphi_1 \otimes \varphi_2) t'`, then the kernels
+$`m(p_1, p_2, \cdot) = (-1)^{n \mu_1 p_1} t((p_1, p_2), \cdot)`,
+$`m'(s_1, s_2, \cdot) = (-1)^{n \nu_1 s_1} t'((s_1, s_2), \cdot)` and
+$`k = (-1)^{n (\mu_1 p_1 - 1)} h` satisfy the continuation kernel identity of the cochain grading,
 
-`∑ₚ m(p₁, p₂, p) φ₀(p, t₀) - ∑ₛ φ₁(p₁, s₁) φ₂(p₂, s₂) m'(s₁, s₂, t₀) = (k η₀ + δ⊗ k)(q, t₀)`
+$`\sum_p m(p_1, p_2, p) \varphi_0(p, t_0) - \sum_s \varphi_1(p_1, s_1) \varphi_2(p_2, s_2) m'(s_1, s_2, t_0) = (k \eta_0 + \delta\otimes k)(q, t_0)`
 
-at `q = (p₁, p₂)`, with the tensor differential `δ⊗` built with the cochain degrees `n - μ₁`, as
-consumed by
-`TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`.
+at $`q = (p_1, p_2)`, with the tensor differential $`\delta\otimes` built with the cochain degrees
+$`n - \mu_1`, as consumed by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Continuation")}`TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`.
 The continuation kernels are the same in both gradings: regrading is the identity on chain maps
-between complexes regraded by the same `n`. -/
+between complexes regraded by the same {lean}`n`. -/
 theorem kernelComp_sub_kernelComp_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout
     {T₁ T₂ T₀ : Type*} {ν₁ : T₁ → ℤ} {ν₂ : T₂ → ℤ} {ν₀ : T₀ → ℤ} {η₀ : T₀ → T₀ → R}
     {t : S₁ × S₂ → S₀ → R} {t' : T₁ × T₂ → T₀ → R} {h : S₁ × S₂ → T₀ → R}
@@ -546,16 +577,17 @@ section Associativity
 
 variable {S₃ S₁₂ S₂₃ : Type*} (n : ℤ) (μ₂ : S₂ → ℤ)
 
-/-- The **regrading of a functional on a triple tensor product** `ψ` on `C₁ ⊗ C₂ ⊗ C₃ ⊗ C₀^∨`
-from the raw degrees `μ₁`, `μ₂`, `μ₃`, `μ₀` to the cochain degrees `n - μ₁`, `n - μ₂`, `n - μ₃`,
-`n - μ₀`: the functional `(-1)^(n μ₂ p₂) ψ(((p₁, p₂), p₃), p₀)`. It is the conjugating sign of the
-tensor differentials alone: unlike for `C₁ ⊗ C₂ ⊗ C₀^∨`
-(`TauCeti.NovikovModule.regradeProductFunctional`), the Koszul sign `(-1)^(d + d₀)` of the total
-differential is the same in both gradings, since the cochain degrees sum to `4 n` minus the raw
-ones. It intertwines the total boundaries of the two gradings
-(`TauCeti.NovikovModule.functionalBoundary_regradeTripleFunctional`). It is the sign twist by
-`n μ₂ p₂`, so the API of `TauCeti.NovikovModule.signTwist` (involution, injectivity, linearity)
-applies to it. -/
+/-- The *regrading of a functional on a triple tensor product* {lean}`ψ` on
+$`C_1 \otimes C_2 \otimes C_3 \otimes C_0^\vee` from the raw degrees $`\mu_1`, {lean}`μ₂`, $`\mu_3`,
+$`\mu_0` to the cochain degrees $`n - \mu_1`, $`n - \mu_2`, $`n - \mu_3`, $`n - \mu_0`: the
+functional $`(-1)^{n \mu_2 p_2} \psi(((p_1, p_2), p_3), p_0)`. It is the conjugating sign of the
+tensor differentials alone: unlike for $`C_1 \otimes C_2 \otimes C_0^\vee`
+({name}`TauCeti.NovikovModule.regradeProductFunctional`), the Koszul sign $`(-1)^{d + d_0}` of the
+total differential is the same in both gradings, since the cochain degrees sum to $`4 n` minus the
+raw ones. It intertwines the total boundaries of the two gradings
+({forward}`TauCeti.NovikovModule.functionalBoundary_regradeTripleFunctional`). It is the sign twist
+by $`n \mu_2 p_2`, so the API of {name}`TauCeti.NovikovModule.signTwist` (involution, injectivity,
+linearity) applies to it. -/
 abbrev regradeTripleFunctional (ψ : (S₁ × S₂) × S₃ → S₀ → R) : (S₁ × S₂) × S₃ → S₀ → R :=
   signTwist (fun q _ => n * μ₂ q.1.2) ψ
 
@@ -566,10 +598,10 @@ theorem regradeTripleFunctional_apply (ψ : (S₁ × S₂) × S₃ → S₀ → 
 
 variable {n μ₂} {μ₁ : S₁ → ℤ} {μ₃ : S₃ → ℤ} {μ₀ : S₀ → ℤ}
 
-/-- **The regraded functional of a readout on a triple tensor product.** The regrading of the
-readout of an operator kernel `t` with the raw output degrees is the readout with the cochain
-output degrees of `(-1)^(n (μ₂ p₂ + 1)) t(((p₁, p₂), p₃), ·)`. No degree condition on `t` is
-needed. -/
+/-- *The regraded functional of a readout on a triple tensor product.* The regrading of the readout
+of an operator kernel {lean}`t` with the raw output degrees is the readout with the cochain output
+degrees of $`(-1)^{n (\mu_2 p_2 + 1)} t(((p_1, p_2), p_3), \cdot)`. No degree condition on {lean}`t`
+is needed. -/
 theorem regradeTripleFunctional_kernelReadout (t : (S₁ × S₂) × S₃ → S₀ → R) :
     regradeTripleFunctional n μ₂ (kernelReadout μ₀ t) =
       kernelReadout (fun p => n - μ₀ p)
@@ -579,12 +611,13 @@ theorem regradeTripleFunctional_kernelReadout (t : (S₁ × S₂) × S₃ → S�
     ← mul_assoc, ← negOnePowCast_add, ← negOnePowCast_add]
   exact congrArg (· * t q p₀) (negOnePowCast_eq_of_even_sub ⟨μ₀ p₀ - n, by ring⟩)
 
-/-- **Cochain kernels of a product with a product in its first input.** Let `t`, `t'` be operator
-kernels out of `C₁ ⊗ C₂` and `C₁₂ ⊗ C₃`, with `t` of raw degree `-n`, and let
-`l(p₁, p₂, ·) = (-1)^(n μ₁ p₁) t((p₁, p₂), ·)` and `l'(x, p₃, ·) = (-1)^(n μ₁₂ x) t'((x, p₃), ·)` be
-the kernels of the cochain grading. Then the composite kernel `∑ₓ l(p₁, p₂, x) l'(x, p₃, ·)` of
-`(a ⋆ b) ⋆' c` is `(-1)^(n (μ₂ p₂ + 1))` times the raw composite `∑ₓ t((p₁, p₂), x) t'((x, p₃), ·)`.
-No degree condition on `t'` is needed. -/
+/-- *Cochain kernels of a product with a product in its first input.* Let {lean}`t`, {lean}`t'` be
+operator kernels out of $`C_1 \otimes C_2` and $`C_{12} \otimes C_3`, with {lean}`t` of raw degree
+$`-n`, and let $`l(p_1, p_2, \cdot) = (-1)^{n \mu_1 p_1} t((p_1, p_2), \cdot)` and
+$`l'(x, p_3, \cdot) = (-1)^{n \mu_{12} x} t'((x, p_3), \cdot)` be the kernels of the cochain
+grading. Then the composite kernel $`\sum_x l(p_1, p_2, x) l'(x, p_3, \cdot)` of
+$`(a \star b) \star' c` is $`(-1)^{n (\mu_2 p_2 + 1)}` times the raw composite
+$`\sum_x t((p_1, p_2), x) t'((x, p_3), \cdot)`. No degree condition on {lean}`t'` is needed. -/
 theorem finsum_mul_eq_negOnePowCast_mul_finsum_left {μ₁₂ : S₁₂ → ℤ} {l : S₁ → S₂ → S₁₂ → R}
     {l' : S₁₂ → S₃ → S₀ → R} {t : S₁ × S₂ → S₁₂ → R} {t' : S₁₂ × S₃ → S₀ → R}
     (hlt : ∀ p₁ p₂ x, l p₁ p₂ x = negOnePowCast R (n * μ₁ p₁) * t (p₁, p₂) x)
@@ -607,11 +640,13 @@ theorem finsum_mul_eq_negOnePowCast_mul_finsum_left {μ₁₂ : S₁₂ → ℤ}
     tauto
   linear_combination (t (p₁, p₂) x * t' (x, p₃) p₀) * he
 
-/-- **Cochain kernels of a product with a product in its second input.** Let `v`, `v'` be operator
-kernels out of `C₂ ⊗ C₃` and `C₁ ⊗ C₂₃`, and let `m(p₂, p₃, ·) = (-1)^(n μ₂ p₂) v((p₂, p₃), ·)` and
-`m'(p₁, y, ·) = (-1)^(n μ₁ p₁) v'((p₁, y), ·)` be the kernels of the cochain grading. Then the
-composite kernel `∑ᵧ m(p₂, p₃, y) m'(p₁, y, ·)` of `a ⋆''' (b ⋆'' c)` is `(-1)^(n (μ₁ p₁ + μ₂ p₂))`
-times the raw composite `∑ᵧ v((p₂, p₃), y) v'((p₁, y), ·)`. No degree condition is needed. -/
+/-- *Cochain kernels of a product with a product in its second input.* Let {lean}`v`, {lean}`v'` be
+operator kernels out of $`C_2 \otimes C_3` and $`C_1 \otimes C_{23}`, and let
+$`m(p_2, p_3, \cdot) = (-1)^{n \mu_2 p_2} v((p_2, p_3), \cdot)` and
+$`m'(p_1, y, \cdot) = (-1)^{n \mu_1 p_1} v'((p_1, y), \cdot)` be the kernels of the cochain grading.
+Then the composite kernel $`\sum_y m(p_2, p_3, y) m'(p_1, y, \cdot)` of $`a \star''' (b \star'' c)`
+is $`(-1)^{n (\mu_1 p_1 + \mu_2 p_2)}` times the raw composite
+$`\sum_y v((p_2, p_3), y) v'((p_1, y), \cdot)`. No degree condition is needed. -/
 theorem finsum_mul_eq_negOnePowCast_mul_finsum_right {m : S₂ → S₃ → S₂₃ → R}
     {m' : S₁ → S₂₃ → S₀ → R} {v : S₂ × S₃ → S₂₃ → R} {v' : S₁ × S₂₃ → S₀ → R}
     (hmv : ∀ p₂ p₃ y, m p₂ p₃ y = negOnePowCast R (n * μ₂ p₂) * v (p₂, p₃) y)
@@ -627,11 +662,12 @@ theorem finsum_mul_eq_negOnePowCast_mul_finsum_right {m : S₂ → S₃ → S₂
 variable [DecidableEq S₁] [DecidableEq S₂] [DecidableEq S₃] {δ₁ : S₁ → S₁ → R}
   {δ₂ : S₂ → S₂ → R} {δ₃ : S₃ → S₃ → R} {δ₀ : S₀ → S₀ → R}
 
-/-- **The triple tensor differentials of the two gradings are conjugate.** If `δ₂` lowers the raw
-degree `μ₂` by one, the Koszul tensor differential of `(C₁ ⊗ C₂) ⊗ C₃` built with the cochain
-degrees is the one built with the raw degrees, conjugated by the sign `(-1)^(n μ₂)` on generators.
-Only the middle factor enters, because the sign `(-1)^(d₁ + d₂)` in front of `δ₃` is the same for
-the cochain degrees `2 n - μ₁ - μ₂` as for the raw degrees `μ₁ + μ₂`. -/
+/-- *The triple tensor differentials of the two gradings are conjugate.* If {lean}`δ₂` lowers the
+raw degree {lean}`μ₂` by one, the Koszul tensor differential of $`(C_1 \otimes C_2) \otimes C_3`
+built with the cochain degrees is the one built with the raw degrees, conjugated by the sign
+$`(-1)^{n \mu_2}` on generators. Only the middle factor enters, because the sign $`(-1)^{d_1 + d_2}`
+in front of {lean}`δ₃` is the same for the cochain degrees $`2 n - \mu_1 - \mu_2` as for the raw
+degrees $`\mu_1 + \mu_2`. -/
 theorem tensorDifferential_tensorDifferential_cochain
     (hδ₂ : ∀ p q, δ₂ p q ≠ 0 → μ₂ q = μ₂ p - 1) (p q : (S₁ × S₂) × S₃) :
     tensorDifferential (fun q : S₁ × S₂ => n - μ₁ q.1 + (n - μ₂ q.2))
@@ -653,11 +689,12 @@ theorem tensorDifferential_tensorDifferential_cochain
   · rw [ite_eq_right h, ite_eq_right h]
     ring
 
-/-- **Regrading commutes with the total boundaries of triple functionals.** If `δ₂` lowers the
-raw degree `μ₂` by one, the boundary of the regrading of a functional `ψ` on
-`C₁ ⊗ C₂ ⊗ C₃ ⊗ C₀^∨`, for the cochain degrees and the triple tensor differential built with them,
-is the regrading of the boundary of `ψ` for the raw degrees and the triple tensor differential
-built with them. No condition on `δ₁`, `δ₃` or `δ₀` is needed. -/
+/-- *Regrading commutes with the total boundaries of triple functionals.* If {lean}`δ₂` lowers the
+raw degree {lean}`μ₂` by one, the boundary of the regrading of a functional {lean}`ψ` on
+$`C_1 \otimes C_2 \otimes C_3 \otimes C_0^\vee`, for the cochain degrees and the triple tensor
+differential built with them, is the regrading of the boundary of {lean}`ψ` for the raw degrees and
+the triple tensor differential built with them. No condition on {lean}`δ₁`, {lean}`δ₃` or {lean}`δ₀`
+is needed. -/
 theorem functionalBoundary_regradeTripleFunctional (hδ₂ : ∀ p q, δ₂ p q ≠ 0 → μ₂ q = μ₂ p - 1)
     (ψ : (S₁ × S₂) × S₃ → S₀ → R) :
     functionalBoundary (fun q : (S₁ × S₂) × S₃ => n - μ₁ q.1.1 + (n - μ₂ q.1.2) + (n - μ₃ q.2))
@@ -695,26 +732,30 @@ theorem functionalBoundary_regradeTripleFunctional (hδ₂ : ∀ p q, δ₂ p q 
     hsign]
   ring
 
-/-- **The associativity kernel identity from a functional in the raw grading.** Let `t`, `t'` be
-operator kernels of raw degree `-n` for `(a ⋆ b) ⋆' c`, out of `C₁ ⊗ C₂` and `C₁₂ ⊗ C₃`, let `v`,
-`v'` be those for `a ⋆''' (b ⋆'' c)`, out of `C₂ ⊗ C₃` and `C₁ ⊗ C₂₃`, and let `h` be an operator
-kernel of raw degree `1 - 2 n` out of `(C₁ ⊗ C₂) ⊗ C₃`. Suppose that `δ₂` lowers the raw degree by
-one. If, in the raw grading, the boundary of the readout of `h` is the readout of
-`∑ₓ t((p₁, p₂), x) t'((x, p₃), ·)` minus the readout of `∑ᵧ v((p₂, p₃), y) v'((p₁, y), ·)` with the
-sign `(-1)^(n (μ₁ p₁ + 1))`, then the kernels of the cochain grading
+/-- *The associativity kernel identity from a functional in the raw grading.* Let {lean}`t`,
+{lean}`t'` be operator kernels of raw degree $`-n` for $`(a \star b) \star' c`, out of
+$`C_1 \otimes C_2` and $`C_{12} \otimes C_3`, let {lean}`v`, {lean}`v'` be those for
+$`a \star''' (b \star'' c)`, out of $`C_2 \otimes C_3` and $`C_1 \otimes C_{23}`, and let {lean}`h`
+be an operator kernel of raw degree $`1 - 2 n` out of $`(C_1 \otimes C_2) \otimes C_3`. Suppose that
+{lean}`δ₂` lowers the raw degree by one. If, in the raw grading, the boundary of the readout of
+{lean}`h` is the readout of $`\sum_x t((p_1, p_2), x) t'((x, p_3), \cdot)` minus the readout of
+$`\sum_y v((p_2, p_3), y) v'((p_1, y), \cdot)` with the sign $`(-1)^{n (\mu_1 p_1 + 1)}`, then the
+kernels of the cochain grading
 
-* `l(p₁, p₂, ·) = (-1)^(n μ₁ p₁) t((p₁, p₂), ·)` and `l'(x, p₃, ·) = (-1)^(n μ₁₂ x) t'((x, p₃), ·)`,
-* `m(p₂, p₃, ·) = (-1)^(n μ₂ p₂) v((p₂, p₃), ·)` and `m'(p₁, y, ·) = (-1)^(n μ₁ p₁) v'((p₁, y), ·)`,
-* `k(q, ·) = (-1)^(n (μ₂ p₂ + 1)) h(q, ·)` at `q = ((p₁, p₂), p₃)`,
+* $`l(p_1, p_2, \cdot) = (-1)^{n \mu_1 p_1} t((p_1, p_2), \cdot)` and
+  $`l'(x, p_3, \cdot) = (-1)^{n \mu_{12} x} t'((x, p_3), \cdot)`,
+* $`m(p_2, p_3, \cdot) = (-1)^{n \mu_2 p_2} v((p_2, p_3), \cdot)` and
+  $`m'(p_1, y, \cdot) = (-1)^{n \mu_1 p_1} v'((p_1, y), \cdot)`,
+* $`k(q, \cdot) = (-1)^{n (\mu_2 p_2 + 1)} h(q, \cdot)` at $`q = ((p_1, p_2), p_3)`,
 
 the first four of the form of
-`TauCeti.NovikovModule.regradeProductFunctional_kernelReadout_of_eq_negOnePowCast_mul`, satisfy the
-associativity kernel identity of the cochain grading, as consumed by
-`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`
-with the cochain degrees `n - μ₁` and `n - μ₂`. So a product of raw degree `-n` which is associative
-up to the sign `(-1)^(n (μ₁ + 1))` for the raw degrees is associative for the cochain degrees: the
-sign is the Koszul sign of moving the degree `-n` product past the first input, twisted by
-`(-1)^n`. -/
+{name}`TauCeti.NovikovModule.regradeProductFunctional_kernelReadout_of_eq_negOnePowCast_mul`,
+satisfy the associativity kernel identity of the cochain grading, as consumed by
+{name (scope := "TauCeti.RingTheory.NovikovModule.Associativity")}`TauCeti.NovikovModule.kernelProduct_kernelProduct_sub_kernelProduct_kernelProduct_of_mem_gradeBy`
+with the cochain degrees $`n - \mu_1` and $`n - \mu_2`. So a product of raw degree $`-n` which is
+associative up to the sign $`(-1)^{n (\mu_1 + 1)}` for the raw degrees is associative for the
+cochain degrees: the sign is the Koszul sign of moving the degree $`-n` product past the first
+input, twisted by $`(-1)^n`. -/
 theorem finsum_sub_finsum_eq_kernelComp_add_kernelComp_of_functionalBoundary_kernelReadout
     {μ₁₂ : S₁₂ → ℤ} {l : S₁ → S₂ → S₁₂ → R} {l' : S₁₂ → S₃ → S₀ → R} {m : S₂ → S₃ → S₂₃ → R}
     {m' : S₁ → S₂₃ → S₀ → R} {k h : (S₁ × S₂) × S₃ → S₀ → R} {t : S₁ × S₂ → S₁₂ → R}

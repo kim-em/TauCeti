@@ -12,61 +12,67 @@ public import TauCeti.RingTheory.Kaehler.FormallyEtale
 public import TauCeti.RingTheory.Node.Basic
 public import TauCeti.RingTheory.RingHom.Quotient
 public import TauCeti.RingTheory.Spectrum.Prime.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale charts of a node from a split quadratic equation
 
-Let `W` be a smooth `A`-algebra with étale coordinates `p, q`, that is, elements whose
-differentials `dp, dq` form a basis of `Ω[W⁄A]`, and let `P` be a prime of `W` on the section
-`p = q = 0`. Consider the zero locus in `Spec W` of
+Let $`W` be a smooth $`A`-algebra with étale coordinates $`p, q`, that is, elements whose
+differentials $`dp, dq` form a basis of $`\Omega_{W/A}`, and let $`P` be a prime of $`W` on the
+section $`p = q = 0`. Consider the zero locus in $`\operatorname{Spec} W` of
 
-`f = a p² + b p q + c q² - h`, with `a, b, c ∈ W` and `h ∈ A`,
+$`f = a p^2 + b p q + c q^2 - h`, with $`a, b, c \in W` and $`h \in A`,
 
-where the quadratic form `a p² + b p q + c q²` is nondegenerate at `P` (its discriminant
-`b² - 4ac` does not vanish in `κ(P)`) and split at `P` (it is a product of two linear forms over
-`κ(P)`). Near a split node, the equation of a nodal curve inside a smooth relative surface takes
-this shape once it is normalized to second order; producing that normalization is not done here.
-This file shows that, étale locally around `P` and without changing the residue field, the
-quadratic form becomes `s t` in new étale coordinates `s, t` vanishing at `P`. Consequently the
-zero locus of `f` is étale over the node chart `A[u, v] ⧸ (uv - h)`. No hypothesis relates `h`
-to `P`, so `P` need not lie on this zero locus; when `algebraMap A W h ∈ P` it does, and then the
-point `P'` above `P` maps into the section `u = v = 0` of the node chart.
+where the quadratic form $`a p^2 + b p q + c q^2` is nondegenerate at $`P` (its discriminant
+$`b^2 - 4ac` does not vanish in $`\kappa(P)`) and split at $`P` (it is a product of two linear forms
+over $`\kappa(P)`). Near a split node, the equation of a nodal curve inside a smooth relative
+surface takes this shape once it is normalized to second order; producing that normalization is not
+done here. This file shows that, étale locally around $`P` and without changing the residue field,
+the quadratic form becomes $`s t` in new étale coordinates $`s, t` vanishing at $`P`. Consequently
+the zero locus of $`f` is étale over the node chart $`A[u, v] / (uv - h)`. No hypothesis relates
+$`h` to $`P`, so $`P` need not lie on this zero locus; when
+$`\operatorname{algebraMap}(A, W, h) \in P` it does, and then the point $`P'` above $`P` maps into
+the section $`u = v = 0` of the node chart.
 
-The proof is algebraic. Let `ρ` be a root of `X² + bX + ac` with `2ρ + b` and `ρ + b` invertible;
-adjoining it to `W` is a standard étale extension `W₁`, and a residue root of `X² + bX + ac` at
-`P` lifts it to a point of `W₁` above `P` with the same residue field. Writing `u = ρ + b`, one
-has `u² + ac = bu`, hence
+The proof is algebraic. Let $`\rho` be a root of $`X^2 + bX + ac` with $`2\rho + b` and $`\rho + b`
+invertible; adjoining it to $`W` is a standard étale extension $`W_1`, and a residue root of
+$`X^2 + bX + ac` at $`P` lifts it to a point of $`W_1` above $`P` with the same residue field.
+Writing $`u = \rho + b`, one has $`u^2 + ac = bu`, hence
 
-`(u p + c q) (a p + u q) = u (a p² + b p q + c q²)`,
+$`(u p + c q) (a p + u q) = u (a p^2 + b p q + c q^2)`,
 
-so `s = u p + c q` and `t = u⁻¹ (a p + u q)` satisfy `s t = a p² + b p q + c q²`. Their
-differentials are `ds = u dp + c dq` and `dt = u⁻¹ a dp + dq` modulo `p` and `q`, with
-determinant `(u² - ac) / u = 2ρ + b`, a unit. Inverting the determinant of `ds, dt` in the basis
-`dp, dq` makes `ds, dt` a basis, so `A[X, Y] → W'` given by `X ↦ s` and `Y ↦ t` is étale by the
-Jacobian criterion `TauCeti.etale_aeval_of_basis`. The node chart is its base change along
-`A[X, Y] → A[X, Y] ⧸ (XY - h)` (`TauCeti.NodeAlgebra.etale_lift_of_etale_aeval`).
+so $`s = u p + c q` and $`t = u^{-1} (a p + u q)` satisfy $`s t = a p^2 + b p q + c q^2`. Their
+differentials are $`ds = u dp + c dq` and $`dt = u^{-1} a dp + dq` modulo $`p` and $`q`, with
+determinant $`(u^2 - ac) / u = 2\rho + b`, a unit. Inverting the determinant of $`ds, dt` in the
+basis $`dp, dq` makes $`ds, dt` a basis, so $`A[X, Y] \to W'` given by $`X \mapsto s` and
+$`Y \mapsto t` is étale by the Jacobian criterion {name}`TauCeti.etale_aeval_of_basis`. The node
+chart is its base change along $`A[X, Y] \to A[X, Y] / (XY - h)`
+({forward}`TauCeti.NodeAlgebra.etale_lift_of_etale_aeval`).
 
 ## Main results
 
-* `Module.Basis.exists_etale_mul_eq_quadratic_of_point`: the factorization at a field-valued
-  point, allowing the value field to extend the residue field.
-* `Module.Basis.exists_etale_mul_eq_quadratic`: after an étale extension preserving the residue
-  field at `P`, the quadratic form is a product `s t` of étale coordinates vanishing at `P`.
-* `TauCeti.NodeAlgebra.etale_lift_of_etale_aeval`: if `A[X, Y] → T` given by `X ↦ s` and
-  `Y ↦ t` is étale, then so is the map `A[u, v] ⧸ (uv - h) → T ⧸ (st - h)` given by `u ↦ s` and
-  `v ↦ t`.
-* `Module.Basis.exists_etale_nodeAlgebra_hom_of_point`: the node chart at a field-valued point,
-  retaining the equation of the original hypersurface.
-* `Module.Basis.exists_etale_nodeAlgebra_hom`: étale locally around `P`, the zero locus of
-  `a p² + b p q + c q² - h` is étale over the node chart `A[u, v] ⧸ (uv - h)`, by a map sending
-  `u, v` to elements `s, t` of the prime `P'` above `P`.
+* {forward}`Module.Basis.exists_etale_mul_eq_quadratic_of_point`: the factorization at a
+  field-valued point, allowing the value field to extend the residue field.
+* {forward}`Module.Basis.exists_etale_mul_eq_quadratic`: after an étale extension preserving the
+  residue field at $`P`, the quadratic form is a product $`s t` of étale coordinates vanishing at
+  $`P`.
+* {forward}`TauCeti.NodeAlgebra.etale_lift_of_etale_aeval`: if $`A[X, Y] \to T` given by
+  $`X \mapsto s` and $`Y \mapsto t` is étale, then so is the map
+  $`A[u, v] / (uv - h) \to T / (st - h)` given by $`u \mapsto s` and $`v \mapsto t`.
+* {forward}`Module.Basis.exists_etale_nodeAlgebra_hom_of_point`: the node chart at a field-valued
+  point, retaining the equation of the original hypersurface.
+* {forward}`Module.Basis.exists_etale_nodeAlgebra_hom`: étale locally around $`P`, the zero locus of
+  $`a p^2 + b p q + c q^2 - h` is étale over the node chart $`A[u, v] / (uv - h)`, by a map sending
+  $`u, v` to elements $`s, t` of the prime $`P'` above $`P`.
 
 ## References
 
 * [Stacks Project, Section 53.20, Tag 0C58](https://stacks.math.columbia.edu/tag/0C58): families
   of nodal curves and their étale local structure.
 * [Stacks Project, Example 55.14.1, Tag 0CDC](https://stacks.math.columbia.edu/tag/0CDC): the
-  local model `uv = πⁿ` of a node over a discrete valuation ring.
+  local model $`uv = \pi^n` of a node over a discrete valuation ring.
 -/
 
 public section
@@ -83,16 +89,16 @@ namespace NodeAlgebra
 
 variable {R : Type u} [CommRing R] (a : R)
 
-/-- In `T ⧸ (xy - a)`, the images of `x` and `y` satisfy the nodal equation. -/
+/-- In $`T / (xy - a)`, the images of {lean}`x` and {lean}`y` satisfy the nodal equation. -/
 theorem quotient_mk_mul_mk {T : Type*} [CommRing T] [Algebra R T] (x y : T) :
     Ideal.Quotient.mk (Ideal.span {x * y - algebraMap R T a}) x * Ideal.Quotient.mk _ y =
       algebraMap R _ a := by
   rw [← Ideal.Quotient.mk_algebraMap, ← map_mul, Ideal.Quotient.mk_eq_mk_iff_sub_mem]
   exact Ideal.subset_span rfl
 
-/-- If `R[X, Y] → T` given by `X ↦ x` and `Y ↦ y` is étale, then so is the map
-`R[u, v] ⧸ (uv - a) → T ⧸ (xy - a)` given by `u ↦ x` and `v ↦ y`: it is the base change of the
-former along `R[X, Y] → R[X, Y] ⧸ (XY - a)`. -/
+/-- If $`R[X, Y] \to T` given by $`X \mapsto x` and $`Y \mapsto y` is étale, then so is the map
+$`R[u, v] / (uv - a) \to T / (xy - a)` given by $`u \mapsto x` and $`v \mapsto y`: it is the base
+change of the former along $`R[X, Y] \to R[X, Y] / (XY - a)`. -/
 theorem etale_lift_of_etale_aeval {T : Type u} [CommRing T] [Algebra R T] (x y : T)
     (H : (aeval (R := R) ![x, y]).toRingHom.Etale) :
     (lift a _ _ (quotient_mk_mul_mk a x y)).toRingHom.Etale := by
@@ -115,8 +121,8 @@ theorem etale_lift_of_etale_aeval {T : Type u} [CommRing T] [Algebra R T] (x y :
 
 end NodeAlgebra
 
-/-- The standard étale pair adjoining a root `ρ` of `X² + bX + e` and inverting `2ρ + b` and
-`ρ + b`. -/
+/-- The standard étale pair adjoining a root $`\rho` of $`X^2 + bX + e` and inverting $`2\rho + b`
+and $`\rho + b`. -/
 private def splittingPair {W : Type*} [CommRing W] (b e : W) : StandardEtalePair W where
   f := Polynomial.X ^ 2 + Polynomial.C b * Polynomial.X + Polynomial.C e
   monic_f := by monicity!
@@ -124,8 +130,8 @@ private def splittingPair {W : Type*} [CommRing W] (b e : W) : StandardEtalePair
     (Polynomial.X + Polynomial.C b)
   cond := ⟨Polynomial.X + Polynomial.C b, 0, 1, by ring⟩
 
-/-- A point of `splittingPair b e` is a root `x` of `X² + bX + e` at which `2x + b` and `x + b`
-are units. -/
+/-- A point of {lean}`splittingPair b e` is a root {lean}`x` of $`X^2 + bX + e` at which $`2x + b`
+and $`x + b` are units. -/
 private theorem splittingPair_hasMap_iff {W : Type*} [CommRing W] (b e : W) {T : Type*}
     [CommRing T] [Algebra W T] (x : T) :
     (splittingPair b e).HasMap x ↔ x ^ 2 + algebraMap W T b * x + algebraMap W T e = 0 ∧
@@ -133,8 +139,9 @@ private theorem splittingPair_hasMap_iff {W : Type*} [CommRing W] (b e : W) {T :
   simp [StandardEtalePair.HasMap, splittingPair, Polynomial.aeval_def, Polynomial.eval₂_mul,
     IsUnit.mul_iff, one_add_one_eq_two, map_ofNat]
 
-/-- If `X² + bX + e` has a root over a field and its discriminant is nonzero, then it has a root
-`r` with `2r + b ≠ 0` and `r + b ≠ 0`: if `r + b = 0` then `e = 0`, and the other root `0` works. -/
+/-- If $`X^2 + bX + e` has a root over a field and its discriminant is nonzero, then it has a root
+$`r` with $`2r + b \ne 0` and $`r + b \ne 0`: if $`r + b = 0` then $`e = 0`, and the other root $`0`
+works. -/
 private theorem exists_root_add_ne_zero {K : Type*} [Field K] {b e : K}
     (hdisc : discrim 1 b e ≠ 0) (hroot : ∃ r : K, r ^ 2 + b * r + e = 0) :
     ∃ r : K, r ^ 2 + b * r + e = 0 ∧ 2 * r + b ≠ 0 ∧ r + b ≠ 0 := by
@@ -147,8 +154,9 @@ private theorem exists_root_add_ne_zero {K : Type*} [Field K] {b e : K}
     exact ⟨0, h0, h₂ 0 h0, by simpa using h₂ 0 h0⟩
   · exact ⟨r, hr, h₂ r hr, hrb⟩
 
-/-- A residue root of `X² + bX + e` with nonzero discriminant gives a point of `splittingPair b e`
-with values in `K`, sending the adjoined root to a root `r` with `2r + b ≠ 0`. -/
+/-- A residue root of $`X^2 + bX + e` with nonzero discriminant gives a point of
+{lean}`splittingPair b e` with values in {lean}`K`, sending the adjoined root to a root $`r` with
+$`2r + b \ne 0`. -/
 private theorem exists_lift_splittingPair {W K : Type*} [CommRing W] [Field K] [Algebra W K]
     {b e : W} (hdisc : discrim 1 (algebraMap W K b) (algebraMap W K e) ≠ 0)
     (hroot : ∃ r : K, r ^ 2 + algebraMap W K b * r + algebraMap W K e = 0) :
@@ -159,15 +167,15 @@ private theorem exists_lift_splittingPair {W K : Type*} [CommRing W] [Field K] [
     ((splittingPair_hasMap_iff b e r).mpr ⟨hr, hr₂.isUnit, hr₁.isUnit⟩),
     (splittingPair b e).lift_X _ _, hr, hr₂⟩
 
-/-- If `ρ` is a root of `X² + bX + ac` and `v` is an inverse of `u = ρ + b`, then
-`a p² + b p q + c q² = (u p + c q) (v (a p + u q))`. -/
+/-- If {lean}`ρ` is a root of $`X^2 + bX + ac` and {lean}`v` is an inverse of $`u = \rho + b`, then
+$`a p^2 + b p q + c q^2 = (u p + c q) (v (a p + u q))`. -/
 private theorem mul_eq_quadratic_of_root {W : Type*} [CommRing W] {a b c ρ v : W}
     (hρ : ρ ^ 2 + b * ρ + a * c = 0) (huv : (ρ + b) * v = 1) (p q : W) :
     ((ρ + b) * p + c * q) * (v * (a * p + (ρ + b) * q)) = a * p ^ 2 + b * p * q + c * q ^ 2 := by
   linear_combination (v * p * q) * hρ + (a * p ^ 2 + b * p * q + c * q ^ 2) * huv
 
-/-- Modulo `p` and `q`, the determinant of `d(u p + c q), d(v (a p + u q))` in a basis `dp, dq`
-of `Ω[S⁄A]` is `u (v u) - v a c`. -/
+/-- Modulo {lean}`p` and {lean}`q`, the determinant of $`d(u p + c q), d(v (a p + u q))` in a basis
+$`dp, dq` of {lean}`Ω[S⁄A]` is $`u (v u) - v a c`. -/
 private theorem det_D_eq {A S K : Type*} [CommRing A] [CommRing S] [Algebra A S] [CommRing K]
     (B : Module.Basis (Fin 2) S Ω[S⁄A]) {p q : S} (hB₀ : D A S p = B 0) (hB₁ : D A S q = B 1)
     (ψ : S →+* K) (hp : ψ p = 0) (hq : ψ q = 0) (u v a c : S) :
@@ -249,14 +257,15 @@ theorem _root_.Module.Basis.exists_etale_mul_eq_quadratic_of_point [Algebra.Smoo
   ext i
   fin_cases i <;> rfl
 
-/-- **A split nondegenerate binary quadratic form in étale coordinates is étale locally a product
-of étale coordinates.** Let `W` be a smooth `A`-algebra and `p, q ∈ W` elements whose
-differentials form a basis of `Ω[W⁄A]`, both lying in a prime `P`. Let `a, b, c ∈ W` be such that
-the discriminant `discrim a b c = b² - 4ac` does not vanish at `P` and `X² + bX + ac` has a root
-in `κ(P)`; that is, the quadratic form `a X² + b XY + c Y²` is nondegenerate and splits into
-linear factors over `κ(P)`. Then there are an étale `W`-algebra `W'`, a prime `P'` of `W'` above
-`P` with the same residue field, and `s, t ∈ P'` with `s t = a p² + b p q + c q²`, such that
-`A[X, Y] → W'` given by `X ↦ s` and `Y ↦ t` is étale. -/
+/-- *A split nondegenerate binary quadratic form in étale coordinates is étale locally a product of
+étale coordinates.* Let {lean}`W` be a smooth {lean}`A`-algebra and $`p, q \in W` elements whose
+differentials form a basis of {lean}`Ω[W⁄A]`, both lying in a prime {lean}`P`. Let $`a, b, c \in W`
+be such that the discriminant $`\operatorname{discrim}(a, b, c) = b^2 - 4ac` does not vanish at
+{lean}`P` and $`X^2 + bX + ac` has a root in $`\kappa(P)`; that is, the quadratic form
+$`a X^2 + b XY + c Y^2` is nondegenerate and splits into linear factors over $`\kappa(P)`. Then
+there are an étale {lean}`W`-algebra $`W'`, a prime $`P'` of $`W'` above {lean}`P` with the same
+residue field, and $`s, t \in P'` with $`s t = a p^2 + b p q + c q^2`, such that $`A[X, Y] \to W'`
+given by $`X \mapsto s` and $`Y \mapsto t` is étale. -/
 theorem _root_.Module.Basis.exists_etale_mul_eq_quadratic [Algebra.Smooth A W] {p q : W}
     (bW : Module.Basis (Fin 2) W Ω[W⁄A]) (hbW₀ : bW 0 = D A W p) (hbW₁ : bW 1 = D A W q)
     (a b c : W) (P : Ideal W) [P.IsPrime] (hp : p ∈ P) (hq : q ∈ P)
@@ -314,14 +323,15 @@ theorem _root_.Module.Basis.exists_etale_nodeAlgebra_hom_of_point
   · exact RingHom.Etale.respectsIso.1 _ e.toRingEquiv
       (NodeAlgebra.etale_lift_of_etale_aeval h s t H)
 
-/-- **Étale charts of a node from a split quadratic equation.** Let `W` be a smooth `A`-algebra
-and `p, q ∈ W` elements whose differentials form a basis of `Ω[W⁄A]`, both lying in a prime `P`.
-Let `a, b, c ∈ W` be such that the quadratic form `a X² + b XY + c Y²` is nondegenerate and split
-at `P`, as in `Module.Basis.exists_etale_mul_eq_quadratic`, and let `h ∈ A`. Then, after an étale
-extension `W → W'` and at a prime `P'` above `P` with the same residue field, the zero locus of
-`f = a p² + b p q + c q² - h` admits an étale map to the node chart `A[u, v] ⧸ (uv - h)`: there
-are `s, t ∈ P'` and an étale `A`-algebra map `A[u, v] ⧸ (uv - h) → W' ⧸ (f)` sending `u ↦ s` and
-`v ↦ t`. -/
+/-- *Étale charts of a node from a split quadratic equation.* Let {lean}`W` be a smooth
+{lean}`A`-algebra and $`p, q \in W` elements whose differentials form a basis of {lean}`Ω[W⁄A]`,
+both lying in a prime {lean}`P`. Let $`a, b, c \in W` be such that the quadratic form
+$`a X^2 + b XY + c Y^2` is nondegenerate and split at {lean}`P`, as in
+{name}`Module.Basis.exists_etale_mul_eq_quadratic`, and let $`h \in A`. Then, after an étale
+extension $`W \to W'` and at a prime $`P'` above {lean}`P` with the same residue field, the zero
+locus of $`f = a p^2 + b p q + c q^2 - h` admits an étale map to the node chart
+$`A[u, v] / (uv - h)`: there are $`s, t \in P'` and an étale {lean}`A`-algebra map
+$`A[u, v] / (uv - h) \to W' / (f)` sending $`u \mapsto s` and $`v \mapsto t`. -/
 theorem _root_.Module.Basis.exists_etale_nodeAlgebra_hom
     {A W : Type u} [CommRing A] [CommRing W] [Algebra A W]
     [Algebra.Smooth A W] {p q : W} (bW : Module.Basis (Fin 2) W Ω[W⁄A])

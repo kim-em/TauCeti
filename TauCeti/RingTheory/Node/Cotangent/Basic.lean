@@ -10,41 +10,49 @@ public import TauCeti.RingTheory.FittingIdeal.LocalRing
 public import TauCeti.RingTheory.Kaehler.Conormal
 public import Mathlib.RingTheory.Etale.Field
 public import TauCeti.RingTheory.Unramified.LocalRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cotangent space at a nodal point
 
-Let `A` be a local algebra, essentially of finite type over a field `K`, and let
-`I = Fitt₁(Ω[A⁄K])` be the first Fitting ideal of its differentials. This ideal cuts out the
-singular locus; the scheme-theoretic criterion for a nodal curve asks that `A ⧸ I` be unramified
-over `K`. If the closed point is singular, that is `I ≠ A`, then:
+Let $`A` be a local algebra, essentially of finite type over a field $`K`, and let
+$`I = \operatorname{Fitt}_1(\Omega_{A/K})` be the first Fitting ideal of its differentials. This
+ideal cuts out the singular locus; the scheme-theoretic criterion for a nodal curve asks that
+$`A / I` be unramified over $`K`. If the closed point is singular, that is $`I \ne A`, then:
 
-* `I = 𝔪`: an unramified local `K`-algebra is a field, so the singular locus is reduced
-  (`Ideal.eq_maximalIdeal_of_formallyUnramified_quotient`);
-* `dim_κ κ ⊗[A] Ω[A⁄K] = 2`: it is at least two because the point is singular, and at most two
-  because `Fitt₁(Ω[A⁄K]) ≤ 𝔪 ^ (dim_κ κ ⊗[A] Ω[A⁄K] - 1)`, while `𝔪 ≤ 𝔪²` would force `𝔪 = 0`
-  by Nakayama's lemma, and then `Ω[A⁄K] = 0`;
-* `dim_κ 𝔪/𝔪² = 2`: the residue field is separable over `K`, so the conormal sequence identifies
-  the Zariski cotangent space `𝔪/𝔪²` with `κ ⊗[A] Ω[A⁄K]`.
+* $`I = \mathfrak{m}`: an unramified local $`K`-algebra is a field, so the singular locus is reduced
+  ({name}`Ideal.eq_maximalIdeal_of_formallyUnramified_quotient`);
+* $`\dim_{\kappa} \kappa \otimes_A \Omega_{A/K} = 2`: it is at least two because the point is
+  singular, and at most two because
+  $`\operatorname{Fitt}_1(\Omega_{A/K}) \le \mathfrak{m}^{\dim_{\kappa} \kappa \otimes_A \Omega_{A/K} - 1}`,
+  while $`\mathfrak{m} \le \mathfrak{m}^2` would force $`\mathfrak{m} = 0` by Nakayama's lemma, and
+  then $`\Omega_{A/K} = 0`;
+* $`\dim_{\kappa} \mathfrak{m}/\mathfrak{m}^2 = 2`: the residue field is separable over $`K`, so the
+  conormal sequence identifies the Zariski cotangent space $`\mathfrak{m}/\mathfrak{m}^2` with
+  $`\kappa \otimes_A \Omega_{A/K}`.
 
-Since `I = 𝔪`, the last statement says that the conormal space `I/I²` of the singular locus at a
-node is a plane; the two branches through the node are lines in this plane. No syntomic or
-dimension hypothesis is needed for these statements.
+Since $`I = \mathfrak{m}`, the last statement says that the conormal space $`I/I^2` of the singular
+locus at a node is a plane; the two branches through the node are lines in this plane. No syntomic
+or dimension hypothesis is needed for these statements.
 
-Localizing, the same holds at every point of the singular locus of an algebra `A` essentially of
-finite type over `K` with `A ⧸ I` unramified over `K`: there the fibre of `Ω[A⁄K]` has dimension
-two. This is the form used for nodal curves.
+Localizing, the same holds at every point of the singular locus of an algebra $`A` essentially of
+finite type over $`K` with $`A / I` unramified over $`K`: there the fibre of $`\Omega_{A/K}` has
+dimension two. This is the form used for nodal curves.
 
 ## Main results
 
-* `TauCeti.finrank_residueField_tensor_kaehlerDifferential_eq_two`: `dim_κ κ ⊗[A] Ω[A⁄K] = 2`.
-* `TauCeti.formallyEtale_residueField_of_fittingIdeal_ne_top`: the residue field is formally étale
-  over `K`.
-* `TauCeti.finrank_cotangentSpace_eq_two`: `dim_κ 𝔪/𝔪² = 2`.
-* `TauCeti.formallyUnramified_localization_quotient_fittingIdeal`: the unramified singular locus
-  localizes.
-* `TauCeti.finrank_tensor_kaehlerDifferential_eq_two`: for `A` not necessarily local, the fibre of
-  `Ω[A⁄K]` at every point of `V(I)` has dimension two.
+* {forward}`TauCeti.finrank_residueField_tensor_kaehlerDifferential_eq_two`:
+  $`\dim_{\kappa} \kappa \otimes_A \Omega_{A/K} = 2`.
+* {forward}`TauCeti.formallyEtale_residueField_of_fittingIdeal_ne_top`: the residue field is
+  formally étale over $`K`.
+* {forward}`TauCeti.finrank_cotangentSpace_eq_two`:
+  $`\dim_{\kappa} \mathfrak{m}/\mathfrak{m}^2 = 2`.
+* {forward}`TauCeti.formallyUnramified_localization_quotient_fittingIdeal`: the unramified singular
+  locus localizes.
+* {forward}`TauCeti.finrank_tensor_kaehlerDifferential_eq_two`: for $`A` not necessarily local, the
+  fibre of $`\Omega_{A/K}` at every point of $`V(I)` has dimension two.
 
 ## References
 
@@ -69,9 +77,9 @@ variable {K A : Type*} [Field K] [CommRing A] [Algebra K A] [IsLocalRing A]
 
 variable [Algebra.FormallyUnramified K (A ⧸ fittingIdeal A Ω[A⁄K] 1)]
 
-/-- **The differentials at a node need two generators.** If the first Fitting ideal of `Ω[A⁄K]`
-is a proper ideal of the local `K`-algebra `A` with unramified quotient, the fibre of `Ω[A⁄K]` at
-the closed point is a plane. -/
+/-- *The differentials at a node need two generators.* If the first Fitting ideal of {lean}`Ω[A⁄K]`
+is a proper ideal of the local {lean}`K`-algebra {lean}`A` with unramified quotient, the fibre of
+{lean}`Ω[A⁄K]` at the closed point is a plane. -/
 theorem finrank_residueField_tensor_kaehlerDifferential_eq_two
     (h : fittingIdeal A Ω[A⁄K] 1 ≠ ⊤) :
     finrank (ResidueField A) (ResidueField A ⊗[A] Ω[A⁄K]) = 2 := by
@@ -97,9 +105,11 @@ theorem finrank_residueField_tensor_kaehlerDifferential_eq_two
   have : μ = 0 := finrank_zero_of_subsingleton
   omega
 
-/-- **The residue field at a node is étale.** If the first Fitting ideal of `Ω[A⁄K]` is a proper
-ideal of the local `K`-algebra `A` with unramified quotient, then the residue field of `A`, a
-quotient of `A ⧸ Fitt₁(Ω[A⁄K])`, is separable and hence formally étale over `K`. -/
+/-- *The residue field at a node is étale.* If the first Fitting ideal of {lean}`Ω[A⁄K]` is a proper
+ideal of the local {lean}`K`-algebra {lean}`A` with unramified quotient, then the residue field of
+{lean}`A`, a quotient of $`A / \operatorname{Fitt}_1(\Omega_{A/K})`, is separable and hence formally
+étale over {lean}`K`.
+-/
 theorem formallyEtale_residueField_of_fittingIdeal_ne_top (h : fittingIdeal A Ω[A⁄K] 1 ≠ ⊤) :
     Algebra.FormallyEtale K (ResidueField A) := by
   have hI := Ideal.eq_maximalIdeal_of_formallyUnramified_quotient K h
@@ -111,9 +121,9 @@ theorem formallyEtale_residueField_of_fittingIdeal_ne_top (h : fittingIdeal A Ω
   have : Algebra.IsSeparable K (ResidueField A) := Algebra.FormallyUnramified.isSeparable K _
   exact .of_isSeparable K _
 
-/-- **The tangent space at a node is a plane.** If the first Fitting ideal of `Ω[A⁄K]` is a
-proper ideal of the local `K`-algebra `A` with unramified quotient, the Zariski cotangent space
-`𝔪/𝔪²` has dimension two. -/
+/-- *The tangent space at a node is a plane.* If the first Fitting ideal of {lean}`Ω[A⁄K]` is a
+proper ideal of the local {lean}`K`-algebra {lean}`A` with unramified quotient, the Zariski
+cotangent space $`\mathfrak{m}/\mathfrak{m}^2` has dimension two. -/
 theorem finrank_cotangentSpace_eq_two (h : fittingIdeal A Ω[A⁄K] 1 ≠ ⊤) :
     finrank (ResidueField A) (CotangentSpace A) = 2 := by
   have := formallyEtale_residueField_of_fittingIdeal_ne_top h
@@ -134,9 +144,10 @@ section Localization
 variable {K A : Type*} [CommRing K] [CommRing A] [Algebra K A] [Algebra.EssFiniteType K A]
   [Algebra.FormallyUnramified K (A ⧸ fittingIdeal A Ω[A⁄K] 1)]
 
-/-- **The unramified singular locus localizes.** Let `A` be essentially of finite type over a ring
-`K`, with `A ⧸ Fitt₁(Ω[A⁄K])` unramified over `K`. Then the same holds for every localization of
-`A`: its singular locus is the localization of that of `A`. -/
+/-- *The unramified singular locus localizes.* Let {lean}`A` be essentially of finite type over a
+ring {lean}`K`, with $`A / \operatorname{Fitt}_1(\Omega_{A/K})` unramified over {lean}`K`. Then the
+same holds for every localization of {lean}`A`: its singular locus is the localization of that of
+{lean}`A`. -/
 theorem formallyUnramified_localization_quotient_fittingIdeal (M : Submonoid A) :
     Algebra.FormallyUnramified K (Localization M ⧸
       fittingIdeal (Localization M) Ω[Localization M⁄K] 1) := by
@@ -155,10 +166,10 @@ end Localization
 variable {K A : Type*} [Field K] [CommRing A] [Algebra K A] [Algebra.EssFiniteType K A]
   [Algebra.FormallyUnramified K (A ⧸ fittingIdeal A Ω[A⁄K] 1)]
 
-/-- **The differentials along an unramified singular locus.** Let `A` be essentially of
-finite type over a field `K`, with `A ⧸ Fitt₁(Ω[A⁄K])` unramified over `K`. At every point of
-the singular locus `V(Fitt₁(Ω[A⁄K]))`, given by a field `L` over `A`, the fibre of `Ω[A⁄K]` has
-dimension two. -/
+/-- *The differentials along an unramified singular locus.* Let {lean}`A` be essentially of finite
+type over a field {lean}`K`, with $`A / \operatorname{Fitt}_1(\Omega_{A/K})` unramified over
+{lean}`K`. At every point of the singular locus $`V(\operatorname{Fitt}_1(\Omega_{A/K}))`, given by
+a field {lean}`L` over {lean}`A`, the fibre of {lean}`Ω[A⁄K]` has dimension two. -/
 theorem finrank_tensor_kaehlerDifferential_eq_two {L : Type*} [Field L] [Algebra A L]
     (h : fittingIdeal A Ω[A⁄K] 1 ≤ RingHom.ker (algebraMap A L)) :
     finrank L (L ⊗[A] Ω[A⁄K]) = 2 := by

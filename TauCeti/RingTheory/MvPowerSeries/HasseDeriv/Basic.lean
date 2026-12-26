@@ -9,57 +9,68 @@ public import Mathlib.RingTheory.MvPowerSeries.Derivative
 public import Mathlib.RingTheory.MvPowerSeries.Trunc
 public import TauCeti.RingTheory.MvPolynomial.HasseDeriv.Taylor
 public import TauCeti.RingTheory.PowerSeries.HasseDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hasse derivatives of multivariate power series
 
-For a multi-index `d : σ →₀ ℕ`, the `d`-th Hasse derivative of a multivariate power series
-`f = ∑ₘ aₘ Xᵐ` is
+For a multi-index {forward_lean}`(d : σ →₀ ℕ)`, the $`d`-th Hasse derivative of a multivariate power
+series $`f = \sum_m a_m X^m` is
 
-```text
+```
 ∂^d f = ∑ₘ (∏ⱼ (mⱼ + dⱼ choose dⱼ)) • aₘ₊d Xᵐ.
 ```
 
 It is defined coefficientwise over any semiring: only natural-number multiples of coefficients
-occur, so the coefficients need not commute. Unlike `(∂/∂X)^d / d!`, it needs no division by
-factorials, so it keeps its meaning in positive characteristic; in a single variable `Xᵢ`,
-`k! • ∂^(k eᵢ)` is the `k`-th iterated partial derivative, and in general `(∏ⱼ dⱼ!) • ∂^d` is the
-composite of the iterated partial derivatives `(∂/∂Xⱼ)^dⱼ`. The coefficient formula, the values on
-monomials, the composition rule and commutation hold over any semiring.
+occur, so the coefficients need not commute. Unlike $`(\partial/\partial X)^d / d!`, it needs no
+division by factorials, so it keeps its meaning in positive characteristic; in a single variable
+$`X_i`, $`k! \cdot \partial^{k e_i}` is the $`k`-th iterated partial derivative, and in general
+$`(\prod_j d_j!) \cdot \partial^d` is the composite of the iterated partial derivatives
+$`(\partial/\partial X_j)^d_j`. The coefficient formula, the values on monomials, the composition
+rule and commutation hold over any semiring.
 
-On polynomials, `∂^d` is `MvPolynomial.hasseDeriv`, whose values are the Taylor coefficients of a
-polynomial (`MvPolynomial.coeff_taylor_X_map_C`). Since a coefficient of `∂^d f` only sees
-finitely many coefficients of `f`, the Leibniz rule is deduced from the polynomial Leibniz rule
-`MvPolynomial.hasseDeriv_mul`; like the comparison with polynomials and with partial derivatives,
-it is stated over commutative semirings, where `MvPolynomial` and `MvPowerSeries.pderiv` live.
-The definitions and lemmas parallel the one-variable `PowerSeries.hasseDeriv` and the polynomial
-`MvPolynomial.hasseDeriv`. Hasse derivatives act on restricted power series at every positive
-polyradius (`TauCeti.RingTheory.MvPowerSeries.HasseDeriv.GaussNorm`).
+On polynomials, $`\partial^d` is {name}`MvPolynomial.hasseDeriv`, whose values are the Taylor
+coefficients of a polynomial ({name}`MvPolynomial.coeff_taylor_X_map_C`). Since a coefficient of
+$`\partial^d f` only sees finitely many coefficients of $`f`, the Leibniz rule is deduced from the
+polynomial Leibniz rule {name}`MvPolynomial.hasseDeriv_mul`; like the comparison with polynomials
+and with partial derivatives, it is stated over commutative semirings, where {name}`MvPolynomial`
+and {name}`MvPowerSeries.pderiv` live. The definitions and lemmas parallel the one-variable
+{name}`PowerSeries.hasseDeriv` and the polynomial {name}`MvPolynomial.hasseDeriv`. Hasse derivatives
+act on restricted power series at every positive polyradius
+({module -checked}`TauCeti.RingTheory.MvPowerSeries.HasseDeriv.GaussNorm`).
 
 ## Main definitions
 
-* `MvPowerSeries.hasseDeriv d`: the `d`-th Hasse derivative, an `R`-linear endomorphism of
-  `MvPowerSeries σ R`.
+* {forward}`MvPowerSeries.hasseDeriv` $`d`: the $`d`-th Hasse derivative, an $`R`-linear
+  endomorphism of {forward_lean}`MvPowerSeries σ R`.
 
 ## Main results
 
-* `MvPowerSeries.coeff_hasseDeriv`: `[Xᵐ] ∂^d f = (∏ⱼ (mⱼ + dⱼ choose dⱼ)) [X^(m + d)] f`.
-* `MvPowerSeries.hasseDeriv_monomial`, `MvPowerSeries.hasseDeriv_C`: values on monomials and
-  constants.
-* `MvPowerSeries.hasseDeriv_map`: Hasse derivatives commute with coefficient maps.
-* `MvPowerSeries.hasseDeriv_comp`: `∂^a ∘ ∂^b = (∏ⱼ (aⱼ + bⱼ choose aⱼ)) • ∂^(a + b)`, and
-  `MvPowerSeries.hasseDeriv_comm`: Hasse derivatives commute with each other.
-* `MvPowerSeries.hasseDeriv_coe` and `MvPowerSeries.trunc'_hasseDeriv`: comparison with
-  `MvPolynomial.hasseDeriv` on polynomials and on truncations.
-* `MvPowerSeries.hasseDeriv_mul`: the Leibniz rule `∂^d (f g) = ∑_{a + b = d} ∂^a f · ∂^b g`.
-* `MvPowerSeries.factorial_smul_hasseDeriv_single`: `k! • ∂^(k eᵢ) f = (∂/∂Xᵢ)^[k] f`.
-* `MvPowerSeries.prod_factorial_smul_hasseDeriv_add`: with `d! = ∏ⱼ dⱼ!`,
-  `(a + b)! • ∂^(a + b) = (a! • ∂^a) ∘ (b! • ∂^b)`.
-* `MvPowerSeries.pderiv_comm`: partial derivatives commute.
-* `MvPowerSeries.prod_factorial_smul_hasseDeriv_eq_noncommProd`: `(∏ⱼ dⱼ!) • ∂^d` is the composite
-  of the iterated partial derivatives `(∂/∂Xⱼ)^dⱼ`.
-* `PowerSeries.hasseDeriv_eq_mvPowerSeries_hasseDeriv`: on `R⟦X⟧ = MvPowerSeries Unit R`,
-  `PowerSeries.hasseDeriv k` is `MvPowerSeries.hasseDeriv (single () k)`.
+* {forward}`MvPowerSeries.coeff_hasseDeriv`:
+  $`[X^m]\, \partial^d f = \left(\prod_j \binom{m_j + d_j}{d_j}\right) [X^{m+d}]\, f`.
+* {forward}`MvPowerSeries.hasseDeriv_monomial`, {forward}`MvPowerSeries.hasseDeriv_C`: values on
+  monomials and constants.
+* {forward}`MvPowerSeries.hasseDeriv_map`: Hasse derivatives commute with coefficient maps.
+* {forward}`MvPowerSeries.hasseDeriv_comp`:
+  $`\partial^a \circ \partial^b = \left(\prod_j \binom{a_j + b_j}{a_j}\right) \cdot \partial^{a+b}`,
+  and {forward}`MvPowerSeries.hasseDeriv_comm`: Hasse derivatives commute with each other.
+* {forward}`MvPowerSeries.hasseDeriv_coe` and {forward}`MvPowerSeries.trunc'_hasseDeriv`: comparison
+  with {name}`MvPolynomial.hasseDeriv` on polynomials and on truncations.
+* {forward}`MvPowerSeries.hasseDeriv_mul`: the Leibniz rule
+  $`\partial^d (f g) = \sum_{a + b = d} \partial^a f \cdot \partial^b g`.
+* {forward}`MvPowerSeries.factorial_smul_hasseDeriv_single`:
+  $`k! \cdot \partial^{k e_i} f = (\partial/\partial X_i)^{[k]} f`.
+* {forward}`MvPowerSeries.prod_factorial_smul_hasseDeriv_add`: with $`d! = \prod_j d_j!`,
+  $`(a + b)! \cdot \partial^{a+b} = (a! \cdot \partial^a) \circ (b! \cdot \partial^b)`.
+* {forward}`MvPowerSeries.pderiv_comm`: partial derivatives commute.
+* {forward}`MvPowerSeries.prod_factorial_smul_hasseDeriv_eq_noncommProd`:
+  $`(\prod_j d_j!) \cdot \partial^d` is the composite of the iterated partial derivatives
+  $`(\partial/\partial X_j)^d_j`.
+* {forward}`PowerSeries.hasseDeriv_eq_mvPowerSeries_hasseDeriv`: on
+  $`R⟦X⟧ = \operatorname{MvPowerSeries}(\mathrm{Unit}, R)`, {name}`PowerSeries.hasseDeriv` $`k` is
+  {forward}`MvPowerSeries.hasseDeriv` applied to {forward_lean}`Finsupp.single () k`.
 
 ## References
 
@@ -81,31 +92,33 @@ section Semiring
 
 variable [Semiring R]
 
-/-- The `d`-th Hasse derivative `∂^d` of a multivariate power series, the `R`-linear map with
-`[Xᵐ] ∂^d f = (∏ⱼ (mⱼ + dⱼ choose dⱼ)) [X^(m + d)] f`. Over a commutative semiring, in a single
-variable `Xᵢ`, `k! • ∂^(k eᵢ)` is the `k`-th iterated partial derivative
-(`MvPowerSeries.factorial_smul_hasseDeriv_single`). -/
+/-- The {lean}`d`-th Hasse derivative $`\partial^d` of a multivariate power series, the
+{lean}`R`-linear map with
+$`[X^m]\, \partial^d f = \left(\prod_j \binom{m_j + d_j}{d_j}\right) [X^{m+d}]\, f`. Over a
+commutative semiring, in a single variable $`X_i`, $`k! \cdot \partial^{k e_i}` is the $`k`-th
+iterated partial derivative ({forward}`MvPowerSeries.factorial_smul_hasseDeriv_single`). -/
 def hasseDeriv (d : σ →₀ ℕ) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R where
   toFun f m := ((d.prod fun j k ↦ (m j + k).choose k : ℕ) : R) * coeff (m + d) f
   map_add' _ _ := funext fun _ ↦ mul_add _ _ _
   map_smul' a _ := funext fun _ ↦ (Nat.cast_commute _ a).left_comm _
 
 /-- The coefficients of a Hasse derivative:
-`[Xᵐ] ∂^d f = (∏ⱼ (mⱼ + dⱼ choose dⱼ)) [X^(m + d)] f`. -/
+$`[X^m]\, \partial^d f = \left(\prod_j \binom{m_j + d_j}{d_j}\right) [X^{m+d}]\, f`. -/
 @[simp]
 theorem coeff_hasseDeriv (d m : σ →₀ ℕ) (f : MvPowerSeries σ R) :
     coeff m (hasseDeriv d f) =
       ((d.prod fun j k ↦ (m j + k).choose k : ℕ) : R) * coeff (m + d) f :=
   (rfl)
 
-/-- The `0`-th Hasse derivative is the identity. -/
+/-- The $`0`-th Hasse derivative is the identity. -/
 @[simp]
 theorem hasseDeriv_zero : hasseDeriv (0 : σ →₀ ℕ) = (LinearMap.id : MvPowerSeries σ R →ₗ[R] _) := by
   ext f m
   simp
 
-/-- The Hasse derivative of a monomial: `∂^d (a Xᵐ) = (∏ⱼ (mⱼ choose dⱼ)) a X^(m - d)`. The
-coefficient vanishes unless `d ≤ m`. -/
+/-- The Hasse derivative of a monomial:
+$`\partial^d (a X^m) = \left(\prod_j \binom{m_j}{d_j}\right) a X^{m-d}`. The coefficient vanishes
+unless $`d \le m`. -/
 @[simp]
 theorem hasseDeriv_monomial (d m : σ →₀ ℕ) (a : R) :
     hasseDeriv d (monomial m a) =
@@ -131,7 +144,7 @@ theorem hasseDeriv_C {d : σ →₀ ℕ} (hd : d ≠ 0) (a : R) : hasseDeriv d (
     prod_choose_eq_zero_iff.2 (by simpa [nonpos_iff_eq_zero] using hd)]
   simp
 
-/-- Every Hasse derivative of positive order kills the constant series `1`. -/
+/-- Every Hasse derivative of positive order kills the constant series $`1`. -/
 @[simp]
 theorem hasseDeriv_one {d : σ →₀ ℕ} (hd : d ≠ 0) :
     hasseDeriv d (1 : MvPowerSeries σ R) = 0 := by
@@ -144,7 +157,9 @@ theorem hasseDeriv_map {S : Type*} [Semiring S] (φ : R →+* S) (d : σ →₀ 
   ext m
   simp
 
-/-- The composition rule `∂^a ∘ ∂^b = (∏ⱼ (aⱼ + bⱼ choose aⱼ)) • ∂^(a + b)`. -/
+/-- The composition rule
+$`\partial^a \circ \partial^b = \left(\prod_j \binom{a_j + b_j}{a_j}\right) \cdot \partial^{a+b}`.
+-/
 theorem hasseDeriv_comp (a b : σ →₀ ℕ) :
     (hasseDeriv a).comp (hasseDeriv b) =
       (a.prod fun j k ↦ (k + b j).choose k) •
@@ -162,15 +177,15 @@ theorem hasseDeriv_comp (a b : σ →₀ ℕ) :
   rw [nsmul_eq_mul, ← mul_assoc, ← mul_assoc, add_assoc]
   exact_mod_cast congrArg (fun c : ℕ ↦ (c : R) * coeff (m + (a + b)) f) key
 
-/-- Hasse derivatives commute: `∂^a ∘ ∂^b = ∂^b ∘ ∂^a`. In particular Hasse derivatives in
-different variables commute. -/
+/-- Hasse derivatives commute: $`\partial^a \circ \partial^b = \partial^b \circ \partial^a`. In
+particular Hasse derivatives in different variables commute. -/
 theorem hasseDeriv_comm (a b : σ →₀ ℕ) :
     (hasseDeriv a).comp (hasseDeriv b) =
       ((hasseDeriv b).comp (hasseDeriv a) : MvPowerSeries σ R →ₗ[R] _) := by
   rw [hasseDeriv_comp, hasseDeriv_comp, prod_choose_add_comm, add_comm]
 
-/-- Hasse derivatives weighted by the multi-index factorial `d! = ∏ⱼ dⱼ!` compose additively:
-`(a + b)! • ∂^(a + b) = (a! • ∂^a) ∘ (b! • ∂^b)`. -/
+/-- Hasse derivatives weighted by the multi-index factorial $`d! = \prod_j d_j!` compose additively:
+$`(a + b)! \cdot \partial^{a+b} = (a! \cdot \partial^a) \circ (b! \cdot \partial^b)`. -/
 theorem prod_factorial_smul_hasseDeriv_add (a b : σ →₀ ℕ) :
     ((a + b).prod fun _ k ↦ k.factorial) • (hasseDeriv (a + b) : MvPowerSeries σ R →ₗ[R] _) =
       ((a.prod fun _ k ↦ k.factorial) • hasseDeriv a).comp
@@ -184,22 +199,23 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- On polynomials, the Hasse derivative of power series is `MvPolynomial.hasseDeriv`. -/
+/-- On polynomials, the Hasse derivative of power series is {name}`MvPolynomial.hasseDeriv`. -/
 @[simp]
 theorem hasseDeriv_coe (d : σ →₀ ℕ) (P : MvPolynomial σ R) :
     hasseDeriv d (P : MvPowerSeries σ R) = (MvPolynomial.hasseDeriv d P : MvPowerSeries σ R) := by
   ext m
   simp [MvPolynomial.hasseDeriv_coeff]
 
-/-- The coefficients of `∂^d f` of exponent at most `n` only depend on the coefficients of `f` of
-exponent at most `n + d`. -/
+/-- The coefficients of $`\partial^d f` of exponent at most {lean}`n` only depend on the
+coefficients of {lean}`f` of exponent at most $`n + d`. -/
 theorem trunc'_hasseDeriv [DecidableEq σ] (n d : σ →₀ ℕ) (f : MvPowerSeries σ R) :
     trunc' R n (hasseDeriv d f) = MvPolynomial.hasseDeriv d (trunc' R (n + d) f) := by
   ext m
   simp only [coeff_trunc', MvPolynomial.hasseDeriv_coeff, coeff_hasseDeriv, add_le_add_iff_right]
   split_ifs <;> simp
 
-/-- The **Leibniz rule** for Hasse derivatives: `∂^d (f g) = ∑_{a + b = d} ∂^a f · ∂^b g`. -/
+/-- The *Leibniz rule* for Hasse derivatives:
+$`\partial^d (f g) = \sum_{a + b = d} \partial^a f \cdot \partial^b g`. -/
 theorem hasseDeriv_mul [DecidableEq σ] (d : σ →₀ ℕ) (f g : MvPowerSeries σ R) :
     hasseDeriv d (f * g) =
       ∑ x ∈ Finset.antidiagonal d, hasseDeriv x.1 f * hasseDeriv x.2 g := by
@@ -227,7 +243,7 @@ theorem hasseDeriv_mul [DecidableEq σ] (d : σ →₀ ℕ) (f g : MvPowerSeries
   refine Finset.sum_congr rfl fun x _ ↦ ?_
   rw [hasseDeriv_coe, hasseDeriv_coe, ← MvPolynomial.coe_mul, MvPolynomial.coeff_coe]
 
-/-- Differentiating `∂^(k eᵢ) f` in `Xᵢ` gives `(k + 1) ∂^((k + 1) eᵢ) f`. -/
+/-- Differentiating $`\partial^{k e_i} f` in $`X_i` gives $`(k + 1)\, \partial^{(k+1) e_i} f`. -/
 @[simp]
 theorem pderiv_hasseDeriv_single (i : σ) (k : ℕ) (f : MvPowerSeries σ R) :
     pderiv i (hasseDeriv (single i k) f) = (k + 1) • hasseDeriv (single i (k + 1)) f := by
@@ -248,8 +264,8 @@ theorem pderiv_hasseDeriv_single (i : σ) (k : ℕ) (f : MvPowerSeries σ R) :
   congr 1
   exact_mod_cast congrArg (Nat.cast : ℕ → R) hchoose
 
-/-- The Hasse derivative `∂^(k eᵢ)` is the `k`-th partial derivative in `Xᵢ` divided by `k!`:
-`k! • ∂^(k eᵢ) f = (∂/∂Xᵢ)^[k] f`. -/
+/-- The Hasse derivative $`\partial^{k e_i}` is the {lean}`k`-th partial derivative in $`X_i`
+divided by $`k!`: $`k! \cdot \partial^{k e_i} f = (\partial/\partial X_i)^{[k]} f`. -/
 theorem factorial_smul_hasseDeriv_single (i : σ) (k : ℕ) (f : MvPowerSeries σ R) :
     k.factorial • hasseDeriv (single i k) f = (pderiv i)^[k] f := by
   induction k with
@@ -258,14 +274,15 @@ theorem factorial_smul_hasseDeriv_single (i : σ) (k : ℕ) (f : MvPowerSeries �
     rw [Function.iterate_succ_apply', ← ih, map_nsmul, pderiv_hasseDeriv_single, smul_smul,
       Nat.factorial_succ, mul_comm]
 
-/-- The first Hasse derivative in `Xᵢ` is the partial derivative in `Xᵢ`. -/
+/-- The first Hasse derivative in $`X_i` is the partial derivative in $`X_i`. -/
 @[simp]
 theorem hasseDeriv_single_one (i : σ) (f : MvPowerSeries σ R) :
     hasseDeriv (single i 1) f = pderiv i f := by
   simpa using factorial_smul_hasseDeriv_single i 1 f
 
 /-- Partial derivatives of multivariate power series commute:
-`∂/∂Xᵢ (∂/∂Xⱼ f) = ∂/∂Xⱼ (∂/∂Xᵢ f)`. -/
+$`\partial/\partial X_i (\partial/\partial X_j f) = \partial/\partial X_j (\partial/\partial X_i f)`.
+-/
 theorem pderiv_comm (i j : σ) (f : MvPowerSeries σ R) :
     pderiv i (pderiv j f) = pderiv j (pderiv i f) := by
   simpa only [LinearMap.comp_apply, hasseDeriv_single_one] using
@@ -276,10 +293,11 @@ theorem commute_pderiv (i j : σ) :
     Commute (pderiv (R := R) i : Module.End R (MvPowerSeries σ R)) (pderiv (R := R) j) :=
   LinearMap.ext (pderiv_comm i j)
 
-/-- **Hasse derivatives as composites of partial derivatives.** For a finite set `s` of variables
-containing the support of `d`, `(∏ⱼ dⱼ!) • ∂^d` is the composite over `j ∈ s` of the iterated
-partial derivatives `(∂/∂Xⱼ)^dⱼ`. Partial derivatives commute (`MvPowerSeries.commute_pderiv`), so
-the composite does not depend on the order of the variables. -/
+/-- *Hasse derivatives as composites of partial derivatives.* For a finite set {lean}`s` of
+variables containing the support of {lean}`d`, $`(\prod_j d_j!) \cdot \partial^d` is the composite
+over $`j \in s` of the iterated partial derivatives $`(\partial/\partial X_j)^d_j`. Partial
+derivatives commute ({name}`MvPowerSeries.commute_pderiv`), so the composite does not depend on the
+order of the variables. -/
 theorem prod_factorial_smul_hasseDeriv_eq_noncommProd {d : σ →₀ ℕ} {s : Finset σ}
     (hs : d.support ⊆ s) :
     (d.prod fun _ k ↦ k.factorial) • (hasseDeriv d : Module.End R (MvPowerSeries σ R)) =
@@ -319,8 +337,8 @@ namespace PowerSeries
 
 variable {R : Type*} [Semiring R]
 
-/-- On `R⟦X⟧ = MvPowerSeries Unit R`, the `k`-th Hasse derivative of power series is the
-multivariate Hasse derivative of multi-index `single () k`. -/
+/-- On {lean}`R⟦X⟧ = MvPowerSeries Unit R`, the {lean}`k`-th Hasse derivative of power series is the
+multivariate Hasse derivative of multi-index {lean}`Finsupp.single () k`. -/
 theorem hasseDeriv_eq_mvPowerSeries_hasseDeriv (k : ℕ) (f : R⟦X⟧) :
     hasseDeriv k f = MvPowerSeries.hasseDeriv (Finsupp.single () k) f := by
   ext n

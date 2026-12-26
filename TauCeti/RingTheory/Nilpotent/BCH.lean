@@ -10,30 +10,37 @@ public import TauCeti.RingTheory.Nilpotent.Exp.Ideal
 public import TauCeti.RingTheory.Nilpotent.Log
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Baker–Campbell–Hausdorff formula through degree three
 
-For elements `x` and `y` of a left ideal `I` of an associative `ℚ`-algebra whose fourth power
-vanishes, the finite logarithm of the product `exp x * exp y` is exactly the usual
+For elements $`x` and $`y` of a left ideal $`I` of an associative $`\mathbb{Q}`-algebra whose fourth
+power vanishes, the finite logarithm of the product $`\exp x \cdot \exp y` is exactly the usual
 Baker–Campbell–Hausdorff polynomial through degree three:
-`x + y + ½⁅x, y⁆ + 1/12 (⁅x, ⁅x, y⁆⁆ + ⁅y, ⁅y, x⁆⁆)`, where `⁅a, b⁆ = a * b - b * a`
-(`Ideal.log_exp_mul_exp_of_pow_four_eq_bot`). Every word of length at least four in `x` and `y`
-vanishes, so no convergence assumption is involved. Equivalently, exponentiating the
-polynomial recovers `exp x * exp y` (`Ideal.exp_bch_of_pow_four_eq_bot`). If already `I ^ 3 = ⊥`,
-the cubic terms vanish and the formula reduces to `x + y + ½⁅x, y⁆`
-(`Ideal.log_exp_mul_exp_of_pow_three_eq_bot`).
+$`x + y + \frac{1}{2}[x, y] + \frac{1}{12}\left([x, [x, y]] + [y, [y, x]]\right)`, where
+$`[a, b] = a b - b a` ({forward}`Ideal.log_exp_mul_exp_of_pow_four_eq_bot`). Every word of length at
+least four in $`x` and $`y` vanishes, so no convergence assumption is involved. Equivalently,
+exponentiating the polynomial recovers $`\exp x \cdot \exp y`
+({forward}`Ideal.exp_bch_of_pow_four_eq_bot`). If already $`I^3 = \bot`, the cubic terms vanish and
+the formula reduces to $`x + y + \frac{1}{2}[x, y]`
+({forward}`Ideal.log_exp_mul_exp_of_pow_three_eq_bot`).
 
-The finite exponential and logarithm are `IsNilpotent.exp` and `IsNilpotent.log`; that
-`exp x * exp y - 1` lies in `I` is `Ideal.exp_mul_exp_sub_one_mem`, which makes the logarithm
-meaningful.
+The finite exponential and logarithm are {name}`IsNilpotent.exp` and {name}`IsNilpotent.log`; that
+$`\exp x \cdot \exp y - 1` lies in $`I` is {name}`Ideal.exp_mul_exp_sub_one_mem`, which makes the
+logarithm meaningful.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`,
-`Mei/RingTheory/Nilpotent/BCH.lean` and `Mei/RingTheory/Ideal/Operations.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), [commit 3d2e9c869ee4](https://github.com/yuma-mizuno-lean/Mei/commit/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca),
+[Mei/RingTheory/Nilpotent/BCH.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/Nilpotent/BCH.lean)
+and
+[Mei/RingTheory/Ideal/Operations.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/RingTheory/Ideal/Operations.lean)
+(Apache 2.0).
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, Chapter 5 (the
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, Chapter 5 (the
   Baker–Campbell–Hausdorff formula).
 -/
 
@@ -81,7 +88,7 @@ private theorem algebra_bch3 (x y : A)
   noncomm_ring [smul_add, smul_sub, smul_smul, smul_neg, add_smul, sub_smul]
   module
 
-/-- **The Baker–Campbell–Hausdorff formula is exact through degree three** for elements of a
+/-- *The Baker–Campbell–Hausdorff formula is exact through degree three* for elements of a
 left ideal whose fourth power vanishes. -/
 theorem log_exp_mul_exp_of_pow_four_eq_bot (I : Ideal A) (hI : I ^ 4 = ⊥) {x y : A}
     (hx : x ∈ I) (hy : y ∈ I) :
@@ -126,8 +133,8 @@ theorem exp_bch_of_pow_four_eq_bot (I : Ideal A) (hI : I ^ 4 = ⊥) {x y : A}
   rw [← log_exp_mul_exp_of_pow_four_eq_bot I hI hx hy]
   exact IsNilpotent.exp_log ⟨4, I.exp_mul_exp_sub_one_pow_eq_zero hI hx hy⟩
 
-/-- **The Baker–Campbell–Hausdorff formula through degree two**: for elements of a left ideal
-with vanishing cube, `log (exp x * exp y) = x + y + ½ ⁅x, y⁆`. -/
+/-- *The Baker–Campbell–Hausdorff formula through degree two*: for elements of a left ideal
+with vanishing cube, $`\log(\exp x \cdot \exp y) = x + y + \frac{1}{2}[x, y]`. -/
 theorem log_exp_mul_exp_of_pow_three_eq_bot (I : Ideal A) (hI : I ^ 3 = ⊥) {x y : A}
     (hx : x ∈ I) (hy : y ∈ I) :
     IsNilpotent.log (IsNilpotent.exp x * IsNilpotent.exp y) =

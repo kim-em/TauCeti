@@ -7,50 +7,59 @@ module
 
 public import Mathlib.RingTheory.Noetherian.Basic
 import TauCeti.Algebra.Module.LinearMap.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear maps into Noetherian modules
 
-Let `A` be a semiring and `R` a ring acting on an `A`-module `M` through `A`-linear maps. If `P`
-is finitely generated over `A` and `M` is Noetherian over `R`, then the `R`-module `Hom_A(P, M)`
-is Noetherian, hence finitely generated: a surjection `A ^ n → P` embeds it in `M ^ n`
-(`TauCeti.isNoetherian_linearMap_of_finite`). In particular, this applies when `R` is a
-Noetherian ring and `M` is finitely generated over `R`. For example, for a finite group `G` the
-`ℤ_p`-module of `ℤ_p[G]`-linear maps between finitely generated `ℤ_p[G]`-modules is finitely
-generated. No freeness or projectivity is assumed, unlike Mathlib's `Module.Finite.linearMap`,
-and `A` need not be commutative, unlike Mathlib's `isNoetherian_linearMap`.
+Let $`A` be a semiring and $`R` a ring acting on an $`A`-module $`M` through $`A`-linear maps. If
+$`P` is finitely generated over $`A` and $`M` is Noetherian over $`R`, then the $`R`-module
+$`\operatorname{Hom}_A(P, M)` is Noetherian, hence finitely generated: a surjection $`A^n \to P`
+embeds it in $`M^n` ({forward}`TauCeti.isNoetherian_linearMap_of_finite`). In particular, this
+applies when $`R` is a Noetherian ring and $`M` is finitely generated over $`R`. For example, for a
+finite group $`G` the $`\mathbb{Z}_p`-module of $`\mathbb{Z}_p[G]`-linear maps between finitely
+generated $`\mathbb{Z}_p[G]`-modules is finitely generated. No freeness or projectivity is assumed,
+unlike Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.FreeModule.Finite.Matrix")}`Module.Finite.linearMap`
+and $`A` need not be commutative, unlike Mathlib's {name}`isNoetherian_linearMap`.
 
-For any indexed family `v : ι → M` in a Noetherian `R`-module `M`, finitely many indices already
-generate the full `R`-linear span of the family (`TauCeti.exists_finset_span_image_eq`).
+For any indexed family $`v : \iota \to M` in a Noetherian $`R`-module $`M`, finitely many indices
+already generate the full $`R`-linear span of the family
+({forward}`TauCeti.exists_finset_span_image_eq`).
 
-When `R` is a commutative ring, `N` is a finitely generated `R`-module, and `M` is a Noetherian
-`R`-module, `N →ₗ[R] M` is itself Noetherian (`isNoetherian_linearMap`). Applying finite-index
-span stabilization to a family `φ : ι → N →ₗ[R] M` shows that the joint kernel of the whole family
-already equals the joint kernel of finitely many of its members
-(`TauCeti.exists_finset_iInf_ker_eq`). In particular, if the family separates points of `N`, a
-finite subfamily already separates points of `N`
-(`TauCeti.exists_finset_eq_zero_of_forall_apply_eq_zero`), and on any finitely generated submodule
-`P` of a product `ι → M` into a Noetherian module, vanishing at a fixed finite set of coordinates
-forces vanishing everywhere (`Submodule.exists_finset_eq_zero_of_apply_eq_zero`). Commutativity of
-`R` is essential: over the first Weyl algebra `A₁(k)` in characteristic zero, `k[t]` is a simple
-(hence Noetherian) left module while the evaluation maps `P ↦ P(tⁿ)` on the cyclic module `A₁(k)`
-have trivial common kernel with every finite subintersection nonzero.
+When $`R` is a commutative ring, $`N` is a finitely generated $`R`-module, and $`M` is a Noetherian
+$`R`-module, the module $`\operatorname{Hom}_R(N, M)` of $`R`-linear maps is itself Noetherian
+({name}`isNoetherian_linearMap`). Applying finite-index span stabilization to a family
+$`\varphi`, indexed by $`\iota`, of $`R`-linear maps from $`N` to $`M` shows that the joint
+kernel of the whole family already equals the joint kernel of finitely many of its members
+({forward}`TauCeti.exists_finset_iInf_ker_eq`). In particular, if the family separates
+points of $`N`, a finite subfamily already separates points of $`N`
+({forward}`TauCeti.exists_finset_eq_zero_of_forall_apply_eq_zero`), and on any finitely generated
+submodule $`P` of a product $`\iota \to M` into a Noetherian module, vanishing at a fixed finite set
+of coordinates forces vanishing everywhere
+({forward}`Submodule.exists_finset_eq_zero_of_apply_eq_zero`). Commutativity of $`R` is essential:
+over the first Weyl algebra $`A_1(k)` in characteristic zero, $`k[t]` is a simple (hence Noetherian)
+left module while the evaluation maps $`P \mapsto P(t^n)` on the cyclic module $`A_1(k)` have
+trivial common kernel with every finite subintersection nonzero.
 
-On a Noetherian `R`-submodule `F ⊆ D`, `ϖ`-torsion modulo an `A`-submodule `N ⊆ D` stabilizes at
-a uniform power: there exists `k : ℕ` such that `ϖ ^ (k + 1) • z ∈ N` implies `ϖ ^ k • z ∈ N` for
-every `z ∈ F` (`Submodule.exists_pow_smul_mem_of_pow_succ_smul_mem`), used for idempotent lifting
-in `TauCeti/RingTheory/IntegralClosure/AbsolutelyIntegrallyClosed/LineCharts.lean`.
+On a Noetherian $`R`-submodule $`F \subseteq D`, $`\varpi`-torsion modulo an $`A`-submodule
+$`N \subseteq D` stabilizes at a uniform power: there exists $`k : \mathbb{N}` such that
+$`\varpi^{k + 1} \cdot z \in N` implies $`\varpi^k \cdot z \in N` for every $`z \in F`
+({forward}`Submodule.exists_pow_smul_mem_of_pow_succ_smul_mem`), used for idempotent lifting in
+{module -checked}`TauCeti.RingTheory.IntegralClosure.AbsolutelyIntegrallyClosed.LineCharts`.
 
 ## References
 
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois representations*, London Math. Soc.
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois representations_, London Math. Soc.
   Lecture Note Ser. 320 (2007), Lemma 2.2.
 
 ## Provenance
 
-`Submodule.exists_pow_smul_mem_of_pow_succ_smul_mem` is adapted from
-`src/Lib/Cohomology/ProperBaseChange/LineCharts.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+{forward}`Submodule.exists_pow_smul_mem_of_pow_succ_smul_mem` is adapted from
+src/Lib/Cohomology/ProperBaseChange/LineCharts.lean of
+[grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
 public section
@@ -76,8 +85,9 @@ section LinearMap
 variable {R A P M : Type*} [Ring R] [Semiring A]
   [AddCommMonoid P] [Module A P] [AddCommGroup M] [Module A M] [Module R M] [SMulCommClass A R M]
 
-/-- For `P` finitely generated over a semiring `A` and `M` Noetherian over a ring `R` whose
-action commutes with `A`, the `R`-module of `A`-linear maps `P → M` is Noetherian. -/
+/-- For {lean}`P` finitely generated over a semiring {lean}`A` and {lean}`M` Noetherian over a ring
+{lean}`R` whose action commutes with {lean}`A`, the {lean}`R`-module of {lean}`A`-linear maps
+$`P \to M` is Noetherian. -/
 instance isNoetherian_linearMap_of_finite [Module.Finite A P] [IsNoetherian R M] :
     IsNoetherian R (P →ₗ[A] M) := by
   obtain ⟨n, f, hf⟩ := exists_injective_linearMap_pi_of_finite R A P M
@@ -90,9 +100,9 @@ section CommRing
 variable {R N M ι : Type*} [CommRing R] [AddCommGroup N] [AddCommGroup M]
   [Module R N] [Module R M] [Module.Finite R N] [IsNoetherian R M]
 
-/-- **Joint-kernel stabilization**: for an indexed family of linear maps out of a finitely
+/-- *Joint-kernel stabilization*: for an indexed family of linear maps out of a finitely
 generated module into a Noetherian module over a commutative ring, the intersection of all kernels
-equals the intersection over a finite subset of indices (Buzzard, *Eigenvarieties*, Lemma 2.2). -/
+equals the intersection over a finite subset of indices (Buzzard, _Eigenvarieties_, Lemma 2.2). -/
 theorem exists_finset_iInf_ker_eq (φ : ι → N →ₗ[R] M) :
     ∃ S : Finset ι, (⨅ i ∈ S, LinearMap.ker (φ i)) = ⨅ i, LinearMap.ker (φ i) := by
   obtain ⟨S, hS⟩ := exists_finset_span_image_eq R φ
@@ -122,7 +132,7 @@ end CommRing
 
 end TauCeti
 
-/-- **Finite-coordinate detection** (Buzzard, *Eigenvarieties*, Lemma 2.2): on a finitely
+/-- *Finite-coordinate detection* (Buzzard, _Eigenvarieties_, Lemma 2.2): on a finitely
 generated submodule of a product of copies of a Noetherian module over a commutative ring, some
 finite set of coordinates detects zero. -/
 theorem Submodule.exists_finset_eq_zero_of_apply_eq_zero {R M ι : Type*} [CommRing R]
@@ -134,9 +144,9 @@ theorem Submodule.exists_finset_eq_zero_of_apply_eq_zero {R M ι : Type*} [CommR
     (fun p hp ↦ Subtype.ext (funext hp))
   exact ⟨S, fun f hf hfS ↦ congrArg Subtype.val (hS ⟨f, hf⟩ hfS)⟩
 
-/-- Stabilization of `ϖ`-torsion modulo an `A`-submodule `N ⊆ D` on a Noetherian `R`-submodule
-`F ⊆ D`: there exists `k : ℕ` such that for every `z ∈ F`, `ϖ ^ (k + 1) • z ∈ N` implies
-`ϖ ^ k • z ∈ N`. -/
+/-- Stabilization of {lean}`ϖ`-torsion modulo an {lean}`A`-submodule $`N \subseteq D` on a
+Noetherian {lean}`R`-submodule $`F \subseteq D`: there exists $`k : \mathbb{N}` such that for every
+$`z \in F`, $`\varpi^{k + 1} \cdot z \in N` implies $`\varpi^k \cdot z \in N`. -/
 theorem Submodule.exists_pow_smul_mem_of_pow_succ_smul_mem {R A D : Type*} [CommRing R]
     [CommRing A] [AddCommGroup D] [Algebra R A] [Module A D] [Module R D] [IsScalarTower R A D]
     (F : Submodule R D) [IsNoetherian R F] (N : Submodule A D) (ϖ : A) :

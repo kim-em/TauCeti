@@ -17,37 +17,46 @@ import Mathlib.RingTheory.Localization.Integer
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.FieldTheory.PurelyInseparable.Embedding
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Purely inseparable extensions of Tate fraction fields via Frobenius roots
 
-Let `K` be an ultrametric normed field of exponential characteristic `p`, `σ` a variable type, and
-`c : σ → ℝ` a positive polyradius. Given `e : ℕ`, let `q := p ^ e`, `K' := FrobeniusRoot K p e`,
-and `r : σ → ℝ` a positive polyradius satisfying `r i ^ q = c i`. Building on the general
-base-changed expansion and coefficient-submodule separation infrastructure in
-`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Expand`, this file constructs the Frobenius-root and
-purely inseparable extension machinery for analyzing finite purely inseparable extensions `M` of
-`F := GaussFractionField σ K c` of exponent at most `e`:
+Let $`K` be an ultrametric normed field of exponential characteristic $`p`, $`\sigma` a variable
+type, and $`c : \sigma \to \mathbb{R}` a positive polyradius. Given $`e : \mathbb{N}`, let
+$`q := p^e`, $`K' := \operatorname{FrobeniusRoot}(K, p, e)`, and $`r : \sigma \to \mathbb{R}` a
+positive polyradius satisfying $`r i^q = c i`. Building on the general base-changed expansion and
+coefficient-submodule separation infrastructure in
+{module}`TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Expand`, this file constructs the
+Frobenius-root and purely inseparable extension machinery for analyzing finite purely inseparable
+extensions $`M` of $`F := \operatorname{GaussFractionField}(\sigma, K, c)` of exponent at most $`e`:
 
-1. `TauCeti.MvPowerSeries.restrictedFrobeniusRoot`: applying `FrobeniusRoot.root K p e`
-   coefficientwise gives a ring homomorphism `K{X / c} →+* K'{X / r}` extracting explicit `q`-th
-   roots with respect to `TauCeti.MvPowerSeries.restrictedExpandAlgebraMap`.
-2. `TauCeti.MvPowerSeries.exists_ringHom_norm_eq_spectralNorm_of_isPurelyInseparable`: embeds `M`
-   into `GaussFractionField σ K' r` compatibly with `restrictedExpandAlgebraMap`, satisfying
-   `‖ι y‖ = spectralNorm F M y` and sending an `F`-basis of `M` into `K'{X / r}`.
-3. `TauCeti.MvPowerSeries.exists_dual_norm_le_spectralNorm_of_isPurelyInseparable`: when `K` is
-   complete and `σ` is countable, every nonzero `x₀ : M` is separated from `0` by an `F`-linear
-   functional `φ : Module.Dual F M` that is bounded by `spectralNorm F M` and sends every element
-   of `M` whose `p ^ e`-th power lies in `K{X / c}` into `Set.range (algebraMap T F)`.
+1. {forward}`TauCeti.MvPowerSeries.restrictedFrobeniusRoot`: applying
+   {name}`TauCeti.FrobeniusRoot.root` (for $`K`, $`p`, $`e`) coefficientwise gives a ring
+   homomorphism from $`K\{X / c\}` to $`K'\{X / r\}` extracting
+   explicit $`q`-th roots with respect to {name}`TauCeti.MvPowerSeries.restrictedExpandAlgebraMap`.
+2. {forward}`TauCeti.MvPowerSeries.exists_ringHom_norm_eq_spectralNorm_of_isPurelyInseparable`:
+   embeds $`M` into $`\operatorname{GaussFractionField}(\sigma, K', r)` compatibly with
+   {name (full := TauCeti.MvPowerSeries.restrictedExpandAlgebraMap)}`restrictedExpandAlgebraMap`,
+   satisfying $`\|\iota(y)\| = \operatorname{spectralNorm}(F, M, y)` and sending an $`F`-basis of
+   $`M` into $`K'\{X / r\}`.
+3. {forward}`TauCeti.MvPowerSeries.exists_dual_norm_le_spectralNorm_of_isPurelyInseparable`: when
+   $`K` is complete and $`\sigma` is countable, every nonzero $`x_0 : M` is separated from $`0` by
+   an $`F`-linear functional $`\varphi`, an element of {name}`Module.Dual` of $`F` and $`M`, that is
+   bounded by $`\operatorname{spectralNorm}(F, M)` and sends every element of $`M` whose $`p^e`-th
+   power lies in $`K\{X / c\}` into the range of {name}`algebraMap` from $`T` to $`F` (that is,
+   {name}`Set.range` of it).
 
-These constructions feed both characteristic-free weak stability of `GaussFractionField`
-(Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §5.3.1, Theorem 1) and the Japanese property of
-integrally closed restricted-series rings (Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*,
-§5.3.2, Theorem 1).
+These constructions feed both characteristic-free weak stability of
+{forward_lean (ns := TauCeti.MvPowerSeries)}`GaussFractionField` (Bosch–Güntzer–Remmert,
+_Non-Archimedean Analysis_, §5.3.1, Theorem 1) and the Japanese property of integrally closed
+restricted-series rings (Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §5.3.2, Theorem 1).
 
 ## References
 
-* S. Bosch, U. Güntzer, and R. Remmert, *Non-Archimedean Analysis*, §§3.5.3, 5.3.1, and 5.3.2.
+* S. Bosch, U. Güntzer, and R. Remmert, _Non-Archimedean Analysis_, §§3.5.3, 5.3.1, and 5.3.2.
 -/
 
 public section
@@ -85,8 +94,8 @@ private theorem norm_coeff_frobeniusRoot_mul_prod {p e : ℕ} [ExpChar K p] {c r
     dsimp only
     rw [rpow_inv_eq_of_pow_eq (K := K) hr i]
 
-/-- Applying `FrobeniusRoot.root K p e` coefficientwise gives a ring homomorphism
-`K{X / c} →+* (FrobeniusRoot K p e){X / r}` whenever `r i ^ p ^ e = c i`. -/
+/-- Applying {lean}`FrobeniusRoot.root K p e` coefficientwise gives a ring homomorphism from
+$`K\{X / c\}` to $`(\operatorname{FrobeniusRoot}(K, p, e))\{X / r\}` whenever $`r i^{p^e} = c i`. -/
 noncomputable def restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
     {c r : σ → ℝ} [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i) :
     IsRestricted.subring (R := K) c →+* IsRestricted.subring (R := FrobeniusRoot K p e) r :=
@@ -101,8 +110,8 @@ noncomputable def restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
     refine hlim.congr fun μ ↦ ?_
     exact (norm_coeff_frobeniusRoot_mul_prod hr f μ).symm
 
-/-- The underlying formal power series of `restrictedFrobeniusRoot` is
-`MvPowerSeries.map (FrobeniusRoot.root K p e)`. -/
+/-- The underlying formal power series of {name}`restrictedFrobeniusRoot` is
+{lean}`MvPowerSeries.map (FrobeniusRoot.root K p e)`. -/
 theorem coe_restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
     {c r : σ → ℝ} [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i)
     (f : IsRestricted.subring (R := K) c) :
@@ -110,7 +119,7 @@ theorem coe_restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
       MvPowerSeries.map (FrobeniusRoot.root K p e) (f : _root_.MvPowerSeries σ K) :=
   (rfl)
 
-/-- `restrictedFrobeniusRoot` acts coefficientwise by `FrobeniusRoot.root K p e`. -/
+/-- {name}`restrictedFrobeniusRoot` acts coefficientwise by {lean}`FrobeniusRoot.root K p e`. -/
 @[simp]
 theorem coeff_restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
     {c r : σ → ℝ} [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i)
@@ -119,8 +128,8 @@ theorem coeff_restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
       FrobeniusRoot.root K p e (coeff μ (f : _root_.MvPowerSeries σ K)) := by
   rw [coe_restrictedFrobeniusRoot, coeff_map]
 
-/-- `restrictedFrobeniusRoot` sends scalar constants to their `p ^ e`-th roots in
-`FrobeniusRoot K p e`. -/
+/-- {name}`restrictedFrobeniusRoot` sends scalar constants to their $`p^e`-th roots in
+{lean}`FrobeniusRoot K p e`. -/
 @[simp]
 theorem restrictedFrobeniusRoot_algebraMap (p : ℕ) [ExpChar K p] (e : ℕ)
     {c r : σ → ℝ} [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i) (a : K) :
@@ -130,7 +139,8 @@ theorem restrictedFrobeniusRoot_algebraMap (p : ℕ) [ExpChar K p] (e : ℕ)
   apply Subtype.ext
   simp [coe_restrictedFrobeniusRoot, coe_algebraMap_isRestrictedSubring]
 
-/-- `restrictedFrobeniusRoot` fixes each coordinate indeterminate `X i`. -/
+/-- {name}`restrictedFrobeniusRoot` fixes each coordinate indeterminate
+{lean}`(X i : MvPowerSeries σ K)`. -/
 @[simp]
 theorem restrictedFrobeniusRoot_X (p : ℕ) [ExpChar K p] (e : ℕ)
     {c r : σ → ℝ} [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i) (i : σ) :
@@ -140,7 +150,7 @@ theorem restrictedFrobeniusRoot_X (p : ℕ) [ExpChar K p] (e : ℕ)
   apply Subtype.ext
   simp [coe_restrictedFrobeniusRoot]
 
-/-- `restrictedFrobeniusRoot` is injective. -/
+/-- {name}`restrictedFrobeniusRoot` is injective. -/
 theorem restrictedFrobeniusRoot_injective (p : ℕ) [ExpChar K p] (e : ℕ)
     {c r : σ → ℝ} [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i) :
     Function.Injective (restrictedFrobeniusRoot (σ := σ) (K := K) p e hr) := by
@@ -152,7 +162,7 @@ theorem restrictedFrobeniusRoot_injective (p : ℕ) [ExpChar K p] (e : ℕ)
   simp only [coeff_restrictedFrobeniusRoot] at hμ
   exact FrobeniusRoot.root_injective hμ
 
-/-- `restrictedFrobeniusRoot` raises Gauss norms to the `(p ^ e)⁻¹`-th power. -/
+/-- {name}`restrictedFrobeniusRoot` raises Gauss norms to the $`(p^e)^{-1}`-th power. -/
 @[simp]
 theorem norm_restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
     {c r : σ → ℝ} [∀ i, Fact (0 < c i)] [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i)
@@ -171,8 +181,8 @@ theorem norm_restrictedFrobeniusRoot (p : ℕ) [ExpChar K p] (e : ℕ)
       ← coe_restrictedFrobeniusRoot p e hr f]
     exact norm_coeff_mul_prod_le (restrictedFrobeniusRoot p e hr f) μ
 
-/-- Raising `restrictedFrobeniusRoot p e hr f` to the `p ^ e`-th power equals the
-Frobenius-expanded image of `f` under `restrictedExpandAlgebraMap`. -/
+/-- Raising {lean}`restrictedFrobeniusRoot p e hr f` to the $`p^e`-th power equals the
+Frobenius-expanded image of {lean}`f` under {name}`restrictedExpandAlgebraMap`. -/
 theorem restrictedFrobeniusRoot_pow {p : ℕ} [ExpChar K p] {e : ℕ}
     {c r : σ → ℝ} [∀ i, Fact (0 < r i)] (hr : ∀ i, r i ^ p ^ e = c i)
     (f : IsRestricted.subring (R := K) c) :
@@ -187,11 +197,12 @@ theorem restrictedFrobeniusRoot_pow {p : ℕ} [ExpChar K p] {e : ℕ}
     ← MvPowerSeries.map_iterateFrobenius_expand p hp _ e, ← MvPowerSeries.map_expand,
     MvPowerSeries.map_map, hhom, MvPowerSeries.map_expand]
 
-/-- Embeds a finite purely inseparable extension `M` of `GaussFractionField σ K c` of exponent at
-most `e` in exponential characteristic `p` into `GaussFractionField σ (FrobeniusRoot K p e) r`
-(for positive `r` with `r i ^ p ^ e = c i`) compatibly with `restrictedExpandAlgebraMap`, with
-`‖ι y‖ = spectralNorm F M y` and sending an `F`-basis of `M` into restricted series over
-`FrobeniusRoot K p e`. -/
+/-- Embeds a finite purely inseparable extension {lean}`M` of {lean}`GaussFractionField σ K c` of
+exponent at most {lean}`e` in exponential characteristic {lean}`p` into
+{lean}`GaussFractionField σ (FrobeniusRoot K p e) r` (for positive {lean}`r` with
+$`r i^{p^e} = c i`) compatibly with {name}`restrictedExpandAlgebraMap`, with
+$`\|\iota(y)\| = \operatorname{spectralNorm}(F, M, y)` and sending an $`F`-basis of {lean}`M` into
+restricted series over {lean}`FrobeniusRoot K p e`. -/
 theorem exists_ringHom_norm_eq_spectralNorm_of_isPurelyInseparable
     {c r : σ → ℝ} [∀ i, Fact (0 < c i)] [∀ i, Fact (0 < r i)]
     (M : Type*) [Field M] [Algebra (GaussFractionField σ K c) M]
@@ -271,12 +282,14 @@ end FrobeniusRoot
 
 section SeparatingDual
 
-/-- For any finite purely inseparable extension `M` of `F := GaussFractionField σ K c` over a
-complete ultrametric field `K` (trivially or nontrivially normed) and countable variable type `σ`,
-every nonzero `x₀ : M` is separated from `0` by an `F`-linear functional `φ : Module.Dual F M`
-that is bounded by `spectralNorm F M` and maps every element of `M` whose
-`ringExpChar K ^ IsPurelyInseparable.exponent F M`-th power lies in `T := IsRestricted.subring c`
-into `Set.range (algebraMap T F)`. -/
+/-- For any finite purely inseparable extension {lean}`M` of
+$`F := \operatorname{GaussFractionField}(\sigma, K, c)` over a complete ultrametric field {lean}`K`
+(trivially or nontrivially normed) and countable variable type {lean}`σ`, every nonzero $`x_0 : M`
+is separated from $`0` by an $`F`-linear functional $`\varphi`, an element of {name}`Module.Dual` of
+$`F` and $`M`, that is bounded by $`\operatorname{spectralNorm}(F, M)` and maps every element of
+{lean}`M` whose $`\operatorname{ringExpChar}(K)^{\operatorname{exponent}(F, M)}`-th power lies in
+$`T :=` {lean}`IsRestricted.subring (R := K) c` into the range of {name}`algebraMap` from $`T` to
+$`F` (that is, {name}`Set.range` of it). -/
 theorem exists_dual_norm_le_spectralNorm_of_isPurelyInseparable
     {σ K : Type*} [Countable σ] [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     {c : σ → ℝ} [∀ i, Fact (0 < c i)]

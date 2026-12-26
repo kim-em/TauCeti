@@ -7,79 +7,90 @@ module
 
 public import TauCeti.RingTheory.NovikovModule.Tensor.Basic
 public import TauCeti.Algebra.Homology.SquareZero.Graded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation homotopies of supported kernel products
 
-Let `⋆` and `⋆'` be products of completed combinations given by supported product kernels
-`n(p₁, p₂, p₀)` and `n'(t₁, t₂, t₀)` (`TauCeti.NovikovModule.kernelProduct`), and let `φ₁`, `φ₂`,
-`φ₀` be kernels from the generators of each input and of the output of `⋆` to those of `⋆'`.
-There are two ways to pass from a pair of inputs of `⋆` to an output of `⋆'`: multiply first and
-then apply `φ₀`, or apply `φ₁` and `φ₂` first and then multiply. Both are kernel maps out of the
-completed tensor product `a ⊗ b`, with the kernels `∑ₚ n(p₁, p₂, p) φ₀(p, ·)` and
-`∑ₜ φ₁(p₁, t₁) φ₂(p₂, t₂) n'(t₁, t₂, ·)`.
+Let $`\star` and $`\star'` be products of completed combinations given by supported product kernels
+$`n(p_1, p_2, p_0)` and $`n'(t_1, t_2, t_0)` ({name}`TauCeti.NovikovModule.kernelProduct`), and let
+$`\varphi_1`, $`\varphi_2`, $`\varphi_0` be kernels from the generators of each input and of the
+output of $`\star` to those of $`\star'`. There are two ways to pass from a pair of inputs of
+$`\star` to an output of $`\star'`: multiply first and then apply $`\varphi_0`, or apply
+$`\varphi_1` and $`\varphi_2` first and then multiply. Both are kernel maps out of the completed
+tensor product $`a \otimes b`, with the kernels $`\sum_p n(p_1, p_2, p)\, \varphi_0(p, \cdot)` and
+$`\sum_t \varphi_1(p_1, t_1)\, \varphi_2(p_2, t_2)\, n'(t_1, t_2, \cdot)`.
 
-In Floer theory `⋆` and `⋆'` are pair-of-pants products for two choices of end Hamiltonians, and
-`φ₁`, `φ₂`, `φ₀` count continuation cylinders between them. Gluing the continuation cylinders to
-the ends of a pair of pants gives a one-parameter family of pairs of pants whose perturbation
-data interpolate between the two choices. Its broken ends are the two configurations above; the
-remaining codimension-one boundary points of the one-dimensional moduli spaces are breakings of
-Floer cylinders at the three ends. Counting all boundary points gives the kernel identity
+In Floer theory $`\star` and $`\star'` are pair-of-pants products for two choices of end
+Hamiltonians, and $`\varphi_1`, $`\varphi_2`, $`\varphi_0` count continuation cylinders between
+them. Gluing the continuation cylinders to the ends of a pair of pants gives a one-parameter family
+of pairs of pants whose perturbation data interpolate between the two choices. Its broken ends are
+the two configurations above; the remaining codimension-one boundary points of the one-dimensional
+moduli spaces are breakings of Floer cylinders at the three ends. Counting all boundary points gives
+the kernel identity
 
-`∑ₚ n(p₁, p₂, p) φ₀(p, t₀) - ∑ₜ φ₁(p₁, t₁) φ₂(p₂, t₂) n'(t₁, t₂, t₀) = (k η₀ + D k)(q, t₀)`
+$`\sum_p n(p_1, p_2, p)\, \varphi_0(p, t_0) - \sum_t \varphi_1(p_1, t_1)\, \varphi_2(p_2, t_2)\, n'(t_1, t_2, t_0) = (k \eta_0 + D k)(q, t_0)`
 
-for the kernel `k(q, t₀)` counting rigid elements of the family, the differential `η₀` of the
-output of `⋆'` and the differential `D` of the tensor product of the inputs of `⋆`, at every pair
-`q = (p₁, p₂)`. This file turns that identity into the chain homotopy
+for the kernel $`k(q, t_0)` counting rigid elements of the family, the differential $`\eta_0` of the
+output of $`\star'` and the differential $`D` of the tensor product of the inputs of $`\star`, at
+every pair $`q = (p_1, p_2)`. This file turns that identity into the chain homotopy
 
-`φ₀ (a ⋆ b) - φ₁ a ⋆' φ₂ b = η₀ (K (a ⊗ b)) + K (D (a ⊗ b))`
+$`\varphi_0(a \star b) - \varphi_1(a) \star' \varphi_2(b) = \eta_0(K(a \otimes b)) + K(D(a \otimes b))`
 
-for arbitrary completed combinations, where `K` is the kernel map of `k`
-(`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap`). Both sides are infinite
-sums. For the Koszul tensor differential `D = δ₁ ⊗ 1 + (-1)^(d₁) ⊗ δ₂` and `a` of degree `i` the
-second term expands to `K (δ₁ a ⊗ b) + (-1)^i K (a ⊗ δ₂ b)`
-(`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`), so on
-cocycles the difference is the coboundary `η₀ (K (a ⊗ b))`
-(`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_mem_coboundaries`). Hence the
-maps induced on degree-wise cohomology by `φ₁`, `φ₂`, `φ₀` intertwine the two products on
-cohomology (`NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct`): continuation maps are
-multiplicative on cohomology. The kernel identity and the potential bounds, which come from the
-energy estimate, remain hypotheses: they are the geometric input from the compactified moduli
-spaces.
+for arbitrary completed combinations, where $`K` is the kernel map of $`k`
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap)}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap`).
+Both sides are infinite sums. For the Koszul tensor differential
+$`D = \delta_1 \otimes 1 + (-1)^{d_1} \otimes \delta_2` and $`a` of degree $`i` the second term
+expands to $`K (\delta_1 a \otimes b) + (-1)^i K (a \otimes \delta_2 b)`
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy)}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`),
+so on cocycles the difference is the coboundary $`\eta_0 (K (a \otimes b))`
+({forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_mem_coboundaries)}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_mem_coboundaries`).
+Hence the maps induced on degree-wise cohomology by $`\varphi_1`, $`\varphi_2`, $`\varphi_0`
+intertwine the two products on cohomology
+({forward (full := TauCeti.NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct)}`NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct`):
+continuation maps are multiplicative on cohomology. The kernel identity and the potential bounds,
+which come from the energy estimate, remain hypotheses: they are the geometric input from the
+compactified moduli spaces.
 
-On finite unions of torsors with invariant kernels, the products are given by matrices `Q`, `Q'`
-of Novikov series relative to reference generators (`NovikovModule.novikovProductOfMatrix`), and
-the maps by matrices `Φ₁`, `Φ₂`, `Φ₀`, `D₁`, `D₂`, `E₀` (`NovikovModule.novikovMapOfMatrix`).
-The homotopy is then the product of a matrix `K` with the inputs of `⋆` and the output of `⋆'`,
-and the kernel identity for the Koszul tensor differential becomes the identity
+On finite unions of torsors with invariant kernels, the products are given by matrices $`Q`, $`Q'`
+of Novikov series relative to reference generators
+({name (full := TauCeti.NovikovModule.novikovProductOfMatrix)}`NovikovModule.novikovProductOfMatrix`),
+and the maps by matrices $`\Phi_1`, $`\Phi_2`, $`\Phi_0`, $`D_1`, $`D_2`, $`E_0`
+({name (full := TauCeti.NovikovModule.novikovMapOfMatrix)}`NovikovModule.novikovMapOfMatrix`). The
+homotopy is then the product of a matrix $`K` with the inputs of $`\star` and the output of
+$`\star'`, and the kernel identity for the Koszul tensor differential becomes the identity
 
-`∑ₖ Qᵢⱼₖ Φ₀ₖₗ - ∑ₛ ∑ₜ Φ₁ᵢₛ Φ₂ⱼₜ Q'ₛₜₗ = ∑ₘ Kᵢⱼₘ E₀ₘₗ + ∑ₘ D₁ᵢₘ Kₘⱼₗ + (-1)^(d₁ (r₁ i)) ∑ₘ D₂ⱼₘ Kᵢₘₗ`
+$`\sum_k Q_{ijk} \Phi_{0,kl} - \sum_s \sum_t \Phi_{1,is} \Phi_{2,jt} Q'_{stl} = \sum_m K_{ijm} E_{0,ml} + \sum_m D_{1,im} K_{mjl} + (-1)^{d_1(r_1(i))} \sum_m D_{2,jm} K_{iml}`
 
 between finite sums of Novikov series. It gives the homotopy
-`Φ₀ (a ⋆ b) - Φ₁ a ⋆' Φ₂ b = E₀ K(a, b) + K(D₁ a, b) + (-1)^e K(a, D₂ b)` for the products and
-maps of the matrices, provided degrees change by even amounts within each orbit of the first input
-(`novikovMapOfMatrix_novikovProductOfMatrix_sub_novikovProductOfMatrix_novikovMapOfMatrix`). This
-is the form in which counts indexed by classes of a period group enter.
+$`\Phi_0(a \star b) - \Phi_1(a) \star' \Phi_2(b) = E_0 K(a, b) + K(D_1(a), b) + (-1)^e K(a, D_2(b))`
+for the products and maps of the matrices, provided degrees change by even amounts within each orbit
+of the first input
+({forward (full := TauCeti.NovikovModule.novikovMapOfMatrix_novikovProductOfMatrix_sub_novikovProductOfMatrix_novikovMapOfMatrix)}`novikovMapOfMatrix_novikovProductOfMatrix_sub_novikovProductOfMatrix_novikovMapOfMatrix`).
+This is the form in which counts indexed by classes of a period group enter.
 
 ## Main results
 
-* `NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap`: a kernel homotopy between
-  the two composite kernels gives a chain homotopy between `φ₀ (a ⋆ b)` and `φ₁ a ⋆' φ₂ b`.
-* `NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`: the same
-  homotopy for the Koszul tensor differential, with its sign.
-* `NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_mem_coboundaries`: on
-  cocycles the two composites differ by a coboundary.
-* `NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct`: the maps induced on cohomology
-  intertwine the two products.
-* `novikovMapOfMatrix_novikovProductOfMatrix_sub_novikovProductOfMatrix_novikovMapOfMatrix`: the
-  homotopy for matrices of Novikov series.
+* {forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap)}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap`:
+  a kernel homotopy between the two composite kernels gives a chain homotopy between
+  $`\varphi_0(a \star b)` and $`\varphi_1(a) \star' \varphi_2(b)`.
+* {forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy)}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`:
+  the same homotopy for the Koszul tensor differential, with its sign.
+* {forward (full := TauCeti.NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_mem_coboundaries)}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_mem_coboundaries`:
+  on cocycles the two composites differ by a coboundary.
+* {forward (full := TauCeti.NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct)}`NovikovModule.cohomologyMap_cohomologyProduct_kernelProduct`:
+  the maps induced on cohomology intertwine the two products.
+* {forward (full := TauCeti.NovikovModule.novikovMapOfMatrix_novikovProductOfMatrix_sub_novikovProductOfMatrix_novikovMapOfMatrix)}`novikovMapOfMatrix_novikovProductOfMatrix_sub_novikovProductOfMatrix_novikovMapOfMatrix`:
+  the homotopy for matrices of Novikov series.
 
 ## References
 
 * S. Piunikhin, D. Salamon and M. Schwarz, *Symplectic Floer–Donaldson theory and quantum
-  cohomology*, in *Contact and symplectic geometry*, Publ. Newton Inst. 8 (1996), 171–200, on the
+  cohomology*, in _Contact and symplectic geometry_, Publ. Newton Inst. 8 (1996), 171–200, on the
   compatibility of the pair-of-pants product with continuation maps.
-* M. Schwarz, *Cohomology operations from S¹-cobordisms in Floer homology*, PhD thesis,
+* M. Schwarz, _Cohomology operations from S¹-cobordisms in Floer homology_, PhD thesis,
   ETH Zürich (1995).
 -/
 
@@ -110,17 +121,18 @@ variable {R S₁ S₂ S₀ T₁ T₂ T₀ : Type*} [CommRing R]
 
 section Homotopy
 
-/-- **Compatibility with continuation maps up to homotopy.** Let `n` and `n'` be product kernels,
-let `φ₁`, `φ₂`, `φ₀` be kernels from the generators of each input and of the output of the first
-product to those of the second, let `η₀` be a kernel on the output generators of the second
-product, and let `D` be a kernel on pairs of input generators of the first. If a kernel `k` from
-pairs of input generators of the first product to output generators of the second is a kernel
-homotopy,
+/-- *Compatibility with continuation maps up to homotopy.* Let {lean}`n` and {lean}`n'` be product
+kernels, let {lean}`φ₁`, {lean}`φ₂`, {lean}`φ₀` be kernels from the generators of each input and of
+the output of the first product to those of the second, let {lean}`η₀` be a kernel on the output
+generators of the second product, and let {lean}`D` be a kernel on pairs of input generators of the
+first. If a kernel {lean}`k` from pairs of input generators of the first product to output
+generators of the second is a kernel homotopy,
 
-`∑ₚ n(p₁, p₂, p) φ₀(p, t₀) - ∑ₜ φ₁(p₁, t₁) φ₂(p₂, t₂) n'(t₁, t₂, t₀) = (k η₀ + D k)(q, t₀)`
+$`\sum_p n(p_1, p_2, p)\, \varphi_0(p, t_0) - \sum_t \varphi_1(p_1, t_1)\, \varphi_2(p_2, t_2)\, n'(t_1, t_2, t_0) = (k \eta_0 + D k)(q, t_0)`
 
-for `q = (p₁, p₂)`, then its kernel map `K` is a homotopy between the two composites: for
-`x = a ⊗ b`, `φ₀ (a ⋆ b) - φ₁ a ⋆' φ₂ b = η₀ (K x) + K (D x)`. -/
+for $`q = (p_1, p_2)`, then its kernel map $`K` is a homotopy between the two composites: for
+$`x = a \otimes b`,
+$`\varphi_0(a \star b) - \varphi_1(a) \star' \varphi_2(b) = \eta_0(K(x)) + K(D(x))`. -/
 theorem kernelMap_kernelProduct_sub_kernelProduct_kernelMap
     {D : S₁ × S₂ → S₁ × S₂ → R} {CD : ℝ}
     (hD : ∀ q q', D q q' ≠ 0 → F₁ q'.1 + F₂ q'.2 ≤ F₁ q.1 + F₂ q.2 + CD)
@@ -160,16 +172,18 @@ theorem kernelMap_kernelProduct_sub_kernelProduct_kernelMap
       (fun q => kernelComp_mem hn'₂ (fun t => hfin' t.1 t.2) (hTfin q))]
   exact kernelMap_sub_kernelMap _ _ _ _ hk hkfin hD hDfin hη₀ hη₀fin hcont _
 
-/-- **Compatibility with continuation maps up to homotopy, with the Koszul sign.** Let `δ₁`,
-`δ₂` be kernels on the input generators of the first product and `d₁` a degree function on the
-first input, and let `D = δ₁ ⊗ 1 + (-1)^(d₁) ⊗ δ₂` be the tensor differential. If a kernel `k` is
-a kernel homotopy,
+/-- *Compatibility with continuation maps up to homotopy, with the Koszul sign.* Let {lean}`δ₁`,
+{lean}`δ₂` be kernels on the input generators of the first product and {lean}`d₁` a degree function
+on the first input, and let $`D = \delta_1 \otimes 1 + (-1)^{d_1} \otimes \delta_2` be the tensor
+differential. If a kernel {lean}`k` is a kernel homotopy,
 
-`∑ₚ n(p₁, p₂, p) φ₀(p, t₀) - ∑ₜ φ₁(p₁, t₁) φ₂(p₂, t₂) n'(t₁, t₂, t₀) = (k η₀ + D k)(q, t₀)`
+$`\sum_p n(p_1, p_2, p)\, \varphi_0(p, t_0) - \sum_t \varphi_1(p_1, t_1)\, \varphi_2(p_2, t_2)\, n'(t_1, t_2, t_0) = (k \eta_0 + D k)(q, t_0)`
 
-for `q = (p₁, p₂)`, then for `a` of degree `i` and any `b` its kernel map `K` satisfies
+for $`q = (p_1, p_2)`, then for {lean}`a` of degree {lean}`i` and any {lean}`b` its kernel map $`K`
+satisfies
 
-`φ₀ (a ⋆ b) - φ₁ a ⋆' φ₂ b = η₀ (K (a ⊗ b)) + K (δ₁ a ⊗ b) + (-1)^i K (a ⊗ δ₂ b)`. -/
+$`\varphi_0(a \star b) - \varphi_1(a) \star' \varphi_2(b) = \eta_0(K(a \otimes b)) + K(\delta_1(a) \otimes b) + (-1)^i K(a \otimes \delta_2(b))`.
+-/
 theorem kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy
     [DecidableEq S₁] [DecidableEq S₂] {d₁ : S₁ → ℤ} {δ₁ : S₁ → S₁ → R} {δ₂ : S₂ → S₂ → R}
     {E₁ E₂ : ℝ}
@@ -194,11 +208,13 @@ theorem kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy
   simp only [map_add, map_smul, add_assoc]
 
 include hk hkfin in
-/-- **Compatibility with continuation maps on cocycles.** Under the kernel homotopy of
-`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`, suppose that
-`k` has degree `ε - 1` for degree functions `d₁`, `d₂` on the inputs of the first product and
-`e₀` on the output of the second. Then for cocycles `a` and `b` of degrees `i` and `j`, the
-difference `φ₀ (a ⋆ b) - φ₁ a ⋆' φ₂ b` is a coboundary of degree `i + j + ε`. -/
+/-- *Compatibility with continuation maps on cocycles.* Under the kernel homotopy of
+{name}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`, suppose
+that {lean}`k` has degree $`\varepsilon - 1` for degree functions {lean}`d₁`, {lean}`d₂` on the
+inputs of the first product and {lean}`e₀` on the output of the second. Then for cocycles {lean}`a`
+and {lean}`b` of degrees {lean}`i` and {lean}`j`, the difference
+$`\varphi_0(a \star b) - \varphi_1(a) \star' \varphi_2(b)` is a coboundary of degree
+$`i + j + \varepsilon`. -/
 theorem kernelMap_kernelProduct_sub_kernelProduct_kernelMap_mem_coboundaries
     [DecidableEq S₁] [DecidableEq S₂] {d₁ : S₁ → ℤ} {d₂ : S₂ → ℤ} {e₀ : T₀ → ℤ} {ε : ℤ}
     {δ₁ : S₁ → S₁ → R} {δ₂ : S₂ → S₂ → R} {E₁ E₂ : ℝ}
@@ -267,17 +283,18 @@ variable [DecidableEq S₁] [DecidableEq S₂]
       kernelMap hφ₀ hφ₀fin (kernelMap hδ₀ hδ₀fin a)}
 
 include hk hkfin in
-/-- **Continuation maps are multiplicative on cohomology.** Let `⋆` and `⋆'` be products obeying
-the Leibniz rule and shifting degree by `ε`, so that they induce products on degree-wise
-cohomology, and let `φ₁`, `φ₂`, `φ₀` be degree-preserving kernel maps commuting with the
-differentials, so that they induce maps on cohomology. If a kernel `k` of degree `ε - 1` is a
-kernel homotopy,
+/-- *Continuation maps are multiplicative on cohomology.* Let $`\star` and $`\star'` be products
+obeying the Leibniz rule and shifting degree by {lean}`ε`, so that they induce products on
+degree-wise cohomology, and let {lean}`φ₁`, {lean}`φ₂`, {lean}`φ₀` be degree-preserving kernel maps
+commuting with the differentials, so that they induce maps on cohomology. If a kernel {lean}`k` of
+degree $`\varepsilon - 1` is a kernel homotopy,
 
-`∑ₚ n(p₁, p₂, p) φ₀(p, t₀) - ∑ₜ φ₁(p₁, t₁) φ₂(p₂, t₂) n'(t₁, t₂, t₀) = (k η₀ + D k)(q, t₀)`
+$`\sum_p n(p_1, p_2, p)\, \varphi_0(p, t_0) - \sum_t \varphi_1(p_1, t_1)\, \varphi_2(p_2, t_2)\, n'(t_1, t_2, t_0) = (k \eta_0 + D k)(q, t_0)`
 
-for the tensor differential `D = δ₁ ⊗ 1 + (-1)^(d₁) ⊗ δ₂`, then the induced maps intertwine the
-products on cohomology: `φ₀ (x ⋆ y) = φ₁ x ⋆' φ₂ y` for all classes `x` of degree `i` and `y` of
-degree `j`. -/
+for the tensor differential $`D = \delta_1 \otimes 1 + (-1)^{d_1} \otimes \delta_2`, then the
+induced maps intertwine the products on cohomology:
+$`\varphi_0(x \star y) = \varphi_1(x) \star' \varphi_2(y)` for all classes {lean}`x` of degree
+{lean}`i` and {lean}`y` of degree {lean}`j`. -/
 theorem cohomologyMap_cohomologyProduct_kernelProduct
     (hkd : ∀ (q : S₁ × S₂) t₀, k q t₀ ≠ 0 → e₀ t₀ = d₁ q.1 + d₂ q.2 + (ε - 1))
     (hcont : ∀ (q : S₁ × S₂) t₀,
@@ -323,22 +340,24 @@ variable {R H ι₁ ι₂ ι₀ κ₁ κ₂ κ₀ : Type*} [CommRing R] [AddComm
   (D₁ : Matrix ι₁ ι₁ (NovikovSeries R H N)) (D₂ : Matrix ι₂ ι₂ (NovikovSeries R H N))
   (E₀ : Matrix κ₀ κ₀ (NovikovSeries R H N))
 
-/-- **Compatibility with continuation maps, for matrices of Novikov series.** Let `Q` be the
-matrix of a product `⋆` on generators `Pₗ` and `Q'` that of a product `⋆'` on generators `Tₗ`, let
-`Φ₁`, `Φ₂`, `Φ₀` be the matrices of maps from the inputs and the output of `⋆` to those of `⋆'`,
-`D₁`, `D₂` those of maps on the inputs of `⋆`, `E₀` that of a map on the output of `⋆'`, and `K`
-the matrix of a product with the inputs of `⋆` and the output of `⋆'`, all relative to reference
-generators. Grade the first input of `⋆` by `d₁`, with even changes of degree within each orbit.
-If the matrices obey the continuation identity
+/-- *Compatibility with continuation maps, for matrices of Novikov series.* Let {lean}`Q` be the
+matrix of a product $`\star` on generators $`P_l` and {lean}`Q'` that of a product $`\star'` on
+generators $`T_l`, let {lean}`Φ₁`, {lean}`Φ₂`, {lean}`Φ₀` be the matrices of maps from the inputs
+and the output of $`\star` to those of $`\star'`, {lean}`D₁`, {lean}`D₂` those of maps on the inputs
+of $`\star`, {lean}`E₀` that of a map on the output of $`\star'`, and {lean}`K` the matrix of a
+product with the inputs of $`\star` and the output of $`\star'`, all relative to reference
+generators. Grade the first input of $`\star` by {lean}`d₁`, with even changes of degree within each
+orbit. If the matrices obey the continuation identity
 
-`∑ₖ Qᵢⱼₖ Φ₀ₖₗ - ∑ₛ ∑ₜ Φ₁ᵢₛ Φ₂ⱼₜ Q'ₛₜₗ =
-  ∑ₘ Kᵢⱼₘ E₀ₘₗ + ∑ₘ D₁ᵢₘ Kₘⱼₗ + (-1)^(d₁ (r₁ i)) ∑ₘ D₂ⱼₘ Kᵢₘₗ`,
+$`\sum_k Q_{ijk} \Phi_{0,kl} - \sum_s \sum_t \Phi_{1,is} \Phi_{2,jt} Q'_{stl} = \sum_m K_{ijm} E_{0,ml} + \sum_m D_{1,im} K_{mjl} + (-1)^{d_1(r_1(i))} \sum_m D_{2,jm} K_{iml}`,
 
 which in Floer theory is the count of the ends of the one-dimensional moduli spaces of the
-continuation family of pairs of pants between reference generators, then for a completed
-combination `a` of degree `e` and any completed combination `b`, the product of `K` is a homotopy
-`Φ₀ (a ⋆ b) - Φ₁ a ⋆' Φ₂ b = E₀ K(a, b) + K(D₁ a, b) + (-1)^e K(a, D₂ b)`. This is the matrix form
-of `NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`. -/
+continuation family of pairs of pants between reference generators, then for a completed combination
+{lean}`a` of degree {lean}`e` and any completed combination {lean}`b`, the product of {lean}`K` is a
+homotopy
+$`\Phi_0(a \star b) - \Phi_1(a) \star' \Phi_2(b) = E_0 K(a, b) + K(D_1(a), b) + (-1)^e K(a, D_2(b))`.
+This is the matrix form of
+{name}`NovikovModule.kernelMap_kernelProduct_sub_kernelProduct_kernelMap_of_mem_gradeBy`. -/
 theorem novikovMapOfMatrix_novikovProductOfMatrix_sub_novikovProductOfMatrix_novikovMapOfMatrix
     {d₁ : (Σ i, P₁ i) → ℤ} (hd₁ : ∀ i (h : H) (p : P₁ i), Even (d₁ ⟨i, h +ᵥ p⟩ - d₁ ⟨i, p⟩))
     (hcont : ∀ i j l, ∑ k, Q i j k * Φ₀ k l - ∑ s, ∑ t, Φ₁ i s * Φ₂ j t * Q' s t l =

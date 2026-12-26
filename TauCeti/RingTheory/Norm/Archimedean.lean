@@ -9,14 +9,16 @@ public import TauCeti.RingTheory.Norm.Complex
 public import TauCeti.RingTheory.Norm.Equiv
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm groups of finite real extensions
 
-Every finite extension of `ℝ` is isomorphic to `ℝ` or `ℂ`, by Mathlib's
-`Real.nonempty_algEquiv_or`. Its norm group is therefore all real units in degree one,
-and the positive units in degree two. In both cases its norm index equals its degree.
-The degree-two computation uses `TauCeti.normGroup_real_complex` and Mathlib's
-`Units.index_posSubgroup`.
+Every finite extension of $`\mathbb{R}` is isomorphic to $`\mathbb{R}` or $`\mathbb{C}`, by
+Mathlib's {name}`Real.nonempty_algEquiv_or`. Its norm group is therefore all real units in degree
+one, and the positive units in degree two. In both cases its norm index equals its degree. The
+degree-two computation uses {name}`TauCeti.normGroup_real_complex` and Mathlib's
+{name}`Units.index_posSubgroup`.
 -/
 
 public section

@@ -10,33 +10,38 @@ public import TauCeti.RingTheory.MvPolynomial.Symmetric.Complete.Basic
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Elementary
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
 public import TauCeti.RingTheory.PowerSeries.CoeffProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric polynomials in a disjoint union of two alphabets
 
-The classical symmetric polynomials of the alphabet `σ ⊕ τ` split into the symmetric polynomials
-of `σ` and of `τ`: the elementary and complete homogeneous polynomials by a convolution over the
-antidiagonal, and the power sums additively. The elementary symmetric polynomials of the two
-alphabets are moreover jointly algebraically independent.
+The classical symmetric polynomials of the alphabet $`\sigma \oplus \tau` split into the symmetric
+polynomials of $`\sigma` and of $`\tau`: the elementary and complete homogeneous polynomials by a
+convolution over the antidiagonal, and the power sums additively. The elementary symmetric
+polynomials of the two alphabets are moreover jointly algebraically independent.
 
 These are the alphabet-splitting identities that make the ring of symmetric functions a bialgebra,
-with `e_n` and `h_n` going to `∑_{i + j = n} e_i ⊗ e_j` and `∑_{i + j = n} h_i ⊗ h_j`, and the
-power sums primitive.
+with $`e_n` and $`h_n` going to $`\sum_{i + j = n} e_i \otimes e_j` and
+$`\sum_{i + j = n} h_i \otimes h_j`, and the power sums primitive.
 
 ## Main results
 
-* `TauCeti.esymm_sum_type`: `e_n(x, y) = ∑_{i + j = n} e_i(x) e_j(y)`.
-* `TauCeti.hsymm_sum_type`: `h_n(x, y) = ∑_{i + j = n} h_i(x) h_j(y)`.
-* `TauCeti.psum_sum_type`: `p_n(x, y) = p_n(x) + p_n(y)`.
-* `AlgebraicIndependent.esymm_sumElim`: `e₁(x), …, e_m(x)` together with any algebraically
-  independent family of polynomials in `y` are algebraically independent when `m ≤ card σ`.
-* `TauCeti.algebraicIndependent_esymm_sum_type`: `e₁(x), …, e_m(x), e₁(y), …, e_n(y)` are
-  algebraically independent when `m ≤ card σ` and `n ≤ card τ`.
+* {forward}`TauCeti.esymm_sum_type`: $`e_n(x, y) = \sum_{i + j = n} e_i(x) e_j(y)`.
+* {forward}`TauCeti.hsymm_sum_type`: $`h_n(x, y) = \sum_{i + j = n} h_i(x) h_j(y)`.
+* {forward}`TauCeti.psum_sum_type`: $`p_n(x, y) = p_n(x) + p_n(y)`.
+* {forward}`AlgebraicIndependent.esymm_sumElim`: $`e_1(x), \ldots, e_m(x)` together with any
+  algebraically independent family of polynomials in $`y` are algebraically independent when
+  $`m \le \operatorname{card} \sigma`.
+* {forward}`TauCeti.algebraicIndependent_esymm_sum_type`:
+  $`e_1(x), \ldots, e_m(x), e_1(y), \ldots, e_n(y)` are algebraically independent when
+  $`m \le \operatorname{card} \sigma` and $`n \le \operatorname{card} \tau`.
 
 ## References
 
-* [I. G. Macdonald, *Symmetric Functions and Hall Polynomials*][macdonald1995], Chapter I,
-  Section 5, Example 25: the generating functions `E(t)` and `H(t)` of a union of two alphabets.
+* {cite "macdonald1995"}[I. G. Macdonald, _Symmetric Functions and Hall Polynomials_], Chapter I,
+  Section 5, Example 25: the generating functions $`E(t)` and $`H(t)` of a union of two alphabets.
 -/
 
 public section
@@ -51,8 +56,8 @@ section CommSemiring
 
 variable (R : Type*) [CommSemiring R]
 
-/-- **The elementary symmetric polynomials of a disjoint union of alphabets**:
-`e_n(x, y) = ∑_{i + j = n} e_i(x) e_j(y)`. -/
+/-- *The elementary symmetric polynomials of a disjoint union of alphabets*:
+$`e_n(x, y) = \sum_{i + j = n} e_i(x) e_j(y)`. -/
 theorem esymm_sum_type (n : ℕ) :
     esymm (σ ⊕ τ) R n = ∑ p ∈ antidiagonal n,
       rename Sum.inl (esymm σ R p.1) * rename Sum.inr (esymm τ R p.2) := by
@@ -63,8 +68,8 @@ theorem esymm_sum_type (n : ℕ) :
   simpa only [← mk_esymm_eq_prod_one_add_X, PowerSeries.coeff_mk, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe] using h
 
-/-- **The complete homogeneous symmetric polynomials of a disjoint union of alphabets**:
-`h_n(x, y) = ∑_{i + j = n} h_i(x) h_j(y)`. -/
+/-- *The complete homogeneous symmetric polynomials of a disjoint union of alphabets*:
+$`h_n(x, y) = \sum_{i + j = n} h_i(x) h_j(y)`. -/
 theorem hsymm_sum_type [DecidableEq σ] [DecidableEq τ] (n : ℕ) :
     hsymm (σ ⊕ τ) R n = ∑ p ∈ antidiagonal n,
       rename Sum.inl (hsymm σ R p.1) * rename Sum.inr (hsymm τ R p.2) := by
@@ -75,7 +80,7 @@ theorem hsymm_sum_type [DecidableEq σ] [DecidableEq τ] (n : ℕ) :
   simpa only [← mk_hsymm_eq_prod_mk_pow, PowerSeries.coeff_mk, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe] using h
 
-/-- **The power sums of a disjoint union of alphabets**: `p_n(x, y) = p_n(x) + p_n(y)`. -/
+/-- *The power sums of a disjoint union of alphabets*: $`p_n(x, y) = p_n(x) + p_n(y)`. -/
 theorem psum_sum_type (n : ℕ) :
     psum (σ ⊕ τ) R n = rename Sum.inl (psum σ R n) + rename Sum.inr (psum τ R n) := by
   simp [psum, Fintype.sum_sum_type]
@@ -83,10 +88,11 @@ theorem psum_sum_type (n : ℕ) :
 end CommSemiring
 
 omit [Fintype τ] in
-/-- **Elementary symmetric polynomials of a new alphabet stay algebraically independent**: if
-`g` is an algebraically independent family of polynomials on `τ` and `m ≤ card σ`, the
-polynomials `e₁(x), …, e_m(x)` of the variables of `σ` together with `g` form an algebraically
-independent family of polynomials on `σ ⊕ τ`. The alphabet `τ` may be infinite. -/
+/-- *Elementary symmetric polynomials of a new alphabet stay algebraically independent*: if
+{lean}`g` is an algebraically independent family of polynomials on {lean}`τ` and
+$`m \le \operatorname{card} \sigma`, the polynomials $`e_1(x), \ldots, e_m(x)` of the variables of
+{lean}`σ` together with {lean}`g` form an algebraically independent family of polynomials on
+$`\sigma \oplus \tau`. The alphabet {lean}`τ` may be infinite. -/
 theorem _root_.AlgebraicIndependent.esymm_sumElim {R ι : Type*} [CommRing R]
     {g : ι → MvPolynomial τ R} (hg : AlgebraicIndependent R g) {m : ℕ}
     (hm : m ≤ Fintype.card σ) :
@@ -104,10 +110,11 @@ theorem _root_.AlgebraicIndependent.esymm_sumElim {R ι : Type*} [CommRing R]
     simpa [map_esymm] using h
   | inr j => exact congr($(sumAlgEquiv_comp_rename_inr R σ τ) (g j))
 
-/-- **The elementary symmetric polynomials of two disjoint alphabets are jointly algebraically
-independent**: if `m ≤ card σ` and `n ≤ card τ`, the polynomials `e₁(x), …, e_m(x)` of the
-variables of `σ` and `e₁(y), …, e_n(y)` of the variables of `τ` together form an algebraically
-independent family of polynomials on `σ ⊕ τ`. -/
+/-- *The elementary symmetric polynomials of two disjoint alphabets are jointly algebraically
+independent*: if $`m \le \operatorname{card} \sigma` and $`n \le \operatorname{card} \tau`, the
+polynomials $`e_1(x), \ldots, e_m(x)` of the variables of {lean}`σ` and $`e_1(y), \ldots, e_n(y)` of
+the variables of {lean}`τ` together form an algebraically independent family of polynomials on
+$`\sigma \oplus \tau`. -/
 theorem algebraicIndependent_esymm_sum_type (R : Type*) [CommRing R] {m n : ℕ}
     (hm : m ≤ Fintype.card σ) (hn : n ≤ Fintype.card τ) :
     AlgebraicIndependent R (Sum.elim

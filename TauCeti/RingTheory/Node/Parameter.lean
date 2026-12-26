@@ -8,17 +8,19 @@ module
 public import TauCeti.RingTheory.Node.Jacobian.Locus
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Normalizing the parameter of a nodal equation
 
-Multiplying the parameter of `xy = a` by a unit does not change its coordinate algebra:
+Multiplying the parameter of $`xy = a` by a unit does not change its coordinate algebra:
 rescale the first coordinate by that unit, leaving the second coordinate fixed. This
 coordinate change preserves the Jacobian ideal, hence also the singular subscheme and the
 centre used to blow up a node.
 
-Over a discrete valuation ring with uniformizer `π`, every nonzero parameter can therefore
-be replaced by `πⁿ`. If the parameter lies in the maximal ideal, the normal form is either
-`xy = 0` or `xy = πⁿ` with `n > 0`. These coordinate changes take place over the original
+Over a discrete valuation ring with uniformizer $`\pi`, every nonzero parameter can therefore
+be replaced by $`\pi^n`. If the parameter lies in the maximal ideal, the normal form is either
+$`xy = 0` or $`xy = \pi^n` with $`n > 0`. These coordinate changes take place over the original
 base ring; they require neither a root of a unit nor an extension of the residue field.
 
 ## References
@@ -100,7 +102,7 @@ section DiscreteValuationRing
 variable [IsDomain R] [IsDiscreteValuationRing R] {a π : R}
 
 /-- A nodal equation with nonzero parameter over a DVR is isomorphic over the base to
-`xy = πⁿ`. The coordinate change preserves its Jacobian ideal. -/
+$`xy = \pi^n`. The coordinate change preserves its Jacobian ideal. -/
 theorem exists_equiv_pow_of_ne_zero (hπ : Irreducible π) (ha : a ≠ 0) :
     ∃ (n : ℕ) (e : NodeAlgebra R a ≃ₐ[R] NodeAlgebra R (π ^ n)),
       (a ∈ IsLocalRing.maximalIdeal R ↔ 0 < n) ∧

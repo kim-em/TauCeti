@@ -10,14 +10,16 @@ public import Mathlib.RingTheory.Polynomial.Pochhammer
 public import TauCeti.Algebra.MvPolynomial.Coeff
 import TauCeti.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-!
 # Coefficients of a power times the Vandermonde product
 
-`MvPolynomial.coeff_sum_X_pow_mul_vandermonde_mul_prod_factorial` computes the
-coefficient of the monomial with exponents `c` in
-`(∑ i, X i) ^ m * ∏ i, ∏ j ∈ Ioi i, (X j - X i)`. When the exponents sum to
-`m + r.choose 2`, that coefficient times the product of the exponent factorials
-equals `m.factorial` times the Vandermonde product in the exponents.
+{forward}`MvPolynomial.coeff_sum_X_pow_mul_vandermonde_mul_prod_factorial`
+computes the coefficient of the monomial with exponents $`c` in
+$`\left(\sum_i X_i\right)^m \prod_i \prod_{j > i} (X_j - X_i)`. When the exponents sum to
+$`m + \binom{r}{2}`, that coefficient times the product of the exponent factorials
+equals $`m!` times the Vandermonde product in the exponents.
 This formula is used to establish the coefficient nonvanishing needed for
 restricted-sumset bounds via the Combinatorial Nullstellensatz.
 
@@ -25,7 +27,7 @@ This is Lemma 4.4 of [Alon][alon1999].
 
 ## References
 
-* [Noga Alon, *Combinatorial Nullstellensatz*, Combin. Probab. Comput. 8 (1999), 7–29][alon1999]
+* [Noga Alon, _Combinatorial Nullstellensatz_, Combin. Probab. Comput. 8 (1999), 7–29][alon1999]
 * [N. Alon, M. B. Nathanson, I. Ruzsa, *The polynomial method and restricted sums of congruence
   classes*, J. Number Theory 56 (1996), 404–417][alonNathansonRuzsa1996]
 
@@ -39,10 +41,10 @@ open Finset
 
 namespace MvPolynomial
 
-/-- The coefficient formula of [Alon, Lemma 4.4][alon1999]:
-if the exponents sum to `m + r.choose 2`, scaling the coefficient of `X ^ c` in the
-`m`th power of the sum of variables times the Vandermonde product by `∏ i, (c i).factorial`
-gives `m.factorial` times the Vandermonde product in the exponents.
+/-- The coefficient formula of [Alon, Lemma 4.4][alon1999]: if the exponents sum to
+{lean}`m + r.choose 2`, scaling the coefficient of $`X^c` in the {lean}`m`th power of the sum of
+variables times the Vandermonde product by {lean}`∏ i, (c i).factorial` gives {lean}`m.factorial`
+times the Vandermonde product in the exponents.
 
 The proof follows [Alon–Nathanson–Ruzsa][alonNathansonRuzsa1996] by expanding the
 Vandermonde determinant and identifying the scaled terms with the determinant

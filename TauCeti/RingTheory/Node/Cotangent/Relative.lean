@@ -8,31 +8,35 @@ module
 public import TauCeti.RingTheory.Node.Cotangent.Basic
 import Mathlib.RingTheory.TensorProduct.Quotient
 import TauCeti.RingTheory.Spectrum.Prime.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative differentials along an unramified singular locus
 
-Let `A` be an essentially finite type algebra over an arbitrary commutative ring `R`. Suppose
-that the closed subscheme defined by `Fitt₁(Ω[A⁄R])` is unramified over `R`. Then every field-valued
-fibre of the relative differentials has dimension at most two, and `Fitt₂(Ω[A⁄R]) = A`.
-In particular, at a singular point of a nodal relative curve the relative differentials need
-exactly two generators. This is the rank condition for presenting a nodal relative curve as a
-hypersurface in a smooth relative surface.
+Let $`A` be an essentially finite type algebra over an arbitrary commutative ring $`R`. Suppose that
+the closed subscheme defined by $`\operatorname{Fitt}_1(\Omega[A/R])` is unramified over $`R`. Then
+every field-valued fibre of the relative differentials has dimension at most two, and
+$`\operatorname{Fitt}_2(\Omega[A/R]) = A`. In particular, at a singular point of a nodal relative
+curve the relative differentials need exactly two generators. This is the rank condition for
+presenting a nodal relative curve as a hypersurface in a smooth relative surface.
 
 The base need not be Noetherian, reduced, or a field. The assertions concern relative
-differentials, not the absolute Zariski cotangent space of `A`: a node in a family can have a
+differentials, not the absolute Zariski cotangent space of $`A`: a node in a family can have a
 higher-dimensional absolute tangent space because the base contributes tangent directions.
 
 The proof reduces to the field-base theorem
-`TauCeti.finrank_tensor_kaehlerDifferential_eq_two`. Both differentials and their Fitting ideals
-commute with base change, and the singular subscheme remains unramified after base change to a
-residue field of `R`.
+{name}`TauCeti.finrank_tensor_kaehlerDifferential_eq_two`. Both differentials and their Fitting
+ideals commute with base change, and the singular subscheme remains unramified after base change to
+a residue field of $`R`.
 
 ## Main results
 
-* `TauCeti.finrank_tensor_kaehlerDifferential_le_two`: every field-valued fibre has dimension
-  at most two.
-* `TauCeti.fittingIdeal_kaehlerDifferential_two_eq_top`: the second Fitting ideal is the unit ideal.
+* {forward}`TauCeti.finrank_tensor_kaehlerDifferential_le_two`: every field-valued fibre has
+  dimension at most two.
+* {forward}`TauCeti.fittingIdeal_kaehlerDifferential_two_eq_top`: the second Fitting ideal is the
+  unit ideal.
 
 ## References
 

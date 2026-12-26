@@ -12,37 +12,46 @@ public import TauCeti.RingTheory.MvPowerSeries.Order
 public import TauCeti.RingTheory.PowerSeries.Cartier
 import TauCeti.RingTheory.MvPowerSeries.Equiv
 import TauCeti.RingTheory.MvPowerSeries.Substitution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Symmetric multivariable formal power series and evaluation at the roots of `Z ^ n - X`
+# Symmetric multivariable formal power series and evaluation at the roots of $`Z^n - X`
 
-A multivariable formal power series `f : MvPowerSeries σ R` is symmetric
-(`MvPowerSeries.IsSymmetric`) if it is invariant under every permutation of the variable set `σ`
-via `MvPowerSeries.rename`. Symmetric power series form an `R`-subalgebra
-`MvPowerSeries.symmetricSubalgebra σ R`.
+A multivariable formal power series {forward_lean (ns := MvPowerSeries)}`(f : MvPowerSeries σ R)` is
+symmetric ({forward}`MvPowerSeries.IsSymmetric`) if it is invariant under every permutation of the
+variable set $`\sigma` via {name}`MvPowerSeries.rename`. Symmetric power series form an
+$`R`-subalgebra {forward}`MvPowerSeries.symmetricSubalgebra` σ R.
 
-When `σ` is finite and nonempty of cardinality `n`, every degree-`m` homogeneous component of a
-symmetric power series is a symmetric homogeneous polynomial of degree `m`. Evaluating the
-degree-`(k * n)` component under `MvPolynomial.symmetricSubalgebra.evalTopEsymm σ R` — which sends
-the `j`-th elementary symmetric polynomial to `0` for `1 ≤ j < n` and the `n`-th elementary
-symmetric polynomial to `(-1) ^ (n - 1) * X` — extracts a single coefficient at `X ^ k`. Assembling
-these coefficients defines an `R`-algebra homomorphism
-
-`MvPowerSeries.symmetricSubalgebra.evalTopEsymm σ R : symmetricSubalgebra σ R →ₐ[R] PowerSeries R`
-
-extending polynomial `evalTopEsymm` (`evalTopEsymm_coe`), commuting with coefficient ring
-homomorphisms (`map_evalTopEsymm`) and with formal power series substitution
-(`evalTopEsymm_subst`), and sending the symmetric coordinate sum `∑ i : σ, γ(Xᵢ)` — whose degree-`m`
-homogeneous component is `coeff m γ • psum σ R m`
-(`homogeneousComponentPolynomial_sum_toMvPowerSeries`) — to `n • PowerSeries.cartier R n 0 γ`
-(`evalTopEsymm_sum_toMvPowerSeries`). This last property is the power-series input to Cartier's
-Frobenius operators on curves of formal group laws.
+When $`\sigma` is finite and nonempty of cardinality $`n`, every degree-$`m` homogeneous component
+of a symmetric power series is a symmetric homogeneous polynomial of degree $`m`. Evaluating the
+degree-$`(k \cdot n)` component under {name}`MvPolynomial.symmetricSubalgebra.evalTopEsymm` σ R —
+which sends the $`j`-th elementary symmetric polynomial to $`0` for $`1 \le j < n` and the $`n`-th
+elementary symmetric polynomial to $`(-1)^{n - 1} \cdot X` — extracts a single coefficient at
+$`X^k`. Assembling these coefficients defines an $`R`-algebra homomorphism
+{forward}`MvPowerSeries.symmetricSubalgebra.evalTopEsymm` σ R from
+{forward}`MvPowerSeries.symmetricSubalgebra` σ R to {name}`PowerSeries` R,
+extending polynomial
+{forward (full := MvPowerSeries.symmetricSubalgebra.evalTopEsymm)}`evalTopEsymm`
+({forward (full := MvPowerSeries.symmetricSubalgebra.evalTopEsymm_coe)}`evalTopEsymm_coe`),
+commuting with coefficient ring homomorphisms
+({forward (full := MvPowerSeries.symmetricSubalgebra.map_evalTopEsymm)}`map_evalTopEsymm`) and with
+formal power series substitution
+({forward (full := MvPowerSeries.symmetricSubalgebra.evalTopEsymm_subst)}`evalTopEsymm_subst`), and
+sending the symmetric coordinate sum $`\sum_{i \in \sigma} \gamma(X_i)` — whose degree-$`m`
+homogeneous component is $`\operatorname{coeff}(m, \gamma) \cdot \operatorname{psum}(\sigma, R, m)`
+({forward (full := MvPowerSeries.homogeneousComponentPolynomial_sum_toMvPowerSeries)}`homogeneousComponentPolynomial_sum_toMvPowerSeries`)
+— to $`n \cdot \operatorname{cartier}(R, n, 0, \gamma)`
+({forward (full := MvPowerSeries.symmetricSubalgebra.evalTopEsymm_sum_toMvPowerSeries)}`evalTopEsymm_sum_toMvPowerSeries`).
+This last property is the power-series input to Cartier's Frobenius operators on curves of formal
+group laws.
 
 ## References
 
-* P. Cartier, *Modules associés à un groupe formel commutatif. Courbes typiques*, C. R. Acad. Sci.
+* P. Cartier, _Modules associés à un groupe formel commutatif. Courbes typiques_, C. R. Acad. Sci.
   Paris Sér. A-B 265 (1967), A129–A132.
-* [M. Hazewinkel, *Formal Groups and Applications*][hazewinkel1978], Chapter III, §16.2.
+* {cite "hazewinkel1978"}[M. Hazewinkel, _Formal Groups and Applications_], Chapter III, §16.2.
 -/
 
 public section
@@ -51,8 +60,8 @@ namespace MvPowerSeries
 
 variable {σ τ R S : Type*}
 
-/-- A multivariable formal power series `f` is symmetric if it is invariant under permutations of
-its variables via `MvPowerSeries.rename`. -/
+/-- A multivariable formal power series {lean}`f` is symmetric if it is invariant under permutations
+of its variables via {name}`MvPowerSeries.rename`. -/
 def IsSymmetric [CommSemiring R] (f : MvPowerSeries σ R) : Prop :=
   ∀ e : Equiv.Perm σ, rename e f = f
 
@@ -60,7 +69,7 @@ theorem isSymmetric_iff [CommSemiring R] {f : MvPowerSeries σ R} :
     f.IsSymmetric ↔ ∀ e : Equiv.Perm σ, rename e f = f :=
   Iff.rfl
 
-/-- **A power series is symmetric exactly when its coefficients are**: permuting the exponents of
+/-- *A power series is symmetric exactly when its coefficients are*: permuting the exponents of
 a monomial along a permutation of the variables does not change its coefficient. -/
 theorem isSymmetric_iff_coeff_mapDomain [CommSemiring R] {f : MvPowerSeries σ R} :
     f.IsSymmetric ↔ ∀ (e : Equiv.Perm σ) (d : σ →₀ ℕ), coeff (d.mapDomain e) f = coeff d f := by
@@ -113,7 +122,7 @@ theorem mul (hf : IsSymmetric f) (hg : IsSymmetric g) : IsSymmetric (f * g) :=
 theorem pow (hf : IsSymmetric f) (n : ℕ) : IsSymmetric (f ^ n) :=
   (symmetricSubalgebra σ R).pow_mem hf n
 
-/-- **The inverse of a symmetric power series is symmetric.** -/
+/-- *The inverse of a symmetric power series is symmetric.* -/
 theorem of_mul_eq_one (hf : IsSymmetric f) (h : f * g = 1) : IsSymmetric g := fun e =>
   left_inv_eq_right_inv (by rw [← hf e, ← map_mul, mul_comm g f, h, map_one]) h
 
@@ -196,8 +205,9 @@ theorem IsSymmetric.truncTotal [Finite σ] {f : MvPowerSeries σ R} (hf : f.IsSy
     (truncTotal N f).IsSymmetric := fun e ↦ by
   rw [rename_truncTotal, hf e]
 
-/-- The degree-`m` homogeneous component of the coordinate sum `∑ i : σ, γ(Xᵢ)` is
-`coeff m γ • psum σ R m`. -/
+/-- The degree-{lean}`m` homogeneous component of the coordinate sum
+$`\sum_{i \in \sigma} \gamma(X_i)` is
+$`\operatorname{coeff}(m, \gamma) \cdot \operatorname{psum}(\sigma, R, m)`. -/
 theorem homogeneousComponentPolynomial_sum_toMvPowerSeries [Fintype σ] (m : ℕ)
     (γ : PowerSeries R) :
     homogeneousComponentPolynomial m (∑ i : σ, γ.toMvPowerSeries i) =
@@ -231,7 +241,7 @@ end Homogeneous
 
 namespace symmetricSubalgebra
 
-/-- Every element of `symmetricSubalgebra σ R` is symmetric. -/
+/-- Every element of {lean}`symmetricSubalgebra σ R` is symmetric. -/
 theorem isSymmetric [CommSemiring R] (P : symmetricSubalgebra σ R) : P.val.IsSymmetric :=
   (mem_symmetricSubalgebra P.val).mp P.property
 
@@ -249,14 +259,15 @@ private noncomputable def symmTruncTotal (N : ℕ)
   ⟨truncTotal N P.val,
     (MvPolynomial.mem_symmetricSubalgebra _).mpr ((isSymmetric P).truncTotal N)⟩
 
-/-- Underlying function of `evalTopEsymm` on symmetric formal power series. -/
+/-- Underlying function of {forward}`evalTopEsymm` on symmetric formal power series. -/
 private noncomputable def evalTopEsymmFun (P : symmetricSubalgebra σ R) : PowerSeries R :=
   PowerSeries.mk fun k ↦
     (MvPolynomial.symmetricSubalgebra.evalTopEsymm σ R
       (symmHomogeneousComponent (k * Fintype.card σ) P)).coeff k
 
-/-- For `N > k * Fintype.card σ`, the `k`-th coefficient of `evalTopEsymmFun P` equals the `k`-th
-coefficient of polynomial `evalTopEsymm` applied to `truncTotal N P`. -/
+/-- For {lean}`N > k * Fintype.card σ`, the {lean}`k`-th coefficient of {lean}`evalTopEsymmFun P`
+equals the {lean}`k`-th coefficient of polynomial {forward}`evalTopEsymm` applied to
+$`\operatorname{truncTotal}(N, P)`. -/
 private theorem coeff_evalTopEsymmFun_eq_coeff_truncTotal (P : symmetricSubalgebra σ R)
     {k N : ℕ} (hN : k * Fintype.card σ < N) :
     PowerSeries.coeff k (evalTopEsymmFun P) =
@@ -279,8 +290,8 @@ private theorem coeff_evalTopEsymmFun_eq_coeff_truncTotal (P : symmetricSubalgeb
         (isHomogeneous_homogeneousComponentPolynomial m P.val) hm.symm
   · exact fun hk ↦ absurd (Finset.mem_range.mpr hN) hk
 
-/-- If two symmetric polynomials have the same `N`-truncation as power series with
-`k * Fintype.card σ < N`, then their images under `evalTopEsymm` agree at `X ^ k`. -/
+/-- If two symmetric polynomials have the same {lean}`N`-truncation as power series with
+{lean}`k * Fintype.card σ < N`, then their images under {forward}`evalTopEsymm` agree at $`X^k`. -/
 private theorem coeff_poly_evalTopEsymm_eq_of_truncTotal_eq
     {p q : MvPolynomial.symmetricSubalgebra σ R} {k N : ℕ} (hN : k * Fintype.card σ < N)
     (htrunc : truncTotal N (p.val : MvPowerSeries σ R) = truncTotal N (q.val : MvPowerSeries σ R)) :
@@ -304,8 +315,9 @@ private theorem coeff_poly_evalTopEsymm_eq_of_truncTotal_eq
     coeff_evalTopEsymmFun_eq_coeff_truncTotal Q hM, hqM]
 
 variable (σ R) in
-/-- Evaluating a symmetric formal power series `P(X₁, …, Xₙ)` (`n = Fintype.card σ`) at the formal
-roots of `Z ^ n - X`, extending `MvPolynomial.symmetricSubalgebra.evalTopEsymm` componentwise. -/
+/-- Evaluating a symmetric formal power series $`P(X_1, \ldots, X_n)` ($`n` equal to
+{lean}`Fintype.card σ`) at the formal roots of $`Z^n - X`, extending
+{name}`MvPolynomial.symmetricSubalgebra.evalTopEsymm` componentwise. -/
 noncomputable def evalTopEsymm : symmetricSubalgebra σ R →ₐ[R] PowerSeries R where
   toFun := evalTopEsymmFun
   map_one' := by
@@ -398,8 +410,8 @@ theorem constantCoeff_evalTopEsymm (P : symmetricSubalgebra σ R) :
   dsimp only [symmHomogeneousComponent] at hsub
   rw [hsub, AlgHom.commutes, Polynomial.algebraMap_eq, Polynomial.coeff_C_zero]
 
-/-- On symmetric polynomials coerced to symmetric power series, `evalTopEsymm` agrees with
-polynomial `evalTopEsymm` coerced to `PowerSeries R`. -/
+/-- On symmetric polynomials coerced to symmetric power series, {name}`evalTopEsymm` agrees with
+polynomial {name}`evalTopEsymm` coerced to {lean}`PowerSeries R`. -/
 theorem evalTopEsymm_coe (p : MvPolynomial.symmetricSubalgebra σ R) :
     evalTopEsymm σ R ⟨p.val, (mem_symmetricSubalgebra _).mpr
         (isSymmetric_coe.mpr ((MvPolynomial.mem_symmetricSubalgebra _).mp p.property))⟩ =
@@ -413,7 +425,8 @@ theorem evalTopEsymm_coe (p : MvPolynomial.symmetricSubalgebra σ R) :
     Subtype.ext ((truncTotal_coe_eq_self_iff p.val (by omega)).mpr (by omega))
   rw [coeff_evalTopEsymm_eq_coeff_truncTotal P hN, hsub, Polynomial.coeff_coe]
 
-/-- `evalTopEsymm` commutes with changing coefficients along a ring homomorphism `f : R →+* S`. -/
+/-- {name}`evalTopEsymm` commutes with changing coefficients along a ring homomorphism
+{lean}`f : R →+* S`. -/
 theorem map_evalTopEsymm [CommRing S] (f : R →+* S) (P : symmetricSubalgebra σ R) :
     PowerSeries.map f (evalTopEsymm σ R P) =
       evalTopEsymm σ S ⟨map f P.val, (mem_symmetricSubalgebra _).mpr ((isSymmetric P).map f)⟩ := by
@@ -427,7 +440,7 @@ theorem map_evalTopEsymm [CommRing S] (f : R →+* S) (P : symmetricSubalgebra �
     coeff_homogeneousComponent, coeff_homogeneousComponent]
   split_ifs <;> simp
 
-/-- `evalTopEsymm` commutes with formal power series substitution. -/
+/-- {name}`evalTopEsymm` commutes with formal power series substitution. -/
 theorem evalTopEsymm_subst [Nonempty σ] [Finite τ] (g : MvPowerSeries τ R)
     (a : τ → symmetricSubalgebra σ R) (ha : ∀ t, constantCoeff (a t).val = 0) :
     evalTopEsymm σ R ⟨g.subst (fun t ↦ (a t).val), (mem_symmetricSubalgebra _).mpr
@@ -504,8 +517,10 @@ theorem evalTopEsymm_subst [Nonempty σ] [Finite τ] (g : MvPowerSeries τ R)
   rw [← PowerSeries.coeff_coeToMvPowerSeries, ← PowerSeries.coeff_coeToMvPowerSeries,
     ← coeff_truncTotal _ hdeg, htrunc_unit, coeff_truncTotal _ hdeg]
 
-/-- Evaluating the symmetric coordinate sum `∑ i : σ, γ(Xᵢ)` under `evalTopEsymm` extracts the
-degree-multiples of `n = Fintype.card σ` multiplied by `n`: `n • PowerSeries.cartier R n 0 γ`. -/
+/-- Evaluating the symmetric coordinate sum $`\sum_{i \in \sigma} \gamma(X_i)` under
+{name}`evalTopEsymm` extracts the degree-multiples of $`n` equal to {lean}`Fintype.card σ`
+multiplied by $`n`: $`n` times {name}`PowerSeries.cartier` applied to $`R`, $`n`, $`0` and
+$`\gamma`. -/
 theorem evalTopEsymm_sum_toMvPowerSeries [Nonempty σ] (γ : PowerSeries R) :
     evalTopEsymm σ R ⟨∑ i : σ, γ.toMvPowerSeries i,
         (mem_symmetricSubalgebra _).mpr (IsSymmetric.sum_toMvPowerSeries γ)⟩ =

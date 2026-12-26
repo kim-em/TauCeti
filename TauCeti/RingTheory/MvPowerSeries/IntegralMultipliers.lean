@@ -8,6 +8,8 @@ module
 public import Mathlib.RingTheory.PowerSeries.Substitution
 import TauCeti.RingTheory.MvPowerSeries.Substitution
 
+set_option doc.verso true
+
 /-!
 # Integral multipliers for rescaled products
 
@@ -20,19 +22,22 @@ products of theta jets.
 
 ## Main results
 
-* `PowerSeries.exists_integral_multipliers_prod_rescale`: from an integral inverse `u` of
-  `∏ᵢ θ.rescale (δ i)` in the coordinate `y`, an integral multiplier in one factor turns the
-  product of the rescaled `∏ⱼ (θ ∘ μ j) ^ m j` into any prescribed integral series `g` in the
-  coordinate `y ∘ μ j₀`.
+* {forward}`PowerSeries.exists_integral_multipliers_prod_rescale`: from an integral inverse $`u`
+  of $`\prod_i \operatorname{rescale}(\delta(i))(\theta)` in the coordinate $`y`, an integral
+  multiplier in one factor turns the product of the rescaled
+  $`\prod_j (\theta \circ \mu(j))^{m(j)}` into any prescribed integral series $`g` in the
+  coordinate $`y \circ \mu(j_0)`.
 
 ## Provenance
 
-* This is the cancellation step in `New.CMLattice.leastValLE_of_unit_coefficients` in
-  [lsernau/grh-lean, `New/Derivatives/Sharpness/LeastValuation.lean`][short-proof].
+* This is the cancellation step in
+  [New.CMLattice.leastValLE\_of\_unit\_coefficients][leastValLE-509] in
+  [lsernau/grh-lean, New/Derivatives/Sharpness/LeastValuation.lean][short-proof].
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #48428](https://github.com/TauCetiProject/TauCeti/pull/48428).
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Sharpness/LeastValuation.lean
+[leastValLE-509]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Sharpness/LeastValuation.lean#L509
 -/
 
 public section
@@ -41,10 +46,13 @@ open Finset
 
 namespace MvPowerSeries
 
-/-- Let `u` over `O` satisfy `u(y) · ∏ᵢ θ.rescale (δ i) = 1`, and let each `μ j` be a linear
-form (its support has degree `1`). Then for every `g` over `O` there are multivariate series
-`H : I → MvPowerSeries J O` with `H i = 1` for `i ≠ i₀` such that
-`∏ᵢ H i (y ∘ μ) · rescale (δ i) (∏ⱼ θ(μ j) ^ m j) = g (y (μ j₀))`. -/
+/-- Let {lean}`u` over {lean}`O` satisfy
+$`u(y) \cdot \prod_i \operatorname{rescale}(\delta(i))(\theta) = 1`, and let each $`\mu j` be a
+linear form (its support has degree $`1`). Then for every {lean}`g` over {lean}`O` there are
+multivariate series $`H` of type {lean}`I → MvPowerSeries J O` with $`H(i) = 1` for $`i \ne i_0`
+such that
+$`\prod_i H(i)(y \circ \mu) \cdot \operatorname{rescale}(\delta(i))\left(\prod_j \theta(\mu(j))^{m(j)}\right) = g(y(\mu(j_0)))`.
+-/
 theorem _root_.PowerSeries.exists_integral_multipliers_prod_rescale {O R J I σ : Type*}
     [CommRing O] [CommRing R] [Algebra O R] [Fintype J] [Fintype I]
     (θ y : PowerSeries R) (u g : PowerSeries O) (hy : PowerSeries.HasSubst y)

@@ -33,14 +33,16 @@ symmetric functions over a commutative ring. In finitely many variables this is 
 
 * {name}`TauCeti.stableEsymm` applied to $`R` and $`n`, {name}`TauCeti.stableHsymm` applied to $`R`
   and $`n`: the symmetric functions $`e_n` and $`h_n`.
-* `TauCeti.stablePsum R hn`: the power sum symmetric function $`p_n`, for $`hn : n \ne 0`.
-* `TauCeti.stablePsumPart R μ`: the power-sum product symmetric function $`p_{\mu}` of a partition
-  $`\mu`.
+* {forward}`TauCeti.stablePsum` applied to $`R` and $`hn`: the power sum symmetric function $`p_n`,
+  for $`hn : n \ne 0`.
+* {forward}`TauCeti.stablePsumPart` applied to $`R` and $`\mu`: the power-sum product symmetric
+  function $`p_{\mu}` of a partition $`\mu`.
 * {name}`TauCeti.SymmetricFunction.psumOrZero` applied to $`R` and $`n`: the power sum $`p_n` in
   $`\Lambda_R` for $`n \ne 0`, and $`0` for $`n = 0`.
 * {forward}`TauCeti.SymmetricFunction.esymmAlgHom` applied to $`R`: the algebra homomorphism
   $`R[X_0, X_1, \ldots] \to \Lambda_R` sending {name}`MvPolynomial.X` $`r` to $`e_{r + 1}`.
-* `TauCeti.SymmetricFunction.esymmAlgEquiv R`: this homomorphism as an algebra equivalence.
+* {forward}`TauCeti.SymmetricFunction.esymmAlgEquiv` applied to $`R`: this homomorphism as an
+  algebra equivalence.
 
 ## Main results
 

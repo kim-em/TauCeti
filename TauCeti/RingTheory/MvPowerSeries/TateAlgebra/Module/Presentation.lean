@@ -10,15 +10,18 @@ public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.FiniteFree
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Quotient
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.FiniteModuleTopology
 import Mathlib.Analysis.Matrix.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations of module-valued restricted series
 
-For a coefficient submodule `N ≤ Rⁱ`, the coefficient quotient induces a map from a finite free
-module over the restricted-series ring to restricted series valued in `Rⁱ/N`. It is a quotient
-map for the Gauss topologies when `N` is closed.
+For a coefficient submodule $`N \le R^i`, the coefficient quotient induces a map from a finite free
+module over the restricted-series ring to restricted series valued in $`R^i/N`. It is a quotient
+map for the Gauss topologies when $`N` is closed.
 
-If `R` is itself a Tate algebra over a complete ultrametric field, a matrix presenting `N`
+If $`R` is itself a Tate algebra over a complete ultrametric field, a matrix presenting $`N`
 presents all relations among these series: the matrix is unchanged, with its entries included
 as constant series. The crucial input is the uniform bound on preimages on the range of a
 linear map into a finite free Tate module. Thus coefficient lifts still tend to zero with the
@@ -28,17 +31,17 @@ variables and their positive radii are arbitrary.
 The series with coefficients in a finitely presented module do not depend on the presentation.
 Every linear equivalence of quotients of finite free modules induces a topological isomorphism
 of the quotient-valued Gauss families over the scalar restricted series, with equivalent Gauss
-norms (`LinearEquiv.mapGaussFamily`). Indeed every linear map out of a quotient of a finite
+norms ({forward}`LinearEquiv.mapGaussFamily`). Indeed every linear map out of a quotient of a finite
 free module is bounded for the quotient norm, so it induces a continuous linear map of Gauss
-families (`LinearMap.mapGaussFamily`). Applied to the identification of the quotients
+families ({forward}`LinearMap.mapGaussFamily`). Applied to the identification of the quotients
 of two finite free presentations of one module, this compares the two series modules
 coefficientwise through that module. It holds over any ultrametric normed ring, in particular
 over a Tate algebra.
 
 ## References
 
-* S. Bosch, *Lectures on Formal and Rigid Geometry*, §1.3, Corollaries 8–10.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §§3.7.2–3.7.3, 5.1.1.
+* S. Bosch, _Lectures on Formal and Rigid Geometry_, §1.3, Corollaries 8–10.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §§3.7.2–3.7.3, 5.1.1.
 -/
 
 public section
@@ -184,12 +187,13 @@ variable {σ ι κ θ R : Type*} [Fintype ι] [Fintype κ] [Fintype θ]
   [NormedRing R] [IsUltrametricDist R] {c : σ → ℝ} [∀ i, Fact (0 < c i)]
   {N₁ : Submodule R (ι → R)} {N₂ : Submodule R (κ → R)} {N₃ : Submodule R (θ → R)}
 
-/-- A linear equivalence of quotients of finite free modules induces a topological isomorphism
-of the restricted series with coefficients in them, linearly over the scalar restricted series.
-No bound needs to be supplied: both directions are bounded for the quotient norms. Applied to
-`(π₁.quotKerEquivOfSurjective hπ₁).trans (π₂.quotKerEquivOfSurjective hπ₂).symm` for two finite
-free presentations `π₁`, `π₂` of the same module, this shows that the restricted series with
-coefficients in a finitely presented module do not depend on the presentation. -/
+/-- A linear equivalence of quotients of finite free modules induces a topological isomorphism of
+the restricted series with coefficients in them, linearly over the scalar restricted series. No
+bound needs to be supplied: both directions are bounded for the quotient norms. Applied to
+$`\operatorname{quotKerEquivOfSurjective}(\pi_2, h\pi_2)^{-1} \circ \operatorname{quotKerEquivOfSurjective}(\pi_1, h\pi_1)`
+for two finite free presentations $`\pi_1`, $`\pi_2` of the same module, this shows that the
+restricted series with coefficients in a finitely presented module do not depend on the
+presentation. -/
 def mapGaussFamily (e : ((ι → R) ⧸ N₁) ≃ₗ[R] ((κ → R) ⧸ N₂)) :
     Gauss c ((ι → R) ⧸ N₁) ≃L[IsRestricted.subring (R := R) c] Gauss c ((κ → R) ⧸ N₂) :=
   mapContinuousLinearEquiv e e.toLinearMap.exists_bound_of_pi_quotient.choose_spec.2
@@ -232,7 +236,7 @@ theorem mapGaussFamily_trans (e : ((ι → R) ⧸ N₁) ≃ₗ[R] ((κ → R) �
   simp
 
 /-- Applying two induced isomorphisms in turn applies the isomorphism induced by the composite.
-With `mapGaussFamily_symm`, this lets `simp` cancel an induced isomorphism against its
+With {name}`mapGaussFamily_symm`, this lets {tactic}`simp` cancel an induced isomorphism against its
 inverse. -/
 @[simp]
 theorem mapGaussFamily_mapGaussFamily (e : ((ι → R) ⧸ N₁) ≃ₗ[R] ((κ → R) ⧸ N₂))
@@ -248,8 +252,8 @@ theorem mapGaussFamily_ofFinsupp (e : ((ι → R) ⧸ N₁) ≃ₗ[R] ((κ → R
     e.mapGaussFamily (Gauss.ofFinsupp R c a) = Gauss.ofFinsupp R c (a.mapRange e e.map_zero) :=
   mapContinuousLinearEquiv_ofFinsupp _ _ _ a
 
-/-- The induced isomorphism is bounded for the Gauss norms. Applied to `e.symm`, this bounds the
-inverse as well, so the two Gauss norms are equivalent. -/
+/-- The induced isomorphism is bounded for the Gauss norms. Applied to {lean}`e.symm`, this bounds
+the inverse as well, so the two Gauss norms are equivalent. -/
 theorem exists_norm_mapGaussFamily_le (e : ((ι → R) ⧸ N₁) ≃ₗ[R] ((κ → R) ⧸ N₂)) :
     ∃ C > 0, ∀ a : Gauss c ((ι → R) ⧸ N₁), ‖e.mapGaussFamily a‖ ≤ C * ‖a‖ := by
   obtain ⟨C, hC, h⟩ := e.toLinearMap.exists_norm_mapGaussFamily_le (c := c)
@@ -303,7 +307,7 @@ variable {τ K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K] 
 
 local notation "T" => IsRestricted.subring (R := K) d
 
-/-- **Exactness of finite presentations after adjoining restricted variables.** Every relation
+/-- *Exactness of finite presentations after adjoining restricted variables.* Every relation
 matrix over a Tate algebra presents the quotient-valued restricted series through the same
 matrix of constant series. Uniformly bounded lifts follow from strict finite-module theory. -/
 theorem range_map_mulVecLin_eq_ker_restrictedFamilyPresentation_isRestricted_subring

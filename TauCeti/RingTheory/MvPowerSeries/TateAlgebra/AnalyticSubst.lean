@@ -9,68 +9,75 @@ public import Mathlib.RingTheory.MvPowerSeries.Substitution
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Eval
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Map
 import TauCeti.RingTheory.MvPowerSeries.NormCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic substitution into restricted power series
 
-Let `R` be a complete ultrametric normed commutative ring, let `r` be positive radii for the
-variables `X₁, …, X_k`, and let `g₁, …, g_k` be series restricted at positive polyradii `s` in
-variables `Y`, with Gauss norms `‖gᵢ‖_s ≤ rᵢ`. The target algebra `R{Y/s}` is a complete
-ultrametric normed ring, so a series `f ∈ R{X/r}` can be evaluated at `g`:
+Let $`R` be a complete ultrametric normed commutative ring, let $`r` be positive radii for the
+variables $`X_1, \ldots, X_k`, and let $`g_1, \ldots, g_k` be series restricted at positive
+polyradii $`s` in variables $`Y`, with Gauss norms $`\|g_i\|_s \le r_i`. The target algebra
+$`R\{Y/s\}` is a complete ultrametric normed ring, so a series $`f \in R\{X/r\}` can be evaluated at
+$`g`:
 
-```text
+```
 f(g) = ∑ₜ fₜ g₁^t₁ ⋯ g_k^t_k,
 ```
 
-the convergent sum of `MvPowerSeries.restrictedEval₂`. This is the analytic substitution
-`R{X/r} → R{Y/s}`. It is an `R`-algebra homomorphism that does not increase Gauss norms, and it
-is the only continuous one sending `Xᵢ` to `gᵢ`. Unlike Mathlib's formal substitution
-`MvPowerSeries.subst`, it allows the `gᵢ` to have nonzero, even non-nilpotent, constant terms,
-paying for this with the norm bounds; where both are defined they agree.
+the convergent sum of {name}`MvPowerSeries.restrictedEval₂`. This is the analytic substitution
+$`R\{X/r\} \to R\{Y/s\}`. It is an $`R`-algebra homomorphism that does not increase Gauss norms, and
+it is the only continuous one sending $`X_i` to $`g_i`. Unlike Mathlib's formal substitution
+{name}`MvPowerSeries.subst`, it allows the $`g_i` to have nonzero, even non-nilpotent, constant
+terms, paying for this with the norm bounds; where both are defined they agree.
 
 The universal property gives the identity and composition laws and the compatibility with
-evaluation. Translation `Xᵢ ↦ Xᵢ + aᵢ` by constants with `‖aᵢ‖ ≤ rᵢ` is an example in which the
-constant terms do not vanish: it is an isometric `R`-algebra automorphism of `R{X/r}`, with
-inverse the translation by `-a`. Such substitutions are the changes of disc coordinates on closed
-polydiscs of arbitrary real radii. Translation of unit-radius topological restricted series by
-power-bounded constants is `TauCeti.ValuationSpectrum.taylorHom`. The Gauss-normed construction
-here allows radii that are not norms of elements of `R`, which no weight family can encode.
+evaluation. Translation $`X_i \mapsto X_i + a_i` by constants with $`\|a_i\| \le r_i` is an example
+in which the constant terms do not vanish: it is an isometric $`R`-algebra automorphism of
+$`R\{X/r\}`, with inverse the translation by $`-a`. Such substitutions are the changes of disc
+coordinates on closed polydiscs of arbitrary real radii. Translation of unit-radius topological
+restricted series by power-bounded constants is
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.Polydisc.Basic")}`TauCeti.ValuationSpectrum.taylorHom`.
+The Gauss-normed construction here allows radii that are not norms of elements of $`R`, which no
+weight family can encode.
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.restrictedAnalyticSubst`: the substitution `f ↦ f(g)` as an
-  `R`-algebra homomorphism `R{X/r} →ₐ[R] R{Y/s}`.
-* `TauCeti.MvPowerSeries.restrictedTranslate` and `TauCeti.MvPowerSeries.restrictedTranslateEquiv`:
-  translation by `a`, as an algebra homomorphism and as an algebra automorphism.
+* {forward}`TauCeti.MvPowerSeries.restrictedAnalyticSubst`: the substitution $`f \mapsto f(g)` as an
+  $`R`-algebra homomorphism from $`R\{X/r\}` to $`R\{Y/s\}`.
+* {forward}`TauCeti.MvPowerSeries.restrictedTranslate` and
+  {forward}`TauCeti.MvPowerSeries.restrictedTranslateEquiv`: translation by $`a`, as an algebra
+  homomorphism and as an algebra automorphism.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.coeff_restrictedAnalyticSubst`: the coefficients of `f(g)` are the
-  convergent sums `∑' t, fₜ · coeff e (g₁^t₁ ⋯ g_k^t_k)`.
-* `TauCeti.MvPowerSeries.norm_restrictedAnalyticSubst_le`: substitution is contractive.
-* `TauCeti.MvPowerSeries.norm_coeff_restrictedAnalyticSubst_le`: geometric coefficient bounds on
-  the `gᵢ` pass to `f(g)`.
-* `TauCeti.MvPowerSeries.eq_restrictedAnalyticSubst`: uniqueness among continuous algebra
+* {forward}`TauCeti.MvPowerSeries.coeff_restrictedAnalyticSubst`: the coefficients of $`f(g)` are
+  the convergent sums $`\sum_{t} f_t \cdot \operatorname{coeff}(e, g_1^{t_1} \cdots g_k^{t_k})`.
+* {forward}`TauCeti.MvPowerSeries.norm_restrictedAnalyticSubst_le`: substitution is contractive.
+* {forward}`TauCeti.MvPowerSeries.norm_coeff_restrictedAnalyticSubst_le`: geometric coefficient
+  bounds on the $`g_i` pass to $`f(g)`.
+* {forward}`TauCeti.MvPowerSeries.eq_restrictedAnalyticSubst`: uniqueness among continuous algebra
   homomorphisms.
-* `TauCeti.MvPowerSeries.restrictedAnalyticSubst_zero_apply`: substituting zero gives the
+* {forward}`TauCeti.MvPowerSeries.restrictedAnalyticSubst_zero_apply`: substituting zero gives the
   constant coefficient.
-* `TauCeti.MvPowerSeries.restrictedAnalyticSubst_algebraMap`: substituting constants is
+* {forward}`TauCeti.MvPowerSeries.restrictedAnalyticSubst_algebraMap`: substituting constants is
   evaluating.
-* `TauCeti.MvPowerSeries.restrictedAnalyticSubst_polynomialToRestricted`: substituting into a
-  polynomial is polynomial evaluation.
-* `TauCeti.MvPowerSeries.restrictedAnalyticSubst_self` and
-  `TauCeti.MvPowerSeries.restrictedAnalyticSubst_comp`: the identity and composition laws.
-* `TauCeti.MvPowerSeries.restrictedEval₂_restrictedAnalyticSubst`: evaluating `f(g)` at `b` is
-  evaluating `f` at `g(b)`.
-* `TauCeti.MvPowerSeries.restrictedMap_restrictedAnalyticSubst`: compatibility with bounded
+* {forward}`TauCeti.MvPowerSeries.restrictedAnalyticSubst_polynomialToRestricted`: substituting into
+  a polynomial is polynomial evaluation.
+* {forward}`TauCeti.MvPowerSeries.restrictedAnalyticSubst_self` and
+  {forward}`TauCeti.MvPowerSeries.restrictedAnalyticSubst_comp`: the identity and composition laws.
+* {forward}`TauCeti.MvPowerSeries.restrictedEval₂_restrictedAnalyticSubst`: evaluating $`f(g)` at
+  $`b` is evaluating $`f` at $`g(b)`.
+* {forward}`TauCeti.MvPowerSeries.restrictedMap_restrictedAnalyticSubst`: compatibility with bounded
   coefficient maps.
-* `TauCeti.MvPowerSeries.coe_restrictedAnalyticSubst_eq_subst`: agreement with Mathlib's formal
-  substitution whenever the latter is defined.
-* `TauCeti.MvPowerSeries.norm_restrictedTranslate`: translation preserves the Gauss norm.
+* {forward}`TauCeti.MvPowerSeries.coe_restrictedAnalyticSubst_eq_subst`: agreement with Mathlib's
+  formal substitution whenever the latter is defined.
+* {forward}`TauCeti.MvPowerSeries.norm_restrictedTranslate`: translation preserves the Gauss norm.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Grundlehren 261, §5.1, for
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Grundlehren 261, §5.1, for
   Tate algebras and their homomorphisms.
 -/
 
@@ -87,15 +94,15 @@ section AnalyticSubst
 
 variable (g : Fin k → IsRestricted.subring (R := R) s) (hg : ∀ i, ‖g i‖ ≤ r i)
 
-/-- **Analytic substitution.** For series `gᵢ ∈ R{Y/s}` with `‖gᵢ‖ ≤ rᵢ`, the `R`-algebra
-homomorphism `R{X/r} → R{Y/s}` sending `f = ∑ₜ fₜ Xᵗ` to the convergent sum `∑ₜ fₜ gᵗ`. The `gᵢ`
-may have nonzero constant terms. -/
+/-- *Analytic substitution.* For series $`g_i \in R\{Y/s\}` with $`\|g_i\| \le r_i`, the
+{lean}`R`-algebra homomorphism $`R\{X/r\} \to R\{Y/s\}` sending $`f = \sum_t f_t X^t` to the
+convergent sum $`\sum_t f_t g^t`. The $`g_i` may have nonzero constant terms. -/
 noncomputable def restrictedAnalyticSubst :
     IsRestricted.subring (R := R) r →ₐ[R] IsRestricted.subring (R := R) s :=
   { restrictedEval₂ (algebraMap R _) g (fun a ↦ (norm_algebraMap_isRestrictedSubring a).le) hg with
     commutes' := restrictedEval₂_algebraMap _ _ _ _ }
 
-/-- Analytic substitution is evaluation at `g` in the complete ring `R{Y/s}`. -/
+/-- Analytic substitution is evaluation at {lean}`g` in the complete ring $`R\{Y/s\}`. -/
 theorem restrictedAnalyticSubst_apply (f : IsRestricted.subring (R := R) r) :
     restrictedAnalyticSubst g hg f =
       restrictedEval₂ (algebraMap R _) g (fun a ↦ (norm_algebraMap_isRestrictedSubring a).le) hg
@@ -109,7 +116,7 @@ theorem restrictedAnalyticSubst_congr {g' : Fin k → IsRestricted.subring (R :=
   subst h
   rfl
 
-/-- The substitution `f(g)` is the sum of the substituted monomials `fₜ gᵗ`. -/
+/-- The substitution $`f(g)` is the sum of the substituted monomials $`f_t g^t`. -/
 theorem hasSum_restrictedAnalyticSubst (f : IsRestricted.subring (R := R) r) :
     HasSum (fun t : Fin k →₀ ℕ ↦
         algebraMap R _ (coeff t (f : MvPowerSeries (Fin k) R)) * ∏ i, g i ^ t i)
@@ -119,8 +126,8 @@ theorem hasSum_restrictedAnalyticSubst (f : IsRestricted.subring (R := R) r) :
   simp only [funext (weightedEvalTerm_def _ g (f : MvPowerSeries (Fin k) R))] at h
   exact h
 
-/-- The coefficient of `Yᵉ` in `f(g)` is the sum of the coefficients of `Yᵉ` in the substituted
-monomials `fₜ gᵗ`. -/
+/-- The coefficient of $`Y^e` in $`f(g)` is the sum of the coefficients of $`Y^e` in the substituted
+monomials $`f_t g^t`. -/
 theorem hasSum_coeff_restrictedAnalyticSubst (f : IsRestricted.subring (R := R) r)
     (e : τ →₀ ℕ) :
     HasSum (fun t : Fin k →₀ ℕ ↦ coeff t (f : MvPowerSeries (Fin k) R) *
@@ -133,23 +140,23 @@ theorem hasSum_coeff_restrictedAnalyticSubst (f : IsRestricted.subring (R := R) 
     simp [coeff_C_mul]
   · simp
 
-/-- **The coefficient formula for analytic substitution**: the coefficient of `Yᵉ` in `f(g)` is
-the convergent sum `∑' t, fₜ · coeff e (g₁^t₁ ⋯ g_k^t_k)`. -/
+/-- *The coefficient formula for analytic substitution*: the coefficient of $`Y^e` in $`f(g)` is
+the convergent sum $`\sum_{t} f_t \cdot \operatorname{coeff}(e, g_1^{t_1} \cdots g_k^{t_k})`. -/
 theorem coeff_restrictedAnalyticSubst (f : IsRestricted.subring (R := R) r) (e : τ →₀ ℕ) :
     coeff e (restrictedAnalyticSubst g hg f : MvPowerSeries τ R) =
       ∑' t : Fin k →₀ ℕ, coeff t (f : MvPowerSeries (Fin k) R) *
         coeff e (∏ i, (g i : MvPowerSeries τ R) ^ t i) :=
   (hasSum_coeff_restrictedAnalyticSubst g hg f e).tsum_eq.symm
 
-/-- Substitution sends the variable `Xᵢ` to `gᵢ`. -/
+/-- Substitution sends the variable $`X_i` to $`g_i`. -/
 @[simp]
 theorem restrictedAnalyticSubst_X (i : Fin k) :
     restrictedAnalyticSubst g hg ⟨X i, isRestricted_monomial r (Finsupp.single i 1) 1⟩ = g i :=
   restrictedEval₂_X _ g _ hg i
 
-/-- **Coefficient maps commute with analytic substitution.** For a bounded ring homomorphism
-`φ : R →+* S` such that the mapped series `φ(gᵢ)` still satisfy `‖φ(gᵢ)‖ ≤ rᵢ`, mapping the
-coefficients of `f(g)` gives `φ(f)(φ(g))`. -/
+/-- *Coefficient maps commute with analytic substitution.* For a bounded ring homomorphism
+{lean}`φ : R →+* S` such that the mapped series $`\varphi(g_i)` still satisfy
+$`\|\varphi(g_i)\| \le r_i`, mapping the coefficients of $`f(g)` gives $`\varphi(f)(\varphi(g))`. -/
 theorem restrictedMap_restrictedAnalyticSubst {S : Type*} [NormedCommRing S] [IsUltrametricDist S]
     [CompleteSpace S] (φ : R →+* S) {C : ℝ} (hφ : ∀ a, ‖φ a‖ ≤ C * ‖a‖)
     (hφg : ∀ i, ‖restrictedMap φ hφ (g i)‖ ≤ r i) (f : IsRestricted.subring (R := R) r) :
@@ -163,7 +170,7 @@ theorem restrictedMap_restrictedAnalyticSubst {S : Type*} [NormedCommRing S] [Is
   refine tsum_congr fun t ↦ ?_
   simp [coe_restrictedMap, ← map_pow, ← map_prod, coeff_map]
 
-/-- **Comparison with formal substitution.** When Mathlib's formal substitution of the `gᵢ` is
+/-- *Comparison with formal substitution.* When Mathlib's formal substitution of the $`g_i` is
 defined, for instance when their constant coefficients are nilpotent, it agrees with analytic
 substitution. -/
 theorem coe_restrictedAnalyticSubst_eq_subst
@@ -176,7 +183,8 @@ theorem coe_restrictedAnalyticSubst_eq_subst
   refine tsum_congr fun t ↦ ?_
   rw [Finsupp.prod_fintype _ _ fun _ ↦ pow_zero _, smul_eq_mul]
 
-/-- **Substituting zero** evaluates at the origin: `f(0)` is the constant coefficient of `f`. -/
+/-- *Substituting zero* evaluates at the origin: $`f(0)` is the constant coefficient of {lean}`f`.
+-/
 @[simp]
 theorem restrictedAnalyticSubst_zero_apply
     (hh : ∀ i, ‖(0 : Fin k → IsRestricted.subring (R := R) s) i‖ ≤ r i)
@@ -189,14 +197,15 @@ theorem restrictedAnalyticSubst_zero_apply
 
 variable [∀ i, Fact (0 < r i)]
 
-/-- **Analytic substitution does not increase the Gauss norm**: `‖f(g)‖_s ≤ ‖f‖_r`. -/
+/-- *Analytic substitution does not increase the Gauss norm*: $`\|f(g)\|_s \le \|f\|_r`. -/
 theorem norm_restrictedAnalyticSubst_le (f : IsRestricted.subring (R := R) r) :
     ‖restrictedAnalyticSubst g hg f‖ ≤ ‖f‖ :=
   norm_restrictedEval₂_le _ g _ hg f
 
-/-- **Geometric coefficient bounds survive analytic substitution.** If the coefficients of each
-`gᵢ` satisfy `‖coeff e gᵢ‖ ≤ rᵢ ∏ⱼ ρⱼ ^ eⱼ` for nonnegative rates `ρ`, then the coefficients of
-`f(g)` satisfy `‖coeff e f(g)‖ ≤ ‖f‖ ∏ⱼ ρⱼ ^ eⱼ`. -/
+/-- *Geometric coefficient bounds survive analytic substitution.* If the coefficients of each $`g_i`
+satisfy $`\|\operatorname{coeff}(e, g_i)\| \le r_i \prod_j \rho_j^{e_j}` for nonnegative rates
+{lean}`ρ`, then the coefficients of $`f(g)` satisfy
+$`\|\operatorname{coeff}(e, f(g))\| \le \|f\| \prod_j \rho_j^{e_j}`. -/
 theorem norm_coeff_restrictedAnalyticSubst_le [NormOneClass R] {ρ : τ → ℝ} (hρ : ∀ j, 0 ≤ ρ j)
     (hgρ : ∀ i e, ‖coeff e (g i : MvPowerSeries τ R)‖ ≤ r i * e.prod (ρ · ^ ·))
     (f : IsRestricted.subring (R := R) r) (e : τ →₀ ℕ) :
@@ -222,8 +231,8 @@ theorem norm_coeff_restrictedAnalyticSubst_le [NormOneClass R] {ρ : τ → ℝ}
 theorem continuous_restrictedAnalyticSubst : Continuous (restrictedAnalyticSubst g hg) :=
   continuous_restrictedEval₂ _ g _ hg
 
-/-- **Uniqueness of analytic substitution**: a continuous `R`-algebra homomorphism
-`R{X/r} → R{Y/s}` sending each `Xᵢ` to `gᵢ` is the substitution `f ↦ f(g)`. -/
+/-- *Uniqueness of analytic substitution*: a continuous {lean}`R`-algebra homomorphism
+$`R\{X/r\} \to R\{Y/s\}` sending each $`X_i` to $`g_i` is the substitution $`f \mapsto f(g)`. -/
 theorem eq_restrictedAnalyticSubst
     (ψ : IsRestricted.subring (R := R) r →ₐ[R] IsRestricted.subring (R := R) s)
     (hψ : Continuous ψ)
@@ -231,8 +240,8 @@ theorem eq_restrictedAnalyticSubst
     ψ = restrictedAnalyticSubst g hg :=
   AlgHom.toRingHom_injective <| eq_restrictedEval₂ _ g _ hg ψ.toRingHom hψ ψ.commutes hX
 
-/-- **Substituting constants is evaluating**: for constants `aᵢ ∈ R` with `‖aᵢ‖ ≤ rᵢ`, the
-substitution `f(a)` into `R{Y/s}` is the constant series of the value `f(a) ∈ R`. -/
+/-- *Substituting constants is evaluating*: for constants $`a_i \in R` with $`\|a_i\| \le r_i`, the
+substitution $`f(a)` into $`R\{Y/s\}` is the constant series of the value $`f(a) \in R`. -/
 @[simp]
 theorem restrictedAnalyticSubst_algebraMap (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i)
     (f : IsRestricted.subring (R := R) r) :
@@ -250,23 +259,23 @@ theorem restrictedAnalyticSubst_algebraMap (a : Fin k → R) (ha : ∀ i, ‖a i
   exact (DFunLike.congr_fun h f).symm
 
 omit [∀ i, Fact (0 < r i)] in
-/-- **Substituting into a polynomial is evaluating it**: for a polynomial `p`, the analytic
-substitution `p(g)` is the polynomial evaluation `MvPolynomial.aeval g p` in `R{Y/s}`. -/
+/-- *Substituting into a polynomial is evaluating it*: for a polynomial {lean}`p`, the analytic
+substitution $`p(g)` is the polynomial evaluation {lean}`MvPolynomial.aeval g p` in $`R\{Y/s\}`. -/
 @[simp]
 theorem restrictedAnalyticSubst_polynomialToRestricted (p : MvPolynomial (Fin k) R) :
     restrictedAnalyticSubst g hg (polynomialToRestricted r p) = MvPolynomial.aeval g p := by
   rw [restrictedAnalyticSubst_apply, polynomialToRestricted_apply, restrictedEval₂_polynomial,
     MvPolynomial.aeval_def]
 
-/-- **Substituting the variables themselves is the identity.** -/
+/-- *Substituting the variables themselves is the identity.* -/
 theorem restrictedAnalyticSubst_self [NormOneClass R] :
     restrictedAnalyticSubst (s := r)
         (fun i ↦ ⟨X i, isRestricted_monomial r (Finsupp.single i 1) 1⟩)
         (fun i ↦ (norm_X i).le) = AlgHom.id R _ :=
   (eq_restrictedAnalyticSubst _ _ (AlgHom.id R _) continuous_id fun _ ↦ rfl).symm
 
-/-- **Composition of analytic substitutions**: substituting `h` into `f(g)` is substituting the
-series `g(h)` into `f`. -/
+/-- *Composition of analytic substitutions*: substituting {lean}`h` into $`f(g)` is substituting the
+series $`g(h)` into $`f`. -/
 theorem restrictedAnalyticSubst_comp {m : ℕ} {s' : Fin m → ℝ} [∀ j, Fact (0 < s' j)]
     (g : Fin k → IsRestricted.subring (R := R) s') (hg : ∀ i, ‖g i‖ ≤ r i)
     (h : Fin m → IsRestricted.subring (R := R) s) (hh : ∀ j, ‖h j‖ ≤ s' j) :
@@ -287,8 +296,9 @@ theorem restrictedAnalyticSubst_restrictedAnalyticSubst {m : ℕ} {s' : Fin m �
         (fun i ↦ (norm_restrictedAnalyticSubst_le h hh (g i)).trans (hg i)) f :=
   DFunLike.congr_fun (restrictedAnalyticSubst_comp g hg h hh) f
 
-/-- **Evaluation of a substitution**: for `b` in a complete ultrametric ring with `‖bⱼ‖ ≤ s'ⱼ`,
-evaluating `f(g)` at `b` is evaluating `f` at the values `gᵢ(b)`. -/
+/-- *Evaluation of a substitution*: for {lean}`b` in a complete ultrametric ring with
+$`\|b_j\| \le s'_j`, evaluating $`f(g)` at {lean}`b` is evaluating {lean}`f` at the values
+$`g_i(b)`. -/
 theorem restrictedEval₂_restrictedAnalyticSubst {m : ℕ} {s' : Fin m → ℝ} [∀ j, Fact (0 < s' j)]
     {S : Type*} [NormedCommRing S] [IsUltrametricDist S] [CompleteSpace S] (φ : R →+* S)
     (hφ : ∀ a, ‖φ a‖ ≤ ‖a‖) (b : Fin m → S) (hb : ∀ j, ‖b j‖ ≤ s' j)
@@ -311,15 +321,15 @@ section Translate
 variable [NormOneClass R] [∀ i, Fact (0 < r i)]
 
 omit [CompleteSpace R] in
-/-- The translated variable `Xᵢ + aᵢ` has Gauss norm at most `rᵢ` when `‖aᵢ‖ ≤ rᵢ`. -/
+/-- The translated variable $`X_i + a_i` has Gauss norm at most $`r_i` when $`\|a_i\| \le r_i`. -/
 theorem norm_X_add_algebraMap_le {i : Fin k} {a : R} (ha : ‖a‖ ≤ r i) :
     ‖(⟨X i, isRestricted_monomial r (Finsupp.single i 1) 1⟩ + algebraMap R _ a :
       IsRestricted.subring (R := R) r)‖ ≤ r i :=
   (IsUltrametricDist.norm_add_le_max _ _).trans
     (max_le (norm_X i).le (by rwa [norm_algebraMap_isRestrictedSubring]))
 
-/-- **Translation** `Xᵢ ↦ Xᵢ + aᵢ` of the polydisc of radii `r`, for constants with
-`‖aᵢ‖ ≤ rᵢ`. -/
+/-- *Translation* $`X_i \mapsto X_i + a_i` of the polydisc of radii {lean}`r`, for constants with
+$`\|a_i\| \le r_i`. -/
 noncomputable def restrictedTranslate (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) :
     IsRestricted.subring (R := R) r →ₐ[R] IsRestricted.subring (R := R) r :=
   restrictedAnalyticSubst (s := r)
@@ -327,15 +337,15 @@ noncomputable def restrictedTranslate (a : Fin k → R) (ha : ∀ i, ‖a i‖ �
       IsRestricted.subring (R := R) r) + algebraMap R _ (a i))
     fun i ↦ norm_X_add_algebraMap_le (ha i)
 
-/-- Translation by `a` is the analytic substitution `Xᵢ ↦ Xᵢ + aᵢ`, so the substitution API
-(coefficient formula, evaluation, coefficient maps) applies to it. -/
+/-- Translation by {lean}`a` is the analytic substitution $`X_i \mapsto X_i + a_i`, so the
+substitution API (coefficient formula, evaluation, coefficient maps) applies to it. -/
 theorem restrictedTranslate_def (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) :
     restrictedTranslate a ha = restrictedAnalyticSubst (s := r)
       (fun i ↦ (⟨X i, isRestricted_monomial r (Finsupp.single i 1) 1⟩ :
         IsRestricted.subring (R := R) r) + algebraMap R _ (a i))
       (fun i ↦ norm_X_add_algebraMap_le (ha i)) := (rfl)
 
-/-- Translation sends `Xᵢ` to `Xᵢ + aᵢ`. -/
+/-- Translation sends $`X_i` to $`X_i + a_i`. -/
 @[simp]
 theorem restrictedTranslate_X (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) (i : Fin k) :
     restrictedTranslate a ha ⟨X i, isRestricted_monomial r (Finsupp.single i 1) 1⟩ =
@@ -347,15 +357,15 @@ theorem continuous_restrictedTranslate (a : Fin k → R) (ha : ∀ i, ‖a i‖ 
     Continuous (restrictedTranslate a ha) :=
   continuous_restrictedAnalyticSubst _ _
 
-/-- Translation by `0` is the identity. -/
+/-- Translation by $`0` is the identity. -/
 @[simp]
 theorem restrictedTranslate_zero :
     restrictedTranslate (r := r) 0 (fun i ↦ by simpa using (Fact.out : 0 < r i).le) =
       AlgHom.id R _ :=
   (eq_restrictedAnalyticSubst _ _ (AlgHom.id R _) continuous_id fun _ ↦ by simp).symm
 
-/-- **Translations compose additively**: translating by `a` and then by `b` is translating by
-`a + b`. -/
+/-- *Translations compose additively*: translating by {lean}`a` and then by {lean}`b` is translating
+by $`a + b`. -/
 theorem restrictedTranslate_comp (a b : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i)
     (hb : ∀ i, ‖b i‖ ≤ r i) :
     (restrictedTranslate b hb).comp (restrictedTranslate a ha) =
@@ -367,8 +377,8 @@ theorem restrictedTranslate_comp (a b : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ 
       simp only [AlgHom.comp_apply, restrictedTranslate_X, map_add, AlgHom.commutes, Pi.add_apply]
       abel
 
-/-- **Translation is an automorphism**: translation by `a`, with inverse the translation
-by `-a`. -/
+/-- *Translation is an automorphism*: translation by {lean}`a`, with inverse the translation
+by $`-a`. -/
 noncomputable def restrictedTranslateEquiv (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) :
     IsRestricted.subring (R := R) r ≃ₐ[R] IsRestricted.subring (R := R) r :=
   AlgEquiv.ofAlgHom (restrictedTranslate a ha)
@@ -376,18 +386,18 @@ noncomputable def restrictedTranslateEquiv (a : Fin k → R) (ha : ∀ i, ‖a i
     (by rw [restrictedTranslate_comp]; simp)
     (by rw [restrictedTranslate_comp]; simp)
 
-/-- The automorphism `restrictedTranslateEquiv a` is the translation by `a`. -/
+/-- The automorphism {lean}`restrictedTranslateEquiv a ha` is the translation by {lean}`a`. -/
 @[simp]
 theorem coe_restrictedTranslateEquiv (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) :
     ⇑(restrictedTranslateEquiv a ha) = restrictedTranslate a ha := (rfl)
 
-/-- The inverse of translation by `a` is translation by `-a`. -/
+/-- The inverse of translation by {lean}`a` is translation by $`-a`. -/
 @[simp]
 theorem restrictedTranslateEquiv_symm (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i) :
     ⇑(restrictedTranslateEquiv a ha).symm =
       restrictedTranslate (-a) fun i ↦ by simpa using ha i := (rfl)
 
-/-- **Translation is an isometry** for the Gauss norm at the radii `r`. -/
+/-- *Translation is an isometry* for the Gauss norm at the radii {lean}`r`. -/
 @[simp]
 theorem norm_restrictedTranslate (a : Fin k → R) (ha : ∀ i, ‖a i‖ ≤ r i)
     (f : IsRestricted.subring (R := R) r) :

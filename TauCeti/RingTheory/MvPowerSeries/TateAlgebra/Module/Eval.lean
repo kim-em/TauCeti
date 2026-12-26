@@ -16,76 +16,83 @@ import TauCeti.Analysis.Normed.Ring.Finsupp
 import TauCeti.Data.Finsupp.Weight
 import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.Data.Fintype.Option
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating module-valued restricted series
 
-Let `R` be a normed commutative ring, `E` a complete ultrametric normed `R`-module with
-`‖r • e‖ ≤ ‖r‖ ‖e‖`, and `a : (σ →₀ ℕ) → E` a coefficient family restricted at a polyradius `c`.
-At every point `x : σ → R` of the closed polydisc `‖xᵢ‖ ≤ cᵢ`, the terms of
+Let $`R` be a normed commutative ring, $`E` a complete ultrametric normed $`R`-module with
+$`\|r \cdot e\| \le \|r\| \|e\|`, and $`a : (\sigma \to_0 \mathbb{N}) \to E` a coefficient family
+restricted at a polyradius $`c`. At every point $`x : \sigma \to R` of the closed polydisc
+$`\|x_i\| \le c_i`, the terms of
 
-```text
+```
 a(x) = ∑ₜ xᵗ • a t,      xᵗ = ∏ᵢ xᵢ ^ tᵢ,
 ```
 
-satisfy `‖xᵗ • a t‖ ≤ ‖a t‖ cᵗ → 0`, so the sum converges. This is the value at `x` of the
-`E`-valued analytic function with coefficients `a`. No condition on `‖1‖` is needed, since the
-constant monomial acts as the identity. The value is additive and `R`-linear in `a`, bounded by
-the Gauss norm of `a`, so that it is a continuous linear map on the Gauss-normed families, and it
-commutes with continuous linear maps applied coefficientwise and is invariant under renaming the
-variables. For complete ultrametric `R` it takes the convolution action `f • a` of a restricted
-scalar series `f` to `f(x) • a(x)`, where for `E = R` the value `f(x)` is the evaluation
-`MvPowerSeries.restrictedEval₂` of `f` along the identity of `R`.
+satisfy $`\|x^t \cdot a t\| \le \|a t\| c^t \to 0`, so the sum converges. This is the value at $`x`
+of the $`E`-valued analytic function with coefficients $`a`. No condition on $`\|1\|` is needed,
+since the constant monomial acts as the identity. The value is additive and $`R`-linear in $`a`,
+bounded by the Gauss norm of $`a`, so that it is a continuous linear map on the Gauss-normed
+families, and it commutes with continuous linear maps applied coefficientwise and is invariant under
+renaming the variables. For complete ultrametric $`R` it takes the convolution action $`f \cdot a`
+of a restricted scalar series $`f` to $`f(x) \cdot a(x)`, where for $`E = R` the value $`f(x)` is
+the evaluation {name}`MvPowerSeries.restrictedEval₂` of $`f` along the identity of $`R`.
 
 The main result recovers the coefficients from the values. Suppose the coefficients are a
-nontrivially normed ultrametric field `K`, and `E` carries a jointly injective family of
-continuous `K`-linear maps `φⱼ : E → Lⱼ` into normed field extensions `Lⱼ` of `K`. If `a(x) = 0`
-for every `x` in a product of infinite subsets `Sᵢ` of the discs `‖xᵢ‖ ≤ cᵢ`, then `a = 0`. In one
-variable, each `φⱼ ∘ a` is the coefficient sequence of an `Lⱼ`-valued restricted series vanishing
-on an infinite subset of a closed disc, which is zero by Strassmann's theorem
-(`TauCeti.PowerSeries.eq_zero_of_hasSum_pow_smul`). Several variables are handled by splitting off
-one variable at a time: the coefficients of the remaining variables, evaluated at fixed points,
-form a one-variable restricted family.
+nontrivially normed ultrametric field $`K`, and $`E` carries a jointly injective family of
+continuous $`K`-linear maps $`\varphi_j : E \to L_j` into normed field extensions $`L_j` of $`K`. If
+$`a(x) = 0` for every $`x` in a product of infinite subsets $`S_i` of the discs $`\|x_i\| \le c_i`,
+then $`a = 0`. In one variable, each $`\varphi_j \circ a` is the coefficient sequence of an
+$`L_j`-valued restricted series vanishing on an infinite subset of a closed disc, which is zero by
+Strassmann's theorem ({name}`TauCeti.PowerSeries.eq_zero_of_hasSum_pow_smul`). Several variables are
+handled by splitting off one variable at a time: the coefficients of the remaining variables,
+evaluated at fixed points, form a one-variable restricted family.
 
-The functionals are a hypothesis: a general Banach space over `ℚ_p` need not admit such a family
-into fields. The family exists, for instance, when `E` is itself a complete normed field extension
-of `K`. Over `ℚ_p`, given such functionals, a restricted family at the unit polyradius is
-determined by its values on `ℤ_pⁿ`
-(`TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_padicInt_eq_zero`).
-The sets `Sᵢ` must be infinite: over `𝔽_p((t))`, the nonzero polynomial `X ^ p - X` vanishes on
-the finite set `𝔽_p`.
+The functionals are a hypothesis: a general Banach space over $`\mathbb{Q}_p` need not admit such a
+family into fields. The family exists, for instance, when $`E` is itself a complete normed field
+extension of $`K`. Over $`\mathbb{Q}_p`, given such functionals, a restricted family at the unit
+polyradius is determined by its values on $`\mathbb{Z}_p^n`
+({forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_padicInt_eq_zero`). The
+sets $`S_i` must be infinite: over $`\mathbb{F}_p((t))`, the nonzero polynomial $`X^p - X` vanishes
+on the finite set $`\mathbb{F}_p`.
 
 ## Main definitions
 
-* `TauCeti.MvPowerSeries.familyEval`: the value `∑ₜ xᵗ • a t` of a coefficient family at `x`.
+* {forward}`TauCeti.MvPowerSeries.familyEval`: the value $`\sum_t x^t \cdot a(t)` of a coefficient
+  family at $`x`.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.IsRestrictedFamily.hasSum_familyEval`: in the closed polydisc, the value
-  is the sum of the convergent series `∑ₜ xᵗ • a t`.
-* `TauCeti.MvPowerSeries.norm_familyEval_le`: the value is bounded by any bound of the weighted
-  coefficient norms.
-* `TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.norm_familyEval_le` and
-  `TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.familyEvalCLM`: the value is bounded by the
-  Gauss norm, and evaluation is a continuous linear map on the families with their Gauss norm.
-* `TauCeti.MvPowerSeries.IsRestrictedFamily.map_familyEval`: evaluation commutes with continuous
-  linear maps.
-* `TauCeti.MvPowerSeries.IsRestrictedFamily.familyEval_mapLinearMap`: evaluation simplifies
-  through the induced coefficientwise map `IsRestrictedFamily.mapLinearMap`.
-* `TauCeti.MvPowerSeries.IsRestrictedFamily.familyEval_convSMul`: evaluation takes the action of
-  restricted scalar series by convolution to multiplication by their values.
-* `TauCeti.MvPowerSeries.familyEval_coeff_eq_restrictedEval₂`: for `E = R`, the value of the
-  coefficient family of a restricted series is its value under `MvPowerSeries.restrictedEval₂`.
-* `TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_eq_zero`: a restricted family
-  vanishing on a product of infinite subsets of the closed polydisc is zero, given a jointly
+* {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.hasSum_familyEval`: in the closed polydisc, the
+  value is the sum of the convergent series $`\sum_t x^t \cdot a(t)`.
+* {forward}`TauCeti.MvPowerSeries.norm_familyEval_le`: the value is bounded by any bound of the
+  weighted coefficient norms.
+* {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.norm_familyEval_le` and
+  {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.familyEvalCLM`: the value is bounded by
+  the Gauss norm, and evaluation is a continuous linear map on the families with their Gauss norm.
+* {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.map_familyEval`: evaluation commutes with
+  continuous linear maps.
+* {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.familyEval_mapLinearMap`: evaluation simplifies
+  through the induced coefficientwise map
+  {name (full := TauCeti.MvPowerSeries.IsRestrictedFamily.mapLinearMap)}`IsRestrictedFamily.mapLinearMap`.
+* {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.familyEval_convSMul`: evaluation takes the
+  action of restricted scalar series by convolution to multiplication by their values.
+* {forward}`TauCeti.MvPowerSeries.familyEval_coeff_eq_restrictedEval₂`: for $`E = R`, the value of
+  the coefficient family of a restricted series is its value under
+  {name}`MvPowerSeries.restrictedEval₂`.
+* {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_eq_zero`: a restricted
+  family vanishing on a product of infinite subsets of the closed polydisc is zero, given a jointly
   injective family of functionals into field extensions.
-* `TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_padicInt_eq_zero`: its
-  specialisation to unit-radius series over `ℚ_p` evaluated on `ℤ_pⁿ`.
+* {forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.eq_zero_of_familyEval_padicInt_eq_zero`: its
+  specialisation to unit-radius series over $`\mathbb{Q}_p` evaluated on $`\mathbb{Z}_p^n`.
 
 ## References
 
-* P. Colmez, *Fonctions d'une variable p-adique*, Astérisque 330 (2010), §I.4.
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §5.1.
+* P. Colmez, _Fonctions d'une variable p-adique_, Astérisque 330 (2010), §I.4.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §5.1.
 -/
 
 public section
@@ -101,10 +108,11 @@ section Eval
 
 variable [CommSemiring R] [AddCommMonoid E] [TopologicalSpace E] [Module R E]
 
-/-- The value `∑ₜ xᵗ • a t` at a point `x : σ → R` of the power series with coefficient family
-`a`, where `xᵗ = ∏ᵢ xᵢ ^ tᵢ`. It is zero when the series is not summable. When `E` is complete
-and ultrametric, the series of a family restricted at `c` converges at every `x` with `‖xᵢ‖ ≤ cᵢ`
-(`TauCeti.MvPowerSeries.IsRestrictedFamily.hasSum_familyEval`). -/
+/-- The value $`\sum_t x^t \cdot a(t)` at a point $`x : \sigma \to R` of the power series with
+coefficient family {lean}`a`, where $`x^t = \prod_i x_i^{t_i}`. It is zero when the series is not
+summable. When {lean}`E` is complete and ultrametric, the series of a family restricted at $`c`
+converges at every {lean}`x` with $`\|x_i\| \le c_i`
+({forward}`TauCeti.MvPowerSeries.IsRestrictedFamily.hasSum_familyEval`). -/
 noncomputable def familyEval (x : σ → R) (a : (σ →₀ ℕ) → E) : E :=
   ∑' t, t.prod (x · ^ ·) • a t
 
@@ -116,7 +124,8 @@ theorem familyEval_def (x : σ → R) (a : (σ →₀ ℕ) → E) :
 theorem familyEval_zero (x : σ → R) : familyEval x (0 : (σ →₀ ℕ) → E) = 0 := by
   simp [familyEval_def]
 
-/-- A family with a single nonzero coefficient `e` at `t` takes the value `xᵗ • e`. -/
+/-- A family with a single nonzero coefficient {lean}`e` at {lean}`t` takes the value
+$`x^t \cdot e`. -/
 @[simp]
 theorem familyEval_single [DecidableEq σ] (x : σ → R) (t : σ →₀ ℕ) (e : E) :
     familyEval x (Pi.single t e) = t.prod (x · ^ ·) • e := by
@@ -140,8 +149,8 @@ section Ultrametric
 
 variable [IsUltrametricDist E]
 
-/-- On the closed polydisc of polyradius `c`, the value of a family is bounded by every bound of
-its weighted coefficient norms `‖a t‖ cᵗ`. -/
+/-- On the closed polydisc of polyradius {lean}`c`, the value of a family is bounded by every bound
+of its weighted coefficient norms $`\|a t\| c^t`. -/
 theorem norm_familyEval_le {a : (σ →₀ ℕ) → E} {x : σ → R} (hx : ∀ i, ‖x i‖ ≤ c i) {C : ℝ}
     (h : ∀ t, ‖a t‖ * t.prod (c · ^ ·) ≤ C) : ‖familyEval x a‖ ≤ C :=
   -- the bound at the constant exponent `0` is `‖a 0‖ ≤ C`, so `C` is nonnegative
@@ -151,8 +160,8 @@ theorem norm_familyEval_le {a : (σ →₀ ℕ) → E} {x : σ → R} (hx : ∀ 
 
 variable [CompleteSpace E]
 
-/-- A family restricted at `c` is summable at every point of the closed polydisc of polyradius
-`c`, with sum its value there. -/
+/-- A family restricted at {lean}`c` is summable at every point of the closed polydisc of polyradius
+{lean}`c`, with sum its value there. -/
 theorem IsRestrictedFamily.hasSum_familyEval {a : (σ →₀ ℕ) → E} (ha : IsRestrictedFamily c a)
     {x : σ → R} (hx : ∀ i, ‖x i‖ ≤ c i) :
     HasSum (fun t ↦ t.prod (x · ^ ·) • a t) (familyEval x a) := by
@@ -188,9 +197,11 @@ theorem IsRestrictedFamily.map_familyEval [NormedAddCommGroup F] [Module R F]
   refine (HasSum.tsum_eq ?_).symm
   simpa only [Function.comp_def, map_smul] using (ha.hasSum_familyEval hx).map φ φ.continuous
 
-/-- On the closed polydisc, evaluating the restricted family `mapLinearMap φ hφ a`
-agrees with applying the bounded linear map `φ` to the value of `a`.
-The simp rule fires before `coe_mapLinearMap` rewrites the coefficient family. -/
+/-- On the closed polydisc, evaluating the restricted family
+{lean}`IsRestrictedFamily.mapLinearMap φ hφ a` agrees with applying the bounded linear map {lean}`φ`
+to the value of {lean}`a`. The simp rule fires before
+{name (full := TauCeti.MvPowerSeries.IsRestrictedFamily.coe_mapLinearMap)}`coe_mapLinearMap`
+rewrites the coefficient family. -/
 @[simp↓]
 theorem IsRestrictedFamily.familyEval_mapLinearMap [NormedAddCommGroup F] [Module R F]
     [IsBoundedSMul R F] (φ : E →ₗ[R] F) {C : ℝ} (hφ : ∀ e, ‖φ e‖ ≤ C * ‖e‖)
@@ -202,7 +213,7 @@ theorem IsRestrictedFamily.familyEval_mapLinearMap [NormedAddCommGroup F] [Modul
     (ha.map_familyEval (φ.mkContinuous C hφ) hx).symm
 
 /-- On the closed polydisc, evaluation turns the convolution action of a restricted scalar series
-`f` into multiplication by the value of `f`: `(f • a)(x) = f(x) • a(x)`. -/
+{lean}`f` into multiplication by the value of {lean}`f`: $`(f \cdot a)(x) = f(x) \cdot a(x)`. -/
 theorem IsRestrictedFamily.familyEval_convSMul [IsUltrametricDist R] [CompleteSpace R]
     {f : MvPowerSeries σ R} (hf : MvPowerSeries.IsRestricted c f) {a : (σ →₀ ℕ) → E}
     (ha : IsRestrictedFamily c a) {x : σ → R} (hx : ∀ i, ‖x i‖ ≤ c i) :
@@ -224,7 +235,7 @@ end Ultrametric
 
 /-- For coefficients in the ring itself, in finitely many variables, the value of the coefficient
 family of a restricted series is its value under the evaluation homomorphism
-`MvPowerSeries.restrictedEval₂` along the identity of `R`. -/
+{name}`MvPowerSeries.restrictedEval₂` along the identity of {lean}`R`. -/
 theorem familyEval_coeff_eq_restrictedEval₂ {k : ℕ} [IsUltrametricDist R] [CompleteSpace R]
     {c : Fin k → ℝ} {x : Fin k → R} (hx : ∀ i, ‖x i‖ ≤ c i)
     (f : MvPowerSeries.IsRestricted.subring (R := R) c) :
@@ -248,15 +259,15 @@ variable [NormedCommRing R] [NormedAddCommGroup E] [IsUltrametricDist E] [Comple
 namespace IsRestrictedFamily.Gauss
 
 omit [CompleteSpace E] in
-/-- On the closed polydisc of polyradius `c`, the value of a restricted family is bounded by its
-Gauss norm. -/
+/-- On the closed polydisc of polyradius {lean}`c`, the value of a restricted family is bounded by
+its Gauss norm. -/
 theorem norm_familyEval_le (a : Gauss c E) {x : σ → R} (hx : ∀ i, ‖x i‖ ≤ c i) :
     ‖familyEval x a‖ ≤ ‖a‖ :=
   TauCeti.MvPowerSeries.norm_familyEval_le hx (norm_coeff_mul_prod_le a)
 
-/-- Evaluation at a point `x` of the closed polydisc of polyradius `c`, as a continuous linear
-map on the restricted families with their Gauss norm. Its values are bounded by the Gauss norm
-(`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.norm_familyEval_le`). -/
+/-- Evaluation at a point {lean}`x` of the closed polydisc of polyradius {lean}`c`, as a continuous
+linear map on the restricted families with their Gauss norm. Its values are bounded by the Gauss
+norm ({name}`TauCeti.MvPowerSeries.IsRestrictedFamily.Gauss.norm_familyEval_le`). -/
 noncomputable def familyEvalCLM {x : σ → R} (hx : ∀ i, ‖x i‖ ≤ c i) : Gauss c E →L[R] E :=
   LinearMap.mkContinuous
     { toFun a := familyEval x a
@@ -320,9 +331,10 @@ private theorem vanishingPrinciple_pempty : VanishingPrinciple (K := K) E PEmpty
   funext t
   rwa [Subsingleton.elim t 0]
 
-/-- Splitting off the variable `none`: if every slice of a restricted family `a` in the remaining
-variables vanishes on a product of infinite sets, so does `a`. The one-variable sequences
-`k ↦ a_k(y)` of values of the slices are restricted, and their power series are values of `a`. -/
+/-- Splitting off the variable {name}`none`: if every slice of a restricted family {lean}`a` in the
+remaining variables vanishes on a product of infinite sets, so does {lean}`a`. The one-variable
+sequences $`k \mapsto a_k(y)` of values of the slices are restricted, and their power series are
+values of {lean}`a`. -/
 private theorem vanishingPrinciple_option (φ : ∀ j, E →L[K] L j)
     (hφ : ∀ e, (∀ j, φ j e = 0) → e = 0) {α : Type*} (h : VanishingPrinciple (K := K) E α) :
     VanishingPrinciple (K := K) E (Option α) := by
@@ -376,11 +388,11 @@ private theorem vanishingPrinciple_option (φ : ∀ j, E →L[K] L j)
   rw [Pi.zero_apply, ← Finsupp.optionElim_some t]
   exact congrFun (hzero' (t none)) t.some
 
-/-- **Coefficient recovery for module-valued restricted series.** Let `E` be a complete
-ultrametric normed space over an ultrametric normed field `K`, with a jointly injective family of
-continuous linear maps `φⱼ : E → Lⱼ` into normed field extensions of `K`. A family
-restricted at `c`, in finitely many variables, whose value vanishes at every point of a product
-of infinite subsets `Sᵢ` of the discs `‖xᵢ‖ ≤ cᵢ`, is zero. -/
+/-- *Coefficient recovery for module-valued restricted series.* Let {lean}`E` be a complete
+ultrametric normed space over an ultrametric normed field {lean}`K`, with a jointly injective family
+of continuous linear maps $`\varphi_j : E \to L_j` into normed field extensions of {lean}`K`. A
+family restricted at {lean}`c`, in finitely many variables, whose value vanishes at every point of a
+product of infinite subsets $`S_i` of the discs $`\|x_i\| \le c_i`, is zero. -/
 theorem IsRestrictedFamily.eq_zero_of_familyEval_eq_zero [Finite σ] (φ : ∀ j, E →L[K] L j)
     (hφ : ∀ e, (∀ j, φ j e = 0) → e = 0) {c : σ → ℝ} {a : (σ →₀ ℕ) → E}
     (ha : IsRestrictedFamily c a) {S : σ → Set K} (hS : ∀ i, (S i).Infinite)
@@ -390,10 +402,10 @@ theorem IsRestrictedFamily.eq_zero_of_familyEval_eq_zero [Finite σ] (φ : ∀ j
     vanishingPrinciple_of_equiv vanishingPrinciple_pempty
     (vanishingPrinciple_option φ hφ) σ c a S ha hS hSc h
 
-/-- **Coefficient recovery on `ℤ_pⁿ`.** Let `E` be an ultrametric Banach space over `ℚ_p` with a
-jointly injective family of continuous linear maps into normed field extensions of `ℚ_p`.
-A unit-radius restricted family in finitely many variables with values in `E`, vanishing at every
-point of `ℤ_pⁿ`, is zero. -/
+/-- *Coefficient recovery on $`\mathbb{Z}_p^n`.* Let {lean}`E` be an ultrametric Banach space over
+$`\mathbb{Q}_p` with a jointly injective family of continuous linear maps into normed field
+extensions of $`\mathbb{Q}_p`. A unit-radius restricted family in finitely many variables with
+values in {lean}`E`, vanishing at every point of $`\mathbb{Z}_p^n`, is zero. -/
 theorem IsRestrictedFamily.eq_zero_of_familyEval_padicInt_eq_zero {p : ℕ} [Fact p.Prime]
     [Finite σ] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℚ_[p] E] [IsUltrametricDist E]
     [CompleteSpace E] {ι : Type*} {L : ι → Type*} [∀ j, NormedField (L j)]

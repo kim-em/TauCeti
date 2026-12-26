@@ -9,59 +9,67 @@ public import TauCeti.RingTheory.Nilpotent.Exp.Basic
 public import Mathlib.RingTheory.Nilpotent.Defs
 public import Mathlib.LinearAlgebra.TensorProduct.Tower
 import TauCeti.Algebra.BigOperators.Finset.Range
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of integral nilpotent exponentials
 
-Let `V` be an `A`-module for a `ℚ`-algebra `A`, let `M ≤ V` be an additive subgroup, and suppose
-that every divided power of a nilpotent element `x : A` preserves `M`. Restricting those divided
-powers gives integral endomorphisms of `M`. After extension of scalars to any commutative ring `R`,
-the finite sum
+Let $`V` be an $`A`-module for a $`\mathbb{Q}`-algebra $`A`, let $`M \le V` be an additive subgroup,
+and suppose that every divided power of a nilpotent element $`x : A` preserves $`M`. Restricting
+those divided powers gives integral endomorphisms of $`M`. After extension of scalars to any
+commutative ring $`R`, the finite sum
 
-```text
+```
 E_R(t) = ∑ n, tⁿ (x⁽ⁿ⁾|_M)_R
 ```
 
-is therefore defined without dividing by a factorial in `R`. The divided-power multiplication law
-proves `E_R(t + u) = E_R(t) E_R(u)`, so `E_R(-t)` is its inverse. Consequently the additive group
-of every commutative ring acts on `R ⊗[ℤ] M` by `R`-linear automorphisms.
+is therefore defined without dividing by a factorial in $`R`. The divided-power multiplication law
+proves $`E_R(t + u) = E_R(t) E_R(u)`, so $`E_R(-t)` is its inverse. Consequently the additive group
+of every commutative ring acts on $`R \otimes_{\mathbb{Z}} M` by $`R`-linear automorphisms.
 
 This is the base-ring-valued form of a root subgroup action in the Chevalley--Demazure
 construction, and an arbitrary-ring analogue of the earlier integer exponential from
-`TauCeti/RingTheory/Nilpotent/Exp/Basic.lean`. The new content here is that the integral
+{module}`TauCeti.RingTheory.Nilpotent.Exp.Basic`. The new content here is that the integral
 divided-power operators make the same family available over every parameter ring, even when the
 ring has positive characteristic.
 
 ## Main definitions and results
 
-* `TauCeti.integralDividedPower`: a divided-power operator restricted to an invariant additive
-  subgroup.
-* `TauCeti.integralDividedPower_zsmul`: integer rescaling of restricted divided-power operators.
-* `TauCeti.mul_integralDividedPower`: multiplication formula for restricted divided powers.
-* `TauCeti.baseChange_integralDividedPower_eq_zero_of_le`: a restricted divided power
+* {forward}`TauCeti.integralDividedPower`: a divided-power operator restricted to an invariant
+  additive subgroup.
+* {forward}`TauCeti.integralDividedPower_zsmul`: integer rescaling of restricted divided-power
+  operators.
+* {forward}`TauCeti.mul_integralDividedPower`: multiplication formula for restricted divided powers.
+* {forward}`TauCeti.baseChange_integralDividedPower_eq_zero_of_le`: a restricted divided power
   vanishes on base change above the nilpotency index.
-* `TauCeti.baseChangeExp`: the finite divided-power exponential on `R ⊗[ℤ] M` for an element of `A`.
-* `TauCeti.commute_baseChangeExp` and `TauCeti.commute_baseChangeExpHom`: exponentials and
-  one-parameter subgroups of commuting elements commute.
-* `TauCeti.map_baseChangeExp`: naturality of the exponential under a map of parameter rings.
-* `TauCeti.baseChangeExp_add`: its one-parameter group law.
-* `TauCeti.baseChangeExpLinearEquiv`: the resulting linear automorphism.
-* `TauCeti.baseChangeExpHom`: the additive one-parameter subgroup over `R`.
-* `TauCeti.baseChangeExp_zsmul` and `TauCeti.baseChangeExpHom_zsmul`: integer rescaling of
-  `baseChangeExp` and `baseChangeExpHom`.
-* `TauCeti.integralUnitRestrict`: a unit of `A` preserving `M` restricted to an integral
-  automorphism of `M`.
-* `TauCeti.baseChangeExp_intCast`: at an integer parameter the exponential is the base change of a
-  single integral automorphism.
-* `TauCeti.baseChange_integralUnitRestrict_conj_baseChangeExp`: conjugating a one-parameter
+* {forward}`TauCeti.baseChangeExp`: the finite divided-power exponential on
+  $`R \otimes_{\mathbb{Z}} M` for an element of $`A`.
+* {forward}`TauCeti.commute_baseChangeExp` and {forward}`TauCeti.commute_baseChangeExpHom`:
+  exponentials and one-parameter subgroups of commuting elements commute.
+* {forward}`TauCeti.map_baseChangeExp`: naturality of the exponential under a map of parameter
+  rings.
+* {forward}`TauCeti.baseChangeExp_add`: its one-parameter group law.
+* {forward}`TauCeti.baseChangeExpLinearEquiv`: the resulting linear automorphism.
+* {forward}`TauCeti.baseChangeExpHom`: the additive one-parameter subgroup over $`R`.
+* {forward}`TauCeti.baseChangeExp_zsmul` and {forward}`TauCeti.baseChangeExpHom_zsmul`: integer
+  rescaling of {forward (full := TauCeti.baseChangeExp)}`baseChangeExp` and
+  {forward (full := TauCeti.baseChangeExpHom)}`baseChangeExpHom`.
+* {forward}`TauCeti.integralUnitRestrict`: a unit of $`A` preserving $`M` restricted to an integral
+  automorphism of $`M`.
+* {forward}`TauCeti.baseChangeExp_intCast`: at an integer parameter the exponential is the base
+  change of a single integral automorphism.
+* {forward}`TauCeti.baseChange_integralUnitRestrict_conj_baseChangeExp`: conjugating a one-parameter
   subgroup by such a unit gives the one-parameter subgroup of the conjugated element.
 
 ## References
 
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §§26--27.
-* R. W. Carter, *Simple Groups of Lie Type*, §4.4.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §§26--27.
+* R. W. Carter, _Simple Groups of Lie Type_, §4.4.
 * For the corresponding group law with rational coefficients, see Mathlib's
-  `IsNilpotent.exp_add_of_commute` in `Mathlib/RingTheory/Nilpotent/Exp.lean` (Janos Wolosz).
+  {name}`IsNilpotent.exp_add_of_commute` in {module}`Mathlib.RingTheory.Nilpotent.Exp` (Janos
+  Wolosz).
 -/
 
 public section
@@ -78,12 +86,12 @@ variable {S : Type*} [SetLike S V] [AddSubgroupClass S V]
 
 /-! ## Integral divided-power operators -/
 
-/-- The restriction to `M` of the `n`-th divided power of `x`, given that this divided power maps
-`M` into `M`.
+/-- The restriction to {lean}`M` of the {lean}`n`-th divided power of {lean}`x`, given that this
+divided power maps {lean}`M` into {lean}`M`.
 
-This is an integral linear map: the rational division by `n!` has already taken place in the
+This is an integral linear map: the rational division by $`n!` has already taken place in the
 ambient representation, while the preservation hypothesis says that its value lands back in
-`M`. -/
+{lean}`M`. -/
 noncomputable def integralDividedPower (x : A) (M : S)
     (n : ℕ) (hM : ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) : Module.End ℤ M where
   toFun v := ⟨Associative.dividedPower n x • (v : V), hM v v.property⟩
@@ -94,8 +102,8 @@ noncomputable def integralDividedPower (x : A) (M : S)
     ext
     exact smul_comm _ _ _
 
-/-- The value of `integralDividedPower x M n hM v` coerced to `V` is
-`Associative.dividedPower n x • v`. -/
+/-- The value of {lean}`integralDividedPower x M n hM v` coerced to {lean}`V` is
+{lean}`Associative.dividedPower n x • (v : V)`. -/
 @[simp]
 theorem coe_integralDividedPower_apply (x : A) (M : S)
     (n : ℕ) (hM : ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (v : M) :
@@ -110,7 +118,7 @@ theorem integralDividedPower_zero (x : A) (M : S)
   ext v
   simp
 
-/-- The first restricted divided power of `x` acts as `x`. -/
+/-- The first restricted divided power of {lean}`x` acts as {lean}`x`. -/
 theorem coe_integralDividedPower_one_apply (x : A) (M : S)
     (hM1 : ∀ v ∈ M, Associative.dividedPower 1 x • v ∈ M) (v : M) :
     ((integralDividedPower x M 1 hM1 v : M) : V) = x • (v : V) := by
@@ -151,12 +159,12 @@ theorem integralDividedPower_zsmul (c : ℤ) {x : A} (M : S) (n : ℕ)
 
 /-! ## Restricting a unit to an invariant additive subgroup -/
 
-/-- The restriction to `M` of the action of a unit of `A` that preserves `M` together with its
-inverse, as an integral linear automorphism.
+/-- The restriction to {lean}`M` of the action of a unit of {lean}`A` that preserves {lean}`M`
+together with its inverse, as an integral linear automorphism.
 
 Scalar multiplication by a ring element is additive, and an additive map of abelian groups is
-exactly a `ℤ`-linear map, so no divisibility is involved: this automorphism survives base change to
-an arbitrary commutative ring. -/
+exactly a $`\mathbb{Z}`-linear map, so no divisibility is involved: this automorphism survives base
+change to an arbitrary commutative ring. -/
 noncomputable def integralUnitRestrict (u : Aˣ) (M : S)
     (hu : ∀ v ∈ M, (u : A) • v ∈ M) (hu' : ∀ v ∈ M, ((u⁻¹ : Aˣ) : A) • v ∈ M) : M ≃ₗ[ℤ] M :=
   AddEquiv.toIntLinearEquiv
@@ -180,11 +188,12 @@ theorem coe_integralUnitRestrict_symm_apply (u : Aˣ) (M : S)
     (((integralUnitRestrict u M hu hu').symm v : M) : V) = ((u⁻¹ : Aˣ) : A) • (v : V) :=
   (rfl)
 
-/-- The restriction to `M` of the exponential `exp (t • x)` of an integral multiple of a nilpotent
-element whose divided powers preserve `M`.
+/-- The restriction to {lean}`M` of the exponential $`\exp (t \cdot x)` of an integral multiple of a
+nilpotent element whose divided powers preserve {lean}`M`.
 
-The coefficients of the divided-power expansion of `exp (t • x)` are the integers `tⁿ`, so this
-automorphism is defined over `ℤ` even though the exponential itself divides by factorials. -/
+The coefficients of the divided-power expansion of $`\exp (t \cdot x)` are the integers $`t^n`, so
+this automorphism is defined over $`\mathbb{Z}` even though the exponential itself divides by
+factorials. -/
 noncomputable def integralExpZSMul (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x) (t : ℤ) :
     M ≃ₗ[ℤ] M :=
@@ -252,18 +261,18 @@ section ExplicitAlgebra
 
 variable {R : Type v} [CommRing R] [Algebra ℤ R]
 
-/-- The finite integral divided-power exponential on the scalar extension `R ⊗[ℤ] M`
-for an element `x`.
+/-- The finite integral divided-power exponential on the scalar extension
+$`R \otimes_{\mathbb{Z}} M` for an element {lean}`x`.
 
-Although `x` acts on a rational vector space, this definition uses only the integral operators on
-`M` and therefore makes sense over an arbitrary commutative parameter ring `R`. -/
+Although {lean}`x` acts on a rational vector space, this definition uses only the integral operators
+on {lean}`M` and therefore makes sense over an arbitrary commutative parameter ring {lean}`R`. -/
 noncomputable def baseChangeExp (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (t : R) :
     Module.End R (R ⊗[ℤ] M) :=
   ∑ n ∈ range (nilpotencyClass x),
     t ^ n • (integralDividedPower x M n (hM n)).baseChange R
 
-/-- The finite exponential of an element that is not nilpotent is the junk value `0`. -/
+/-- The finite exponential of an element that is not nilpotent is the junk value $`0`. -/
 @[simp]
 theorem baseChangeExp_eq_zero_of_not_isNilpotent {x : A} (hx : ¬ IsNilpotent x) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (t : R) :
@@ -299,7 +308,7 @@ theorem baseChangeExp_tmul (x : A) (M : S)
   simp [baseChangeExp, smul_tmul']
 
 /-- The base-changed divided-power exponential is natural under maps of parameter rings carrying
-explicit `ℤ`-algebra structures. -/
+explicit $`\mathbb{Z}`-algebra structures. -/
 theorem map_baseChangeExp_algHom {T : Type*} [CommRing T] [Algebra ℤ T] (φ : R →ₐ[ℤ] T)
     (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (t : R) :
@@ -324,32 +333,33 @@ private theorem baseChange_mul_integralDividedPower
   rw [← LinearMap.baseChange_mul, mul_integralDividedPower]
   exact map_nsmul (Module.End.baseChangeHom ℤ R M) _ _
 
-/-- **A restricted divided power vanishes on base change above the nilpotency index.** If
-`x ^ k = 0` and `k ≤ n`, the base change of `integralDividedPower x M n` is the zero map.
+/-- *A restricted divided power vanishes on base change above the nilpotency index.* If
+$`x^k = 0` and $`k \le n`, the base change of {lean}`integralDividedPower x M n` is the zero map.
 
-This is the truncation fact every finite expansion of `baseChangeExp` needs: it is what makes the
-terms outside the truncation bound drop out. -/
+This is the truncation fact every finite expansion of {name}`baseChangeExp` needs: it is what makes
+the terms outside the truncation bound drop out. -/
 theorem baseChange_integralDividedPower_eq_zero_of_le (x : A) (M : S) {n : ℕ}
     (hn : ∀ v ∈ M, Associative.dividedPower n x • v ∈ M)
     {k : ℕ} (hk : x ^ k = 0) (hkn : k ≤ n) :
     (integralDividedPower x M n hn).baseChange R = 0 := by
   rw [integralDividedPower_eq_zero_of_le x M n hn hk hkn, LinearMap.baseChange_zero]
 
-/-- **The base-changed divided powers vanish from the nilpotency index on.** The `∀`-form of
-`baseChange_integralDividedPower_eq_zero_of_le`, stated for the family
-`hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M` that `baseChangeExp` carries, rather than
-for one index at a time.
+/-- *The base-changed divided powers vanish from the nilpotency index on.* The $`\forall`-form of
+{name}`baseChange_integralDividedPower_eq_zero_of_le`, stated for the family
+{lean}`hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M` that {name}`baseChangeExp` carries,
+rather than for one index at a time.
 
-This is the `hzero` shape that `sum_pow_smul_mul_sum_pow_smul` and the normal-ordering
-combinators consume: each wants the vanishing as one hypothesis about the whole tail, supplied
-once per element, before case-splitting on which factor of a reordered product falls outside its
-truncation bound. -/
+This is the vanishing-tail hypothesis shape that {forward}`TauCeti.sum_pow_smul_mul_sum_pow_smul`
+and the normal-ordering combinators consume: each wants the vanishing as one hypothesis about the
+whole tail, supplied once per element, before case-splitting on which factor of a reordered product
+falls outside its truncation bound. -/
 theorem forall_baseChange_integralDividedPower_eq_zero_of_le (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) {k : ℕ} (hk : x ^ k = 0) :
     ∀ n, k ≤ n → (integralDividedPower x M n (hM n)).baseChange R = 0 :=
   fun n hn => baseChange_integralDividedPower_eq_zero_of_le x M (hM n) hk hn
 
-/-- The base-changed exponential expanded over any truncation bound `k` satisfying `x ^ k = 0`. -/
+/-- The base-changed exponential expanded over any truncation bound {lean}`k` satisfying $`x^k = 0`.
+-/
 theorem baseChangeExp_of_pow_eq_zero (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) {k : ℕ} (hk : x ^ k = 0) (t : R) :
     baseChangeExp x M hM t =
@@ -364,7 +374,7 @@ theorem baseChangeExp_of_pow_eq_zero (x : A) (M : S)
   rw [baseChange_integralDividedPower_eq_zero_of_le x M (hM n) hpow hn_ge, smul_zero]
 
 /-- The base-changed exponential acts on a pure tensor by the divided-power formula over any
-truncation bound `k` satisfying `x ^ k = 0`. -/
+truncation bound {lean}`k` satisfying $`x^k = 0`. -/
 theorem baseChangeExp_tmul_of_pow_eq_zero (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) {k : ℕ} (hk : x ^ k = 0)
     (t r : R) (v : M) :
@@ -373,8 +383,8 @@ theorem baseChangeExp_tmul_of_pow_eq_zero (x : A) (M : S)
   simp [baseChangeExp_of_pow_eq_zero x M hM hk, smul_tmul']
 
 /-- The base-changed exponential on a pure tensor may be truncated at any power that annihilates
-that tensor's module vector. This only requires pointwise nilpotence at `v`; the separate
-`IsNilpotent x` hypothesis supplies a global bound used to expand `baseChangeExp`. -/
+that tensor's module vector. This only requires pointwise nilpotence at {lean}`v`; the separate
+{lean}`IsNilpotent x` hypothesis supplies a global bound used to expand {name}`baseChangeExp`. -/
 theorem baseChangeExp_tmul_of_pow_smul_eq_zero (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x)
     {k : ℕ} (t r : R) (v : M) (hk : x ^ k • (v : V) = 0) :
@@ -454,21 +464,21 @@ noncomputable def baseChangeExpLinearEquiv (x : A) (M : S)
       simp only [neg_add_cancel, baseChangeExp_zero x M hM hx] at h
       exact h.symm)
 
-/-- The linear map underlying `baseChangeExpLinearEquiv` is `baseChangeExp`. -/
+/-- The linear map underlying {name}`baseChangeExpLinearEquiv` is {name}`baseChangeExp`. -/
 @[simp]
 theorem baseChangeExpLinearEquiv_toLinearMap (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x) (t : R) :
     (baseChangeExpLinearEquiv x M hM hx t).toLinearMap = baseChangeExp x M hM t :=
   (rfl)
 
-/-- Coercing `baseChangeExpLinearEquiv` to a function yields `baseChangeExp`. -/
+/-- Coercing {name}`baseChangeExpLinearEquiv` to a function yields {name}`baseChangeExp`. -/
 @[simp]
 theorem coe_baseChangeExpLinearEquiv (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x) (t : R) :
     ⇑(baseChangeExpLinearEquiv x M hM hx t) = ⇑(baseChangeExp x M hM t) :=
   (rfl)
 
-/-- The inverse of `baseChangeExpLinearEquiv` is given by the negative parameter. -/
+/-- The inverse of {name}`baseChangeExpLinearEquiv` is given by the negative parameter. -/
 @[simp]
 theorem baseChangeExpLinearEquiv_symm (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x) (t : R) :
@@ -498,7 +508,8 @@ theorem baseChangeExpHom_toLinearMap (x : A) (M : S)
       baseChangeExp x M hM (Multiplicative.toAdd t) :=
   (rfl)
 
-/-- Evaluating `baseChangeExpHom` at `t` yields `baseChangeExpLinearEquiv` at `toAdd t`. -/
+/-- Evaluating {name}`baseChangeExpHom` at {lean}`t` yields {name}`baseChangeExpLinearEquiv` at
+$`\operatorname{toAdd}(t)`. -/
 @[simp]
 theorem baseChangeExpHom_apply (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x)
@@ -507,7 +518,7 @@ theorem baseChangeExpHom_apply (x : A) (M : S)
       baseChangeExpLinearEquiv x M hM hx (Multiplicative.toAdd t) :=
   (rfl)
 
-/-- Coercing `baseChangeExpHom` to a function yields `baseChangeExp`. -/
+/-- Coercing {name}`baseChangeExpHom` to a function yields {name}`baseChangeExp`. -/
 theorem coe_baseChangeExpHom (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x)
     (t : Multiplicative R) :
@@ -523,7 +534,7 @@ theorem baseChangeExp_congr {x y : A} (hxy : x = y) (M : S)
   subst hxy
   rfl
 
-/-- Negating the element inverts the parameter: `E_{-x}(t) = E_x(-t)`. -/
+/-- Negating the element inverts the parameter: $`E_{-x}(t) = E_x(-t)`. -/
 theorem baseChangeExp_neg (x : A) (M : S)
     (hM' : ∀ n, ∀ v ∈ M, Associative.dividedPower n (-x) • v ∈ M)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (t : R) :
@@ -588,8 +599,8 @@ theorem baseChangeExp_zsmul (c : ℤ) {x : A} (M : S)
     ← Int.cast_smul_eq_zsmul R (c ^ n) ((integralDividedPower x M n (hM n)).baseChange R),
     smul_smul, Int.cast_pow, mul_pow, mul_comm (t ^ n)]
 
-/-- Rescaling a nilpotent operator by an integer `c` rescales the additive parameter of its
-divided-power one-parameter subgroup `baseChangeExpHom` by `c`. -/
+/-- Rescaling a nilpotent operator by an integer {lean}`c` rescales the additive parameter of its
+divided-power one-parameter subgroup {name}`baseChangeExpHom` by {lean}`c`. -/
 theorem baseChangeExpHom_zsmul (c : ℤ) {x : A} (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M)
     (hcM : ∀ n, ∀ v ∈ M, Associative.dividedPower n (c • x) • v ∈ M)
@@ -603,10 +614,10 @@ theorem baseChangeExpHom_zsmul (c : ℤ) {x : A} (M : S)
 /-! ## Conjugating the exponential by an integral unit -/
 
 /-- At an integer parameter the base-changed exponential is the base change of a single integral
-automorphism of `M`, namely the restriction of `exp (t • x)`.
+automorphism of {lean}`M`, namely the restriction of $`\exp (t \cdot x)`.
 
-This is what makes a Chevalley group element defined over `ℤ`: its value at an integral parameter
-does not depend on the ring the points are taken in. -/
+This is what makes a Chevalley group element defined over $`\mathbb{Z}`: its value at an integral
+parameter does not depend on the ring the points are taken in. -/
 theorem baseChangeExp_intCast (x : A) (M : S)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (hx : IsNilpotent x) (t : ℤ) :
     baseChangeExp x M hM ((t : R)) =
@@ -618,15 +629,17 @@ theorem baseChangeExp_intCast (x : A) (M : S)
   simp only [Algebra.smul_def, eq_intCast, map_mul, map_intCast, ← Int.cast_pow] at h ⊢
   exact h.symm
 
-/-- **Conjugating a base-changed exponential by an integral unit.** If a unit `u` of `A` preserves
-`M` together with its inverse, then conjugating the truncated exponential `baseChangeExp x M hM t`
-by the induced automorphism of `R ⊗[ℤ] M` gives the truncated exponential of the conjugate
-`u x u⁻¹`. When `x` is not nilpotent, neither is `u x u⁻¹`, and both sides are `0`. For nilpotent
-`x` the exponentials are the one-parameter subgroup of `x` and that of `u x u⁻¹`.
+/-- *Conjugating a base-changed exponential by an integral unit.* If a unit {lean}`u` of {lean}`A`
+preserves {lean}`M` together with its inverse, then conjugating the truncated exponential
+{lean}`baseChangeExp x M hM t` by the induced automorphism of $`R \otimes_{\mathbb{Z}} M` gives the
+truncated exponential of the conjugate $`u x u^{-1}`. When {lean}`x` is not nilpotent, neither is
+$`u x u^{-1}`, and both sides are $`0`. For nilpotent {lean}`x` the exponentials are the
+one-parameter subgroup of {lean}`x` and that of $`u x u^{-1}`.
 
-For the Weyl element `n_α` and a root vector `eα` this is Chevalley's relation
-`n_α x_α(t) n_α⁻¹ = x_{-α}(-t)`, obtained from the Lie-algebra identity `n_α eα n_α⁻¹ = -e_{-α}`
-alone: conjugation is an algebra automorphism, so it passes through the divided powers. -/
+For the Weyl element $`n_{\alpha}` and a root vector $`e_{\alpha}` this is Chevalley's relation
+$`n_{\alpha} x_{\alpha}(t) n_{\alpha}^{-1} = x_{-\alpha}(-t)`, obtained from the Lie-algebra
+identity $`n_{\alpha} e_{\alpha} n_{\alpha}^{-1} = -e_{-\alpha}` alone: conjugation is an algebra
+automorphism, so it passes through the divided powers. -/
 theorem baseChange_integralUnitRestrict_conj_baseChangeExp (x : A) (M : S) (u : Aˣ)
     (hu : ∀ v ∈ M, (u : A) • v ∈ M) (hu' : ∀ v ∈ M, ((u⁻¹ : Aˣ) : A) • v ∈ M)
     (hM : ∀ n, ∀ v ∈ M, Associative.dividedPower n x • v ∈ M) (t : R) :

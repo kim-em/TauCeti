@@ -10,66 +10,71 @@ public import TauCeti.RingTheory.NovikovSeries.OrbitZeta.FixedPoint
 
 import TauCeti.Algebra.BigOperators.Finset.Periodic
 import TauCeti.Algebra.Order.Group.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit zeta function of closed words in signed letters
 
-Let `J` be a finite alphabet whose letters `j` carry exponents `A j` of positive period
-`N (A j) > 0` and integer weights `β j`, and let `b = ∑ⱼ β j e^(A j)` be the series of the letters.
-A closed word is a periodic point of the shift `shift 1` on the sequences `ℕ → J`; one of period
-`n` reads the word `y 0 ⋯ y (n - 1)` repeated forever. Give it the sum of the exponents and the
-product of the weights of its first `n` letters. Weighting each closed word by `c / n` times its
-weight, the closed words of length `n` together contribute `c bⁿ / n`, so all of them sum to
+Let $`J` be a finite alphabet whose letters $`j` carry exponents $`A(j)` of positive period
+$`N(A(j)) > 0` and integer weights $`\beta j`, and let $`b = \sum_j \beta(j) e^{A(j)}` be the series
+of the letters. A closed word is a periodic point of the shift $`\operatorname{shift}(1)` on the
+sequences $`\mathbb{N} \to J`; one of period $`n` reads the word $`y 0 \cdots y (n - 1)` repeated
+forever. Give it the sum of the exponents and the product of the weights of its first $`n` letters.
+Weighting each closed word by $`c / n` times its weight, the closed words of length $`n` together
+contribute $`c b^n / n`, so all of them sum to
 
-`∑_{n > 0} c bⁿ / n = -c log (1 - b)`
+$`\sum_{n > 0} c b^n / n = -c \log (1 - b)`
 
-(`TauCeti.NovikovSeries.hasSum_single_div_neg_zsmul_log_one_sub`).
+({forward}`TauCeti.NovikovSeries.hasSum_single_div_neg_zsmul_log_one_sub`).
 
-Sorted by periodic orbit, this is an orbit logarithm (`TauCeti.NovikovSeries.orbitLog`). A
-primitive closed word, a periodic orbit of the shift represented by a sequence `x i` of least
-period `d i`, has the class `∑_{m < d i} A (x i m)`, and its `k`-fold iterate has the sign
-`c (∏_{m < d i} β (x i m)) ^ k`. The orbit logarithm of these classes and signs is
-`-c log (1 - b)` (`TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`). So the orbit
-zeta function of the closed words is `(1 - b) ^ (-c)`: its product with `(1 - b) ^ c` is `1` for
-`c ≥ 0` (`TauCeti.NovikovSeries.orbitZeta_shift_mul_one_sub_pow_eq_one`), and it is `(1 - b) ^ c`
-when the signs are those of `-c` (`TauCeti.NovikovSeries.orbitZeta_shift_neg_eq_one_sub_pow`).
-For `c = 1` these are `(1 - b)⁻¹` and `1 - b`.
+Sorted by periodic orbit, this is an orbit logarithm ({name}`TauCeti.NovikovSeries.orbitLog`). A
+primitive closed word, a periodic orbit of the shift represented by a sequence $`x(i)` of least
+period $`d(i)`, has the class $`\sum_{m < d(i)} A(x(i, m))`, and its $`k`-fold iterate has the sign
+$`c \left(\prod_{m < d(i)} \beta(x(i, m))\right)^k`. The orbit logarithm of these classes and signs
+is $`-c \log(1 - b)` ({forward}`TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`). So
+the orbit zeta function of the closed words is $`(1 - b)^{-c}`: its product with $`(1 - b)^c` is
+$`1` for $`c \ge 0` ({forward}`TauCeti.NovikovSeries.orbitZeta_shift_mul_one_sub_pow_eq_one`), and
+it is $`(1 - b)^c` when the signs are those of $`-c`
+({forward}`TauCeti.NovikovSeries.orbitZeta_shift_neg_eq_one_sub_pow`). For $`c = 1` these are
+$`(1 - b)^{-1}` and $`1 - b`.
 
 This is the algebraic part of the change of a zeta function of closed orbits at the cancellation of
-two critical points of a circle-valued Morse function, or of two generators of a Floer complex.
-Once the closed orbits created or destroyed with the pair are identified with the closed words in
-the flow lines that leave the pair and return to it, letters weighted by their signs, they
-contribute the factor `(1 - b)^(∓1)` by which the zeta function jumps, `b` being the signed count
-of the returns. That identification is geometric and is not part of this file. Added to a family
-of other closed orbits, whose zeta function is multiplied by theirs
-(`TauCeti.NovikovSeries.orbitZeta_sumElim`), the closed words with the letters weighted by `-β`
-change the zeta function by `(1 + b)⁻¹`, and with the signs negated by `1 + b`
-(`TauCeti.NovikovSeries.orbitZeta_sumElim_shift_mul_one_add`,
-`TauCeti.NovikovSeries.orbitZeta_sumElim_shift_neg_eq_mul_one_add`). This is the form in which the
-entry joining a cancelling pair of generators is `1 + b`.
+two critical points of a circle-valued Morse function, or of two generators of a Floer complex. Once
+the closed orbits created or destroyed with the pair are identified with the closed words in the
+flow lines that leave the pair and return to it, letters weighted by their signs, they contribute
+the factor $`(1 - b)^{\mp1}` by which the zeta function jumps, $`b` being the signed count of the
+returns. That identification is geometric and is not part of this file. Added to a family of other
+closed orbits, whose zeta function is multiplied by theirs
+({name}`TauCeti.NovikovSeries.orbitZeta_sumElim`), the closed words with the letters weighted by
+$`-\beta` change the zeta function by $`(1 + b)^{-1}`, and with the signs negated by $`1 + b`
+({forward}`TauCeti.NovikovSeries.orbitZeta_sumElim_shift_mul_one_add`,
+{forward}`TauCeti.NovikovSeries.orbitZeta_sumElim_shift_neg_eq_mul_one_add`). This is the form in
+which the entry joining a cancelling pair of generators is $`1 + b`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.period_shift_pos`, `TauCeti.NovikovSeries.tendsto_period_shift`: the
-  classes of the primitive closed words have positive periods, only finitely many below each
-  cutoff, as an orbit family must.
-* `TauCeti.NovikovSeries.hasSum_single_div_neg_zsmul_log_one_sub`: the closed words sum to
-  `-c log (1 - b)`.
-* `TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`: the orbit logarithm of the
-  primitive closed words is `-c log (1 - b)`.
-* `TauCeti.NovikovSeries.orbitZeta_shift_mul_one_sub_pow_eq_one`,
-  `TauCeti.NovikovSeries.orbitZeta_shift_neg_eq_one_sub_pow`: their orbit zeta function is
-  `(1 - b) ^ (-c)`.
-* `TauCeti.NovikovSeries.orbitZeta_sumElim_shift_mul_one_add`,
-  `TauCeti.NovikovSeries.orbitZeta_sumElim_shift_neg_eq_mul_one_add`: adding the closed words to a
-  family of orbits, with the letters weighted by `-β`, multiplies its zeta function by
-  `(1 + b)⁻¹`, and with the signs negated by `1 + b`.
+* {forward}`TauCeti.NovikovSeries.period_shift_pos`,
+  {forward}`TauCeti.NovikovSeries.tendsto_period_shift`: the classes of the primitive closed words
+  have positive periods, only finitely many below each cutoff, as an orbit family must.
+* {forward}`TauCeti.NovikovSeries.hasSum_single_div_neg_zsmul_log_one_sub`: the closed words sum to
+  $`-c \log(1 - b)`.
+* {forward}`TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`: the orbit logarithm of
+  the primitive closed words is $`-c \log(1 - b)`.
+* {forward}`TauCeti.NovikovSeries.orbitZeta_shift_mul_one_sub_pow_eq_one`,
+  {forward}`TauCeti.NovikovSeries.orbitZeta_shift_neg_eq_one_sub_pow`: their orbit zeta function is
+  $`(1 - b)^{-c}`.
+* {forward}`TauCeti.NovikovSeries.orbitZeta_sumElim_shift_mul_one_add`,
+  {forward}`TauCeti.NovikovSeries.orbitZeta_sumElim_shift_neg_eq_mul_one_add`: adding the closed
+  words to a family of orbits, with the letters weighted by $`-\beta`, multiplies its zeta function
+  by $`(1 + b)^{-1}`, and with the signs negated by $`1 + b`.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   the change of the zeta function at a birth or death of a pair of critical points.
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -85,7 +90,8 @@ section Word
 
 variable {J : Type*}
 
-/-- The pairs `(n, y)` of a period `n > 0` and a periodic point `y` of period `n` of the shift. -/
+/-- The pairs $`(n, y)` of a period $`n > 0` and a periodic point $`y` of period $`n` of the shift.
+-/
 private abbrev PeriodicPair (J : Type*) :=
   {q : ℕ × (ℕ → J) // 0 < q.1 ∧ IsPeriodicPt (shift (1 : ℕ)) q.1 q.2}
 
@@ -94,17 +100,18 @@ end Word
 variable {J H : Type*} [AddCommMonoid H] {N : H →+ ℝ} (K : Type*) [CommRing K] [Algebra ℚ K]
   {A : J → H}
 
-/-- The exponent of a periodic pair `(n, y)`: the sum of the exponents of the first `n` letters. -/
+/-- The exponent of a periodic pair $`(n, y)`: the sum of the exponents of the first $`n` letters.
+-/
 private def pairExponent (A : J → H) (q : PeriodicPair J) : H :=
   ∑ m ∈ range q.val.1, A (q.val.2 m)
 
-/-- The sign of a periodic pair `(n, y)`: `c` times the product of the weights of the first `n`
-letters. -/
+/-- The sign of a periodic pair $`(n, y)`: {lean}`c` times the product of the weights of the first
+$`n` letters. -/
 private def pairSign (β : J → ℤ) (c : ℤ) (q : PeriodicPair J) : ℤ :=
   c * ∏ m ∈ range q.val.1, β (q.val.2 m)
 
-/-- The term of the closed word of a word `w` of length `n + 1`: `c / (n + 1)` times the product of
-the monomials of its letters. -/
+/-- The term of the closed word of a word {lean}`w` of length $`n + 1`: $`c / (n + 1)` times the
+product of the monomials of its letters. -/
 private theorem single_wordEquivPeriodicPair (β : J → ℤ) (c : ℤ) {n : ℕ} (w : Fin (n + 1) → J) :
     (single (pairExponent A (wordEquivPeriodicPair ⟨n, w⟩))
         (algebraMap ℚ K ((pairSign β c (wordEquivPeriodicPair ⟨n, w⟩) : ℚ) /
@@ -125,8 +132,8 @@ private theorem single_wordEquivPeriodicPair (β : J → ℤ) (c : ℤ) {n : ℕ
   push_cast
   ring
 
-/-- A word of length `n + 1` has period at least `(n + 1) a` when every letter has period at least
-`a`. -/
+/-- A word of length $`n + 1` has period at least $`(n + 1) a` when every letter has period at least
+{lean}`a`. -/
 private theorem le_period_pairExponent {a : ℝ} (ha : ∀ j, a ≤ N (A j)) (q : PeriodicPair J) :
     q.val.1 * a ≤ N (pairExponent A q) := by
   rw [pairExponent, map_sum]
@@ -168,8 +175,8 @@ private theorem sum_single_mem_posIdeal [Fintype J] (hA : ∀ j, 0 < N (A j)) (�
 
 variable [Fintype J]
 
-/-- `exp (n • log (1 - b)) = (1 - b) ^ n` for the series `b` of the letters and an integer `n`,
-`1 - b` being a principal unit of the positive ideal. -/
+/-- $`\exp (n \cdot \log (1 - b)) = (1 - b)^n` for the series $`b` of the letters and an integer
+{lean}`n`, $`1 - b` being a principal unit of the positive ideal. -/
 private theorem exp_zsmul_log_one_sub_sum_single (hA : ∀ j, 0 < N (A j))
     (β : J → ℤ) (n : ℤ) :
     NormedSpace.exp (n • NormedSpace.log (1 - ∑ j, single (A j) (β j : K))) =
@@ -180,11 +187,12 @@ private theorem exp_zsmul_log_one_sub_sum_single (hA : ∀ j, 0 < N (A j))
   simpa using congrArg Subtype.val (Ideal.exp_zsmul_log (posIdeal K N)
     (fun _ ↦ isTopologicallyNilpotent_of_mem_posIdeal') ⟨_, hu⟩ n)
 
-/-- **The closed words sum to `-c log (1 - b)`.** For a finite alphabet whose letters `j` have
-exponents `A j` of positive period and integer weights `β j`, let `b = ∑ⱼ β j e^(A j)`. Give the
-periodic point `y` of period `n` of the shift the exponent `∑_{m < n} A (y m)` and the sign
-`c ∏_{m < n} β (y m)`. Then the terms `sign / n · e^exponent` of the pairs `(n, y)` sum to
-`-c log (1 - b)`. -/
+/-- *The closed words sum to $`-c \log(1 - b)`.* For a finite alphabet whose letters $`j` have
+exponents $`A(j)` of positive period and integer weights $`\beta j`, let
+$`b = \sum_j \beta(j) e^{A(j)}`. Give the periodic point $`y` of period $`n` of the shift the
+exponent $`\sum_{m < n} A(y(m))` and the sign $`c \prod_{m < n} \beta(y(m))`. Then the terms
+$`\operatorname{sign} / n \cdot e^{\operatorname{exponent}}` of the pairs $`(n, y)` sum to
+$`-c \log(1 - b)`. -/
 theorem hasSum_single_div_neg_zsmul_log_one_sub (hA : ∀ j, 0 < N (A j)) (β : J → ℤ) (c : ℤ) :
     HasSum (fun q : {q : ℕ × (ℕ → J) // 0 < q.1 ∧ IsPeriodicPt (shift (1 : ℕ)) q.1 q.2} ↦
         (single (∑ m ∈ range q.val.1, A (q.val.2 m))
@@ -217,8 +225,8 @@ theorem hasSum_single_div_neg_zsmul_log_one_sub (hA : ∀ j, 0 < N (A j)) (β : 
 variable {ι : Type*} {x : ι → ℕ → J}
 
 omit [Fintype J] in
-/-- **The closed words have positive periods.** If `x i` repeats a primitive word, the class
-`∑_{m < d i} A (x i m)` of its `d i > 0` letters has positive period. -/
+/-- *The closed words have positive periods.* If {lean}`x i` repeats a primitive word, the class
+$`\sum_{m < d(i)} A(x(i, m))` of its $`d(i) > 0` letters has positive period. -/
 theorem period_shift_pos (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ))) (hA : ∀ j, 0 < N (A j))
     (i : ι) : 0 < N (∑ m ∈ range (minimalPeriod (shift (1 : ℕ)) (x i)), A (x i m)) := by
   rw [map_sum]
@@ -226,9 +234,9 @@ theorem period_shift_pos (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ))) (hA
     (nonempty_range_iff.2 (minimalPeriod_pos_of_mem_periodicPts (hx i)).ne')
 
 omit [Fintype J] in
-/-- **Only finitely many closed words lie below each cutoff.** If the `x i` represent the periodic
-orbits of the shift, one for each orbit, the periods of their classes `∑_{m < d i} A (x i m)` tend
-to infinity. -/
+/-- *Only finitely many closed words lie below each cutoff.* If the $`x(i)` represent the periodic
+orbits of the shift, one for each orbit, the periods of their classes $`\sum_{m < d(i)} A(x(i, m))`
+tend to infinity. -/
 theorem tendsto_period_shift [Finite J] (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ)))
     (hrep : ∀ y ∈ periodicPts (shift (1 : ℕ)), ∃! i, ∃ j, (shift (1 : ℕ))^[j] (x i) = y)
     (hA : ∀ j, 0 < N (A j)) :
@@ -242,12 +250,13 @@ theorem tendsto_period_shift [Finite J] (hx : ∀ i, x i ∈ periodicPts (shift 
   exact tendsto_atTop.2 fun C ↦ eventually_cofinite.2 <|
     ((finite_setOf_period_pairExponent_lt hA C).preimage he.injOn).subset fun _ hi ↦ not_le.1 hi
 
-/-- **The orbit logarithm of the closed words.** For a finite alphabet whose letters `j` have
-exponents `A j` of positive period and integer weights `β j`, let `b = ∑ⱼ β j e^(A j)`. Let `x i`
-represent the periodic orbits of the shift on `ℕ → J`, one for each orbit, so that `x i` repeats a
-primitive word of length `d i`, its least period. Give the orbit of `x i` the class
-`∑_{m < d i} A (x i m)` and its `k`-fold iterate the sign `c (∏_{m < d i} β (x i m)) ^ k`. Then the
-orbit logarithm of these classes and signs is `-c log (1 - b)`. -/
+/-- *The orbit logarithm of the closed words.* For a finite alphabet whose letters $`j` have
+exponents $`A(j)` of positive period and integer weights $`\beta j`, let
+$`b = \sum_j \beta(j) e^{A(j)}`. Let $`x(i)` represent the periodic orbits of the shift on
+$`\mathbb{N} \to J`, one for each orbit, so that $`x(i)` repeats a primitive word of length $`d(i)`,
+its least period. Give the orbit of $`x(i)` the class $`\sum_{m < d(i)} A(x(i, m))` and its
+$`k`-fold iterate the sign $`c \left(\prod_{m < d(i)} \beta(x(i, m))\right)^k`. Then the orbit
+logarithm of these classes and signs is $`-c \log(1 - b)`. -/
 theorem orbitLog_shift_eq_neg_zsmul_log_one_sub (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ)))
     (hrep : ∀ y ∈ periodicPts (shift (1 : ℕ)), ∃! i, ∃ j, (shift (1 : ℕ))^[j] (x i) = y)
     (hA : ∀ j, 0 < N (A j)) (β : J → ℤ) (c : ℤ) :
@@ -269,10 +278,10 @@ theorem orbitLog_shift_eq_neg_zsmul_log_one_sub (hx : ∀ i, x i ∈ periodicPts
   · simp only [shift_iterate, shift_apply, smul_eq_mul, mul_one]
     exact congrArg (c * ·) (prod_range_mul_eq_pow_of_periodic ((hper i).comp β) j (k + 1))
 
-/-- **The orbit zeta function of the closed words is `(1 - b) ^ (-c)`.** With the classes and the
-signs `c (∏_{m < d i} β (x i m)) ^ k` of
-`TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`, for a natural number `c`, the
-orbit zeta function times `(1 - b) ^ c` is `1`. -/
+/-- *The orbit zeta function of the closed words is $`(1 - b)^{-c}`.* With the classes and the signs
+$`c \left(\prod_{m < d(i)} \beta(x(i, m))\right)^k` of
+{name}`TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`, for a natural number
+{lean}`c`, the orbit zeta function times $`(1 - b)^c` is $`1`. -/
 theorem orbitZeta_shift_mul_one_sub_pow_eq_one (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ)))
     (hrep : ∀ y ∈ periodicPts (shift (1 : ℕ)), ∃! i, ∃ j, (shift (1 : ℕ))^[j] (x i) = y)
     (hA : ∀ j, 0 < N (A j)) (β : J → ℤ) (c : ℕ) :
@@ -288,10 +297,10 @@ theorem orbitZeta_shift_mul_one_sub_pow_eq_one (hx : ∀ i, x i ∈ periodicPts 
   norm_cast
   simp [zpow_neg]
 
-/-- **With negated signs, the orbit zeta function of the closed words is `(1 - b) ^ c`.** With the
-classes and the signs `-c (∏_{m < d i} β (x i m)) ^ k` of
-`TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`, for a natural number `c`, the
-orbit zeta function is `(1 - b) ^ c`. -/
+/-- *With negated signs, the orbit zeta function of the closed words is $`(1 - b)^c`.* With the
+classes and the signs $`-c \left(\prod_{m < d(i)} \beta(x(i, m))\right)^k` of
+{name}`TauCeti.NovikovSeries.orbitLog_shift_eq_neg_zsmul_log_one_sub`, for a natural number
+{lean}`c`, the orbit zeta function is $`(1 - b)^c`. -/
 theorem orbitZeta_shift_neg_eq_one_sub_pow (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ)))
     (hrep : ∀ y ∈ periodicPts (shift (1 : ℕ)), ∃! i, ∃ j, (shift (1 : ℕ))^[j] (x i) = y)
     (hA : ∀ j, 0 < N (A j)) (β : J → ℤ) (c : ℕ) :
@@ -305,13 +314,14 @@ theorem orbitZeta_shift_neg_eq_one_sub_pow (hx : ∀ i, x i ∈ periodicPts (shi
 
 variable {κ : Type*} {γ : κ → H}
 
-/-- **Adding the closed words to a family of orbits, with the letters negated.** Let
-`b = ∑ⱼ β j e^(A j)` for letters `j` of positive period, and let `x i` represent the periodic
-orbits of the shift on `ℕ → J`, one for each orbit. Adding to a family of orbits `γ` of positive
-periods, only finitely many below each cutoff, the primitive closed words `x i`, with the `k`-fold
-iterate of a word `w` of length `d` signed by `(∏_{m < d} -β (w m)) ^ k`, multiplies its zeta
-function by `(1 + b)⁻¹`. This is the jump of the zeta function at the death of a pair of
-generators of odd degree joined by `1 + b`. -/
+/-- *Adding the closed words to a family of orbits, with the letters negated.* Let
+$`b = \sum_j \beta(j) e^{A(j)}` for letters $`j` of positive period, and let $`x(i)` represent the
+periodic orbits of the shift on $`\mathbb{N} \to J`, one for each orbit. Adding to a family of
+orbits {lean}`γ` of positive periods, only finitely many below each cutoff, the primitive closed
+words $`x(i)`, with the $`k`-fold iterate of a word $`w` of length $`d` signed by
+$`\left(\prod_{m < d} -\beta(w(m))\right)^k`, multiplies its zeta function by $`(1 + b)^{-1}`. This
+is the jump of the zeta function at the death of a pair of generators of odd degree joined by
+$`1 + b`. -/
 theorem orbitZeta_sumElim_shift_mul_one_add (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i ↦ N (γ i)) cofinite atTop)
     (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ)))
@@ -328,13 +338,13 @@ theorem orbitZeta_sumElim_shift_mul_one_add (hpos : ∀ i, 0 < N (γ i))
   rw [orbitZeta_sumElim hpos hfin (period_shift_pos hx hA) (tendsto_period_shift hx hrep hA),
     mul_assoc, h, mul_one]
 
-/-- **Adding the closed words to a family of orbits, with the signs negated.** Let
-`b = ∑ⱼ β j e^(A j)` for letters `j` of positive period, and let `x i` represent the periodic
-orbits of the shift on `ℕ → J`, one for each orbit. Adding to a family of orbits `γ` of positive
-periods, only finitely many below each cutoff, the primitive closed words `x i`, with the `k`-fold
-iterate of a word `w` of length `d` signed by `-(∏_{m < d} -β (w m)) ^ k`, multiplies its zeta
-function by `1 + b`. This is the jump of the zeta function at the death of a pair of generators of
-even degree joined by `1 + b`. -/
+/-- *Adding the closed words to a family of orbits, with the signs negated.* Let
+$`b = \sum_j \beta(j) e^{A(j)}` for letters $`j` of positive period, and let $`x(i)` represent the
+periodic orbits of the shift on $`\mathbb{N} \to J`, one for each orbit. Adding to a family of
+orbits {lean}`γ` of positive periods, only finitely many below each cutoff, the primitive closed
+words $`x(i)`, with the $`k`-fold iterate of a word $`w` of length $`d` signed by
+$`-\left(\prod_{m < d} -\beta(w(m))\right)^k`, multiplies its zeta function by $`1 + b`. This is the
+jump of the zeta function at the death of a pair of generators of even degree joined by $`1 + b`. -/
 theorem orbitZeta_sumElim_shift_neg_eq_mul_one_add (hpos : ∀ i, 0 < N (γ i))
     (hfin : Tendsto (fun i ↦ N (γ i)) cofinite atTop)
     (hx : ∀ i, x i ∈ periodicPts (shift (1 : ℕ)))

@@ -9,31 +9,37 @@ public import Mathlib.Algebra.Group.Units.Equiv
 public import Mathlib.Topology.Algebra.Algebra.Equiv
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
 public import TauCeti.RingTheory.NovikovSeries.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the period map of a Novikov ring
 
 An additive equivalence of exponent monoids which rescales periods by a positive constant
 induces an algebra equivalence of Novikov rings. This equivalence is a homeomorphism for the
-period topologies and sends the period neighbourhood `U_C` exactly onto `U_(c * C)`.
+period topologies and sends the period neighbourhood $`U_C` exactly onto $`U_{c \cdot C}`.
 
 In particular, positive rescaling of the period map preserves every coefficient, whereas
-reversing the period map transports the coefficient at `h` to `-h`. The latter comparison
+reversing the period map transports the coefficient at $`h` to $`-h`. The latter comparison
 reverses the direction of completion; it does not identify the two coefficient functions.
 Thus positive rescaling changes the potential scale without changing coefficients, while
 period reversal changes deck-group conventions by reindexing coefficients along negation.
-Period reversal turns series homogeneous of degree `d` for an additive degree `ψ` into series
-homogeneous of degree `d` for `-ψ`
-(`TauCeti.NovikovSeries.reverseContinuousAlgEquiv_mem_gradeBy_neg`).
+Period reversal turns series homogeneous of degree $`d` for an additive degree $`\psi` into series
+homogeneous of degree $`d` for $`-\psi`
+({forward}`TauCeti.NovikovSeries.reverseContinuousAlgEquiv_mem_gradeBy_neg`).
 
-These equivalences are the invertible special case of `NovikovSeries.map`.
-Inverse coefficient and monomial formulas follow by simplification with `domCongr_symm`
-and `continuousDomCongr_symm`, followed by the corresponding forward formulas.
+These equivalences are the invertible special case of
+{name (full := TauCeti.NovikovSeries.map)}`NovikovSeries.map`. Inverse coefficient and monomial
+formulas follow by simplification with
+{forward (full := TauCeti.NovikovSeries.domCongr_symm)}`domCongr_symm` and
+{forward (full := TauCeti.NovikovSeries.continuousDomCongr_symm)}`continuousDomCongr_symm`, followed
+by the corresponding forward formulas.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 -/
 
@@ -84,7 +90,7 @@ private theorem domCongr_symm_apply (b : NovikovSeries R H' N') :
         (exists_period_rescale_symm (e := e) he) b := by
   rw [domCongr_symm, domCongr_apply]
 
-/-- Reindexing moves the coefficient at `h` to `e h`. -/
+/-- Reindexing moves the coefficient at $`h` to $`e(h)`. -/
 @[simp]
 theorem coeff_domCongr (a : NovikovSeries R H N) (h' : H') :
     (domCongr A e he a).coeff h' = a.coeff (e.symm h') := by
@@ -122,7 +128,7 @@ section Topology
 variable [Ring R] [Algebra A R] (e : H ≃+ H')
   (he : ∃ c > 0, ∀ h, N' (e h) = c * N h)
 
-/-- Reindexing identifies the period neighbourhood at `C` with that at `c * C`. -/
+/-- Reindexing identifies the period neighbourhood at {lean}`C` with that at $`c \cdot C`. -/
 theorem domCongr_mem_periodFiltration_iff {c C : ℝ} (hc : 0 < c)
     (hcN : ∀ h, N' (e h) = c * N h) (a : NovikovSeries R H N) :
     domCongr A e ⟨c, hc, hcN⟩ a ∈ periodFiltration R N' (c * C) ↔
@@ -218,7 +224,7 @@ theorem rescaleContinuousAlgEquiv_symm_single (h : H) (r : R) :
     (rescaleContinuousAlgEquiv A N hc).symm (single h r) = single h r := by
   simp [rescaleContinuousAlgEquiv]
 
-/-- Under positive rescaling, the cutoff `C` becomes `c * C`. -/
+/-- Under positive rescaling, the cutoff {lean}`C` becomes $`c \cdot C`. -/
 theorem rescaleContinuousAlgEquiv_mem_periodFiltration_iff (C : ℝ)
     (a : NovikovSeries R H N) :
     rescaleContinuousAlgEquiv A N hc a ∈ periodFiltration R (c • N) (c * C) ↔
@@ -232,7 +238,7 @@ section Reverse
 variable [AddCommGroup H] [Ring R] [Algebra A R] (N : H →+ ℝ)
 
 /-- Reversing periods gives a topological algebra isomorphism by negating exponents.
-In particular, this map sends `e^h` to `e^(-h)`. -/
+In particular, this map sends $`e^h` to $`e^{-h}`. -/
 def reverseContinuousAlgEquiv : NovikovSeries R H N ≃A[A] NovikovSeries R H (-N) :=
   continuousDomCongr A (AddEquiv.neg H) ⟨1, one_pos, by simp⟩
 
@@ -268,8 +274,8 @@ theorem reverseContinuousAlgEquiv_mem_periodFiltration_iff (C : ℝ)
       (N' := -N) one_pos (by simp) (C := C) a
 
 variable {N} in
-/-- Period reversal sends a series of degree `d` for an additive degree `ψ` to a series of degree
-`d` for `-ψ`. -/
+/-- Period reversal sends a series of degree {lean}`d` for an additive degree {lean}`ψ` to a series
+of degree {lean}`d` for $`-\psi`. -/
 theorem reverseContinuousAlgEquiv_mem_gradeBy_neg {ψ : H →+ ℤ} {d : ℤ}
     {a : NovikovSeries R H N} (ha : a ∈ gradeBy R N ψ d) :
     reverseContinuousAlgEquiv A N a ∈ gradeBy R (-N) (-ψ) d := mem_gradeBy_iff.2 fun h hh ↦ by

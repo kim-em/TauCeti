@@ -7,29 +7,37 @@ module
 
 public import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Module.Basic
 public import Mathlib.Topology.MetricSpace.Ultra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-coordinate presentations of restricted coefficient modules
 
 Restricted series with coefficients in a finite product of seminormed modules are tuples of
-restricted series. The equivalence `IsRestrictedFamily.piLinearEquiv` separates the coordinates
-at every polyradius, including when the variable set is infinite. For ultrametric coefficient
-modules it is linear for the convolution action of restricted scalar series as well
-(`IsRestrictedFamily.piSeriesLinearEquiv`).
+restricted series. The equivalence
+{forward (full := TauCeti.MvPowerSeries.IsRestrictedFamily.piLinearEquiv)}`IsRestrictedFamily.piLinearEquiv`
+separates the coordinates at every polyradius, including when the variable set is infinite. For
+ultrametric coefficient modules it is linear for the convolution action of restricted scalar series
+as well
+({forward (full := TauCeti.MvPowerSeries.IsRestrictedFamily.piSeriesLinearEquiv)}`IsRestrictedFamily.piSeriesLinearEquiv`).
 
-In particular, `IsRestrictedFamily.piRingLinearEquiv` identifies restricted families with
-coefficients in the finite free module `ι → R` with `ι` copies of the restricted-series ring.
-This is the finite free case of transporting a coefficient-module presentation to restricted
-series. The coefficient formulas describe both directions without unfolding the equivalences.
-No completeness or positivity hypothesis on the polyradius is needed for these algebraic
-comparisons. No topology on restricted families is asserted here.
+In particular,
+{forward (full := TauCeti.MvPowerSeries.IsRestrictedFamily.piRingLinearEquiv)}`IsRestrictedFamily.piRingLinearEquiv`
+identifies restricted families with coefficients in the finite free module $`\iota \to R` with
+$`\iota` copies of the restricted-series ring. This is the finite free case of transporting a
+coefficient-module presentation to restricted series. The coefficient formulas describe both
+directions without unfolding the equivalences. No completeness or positivity hypothesis on the
+polyradius is needed for these algebraic comparisons. No topology on restricted families is asserted
+here.
 
 The construction extends the finite-coordinate comparison for topological restricted series in
-`TauCeti.RingTheory.Huber.Restricted.PowerSeries` to the weighted norm-decay condition.
+{module -checked}`TauCeti.RingTheory.Huber.Restricted.PowerSeries` to the weighted norm-decay
+condition.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section

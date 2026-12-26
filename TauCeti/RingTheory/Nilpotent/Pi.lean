@@ -10,25 +10,28 @@ public import Mathlib.RingTheory.Nilpotent.Defs
 public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Fintype.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nilpotent elements of a finite product
 
-An element of a product `∀ i, R i` of monoids with zero over a finite index type is nilpotent
-exactly when each of its components is: a power of `x` vanishes at every index once its exponent
+An element of a product $`\prod_{i} R(i)` of monoids with zero over a finite index type is nilpotent
+exactly when each of its components is: a power of $`x` vanishes at every index once its exponent
 is the largest of the exponents killing the components. Consequently the nilpotent elements of the
 product are the product of the nilpotent elements of the factors, and over finite factors their
 number is the product of the numbers of nilpotent elements of the factors.
 
 This is what lets a count of nilpotents be computed blockwise on a product of matrix rings, as in
-the semisimple quotient `∏ᵢ Mat_{nᵢ}(𝔽_{qᵢ})` of a finite ring.
+the semisimple quotient $`\prod_i \operatorname{Mat}_{n_i}(\mathbb{F}_{q_i})` of a finite ring.
 
 ## Main results
 
-* `Pi.isNilpotent_iff`: `x` is nilpotent iff every `x i` is.
-* `Prod.isNilpotent_iff`: the same for a product of two monoids with zero.
-* `Pi.natCard_isNilpotent`: the number of nilpotent elements of `∀ i, R i` is the product of the
-  numbers of nilpotent elements of the `R i`.
+* {forward}`Pi.isNilpotent_iff`: $`x` is nilpotent iff every $`x(i)` is.
+* {forward}`Prod.isNilpotent_iff`: the same for a product of two monoids with zero.
+* {forward}`Pi.natCard_isNilpotent`: the number of nilpotent elements of $`\prod_{i} R(i)` is the
+  product of the numbers of nilpotent elements of the $`R(i)`.
 -/
 
 public section

@@ -50,8 +50,9 @@ $`t^n / n!` and $`s_\lambda` to $`f^\lambda t^n / n!`.
 
 * {forward}`TauCeti.SymmetricFunction.squarefreeCoeff` (at $`R` and $`n`): the squarefree
   coefficient in degree $`n`, the coordinate at $`m_{1^n}`.
-* {forward}`TauCeti.SymmetricFunction.exponentialSpecialization` (at $`R`): the exponential specialization
-  (an $`R`-algebra homomorphism from $`\Lambda_R` to $`R[[t]]`), for a $`\mathbb{Q}`-algebra $`R`.
+* {forward}`TauCeti.SymmetricFunction.exponentialSpecialization` (at $`R`): the exponential
+  specialization (an $`R`-algebra homomorphism from $`\Lambda_R` to $`R[[t]]`), for a
+  $`\mathbb{Q}`-algebra $`R`.
 
 ## Main results
 

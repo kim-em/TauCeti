@@ -20,61 +20,67 @@ import TauCeti.RingTheory.MvPolynomial.Basic
 import TauCeti.RingTheory.MvPolynomial.GenericShear
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
 import TauCeti.RingTheory.TensorProduct.MvPolynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear Noether normalization
 
-Over an arbitrary field, Mathlib's `exists_finite_inj_algHom_of_fg` proves Noether normalization via
-Nagata's nonlinear exponential shears `Xⱼ ↦ Xⱼ + X₀ ^ (r ^ j)`. Over an *infinite* field `k`, the
-normalizing parameters can be chosen to be `k`-linear combinations of any prescribed finite family
-of generators `x : ι → A` of a nontrivial `k`-algebra `A` (`TauCeti.exists_linear_normalization`),
-and for `x : Fin n → A` as the first `d` entries of an invertible linear change of coordinates
-`M *ᵥ x` (`TauCeti.exists_linear_normalization_units`), where `d` is the Krull dimension of `A`.
+Over an arbitrary field, Mathlib's {name}`exists_finite_inj_algHom_of_fg` proves Noether
+normalization via Nagata's nonlinear exponential shears $`X_j \mapsto X_j + X_0^{r^j}`. Over an
+_infinite_ field $`k`, the normalizing parameters can be chosen to be $`k`-linear combinations of
+any prescribed finite family of generators $`x : \iota \to A` of a nontrivial $`k`-algebra $`A`
+({forward}`TauCeti.exists_linear_normalization`), and for $`x : \operatorname{Fin}(n) \to A` as the
+first $`d` entries of an invertible linear change of coordinates $`M \mathbin{*_v} x`
+({forward}`TauCeti.exists_linear_normalization_units`), where $`d` is the Krull dimension of $`A`.
 
-The inductive elimination step holds over any commutative ring `R`: if `p(x₀, …, xᵣ) = 0` for a
-polynomial `p` whose top homogeneous part evaluates at `i.insertNth 1 a` to a unit of `R`, then
-after setting `zⱼ = x_{i.succAbove j} - aⱼ • xᵢ`, the eliminated element `xᵢ` and hence all `xₖ`
-are integral over the image of `R[Z₀, …, Zᵣ₋₁]` (`TauCeti.isIntegralElem_aeval_shear_self`,
-`TauCeti.isIntegralElem_aeval_shear`), and integrality and module-finiteness descend from
-`MvPolynomial.aeval x` to `MvPolynomial.aeval z` (`TauCeti.isIntegral_aeval_shear`,
-`TauCeti.finite_aeval_shear`). Over an infinite field `k`,
-`TauCeti.exists_eval_insertNth_homogeneousComponent_ne_zero` supplies such a shear direction `a` for
-any nonzero polynomial relation among the `xⱼ`.
+The inductive elimination step holds over any commutative ring $`R`: if $`p(x_0, \ldots, x_r) = 0`
+for a polynomial $`p` whose top homogeneous part evaluates at $`\operatorname{insertNth}_i(1, a)` to
+a unit of $`R`, then after setting $`z_j = x_{\operatorname{succAbove}_i(j)} - a_j \cdot x_i`, the
+eliminated element $`x_i` and hence all $`x_k` are integral over the image of
+$`R[Z_0, \ldots, Z_{r-1}]` ({forward}`TauCeti.isIntegralElem_aeval_shear_self`,
+{forward}`TauCeti.isIntegralElem_aeval_shear`), and integrality and module-finiteness descend from
+{name}`MvPolynomial.aeval` of $`x` to {name}`MvPolynomial.aeval` of $`z`
+({forward}`TauCeti.isIntegral_aeval_shear`, {forward}`TauCeti.finite_aeval_shear`). Over an infinite
+field $`k`, {name}`TauCeti.exists_eval_insertNth_homogeneousComponent_ne_zero` supplies such a shear
+direction $`a` for any nonzero polynomial relation among the $`x_j`.
 
-Because the normalizing parameters `yᵢ = ∑ⱼ Cᵢⱼ • xⱼ` are `k`-linear combinations of the `xⱼ`,
-their matrix `C` automatically has `k`-linearly independent rows
-(`AlgebraicIndependent.linearIndependent_row`), and the `yᵢ` remain inside any `k`-submodule
-containing the `xⱼ` (such as a fixed homogeneous component of a graded algebra). Moreover, a single
-normalizing matrix `C` remains valid after extending scalars along any flat algebra map to a field
-`K` (in particular, any field extension `K / k`;
-`TauCeti.linear_normalization_tensorProduct_field`).
+Because the normalizing parameters $`y_i = \sum_j C_{ij} \cdot x_j` are $`k`-linear combinations of
+the $`x_j`, their matrix $`C` automatically has $`k`-linearly independent rows
+({name (scope := "TauCeti.RingTheory.AlgebraicIndependent.Basic")}`AlgebraicIndependent.linearIndependent_row`),
+and the $`y_i` remain inside any $`k`-submodule containing the $`x_j` (such as a fixed homogeneous
+component of a graded algebra). Moreover, a single normalizing matrix $`C` remains valid after
+extending scalars along any flat algebra map to a field $`K` (in particular, any field extension
+$`K / k`; {forward}`TauCeti.linear_normalization_tensorProduct_field`).
 
 For an arbitrary field, Noether normalization followed by generic freeness supplies a
 nonzero principal localization on which the finite algebra is free
-(`Algebra.FiniteType.exists_injective_finite_free_localizedModule_powers`).
+({forward}`Algebra.FiniteType.exists_injective_finite_free_localizedModule_powers`).
 
 ## Main results
 
-* `TauCeti.isIntegralElem_aeval_shear_self`, `TauCeti.isIntegralElem_aeval_shear`,
-  `TauCeti.isIntegral_aeval_shear`, `TauCeti.finite_aeval_shear`: shear elimination and descent of
-  integrality and module-finiteness over a commutative ring.
-* `TauCeti.exists_linear_normalization_units_of_finite`,
-  `TauCeti.exists_linear_normalization_units`: invertible linear change of coordinates whose first
-  `d` entries normalize `A`.
-* `TauCeti.exists_linear_normalization_of_finite`: linear Noether normalization for a nontrivial
-  `k`-algebra module-finite over `MvPolynomial ι k` via a finite family `x : ι → A`.
-* `TauCeti.exists_linear_normalization`: linear Noether normalization in prescribed finite algebra
-  generators `x : ι → A` over an infinite field `k`.
-* `TauCeti.linear_normalization_tensorProduct_field`: persistence of the normalizing matrix `C`
-  under flat base change to a field.
-* `TauCeti.exists_finite_aeval_sum_algebraMap_smul`: over the fraction field of `R`, a linear
-  normalization can be rescaled to have coefficients in `R`.
+* {forward}`TauCeti.isIntegralElem_aeval_shear_self`, {forward}`TauCeti.isIntegralElem_aeval_shear`,
+  {forward}`TauCeti.isIntegral_aeval_shear`, {forward}`TauCeti.finite_aeval_shear`: shear
+  elimination and descent of integrality and module-finiteness over a commutative ring.
+* {forward}`TauCeti.exists_linear_normalization_units_of_finite`,
+  {forward}`TauCeti.exists_linear_normalization_units`: invertible linear change of coordinates
+  whose first $`d` entries normalize $`A`.
+* {forward}`TauCeti.exists_linear_normalization_of_finite`: linear Noether normalization for a
+  nontrivial $`k`-algebra module-finite over the polynomial ring {name}`MvPolynomial` in
+  variables $`\iota` over $`k`, via a finite family $`x : \iota \to A`.
+* {forward}`TauCeti.exists_linear_normalization`: linear Noether normalization in prescribed finite
+  algebra generators $`x : \iota \to A` over an infinite field $`k`.
+* {forward}`TauCeti.linear_normalization_tensorProduct_field`: persistence of the normalizing matrix
+  $`C` under flat base change to a field.
+* {forward}`TauCeti.exists_finite_aeval_sum_algebraMap_smul`: over the fraction field of $`R`, a
+  linear normalization can be rescaled to have coefficients in $`R`.
 
 ## References
 
-* J. S. Milne, *Algebraic Geometry*, Lemma 2.43, Theorem 2.44, Theorem 2.45, Lemma 2.46, and
+* J. S. Milne, _Algebraic Geometry_, Lemma 2.43, Theorem 2.44, Theorem 2.45, Lemma 2.46, and
   Remark 2.47.
-* J. S. Milne, *A Primer of Commutative Algebra*, Theorem 8.3 and Remark 8.4.
+* J. S. Milne, _A Primer of Commutative Algebra_, Theorem 8.3 and Remark 8.4.
 * [Stacks Project, Tag 00OW](https://stacks.math.columbia.edu/tag/00OW)
 * [Stacks Project, Tag 051R](https://stacks.math.columbia.edu/tag/051R)
 * [Stacks Project, Tag 00OY](https://stacks.math.columbia.edu/tag/00OY)
@@ -91,9 +97,10 @@ section Shear
 
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {r : ℕ}
 
-/-- **Shear integrality over a commutative ring.** If `p(x) = 0` for `x : Fin (r + 1) → A` and the
-top homogeneous component of `p` evaluates at `i.insertNth 1 a` to a unit of `R`, then `x i` is
-integral over `R[Z₀, …, Zᵣ₋₁]` acting via `Zⱼ ↦ x (i.succAbove j) - a j • x i`. -/
+/-- *Shear integrality over a commutative ring.* If $`p(x) = 0` for {lean}`x : Fin (r + 1) → A` and
+the top homogeneous component of {lean}`p` evaluates at $`\operatorname{insertNth}_i(1, a)` to a
+unit of {lean}`R`, then {lean}`x i` is integral over $`R[Z_0, \ldots, Z_{r-1}]` acting via
+$`Z_j \mapsto x(\operatorname{succAbove}_i(j)) - a_j \cdot x_i`. -/
 theorem isIntegralElem_aeval_shear_self {x : Fin (r + 1) → A} {p : MvPolynomial (Fin (r + 1)) R}
     {i : Fin (r + 1)} {a : Fin r → R} (hp : aeval x p = 0)
     (hu : IsUnit (eval (i.insertNth 1 a) (homogeneousComponent p.totalDegree p))) :
@@ -114,8 +121,9 @@ theorem isIntegralElem_aeval_shear_self {x : Fin (r + 1) → A} {p : MvPolynomia
     refine Fin.succAboveCases i ?_ (fun j ↦ ?_) k <;> simp
   rw [hpt, hp, mul_zero]
 
-/-- Under the hypotheses of `isIntegralElem_aeval_shear_self`, every coordinate `x k` is integral
-over `R[Z₀, …, Zᵣ₋₁]` acting via `Zⱼ ↦ x (i.succAbove j) - a j • x i`. -/
+/-- Under the hypotheses of {name}`isIntegralElem_aeval_shear_self`, every coordinate {lean}`x k` is
+integral over $`R[Z_0, \ldots, Z_{r-1}]` acting via
+$`Z_j \mapsto x(\operatorname{succAbove}_i(j)) - a_j \cdot x_i`. -/
 theorem isIntegralElem_aeval_shear {x : Fin (r + 1) → A} {p : MvPolynomial (Fin (r + 1)) R}
     {i : Fin (r + 1)} {a : Fin r → R} (hp : aeval x p = 0)
     (hu : IsUnit (eval (i.insertNth 1 a) (homogeneousComponent p.totalDegree p)))
@@ -132,9 +140,10 @@ theorem isIntegralElem_aeval_shear {x : Fin (r + 1) → A} {p : MvPolynomial (Fi
       RingHom.IsIntegralElem.mul f hc (isIntegralElem_aeval_shear_self hp hu)
   simpa using RingHom.IsIntegralElem.add f hz ha
 
-/-- **Descent of integrality along a good shear.** If `A` is integral over `R[x₀, …, xᵣ]` and `x`
-satisfies a relation `p(x) = 0` whose top homogeneous part is a unit in direction `i.insertNth 1 a`,
-then `A` is integral over `R[x (i.succAbove 0) - a 0 • x i, …]`. -/
+/-- *Descent of integrality along a good shear.* If {lean}`A` is integral over
+$`R[x_0, \ldots, x_r]` and {lean}`x` satisfies a relation $`p(x) = 0` whose top homogeneous part is
+a unit in direction $`\operatorname{insertNth}_i(1, a)`, then {lean}`A` is integral over
+$`R[x(\operatorname{succAbove}_i(0)) - a_0 \cdot x_i, \ldots]`. -/
 theorem isIntegral_aeval_shear {x : Fin (r + 1) → A} {p : MvPolynomial (Fin (r + 1)) R}
     {i : Fin (r + 1)} {a : Fin r → R} (hp : aeval x p = 0)
     (hu : IsUnit (eval (i.insertNth 1 a) (homogeneousComponent p.totalDegree p)))
@@ -160,9 +169,9 @@ theorem isIntegral_aeval_shear {x : Fin (r + 1) → A} {p : MvPolynomial (Fin (r
       exact h₁.mul (isIntegralElem_aeval_shear hp hu k)
   exact fun t ↦ isIntegral_trans_common hrange (hx t)
 
-/-- **Descent of module-finiteness along a good shear.** Under the hypotheses of
-`isIntegral_aeval_shear`, if `MvPolynomial.aeval x` is module-finite, then so is the sheared map
-`MvPolynomial.aeval (fun j ↦ x (i.succAbove j) - a j • x i)`. -/
+/-- *Descent of module-finiteness along a good shear.* Under the hypotheses of
+{name}`isIntegral_aeval_shear`, if {lean}`MvPolynomial.aeval (R := R) x` is module-finite, then so
+is the sheared map {lean}`MvPolynomial.aeval (R := R) (fun j ↦ x (i.succAbove j) - a j • x i)`. -/
 theorem finite_aeval_shear {x : Fin (r + 1) → A} {p : MvPolynomial (Fin (r + 1)) R}
     {i : Fin (r + 1)} {a : Fin r → R} (hp : aeval x p = 0)
     (hu : IsUnit (eval (i.insertNth 1 a) (homogeneousComponent p.totalDegree p)))
@@ -182,11 +191,12 @@ section InfiniteField
 
 variable {k A : Type*} [Field k] [Infinite k] [CommRing A] [Algebra k A]
 
-/-- **Invertible-coordinate linear Noether normalization (module-finite form).** Let `k` be an
-infinite field and `A` be a nontrivial `k`-algebra that is module-finite over `k[x₀, …, xₙ₋₁]`.
-Then there exist `d ≤ n` and an invertible matrix `M : (Matrix (Fin n) (Fin n) k)ˣ` such that the
-first `d` entries of `M *ᵥ x` are algebraically independent over `k`, make `A` a finite module over
-`k[X₀, …, X_{d-1}]`, and witness `ringKrullDim A = d`. -/
+/-- *Invertible-coordinate linear Noether normalization (module-finite form).* Let {lean}`k` be an
+infinite field and {lean}`A` be a nontrivial {lean}`k`-algebra that is module-finite over
+$`k[x_0, \ldots, x_{n-1}]`. Then there exist $`d \le n` and an invertible matrix $`M` in
+{lean}`(Matrix (Fin n) (Fin n) k)ˣ` such that the first $`d` entries of $`M \mathbin{*_v} x` are
+algebraically independent over {lean}`k`, make {lean}`A` a finite module over
+$`k[X_0, \ldots, X_{d-1}]`, and witness $`\operatorname{ringKrullDim}(A) = d`. -/
 theorem exists_linear_normalization_units_of_finite [Nontrivial A] {n : ℕ} (x : Fin n → A)
     (hx : (aeval (R := k) x).Finite) :
     ∃ (d : ℕ) (hd : d ≤ n) (M : (Matrix (Fin n) (Fin n) k)ˣ),
@@ -248,10 +258,11 @@ theorem exists_linear_normalization_units_of_finite [Nontrivial A] {n : ℕ} (x 
       rw [hy_eq]
       exact ⟨hy_ind, hy_fin, hdim⟩
 
-/-- **Invertible-coordinate linear Noether normalization.** Over an infinite field `k`, for any
-nontrivial `k`-algebra `A` generated by `x : Fin n → A`, there exist `d ≤ n` and an invertible
-matrix `M : (Matrix (Fin n) (Fin n) k)ˣ` whose first `d` transformed coordinates normalize `A`,
-while the full transformed tuple `M *ᵥ x` generates `A`. -/
+/-- *Invertible-coordinate linear Noether normalization.* Over an infinite field {lean}`k`, for any
+nontrivial {lean}`k`-algebra {lean}`A` generated by {lean}`x : Fin n → A`, there exist $`d \le n`
+and an invertible matrix $`M` in {lean}`(Matrix (Fin n) (Fin n) k)ˣ` whose first $`d` transformed
+coordinates normalize {lean}`A`, while the full transformed tuple $`M \mathbin{*_v} x` generates
+{lean}`A`. -/
 theorem exists_linear_normalization_units [Nontrivial A] {n : ℕ} (x : Fin n → A)
     (hx : Algebra.adjoin k (Set.range x) = ⊤) :
     ∃ (d : ℕ) (hd : d ≤ n) (M : (Matrix (Fin n) (Fin n) k)ˣ),
@@ -275,11 +286,13 @@ theorem exists_linear_normalization_units [Nontrivial A] {n : ℕ} (x : Fin n �
   refine Subalgebra.sum_mem _ fun i _ ↦ Subalgebra.smul_mem _ ?_ (M⁻¹.val l i)
   exact Algebra.subset_adjoin ⟨i, rfl⟩
 
-/-- **Linear Noether normalization (module-finite form).** Let `k` be an infinite field and `A` be
-a nontrivial `k`-algebra that is module-finite over `MvPolynomial ι k` via `x : ι → A` for a finite
-index type `ι`. Then there exist `d ≤ Fintype.card ι` and a matrix `C : Matrix (Fin d) ι k` such
-that `yᵢ = ∑ⱼ Cᵢⱼ • xⱼ` is algebraically independent over `k`, makes `A` module-finite over
-`k[X₀, …, X_{d-1}]`, and satisfies `ringKrullDim A = d`. -/
+/-- *Linear Noether normalization (module-finite form).* Let {lean}`k` be an infinite field and
+{lean}`A` be a nontrivial {lean}`k`-algebra that is module-finite over {lean}`MvPolynomial ι k` via
+$`x : \iota \to A` for a finite index type {lean}`ι`. Then there exist $`d` at most
+{lean}`Fintype.card ι` and a matrix $`C : \operatorname{Matrix}(\operatorname{Fin}(d), \iota, k)`
+such that $`y_i = \sum_j C_{ij} \cdot x_j` is algebraically independent over {lean}`k`, makes
+{lean}`A` module-finite over $`k[X_0, \ldots, X_{d-1}]`, and satisfies
+$`\operatorname{ringKrullDim}(A) = d`. -/
 theorem exists_linear_normalization_of_finite [Nontrivial A] {ι : Type*} [Fintype ι]
     (x : ι → A) (hx : (aeval (R := k) x).Finite) :
     ∃ (d : ℕ) (_ : d ≤ Fintype.card ι) (C : Matrix (Fin d) ι k),
@@ -301,11 +314,13 @@ theorem exists_linear_normalization_of_finite [Nontrivial A] {ι : Type*} [Finty
   rw [hy]
   exact ⟨hy_ind, hy_fin, hdim⟩
 
-/-- **Linear Noether normalization in prescribed generators.** Let `k` be an infinite field and `A`
-be a nontrivial `k`-algebra generated by a finite family `x : ι → A`. Then there exist
-`d ≤ Fintype.card ι` and a matrix `C : Matrix (Fin d) ι k` such that the `k`-linear combinations
-`yᵢ = ∑ⱼ Cᵢⱼ • xⱼ` are algebraically independent over `k`, make `A` module-finite over
-`k[X₀, …, X_{d-1}]` via `Xᵢ ↦ yᵢ`, and satisfy `ringKrullDim A = d`. -/
+/-- *Linear Noether normalization in prescribed generators.* Let {lean}`k` be an infinite field and
+{lean}`A` be a nontrivial {lean}`k`-algebra generated by a finite family $`x : \iota \to A`. Then
+there exist $`d` at most {lean}`Fintype.card ι` and a matrix
+$`C : \operatorname{Matrix}(\operatorname{Fin}(d), \iota, k)` such that the {lean}`k`-linear
+combinations $`y_i = \sum_j C_{ij} \cdot x_j` are algebraically independent over {lean}`k`, make
+{lean}`A` module-finite over $`k[X_0, \ldots, X_{d-1}]` via $`X_i \mapsto y_i`, and satisfy
+$`\operatorname{ringKrullDim}(A) = d`. -/
 theorem exists_linear_normalization [Nontrivial A] {ι : Type*} [Fintype ι]
     (x : ι → A) (hx : Algebra.adjoin k (Set.range x) = ⊤) :
     ∃ (d : ℕ) (_ : d ≤ Fintype.card ι) (C : Matrix (Fin d) ι k),
@@ -319,10 +334,11 @@ end InfiniteField
 
 section BaseChange
 
-/-- **Flat-field base-change stability of linear Noether normalization.** Over any commutative ring
-`k` and any flat `k`-algebra `K` that is a field (in particular, any field extension `K / k`), a
-matrix `C : Matrix ι κ k` whose linear combinations normalize a `k`-algebra `A` continues to
-normalize `K ⊗[k] A` with Krull dimension `Nat.card ι`. -/
+/-- *Flat-field base-change stability of linear Noether normalization.* Over any commutative ring
+{lean}`k` and any flat {lean}`k`-algebra {lean}`K` that is a field (in particular, any field
+extension $`K / k`), a matrix {lean}`C : Matrix ι κ k` whose linear combinations normalize a
+{lean}`k`-algebra {lean}`A` continues to normalize $`K \otimes_{k} A` with Krull dimension
+{lean}`Nat.card ι`. -/
 theorem linear_normalization_tensorProduct_field {ι κ k A : Type*} [Finite ι] [Fintype κ]
     (K : Type*) [CommRing k] [Field K] [Algebra k K] [Module.Flat k K] [CommRing A] [Algebra k A]
     {C : Matrix ι κ k} {x : κ → A}
@@ -349,10 +365,11 @@ end BaseChange
 
 section FractionRing
 
-/-- **Clearing denominators in a linear normalization.** Let `K` be the fraction field of `R`. If
-the `K`-linear combinations `yᵢ = ∑ⱼ Cᵢⱼ • xⱼ` make a `K`-algebra `A` module-finite over
-`K[X₀, …, X_{e-1}]`, then so do suitable combinations with coefficients in `R`: rescaling all
-`yᵢ` by a common denominator of the entries of `C` keeps module-finiteness. -/
+/-- *Clearing denominators in a linear normalization.* Let {lean}`K` be the fraction field of
+{lean}`R`. If the {lean}`K`-linear combinations $`y_i = \sum_j C_{ij} \cdot x_j` make a
+{lean}`K`-algebra {lean}`A` module-finite over $`K[X_0, \ldots, X_{e-1}]`, then so do suitable
+combinations with coefficients in {lean}`R`: rescaling all $`y_i` by a common denominator of the
+entries of {name}`C` keeps module-finiteness. -/
 theorem exists_finite_aeval_sum_algebraMap_smul {R K A ι : Type*} [CommRing R] [Field K]
     [Algebra R K] [IsFractionRing R K] [CommRing A] [Algebra K A] [Fintype ι] {e : ℕ}
     (x : ι → A) (C : Matrix (Fin e) ι K) (hC : (aeval (R := K) fun i ↦ ∑ j, C i j • x j).Finite) :

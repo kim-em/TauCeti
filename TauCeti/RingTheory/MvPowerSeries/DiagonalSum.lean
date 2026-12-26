@@ -10,34 +10,39 @@ public import TauCeti.Topology.Algebra.Nonarchimedean.ZeroAtFilter
 
 import Mathlib.Data.Finsupp.Interval
 import Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing the coefficients of a multivariate power series along a ray
 
-Fix an exponent `d` and read the coefficients of `u` along the rays `ν, ν + d, ν + 2d, …`. If the
-coefficients of `u` converge along the cofinite filter, then the coefficients along each single
-ray have the same limit once the step `d` is nonzero. This needs only a topological coefficient
-semiring, with no continuity assumption on its operations.
+Fix an exponent $`d` and read the coefficients of $`u` along the rays
+$`\nu, \nu + d, \nu + 2d, \ldots`. If the coefficients of $`u` converge along the cofinite filter,
+then the coefficients along each single ray have the same limit once the step $`d` is nonzero. This
+needs only a topological coefficient semiring, with no continuity assumption on its operations.
 
-For a nonarchimedean coefficient ring, if the coefficients of `u` tend to zero along the
+For a nonarchimedean coefficient ring, if the coefficients of $`u` tend to zero along the
 cofinite filter, then so do the ray sums. No completeness or separation hypothesis is needed
-for this convergence statement about `tsum`.
+for this convergence statement about {name}`tsum`.
 
 Peeling the first term of a ray is a statement about an actual sum, so it asks for more: the
 coefficient group must also be complete and separated for a compatible uniform structure
-(`[UniformSpace R] [IsUniformAddGroup R] [CompleteSpace R] [T0Space R]`), which is what makes each
-ray summable and its `tsum` the value one expects.
+({name}`UniformSpace`, {name}`IsUniformAddGroup`, {name}`CompleteSpace` and {name}`T0Space`
+instances on $`R`), which is what makes each ray summable and its {name}`tsum` the value one
+expects.
 
-The rays are what turns a statement about a *diagonal* — the exponents congruent to one another
-modulo `d` — into one about coefficients, which is how the decomposition of a two-variable
-restricted series modulo `1 - XY` is proved.
+The rays are what turns a statement about a _diagonal_ — the exponents congruent to one another
+modulo $`d` — into one about coefficients, which is how the decomposition of a two-variable
+restricted series modulo $`1 - XY` is proved.
 
 ## Main results
 
-* `MvPowerSeries.tendsto_tsum_coeff_add_nsmul`: the ray sums tend to zero along `cofinite`.
-* `MvPowerSeries.tendsto_coeff_add_nsmul`: along one ray the coefficients have the same limit
-  as the full coefficient family, provided the step `d` is nonzero.
-* `MvPowerSeries.tsum_coeff_add_nsmul_eq`: peeling the first term of a ray, over a complete
+* {forward}`MvPowerSeries.tendsto_tsum_coeff_add_nsmul`: the ray sums tend to zero along
+  {name (full := Filter.cofinite)}`cofinite`.
+* {forward}`MvPowerSeries.tendsto_coeff_add_nsmul`: along one ray the coefficients have the same
+  limit as the full coefficient family, provided the step $`d` is nonzero.
+* {forward}`MvPowerSeries.tsum_coeff_add_nsmul_eq`: peeling the first term of a ray, over a complete
   separated nonarchimedean uniform additive group.
 -/
 
@@ -64,8 +69,8 @@ end Semiring
 
 variable [Ring R]
 
-/-- If the coefficients of `u` tend to zero along `cofinite`, so does the family of ray sums
-`ν ↦ ∑' n, coeff (ν + n • d) u` in a nonarchimedean coefficient ring. -/
+/-- If the coefficients of {lean}`u` tend to zero along {name}`cofinite`, so does the family of ray
+sums {lean}`fun ν ↦ ∑' n : ℕ, coeff (ν + n • d) u` in a nonarchimedean coefficient ring. -/
 theorem tendsto_tsum_coeff_add_nsmul [TopologicalSpace R] [NonarchimedeanAddGroup R]
     (u : MvPowerSeries σ R) (hu : Tendsto (coeff · u) cofinite (𝓝 0)) (d : σ →₀ ℕ) :
     Tendsto (fun ν ↦ ∑' n : ℕ, coeff (ν + n • d) u) cofinite (𝓝 0) := by
